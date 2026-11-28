@@ -145,10 +145,8 @@ export function furnish(k, p) {
     ],
     0,
   );
-  for (const z of [23.35, 25, 32]) {
-    k.deco('bw_stn_ticket_window', 9.55, 0, z, -Q, 0.66);
-    box(k, 9.55, 0.858, z, 0.33, 1.716, 1.584, 'metal', { visible: false });
-  }
+  for (const z of [23.45, 25.9, 32])
+    p.prop('bw_stn_ticket_window', 9.55, z, 0, -1);
   row('info_totem', [
     [-3, 28],
     [5.3, 28],

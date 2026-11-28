@@ -144,7 +144,8 @@ function lighting(k) {
       const accent =
         key === 'peron2' && (x === -15 || x === 16) ? 'blue' : color;
       box(k, x, (h + y) / 2, z, 0.035, h - y, 0.035, 'trim');
-      box(k, x, y, z, 0.9, 0.09, 0.12, 'neon_' + accent);
+      const hall = key === 'kasy' || key === 'hala';
+      box(k, x, y, z, 0.9, 0.09, 0.12, hall ? 'light_panel' : 'neon_' + accent);
       k.light(
         x,
         y - 0.12,
@@ -158,8 +159,25 @@ function lighting(k) {
         },
       );
     }
+    if (key === 'hala') {
+      const lampBottom = 6.9;
+      const rodBottom = lampBottom + 1.4;
+      const options = { groundGlow: false, floorY: 0 };
+      // Druga lampa wisi za zegarem, poza jego obrysem.
+      for (const z of [-8, -1.6, 8, 16]) {
+        prop(k, 'bw_stn_pendant_lamp', 0, z, lampBottom);
+        box(k, 0, (rodBottom + h) / 2, z, 0.045, h - rodBottom, 0.045, 'metal');
+        k.light(0, lampBottom - 0.12, z, WARM_TINT, 48, 21, options);
+      }
+      for (const x of [-8.2, 8.2]) {
+        box(k, x, 4.06, 2, 0.05, 0.92, 0.05, 'metal');
+        box(k, x, 3.57, 2, 0.36, 0.06, 2.4, 'light_panel');
+        k.light(x, 3.3, 2, WARM_TINT, 24, 13, options);
+      }
+      continue;
+    }
     const platform = key.startsWith('peron');
-    const basePower = key === 'hala' ? 16 : platform ? 14.4 : 8;
+    const basePower = platform ? 14.4 : 8;
     for (let j = 0; j < 6; j++) {
       const columnX = r.minX + ((r.maxX - r.minX) * ((j % 3) + 1)) / 4;
       // Środkowa kolumna omija kładkę i bieg rampy na danym peronie.
@@ -171,10 +189,8 @@ function lighting(k) {
           (key.startsWith('peron') ? 1.65 : (r.maxZ - r.minZ) / 4);
       const top = key.startsWith('peron') && Math.abs(x) < 13 ? 8 : h;
       const lit = key === 'kontrola' ? j % 2 === 0 : j === 0 || j === 5;
-      const y = key === 'hala' ? (lit ? 3.6 : 8) : top - 1.4;
+      const y = top - 1.4;
       prop(k, 'bw_stn_pendant_lamp', x, z, y);
-      if (y + 1.4 < top)
-        box(k, x, (y + 1.4 + top) / 2, z, 0.045, top - y - 1.4, 0.045, 'trim');
       if (lit)
         k.light(x, y - 0.12, z, WARM_TINT, basePower, 13, {
           groundGlow: false,
@@ -184,7 +200,7 @@ function lighting(k) {
   }
   for (const x of [-5, 5]) {
     box(k, x, 7.6, -12.52, 0.12, 0.08, 1.5, 'metal');
-    box(k, x, 7.54, -11.8, 1.4, 0.08, 0.12, 'neon_amber');
+    box(k, x, 7.54, -11.8, 1.4, 0.08, 0.12, 'light_panel');
     k.light(x, 7.39, -11.8, COLOR.amber, 19, 10, {
       groundGlow: false,
       floorY: 4.8,
@@ -223,8 +239,6 @@ export function dress(k) {
     );
   for (const [x, z] of [
     [-3, 28],
-    [5.3, 28],
-    [3, -6],
     [-3, 15],
   ])
     k.decal('stn_map_network', x, 1.55, z + 0.21, 0.68, 1.16, 0, 'wall', 1);

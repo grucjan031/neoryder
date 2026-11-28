@@ -98,9 +98,22 @@ function walls(k, key, r, h, color) {
         a,
         b,
         0,
-        h,
+        key === 'hala' ? 4.5 : h,
         'stn_wall_tiles',
-        holes,
+        holes.filter((o) => key !== 'hala' || o[2] < 4.5),
+        0.18,
+      );
+    if (key === 'hala')
+      segmentedWall(
+        k,
+        axis,
+        at + side * 0.09,
+        a,
+        b,
+        4.5,
+        h,
+        'concrete',
+        holes.filter((o) => o[3] > 4.5),
         0.18,
       );
     for (const [lo, hi] of spans(
@@ -121,12 +134,21 @@ function walls(k, key, r, h, color) {
         );
       if (key === 'hala' && turn && at === 10 && lo >= 16) continue; // Lico szybu zastępuje lamperię.
       const mid = (lo + hi) / 2;
-      if (key === 'hala') strip(mid, 8.6, hi - lo, 0.22, 0.16, 'trim');
+      if (key === 'hala') strip(mid, 8.6, hi - lo, 0.22, 0.16, 'concrete');
       if (key !== 'hala')
-        strip(mid, h > 6 ? 3.9 : h - 0.3, hi - lo, 0.05, 0.07, 'neon_' + color);
+        strip(
+          mid,
+          h > 6 ? 3.9 : h - 0.3,
+          hi - lo,
+          0.05,
+          0.07,
+          key === 'kasy' ? 'light_panel' : 'neon_' + color,
+        );
       if (edge) continue;
       if (key === 'hala') {
         strip(mid, 0.7, hi - lo, 1.4, 0.06, 'stn_wall_tiles');
+      } else if (key === 'kasy') {
+        strip(mid, 1.27, hi - lo, 0.08, 0.065, 'metal');
       } else {
         strip(mid, 0.12, hi - lo, 0.24, 0.06, 'metal');
         strip(mid, 0.74, hi - lo, 1, 0.04, 'stn_wall_tiles');
@@ -138,8 +160,14 @@ function walls(k, key, r, h, color) {
             ([left, right, bottom]) => bottom > 0 && c >= left && c <= right,
           )
         )
-          strip(c, h / 2, 0.13, h, 0.08, 'trim');
-      if (hi - lo > 6) {
+          if (key === 'hala')
+            strip(c, (4.5 + h) / 2, 0.16, h - 4.5, 0.12, 'concrete');
+          else strip(c, h / 2, 0.13, h, 0.08, 'trim');
+      if (
+        hi - lo > 6 &&
+        (key !== 'hala' || (turn && mid > 0)) &&
+        (key !== 'kasy' || mid < 0)
+      ) {
         const yaw = (turn + (side < 0 ? 2 : 0)) * Q;
         strip(mid, 1.99, 1.7, 0.94, 0.08, 'metal', 0.28);
         k.decal(
@@ -227,6 +255,8 @@ export function shell(k) {
         'trim',
       );
       const yaw = (t + (side < 0 ? 2 : 0)) * Q;
+      // Z parteru oba równoległe przejścia wskazuje jeden szyld między nimi.
+      if (side > 0 && plus === 'peron1' && minus === 'hala') continue;
       k.neon(
         'stn_sign_' + (side > 0 ? plus : minus),
         x + Math.sin(yaw) * 0.29,
@@ -241,6 +271,7 @@ export function shell(k) {
     }
     box(k, x, 3.61, z, t ? 0.56 : w + 0.32, 0.42, t ? w + 0.32 : 0.56, 'metal');
   }
+  k.neon('stn_sign_peron1', 0, 3.6, -13.8, 3.2, 0.52, 0, COLOR.warm, 0);
   for (const [x, z, dir] of [
     [0, 34, 1],
     [14, -38, -1],
@@ -281,7 +312,7 @@ export function upper(k) {
     [7, 10, -11, 17.7],
     [-2, 2, -36, -14],
   ])
-    deck(k, R(...r), 4.8, 'stn_terrazzo', 0.28);
+    deck(k, R(...r), 4.8, r[2] < -14 ? 'stn_terrazzo' : 'concrete', 0.28);
   // Listwy tuż pod licem, poprzeczne oprawy na spodzie trzech skrzydeł galerii.
   for (const [alongZ, edge, start, end] of [
     [true, -7, -11, 16],
@@ -297,7 +328,7 @@ export function upper(k) {
       alongZ ? 0.07 : end - start,
       0.05,
       alongZ ? end - start : 0.07,
-      'neon_amber',
+      'light_panel',
     );
     for (let at = start + 2; at < end; at += 4) {
       const center = edge + Math.sign(edge) * 1.5;
@@ -334,7 +365,7 @@ export function upper(k) {
       angle = Math.atan2(4.8, 10);
     for (const s of [-1, 1])
       for (const [dy, h, mat] of [
-        [0.53, 1, 'glass_clear'],
+        [0.53, 1, alongZ ? 'concrete' : 'glass_clear'],
         [1.06, 0.09, 'trim'],
       ]) {
         box(
@@ -370,7 +401,7 @@ export function upper(k) {
     [0, -36, -2, 2],
   ]) {
     for (const [y, h, mat] of [
-      [5.33, 1.06, 'glass_clear'],
+      [5.33, 1.06, (t ? a : at) < -14 ? 'glass_clear' : 'concrete'],
       [5.88, 0.1, 'trim'],
     ])
       box(
