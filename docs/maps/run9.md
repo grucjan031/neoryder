@@ -232,7 +232,8 @@ Paleta: bursztyn `#ffae1a`, ciepła biel `#fff1d6`, zieleń `#6dff4a`, błękit 
 Mapa powstała jako `run8`; po wejściu elektrowni fuzyjnej na main została przemianowana na `run9`.
 
 - **Ocena architekta:** ok. 7/10. Wagony 8, perony 7, punkt przesiewowy 7, bar mleczny 7, hala główna 7.
-- **Liczby:** audyt 0 błędów / 0 ostrzeżeń, 56 świateł (limit 64). Wywołania rysowania: kadr startowy `s1a` 796 (limit 800, cel 650 niespełniony), `s7a` 721, `s8a` 695, hala `s4a` 614.
+- **Liczby:** audyt 0 błędów / 0 ostrzeżeń, 56 świateł (limit 64). Wywołania rysowania: kadr startowy `s1a` 706 (limit 800, cel 650), `s7a` 656, `s8a` 647, hala `s4a` 614.
 - **Co zadziałało w hali (trzy rundy):** przy 12 m wysokości lampy na 6,9 m muszą mieć moc ok. 115 i zasięg 26 m — moc 48 dawała granatową halę. Barwę daje świecąca listwa `neon_amber` 9 × 9 cm pod krawędzią galerii i bursztynowe światła pod pokładem, nie biała `light_panel`.
-- **Znane braki:** z galerii północny koniec posadzki zostaje ciemny (silnik zapala 8 najbliższych świateł); kadr startowy jest tuż pod limitem wywołań i wymaga łączenia siatek hali biletowej przed wejściem do pul.
+- **Wywołania a szyldy:** jeden szyld `neon` to ok. 5 wywołań (napis, poświata, rama, snop, w kilku przebiegach). Usunięcie 18 powtórzonych szyldów peronu (pylony, nadproża drzwi wagonów) zdjęło 90 wywołań z kadru startowego (796 → 706). Zostało 39 szyldów.
+- **Znane braki:** z galerii północny koniec posadzki zostaje ciemny (silnik zapala 8 najbliższych świateł); kadr startowy ma 706 wywołań, powyżej celu 650.
 - **Status:** mapa poza `roomPools` — czeka na akceptację właścicieli.

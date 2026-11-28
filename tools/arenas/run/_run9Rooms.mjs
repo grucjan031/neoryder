@@ -1,4 +1,4 @@
-import { R, vec, box, deck, spans, Q, COLOR } from './_run3Kit.mjs';
+import { R, vec, box, deck, spans, Q } from './_run3Kit.mjs';
 import { roof } from './_run9Kit.mjs';
 
 function train(k, p) {
@@ -67,18 +67,6 @@ function train(k, p) {
         );
         box(k, (lo + hi) / 2, 2.9, z, hi - lo, 1, 0.14, 'metal');
         box(k, (lo + hi) / 2, 2.45, z, hi - lo, 0.07, 0.18, 'neon_amber');
-        // Z wejścia widać nazwę docelowego peronu nad przeciwległymi drzwiami.
-        k.neon(
-          'stn_sign_peron' + (s > 0 ? '1' : '2'),
-          (lo + hi) / 2,
-          2.85,
-          z - s * 0.08,
-          1.1,
-          0.42,
-          s > 0 ? Math.PI : 0,
-          COLOR.warm,
-          0,
-        );
       }
       for (const dx of [-7.45, -2.55, 0, 2.55, 7.45])
         p.prop('bw_stn_seat_row', x + dx, -27 + s * 1.61, 0, s > 0 ? 2 : 0);
@@ -288,18 +276,6 @@ export function furnish(k, p) {
       xs.map((x) => [x + 2.15, z]),
       z < -30 ? 0 : 2,
     );
-    for (const x of xs)
-      k.neon(
-        'stn_sign_' + (z < -30 ? 'peron2' : 'peron1'),
-        x + 2.15,
-        2.89,
-        z + (z < -30 ? 0.26 : -0.26),
-        0.76,
-        0.51,
-        z < -30 ? 0 : Math.PI,
-        '#fff1d6',
-        0,
-      );
   }
   row('luggage_cart', [
     [-24, -21],
