@@ -1,15 +1,20 @@
 import {
   BoxGeometry,
+  Color,
   Group,
+  InstancedMesh,
+  Matrix4,
   Mesh,
   MeshBasicMaterial,
   MeshStandardMaterial,
   type Material,
   RingGeometry,
+  type BufferGeometry,
 } from 'three';
 import type { MissionObjectives } from '../world/missionObjectives';
 import { tuning } from '../core/tuning';
 import { createUrbanMaterial } from './urbanMaterials';
+import { batchStaticGeometry } from './staticBatch';
 
 /** Oprawa celów nie uczestniczy w symulacji ani kolizjach. */
 export class MissionView {
@@ -22,7 +27,8 @@ export class MissionView {
       ring: Mesh;
       lamp?: Mesh;
       gate?: Mesh;
-      serverLeds: Mesh<BoxGeometry, MeshStandardMaterial>[];
+      /** Diody szafy serwera: jedna siatka instancjonowana, jasność przez kolor instancji. */
+      serverLeds?: { mesh: InstancedMesh; colors: Color[] };
     }
   >();
   private readonly box = new BoxGeometry(1, 1, 1);
@@ -39,7 +45,12 @@ export class MissionView {
   private readonly amber = new MeshBasicMaterial({ color: '#ffae1a', side: 2 });
   private readonly serverMetal = createUrbanMaterial('metal', '#263344');
   private readonly serverPanels = createUrbanMaterial('machine', '#121d2b');
-  private readonly serverLedMaterials: MeshStandardMaterial[] = [];
+  private readonly serverLed = Object.assign(
+    new MeshBasicMaterial({ toneMapped: false }),
+    { userData: { bloom: true } },
+  );
+  private readonly merged = new Set<BufferGeometry>();
+  private readonly ledColor = new Color();
   constructor(
     private readonly model: MissionObjectives,
     radius: number,
@@ -52,6 +63,9 @@ export class MissionView {
       if (!position) continue;
       const object = new Group();
       object.position.set(position.x, position.y, position.z);
+      // Stałe części oprawy łączymy po zbudowaniu w jedną siatkę na materiał.
+      const statics = new Group();
+      object.add(statics);
       const cube = (
         x: number,
         y: number,
@@ -60,16 +74,17 @@ export class MissionView {
         sy: number,
         sz: number,
         material: Material = this.metal,
+        dynamic = false,
       ): Mesh => {
         const mesh = new Mesh(this.box, material);
         mesh.position.set(x, y, z);
         mesh.scale.set(sx, sy, sz);
-        object.add(mesh);
+        (dynamic ? object : statics).add(mesh);
         return mesh;
       };
       let lamp: Mesh | undefined;
       let gate: Mesh | undefined;
-      const serverLeds: Mesh<BoxGeometry, MeshStandardMaterial>[] = [];
+      let serverLeds: { mesh: InstancedMesh; colors: Color[] } | undefined;
       if (objective.kind === 'sabotage') {
         for (const x of [-0.25, 0.25])
           for (const z of [-0.25, 0.25]) cube(x, 1.5, z, 0.07, 3, 0.07);
@@ -86,7 +101,7 @@ export class MissionView {
           }
         }
         cube(0, 3.02, 0, 0.6, 0.08, 0.6);
-        lamp = cube(0, 3.24, 0, 0.46, 0.36, 0.46, this.red);
+        lamp = cube(0, 3.24, 0, 0.46, 0.36, 0.46, this.red, true);
         cube(0, 3.46, 0, 0.6, 0.08, 0.6);
       } else if (objective.kind === 'pickup') {
         cube(0, 0.3, 0, 0.6, 0.4, 0.4, this.white);
@@ -95,29 +110,31 @@ export class MissionView {
         cube(0, 1.25, -0.5, 1.6, 2.5, 0.8, this.serverMetal);
         for (const x of [-0.73, 0.73])
           cube(x, 1.25, -0.065, 0.08, 2.4, 0.08, this.serverMetal);
-        for (const y of [0.35, 0.7, 1.05, 1.4, 1.75, 2.1]) {
+        const rows = [0.35, 0.7, 1.05, 1.4, 1.75, 2.1];
+        const leds = new InstancedMesh(
+          this.box,
+          this.serverLed,
+          rows.length * 2,
+        );
+        const colors: Color[] = [];
+        const matrix = new Matrix4();
+        rows.forEach((y, row) => {
           cube(0, y, -0.07, 1.3, 0.28, 0.06, this.serverPanels);
           for (const x of [-0.48, -0.32, -0.16, 0, 0.16])
             cube(x, y, -0.03, 0.045, 0.16, 0.02, this.serverMetal);
-          for (const [x, color] of [
-            [0.36, '#ffae1a'],
-            [0.53, '#6dff4a'],
-          ] as const) {
-            const material = new MeshStandardMaterial({
-              color,
-              emissive: color,
-              emissiveIntensity: 0.5,
-              toneMapped: false,
-            });
-            material.userData.bloom = true;
-            this.serverLedMaterials.push(material);
-            const led = new Mesh(this.box, material);
-            led.position.set(x, y, -0.025);
-            led.scale.set(0.09, 0.025, 0.025);
-            object.add(led);
-            serverLeds.push(led);
+          for (const [column, [x, color]] of (
+            [
+              [0.36, '#ffae1a'],
+              [0.53, '#6dff4a'],
+            ] as const
+          ).entries()) {
+            matrix.makeScale(0.09, 0.025, 0.025).setPosition(x, y, -0.025);
+            leds.setMatrixAt(row * 2 + column, matrix);
+            colors.push(new Color(color));
           }
-        }
+        });
+        object.add(leds);
+        serverLeds = { mesh: leds, colors };
       } else if (objective.kind === 'defend') {
         cube(0, 0.08, 0, 2.4, 0.16, 1.8);
         cube(0, 0.65, 0, 1.6, 1.1, 0.8);
@@ -146,7 +163,7 @@ export class MissionView {
         }
         cube(0, 3.2, 0, 2.2, 0.3, 0.4);
         cube(0, 3.2, 0.22, 1.6, 0.1, 0.05, this.white);
-        gate = cube(0, 1.5, 0, 1.8, 3, 0.16);
+        gate = cube(0, 1.5, 0, 1.8, 3, 0.16, this.metal, true);
         if (
           objective.unlockAfter.some((id) =>
             model.mission.objectives.some(
@@ -168,7 +185,7 @@ export class MissionView {
         wheel.rotation.x = -Math.PI / 2;
         wheel.scale.setScalar(0.2);
         wheel.position.y = 0.25;
-        object.add(wheel);
+        statics.add(wheel);
         cube(0, 0.2, 0, 0.08, 0.4, 0.08, this.white);
         cube(0, 0.25, 0, 0.6, 0.06, 0.06, this.white);
       }
@@ -197,7 +214,9 @@ export class MissionView {
         0.08,
         0.08,
         this.amber,
+        true,
       );
+      batchStaticGeometry(statics, this.merged);
       this.entries.set(objective.id, {
         object,
         ring,
@@ -224,12 +243,21 @@ export class MissionView {
         this.model.objectives[objective.id] !== 'done';
       view.bar.scale.x = Math.max(0.01, this.model.progress[objective.id] ?? 0);
       const progress = this.model.progress[objective.id] ?? 0;
-      for (let i = 0; i < view.serverLeds.length; i++) {
-        const led = view.serverLeds[i]!;
-        const row = Math.floor(i / 2);
-        const filled = progress >= (row + 1) / (view.serverLeds.length / 2);
-        const pulse = (1 + Math.sin(timeS * Math.PI * 2 - row)) / 2;
-        led.material.emissiveIntensity = filled ? 0.8 : 0.15 + pulse * 0.25;
+      const leds = view.serverLeds;
+      if (leds) {
+        const rows = leds.colors.length / 2;
+        for (let i = 0; i < leds.colors.length; i++) {
+          const row = Math.floor(i / 2);
+          const filled = progress >= (row + 1) / rows;
+          const pulse = (1 + Math.sin(timeS * Math.PI * 2 - row)) / 2;
+          // Dawna emisja 0,15–0,8 przy kolorze bazowym ≈ jasność 0,55–1,3.
+          const level = filled ? 1.3 : 0.55 + pulse * 0.35;
+          leds.mesh.setColorAt(
+            i,
+            this.ledColor.copy(leds.colors[i]!).multiplyScalar(level),
+          );
+        }
+        leds.mesh.instanceColor!.needsUpdate = true;
       }
       const fuse = this.model.fuses[objective.id];
       if (view.lamp) {
@@ -248,6 +276,7 @@ export class MissionView {
     this.box.dispose();
     this.ringGeometry.dispose();
     for (const geometry of this.zoneGeometries) geometry.dispose();
+    for (const geometry of this.merged) geometry.dispose();
     for (const material of [
       this.metal,
       this.red,
@@ -255,7 +284,7 @@ export class MissionView {
       this.amber,
       this.serverMetal,
       this.serverPanels,
-      ...this.serverLedMaterials,
+      this.serverLed,
     ])
       material.dispose();
   }
