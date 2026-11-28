@@ -1,0 +1,367 @@
+import {
+  R,
+  vec,
+  box,
+  deck,
+  ceilingSlab,
+  segmentedWall,
+  spans,
+  Q,
+  COLOR,
+} from './_run3Kit.mjs';
+
+export const rooms = [
+  ['Hala biletowa', 'kasy', R(-10, 10, 22, 34), 6, 'amber', 'interior'],
+  ['Pasaż „Peron Zero”', 'pasaz', R(-30, -10, 6, 34), 4.8, 'amber', 'dense'],
+  ['Przechowalnia bagażu', 'bagaz', R(10, 30, 6, 34), 4.8, 'blue', 'dense'],
+  ['Hala główna z zegarem', 'hala', R(-10, 10, -14, 22), 12, 'amber', 'open'],
+  [
+    'Punkt przesiewowy Helixy',
+    'kontrola',
+    R(10, 30, -14, 6),
+    4.2,
+    'green',
+    'dense',
+  ],
+  [
+    'Poczekalnia nocna',
+    'poczekalnia',
+    R(-30, -10, -14, 6),
+    4.8,
+    'violet',
+    'interior',
+  ],
+  ['Peron 1', 'peron1', R(-30, 30, -24, -14), 7, 'blue', 'high'],
+  [
+    'Tor z pociągiem i peron 2',
+    'peron2',
+    R(-30, 30, -38, -24),
+    7,
+    'amber',
+    'open',
+  ],
+];
+// Kierunki docelowe dla obserwatora stojącego po dodatniej i ujemnej stronie.
+const portals = [
+  [0, 34, 0, 4, 'kasy', 'stacja'],
+  [-10, 28, 1, 4, 'pasaz', 'kasy'],
+  [10, 28, 1, 4, 'kasy', 'bagaz'],
+  [0, 22, 0, 10, 'hala', 'kasy'],
+  [-10, 14, 1, 4, 'pasaz', 'hala'],
+  [10, 14, 1, 4, 'hala', 'bagaz'],
+  [-20, 6, 0, 4, 'poczekalnia', 'pasaz'],
+  [20, 6, 0, 4, 'kontrola', 'bagaz'],
+  [-10, -4, 1, 4, 'poczekalnia', 'hala'],
+  [10, -4, 1, 4, 'hala', 'kontrola'],
+  ...[-5, 5].map((x) => [x, -14, 0, 4, 'peron1', 'hala']),
+  [-20, -14, 0, 4, 'peron1', 'poczekalnia'],
+  [20, -14, 0, 4, 'peron1', 'kontrola'],
+  [14, -38, 0, 4, 'winda', 'peron2'],
+];
+export function roof(k, r, h, mat = 'roof_tar') {
+  ceilingSlab(k, r, h, mat, 0.2);
+  k.rainShelters.push({
+    position: vec((r.minX + r.maxX) / 2, h / 2, (r.minZ + r.maxZ) / 2),
+    size: vec(r.maxX - r.minX, h, r.maxZ - r.minZ),
+  });
+}
+function walls(k, key, r, h, color) {
+  for (const [turn, at, a, b, side] of [
+    [0, r.minZ, r.minX, r.maxX, 1],
+    [0, r.maxZ, r.minX, r.maxX, -1],
+    [1, r.minX, r.minZ, r.maxZ, 1],
+    [1, r.maxX, r.minZ, r.maxZ, -1],
+  ]) {
+    const edge = !turn && [-24, -30].includes(at);
+    const holes = portals
+      .filter(
+        ([x, z, t]) =>
+          t === turn &&
+          (turn ? x : z) === at &&
+          (turn ? z : x) > a &&
+          (turn ? z : x) < b,
+      )
+      .map(([x, z, , w]) => [
+        (turn ? z : x) - w / 2 - 0.16,
+        (turn ? z : x) + w / 2 + 0.16,
+        0,
+        3.85,
+      ]);
+    if (!turn && at === -14 && a <= -2 && b >= 2)
+      holes.push([-2.15, 2.15, 4.5, 8.1]);
+    const axis = turn ? 'z' : 'x';
+    if (!edge)
+      segmentedWall(
+        k,
+        axis,
+        at + side * 0.09,
+        a,
+        b,
+        0,
+        h,
+        'stn_wall_tiles',
+        holes,
+        0.18,
+      );
+    for (const [lo, hi] of spans(
+      a + 0.24,
+      b - 0.24,
+      holes.map((o) => o.slice(0, 2)),
+    )) {
+      const strip = (c, y, len, height, depth, mat, offset = 0.19) =>
+        box(
+          k,
+          turn ? at + side * (offset + depth / 2) : c,
+          y,
+          turn ? c : at + side * (offset + depth / 2),
+          turn ? depth : len,
+          height,
+          turn ? len : depth,
+          mat,
+        );
+      if (key === 'hala' && turn && at === 10 && lo >= 16) continue; // Lico szybu zastępuje lamperię.
+      const mid = (lo + hi) / 2;
+      if (key === 'hala') strip(mid, 8.6, hi - lo, 0.22, 0.16, 'trim');
+      if (key !== 'hala')
+        strip(mid, h > 6 ? 3.9 : h - 0.3, hi - lo, 0.05, 0.07, 'neon_' + color);
+      if (edge) continue;
+      strip(mid, 0.12, hi - lo, 0.24, 0.06, 'metal');
+      strip(mid, 0.74, hi - lo, 1, 0.04, 'wood');
+      strip(mid, 1.27, hi - lo, 0.08, 0.065, 'trim');
+      for (let c = lo + 0.3; c < hi - 0.1; c += 4)
+        strip(c, h / 2, 0.13, h, 0.08, 'trim');
+      if (hi - lo > 6) {
+        const yaw = (turn + (side < 0 ? 2 : 0)) * Q;
+        strip(mid, 1.99, 1.7, 0.94, 0.08, 'metal', 0.28);
+        k.decal(
+          'stn_poster_wall',
+          turn ? at + side * 0.37 : mid,
+          1.99,
+          turn ? mid : at + side * 0.37,
+          1.58,
+          0.82,
+          yaw,
+          'wall',
+          1,
+        );
+      }
+    }
+  }
+}
+export function shell(k) {
+  for (const [, key, zone, h, color] of rooms) {
+    const r = key === 'peron2' ? R(-30, 30, -38, -30) : zone;
+    const floor = key.startsWith('peron')
+      ? 'stn_platform_tiles'
+      : 'stn_terrazzo';
+    if (key === 'hala') {
+      for (const slab of [
+        [-10, 10, -14, 17.7],
+        [-10, 7.2, 17.7, 20.3],
+        [9.8, 10, 17.7, 20.3],
+        [-10, 10, 20.3, 22],
+      ])
+        deck(k, R(...slab), 0, floor, 1);
+      for (const [a, b, c, d, glass] of [
+        [-10, -3, -14, 22],
+        [3, 10, -14, 22],
+        [-3, 3, -14, -10],
+        [-3, 3, 18, 22],
+        [-3, 3, -10, 2, 1],
+        [-3, 3, 6, 18, 1],
+        [-3, -1, 2, 6, 1],
+        [1, 3, 2, 6, 1],
+      ])
+        roof(k, R(a, b, c, d), h, glass ? 'glass_clear' : 'concrete');
+      for (const z of [-10, 2, 6, 18])
+        box(k, 0, h - 0.08, z, 6, 0.16, 0.12, 'metal', { ceiling: true });
+      for (const x of [-3, -1, 1, 3])
+        box(k, x, h - 0.08, 4, 0.12, 0.16, 28, 'metal', { ceiling: true });
+    } else {
+      deck(k, r, 0, floor, 1);
+      if (key.startsWith('peron')) {
+        // Nad biegiem i kładką wiata ma wyniesioną nawę z prześwitem.
+        for (const [a, b, top] of [
+          [-30, -13, h],
+          [-13, 13, 8],
+          [13, 30, h],
+        ])
+          roof(k, R(a, b, r.minZ, r.maxZ), top);
+      } else roof(k, r, h);
+    }
+    for (let z = r.minZ + 2; z < r.maxZ; z += 4) {
+      if (key === 'hala' && z > 2 && z < 6) continue;
+      const spans = key.startsWith('peron')
+        ? [
+            [-30, -13, 7],
+            [-13, 13, 8],
+            [13, 30, 7],
+          ]
+        : [[r.minX, r.maxX, h]];
+      for (const [lo, hi, top] of spans)
+        box(k, (lo + hi) / 2, top - 0.09, z, hi - lo, 0.18, 0.14, 'metal', {
+          ceiling: true,
+        });
+    }
+    walls(k, key, r, h, color);
+  }
+  for (const [x, z, t, w, plus, minus] of portals) {
+    for (const side of [-1, 1]) {
+      box(
+        k,
+        x + (t ? 0 : side * (w / 2 + 0.08)),
+        1.7,
+        z + (t ? side * (w / 2 + 0.08) : 0),
+        t ? 0.52 : 0.16,
+        3.4,
+        t ? 0.16 : 0.52,
+        'trim',
+      );
+      const yaw = (t + (side < 0 ? 2 : 0)) * Q;
+      k.neon(
+        'stn_sign_' + (side > 0 ? plus : minus),
+        x + Math.sin(yaw) * 0.29,
+        3.6,
+        z + Math.cos(yaw) * 0.29,
+        2,
+        0.39,
+        yaw,
+        COLOR.warm,
+        0,
+      );
+    }
+    box(k, x, 3.61, z, t ? 0.56 : w + 0.32, 0.42, t ? w + 0.32 : 0.56, 'metal');
+  }
+  for (const [x, z, dir] of [
+    [0, 34, 1],
+    [14, -38, -1],
+  ]) {
+    deck(
+      k,
+      R(x - 2.4, x + 2.4, Math.min(z, z + dir), Math.max(z, z + dir)),
+      0,
+      'stn_terrazzo',
+      1,
+    );
+    box(k, x, 1.7, z + dir * 1.14, 4.8, 3.4, 0.28, 'metal');
+    for (const s of [-1, 1])
+      box(k, x + s * 2.25, 1.7, z + dir * 0.5, 0.3, 3.4, 1, 'metal');
+  }
+  for (const s of [-1, 1]) {
+    box(k, s * 2.08, 6.35, -14, 0.16, 3.1, 0.48, 'trim');
+    k.neon(
+      'stn_sign_' + (s > 0 ? 'peron1' : 'hala'),
+      0,
+      8.24,
+      -14 + s * 0.27,
+      2,
+      0.4,
+      s > 0 ? 0 : Math.PI,
+      COLOR.warm,
+      0,
+    );
+  }
+  box(k, 0, 8.24, -14, 4.3, 0.45, 0.52, 'metal');
+  k.deco('bw_freight_lift_frame', 14, 0, -38);
+}
+export function upper(k) {
+  for (const r of [
+    [-10, -7, -11, 16],
+    [-7, -4, 5, 8],
+    [-10, 10, -14, -11],
+    [7, 10, -11, 17.7],
+    [-2, 2, -36, -14],
+  ])
+    deck(k, R(...r), 4.8, 'stn_terrazzo', 0.28);
+  for (const [a, b] of [
+    [
+      [-5.5, 0, 18],
+      [-5.5, 4.8, 8],
+    ],
+    [
+      [-12, 0, -19],
+      [-2, 4.8, -19],
+    ],
+    [
+      [12, 0, -34.5],
+      [2, 4.8, -34.5],
+    ],
+  ]) {
+    const from = vec(...a),
+      to = vec(...b);
+    k.p.ramp({ from, to, width: 3, material: 'stn_terrazzo' });
+    const alongZ = from.x === to.x,
+      angle = Math.atan2(4.8, 10);
+    for (const s of [-1, 1])
+      for (const [dy, h, mat] of [
+        [0.53, 1, 'glass_clear'],
+        [1.06, 0.09, 'trim'],
+      ]) {
+        box(
+          k,
+          (from.x + to.x) / 2 + (alongZ ? s * 1.47 : 0),
+          2.4 + dy,
+          (from.z + to.z) / 2 + (alongZ ? 0 : s * 1.47),
+          alongZ ? 0.09 : Math.hypot(10, 4.8),
+          h,
+          alongZ ? Math.hypot(10, 4.8) : 0.09,
+          mat,
+          {
+            rotation: vec(
+              alongZ ? angle : 0,
+              0,
+              alongZ ? 0 : Math.sign(to.x - from.x) * angle,
+            ),
+          },
+        );
+      }
+  }
+  for (const [t, at, a, b] of [
+    [1, -7, -11, 5],
+    [1, -7, 8, 16],
+    [0, 16, -10, -7],
+    [0, 5, -7, -4],
+    [1, -4, 5, 8],
+    [1, 7, -11, 17.7],
+    [0, -11, -7, 7],
+    [1, -2, -36, -20.5],
+    [1, -2, -17.5, -14],
+    [1, 2, -33, -14],
+    [0, -36, -2, 2],
+  ]) {
+    for (const [y, h, mat] of [
+      [5.33, 1.06, 'glass_clear'],
+      [5.88, 0.1, 'trim'],
+    ])
+      box(
+        k,
+        t ? at : (a + b) / 2,
+        y,
+        t ? (a + b) / 2 : at,
+        t ? 0.09 : b - a,
+        h,
+        t ? b - a : 0.09,
+        mat,
+      );
+  }
+  // Dwustronna bramownica na granicy peronów, nad odkrytym przęsłem.
+  for (const side of [-1, 1]) {
+    box(k, side * 2.08, 6.42, -24, 0.16, 3.24, 0.28, 'trim');
+    k.neon(
+      'stn_sign_' + (side > 0 ? 'peron2' : 'peron1'),
+      0,
+      8.21,
+      -24 + side * 0.16,
+      1.7,
+      0.36,
+      side > 0 ? 0 : Math.PI,
+      COLOR.warm,
+      0,
+    );
+  }
+  box(k, 0, 8.21, -24, 4.32, 0.38, 0.3, 'metal');
+  // Trzy ściany obudowy stoją poza obrysem ruchomej kabiny.
+  box(k, 7.11, 3.88, 19, 0.18, 7.76, 2.96, 'metal');
+  box(k, 8.5, 3.88, 20.4, 2.6, 7.76, 0.18, 'metal');
+  box(k, 9.9, 3.88, 19, 0.16, 7.76, 2.96, 'metal');
+}

@@ -2928,5 +2928,335 @@
     "dominantColor": "#282b33",
     "description": "Gęsty miękki dywan wełniano-jedwabny z geometrycznym obrysem.",
     "bytes": 114676
+  },
+  {
+    "id": "stn_terrazzo",
+    "category": "surfaces",
+    "path": "surfaces/stn_terrazzo.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#545557",
+    "description": "Lastryko z mosiężnymi dylatacjami",
+    "bytes": 71706
+  },
+  {
+    "id": "stn_platform_tiles",
+    "category": "surfaces",
+    "path": "surfaces/stn_platform_tiles.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#525456",
+    "description": "Ryflowane płyty peronu",
+    "bytes": 17826
+  },
+  {
+    "id": "stn_wall_tiles",
+    "category": "surfaces",
+    "path": "surfaces/stn_wall_tiles.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#626669",
+    "description": "Podłużne kafle ścienne metra z fugą",
+    "bytes": 8232
+  },
+  {
+    "id": "stn_sign_stacja",
+    "category": "signs",
+    "path": "signs/stn_sign_stacja.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#1f272f",
+    "description": "Szyld „BULWAR PÓŁNOCNY”",
+    "bytes": 10514
+  },
+  {
+    "id": "stn_sign_kasy",
+    "category": "signs",
+    "path": "signs/stn_sign_kasy.webp",
+    "width": 512,
+    "height": 256,
+    "dominantColor": "#1f2730",
+    "description": "Szyld „KASY”",
+    "bytes": 6326
+  },
+  {
+    "id": "stn_sign_pasaz",
+    "category": "signs",
+    "path": "signs/stn_sign_pasaz.webp",
+    "width": 512,
+    "height": 256,
+    "dominantColor": "#21262f",
+    "description": "Szyld „PASAŻ PERON ZERO”",
+    "bytes": 6006
+  },
+  {
+    "id": "stn_sign_bagaz",
+    "category": "signs",
+    "path": "signs/stn_sign_bagaz.webp",
+    "width": 512,
+    "height": 256,
+    "dominantColor": "#272a35",
+    "description": "Szyld „PRZECHOWALNIA BAGAŻU”",
+    "bytes": 6602
+  },
+  {
+    "id": "stn_sign_hala",
+    "category": "signs",
+    "path": "signs/stn_sign_hala.webp",
+    "width": 512,
+    "height": 256,
+    "dominantColor": "#172433",
+    "description": "Szyld „HALA GŁÓWNA”",
+    "bytes": 6648
+  },
+  {
+    "id": "stn_sign_kontrola",
+    "category": "signs",
+    "path": "signs/stn_sign_kontrola.webp",
+    "width": 512,
+    "height": 256,
+    "dominantColor": "#222021",
+    "description": "Szyld „KONTROLA SANITARNA — HELIXA”",
+    "bytes": 9596
+  },
+  {
+    "id": "stn_sign_poczekalnia",
+    "category": "signs",
+    "path": "signs/stn_sign_poczekalnia.webp",
+    "width": 512,
+    "height": 256,
+    "dominantColor": "#232f3c",
+    "description": "Szyld „POCZEKALNIA NOCNA”",
+    "bytes": 8956
+  },
+  {
+    "id": "stn_sign_peron1",
+    "category": "signs",
+    "path": "signs/stn_sign_peron1.webp",
+    "width": 512,
+    "height": 256,
+    "dominantColor": "#2c2e30",
+    "description": "Szyld „PERON 1”",
+    "bytes": 5840
+  },
+  {
+    "id": "stn_sign_peron2",
+    "category": "signs",
+    "path": "signs/stn_sign_peron2.webp",
+    "width": 512,
+    "height": 256,
+    "dominantColor": "#2d2d30",
+    "description": "Szyld „PERON 2”",
+    "bytes": 6992
+  },
+  {
+    "id": "stn_sign_winda",
+    "category": "signs",
+    "path": "signs/stn_sign_winda.webp",
+    "width": 512,
+    "height": 256,
+    "dominantColor": "#222931",
+    "description": "Szyld „WINDA”",
+    "bytes": 6264
+  },
+  {
+    "id": "stn_board_departures",
+    "category": "decals",
+    "path": "decals/stn_board_departures.webp",
+    "width": 1024,
+    "height": 512,
+    "dominantColor": "#1a1c24",
+    "description": "Klapkowa tablica odjazdów",
+    "bytes": 47832
+  },
+  {
+    "id": "stn_screen_helixa",
+    "category": "decals",
+    "path": "decals/stn_screen_helixa.webp",
+    "width": 512,
+    "height": 768,
+    "dominantColor": "#151a31",
+    "description": "Ekran kontroli sanitarnej Helixy",
+    "bytes": 17768
+  },
+  {
+    "id": "stn_map_network",
+    "category": "decals",
+    "path": "decals/stn_map_network.webp",
+    "width": 512,
+    "height": 768,
+    "dominantColor": "#292d32",
+    "description": "Schemat sieci maglevu",
+    "bytes": 15848
+  },
+  {
+    "id": "stn_platform_edge",
+    "category": "decals",
+    "path": "decals/stn_platform_edge.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#2a2a2d",
+    "description": "Pas ostrzegawczy krawędzi peronu",
+    "bytes": 19114
+  },
+  {
+    "id": "stn_menu_bar",
+    "category": "decals",
+    "path": "decals/stn_menu_bar.webp",
+    "width": 512,
+    "height": 768,
+    "dominantColor": "#343331",
+    "description": "Menu baru mlecznego",
+    "bytes": 30294
+  },
+  {
+    "id": "stn_poster_wall",
+    "category": "decals",
+    "path": "decals/stn_poster_wall.webp",
+    "width": 1024,
+    "height": 512,
+    "dominantColor": "#d9c8ba",
+    "description": "Gablota ogłoszeń dworca",
+    "bytes": 32160
+  },
+  {
+    "id": "stn_train_livery",
+    "category": "decals",
+    "path": "decals/stn_train_livery.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#1c243f",
+    "description": "Pas malowania wagonu maglevu",
+    "bytes": 8680
+  },
+  {
+    "id": "stn_pod_numbers",
+    "category": "decals",
+    "path": "decals/stn_pod_numbers.webp",
+    "width": 512,
+    "height": 256,
+    "dominantColor": "#f1e7c5",
+    "description": "Oznaczenia kapsuł sypialnych",
+    "bytes": 2664
+  },
+  {
+    "id": "stn_ee_kamienna",
+    "category": "decals",
+    "path": "decals/stn_ee_kamienna.webp",
+    "width": 512,
+    "height": 256,
+    "dominantColor": "#2f2d2e",
+    "description": "Klapka odwołanego kursu do Kamiennej",
+    "bytes": 9536
+  },
+  {
+    "id": "stn_ee_reka",
+    "category": "decals",
+    "path": "decals/stn_ee_reka.webp",
+    "width": 512,
+    "height": 768,
+    "dominantColor": "#eccda4",
+    "description": "Ogłoszenie rzeczy znalezionych o lewej ręce",
+    "bytes": 62178
+  },
+  {
+    "id": "stn_ee_bar",
+    "category": "decals",
+    "path": "decals/stn_ee_bar.webp",
+    "width": 512,
+    "height": 768,
+    "dominantColor": "#2f323a",
+    "description": "Tabliczka z daniem dnia baru mlecznego",
+    "bytes": 37492
+  },
+  {
+    "id": "stn_ee_skan",
+    "category": "decals",
+    "path": "decals/stn_ee_skan.webp",
+    "width": 512,
+    "height": 768,
+    "dominantColor": "#1f232c",
+    "description": "Plakat przy bramkach Helixy",
+    "bytes": 15668
+  },
+  {
+    "id": "stn_ee_kapsuly",
+    "category": "decals",
+    "path": "decals/stn_ee_kapsuly.webp",
+    "width": 512,
+    "height": 768,
+    "dominantColor": "#2a2642",
+    "description": "Cennik kapsuł sypialnych",
+    "bytes": 27444
+  },
+  {
+    "id": "stn_ee_peron",
+    "category": "decals",
+    "path": "decals/stn_ee_peron.webp",
+    "width": 512,
+    "height": 256,
+    "dominantColor": "#2a2c34",
+    "description": "Tabliczka remontu peronu 9½",
+    "bytes": 9188
+  },
+  {
+    "id": "stn_ee_nadia",
+    "category": "decals",
+    "path": "decals/stn_ee_nadia.webp",
+    "width": 256,
+    "height": 256,
+    "dominantColor": "#ecdcc0",
+    "description": "Notatka na skrytce 42",
+    "bytes": 7724
+  },
+  {
+    "id": "stn_ee_iskra",
+    "category": "decals",
+    "path": "decals/stn_ee_iskra.webp",
+    "width": 512,
+    "height": 256,
+    "dominantColor": "#ffbd3f",
+    "description": "Napis Iskry na automacie",
+    "bytes": 14310
+  },
+  {
+    "id": "stn_ee_automat",
+    "category": "decals",
+    "path": "decals/stn_ee_automat.webp",
+    "width": 512,
+    "height": 256,
+    "dominantColor": "#34383a",
+    "description": "Naklejka form płatności automatu",
+    "bytes": 5226
+  },
+  {
+    "id": "stn_ee_miejsce",
+    "category": "decals",
+    "path": "decals/stn_ee_miejsce.webp",
+    "width": 512,
+    "height": 256,
+    "dominantColor": "#073abe",
+    "description": "Oznaczenie miejsca w wagonie",
+    "bytes": 8114
+  },
+  {
+    "id": "stn_ee_opoznienie",
+    "category": "decals",
+    "path": "decals/stn_ee_opoznienie.webp",
+    "width": 512,
+    "height": 256,
+    "dominantColor": "#f1a005",
+    "description": "Komunikat o opóźnieniu na pylonie",
+    "bytes": 7842
+  },
+  {
+    "id": "stn_ee_bagaz",
+    "category": "decals",
+    "path": "decals/stn_ee_bagaz.webp",
+    "width": 512,
+    "height": 256,
+    "dominantColor": "#2d3338",
+    "description": "Etykieta bagażu Kurogane Arms",
+    "bytes": 7594
   }
 ]

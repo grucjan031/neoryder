@@ -7,6 +7,36 @@ import { isCityModelFile } from '../../src/render/cityModels';
 import { applyStyle } from '../../src/render/materials';
 
 const sizes = {
+  bw_stn_ticket_gate: [1.3, 1.1, 1.6],
+  bw_stn_ticket_machine: [0.9, 1.9, 0.7],
+  bw_stn_ticket_window: [2.4, 2.6, 0.5],
+  bw_stn_departure_board: [6, 2.4, 0.4],
+  bw_stn_hall_clock: [1.8, 2.6, 1.8],
+  bw_stn_bench: [2.4, 0.95, 0.7],
+  bw_stn_platform_bench: [3, 2.3, 0.9],
+  bw_stn_kiosk: [2.6, 2.7, 1.8],
+  bw_stn_milk_bar_counter: [3.6, 2.3, 1.1],
+  bw_stn_bar_table: [1.6, 1.05, 1.6],
+  bw_stn_vending: [1, 1.95, 0.8],
+  bw_stn_locker_wall: [3, 2.4, 0.6],
+  bw_stn_luggage_cart: [1.5, 1.5, 0.8],
+  bw_stn_suitcase_pile: [1.4, 1, 1],
+  bw_stn_lost_found_shelf: [2.4, 2.2, 0.6],
+  bw_stn_scanner_arch: [1.4, 2.5, 1],
+  bw_stn_queue_post_set: [2.4, 1, 0.5],
+  bw_stn_screening_booth: [2, 2.4, 2],
+  bw_stn_sleep_pods: [2.4, 2.6, 2.2],
+  bw_stn_waiting_seats: [2.6, 0.95, 0.7],
+  bw_stn_platform_pylon: [0.9, 3.4, 0.5],
+  bw_stn_seat_row: [2, 1.25, 0.6],
+  bw_stn_handrail_set: [0.5, 2.3, 2],
+  bw_stn_pendant_lamp: [0.9, 1.4, 0.9],
+  bw_stn_pendant_lamp_amber: [0.9, 1.4, 0.9],
+  bw_stn_wet_floor_set: [1.6, 0.7, 1.2],
+  bw_stn_info_totem: [0.8, 2.4, 0.4],
+  bw_elevator_cab: [2.6, 2.9, 2.6],
+  bw_elevator_shaft_door: [3, 3.2, 0.35],
+  bw_elevator_call_panel: [0.45, 1.45, 0.22],
   bw_targ_gate: [8, 6, 1],
   bw_targ_noodle_cart: [2.6, 2.5, 1.5],
   bw_targ_wok_station: [1.8, 2.1, 0.9],
@@ -65,7 +95,7 @@ it.each(Object.keys(sizes) as (keyof typeof sizes)[])(
     );
     scene.updateMatrixWorld(true);
     const box = new Box3().setFromObject(scene, true);
-    expect(box.min.y).toBeCloseTo(0, 4);
+    expect(box.min.y).toBeCloseTo(id === 'bw_elevator_cab' ? -0.08 : 0, 4);
     const center = box.getCenter(new Vector3());
     expect(Math.hypot(center.x, center.z)).toBeLessThan(0.001);
     const size = box.getSize(new Vector3()).toArray();
@@ -89,6 +119,59 @@ it.each(Object.keys(sizes) as (keyof typeof sizes)[])(
     });
     expect(names.has('mat_world')).toBe(false);
     expect([...names].sort()).toEqual(bounds[id].materials);
+    if (id === 'bw_elevator_shaft_door') {
+      for (const [name, x] of [
+        ['door_left', -0.55],
+        ['door_right', 0.55],
+      ] as const) {
+        const leaf = scene.getObjectByName(name)!;
+        expect(leaf.parent?.name).toBe(id);
+        expect(leaf.position.x).toBeCloseTo(x, 6);
+        expect(leaf.position.y).toBe(0);
+        expect(leaf.position.z).toBe(0);
+        const leafBox = new Box3().setFromObject(leaf, true);
+        expect(leafBox.min.x).toBeCloseTo(x - 0.55, 6);
+        expect(leafBox.max.x).toBeCloseTo(x + 0.55, 6);
+        leaf.removeFromParent();
+      }
+      for (const x of [-1.099, -0.55, 0, 0.55, 1.099])
+        for (const y of [0.001, 1.35, 2.699])
+          expect(
+            new Raycaster(
+              new Vector3(x, y, 1),
+              new Vector3(0, 0, -1),
+            ).intersectObject(scene),
+          ).toHaveLength(0);
+    }
+    if (id === 'bw_elevator_cab') {
+      for (const x of [-1.099, 0, 1.099]) {
+        const down = new Raycaster(
+          new Vector3(x, 0.5, -1.28),
+          new Vector3(0, -1, 0),
+        );
+        expect(down.intersectObject(scene)[0]?.point.y).toBeCloseTo(0, 6);
+        for (const y of [0.001, 1.35, 2.599]) {
+          const intoCab = new Raycaster(
+            new Vector3(x, y, -1.5),
+            new Vector3(0, 0, 1),
+            0,
+            0.29,
+          );
+          expect(intoCab.intersectObject(scene)).toHaveLength(0);
+        }
+      }
+      for (const [height, material] of [
+        [1.55, 'mat_neon_green'],
+        [1.16, 'mat_neon_amber'],
+      ] as const) {
+        const hit = new Raycaster(
+          new Vector3(0, height, -0.96),
+          new Vector3(1, 0, 0),
+        ).intersectObject(scene)[0];
+        expect(hit?.point.x).toBeCloseTo(1.041, 4);
+        expect([(hit?.object as Mesh).material].flat()[0]?.name).toBe(material);
+      }
+    }
     if (
       [
         'bw_treatment_screen',

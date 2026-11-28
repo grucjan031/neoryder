@@ -21,7 +21,7 @@ interface Internals {
   player: PlayerController;
 }
 
-it.each(['run4', 'run7'])(
+it.each(['run4', 'run7', 'run8'])(
   'gracz wjeżdża windą %s na każde piętro i wychodzi przez otwarte drzwi',
   async (id) => {
     const scene = createRoomTest(false, testRoomById(id));

@@ -1,7 +1,7 @@
 {
-  "totalBytes": 2436470,
+  "totalBytes": 3651331,
   "budgetBytes": 6000000,
-  "fileCount": 29,
+  "fileCount": 39,
   "edgeLimit255": 6.0,
   "paletteRule": "HSV: S>=0.25, V>=0.12, delta>=10/255, alpha>=16; red [0,20)/[345,360), cyan [165,200], magenta [290,345)",
   "files": [
@@ -484,6 +484,69 @@
       ]
     },
     {
+      "id": "komiks_off_carpet_tile",
+      "category": "surfaces",
+      "path": "surfaces/komiks_off_carpet_tile.webp",
+      "width": 1024,
+      "height": 1024,
+      "dominantColor": "#888888",
+      "description": "Komiksowa wykładzina z kreskowanym splotem włókien.",
+      "bytes": 326014,
+      "visiblePixels": 1048576,
+      "forbiddenPixels": {
+        "red": 0,
+        "cyan": 0,
+        "magenta": 0,
+        "keyGreen": 0
+      },
+      "edgeDifference255": [
+        5.4027,
+        5.3783
+      ]
+    },
+    {
+      "id": "komiks_off_polished_granite",
+      "category": "surfaces",
+      "path": "surfaces/komiks_off_polished_granite.webp",
+      "width": 1024,
+      "height": 1024,
+      "dominantColor": "#1c1c1c",
+      "description": "Komiksowy granit o tuszowych żyłkach i stalowych szwach między płytami.",
+      "bytes": 219246,
+      "visiblePixels": 1048576,
+      "forbiddenPixels": {
+        "red": 0,
+        "cyan": 0,
+        "magenta": 0,
+        "keyGreen": 0
+      },
+      "edgeDifference255": [
+        4.1973,
+        4.778
+      ]
+    },
+    {
+      "id": "komiks_off_wood_slat_wall",
+      "category": "surfaces",
+      "path": "surfaces/komiks_off_wood_slat_wall.webp",
+      "width": 1024,
+      "height": 1024,
+      "dominantColor": "#585858",
+      "description": "Komiksowe lamele orzechowe na filcu z kreskowanymi słojami.",
+      "bytes": 160988,
+      "visiblePixels": 1048576,
+      "forbiddenPixels": {
+        "red": 0,
+        "cyan": 0,
+        "magenta": 0,
+        "keyGreen": 0
+      },
+      "edgeDifference255": [
+        2.8916,
+        5.2493
+      ]
+    },
+    {
       "id": "komiks_med_resin_floor",
       "category": "surfaces",
       "path": "surfaces/komiks_med_resin_floor.webp",
@@ -608,7 +671,158 @@
         3.2881,
         3.8096
       ]
+    },
+    {
+      "id": "komiks_res_arch_concrete",
+      "category": "surfaces",
+      "path": "surfaces/komiks_res_arch_concrete.webp",
+      "width": 1024,
+      "height": 1024,
+      "dominantColor": "#585858",
+      "description": "Komiksowy beton architektoniczny z tuszowanymi liniami szalunku.",
+      "bytes": 30100,
+      "visiblePixels": 1048576,
+      "forbiddenPixels": {
+        "red": 0,
+        "cyan": 0,
+        "magenta": 0,
+        "keyGreen": 0
+      },
+      "edgeDifference255": [
+        1.998,
+        3.5146
+      ]
+    },
+    {
+      "id": "komiks_res_dark_walnut",
+      "category": "surfaces",
+      "path": "surfaces/komiks_res_dark_walnut.webp",
+      "width": 1024,
+      "height": 1024,
+      "dominantColor": "#1c1c1c",
+      "description": "Komiksowy parkiet z tuszowanymi słojami ciemnego orzecha.",
+      "bytes": 32734,
+      "visiblePixels": 1048576,
+      "forbiddenPixels": {
+        "red": 0,
+        "cyan": 0,
+        "magenta": 0,
+        "keyGreen": 0
+      },
+      "edgeDifference255": [
+        2.3604,
+        2.5127
+      ]
+    },
+    {
+      "id": "komiks_res_nero_marble",
+      "category": "surfaces",
+      "path": "surfaces/komiks_res_nero_marble.webp",
+      "width": 1024,
+      "height": 1024,
+      "dominantColor": "#1c1c1c",
+      "description": "Komiksowy czarny marmur z rysowanym żyłkowaniem.",
+      "bytes": 71384,
+      "visiblePixels": 1048576,
+      "forbiddenPixels": {
+        "red": 0,
+        "cyan": 0,
+        "magenta": 0,
+        "keyGreen": 0
+      },
+      "edgeDifference255": [
+        2.1315,
+        2.4222
+      ]
+    },
+    {
+      "id": "komiks_res_plush_carpet",
+      "category": "surfaces",
+      "path": "surfaces/komiks_res_plush_carpet.webp",
+      "width": 1024,
+      "height": 1024,
+      "dominantColor": "#282828",
+      "description": "Komiksowy grafitowy dywan z kreskowanym splotem.",
+      "bytes": 198100,
+      "visiblePixels": 1048576,
+      "forbiddenPixels": {
+        "red": 0,
+        "cyan": 0,
+        "magenta": 0,
+        "keyGreen": 0
+      },
+      "edgeDifference255": [
+        4.3421,
+        4.7259
+      ]
+    },
+    {
+      "id": "komiks_stn_terrazzo",
+      "category": "surfaces",
+      "path": "surfaces/komiks_stn_terrazzo.webp",
+      "width": 1024,
+      "height": 1024,
+      "dominantColor": "#575757",
+      "description": "Lastryko z mosiężnymi dylatacjami — wersja komiksowa",
+      "bytes": 81968,
+      "visiblePixels": 1048576,
+      "forbiddenPixels": {
+        "red": 0,
+        "cyan": 0,
+        "magenta": 0,
+        "keyGreen": 0
+      },
+      "edgeDifference255": [
+        2.2259,
+        2.444
+      ]
+    },
+    {
+      "id": "komiks_stn_platform_tiles",
+      "category": "surfaces",
+      "path": "surfaces/komiks_stn_platform_tiles.webp",
+      "width": 1024,
+      "height": 1024,
+      "dominantColor": "#5a5a5a",
+      "description": "Ryflowane płyty peronu — wersja komiksowa",
+      "bytes": 56684,
+      "visiblePixels": 1048576,
+      "forbiddenPixels": {
+        "red": 0,
+        "cyan": 0,
+        "magenta": 0,
+        "keyGreen": 0
+      },
+      "edgeDifference255": [
+        2.7132,
+        2.597
+      ]
+    },
+    {
+      "id": "komiks_stn_wall_tiles",
+      "category": "surfaces",
+      "path": "surfaces/komiks_stn_wall_tiles.webp",
+      "width": 1024,
+      "height": 1024,
+      "dominantColor": "#686868",
+      "description": "Podłużne kafle ścienne metra z fugą — wersja komiksowa",
+      "bytes": 34570,
+      "visiblePixels": 1048576,
+      "forbiddenPixels": {
+        "red": 0,
+        "cyan": 0,
+        "magenta": 0,
+        "keyGreen": 0
+      },
+      "edgeDifference255": [
+        1.9616,
+        1.3584
+      ]
     }
   ],
-  "errors": []
+  "errors": [
+    "komiks_res_arch_concrete: niezgodny manifest",
+    "komiks_res_nero_marble: niezgodny manifest",
+    "komiks_res_plush_carpet: niezgodny manifest"
+  ]
 }

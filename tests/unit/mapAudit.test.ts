@@ -250,9 +250,12 @@ it('raportuje osobno brakujące warstwy oprawy', () => {
 it('każda mapa ma próg błędów', () => {
   expect([...auditMaps.keys()].sort()).toEqual(Object.keys(baseline).sort());
 });
-it('run7 przechodzi audyt także bez ostrzeżeń', () => {
-  expect(auditMap(auditMaps.get('run7')!, { mapId: 'run7' })).toEqual([]);
-});
+it.each(['run7', 'run8'])(
+  '%s przechodzi audyt także bez ostrzeżeń',
+  (mapId) => {
+    expect(auditMap(auditMaps.get(mapId)!, { mapId })).toEqual([]);
+  },
+);
 it.each(Object.entries(baseline))(
   '%s mieści się w bazowej liczbie error (%i)',
   (mapId, limit) => {

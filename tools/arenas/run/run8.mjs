@@ -1,0 +1,98 @@
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { createRunRoom, R, vec } from './_runKit.mjs';
+import { createPlacer } from './_run3Kit.mjs';
+import { shell, upper, rooms } from './_run8Kit.mjs';
+import { furnish } from './_run8Rooms.mjs';
+import { dress } from './_run8Dress.mjs';
+export { shots } from './_run8Dress.mjs';
+export default function generate() {
+  const k = createRunRoom({
+    id: 'run8',
+    name: 'Stacja maglevu „Bulwar Północny”',
+    weather: 'bulwarStationNight',
+    bounds: R(-30, 30, -39, 35),
+    startX: 0,
+    exitX: 14,
+  });
+  const p = createPlacer(k);
+  shell(k);
+  upper(k);
+  furnish(k, p);
+  dress(k);
+  for (const [x, z, y = 0] of [
+    [7, 32],
+    [-26, 12],
+    [-14, 27],
+    [12, 12],
+    [28.5, 27],
+    [-6, 0],
+    [6, 11],
+    [18, -9],
+    [26, 2.5],
+    [-26, -3],
+    [-14, 1],
+    [-22, -21],
+    [22, -20],
+    [-21, -35],
+    [23, -35],
+    [20, -27],
+    [-8.5, 1, 4.8],
+    [0, -21, 4.8],
+  ]) {
+    if (!p.free(x, z, y, 0.62)) throw Error('Zajęty spawn ' + [x, z, y]);
+    k.arena.floorSpawn(vec(x, y, z));
+  }
+  k.arena.roomMeta({
+    playerSpawn: vec(0, 0, 31),
+    panoramaDropM: 30,
+    elevators: [
+      {
+        id: 'hall-gallery-lift',
+        x: 8.5,
+        z: 19,
+        width: 2.6,
+        depth: 2.6,
+        startStop: 0,
+        model: 'bw_elevator_cab',
+        stops: [
+          { y: 0, doorSide: 'n' },
+          { y: 4.8, doorSide: 'n' },
+        ],
+      },
+    ],
+    doors: [
+      ['entry', 0, 34.5],
+      ['exit', 14, -38.5],
+    ].map(([role, x, z]) => ({
+      id: role,
+      role,
+      position: vec(x, 1.5, z),
+      size: vec(4, 3, 1),
+    })),
+  });
+  k.finish({
+    points: [
+      ['A', 0, 0, 8],
+      ['B', 20, 0, -27],
+      ['C', 0, 4.8, -27],
+    ],
+    zones: rooms.map(([name, , r, , , kind]) => [name, r, kind]),
+    maxAlive: 10,
+    minSpawnDistance: 10,
+    spawnRing: { minM: 10, maxM: 24 },
+  });
+  k.arena.arenaMeta({
+    batchCellM: 40,
+    navigationCellM: 0.5,
+    navigationClearanceM: 0.4,
+    navigationMaxRiseM: 0.55,
+    navigationHeadroomM: 2.2,
+  });
+  return k.arena;
+}
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
+  generate().write(
+    fileURLToPath(
+      new URL('../../../src/data/rooms/run8.json', import.meta.url),
+    ),
+  );
