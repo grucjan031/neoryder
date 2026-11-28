@@ -13650,26 +13650,6 @@
       }
     },
     {
-      "instance": true,
-      "material": "metal",
-      "model": "bw_stn_handrail_set",
-      "position": {
-        "x": -27.45,
-        "y": 0.01,
-        "z": -28.13
-      },
-      "rotation": {
-        "x": 0,
-        "y": 1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 0.08,
-        "y": 0.02,
-        "z": 1.88
-      }
-    },
-    {
       "material": "metal",
       "position": {
         "x": -28.349999999999998,
@@ -13696,26 +13676,6 @@
         "z": 0.08
       },
       "visible": false
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "bw_stn_handrail_set",
-      "position": {
-        "x": -17.45,
-        "y": 0.01,
-        "z": -28.13
-      },
-      "rotation": {
-        "x": 0,
-        "y": 1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 0.08,
-        "y": 0.02,
-        "z": 1.88
-      }
     },
     {
       "material": "metal",
@@ -14275,26 +14235,6 @@
       }
     },
     {
-      "instance": true,
-      "material": "metal",
-      "model": "bw_stn_handrail_set",
-      "position": {
-        "x": -27.45,
-        "y": 0.01,
-        "z": -25.87
-      },
-      "rotation": {
-        "x": 0,
-        "y": 1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 0.08,
-        "y": 0.02,
-        "z": 1.88
-      }
-    },
-    {
       "material": "metal",
       "position": {
         "x": -28.349999999999998,
@@ -14321,26 +14261,6 @@
         "z": 0.08
       },
       "visible": false
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "bw_stn_handrail_set",
-      "position": {
-        "x": -17.45,
-        "y": 0.01,
-        "z": -25.87
-      },
-      "rotation": {
-        "x": 0,
-        "y": 1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 0.08,
-        "y": 0.02,
-        "z": 1.88
-      }
     },
     {
       "material": "metal",
@@ -14895,26 +14815,6 @@
       }
     },
     {
-      "instance": true,
-      "material": "metal",
-      "model": "bw_stn_handrail_set",
-      "position": {
-        "x": -7.45,
-        "y": 0.01,
-        "z": -28.13
-      },
-      "rotation": {
-        "x": 0,
-        "y": 1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 0.08,
-        "y": 0.02,
-        "z": 1.88
-      }
-    },
-    {
       "material": "metal",
       "position": {
         "x": -8.35,
@@ -14941,26 +14841,6 @@
         "z": 0.08
       },
       "visible": false
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "bw_stn_handrail_set",
-      "position": {
-        "x": 2.55,
-        "y": 0.01,
-        "z": -28.13
-      },
-      "rotation": {
-        "x": 0,
-        "y": 1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 0.08,
-        "y": 0.02,
-        "z": 1.88
-      }
     },
     {
       "material": "metal",
@@ -15496,26 +15376,6 @@
       }
     },
     {
-      "instance": true,
-      "material": "metal",
-      "model": "bw_stn_handrail_set",
-      "position": {
-        "x": -7.45,
-        "y": 0.01,
-        "z": -25.87
-      },
-      "rotation": {
-        "x": 0,
-        "y": 1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 0.08,
-        "y": 0.02,
-        "z": 1.88
-      }
-    },
-    {
       "material": "metal",
       "position": {
         "x": -8.35,
@@ -15542,26 +15402,6 @@
         "z": 0.08
       },
       "visible": false
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "bw_stn_handrail_set",
-      "position": {
-        "x": 2.55,
-        "y": 0.01,
-        "z": -25.87
-      },
-      "rotation": {
-        "x": 0,
-        "y": 1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 0.08,
-        "y": 0.02,
-        "z": 1.88
-      }
     },
     {
       "material": "metal",
@@ -16116,26 +15956,6 @@
       }
     },
     {
-      "instance": true,
-      "material": "metal",
-      "model": "bw_stn_handrail_set",
-      "position": {
-        "x": 12.55,
-        "y": 0.01,
-        "z": -28.13
-      },
-      "rotation": {
-        "x": 0,
-        "y": 1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 0.08,
-        "y": 0.02,
-        "z": 1.88
-      }
-    },
-    {
       "material": "metal",
       "position": {
         "x": 11.65,
@@ -16162,26 +15982,6 @@
         "z": 0.08
       },
       "visible": false
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "bw_stn_handrail_set",
-      "position": {
-        "x": 22.55,
-        "y": 0.01,
-        "z": -28.13
-      },
-      "rotation": {
-        "x": 0,
-        "y": 1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 0.08,
-        "y": 0.02,
-        "z": 1.88
-      }
     },
     {
       "material": "metal",
@@ -16717,26 +16517,6 @@
       }
     },
     {
-      "instance": true,
-      "material": "metal",
-      "model": "bw_stn_handrail_set",
-      "position": {
-        "x": 12.55,
-        "y": 0.01,
-        "z": -25.87
-      },
-      "rotation": {
-        "x": 0,
-        "y": 1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 0.08,
-        "y": 0.02,
-        "z": 1.88
-      }
-    },
-    {
       "material": "metal",
       "position": {
         "x": 11.65,
@@ -16763,26 +16543,6 @@
         "z": 0.08
       },
       "visible": false
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "bw_stn_handrail_set",
-      "position": {
-        "x": 22.55,
-        "y": 0.01,
-        "z": -25.87
-      },
-      "rotation": {
-        "x": 0,
-        "y": 1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 0.08,
-        "y": 0.02,
-        "z": 1.88
-      }
     },
     {
       "material": "metal",
@@ -20750,6 +20510,114 @@
         "z": 0
       },
       "yaw": 0
+    },
+    {
+      "model": "bw_stn_handrail_set",
+      "position": {
+        "x": -27.45,
+        "y": 0,
+        "z": -28.13
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
+      "model": "bw_stn_handrail_set",
+      "position": {
+        "x": -17.45,
+        "y": 0,
+        "z": -28.13
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
+      "model": "bw_stn_handrail_set",
+      "position": {
+        "x": -27.45,
+        "y": 0,
+        "z": -25.87
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
+      "model": "bw_stn_handrail_set",
+      "position": {
+        "x": -17.45,
+        "y": 0,
+        "z": -25.87
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
+      "model": "bw_stn_handrail_set",
+      "position": {
+        "x": -7.45,
+        "y": 0,
+        "z": -28.13
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
+      "model": "bw_stn_handrail_set",
+      "position": {
+        "x": 2.55,
+        "y": 0,
+        "z": -28.13
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
+      "model": "bw_stn_handrail_set",
+      "position": {
+        "x": -7.45,
+        "y": 0,
+        "z": -25.87
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
+      "model": "bw_stn_handrail_set",
+      "position": {
+        "x": 2.55,
+        "y": 0,
+        "z": -25.87
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
+      "model": "bw_stn_handrail_set",
+      "position": {
+        "x": 12.55,
+        "y": 0,
+        "z": -28.13
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
+      "model": "bw_stn_handrail_set",
+      "position": {
+        "x": 22.55,
+        "y": 0,
+        "z": -28.13
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
+      "model": "bw_stn_handrail_set",
+      "position": {
+        "x": 12.55,
+        "y": 0,
+        "z": -25.87
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
+      "model": "bw_stn_handrail_set",
+      "position": {
+        "x": 22.55,
+        "y": 0,
+        "z": -25.87
+      },
+      "yaw": 1.5707963267948966
     }
   ],
   "director": {

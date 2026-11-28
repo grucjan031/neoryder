@@ -85,11 +85,7 @@ function train(k, p) {
       for (const dx of [-7.45, 2.55]) {
         // Początek modelu leży na listwie podłogowej. Tylko słupki blokują przejście.
         const rz = -27 + s * 1.13;
-        box(k, x + dx, 0.01, rz, 0.08, 0.02, 1.88, 'metal', {
-          model: 'bw_stn_handrail_set',
-          instance: true,
-          rotation: vec(0, Q, 0),
-        });
+        k.deco('bw_stn_handrail_set', x + dx, 0, rz, Q);
         for (const off of [-0.9, 0.9])
           box(k, x + dx + off, 1.15, rz, 0.08, 2.3, 0.08, 'metal', {
             visible: false,
