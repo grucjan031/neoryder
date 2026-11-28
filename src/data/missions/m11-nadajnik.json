@@ -1,0 +1,342 @@
+{
+  "id": "m11-nadajnik",
+  "number": 11,
+  "act": 2,
+  "title": "Nadajnik",
+  "sectorId": "bulwar",
+  "level": "m11-nadajnik",
+  "requires": ["m10-archiwum"],
+  "layers": 7,
+  "summary": "Prześlij dowody Iskry na ekrany Bulwaru. Na dachu starego targu trzy węzły masztu trzymają otwarte pasmo.",
+  "enemies": ["drone", "hacker", "sniper", "gunner", "assaulter"],
+  "fixedNodes": [
+    {
+      "layer": 7,
+      "type": "combat",
+      "roomId": "combatSubstation",
+      "objectives": ["bufor", "transmisja", "zejscie-kanal"],
+      "final": true
+    }
+  ],
+  "objectives": [
+    {
+      "id": "bufor",
+      "label": "Obejdź bufor reklamowy",
+      "kind": "interact",
+      "optional": true,
+      "position": { "x": 43, "y": 0, "z": 3 },
+      "holdS": 2,
+      "unlockAfter": []
+    },
+    {
+      "id": "transmisja",
+      "label": "Uruchom nadajnik",
+      "kind": "uplink",
+      "position": { "x": 120, "y": 0.3, "z": 0 },
+      "nodes": [
+        {
+          "id": "polnocny",
+          "label": "Północny",
+          "position": { "x": 120, "y": 0.3, "z": -21 }
+        },
+        {
+          "id": "wschodni",
+          "label": "Wschodni",
+          "position": { "x": 141, "y": 0.3, "z": 2 }
+        },
+        {
+          "id": "zachodni",
+          "label": "Zachodni",
+          "position": { "x": 99, "y": 0.3, "z": 2 }
+        }
+      ],
+      "holdS": 2,
+      "durationS": 210,
+      "graceS": 20,
+      "bufferObjective": "bufor",
+      "bufferBonusS": 15,
+      "failAllDownS": 20,
+      "repairHoldS": 2,
+      "checkpoints": [0.35, 0.7],
+      "waves": [
+        { "atProgress": 0, "wave": "m11Scout" },
+        { "atProgress": 0.1, "wave": "m11HackWest" },
+        { "atProgress": 0.35, "wave": "m11Snipers" },
+        { "atProgress": 0.35, "wave": "m11HackPair" },
+        { "atProgress": 0.7, "wave": "m11Assault" }
+      ],
+      "unlockAfter": []
+    },
+    {
+      "id": "zejscie-kanal",
+      "label": "Zejdź do kanału",
+      "kind": "exit",
+      "position": { "x": 199, "y": 0, "z": 0 },
+      "holdS": 2,
+      "unlockAfter": ["transmisja"]
+    }
+  ],
+  "bonuses": [
+    {
+      "id": "obejscie",
+      "kind": "objectiveDone",
+      "label": "Obejście bufora",
+      "objective": "bufor",
+      "until": "transmisja",
+      "reward": { "data": 20 }
+    },
+    {
+      "id": "stabilnosc",
+      "kind": "uplinkStable",
+      "label": "Utrzymaj dwa czynne węzły",
+      "objective": "transmisja",
+      "maxDown": 1,
+      "reward": { "cores": 1 }
+    }
+  ],
+  "briefing": [
+    {
+      "speaker": "szron",
+      "text": "Listy Brandta i nagrania z kwarantanny leżą u nas od tygodnia. Jeśli mają coś zmienić, Bulwar musi je zobaczyć przed następną zmianą w przychodniach."
+    },
+    {
+      "speaker": "bajt",
+      "text": "Maszt nad starym targiem stoi martwy od trzech lat, ale kable dalej wiszą na tych samych rozdzielnicach co połowa tablic reklamowych w dzielnicy."
+    },
+    {
+      "speaker": "bajt",
+      "text": "Zrobiłem wczoraj obejście na głównej skrzynce, kiedy jeszcze było ciemno. Wystarczy spiąć trzy węzły na dachu i utrzymać pasmo przez niecałe cztery minuty."
+    }
+  ],
+  "debrief": [
+    {
+      "speaker": "bajt",
+      "text": "Zostawili z naszego materiału tylko jedną klatkę — dokładnie tę, gdzie na dachu błyska cyanowe ostrze. Resztę pocięli tak, że jutro połowa Bulwaru będzie zgłaszać każdego neorydera za samą sylwetkę."
+    },
+    {
+      "speaker": "mira",
+      "text": "To było, kurwa, bez sensu. Ryzykowaliśmy kanał i człowieka dla trzydziestu minut reklamy dla Orbis."
+    },
+    {
+      "speaker": "wolan",
+      "text": "Nie dla trzydziestu minut. Ten materiał był gotowy wcześniej, brakowało im tylko wiarygodnego sprawcy z ulicy. My dostarczyliśmy im twarz bez twarzy."
+    },
+    {
+      "speaker": "szron",
+      "text": "Wystarczy. Słyszeliście wszyscy. Nie wygramy z nimi na ekranach, bo ekrany należą do nich."
+    },
+    {
+      "speaker": "bajt",
+      "text": "I co teraz? Mamy udawać, że nic się nie stało?"
+    },
+    {
+      "speaker": "szron",
+      "text": "Nie. Przestajemy pisać ulotki. Następny cel leży pod kampusem na Tarasie. Dopóki Zakład Kalibracji pracuje, będą produkować kolejne Akordy bez względu na to, co ludzie myślą na dole."
+    }
+  ],
+  "radio": [
+    {
+      "trigger": "runStart",
+      "lines": [
+        {
+          "speaker": "nadia",
+          "text": "Sprawdzałam klatki schodowe od strony makaroniarza. Klapa na dach ma zerwaną plombę, a patrole Helixy po ostatnich zamieszkach trzymają się parteru."
+        },
+        { "speaker": "mira", "text": "Na ile minut tam wchodzimy?" }
+      ],
+      "priority": "story"
+    },
+    {
+      "trigger": "enterSection:klatka",
+      "lines": [
+        {
+          "speaker": "nadia",
+          "text": "Czysto na zapleczu. Na dachu wieje od rzeki, trzymaj się nisko przy kominach wentylacyjnych."
+        },
+        {
+          "speaker": "bajt",
+          "text": "Łapię twój sygnał czysto. Przed tobą łącznik między blokami — pamiętaj, że Orbis wiesza tam własne czujniki ruchu pod reklamy."
+        }
+      ],
+      "priority": "tactical"
+    },
+    {
+      "trigger": "enterSection:lacznik",
+      "lines": [
+        {
+          "speaker": "bajt",
+          "text": "Widzisz tę skrzynkę pod fioletowym neonem? Jak zrzucisz z niej pamięć bufora, ich automaty w Centrali stracą kilkanaście sekund na rozruch."
+        }
+      ],
+      "priority": "tactical"
+    },
+    {
+      "trigger": "encounter:patrol:done",
+      "lines": [
+        {
+          "speaker": "szron",
+          "text": "Orbis nie puści takiego włamania w swoją sieć bez odpowiedzi. Spodziewaj się dronów i ludzi na gzymsach, zanim licznik dobije do połowy."
+        },
+        {
+          "speaker": "bajt",
+          "text": "Paczka ma trzy megabity czystego tekstu, skany z kwarantanny i wykaz transportów z portu. Zero naszych znaków, zero namiarów na Nieckę."
+        },
+        {
+          "speaker": "mira",
+          "text": "Sprawdziłeś dwa razy, czy nie zostały jakieś nagłówki z Kamiennej?"
+        }
+      ],
+      "priority": "story"
+    },
+    {
+      "trigger": "enterSection:zaplecze",
+      "lines": [
+        {
+          "speaker": "bajt",
+          "text": "Nie jestem na etacie pierwszy tydzień, Mira."
+        },
+        {
+          "speaker": "wolan",
+          "text": "Jeśli materiał przejdzie przez otwarte pasmo, Helixa zamknie przychodnie na jeden dzień albo dwie godziny, po czym zmieni nazwy programów."
+        }
+      ],
+      "priority": "story"
+    },
+    {
+      "trigger": "encounter:agregaty:done",
+      "lines": [
+        {
+          "speaker": "szron",
+          "text": "Nie pytaliśmy o prognozę, doktor Wolan. Kurier, zbieraj sprzęt. Nadia poprowadzi cię do wejścia na dachy, potem kanał przejmuje Bajt."
+        },
+        {
+          "speaker": "nadia",
+          "text": "Jak miniesz zielony szyld za kramami, skręć w wąskie schody w lewo. Daj znać, jak zobaczysz deszcz."
+        }
+      ],
+      "priority": "story"
+    },
+    {
+      "trigger": "enterSection:maszt",
+      "lines": [
+        {
+          "speaker": "bajt",
+          "text": "Jest. Stara kratownica na środku, trzy węzły rozstawione po krawędziach. Podłącz główną konsolę i nie odchodź daleko od kładek."
+        }
+      ],
+      "priority": "tactical"
+    },
+    {
+      "trigger": "uplink:*:down",
+      "lines": [
+        {
+          "speaker": "mira",
+          "text": "Jak któryś węzeł zgaśnie na czerwono, nie czekaj, aż spali pozostałe. Skocz do skrzynki i postaw go z powrotem."
+        }
+      ],
+      "priority": "tactical"
+    },
+    {
+      "trigger": "objective:transmisja:started",
+      "lines": [
+        {
+          "speaker": "bajt",
+          "text": "Poszło. Ekrany nad targiem właśnie mignęły. Ludzie na dole patrzą w górę."
+        },
+        {
+          "speaker": "szron",
+          "text": "Dwadzieścia sekund spokoju i zacznie się nalot. Obserwuj skraj dachu."
+        }
+      ],
+      "priority": "tactical"
+    },
+    {
+      "trigger": "objective:transmisja:progress:35",
+      "lines": [
+        {
+          "speaker": "bajt",
+          "text": "Cholera, wykryli wpięcie! Dwa drony-hakerzy lecą prosto na Węzeł Zachodni — zdejmuj je pierwsze, inaczej odetną paczkę w locie."
+        },
+        {
+          "speaker": "szron",
+          "text": "Z prawej strony masz jeszcze snajperów na sąsiednim gzymsie. Nie stój w jednym miejscu przy skrzynkach."
+        }
+      ],
+      "priority": "tactical"
+    },
+    {
+      "trigger": "objective:transmisja:progress:70",
+      "lines": [
+        {
+          "speaker": "bajt",
+          "text": "Siedemdziesiąt procent! Przepchnęliśmy już cały wykaz z Odlewni i nagrania z zablokowanego bloku."
+        },
+        {
+          "speaker": "mira",
+          "text": "Wytrzymaj jeszcze minutę, Kurier. Zbliża się desant z górnej śluzy, idą, skurwiele, wprost na środek dachu."
+        },
+        {
+          "speaker": "bajt",
+          "text": "Trzymam przepustowość na maksa, nie daj im położyć wszystkich trzech węzłów naraz!"
+        }
+      ],
+      "priority": "tactical"
+    },
+    {
+      "trigger": "objective:transmisja:done",
+      "lines": [
+        {
+          "speaker": "bajt",
+          "text": "Sto procent! Zamknąłem pętlę i spaliłem końcówkę na maszcie, żeby nie cofnęli śladu."
+        },
+        {
+          "speaker": "szron",
+          "text": "Dobra robota. Schodź z dachu w stronę dolnego pasażu, zanim zamkną klatki schodowe od dołu."
+        }
+      ],
+      "priority": "tactical"
+    },
+    {
+      "trigger": "enterSection:plac",
+      "lines": [
+        {
+          "speaker": "nadia",
+          "text": "Kurier... jesteś już pod ekranem na placu? Spójrz w górę."
+        },
+        {
+          "speaker": "bajt",
+          "text": "Co jest? Przecież u nas sygnał poszedł czysto, mam potwierdzenie z dwunastu węzłów."
+        },
+        {
+          "speaker": "nadia",
+          "text": "Patrzcie. To nie jest nasza taśma. Zrobili z tego napad na przychodnię. Wycięli płonące kontenery z Hut i podłożyli pod to ujęcia z ulicy."
+        },
+        {
+          "speaker": "bajt",
+          "text": "Pół godziny, kurwa... Przecież tyle trwa samo zgranie surowego pliku, nie montaż z lektorem!"
+        },
+        {
+          "speaker": "szron",
+          "text": "Zostaw ekran. Przy kracie zejścia masz mały terminal, zaświecił się na czysto."
+        },
+        {
+          "speaker": "bajt",
+          "text": "To nie automat... Podpis systemowy z Korony. Wiktor Sarnecki. „Dziękujemy za materiał.”"
+        },
+        {
+          "speaker": "szron",
+          "text": "Wracaj do kanału, Kurier. Nic tu po nas."
+        }
+      ],
+      "priority": "tactical"
+    }
+  ],
+  "hints": [
+    {
+      "id": "naprawa",
+      "trigger": "uplink:*:down",
+      "text": "Przytrzymaj [E] — napraw węzeł"
+    }
+  ],
+  "rewards": { "firstClear": { "data": 95, "cores": 1 } }
+}

@@ -6,6 +6,9 @@ import { Health } from '../combat/damage';
 import type { Enemy, EnemyDependencies } from '../enemies/types';
 import { CollisionGroup, interactionGroups } from '../physics';
 import { RailPayload, saboteurFocus } from '../world/railPayload';
+import { Uplink, type UplinkObjective } from '../world/uplink';
+import { UplinkView, terminalMessage } from './uplinkView';
+import { isOptional } from '../world/missionSchema';
 import { PayloadView, EscortNpcView } from './prototypeViews';
 import { lerpPose } from './prototypeScene';
 import { PrototypeHud } from '../ui/prototypeHud';
@@ -75,6 +78,9 @@ export class MissionScene implements Scene {
   private snapshot!: MissionSave & { kills: number };
   private room?: RoomScene;
   private payloadRoom?: PayloadMissionRoom;
+  private uplinkRoom?: UplinkMissionRoom;
+  private terminal?: ReturnType<typeof terminalMessage>;
+  private firstDown = false;
   private radio?: MissionRadio;
   private hints?: MissionHints;
   private hintPanel?: MissionHintPanel;
@@ -223,7 +229,9 @@ export class MissionScene implements Scene {
       ? PayloadMissionRoom
       : definition.objectives.some((o) => o.kind === 'subdue')
         ? SubdueMissionRoom
-        : RoomScene;
+        : definition.objectives.some((o) => o.kind === 'uplink')
+          ? UplinkMissionRoom
+          : RoomScene;
     this.room = new Room(
       { ...this.level, doors: [] },
       combat,
@@ -247,6 +255,7 @@ export class MissionScene implements Scene {
         manualEncounter: true,
         loadModels: this.options.loadModels ?? true,
         staticCellSize: ctx.tuning.level.staticCellSizeM,
+        staticTriangleBudget: ctx.tuning.arena.batchTriangleBudget,
         linearMission: {
           definition: this.positionedMission(),
           order: this.level.objectiveOrder,
@@ -266,7 +275,13 @@ export class MissionScene implements Scene {
           this.signal(trigger);
           if (trigger.endsWith(':done')) {
             this.persist();
-            if (trigger === 'objective:exit:done') this.finishPending = true;
+            if (
+              definition.objectives.some(
+                (o) =>
+                  o.kind === 'exit' && trigger === `objective:${o.id}:done`,
+              )
+            )
+              this.finishPending = true;
           }
         },
       },
@@ -282,7 +297,18 @@ export class MissionScene implements Scene {
     }
     const checkpoint = this.currentCheckpoint();
     const objectives = this.room.objectiveModel()!;
+    objectives.optionalAvailable = (o) => {
+      const section = this.level.sections.find((s) =>
+        insideLevelZone(this.level.objectivePositions[o.id]!, s.zone),
+      );
+      return (
+        !section ||
+        insideLevelZone(this.room!.playerSnapshot().position, section.zone)
+      );
+    };
     objectives.canComplete = (objective) =>
+      (objective.kind !== 'uplink' ||
+        this.uplinkRoom?.uplink.state === 'done') &&
       (!(this.room instanceof SubdueMissionRoom) ||
         this.room.canCompleteCapture(objective)) &&
       this.runtime.satisfied(
@@ -304,6 +330,45 @@ export class MissionScene implements Scene {
       )?.append(this.chaseClock);
     }
     this.room.resetLevelCombat(checkpoint.position, checkpoint.yawDeg);
+    if (this.room instanceof UplinkMissionRoom) {
+      this.uplinkRoom = this.room;
+      const o = objectives.mission.objectives.find(
+        (o): o is UplinkObjective => o.kind === 'uplink',
+      )!;
+      this.room.initUplink(
+        o,
+        () => this.sections.has('maszt'),
+        (trigger) => {
+          if (trigger === `objective:${o.id}:done`) {
+            objectives.done(o.id);
+            return;
+          }
+          if (trigger.endsWith(':down')) {
+            for (const b of definition.bonuses ?? [])
+              if (
+                b.kind === 'uplinkStable' &&
+                b.objective === o.id &&
+                this.uplinkRoom!.uplink.maxDownAtOnce > b.maxDown
+              )
+                this.runtime.bonusStates[b.id] = 'failed';
+            if (!this.firstDown) {
+              this.firstDown = true;
+              this.signal('uplink:*:down');
+            }
+          }
+          this.signal(trigger);
+        },
+        (key) => this.pendingReinforcements.add(key),
+      );
+      this.restoreUplink();
+    }
+    if (this.level.terminalMessage && typeof document !== 'undefined') {
+      this.terminal = terminalMessage(
+        this.level.terminalMessage.position,
+        this.level.terminalMessage.text,
+      );
+      if (this.terminal) three.add(this.terminal.mesh);
+    }
     for (const npc of this.level.objectiveNpcs ?? []) {
       const t = ctx.tuning.player;
       const view = new EscortNpcView(
@@ -343,7 +408,11 @@ export class MissionScene implements Scene {
         if (this.runtime.raisedAlarms.has(groupId)) return;
         this.runtime.raisedAlarms.add(groupId);
         for (const b of definition.bonuses ?? [])
-          if (b.alarmGroup === groupId && !this.runtime.bonusStates[b.id])
+          if (
+            b.kind === 'noAlarm' &&
+            b.alarmGroup === groupId &&
+            !this.runtime.bonusStates[b.id]
+          )
             this.runtime.bonusStates[b.id] = 'failed';
         this.signal(`alarm:${groupId}`, this.scriptedAlarm === groupId);
       }),
@@ -384,7 +453,18 @@ export class MissionScene implements Scene {
     const [, id, action, percent] = trigger.split(':');
     if (action === 'done') {
       for (const b of this.definition.bonuses ?? []) {
-        if (b.until !== id || this.runtime.bonusStates[b.id]) continue;
+        if (
+          (b.kind === 'uplinkStable' ? b.objective : b.until) !== id ||
+          this.runtime.bonusStates[b.id]
+        )
+          continue;
+        if (
+          b.kind === 'objectiveDone' &&
+          this.objectives()[b.objective] !== 'done'
+        ) {
+          this.runtime.bonusStates[b.id] = 'failed';
+          continue;
+        }
         this.runtime.bonusStates[b.id] = 'done';
         this.signal(`bonus:${b.id}:done`);
       }
@@ -466,6 +546,12 @@ export class MissionScene implements Scene {
       encounter: this.level.encounters,
       checkpoint: this.level.checkpoints,
       objective: this.definition.objectives,
+      uplink: [
+        { id: '*' },
+        ...this.definition.objectives.flatMap((o) =>
+          o.kind === 'uplink' ? o.nodes : [],
+        ),
+      ],
       bonus: this.definition.bonuses ?? [],
       alarm: this.level.encounters.flatMap((e) =>
         e.stealth ? [{ id: e.stealth.alarmGroup ?? e.id }] : [],
@@ -496,13 +582,11 @@ export class MissionScene implements Scene {
       throw new Error('Niezgodne cele zapisu.');
     if (
       this.snapshot.completed &&
-      this.level.objectiveOrder.some(
-        (id) => this.snapshot.objectives[id] !== 'done',
-      )
+      this.requiredIds().some((id) => this.snapshot.objectives[id] !== 'done')
     )
       throw new Error('Ukończony zapis ma niewykonane cele.');
     let pending = false;
-    for (const id of this.level.objectiveOrder) {
+    for (const id of this.requiredIds()) {
       if (this.snapshot.objectives[id] !== 'done') pending = true;
       else if (pending)
         throw new Error('Nieprawidłowa kolejność zapisanych celów.');
@@ -517,6 +601,7 @@ export class MissionScene implements Scene {
         this.level.objectiveOrder.indexOf(b.id),
     );
     for (const objective of mission.objectives) {
+      if (isOptional(objective)) objective.label += ' (opcjonalnie)';
       const position = this.level.objectivePositions[objective.id]!;
       if ('position' in objective) objective.position = position;
       if (objective.kind === 'pickup') {
@@ -538,6 +623,33 @@ export class MissionScene implements Scene {
   }
   private objectives() {
     return this.room?.objectiveModel()?.objectives ?? this.snapshot.objectives;
+  }
+  private requiredIds() {
+    return this.level.objectiveOrder.filter(
+      (id) => !isOptional(this.definition.objectives.find((o) => o.id === id)),
+    );
+  }
+  private restoreUplink() {
+    const room = this.uplinkRoom;
+    if (!room) return;
+    const o = room.uplink.objective;
+    const progress =
+      this.objectives()[o.id] === 'done'
+        ? 1
+        : (this.currentCheckpoint().uplinkCheckpoint?.progress ?? 0);
+    const failed = (this.definition.bonuses ?? []).filter(
+      (b) =>
+        b.kind === 'uplinkStable' &&
+        b.objective === o.id &&
+        this.runtime.bonusStates[b.id] === 'failed',
+    );
+    room.restore(
+      progress,
+      Math.max(
+        0,
+        ...failed.map((b) => (b.kind === 'uplinkStable' ? b.maxDown + 1 : 0)),
+      ),
+    );
   }
 
   private persist(): void {
@@ -604,7 +716,8 @@ export class MissionScene implements Scene {
             marked = 0;
           }
           const assault =
-            marked < (encounter.saboteurs ?? 0) && this.payloadRoom;
+            marked < (encounter.saboteurs ?? 0) &&
+            (this.payloadRoom ?? this.uplinkRoom);
           const groupId = encounter.stealth?.alarmGroup ?? encounter.id;
           const station = encounter.stealth?.patrols?.find(
             (p) => p.enemy === enemy,
@@ -701,6 +814,7 @@ export class MissionScene implements Scene {
     this.room!.resetLevelCombat(point.position, point.yawDeg);
     this.room!.objectiveModel()?.resetTimers();
     this.payloadRoom?.restorePayload(point.payloadDistanceM!);
+    this.restoreUplink();
     this.state = 'playing';
     this.updateGates();
     this.persist();
@@ -723,7 +837,8 @@ export class MissionScene implements Scene {
       if (
         this.definition.objectives.some(
           (o) =>
-            o.kind === 'subdue' && o.id === this.room!.objectiveModel()!.failed,
+            (o.kind === 'subdue' || o.kind === 'uplink') &&
+            o.id === this.room!.objectiveModel()!.failed,
         )
       ) {
         this.failPayload();
@@ -810,7 +925,10 @@ export class MissionScene implements Scene {
         this.runtime.satisfied(point.after, this.objectives()) &&
         (!this.payloadRoom ||
           this.payloadRoom.payload.distanceM >= point.payloadDistanceM!) &&
-        insideLevelZone(position, point.zone)
+        (point.uplinkCheckpoint
+          ? (this.uplinkRoom?.uplink.progress ?? 0) >=
+            point.uplinkCheckpoint.progress
+          : insideLevelZone(position, point.zone))
       )
         this.checkpoint(point.id);
     }
@@ -922,16 +1040,24 @@ export class MissionScene implements Scene {
       };
       const result = meta.applyRun(summary, this.snapshot.attemptId);
       const bonuses = (this.definition.bonuses ?? []).map((b) => ({
-        label: b.label,
+        label: b.reward.cores
+          ? `${b.label} (+${b.reward.cores} rdzeń)`
+          : b.label,
         done: this.runtime.bonusStates[b.id] === 'done',
-        data: this.runtime.bonusStates[b.id] === 'done' ? b.reward.data : 0,
+        data:
+          this.runtime.bonusStates[b.id] === 'done' ? (b.reward.data ?? 0) : 0,
+        cores:
+          this.runtime.bonusStates[b.id] === 'done' ? (b.reward.cores ?? 0) : 0,
       }));
       const extra = bonuses.reduce((sum, b) => sum + b.data, 0);
+      const cores = bonuses.reduce((sum, b) => sum + b.cores, 0);
       let settled = meta;
-      if (result.applied && extra > 0) {
+      if (result.applied && (extra > 0 || cores > 0)) {
         const state = meta.serialize();
         state.data += extra;
         state.lastRuns[0]!.rewards.data += extra;
+        state.cores += cores;
+        state.lastRuns[0]!.rewards.cores += cores;
         settled = MetaManager.restore(state);
       }
       await saveMetaManager(this.store, settled);
@@ -1068,6 +1194,42 @@ export class MissionScene implements Scene {
         return 'Spotkania ukończone.';
       },
     );
+    if (this.uplinkRoom) {
+      const u = this.uplinkRoom.uplink;
+      register('uplink status', 'uplink status — stan transmisji', () =>
+        JSON.stringify({
+          state: u.state,
+          progress: u.progress,
+          nodes: u.nodes,
+          maxDownAtOnce: u.maxDownAtOnce,
+          graceRemainingS: u.graceRemainingS,
+        }),
+      );
+      register('uplink down', 'uplink down <id>', (args) => {
+        if (
+          this.state !== 'playing' ||
+          u.state !== 'running' ||
+          !u.nodes.some((n) => n.id === args[0])
+        )
+          return 'Węzeł niedostępny.';
+        u.damage(args[0]!, u.tuning.nodeHp);
+        return 'Węzeł wyłączony.';
+      });
+      register('uplink skip', 'uplink skip <0-1>', (args) => {
+        const value = Number(args[0]);
+        if (
+          this.state !== 'playing' ||
+          u.state !== 'running' ||
+          !Number.isFinite(value) ||
+          value < u.progress ||
+          value > 1
+        )
+          return 'Nieprawidłowy postęp.';
+        u.graceRemainingS = 0;
+        u.advance(value);
+        return 'Zmieniono postęp.';
+      });
+    }
     if (this.payloadRoom) {
       register(
         'payload saboteurs',
@@ -1166,6 +1328,7 @@ export class MissionScene implements Scene {
     this.direction?.dispose();
     this.chaseClock?.remove();
     for (const view of this.objectiveNpcs) view.dispose();
+    this.terminal?.dispose();
     this.disposeSummary?.();
   }
 }
@@ -1313,6 +1476,211 @@ class SubdueMissionRoom extends RoomScene {
 }
 
 /** Adapter prototypu do hosta misji; wspólny RoomScene pozostaje bez zmian. */
+class UplinkMissionRoom extends RoomScene {
+  uplink!: Uplink;
+  private receivers = new Map<
+    string,
+    { id: EntityId; health: Health; collider: Collider; view: UplinkView }
+  >();
+  private saboteurs = new Map<EntityId, { until: number }>();
+  private clockS = 0;
+  private offHit?: () => void;
+  private uplinkHud?: PrototypeHud;
+  private enteredArena?: () => boolean;
+
+  initUplink(
+    o: UplinkObjective,
+    enteredArena: () => boolean,
+    signal: (trigger: string) => void,
+    reinforce: (key: string) => void,
+  ) {
+    const t = this.ctx.tuning.missions.uplink;
+    this.enteredArena = enteredArena;
+    this.uplink = new Uplink(o, t, {
+      signal,
+      reinforce: (_wave, key) => reinforce(key),
+    });
+    for (const node of o.nodes) {
+      const id = this.entities.create('uplinkNode', 'neutral');
+      const health = new Health(() => t.nodeHp);
+      this.damage.register(id, health, {
+        guard: (info) =>
+          this.uplink.state === 'running' &&
+          info.source !== null &&
+          this.entities.team(info.source) === 'enemy'
+            ? info.tags.includes('#hack')
+              ? 1
+              : t.enemyDamageScale
+            : 0,
+      });
+      const p = node.position;
+      const collider = this.world.createCollider(
+        this.rapier.ColliderDesc.cuboid(0.68, 0.9, 0.45)
+          .setTranslation(p.x, p.y + 0.9, p.z)
+          .setCollisionGroups(
+            interactionGroups(
+              CollisionGroup.Player,
+              CollisionGroup.EnemyProjectile | CollisionGroup.Enemy,
+            ),
+          ),
+      );
+      this.hurtboxes.add(id, collider);
+      this.entities.bindCollider(id, collider.handle);
+      const view = new UplinkView(p, node.label.charAt(0), o.position);
+      this.root.add(view.root);
+      this.receivers.set(node.id, { id, health, collider, view });
+    }
+    this.offHit = this.ctx.bus.on(
+      'damage_dealt',
+      ({ source, target, amount }) => {
+        if (source === this.playerId && amount > 0) {
+          const role = this.saboteurs.get(target);
+          if (role)
+            role.until = this.clockS + this.ctx.tuning.missions.saboteurAggroS;
+        }
+        for (const [key, r] of this.receivers)
+          if (r.id === target) this.uplink.damage(key, amount);
+      },
+    );
+  }
+  restore(progress: number, maxDown: number) {
+    this.saboteurs.clear();
+    this.uplink.restore(progress, maxDown);
+    this.syncNodes();
+  }
+  markSaboteur(id: EntityId) {
+    this.saboteurs.set(id, { until: 0 });
+  }
+  protected override enemyTarget(
+    enemy: { id: EntityId | null; position: Vec3 },
+    player: ReturnType<EnemyDependencies['getTarget']>,
+  ) {
+    const role = enemy.id === null ? undefined : this.saboteurs.get(enemy.id);
+    if (role && this.uplink?.state === 'running') {
+      const distance = (p: Vec3) =>
+        Math.hypot(enemy.position.x - p.x, enemy.position.z - p.z);
+      const node = this.uplink.nodes
+        .filter((n) => n.state === 'up')
+        .sort((a, b) => distance(a.position) - distance(b.position))[0];
+      if (node) {
+        // saboteurFocus odczytuje tylko pozycję i znacznik końca celu.
+        const target = {
+          position: node.position,
+          finished: false,
+        } satisfies Pick<RailPayload, 'position' | 'finished'>;
+        const tuning = this.ctx.tuning.missions;
+        const focus = saboteurFocus(
+          role,
+          this.clockS,
+          enemy.position,
+          player?.position,
+          target as RailPayload,
+          { ...tuning, saboteurRangeM: tuning.uplink.saboteurRangeM },
+        );
+        if (focus === 'wagon') {
+          const r = this.receivers.get(node.id)!;
+          return { id: r.id, position: r.collider.translation() };
+        }
+        if (focus === 'gracz') return player;
+      }
+    }
+    return super.enemyTarget(enemy, player);
+  }
+  private syncNodes() {
+    for (const node of this.uplink.nodes) {
+      const r = this.receivers.get(node.id)!;
+      r.health.set(node.hp);
+      r.view.update(node.hp / this.uplink.tuning.nodeHp);
+      r.collider.setEnabled(node.state === 'up');
+    }
+  }
+  override step(dt: number, input: InputSnapshot) {
+    const u = this.uplink;
+    if (!u) {
+      super.step(dt, input);
+      return;
+    }
+    const o = u.objective,
+      model = this.objectiveModel()!;
+    const p = this.player.getState().position;
+    const radius = this.ctx.tuning.mission.zoneRadiusM;
+    const nearConsole =
+      Math.hypot(p.x - o.position.x, p.y - o.position.y, p.z - o.position.z) <=
+      radius;
+    const interaction =
+      (nearConsole && (u.state === 'idle' || u.state === 'starting')) ||
+      !!u.nearRepair(p);
+    const withoutPower = (actions: InputSnapshot['held']) =>
+      new Set([...actions].filter((a) => a !== 'power2'));
+    super.step(
+      dt,
+      interaction
+        ? {
+            ...input,
+            held: withoutPower(input.held),
+            pressed: withoutPower(input.pressed),
+            released: withoutPower(input.released),
+          }
+        : input,
+    );
+    if (dt <= 0) return;
+    this.clockS += dt;
+    if (model.unlocked(o) && model.objectives[o.id] !== 'done') {
+      u.step(
+        dt,
+        this.player.getState().position,
+        input.held.has('power2'),
+        !!o.bufferObjective && model.objectives[o.bufferObjective] === 'done',
+        radius,
+      );
+      model.progress[o.id] = u.progress;
+      if (u.state === 'failed') model.failed = o.id;
+    }
+    this.syncNodes();
+    if (
+      u.state === 'done' ||
+      (!this.enteredArena?.() && u.state !== 'running')
+    ) {
+      this.uplinkHud?.dispose();
+      this.uplinkHud = undefined;
+      return;
+    }
+    if (typeof document !== 'undefined')
+      this.uplinkHud ??= new PrototypeHud(
+        document.querySelector<HTMLElement>('.mission-hud') ?? document.body,
+      );
+    const active = u.nodes.filter((n) => n.state === 'up').length;
+    this.uplinkHud?.update({
+      title: 'Nadajnik',
+      detail: u.nodes
+        .map((n) => n.label[0] + (n.state === 'up' ? ' ✓' : ' ✗'))
+        .join('   '),
+      status: u.nearRepair(p)
+        ? 'Przytrzymaj [E] — napraw węzeł'
+        : nearConsole && (u.state === 'idle' || u.state === 'starting')
+          ? 'Przytrzymaj [E] — uruchom transmisję'
+          : '',
+      hp: { label: 'Aktywne węzły', current: active, max: u.nodes.length },
+      bar: {
+        label: `Przesył · ${Math.floor(u.progress * 100)}%`,
+        value: u.progress,
+      },
+      outcome: null,
+    });
+  }
+  override dispose() {
+    this.offHit?.();
+    this.uplinkHud?.dispose();
+    for (const r of this.receivers.values()) {
+      r.view.dispose();
+      this.hurtboxes.removeEntity(r.id);
+      this.damage.unregister(r.id);
+      this.entities.destroy(r.id);
+    }
+    super.dispose();
+  }
+}
+
 class PayloadMissionRoom extends RoomScene {
   private readonly saboteurs = new Map<
     EntityId,

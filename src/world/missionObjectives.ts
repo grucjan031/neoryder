@@ -1,4 +1,5 @@
 import type { Vec3 } from '../core/math';
+import { isOptional } from './missionSchema';
 import type { RunState } from '../core/runTypes';
 import type { MissionDefinition, MissionObjective } from './missionSchema';
 
@@ -18,6 +19,7 @@ export class MissionObjectives {
   failed: string | null = null;
   /** Host może blokować ukończenie (np. osłoną), zachowując widoczny kierunek celu. */
   canComplete: (objective: MissionObjective) => boolean = () => true;
+  optionalAvailable: (objective: MissionObjective) => boolean = () => true;
   private readonly pauseAnnounced = new Set<string>();
   private readonly started = new Set<string>();
   constructor(
@@ -57,24 +59,30 @@ export class MissionObjectives {
     };
   }
   unlocked(objective: MissionObjective): boolean {
+    if (isOptional(objective) && !this.optionalAvailable(objective))
+      return false;
     if (this.sequence) {
       const index = this.sequence.indexOf(objective.id);
       if (
         index < 0 ||
-        this.sequence
-          .slice(0, index)
-          .some((id) => this.objectives[id] !== 'done')
+        this.sequence.slice(0, index).some((id) => !this.satisfied(id))
       )
         return false;
     }
     return objective.kind === 'pickup'
       ? this.objectives[objective.spawnAfter] === 'done'
-      : objective.kind === 'exit' || objective.kind === 'interact'
-        ? objective.unlockAfter.every((id) => this.objectives[id] === 'done')
+      : 'unlockAfter' in objective
+        ? objective.unlockAfter.every((id) => this.satisfied(id))
         : true;
   }
+  private satisfied(id: string): boolean {
+    return (
+      this.objectives[id] === 'done' ||
+      isOptional(this.mission.objectives.find((o) => o.id === id))
+    );
+  }
   get complete(): boolean {
-    return this.ids.every((id) => this.objectives[id] === 'done');
+    return this.ids.every((id) => this.satisfied(id));
   }
   done(id: string): boolean {
     const objective = this.mission.objectives.find((o) => o.id === id);
@@ -93,7 +101,10 @@ export class MissionObjectives {
     delete this.remainingS[id];
     if (objective.kind === 'sabotage') this.hooks.explode(objective);
     this.hooks.signal(`objective:${id}:done`);
-    if (this.mission.objectives.every((o) => this.objectives[o.id] === 'done'))
+    if (
+      !isOptional(objective) &&
+      this.mission.objectives.every((o) => this.satisfied(o.id))
+    )
       this.hooks.signal('objectivesDone');
     return true;
   }
@@ -121,6 +132,7 @@ export class MissionObjectives {
     }
     for (const objective of this.mission.objectives) {
       const { id } = objective;
+      if (objective.kind === 'uplink') continue;
       if (
         !this.ids.includes(id) ||
         this.objectives[id] === 'done' ||

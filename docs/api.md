@@ -2727,3 +2727,27 @@ do wspólnej puli `CityLights` (bez zwiększenia limitu) i aktualizuje emisję.
 `AudioSystem.setFusionReactors(positions | null)` ustawia niezależne od pogody,
 proceduralne źródła buczenia; wspólny kontekst, master/SFX, pauza i odblokowanie
 audio pozostają w `AudioSystem`. Źródła mają tłumienie i panoramę względem słuchacza.
+
+## Nadajnik (M11)
+
+Cel liniowy `uplink` ma konsolę, trzy nazwane węzły, czas startu i naprawy,
+czas transmisji, okres ochronny i limit jednoczesnej awarii. Symulacja
+`Uplink` przyjmuje pozycję, stan przytrzymania i krok czasu, a przez
+`damage(nodeId, amount)` przyjmuje trafienia. Zgłasza standardowe sygnały
+celu i `uplink:<nodeId>:down|up`. Spotkania posiłków używają kluczy
+`<cel>:<indeks>`. Pole `interact.optional` wyłącza cel z wymaganej kolejności.
+Premie `objectiveDone` i `uplinkStable` przyznają Dane lub Rdzenie.
+
+| Pole celu `uplink` | Znaczenie |
+| --- | --- |
+| `position`, `holdS`, `unlockAfter` | Pozycja konsoli, czas ciągłego przytrzymania i wymagane cele. |
+| `nodes` | Dokładnie trzy obiekty z unikalnym `id`, etykietą `label` i pozycją `position`. |
+| `durationS`, `repairHoldS`, `failAllDownS` | Czas transmisji z trzema węzłami, czas naprawy i granica przeciążenia. |
+| `graceS`, `bufferObjective?`, `bufferBonusS?` | Czas wolny od fal oraz jego jednorazowe wydłużenie za bufor ukończony przed startem. Przesył działa w okresie ochronnym. |
+| `waves?`, `checkpoints?` | Wpisy `{atProgress, wave}` i rosnące ułamki postępu. Spotkania na tym samym progu mogą mieć różne pozycje i wysokości spawnu. |
+
+`objective:<id>:progress:0…100` sygnalizuje kolejne całkowite procenty.
+Przy pierwszym wyłączeniu host zgłasza też `uplink:*:down` do radia i wskazówek.
+Premia `objectiveDone` sprawdza opcjonalny `objective` w chwili ukończenia
+`until`. Premia `uplinkStable` przepada po przekroczeniu `maxDown` równoczesnych
+awarii wskazanego nadajnika. Obie korzystają z `reward: { data?, cores? }`.

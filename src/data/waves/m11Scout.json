@@ -1,0 +1,11 @@
+{
+  "id": "m11Scout",
+  "maxAlive": 4,
+  "firstBreakS": 0,
+  "breakS": 0,
+  "minSpawnDistance": 2,
+  "spawnPoints": [{ "x": 108, "z": -10 }],
+  "waves": [
+    { "spawnIntervalS": 0.55, "groups": [{ "enemy": "drone", "count": 4 }] }
+  ]
+}

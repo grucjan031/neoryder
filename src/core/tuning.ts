@@ -105,6 +105,13 @@ export const tuning = {
     },
   },
   missions: {
+    uplink: {
+      nodeHp: 16,
+      enemyDamageScale: 0.015,
+      repairRadiusM: 2,
+      saboteurRangeM: 40,
+      rates: [0, 0.4, 0.7, 1],
+    },
     saboteurRangeM: 28,
     saboteurPlayerAggroM: 5,
     saboteurAggroS: 4,
