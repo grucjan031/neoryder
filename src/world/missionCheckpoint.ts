@@ -11,6 +11,13 @@ export const missionCheckpointSchema = z.object({
   completedEncounters: z.array(z.string()),
   raisedAlarms: z.array(z.string()).optional(),
   bonusStates: z.record(z.string(), z.enum(['done', 'failed'])).optional(),
+  countdown: z
+    .object({
+      id: z.string(),
+      remainingS: z.number().finite().nonnegative(),
+      running: z.boolean(),
+    })
+    .optional(),
   elapsedS: z.number().finite().nonnegative(),
   kills: z.number().int().nonnegative().optional(),
   completed: z.boolean(),

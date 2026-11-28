@@ -1,0 +1,409 @@
+{
+  "id": "m12-sluza",
+  "number": 12,
+  "title": "Śluza",
+  "summary": "Przejdź oczyszczalnię pod Tarasem i otwórz obejście do Zakładu Kalibracji.",
+  "act": 2,
+  "sectorId": "kurogane",
+  "level": "m12-sluza",
+  "requires": ["m11-nadajnik"],
+  "layers": 6,
+  "enemies": ["turret", "drone", "gunner", "assaulter"],
+  "fixedNodes": [
+    {
+      "layer": 6,
+      "type": "combat",
+      "roomId": "combatCorridor",
+      "objectives": [
+        "filtr-lewy",
+        "filtr-drugi",
+        "grodz-1",
+        "pompa-lewa",
+        "pompa-prawa",
+        "terminal-dyzurow",
+        "grodz-2",
+        "grodz-3",
+        "zamek",
+        "exit"
+      ],
+      "final": true
+    }
+  ],
+  "objectives": [
+    {
+      "id": "filtr-lewy",
+      "kind": "interact",
+      "label": "Odetnij pierwszą barierę",
+      "position": { "x": 32, "y": 0, "z": -6 },
+      "holdS": 2,
+      "unlockAfter": [],
+      "optional": true,
+      "disablesHazards": ["laser-f1"]
+    },
+    {
+      "id": "filtr-drugi",
+      "kind": "interact",
+      "label": "Odetnij drugą barierę",
+      "position": { "x": 49, "y": 0, "z": -6 },
+      "holdS": 2,
+      "unlockAfter": [],
+      "optional": true,
+      "disablesHazards": ["laser-f2"]
+    },
+    {
+      "id": "grodz-1",
+      "kind": "interact",
+      "label": "Otwórz pierwszą gródź",
+      "position": { "x": 106, "y": 2.4, "z": -3 },
+      "holdS": 2,
+      "unlockAfter": []
+    },
+    {
+      "id": "pompa-lewa",
+      "kind": "interact",
+      "label": "Odetnij tor wlotowy",
+      "position": { "x": 184, "y": 0, "z": -7 },
+      "holdS": 2,
+      "unlockAfter": ["grodz-1"],
+      "optional": true,
+      "disablesHazards": ["laser-b1"]
+    },
+    {
+      "id": "pompa-prawa",
+      "kind": "interact",
+      "label": "Odetnij tor tłoczny",
+      "position": { "x": 204, "y": 2.4, "z": -6 },
+      "holdS": 2,
+      "unlockAfter": ["grodz-1"],
+      "optional": true,
+      "disablesHazards": ["laser-b2"]
+    },
+    {
+      "id": "terminal-dyzurow",
+      "kind": "interact",
+      "label": "Zgraj grafik dyżurów",
+      "position": { "x": 200, "y": 2.4, "z": -9 },
+      "holdS": 2,
+      "unlockAfter": ["grodz-1"],
+      "optional": true
+    },
+    {
+      "id": "grodz-2",
+      "kind": "interact",
+      "label": "Przestaw przeniesiony zawór",
+      "position": { "x": 222, "y": 3.6, "z": 6 },
+      "holdS": 2,
+      "unlockAfter": ["grodz-1"]
+    },
+    {
+      "id": "grodz-3",
+      "kind": "interact",
+      "label": "Zamknij trzecią gródź",
+      "position": { "x": 232, "y": 0, "z": 2 },
+      "holdS": 2,
+      "unlockAfter": ["grodz-2"]
+    },
+    {
+      "id": "zamek",
+      "kind": "interact",
+      "label": "Podepnij klucz serwisowy",
+      "position": { "x": 257, "y": 0, "z": 0 },
+      "holdS": 3,
+      "unlockAfter": ["grodz-3"]
+    },
+    {
+      "id": "exit",
+      "kind": "exit",
+      "position": { "x": 240, "y": 0, "z": 0 },
+      "label": "Wróć kanałem przelewowym",
+      "holdS": 1,
+      "unlockAfter": ["zamek"]
+    }
+  ],
+  "countdown": {
+    "id": "okno",
+    "label": "Okno procedur",
+    "startOn": "enterSection:komora-a",
+    "stopOn": "grodz-3",
+    "limitS": 600,
+    "warnAtS": [120, 60, 30]
+  },
+  "bonuses": [
+    {
+      "kind": "objectiveDone",
+      "id": "grafik",
+      "label": "Grafik dyżurów",
+      "objective": "terminal-dyzurow",
+      "until": "grodz-3",
+      "reward": { "data": 20 }
+    },
+    {
+      "kind": "noHazardContact",
+      "id": "suche-buty",
+      "label": "Bez kontaktu ze sterylizantem",
+      "hazards": ["flood-a", "flood-b"],
+      "until": "grodz-3",
+      "reward": { "cores": 1 }
+    }
+  ],
+  "briefing": [
+    {
+      "speaker": "szron",
+      "text": "Kampus na górze stoi pod pełną strażą od akcji w Bulwarze. Bramą frontową nie przejdziemy bez ciężkich strat."
+    },
+    {
+      "speaker": "wolan",
+      "text": "Jest jedno wejście od spodu. Oczyszczalnia odpadów medycznych między podporami Tarasu a kanałem zrzutowym."
+    },
+    {
+      "speaker": "bajt",
+      "text": "Próbowałem złapać tam kamery, ale ten odcinek ma lokalną pętlę bez wyjścia na miasto. Ciemna dziura."
+    },
+    {
+      "speaker": "wolan",
+      "text": "Bo nigdy nie miał mieć podglądu z zewnątrz. Zatwierdzałam projekt pierwszego skrzydła piętnaście lat temu. Między drugą a trzecią w nocy pompy płuczą obie komory dekontaminacji w stałym cyklu — w tym oknie grodzie ciśnieniowe zostają na trybie serwisowym."
+    },
+    { "speaker": "szron", "text": "Ile mamy czasu w takim oknie?" },
+    {
+      "speaker": "wolan",
+      "text": "Około dziesięciu minut, zanim automaty zamkną obejścia. Jeśli nie przestawimy trzech ręcznych zaworów po drodze, śluza pod zakładem zarygluje się do rana."
+    },
+    {
+      "speaker": "mira",
+      "text": "A co, kurwa, leci tymi rurami, kiedy pompy zaczynają płukanie?"
+    },
+    {
+      "speaker": "wolan",
+      "text": "Roztwór sterylizujący. Nie zabija od razu, ale przeżre uszczelki i skórę w kilkanaście sekund. Trzeba trzymać się górnych rur i pomostów."
+    },
+    {
+      "speaker": "szron",
+      "text": "Prowadzisz przez radio, doktor Wolan. Bez dygresji."
+    },
+    { "speaker": "wolan", "text": "Tak będzie najlepiej." },
+    {
+      "speaker": "ida",
+      "text": "Tam śmierdzi ozonem. I zimnym metalem. Nawet jak oczy są zamknięte, słychać te pompy pod podłogą."
+    },
+    {
+      "speaker": "mira",
+      "text": "Nie musisz tam schodzić, Ida. Zostajesz na górze z Bajtem."
+    },
+    {
+      "speaker": "ida",
+      "text": "Ona jeszcze nie wie, że tam idziemy. Ale jak przekroczysz ostatnią gródź, od razu poczuje."
+    },
+    {
+      "speaker": "szron",
+      "text": "Zostawimy jej mało czasu na myślenie. Kurier, kanał stoi otwarty. Wchodzisz przed drugą."
+    }
+  ],
+  "debrief": [
+    {
+      "speaker": "szron",
+      "text": "Obejście zamka działa. Sprawdziłem odczyt z końcówki — drzwi do Zakładu Kalibracji możemy otworzyć w dowolnym momencie od spodu."
+    },
+    {
+      "speaker": "mira",
+      "text": "Ile czasu straciliśmy przy tym przestawionym zaworze?"
+    },
+    {
+      "speaker": "wolan",
+      "text": "Osiemnaście sekund. Wystarczyło na zejście do śluzy przed blokadą."
+    },
+    {
+      "speaker": "bajt",
+      "text": "Przynajmniej wiemy, czego się spodziewać w instalacjach. Jeśli zmienili układ rur po pani odejściu, mogli też dołożyć nowe stanowiska w samym zakładzie."
+    },
+    {
+      "speaker": "wolan",
+      "text": "Mogli. Zwłaszcza jeśli zwiększyli produkcję tak, jak wynikało z rejestru z Bulwaru."
+    },
+    {
+      "speaker": "szron",
+      "text": "Dobrze poprowadziłaś, Helena. Bez tych schematów stracilibyśmy pół nocy na szukanie obejść pod ostrzałem."
+    },
+    {
+      "speaker": "wolan",
+      "text": "Piętnaście lat temu podpisałam odbiór tych rur. To żaden powód do podziękowań."
+    },
+    {
+      "speaker": "ida",
+      "text": "Agata tam siedzi. Nie śpi. Kiedy zbliżysz się do centralnej hali, od razu rozpozna, że idzie ktoś z zewnątrz — nie z jej maszyn."
+    },
+    {
+      "speaker": "mira",
+      "text": "Więc nie damy jej czasu na ustawienie ludzi przy wyjściach. Pakuję sprzęt do wyważenia grodzi i nosze na antresolę."
+    },
+    {
+      "speaker": "szron",
+      "text": "Odpocznij godzinę, Kurier. Następnym razem nie wracamy pustą rurą — wyprowadzamy stamtąd ludzi."
+    }
+  ],
+  "radio": [
+    {
+      "trigger": "enterSection:kolektor",
+      "lines": [
+        {
+          "speaker": "wolan",
+          "text": "Jesteś w kanale przelewowym. Rura przed tobą wychodzi pod halę filtrów."
+        },
+        {
+          "speaker": "bajt",
+          "text": "Na krótkim paśmie słychać tylko szum pomp. Ochrona siedzi na wyższych poziomach, tu na dole trzymają głównie automaty."
+        }
+      ],
+      "priority": "tactical"
+    },
+    {
+      "trigger": "enterSection:filtry",
+      "lines": [
+        {
+          "speaker": "wolan",
+          "text": "Za kadziami zaczynają się bariery laserowe. Skrzynki odcinające stoją po lewej stronie każdego rzędu, ale jeśli spieszysz się przed zegarem, przejdziesz pod górną wiązką ślizgiem."
+        }
+      ],
+      "priority": "tactical"
+    },
+    {
+      "trigger": "countdown:okno:started",
+      "lines": [
+        {
+          "speaker": "wolan",
+          "text": "Zaczęło się płukanie. Masz dziesięć minut na przejście przez obie komory do głównej śluzy."
+        }
+      ],
+      "priority": "tactical"
+    },
+    {
+      "trigger": "hazard:flood-a:warn",
+      "lines": [
+        {
+          "speaker": "wolan",
+          "text": "Patrz na bursztynowe lampy pod sufitem. Trzy sekundy po pierwszym błysku spuszczają sterylizant na dno niecki — wskakuj wtedy na rurociąg nad głową."
+        },
+        {
+          "speaker": "mira",
+          "text": "I nie zdejmuj osłon na buty w biegu, jak ci chlapnie to gówno na spodnie. Wytrzymają parę kroków, nie dłużej."
+        }
+      ],
+      "priority": "tactical"
+    },
+    {
+      "trigger": "enterSection:osadnik",
+      "lines": [
+        {
+          "speaker": "bajt",
+          "text": "Jeśli pójdziesz górną kratownicą nad osadnikiem, oszczędzisz prawie minutę, ale nie ma tam gdzie usiąść. Maszynownia z boku wygląda spokojniej."
+        },
+        {
+          "speaker": "szron",
+          "text": "Wybierz drogę pod swój zapas czasu, Kurier. Bez zbędnego ryzyka, jeśli masz przewagę."
+        }
+      ],
+      "priority": "tactical"
+    },
+    {
+      "trigger": "enterSection:komora-b",
+      "lines": [
+        {
+          "speaker": "wolan",
+          "text": "Zawór obejścia powinien być na środkowym filarze, między dwiema wieżyczkami."
+        }
+      ],
+      "priority": "tactical"
+    },
+    {
+      "trigger": "enterZone:obudowa",
+      "lines": [
+        {
+          "speaker": "wolan",
+          "text": "Chwileczkę... widzę po skoku ciśnienia na twoim odczycie, że przenieśli kolektor. Przebudowali tę sekcję już po moim odejściu."
+        },
+        { "speaker": "szron", "text": "Gdzie teraz stoi?" },
+        {
+          "speaker": "wolan",
+          "text": "Nie zgaduję — patrz na główną rurę w kolorze błękitu pod sufitem, idzie w prawo. Zawór musi być na końcu tej nitki, za drugą linią laserów."
+        },
+        {
+          "speaker": "bajt",
+          "text": "Kurwa, zgadza się, złapałem krótkie echo przekaźnika po prawej! Dobry strzał, doktorze."
+        }
+      ],
+      "priority": "tactical"
+    },
+    {
+      "trigger": "enterSection:lacznik",
+      "lines": [
+        {
+          "speaker": "wolan",
+          "text": "Gródź zamknięta. Automaty nie przerzucą już blokady wstecz, jesteś w suchym łączniku pod zakładem."
+        },
+        {
+          "speaker": "szron",
+          "text": "Podepnij klucz do zamka serwisowego przy drzwiach pancernych. Zamek otworzy nam drogę dla ludzi z noszami."
+        },
+        {
+          "speaker": "ida",
+          "text": "...Zaczekaj. Nie otwieraj jeszcze tych drzwi."
+        },
+        { "speaker": "mira", "text": "Ida? Co się dzieje?" },
+        {
+          "speaker": "ida",
+          "text": "Ona jest w środku. Lind. Czuję ją przez ścianę — ma ten sam wzorzec co ja, tylko głośniejszy. Zimniejszy."
+        }
+      ],
+      "priority": "tactical"
+    },
+    {
+      "trigger": "objective:zamek:done",
+      "lines": [
+        {
+          "speaker": "szron",
+          "text": "Zapisaliśmy sygnał, Kurier. Odsuń się od śluzy i wracaj kanałem powrotnym. Wchodzimy tam wszyscy razem, jak tylko zbierzemy zespół ewakuacyjny."
+        }
+      ],
+      "priority": "tactical"
+    },
+    {
+      "trigger": "countdown:okno:120",
+      "lines": [
+        { "speaker": "wolan", "text": "Dwie minuty do zamknięcia grodzi." }
+      ],
+      "priority": "tactical"
+    },
+    {
+      "trigger": "countdown:okno:60",
+      "lines": [
+        {
+          "speaker": "wolan",
+          "text": "Minuta. Nie zatrzymuj się przy strażnikach."
+        }
+      ],
+      "priority": "tactical"
+    },
+    {
+      "trigger": "countdown:okno:30",
+      "lines": [
+        {
+          "speaker": "wolan",
+          "text": "Trzydzieści sekund, Kurier. Teraz albo do rana."
+        }
+      ],
+      "priority": "tactical"
+    }
+  ],
+  "hints": [
+    {
+      "id": "slizg",
+      "trigger": "enterSection:filtry",
+      "text": "Prześlizgnij się pod górną wiązką."
+    },
+    {
+      "id": "rury",
+      "trigger": "hazard:flood-a:warn",
+      "text": "Po bursztynowym błysku wskocz na rury."
+    }
+  ],
+  "rewards": { "firstClear": { "data": 95, "cores": 1 } }
+}

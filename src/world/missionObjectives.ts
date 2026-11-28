@@ -1,3 +1,4 @@
+import type { MissionCheckpoint } from './missionCheckpoint';
 import type { Vec3 } from '../core/math';
 import { isOptional } from './missionSchema';
 import type { RunState } from '../core/runTypes';
@@ -267,5 +268,58 @@ export class MissionObjectives {
         this.hooks.signal(`objective:${id}:progress:${percent}`);
     }
     if (this.progress[id] === 1) this.done(id);
+  }
+}
+
+export class MissionCountdown {
+  remainingS: number;
+  running = false;
+  private started = false;
+  private readonly warningThresholds: number[];
+  constructor(
+    readonly config: NonNullable<MissionDefinition['countdown']>,
+    private readonly emit: (trigger: string) => void,
+    saved?: MissionCheckpoint['countdown'],
+  ) {
+    this.warningThresholds = [...config.warnAtS].sort((a, b) => b - a);
+    this.remainingS = config.limitS;
+    if (saved?.id === config.id) {
+      this.started = true;
+      this.remainingS = saved.remainingS;
+      this.running = saved.running;
+    }
+  }
+  signal(trigger: string): void {
+    if (trigger === this.config.startOn && !this.started) {
+      this.running = this.started = true;
+      this.emit('countdown:' + this.config.id + ':started');
+    }
+    if (
+      trigger === 'objective:' + this.config.stopOn + ':done' &&
+      this.running
+    ) {
+      this.running = false;
+      this.emit('countdown:' + this.config.id + ':stopped');
+    }
+  }
+  step(dt: number): boolean {
+    if (!this.running || !Number.isFinite(dt) || dt <= 0) return false;
+    const before = this.remainingS;
+    this.remainingS = Math.max(0, before - dt);
+    for (const s of this.warningThresholds)
+      if (before > s && this.remainingS <= s)
+        this.emit('countdown:' + this.config.id + ':' + s);
+    if (this.remainingS > 0) return false;
+    this.running = false;
+    return true;
+  }
+  snapshot() {
+    return this.started
+      ? {
+          id: this.config.id,
+          remainingS: this.remainingS,
+          running: this.running,
+        }
+      : undefined;
   }
 }

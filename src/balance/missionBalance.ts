@@ -431,5 +431,32 @@ export function renderMissionReport(
       lines.push('');
     }
   }
+  const timed = [...missionCatalog.values()].filter((m) => m.countdown);
+  if (timed.length) {
+    lines.push('## Misje z oknem procedur', '');
+    for (const m of analyzeAct(
+      runBalance(),
+      settings,
+      new Set(timed.map((m) => m.id)),
+    )) {
+      lines.push(
+        '### ' + m.id + ' — ' + m.title,
+        '',
+        'Limit okna: ' + missionCatalog.get(m.id)!.countdown!.limitS + ' s.',
+        '',
+      );
+      for (const row of m.rows)
+        lines.push(
+          '- ' +
+            row.wave +
+            ' · ' +
+            format(row.peakDps) +
+            ' DPS · ' +
+            triple(row.pressure) +
+            '% HP',
+        );
+      lines.push('');
+    }
+  }
   return lines.join('\n');
 }

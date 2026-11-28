@@ -2751,3 +2751,7 @@ Przy pierwszym wyłączeniu host zgłasza też `uplink:*:down` do radia i wskaz�
 Premia `objectiveDone` sprawdza opcjonalny `objective` w chwili ukończenia
 `until`. Premia `uplinkStable` przepada po przekroczeniu `maxDown` równoczesnych
 awarii wskazanego nadajnika. Obie korzystają z `reward: { data?, cores? }`.
+
+## Okno procedur i niecki
+
+Misja liniowa może deklarować `countdown` z polami `id, label, startOn, stopOn, limitS, warnAtS`. Symulacja wysyła `countdown:<id>:started|stopped|<sekundy>`. Punkt kontrolny opcjonalnie przechowuje `{ id, running, remainingS }`. Poziom może wymusić stałe zasilanie wybranych torów przez `continuousLasers`. Interakcja `disablesHazards` odcina wskazane lasery i pola, także przy zasilaniu ciągłym. Niecka `flood` udostępnia wysokość płynu i liczbę wejść gracza. Premia `noHazardContact` sprawdza wskazane niecki do ukończenia celu `until`.

@@ -1,0 +1,14 @@
+{
+  "id": "m12Wieze",
+  "firstBreakS": 0,
+  "breakS": 0,
+  "maxAlive": 2,
+  "minSpawnDistance": 2,
+  "spawnPoints": [
+    { "x": 211, "y": 5, "z": 9 },
+    { "x": 225, "y": 5, "z": 9 }
+  ],
+  "waves": [
+    { "spawnIntervalS": 0.55, "groups": [{ "enemy": "turret", "count": 2 }] }
+  ]
+}

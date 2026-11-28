@@ -7,6 +7,25 @@ import type { Tuning } from '../core/tuning';
 import { DamageSystem, Health, Hurtboxes } from '../combat/damage';
 import { CollisionGroup, interactionGroups } from '../physics';
 import type { Hazard } from './roomSchema';
+import slowed from '../data/statuses/slowed.json';
+
+interface MissionHazardHooks {
+  floodActive(position: Vec3): boolean;
+  continuousLasers?: readonly string[];
+  disabled(id: string): boolean;
+  contact(id: string): void;
+  warn(id: string): void;
+}
+// Kluczem jest lista zagrożeń pojedynczej instancji sceny, także przy tym samym poziomie.
+const missionHooks = new WeakMap<readonly Hazard[], MissionHazardHooks>();
+export function missionHazards(
+  definitions: readonly Hazard[],
+  hooks: MissionHazardHooks,
+): Hazard[] {
+  const hazards = [...definitions];
+  missionHooks.set(hazards, hooks);
+  return hazards;
+}
 
 export interface HazardState {
   id: string;
@@ -14,6 +33,8 @@ export interface HazardState {
   phase: 'off' | 'warn' | 'on';
   alive: boolean;
   phaseT: number;
+  fluidDepth?: number;
+  contacts?: number;
 }
 
 export interface HazardTarget {
@@ -43,9 +64,12 @@ interface Entry {
   target?: HazardTarget;
   alive: boolean;
   tickS: number;
-  laserUntil: Map<EntityId, number>;
+  nextHitS: Map<EntityId, number>;
   entity?: EntityId;
   collider?: Collider;
+  touching?: boolean;
+  warning?: boolean;
+  floodStartS?: number;
   pending?: { at: number; source: EntityId | null };
 }
 
@@ -91,6 +115,7 @@ function capsuleDistance(from: Vec3, to: Vec3, target: HazardTarget): number {
 }
 
 export class HazardSystem {
+  private readonly hooks?: MissionHazardHooks;
   private readonly entries: Entry[];
   private readonly off: () => void;
   private timeS = 0;
@@ -100,12 +125,13 @@ export class HazardSystem {
   private readonly activeIds = new Set<EntityId>();
 
   constructor(private readonly options: HazardOptions) {
+    this.hooks = missionHooks.get(options.hazards);
     this.entries = options.hazards.map((definition) => {
       const entry: Entry = {
         definition,
         alive: true,
         tickS: 0,
-        laserUntil: new Map(),
+        nextHitS: new Map(),
         state: {
           id: definition.id,
           kind: definition.kind,
@@ -155,19 +181,44 @@ export class HazardSystem {
     const d = entry.definition;
     const state = entry.state;
     state.alive = entry.alive;
+    if (
+      (d.kind === 'laser_gate' || d.kind === 'electric_field') &&
+      this.hooks?.disabled(d.id)
+    ) {
+      state.alive = false;
+      state.phase = 'off';
+      state.phaseT = 0;
+      return state;
+    }
     if (d.kind === 'laser_gate' && this.options.laserBlocked?.(d.id)) {
       state.phase = 'off';
       state.phaseT = 0;
       return state;
     }
-    const cycle = d.kind === 'explosive_barrel' ? undefined : d.cycle;
+    const cycle =
+      d.kind === 'explosive_barrel' ||
+      (d.kind === 'laser_gate' && this.hooks?.continuousLasers?.includes(d.id))
+        ? undefined
+        : d.cycle;
     if (!cycle) {
       state.phase = entry.alive ? 'on' : 'off';
       state.phaseT = 0;
       return state;
     }
-    const time = (this.timeS + (cycle.offsetS ?? 0)) % (cycle.offS + cycle.onS);
-    const warn = Math.min(Math.max(0, this.options.tuning.warnS), cycle.offS);
+    const elapsed =
+      d.kind === 'flood' && this.hooks
+        ? this.timeS - (entry.floodStartS ?? this.timeS)
+        : this.timeS;
+    const time = (elapsed + (cycle.offsetS ?? 0)) % (cycle.offS + cycle.onS);
+    const warn = Math.min(
+      Math.max(
+        0,
+        d.kind === 'flood'
+          ? this.options.tuning.flood.warnS
+          : this.options.tuning.warnS,
+      ),
+      cycle.offS,
+    );
     if (time >= cycle.offS) {
       state.phase = 'on';
       state.phaseT = (time - cycle.offS) / cycle.onS;
@@ -177,6 +228,21 @@ export class HazardSystem {
     } else {
       state.phase = 'off';
       state.phaseT = time / (cycle.offS - warn);
+    }
+    if (d.kind === 'flood') {
+      state.contacts ??= 0;
+      state.fluidDepth =
+        state.phase !== 'on'
+          ? 0
+          : cycle.offS === 0
+            ? d.size.y
+            : d.size.y *
+              Math.min(
+                1,
+                (time - cycle.offS) / this.options.tuning.flood.riseS,
+                (cycle.onS + cycle.offS - time) /
+                  this.options.tuning.flood.riseS,
+              );
     }
     return state;
   }
@@ -215,7 +281,18 @@ export class HazardSystem {
       for (const e of this.entries) {
         const d = e.definition;
         if (d.kind === 'explosive_barrel') continue;
-        if (this.phase(e).phase !== 'on') {
+        if (
+          d.kind === 'flood' &&
+          e.floodStartS === undefined &&
+          this.hooks?.floodActive(d.position)
+        )
+          e.floodStartS = this.timeS;
+        const state = this.phase(e);
+        if (d.kind === 'flood') {
+          this.stepFlood(e, d, targets, dt);
+          continue;
+        }
+        if (state.phase !== 'on') {
           e.tickS = 0;
           continue;
         }
@@ -242,16 +319,16 @@ export class HazardSystem {
             }
           }
         } else {
-          for (const id of e.laserUntil.keys())
-            if (!this.activeIds.has(id)) e.laserUntil.delete(id);
+          for (const id of e.nextHitS.keys())
+            if (!this.activeIds.has(id)) e.nextHitS.delete(id);
           for (const target of targets) {
             if (
-              this.timeS + 1e-9 < (e.laserUntil.get(target.id) ?? 0) ||
+              this.timeS + 1e-9 < (e.nextHitS.get(target.id) ?? 0) ||
               capsuleDistance(d.from, d.to, target) >=
                 t.laserRadiusM + target.radius
             )
               continue;
-            e.laserUntil.set(target.id, this.timeS + t.laserInvulnS);
+            e.nextHitS.set(target.id, this.timeS + t.laserInvulnS);
             this.options.damage.deal(target.id, {
               source: null,
               amount: t.laserDamage,
@@ -264,6 +341,56 @@ export class HazardSystem {
     } finally {
       this.stepping = false;
     }
+  }
+
+  private stepFlood(
+    e: Entry,
+    d: Extract<Hazard, { kind: 'flood' }>,
+    targets: readonly HazardTarget[],
+    dt: number,
+  ): void {
+    const state = e.state;
+    if (state.phase === 'warn' && !e.warning) this.hooks?.warn(d.id);
+    e.warning = state.phase === 'warn';
+    let touching = false;
+    for (const target of targets) {
+      const feet = target.position.y - target.halfHeight - target.radius;
+      if (
+        !state.fluidDepth ||
+        feet >= d.position.y + state.fluidDepth ||
+        target.position.y + target.halfHeight + target.radius <= d.position.y ||
+        Math.abs(target.position.x - d.position.x) > d.size.x / 2 ||
+        Math.abs(target.position.z - d.position.z) > d.size.z / 2
+      ) {
+        e.nextHitS.delete(target.id);
+        continue;
+      }
+      if (target.id === this.options.playerId) {
+        touching = true;
+        if (!e.touching) {
+          state.contacts = (state.contacts ?? 0) + 1;
+          this.hooks?.contact(d.id);
+        }
+      }
+      if (this.timeS + 1e-9 < (e.nextHitS.get(target.id) ?? 0)) continue;
+      const interval = slowed.tick.intervalS;
+      e.nextHitS.set(target.id, this.timeS + interval);
+      this.options.damage.deal(target.id, {
+        source: null,
+        // StatusSystem przyjmuje aplikację tylko z dodatnim trafieniem.
+        amount: Math.max(
+          Number.EPSILON,
+          (d.damagePerS ?? this.options.tuning.flood.damagePerS) * interval -
+            slowed.tick.damage,
+        ),
+        point: { ...target.position },
+        tags: ['#hazard', '#status'],
+        statuses: [{ id: 'slowed', durationS: interval + dt }],
+      });
+    }
+    e.touching = touching;
+    for (const id of e.nextHitS.keys())
+      if (!this.activeIds.has(id)) e.nextHitS.delete(id);
   }
 
   detonate(id: string): boolean {
@@ -349,7 +476,7 @@ export class HazardSystem {
         this.options.entities.destroy(entry.entity);
       }
       entry.alive = false;
-      entry.laserUntil.clear();
+      entry.nextHitS.clear();
       delete entry.pending;
     }
   }

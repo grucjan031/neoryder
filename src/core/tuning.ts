@@ -105,6 +105,7 @@ export const tuning = {
     },
   },
   missions: {
+    countdown: { blinkS: 30 },
     uplink: {
       nodeHp: 16,
       enemyDamageScale: 0.015,
@@ -1119,6 +1120,7 @@ export const tuning = {
   },
   damage: { playerInvulnMs: 250, respawnS: 1.5 },
   hazards: {
+    flood: { warnS: 3, riseS: 0.6, damagePerS: 12 },
     electricTickS: 0.5,
     electricDamage: 8,
     electricOverloadS: 2,
