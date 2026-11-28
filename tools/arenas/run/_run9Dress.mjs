@@ -144,14 +144,22 @@ function lighting(k) {
       const accent =
         key === 'peron2' && (x === -15 || x === 16) ? 'blue' : color;
       box(k, x, (h + y) / 2, z, 0.035, h - y, 0.035, 'trim');
-      const hall = key === 'kasy' || key === 'hala';
-      box(k, x, y, z, 0.9, 0.09, 0.12, hall ? 'light_panel' : 'neon_' + accent);
+      box(
+        k,
+        x,
+        y,
+        z,
+        0.9,
+        0.09,
+        0.12,
+        key === 'kasy' ? 'light_panel' : 'neon_' + accent,
+      );
       k.light(
         x,
         y - 0.12,
         z,
         COLOR[accent],
-        key === 'kontrola' ? 19 * 0.45 : 19,
+        key === 'kontrola' ? 19 * 0.45 : key === 'hala' ? 42 : 19,
         10,
         {
           groundGlow: false,
@@ -167,12 +175,12 @@ function lighting(k) {
       for (const z of [-8, -1.6, 8, 16]) {
         prop(k, 'bw_stn_pendant_lamp', 0, z, lampBottom);
         box(k, 0, (rodBottom + h) / 2, z, 0.045, h - rodBottom, 0.045, 'metal');
-        k.light(0, lampBottom - 0.12, z, WARM_TINT, 48, 21, options);
+        k.light(0, lampBottom - 0.12, z, WARM_TINT, 115, 26, options);
       }
       for (const x of [-8.2, 8.2]) {
         box(k, x, 4.06, 2, 0.05, 0.92, 0.05, 'metal');
         box(k, x, 3.57, 2, 0.36, 0.06, 2.4, 'light_panel');
-        k.light(x, 3.3, 2, WARM_TINT, 24, 13, options);
+        k.light(x, 3.3, 2, COLOR.amber, 46, 14, options);
       }
       continue;
     }

@@ -226,3 +226,13 @@ Paleta: bursztyn `#ffae1a`, ciepła biel `#fff1d6`, zieleń `#6dff4a`, błękit 
 6. **Easter eggi:** plakaty min. 1,2 × 1,8 m, tabliczki min. 0,9 × 0,45 m, karteczki 0,45 m, środek na 1,5–1,7 m, kadry `ee01…ee12` prostopadle z 1,8–2,2 m.
 7. **Tekstury:** mapa wskazuje tylko z `decals/` i `signs/`; ekrany to decale na ciemnej bryle.
 8. **Winda:** portal i panel rysuje widok windy z zestawu `bw_elevator_*`; nie dublować ich w `decor`.
+
+## 7. Szlif i odbiór (2026-11-28)
+
+Mapa powstała jako `run8`; po wejściu elektrowni fuzyjnej na main została przemianowana na `run9`.
+
+- **Ocena architekta:** ok. 7/10. Wagony 8, perony 7, punkt przesiewowy 7, bar mleczny 7, hala główna 7.
+- **Liczby:** audyt 0 błędów / 0 ostrzeżeń, 56 świateł (limit 64). Wywołania rysowania: kadr startowy `s1a` 796 (limit 800, cel 650 niespełniony), `s7a` 721, `s8a` 695, hala `s4a` 614.
+- **Co zadziałało w hali (trzy rundy):** przy 12 m wysokości lampy na 6,9 m muszą mieć moc ok. 115 i zasięg 26 m — moc 48 dawała granatową halę. Barwę daje świecąca listwa `neon_amber` 9 × 9 cm pod krawędzią galerii i bursztynowe światła pod pokładem, nie biała `light_panel`.
+- **Znane braki:** z galerii północny koniec posadzki zostaje ciemny (silnik zapala 8 najbliższych świateł); kadr startowy jest tuż pod limitem wywołań i wymaga łączenia siatek hali biletowej przed wejściem do pul.
+- **Status:** mapa poza `roomPools` — czeka na akceptację właścicieli.

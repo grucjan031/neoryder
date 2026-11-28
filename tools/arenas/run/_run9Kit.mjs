@@ -325,10 +325,10 @@ export function upper(k) {
       alongZ ? edge : mid,
       4.495,
       alongZ ? mid : edge,
-      alongZ ? 0.07 : end - start,
-      0.05,
-      alongZ ? end - start : 0.07,
-      'light_panel',
+      alongZ ? 0.09 : end - start,
+      0.09,
+      alongZ ? end - start : 0.09,
+      'neon_amber',
     );
     for (let at = start + 2; at < end; at += 4) {
       const center = edge + Math.sign(edge) * 1.5;
