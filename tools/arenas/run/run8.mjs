@@ -14,6 +14,15 @@ export default function generate() {
     startX: 0,
     exitX: 14,
   });
+  // Jeden metal dla okuć, obudów monitorów i mebli, także z generatorów wspólnych.
+  const addBlock = k.arena.block;
+  const stationFinishes = new Set(['trim', 'rubber', 'wood']);
+  k.arena.block = (block) =>
+    addBlock(
+      stationFinishes.has(block.material)
+        ? { ...block, material: 'metal' }
+        : block,
+    );
   const p = createPlacer(k);
   shell(k);
   upper(k);

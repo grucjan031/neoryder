@@ -106,7 +106,7 @@ function walls(k, key, r, h, color) {
     for (const [lo, hi] of spans(
       a + 0.24,
       b - 0.24,
-      holes.map((o) => o.slice(0, 2)),
+      holes.filter((o) => o[2] === 0).map((o) => o.slice(0, 2)),
     )) {
       const strip = (c, y, len, height, depth, mat, offset = 0.19) =>
         box(
@@ -125,11 +125,20 @@ function walls(k, key, r, h, color) {
       if (key !== 'hala')
         strip(mid, h > 6 ? 3.9 : h - 0.3, hi - lo, 0.05, 0.07, 'neon_' + color);
       if (edge) continue;
-      strip(mid, 0.12, hi - lo, 0.24, 0.06, 'metal');
-      strip(mid, 0.74, hi - lo, 1, 0.04, 'wood');
-      strip(mid, 1.27, hi - lo, 0.08, 0.065, 'trim');
+      if (key === 'hala') {
+        strip(mid, 0.7, hi - lo, 1.4, 0.06, 'stn_wall_tiles');
+      } else {
+        strip(mid, 0.12, hi - lo, 0.24, 0.06, 'metal');
+        strip(mid, 0.74, hi - lo, 1, 0.04, 'stn_wall_tiles');
+        strip(mid, 1.27, hi - lo, 0.08, 0.065, 'metal');
+      }
       for (let c = lo + 0.3; c < hi - 0.1; c += 4)
-        strip(c, h / 2, 0.13, h, 0.08, 'trim');
+        if (
+          !holes.some(
+            ([left, right, bottom]) => bottom > 0 && c >= left && c <= right,
+          )
+        )
+          strip(c, h / 2, 0.13, h, 0.08, 'trim');
       if (hi - lo > 6) {
         const yaw = (turn + (side < 0 ? 2 : 0)) * Q;
         strip(mid, 1.99, 1.7, 0.94, 0.08, 'metal', 0.28);
@@ -273,6 +282,37 @@ export function upper(k) {
     [-2, 2, -36, -14],
   ])
     deck(k, R(...r), 4.8, 'stn_terrazzo', 0.28);
+  // Listwy tuż pod licem, poprzeczne oprawy na spodzie trzech skrzydeł galerii.
+  for (const [alongZ, edge, start, end] of [
+    [true, -7, -11, 16],
+    [false, -11, -7, 7],
+    [true, 7, -11, 17.7],
+  ]) {
+    const mid = (start + end) / 2;
+    box(
+      k,
+      alongZ ? edge : mid,
+      4.495,
+      alongZ ? mid : edge,
+      alongZ ? 0.07 : end - start,
+      0.05,
+      alongZ ? end - start : 0.07,
+      'neon_amber',
+    );
+    for (let at = start + 2; at < end; at += 4) {
+      const center = edge + Math.sign(edge) * 1.5;
+      box(
+        k,
+        alongZ ? center : at,
+        4.49,
+        alongZ ? at : center,
+        alongZ ? 2.6 : 0.3,
+        0.06,
+        alongZ ? 0.3 : 2.6,
+        'light_panel',
+      );
+    }
+  }
   for (const [a, b] of [
     [
       [-5.5, 0, 18],

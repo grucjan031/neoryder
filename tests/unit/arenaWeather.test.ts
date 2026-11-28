@@ -159,8 +159,8 @@ describe('pogoda z danych', () => {
       fog: { density: 0.004 },
       surface: { gloss: 0.1, reflections: 0.7, puddles: 0.4 },
       lighting: {
-        hemiIntensity: 3.4,
-        keyIntensity: 1.3,
+        hemiIntensity: 4.2,
+        keyIntensity: 1.5,
         panoramaEnabled: true,
       },
       sky: { horizonColor: '#22283f' },

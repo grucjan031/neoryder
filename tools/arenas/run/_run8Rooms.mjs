@@ -15,11 +15,24 @@ function train(k, p) {
     roof(k, R(x - 9, x + 9, -29.2, -24.8), 3.4, 'metal');
     for (const s of [-1, 1]) {
       const z = -27 + 2.13 * s;
+      if (doors.length) {
+        const stripZ = -27 + 1.5 * s;
+        // Ciągły pas na suficie i opuszczony klosz doświetlający siedzenia przy drzwiach.
+        box(k, x, 3.38, stripZ, 17.7, 0.04, 0.12, 'light_panel');
+        box(k, x + 4.5 * s, 2.96, stripZ, 0.04, 0.8, 0.04, 'metal');
+        box(k, x + 4.5 * s, 2.54, stripZ, 0.55, 0.04, 0.12, 'light_panel');
+        k.light(x + 4.5 * s, 2.18, stripZ, '#ffd3a0', 24, 10, {
+          groundGlow: false,
+          floorY: 0,
+        });
+      }
       box(k, x + s * 8.93, 1.7, -27, 0.14, 3.4, 4.4, 'metal');
       for (const [lo, hi] of spans(x - 9, x + 9, doors)) {
         const mid = (lo + hi) / 2,
           w = hi - lo;
         box(k, mid, 0.62, z, w, 1.24, 0.14, 'metal');
+        if (doors.length)
+          box(k, mid, 0.62, z - s * 0.08, w, 1.24, 0.02, 'stn_wall_tiles');
         box(k, mid, 1.85, z, w, 1.22, 0.14, 'glass_clear');
         box(k, mid, 2.93, z, w, 0.94, 0.14, 'metal');
         for (let c = lo + 0.1; c < hi; c += 1.8)
@@ -53,27 +66,32 @@ function train(k, p) {
           0.24,
         );
         box(k, (lo + hi) / 2, 2.9, z, hi - lo, 1, 0.14, 'metal');
-        for (const side of [-1, 1])
-          k.neon(
-            'stn_sign_peron' + (side > 0 ? '2' : '1'),
-            (lo + hi) / 2,
-            2.85,
-            z + side * 0.08,
-            1.1,
-            0.42,
-            side > 0 ? 0 : Math.PI,
-            COLOR.warm,
-            0,
-          );
+        box(k, (lo + hi) / 2, 2.45, z, hi - lo, 0.07, 0.18, 'neon_amber');
+        // Z wejścia widać nazwę docelowego peronu nad przeciwległymi drzwiami.
+        k.neon(
+          'stn_sign_peron' + (s > 0 ? '1' : '2'),
+          (lo + hi) / 2,
+          2.85,
+          z - s * 0.08,
+          1.1,
+          0.42,
+          s > 0 ? Math.PI : 0,
+          COLOR.warm,
+          0,
+        );
       }
       for (const dx of [-7.45, -2.55, 0, 2.55, 7.45])
         p.prop('bw_stn_seat_row', x + dx, -27 + s * 1.61, 0, s > 0 ? 2 : 0);
       for (const dx of [-7.45, 2.55]) {
-        // Poręcze biegną wzdłuż rzędów. Dwa osobne słupki pozostawiają wolne miejsce pod rurą.
+        // Początek modelu leży na listwie podłogowej. Tylko słupki blokują przejście.
         const rz = -27 + s * 1.13;
-        k.deco('bw_stn_handrail_set', x + dx, 0, rz, Q);
+        box(k, x + dx, 0.01, rz, 0.08, 0.02, 1.88, 'metal', {
+          model: 'bw_stn_handrail_set',
+          instance: true,
+          rotation: vec(0, Q, 0),
+        });
         for (const off of [-0.9, 0.9])
-          box(k, x + dx + off, 1.15, rz, 0.08, 2.3, 0.08, 'trim', {
+          box(k, x + dx + off, 1.15, rz, 0.08, 2.3, 0.08, 'metal', {
             visible: false,
           });
       }
@@ -305,6 +323,10 @@ export function furnish(k, p) {
   row('suitcase_pile', [[3, -20.3]]);
   for (let x = -27; x <= 27; x += 6) {
     const top = Math.abs(x) < 13 ? 8 : 7;
+    for (const z of [-22, -18, -36, -32])
+      box(k, x, top - 0.22, z, 1.6, 0.08, 0.25, 'light_panel', {
+        ceiling: true,
+      });
     box(k, x, (top - 0.14) / 2, -23, 0.2, top - 0.14, 0.2, 'metal');
     box(k, x, top - 0.07, -23, 0.66, 0.14, 0.66, 'trim');
   }

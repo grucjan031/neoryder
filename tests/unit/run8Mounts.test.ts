@@ -40,8 +40,8 @@ it('utrzymuje oprawy z dala od ścian i wyłącza plamy światła', () => {
     (b) =>
       b.size.y > 2.6 && Math.min(b.size.x, b.size.z) === 0.18 && !b.ceiling,
   );
-  const lamps = room.decor!.filter((d) =>
-    d.model.startsWith('bw_stn_pendant_lamp'),
+  const lamps = blocks.filter((b) =>
+    b.model?.startsWith('bw_stn_pendant_lamp'),
   );
   for (const l of room.lights!) {
     expect(l.groundGlow).toBe(false);
@@ -55,7 +55,8 @@ it('utrzymuje oprawy z dala od ścian i wyłącza plamy światła', () => {
       lamps.some(
         (d) =>
           Math.hypot(l.position.x - d.position.x, l.position.z - d.position.z) <
-            0.02 && Math.abs(l.position.y - d.position.y) < 0.3,
+            0.02 &&
+          Math.abs(l.position.y - (d.position.y - d.size.y / 2)) < 0.3,
       ) ||
         blocks.some(
           (b) =>

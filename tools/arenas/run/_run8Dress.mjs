@@ -1,4 +1,4 @@
-import { box, Q, COLOR, vec } from './_run3Kit.mjs';
+import { box, prop, Q, COLOR, vec } from './_run3Kit.mjs';
 import { rooms } from './_run8Kit.mjs';
 import { monitor } from './_run5Kit.mjs';
 
@@ -135,39 +135,63 @@ const accents = [
     [25, -35],
   ],
 ];
-const WARM_TINT = '#ffd3a0',
-  WARM_SCALE = 0.27;
+const WARM_TINT = '#ffd3a0';
 function lighting(k) {
   for (const [i, [, key, r, h, color]] of rooms.entries()) {
     const baseZ = key === 'peron2' ? -34 : (r.minZ + r.maxZ) / 2;
     for (const [x, z] of accents[i]) {
       const y = h - (key === 'hala' ? 3 : 1.55);
+      const accent =
+        key === 'peron2' && (x === -15 || x === 16) ? 'blue' : color;
       box(k, x, (h + y) / 2, z, 0.035, h - y, 0.035, 'trim');
-      box(k, x, y, z, 0.9, 0.09, 0.12, 'neon_' + color);
-      k.light(x, y - 0.12, z, COLOR[color], 19, 10, {
-        groundGlow: false,
-        floorY: 0,
-      });
+      box(k, x, y, z, 0.9, 0.09, 0.12, 'neon_' + accent);
+      k.light(
+        x,
+        y - 0.12,
+        z,
+        COLOR[accent],
+        key === 'kontrola' ? 19 * 0.45 : 19,
+        10,
+        {
+          groundGlow: false,
+          floorY: 0,
+        },
+      );
     }
-    // Jedna zapalona kula na każde trzy oprawy. Linki pozwalają obniżyć lampy w hali zegarowej.
+    const platform = key.startsWith('peron');
+    const basePower = key === 'hala' ? 16 : platform ? 14.4 : 8;
     for (let j = 0; j < 6; j++) {
-      const x = r.minX + ((r.maxX - r.minX) * ((j % 3) + 1)) / 4;
+      const columnX = r.minX + ((r.maxX - r.minX) * ((j % 3) + 1)) / 4;
+      // Środkowa kolumna omija kładkę i bieg rampy na danym peronie.
+      const x =
+        platform && columnX === 0 ? (key === 'peron1' ? 5 : -5) : columnX;
       const z =
         baseZ +
         (j < 3 ? -1 : 1) *
           (key.startsWith('peron') ? 1.65 : (r.maxZ - r.minZ) / 4);
       const top = key.startsWith('peron') && Math.abs(x) < 13 ? 8 : h;
-      const y = key === 'hala' ? 8 : top - 1.4;
-      k.deco('bw_stn_pendant_lamp', x, y, z);
+      const lit = key === 'kontrola' ? j % 2 === 0 : j === 0 || j === 5;
+      const y = key === 'hala' ? (lit ? 3.6 : 8) : top - 1.4;
+      prop(k, 'bw_stn_pendant_lamp', x, z, y);
       if (y + 1.4 < top)
         box(k, x, (y + 1.4 + top) / 2, z, 0.045, top - y - 1.4, 0.045, 'trim');
-      if (j === 0 || j === 5)
-        k.light(x, y - 0.12, z, WARM_TINT, Math.round(30 * WARM_SCALE), 13, {
+      if (lit)
+        k.light(x, y - 0.12, z, WARM_TINT, basePower, 13, {
           groundGlow: false,
           floorY: 0,
         });
     }
   }
+  for (const x of [-5, 5]) {
+    box(k, x, 7.6, -12.52, 0.12, 0.08, 1.5, 'metal');
+    box(k, x, 7.54, -11.8, 1.4, 0.08, 0.12, 'neon_amber');
+    k.light(x, 7.39, -11.8, COLOR.amber, 19, 10, {
+      groundGlow: false,
+      floorY: 4.8,
+    });
+  }
+  box(k, 0, 5.97, 0, 0.55, 0.06, 0.55, 'light_panel');
+  k.light(0, 5.81, 0, WARM_TINT, 16, 13, { groundGlow: false, floorY: 0 });
 }
 export function dress(k) {
   lighting(k);
