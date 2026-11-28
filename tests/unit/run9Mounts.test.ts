@@ -2,7 +2,7 @@ import { Box3, Euler, Matrix4, Quaternion, Ray, Vector3 } from 'three';
 import { execFileSync } from 'node:child_process';
 import { expect, it } from 'vitest';
 import { roomDefinitions } from '../../src/world/rooms';
-const room = roomDefinitions.get('run8')!;
+const room = roomDefinitions.get('run9')!;
 const blocks = room.blocks.filter((b) => b.visible !== false);
 type Point = { x: number; y: number; z: number };
 function local(b: (typeof blocks)[number]) {
@@ -113,7 +113,7 @@ it('kadruje dwanaście pisanek z dwóch metrów bez przesłon z brył', () => {
     [
       '--input-type=module',
       '-e',
-      "import {shots} from './tools/arenas/run/run8.mjs';console.log(JSON.stringify(shots))",
+      "import {shots} from './tools/arenas/run/run9.mjs';console.log(JSON.stringify(shots))",
     ],
     { encoding: 'utf8' },
   );

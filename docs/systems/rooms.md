@@ -250,7 +250,7 @@ Punkt w powietrzu, poza podestem albo w bloku jest odrzucany. Osiągalność tak
 
 Walki i elity w obu sektorach (Kurogane i Bulwar) losują z jednej puli `run1`–`run7`: magazyn, galeria, laboratorium, biurowiec, przychodnia (`run5`), nocny targ (`run6`) i rezydencja pułkownika (`run7`). Kolejne sąsiadujące walki z tej puli zmieniają mapę. Targ ma 18 miejsc posiłków, w tym dwa na wysokości 4,2 m. Do sprawdzenia trzech zejść i przejść między poziomami służy `?scene=map-walk&map=run6&debug=1`.
 
-Stacja maglevu „Bulwar Północny” (`run8`, poza pulami do odbioru) ma osiem stref i 18 spawnów. W `?scene=room-test&room=run8&debug=1` można przejść między peronami przez środkowy wagon, wschodni wagon lub kładkę na wysokości 4,8 m. Z hali na galerię prowadzą rampa i winda.
+Stacja maglevu „Bulwar Północny” (`run9`, poza pulami do odbioru) ma osiem stref i 18 spawnów. W `?scene=room-test&room=run9&debug=1` można przejść między peronami przez środkowy wagon, wschodni wagon lub kładkę na wysokości 4,8 m. Z hali na galerię prowadzą rampa i winda.
 
 ## Wnętrza przemysłowe
 

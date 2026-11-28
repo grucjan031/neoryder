@@ -1,8 +1,8 @@
-# Dokument projektowy mapy `run8` — Stacja maglevu „Bulwar Północny”
+# Dokument projektowy mapy `run9` — Stacja maglevu „Bulwar Północny”
 
 Status: **projekt architekta (2026-11-28), wiąże wykonawców.** Trzecia mapa Bulwaru obok [run5](run5.md) i [run6](run6.md). Do pul trafia dopiero po akceptacji właścicieli.
 
-- Dane: `src/data/rooms/run8.json`, generator `tools/arenas/run/run8.mjs` + `_run8Kit.mjs`, `_run8Rooms.mjs`, `_run8Dress.mjs`.
+- Dane: `src/data/rooms/run9.json`, generator `tools/arenas/run/run9.mjs` + `_run9Kit.mjs`, `_run9Rooms.mjs`, `_run9Dress.mjs`.
 - Wzorce: [run6](run6.md) (technika, potok, §6 i §7 — nauczki o świetle), [run4](run4.md) §3.4 (winda), [windy](../systems/elevator.md), [kontrakt pokoi](../systems/rooms.md), [ADR 0006](../adr/0006-neon-noir.md).
 - Pule (po akceptacji): `roomPools.combat` i `roomPools.elite` w `src/data/sectors/bulwar.json` i `kurogane.json`.
 
@@ -210,8 +210,8 @@ Paleta: bursztyn `#ffae1a`, ciepła biel `#fff1d6`, zieleń `#6dff4a`, błękit 
 
 ## 5. Kryteria akceptacji
 
-1. `node tools/levels/mapAudit.mjs run8` → `run8: 0 error, 0 warn`; `"run8": 0` w baseline; `npm run check` zielone.
-2. `tests/unit/run8Navigation.test.ts`: start → wyjście trzema drogami (wagon środkowy, wagon wschodni, kładka — każda osobno, z dwiema pozostałymi zablokowanymi w teście), 18 spawnów osiągalnych, 8 stref, poziom `y = 4.8` z kompletem zejść, kapsuła mieści się na spawnach, brak pustego kwadratu > 8 m, dno toru nieosiągalne. `tests/unit/run8Mounts.test.ts` na wzór `run6Mounts.test.ts` (≤ 64 światła, każde z widocznym źródłem, ≥ 1,6 m od ścian). `tests/unit/elevatorExit.test.ts` rozszerzony o `run8`.
+1. `node tools/levels/mapAudit.mjs run9` → `run9: 0 error, 0 warn`; `"run9": 0` w baseline; `npm run check` zielone.
+2. `tests/unit/run9Navigation.test.ts`: start → wyjście trzema drogami (wagon środkowy, wagon wschodni, kładka — każda osobno, z dwiema pozostałymi zablokowanymi w teście), 18 spawnów osiągalnych, 8 stref, poziom `y = 4.8` z kompletem zejść, kapsuła mieści się na spawnach, brak pustego kwadratu > 8 m, dno toru nieosiągalne. `tests/unit/run9Mounts.test.ts` na wzór `run6Mounts.test.ts` (≤ 64 światła, każde z widocznym źródłem, ≥ 1,6 m od ścian). `tests/unit/elevatorExit.test.ts` rozszerzony o `run9`.
 3. W każdym kadrze `shots`: ≤ 800 wywołań rysowania (cel ≤ 650) i ≤ 1,0 mln trójkątów.
 4. Osiem kadrów FPP rozpoznawalnych w sekundę; w hali widać deszcz przez świetlik i zegar; z peronu widać pociąg w deszczu i miasto na końcu toru.
 5. Bramka architekta ≥ 7/10.

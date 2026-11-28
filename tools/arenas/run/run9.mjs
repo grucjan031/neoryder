@@ -1,13 +1,13 @@
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRunRoom, R, vec } from './_runKit.mjs';
 import { createPlacer } from './_run3Kit.mjs';
-import { shell, upper, rooms } from './_run8Kit.mjs';
-import { furnish } from './_run8Rooms.mjs';
-import { dress } from './_run8Dress.mjs';
-export { shots } from './_run8Dress.mjs';
+import { shell, upper, rooms } from './_run9Kit.mjs';
+import { furnish } from './_run9Rooms.mjs';
+import { dress } from './_run9Dress.mjs';
+export { shots } from './_run9Dress.mjs';
 export default function generate() {
   const k = createRunRoom({
-    id: 'run8',
+    id: 'run9',
     name: 'Stacja maglevu „Bulwar Północny”',
     weather: 'bulwarStationNight',
     bounds: R(-30, 30, -39, 35),
@@ -102,6 +102,6 @@ export default function generate() {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
   generate().write(
     fileURLToPath(
-      new URL('../../../src/data/rooms/run8.json', import.meta.url),
+      new URL('../../../src/data/rooms/run9.json', import.meta.url),
     ),
   );

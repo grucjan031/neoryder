@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { ArenaNavigation } from '../../src/world/arenaNavigation';
 import { roomDefinitions } from '../../src/world/rooms';
 import { tuning } from '../../src/core/tuning';
-const room = roomDefinitions.get('run8')!;
+const room = roomDefinitions.get('run9')!;
 const nav = new ArenaNavigation(room);
 const point = (x: number, z: number, y = 0) => ({ x, y, z });
 function reach(a: ReturnType<typeof point>, b: ReturnType<typeof point>) {
@@ -25,7 +25,7 @@ it('łączy start z windą i osiemnastoma kieszeniami na dwóch poziomach', () =
 });
 it('generator opisuje osiem stref dworca', () => {
   const script =
-    "import build from './tools/arenas/run/run8.mjs';console.log(JSON.stringify(build().metadata.zones.map(z=>z.name)))";
+    "import build from './tools/arenas/run/run9.mjs';console.log(JSON.stringify(build().metadata.zones.map(z=>z.name)))";
   const names = JSON.parse(
     execFileSync(process.execPath, ['--input-type=module', '-e', script], {
       encoding: 'utf8',

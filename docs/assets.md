@@ -1493,7 +1493,7 @@ Pełny raport drugiej partii: [batch2-report.md](../artifacts/models/residence/b
 
 Łącznie: **15342 trójkątów**, **1028172 bajtów GLB**. Wszystkie modele mieszczą się w indywidualnych budżetach.
 
-## Stacja maglevu (run8)
+## Stacja maglevu (run9)
 
 Zestaw obejmuje 29 pozycji z §3.1 i osobny bursztynowy wariant lampy. Blender zapisuje pliki w `public/assets/models/city/` oraz rzuty front, bok i góra w `tools/blender/previews/bulwar/`.
 

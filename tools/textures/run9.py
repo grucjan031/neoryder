@@ -1,4 +1,4 @@
-"""Buduje tekstury stacji run8 z lokalnych PNG wygenerowanych przez imagegen."""
+"""Buduje tekstury stacji run9 z lokalnych PNG wygenerowanych przez imagegen."""
 
 from io import BytesIO
 
@@ -12,7 +12,7 @@ from run6 import COLOR_RULE, SURFACE_QUALITY, encode, verify
 
 
 RAW = process.HERE / "raw"
-ARTIFACTS = process.ROOT / "artifacts/maps/run8"
+ARTIFACTS = process.ROOT / "artifacts/maps/run9"
 # Pełne okresy fug w zaakceptowanych źródłach 1254 × 1254.
 COMIC_TILE_CROPS = {
     "komiks_stn_platform_tiles": (205, 150, 1042, 1092),
@@ -135,7 +135,7 @@ def build():
         "paletteRule": COLOR_RULE,
         "files": report,
     })
-    print(f"run8: {len(entries)} tekstur, {total} / {BUDGET} B, 0 zabronionych pikseli HSV")
+    print(f"run9: {len(entries)} tekstur, {total} / {BUDGET} B, 0 zabronionych pikseli HSV")
 
 
 if __name__ == "__main__":
