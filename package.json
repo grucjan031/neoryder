@@ -14,6 +14,7 @@
     "format": "prettier --write .",
     "test": "vitest run",
     "e2e": "playwright test",
+    "e2e:smoke": "playwright test tests/e2e/mainMenu.spec.ts tests/e2e/sandbox.spec.ts tests/e2e/aboutDemo.spec.ts tests/e2e/hud.spec.ts tests/e2e/aiTest.spec.ts tests/e2e/damageTest.spec.ts tests/e2e/hub.spec.ts tests/e2e/missionLinear.spec.ts",
     "build": "vite build",
     "check": "npm run typecheck && npm run lint && vitest run --maxWorkers=4 --exclude tests/unit/arenaPerf.test.ts --exclude tests/unit/arenaTraversal.test.ts --exclude tests/unit/arenaEnemies.test.ts && vitest run --no-file-parallelism tests/unit/arenaEnemies.test.ts tests/unit/arenaTraversal.test.ts tests/unit/arenaPerf.test.ts",
     "balance": "node src/balance/run.mjs",
