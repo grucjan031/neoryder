@@ -39,6 +39,12 @@ export const arenaKinds = [
   'market_tarp',
 ] as const;
 
+const stnKinds = [
+  'stn_terrazzo',
+  'stn_platform_tiles',
+  'stn_wall_tiles',
+] as const;
+
 const targKinds = [
   'targ_wet_pavers',
   'targ_wood_planks',
@@ -156,6 +162,7 @@ const portLooks = z
       ...residenceKinds,
       ...fusionKinds,
       ...medKinds,
+      ...stnKinds,
       ...targKinds,
       ...constructionPowerKinds,
       ...portRailKinds,
@@ -184,6 +191,7 @@ const portLooks = z
         ...residenceKinds,
         ...fusionKinds,
         ...medKinds,
+        ...stnKinds,
         ...targKinds,
         'asphalt',
         ...constructionPowerKinds,
@@ -225,6 +233,7 @@ export const urbanKinds = [
   ...residenceKinds,
   ...fusionKinds,
   ...medKinds,
+  ...stnKinds,
   ...targKinds,
   ...constructionPowerKinds,
   ...portRailKinds,

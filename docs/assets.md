@@ -1492,3 +1492,46 @@ Pełny raport drugiej partii: [batch2-report.md](../artifacts/models/residence/b
 | **SUMA: 31** | | **16053** | | **989148** |
 
 Łącznie: **15342 trójkątów**, **1028172 bajtów GLB**. Wszystkie modele mieszczą się w indywidualnych budżetach.
+
+## Stacja maglevu (run9)
+
+Zestaw obejmuje 29 pozycji z §3.1 i osobny bursztynowy wariant lampy. Blender zapisuje pliki w `public/assets/models/city/` oraz rzuty front, bok i góra w `tools/blender/previews/bulwar/`.
+
+```powershell
+& 'C:/Program Files/Blender Foundation/Blender 5.1/blender.exe' -b --python-exit-code 1 -P tools/blender/sets/bulwar_station.py
+```
+
+Wymiary pochodzą z pomiaru GLB przez `tools/levels/mapModelBounds.mjs`. Kabina ma wierzch posadzki na 0 m i spód na −0,08 m. Jej rzut frontowy pokazuje wejście od północy (−Z). W portalu węzły `door_left` i `door_right` mają początki lokalne przy x = −0,55 i +0,55 m.
+
+| ID | X × Y × Z [m] | Trójkąty | Opis podglądu |
+|---|---|---:|---|
+| `bw_stn_ticket_gate` | 1,3 × 1,1 × 1,6 | 596 | Dwa stalowe korpusy mają złote opaski, czytniki i zielone strzałki przy złożonych skrzydłach. |
+| `bw_stn_ticket_machine` | 0,9 × 1,9 × 0,7 | 350 | Pod daszkiem widać ekran w mosiężnej ramce, klawiaturę i wysuniętą tackę. |
+| `bw_stn_ticket_window` | 2,4 × 2,6 × 0,5 | 680 | Nad drewnianym cokołem biegnie lada, a pod żaluzją widać otwór mowny ze złotą obręczą. |
+| `bw_stn_departure_board` | 6 × 2,4 × 0,4 | 2376 | Dwa zawiesia podtrzymują osiem rzędów klapek i zegar segmentowy. |
+| `bw_stn_hall_clock` | 1,8 × 2,6 × 1,8 | 804 | Na czterech ścianach wiszącego zegara jasne tarcze odcinają się od bursztynowych wskazówek. |
+| `bw_stn_bench` | 2,4 × 0,95 × 0,7 | 376 | Drewniane listwy opierają się na wygiętych bokach z trzema podłokietnikami. |
+| `bw_stn_platform_bench` | 3 × 2,3 × 0,9 | 572 | Ławkę osłania przeszklony wiatrołap z daszkiem i ramką rozkładu. |
+| `bw_stn_kiosk` | 2,6 × 2,7 × 1,8 | 844 | Na ladzie stoją ukośne rzędy gazet, a w głębi widać napoje pod listwą chłodziarki. |
+| `bw_stn_milk_bar_counter` | 3,6 × 2,3 × 1,1 | 1004 | Prążkowana lada mieści witrynę z talerzami, dwa bemary i kasę pod tablicą menu. |
+| `bw_stn_bar_table` | 1,6 × 1,05 × 1,6 | 876 | Cztery stołki otaczają okrągły blat z pierogami, kubkami i serwetnikiem. |
+| `bw_stn_vending` | 1 × 1,95 × 0,8 | 848 | Za szybą widać rzędy puszek, z prawej przyciski, a u dołu klapę odbioru. |
+| `bw_stn_locker_wall` | 3 × 2,4 × 0,6 | 878 | Wśród dwudziestu skrytek trzy mają uchylone drzwi, a w dolnej stoi walizka. |
+| `bw_stn_luggage_cart` | 1,5 × 1,5 × 0,8 | 780 | Na wózku z wysokim uchwytem stoją trzy spięte walizki i fioletowa torba. |
+| `bw_stn_suitcase_pile` | 1,4 × 1 × 1 | 668 | Otwarta walizka pokazuje złożone ubrania, a obok stosu leży plecak z kieszenią. |
+| `bw_stn_lost_found_shelf` | 2,4 × 2,2 × 0,6 | 892 | Na regale widać parasole, kapelusze, dłoń w pudełku, pluszowego misia i czajnik. |
+| `bw_stn_scanner_arch` | 1,4 × 2,5 × 1 | 238 | Dwie kolumny z zielonymi listwami stoją na gumowej macie, obok przejścia widać ekran. |
+| `bw_stn_queue_post_set` | 2,4 × 1 × 0,5 | 700 | Oliwkowa taśma lekko ugina się między mosiężnymi słupkami na talerzowych podstawach. |
+| `bw_stn_screening_booth` | 2 × 2,4 × 2 | 596 | Za częściowo zsuniętą zasłoną widać fotel, monitor i przegubowe ramię skanera. |
+| `bw_stn_sleep_pods` | 2,4 × 2,6 × 2,2 | 2138 | Drabinka dzieli cztery obramowane kapsuły, a pod podniesioną roletą widać posłanie. |
+| `bw_stn_waiting_seats` | 2,6 × 0,95 × 0,7 | 808 | Cztery oliwkowe kubełki stoją na wspólnej belce, z gazetą na siedzeniu i torbą pod spodem. |
+| `bw_stn_platform_pylon` | 0,9 × 3,4 × 0,5 | 230 | Pylon ma kwadratowy kaseton, ekran odjazdów, kratkę głośnika i bursztynowy przycisk. |
+| `bw_stn_seat_row` | 2 × 1,25 × 0,6 | 792 | Trzy granatowe fotele mają osobne zagłówki i uchwyty, a pod belką biegnie żebrowany grzejnik. |
+| `bw_stn_handrail_set` | 0,5 × 2,3 × 2 | 724 | Na rurze między dwoma drążkami wiszą cztery trójkątne uchwyty. |
+| `bw_stn_pendant_lamp` | 0,9 × 1,4 × 0,9 | 720 | Mleczną kulę trzyma mosiężna korona z sześcioma łapkami i długim prętem. |
+| `bw_stn_pendant_lamp_amber` | 0,9 × 1,4 × 0,9 | 720 | Bursztynowy klosz ma tę samą koronę, łapki i podsufitkę. |
+| `bw_stn_wet_floor_set` | 1,6 × 0,7 × 1,2 | 796 | Przy ochrowym stojaku oparto mop, obok leżą szmata i przewrócone wiadro. |
+| `bw_stn_info_totem` | 0,8 × 2,4 × 0,4 | 208 | Smukły totem ma ramę mapy, podświetlone krawędzie, przycisk pomocy i szczeliny głośnika. |
+| `bw_elevator_cab` | 2,6 × 2,9 × 2,6 | 800 | Przez otwarte wejście widać boazerię, mosiężne poręcze, przeszklenia i panel z dwoma przyciskami. |
+| `bw_elevator_shaft_door` | 3 × 3,2 × 0,35 | 404 | Kamienne ościeża otaczają przeszklone skrzydła, nad nimi jest półokrągły wskaźnik ze wskazówką. |
+| `bw_elevator_call_panel` | 0,45 × 1,45 × 0,22 | 186 | Pochylony mosiężny pylon ma ekranik, bursztynowy przycisk i dwa pionowe intarsjowane paski. |

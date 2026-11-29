@@ -52,6 +52,38 @@ it.each(['targ_wet_pavers', 'targ_wood_planks', 'targ_fish_tiles'] as const)(
   },
 );
 
+it.each([
+  ['stn_terrazzo', 0.4, 0.65, 0.03, 0.25, 0.3, '#4a5266'],
+  ['stn_platform_tiles', 0.4, 0.75, 0.03, 0.4, 0.5, '#3f4759'],
+  ['stn_wall_tiles', 0.5, 0.7, 0.02, 0.3, 0.1, '#5b6478'],
+] as const)(
+  '%s: ma parametry stacji i wariant komiksowy',
+  (id, scale, roughness, metalness, bump, wetness, tint) => {
+    expect(blockMaterialSchema.parse(id)).toBe(id);
+    expect(urbanLooks[id]).toEqual({
+      texture: id,
+      scale,
+      roughness,
+      metalness,
+      bump,
+      wetness,
+      tint,
+    });
+    expect(resolveTextureKey('surfaces', id, true)).toBe(
+      `komiks/surfaces/komiks_${id}`,
+    );
+    expect(resolveTextureKey('surfaces', id, false)).toBe(`surfaces/${id}`);
+    const material = createUrbanMaterial(id);
+    try {
+      expect(material.roughness).toBe(roughness);
+      expect(material.metalness).toBe(metalness);
+      expect(material.userData.wetness).toBe(wetness);
+    } finally {
+      material.dispose();
+    }
+  },
+);
+
 it.each(['hazard_stripes_worn', 'scaffold_planks'])(
   'scalanie odrzuca duplikat %s z nazwami obu plików',
   (key) => {

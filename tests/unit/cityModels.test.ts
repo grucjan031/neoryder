@@ -879,8 +879,38 @@ describe('przychodnia Helixy w run5', () => {
   );
 });
 
-describe('nocny targ w run6', () => {
+describe('nocny targ i stacja maglevu', () => {
   const budgets = {
+    bw_stn_ticket_gate: 900,
+    bw_stn_ticket_machine: 900,
+    bw_stn_ticket_window: 900,
+    bw_stn_departure_board: 2500,
+    bw_stn_hall_clock: 900,
+    bw_stn_bench: 900,
+    bw_stn_platform_bench: 900,
+    bw_stn_kiosk: 900,
+    bw_stn_milk_bar_counter: 2500,
+    bw_stn_bar_table: 900,
+    bw_stn_vending: 900,
+    bw_stn_locker_wall: 900,
+    bw_stn_luggage_cart: 900,
+    bw_stn_suitcase_pile: 900,
+    bw_stn_lost_found_shelf: 900,
+    bw_stn_scanner_arch: 900,
+    bw_stn_queue_post_set: 900,
+    bw_stn_screening_booth: 900,
+    bw_stn_sleep_pods: 2500,
+    bw_stn_waiting_seats: 900,
+    bw_stn_platform_pylon: 900,
+    bw_stn_seat_row: 900,
+    bw_stn_handrail_set: 900,
+    bw_stn_pendant_lamp: 900,
+    bw_stn_pendant_lamp_amber: 900,
+    bw_stn_wet_floor_set: 900,
+    bw_stn_info_totem: 900,
+    bw_elevator_cab: 2500,
+    bw_elevator_shaft_door: 900,
+    bw_elevator_call_panel: 900,
     bw_targ_gate: 10000,
     bw_targ_noodle_cart: 5000,
     bw_targ_wok_station: 5000,
@@ -904,7 +934,7 @@ describe('nocny targ w run6', () => {
   };
 
   it.each(Object.entries(budgets))(
-    '%s ma podglądy, paletę i budżet targu',
+    '%s ma trzy podglądy, dozwoloną paletę i mieści się w budżecie',
     async (id, budget) => {
       const scene = await loadSet(id);
       for (const view of ['front', 'side', 'top']) {
@@ -933,7 +963,10 @@ describe('nocny targ w run6', () => {
       });
       expect(triangles).toBeGreaterThan(0);
       expect(triangles).toBeLessThanOrEqual(budget);
-      if (id.startsWith('bw_targ_paper_lantern'))
+      if (
+        id.startsWith('bw_targ_paper_lantern') ||
+        id.startsWith('bw_stn_pendant_lamp')
+      )
         expect([...luminous]).toEqual([
           id.endsWith('_amber') ? 'mat_neon_amber' : 'mat_light_panel',
         ]);

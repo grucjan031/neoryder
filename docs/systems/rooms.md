@@ -250,6 +250,8 @@ Punkt w powietrzu, poza podestem albo w bloku jest odrzucany. Osiągalność tak
 
 Walki i elity w obu sektorach (Kurogane i Bulwar) losują z jednej puli `run1`–`run8`: magazyn, galeria, laboratorium, biurowiec, przychodnia (`run5`), nocny targ (`run6`), rezydencja pułkownika (`run7`) i elektrownia fuzyjna (`run8`, z neutralnymi naukowcami — `docs/systems/civilians.md`). Kolejne sąsiadujące walki z tej puli zmieniają mapę. Targ ma 18 miejsc posiłków, w tym dwa na wysokości 4,2 m. Do sprawdzenia trzech zejść i przejść między poziomami służy `?scene=map-walk&map=run6&debug=1`.
 
+Stacja maglevu „Bulwar Północny” (`run9`, poza pulami do odbioru) ma osiem stref i 18 spawnów. W `?scene=room-test&room=run9&debug=1` można przejść między peronami przez środkowy wagon, wschodni wagon lub kładkę na wysokości 4,8 m. Z hali na galerię prowadzą rampa i winda.
+
 ## Wnętrza przemysłowe
 
 Każdy pokój z `arena` buduje `ArenaNavigation`. Gdy choć jeden blok ma `walkable: true`, siatka powstaje wyłącznie z oznaczonych powierzchni. Oznacz także posadzkę i stopnie albo rampy łączące piętra. W takim układzie `arena.navigationMaxRiseM` określa dopuszczalną różnicę wysokości między sąsiednimi komórkami, a `arena.navigationHeadroomM` wymagany prześwit. Zwykli przeciwnicy naziemni korzystają z trasy do celu podczas pościgu. Przejęcie, Szturm i Kradzież rdzenia używają własnych celów i punktów odrodzenia.

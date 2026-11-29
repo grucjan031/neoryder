@@ -1,5 +1,9 @@
 # Narzędzia i prompty tekstur NEORYDER
 
+## Pakiet run9 — stacja
+
+Bulwar Północny ma 36 tekstur: trzy powierzchnie, trzy warianty komiksowe, dziesięć szyldów i dwadzieścia decali, w tym dwanaście easter eggów. Każdy obraz generuj osobno we wbudowanym imagegen według `run9-prompts.json` i skopiuj wybrane PNG do `raw/<id>.png`. Decale wymagają kanału alfa, a szyldy czerni do kluczowania w shaderze. `python tools/textures/run9.py` buduje WebP, aktualizuje oba manifesty i zapisuje arkusz oraz raport HSV w `artifacts/maps/run9/`. Następnie uruchom `python tools/textures/process.py validate` i `python tools/textures/komiks/build.py validate`.
+
 ## Pakiet run8 — elektrownia Helios-IV
 
 Zestaw obejmuje 6 szyldów, 4 ekrany, 7 dekali, etykietę i 4 powierzchnie z 4 odpowiednikami komiksowymi. Generuj obrazy pojedynczo według `run8-prompts.json`, z przezroczystością dla dekali i etykiety. Zapisz każdy zaakceptowany PNG w `raw/<id>.png`. Polecenie `python tools/textures/run8.py` buduje WebP, sprawdza ich paletę, szwy i budżet, aktualizuje oba katalogi i manifesty oraz zapisuje arkusz i raport w `artifacts/maps/run8/`.
