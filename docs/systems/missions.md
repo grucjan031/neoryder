@@ -1,5 +1,25 @@
 # Misje fabularne
 
+## M11 — Nadajnik
+
+Po Archiwum tablica odblokowuje dachy Bulwaru. Bufor na łączniku jest opcjonalny.
+Przed startem wydłuża osłonę z 20 do 35 s. Obejście wykonane przed końcem
+transmisji daje 20 Danych. Konsola wymaga 2 s przytrzymania E. Przesył trwa
+210 s przy trzech węzłach. Przy dwóch działa z szybkością 70%, przy jednym
+40%, a przy trzech awariach zatrzymuje się. Ponad 20 s jednoczesnej awarii
+kończy próbę. Naprawa wymaga 2 s ciągłej interakcji w promieniu 2 m.
+Przy konsoli i wyłączonej skrzynce interakcja korzysta z przypisania drugiej
+mocy (domyślnie E). W HUD litery P, W i Z wskazują stan każdej skrzynki.
+
+Sabotażyści kierują się na najbliższy czynny węzeł w promieniu 40 m. Wiązka
+hakera korzysta z tego samego wyboru celu i raycastu co zwykły atak.
+Przy 35% i 70% zapisuje się punkt powrotu. Po wznowieniu węzły mają pełne HP,
+a spotkania uruchomione na danym progu mogą wystartować ponownie.
+Wcześniejsza utrata premii pozostaje zapisana z checkpointem. Za utrzymanie
+co najmniej dwóch węzłów gracz dostaje Rdzeń. Pierwsze ukończenie daje
+dodatkowo 95 Danych i Rdzeń. Komendy diagnostyczne to `uplink status`,
+`uplink down <id>` i `uplink skip <0-1>`.
+
 ## M09 — Brat
 
 Akt II, liniowy Bulwar, Nadia od początku. Trzy kwestie odprawy, sześć debriefu,

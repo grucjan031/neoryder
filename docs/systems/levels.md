@@ -508,3 +508,22 @@ otwórz `?scene=mission&mission=m08-kwarantanna&debug=1&fx=lite`, `god`.
 W odpowiedniej kolejności: śluzy x=62/122/182 (2 s), strefy x=82/142/202,
 obrona x=222 (2 s uruchomienia + 25 s), wyjście x=244 (2 s).
 Testy: `missionM08Level.test.ts`, `missionM08.spec.ts` (port 4261).
+
+## M11 — dachy Bulwaru
+
+Generator `node tools/levels/buildM11.mjs` buduje trasę od klatki technicznej
+przez łącznik reklamowy (12 × 40 m), zaplecze, dach masztu (50 × 50 m),
+schody serwisowe i plac z zejściem kanalizacyjnym. Parapety zabezpieczają
+krawędzie. Snajperzy mają gzymsy 2,5 m nad dachem. Ekran nad placem używa
+reklamy `holo_helixa`. Mały terminal wyświetla wiadomość Sarneckiego.
+
+Pole `checkpoints[].uplinkCheckpoint` wiąże zapis z celem i ułamkiem
+przesyłu zamiast z obecnością gracza przy konsoli. Punkty `pasmo-35`
+i `pasmo-70` odradzają przy maszcie. Szybki podgląd w scenie
+`?scene=mission&mission=m11-nadajnik&debug=1` po ukończeniu M10:
+`checkpoint przed-masztem`, `tp 120 0 -90`, przytrzymaj E, a następnie
+`uplink down polnocny`. Komenda `tp 120 -20 -90` prowadzi do naprawy.
+
+## Łączenie statyki poziomów misji
+
+Scena misji przekazuje do `RoomScene` `staticTriangleBudget = tuning.arena.batchTriangleBudget`: bryły i dekoracje tego samego materiału dzielą się przestrzennie dopiero po przekroczeniu budżetu trójkątów (jak na arenach), a nie w stałej siatce `level.staticCellSizeM`. Kadr startowy M10 spadł z 1929 do 746 wywołań rysowania, M11 z 1592 do ok. 730.

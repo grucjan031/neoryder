@@ -1,0 +1,14 @@
+{
+  "id": "m11HackWest",
+  "maxAlive": 2,
+  "firstBreakS": 0,
+  "breakS": 0,
+  "minSpawnDistance": 2,
+  "spawnPoints": [
+    { "x": 103, "z": 5 },
+    { "x": 104, "z": -3 }
+  ],
+  "waves": [
+    { "spawnIntervalS": 0.55, "groups": [{ "enemy": "hacker", "count": 2 }] }
+  ]
+}

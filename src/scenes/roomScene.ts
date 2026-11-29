@@ -198,6 +198,8 @@ export type RoomCombatState = Pick<
 export interface RoomSceneOptions {
   node?: MapNode;
   staticCellSize?: number;
+  /** Budżet trójkątów grupy statyki (jak `tuning.arena.batchTriangleBudget`); bez niego stała siatka `staticCellSize`. */
+  staticTriangleBudget?: number;
   linearMission?: {
     definition: MissionDefinition;
     order: readonly string[];
@@ -519,6 +521,7 @@ export class RoomScene implements Scene {
     else
       batchStaticGeometry(decor, this.geometries, {
         cellSize: this.options.staticCellSize,
+        triangleBudget: this.options.staticTriangleBudget,
       });
     this.dressing = new CityDressing(
       this.root,
@@ -1466,9 +1469,11 @@ export class RoomScene implements Scene {
     if (!this.staticWorld) {
       batchStaticGeometry(blocks, this.geometries, {
         cellSize: this.options.staticCellSize,
+        triangleBudget: this.options.staticTriangleBudget,
       });
       batchStaticGeometry(models, this.geometries, {
         cellSize: this.options.staticCellSize,
+        triangleBudget: this.options.staticTriangleBudget,
       });
     }
     if (this.disposed) return;

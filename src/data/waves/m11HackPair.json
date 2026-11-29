@@ -1,0 +1,14 @@
+{
+  "id": "m11HackPair",
+  "maxAlive": 2,
+  "firstBreakS": 0,
+  "breakS": 0,
+  "minSpawnDistance": 2,
+  "spawnPoints": [
+    { "x": 101, "z": -3 },
+    { "x": 139, "z": -3 }
+  ],
+  "waves": [
+    { "spawnIntervalS": 0.55, "groups": [{ "enemy": "hacker", "count": 2 }] }
+  ]
+}

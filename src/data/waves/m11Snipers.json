@@ -1,0 +1,16 @@
+{
+  "id": "m11Snipers",
+  "maxAlive": 4,
+  "firstBreakS": 0,
+  "breakS": 0,
+  "minSpawnDistance": 2,
+  "spawnPoints": [
+    { "x": 108, "z": 28 },
+    { "x": 112, "z": 28 },
+    { "x": 128, "z": 28 },
+    { "x": 132, "z": 28 }
+  ],
+  "waves": [
+    { "spawnIntervalS": 0.55, "groups": [{ "enemy": "sniper", "count": 4 }] }
+  ]
+}
