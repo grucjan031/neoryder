@@ -18,6 +18,7 @@ TypeScript strict, Vite, Three.js, Rapier (`@dimforge/rapier3d-compat`), zod, li
 | `npm run format` | Prettier (zapis) |
 | `npm test` | Vitest (testy jednostkowe, bez przeglądarki) |
 | `npm run e2e` | Playwright (buduje i uruchamia grę w Chromium headless) |
+| `npm run e2e:smoke` | krótki zestaw e2e (menu, sceny, HUD, wrogowie, kryjówka, misja liniowa) — tylko to idzie w CI |
 | `npm run build` | build produkcyjny do `dist/` |
 | `npm run check` | typecheck + lint + test (to samo co CI bez e2e) |
 
@@ -58,7 +59,7 @@ Parametry URL: `?scene=<id>` wybiera scenę (domyślnie `sandbox`), `?debug=1` w
 ## Zasady pracy
 1. Jedno zadanie = jedno issue = jeden PR. Nie dotykaj cudzego folderu bez zgody Architekta.
 2. **Kontrakt przed kodem:** gdy potrzebujesz czegoś od innego modułu (zdarzenie, funkcja, typ), najpierw dopisz to do `docs/api.md`.
-3. Każdy PR ma testy i przechodzi `npm run check` oraz `npm run e2e`.
+3. Każdy PR ma testy i przechodzi `npm run check` oraz `npm run e2e`. Pełne e2e uruchamiasz **lokalnie** przed scaleniem i wklejasz wynik do opisu PR — runner GitHuba nie ma GPU i puszcza tylko `npm run e2e:smoke`.
 4. Zmieniasz zachowanie systemu — aktualizujesz jego dokument w `docs/systems/` w tym samym PR.
 5. Nie przechodź do kolejnej fazy bez akceptacji człowieka (bramki faz w `docs/roadmap.md`).
 6. Zadania spoza bieżącej fazy trafiają do `docs/backlog.md`, nie do kodu.
@@ -71,7 +72,7 @@ Parametry URL: `?scene=<id>` wybiera scenę (domyślnie `sandbox`), `?debug=1` w
 - Komentarze tylko tam, gdzie kod nie mówi sam za siebie.
 
 ## Definicja ukończenia (każdy PR)
-- [ ] `npm run check` i `npm run e2e` zielone
+- [ ] `npm run check` i `npm run e2e` zielone (e2e lokalnie, wynik w opisie PR; CI sprawdza tylko zestaw dymny)
 - [ ] nowe liczby w danych lub `tuning.ts`, nie w kodzie
 - [ ] dokument systemu zaktualizowany
 - [ ] review Architekta
