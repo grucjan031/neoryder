@@ -47,6 +47,7 @@ export const levelSchema = z
   .extend({
     objectiveOrder: z.array(id).min(1),
     objectivePositions: z.record(id, vec3Schema),
+    debrisAnchors: z.array(vec3Schema).optional(),
     continuousLasers: z.array(id).optional(),
     radioZones: z.array(z.object({ id, zone: levelZoneSchema })).optional(),
     terminalMessage: z.object({ position: vec3Schema, text: id }).optional(),
@@ -373,7 +374,12 @@ export function loadLevel(
     if (
       encounter.saboteurs &&
       ((!level.payload &&
-        !mission.objectives.some((o) => o.kind === 'uplink')) ||
+        !mission.objectives.some(
+          (o) =>
+            o.kind === 'uplink' ||
+            (o.kind === 'shutdown' &&
+              encounter.reinforcementFor?.startsWith(o.id + ':')),
+        )) ||
         waves
           .get(encounter.wave)!
           .waves.some(
@@ -391,7 +397,9 @@ export function loadLevel(
       const wave =
         objective?.kind === 'sabotage' && index === undefined
           ? objective.reinforcements
-          : (objective?.kind === 'defend' || objective?.kind === 'uplink') &&
+          : (objective?.kind === 'defend' ||
+                objective?.kind === 'shutdown' ||
+                objective?.kind === 'uplink') &&
               index !== undefined
             ? objective.waves?.[Number(index)]?.wave
             : undefined;

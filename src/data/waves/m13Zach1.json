@@ -1,0 +1,20 @@
+{
+  "id": "m13Zach1",
+  "firstBreakS": 0,
+  "breakS": 0,
+  "maxAlive": 6,
+  "minSpawnDistance": 1,
+  "spawnPoints": [
+    { "x": 99, "y": 0, "z": 7 },
+    { "x": 101, "y": 0, "z": 2 }
+  ],
+  "waves": [
+    {
+      "spawnIntervalS": 0.5,
+      "groups": [
+        { "enemy": "assaulter", "count": 2 },
+        { "enemy": "gunner", "count": 1 }
+      ]
+    }
+  ]
+}

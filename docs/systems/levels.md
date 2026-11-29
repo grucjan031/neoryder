@@ -539,3 +539,7 @@ Pełne zanurzenie stóp gracza lub wroga w obrysie odnawia `slowed`. Istniejąca
 Między punktami (119,5; 0) i (174,5; 0) trasa po otwartej kratownicy ma około 55 m. Sucha maszynownia zawraca przy z = 85, 11 i 85 m. Jej oś ma 373 m, czyli 318 m i około 45,4 s marszu więcej przy 7 m/s. Osad pod kratownicą ma stałą głębokość 0,55 m (`offS: 0`). Maszynownia daje osłonę i odpoczynek od walki. W komorze B dolna galeria łączy terminal i poprzeczną kładkę z wejściem na górny pomost. Przewód przy suficie prowadzi od nieczynnej obudowy do zaworu po prawej.
 
 Sprawdzenie mechanik w scenie `?scene=mission&mission=m12-sluza&debug=1` po odblokowaniu M11: `tp 71 0 -90 0 0`, `countdown status`, `tp 87 3 -90 0 0`. Aby obejrzeć koniec okna, użyj `countdown set 5`; aby sprawdzić górne dojście w B, zacznij przed schodami przy (176; −6).
+
+## Zakład Kalibracji (M13)
+
+Od śluzy przez magazyn i trzy skrzydła prowadzi trasa do hali 36 × 36 m oraz wschodniej windy. Osiem wnętrz korzysta z profilu `indoorIndustrial`. Każde ma cztery podwieszane lampy i dwie przyścienne listwy. Na galerię strzelców nad zachodnim wejściem prowadzi z boku hali piętnaście stopni na wysokość 3,6 m. Sterownia hali ma osobny bieg dziesięciu stopni. Sześć kolumn osłania stanowisko K-112. Przy rozbitych kapsułach i skrzyniach poziom przekazuje sześć punktów `debrisAnchors` do Chwytu Lind. Statyczne postacie przy windzie korzystają z `objectiveNpcs`. Kontrola regeneracji danych: `node tools/levels/buildM13.mjs`.

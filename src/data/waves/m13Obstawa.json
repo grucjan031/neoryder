@@ -1,0 +1,20 @@
+{
+  "id": "m13Obstawa",
+  "firstBreakS": 0,
+  "breakS": 0,
+  "maxAlive": 6,
+  "minSpawnDistance": 1,
+  "spawnPoints": [
+    { "x": 145, "y": 0, "z": 3 },
+    { "x": 150, "y": 0, "z": -2 }
+  ],
+  "waves": [
+    {
+      "spawnIntervalS": 0.5,
+      "groups": [
+        { "enemy": "executor", "count": 1 },
+        { "enemy": "shielder", "count": 1 }
+      ]
+    }
+  ]
+}

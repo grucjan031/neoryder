@@ -2757,3 +2757,17 @@ awarii wskazanego nadajnika. Obie korzystają z `reward: { data?, cores? }`.
 ## Okno procedur i niecki
 
 Misja liniowa może deklarować `countdown` z polami `id, label, startOn, stopOn, limitS, warnAtS`. Symulacja wysyła `countdown:<id>:started|stopped|<sekundy>`. Punkt kontrolny opcjonalnie przechowuje `{ id, running, remainingS }`. Poziom może wymusić stałe zasilanie wybranych torów przez `continuousLasers`. Interakcja `disablesHazards` odcina wskazane lasery i pola, także przy zasilaniu ciągłym. Niecka `flood` udostępnia wysokość płynu i liczbę wejść gracza. Premia `noHazardContact` sprawdza wskazane niecki do ukończenia celu `until`.
+
+## Akord dr Lind
+
+Boss tworzony ze światem Rapiera sam instaluje `Boss.lindArena` dla Lind. Po spawnie pokój przypisuje punkty wyrzutu nad rekwizytami do `boss.lindArena.debrisAnchors`. Raycast `covered(from, to)` bada geometrię świata. `moveTarget(id, delta, pinned?)` wykonuje test ruchu kapsuły i zwraca informację o kontakcie z przeszkodą. Podczas odrzutu dodaje przemieszczenie do kroku kontrolera, a podczas lewitacji przejmuje położenie kapsuły. `dropTarget` wyszukuje podłogę, a `endHold` usuwa podparcie także przy przerwaniu chwytu.
+
+Pchnięcie przekazuje kierunek i impuls przez `DamageInfo.dir/knockback`. Scena może odczytać `Boss.holdingTarget`, aby wstrzymać wejście ruchu na czas chwytu. Boczny unik korzysta ze zdarzenia `dash_used`. Pokonanie emituje standardowe `enemy_killed`, które scena pokoju bossa tłumaczy na `boss:defeated`.
+
+`BossArenaFx` respektuje `deathStyle: 'collapse'`. Przy integracji z pokojem korzystającym z `EnemyShatter` ten sam warunek musi objąć odłamki zwykłych wrogów. Ten odbiorca obsługuje zarówno śmiertelne `damage_dealt`, jak i `enemy_killed`. Scena `boss-test` używa wyłącznie efektu śmierci z `BossArenaFx`.
+
+## Wygaszanie stanowisk
+
+Cel liniowy `shutdown` przyjmuje pozycję, czasy `holdS`, `stabilizeS`, `interruptS`, `suppressS`, promienie `interruptRadiusM`, `suppressRadiusM`, ułamek `interruptPenalty`, zależności i opcjonalne progi fal. Zgłasza `objective:<id>:started|interrupted|done`. Przerwanie przekreśla premię `noInterrupt` dla wskazanych konsol. Poziom przekazuje bossowi punkty `debrisAnchors`.
+
+Opcjonalne `shutdown.capsules` zawiera pozycje lampek przy skroniach więźniów. Wartość `shutdownInterruptions` checkpointu liczy przejęcia według id stanowiska. Kwestie Lind w JSON mają `speaker: "lind"`. Przy ładowaniu schematu wspólne słowniki prezentacji otrzymują podpis „Dr Agata Lind” i inicjały „AL”. Karta radia i odprawy zachowuje identyfikator `lind` także po podziale dłuższej kwestii na strony.

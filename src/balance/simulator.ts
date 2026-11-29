@@ -307,6 +307,9 @@ export function simulate(
         kind === 'summon' ||
         kind === 'shield' ||
         kind === 'laser' ||
+        kind === 'push' ||
+        kind === 'barrier' ||
+        kind === 'grab' ||
         kind === 'gridHack'
       )
         bossTimeline.push({
@@ -421,7 +424,9 @@ export function simulate(
       : null;
   let held = false;
   let semiRelease = false;
-  const maxSteps = Math.floor((options.maxTimeS ?? MAX_TIME_S) / SIM_DT);
+  const maxSteps = Math.floor(
+    (options.maxTimeS ?? (enemy.id === 'lind' ? 180 : MAX_TIME_S)) / SIM_DT,
+  );
   for (let tick = 1; tick <= maxSteps; tick++) {
     result.elapsedS = tick * SIM_DT;
     damage.step(SIM_DT);

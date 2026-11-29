@@ -1,5 +1,11 @@
 import type { Scene as ThreeScene } from 'three';
 import { BoxGeometry, Mesh, MeshBasicMaterial } from 'three';
+import { Boss } from '../enemies/boss';
+import { BossArenaFx } from '../render/bossArenaFx';
+import { HitSparks, HIT_SPARK_RED } from '../vfx/hitSparks';
+import { HitSparksRenderer } from '../vfx/fxRenderer';
+import { withoutAction } from '../allies/squadPresenter';
+import type { ShutdownHostile } from '../world/missionObjectives';
 import type { Collider } from '@dimforge/rapier3d-compat';
 import type { Vec3 } from '../core/math';
 import { Health } from '../combat/damage';
@@ -19,6 +25,7 @@ import type { InputSnapshot } from '../core/input';
 import type { RunSummary } from '../core/runTypes';
 import { MetaManager } from '../progression/meta';
 import { Rng } from '../core/rng';
+import { SIM_DT } from '../core/loop';
 import { MissionHints } from '../world/missionHints';
 import type { HintEvent } from '../world/missionSchema';
 import { MissionHintPanel } from '../ui/missionHints';
@@ -275,7 +282,9 @@ export class MissionScene implements Scene {
         ? SubdueMissionRoom
         : definition.objectives.some((o) => o.kind === 'uplink')
           ? UplinkMissionRoom
-          : RoomScene;
+          : definition.objectives.some((o) => o.kind === 'shutdown')
+            ? ShutdownMissionRoom
+            : RoomScene;
     this.room = new Room(
       { ...this.level, hazards, doors: [] },
       combat,
@@ -341,7 +350,24 @@ export class MissionScene implements Scene {
     }
     const checkpoint = this.currentCheckpoint();
     const objectives = this.room.objectiveModel()!;
+    if (this.room instanceof ShutdownMissionRoom) {
+      this.room.configure(this.level);
+      Object.assign(
+        objectives.interruptions,
+        this.snapshot.shutdownInterruptions,
+      );
+    }
     objectives.optionalAvailable = (o) => {
+      if (
+        this.room instanceof ShutdownMissionRoom &&
+        definition.bonuses?.some(
+          (b) =>
+            b.kind === 'objectiveDone' &&
+            b.objective === o.id &&
+            objectives.objectives[b.until] === 'done',
+        )
+      )
+        return false;
       const section = this.level.sections.find((s) =>
         insideLevelZone(this.level.objectivePositions[o.id]!, s.zone),
       );
@@ -503,10 +529,25 @@ export class MissionScene implements Scene {
 
   private objectiveSignal(trigger: string): void {
     const [, id, action, percent] = trigger.split(':');
+    if (action === 'interrupted' && id) {
+      for (const b of this.definition.bonuses ?? [])
+        if (b.kind === 'noInterrupt' && b.objectives.includes(id)) {
+          this.runtime.bonusStates[b.id] = 'failed';
+          (this.snapshot.bonusStates ??= {})[b.id] = 'failed';
+        }
+      this.snapshot.shutdownInterruptions = {
+        ...this.room!.objectiveModel()!.interruptions,
+      };
+      this.persist();
+    }
     if (action === 'done') {
       for (const b of this.definition.bonuses ?? []) {
         if (
-          (b.kind === 'uplinkStable' ? b.objective : b.until) !== id ||
+          (b.kind === 'noInterrupt'
+            ? !b.objectives.includes(id!) ||
+              this.room?.objectiveModel()?.shutdownBonus(b.objectives) !==
+                'done'
+            : (b.kind === 'uplinkStable' ? b.objective : b.until) !== id) ||
           this.runtime.bonusStates[b.id]
         )
           continue;
@@ -786,7 +827,11 @@ export class MissionScene implements Scene {
           }
           const assault =
             marked < (encounter.saboteurs ?? 0) &&
-            (this.payloadRoom ?? this.uplinkRoom);
+            (this.payloadRoom ??
+              this.uplinkRoom ??
+              (this.room instanceof ShutdownMissionRoom
+                ? this.room
+                : undefined));
           const groupId = encounter.stealth?.alarmGroup ?? encounter.id;
           const station = encounter.stealth?.patrols?.find(
             (p) => p.enemy === enemy,
@@ -823,8 +868,19 @@ export class MissionScene implements Scene {
           );
           if (id !== null && encounter.stealth) patrolIndex++;
           if (id !== null) enemies.add(id);
+          if (
+            id !== null &&
+            encounter.bossFor &&
+            this.room instanceof ShutdownMissionRoom
+          )
+            this.room.attachApparatus(id);
           if (id !== null && assault) {
-            assault.markSaboteur(id);
+            if (assault instanceof ShutdownMissionRoom)
+              assault.markSaboteur(
+                id,
+                encounter.reinforcementFor!.split(':')[0]!,
+              );
+            else assault.markSaboteur(id);
             marked++;
           }
           if (
@@ -1341,6 +1397,51 @@ export class MissionScene implements Scene {
         return 'Spotkania ukończone.';
       },
     );
+    if (this.room instanceof ShutdownMissionRoom) {
+      const model = this.room.objectiveModel()!;
+      register(
+        'mission hala',
+        'mission hala — wygasza skrzydła i przenosi do wejścia hali',
+        () => {
+          if (this.state !== 'playing') return 'Misja nieaktywna.';
+          for (const o of model.mission.objectives)
+            if (o.kind === 'shutdown' && model.objectives[o.id] !== 'done')
+              model.done(o.id);
+          const entry = this.level.checkpoints.find(
+            (p) => p.id === 'przed-hala',
+          );
+          if (!entry) return 'Brak wejścia do hali.';
+          this.room!.teleportPlayer(entry.position, entry.yawDeg);
+          this.checkpoint(entry.id);
+          this.updateGates();
+          return 'Hala Kalibracji.';
+        },
+      );
+      register(
+        'shutdown',
+        'shutdown status|done <id>|interrupt <id>',
+        ([operation, id]) => {
+          if (operation === 'status')
+            return JSON.stringify({
+              active: model.activeShutdown?.id,
+              progress: model.progress,
+              interruptions: model.interruptions,
+            });
+          if (
+            !id ||
+            !model.mission.objectives.some(
+              (o) => o.id === id && o.kind === 'shutdown',
+            )
+          )
+            return 'Nieznana konsola.';
+          if (this.state !== 'playing') return 'Misja nieaktywna.';
+          if (operation === 'done') return String(model.done(id));
+          if (operation === 'interrupt')
+            return String(model.interruptShutdown(id));
+          return 'Nieznana komenda.';
+        },
+      );
+    }
     if (this.uplinkRoom) {
       const u = this.uplinkRoom.uplink;
       register('uplink status', 'uplink status — stan transmisji', () =>
@@ -1630,7 +1731,173 @@ class SubdueMissionRoom extends RoomScene {
   }
 }
 
-/** Adapter prototypu do hosta misji; wspólny RoomScene pozostaje bez zmian. */
+class ShutdownMissionRoom extends RoomScene {
+  private readonly roles = new Map<
+    EntityId,
+    { until: number; objective: string }
+  >();
+  private clock = 0;
+  private receiver!: EntityId;
+  private readonly consoleRows = new Map<
+    string,
+    { bar: HTMLProgressElement; label: Element; row: HTMLElement }
+  >();
+  private lind?: Boss;
+  private fx?: BossArenaFx;
+  private sparks?: HitSparks;
+  private sparkView?: HitSparksRenderer;
+  private anchors: Vec3[] = [];
+  private offAggro?: () => void;
+
+  configure(level: LevelDefinition) {
+    this.anchors = level.debrisAnchors ?? [];
+    this.receiver = this.entities.create('shutdownConsole', 'neutral');
+    const model = this.objectiveModel()!;
+    if (typeof document !== 'undefined')
+      for (const bar of document.querySelectorAll<HTMLProgressElement>(
+        '.mission-goals progress',
+      )) {
+        const objective = model.mission.objectives.find(
+          (o) =>
+            o.kind === 'shutdown' && o.label === bar.getAttribute('aria-label'),
+        );
+        const label = bar.previousElementSibling,
+          row = bar.parentElement;
+        if (!objective || !label || !row) continue;
+        bar.hidden = true;
+        this.consoleRows.set(objective.id, { bar, label, row });
+      }
+    model.shutdownEnemies = () => {
+      const targets: ShutdownHostile[] = [];
+      this.manager.forEach((e) => {
+        if (!e.removed && e.current.state !== 'dead')
+          targets.push({
+            id: e.id,
+            position: e.current.position,
+            stats: this.damage.stats(e.id),
+          });
+      });
+      return targets;
+    };
+    this.sparks = new HitSparks(new EventBus(), {
+      playerId: this.playerId,
+      tuning: this.ctx.tuning,
+    });
+    this.sparkView = new HitSparksRenderer(
+      this.sparks,
+      this.ctx.tuning.vfx.maxHitSparks,
+    );
+    this.root.add(this.sparkView.root);
+    model.shutdownTuning = this.ctx.tuning.missions.shutdown;
+    model.shutdownSpark = ({ position }) =>
+      this.sparks!.burst(
+        { ...position, y: position.y + 1 },
+        null,
+        HIT_SPARK_RED,
+      );
+    this.fx = new BossArenaFx(this.ctx.bus, {
+      enemy: (id) => (this.lind?.id === id ? this.lind : undefined),
+      floorY: 0,
+      tuning: this.ctx.tuning,
+      burstSparks: (p, n, c) => this.sparks!.burst(p, null, c, n),
+    });
+    this.root.add(this.fx.root);
+    this.offAggro = this.ctx.bus.on('damage_dealt', ({ source, target }) => {
+      const role = this.roles.get(target);
+      if (role && source === this.playerId)
+        role.until = this.clock + this.ctx.tuning.missions.saboteurAggroS;
+    });
+  }
+  override resetLevelCombat(position: Vec3, yawDeg: number) {
+    this.roles.clear();
+    this.lind = undefined;
+    super.resetLevelCombat(position, yawDeg);
+  }
+  attachApparatus(id: EntityId) {
+    this.manager.forEach((enemy) => {
+      if (enemy.id === id && enemy instanceof Boss && enemy.lindArena) {
+        this.lind = enemy;
+        enemy.lindArena.debrisAnchors = this.anchors;
+      }
+    });
+  }
+  markSaboteur(id: EntityId, objective: string) {
+    this.roles.set(id, { until: 0, objective });
+  }
+  protected override enemyTarget(
+    enemy: { id: EntityId | null; position: Vec3 },
+    player: ReturnType<EnemyDependencies['getTarget']>,
+  ) {
+    const role = enemy.id === null ? undefined : this.roles.get(enemy.id);
+    const o = this.objectiveModel()?.activeShutdown;
+    if (role && o && role.objective === o.id) {
+      const focus = saboteurFocus(
+        role,
+        this.clock,
+        enemy.position,
+        player?.position,
+        { position: o.position, finished: false } as RailPayload,
+        this.ctx.tuning.missions,
+      );
+      if (focus === 'wagon') return { id: this.receiver, position: o.position };
+      if (focus === 'gracz') return player;
+    }
+    return super.enemyTarget(enemy, player);
+  }
+  override step(dt: number, input: InputSnapshot) {
+    const model = this.objectiveModel()!;
+    const p = this.player.getState().position;
+    const near =
+      !model.activeShutdown &&
+      model.mission.objectives.some(
+        (o) =>
+          o.kind === 'shutdown' &&
+          model.objectives[o.id] !== 'done' &&
+          model.unlocked(o) &&
+          Math.hypot(o.position.x - p.x, o.position.z - p.z) <=
+            this.ctx.tuning.mission.zoneRadiusM &&
+          Math.abs(o.position.y - p.y) <= this.ctx.tuning.mission.zoneRadiusM,
+      );
+    model.shutdownHeld = near && input.held.has('power2');
+    this.clock += dt;
+    super.step(
+      dt,
+      this.lind?.holdingTarget !== undefined
+        ? { ...input, held: new Set(), pressed: new Set() }
+        : near
+          ? withoutAction(input, 'power2')
+          : input,
+    );
+    const active = model.activeShutdown;
+    for (const [id, { bar, label, row }] of this.consoleRows) {
+      bar.hidden = active?.id !== id;
+      if (active?.id === id) {
+        row.dataset.shutdown = '';
+        label.textContent =
+          active.label + ' — stabilizacja ' + Math.floor(100 * bar.value) + '%';
+      } else delete row.dataset.shutdown;
+    }
+  }
+  override render(
+    alpha: number,
+    frameDt = SIM_DT,
+    cameraOverride?: CameraPose,
+  ) {
+    super.render(alpha, frameDt, cameraOverride);
+    this.fx?.render(alpha, frameDt);
+    this.sparkView?.render(frameDt);
+  }
+  override dispose() {
+    this.offAggro?.();
+    if (this.receiver !== undefined) this.entities.destroy(this.receiver);
+    this.consoleRows.clear();
+    this.fx?.dispose();
+    this.sparkView?.dispose();
+    this.sparks?.dispose();
+    super.dispose();
+  }
+}
+
 class UplinkMissionRoom extends RoomScene {
   uplink!: Uplink;
   private receivers = new Map<

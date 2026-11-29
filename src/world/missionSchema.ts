@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import dialogueText from '../data/ui/missionDialogue.pl.json';
 import type { EventType } from '../core/events';
 import { actionSchema } from '../core/input';
 import { NODE_TYPES } from '../core/runTypes';
@@ -27,9 +28,33 @@ export const dialogueLineSchema = z.object({
     'nadia',
     'tymon',
     'brandt',
+    'lind',
   ]),
   text: id,
   shortText: id.optional(),
+});
+// Karta odprawy i kolejka radia korzystają z tych samych słowników JSON.
+Object.assign(dialogueText.speakers, { lind: 'Dr Agata Lind' });
+Object.assign(dialogueText.speakerIcons, { lind: 'AL' });
+function hasCardEntry(
+  speaker: string,
+): speaker is keyof typeof dialogueText.speakers &
+  keyof typeof dialogueText.speakerIcons {
+  return (
+    Object.hasOwn(dialogueText.speakers, speaker) &&
+    Object.hasOwn(dialogueText.speakerIcons, speaker)
+  );
+}
+const presentedDialogue = dialogueLineSchema.transform((line, ctx) => {
+  const { speaker } = line;
+  if (!hasCardEntry(speaker)) {
+    ctx.addIssue({
+      code: 'custom',
+      message: 'Brak podpisu lub ikony mówcy: ' + speaker,
+    });
+    return z.NEVER;
+  }
+  return { ...line, speaker };
 });
 export const RADIO_PRIORITIES = ['tactical', 'story'] as const;
 export type RadioPriority = (typeof RADIO_PRIORITIES)[number];
@@ -38,7 +63,7 @@ export type RadioPriority = (typeof RADIO_PRIORITIES)[number];
  * misji liniowej (id sekcji, spotkania i punktu kontrolnego poziomu).
  */
 export const RADIO_TRIGGER =
-  /^(runStart|countdown:[^:\s]+:(started|stopped|[1-9]\d*)|hazard:[^:\s]+:warn|enterZone:[^:\s]+|objectivesDone|payload:attacked|uplink:[^:\s]+:(up|down)|boss:phase:[23]|boss:defeated|alarm:[^:\s]+|bonus:[^:\s]+:done|enterNode:[1-9]\d*|enterSection:[^:\s]+|encounter:[^:\s]+:(started|done)|checkpoint:[^:\s]+|objective:[^:]+:(started|done|paused|progress:(100|[1-9]?\d)))$/;
+  /^(runStart|countdown:[^:\s]+:(started|stopped|[1-9]\d*)|hazard:[^:\s]+:warn|enterZone:[^:\s]+|objectivesDone|payload:attacked|uplink:[^:\s]+:(up|down)|boss:phase:[23]|boss:defeated|alarm:[^:\s]+|bonus:[^:\s]+:done|enterNode:[1-9]\d*|enterSection:[^:\s]+|encounter:[^:\s]+:(started|done)|checkpoint:[^:\s]+|objective:[^:]+:(started|done|paused|interrupted|progress:(100|[1-9]?\d)))$/;
 const hintEvents = [
   'player_jumped',
   'dash_used',
@@ -151,6 +176,23 @@ export const missionObjectiveSchema = z.discriminatedUnion('kind', [
       )
       .optional(),
   }),
+  z.object({
+    ...base,
+    kind: z.literal('shutdown'),
+    capsules: z.array(vec3Schema).optional(),
+    position: vec3Schema,
+    holdS: positive,
+    stabilizeS: positive,
+    interruptRadiusM: positive,
+    interruptS: positive,
+    interruptPenalty: z.number().min(0).max(1),
+    suppressRadiusM: positive,
+    suppressS: positive,
+    unlockAfter: z.array(id),
+    waves: z
+      .array(z.object({ atProgress: z.number().min(0).max(1), wave: id }))
+      .optional(),
+  }),
   z.object({ ...base, kind: z.literal('killBoss') }),
   z.object({
     ...base,
@@ -222,21 +264,21 @@ export const missionSchema = z
       .min(1),
     objectives: z.array(missionObjectiveSchema),
     interlude: z
-      .object({ title: id, lines: z.array(dialogueLineSchema).min(1) })
+      .object({ title: id, lines: z.array(presentedDialogue).min(1) })
       .optional(),
-    briefing: z.array(dialogueLineSchema),
+    briefing: z.array(presentedDialogue),
     hints: z
       .array(missionHintSchema)
       .refine((hints) => new Set(hints.map((h) => h.id)).size === hints.length)
       .optional(),
-    debrief: z.array(dialogueLineSchema),
+    debrief: z.array(presentedDialogue),
     radio: z.array(
       z.object({
         trigger: z.string().regex(RADIO_TRIGGER),
         /** `story` czeka na spokój (brak aktywnych spotkań); brak pola = `tactical`, od razu. */
         priority: z.enum(RADIO_PRIORITIES).optional(),
         beforeObjective: id.optional(),
-        lines: z.array(dialogueLineSchema).min(1),
+        lines: z.array(presentedDialogue).min(1),
       }),
     ),
     countdown: z
@@ -270,6 +312,12 @@ export const missionSchema = z
             kind: z.literal('objectiveDone'),
             objective: id,
             until: id,
+            reward: bonusReward,
+          }),
+          z.object({
+            ...base,
+            kind: z.literal('noInterrupt'),
+            objectives: z.array(id).min(1),
             reward: bonusReward,
           }),
           z.object({
@@ -324,6 +372,8 @@ export const missionSchema = z
     if (objectives.size !== mission.objectives.length)
       fail('Powtórzone id celu.');
     for (const objective of mission.objectives) {
+      if (objective.kind === 'shutdown' && !mission.level)
+        fail('Wygaszanie wymaga poziomu liniowego.');
       if (
         objective.kind === 'uplink' &&
         (!mission.level ||
@@ -397,6 +447,12 @@ export const missionSchema = z
     for (const key of objectives.keys()) visit(key);
     for (const b of bonuses) {
       if (
+        b.kind === 'noInterrupt' &&
+        (new Set(b.objectives).size !== b.objectives.length ||
+          b.objectives.some((id) => objectives.get(id)?.kind !== 'shutdown'))
+      )
+        fail('Premia wymaga różnych konsol wygaszania.');
+      if (
         b.kind === 'objectiveDone' &&
         !isOptional(objectives.get(b.objective))
       )
@@ -427,7 +483,7 @@ export type MissionObjective = z.infer<typeof missionObjectiveSchema>;
 export function isOptional(o: MissionObjective | undefined): boolean {
   return o?.kind === 'interact' && o.optional === true;
 }
-export type DialogueLine = z.infer<typeof dialogueLineSchema>;
+export type DialogueLine = z.infer<typeof presentedDialogue>;
 
 export function loadMission(
   data: unknown,

@@ -1,0 +1,499 @@
+{
+  "id": "m13-kamerton",
+  "number": 13,
+  "act": 2,
+  "sectorId": "bulwar",
+  "level": "m13-kamerton",
+  "title": "Kamerton",
+  "summary": "Odłącz kapsuły Zakładu Kalibracji i odbij więźniów Helixa.",
+  "requires": ["m12-sluza"],
+  "layers": 8,
+  "enemies": [
+    "gunner",
+    "shielder",
+    "turret",
+    "drone",
+    "executor",
+    "assaulter",
+    "lind"
+  ],
+  "fixedNodes": [
+    {
+      "layer": 8,
+      "type": "combat",
+      "roomId": "combatCorridor",
+      "objectives": [
+        "skrzydlo-wsch",
+        "skrzydlo-zach",
+        "skrzydlo-pln",
+        "rejestr",
+        "lind",
+        "dokumenty",
+        "ewakuacja"
+      ],
+      "final": true
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "shutdown",
+      "id": "skrzydlo-wsch",
+      "label": "Skrzydło Wschodnie",
+      "position": { "x": 60, "y": 0, "z": 0 },
+      "holdS": 2.5,
+      "stabilizeS": 15,
+      "interruptRadiusM": 2.5,
+      "interruptS": 1,
+      "interruptPenalty": 0.5,
+      "suppressRadiusM": 25,
+      "suppressS": 20,
+      "capsules": [
+        { "x": 51, "y": 2.02, "z": -8 },
+        { "x": 60, "y": 2.02, "z": -8 },
+        { "x": 69, "y": 2.02, "z": -8 },
+        { "x": 51, "y": 2.02, "z": 8 },
+        { "x": 60, "y": 2.02, "z": 8 },
+        { "x": 69, "y": 2.02, "z": 8 }
+      ],
+      "unlockAfter": [],
+      "waves": [
+        { "atProgress": 0, "wave": "m13Wsch1" },
+        { "atProgress": 0.56, "wave": "m13Wsch2" }
+      ]
+    },
+    {
+      "kind": "shutdown",
+      "id": "skrzydlo-zach",
+      "label": "Skrzydło Zachodnie",
+      "position": { "x": 105, "y": 0, "z": 5 },
+      "holdS": 2.5,
+      "stabilizeS": 15,
+      "interruptRadiusM": 2.5,
+      "interruptS": 1,
+      "interruptPenalty": 0.5,
+      "suppressRadiusM": 25,
+      "suppressS": 20,
+      "capsules": [
+        { "x": 83, "y": 2.02, "z": -9 },
+        { "x": 92, "y": 2.02, "z": -9 },
+        { "x": 101, "y": 2.02, "z": -9 },
+        { "x": 83, "y": 2.02, "z": 9 },
+        { "x": 92, "y": 2.02, "z": 9 },
+        { "x": 101, "y": 2.02, "z": 9 }
+      ],
+      "unlockAfter": ["skrzydlo-wsch"],
+      "waves": [
+        { "atProgress": 0, "wave": "m13Zach1" },
+        { "atProgress": 0.56, "wave": "m13Zach2" }
+      ]
+    },
+    {
+      "kind": "shutdown",
+      "id": "skrzydlo-pln",
+      "label": "Skrzydło Północne",
+      "position": { "x": 140, "y": 0, "z": 0 },
+      "holdS": 2.5,
+      "stabilizeS": 15,
+      "interruptRadiusM": 2.5,
+      "interruptS": 1,
+      "interruptPenalty": 0.5,
+      "suppressRadiusM": 25,
+      "suppressS": 20,
+      "capsules": [
+        { "x": 131, "y": 2.02, "z": -8 },
+        { "x": 140, "y": 2.02, "z": -8 },
+        { "x": 149, "y": 2.02, "z": -8 },
+        { "x": 131, "y": 2.02, "z": 8 },
+        { "x": 140, "y": 2.02, "z": 8 },
+        { "x": 149, "y": 2.02, "z": 8 }
+      ],
+      "unlockAfter": ["skrzydlo-zach"],
+      "waves": [
+        { "atProgress": 0, "wave": "m13Pln1" },
+        { "atProgress": 0.56, "wave": "m13Pln2" }
+      ]
+    },
+    {
+      "kind": "interact",
+      "id": "rejestr",
+      "label": "Zgraj rejestr zakupów",
+      "position": { "x": 177, "y": 2.4, "z": -15 },
+      "holdS": 2,
+      "optional": true,
+      "unlockAfter": ["skrzydlo-pln"]
+    },
+    { "kind": "killBoss", "id": "lind", "label": "Pokonaj dr Agatę Lind" },
+    {
+      "kind": "interact",
+      "id": "dokumenty",
+      "label": "Pobierz dokumenty dostaw",
+      "position": { "x": 181, "y": 0, "z": 1.8 },
+      "holdS": 3,
+      "unlockAfter": ["lind"]
+    },
+    {
+      "kind": "exit",
+      "id": "ewakuacja",
+      "label": "Ewakuuj ocalałych",
+      "position": { "x": 201, "y": 0.24, "z": 0 },
+      "holdS": 1,
+      "unlockAfter": ["dokumenty"]
+    }
+  ],
+  "briefing": [
+    {
+      "speaker": "szron",
+      "text": "Śluza pod zakładem stoi otworem. Za godzinę wchodzi poranna zmiana, więc robimy to teraz."
+    },
+    {
+      "speaker": "wolan",
+      "text": "Wrzucam na twój czytnik skrypt wygaszania. Przy każdej grupie kapsuł podepnij go do głównej konsoli skrzydła i nie wyrywaj kabli siłą — przy nagłym odcięciu serce dawcy staje w pół minuty."
+    },
+    {
+      "speaker": "mira",
+      "text": "Ja i chłopaki czekamy w szybie za wschodnią windą towarową. Jak tylko otworzysz wrota po drugiej stronie centralnej hali, wjeżdżamy po ludzi z noszami."
+    },
+    {
+      "speaker": "bajt",
+      "text": "Pamiętaj o głównym terminalu w centrum. Jeśli Helixa ma tam bazę odbiorców Akordu, chcę widzieć każdy rachunek z ostatnich dwóch lat."
+    },
+    {
+      "speaker": "ida",
+      "text": "Doktor Lind nie zejdzie sama do skrzydeł, dopóki nie wyłączysz pierwszego rzędu. Będzie czekać w sali pośrodku — tam, gdzie stało moje łóżko."
+    },
+    {
+      "speaker": "szron",
+      "text": "Jeśli jest tak dobra, jak mówią akta, ma na sobie kopię twoich ruchów. Nie dawaj się zamykać pod ścianą."
+    },
+    {
+      "speaker": "wolan",
+      "text": "Agata uważa, że zrobiła z błędu medycznego narzędzie masowe. Nie przemówisz jej do rozsądku. Po prostu ją zatrzymaj i wyłącz aparaturę."
+    },
+    {
+      "speaker": "szron",
+      "text": "Trzy skrzydła, centralna hala, winda. Ruszaj, Kurier."
+    }
+  ],
+  "debrief": [
+    {
+      "speaker": "mira",
+      "text": "Dwanaście osób na noszach, czworo idzie o własnych siłach. Ustawiliśmy prycze na całej antresoli."
+    },
+    {
+      "speaker": "wolan",
+      "text": "Większość nie używała mięśni od dwóch do pięciu lat. Przeżyją, ale nie wstaną z łóżek przez najbliższe tygodnie. Trzech w Skrzydle Północnym zmarło przy odłączaniu. Przy takim stanie pytanie brzmiało nie czy, tylko kiedy."
+    },
+    {
+      "speaker": "ida",
+      "text": "W mojej głowie jest ciszej. Pierwszy raz od tamtej nocy, kiedy otworzyły się drzwi kontenera."
+    },
+    {
+      "speaker": "bajt",
+      "text": "Za to u mnie na biurku zrobiło się bardzo głośno. Spójrzcie na te faktury z Zakładu Kalibracji. Od dwóch lat Kurogane nie bierze nawet jednej trzeciej Akordu. Wszystko, co wychodziło spod ręki Lind, po kryjomu kupował Orbis Grid."
+    },
+    {
+      "speaker": "szron",
+      "text": "Po co firmie od sieci i kamer dziesiątki tysięcy wojskowych implantów Rezonansu?"
+    },
+    {
+      "speaker": "bajt",
+      "text": "Nazwa projektu to „Chór”. I więcej nie wycisnę z plików Helixa, bo końcowe umowy są podpisane kluczami Korony."
+    },
+    {
+      "speaker": "tomasz",
+      "text": "Przynajmniej dzisiejszej nocy nikt już nikogo nie trzyma pod tą podłogą na Tarasie. Zostawimy tamtych ludzi na antresoli pod opieką doktor Wolan — tu na dole mają ciszę i ciepłą wodę."
+    },
+    {
+      "speaker": "szron",
+      "text": "Koniec z dołem miasta i laboratoriami. Ktoś na samej górze kupował każdą partię tego złomu, zanim trafiła do przychodni. Otwieramy na tablicy górne sektory Korony."
+    },
+    {
+      "speaker": "bajt",
+      "text": "I jeszcze jedno, Szron. W trakcie gdy byliście w zakładzie, mój skrypt z Odlewni wreszcie pękł. Ten zaszyfrowany folder od Brandta — „Palacz”."
+    },
+    { "speaker": "szron", "text": "O czym mówi?" },
+    {
+      "speaker": "bajt",
+      "text": "Chodź do mojego biurka. Lepiej, żebyśmy nie czytali tego na środku peronu."
+    }
+  ],
+  "radio": [
+    {
+      "trigger": "enterSection:sluza",
+      "lines": [
+        {
+          "speaker": "wolan",
+          "text": "Jesteś wewnątrz. Śluza zamknęła się za tobą, alarm jeszcze śpi na głównym piętrze. Kieruj się w prawo, na Skrzydło Wschodnie."
+        }
+      ]
+    },
+    {
+      "trigger": "enterSection:magazyn",
+      "lines": [
+        {
+          "speaker": "szron",
+          "text": "Jeśli jest tak dobra, jak mówią akta, ma na sobie kopię twoich ruchów. Nie dawaj się zamykać pod ścianą."
+        }
+      ]
+    },
+    {
+      "trigger": "enterSection:skrzydlo-wsch",
+      "lines": [
+        {
+          "speaker": "wolan",
+          "text": "Wrzucam na twój czytnik skrypt wygaszania. Przy każdej grupie kapsuł podepnij go do głównej konsoli skrzydła i nie wyrywaj kabli siłą — przy nagłym odcięciu serce dawcy staje w pół minuty."
+        }
+      ]
+    },
+    {
+      "trigger": "enterSection:skrzydlo-zach",
+      "lines": [
+        {
+          "speaker": "bajt",
+          "text": "Widzę skok obciążenia na sieci zakładu. Jak wpinasz skrypt, ochrona dostaje żółtą lampę na piętrze — masz kilkanaście sekund utrzymania, zanim kapsuły puszczą blokadę."
+        }
+      ]
+    },
+    {
+      "trigger": "enterSection:bufor",
+      "lines": [
+        {
+          "speaker": "bajt",
+          "text": "Pamiętaj o głównym terminalu w centrum. Jeśli Helixa ma tam bazę odbiorców Akordu, chcę widzieć każdy rachunek z ostatnich dwóch lat."
+        }
+      ]
+    },
+    {
+      "trigger": "enterSection:skrzydlo-pln",
+      "lines": [
+        {
+          "speaker": "ida",
+          "text": "...Została jeszcze północna sala. Ona już wie. Czuję, jak ciągnie sygnał przez całą halę, szuka mojego starego stanowiska."
+        }
+      ]
+    },
+    {
+      "trigger": "objective:skrzydlo-wsch:started",
+      "lines": [
+        {
+          "speaker": "bajt",
+          "text": "Widzę skok obciążenia na sieci zakładu. Jak wpinasz skrypt, ochrona dostaje żółtą lampę na piętrze — masz kilkanaście sekund utrzymania, zanim kapsuły puszczą blokadę."
+        },
+        {
+          "speaker": "wolan",
+          "text": "Odliczanie idzie równo. Nie pozwól im przerwać połączenia przy konsoli."
+        }
+      ]
+    },
+    {
+      "trigger": "objective:skrzydlo-wsch:interrupted",
+      "lines": [
+        {
+          "speaker": "wolan",
+          "text": "Odliczanie idzie równo. Nie pozwól im przerwać połączenia przy konsoli.",
+          "shortText": "Nie pozwól im przerwać połączenia przy konsoli."
+        }
+      ]
+    },
+    {
+      "trigger": "objective:skrzydlo-wsch:done",
+      "lines": [
+        {
+          "speaker": "wolan",
+          "text": "Pierwsza szóstka jest czysta, funkcje życiowe w normie."
+        },
+        {
+          "speaker": "mira",
+          "text": "Słyszysz ten trzask w eterze? Ich ludzie przy drzwiach stracili czerwone tarcze, kurwa, wreszcie. Wykorzystaj to, zanim zresetują układy!"
+        }
+      ]
+    },
+    {
+      "trigger": "objective:skrzydlo-zach:started",
+      "lines": [
+        {
+          "speaker": "wolan",
+          "text": "Odliczanie idzie równo. Nie pozwól im przerwać połączenia przy konsoli."
+        }
+      ]
+    },
+    {
+      "trigger": "objective:skrzydlo-zach:interrupted",
+      "lines": [
+        {
+          "speaker": "wolan",
+          "text": "Odliczanie idzie równo. Nie pozwól im przerwać połączenia przy konsoli.",
+          "shortText": "Nie pozwól im przerwać połączenia przy konsoli."
+        }
+      ]
+    },
+    {
+      "trigger": "objective:skrzydlo-zach:done",
+      "lines": [
+        {
+          "speaker": "bajt",
+          "text": "Dwa skrzydła wygaszone. Na korytarzach robi się tłoczno, ściągają wszystkich z górnego skrzydła kampusu."
+        },
+        {
+          "speaker": "ida",
+          "text": "...Została jeszcze północna sala. Ona już wie. Czuję, jak ciągnie sygnał przez całą halę, szuka mojego starego stanowiska."
+        }
+      ]
+    },
+    {
+      "trigger": "objective:skrzydlo-pln:started",
+      "lines": [
+        {
+          "speaker": "wolan",
+          "text": "Odliczanie idzie równo. Nie pozwól im przerwać połączenia przy konsoli."
+        }
+      ]
+    },
+    {
+      "trigger": "objective:skrzydlo-pln:interrupted",
+      "lines": [
+        {
+          "speaker": "wolan",
+          "text": "Odliczanie idzie równo. Nie pozwól im przerwać połączenia przy konsoli.",
+          "shortText": "Nie pozwól im przerwać połączenia przy konsoli."
+        }
+      ]
+    },
+    {
+      "trigger": "objective:skrzydlo-pln:done",
+      "lines": [
+        {
+          "speaker": "mira",
+          "text": "Słyszysz ten trzask w eterze? Ich ludzie przy drzwiach stracili czerwone tarcze, kurwa, wreszcie. Wykorzystaj to, zanim zresetują układy!"
+        }
+      ]
+    },
+    {
+      "trigger": "enterSection:hala",
+      "lines": [
+        {
+          "speaker": "ida",
+          "text": "Doktor Lind nie zejdzie sama do skrzydeł, dopóki nie wyłączysz pierwszego rzędu. Będzie czekać w sali pośrodku — tam, gdzie stało moje łóżko."
+        },
+        {
+          "speaker": "lind",
+          "text": "Proszę. Bez przepustki i bez rejestracji w systemie. A jednak widzę wzorzec mojej dawnej promotorki w samym kodzie przejęcia."
+        },
+        {
+          "speaker": "wolan",
+          "text": "Agata... wyłącz resztę stanowisk rezerwowych. Sama wiesz, co dzieje się przy takim poborze bez kamertonu."
+        },
+        {
+          "speaker": "lind",
+          "text": "Heleno, piętnaście lat minęło, a ty nadal liczysz pojedyncze przypadki zamiast tysięcy stabilnych implantów na rynku. Zobaczymy, ile wart jest oryginał bez zaplecza klinicznego."
+        }
+      ]
+    },
+    {
+      "trigger": "boss:phase:2",
+      "lines": [
+        {
+          "speaker": "mira",
+          "text": "Kurier, uważaj na jej lewą rękę — podnosi wszystko z podłogi tym samym Chwytem co ty! Zrywaj linię wiązki, zanim zamknie dłoń!"
+        },
+        {
+          "speaker": "lind",
+          "text": "Czysta replika. Nawet nie trzeba było pełnej matrycy, wystarczyła jedna dobra próbka z K-112."
+        }
+      ]
+    },
+    {
+      "trigger": "boss:phase:3",
+      "lines": [
+        {
+          "speaker": "ida",
+          "text": "Teraz! Zapasowe linie w podłodze padły, jej Akord nie ma już czego się złapać!"
+        },
+        {
+          "speaker": "lind",
+          "text": "Nie... brak nośnej... zresetować bufor... dlaczego pętla nie trzyma..."
+        },
+        {
+          "speaker": "bajt",
+          "text": "Kurwa, jej sygnał rwie jak stary głośnik! Jak tylko zastygnie po wyładowaniu, dobij jej osłony!"
+        }
+      ]
+    },
+    {
+      "trigger": "boss:defeated",
+      "lines": [
+        {
+          "speaker": "lind",
+          "text": "Niespójność wzorca... dwadzieścia procent... To niczego nie zmienia. Przychodnie na Bulwarze stoją pełne."
+        },
+        {
+          "speaker": "szron",
+          "text": "Zbieraj dyski z konsoli za nią, Kurier. Zostaw ją, nie jest już uzbrojona."
+        },
+        {
+          "speaker": "lind",
+          "text": "My tylko produkujemy... Wiesz, kto kupuje? Myślisz, że robiliśmy to dla kilku patroli z Hut?"
+        }
+      ]
+    },
+    {
+      "trigger": "objective:dokumenty:done",
+      "lines": [
+        {
+          "speaker": "bajt",
+          "text": "Czekaj... kurwa, mam zrzut z głównego rejestru dostaw! Cała produkcja Akordu od dwudziestu czterech miesięcy... sto procent partii idzie do jednego odbiorcy."
+        },
+        { "speaker": "szron", "text": "Do kogo?" },
+        {
+          "speaker": "bajt",
+          "text": "Orbis Grid. Kod zamówienia: projekt „Chór”. Nie kupują tego dla ochrony. Kupują wszystko."
+        }
+      ]
+    },
+    {
+      "trigger": "enterSection:winda",
+      "lines": [
+        {
+          "speaker": "mira",
+          "text": "Wrota windy otwarte, wchodzimy z noszami! Kurier, osłoń korytarz, zabieramy ludzi w dół!"
+        }
+      ]
+    }
+  ],
+  "hints": [
+    {
+      "id": "skrypt",
+      "trigger": "enterSection:skrzydlo-wsch",
+      "text": "Przytrzymaj {power2} przy konsoli, żeby wgrać skrypt Wolan."
+    },
+    {
+      "id": "kolumny",
+      "trigger": "enterSection:hala",
+      "text": "Schowaj się za kolumną, kiedy Lind ładuje Pchnięcie albo Chwyt."
+    },
+    {
+      "id": "bariera",
+      "trigger": "encounter:Lind:started",
+      "text": "Obejdź Barierę dashem lub rozbij ją ciężkim ciosem."
+    }
+  ],
+  "bonuses": [
+    {
+      "id": "zakupy",
+      "kind": "objectiveDone",
+      "label": "Rejestr zakupów",
+      "objective": "rejestr",
+      "until": "lind",
+      "reward": { "data": 25 }
+    },
+    {
+      "id": "bez-przerwan",
+      "kind": "noInterrupt",
+      "label": "Nieprzerwane wygaszanie",
+      "objectives": ["skrzydlo-wsch", "skrzydlo-zach", "skrzydlo-pln"],
+      "reward": { "cores": 1 }
+    }
+  ],
+  "rewards": { "firstClear": { "data": 140, "cores": 2 } },
+  "splashAct": 3
+}
