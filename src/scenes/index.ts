@@ -32,6 +32,8 @@ export const scenes: Record<string, SceneLoader> = {
   'city-props-test': () =>
     import('./cityPropsTest').then((m) => () => new m.CityPropsTest()),
   'boss-test': () => import('./bossTest').then((m) => () => new m.BossTest()),
+  'hub-setpieces': () =>
+    import('./hubSetpieces').then((m) => () => new m.HubSetpieces()),
   hub: () => import('./hub').then((m) => () => new m.HubScene()),
   run: () => import('./run').then((m) => () => new m.RunScene()),
   challenge: () =>

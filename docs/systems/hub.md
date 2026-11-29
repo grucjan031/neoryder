@@ -70,13 +70,13 @@ ustawia spojrzenie do testu E.
 Kamery do sprawdzenia w `?scene=hub&debug=1` (po teleportacji można użyć
 `hub look <propId>`):
 
-| Rekwizyt      | Kamera                     |
-| ------------- | -------------------------- |
-| Szafa grająca | `hub tp -6.8 13.9 180 -10` |
-| Makaron       | `hub tp -17 -15.5 0 -16`   |
-| Radio         | `hub tp 5 -18.3 180 -24`   |
-| Worek         | `hub tp 18.3 0 0 12`       |
-| Korytarz      | `hub tp 4.5 -9.75 90 -8`   |
+| Rekwizyt      | Kamera                    |
+| ------------- | ------------------------- |
+| Szafa grająca | `hub tp -12 18 90 -10`    |
+| Makaron       | `hub tp -26 -25 0 -16`    |
+| Radio         | `hub tp 6.5 -25.5 0 -24`  |
+| Worek         | `hub tp 33 -7 0 12`       |
+| Korytarz      | `hub tp -20 -15.5 -90 -8` |
 
 ## Migotanie i korytarz północny
 
@@ -110,9 +110,24 @@ styl: `docs/adr/0006-neon-noir.md`.
 
 ## Układ i dane
 
-- `src/data/hub/hideout.json` (`id` `hideout`, `name` „Kryjówka Iskry”, `theme` `hideout`, `playerSpawn` (0; 0; 0,8)), walidowany przez
-  `src/world/hubSchema.ts` (`loadHubLayout`). Obecnie: 454 bloki, 4 stacje, 23 NPC, 78 `panels`, 5 `neonTexts`, 8 `signs`, 28 `lights`,
-  36 `decals`, 17 `ambientFx`, 42 `decor`, 1 ogień, 8 rekwizytów, 14 stref planu. Format pokoju:
+- `src/data/hub/hideout.json` (`id` `hideout`, `name` „Kryjówka Iskry”, `theme` `hideout`, `playerSpawn` (−3,2; 0; 12,2) — przed kręgiem przy ognisku na P2) to układ
+  „Węzeł Kamienna” (projekt: `docs/maps/hideout.md`). **Nie edytuj go ręcznie** — generuje go deterministyczny skrypt
+  `node tools/hub/hideout/build.mjs` (z `--check` dodatkowo waliduje wynik `hubLayoutSchema` przez Vite SSR i wypisuje błędy).
+  Pliki generatora: `_kit.mjs` (bloki, ściany z otworami, pomieszczenia ze stropem `ceiling: true`, rampy z obrotem, stoły i ławy),
+  `_hall.mjs` (hala peronowa: perony, niecki z torami na y −1,6, skład 3 wagonów, kolumny, sklepienie z żeber i kasetonów,
+  galerie y 5,5 ze schodami, kładka K, przejścia przez tory, portale W/E), `_wings.mjs` (C-N, N1–N4, toaleta, S1–S5 z szybem
+  schodów ruchomych do podestu y 7,2), `_life.mjs` (stacje, 23 NPC, rekwizyty, strefy planu, kot i szczury), `_interiors.mjs` (wyposażenie pomieszczeń
+  bocznych: pościel, szafki, lampki-emisja, regały baru, stoliki, zdjęcia — runda 8), `build.mjs` (zapis).
+  Po zmianie generatora: `node tools/hub/hideout/build.mjs --check`, `node tools/levels/mapAudit.mjs hideout`, testy `hub*`.
+  Współrzędne w historycznych tabelach poprawek niżej (sprzed etapu D) dotyczą poprzedniego, mniejszego układu.
+  Walidacja: `src/world/hubSchema.ts` (`loadHubLayout`). Obecnie: ok. 1480 bloków (w tym listwy świecących łuków sklepienia i drobne rekwizyty pomieszczeń bocznych), ok. 205 poświat `glow`, 4 stacje, 30 NPC (2 na galeriach y 5,5),
+  ok. 245 `decor` (modele `met_*` i dekoracje targowe/mieszkalne na peronach), 36 `lights`, 8 `setPieces` (tablica odjazdów,
+  snop światła w szybie, woda na torze T2), 3 ognie (beczka Tomasza w barze, krąg przy ognisku na P2 obok spawnu, ognisko na podeście szybu S4), 8 rekwizytów,
+  17 stref planu. Runda poprawek po etapie D (XI 2026): wykończenie dolnego pasa ścian hali (cokół, bursztynowy pas linii,
+  listwa), kinkiety `light_panel` na pilastrach, pasy światła przy podciągu kolumn, świecące lico galerii (`neon_amber`),
+  podświetlone napisy kierunkowe nad łukami, mural i KAMIENNA na ścianach czołowych, sceny na peronach (pranie, namiot,
+  legowiska, stolik herbaciany, rośliny, girlandy) oraz szyb S4 z pasami świetlnymi wzdłuż biegu, reklamami w ramach,
+  lampami na balustradach i świecącą ramą wyjścia (szczegóły: `docs/maps/hideout.md` §9). Format pokoju:
   `playerSpawn`, `blocks` (`material`, `model` `city_*`), pola oprawy z `dressingSchema` (`theme`, `signs`, `lights`,
   `decals`, `ambientFx`, `decor`) plus pola kryjówki:
   - `blocks[].interactive: true` — jasny obiekt interaktywny (materiał `interactive`, #d9dde3);
@@ -125,10 +140,12 @@ styl: `docs/adr/0006-neon-noir.md`.
   - `blocks[].yaw` — obrót modelu `city_*` wokół środka (wielokrotność 90°; `size` jest już w osiach świata);
     `blocks[].material` ma poza materiałami pokoju także `wood`, `fabric`, `machine`, `paint`, `lacquer`, `plastic`,
     `rubber` i świecące paski `neon_amber|green|violet|blue|white` (bloom);
-  - `panels: { kind: 'tiles' | 'screen' | 'poster', texture (^[a-z0-9_]+$), position, size, yaw, tileM?, tint?, roughness? }[]` — okładziny bez collidera:
+  - `panels: { kind: 'tiles' | 'screen' | 'poster' | 'glow', texture (^[a-z0-9_]+$), position, size, yaw, tileM?, tint?, roughness?, glow? }[]` — okładziny bez collidera:
     `tiles` to okładzina ściany (dowolna tekstura z `surfaces/`, powtarzana co `tileM` m, domyślnie 3), `screen` to świecący ekran
-    (`screens/screen_*` jako nadruk `mat_screen_*`, bloom), `poster` to nieprzezroczysty plakat, baner albo mural
-    (`posters/<texture>.webp`, ładowany przez `HubDecor`, bo `dressingSchema` nie ma tej kategorii).
+    (`screens/screen_*` jako nadruk `mat_screen_*` albo `screens/met_screen_*` jako świecący materiał `HubDecor`, bloom), `poster` to nieprzezroczysty plakat, baner albo mural
+    (`posters/<texture>.webp`, ładowany przez `HubDecor`, bo `dressingSchema` nie ma tej kategorii); `glow` (0..1) przy plakacie to
+    podświetlenie kasetonu. `glow` jako rodzaj to poświata bez źródła światła (kształt w `texture`: `radial` | `up` | `down` | `soft`,
+    `tint` obowiązkowo z palety ADR 0006, jasność `glow`); pole `glow` przy innych rodzajach i kształt spoza listy to błąd walidacji.
   - `npcs: { id, position {x, z, y?}, rotationDeg, animation?, accent, scale?, route?, look?, seat?: { heightM, offset {x,y,z} } }[]` — postacie (sekcja „NPC”);
   - `blocks[].shape: 'barrel'` — otwarta beczka z blachy (walec z obręczami i ciemnym wnętrzem), z koliderem walca;
   - `fires: { position, size? }[]` — płomień w beczce (skrzyżowane płaszczyzny z gradientem, addytywnie, bloom, migotanie w `HubDecor.update`);
@@ -140,10 +157,11 @@ styl: `docs/adr/0006-neon-noir.md`.
   stacja każdego `id`, jeden NPC każdego `id`, strefy nie nachodzą na siebie (odległość środków ≥ suma promieni).
   Siedzący NPC (`animation` zaczyna się od `Sitting`) wymaga `seat` i siedziska pod miednicą, więc nie podlega walidacji bloków dla stojących postaci.
 - Motyw `hideout` (`src/data/themes/hideout.json`): bez deszczu i burzy (`rain.enabled: false`), bez panoramy miasta
-  (`panoramaEnabled: 0`), niebo `skyTop #05070d` / `skyHorizon #1c1612`, ciepła mgła `#241a16` (`fogStrength` 0,85, blisko 6 m, daleko 60 m,
-  `heightFogDensity` 0,012), światło otoczenia `hemiSky #6a7898` / `hemiGround #41385c` (`hemiIntensity` 1,15), spokojniejsze światło kluczowe
+  (`panoramaEnabled: 0`), niebo `skyTop #05070d` / `skyHorizon #1c1612`, ciepła mgła `#2a2128` (`fogStrength` 0,85, blisko 6 m, daleko 85 m,
+  `heightFogDensity` 0,012), światło otoczenia `hemiSky #7584a6` / `hemiGround #75699a` (`hemiIntensity` 3 — rozjaśnione dla 15-metrowej hali,
+  żeby sklepienie i perony nie ginęły w czerni), barwy `plaster #8a90a2` i `concrete #5f6b84` (wypełnienia sklepienia), spokojniejsze światło kluczowe
   `#d8c6a8` (`keyIntensity` 0,85), bloom 0,34 / promień 0,85, winieta 0,28, kolor `interactive` `#d9dde3`, wróg `#e0262b`, gracz
-  `#00e5ff`, Rezonans `#ff2bd6`, kontur `#0c1220`. Układ definiuje 28 świateł o wyrównanym natężeniu 1,4–2,2 (limit testu: 28), a
+  `#00e5ff`, Rezonans `#ff2bd6`, kontur `#0c1220`. Układ definiuje 36 świateł o wyrównanym natężeniu 1,4–2,2 (limit testu: 36, w tym trzy wysokie pod sklepieniem o zasięgu 24 m), a
   `CityLights` włącza naraz do 8 świateł zależnie od kamery i jakości (`tuning.city.maxLights`); reszta to emisja i poświata (neony,
   paski `neon_*`, płomień, oprawy `city_lantern_string` ze stożkami, lampy w wagonie).
 
@@ -157,16 +175,25 @@ materiale w komórkach 20 m (`HUB_BATCH_CELL_M`). Napisy i płomienie mają osob
 - `screen`: materiał nadruku `mat_<texture>` (świeci w bloomie), UV odwrócone w V, bez konturu.
 - `poster`: `/assets/textures/posters/<texture>.webp` (obecne: `banner_iskra`, `mural_spark`, `poster_iskra_recruit`,
   `poster_koalicja_defaced`), roughness 0,85, kolor sRGB, anizotropia 4, `polygonOffset` (−1; −2) dla płaszczyzn przy ścianie; brak pliku
-  daje jednolity kolor `#3a4458` i ostrzeżenie w konsoli.
+  daje jednolity kolor `#3a4458` i ostrzeżenie w konsoli. Z `glow` > 0 plakat świeci własną teksturą (`emissiveMap` = mapa,
+  `emissiveIntensity` = `glow` × `tuning.hub.posterGlowStrength` 1) — kasetony reklam w szybie S4, mural i baner nad biegiem, plakat w targu.
+- `glow` (poświata): `MeshBasic` z gradientem 64 × 64 px generowanym w kodzie (biały, alfa = kształt^`glowFalloff` 1,3), barwa `tint` ×
+  `glow` (domyślnie `glowDefault` 0,4) × `glowStrength` 1, mieszanie addytywne, `depthWrite` wyłączony, bez bloomu i konturu, tylko przód
+  (z tyłu niewidoczna — np. poświata okien składu nie świeci do wnętrza wagonu). `radial` — plama (kinkiet, halo lampy), `up` / `down` —
+  łuna wachlarzem od dolnej / górnej krawędzi (lampa galerii, świetlówka), `soft` — miękki prostokąt (okno). Poświaty o tym samym kształcie,
+  barwie i jasności dzielą materiał i scalają się w komórkach `HUB_BATCH_CELL_M` (`batchTransparent`).
 - Napisy (`sign` stacji i `neonTexts`): płótno 256 px na metr szerokości; kolor z `color` (domyślnie `#ffae1a`); ramka
   (`max(3 px, 6% wysokości)`) i tekst w `bold monospace` o wysokości 56% płótna (zmniejszany tak, by tekst zajmował najwyżej 86% szerokości),
   wyśrodkowany, poświata `shadowBlur` = 12% wysokości; materiał `MeshBasic` z mieszaniem addytywnym, bloom. Jasność = globalny poziom
   zasilania × migotanie (`sourceFlicker`).
-- Ogień (`fires[]`): tekstura 64 × 96 px — kropla płomienia z gradientem `#fff1d6` → `#ffae1a` → przezroczysty; `firePlanes` = 2 płaszczyzny
-  obrócone co π/2, rozmiar `size` (domyślnie `fireDefaultSizeM` 0,6; w układzie 0,95 przy (−13,5; 0,95; 11,5)) × `fireHeightRatio` 1,4 w pionie,
-  skala `fireSizeScale` 0,45, jasność `fireBrightness` 0,38, krycie `fireOpacity` 0,55, addytywnie, `depthTest` włączony, `depthWrite` wyłączony.
-  Migotanie wysokości: `1 + 0,1·sin(φ) + 0,06·sin(2,7·φ + 1,3)`, `φ = czas·7 Hz + indeks·2,1 + płaszczyzna·1,7`
-  (`fireFlickerHz`, `fireFlicker*Amplitude`, `fireSeedPhase`, `firePlanePhase`).
+- Ogień (`fires[]`): tekstura 64 × 96 px — trzy języki płomienia na całą wysokość (gradient od podstawy `#fff1d6` → `#ffae1a` → przezroczysty
+  czubek, warstwy dodawane) i gorący rdzeń u podstawy; `firePlanes` = 3 płaszczyzny obrócone co π/3, rozmiar `size` (domyślnie
+  `fireDefaultSizeM` 0,6; w kryjówce 1,05 przy spawnie, 1,0 w barze, 0,9 na podeście S4) × `fireHeightRatio` 1,45 w pionie, skala
+  `fireSizeScale` 0,7, jasność `fireBrightness` 0,85, krycie `fireOpacity` 0,9, addytywnie, `depthTest` włączony, `depthWrite` wyłączony.
+  Podstawa płomienia leży na krawędzi beczki (kotwice `hideoutAmbience.json`); płomień jest węższy niż otwór beczki (< 0,8 m)
+  i może wystawać ponad nią (< 1,3 m z migotaniem). Migotanie wysokości: `1 + 0,12·sin(φ) + 0,07·sin(2,7·φ + 1,3)`,
+  `φ = czas·7 Hz + indeks·2,1 + płaszczyzna·1,7`; szerokość maleje, gdy płomień strzela w górę (`× (1 − fireSway 0,3 · (migotanie − 1))`)
+  (`fireFlickerHz`, `fireFlicker*Amplitude`, `fireSway`, `fireSeedPhase`, `firePlanePhase`).
 - Beczka (`blocks[].shape: 'barrel'`): collider walca (promień `size.x/2`, wysokość `size.y`); widok — otwarty walec `rust` (20 ścian),
   cztery obręcze `metal` (promień ×1,03, grubość 4% wysokości) na poziomach −0,44, −0,22, +0,22, +0,48 wysokości oraz ciemny dysk `rubber`
   (promień ×0,98, grubość 2%) na poziomie +0,36 wysokości jako wnętrze.
@@ -259,18 +286,21 @@ wzdłuż całych odcinków (próbki co najwyżej 0,1 m).
 
 Kamery kontrolne nowych stref (`?scene=hub&debug=1`; yaw kamery 0 = −Z, pitch ujemny = w dół):
 
-| Strefa       | Komenda                   | Co sprawdzić                                                    |
-| ------------ | ------------------------- | --------------------------------------------------------------- |
-| Hala         | `hub tp 0 1 0 5`          | spód opraw, mocowania, miękkie stożki i czytelność napisu ISKRA |
-| Pasaż        | `hub tp 13 5.5 -90 -5`    | równa posadzka i blaszana przegroda na wschodnim końcu          |
-| Ściana hali  | `hub tp 16 -1 -90 0`      | matowa okładzina w bocznym świetle                              |
-| Jadłodajnia  | `hub tp -14 -12.5 0 -12`  | dwa stoły, ławy 0,48 m, kuchnia z parą i zapasami               |
-| Kwatery      | `hub tp -4.5 -12 0 -15`   | materace, odsłonięta krawędź pryczy, miejsce przy łóżku polowym |
-| Radio Iskry  | `hub tp 4.5 -12.5 0 -12`  | mikrofon, odbiorniki, stołek i przestrzeń na nogi               |
-| Korytarz     | `hub tp 4.5 -9.75 90 -8`  | wolny korytarz, przejścia do stref, rozdzielnia na końcu        |
-| Targ         | `hub tp -22 13 90 -10`    | stragany, plandeka, miejsce za ladą, przejście na peron         |
-| Trening      | `hub tp 15.5 -1 -120 -10` | worek na linie i wolne miejsce obok                             |
-| Bar / taniec | `hub tp -6.5 11 180 -10`  | szafa grająca, parkiet i otwarta przestrzeń barmana             |
+| Strefa            | Komenda                  | Co sprawdzić                                          |
+| ----------------- | ------------------------ | ----------------------------------------------------- |
+| Hala (spawn, P2)  | `hub tp 0 9 0 6`         | skład w niecce, kolumny, sklepienie z lampami, napisy |
+| Sklepienie / K    | `hub tp -2 8 30 25`      | żebra, kasetony, galerie i kładka nad torami          |
+| Stół misji        | `hub tp -4 -7.5 0 2`     | tablica odjazdów między pilastrami, zegar, Szron      |
+| Wagon Miry        | `hub tp -9 -8.5 180 -4`  | otwarte drzwi, stół warsztatowy, Mira w wagonie       |
+| Jadłodajnia (N1)  | `hub tp -27 -18.5 0 -8`  | lada Heli z parą, 4 stoły, ławy 0,48 m                |
+| Kwatery (N2)      | `hub tp -10 -18.5 0 -5`  | boksy z pryczami, zasłony, pranie                     |
+| Radio (N3)        | `hub tp 9 -18.5 0 -8`    | pulpit z mapą linii, Lena, radio                      |
+| Korytarz C-N      | `hub tp -20 -15.5 -90 0` | rury, lampy, drzwi do N1–N4, toaleta na końcu         |
+| Targ (S1)         | `hub tp -20 16 210 -4`   | bramki, kasy (legowisko kota), stragany               |
+| Bar (S2)          | `hub tp -4 15.2 180 -6`  | lada, szafa grająca, parkiet, beczka z ogniem         |
+| Szyb schodów (S4) | `hub tp 30 15 180 18`    | 3 schody ruchome, podest y 7,2, krata i snop światła  |
+| Poligon / trening | `hub tp 30 -8.5 -80 0`   | terminal przy ścianie E, worek na bramownicy, Witek   |
+| Kryjówka dzieci   | `hub tp -26 9.5 120 -10` | koc pod schodami G1-S, napisy kredą                   |
 
 Znacznik warsztatu używa zieleni `#6dff4a`, a znacznik nieznanej stacji ciepłej bieli `#fff1d6`, zgodnie z ADR 0006.
 
@@ -716,7 +746,7 @@ klipie, prędkość łapy w podporze klipu `walk` = `catWalkClipSpeedMS`, mapowa
 `missionsPanel.test.ts`, `metaBar.test.ts`, `mainMenu.test.ts`, `hubFauna.test.ts`, `hubKidsCat.test.ts`, `hubPowerDip.test.ts`,
 `hubStationMarkers.test.ts`, `hubStaticBatch.test.ts`, `hubNpcIdleVariety.test.ts`, `hubNpcConversationLook.test.ts`, `achievementsUi.test.ts`;
 e2e: `tests/e2e/hub.spec.ts`.
-Ręcznie: `?scene=hub&debug=1`, `hub tp 14.05 13.6 0` — brak podpowiedzi mimo zasięgu; `hub look talents` —
+Ręcznie: `?scene=hub&debug=1`, `hub tp 10 24 0` — brak podpowiedzi mimo zasięgu; `hub look talents` —
 podpowiedź „E TALENTY”; E otwiera, Esc zamyka, kolejne E ponownie otwiera. Sprawdzić też tablicę misji,
 warsztat i poligon oraz zasięg i margines brył interakcji (parametry `hub` w lil-gui).
 Ze strefy stacji: `hub tp <x> <z>` z `query('stations')` i `hub look <stacja>` — podpowiedź widoczna, E otwiera.
@@ -988,7 +1018,7 @@ Ciało gracza stoi w miejscu (kontroler jest krokowany z pustym wejściem poza r
 są ignorowane; przejście kamery używa krzywej smoothstep po `sitBlendS`, a obrót do `yawDeg` — wygładzenia wykładniczego o stałej `sitBlendS / 3`. Podpowiedź pokazuje klawisz E i „Wstań”. Ponowne E albo naciśnięcie klawisza ruchu (WASD) wstaje: kamera
 wraca na pozycję przed siedziskiem. Otwarty plan stacji (M), stacja i dymek rozmowy blokują siadanie jak inne
 interakcje (komenda `hub sit` również); `hub tp` i `reset` zdejmują siedzenie od razu. Siedzenie nie emituje
-`hub_prop_used`. Stan: `query('hubSeat')`. Ręczna próba w 30 s: `hub tp -16.1 -11.4`, `hub look seat_canteen_bench`,
+`hub_prop_used`. Stan: `query('hubSeat')`. Ręczna próba w 30 s: `hub tp -23.6 -21.9`, `hub look seat_canteen_bench`,
 E; albo `hub sit seat_bar_stool`, poruszaj myszą, `hub stand`.
 
 Testy: `hubScene.test.ts` (siadanie, wstawanie E i WASD, ograniczenie yaw, blokady, komendy), `hubProps.test.ts`
@@ -1014,10 +1044,16 @@ rozmowie, brak bez kontekstu). Ręcznie: `hub arrive victory` i rozejrzyj się p
 `HubSoundscape` podpina do AudioSystem trzy grupy źródeł (`{ kind, position, radiusM, gain?, track? }`):
 (1) wyciągane z układu przez `hubAmbienceSources` — `fire` przy każdym `fires[]`, `generator` przy każdym bloku z modelem `city_generator`, `drip` i
 `steam` z `ambientFx[]` oraz `screens` (ekrany `panels` kind `screen` zgrupowane w skupiska o promieniu ≤ `audio.ambienceScreenClusterM` = 4 m od pierwszego
-ekranu, źródło w środku skupiska); promień z `tuning.audio.ambienceProfiles[kind].radiusM`; (2) jawne wpisy `src/data/hub/ambience.json` (7 źródeł):
-`crowd` (0; 1,6; −2) r 24 — gwar hali, `jukebox` (−6,8; 1,2; 15,2) r 13 — szafa grająca przy barze na peronie B, `radio` (19,2; 1,2; 12) r 8 — odbiornik
-przy biurku Bajta, `cooking` (−17; 1,1; −17,8) r 9 — jadłodajnia, `crowd` (−14; 1,3; −14,8) r 14 gain 0,8, `radio` (5; 1,2; −17,5) r 9 — studio Leny,
-`crowd` (−27; 1,5; 12) r 12 gain 0,7 — targ; (3) ruchome źródło `purr` kota. Nowe skrzydła mogą dopisywać źródła do `ambience.json`.
+ekranu, źródło w środku skupiska); promień z `tuning.audio.ambienceProfiles[kind].radiusM`; (2) jawne wpisy `src/data/hub/ambience.json` (układ „Węzeł Kamienna”, 18 źródeł; pozycje leżą w strefach z `zones`, pilnuje tego test):
+`wind` pogłos sklepienia hali (0; 6; 0) r 46 gain 0,12; `wind` w portalach W (−43; 1,5; 0) i E (43; 1,5; 0) r 16 gain 0,5; `rumble` w portalu E (gain 0 do przejazdu);
+`water` nad zalanym torem T2 (5; −1,1; 3,5) r 18; szyb S4: `generator` schodów ruchomych (30; 4; 24) r 14 gain 0,18, `rain` pod kratą (30; 11; 32) r 14 gain 0,4,
+`wind` echo szybu (30; 8; 28) r 16 gain 0,25; `crowd` targu S1 (−25; 1,5; 23) r 17 gain 0,75; bar S2: `jukebox` (−13,07; 1,2; 18) r 13 i `crowd` (−5; 1,4; 20) r 12 gain 0,6;
+`generator` serwerowni S3 (15; 1,5; 20) r 12 gain 0,14 (obok automatycznych `screens`); jadłodajnia N1: `cooking` (−26; 1,1; −27) r 9 i `crowd` (−26; 1,3; −23) r 13 gain 0,8;
+`crowd` kwater N2 (−8; 1,3; −25) r 10 gain 0,3; `radio` N3 (5,35; 1,2; −27,45) r 9; `generator` rozdzielni N4 (21; 1,5; −23) r 12 gain 0,22 (obok automatycznego generatora);
+`crowd` peronu P1 (−10; 1,5; −9) r 16 gain 0,2. Ognisko w beczce, kapanie i para pochodzą z `fires[]`/`ambientFx[]` automatycznie; (3) ruchome źródło `purr` kota.
+Nowe skrzydła mogą dopisywać źródła do `ambience.json`. Źródła zasilane (`generator`, `screens`, `jukebox`, `radio`) cichną przy spadku napięcia.
+**Przejazd pociągu w portalu E:** `HubSoundscape.startPortalTrain(durationS?)` uruchamia obwiednię sin² źródła `rumble` (szczyt `audio.portalTrainGain` 0,9,
+domyślny czas `audio.portalTrainDefaultS` 7 s); ręcznie komenda `hub portaltrain`. Podpięte pod zdarzenie `hideout_train_light_started { durationS }` (subskrypcja w konstruktorze `HubSoundscape`, zdejmowana w `dispose`).
 Szczegóły syntezy, głośności i limitów opisuje sekcja „Otoczenie” w audio.md.
 
 `HubTrain` działa w stałym kroku: pierwszy przejazd po 25–40 s, kolejne co
@@ -1031,12 +1067,34 @@ podłogi. Pył ma stałą pulę i interpolowany render (`InstancedMesh`), nie tw
 `trainGain` 0,9, `trainLowHz` 38, `trainFilterHz` 130, `trainToneGain` 0,45 (szczegóły w audio.md).
 Pauza zamraża harmonogram i wycisza audio; to samo dzieje się przy otwartej stacji (zegar stoi, więc
 `HubScene` przekazuje `HubSoundscape.render(alpha, suspended)`, a audio dostaje `loop.paused || stacja otwarta`),
-nawet bez pointer locka, np. po `hub open`. Po zamknięciu stacji dźwięk wraca. Światła pozostają bez zmian:
-ich sterowanie jest prywatne w `src/render/**`.
+nawet bez pointer locka, np. po `hub open`. Po zamknięciu stacji dźwięk wraca.
 
 Ręczna próba w 30 s: otwórz `?scene=hub&debug=1`, odblokuj audio kliknięciem,
 w konsoli wykonaj `hub train`; po około 3,5 s sprawdź delikatny wstrząs i pył.
 `window.__neoryder.query('hubAmbience')` zwraca aktywne źródła i ich gain.
+
+## Żywa stacja
+
+`HideoutAmbience` działa tylko w układzie `hideout`. Kotwice z `src/data/hub/hideoutAmbience.json`
+umieszczają pył w szybie S4 i pod trzema lampami sklepienia. Para wznosi się znad rur
+N1, a dym znad palenisk na peronie i w S4. Trzy przecieki kończą się na wysokości
+tafli T2. `WaterSurface` odtwarza własne kręgi według zegara shadera.
+
+Pierwszy i kolejne rozbłyski w portalu E przypadają w odstępach 40–70 s czasu
+symulacji z `Rng`. Dwa reflektory na jednym quadzie zbliżają się w tunelu,
+chwilowo wzmacniając istniejące światło przy semaforze. Początek przejazdu emituje
+`hideout_train_light_started`. Trzy lampy sklepienia mają wzory `buzz`, `fail` i
+`pulse` z `CityLights`, z uwzględnieniem ustawienia błysków.
+
+W przebiegu koloru są maksymalnie trzy wywołania rysowania dla 64 drobin pyłu,
+40 sprite’ów pary i 9 kropli oraz jedno dla nadjeżdżających reflektorów. Moduł
+korzysta z istniejącego budżetu świateł punktowych. Strojenie jest w folderze
+`hideoutAmbience` panelu lil-gui. Zwiększenie pojemności puli wymaga ponownego
+wczytania sceny.
+
+Ręczna próba w 30 s w `?scene=hub&debug=1`: wykonaj `hub tp 33 -6.7 -112`,
+wykonaj `hub trainlight` i zamknij konsolę.
+Sprawdź narastanie i zanik reflektorów, a spod kładki sprawdź ruch kropli do T2.
 
 ## Spadek napięcia
 
@@ -1073,3 +1131,11 @@ Kamera sprawdza kolejno kąty +70°, −70°, +50°, −50°, +100° i −100° 
 - **Węgielek (4,5 s).** Postać gracza przyklęka, wykonuje dwa pociągnięcia dłonią i wstaje. Poza bazuje na klipie `Fixing_Kneeling`.
 - **Strojenie i debug.** Czasy, granice faz i odległości kamery zawiera `tuning.hub.cutaway`. Polecenia `cutaway noodles`, `cutaway cat` oraz `cutaway skip` odtwarzają oba ujęcia i powrót. `query('hubCutaway')` podaje `active`, `kind` i znormalizowany czas `t`.
 - `query('cutawayDebug')` zwraca pozycje animowanych kości i miski w świecie, pozycję spoczynkową na ladzie, rzut NDC postaci w rzeczywistej kamerze oraz kąt kadru i liczbę przesłonięć.
+
+### Bloki i trasy na galerii
+
+Wymiary `size` są lokalne względem `rotation` (XYZ, radiany). Rampa ma pochylony collider Rapiera i podpiera kapsułę gracza. Pole `yaw` zachowuje dotychczasowe znaczenie dodatkowego obrotu modelu. Prefiks `met_` wskazuje katalog modeli miejskich. Bloki `ceiling: true` są scalane osobno i znikają w ujęciach audytu `top`, `high-west` i `high-east`.
+
+Stojący NPC może mieć stopy na poziomej płycie `walkable: true`, np. na galerii o rzędnej 5,5 m. Punkty trasy dziedziczą Y postaci. Jawne Y musi być identyczne na całej trasie. Również między punktami podłoga musi podpierać całą szerokość przejścia. Stacje i kot korzystają z poziomu `playerSpawn.y`.
+
+W scenie `?scene=hub-setpieces` idź prosto po rampie na podest. Na wprost widać tablicę odjazdów, po prawej przeciek nad wodą. Pola `setPieces` opisuje dokument systemu renderu.

@@ -3478,5 +3478,205 @@
     "dominantColor": "#2e3b52",
     "description": "Podniesiona podłoga techniczna sterowni, serwerowni i biura.",
     "bytes": 30902
+  },
+  {
+    "id": "met_terrazzo",
+    "category": "surfaces",
+    "path": "surfaces/met_terrazzo.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#333a47",
+    "description": "Lastryko peronu, ciemne z jasnym kruszywem.",
+    "bytes": 116854
+  },
+  {
+    "id": "met_wall_tile_green",
+    "category": "surfaces",
+    "path": "surfaces/met_wall_tile_green.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#0d3716",
+    "description": "Kafle ścienne butelkowa zieleń z ciemną fugą.",
+    "bytes": 33948
+  },
+  {
+    "id": "met_wall_tile_cream",
+    "category": "surfaces",
+    "path": "surfaces/met_wall_tile_cream.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#aba796",
+    "description": "Kafle kremowe zabrudzone.",
+    "bytes": 91772
+  },
+  {
+    "id": "met_vault_concrete",
+    "category": "surfaces",
+    "path": "surfaces/met_vault_concrete.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#6b7483",
+    "description": "Beton sklepienia z zaciekami.",
+    "bytes": 156598
+  },
+  {
+    "id": "met_ballast",
+    "category": "surfaces",
+    "path": "surfaces/met_ballast.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#24252d",
+    "description": "Podsypka torowa z podkładami.",
+    "bytes": 79786
+  },
+  {
+    "id": "met_platform_edge_strip",
+    "category": "surfaces",
+    "path": "surfaces/met_platform_edge_strip.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#b78529",
+    "description": "Płyta ostrzegawcza krawędzi peronu z wypustkami, bursztynowa.",
+    "bytes": 151350
+  },
+  {
+    "id": "met_ad_bryzolyk",
+    "category": "posters",
+    "path": "posters/met_ad_bryzolyk.webp",
+    "width": 512,
+    "height": 512,
+    "dominantColor": "#262a3b",
+    "description": "S4, ściana szybu. Przedwojenna reklama napoju Bryzołyk.",
+    "bytes": 82786
+  },
+  {
+    "id": "met_ad_oslonik",
+    "category": "posters",
+    "path": "posters/met_ad_oslonik.webp",
+    "width": 512,
+    "height": 512,
+    "dominantColor": "#18311b",
+    "description": "S4, ściana szybu. Przedwojenna reklama ubezpieczeń Osłonik.",
+    "bytes": 87624
+  },
+  {
+    "id": "met_ad_zylokrag",
+    "category": "posters",
+    "path": "posters/met_ad_zylokrag.webp",
+    "width": 512,
+    "height": 512,
+    "dominantColor": "#2b2546",
+    "description": "S4, ściana szybu. Przedwojenna reklama implantów Żyłokrąg.",
+    "bytes": 91566
+  },
+  {
+    "id": "met_ad_dalejtor",
+    "category": "posters",
+    "path": "posters/met_ad_dalejtor.webp",
+    "width": 512,
+    "height": 512,
+    "dominantColor": "#26252d",
+    "description": "S4, ściana szybu. Przedwojenna reklama podróży Dalejtor.",
+    "bytes": 76016
+  },
+  {
+    "id": "met_iskra_nie_gasniemy",
+    "category": "posters",
+    "path": "posters/met_iskra_nie_gasniemy.webp",
+    "width": 512,
+    "height": 512,
+    "dominantColor": "#0b0c1c",
+    "description": "Hala, okolice siedziby Iskry. „ISKRA / NIE GAŚNIEMY”.",
+    "bytes": 104908
+  },
+  {
+    "id": "met_iskra_metro_jest_nasze",
+    "category": "posters",
+    "path": "posters/met_iskra_metro_jest_nasze.webp",
+    "width": 512,
+    "height": 512,
+    "dominantColor": "#fad297",
+    "description": "Hala, wejście na peron. „ISKRA / METRO JEST NASZE”.",
+    "bytes": 91180
+  },
+  {
+    "id": "met_route_m1",
+    "category": "posters",
+    "path": "posters/met_route_m1.webp",
+    "width": 1024,
+    "height": 512,
+    "dominantColor": "#011235",
+    "description": "Hala, przy przejściu na peron. Schemat M1 z wyróżnioną Kamienną.",
+    "bytes": 160016
+  },
+  {
+    "id": "met_track_voltage",
+    "category": "posters",
+    "path": "posters/met_track_voltage.webp",
+    "width": 1024,
+    "height": 512,
+    "dominantColor": "#f29802",
+    "description": "Hala, przy wejściu technicznym na tory. „ZAKAZ WSTĘPU / TOR POD NAPIĘCIEM”.",
+    "bytes": 157342
+  },
+  {
+    "id": "met_graffiti_wegielek",
+    "category": "decals",
+    "path": "decals/met_graffiti_wegielek.webp",
+    "width": 512,
+    "height": 512,
+    "dominantColor": "#202024",
+    "description": "S1, przy stoisku. Graffiti z kotem Węgielkiem i kredową koroną.",
+    "bytes": 27402
+  },
+  {
+    "id": "met_graffiti_kamienna_zyje",
+    "category": "decals",
+    "path": "decals/met_graffiti_kamienna_zyje.webp",
+    "width": 512,
+    "height": 512,
+    "dominantColor": "#f89200",
+    "description": "Hala, kafle przy zejściu S4. Graffiti „KAMIENNA ŻYJE”.",
+    "bytes": 21150
+  },
+  {
+    "id": "met_screen_service_error",
+    "category": "screens",
+    "path": "screens/met_screen_service_error.webp",
+    "width": 1024,
+    "height": 512,
+    "dominantColor": "#241900",
+    "description": "Hala, tablica odjazdów. „BŁĄD 07 / KURS ZAWIESZONY”.",
+    "bytes": 40146
+  },
+  {
+    "id": "met_limescale_drips",
+    "category": "decals",
+    "path": "decals/met_limescale_drips.webp",
+    "width": 512,
+    "height": 512,
+    "dominantColor": "#e5ddcd",
+    "description": "Hala lub S4, pod fugą. Jasne wapienne zacieki na kafle.",
+    "bytes": 26794
+  },
+  {
+    "id": "met_rust_drips",
+    "category": "decals",
+    "path": "decals/met_rust_drips.webp",
+    "width": 512,
+    "height": 512,
+    "dominantColor": "#9f7e43",
+    "description": "S4 lub S1, pod mocowaniami. Brunatno-ochrowe zacieki rdzy na kafle.",
+    "bytes": 22518
+  },
+  {
+    "id": "met_market_chalk_prices",
+    "category": "posters",
+    "path": "posters/met_market_chalk_prices.webp",
+    "width": 512,
+    "height": 512,
+    "dominantColor": "#292421",
+    "description": "S1, stragan spożywczy. Kredowy cennik herbaty, chleba i zupy.",
+    "bytes": 100902
   }
 ]

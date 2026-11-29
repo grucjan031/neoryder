@@ -70,6 +70,16 @@ const fusionKinds = [
   'fus_control_tile',
 ] as const;
 
+const metroKinds = [
+  'met_terrazzo',
+  'met_wall_tile_green',
+  'met_wall_tile_cream',
+  'met_vault_concrete',
+  'met_ballast',
+  'met_platform_edge_strip',
+  'met_rubber_floor',
+] as const;
+
 const residenceKinds = [
   'res_arch_concrete',
   'res_dark_walnut',
@@ -161,6 +171,7 @@ const portLooks = z
       ...offKinds,
       ...residenceKinds,
       ...fusionKinds,
+      ...metroKinds,
       ...medKinds,
       ...stnKinds,
       ...targKinds,
@@ -190,6 +201,7 @@ const portLooks = z
         ...offKinds,
         ...residenceKinds,
         ...fusionKinds,
+        ...metroKinds,
         ...medKinds,
         ...stnKinds,
         ...targKinds,
@@ -232,6 +244,7 @@ export const urbanKinds = [
   ...offKinds,
   ...residenceKinds,
   ...fusionKinds,
+  ...metroKinds,
   ...medKinds,
   ...stnKinds,
   ...targKinds,

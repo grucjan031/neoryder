@@ -23,9 +23,9 @@ const distance = (a: Point, b: Point) =>
 async function expectBowlOnCounter(page: Page) {
   const d = (await query(page, 'cutawayDebug')) as Measurement;
   expect(distance(d.bowlBase, d.rest)).toBeLessThanOrEqual(0.05);
-  // Górna powierzchnia metalowego blatu w hideout.json.
+  // Górna powierzchnia drewnianego blatu lady Heli w hideout.json (środek z = −27).
   expect(d.bowlBase[1]).toBeCloseTo(1.08, 4);
-  expect(Math.abs(d.bowlBase[2] + 17.6) + 0.14).toBeLessThan(0.85 / 2);
+  expect(Math.abs(d.bowlBase[2] + 27) + 0.14).toBeLessThan(0.85 / 2);
   expect(d.full).toBe(true);
   console.log(
     'Miska na ladzie',

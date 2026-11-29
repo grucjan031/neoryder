@@ -18,6 +18,8 @@ export class HubSoundscape {
   private readonly transform = new Object3D();
   private readonly off?: () => void;
   private readonly extraOffset: number;
+  private readonly portalIndex: number;
+  private portalPass: { elapsedS: number; durationS: number } | null = null;
 
   constructor(
     private readonly ctx: GameContext,
@@ -50,8 +52,9 @@ export class HubSoundscape {
       ctx.tuning.audio,
     );
     this.extraOffset = this.sources.length;
+    this.portalIndex = this.sources.findIndex((x) => x.kind === 'rumble');
     ctx.audio?.setAmbience([...this.sources, ...extraSources]);
-    this.off = ctx.commands?.register(
+    const offTrain = ctx.commands?.register(
       'hub train',
       'hub train — wymuś przejazd pociągu',
       (args) => {
@@ -60,6 +63,23 @@ export class HubSoundscape {
         return 'Pociąg przejeżdża za ścianą.';
       },
     );
+    const offPortal = ctx.commands?.register(
+      'hub portaltrain',
+      'hub portaltrain — przejazd pociągu w portalu E (dźwięk)',
+      (args) => {
+        if (args.length) return 'Użycie: hub portaltrain';
+        this.startPortalTrain();
+        return 'Pociąg w portalu E.';
+      },
+    );
+    const offLight = ctx.bus.on('hideout_train_light_started', (e) =>
+      this.startPortalTrain(e.durationS),
+    );
+    this.off = () => {
+      offTrain?.();
+      offPortal?.();
+      offLight();
+    };
   }
 
   setJukeboxTrack(track: number): void {
@@ -68,7 +88,22 @@ export class HubSoundscape {
     this.ctx.audio?.setAmbience([...this.sources, ...this.extraSources]);
   }
 
+  /**
+   * Przejazd pociągu w portalu E (dudnienie źródła `rumble`, obwiednia sin²).
+   * Wołane przez zdarzenie `hideout_train_light_started` oraz ręcznie (`hub portaltrain`).
+   */
+  startPortalTrain(durationS?: number): void {
+    const d = durationS ?? this.ctx.tuning.audio.portalTrainDefaultS;
+    if (this.portalIndex < 0 || !(d > 0)) return;
+    this.portalPass = { elapsedS: 0, durationS: d };
+  }
+
   step(dt: number, player: Vec3): void {
+    const pass = this.portalPass;
+    if (pass) {
+      pass.elapsedS += dt;
+      if (pass.elapsedS >= pass.durationS) this.portalPass = null;
+    }
     if (this.train.step(dt)) this.dust.burst(player);
     this.dust.step(dt);
   }
@@ -92,6 +127,18 @@ export class HubSoundscape {
     }
     this.mesh.count = count;
     this.mesh.instanceMatrix.needsUpdate = true;
+    if (this.portalIndex >= 0) {
+      const pass = this.portalPass;
+      const source = this.sources[this.portalIndex]!;
+      this.ctx.audio?.updateAmbienceSource(
+        this.portalIndex,
+        source.position,
+        pass
+          ? this.ctx.tuning.audio.portalTrainGain *
+              Math.sin(Math.PI * (pass.elapsedS / pass.durationS)) ** 2
+          : 0,
+      );
+    }
     this.ctx.audio?.setTrainPass(this.train.progress, hub);
     for (let i = 0; i < this.extraSources.length; i++) {
       const source = this.extraSources[i]!;

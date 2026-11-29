@@ -1,0 +1,194 @@
+{
+  "set": "hideout",
+  "tool": "built-in imagegen",
+  "sequential": true,
+  "textures": [
+    {
+      "id": "met_terrazzo",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Lastryko peronu, ciemne z jasnym kruszywem.",
+      "subject": "Dark graphite-blue terrazzo platform floor with pale cream and grey marble chips of varied sizes, worn polished surface, thin hairline cracks, no joint strips, no markings.",
+      "prompt": "Stylized-concept. One square perfectly seamless tileable albedo. Flat even light. Patterns continue at all opposite edges. Dark graphite-blue terrazzo platform floor with pale cream and grey marble chips of varied sizes, worn polished surface, thin hairline cracks, no joint strips, no markings. Cold, realistically worn, restrained painterly industrial realism. Front-on orthographic game texture for a fictional Neon Noir abandoned metro station. No scene, perspective, cast shadow, watermark, real logo, red, cyan, turquoise, pink or magenta. Keep all supplied Polish lettering exact; use slash separators as line breaks.",
+      "tint": "#4a505e"
+    },
+    {
+      "id": "met_wall_tile_green",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Kafle ścienne butelkowa zieleń z ciemną fugą.",
+      "subject": "Glazed bottle-green rectangular metro wall tiles in running bond, dark grey grout lines, glossy glaze with chips, crazing and subtle dirt streaks, no text.",
+      "prompt": "Stylized-concept. One square perfectly seamless tileable albedo. Flat even light. Patterns continue at all opposite edges. Glazed bottle-green rectangular metro wall tiles in running bond, dark grey grout lines, glossy glaze with chips, crazing and subtle dirt streaks, no text. Cold, realistically worn, restrained painterly industrial realism. Front-on orthographic game texture for a fictional Neon Noir abandoned metro station. No scene, perspective, cast shadow, watermark, real logo, red, cyan, turquoise, pink or magenta. Keep all supplied Polish lettering exact; use slash separators as line breaks.",
+      "tint": "#315a3a"
+    },
+    {
+      "id": "met_wall_tile_cream",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Kafle kremowe zabrudzone.",
+      "subject": "Dirty cream-beige square ceramic wall tiles in a regular grid, grey-brown grout, grime, soot film, a few cracked and missing corners, no text.",
+      "prompt": "Stylized-concept. One square perfectly seamless tileable albedo. Flat even light. Patterns continue at all opposite edges. Dirty cream-beige square ceramic wall tiles in a regular grid, grey-brown grout, grime, soot film, a few cracked and missing corners, no text. Cold, realistically worn, restrained painterly industrial realism. Front-on orthographic game texture for a fictional Neon Noir abandoned metro station. No scene, perspective, cast shadow, watermark, real logo, red, cyan, turquoise, pink or magenta. Keep all supplied Polish lettering exact; use slash separators as line breaks.",
+      "tint": "#8c8878"
+    },
+    {
+      "id": "met_vault_concrete",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Beton sklepienia z zaciekami.",
+      "subject": "Cold grey cast concrete vault surface with formwork board marks, long vertical water streaks, pale efflorescence and dark damp stains, no cracks pattern repeating.",
+      "prompt": "Stylized-concept. One square perfectly seamless tileable albedo. Flat even light. Patterns continue at all opposite edges. Cold grey cast concrete vault surface with formwork board marks, long vertical water streaks, pale efflorescence and dark damp stains, no cracks pattern repeating. Cold, realistically worn, restrained painterly industrial realism. Front-on orthographic game texture for a fictional Neon Noir abandoned metro station. No scene, perspective, cast shadow, watermark, real logo, red, cyan, turquoise, pink or magenta. Keep all supplied Polish lettering exact; use slash separators as line breaks.",
+      "tint": "#4b5362"
+    },
+    {
+      "id": "met_ballast",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Podsypka torowa z podkładami.",
+      "subject": "Top-down railway ballast of dark angular grey stones with two dark grey concrete sleepers crossing and rusty rail fixing plates, wet dark look, no rails.",
+      "prompt": "Stylized-concept. One square perfectly seamless tileable albedo. Flat even light. Patterns continue at all opposite edges. Top-down railway ballast of dark angular grey stones with two dark grey concrete sleepers crossing and rusty rail fixing plates, wet dark look, no rails. Cold, realistically worn, restrained painterly industrial realism. Front-on orthographic game texture for a fictional Neon Noir abandoned metro station. No scene, perspective, cast shadow, watermark, real logo, red, cyan, turquoise, pink or magenta. Keep all supplied Polish lettering exact; use slash separators as line breaks.",
+      "tint": "#43444c"
+    },
+    {
+      "id": "met_platform_edge_strip",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Płyta ostrzegawcza krawędzi peronu z wypustkami, bursztynowa.",
+      "subject": "Worn amber-yellow tactile warning paving slab with regular rows of raised round studs, scuffed, dirty, chipped edges, grime in the gaps.",
+      "prompt": "Stylized-concept. One square perfectly seamless tileable albedo. Flat even light. Patterns continue at all opposite edges. Worn amber-yellow tactile warning paving slab with regular rows of raised round studs, scuffed, dirty, chipped edges, grime in the gaps. Cold, realistically worn, restrained painterly industrial realism. Front-on orthographic game texture for a fictional Neon Noir abandoned metro station. No scene, perspective, cast shadow, watermark, real logo, red, cyan, turquoise, pink or magenta. Keep all supplied Polish lettering exact; use slash separators as line breaks.",
+      "tint": "#a8761a"
+    },
+    {
+      "id": "met_rubber_floor",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Guma podłogi wagonu.",
+      "subject": "Dark charcoal-blue train car rubber floor with fine ribbed anti-slip pattern, scuffs, dirt and worn paths, no markings.",
+      "prompt": "Stylized-concept. One square perfectly seamless tileable albedo. Flat even light. Patterns continue at all opposite edges. Dark charcoal-blue train car rubber floor with fine ribbed anti-slip pattern, scuffs, dirt and worn paths, no markings. Cold, realistically worn, restrained painterly industrial realism. Front-on orthographic game texture for a fictional Neon Noir abandoned metro station. No scene, perspective, cast shadow, watermark, real logo, red, cyan, turquoise, pink or magenta. Keep all supplied Polish lettering exact; use slash separators as line breaks.",
+      "tint": "#2c313b"
+    },
+    {
+      "id": "met_kamienna_mosaic",
+      "category": "signs",
+      "width": 512,
+      "height": 256,
+      "description": "Mozaika nazwy stacji KAMIENNA.",
+      "subject": "Warm white and amber tile-mosaic lettering with a thin amber border band, simple bold geometric serif-less capitals reading exactly one word: KAMIENNA. No other text.",
+      "prompt": "Stylized-concept. One wide 2:1 wayfinding sign for an underground metro station. Pure black negative space around luminous flat typography (black-key game shader), visually fill width. Warm white and amber tile-mosaic lettering with a thin amber border band, simple bold geometric serif-less capitals reading exactly one word: KAMIENNA. No other text. Front-on orthographic game texture for a fictional Neon Noir abandoned metro station. No scene, perspective, cast shadow, watermark, real logo, red, cyan, turquoise, pink or magenta. Keep all supplied Polish lettering exact; use slash separators as line breaks."
+    },
+    {
+      "id": "met_exit_closed",
+      "category": "signs",
+      "width": 512,
+      "height": 256,
+      "description": "Szyld WYJŚCIE — zamknięte.",
+      "subject": "Luminous green exit sign with a simple running-figure-free arrow, big text WYJŚCIE, below it smaller amber text ZAMKNIĘTE and a thick amber diagonal bar crossing the arrow. No other text.",
+      "prompt": "Stylized-concept. One wide 2:1 wayfinding sign for an underground metro station. Pure black negative space around luminous flat typography (black-key game shader), visually fill width. Luminous green exit sign with a simple running-figure-free arrow, big text WYJŚCIE, below it smaller amber text ZAMKNIĘTE and a thick amber diagonal bar crossing the arrow. No other text. Front-on orthographic game texture for a fictional Neon Noir abandoned metro station. No scene, perspective, cast shadow, watermark, real logo, red, cyan, turquoise, pink or magenta. Keep all supplied Polish lettering exact; use slash separators as line breaks."
+    },
+    {
+      "id": "met_line_map",
+      "category": "signs",
+      "width": 512,
+      "height": 512,
+      "description": "Mapa linii metra z Iskrą.",
+      "subject": "Simplified metro line diagram: one amber horizontal line and one cobalt line crossing at a ring station marked KAMIENNA, five small station dots with tiny unreadable ticks, a small warm-white lightning bolt spark symbol near KAMIENNA, header text LINIA M1. No other text.",
+      "prompt": "Stylized-concept. One square sign graphic for an underground metro station. Pure black negative space around luminous flat linework and typography (black-key game shader), visually fill the canvas. Simplified metro line diagram: one amber horizontal line and one cobalt line crossing at a ring station marked KAMIENNA, five small station dots with tiny unreadable ticks, a small warm-white lightning bolt spark symbol near KAMIENNA, header text LINIA M1. No other text. Front-on orthographic game texture for a fictional Neon Noir abandoned metro station. No scene, perspective, cast shadow, watermark, real logo, red, cyan, turquoise, pink or magenta. Keep all supplied Polish lettering exact; use slash separators as line breaks."
+    },
+    {
+      "id": "met_platform_numbers",
+      "category": "signs",
+      "width": 512,
+      "height": 256,
+      "description": "Numery peronów PERON 1 / PERON 2.",
+      "subject": "Two side-by-side luminous plates, left plate warm white digit 1 under word PERON, right plate amber digit 2 under word PERON; exact text PERON 1 and PERON 2 only. Thin cobalt frame lines.",
+      "prompt": "Stylized-concept. One wide 2:1 wayfinding sign for an underground metro station. Pure black negative space around luminous flat typography (black-key game shader), visually fill width. Two side-by-side luminous plates, left plate warm white digit 1 under word PERON, right plate amber digit 2 under word PERON; exact text PERON 1 and PERON 2 only. Thin cobalt frame lines. Front-on orthographic game texture for a fictional Neon Noir abandoned metro station. No scene, perspective, cast shadow, watermark, real logo, red, cyan, turquoise, pink or magenta. Keep all supplied Polish lettering exact; use slash separators as line breaks."
+    },
+    {
+      "id": "met_poster_safety",
+      "category": "posters",
+      "width": 512,
+      "height": 512,
+      "description": "Stary plakat BHP metra.",
+      "subject": "Faded 1990s-style metro safety poster: stylised faceless pictogram figure standing back from a platform edge with an amber line, cobalt and cream palette, torn corners and water stains. Headline exactly: NIE PRZEKRACZAJ LINII. No red, no faces.",
+      "prompt": "Stylized-concept. One flat paper poster/wall panel filling the ENTIRE canvas edge-to-edge, opaque, no outer background, no green. Faded 1990s-style metro safety poster: stylised faceless pictogram figure standing back from a platform edge with an amber line, cobalt and cream palette, torn corners and water stains. Headline exactly: NIE PRZEKRACZAJ LINII. No red, no faces. Front-on orthographic game texture for a fictional Neon Noir abandoned metro station. No scene, perspective, cast shadow, watermark, real logo, red, cyan, turquoise, pink or magenta. Keep all supplied Polish lettering exact; use slash separators as line breaks."
+    },
+    {
+      "id": "met_kids_drawings",
+      "category": "posters",
+      "width": 512,
+      "height": 512,
+      "description": "Rysunki dzieci przypięte do ściany.",
+      "subject": "Cluster of 6 pinned childrens crayon drawings on cream paper over a pale grey tile wall: a house, a sun, a cat, a lightning bolt, tall buildings, stick figures without faces; only amber, green, violet, blue, grey and brown crayon colours. No text.",
+      "prompt": "Stylized-concept. One flat paper poster/wall panel filling the ENTIRE canvas edge-to-edge, opaque, no outer background, no green. Cluster of 6 pinned childrens crayon drawings on cream paper over a pale grey tile wall: a house, a sun, a cat, a lightning bolt, tall buildings, stick figures without faces; only amber, green, violet, blue, grey and brown crayon colours. No text. Front-on orthographic game texture for a fictional Neon Noir abandoned metro station. No scene, perspective, cast shadow, watermark, real logo, red, cyan, turquoise, pink or magenta. Keep all supplied Polish lettering exact; use slash separators as line breaks."
+    },
+    {
+      "id": "met_missing_wall",
+      "category": "posters",
+      "width": 1024,
+      "height": 512,
+      "description": "Ściana zaginionych: zdjęcia bez twarzy, sylwetki.",
+      "subject": "Wall of many pinned small paper notes and photo cards in a grid with string and pins, each photo shows only a blank grey head-and-shoulders silhouette without any face, short handwritten first-name-only scribbles unreadable, amber candle-light stains, faded paper. No readable text, no real faces.",
+      "prompt": "Stylized-concept. One flat paper poster/wall panel filling the ENTIRE canvas edge-to-edge, opaque, no outer background, no green. Wall of many pinned small paper notes and photo cards in a grid with string and pins, each photo shows only a blank grey head-and-shoulders silhouette without any face, short handwritten first-name-only scribbles unreadable, amber candle-light stains, faded paper. No readable text, no real faces. Front-on orthographic game texture for a fictional Neon Noir abandoned metro station. No scene, perspective, cast shadow, watermark, real logo, red, cyan, turquoise, pink or magenta. Keep all supplied Polish lettering exact; use slash separators as line breaks."
+    },
+    {
+      "id": "met_graffiti_iskra",
+      "category": "decals",
+      "width": 512,
+      "height": 512,
+      "description": "Graffiti z błyskawicą Iskry.",
+      "subject": "Spray-paint graffiti of a bold lightning bolt spark inside a rough circle with the word ISKRA in hand-sprayed block letters, warm white and amber paint with violet drips.",
+      "prompt": "Stylized-concept. One flat decal, genuine transparent alpha immediately outside its silhouette, uniform chroma green #00ff00 background for keying. Fill the canvas with only a small safety margin. Spray-paint graffiti of a bold lightning bolt spark inside a rough circle with the word ISKRA in hand-sprayed block letters, warm white and amber paint with violet drips. Front-on orthographic game texture for a fictional Neon Noir abandoned metro station. No scene, perspective, cast shadow, watermark, real logo, red, cyan, turquoise, pink or magenta. Keep all supplied Polish lettering exact; use slash separators as line breaks."
+    },
+    {
+      "id": "met_water_stain",
+      "category": "decals",
+      "width": 512,
+      "height": 512,
+      "description": "Zaciek na ścianie.",
+      "subject": "Semi-transparent dark blue-grey and brown water stain with vertical drip streaks and a pale mineral crust edge, soft irregular organic silhouette.",
+      "prompt": "Stylized-concept. One flat decal, genuine transparent alpha immediately outside its silhouette, uniform chroma green #00ff00 background for keying. Fill the canvas with only a small safety margin. Semi-transparent dark blue-grey and brown water stain with vertical drip streaks and a pale mineral crust edge, soft irregular organic silhouette. Front-on orthographic game texture for a fictional Neon Noir abandoned metro station. No scene, perspective, cast shadow, watermark, real logo, red, cyan, turquoise, pink or magenta. Keep all supplied Polish lettering exact; use slash separators as line breaks."
+    },
+    {
+      "id": "met_chalk_hopscotch",
+      "category": "decals",
+      "width": 512,
+      "height": 512,
+      "description": "Klasy kredą.",
+      "subject": "Chalk-drawn hopscotch grid of ten squares with numbers 1 to 10, white and pale amber chalk, dusty, smudged and scuffed, flat top-down.",
+      "prompt": "Stylized-concept. One flat decal, genuine transparent alpha immediately outside its silhouette, uniform chroma green #00ff00 background for keying. Fill the canvas with only a small safety margin. Chalk-drawn hopscotch grid of ten squares with numbers 1 to 10, white and pale amber chalk, dusty, smudged and scuffed, flat top-down. Front-on orthographic game texture for a fictional Neon Noir abandoned metro station. No scene, perspective, cast shadow, watermark, real logo, red, cyan, turquoise, pink or magenta. Keep all supplied Polish lettering exact; use slash separators as line breaks."
+    },
+    {
+      "id": "screen_departures",
+      "category": "screens",
+      "width": 1024,
+      "height": 512,
+      "description": "Tablica odjazdów jako lista misji.",
+      "subject": "Station departures board: header ODJAZDY, four rows with amber text and a time, destinations in Polish: BRAMA PÓŁNOCNA / PORT / DZIELNICA KUROGANE / NA ZLECENIE, small column PERON with 1 or 2, one row green status text NA CZASIE. No other text.",
+      "prompt": "Stylized-concept. One edge-to-edge flat technical display graphic, near-black background, no monitor casing. Station departures board: header ODJAZDY, four rows with amber text and a time, destinations in Polish: BRAMA PÓŁNOCNA / PORT / DZIELNICA KUROGANE / NA ZLECENIE, small column PERON with 1 or 2, one row green status text NA CZASIE. No other text. Front-on orthographic game texture for a fictional Neon Noir abandoned metro station. No scene, perspective, cast shadow, watermark, real logo, red, cyan, turquoise, pink or magenta. Keep all supplied Polish lettering exact; use slash separators as line breaks."
+    },
+    {
+      "id": "screen_metro_cctv",
+      "category": "screens",
+      "width": 512,
+      "height": 512,
+      "description": "Podgląd kamer metra.",
+      "subject": "Four-panel CCTV monitor grid, each panel green-tinted phosphor noise showing a faint empty platform, tunnel, stair, hall; small labels KAM 1 KAM 2 KAM 3 KAM 4, no people, no red recording dot.",
+      "prompt": "Stylized-concept. One edge-to-edge flat technical display graphic, near-black background, no monitor casing. Four-panel CCTV monitor grid, each panel green-tinted phosphor noise showing a faint empty platform, tunnel, stair, hall; small labels KAM 1 KAM 2 KAM 3 KAM 4, no people, no red recording dot. Front-on orthographic game texture for a fictional Neon Noir abandoned metro station. No scene, perspective, cast shadow, watermark, real logo, red, cyan, turquoise, pink or magenta. Keep all supplied Polish lettering exact; use slash separators as line breaks."
+    },
+    {
+      "id": "screen_dispatcher",
+      "category": "screens",
+      "width": 1024,
+      "height": 512,
+      "description": "Pulpit dyspozytora.",
+      "subject": "Dispatcher console display: schematic track layout in amber and cobalt lines, small green and amber signal squares, panel texts DYSPOZYTORNIA / ODCINEK KAMIENNA / ZASILANIE: WYŁ. / ŁĄCZNOŚĆ: ISKRA. No other text.",
+      "prompt": "Stylized-concept. One edge-to-edge flat technical display graphic, near-black background, no monitor casing. Dispatcher console display: schematic track layout in amber and cobalt lines, small green and amber signal squares, panel texts DYSPOZYTORNIA / ODCINEK KAMIENNA / ZASILANIE: WYŁ. / ŁĄCZNOŚĆ: ISKRA. No other text. Front-on orthographic game texture for a fictional Neon Noir abandoned metro station. No scene, perspective, cast shadow, watermark, real logo, red, cyan, turquoise, pink or magenta. Keep all supplied Polish lettering exact; use slash separators as line breaks."
+    }
+  ]
+}

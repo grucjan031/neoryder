@@ -28,13 +28,7 @@ export const positiveVec3Schema = z.object({
   z: positive,
 });
 
-export const setPieceSchema = z.object({
-  kind: z.literal('fusionReactor'),
-  position: vec3Schema,
-  yaw: finite.optional(),
-  scale: positive.optional(),
-});
-export type SetPieceDefinition = z.infer<typeof setPieceSchema>;
+export { setPieceSchema, type SetPieceDefinition } from './dressingSchema';
 
 const hazardCycleSchema = z.object({
   onS: positive,
@@ -220,7 +214,6 @@ export const roomSchema = z
     panoramaDropM: nonnegative.optional(),
     arena: arenaSchema.optional(),
     blocks: z.array(roomBlockSchema),
-    setPieces: z.array(setPieceSchema).optional(),
     civilians: z
       .array(
         z.object({
@@ -295,6 +288,23 @@ type Rect = { minX: number; maxX: number; minZ: number; maxZ: number };
 export const FLOOR_EPSILON_M = 1e-6;
 /** Wysokość korpusu sprawdzana nad punktem spawnu na wyższej kondygnacji (m). */
 const SPAWN_BODY_HEIGHT_M = 1.8;
+
+/** Odległość od obrysu bloku na płaszczyźnie XZ, z obrotem wokół Y. */
+export function distanceToBlockXZ(
+  block: z.infer<typeof roomBlockSchema>,
+  x: number,
+  z: number,
+): number {
+  const yaw = block.rotation?.y ?? 0;
+  const dx = x - block.position.x,
+    dz = z - block.position.z;
+  const c = Math.cos(yaw),
+    s = Math.sin(yaw);
+  return Math.hypot(
+    Math.max(0, Math.abs(dx * c - dz * s) - block.size.x / 2),
+    Math.max(0, Math.abs(dx * s + dz * c) - block.size.z / 2),
+  );
+}
 
 function footprint(block: z.infer<typeof roomBlockSchema>): Rect {
   // Układ walidacji używa prostokątów. Ćwierćobrót zachowuje ten kształt dokładnie.
@@ -596,7 +606,8 @@ export function validateLayout(
       const supported = upperFloors.some(
         (block) =>
           Math.abs(block.position.y + block.size.y / 2 - y) <=
-            FLOOR_EPSILON_M && contains(footprint(block), point.x, point.z),
+            FLOOR_EPSILON_M &&
+          distanceToBlockXZ(block, point.x, point.z) <= FLOOR_EPSILON_M,
       );
       if (!supported) {
         ctx.addIssue({
@@ -611,7 +622,7 @@ export function validateLayout(
         (block) =>
           block.position.y - block.size.y / 2 < y + SPAWN_BODY_HEIGHT_M &&
           block.position.y + block.size.y / 2 > y + FLOOR_EPSILON_M &&
-          contains(footprint(block), point.x, point.z),
+          distanceToBlockXZ(block, point.x, point.z) <= FLOOR_EPSILON_M,
       );
       if (blocked) {
         ctx.addIssue({

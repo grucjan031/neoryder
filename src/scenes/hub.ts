@@ -1,5 +1,4 @@
 import {
-  BoxGeometry,
   CylinderGeometry,
   Group,
   Mesh,
@@ -46,7 +45,14 @@ import type { PlayerState } from '../player/playerController';
 import type { MetaManager } from '../progression/meta';
 import { loadMetaManager, saveMetaManager } from '../progression/metaSave';
 import { CityDressing } from '../render/city/dressing';
-import { cloneCityModel, loadDecor } from '../render/cityModels';
+import { HideoutAmbience, hideoutAmbience } from '../render/city/hideoutAmbience';
+import {
+  addBlockVisual,
+  blockCollider,
+  blockQuaternion,
+  ceilingGroup,
+} from './staticBlocks';
+import { loadDecor } from '../render/cityModels';
 import { FppViewModel } from '../render/fppViewModel';
 import { HubStationMarkers } from '../render/hubStationMarkers';
 import { createStyleLights } from '../render/lights';
@@ -176,7 +182,7 @@ const EMPTY_ACTIONS: ReadonlySet<never> = new Set();
 
 /** Kryjówka ruchu oporu (F4-07): peron nieczynnej stacji metra, FPP bez wrogów, stacje jako strefy z nakładkami UI. */
 export class HubScene implements Scene {
-  readonly id = 'hub';
+  readonly id: string = 'hub';
   private layout: HubLayout;
   private readonly params: URLSearchParams;
   private readonly navigate: (url: string) => void;
@@ -243,6 +249,7 @@ export class HubScene implements Scene {
   private markers?: HubStationMarkers;
   private atmosphere?: SceneAtmosphere;
   private dressing?: CityDressing;
+  private ambience?: HideoutAmbience;
   private decor?: HubDecor;
   private soundscape?: HubSoundscape;
   private fauna?: HubFauna;
@@ -382,9 +389,11 @@ export class HubScene implements Scene {
     batchStaticGeometry(staticWorld, this.geometries, {
       cellSize: HUB_BATCH_CELL_M,
     });
+    if (this.layout.id === hideoutAmbience.layoutId)
+      this.ambience = new HideoutAmbience(this.root, ctx);
     this.dressing = new CityDressing(
       this.root,
-      this.layout,
+      this.ambience?.dressingLayout(this.layout) ?? this.layout,
       this.atmosphere.theme,
       floorY,
       this.layout.id,
@@ -523,6 +532,7 @@ export class HubScene implements Scene {
     const models = new Group();
     models.name = 'static-models';
     staticWorld.add(blocks, models);
+    const ceilings = ceilingGroup(this.root, this.layout.blocks);
     await Promise.all(
       this.layout.blocks.map(
         async ({
@@ -533,25 +543,33 @@ export class HubScene implements Scene {
           interactive,
           yaw,
           shape,
+          rotation,
+          ceiling,
+          visible,
         }) => {
+          const quaternion = blockQuaternion(rotation);
           const collider = this.world.createCollider(
-            (shape === 'barrel'
-              ? this.rapier.ColliderDesc.cylinder(size.y / 2, size.x / 2)
-              : this.rapier.ColliderDesc.cuboid(
-                  size.x / 2,
-                  size.y / 2,
-                  size.z / 2,
-                )
-            )
-              .setTranslation(position.x, position.y, position.z)
-              .setCollisionGroups(
-                interactionGroups(CollisionGroup.World, 0xffff),
-              ),
+            blockCollider(
+              this.rapier.ColliderDesc,
+              size,
+              position,
+              quaternion,
+              shape === 'barrel',
+            ),
           );
+          const matrix = new Matrix4().makeRotationFromQuaternion(
+            quaternion,
+          ).elements;
+          const halfHeight =
+            (Math.abs(matrix[1]!) * size.x +
+              Math.abs(matrix[5]!) * size.y +
+              Math.abs(matrix[9]!) * size.z) /
+            2;
           this.blockTops.set(
             collider.handle,
-            position.y + size.y / 2 - this.layout.playerSpawn.y,
+            position.y + halfHeight - this.layout.playerSpawn.y,
           );
+          if (visible === false) return;
           if (shape === 'barrel') {
             const barrel = new Group();
             barrel.name = 'hub:barrel';
@@ -594,31 +612,33 @@ export class HubScene implements Scene {
               'rubber',
               size.y * 0.36,
             );
-            blocks.add(barrel);
+            barrel.quaternion.copy(quaternion);
+            (ceiling ? ceilings : blocks).add(barrel);
             return;
           }
-          const geometry = new BoxGeometry(size.x, size.y, size.z);
-          this.geometries.add(geometry);
-          const fallback = new Mesh(
-            geometry,
-            getMaterial(interactive ? 'interactive' : (material ?? 'world')),
+          await addBlockVisual(
+            {
+              size,
+              position,
+              model,
+              rotation: quaternion,
+              modelYaw: yaw,
+              surface: interactive ? 'interactive' : (material ?? 'world'),
+              modelMaterial: interactive ? 'interactive' : material,
+            },
+            ceiling ? ceilings : blocks,
+            ceiling ? ceilings : models,
+            this.geometries,
+            this.loadModels,
+            () => this.disposed,
           );
-          fallback.position.set(position.x, position.y, position.z);
-          blocks.add(fallback);
-          if (!model?.startsWith('city_') || !this.loadModels) return;
-          try {
-            const scene = await cloneCityModel(model);
-            if (!scene || this.disposed) return;
-            scene.position.set(position.x, position.y - size.y / 2, position.z);
-            scene.rotation.y = yaw ?? 0;
-            blocks.remove(fallback);
-            models.add(scene);
-          } catch {
-            // Bryła zastępcza zostaje (ten sam collider).
-          }
         },
       ),
     );
+    if (ceilings.children.length)
+      batchStaticGeometry(ceilings, this.geometries, {
+        cellSize: HUB_BATCH_CELL_M,
+      });
   }
 
   /** NPC: widok (`HubNpcs`) i collider walca, przez który gracz nie przechodzi. */
@@ -1131,6 +1151,9 @@ export class HubScene implements Scene {
         this.talk?.line.id === state.def.id
           ? null
           : this.chatter.lookTargetFor(state.def.id),
+        player.y + this.previous.height / 2 > state.position.y &&
+          player.y - this.previous.height / 2 <
+            state.position.y + npcHeight(state.def),
       );
     this.stepKidsCat(dt, player);
     for (const entry of this.npcBodies) {
@@ -1140,6 +1163,7 @@ export class HubScene implements Scene {
       entry.body.setNextKinematicTranslation(entry.translation);
     }
     this.soundscape?.step(dt, player);
+    this.ambience?.step(dt);
     if (this.powerDip.step(dt)) this.commentPowerDip(player);
     if (!playing)
       this.player.step(
@@ -1357,6 +1381,7 @@ export class HubScene implements Scene {
       this.ctx.camera?.position ?? this.player.getState().position,
     );
     const camera = this.ctx.camera;
+    this.ambience?.render(alpha);
     if (!camera) {
       this.dressing?.render(frameDt, undefined);
       this.soundscape?.render(alpha, this.stations.opened !== null);
@@ -1847,6 +1872,7 @@ export class HubScene implements Scene {
       this.ctx?.audio?.setPowerLevel(1);
       this.decor?.dispose();
       this.soundscape?.dispose();
+      this.ambience?.dispose();
       this.fauna?.dispose();
       this.dressing?.dispose();
       this.root.removeFromParent();

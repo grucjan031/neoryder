@@ -14,8 +14,20 @@ import data from '../../src/data/scenes/horizonTest.json';
 const room = loadRoom(data);
 const profile = weatherDefinitions.get('clearNight')!;
 
-it('zachowuje parametry małego pokoju i kryjówki', () => {
-  for (const layout of [roomDefinitions.get('combatRing')!, hideout]) {
+it('kryjówka „Węzeł Kamienna” (ok. 93 × 67 m) przechodzi w tryb rozszerzony z mgłą przed płaszczyzną far', () => {
+  const fog = { nearM: 18, farM: 135 };
+  const horizon = horizonParameters(
+    worldEnvelope(hideout.blocks, hideout.playerSpawn),
+    fog,
+  );
+  expect(horizon.expanded).toBe(true);
+  expect(horizon.near).toBeGreaterThanOrEqual(0.1);
+  expect(horizon.far).toBeGreaterThanOrEqual(220);
+  expect(horizon.fogFar).toBeLessThan(horizon.far);
+});
+
+it('zachowuje parametry małego pokoju', () => {
+  for (const layout of [roomDefinitions.get('combatRing')!]) {
     const fog = { nearM: 18, farM: 135 };
     const horizon = horizonParameters(
       worldEnvelope(layout.blocks, layout.playerSpawn),

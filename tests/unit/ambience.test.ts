@@ -265,6 +265,98 @@ describe('źródła kryjówki', () => {
   });
 });
 
+describe('pejzaż dźwiękowy Węzła Kamienna', () => {
+  const sources = loadAmbience(extra).sources;
+  const zone = (id: string) => {
+    const z = loadHubLayout(hideout).zones?.find((q) => q.id === id);
+    if (!z) throw new Error(id);
+    return z.rect;
+  };
+  const inside = (id: string, kind: string) => {
+    const r = zone(id);
+    return sources.some(
+      (s) =>
+        s.kind === kind &&
+        s.position.x >= r.x0 &&
+        s.position.x <= r.x1 &&
+        s.position.z >= r.z0 &&
+        s.position.z <= r.z1,
+    );
+  };
+
+  it('każde źródło leży w obrysie stacji, ma profil i sensowny zasięg', () => {
+    for (const s of sources) {
+      expect(s.position.x).toBeGreaterThanOrEqual(-46);
+      expect(s.position.x).toBeLessThanOrEqual(46);
+      expect(s.position.z).toBeGreaterThanOrEqual(-32);
+      expect(s.position.z).toBeLessThanOrEqual(34);
+      expect(tuning.audio.ambienceProfiles[s.kind]).toBeDefined();
+    }
+  });
+
+  it('strefy mają swoje źródła: portale, tor T2, szyb, targ, bar, serwerownia, radio, jadłodajnia', () => {
+    expect(inside('portal_w', 'wind')).toBe(true);
+    expect(inside('portal_e', 'wind')).toBe(true);
+    expect(inside('portal_e', 'rumble')).toBe(true);
+    expect(inside('tracks', 'water')).toBe(true);
+    expect(inside('escalators', 'generator')).toBe(true);
+    expect(inside('escalators', 'rain')).toBe(true);
+    expect(inside('market', 'crowd')).toBe(true);
+    expect(inside('bar', 'jukebox')).toBe(true);
+    expect(inside('bar', 'crowd')).toBe(true);
+    expect(inside('server', 'generator')).toBe(true);
+    expect(inside('radio', 'radio')).toBe(true);
+    expect(inside('power', 'generator')).toBe(true);
+    expect(inside('canteen', 'cooking')).toBe(true);
+    expect(inside('hall', 'wind')).toBe(true);
+  });
+
+  it('woda zalanego toru leży nad taflą, a ognisko i bar są w swoich strefach', () => {
+    const layout = loadHubLayout(hideout);
+    const water = layout.setPieces?.find((p) => p.kind === 'waterSurface');
+    const s = sources.find((q) => q.kind === 'water')!;
+    expect(Math.abs(s.position.x - water!.position.x)).toBeLessThan(6);
+    expect(Math.abs(s.position.z - water!.position.z)).toBeLessThan(2);
+    const fires = hubAmbienceSources(layout, { sources: [] }).filter(
+      (q) => q.kind === 'fire',
+    );
+    expect(fires).toHaveLength(layout.fires?.length ?? 0);
+  });
+
+  it('przejazd w portalu E: źródło rumble ma gain 0 do startu, potem obwiednia i powrót do 0', () => {
+    const c = setup();
+    const ctx = {
+      bus: new EventBus(),
+      commands: new CommandRegistry(),
+      tuning: c.t,
+      rng: new Rng('portal'),
+      loop: { paused: false },
+      audio: c.audio,
+    } as unknown as GameContext;
+    const sc = new HubSoundscape(ctx, new Group(), loadHubLayout(hideout));
+    const gains = (): number[] =>
+      c.audio.activeAmbience
+        .filter((a) => a.kind === 'rumble')
+        .map((a) => a.gain);
+    const near = { x: 41, y: 1.5, z: 0 };
+    c.listener.position = { ...near };
+    sc.render(0.5);
+    expect(gains()).toEqual([]);
+    ctx.bus.emit('hideout_train_light_started', {
+      point: { x: 43, y: 1, z: -3.5 },
+      durationS: 2,
+    });
+    for (let i = 0; i < 60; i++) sc.step(1 / 60, near);
+    sc.render(0.5);
+    expect(gains()[0]).toBeGreaterThan(c.t.audio.portalTrainGain * 0.9);
+    for (let i = 0; i < 70; i++) sc.step(1 / 60, near);
+    sc.render(0.5);
+    expect(gains()).toEqual([]);
+    expect(ctx.commands!.execute('hub portaltrain')).toContain('portalu E');
+    sc.dispose();
+  });
+});
+
 describe('przestrzenne otoczenie', () => {
   it('szum i losowe impulsy powtarzają się dla tego samego ziarna', () => {
     const a = setup(),

@@ -10,6 +10,8 @@ import {
   flickerSchema,
 } from './dressingSchema';
 import {
+  distanceToBlockXZ,
+  FLOOR_EPSILON_M,
   roomBlockSchema,
   roomSpawnPointSchema,
   validateLayout,
@@ -116,17 +118,53 @@ export type HubStationDef = z.infer<typeof hubStationSchema>;
  * `poster` — nieprzezroczysty plakat, baner albo mural (`/assets/textures/posters/<texture>.webp`).
  * Płaszczyzna patrzy w +Z przy yaw = 0. Kosmetyka bez collidera.
  */
-export const hubPanelSchema = z.object({
-  kind: z.enum(['tiles', 'screen', 'poster']),
-  texture: textureId,
-  position: vec3Schema,
-  size: size2,
-  yaw: finite,
-  tileM: positive.optional(),
-  roughness: z.number().min(0).max(1).optional(),
-  tint: hexColor.optional(),
-  ...campaignGateFields,
-});
+/** Kształty poświaty `glow`: plama, łuna w górę / w dół od krawędzi (kinkiet, świetlówka), miękki prostokąt (okno). */
+export const HUB_GLOW_SHAPES = ['radial', 'up', 'down', 'soft'] as const;
+/** Paleta poświat otoczenia (ADR 0006): bez czerwieni, cyanu i magenty. */
+const GLOW_COLORS = ['#ffae1a', '#6dff4a', '#8a5cff', '#3d7bff', '#fff1d6'];
+
+/**
+ * `glow` — poświata bez źródła światła: addytywny quad z gradientem (`texture` = kształt z `HUB_GLOW_SHAPES`,
+ * `tint` z palety ADR 0006, `glow` = jasność 0..1). Przy `poster` pole `glow` to podświetlenie (kaseton).
+ */
+export const hubPanelSchema = z
+  .object({
+    kind: z.enum(['tiles', 'screen', 'poster', 'glow']),
+    texture: textureId,
+    position: vec3Schema,
+    size: size2,
+    yaw: finite,
+    tileM: positive.optional(),
+    roughness: z.number().min(0).max(1).optional(),
+    tint: hexColor.optional(),
+    glow: z.number().min(0).max(1).optional(),
+    ...campaignGateFields,
+  })
+  .superRefine((panel, ctx) => {
+    if (
+      panel.glow !== undefined &&
+      panel.kind !== 'glow' &&
+      panel.kind !== 'poster'
+    )
+      ctx.addIssue({
+        code: 'custom',
+        path: ['glow'],
+        message: 'Pole glow tylko dla poświaty i plakatu.',
+      });
+    if (panel.kind !== 'glow') return;
+    if (!(HUB_GLOW_SHAPES as readonly string[]).includes(panel.texture))
+      ctx.addIssue({
+        code: 'custom',
+        path: ['texture'],
+        message: `Kształt poświaty: ${HUB_GLOW_SHAPES.join(', ')}.`,
+      });
+    if (!panel.tint || !GLOW_COLORS.includes(panel.tint.toLowerCase()))
+      ctx.addIssue({
+        code: 'custom',
+        path: ['tint'],
+        message: 'Poświata wymaga barwy z palety ADR 0006.',
+      });
+  });
 export type HubPanelDef = z.infer<typeof hubPanelSchema>;
 
 /** Akcent NPC (paleta neonów z ADR 0006): słaba poświata krawędzi sylwetki. */
@@ -384,6 +422,15 @@ export const hubLayoutSchema = z
     });
     const ids = new Set<string>();
     layout.stations.forEach((station, index) => {
+      if (
+        station.position.y !== undefined &&
+        station.position.y !== layout.playerSpawn.y
+      )
+        ctx.addIssue({
+          code: 'custom',
+          path: ['stations', index, 'position', 'y'],
+          message: 'Stacja musi leżeć na poziomie playerSpawn.y.',
+        });
       if (ids.has(station.id))
         ctx.addIssue({
           code: 'custom',
@@ -475,7 +522,7 @@ export const hubLayoutSchema = z
     validateLayout(
       {
         playerSpawn: layout.playerSpawn,
-        blocks: layout.blocks.map(({ size, position }) => ({ size, position })),
+        blocks: layout.blocks,
         spawnPoints: [
           ...layout.stations.map((station) => station.position),
           ...standingNpcs(layout).map(({ npc }) => npc.position),
@@ -556,44 +603,80 @@ export function loadHubLayout(data: unknown): HubLayout {
   return hubLayoutSchema.parse(data);
 }
 
-/** Próbki trasy sprawdzają cały zapas kolidera, także na styku sąsiednich podłóg. */
-function validateNpcRoutes(layout: HubLayout, ctx: z.RefinementCtx): void {
-  const ground = layout.playerSpawn.y;
-  const floors = layout.blocks.filter(
-    (b) => b.position.y + b.size.y / 2 === ground,
-  );
-  const onFloor = (x: number, z: number, radius: number): boolean => {
-    const xs = [x - radius, x + radius];
-    const zs = [z - radius, z + radius];
-    for (const b of floors) {
-      for (const edge of [
-        b.position.x - b.size.x / 2,
-        b.position.x + b.size.x / 2,
-      ])
-        if (edge > x - radius && edge < x + radius) xs.push(edge);
-      for (const edge of [
-        b.position.z - b.size.z / 2,
-        b.position.z + b.size.z / 2,
-      ])
-        if (edge > z - radius && edge < z + radius) zs.push(edge);
-    }
-    xs.sort((a, b) => a - b);
-    zs.sort((a, b) => a - b);
-    for (let a = 1; a < xs.length; a++)
-      for (let b = 1; b < zs.length; b++) {
-        const px = (xs[a - 1]! + xs[a]!) / 2,
-          pz = (zs[b - 1]! + zs[b]!) / 2;
-        if (
-          !floors.some(
-            (f) =>
-              Math.abs(px - f.position.x) <= f.size.x / 2 &&
-              Math.abs(pz - f.position.z) <= f.size.z / 2,
-          )
-        )
-          return false;
+type PointXZ = { x: number; z: number };
+type HubBlock = HubLayout['blocks'][number];
+
+/** Odejmij prostokąt podpory od wypukłego wielokąta. Reszta może mieć kilka części. */
+function subtractFloor(polygon: PointXZ[], floor: HubBlock): PointXZ[][] {
+  const yaw = floor.rotation?.y ?? 0;
+  const c = Math.cos(yaw),
+    s = Math.sin(yaw);
+  const outside: PointXZ[][] = [];
+  let inside = polygon;
+  for (const [nx, nz, half] of [
+    [c, -s, floor.size.x / 2],
+    [-c, s, floor.size.x / 2],
+    [s, c, floor.size.z / 2],
+    [-s, -c, floor.size.z / 2],
+  ] as const) {
+    const distance = (p: PointXZ) =>
+      nx * (p.x - floor.position.x) +
+      nz * (p.z - floor.position.z) -
+      half -
+      FLOOR_EPSILON_M;
+    const keep: PointXZ[] = [],
+      discard: PointXZ[] = [];
+    let prev = inside[inside.length - 1]!;
+    let dp = distance(prev);
+    for (const cur of inside) {
+      const dc = distance(cur);
+      if (dp > 0 !== dc > 0) {
+        const t = dp / (dp - dc);
+        const cross = {
+          x: prev.x + t * (cur.x - prev.x),
+          z: prev.z + t * (cur.z - prev.z),
+        };
+        keep.push(cross);
+        discard.push(cross);
       }
-    return true;
-  };
+      (dc > 0 ? discard : keep).push(cur);
+      prev = cur;
+      dp = dc;
+    }
+    if (!keep.length) return [polygon];
+    if (discard.length) outside.push(discard);
+    inside = keep;
+  }
+  return outside;
+}
+
+/** Suma podpór ma pokrywać cały odcinek z dotychczasowym kwadratowym zapasem promienia. */
+function routeSupported(
+  from: PointXZ,
+  to: PointXZ,
+  radius: number,
+  floors: HubBlock[],
+): boolean {
+  const rx = to.x >= from.x ? radius : -radius;
+  const rz = to.z >= from.z ? radius : -radius;
+  let uncovered = [
+    [
+      { x: from.x - rx, z: from.z - rz },
+      { x: from.x + rx, z: from.z - rz },
+      { x: to.x + rx, z: to.z - rz },
+      { x: to.x + rx, z: to.z + rz },
+      { x: to.x - rx, z: to.z + rz },
+      { x: from.x - rx, z: from.z + rz },
+    ],
+  ];
+  for (const floor of floors) {
+    uncovered = uncovered.flatMap((polygon) => subtractFloor(polygon, floor));
+    if (!uncovered.length) return true;
+  }
+  return false;
+}
+
+function validateNpcRoutes(layout: HubLayout, ctx: z.RefinementCtx): void {
   (layout.npcs ?? []).forEach((npc, index) => {
     if (!npc.route) return;
     const issue = (message: string) =>
@@ -602,22 +685,34 @@ function validateNpcRoutes(layout: HubLayout, ctx: z.RefinementCtx): void {
         path: ['npcs', index, 'route'],
         message,
       });
-    if ((npc.position.y ?? 0) !== ground) {
-      issue('Trasa NPC musi leżeć na poziomie playerSpawn.y.');
+    const ground = npc.position.y ?? 0;
+    const points = npc.route.points;
+    if (points.some((p) => p.y !== undefined && p.y !== ground)) {
+      issue('Wszystkie punkty trasy muszą leżeć na poziomie NPC.');
       return;
     }
-    const points = npc.route.points;
+    const floors = layout.blocks.filter(
+      (b) =>
+        !b.rotation?.x &&
+        !b.rotation?.z &&
+        (ground === layout.playerSpawn.y || b.walkable) &&
+        Math.abs(b.position.y + b.size.y / 2 - ground) <= FLOOR_EPSILON_M,
+    );
     const segments =
       npc.route.mode === 'pingpong' ? points.length - 1 : points.length;
     const radius = npcRadius(npc);
     const obstacles = layout.blocks.filter(
       (block) =>
         block.position.y - block.size.y / 2 < ground + npcHeight(npc) &&
-        block.position.y + block.size.y / 2 > ground,
+        block.position.y + block.size.y / 2 > ground + FLOOR_EPSILON_M,
     );
     for (let segment = 0; segment < segments; segment++) {
       const from = points[segment]!,
         to = points[(segment + 1) % points.length]!;
+      if (!routeSupported(from, to, radius, floors)) {
+        issue('Trasa NPC poza podłogą lub bez zapasu promienia kolidera.');
+        return;
+      }
       const samples = Math.ceil(
         Math.hypot(to.x - from.x, to.z - from.z) / tuning.hub.npcRouteSampleM,
       );
@@ -625,19 +720,7 @@ function validateNpcRoutes(layout: HubLayout, ctx: z.RefinementCtx): void {
         const t = samples === 0 ? 0 : sample / samples;
         const x = from.x + (to.x - from.x) * t,
           z = from.z + (to.z - from.z) * t;
-        if (!onFloor(x, z, radius)) {
-          issue('Trasa NPC poza podłogą lub bez zapasu promienia kolidera.');
-          return;
-        }
-        if (
-          obstacles.some(
-            (b) =>
-              Math.hypot(
-                Math.max(0, Math.abs(x - b.position.x) - b.size.x / 2),
-                Math.max(0, Math.abs(z - b.position.z) - b.size.z / 2),
-              ) < radius,
-          )
-        ) {
+        if (obstacles.some((b) => distanceToBlockXZ(b, x, z) < radius)) {
           issue('Trasa NPC przechodzi przez blok lub zapas kolidera.');
           return;
         }
@@ -645,6 +728,8 @@ function validateNpcRoutes(layout: HubLayout, ctx: z.RefinementCtx): void {
           (layout.npcs ?? []).some(
             (other) =>
               !other.route &&
+              (other.position.y ?? 0) < ground + npcHeight(npc) &&
+              (other.position.y ?? 0) + npcHeight(other) > ground &&
               Math.hypot(x - other.position.x, z - other.position.z) <
                 tuning.hub.npcRouteStaticClearanceM,
           )

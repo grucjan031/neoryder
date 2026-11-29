@@ -17,12 +17,55 @@ const textureId = z.string().regex(/^[a-z0-9_]+$/);
 const vec3 = z.object({ x: finite, y: finite, z: finite });
 const size2 = z.object({ w: positive, h: positive });
 
+export const setPieceSchema = z.discriminatedUnion('kind', [
+  z.object({
+    kind: z.literal('fusionReactor'),
+    position: vec3,
+    yaw: finite.optional(),
+    scale: positive.optional(),
+  }),
+  z
+    .object({
+      kind: z.literal('departureBoard'),
+      position: vec3,
+      size: size2,
+      yaw: finite.optional(),
+      rows: z.array(z.string().min(1)).min(1).optional(),
+    })
+    .strict(),
+  z
+    .object({
+      kind: z.literal('lightShaft'),
+      position: vec3,
+      size: z.object({ x: positive, y: positive, z: positive }),
+      color: z.enum(['#fff1d6', '#3d7bff']),
+      intensity: positive,
+    })
+    .strict(),
+  z
+    .object({
+      kind: z.literal('waterSurface'),
+      position: vec3,
+      size: z.object({ x: positive, z: positive }),
+      drips: z.array(vec3).optional(),
+    })
+    .strict(),
+]);
+export type SetPieceDefinition = z.infer<typeof setPieceSchema>;
+
 /** Materiał bloku układu; `world` = dotychczasowy materiał świata. */
 export const BLOCK_MATERIALS = [
   'fus_reactor_floor',
   'fus_reactor_concrete',
   'fus_shield_panel',
   'fus_control_tile',
+  'met_terrazzo',
+  'met_wall_tile_green',
+  'met_wall_tile_cream',
+  'met_vault_concrete',
+  'met_ballast',
+  'met_platform_edge_strip',
+  'met_rubber_floor',
   'res_arch_concrete',
   'res_dark_walnut',
   'res_nero_marble',
@@ -238,6 +281,7 @@ export type DecorDef = z.infer<typeof decorSchema>;
 
 /** Pola oprawy dołączane do schematu pokoju i układu areny. */
 export const dressingFields = {
+  setPieces: z.array(setPieceSchema).optional(),
   weather: z
     .string()
     .regex(/^[a-zA-Z0-9_]+$/)

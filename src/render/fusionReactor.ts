@@ -181,7 +181,7 @@ export class FusionReactor {
   private readonly arcCount: number;
   private readonly arcSegments: number;
 
-  constructor(def: SetPieceDefinition) {
+  constructor(def: Extract<SetPieceDefinition, { kind: 'fusionReactor' }>) {
     const t = tuning.render.fusionReactor;
     this.root.name = 'fusionReactor';
     this.root.position.copy(def.position);
@@ -470,19 +470,14 @@ export class FusionReactor {
       );
     }
 
-    this.batch(
-      new CylinderGeometry(0.52, 0.58, 1.8, 16),
-      metal,
-      6,
-      (i, d) => {
-        const a = (i * TAU) / 6;
-        d.position.set(
-          (t.foundationRadiusM + 1.1) * Math.cos(a),
-          1.1,
-          (t.foundationRadiusM + 1.1) * Math.sin(a),
-        );
-      },
-    );
+    this.batch(new CylinderGeometry(0.52, 0.58, 1.8, 16), metal, 6, (i, d) => {
+      const a = (i * TAU) / 6;
+      d.position.set(
+        (t.foundationRadiusM + 1.1) * Math.cos(a),
+        1.1,
+        (t.foundationRadiusM + 1.1) * Math.sin(a),
+      );
+    });
     for (const y of [0.45, 1.75])
       this.batch(
         new TorusGeometry(0.56, 0.09, 6, 16).rotateX(Math.PI / 2),
@@ -522,10 +517,11 @@ export class FusionReactor {
     const seeds = new Float32Array(count);
     for (let i = 0; i < count; i++) {
       const nozzle = i % 12;
-      const a =
-        (nozzle * TAU) / 12 + (hash(i + 1) - 0.5) * (TAU / 12) * 0.75;
+      const a = (nozzle * TAU) / 12 + (hash(i + 1) - 0.5) * (TAU / 12) * 0.75;
       const radial =
-        t.majorRadiusM - 0.4 + hash(i + 90) * (t.foundationRadiusM - t.majorRadiusM + 1.2);
+        t.majorRadiusM -
+        0.4 +
+        hash(i + 90) * (t.foundationRadiusM - t.majorRadiusM + 1.2);
       positions[i * 3] = radial * Math.cos(a);
       positions[i * 3 + 1] = 0.25 + hash(i + 45) * (t.foundationHeightM + 0.15);
       positions[i * 3 + 2] = radial * Math.sin(a);
@@ -760,7 +756,8 @@ export class FusionReactor {
         : t.majorRadiusM + t.coilRadiusM * 0.94;
       const yFrom = crownArc
         ? t.solenoidHeightM - 0.25
-        : t.chamberHeightM + (hash(bucket + pair * 19) - 0.5) * t.coilHeightM * 1.1;
+        : t.chamberHeightM +
+          (hash(bucket + pair * 19) - 0.5) * t.coilHeightM * 1.1;
       const yTo = crownArc
         ? t.chamberHeightM + t.coilHeightM * 0.85
         : yFrom + (hash(bucket * 7 + pair * 31) - 0.5) * 1.1;
@@ -774,8 +771,7 @@ export class FusionReactor {
           const step = j + end;
           const f = step / this.arcSegments;
           const envelope = Math.sin(f * Math.PI) * t.arcJitterM * jitterScale;
-          const seed =
-            bucket * 101 + pair * 37 + step * 7 + (isCore ? 0 : 503);
+          const seed = bucket * 101 + pair * 37 + step * 7 + (isCore ? 0 : 503);
           const offset = (arc * this.arcSegments + j) * 2 + end;
           this.arcPositions.setXYZ(
             offset,

@@ -16,7 +16,7 @@ describe('zones w układzie', () => {
   it('hideout.json ma strefy z tabeli układu', () => {
     const ids = layout.zones!.map((z) => z.id);
     expect(ids).toEqual(
-      expect.arrayContaining(['hall', 'tracks', 'wagon', 'comms', 'market']),
+      expect.arrayContaining(['hall', 'tracks', 'wagon', 'canteen', 'market']),
     );
     expect(layout.zones!.length).toBeGreaterThanOrEqual(12);
   });
@@ -85,7 +85,7 @@ describe('hubMapModel', () => {
   it('małe strefy nie dostają podpisu, duże mają go w lewym górnym rogu', () => {
     const caption = (id: string) =>
       model.zones.find((z) => z.id === id)!.caption;
-    expect(caption('footbridge')).toBeNull(); // 3 m szerokości
+    expect(caption('footbridge')).toBeNull(); // 2,4 m szerokości
     expect(caption('training')).toBeNull();
     const tracks = model.zones.find((z) => z.id === 'tracks')!;
     expect(caption('tracks')).toMatchObject({ anchor: 'start' });
@@ -94,18 +94,20 @@ describe('hubMapModel', () => {
     expect(caption('tracks')!.y).toBeLessThan(tracks.y + tracks.h);
   });
   it('podpis rodzica ucieka do prawego rogu, gdy lewy zajmuje dziecko', () => {
-    expect(model.zones.find((z) => z.id === 'hall')!.caption).toMatchObject({
+    // Targ: lewy górny róg zajmują bramki biletowe, więc podpis idzie w prawo.
+    expect(model.zones.find((z) => z.id === 'market')!.caption).toMatchObject({
       anchor: 'end',
     });
-    const peronB = model.zones.find((z) => z.id === 'platform_b')!;
-    expect(peronB.caption).toMatchObject({ anchor: 'start' });
+    const canteen = model.zones.find((z) => z.id === 'canteen')!;
+    expect(canteen.caption).toMatchObject({ anchor: 'start' });
   });
   it('strefy zagnieżdżone są rysowane po rodzicu', () => {
     const order = model.zones.map((z) => z.id);
     for (const [child, parent] of [
-      ['bar', 'platform_b'],
-      ['training', 'hall'],
-      ['mezzanine', 'hall'],
+      ['platform_s', 'hall'],
+      ['training', 'platform_n'],
+      ['gallery_n', 'platform_n'],
+      ['gates', 'market'],
       ['wagon', 'tracks'],
     ] as const)
       expect(order.indexOf(child)).toBeGreaterThan(order.indexOf(parent));

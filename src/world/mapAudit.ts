@@ -22,6 +22,11 @@ const ANCHOR = 0.32;
 // Odsunięcia instalacji na elewacjach z _runKit.face() sięgają 0,6 m.
 const WALL_MOUNT = 0.65;
 const WALL_FIXTURES = new Set([
+  'met_wall_tile_arch',
+  'met_cable_bundle_wall',
+  'met_departure_board',
+  'met_station_clock',
+  'met_ladder_steel',
   'bw_stn_locker_wall',
   'bw_stn_departure_board',
   'bw_stn_ticket_window',
@@ -76,6 +81,8 @@ const WALL_FIXTURES = new Set([
 ]);
 // Ramy grodzi i bramki skanerów stoją na podłodze, ale w środku podstawy mają celowy otwór przejścia.
 const PASSAGE_FIXTURES = new Set([
+  'met_wall_tile_arch',
+  'met_tunnel_portal',
   'bw_stn_ticket_gate',
   'bw_stn_scanner_arch',
   'bw_elevator_shaft_door',
@@ -94,6 +101,12 @@ const PASSAGE_FIXTURES = new Set([
   'off_security_turnstile',
 ]);
 const CEILING_FIXTURES = new Set([
+  'met_vault_rib',
+  'met_vault_coffer_bay',
+  'met_pipe_run_ceiling',
+  'met_lamp_pendant',
+  'met_grate_ceiling',
+  'met_hanging_banner',
   'bw_stn_hall_clock',
   'bw_stn_pendant_lamp',
   'res_chandelier_linear',

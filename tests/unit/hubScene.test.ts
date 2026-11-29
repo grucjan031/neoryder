@@ -1,4 +1,6 @@
+import setpieces from '../../src/data/scenes/hubSetpieces.json';
 import hideout from '../../src/data/hub/hideout.json';
+import hubProps from '../../src/data/hub/props.pl.json';
 import { afterEach, expect, it, vi } from 'vitest';
 import { PerspectiveCamera, Scene as ThreeScene } from 'three';
 import { EventBus } from '../../src/core/events';
@@ -126,15 +128,16 @@ async function setup(
 const position = (scene: HubScene) =>
   scene.query('playerPos') as { x: number; y: number; z: number };
 
-it('Iga odpowiada tylko od strony korytarza, gdy ściana z plakatem nie przesłania celu', async () => {
+it('Iga odpowiada tylko z rozdzielni; ściana od strony radia przesłania cel', async () => {
   const { scene, commands } = await setup();
-  commands.execute('hub tp -10 -5.5');
+  // Iga kuca w N4 przy ścianie z N3 (x 14…14,4): zza ściany 2,6 m od niej, w zasięgu, ale bez widoku.
+  commands.execute('hub tp 13.4 -25.4');
   commands.execute('hub look iga');
   scene.step(SIM_DT, interact);
   expect(scene.query('hubNpc')).toBeNull();
   expect(scene.query('hubTalk')).toBeNull();
 
-  commands.execute('hub tp -10 -9.9');
+  commands.execute('hub tp 17.5 -23.4');
   commands.execute('hub look iga');
   scene.step(SIM_DT, interact);
   expect(scene.query('hubNpc')).toBe('iga');
@@ -143,8 +146,8 @@ it('Iga odpowiada tylko od strony korytarza, gdy ściana z plakatem nie przesła
 
 it('NPC za ladą (niska geometria) odpowiada, także gdy promień przechodzi nad ladą w dolną część ciała', async () => {
   const { scene, commands } = await setup();
-  // Pitch -22,5° z oka 1,8 m: promień mija blat (1,1 m) tuż nad nim i trafia w ciało Marka.
-  commands.execute('hub tp -25 12.5 180 -22.5');
+  // Pitch -22,5° z oka: promień mija blat straganu (1,15 m) tuż nad nim i trafia w ciało Marka.
+  commands.execute('hub tp -24 21.3 180 -22.5');
   scene.step(SIM_DT, idle);
   expect(scene.query('hubNpc')).toBe('marek');
   scene.step(SIM_DT, interact);
@@ -153,30 +156,33 @@ it('NPC za ladą (niska geometria) odpowiada, także gdy promień przechodzi nad
 
 it('rekwizyt za wysoką ścianą nie reaguje na E, a przez przejście w ścianie tak', async () => {
   const { scene, commands } = await setup();
-  commands.execute('hub tp -16.5 -10.65');
-  commands.execute('hub look seat_canteen_bench');
+  // Szafa grająca stoi w S2 przy ścianie z targiem S1 (x −14…−13,6, drzwi z 19…21).
+  commands.execute('hub tp -15.2 18');
+  commands.execute('hub look jukebox');
   scene.step(SIM_DT, idle);
   expect(scene.query('hubTarget')).toBeNull();
   scene.step(SIM_DT, interact);
-  expect(scene.query('hubSeat')).toBeNull();
+  expect(scene.query('hubProps')).toContainEqual(
+    expect.objectContaining({ id: 'jukebox', cooldownLeft: 0 }),
+  );
 
-  commands.execute('hub tp -14.2 -10.65');
-  commands.execute('hub look seat_canteen_bench');
+  commands.execute('hub tp -14.4 20.9');
+  commands.execute('hub look jukebox');
   scene.step(SIM_DT, idle);
   expect(scene.query('hubTarget')).toMatchObject({
     kind: 'prop',
-    id: 'seat_canteen_bench',
+    id: 'jukebox',
   });
 });
 
 it('Węgielka można pogłaskać po podejściu na 2,1 m w poziomie (zasięg XZ, nie 3D od oka)', async () => {
   const { scene, commands } = await setup();
-  // Kot leży w (-14.5, 12.5); gracz stoi z boku skrzyni, 2,1 m od niego w poziomie.
-  commands.execute('hub tp -16 14.0');
+  // Kot leży w (-32.6, 25.2) przed kasą biletową; gracz stoi 2,1 m od niego w poziomie.
+  commands.execute('hub tp -30.5 25.2');
   commands.execute('hub look cat');
   scene.step(SIM_DT, idle);
   expect(scene.query('hubTarget')).toMatchObject({ kind: 'cat' });
-  commands.execute('hub tp -18.1 14.0');
+  commands.execute('hub tp -29 25.2');
   commands.execute('hub look cat');
   scene.step(SIM_DT, idle);
   expect(scene.query('hubTarget')).toBeNull();
@@ -191,7 +197,7 @@ it('E przy Węgielku uruchamia ujęcie, kładzie kota i raz emituje miauknięcie
   const meow = vi.fn();
   bus.on('hub_fauna_sound', meow);
   expect(three.getObjectByName('hub-cat-pet-hand')).toBeUndefined();
-  commands.execute('hub tp -14.5 13.5');
+  commands.execute('hub tp -32.6 26.2');
   expect(commands.execute('hub look cat')).toBe('Patrzysz na: cat');
   scene.step(SIM_DT, interact);
   scene.render(1);
@@ -202,7 +208,7 @@ it('E przy Węgielku uruchamia ujęcie, kładzie kota i raz emituje miauknięcie
   expect(scene.query('hubFauna')).toMatchObject({ cat: { state: 'lie' } });
   expect(meow).toHaveBeenCalledExactlyOnceWith({
     kind: 'meow',
-    point: { x: -14.5, y: 0, z: 12.5 },
+    point: { x: -32.6, y: 0, z: 25.2 },
   });
   for (let i = 0; i < 20; i++) scene.step(SIM_DT, holdInteract);
   scene.render(1);
@@ -220,7 +226,7 @@ it('rekwizyty działają przez E, debug i atak; przytrzymane E i cooldown nie po
   const { scene, commands, bus } = await setup();
   const used: string[] = [];
   bus.on('hub_prop_used', ({ prop }) => used.push(prop));
-  commands.execute('hub tp -6.8 13.9');
+  commands.execute('hub tp -12 18');
   commands.execute('hub look jukebox');
   scene.step(SIM_DT, interact);
   expect(used).toEqual(['jukebox']);
@@ -232,7 +238,7 @@ it('rekwizyty działają przez E, debug i atak; przytrzymane E i cooldown nie po
   });
   expect(scene.query('hubChatter')).toMatchObject({
     npc: 'Szafa grająca',
-    text: 'Deszcz na kredyt',
+    text: hubProps.jukebox.tracks[1],
   });
   for (let i = 0; i < 70; i++) scene.step(SIM_DT, holdInteract);
   expect(used).toEqual(['jukebox']);
@@ -245,7 +251,7 @@ it('rekwizyty działają przez E, debug i atak; przytrzymane E i cooldown nie po
   commands.execute('cutaway skip');
   for (let i = 0; i <= Math.ceil(tuning.hub.cutaway.blendOutS / SIM_DT); i++)
     scene.step(SIM_DT, idle);
-  commands.execute('hub tp 18.3 0');
+  commands.execute('hub tp 33 -7');
   commands.execute('hub look bag');
   scene.step(SIM_DT, { ...idle, pressed: new Set(['attack']) });
   expect(used.at(-1)).toBe('bag');
@@ -276,7 +282,7 @@ it('debug pozwala powtórzyć ujęcie ramenu natychmiast po powrocie', async () 
 
 it('radio wymusza audycję i drugie E przerywa ją również przed końcem cooldownu', async () => {
   const { scene, commands } = await setup();
-  commands.execute('hub tp 5 -18.3');
+  commands.execute('hub tp 6.5 -25.5');
   commands.execute('hub look radio');
   scene.step(SIM_DT, interact);
   expect(scene.query('hubChatter')).toMatchObject({
@@ -297,8 +303,8 @@ it('startuje na playerSpawn bez otwartej stacji i bez wrogów', async () => {
   expect(scene.id).toBe('hub');
   expect(scene.query('hubStation')).toBeNull();
   expect(screens.shown).toEqual([]);
-  expect(position(scene).x).toBeCloseTo(0);
-  expect(position(scene).z).toBeCloseTo(0.8);
+  expect(position(scene).x).toBeCloseTo(hideout.playerSpawn.x);
+  expect(position(scene).z).toBeCloseTo(hideout.playerSpawn.z);
   expect(scene.query('enemies')).toBeUndefined();
 });
 
@@ -319,7 +325,8 @@ it('hub open pokazuje nakładkę i emituje zdarzenie, hub close ją zamyka i wzn
 
 it('stacja wymaga patrzenia i zbocza E; nakładka ignoruje E, po zamknięciu można otworzyć ją ponownie', async () => {
   const { scene, commands, screens, opened } = await setup();
-  commands.execute('hub tp 14.05 13.6 0');
+  // Środek strefy talentów, wzrok w −Z (od terminala).
+  commands.execute('hub tp 10 24 0');
   scene.step(SIM_DT, idle);
   expect(scene.query('hubFocus')).toBeNull();
   scene.step(SIM_DT, interact);
@@ -348,7 +355,7 @@ it.each([false, true])(
   'odrzuca zaległe E po zamknięciu nakładki (kroki przy otwartej: %s)',
   async (stepsWhileOpen) => {
     const { scene, commands, screens, opened } = await setup();
-    commands.execute('hub tp 14.05 13.6');
+    commands.execute('hub tp 10 24');
     commands.execute('hub look talents');
     scene.step(SIM_DT, interact);
     expect(scene.query('hubStation')).toBe('talents');
@@ -384,7 +391,7 @@ it.each(['workshop', 'missions', 'talents', 'arena'] as const)(
     scene.step(SIM_DT, interact);
     expect(opened).toEqual([id]);
     commands.execute('hub close');
-    commands.execute('hub tp 0 0.8');
+    commands.execute('hub tp 0 9');
     commands.execute(`hub look ${id}`);
     scene.step(SIM_DT, interact);
     expect(scene.query('hubFocus')).toBeNull();
@@ -413,12 +420,12 @@ it('oprawy mieszczą się w puli świateł kryjówki bez dodatkowych cieni', asy
   expect(three.getObjectsByProperty('type', 'SpotLight')).toHaveLength(0);
 });
 
-it('gracz przechodzi z hali przez pasaż na peron B bez skoku i zmiany poziomu', async () => {
+it('gracz przechodzi przejściem przez tory z peronu 1 na peron 2 bez skoku i zmiany poziomu', async () => {
   const { scene, commands } = await setup();
-  commands.execute('hub tp 0 2.0 180');
+  commands.execute('hub tp 16 -9 180');
   for (let i = 0; i < 20; i++) scene.step(SIM_DT, idle);
   const floor = position(scene).y;
-  for (let i = 0; i < 120; i++) {
+  for (let i = 0; i < 360; i++) {
     scene.step(SIM_DT, walkForward);
     expect(position(scene).y).toBeCloseTo(floor, 1);
     if (position(scene).z > 8.5) break;
@@ -550,7 +557,7 @@ it('NPC: dymek znika po npcLineS sekundach i po odejściu gracza', async () => {
   scene.step(SIM_DT, idle);
   scene.step(SIM_DT, interact);
   expect(scene.query('hubTalk')).not.toBeNull();
-  commands.execute('hub tp 0 0.8');
+  commands.execute('hub tp 0 9');
   scene.step(SIM_DT, idle);
   expect(scene.query('hubTalk')).toBeNull();
   commands.execute('hub talk wolan');
@@ -593,7 +600,7 @@ it('NPC zwraca się do gracza w zasięgu i wraca do pozy bazowej po jego odejśc
   }
   // Gracz stoi za plecami Szrona (+X/+Z): tułów obraca się do granicy zakresu, głowa dokończy obrót.
   expect(yawOf('szron')).toBeCloseTo(base + tuning.hub.npcStandBodyMaxRad, 1);
-  commands.execute('hub tp 0 0.8');
+  commands.execute('hub tp 0 9');
   scene.step(SIM_DT, idle);
   for (let i = 0; i < 180; i++) {
     scene.step(SIM_DT, idle);
@@ -950,7 +957,7 @@ it('M przełącza plan stacji, query i komenda hub map działają', async () => 
 it('otwarty plan blokuje E, a otwarta stacja blokuje M', async () => {
   const hubMap = new FakeMap();
   const { scene, commands, opened } = await setup('', { hubMap });
-  commands.execute('hub tp -6 -4.4');
+  commands.execute('hub tp -4 -9');
   commands.execute('hub look missions');
   scene.step(SIM_DT, idle);
   scene.step(SIM_DT, mapKey);
@@ -981,7 +988,7 @@ const look = (scene: HubScene) =>
 
 async function atSeat(params = '', options: HubSceneOptions = {}) {
   const env = await setup(params, options);
-  env.commands.execute('hub tp -16.1 -11.4');
+  env.commands.execute('hub tp -23.6 -21.9');
   env.commands.execute(`hub look ${SEAT_ID}`);
   env.scene.step(SIM_DT, idle);
   return env;
@@ -1105,4 +1112,50 @@ it('hub dip: zdarzenie, hubPower i komentarz najbliższego mieszkańca po powroc
   expect(scene.query('hubChatter')).toMatchObject({
     conversation: 'power_dip',
   });
+});
+
+it('hub-setpieces: kapsuła wchodzi po rampie, a grupa sufitu podlega wycięciu audytu', async () => {
+  const { scene, three } = await setup('', {
+    layout: loadHubLayout(setpieces),
+    npcTexts: { talkPrompt: 'Rozmowa', npcs: [] },
+  });
+  const ceiling = three.getObjectByName('room-ceilings')!;
+  expect(ceiling.children.length).toBeGreaterThan(0);
+  expect(ceiling.parent).not.toBe(three.getObjectByName('static-world'));
+  const start = position(scene).y;
+  for (let i = 0; i < 240 && position(scene).z > -4; i++)
+    scene.step(SIM_DT, walkForward);
+  expect(position(scene).z).toBeLessThan(-3.9);
+  expect(position(scene).y - start).toBeGreaterThan(1.9);
+});
+
+it('ruch, animacja i kinematyczny walec NPC pozostają na galerii nad graczem', async () => {
+  const layout = lifeLayout();
+  layout.npcs![0]!.position.y = 5.5;
+  layout.blocks.push({
+    position: { x: 2, y: 5.25, z: 0 },
+    size: { x: 6, y: 0.5, z: 2 },
+    walkable: true,
+  });
+  const { scene, three, commands } = await setup(
+    '',
+    { layout: loadHubLayout(layout), npcTexts: lifeTexts() },
+    new PerspectiveCamera(),
+  );
+  commands.execute('hub tp 1 0');
+  for (let i = 0; i < 30; i++) scene.step(SIM_DT, idle);
+  scene.render(1, SIM_DT);
+  const body = (
+    Reflect.get(scene, 'npcBodies') as {
+      body: import('@dimforge/rapier3d-compat').RigidBody;
+    }[]
+  )[0]!.body;
+  expect(body.translation().x).toBeGreaterThan(0.4);
+  expect(body.translation().y - body.collider(0).halfHeight()).toBeCloseTo(5.5);
+  expect(three.getObjectByName('npc:kid')!.position.y).toBeCloseTo(5.5);
+  expect(scene.query('npcs')).toEqual(
+    expect.arrayContaining([
+      expect.objectContaining({ id: 'kid', y: 5.5, clip: 'Walk_Loop' }),
+    ]),
+  );
 });

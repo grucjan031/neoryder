@@ -10,13 +10,13 @@
   },
   "jukebox": {
     "speaker": "Szafa grająca",
-    "tracks": ["Ostatni peron", "Deszcz na kredyt", "Świt odwołany"]
+    "tracks": ["Ostatni kurs z Kamiennej", "Deszcz przez kratę", "Świt na drugim peronie"]
   },
   "noodles": {
     "lines": [
-      "Jedz, póki ciepłe. Miasto już wystygło.",
-      "Bulion prawdziwy. Reszta ma prawo milczeć.",
-      "Na koszt firmy. Którejś z tych, co spłonęły."
+      "Jedz, póki ciepłe. W bufecie Heli nikt nie pyta o wczoraj.",
+      "Bulion prawdziwy. Reszta Węzła Kamienna ma prawo milczeć.",
+      "Na koszt firmy. Którejś z tych, co spłonęły na górze."
     ]
   }
 }

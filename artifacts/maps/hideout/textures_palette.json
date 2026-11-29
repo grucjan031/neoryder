@@ -1,0 +1,109 @@
+{
+  "totalBytes": 630308,
+  "budgetBytes": 1100000,
+  "paletteRule": "S>=0.25, V>=0.12, delta>=10/255, alfa>=16; red [0,23)/[342,360), cyan/turquoise [160,204], magenta/pink [280,342)",
+  "files": [
+    {
+      "id": "met_terrazzo",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 116854,
+      "forbiddenPixels": {
+        "red": 0,
+        "cyanTurquoise": 0,
+        "magentaPink": 0
+      },
+      "edgeDifference255": [
+        2.9173,
+        2.8607
+      ]
+    },
+    {
+      "id": "met_wall_tile_green",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 33948,
+      "forbiddenPixels": {
+        "red": 0,
+        "cyanTurquoise": 0,
+        "magentaPink": 0
+      },
+      "edgeDifference255": [
+        2.5078,
+        3.2493
+      ]
+    },
+    {
+      "id": "met_wall_tile_cream",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 91772,
+      "forbiddenPixels": {
+        "red": 0,
+        "cyanTurquoise": 0,
+        "magentaPink": 0
+      },
+      "edgeDifference255": [
+        3.7399,
+        4.8197
+      ]
+    },
+    {
+      "id": "met_vault_concrete",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 156598,
+      "forbiddenPixels": {
+        "red": 0,
+        "cyanTurquoise": 0,
+        "magentaPink": 0
+      },
+      "edgeDifference255": [
+        3.1038,
+        3.1917
+      ]
+    },
+    {
+      "id": "met_ballast",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 79786,
+      "forbiddenPixels": {
+        "red": 0,
+        "cyanTurquoise": 0,
+        "magentaPink": 0
+      },
+      "edgeDifference255": [
+        2.0078,
+        2.0635
+      ]
+    },
+    {
+      "id": "met_platform_edge_strip",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 151350,
+      "forbiddenPixels": {
+        "red": 0,
+        "cyanTurquoise": 0,
+        "magentaPink": 0
+      },
+      "edgeDifference255": [
+        3.3275,
+        3.2891
+      ]
+    }
+  ]
+}

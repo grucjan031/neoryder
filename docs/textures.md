@@ -55,7 +55,7 @@ python tools/textures/process.py validate
 python tools/textures/process.py previews
 ```
 
-Walidator sprawdza dokładny zestaw plików z katalogu, WebP, wymiary, RGB/RGBA, zgodność manifestu, czarne rogi signs/holo/screens (średnia z czterech kwadratów 24×24 < 3/255), alfę rogów decals/labels ≤ 8/255 oraz maksymalną alfę ≥ 200, skalę szarości masek, pokrycie kałuż 20–30%, przeciwległe krawędzie surfaces (średnia różnica kanału ≤ 6/255) oraz budżet całego katalogu tekstur ≤ 20 000 000 bajtów (podniesiony z 12 MB po zestawach run3–run6, które dają razem 16,2 MB; każda mapa z własnym zestawem to 1–2 MB). Każda powierzchnia ma dodatkowo podgląd 2×2 do oceny wzoru i łączeń wzrokiem. Posters wymagają pełnej nieprzezroczystości oraz zera pikseli z G > 120 i G − max(R, B) > 85 w skali 0–255; nie wymagają kafelkowania ani przezroczystych rogów. Kontrola napisów, marek i kolorów wymaga obejrzenia planszy.
+Walidator sprawdza dokładny zestaw plików z katalogu, WebP, wymiary, RGB/RGBA, zgodność manifestu, czarne rogi signs/holo/screens (średnia z czterech kwadratów 24×24 < 3/255), alfę rogów decals/labels ≤ 8/255 oraz maksymalną alfę ≥ 200, skalę szarości masek, pokrycie kałuż 20–30%, przeciwległe krawędzie surfaces (średnia różnica kanału ≤ 6/255) oraz budżet całego katalogu tekstur ≤ 23 000 000 bajtów (podniesiony z 12 MB po zestawach run3–run6, które dają razem 16,2 MB, a potem z 20 MB po zestawie kryjówki `met_*`; każda mapa z własnym zestawem to 1–2 MB). Każda powierzchnia ma dodatkowo podgląd 2×2 do oceny wzoru i łączeń wzrokiem. Posters wymagają pełnej nieprzezroczystości oraz zera pikseli z G > 120 i G − max(R, B) > 85 w skali 0–255; nie wymagają kafelkowania ani przezroczystych rogów. Kontrola napisów, marek i kolorów wymaga obejrzenia planszy.
 
 Podgląd zbiorczy: `%TEMP%/neoryder-textures/contact-sheet.png`. Podglądy kafelkowania: `%TEMP%/neoryder-textures/<id>-2x2.png`. Raport wymiarów, bajtów, rogów i krawędzi: `%TEMP%/neoryder-textures/validation.json`.
 
@@ -118,3 +118,32 @@ Wszystkie nowe tekstury: surfaces, RGB, 1024×1024, kafelkowanie w obu osiach. J
 | hazard_stripes_worn | Estakada/uniwersalne | Wytarte ukośne pasy ostrzegawcze bursztyn i grafit |
 
 `excavation_dirt` przeszła korektę nasycenia (opcjonalne pole katalogu `saturation`), aby zmieścić się w ciemnym brązie bez pomarańczy; `hazard_stripes_worn` zawiera bursztyn (dozwolony), nie czerwień. Pełne prompty: README narzędzi.
+
+## Węzeł Kamienna, partia 2
+
+Druga partia zawiera 14 tekstur ścian hali, szybu schodów ruchomych S4 i targu S1. Plakaty, emaliowane tablice i cennik to nieprzezroczyste tekstury w `posters/`. Ekran w `screens/` używa czarnego tła oznaczającego brak emisji. Grafiki w `decals/` zachowują kanał alfa ze źródłowych PNG.
+
+| Id | Kategoria | Rozmiar w pikselach | Zastosowanie |
+| --- | --- | --- | --- |
+| `met_ad_bryzolyk` | posters | 512×512 | S4, ściana szybu. Przedwojenna reklama napoju Bryzołyk. |
+| `met_ad_oslonik` | posters | 512×512 | S4, ściana szybu. Przedwojenna reklama ubezpieczeń Osłonik. |
+| `met_ad_zylokrag` | posters | 512×512 | S4, ściana szybu. Przedwojenna reklama implantów Żyłokrąg. |
+| `met_ad_dalejtor` | posters | 512×512 | S4, ściana szybu. Przedwojenna reklama podróży Dalejtor. |
+| `met_iskra_nie_gasniemy` | posters | 512×512 | Hala, okolice siedziby Iskry. „ISKRA / NIE GAŚNIEMY”. |
+| `met_iskra_metro_jest_nasze` | posters | 512×512 | Hala, wejście na peron. „ISKRA / METRO JEST NASZE”. |
+| `met_route_m1` | posters | 1024×512 | Hala, przy przejściu na peron. Schemat M1 z wyróżnioną Kamienną. |
+| `met_track_voltage` | posters | 1024×512 | Hala, przy wejściu technicznym na tory. „ZAKAZ WSTĘPU / TOR POD NAPIĘCIEM”. |
+| `met_graffiti_wegielek` | decals | 512×512 | S1, przy stoisku. Graffiti z kotem Węgielkiem i kredową koroną. |
+| `met_graffiti_kamienna_zyje` | decals | 512×512 | Hala, kafle przy zejściu S4. Graffiti „KAMIENNA ŻYJE”. |
+| `met_screen_service_error` | screens | 1024×512 | Hala, tablica odjazdów. „BŁĄD 07 / KURS ZAWIESZONY”. |
+| `met_limescale_drips` | decals | 512×512 | Hala lub S4, pod fugą. Jasne wapienne zacieki na kafle. |
+| `met_rust_drips` | decals | 512×512 | S4 lub S1, pod mocowaniami. Brunatno-ochrowe zacieki rdzy na kafle. |
+| `met_market_chalk_prices` | posters | 512×512 | S1, stragan spożywczy. Kredowy cennik herbaty, chleba i zupy. |
+
+Prompty są w [hideout2-prompts.json](../tools/textures/hideout2-prompts.json), a źródłowe pliki PNG w lokalnym `tools/textures/raw/`. Eksport stosuje ten sam limit 1 100 000 bajtów na partię. Grafiki z `posters/` dostają po 16 kolorów i są zapisywane bezstratnie, żeby kompresja nie wprowadzała barw zarezerwowanych. Eksport weryfikuje paletę po odczytaniu gotowych WebP i aktualizuje katalog oraz manifest.
+
+```powershell
+python tools/textures/hideout.py --part2
+```
+
+[Arkusz podglądu partii 2](../artifacts/maps/hideout/textures_part2_sheet.png).
