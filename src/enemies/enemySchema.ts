@@ -15,6 +15,40 @@ const patternFields = {
 export const bossPatternSchema = z.discriminatedUnion('kind', [
   z.object({
     ...patternFields,
+    kind: z.literal('push'),
+    rangeM: positive,
+    coneDeg: positive.max(180),
+    knockback: positive,
+    wallDamage: positive,
+    wallWindowS: positive,
+    spreadDeg: nonnegative,
+  }),
+  z.object({
+    ...patternFields,
+    kind: z.literal('barrier'),
+    frontDeg: positive.max(180),
+    durationS: positive,
+    durability: positive.int(),
+    stunS: positive,
+    vulnerableS: positive,
+    vulnerableMult: positive.min(1),
+    breakKnockback: positive,
+  }),
+  z.object({
+    ...patternFields,
+    kind: z.literal('grab'),
+    holdS: positive,
+    liftM: positive,
+    slamDamage: positive,
+    interruptDamage: positive,
+    debrisRadiusM: positive,
+    projectileSpeed: positive,
+    projectileLifetimeS: positive,
+    spreadDeg: nonnegative,
+    dashLateralMin: positive.max(1),
+  }),
+  z.object({
+    ...patternFields,
     kind: z.literal('laser'),
     heightM: positive,
     halfLengthM: positive,
@@ -92,6 +126,7 @@ export const bossSchema = z
       .min(1)
       .transform((name) => bossNames.get(name) ?? name),
     counterOnReflect: z.boolean().optional(),
+    deathStyle: z.literal('collapse').optional(),
     modelScale: positive,
     /** Animacja ataku wg rodzaju wzorca; bez wpisu obowiązuje klip domyślny. */
     attackAnimations: z
@@ -109,6 +144,12 @@ export const bossSchema = z
       .array(
         z.object({
           hpThreshold: positive.max(1),
+          staggerAfterPatterns: positive.int().optional(),
+          staggerS: z
+            .tuple([positive, positive])
+            .refine(([a, b]) => a <= b)
+            .optional(),
+          staggerDamageMult: positive.min(1).optional(),
           patterns: z.array(bossPatternSchema).min(1),
         }),
       )
@@ -116,9 +157,24 @@ export const bossSchema = z
   })
   .superRefine((boss, ctx) => {
     boss.phases.forEach((phase, index) => {
+      const discord = [
+        phase.staggerAfterPatterns,
+        phase.staggerS,
+        phase.staggerDamageMult,
+      ];
       if (
-        !phase.patterns.some(
-          (p) => p.kind === 'slam' || p.kind === 'fan' || p.kind === 'laser',
+        discord.some((v) => v !== undefined) &&
+        discord.some((v) => v === undefined)
+      )
+        ctx.addIssue({
+          code: 'custom',
+          path: ['phases', index],
+          message:
+            'Rozstrojenie wymaga liczby wzorców, czasu i mnożnika obrażeń.',
+        });
+      if (
+        !phase.patterns.some((p) =>
+          ['slam', 'fan', 'laser', 'push', 'grab'].includes(p.kind),
         )
       )
         ctx.addIssue({
@@ -128,7 +184,10 @@ export const bossSchema = z
             'Faza wymaga co najmniej jednego wzorca zadającego obrażenia.',
         });
       phase.patterns.forEach((pattern, p) => {
-        if (pattern.kind === 'shield' && pattern.vulnerableS < pattern.stunS)
+        if (
+          (pattern.kind === 'shield' || pattern.kind === 'barrier') &&
+          pattern.vulnerableS < pattern.stunS
+        )
           ctx.addIssue({
             code: 'custom',
             path: ['phases', index, 'patterns', p, 'vulnerableS'],

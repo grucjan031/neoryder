@@ -112,14 +112,19 @@ export function measureWave(
   };
 }
 
-export function analyzeAct(balance = runBalance(), settings = reportSettings) {
+export function analyzeAct(
+  balance = runBalance(),
+  settings = reportSettings,
+  selection?: ReadonlySet<string>,
+) {
   return [...missionCatalog.values()]
-    .filter(
-      (m) =>
-        m.act === 1 ||
-        levelDefinitions
-          .get(m.level ?? '')
-          ?.encounters.some((e) => e.after?.kind === 'alarm'),
+    .filter((m) =>
+      selection
+        ? selection.has(m.id)
+        : m.act === 1 ||
+          levelDefinitions
+            .get(m.level ?? '')
+            ?.encounters.some((e) => e.after?.kind === 'alarm'),
     )
     .sort((a, b) => a.number - b.number)
     .map((m) => {
@@ -139,7 +144,9 @@ export function analyzeAct(balance = runBalance(), settings = reportSettings) {
           const [objectiveId, index] = key?.split(':') ?? [];
           const objective = m.objectives.find((o) => o.id === objectiveId);
           const threshold =
-            objective?.kind === 'defend'
+            objective?.kind === 'defend' ||
+            objective?.kind === 'shutdown' ||
+            objective?.kind === 'uplink'
               ? objective.waves?.[Number(index)]?.atProgress
               : undefined;
           const trigger =
@@ -395,5 +402,100 @@ export function renderMissionReport(
     '- Playwright — 39/133 scenariuszy zaliczonych. Przebieg zatrzymano podczas demoPath, aby powtórzyć pomiary wydajności areny bez obciążenia przeglądarką.',
     '',
   );
+  const transmitters = [...missionCatalog.values()].filter((m) =>
+    m.objectives.some((o) => o.kind === 'uplink'),
+  );
+  if (transmitters.length) {
+    const selection = new Set(
+      transmitters.flatMap((m) => [...m.requires, m.id]),
+    );
+    lines.push('## Porównanie aren nadajników z poprzednimi misjami', '');
+    for (const m of analyzeAct(runBalance(), settings, selection)) {
+      const objective = missionCatalog
+        .get(m.id)!
+        .objectives.find((o) => o.kind === 'defend' || o.kind === 'uplink');
+      if (!objective) continue;
+      const seconds =
+        objective.durationS /
+        (objective.kind === 'uplink' ? tuning.missions.uplink.rates[2]! : 1);
+      lines.push(
+        `### ${m.id} — ${m.title}`,
+        '',
+        `Czas transmisji: ${format(seconds)} s.`,
+        '',
+      );
+      for (const row of m.rows.filter((r) =>
+        r.trigger.startsWith(objective.id + ':'),
+      ))
+        lines.push(
+          `- ${row.wave} · ${row.trigger} · ${format(row.peakDps)} DPS · ${triple(row.pressure)}% HP`,
+        );
+      lines.push('');
+    }
+  }
+  const timed = [...missionCatalog.values()].filter((m) => m.countdown);
+  if (timed.length) {
+    lines.push('## Misje z oknem procedur', '');
+    for (const m of analyzeAct(
+      runBalance(),
+      settings,
+      new Set(timed.map((m) => m.id)),
+    )) {
+      lines.push(
+        '### ' + m.id + ' — ' + m.title,
+        '',
+        'Limit okna: ' + missionCatalog.get(m.id)!.countdown!.limitS + ' s.',
+        '',
+      );
+      for (const row of m.rows)
+        lines.push(
+          '- ' +
+            row.wave +
+            ' · ' +
+            format(row.peakDps) +
+            ' DPS · ' +
+            triple(row.pressure) +
+            '% HP',
+        );
+      lines.push('');
+    }
+  }
+  const shutdowns = [...missionCatalog.values()].filter((m) =>
+    m.objectives.some((o) => o.kind === 'shutdown'),
+  );
+  if (shutdowns.length) {
+    for (const m of analyzeAct(
+      runBalance(),
+      settings,
+      new Set(shutdowns.map((m) => m.id)),
+    )) {
+      lines.push('### ' + m.id + ' — ' + m.title, '');
+      for (const o of missionCatalog.get(m.id)!.objectives)
+        if (o.kind === 'shutdown')
+          lines.push(
+            '- ' +
+              o.label +
+              ' · podłączenie ' +
+              format(o.holdS) +
+              ' s · stabilizacja ' +
+              format(o.stabilizeS) +
+              ' s',
+          );
+      lines.push('');
+      for (const row of m.rows)
+        lines.push(
+          '- ' +
+            row.wave +
+            ' · ' +
+            row.trigger +
+            ' · ' +
+            format(row.peakDps) +
+            ' DPS · ' +
+            triple(row.pressure) +
+            '% HP',
+        );
+      lines.push('');
+    }
+  }
   return lines.join('\n');
 }

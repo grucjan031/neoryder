@@ -263,6 +263,33 @@
     "bump": 0.45,
     "wetness": 0
   },
+  "stn_terrazzo": {
+    "texture": "stn_terrazzo",
+    "scale": 0.4,
+    "roughness": 0.65,
+    "metalness": 0.03,
+    "bump": 0.25,
+    "wetness": 0.3,
+    "tint": "#4a5266"
+  },
+  "stn_platform_tiles": {
+    "texture": "stn_platform_tiles",
+    "scale": 0.4,
+    "roughness": 0.75,
+    "metalness": 0.03,
+    "bump": 0.4,
+    "wetness": 0.5,
+    "tint": "#3f4759"
+  },
+  "stn_wall_tiles": {
+    "texture": "stn_wall_tiles",
+    "scale": 0.5,
+    "roughness": 0.7,
+    "metalness": 0.02,
+    "bump": 0.3,
+    "wetness": 0.1,
+    "tint": "#5b6478"
+  },
   "targ_wet_pavers": {
     "texture": "targ_wet_pavers",
     "tint": "#3c4658",

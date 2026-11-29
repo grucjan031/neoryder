@@ -7,12 +7,13 @@ Gra działa w przeglądarce (TypeScript, Three.js, Rapier).
 ## Co jest w grze
 
 - **Samouczek** (`?scene=tutorial`): 11 ćwiczeń ruchu i walki, zakończonych przejściem do kryjówki.
-- **Kampania fabularna:** 10 misji (od „Maszty” do „Archiwum”) z dialogami przez radio, celami dodatkowymi i punktami kontrolnymi. „Nocny dyżur” ma cichą fazę: patrole i kamery wykrywają gracza, a alarm zmienia przebieg misji.
+- **Kampania fabularna:** 13 misji (od „Maszty” do „Kamertonu”) z dialogami przez radio, celami dodatkowymi i punktami kontrolnymi. „Nocny dyżur” ma cichą fazę: patrole i kamery wykrywają gracza, a alarm zmienia przebieg misji. W „Nadajniku” bronisz trzech węzłów na dachach Bulwaru. W „Śluzie” otwierasz trzy grodzie przed końcem płukania komór. W „Kamertonie” odłączasz kapsuły w trzech skrzydłach i walczysz z dr Agatą Lind.
 - **Trzy ścieżki buildów:** Ostrze, Rezonans (moce) i Strzelec, plus hybrydy z synergiami. Dziesięć broni (m.in. pistolet, rewolwer, karabin, kusza, snajperka, broń wiązkowa i EMP) i moduły broni.
 - **Drużyna:** do dwóch towarzyszy (Nadia, Szron) w misjach i runach.
 - **Run 15–25 minut:** mapa sektora z wyborem ścieżki, pokoje walki i elit, sklep, odpoczynek, boss. Dzielnicę wybiera się na tablicy misji:
   - **Kurogane Arms**: magazyn i galeria handlowa,
   - **Bulwar · Helixa Dynamics** (po misji „Nocny dyżur”): bezpłatna przychodnia na 61. piętrze, z blokiem operacyjnym i przeszklonym atrium oraz nocny targ pod estakadą z kładkami, herbaciarnią i dokiem maglevu. Trudniejsze walki, wyższa wypłata.
+  - Stację maglevu „Bulwar Północny” można zwiedzić w scenie testowej `?scene=room-test&room=run9&debug=1`. Mapa czeka na odbiór przed włączeniem do losowania.
 - **Wrogowie** od szturmowców i dronów po ochroniarzy i sanitariuszy Helixy (mgła spowalniająca ze strzykawki).
 - **Implanty na czas runu** i **trwały postęp:** poziom postaci, drzewka talentów, odblokowania broni, mocy i modułów.
 - **Kryjówka** w nieczynnej stacji metra: terminal drzewek, warsztat, tablica misji z Poziomem zagrożenia i wyborem dzielnicy, poligon.

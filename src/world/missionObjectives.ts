@@ -1,6 +1,18 @@
+import { tuning } from '../core/tuning';
+import type { MissionCheckpoint } from './missionCheckpoint';
 import type { Vec3 } from '../core/math';
+import { isOptional } from './missionSchema';
 import type { RunState } from '../core/runTypes';
 import type { MissionDefinition, MissionObjective } from './missionSchema';
+
+export type Shutdown = Extract<MissionObjective, { kind: 'shutdown' }>;
+export interface ShutdownHostile {
+  id: number;
+  position: Vec3;
+  stats?: import('../core/stats').Stats;
+}
+const distance = (a: Vec3, b: Vec3) =>
+  Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
 
 export interface ObjectiveHooks {
   signal(trigger: string): void;
@@ -15,9 +27,22 @@ export class MissionObjectives {
   readonly fuses: Record<string, number> = {};
   readonly paused: Record<string, boolean> = {};
   readonly remainingS: Record<string, number> = {};
+  shutdownHeld = false;
+  shutdownEnemies: () => ShutdownHostile[] = () => [];
+  shutdownTuning = tuning.missions.shutdown;
+  shutdownSpark?: (enemy: ShutdownHostile) => void;
+  readonly interruptions: Record<string, number> = {};
+  private readonly contacts = new Map<number, number>();
+  private readonly suppressed = new Map<
+    NonNullable<ShutdownHostile['stats']>,
+    number
+  >();
+  activeShutdown?: Shutdown;
+  private readonly connection = new Map<string, number>();
   failed: string | null = null;
   /** Host może blokować ukończenie (np. osłoną), zachowując widoczny kierunek celu. */
   canComplete: (objective: MissionObjective) => boolean = () => true;
+  optionalAvailable: (objective: MissionObjective) => boolean = () => true;
   private readonly pauseAnnounced = new Set<string>();
   private readonly started = new Set<string>();
   constructor(
@@ -57,24 +82,30 @@ export class MissionObjectives {
     };
   }
   unlocked(objective: MissionObjective): boolean {
+    if (isOptional(objective) && !this.optionalAvailable(objective))
+      return false;
     if (this.sequence) {
       const index = this.sequence.indexOf(objective.id);
       if (
         index < 0 ||
-        this.sequence
-          .slice(0, index)
-          .some((id) => this.objectives[id] !== 'done')
+        this.sequence.slice(0, index).some((id) => !this.satisfied(id))
       )
         return false;
     }
     return objective.kind === 'pickup'
       ? this.objectives[objective.spawnAfter] === 'done'
-      : objective.kind === 'exit' || objective.kind === 'interact'
-        ? objective.unlockAfter.every((id) => this.objectives[id] === 'done')
+      : 'unlockAfter' in objective
+        ? objective.unlockAfter.every((id) => this.satisfied(id))
         : true;
   }
+  private satisfied(id: string): boolean {
+    return (
+      this.objectives[id] === 'done' ||
+      isOptional(this.mission.objectives.find((o) => o.id === id))
+    );
+  }
   get complete(): boolean {
-    return this.ids.every((id) => this.objectives[id] === 'done');
+    return this.ids.every((id) => this.satisfied(id));
   }
   done(id: string): boolean {
     const objective = this.mission.objectives.find((o) => o.id === id);
@@ -91,14 +122,47 @@ export class MissionObjectives {
     this.progress[id] = 1;
     delete this.fuses[id];
     delete this.remainingS[id];
+    if (objective.kind === 'shutdown') {
+      delete this.paused[id];
+      this.activeShutdown = undefined;
+      this.contacts.clear();
+      this.connection.clear();
+      for (const enemy of this.shutdownEnemies()) {
+        if (
+          !enemy.stats ||
+          distance(enemy.position, objective.position) >
+            objective.suppressRadiusM
+        )
+          continue;
+        enemy.stats.removeBySource('shutdown');
+        enemy.stats.add({
+          stat: 'damageTaken',
+          type: 'mult',
+          value: this.shutdownTuning.suppressDamageMult,
+          source: 'shutdown',
+        });
+        this.suppressed.set(enemy.stats, objective.suppressS);
+        this.shutdownSpark?.(enemy);
+      }
+    }
     if (objective.kind === 'sabotage') this.hooks.explode(objective);
     this.hooks.signal(`objective:${id}:done`);
-    if (this.mission.objectives.every((o) => this.objectives[o.id] === 'done'))
+    if (
+      !isOptional(objective) &&
+      this.mission.objectives.every((o) => this.satisfied(o.id))
+    )
       this.hooks.signal('objectivesDone');
     return true;
   }
   step(dt: number, player: Vec3): void {
     if (!Number.isFinite(dt) || dt <= 0 || this.failed !== null) return;
+    for (const [stats, seconds] of this.suppressed) {
+      if (seconds > dt + 1e-9) this.suppressed.set(stats, seconds - dt);
+      else {
+        stats.removeBySource('shutdown');
+        this.suppressed.delete(stats);
+      }
+    }
     for (const objective of this.mission.objectives) {
       if (
         objective.kind !== 'subdue' ||
@@ -121,6 +185,7 @@ export class MissionObjectives {
     }
     for (const objective of this.mission.objectives) {
       const { id } = objective;
+      if (objective.kind === 'uplink') continue;
       if (
         !this.ids.includes(id) ||
         this.objectives[id] === 'done' ||
@@ -167,6 +232,10 @@ export class MissionObjectives {
         position !== null &&
         Math.hypot(player.x - position.x, player.z - position.z) <= radius &&
         Math.abs(player.y - position.y) <= radius;
+      if (objective.kind === 'shutdown') {
+        this.stepShutdown(objective, dt, inside);
+        continue;
+      }
       if (objective.kind === 'defend') {
         this.stepDefend(objective, dt, inside);
         continue;
@@ -195,7 +264,86 @@ export class MissionObjectives {
     }
   }
 
+  shutdownBonus(ids: readonly string[]): 'failed' | 'done' | undefined {
+    if (ids.some((id) => this.interruptions[id])) return 'failed';
+    if (ids.every((id) => this.objectives[id] === 'done')) return 'done';
+    return undefined;
+  }
+
+  interruptShutdown(id: string): boolean {
+    const o = this.activeShutdown;
+    if (!o || o.id !== id) return false;
+    this.progress[id] = (this.progress[id] ?? 0) * (1 - o.interruptPenalty);
+    this.interruptions[id] = (this.interruptions[id] ?? 0) + 1;
+    this.paused[id] = true;
+    this.hooks.signal(`objective:${id}:interrupted`);
+    return true;
+  }
+
+  private stepShutdown(o: Shutdown, dt: number, inside: boolean) {
+    const id = o.id;
+    let started = false;
+    if (!this.activeShutdown) {
+      if (!inside || !this.shutdownHeld) {
+        this.connection.delete(id);
+        return;
+      }
+      const held = (this.connection.get(id) ?? 0) + dt;
+      this.connection.set(id, held);
+      if (held + 1e-9 < o.holdS) return;
+      dt = Math.max(0, held - o.holdS);
+      this.connection.clear();
+      this.activeShutdown = o;
+      started = true;
+      this.hooks.signal(`objective:${id}:started`);
+    }
+    if (this.activeShutdown.id !== id) return;
+    const nearby = this.shutdownEnemies().filter(
+      (e) => distance(e.position, o.position) <= o.interruptRadiusM,
+    );
+    for (const previous of this.contacts.keys())
+      if (!nearby.some((e) => e.id === previous))
+        this.contacts.delete(previous);
+    let interrupted = false;
+    for (const e of nearby) {
+      const time = this.contacts.get(e.id) ?? 0;
+      const next = time + dt;
+      this.contacts.set(e.id, next);
+      if (
+        time + 1e-9 < o.interruptS &&
+        next + 1e-9 >= o.interruptS &&
+        !this.paused[id]
+      )
+        interrupted = true;
+    }
+    if (interrupted) this.interruptShutdown(id);
+    if (this.paused[id] && nearby.length) return;
+    this.paused[id] = false;
+    const previous = this.progress[id] ?? 0;
+    const next = Math.min(1, previous + dt / o.stabilizeS);
+    this.progress[id] = next;
+    for (const [i, w] of (o.waves ?? []).entries())
+      if (
+        (previous < w.atProgress || (started && w.atProgress === 0)) &&
+        next >= w.atProgress
+      )
+        this.hooks.reinforce?.(w.wave, `${id}:${i}`);
+    if (next >= 1 - 1e-9) this.done(id);
+  }
+
   resetTimers(): void {
+    for (const o of this.mission.objectives) {
+      if (o.kind === 'shutdown' && this.objectives[o.id] !== 'done') {
+        delete this.progress[o.id];
+        delete this.paused[o.id];
+      }
+    }
+    this.activeShutdown = undefined;
+    this.contacts.clear();
+    this.connection.clear();
+    for (const stats of this.suppressed.keys())
+      stats.removeBySource('shutdown');
+    this.suppressed.clear();
     this.failed = null;
     for (const id of Object.keys(this.remainingS)) delete this.remainingS[id];
     for (const objective of this.mission.objectives)
@@ -255,5 +403,58 @@ export class MissionObjectives {
         this.hooks.signal(`objective:${id}:progress:${percent}`);
     }
     if (this.progress[id] === 1) this.done(id);
+  }
+}
+
+export class MissionCountdown {
+  remainingS: number;
+  running = false;
+  private started = false;
+  private readonly warningThresholds: number[];
+  constructor(
+    readonly config: NonNullable<MissionDefinition['countdown']>,
+    private readonly emit: (trigger: string) => void,
+    saved?: MissionCheckpoint['countdown'],
+  ) {
+    this.warningThresholds = [...config.warnAtS].sort((a, b) => b - a);
+    this.remainingS = config.limitS;
+    if (saved?.id === config.id) {
+      this.started = true;
+      this.remainingS = saved.remainingS;
+      this.running = saved.running;
+    }
+  }
+  signal(trigger: string): void {
+    if (trigger === this.config.startOn && !this.started) {
+      this.running = this.started = true;
+      this.emit('countdown:' + this.config.id + ':started');
+    }
+    if (
+      trigger === 'objective:' + this.config.stopOn + ':done' &&
+      this.running
+    ) {
+      this.running = false;
+      this.emit('countdown:' + this.config.id + ':stopped');
+    }
+  }
+  step(dt: number): boolean {
+    if (!this.running || !Number.isFinite(dt) || dt <= 0) return false;
+    const before = this.remainingS;
+    this.remainingS = Math.max(0, before - dt);
+    for (const s of this.warningThresholds)
+      if (before > s && this.remainingS <= s)
+        this.emit('countdown:' + this.config.id + ':' + s);
+    if (this.remainingS > 0) return false;
+    this.running = false;
+    return true;
+  }
+  snapshot() {
+    return this.started
+      ? {
+          id: this.config.id,
+          remainingS: this.remainingS,
+          running: this.running,
+        }
+      : undefined;
   }
 }

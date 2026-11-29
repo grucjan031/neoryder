@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import dialogueText from '../data/ui/missionDialogue.pl.json';
 import type { EventType } from '../core/events';
 import { actionSchema } from '../core/input';
 import { NODE_TYPES } from '../core/runTypes';
@@ -9,6 +10,13 @@ const id = z.string().min(1);
 const positive = z.number().finite().positive();
 const count = z.number().int().nonnegative();
 const base = { id, label: id };
+const checkpoints = z
+  .array(z.number().gt(0).lt(1))
+  .refine((values) => values.every((value, i) => !i || value > values[i - 1]!))
+  .optional();
+const bonusReward = z
+  .object({ data: count.optional(), cores: count.optional() })
+  .refine((r) => r.data !== undefined || r.cores !== undefined);
 export const dialogueLineSchema = z.object({
   speaker: z.enum([
     'szron',
@@ -20,9 +28,33 @@ export const dialogueLineSchema = z.object({
     'nadia',
     'tymon',
     'brandt',
+    'lind',
   ]),
   text: id,
   shortText: id.optional(),
+});
+// Karta odprawy i kolejka radia korzystają z tych samych słowników JSON.
+Object.assign(dialogueText.speakers, { lind: 'Dr Agata Lind' });
+Object.assign(dialogueText.speakerIcons, { lind: 'AL' });
+function hasCardEntry(
+  speaker: string,
+): speaker is keyof typeof dialogueText.speakers &
+  keyof typeof dialogueText.speakerIcons {
+  return (
+    Object.hasOwn(dialogueText.speakers, speaker) &&
+    Object.hasOwn(dialogueText.speakerIcons, speaker)
+  );
+}
+const presentedDialogue = dialogueLineSchema.transform((line, ctx) => {
+  const { speaker } = line;
+  if (!hasCardEntry(speaker)) {
+    ctx.addIssue({
+      code: 'custom',
+      message: 'Brak podpisu lub ikony mówcy: ' + speaker,
+    });
+    return z.NEVER;
+  }
+  return { ...line, speaker };
 });
 export const RADIO_PRIORITIES = ['tactical', 'story'] as const;
 export type RadioPriority = (typeof RADIO_PRIORITIES)[number];
@@ -31,7 +63,7 @@ export type RadioPriority = (typeof RADIO_PRIORITIES)[number];
  * misji liniowej (id sekcji, spotkania i punktu kontrolnego poziomu).
  */
 export const RADIO_TRIGGER =
-  /^(runStart|objectivesDone|payload:attacked|boss:phase:[23]|boss:defeated|alarm:[^:\s]+|bonus:[^:\s]+:done|enterNode:[1-9]\d*|enterSection:[^:\s]+|encounter:[^:\s]+:(started|done)|checkpoint:[^:\s]+|objective:[^:]+:(started|done|paused|progress:(100|[1-9]?\d)))$/;
+  /^(runStart|countdown:[^:\s]+:(started|stopped|[1-9]\d*)|hazard:[^:\s]+:warn|enterZone:[^:\s]+|objectivesDone|payload:attacked|uplink:[^:\s]+:(up|down)|boss:phase:[23]|boss:defeated|alarm:[^:\s]+|bonus:[^:\s]+:done|enterNode:[1-9]\d*|enterSection:[^:\s]+|encounter:[^:\s]+:(started|done)|checkpoint:[^:\s]+|objective:[^:]+:(started|done|paused|interrupted|progress:(100|[1-9]?\d)))$/;
 const hintEvents = [
   'player_jumped',
   'dash_used',
@@ -115,6 +147,8 @@ export const missionObjectiveSchema = z.discriminatedUnion('kind', [
   z.object({
     ...base,
     kind: z.literal('interact'),
+    disablesHazards: z.array(id).min(1).optional(),
+    optional: z.boolean().optional(),
     position: vec3Schema,
     holdS: positive,
     unlockAfter: z.array(id),
@@ -132,14 +166,7 @@ export const missionObjectiveSchema = z.discriminatedUnion('kind', [
       })
       .optional(),
     holdS: z.number().finite().nonnegative().default(0),
-    checkpoints: z
-      .array(z.number().finite().gt(0).lt(1))
-      .refine((values) =>
-        values.every(
-          (value, index) => index === 0 || value > values[index - 1]!,
-        ),
-      )
-      .optional(),
+    checkpoints,
     waves: z
       .array(
         z.object({
@@ -149,7 +176,45 @@ export const missionObjectiveSchema = z.discriminatedUnion('kind', [
       )
       .optional(),
   }),
+  z.object({
+    ...base,
+    kind: z.literal('shutdown'),
+    capsules: z.array(vec3Schema).optional(),
+    position: vec3Schema,
+    holdS: positive,
+    stabilizeS: positive,
+    interruptRadiusM: positive,
+    interruptS: positive,
+    interruptPenalty: z.number().min(0).max(1),
+    suppressRadiusM: positive,
+    suppressS: positive,
+    unlockAfter: z.array(id),
+    waves: z
+      .array(z.object({ atProgress: z.number().min(0).max(1), wave: id }))
+      .optional(),
+  }),
   z.object({ ...base, kind: z.literal('killBoss') }),
+  z.object({
+    ...base,
+    kind: z.literal('uplink'),
+    position: vec3Schema,
+    holdS: positive,
+    durationS: positive,
+    repairHoldS: positive,
+    graceS: z.number().nonnegative(),
+    bufferBonusS: z.number().nonnegative().optional(),
+    bufferObjective: id.optional(),
+    failAllDownS: positive,
+    checkpoints,
+    nodes: z
+      .array(z.object({ ...base, position: vec3Schema }))
+      .length(3)
+      .refine((nodes) => new Set(nodes.map((n) => n.id)).size === 3),
+    waves: z
+      .array(z.object({ atProgress: z.number().min(0).max(1), wave: id }))
+      .optional(),
+    unlockAfter: z.array(id),
+  }),
   z.object({ ...base, kind: z.literal('escortPayload') }),
 ]);
 export const missionSchema = z
@@ -199,32 +264,70 @@ export const missionSchema = z
       .min(1),
     objectives: z.array(missionObjectiveSchema),
     interlude: z
-      .object({ title: id, lines: z.array(dialogueLineSchema).min(1) })
+      .object({ title: id, lines: z.array(presentedDialogue).min(1) })
       .optional(),
-    briefing: z.array(dialogueLineSchema),
+    briefing: z.array(presentedDialogue),
     hints: z
       .array(missionHintSchema)
       .refine((hints) => new Set(hints.map((h) => h.id)).size === hints.length)
       .optional(),
-    debrief: z.array(dialogueLineSchema),
+    debrief: z.array(presentedDialogue),
     radio: z.array(
       z.object({
         trigger: z.string().regex(RADIO_TRIGGER),
         /** `story` czeka na spokój (brak aktywnych spotkań); brak pola = `tactical`, od razu. */
         priority: z.enum(RADIO_PRIORITIES).optional(),
         beforeObjective: id.optional(),
-        lines: z.array(dialogueLineSchema).min(1),
+        lines: z.array(presentedDialogue).min(1),
       }),
     ),
+    countdown: z
+      .object({
+        ...base,
+        startOn: id.regex(RADIO_TRIGGER),
+        stopOn: id,
+        limitS: positive,
+        warnAtS: z.array(z.number().int().positive()),
+      })
+      .optional(),
     bonuses: z
       .array(
-        z.object({
-          ...base,
-          kind: z.literal('noAlarm'),
-          alarmGroup: id,
-          until: id,
-          reward: z.object({ data: count }),
-        }),
+        z.discriminatedUnion('kind', [
+          z.object({
+            ...base,
+            kind: z.literal('noHazardContact'),
+            hazards: z.array(id).min(1),
+            until: id,
+            reward: bonusReward,
+          }),
+          z.object({
+            ...base,
+            kind: z.literal('noAlarm'),
+            alarmGroup: id,
+            until: id,
+            reward: bonusReward,
+          }),
+          z.object({
+            ...base,
+            kind: z.literal('objectiveDone'),
+            objective: id,
+            until: id,
+            reward: bonusReward,
+          }),
+          z.object({
+            ...base,
+            kind: z.literal('noInterrupt'),
+            objectives: z.array(id).min(1),
+            reward: bonusReward,
+          }),
+          z.object({
+            ...base,
+            kind: z.literal('uplinkStable'),
+            objective: id,
+            maxDown: count.max(3),
+            reward: bonusReward,
+          }),
+        ]),
       )
       .optional(),
     rewards: z.object({
@@ -249,15 +352,35 @@ export const missionSchema = z
         (!mission.level || !objectives.has(line.beforeObjective))
       )
         fail('Nieznany warunek radia.');
+    const clock = mission.countdown;
+    if (
+      clock &&
+      (!mission.level ||
+        !objectives.has(clock.stopOn) ||
+        clock.warnAtS.some((s) => s >= clock.limitS) ||
+        new Set(clock.warnAtS).size !== clock.warnAtS.length)
+    )
+      fail('Nieprawidłowa konfiguracja zegara.');
     const bonuses = mission.bonuses ?? [];
     if (
       new Set(bonuses.map((b) => b.id)).size !== bonuses.length ||
-      bonuses.some((b) => !mission.level || !objectives.has(b.until))
+      bonuses.some(
+        (b) => !mission.level || ('until' in b && !objectives.has(b.until)),
+      )
     )
       fail('Nieprawidłowe cele dodatkowe.');
     if (objectives.size !== mission.objectives.length)
       fail('Powtórzone id celu.');
     for (const objective of mission.objectives) {
+      if (objective.kind === 'shutdown' && !mission.level)
+        fail('Wygaszanie wymaga poziomu liniowego.');
+      if (
+        objective.kind === 'uplink' &&
+        (!mission.level ||
+          (objective.bufferObjective &&
+            !isOptional(objectives.get(objective.bufferObjective))))
+      )
+        fail('Nadajnik wymaga poziomu i opcjonalnego celu bufora.');
       if (objective.kind !== 'subdue') continue;
       const capture = objectives.get(objective.neutralizeWith);
       if (
@@ -314,7 +437,7 @@ export const missionSchema = z
       const deps =
         objective.kind === 'pickup'
           ? [objective.spawnAfter]
-          : objective.kind === 'exit' || objective.kind === 'interact'
+          : 'unlockAfter' in objective
             ? objective.unlockAfter
             : [];
       for (const dependency of deps) visit(dependency);
@@ -322,6 +445,24 @@ export const missionSchema = z
       visited.add(key);
     };
     for (const key of objectives.keys()) visit(key);
+    for (const b of bonuses) {
+      if (
+        b.kind === 'noInterrupt' &&
+        (new Set(b.objectives).size !== b.objectives.length ||
+          b.objectives.some((id) => objectives.get(id)?.kind !== 'shutdown'))
+      )
+        fail('Premia wymaga różnych konsol wygaszania.');
+      if (
+        b.kind === 'objectiveDone' &&
+        !isOptional(objectives.get(b.objective))
+      )
+        fail('Premia wymaga opcjonalnego celu.');
+      if (
+        b.kind === 'uplinkStable' &&
+        objectives.get(b.objective)?.kind !== 'uplink'
+      )
+        fail('Premia wymaga nadajnika.');
+    }
     for (const pool of mission.roomPools ?? []) {
       if (pool.fromLayer > pool.toLayer || pool.toLayer > mission.layers)
         fail('Pula pokojów poza zakresem warstw.');
@@ -339,7 +480,10 @@ export const missionSchema = z
   });
 export type MissionDefinition = z.infer<typeof missionSchema>;
 export type MissionObjective = z.infer<typeof missionObjectiveSchema>;
-export type DialogueLine = z.infer<typeof dialogueLineSchema>;
+export function isOptional(o: MissionObjective | undefined): boolean {
+  return o?.kind === 'interact' && o.optional === true;
+}
+export type DialogueLine = z.infer<typeof presentedDialogue>;
 
 export function loadMission(
   data: unknown,

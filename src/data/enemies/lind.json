@@ -1,0 +1,213 @@
+{
+  "id": "lind",
+  "kind": "boss",
+  "model": "enemy_lind",
+  "grabbable": false,
+  "maxHealth": 2600,
+  "moveSpeed": 4.2,
+  "turnRateDegS": 360,
+  "attackRange": 12,
+  "telegraphS": 0.4,
+  "swingActiveS": 0.12,
+  "recoveryS": 0.6,
+  "cooldownS": 0.9,
+  "damage": 15,
+  "knockbackResist": 0,
+  "stunOnHeavyS": 0.6,
+  "repathJitter": 0.15,
+  "body": {
+    "locomotionScale": 1,
+    "height": 1.8,
+    "halfHeight": 0.35,
+    "radius": 0.3,
+    "centerY": 1.05,
+    "headY": 1.65,
+    "headRadius": 0.22,
+    "headMultiplier": 1.5,
+    "controllerOffset": 0.02,
+    "knockbackDamping": 8,
+    "attackHalfWidth": 0.55,
+    "attackHalfHeight": 0.65
+  },
+  "animation": {
+    "strideM": 1.8,
+    "clipStrideM": {
+      "Walk_Loop": 1.41,
+      "Jog_Fwd_Loop": 4.61
+    },
+    "walkAngle": 0.5,
+    "telegraphAngle": -2.4,
+    "swingAngle": 1.2,
+    "elbowAngle": -1,
+    "stunAngle": 0.3,
+    "pulseHz": 6,
+    "pulseScale": 0.4
+  },
+  "boss": {
+    "name": "lind",
+    "modelScale": 1,
+    "deathStyle": "collapse",
+    "muzzle": {
+      "y": 1.3,
+      "z": 0.3,
+      "x": 0.3
+    },
+    "phases": [
+      {
+        "hpThreshold": 1,
+        "patterns": [
+          {
+            "kind": "push",
+            "telegraphS": 0.8,
+            "cooldownS": 1.8,
+            "recoveryS": 0.6,
+            "damage": 18,
+            "rangeM": 13,
+            "coneDeg": 70,
+            "knockback": 13,
+            "wallDamage": 12,
+            "wallWindowS": 0.4,
+            "spreadDeg": 0
+          },
+          {
+            "kind": "barrier",
+            "telegraphS": 0.65,
+            "cooldownS": 2.5,
+            "recoveryS": 0.5,
+            "damage": 0,
+            "durationS": 3,
+            "durability": 2,
+            "frontDeg": 120,
+            "stunS": 1.2,
+            "vulnerableS": 2,
+            "vulnerableMult": 1.5,
+            "breakKnockback": 9
+          },
+          {
+            "kind": "summon",
+            "telegraphS": 0.9,
+            "cooldownS": 1,
+            "recoveryS": 0.5,
+            "damage": 0,
+            "count": 2,
+            "maxMinions": 2,
+            "radiusM": 4,
+            "placement": "around",
+            "enemyId": "drone"
+          }
+        ]
+      },
+      {
+        "hpThreshold": 0.65,
+        "patterns": [
+          {
+            "kind": "push",
+            "telegraphS": 0.8,
+            "cooldownS": 1.8,
+            "recoveryS": 0.6,
+            "damage": 18,
+            "rangeM": 13,
+            "coneDeg": 70,
+            "knockback": 13,
+            "wallDamage": 12,
+            "wallWindowS": 0.4,
+            "spreadDeg": 0
+          },
+          {
+            "kind": "barrier",
+            "telegraphS": 0.65,
+            "cooldownS": 2.5,
+            "recoveryS": 0.5,
+            "damage": 0,
+            "durationS": 3,
+            "durability": 2,
+            "frontDeg": 120,
+            "stunS": 1.2,
+            "vulnerableS": 2,
+            "vulnerableMult": 1.5,
+            "breakKnockback": 9
+          },
+          {
+            "kind": "grab",
+            "telegraphS": 1,
+            "cooldownS": 1.5,
+            "recoveryS": 0.6,
+            "damage": 15,
+            "holdS": 1,
+            "liftM": 1,
+            "slamDamage": 24,
+            "interruptDamage": 25,
+            "debrisRadiusM": 20,
+            "projectileSpeed": 12,
+            "projectileLifetimeS": 4,
+            "spreadDeg": 0,
+            "dashLateralMin": 0.6
+          },
+          {
+            "kind": "summon",
+            "telegraphS": 0.9,
+            "cooldownS": 1,
+            "recoveryS": 0.5,
+            "damage": 0,
+            "count": 2,
+            "maxMinions": 2,
+            "radiusM": 4,
+            "placement": "spawnPoints",
+            "enemyId": "assaulter"
+          }
+        ]
+      },
+      {
+        "hpThreshold": 0.3,
+        "patterns": [
+          {
+            "kind": "push",
+            "telegraphS": 0.8,
+            "cooldownS": 0.5,
+            "recoveryS": 0.6,
+            "damage": 18,
+            "rangeM": 13,
+            "coneDeg": 70,
+            "knockback": 13,
+            "wallDamage": 12,
+            "wallWindowS": 0.4,
+            "spreadDeg": 42
+          },
+          {
+            "kind": "barrier",
+            "telegraphS": 0.65,
+            "cooldownS": 1,
+            "recoveryS": 0.5,
+            "damage": 0,
+            "durationS": 1.5,
+            "durability": 1,
+            "frontDeg": 120,
+            "stunS": 1.2,
+            "vulnerableS": 2,
+            "vulnerableMult": 1.5,
+            "breakKnockback": 9
+          },
+          {
+            "kind": "grab",
+            "telegraphS": 1,
+            "cooldownS": 0.6,
+            "recoveryS": 0.6,
+            "damage": 15,
+            "holdS": 1,
+            "liftM": 1,
+            "slamDamage": 24,
+            "interruptDamage": 25,
+            "debrisRadiusM": 20,
+            "projectileSpeed": 12,
+            "projectileLifetimeS": 4,
+            "spreadDeg": 8,
+            "dashLateralMin": 0.6
+          }
+        ],
+        "staggerAfterPatterns": 2,
+        "staggerS": [1.5, 2],
+        "staggerDamageMult": 1.75
+      }
+    ]
+  }
+}

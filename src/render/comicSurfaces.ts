@@ -7,6 +7,9 @@ import { activeLook } from './lookPresets';
  * powierzchnie zestawów (kontenery, dźwigi) nie mają odpowiedników i zostają bez zmian.
  */
 export const COMIC_SURFACES = new Set([
+  'stn_terrazzo',
+  'stn_platform_tiles',
+  'stn_wall_tiles',
   'fus_reactor_floor',
   'fus_reactor_concrete',
   'fus_shield_panel',

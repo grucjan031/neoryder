@@ -360,6 +360,36 @@
     "bytes": 198100
   },
   {
+    "id": "komiks_stn_terrazzo",
+    "category": "surfaces",
+    "path": "surfaces/komiks_stn_terrazzo.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#575757",
+    "description": "Lastryko z mosiężnymi dylatacjami — wersja komiksowa",
+    "bytes": 81968
+  },
+  {
+    "id": "komiks_stn_platform_tiles",
+    "category": "surfaces",
+    "path": "surfaces/komiks_stn_platform_tiles.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#5a5a5a",
+    "description": "Ryflowane płyty peronu — wersja komiksowa",
+    "bytes": 56684
+  },
+  {
+    "id": "komiks_stn_wall_tiles",
+    "category": "surfaces",
+    "path": "surfaces/komiks_stn_wall_tiles.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#686868",
+    "description": "Podłużne kafle ścienne metra z fugą — wersja komiksowa",
+    "bytes": 34570
+  },
+  {
     "id": "komiks_fus_reactor_floor",
     "category": "surfaces",
     "path": "surfaces/komiks_fus_reactor_floor.webp",

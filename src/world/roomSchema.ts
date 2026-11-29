@@ -38,6 +38,14 @@ const hazardCycleSchema = z.object({
 export type HazardCycle = z.infer<typeof hazardCycleSchema>;
 export const hazardSchema = z.discriminatedUnion('kind', [
   z.object({
+    kind: z.literal('flood'),
+    id: z.string().min(1),
+    position: vec3Schema,
+    size: positiveVec3Schema,
+    cycle: hazardCycleSchema.extend({ offS: nonnegative }),
+    damagePerS: positive.optional(),
+  }),
+  z.object({
     kind: z.literal('electric_field'),
     id: z.string().min(1),
     position: vec3Schema,
@@ -442,7 +450,8 @@ function hazardFloorY(
   hazard: Hazard,
   supports: { rect: Rect; top: number }[],
 ): number | undefined {
-  if (hazard.kind === 'explosive_barrel') return hazard.position.y;
+  if (hazard.kind === 'explosive_barrel' || hazard.kind === 'flood')
+    return hazard.position.y;
   if (hazard.kind === 'electric_field')
     return hazard.position.y - hazard.size.y / 2;
   let highest: number | undefined;
@@ -518,7 +527,7 @@ export function validateLayout(
     const bounds =
       hazard.kind === 'laser_gate'
         ? [hazard.from, hazard.to]
-        : hazard.kind === 'electric_field'
+        : hazard.kind === 'electric_field' || hazard.kind === 'flood'
           ? [-1, 1].flatMap((x) =>
               [-1, 1].map((z) => ({
                 x: hazard.position.x + (x * hazard.size.x) / 2,
@@ -553,7 +562,7 @@ export function validateLayout(
       )
         continue;
       let unsafe: boolean;
-      if (hazard.kind === 'electric_field') {
+      if (hazard.kind === 'electric_field' || hazard.kind === 'flood') {
         unsafe =
           Math.abs(point.x - hazard.position.x) <= hazard.size.x / 2 + 1 &&
           Math.abs(point.z - hazard.position.z) <= hazard.size.z / 2 + 1;

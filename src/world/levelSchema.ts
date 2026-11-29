@@ -47,6 +47,10 @@ export const levelSchema = z
   .extend({
     objectiveOrder: z.array(id).min(1),
     objectivePositions: z.record(id, vec3Schema),
+    debrisAnchors: z.array(vec3Schema).optional(),
+    continuousLasers: z.array(id).optional(),
+    radioZones: z.array(z.object({ id, zone: levelZoneSchema })).optional(),
+    terminalMessage: z.object({ position: vec3Schema, text: id }).optional(),
     /** Dodatkowy warunek celu, np. osłona musi zginąć przed zabraniem karty. */
     objectiveAfter: z
       .record(id, z.object({ kind: z.literal('encounter'), id }))
@@ -118,6 +122,9 @@ export const levelSchema = z
           position: vec3Schema,
           yawDeg: z.number().finite(),
           payloadDistanceM: z.number().finite().nonnegative().optional(),
+          uplinkCheckpoint: z
+            .object({ objective: id, progress: z.number().gt(0).lt(1) })
+            .optional(),
           zone: levelZoneSchema,
           after: dependency.optional(),
         }),
@@ -144,6 +151,10 @@ export const levelSchema = z
         });
     };
     checkUnique(level.objectiveOrder, 'objectiveOrder');
+    checkUnique(
+      (level.radioZones ?? []).map((z) => z.id),
+      'radioZones',
+    );
     for (const key of [
       'sections',
       'encounters',
@@ -263,6 +274,27 @@ export function loadLevel(
   waves: ReadonlyMap<string, WavesDefinition>,
 ): LevelDefinition {
   const level = levelSchema.parse(data);
+  const hazards = new Map(level.hazards?.map((h) => [h.id, h.kind]));
+  for (const id of level.continuousLasers ?? [])
+    if (hazards.get(id) !== 'laser_gate')
+      throw new Error('Nieznany laser ciągły: ' + id);
+  for (const o of mission.objectives)
+    if (o.kind === 'interact')
+      for (const id of o.disablesHazards ?? [])
+        if (!['laser_gate', 'electric_field'].includes(hazards.get(id) ?? ''))
+          throw new Error('Nieznane odcięcie: ' + id);
+  for (const b of mission.bonuses ?? [])
+    if (b.kind === 'noHazardContact')
+      for (const id of b.hazards)
+        if (hazards.get(id) !== 'flood')
+          throw new Error('Nieznana niecka: ' + id);
+  for (const point of level.checkpoints) {
+    const threshold = point.uplinkCheckpoint;
+    if (!threshold) continue;
+    const o = mission.objectives.find((o) => o.id === threshold.objective);
+    if (o?.kind !== 'uplink' || !o.checkpoints?.includes(threshold.progress))
+      throw new Error('Nieznany próg punktu kontrolnego transmisji.');
+  }
   if (level.payload) {
     const payload = level.payload;
     if (
@@ -308,7 +340,9 @@ export function loadLevel(
     ),
   );
   for (const group of [
-    ...(mission.bonuses ?? []).map((b) => b.alarmGroup),
+    ...(mission.bonuses ?? []).flatMap((b) =>
+      b.kind === 'noAlarm' ? [b.alarmGroup] : [],
+    ),
     ...mission.objectives.flatMap((o) =>
       o.kind === 'defend' && o.raiseAlarm ? [o.raiseAlarm.group] : [],
     ),
@@ -339,7 +373,13 @@ export function loadLevel(
       throw new Error(`Nieznana fala: ${encounter.wave}`);
     if (
       encounter.saboteurs &&
-      (!level.payload ||
+      ((!level.payload &&
+        !mission.objectives.some(
+          (o) =>
+            o.kind === 'uplink' ||
+            (o.kind === 'shutdown' &&
+              encounter.reinforcementFor?.startsWith(o.id + ':')),
+        )) ||
         waves
           .get(encounter.wave)!
           .waves.some(
@@ -357,7 +397,10 @@ export function loadLevel(
       const wave =
         objective?.kind === 'sabotage' && index === undefined
           ? objective.reinforcements
-          : objective?.kind === 'defend' && index !== undefined
+          : (objective?.kind === 'defend' ||
+                objective?.kind === 'shutdown' ||
+                objective?.kind === 'uplink') &&
+              index !== undefined
             ? objective.waves?.[Number(index)]?.wave
             : undefined;
       if (wave !== encounter.wave)
@@ -405,6 +448,9 @@ export function loadLevel(
     spawnPoints: [
       ...level.spawnPoints,
       ...Object.values(level.objectivePositions),
+      ...mission.objectives.flatMap((o) =>
+        o.kind === 'uplink' ? o.nodes.map((n) => n.position) : [],
+      ),
       ...level.checkpoints.map((point) => point.position),
       ...level.encounters.flatMap((encounter) => encounter.spawnPoints),
       ...level.encounters.flatMap(

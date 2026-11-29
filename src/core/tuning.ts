@@ -105,6 +105,15 @@ export const tuning = {
     },
   },
   missions: {
+    shutdown: { suppressDamageMult: 1.5 },
+    countdown: { blinkS: 30 },
+    uplink: {
+      nodeHp: 16,
+      enemyDamageScale: 0.015,
+      repairRadiusM: 2,
+      saboteurRangeM: 40,
+      rates: [0, 0.4, 0.7, 1],
+    },
     saboteurRangeM: 28,
     saboteurPlayerAggroM: 5,
     saboteurAggroS: 4,
@@ -949,6 +958,8 @@ export const tuning = {
     elevatorAccelMps2: 3.5,
     elevatorDoorOpenS: 0.55,
     elevatorDoorDwellS: 2.5,
+    /** Od tego rozsunięcia (0..1) drzwi przestają blokować przejście. */
+    elevatorDoorPassFraction: 0.7,
     elevatorPanelReachM: 1.6,
     maxEnemies: 2,
     waitTimeoutS: 12,
@@ -1118,6 +1129,7 @@ export const tuning = {
   },
   damage: { playerInvulnMs: 250, respawnS: 1.5 },
   hazards: {
+    flood: { warnS: 3, riseS: 0.6, damagePerS: 12 },
     electricTickS: 0.5,
     electricDamage: 8,
     electricOverloadS: 2,

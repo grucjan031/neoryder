@@ -455,7 +455,8 @@ export class BossArenaFx {
       bus.on('enemy_killed', ({ id }) => {
         if (id !== this.bossId) return;
         const boss = this.opts.enemy(id);
-        if (boss) this.die(boss);
+        if (boss && boss.definition.boss?.deathStyle !== 'collapse')
+          this.die(boss);
       }),
     );
   }

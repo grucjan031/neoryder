@@ -2716,6 +2716,8 @@ Opcjonalne `encounters[].stealth` przyjmuje `alarmGroup` (domyślnie id spotkani
 
 EventBus publikuje `elevatorCalled { id, stop }` przy przyjęciu żądania, `elevatorDeparted { id, from, to }` przy rozpoczęciu jazdy, `elevatorArrived { id, stop }` po wyrównaniu podłogi i `elevatorDoors { id, stop, opening }` przy rozpoczęciu ruchu drzwi. Graf powierzchni udostępnia przejazd z id windy oraz indeksami wejścia i wyjścia. AI może osobno zapytać o trasę pieszą po przekroczeniu czasu oczekiwania.
 
+`Elevator.step(dt, doorwayOccupied, holdOpen)`: `holdOpen` zgłasza pasażera w kabinie — przy pustej kolejce drzwi zostają otwarte. `ElevatorCabin.hold()` zamraża interpolację w kroku bez upływu czasu, `holds(feet)` sprawdza obrys kabiny. `PlayerState.platformDy?` niesie pionowe przesunięcie z jazdy na platformie w ostatnim kroku (kamera odejmuje je w filtrze schodów). `elevatorKit(model)` i `isElevatorPortalDecor(decor, elevators)` z `elevatorSchema.ts` opisują zestaw modeli `<prefiks>_elevator_cab|shaft_door|call_panel`.
+
 ## Skiny broni
 
 `skinOf(weaponId)` zwraca id skina w wyposażeniu lub undefined dla fabrycznego wyglądu. `applyWeaponSkin(root, skin | null)` zmienia materiały korpusu lub przywraca oryginały. `reward.unlocks?: string[]` przyznaje trwałe identyfikatory odblokowań wraz z naszywką.
@@ -2754,3 +2756,45 @@ do wspólnej puli `CityLights` (bez zwiększenia limitu) i aktualizuje emisję.
 `AudioSystem.setFusionReactors(positions | null)` ustawia niezależne od pogody,
 proceduralne źródła buczenia; wspólny kontekst, master/SFX, pauza i odblokowanie
 audio pozostają w `AudioSystem`. Źródła mają tłumienie i panoramę względem słuchacza.
+
+## Nadajnik (M11)
+
+Cel liniowy `uplink` ma konsolę, trzy nazwane węzły, czas startu i naprawy,
+czas transmisji, okres ochronny i limit jednoczesnej awarii. Symulacja
+`Uplink` przyjmuje pozycję, stan przytrzymania i krok czasu, a przez
+`damage(nodeId, amount)` przyjmuje trafienia. Zgłasza standardowe sygnały
+celu i `uplink:<nodeId>:down|up`. Spotkania posiłków używają kluczy
+`<cel>:<indeks>`. Pole `interact.optional` wyłącza cel z wymaganej kolejności.
+Premie `objectiveDone` i `uplinkStable` przyznają Dane lub Rdzenie.
+
+| Pole celu `uplink` | Znaczenie |
+| --- | --- |
+| `position`, `holdS`, `unlockAfter` | Pozycja konsoli, czas ciągłego przytrzymania i wymagane cele. |
+| `nodes` | Dokładnie trzy obiekty z unikalnym `id`, etykietą `label` i pozycją `position`. |
+| `durationS`, `repairHoldS`, `failAllDownS` | Czas transmisji z trzema węzłami, czas naprawy i granica przeciążenia. |
+| `graceS`, `bufferObjective?`, `bufferBonusS?` | Czas wolny od fal oraz jego jednorazowe wydłużenie za bufor ukończony przed startem. Przesył działa w okresie ochronnym. |
+| `waves?`, `checkpoints?` | Wpisy `{atProgress, wave}` i rosnące ułamki postępu. Spotkania na tym samym progu mogą mieć różne pozycje i wysokości spawnu. |
+
+`objective:<id>:progress:0…100` sygnalizuje kolejne całkowite procenty.
+Przy pierwszym wyłączeniu host zgłasza też `uplink:*:down` do radia i wskazówek.
+Premia `objectiveDone` sprawdza opcjonalny `objective` w chwili ukończenia
+`until`. Premia `uplinkStable` przepada po przekroczeniu `maxDown` równoczesnych
+awarii wskazanego nadajnika. Obie korzystają z `reward: { data?, cores? }`.
+
+## Okno procedur i niecki
+
+Misja liniowa może deklarować `countdown` z polami `id, label, startOn, stopOn, limitS, warnAtS`. Symulacja wysyła `countdown:<id>:started|stopped|<sekundy>`. Punkt kontrolny opcjonalnie przechowuje `{ id, running, remainingS }`. Poziom może wymusić stałe zasilanie wybranych torów przez `continuousLasers`. Interakcja `disablesHazards` odcina wskazane lasery i pola, także przy zasilaniu ciągłym. Niecka `flood` udostępnia wysokość płynu i liczbę wejść gracza. Premia `noHazardContact` sprawdza wskazane niecki do ukończenia celu `until`.
+
+## Akord dr Lind
+
+Boss tworzony ze światem Rapiera sam instaluje `Boss.lindArena` dla Lind. Po spawnie pokój przypisuje punkty wyrzutu nad rekwizytami do `boss.lindArena.debrisAnchors`. Raycast `covered(from, to)` bada geometrię świata. `moveTarget(id, delta, pinned?)` wykonuje test ruchu kapsuły i zwraca informację o kontakcie z przeszkodą. Podczas odrzutu dodaje przemieszczenie do kroku kontrolera, a podczas lewitacji przejmuje położenie kapsuły. `dropTarget` wyszukuje podłogę, a `endHold` usuwa podparcie także przy przerwaniu chwytu.
+
+Pchnięcie przekazuje kierunek i impuls przez `DamageInfo.dir/knockback`. Scena może odczytać `Boss.holdingTarget`, aby wstrzymać wejście ruchu na czas chwytu. Boczny unik korzysta ze zdarzenia `dash_used`. Pokonanie emituje standardowe `enemy_killed`, które scena pokoju bossa tłumaczy na `boss:defeated`.
+
+`BossArenaFx` respektuje `deathStyle: 'collapse'`. Przy integracji z pokojem korzystającym z `EnemyShatter` ten sam warunek musi objąć odłamki zwykłych wrogów. Ten odbiorca obsługuje zarówno śmiertelne `damage_dealt`, jak i `enemy_killed`. Scena `boss-test` używa wyłącznie efektu śmierci z `BossArenaFx`.
+
+## Wygaszanie stanowisk
+
+Cel liniowy `shutdown` przyjmuje pozycję, czasy `holdS`, `stabilizeS`, `interruptS`, `suppressS`, promienie `interruptRadiusM`, `suppressRadiusM`, ułamek `interruptPenalty`, zależności i opcjonalne progi fal. Zgłasza `objective:<id>:started|interrupted|done`. Przerwanie przekreśla premię `noInterrupt` dla wskazanych konsol. Poziom przekazuje bossowi punkty `debrisAnchors`.
+
+Opcjonalne `shutdown.capsules` zawiera pozycje lampek przy skroniach więźniów. Wartość `shutdownInterruptions` checkpointu liczy przejęcia według id stanowiska. Kwestie Lind w JSON mają `speaker: "lind"`. Przy ładowaniu schematu wspólne słowniki prezentacji otrzymują podpis „Dr Agata Lind” i inicjały „AL”. Karta radia i odprawy zachowuje identyfikator `lind` także po podziale dłuższej kwestii na strony.

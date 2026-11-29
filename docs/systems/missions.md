@@ -1,5 +1,25 @@
 # Misje fabularne
 
+## M11 — Nadajnik
+
+Po Archiwum tablica odblokowuje dachy Bulwaru. Bufor na łączniku jest opcjonalny.
+Przed startem wydłuża osłonę z 20 do 35 s. Obejście wykonane przed końcem
+transmisji daje 20 Danych. Konsola wymaga 2 s przytrzymania E. Przesył trwa
+210 s przy trzech węzłach. Przy dwóch działa z szybkością 70%, przy jednym
+40%, a przy trzech awariach zatrzymuje się. Ponad 20 s jednoczesnej awarii
+kończy próbę. Naprawa wymaga 2 s ciągłej interakcji w promieniu 2 m.
+Przy konsoli i wyłączonej skrzynce interakcja korzysta z przypisania drugiej
+mocy (domyślnie E). W HUD litery P, W i Z wskazują stan każdej skrzynki.
+
+Sabotażyści kierują się na najbliższy czynny węzeł w promieniu 40 m. Wiązka
+hakera korzysta z tego samego wyboru celu i raycastu co zwykły atak.
+Przy 35% i 70% zapisuje się punkt powrotu. Po wznowieniu węzły mają pełne HP,
+a spotkania uruchomione na danym progu mogą wystartować ponownie.
+Wcześniejsza utrata premii pozostaje zapisana z checkpointem. Za utrzymanie
+co najmniej dwóch węzłów gracz dostaje Rdzeń. Pierwsze ukończenie daje
+dodatkowo 95 Danych i Rdzeń. Komendy diagnostyczne to `uplink status`,
+`uplink down <id>` i `uplink skip <0-1>`.
+
 ## M09 — Brat
 
 Akt II, liniowy Bulwar, Nadia od początku. Trzy kwestie odprawy, sześć debriefu,
@@ -372,3 +392,17 @@ W M01 osłona trzeciego masztu osiąga średnio 114,0% HP, czyli 1,50× średnie
 misji. Największy wzrost między kolejnymi starciami poza finałami wynosi 1,98×
 (M02, od kordonu do rampy). Wyjątkiem powyżej 2,2× jest końcowy pościg M03
 po ostatniej turze obrony terminala (3,0×).
+
+## M12 — Śluza
+
+Po „Nadajniku” Kurier wchodzi pod Taras. Okno procedur trwa 600 sekund symulacji od wejścia do komory A do ukończenia `grodz-3`. Pauza zatrzymuje zegar. HUD pokazuje minuty i sekundy, a ostatnie 30 s sygnalizuje miganiem. Wolan wywołuje progi 120, 60 i 30 s. Po wygaśnięciu okna gra usuwa próbę, wyświetla komunikat o zamknięciu grodzi i umożliwia powrót do kryjówki. Debug udostępnia `countdown status` oraz `countdown set <sekundy>` w czasie działania zegara.
+
+Po starcie są cztery punkty kontrolne: przed komorą A, po pierwszym zaworze, przed komorą B oraz po trzecim zaworze. Zapisują stan celów, premii i pozostały czas. Pole zegara jest opcjonalne w obecnej wersji zapisu. Odcięcia skrzynek wynikają z odtworzonych celów. Strefa radiowa przy pustej obudowie uruchamia rozmowę o przeniesieniu zaworu.
+
+Trzy zawory wymagają po 2 s interakcji w kolejności. Zamek serwisowy wymaga 3 s, potem Kurier wycofuje się do wyjścia przy wejściu do łącznika. Pierwsze ukończenie daje 95 Danych i 1 Rdzeń oprócz zwykłej nagrody zwycięstwa. Trzeci zawór rozlicza dodatkowe 20 Danych za terminal i 1 Rdzeń za przejście komór A oraz B bez kontaktu z płynem. Osadnik nie uczestniczy w tej premii.
+
+## Kamerton — finał aktu II
+
+Po ukończeniu Śluzy gracz wgrywa skrypt w trzech skrzydłach. Interakcję trzeba przytrzymać nieprzerwanie przez 2,5 s. Potem 15-sekundowa stabilizacja działa również po odejściu. Sekunda nieprzerwanej obecności jednego wroga w promieniu 2,5 m cofa postęp o połowę. Wygaszanie wznawia się po oczyszczeniu stanowiska. Kapsuły przechodzą na zieleń, a pobliscy wrogowie (25 m) otrzymują przez 20 s mnożnik `damageTaken` ×1,5. Przerwania zapisują się w próbie, również przed następnym checkpointem.
+
+Za Lind, dokumenty i ewakuację przysługuje 140 Danych i 2 Rdzenie pierwszego ukończenia. Rejestr ze sterowni przed pokonaniem Lind dodaje 25 Danych. Trzy wygaszenia bez przerwania dodają 1 Rdzeń. Ukończenie ustawia planszę aktu III. Polecenia debug to `shutdown status`, `shutdown interrupt <id>` i `shutdown done <id>`. Polecenie `mission hala` wygasza pozostałe skrzydła i przenosi do punktu przed halą.

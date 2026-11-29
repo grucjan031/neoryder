@@ -2784,6 +2784,336 @@
     "lossless": false
   },
   {
+    "id": "stn_terrazzo",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Lastryko z mosiężnymi dylatacjami",
+    "subject": "Lastryko z mosiężnymi dylatacjami",
+    "prompt": "Use case: stylized-concept. Generate one 1024 x 1024 seamless game albedo for a Polish maglev station: mid-dark cool graphite terrazzo #4a5266 with small warm-white, slate and gray chips and thin muted brass #b98a3a linear expansion joints every half tile across both axes. Orthographic completely flat top-down, uniform light, fills the square. Opposing edges repeat exactly, no boundary tint, no extraneous objects, text, watermark, red, cyan, turquoise, magenta or pink.",
+    "set": "stn"
+  },
+  {
+    "id": "stn_platform_tiles",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Ryflowane płyty peronu",
+    "subject": "Ryflowane płyty peronu",
+    "prompt": "Use case: stylized-concept. Generate one square seamless 1024×1024 game albedo texture for a Polish maglev station: worn slate-gray concrete platform slabs #3f4759, each slab with a field of many straight thin milled parallel anti-slip grooves and narrow straight charcoal joints between slabs, perfectly regular rectilinear layout; no tactile dots or yellow lines. Painterly game albedo, restrained fine detail with readable flat material structure. Flat orthographic top-down, uniformly lit from edge to edge, opposing edges match, no surrounding frame, shadows, perspective or text. No red, cyan, turquoise, magenta or pink.",
+    "set": "stn"
+  },
+  {
+    "id": "stn_wall_tiles",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Podłużne kafle ścienne metra z fugą",
+    "subject": "Podłużne kafle ścienne metra z fugą",
+    "prompt": "Use case: stylized-concept. Generate one square seamless 1024×1024 game albedo texture for a Polish maglev station: horizontal elongated subway ceramic tiles, staggered rows, light slate #5b6478 tile faces and slender dark graphite grout, subtle wear limited to small chips on a few tile edges. Painterly game albedo, restrained fine detail with readable flat material structure. Flat orthographic head-on, uniformly lit from edge to edge, opposing edges match, no surrounding frame, shadows, perspective or text. No red, cyan, turquoise, magenta or pink.",
+    "set": "stn"
+  },
+  {
+    "id": "stn_sign_stacja",
+    "category": "signs",
+    "width": 1024,
+    "height": 256,
+    "description": "Szyld „BULWAR PÓŁNOCNY”",
+    "subject": "Szyld „BULWAR PÓŁNOCNY”",
+    "prompt": "Use case: logo-brand. Create one production-ready raster game wayfinding sign for a near-future Polish maglev station. Design footprint 1024:256; centered flat front orthographic asset, fully visible with breathing room, maximize actionable detail inside the artwork. a small front-on maglev pictogram and a thin brass frame, deep graphite enamel plaque with warm-white lettering. Use bold ivory uppercase geometric humanist sans-serif wayfinding lettering (like DIN signage), slight tracking, and a small ivory pictogram at the left. Two neatly aligned lines allowed for long names. Exact visible text, with all punctuation and uppercase Polish diacritics preserved, line wraps allowed unless rows are specified: “BULWAR PÓŁNOCNY”. Critical distinct glyphs: Ó Ł. Print only this specified text, leave the rest of the design graphical. The entire surrounding background outside the sign is solid pure black #000000 extending to all four corners; artwork flat without external glow or shadows. Use station colors as called for: ivory #fff1d6, graphite #2a3344, amber #ffae1a, brass #b98a3a, lime #6dff4a, royal blue #3d7bff, violet #8a5cff. No red, cyan, turquoise, magenta or pink; no watermark.",
+    "set": "stn"
+  },
+  {
+    "id": "stn_sign_kasy",
+    "category": "signs",
+    "width": 512,
+    "height": 256,
+    "description": "Szyld „KASY”",
+    "subject": "Szyld „KASY”",
+    "prompt": "Use case: logo-brand. Create one production-ready raster game wayfinding sign for a near-future Polish maglev station. Design footprint 512:256; centered flat front orthographic asset, fully visible with breathing room, maximize actionable detail inside the artwork. ticket pictogram. Use bold ivory uppercase geometric humanist sans-serif wayfinding lettering (like DIN signage), slight tracking, and a small ivory pictogram at the left. Two neatly aligned lines allowed for long names. Exact visible text, with all punctuation and uppercase Polish diacritics preserved, line wraps allowed unless rows are specified: “KASY”. Print only this specified text, leave the rest of the design graphical. The entire surrounding background outside the sign is solid pure black #000000 extending to all four corners; artwork flat without external glow or shadows. Use station colors as called for: ivory #fff1d6, graphite #2a3344, amber #ffae1a, brass #b98a3a, lime #6dff4a, royal blue #3d7bff, violet #8a5cff. No red, cyan, turquoise, magenta or pink; no watermark.",
+    "set": "stn"
+  },
+  {
+    "id": "stn_sign_pasaz",
+    "category": "signs",
+    "width": 512,
+    "height": 256,
+    "description": "Szyld „PASAŻ PERON ZERO”",
+    "subject": "Szyld „PASAŻ PERON ZERO”",
+    "prompt": "Use case: logo-brand. Create one production-ready raster game wayfinding sign for a near-future Polish maglev station. Design footprint 512:256; centered flat front orthographic asset, fully visible with breathing room, maximize actionable detail inside the artwork. small arcade storefront pictogram. Use bold ivory uppercase geometric humanist sans-serif wayfinding lettering (like DIN signage), slight tracking, and a small ivory pictogram at the left. Two neatly aligned lines allowed for long names. Exact visible text, with all punctuation and uppercase Polish diacritics preserved, line wraps allowed unless rows are specified: “PASAŻ PERON ZERO”. Critical distinct glyphs: Ż. Print only this specified text, leave the rest of the design graphical. The entire surrounding background outside the sign is solid pure black #000000 extending to all four corners; artwork flat without external glow or shadows. Use station colors as called for: ivory #fff1d6, graphite #2a3344, amber #ffae1a, brass #b98a3a, lime #6dff4a, royal blue #3d7bff, violet #8a5cff. No red, cyan, turquoise, magenta or pink; no watermark.",
+    "set": "stn"
+  },
+  {
+    "id": "stn_sign_bagaz",
+    "category": "signs",
+    "width": 512,
+    "height": 256,
+    "description": "Szyld „PRZECHOWALNIA BAGAŻU”",
+    "subject": "Szyld „PRZECHOWALNIA BAGAŻU”",
+    "prompt": "Use case: logo-brand. Create one production-ready raster game wayfinding sign for a near-future Polish maglev station. Design footprint 512:256; centered flat front orthographic asset, fully visible with breathing room, maximize actionable detail inside the artwork. suitcase pictogram. Use bold ivory uppercase geometric humanist sans-serif wayfinding lettering (like DIN signage), slight tracking, and a small ivory pictogram at the left. Two neatly aligned lines allowed for long names. Exact visible text, with all punctuation and uppercase Polish diacritics preserved, line wraps allowed unless rows are specified: “PRZECHOWALNIA BAGAŻU”. Critical distinct glyphs: Ż. Print only this specified text, leave the rest of the design graphical. The entire surrounding background outside the sign is solid pure black #000000 extending to all four corners; artwork flat without external glow or shadows. Use station colors as called for: ivory #fff1d6, graphite #2a3344, amber #ffae1a, brass #b98a3a, lime #6dff4a, royal blue #3d7bff, violet #8a5cff. No red, cyan, turquoise, magenta or pink; no watermark.",
+    "set": "stn"
+  },
+  {
+    "id": "stn_sign_hala",
+    "category": "signs",
+    "width": 512,
+    "height": 256,
+    "description": "Szyld „HALA GŁÓWNA”",
+    "subject": "Szyld „HALA GŁÓWNA”",
+    "prompt": "Use case: logo-brand. Create one production-ready raster game wayfinding sign for a near-future Polish maglev station. Design footprint 512:256; centered flat front orthographic asset, fully visible with breathing room, maximize actionable detail inside the artwork. analog station clock pictogram. Use bold ivory uppercase geometric humanist sans-serif wayfinding lettering (like DIN signage), slight tracking, and a small ivory pictogram at the left. Two neatly aligned lines allowed for long names. Exact visible text, with all punctuation and uppercase Polish diacritics preserved, line wraps allowed unless rows are specified: “HALA GŁÓWNA”. Critical distinct glyphs: Ł Ó. Print only this specified text, leave the rest of the design graphical. The entire surrounding background outside the sign is solid pure black #000000 extending to all four corners; artwork flat without external glow or shadows. Use station colors as called for: ivory #fff1d6, graphite #2a3344, amber #ffae1a, brass #b98a3a, lime #6dff4a, royal blue #3d7bff, violet #8a5cff. No red, cyan, turquoise, magenta or pink; no watermark.",
+    "set": "stn"
+  },
+  {
+    "id": "stn_sign_kontrola",
+    "category": "signs",
+    "width": 512,
+    "height": 256,
+    "description": "Szyld „KONTROLA SANITARNA — HELIXA”",
+    "subject": "Szyld „KONTROLA SANITARNA — HELIXA”",
+    "prompt": "Use case: logo-brand. One wide 2:1 train station corporate health checkpoint wayfinding sign for fictional Helixa, with square corners in a radically minimalist industrial corporate design. Black #000000 exterior canvas around the rectangular sign at all four corners. Flat head-on. A slim acid-lime #6dff4a rectangular stroke, matching lime double-helix pictogram left, matching lime uppercase text right. Graphite plaque interior. EXACT reading order, using two or three lines if needed: “KONTROLA SANITARNA — HELIXA”. Must contain the real em dash and preserve all words; no extra letters. Lime green and charcoal only, no amber, white, blue, decorations, shadow, glow, text effects or watermark.",
+    "set": "stn"
+  },
+  {
+    "id": "stn_sign_poczekalnia",
+    "category": "signs",
+    "width": 512,
+    "height": 256,
+    "description": "Szyld „POCZEKALNIA NOCNA”",
+    "subject": "Szyld „POCZEKALNIA NOCNA”",
+    "prompt": "Use case: logo-brand. Create one production-ready raster game wayfinding sign for a near-future Polish maglev station. Design footprint 512:256; centered flat front orthographic asset, fully visible with breathing room, maximize actionable detail inside the artwork. small crescent and seat pictogram. Use bold ivory uppercase geometric humanist sans-serif wayfinding lettering (like DIN signage), slight tracking, and a small ivory pictogram at the left. Two neatly aligned lines allowed for long names. Exact visible text, with all punctuation and uppercase Polish diacritics preserved, line wraps allowed unless rows are specified: “POCZEKALNIA NOCNA”. Print only this specified text, leave the rest of the design graphical. The entire surrounding background outside the sign is solid pure black #000000 extending to all four corners; artwork flat without external glow or shadows. Use station colors as called for: ivory #fff1d6, graphite #2a3344, amber #ffae1a, brass #b98a3a, lime #6dff4a, royal blue #3d7bff, violet #8a5cff. No red, cyan, turquoise, magenta or pink; no watermark.",
+    "set": "stn"
+  },
+  {
+    "id": "stn_sign_peron1",
+    "category": "signs",
+    "width": 512,
+    "height": 256,
+    "description": "Szyld „PERON 1”",
+    "subject": "Szyld „PERON 1”",
+    "prompt": "Use case: logo-brand. Create one production-ready raster game wayfinding sign for a near-future Polish maglev station. Design footprint 512:256; centered flat front orthographic asset, fully visible with breathing room, maximize actionable detail inside the artwork. simple maglev pictogram. Use bold ivory uppercase geometric humanist sans-serif wayfinding lettering (like DIN signage), slight tracking, and a small ivory pictogram at the left. Two neatly aligned lines allowed for long names. Exact visible text, with all punctuation and uppercase Polish diacritics preserved, line wraps allowed unless rows are specified: “PERON 1”. Print only this specified text, leave the rest of the design graphical. The entire surrounding background outside the sign is solid pure black #000000 extending to all four corners; artwork flat without external glow or shadows. Use station colors as called for: ivory #fff1d6, graphite #2a3344, amber #ffae1a, brass #b98a3a, lime #6dff4a, royal blue #3d7bff, violet #8a5cff. No red, cyan, turquoise, magenta or pink; no watermark.",
+    "set": "stn"
+  },
+  {
+    "id": "stn_sign_peron2",
+    "category": "signs",
+    "width": 512,
+    "height": 256,
+    "description": "Szyld „PERON 2”",
+    "subject": "Szyld „PERON 2”",
+    "prompt": "Use case: logo-brand. Create one production-ready raster game wayfinding sign for a near-future Polish maglev station. Design footprint 512:256; centered flat front orthographic asset, fully visible with breathing room, maximize actionable detail inside the artwork. simple maglev pictogram. Use bold ivory uppercase geometric humanist sans-serif wayfinding lettering (like DIN signage), slight tracking, and a small ivory pictogram at the left. Two neatly aligned lines allowed for long names. Exact visible text, with all punctuation and uppercase Polish diacritics preserved, line wraps allowed unless rows are specified: “PERON 2”. Print only this specified text, leave the rest of the design graphical. The entire surrounding background outside the sign is solid pure black #000000 extending to all four corners; artwork flat without external glow or shadows. Use station colors as called for: ivory #fff1d6, graphite #2a3344, amber #ffae1a, brass #b98a3a, lime #6dff4a, royal blue #3d7bff, violet #8a5cff. No red, cyan, turquoise, magenta or pink; no watermark.",
+    "set": "stn"
+  },
+  {
+    "id": "stn_sign_winda",
+    "category": "signs",
+    "width": 512,
+    "height": 256,
+    "description": "Szyld „WINDA”",
+    "subject": "Szyld „WINDA”",
+    "prompt": "Use case: logo-brand. Create one production-ready raster game wayfinding sign for a near-future Polish maglev station. Design footprint 512:256; centered flat front orthographic asset, fully visible with breathing room, maximize actionable detail inside the artwork. small elevator car with up and down arrows pictogram. Use bold ivory uppercase geometric humanist sans-serif wayfinding lettering (like DIN signage), slight tracking, and a small ivory pictogram at the left. Two neatly aligned lines allowed for long names. Exact visible text, with all punctuation and uppercase Polish diacritics preserved, line wraps allowed unless rows are specified: “WINDA”. Print only this specified text, leave the rest of the design graphical. The entire surrounding background outside the sign is solid pure black #000000 extending to all four corners; artwork flat without external glow or shadows. Use station colors as called for: ivory #fff1d6, graphite #2a3344, amber #ffae1a, brass #b98a3a, lime #6dff4a, royal blue #3d7bff, violet #8a5cff. No red, cyan, turquoise, magenta or pink; no watermark.",
+    "set": "stn"
+  },
+  {
+    "id": "stn_board_departures",
+    "category": "decals",
+    "width": 1024,
+    "height": 512,
+    "description": "Klapkowa tablica odjazdów",
+    "subject": "Klapkowa tablica odjazdów",
+    "prompt": "Use case: stylized-concept. Create one production-ready raster game decal for a near-future Polish maglev station. Design footprint 1024:512; centered flat front orthographic asset, fully visible with breathing room, maximize actionable detail inside the artwork. Wide graphite split-flap departures board, amber flip tile glyphs. Exactly eight departure rows and four columns, seven segment hours, white destinations, amber platforms, amber cancellation status in last column. No title and no header. Each of these eight rows is separated here by a line break. The four fields in each row are spaced into columns, with no separators printed.. Exact visible text, with all punctuation and uppercase Polish diacritics preserved, line wraps allowed unless rows are specified: “21:10 DELTA 1 ODWOŁANY\n21:28 CENTRUM 2 ODWOŁANY\n21:45 PORT 1 ODWOŁANY\n22:00 ZATOKA 2 ODWOŁANY\n22:17 STOCZNIA 1 ODWOŁANY\n22:32 POLIGON 2 ODWOŁANY\n22:48 OSIEDLE 1 ODWOŁANY\n23:10 BULWAR 2 ODWOŁANY”. Critical distinct glyphs: Ł. Print only this specified text, leave the rest of the design graphical. Genuine transparent alpha beyond the shape, with all corners transparent, without shadow, scene, checkerboard or colored matte. Use station colors as called for: ivory #fff1d6, graphite #2a3344, amber #ffae1a, brass #b98a3a, lime #6dff4a, royal blue #3d7bff, violet #8a5cff. No red, cyan, turquoise, magenta or pink; no watermark.",
+    "set": "stn"
+  },
+  {
+    "id": "stn_screen_helixa",
+    "category": "decals",
+    "width": 512,
+    "height": 768,
+    "description": "Ekran kontroli sanitarnej Helixy",
+    "subject": "Ekran kontroli sanitarnej Helixy",
+    "prompt": "Use case: stylized-concept. Create one production-ready raster game decal for a near-future Polish maglev station. Design footprint 512:768; centered flat front orthographic asset, fully visible with breathing room, maximize actionable detail inside the artwork. Portrait corporate graphite screen card, graphic of a lime green and royal-blue double helix, high-contrast clean and generous glyphs, blue and lime accents.. Exact visible text, with all punctuation and uppercase Polish diacritics preserved, line wraps allowed unless rows are specified: “KONTROLA SANITARNA SKŁADU — DZIĘKUJEMY ZA CIERPLIWOŚĆ”. Critical distinct glyphs: Ł Ę Ś Ć. Print only this specified text, leave the rest of the design graphical. Genuine transparent alpha beyond the shape, with all corners transparent, without shadow, scene, checkerboard or colored matte. Use station colors as called for: ivory #fff1d6, graphite #2a3344, amber #ffae1a, brass #b98a3a, lime #6dff4a, royal blue #3d7bff, violet #8a5cff. No red, cyan, turquoise, magenta or pink; no watermark.",
+    "set": "stn"
+  },
+  {
+    "id": "stn_map_network",
+    "category": "decals",
+    "width": 512,
+    "height": 768,
+    "description": "Schemat sieci maglevu",
+    "subject": "Schemat sieci maglevu",
+    "prompt": "Use case: stylized-concept. Create one production-ready raster game decal for a near-future Polish maglev station. Design footprint 512:768; centered flat front orthographic asset, fully visible with breathing room, maximize actionable detail inside the artwork. Portrait graphite network map, geographically abstract angular transit diagram, four separate lines in amber, royal blue, violet and spring green, warm-white circle station markers, exactly one station crossed out using amber, tiny empty geometric legend swatches, no words.. No lettering, digits, logos or watermark. Genuine transparent alpha beyond the shape, with all corners transparent, without shadow, scene, checkerboard or colored matte. Use station colors as called for: ivory #fff1d6, graphite #2a3344, amber #ffae1a, brass #b98a3a, lime #6dff4a, royal blue #3d7bff, violet #8a5cff. No red, cyan, turquoise, magenta or pink; no watermark.",
+    "set": "stn"
+  },
+  {
+    "id": "stn_platform_edge",
+    "category": "decals",
+    "width": 1024,
+    "height": 256,
+    "description": "Pas ostrzegawczy krawędzi peronu",
+    "subject": "Pas ostrzegawczy krawędzi peronu",
+    "prompt": "Use case: stylized-concept. Create one production-ready raster game decal for a near-future Polish maglev station. Design footprint 1024:256; centered flat front orthographic asset, fully visible with breathing room, maximize actionable detail inside the artwork. Wide horizontal strip with embossed round warm amber tactile studs along the top and warm-white stencil lettering underneath, weathered charcoal rubber backing, arranged in one very wide strip.. Exact visible text, with all punctuation and uppercase Polish diacritics preserved, line wraps allowed unless rows are specified: “NIE PRZEKRACZAĆ LINII”. Critical distinct glyphs: Ć. Print only this specified text, leave the rest of the design graphical. Genuine transparent alpha beyond the shape, with all corners transparent, without shadow, scene, checkerboard or colored matte. Use station colors as called for: ivory #fff1d6, graphite #2a3344, amber #ffae1a, brass #b98a3a, lime #6dff4a, royal blue #3d7bff, violet #8a5cff. No red, cyan, turquoise, magenta or pink; no watermark.",
+    "set": "stn"
+  },
+  {
+    "id": "stn_menu_bar",
+    "category": "decals",
+    "width": 512,
+    "height": 768,
+    "description": "Menu baru mlecznego",
+    "subject": "Menu baru mlecznego",
+    "prompt": "Use case: stylized-concept. Create a flat front-facing PORTABLE PORTRAIT game decal on genuine transparent alpha outside the vintage menu rectangle. Polish milk bar, quiet retro station design, four tight horizontal brass rails with separate warm ivory letter tiles held against matte graphite. No heading and no words, symbols or numerals anywhere except the following four rows, in this order. Preserve literal printed slash on rows one through three. Set all four rows in the same highly legible uppercase sans-serif. Line 1: PIEROGI 9 / . Line 2: KOPYTKA 8 / . Line 3: KOMPOT 3 / . Line 4: ZUPA 6 . The dots immediately after the quoted rows in this prompt end the instructions and must not be printed. End rows 1, 2, 3 with the slash glyph only, end row 4 with 6. Zero heading, zero logos, zero hidden small print, zero pictograms. Amber prices, cream letters, deep graphite board, restrained brass rails only. 2:3 subject proportion, isolated alpha outside the rectangle. No shadows, magenta, pink, cyan, turquoise or red.",
+    "set": "stn"
+  },
+  {
+    "id": "stn_poster_wall",
+    "category": "decals",
+    "width": 1024,
+    "height": 512,
+    "description": "Gablota ogłoszeń dworca",
+    "subject": "Gablota ogłoszeń dworca",
+    "prompt": "Use case: stylized-concept. Create one production-ready raster game decal for a near-future Polish maglev station. Design footprint 1024:512; centered flat front orthographic asset, fully visible with breathing room, maximize actionable detail inside the artwork. Wide station notice case with a narrow graphite frame, two overlapping timetables and service notices, one partially torn amber and royal-blue poster. Use only the two exact legible headings with abstract graphic rules for tiny incidental print.. Exact visible text, with all punctuation and uppercase Polish diacritics preserved, line wraps allowed unless rows are specified: “ROZKŁAD\nKOMUNIKATY”. Critical distinct glyphs: Ł. Print only this specified text, leave the rest of the design graphical. Genuine transparent alpha beyond the shape, with all corners transparent, without shadow, scene, checkerboard or colored matte. Use station colors as called for: ivory #fff1d6, graphite #2a3344, amber #ffae1a, brass #b98a3a, lime #6dff4a, royal blue #3d7bff, violet #8a5cff. No red, cyan, turquoise, magenta or pink; no watermark.",
+    "set": "stn"
+  },
+  {
+    "id": "stn_train_livery",
+    "category": "decals",
+    "width": 1024,
+    "height": 256,
+    "description": "Pas malowania wagonu maglevu",
+    "subject": "Pas malowania wagonu maglevu",
+    "prompt": "Use case: stylized-concept. Create one production-ready raster game decal for a near-future Polish maglev station. Design footprint 1024:256; centered flat front orthographic asset, fully visible with breathing room, maximize actionable detail inside the artwork. Long horizontal flat navy train livery stripe, uninterrupted amber pinstripe, warm-white fleet number at large size and a simple double-door pictogram. Show painted shape only, no perspective or train rendering.. Exact visible text, with all punctuation and uppercase Polish diacritics preserved, line wraps allowed unless rows are specified: “MG-204”. Print only this specified text, leave the rest of the design graphical. Genuine transparent alpha beyond the shape, with all corners transparent, without shadow, scene, checkerboard or colored matte. Use station colors as called for: ivory #fff1d6, graphite #2a3344, amber #ffae1a, brass #b98a3a, lime #6dff4a, royal blue #3d7bff, violet #8a5cff. No red, cyan, turquoise, magenta or pink; no watermark.",
+    "set": "stn"
+  },
+  {
+    "id": "stn_pod_numbers",
+    "category": "decals",
+    "width": 512,
+    "height": 256,
+    "description": "Oznaczenia kapsuł sypialnych",
+    "subject": "Oznaczenia kapsuł sypialnych",
+    "prompt": "Use case: stylized-concept. Single isolated RGBA game decal, 2:1. Show exactly four identical small horizontal flat charcoal railway sleeper-pod inset plates in one clean horizontal row. Each plate takes equal space and has only one very large warm ivory ID on its left and one round easily visible occupancy LED on its right, about as tall as one third of the lettering. IDs exactly K1 K2 K3 K4, one per plate in that order. The K1 and K3 LEDs are saturated lime #6dff4a. The K2 and K4 LEDs are bright amber #ffae1a. Thin brass outlines. The area between and outside the four plates is fully transparent. No frame around the group, no watermark, no scenery, no additional ornaments, digits, letters or logos. No red, cyan, turquoise, magenta, or pink.",
+    "set": "stn"
+  },
+  {
+    "id": "stn_ee_kamienna",
+    "category": "decals",
+    "width": 512,
+    "height": 256,
+    "description": "Klapka odwołanego kursu do Kamiennej",
+    "subject": "Klapka odwołanego kursu do Kamiennej",
+    "prompt": "Use case: stylized-concept. Create one production-ready raster game decal for a near-future Polish maglev station. Design footprint 512:256; centered flat front orthographic asset, fully visible with breathing room, maximize actionable detail inside the artwork. Wide amber-on-charcoal split-flap spare destination plate, two lines, tiny corner mounting screws.. Exact visible text, with all punctuation and uppercase Polish diacritics preserved, line wraps allowed unless rows are specified: “KAMIENNA — ODWOŁANY (OD 11 LAT)”. Critical distinct glyphs: Ł. Print only this specified text, leave the rest of the design graphical. Genuine transparent alpha beyond the shape, with all corners transparent, without shadow, scene, checkerboard or colored matte. Use station colors as called for: ivory #fff1d6, graphite #2a3344, amber #ffae1a, brass #b98a3a, lime #6dff4a, royal blue #3d7bff, violet #8a5cff. No red, cyan, turquoise, magenta or pink; no watermark.",
+    "set": "stn"
+  },
+  {
+    "id": "stn_ee_reka",
+    "category": "decals",
+    "width": 512,
+    "height": 768,
+    "description": "Ogłoszenie rzeczy znalezionych o lewej ręce",
+    "subject": "Ogłoszenie rzeczy znalezionych o lewej ręce",
+    "prompt": "Use case: stylized-concept. Create one production-ready raster game decal for a near-future Polish maglev station. Design footprint 512:768; centered flat front orthographic asset, fully visible with breathing room, maximize actionable detail inside the artwork. Portrait cream paper note with ink graphite letters, a small sketch of a mechanical hand below the text and two brass tacks.. Exact visible text, with all punctuation and uppercase Polish diacritics preserved, line wraps allowed unless rows are specified: “ZNALEZIONO: RĘKA LEWA, SPRAWNA. WŁAŚCICIEL PROSZONY O POMACHANIE DRUGĄ.”. Critical distinct glyphs: Ę Ł Ś Ą. Print only this specified text, leave the rest of the design graphical. Genuine transparent alpha beyond the shape, with all corners transparent, without shadow, scene, checkerboard or colored matte. Use station colors as called for: ivory #fff1d6, graphite #2a3344, amber #ffae1a, brass #b98a3a, lime #6dff4a, royal blue #3d7bff, violet #8a5cff. No red, cyan, turquoise, magenta or pink; no watermark.",
+    "set": "stn"
+  },
+  {
+    "id": "stn_ee_bar",
+    "category": "decals",
+    "width": 512,
+    "height": 768,
+    "description": "Tabliczka z daniem dnia baru mlecznego",
+    "subject": "Tabliczka z daniem dnia baru mlecznego",
+    "prompt": "Use case: stylized-concept. Create one production-ready raster game decal for a near-future Polish maglev station. Design footprint 512:768; centered flat front orthographic asset, fully visible with breathing room, maximize actionable detail inside the artwork. Portrait old school milk bar chalkboard with large warm-white hand-lettering only and small amber line decoration, restrained chalk texture outside the words.. Exact visible text, with all punctuation and uppercase Polish diacritics preserved, line wraps allowed unless rows are specified: “DANIE DNIA: WCZORAJSZE. KOMPOT: Z ARCHIWUM.”. Print only this specified text, leave the rest of the design graphical. Genuine transparent alpha beyond the shape, with all corners transparent, without shadow, scene, checkerboard or colored matte. Use station colors as called for: ivory #fff1d6, graphite #2a3344, amber #ffae1a, brass #b98a3a, lime #6dff4a, royal blue #3d7bff, violet #8a5cff. No red, cyan, turquoise, magenta or pink; no watermark.",
+    "set": "stn"
+  },
+  {
+    "id": "stn_ee_skan",
+    "category": "decals",
+    "width": 512,
+    "height": 768,
+    "description": "Plakat przy bramkach Helixy",
+    "subject": "Plakat przy bramkach Helixy",
+    "prompt": "Use case: stylized-concept. Create one production-ready raster game decal for a near-future Polish maglev station. Design footprint 512:768; centered flat front orthographic asset, fully visible with breathing room, maximize actionable detail inside the artwork. Portrait dark graphite corporate safety placard with green double helix below the two sentences, main lettering in ivory, green borders and a royal-blue line.. Exact visible text, with all punctuation and uppercase Polish diacritics preserved, line wraps allowed unless rows are specified: “HELIXA DBA O CIEBIE. PROSIMY NIE MRUGAĆ PODCZAS SKANU.”. Critical distinct glyphs: Ć. Print only this specified text, leave the rest of the design graphical. Genuine transparent alpha beyond the shape, with all corners transparent, without shadow, scene, checkerboard or colored matte. Use station colors as called for: ivory #fff1d6, graphite #2a3344, amber #ffae1a, brass #b98a3a, lime #6dff4a, royal blue #3d7bff, violet #8a5cff. No red, cyan, turquoise, magenta or pink; no watermark.",
+    "set": "stn"
+  },
+  {
+    "id": "stn_ee_kapsuly",
+    "category": "decals",
+    "width": 512,
+    "height": 768,
+    "description": "Cennik kapsuł sypialnych",
+    "subject": "Cennik kapsuł sypialnych",
+    "prompt": "Use case: stylized-concept. Create one production-ready raster game decal for a near-future Polish maglev station. Design footprint 512:768; centered flat front orthographic asset, fully visible with breathing room, maximize actionable detail inside the artwork. Portrait charcoal price sign with elegant violet rules and warm-white lettering. Three rows; first and second finish with a literally printed slash glyph /, third has no slash.. Exact visible text, with all punctuation and uppercase Polish diacritics preserved, line wraps allowed unless rows are specified: “DRZEMKA 15 MIN — 8 / SEN PEŁNY — 40 / SEN BEZ REKLAM — 90”. Critical distinct glyphs: Ł. Print only this specified text, leave the rest of the design graphical. Genuine transparent alpha beyond the shape, with all corners transparent, without shadow, scene, checkerboard or colored matte. Use station colors as called for: ivory #fff1d6, graphite #2a3344, amber #ffae1a, brass #b98a3a, lime #6dff4a, royal blue #3d7bff, violet #8a5cff. No red, cyan, turquoise, magenta or pink; no watermark.",
+    "set": "stn"
+  },
+  {
+    "id": "stn_ee_peron",
+    "category": "decals",
+    "width": 512,
+    "height": 256,
+    "description": "Tabliczka remontu peronu 9½",
+    "subject": "Tabliczka remontu peronu 9½",
+    "prompt": "Use case: stylized-concept. Create one production-ready raster game decal for a near-future Polish maglev station. Design footprint 512:256; centered flat front orthographic asset, fully visible with breathing room, maximize actionable detail inside the artwork. Wide lightly scuffed graphite station-format plaque, pale lettering, amber stroke and small warning icon. The half is the real single glyph ½, right next to digit 9 without space.. Exact visible text, with all punctuation and uppercase Polish diacritics preserved, line wraps allowed unless rows are specified: “PERON 9½ W REMONCIE. PROSIMY NIE WBIEGAĆ W FILAR.”. Critical distinct glyphs: ½ Ć. Print only this specified text, leave the rest of the design graphical. Genuine transparent alpha beyond the shape, with all corners transparent, without shadow, scene, checkerboard or colored matte. Use station colors as called for: ivory #fff1d6, graphite #2a3344, amber #ffae1a, brass #b98a3a, lime #6dff4a, royal blue #3d7bff, violet #8a5cff. No red, cyan, turquoise, magenta or pink; no watermark.",
+    "set": "stn"
+  },
+  {
+    "id": "stn_ee_nadia",
+    "category": "decals",
+    "width": 256,
+    "height": 256,
+    "description": "Notatka na skrytce 42",
+    "subject": "Notatka na skrytce 42",
+    "prompt": "Use case: stylized-concept. Isolated small square old unbranded scrap of pale ivory paper with one piece of plain ochre masking tape at top, clean flat scanner view, genuinely transparent surroundings. Draw just large careful dark charcoal uppercase handwriting, wrapped across four lines if useful: “N.K. — SKRYTKA 42. KLUCZ MA ISKRA.” Exact periods after N and K, em dash, period after 42 and after ISKRA. There is absolutely no other writing, no additional number, no insignia, no image, no decoration apart from tape and ink, no line artwork, no illustration of station or train, no scene. Blank paper beyond the exact three dozen characters. Maximize the size of the letters. 1:1 ratio.",
+    "set": "stn"
+  },
+  {
+    "id": "stn_ee_iskra",
+    "category": "decals",
+    "width": 512,
+    "height": 256,
+    "description": "Napis Iskry na automacie",
+    "subject": "Napis Iskry na automacie",
+    "prompt": "Use case: stylized-concept. A true RGBA game graffiti decal consisting ONLY of isolated warm pale amber medium-width marker strokes on transparent canvas. This is the lettering itself, directly over full alpha, not a depiction of what the decal is applied to. No background of any kind, no wall, no machine, no panel, no badge, sticker outline, illustration, shadows, symbols or extra words. Center this exact phrase in neatly handwritten uppercase with two or three well-spaced lines: “ISKRA TU BYŁA. OCHRONA TEŻ, ALE PÓŹNIEJ.” Mark all Polish letters precisely: Ł in BYŁA, Ż in TEŻ, Ó and Ź in PÓŹNIEJ. True transparent alpha around every stroke and within the counters of the lettering. Wide 2:1 composition.",
+    "set": "stn"
+  },
+  {
+    "id": "stn_ee_automat",
+    "category": "decals",
+    "width": 512,
+    "height": 256,
+    "description": "Naklejka form płatności automatu",
+    "subject": "Naklejka form płatności automatu",
+    "prompt": "Use case: stylized-concept. A simple isolated small long rectangular adhesive payment sticker itself as an RGBA game decal, near-future Polish transit station. No vending machine, prop or scene. Front orthographic graphite background with a very thin cream keyline and tiny amber credit-card pictogram to the left. Text is a clear oversized cream geometric sans arranged in two or three lines. Exact copy and only copy: “AUTOMAT PRZYJMUJE: KREDYTY, RATY, NERKĘ (LEWĄ)”. Preserve both commas, colon, parentheses and Polish Ę and Ą precisely. No period at end. Restrained flat industrial adhesive label, no shadows, gently worn corners, unobstructed text, genuine transparent alpha surrounding the narrow shape.",
+    "set": "stn"
+  },
+  {
+    "id": "stn_ee_miejsce",
+    "category": "decals",
+    "width": 512,
+    "height": 256,
+    "description": "Oznaczenie miejsca w wagonie",
+    "subject": "Oznaczenie miejsca w wagonie",
+    "prompt": "Use case: stylized-concept. Create one production-ready raster game decal for a near-future Polish maglev station. Design footprint 512:256; centered flat front orthographic asset, fully visible with breathing room, maximize actionable detail inside the artwork. Wide royal-blue accessible seating plaque with warm ivory bold lettering and a small pictogram of a seated person with a prosthetic arm.. Exact visible text, with all punctuation and uppercase Polish diacritics preserved, line wraps allowed unless rows are specified: “MIEJSCE DLA OSÓB Z IMPLANTEM POWYŻEJ 40% CIAŁA”. Critical distinct glyphs: Ó Ż Ł. Print only this specified text, leave the rest of the design graphical. Genuine transparent alpha beyond the shape, with all corners transparent, without shadow, scene, checkerboard or colored matte. Use station colors as called for: ivory #fff1d6, graphite #2a3344, amber #ffae1a, brass #b98a3a, lime #6dff4a, royal blue #3d7bff, violet #8a5cff. No red, cyan, turquoise, magenta or pink; no watermark.",
+    "set": "stn"
+  },
+  {
+    "id": "stn_ee_opoznienie",
+    "category": "decals",
+    "width": 512,
+    "height": 256,
+    "description": "Komunikat o opóźnieniu na pylonie",
+    "subject": "Komunikat o opóźnieniu na pylonie",
+    "prompt": "Use case: stylized-concept. Single isolated flat 2:1 game decal, front view of the bare electronic display face fitted into a Polish railway platform pylon. Show only a dark charcoal screen rectangle with gently rounded corners and a thin matte graphite outline. On it render very bold, clearly readable amber uppercase text in three dense lines, with subtly squared LED letter shapes with solid strokes and no dotted pattern. Exact copy, no extra text: “OPÓŹNIENIE MOŻE ULEC ZMIANIE. ZWIĘKSZENIU.” Be careful with Ó, Ź, Ż and Ę. Punctuation is two full stops, one after ZMIANIE and one after ZWIĘKSZENIU. Maximize the size of letters, no pictogram, no trim or stand or station scene. Genuine transparent alpha in all areas outside the display rectangle, no watermark, no colors other than graphite and amber #ffae1a.",
+    "set": "stn"
+  },
+  {
+    "id": "stn_ee_bagaz",
+    "category": "decals",
+    "width": 512,
+    "height": 256,
+    "description": "Etykieta bagażu Kurogane Arms",
+    "subject": "Etykieta bagażu Kurogane Arms",
+    "prompt": "Use case: stylized-concept. Create one production-ready raster game decal for a near-future Polish maglev station. Design footprint 512:256; centered flat front orthographic asset, fully visible with breathing room, maximize actionable detail inside the artwork. Wide cargo crate shipping stencil, warm off-white ink, tiny dark ochre line and two mounting dots, open transparent silhouette beyond the label.. Exact visible text, with all punctuation and uppercase Polish diacritics preserved, line wraps allowed unless rows are specified: “KUROGANE ARMS — BAGAŻ PODRĘCZNY (48 SZT.)”. Critical distinct glyphs: Ż Ę. Print only this specified text, leave the rest of the design graphical. Genuine transparent alpha beyond the shape, with all corners transparent, without shadow, scene, checkerboard or colored matte. Use station colors as called for: ivory #fff1d6, graphite #2a3344, amber #ffae1a, brass #b98a3a, lime #6dff4a, royal blue #3d7bff, violet #8a5cff. No red, cyan, turquoise, magenta or pink; no watermark.",
+    "set": "stn"
+  },
+  {
     "id": "fus_helios_reactor_hall",
     "category": "signs",
     "width": 512,

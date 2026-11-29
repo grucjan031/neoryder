@@ -1,0 +1,11 @@
+{
+  "id": "m11Lookout",
+  "maxAlive": 1,
+  "firstBreakS": 0,
+  "breakS": 0,
+  "minSpawnDistance": 2,
+  "spawnPoints": [{ "x": 85, "z": 8 }],
+  "waves": [
+    { "spawnIntervalS": 0.55, "groups": [{ "enemy": "sniper", "count": 1 }] }
+  ]
+}

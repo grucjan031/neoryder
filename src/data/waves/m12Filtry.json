@@ -1,0 +1,20 @@
+{
+  "id": "m12Filtry",
+  "firstBreakS": 0,
+  "breakS": 0,
+  "maxAlive": 3,
+  "minSpawnDistance": 2,
+  "spawnPoints": [
+    { "x": 45, "y": 0, "z": 6 },
+    { "x": 61, "y": 0, "z": -6 }
+  ],
+  "waves": [
+    {
+      "spawnIntervalS": 0.55,
+      "groups": [
+        { "enemy": "drone", "count": 2 },
+        { "enemy": "turret", "count": 1 }
+      ]
+    }
+  ]
+}

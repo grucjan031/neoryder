@@ -94,6 +94,7 @@ describe('pogoda z danych', () => {
     expect([...weatherDefinitions.keys()].sort()).toEqual([
       'ashfall',
       'bulwarNightMarket',
+      'bulwarStationNight',
       'clearNight',
       'drizzleWind',
       'helixaClinic',
@@ -148,6 +149,24 @@ describe('pogoda z danych', () => {
         { kind: 'rain', gain: 0.3, radiusM: 100 },
         { kind: 'crowd', gain: 0.06, radiusM: 100 },
       ],
+    });
+  });
+  it('stacja maglevu ma deszcz i panoramę bez wyładowań', () => {
+    const profile = weatherSchema.parse(
+      weatherDefinitions.get('bulwarStationNight'),
+    );
+    expect(profile).toMatchObject({
+      precipitation: { kind: 'rain', density: 0.4 },
+      fog: { density: 0.004 },
+      surface: { gloss: 0.1, reflections: 0.7, puddles: 0.4 },
+      lighting: {
+        hemiIntensity: 4.2,
+        keyIntensity: 1.5,
+        panoramaEnabled: true,
+      },
+      sky: { horizonColor: '#22283f' },
+      lightning: { enabled: false },
+      ambience: [{ kind: 'rain', gain: 0.3, radiusM: 100 }],
     });
   });
   it('Biurowiec Kurogane ma deszcz za szybą, włączoną panoramę, zerową mgłę i brak błyskawic', () => {

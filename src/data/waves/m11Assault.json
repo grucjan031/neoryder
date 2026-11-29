@@ -1,0 +1,21 @@
+{
+  "id": "m11Assault",
+  "maxAlive": 4,
+  "firstBreakS": 0,
+  "breakS": 0,
+  "minSpawnDistance": 2,
+  "spawnPoints": [
+    { "x": 136, "z": -14 },
+    { "x": 134, "z": -11 }
+  ],
+  "waves": [
+    {
+      "spawnIntervalS": 0.55,
+      "groups": [
+        { "enemy": "gunner", "count": 1 },
+        { "enemy": "assaulter", "count": 1 },
+        { "enemy": "drone", "count": 2 }
+      ]
+    }
+  ]
+}

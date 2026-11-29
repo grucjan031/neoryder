@@ -253,6 +253,22 @@ describe('odłamki drona', () => {
     expect(Math.abs(mean(drone.ys) - 3)).toBeLessThan(0.4);
     expect(mean(human.ys)).toBeGreaterThan(3.5);
   });
+
+  it('boss zostawiający ciało (keepsBody) nie rozpada się na odłamki', () => {
+    const bus = new EventBus();
+    const debris = new DebrisSystem({ maxDebris: 600, tuning: tuning.vfx });
+    const shatter = new EnemyShatter(bus, debris, {
+      positionOf: () => ({ x: 0, y: 0, z: 0 }),
+      keepsBody: (id) => id === 9,
+      tuning,
+    });
+    bus.emit('entity_spawned', { id: 9, kind: 'boss' });
+    bus.emit('enemy_killed', { id: 9, killer: null, tags: [] });
+    let count = 0;
+    debris.forEachActive(() => count++);
+    shatter.dispose();
+    expect(count).toBe(0);
+  });
 });
 
 describe('błysk trafienia wroga', () => {

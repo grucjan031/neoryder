@@ -7,6 +7,13 @@ import type { GameContext } from '../core/context';
 import type { Vec3 } from '../core/math';
 import { Stats } from '../core/stats';
 import { EnemyBody } from './enemyBody';
+import {
+  aimedPoint,
+  direction,
+  nearestAnchor,
+  physicsArena,
+} from './lindPatterns';
+import type { LindArena, BarrierPattern, GrabPattern } from './lindPatterns';
 import type {
   BossPattern,
   EnemyDefinition,
@@ -93,7 +100,32 @@ export class Boss implements Enemy {
   private counterPending = false;
   private shieldHp = 0;
   private shieldTimeS = 0;
-  private shieldPattern: ShieldPattern | null = null;
+  private shieldPattern: ShieldPattern | BarrierPattern | null = null;
+  lindArena?: LindArena;
+  private patternsDone = 0;
+  private spread = 0;
+  get castYaw() {
+    return this.current.yaw + this.spread;
+  }
+  get currentPattern() {
+    return this.pattern;
+  }
+  private pushMotion?: {
+    id: number;
+    velocity: Vec3;
+    remaining: number;
+    wallDamage: number;
+  };
+  private wallHit?: { id: number; damage: number; remaining: number };
+  private hold?: {
+    id: number;
+    remaining: number;
+    pattern: GrabPattern;
+    raised: number;
+  };
+  get holdingTarget() {
+    return this.hold?.id;
+  }
   private stunS = 0;
   private vulnerableS = 0;
 
@@ -106,6 +138,12 @@ export class Boss implements Enemy {
     if (!definition.boss || !definition.body || !deps.projectiles)
       throw new Error('Boss wymaga danych boss, body i ProjectileSystem.');
     this.data = definition.boss;
+    if (this.data.deathStyle === 'collapse' && deps.world)
+      this.lindArena = physicsArena(
+        deps.world,
+        deps.entities,
+        ctx.tuning.player.controllerOffset,
+      );
     this.projectiles = deps.projectiles;
     this.rng = ctx.rng.fork('ai');
     this.id = deps.entities.create(definition.kind, 'enemy');
@@ -140,7 +178,20 @@ export class Boss implements Enemy {
       ? new EnemyBody(deps, this.id, definition.body, spawn)
       : null;
     this.off.push(
-      ctx.bus.on('damage_dealt', ({ target }) => {
+      ctx.bus.on('dash_used', ({ user, dir }) => {
+        const pattern = this.pattern;
+        if (
+          pattern?.kind === 'grab' &&
+          this.current.state === 'telegraph' &&
+          this.deps.getTarget()?.id === user &&
+          Math.abs(
+            dir.x * Math.cos(this.current.yaw) -
+              dir.z * Math.sin(this.current.yaw),
+          ) >= pattern.dashLateralMin
+        )
+          this.transition('recovery');
+      }),
+      ctx.bus.on('damage_dealt', ({ target, amount }) => {
         if (target !== this.id || this.health.dead) {
           this.counterPending = false;
           return;
@@ -152,11 +203,19 @@ export class Boss implements Enemy {
           this.health.current <= this.nextThreshold()
         )
           this.enterPhase(this.phaseIndex + 1);
+        else if (
+          this.current.state === 'telegraph' &&
+          this.pattern?.kind === 'grab' &&
+          amount >= this.pattern.interruptDamage
+        )
+          this.transition('recovery');
         else if (pending && this.vulnerableS <= epsilon)
           this.openReflectCounter();
       }),
       ctx.bus.on('enemy_killed', ({ id, dir, tags }) => {
         if (id === this.id) {
+          this.releaseHold();
+          this.pushMotion = undefined;
           this.setPattern(null);
           this.resetShield();
           this.body?.disableCollision();
@@ -230,6 +289,8 @@ export class Boss implements Enemy {
   }
 
   private enterPhase(index: number): void {
+    this.releaseHold();
+    this.patternsDone = 0;
     const changed = index !== this.phaseIndex;
     this.phaseIndex = index;
     this.setPattern(null);
@@ -267,7 +328,7 @@ export class Boss implements Enemy {
     if (pattern.kind === 'gridHack') return this.teleportMarkers().length > 0;
     if (pattern.kind === 'summon')
       return !!this.deps.spawnEnemy && this.minionCount < pattern.maxMinions;
-    if (pattern.kind === 'shield')
+    if (pattern.kind === 'shield' || pattern.kind === 'barrier')
       return this.shieldHp <= 0 && this.vulnerableS <= epsilon;
     return true;
   }
@@ -281,6 +342,12 @@ export class Boss implements Enemy {
   }
 
   private startPattern(pattern: BossPattern): void {
+    this.releaseHold();
+    this.spread =
+      (pattern.kind === 'push' || pattern.kind === 'grab') && pattern.spreadDeg
+        ? (this.rng.float(-pattern.spreadDeg, pattern.spreadDeg) * Math.PI) /
+          180
+        : 0;
     this.setPattern(pattern);
     this.current.field = this.prepareField(pattern);
     this.stats.setBase('damage', pattern.damage);
@@ -405,7 +472,7 @@ export class Boss implements Enemy {
         });
   }
 
-  private raiseShield(pattern: ShieldPattern): void {
+  private raiseShield(pattern: ShieldPattern | BarrierPattern): void {
     this.shieldPattern = pattern;
     this.shieldHp = pattern.durability;
     this.shieldTimeS = pattern.durationS;
@@ -424,6 +491,37 @@ export class Boss implements Enemy {
         this.vulnerableS <= epsilon;
       return 1;
     }
+    if (this.shieldPattern?.kind === 'barrier') {
+      const barrier = this.shieldPattern;
+      const target = this.deps.getTarget();
+      const incoming =
+        info.dir ??
+        (target && direction(target.position, this.current.position));
+      if (!incoming || info.tags.includes('#status')) return 1;
+      const length = Math.hypot(incoming.x, incoming.z);
+      if (
+        length > epsilon &&
+        -(
+          incoming.x * Math.sin(this.current.yaw) +
+          incoming.z * Math.cos(this.current.yaw)
+        ) /
+          length <
+          Math.cos((barrier.frontDeg * Math.PI) / 360)
+      )
+        return 1;
+      const breaks =
+        (info.tags.includes('#heavy') && info.tags.includes('#melee')) ||
+        (info.tags.includes('#power') &&
+          (info.knockback ?? 0) >= barrier.breakKnockback) ||
+        (info.tags.includes('#gun') &&
+          info.tags.includes('#elektrycznosc') &&
+          info.statuses?.some((s) => s.id === 'overload'));
+      if (breaks || barrier.durability === 1) {
+        this.breakShield();
+        return 0;
+      }
+      return info.tags.includes('#gun') ? 0 : 1;
+    }
     if (info.tags.includes(POWER_TAG) || reflected) {
       this.shieldHp = Math.max(0, this.shieldHp - info.amount);
       this.emitShield();
@@ -437,11 +535,12 @@ export class Boss implements Enemy {
     this.resetShield();
     if (!pattern) return;
     const feel = this.ctx.tuning.enemies;
-    this.openCounter(
-      pattern.stunS,
-      pattern.vulnerableS,
-      pattern.vulnerableMult,
-    );
+    if (!this.discord())
+      this.openCounter(
+        pattern.stunS,
+        pattern.vulnerableS,
+        pattern.vulnerableMult,
+      );
     this.ctx.bus.emit('hitstop', { ms: feel.shieldBreakHitstopMs });
     this.ctx.bus.emit('camera_shake', {
       intensity: feel.shieldBreakShake,
@@ -559,11 +658,82 @@ export class Boss implements Enemy {
   private attack(): void {
     const pattern = this.pattern;
     if (!pattern) return;
+    if (this.data.phases[this.phaseIndex]!.staggerAfterPatterns)
+      this.patternsDone++;
     if (pattern.kind === 'summon') return this.summon(pattern);
-    if (pattern.kind === 'shield') return this.raiseShield(pattern);
+    if (pattern.kind === 'shield' || pattern.kind === 'barrier')
+      return this.raiseShield(pattern);
     const target = this.deps.getTarget();
     if (!target) return;
     const p = this.current.position;
+    if (pattern.kind === 'push' || pattern.kind === 'grab') {
+      const origin = { ...p, y: p.y + this.data.muzzle.y };
+      const point = target.position;
+      const aim = aimedPoint(origin, point, this.spread);
+      if (pattern.kind === 'grab') {
+        if (this.lindArena?.covered(origin, point)) {
+          const anchor = nearestAnchor(
+            origin,
+            this.lindArena.debrisAnchors,
+            pattern.debrisRadiusM,
+          );
+          if (anchor)
+            this.projectiles.spawn({
+              owner: this.id,
+              team: 'enemy',
+              origin: { ...anchor },
+              dir: direction(anchor, aim),
+              damage: this.stats.get('damage'),
+              speed: pattern.projectileSpeed,
+              lifetimeS: pattern.projectileLifetimeS,
+              tags: ['#power', '#debris'],
+            });
+        } else if (
+          Math.hypot(aim.x - point.x, aim.z - point.z) <=
+          this.ctx.tuning.player.capsuleRadius
+        )
+          this.hold = {
+            id: target.id,
+            remaining: pattern.holdS,
+            pattern,
+            raised: 0,
+          };
+      } else {
+        const dx = point.x - p.x,
+          dz = point.z - p.z,
+          dist = Math.hypot(dx, dz);
+        const yaw = this.current.yaw + this.spread;
+        if (
+          dist > pattern.rangeM ||
+          dist < epsilon ||
+          (dx * Math.sin(yaw) + dz * Math.cos(yaw)) / dist <
+            Math.cos((pattern.coneDeg * Math.PI) / 360) ||
+          this.lindArena?.covered(origin, point)
+        )
+          return;
+        const dir = { x: dx / dist, y: 0, z: dz / dist };
+        if (
+          this.deps.damage.deal(target.id, {
+            source: this.id,
+            amount: this.stats.get('damage'),
+            tags: ['#power'],
+            dir,
+            knockback: pattern.knockback,
+          }) > 0
+        )
+          this.pushMotion = {
+            id: target.id,
+            remaining: pattern.wallWindowS,
+            wallDamage: pattern.wallDamage,
+            velocity: {
+              x: dir.x * pattern.knockback,
+              y: 0,
+              z: dir.z * pattern.knockback,
+            },
+          };
+      }
+      return;
+    }
     if (pattern.kind === 'laser' || pattern.kind === 'gridHack')
       return this.strikeField(pattern, target);
     if (pattern.kind === 'slam') {
@@ -619,6 +789,91 @@ export class Boss implements Enemy {
     this.current.shotTimeS = 0;
   }
 
+  private releaseHold() {
+    const hold = this.hold;
+    this.hold = undefined;
+    if (hold) this.lindArena?.endHold?.();
+    if (hold && hold.raised)
+      this.lindArena?.moveTarget(
+        hold.id,
+        { x: 0, y: -hold.raised, z: 0 },
+        true,
+      );
+  }
+
+  private tickMotion(dt: number) {
+    const push = this.pushMotion;
+    if (push) {
+      const t = Math.min(push.remaining, dt);
+      const blocked = this.lindArena?.moveTarget(push.id, {
+        x: push.velocity.x * t,
+        y: 0,
+        z: push.velocity.z * t,
+      });
+      push.remaining -= t;
+      if (blocked || push.remaining <= epsilon) this.pushMotion = undefined;
+      if (blocked)
+        this.wallHit = {
+          id: push.id,
+          damage: push.wallDamage,
+          remaining: this.ctx.tuning.damage.playerInvulnMs / 1000 + dt,
+        };
+    }
+    const hit = this.wallHit;
+    if (hit) {
+      if (!this.deps.damage.isInvulnerable(hit.id)) {
+        this.deps.damage.deal(hit.id, {
+          source: this.id,
+          amount: hit.damage,
+          tags: ['#power', '#wall'],
+        });
+        this.wallHit = undefined;
+      } else if ((hit.remaining -= dt) <= 0) this.wallHit = undefined;
+    }
+    const hold = this.hold;
+    if (hold) {
+      const t = Math.min(dt, hold.remaining);
+      const dy = (hold.pattern.liftM * t) / hold.pattern.holdS;
+      if (!this.lindArena?.moveTarget(hold.id, { x: 0, y: dy, z: 0 }, true))
+        hold.raised += dy;
+      hold.remaining -= t;
+      if (hold.remaining <= epsilon) {
+        if (this.lindArena?.dropTarget?.(hold.id)) {
+          this.lindArena.endHold?.();
+          this.hold = undefined;
+        } else this.releaseHold();
+        this.deps.damage.deal(hold.id, {
+          source: this.id,
+          amount: hold.pattern.slamDamage,
+          tags: ['#power', '#heavy'],
+        });
+      }
+    }
+  }
+
+  private finishPattern() {
+    this.setPattern(null);
+    this.transition('idle');
+    this.discord();
+  }
+
+  private discord() {
+    const phase = this.data.phases[this.phaseIndex]!;
+    if (
+      phase.staggerAfterPatterns &&
+      phase.staggerS &&
+      phase.staggerDamageMult &&
+      this.patternsDone >= phase.staggerAfterPatterns
+    ) {
+      this.patternsDone = 0;
+      this.resetShield();
+      const duration = this.rng.float(...phase.staggerS);
+      this.openCounter(duration, duration, phase.staggerDamageMult);
+      return true;
+    }
+    return false;
+  }
+
   step(dt: number): void {
     if (this.removed) return;
     this.previous = copy(this.current);
@@ -628,6 +883,7 @@ export class Boss implements Enemy {
     s.speed = 0;
     if (s.shotTimeS !== undefined) s.shotTimeS += dt;
     if (s.state === 'dead') {
+      if (this.data.deathStyle === 'collapse') return;
       if (
         s.stateTimeS + epsilon >=
         Math.max(
@@ -641,6 +897,7 @@ export class Boss implements Enemy {
     this.reflectedHit = false;
     this.counterPending = false;
     this.tickShield(dt);
+    this.tickMotion(dt);
     let vx = 0,
       vz = 0;
     if (this.shiftS > epsilon) {
@@ -664,6 +921,8 @@ export class Boss implements Enemy {
           dz = target.position.z - s.position.z;
         const distance = Math.hypot(dx, dz);
         const yaw = Math.atan2(dx, dz);
+        if (this.pattern?.kind === 'grab')
+          s.aim = aimedPoint(s.position, target.position, this.spread);
         const delta = Math.atan2(Math.sin(yaw - s.yaw), Math.cos(yaw - s.yaw));
         const turn = ((this.definition.turnRateDegS * Math.PI) / 180) * dt;
         s.yaw += Math.max(-turn, Math.min(turn, delta));
@@ -705,8 +964,7 @@ export class Boss implements Enemy {
           this.pattern &&
           s.stateTimeS + epsilon >= this.pattern.cooldownS
         ) {
-          this.setPattern(null);
-          this.transition('idle');
+          this.finishPattern();
         }
       }
     }
@@ -728,6 +986,7 @@ export class Boss implements Enemy {
   dispose(): void {
     if (this.removed) return;
     this.removed = true;
+    this.releaseHold();
     for (const off of this.off.splice(0)) off();
     this.deps.hurtboxes.removeEntity(this.id);
     this.deps.damage.unregister(this.id);

@@ -341,6 +341,33 @@
     "lossless": false
   },
   {
+    "id": "komiks_stn_terrazzo",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Lastryko z mosiężnymi dylatacjami — wersja komiksowa",
+    "subject": "Lastryko z mosiężnymi dylatacjami — wersja komiksowa",
+    "set": "stn"
+  },
+  {
+    "id": "komiks_stn_platform_tiles",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Ryflowane płyty peronu — wersja komiksowa",
+    "subject": "Ryflowane płyty peronu — wersja komiksowa",
+    "set": "stn"
+  },
+  {
+    "id": "komiks_stn_wall_tiles",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Podłużne kafle ścienne metra z fugą — wersja komiksowa",
+    "subject": "Podłużne kafle ścienne metra z fugą — wersja komiksowa",
+    "set": "stn"
+  },
+  {
     "id": "komiks_fus_reactor_floor",
     "category": "surfaces",
     "width": 1024,

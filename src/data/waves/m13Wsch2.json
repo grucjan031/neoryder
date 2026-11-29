@@ -1,0 +1,20 @@
+{
+  "id": "m13Wsch2",
+  "firstBreakS": 0,
+  "breakS": 0,
+  "maxAlive": 6,
+  "minSpawnDistance": 1,
+  "spawnPoints": [
+    { "x": 54, "y": 0, "z": 2 },
+    { "x": 56, "y": 0, "z": -3 }
+  ],
+  "waves": [
+    {
+      "spawnIntervalS": 0.5,
+      "groups": [
+        { "enemy": "assaulter", "count": 2 },
+        { "enemy": "drone", "count": 1 }
+      ]
+    }
+  ]
+}
