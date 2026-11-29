@@ -105,6 +105,7 @@ export const tuning = {
     },
   },
   missions: {
+    shutdown: { suppressDamageMult: 1.5 },
     countdown: { blinkS: 30 },
     uplink: {
       nodeHp: 16,

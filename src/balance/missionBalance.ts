@@ -144,7 +144,9 @@ export function analyzeAct(
           const [objectiveId, index] = key?.split(':') ?? [];
           const objective = m.objectives.find((o) => o.id === objectiveId);
           const threshold =
-            objective?.kind === 'defend' || objective?.kind === 'uplink'
+            objective?.kind === 'defend' ||
+            objective?.kind === 'shutdown' ||
+            objective?.kind === 'uplink'
               ? objective.waves?.[Number(index)]?.atProgress
               : undefined;
           const trigger =
@@ -449,6 +451,43 @@ export function renderMissionReport(
         lines.push(
           '- ' +
             row.wave +
+            ' · ' +
+            format(row.peakDps) +
+            ' DPS · ' +
+            triple(row.pressure) +
+            '% HP',
+        );
+      lines.push('');
+    }
+  }
+  const shutdowns = [...missionCatalog.values()].filter((m) =>
+    m.objectives.some((o) => o.kind === 'shutdown'),
+  );
+  if (shutdowns.length) {
+    for (const m of analyzeAct(
+      runBalance(),
+      settings,
+      new Set(shutdowns.map((m) => m.id)),
+    )) {
+      lines.push('### ' + m.id + ' — ' + m.title, '');
+      for (const o of missionCatalog.get(m.id)!.objectives)
+        if (o.kind === 'shutdown')
+          lines.push(
+            '- ' +
+              o.label +
+              ' · podłączenie ' +
+              format(o.holdS) +
+              ' s · stabilizacja ' +
+              format(o.stabilizeS) +
+              ' s',
+          );
+      lines.push('');
+      for (const row of m.rows)
+        lines.push(
+          '- ' +
+            row.wave +
+            ' · ' +
+            row.trigger +
             ' · ' +
             format(row.peakDps) +
             ' DPS · ' +

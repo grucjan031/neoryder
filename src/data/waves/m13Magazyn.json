@@ -1,0 +1,20 @@
+{
+  "id": "m13Magazyn",
+  "firstBreakS": 0,
+  "breakS": 0,
+  "maxAlive": 6,
+  "minSpawnDistance": 1,
+  "spawnPoints": [
+    { "x": 35, "y": 0, "z": 2 },
+    { "x": 39, "y": 0, "z": -2 }
+  ],
+  "waves": [
+    {
+      "spawnIntervalS": 0.5,
+      "groups": [
+        { "enemy": "gunner", "count": 2 },
+        { "enemy": "shielder", "count": 1 }
+      ]
+    }
+  ]
+}

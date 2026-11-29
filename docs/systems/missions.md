@@ -400,3 +400,9 @@ Po „Nadajniku” Kurier wchodzi pod Taras. Okno procedur trwa 600 sekund symul
 Po starcie są cztery punkty kontrolne: przed komorą A, po pierwszym zaworze, przed komorą B oraz po trzecim zaworze. Zapisują stan celów, premii i pozostały czas. Pole zegara jest opcjonalne w obecnej wersji zapisu. Odcięcia skrzynek wynikają z odtworzonych celów. Strefa radiowa przy pustej obudowie uruchamia rozmowę o przeniesieniu zaworu.
 
 Trzy zawory wymagają po 2 s interakcji w kolejności. Zamek serwisowy wymaga 3 s, potem Kurier wycofuje się do wyjścia przy wejściu do łącznika. Pierwsze ukończenie daje 95 Danych i 1 Rdzeń oprócz zwykłej nagrody zwycięstwa. Trzeci zawór rozlicza dodatkowe 20 Danych za terminal i 1 Rdzeń za przejście komór A oraz B bez kontaktu z płynem. Osadnik nie uczestniczy w tej premii.
+
+## Kamerton — finał aktu II
+
+Po ukończeniu Śluzy gracz wgrywa skrypt w trzech skrzydłach. Interakcję trzeba przytrzymać nieprzerwanie przez 2,5 s. Potem 15-sekundowa stabilizacja działa również po odejściu. Sekunda nieprzerwanej obecności jednego wroga w promieniu 2,5 m cofa postęp o połowę. Wygaszanie wznawia się po oczyszczeniu stanowiska. Kapsuły przechodzą na zieleń, a pobliscy wrogowie (25 m) otrzymują przez 20 s mnożnik `damageTaken` ×1,5. Przerwania zapisują się w próbie, również przed następnym checkpointem.
+
+Za Lind, dokumenty i ewakuację przysługuje 140 Danych i 2 Rdzenie pierwszego ukończenia. Rejestr ze sterowni przed pokonaniem Lind dodaje 25 Danych. Trzy wygaszenia bez przerwania dodają 1 Rdzeń. Ukończenie ustawia planszę aktu III. Polecenia debug to `shutdown status`, `shutdown interrupt <id>` i `shutdown done <id>`. Polecenie `mission hala` wygasza pozostałe skrzydła i przenosi do punktu przed halą.

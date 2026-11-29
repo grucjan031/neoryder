@@ -27,6 +27,7 @@ export class MissionView {
       ring: Mesh;
       lamp?: Mesh;
       gate?: Mesh;
+      shutdownFlash?: { count: number; until: number };
       /** Diody szafy serwera: jedna siatka instancjonowana, jasność przez kolor instancji. */
       serverLeds?: { mesh: InstancedMesh; colors: Color[] };
     }
@@ -49,6 +50,12 @@ export class MissionView {
     new MeshBasicMaterial({ toneMapped: false }),
     { userData: { bloom: true } },
   );
+  private readonly consoleGlass = new MeshStandardMaterial({
+    color: '#b6cfdf',
+    transparent: true,
+    opacity: 0.34,
+    depthWrite: false,
+  });
   private readonly merged = new Set<BufferGeometry>();
   private readonly ledColor = new Color();
   constructor(
@@ -135,6 +142,41 @@ export class MissionView {
         });
         object.add(leds);
         serverLeds = { mesh: leds, colors };
+      } else if (objective.kind === 'shutdown') {
+        cube(0, 0.12, 0, 1.65, 0.24, 1.25, this.serverMetal);
+        cube(0, 0.76, 0, 0.72, 1.05, 0.64);
+        cube(0, 1.37, 0, 1.48, 0.22, 0.96, this.serverPanels);
+        for (const side of [-1, 1]) {
+          cube(side * 1.68, 0.62, 0, 0.08, 1.24, 2.1, this.consoleGlass);
+          cube(side * 1.68, 0.08, 0, 0.16, 0.16, 2.2, this.serverMetal);
+        }
+        const lights = new InstancedMesh(
+          this.box,
+          this.serverLed,
+          1 + (objective.capsules?.length ?? 0) * 2,
+        );
+        const matrix = new Matrix4();
+        lights.setMatrixAt(
+          0,
+          matrix.makeScale(1.18, 0.04, 0.68).setPosition(0, 1.51, 0),
+        );
+        for (const [i, p] of (objective.capsules ?? []).entries()) {
+          const x = p.x - position.x,
+            y = p.y - position.y,
+            z = p.z - position.z;
+          lights.setMatrixAt(
+            1 + i * 2,
+            matrix.makeScale(0.1, 0.09, 0.08).setPosition(x + 0.14, y, z),
+          );
+          lights.setMatrixAt(
+            2 + i * 2,
+            matrix
+              .makeScale(0.54, 0.35, 0.025)
+              .setPosition(x + 1.12, y - 0.57, z + 0.072),
+          );
+        }
+        object.add(lights);
+        serverLeds = { mesh: lights, colors: [] };
       } else if (objective.kind === 'defend') {
         cube(0, 0.08, 0, 2.4, 0.16, 1.8);
         cube(0, 0.65, 0, 1.6, 1.1, 0.8);
@@ -224,6 +266,8 @@ export class MissionView {
         lamp,
         gate,
         serverLeds,
+        shutdownFlash:
+          objective.kind === 'shutdown' ? { count: 0, until: 0 } : undefined,
       });
       this.root.add(object);
     }
@@ -236,7 +280,8 @@ export class MissionView {
       view.object.visible =
         (this.model.objectives[objective.id] !== 'done' ||
           objective.kind === 'defend' ||
-          objective.kind === 'interact') &&
+          objective.kind === 'interact' ||
+          objective.kind === 'shutdown') &&
         (objective.kind !== 'pickup' || this.model.unlocked(objective));
       view.ring.visible =
         this.model.unlocked(objective) &&
@@ -244,7 +289,32 @@ export class MissionView {
       view.bar.scale.x = Math.max(0.01, this.model.progress[objective.id] ?? 0);
       const progress = this.model.progress[objective.id] ?? 0;
       const leds = view.serverLeds;
-      if (leds) {
+      if (leds && objective.kind === 'shutdown') {
+        const done = this.model.objectives[objective.id] === 'done';
+        const flash = view.shutdownFlash!;
+        const count = this.model.interruptions[objective.id] ?? 0;
+        if (flash.count !== count) {
+          flash.count = count;
+          flash.until = timeS + objective.interruptS;
+        }
+        const interrupted =
+          this.model.paused[objective.id] || timeS < flash.until;
+        for (let i = 0; i < leds.mesh.count; i++) {
+          const color = done
+            ? '#66ee79'
+            : i % 2 === 1
+              ? '#7e326b'
+              : interrupted
+                ? '#ffac41'
+                : '#5284ff';
+          this.ledColor.set(color);
+          if (!done && interrupted && i === 0)
+            this.ledColor.multiplyScalar(0.65 + 0.35 * Math.sin(timeS * 9));
+          leds.mesh.setColorAt(i, this.ledColor);
+        }
+        leds.mesh.instanceColor!.needsUpdate = true;
+        view.bar.visible = this.model.activeShutdown?.id === objective.id;
+      } else if (leds) {
         const rows = leds.colors.length / 2;
         for (let i = 0; i < leds.colors.length; i++) {
           const row = Math.floor(i / 2);
@@ -273,6 +343,8 @@ export class MissionView {
   }
   dispose(): void {
     this.root.removeFromParent();
+    for (const entry of this.entries.values())
+      if (entry.shutdownFlash) entry.serverLeds?.mesh.dispose();
     this.box.dispose();
     this.ringGeometry.dispose();
     for (const geometry of this.zoneGeometries) geometry.dispose();
@@ -284,6 +356,7 @@ export class MissionView {
       this.amber,
       this.serverMetal,
       this.serverPanels,
+      this.consoleGlass,
       this.serverLed,
     ])
       material.dispose();
