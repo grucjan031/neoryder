@@ -1492,3 +1492,65 @@ Pełny raport drugiej partii: [batch2-report.md](../artifacts/models/residence/b
 | **SUMA: 31** | | **16053** | | **989148** |
 
 Łącznie: **15342 trójkątów**, **1028172 bajtów GLB**. Wszystkie modele mieszczą się w indywidualnych budżetach.
+
+## Węzeł Kamienna — kryjówka w stacji metra (`met_*`)
+
+34 proceduralne modele z §6 `docs/maps/hideout.md`. Generator `tools/blender/sets/metro_kamienna.py`
+korzysta z helperów zestawów Kurogane (`kurogane_lab.py`, `kurogane_fusion.py`). Metry, Y w górę,
+przód +Z, pivot na środku dolnej ściany AABB, multi-material glTF (nazwy `mat_*` z `materials.ts`;
+kolory w Blenderze służą tylko podglądom). Świecą wyłącznie `mat_light_panel` (#fff1d6),
+`mat_neon_amber` i `mat_neon_green`.
+
+```powershell
+& "D:/Blender/blender.exe" -b --factory-startup --python-exit-code 1 -P tools/blender/sets/metro_kamienna.py -- --write-bounds
+```
+
+`-- --only met_a,met_b` (przecinki lub spacje) ogranicza eksport, `-- --no-preview` pomija render Cycles.
+`--write-bounds` zmienia wyłącznie wpisy `met_*` w `src/data/render/mapModelBounds.json`.
+Skrypt ostrzega (`UWAGA`), gdy zadeklarowany AABB różni się od geometrii o ponad 2 %.
+Plansza zbiorcza: `artifacts/models/metro_kamienna/_sheet.jpg`.
+
+Uwagi montażowe: `met_train_car`, `met_train_car_open` i `met_train_cab` mają spód na główce szyny
+(podłoga salonu 1,30 m nad nią). Oś podłużna wagonu to X, a czoło `met_train_cab` ma przód +Z
+(szerokość 2,8 wzdłuż X, tył styku na z = −0,80 względem środka AABB 1,98 m), więc przy składzie obraca się
+je o 90°. Wagon otwarty ma drzwi otwarte po stronie −Z. `met_escalator` to bieg 12 m pod 26° z podestami
+0,9 m na obu końcach (dolny podest y 0,05, górny y 5,31). Modele sufitowe (`met_lamp_pendant`,
+`met_hanging_banner`, `met_pipe_run_ceiling`) sięgają górą AABB do stropu.
+
+| Model | AABB x × y × z (m) | Trójkąty |
+|---|---|---|
+| [met_bench_station](../artifacts/models/metro_kamienna/met_bench_station.png) | 2.35 × 0.88 × 0.68 | 952 |
+| [met_bunk_bed](../artifacts/models/metro_kamienna/met_bunk_bed.png) | 2.08 × 1.94 × 0.92 | 1272 |
+| [met_cable_bundle_wall](../artifacts/models/metro_kamienna/met_cable_bundle_wall.png) | 4.02 × 0.49 × 0.23 | 2332 |
+| [met_column_tiled](../artifacts/models/metro_kamienna/met_column_tiled.png) | 1.20 × 6.00 × 1.20 | 4432 |
+| [met_curtain_rail](../artifacts/models/metro_kamienna/met_curtain_rail.png) | 2.00 × 2.00 × 0.22 | 2084 |
+| [met_departure_board](../artifacts/models/metro_kamienna/met_departure_board.png) | 8.00 × 2.00 × 0.34 | 2603 |
+| [met_drafting_table](../artifacts/models/metro_kamienna/met_drafting_table.png) | 2.20 × 1.48 × 1.26 | 1574 |
+| [met_escalator](../artifacts/models/metro_kamienna/met_escalator.png) | 1.60 × 6.31 × 12.59 | 4528 |
+| [met_footbridge](../artifacts/models/metro_kamienna/met_footbridge.png) | 4.00 × 1.45 × 2.40 | 2148 |
+| [met_gallery_railing](../artifacts/models/metro_kamienna/met_gallery_railing.png) | 4.00 × 1.10 × 0.18 | 616 |
+| [met_grate_ceiling](../artifacts/models/metro_kamienna/met_grate_ceiling.png) | 3.60 × 0.26 × 2.40 | 1084 |
+| [met_hanging_banner](../artifacts/models/metro_kamienna/met_hanging_banner.png) | 2.40 × 2.91 × 0.10 | 1049 |
+| [met_kiosk_shutter](../artifacts/models/metro_kamienna/met_kiosk_shutter.png) | 3.10 × 2.60 × 1.50 | 553 |
+| [met_ladder_steel](../artifacts/models/metro_kamienna/met_ladder_steel.png) | 0.76 × 3.20 × 0.90 | 2164 |
+| [met_lamp_pendant](../artifacts/models/metro_kamienna/met_lamp_pendant.png) | 0.62 × 1.50 × 0.62 | 704 |
+| [met_pipe_run_ceiling](../artifacts/models/metro_kamienna/met_pipe_run_ceiling.png) | 4.00 × 0.68 × 0.95 | 1476 |
+| [met_platform_edge](../artifacts/models/metro_kamienna/met_platform_edge.png) | 4.00 × 0.30 × 1.00 | 2144 |
+| [met_rubble_pile](../artifacts/models/metro_kamienna/met_rubble_pile.png) | 2.25 × 0.56 × 1.43 | 552 |
+| [met_sandbag_wall](../artifacts/models/metro_kamienna/met_sandbag_wall.png) | 2.03 × 0.78 × 0.58 | 2268 |
+| [met_shrine_candles](../artifacts/models/metro_kamienna/met_shrine_candles.png) | 1.30 × 0.59 × 0.63 | 2444 |
+| [met_signal_lamp](../artifacts/models/metro_kamienna/met_signal_lamp.png) | 0.55 × 2.37 × 0.61 | 848 |
+| [met_stairs_steel](../artifacts/models/metro_kamienna/met_stairs_steel.png) | 1.80 × 6.53 × 9.00 | 2648 |
+| [met_station_clock](../artifacts/models/metro_kamienna/met_station_clock.png) | 1.47 × 1.13 × 0.36 | 2632 |
+| [met_ticket_booth](../artifacts/models/metro_kamienna/met_ticket_booth.png) | 2.80 × 2.62 × 2.10 | 780 |
+| [met_ticket_gate](../artifacts/models/metro_kamienna/met_ticket_gate.png) | 0.94 × 1.11 × 1.42 | 356 |
+| [met_track_buffer](../artifacts/models/metro_kamienna/met_track_buffer.png) | 2.90 × 1.54 × 1.80 | 1312 |
+| [met_track_segment](../artifacts/models/metro_kamienna/met_track_segment.png) | 4.00 × 0.30 × 2.50 | 1624 |
+| [met_train_cab](../artifacts/models/metro_kamienna/met_train_cab.png) | 2.80 × 3.60 × 1.98 | 2323 |
+| [met_train_car](../artifacts/models/metro_kamienna/met_train_car.png) | 13.50 × 3.60 × 2.80 | 6888 |
+| [met_train_car_open](../artifacts/models/metro_kamienna/met_train_car_open.png) | 13.50 × 3.60 × 2.80 | 8464 |
+| [met_tunnel_portal](../artifacts/models/metro_kamienna/met_tunnel_portal.png) | 8.00 × 6.00 × 1.77 | 2032 |
+| [met_vault_coffer_bay](../artifacts/models/metro_kamienna/met_vault_coffer_bay.png) | 8.00 × 6.12 × 26.00 | 3300 |
+| [met_vault_rib](../artifacts/models/metro_kamienna/met_vault_rib.png) | 0.80 × 12.00 × 26.00 | 1344 |
+| [met_wall_tile_arch](../artifacts/models/metro_kamienna/met_wall_tile_arch.png) | 5.40 × 4.40 × 0.61 | 3132 |
+| **SUMA: 34** | | **74662** |

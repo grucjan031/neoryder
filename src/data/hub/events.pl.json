@@ -2,15 +2,15 @@
   "powerDip": [
     {
       "npc": "iga",
-      "text": "Szlag by to, ta przedpotopowa skrzynka znów trzyma się na słowo honoru i taśmę."
+      "text": "Szlag by to, generator w rozdzielni znów trzyma się na słowo honoru i taśmę."
     },
     {
       "npc": "iga",
-      "text": "Mira znów podkręca spawarkę na lewym bezpieczniku, a potem ja łatam cały peron!"
+      "text": "Mira znów podkręca spawarkę w wagonie na lewym bezpieczniku, a potem ja łatam całą rozdzielnię!"
     },
     {
       "npc": "mira",
-      "text": "Kurwa, znowu zwarcie na linii — jeszcze chwila i stopi mi styki w warsztacie."
+      "text": "Kurwa, znowu zwarcie na linii — jeszcze chwila i stopi mi styki w wagonie."
     },
     {
       "npc": "mira",
@@ -18,11 +18,11 @@
     },
     {
       "npc": "rudy",
-      "text": "Światło padło na dwie sekundy, a już myślałem, że będę musiał lać po ciemku na węch."
+      "text": "Światło w pasażu kiosków padło na dwie sekundy, a już myślałem, że będę musiał lać po ciemku na węch."
     },
     {
       "npc": "rudy",
-      "text": "Mój bimber chociaż świeci własnym blaskiem, w przeciwieństwie do lamp na tej stacji."
+      "text": "Mój bimber w „Ostatnim Kursie” chociaż świeci własnym blaskiem, w przeciwieństwie do lamp pod sklepieniem."
     },
     {
       "npc": "tomasz",
@@ -30,11 +30,11 @@
     },
     {
       "npc": "tomasz",
-      "text": "Bywały noce, że siedzieliśmy tu całkiem po ciemku, więc dwie sekundy to żaden kłopot."
+      "text": "Bywały noce, że siedzieliśmy na drugim peronie całkiem po ciemku, więc dwie sekundy to żaden kłopot."
     },
     {
       "npc": "hela",
-      "text": "Całe szczęście, że zupa stoi na ogniu, bo z tym ich prądem nigdy nic nie wiadomo."
+      "text": "Całe szczęście, że w bufecie zupa stoi na ogniu, bo z tym ich prądem nigdy nic nie wiadomo."
     },
     {
       "npc": "hela",
@@ -42,27 +42,27 @@
     },
     {
       "npc": "ola",
-      "text": "O rany, jak wszystko zgasło, to przez chwilę wyglądało jak w prawdziwym tunelu duchów!"
+      "text": "O rany, jak pod sklepieniem wszystko zgasło, to przez chwilę wyglądało jak w prawdziwym tunelu duchów!"
     },
     {
       "npc": "ola",
-      "text": "Staś, nie puszczaj ręki! Uff, już wróciło, ale serce wali mi jak młotem."
+      "text": "Staś, nie puszczaj ręki! Uff, już wróciło, ale pod schodami galerii było strasznie ciemno."
     },
     {
       "npc": "bajt",
-      "text": "Hej, znowu szarpnęło napięciem — jeszcze jeden taki skok i spali mi dyski z nasłuchem!"
+      "text": "Hej, znowu szarpnęło napięciem w serwerowni — jeszcze jeden taki skok i spali mi dyski z nasłuchem!"
     },
     {
       "npc": "szron",
-      "text": "Zwykłe wahnięcie na linii Kurogane. Zostać na stanowiskach."
+      "text": "Zwykłe wahnięcie na linii Kurogane. Zostać na stanowiskach przy tablicy."
     },
     {
       "npc": "teo",
-      "text": "Kiedyś przy takim spadku napięcia cały skład stawał w tunelu i światła gasły w sekundę."
+      "text": "Kiedyś przy takim spadku napięcia cały skład stawał na Kamiennej i światła na obu peronach gasły w sekundę."
     },
     {
       "npc": "lena",
-      "text": "No pięknie, znowu wywaliło mi przekaźnik w połowie zdania na nocnym paśmie."
+      "text": "No pięknie, znowu wywaliło mi konsoletę w dyspozytorni w połowie zdania na nocnym paśmie."
     }
   ]
 }

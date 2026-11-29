@@ -13,6 +13,8 @@ export const ambienceKindSchema = z.enum([
   'jukebox',
   'cooking',
   'purr',
+  'water',
+  'rumble',
 ]);
 export type AmbienceKind = z.infer<typeof ambienceKindSchema>;
 export const ambienceSourceSchema = z

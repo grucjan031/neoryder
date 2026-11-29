@@ -150,6 +150,20 @@ FpsCamera). `progress` udostępnia postęp lub null. Moduł sceny `HubSoundscape
 `hubAmbience` i sprząta przy opuszczeniu sceny. Render interpoluje stan pyłu;
 harmonogram i ruch cząstek działają wyłącznie w step.
 
+`HideoutAmbience` (`src/render/city/hideoutAmbience.ts`) obsługuje wizualny przejazd
+w portalu E układu `hideout`. Na początku kroku przejazdu emituje przez EventBus
+`hideout_train_light_started: { point: Vec3; durationS: number }`, gdzie `point`
+to pozycja reflektorów przy wylocie tunelu. Zdarzenie udostępnia punkt i czas do
+podpięcia przestrzennego dźwięku. Dotychczasowy `hub_train_passed` nadal opisuje
+przejazd za ścianą zarządzany przez `HubSoundscape`.
+
+`dressingLayout(layout)` przekazuje `CityDressing` kopię definicji oświetlenia ze
+wzmocnieniem jednej lampy w istniejącej puli `CityLights` i wzorami migotania
+wybranych źródeł. Filtruje wizualne emitery pary i kropli przejęte przez moduł.
+`HubSoundscape` otrzymuje pełny układ z kotwicami audio. `step(dt)` odmierza czas,
+`render(alpha)` aktualizuje widok przed `CityDressing.render`, a `dispose()`
+zwalnia zasoby i wyrejestrowuje komendę debug.
+
 ### Spadek napięcia w kryjówce
 
 `HubPowerDip` (`src/world/hubPowerDip.ts`, bez Three.js/DOM) przyjmuje Rng, tuning
@@ -2712,7 +2726,20 @@ EventBus publikuje `elevatorCalled { id, stop }` przy przyjęciu żądania, `ele
 
 Snapshot wroga udostępnia widokowi tryb ruchu `chimeraMode` (skradanie, sprint, dezorientacja) i wariant ciosu `claw`. AI wybiera pobliskie cele z `getNeighbors()` według listy typów Kurogane z danych. Dostęp do sojuszniczych hurtboksów i tag `#friendly_fire` dotyczą wyłącznie zamachu na wybraną jednostkę.
 
-## Kosmetyczne set pieces pokoju — reaktor fuzyjny
+## Kosmetyczne set pieces pokoju i kryjówki
+
+`RoomDefinition.setPieces` i `HubLayout.setPieces` przyjmują tablicę wariantów rozróżnianych przez `kind`. Wspólny schemat to `setPieceSchema` w `world/dressingSchema.ts`.
+
+| kind | Pozycja i wymiary w metrach | Pozostałe pola |
+| --- | --- | --- |
+| `departureBoard` | `position` w środku tablicy, `size: {w,h}` | opcjonalne `rows: string[]` i `yaw` w radianach, przód +Z |
+| `lightShaft` | `position` na środku górnej krawędzi, `size: {x,y,z}` do podłogi | `color` (#fff1d6 lub #3d7bff), dodatnie `intensity` |
+| `waterSurface` | `position` w środku lustra, `size: {x,z}` | opcjonalne `drips: Vec3[]` we współrzędnych świata, rzutowane na taflę |
+| `fusionReactor` | `position` na środku podstawy | opcjonalne `yaw` i `scale` |
+
+Blok kryjówki przyjmuje `rotation: Vec3` (kąty Eulera XYZ w radianach). Obrót działa wokół środka bloku na model, bryłę zastępczą i kolizję. Starsze `yaw` to dodatkowy obrót samego modelu wokół lokalnej osi Y. Znacznik `ceiling` przypisuje geometrię do grupy audytu `room-ceilings`. Poza poziomem wejścia pozycje i trasy stojących NPC wymagają poziomej podpory `walkable: true`.
+
+### Reaktor fuzyjny
 
 `RoomDefinition.setPieces?: { kind: 'fusionReactor'; position: Vec3;
 yaw?: number; scale?: number }[]`: współrzędne podstawy w metrach, obrót Y

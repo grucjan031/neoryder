@@ -24,7 +24,12 @@ export async function cloneRoomModel(name: string): Promise<Object3D | null> {
         for (const material of materials) material.dispose();
         return scene;
       })
-      .catch(() => null);
+      .catch(() => {
+        console.warn(
+          `Brak modelu /assets/models/${name}.glb. Użyto bryły zastępczej.`,
+        );
+        return null;
+      });
     templates.set(name, template);
   }
   return (await template)?.clone(true) ?? null;

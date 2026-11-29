@@ -259,6 +259,7 @@ export function createNpcRouteState(npc: HubNpcDef): NpcRouteState {
 const NPC_CONTACT_BEHIND_M = 0.2;
 
 export interface NpcRouteContext {
+  playerOnLevel?: boolean;
   player: Vec3;
   talking: boolean;
   tuning: Tuning['hub'];
@@ -317,6 +318,7 @@ export function stepNpcRoute(
       pz = ctx.player.z - state.position.z;
     const playerDistance = Math.hypot(px, pz);
     if (
+      ctx.playerOnLevel !== false &&
       playerDistance < ctx.tuning.npcYieldRadiusM &&
       (playerDistance === 0 ||
         (px * dx + pz * dz) / (playerDistance * distance) >=
@@ -325,7 +327,7 @@ export function stepNpcRoute(
       return;
     const speed = route.speedMS ?? ctx.tuning.npcWalkSpeedMS;
     if (!(speed > 0)) return;
-    if (ctx.contactRadiusM !== undefined) {
+    if (ctx.playerOnLevel !== false && ctx.contactRadiusM !== undefined) {
       const reach = Math.min(speed * left, distance) / distance;
       const along = (px * dx + pz * dz) / distance;
       if (
@@ -403,6 +405,7 @@ export class NpcRuntime {
     playerRadiusM?: number,
     speaking = false,
     lookAt?: Vec3 | null,
+    playerOnLevel = true,
   ): void {
     this.stepIdleVariety(dt, talking || speaking);
     Object.assign(this.previousPosition, this.position);
@@ -415,6 +418,7 @@ export class NpcRuntime {
     } else if (this.def.route) {
       stepNpcRoute(this.route, this.def.route, dt, {
         player,
+        playerOnLevel,
         talking,
         tuning: t,
         contactRadiusM:

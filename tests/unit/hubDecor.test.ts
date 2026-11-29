@@ -123,13 +123,18 @@ it('neonTexts walidują flicker i HubDecor zmienia jasność napisu jak dla stac
   decor.dispose();
 });
 
+// Płomień może wystawać nad otwór beczki (wys. < 1,3 m), ale nie szerszy niż otwór (< 0,8 m).
 it('płomień ma mały zasięg, ograniczoną jasność i test głębi również po migotaniu', () => {
   vi.stubGlobal('document', {
     createElement: () => ({ getContext: () => null }),
   });
   const hub = structuredClone(tuning.hub);
   const decor = new HubDecor([], [], hideoutData.fires, hub);
-  expect(decor.root.children).toHaveLength(hub.firePlanes);
+  // Beczka Tomasza w barze, krąg przy ognisku na P2 i ognisko na podeście szybu S4.
+  expect(hideoutData.fires).toHaveLength(3);
+  expect(decor.root.children).toHaveLength(
+    hub.firePlanes * hideoutData.fires.length,
+  );
   for (const dt of [0, 0.1, 0.5, 1]) {
     decor.update(dt);
     for (const object of decor.root.children) {
@@ -141,8 +146,8 @@ it('płomień ma mały zasięg, ograniczoną jasność i test głębi również 
       expect(material.color.r).toBe(hub.fireBrightness);
       mesh.geometry.computeBoundingBox();
       const bounds = mesh.geometry.boundingBox!;
-      expect((bounds.max.x - bounds.min.x) * mesh.scale.x).toBeLessThan(0.5);
-      expect((bounds.max.y - bounds.min.y) * mesh.scale.y).toBeLessThan(0.75);
+      expect((bounds.max.x - bounds.min.x) * mesh.scale.x).toBeLessThan(0.8);
+      expect((bounds.max.y - bounds.min.y) * mesh.scale.y).toBeLessThan(1.3);
     }
   }
   hub.fireBrightness = 0.2;
@@ -151,5 +156,38 @@ it('płomień ma mały zasięg, ograniczoną jasność i test głębi również 
     (decor.root.children[0] as Mesh<Mesh['geometry'], MeshBasicMaterial>)
       .material.color.r,
   ).toBe(0.2);
+  decor.dispose();
+});
+
+it('poświaty glow: addytywne, bez zapisu głębi, barwa z palety ADR 0006 × jasność; czerwień odrzucona', () => {
+  const layout = loadHubLayout(hideoutData);
+  const glows = layout.panels!.filter((panel) => panel.kind === 'glow');
+  expect(glows.length).toBeGreaterThan(20);
+  const panel = glows[0]!;
+  expect(() =>
+    loadHubLayout({
+      ...layout,
+      panels: [{ ...panel, tint: '#ff2030' }],
+    }),
+  ).toThrow();
+  expect(() =>
+    loadHubLayout({
+      ...layout,
+      panels: [{ ...panel, texture: 'tiles_wall' }],
+    }),
+  ).toThrow();
+  const decor = new HubDecor([panel], [], [], tuning.hub);
+  let material: MeshBasicMaterial | undefined;
+  decor.root.traverse((object) => {
+    if (object instanceof Mesh) material = object.material as MeshBasicMaterial;
+  });
+  expect(material!.blending).toBe(AdditiveBlending);
+  expect(material!.depthWrite).toBe(false);
+  expect(material!.side).toBe(FrontSide);
+  const expected = panel.glow! * tuning.hub.glowStrength;
+  expect(material!.color.g).toBeCloseTo(
+    new MeshBasicMaterial({ color: panel.tint }).color.g * expected,
+    5,
+  );
   decor.dispose();
 });

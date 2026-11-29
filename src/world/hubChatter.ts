@@ -58,8 +58,16 @@ export class HubChatter {
   }
 
   interrupt(cooldown = false): void {
-    if (cooldown && this.active)
-      this.active.cooldown = this.tuning.chatterCooldownS;
+    // Przerwana przez gracza rozmowa wycisza też inne rozmowy tych samych NPC,
+    // żeby uciszona postać nie zaczynała od razu kolejnej.
+    const active = this.active;
+    if (cooldown && active)
+      for (const entry of this.conversations)
+        if (
+          entry === active ||
+          entry.def.npcs.some((npc) => active.def.npcs.includes(npc))
+        )
+          entry.cooldown = this.tuning.chatterCooldownS;
     this.active = null;
     this.current = null;
     this.lastSpeaker = -1;

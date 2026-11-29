@@ -1,3 +1,4 @@
+import { npcHeight } from './hubNpcs';
 import type { HubLayout } from './hubSchema';
 import type { Tuning } from '../core/tuning';
 
@@ -68,7 +69,12 @@ export class FaunaGround {
       )
       .map(rect);
     this.stationary = (layout.npcs ?? [])
-      .filter((n) => !n.route)
+      .filter(
+        (n) =>
+          !n.route &&
+          (n.position.y ?? 0) < ground + t.catHeightM &&
+          (n.position.y ?? 0) + npcHeight(n) > ground,
+      )
       .map((n) => n.position);
   }
 

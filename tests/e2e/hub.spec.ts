@@ -206,7 +206,9 @@ test('hub: spojrzenie w zasięgu pokazuje podpowiedź, E otwiera, Esc zamyka bez
 }) => {
   const errors = collectErrors(page);
   await openHub(page);
-  await command(page, 'hub tp 14.05 13.6 0');
+  const talents = hideout.stations.find(({ id }) => id === 'talents')!;
+  // Środek strefy talentów, wzrok w −Z (od terminala).
+  await command(page, `hub tp ${talents.position.x} ${talents.position.z} 0`);
   await waitSimSteps(page, 5);
   expect(await query(page, 'hubFocus')).toBeNull();
   expect(await query(page, 'hubStation')).toBeNull();
@@ -290,7 +292,7 @@ test('hub: NPC (pięć kluczowych postaci i mieszkańcy), spojrzenie pokazuje �
     z: number;
   }[];
   const ids = npcs.map((npc) => npc.id);
-  expect(ids).toHaveLength(23);
+  expect(ids).toHaveLength(30);
   expect(ids).toEqual(
     expect.arrayContaining(['bajt', 'mira', 'szron', 'tomasz', 'wolan']),
   );
@@ -316,7 +318,7 @@ test('hub: NPC (pięć kluczowych postaci i mieszkańcy), spojrzenie pokazuje �
     .poll(() => dialog.locator('.hub-dialog__line').textContent())
     .not.toBe(first);
   expect(await query(page, 'hubStation')).toBeNull();
-  await command(page, 'hub tp 0 0.8');
+  await command(page, 'hub tp 0 9');
   await expect(dialog).toBeHidden({ timeout: SIM_TIMEOUT });
   expect(await command(page, 'hub talk szron')).toContain('Kapitan Szron');
   await expect(dialog).toBeVisible();
@@ -342,7 +344,7 @@ test('hub: hub sit <id> siada, hub stand wstaje', async ({ page }) => {
   const errors = collectErrors(page);
   await openHub(page);
   expect(await query(page, 'hubSeat')).toBeNull();
-  await command(page, 'hub tp -16.1 -11.4');
+  await command(page, 'hub tp -23.6 -21.9');
   await command(page, 'hub sit seat_canteen_bench');
   expect(await query(page, 'hubSeat')).toBe('seat_canteen_bench');
   await waitSimSteps(page, 30);

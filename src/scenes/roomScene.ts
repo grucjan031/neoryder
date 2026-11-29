@@ -1,3 +1,12 @@
+import {
+  addBlockVisual,
+  blockCollider,
+  blockQuaternion,
+  ceilingGroup,
+  MODEL_FILES,
+  placeBlockModel,
+} from './staticBlocks';
+export { placeBlockModel } from './staticBlocks';
 import { CivilianPopulation } from '../civilians/population';
 import { CivilianView } from '../render/civilianView';
 import { padAimTargets } from './padAimTargets';
@@ -62,11 +71,7 @@ import { GrabPuzzleView } from '../render/grabPuzzleView';
 import { PuzzleHud } from '../ui/puzzleHud';
 import { puzzleText } from '../ui/puzzleText';
 import { CityDressing } from '../render/city/dressing';
-import {
-  cloneCityModel,
-  isCityModelFile,
-  loadDecor,
-} from '../render/cityModels';
+import { cloneCityModel, loadDecor } from '../render/cityModels';
 import {
   batchInstancedTemplate,
   batchStaticGeometry,
@@ -80,7 +85,6 @@ import {
 } from '../combat/melee/bladeQueries';
 import { FlyingBlade } from '../render/flyingBlade';
 import {
-  Box3,
   BoxGeometry,
   Euler,
   Group,
@@ -220,67 +224,8 @@ export interface RoomSceneOptions {
   allies?: readonly LevelAlly[];
 }
 
-/** Modele dla bloków układu; 'wall' to rozciągnięta bryła świata (bez modelu). */
-const MODEL_FILES: Record<string, string> = {
-  wall_segment: 'wall_segment',
-  pillar: 'pillar',
-  cover_low: 'cover_low',
-  crate: 'crate',
-  crate_small: 'crate_small',
-};
-
-/**
- * Proste bryły rozciągane do kolizji bloku (docs/assets.md, „Montaż bloków”).
- * Rekwizyty `city_*` i skrzynie zachowują proporcje i skalę 1.
- */
-const STRETCH_MODELS = new Set(['pillar', 'cover_low', 'wall_segment']);
 /** Tag obrażeń, którymi cisza po zwycięstwie rozpada pozostałych wrogów pokoju. */
 const VICTORY_HOLD_TAG = '#victory_hold';
-
-/**
- * Ustawia model bloku: początek układu modelu (spód, środek podstawy) w środku
- * spodu bloku. Model rozciągliwy dostaje skalę niejednorodną tak, by jego
- * bounding box był równy `size`, a spód i środek bboxu pokryły się z blokiem.
- * Gdy dłuższy bok podstawy bloku leży w innej osi niż dłuższy bok modelu,
- * model obraca się o 90° wokół Y, żeby profil (np. korona osłony) nie był
- * ściskany wzdłuż długości.
- */
-export function placeBlockModel(
-  scene: Object3D,
-  model: string,
-  size: Vec3,
-  position: Vec3,
-): void {
-  const base = new Vector3(position.x, position.y - size.y / 2, position.z);
-  scene.position.copy(base);
-  if (!STRETCH_MODELS.has(model)) return;
-  scene.position.set(0, 0, 0);
-  scene.rotation.set(0, 0, 0);
-  scene.scale.set(1, 1, 1);
-  scene.updateMatrixWorld(true);
-  const bounds = new Box3().setFromObject(scene);
-  if (bounds.isEmpty()) {
-    scene.position.copy(base);
-    return;
-  }
-  const extent = bounds.getSize(new Vector3());
-  const turn =
-    extent.x !== extent.z &&
-    size.x !== size.z &&
-    extent.x > extent.z !== size.x > size.z;
-  if (turn) scene.rotation.y = Math.PI / 2;
-  // Skala działa w osiach modelu, przed obrotem.
-  scene.scale.set(
-    (turn ? size.z : size.x) / extent.x,
-    size.y / extent.y,
-    (turn ? size.x : size.z) / extent.z,
-  );
-  const centre = bounds.getCenter(new Vector3());
-  const anchor = new Vector3(centre.x, bounds.min.y, centre.z)
-    .multiply(scene.scale)
-    .applyEuler(scene.rotation);
-  scene.position.copy(base).sub(anchor);
-}
 
 /** Jeden pokój runu: osobny świat i skład walki zgodny z Areną. */
 export class RoomScene implements Scene {
@@ -1186,9 +1131,7 @@ export class RoomScene implements Scene {
     const models = new Group();
     models.name = 'static-models';
     (this.staticWorld ?? this.root).add(blocks, models);
-    const ceilings = new Group();
-    ceilings.name = 'room-ceilings';
-    if (this.layout.blocks.some((b) => b.ceiling)) this.root.add(ceilings);
+    const ceilings = ceilingGroup(this.root, this.layout.blocks);
     const propCapacity: Partial<Record<PropKind, number>> = {};
     const instances = new Map<
       string,
@@ -1229,16 +1172,9 @@ export class RoomScene implements Scene {
             propCapacity[kind] = (propCapacity[kind] ?? 0) + 1;
             return;
           }
-          const quaternion = new Quaternion().setFromEuler(
-            new Euler(rotation?.x ?? 0, rotation?.y ?? 0, rotation?.z ?? 0),
-          );
+          const quaternion = blockQuaternion(rotation);
           this.world.createCollider(
-            this.rapier.ColliderDesc.cuboid(size.x / 2, size.y / 2, size.z / 2)
-              .setTranslation(position.x, position.y, position.z)
-              .setRotation(quaternion)
-              .setCollisionGroups(
-                interactionGroups(CollisionGroup.World, 0xffff),
-              ),
+            blockCollider(this.rapier.ColliderDesc, size, position, quaternion),
           );
           if (visible === false) return;
           if (
@@ -1270,43 +1206,23 @@ export class RoomScene implements Scene {
             instances.set(key, group);
             return;
           }
-          const geometry = new BoxGeometry(size.x, size.y, size.z);
-          this.geometries.add(geometry);
-          const material =
-            blockMaterial ??
-            (model?.startsWith('crate') ? 'interactive' : 'world');
-          const fallback = new Mesh(geometry, getMaterial(material));
-          fallback.position.set(position.x, position.y, position.z);
-          fallback.quaternion.copy(quaternion);
-          (ceiling ? ceilings : blocks).add(fallback);
-          const file = isCityModelFile(model)
-            ? model
-            : model
-              ? MODEL_FILES[model]
-              : undefined;
-          if (!file || !this.loadModels) return;
-          try {
-            const scene = isCityModelFile(file)
-              ? await cloneCityModel(file)
-              : await cloneRoomModel(file);
-            if (!scene || this.disposed) return;
-            if (blockMaterial && !isCityModelFile(file))
-              scene.traverse((node) => {
-                if (node instanceof Mesh)
-                  node.material = getMaterial(blockMaterial);
-              });
-            placeBlockModel(scene, file, size, position);
-            // Obrót modelu wokół środka tej samej bryły co collider.
-            scene.position
-              .sub(new Vector3(position.x, position.y, position.z))
-              .applyQuaternion(quaternion)
-              .add(new Vector3(position.x, position.y, position.z));
-            scene.quaternion.premultiply(quaternion);
-            fallback.removeFromParent();
-            (ceiling ? ceilings : models).add(scene);
-          } catch {
-            // Bryła zastępcza zostaje (ten sam collider).
-          }
+          await addBlockVisual(
+            {
+              size,
+              position,
+              model,
+              rotation: quaternion,
+              surface:
+                blockMaterial ??
+                (model?.startsWith('crate') ? 'interactive' : 'world'),
+              modelMaterial: blockMaterial,
+            },
+            ceiling ? ceilings : blocks,
+            ceiling ? ceilings : models,
+            this.geometries,
+            this.loadModels,
+            () => this.disposed,
+          );
         },
       ),
     );

@@ -6,6 +6,13 @@ export type SurfaceTexture =
   | 'fus_reactor_concrete'
   | 'fus_shield_panel'
   | 'fus_control_tile'
+  | 'met_terrazzo'
+  | 'met_wall_tile_green'
+  | 'met_wall_tile_cream'
+  | 'met_vault_concrete'
+  | 'met_ballast'
+  | 'met_platform_edge_strip'
+  | 'met_rubber_floor'
   | 'res_arch_concrete'
   | 'res_dark_walnut'
   | 'res_nero_marble'
@@ -167,6 +174,7 @@ export function surfaceTexture(name: SurfaceTexture): TextureEntry {
     res_dark_walnut: 'off_wood_slat_wall',
     res_nero_marble: 'off_polished_granite',
     res_plush_carpet: 'off_carpet_tile',
+    met_rubber_floor: 'rubber_fender',
   };
   const resolved = available.has(
     `/assets/textures/${resolveTextureKey('surfaces', name)}.webp`,

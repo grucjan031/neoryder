@@ -304,9 +304,9 @@
     "tint": "#5a667c",
     "scale": 0.5,
     "roughness": 0.96,
-    "metalness": 0.0,
+    "metalness": 0,
     "bump": 0.25,
-    "wetness": 0.0
+    "wetness": 0
   },
   "med_atrium_terrazzo": {
     "texture": "med_atrium_terrazzo",
@@ -406,5 +406,68 @@
     "wetness": 0.04,
     "tint": "#38372f",
     "texture": "res_plush_carpet"
+  },
+  "met_terrazzo": {
+    "scale": 0.4,
+    "roughness": 0.35,
+    "metalness": 0.05,
+    "bump": 0.2,
+    "wetness": 0.5,
+    "tint": "#6c7384",
+    "texture": "met_terrazzo"
+  },
+  "met_wall_tile_green": {
+    "scale": 0.6,
+    "roughness": 0.25,
+    "metalness": 0.05,
+    "bump": 0.35,
+    "wetness": 0.5,
+    "tint": "#7aa886",
+    "texture": "met_wall_tile_green"
+  },
+  "met_wall_tile_cream": {
+    "scale": 0.4,
+    "roughness": 0.3,
+    "metalness": 0.05,
+    "bump": 0.15,
+    "wetness": 0.3,
+    "tint": "#8c8878",
+    "texture": "met_wall_tile_cream"
+  },
+  "met_vault_concrete": {
+    "scale": 0.4,
+    "roughness": 0.85,
+    "metalness": 0.05,
+    "bump": 0.4,
+    "wetness": 0.15,
+    "tint": "#4b5362",
+    "texture": "met_vault_concrete"
+  },
+  "met_ballast": {
+    "scale": 0.4,
+    "roughness": 0.95,
+    "metalness": 0.05,
+    "bump": 0.5,
+    "wetness": 0.1,
+    "tint": "#43444c",
+    "texture": "met_ballast"
+  },
+  "met_platform_edge_strip": {
+    "scale": 0.4,
+    "roughness": 0.6,
+    "metalness": 0.05,
+    "bump": 0.35,
+    "wetness": 0.2,
+    "tint": "#a8761a",
+    "texture": "met_platform_edge_strip"
+  },
+  "met_rubber_floor": {
+    "scale": 0.4,
+    "roughness": 0.8,
+    "metalness": 0.05,
+    "bump": 0.3,
+    "wetness": 0.05,
+    "tint": "#2c313b",
+    "texture": "met_rubber_floor"
   }
 }

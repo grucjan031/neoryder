@@ -1034,9 +1034,9 @@ test sceny obejmuje fallback, GLB, instancje i zwalnianie zasobów.
 wszystkie wcześniejsze wartości `tuning.render`; nowe efekty są wyłączone.
 `applyTheme()` zapisuje poprzedni stan i zwraca idempotentne przywrócenie.
 Motyw `hideout` (kryjówka) to neonStreet z cieplejszą, ciaśniejszą atmosferą, bez deszczu i panoramy:
-`hemiSky` `#6a7898`, `hemiGround` `#41385c`, `keyColor` `#d8c6a8`, `hemiIntensity` 1,4, `keyIntensity` 1,1,
+`hemiSky` `#7584a6`, `hemiGround` `#75699a`, `keyColor` `#d8c6a8`, `hemiIntensity` 2,6, `keyIntensity` 0,85,
 `reflectionStrength` 0,6, `reflectionPuddles` 0,45, `heightFogDensity` 0,012, `bloomStrength` 0,8, `bloomRadius` 1,4,
-`skyTop` `#05070d`, `skyHorizon` `#1c1612`, `fogStrength` 0,85, `fogColor` `#241a16`, `fogNear` 6, `fogFar` 60,
+`skyTop` `#05070d`, `skyHorizon` `#1c1612`, `fogStrength` 0,85, `fogColor` `#2a2128`, `fogNear` 6, `fogFar` 85,
 `vignetteStrength` 0,28; `rain.enabled = false`. Motyw `neonStreet` (rdzeń wyglądu): `outlineThickness` 0,7,
 `outlineColor` `#0c1220`, `skyTop` `#070b16`, `skyHorizon` `#3a2a2a`, `skyGradientHeight` 0,65, `fogStrength` 0,72,
 `fogColor` `#2b1f3d`, `fogNear` 18, `fogFar` 135, `heightFogDensity` 0,025, `heightFogFalloff` 0,48, `reflectionStrength` 0,95,
@@ -1491,3 +1491,13 @@ Dominuje więc JS renderu (przygotowanie wywołań rysowania, ok. 70–75% klatk
    kompozycja końcowa i niższa rozdzielczość renderu w profilu `low`.
 5. Przejście do M01: jednorazowa klatka ok. 710 ms (a/b) i 3,7–3,95 s przy CPU 4x (wczytywanie
    poziomu w jednym kawałku), plus klatka 450–550 ms tuż po starcie.
+
+### Oprawa stacji metra
+
+Pole `setPieces` jest wspólne dla kryjówki i pokojów. `CityDressing` aktualizuje efekty czasem klatki i zwalnia ich zasoby przy wyjściu ze sceny. Parametry animacji są w panelu `setPieces`.
+
+- `departureBoard` rysuje opcjonalne napisy `rows` na emisyjnej teksturze tablicy o wymiarach `size: {w,h}`. Kolejne wiersze przewijają klapki. Pozycja wskazuje środek tablicy, a `yaw` obraca ją od +Z.
+- `lightShaft` rzuca miękkie smugi od `position` pionowo w dół przez obszar `size: {x,y,z}`. `color` to ciepła biel lub błękit, `intensity` reguluje jasność. Krople i rozpryski korzystają ze stałych pul instancji.
+- `waterSurface` kładzie lustro wody o wymiarach `size: {x,z}` wokół `position`. Animowane normalne zniekształcają odbicie otoczenia. Punkty `drips` w układzie świata wyznaczają środki rozchodzących się kręgów.
+
+Materiały `met_*` (`met_terrazzo`, `met_wall_tile_green`, `met_wall_tile_cream`, `met_vault_concrete`, `met_ballast`, `met_platform_edge_strip`, `met_rubber_floor`) są w `src/data/render/arenaMaterials.json` i na liście `BLOCK_MATERIALS`. Brakująca tekstura `met_rubber_floor` zastępowana jest wzorem `rubber_fender`.

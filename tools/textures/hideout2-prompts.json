@@ -1,0 +1,133 @@
+{
+  "set": "hideout",
+  "tool": "built-in imagegen",
+  "sequential": true,
+  "textures": [
+    {
+      "id": "met_ad_bryzolyk",
+      "category": "posters",
+      "width": 512,
+      "height": 512,
+      "description": "S4, ściana szybu. Przedwojenna reklama napoju Bryzołyk.",
+      "subject": "A torn amber soda advertisement with a cream bottle and cobalt overpaint.",
+      "prompt": "Create one square edge-to-edge opaque raster game texture: prewar Polish metro corporate soda advertisement, a single old printed poster from the abandoned fictional Kamienna station. Front-on, flat artwork fills entire frame, no perspective or mockup. Polish copy EXACTLY two lines, spaced in the central safe area: ‘BRYZOŁYK’ and ‘NAPÓJ’. Nothing else written. Bold black comic outlines, hand-inked halftone, stylized cream glass bottle with a whirl of amber soda, navy and muted indigo ground, pale amber and cream type. Torn paper at the corners revealing dark paper underlayer, soaking marks, dirty glue patches, and a bold cobalt overpaint stripe across one peripheral edge that leaves the words and bottle legible. Flat light, no real brands or logos, no watermark. Use warm cream, amber, dark graphite and cobalt only; no red, teal, cyan, turquoise, pink or magenta."
+    },
+    {
+      "id": "met_ad_oslonik",
+      "category": "posters",
+      "width": 512,
+      "height": 512,
+      "description": "S4, ściana szybu. Przedwojenna reklama ubezpieczeń Osłonik.",
+      "subject": "A torn green insurance advertisement with an umbrella and violet overpaint.",
+      "prompt": "One square opaque edge-to-edge raster game texture of a damaged prewar metro insurance advertisement for fictional Polish station Kamienna. Flat front-facing printed art, no surroundings. Print these TWO lines only, big carefully spaced and clearly legible: ‘OSŁONIK’ and ‘UBEZPIECZENIA’. Stylized screen-printed 1980s graphic, a warm ivory umbrella shielding a simplified apartment block, bottle-green background, olive and cream ink and deep black outlines. Torn lower corner, layers of old paper are visible beneath, water spotting and chipped paste, rough dark violet paint partly covers the old decorative outer rule but leaves copy intact. Rich graphic-novel ink texture, no watermark, no real brand or logo, no red, cyan, teal, pink or magenta."
+    },
+    {
+      "id": "met_ad_zylokrag",
+      "category": "posters",
+      "width": 512,
+      "height": 512,
+      "description": "S4, ściana szybu. Przedwojenna reklama implantów Żyłokrąg.",
+      "subject": "A violet cybernetic implant advertisement featuring a brass hand and black overpaint.",
+      "prompt": "One square, opaque, edge-to-edge game texture, front-on flat advertising poster from prewar Polish subway. Only text exactly ‘ŻYŁOKRĄG’ on top and ‘IMPLANTY’ at the foot, large bold clean readable uppercase letters. Illustration of a mechanical wrist and open palm with visible brass tendons and concentric printed signal rings on dark muted violet. Cream and amber type, heavy black linework, dark cobalt shadows, retrofuturist comic lithography with visible stipple. Water streaks and torn edge revealing sepia paper layers, one broad handwritten-looking matte black paint swipe through a decorative region to the side of the mechanical hand; leave all lettering legible, no extra text. Flat light, no perspective, no wall, no watermark or real brands or logos. No red, teal, cyan, pink or magenta."
+    },
+    {
+      "id": "met_ad_dalejtor",
+      "category": "posters",
+      "width": 512,
+      "height": 512,
+      "description": "S4, ściana szybu. Przedwojenna reklama podróży Dalejtor.",
+      "subject": "A torn rail travel advertisement with amber sky, an illustrated train and olive overpaint.",
+      "prompt": "Single square front-on opaque prewar Polish metro travel poster for fictional brand ‘DALEJTOR’, exact headline ‘DALEJTOR’ and exact separate footer word ‘PODRÓŻE’, no other letters. Edge-to-edge flat texture for a video game. Bold graphic novel black outlines, bold woodcut color blocks, cream art-deco train winding towards a stylized mountain gap, indigo night mountains, amber sky, warm white type. Extensive age with torn upper corner revealing dark old paper and thick peeling paste, two broad olive overpaint swipes in bottom corner away from text, fine printed grit. Design for legibility at small size, flat even light and no perspective on the poster itself, no surrounding scene. No actual brands, watermark, red, cyan, pink, teal or magenta."
+    },
+    {
+      "id": "met_iskra_nie_gasniemy",
+      "category": "posters",
+      "width": 512,
+      "height": 512,
+      "description": "Hala, okolice siedziby Iskry. „ISKRA / NIE GAŚNIEMY”.",
+      "subject": "Iskra poster with hands sheltering a spark.",
+      "prompt": "One square opaque front-on graphic novel raster texture, a handmade resistance community poster for fictional Iskra in the abandoned Polish station Kamienna. Exact text only, in two big lines: ‘ISKRA’ top, ‘NIE GAŚNIEMY’ bottom. Visual: several hands with bold black contour shelter a small angular amber spark, warm ivory ink on deep navy-black worn paper, a restrained violet shadow, woodcut screen-print and coarse halftone, edges cracked and taped. The spark stands for mutual aid, no weapons or historical symbols. Full-bleed with important copy inside 8% safety margin, silhouette first, flat color, no mockup or surroundings. No real brands or logos, watermark, no red, cyan, teal, pink, or magenta."
+    },
+    {
+      "id": "met_iskra_metro_jest_nasze",
+      "category": "posters",
+      "width": 512,
+      "height": 512,
+      "description": "Hala, wejście na peron. „ISKRA / METRO JEST NASZE”.",
+      "subject": "Iskra poster with a tiled tunnel and a spark beyond the tracks.",
+      "prompt": "Single square opaque edge-to-edge game texture, front-on community propaganda print by fictional Iskra at Polish metro hideout Kamienna. Exact sole copy in two lines: ‘ISKRA’ and ‘METRO JEST NASZE’. Deliberate green and amber only with warm-cream lettering and thick black comic outlines on charcoal. Iconic arched subway tunnel cutaway, a tiny warm amber spark at its center and warm cream rays running along the rails, block-printed green and cream tile shapes, handmade ink bleeding and registration errors, rough folded paper with damp scuffs. One distinct composition with a clear big graphic and short high-contrast words. Flat illumination, no perspective on poster face, no actual brands, no watermark, no red, teal, cyan, pink or magenta."
+    },
+    {
+      "id": "met_route_m1",
+      "category": "posters",
+      "width": 1024,
+      "height": 512,
+      "description": "Hala, przy przejściu na peron. Schemat M1 z wyróżnioną Kamienną.",
+      "subject": "Five-stop enamel route diagram with a double amber ring at Kamienna.",
+      "prompt": "Make one landscape 2:1 full-bleed game texture, an old opaque enamel route diagram from fictional Polish metro station Kamienna. Flat orthographic front, wide layout. Use a single straight horizontal thick cobalt line with exactly FIVE evenly spaced stop circles. From left to right put exactly these five Polish labels, one per stop: ‘ZASPAWIE’, ‘SZKLANIEC’, ‘KAMIENNA’, ‘WĘGŁOWO’, ‘MGLINIEC’. Highlight center stop KAMIENNA with a large double amber ring and warm-white uppercase lettering on a dark border; the other circles are small and text warm-white. Header ‘LINIA M1’ alone, left aligned. Large clean geometric transit type with all text centered in middle 65 percent of image height so cropping is safe. Dark navy enamel, scratched amber outer rule, cream paint flecks and black comic outlines, restrained patina behind labels. No extra words or station dots, no real maps, brands, perspective, surrounds or watermark. No red, cyan, teal, pink or magenta."
+    },
+    {
+      "id": "met_track_voltage",
+      "category": "posters",
+      "width": 1024,
+      "height": 512,
+      "description": "Hala, przy wejściu technicznym na tory. „ZAKAZ WSTĘPU / TOR POD NAPIĘCIEM”.",
+      "subject": "Amber enamel high-voltage warning sign.",
+      "prompt": "One single 2:1 wide opaque enamel metro hazard sign face, edge-to-edge flat game texture for a fictional abandoned Polish subway. Only text, rendered verbatim with accurate Polish diacritics, in two large distinct lines: ‘ZAKAZ WSTĘPU’ and ‘TOR POD NAPIĘCIEM’. Large black electric lightning warning pictogram inside a triangle on the left, bold compact black industrial transit lettering on warm amber enamel on the right. Thin graphite frame with a few nicks and screw marks near corners, old enamel wear and mottled scratches, dark black hand-inked comic outlines. Remain legible at distance, center text vertically. No outside wall, scene, perspective, logos or watermark. Amber, black, graphite and warm cream only. No red, cyan, teal, pink or magenta."
+    },
+    {
+      "id": "met_graffiti_wegielek",
+      "category": "decals",
+      "width": 512,
+      "height": 512,
+      "description": "S1, przy stoisku. Graffiti z kotem Węgielkiem i kredową koroną.",
+      "subject": "Translucent chalk-and-ink crowned cat mural.",
+      "prompt": "Generate one isolated square transparent RGBA game decal for the abandoned Polish subway Kamienna. Draw an affectionate street-art portrait of a sleek, scrappy black station cat called Węgielek, looking alert, paws tucked together, one nicked ear, wearing a little skewed three-point crown drawn in scratchy warm white chalk above its head; a few subtle violet and cream chalk ticks. The solid cat silhouette has thick black comic ink contours, navy-charcoal body, warm-white whiskers and amber eyes. A child's chalk crown and chalk dust give the hand-painted quality. No lettering. Genuine transparent negative space beyond the art, alpha gaps around chalk grains, clearly empty corners; no checkerboard pixels, wall, plate, backdrop, shadow, floor, halo, branding or watermark. Front-view flat decal, leave narrow clear margin; no red, cyan, teal, pink or magenta."
+    },
+    {
+      "id": "met_graffiti_kamienna_zyje",
+      "category": "decals",
+      "width": 512,
+      "height": 512,
+      "description": "Hala, kafle przy zejściu S4. Graffiti „KAMIENNA ŻYJE”.",
+      "subject": "Cream and amber lettering outlined in black with violet overspray.",
+      "prompt": "One isolated square RGBA graffiti game decal, real transparent surroundings. Text only ‘KAMIENNA’ on the first line and ‘ŻYJE’ on the second, accurately spell the dotted Ż. Wide hand-lettered blockbuster Polish graffiti with black comic ink keyline and thick warm ivory and amber fills. Bold readable distinct letters, subtly uneven spray, little violet overspray accents and a few drips, slight scratched old paint gaps, restrained royal-blue offset shadow. Independent small paint flecks contained well within silhouette with at least 8 percent empty transparent margin around all edges. Nothing else in the frame: no wall, signboard, plate, opaque backing, surface, checkerboard pixels, brands or watermarks. No red, cyan, teal, pink or magenta."
+    },
+    {
+      "id": "met_screen_service_error",
+      "category": "screens",
+      "width": 1024,
+      "height": 512,
+      "description": "Hala, tablica odjazdów. „BŁĄD 07 / KURS ZAWIESZONY”.",
+      "subject": "Amber dot-matrix suspension notice with broken scan lines.",
+      "prompt": "Single ultra-clean wide 2:1 straight-on raster texture for the active display of an abandoned fictional Polish metro departure board. Pure RGB black background everywhere outside the flat graphic, including all four corners and 12% outer margin, no hardware or bezel. Amber dot-matrix uppercase text two lines exactly: smaller ‘BŁĄD 07’, very large dominant ‘KURS ZAWIESZONY’. Subtle horizontal faulty scan slices and intermittent dead amber dots around the graphic below the lettering, sparse dim royal-blue underlines centrally, with the actual text fully readable. Dramatic graphic-novel VFD display, high contrast, amber and a little dull cobalt only, no real brand or logo or watermarks. No red, cyan, teal, magenta or pink. No extra writing, no perspective."
+    },
+    {
+      "id": "met_limescale_drips",
+      "category": "decals",
+      "width": 512,
+      "height": 512,
+      "description": "Hala lub S4, pod fugą. Jasne wapienne zacieki na kafle.",
+      "subject": "Transparent cream mineral efflorescence with narrow vertical streaks.",
+      "prompt": "One square transparent RGBA game decal, an isolated patch of cream-white mineral efflorescence and limescale descending in branching irregular thin drips from a short horizontal fissure. For overlay on the wall tiles of a fictional abandoned subway, show just the residue. Thin translucent gray and warm cream streaks taper down, chalk-white crust flaking and dusty lower ends, broken scabby granular spatters; broad uneven group of thick and hair-thin trails with isolated wisps. Subtle charcoal ink grain and stylized comic erosion, front-on flat texture. Exactly transparent immediate space outside the residue and transparent holes between filaments, clear outer margins and all corners transparent. No stone slab, tiles, black or white backdrop, checkerboard, scene, light, cast shadow, text or logo. Cream, gray and a hint of pale beige only, no red, cyan, teal, pink or magenta."
+    },
+    {
+      "id": "met_rust_drips",
+      "category": "decals",
+      "width": 512,
+      "height": 512,
+      "description": "S4 lub S1, pod mocowaniami. Brunatno-ochrowe zacieki rdzy na kafle.",
+      "subject": "Transparent ochre and umber streaks below old attachment points.",
+      "prompt": "One isolated square RGBA transparent game decal for tiled walls of an abandoned metro. Ochre-brown rust grime dripping downward from two offset corroded mounting stains, no actual hardware. Flat orthographic close view of pigment residue only. Dark umber and black soot grains near each top accretion, aged honey ochre and muddy amber thin broken vertical tails fading into genuine transparency, convincing fine cracks and irregular, scattered drips. Comic-ink grain and hand-painted cel stylization, transparent holes between streaks and clear transparent margins and corners. No tile or rectangle underneath, no background, checkerboard, cast shadow, words, watermark or brands. Restrict palette to amber-ochre, dark neutral browns and charcoal. No red or burnt red, no cyan, teal, pink, or magenta."
+    },
+    {
+      "id": "met_market_chalk_prices",
+      "category": "posters",
+      "width": 512,
+      "height": 512,
+      "description": "S1, stragan spożywczy. Kredowy cennik herbaty, chleba i zupy.",
+      "subject": "Hand-lettered chalkboard price list on worn charcoal slate.",
+      "prompt": "One square opaque edge-to-edge game texture, a little battered chalkboard price board from a stall in the fictional abandoned Polish metro market. Flat orthographic view straight at the charcoal slate face, thin scuffed warm-brown wooden rim and nail marks contained near the corners. Hand-lettered large, very clear Polish chalk text exactly these four lines: ‘CENNIK’, ‘HERBATA 3’, ‘CHLEB 5’, ‘ZUPA 8’. Digits aligned to the right with a visible gap, nothing else written. Small honey-amber hand-drawn chalk divider below the heading and subtle mug and loaf doodles in empty corners only. Warm ivory chalk, a little muted violet and amber chalk, with erased swirls and scratched slate, bold black toon line contour on the frame, graphic novel. No scene behind board, no perspective, no real brand, logo or watermark. No red, teal, cyan, pink or magenta."
+    }
+  ]
+}

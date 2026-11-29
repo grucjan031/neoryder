@@ -1,0 +1,146 @@
+{
+  "id": "hub-setpieces",
+  "name": "Kamienna — próba oprawy",
+  "theme": "hideout",
+  "playerSpawn": {
+    "x": 0,
+    "y": 0,
+    "z": 5
+  },
+  "blocks": [
+    {
+      "size": {
+        "x": 16,
+        "y": 0.5,
+        "z": 16
+      },
+      "position": {
+        "x": 0,
+        "y": -0.25,
+        "z": 0
+      },
+      "material": "concrete"
+    },
+    {
+      "size": {
+        "x": 2.8,
+        "y": 0.2,
+        "z": 6
+      },
+      "position": {
+        "x": 0,
+        "y": 0.91,
+        "z": 0
+      },
+      "material": "tread_plate",
+      "rotation": {
+        "x": 0.34,
+        "y": 0,
+        "z": 0
+      },
+      "walkable": true
+    },
+    {
+      "size": {
+        "x": 5,
+        "y": 0.3,
+        "z": 4
+      },
+      "position": {
+        "x": 0,
+        "y": 1.855,
+        "z": -4.8
+      },
+      "material": "steel_grating",
+      "walkable": true
+    },
+    {
+      "size": {
+        "x": 4,
+        "y": 0.2,
+        "z": 5
+      },
+      "position": {
+        "x": 4.4,
+        "y": 5.62,
+        "z": -1.5
+      },
+      "material": "steel_grating",
+      "ceiling": true
+    }
+  ],
+  "stations": [
+    {
+      "id": "missions",
+      "position": {
+        "x": -6,
+        "y": 0,
+        "z": -5
+      },
+      "radius": 1,
+      "label": "Misje",
+      "focus": {
+        "position": {
+          "x": -6,
+          "y": 1,
+          "z": -5
+        },
+        "size": {
+          "x": 1,
+          "y": 2,
+          "z": 1
+        }
+      }
+    }
+  ],
+  "setPieces": [
+    {
+      "kind": "departureBoard",
+      "position": {
+        "x": 0,
+        "y": 3.35,
+        "z": -6.5
+      },
+      "size": {
+        "w": 5.6,
+        "h": 1.5
+      },
+      "yaw": 0,
+      "rows": ["06:12  KAMIENNA", "06:18  PERON 02", "06:24  ZAJEZDNIA"]
+    },
+    {
+      "kind": "lightShaft",
+      "position": {
+        "x": 4.4,
+        "y": 5.5,
+        "z": -1.5
+      },
+      "size": {
+        "x": 2.6,
+        "y": 5.46,
+        "z": 3.6
+      },
+      "color": "#fff1d6",
+      "intensity": 1
+    },
+    {
+      "kind": "waterSurface",
+      "position": {
+        "x": 4.4,
+        "y": 0.04,
+        "z": -1.5
+      },
+      "size": {
+        "x": 4,
+        "z": 5
+      },
+      "drips": [
+        {
+          "x": 4,
+          "y": 0.04,
+          "z": -1
+        }
+      ]
+    }
+  ]
+}

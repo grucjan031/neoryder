@@ -118,6 +118,13 @@ export class AmbienceSynth {
         case 'screens':
           layer('square', p.toneHz, 'lowpass', p.filterHz);
           break;
+        case 'water':
+          layer('noise', 0, 'bandpass', p.filterHz);
+          break;
+        case 'rumble':
+          layer('noise', 0, 'lowpass', p.filterHz);
+          layer('sine', p.toneHz, 'lowpass', p.filterHz, 0.6);
+          break;
         case 'steam':
         case 'cooking':
           layer('noise', 0, 'highpass', p.filterHz);

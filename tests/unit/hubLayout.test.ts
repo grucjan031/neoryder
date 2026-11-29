@@ -1,11 +1,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { expect, it } from 'vitest';
-import { Box3 } from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import hideoutData from '../../src/data/hub/hideout.json';
 import { HUB_STATION_IDS } from '../../src/core/metaTypes';
-import { tuning } from '../../src/core/tuning';
 import { themeDefinitions } from '../../src/render/themes';
 import {
   hubNpcSchema,
@@ -41,80 +38,44 @@ const mutate = (change: (copy: Data) => void): unknown => {
 const paths = (data: unknown): string[] =>
   issues(data).map((issue) => issue.path);
 
-it('plakat ma prześwit nad schodami, a ekran na zachodniej ścianie omija drzwi', async () => {
-  const poster = layout.panels!.find(
-    ({ texture, position }) =>
-      texture === 'poster_iskra_recruit' && position.z === -6.985,
+it('tablica odjazdów i napis MISJE nad stołem Szrona mieszczą się między pilastrami, pod galerią', () => {
+  const board = layout.setPieces!.find((p) => p.kind === 'departureBoard')!;
+  expect(board.kind).toBe('departureBoard');
+  if (board.kind !== 'departureBoard') return;
+  const missions = layout.stations.find((s) => s.id === 'missions')!;
+  // Pilastry ściany północnej (z = −13…−12,5) i spód pomostu galerii (5,2 m).
+  const pilasters = layout.blocks.filter(
+    ({ position, size }) =>
+      Math.abs(position.z + 12.75) < 1e-6 &&
+      Math.abs(size.z - 0.5) < 1e-6 &&
+      position.y - size.y / 2 === 0,
+  );
+  expect(pilasters.length).toBeGreaterThanOrEqual(9);
+  const gallery = layout.blocks.find(
+    ({ walkable, position, size }) =>
+      walkable && position.y + size.y / 2 === 5.5 && position.z < -10,
   )!;
-  const stairs = layout.blocks.filter(
-    ({ position, size }) => position.x === -11.9 && size.z === 0.3,
+  const galleryBottom = gallery.position.y - gallery.size.y / 2;
+  const sign = missions.sign!;
+  for (const rect of [
+    {
+      x: board.position.x,
+      y: board.position.y,
+      w: board.size.w,
+      h: board.size.h,
+    },
+    { x: sign.position.x, y: sign.position.y, w: sign.size.w, h: sign.size.h },
+  ]) {
+    expect(rect.y + rect.h / 2).toBeLessThan(galleryBottom);
+    for (const p of pilasters)
+      expect(
+        Math.abs(p.position.x - rect.x),
+        `pilaster x = ${p.position.x}`,
+      ).toBeGreaterThanOrEqual(p.size.x / 2 + rect.w / 2);
+  }
+  expect(Math.abs(board.position.x - missions.focus.position.x)).toBeLessThan(
+    0.5,
   );
-  expect(stairs).toHaveLength(12);
-  expect(poster.position.y - poster.size.h / 2).toBeGreaterThan(
-    Math.max(...stairs.map(({ position, size }) => position.y + size.y / 2)),
-  );
-  expect(poster.position.x - poster.size.w / 2).toBeGreaterThan(
-    Math.max(...stairs.map(({ position, size }) => position.x + size.x / 2)),
-  );
-
-  const bounds = async (model: string, x: number) => {
-    const def = layout.decor!.find(
-      (entry) => entry.model === model && entry.position.x === x,
-    )!;
-    const bytes = readFileSync(publicFile(`models/city/${model}.glb`));
-    const { scene } = await new GLTFLoader().parseAsync(
-      bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength),
-      '',
-    );
-    scene.position.copy(def.position);
-    scene.rotation.y = def.yaw ?? 0;
-    return new Box3().setFromObject(scene);
-  };
-  const [door, screen] = await Promise.all([
-    bounds('city_door', -20),
-    bounds('city_ad_screen', -19.9),
-  ]);
-  expect(door.min.z).toBeGreaterThan(screen.max.z);
-
-  // Prostokąty na zachodniej ścianie (oś pozioma z, pionowa y): ekran nie nachodzi na neon z ramą ani na plakat.
-  type Rect = { z: [number, number]; y: [number, number] };
-  const overlaps = (a: Rect, b: Rect): boolean =>
-    a.z[0] < b.z[1] && b.z[0] < a.z[1] && a.y[0] < b.y[1] && b.y[0] < a.y[1];
-  const rect = (
-    position: { y: number; z: number },
-    w: number,
-    h: number,
-  ): Rect => ({
-    z: [position.z - w / 2, position.z + w / 2],
-    y: [position.y - h / 2, position.y + h / 2],
-  });
-  const screenRect: Rect = {
-    z: [screen.min.z, screen.max.z],
-    y: [screen.min.y, screen.max.y],
-  };
-  const doorRect: Rect = {
-    z: [door.min.z, door.max.z],
-    y: [door.min.y, door.max.y],
-  };
-  const wall = (x: number): boolean => Math.abs(x + 19.9) < 0.2;
-  const frame = tuning.city.signFrameM;
-  const neons = layout
-    .signs!.filter(({ position }) => wall(position.x))
-    .map(({ position, size }) =>
-      rect(position, size.w + frame, size.h + frame),
-    );
-  // Okładziny są tłem ściany, więc pomijamy je; plakaty, ekrany i graffiti nie mogą nachodzić.
-  const flat = [
-    ...(layout.panels ?? []).filter(
-      ({ kind }) => kind === 'poster' || kind === 'screen',
-    ),
-    ...(layout.decals ?? []),
-  ]
-    .filter(({ position }) => wall(position.x))
-    .map(({ position, size }) => rect(position, size.w, size.h));
-  expect(neons).toHaveLength(1);
-  for (const other of [...neons, ...flat, doorRect])
-    expect(overlaps(screenRect, other)).toBe(false);
 });
 
 it('kryjówka ma po jednej stacji każdego rodzaju, a spawn leży na poziomie 0', () => {
@@ -124,35 +85,45 @@ it('kryjówka ma po jednej stacji każdego rodzaju, a spawn leży na poziomie 0'
   expect(layout.playerSpawn.y).toBe(0);
 });
 
-it('układ obejmuje dwa perony i skrzydła północne oraz zachodnie, z sufitem', () => {
+it('układ obejmuje halę z dwoma peronami, niecki torów, skrzydła N i S, galerie i sklepienie', () => {
   const floors = layout.blocks.filter(
     (block) => block.position.y + block.size.y / 2 === 0,
   );
-  const minX = Math.min(...floors.map((b) => b.position.x - b.size.x / 2));
-  const maxX = Math.max(...floors.map((b) => b.position.x + b.size.x / 2));
-  expect(minX).toBe(-34);
-  expect(maxX).toBe(20);
-  expect(Math.min(...floors.map((b) => b.position.z - b.size.z / 2))).toBe(-19);
-  expect(Math.max(...floors.map((b) => b.position.z + b.size.z / 2))).toBe(16);
-  const ceiling = layout.blocks.find(
-    (block) => block.position.y - block.size.y / 2 >= 5,
+  expect(Math.min(...floors.map((b) => b.position.x - b.size.x / 2))).toBe(-40);
+  expect(Math.max(...floors.map((b) => b.position.x + b.size.x / 2))).toBe(40);
+  expect(Math.min(...floors.map((b) => b.position.z - b.size.z / 2))).toBe(-32);
+  expect(Math.max(...floors.map((b) => b.position.z + b.size.z / 2))).toBe(34);
+  // Dwa perony (80 m) po obu stronach niecek z dnem na −1,6 m (podłoga wagonu = poziom peronu).
+  const platforms = floors.filter((b) => b.size.x >= 80 && b.size.z >= 6);
+  expect(platforms.map((b) => Math.sign(b.position.z)).sort()).toEqual([-1, 1]);
+  const pit = layout.blocks.find(
+    (b) => b.position.y + b.size.y / 2 === -1.6 && b.size.x >= 80,
   );
-  expect(ceiling).toBeDefined();
-  // Wnętrze: od tylnej ściany hali (z = −7) do tylnej ściany peronu B (z = 16).
-  const long = floors.filter((b) => b.size.x >= 30);
-  expect(long.length).toBeGreaterThanOrEqual(2);
-  const front = Math.min(...long.map((b) => b.position.z - b.size.z / 2));
-  const back = Math.max(...long.map((b) => b.position.z + b.size.z / 2));
-  expect(back - front).toBeGreaterThanOrEqual(20);
-  expect(back - front).toBeLessThanOrEqual(26);
+  expect(pit).toBeDefined();
+  // Sklepienie i stropy znikają w widoku z góry (`ceiling: true`).
+  const ceilings = layout.blocks.filter((b) => b.ceiling);
+  expect(ceilings.length).toBeGreaterThan(20);
+  expect(ceilings.some((b) => b.model === 'met_vault_coffer_bay')).toBe(true);
+  // Galerie i kładka na 5,5 m, podest szybu schodów ruchomych wyżej, rampy z obrotem.
+  const decks = layout.blocks.filter(
+    (b) => b.walkable && !b.rotation && b.position.y + b.size.y / 2 === 5.5,
+  );
+  expect(decks.length).toBeGreaterThanOrEqual(3);
+  expect(
+    layout.blocks.some((b) => b.walkable && b.position.y + b.size.y / 2 > 7),
+  ).toBe(true);
+  expect(
+    layout.blocks.filter((b) => b.rotation?.x || b.rotation?.z).length,
+  ).toBeGreaterThanOrEqual(6);
 });
 
-it('pasaż ma ciągłą podłogę na poziomie obu peronów, także pod warsztatem', () => {
+it('perony mają ciągłą podłogę na całej długości, także przy krawędzi nad niecką', () => {
   const floors = layout.blocks.filter(
     ({ position, size }) => position.y + size.y / 2 === 0,
   );
-  for (let x = -19.5; x < 20; x++)
-    for (let z = 3.5; z < 8; z++) {
+  const rows = [-12.5, -11.5, -10.5, -9.5, -8.5, -7.5, -6.5];
+  for (let x = -39.5; x < 40; x++)
+    for (const z of [...rows, ...rows.map((r) => -r)]) {
       const supports = floors.filter(
         ({ position, size }) =>
           Math.abs(position.x - x) < size.x / 2 &&
@@ -180,6 +151,8 @@ it('tekstury i modele z danych istnieją w public/assets', () => {
   for (const decal of layout.decals ?? [])
     expect(exists(`textures/decals/${decal.texture}.webp`)).toBe(true);
   for (const panel of layout.panels ?? []) {
+    // Poświata `glow` to gradient z kodu (kształt w `texture`), bez pliku.
+    if (panel.kind === 'glow') continue;
     expect(
       exists(
         `textures/${{ tiles: 'surfaces', screen: 'screens', poster: 'posters' }[panel.kind]}/${panel.texture}.webp`,
@@ -197,10 +170,14 @@ it('tekstury i modele z danych istnieją w public/assets', () => {
   expect(
     layout.panels?.some((panel) => panel.texture === 'concrete_raw_cast'),
   ).toBe(true);
+  // Nawierzchnie stacji metra (etap C) są materiałami bloków.
+  for (const material of ['met_terrazzo', 'met_wall_tile_green', 'met_ballast'])
+    expect(layout.blocks.some((b) => b.material === material)).toBe(true);
 });
 
 it('oprawa: definicje świateł (renderer włącza 8 najbliższych) i paleta Neon Noir bez czerwieni, cyanu i magenty', () => {
-  expect((layout.lights ?? []).length).toBeLessThanOrEqual(28);
+  // Hala ma ok. 3× powierzchni dawnej kryjówki; aktywnych świateł nadal najwyżej `tuning.city.maxLights`.
+  expect((layout.lights ?? []).length).toBeLessThanOrEqual(36);
   const allowed = new Set([
     '#ffae1a',
     '#6dff4a',
@@ -226,7 +203,18 @@ it('oprawa: definicje świateł (renderer włącza 8 najbliższych) i paleta Neo
 it('neonTexts są opcjonalne i dopuszczają wyłącznie kolory palety Neon Noir', () => {
   expect(
     layout.neonTexts?.filter((t) => !t.after).map(({ text }) => text),
-  ).toEqual(['NA ANTENIE', 'JADŁODAJNIA', 'KWATERY', 'RADIO ISKRA', 'TARG']);
+  ).toEqual(
+    expect.arrayContaining([
+      'KAMIENNA',
+      'PERON 1',
+      'PERON 2',
+      'NA ANTENIE',
+      'JADŁODAJNIA',
+      'RADIO ISKRA',
+      'TARG',
+      'OSTATNI KURS',
+    ]),
+  );
   expect(
     loadHubLayout({ ...hideoutData, neonTexts: undefined }).neonTexts,
   ).toBeUndefined();
@@ -268,19 +256,20 @@ it('schemat odrzuca stację poza podłogą, w bloku i nad obniżoną podłogą',
   expect(
     paths(
       mutate((copy) => {
-        // Środek tablicy misji: wewnątrz bloku.
-        copy.stations[1]!.position = { x: -6, z: -6.8 };
+        // Środek stołu operacyjnego Szrona: wewnątrz bloku.
+        copy.stations[1]!.position = { x: -4, z: -10.9 };
       }),
     ),
   ).toContain('stations.1.position');
   expect(
     paths(
       mutate((copy) => {
+        // Peron 1 obniżony o metr: stacja nad nim nie leży już na poziomie spawnu.
         const slab = copy.blocks.find(
-          ({ position }) => position.x === 0.5 && position.z === 5.5,
+          ({ position, size }) => position.z === -10 && size.x === 80,
         )!;
         slab.position.y -= 1;
-        copy.stations[2]!.position = { x: 0, z: 6 };
+        copy.stations[2]!.position = { x: 20, z: -10 };
       }),
     ),
   ).toContain('stations.2.position');
@@ -305,21 +294,28 @@ it('schemat odrzuca powtórzoną stację i nachodzące strefy', () => {
 
 it('stacja odgrodzona od playerSpawn jest odrzucona jako nieosiągalna', () => {
   const walled = mutate((copy) => {
-    // Pełna ściana przecina peron na całej szerokości między spawnem a stacjami.
-    copy.blocks.push({
-      size: { x: 40, y: 5, z: 1.2 },
-      position: { x: 0, y: 2.5, z: -2 },
-      material: 'concrete',
-    } as Data['blocks'][number]);
+    // Zamknięta zagroda wokół spawnu na peronie 2 odcina wszystkie stacje.
+    const { x: px, z: pz } = copy.playerSpawn;
+    for (const [x, z, sx, sz] of [
+      [px, pz - 1.4, 4.4, 0.4],
+      [px, pz + 1.4, 4.4, 0.4],
+      [px - 2, pz, 0.4, 3.2],
+      [px + 2, pz, 0.4, 3.2],
+    ] as const)
+      copy.blocks.push({
+        size: { x: sx, y: 3, z: sz },
+        position: { x, y: 1.5, z },
+        material: 'concrete',
+      } as Data['blocks'][number]);
   });
   expect(
     issues(walled).some((issue) => issue.message.includes('nieosiągalny')),
   ).toBe(true);
 });
 
-it('układ ma 23 NPC na poziomie 0, pięć kluczowych postaci zachowuje unikalne akcenty', () => {
+it('układ ma 30 NPC (co najmniej 2 na galeriach 5,5 m), pięć kluczowych postaci zachowuje unikalne akcenty', () => {
   const npcs = layout.npcs ?? [];
-  expect(npcs).toHaveLength(23);
+  expect(npcs).toHaveLength(30);
   const keyIds = ['bajt', 'mira', 'szron', 'tomasz', 'wolan'];
   const keyNpcs = npcs.filter((npc) => keyIds.includes(npc.id));
   expect(keyNpcs).toHaveLength(5);
@@ -331,7 +327,10 @@ it('układ ma 23 NPC na poziomie 0, pięć kluczowych postaci zachowuje unikalne
     (accent) => residents.filter((npc) => npc.accent === accent).length,
   );
   expect(Math.max(...counts) - Math.min(...counts)).toBeLessThanOrEqual(1);
-  for (const npc of npcs) expect(npc.position.y ?? 0).toBe(0);
+  for (const npc of npcs) expect([0, 5.5]).toContain(npc.position.y ?? 0);
+  expect(
+    npcs.filter((npc) => npc.position.y === 5.5).length,
+  ).toBeGreaterThanOrEqual(2);
 });
 
 it.each([
@@ -369,8 +368,8 @@ it('schemat odrzuca NPC w bloku, poza podłogą i z powtórzonym id; siedzący s
     paths(
       mutate((copy) => {
         standing(copy);
-        // Środek tablicy misji: wewnątrz bloku.
-        copy.npcs[0]!.position = { x: -6, z: -6.85 };
+        // Środek stołu operacyjnego Szrona: wewnątrz bloku.
+        copy.npcs[0]!.position = { x: -4, z: -10.9 };
       }),
     ),
   ).toContain('npcs.0.position');
@@ -378,7 +377,8 @@ it('schemat odrzuca NPC w bloku, poza podłogą i z powtórzonym id; siedzący s
     paths(
       mutate((copy) => {
         standing(copy);
-        copy.npcs[0]!.position = { x: 30, z: 6 };
+        // Dno niecki toru T2 (y −1,6): poza podłogą poziomu spawnu.
+        copy.npcs[0]!.position = { x: 30, z: 3 };
       }),
     ),
   ).toContain('npcs.0.position');
@@ -412,7 +412,7 @@ it('schemat odrzuca nieznany akcent i klip animacji NPC', () => {
   ).toBeGreaterThan(0);
 });
 
-it('animacje NPC istnieją w npc_anims.glb, a kolidery NPC nie blokują wejść do wagonu i pokoju łączności', () => {
+it('animacje NPC istnieją w npc_anims.glb, a kolidery NPC nie blokują drzwi wagonów, łuków hali i drzwi korytarza', () => {
   const glb = readFileSync(publicFile('models/npc_anims.glb'));
   const json = JSON.parse(
     glb.subarray(20, 20 + glb.readUInt32LE(12)).toString(),
@@ -420,11 +420,13 @@ it('animacje NPC istnieją w npc_anims.glb, a kolidery NPC nie blokują wejść 
   const clips = new Set(json.animations.map((clip) => clip.name));
   for (const npc of layout.npcs ?? [])
     expect(clips.has(npc.animation ?? 'Idle_Loop')).toBe(true);
-  // Wejścia: drzwi wagonu (x −13…−11, −8…−6 przy z = 3) i pokoju łączności (x = 8, z 10…13).
+  // Wejścia: drzwi wagonów 2 i 3 (z = −5,9), łuki ścian hali (z = ±13,5) i drzwi z korytarza C-N (z = −17,2).
   const doors = [
-    { x: -12, z: 3.5 },
-    { x: -7, z: 3.5 },
-    { x: 8.25, z: 11.5 },
+    { x: -9, z: -5.9 },
+    { x: 5.25, z: -5.9 },
+    ...[-20, 4, 20].map((x) => ({ x, z: -13.5 })),
+    ...[-20, -4, 12, 28].map((x) => ({ x, z: 13.5 })),
+    ...[-26, -10, -1, 9, 21].map((x) => ({ x, z: -17.2 })),
   ];
   for (const door of doors)
     for (const npc of layout.npcs ?? [])
@@ -487,50 +489,46 @@ it('stacje mają ciemne korpusy z jasnym akcentem wewnątrz zachowanego focusu',
     ).toBe(true);
 });
 
-// Miejsca mieszkańców i dwa wolne miejsca przy drugim stole, opisane w docs/systems/hub.md.
+// Miejsca mieszkańców na poziomie peronu (docs/maps/hideout.md §4); wartownik stoi na galerii.
 const futurePlaces = [
-  { role: 'kucharka', x: -17, z: -18.4 },
-  { role: 'jedzący A', x: -17.6, z: -13.55, yaw: 180, seat: true },
-  { role: 'jedzący B', x: -17.6, z: -16.05, yaw: 0, seat: true },
-  { role: 'jedzący C', x: -10.5, z: -13.55, yaw: 180, seat: true },
-  { role: 'jedzący D', x: -10.5, z: -16.05, yaw: 0, seat: true },
-  { role: 'radiowa', x: 5, z: -15.9, yaw: 180, seat: true },
-  { role: 'sanitariuszka', x: -3.5, z: -13.4 },
-  { role: 'mieszkaniec', x: -6.5, z: -16.4, yaw: 0, seat: true },
-  { role: 'elektryczka', x: -10, z: -8.7 },
-  { role: 'handlarz', x: -25, z: 15.4 },
-  { role: 'wartownik', x: -22.5, z: 10.7 },
-  { role: 'barman', x: -3, z: 15.2 },
-  { role: 'tancerka', x: -6.5, z: 12.8 },
-  { role: 'bokser', x: 16.1, z: -2.4 },
+  { role: 'kucharka', x: -26, z: -28.3 },
+  { role: 'jedzący A', x: -30.6, z: -25.85, yaw: 0, seat: true },
+  { role: 'jedzący B', x: -29.4, z: -23.35, yaw: 180, seat: true },
+  { role: 'jedzący C', x: -24, z: -21.05, yaw: 0, seat: true },
+  { role: 'jedzący D', x: -24.8, z: -18.55, yaw: 180, seat: true },
+  { role: 'radiowa', x: 4.9, z: -25.2, yaw: 180, seat: true },
+  { role: 'sanitariuszka', x: -0.7, z: -27 },
+  { role: 'mieszkaniec', x: -3.9, z: -21.2, yaw: 180, seat: true },
+  { role: 'elektryczka', x: 16, z: -25.4 },
+  { role: 'handlarz', x: -24, z: 24.5 },
+  { role: 'barman', x: 2.5, z: 19.5 },
+  { role: 'tancerka', x: -7.5, z: 18.5 },
+  { role: 'bokser', x: 33, z: -10.1 },
 ];
 const walkingRoutes = [
   [
-    [-30, 13],
-    [-10, 13],
-    [-10, 11],
-    [5.5, 11],
-    [5.5, -2.5],
-    [4.5, -2.5],
-    [4.5, -9.75],
-    [-14, -9.75],
-    [-14, -12.5],
+    [-20, 22],
+    [-20, 9.2],
+    [-33.6, 9.2],
+    [-33.6, -9.2],
+    [-22, -9.2],
   ],
   [
-    [-7, -2.5],
-    [6, -2.5],
-    [6, -0.5],
-    [-7, -0.5],
-    [-7, -2.5],
+    [-24, -11.7],
+    [-6, -11.7],
+    [-6, 11.7],
+    [22, 11.7],
   ],
   [
-    [0.5, 11],
-    [6, 11],
-    [6, 13.5],
-    [0.5, 13.5],
-    [0.5, 11],
+    [-29, 11.6],
+    [-29, 8.4],
+    [-12, 8.4],
+    [-12, 11.2],
+    [-29, 11.6],
   ],
 ];
+/** Trasy po posadzce (Paweł patroluje galerie i kładkę na 5,5 m — sprawdza je schemat). */
+const groundRoutes = [walkingRoutes[0]!, walkingRoutes[2]!];
 
 it('mieszkańcy korzystają z trzech wyznaczonych tras, dzieci biegną w tym samym kierunku z przeciwnych punktów', () => {
   const npc = (id: string) => layout.npcs!.find((npc) => npc.id === id)!;
@@ -544,9 +542,10 @@ it('mieszkańcy korzystają z trzech wyznaczonych tras, dzieci biegną w tym sam
     pauseS: 0,
     moveAnimation: 'Walk_Loop',
   });
-  expect(points('pawel')).toEqual(walkingRoutes[1]!.slice(0, -1));
+  expect(points('pawel')).toEqual(walkingRoutes[1]);
+  expect(npc('pawel').position.y).toBe(5.5);
   expect(npc('pawel').route).toMatchObject({
-    mode: 'loop',
+    mode: 'pingpong',
     pauseS: 1.5,
     moveAnimation: 'Walk_Loop',
   });
@@ -610,8 +609,8 @@ it('rezerwacje stojące są osiągalne od spawnu na siatce 1 m', () => {
   ).not.toThrow();
 });
 
-it('trzy trasy zachowują przejście 2 m i margines 0,9 m od rezerwacji oraz istniejących NPC', () => {
-  for (const route of walkingRoutes)
+it('trasy po peronach zachowują przejście 2 m i margines 0,9 m od rezerwacji oraz NPC tego poziomu', () => {
+  for (const route of groundRoutes)
     for (let i = 1; i < route.length; i++) {
       const [ax, az] = route[i - 1]!;
       const [bx, bz] = route[i]!;
@@ -630,7 +629,9 @@ it('trzy trasy zachowują przejście 2 m i margines 0,9 m od rezerwacji oraz ist
           ).toBeGreaterThanOrEqual(1 - 1e-6);
         for (const npc of [
           ...futurePlaces,
-          ...(layout.npcs ?? []).filter((n) => !n.route).map((n) => n.position),
+          ...(layout.npcs ?? [])
+            .filter((n) => !n.route && (n.position.y ?? 0) === 0)
+            .map((n) => n.position),
         ])
           expect(Math.hypot(x - npc.x, z - npc.z), at).toBeGreaterThanOrEqual(
             0.9,
@@ -677,10 +678,10 @@ it('nowe siedziska mają wierzch 0,48 m, podparcie miednicy i wolną przestrzeń
 
 it('miejsca aktywności mają pełne wolne kwadraty: taniec i boks 2 m, sanitariuszka i elektryczka 1 m', () => {
   for (const [x, z, width] of [
-    [-6.5, 12.8, 2],
-    [16.1, -2.4, 2],
-    [-3.5, -13.4, 1],
-    [-10, -8.7, 1],
+    [-7.5, 18.5, 2],
+    [33, -10.1, 2],
+    [-0.7, -27, 1],
+    [16, -25.4, 1],
   ]) {
     for (const dx of [-width! / 2, 0, width! / 2])
       for (const dz of [-width! / 2, 0, width! / 2]) {

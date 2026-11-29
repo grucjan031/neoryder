@@ -269,7 +269,7 @@ przegrzania, cooldown, limit głosów, wygasanie, pitch w zakresie, panorama, od
 zmienia źródło bez restartu grafów (gain przycinany do >= 0).
 
 **Źródło** (`ambienceSchema.ts`, `strict`): `kind` (`rain|wind|fire|generator|drip|steam|screens|crowd|radio|
-jukebox|cooking|purr`), `position {x,y,z}` (skończone), `radiusM` (> 0), opcjonalnie `gain` (>= 0, nadpisuje
+jukebox|cooking|purr|water|rumble`), `position {x,y,z}` (skończone), `radiusM` (> 0), opcjonalnie `gain` (>= 0, nadpisuje
 domyślny z profilu), opcjonalnie `track` (0–2, tylko `jukebox`: numer utworu).
 
 **Wybór i poziom** (`ambience.ts`), co klatkę, tylko gdy kontekst ma stan `running`, scena nie jest zapauzowana
@@ -277,7 +277,7 @@ i znany jest słuchacz (w przeciwnym razie wszystkie grafy są zatrzymywane i od
 od zera z buforów):
 
 1. Kandydaci: odległość 3D < `radiusM` i `gain` (domyślnie 1) > 0; sortowanie rosnąco po odległości (remis
-   — mniejszy indeks); bierze się `tuning.audio.ambienceMaxActive` (8) najbliższych. Grafy niewybranych są
+   — mniejszy indeks); bierze się `tuning.audio.ambienceMaxActive` (10) najbliższych. Grafy niewybranych są
    niszczone.
 2. Gain źródła = (`source.gain` lub `ambienceProfiles[kind].gain`) × tłumienie × (poziom zasilania dla
    źródeł zasilanych, inaczej 1). Tłumienie smoothstep w 3D: `d = min(1, odległość / radiusM)`,
@@ -298,6 +298,8 @@ podano inaczej) → wzmacniacz z wolną modulacją amplitudy → gain/pan źród
 | `fire`      |     10 | 0,65 | szum lowpass 250 Hz (poziom 0,45) + bufor trzasków highpass 550 Hz |
 | `generator` |     13 | 0,32 | piła 52 Hz, lowpass 190 Hz                                         |
 | `drip`      |      9 |  0,8 | bufor kropli, lowpass 3000 Hz                                      |
+| `water`     |     14 |  0,3 | szum, bandpass 700 Hz (płytka woda zalanego toru)                  |
+| `rumble`    |     22 |  0,5 | szum lowpass 140 Hz + sinus 36 Hz (dudnienie pociągu w tunelu)     |
 | `steam`     |      9 | 0,22 | szum, highpass 1600 Hz                                             |
 | `screens`   |      7 |  0,1 | kwadrat 110 Hz, lowpass 550 Hz                                     |
 | `crowd`     |     24 |  0,7 | trzy pasma szumu bandpass 350/850/1700 Hz, Q 2, poziom 0,45 każde  |
