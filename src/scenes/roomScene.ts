@@ -892,6 +892,8 @@ export class RoomScene implements Scene {
         return e ? enemyBody(e, 1) : null;
       },
       cameraPosition: () => ctx.camera?.position ?? null,
+      keepsBody: (id) =>
+        this.enemy(id)?.definition.boss?.deathStyle === 'collapse',
       tuning: ctx.tuning,
     });
 

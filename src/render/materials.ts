@@ -37,6 +37,7 @@ export type MaterialKind =
 
 /** Rodzaje bez własnego koloru w tuning (kolor pochodny). */
 const clinicSurfaces = {
+  lind_skin: { color: '#b1826e', roughness: 0.86 },
   clinic_laminate: { color: '#e6e3d2', roughness: 0.43 },
   clinic_vinyl: { color: '#969ca0', roughness: 0.7 },
   clinic_glass: {

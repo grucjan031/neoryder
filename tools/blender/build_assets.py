@@ -353,6 +353,7 @@ ENEMY_CLIPS = {
 
 ENEMY_CLIPS["helix_guard"] = ENEMY_CLIPS["gunner"]
 ENEMY_CLIPS["helix_medic"] = ("Idle_Loop", "Sword_Idle", "Sword_Attack")
+ENEMY_CLIPS["lind"] = ENEMY_CLIPS["helix_medic"]
 
 
 def _enemy_bone_child(obj, rig, bone, world):
@@ -507,7 +508,7 @@ def build_enemy_cc0(archetype):
             piece(f"{name}_{i}", bone, bm, RED, tuple(pos), (rx, ry, 0))
             pos = pos + _enemy_rot(rx, ry).to_3x3() @ Vector((0, 0, length * .92))
 
-    if archetype.startswith("helix_"):
+    if archetype.startswith("helix_") or archetype == "lind":
         _helix_plates(archetype, plate, piece)
         return _finish_enemy(archetype, rig, root, scale, keep, before, after)
 
@@ -705,6 +706,7 @@ def build_enemy_cc0(archetype):
 
 
 PALETTE.setdefault("mat_helix_shell", ((0.79, 0.78, 0.75, 1), None))
+PALETTE.setdefault("mat_lind_skin", ((.68, .42, .32, 1), None))
 
 
 def _helix_plates(archetype, plate, piece):
@@ -724,9 +726,21 @@ def _helix_plates(archetype, plate, piece):
         return obj
 
     # Owalny, zamknięty hełm bez rysów — mniejszy niż głowa Kurogane z hełmem, by nie robił balonu.
-    oval("sealed_mask", "DEF-head", (.138, .165, .17), (0, .022, .118))
-    plate("visor", "DEF-head", (.17, .02, .016), (0, -.15, .125), mat=GLOW, bevel=.005)
-    plate("mask_seam", "DEF-head", (.012, .02, .1), (0, -.143, .04), mat=joint, bevel=.003)
+    if archetype == "lind":
+        head = "DEF-head"
+        def feature(name, radii, offset, mat):
+            piece(name, head, bm_ico(1, subdiv=2, scale=radii), mat, offset)
+        feature("face", (.122, .14, .163), (0, -.014, .11), "mat_lind_skin")
+        feature("hair", (.124, .14, .091), (0, .005, .207), DARK)
+        feature("bun", (.07, .07, .067), (0, .13, .17), DARK)
+        feature("nose", (.022, .031, .034), (0, -.147, .101), "mat_lind_skin")
+        for sign in (-1, 1):
+            feature("eye", (.022, .008, .007), (sign*.047, -.143, .134), DARK)
+        feature("temple_implant", (.014, .026, .019), (.116, -.052, .152), GLOW)
+    else:
+        oval("sealed_mask", "DEF-head", (.138, .165, .17), (0, .022, .118))
+        plate("visor", "DEF-head", (.17, .02, .016), (0, -.15, .125), mat=GLOW, bevel=.005)
+        plate("mask_seam", "DEF-head", (.012, .02, .1), (0, -.143, .04), mat=joint, bevel=.003)
     chest = "DEF-spine.003"
     belly = "DEF-spine.001"
     if guard:
@@ -754,8 +768,9 @@ def _helix_plates(archetype, plate, piece):
             slab("greave_" + side, shin, (.11, .07, .30), (0, -.05, -.17), taper=(1.1, 1.0), bevel=.03)
             slab("knee_" + side, shin, (.10, .07, .08), (0, -.07, .0), bevel=.025)
         else:
-            piece("filter_" + side, "DEF-head", bm_prism(.05, .045, .045, sides=12, axis="X"),
-                  joint, (sign * .125, -.07, .04))
+            if archetype != "lind":
+                piece("filter_" + side, "DEF-head", bm_prism(.05, .045, .045, sides=12, axis="X"),
+                      joint, (sign * .125, -.07, .04))
             slab("bracer_" + side, fore, (.14, .11, .105), (sign * .13, 0, 0), bevel=.02, mat=joint)
             # Poły płaszcza: przód, tył i bok przy każdym udzie, rozszerzone ku dołowi.
             for label, size, offset in [
@@ -810,7 +825,8 @@ def _finish_enemy(archetype, rig, root, scale, keep, before, after):
         _enemy_local("syringe", bm_prism(.20, .02, .02, sides=10), "mat_helix_shell", hand)
         _enemy_local("syringe_plunger", bm_prism(.05, .026, .026, sides=10), GLOW, hand, (0, 0, .04))
     else:
-        _enemy_baton(hand, archetype == "executor")
+        if archetype != "lind":
+            _enemy_baton(hand, archetype == "executor")
     for action in list(bpy.data.actions):
         if action.name not in keep:
             bpy.data.actions.remove(action)
@@ -5683,6 +5699,7 @@ def main() -> None:
         "enemy_trooper": build_enemy_trooper,
         "enemy_gunner": build_enemy_gunner,
         "enemy_helix_guard": lambda: build_enemy_cc0("helix_guard"),
+        "enemy_lind": lambda: build_enemy_cc0("lind"),
         "enemy_helix_medic": lambda: build_enemy_cc0("helix_medic"),
         "enemy_sniper": build_enemy_sniper,
         "enemy_shielder": build_enemy_shielder,

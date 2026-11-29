@@ -24,6 +24,8 @@ export interface EnemyShatterOptions {
     tuning: Tuning['enemies'];
     ageOf?(id: EntityId): number | undefined;
   };
+  /** Wróg zostawia ciało bez rozpadu (boss z `deathStyle: 'collapse'`): bez błysku i odłamków śmierci. */
+  keepsBody?(id: EntityId): boolean;
   /** Ustawienia (domyślnie `loadSettings()` przy zdarzeniu): `flashes` jak dla wybuchu. */
   settings?: Pick<Settings, 'flashes'>;
 }
@@ -83,7 +85,7 @@ export class EnemyShatter {
       tags: readonly string[] = [],
       point: Vec3 | null = null,
     ): void => {
-      if (this.shattered.has(id)) return;
+      if (this.shattered.has(id) || opts.keepsBody?.(id)) return;
       const pos = opts.positionOf(id);
       if (!pos) return;
       this.shattered.add(id);

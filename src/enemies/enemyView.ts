@@ -49,6 +49,8 @@ import {
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { applyStyle, getMaterial } from '../render/materials';
 import type { Enemy } from './types';
+import { LindView } from '../render/lindView';
+import { Boss } from './boss';
 
 type JointAngle =
   'hipFlexDeg' | 'kneeFlexDeg' | 'spineArchDeg' | 'shoulderDeg' | 'elbowDeg';
@@ -229,6 +231,7 @@ export function markGlowNoOutline(root: Object3D): void {
 export class EnemyView {
   readonly root = new Group();
   private model = new Group();
+  private readonly lind?: LindView;
   private disposed = false;
   private joints: KipJoint[];
   private articulated = false;
@@ -294,6 +297,10 @@ export class EnemyView {
     bus?: EventBus,
   ) {
     this.flinch = new EnemyFlinch(enemy.id, bus);
+    if (enemy.definition.id === 'lind' && enemy instanceof Boss) {
+      this.lind = new LindView(enemy);
+      this.root.add(this.lind.root);
+    }
     const body = enemy.definition.body;
     if (!body) throw new Error('Brak geometrii wroga.');
     const part = (
@@ -501,7 +508,7 @@ export class EnemyView {
                 plate.material = getMaterial('enemyGlow');
             }
             markGlowNoOutline(instance);
-          } else this.decorateBoss(instance);
+          } else if (!this.lind) this.decorateBoss(instance);
         }
         this.useModelShield();
         this.equipBlade();
@@ -763,8 +770,37 @@ export class EnemyView {
       b.state === 'dead' && b.death && b.stateTimeS < b.death.durationS
         ? b.death
         : null;
+    const collapsed =
+      b.state === 'dead' && definition.boss?.deathStyle === 'collapse';
     this.root.visible =
-      (b.state !== 'dead' || death !== null) && !this.enemy.removed;
+      (b.state !== 'dead' || death !== null || collapsed) &&
+      !this.enemy.removed;
+    this.lind?.update(this.model);
+    if (collapsed) {
+      const k = Math.min(1, b.stateTimeS / (b.death?.durationS || 1));
+      this.animationPending = false;
+      this.model.position.y = -0.48 * k;
+      this.model.rotation.x = 0.24 * k;
+      for (const side of ['L', 'R']) {
+        const thigh =
+          this.model.getObjectByName('DEF-thigh' + side) ??
+          this.model.getObjectByName('leg_upper_' + side);
+        const shin =
+          this.model.getObjectByName('DEF-shin' + side) ??
+          this.model.getObjectByName('leg_lower_' + side);
+        if (thigh) thigh.rotation.x = -0.85 * k;
+        if (shin) shin.rotation.x = 1.75 * k;
+      }
+      const arm =
+        this.model.getObjectByName('DEF-upper_armL') ??
+        this.model.getObjectByName('arm_upper_L');
+      const elbow =
+        this.model.getObjectByName('DEF-forearmL') ??
+        this.model.getObjectByName('arm_lower_L');
+      if (arm) arm.rotation.z = -0.95 * k;
+      if (elbow) elbow.rotation.x = -1.95 * k;
+      return;
+    }
     this.flinchRad =
       (this.flinch.sample(frameDt, this.root.rotation.y) *
         tuning.vfx.enemyFlinchAngleDeg *
@@ -1280,6 +1316,7 @@ export class EnemyView {
   }
 
   dispose(): void {
+    this.lind?.dispose();
     this.disposed = true;
     this.flinch.dispose();
     this.restoreHeavyMaterials();
