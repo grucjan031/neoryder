@@ -40,13 +40,30 @@ export class MissionObjectives {
   activeShutdown?: Shutdown;
   private readonly connection = new Map<string, number>();
   failed: string | null = null;
+  wipe?: MissionCheckpoint['wipe'];
+
+  dropPickup(id: string, position: Vec3): void {
+    this.wipe = { id, position: { ...position }, elapsedS: 0 };
+    this.hooks.signal(`objective:${id}:started`);
+  }
+
+  pickedWithin(id: string, seconds: number): boolean {
+    const pickup = this.mission.objectives.find((o) => o.id === id);
+    return (
+      pickup?.kind === 'pickup' &&
+      this.wipe?.id === id &&
+      this.objectives[id] === 'done' &&
+      this.wipe.elapsedS <=
+        Math.min(seconds, pickup.bonusWithinS ?? seconds) + 1e-9
+    );
+  }
   /** Host może blokować ukończenie (np. osłoną), zachowując widoczny kierunek celu. */
   canComplete: (objective: MissionObjective) => boolean = () => true;
   optionalAvailable: (objective: MissionObjective) => boolean = () => true;
   private readonly pauseAnnounced = new Set<string>();
   private readonly started = new Set<string>();
   constructor(
-    readonly mission: Pick<MissionDefinition, 'objectives'>,
+    readonly mission: Pick<MissionDefinition, 'objectives' | 'bonuses'>,
     readonly ids: readonly string[],
     state: Pick<RunState, 'objectives' | 'objectiveProgress'>,
     private readonly hooks: ObjectiveHooks,
@@ -70,6 +87,7 @@ export class MissionObjectives {
   position(objective: MissionObjective): Vec3 | null {
     if ('position' in objective) return objective.position;
     if (objective.kind !== 'pickup') return null;
+    if (this.wipe?.id === objective.id) return this.wipe.position;
     const parent = this.mission.objectives.find(
       (o) => o.id === objective.spawnAfter,
     );
@@ -147,6 +165,7 @@ export class MissionObjectives {
     }
     if (objective.kind === 'sabotage') this.hooks.explode(objective);
     this.hooks.signal(`objective:${id}:done`);
+    if (this.wipe?.id === id) this.wipe = undefined;
     if (
       !isOptional(objective) &&
       this.mission.objectives.every((o) => this.satisfied(o.id))
@@ -222,6 +241,23 @@ export class MissionObjectives {
         continue;
       }
       const position = this.position(objective);
+      if (
+        objective.kind === 'pickup' &&
+        (objective.wipeS ||
+          objective.bonusWithinS ||
+          objective.dropAtKill ||
+          this.mission.bonuses?.some(
+            (b) => b.kind === 'pickupWithin' && b.objective === id,
+          ))
+      ) {
+        if (!this.wipe && position) this.dropPickup(id, position);
+        if (this.wipe?.id !== id) continue;
+        this.wipe.elapsedS += dt;
+        if (objective.wipeS && this.wipe.elapsedS >= objective.wipeS - 1e-9) {
+          this.failed = id;
+          return;
+        }
+      }
       const radius =
         objective.kind === 'pickup'
           ? this.pickupRadiusM
@@ -241,7 +277,7 @@ export class MissionObjectives {
         continue;
       }
       if (!inside) continue;
-      if (!this.started.has(id)) {
+      if (!this.started.has(id) && this.wipe?.id !== id) {
         this.started.add(id);
         this.hooks.signal(`objective:${id}:started`);
       }

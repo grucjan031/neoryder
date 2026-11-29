@@ -284,7 +284,11 @@ export class MissionScene implements Scene {
           ? UplinkMissionRoom
           : definition.objectives.some((o) => o.kind === 'shutdown')
             ? ShutdownMissionRoom
-            : RoomScene;
+            : definition.objectives.some(
+                  (o) => o.kind === 'pickup' && o.dropAtKill,
+                )
+              ? TabletMissionRoom
+              : RoomScene;
     this.room = new Room(
       { ...this.level, hazards, doors: [] },
       combat,
@@ -350,6 +354,7 @@ export class MissionScene implements Scene {
     }
     const checkpoint = this.currentCheckpoint();
     const objectives = this.room.objectiveModel()!;
+    objectives.wipe = structuredClone(this.snapshot.wipe);
     if (this.room instanceof ShutdownMissionRoom) {
       this.room.configure(this.level);
       Object.assign(
@@ -359,7 +364,8 @@ export class MissionScene implements Scene {
     }
     objectives.optionalAvailable = (o) => {
       if (
-        this.room instanceof ShutdownMissionRoom &&
+        (this.room instanceof ShutdownMissionRoom ||
+          this.room instanceof TabletMissionRoom) &&
         definition.bonuses?.some(
           (b) =>
             b.kind === 'objectiveDone' &&
@@ -399,7 +405,11 @@ export class MissionScene implements Scene {
         document.querySelector('.mission-hud')
       )?.append(this.chaseClock);
     }
-    if (this.countdown && typeof document !== 'undefined') {
+    if (
+      (this.countdown ||
+        definition.objectives.some((o) => o.kind === 'pickup' && o.wipeS)) &&
+      typeof document !== 'undefined'
+    ) {
       this.clockPanel = document.createElement('output');
       this.clockPanel.dataset.countdown = '';
       this.clockPanel.hidden = true;
@@ -494,7 +504,8 @@ export class MissionScene implements Scene {
             this.runtime.bonusStates[b.id] = 'failed';
         this.signal(`alarm:${groupId}`, this.scriptedAlarm === groupId);
       }),
-      ctx.bus.on('enemy_killed', ({ killer }) => {
+      ctx.bus.on('enemy_killed', ({ id, killer }) => {
+        if (this.room instanceof TabletMissionRoom) this.room.dropFrom(id);
         if (
           (this.state === 'playing' || this.state === 'respawning') &&
           killer === this.room?.playerId
@@ -542,6 +553,16 @@ export class MissionScene implements Scene {
     }
     if (action === 'done') {
       for (const b of this.definition.bonuses ?? []) {
+        if (b.kind === 'pickupWithin') {
+          if (b.objective === id && !this.runtime.bonusStates[b.id]) {
+            const earned = this.room
+              ?.objectiveModel()
+              ?.pickedWithin(id, b.withinS);
+            this.runtime.bonusStates[b.id] = earned ? 'done' : 'failed';
+            if (earned) this.signal(`bonus:${b.id}:done`);
+          }
+          continue;
+        }
         if (
           (b.kind === 'noInterrupt'
             ? !b.objectives.includes(id!) ||
@@ -788,6 +809,7 @@ export class MissionScene implements Scene {
   private checkpoint(id: string): void {
     this.snapshot.objectives = { ...this.objectives() };
     this.snapshot.checkpointId = id;
+    this.snapshot.wipe = structuredClone(this.room?.objectiveModel()?.wipe);
     this.signal(`checkpoint:${id}`);
     if (this.countdown) this.snapshot.countdown = this.countdown.snapshot();
     this.snapshot.raisedAlarms = [...this.runtime.raisedAlarms];
@@ -811,6 +833,7 @@ export class MissionScene implements Scene {
     const enemies = new Set<EntityId>();
     let marked = 0;
     let patrolIndex = 0;
+    const deployments = new Map<string, number>();
     let turn = 0;
     // Muzyka i efekty walki słuchają globalnego wave_started. Patrol ma lokalny cykl fali.
     const waveBus = encounter.stealth ? new EventBus() : this.ctx.bus;
@@ -836,16 +859,25 @@ export class MissionScene implements Scene {
           const station = encounter.stealth?.patrols?.find(
             (p) => p.enemy === enemy,
           );
-          const spawn = station
-            ? station.points[0]!
-            : assault
-              ? assaultPoints[marked % assaultPoints.length]!
-              : position;
+          const positions = encounter.deployment?.[enemy];
+          const index = deployments.get(enemy) ?? 0;
+          const deployment = positions?.[index % positions.length];
+          const spawn =
+            deployment ??
+            (station
+              ? station.points[0]!
+              : assault
+                ? assaultPoints[marked % assaultPoints.length]!
+                : position);
           const id = this.room!.spawnEncounterEnemy(
             enemy,
             {
               ...spawn,
-              y: station?.points[0]?.y ?? encounter.spawnHeightM ?? position.y,
+              y:
+                deployment?.y ??
+                station?.points[0]?.y ??
+                encounter.spawnHeightM ??
+                position.y,
             },
             undefined,
             undefined,
@@ -867,7 +899,14 @@ export class MissionScene implements Scene {
               : undefined,
           );
           if (id !== null && encounter.stealth) patrolIndex++;
+          if (id !== null && deployment) deployments.set(enemy, index + 1);
           if (id !== null) enemies.add(id);
+          if (
+            id !== null &&
+            encounter.bossFor &&
+            this.room instanceof TabletMissionRoom
+          )
+            this.room.trackBoss(id, encounter.bossFor);
           if (
             id !== null &&
             encounter.bossFor &&
@@ -954,6 +993,7 @@ export class MissionScene implements Scene {
     }
     this.room!.resetLevelCombat(point.position, point.yawDeg);
     this.room!.objectiveModel()?.resetTimers();
+    this.room!.objectiveModel()!.wipe = structuredClone(this.snapshot.wipe);
     this.payloadRoom?.restorePayload(point.payloadDistanceM!);
     this.restoreUplink();
     this.state = 'playing';
@@ -979,6 +1019,17 @@ export class MissionScene implements Scene {
     this.snapshot.elapsedS += dt;
     this.room!.step(dt, input);
     if (this.room!.objectiveModel()?.failed) {
+      if (
+        this.definition.objectives.some(
+          (o) =>
+            o.kind === 'pickup' &&
+            o.wipeS &&
+            o.id === this.room!.objectiveModel()?.failed,
+        )
+      ) {
+        this.failPayload('Tablet wyczyszczony');
+        return;
+      }
       if (
         this.definition.objectives.some(
           (o) =>
@@ -1111,6 +1162,13 @@ export class MissionScene implements Scene {
     });
     this.direction?.setStatus(this.state, this.saveError);
     const model = this.room?.objectiveModel();
+    if (this.clockPanel && !this.countdown && model) {
+      const wipe = model.wipe;
+      const pickup = this.definition.objectives.find((o) => o.id === wipe?.id);
+      this.clockPanel.hidden = !wipe || this.state !== 'playing';
+      if (wipe && pickup?.kind === 'pickup' && pickup.wipeS)
+        this.clockPanel.textContent = `Czyszczenie tabletu — ${Math.max(0, Math.ceil(pickup.wipeS - wipe.elapsedS))} s`;
+    }
     if (this.clockPanel && this.countdown) {
       const seconds = Math.ceil(this.countdown.remainingS);
       this.clockPanel.hidden =
@@ -1347,6 +1405,42 @@ export class MissionScene implements Scene {
         return 'OK';
       });
     }
+    const tablet = this.definition.objectives.find(
+      (o) => o.kind === 'pickup' && o.dropAtKill,
+    );
+    if (tablet?.kind === 'pickup') {
+      const model = this.room?.objectiveModel();
+      register('tablet status', 'tablet status', () =>
+        JSON.stringify(model?.wipe ?? null),
+      );
+      register('tablet drop', 'tablet drop', () => {
+        if (!model || !this.room || this.state !== 'playing')
+          return 'Misja nieaktywna.';
+        if (model.objectives[tablet.id] === 'done')
+          return 'Tablet już przejęty.';
+        for (const id of this.level.objectiveOrder) {
+          if (id === tablet.id) break;
+          if (!isOptional(this.definition.objectives.find((o) => o.id === id)))
+            model.done(id);
+        }
+        model.dropPickup(tablet.id, this.room.playerSnapshot().position);
+        return 'Upuszczono tablet.';
+      });
+      register('tablet wipe', 'tablet wipe <s>', (args) => {
+        const s = Number(args[0]);
+        if (
+          args.length !== 1 ||
+          !model?.wipe ||
+          !tablet.wipeS ||
+          !Number.isFinite(s) ||
+          s < 0 ||
+          s > tablet.wipeS
+        )
+          return 'Brak aktywnego zegara lub błędny czas.';
+        model.wipe.elapsedS = tablet.wipeS - s;
+        return String(s);
+      });
+    }
     register('checkpoint', 'checkpoint <id> — teleport i zapis', (args) => {
       const point = this.level.checkpoints.find((item) => item.id === args[0]);
       if (args.length !== 1 || !point || this.state !== 'playing')
@@ -1556,6 +1650,12 @@ export class MissionScene implements Scene {
             activeEncounters: [...this.runtime.active],
             openGates: this.runtime.openGates(this.objectives()),
             elapsedS: this.snapshot.elapsedS,
+            ...(this.room instanceof TabletMissionRoom
+              ? {
+                  wipe: this.room.objectiveModel()?.wipe,
+                  failureMessage: this.failureMessage,
+                }
+              : {}),
             ...(this.countdown
               ? {
                   countdown: this.countdown.snapshot(),
@@ -1586,6 +1686,30 @@ export class MissionScene implements Scene {
     for (const view of this.objectiveNpcs) view.dispose();
     this.terminal?.dispose();
     this.disposeSummary?.();
+  }
+}
+
+class TabletMissionRoom extends RoomScene {
+  private carrier?: { enemy: Enemy; objective: string };
+  trackBoss(id: EntityId, objective: string) {
+    this.manager.forEach((enemy) => {
+      if (enemy.id === id && enemy.definition.kind === 'boss')
+        this.carrier = { enemy, objective };
+    });
+  }
+  dropFrom(id: EntityId) {
+    const carrier = this.carrier;
+    if (!carrier || carrier.enemy.id !== id) return;
+    const model = this.objectiveModel()!;
+    const pickup = model.mission.objectives.find(
+      (o) =>
+        o.kind === 'pickup' &&
+        o.dropAtKill &&
+        o.spawnAfter === carrier.objective,
+    );
+    if (pickup && model.done(carrier.objective))
+      model.dropPickup(pickup.id, carrier.enemy.current.position);
+    this.carrier = undefined;
   }
 }
 

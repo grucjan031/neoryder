@@ -497,5 +497,23 @@ export function renderMissionReport(
       lines.push('');
     }
   }
+  const tabletMissions = [...missionCatalog.values()].filter((m) =>
+    m.objectives.some((o) => o.kind === 'pickup' && o.wipeS),
+  );
+  for (const m of analyzeAct(
+    runBalance(),
+    settings,
+    new Set(tabletMissions.map((m) => m.id)),
+  )) {
+    lines.push('### ' + m.id + ' — ' + m.title, '');
+    for (const o of missionCatalog.get(m.id)!.objectives)
+      if (o.kind === 'pickup' && o.wipeS)
+        lines.push(`- ${o.label} · czyszczenie po ${format(o.wipeS)} s`);
+    for (const row of m.rows)
+      lines.push(
+        `- ${row.wave} · ${row.trigger} · ${format(row.peakDps)} DPS · ${triple(row.pressure)}% HP`,
+      );
+    lines.push('');
+  }
   return lines.join('\n');
 }

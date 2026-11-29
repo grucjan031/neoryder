@@ -1,0 +1,23 @@
+{
+  "id": "m14Dowodca",
+  "firstBreakS": 0,
+  "breakS": 1,
+  "maxAlive": 8,
+  "minSpawnDistance": 0,
+  "spawnPoints": [
+    { "x": 131, "y": 0, "z": -0.6 },
+    { "x": 164, "y": 0, "z": 0.6 },
+    { "x": 143, "y": 0, "z": -8 },
+    { "x": 149, "y": 0, "z": 6 }
+  ],
+  "waves": [
+    {
+      "spawnIntervalS": 0.35,
+      "groups": [
+        { "enemy": "orbisStrikeLead", "count": 1 },
+        { "enemy": "shielder", "count": 2 },
+        { "enemy": "hacker", "count": 1 }
+      ]
+    }
+  ]
+}

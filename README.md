@@ -7,7 +7,7 @@ Gra działa w przeglądarce (TypeScript, Three.js, Rapier).
 ## Co jest w grze
 
 - **Samouczek** (`?scene=tutorial`): 11 ćwiczeń ruchu i walki, zakończonych przejściem do kryjówki.
-- **Kampania fabularna:** 13 misji (od „Maszty” do „Kamertonu”) z dialogami przez radio, celami dodatkowymi i punktami kontrolnymi. „Nocny dyżur” ma cichą fazę: patrole i kamery wykrywają gracza, a alarm zmienia przebieg misji. W „Nadajniku” bronisz trzech węzłów na dachach Bulwaru. W „Śluzie” otwierasz trzy grodzie przed końcem płukania komór. W „Kamertonie” odłączasz kapsuły w trzech skrzydłach i walczysz z dr Agatą Lind.
+- **Kampania fabularna:** 14 misji (od „Masztów” do „Palacza”) z dialogami przez radio, celami dodatkowymi i punktami kontrolnymi. „Nocny dyżur” ma cichą fazę: patrole i kamery wykrywają gracza, a alarm zmienia przebieg misji. W „Nadajniku” bronisz trzech węzłów na dachach Bulwaru. W „Śluzie” otwierasz trzy grodzie przed końcem płukania komór. W „Kamertonie” odłączasz kapsuły w trzech skrzydłach i walczysz z dr Agatą Lind. W „Palaczu” obstawiasz dwa punkty i przejmujesz rozkaz dowódcy Orbis przed wyczyszczeniem tabletu.
 - **Trzy ścieżki buildów:** Ostrze, Rezonans (moce) i Strzelec, plus hybrydy z synergiami. Dziesięć broni (m.in. pistolet, rewolwer, karabin, kusza, snajperka, broń wiązkowa i EMP) i moduły broni.
 - **Drużyna:** do dwóch towarzyszy (Nadia, Szron) w misjach i runach.
 - **Run 15–25 minut:** mapa sektora z wyborem ścieżki, pokoje walki i elit, sklep, odpoczynek, boss. Dzielnicę wybiera się na tablicy misji:

@@ -40,7 +40,9 @@ export function applyHubCampaign(
   if (layout.neonTexts) result.neonTexts = visible(layout.neonTexts);
   if (layout.decor) result.decor = visible(layout.decor);
   if (layout.npcs)
-    result.npcs = layout.npcs.map((npc) => campaignNpc(npc, completed));
+    result.npcs = layout.npcs
+      .filter((npc) => campaignVisible(npc, completed))
+      .map((npc) => campaignNpc(npc, completed));
   return result;
 }
 
@@ -77,8 +79,10 @@ export function collectCampaignMissionIds(
   layout.panels?.forEach(gate);
   layout.neonTexts?.forEach(gate);
   layout.decor?.forEach(gate);
-  for (const npc of layout.npcs ?? [])
+  for (const npc of layout.npcs ?? []) {
+    gate(npc);
     for (const { after } of npc.campaignPositions ?? []) ids.push(after);
+  }
   texts.conversations?.forEach(gate);
   for (const npc of texts.npcs) {
     for (const { after } of npc.campaignLines ?? []) ids.push(after);

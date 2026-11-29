@@ -1,0 +1,14 @@
+{
+  "id": "m14Odwrot",
+  "firstBreakS": 0,
+  "breakS": 1,
+  "maxAlive": 8,
+  "minSpawnDistance": 0,
+  "spawnPoints": [
+    { "x": 174, "y": 0, "z": 2 },
+    { "x": 182, "y": 0, "z": -3 }
+  ],
+  "waves": [
+    { "spawnIntervalS": 0.35, "groups": [{ "enemy": "assaulter", "count": 2 }] }
+  ]
+}

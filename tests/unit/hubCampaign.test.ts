@@ -18,6 +18,7 @@ import { lifeLayout, lifeTexts } from '../fixtures/hubLife';
 const M1 = 'm01-maszty';
 const M3 = 'm03-list-przewozowy';
 const M6 = 'm06-odlewnia';
+const M14 = 'm14-palacz';
 const layout = loadHubLayout(hideoutData);
 const texts = loadNpcTexts(npcTextData, layout.npcs);
 
@@ -45,9 +46,9 @@ it('id misji w polach kampanii istnieją w danych misji', () => {
   );
 });
 
-it('dane kryjówki mają wpisy dla trzech misji dema', () => {
+it('dane kryjówki mają wpisy dla misji dema i odejścia Tomasza po M14', () => {
   const ids = new Set(collectCampaignMissionIds(layout, texts));
-  expect([...ids].sort()).toEqual([M1, M3, M6].sort());
+  expect([...ids].sort()).toEqual([M1, M3, M6, M14].sort());
   const react = (mission: string): number =>
     texts.npcs.filter((npc) => npc.reactions?.afterMission?.[mission]).length;
   expect(react(M1)).toBeGreaterThanOrEqual(4);

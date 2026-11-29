@@ -543,3 +543,9 @@ Sprawdzenie mechanik w scenie `?scene=mission&mission=m12-sluza&debug=1` po odbl
 ## Zakład Kalibracji (M13)
 
 Od śluzy przez magazyn i trzy skrzydła prowadzi trasa do hali 36 × 36 m oraz wschodniej windy. Osiem wnętrz korzysta z profilu `indoorIndustrial`. Każde ma cztery podwieszane lampy i dwie przyścienne listwy. Na galerię strzelców nad zachodnim wejściem prowadzi z boku hali piętnaście stopni na wysokość 3,6 m. Sterownia hali ma osobny bieg dziesięciu stopni. Sześć kolumn osłania stanowisko K-112. Przy rozbitych kapsułach i skrzyniach poziom przekazuje sześć punktów `debrisAnchors` do Chwytu Lind. Statyczne postacie przy windzie korzystają z `objectiveNpcs`. Kontrola regeneracji danych: `node tools/levels/buildM13.mjs`.
+
+## Niecka i bocznice Hut (M14)
+
+Kanał prowadzi pod mostem na plac przepompowni. Do kładki A prowadzi dziesięć stopni po 24 cm. Za łącznikiem i suchą nastawnią otwiera się węzeł 40 × 32 m z czterema kontenerami, dwiema parami szyn i suwnicą nr 4. Na południowym skraju placu piętnaście stopni prowadzi na kładkę snajpera 3,6 m nad torami. Checkpoint po walce obejmuje cały węzeł. Przejście przez blokadę i schody prowadzi na Kamienną.
+
+Poziom korzysta z profilu `drizzleWind` i stref osłoniętych przed deszczem. Trasę, rozmieszczenie fal i dialogi ze scenariusza odtwarza `node tools/levels/buildM14.mjs`.

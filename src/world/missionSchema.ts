@@ -135,6 +135,9 @@ export const missionObjectiveSchema = z.discriminatedUnion('kind', [
     ...base,
     kind: z.literal('pickup'),
     spawnAfter: id,
+    dropAtKill: z.boolean().optional(),
+    wipeS: positive.optional(),
+    bonusWithinS: positive.optional(),
     offset: vec3Schema,
   }),
   z.object({
@@ -295,6 +298,13 @@ export const missionSchema = z
         z.discriminatedUnion('kind', [
           z.object({
             ...base,
+            kind: z.literal('pickupWithin'),
+            objective: id,
+            withinS: positive,
+            reward: bonusReward,
+          }),
+          z.object({
+            ...base,
             kind: z.literal('noHazardContact'),
             hazards: z.array(id).min(1),
             until: id,
@@ -372,6 +382,13 @@ export const missionSchema = z
     if (objectives.size !== mission.objectives.length)
       fail('Powtórzone id celu.');
     for (const objective of mission.objectives) {
+      if (
+        objective.kind === 'pickup' &&
+        objective.dropAtKill &&
+        (!mission.level ||
+          objectives.get(objective.spawnAfter)?.kind !== 'killBoss')
+      )
+        fail('Upuszczenie przy śmierci wymaga celu killBoss w misji liniowej.');
       if (objective.kind === 'shutdown' && !mission.level)
         fail('Wygaszanie wymaga poziomu liniowego.');
       if (
@@ -446,6 +463,11 @@ export const missionSchema = z
     };
     for (const key of objectives.keys()) visit(key);
     for (const b of bonuses) {
+      if (
+        b.kind === 'pickupWithin' &&
+        objectives.get(b.objective)?.kind !== 'pickup'
+      )
+        fail('Premia przejęcia wymaga celu pickup.');
       if (
         b.kind === 'noInterrupt' &&
         (new Set(b.objectives).size !== b.objectives.length ||
