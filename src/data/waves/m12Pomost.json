@@ -1,0 +1,14 @@
+{
+  "id": "m12Pomost",
+  "firstBreakS": 0,
+  "breakS": 0,
+  "maxAlive": 2,
+  "minSpawnDistance": 2,
+  "spawnPoints": [
+    { "x": 82, "y": 2.4, "z": -3 },
+    { "x": 98, "y": 2.4, "z": -3 }
+  ],
+  "waves": [
+    { "spawnIntervalS": 0.55, "groups": [{ "enemy": "gunner", "count": 2 }] }
+  ]
+}

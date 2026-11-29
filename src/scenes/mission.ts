@@ -38,7 +38,11 @@ import type {
   MissionDefinition,
   MissionObjective,
 } from '../world/missionSchema';
-import type { MissionObjectives } from '../world/missionObjectives';
+import { missionHazards } from '../world/hazards';
+import {
+  MissionCountdown,
+  type MissionObjectives,
+} from '../world/missionObjectives';
 import { WaveDirector } from '../world/waves';
 import { preserveLiteFx } from '../render/fxMode';
 import {
@@ -80,6 +84,10 @@ export class MissionScene implements Scene {
   private payloadRoom?: PayloadMissionRoom;
   private uplinkRoom?: UplinkMissionRoom;
   private terminal?: ReturnType<typeof terminalMessage>;
+  private countdown?: MissionCountdown;
+  private clockPanel?: HTMLOutputElement;
+  private failureMessage?: string;
+  private failureDialog?: HTMLDialogElement;
   private firstDown = false;
   private radio?: MissionRadio;
   private hints?: MissionHints;
@@ -225,6 +233,42 @@ export class MissionScene implements Scene {
       implants: this.snapshot.implants,
       threatLevel: this.snapshot.threatLevel,
     };
+    this.restoreCountdown();
+    const switches = definition.objectives.filter(
+      (o) => o.kind === 'interact' && o.disablesHazards?.length,
+    );
+    const hazards =
+      this.level.hazards &&
+      missionHazards(this.level.hazards, {
+        continuousLasers: this.level.continuousLasers,
+        floodActive: (p) =>
+          this.level.sections.some(
+            (s) => this.sections.has(s.id) && insideLevelZone(p, s.zone),
+          ),
+        disabled: (id) =>
+          switches.some(
+            (o) =>
+              o.kind === 'interact' &&
+              o.disablesHazards?.includes(id) &&
+              this.objectives()[o.id] === 'done',
+          ),
+        contact: (id) => {
+          for (const b of definition.bonuses ?? [])
+            if (
+              b.kind === 'noHazardContact' &&
+              b.hazards.includes(id) &&
+              !this.runtime.bonusStates[b.id]
+            )
+              this.runtime.bonusStates[b.id] = 'failed';
+        },
+        warn: (id) => {
+          const trigger = 'hazard:' + id + ':warn';
+          if (this.countdown?.running && !this.sections.has(trigger)) {
+            this.sections.add(trigger);
+            this.signal(trigger);
+          }
+        },
+      });
     const Room = this.level.payload
       ? PayloadMissionRoom
       : definition.objectives.some((o) => o.kind === 'subdue')
@@ -233,7 +277,7 @@ export class MissionScene implements Scene {
           ? UplinkMissionRoom
           : RoomScene;
     this.room = new Room(
-      { ...this.level, doors: [] },
+      { ...this.level, hazards, doors: [] },
       combat,
       {
         id: this.level.id,
@@ -328,6 +372,14 @@ export class MissionScene implements Scene {
         document.querySelector('.mission-goals') ??
         document.querySelector('.mission-hud')
       )?.append(this.chaseClock);
+    }
+    if (this.countdown && typeof document !== 'undefined') {
+      this.clockPanel = document.createElement('output');
+      this.clockPanel.dataset.countdown = '';
+      this.clockPanel.hidden = true;
+      this.clockPanel.style.cssText =
+        'font-size:1.7rem;font-variant-numeric:tabular-nums;color:#ffc177';
+      document.querySelector('.mission-goals')?.append(this.clockPanel);
     }
     this.room.resetLevelCombat(checkpoint.position, checkpoint.yawDeg);
     if (this.room instanceof UplinkMissionRoom) {
@@ -485,7 +537,17 @@ export class MissionScene implements Scene {
     }
   }
 
+  private restoreCountdown(): void {
+    if (this.definition.countdown)
+      this.countdown = new MissionCountdown(
+        this.definition.countdown,
+        (trigger) => this.signal(trigger),
+        this.snapshot.countdown,
+      );
+  }
+
   private signal(trigger: string, skipRadio = false): void {
+    this.countdown?.signal(trigger);
     if (!skipRadio) this.radio?.signal(trigger, this.objectives());
     if (this.hints && loadSettings().missionHints) this.hints.trigger(trigger);
   }
@@ -542,6 +604,9 @@ export class MissionScene implements Scene {
   /** Wyzwalacze poziomu muszą wskazywać istniejące sekcje, spotkania i punkty. */
   private validateRadio(): void {
     const known: Record<string, readonly { id: string }[]> = {
+      enterZone: this.level.radioZones ?? [],
+      hazard: this.level.hazards ?? [],
+      countdown: this.definition.countdown ? [this.definition.countdown] : [],
       enterSection: this.level.sections,
       encounter: this.level.encounters,
       checkpoint: this.level.checkpoints,
@@ -560,6 +625,9 @@ export class MissionScene implements Scene {
     for (const { trigger } of [
       ...this.definition.radio,
       ...(this.definition.hints ?? []),
+      ...(this.definition.countdown
+        ? [{ trigger: this.definition.countdown.startOn }]
+        : []),
     ]) {
       const [kind, id] = trigger.split(':');
       if (known[kind!] && !known[kind!]!.some((entry) => entry.id === id))
@@ -654,7 +722,7 @@ export class MissionScene implements Scene {
 
   private persist(): void {
     if (!this.snapshot || this.disposed) return;
-    if (!this.definition.bonuses?.length)
+    if (!this.definition.bonuses?.length && !this.countdown)
       this.snapshot.objectives = { ...this.objectives() };
     const save = structuredClone(this.snapshot);
     this.enqueue(() => this.store.saveMission!(save));
@@ -679,12 +747,13 @@ export class MissionScene implements Scene {
   private checkpoint(id: string): void {
     this.snapshot.objectives = { ...this.objectives() };
     this.snapshot.checkpointId = id;
+    this.signal(`checkpoint:${id}`);
+    if (this.countdown) this.snapshot.countdown = this.countdown.snapshot();
     this.snapshot.raisedAlarms = [...this.runtime.raisedAlarms];
     this.snapshot.bonusStates = { ...this.runtime.bonusStates };
     this.snapshot.completedEncounters = [...this.runtime.completed];
     this.persist();
     this.room?.restoreAllies();
-    this.signal(`checkpoint:${id}`);
   }
 
   private startEncounter(id: string): void {
@@ -805,12 +874,28 @@ export class MissionScene implements Scene {
       this.snapshot.raisedAlarms,
       this.snapshot.bonusStates,
     );
+    this.restoreCountdown();
+    if (this.countdown && !this.snapshot.countdown) {
+      const trigger = this.countdown.config.startOn;
+      if (trigger.startsWith('enterSection:'))
+        this.sections.delete(trigger.slice('enterSection:'.length));
+      else this.sections.delete(trigger);
+    }
     const point = this.currentCheckpoint();
-    if (this.definition.bonuses?.length)
+    if (this.definition.bonuses?.length || this.countdown)
       Object.assign(
         this.room!.objectiveModel()!.objectives,
         this.snapshot.objectives,
       );
+    if (this.countdown) {
+      const model = this.room!.objectiveModel()!;
+      for (const o of this.definition.objectives)
+        if (
+          (o.kind === 'interact' || o.kind === 'exit') &&
+          model.objectives[o.id] !== 'done'
+        )
+          delete model.progress[o.id];
+    }
     this.room!.resetLevelCombat(point.position, point.yawDeg);
     this.room!.objectiveModel()?.resetTimers();
     this.payloadRoom?.restorePayload(point.payloadDistanceM!);
@@ -831,6 +916,10 @@ export class MissionScene implements Scene {
       return;
     }
     if (this.state !== 'playing') return;
+    if (this.countdown?.step(dt)) {
+      this.failPayload('Grodzie zamknęły się — okno procedur minęło.');
+      return;
+    }
     this.snapshot.elapsedS += dt;
     this.room!.step(dt, input);
     if (this.room!.objectiveModel()?.failed) {
@@ -917,6 +1006,13 @@ export class MissionScene implements Scene {
         this.signal(`enterSection:${section.id}`);
       }
     }
+    for (const zone of this.level.radioZones ?? []) {
+      const trigger = 'enterZone:' + zone.id;
+      if (!this.sections.has(trigger) && insideLevelZone(position, zone.zone)) {
+        this.sections.add(trigger);
+        this.signal(trigger);
+      }
+    }
     const currentIndex = this.level.checkpoints.findIndex(
       (point) => point.id === this.snapshot.checkpointId,
     );
@@ -959,6 +1055,22 @@ export class MissionScene implements Scene {
     });
     this.direction?.setStatus(this.state, this.saveError);
     const model = this.room?.objectiveModel();
+    if (this.clockPanel && this.countdown) {
+      const seconds = Math.ceil(this.countdown.remainingS);
+      this.clockPanel.hidden =
+        !this.countdown.running || this.state !== 'playing';
+      this.clockPanel.textContent =
+        this.countdown.config.label +
+        ' · ' +
+        String(Math.floor(seconds / 60)).padStart(2, '0') +
+        ':' +
+        String(seconds % 60).padStart(2, '0');
+      this.clockPanel.style.opacity =
+        seconds <= this.ctx.tuning.missions.countdown.blinkS &&
+        this.countdown.remainingS % 1 < 0.5
+          ? '.45'
+          : '1';
+    }
     if (model && this.chaseClock) {
       const current = Object.entries(model.remainingS)[0];
       this.chaseClock.hidden = !current;
@@ -995,13 +1107,28 @@ export class MissionScene implements Scene {
     return this.directed;
   }
 
-  private failPayload(): void {
+  private failPayload(message = this.failureMessage): void {
+    this.failureMessage = message;
     this.state = 'failed';
     this.finishPending = false;
     // Usunięcie próby jest za wcześniejszymi zapisami i może być ponowione po błędzie.
     this.enqueue(() => this.store.clearMission!());
     void this.saving.then(() => {
-      if (!this.disposed && !this.saveError) this.navigate('?scene=hub');
+      if (this.disposed || this.saveError) return;
+      if (message && typeof document !== 'undefined') {
+        const dialog = (this.failureDialog = document.createElement('dialog'));
+        const back = document.createElement('button');
+        back.textContent = 'Wróć do kryjówki';
+        dialog.className = 'mission-debrief';
+        dialog.append(message, back);
+        document.body.append(dialog);
+        dialog.addEventListener('close', () => this.navigate('?scene=hub'), {
+          once: true,
+        });
+        back.onclick = () => dialog.close();
+        document.exitPointerLock?.();
+        dialog.showModal();
+      } else this.navigate('?scene=hub');
     });
   }
 
@@ -1144,6 +1271,26 @@ export class MissionScene implements Scene {
       );
       return 'Start misji.';
     });
+    if (this.countdown) {
+      register('countdown status', 'countdown status', () =>
+        JSON.stringify({
+          remainingS: this.countdown!.remainingS,
+          running: this.countdown!.running,
+        }),
+      );
+      register('countdown set', 'countdown set <s>', (args) => {
+        const seconds = Number(args[0]);
+        if (
+          args.length !== 1 ||
+          !Number.isFinite(seconds) ||
+          seconds < 0 ||
+          !this.countdown!.running
+        )
+          return 'Nieprawidłowy czas lub zegar zatrzymany.';
+        this.countdown!.remainingS = seconds;
+        return 'OK';
+      });
+    }
     register('checkpoint', 'checkpoint <id> — teleport i zapis', (args) => {
       const point = this.level.checkpoints.find((item) => item.id === args[0]);
       if (args.length !== 1 || !point || this.state !== 'playing')
@@ -1308,6 +1455,12 @@ export class MissionScene implements Scene {
             activeEncounters: [...this.runtime.active],
             openGates: this.runtime.openGates(this.objectives()),
             elapsedS: this.snapshot.elapsedS,
+            ...(this.countdown
+              ? {
+                  countdown: this.countdown.snapshot(),
+                  failureMessage: this.failureMessage,
+                }
+              : {}),
             chaseRemainingS: this.room?.objectiveModel()?.remainingS ?? {},
             failedObjective: this.room?.objectiveModel()?.failed ?? null,
             saveError: this.saveError,
@@ -1327,6 +1480,8 @@ export class MissionScene implements Scene {
     this.hintPanel?.dispose();
     this.direction?.dispose();
     this.chaseClock?.remove();
+    this.clockPanel?.remove();
+    this.failureDialog?.remove();
     for (const view of this.objectiveNpcs) view.dispose();
     this.terminal?.dispose();
     this.disposeSummary?.();

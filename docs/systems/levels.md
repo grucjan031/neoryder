@@ -527,3 +527,15 @@ i `pasmo-70` odradzają przy maszcie. Szybki podgląd w scenie
 ## Łączenie statyki poziomów misji
 
 Scena misji przekazuje do `RoomScene` `staticTriangleBudget = tuning.arena.batchTriangleBudget`: bryły i dekoracje tego samego materiału dzielą się przestrzennie dopiero po przekroczeniu budżetu trójkątów (jak na arenach), a nie w stałej siatce `level.staticCellSizeM`. Kadr startowy M10 spadł z 1929 do 746 wywołań rysowania, M11 z 1592 do ok. 730.
+
+## M12 — Śluza
+
+Generator `node tools/levels/buildM12.mjs` odtwarza poziom, misję i cztery fale. Trasa główna ma 260 m. Kolektor (0–24 m) otwiera się na kadzie filtracyjne (24–68), komorę A (68–116), osadnik (116–176), halę pomp B (176–236) i łącznik (236–260). Profil `indoorIndustrial` wyłącza opady. Cztery skrzynki po lewej odcinają niezależne tory. Pierwsza wiązka na wysokości 1,32 m przepuszcza kapsułę ślizgu. Druga pracuje w rytmie 3/3 s.
+
+Niecka `flood` definiuje środek dna, obrys XZ, maksymalną głębokość Y i cykl. Cykl pompy startuje po wejściu do jej sekcji. W obu komorach pompy mają 22 s bez zalewu, w tym 3 s pulsowania bursztynowych lamp, po czym 10 s zalewu. Pompy B mają przesunięcie 11 s. Podnoszenie i opadanie trwa po 0,6 s. Głębokość, fazę i licznik wejść gracza można odczytać przez `query('hazards')`. Sucha powierzchnia pokazuje resztki płynu. Odcięty laser lub pole ma `alive: false` i `phase: off`.
+
+Pełne zanurzenie stóp gracza lub wroga w obrysie odnawia `slowed`. Istniejąca definicja skaluje prędkość do 0,65 i zadaje 1 PŻ co 0,25 s. Dla dawki 12 PŻ/s niecka dokłada przez DamageSystem 2 PŻ na każdy tik, razem 8 + 4 PŻ/s przed redukcjami. Definicja statusu wyznacza dolną granicę 4 PŻ/s przy ciągłym kontakcie. Jeden kontakt trwa od wejścia do wyjścia albo opadnięcia płynu, także pod osłoną nietykalności.
+
+Między punktami (119,5; 0) i (174,5; 0) trasa po otwartej kratownicy ma około 55 m. Sucha maszynownia zawraca przy z = 85, 11 i 85 m. Jej oś ma 373 m, czyli 318 m i około 45,4 s marszu więcej przy 7 m/s. Osad pod kratownicą ma stałą głębokość 0,55 m (`offS: 0`). Maszynownia daje osłonę i odpoczynek od walki. W komorze B dolna galeria łączy terminal i poprzeczną kładkę z wejściem na górny pomost. Przewód przy suficie prowadzi od nieczynnej obudowy do zaworu po prawej.
+
+Sprawdzenie mechanik w scenie `?scene=mission&mission=m12-sluza&debug=1` po odblokowaniu M11: `tp 71 0 -90 0 0`, `countdown status`, `tp 87 3 -90 0 0`. Aby obejrzeć koniec okna, użyj `countdown set 5`; aby sprawdzić górne dojście w B, zacznij przed schodami przy (176; −6).

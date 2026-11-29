@@ -7,7 +7,7 @@ Gra działa w przeglądarce (TypeScript, Three.js, Rapier).
 ## Co jest w grze
 
 - **Samouczek** (`?scene=tutorial`): 11 ćwiczeń ruchu i walki, zakończonych przejściem do kryjówki.
-- **Kampania fabularna:** 11 misji (od „Maszty” do „Nadajnika”) z dialogami przez radio, celami dodatkowymi i punktami kontrolnymi. „Nocny dyżur” ma cichą fazę: patrole i kamery wykrywają gracza, a alarm zmienia przebieg misji. W „Nadajniku” bronisz trzech węzłów na dachach Bulwaru.
+- **Kampania fabularna:** 12 misji (od „Maszty” do „Śluzy”) z dialogami przez radio, celami dodatkowymi i punktami kontrolnymi. „Nocny dyżur” ma cichą fazę: patrole i kamery wykrywają gracza, a alarm zmienia przebieg misji. W „Nadajniku” bronisz trzech węzłów na dachach Bulwaru. W „Śluzie” otwierasz trzy grodzie przed końcem płukania komór.
 - **Trzy ścieżki buildów:** Ostrze, Rezonans (moce) i Strzelec, plus hybrydy z synergiami. Dziesięć broni (m.in. pistolet, rewolwer, karabin, kusza, snajperka, broń wiązkowa i EMP) i moduły broni.
 - **Drużyna:** do dwóch towarzyszy (Nadia, Szron) w misjach i runach.
 - **Run 15–25 minut:** mapa sektora z wyborem ścieżki, pokoje walki i elit, sklep, odpoczynek, boss. Dzielnicę wybiera się na tablicy misji:

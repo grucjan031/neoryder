@@ -1,6 +1,7 @@
 import {
   AdditiveBlending,
   BoxGeometry,
+  CanvasTexture,
   Color,
   CylinderGeometry,
   Group,
@@ -14,6 +15,7 @@ import {
   ShaderMaterial,
   Sprite,
   SpriteMaterial,
+  SRGBColorSpace,
   Vector3,
 } from 'three';
 import type { BufferGeometry, Material } from 'three';
@@ -22,6 +24,7 @@ import type { HazardState } from '../world/hazards';
 import { getMaterial } from './materials';
 import { frameStep } from './frameClock';
 import { getLiteFx } from './fxMode';
+import { batchStaticGeometry } from './staticBatch';
 
 /** Po wybuchu beczki: osmalenie podłogi, żar i dym unoszący się kilka sekund (kosmetyka). */
 interface Wreck {
@@ -60,6 +63,7 @@ interface View {
   surface?: Mesh;
   halo?: Mesh<CylinderGeometry, ShaderMaterial>;
   field?: ShaderMaterial;
+  fluid?: Mesh<PlaneGeometry, ShaderMaterial>;
 }
 
 const fieldVertex = /* glsl */ `
@@ -142,7 +146,9 @@ export class HazardView {
   readonly root = new Group();
   private readonly views = new Map<string, View>();
   private readonly geometries: BufferGeometry[] = [];
+  private floodSign?: MeshBasicMaterial;
   private readonly amber = new Color('#ffb84d');
+  private readonly beamColor: Color;
   private readonly warmWhite = new Color('#fff1d6');
   private readonly puff = puffTexture();
   /** Dym i żar wraków są poza `root` beczki, bo ten znika razem z beczką. */
@@ -154,6 +160,9 @@ export class HazardView {
   private stepS = 0;
 
   constructor(hazards: readonly Hazard[]) {
+    this.beamColor = hazards.some((h) => h.kind === 'flood')
+      ? new Color('#ff4438')
+      : this.warmWhite;
     this.wrecks.name = 'hazard-wrecks';
     // fx=lite: bez dymu, żaru i rozgrzewki ich shaderów.
     if (getLiteFx()) {
@@ -192,6 +201,81 @@ export class HazardView {
         }
         root.position.copy(hazard.position);
         view.wreck = this.makeWreck(hazard.position);
+      } else if (hazard.kind === 'flood') {
+        root.position.copy(hazard.position);
+        const material = new ShaderMaterial({
+          vertexShader: fieldVertex,
+          fragmentShader: `varying vec2 vUv;
+            uniform float uTime, uWet, uWidth;
+            uniform vec3 uTint;
+            void main() {
+              float ripple = sin(58.*vUv.x + 4.*sin(9.*vUv.y-uTime) + uTime);
+              float across = abs(vUv.y - .5) * uWidth;
+              float drain = 1. - smoothstep(.18, .23, across);
+              vec3 tint = mix(vec3(.36,.53,.34), uTint, uWet);
+              gl_FragColor = vec4(tint*(1.+.07*ripple),mix(.32*drain,.55,uWet));
+              #include <colorspace_fragment>
+            }`,
+          uniforms: {
+            uTime: { value: 0 },
+            uWet: { value: 0 },
+            uWidth: { value: hazard.size.z },
+            uTint: { value: new Color('#9dff7a') },
+          },
+          transparent: true,
+          depthWrite: false,
+        });
+        const geometry = new PlaneGeometry(hazard.size.x, hazard.size.z);
+        this.geometries.push(geometry);
+        view.fluid = new Mesh(geometry, material);
+        view.fluid.rotation.x = -Math.PI / 2;
+        root.add(view.fluid);
+        if (typeof document !== 'undefined') {
+          if (!this.floodSign) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 512;
+            canvas.height = 96;
+            const ctx = canvas.getContext('2d');
+            if (ctx) {
+              ctx.fillStyle = '#342a1e';
+              ctx.fillRect(0, 0, 512, 96);
+              ctx.fillStyle = '#ffcf85';
+              ctx.font = 'bold 58px sans-serif';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText('STERYLIZACJA', 256, 48);
+              const map = new CanvasTexture(canvas);
+              map.colorSpace = SRGBColorSpace;
+              this.floodSign = new MeshBasicMaterial({ map });
+            }
+          }
+          if (this.floodSign) {
+            const label = mesh(new PlaneGeometry(2.8, 0.525), this.floodSign);
+            label.rotation.y = -Math.PI / 2;
+            label.position.set(
+              -hazard.size.x / 2 + 0.43,
+              hazard.size.y + 3.42,
+              hazard.size.z * 0.36,
+            );
+          }
+        }
+        for (const end of [-1, 1]) {
+          const { x, z } = hazard.size;
+          const stripes = getMaterial('hazard_stripes_worn');
+          const sill = mesh(new BoxGeometry(0.2, 0.15, z), stripes);
+          sill.position.set(end * (x / 2 - 0.1), 0.075, 0);
+          const rim = mesh(new BoxGeometry(x - 0.4, 0.15, 0.2), stripes);
+          rim.position.set(0, 0.075, end * (z / 2 - 0.1));
+          const lamp = mesh(new BoxGeometry(0.7, 0.2, 0.22));
+          lamp.position.set(
+            end * (hazard.size.x / 2 - 0.5),
+            hazard.size.y + 3,
+            hazard.size.z * 0.36,
+          );
+        }
+        const merged = new Set<BufferGeometry>();
+        batchStaticGeometry(root, merged);
+        this.geometries.push(...merged);
       } else if (hazard.kind === 'electric_field') {
         const { x, z } = hazard.size;
         root.position.set(
@@ -260,8 +344,11 @@ export class HazardView {
           vertexShader: beamVertex,
           fragmentShader: beamFragment,
           uniforms: {
-            uAmber: { value: this.amber },
-            uWhite: { value: this.warmWhite },
+            uAmber: {
+              value:
+                this.beamColor === this.warmWhite ? this.amber : this.beamColor,
+            },
+            uWhite: { value: this.beamColor },
             uTime: { value: 0 },
             uLength: { value: length },
             uIntensity: { value: 0 },
@@ -419,6 +506,16 @@ export class HazardView {
         continue;
       }
       const wave = 0.5 + 0.5 * Math.sin(state.phaseT * Math.PI * 12);
+      if (view.fluid) {
+        const depth = state.fluidDepth ?? 0;
+        view.fluid.position.y = depth > 0 ? depth : -0.02;
+        view.fluid.material.uniforms.uTime!.value = time;
+        view.fluid.material.uniforms.uWet!.value = Math.min(1, depth * 6);
+        view.glow.color
+          .copy(this.amber)
+          .multiplyScalar(state.phase === 'warn' ? 0.8 + 2 * wave : 0.52);
+        continue;
+      }
       if (view.field) {
         view.field.uniforms.uTime!.value = time;
         view.field.uniforms.uIntensity!.value =
@@ -446,7 +543,7 @@ export class HazardView {
             ? 0.3 + wave * 0.7
             : 1.2;
       view.glow.color
-        .copy(state.phase === 'on' ? this.warmWhite : this.amber)
+        .copy(state.phase === 'on' ? this.beamColor : this.amber)
         .multiplyScalar(intensity);
       view.glow.userData.bloom = state.phase !== 'off';
       if (view.halo) {
@@ -479,6 +576,8 @@ export class HazardView {
     for (const geometry of this.geometries) geometry.dispose();
     this.geometries.length = 0;
     this.puff.dispose();
+    this.floodSign?.map?.dispose();
+    this.floodSign?.dispose();
     for (const view of this.views.values()) {
       if (view.wreck) {
         view.wreck.scorch.material.dispose();
@@ -488,6 +587,7 @@ export class HazardView {
       view.glow.dispose();
       view.halo?.material.dispose();
       view.field?.dispose();
+      view.fluid?.material.dispose();
     }
     this.views.clear();
   }

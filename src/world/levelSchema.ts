@@ -47,6 +47,8 @@ export const levelSchema = z
   .extend({
     objectiveOrder: z.array(id).min(1),
     objectivePositions: z.record(id, vec3Schema),
+    continuousLasers: z.array(id).optional(),
+    radioZones: z.array(z.object({ id, zone: levelZoneSchema })).optional(),
     terminalMessage: z.object({ position: vec3Schema, text: id }).optional(),
     /** Dodatkowy warunek celu, np. osłona musi zginąć przed zabraniem karty. */
     objectiveAfter: z
@@ -148,6 +150,10 @@ export const levelSchema = z
         });
     };
     checkUnique(level.objectiveOrder, 'objectiveOrder');
+    checkUnique(
+      (level.radioZones ?? []).map((z) => z.id),
+      'radioZones',
+    );
     for (const key of [
       'sections',
       'encounters',
@@ -267,6 +273,20 @@ export function loadLevel(
   waves: ReadonlyMap<string, WavesDefinition>,
 ): LevelDefinition {
   const level = levelSchema.parse(data);
+  const hazards = new Map(level.hazards?.map((h) => [h.id, h.kind]));
+  for (const id of level.continuousLasers ?? [])
+    if (hazards.get(id) !== 'laser_gate')
+      throw new Error('Nieznany laser ciągły: ' + id);
+  for (const o of mission.objectives)
+    if (o.kind === 'interact')
+      for (const id of o.disablesHazards ?? [])
+        if (!['laser_gate', 'electric_field'].includes(hazards.get(id) ?? ''))
+          throw new Error('Nieznane odcięcie: ' + id);
+  for (const b of mission.bonuses ?? [])
+    if (b.kind === 'noHazardContact')
+      for (const id of b.hazards)
+        if (hazards.get(id) !== 'flood')
+          throw new Error('Nieznana niecka: ' + id);
   for (const point of level.checkpoints) {
     const threshold = point.uplinkCheckpoint;
     if (!threshold) continue;

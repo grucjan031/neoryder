@@ -392,3 +392,11 @@ W M01 osłona trzeciego masztu osiąga średnio 114,0% HP, czyli 1,50× średnie
 misji. Największy wzrost między kolejnymi starciami poza finałami wynosi 1,98×
 (M02, od kordonu do rampy). Wyjątkiem powyżej 2,2× jest końcowy pościg M03
 po ostatniej turze obrony terminala (3,0×).
+
+## M12 — Śluza
+
+Po „Nadajniku” Kurier wchodzi pod Taras. Okno procedur trwa 600 sekund symulacji od wejścia do komory A do ukończenia `grodz-3`. Pauza zatrzymuje zegar. HUD pokazuje minuty i sekundy, a ostatnie 30 s sygnalizuje miganiem. Wolan wywołuje progi 120, 60 i 30 s. Po wygaśnięciu okna gra usuwa próbę, wyświetla komunikat o zamknięciu grodzi i umożliwia powrót do kryjówki. Debug udostępnia `countdown status` oraz `countdown set <sekundy>` w czasie działania zegara.
+
+Po starcie są cztery punkty kontrolne: przed komorą A, po pierwszym zaworze, przed komorą B oraz po trzecim zaworze. Zapisują stan celów, premii i pozostały czas. Pole zegara jest opcjonalne w obecnej wersji zapisu. Odcięcia skrzynek wynikają z odtworzonych celów. Strefa radiowa przy pustej obudowie uruchamia rozmowę o przeniesieniu zaworu.
+
+Trzy zawory wymagają po 2 s interakcji w kolejności. Zamek serwisowy wymaga 3 s, potem Kurier wycofuje się do wyjścia przy wejściu do łącznika. Pierwsze ukończenie daje 95 Danych i 1 Rdzeń oprócz zwykłej nagrody zwycięstwa. Trzeci zawór rozlicza dodatkowe 20 Danych za terminal i 1 Rdzeń za przejście komór A oraz B bez kontaktu z płynem. Osadnik nie uczestniczy w tej premii.

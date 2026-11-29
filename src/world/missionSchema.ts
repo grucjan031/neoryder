@@ -38,7 +38,7 @@ export type RadioPriority = (typeof RADIO_PRIORITIES)[number];
  * misji liniowej (id sekcji, spotkania i punktu kontrolnego poziomu).
  */
 export const RADIO_TRIGGER =
-  /^(runStart|objectivesDone|payload:attacked|uplink:[^:\s]+:(up|down)|boss:phase:[23]|boss:defeated|alarm:[^:\s]+|bonus:[^:\s]+:done|enterNode:[1-9]\d*|enterSection:[^:\s]+|encounter:[^:\s]+:(started|done)|checkpoint:[^:\s]+|objective:[^:]+:(started|done|paused|progress:(100|[1-9]?\d)))$/;
+  /^(runStart|countdown:[^:\s]+:(started|stopped|[1-9]\d*)|hazard:[^:\s]+:warn|enterZone:[^:\s]+|objectivesDone|payload:attacked|uplink:[^:\s]+:(up|down)|boss:phase:[23]|boss:defeated|alarm:[^:\s]+|bonus:[^:\s]+:done|enterNode:[1-9]\d*|enterSection:[^:\s]+|encounter:[^:\s]+:(started|done)|checkpoint:[^:\s]+|objective:[^:]+:(started|done|paused|progress:(100|[1-9]?\d)))$/;
 const hintEvents = [
   'player_jumped',
   'dash_used',
@@ -122,6 +122,7 @@ export const missionObjectiveSchema = z.discriminatedUnion('kind', [
   z.object({
     ...base,
     kind: z.literal('interact'),
+    disablesHazards: z.array(id).min(1).optional(),
     optional: z.boolean().optional(),
     position: vec3Schema,
     holdS: positive,
@@ -238,9 +239,25 @@ export const missionSchema = z
         lines: z.array(dialogueLineSchema).min(1),
       }),
     ),
+    countdown: z
+      .object({
+        ...base,
+        startOn: id.regex(RADIO_TRIGGER),
+        stopOn: id,
+        limitS: positive,
+        warnAtS: z.array(z.number().int().positive()),
+      })
+      .optional(),
     bonuses: z
       .array(
         z.discriminatedUnion('kind', [
+          z.object({
+            ...base,
+            kind: z.literal('noHazardContact'),
+            hazards: z.array(id).min(1),
+            until: id,
+            reward: bonusReward,
+          }),
           z.object({
             ...base,
             kind: z.literal('noAlarm'),
@@ -287,6 +304,15 @@ export const missionSchema = z
         (!mission.level || !objectives.has(line.beforeObjective))
       )
         fail('Nieznany warunek radia.');
+    const clock = mission.countdown;
+    if (
+      clock &&
+      (!mission.level ||
+        !objectives.has(clock.stopOn) ||
+        clock.warnAtS.some((s) => s >= clock.limitS) ||
+        new Set(clock.warnAtS).size !== clock.warnAtS.length)
+    )
+      fail('Nieprawidłowa konfiguracja zegara.');
     const bonuses = mission.bonuses ?? [];
     if (
       new Set(bonuses.map((b) => b.id)).size !== bonuses.length ||
