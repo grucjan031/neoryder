@@ -211,3 +211,20 @@ it('afterMission bez victory też kwalifikuje NPC do reakcji', () => {
   );
   expect(plain.isPending('kid')).toBe(false);
 });
+
+it('po każdym etapie kampanii rozmowy prowadzą tylko obecni NPC', () => {
+  const ids = [...missionDefinitions.keys()];
+  for (let n = 0; n <= ids.length; n++) {
+    const completed = new Set(ids.slice(0, n));
+    const present = new Set(
+      (applyHubCampaign(layout, completed).npcs ?? []).map((npc) => npc.id),
+    );
+    for (const conversation of applyCampaignTexts(texts, completed)
+      .conversations ?? [])
+      for (const id of conversation.npcs)
+        expect(
+          present.has(id),
+          `${conversation.id}: ${id} po ${ids[n - 1] ?? 'starcie'}`,
+        ).toBe(true);
+  }
+});

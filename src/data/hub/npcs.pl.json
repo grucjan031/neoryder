@@ -1375,6 +1375,7 @@
     },
     {
       "id": "tomasz_nina_first_settlers",
+      "until": "m14-palacz",
       "npcs": ["tomasz", "nina"],
       "lines": [
         {
@@ -1507,6 +1508,7 @@
     },
     {
       "id": "tomasz_nina_missing_wall",
+      "until": "m14-palacz",
       "npcs": ["tomasz", "nina"],
       "lines": [
         {
