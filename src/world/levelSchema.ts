@@ -109,6 +109,7 @@ export const levelSchema = z
         saboteurs: z.number().int().nonnegative().optional(),
         spawnPoints: wavesSchema.shape.spawnPoints,
         spawnHeightM: z.number().finite().optional(),
+        deployment: z.record(id, z.array(vec3Schema).nonempty()).optional(),
         after: dependency.optional(),
         reinforcementFor: id.optional(),
         /** Spotkanie z bossem: jego ukończenie kończy wskazany cel `killBoss`. */
@@ -453,6 +454,9 @@ export function loadLevel(
       ),
       ...level.checkpoints.map((point) => point.position),
       ...level.encounters.flatMap((encounter) => encounter.spawnPoints),
+      ...level.encounters.flatMap((e) =>
+        Object.values(e.deployment ?? {}).flat(),
+      ),
       ...level.encounters.flatMap(
         (encounter) =>
           encounter.stealth?.patrols?.flatMap((patrol) => patrol.points) ?? [],

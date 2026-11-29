@@ -66,7 +66,11 @@ export class MissionView {
     for (const objective of model.mission.objectives.filter((o) =>
       model.ids.includes(o.id),
     )) {
-      const position = model.position(objective);
+      const position =
+        model.position(objective) ??
+        (objective.kind === 'pickup' && objective.dropAtKill
+          ? objective.offset
+          : null);
       if (!position) continue;
       const object = new Group();
       object.position.set(position.x, position.y, position.z);
@@ -110,6 +114,17 @@ export class MissionView {
         cube(0, 3.02, 0, 0.6, 0.08, 0.6);
         lamp = cube(0, 3.24, 0, 0.46, 0.36, 0.46, this.red, true);
         cube(0, 3.46, 0, 0.6, 0.08, 0.6);
+      } else if (objective.kind === 'pickup' && objective.wipeS) {
+        cube(0, 0.04, 0, 0.54, 0.08, 0.36, this.serverMetal);
+        cube(0, 0.085, 0, 0.44, 0.012, 0.27, this.white);
+        lamp = cube(0.2, 0.097, 0, 0.035, 0.012, 0.22, this.red, true);
+      } else if (
+        objective.kind === 'interact' &&
+        objective.id.startsWith('przekaznik-')
+      ) {
+        cube(0, 0.55, 0, 0.12, 1.1, 0.12);
+        cube(0, 1.2, 0, 0.48, 0.45, 0.27, this.serverMetal);
+        cube(0, 1.3, 0.14, 0.21, 0.035, 0.02, this.amber);
       } else if (objective.kind === 'pickup') {
         cube(0, 0.3, 0, 0.6, 0.4, 0.4, this.white);
         cube(0, 0.51, 0, 0.4, 0.02, 0.12, this.metal);
@@ -330,6 +345,21 @@ export class MissionView {
         leds.mesh.instanceColor!.needsUpdate = true;
       }
       const fuse = this.model.fuses[objective.id];
+      if (objective.kind === 'pickup' && objective.wipeS && view.lamp) {
+        const wipe = this.model.wipe;
+        view.object.visible = wipe?.id === objective.id;
+        view.bar.visible = false;
+        if (wipe && view.object.visible) {
+          view.object.position.copy(wipe.position);
+          const config = tuning.missions.tablet;
+          const hz =
+            objective.wipeS - wipe.elapsedS < config.blinkBelowS
+              ? config.urgentPulseHz
+              : config.pulseHz;
+          view.lamp.visible = Math.cos(wipe.elapsedS * hz * 2 * Math.PI) >= 0;
+        }
+        continue;
+      }
       if (view.lamp) {
         const config = tuning.mission;
         const frequency =

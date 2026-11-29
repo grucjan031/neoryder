@@ -406,3 +406,11 @@ Trzy zawory wymagają po 2 s interakcji w kolejności. Zamek serwisowy wymaga 3 
 Po ukończeniu Śluzy gracz wgrywa skrypt w trzech skrzydłach. Interakcję trzeba przytrzymać nieprzerwanie przez 2,5 s. Potem 15-sekundowa stabilizacja działa również po odejściu. Sekunda nieprzerwanej obecności jednego wroga w promieniu 2,5 m cofa postęp o połowę. Wygaszanie wznawia się po oczyszczeniu stanowiska. Kapsuły przechodzą na zieleń, a pobliscy wrogowie (25 m) otrzymują przez 20 s mnożnik `damageTaken` ×1,5. Przerwania zapisują się w próbie, również przed następnym checkpointem.
 
 Za Lind, dokumenty i ewakuację przysługuje 140 Danych i 2 Rdzenie pierwszego ukończenia. Rejestr ze sterowni przed pokonaniem Lind dodaje 25 Danych. Trzy wygaszenia bez przerwania dodają 1 Rdzeń. Ukończenie ustawia planszę aktu III. Polecenia debug to `shutdown status`, `shutdown interrupt <id>` i `shutdown done <id>`. Polecenie `mission hala` wygasza pozostałe skrzydła i przenosi do punktu przed halą.
+
+## M14 „Palacz”
+
+M13 wyświetla planszę aktu III. M14 otwiera się po „Kamertonie”. Przekaźnik przy bramie wymaga 1,5 s, po czym na kładce zaczyna działać 30-sekundowy cel `defend` z promieniem 6,25 m obejmującym także schody. Przy 30% postępu pojawia się jeden dron obserwacyjny. Skanuje plac i podejmuje walkę po wykryciu gracza. Bajt odzywa się przy 66%. Rozbrojenie czujnika przed końcem czuwania daje 20 Danych.
+
+Impuls na rozjeździe uruchamia dwie fale zasadzki. Po ich odparciu przychodzi dowódca z eskortą. Od śmierci dowódcy gracz ma 20 s na podniesienie tabletu i 10 s na zdobycie dodatkowego Rdzenia. Zegar zatrzymuje się po przejęciu. Pierwsze ukończenie daje 145 Danych i 2 Rdzenie. Tomasz opuszcza peron B. Symulacja ucieczki dowódcy pozostaje w backlogu.
+
+Do sprawdzenia na scenie `?scene=mission&mission=m14-palacz&debug=1` służą `tablet status`, `tablet drop` i `tablet wipe <s>`. Ostatnia komenda ustawia czas pozostały do wyczyszczenia.

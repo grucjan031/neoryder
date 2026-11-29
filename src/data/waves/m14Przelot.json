@@ -1,0 +1,11 @@
+{
+  "id": "m14Przelot",
+  "firstBreakS": 0,
+  "breakS": 1,
+  "maxAlive": 8,
+  "minSpawnDistance": 0,
+  "spawnPoints": [{ "x": 63, "y": 0, "z": -3 }],
+  "waves": [
+    { "spawnIntervalS": 0.35, "groups": [{ "enemy": "drone", "count": 1 }] }
+  ]
+}

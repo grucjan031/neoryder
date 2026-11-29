@@ -105,6 +105,7 @@ export const tuning = {
     },
   },
   missions: {
+    tablet: { blinkBelowS: 5, pulseHz: 1, urgentPulseHz: 4 },
     shutdown: { suppressDamageMult: 1.5 },
     countdown: { blinkS: 30 },
     uplink: {

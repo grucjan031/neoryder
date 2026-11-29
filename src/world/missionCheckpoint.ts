@@ -22,6 +22,13 @@ export const missionCheckpointSchema = z.object({
     })
     .optional(),
   elapsedS: z.number().finite().nonnegative(),
+  wipe: z
+    .object({
+      id: z.string(),
+      position: z.object({ x: z.number(), y: z.number(), z: z.number() }),
+      elapsedS: z.number().finite().nonnegative(),
+    })
+    .optional(),
   kills: z.number().int().nonnegative().optional(),
   completed: z.boolean(),
   loadout: savedLoadoutSchema,

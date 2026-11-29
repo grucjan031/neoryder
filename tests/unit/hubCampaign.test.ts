@@ -18,6 +18,7 @@ import { lifeLayout, lifeTexts } from '../fixtures/hubLife';
 const M1 = 'm01-maszty';
 const M3 = 'm03-list-przewozowy';
 const M6 = 'm06-odlewnia';
+const M14 = 'm14-palacz';
 const layout = loadHubLayout(hideoutData);
 const texts = loadNpcTexts(npcTextData, layout.npcs);
 
@@ -45,9 +46,9 @@ it('id misji w polach kampanii istnieją w danych misji', () => {
   );
 });
 
-it('dane kryjówki mają wpisy dla trzech misji dema', () => {
+it('dane kryjówki mają wpisy dla misji dema i odejścia Tomasza po M14', () => {
   const ids = new Set(collectCampaignMissionIds(layout, texts));
-  expect([...ids].sort()).toEqual([M1, M3, M6].sort());
+  expect([...ids].sort()).toEqual([M1, M3, M6, M14].sort());
   const react = (mission: string): number =>
     texts.npcs.filter((npc) => npc.reactions?.afterMission?.[mission]).length;
   expect(react(M1)).toBeGreaterThanOrEqual(4);
@@ -209,4 +210,21 @@ it('afterMission bez victory też kwalifikuje NPC do reakcji', () => {
     l.playerSpawn,
   );
   expect(plain.isPending('kid')).toBe(false);
+});
+
+it('po każdym etapie kampanii rozmowy prowadzą tylko obecni NPC', () => {
+  const ids = [...missionDefinitions.keys()];
+  for (let n = 0; n <= ids.length; n++) {
+    const completed = new Set(ids.slice(0, n));
+    const present = new Set(
+      (applyHubCampaign(layout, completed).npcs ?? []).map((npc) => npc.id),
+    );
+    for (const conversation of applyCampaignTexts(texts, completed)
+      .conversations ?? [])
+      for (const id of conversation.npcs)
+        expect(
+          present.has(id),
+          `${conversation.id}: ${id} po ${ids[n - 1] ?? 'starcie'}`,
+        ).toBe(true);
+  }
 });

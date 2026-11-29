@@ -1,0 +1,84 @@
+{
+  "id": "orbisStrikeLead",
+  "kind": "boss",
+  "grabbable": false,
+  "maxHealth": 685,
+  "attackRange": 20,
+  "model": "enemy_sniper",
+  "moveSpeed": 4.6,
+  "turnRateDegS": 360,
+  "telegraphS": 0.4,
+  "swingActiveS": 0.12,
+  "recoveryS": 0.6,
+  "cooldownS": 2.4,
+  "damage": 15,
+  "knockbackResist": 0.7,
+  "stunOnHeavyS": 0.6,
+  "repathJitter": 0.15,
+  "body": {
+    "locomotionScale": 0.7,
+    "height": 1.926,
+    "halfHeight": 0.3745,
+    "radius": 0.321,
+    "centerY": 1.1235,
+    "headY": 1.7655,
+    "headRadius": 0.2354,
+    "headMultiplier": 1.5,
+    "controllerOffset": 0.02,
+    "knockbackDamping": 8,
+    "attackHalfWidth": 0.5885,
+    "attackHalfHeight": 0.6955
+  },
+  "animation": {
+    "strideM": 1.8,
+    "clipStrideM": {
+      "Walk_Loop": 1.692,
+      "Jog_Fwd_Loop": 5.532
+    },
+    "walkAngle": 0.5,
+    "telegraphAngle": -2.4,
+    "swingAngle": 1.2,
+    "elbowAngle": -1,
+    "stunAngle": 0.3,
+    "pulseHz": 6,
+    "pulseScale": 0.4,
+    "aimAngle": -1.5707963267948966
+  },
+  "boss": {
+    "name": "Dowódca oddziału uderzeniowego Orbis",
+    "modelScale": 1.07,
+    "counterOnReflect": true,
+    "muzzle": {
+      "x": -0.2675,
+      "y": 1.5408,
+      "z": 1.3589
+    },
+    "phases": [
+      {
+        "hpThreshold": 1,
+        "patterns": [
+          {
+            "kind": "fan",
+            "telegraphS": 0.85,
+            "recoveryS": 0.65,
+            "cooldownS": 0.8,
+            "damage": 12,
+            "projectileCount": 3,
+            "spreadDeg": 18,
+            "projectileSpeed": 12,
+            "projectileLifetimeS": 4
+          },
+          {
+            "kind": "gridHack",
+            "telegraphS": 1.35,
+            "recoveryS": 0.9,
+            "cooldownS": 1.1,
+            "damage": 4,
+            "radiusM": 2.6,
+            "jamS": 2.2
+          }
+        ]
+      }
+    ]
+  }
+}

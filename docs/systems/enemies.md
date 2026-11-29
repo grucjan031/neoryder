@@ -872,3 +872,7 @@ Scena `?scene=boss-test&boss=lind` zawiera sześć kolumn i cztery stanowiska ap
 | Rozstrojenie | W trzeciej fazie po dwóch wykonanych wzorcach pojawiają się drgawki na 1,5–2 s i mnożnik obrażeń ×1,75. Pchnięcie i Chwyt mają odnowienia 0,5 i 0,6 s oraz odchylenia do ±42° i ±8°. Bariera wytrzymuje jedno frontalne trafienie lub 1,5 s.                                                                                                             |
 
 Po pokonaniu Lind pozostaje na arenie z wyłączoną kolizją i implantem. Własny model `enemy_lind` korzysta z potoku Helixy i klipów manekina CC0.
+
+## Dowódca oddziału uderzeniowego Orbis
+
+`orbisStrikeLead` ma 685 HP i prędkość ruchu 4,6 m/s. Używa modelu `enemy_sniper` w skali 1,07. W jednej fazie przeplata wachlarz trzech pocisków z zakłóceniem `gridHack`. W „Palaczu” towarzyszy mu dwóch tarczowników i dwóch hakerów. Miejsce jego śmierci wyznacza pozycję tabletu.

@@ -2798,3 +2798,9 @@ Pchnięcie przekazuje kierunek i impuls przez `DamageInfo.dir/knockback`. Scena 
 Cel liniowy `shutdown` przyjmuje pozycję, czasy `holdS`, `stabilizeS`, `interruptS`, `suppressS`, promienie `interruptRadiusM`, `suppressRadiusM`, ułamek `interruptPenalty`, zależności i opcjonalne progi fal. Zgłasza `objective:<id>:started|interrupted|done`. Przerwanie przekreśla premię `noInterrupt` dla wskazanych konsol. Poziom przekazuje bossowi punkty `debrisAnchors`.
 
 Opcjonalne `shutdown.capsules` zawiera pozycje lampek przy skroniach więźniów. Wartość `shutdownInterruptions` checkpointu liczy przejęcia według id stanowiska. Kwestie Lind w JSON mają `speaker: "lind"`. Przy ładowaniu schematu wspólne słowniki prezentacji otrzymują podpis „Dr Agata Lind” i inicjały „AL”. Karta radia i odprawy zachowuje identyfikator `lind` także po podziale dłuższej kwestii na strony.
+
+## M14 — tablet dowódcy
+
+Cel `pickup` przyjmuje opcjonalne pola `dropAtKill`, `wipeS` i `bonusWithinS`. Śmierć bossa wskazanego przez `spawnAfter` przekazuje pozycję do symulacji celów. Checkpoint przechowuje pole `wipe` z ID, pozycją i czasem od upuszczenia. Upłynięcie limitu kończy misję komunikatem „Tablet wyczyszczony”. Premia `pickupWithin` porównuje czas podniesienia z progiem `withinS` włącznie.
+
+Opcjonalne `encounter.deployment` przypisuje archetypowi listę stanowisk startowych ze współrzędną stóp. Kolejne udane spawny tego archetypu zajmują kolejne stanowiska cyklicznie. Pole `bossFor` wskazuje ID celu misji. Definicja fali określa archetyp bossa. Pole `until` w danych NPC kryjówki ukrywa postać po ukończeniu wskazanej misji.

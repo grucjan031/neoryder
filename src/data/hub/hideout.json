@@ -11037,6 +11037,7 @@
     },
     {
       "id": "tomasz",
+      "until": "m14-palacz",
       "position": { "x": -11.25, "z": 22.95, "y": 0 },
       "rotationDeg": 139,
       "animation": "Sitting_Idle_Loop",

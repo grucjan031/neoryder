@@ -224,6 +224,7 @@ export type NpcRoute = z.infer<typeof npcRouteSchema>;
  */
 export const hubNpcSchema = z
   .object({
+    until: campaignGateFields.until,
     id: z.string().regex(/^[a-z0-9_]+$/),
     position: z.object({ x: finite, y: finite.optional(), z: finite }),
     rotationDeg: finite,

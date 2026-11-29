@@ -942,6 +942,7 @@
     },
     {
       "id": "tomasz_rudy_barrel",
+      "until": "m14-palacz",
       "npcs": ["tomasz", "rudy"],
       "lines": [
         {
@@ -1145,6 +1146,7 @@
     },
     {
       "id": "tomasz_nina_dance",
+      "until": "m14-palacz",
       "npcs": ["tomasz", "nina"],
       "lines": [
         {
@@ -1304,6 +1306,7 @@
     },
     {
       "id": "mira_tomasz_tarcze",
+      "until": "m14-palacz",
       "npcs": ["mira", "tomasz"],
       "after": "m03-list-przewozowy",
       "lines": [
@@ -1372,6 +1375,7 @@
     },
     {
       "id": "tomasz_nina_first_settlers",
+      "until": "m14-palacz",
       "npcs": ["tomasz", "nina"],
       "lines": [
         {
@@ -1504,6 +1508,7 @@
     },
     {
       "id": "tomasz_nina_missing_wall",
+      "until": "m14-palacz",
       "npcs": ["tomasz", "nina"],
       "lines": [
         {
