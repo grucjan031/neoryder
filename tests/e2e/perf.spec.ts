@@ -20,6 +20,11 @@ test('perf: arena pod obciążeniem', async ({ page }, testInfo) => {
       timeout: LOAD_TIMEOUT,
     })
     .toBe('arena');
+  // Przerwa przed pierwszą falą trwa 4 s symulacji; przy renderze programowym
+  // (swiftshader) to blisko minuty, więc test od razu przechodzi do fali 1.
+  expect(await page.evaluate(() => window.__neoryder!.command('wave 1'))).toBe(
+    'Fala 1.',
+  );
   await expect
     .poll(() => page.evaluate(() => window.__neoryder?.query('phase')), {
       timeout: SIM_TIMEOUT,
