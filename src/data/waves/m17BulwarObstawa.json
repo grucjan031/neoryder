@@ -1,0 +1,22 @@
+{
+  "id": "m17BulwarObstawa",
+  "firstBreakS": 0,
+  "breakS": 1,
+  "maxAlive": 8,
+  "minSpawnDistance": 0,
+  "spawnPoints": [
+    { "x": -1, "y": 3, "z": -49 },
+    { "x": 1, "y": 3, "z": -52 },
+    { "x": 0, "y": 3, "z": -50 }
+  ],
+  "waves": [
+    {
+      "spawnIntervalS": 0.28,
+      "groups": [
+        { "enemy": "sniper", "count": 2 },
+        { "enemy": "hacker", "count": 2 },
+        { "enemy": "drone", "count": 1 }
+      ]
+    }
+  ]
+}

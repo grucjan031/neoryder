@@ -1,0 +1,11 @@
+{
+  "id": "m17HutyElita",
+  "firstBreakS": 0,
+  "breakS": 1,
+  "maxAlive": 8,
+  "minSpawnDistance": 0,
+  "spawnPoints": [{ "x": 52, "y": 0, "z": 0 }],
+  "waves": [
+    { "spawnIntervalS": 0.28, "groups": [{ "enemy": "executor", "count": 1 }] }
+  ]
+}

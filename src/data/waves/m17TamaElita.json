@@ -1,0 +1,11 @@
+{
+  "id": "m17TamaElita",
+  "firstBreakS": 0,
+  "breakS": 1,
+  "maxAlive": 8,
+  "minSpawnDistance": 0,
+  "spawnPoints": [{ "x": 0, "y": -3, "z": 49 }],
+  "waves": [
+    { "spawnIntervalS": 0.28, "groups": [{ "enemy": "executor", "count": 1 }] }
+  ]
+}
