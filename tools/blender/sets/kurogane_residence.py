@@ -20,7 +20,8 @@ from kurogane_lab import (
 )
 from kurogane_office import controls
 from construction_power import surface
-from mathutils import Matrix
+from mathutils import Euler, Matrix
+import bmesh
 
 WOOD, FELT, LEAF, STONE = "mat_wood", "mat_fabric", "mat_paint", "mat_concrete"
 RADAR, AUDIO = "mat_screen_res_radar", "mat_screen_res_audio_wave"
@@ -85,6 +86,114 @@ def cabinet_frame(r, w, h, d, back=True):
         slab(r, "cabinet_cap", 0, y-.07, 0, w, .14, d, .035, ENAMEL)
     if back:
         box(r, "recessed_back", 0, h/2, -d/2+.025, w-.20, h-.20, .05, DARK)
+
+
+def shell(r, name, levels, mat, sides=8, at=(0, 0, 0), rot=(0, 0, 0), outline=None):
+    """Zamknięty loft przekrojów (y, rx, rz[, dz[, dx]]) w układzie lokalnym.
+
+    `rot` to kąty XYZ w stopniach wokół punktu `at`; pozwala pochylić poduchy i kończyny."""
+    m = Matrix.Translation(Vector(at)) @ Euler([math.radians(a) for a in rot], "XYZ").to_matrix().to_4x4()
+    unit = outline or [(math.cos(math.tau*i/sides), math.sin(math.tau*i/sides)) for i in range(sides)]
+    rings = []
+    for level in levels:
+        y, rx, rz = level[:3]
+        dz = level[3] if len(level) > 3 else 0
+        dx = level[4] if len(level) > 4 else 0
+        rings.append([tuple(m @ Vector((dx+rx*u, y, dz+rz*v))) for u, v in unit])
+    return ba._city_hull(r, name, rings, mat)
+
+
+def squircle(n=8, p=3.0):
+    """Zaokrąglony prostokąt jednostkowy: boki prawie płaskie, narożniki miękkie."""
+    points = []
+    for i in range(n):
+        a = math.tau*(i+.5)/n
+        c, s = math.cos(a), math.sin(a)
+        points.append((math.copysign(abs(c)**(2/p), c), math.copysign(abs(s)**(2/p), s)))
+    return points
+
+
+def pillow(r, name, w, h, d, mat, at, rot=(0, 0, 0), n=8, crown=.80, p=5.5):
+    """Wypukła poducha leżąca na `at` (środek spodu): baryłkowe boki i niższa, węższa korona."""
+    levels = [(0, w/2*.93, d/2*.93), (h*.32, w/2, d/2), (h*.80, w/2*.96, d/2*.96), (h, w/2*crown, d/2*crown)]
+    return shell(r, name, levels, mat, at=at, rot=rot, outline=squircle(n, p))
+
+
+def facet(r, name, points, normal, mat):
+    """Płaski wielokąt wypukły zwrócony zgodnie z `normal` (osie glTF)."""
+    bm = bmesh.new()
+    face_ = bm.faces.new([bm.verts.new(ba._city_point(p)) for p in points])
+    face_.normal_update()
+    if face_.normal.dot(ba._city_point(normal)) < 0:
+        face_.normal_flip()
+    return ba.mesh_object(name, bm, mat, parent=r)
+
+
+def leaf(r, base, direction, length, width, droop=.35, roll=0.0, mat=LEAF, name="broad_leaf"):
+    """Soczewkowy liść z grzbietem: zamknięta, wygięta blaszka o 12 trójkątach, czytelna z obu stron."""
+    d = Vector(direction).normalized()
+    side = d.cross(Vector((0, 1, 0)))
+    if side.length < 1e-4:
+        side = Vector((1, 0, 0))
+    side.normalize()
+    up = side.cross(d).normalized()
+    if up.y < 0:
+        side, up = -side, -up
+    c, s = math.cos(math.radians(roll)), math.sin(math.radians(roll))
+    side, up = side*c+up*s, up*c-side*s
+    base, fold = Vector(base), width*.16
+
+    def at(t, u, h):
+        return tuple(base+d*(length*t)+side*(width*u)+up*(h-droop*length*t*t))
+    vertices = [at(0, 0, 0), at(.30, .48, -fold), at(.70, .38, -fold*.8), at(1, 0, -fold*.3),
+                at(.70, -.38, -fold*.8), at(.30, -.48, -fold), at(.46, 0, width*.06), at(.46, 0, -fold*.15)]
+    faces = [(i, (i+1) % 6, 6) for i in range(6)] + [((i+1) % 6, i, 7) for i in range(6)]
+    return surface(r, name, vertices, faces, mat)
+
+
+def curved_wall(r, name, path, y0, tops, thick, mat, crown=.03):
+    """Gruba ścianka wzdłuż otwartej ścieżki XZ z zaokrągloną koroną (oparcie, podłokietniki)."""
+    pts = [Vector(p) for p in path]
+    centre = sum(pts, Vector((0, 0)))/len(pts)
+    vertices = []
+    for i, p in enumerate(pts):
+        t = (pts[min(i+1, len(pts)-1)]-pts[max(i-1, 0)]).normalized()
+        inward = Vector((-t.y, t.x))
+        if inward.dot(centre-p) < 0:
+            inward = -inward
+        q = p+inward*thick
+        m = (p+q)/2
+        top = tops[i]
+        vertices += [(p.x, y0, p.y), (p.x, top-crown, p.y), (m.x, top, m.y), (q.x, top-crown, q.y), (q.x, y0, q.y)]
+    faces = [tuple(range(5)), tuple(range(len(vertices)-5, len(vertices)))]
+    for i in range(len(pts)-1):
+        a, b = i*5, (i+1)*5
+        faces += [(a+k, a+(k+1) % 5, b+(k+1) % 5, b+k) for k in range(5)]
+    return surface(r, name, vertices, faces, mat)
+
+
+def rim_wall(r, name, outline, y0, y1, thick, mat):
+    """Zamknięta burta wzdłuż obrysu XZ (np. skrzynia fortepianu); zwraca obrys wewnętrzny."""
+    pts = [Vector(p) for p in outline]
+    n = len(pts)
+    area = sum(pts[i].x*pts[(i+1) % n].y-pts[(i+1) % n].x*pts[i].y for i in range(n))
+    inner = []
+    for i, p in enumerate(pts):
+        a = (p-pts[i-1]).normalized()
+        b = (pts[(i+1) % n]-p).normalized()
+        na, nb = Vector((-a.y, a.x)), Vector((-b.y, b.x))
+        bis = (na+nb).normalized()
+        k = thick/max(bis.dot(na), .3)
+        inner.append(p+bis*k*(1 if area > 0 else -1))
+    vertices = []
+    for p, q in zip(pts, inner):
+        vertices += [(p.x, y0, p.y), (p.x, y1, p.y), (q.x, y1, q.y), (q.x, y0, q.y)]
+    faces = []
+    for i in range(n):
+        a, b = i*4, (i+1) % n*4
+        faces += [(a+k, a+(k+1) % 4, b+(k+1) % 4, b+k) for k in range(4)]
+    surface(r, name, vertices, faces, mat)
+    return [tuple(q) for q in inner]
 
 
 def forest_glass_facade(r):
@@ -168,20 +277,45 @@ def elevator_call_panel(r):
     face(r, "vertical_inlay", 0, .35, .095, .018, .45, WOOD)
 
 
+def flame(r, x, y, z, h, w):
+    """Język ognia: soczewka w płaszczyźnie XY, lekko wygięta jak płomień w ciągu."""
+    lean = w*.35
+    pts = [(x, y), (x+w*.5, y+h*.28), (x+w*.32+lean*.5, y+h*.66), (x+lean, y+h),
+           (x-w*.22+lean*.4, y+h*.62), (x-w*.5, y+h*.26)]
+    vertices = [(u, v, z) for u, v in pts]+[(x+lean*.3, y+h*.42, z+w*.22), (x+lean*.3, y+h*.42, z-w*.22)]
+    faces = [(i, (i+1) % 6, 6) for i in range(6)]+[((i+1) % 6, i, 7) for i in range(6)]
+    surface(r, "amber_flame", vertices, faces, AMBER)
+
+
 def fireplace_column(r):
-    slab(r, "hearth", 0, 0, 0, 2.8, .55, 1.8, .12, ENAMEL)
-    slab(r, "chimney", 0, 1.72, 0, 2.8, 7.88, 1.8, .12, STONE)
-    for i in range(14):
-        box(r, "fluted_chimney", (i-6.5)*.19, 5.68, .895, .035, 7.8, .01, DARK)
-    box(r, "firebox_back", 0, 1.15, -.77, 2.55, 1.2, .10, DARK)
-    face(r, "firebox_glass", 0, 1.14, .79, 2.50, 1.12, GLASS)
+    # Cokół, filary paleniska, gzyms i kanelowany komin tworzą jedną bryłę od podłogi do stropu:
+    # bez przeszklonych boków komin nie wygląda już jak płyta zawieszona nad ogniem.
+    slab(r, "hearth_plinth", 0, 0, 0, 2.8, .42, 1.8, .08, ENAMEL)
+    face(r, "hearth_inlay", 0, .30, .901, 2.5, .022, GOLD)
     for s in (-1, 1):
-        quad(r, "side_glass", (s*1.27, 1.14, 0), 1.55, 1.12, "+x", GLASS)
-    for i in range(6):
-        x = (i-2.5)*.36
-        rod(r, "charred_log", (x-.2,.64,-.25), (x+.2,.70,.27), .085, WOOD, 5)
-        prism(r, "amber_flame", [(x-.09,.71),(x+.10,.73),(x+.06,1.0+i%3*.13),(x-.03,.94)], "z", -.06, .05, AMBER)
-    face(r, "hearth_inlay", 0, .18, .901, 2.4, .025, GOLD)
+        box(r, "firebox_pier", s*1.06, 1.08, 0, .48, 1.32, 1.6, STONE)
+        quad(r, "firebox_side_soot", (s*.818, 1.07, .12), 1.2, 1.26, "-x" if s > 0 else "+x", DARK)
+        box(r, "brass_opening_jamb", s*.80, 1.08, .79, .04, 1.32, .04, GOLD)
+        quad(r, "pier_brass_inlay", (s*1.301, 1.08, 0), .025, 1.0, "+x" if s > 0 else "-x", GOLD)
+    box(r, "firebox_back_wall", 0, 1.08, -.55, 1.64, 1.32, .50, STONE)
+    face(r, "firebox_back_soot", 0, 1.07, -.299, 1.62, 1.26, DARK)
+    quad(r, "firebox_floor", (0, .425, .25), 1.62, 1.08, "+y", DARK)
+    quad(r, "ember_bed", (0, .43, .05), 1.30, .42, "+y", AMBER)
+    face(r, "recessed_firebox_glass", 0, 1.08, .62, 1.60, 1.30, GLASS)
+    # Gzyms: wystający kamienny parapet spina palenisko z kominem.
+    slab(r, "stone_mantel", 0, 1.74, 0, 2.8, .16, 1.8, .06, ENAMEL)
+    face(r, "mantel_amber_reveal", 0, 1.735, .901, 2.6, .018, AMBER)
+    # Kanelowany komin: 12 rowków w profilu bryły daje cień i kontur także z bliska.
+    front = [(1.10-i*2.2/24, .80 if i % 2 == 0 else .755) for i in range(25)]
+    outline = [(-1.30, -.80), (1.30, -.80), (1.30, .72), (1.22, .80)]+front+[(-1.22, .80), (-1.30, .72)]
+    prism(r, "fluted_chimney", outline, "y", 1.90, 9.42, STONE)
+    for y in (3.10, 6.30):
+        slab(r, "brass_band", 0, y, 0, 2.66, .05, 1.66, .06, GOLD)
+    slab(r, "ceiling_collar", 0, 9.42, 0, 2.8, .18, 1.8, .06, DARK)
+    for x0, x1, z0, z1 in ((-.62, .58, .02, .34), (-.55, .62, .38, .10), (-.30, .20, -.12, .22)):
+        rod(r, "charred_log", (x0, .50, z0), (x1, .54, z1), .07, WOOD, 6)
+    for i, (h, w) in enumerate(((.42, .20), (.62, .26), (.50, .22), (.72, .28), (.46, .20), (.58, .24), (.38, .18))):
+        flame(r, -.60+i*.20, .52, .12+(i % 2)*.12, h, w)
 
 
 def chandelier_linear(r):
@@ -219,13 +353,22 @@ def indoor_pool_basin(r):
 
 
 def pool_lounger(r):
-    for x in (-.33, .33):
-        prism(r, "bent_teak_runner", [(-1.05,.08),(-.96,.02),(-.67,.22),(.78,.22),(1.05,.08),(.98,.20),(.7,.34),(-.63,.34)], "x", x-.035, x+.035, WOOD)
-    cushion(r, -.06, .34, .31, .74, .12, 1.42)
-    prism(r, "reclined_back", [(-1.0,.74),(-.89,.82),(-.35,.49),(-.40,.38)], "x", -.43, .31, FELT)
-    slab(r, "headrest", -.06, .75, -.88, .59, .10, .22, .05, FELT)
-    slab(r, "towel_shelf", .37, .32, .1, .21, .04, .5, .025, WOOD)
-    box(r, "folded_towel", .37, .38, .1, .18, .08, .35, PAPER)
+    # Teakowe płozy, łamane siedzisko z osobną poduchą oparcia, wałek pod głowę i kółka transportowe.
+    for x in (-.36, .36):
+        prism(r, "bent_teak_runner", [(-.92,.10),(-.86,.03),(-.60,.20),(.80,.20),(1.02,.05),(.96,.02),(.74,.14),
+              (-.58,.14)], "x", x-.035, x+.035, WOOD)
+        rod(r, "transport_wheel", (x*1.16, .10, -.92), (x*1.30, .10, -.92), .10, DARK, 8)
+        beam(r, "backrest_strut", (x*.8, .20, -.44), (x*.8, .46, -.62), .03, .03, STEEL)
+    for z in (-.40, .05, .50, .90):
+        box(r, "teak_cross_slat", 0, .225, z, .74, .05, .10, WOOD)
+    pillow(r, "seat_cushion", .72, .11, 1.30, FELT, (0, .25, .33), n=8, crown=.86)
+    for z in (-.05, .40, .85):
+        quad(r, "quilted_seam", (0, .362, z), .56, .008, "+y", ALLOY)
+    beam(r, "teak_backrest", (0, .30, -.33), (0, .685, -.955), .74, .04, WOOD)
+    pillow(r, "reclined_back_cushion", .72, .11, .72, FELT, (0, .52, -.66), rot=(32, 0, 0), n=8, crown=.86)
+    rod(r, "headrest_roll", (-.30, .80, -.96), (.30, .80, -.96), .055, FELT, 8)
+    slab(r, "towel_shelf", .43, .30, .55, .12, .03, .44, .02, WOOD)
+    rod(r, "rolled_towel", (.43, .37, .38), (.43, .37, .72), .045, PAPER, 6)
 
 
 def winter_garden_planter(r):
@@ -233,15 +376,22 @@ def winter_garden_planter(r):
     box(r, "recessed_toe", 0, .04, 0, 2.3, .08, .76, DARK)
     quad(r, "soil", (0,.853,0), 2.35, .75, "+y", INK)
     face(r, "planter_led", 0, .17, .501, 2.28, .018, WHITE)
-    for i in range(7):
-        x, z = (i-3)*.33, .16 if i%2 else -.14
-        top = 1.65-(i%3)*.09
-        rod(r, "bamboo_stem", (x,.85,z), (x+.07,top,z), .017, WOOD, 5)
-        for j in range(3):
-            y = 1.0+j*.19
+    # Dwie kępy szerokolistnych roślin i trzy łodygi bambusa z wąskimi, łukowatymi liśćmi.
+    for cx, cz in ((-.70, .04), (.72, -.04)):
+        for k in range(10):
+            a = k*2.4
+            lean = .30+.22*(k % 3)
+            heading = (math.cos(a)*lean, 1, math.sin(a)*lean*.38)
+            leaf(r, (cx+math.cos(a)*.04, .86, cz+math.sin(a)*.03), heading, .50-.05*(k % 3), .27,
+                 droop=.80, roll=(-1)**k*10, name="hosta_leaf")
+    for i, (x, z, top) in enumerate(((-.15, -.14, 1.62), (.12, .14, 1.48), (.36, -.12, 1.30))):
+        tube(r, "bamboo_cane", [(x, .85, z), (x+.03, (top+.85)/2, z), (x+.06, top, z)], .02, WOOD, 5)
+        for j in range(6):
+            y = top-.06-j*.11
             side = (-1)**(i+j)
-            pane(r, "lance_leaf", [(x,y,z),(x+side*.27,y+.14,z-.10),(x+side*.32,y+.12,z+.05),(x+.025,y+.02,z+.035)], LEAF)
-        form(r, "pale_pebble", x, -z, [(.85,.10,.08,0),(.91,.07,.05,0)], PAPER, 5)
+            leaf(r, (x+.04, y, z), (side, .35, (-1)**j*.30), .32, .10, droop=.55, roll=side*20, name="bamboo_leaf")
+    for x, z in ((-1.12, -.30), (-.40, .32), (.50, .30), (1.12, .28)):
+        form(r, "pale_pebble", x, z, [(.85,.10,.08,0),(.91,.07,.05,0)], PAPER, 5)
 
 
 def biometric_arch(r):
@@ -269,21 +419,30 @@ def bonsai_pedestal(r):
 
 
 def luxury_sofa_l(r):
-    slab(r, "long_walnut_base", 0, .12, -.63, 3.8, .16, 1.14, .10, WOOD)
-    slab(r, "chaise_base", -1.26, .12, .55, 1.28, .16, 1.3, .10, WOOD)
-    for x,z in ((-1.65,-.95),(1.65,-.95),(1.65,-.15),(-1.65,.95),(-.8,.95)):
-        box(r, "recessed_foot", x,.06,z,.07,.12,.07,STEEL)
-    for x in (-1.25,0,1.25):
-        cushion(r,x,.28,-.53,1.18,.23,.94)
-        panel(r,"back_cushion",x,.72,-1.06,1.18,.46,.28,.075,FELT)
-        face(r,"back_seam",x,.72,-.919,.012,.30,ALLOY)
-    cushion(r,-1.26,.28,.60,1.18,.23,1.16)
-    for x in (-1.77,1.77):
-        slab(r,"padded_arm",x,.49,-.52,.26,.25,1.13,.075,FELT)
-    for x in (-.68,.67):
-        panel(r,"scatter_pillow",x,.66,-.78,.43,.39,.14,.09,FELT)
-    face(r,"base_light",.1,.17,-.054,3.3,.018,WHITE)
-    slab(r,"integrated_side_shelf",1.25,.55,-1.04,1.12,.035,.26,.04,WOOD)
+    # Orzechowa rama na nóżkach z cienką szczeliną cienia; tapicerka to baryłkowe poduchy,
+    # pochylone oparcie i zwinięte podłokietniki zamiast płaskich płyt.
+    slab(r, "long_walnut_base", 0, .10, -.63, 3.8, .16, 1.14, .08, WOOD)
+    slab(r, "chaise_base", -1.26, .10, .57, 1.28, .16, 1.26, .08, WOOD)
+    box(r, "shadow_plinth", 0, .06, -.63, 3.5, .08, .95, DARK)
+    box(r, "chaise_shadow_plinth", -1.26, .06, .45, 1.0, .08, 1.1, DARK)
+    for x,z in ((-1.78,-1.10),(1.78,-1.10),(1.78,-.14),(-1.78,1.10)):
+        beam(r, "tapered_brass_leg", (x*.99,0,z*.99), (x,.10,z), .05, .05, GOLD)
+    face(r,"base_light",.1,.16,-.059,3.3,.018,WHITE)
+    prism(r,"upholstered_back_frame",[(-1.20,.26),(-.98,.26),(-.98,.62),(-1.02,.84),(-1.10,.90),(-1.20,.86)],
+          "x",-1.90,1.90,FELT)
+    for x in (-1.11,0,1.11):
+        pillow(r,"seat_cushion",1.09,.20,.84,FELT,(x,.26,-.48),n=8)
+        quad(r,"seat_welt",(x,.325,-.058),.94,.008,"+z",ALLOY)
+        pillow(r,"reclined_back_cushion",1.05,.20,.50,FELT,(x,.66,-.97),rot=(72,0,0),n=8,crown=.72)
+    pillow(r,"chaise_cushion",1.09,.20,1.22,FELT,(-1.11,.26,.56),n=8)
+    quad(r,"chaise_welt",(-1.11,.325,1.172),.94,.008,"+z",ALLOY)
+    for s,z0,z1 in ((1,-1.20,-.08),(-1,-1.20,1.20)):
+        x=s*1.78
+        prism(r,"rolled_arm",[(x-.12,.26),(x+.12,.26),(x+.12,.52),(x+.08,.60),(x,.63),(x-.08,.60),(x-.12,.52)],
+              "z",z0,z1,FELT)
+        quad(r,"arm_piping",(x,.632,(z0+z1)/2),.05,z1-z0-.04,"+y",ALLOY)
+    for x,turn in ((-.70,-14),(.72,12)):
+        pillow(r,"scatter_pillow",.44,.15,.42,FELT,(x,.52,-.76),rot=(66,turn,0),n=6,crown=.6,p=3)
 
 
 def coffee_table_marble(r):
@@ -302,28 +461,58 @@ def coffee_table_marble(r):
 
 
 def grand_piano_holo(r):
-    outline=[(-1,-.90),(-.90,-1.12),(-.54,-1.3),(.20,-1.3),(.65,-1.08),(.96,-.7),(1.10,-.24),(1.1,.52),(-1,.52)]
-    prism(r,"curved_concert_case",outline,"y",.68,.94,ENAMEL)
-    prism(r,"brass_rim",[(x*.97,z*.97) for x,z in outline],"y",.942,.96,GOLD)
-    prism(r,"soundboard",[(x*.91,z*.91) for x,z in outline],"y",.961,.969,WOOD)
-    for i in range(13):
-        x=-.70+i*.115
-        quad(r,"lit_string",(x,.971,-.25),.008,1.2-abs(x)*.35,"+y",AMBER)
-    for x,z in ((-.78,.22),(.88,.15),(-.10,-1.0)):
-        beam(r,"tapered_piano_leg",(x*.92,0,z*.92),(x,.70,z),.08,.10,STEEL)
-    box(r,"keybed",0,.78,.68,2.06,.12,.40,ENAMEL)
-    for i in range(24):
-        x=(i-11.5)*.078
-        quad(r,"ivory_key",(x,.846,.68),.073,.33,"+y",PAPER)
-        if i%7 not in (2,6):
-            box(r,"black_key",x+.036,.866,.57,.035,.04,.13,INK)
-    pane(r,"raised_glass_lid",[(x,.99+(x+1)*.22,z) for x,z in outline],GLASS)
-    rod(r,"lid_prop",(.75,.97,-.25),(.75,1.38,-.25),.018,GOLD,5)
-    face(r,"holographic_score",0,1.15,.27,.70,.28,GLASS)
+    # Prosta burta basowa po -X, wygięta burta po +X; klawiatura od frontu (+Z).
+    outline=[(-1.0,.50),(1.10,.50),(1.10,-.10),(1.04,-.38),(.90,-.62),(.70,-.84),(.46,-1.04),
+             (.18,-1.20),(-.14,-1.28),(-.48,-1.30),(-.74,-1.26),(-.92,-1.14),(-1.0,-.96)]
+    prism(r,"lacquered_case_bottom",outline,"y",.66,.84,ENAMEL)
+    inner=rim_wall(r,"lacquered_rim",outline,.84,1.0,.05,ENAMEL)
+    facet(r,"spruce_soundboard",[(x,.85,z) for x,z in inner],(0,1,0),WOOD)
+    facet(r,"brass_harp_plate",[(-.86,.858,.40),(.96,.858,.40),(.92,.858,-.10),(.62,.858,-.62),
+          (.14,.858,-.98),(-.40,.858,-1.10),(-.86,.858,-.90)],(0,1,0),GOLD)
+    for i in range(14):
+        x=-.74+i*.125
+        far=-1.02 if x<.2 else -1.02+(x-.2)*.55
+        quad(r,"lit_string",(x,.862,(far+.30)/2),.010,.30-far,"+y",AMBER)
+    # Klapa uniesiona na krótkiej podpórce, zawias wzdłuż prostej burty.
+    tilt=math.atan2(.42,2.1)
+    lid=[(x,z) for x,z in outline if z<=.22]
+    lid=[(-1.0,.22),(1.10,.22)]+lid
+    def hinge(x,z,dy):
+        u=x+1.0
+        return (-1.0+u*math.cos(tilt)-dy*math.sin(tilt),1.0+u*math.sin(tilt)+dy*math.cos(tilt),z)
+    ba._city_hull(r,"raised_lacquer_lid",[[hinge(x,z,0) for x,z in lid],[hinge(x,z,.03) for x,z in lid]],ENAMEL)
+    prop=hinge(.80,-.30,0)
+    rod(r,"lid_prop",(.80,1.0,-.30),(prop[0],prop[1]-.01,-.30),.014,GOLD,5)
+    box(r,"action_cover",0,.93,.36,2.0,.06,.24,ENAMEL)
+    box(r,"keybed",.05,.75,.68,2.10,.10,.36,ENAMEL)
+    for x in (-.96,1.06):
+        slab(r,"key_cheek",x,.80,.68,.08,.11,.36,.02,ENAMEL)
+    box(r,"fallboard_rail",.05,.85,.525,1.94,.10,.05,ENAMEL)
+    quad(r,"key_fronts",(.05,.792,.861),1.94,.018,"+z",PAPER)
+    pitch=1.94/30
+    for i in range(30):
+        x=-.92+pitch*(i+.5)
+        quad(r,"ivory_key",(x,.801,.705),pitch*.90,.31,"+y",PAPER)
+        if i%7 in (0,1,3,4,5) and i<29:
+            bx=x+pitch*.5
+            quad(r,"ebony_key",(bx,.826,.63),.032,.17,"+y",INK)
+            quad(r,"ebony_key_front",(bx,.814,.715),.032,.024,"+z",INK)
+    face(r,"holographic_score",.05,1.10,.36,.74,.26,GLASS)
     for i in range(5):
-        face(r,"score_staff",0,1.08+i*.035,.275,.6,.005,AMBER)
-    slab(r,"pianist_bench",0,.36,1.05,1.10,.12,.50,.06,FELT)
-    feet(r,1,.42,.36,z=1.05)
+        face(r,"score_staff",.05,1.04+i*.03,.365,.62,.005,AMBER)
+    for x,z in ((-.88,.38),(.98,.38),(-.36,-1.08)):
+        rod(r,"tapered_piano_leg",(x,.10,z),(x,.66,z),.055,ENAMEL,6,tip_radius=.075)
+        rod(r,"brass_leg_cup",(x,0,z),(x,.10,z),.05,GOLD,6,tip_radius=.058)
+    prism(r,"pedal_lyre",[(-.15,.10),(.15,.10),(.11,.50),(.06,.66),(-.06,.66),(-.11,.50)],"z",.20,.26,ENAMEL)
+    box(r,"pedal_box",.0,.07,.26,.34,.06,.16,ENAMEL)
+    for x in (-.09,0,.09):
+        box(r,"brass_pedal",x,.06,.36,.05,.02,.12,GOLD)
+    # Ławka: tapicerowane siedzisko na lakierowanej ramie i toczonych nóżkach.
+    slab(r,"bench_frame",.05,.36,1.05,1.0,.08,.42,.04,ENAMEL)
+    pillow(r,"bench_cushion",.96,.08,.38,FELT,(.05,.44,1.05),n=8)
+    for x in (-.40,.50):
+        for z in (.88,1.22):
+            rod(r,"bench_leg",(x,0,z),(x,.36,z),.022,ENAMEL,4,tip_radius=.03)
 
 
 def wall_art_triptych(r):
@@ -399,28 +588,51 @@ def smart_fridge(r):
 
 
 def armored_limo(r):
-    profile=[(-2.7,.38),(-2.7,.72),(-2.26,.96),(-1.22,1.02),(-.65,1.61),(.92,1.65),(1.65,1.05),(2.55,.91),(2.7,.65),(2.5,.35)]
-    prism(r,"faceted_armored_body",profile,"z",-.98,.98,ENAMEL)
+    # Niska, wydłużona limuzyna bliskiej przyszłości: lofty przekrojów z przetłoczeniami,
+    # nadkola wycięte w progach, przyciemniona kabina typu fastback i aerodynamiczne felgi.
+    def body_ring(x, w, sill, belt):
+        half=[(w*.90,sill),(w,sill+min(.15,(belt-sill)*.3)),(w,sill+(belt-sill)*.62),
+              (w*.97,belt-.035),(w*.86,belt),(w*.42,belt+.03)]
+        return [(x,y,z) for z,y in half]+[(x,y,-z) for z,y in reversed(half)]
+    stations=[(-2.70,.86,.40,.78),(-2.55,.95,.31,.86),(-2.18,1.0,.25,.90),(-2.0,.99,.56,.90),
+              (-1.75,.99,.80,.91),(-1.50,.99,.56,.91),(-1.32,1.0,.22,.91),(-.4,1.0,.21,.91),
+              (.6,1.0,.21,.90),(1.38,1.0,.22,.89),(1.55,.99,.56,.88),(1.80,.98,.80,.86),
+              (2.05,.97,.56,.83),(2.22,.96,.26,.80),(2.55,.92,.30,.70),(2.70,.84,.36,.60)]
+    ba._city_hull(r,"armored_body",[body_ring(*st) for st in stations],ENAMEL)
+    box(r,"underbody_tub",0,.38,0,4.2,.40,1.50,DARK)
+
+    def cabin_ring(x, roof, half, belt=.91):
+        return [(x,belt,.88),(x,roof-.07,half+.12),(x,roof,half),(x,roof,-half),(x,roof-.07,-half-.12),(x,belt,-.88)]
+    cabin=[(-1.95,.95,.50),(-1.35,1.34,.58),(-.55,1.60,.62),(.45,1.63,.62),(1.0,1.52,.60),(1.62,.95,.52)]
+    ba._city_hull(r,"tinted_armored_glass",[cabin_ring(*c) for c in cabin],INK)
+    ba._city_hull(r,"roof_panel",[[(x,roof+.002,half*.92),(x,roof+.016,half*.70),(x,roof+.016,-half*.70),(x,roof+.002,-half*.92)]
+                                  for x,roof,half in cabin[1:5]],ENAMEL)
     for s in (-1,1):
-        z=s*.985
-        pane(r,"armored_side_window",[(-1.08,1.03,z),(-.59,1.53,z),(.82,1.55,z),(1.44,1.05,z)],GLASS)
-        box(r,"window_pillar",.16,1.30,z,.09,.5,.03,STEEL)
-        box(r,"rocker_armor",0,.47,s*1.01,4.7,.12,.12,STEEL)
-        for x in (-.45,.95):
-            box(r,"flush_door_handle",x,.91,s*1.025,.20,.025,.025,GOLD)
-        for x in (-1.72,1.78):
-            rod(r,"armored_tyre",(x,.43,s*.86),(x,.43,s*1.15),.43,RUBBER,12)
-            rod(r,"aero_wheel_hub",(x,.43,s*1.151),(x,.43,s*1.154),.26,STEEL,10)
+        for (x0,y0,z0),(x1,y1,z1) in (((-.15,.93,.897),(-.12,1.53,.765)),((-1.65,.93,.897),(-1.32,1.27,.72))):
+            beam(r,"armoured_pillar",(x0,y0,s*z0),(x1,y1,s*z1),.12,.03,ENAMEL)
+        beam(r,"chrome_beltline",(-1.92,.925,s*.885),(1.58,.915,s*.885),.012,.02,GOLD)
+        for x in (-1.30,.05):
+            quad(r,"door_shut_line",(x,.62,s*1.003),.012,.50,"+z" if s>0 else "-z",DARK)
+        for x in (-.70,.70):
+            quad(r,"flush_door_handle",(x,.80,s*1.003),.20,.025,"+z" if s>0 else "-z",GOLD)
+        quad(r,"amber_side_marker",(2.30,.70,s*.985),.30,.02,"+z" if s>0 else "-z",AMBER)
+        box(r,"camera_mirror_stalk",1.25,1.0,s*.98,.10,.04,.12,ENAMEL)
+        slab(r,"camera_mirror",1.22,.97,s*1.09,.16,.08,.10,.02,ENAMEL)
+        for x in (-1.75,1.80):
+            rod(r,"low_profile_tyre",(x,.40,s*.78),(x,.40,s*1.10),.40,RUBBER,12)
+            rod(r,"aero_rim",(x,.40,s*1.10),(x,.40,s*1.118),.29,STEEL,10)
+            rod(r,"rim_hub",(x,.40,s*1.118),(x,.40,s*1.13),.07,GOLD,6)
             for i in range(5):
                 a=i*math.tau/5
-                beam(r,"wheel_spoke",(x,.43,s*1.156),(x+.21*math.cos(a),.43+.21*math.sin(a),s*1.156),.035,.025,GOLD)
-    pane(r,"windshield",[(.92,1.64,-.87),(.92,1.64,.87),(1.65,1.06,.88),(1.65,1.06,-.88)],GLASS)
-    pane(r,"rear_window",[(-.66,1.59,-.87),(-.66,1.59,.87),(-1.22,1.03,.87),(-1.22,1.03,-.87)],GLASS)
-    for s,mat in ((-1,AMBER),(1,WHITE)):
-        quad(r,"light_signature",(s*2.665,.68,0),1.60,.045,"+x",mat)
-        box(r,"bumper",s*2.61,.42,0,.09,.12,1.75,DARK)
-    for i in range(5):
-        quad(r,"front_intake",(2.702,.50+i*.028,0),1.0,.012,"+x",STEEL)
+                c,d=math.cos(a),math.sin(a)
+                e,f=math.cos(a+.45),math.sin(a+.45)
+                facet(r,"turbine_vane",[(x+.07*c,.40+.07*d,s*1.121),(x+.27*c,.40+.27*d,s*1.121),
+                      (x+.27*e,.40+.27*f,s*1.121)],(0,0,s),DARK)
+    quad(r,"front_light_blade",(2.703,.52,0),1.30,.035,"+x",WHITE)
+    quad(r,"front_intake",(2.703,.43,0),1.10,.08,"+x",DARK)
+    quad(r,"rear_light_blade",(-2.703,.62,0),1.36,.035,"-x",AMBER)
+    quad(r,"rear_diffuser",(-2.703,.48,0),1.0,.08,"-x",DARK)
+    quad(r,"hood_crease",(2.10,.835,0),.80,.012,"+y",DARK)
 
 
 def garage_tool_wall(r):
@@ -541,40 +753,66 @@ def trophy_case_tall(r):
 
 
 def armor_display_stand(r):
+    # Paradna zbroja na stojaku: segmentowe płyty z przewężeniami w stawach zamiast pojedynczych brył.
     slab(r,"display_plinth",0,0,0,1.6,.15,1.2,.16,ENAMEL)
     face(r,"plinth_amber",0,.09,.601,1.25,.025,AMBER)
-    rod(r,"mannequin_spine",(0,.15,0),(0,2.1,0),.04,STEEL,6)
+    rod(r,"mannequin_stand",(0,.15,-.20),(0,1.15,-.12),.035,STEEL,6)
     for s in (-1,1):
-        form(r,"parade_boot",s*.22,.05,[(.15,.14,.24,0),(.38,.13,.17,-.04)],DARK,6)
-        form(r,"shin_guard",s*.22,0,[(.40,.12,.12,0),(.84,.16,.14,0)],ALLOY,6)
-        form(r,"thigh_plate",s*.22,0,[(.90,.16,.14,0),(1.20,.18,.17,0)],ENAMEL,6)
-        form(r,"pauldron",s*.47,0,[(1.55,.18,.20,0),(1.78,.24,.22,0),(1.87,.14,.16,0)],GOLD,6)
-        form(r,"vambrace",s*.55,0,[(1.12,.11,.12,0),(1.55,.13,.16,0)],ALLOY,6)
-    form(r,"faceted_breastplate",0,0,[(1.18,.22,.18,0),(1.62,.38,.23,0),(1.85,.28,.19,0)],ENAMEL,8)
-    pane(r,"chest_chevron",[(-.25,1.68,.205),(0,1.53,.245),(.25,1.68,.205),(0,1.61,.245)],GOLD)
-    form(r,"visored_parade_helmet",0,0,[(1.92,.20,.19,0),(2.22,.22,.22,0),(2.35,.11,.12,0)],STEEL,8)
-    face(r,"sealed_faceplate",0,2.10,.222,.29,.17,ENAMEL)
-    face(r,"gold_brow",0,2.22,.222,.30,.025,GOLD)
+        x=s*.15
+        shell(r,"articulated_sabaton",[(.15,.075,.15,.04),(.21,.07,.13,.03),(.29,.055,.07,0)],DARK,6,at=(x,0,0))
+        shell(r,"fluted_greave",[(.28,.06,.065,0),(.50,.08,.085,.01),(.74,.07,.075,0)],ALLOY,6,at=(x,0,0))
+        shell(r,"knee_cop",[(.72,.075,.08,.02),(.80,.095,.10,.04),(.88,.08,.085,.02)],GOLD,6,at=(x,0,0))
+        shell(r,"cuisse",[(.86,.08,.09,0),(1.02,.10,.11,0),(1.16,.115,.12,0)],ENAMEL,6,at=(x,0,0))
+        arm=(s*.43,1.70,0)
+        shell(r,"layered_pauldron",[(0,.15,.16,0),(.08,.18,.19,0),(.15,.16,.17,0),(.19,.08,.09,0)],GOLD,8,
+              at=(s*.40,1.60,0),rot=(0,0,-s*14))
+        shell(r,"rerebrace",[(-.40,.065,.07,0),(-.06,.075,.08,0)],ALLOY,6,at=arm,rot=(0,0,s*6))
+        shell(r,"elbow_couter",[(-.50,.07,.075,.01),(-.44,.09,.095,.03),(-.38,.075,.08,.01)],ENAMEL,6,at=arm,rot=(0,0,s*6))
+        shell(r,"vambrace",[(-.76,.06,.065,.02),(-.50,.07,.075,.02)],ALLOY,8,at=arm,rot=(0,0,s*6))
+        shell(r,"gauntlet",[(-.92,.05,.07,.03),(-.84,.07,.08,.03),(-.76,.068,.075,.02)],DARK,6,at=arm,rot=(0,0,s*6))
+    shell(r,"tasset_skirt",[(1.08,.25,.17,0),(1.20,.27,.18,0),(1.30,.23,.16,0)],ALLOY,8)
+    shell(r,"sculpted_cuirass",[(1.28,.21,.15,0),(1.42,.24,.17,.01),(1.60,.32,.21,.03),(1.76,.35,.21,.02),
+          (1.88,.29,.17,0)],ENAMEL,10)
+    for y in (1.36,1.44):
+        quad(r,"abdomen_lame_line",(0,y,.172),.34,.012,"+z",GOLD)
+    pane(r,"chest_chevron",[(-.24,1.70,.218),(0,1.56,.248),(.24,1.70,.218),(0,1.63,.248)],GOLD)
+    shell(r,"gorget",[(1.86,.15,.13,0),(1.98,.11,.10,0)],DARK,8)
+    shell(r,"visored_helmet",[(1.97,.125,.135,.01),(2.08,.155,.17,.015),(2.20,.155,.165,0),
+          (2.30,.115,.125,-.01),(2.35,.05,.06,-.01)],STEEL,10)
+    beam(r,"helmet_crest",(0,2.33,-.12),(0,2.355,.10),.03,.02,GOLD)
+    face(r,"visor_slit",0,2.12,.181,.15,.03,INK)
+    face(r,"gold_brow",0,2.165,.174,.14,.018,GOLD)
 
 
 def master_bed_king(r):
-    slab(r,"hidden_foot",0,0,0,1.9,.18,1.9,.10,DARK)
-    slab(r,"floating_walnut_frame",0,.18,0,2.8,.14,2.6,.12,WOOD)
+    # Lewitująca rama, zaokrąglony materac, kołdra opadająca na boki i stopę,
+    # pochylone poduchy oraz pikowany kanałami zagłówek.
+    box(r,"hidden_foot",0,.09,.1,1.9,.18,1.9,DARK)
+    slab(r,"floating_walnut_frame",0,.18,0,2.8,.14,2.6,.10,WOOD)
     face(r,"underbed_led",0,.22,1.301,2.55,.020,WHITE)
-    cushion(r,0,.32,.13,2.16,.26,2.14)
-    panel(r,"walnut_headboard",0,.75,-1.17,2.8,1.0,.26,.09,WOOD)
-    for x in (-.70,0,.70):
-        panel(r,"tufted_headboard_panel",x,.90,-1.01,.65,.58,.08,.055,FELT)
-        face(r,"headboard_seam",x,.90,-.969,.009,.43,ALLOY)
+    pillow(r,"mattress",2.14,.24,2.16,PAPER,(0,.32,.17),n=8,crown=.94,p=6)
+
+    def drape(z, top, fall):
+        xs=[(-1.10,fall),(-1.10,top-.12),(-1.04,top-.03),(-.55,top),(.55,top),(1.04,top-.03),(1.10,top-.12),(1.10,fall)]
+        return [(x,y,z) for x,y in xs]
+    ba._city_hull(r,"draped_duvet",[drape(-.18,.585,.44),drape(.30,.60,.42),drape(.80,.60,.41),
+                                    drape(1.18,.59,.40),drape(1.28,.52,.38)],FELT)
+    rod(r,"turned_down_sheet",(-1.08,.60,-.22),(1.08,.60,-.22),.045,PAPER,6)
+    for x in (-.80,0,.80):
+        quad(r,"duvet_stitch",(x,.602,.55),.009,1.1,"+y",ALLOY)
     for x in (-.55,.55):
-        cushion(r,x,.58,-.56,.89,.14,.52)
-    slab(r,"folded_duvet",0,.58,.50,2.12,.065,1.14,.05,FELT)
-    for x in (-.65,0,.65):
-        quad(r,"duvet_stitch",(x,.646,.50),.009,1.02,"+y",ALLOY)
+        pillow(r,"sleeping_pillow",.86,.17,.52,PAPER,(x,.60,-.92),rot=(58,0,0),n=8,crown=.7)
+    for x,turn in ((-.30,8),(.30,-8)):
+        pillow(r,"accent_cushion",.50,.13,.36,FELT,(x,.58,-.66),rot=(66,turn,0),n=6,crown=.62,p=3)
+    box(r,"walnut_headboard",0,.785,-1.24,2.8,.93,.12,WOOD)
+    for i in range(6):
+        x=(i-2.5)*.33
+        prism(r,"channel_tufted_panel",[(x-.16,-1.18),(x+.16,-1.18),(x+.13,-1.13),(x,-1.11),(x-.13,-1.13)],
+              "y",.52,1.18,FELT)
     for x in (-1.22,1.22):
-        slab(r,"bedside_drawer",x,.38,-.82,.35,.15,.54,.04,ENAMEL)
+        box(r,"bedside_drawer",x,.455,-.82,.35,.15,.54,ENAMEL)
         face(r,"drawer_pull",x,.47,-.549,.14,.012,GOLD)
-        rod(r,"reading_stem",(x,.54,-.92),(x,.87,-.92),.015,STEEL,5)
+        rod(r,"reading_stem",(x,.53,-.92),(x,.87,-.92),.015,STEEL,5)
         form(r,"reading_shade",x,-.92,[(.86,.10,.10,0),(.96,.06,.06,0)],AMBER,6)
 
 
@@ -770,17 +1008,25 @@ def dining_chair(r):
 
 
 def lounge_armchair(r):
-    drum(r,"swivel_disc",0,0,0,.055,.39,STEEL,12)
-    drum(r,"swivel_column",0,0,.055,.23,.075,GOLD,8)
-    slab(r,"floating_shell",0,.23,0,.98,.09,.86,.15,WOOD)
-    cushion(r,0,.32,.10,.77,.18,.73)
-    panel(r,"sculpted_walnut_back",0,.69,-.42,.91,.61,.11,.14,WOOD)
-    panel(r,"back_padding",0,.73,-.365,.77,.45,.17,.09,FELT)
-    for s in (-1,1):
-        beam(r,"arm_support",(s*.43,.29,.20),(s*.47,.57,.20),.03,.03,STEEL)
-        slab(r,"sculpted_arm",s*.47,.55,-.01,.16,.10,.77,.07,WOOD)
-        slab(r,"arm_leather",s*.47,.65,-.01,.13,.025,.59,.045,FELT)
-    cushion(r,0,.49,-.18,.48,.12,.24)
+    # Fotel kubełkowy: ciągła orzechowa skorupa przechodzi z oparcia w podłokietniki,
+    # wewnątrz tapicerowana wyściółka, baryłkowe siedzisko i obrotowa stopa.
+    drum(r,"swivel_disc",0,0,0,.045,.36,STEEL,12)
+    drum(r,"swivel_column",0,-.02,.045,.22,.07,GOLD,8,end_radius=.05)
+    slab(r,"seat_pan",0,.20,.0,.94,.10,.92,.22,WOOD)
+
+    def path(rx, rz, front):
+        arc=[(rx*math.cos(math.radians(a)),.12-rz*math.sin(math.radians(a))) for a in range(0,181,18)]
+        return [(rx*.97,front)]+arc+[(-rx*.97,front)]
+
+    def tops(lift, arm):
+        return [arm-.02]+[arm+lift*math.sin(math.radians(a))**1.6 for a in range(0,181,18)]+[arm-.02]
+    curved_wall(r,"walnut_tub_shell",path(.56,.66,.54),.22,tops(.37,.65),.11,WOOD,crown=.03)
+    curved_wall(r,"upholstered_lining",path(.45,.55,.50),.30,tops(.31,.62),.10,FELT,crown=.035)
+    crest=[(x,top+.006,z) for (x,z),top in zip(path(.505,.605,.54),tops(.37,.65))]
+    tube(r,"brass_piping",crest,.011,GOLD,4)
+    pillow(r,"seat_cushion",.70,.17,.84,FELT,(0,.30,.10),n=8)
+    quad(r,"seat_welt",(0,.355,.522),.56,.008,"+z",ALLOY)
+    pillow(r,"lumbar_pillow",.46,.13,.28,FELT,(0,.62,-.30),rot=(74,0,0),n=6,crown=.62,p=3)
 
 
 def freestanding_tub(r):
@@ -1189,31 +1435,30 @@ def tv_acoustic_wall(r):
 
 
 def ficus_planter(r):
-    vessel(r,"concrete_planter",0,0,[(0,.25,.25),(.48,.36,.36),(.53,.36,.36),
-           (.53,.32,.32),(.40,.30,.30)],STONE,16)
-    drum(r,"soil",0,0,.405,.412,.30,INK,16)
-    trunk=[Vector(p) for p in ((0,.41,0),(-.07,.94,.02),(.03,1.43,0),(.01,1.88,0))]
-    tube(r,"ficus_trunk",[tuple(p) for p in trunk],.025,WOOD,7)
-    for i in range(12):
-        a=i*2.4
-        h=.90+i*.078
-        x,z=.32*math.cos(a),.32*math.sin(a)
-        center=Vector((x,h+.08,z))
-        along=Vector((math.cos(a)*.29,.10,math.sin(a)*.29))
-        across=Vector((-math.sin(a)*.16,0,math.cos(a)*.16))
-        lower,upper=next((p,q) for p,q in zip(trunk,trunk[1:]) if p.y<=h-.15<=q.y)
-        junction=lower.lerp(upper,(h-.15-lower.y)/(upper.y-lower.y))
-        rod(r,"leaf_branch",tuple(junction),tuple(center-along),.009,WOOD,5)
-        outline=[center-along,center-along*.35+across,center+along*.40+across*.85,
-                 center+along,center+along*.40-across*.85,center-along*.35-across]
-        # Zamknięta, cienka blaszka jest widoczna także od spodu w grze.
-        vertices=[tuple(p) for p in outline]+[tuple(center+Vector((0,.035,0)))]
-        vertices += [tuple(Vector(p)-Vector((0,.003,0))) for p in vertices]
-        faces=[(i,(i+1)%6,6) for i in range(6)]
-        faces += [(i+7,13,(i+1)%6+7) for i in range(6)]
-        faces += [(i,i+7,(i+1)%6+7,(i+1)%6) for i in range(6)]
-        surface(r,"folded_ficus_leaf",vertices,faces,LEAF)
-        rod(r,"leaf_midrib",tuple(center-along),tuple(center+along),.003,WOOD,4)
+    vessel(r,"concrete_planter",0,0,[(0,.25,.25),(.46,.35,.35),(.52,.36,.36),
+           (.52,.32,.32),(.40,.30,.30)],STONE,14)
+    drum(r,"soil",0,0,.40,.41,.31,INK,10)
+    trunk=[Vector(p) for p in ((0,.40,0),(-.05,.80,.02),(.03,1.20,-.01),(-.01,1.55,.01),(.02,1.74,0))]
+    tube(r,"ficus_trunk",[tuple(p) for p in trunk],.028,WOOD,6)
+    # Gałęzie w spirali; szerokie, sfałdowane liście opadają na zewnątrz zamiast sterczeć jak kolce.
+    for i in range(8):
+        a=i*2.4+.3
+        h=.74+i*.115
+        out=Vector((math.cos(a),0,math.sin(a)))
+        lower,upper=next((p,q) for p,q in zip(trunk,trunk[1:]) if p.y<=h<=q.y)
+        start=lower.lerp(upper,(h-lower.y)/(upper.y-lower.y))
+        reach=.40-i*.02
+        mid=start+out*reach*.55+Vector((0,.10,0))
+        tip=start+out*reach+Vector((0,.17,0))
+        tube(r,"ficus_branch",[tuple(start),tuple(mid),tuple(tip)],.012,WOOD,4)
+        for j,t in enumerate((.22,.45,.66,.86,1.0)):
+            p=(start.lerp(mid,t*2) if t<.5 else mid.lerp(tip,(t-.5)*2))
+            sway=(-1)**(i+j)*(.95-.15*(j%2))
+            heading=out*.9+out.cross(Vector((0,1,0)))*sway*(0 if t==1 else 1)+Vector((0,.35 if t==1 else .08,0))
+            leaf(r,tuple(p),tuple(heading),.29-.03*(t==1),.19,droop=.55,roll=sway*16,name="fiddle_leaf")
+    for k in range(5):
+        a=k*math.tau/5+.4
+        leaf(r,tuple(trunk[-1]),(math.cos(a)*.6,1,math.sin(a)*.6),.26,.17,droop=.75,roll=12,name="crown_leaf")
 
 
 def abstract_sculpture(r):
@@ -1354,6 +1599,7 @@ def fit_dimensions(root, size):
         for vertex in obj.data.vertices:
             p = obj.matrix_world @ vertex.co-origin
             vertex.co = inv @ Vector(tuple(p[i]*target[i]/span[i] for i in range(3)))
+    return tuple(round(target[i]/span[i], 3) for i in (0, 2, 1))
 
 
 def export(builder, preview):
@@ -1379,13 +1625,13 @@ def export(builder, preview):
     ba._port_merge(root,{})
     for group in groups:
         group.parent = root
-    fit_dimensions(root,size)
+    stretch = fit_dimensions(root,size)
     triangles = sum(len(p.vertices)-2 for o in root.children_recursive if o.type=="MESH" for p in o.data.polygons)
     if triangles>limit:
         raise ValueError(f"{name}: {triangles} > {limit} tri")
     output = REPO/"public/assets/models/city"/(name+".glb")
     ba.export_glb(root,str(output),animations=False)
-    print(f"[residence] {name}: {triangles} tri, {output.stat().st_size} bytes",flush=True)
+    print(f"[residence] {name}: {triangles} tri, {output.stat().st_size} bytes, scale XYZ {stretch}",flush=True)
     if preview:
         bpy.context.view_layer.update()
         for group in groups:

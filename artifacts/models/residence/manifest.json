@@ -79,8 +79,8 @@
       1.8
     ],
     "budget": 940,
-    "triangles": 442,
-    "bytes": 29568,
+    "triangles": 494,
+    "bytes": 32896,
     "meshes": 7
   },
   {
@@ -127,9 +127,9 @@
       2.1
     ],
     "budget": 420,
-    "triangles": 200,
-    "bytes": 13628,
-    "meshes": 4
+    "triangles": 398,
+    "bytes": 25628,
+    "meshes": 6
   },
   {
     "model": "res_winter_garden_planter",
@@ -139,8 +139,8 @@
       1
     ],
     "budget": 760,
-    "triangles": 310,
-    "bytes": 22188,
+    "triangles": 642,
+    "bytes": 50624,
     "meshes": 7
   },
   {
@@ -175,9 +175,9 @@
       2.4
     ],
     "budget": 780,
-    "triangles": 604,
-    "bytes": 34676,
-    "meshes": 5
+    "triangles": 718,
+    "bytes": 42084,
+    "meshes": 6
   },
   {
     "model": "res_coffee_table_marble",
@@ -199,9 +199,9 @@
       2.6
     ],
     "budget": 980,
-    "triangles": 568,
-    "bytes": 37868,
-    "meshes": 9
+    "triangles": 844,
+    "bytes": 49200,
+    "meshes": 8
   },
   {
     "model": "res_wall_art_triptych",
@@ -259,8 +259,8 @@
       2.3
     ],
     "budget": 1240,
-    "triangles": 778,
-    "bytes": 46748,
+    "triangles": 1090,
+    "bytes": 62388,
     "meshes": 8
   },
   {
@@ -343,9 +343,9 @@
       1.2
     ],
     "budget": 960,
-    "triangles": 368,
-    "bytes": 23948,
-    "meshes": 6
+    "triangles": 936,
+    "bytes": 53660,
+    "meshes": 7
   },
   {
     "model": "res_master_bed_king",
@@ -355,9 +355,9 @@
       2.6
     ],
     "budget": 680,
-    "triangles": 534,
-    "bytes": 34652,
-    "meshes": 9
+    "triangles": 620,
+    "bytes": 40804,
+    "meshes": 10
   },
   {
     "model": "res_wardrobe_glass",
@@ -475,8 +475,8 @@
       1.08
     ],
     "budget": 700,
-    "triangles": 420,
-    "bytes": 25028,
+    "triangles": 558,
+    "bytes": 32556,
     "meshes": 5
   },
   {
@@ -787,8 +787,8 @@
       1.25
     ],
     "budget": 1000,
-    "triangles": 892,
-    "bytes": 52672,
+    "triangles": 928,
+    "bytes": 65212,
     "meshes": 4
   },
   {

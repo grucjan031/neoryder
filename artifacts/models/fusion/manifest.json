@@ -280,9 +280,9 @@
       1.15,
       0.85
     ],
-    "triangles": 222,
+    "triangles": 370,
     "budget": 380,
-    "bytes": 17828,
+    "bytes": 25700,
     "materials": [
       "mat_cable",
       "mat_hazard",
@@ -452,9 +452,9 @@
       3.6,
       2.8
     ],
-    "triangles": 674,
+    "triangles": 918,
     "budget": 940,
-    "bytes": 37276,
+    "bytes": 36680,
     "materials": [
       "mat_hivis",
       "mat_metal",

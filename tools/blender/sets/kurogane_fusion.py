@@ -304,17 +304,29 @@ def diagnostic_console(r):
 
 
 def junction_box(r):
-    panel(r,"armored_case",0,.575,0,1.6,1.15,.85,.10,ALLOY)
-    panel(r,"access_door",0,.60,.43,1.39,.87,.025,.05,ENAMEL)
-    hazard(r,0,.22,.446,1.25,.12,7)
-    for x in (-.64,.64):
-        for y in (.38,.91):
-            box(r,"door_hinge",x,y,.46,.08,.16,.04,STEEL)
-    panel(r,"isolator_backplate",-.30,.68,.45,.35,.36,.035,.03,GOLD)
-    beam(r,"emergency_lever",(-.30,.57,.48),(-.30,.83,.53),.07,.055,INK)
-    for x,mat in ((.18,GREEN),(.42,AMBER)):
-        rod(r,"status_lamp",(x,.80,.45),(x,.80,.48),.055,mat,8)
-    vents(r,.31,.52,.448,.30,.18,3)
+    # Szafa stoi na pomostach na środku przejść: detal na wszystkich czterech ścianach i dachu.
+    f = .375
+    box(r,"plinth",0,.025,0,1.42,.05,.70,STEEL)
+    panel(r,"armored_case",0,.545,0,1.5,.99,.75,.09,ALLOY)
+    box(r,"rain_hood",0,1.058,.012,1.56,.035,.82,STEEL)
+    for x,z in ((-.42,-.08),(.36,-.16)):
+        tube(r,"cable_conduit",[(x,1.07,z),(x,1.125,z),(x,1.125,-.42)],.034,INK,6)
+    panel(r,"access_door",0,.57,f+.005,1.31,.80,.025,.05,ENAMEL)
+    hazard(r,0,.18,f+.021,1.2,.10,7)
+    for x in (-.61,.61):
+        for y in (.37,.87):
+            box(r,"door_hinge",x,y,f+.03,.07,.14,.04,STEEL)
+    panel(r,"isolator_backplate",-.28,.66,f+.025,.33,.34,.035,.03,GOLD)
+    beam(r,"emergency_lever",(-.28,.56,f+.05),(-.28,.80,f+.10),.065,.05,INK)
+    for x,mat in ((.18,GREEN),(.40,AMBER)):
+        rod(r,"status_lamp",(x,.78,f+.02),(x,.78,f+.05),.05,mat,8)
+    vents(r,.29,.50,f+.023,.28,.16,3)
+    for s in (-1,1):
+        for i in range(3):
+            quad(r,"side_louver",(s*.751,.50+i*.12,.02),.44,.045,"+x" if s>0 else "-x",INK)
+        box(r,"side_rib",s*.77,.545,-.25,.04,.86,.07,STEEL)
+    for y in (.30,.80):
+        box(r,"back_stiffener",0,y,-f-.02,1.30,.07,.04,STEEL)
 
 
 def control_window_wall(r):
@@ -484,17 +496,21 @@ def deuterium_cryo_tank(r):
     for x in (-.80,.80):
         for z in (-.80,.80):
             beam(r,"splayed_tank_leg",(x*1.2,0,z*1.2),(x,.95,z),.16,.16,STEEL)
-    form(r,"spherical_cryo_vessel",0,0,[(.60,.35,.35,0),(.88,.87,.87,0),
-         (1.40,1.27,1.27,0),(2.1,1.4,1.4,0),(2.73,1.17,1.17,0),
-         (3.15,.68,.68,0),(3.29,.24,.24,0)],PAPER,16)
-    drum(r,"equatorial_seam",0,0,2.06,2.12,1.405,STEEL,16)
-    drum(r,"safety_neck",0,0,3.29,3.51,.14,STEEL,8)
-    valve(r,0,3.48,.18,.12)
+            box(r,"leg_foot",x*1.2,.02,z*1.2,.30,.04,.30,STEEL)
+    # Kula z gęstszym profilem i gładkimi normalnymi (export SMOOTH) zamiast 16-ściennej bryły.
+    sphere = [(2.06+1.40*math.sin(a),1.40*math.cos(a)) for a in
+              [math.radians(d) for d in (-64,-50,-35,-18,0,18,35,50,66)]]
+    form(r,"spherical_cryo_vessel",0,0,[(.60,.36,.36,0)]+[(y,rad,rad,0) for y,rad in sphere]
+         +[(3.40,.25,.25,0)],PAPER,18)
+    drum(r,"equatorial_seam",0,0,2.03,2.11,1.42,STEEL,18)
+    drum(r,"manway_flange",0,0,3.38,3.44,.30,STEEL,10)
+    drum(r,"safety_neck",0,0,3.44,3.56,.14,STEEL,8)
+    valve(r,0,3.53,.18,.12)
     for x in (-.23,.23):
-        rod(r,"ladder_stile",(x,.10,1.36),(x,2.95,1.36),.028,STEEL,6)
-    for i in range(10):
-        rod(r,"ladder_rung",(-.23,.2+i*.28,1.36),(.23,.2+i*.28,1.36),.021,STEEL,6)
-    face(r,"temperature_window",.70,2.2,1.23,.18,.45,BLUE)
+        rod(r,"ladder_stile",(x,.10,1.38),(x,2.95,1.38),.028,STEEL,6)
+    for i in range(9):
+        rod(r,"ladder_rung",(-.23,.24+i*.3,1.38),(.23,.24+i*.3,1.38),.021,STEEL,6)
+    face(r,"temperature_window",.70,2.25,1.235,.18,.45,BLUE)
 
 
 def fuel_gantry_crane(r):
@@ -722,6 +738,10 @@ CATALOG = {
 }
 
 
+# Materiały cieniowane gładko (pozostałe ściany zostają płaskie, w stylu zestawu).
+SMOOTH = {deuterium_cryo_tank: {PAPER}}
+
+
 def export(builder, preview):
     name = "fus_" + builder.__name__
     ba.reset_scene()
@@ -734,8 +754,9 @@ def export(builder, preview):
     fit_dimensions(root,size)
     meshes = [o for o in root.children if o.type == "MESH"]
     for obj in meshes:
+        soft = obj.data.materials[0].name in SMOOTH.get(builder,())
         for polygon in obj.data.polygons:
-            polygon.use_smooth = False
+            polygon.use_smooth = soft
     triangles = sum(len(p.vertices)-2 for o in meshes for p in o.data.polygons)
     if triangles > budget:
         raise ValueError(f"{name}: {triangles} > {budget} tri")

@@ -3147,26 +3147,52 @@ def build_city_vent_grate():
 
 def build_city_trash_bags():
     root = _city_root("city_trash_bags")
-    # Szlif 2: worki z przewężeniem pod supłem, przysiadłe na podłożu i nierówne;
-    # czwarty, mały worek jest scalony z `bag_1` (ten sam materiał, bez nowego węzła).
+    # Szlif 3 (przegląd run6): zamiast ikozaedrów lofty z fałdami, przewężoną szyjką
+    # i odstającym kłębkiem folii nad opaską; gładkie normalne, AABB jak w szlifie 2.
     bags = ((-.27, -.16, .32, .58, "mat_rubber", 0), (.26, -.04, .29, .51, "mat_plastic", 1),
             (-.08, .29, .25, .43, "mat_rubber", 2), (.30, .30, .17, .30, "mat_plastic", 3))
+    profile = ((0, .58), (.05, .88), (.22, 1.0), (.46, .97), (.64, .84), (.77, .52),
+               (.85, .17), (.92, .30), (1.0, .09))
     for i, (x, z, w, h, mat, seed) in enumerate(bags):
-        bm = bm_ico(1, subdiv=1, scale=(w, w * .86, h * .5))
-        bottom = min(v.co.z for v in bm.verts)
-        for v in bm.verts:
-            t = (v.co.z - bottom) / h
-            # Neck: the top fifth gathers towards the knot; the base bulges and sags.
-            squeeze = .5 if t > .88 else (.86 if t > .74 else 1.0 + .12 * math.sin(math.pi * min(t, .6) / .6))
-            wobble = 1.0 + .07 * math.sin(v.co.x * 23 + seed * 1.7) * math.cos(v.co.y * 19 + seed)
-            v.co.x *= squeeze * wobble
-            v.co.y *= squeeze * wobble
-            v.co.z = max(v.co.z - bottom, .025) * (1.0 if t > .3 else .85)
-        name = "bag_extra" if i == 3 else f"bag_{i}"
-        mesh_object(name, bm, mat, parent=root, location=_city_point((x, -.025, z)))
-        _city_rod(root, "tie" if i < 3 else "tie_extra", (x, h * .86, z), (x + .04, h + .05, z),
-                  .035 if i < 3 else .028, "mat_hivis", 5)
+        sides = 8 if i == 3 else 10
+        lean = (.06 * math.cos(seed * 2.1), .05 * math.sin(seed * 1.3))
+        rings = []
+        for t, k in profile:
+            ring = []
+            for j in range(sides):
+                a = j * math.tau / sides + seed
+                # Fałdy folii: dwie harmoniczne i płytkie zagniecenia co drugi wierzchołek.
+                fold = 1 + .09 * math.sin(3 * a + seed * 1.7) + .05 * math.sin(7 * a + seed)
+                crease = .93 if j % 2 and .1 < t < .8 else 1.0
+                rad = k * fold * crease * (1 if t < .84 else .55 + .45 * k)
+                sag = 1.0 + .08 * math.sin(math.pi * min(t, .5) / .5) if t < .5 else 1.0
+                ring.append((x + lean[0] * t * h + w * rad * sag * math.cos(a), h * t * (.98 if t else 1),
+                             z + lean[1] * t * h + w * .86 * rad * sag * math.sin(a)))
+            rings.append(ring)
+        bag = _city_hull(root, "bag_extra" if i == 3 else f"bag_{i}", rings, mat)
+        for polygon in bag.data.polygons:
+            polygon.use_smooth = True
+        neck = (x + lean[0] * .85 * h, h * .845, z + lean[1] * .85 * h)
+        _city_hull(root, "tie" if i < 3 else "tie_extra", [
+            [(neck[0] + w * r * math.cos(j * math.tau / 6), neck[1] + dy, neck[2] + w * .86 * r * math.sin(j * math.tau / 6))
+             for j in range(6)] for dy, r in ((-.035, .2), (.03, .2))], "mat_hivis")
     _city_merge_details(root, {"bag_extra": "bag_1", "tie_extra": "tie.001"})
+    # Dopasuj do pomiaru szlifu 2 (mapModelBounds.json), żeby kolizje i ustawienia na mapach nie drgnęły.
+    bpy.context.view_layer.update()
+    meshes = [o for o in root.children if o.type == "MESH"]
+    pts = [o.matrix_world @ v.co for o in meshes for v in o.data.vertices]
+    lo = Vector(tuple(min(q[a] for q in pts) for a in range(3)))
+    hi = Vector(tuple(max(q[a] for q in pts) for a in range(3)))
+    target = Vector((1.1126, .9222, .644))
+    pivot = Vector(((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, lo.z))
+    for o in meshes:
+        o.data.transform(Matrix.Translation(-pivot) @ o.matrix_world)
+        for v in o.data.vertices:
+            v.co = Vector(tuple(v.co[a] * target[a] / (hi[a] - lo[a]) for a in range(3)))
+        o.matrix_world = Matrix.Identity(4)
+        o.location = (0, 0, 0)
+        o.parent = root
+        o.matrix_parent_inverse = root.matrix_world.inverted()
     return root
 
 

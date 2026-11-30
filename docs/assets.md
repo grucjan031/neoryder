@@ -85,7 +85,7 @@ obsługa rozpiętości po stronie renderu pozostaje zadaniem integracji.
 | `city_ad_screen.glb`      | 1,100 × 2,294 × 0,182  | nie     | ściana    | `housing`, `bezel`, `screen`, `wall_arm`, `led_edge`, `conduit`, `sticker`                                                                                                                                          |      176 |
 | `city_street_lamp.glb`    | 0,440 × 4,500 × 1,280  | nie     | podłoże   | `base`, `pole`, `band`, `arm`, `head`, `lamp`, `service_box`, `warning`                                                                                                                                             |      490 |
 | `city_vent_grate.glb`     | 1,000 × 0,050 × 1,000  | nie     | podłoże   | `recess`, `frame`, `grate_bar`, `crossbar`                                                                                                                                                                          |      168 |
-| `city_trash_bags.glb`     | 1,113 × 0,644 × 0,922  | nie     | podłoże   | `bag`, `tie`                                                                                                                                                                                                        |      144 |
+| `city_trash_bags.glb`     | 1,113 × 0,644 × 0,922  | nie     | podłoże   | `bag`, `tie` (szlif 3: lofty z fałdami, szyjką i kłębkiem folii, gładkie normalne)                                                                                                                                  |      748 |
 | `city_traffic_cone.glb`   | 0,460 × 0,700 × 0,460  | nie     | podłoże   | `base`, `cone`, `reflector_band`                                                                                                                                                                                    |      152 |
 | `city_holo_projector.glb` | 0,600 × 0,200 × 0,600  | nie     | podłoże   | `disc_base`, `clamp`, `emitter_ring`, `emitter`                                                                                                                                                                     |      204 |
 | `city_antenna.glb`        | 1,560 × 2,250 × 1,270  | nie     | podłoże   | `mast`, `frame`, `foot`, `aerial`, `dish`, `dish_mount`, `receiver`, `coax`, `beacon`                                                                                                                               |      636 |
@@ -1293,22 +1293,50 @@ Zestaw `tools/blender/sets/bulwar_market.py` zapisuje GLB w `public/assets/model
 | `bw_targ_noodle_cart` | 2,6 × 2,5 × 1,5 | 3564 | Wózek ma dwa przykryte gary, jeden otwarty, chochlę i tablicę menu pod falistym daszkiem. |
 | `bw_targ_wok_station` | 1,8 × 2,1 × 0,9 | 1316 | Dwa woki stoją pod metalowym okapem, a wąż łączy palenisko z ochrową butlą. |
 | `bw_targ_stool_set` | 1,6 × 0,5 × 1,6 | 1196 | Cztery rozstawione stołki otaczają skrzynkę z miskami i pałeczkami. |
-| `bw_targ_tarp_canopy` | 4 × 3,6 × 3 | 3640 | Oliwkowe płótno ugina się między czterema rurami z odciągami, nad pojedynczym lampionem. |
-| `bw_targ_fish_table` | 2,4 × 1,1 × 1,2 | 2456 | Dziewięć ryb leży w pochylonej wannie z kruszonym lodem obok wagi i pojemnika. |
-| `bw_targ_hanging_rack` | 2,4 × 1,6 × 0,3 | 1716 | Na hakach pod szyną wiszą cztery suszone ryby i dwie mechaniczne dłonie. |
+| `bw_targ_tarp_canopy` | 4 × 3,6 × 3 | 4672 | Oliwkowe płótno o gładkich normalnych ugina się między czterema rurami z odciągami; dłuższe krawędzie mają postrzępione lambrekiny, pod spodem wisi pojedynczy lampion. |
+| `bw_targ_fish_table` | 2,4 × 1,1 × 1,2 | 3842 | Dziewięć wrzecionowatych ryb (gładkie tułowie, płetwy, skrzela) leży na jasnej pryzmie kruszonego lodu w pochylonej wannie, obok wagi i pojemnika. |
+| `bw_targ_hanging_rack` | 2,4 × 1,6 × 0,3 | 2036 | Na hakach pod szyną wiszą cztery spłaszczone, gładko cieniowane suszone ryby i dwie mechaniczne dłonie. |
 | `bw_targ_cold_door` | 2,4 × 2,6 × 0,3 | 624 | Izolowane drzwi na rolkach odsłaniają paski PCV, a nad dźwignią świeci błękitna dioda. |
 | `bw_targ_parts_stall` | 3 × 2,6 × 1,4 | 3784 | Przeszklona lada pokazuje protezy i moduły pod półkami z pojemnikami oraz trzema ekranami. |
 | `bw_targ_drawer_wall` | 3 × 2,8 × 0,5 | 3800 | W drewnianej ramie mieszczą się 42 opisane szufladki, z których kilka pozostawiono wysuniętych. |
 | `bw_targ_implant_chair` | 1,2 × 2,3 × 2,1 | 1772 | Połatany fotel ma trzy przegubowe narzędzia, klosz, tackę i wiadro. |
-| `bw_targ_curtain_screen` | 2,4 × 2,1 × 0,3 | 3640 | Oliwkowa zasłona zwisa w fałdach z rurowej ramy na kółkach. |
+| `bw_targ_curtain_screen` | 2,4 × 2,1 × 0,3 | 4540 | Oliwkowa zasłona o gładkich normalnych zwisa z rurowej ramy na kółkach; fałdy są ściągnięte przy kółkach, głębsze i nieregularne przy falującym rąbku. |
 | `bw_targ_tea_table` | 1,8 × 0,7 × 1,8 | 2072 | Cztery poduchy otaczają niski stół z tacą, czajnikiem i trzema czarkami. |
 | `bw_targ_tea_counter` | 3,6 × 2,4 × 1 | 4412 | Dwa samowary z kranikami stoją przed oświetlonym regałem z puszkami herbaty. |
-| `bw_targ_paper_lantern` | 0,5 × 0,9 × 0,5 | 388 | Ciepłobiały papierowy klosz ma żebra, ciemne obręcze, zawiesie i chwost. |
-| `bw_targ_paper_lantern_amber` | 0,5 × 0,9 × 0,5 | 388 | Bursztynowy wariant zachowuje takie samo zawiesie i profil jak biały lampion. |
-| `bw_targ_crate_stack` | 1,2 × 1,5 × 0,9 | 1416 | Trzy przesunięte względem siebie ażurowe skrzynki mieszczą oliwkowe i ochrowe warzywa. |
+| `bw_targ_paper_lantern` | 0,5 × 0,9 × 0,5 | 396 | Ciepłobiały papierowy klosz ma cztery ciemne bambusowe żeberka, obręcze, zawiesie i chwost. |
+| `bw_targ_paper_lantern_amber` | 0,5 × 0,9 × 0,5 | 396 | Bursztynowy wariant ma te same żeberka i profil; ciemny szkielet dzieli świecący klosz, więc nie zlewa się w plamę. |
+| `bw_targ_crate_stack` | 1,2 × 1,5 × 0,9 | 1488 | Trzy przesunięte względem siebie ażurowe skrzynki; w górnej leży sześć żebrowanych, gładko cieniowanych dyń oliwkowych i ochrowych. |
 | `bw_targ_stage` | 8 × 5,2 × 5 | 3340 | Na podeście z desek stoi mównica między głośnikami i ekranami, pod kratownicą z czterema reflektorami. |
 | `bw_targ_neon_totem` | 1 × 6 × 0,6 | 912 | Pięć podświetlonych kasetonów wystaje na przemian po obu stronach masztu z antenami. |
 | `bw_targ_shrine` | 1 × 1,6 × 0,7 | 1928 | Drewniana kapliczka mieści kota z uniesioną łapą, miseczki i dwie bursztynowe świeczki. |
+
+Po przeglądzie zrzutów run6 (XII 2026) poprawiono modele ocenione jako prymitywne: dynie w
+`bw_targ_crate_stack` (żebrowane lofty zamiast sześciościanów), ryby w `bw_targ_fish_table` i
+`bw_targ_hanging_rack` (gęstsze wrzeciono, gładkie normalne, lód jako jasne podłoże), sztywne
+fałdy `bw_targ_curtain_screen`, schodkowe cieniowanie `bw_targ_tarp_canopy` (gładkie normalne
+płótna, lambrekiny) oraz lampiony (ciemne żeberka na świecącym kloszu). Poza zestawem: worki
+`city_trash_bags` w `build_assets.py` (szlif 3). Tkaniny, owoce i ryby mają gładkie normalne
+(`smooth()` w zestawie), reszta zostaje fasetowana. AABB wszystkich modeli i wpisy
+`mapModelBounds.json` pozostały bez zmian; budżety pilnuje `tests/unit/cityModels.test.ts`.
+Porównanie: [`contact-run6-before-after.jpg`](../artifacts/models/bulwar/contact-run6-before-after.jpg).
+Zielona „brama” z p006/p009/p012 to blok drzwi `entry` generatora, a szare kartony w hali
+rybnej to bloki `metal`/`plaster` z `_run6Dress.mjs`, nie modele.
+
+## Elektrownia fuzyjna (run8) — poprawki modeli
+
+Zestaw `tools/blender/sets/kurogane_fusion.py` (katalog i budżety: `docs/maps/run8.md` §6.1,
+pomiary: `artifacts/models/fusion/manifest.json`). Po przeglądzie zrzutów run8 (XII 2026):
+
+| ID | X × Y × Z [m] | Trójkąty przed → po / budżet | Bajty GLB | Zmiana |
+|---|---|---:|---:|---|
+| `fus_junction_box` | 1,6 × 1,15 × 0,85 | 222 → 370 / 380 | 25700 | Szafa stoi na środku pomostów, więc ma detal z każdej strony: cokół, daszek, dwa peszle kablowe, żaluzje i żebra boczne, usztywnienia z tyłu. |
+| `fus_deuterium_cryo_tank` | 2,8 × 3,6 × 2,8 | 674 → 918 / 940 | 36680 | Kula z 18 ścianami i 11 przekrojami, gładko cieniowana (`SMOOTH` w eksporcie), właz z kołnierzem i stopy podpór. |
+
+AABB i wpisy `mapModelBounds.json` bez zmian. Beżowe, spękane filary (p029, p068, p069) to
+bloki `metal` 0,48 × 4,4 × 0,48 generatora (nie modele); „beżowe prostopadłościany ze skosem”
+przy pierścieniu tokamaka (p036, p058) i „gołe szare prostopadłościany” na przejściach to właśnie
+`fus_junction_box` oglądana od boku lub od tyłu. Porównanie:
+[`contact-run8-before-after.jpg`](../artifacts/models/fusion/contact-run8-before-after.jpg).
 
 ## Splasharty ekranów ładowania
 
@@ -1335,6 +1363,13 @@ projektu: AABB, budżety, paletę, materiały, UV, batching, PNG oraz prześwity
 `--write-bounds` aktualizuje wyłącznie wpisy `res_*` w `mapModelBounds.json`.
 Pomiary i rozmiary plików: `artifacts/models/residence/manifest.json`.
 Przegląd zestawu: `contact-1.jpg`–`contact-4.jpg` w tym samym katalogu.
+
+Po przeglądzie zrzutów run7 (XI 2026) przebudowano 10 modeli ocenionych jako „stosy brył”:
+kominek (filary paleniska, gzyms i kanelowany komin jako jedna bryła), fikus i donicę ogrodu
+zimowego (szerokie, sfałdowane liście zamiast kolców), sofę L, fotel kubełkowy, leżak, łóżko,
+fortepian (burta, uniesiona klapa, cieńsze klawisze, liryka z pedałami), limuzynę (lofty
+przekrojów z nadkolami i felgami) oraz zbroję na stojaku (segmentowe płyty). AABB pozostały
+bez zmian. Porównanie: `contact-run7-before-after.jpg`; nowe sumy SHA-256 w `batch1-sha256.json`.
 
 ### Montaż i materiały
 
@@ -1383,30 +1418,30 @@ przezierność gablot i fasady oraz brak nakładania kabiny na proceduralne czę
 | [`res_elevator_cab`](../artifacts/models/residence/res_elevator_cab.png) | 2.60 × 3.00 × 2.60 | 348 | 860 | 28924 |
 | [`res_elevator_shaft_door`](../artifacts/models/residence/res_elevator_shaft_door.png) | 3.20 × 3.20 × 0.34 | 240 | 480 | 21404 |
 | [`res_elevator_call_panel`](../artifacts/models/residence/res_elevator_call_panel.png) | 0.42 × 1.40 × 0.20 | 152 | 320 | 15900 |
-| [`res_fireplace_column`](../artifacts/models/residence/res_fireplace_column.png) | 2.80 × 9.60 × 1.80 | 442 | 940 | 29568 |
+| [`res_fireplace_column`](../artifacts/models/residence/res_fireplace_column.png) | 2.80 × 9.60 × 1.80 | 494 | 940 | 32896 |
 | [`res_chandelier_linear`](../artifacts/models/residence/res_chandelier_linear.png) | 3.60 × 0.45 × 0.90 | 264 | 380 | 13436 |
 | [`res_recessed_led_strip`](../artifacts/models/residence/res_recessed_led_strip.png) | 3.00 × 0.25 × 0.40 | 66 | 180 | 7200 |
 | [`res_indoor_pool_basin`](../artifacts/models/residence/res_indoor_pool_basin.png) | 6.00 × 0.45 × 14.00 | 218 | 680 | 16840 |
-| [`res_pool_lounger`](../artifacts/models/residence/res_pool_lounger.png) | 0.95 × 0.85 × 2.10 | 200 | 420 | 13628 |
-| [`res_winter_garden_planter`](../artifacts/models/residence/res_winter_garden_planter.png) | 2.60 × 1.65 × 1.00 | 310 | 760 | 22188 |
+| [`res_pool_lounger`](../artifacts/models/residence/res_pool_lounger.png) | 0.95 × 0.85 × 2.10 | 398 | 420 | 25628 |
+| [`res_winter_garden_planter`](../artifacts/models/residence/res_winter_garden_planter.png) | 2.60 × 1.65 × 1.00 | 642 | 760 | 50624 |
 | [`res_biometric_arch`](../artifacts/models/residence/res_biometric_arch.png) | 3.40 × 2.70 × 1.20 | 178 | 520 | 15128 |
 | [`res_bonsai_pedestal`](../artifacts/models/residence/res_bonsai_pedestal.png) | 1.60 × 1.75 × 1.60 | 368 | 820 | 22932 |
-| [`res_luxury_sofa_l`](../artifacts/models/residence/res_luxury_sofa_l.png) | 3.80 × 0.95 × 2.40 | 604 | 780 | 34676 |
+| [`res_luxury_sofa_l`](../artifacts/models/residence/res_luxury_sofa_l.png) | 3.80 × 0.95 × 2.40 | 718 | 780 | 42084 |
 | [`res_coffee_table_marble`](../artifacts/models/residence/res_coffee_table_marble.png) | 2.20 × 0.55 × 1.20 | 300 | 360 | 22376 |
-| [`res_grand_piano_holo`](../artifacts/models/residence/res_grand_piano_holo.png) | 2.20 × 1.45 × 2.60 | 568 | 980 | 37868 |
+| [`res_grand_piano_holo`](../artifacts/models/residence/res_grand_piano_holo.png) | 2.20 × 1.45 × 2.60 | 844 | 980 | 49200 |
 | [`res_wall_art_triptych`](../artifacts/models/residence/res_wall_art_triptych.png) | 3.60 × 1.80 × 0.16 | 173 | 340 | 14196 |
 | [`res_dining_table_long`](../artifacts/models/residence/res_dining_table_long.png) | 2.00 × 1.05 × 5.20 | 752 | 1120 | 42744 |
 | [`res_kitchen_island`](../artifacts/models/residence/res_kitchen_island.png) | 3.80 × 1.15 × 1.60 | 498 | 860 | 30300 |
 | [`res_smart_fridge`](../artifacts/models/residence/res_smart_fridge.png) | 1.60 × 2.20 × 0.95 | 460 | 620 | 35720 |
-| [`res_armored_limo`](../artifacts/models/residence/res_armored_limo.png) | 5.40 × 1.65 × 2.30 | 778 | 1240 | 46748 |
+| [`res_armored_limo`](../artifacts/models/residence/res_armored_limo.png) | 5.40 × 1.65 × 2.30 | 1090 | 1240 | 62388 |
 | [`res_garage_tool_wall`](../artifacts/models/residence/res_garage_tool_wall.png) | 3.40 × 2.20 × 0.45 | 626 | 680 | 41944 |
 | [`res_investigation_board_iskra`](../artifacts/models/residence/res_investigation_board_iskra.png) | 3.20 × 1.80 × 0.22 | 587 | 740 | 37516 |
 | [`res_colonel_desk`](../artifacts/models/residence/res_colonel_desk.png) | 3.00 × 1.15 × 1.35 | 368 | 880 | 29544 |
 | [`res_bookshelf_wall`](../artifacts/models/residence/res_bookshelf_wall.png) | 3.20 × 2.80 × 0.75 | 576 | 760 | 36308 |
 | [`res_holo_globe_stand`](../artifacts/models/residence/res_holo_globe_stand.png) | 1.40 × 1.60 × 1.40 | 404 | 640 | 19680 |
 | [`res_trophy_case_tall`](../artifacts/models/residence/res_trophy_case_tall.png) | 2.40 × 2.40 × 0.85 | 485 | 840 | 32276 |
-| [`res_armor_display_stand`](../artifacts/models/residence/res_armor_display_stand.png) | 1.60 × 2.35 × 1.20 | 368 | 960 | 23948 |
-| [`res_master_bed_king`](../artifacts/models/residence/res_master_bed_king.png) | 2.80 × 1.25 × 2.60 | 534 | 680 | 34652 |
+| [`res_armor_display_stand`](../artifacts/models/residence/res_armor_display_stand.png) | 1.60 × 2.35 × 1.20 | 936 | 960 | 53660 |
+| [`res_master_bed_king`](../artifacts/models/residence/res_master_bed_king.png) | 2.80 × 1.25 × 2.60 | 620 | 680 | 40804 |
 | [`res_wardrobe_glass`](../artifacts/models/residence/res_wardrobe_glass.png) | 3.20 × 2.40 × 0.85 | 497 | 740 | 31480 |
 | [`res_sauna_cabin`](../artifacts/models/residence/res_sauna_cabin.png) | 2.80 × 2.40 × 2.20 | 528 | 820 | 34620 |
 | [`res_interrogation_chair`](../artifacts/models/residence/res_interrogation_chair.png) | 1.25 × 1.45 × 1.35 | 508 | 960 | 36008 |
@@ -1421,7 +1456,7 @@ przezierność gablot i fasady oraz brak nakładania kabiny na proceduralne czę
 21 modeli z §3.5 `docs/maps/run7.md` i listy `PENDING_MODELS` oraz 10 dodatków:
 stolik boczny, lampa łukowa, lampa stołowa, szafka nocna, stołek barowy, ściana TV,
 fikus, rzeźba, puf i otwarty regał dekoracyjny. Łącznie katalog zawiera 69 modeli.
-Pierwsze 38 GLB pozostaje identyczne bajtowo; walidator sprawdza zapisane SHA-256.
+Walidator sprawdza zapisane SHA-256 pierwszych 38 GLB (`batch1-sha256.json`).
 To osobne zasoby do późniejszego podpięcia przez autora mapy.
 
 ```powershell
@@ -1459,7 +1494,7 @@ Pełny raport drugiej partii: [batch2-report.md](../artifacts/models/residence/b
 | Model / PNG | X x Y x Z (m) | Tri | Limit tri | Bajty |
 |---|---|---:|---:|---:|
 | [res_dining_chair](../artifacts/models/residence/res_dining_chair.png) | 0.62 x 0.96 x 0.66 | 286 | 520 | 18324 |
-| [res_lounge_armchair](../artifacts/models/residence/res_lounge_armchair.png) | 1.12 x 1.02 x 1.08 | 420 | 700 | 25028 |
+| [res_lounge_armchair](../artifacts/models/residence/res_lounge_armchair.png) | 1.12 x 1.02 x 1.08 | 558 | 700 | 32556 |
 | [res_freestanding_tub](../artifacts/models/residence/res_freestanding_tub.png) | 2.20 x 0.85 x 1.20 | 558 | 980 | 32732 |
 | [res_whisky_bar_counter](../artifacts/models/residence/res_whisky_bar_counter.png) | 3.20 x 1.42 x 1.20 | 754 | 1100 | 47468 |
 | [res_tactical_gun_cabinet](../artifacts/models/residence/res_tactical_gun_cabinet.png) | 2.20 x 2.20 x 0.80 | 626 | 1120 | 43572 |
@@ -1485,7 +1520,7 @@ Pełny raport drugiej partii: [batch2-report.md](../artifacts/models/residence/b
 | [res_nightstand](../artifacts/models/residence/res_nightstand.png) | 0.68 x 0.60 x 0.54 | 250 | 480 | 19696 |
 | [res_bar_stool](../artifacts/models/residence/res_bar_stool.png) | 0.56 x 1.04 x 0.58 | 244 | 560 | 16464 |
 | [res_tv_acoustic_wall](../artifacts/models/residence/res_tv_acoustic_wall.png) | 3.60 x 2.70 x 0.55 | 434 | 760 | 29436 |
-| [res_ficus_planter](../artifacts/models/residence/res_ficus_planter.png) | 1.25 x 1.90 x 1.25 | 892 | 1000 | 52672 |
+| [res_ficus_planter](../artifacts/models/residence/res_ficus_planter.png) | 1.25 x 1.90 x 1.25 | 928 | 1000 | 65212 |
 | [res_abstract_sculpture](../artifacts/models/residence/res_abstract_sculpture.png) | 0.90 x 1.82 x 0.80 | 534 | 1100 | 31604 |
 | [res_ottoman](../artifacts/models/residence/res_ottoman.png) | 0.88 x 0.44 x 0.86 | 308 | 420 | 18864 |
 | [res_decor_shelf](../artifacts/models/residence/res_decor_shelf.png) | 1.90 x 2.22 x 0.50 | 600 | 980 | 37680 |

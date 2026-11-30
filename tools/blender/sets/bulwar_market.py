@@ -32,6 +32,20 @@ def component(root, name):
     pieces[0].name = name
 
 
+def smooth(obj):
+    """Gładkie normalne dla tkanin, owoców i ryb; reszta zestawu zostaje fasetowana."""
+    for polygon in obj.data.polygons:
+        polygon.use_smooth = True
+    return obj
+
+
+def upward(obj):
+    """Otwarta płachta jednostronna: normalne w górę (oś Z Blendera)."""
+    if sum(p.normal.z for p in obj.data.polygons) < 0:
+        obj.data.flip_normals()
+    return obj
+
+
 def box(r, name, x, y, z, w, h, d, mat, bevel=0):
     return cbox(r, name, (w, h, d), (x, y, z), mat, bevel)
 
@@ -76,7 +90,7 @@ def skin(r, name, nx, ny, point, mat, offset):
             + list(range(n-2,n-nx-2,-1)) + [j*(nx+1) for j in range(ny-1,0,-1)])
     for a,b in zip(edge,edge[1:]+edge[:1]):
         faces.append((a,b,b+n,a+n))
-    surface(r,name,verts,faces,mat)
+    return surface(r,name,verts,faces,mat)
 
 
 def roof(r, w, y, d, mat):
@@ -97,20 +111,34 @@ def pot(r, x, y, z, radius, h, lid=False, mat=ALLOY):
 def lamp(r, x, bottom, z, scale, mat, stitched=True):
     def profile(name, points, material, sides):
         turned(r,name,x,z,[(bottom+h*scale,rad*scale) for h,rad in points],material,sides)
+    def envelope(u):
+        return .145+.105*math.sin(math.pi*u)
     # Szwy papieru: naprzemienne grzbiety i wklęsłe załamania jednego klosza.
-    ribs = []
-    for i in range(15):
-        u = i/14
-        ribs.append((.15+.47*u, .145+.105*math.sin(math.pi*u)-.018*(i%2)))
-    profile("pleated_paper",ribs,mat,8)
+    rings = 11 if stitched else 15
+    pleats = []
+    for i in range(rings):
+        u = i/(rings-1)
+        pleats.append((.15+.47*u, envelope(u)-(.024 if stitched else .018)*(i%2)))
+    profile("pleated_paper",pleats,mat,8)
     for y in (.14,.62):
-        profile("binding",[(y,.15),(y+.024,.15)],DARK,8)
-    profile("silk_tassel",[(0,.031),(.082,.014),(.11,.03),(.14,.012)],OCHRE,6)
+        profile("binding",[(y,.15),(y+.024,.15)] if not stitched else [(y-.004,.156),(y+.028,.156)],
+                DARK,8)
+    profile("silk_tassel",[(0,.031),(.082,.014),(.11,.03),(.14,.012)],OCHRE,6 if not stitched else 4)
     profile("cord",[(.644,.009),(.9,.009)],RUBBER,4)
-    for i in range(10 if stitched else 0):
-        a=TAU*i/10
-        px=x+.14*scale*math.cos(a)
-        pz=z+.14*scale*math.sin(a)
+    if stitched:
+        # Cztery bambusowe żeberka przecinają świecący klosz, więc z daleka nie zlewa się w plamę.
+        for k in range(4):
+            a = TAU*(k+.5)/4
+            rib = []
+            for i in range(5):
+                u = i/4
+                rad = (envelope(u)+.006)*scale
+                rib.append((x+rad*math.cos(a), bottom+(.15+.47*u)*scale, z+rad*math.sin(a)))
+            tube(r,"bamboo_rib",rib,.012*scale,DARK,3)
+    for i in range(6 if stitched else 0):
+        a=TAU*i/6
+        px=x+.15*scale*math.cos(a)
+        pz=z+.15*scale*math.sin(a)
         py=bottom+.628*scale
         d=.015*scale
         surface(r,"binding_knot",[(px-d,py,pz),(px+d,py,pz),(px,py+d,pz+d),
@@ -222,7 +250,14 @@ def targ_tarp_canopy(r):
         sag = .44*math.sin(math.pi*u)+.23*math.sin(math.pi*v)
         fold = .075*math.sin(TAU*(4*u+.36*v))*math.sin(math.pi*v)
         return ((u-.5)*3.8,3.6-.10*u-.07*v-sag+fold,(v-.5)*2.8)
-    skin(r,"patched_canvas",32,18,cloth,OLIVE,(0,-.014,0))
+    smooth(skin(r,"patched_canvas",32,18,cloth,OLIVE,(0,-.014,0)))
+    # Postrzępione lambrekiny na dłuższych krawędziach łamią prostą linię dachu.
+    for v in (0,1):
+        def valance(u,w,v=v):
+            x,y,z=cloth(u,v)
+            drop=w*(.17+.05*math.cos(TAU*7*u)+.025*math.sin(TAU*17*u+v))
+            return (x,y-drop,z+(v-.5)*.02*w+.012*math.sin(TAU*5*u)*w)
+        smooth(skin(r,"valance",42,2,lambda u,w,f=valance: f(.035+.93*u,w),OLIVE,(0,0,(.5-v)*.012)))
     for u in (0,1):
         for v in (0,1):
             x,y,z=cloth(u,v)
@@ -243,15 +278,28 @@ def fish(r,x,y,z,length,angle,dried=False):
             b,c=.66*b+.75*c,-.75*b+.66*c
         return (x+length*(a*math.cos(angle)-b*math.sin(angle)),
                 y+length*(a*math.sin(angle)+b*math.cos(angle)),z+c*length)
+    sides=8 if dried else 10
+    flat=.55 if dried else 1
     rings=[]
-    for a,h,d in ((-.34,.032,.024),(-.23,.092,.06),(.02,.143,.1),(.23,.105,.078),(.34,.025,.032)):
-        rings.append([point(a,h*math.cos(TAU*i/8),d*math.sin(TAU*i/8)) for i in range(8)])
-    ba._city_hull(r,"fish_body",rings,OCHRE if dried else ALLOY)
-    for outline in (((-.29,0),(-.49,.14),(-.445,0),(-.49,-.14)),
-                    ((-.17,.09),(-.09,.205),(.11,.13))):
-        ba._city_hull(r,"fin",[[point(a,b,c) for a,b in outline] for c in (-.012,.012)],
-                      WOOD if dried else NAVY)
-    rod(r,"eye",point(.216,.034,.058),point(.216,.034,.082),.024*length,DARK,8)
+    # Wrzecionowaty tułów z garbem grzbietu, spłaszczony bok i tępy pysk.
+    for a,h,d,lift in ((-.355,.026,.018,0),(-.31,.05,.032,0),(-.22,.098,.058,.004),
+                       (-.06,.142,.088,.012),(.10,.140,.086,.012),(.22,.108,.068,.006),
+                       (.305,.066,.044,-.004),(.355,.018,.02,-.012)):
+        rings.append([point(a,lift+h*math.cos(TAU*i/sides),flat*d*math.sin(TAU*i/sides))
+                      for i in range(sides)])
+    smooth(ba._city_hull(r,"fish_body",rings,OCHRE if dried else ALLOY))
+    fins = WOOD if dried else NAVY
+    for outline in (((-.33,0),(-.50,.16),(-.455,.01),(-.455,-.01),(-.50,-.16)),
+                    ((-.20,.10),(-.13,.215),(.02,.205),(.10,.145)),
+                    ((-.17,-.09),(-.07,-.155),(-.02,-.13))):
+        ba._city_hull(r,"fin",[[point(a,b,c) for a,b in outline] for c in (-.01,.01)],fins)
+    for s in (-1,1):
+        ba._city_hull(r,"pectoral_fin",[[point(a,b,s*c) for a,b in ((.17,-.03),(.07,-.075),(.10,-.02))]
+                      for c in (flat*.08,flat*.095)],fins)
+    if not dried:
+        tube(r,"gill_slit",[point(.215,.07,.074),point(.205,0,.088),point(.215,-.07,.074)],
+             .006*length*2,DARK,3)
+    rod(r,"eye",point(.27,.032,.05*flat),point(.27,.032,.072*flat),.026*length,DARK,8)
 
 
 def targ_fish_table(r):
@@ -263,6 +311,18 @@ def targ_fish_table(r):
         box(r,"tray_wall",-.32,bed(z)+.022,z,1.67,.11,.045,ALLOY)
     for x in (-1.14,.50):
         beam(r,"tray_rim",(x,bed(-.53)+.022,-.53),(x,bed(.53)+.022,.53),.045,.11,ALLOY)
+    # Pryzma kruszonego lodu: jasne podłoże, na którym ciemne ryby czytają się z daleka.
+    nx,nz=14,9
+    ice=[]
+    for j in range(nz+1):
+        for i in range(nx+1):
+            px=-1.115+1.59*i/nx
+            pz=-.49+.98*j/nz
+            edge=min(i,nx-i,j,nz-j)
+            bump=.016*math.sin(1.7*i+2.3*j)*math.cos(.9*i-1.3*j)+(.012 if edge else -.004)
+            ice.append((px,bed(pz)+.018+bump,pz))
+    smooth(upward(surface(r,"crushed_ice",ice,[(j*(nx+1)+i,j*(nx+1)+i+1,(j+1)*(nx+1)+i+1,(j+1)*(nx+1)+i)
+                   for j in range(nz) for i in range(nx)],IVORY)))
     for j,z in enumerate((-.32,0,.32)):
         for i in range(3):
             x = -.83+i*.49+.035*(j%2)
@@ -429,9 +489,13 @@ def targ_curtain_screen(r):
         rod(r,"upright",(x,.08,0),(x,2.07,0),.032,STEEL,10)
     rod(r,"rail",(-1.2,2.069,0),(1.2,2.069,0),.031,STEEL,12)
     def pleat(u,v):
-        return (-1.08+2.16*u,1.96-1.69*v-.025*v*math.sin(TAU*3*u),
-                (.076+.024*v)*math.sin(TAU*(8*u+.08*v)))
-    skin(r,"olive_curtain",64,8,pleat,OLIVE,(0,0,-.008))
+        # Fałdy ściągnięte przy kółkach, głębsze i nieregularne przy rąbku; dół lekko odchylony.
+        depth=(.04+.04*v)*(1+.25*math.sin(TAU*(1.4*u+.15)))
+        wave=math.sin(TAU*(8*u+.06*v*math.sin(TAU*2*u)))+.2*math.sin(TAU*(16*u+.3))*v
+        sway=.025*v*v*math.sin(TAU*(1.2*u+.25))
+        hem=.035*v*(math.sin(TAU*3*u)+.6*math.sin(TAU*7*u+1.1))
+        return (-1.08+2.16*u+.012*v*math.sin(TAU*8*u),1.96-1.69*v-hem,depth*wave+sway)
+    smooth(skin(r,"olive_curtain",80,9,pleat,OLIVE,(0,0,-.008)))
     for i in range(9):
         x=-1.08+i*.27
         tube(r,"loop",[(x,1.966,0),(x,2.076,-.04),(x,2.108,0),
@@ -485,6 +549,20 @@ def targ_tea_counter(r):
     box(r,"strip_lamp",0,2.269,-.169,2.80,.015,.067,WHITE)
 
 
+def gourd(r, x, y, z, rad, h, lobes, mat, twist=0.0, lean=0.0):
+    """Dynia z płytkimi bruzdami: na przekrój przypadają po dwa wierzchołki na płat."""
+    sides = lobes*2
+    rings = []
+    for t,k in ((0,.36),(.13,.86),(.44,1),(.78,.80),(1,.24)):
+        ring = []
+        for i in range(sides):
+            a = TAU*i/sides+twist
+            rr = rad*k*(1 if i%2==0 else .83)
+            ring.append((x+rr*math.cos(a)+lean*t*h, y+t*h, z+rr*math.sin(a)))
+        rings.append(ring)
+    return smooth(ba._city_hull(r,"squash_body",rings,mat))
+
+
 def targ_crate_stack(r):
     for j,mat in enumerate((OLIVE,OCHRE,NAVY)):
         x=(0,.026,-.025)[j]
@@ -503,13 +581,20 @@ def targ_crate_stack(r):
                     box(r,"end_slat",x+s*.55,y+h,0,.047,.058,.83,mat)
         if j==2:
             box(r,"produce_liner",x,1.21,0,1.05,.09,.74,OLIVE)
-    for j in range(3):
-        for i in range(4):
-            x=(i-1.5)*.245+.014*math.cos(i+j)
-            z=(j-1)*.24
-            turned(r,"squash",x,z,[(1.25,.06),(1.36,.12),(1.47,.054)],
-                   OLIVE if (i+j)%3 else OCHRE,6)
-            rod(r,"stem",(x,1.46,z),(x+.016,1.50,z),.019,WOOD,5)
+    # Żebrowane dynie różnej wielkości, lekko obrócone i przechylone jak wysypane z worka.
+    for j in range(2):
+        for i in range(3):
+            k=3*j+i
+            rad=.15+.014*math.sin(1.9*k+.4)
+            h=.19+.03*math.cos(1.3*k)
+            x=(i-1)*.335+.02*math.sin(2.7*k)
+            z=(j-.5)*.34+.015*math.cos(3.1*k)
+            with component(r,"lobed_squash"):
+                gourd(r,x,1.235,z,rad,h,5,OCHRE if k in (1,3,5) else OLIVE,.7*k,
+                      .06*math.sin(k))
+                top=1.235+h*.97
+                rod(r,"stem",(x,top-.02,z),(x+.022*math.cos(k),1.50 if k==4 else top+.03,
+                    z+.022*math.sin(k)),.018,WOOD,4,.011)
 
 
 def targ_stage(r):
