@@ -129,6 +129,21 @@
 .mission-goals > div {
   margin-top: 8px;
 }
+.mission-core {
+  display: grid;
+  gap: 5px;
+  padding: 6px 0 2px;
+  border-top: 1px solid var(--c-enemy);
+  color: var(--c-warm);
+  font: 600 var(--fs-14) / 1.35 var(--font-hud);
+}
+.mission-goals .mission-core progress {
+  accent-color: var(--c-enemy);
+}
+.mission-core[hidden],
+.mission-core progress[hidden] {
+  display: none;
+}
 .mission-goals [data-chase-clock] {
   display: block;
   margin-top: 10px;

@@ -56,18 +56,33 @@ test('Pion — od kodów Masztu przez hamulec Idy do odprawy na peronie', async 
     .poll(async () => JSON.parse(String(await command('lift state')))[2])
     .toMatchObject({ snapped: true });
   expect(await command('mission stage 4')).toBe('OK');
+  // Przeskoki etapów zostawiają zaległe kwestie; kwestia Nadii przy śluzie ma grać od razu.
+  expect(await command('radio clear')).toBe('Radio wyczyszczone.');
   await command('tp 102.7 0 -90 0 130');
   await expect
     .poll(
       async () => {
+        // Po otwarciu podsumowania symulacja stoi — waitSimSteps by nie wrócił.
+        if (await page.locator('[data-mission-summary]').isVisible())
+          return true;
         await command('kill all');
         // Śluza to przytrzymanie 2 s, potem osobne wyjście; podsumowanie czeka na kwestię Nadii.
         await command('objective done sluza');
         await command('objective done wejscie');
-        await waitSimSteps(page, 20);
+        // Czekamy na kroki symulacji albo na otwarcie podsumowania (wtedy symulacja staje).
+        const start = await page.evaluate(() => window.__neoryder?.tick() ?? 0);
+        await page.waitForFunction(
+          (t) =>
+            (window.__neoryder?.tick() ?? 0) > t ||
+            !!document.querySelector('[data-mission-summary][open]'),
+          start + 20,
+          { timeout: SIM_TIMEOUT },
+        );
         return page.locator('[data-mission-summary]').isVisible();
       },
-      { timeout: SIM_TIMEOUT },
+      // Podsumowanie czeka na kwestię Nadii (do exitRadioMaxWaitS czasu symulacji),
+      // a pod renderem programowym symulacja bywa kilka razy wolniejsza niż zegar.
+      { timeout: SIM_TIMEOUT * 2 },
     )
     .toBe(true);
   await page

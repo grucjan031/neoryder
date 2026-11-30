@@ -2,6 +2,7 @@ import type { Vec3 } from '../core/math';
 import type { MissionDefinition, RadioPriority } from '../world/missionSchema';
 import type { MissionObjectives } from '../world/missionObjectives';
 import { tuning } from '../core/tuning';
+import { setInputHint } from './inputGlyphs';
 import text from '../data/ui/missionDialogue.pl.json';
 import {
   MissionDialogue,
@@ -11,6 +12,43 @@ import {
   type RadioCard,
 } from './missionDialogue';
 import './missionUi.css';
+
+export class MissionCoreHud {
+  readonly root = document.createElement('div');
+  private readonly label = document.createElement('span');
+  private readonly bar = document.createElement('progress');
+  private lastHint?: string;
+
+  constructor(maxHp: number) {
+    this.root.className = 'mission-core';
+    this.root.dataset.cisza = '';
+    this.bar.max = maxHp;
+    this.bar.setAttribute('aria-label', text.coreName);
+    this.root.append(this.label, this.bar);
+  }
+
+  update(
+    phase: number,
+    hp: number,
+    reset: boolean,
+    suppressed: boolean,
+    near: boolean,
+  ) {
+    this.root.hidden = phase === 4 || (phase === 1 && !near);
+    const title = text.corePhase.replace('{phase}', String(phase));
+    const hint = reset
+      ? text.portReset
+      : suppressed
+        ? title + ' · ' + text.suppressed
+        : title;
+    if (this.lastHint !== hint) {
+      setInputHint(this.label, hint);
+      this.lastHint = hint;
+    }
+    this.bar.hidden = phase !== 3;
+    this.bar.value = hp;
+  }
+}
 
 export class MissionHud {
   private readonly root = document.createElement('aside');
@@ -199,6 +237,13 @@ export class MissionRadio {
           event.priority ?? 'tactical',
         );
   }
+  /** Debug: zaległa kolejka po przeskokach etapów (komenda `radio clear`). */
+  clear(): void {
+    this.queue.clear();
+    this.root.hidden = true;
+    delete this.root.dataset.priority;
+    this.card.clear();
+  }
   /** Host zgłasza walkę; kwestie `story` czekają wtedy na spokój. */
   setCombat(combat: boolean): void {
     this.queue.setCombat(combat);
@@ -312,7 +357,9 @@ export function showLinearSummary(
   const heading = document.createElement('h2');
   heading.textContent = text.victory;
   const title = document.createElement('p');
-  title.textContent = mission.title;
+  title.textContent = mission.campaignFinale
+    ? text.campaignComplete
+    : mission.title;
   const button = document.createElement('button');
   button.textContent = text.returnHub;
   button.addEventListener('click', back);

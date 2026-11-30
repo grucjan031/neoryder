@@ -10,7 +10,17 @@
         "rotationDeg": 20,
         "animation": "Sitting_Idle_Loop",
         "accent": "violet",
-        "seat": { "heightM": 0.45, "offset": { "x": 0, "y": -0.48, "z": 0.33 } }
+        "seat": {
+          "heightM": 0.45,
+          "offset": { "x": 0, "y": -0.48, "z": 0.33 }
+        },
+        "campaignPositions": [
+          {
+            "after": "m20-cisza",
+            "position": { "x": -11.25, "y": 0, "z": 22.95 },
+            "rotationDeg": 139
+          }
+        ]
       },
       "text": {
         "id": "ida",
@@ -138,6 +148,13 @@
           "lines": [
             "Mam jego kłódkę. Wolałabym mieć klucz i słyszeć, jak z drugiej strony narzeka na zamek."
           ]
+        },
+        {
+          "after": "m20-cisza",
+          "lines": [
+            "Tymon od wczoraj nic nie mówi. Nie wie, czy ma być wściekły za zabrany implant, czy wdzięczny, że znów jest w jednym kawałku.",
+            "Nie przyzwyczajaj się."
+          ]
         }
       ]
     },
@@ -201,6 +218,12 @@
           "after": "m16-sala-monitorow",
           "lines": [
             "Tutaj zbiegają się trzy linie. Wyłączymy jedną, a jej obciążenie przejmą dwie pozostałe."
+          ]
+        },
+        {
+          "after": "m20-cisza",
+          "lines": [
+            "Wszystkie Akordy w Neo-Rydzie zgasły. Część ludzi w przychodniach jest wściekła, bo stracili sprawność, za którą płacili w ratach; inni po raz pierwszy od miesięcy śpią bez szumu w głowie. Czternastu pacjentów zmarło, zanim wróciło zasilanie. Miejskie zasilanie wraca teraz na normalne tory poza Masztem."
           ]
         }
       ]
@@ -266,6 +289,14 @@
           "lines": [
             "Brandt był moim dowódcą. Zamknął moje akta z adnotacją o utonięciu, a ja się nie sprzeciwiłem. Teraz już nie będę udawał, że to ktoś inny.",
             "Huty skreślone, droga na Bulwar i Taras otwarta. Idziemy w górę, ale najpierw wszyscy śpią."
+          ]
+        },
+        {
+          "after": "m20-cisza",
+          "lines": [
+            "Kurogane nie upadło, Helixa jutro otworzy inne skrzydło badań, a Orbis za pół roku postawi nowe kable. Ale kamertony z antresoli są wolne i Chór nigdy nie ruszył.",
+            "Daj mu czas. Każdy tutaj coś spłacał.",
+            "Tablica jest pusta. Pierwszy raz od dwunastu lat."
           ]
         }
       ]
@@ -349,6 +380,12 @@
           "after": "m16-sala-monitorow",
           "lines": [
             "Marta zostawiła mój fotel przy oknie. A ja nawet nie zapytałem, co zrobi za trzy dni."
+          ]
+        },
+        {
+          "after": "m20-cisza",
+          "lines": [
+            "Miasto widziało wszystko na żywo. Żadnego cięcia, żadnego komentarza z offu — tylko puste ekrany z biura na szczycie i wyłączony węzeł. Orbis właśnie odwołał oświadczenie o awarii sieci, bo nikt na Bulwarze już im nie wierzy."
           ]
         }
       ]

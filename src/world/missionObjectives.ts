@@ -25,6 +25,8 @@ export class MissionObjectives {
   readonly objectives: NonNullable<RunState['objectives']>;
   readonly progress: Record<string, number>;
   readonly fuses: Record<string, number> = {};
+  defendInterrupted?: (id: string) => boolean;
+  interactHeld?: (id: string) => boolean;
   readonly paused: Record<string, boolean> = {};
   readonly remainingS: Record<string, number> = {};
   shutdownHeld = false;
@@ -327,7 +329,9 @@ export class MissionObjectives {
         this.stepDefend(
           objective,
           dt,
-          inside && (!objective.withEscort || this.canComplete(objective)),
+          inside &&
+            !this.defendInterrupted?.(id) &&
+            (!objective.withEscort || this.canComplete(objective)),
         );
         continue;
       }
@@ -359,6 +363,14 @@ export class MissionObjectives {
         objective.kind === 'subdue'
       )
         continue;
+      if (
+        objective.kind === 'interact' &&
+        this.interactHeld &&
+        !this.interactHeld(id)
+      ) {
+        delete this.progress[id];
+        continue;
+      }
       const duration = objective.holdS;
       this.progress[id] = Math.min(1, (this.progress[id] ?? 0) + dt / duration);
       if (this.progress[id]! < 1 - 1e-9) continue;

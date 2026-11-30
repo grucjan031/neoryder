@@ -11,6 +11,24 @@ import {
 } from '../../src/world/hubSchema';
 import interactionsData from '../../src/data/hub/interactions.json';
 import { wallDecalFitsBlock } from '../../src/world/dressingSchema';
+import { applyHubCampaign } from '../../src/world/hubCampaign';
+import { missionDefinitions } from '../../src/world/missions';
+// Warianty after/until się wykluczają: limit świateł dotyczy układu na każdym etapie kampanii.
+const campaignStages = () => {
+  const all = [...missionDefinitions.values()].sort(
+    (a, b) => a.number - b.number,
+  );
+  return Array.from(
+    { length: all.length + 1 },
+    (_, i) => new Set(all.slice(0, i).map((m) => m.id)),
+  );
+};
+const maxActiveLights = (l: Parameters<typeof applyHubCampaign>[0]) =>
+  Math.max(
+    ...campaignStages().map(
+      (s) => (applyHubCampaign(l, s).lights ?? []).length,
+    ),
+  );
 
 const layout = loadHubLayout(hideoutData);
 const publicFile = (path: string): string =>
@@ -177,7 +195,7 @@ it('tekstury i modele z danych istnieją w public/assets', () => {
 
 it('oprawa: definicje świateł (renderer włącza 8 najbliższych) i paleta Neon Noir bez czerwieni, cyanu i magenty', () => {
   // Hala ma ok. 3× powierzchni dawnej kryjówki; aktywnych świateł nadal najwyżej `tuning.city.maxLights`.
-  expect((layout.lights ?? []).length).toBeLessThanOrEqual(36);
+  expect(maxActiveLights(layout)).toBeLessThanOrEqual(36);
   const allowed = new Set([
     '#ffae1a',
     '#6dff4a',

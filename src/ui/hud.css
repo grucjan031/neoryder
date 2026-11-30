@@ -454,7 +454,7 @@
   width: 56px;
   height: 58px;
   clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
-  background: #ff2bd61c;
+  background: color-mix(in srgb, var(--c-resonance) 11%, transparent);
 }
 .hud__power-face::before {
   content: '';
@@ -492,7 +492,7 @@
   width: 19px;
   height: 19px;
   border-radius: 50%;
-  border: 1px solid #ff2bd6a0;
+  border: 1px solid color-mix(in srgb, var(--c-resonance) 63%, transparent);
   background: #08131b;
   color: #ffb6f3;
   font:
@@ -513,6 +513,12 @@
   font-size: 9.6px;
 }
 
+.hud__power-list[data-suppressed] .hud__power:not(.hud__power--empty) {
+  outline: 2px solid var(--c-enemy);
+}
+.hud__power-list[data-suppressed]
+  .hud__power:not(.hud__power--empty)
+  .hud__power-jammed,
 .hud__power--jammed .hud__power-jammed {
   display: block;
 }

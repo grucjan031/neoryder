@@ -5,6 +5,7 @@ import { npcHeight, npcRadius } from './hubNpcs';
 import { HUB_STATION_IDS } from '../core/metaTypes';
 import {
   BLOCK_MATERIALS,
+  cityLightSchema,
   decorSchema,
   dressingFields,
   flickerSchema,
@@ -378,6 +379,7 @@ export type HubDecorDef = z.infer<typeof hubDecorSchema>;
 export const hubLayoutSchema = z
   .object({
     ...dressingFields,
+    lights: z.array(cityLightSchema.extend(campaignGateFields)).optional(),
     setPieces: z
       .array(
         z

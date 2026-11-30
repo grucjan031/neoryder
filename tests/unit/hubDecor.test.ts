@@ -5,6 +5,8 @@ import hideoutData from '../../src/data/hub/hideout.json';
 import { tuning } from '../../src/core/tuning';
 import { HubDecor } from '../../src/scenes/hubDecor';
 import { loadHubLayout } from '../../src/world/hubSchema';
+import { applyHubCampaign } from '../../src/world/hubCampaign';
+import { missionDefinitions } from '../../src/world/missions';
 import { wallDecalFitsBlock } from '../../src/world/dressingSchema';
 
 afterEach(() => vi.unstubAllGlobals());
@@ -131,7 +133,19 @@ it('płomień ma mały zasięg, ograniczoną jasność i test głębi również 
   const hub = structuredClone(tuning.hub);
   const decor = new HubDecor([], [], hideoutData.fires, hub);
   // Beczka Tomasza w barze, krąg przy ognisku na P2 i ognisko na podeście szybu S4.
-  expect(hideoutData.fires).toHaveLength(3);
+  // Beczka gaśnie po M15 i płonie znowu po M20 (dwa wpisy after/until) — na każdym etapie
+  // kampanii aktywne są najwyżej 3 ogniska.
+  const all = [...missionDefinitions.values()].sort(
+    (a, b) => a.number - b.number,
+  );
+  for (let i = 0; i <= all.length; i++) {
+    const active =
+      applyHubCampaign(
+        loadHubLayout(hideoutData),
+        new Set(all.slice(0, i).map((m) => m.id)),
+      ).fires ?? [];
+    expect(active.length).toBeLessThanOrEqual(3);
+  }
   expect(decor.root.children).toHaveLength(
     hub.firePlanes * hideoutData.fires.length,
   );

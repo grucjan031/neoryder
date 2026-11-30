@@ -21,6 +21,7 @@ import {
 import type { BufferGeometry, Material } from 'three';
 import type { Hazard } from '../world/roomSchema';
 import type { HazardState } from '../world/hazards';
+import { palette } from './palette';
 import { getMaterial } from './materials';
 import { frameStep } from './frameClock';
 import { getLiteFx } from './fxMode';
@@ -174,7 +175,10 @@ export class HazardView {
       const root = new Group();
       root.name = `hazard:${hazard.id}`;
       const glow = new MeshBasicMaterial({
-        color: '#ffb84d',
+        color:
+          hazard.kind === 'electric_field' && hazard.palette === 'orbis'
+            ? palette.enemy
+            : '#ffb84d',
         toneMapped: false,
       });
       glow.userData.bloom = true;
@@ -290,8 +294,18 @@ export class HazardView {
           uniforms: {
             uTime: { value: 0 },
             uIntensity: { value: 0.08 },
-            uAmber: { value: this.amber },
-            uWhite: { value: this.warmWhite },
+            uAmber: {
+              value:
+                hazard.palette === 'orbis'
+                  ? new Color(palette.enemy)
+                  : this.amber,
+            },
+            uWhite: {
+              value:
+                hazard.palette === 'orbis'
+                  ? new Color(palette.enemy).multiplyScalar(1.8)
+                  : this.warmWhite,
+            },
           },
           transparent: true,
           blending: AdditiveBlending,
@@ -525,7 +539,7 @@ export class HazardView {
               ? 0.2 + wave * 0.4
               : 1;
         view.glow.color
-          .copy(this.amber)
+          .copy(view.field.uniforms.uAmber!.value)
           .multiplyScalar(
             state.phase === 'off'
               ? 0.04
