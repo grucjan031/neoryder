@@ -1,6 +1,7 @@
 import type { EventBus } from '../core/events';
 import type { Tuning } from '../core/tuning';
 import type { ElevatorDefinition } from './elevatorSchema';
+import { MissionLift } from './missionLift';
 
 export interface ElevatorState {
   phase: 'idle' | 'doorsOpening' | 'open' | 'doorsClosing' | 'moving';
@@ -17,11 +18,19 @@ export interface ElevatorState {
 /** Stan liczy się wyłącznie z danych, żądań i czasu symulacji. */
 export class Elevator {
   readonly state: ElevatorState;
+  readonly lift?: MissionLift;
   constructor(
     readonly def: ElevatorDefinition,
     readonly tuning: Tuning['elevator'],
     private readonly bus?: EventBus,
   ) {
+    if (def.open)
+      this.lift = new MissionLift(
+        def.stops[0]!.y,
+        def.stops.at(-1)!.y,
+        def.speedMS ?? tuning.elevatorSpeedMps,
+        !!def.brakeSnap,
+      );
     this.state = {
       phase: 'idle',
       stop: def.startStop,
@@ -35,6 +44,7 @@ export class Elevator {
     };
   }
   request(stop: number): boolean {
+    if (this.lift) return false;
     const s = this.state;
     if (
       !Number.isInteger(stop) ||
@@ -64,6 +74,16 @@ export class Elevator {
   /** `holdOpen`: pasażer stoi w kabinie — bez nowego wezwania drzwi zostają otwarte. */
   step(dt: number, doorwayOccupied = false, holdOpen = false): void {
     if (dt <= 0) return;
+    if (this.lift) {
+      const previous = this.state.y;
+      this.lift.step(dt);
+      this.state.y = this.lift.y;
+      this.state.speed = (this.state.y - previous) / dt;
+      this.state.phase = this.state.speed ? 'moving' : 'idle';
+      this.state.stop =
+        this.lift.phase === 'arrived' ? this.def.stops.length - 1 : 0;
+      return;
+    }
     const s = this.state,
       t = this.tuning;
     switch (s.phase) {

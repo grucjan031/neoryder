@@ -87,6 +87,24 @@ export class ElevatorCabin extends Elevator {
       position: { x: 0, y: -slab / 2, z: 0 },
       size: { x: def.width, y: slab, z: def.depth },
     }).handle;
+    if (def.open) {
+      // Pełny kolider pod prześwitującą kratą renderowaną przez LiftDeckView.
+      this.parts.pop();
+      for (const side of def.rails ?? []) {
+        const length = side === 'n' || side === 's' ? def.width : def.depth;
+        const position = facePoint(def, side, 0.5, -slab);
+        position.x -= def.x;
+        position.z -= def.z;
+        box({
+          cabin: true,
+          material: 'frame',
+          side,
+          position,
+          size: sideSize(side, length, 1, slab),
+        });
+      }
+      return;
+    }
     box({
       cabin: true,
       material: 'frame',
