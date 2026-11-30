@@ -7,6 +7,7 @@ import {
   DoubleSide,
   type BufferGeometry,
 } from 'three';
+import { BlackoutView } from '../render/blackoutView';
 import { Boss } from '../enemies/boss';
 import { BossArenaFx } from '../render/bossArenaFx';
 import { HitSparks, HIT_SPARK_RED } from '../vfx/hitSparks';
@@ -104,10 +105,41 @@ class MissionRuntime extends LevelRuntime {
   }
 }
 
-class FloodMissionRoom extends RoomScene {
+class MissionRoom extends RoomScene {
   private readonly merged = new Set<BufferGeometry>();
-  override async init(ctx: GameContext, scene: ThreeScene) {
-    await super.init(ctx, scene);
+  private blackout?: BlackoutView;
+  configureBlackout(level: LevelDefinition, restored: boolean) {
+    this.blackout = new BlackoutView(level, this.root, restored);
+  }
+  async loadGridModels(level: LevelDefinition) {
+    await this.blackout?.loadGridModels(level.decor ?? [], this.root);
+  }
+  updateBlackout(active: boolean, dt: number) {
+    this.blackout?.update(active, dt, loadSettings().flashes);
+  }
+  override render(
+    alpha: number,
+    frameDt?: number,
+    cameraOverride?: CameraPose,
+  ) {
+    super.render(alpha, frameDt, cameraOverride);
+    this.blackout?.syncAmbient();
+  }
+  clearFallenEnemies() {
+    this.manager.forEach((enemy) => {
+      if (
+        !enemy.removed &&
+        enemy.current.state !== 'dead' &&
+        enemy.current.position.y < this.ctx.tuning.level.killPlaneY
+      )
+        this.damage.deal(enemy.id, {
+          source: null,
+          amount: Number.MAX_SAFE_INTEGER,
+          tags: ['#hazard'],
+        });
+    });
+  }
+  batchStatic(ctx: GameContext) {
     if (!this.root.parent) return;
     // W misji sufity są zawsze widoczne. Zachowujemy osobny podgląd sufitów w mapAudit.
     const station = new Group();
@@ -140,6 +172,14 @@ class FloodMissionRoom extends RoomScene {
       }
     });
   }
+  override dispose() {
+    this.blackout?.dispose();
+    for (const geo of this.merged) geo.dispose();
+    super.dispose();
+  }
+}
+
+class FloodMissionRoom extends MissionRoom {
   private basin?: NonNullable<LevelDefinition['floodFinale']>;
   private water?: WaterSurface;
   private hazard?: HazardSystem;
@@ -369,7 +409,7 @@ class FloodMissionRoom extends RoomScene {
   }
   override dispose() {
     this.hazard?.dispose();
-    for (const geo of this.merged) geo.dispose();
+
     this.terminalPanel?.remove();
     if (this.terminalId !== undefined) {
       this.hurtboxes.removeEntity(this.terminalId);
@@ -471,6 +511,11 @@ export class MissionScene implements Scene {
       throw new Error(`Misja nie ma poziomu: ${missionId}`);
     this.definition = definition;
     this.level = levelDefinitions.get(definition.level)!;
+    if (this.level.blackoutOn)
+      this.level = {
+        ...this.level,
+        lights: structuredClone(this.level.lights),
+      };
     if (
       !this.store.loadMission ||
       !this.store.saveMission ||
@@ -569,6 +614,7 @@ export class MissionScene implements Scene {
           this.level.sections.some(
             (s) => this.sections.has(s.id) && insideLevelZone(p, s.zone),
           ),
+        countdownRunning: () => !!this.countdown?.running,
         disabled: (id) =>
           switches.some(
             (o) =>
@@ -609,9 +655,16 @@ export class MissionScene implements Scene {
                       (o) => o.kind === 'pickup' && o.dropAtKill,
                     )
                   ? TabletMissionRoom
-                  : RoomScene;
+                  : MissionRoom;
     this.room = new Room(
-      { ...this.level, hazards, doors: [] },
+      {
+        ...this.level,
+        ...(this.level.blackoutOn && {
+          decor: this.level.decor?.filter((d) => !d.grid),
+        }),
+        hazards,
+        doors: [],
+      },
       combat,
       {
         id: this.level.id,
@@ -673,6 +726,15 @@ export class MissionScene implements Scene {
       this.room.dispose();
       return;
     }
+    if (this.level.ambience) ctx.audio?.setAmbience(this.level.ambience);
+    if (this.level.staticBatching && this.room instanceof MissionRoom)
+      this.room.batchStatic(ctx);
+    if (this.level.blackoutOn && this.room instanceof MissionRoom) {
+      this.room.configureBlackout(this.level, !!this.snapshot.blackout);
+      if (this.options.loadModels ?? true)
+        await this.room.loadGridModels(this.level);
+      if (this.disposed) return;
+    }
     const checkpoint = this.currentCheckpoint();
     const objectives = this.room.objectiveModel()!;
     if (this.room instanceof EscortMissionRoom && this.level.escort) {
@@ -722,6 +784,13 @@ export class MissionScene implements Scene {
       return (
         !section ||
         insideLevelZone(this.room!.playerSnapshot().position, section.zone)
+      );
+    };
+    objectives.blockedByEncounter = (objective) => {
+      const dependency = this.level.objectiveAfter?.[objective.id];
+      return (
+        dependency?.kind === 'encounter' &&
+        !this.runtime.satisfied(dependency, objectives.objectives)
       );
     };
     objectives.canComplete = (objective) =>
@@ -876,6 +945,13 @@ export class MissionScene implements Scene {
       }),
       ctx.bus.on('player_died', ({ id }) => {
         if (id !== this.room?.playerId || this.state !== 'playing') return;
+        if (this.countdown?.running && this.snapshot.countdown?.running) {
+          this.snapshot.countdown.remainingS = Math.min(
+            this.snapshot.countdown.remainingS,
+            this.countdown.remainingS,
+          );
+          this.persist();
+        }
         this.state = 'respawning';
         this.deathTimer = ctx.tuning.level.respawnDelayS;
       }),
@@ -923,6 +999,7 @@ export class MissionScene implements Scene {
         this.escortRoom.evacuateEscort();
       }
       for (const b of this.definition.bonuses ?? []) {
+        if (b.kind === 'countdownRemaining') continue;
         if (b.kind === 'pickupWithin') {
           if (b.objective === id && !this.runtime.bonusStates[b.id]) {
             const earned = this.room
@@ -950,6 +1027,17 @@ export class MissionScene implements Scene {
           continue;
         }
         this.runtime.bonusStates[b.id] = 'done';
+        if (
+          b.kind === 'objectiveDone' &&
+          b.addsCountdownS &&
+          this.countdown?.running &&
+          b.countdown === this.countdown.config.id
+        ) {
+          this.countdown.remainingS += b.addsCountdownS;
+          this.snapshot.countdown = this.countdown.snapshot();
+          this.snapshot.objectives[b.objective] = 'done';
+          (this.snapshot.bonusStates ??= {})[b.id] = 'done';
+        }
         this.signal(`bonus:${b.id}:done`);
       }
     }
@@ -981,11 +1069,37 @@ export class MissionScene implements Scene {
   private signal(trigger: string, skipRadio = false): void {
     const finalClock = this.countdown?.config.completeOnExpiry;
     if (!finalClock) this.countdown?.signal(trigger);
+    for (const b of this.definition.bonuses ?? []) {
+      if (b.kind !== 'objectiveDone' || this.runtime.bonusStates[b.id])
+        continue;
+      const window = this.definition.objectives.find(
+        (o) => o.id === b.objective,
+      )?.availableWhileGroup;
+      if (window && trigger === `group:${window.group}:${window.count + 1}`)
+        this.runtime.bonusStates[b.id] = 'failed';
+    }
+    if (trigger === this.level.blackoutOn) this.snapshot.blackout = true;
+    if (
+      this.countdown &&
+      trigger === 'countdown:' + this.countdown.config.id + ':stopped'
+    )
+      for (const b of this.definition.bonuses ?? [])
+        if (
+          b.kind === 'countdownRemaining' &&
+          b.countdown === this.countdown.config.id
+        )
+          this.runtime.bonusStates[b.id] =
+            this.countdown.remainingS >= b.minS ? 'done' : 'failed';
+    const checkpoint = this.level.checkpoints.find(
+      (p) => p.onSignal === trigger,
+    );
+    if (checkpoint) this.checkpoint(checkpoint.id);
     if (!skipRadio && !this.snapshot.heardRadio?.includes(trigger)) {
       this.radio?.signal(
         trigger,
         this.objectives(),
         this.runtime.raisedAlarms.size > 0,
+        this.countdown?.running,
       );
       if (
         this.escortRoom &&
@@ -1107,7 +1221,10 @@ export class MissionScene implements Scene {
     let pending = false;
     for (const id of this.requiredIds()) {
       if (this.snapshot.objectives[id] !== 'done') pending = true;
-      else if (pending)
+      else if (
+        pending &&
+        !this.definition.objectives.find((o) => o.id === id)?.parallel
+      )
         throw new Error('Nieprawidłowa kolejność zapisanych celów.');
     }
   }
@@ -1389,6 +1506,39 @@ export class MissionScene implements Scene {
       this.room?.setLevelGate(gate.id, gate.block, open.has(gate.id));
   }
 
+  private resetGridStage(count: number): void {
+    const rails = this.definition.objectives
+      .filter((o) => o.group === this.level.blackoutOn?.split(':')[1])
+      .slice(0, count);
+    this.snapshot.objectives = Object.fromEntries(
+      this.level.objectiveOrder.map((id) => [
+        id,
+        rails.some((o) => o.id === id) ? 'done' : 'pending',
+      ]),
+    );
+    this.snapshot.completedEncounters = rails.map(
+      (o) => this.level.objectiveAfter![o.id]!.id,
+    );
+    this.snapshot.bonusStates = Object.fromEntries(
+      (this.definition.bonuses ?? [])
+        .filter(
+          (b) =>
+            b.kind === 'countdownRemaining' &&
+            count === 3 &&
+            this.definition.countdown!.limitS >= b.minS,
+        )
+        .map((b) => [b.id, 'done' as const]),
+    );
+    this.snapshot.blackout = count === 3;
+    const clock = this.definition.countdown!;
+    this.snapshot.countdown = count
+      ? { id: clock.id, remainingS: clock.limitS, running: count < 3 }
+      : undefined;
+    this.snapshot.checkpointId = this.level.checkpoints[count]!.id;
+    this.sections.clear();
+    this.respawn();
+  }
+
   private respawn(): void {
     for (const entry of this.active.values()) entry.dispose();
     this.active.clear();
@@ -1461,7 +1611,23 @@ export class MissionScene implements Scene {
     if (this.countdown?.step(dt)) {
       const objective = this.countdown.config.completeOnExpiry;
       if (objective) this.room!.objectiveModel()!.done(objective);
-      else {
+      else if (this.countdown.config.onExpiry) {
+        this.snapshot.checkpointId = this.countdown.config.onExpiry.resetTo;
+        for (const id of this.level.objectiveOrder)
+          this.snapshot.objectives[id] = 'pending';
+        this.snapshot.countdown = undefined;
+        this.snapshot.completedEncounters = [];
+        this.snapshot.bonusStates = {};
+        this.snapshot.raisedAlarms = [];
+        this.snapshot.heardRadio = [];
+        this.snapshot.blackout = false;
+        this.sections.clear();
+        this.persist();
+        this.failureMessage = this.countdown.config.retryFromStart;
+        this.state = 'respawning';
+        this.deathTimer = this.ctx.tuning.level.respawnDelayS;
+        return;
+      } else {
         this.failPayload('Grodzie zamknęły się — okno procedur minęło.');
         return;
       }
@@ -1510,6 +1676,7 @@ export class MissionScene implements Scene {
         this.runtime.satisfied(this.level.escort.startAfter, model.objectives),
       );
     }
+    if (this.room instanceof MissionRoom) this.room.clearFallenEnemies();
     this.room!.step(dt, input);
     if (this.escortRoom?.escortHealth.dead) {
       this.failureMessage = ESCORT_LOST;
@@ -1648,8 +1815,36 @@ export class MissionScene implements Scene {
         insideLevelZone(position, section.zone)
       ) {
         this.sections.add(section.id);
-        if (section.radio) this.signal(section.radio);
-        this.signal(`enterSection:${section.id}`);
+        if (
+          section.radio &&
+          (section.radio !== 'firstStation' ||
+            (!this.countdown?.running &&
+              !this.snapshot.blackout &&
+              !this.snapshot.heardRadio?.includes(section.radio)))
+        ) {
+          this.signal(section.radio);
+          if (section.radio === 'firstStation') {
+            (this.snapshot.heardRadio ??= []).push(section.radio);
+            this.persist();
+          }
+        }
+        const trigger = `enterSection:${section.id}`;
+        const conditional = this.definition.radio.find(
+          (r) => r.trigger === trigger && r.whileCountdown,
+        );
+        if (
+          !conditional ||
+          (this.countdown?.running &&
+            (!conditional.beforeObjective ||
+              this.objectives()[conditional.beforeObjective] !== 'done'))
+        )
+          this.signal(trigger);
+        else if (
+          conditional &&
+          !this.countdown?.running &&
+          !this.snapshot.blackout
+        )
+          this.sections.delete(section.id);
       }
     }
     for (const zone of this.level.radioZones ?? []) {
@@ -1664,6 +1859,7 @@ export class MissionScene implements Scene {
     );
     for (const point of this.level.checkpoints.slice(currentIndex + 1)) {
       if (
+        !point.onSignal &&
         this.runtime.satisfied(point.after, this.objectives()) &&
         (!this.payloadRoom ||
           this.payloadRoom.payload.distanceM >= point.payloadDistanceM!) &&
@@ -1683,7 +1879,13 @@ export class MissionScene implements Scene {
 
   render(alpha: number, frameDt?: number, cameraOverride?: CameraPose): void {
     if (!this.ready || this.disposed) return;
+    if (this.level.blackoutOn && this.room instanceof MissionRoom)
+      this.room.updateBlackout(!!this.snapshot.blackout, frameDt ?? SIM_DT);
     this.room?.render(alpha, frameDt, cameraOverride);
+    if (this.level.ambience)
+      this.ctx.audio?.updateAmbience(
+        this.ctx.loop.paused || this.state !== 'playing',
+      );
     this.objectiveNpcs.forEach((view, index) => {
       const npc = this.level.objectiveNpcs![index]!;
       // Cywile celu reach znikają dopiero po wejściu grupy do bezpiecznego szybu.
@@ -1699,7 +1901,11 @@ export class MissionScene implements Scene {
         frameDt ?? 0,
       );
     });
-    this.direction?.setStatus(this.state, this.saveError);
+    this.direction?.setStatus(
+      this.state,
+      this.saveError,
+      this.definition.countdown?.retryFromStart && this.failureMessage,
+    );
 
     const model = this.room?.objectiveModel();
     if (this.clockPanel && !this.countdown && model) {
@@ -2015,6 +2221,33 @@ export class MissionScene implements Scene {
         return 'OK';
       });
     }
+    if (this.level.blackoutOn) {
+      const stage = (n: number) => {
+        if (this.state !== 'playing' && this.state !== 'respawning')
+          return 'Misja nieaktywna.';
+        if (!Number.isInteger(n) || n < 1 || n > 4) return 'Podaj etap 1–4.';
+        this.resetGridStage(n - 1);
+        if (n === 4) this.signal(this.level.blackoutOn!);
+        return 'OK';
+      };
+      register('mission stage', 'mission stage <1-4>', (args) =>
+        stage(Number(args[0])),
+      );
+      register('blackout now', 'blackout now', () => {
+        if (this.state !== 'playing' && this.state !== 'respawning')
+          return 'Misja nieaktywna.';
+        if (this.state === 'respawning') this.respawn();
+        const model = this.room!.objectiveModel()!;
+        for (const o of this.definition.objectives.filter(
+          (o) => o.group === this.level.blackoutOn?.split(':')[1],
+        )) {
+          const encounter = this.level.objectiveAfter![o.id]!.id;
+          this.runtime.completed.add(encounter);
+          model.done(o.id);
+        }
+        return 'OK';
+      });
+    }
     if (this.countdown) {
       register('countdown status', 'countdown status', () =>
         JSON.stringify({
@@ -2273,6 +2506,9 @@ export class MissionScene implements Scene {
             level: this.level.id,
             state: this.state,
             checkpointId: this.snapshot.checkpointId,
+            ...(this.level.blackoutOn && {
+              blackout: !!this.snapshot.blackout,
+            }),
             objectives: this.objectives(),
             completedEncounters: [...this.runtime.completed],
             raisedAlarms: [...this.runtime.raisedAlarms],
@@ -2315,6 +2551,7 @@ export class MissionScene implements Scene {
     for (const off of this.off.splice(0)) off();
     for (const entry of this.active.values()) entry.dispose();
     this.active.clear();
+    if (this.level?.ambience) this.ctx.audio?.setAmbience(null);
     this.room?.dispose();
     this.radio?.dispose();
     this.hintPanel?.dispose();
@@ -2329,7 +2566,7 @@ export class MissionScene implements Scene {
 }
 
 /** Nawigacja wielopiętrowa AI z aktualnym stanem grodzi. Graf odtwarzamy tylko po zmianie przejścia. */
-class EscortMissionRoom extends RoomScene {
+class EscortMissionRoom extends MissionRoom {
   escort!: MissionEscort;
   escortHealth!: Health;
   private escortId?: EntityId;
@@ -2657,7 +2894,7 @@ class EscortMissionRoom extends RoomScene {
   }
 }
 
-class TabletMissionRoom extends RoomScene {
+class TabletMissionRoom extends MissionRoom {
   private carrier?: { enemy: Enemy; objective: string };
   trackBoss(id: EntityId, objective: string) {
     this.manager.forEach((enemy) => {
@@ -2682,7 +2919,7 @@ class TabletMissionRoom extends RoomScene {
 }
 
 /** Adapter pojmania: zmiany dotyczą wyłącznie instancji celu w tej misji. */
-class SubdueMissionRoom extends RoomScene {
+class SubdueMissionRoom extends MissionRoom {
   private captive?: {
     enemy: Enemy;
     health: Health;
@@ -2823,7 +3060,7 @@ class SubdueMissionRoom extends RoomScene {
   }
 }
 
-class ShutdownMissionRoom extends RoomScene {
+class ShutdownMissionRoom extends MissionRoom {
   private readonly roles = new Map<
     EntityId,
     { until: number; objective: string }
@@ -2990,7 +3227,7 @@ class ShutdownMissionRoom extends RoomScene {
   }
 }
 
-class UplinkMissionRoom extends RoomScene {
+class UplinkMissionRoom extends MissionRoom {
   uplink!: Uplink;
   private receivers = new Map<
     string,
@@ -3195,7 +3432,7 @@ class UplinkMissionRoom extends RoomScene {
   }
 }
 
-class PayloadMissionRoom extends RoomScene {
+class PayloadMissionRoom extends MissionRoom {
   private readonly saboteurs = new Map<
     EntityId,
     { until: number; target: string }

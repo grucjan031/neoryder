@@ -40,6 +40,9 @@ export interface LightPriority {
   keep?: ReadonlySet<number>;
 }
 
+// Tylko instancje poziomu objęte aktywnym zaciemnieniem mają sterowanie klatkowe.
+export const blackoutLightScale = new WeakMap<CityLightDef, number>();
+
 const REFERENCE_POWER = 40;
 
 /** Wynik do porównań (odległość² skorygowana o ważność): mniejszy = ważniejsze. */
@@ -229,7 +232,9 @@ export class CityLights {
       if (slot >= limit) return;
       let index = this.assignments[slot] ?? null;
       if (index !== null && !wanted.has(index)) {
-        this.baseIntensities[slot]! *= 1 - fade;
+        this.baseIntensities[slot]! *= blackoutLightScale.has(this.defs[index]!)
+          ? 0
+          : 1 - fade;
         light.intensity =
           this.baseIntensities[slot]! *
           power *
@@ -261,7 +266,7 @@ export class CityLights {
       this.baseIntensities[slot]! +=
         (this.defs[index]!.intensity * tuning.city.lightIntensityScale -
           this.baseIntensities[slot]!) *
-        fade;
+        (blackoutLightScale.has(this.defs[index]!) ? 1 : fade);
       light.intensity =
         this.baseIntensities[slot]! *
         power *
@@ -279,6 +284,7 @@ export class CityLights {
       if (def) {
         object.material.uniforms.opacity.value =
           tuning.city.lightSpotOpacity *
+          (blackoutLightScale.get(def) ?? 1) *
           power *
           sourceFlicker(
             def.flicker,

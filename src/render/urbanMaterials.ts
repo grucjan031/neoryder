@@ -345,10 +345,17 @@ export const urbanUniforms = {
 };
 
 /** Atlasy okien (4x4 komórki po 256 px); do czasu załadowania okna są wyłączone. */
-function windowAtlasUniforms() {
+export interface FacadeGrid {
+  bands: { value: Vector3 };
+  depth: { value: Vector2 };
+}
+export const facadeGrids = new WeakMap<MeshStandardMaterial, FacadeGrid>();
+function windowAtlasUniforms(grid: FacadeGrid) {
   const lit = assetTexture('atlas', 'windows_lit');
   const dark = assetTexture('atlas', 'windows_dark');
   return {
+    facadeBands: grid.bands,
+    facadeDepth: grid.depth,
     windowLitMap: lit.map,
     windowLitReady: lit.ready,
     windowDarkMap: dark.map,
@@ -397,6 +404,7 @@ export function worldPositionShader(
     uniform vec2 windowPitch;
     uniform vec4 windowSize;
     uniform vec4 windowParams;
+    uniform vec3 facadeBands; uniform vec2 facadeDepth;
     uniform sampler2D windowLitMap; uniform float windowLitReady;
     uniform sampler2D windowDarkMap; uniform float windowDarkReady;
     float cityHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -437,6 +445,9 @@ const windowCode = /* glsl */ `
     mix(windowSize.z, windowSize.w, cityHash(windowId + vec2(3.7, 41.9))));
   vec2 windowLocal = (fract(windowCell) - 0.5) * windowPitch / windowDim + 0.5;
   float windowLit = step(windowSeed, windowParams.x);
+  float facadeBand = -vCityWorld.z < facadeDepth.x ? facadeBands.x : (-vCityWorld.z < facadeDepth.y ? facadeBands.y : facadeBands.z);
+  float batteryWindow = step(cityHash(windowId + vec2(7.1, 91.7)), 0.1);
+  windowLit *= mix(facadeBand, 1.0, batteryWindow);
   float windowReady = mix(windowDarkReady, windowLitReady, windowLit);
   vec2 windowInside = step(vec2(0.0), windowLocal) * step(windowLocal, vec2(1.0));
   float windowMask = windowInside.x * windowInside.y * (1.0-step(0.5,cityNormal.y)) * windowReady;
@@ -448,9 +459,13 @@ const windowCode = /* glsl */ `
   vec2 windowDy = dFdy(windowImage) * 0.25;
   vec3 windowTex = vec3(0.0);
   if (windowMask > 0.0) {
-    windowTex = windowLit > 0.5 ? textureGrad(windowLitMap, windowUv, windowDx, windowDy).rgb
-      : textureGrad(windowDarkMap, windowUv, windowDx, windowDy).rgb;
+    if (windowLit <= 0.0) windowTex = textureGrad(windowDarkMap, windowUv, windowDx, windowDy).rgb;
+    else {
+      windowTex = textureGrad(windowLitMap, windowUv, windowDx, windowDy).rgb;
+      if (windowLit < 1.0) windowTex = mix(textureGrad(windowDarkMap, windowUv, windowDx, windowDy).rgb, windowTex, windowLit);
+    }
   }
+  windowTex = mix(windowTex, vec3(dot(windowTex, vec3(.299,.587,.114))) * vec3(1.0,.78,.48), (1.0-facadeBand)*batteryWindow);
   vec3 windowLight = windowTex * mix(windowParams.z, windowParams.y, windowLit) * windowMask * cityDetail;
 `;
 
@@ -488,6 +503,11 @@ export function createUrbanMaterial(
     roughness: config.roughness,
     metalness: config.metalness,
   });
+  if (kind === 'facade')
+    facadeGrids.set(material, {
+      bands: { value: new Vector3(1, 1, 1) },
+      depth: { value: new Vector2() },
+    });
   if (fixedColor === undefined) {
     themedMaterials.set(material, kind);
     material.addEventListener('dispose', () => {
@@ -513,7 +533,10 @@ export function createUrbanMaterial(
   material.onBeforeCompile = (shader) => {
     worldPositionShader(shader);
     if (kind === 'facade')
-      Object.assign(shader.uniforms, windowAtlasUniforms());
+      Object.assign(
+        shader.uniforms,
+        windowAtlasUniforms(facadeGrids.get(material)!),
+      );
     const surface = surfaceTexture(config.texture);
     const grime = surfaceTexture('grime');
     Object.assign(shader.uniforms, {
@@ -609,7 +632,10 @@ export function createUrbanMaterial(
     const glow = new MeshBasicMaterial({ color: 0xffffff, toneMapped: false });
     glow.onBeforeCompile = (shader) => {
       worldPositionShader(shader);
-      Object.assign(shader.uniforms, windowAtlasUniforms());
+      Object.assign(
+        shader.uniforms,
+        windowAtlasUniforms(facadeGrids.get(material)!),
+      );
       shader.fragmentShader = shader.fragmentShader
         .replace(
           '#include <color_fragment>',

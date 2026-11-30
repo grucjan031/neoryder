@@ -7,6 +7,7 @@ const num = (n) => Number(n.toFixed(4));
 const v = (x, y = 0, z = 0) => ({ x: num(x), y: num(y), z: num(z) });
 const box = (position, size) => ({ kind: 'box', position, size });
 const level = {
+  staticBatching: true,
   id,
   name: 'Sala Monitorów Orbis',
   type: 'combat',
