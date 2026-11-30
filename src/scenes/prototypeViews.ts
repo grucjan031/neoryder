@@ -25,6 +25,7 @@ import { cloneCityModel } from '../render/cityModels';
 import { getMaterial, gradientMap } from '../render/materials';
 import type { EscortMotion, EscortState } from '../world/escortNpc';
 import { inOutfit, loadBody, loadClips } from './hubNpcs';
+import neonStreet from '../data/themes/neonStreet.json';
 
 export interface ViewPose {
   position: Vec3;
@@ -94,6 +95,7 @@ export class EscortNpcView {
     private readonly tuning: Tuning,
     heightM: number,
     radiusM: number,
+    private readonly character?: 'bajt',
   ) {
     this.root.add(this.body);
     const geometry = new CapsuleGeometry(
@@ -103,7 +105,10 @@ export class EscortNpcView {
       10,
     );
     this.geometries.push(geometry);
-    const capsule = new Mesh(geometry, getMaterial('interactive'));
+    const capsule = new Mesh(
+      geometry,
+      getMaterial(this.character ? 'neon_blue' : 'interactive'),
+    );
     capsule.name = 'escortFallback';
     capsule.position.y = heightM / 2;
     this.body.add(capsule);
@@ -115,9 +120,12 @@ export class EscortNpcView {
     if (this.disposed || !template) return;
     const instance = clone(template);
     const unused: Object3D[] = [];
+    const outfit = this.character
+      ? [...PRISONER_PARTS, 'over_vest', 'prop_backpack']
+      : PRISONER_PARTS;
     instance.traverse((node) => {
       if (!(node instanceof Mesh)) return;
-      if (!inOutfit(node.name, PRISONER_PARTS)) {
+      if (!inOutfit(node.name, outfit)) {
         unused.push(node);
         return;
       }
@@ -170,8 +178,18 @@ export class EscortNpcView {
   /** Materiał tkaniny po nazwie materiału z modelu; kolory z tuning kryjówki (te same co cywile). */
   private cloth(name: string): MeshToonMaterial {
     const t = this.tuning.hub;
+    const bajtColors: Record<string, string> | undefined = this.character
+      ? {
+          mat_npc_outer: '#2c3f63',
+          mat_npc_accent: neonStreet.render.neon_blue,
+          mat_npc_shirt: t.npcShirtColors[3]!,
+          mat_npc_pants: t.npcPantsColors[2]!,
+          mat_npc_metal: t.npcMetalColor,
+        }
+      : undefined;
     const color =
-      name === 'mat_npc_pants'
+      bajtColors?.[name] ??
+      (name === 'mat_npc_pants'
         ? t.npcPantsColors[0]!
         : name === 'mat_npc_boots'
           ? t.npcBootsColor
@@ -179,7 +197,7 @@ export class EscortNpcView {
             ? t.npcSkinColor
             : name === 'mat_npc_shirt' || name === 'mat_npc_outer'
               ? t.npcShirtColors[0]!
-              : t.npcGearColor;
+              : t.npcGearColor);
     let material = this.materials.get(color);
     if (!material) {
       material = new MeshToonMaterial({

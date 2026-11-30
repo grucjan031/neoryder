@@ -4,6 +4,7 @@ import {
   Group,
   InstancedMesh,
   Matrix4,
+  Vector3,
   Mesh,
   MeshBasicMaterial,
   MeshStandardMaterial,
@@ -15,6 +16,46 @@ import type { MissionObjectives } from '../world/missionObjectives';
 import { tuning } from '../core/tuning';
 import { createUrbanMaterial } from './urbanMaterials';
 import { batchStaticGeometry } from './staticBatch';
+export { MissionStealthView } from './stealthConeView';
+
+/** Stałe powierzchnie emisyjne. Jedno wywołanie rysowania na kolor. */
+export function createDisplayPanels(
+  panels: NonNullable<
+    import('../world/levelSchema').LevelDefinition['displayPanels']
+  >,
+) {
+  const root = new Group();
+  const geometry = new BoxGeometry();
+  const meshes: InstancedMesh<BoxGeometry, MeshBasicMaterial>[] = [];
+  for (const color of new Set(panels.map((p) => p.color))) {
+    const group = panels.filter((p) => p.color === color);
+    const mesh = new InstancedMesh(
+      geometry,
+      new MeshBasicMaterial({ color }),
+      group.length,
+    );
+    group.forEach((p, i) => {
+      const matrix = new Matrix4()
+        .makeRotationY(p.yaw)
+        .scale(new Vector3().copy(p.size))
+        .setPosition(p.position.x, p.position.y, p.position.z);
+      mesh.setMatrixAt(i, matrix);
+    });
+    root.add(mesh);
+    meshes.push(mesh);
+  }
+  return {
+    root,
+    dispose() {
+      for (const mesh of meshes) {
+        mesh.material.dispose();
+        mesh.dispose();
+      }
+      geometry.dispose();
+      root.removeFromParent();
+    },
+  };
+}
 
 /** Oprawa celów nie uczestniczy w symulacji ani kolizjach. */
 export class MissionView {
@@ -96,7 +137,12 @@ export class MissionView {
       let lamp: Mesh | undefined;
       let gate: Mesh | undefined;
       let serverLeds: { mesh: InstancedMesh; colors: Color[] } | undefined;
-      if (objective.kind === 'sabotage') {
+      if (
+        (objective.kind === 'interact' && objective.prop === 'authored') ||
+        ('withEscort' in objective && objective.withEscort)
+      ) {
+        // Meble, wyłączniki i klapa są już częścią geometrii tego poziomu.
+      } else if (objective.kind === 'sabotage') {
         for (const x of [-0.25, 0.25])
           for (const z of [-0.25, 0.25]) cube(x, 1.5, z, 0.07, 3, 0.07);
         for (const y of [0.6, 1.2, 1.8, 2.4]) {
