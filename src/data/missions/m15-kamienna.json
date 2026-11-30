@@ -1,0 +1,389 @@
+{
+  "id": "m15-kamienna",
+  "level": "m15-kamienna",
+  "number": 15,
+  "act": 3,
+  "sectorId": "kurogane",
+  "title": "Kamienna",
+  "summary": "Osłoń ewakuację stacji Kamienna i wycofaj się górnym szybem.",
+  "requires": ["m14-palacz"],
+  "layers": 4,
+  "enemies": [
+    "assaulter",
+    "gunner",
+    "sniper",
+    "drone",
+    "hacker",
+    "shielder",
+    "executor",
+    "turret"
+  ],
+  "fixedNodes": [
+    {
+      "layer": 4,
+      "type": "combat",
+      "roomId": "combatCorridor",
+      "objectives": [
+        "antresola",
+        "odnoga",
+        "lacznosc",
+        "skrzynia-1",
+        "skrzynia-2",
+        "magazyn",
+        "zastawka",
+        "szyb"
+      ],
+      "final": true
+    }
+  ],
+  "objectives": [
+    {
+      "id": "antresola",
+      "label": "Osłaniaj schody antresoli",
+      "kind": "defend",
+      "durationS": 75,
+      "radiusM": 18,
+      "position": { "x": -20, "y": 0, "z": -8.5 },
+      "progressLabel": "Ewakuacja kamertonów",
+      "pausedLabel": "EWAKUACJA WSTRZYMANA — wróć pod schody"
+    },
+    {
+      "id": "odnoga",
+      "label": "Zawal boczną odnogę",
+      "kind": "interact",
+      "prop": "charge",
+      "optional": true,
+      "position": { "x": 44, "y": -1.6, "z": -4 },
+      "holdS": 3,
+      "unlockAfter": []
+    },
+    {
+      "id": "lacznosc",
+      "label": "Osłaniaj terminal Bajta",
+      "kind": "defend",
+      "durationS": 35,
+      "radiusM": 4,
+      "position": { "x": 14, "y": 0, "z": 20 },
+      "progressLabel": "Czyszczenie terminala",
+      "pausedLabel": "CZYSZCZENIE WSTRZYMANE — wróć do terminalu"
+    },
+    {
+      "id": "skrzynia-1",
+      "label": "Zabezpiecz pierwszą skrzynię",
+      "kind": "interact",
+      "prop": "toolbox",
+      "optional": true,
+      "position": { "x": -12, "y": 0, "z": -4.5 },
+      "holdS": 2,
+      "unlockAfter": ["antresola"]
+    },
+    {
+      "id": "skrzynia-2",
+      "label": "Zabezpiecz drugą skrzynię",
+      "kind": "interact",
+      "prop": "toolbox",
+      "optional": true,
+      "position": { "x": -7.5, "y": 0, "z": -4.5 },
+      "holdS": 2,
+      "unlockAfter": ["antresola"]
+    },
+    {
+      "id": "magazyn",
+      "label": "Powstrzymaj oddział ekstrakcyjny",
+      "kind": "killBoss",
+      "timeoutS": 60
+    },
+    {
+      "id": "zastawka",
+      "label": "Wytrzymaj do otwarcia zastawki",
+      "kind": "killBoss"
+    },
+    {
+      "id": "szyb",
+      "label": "Wejdź do szybu",
+      "kind": "exit",
+      "position": { "x": -15, "y": 5.5, "z": -11.6 },
+      "holdS": 1,
+      "unlockAfter": ["zastawka"]
+    }
+  ],
+  "briefing": [
+    {
+      "speaker": "bajt",
+      "text": "Czujniki w północnym szybie zgasły. Wszystkie cztery naraz. To nie zwarcie od wilgoci."
+    },
+    { "speaker": "szron", "text": "Kto jest w tunelu?" },
+    {
+      "speaker": "bajt",
+      "text": "Sygnatura szyfrowania Orbis na krótkim paśmie i ciężkie kroki w bocznicy. Zniknął im oddział z Hut, „Palacz” zamilkł — uznali, że umowa wygasła. Wchodzą tu przed świtem."
+    },
+    {
+      "speaker": "mira",
+      "text": "Kurwa, kamertony z antresoli nie przejdą kanałem przez Nieckę! Połowa nie stoi sama na nogach!"
+    },
+    {
+      "speaker": "szron",
+      "text": "Prowadzisz ich górnym szybem wentylacyjnym nad antresolą, ty i doktor Wolan. Bierzcie tylko to, co zmieści się w rękach."
+    },
+    {
+      "speaker": "wolan",
+      "text": "Potrzebuję trzech minut przy terminalu w kąciku łączności, żeby zebrać próbki pod dysonans i wyczyścić resztę archiwum!"
+    },
+    {
+      "speaker": "bajt",
+      "text": "Zrobię zrzut na przenośną kość i spalę serwery. Jeśli przejmą moje biurko w jednym kawałku, znajdą każdą trasę Nadii w Bulwarze!"
+    },
+    { "speaker": "mira", "text": "A Tymon?! Jest w magazynie pod antresolą!" },
+    {
+      "speaker": "szron",
+      "text": "Jeśli ich zatrzymamy na poligonie i w niecce torów, wyciągniemy go przed końcem ewakuacji. Kurier, osłaniasz wejście od tunelu poligonu i tablicę na peronie A. Nikt z zewnątrz nie może wejść na schody antresoli!"
+    }
+  ],
+  "debrief": [
+    {
+      "speaker": "bajt",
+      "text": "Przejrzałem ujście kolektora na dole kamerą z drona serwisowego. Woda odcięła wszystkie trzy tunele dojazdowe od strony Hut. Oddziały Koalicji wycofały sprzęt godzinę temu — myślą, że stacja całkowicie utonęła."
+    },
+    {
+      "speaker": "wolan",
+      "text": "Kamertony są już w zapasowych kwaterach u znajomych Nadii w Niecce. Z Iskry brakuje czterech osób: dwie zostały przy poligonie, dwie nie dobiegły do szybu."
+    },
+    { "speaker": "mira", "text": "Pięciu, kurwa, z Tymonem." },
+    {
+      "speaker": "szron",
+      "text": "Szukałem zejścia do komory przeciwpowodziowej przy końcu peronu B. Woda stoi pod sam strop. Nie ma śladu po ciele."
+    },
+    {
+      "speaker": "bajt",
+      "text": "Przepraszam, że to mówię na głos... ale bez tamtej zastawki nikt by stąd nie wyszedł."
+    },
+    { "speaker": "szron", "text": "Wiem. Zapamiętam i jedno, i drugie." },
+    {
+      "speaker": "mira",
+      "text": "Nie interesują mnie rozliczenia z przeszłością. Orbis wziął Tymona, bo wiedzieli, że nosi ich Akord. Zanim go użyją do tego swojego „Chóru”, chcę wiedzieć, gdzie stoją w Koronie i jak wyglądają plany Masztu."
+    },
+    {
+      "speaker": "bajt",
+      "text": "Całe nasze zaplecze stacjonarne poszło z dymem razem z biurkiem, a jedyne pełne plany Masztu i harmonogram uruchomienia Chóru leżą tam, gdzie siedziałem przez dwa lata — w Sali Monitorów Orbis w Bulwarze."
+    },
+    {
+      "speaker": "szron",
+      "text": "Zatem nie zamykamy Kamiennej. Przenosimy suche skrzynki wyżej na peron A i antresolę. Odpoczniecie pięć godzin — potem wracamy do gry i wchodzimy w sieć Orbis."
+    }
+  ],
+  "radio": [
+    {
+      "trigger": "encounter:wylom:started",
+      "lines": [
+        {
+          "speaker": "szron",
+          "text": "Wysadzili kratę na poligonie! Trzymaj linię przy tablicy misji!"
+        },
+        {
+          "speaker": "ida",
+          "text": "Ludzie z antresoli już idą w szyb. Kurier, pod lewą barierką — granat! Zbijam go od góry, ruszaj pod filar!"
+        }
+      ]
+    },
+    {
+      "trigger": "objective:antresola:done",
+      "lines": [
+        {
+          "speaker": "wolan",
+          "text": "Ostatnia trójka jest w szybie. Zejdź do wagonu-warsztatu Miry, jeśli potrzebujesz zapasów, i ruszaj na drugą stronę torów!"
+        }
+      ]
+    },
+    {
+      "trigger": "encounter:kladka:started",
+      "lines": [
+        {
+          "speaker": "bajt",
+          "text": "Kurwa, snajperzy weszli na kładkę nad torami! Przyciskają mnie i Wolan przy samym biurku, dwa drony-hakery już tną nasze łącze!"
+        },
+        {
+          "speaker": "mira",
+          "text": "Przebijaj się przez wagon albo nieckę torów, Kurier! Jeśli położą terminal Bajta, tracimy plany z M10 i cały ślad „Chóru”!"
+        }
+      ]
+    },
+    {
+      "trigger": "terminal:half",
+      "lines": [
+        { "speaker": "bajt", "text": "Siedzą mi na kablu! Zdejmij ich!" }
+      ]
+    },
+    {
+      "trigger": "objective:lacznosc:done",
+      "lines": [
+        {
+          "speaker": "bajt",
+          "text": "Mam kopię! Dyski spalone, z biurka został tylko gorący plastik. Wycofujemy się po kładce z Wolan!"
+        }
+      ]
+    },
+    {
+      "trigger": "encounter:ekstrakcja:started",
+      "lines": [
+        {
+          "speaker": "mira",
+          "text": "Szron! Z bocznego tunelu weszła trójka Orbis z Egzekutorem! Tną kłódkę pod antresolą — idą prosto po Tymona!"
+        }
+      ]
+    },
+    {
+      "trigger": "objective:magazyn:progress:12",
+      "lines": [
+        {
+          "speaker": "szron",
+          "text": "Kurier, wróć przez kładkę na peron A! Nie daj im wynieść go w głąb torów!"
+        }
+      ]
+    },
+    {
+      "trigger": "objective:magazyn:progress:30",
+      "lines": [
+        {
+          "speaker": "mira",
+          "text": "Drzwi puściły, skurwysyny! Biorą go na nosze... Kurier, zatrzymaj ich przy wlocie!"
+        }
+      ]
+    },
+    {
+      "trigger": "objective:magazyn:progress:55",
+      "lines": [
+        {
+          "speaker": "bajt",
+          "text": "Zrzucili pole zakłócające w niecce i zasłonili kładkę tarczownikami... Wyciągają go bocznym szybem serwisowym na wschód!"
+        }
+      ]
+    },
+    {
+      "trigger": "objective:magazyn:progress:80",
+      "lines": [
+        {
+          "speaker": "mira",
+          "text": "Puszczaj mnie, kurwa! On nie ma nawet broni, oni go znowu podepną pod maszynę!"
+        }
+      ]
+    },
+    {
+      "trigger": "objective:magazyn:done",
+      "lines": [
+        {
+          "speaker": "szron",
+          "text": "Jeśli tam zbiegniesz, zostaniesz na podłodze obok niego! Wchodzisz w szyb natychmiast! Kurier, nie pchaj się za nimi w tunel, główna fala wchodzi pod peron A!"
+        }
+      ]
+    },
+    {
+      "trigger": "countdown:zastawka:started",
+      "lines": [
+        {
+          "speaker": "bajt",
+          "text": "Wszyscy jesteśmy na górze przy kracie szybu! Z tunelu idzie druga kompania Kurogane, nie utrzymasz już niecki torów!"
+        },
+        {
+          "speaker": "szron",
+          "text": "Kurier, odrywaj się od baru i skacz na antresolę!"
+        }
+      ]
+    },
+    {
+      "trigger": "countdown:zastawka:60",
+      "lines": [
+        {
+          "speaker": "tomasz",
+          "text": "Zostawcie te schody. Już nie zdążycie wyjść szybem, jak wejdą pod antresolę."
+        },
+        { "speaker": "szron", "text": "Tomasz? Miałeś siedzieć za barem!" }
+      ]
+    },
+    {
+      "trigger": "countdown:zastawka:30",
+      "lines": [
+        {
+          "speaker": "tomasz",
+          "text": "Cholerne drzwi od dyżurki nigdy nie trzymały porządnie. Pamiętasz tę starą zastawkę przeciwpowodziową na końcu peronu B, tuż za zbiornikiem? Tę od górnego kolektora Niecki?"
+        },
+        {
+          "speaker": "szron",
+          "text": "Nie schodź tam! Od powodzi nikt tego nie otwierał, zaleje cały dół peronów razem z komorą!"
+        },
+        {
+          "speaker": "tomasz",
+          "text": "Taki był plan architekta, kiedy zamykali linię. Woda zatrzyma ich w tunelu szybciej niż trzy karabiny. Kurier, uciekaj na antresolę, nie patrz w dół na szyny."
+        },
+        {
+          "speaker": "szron",
+          "text": "Tomasz, kurwa, odpuść koło i idź korytarzem do szybu! Słyszysz mnie?!"
+        }
+      ]
+    },
+    {
+      "trigger": "countdown:zastawka:10",
+      "lines": [
+        {
+          "speaker": "szron",
+          "text": "Kurier, w górę! Woda wchodzi na peron, nie ma już nikogo na dole! Do szybu, natychmiast!"
+        },
+        {
+          "speaker": "tomasz",
+          "text": "Szron, zastawka idzie ciężko. Zawsze szła ciężko."
+        }
+      ]
+    },
+    {
+      "trigger": "objective:zastawka:done",
+      "lines": [{ "speaker": "szron", "text": "...Tomasz?" }]
+    }
+  ],
+  "hints": [
+    {
+      "id": "tablica",
+      "trigger": "enterSection:stacja",
+      "text": "Stalowa tablica na peronie osłoni cię przed ogniem z torów."
+    },
+    {
+      "id": "woda",
+      "trigger": "countdown:zastawka:10",
+      "text": "Wyjdź z niecki na peron, zanim woda zaleje tory."
+    }
+  ],
+  "countdown": {
+    "id": "zastawka",
+    "label": "Otwarcie zastawki",
+    "limitS": 90,
+    "warnAtS": [60, 30, 10],
+    "startOn": "objective:magazyn:done",
+    "stopOn": "zastawka",
+    "completeOnExpiry": "zastawka"
+  },
+  "bonuses": [
+    {
+      "kind": "objectiveDone",
+      "id": "odnoga",
+      "label": "Zawal boczną odnogę",
+      "objective": "odnoga",
+      "until": "antresola",
+      "reward": { "cores": 1 }
+    },
+    {
+      "kind": "objectiveDone",
+      "id": "skrzynia-1",
+      "label": "Zabezpiecz pierwszą skrzynię",
+      "objective": "skrzynia-1",
+      "until": "lacznosc",
+      "reward": { "data": 10 }
+    },
+    {
+      "kind": "objectiveDone",
+      "id": "skrzynia-2",
+      "label": "Zabezpiecz drugą skrzynię",
+      "objective": "skrzynia-2",
+      "until": "lacznosc",
+      "reward": { "data": 10 }
+    }
+  ],
+  "rewards": { "firstClear": { "data": 155, "cores": 2 } }
+}
