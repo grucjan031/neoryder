@@ -8,9 +8,14 @@ import {
   type BufferGeometry,
 } from 'three';
 import type { PlayerWind } from '../player/playerController';
+import { HubNpcs } from './hubNpcs';
+import { NpcRuntime } from '../world/hubNpcs';
+import { createUrbanMaterial } from '../render/urbanMaterials';
 import { IdaGlowView } from '../render/idaGlowView';
 import { BlackoutView } from '../render/blackoutView';
 import { Assaulter } from '../enemies/assaulter';
+import { getMaterial } from '../render/materials';
+import { ChorusCoreView } from '../render/chorusCoreView';
 import { Chorus } from '../world/chorus';
 import { ChorusView } from '../render/chorusView';
 import { Boss } from '../enemies/boss';
@@ -20,7 +25,8 @@ import { HitSparksRenderer } from '../vfx/fxRenderer';
 import { withoutAction } from '../allies/squadPresenter';
 import type { ShutdownHostile } from '../world/missionObjectives';
 import type { Collider } from '@dimforge/rapier3d-compat';
-import type { Vec3 } from '../core/math';
+import { directionInCone, type Vec3 } from '../core/math';
+import type { ResolvedLoadout } from '../progression/patches';
 import { Health } from '../combat/damage';
 import type { Enemy, EnemyDependencies } from '../enemies/types';
 import { CollisionGroup, interactionGroups } from '../physics';
@@ -83,6 +89,7 @@ import {
   saveMetaManager,
 } from '../progression/metaSave';
 import {
+  MissionCoreHud,
   MissionRadio,
   MissionDirection,
   showLinearSummary,
@@ -891,7 +898,7 @@ export class MissionScene implements Scene {
   private disposeSummary?: () => void;
   private directed?: MissionObjectives;
   private chaseClock?: HTMLOutputElement;
-  private readonly objectiveNpcs: EscortNpcView[] = [];
+  private readonly objectiveNpcs: (EscortNpcView | HubNpcs)[] = [];
   private escortRoom?: EscortMissionRoom;
   private chorusRoom?: ChorusMissionRoom;
 
@@ -1027,6 +1034,8 @@ export class MissionScene implements Scene {
           ),
         countdownRunning: () => !!this.countdown?.running,
         disabled: (id) =>
+          (!!this.level.chorusCore?.arcs.includes(id) &&
+            this.objectives()[this.level.chorusCore.destroy] === 'done') ||
           switches.some(
             (o) =>
               o.kind === 'interact' &&
@@ -1050,27 +1059,29 @@ export class MissionScene implements Scene {
           }
         },
       });
-    const Room = this.level.elevators?.some((c) => c.open)
-      ? PionRoom
-      : this.level.chorusRelay
-        ? ChorusMissionRoom
-        : this.level.escort
-          ? EscortMissionRoom
-          : this.level.floodFinale
-            ? FloodMissionRoom
-            : this.level.payload
-              ? PayloadMissionRoom
-              : definition.objectives.some((o) => o.kind === 'subdue')
-                ? SubdueMissionRoom
-                : definition.objectives.some((o) => o.kind === 'uplink')
-                  ? UplinkMissionRoom
-                  : definition.objectives.some((o) => o.kind === 'shutdown')
-                    ? ShutdownMissionRoom
-                    : definition.objectives.some(
-                          (o) => o.kind === 'pickup' && o.dropAtKill,
-                        )
-                      ? TabletMissionRoom
-                      : MissionRoom;
+    const Room = this.level.chorusCore
+      ? CiszaRoom
+      : this.level.elevators?.some((c) => c.open)
+        ? PionRoom
+        : this.level.chorusRelay
+          ? ChorusMissionRoom
+          : this.level.escort
+            ? EscortMissionRoom
+            : this.level.floodFinale
+              ? FloodMissionRoom
+              : this.level.payload
+                ? PayloadMissionRoom
+                : definition.objectives.some((o) => o.kind === 'subdue')
+                  ? SubdueMissionRoom
+                  : definition.objectives.some((o) => o.kind === 'uplink')
+                    ? UplinkMissionRoom
+                    : definition.objectives.some((o) => o.kind === 'shutdown')
+                      ? ShutdownMissionRoom
+                      : definition.objectives.some(
+                            (o) => o.kind === 'pickup' && o.dropAtKill,
+                          )
+                        ? TabletMissionRoom
+                        : MissionRoom;
     this.room = new Room(
       {
         ...this.level,
@@ -1098,10 +1109,12 @@ export class MissionScene implements Scene {
           type: 'combat',
           next: [],
         },
-        ...(this.level.chorusRelay && {
+        ...((this.level.chorusRelay || this.level.chorusCore) && {
           chorus: {
             attackGate: (id: EntityId, leadS: number) =>
-              this.chorusRoom?.canAttack(id, leadS) ?? true,
+              this.room instanceof CiszaRoom
+                ? this.room.canAttack(id, leadS)
+                : (this.chorusRoom?.canAttack(id, leadS) ?? true),
             onAttackStart: (id: EntityId) => this.chorusRoom?.recordAttack(id),
           },
         }),
@@ -1131,7 +1144,10 @@ export class MissionScene implements Scene {
             if (
               definition.objectives.some(
                 (o) =>
-                  o.kind === 'exit' && trigger === `objective:${o.id}:done`,
+                  (o.kind === 'exit' ||
+                    (this.level.chorusCore &&
+                      o.id === this.level.objectiveOrder.at(-1))) &&
+                  trigger === `objective:${o.id}:done`,
               )
             )
               this.finishPending = true;
@@ -1162,6 +1178,16 @@ export class MissionScene implements Scene {
     }
     const checkpoint = this.currentCheckpoint();
     const objectives = this.room.objectiveModel()!;
+    if (this.room instanceof CiszaRoom)
+      this.room.configure(this.level, () => {
+        for (const b of definition.bonuses ?? [])
+          if (
+            b.kind === 'portIntact' &&
+            b.objective === this.level.chorusCore!.transfer
+          ) {
+            this.runtime.bonusStates[b.id] = 'failed';
+          }
+      });
     if (this.room instanceof PionRoom) {
       this.room.configure(this.level);
       this.room.restore(checkpoint.position, objectives.objectives);
@@ -1345,7 +1371,11 @@ export class MissionScene implements Scene {
       );
       this.restoreUplink();
     }
-    if (this.level.terminalMessage && typeof document !== 'undefined') {
+    if (
+      !this.level.chorusCore &&
+      this.level.terminalMessage &&
+      typeof document !== 'undefined'
+    ) {
       this.terminal = terminalMessage(
         this.level.terminalMessage.position,
         this.level.terminalMessage.text,
@@ -1359,6 +1389,27 @@ export class MissionScene implements Scene {
       }
     }
     for (const npc of this.level.objectiveNpcs ?? []) {
+      if (npc.seated) {
+        const { id, shade, heightM, offset } = npc.seated;
+        const actor = new NpcRuntime(
+          {
+            id,
+            position: npc.spawn,
+            rotationDeg: npc.yawDeg,
+            look: { shade, torso: 'jacket' },
+            accent: 'white',
+            animation: 'Sitting_Idle_Loop',
+            seat: { heightM, offset },
+          },
+          ctx.tuning.hub,
+        );
+        const view = new HubNpcs([actor], ctx.tuning);
+        this.objectiveNpcs.push(view);
+        three.add(view.root);
+        if (this.options.loadModels ?? true) await view.load();
+        if (this.disposed) return;
+        continue;
+      }
       const t = ctx.tuning.player;
       const view = new EscortNpcView(
         ctx.tuning,
@@ -1455,6 +1506,16 @@ export class MissionScene implements Scene {
 
   private objectiveSignal(trigger: string): void {
     const [, id, action, percent] = trigger.split(':');
+    if (action === 'done' && this.room instanceof CiszaRoom)
+      this.room.syncSuppression();
+    if (action === 'done' && id === this.level.chorusCore?.destroy) {
+      for (const [key, entry] of this.active) {
+        entry.director.stop();
+        entry.dispose();
+        this.runtime.clear(key);
+      }
+      this.active.clear();
+    }
     if (action === 'done' && this.room instanceof PionRoom && id) {
       const lifts = this.room.lifts;
       lifts.find((c) => c.def.objectives?.code === id)?.lift?.start();
@@ -1506,6 +1567,19 @@ export class MissionScene implements Scene {
         this.escortRoom.evacuateEscort();
       }
       for (const b of this.definition.bonuses ?? []) {
+        if (b.kind === 'encounterBefore') {
+          if (id === b.until)
+            this.runtime.bonusStates[b.id] = this.runtime.completed.has(
+              b.encounter,
+            )
+              ? 'done'
+              : 'failed';
+          continue;
+        }
+        if (b.kind === 'portIntact') {
+          if (id === b.objective) this.runtime.bonusStates[b.id] ??= 'done';
+          continue;
+        }
         if (b.kind === 'allObjectives') {
           if (
             !this.runtime.bonusStates[b.id] &&
@@ -1885,6 +1959,13 @@ export class MissionScene implements Scene {
     if (this.options.peaceful) return;
     if (this.active.has(id) || this.runtime.completed.has(id)) return;
     const encounter = this.level.encounters.find((item) => item.id === id)!;
+    if (
+      this.level.chorusCore &&
+      this.objectives()[this.level.chorusCore.destroy] === 'done'
+    ) {
+      this.runtime.clear(id);
+      return;
+    }
     const until = encounter.untilObjective ?? encounter.repeatUntil;
     if (until && this.objectives()[until] === 'done') {
       this.runtime.clear(id);
@@ -2003,6 +2084,8 @@ export class MissionScene implements Scene {
                 }
               : undefined,
           );
+          if (id !== null && this.room instanceof CiszaRoom)
+            this.room.join(id, enemy, encounter);
           if (id !== null && encounter.chorus) {
             this.chorusRoom?.join(
               id,
@@ -2073,7 +2156,8 @@ export class MissionScene implements Scene {
           : {}),
         playerPosition: () => this.room!.playerSnapshot().position,
         // Boss oraz obsadzone stanowiska patrolu mają stałą liczebność.
-        ...(encounter.bossFor ||
+        ...(encounter.id === this.level.chorusCore?.turrets ||
+        encounter.bossFor ||
         encounter.stealth?.patrols?.some((p) => p.enemy)
           ? { difficulty: 'normal' as const }
           : {}),
@@ -2172,6 +2256,7 @@ export class MissionScene implements Scene {
           delete model.progress[o.id];
     }
     this.room!.resetLevelCombat(point.position, point.yawDeg);
+    if (this.room instanceof CiszaRoom) this.room.restore();
     if (this.room instanceof PionRoom)
       this.room.restore(point.position, this.objectives());
     this.escortRoom?.restoreEscort(this.snapshot.escort);
@@ -2209,7 +2294,10 @@ export class MissionScene implements Scene {
 
   step(dt: number, input: InputSnapshot): void {
     if (!this.ready || this.disposed) return;
-    this.radio?.setCombat(this.runtime.inCombat);
+    this.radio?.setCombat(
+      this.runtime.inCombat &&
+        !(this.room instanceof CiszaRoom && this.room.phase === 4),
+    );
     this.radio?.step(dt);
     this.updateHints(dt);
     if (this.state === 'respawning') {
@@ -2495,7 +2583,11 @@ export class MissionScene implements Scene {
       if (
         radio &&
         (radio.active || radio.pending.tactical || radio.pending.story) &&
-        this.finishRadioWaitS < this.ctx.tuning.missions.exitRadioMaxWaitS
+        this.finishRadioWaitS <
+          (this.level.exitRadioTiming
+            ? this.ctx.tuning.missions[this.level.exitRadioTiming]
+                .exitRadioMaxWaitS
+            : this.ctx.tuning.missions.exitRadioMaxWaitS)
       )
         return;
       this.finishPending = false;
@@ -2517,9 +2609,19 @@ export class MissionScene implements Scene {
         this.ctx.loop.paused || this.state !== 'playing',
       );
     this.objectiveNpcs.forEach((view, index) => {
+      if (view instanceof HubNpcs) {
+        view.render(
+          alpha,
+          frameDt ?? SIM_DT,
+          this.room!.playerSnapshot().position,
+          this.radio?.snapshot().active?.speaker ?? null,
+        );
+        return;
+      }
       const npc = this.level.objectiveNpcs![index]!;
       // Cywile celu reach znikają dopiero po wejściu grupy do bezpiecznego szybu.
       const evacuated =
+        !this.level.chorusCore &&
         this.objectives()[npc.objective] === 'done' &&
         this.definition.objectives.some(
           (o) => o.id === npc.objective && o.kind === 'reach',
@@ -2840,6 +2942,46 @@ export class MissionScene implements Scene {
         this.checkpoint(checkpoint.id);
         return 'OK';
       });
+    }
+    if (this.room instanceof CiszaRoom) {
+      const stage = (n: number) => {
+        const point = this.level.checkpoints[n - 1];
+        if (!point) return 'Podaj etap 1–5.';
+        const last = this.level.objectiveOrder.indexOf(point.after?.id ?? '');
+        this.snapshot.objectives = Object.fromEntries(
+          this.level.objectiveOrder.map((id, i) => [
+            id,
+            i <= last ? 'done' : 'pending',
+          ]),
+        );
+        const defense =
+          this.level.objectiveAfter?.[this.level.objectiveOrder[0]!]?.id;
+        this.snapshot.completedEncounters = this.level.encounters
+          .filter(
+            (e) =>
+              (n >= 3 && e.id === defense) ||
+              (n >= 4 && e.id === this.level.chorusCore!.turrets),
+          )
+          .map((e) => e.id);
+        this.snapshot.bonusStates = {};
+        this.snapshot.checkpointId = point.id;
+        this.sections.clear();
+        this.respawn();
+        return 'OK';
+      };
+      register('mission stage', 'mission stage <1-5>', ([n]) =>
+        stage(Number(n)),
+      );
+      register('cisza phase', 'cisza phase <1-3>', ([n]) =>
+        Number(n) >= 1 && Number(n) <= 3
+          ? stage(Number(n) + 1)
+          : 'Podaj fazę 1–3.',
+      );
+      register('transfer done', 'transfer done', () =>
+        this.room!.objectiveModel()!.done(this.level.chorusCore!.transfer)
+          ? 'OK'
+          : 'Brak transferu.',
+      );
     }
     if (this.room instanceof PionRoom) {
       const room = this.room;
@@ -3170,6 +3312,14 @@ export class MissionScene implements Scene {
         return 'Wytrzymałość wagonu ustawiona.';
       });
     }
+    register(
+      'radio clear',
+      'radio clear — czyści zaległą kolejkę radia',
+      () => {
+        this.radio?.clear();
+        return 'Radio wyczyszczone.';
+      },
+    );
     register('mission radio', 'mission radio <trigger>', (args) => {
       this.signal(args.join(' '));
       return 'Radio.';
@@ -3187,6 +3337,8 @@ export class MissionScene implements Scene {
   }
 
   query(name: string): unknown {
+    if (name === 'cisza' && this.room instanceof CiszaRoom)
+      return this.room.status();
     if (name === 'payload') return this.payloadRoom?.payload.snapshot();
     if (name === 'chorus') return this.chorusRoom?.query(name);
     if (name === 'escort') return this.escortRoom?.escort.snapshot();
@@ -3596,6 +3748,420 @@ class EscortMissionRoom extends MissionRoom {
       this.hurtboxes.removeEntity(this.escortId);
       this.damage.unregister(this.escortId);
       this.entities.destroy(this.escortId);
+    }
+    super.dispose();
+  }
+}
+
+class CiszaRoom extends MissionRoom {
+  private readonly officeMaterials: ReturnType<typeof createUrbanMaterial>[] =
+    [];
+  override batchStatic(ctx: GameContext) {
+    const finishes = new Map([
+      [
+        getMaterial('off_carpet_tile'),
+        createUrbanMaterial('off_carpet_tile', '#40383c'),
+      ],
+      [
+        getMaterial('mall_acoustic_ceiling'),
+        createUrbanMaterial('mall_acoustic_ceiling', '#47413f'),
+      ],
+    ]);
+    this.officeMaterials.push(...finishes.values());
+    for (const group of ['static-blocks', 'room-ceilings'])
+      this.root.getObjectByName(group)?.traverse((mesh) => {
+        if (mesh instanceof Mesh)
+          mesh.material = finishes.get(mesh.material) ?? mesh.material;
+      });
+    const white = getMaterial('neon_white');
+    this.root.getObjectByName('static-decor')?.traverse((o) => {
+      if (!(o instanceof Mesh)) return;
+      const panel = (m: import('three').Material) =>
+        m.name === 'mat_neon_amber' ? white : m;
+      o.material = Array.isArray(o.material)
+        ? o.material.map(panel)
+        : panel(o.material);
+    });
+    super.batchStatic(ctx);
+  }
+  private config!: NonNullable<LevelDefinition['chorusCore']>;
+  private clock = new Chorus();
+  private readonly synced = new Set<EntityId>();
+  private readonly hackers = new Set<EntityId>();
+  private readonly turrets: EntityId[] = [];
+  private readonly targets: EntityId[] = [];
+  private readonly rain = new MastRainView();
+  private stopPower?: () => void;
+  private stopPort?: () => void;
+  private core!: Health;
+  private port!: Health;
+  private body!: Collider;
+  private consolePosition!: Vec3;
+  private view?: ChorusCoreView;
+  private seconds = 0;
+  private shutdownS = 0;
+  private holding = false;
+  private restoredPort = false;
+  private served = false;
+  private showScreens = false;
+  private suppressed = false;
+  private flashes = true;
+  private office = false;
+  private blocked = false;
+  private restartS = 0;
+  private panel?: MissionCoreHud;
+  status() {
+    return {
+      phase: this.phase,
+      shield: this.phase < 3,
+      coreId: this.targets[0],
+      hp: this.core.current,
+      portId: this.targets[1],
+      portHp: this.port.current,
+      turrets: [...this.turrets],
+      hackers: [...this.hackers],
+      beat: this.clock.active,
+    };
+  }
+  get phase() {
+    const states = this.objectiveModel()!.objectives;
+    if (states[this.config.destroy] === 'done') return 4;
+    if (states[this.config.transfer] === 'done') return 3;
+    const connect = this.objectiveModel()!.mission.objectives.find(
+      (o) => o.id === this.config.connect,
+    )!;
+    return this.objectiveModel()!.unlocked(connect) ? 2 : 1;
+  }
+  configure(level: LevelDefinition, onReset: () => void) {
+    this.config = level.chorusCore!;
+    this.flashes = loadSettings().flashes;
+    const t = this.ctx.tuning.missions.cisza;
+    this.consolePosition = {
+      ...level.objectivePositions[this.config.connect]!,
+      y: t.consoleHeightM,
+    };
+    this.core = new Health(() => t.coreHp);
+    this.port = new Health(() => t.portHp);
+    for (const core of [true, false]) {
+      const id = this.entities.create(
+        core ? 'chorusCore' : 'terminal',
+        'neutral',
+      );
+      this.targets.push(id);
+      this.damage.register(id, core ? this.core : this.port, {
+        guard: ({ source }) =>
+          core
+            ? Number(source === this.playerId && this.phase === 3)
+            : Number(
+                source !== null && this.hackers.has(source) && this.phase === 2,
+              ),
+      });
+      const p = core ? this.config.position : this.consolePosition;
+      const collider = this.world.createCollider(
+        this.rapier.ColliderDesc.ball(core ? t.coreRadiusM : t.portRadiusM)
+          .setSensor(true)
+          .setTranslation(p.x, p.y, p.z)
+          .setCollisionGroups(
+            core
+              ? interactionGroups(
+                  CollisionGroup.Enemy,
+                  CollisionGroup.Player |
+                    CollisionGroup.PlayerProjectile |
+                    CollisionGroup.World,
+                )
+              : interactionGroups(CollisionGroup.Player, CollisionGroup.Enemy),
+          ),
+      );
+      this.entities.bindCollider(id, collider.handle);
+      this.hurtboxes.add(id, collider);
+      if (core) this.body = collider;
+    }
+    this.root.add(this.rain.root);
+    this.stopPort = this.ctx.bus.on('damage_dealt', (event) => {
+      if (event.target === this.targets[1] && event.killed) onReset();
+    });
+    const powers = (this.query('resolvedLoadout') as ResolvedLoadout).powers;
+    this.stopPower = this.ctx.bus.on('power_used', ({ power, user }) => {
+      if (user !== this.playerId || this.phase !== 3) return;
+      const def = powers.find((p) => p.id === power);
+      if (def?.kind !== 'cone' && def?.kind !== 'chain') return;
+      const p = this.player.getState(),
+        t = this.ctx.tuning.player;
+      const origin = {
+        ...p.position,
+        y: p.position.y + p.height / 2 - t.capsuleHeight + t.eyeHeight,
+      };
+      const cos = Math.cos(p.pitch),
+        forward = {
+          x: -Math.sin(p.yaw) * cos,
+          y: Math.sin(p.pitch),
+          z: -Math.cos(p.yaw) * cos,
+        };
+      const range = def.kind === 'cone' ? def.range : def.rangeM;
+      const angle = def.kind === 'cone' ? def.coneAngleDeg : def.coneDeg;
+      const point = this.body.translation();
+      const dir = directionInCone(
+        point,
+        origin,
+        forward,
+        range,
+        Math.cos((angle * Math.PI) / 360),
+      );
+      if (dir) {
+        const distance = Math.hypot(
+          point.x - origin.x,
+          point.y - origin.y,
+          point.z - origin.z,
+        );
+        const obstruction = this.world.castRay(
+          new this.rapier.Ray(origin, dir),
+          distance,
+          true,
+          undefined,
+          interactionGroups(CollisionGroup.Player, CollisionGroup.World),
+        );
+        if (!obstruction)
+          this.damage.deal(this.targets[0]!, {
+            source: user,
+            amount: def.damage,
+            tags: def.tags,
+            point,
+            dir,
+          });
+      }
+    });
+    this.view = new ChorusCoreView(
+      this.root,
+      this.config.position,
+      level.terminalMessage,
+      this.config.monitor,
+    );
+    const model = this.objectiveModel()!;
+    model.defendInterrupted = (id) =>
+      id === this.config.transfer && (this.blocked || this.port.dead);
+    model.interactHeld = (id) => id !== this.config.connect || this.holding;
+    if (typeof document !== 'undefined') {
+      this.panel = new MissionCoreHud(t.coreHp);
+      (
+        document.querySelector('.mission-goals') ??
+        document.querySelector('#app')
+      )?.append(this.panel.root);
+    }
+    this.restore();
+  }
+  restore() {
+    this.clock = new Chorus();
+    if (this.phase >= 3) this.clock.off();
+    this.synced.clear();
+    this.hackers.clear();
+    this.turrets.length = 0;
+    this.suppressed = false;
+    this.restoredPort = this.phase === 2;
+    this.restartS = 0;
+    this.shutdownS = 0;
+    this.blocked = false;
+    this.core.reset();
+    this.port.reset();
+    const model = this.objectiveModel()!;
+    for (const id of [this.config.connect, this.config.transfer])
+      if (model.objectives[id] !== 'done') {
+        delete model.progress[id];
+        delete model.progress[id + ':connection'];
+        delete model.paused[id];
+      }
+  }
+  syncSuppression(enteringOffice = false) {
+    const model = this.objectiveModel()!;
+    const suppress = model.mission.objectives.some(
+      (o) =>
+        o.suppressPowers &&
+        model.objectives[o.id] !== 'done' &&
+        model.unlocked(o) &&
+        (o.id !== this.config.connect || !this.restoredPort),
+    );
+    if ((suppress && !this.suppressed) || enteringOffice)
+      this['powers'].interrupt();
+    this.suppressed = suppress;
+  }
+  join(id: EntityId, enemy: string, e: LevelDefinition['encounters'][number]) {
+    if (e.id === this.config.turrets) this.turrets.push(id);
+    if (e.hackerTarget === this.config.transfer && enemy === 'hacker')
+      this.hackers.add(id);
+    if (e.chorus?.members?.includes(enemy)) this.synced.add(id);
+  }
+  canAttack(id: EntityId, lead: number) {
+    return (
+      !this.clock.active || !this.synced.has(id) || this.clock.inWindow(lead)
+    );
+  }
+  protected override enemyTarget(
+    enemy: { id: EntityId | null; position: Vec3 },
+    player: ReturnType<EnemyDependencies['getTarget']>,
+  ) {
+    if (
+      this.config &&
+      enemy.id !== null &&
+      this.hackers.has(enemy.id) &&
+      this.phase === 2 &&
+      !this.port.dead
+    )
+      return { id: this.targets[1]!, position: this.consolePosition };
+    return super.enemyTarget(enemy, player);
+  }
+  override step(dt: number, input: InputSnapshot) {
+    const model = this.objectiveModel()!,
+      t = this.ctx.tuning.missions.cisza,
+      phase = this.phase;
+    const pos = this.playerSnapshot().position;
+    this.holding = input.held.has('power2');
+    this.seconds += dt;
+    const office = insideLevelZone(pos, this.config.office);
+    const wasInOffice = this.office;
+    this.office = office;
+    if (office !== wasInOffice)
+      this.ctx.commands?.execute(office ? 'music off' : 'music auto');
+    const close =
+      Math.hypot(
+        pos.x - this.consolePosition.x,
+        pos.z - this.consolePosition.z,
+      ) <= t.portRangeM &&
+      Math.abs(pos.y - this.consolePosition.y) < t.portRangeM;
+    if (close) this.restoredPort = false;
+    const station = this.config.service;
+    const atStation =
+      !this.served &&
+      Math.hypot(pos.x - station.x, pos.z - station.z) < t.portRangeM;
+    if (atStation && this.holding) {
+      const hp = this.damage.health(this.playerId)!;
+      if (hp.current < hp.max) {
+        this.served = true;
+        hp.heal(t.serviceHeal);
+        this.ctx.bus.emit('health_changed', {
+          id: this.playerId,
+          current: hp.current,
+          max: hp.max,
+        });
+      }
+    }
+    this.blocked = false;
+    this.manager.forEach((e) => {
+      if (
+        !e.removed &&
+        e.current.state !== 'dead' &&
+        this.hackers.has(e.id) &&
+        Math.hypot(
+          e.current.position.x - this.consolePosition.x,
+          e.current.position.z - this.consolePosition.z,
+        ) < t.hackerRadiusM
+      )
+        this.blocked = true;
+    });
+    if (this.port.dead) {
+      this.restartS = this.holding && close ? this.restartS + dt : 0;
+      const connect = model.mission.objectives.find(
+        (o) => o.id === this.config.connect,
+      )!;
+      if (connect.kind === 'interact' && this.restartS >= connect.holdS) {
+        this.port.reset();
+        this.restartS = 0;
+      }
+    }
+    if (phase >= 3 && this.clock.active) {
+      this.clock.off();
+      this.ctx.bus.emit('chorus:off', {});
+    }
+    const beat = this.clock.step(dt);
+    if (beat.pulse)
+      this.ctx.bus.emit('chorus:pulse', { ids: [...this.synced] });
+    if (beat.warning)
+      this.ctx.bus.emit('chorus:warning', { ids: [...this.synced] });
+    if (phase >= 3 && this.turrets.length) {
+      for (let i = this.turrets.length - 1; i >= 0; i--) {
+        const hp = this.damage.health(this.turrets[i]!);
+        if (!hp || hp.dead) this.turrets.splice(i, 1);
+      }
+      this.shutdownS += dt;
+      if (this.turrets.length && this.shutdownS + 1e-9 >= t.turretIntervalS) {
+        this.shutdownS -= t.turretIntervalS;
+        const id = this.turrets.shift()!;
+        this.manager.forEach((e) => {
+          if (e.id === id && !e.removed) e.dispose();
+        });
+      }
+    }
+    const height = phase === 3 ? t.openHeightM : this.config.position.y;
+    if (this.body.isEnabled() !== (phase !== 4))
+      this.body.setEnabled(phase !== 4);
+    this.body.setTranslation({ ...this.config.position, y: height });
+    this.syncSuppression(office && !wasInOffice);
+    let filtered = atStation ? withoutAction(input, 'power2') : input;
+    if (this.suppressed || office)
+      filtered = withoutAction(withoutAction(filtered, 'power'), 'power2');
+    if (office)
+      filtered = withoutAction(
+        withoutAction(withoutAction(filtered, 'attack'), 'bladeThrow'),
+        'block',
+      );
+    super.step(dt, filtered);
+    if (this.core.dead && phase === 3 && model.done(this.config.destroy)) {
+      this.manager.forEach((e) => {
+        if (!e.removed) e.dispose();
+      });
+      this.ctx.bus.emit('wave_cleared', { wave: 1 });
+    }
+    this.showScreens ||= pos.x >= this.config.screensFromX;
+  }
+  override render(
+    alpha: number,
+    frameDt = SIM_DT,
+    cameraOverride?: CameraPose,
+  ) {
+    if (!this.config) {
+      super.render(alpha, frameDt, cameraOverride);
+      return;
+    }
+    const pos = this.playerSnapshot().position,
+      phase = this.phase,
+      height = this.body.translation().y;
+    this.rain.root.visible = pos.x < this.config.rainUntilX;
+    if (this.rain.root.visible)
+      this.rain.update(pos, this.seconds, true, false);
+    this.view?.update(
+      this.phase,
+      this.seconds,
+      this.clock.phase,
+      height,
+      this.showScreens,
+      this.flashes,
+    );
+    if (this.panel) {
+      this.panel.update(
+        phase,
+        this.core.current,
+        this.port.dead,
+        this.suppressed,
+        Math.abs(pos.x - this.config.position.x) <= this.config.panelRangeM,
+      );
+      document
+        .querySelector('.hud__power-list')
+        ?.toggleAttribute('data-suppressed', this.suppressed);
+      const crosshair = document.querySelector<HTMLElement>('.hud__crosshair');
+      if (crosshair) crosshair.style.visibility = this.office ? 'hidden' : '';
+    }
+    super.render(alpha, frameDt, cameraOverride);
+  }
+  override dispose() {
+    if (this.office) this.ctx.commands?.execute('music auto');
+    for (const material of this.officeMaterials) material.dispose();
+    this.stopPort?.();
+    this.stopPower?.();
+    this.rain.dispose();
+    this.panel?.root.remove();
+    this.view?.dispose();
+    for (const id of this.targets) {
+      this.hurtboxes.removeEntity(id);
+      this.damage.unregister(id);
+      this.entities.destroy(id);
     }
     super.dispose();
   }
