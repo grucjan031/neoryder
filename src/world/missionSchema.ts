@@ -12,6 +12,7 @@ const count = z.number().int().nonnegative();
 const base = { id, label: id };
 const objectiveBase = {
   ...base,
+  suppressPowers: z.literal(true).optional(),
   group: id.optional(),
   availableWhileGroup: z.object({ group: id, count }).optional(),
   parallel: z.literal(true).optional(),
@@ -36,6 +37,7 @@ export const dialogueLineSchema = z.object({
     'brandt',
     'lind',
     'marta',
+    'sarnecki',
   ]),
   text: id,
   shortText: id.optional(),
@@ -253,6 +255,7 @@ export const missionSchema = z
     summary: id,
     act: z.union([z.literal(1), z.literal(2), z.literal(3)]),
     sectorId: id,
+    campaignFinale: z.literal(true).optional(),
     level: id.optional(),
     requires: z.array(id),
     layers: z.number().int().positive(),
@@ -330,6 +333,19 @@ export const missionSchema = z
             ...base,
             kind: z.literal('liftIntegrity'),
             lifts: z.array(id).min(1),
+            reward: bonusReward,
+          }),
+          z.object({
+            ...base,
+            kind: z.literal('encounterBefore'),
+            encounter: id,
+            until: id,
+            reward: bonusReward,
+          }),
+          z.object({
+            ...base,
+            kind: z.literal('portIntact'),
+            objective: id,
             reward: bonusReward,
           }),
           z.object({
@@ -567,6 +583,11 @@ export const missionSchema = z
         fail('Nieprawidłowy zegar premii czasowej.');
       if (b.kind === 'countdownRemaining' && b.countdown !== clock?.id)
         fail('Nieznany zegar premii.');
+      if (
+        b.kind === 'portIntact' &&
+        objectives.get(b.objective)?.kind !== 'defend'
+      )
+        fail('Premia sprawnego portu wymaga celu obrony.');
       if (
         b.kind === 'pickupWithin' &&
         objectives.get(b.objective)?.kind !== 'pickup'

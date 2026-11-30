@@ -554,13 +554,14 @@ export function renderMissionReport(
       );
     lines.push('');
   }
-  const escorted = [...missionCatalog.values()].filter(
-    (m) => levelDefinitions.get(m.level ?? '')?.escort,
-  );
+  const encounterMissions = [...missionCatalog.values()].filter((m) => {
+    const level = levelDefinitions.get(m.level ?? '');
+    return level?.escort || level?.chorusCore;
+  });
   for (const m of analyzeAct(
     runBalance(),
     settings,
-    new Set(escorted.map((m) => m.id)),
+    new Set(encounterMissions.map((m) => m.id)),
   )) {
     lines.push('### ' + m.id + ' — ' + m.title, '');
     for (const row of m.rows)

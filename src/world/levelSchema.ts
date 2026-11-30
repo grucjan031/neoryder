@@ -74,6 +74,23 @@ export const levelSchema = z
     ambience: z.array(ambienceSourceSchema).optional(),
     blackoutOn: id.optional(),
     blackoutAtStart: z.literal(true).optional(),
+    exitRadioTiming: z.enum(['cisza']).optional(),
+    chorusCore: z
+      .object({
+        position: vec3Schema,
+        service: vec3Schema,
+        monitor: vec3Schema,
+        screensFromX: z.number(),
+        rainUntilX: z.number(),
+        panelRangeM: z.number().positive(),
+        connect: id,
+        transfer: id,
+        destroy: id,
+        turrets: id,
+        office: levelZoneSchema,
+        arcs: z.array(id).length(6),
+      })
+      .optional(),
     chorusRelay: z
       .object({
         position: vec3Schema,
@@ -160,6 +177,14 @@ export const levelSchema = z
       .array(
         z.object({
           objective: id,
+          seated: z
+            .object({
+              id,
+              shade: z.number().int().min(0).max(9),
+              heightM: z.number().positive(),
+              offset: vec3Schema,
+            })
+            .optional(),
           spawn: vec3Schema,
           yawDeg: z.number().finite(),
         }),
@@ -193,6 +218,7 @@ export const levelSchema = z
           .object({
             periodS: z.number().positive().optional(),
             windowS: z.number().positive().optional(),
+            members: z.array(id).optional(),
             periodSIfBonus: z.number().positive().optional(),
           })
           .refine(
@@ -547,7 +573,7 @@ export function loadLevel(
     )
       throw Error('Nieznana platforma premii ' + b.id);
     if (
-      b.kind === 'towerSnipers' &&
+      (b.kind === 'towerSnipers' || b.kind === 'encounterBefore') &&
       (!level.encounters.some((e) => e.id === b.encounter) ||
         !level.objectiveOrder.includes(b.until))
     )
@@ -571,6 +597,21 @@ export function loadLevel(
     const block = level.blocks[index];
     if (!block || block.visible === false || block.rotation)
       throw Error('Przegroda widoku wymaga widocznej płyty bez obrotu.');
+  }
+  const core = level.chorusCore;
+  if (core) {
+    const goal = (id: string) => mission.objectives.find((o) => o.id === id);
+    if (
+      goal(core.connect)?.kind !== 'interact' ||
+      goal(core.transfer)?.kind !== 'defend' ||
+      goal(core.destroy)?.kind !== 'killBoss' ||
+      !level.encounters.some((e) => e.id === core.turrets) ||
+      new Set(core.arcs).size !== 6 ||
+      core.arcs.some((id) => hazards.get(id) !== 'electric_field')
+    )
+      throw Error(
+        'Węzeł wymaga portu, transferu, rdzenia, wieżyczek i sześciu pól.',
+      );
   }
   const relay = level.chorusRelay;
   if (relay) {
@@ -707,7 +748,11 @@ export function loadLevel(
       ...(level.escort
         ? [level.escort.start, level.escort.station, ...level.escort.hideSpots]
         : []),
-      ...(level.objectiveNpcs ?? []).map((npc) => npc.spawn),
+      ...(level.objectiveNpcs ?? []).map((npc) =>
+        npc.seated
+          ? { ...npc.spawn, y: npc.spawn.y + npc.seated.heightM }
+          : npc.spawn,
+      ),
       ...(level.payload?.route ?? []),
     ],
   });

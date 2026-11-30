@@ -107,6 +107,24 @@ export const tuning = {
   missions: {
     /** Najdłuższe czekanie na radio przed podsumowaniem misji (`waitForExitRadio`). */
     exitRadioMaxWaitS: 12,
+    cisza: {
+      exitRadioMaxWaitS: 60,
+      consoleHeightM: 1,
+      coreRadiusM: 0.9,
+      portRadiusM: 0.6,
+      flashS: 0.3,
+      serviceHeal: 50,
+      portRangeM: 2,
+      openHeightM: 2,
+      coreHp: 480,
+      portHp: 100,
+      hackerRadiusM: 3,
+      turretIntervalS: 0.4,
+      redIntensity: 9,
+      serviceIntensity: 1.2,
+      serviceRangeM: 9,
+      rotationRadS: 0.22,
+    },
     pion: {
       fallRecoverM: 6,
       pushCreditS: 3,
