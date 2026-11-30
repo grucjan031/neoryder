@@ -84,6 +84,16 @@ export const levelSchema = z
       })
       .optional(),
     sightScreenBlocks: z.array(z.number().int().nonnegative()).optional(),
+    windZones: z
+      .array(
+        z.object({
+          zone: levelZoneSchema,
+          dir: vec3Schema,
+          strength: z.number().nonnegative().optional(),
+          gustPeriodS: z.number().positive().optional(),
+        }),
+      )
+      .optional(),
     staticBatching: z.literal(true).optional(),
     floodFinale: z
       .object({
@@ -109,6 +119,8 @@ export const levelSchema = z
         startAfter: dependency.optional(),
       })
       .optional(),
+    waitForExitRadio: z.literal(true).optional(),
+    brakeBed: vec3Schema.optional(),
     displayPanels: z
       .array(
         z.object({
@@ -117,6 +129,7 @@ export const levelSchema = z
           grid: z.boolean().optional(),
           band: z.number().int().min(0).max(2).optional(),
           label: z.string().min(1).optional(),
+          gain: z.number().positive().optional(),
           beaconHz: z.number().positive().optional(),
           yaw: z.number().finite(),
           color: z.string().regex(/^#[0-9a-f]{6}$/i),
@@ -218,6 +231,13 @@ export const levelSchema = z
         reinforcementFor: id.optional(),
         repeatUntil: id.optional(),
         untilObjective: id.optional(),
+        liftSpawn: z
+          .object({
+            id,
+            percent: z.number().int().min(1).max(100),
+            side: z.union([z.literal(1), z.literal(-1)]),
+          })
+          .optional(),
         hackerTarget: id.optional(),
         /** Spotkanie z bossem: jego ukończenie kończy wskazany cel `killBoss`. */
         bossFor: id.optional(),
@@ -261,6 +281,23 @@ export const levelSchema = z
         });
     };
     checkUnique(level.objectiveOrder, 'objectiveOrder');
+    for (const encounter of level.encounters) {
+      const spawn = encounter.liftSpawn;
+      if (spawn && !level.elevators?.some((c) => c.open && c.id === spawn.id))
+        ctx.addIssue({
+          code: 'custom',
+          message: 'Mijanka wymaga otwartej platformy: ' + spawn.id,
+        });
+    }
+    for (const wind of level.windZones ?? [])
+      if (
+        wind.dir.y !== 0 ||
+        Math.abs(Math.hypot(wind.dir.x, wind.dir.z) - 1) > 1e-6
+      )
+        ctx.addIssue({
+          code: 'custom',
+          message: 'Wiatr wymaga poziomego jednostkowego kierunku.',
+        });
     checkUnique(
       (level.radioZones ?? []).map((z) => z.id),
       'radioZones',
@@ -483,6 +520,39 @@ export function loadLevel(
   ])
     if (!groups.has(group))
       throw new Error(`Nieznana grupa alarmowa: ${group}`);
+  for (const cabin of level.elevators ?? []) {
+    const link = cabin.objectives;
+    if (
+      link &&
+      (!cabin.open ||
+        !mission.objectives.some(
+          (o) => o.id === link.code && o.kind === 'interact',
+        ) ||
+        !mission.objectives.some(
+          (o) =>
+            o.id === link.ride &&
+            o.kind === 'reach' &&
+            level.objectiveOrder.indexOf(link.ride) >
+              level.objectiveOrder.indexOf(link.code),
+        ))
+    )
+      throw Error('Nieprawidłowe cele platformy ' + cabin.id);
+  }
+  for (const b of mission.bonuses ?? []) {
+    if (
+      b.kind === 'liftIntegrity' &&
+      b.lifts.some(
+        (id) => !level.elevators?.some((c) => c.id === id && c.objectives),
+      )
+    )
+      throw Error('Nieznana platforma premii ' + b.id);
+    if (
+      b.kind === 'towerSnipers' &&
+      (!level.encounters.some((e) => e.id === b.encounter) ||
+        !level.objectiveOrder.includes(b.until))
+    )
+      throw Error('Nieznane spotkanie lub cel premii ' + b.id);
+  }
   if (mission.level !== level.id)
     throw new Error('Poziom nie odpowiada misji.');
   if (

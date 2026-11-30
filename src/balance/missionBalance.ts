@@ -133,9 +133,13 @@ export function analyzeAct(
       const rows = level.encounters
         .map((e) => {
           const origin =
-            e.after?.kind === 'alarm'
-              ? { ...e.spawnPoints[0]!, y: e.zone.position.y }
-              : e.zone.position;
+            e.deployment?.sniper &&
+            e.after?.kind === 'objective' &&
+            level.elevators?.some((c) => c.open)
+              ? level.objectivePositions[e.after.id]!
+              : e.after?.kind === 'alarm'
+                ? { ...e.spawnPoints[0]!, y: e.zone.position.y }
+                : e.zone.position;
           let section = level.sections.findIndex((s) =>
             insideLevelZone(origin, s.zone),
           );
@@ -165,8 +169,9 @@ export function analyzeAct(
             e.after?.kind === 'alarm'
               ? [e.after.id, ...(e.after.anyOf ?? [])].join(' lub ')
               : undefined;
-          const trigger =
-            threshold !== undefined
+          const trigger = e.liftSpawn
+            ? 'winda ' + e.liftSpawn.id + ' przy ' + e.liftSpawn.percent + '%'
+            : threshold !== undefined
               ? `${key} przy ${threshold.toLocaleString('pl-PL', { style: 'percent', maximumFractionDigits: 3 }).replace(/\s/g, '')}${alarm ? ' po alarmie (' + alarm + ')' : ''}`
               : objective?.kind === 'sabotage'
                 ? `wybuch ${objective.id}`
@@ -562,6 +567,34 @@ export function renderMissionReport(
       lines.push(
         `- ${row.wave} · ${row.trigger} · ${format(row.peakDps)} DPS · ${triple(row.pressure)}% HP`,
       );
+    lines.push('');
+  }
+  for (const m of missionCatalog.values()) {
+    const lifts = levelDefinitions
+      .get(m.level ?? '')
+      ?.elevators?.filter((c) => c.open);
+    if (!lifts?.length) continue;
+    lines.push('### ' + m.id + ' — ' + m.title, '');
+    for (const c of lifts) {
+      const distance = c.stops.at(-1)!.y - c.stops[0]!.y;
+      const t = tuning.missions.pion;
+      const travel = c.brakeSnap
+        ? (distance * t.snapProgress +
+            (distance * (1 - t.snapProgress) + t.dropM) / t.heldSpeed) /
+            c.speedMS! +
+          t.dropS +
+          t.pauseS
+        : distance / c.speedMS!;
+      lines.push(
+        '- ' +
+          c.id +
+          ' · ' +
+          format(distance) +
+          ' m · ' +
+          format(travel) +
+          ' s',
+      );
+    }
     lines.push('');
   }
   return lines.join('\n');

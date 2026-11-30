@@ -76,7 +76,7 @@ export type RadioPriority = (typeof RADIO_PRIORITIES)[number];
  * misji liniowej (id sekcji, spotkania i punktu kontrolnego poziomu).
  */
 export const RADIO_TRIGGER =
-  /^(chorus:(off|stun|civilian|parries:3)|firstStation|group:[^:\s]+:[1-9]\d*|runStart|terminal:half|countdown:[^:\s]+:(started|stopped|[1-9]\d*)|hazard:[^:\s]+:warn|enterZone:[^:\s]+|objectivesDone|payload:attacked|uplink:[^:\s]+:(up|down)|boss:phase:[23]|boss:defeated|alarm:[^:\s]+|bonus:[^:\s]+:done|enterNode:[1-9]\d*|enterSection:[^:\s]+|encounter:[^:\s]+:(started|done)|checkpoint:[^:\s]+|objective:[^:]+:(started|done|paused|interrupted|progress:(100|[1-9]?\d)))$/;
+  /^(lift:[^:\s]+:(snap|progress:(100|[1-9]?\d))|chorus:(off|stun|civilian|parries:3)|firstStation|group:[^:\s]+:[1-9]\d*|runStart|terminal:half|countdown:[^:\s]+:(started|stopped|[1-9]\d*)|hazard:[^:\s]+:warn|enterZone:[^:\s]+|objectivesDone|payload:attacked|uplink:[^:\s]+:(up|down)|boss:phase:[23]|boss:defeated|alarm:[^:\s]+|bonus:[^:\s]+:done|enterNode:[1-9]\d*|enterSection:[^:\s]+|encounter:[^:\s]+:(started|done)|checkpoint:[^:\s]+|objective:[^:]+:(started|done|paused|interrupted|progress:(100|[1-9]?\d)))$/;
 const hintEvents = [
   'player_jumped',
   'dash_used',
@@ -326,6 +326,19 @@ export const missionSchema = z
     bonuses: z
       .array(
         z.discriminatedUnion('kind', [
+          z.object({
+            ...base,
+            kind: z.literal('liftIntegrity'),
+            lifts: z.array(id).min(1),
+            reward: bonusReward,
+          }),
+          z.object({
+            ...base,
+            kind: z.literal('towerSnipers'),
+            encounter: id,
+            until: id,
+            reward: bonusReward,
+          }),
           z.object({
             ...base,
             kind: z.literal('parriesOnPulse'),
