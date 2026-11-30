@@ -625,6 +625,33 @@ it('czeka na koniec radia przed podsumowaniem', async () => {
     scene.dispose();
   }
 });
+it('zaległa kolejka radia nie odsuwa podsumowania dłużej niż limit z tuningu', async () => {
+  const { scene, commands, tick } = await play();
+  try {
+    commands.execute('mission stage 4');
+    // Straż tarasu nie może zabić gracza w trakcie 12 s czekania (respawn kasuje zakończenie).
+    commands.execute('god');
+    const radio = {
+      step() {},
+      setCombat() {},
+      signal() {},
+      dispose() {},
+      snapshot: () => ({
+        active: { speaker: 'mira' },
+        pending: { tactical: 0, story: 5 },
+      }),
+    };
+    Object.assign(scene, { radio, finishPending: true });
+    const steps = Math.ceil(tuning.missions.exitRadioMaxWaitS / SIM_DT);
+    tick(steps - 5);
+    expect(scene['state']).toBe('playing');
+    tick(10);
+    expect(scene['state']).toBe('settling');
+    await Promise.resolve();
+  } finally {
+    scene.dispose();
+  }
+});
 it('uruchamia zerwanie z dolnego przystanku przez debug', async () => {
   const { commands, tick, scene } = await play();
   try {

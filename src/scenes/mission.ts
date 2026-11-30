@@ -886,6 +886,7 @@ export class MissionScene implements Scene {
   private disposed = false;
   private ready = false;
   private finishPending = false;
+  private finishRadioWaitS = 0;
   private readonly pendingReinforcements = new Set<string>();
   private disposeSummary?: () => void;
   private directed?: MissionObjectives;
@@ -2488,12 +2489,17 @@ export class MissionScene implements Scene {
       const radio = this.level.waitForExitRadio
         ? this.radio?.snapshot()
         : undefined;
+      // Kwestie zamykające misję grają przed podsumowaniem, ale zaległa kolejka
+      // radia nie może w nieskończoność odsuwać końca misji.
+      this.finishRadioWaitS += dt;
       if (
         radio &&
-        (radio.active || radio.pending.tactical || radio.pending.story)
+        (radio.active || radio.pending.tactical || radio.pending.story) &&
+        this.finishRadioWaitS < this.ctx.tuning.missions.exitRadioMaxWaitS
       )
         return;
       this.finishPending = false;
+      this.finishRadioWaitS = 0;
       void this.finish();
     }
   }

@@ -61,6 +61,9 @@ test('Pion — od kodów Masztu przez hamulec Idy do odprawy na peronie', async 
     .poll(
       async () => {
         await command('kill all');
+        // Śluza to przytrzymanie 2 s, potem osobne wyjście; podsumowanie czeka na kwestię Nadii.
+        await command('objective done sluza');
+        await command('objective done wejscie');
         await waitSimSteps(page, 20);
         return page.locator('[data-mission-summary]').isVisible();
       },

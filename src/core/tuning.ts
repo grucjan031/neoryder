@@ -105,6 +105,8 @@ export const tuning = {
     },
   },
   missions: {
+    /** Najdłuższe czekanie na radio przed podsumowaniem misji (`waitForExitRadio`). */
+    exitRadioMaxWaitS: 12,
     pion: {
       fallRecoverM: 6,
       pushCreditS: 3,
