@@ -378,11 +378,18 @@ function structure(k, placer) {
 
 // --- Komunikacja pionowa: 4 dwubiegowe klatki schodowe (25.64° <= 26.6°, szer. 3.2 m >= 2.0 m) ---
 
+function landingMass(k, rect, y, floorY) {
+  solid(k, rect, floorY, y - SLAB, floorY < -1 ? MAT_WALNUT : MAT_CONCRETE, {
+    walkable: false,
+  });
+}
+
 function circulation(k, placer) {
   // 1. Klatka #1: Schody Piwniczne Zachodnie (L0 <-> B, X ∈ [-8.4, -5.2], Z: +16.0 -> +21.0 -> +24.0 -> +29.0).
   stairFlightWithRails(k, -6.8, 3.2, Y_L0, 16.0, Y_MB0, 21.0, 'neon_amber');
   deck(k, R(-8.4, -5.2, 21.0, 24.0), Y_MB0, MAT_CONCRETE);
-  stairFlightWithRails(k, -6.8, 3.2, Y_MB0, 24.0, Y_B, 29.0, 'neon_amber');
+  landingMass(k, R(-8.4, -5.2, 21.0, 24.0), Y_MB0, Y_B);
+  stairFlightWithRails(k, -6.8, 3.2, Y_MB0, 24.0, Y_B, 29.0, 'neon_amber', Y_B);
   placer.reserve(R(-8.5, -5.1, 15.2, 16.4), Y_L0);
   placer.reserve(R(-8.5, -5.1, 20.8, 24.2), Y_MB0);
   placer.reserve(R(-8.5, -5.1, 28.6, 29.8), Y_B);
@@ -390,7 +397,8 @@ function circulation(k, placer) {
   // 2. Klatka #2: Schody Piwniczne Wschodnie (L0 <-> B, X ∈ [+5.2, +8.4], Z: +16.0 -> +21.0 -> +24.0 -> +29.0).
   stairFlightWithRails(k, 6.8, 3.2, Y_L0, 16.0, Y_MB0, 21.0, 'neon_blue');
   deck(k, R(5.2, 8.4, 21.0, 24.0), Y_MB0, MAT_CONCRETE);
-  stairFlightWithRails(k, 6.8, 3.2, Y_MB0, 24.0, Y_B, 29.0, 'neon_blue');
+  landingMass(k, R(5.2, 8.4, 21.0, 24.0), Y_MB0, Y_B);
+  stairFlightWithRails(k, 6.8, 3.2, Y_MB0, 24.0, Y_B, 29.0, 'neon_blue', Y_B);
   placer.reserve(R(5.1, 8.5, 15.2, 16.4), Y_L0);
   placer.reserve(R(5.1, 8.5, 20.8, 24.2), Y_MB0);
   placer.reserve(R(5.1, 8.5, 28.6, 29.8), Y_B);

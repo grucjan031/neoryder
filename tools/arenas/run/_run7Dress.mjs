@@ -340,6 +340,8 @@ function decalsAndEasterEggs(k) {
 function signage(k) {
   const neon = (texture, x, y, z, w, yaw) =>
     k.neon(texture, x, y, z, w, w / 2, yaw, '#ffffff', 0);
+  const amberNeon = (texture, x, y, z, w, yaw) =>
+    k.neon(texture, x, y, z, w, w / 2, yaw, '#ffb84a', 0);
 
   // R1 Hol Wejściowy i R2 Wielki Salon
   neon('res_villa_kuroyama', 0, Y_L0 + 4.35, 4.23, 3.2, 0);
@@ -364,8 +366,15 @@ function signage(k) {
   // Piętro L1: R8 Biuro Pułkownika i R10 Sala Trofeów
   neon('res_colonel_office', 0, Y_L1 + 4.1, -17.77, 3.0, 0);
   neon('res_colonel_office', 0, Y_L1 + 4.1, -18.23, 3.0, PI);
-  neon('res_trophy_sanctuary', 11.77, Y_L1 + 4.0, -24.0, 2.6, -Q);
-  neon('res_trophy_sanctuary', 14.0, Y_L1 + 4.0, -17.77, 2.6, 0);
+  // Barwa przesunięta z liliowo-różowej w bursztyn, z dala od zarezerwowanej magenty.
+  amberNeon('res_trophy_sanctuary', 11.77, Y_L1 + 4.0, -24.0, 2.6, -Q);
+  amberNeon('res_trophy_sanctuary', 14.0, Y_L1 + 4.0, -17.77, 2.6, 0);
+  amberNeon('res_art_neon_forest', 12.25, Y_L1 + 2.3, -20.0, 2.4, Q);
+  // Obrazy na ślepych ścianach basenu i spa.
+  neon('res_art_neon_forest', 16.3, Y_L0 + 2.3, -3.5, 2.4, Q);
+  neon('res_art_neon_forest', 18.6, Y_L0 + 2.3, 3.75, 2.4, PI);
+  neon('res_art_neon_forest', 28.0, Y_L0 + 2.3, 3.75, 2.4, PI);
+  neon('res_art_neon_forest', 4.25, Y_L1 + 2.3, -32.1, 2.2, Q);
 
   // Piwnica B i Winda: R14 Winiarnia, R13 Sala Tortur, R15 Podziemny Bunkier Ochrony
   neon('res_wine_cellar', 0, Y_L0 + 3.95, 13.38, 2.4, PI);
@@ -387,55 +396,84 @@ function signage(k) {
  * - 100% bez `cone: true` (0 smug wolumetrycznych!).
  */
 function lights(k) {
+  // Bez groundGlow i stożków: lampy nie rysują twardych białych owali na posadzce.
+  const light = (x, y, z, color, intensity, range, opts = {}) =>
+    k.light(x, y, z, color, intensity, range, {
+      cone: false,
+      groundGlow: false,
+      ...opts,
+    });
   // --- PARTER (L0, 12 źródeł, floorY: 0.0) ---
   // R1 Hol Wejściowy (2)
-  k.light(-4.0, Y_L0 + 2.5, 11.0, C.warm, 18, 13, { floorY: Y_L0 });
-  k.light(0.0, Y_L0 + 2.5, 13.0, C.amber, 16, 12, { floorY: Y_L0 });
+  light(-4.0, Y_L0 + 2.5, 11.0, C.warm, 18, 13, { floorY: Y_L0 });
+  light(0.0, Y_L0 + 2.5, 13.0, C.amber, 16, 12, { floorY: Y_L0 });
   // R2 Wielki Dwukondygnacyjny Salon (4)
-  k.light(4.5, Y_L0 + 3.2, -11.5, C.amber, 24, 16, { floorY: Y_L0 });
-  k.light(-2.0, Y_L0 + 4.6, -5.0, C.warm, 22, 16, { floorY: Y_L0 });
-  k.light(-9.5, Y_L0 + 3.0, -13.0, C.amber, 18, 13, { floorY: Y_L0 });
-  k.light(0.0, Y_L0 + 3.2, -16.5, C.blue, 18, 14, { floorY: Y_L0 });
+  light(4.5, Y_L0 + 3.2, -11.5, C.amber, 24, 16, { floorY: Y_L0 });
+  light(-2.0, Y_L0 + 4.6, -5.0, C.warm, 22, 16, { floorY: Y_L0 });
+  light(-9.5, Y_L0 + 3.0, -13.0, C.amber, 18, 13, { floorY: Y_L0 });
+  light(0.0, Y_L0 + 3.2, -16.5, C.blue, 18, 14, { floorY: Y_L0 });
   // R3 Jadalnia Reprezentacyjna (1)
-  k.light(-23.0, Y_L0 + 2.5, -1.0, C.warm, 18, 13, { floorY: Y_L0 });
+  light(-23.0, Y_L0 + 2.5, -1.0, C.warm, 18, 13, { floorY: Y_L0 });
   // R4 Nowoczesna Kuchnia (1)
-  k.light(-23.0, Y_L0 + 2.5, -12.0, C.warm, 18, 13, { floorY: Y_L0 });
+  light(-23.0, Y_L0 + 2.5, -12.0, C.warm, 18, 13, { floorY: Y_L0 });
   // R5 Kryty Basen i Ogród Zimowy (2)
-  k.light(23.0, Y_L0 + 2.5, -7.0, C.blue, 22, 15, { floorY: Y_L0 });
-  k.light(23.0, Y_L0 + 2.5, -15.0, C.green, 16, 12, { floorY: Y_L0 });
+  light(23.0, Y_L0 + 2.5, -7.0, C.blue, 22, 15, { floorY: Y_L0 });
+  light(23.0, Y_L0 + 2.5, -15.0, C.green, 16, 12, { floorY: Y_L0 });
   // R6 Garaż Pancerny (1)
-  k.light(-20.0, Y_L0 + 2.5, 10.0, C.amber, 18, 13, { floorY: Y_L0 });
+  light(-20.0, Y_L0 + 2.5, 10.0, C.amber, 18, 13, { floorY: Y_L0 });
   // R7 Pokój Ochrony Parteru (1)
-  k.light(20.0, Y_L0 + 2.5, 10.0, C.green, 18, 12, { floorY: Y_L0 });
+  light(20.0, Y_L0 + 2.5, 10.0, C.green, 18, 12, { floorY: Y_L0 });
 
   // --- PIĘTRO (L1, 8 źródeł, floorY: 4.8) ---
   // R8 Biuro Pułkownika (2 — nad biurkiem i przed Tablicą Śledczą „Iskra”)
-  k.light(0.0, Y_L1 + 2.5, -23.5, C.warm, 20, 13, { floorY: Y_L1 });
-  k.light(0.0, Y_L1 + 2.4, -28.5, C.warm, 26, 8, { floorY: Y_L1 });
+  light(0.0, Y_L1 + 2.5, -23.5, C.warm, 20, 13, { floorY: Y_L1 });
+  light(0.0, Y_L1 + 2.4, -28.5, C.warm, 26, 8, { floorY: Y_L1 });
   // R9 Biblioteka i Archiwum (1)
-  k.light(-21.0, Y_L1 + 2.5, -24.0, C.amber, 18, 13, { floorY: Y_L1 });
+  light(-21.0, Y_L1 + 2.5, -24.0, C.amber, 18, 13, { floorY: Y_L1 });
   // R10 Sala Trofeów (2)
-  k.light(21.0, Y_L1 + 2.5, -24.0, C.violet, 20, 13, { floorY: Y_L1 });
-  k.light(16.5, Y_L1 + 2.4, -24.0, C.amber, 16, 10, { floorY: Y_L1 });
+  light(21.0, Y_L1 + 2.5, -24.0, C.violet, 20, 13, { floorY: Y_L1 });
+  light(16.5, Y_L1 + 2.4, -24.0, C.amber, 16, 10, { floorY: Y_L1 });
   // R11 Sypialnia i Garderoba (2)
-  k.light(-14.0, Y_L1 + 2.5, -36.0, C.warm, 18, 13, { floorY: Y_L1 });
-  k.light(0.0, Y_L1 + 2.5, -36.0, C.warm, 16, 11, { floorY: Y_L1 });
+  light(-14.0, Y_L1 + 2.5, -36.0, C.warm, 18, 13, { floorY: Y_L1 });
+  light(0.0, Y_L1 + 2.5, -36.0, C.warm, 16, 11, { floorY: Y_L1 });
   // R12 Prywatne Spa i Sauna (1)
-  k.light(14.0, Y_L1 + 2.5, -36.0, C.blue, 18, 13, { floorY: Y_L1 });
+  light(14.0, Y_L1 + 2.5, -36.0, C.blue, 18, 13, { floorY: Y_L1 });
 
   // --- PIWNICA (B, 6 źródeł, floorY: -4.8) ---
   // R13 Sala Tortur i Przesłuchań (2 — zimno-biała lampa nad fotelem i zielona poświata przy celi)
-  k.light(-19.0, Y_B + 2.8, 24.0, C.warm, 22, 12, { floorY: Y_B });
-  k.light(-23.0, Y_B + 2.4, 28.0, C.green, 15, 10, {
+  light(-19.0, Y_B + 2.8, 24.0, C.warm, 22, 12, { floorY: Y_B });
+  light(-23.0, Y_B + 2.4, 28.0, C.green, 15, 10, {
     floorY: Y_B,
     flicker: { pattern: 'buzz', strength: 0.2 },
   });
   // R14 Prywatna Winiarnia (2)
-  k.light(0.0, Y_B + 2.5, 24.5, C.amber, 20, 13, { floorY: Y_B });
-  k.light(0.0, Y_B + 2.5, 18.0, C.warm, 16, 11, { floorY: Y_B });
+  light(0.0, Y_B + 2.5, 24.5, C.amber, 20, 13, { floorY: Y_B });
+  light(0.0, Y_B + 2.5, 18.0, C.warm, 16, 11, { floorY: Y_B });
   // R15 Podziemny Bunkier Ochrony (2)
-  k.light(20.0, Y_B + 2.5, 22.0, C.blue, 18, 12, { floorY: Y_B });
-  k.light(19.0, Y_B + 2.4, 31.0, C.green, 22, 13, { floorY: Y_B });
+  light(20.0, Y_B + 2.5, 22.0, C.blue, 18, 12, { floorY: Y_B });
+  light(19.0, Y_B + 2.4, 31.0, C.green, 22, 13, { floorY: Y_B });
+
+  // Światło wypełniające pod antresolą, nad rampami i w ciemnych wnętrzach.
+  for (const [x, y, z, color, intensity, range, floorY] of [
+    [-14, Y_L0 + 3.3, -15.9, C.amber, 9, 7, Y_L0],
+    [14, Y_L0 + 3.3, -15.9, C.amber, 9, 7, Y_L0],
+    [-12.8, Y_L0 + 3.3, -8, C.warm, 8, 7, Y_L0],
+    [12.8, Y_L0 + 3.3, -8, C.warm, 8, 7, Y_L0],
+    [-13, Y_L0 + 3.3, 1.5, C.amber, 8, 7, Y_L0],
+    [13, Y_L0 + 3.3, 1.5, C.amber, 8, 7, Y_L0],
+    [-6.8, Y_B + 2.6, 18.4, C.amber, 9, 6, Y_B],
+    [6.8, Y_B + 2.6, 18.4, C.blue, 9, 6, Y_B],
+    [-6.8, Y_B + 3.6, 22.5, C.amber, 8, 6, Y_B],
+    [6.8, Y_B + 3.6, 22.5, C.blue, 8, 6, Y_B],
+    [-8, Y_B + 2.6, 27.5, C.warm, 8, 6, Y_B],
+    [8, Y_B + 2.6, 27.5, C.warm, 8, 6, Y_B],
+    [26.5, Y_L1 + 2.3, -24, C.amber, 12, 9, Y_L1],
+    [-12, Y_L1 + 2.4, -39, C.blue, 12, 9, Y_L1],
+    [-3, Y_L1 + 2.4, -34, C.blue, 10, 8, Y_L1],
+    [8, Y_L1 + 2.4, -34, C.blue, 10, 8, Y_L1],
+    [25, Y_L0 + 2.2, -3, C.green, 10, 8, Y_L0],
+  ])
+    light(x, y, z, color, intensity, range, { floorY });
 
   // Ciepłe światło na orzechu, książkach i tapicerce, bez stożków.
   for (const [x, y, z, intensity, range] of [
@@ -446,7 +484,7 @@ function lights(k) {
     [-20.0, Y_L1, -38.0, 8, 6],
     [0, Y_B, 26.2, 8, 7],
   ])
-    k.light(x, y + 1.9, z, C.warm, intensity, range, { floorY: y });
+    light(x, y + 1.9, z, C.warm, intensity, range, { floorY: y });
 }
 
 export function dress(k, placer) {

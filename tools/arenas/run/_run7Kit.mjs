@@ -431,7 +431,13 @@ function wallFinishes(k, axis, at, a, b, y, thickness) {
       const technical = ['R6', 'R7', 'R13', 'R15'].includes(id);
       const stone = ['R4', 'R5', 'R10', 'R12'].includes(id);
       const face = at + side * (thickness / 2 + 0.025);
-      const panel = technical ? MAT_BUNKER : stone ? MAT_MARBLE : MAT_WALNUT;
+      const panel = technical
+        ? MAT_BUNKER
+        : id === 'R5' || id === 'R10'
+          ? MAT_WOOD_SLAT
+          : stone
+            ? MAT_MARBLE
+            : MAT_WALNUT;
       const strip = (from, to, height, h, depth, material, offset = 0) =>
         box(
           k,
@@ -600,6 +606,43 @@ export function glassBalustrade(k, axis, at, a, b, y) {
       z = axis === 'x' ? at : c;
     if (Math.abs(l - 4) < 1e-6) {
       prop(k, 'res_glass_balustrade', x, z, y, axis === 'x' ? 0 : 1);
+      // Pełna balustrada: słupki co 2 m, poręcz i dolna listwa zamiast jednego cienkiego pręta.
+      for (let i = from === a ? 0 : 1; i <= 2; i++) {
+        const c = from + (l * i) / 2;
+        box(
+          k,
+          axis === 'x' ? c : x,
+          y + 0.55,
+          axis === 'x' ? z : c,
+          0.08,
+          1.1,
+          0.08,
+          'trim',
+          { walkable: false },
+        );
+      }
+      box(
+        k,
+        x,
+        y + 1.12,
+        z,
+        axis === 'x' ? l : 0.1,
+        0.06,
+        axis === 'x' ? 0.1 : l,
+        'wood',
+        { walkable: false },
+      );
+      box(
+        k,
+        x,
+        y + 0.06,
+        z,
+        axis === 'x' ? l : 0.12,
+        0.12,
+        axis === 'x' ? 0.12 : l,
+        'metal',
+        { walkable: false },
+      );
       return;
     }
     const sx = axis === 'x' ? l : 0.16,
@@ -651,6 +694,7 @@ export function stairFlightWithRails(
   yTo,
   zTo,
   ledMat = 'neon_amber',
+  floorY = null,
 ) {
   k.p.ramp({
     from: vec(xCenter, yFrom, zFrom),
@@ -658,6 +702,21 @@ export function stairFlightWithRails(
     width,
     material: 'tread_plate',
   });
+  if (floorY !== null) {
+    // Zabudowany spód biegu: klin od spodu stopni do posadzki zamiast wiszącej płyty.
+    const cos = Math.cos(Math.atan2(yTo - yFrom, Math.abs(zTo - zFrom)));
+    const depth = Math.max(yFrom, yTo) - 0.4 - floorY;
+    if (depth > 0.1) {
+      const support = k.p.ramp({
+        from: vec(xCenter, yFrom - 0.4, zFrom),
+        to: vec(xCenter, yTo - 0.4, zTo),
+        width,
+        material: floorY < -1 ? MAT_WALNUT : MAT_CONCRETE,
+        thickness: depth * cos + 0.3,
+      });
+      for (const block of support.blocks) block.walkable = false;
+    }
+  }
   const z0 = Math.min(zFrom, zTo) + 0.45;
   const z1 = Math.max(zFrom, zTo) - 0.45;
   const run = z1 - z0;
@@ -696,6 +755,22 @@ export function stairFlightWithRails(
       rotation: vec(rx, 0, 0),
       walkable: false,
     });
+    // Poręcz oparta na słupkach i dolnej poprzeczce, nie wisi w powietrzu.
+    box(k, x, midY + ny * 0.5, midZ + nz * 0.5, 0.05, 0.05, len, 'trim', {
+      rotation: vec(rx, 0, 0),
+      walkable: false,
+    });
+    const m = (yTo - yFrom) / (zTo - zFrom);
+    const posts = Math.max(2, Math.round(run / 1.3) + 1);
+    for (let i = 0; i < posts; i++) {
+      const z = z0 + (run * i) / (posts - 1);
+      const surf = yFrom + m * (z - zFrom);
+      const top = midY + ny * 0.94 + m * (z - (midZ + nz * 0.94));
+      const h = top - surf;
+      box(k, x, surf + h / 2 - 0.02, z, 0.07, h + 0.04, 0.07, 'trim', {
+        walkable: false,
+      });
+    }
   }
 }
 

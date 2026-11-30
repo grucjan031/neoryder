@@ -307,7 +307,8 @@ function buildRoomR6(k, p) {
   p.prop('res_ev_charger_pillar', -24.2, 13.5, Y_L0);
   p.prop('res_drone_charging_dock', -28.2, 10.5, Y_L0, 1);
   p.prop('res_tactical_gun_cabinet', -28.5, 13.8, Y_L0, 1);
-  p.prop('res_kitchen_cabinet_bank', -15.2, 15.2, Y_L0, 2);
+  p.prop('res_instrument_trolley', -16.2, 15.3, Y_L0, 2);
+  p.prop('res_instrument_trolley', -14.4, 15.3, Y_L0, 2);
   p.prop('res_coat_closet', -11.3, 14.5, Y_L0, -1);
 
   deco(k, 'city_shutter', -29.75, Y_L0, 8.2, Q);
@@ -390,7 +391,7 @@ function buildRoomR8(k, p) {
 
   // 4. Wschodnia strefa odpraw taktycznych i tajnych akt (X ∈ [3.5, 10.5]):
   p.prop('res_holo_globe_stand', 6.5, -23.5, Y_L1, 0);
-  p.prop('res_trophy_case_tall', 9.2, -19.2, Y_L1, 2);
+  p.prop('res_trophy_case_tall', 9.2, -18.65, Y_L1, 2);
   p.prop('res_decor_shelf', 3.4, -29.2, Y_L1);
   p.prop('res_tactical_gun_cabinet', 10.8, -28.0, Y_L1, -1);
   p.prop('res_lounge_armchair', 6.5, -20.2, Y_L1, 2);
@@ -512,8 +513,9 @@ function buildRoomR11(k, p) {
   // 2. Przeszklona Garderoba Walk-In (X ∈ [-8, 4]):
   // 2 szafy `res_wardrobe_glass` (3.2 × 2.4 × 0.85 m), ścianka ekspozycyjna na X = +1.5, Z = -36.0 (nośnik EE-02!)
   // oraz gablota zegarków `res_luxury_watch_case`.
-  p.prop('res_wardrobe_glass', -6.8, -40.8, Y_L1, 0);
-  p.prop('res_wardrobe_glass', -1.8, -40.8, Y_L1, 0);
+  // Szafy przy wschodniej i południowej ścianie, żeby pas wzdłuż szyby północnej był wolny.
+  p.prop('res_wardrobe_glass', 3.375, -32.1, Y_L1, -1);
+  p.prop('res_wardrobe_glass', 0.3, -30.65, Y_L1, 2);
   p.prop('res_luxury_watch_case', -8.8, -35.5, Y_L1, 1);
   p.prop('res_ottoman', -4.2, -36.0, Y_L1);
 
@@ -633,13 +635,7 @@ function buildRoomR14(k, p) {
     p.prop('res_wine_barrel_rack', sx * 4.3, 27.2, Y_B, sx < 0 ? 1 : -1);
   }
   p.reserve(R(-8.4, -5.2, 21.5, 26.2), Y_B);
-  solid(k, R(-8.4, -5.2, 21.5, 24.0), Y_B, Y_B + 1.55, MAT_WALNUT, {
-    walkable: false,
-  });
   p.reserve(R(5.2, 8.4, 21.5, 26.2), Y_B);
-  solid(k, R(5.2, 8.4, 21.5, 24.0), Y_B, Y_B + 1.55, MAT_WALNUT, {
-    walkable: false,
-  });
 
   for (const x of [-3.0, 0, 3.0]) {
     recessedLedStrip(k, x, Y_B_CEIL, 19.5, 0);
