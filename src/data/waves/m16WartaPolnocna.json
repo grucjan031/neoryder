@@ -1,0 +1,11 @@
+{
+  "id": "m16WartaPolnocna",
+  "firstBreakS": 0,
+  "breakS": 1,
+  "maxAlive": 6,
+  "minSpawnDistance": 0,
+  "spawnPoints": [{ "x": 135, "y": 10.08, "z": -2 }],
+  "waves": [
+    { "spawnIntervalS": 0.24, "groups": [{ "enemy": "gunner", "count": 1 }] }
+  ]
+}

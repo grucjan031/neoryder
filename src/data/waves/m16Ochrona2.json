@@ -1,0 +1,20 @@
+{
+  "id": "m16Ochrona2",
+  "firstBreakS": 0,
+  "breakS": 1,
+  "maxAlive": 6,
+  "minSpawnDistance": 0,
+  "spawnPoints": [
+    { "x": 155.1, "y": 10.08, "z": -13 },
+    { "x": 155.1, "y": 10.08, "z": 13 }
+  ],
+  "waves": [
+    {
+      "spawnIntervalS": 0.24,
+      "groups": [
+        { "enemy": "hacker", "count": 1 },
+        { "enemy": "assaulter", "count": 2 }
+      ]
+    }
+  ]
+}

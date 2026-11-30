@@ -1,0 +1,11 @@
+{
+  "id": "m16KameraPrzedpola",
+  "firstBreakS": 0,
+  "breakS": 1,
+  "maxAlive": 6,
+  "minSpawnDistance": 0,
+  "spawnPoints": [{ "x": 150, "y": 10.08, "z": -1.65 }],
+  "waves": [
+    { "spawnIntervalS": 0.24, "groups": [{ "enemy": "drone", "count": 1 }] }
+  ]
+}

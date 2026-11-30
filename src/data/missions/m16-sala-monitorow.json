@@ -1,0 +1,428 @@
+{
+  "id": "m16-sala-monitorow",
+  "level": "m16-sala-monitorow",
+  "number": 16,
+  "act": 3,
+  "sectorId": "bulwar",
+  "title": "Sala monitorów",
+  "summary": "Przeprowadź Bajta przez budynek Orbis na Bulwarze i wróć z planami Masztu.",
+  "requires": ["m15-kamienna"],
+  "layers": 7,
+  "enemies": ["drone", "gunner", "assaulter", "hacker", "turret"],
+  "fixedNodes": [
+    {
+      "layer": 7,
+      "type": "combat",
+      "roomId": "combatWarehouse",
+      "objectives": [
+        "brama",
+        "skrytka",
+        "archiwum",
+        "wlaz",
+        "wylacznik-1",
+        "wylacznik-2",
+        "krata",
+        "korytarz",
+        "sala",
+        "pobieranie",
+        "szyb"
+      ],
+      "final": true
+    }
+  ],
+  "objectives": [
+    {
+      "id": "brama",
+      "label": "Wejdź przez bramę dostaw",
+      "holdS": 0.5,
+      "kind": "interact",
+      "prop": "authored",
+      "position": { "x": 29, "y": 0, "z": 0.5 },
+      "unlockAfter": []
+    },
+    {
+      "id": "skrytka",
+      "label": "Otwórz skrytkę Nadii",
+      "holdS": 1,
+      "kind": "interact",
+      "prop": "authored",
+      "position": { "x": 42, "y": 0, "z": 0.65 },
+      "unlockAfter": [],
+      "optional": true
+    },
+    {
+      "id": "archiwum",
+      "label": "Odepnij przekaźnik nagrań",
+      "holdS": 2,
+      "kind": "interact",
+      "prop": "authored",
+      "position": { "x": 77.6, "y": 0, "z": 10.5 },
+      "unlockAfter": [],
+      "optional": true
+    },
+    {
+      "id": "wlaz",
+      "label": "Otwórz właz dla Bajta",
+      "holdS": 1.5,
+      "kind": "interact",
+      "prop": "authored",
+      "position": { "x": 81.5, "y": 0, "z": -2.4 },
+      "unlockAfter": ["brama"]
+    },
+    {
+      "id": "wylacznik-1",
+      "label": "Odłącz bramkę 1",
+      "holdS": 1.5,
+      "kind": "interact",
+      "prop": "authored",
+      "position": { "x": 102.4, "y": 10.08, "z": -1.7 },
+      "unlockAfter": [],
+      "optional": true,
+      "disablesHazards": ["laser-1"]
+    },
+    {
+      "id": "wylacznik-2",
+      "label": "Odłącz bramkę 2",
+      "holdS": 1.5,
+      "kind": "interact",
+      "prop": "authored",
+      "position": { "x": 110.5, "y": 10.08, "z": -1.7 },
+      "unlockAfter": [],
+      "optional": true,
+      "disablesHazards": ["laser-2"]
+    },
+    {
+      "id": "krata",
+      "label": "Otwórz kratę kanału bocznego",
+      "holdS": 3,
+      "kind": "interact",
+      "prop": "authored",
+      "position": { "x": 100.55, "y": 10.08, "z": -2.3 },
+      "unlockAfter": [],
+      "optional": true
+    },
+    {
+      "id": "korytarz",
+      "label": "Przejdź korytarz serwerowy",
+      "kind": "reach",
+      "position": { "x": 131, "y": 10.08, "z": 0.4 },
+      "radiusM": 2.2
+    },
+    {
+      "id": "sala",
+      "label": "Wprowadź Bajta do Sali Monitorów",
+      "kind": "reach",
+      "position": { "x": 154, "y": 10.08, "z": 0 },
+      "radiusM": 2.4,
+      "withEscort": true
+    },
+    {
+      "id": "pobieranie",
+      "label": "Osłaniaj Bajta przy stanowisku",
+      "kind": "defend",
+      "position": { "x": 162.2372, "y": 9.0303, "z": 2.3031 },
+      "withEscort": true,
+      "radiusM": 4.6,
+      "durationS": 25,
+      "holdS": 0,
+      "progressLabel": "Plany Masztu",
+      "pausedLabel": "Bajt czeka przy stanowisku",
+      "waves": [
+        { "atProgress": 0.18, "wave": "m16Ochrona1" },
+        { "atProgress": 0.64, "wave": "m16Ochrona2" }
+      ]
+    },
+    {
+      "id": "szyb",
+      "label": "Opuść szyb razem z Bajtem",
+      "kind": "exit",
+      "position": { "x": 156.3129, "y": 9.7701, "z": 12.3639 },
+      "withEscort": true,
+      "holdS": 1,
+      "unlockAfter": ["pobieranie"]
+    }
+  ],
+  "briefing": [
+    {
+      "speaker": "szron",
+      "text": "Woda stanęła pod drugim słupem, dalej nie podejdzie. Zostajemy na Kamiennej, ale nie możemy tu siedzieć i czekać na kolejny nalot."
+    },
+    {
+      "speaker": "mira",
+      "text": "Magazyn pod antresolą jest pusty. Zabrali tylko Tymona, reszty sprzętu nawet nie tknęli."
+    },
+    {
+      "speaker": "bajt",
+      "text": "Bo nie przyszli po lutownice. Wiedzieli dokładnie, kogo zabrać."
+    },
+    {
+      "speaker": "szron",
+      "text": "Tymonem zajmiemy się zaraz po tym, jak zobaczymy, co stawiają na szczycie Masztu. Bajt, mów o budynku na Bulwarze."
+    },
+    {
+      "speaker": "bajt",
+      "text": "Sala Monitorów Orbis, trzecie piętro nad rozładunkiem. Plany Masztu i harmonogram nie wiszą w otwartej sieci — siedzą w zamkniętym lanie za moim dawnym stanowiskiem. Muszę podpiąć się kablem."
+    },
+    {
+      "speaker": "mira",
+      "text": "I nie ma tam nikogo z twoich starych znajomych, kto pamięta twarz?"
+    },
+    {
+      "speaker": "bajt",
+      "text": "Z tej zmiany, co ze mną zaczynała, pewnie nikt już nie został. Ludzie nie wytrzymują tam dłużej niż dwa lata."
+    },
+    {
+      "speaker": "nadia",
+      "text": "Tu Nadia. Wózki z matrycami wjeżdżają na rampę od północy dokładnie za dwadzieścia minut. Kierowca zawsze zostawia bramę niedomkniętą na szerokość palety, żeby nie wpisywać nowego zlecenia na czytniku."
+    },
+    {
+      "speaker": "szron",
+      "text": "Wchodzisz z Bajtem tym samym przejściem, Kurier. Bez strzelania na wejściu, dopóki nie będzie trzeba."
+    },
+    {
+      "speaker": "bajt",
+      "text": "Drony-kamery mają tam wąskie korytarze i długie czerwone stożki. Jak cię złapie światło i zdąży nadać impuls, zrzucą grodzie na piątej kondygnacji."
+    },
+    {
+      "speaker": "mira",
+      "text": "Jak zamkną grodzie, otworzysz je tylko cięciem albo ładunkiem, a wtedy zlecą się z całego piętra. Trzymaj Bajta za plecami i wycinaj te pieprzone puszki, zanim pisną."
+    },
+    {
+      "speaker": "wolan",
+      "text": "Potrzebuję dokładnego schematu zasilania osłon Masztu. Bez tego nawet z moim sygnałem nie przebijemy się przez pancerz radiowy na górze."
+    },
+    {
+      "speaker": "szron",
+      "text": "Kurier, ruszaj z Bajtem przez kanał pod trzecim filarem. Nadia poda czyste wyjście pod estakadę."
+    }
+  ],
+  "debrief": [
+    {
+      "speaker": "bajt",
+      "text": "Cała konstrukcja Masztu od fundamentów w Hutach aż po iglicę na Koronie. I pełny harmonogram rozruchu Chóru — za trzy noce o północy."
+    },
+    {
+      "speaker": "wolan",
+      "text": "Pokaż schematy zasilania. Ten węzeł na szczycie nie ciągnie energii z jednego kabla... Osłony Masztu trzymają trzy zewnętrzne podstacje."
+    },
+    { "speaker": "szron", "text": "Gdzie?" },
+    {
+      "speaker": "wolan",
+      "text": "Jedna w Hutach, druga na estakadzie Bulwaru, trzecia przy starej tamie w Niecce. Kiedy zgaśnie jedna, sieć natychmiast przerzuca obciążenie na dwie pozostałe."
+    },
+    {
+      "speaker": "mira",
+      "text": "Czyli nie możemy zdejmować ich po jednej przez tydzień. Muszą paść wszystkie naraz, w jednym oknie."
+    },
+    {
+      "speaker": "bajt",
+      "text": "Wtedy Maszt straci osłony na tyle długo, żeby przebić się przez piętra."
+    },
+    {
+      "speaker": "mira",
+      "text": "Dobrze. Im szybciej wyłączymy im prąd, tym szybciej wejdziemy po Tymona. Ja biorę jutro prowadzenie przez radio."
+    },
+    {
+      "speaker": "szron",
+      "text": "Zgoda. Ale najpierw odpocznijcie kilka godzin. Od jutra dół miasta gaśnie razem z nimi."
+    },
+    {
+      "speaker": "bajt",
+      "text": "Wiesz, Szron... w tej sali było prawie pusto. Dwa rzędy krzeseł, trzy osoby na krzyż i szum wentylatorów. Resztę robią już same maszyny."
+    },
+    {
+      "speaker": "szron",
+      "text": "Tym łatwiej będzie je odłączyć. Zrób kopię planów dla Wolan i idź spać."
+    }
+  ],
+  "radio": [
+    {
+      "trigger": "enterSection:rampa",
+      "lines": [
+        {
+          "speaker": "nadia",
+          "text": "Widzę was spod przystanku kolejki. Wózek właśnie minął bramę, masz jakieś czterdzieści sekund, zanim ochroniarz wróci do budki."
+        },
+        {
+          "speaker": "bajt",
+          "text": "Dobra, wlazłem. Ręce mi trochę drżą, nie byłem tu od trzech lat. Prowadź, Kurier."
+        }
+      ]
+    },
+    {
+      "trigger": "enterSection:hala",
+      "lines": [
+        {
+          "speaker": "bajt",
+          "text": "Widzisz te czerwone stożki przy suficie? To nowe patrole, wcześniej siedzieli tam ludzie na krzesłach."
+        },
+        {
+          "speaker": "szron",
+          "text": "Nie czekaj, aż się obrócą do ściany. Użyj osłon z palet albo zdejmij drona, zanim zapali pełny sygnał."
+        }
+      ]
+    },
+    {
+      "trigger": "alarm:first",
+      "lines": [
+        {
+          "speaker": "bajt",
+          "text": "Kurwa, złapał nas! Słyszysz ten brzęczyk? Grodzie na korytarzu serwerowym właśnie poszły w dół."
+        },
+        {
+          "speaker": "szron",
+          "text": "Spokojnie. Zmień trasę na kanał boczny albo tnij zamek. Będą iść z góry, szykuj ostrze."
+        }
+      ]
+    },
+    {
+      "trigger": "enterSection:pion",
+      "lines": [
+        {
+          "speaker": "bajt",
+          "text": "Czysto. Jeszcze nigdy nie przeszedłem tego piętra tak cicho, nawet jak tu pracowałem."
+        },
+        {
+          "speaker": "nadia",
+          "text": "Na zewnątrz bez zmian, nikt nie wyjeżdża z garażu. Trzymajcie tempo."
+        }
+      ],
+      "unlessAlarm": true
+    },
+    {
+      "trigger": "enterSection:korytarz",
+      "lines": [
+        {
+          "speaker": "bajt",
+          "text": "Tutaj kiedyś trzeba było skanować identyfikator co dziesięć metrów. Teraz wystarcza rytm bramek laserowych."
+        },
+        {
+          "speaker": "mira",
+          "text": "Nie spiesz się na siłę, Kurier. Wyłączniki po lewej zdejmują pojedyncze bariery na kilka sekund."
+        }
+      ]
+    },
+    {
+      "trigger": "enterSection:sala",
+      "lines": [
+        {
+          "speaker": "bajt",
+          "text": "Czekaj... tam w rogu pali się jedno stanowisko. Ktoś siedzi na nocnej zmianie."
+        },
+        {
+          "speaker": "szron",
+          "text": "Zdejmij cel po cichu albo omiń przy ścianie."
+        }
+      ]
+    },
+    {
+      "trigger": "enterZone:marta",
+      "lines": [
+        {
+          "speaker": "bajt",
+          "text": "Nie, poczekaj. Znam ten profil... Marta?"
+        },
+        {
+          "speaker": "marta",
+          "text": "Czwarty rząd, drugie od okna. Nikt go nie przypisał od lat. Pomyślałam, że tylko ty mógłbyś po niego wrócić, najmniejszy."
+        },
+        { "speaker": "bajt", "text": "Nie wołasz patrolu?" },
+        {
+          "speaker": "marta",
+          "text": "Po co? Nikt tu już niczego nie oznacza, Bajt. Robią to drony."
+        },
+        { "speaker": "bajt", "text": "Długo już tak?" },
+        {
+          "speaker": "marta",
+          "text": "Od pół roku. Dwie osoby na zmianę, reszta to krzesła."
+        },
+        { "speaker": "bajt", "text": "Mogłaś odejść." },
+        { "speaker": "marta", "text": "Mogłam. Mam kredyt." },
+        { "speaker": "bajt", "text": "Marta..." },
+        {
+          "speaker": "marta",
+          "text": "Nie tłumacz się. Ty wyszedłeś, ja zostałam. Ktoś musiał."
+        },
+        { "speaker": "bajt", "text": "Pamiętasz to nagranie z manifestacji?" },
+        {
+          "speaker": "marta",
+          "text": "Pamiętam. Nie pytaj o więcej. Dwie godziny do końca zmiany. Rób to, po co przyszedłeś, zanim system porówna logi z bramki. Ja dopiję kawę."
+        }
+      ]
+    },
+    {
+      "trigger": "objective:pobieranie:progress:1",
+      "lines": [
+        {
+          "speaker": "bajt",
+          "text": "Kabel wpięty. Ten sam fotel, kurwa, ten sam ekran. Mam architekturę Masztu... i plik harmonogramu. Kurier, osłaniaj wejście, na wszelki wypadek."
+        }
+      ]
+    },
+    {
+      "trigger": "objective:pobieranie:done",
+      "lines": [
+        {
+          "speaker": "bajt",
+          "text": "Już jest. Chwila... Szron, słyszysz to? Data uruchomienia Chóru to za trzy dni. Równo o północy."
+        },
+        {
+          "speaker": "szron",
+          "text": "Trzy dni. Zwijaj sprzęt i wychodzicie szybem na estakadę."
+        }
+      ]
+    },
+    {
+      "trigger": "objective:szyb:started",
+      "lines": [
+        {
+          "speaker": "nadia",
+          "text": "Klapa pod przęsłem numer cztery jest otwarta. Zostawiłam wam drabinkę serwisową."
+        },
+        {
+          "speaker": "bajt",
+          "text": "Dane są na dysku, bez strat. Wracamy na dół, Kurier."
+        }
+      ]
+    }
+  ],
+  "hints": [
+    {
+      "id": "kamery",
+      "trigger": "enterSection:hala",
+      "text": "Czerwony stożek to wzrok kamery — omiń go albo zdejmij drona od tyłu."
+    },
+    {
+      "id": "wylaczniki",
+      "trigger": "enterSection:korytarz",
+      "text": "Panele po lewej trwale wyłączają po jednej bramce laserowej."
+    }
+  ],
+  "bonuses": [
+    {
+      "id": "ciche-wejscie",
+      "label": "Ciche wejście",
+      "kind": "noAlarm",
+      "alarmGroup": ["hala", "przedpole"],
+      "until": "pobieranie",
+      "reward": { "data": 35 }
+    },
+    {
+      "id": "skrytka-nadii",
+      "label": "Skrytka Nadii",
+      "kind": "objectiveDone",
+      "objective": "skrytka",
+      "until": "szyb",
+      "reward": { "data": 10 }
+    },
+    {
+      "id": "archiwum-tasm",
+      "label": "Archiwum taśm",
+      "kind": "objectiveDone",
+      "objective": "archiwum",
+      "until": "korytarz",
+      "reward": { "data": 20 }
+    }
+  ],
+  "rewards": { "firstClear": { "data": 95, "cores": 2 } }
+}
