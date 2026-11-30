@@ -26,7 +26,9 @@ import {
   Y_M12,
   Y_R10_CEIL,
   atriumGlassRail,
+  box,
   ceilingSlab,
+  closeLandingUnderside,
   createPlacer,
   deck,
   glassFacade,
@@ -113,9 +115,13 @@ function structure(k, placer) {
   glassFacade(k, 'x', 30, 10, 30, Y_L0, Y_L0_CEIL, 1);
   glassFacade(k, 'x', 30, -10, 10, Y_L0, Y_L0_CEIL, 1, [[-2, 2, Y_L0, 3.2]]);
   // Obudowa wnęki wejściowej entry.
-  solid(k, R(-2.4, -2, 30, 31.2), Y_L0, 3.6, MAT_WOOD_SLAT, { walkable: false });
+  solid(k, R(-2.4, -2, 30, 31.2), Y_L0, 3.6, MAT_WOOD_SLAT, {
+    walkable: false,
+  });
   solid(k, R(2, 2.4, 30, 31.2), Y_L0, 3.6, MAT_WOOD_SLAT, { walkable: false });
-  solid(k, R(-2.4, 2.4, 31, 31.4), Y_L0, 3.6, MAT_WOOD_SLAT, { walkable: false });
+  solid(k, R(-2.4, 2.4, 31, 31.4), Y_L0, 3.6, MAT_WOOD_SLAT, {
+    walkable: false,
+  });
 
   glassFacade(k, 'z', -30, -2, 30, Y_L0, Y_L0_CEIL, -1);
   glassFacade(k, 'z', 30, -2, 30, Y_L0, Y_L0_CEIL, 1);
@@ -166,9 +172,16 @@ function structure(k, placer) {
     glassPartitionWall(k, placer, x, Y_L1, -2, 1);
     glassPartitionDoor(k, placer, x, Y_L1, 2, 1);
     glassPartitionWall(k, placer, x, Y_L1, 6, 1);
-    solid(k, R(x - 0.18, x + 0.18, -12, 8), Y_L1 + 3.6, Y_L1_CEIL, MAT_WOOD_SLAT, {
-      walkable: false,
-    });
+    solid(
+      k,
+      R(x - 0.18, x + 0.18, -12, 8),
+      Y_L1 + 3.6,
+      Y_L1_CEIL,
+      MAT_WOOD_SLAT,
+      {
+        walkable: false,
+      },
+    );
   }
 
   // Ściany działowe R4/R6 i R5/R7 (Z = -12) oraz R6/A0 i R7/A0 (X = ±10, Z ∈ [-24, -12]).
@@ -221,9 +234,16 @@ function structure(k, placer) {
     glassPartitionWall(k, placer, x, Y_L2, -26, 1);
     glassPartitionDoor(k, placer, x, Y_L2, -22, 1);
     glassPartitionWall(k, placer, x, Y_L2, -18, 1);
-    solid(k, R(x - 0.18, x + 0.18, -28, -16), Y_L2 + 3.6, Y_L2_CEIL, MAT_WOOD_SLAT, {
-      walkable: false,
-    });
+    solid(
+      k,
+      R(x - 0.18, x + 0.18, -28, -16),
+      Y_L2 + 3.6,
+      Y_L2_CEIL,
+      MAT_WOOD_SLAT,
+      {
+        walkable: false,
+      },
+    );
   }
 
   // Reprezentacyjna ściana Gabinetu Zarządu R10 (Z = -28, X ∈ [-24, 24]) z 3 portalami.
@@ -239,39 +259,74 @@ function structure(k, placer) {
 // --- Komunikacja pionowa: 4 dwubiegowe klatki schodowe (25.64° <= 26.6°, szer. 3.2 m >= 2.0 m) ---
 
 function circulation(k, placer) {
+  // Zabudowane spody biegów zajmują rzut klatek przy posadzce L0 (zob. closeFlightUnderside).
+  placer.reserve(R(-5.65, -2.35, -8.0, 5.0), Y_L0);
+  placer.reserve(R(10.35, 13.65, 7.0, 20.0), Y_L0);
+  placer.reserve(R(6.35, 9.65, -16.0, -3.0), Y_L0);
+  placer.reserve(R(-9.65, -6.35, -16.0, -3.0), Y_L0);
+
   // 1. Klatka #1: Schody Główne Atrium Zachód (L0 <-> L1, w otworze Atrium X ∈ [-5.6, -2.4], Z: +5.0 -> -8.0).
   // Całkowicie wewnątrz pustki OTWÓR ATRIUM (brak płyty L1 nad biegami!), łączą L0 bezpośrednio z Mostkiem Windy L1.
-  stairFlightWithRails(k, -4.0, 3.2, Y_L0, 5.0, Y_M01, 0.0, 'neon_amber');
+  stairFlightWithRails(k, -4.0, 3.2, Y_L0, 5.0, Y_M01, 0.0, 'neon_amber', 0);
   deck(k, R(-5.6, -2.4, -3.0, 0.0), Y_M01, MAT_GRANITE);
-  stairFlightWithRails(k, -4.0, 3.2, Y_M01, -3.0, Y_L1, -8.0, 'neon_amber');
+  closeLandingUnderside(k, R(-5.6, -2.4, -3.0, 0.0), Y_M01, 0);
+  stairFlightWithRails(k, -4.0, 3.2, Y_M01, -3.0, Y_L1, -8.0, 'neon_amber', 0);
   placer.reserve(R(-5.8, -2.2, 2.0, 5.4), Y_L0);
   placer.reserve(R(-5.8, -2.2, -3.2, 0.2), Y_M01);
 
   // 2. Klatka #2: Schody Panoramowe Wschód w R3 (L0 <-> L1, X ∈ [10.4, 13.6], Z: +20.0 -> +7.0).
-  stairFlightWithRails(k, 12.0, 3.2, Y_L0, 20.0, Y_M01, 15.0, 'neon_blue');
+  stairFlightWithRails(k, 12.0, 3.2, Y_L0, 20.0, Y_M01, 15.0, 'neon_blue', 0);
   deck(k, R(10.4, 13.6, 12.0, 15.0), Y_M01, MAT_GRANITE);
-  stairFlightWithRails(k, 12.0, 3.2, Y_M01, 12.0, Y_L1, 7.0, 'neon_blue');
+  closeLandingUnderside(k, R(10.4, 13.6, 12.0, 15.0), Y_M01, 0);
+  stairFlightWithRails(k, 12.0, 3.2, Y_M01, 12.0, Y_L1, 7.0, 'neon_blue', 0);
   placer.reserve(R(10.2, 13.8, 14.8, 20.4), Y_L0);
   placer.reserve(R(10.2, 13.8, 11.8, 15.2), Y_M01);
   placer.reserve(R(10.2, 13.8, 6.6, 8.2), Y_L1);
 
   // 3. Klatka #3: Schody Główne Atrium Wschód (L1 <-> L2, X ∈ [6.4, 9.6], Z: -3.0 -> -16.0).
   // Na zewnętrznej wschodniej krawędzi Atrium, poza rzutem Mostka Windy L1 (X ∈ [-5.6, 5.6]) — brak podłogi L1 pod biegami!
-  stairFlightWithRails(k, 8.0, 3.2, Y_L1, -3.0, Y_M12, -8.0, 'neon_violet');
+  stairFlightWithRails(k, 8.0, 3.2, Y_L1, -3.0, Y_M12, -8.0, 'neon_violet', 0);
   deck(k, R(6.4, 9.6, -11.0, -8.0), Y_M12, MAT_GRANITE);
-  stairFlightWithRails(k, 8.0, 3.2, Y_M12, -11.0, Y_L2, -16.0, 'neon_violet');
+  closeLandingUnderside(k, R(6.4, 9.6, -11.0, -8.0), Y_M12, 0);
+  stairFlightWithRails(
+    k,
+    8.0,
+    3.2,
+    Y_M12,
+    -11.0,
+    Y_L2,
+    -16.0,
+    'neon_violet',
+    0,
+  );
   placer.reserve(R(6.2, 9.8, -3.4, -2.6), Y_L1);
   placer.reserve(R(6.2, 9.8, -11.2, -7.8), Y_M12);
   placer.reserve(R(6.2, 9.8, -16.6, -15.8), Y_L2);
 
   // 4. Klatka #4: Schody Górne Atrium Zachód (L1 <-> L2, X ∈ [-9.6, -6.4], Z: -3.0 -> -16.0).
   // Symetrycznie na zewnętrznej zachodniej krawędzi Atrium, poza rzutem Mostka Windy L1 (X ∈ [-5.6, 5.6])!
-  stairFlightWithRails(k, -8.0, 3.2, Y_L1, -3.0, Y_M12, -8.0, 'neon_amber');
+  stairFlightWithRails(k, -8.0, 3.2, Y_L1, -3.0, Y_M12, -8.0, 'neon_amber', 0);
   deck(k, R(-9.6, -6.4, -11.0, -8.0), Y_M12, MAT_GRANITE);
-  stairFlightWithRails(k, -8.0, 3.2, Y_M12, -11.0, Y_L2, -16.0, 'neon_amber');
+  closeLandingUnderside(k, R(-9.6, -6.4, -11.0, -8.0), Y_M12, 0);
+  stairFlightWithRails(
+    k,
+    -8.0,
+    3.2,
+    Y_M12,
+    -11.0,
+    Y_L2,
+    -16.0,
+    'neon_amber',
+    0,
+  );
   placer.reserve(R(-9.8, -6.2, -3.4, -2.6), Y_L1);
   placer.reserve(R(-9.8, -6.2, -11.2, -7.8), Y_M12);
   placer.reserve(R(-9.8, -6.2, -16.6, -15.8), Y_L2);
+
+  // Północne czoła zabudowanych biegów #3/#4 (widoczne z Północnej Galerii L1): ciepłe listwy zamiast czarnej ściany.
+  for (const x of [-8.0, 8.0])
+    for (const y of [Y_L1 + 1.5, Y_L1 + 3.4])
+      box(k, x, y, -16.03, 2.6, 0.08, 0.05, 'light_panel', { walkable: false });
 }
 
 // --- Szklane balustrady `off_atrium_glass_rail` wokół pustki Atrium i spoczników schodów ----------
@@ -386,7 +441,11 @@ export default function generate() {
     zones: [
       ['Piętro 60 — Lobby i Openspace', R(-30, 30, -16, 30), 'interior'],
       ['Piętro 61 — Centrum Konferencyjne i IT', R(-30, 30, -24, 8), 'high'],
-      ['Piętro 62 — Gabinet Zarządu Kurogane Arms', R(-24, 24, -42, -16), 'open'],
+      [
+        'Piętro 62 — Gabinet Zarządu Kurogane Arms',
+        R(-24, 24, -42, -16),
+        'open',
+      ],
     ],
     maxAlive: 10,
     minSpawnDistance: 10,

@@ -2587,6 +2587,230 @@
       "walkable": true
     },
     {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -4,
+        "y": 0.05815320601820725,
+        "z": 3.875
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 0.1163064120364145,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -4,
+        "y": 0.11815320601820725,
+        "z": 3.625
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 0.2363064120364145,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -4,
+        "y": 0.17815320601820725,
+        "z": 3.375
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 0.3563064120364145,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -4,
+        "y": 0.23815320601820725,
+        "z": 3.125
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 0.4763064120364145,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -4,
+        "y": 0.2981532060182072,
+        "z": 2.875
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 0.5963064120364144,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -4,
+        "y": 0.35815320601820727,
+        "z": 2.625
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 0.7163064120364145,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -4,
+        "y": 0.4181532060182072,
+        "z": 2.375
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 0.8363064120364144,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -4,
+        "y": 0.47815320601820716,
+        "z": 2.125
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 0.9563064120364143,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -4,
+        "y": 0.5381532060182073,
+        "z": 1.875
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 1.0763064120364145,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -4,
+        "y": 0.5981532060182073,
+        "z": 1.625
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 1.1963064120364146,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -4,
+        "y": 0.6581532060182073,
+        "z": 1.375
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 1.3163064120364145,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -4,
+        "y": 0.7181532060182072,
+        "z": 1.125
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 1.4363064120364144,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -4,
+        "y": 0.7781532060182073,
+        "z": 0.875
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 1.5563064120364145,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -4,
+        "y": 0.8381532060182073,
+        "z": 0.625
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 1.6763064120364146,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -4,
+        "y": 0.8981532060182074,
+        "z": 0.375
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 1.7963064120364147,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -4,
+        "y": 0.9581532060182072,
+        "z": 0.125
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 1.9163064120364144,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
       "material": "trim",
       "position": {
         "x": -5.7,
@@ -2715,6 +2939,20 @@
       "walkable": true
     },
     {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -4,
+        "y": 1,
+        "z": -1.5
+      },
+      "size": {
+        "x": 3.1999999999999997,
+        "y": 2,
+        "z": 3
+      },
+      "walkable": false
+    },
+    {
       "material": "tread_plate",
       "position": {
         "x": -4,
@@ -2732,6 +2970,286 @@
         "z": 5.546169849544818
       },
       "walkable": true
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -4,
+        "y": 1.0181532060182072,
+        "z": -3.125
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 2.0363064120364145,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -4,
+        "y": 1.0781532060182073,
+        "z": -3.375
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 2.1563064120364146,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -4,
+        "y": 1.1381532060182071,
+        "z": -3.625
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 2.2763064120364143,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -4,
+        "y": 1.1981532060182072,
+        "z": -3.875
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 2.3963064120364144,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -4,
+        "y": 1.2581532060182072,
+        "z": -4.125
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 2.5163064120364145,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -4,
+        "y": 1.3181532060182073,
+        "z": -4.375
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 2.6363064120364146,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -4,
+        "y": 1.3781532060182073,
+        "z": -4.625
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 2.7563064120364147,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -4,
+        "y": 1.4381532060182072,
+        "z": -4.875
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 2.8763064120364144,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -4,
+        "y": 1.4981532060182072,
+        "z": -5.125
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 2.9963064120364145,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -4,
+        "y": 1.5581532060182073,
+        "z": -5.375
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 3.1163064120364146,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -4,
+        "y": 1.6181532060182071,
+        "z": -5.625
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 3.2363064120364142,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -4,
+        "y": 1.6781532060182072,
+        "z": -5.875
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 3.3563064120364143,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -4,
+        "y": 1.7381532060182072,
+        "z": -6.125
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 3.4763064120364144,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -4,
+        "y": 1.7981532060182073,
+        "z": -6.375
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 3.5963064120364145,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -4,
+        "y": 1.8581532060182073,
+        "z": -6.625
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 3.7163064120364147,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -4,
+        "y": 1.918153206018207,
+        "z": -6.875
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 3.836306412036414,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -4,
+        "y": 1.9781532060182074,
+        "z": -7.125
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 3.956306412036415,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -4,
+        "y": 2.038153206018207,
+        "z": -7.375
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 4.076306412036414,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -4,
+        "y": 2.0981532060182078,
+        "z": -7.625
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 4.1963064120364155,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -4,
+        "y": 2.1581532060182074,
+        "z": -7.875
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 4.316306412036415,
+        "z": 0.25
+      },
+      "walkable": false
     },
     {
       "material": "trim",
@@ -2867,6 +3385,230 @@
       "walkable": true
     },
     {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 12,
+        "y": 0.05815320601820725,
+        "z": 18.875
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 0.1163064120364145,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 12,
+        "y": 0.11815320601820725,
+        "z": 18.625
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 0.2363064120364145,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 12,
+        "y": 0.17815320601820725,
+        "z": 18.375
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 0.3563064120364145,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 12,
+        "y": 0.23815320601820725,
+        "z": 18.125
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 0.4763064120364145,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 12,
+        "y": 0.2981532060182072,
+        "z": 17.875
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 0.5963064120364144,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 12,
+        "y": 0.35815320601820727,
+        "z": 17.625
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 0.7163064120364145,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 12,
+        "y": 0.4181532060182072,
+        "z": 17.375
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 0.8363064120364144,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 12,
+        "y": 0.47815320601820716,
+        "z": 17.125
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 0.9563064120364143,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 12,
+        "y": 0.5381532060182073,
+        "z": 16.875
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 1.0763064120364145,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 12,
+        "y": 0.5981532060182073,
+        "z": 16.625
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 1.1963064120364146,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 12,
+        "y": 0.6581532060182073,
+        "z": 16.375
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 1.3163064120364145,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 12,
+        "y": 0.7181532060182072,
+        "z": 16.125
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 1.4363064120364144,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 12,
+        "y": 0.7781532060182073,
+        "z": 15.875
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 1.5563064120364145,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 12,
+        "y": 0.8381532060182073,
+        "z": 15.625
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 1.6763064120364146,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 12,
+        "y": 0.8981532060182074,
+        "z": 15.375
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 1.7963064120364147,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 12,
+        "y": 0.9581532060182072,
+        "z": 15.125
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 1.9163064120364144,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
       "material": "trim",
       "position": {
         "x": 10.3,
@@ -2995,6 +3737,20 @@
       "walkable": true
     },
     {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 12,
+        "y": 1,
+        "z": 13.5
+      },
+      "size": {
+        "x": 3.1999999999999993,
+        "y": 2,
+        "z": 3
+      },
+      "walkable": false
+    },
+    {
       "material": "tread_plate",
       "position": {
         "x": 12,
@@ -3012,6 +3768,286 @@
         "z": 5.546169849544818
       },
       "walkable": true
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 12,
+        "y": 1.0181532060182072,
+        "z": 11.875
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 2.0363064120364145,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 12,
+        "y": 1.0781532060182073,
+        "z": 11.625
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 2.1563064120364146,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 12,
+        "y": 1.1381532060182071,
+        "z": 11.375
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 2.2763064120364143,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 12,
+        "y": 1.1981532060182072,
+        "z": 11.125
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 2.3963064120364144,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 12,
+        "y": 1.2581532060182072,
+        "z": 10.875
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 2.5163064120364145,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 12,
+        "y": 1.3181532060182073,
+        "z": 10.625
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 2.6363064120364146,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 12,
+        "y": 1.3781532060182073,
+        "z": 10.375
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 2.7563064120364147,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 12,
+        "y": 1.4381532060182072,
+        "z": 10.125
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 2.8763064120364144,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 12,
+        "y": 1.4981532060182072,
+        "z": 9.875
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 2.9963064120364145,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 12,
+        "y": 1.5581532060182073,
+        "z": 9.625
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 3.1163064120364146,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 12,
+        "y": 1.6181532060182071,
+        "z": 9.375
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 3.2363064120364142,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 12,
+        "y": 1.6781532060182072,
+        "z": 9.125
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 3.3563064120364143,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 12,
+        "y": 1.7381532060182072,
+        "z": 8.875
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 3.4763064120364144,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 12,
+        "y": 1.7981532060182073,
+        "z": 8.625
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 3.5963064120364145,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 12,
+        "y": 1.8581532060182073,
+        "z": 8.375
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 3.7163064120364147,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 12,
+        "y": 1.918153206018207,
+        "z": 8.125
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 3.836306412036414,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 12,
+        "y": 1.9781532060182074,
+        "z": 7.875
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 3.956306412036415,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 12,
+        "y": 2.038153206018207,
+        "z": 7.625
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 4.076306412036414,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 12,
+        "y": 2.0981532060182078,
+        "z": 7.375
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 4.1963064120364155,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 12,
+        "y": 2.1581532060182074,
+        "z": 7.125
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 4.316306412036415,
+        "z": 0.25
+      },
+      "walkable": false
     },
     {
       "material": "trim",
@@ -3147,6 +4183,286 @@
       "walkable": true
     },
     {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 8,
+        "y": 2.218153206018207,
+        "z": -3.125
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 4.436306412036414,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 8,
+        "y": 2.278153206018207,
+        "z": -3.375
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 4.556306412036414,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 8,
+        "y": 2.338153206018207,
+        "z": -3.625
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 4.676306412036414,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 8,
+        "y": 2.398153206018207,
+        "z": -3.875
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 4.796306412036414,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 8,
+        "y": 2.458153206018207,
+        "z": -4.125
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 4.916306412036414,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 8,
+        "y": 2.5181532060182072,
+        "z": -4.375
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 5.0363064120364145,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 8,
+        "y": 2.578153206018207,
+        "z": -4.625
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 5.156306412036414,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 8,
+        "y": 2.638153206018207,
+        "z": -4.875
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 5.276306412036414,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 8,
+        "y": 2.698153206018207,
+        "z": -5.125
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 5.396306412036414,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 8,
+        "y": 2.758153206018207,
+        "z": -5.375
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 5.516306412036414,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 8,
+        "y": 2.818153206018207,
+        "z": -5.625
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 5.636306412036414,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 8,
+        "y": 2.878153206018207,
+        "z": -5.875
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 5.756306412036414,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 8,
+        "y": 2.938153206018207,
+        "z": -6.125
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 5.876306412036414,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 8,
+        "y": 2.9981532060182072,
+        "z": -6.375
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 5.9963064120364145,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 8,
+        "y": 3.0581532060182073,
+        "z": -6.625
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 6.116306412036415,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 8,
+        "y": 3.118153206018207,
+        "z": -6.875
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 6.236306412036414,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 8,
+        "y": 3.1781532060182074,
+        "z": -7.125
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 6.356306412036415,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 8,
+        "y": 3.238153206018207,
+        "z": -7.375
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 6.476306412036414,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 8,
+        "y": 3.2981532060182075,
+        "z": -7.625
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 6.596306412036415,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 8,
+        "y": 3.358153206018207,
+        "z": -7.875
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 6.716306412036414,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
       "material": "trim",
       "position": {
         "x": 6.3,
@@ -3275,6 +4591,20 @@
       "walkable": true
     },
     {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 8,
+        "y": 3.4,
+        "z": -9.5
+      },
+      "size": {
+        "x": 3.1999999999999993,
+        "y": 6.8,
+        "z": 3
+      },
+      "walkable": false
+    },
+    {
       "material": "tread_plate",
       "position": {
         "x": 8,
@@ -3292,6 +4622,286 @@
         "z": 5.546169849544818
       },
       "walkable": true
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 8,
+        "y": 3.418153206018207,
+        "z": -11.125
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 6.836306412036414,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 8,
+        "y": 3.4781532060182077,
+        "z": -11.375
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 6.956306412036415,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 8,
+        "y": 3.5381532060182073,
+        "z": -11.625
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 7.0763064120364145,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 8,
+        "y": 3.5981532060182078,
+        "z": -11.875
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 7.1963064120364155,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 8,
+        "y": 3.6581532060182074,
+        "z": -12.125
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 7.316306412036415,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 8,
+        "y": 3.718153206018207,
+        "z": -12.375
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 7.436306412036414,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 8,
+        "y": 3.7781532060182075,
+        "z": -12.625
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 7.556306412036415,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 8,
+        "y": 3.838153206018207,
+        "z": -12.875
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 7.676306412036414,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 8,
+        "y": 3.8981532060182076,
+        "z": -13.125
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 7.796306412036415,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 8,
+        "y": 3.958153206018207,
+        "z": -13.375
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 7.916306412036414,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 8,
+        "y": 4.018153206018208,
+        "z": -13.625
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 8.036306412036415,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 8,
+        "y": 4.078153206018207,
+        "z": -13.875
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 8.156306412036415,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 8,
+        "y": 4.138153206018208,
+        "z": -14.125
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 8.276306412036416,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 8,
+        "y": 4.198153206018207,
+        "z": -14.375
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 8.396306412036415,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 8,
+        "y": 4.258153206018207,
+        "z": -14.625
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 8.516306412036414,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 8,
+        "y": 4.3181532060182075,
+        "z": -14.875
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 8.636306412036415,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 8,
+        "y": 4.378153206018207,
+        "z": -15.125
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 8.756306412036414,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 8,
+        "y": 4.438153206018208,
+        "z": -15.375
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 8.876306412036415,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 8,
+        "y": 4.498153206018207,
+        "z": -15.625
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 8.996306412036414,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": 8,
+        "y": 4.558153206018208,
+        "z": -15.875
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 9.116306412036415,
+        "z": 0.25
+      },
+      "walkable": false
     },
     {
       "material": "trim",
@@ -3427,6 +5037,286 @@
       "walkable": true
     },
     {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -8,
+        "y": 2.218153206018207,
+        "z": -3.125
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 4.436306412036414,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -8,
+        "y": 2.278153206018207,
+        "z": -3.375
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 4.556306412036414,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -8,
+        "y": 2.338153206018207,
+        "z": -3.625
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 4.676306412036414,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -8,
+        "y": 2.398153206018207,
+        "z": -3.875
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 4.796306412036414,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -8,
+        "y": 2.458153206018207,
+        "z": -4.125
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 4.916306412036414,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -8,
+        "y": 2.5181532060182072,
+        "z": -4.375
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 5.0363064120364145,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -8,
+        "y": 2.578153206018207,
+        "z": -4.625
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 5.156306412036414,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -8,
+        "y": 2.638153206018207,
+        "z": -4.875
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 5.276306412036414,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -8,
+        "y": 2.698153206018207,
+        "z": -5.125
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 5.396306412036414,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -8,
+        "y": 2.758153206018207,
+        "z": -5.375
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 5.516306412036414,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -8,
+        "y": 2.818153206018207,
+        "z": -5.625
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 5.636306412036414,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -8,
+        "y": 2.878153206018207,
+        "z": -5.875
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 5.756306412036414,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -8,
+        "y": 2.938153206018207,
+        "z": -6.125
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 5.876306412036414,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -8,
+        "y": 2.9981532060182072,
+        "z": -6.375
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 5.9963064120364145,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -8,
+        "y": 3.0581532060182073,
+        "z": -6.625
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 6.116306412036415,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -8,
+        "y": 3.118153206018207,
+        "z": -6.875
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 6.236306412036414,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -8,
+        "y": 3.1781532060182074,
+        "z": -7.125
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 6.356306412036415,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -8,
+        "y": 3.238153206018207,
+        "z": -7.375
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 6.476306412036414,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -8,
+        "y": 3.2981532060182075,
+        "z": -7.625
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 6.596306412036415,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -8,
+        "y": 3.358153206018207,
+        "z": -7.875
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 6.716306412036414,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
       "material": "trim",
       "position": {
         "x": -9.7,
@@ -3555,6 +5445,20 @@
       "walkable": true
     },
     {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -8,
+        "y": 3.4,
+        "z": -9.5
+      },
+      "size": {
+        "x": 3.1999999999999993,
+        "y": 6.8,
+        "z": 3
+      },
+      "walkable": false
+    },
+    {
       "material": "tread_plate",
       "position": {
         "x": -8,
@@ -3572,6 +5476,286 @@
         "z": 5.546169849544818
       },
       "walkable": true
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -8,
+        "y": 3.418153206018207,
+        "z": -11.125
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 6.836306412036414,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -8,
+        "y": 3.4781532060182077,
+        "z": -11.375
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 6.956306412036415,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -8,
+        "y": 3.5381532060182073,
+        "z": -11.625
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 7.0763064120364145,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -8,
+        "y": 3.5981532060182078,
+        "z": -11.875
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 7.1963064120364155,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -8,
+        "y": 3.6581532060182074,
+        "z": -12.125
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 7.316306412036415,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -8,
+        "y": 3.718153206018207,
+        "z": -12.375
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 7.436306412036414,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -8,
+        "y": 3.7781532060182075,
+        "z": -12.625
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 7.556306412036415,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -8,
+        "y": 3.838153206018207,
+        "z": -12.875
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 7.676306412036414,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -8,
+        "y": 3.8981532060182076,
+        "z": -13.125
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 7.796306412036415,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -8,
+        "y": 3.958153206018207,
+        "z": -13.375
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 7.916306412036414,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -8,
+        "y": 4.018153206018208,
+        "z": -13.625
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 8.036306412036415,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -8,
+        "y": 4.078153206018207,
+        "z": -13.875
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 8.156306412036415,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -8,
+        "y": 4.138153206018208,
+        "z": -14.125
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 8.276306412036416,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -8,
+        "y": 4.198153206018207,
+        "z": -14.375
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 8.396306412036415,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -8,
+        "y": 4.258153206018207,
+        "z": -14.625
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 8.516306412036414,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -8,
+        "y": 4.3181532060182075,
+        "z": -14.875
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 8.636306412036415,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -8,
+        "y": 4.378153206018207,
+        "z": -15.125
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 8.756306412036414,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -8,
+        "y": 4.438153206018208,
+        "z": -15.375
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 8.876306412036415,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -8,
+        "y": 4.498153206018207,
+        "z": -15.625
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 8.996306412036414,
+        "z": 0.25
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -8,
+        "y": 4.558153206018208,
+        "z": -15.875
+      },
+      "size": {
+        "x": 3.2600000000000002,
+        "y": 9.116306412036415,
+        "z": 0.25
+      },
+      "walkable": false
     },
     {
       "material": "trim",
@@ -3684,6 +5868,62 @@
         "x": 0.08,
         "y": 0.08,
         "z": 4.5478592766267525
+      },
+      "walkable": false
+    },
+    {
+      "material": "light_panel",
+      "position": {
+        "x": -8,
+        "y": 6.3,
+        "z": -16.03
+      },
+      "size": {
+        "x": 2.6,
+        "y": 0.08,
+        "z": 0.05
+      },
+      "walkable": false
+    },
+    {
+      "material": "light_panel",
+      "position": {
+        "x": -8,
+        "y": 8.2,
+        "z": -16.03
+      },
+      "size": {
+        "x": 2.6,
+        "y": 0.08,
+        "z": 0.05
+      },
+      "walkable": false
+    },
+    {
+      "material": "light_panel",
+      "position": {
+        "x": 8,
+        "y": 6.3,
+        "z": -16.03
+      },
+      "size": {
+        "x": 2.6,
+        "y": 0.08,
+        "z": 0.05
+      },
+      "walkable": false
+    },
+    {
+      "material": "light_panel",
+      "position": {
+        "x": 8,
+        "y": 8.2,
+        "z": -16.03
+      },
+      "size": {
+        "x": 2.6,
+        "y": 0.08,
+        "z": 0.05
       },
       "walkable": false
     },
@@ -5497,36 +7737,6 @@
       }
     },
     {
-      "instance": true,
-      "material": "metal",
-      "model": "off_filing_cabinet",
-      "position": {
-        "x": -8.6,
-        "y": 1.05,
-        "z": 11
-      },
-      "size": {
-        "x": 1.8,
-        "y": 2.1,
-        "z": 0.75
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "off_filing_cabinet",
-      "position": {
-        "x": 8.6,
-        "y": 1.05,
-        "z": 11
-      },
-      "size": {
-        "x": 1.8,
-        "y": 2.1,
-        "z": 0.75
-      }
-    },
-    {
       "material": "trim",
       "position": {
         "x": -9.72,
@@ -7297,127 +9507,7 @@
       "position": {
         "x": -10.8,
         "y": 1.05,
-        "z": 5.5
-      },
-      "rotation": {
-        "x": 0,
-        "y": -1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 1.8,
-        "y": 2.1,
-        "z": 0.75
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "off_filing_cabinet",
-      "position": {
-        "x": -10.8,
-        "y": 1.05,
-        "z": 8.5
-      },
-      "rotation": {
-        "x": 0,
-        "y": -1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 1.8,
-        "y": 2.1,
-        "z": 0.75
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "off_filing_cabinet",
-      "position": {
-        "x": -10.8,
-        "y": 1.05,
-        "z": 11.5
-      },
-      "rotation": {
-        "x": 0,
-        "y": -1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 1.8,
-        "y": 2.1,
-        "z": 0.75
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "off_filing_cabinet",
-      "position": {
-        "x": -10.8,
-        "y": 1.05,
-        "z": 14.5
-      },
-      "rotation": {
-        "x": 0,
-        "y": -1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 1.8,
-        "y": 2.1,
-        "z": 0.75
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "off_filing_cabinet",
-      "position": {
-        "x": -10.8,
-        "y": 1.05,
-        "z": 16.8
-      },
-      "rotation": {
-        "x": 0,
-        "y": -1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 1.8,
-        "y": 2.1,
-        "z": 0.75
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "off_filing_cabinet",
-      "position": {
-        "x": -10.8,
-        "y": 1.05,
-        "z": 24.5
-      },
-      "rotation": {
-        "x": 0,
-        "y": -1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 1.8,
-        "y": 2.1,
-        "z": 0.75
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "off_filing_cabinet",
-      "position": {
-        "x": -10.8,
-        "y": 1.05,
-        "z": 27.8
+        "z": 28
       },
       "rotation": {
         "x": 0,
@@ -8880,26 +10970,6 @@
     {
       "instance": true,
       "material": "metal",
-      "model": "off_filing_cabinet",
-      "position": {
-        "x": 28.9,
-        "y": 1.05,
-        "z": 8.2
-      },
-      "rotation": {
-        "x": 0,
-        "y": -1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 1.8,
-        "y": 2.1,
-        "z": 0.75
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
       "model": "off_acoustic_wall_panel",
       "position": {
         "x": 29.3,
@@ -8990,26 +11060,6 @@
         "x": 3.4,
         "y": 2.5,
         "z": 0.95
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "off_filing_cabinet",
-      "position": {
-        "x": 28.9,
-        "y": 1.05,
-        "z": 23.2
-      },
-      "rotation": {
-        "x": 0,
-        "y": -1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 1.8,
-        "y": 2.1,
-        "z": 0.75
       }
     },
     {
@@ -9287,20 +11337,6 @@
         "x": 5.98,
         "y": 1.25,
         "z": 0.24
-      },
-      "walkable": false
-    },
-    {
-      "material": "off_wood_slat_wall",
-      "position": {
-        "x": -4,
-        "y": 0.9,
-        "z": -0.3999999999999999
-      },
-      "size": {
-        "x": 3.1999999999999997,
-        "y": 1.8,
-        "z": 4.8
       },
       "walkable": false
     },
@@ -9593,7 +11629,7 @@
       "material": "metal",
       "model": "off_office_planter",
       "position": {
-        "x": -5.5,
+        "x": -4.6,
         "y": 0.725,
         "z": -12.8
       },
@@ -9608,7 +11644,7 @@
       "material": "metal",
       "model": "off_lounge_sofa",
       "position": {
-        "x": -5.5,
+        "x": -4.6,
         "y": 0.475,
         "z": -14.2
       },
@@ -9628,7 +11664,7 @@
       "material": "metal",
       "model": "off_lounge_sofa",
       "position": {
-        "x": -5.5,
+        "x": -4.6,
         "y": 0.475,
         "z": -11.4
       },
@@ -9643,7 +11679,7 @@
       "material": "metal",
       "model": "mall_bench",
       "position": {
-        "x": -5.5,
+        "x": -4.6,
         "y": 0.425,
         "z": -10
       },
@@ -9658,7 +11694,7 @@
       "material": "metal",
       "model": "off_office_planter",
       "position": {
-        "x": 5.8,
+        "x": 4.6,
         "y": 0.725,
         "z": -12.2
       },
@@ -9673,7 +11709,7 @@
       "material": "metal",
       "model": "off_lounge_sofa",
       "position": {
-        "x": 5.8,
+        "x": 4.6,
         "y": 0.475,
         "z": -13.6
       },
@@ -9693,7 +11729,7 @@
       "material": "metal",
       "model": "off_lounge_sofa",
       "position": {
-        "x": 5.8,
+        "x": 4.6,
         "y": 0.475,
         "z": -10.8
       },
@@ -9708,7 +11744,7 @@
       "material": "metal",
       "model": "mall_bench",
       "position": {
-        "x": 5.8,
+        "x": 4.6,
         "y": 0.425,
         "z": -9.4
       },
@@ -9851,166 +11887,6 @@
     {
       "instance": true,
       "material": "metal",
-      "model": "off_office_planter",
-      "position": {
-        "x": -8.35,
-        "y": 0.725,
-        "z": -14.12
-      },
-      "rotation": {
-        "x": 0,
-        "y": 1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 2.4,
-        "y": 1.45,
-        "z": 0.9
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "off_filing_cabinet",
-      "position": {
-        "x": -9.25,
-        "y": 1.05,
-        "z": -12
-      },
-      "rotation": {
-        "x": 0,
-        "y": 1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 1.8,
-        "y": 2.1,
-        "z": 0.75
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "off_filing_cabinet",
-      "position": {
-        "x": -9.25,
-        "y": 1.05,
-        "z": -9.7
-      },
-      "rotation": {
-        "x": 0,
-        "y": 1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 1.8,
-        "y": 2.1,
-        "z": 0.75
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "off_filing_cabinet",
-      "position": {
-        "x": -9.25,
-        "y": 1.05,
-        "z": -2.2
-      },
-      "rotation": {
-        "x": 0,
-        "y": 1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 1.8,
-        "y": 2.1,
-        "z": 0.75
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "off_filing_cabinet",
-      "position": {
-        "x": -9.25,
-        "y": 1.05,
-        "z": 4.2
-      },
-      "rotation": {
-        "x": 0,
-        "y": 1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 1.8,
-        "y": 2.1,
-        "z": 0.75
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "off_filing_cabinet",
-      "position": {
-        "x": -9.25,
-        "y": 1.05,
-        "z": 8.8
-      },
-      "rotation": {
-        "x": 0,
-        "y": 1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 1.8,
-        "y": 2.1,
-        "z": 0.75
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "off_acoustic_wall_panel",
-      "position": {
-        "x": -9.42,
-        "y": 1.2,
-        "z": -7
-      },
-      "rotation": {
-        "x": 0,
-        "y": 1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 2.4,
-        "y": 2.4,
-        "z": 0.14
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "off_acoustic_wall_panel",
-      "position": {
-        "x": -9.42,
-        "y": 1.2,
-        "z": -4.4
-      },
-      "rotation": {
-        "x": 0,
-        "y": 1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 2.4,
-        "y": 2.4,
-        "z": 0.14
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
       "model": "off_acoustic_wall_panel",
       "position": {
         "x": -9.42,
@@ -10026,46 +11902,6 @@
         "x": 2.4,
         "y": 2.4,
         "z": 0.14
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "mall_bench",
-      "position": {
-        "x": -7.65,
-        "y": 0.425,
-        "z": -7.6
-      },
-      "rotation": {
-        "x": 0,
-        "y": 1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 2.6,
-        "y": 0.85,
-        "z": 0.9
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "off_office_planter",
-      "position": {
-        "x": -7.65,
-        "y": 0.725,
-        "z": -5
-      },
-      "rotation": {
-        "x": 0,
-        "y": 1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 2.4,
-        "y": 1.45,
-        "z": 0.9
       }
     },
     {
@@ -10096,126 +11932,6 @@
         "x": -7.5,
         "y": 0.725,
         "z": 8.2
-      },
-      "size": {
-        "x": 2.4,
-        "y": 1.45,
-        "z": 0.9
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "off_office_planter",
-      "position": {
-        "x": 8.6,
-        "y": 0.725,
-        "z": -14.2
-      },
-      "rotation": {
-        "x": 0,
-        "y": -1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 2.4,
-        "y": 1.45,
-        "z": 0.9
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "off_filing_cabinet",
-      "position": {
-        "x": 9.25,
-        "y": 1.05,
-        "z": -11.2
-      },
-      "rotation": {
-        "x": 0,
-        "y": -1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 1.8,
-        "y": 2.1,
-        "z": 0.75
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "off_filing_cabinet",
-      "position": {
-        "x": 9.25,
-        "y": 1.05,
-        "z": -8.8
-      },
-      "rotation": {
-        "x": 0,
-        "y": -1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 1.8,
-        "y": 2.1,
-        "z": 0.75
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "off_filing_cabinet",
-      "position": {
-        "x": 9.25,
-        "y": 1.05,
-        "z": 7.2
-      },
-      "rotation": {
-        "x": 0,
-        "y": -1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 1.8,
-        "y": 2.1,
-        "z": 0.75
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "off_acoustic_wall_panel",
-      "position": {
-        "x": 9.42,
-        "y": 1.2,
-        "z": -6
-      },
-      "rotation": {
-        "x": 0,
-        "y": -1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 2.4,
-        "y": 2.4,
-        "z": 0.14
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "off_office_planter",
-      "position": {
-        "x": 8.6,
-        "y": 0.725,
-        "z": -3.2
-      },
-      "rotation": {
-        "x": 0,
-        "y": -1.5707963267948966,
-        "z": 0
       },
       "size": {
         "x": 2.4,
@@ -10302,9 +12018,9 @@
     {
       "material": "trim",
       "position": {
-        "x": -5.5,
+        "x": -4.9,
         "y": 0.08,
-        "z": -8.5
+        "z": -8.6
       },
       "size": {
         "x": 2.2600000000000002,
@@ -10316,9 +12032,9 @@
     {
       "material": "off_wood_slat_wall",
       "position": {
-        "x": -5.5,
+        "x": -4.9,
         "y": 0.58,
-        "z": -8.5
+        "z": -8.6
       },
       "size": {
         "x": 2.2,
@@ -10330,9 +12046,9 @@
     {
       "material": "light_panel",
       "position": {
-        "x": -5.5,
+        "x": -4.9,
         "y": 1.04,
-        "z": -8.5
+        "z": -8.6
       },
       "size": {
         "x": 2.24,
@@ -10344,9 +12060,9 @@
     {
       "material": "off_polished_granite",
       "position": {
-        "x": -5.5,
+        "x": -4.9,
         "y": 1.1,
-        "z": -8.5
+        "z": -8.6
       },
       "size": {
         "x": 2.2800000000000002,
@@ -10406,62 +12122,6 @@
       },
       "size": {
         "x": 2.2800000000000002,
-        "y": 0.08,
-        "z": 0.38
-      },
-      "walkable": false
-    },
-    {
-      "material": "trim",
-      "position": {
-        "x": 6.8,
-        "y": 0.08,
-        "z": -7.8
-      },
-      "size": {
-        "x": 2.06,
-        "y": 0.16,
-        "z": 0.38
-      },
-      "walkable": false
-    },
-    {
-      "material": "off_wood_slat_wall",
-      "position": {
-        "x": 6.8,
-        "y": 0.58,
-        "z": -7.8
-      },
-      "size": {
-        "x": 2,
-        "y": 0.86,
-        "z": 0.32
-      },
-      "walkable": false
-    },
-    {
-      "material": "light_panel",
-      "position": {
-        "x": 6.8,
-        "y": 1.04,
-        "z": -7.8
-      },
-      "size": {
-        "x": 2.04,
-        "y": 0.04,
-        "z": 0.34
-      },
-      "walkable": false
-    },
-    {
-      "material": "off_polished_granite",
-      "position": {
-        "x": 6.8,
-        "y": 1.1,
-        "z": -7.8
-      },
-      "size": {
-        "x": 2.08,
         "y": 0.08,
         "z": 0.38
       },
@@ -11392,16 +13052,21 @@
     {
       "instance": true,
       "material": "metal",
-      "model": "off_filing_cabinet",
+      "model": "off_office_planter",
       "position": {
-        "x": -13.5,
-        "y": 5.85,
-        "z": -10.8
+        "x": -28.8,
+        "y": 5.5249999999999995,
+        "z": -9.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.5707963267948966,
+        "z": 0
       },
       "size": {
-        "x": 1.8,
-        "y": 2.1,
-        "z": 0.75
+        "x": 2.4,
+        "y": 1.45,
+        "z": 0.9
       }
     },
     {
@@ -11409,7 +13074,7 @@
       "material": "metal",
       "model": "off_filing_cabinet",
       "position": {
-        "x": -26.8,
+        "x": -13.5,
         "y": 5.85,
         "z": -10.8
       },
@@ -11990,16 +13655,21 @@
     {
       "instance": true,
       "material": "metal",
-      "model": "off_filing_cabinet",
+      "model": "off_office_planter",
       "position": {
-        "x": 13.5,
-        "y": 5.85,
-        "z": -10.8
+        "x": 28.8,
+        "y": 5.5249999999999995,
+        "z": -9.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.5707963267948966,
+        "z": 0
       },
       "size": {
-        "x": 1.8,
-        "y": 2.1,
-        "z": 0.75
+        "x": 2.4,
+        "y": 1.45,
+        "z": 0.9
       }
     },
     {
@@ -12007,7 +13677,7 @@
       "material": "metal",
       "model": "off_filing_cabinet",
       "position": {
-        "x": 26.8,
+        "x": 13.5,
         "y": 5.85,
         "z": -10.8
       },
@@ -12446,7 +14116,7 @@
       "material": "metal",
       "model": "off_office_server_rack",
       "position": {
-        "x": 21.5,
+        "x": 22.5,
         "y": 5.949999999999999,
         "z": -21.5
       },
@@ -12461,7 +14131,7 @@
       "material": "metal",
       "model": "off_office_server_rack",
       "position": {
-        "x": 21.5,
+        "x": 22.5,
         "y": 5.949999999999999,
         "z": -14.5
       },
@@ -12481,7 +14151,7 @@
       "material": "metal",
       "model": "off_office_server_rack",
       "position": {
-        "x": 23.5,
+        "x": 24.3,
         "y": 5.949999999999999,
         "z": -21.5
       },
@@ -12496,7 +14166,7 @@
       "material": "metal",
       "model": "off_office_server_rack",
       "position": {
-        "x": 23.5,
+        "x": 24.3,
         "y": 5.949999999999999,
         "z": -14.5
       },
@@ -12516,7 +14186,7 @@
       "material": "metal",
       "model": "off_office_server_rack",
       "position": {
-        "x": 25.5,
+        "x": 26.1,
         "y": 5.949999999999999,
         "z": -21.5
       },
@@ -12531,7 +14201,7 @@
       "material": "metal",
       "model": "off_office_server_rack",
       "position": {
-        "x": 25.5,
+        "x": 26.1,
         "y": 5.949999999999999,
         "z": -14.5
       },
@@ -12591,7 +14261,7 @@
       "material": "metal",
       "model": "off_office_printer",
       "position": {
-        "x": 14,
+        "x": 15.5,
         "y": 5.45,
         "z": -22.5
       },
@@ -12606,7 +14276,7 @@
       "material": "metal",
       "model": "off_office_printer",
       "position": {
-        "x": 17.5,
+        "x": 18.6,
         "y": 5.45,
         "z": -22.5
       },
@@ -12621,7 +14291,7 @@
       "material": "metal",
       "model": "off_office_printer",
       "position": {
-        "x": 14,
+        "x": 15.5,
         "y": 5.45,
         "z": -14
       },
@@ -12633,56 +14303,6 @@
       "size": {
         "x": 1.6,
         "y": 1.3,
-        "z": 0.85
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "off_filing_cabinet",
-      "position": {
-        "x": 11.8,
-        "y": 5.85,
-        "z": -22.8
-      },
-      "size": {
-        "x": 1.8,
-        "y": 2.1,
-        "z": 0.75
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "off_filing_cabinet",
-      "position": {
-        "x": 11.8,
-        "y": 5.85,
-        "z": -13.2
-      },
-      "rotation": {
-        "x": 0,
-        "y": 3.141592653589793,
-        "z": 0
-      },
-      "size": {
-        "x": 1.8,
-        "y": 2.1,
-        "z": 0.75
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "lab_classified_cabinet",
-      "position": {
-        "x": 19.2,
-        "y": 5.9,
-        "z": -22.8
-      },
-      "size": {
-        "x": 1.6,
-        "y": 2.2,
         "z": 0.85
       }
     },
@@ -14168,11 +15788,12 @@
       "walkable": false
     },
     {
+      "material": "container_graphite",
       "model": "crate",
       "position": {
-        "x": -8.6,
+        "x": 29.3,
         "y": 0.5,
-        "z": 14
+        "z": 29.3
       },
       "size": {
         "x": 1,
@@ -14181,11 +15802,12 @@
       }
     },
     {
+      "material": "container_graphite",
       "model": "crate",
       "position": {
-        "x": 8.6,
-        "y": 0.5,
-        "z": 14
+        "x": -29.3,
+        "y": 5.3,
+        "z": 7.3
       },
       "size": {
         "x": 1,
@@ -14194,89 +15816,26 @@
       }
     },
     {
+      "material": "container_graphite",
+      "model": "crate",
+      "position": {
+        "x": 29.3,
+        "y": 5.3,
+        "z": 7.3
+      },
+      "size": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      }
+    },
+    {
+      "material": "container_graphite",
       "model": "crate",
       "position": {
         "x": -23.2,
-        "y": 0.5,
-        "z": 17.5
-      },
-      "size": {
-        "x": 1,
-        "y": 1,
-        "z": 1
-      }
-    },
-    {
-      "model": "crate",
-      "position": {
-        "x": 15,
-        "y": 0.5,
-        "z": 9.2
-      },
-      "size": {
-        "x": 1,
-        "y": 1,
-        "z": 1
-      }
-    },
-    {
-      "model": "crate",
-      "position": {
-        "x": -21.2,
-        "y": 5.3,
-        "z": 5.8
-      },
-      "size": {
-        "x": 1,
-        "y": 1,
-        "z": 1
-      }
-    },
-    {
-      "model": "crate",
-      "position": {
-        "x": 21.2,
-        "y": 5.3,
-        "z": 5.8
-      },
-      "size": {
-        "x": 1,
-        "y": 1,
-        "z": 1
-      }
-    },
-    {
-      "model": "crate",
-      "position": {
-        "x": -20,
-        "y": 5.3,
-        "z": -14.2
-      },
-      "size": {
-        "x": 1,
-        "y": 1,
-        "z": 1
-      }
-    },
-    {
-      "model": "crate",
-      "position": {
-        "x": 17.5,
-        "y": 5.3,
-        "z": -14.2
-      },
-      "size": {
-        "x": 1,
-        "y": 1,
-        "z": 1
-      }
-    },
-    {
-      "model": "crate",
-      "position": {
-        "x": -13.5,
         "y": 10.1,
-        "z": -25
+        "z": -41.2
       },
       "size": {
         "x": 1,
@@ -14285,128 +15844,12 @@
       }
     },
     {
-      "model": "crate",
-      "position": {
-        "x": 13.5,
-        "y": 10.1,
-        "z": -25
-      },
-      "size": {
-        "x": 1,
-        "y": 1,
-        "z": 1
-      }
-    },
-    {
-      "model": "crate",
-      "position": {
-        "x": -14.5,
-        "y": 10.1,
-        "z": -35
-      },
-      "size": {
-        "x": 1,
-        "y": 1,
-        "z": 1
-      }
-    },
-    {
-      "model": "crate",
-      "position": {
-        "x": 13.8,
-        "y": 10.1,
-        "z": -38.5
-      },
-      "size": {
-        "x": 1,
-        "y": 1,
-        "z": 1
-      }
-    },
-    {
+      "material": "container_graphite",
       "model": "crate_small",
       "position": {
-        "x": -8.4,
-        "y": 0.25,
-        "z": 21.5
-      },
-      "size": {
-        "x": 0.5,
-        "y": 0.5,
-        "z": 0.5
-      }
-    },
-    {
-      "model": "crate_small",
-      "position": {
-        "x": 8.4,
-        "y": 0.25,
-        "z": 21.5
-      },
-      "size": {
-        "x": 0.5,
-        "y": 0.5,
-        "z": 0.5
-      }
-    },
-    {
-      "model": "crate_small",
-      "position": {
-        "x": -23.2,
-        "y": 0.25,
-        "z": 16.2
-      },
-      "size": {
-        "x": 0.5,
-        "y": 0.5,
-        "z": 0.5
-      }
-    },
-    {
-      "model": "crate_small",
-      "position": {
-        "x": 16,
-        "y": 0.25,
-        "z": 9.2
-      },
-      "size": {
-        "x": 0.5,
-        "y": 0.5,
-        "z": 0.5
-      }
-    },
-    {
-      "model": "crate_small",
-      "position": {
-        "x": -1.8,
-        "y": 0.25,
-        "z": -4.8
-      },
-      "size": {
-        "x": 0.5,
-        "y": 0.5,
-        "z": 0.5
-      }
-    },
-    {
-      "model": "crate_small",
-      "position": {
-        "x": 1.8,
-        "y": 0.25,
-        "z": -4.8
-      },
-      "size": {
-        "x": 0.5,
-        "y": 0.5,
-        "z": 0.5
-      }
-    },
-    {
-      "model": "crate_small",
-      "position": {
-        "x": -28.2,
+        "x": 29.4,
         "y": 5.05,
-        "z": 0
+        "z": 5.9
       },
       "size": {
         "x": 0.5,
@@ -14415,11 +15858,12 @@
       }
     },
     {
+      "material": "container_graphite",
       "model": "crate_small",
       "position": {
-        "x": 28.2,
+        "x": -29.4,
         "y": 5.05,
-        "z": 0
+        "z": 5.9
       },
       "size": {
         "x": 0.5,
@@ -14428,37 +15872,12 @@
       }
     },
     {
+      "material": "container_graphite",
       "model": "crate_small",
       "position": {
-        "x": -18,
-        "y": 5.05,
-        "z": -20.5
-      },
-      "size": {
-        "x": 0.5,
-        "y": 0.5,
-        "z": 0.5
-      }
-    },
-    {
-      "model": "crate_small",
-      "position": {
-        "x": 16,
-        "y": 5.05,
-        "z": -14.2
-      },
-      "size": {
-        "x": 0.5,
-        "y": 0.5,
-        "z": 0.5
-      }
-    },
-    {
-      "model": "crate_small",
-      "position": {
-        "x": -4.2,
+        "x": -21.8,
         "y": 9.85,
-        "z": -23.8
+        "z": -41.3
       },
       "size": {
         "x": 0.5,
@@ -14467,37 +15886,12 @@
       }
     },
     {
+      "material": "container_graphite",
       "model": "crate_small",
       "position": {
-        "x": 4.2,
+        "x": 21.8,
         "y": 9.85,
-        "z": -23.8
-      },
-      "size": {
-        "x": 0.5,
-        "y": 0.5,
-        "z": 0.5
-      }
-    },
-    {
-      "model": "crate_small",
-      "position": {
-        "x": -14.5,
-        "y": 9.85,
-        "z": -33.2
-      },
-      "size": {
-        "x": 0.5,
-        "y": 0.5,
-        "z": 0.5
-      }
-    },
-    {
-      "model": "crate_small",
-      "position": {
-        "x": 13.8,
-        "y": 9.85,
-        "z": -36.8
+        "z": -41.3
       },
       "size": {
         "x": 0.5,
@@ -18499,8 +19893,10 @@
   "lights": [
     {
       "color": "#fff1d6",
+      "cone": false,
       "floorY": 0,
-      "intensity": 15,
+      "groundGlow": false,
+      "intensity": 12,
       "position": {
         "x": -5,
         "y": 2.4,
@@ -18510,8 +19906,10 @@
     },
     {
       "color": "#ffae1a",
+      "cone": false,
       "floorY": 0,
-      "intensity": 15,
+      "groundGlow": false,
+      "intensity": 12,
       "position": {
         "x": 5,
         "y": 2.4,
@@ -18521,8 +19919,10 @@
     },
     {
       "color": "#fff1d6",
+      "cone": false,
       "floorY": 0,
-      "intensity": 16,
+      "groundGlow": false,
+      "intensity": 13,
       "position": {
         "x": -20,
         "y": 2.4,
@@ -18532,8 +19932,10 @@
     },
     {
       "color": "#3d7bff",
+      "cone": false,
       "floorY": 0,
-      "intensity": 16,
+      "groundGlow": false,
+      "intensity": 13,
       "position": {
         "x": -20,
         "y": 2.4,
@@ -18543,8 +19945,10 @@
     },
     {
       "color": "#fff1d6",
+      "cone": false,
       "floorY": 0,
-      "intensity": 15,
+      "groundGlow": false,
+      "intensity": 12,
       "position": {
         "x": -20,
         "y": 2.2,
@@ -18554,8 +19958,10 @@
     },
     {
       "color": "#fff1d6",
+      "cone": false,
       "floorY": 0,
-      "intensity": 15,
+      "groundGlow": false,
+      "intensity": 12,
       "position": {
         "x": 20,
         "y": 2.4,
@@ -18565,8 +19971,10 @@
     },
     {
       "color": "#3d7bff",
+      "cone": false,
       "floorY": 0,
-      "intensity": 15,
+      "groundGlow": false,
+      "intensity": 12,
       "position": {
         "x": 20,
         "y": 2.2,
@@ -18576,8 +19984,10 @@
     },
     {
       "color": "#fff1d6",
+      "cone": false,
       "floorY": 0,
-      "intensity": 18,
+      "groundGlow": false,
+      "intensity": 14,
       "position": {
         "x": 0,
         "y": 2.6,
@@ -18587,8 +19997,10 @@
     },
     {
       "color": "#ffae1a",
+      "cone": false,
       "floorY": 0,
-      "intensity": 15,
+      "groundGlow": false,
+      "intensity": 12,
       "position": {
         "x": 0,
         "y": 2.3,
@@ -18598,8 +20010,10 @@
     },
     {
       "color": "#fff1d6",
+      "cone": false,
       "floorY": 4.8,
-      "intensity": 16,
+      "groundGlow": false,
+      "intensity": 13,
       "position": {
         "x": -16,
         "y": 7.199999999999999,
@@ -18609,8 +20023,10 @@
     },
     {
       "color": "#3d7bff",
+      "cone": false,
       "floorY": 4.8,
-      "intensity": 15,
+      "groundGlow": false,
+      "intensity": 12,
       "position": {
         "x": -24,
         "y": 7.199999999999999,
@@ -18620,8 +20036,10 @@
     },
     {
       "color": "#fff1d6",
+      "cone": false,
       "floorY": 4.8,
-      "intensity": 16,
+      "groundGlow": false,
+      "intensity": 13,
       "position": {
         "x": 16,
         "y": 7.199999999999999,
@@ -18631,8 +20049,10 @@
     },
     {
       "color": "#8a5cff",
+      "cone": false,
       "floorY": 4.8,
-      "intensity": 15,
+      "groundGlow": false,
+      "intensity": 12,
       "position": {
         "x": 24,
         "y": 7.199999999999999,
@@ -18642,8 +20062,10 @@
     },
     {
       "color": "#ffae1a",
+      "cone": false,
       "floorY": 4.8,
-      "intensity": 15,
+      "groundGlow": false,
+      "intensity": 12,
       "position": {
         "x": -17,
         "y": 7,
@@ -18653,8 +20075,10 @@
     },
     {
       "color": "#6dff4a",
+      "cone": false,
       "floorY": 4.8,
-      "intensity": 14,
+      "groundGlow": false,
+      "intensity": 11,
       "position": {
         "x": -25,
         "y": 7,
@@ -18664,8 +20088,10 @@
     },
     {
       "color": "#fff1d6",
+      "cone": false,
       "floorY": 4.8,
-      "intensity": 15,
+      "groundGlow": false,
+      "intensity": 12,
       "position": {
         "x": 15,
         "y": 7,
@@ -18675,12 +20101,14 @@
     },
     {
       "color": "#3d7bff",
+      "cone": false,
       "flicker": {
         "pattern": "buzz",
         "strength": 0.2
       },
       "floorY": 4.8,
-      "intensity": 16,
+      "groundGlow": false,
+      "intensity": 13,
       "position": {
         "x": 24,
         "y": 7,
@@ -18690,8 +20118,10 @@
     },
     {
       "color": "#ffae1a",
+      "cone": false,
       "floorY": 4.8,
-      "intensity": 15,
+      "groundGlow": false,
+      "intensity": 12,
       "position": {
         "x": 0,
         "y": 7.199999999999999,
@@ -18701,8 +20131,10 @@
     },
     {
       "color": "#ffae1a",
+      "cone": false,
       "floorY": 9.6,
-      "intensity": 15,
+      "groundGlow": false,
+      "intensity": 12,
       "position": {
         "x": -17,
         "y": 12,
@@ -18712,8 +20144,10 @@
     },
     {
       "color": "#fff1d6",
+      "cone": false,
       "floorY": 9.6,
-      "intensity": 16,
+      "groundGlow": false,
+      "intensity": 13,
       "position": {
         "x": 0,
         "y": 12,
@@ -18723,8 +20157,10 @@
     },
     {
       "color": "#8a5cff",
+      "cone": false,
       "floorY": 9.6,
-      "intensity": 15,
+      "groundGlow": false,
+      "intensity": 12,
       "position": {
         "x": 17,
         "y": 12,
@@ -18734,8 +20170,10 @@
     },
     {
       "color": "#ffae1a",
+      "cone": false,
       "floorY": 9.6,
-      "intensity": 18,
+      "groundGlow": false,
+      "intensity": 14,
       "position": {
         "x": 0,
         "y": 12.1,
@@ -18745,8 +20183,10 @@
     },
     {
       "color": "#fff1d6",
+      "cone": false,
       "floorY": 9.6,
-      "intensity": 16,
+      "groundGlow": false,
+      "intensity": 13,
       "position": {
         "x": -16,
         "y": 12.1,
@@ -18756,8 +20196,10 @@
     },
     {
       "color": "#6dff4a",
+      "cone": false,
       "floorY": 9.6,
-      "intensity": 16,
+      "groundGlow": false,
+      "intensity": 13,
       "position": {
         "x": 0,
         "y": 11.899999999999999,
@@ -19341,8 +20783,8 @@
       "z": 7
     },
     {
-      "x": -4,
-      "z": -6
+      "x": 0,
+      "z": -4.6
     },
     {
       "x": 4,

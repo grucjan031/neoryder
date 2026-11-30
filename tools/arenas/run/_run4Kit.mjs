@@ -264,17 +264,10 @@ export function glassPartitionDoor(k, placer, x, y, z, turn = 0) {
       walkable: false,
     });
   }
-  box(
-    k,
-    x,
-    y + 3.4,
-    z,
-    odd ? 0.24 : 4.0,
-    0.4,
-    odd ? 4.0 : 0.24,
-    'metal',
-    { visible: false, walkable: false },
-  );
+  box(k, x, y + 3.4, z, odd ? 0.24 : 4.0, 0.4, odd ? 4.0 : 0.24, 'metal', {
+    visible: false,
+    walkable: false,
+  });
 }
 
 /**
@@ -361,15 +354,20 @@ export function glassFacade(
   openings = [],
 ) {
   // Tafla szkła `glass_clear` o grubości 0.16 m zapewnia przezierność na miasto, kolizję i oparcie dla mapAudit.
-  segmentedWall(k, axis, at, start, end, yBottom, yTop, MAT_GLASS, openings, 0.16);
+  segmentedWall(
+    k,
+    axis,
+    at,
+    start,
+    end,
+    yBottom,
+    yTop,
+    MAT_GLASS,
+    openings,
+    0.16,
+  );
   const yaw =
-    axis === 'x'
-      ? outwardSign < 0
-        ? 0
-        : PI
-      : outwardSign < 0
-        ? Q
-        : -Q;
+    axis === 'x' ? (outwardSign < 0 ? 0 : PI) : outwardSign < 0 ? Q : -Q;
   const gaps = openings.map(([a, b]) => [a, b]);
   for (const [s0, s1] of spans(start, end, gaps)) {
     const len = s1 - s0;
@@ -438,6 +436,55 @@ export function atriumGlassRail(k, axis, at, a, b, y) {
 }
 
 /**
+ * Zabudowa spodu biegu: pełne kolumny co 0.25 m (nieprzechodnie) od posadzki `base` do spodu rampy,
+ * bez ukośnego, ciemnego pustego klina i bez wiszących płyt.
+ */
+export function closeFlightUnderside(
+  k,
+  xCenter,
+  width,
+  yFrom,
+  zFrom,
+  yTo,
+  zTo,
+  base,
+  material = MAT_WOOD_SLAT,
+) {
+  const totalRun = Math.abs(zTo - zFrom);
+  const slope = (yTo - yFrom) / (zTo - zFrom);
+  const thickness = 0.4 * Math.hypot(1, slope);
+  const n = Math.ceil(totalRun / 0.25);
+  const dz = (zTo - zFrom) / n;
+  for (let i = 0; i < n; i++) {
+    const z0 = zFrom + dz * i,
+      z1 = z0 + dz;
+    const edgeLow = Math.min(
+      yFrom + slope * (z0 - zFrom),
+      yFrom + slope * (z1 - zFrom),
+    );
+    const top = edgeLow - thickness + 0.08;
+    if (top - base < 0.05) continue;
+    box(
+      k,
+      xCenter,
+      (top + base) / 2,
+      (z0 + z1) / 2,
+      width + 0.06,
+      top - base,
+      Math.abs(dz),
+      material,
+      { walkable: false },
+    );
+  }
+}
+
+/** Pełna bryła pod spocznikiem schodów od `base` do spodu płyty spocznika. */
+export function closeLandingUnderside(k, rect, y, base) {
+  if (y - SLAB - base < 0.05) return;
+  solid(k, rect, base, y - SLAB, MAT_WOOD_SLAT, { walkable: false });
+}
+
+/**
  * Reprezentacyjny bieg schodów w osi Z (`rotation.x`, nachylenie 25.64° <= 26.6°)
  * z bocznymi policzkami ze stali, listwami świetlnymi i poręczami z orzecha.
  * Poręcze są odsunięte na zewnątrz szerokości biegu i cofnięte o 0.45 m od progów.
@@ -451,6 +498,7 @@ export function stairFlightWithRails(
   yTo,
   zTo,
   ledMat = 'neon_amber',
+  base = null,
 ) {
   k.p.ramp({
     from: vec(xCenter, yFrom, zFrom),
@@ -458,6 +506,8 @@ export function stairFlightWithRails(
     width,
     material: 'tread_plate',
   });
+  if (base !== null)
+    closeFlightUnderside(k, xCenter, width, yFrom, zFrom, yTo, zTo, base);
   const z0 = Math.min(zFrom, zTo) + 0.45;
   const z1 = Math.max(zFrom, zTo) - 0.45;
   const run = z1 - z0;

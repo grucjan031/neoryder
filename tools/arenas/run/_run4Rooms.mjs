@@ -99,8 +99,6 @@ function buildRoomR1(k, p) {
   }
   p.prop('mall_directory', -2.15, 13.8, Y_L0, 0);
   p.prop('mall_directory', 2.15, 13.8, Y_L0, 0);
-  p.prop('off_filing_cabinet', -8.6, 11.0, Y_L0, 0);
-  p.prop('off_filing_cabinet', 8.6, 11.0, Y_L0, 0);
 
   // Detal architektoniczny ścian R1: pilastry (poza bramami Z ∈ [18,22] na W i Z ∈ [22,26] na E!), ciepłe listwy light_panel.
   for (const sx of [-1, 1]) {
@@ -182,8 +180,8 @@ function buildRoomR2(k, p) {
   // Przy zachodniej szklanej fasadzie (X = -28.8) i ścianie wschodniej (X = -10.8): donice i szafy na akta.
   for (const z of [-0.6, 5.5, 11.4, 17.5, 23.4, 28.4])
     p.prop('off_office_planter', -28.8, z, Y_L0, 1);
-  for (const z of [5.5, 8.5, 11.5, 14.5, 16.8, 24.5, 27.8])
-    p.prop('off_filing_cabinet', -10.8, z, Y_L0, -1);
+  // Szafy tylko tam, gdzie aleja przy ścianie ma >= 1.6 m (rząd biurek zostawia ~1.2 m).
+  p.prop('off_filing_cabinet', -10.8, 28.0, Y_L0, -1);
 
   // Tablice szklane i panele akustyczne na wschodniej ścianie działowej R2 (X = -10.2).
   deco(k, 'off_whiteboard_wall', -10.2, 1.05, 7.0, -Q);
@@ -269,13 +267,11 @@ function buildRoomR3(k, p) {
 
   p.prop('mall_kurogane_display', 28.6, 0.2, Y_L0, -1);
   p.prop('off_office_planter', 28.6, 4.8, Y_L0, -1);
-  p.prop('off_filing_cabinet', 28.9, 8.2, Y_L0, -1);
   p.prop('off_acoustic_wall_panel', 29.3, 11.2, Y_L0, -1);
   p.prop('off_office_planter', 25.8, 14.2, Y_L0, 0);
   p.prop('off_lounge_sofa', 28.6, 14.2, Y_L0, -1);
   p.prop('off_acoustic_wall_panel', 29.3, 17.2, Y_L0, -1);
   p.prop('mall_kurogane_display', 28.6, 20.2, Y_L0, -1);
-  p.prop('off_filing_cabinet', 28.9, 23.2, Y_L0, -1);
   p.prop('off_lounge_sofa', 25.8, 26.8, Y_L0, 2);
   p.prop('off_office_planter', 25.8, 28.4, Y_L0, 0);
 
@@ -341,10 +337,8 @@ function buildAtriumA0(k, p) {
   }
 
   // Obudowa pod pierwszym biegiem zachodnich schodów (Klatka #1).
+  // (zabudowę spodu biegów robi closeFlightUnderside w run4.mjs).
   p.reserve(R(-5.7, -2.3, -2.9, 2.1), Y_L0);
-  solid(k, R(-5.6, -2.4, -2.8, 2.0), Y_L0, 1.8, MAT_WOOD_SLAT, {
-    walkable: false,
-  });
 
   // Centralny pas komunikacyjny X ∈ [-1.55, +1.55] (szer. >= 3.1 m od drzwi windy Z = -12.2 do lobby Z = +10.0)
   // oraz herby KA na posadzce (0, 0, +2.0) i (0, 0, -7.0) pozostają w 100% odsłonięte.
@@ -360,16 +354,16 @@ function buildAtriumA0(k, p) {
   p.prop('off_office_planter', 2.4, -2.2, Y_L0, -1);
 
   // Wyspa Zieleni #1 (NW Atrium, między Klatką #1 a szybem windy): donica z sofami wokół i ławką.
-  p.prop('off_office_planter', -5.5, -12.8, Y_L0, 0);
-  p.prop('off_lounge_sofa', -5.5, -14.2, Y_L0, 2);
-  p.prop('off_lounge_sofa', -5.5, -11.4, Y_L0, 0);
-  p.prop('mall_bench', -5.5, -10.0, Y_L0, 0);
+  p.prop('off_office_planter', -4.6, -12.8, Y_L0, 0);
+  p.prop('off_lounge_sofa', -4.6, -14.2, Y_L0, 2);
+  p.prop('off_lounge_sofa', -4.6, -11.4, Y_L0, 0);
+  p.prop('mall_bench', -4.6, -10.0, Y_L0, 0);
 
   // Wyspa Zieleni #2 (NE Atrium, po wschodniej stronie szybu windy i herbu KA): donica z sofami wokół i ławką.
-  p.prop('off_office_planter', 5.8, -12.2, Y_L0, 0);
-  p.prop('off_lounge_sofa', 5.8, -13.6, Y_L0, 2);
-  p.prop('off_lounge_sofa', 5.8, -10.8, Y_L0, 0);
-  p.prop('mall_bench', 5.8, -9.4, Y_L0, 0);
+  p.prop('off_office_planter', 4.6, -12.2, Y_L0, 0);
+  p.prop('off_lounge_sofa', 4.6, -13.6, Y_L0, 2);
+  p.prop('off_lounge_sofa', 4.6, -10.8, Y_L0, 0);
+  p.prop('mall_bench', 4.6, -9.4, Y_L0, 0);
 
   // Wyspa Zieleni #3A (Wschodnie Atrium naprzeciw Klatki #1): donica z sofami wokół i ławką.
   p.prop('off_office_planter', 5.2, 0.8, Y_L0, 0);
@@ -385,29 +379,18 @@ function buildAtriumA0(k, p) {
   // Zachodnia część L0 przy tablicy „INFO” (`mall_directory`) i wzdłuż ściany zachodniej A0:
   // szafy na akta, ścianki akustyczne, donice i siedziska (z pełną drożnością bramy R2 Z ∈ [-1, +3] i Klatki #1).
   p.prop('mall_directory', -2.8, -9.2, Y_L0, 0);
-  p.prop('off_office_planter', -8.35, -14.12, Y_L0, 1);
-  for (const z of [-12.0, -9.7, -2.2, 4.2, 8.8])
-    p.prop('off_filing_cabinet', -9.25, z, Y_L0, 1);
-  for (const z of [-7.0, -4.4, 6.6])
-    p.prop('off_acoustic_wall_panel', -9.42, z, Y_L0, 1);
-  p.prop('mall_bench', -7.65, -7.6, Y_L0, 1);
-  p.prop('off_office_planter', -7.65, -5.0, Y_L0, 1);
+  // Zachodni brzeg A0 (X < -6.4, Z ∈ [-16, -3]) zajmują zabudowane spody klatek schodowych #1/#4.
+  p.prop('off_acoustic_wall_panel', -9.42, 6.6, Y_L0, 1);
   p.prop('off_lounge_sofa', -7.5, 6.8, Y_L0, 2);
   p.prop('off_office_planter', -7.5, 8.2, Y_L0, 0);
 
   // Wschodnia ściana i przeszklenie A0: donice, szafy na akta i ścianka akustyczna (poza bramą R3 Z ∈ [-1, +3]).
-  p.prop('off_office_planter', 8.6, -14.2, Y_L0, -1);
-  for (const z of [-11.2, -8.8, 7.2])
-    p.prop('off_filing_cabinet', 9.25, z, Y_L0, -1);
-  p.prop('off_acoustic_wall_panel', 9.42, -6.0, Y_L0, -1);
-  p.prop('off_office_planter', 8.6, -3.2, Y_L0, -1);
   p.prop('off_office_planter', 8.6, 4.6, Y_L0, -1);
 
   // Osłony na wysokości pasa (`waistDivider`) co ~6–8 m po obu bokach Atrium A0.
   waistDivider(k, p, -7.5, Y_L0, 5.3, 2.2, 0.32);
-  waistDivider(k, p, -5.5, Y_L0, -8.5, 2.2, 0.32);
+  waistDivider(k, p, -4.9, Y_L0, -8.6, 2.2, 0.32);
   waistDivider(k, p, 5.2, Y_L0, -3.8, 2.2, 0.32);
-  waistDivider(k, p, 6.8, Y_L0, -7.8, 2.0, 0.32);
 
   // Poziom L1 Atrium (y = 4.8 m): donice i ławki na Mostkach L1 oraz strefa wypoczynkowa w Północnej Galerii L1.
   p.prop('off_office_planter', -3.6, 6.5, Y_L1, 0);
@@ -485,8 +468,8 @@ function buildRoomR4(k, p) {
   p.prop('off_office_planter', -26.5, 6.4, Y_L1, 0);
   p.prop('off_office_planter', -13.5, 6.4, Y_L1, 0);
   p.prop('off_office_planter', -11.8, -5.5, Y_L1, 1);
+  p.prop('off_office_planter', -28.8, -9.5, Y_L1, 1);
   p.prop('off_filing_cabinet', -13.5, -10.8, Y_L1, 0);
-  p.prop('off_filing_cabinet', -26.8, -10.8, Y_L1, 0);
 
   deco(k, 'off_conf_screen_wall', -15.5, Y_L1 + 0.9, -11.8, 0);
   deco(k, 'off_whiteboard_wall', -25.0, Y_L1 + 1.05, -11.8, 0);
@@ -544,8 +527,8 @@ function buildRoomR5(k, p) {
   p.prop('off_office_planter', 23.5, 6.2, Y_L1, 0);
   p.prop('off_office_planter', 15.8, 6.2, Y_L1, 0);
   p.prop('off_office_planter', 11.8, -5.5, Y_L1, -1);
+  p.prop('off_office_planter', 28.8, -9.5, Y_L1, -1);
   p.prop('off_filing_cabinet', 13.5, -10.8, Y_L1, 0);
-  p.prop('off_filing_cabinet', 26.8, -10.8, Y_L1, 0);
 
   deco(k, 'off_conf_screen_wall', 15.5, Y_L1 + 0.9, -11.8, 0);
   deco(k, 'off_whiteboard_wall', 25.0, Y_L1 + 1.05, -11.8, 0);
@@ -602,7 +585,7 @@ function buildRoomR6(k, p) {
 function buildRoomR7(k, p) {
   // Wschodnia sekcja serwerowa (X ∈ [20, 29]): dwa rzędy po 3 szafy `off_office_server_rack`
   // wokół pola wyładowań UPS `office-ups-overload` (23.5, 5.8, -18.0).
-  for (const x of [21.5, 23.5, 25.5]) {
+  for (const x of [22.5, 24.3, 26.1]) {
     p.prop('off_office_server_rack', x, -21.5, Y_L1, 0);
     p.prop('off_office_server_rack', x, -14.5, Y_L1, 2);
   }
@@ -610,12 +593,9 @@ function buildRoomR7(k, p) {
   p.prop('off_office_server_rack', 28.2, -17.5, Y_L1, -1);
 
   // Zachodnia sekcja reprografii i druku (X ∈ [11.5, 19], poza spawnem (16, 4.8, -18)).
-  p.prop('off_office_printer', 14.0, -22.5, Y_L1, 0);
-  p.prop('off_office_printer', 17.5, -22.5, Y_L1, 0);
-  p.prop('off_office_printer', 14.0, -14.0, Y_L1, 2);
-  p.prop('off_filing_cabinet', 11.8, -22.8, Y_L1, 0);
-  p.prop('off_filing_cabinet', 11.8, -13.2, Y_L1, 2);
-  p.prop('lab_classified_cabinet', 19.2, -22.8, Y_L1, 0);
+  p.prop('off_office_printer', 15.5, -22.5, Y_L1, 0);
+  p.prop('off_office_printer', 18.6, -22.5, Y_L1, 0);
+  p.prop('off_office_printer', 15.5, -14.0, Y_L1, 2);
   waistDivider(k, p, 19.0, Y_L1, -17.5, 0.32, 2.6);
 
   // Klimatyzatory precyzyjne i kratki wentylacyjne wyłącznie w Serwerowni R7 (§4.3.A).

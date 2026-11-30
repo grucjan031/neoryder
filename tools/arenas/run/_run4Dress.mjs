@@ -42,7 +42,7 @@ export const SPAWNS = [
   [-18, Y_L0, 1], // 3: R2 Openspace — północ
   [16, Y_L0, 21], // 4: R3 Korytarz Panoramowy — południe
   [25, Y_L0, 7], // 5: R3 Korytarz Panoramowy — przy oknie E
-  [-4, Y_L0, -6], // 6: A0 Atrium — przed szybem windy L0 (lewa)
+  [0, Y_L0, -4.6], // 6: A0 Atrium — przed szybem windy L0 (lewa, poza zabudową klatki #1)
   [4, Y_L0, -6], // 7: A0 Atrium — prawa strona szybu windy L0
   // Piętro 61 (6)
   [-18, Y_L1, 4], // 8: R4 Sala Konferencyjna „Aegis” — S
@@ -59,61 +59,42 @@ export const SPAWNS = [
   [6, Y_L2, -38], // 18: R10 Gabinet Zarządu — przed exit
 ];
 
-/** Skrzynie zniszczalne `crate` i dynamiczne `crate_small` (do Chwytu Rezonansem) na wszystkich 3 piętrach. */
+/**
+ * Skrzynie zniszczalne `crate` i dynamiczne `crate_small` (do Chwytu Rezonansem).
+ * Stoją wyłącznie w narożnikach i pod ścianami (poza przejściami), w ciemnym materiale container_graphite.
+ */
 function crates(k, p) {
   const big = [
-    // Piętro 60 (L0): R1, R2, R3
-    [-8.6, Y_L0, 14.0],
-    [8.6, Y_L0, 14.0],
-    [-23.2, Y_L0, 17.5],
-    [15.0, Y_L0, 9.2],
-    // Piętro 61 (L1): R4, R5, R6, R7
-    [-21.2, Y_L1, 5.8],
-    [21.2, Y_L1, 5.8],
-    [-20.0, Y_L1, -14.2],
-    [17.5, Y_L1, -14.2],
-    // Piętro 62 (L2): R8, R9, R10
-    [-13.5, Y_L2, -25.0],
-    [13.5, Y_L2, -25.0],
-    [-14.5, Y_L2, -35.0],
-    [13.8, Y_L2, -38.5],
+    [29.3, Y_L0, 29.3],
+    [-29.3, Y_L1, 7.3],
+    [29.3, Y_L1, 7.3],
+    [-23.2, Y_L2, -41.2],
   ];
-  for (const [x, y, z] of big) {
-    p.reserve(R(x - 0.5, x + 0.5, z - 0.5, z + 0.5), y);
-    k.arena.block({
-      position: vec(x, y + 0.5, z),
-      size: vec(1, 1, 1),
-      model: 'crate',
-    });
-  }
-
   const small = [
-    // Piętro 60 (L0)
-    [-8.4, Y_L0, 21.5],
-    [8.4, Y_L0, 21.5],
-    [-23.2, Y_L0, 16.2],
-    [16.0, Y_L0, 9.2],
-    [-1.8, Y_L0, -4.8],
-    [1.8, Y_L0, -4.8],
-    // Piętro 61 (L1)
-    [-28.2, Y_L1, 0.0],
-    [28.2, Y_L1, 0.0],
-    [-18.0, Y_L1, -20.5],
-    [16.0, Y_L1, -14.2],
-    // Piętro 62 (L2)
-    [-4.2, Y_L2, -23.8],
-    [4.2, Y_L2, -23.8],
-    [-14.5, Y_L2, -33.2],
-    [13.8, Y_L2, -36.8],
+    [29.4, Y_L1, 5.9],
+    [-29.4, Y_L1, 5.9],
+    [-21.8, Y_L2, -41.3],
+    [21.8, Y_L2, -41.3],
   ];
-  for (const [x, y, z] of small) {
-    p.reserve(R(x - 0.25, x + 0.25, z - 0.25, z + 0.25), y);
-    k.arena.block({
-      position: vec(x, y + 0.25, z),
-      size: vec(0.5, 0.5, 0.5),
-      model: 'crate_small',
-    });
-  }
+  const place = (list, size, model) => {
+    for (const [x, y, z] of list) {
+      const half = size / 2;
+      if (!p.free(x, z, y, half + 0.3)) {
+        throw new Error(
+          `Skrzynia ${model} (${x}, ${y}, ${z}) zajmuje przejście.`,
+        );
+      }
+      p.reserve(R(x - half, x + half, z - half, z + half), y);
+      k.arena.block({
+        position: vec(x, y + half, z),
+        size: vec(size, size, size),
+        model,
+        material: 'container_graphite',
+      });
+    }
+  };
+  place(big, 1, 'crate');
+  place(small, 0.5, 'crate_small');
 }
 
 /** 4 zagrożenia środowiskowe (§5.2 docs/maps/run4.md) na Piętrach 60, 61 i 62. */
@@ -355,50 +336,57 @@ function signage(k) {
  *   kule/łzy bloomu pod stropem w `01-spawn` i `07-corner-se`!
  */
 function lights(k) {
+  // Bez stożków i bez plam `groundGlow` na posadzce (jasne elipsy/kule przy kamerze); słabsze, by nie przepalać stropów.
+  const light = (x, y, z, color, intensity, range, opts = {}) =>
+    k.light(x, y, z, color, Math.round(intensity * 0.8), range, {
+      ...opts,
+      cone: false,
+      groundGlow: false,
+    });
   // --- PIĘTRO 60 (L0, 9 źródeł, y = 2.4 m — 2.4 m poniżej stropu 4.8 m) ---
   // R1 Lobby Główne (2 — odsunięte na boki stref oczekiwania, poza centralną osią strzałki!)
-  k.light(-5.0, Y_L0 + 2.4, 20.5, C.warm, 15, 15, { floorY: Y_L0 });
-  k.light(5.0, Y_L0 + 2.4, 15.0, C.amber, 15, 15, { floorY: Y_L0 });
+  light(-5.0, Y_L0 + 2.4, 20.5, C.warm, 15, 15, { floorY: Y_L0 });
+  light(5.0, Y_L0 + 2.4, 15.0, C.amber, 15, 15, { floorY: Y_L0 });
   // R2 Wielki Openspace (3)
-  k.light(-20.0, Y_L0 + 2.4, 23.0, C.warm, 16, 15, { floorY: Y_L0 });
-  k.light(-20.0, Y_L0 + 2.4, 13.0, C.blue, 16, 15, { floorY: Y_L0 });
-  k.light(-20.0, Y_L0 + 2.2, 3.0, C.warm, 15, 14, { floorY: Y_L0 });
+  light(-20.0, Y_L0 + 2.4, 23.0, C.warm, 16, 15, { floorY: Y_L0 });
+  light(-20.0, Y_L0 + 2.4, 13.0, C.blue, 16, 15, { floorY: Y_L0 });
+  light(-20.0, Y_L0 + 2.2, 3.0, C.warm, 15, 14, { floorY: Y_L0 });
   // R3 Korytarz Panoramowy (2 — obniżone z 4.35 do 2.4 m i stłumione do 15, zero kuli bloomu w 07-corner-se!)
-  k.light(20.0, Y_L0 + 2.4, 21.0, C.warm, 15, 15, { floorY: Y_L0 });
-  k.light(20.0, Y_L0 + 2.2, 7.0, C.blue, 15, 14, { floorY: Y_L0 });
+  light(20.0, Y_L0 + 2.4, 21.0, C.warm, 15, 15, { floorY: Y_L0 });
+  light(20.0, Y_L0 + 2.2, 7.0, C.blue, 15, 14, { floorY: Y_L0 });
   // A0 Atrium Parter (2)
-  k.light(0, Y_L0 + 2.6, 2.0, C.warm, 18, 16, { floorY: Y_L0 });
-  k.light(0, Y_L0 + 2.3, -10.0, C.amber, 15, 14, { floorY: Y_L0 });
+  light(0, Y_L0 + 2.6, 2.0, C.warm, 18, 16, { floorY: Y_L0 });
+  light(0, Y_L0 + 2.3, -10.0, C.amber, 15, 14, { floorY: Y_L0 });
 
   // --- PIĘTRO 61 (L1, 9 źródeł, y = Y_L1 + 2.4 m = 7.2 m — 2.0..2.4 m poniżej stropu) ---
   // R4 Sala Konferencyjna „Aegis” (2)
-  k.light(-16.0, Y_L1 + 2.4, -3.5, C.warm, 16, 15, { floorY: Y_L1 });
-  k.light(-24.0, Y_L1 + 2.4, -2.0, C.blue, 15, 14, { floorY: Y_L1 });
+  light(-16.0, Y_L1 + 2.4, -3.5, C.warm, 16, 15, { floorY: Y_L1 });
+  light(-24.0, Y_L1 + 2.4, -2.0, C.blue, 15, 14, { floorY: Y_L1 });
   // R5 Sala Konferencyjna „Vanguard” (2)
-  k.light(16.0, Y_L1 + 2.4, -3.5, C.warm, 16, 15, { floorY: Y_L1 });
-  k.light(24.0, Y_L1 + 2.4, -2.0, C.violet, 15, 14, { floorY: Y_L1 });
+  light(16.0, Y_L1 + 2.4, -3.5, C.warm, 16, 15, { floorY: Y_L1 });
+  light(24.0, Y_L1 + 2.4, -2.0, C.violet, 15, 14, { floorY: Y_L1 });
   // R6 Kuchnia „Sky Lounge” (2)
-  k.light(-17.0, Y_L1 + 2.2, -18.0, C.amber, 15, 13, { floorY: Y_L1 });
-  k.light(-25.0, Y_L1 + 2.2, -18.0, C.green, 14, 12, { floorY: Y_L1 });
+  light(-17.0, Y_L1 + 2.2, -18.0, C.amber, 15, 13, { floorY: Y_L1 });
+  light(-25.0, Y_L1 + 2.2, -18.0, C.green, 14, 12, { floorY: Y_L1 });
   // R7 Serwerownia i Drukarnia (2)
-  k.light(15.0, Y_L1 + 2.2, -18.0, C.warm, 15, 13, { floorY: Y_L1 });
-  k.light(24.0, Y_L1 + 2.2, -18.0, C.blue, 16, 13, {
+  light(15.0, Y_L1 + 2.2, -18.0, C.warm, 15, 13, { floorY: Y_L1 });
+  light(24.0, Y_L1 + 2.2, -18.0, C.blue, 16, 13, {
     floorY: Y_L1,
     flicker: { pattern: 'buzz', strength: 0.2 },
   });
   // A0 Mostek Windy L1 (1)
-  k.light(0, Y_L1 + 2.4, -10.0, C.amber, 15, 14, { floorY: Y_L1 });
+  light(0, Y_L1 + 2.4, -10.0, C.amber, 15, 14, { floorY: Y_L1 });
 
   // --- PIĘTRO 62 (L2, 6 źródeł, y = Y_L2 + 2.4 m = 12.0 m — 2.4..2.8 m poniżej stropu) ---
   // R8 Szklane Gabinety W (1)
-  k.light(-17.0, Y_L2 + 2.4, -22.0, C.amber, 15, 13, { floorY: Y_L2 });
+  light(-17.0, Y_L2 + 2.4, -22.0, C.amber, 15, 13, { floorY: Y_L2 });
   // R9 Foyer Zarządu i Szklane Gabinety E (2)
-  k.light(0, Y_L2 + 2.4, -20.0, C.warm, 16, 14, { floorY: Y_L2 });
-  k.light(17.0, Y_L2 + 2.4, -22.0, C.violet, 15, 13, { floorY: Y_L2 });
+  light(0, Y_L2 + 2.4, -20.0, C.warm, 16, 14, { floorY: Y_L2 });
+  light(17.0, Y_L2 + 2.4, -22.0, C.violet, 15, 13, { floorY: Y_L2 });
   // R10 Gabinet Zarządu „Penthouse” (3)
-  k.light(0, Y_L2 + 2.5, -35.0, C.amber, 18, 16, { floorY: Y_L2 });
-  k.light(-16.0, Y_L2 + 2.5, -35.0, C.warm, 16, 14, { floorY: Y_L2 });
-  k.light(0, Y_L2 + 2.3, -40.5, C.green, 16, 14, { floorY: Y_L2 });
+  light(0, Y_L2 + 2.5, -35.0, C.amber, 18, 16, { floorY: Y_L2 });
+  light(-16.0, Y_L2 + 2.5, -35.0, C.warm, 16, 14, { floorY: Y_L2 });
+  light(0, Y_L2 + 2.3, -40.5, C.green, 16, 14, { floorY: Y_L2 });
 }
 
 export function dress(k, placer) {
