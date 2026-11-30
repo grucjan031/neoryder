@@ -19,6 +19,7 @@ const M1 = 'm01-maszty';
 const M3 = 'm03-list-przewozowy';
 const M6 = 'm06-odlewnia';
 const M14 = 'm14-palacz';
+const M16 = 'm16-sala-monitorow';
 const layout = loadHubLayout(hideoutData);
 const texts = loadNpcTexts(npcTextData, layout.npcs);
 
@@ -81,7 +82,9 @@ it('id misji w polach kampanii istnieją w danych misji', () => {
 
 it('dane kryjówki mają wpisy dla misji dema i odejścia Tomasza po M14', () => {
   const ids = new Set(collectCampaignMissionIds(layout, texts));
-  expect([...ids].sort()).toEqual([M1, M3, M6, M14, 'm15-kamienna'].sort());
+  expect([...ids].sort()).toEqual(
+    [M1, M3, M6, M14, 'm15-kamienna', M16].sort(),
+  );
   const react = (mission: string): number =>
     texts.npcs.filter((npc) => npc.reactions?.afterMission?.[mission]).length;
   expect(react(M1)).toBeGreaterThanOrEqual(4);
@@ -243,6 +246,29 @@ it('afterMission bez victory też kwalifikuje NPC do reakcji', () => {
     l.playerSpawn,
   );
   expect(plain.isPending('kid')).toBe(false);
+});
+
+it('pokazuje plany, odliczanie i kwestie Bajta oraz Wolan po powrocie z Sali', () => {
+  for (const cleared of [false, true]) {
+    const completed = new Set(['m15-kamienna', ...(cleared ? [M16] : [])]);
+    const hub = applyHubCampaign(layout, completed);
+    expect(hub.neonTexts?.some((n) => n.text === 'CHÓR: 3 DNI')).toBe(cleared);
+    expect(
+      hub.decor?.some(
+        (d) => d.after === M16 && d.model === 'lab_briefing_holotable',
+      ),
+    ).toBe(cleared);
+    for (const id of ['bajt', 'wolan']) {
+      const lines = texts.npcs
+        .find((n) => n.id === id)!
+        .campaignLines!.find((c) => c.after === M16)!.lines;
+      const available = applyCampaignTexts(texts, completed).npcs.find(
+        (n) => n.id === id,
+      )!.lines;
+      expect(lines.length).toBeGreaterThan(0);
+      expect(lines.every((line) => available.includes(line))).toBe(cleared);
+    }
+  }
 });
 
 it('po każdym etapie kampanii rozmowy prowadzą tylko obecni NPC', () => {

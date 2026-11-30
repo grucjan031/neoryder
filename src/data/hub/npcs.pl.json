@@ -107,6 +107,12 @@
           "lines": [
             "Lista przekazanych ma kilkaset nazwisk. Sprawdzam każdy numer partii. Proszę nie przeszkadzać."
           ]
+        },
+        {
+          "after": "m16-sala-monitorow",
+          "lines": [
+            "Tutaj zbiegają się trzy linie. Wyłączymy jedną, a jej obciążenie przejmą dwie pozostałe."
+          ]
         }
       ]
     },
@@ -236,6 +242,12 @@
           "after": "m06-odlewnia",
           "lines": [
             "Zrzut z Odlewni jest trzy razy większy niż mój dysk. Kontrakty Helixy, kamertony, Akord. Mam lekturę do końca zimy."
+          ]
+        },
+        {
+          "after": "m16-sala-monitorow",
+          "lines": [
+            "Marta zostawiła mój fotel przy oknie. A ja nawet nie zapytałem, co zrobi za trzy dni."
           ]
         }
       ]
