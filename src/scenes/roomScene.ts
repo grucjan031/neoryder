@@ -200,6 +200,8 @@ export type RoomCombatState = Pick<
 >;
 
 export interface RoomSceneOptions {
+  /** Host Chóru tworzy nieruchomy tłum z układu i steruje atakami zsynchronizowanych jednostek. */
+  chorus?: Pick<EnemyDependencies, 'attackGate' | 'onAttackStart'>;
   node?: MapNode;
   staticCellSize?: number;
   /** Budżet trójkątów grupy statyki (jak `tuning.arena.batchTriangleBudget`); bez niego stała siatka `staticCellSize`. */
@@ -594,6 +596,7 @@ export class RoomScene implements Scene {
             : this.health.dead
               ? null
               : { id: playerId, ...this.player.getState() },
+        ...this.options.chorus,
         // Każdy wróg wybiera cel z drużyny gracza; bez sojuszników to nadal gracz.
         getTargetFor: (enemy) => {
           if (this.passiveEncounter) return null;
@@ -655,7 +658,7 @@ export class RoomScene implements Scene {
         return list;
       },
     });
-    if (this.layout.civilians?.length)
+    if (!this.options.chorus && this.layout.civilians?.length)
       this.civilians = new CivilianPopulation(
         {
           ctx,
