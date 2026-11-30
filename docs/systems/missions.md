@@ -65,6 +65,10 @@ M09, a `loadMissionDefinitions` odrzuca nieznane wymagania, dlatego tymczasowo
 M10 wymaga `m07-nocny-dyzur`. Po scaleniu M09 zmienić wymaganie w generatorze,
 wygenerować JSON i zmienić asercję w `missionM10Level.test.ts`.
 
+Opcjonalne `defend.progressLabel` i `defend.pausedLabel` zmieniają podpis paska
+postępu w HUD (domyślnie „Transfer”); M15 ma „Ewakuacja kamertonów” i
+„Czyszczenie terminala”.
+
 Opcjonalne `defend.checkpoints` to ściśle rosnące ułamki (0, 1). M10 ma `[0.5]`:
 odejście cofa do 0 lub 50%, zachowując podłączenie. Bez pola stare misje tylko
 pauzują. Powtórzone progi wysyłają ten sam klucz fali; host nie powiela aktywnego
@@ -414,3 +418,11 @@ M13 wyświetla planszę aktu III. M14 otwiera się po „Kamertonie”. Przekaź
 Impuls na rozjeździe uruchamia dwie fale zasadzki. Po ich odparciu przychodzi dowódca z eskortą. Od śmierci dowódcy gracz ma 20 s na podniesienie tabletu i 10 s na zdobycie dodatkowego Rdzenia. Zegar zatrzymuje się po przejęciu. Pierwsze ukończenie daje 145 Danych i 2 Rdzenie. Tomasz opuszcza peron B. Symulacja ucieczki dowódcy pozostaje w backlogu.
 
 Do sprawdzenia na scenie `?scene=mission&mission=m14-palacz&debug=1` służą `tablet status`, `tablet drop` i `tablet wipe <s>`. Ostatnia komenda ustawia czas pozostały do wyczyszczenia.
+
+### M15 — Kamienna
+
+Po „Palaczu” tablica otwiera obronę stacji. Obecność przy schodach przez 75 s pozwala ewakuować kamertony. Obecność przy terminalu przez 35 s pozwala Bajtowi spalić dyski. Opuszczenie którejkolwiek strefy wstrzymuje jej zegar. Ładunek w odnodze daje dodatkowy Rdzeń, a każda z dwóch skrzyń w wagonie 10 Danych. Premie zamykają się wraz z końcem odpowiedniego etapu.
+
+Terminal Bajta pokazuje procent wytrzymałości. Przy połowie HP Bajt ostrzega przez radio. Zniszczenie terminalu ponawia etap łączności. Każda próba zaczyna się z pełnym HP terminalu i od nowa odlicza obronę. Końcowa wysokość wody pochodzi z `floodFinale.surfaceY` poziomu.
+
+Wybicie oddziału ekstrakcyjnego lub upływ 60 s uruchamia odliczanie zastawki. Po 90 s ustają posiłki, woda odcina tunele i po czterech sekundach można opuścić stację szybem. Zapis obejmuje zalanie. Pierwsze ukończenie daje 155 Danych i 2 Rdzenie. Na scenie `?scene=mission&mission=m15-kamienna&debug=1` komenda `mission stage <1-4>` rozpoczyna wskazany etap, a `flood now` przyspiesza otwarcie czynnej zastawki.

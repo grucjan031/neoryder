@@ -160,6 +160,29 @@ export function analyzeAct(
                     : `strefa po ${e.after.id}`
                   : 'strefa';
           const wave = levelWaves.get(e.wave)!;
+          const limit = level.maxAlive ?? tuning.level.maxAlive;
+          const measured = measureWave(wave, limit, balance, settings);
+          const clock = m.countdown;
+          if (e.repeatUntil && clock?.completeOnExpiry === e.repeatUntil) {
+            // Ekspozycja w oknie przetrwania: po pierwszych grupach pozostały czas zajmuje ostatni skład.
+            const turns = wave.waves.map((turn) =>
+              measureWave({ ...wave, waves: [turn] }, limit, balance, settings),
+            );
+            measured.pressure = measured.times.map((_, path) => {
+              let remaining = Math.max(0, clock.limitS - wave.firstBreakS);
+              let pressure = 0;
+              for (const [index, turn] of turns.entries()) {
+                const duration = turn.times[path]!;
+                const exposure =
+                  index === turns.length - 1
+                    ? remaining
+                    : Math.min(remaining, duration);
+                pressure += (turn.pressure[path]! * exposure) / duration;
+                remaining -= exposure;
+              }
+              return pressure;
+            });
+          }
           return {
             id: e.id,
             wave: e.wave,
@@ -167,12 +190,7 @@ export function analyzeAct(
             sectionId: level.sections[section]!.id,
             trigger,
             waveLimit: wave.maxAlive,
-            ...measureWave(
-              wave,
-              level.maxAlive ?? tuning.level.maxAlive,
-              balance,
-              settings,
-            ),
+            ...measured,
           };
         })
         .sort((a, b) => a.section - b.section);

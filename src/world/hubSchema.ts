@@ -8,6 +8,7 @@ import {
   decorSchema,
   dressingFields,
   flickerSchema,
+  setPieceSchema,
 } from './dressingSchema';
 import {
   distanceToBlockXZ,
@@ -303,6 +304,7 @@ export type HubNpcDef = z.infer<typeof hubNpcSchema>;
 
 /** Płomień w beczce: skrzyżowane płaszczyzny z poświatą (czysto kosmetyczne). */
 export const hubFireSchema = z.object({
+  ...campaignGateFields,
   position: vec3Schema,
   size: positive.optional(),
 });
@@ -376,6 +378,30 @@ export type HubDecorDef = z.infer<typeof hubDecorSchema>;
 export const hubLayoutSchema = z
   .object({
     ...dressingFields,
+    setPieces: z
+      .array(
+        z
+          .object({ ...campaignGateFields })
+          .passthrough()
+          .transform(({ after, until, ...piece }, ctx) => {
+            const parsed = setPieceSchema.safeParse(piece);
+            if (!parsed.success) {
+              for (const issue of parsed.error.issues)
+                ctx.addIssue({
+                  code: 'custom',
+                  path: issue.path,
+                  message: issue.message,
+                });
+              return z.NEVER;
+            }
+            return {
+              ...parsed.data,
+              ...(after && { after }),
+              ...(until && { until }),
+            };
+          }),
+      )
+      .optional(),
     id: z.string().min(1),
     name: z.string().min(1),
     playerSpawn: vec3Schema,

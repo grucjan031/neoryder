@@ -549,3 +549,7 @@ Od śluzy przez magazyn i trzy skrzydła prowadzi trasa do hali 36 × 36 m oraz 
 Kanał prowadzi pod mostem na plac przepompowni. Do kładki A prowadzi dziesięć stopni po 24 cm. Za łącznikiem i suchą nastawnią otwiera się węzeł 40 × 32 m z czterema kontenerami, dwiema parami szyn i suwnicą nr 4. Na południowym skraju placu piętnaście stopni prowadzi na kładkę snajpera 3,6 m nad torami. Checkpoint po walce obejmuje cały węzeł. Przejście przez blokadę i schody prowadzi na Kamienną.
 
 Poziom korzysta z profilu `drizzleWind` i stref osłoniętych przed deszczem. Trasę, rozmieszczenie fal i dialogi ze scenariusza odtwarza `node tools/levels/buildM14.mjs`.
+
+### M15 — Węzeł Kamienna
+
+`node tools/levels/buildM15.mjs` nakłada obronę na układ kryjówki po M14. Wejście do magazynu jest po stronie peronu 1, pod północną galerią przy x = −22. Z torów prowadzi do niego peron. Z obu krańców północnej galerii schody prowadzą na poziom szybu na wysokości 5,5 m. Natarcie korzysta ze wschodniego tunelu, kładki i zachodniej barykady. Tafla obejmuje tory i oba portale do krawędzi peronów.

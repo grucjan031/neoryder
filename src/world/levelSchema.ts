@@ -45,12 +45,31 @@ export const levelSchema = z
   .object(roomSchema.shape)
   .omit({ doors: true, bossEnemy: true, puzzle: true })
   .extend({
+    floodFinale: z
+      .object({
+        objective: id,
+        surfaceY: z.number().finite(),
+        position: vec3Schema,
+        size: z.object({ x: z.number().positive(), z: z.number().positive() }),
+      })
+      .refine((b) => b.surfaceY > b.position.y, 'Tafla musi leżeć powyżej dna')
+      .optional(),
     objectiveOrder: z.array(id).min(1),
     objectivePositions: z.record(id, vec3Schema),
     debrisAnchors: z.array(vec3Schema).optional(),
     continuousLasers: z.array(id).optional(),
     radioZones: z.array(z.object({ id, zone: levelZoneSchema })).optional(),
-    terminalMessage: z.object({ position: vec3Schema, text: id }).optional(),
+    terminalMessage: z
+      .object({
+        position: vec3Schema,
+        text: id,
+        color: z
+          .string()
+          .regex(/^#[0-9a-f]{6}$/i)
+          .optional(),
+        yawDeg: z.number().finite().optional(),
+      })
+      .optional(),
     /** Dodatkowy warunek celu, np. osłona musi zginąć przed zabraniem karty. */
     objectiveAfter: z
       .record(id, z.object({ kind: z.literal('encounter'), id }))
@@ -112,6 +131,9 @@ export const levelSchema = z
         deployment: z.record(id, z.array(vec3Schema).nonempty()).optional(),
         after: dependency.optional(),
         reinforcementFor: id.optional(),
+        repeatUntil: id.optional(),
+        untilObjective: id.optional(),
+        hackerTarget: id.optional(),
         /** Spotkanie z bossem: jego ukończenie kończy wskazany cel `killBoss`. */
         bossFor: id.optional(),
       }),
@@ -223,7 +245,22 @@ export const levelSchema = z
           path: ['objectivePositions'],
           message: `Brak pozycji celu: ${objective}`,
         });
+    if (
+      level.floodFinale &&
+      !level.objectiveOrder.includes(level.floodFinale.objective)
+    )
+      ctx.addIssue({ code: 'custom', message: 'Nieznany cel zalania.' });
     for (const encounter of level.encounters) {
+      for (const target of [
+        encounter.repeatUntil,
+        encounter.untilObjective,
+        encounter.hackerTarget,
+      ])
+        if (target && !level.objectiveOrder.includes(target))
+          ctx.addIssue({
+            code: 'custom',
+            message: 'Nieznany cel spotkania: ' + target,
+          });
       for (const patrol of encounter.stealth?.patrols ?? [])
         if (
           patrol.points.some((point) => !insideLevelZone(point, encounter.zone))

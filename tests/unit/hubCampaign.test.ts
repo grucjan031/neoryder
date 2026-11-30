@@ -22,6 +22,39 @@ const M14 = 'm14-palacz';
 const layout = loadHubLayout(hideoutData);
 const texts = loadNpcTexts(npcTextData, layout.npcs);
 
+it('po zalaniu zostają woda, wyłamane drzwi i dwa pozostałe ognie', () => {
+  const before = applyHubCampaign(layout, new Set([M14]));
+  const after = applyHubCampaign(layout, new Set([M14, 'm15-kamienna']));
+  expect(after.fires).toEqual(
+    before.fires!.filter((f) => f.position.z !== 21.5),
+  );
+  expect(
+    after.setPieces!.filter((p) => p.kind === 'waterSurface'),
+  ).toHaveLength(2);
+  expect(
+    before.setPieces!.filter((p) => p.kind === 'waterSurface'),
+  ).toHaveLength(1);
+  expect(after.decor!.find((d) => d.after === 'm15-kamienna')?.model).toBe(
+    'city_door',
+  );
+  const m15 = 'm15-kamienna';
+  expect(before.fires!.some((f) => f.until === m15)).toBe(true);
+  expect(after.fires!.some((f) => f.until === m15)).toBe(false);
+  expect(before.decor!.some((d) => d.after === m15)).toBe(false);
+  const water = (hub: typeof layout) =>
+    hub.setPieces!.find((p) => p.after === m15 && p.kind === 'waterSurface');
+  expect(water(before)).toBeUndefined();
+  expect(water(after)?.position.y).toBe(-0.12);
+  const line =
+    'Mam jego kłódkę. Wolałabym mieć klucz i słyszeć, jak z drugiej strony narzeka na zamek.';
+  const mira = (completed: string[]) =>
+    applyCampaignTexts(texts, new Set(completed)).npcs.find(
+      (n) => n.id === 'mira',
+    )!.lines;
+  expect(mira([M14])).not.toContain(line);
+  expect(mira([M14, m15])).toContain(line);
+});
+
 it('campaignVisible respektuje after i until', () => {
   const none = new Set<string>();
   const done = new Set([M1]);
@@ -48,7 +81,7 @@ it('id misji w polach kampanii istnieją w danych misji', () => {
 
 it('dane kryjówki mają wpisy dla misji dema i odejścia Tomasza po M14', () => {
   const ids = new Set(collectCampaignMissionIds(layout, texts));
-  expect([...ids].sort()).toEqual([M1, M3, M6, M14].sort());
+  expect([...ids].sort()).toEqual([M1, M3, M6, M14, 'm15-kamienna'].sort());
   const react = (mission: string): number =>
     texts.npcs.filter((npc) => npc.reactions?.afterMission?.[mission]).length;
   expect(react(M1)).toBeGreaterThanOrEqual(4);

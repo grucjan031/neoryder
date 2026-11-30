@@ -128,6 +128,16 @@ export class MissionView {
       } else if (objective.kind === 'pickup') {
         cube(0, 0.3, 0, 0.6, 0.4, 0.4, this.white);
         cube(0, 0.51, 0, 0.4, 0.02, 0.12, this.metal);
+      } else if (objective.kind === 'interact' && objective.prop) {
+        if (objective.prop === 'toolbox') {
+          cube(0, 0.26, 0, 0.9, 0.52, 0.54, this.serverMetal);
+          cube(0, 0.54, 0, 0.94, 0.08, 0.58, this.metal);
+          for (const x of [-0.3, 0.3])
+            cube(x, 0.44, 0.28, 0.08, 0.16, 0.03, this.amber);
+        } else {
+          cube(0, 0.16, 0, 0.5, 0.32, 0.28, this.metal);
+          cube(0, 0.33, 0, 0.19, 0.02, 0.11, this.amber);
+        }
       } else if (objective.kind === 'interact') {
         cube(0, 1.25, -0.5, 1.6, 2.5, 0.8, this.serverMetal);
         for (const x of [-0.73, 0.73])

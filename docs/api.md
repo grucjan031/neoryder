@@ -2586,6 +2586,13 @@ kończy spotkanie. `query('subdue')` zwraca `id`, `hp`, `maxHp`, `subdued`,
 Niedokończone pojmanie po odrodzeniu/wczytaniu cofa się do pojedynku; ukończona
 opaska pozostaje zapisana. Brak zmiany formatu zapisu i wspólnych zdarzeń.
 
+## Podpis paska obrony
+
+Opcjonalne `defend.progressLabel` i `defend.pausedLabel` zastępują w panelu celów
+domyślne „Transfer” i „TRANSFER WSTRZYMANY — wróć do strefy”
+(`src/data/ui/missionDialogue.pl.json`). M15 używa ich dla ewakuacji kamertonów
+i czyszczenia terminala Bajta.
+
 ## Progi kontrolne transferu M10
 
 Opcjonalne `defend.checkpoints: number[]` zawiera rosnące, unikalne ułamki
@@ -2804,3 +2811,7 @@ Opcjonalne `shutdown.capsules` zawiera pozycje lampek przy skroniach więźniów
 Cel `pickup` przyjmuje opcjonalne pola `dropAtKill`, `wipeS` i `bonusWithinS`. Śmierć bossa wskazanego przez `spawnAfter` przekazuje pozycję do symulacji celów. Checkpoint przechowuje pole `wipe` z ID, pozycją i czasem od upuszczenia. Upłynięcie limitu kończy misję komunikatem „Tablet wyczyszczony”. Premia `pickupWithin` porównuje czas podniesienia z progiem `withinS` włącznie.
 
 Opcjonalne `encounter.deployment` przypisuje archetypowi listę stanowisk startowych ze współrzędną stóp. Kolejne udane spawny tego archetypu zajmują kolejne stanowiska cyklicznie. Pole `bossFor` wskazuje ID celu misji. Definicja fali określa archetyp bossa. Pole `until` w danych NPC kryjówki ukrywa postać po ukończeniu wskazanej misji.
+
+## M15 — obrona Kamiennej
+
+Opcjonalne `killBoss.timeoutS` kończy aktywny cel także po upływie limitu. Spotkanie z `bossFor` może zakończyć go wcześniej. `countdown.completeOnExpiry` wskazuje cel zaliczany po wyzerowaniu zegara. Spotkanie z `repeatUntil` powtarza ostatnią falę do ukończenia wskazanego celu. Pole `untilObjective` zatrzymuje posiłki po etapie, a `hackerTarget` wskazuje broniony terminal. Terminal ma hurtbox, a `missions.kamienna.terminalHp/terminalDamageScale` określają jego zdrowie i mnożnik trafień hakerów. Próg połowy HP wysyła `terminal:half`. Zniszczenie ponawia checkpoint z pełnym HP. `level.floodFinale` określa cel wyzwalający powódź, środek dna, końcową rzędną świata `surfaceY` (powyżej dna) i rozmiar zalewanej strefy w osiach XZ. Checkpoint przechowuje `floodElapsedS` w sekundach. Kryjówka filtruje także ognie i elementy `setPieces` według pól kampanii `after` i `until`.

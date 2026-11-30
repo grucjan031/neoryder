@@ -59,6 +59,7 @@ export class MissionObjectives {
   }
   /** Host może blokować ukończenie (np. osłoną), zachowując widoczny kierunek celu. */
   canComplete: (objective: MissionObjective) => boolean = () => true;
+  parallelOptional = false;
   optionalAvailable: (objective: MissionObjective) => boolean = () => true;
   private readonly pauseAnnounced = new Set<string>();
   private readonly started = new Set<string>();
@@ -102,7 +103,7 @@ export class MissionObjectives {
   unlocked(objective: MissionObjective): boolean {
     if (isOptional(objective) && !this.optionalAvailable(objective))
       return false;
-    if (this.sequence) {
+    if (this.sequence && !(this.parallelOptional && isOptional(objective))) {
       const index = this.sequence.indexOf(objective.id);
       if (
         index < 0 ||
@@ -136,6 +137,15 @@ export class MissionObjectives {
       !this.unlocked(objective)
     )
       return false;
+    if (objective.kind === 'killBoss' && objective.timeoutS) {
+      // Przy wcześniejszym rozbiciu oddziału radio nadal domyka scenę ekstrakcji.
+      for (
+        let percent = Math.floor((this.progress[id] ?? 0) * 100) + 1;
+        percent <= 100;
+        percent++
+      )
+        this.hooks.signal(`objective:${id}:progress:${percent}`);
+    }
     this.objectives[id] = 'done';
     this.progress[id] = 1;
     delete this.fuses[id];
@@ -211,6 +221,19 @@ export class MissionObjectives {
         !this.unlocked(objective)
       )
         continue;
+      if (objective.kind === 'killBoss' && objective.timeoutS) {
+        const before = this.progress[id] ?? 0;
+        const next = Math.min(1, before + dt / objective.timeoutS);
+        this.progress[id] = next;
+        for (
+          let percent = Math.floor(before * 100) + 1;
+          percent <= Math.floor(next * 100);
+          percent++
+        )
+          this.hooks.signal(`objective:${id}:progress:${percent}`);
+        if (next >= 1 - 1e-9) this.done(id);
+        continue;
+      }
       if (objective.kind === 'reach') {
         const remaining = this.remainingS[id] ?? objective.timeLimitS;
         if (!this.started.has(id)) {
@@ -369,7 +392,10 @@ export class MissionObjectives {
 
   resetTimers(): void {
     for (const o of this.mission.objectives) {
-      if (o.kind === 'shutdown' && this.objectives[o.id] !== 'done') {
+      if (
+        (o.kind === 'shutdown' || (o.kind === 'killBoss' && o.timeoutS)) &&
+        this.objectives[o.id] !== 'done'
+      ) {
         delete this.progress[o.id];
         delete this.paused[o.id];
       }

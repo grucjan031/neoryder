@@ -11460,7 +11460,11 @@
   ],
   "fires": [
     { "position": { "x": -3.2, "y": 0.95, "z": 7.6 }, "size": 1.05 },
-    { "position": { "x": -10, "y": 0.95, "z": 21.5 }, "size": 1 },
+    {
+      "position": { "x": -10, "y": 0.95, "z": 21.5 },
+      "size": 1,
+      "until": "m15-kamienna"
+    },
     { "position": { "x": 24.7, "y": 8.15, "z": 31.95 }, "size": 0.9 }
   ],
   "neonTexts": [
@@ -14189,6 +14193,12 @@
       "position": { "x": -6, "y": -1.05, "z": 3.4 },
       "yaw": 0.25,
       "scale": 0.6
+    },
+    {
+      "model": "city_door",
+      "position": { "x": -22, "y": 0, "z": -12.5 },
+      "yaw": 1.1,
+      "after": "m15-kamienna"
     }
   ],
   "setPieces": [
@@ -14248,6 +14258,12 @@
         "M06 ODLEWNIA      PERON 1",
         "ZAJEZDNIA         ODWOLANY"
       ]
+    },
+    {
+      "kind": "waterSurface",
+      "position": { "x": 0, "y": -0.12, "z": 0 },
+      "size": { "x": 92, "z": 12 },
+      "after": "m15-kamienna"
     }
   ],
   "props": [
