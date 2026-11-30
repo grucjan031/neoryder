@@ -17,6 +17,9 @@ export interface InputDevice {
 type ConquestPointId = 'A' | 'B' | 'C' | 'D' | 'E';
 
 export interface GameEvents {
+  'chorus:pulse': { ids: EntityId[] };
+  'chorus:warning': { ids: EntityId[] };
+  'chorus:off': Record<string, never>;
   civilianPanicked: { id: EntityId };
   civilianKilled: { id: EntityId; by: EntityId | null };
   elevatorCalled: { id: string; stop: number };

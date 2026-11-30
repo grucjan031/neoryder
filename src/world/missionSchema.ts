@@ -76,7 +76,7 @@ export type RadioPriority = (typeof RADIO_PRIORITIES)[number];
  * misji liniowej (id sekcji, spotkania i punktu kontrolnego poziomu).
  */
 export const RADIO_TRIGGER =
-  /^(firstStation|group:[^:\s]+:[1-9]\d*|runStart|terminal:half|countdown:[^:\s]+:(started|stopped|[1-9]\d*)|hazard:[^:\s]+:warn|enterZone:[^:\s]+|objectivesDone|payload:attacked|uplink:[^:\s]+:(up|down)|boss:phase:[23]|boss:defeated|alarm:[^:\s]+|bonus:[^:\s]+:done|enterNode:[1-9]\d*|enterSection:[^:\s]+|encounter:[^:\s]+:(started|done)|checkpoint:[^:\s]+|objective:[^:]+:(started|done|paused|interrupted|progress:(100|[1-9]?\d)))$/;
+  /^(chorus:(off|stun|civilian|parries:3)|firstStation|group:[^:\s]+:[1-9]\d*|runStart|terminal:half|countdown:[^:\s]+:(started|stopped|[1-9]\d*)|hazard:[^:\s]+:warn|enterZone:[^:\s]+|objectivesDone|payload:attacked|uplink:[^:\s]+:(up|down)|boss:phase:[23]|boss:defeated|alarm:[^:\s]+|bonus:[^:\s]+:done|enterNode:[1-9]\d*|enterSection:[^:\s]+|encounter:[^:\s]+:(started|done)|checkpoint:[^:\s]+|objective:[^:]+:(started|done|paused|interrupted|progress:(100|[1-9]?\d)))$/;
 const hintEvents = [
   'player_jumped',
   'dash_used',
@@ -326,6 +326,19 @@ export const missionSchema = z
     bonuses: z
       .array(
         z.discriminatedUnion('kind', [
+          z.object({
+            ...base,
+            kind: z.literal('parriesOnPulse'),
+            count: z.number().int().positive(),
+            reward: bonusReward,
+          }),
+          z.object({
+            ...base,
+            kind: z.literal('allObjectives'),
+            objectives: z.array(id).nonempty(),
+            beforeSection: id,
+            reward: bonusReward,
+          }),
           z.object({
             ...base,
             kind: z.literal('countdownRemaining'),

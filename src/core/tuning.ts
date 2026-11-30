@@ -105,6 +105,13 @@ export const tuning = {
     },
   },
   missions: {
+    chorus: {
+      periodS: 2.4,
+      windowS: 0.35,
+      relayWindowS: 12,
+      relayHp: 45,
+      reviveHpFraction: 0.3,
+    },
     blackout: {
       durationS: 1.2,
       bandDelayS: 0.3,

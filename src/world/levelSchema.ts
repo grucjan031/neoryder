@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { tuning } from '../core/tuning';
 import { ambienceSourceSchema } from '../audio/ambienceSchema';
 import { cityLightSchema, decorSchema, signSchema } from './dressingSchema';
 import {
@@ -72,6 +73,17 @@ export const levelSchema = z
       .optional(),
     ambience: z.array(ambienceSourceSchema).optional(),
     blackoutOn: id.optional(),
+    blackoutAtStart: z.literal(true).optional(),
+    chorusRelay: z
+      .object({
+        position: vec3Schema,
+        emitter: vec3Schema,
+        objective: id,
+        capture: id,
+        amplifiers: z.array(id).length(3),
+      })
+      .optional(),
+    sightScreenBlocks: z.array(z.number().int().nonnegative()).optional(),
     staticBatching: z.literal(true).optional(),
     floodFinale: z
       .object({
@@ -88,7 +100,7 @@ export const levelSchema = z
         id,
         label: id,
         start: vec3Schema,
-        hideSpots: z.array(vec3Schema).nonempty(),
+        hideSpots: z.array(vec3Schema),
         station: vec3Schema,
         gateExits: z.tuple([vec3Schema, vec3Schema]).optional(),
         stationScreen: z
@@ -164,6 +176,22 @@ export const levelSchema = z
         id,
         zone: levelZoneSchema,
         wave: id,
+        chorus: z
+          .object({
+            periodS: z.number().positive().optional(),
+            windowS: z.number().positive().optional(),
+            periodSIfBonus: z.number().positive().optional(),
+          })
+          .refine(
+            (c) =>
+              (c.windowS ?? tuning.missions.chorus.windowS) <=
+              Math.min(
+                c.periodS ?? tuning.missions.chorus.periodS,
+                c.periodSIfBonus ?? Infinity,
+              ),
+            'Okno ataku nie może przekraczać okresu Chóru.',
+          )
+          .optional(),
         stealth: z
           .object({
             alarmGroup: id.optional(),
@@ -469,6 +497,40 @@ export function loadLevel(
     )
   )
     throw new Error('Poziom musi zawierać wszystkie cele misji.');
+  for (const index of level.sightScreenBlocks ?? []) {
+    const block = level.blocks[index];
+    if (!block || block.visible === false || block.rotation)
+      throw Error('Przegroda widoku wymaga widocznej płyty bez obrotu.');
+  }
+  const relay = level.chorusRelay;
+  if (relay) {
+    const capture = mission.objectives.find((o) => o.id === relay.capture);
+    if (
+      !level.escort ||
+      capture?.kind !== 'subdue' ||
+      capture.neutralizeWith !== relay.objective
+    )
+      throw new Error('Przekaźnik wymaga eskorty i powiązanego celu pojmania.');
+    if (
+      new Set(relay.amplifiers).size !== relay.amplifiers.length ||
+      relay.amplifiers.some(
+        (id) =>
+          !mission.objectives.some(
+            (o) => o.id === id && o.kind === 'interact' && o.optional,
+          ),
+      )
+    )
+      throw new Error(
+        'Wzmacniacze wymagają trzech różnych opcjonalnych interakcji.',
+      );
+  }
+  for (const bonus of mission.bonuses ?? [])
+    if (
+      bonus.kind === 'allObjectives' &&
+      (!level.sections.some((s) => s.id === bonus.beforeSection) ||
+        bonus.objectives.some((id) => !level.objectiveOrder.includes(id)))
+    )
+      throw new Error('Nieznana sekcja lub cel premii grupowej.');
   for (const ally of level.allies ?? [])
     if (!allyDefinitions.has(ally.id))
       throw new Error(`Nieznany sojusznik: ${ally.id}`);
