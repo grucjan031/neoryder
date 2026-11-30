@@ -10,6 +10,24 @@ import { selectHubTarget } from '../../src/world/hubStations';
 import { HubPropView } from '../../src/scenes/hubPropView';
 import hideout from '../../src/data/hub/hideout.json';
 import texts from '../../src/data/hub/props.pl.json';
+import { applyHubCampaign } from '../../src/world/hubCampaign';
+import { missionDefinitions } from '../../src/world/missions';
+// Warianty after/until się wykluczają: limit świateł dotyczy układu na każdym etapie kampanii.
+const campaignStages = () => {
+  const all = [...missionDefinitions.values()].sort(
+    (a, b) => a.number - b.number,
+  );
+  return Array.from(
+    { length: all.length + 1 },
+    (_, i) => new Set(all.slice(0, i).map((m) => m.id)),
+  );
+};
+const maxActiveLights = (l: Parameters<typeof applyHubCampaign>[0]) =>
+  Math.max(
+    ...campaignStages().map(
+      (s) => (applyHubCampaign(l, s).lights ?? []).length,
+    ),
+  );
 
 const layout = loadHubLayout(hideout);
 function setup() {
@@ -239,5 +257,5 @@ it('strzałki korytarza mieszczą się na podłodze i prowadzą na zachód / wsc
     ).toBe(true);
     expect(d.yaw).toBeCloseTo(d.position.x < 0 ? Math.PI / 2 : -Math.PI / 2, 4);
   }
-  expect(layout.lights!.length).toBeLessThanOrEqual(36);
+  expect(maxActiveLights(layout)).toBeLessThanOrEqual(36);
 });
