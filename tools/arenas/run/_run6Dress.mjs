@@ -154,7 +154,7 @@ export function dress(k, p) {
   box(k, 0, 4.96, -12.03, 3.4, 0.62, 0.12, 'rubber');
   k.neon('targ_sign_scena', 0, 4.96, -11.96, 3.2, 0.56, 0, COLOR.violet, 0);
   const surfaces = k.arena.toRoom().blocks.filter((b) => b.walkable);
-  const lightPower = [54, 70, 80, 55, 60, 100, 190, 100];
+  const lightPower = [46, 60, 68, 47, 51, 85, 150, 85];
   for (const [i, [, , r, h]] of rooms.entries()) {
     const warmHall = [0, 1, 6].includes(i);
     const xs = i === 6 ? 8 : i === 0 ? 2 : warmHall ? 4 : 3,
@@ -181,7 +181,8 @@ export function dress(k, p) {
               ? [2, 5, 7].includes(b)
               : (a + b) % 2 === 0;
         const amber = !powered && (a + 2 * b) % 7 === 0;
-        const suspension = [0.9, 3.45, 1.15, 1.15, 1.15, 2.6, 0.55, 2.6][i];
+        // Lampiony antresoli wiszą tuż pod stropem, ponad głowami na pomoście (y=4,2).
+        const suspension = [0.5, 3.45, 1.15, 1.15, 1.15, 2.6, 0.2, 2.6][i];
         const mount = h - suspension;
         if (suspension)
           box(k, x, h - suspension / 2, z, 0.055, suspension, 0.055, 'metal', {
@@ -298,9 +299,9 @@ export function dress(k, p) {
     [-6, 2.2, 30.6, 'amber'],
     [-25.2, 2, 16.5, 'amber'],
     [-14.8, 2, 23.5, 'amber'],
-    [27.9, 2.15, 14, 'blue'],
-    [27.9, 2.15, 23, 'blue'],
-    [27.8, 1.85, -10.4, 'green'],
+    [26.8, 2.15, 14, 'green'],
+    [26.8, 2.15, 23, 'green'],
+    [26.7, 1.85, -10.4, 'green'],
     [-24, 2.68, -3, 'violet'],
     [-16, 2.68, 3, 'violet'],
     [-17, 2.52, -32, 'amber'],
@@ -323,7 +324,7 @@ export function dress(k, p) {
       y - 0.12,
       z,
       COLOR[color],
-      color === 'warm' ? 54 : 24,
+      color === 'warm' ? 46 : z === -32 ? 10 : 18,
       color === 'warm' ? 12 : 6,
       {
         groundGlow: false,
@@ -353,6 +354,8 @@ export function dress(k, p) {
   // Barwa stref: mocne akcenty bez opraw, z dala od ścian; wygrywają z ciepłą bazą o miejsce w puli świateł.
   for (const [color, y, power, points] of ACCENTS)
     for (const [x, z] of points) {
+      // Pod galeriami placu światło dają oprawy powyżej; akcent przy murze zostawiał białą plamę.
+      const shine = Math.abs(x) !== 7.6;
       // Każdy akcent ma widoczne źródło: świetlówkę na lince od stropu albo spodu pomostu.
       const zone = rooms.find(
         ([, , r]) => x > r.minX && x < r.maxX && z > r.minZ && z < r.maxZ,
@@ -360,11 +363,41 @@ export function dress(k, p) {
       const top = zone[3] > 9 ? 3.92 : zone[3];
       box(k, x, y + 0.15, z, 0.9, 0.07, 0.07, 'neon_' + color);
       box(k, x, (y + 0.19 + top) / 2, z, 0.03, top - y - 0.19, 0.03, 'trim');
-      k.light(x, y, z, COLOR[color], power, 12, {
-        floorY: 0,
-        groundGlow: false,
-      });
+      if (shine)
+        k.light(
+          x,
+          y,
+          z,
+          COLOR[color],
+          power * (z < -20 && x < -4 ? 0.6 : 1),
+          12,
+          {
+            floorY: 0,
+            groundGlow: false,
+          },
+        );
     }
+  // Spody pomostów antresoli i strop doku: świecące listwy zamiast czarnej pustki.
+  for (const [x, z, w, d] of [
+    [-17, -33.4, 24, 0.12],
+    [-17, -36.2, 24, 0.12],
+    [-5.8, -24, 0.12, 10],
+  ])
+    box(k, x, 3.84, z, w, 0.05, d, 'neon_amber', { ceiling: true });
+  for (const z of [-33.5, -28.5, -23.5, -18.5])
+    box(k, 10, 9.76, z, 26, 0.05, 0.12, 'neon_blue', { ceiling: true });
+  // Wnętrze wagonu stacji Kamienna: ciepłe i zielone światło zamiast granatowej czerni.
+  for (const [z, color, power] of [
+    [-34, 'amber', 14],
+    [-26, 'green', 8],
+    [-18, 'amber', 14],
+  ]) {
+    box(k, 32.6, 2.42, z, 0.12, 0.05, 0.9, 'neon_' + color);
+    k.light(32.6, 2.3, z, COLOR[color], power, 8, {
+      floorY: 0,
+      groundGlow: false,
+    });
+  }
   for (const z of [-21, -34]) {
     box(k, 24, 0.84, z, 0.36, 1.68, 0.36, 'metal');
     box(k, 24, 1.76, z, 0.38, 0.16, 0.38, 'neon_amber');
@@ -392,12 +425,19 @@ const ACCENTS = [
     ],
   ],
   [
+    'green',
+    2.7,
+    9,
+    [
+      [13, 12],
+      [13, 26],
+    ],
+  ],
+  [
     'blue',
     2.7,
     22,
     [
-      [13, 12],
-      [13, 26],
       [-20, -4],
       [3, -20],
       [10, -34],

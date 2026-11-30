@@ -71,7 +71,7 @@ export const rooms = [
 const BAND = [
   'amber',
   'amber',
-  'blue',
+  'green',
   'violet',
   'green',
   null,
@@ -97,6 +97,87 @@ export const portals = [
   [-4, -26, 1, 4, 7, 8],
   [14, -38, 0, 4, 9, 8],
 ];
+// Balustrada wzdłuż osi `axis` (x albo z) na odcinku [a, b]; wysokość y na początku, endY na końcu.
+export function rail(k, axis, at, a, b, y, endY = y) {
+  const rise = endY - y;
+  const angle = Math.atan2(rise, b - a);
+  const length = Math.hypot(b - a, rise);
+  const mid = (y + endY) / 2;
+  const piece = (along, h, span, height, depth, mat, slope = 0) =>
+    axis === 'x'
+      ? box(k, along, h, at, span, height, depth, mat, {
+          walkable: false,
+          ...(slope ? { rotation: vec(0, 0, slope) } : {}),
+        })
+      : box(k, at, h, along, depth, height, span, mat, {
+          walkable: false,
+          ...(slope ? { rotation: vec(-slope, 0, 0) } : {}),
+        });
+  piece((a + b) / 2, mid + 1.05, length, 0.06, 0.08, 'neon_amber', angle);
+  piece((a + b) / 2, mid + 0.55, length, 0.05, 0.06, 'metal', angle);
+  const spans = Math.max(1, Math.ceil((b - a) / 2.5));
+  for (let i = 0; i <= spans; i++) {
+    const along = a + 0.04 + ((b - a - 0.08) * i) / spans;
+    piece(
+      along,
+      y + (rise * (along - a)) / (b - a) + 0.52,
+      0.08,
+      1.04,
+      0.08,
+      'trim',
+    );
+  }
+}
+// Rampa z balustradami. `closed`: spód zabudowany klinem zakopanym pod posadzką (niechodzalnym);
+// inaczej burty i słupy, gdy pod rampą ma zostać przejście.
+export function ramp(k, from, to, width, material, opts = {}) {
+  const { closed = false, sides = [-1, 1], posts = [] } = opts;
+  const alongZ = from.x === to.x;
+  const run = Math.hypot(to.x - from.x, to.z - from.z);
+  const cosine = run / Math.hypot(run, to.y - from.y);
+  const walk = k.p.ramp({ from, to, width, material });
+  if (closed) {
+    const support = k.p.ramp({
+      from: { ...from, y: from.y - 0.4 },
+      to: { ...to, y: to.y - 0.4 },
+      width,
+      material,
+      thickness: Math.max(from.y, to.y) / cosine,
+    });
+    for (const block of support.blocks) block.walkable = false;
+  }
+  const lo = alongZ ? Math.min(from.z, to.z) : Math.min(from.x, to.x);
+  const hi = alongZ ? Math.max(from.z, to.z) : Math.max(from.x, to.x);
+  const fromHigh = (alongZ ? from.z : from.x) > lo;
+  const yLo = fromHigh ? to.y : from.y,
+    yHi = fromHigh ? from.y : to.y;
+  const slope = Math.atan2(yHi - yLo, hi - lo);
+  const len = Math.hypot(hi - lo, yHi - yLo);
+  for (const s of sides) {
+    const at = (alongZ ? from.x : from.z) + s * (width / 2 + 0.06);
+    rail(k, alongZ ? 'z' : 'x', at, lo, hi, yLo, yHi);
+    if (closed) continue;
+    const y = (yLo + yHi) / 2 - 0.34;
+    if (alongZ)
+      box(k, at, y, (lo + hi) / 2, 0.12, 0.5, len, 'metal', {
+        walkable: false,
+        rotation: vec(-slope, 0, 0),
+      });
+    else
+      box(k, (lo + hi) / 2, y, at, len, 0.5, 0.12, 'metal', {
+        walkable: false,
+        rotation: vec(0, 0, slope),
+      });
+    for (const c of posts) {
+      const h = yLo + ((yHi - yLo) * (c - lo)) / (hi - lo) - 0.1;
+      if (h > 0.3)
+        box(k, alongZ ? at : c, h / 2, alongZ ? c : at, 0.14, h, 0.14, 'trim', {
+          walkable: false,
+        });
+    }
+  }
+  return walk;
+}
 export function roof(k, r, h, mat) {
   ceilingSlab(k, r, h, mat);
   k.rainShelters.push({
@@ -278,17 +359,12 @@ export function upper(k) {
   for (const r of decks)
     // Pomosty z desek: na stalowej kracie oprawy placu zostawiały białe odbicia.
     deck(k, R(...r), 4.2, 'targ_wood_planks', 0.28);
-  for (const [a, b, w] of [
-    [[-28, 0, -16], [-28, 4.2, -26], 3.5],
-    [[27.5, 0, -16], [17.5, 4.2, -16], 3.5],
-    [[4.2, 0, 17], [4.2, 4.2, 7], 3.2],
+  for (const [a, b, w, opts] of [
+    [[-28, 0, -16], [-28, 4.2, -26], 3.2, { closed: true }],
+    [[27.5, 0, -16], [17.5, 4.2, -16], 3.2, { posts: [18.6, 25.6] }],
+    [[4.2, 0, 17], [4.2, 4.2, 7], 3, { posts: [8.2, 10.8, 13.4, 16] }],
   ])
-    k.p.ramp({
-      from: vec(...a),
-      to: vec(...b),
-      width: w,
-      material: 'targ_wood_planks',
-    });
+    ramp(k, vec(...a), vec(...b), w, 'tread_plate', opts);
   // Krawędzie zewnętrzne pokładów; rozcięcia przy skrzyżowaniach i rampach.
   for (const [axis, at, a, b] of [
     ['x', -30, -26, -7.6],

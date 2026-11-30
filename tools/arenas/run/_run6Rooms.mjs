@@ -1,5 +1,6 @@
 import { box, Q, R, deck, vec } from './_run3Kit.mjs';
 import { monitor } from './_run5Kit.mjs';
+import { ramp } from './_run6Kit.mjs';
 export function furnish(k, p) {
   const prop = (id, x, z, y = 0, t = 0) => p.prop('bw_targ_' + id, x, z, y, t);
   const rack = (x, h, z, t = 0) =>
@@ -65,7 +66,7 @@ export function furnish(k, p) {
     for (const z of [-12, -9, -6, -2, 1, 4])
       for (const clinic of [false, true]) {
         const x = (clinic ? 20 : -20) + side * 9.55;
-        const y = clinic ? 2.78 : 3.32;
+        const y = clinic ? 3.2 : 3.32;
         box(k, x, y, z, 0.46, 0.69, 1.18, 'metal');
         box(
           k,
@@ -87,8 +88,8 @@ export function furnish(k, p) {
   for (const z of [14, 23]) prop('cold_door', 29.58, z, 0, -1);
   box(k, 29.46, 0.76, 30.7, 0.52, 1.52, 1.45, 'metal');
   k.deco('city_ac_unit', 29.19, 0.81, 30.7, -Q);
-  box(k, 29.46, 0.76, 9, 0.52, 1.52, 1.45, 'metal');
-  k.deco('city_ac_unit', 29.19, 0.81, 9, -Q);
+  box(k, 29.46, 0.76, 10.9, 0.52, 1.52, 1.45, 'metal');
+  k.deco('city_ac_unit', 29.19, 0.81, 10.9, -Q);
   for (const y of [2.95, 3.16]) box(k, 29.63, y, 20, 0.12, 0.12, 23, 'trim');
   for (const z of [12, 21, 30]) {
     box(k, 27.55, 0.04, z, 3.4, 0.08, 0.09, 'rubber');
@@ -114,9 +115,10 @@ export function furnish(k, p) {
       });
   }
   for (const s of [-1, 1])
-    for (const z of [-10, -3, 3]) {
+    for (const [i, z] of [-10, -3, 3].entries()) {
       prop('parts_stall', -20 + s * 4, z, 0, -s);
-      prop('drawer_wall', -20 + s * 9.52, z, 0, -s);
+      // Szafy z szuflad nie zasłaniają przejścia do sceny (portal x=-10, z -6..-2).
+      prop('drawer_wall', -20 + s * 9.52, [-10, 0, 3.4][i], 0, -s);
     }
   for (const x of [-24, -16]) for (const z of [-9, 2]) rack(x, 4.8, z);
   for (const z of [-7, 0]) p.prop('bw_implant_showcase', -28, z);
@@ -149,11 +151,9 @@ export function furnish(k, p) {
       visible: false,
     });
     monitor(k, s * 2.33, 2.85, -12.2, 2.24, 3.02, 0, 'targ_screen_show');
-    k.p.ramp({
-      from: vec(s * 4.85, 0, -6.4),
-      to: vec(s * 4.85, 1.2, -9.4),
-      width: 1.7,
-      material: 'wood',
+    ramp(k, vec(s * 4.85, 0, -6.4), vec(s * 4.85, 1.2, -9.4), 1.7, 'wood', {
+      closed: true,
+      sides: [s],
     });
     deck(
       k,
