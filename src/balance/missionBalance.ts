@@ -122,9 +122,10 @@ export function analyzeAct(
       selection
         ? selection.has(m.id)
         : m.act === 1 ||
-          levelDefinitions
-            .get(m.level ?? '')
-            ?.encounters.some((e) => e.after?.kind === 'alarm'),
+          (m.act === 2 &&
+            levelDefinitions
+              .get(m.level ?? '')
+              ?.encounters.some((e) => e.after?.kind === 'alarm')),
     )
     .sort((a, b) => a.number - b.number)
     .map((m) => {
@@ -132,12 +133,27 @@ export function analyzeAct(
       const rows = level.encounters
         .map((e) => {
           const origin =
-            e.after?.kind === 'alarm'
-              ? { ...e.spawnPoints[0]!, y: e.zone.position.y }
-              : e.zone.position;
-          const section = level.sections.findIndex((s) =>
+            e.deployment?.sniper &&
+            e.after?.kind === 'objective' &&
+            level.elevators?.some((c) => c.open)
+              ? level.objectivePositions[e.after.id]!
+              : e.after?.kind === 'alarm'
+                ? { ...e.spawnPoints[0]!, y: e.zone.position.y }
+                : e.zone.position;
+          let section = level.sections.findIndex((s) =>
             insideLevelZone(origin, s.zone),
           );
+          // Strefa alarmu może obejmować dwa piętra. Oddział wchodzi na piętrze swojego spawnu.
+          if (section < 0 && e.after?.kind === 'alarm')
+            section = level.sections.findIndex((s) =>
+              insideLevelZone(
+                {
+                  ...e.spawnPoints[0]!,
+                  y: e.spawnPoints[0]!.y ?? e.zone.position.y,
+                },
+                s.zone,
+              ),
+            );
           if (section < 0)
             throw new Error(`Starcie poza sekcjami: ${m.id}/${e.id}`);
           const key = e.reinforcementFor;
@@ -149,17 +165,45 @@ export function analyzeAct(
             objective?.kind === 'uplink'
               ? objective.waves?.[Number(index)]?.atProgress
               : undefined;
-          const trigger =
-            threshold !== undefined
-              ? `${key} przy ${threshold.toLocaleString('pl-PL', { style: 'percent', maximumFractionDigits: 3 }).replace(/\s/g, '')}`
+          const alarm =
+            e.after?.kind === 'alarm'
+              ? [e.after.id, ...(e.after.anyOf ?? [])].join(' lub ')
+              : undefined;
+          const trigger = e.liftSpawn
+            ? 'winda ' + e.liftSpawn.id + ' przy ' + e.liftSpawn.percent + '%'
+            : threshold !== undefined
+              ? `${key} przy ${threshold.toLocaleString('pl-PL', { style: 'percent', maximumFractionDigits: 3 }).replace(/\s/g, '')}${alarm ? ' po alarmie (' + alarm + ')' : ''}`
               : objective?.kind === 'sabotage'
                 ? `wybuch ${objective.id}`
                 : e.after
                   ? e.after.kind === 'alarm'
-                    ? `po alarmie (${e.after.id})`
+                    ? `po alarmie (${alarm})`
                     : `strefa po ${e.after.id}`
                   : 'strefa';
           const wave = levelWaves.get(e.wave)!;
+          const limit = level.maxAlive ?? tuning.level.maxAlive;
+          const measured = measureWave(wave, limit, balance, settings);
+          const clock = m.countdown;
+          if (e.repeatUntil && clock?.completeOnExpiry === e.repeatUntil) {
+            // Ekspozycja w oknie przetrwania: po pierwszych grupach pozostały czas zajmuje ostatni skład.
+            const turns = wave.waves.map((turn) =>
+              measureWave({ ...wave, waves: [turn] }, limit, balance, settings),
+            );
+            measured.pressure = measured.times.map((_, path) => {
+              let remaining = Math.max(0, clock.limitS - wave.firstBreakS);
+              let pressure = 0;
+              for (const [index, turn] of turns.entries()) {
+                const duration = turn.times[path]!;
+                const exposure =
+                  index === turns.length - 1
+                    ? remaining
+                    : Math.min(remaining, duration);
+                pressure += (turn.pressure[path]! * exposure) / duration;
+                remaining -= exposure;
+              }
+              return pressure;
+            });
+          }
           return {
             id: e.id,
             wave: e.wave,
@@ -167,12 +211,7 @@ export function analyzeAct(
             sectionId: level.sections[section]!.id,
             trigger,
             waveLimit: wave.maxAlive,
-            ...measureWave(
-              wave,
-              level.maxAlive ?? tuning.level.maxAlive,
-              balance,
-              settings,
-            ),
+            ...measured,
           };
         })
         .sort((a, b) => a.section - b.section);
@@ -496,6 +535,67 @@ export function renderMissionReport(
         );
       lines.push('');
     }
+  }
+  const tabletMissions = [...missionCatalog.values()].filter((m) =>
+    m.objectives.some((o) => o.kind === 'pickup' && o.wipeS),
+  );
+  for (const m of analyzeAct(
+    runBalance(),
+    settings,
+    new Set(tabletMissions.map((m) => m.id)),
+  )) {
+    lines.push('### ' + m.id + ' — ' + m.title, '');
+    for (const o of missionCatalog.get(m.id)!.objectives)
+      if (o.kind === 'pickup' && o.wipeS)
+        lines.push(`- ${o.label} · czyszczenie po ${format(o.wipeS)} s`);
+    for (const row of m.rows)
+      lines.push(
+        `- ${row.wave} · ${row.trigger} · ${format(row.peakDps)} DPS · ${triple(row.pressure)}% HP`,
+      );
+    lines.push('');
+  }
+  const escorted = [...missionCatalog.values()].filter(
+    (m) => levelDefinitions.get(m.level ?? '')?.escort,
+  );
+  for (const m of analyzeAct(
+    runBalance(),
+    settings,
+    new Set(escorted.map((m) => m.id)),
+  )) {
+    lines.push('### ' + m.id + ' — ' + m.title, '');
+    for (const row of m.rows)
+      lines.push(
+        `- ${row.wave} · ${row.trigger} · ${format(row.peakDps)} DPS · ${triple(row.pressure)}% HP`,
+      );
+    lines.push('');
+  }
+  for (const m of missionCatalog.values()) {
+    const lifts = levelDefinitions
+      .get(m.level ?? '')
+      ?.elevators?.filter((c) => c.open);
+    if (!lifts?.length) continue;
+    lines.push('### ' + m.id + ' — ' + m.title, '');
+    for (const c of lifts) {
+      const distance = c.stops.at(-1)!.y - c.stops[0]!.y;
+      const t = tuning.missions.pion;
+      const travel = c.brakeSnap
+        ? (distance * t.snapProgress +
+            (distance * (1 - t.snapProgress) + t.dropM) / t.heldSpeed) /
+            c.speedMS! +
+          t.dropS +
+          t.pauseS
+        : distance / c.speedMS!;
+      lines.push(
+        '- ' +
+          c.id +
+          ' · ' +
+          format(distance) +
+          ' m · ' +
+          format(travel) +
+          ' s',
+      );
+    }
+    lines.push('');
   }
   return lines.join('\n');
 }

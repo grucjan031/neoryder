@@ -140,7 +140,7 @@ import { FpsCamera } from '../player/fpsCamera';
 import { FppLegs } from '../render/fppLegs';
 import { PlayerController } from '../player/playerController';
 import { staminaStatsSchema } from '../player/stamina';
-import type { PlayerState } from '../player/playerController';
+import type { PlayerState, PlayerWind } from '../player/playerController';
 import { BeamRenderer } from '../render/beamRenderer';
 import { BossArenaFx } from '../render/bossArenaFx';
 import { BarrierRenderer } from '../render/barrierRenderer';
@@ -200,6 +200,8 @@ export type RoomCombatState = Pick<
 >;
 
 export interface RoomSceneOptions {
+  /** Host Chóru tworzy nieruchomy tłum z układu i steruje atakami zsynchronizowanych jednostek. */
+  chorus?: Pick<EnemyDependencies, 'attackGate' | 'onAttackStart'>;
   node?: MapNode;
   staticCellSize?: number;
   /** Budżet trójkątów grupy statyki (jak `tuning.arena.batchTriangleBudget`); bez niego stała siatka `staticCellSize`. */
@@ -327,7 +329,7 @@ export class RoomScene implements Scene {
   private heistView?: HeistView;
   private assaultView?: AssaultView;
   protected navigation?: ArenaNavigation;
-  private readonly cabins = new Map<string, ElevatorCabin>();
+  protected readonly cabins = new Map<string, ElevatorCabin>();
   private readonly elevatorViews: ElevatorView[] = [];
   private platformFloors?: ElevatorCabin[];
   private passengers?: ElevatorPassengers;
@@ -594,6 +596,7 @@ export class RoomScene implements Scene {
             : this.health.dead
               ? null
               : { id: playerId, ...this.player.getState() },
+        ...this.options.chorus,
         // Każdy wróg wybiera cel z drużyny gracza; bez sojuszników to nadal gracz.
         getTargetFor: (enemy) => {
           if (this.passiveEncounter) return null;
@@ -655,7 +658,7 @@ export class RoomScene implements Scene {
         return list;
       },
     });
-    if (this.layout.civilians?.length)
+    if (!this.options.chorus && this.layout.civilians?.length)
       this.civilians = new CivilianPopulation(
         {
           ctx,
@@ -1891,7 +1894,7 @@ export class RoomScene implements Scene {
 
   // ----------------------------------------------------------------- pętla
 
-  step(dt: number, input: InputSnapshot): void {
+  step(dt: number, input: InputSnapshot, wind?: PlayerWind): void {
     this.dressing?.step(dt);
     this.previous = this.player.getState();
     if (this.state === 'dead') {
@@ -1969,7 +1972,7 @@ export class RoomScene implements Scene {
       }
     } else if (this.platformFloors)
       for (const cabin of this.cabins.values()) cabin.hold();
-    this.player.step(pdt, input);
+    this.player.step(pdt, input, wind);
     this.blade.step(pdt, bladeInput);
     // Powalony sojusznik w zasięgu: klawisz interakcji (Moc 2) podnosi go zamiast rzucać moc.
     if (this.passengers) this.focusElevator(input.pressed.has('power2'));

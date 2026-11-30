@@ -81,6 +81,8 @@ export interface Enemy {
   dispose(): void;
 }
 export interface EnemyDependencies {
+  attackGate?(id: EntityId, leadS: number): boolean;
+  onAttackStart?(id: EntityId): void;
   los?(from: Vec3, to: Vec3): boolean;
   vulnerableToBlade?(source: EntityId | null): boolean;
   difficulty?: DifficultyProfile;

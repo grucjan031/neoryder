@@ -1,4 +1,7 @@
 import { z } from 'zod';
+import { tuning } from '../core/tuning';
+import { ambienceSourceSchema } from '../audio/ambienceSchema';
+import { cityLightSchema, decorSchema, signSchema } from './dressingSchema';
 import {
   roomSchema,
   roomBlockSchema,
@@ -26,6 +29,7 @@ export const levelZoneSchema = z.discriminatedUnion('kind', [
 const dependency = z.object({
   kind: z.enum(['objective', 'encounter', 'alarm']),
   id,
+  anyOf: z.array(id).nonempty().optional(),
 });
 /**
  * Sojusznik na poziomie: `id` z `src/data/allies`, `spawn` to stopy. Bez `joinAfter` dołącza
@@ -45,12 +49,108 @@ export const levelSchema = z
   .object(roomSchema.shape)
   .omit({ doors: true, bossEnemy: true, puzzle: true })
   .extend({
+    decor: z
+      .array(
+        decorSchema.extend({
+          grid: z.literal(true).optional(),
+          tint: z
+            .string()
+            .regex(/^#[0-9a-f]{6}$/i)
+            .optional(),
+        }),
+      )
+      .optional(),
+    signs: z
+      .array(signSchema.extend({ grid: z.literal(false).optional() }))
+      .optional(),
+    lights: z
+      .array(
+        cityLightSchema.extend({
+          grid: z.boolean().optional(),
+          band: z.number().int().min(0).max(2).optional(),
+        }),
+      )
+      .optional(),
+    ambience: z.array(ambienceSourceSchema).optional(),
+    blackoutOn: id.optional(),
+    blackoutAtStart: z.literal(true).optional(),
+    chorusRelay: z
+      .object({
+        position: vec3Schema,
+        emitter: vec3Schema,
+        objective: id,
+        capture: id,
+        amplifiers: z.array(id).length(3),
+      })
+      .optional(),
+    sightScreenBlocks: z.array(z.number().int().nonnegative()).optional(),
+    windZones: z
+      .array(
+        z.object({
+          zone: levelZoneSchema,
+          dir: vec3Schema,
+          strength: z.number().nonnegative().optional(),
+          gustPeriodS: z.number().positive().optional(),
+        }),
+      )
+      .optional(),
+    staticBatching: z.literal(true).optional(),
+    floodFinale: z
+      .object({
+        objective: id,
+        surfaceY: z.number().finite(),
+        position: vec3Schema,
+        size: z.object({ x: z.number().positive(), z: z.number().positive() }),
+      })
+      .refine((b) => b.surfaceY > b.position.y, 'Tafla musi leżeć powyżej dna')
+      .optional(),
     objectiveOrder: z.array(id).min(1),
+    escort: z
+      .object({
+        id,
+        label: id,
+        start: vec3Schema,
+        hideSpots: z.array(vec3Schema),
+        station: vec3Schema,
+        gateExits: z.tuple([vec3Schema, vec3Schema]).optional(),
+        stationScreen: z
+          .object({ position: vec3Schema, yaw: z.number() })
+          .optional(),
+        startAfter: dependency.optional(),
+      })
+      .optional(),
+    waitForExitRadio: z.literal(true).optional(),
+    brakeBed: vec3Schema.optional(),
+    displayPanels: z
+      .array(
+        z.object({
+          position: vec3Schema,
+          size: positiveVec3Schema,
+          grid: z.boolean().optional(),
+          band: z.number().int().min(0).max(2).optional(),
+          label: z.string().min(1).optional(),
+          gain: z.number().positive().optional(),
+          beaconHz: z.number().positive().optional(),
+          yaw: z.number().finite(),
+          color: z.string().regex(/^#[0-9a-f]{6}$/i),
+        }),
+      )
+      .optional(),
     objectivePositions: z.record(id, vec3Schema),
     debrisAnchors: z.array(vec3Schema).optional(),
     continuousLasers: z.array(id).optional(),
     radioZones: z.array(z.object({ id, zone: levelZoneSchema })).optional(),
-    terminalMessage: z.object({ position: vec3Schema, text: id }).optional(),
+    terminalMessage: z
+      .object({
+        position: vec3Schema,
+        text: id,
+        color: z
+          .string()
+          .regex(/^#[0-9a-f]{6}$/i)
+          .optional(),
+        yawDeg: z.number().finite().optional(),
+      })
+      .optional(),
     /** Dodatkowy warunek celu, np. osłona musi zginąć przed zabraniem karty. */
     objectiveAfter: z
       .record(id, z.object({ kind: z.literal('encounter'), id }))
@@ -89,9 +189,26 @@ export const levelSchema = z
         id,
         zone: levelZoneSchema,
         wave: id,
+        chorus: z
+          .object({
+            periodS: z.number().positive().optional(),
+            windowS: z.number().positive().optional(),
+            periodSIfBonus: z.number().positive().optional(),
+          })
+          .refine(
+            (c) =>
+              (c.windowS ?? tuning.missions.chorus.windowS) <=
+              Math.min(
+                c.periodS ?? tuning.missions.chorus.periodS,
+                c.periodSIfBonus ?? Infinity,
+              ),
+            'Okno ataku nie może przekraczać okresu Chóru.',
+          )
+          .optional(),
         stealth: z
           .object({
             alarmGroup: id.optional(),
+            visibleCone: z.boolean().optional(),
             visionRangeM: z.number().finite().positive().optional(),
             visionAngleDeg: z.number().positive().max(360).optional(),
             patrols: z
@@ -109,8 +226,19 @@ export const levelSchema = z
         saboteurs: z.number().int().nonnegative().optional(),
         spawnPoints: wavesSchema.shape.spawnPoints,
         spawnHeightM: z.number().finite().optional(),
+        deployment: z.record(id, z.array(vec3Schema).nonempty()).optional(),
         after: dependency.optional(),
         reinforcementFor: id.optional(),
+        repeatUntil: id.optional(),
+        untilObjective: id.optional(),
+        liftSpawn: z
+          .object({
+            id,
+            percent: z.number().int().min(1).max(100),
+            side: z.union([z.literal(1), z.literal(-1)]),
+          })
+          .optional(),
+        hackerTarget: id.optional(),
         /** Spotkanie z bossem: jego ukończenie kończy wskazany cel `killBoss`. */
         bossFor: id.optional(),
       }),
@@ -122,6 +250,7 @@ export const levelSchema = z
           position: vec3Schema,
           yawDeg: z.number().finite(),
           payloadDistanceM: z.number().finite().nonnegative().optional(),
+          onSignal: id.optional(),
           uplinkCheckpoint: z
             .object({ objective: id, progress: z.number().gt(0).lt(1) })
             .optional(),
@@ -137,6 +266,7 @@ export const levelSchema = z
         after: dependency,
         /** Brama zamyka się ponownie na czas aktywnego spotkania (arena bossa). */
         closedDuring: id.optional(),
+        closedDuringAlso: id.optional(),
       }),
     ),
     allies: z.array(levelAllySchema).optional(),
@@ -151,6 +281,23 @@ export const levelSchema = z
         });
     };
     checkUnique(level.objectiveOrder, 'objectiveOrder');
+    for (const encounter of level.encounters) {
+      const spawn = encounter.liftSpawn;
+      if (spawn && !level.elevators?.some((c) => c.open && c.id === spawn.id))
+        ctx.addIssue({
+          code: 'custom',
+          message: 'Mijanka wymaga otwartej platformy: ' + spawn.id,
+        });
+    }
+    for (const wind of level.windZones ?? [])
+      if (
+        wind.dir.y !== 0 ||
+        Math.abs(Math.hypot(wind.dir.x, wind.dir.z) - 1) > 1e-6
+      )
+        ctx.addIssue({
+          code: 'custom',
+          message: 'Wiatr wymaga poziomego jednostkowego kierunku.',
+        });
     checkUnique(
       (level.radioZones ?? []).map((z) => z.id),
       'radioZones',
@@ -165,7 +312,7 @@ export const levelSchema = z
         level[key].map((entry) => entry.id),
         key,
       );
-    const known = (entry: z.infer<typeof dependency>) =>
+    const knownId = (entry: z.infer<typeof dependency>) =>
       entry.kind === 'objective'
         ? level.objectiveOrder.includes(entry.id)
         : entry.kind === 'alarm'
@@ -173,7 +320,13 @@ export const levelSchema = z
               (e) => e.stealth && (e.stealth.alarmGroup ?? e.id) === entry.id,
             )
           : level.encounters.some((encounter) => encounter.id === entry.id);
+    const known = (entry: z.infer<typeof dependency>) =>
+      knownId(entry) &&
+      (!entry.anyOf ||
+        (entry.kind === 'alarm' &&
+          entry.anyOf.every((id) => knownId({ kind: 'alarm', id }))));
     for (const entry of [
+      { after: level.escort?.startAfter },
       ...level.encounters,
       ...level.checkpoints,
       ...level.gates,
@@ -207,14 +360,12 @@ export const levelSchema = z
           message: `Nieznany cel postaci: ${npc.objective}`,
         });
     for (const gate of level.gates)
-      if (
-        gate.closedDuring &&
-        !level.encounters.some((item) => item.id === gate.closedDuring)
-      )
-        ctx.addIssue({
-          code: 'custom',
-          message: `Nieznane spotkanie bramy: ${gate.closedDuring}`,
-        });
+      for (const encounter of [gate.closedDuring, gate.closedDuringAlso])
+        if (encounter && !level.encounters.some((e) => e.id === encounter))
+          ctx.addIssue({
+            code: 'custom',
+            message: `Nieznane spotkanie bramy: ${encounter}`,
+          });
     for (const objective of level.objectiveOrder)
       if (!level.objectivePositions[objective])
         ctx.addIssue({
@@ -222,7 +373,22 @@ export const levelSchema = z
           path: ['objectivePositions'],
           message: `Brak pozycji celu: ${objective}`,
         });
+    if (
+      level.floodFinale &&
+      !level.objectiveOrder.includes(level.floodFinale.objective)
+    )
+      ctx.addIssue({ code: 'custom', message: 'Nieznany cel zalania.' });
     for (const encounter of level.encounters) {
+      for (const target of [
+        encounter.repeatUntil,
+        encounter.untilObjective,
+        encounter.hackerTarget,
+      ])
+        if (target && !level.objectiveOrder.includes(target))
+          ctx.addIssue({
+            code: 'custom',
+            message: 'Nieznany cel spotkania: ' + target,
+          });
       for (const patrol of encounter.stealth?.patrols ?? [])
         if (
           patrol.points.some((point) => !insideLevelZone(point, encounter.zone))
@@ -274,6 +440,11 @@ export function loadLevel(
   waves: ReadonlyMap<string, WavesDefinition>,
 ): LevelDefinition {
   const level = levelSchema.parse(data);
+  if (
+    mission.countdown?.onExpiry &&
+    mission.countdown.onExpiry.resetTo !== level.checkpoints[0]?.id
+  )
+    throw new Error('Reset zegara musi wskazywać początkowy checkpoint.');
   const hazards = new Map(level.hazards?.map((h) => [h.id, h.kind]));
   for (const id of level.continuousLasers ?? [])
     if (hazards.get(id) !== 'laser_gate')
@@ -341,7 +512,7 @@ export function loadLevel(
   );
   for (const group of [
     ...(mission.bonuses ?? []).flatMap((b) =>
-      b.kind === 'noAlarm' ? [b.alarmGroup] : [],
+      b.kind === 'noAlarm' ? b.alarmGroup : [],
     ),
     ...mission.objectives.flatMap((o) =>
       o.kind === 'defend' && o.raiseAlarm ? [o.raiseAlarm.group] : [],
@@ -349,8 +520,46 @@ export function loadLevel(
   ])
     if (!groups.has(group))
       throw new Error(`Nieznana grupa alarmowa: ${group}`);
+  for (const cabin of level.elevators ?? []) {
+    const link = cabin.objectives;
+    if (
+      link &&
+      (!cabin.open ||
+        !mission.objectives.some(
+          (o) => o.id === link.code && o.kind === 'interact',
+        ) ||
+        !mission.objectives.some(
+          (o) =>
+            o.id === link.ride &&
+            o.kind === 'reach' &&
+            level.objectiveOrder.indexOf(link.ride) >
+              level.objectiveOrder.indexOf(link.code),
+        ))
+    )
+      throw Error('Nieprawidłowe cele platformy ' + cabin.id);
+  }
+  for (const b of mission.bonuses ?? []) {
+    if (
+      b.kind === 'liftIntegrity' &&
+      b.lifts.some(
+        (id) => !level.elevators?.some((c) => c.id === id && c.objectives),
+      )
+    )
+      throw Error('Nieznana platforma premii ' + b.id);
+    if (
+      b.kind === 'towerSnipers' &&
+      (!level.encounters.some((e) => e.id === b.encounter) ||
+        !level.objectiveOrder.includes(b.until))
+    )
+      throw Error('Nieznane spotkanie lub cel premii ' + b.id);
+  }
   if (mission.level !== level.id)
     throw new Error('Poziom nie odpowiada misji.');
+  if (
+    !level.escort &&
+    mission.objectives.some((o) => 'withEscort' in o && o.withEscort)
+  )
+    throw new Error('Cel wymaga eskorty poziomu.');
   if (
     level.objectiveOrder.length !== mission.objectives.length ||
     mission.objectives.some(
@@ -358,6 +567,40 @@ export function loadLevel(
     )
   )
     throw new Error('Poziom musi zawierać wszystkie cele misji.');
+  for (const index of level.sightScreenBlocks ?? []) {
+    const block = level.blocks[index];
+    if (!block || block.visible === false || block.rotation)
+      throw Error('Przegroda widoku wymaga widocznej płyty bez obrotu.');
+  }
+  const relay = level.chorusRelay;
+  if (relay) {
+    const capture = mission.objectives.find((o) => o.id === relay.capture);
+    if (
+      !level.escort ||
+      capture?.kind !== 'subdue' ||
+      capture.neutralizeWith !== relay.objective
+    )
+      throw new Error('Przekaźnik wymaga eskorty i powiązanego celu pojmania.');
+    if (
+      new Set(relay.amplifiers).size !== relay.amplifiers.length ||
+      relay.amplifiers.some(
+        (id) =>
+          !mission.objectives.some(
+            (o) => o.id === id && o.kind === 'interact' && o.optional,
+          ),
+      )
+    )
+      throw new Error(
+        'Wzmacniacze wymagają trzech różnych opcjonalnych interakcji.',
+      );
+  }
+  for (const bonus of mission.bonuses ?? [])
+    if (
+      bonus.kind === 'allObjectives' &&
+      (!level.sections.some((s) => s.id === bonus.beforeSection) ||
+        bonus.objectives.some((id) => !level.objectiveOrder.includes(id)))
+    )
+      throw new Error('Nieznana sekcja lub cel premii grupowej.');
   for (const ally of level.allies ?? [])
     if (!allyDefinitions.has(ally.id))
       throw new Error(`Nieznany sojusznik: ${ally.id}`);
@@ -453,11 +696,17 @@ export function loadLevel(
       ),
       ...level.checkpoints.map((point) => point.position),
       ...level.encounters.flatMap((encounter) => encounter.spawnPoints),
+      ...level.encounters.flatMap((e) =>
+        Object.values(e.deployment ?? {}).flat(),
+      ),
       ...level.encounters.flatMap(
         (encounter) =>
           encounter.stealth?.patrols?.flatMap((patrol) => patrol.points) ?? [],
       ),
       ...(level.allies ?? []).map((ally) => ally.spawn),
+      ...(level.escort
+        ? [level.escort.start, level.escort.station, ...level.escort.hideSpots]
+        : []),
       ...(level.objectiveNpcs ?? []).map((npc) => npc.spawn),
       ...(level.payload?.route ?? []),
     ],

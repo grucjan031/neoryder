@@ -1,0 +1,18 @@
+{
+  "id": "m19Mijanka3p50",
+  "firstBreakS": 0,
+  "breakS": 1,
+  "maxAlive": 8,
+  "minSpawnDistance": 0,
+  "spawnPoints": [{ "x": 80, "y": 105, "z": -8 }],
+  "waves": [
+    {
+      "spawnIntervalS": 0.18,
+      "groups": [
+        { "enemy": "assaulter", "count": 2 },
+        { "enemy": "gunner", "count": 1 },
+        { "enemy": "drone", "count": 2 }
+      ]
+    }
+  ]
+}

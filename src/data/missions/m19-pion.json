@@ -1,0 +1,324 @@
+{
+  "id": "m19-pion",
+  "level": "m19-pion",
+  "title": "Pion",
+  "number": 19,
+  "act": 3,
+  "sectorId": "bulwar",
+  "summary": "Wjedź otwartymi szybami Masztu na próg Korony.",
+  "requires": ["m18-strojenie"],
+  "layers": 7,
+  "enemies": ["drone", "hacker", "sniper", "assaulter", "gunner", "shielder"],
+  "fixedNodes": [
+    {
+      "layer": 7,
+      "type": "combat",
+      "roomId": "combatPlatforms",
+      "objectives": [
+        "kod-1",
+        "jazda-1",
+        "kod-2",
+        "jazda-2",
+        "kratownica",
+        "kod-3",
+        "jazda-3",
+        "sluza",
+        "wejscie"
+      ],
+      "final": true
+    }
+  ],
+  "objectives": [
+    {
+      "id": "kod-1",
+      "kind": "interact",
+      "label": "Wprowadź kod szybu 1",
+      "position": { "x": -5.15, "y": 0, "z": 0 },
+      "holdS": 1.5,
+      "prop": "authored",
+      "unlockAfter": []
+    },
+    {
+      "id": "jazda-1",
+      "kind": "reach",
+      "label": "Dotrzyj na górny przystanek",
+      "position": { "x": 5.2, "y": 40, "z": 0 },
+      "radiusM": 9,
+      "unlockAfter": ["kod-1"]
+    },
+    {
+      "id": "kod-2",
+      "kind": "interact",
+      "label": "Wprowadź kod szybu 2",
+      "position": { "x": 29.85, "y": 40, "z": 0 },
+      "holdS": 1.5,
+      "prop": "authored",
+      "unlockAfter": ["jazda-1"]
+    },
+    {
+      "id": "jazda-2",
+      "kind": "reach",
+      "label": "Dotrzyj na górny przystanek",
+      "position": { "x": 40.2, "y": 80, "z": 0 },
+      "radiusM": 9,
+      "unlockAfter": ["kod-2"]
+    },
+    {
+      "id": "kratownica",
+      "kind": "reach",
+      "label": "Przejdź po kratownicy",
+      "position": { "x": 71, "y": 80, "z": 0 },
+      "radiusM": 5,
+      "unlockAfter": ["jazda-2"]
+    },
+    {
+      "id": "kod-3",
+      "kind": "interact",
+      "label": "Wprowadź kod szybu 3",
+      "position": { "x": 74.85, "y": 80, "z": 0 },
+      "holdS": 1.5,
+      "prop": "authored",
+      "unlockAfter": ["kratownica"]
+    },
+    {
+      "id": "jazda-3",
+      "kind": "reach",
+      "label": "Dotrzyj na górny przystanek",
+      "position": { "x": 85.2, "y": 130, "z": 0 },
+      "radiusM": 9,
+      "unlockAfter": ["kod-3"]
+    },
+    {
+      "id": "sluza",
+      "kind": "interact",
+      "label": "Zabezpiecz śluzę Korony",
+      "position": { "x": 102.7, "y": 130, "z": 0 },
+      "holdS": 2,
+      "unlockAfter": ["jazda-3"]
+    },
+    {
+      "id": "wejscie",
+      "kind": "exit",
+      "label": "Wejdź do Korony",
+      "position": { "x": 103, "y": 130, "z": 0 },
+      "holdS": 0.5,
+      "unlockAfter": ["sluza"]
+    }
+  ],
+  "briefing": [
+    {
+      "speaker": "tymon",
+      "text": "Szyb numer jeden idzie od wschodniego fundamentu w Hutach. Pierwszy kod kończy się trójką, drugi ma przesunięcie co piętnaście minut. Wgrałem oba do twojego komunikatora, Kurier."
+    },
+    {
+      "speaker": "nadia",
+      "text": "Kody otworzą bramki, ale windy mają jeszcze stare harmonogramy balastowe. Znam je z czasów, jak woziło się paczki szybem nocnym."
+    },
+    { "speaker": "szron", "text": "Mów po kolei, Nadia." },
+    {
+      "speaker": "nadia",
+      "text": "Pierwszy podjazd trwa minutę, po trzydziestej sekundzie zwalnia przy śluzie na Bulwarze — tam zawsze wskakuje zmiana. Drugi ma po lewej martwe pole od wież Tarasu, ale po prawej idą liny snajperów."
+    },
+    {
+      "speaker": "mira",
+      "text": "Jak wypuszczą drony-hakery na konsolę windy, platforma stanie w połowie szybu jak tarcza na strzelnicy. Zdejmuj je od razu, zanim wepną się w napęd."
+    },
+    {
+      "speaker": "ida",
+      "text": "Pójdę do fundamentów w Hutach. Zostanę pod szybem."
+    },
+    {
+      "speaker": "szron",
+      "text": "Ida, tam będzie otwarta strefa, jeśli zejdzie patrol z góry."
+    },
+    {
+      "speaker": "ida",
+      "text": "Na dole w Hutach jest ciemno i nikt tam teraz nie patrzy. Jeśli spróbują zablokować albo odciąć platformę z góry, poczuję napięcie na linach wcześniej niż wasze czujniki."
+    },
+    {
+      "speaker": "wolan",
+      "text": "Zostajesz w zasięgu bezpośredniego szybu? To kilkaset metrów w pionie."
+    },
+    {
+      "speaker": "ida",
+      "text": "Szyb jest prosty jak rura. Wystarczy widzieć światło na dole."
+    },
+    {
+      "speaker": "szron",
+      "text": "Zgoda. Kurier, wbijasz się od dołu do progu Korony i blokujesz tamtejszą śluzę serwisową. Po niej zostaje już tylko sam szczyt i dysonans od Wolan. Ruszajcie."
+    }
+  ],
+  "debrief": [
+    {
+      "speaker": "wolan",
+      "text": "Moduł dysonansu jest gotowy. Zgrałam go na wytrzymały nośnik, który wepniesz prosto w konsolę węzła Chóru, kiedy Bajt otworzy kanał."
+    },
+    {
+      "speaker": "ida",
+      "text": "*(siedzi przy brzegu suchego peronu, oddycha ciężko, dłonie ma owinięte mokrym bandażem)* Winda stoi na górnych ryglach. Nie spadnie."
+    },
+    {
+      "speaker": "mira",
+      "text": "Dzięki za to tam na dole. Bez ciebie rozbiłoby platformę o fundament."
+    },
+    {
+      "speaker": "ida",
+      "text": "Szyb był prosty. Trzeba było tylko złapać stal, zanim nabrała prędkości."
+    },
+    {
+      "speaker": "tymon",
+      "text": "Na ile starczy nam jeszcze czasu w przychodniach na dole?"
+    },
+    {
+      "speaker": "wolan",
+      "text": "Niecałe dwie godziny. Kiedy wejdziesz na Koronę, Kurier, Sarnecki pewnie przestawi cały system w tryb obrony wewnętrznej. Nie wpuści cię do środka bez walki."
+    },
+    {
+      "speaker": "bajt",
+      "text": "Jak tylko przełamiesz pierwsze linie przy węźle i zobaczysz gniazdo wgrania, daj sygnał. Ja puszczam dysonans zdalnie przez twój nośnik, ale potrzebuję kilkudziesięciu sekund czystego połączenia."
+    },
+    {
+      "speaker": "szron",
+      "text": "Śluza na Koronie już na ciebie czeka. Zamykamy to dziś w nocy."
+    }
+  ],
+  "radio": [
+    {
+      "trigger": "objective:kod-1:done",
+      "lines": [
+        {
+          "speaker": "ida",
+          "text": "Jestem przy dolnym pomoście. Słychać stąd tylko wodę i wiatr w rurach. Kod wszedł — winda jest wolna, Kurier."
+        },
+        {
+          "speaker": "nadia",
+          "text": "Pamiętaj o zegarze przy wyjeździe. Masz minutę jazdy, zanim bramka na Bulwarze zamknie się na cykl serwisowy."
+        }
+      ]
+    },
+    {
+      "trigger": "lift:w1:progress:30",
+      "lines": [
+        {
+          "speaker": "nadia",
+          "text": "Trzydzieści sekund, właśnie mijasz stary rozjazd kurierski! Uważaj na lewy pomost, stamtąd zawsze skakali kontrolerzy."
+        },
+        {
+          "speaker": "tymon",
+          "text": "Ochrona Orbis zna te same pieprzone skróty co my. Nie dawaj się przycisnąć do otwartej krawędzi."
+        },
+        {
+          "speaker": "nadia",
+          "text": "Dwóch zleciało z lewego pomostu. Nikt ich stamtąd nie zbierze."
+        }
+      ]
+    },
+    {
+      "trigger": "enterSection:kratownica-taras",
+      "lines": [
+        {
+          "speaker": "mira",
+          "text": "Wiatr na tej wysokości ma spokojnie sześćdziesiąt na godzinę. Nie rób długich skoków pod podmuch, trzymaj się głównych belek."
+        },
+        {
+          "speaker": "szron",
+          "text": "Czerwone wiązki po prawej to snajperzy z wież Tarasu. Albo zdejmujesz ich z dystansu, albo chowasz się za rozdzielnicami, kiedy laser zmienia kolor przed strzałem."
+        }
+      ]
+    },
+    {
+      "trigger": "lift:w2:progress:35",
+      "lines": [
+        {
+          "speaker": "bajt",
+          "text": "Cholera, dron-haker siadł na skrzynce napędu! Platforma zwalnia. Zbij go i zresetuj panel, bo zostaniesz w połowie drogi między piętrami!"
+        }
+      ]
+    },
+    {
+      "trigger": "lift:w3:snap",
+      "lines": [
+        {
+          "speaker": "bajt",
+          "text": "Uwaga! Orbis właśnie zdetonował klamry na górnym kole wyciągu! Przeciwwaga leci w dół!"
+        },
+        {
+          "speaker": "mira",
+          "text": "Kurwa, hamulec mechaniczny nie trzyma, czujniki poszły na zero! Trzymaj się czegoś!"
+        },
+        {
+          "speaker": "tymon",
+          "text": "Co to, kurwa, za światło pod spodem...?"
+        },
+        {
+          "speaker": "ida",
+          "text": "*(głos napięty, ale równy)* Mam hamulec. Trzymam go od dołu."
+        },
+        {
+          "speaker": "wolan",
+          "text": "Ida, to za duża masa na jeden kanał, puścisz w końcu!"
+        },
+        {
+          "speaker": "ida",
+          "text": "Nie puszczę. Kurier, nie patrz w dół i czyść górę. Winda jedzie dalej, tylko wolniej."
+        },
+        {
+          "speaker": "szron",
+          "text": "Dotarło? Nie marnuj jej czasu, Kurier. Jeszcze jedna fala i jesteś na progu Korony."
+        }
+      ]
+    },
+    {
+      "trigger": "objective:jazda-3:done",
+      "lines": [
+        {
+          "speaker": "ida",
+          "text": "Jesteś na górnym podeście... Już czuję, że zaczepy weszły w próg. Puszczam."
+        },
+        {
+          "speaker": "bajt",
+          "text": "Czujniki na dole szaleją, ale żyje — widzę jej sygnaturę, zeszła z pomostu za filar."
+        }
+      ]
+    },
+    {
+      "trigger": "objective:sluza:started",
+      "lines": [
+        {
+          "speaker": "nadia",
+          "text": "Śluza zablokowana od środka? Dobrze. Masz czystą drogę powrotną szybem bocznym po moduł od Wolan, a potem już tylko szczyt."
+        }
+      ]
+    }
+  ],
+  "hints": [
+    {
+      "id": "naped",
+      "trigger": "enterSection:fundament",
+      "text": "Drony-hakery siadają na konsoli — zdejmij je, zanim platforma stanie."
+    },
+    {
+      "id": "wiatr",
+      "trigger": "enterSection:kratownica-taras",
+      "text": "Podmuch znosi cię w powietrzu. Trzymaj się głównych belek."
+    }
+  ],
+  "bonuses": [
+    {
+      "id": "konsola",
+      "kind": "liftIntegrity",
+      "lifts": ["w1", "w2"],
+      "label": "Chroń napęd obu wind",
+      "reward": { "data": 30 }
+    },
+    {
+      "id": "snajperzy",
+      "kind": "towerSnipers",
+      "encounter": "wieze",
+      "until": "kratownica",
+      "label": "Zdejmij trzech snajperów przed końcem kratownicy",
+      "reward": { "data": 25 }
+    }
+  ],
+  "rewards": { "firstClear": { "data": 120, "cores": 3 } }
+}

@@ -105,6 +105,56 @@ export const tuning = {
     },
   },
   missions: {
+    /** Najdłuższe czekanie na radio przed podsumowaniem misji (`waitForExitRadio`). */
+    exitRadioMaxWaitS: 12,
+    pion: {
+      fallRecoverM: 6,
+      pushCreditS: 3,
+      shaftDepthM: 12,
+      fallDamage: 25,
+      consoleHp: 100,
+      restartS: 2,
+      restartFraction: 0.5,
+      bonusFraction: 0.75,
+      dropM: 4,
+      dropS: 0.6,
+      pauseS: 1.5,
+      heldSpeed: 0.6,
+      snapProgress: 0.5,
+      descentSpawnM: 2.5,
+      spawnSpacingM: 1.6,
+      edgeOffsetM: 3.5,
+      droneOffsetM: 6,
+      consoleX: 3,
+      consoleZ: -3,
+      restartRadiusM: 2.5,
+      restartHeightM: 2,
+      floorToleranceM: 0.35,
+      shake: 0.65,
+      wind: { strength: 9, gustPeriodS: 4, groundFraction: 0.08 },
+    },
+    chorus: {
+      periodS: 2.4,
+      windowS: 0.35,
+      relayWindowS: 12,
+      relayHp: 45,
+      reviveHpFraction: 0.3,
+    },
+    blackout: {
+      durationS: 1.2,
+      bandDelayS: 0.3,
+      flashes: 2,
+      ambientScale: 0.72,
+    },
+    salaMonitorow: {
+      escortRecallM: 3,
+      escortRecoveryS: 3,
+      escortStationM: 1.5,
+      escortExitM: 4,
+    },
+    flood: { riseS: 4 },
+    kamienna: { terminalHp: 14, terminalDamageScale: 1 },
+    tablet: { blinkBelowS: 5, pulseHz: 1, urgentPulseHz: 4 },
     shutdown: { suppressDamageMult: 1.5 },
     countdown: { blinkS: 30 },
     uplink: {
@@ -124,6 +174,7 @@ export const tuning = {
   level: {
     maxAlive: 12,
     staticCellSizeM: 24,
+    killPlaneY: -16,
     respawnDelayS: 1.2,
   },
   modes: {
@@ -589,6 +640,11 @@ export const tuning = {
     rollLerpRate: 14,
   },
   render: {
+    stealthCone: {
+      opacity: 0.22,
+      suspiciousOpacity: 0.44,
+      floorOffsetM: 0.035,
+    },
     fusionReactor: {
       majorRadiusM: 6,
       plasmaRadiusM: 1.32,

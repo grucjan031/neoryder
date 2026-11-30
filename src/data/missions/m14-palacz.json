@@ -1,0 +1,343 @@
+{
+  "id": "m14-palacz",
+  "level": "m14-palacz",
+  "number": 14,
+  "act": 3,
+  "sectorId": "kurogane",
+  "title": "Palacz",
+  "summary": "Obserwuj przepompownię i rozjazd pod suwnicą. Przejmij rozkaz dowódcy Orbis.",
+  "requires": ["m13-kamerton"],
+  "layers": 7,
+  "enemies": [
+    "drone",
+    "hacker",
+    "sniper",
+    "assaulter",
+    "gunner",
+    "shielder",
+    "orbisStrikeLead"
+  ],
+  "fixedNodes": [
+    {
+      "layer": 7,
+      "type": "combat",
+      "roomId": "combatCorridor",
+      "objectives": [
+        "przekaznik-a",
+        "czujnik",
+        "punkt-a",
+        "przekaznik-b",
+        "dowodca",
+        "tablet",
+        "zejscie"
+      ],
+      "final": true
+    }
+  ],
+  "objectives": [
+    {
+      "id": "przekaznik-a",
+      "label": "Nadaj sygnał przy bramie",
+      "kind": "interact",
+      "position": { "x": 46, "y": 0, "z": 4 },
+      "holdS": 1.5,
+      "unlockAfter": []
+    },
+    {
+      "id": "czujnik",
+      "label": "Rozbrojenie czujnika lokalizacyjnego",
+      "kind": "interact",
+      "position": { "x": 56, "y": 0, "z": 1.8 },
+      "holdS": 2,
+      "unlockAfter": [],
+      "optional": true
+    },
+    {
+      "id": "punkt-a",
+      "label": "Czuwaj na kładce",
+      "kind": "defend",
+      "position": { "x": 54.1, "y": 2.4, "z": 4 },
+      "durationS": 30,
+      "holdS": 0,
+      "radiusM": 6.25,
+      "waves": [{ "atProgress": 0.3, "wave": "m14Przelot" }]
+    },
+    {
+      "id": "przekaznik-b",
+      "label": "Nadaj impuls na rozjeździe",
+      "kind": "interact",
+      "position": { "x": 145, "y": 0, "z": 0 },
+      "holdS": 1.5,
+      "unlockAfter": ["punkt-a"]
+    },
+    { "id": "dowodca", "label": "Pokonaj dowódcę Orbis", "kind": "killBoss" },
+    {
+      "id": "tablet",
+      "label": "Przejmij tablet",
+      "kind": "pickup",
+      "spawnAfter": "dowodca",
+      "offset": { "x": 0, "y": 0, "z": 0 },
+      "dropAtKill": true,
+      "wipeS": 20,
+      "bonusWithinS": 10
+    },
+    {
+      "id": "zejscie",
+      "label": "Zejdź na Kamienną",
+      "kind": "exit",
+      "holdS": 1,
+      "position": { "x": 189, "y": 0, "z": 0 },
+      "unlockAfter": ["tablet"]
+    }
+  ],
+  "briefing": [
+    {
+      "speaker": "bajt",
+      "text": "Folder Brandta puścił godzinę temu. Dwadzieścia cztery pliki, każdy podpisany tym samym kryptonimem: „Palacz”."
+    },
+    {
+      "speaker": "szron",
+      "text": "Dziewięć lat raportów z Niecki. Zaczęło się dwa tygodnie po tym, jak wyciągnąłem pierwszych ludzi po pacyfikacji przepompowni."
+    },
+    {
+      "speaker": "bajt",
+      "text": "Informator nie podawał listy z kryjówki. Zgłaszał wyłącznie Rezonantów, którzy wpadli w sygnał sami, na mieście. Ostatni raport ma datę z nocy, kiedy na rampie spadł kontener."
+    },
+    {
+      "speaker": "szron",
+      "text": "Cztery osoby poza mną i Bajtem miały dziś dostęp do rozkładu na tablicy misji: Mira, doktor Wolan, Nadia i Tomasz. Każdej podałem inne miejsce, gdzie rzekomo wieziemy dziś jednego z uwolnionych z Tarasu bez pełnej eskorty."
+    },
+    {
+      "speaker": "bajt",
+      "text": "Sprawdziłem na miejskich kamerach dwa punkty od strony Bulwaru i portu — tam stoję ja. Dwa pozostałe, w Niecce i w Hutach, bierzesz na siebie."
+    },
+    {
+      "speaker": "szron",
+      "text": "Nie mówię ci, kto dostał które miejsce. Im mniej domysłów na kanale, tym trudniej cokolwiek przeczytać z głosu."
+    },
+    {
+      "speaker": "bajt",
+      "text": "Gdyby w którymś punkcie zjawili się zamiast zwykłego patrolu ludzie od sprzątania z Korony, nie zabijaj dowódcy na popiół. Zgrani mają przy sobie tablety z pełnym rozkazem wymarszu."
+    },
+    {
+      "speaker": "szron",
+      "text": "Wyjdź cicho bocznym zejściem, bez żegnania się na peronie. O drugiej wracasz z odpowiedzią."
+    }
+  ],
+  "debrief": [
+    {
+      "speaker": "mira",
+      "text": "O co chodzi, Szron? Wyciągasz wszystkich na peron o trzeciej w nocy, a nikt nie wraca z ładunkiem?"
+    },
+    {
+      "speaker": "szron",
+      "text": "Ładunku nie było. Był za to oddział uderzeniowy Orbis z ludźmi Kurogane dokładnie pod suwnicą numer cztery."
+    },
+    {
+      "speaker": "bajt",
+      "text": "Z tabletu dowódcy. Słowo w słowo ta notatka, którą Szron zostawił tobie, Tomasz."
+    },
+    {
+      "speaker": "wolan",
+      "text": "Tomasz... przecież ty sam budowałeś tę stację."
+    },
+    { "speaker": "tomasz", "text": "Zgadza się. Dwanaście lat temu." },
+    {
+      "speaker": "szron",
+      "text": "Dziewięć lat temu poszedłeś do Brandta. W folderze z Odlewni jest każdy raport. Pierwszy zaraz po przepompowni. Ostatni z nocy, kiedy Kurier zatrzymał kontener w Hutach."
+    },
+    {
+      "speaker": "tomasz",
+      "text": "Nie zgłosiłem nikogo z tej stacji. Ani jednej osoby z naszej trzydziestki."
+    },
+    {
+      "speaker": "mira",
+      "text": "Kurier miał zostać jednym z nas dopiero po tej nocy! Kurwa, wysłałeś po niego oddział!"
+    },
+    {
+      "speaker": "tomasz",
+      "text": "Nie wiedziałem, kim jest. Zobaczyłem obcego na kamerze z portu i przekazałem Brandtowi ślad, jak co kilka miesięcy. Tak brzmiała umowa: ja pilnuję, żeby na dole nie robili bałaganu samotni ludzie bez opieki, a oni nie schodzą nigdy do starych tuneli pod linią powodziową."
+    },
+    {
+      "speaker": "szron",
+      "text": "Kupiłeś spokój dla nas cudzymi ludźmi z ulicy. Ludźmi, którzy potem trafiali na stoły pod kampusem."
+    },
+    {
+      "speaker": "tomasz",
+      "text": "Nie znałem słowa „kamerton”. Myślałem, że zamykają ich w celach, jak dawniej w Hutach. Ale gdybyś wiedział wcześniej... Gdybyś widział, ilu naszych, psia krew, przeżyło te dziewięć lat, bo patrole omijały Kamienną..."
+    },
+    {
+      "speaker": "szron",
+      "text": "Nie mów mi o liczbach. Nikt cię, kurwa, nie prosił o taki handel."
+    },
+    {
+      "speaker": "tomasz",
+      "text": "Bo wiedziałem, że byś nie pozwolił. Ktoś musiał wziąć ten brud na siebie, żebyś ty mógł robić czystą robotę z tablicą misji."
+    },
+    {
+      "speaker": "bajt",
+      "text": "Przynajmniej teraz rozumiem, skąd zawsze wiedziałeś, którędy chodzą patrole pod estakadą."
+    },
+    {
+      "speaker": "tomasz",
+      "text": "Zostanę do rana, jeśli chcesz. Albo wyjdę od razu."
+    },
+    {
+      "speaker": "szron",
+      "text": "Nie wyjdziesz w ciemno, żeby im jeszcze powiedzieć, gdzie siedzimy. Zamkniesz się w starej dyżurce za barem. O świcie otworzę ci boczny szyb za Niecką. Pójdziesz na zachód i nie wrócisz pod ten adres."
+    },
+    { "speaker": "tomasz", "text": "Dobrze, Szron. Nie będę szarpał klamki." },
+    {
+      "speaker": "mira",
+      "text": "Pilnuj lepiej tej stacji do rana, Szron. Jak jego dowódca nie wrócił z Hut, w Koronie już wiedzą, że coś tu, kurwa, śmierdzi."
+    }
+  ],
+  "radio": [
+    {
+      "trigger": "enterSection:kanal",
+      "lines": [
+        {
+          "speaker": "bajt",
+          "text": "Kanał zamknięty, nikt poza mną i Szronem nie ma podsłuchu na tej częstotliwości. Idziesz pod starą przepompownię, to nasz Punkt A."
+        }
+      ]
+    },
+    {
+      "trigger": "enterSection:przepompownia",
+      "lines": [
+        {
+          "speaker": "szron",
+          "text": "Włącz mały przekaźnik przy bramie pompowni i zejdź wyżej na kładkę. Daj im trzydzieści sekund na reakcję."
+        }
+      ]
+    },
+    {
+      "trigger": "objective:punkt-a:progress:66",
+      "lines": [
+        {
+          "speaker": "bajt",
+          "text": "...Dwadzieścia sekund. Czysto na kamerze przy porcie i pod estakadą w Bulwarze. U ciebie?"
+        }
+      ]
+    },
+    {
+      "trigger": "objective:punkt-a:done",
+      "lines": [
+        {
+          "speaker": "szron",
+          "text": "Jeden dron zwiadowczy na rutynie. Nie zna częstotliwości sygnału. Pakuj się dalej na wschód, do Hut — Punkt B."
+        }
+      ]
+    },
+    {
+      "trigger": "enterSection:nastawnia",
+      "lines": [
+        {
+          "speaker": "bajt",
+          "text": "Sprawdzałem znowu pozostałe dwa punkty. Zero ruchu, nawet zwykłe patrole trzymają się z dala. Jeśli ktoś sprzedał tę trasę, wybrał rozjazd pod suwnicą numer cztery."
+        },
+        {
+          "speaker": "szron",
+          "text": "Szykuj sprzęt. Po śmierci Brandta wywiad Kurogane przejął Orbis Grid — nie przyślą samych tarczowników z odlewni."
+        }
+      ]
+    },
+    {
+      "trigger": "objective:przekaznik-b:done",
+      "lines": [
+        {
+          "speaker": "bajt",
+          "text": "Cholera, ruch na wszystkich torach dojazdowych! Trzy furgonetki bez znaków, podpięcie prosto pod sieć Korony!"
+        },
+        {
+          "speaker": "szron",
+          "text": "Nie szukają podejrzanych. Ustawiają blokadę dokładnie na godzinę fikcyjnego transportu. Zatrzymaj ich i zdejmij dowódcę, zanim wymaże tablet!"
+        }
+      ]
+    },
+    {
+      "trigger": "encounter:dowodca:started",
+      "lines": [
+        {
+          "speaker": "bajt",
+          "text": "Łapię ich kanał: „Nie ten ładunek, kurwa. Mamy jednego. Zdejmować.” Ten z przodu ma szyfrowany terminal na przedramieniu."
+        }
+      ]
+    },
+    {
+      "trigger": "objective:tablet:started",
+      "lines": [
+        {
+          "speaker": "bajt",
+          "text": "Po jego upadku system odpali czyszczenie pamięci w kilkanaście sekund!"
+        }
+      ]
+    },
+    {
+      "trigger": "objective:tablet:done",
+      "lines": [
+        {
+          "speaker": "bajt",
+          "text": "Mam zrzut! Daj mi sekundę na rozbicie nagłówka... Jest tekst rozkazu: „Przechwycenie o pierwszej trzydzieści, stary rozjazd pod suwnicą numer cztery, ładunek bez eskorty.”"
+        },
+        { "speaker": "szron", "text": "...Powtórz dokładnie drugą linijkę." },
+        {
+          "speaker": "bajt",
+          "text": "„Stary rozjazd pod suwnicą numer cztery, ładunek bez eskorty, okno między pierwszą a drugą.”"
+        },
+        {
+          "speaker": "szron",
+          "text": "Tylko jedna osoba dostała te słowa dokładnie w takiej kolejności."
+        },
+        {
+          "speaker": "bajt",
+          "text": "Szron... na pewno się nie pomyliłeś z kartkami?"
+        },
+        {
+          "speaker": "szron",
+          "text": "Nie mylę takich rzeczy. Zwijaj się stamtąd, Kurier. Wracaj od razu na Kamienną."
+        }
+      ]
+    },
+    {
+      "trigger": "enterSection:odwrot",
+      "lines": [
+        {
+          "speaker": "szron",
+          "text": "Zostaw niedobitków przy bocznicy, jeśli nie blokują zejścia. Nikt nie może wyprzedzić nas do stacji przed świtem."
+        }
+      ]
+    }
+  ],
+  "hints": [
+    {
+      "id": "reflektory",
+      "trigger": "enterSection:wezel",
+      "text": "Reflektory świecą od zachodu. Kontenery osłonią cię przed snajperem na kładce."
+    },
+    {
+      "id": "czyszczenie",
+      "trigger": "objective:tablet:started",
+      "text": "Masz 20 sekund na podniesienie tabletu."
+    }
+  ],
+  "bonuses": [
+    {
+      "id": "rozbrojenie",
+      "kind": "objectiveDone",
+      "label": "Rozbrojenie czujnika",
+      "objective": "czujnik",
+      "until": "punkt-a",
+      "reward": { "data": 20 }
+    },
+    {
+      "id": "szybki-zrzut",
+      "kind": "pickupWithin",
+      "label": "Przejęcie w 10 sekund",
+      "objective": "tablet",
+      "withinS": 10,
+      "reward": { "cores": 1 }
+    }
+  ],
+  "rewards": { "firstClear": { "data": 145, "cores": 2 } }
+}

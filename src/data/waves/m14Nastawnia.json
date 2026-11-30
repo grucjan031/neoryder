@@ -1,0 +1,21 @@
+{
+  "id": "m14Nastawnia",
+  "firstBreakS": 0,
+  "breakS": 1,
+  "maxAlive": 8,
+  "minSpawnDistance": 0,
+  "spawnPoints": [
+    { "x": 121, "y": 0, "z": 4 },
+    { "x": 118, "y": 0, "z": -5 }
+  ],
+  "waves": [
+    {
+      "spawnIntervalS": 0.35,
+      "groups": [
+        { "enemy": "gunner", "count": 1 },
+        { "enemy": "shielder", "count": 1 },
+        { "enemy": "sniper", "count": 1 }
+      ]
+    }
+  ]
+}

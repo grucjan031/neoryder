@@ -10,6 +10,16 @@ export const missionCheckpointSchema = z.object({
   objectives: z.record(z.string(), z.enum(['pending', 'active', 'done'])),
   completedEncounters: z.array(z.string()),
   raisedAlarms: z.array(z.string()).optional(),
+  escort: z
+    .object({
+      position: z.object({ x: z.number(), y: z.number(), z: z.number() }),
+      hp: z.number().finite().nonnegative(),
+      state: z.enum(['waiting', 'following', 'holding', 'evacuated', 'dead']),
+      hideSpot: z.number().int().nonnegative().optional(),
+      alarmHandled: z.boolean(),
+    })
+    .optional(),
+  heardRadio: z.array(z.string()).optional(),
   bonusStates: z.record(z.string(), z.enum(['done', 'failed'])).optional(),
   shutdownInterruptions: z
     .record(z.string(), z.number().int().nonnegative())
@@ -21,7 +31,33 @@ export const missionCheckpointSchema = z.object({
       running: z.boolean(),
     })
     .optional(),
+  blackout: z.boolean().optional(),
+  chorus: z
+    .object({
+      clock: z
+        .object({
+          elapsedS: z.number().nonnegative(),
+          periodS: z.number().positive(),
+          windowS: z.number().positive(),
+          active: z.boolean(),
+        })
+        .refine(
+          (c) => c.elapsedS < c.periodS && c.windowS <= c.periodS,
+          'Faza zegara poza zakresem.',
+        ),
+      parries: z.number().int().nonnegative(),
+      warned: z.boolean(),
+    })
+    .optional(),
+  floodElapsedS: z.number().finite().nonnegative().optional(),
   elapsedS: z.number().finite().nonnegative(),
+  wipe: z
+    .object({
+      id: z.string(),
+      position: z.object({ x: z.number(), y: z.number(), z: z.number() }),
+      elapsedS: z.number().finite().nonnegative(),
+    })
+    .optional(),
   kills: z.number().int().nonnegative().optional(),
   completed: z.boolean(),
   loadout: savedLoadoutSchema,

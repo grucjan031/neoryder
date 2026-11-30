@@ -2586,6 +2586,13 @@ kończy spotkanie. `query('subdue')` zwraca `id`, `hp`, `maxHp`, `subdued`,
 Niedokończone pojmanie po odrodzeniu/wczytaniu cofa się do pojedynku; ukończona
 opaska pozostaje zapisana. Brak zmiany formatu zapisu i wspólnych zdarzeń.
 
+## Podpis paska obrony
+
+Opcjonalne `defend.progressLabel` i `defend.pausedLabel` zastępują w panelu celów
+domyślne „Transfer” i „TRANSFER WSTRZYMANY — wróć do strefy”
+(`src/data/ui/missionDialogue.pl.json`). M15 używa ich dla ewakuacji kamertonów
+i czyszczenia terminala Bajta.
+
 ## Progi kontrolne transferu M10
 
 Opcjonalne `defend.checkpoints: number[]` zawiera rosnące, unikalne ułamki
@@ -2798,3 +2805,59 @@ Pchnięcie przekazuje kierunek i impuls przez `DamageInfo.dir/knockback`. Scena 
 Cel liniowy `shutdown` przyjmuje pozycję, czasy `holdS`, `stabilizeS`, `interruptS`, `suppressS`, promienie `interruptRadiusM`, `suppressRadiusM`, ułamek `interruptPenalty`, zależności i opcjonalne progi fal. Zgłasza `objective:<id>:started|interrupted|done`. Przerwanie przekreśla premię `noInterrupt` dla wskazanych konsol. Poziom przekazuje bossowi punkty `debrisAnchors`.
 
 Opcjonalne `shutdown.capsules` zawiera pozycje lampek przy skroniach więźniów. Wartość `shutdownInterruptions` checkpointu liczy przejęcia według id stanowiska. Kwestie Lind w JSON mają `speaker: "lind"`. Przy ładowaniu schematu wspólne słowniki prezentacji otrzymują podpis „Dr Agata Lind” i inicjały „AL”. Karta radia i odprawy zachowuje identyfikator `lind` także po podziale dłuższej kwestii na strony.
+
+## M14 — tablet dowódcy
+
+Cel `pickup` przyjmuje opcjonalne pola `dropAtKill`, `wipeS` i `bonusWithinS`. Śmierć bossa wskazanego przez `spawnAfter` przekazuje pozycję do symulacji celów. Checkpoint przechowuje pole `wipe` z ID, pozycją i czasem od upuszczenia. Upłynięcie limitu kończy misję komunikatem „Tablet wyczyszczony”. Premia `pickupWithin` porównuje czas podniesienia z progiem `withinS` włącznie.
+
+Opcjonalne `encounter.deployment` przypisuje archetypowi listę stanowisk startowych ze współrzędną stóp. Kolejne udane spawny tego archetypu zajmują kolejne stanowiska cyklicznie. Pole `bossFor` wskazuje ID celu misji. Definicja fali określa archetyp bossa. Pole `until` w danych NPC kryjówki ukrywa postać po ukończeniu wskazanej misji.
+
+## M15 — obrona Kamiennej
+
+Opcjonalne `killBoss.timeoutS` kończy aktywny cel także po upływie limitu. Spotkanie z `bossFor` może zakończyć go wcześniej. `countdown.completeOnExpiry` wskazuje cel zaliczany po wyzerowaniu zegara. Spotkanie z `repeatUntil` powtarza ostatnią falę do ukończenia wskazanego celu. Pole `untilObjective` zatrzymuje posiłki po etapie, a `hackerTarget` wskazuje broniony terminal. Terminal ma hurtbox, a `missions.kamienna.terminalHp/terminalDamageScale` określają jego zdrowie i mnożnik trafień hakerów. Próg połowy HP wysyła `terminal:half`. Zniszczenie ponawia checkpoint z pełnym HP. `level.floodFinale` określa cel wyzwalający powódź, środek dna, końcową rzędną świata `surfaceY` (powyżej dna) i rozmiar zalewanej strefy w osiach XZ. Checkpoint przechowuje `floodElapsedS` w sekundach. Kryjówka filtruje także ognie i elementy `setPieces` według pól kampanii `after` i `until`.
+
+## M16 — eskorta i alarm piętra
+
+Każda grupa wykrycia uruchamia własne posiłki. Flaga alarmu eskorty wymaga podniesionej grupy i aktywnego spotkania tej grupy. Grodzie otwierają się, gdy zginie ostatni z aktualnych oddziałów.
+
+Opcjonalne `level.escort` podaje `id`, `label`, pozycje stóp `start`, `hideSpots[]`, `station` i zależność `startAfter?`. Scena przekazuje gotowość eskorty do `MissionObjectives.canComplete`. Cele `reach`, `defend` i `exit` mogą wymagać eskorty przez `withEscort`. Cel `reach` bez `timeLimitS` czeka na gracza bez odliczania. Checkpoint misji może przechować stan eskorty.
+
+Zależność od alarmu akceptuje dodatkowe grupy w `anyOf`. Wystarczy wykrycie przez jedną z wymienionych grup. Zależność dotyczy także posiłków uruchamianych progiem obrony. `noAlarm.alarmGroup` przyjmuje identyfikator albo niepustą listę. Wpis radia z `unlessAlarm: true` wymaga pustej historii alarmów. `stealth.visibleCone` oznacza widoczne pole skanu dronów patrolu.
+
+Grodzie M16 mają opcjonalne `closedDuringAlso` wskazujące drugie, niezależne spotkanie. Eskorta używa pary punktów `gateExits` po zachodniej i wschodniej stronie i pola `stationScreen` z pozycją i kątem monitora pobierania. Opcjonalne `displayPanels[]` definiują stałe powierzchnie świetlne przez `position`, `size`, `yaw` i `color`. Są scalane materiałami, nie dodają kolizji ani świateł punktowych. Radio `alarm:first` reaguje na pierwszy alarm przejścia.
+
+### Grupy celów i zasilanie poziomu
+
+Cel z `parallel: true` pomija warunek kolejności listy. Nadal obowiązują `unlockAfter` i `level.objectiveAfter`. HUD może pokazać razem dostępne cele równoległe. Interakcja z `prop: "lever"` obraca rączkę zgodnie z postępem. Jej opcjonalne `yaw` jest kątem montażu w radianach.
+
+Po zaliczeniu celu z `group`, `MissionObjectives` emituje `group:<id>:<n>`. Liczbę `n` wyznacza z ukończonych celów, również po wczytaniu zapisu. `countdown.startOn` i `stopOn` przyjmują wyzwalacz. Dotychczasowe `stopOn` z samym id celu nadal zatrzymuje zegar po jego ukończeniu. `bonuses[].kind = "countdownRemaining"` wskazuje zegar przez `countdown` i porównuje zachowane sekundy z progiem `minS` w chwili zatrzymania.
+
+Punkt kontrolny z `onSignal` zapisuje się przy wskazanym zdarzeniu. W M17 po każdej szynie zapis obejmuje cele, spotkania, premie, czas i stan `blackout`. Zaliczone równoległe cele mogą występować w dowolnej kolejności. Cele sekwencyjne nadal wymagają ukończenia wcześniejszych celów obowiązkowych. Przy wygaśnięciu przeciążenia `retryFromStart` podaje komunikat porażki, a misja zapisuje początkowy checkpoint z trzema czynnymi szynami i nieuruchomionym zegarem.
+
+`radio[].whileCountdown` porównuje wartość logiczną ze stanem pracy zegara. `firstStation` oznacza pierwsze wejście do dowolnej hali podstacji. Pole elektryczne z `activeWhile: "countdown"` działa podczas odliczania, o ile cel interakcji nie odciął go przez `disablesHazards`.
+
+`level.staticBatching` włącza scalanie statyki po inicjalizacji pokoju. Sygnał `level.blackoutOn` uruchamia wygaszanie świateł i paneli z `grid: true`. Opcjonalne `band` (0–2) opóźnia zanik kolejnych pasm panoramy.
+
+Pole poziomu `ambience` zawiera źródła przestrzenne zgodne z `AmbienceSource`. Misja rejestruje je w AudioSystem przy inicjalizacji i zwalnia przy opuszczeniu poziomu.
+
+Cele obsługują `availableWhileGroup: { group, count }`. Premia `objectiveDone` może wskazać `countdown` oraz `addsCountdownS`. Misja dolicza czas raz przy zdobyciu premii. Pole `countdown.onExpiry.resetTo` wskazuje początkowy checkpoint próby. Śmierć przy biegnącym zegarze zachowuje mniejszy z czasów checkpointu i chwili śmierci.
+
+W poziomie z zaciemnieniem `displayPanels[].beaconHz` oznacza częstotliwość pulsowania kuli ostrzegawczej, a `label` zamienia panel w szyld z tekstem. Pola `size`, `position`, `yaw` i `color` definiują wymiary, umiejscowienie i barwę. Szyldy i lampy ostrzegawcze M17 mają `grid: false`.
+
+Dekoracja GLB z `grid: true` i opcjonalnym `tint` ma własne materiały emisyjne. Zaciemnienie wygasza nadruk ekranu i świetlne elementy obudowy razem z lampami sieci.
+
+### Chór i przekaźnik (M18)
+
+W M18 `sightScreenBlocks` wskazuje indeksy pionowych, nieobróconych płyt w `blocks`. Widok może odrzucić statyczną siatkę, jeśli cała jej obwiednia rzutuje się na płytę z pozycji kamery.
+
+Poziom z `blackoutAtStart: true` od pierwszej klatki używa wygaszonej sieci. Pole `chorusRelay` podaje pozycje rdzenia i emitera, identyfikatory celów pojmania i zniszczenia oraz trzech wzmacniaczy. Zsynchronizowane spotkanie podaje `chorus: { periodS, windowS, periodSIfBonus? }`. Opcjonalna zależność AI `attackGate?(id: EntityId, leadS: number): boolean` dopuszcza wejście w zapowiedź, jeśli po `leadS` jej koniec wypada w oknie pulsu. `onAttackStart?(id)` zgłasza początek wymachu lub salwy przed obsługą trafienia. `Assaulter.resetCombat()` usuwa hitbox i zwalnia token.
+
+EventBus publikuje `chorus:warning` pół okresu przed uderzeniem i `chorus:pulse` na jego początku (oba z polem `ids: EntityId[]`). Zniszczenie odsłoniętego rdzenia publikuje `chorus:off` z pustym obiektem. Premia `parriesOnPulse` przyznaje nagrodę po `count` parowaniach Kuriera przeciw uczestnikom, którzy rozpoczęli atak w bieżącym takcie. Pocisk identyfikuje strzelca przez `parry_success.attacker`. Rejestr `projectile_spawned` wiąże też identyfikator pocisku z salwą i wygasa na kolejnym pulsie.
+
+Premia `allObjectives` wymaga wykonania wszystkich celów z `objectives` przed pierwszym wejściem do sekcji `beforeSection`. Stan punktu kontrolnego obejmuje fazę i okres zegara, liczbę parowań, ostrzeżenie dla gracza i wynik premii. Odtworzenie punktu przed placem rozpoczyna walkę z Tymonem od początku. Punkt zapisany po zniszczeniu rdzenia wznawia eskortę z wyłączonym Chórem.
+
+## Otwarte windy Masztu
+
+Windę z `open` prowadzi misja, a `rails` wskazuje boki z barierką. `speedMS` oznacza metry na sekundę. Podłoga pozostaje kinematycznym ciałem kabiny. Sterownik `MissionLift` przyjmuje czas symulacji i oddaje wysokość stóp pasażerów. Zatrzymanie napędu zachowuje postęp. `lift:progress { id, percent }` zgłasza osiągnięcie progu desantu jeden raz, także gdy kabina po zerwaniu ponownie mija tę wysokość. `lift:snap { id }` i odpowiadający mu sygnał radiowy `lift:w3:snap` oznaczają początek opadania platformy.
+
+Opcjonalny argument `wind` w kroku pokoju i gracza przekazuje poziome składowe prędkości `x` i `z` w m/s oraz mnożnik `groundFraction` dla ruchu po ziemi. Skok i dash korzystają z pełnej prędkości wiatru. Przesunięcie korzysta z czasu gracza po hitstopie. Otwarta winda wskazuje kodownik i górny przystanek przez `objectives.code` i `objectives.ride`. Premia `liftIntegrity.lifts` wymienia platformy. Pola `towerSnipers.encounter` i `until` wskazują spotkanie i cel rozliczający premię. Opcjonalne `waitForExitRadio` opóźnia podsumowanie do zakończenia ostatniej karty radia, najdłużej o `tuning.missions.exitRadioMaxWaitS` (12 s), żeby zaległa kolejka nie blokowała końca misji. Pole `displayPanels[].gain` skaluje jasność emisji.

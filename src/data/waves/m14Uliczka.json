@@ -1,0 +1,20 @@
+{
+  "id": "m14Uliczka",
+  "firstBreakS": 0,
+  "breakS": 1,
+  "maxAlive": 8,
+  "minSpawnDistance": 0,
+  "spawnPoints": [
+    { "x": 25, "y": 0, "z": -3 },
+    { "x": 35, "y": 0, "z": 4 }
+  ],
+  "waves": [
+    {
+      "spawnIntervalS": 0.35,
+      "groups": [
+        { "enemy": "assaulter", "count": 2 },
+        { "enemy": "drone", "count": 1 }
+      ]
+    }
+  ]
+}

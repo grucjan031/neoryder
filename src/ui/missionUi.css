@@ -12,6 +12,9 @@
 .mission-dialogue[data-speaker='mira'] {
   --mission-speaker: #c0a4ff;
 }
+.mission-dialogue[data-speaker='marta'] {
+  --mission-speaker: var(--c-warm);
+}
 .mission-dialogue[data-speaker='tomasz'] {
   --mission-speaker: var(--c-success);
 }

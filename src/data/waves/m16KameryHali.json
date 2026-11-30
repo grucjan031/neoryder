@@ -1,0 +1,15 @@
+{
+  "id": "m16KameryHali",
+  "firstBreakS": 0,
+  "breakS": 1,
+  "maxAlive": 6,
+  "minSpawnDistance": 0,
+  "spawnPoints": [
+    { "x": 58, "y": 0, "z": -4.65 },
+    { "x": 77, "y": 0, "z": 0.5 },
+    { "x": 59, "y": 0, "z": 6 }
+  ],
+  "waves": [
+    { "spawnIntervalS": 0.24, "groups": [{ "enemy": "drone", "count": 3 }] }
+  ]
+}

@@ -17,6 +17,9 @@ export interface InputDevice {
 type ConquestPointId = 'A' | 'B' | 'C' | 'D' | 'E';
 
 export interface GameEvents {
+  'chorus:pulse': { ids: EntityId[] };
+  'chorus:warning': { ids: EntityId[] };
+  'chorus:off': Record<string, never>;
   civilianPanicked: { id: EntityId };
   civilianKilled: { id: EntityId; by: EntityId | null };
   elevatorCalled: { id: string; stop: number };
@@ -94,6 +97,8 @@ export interface GameEvents {
   slide_started: { user: EntityId };
   slide_ended: { user: EntityId };
   // F1 — kamera i czas (#03, #13)
+  'lift:progress': { id: string; percent: number };
+  'lift:snap': { id: string };
   camera_shake: { intensity: number; durationS: number; dir: Vec3 | null };
   slowmo: { timeScale: number; durationS: number };
   // F1 — bronie i pociski (#06)

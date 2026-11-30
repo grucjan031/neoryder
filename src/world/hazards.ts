@@ -12,6 +12,7 @@ import slowed from '../data/statuses/slowed.json';
 interface MissionHazardHooks {
   floodActive(position: Vec3): boolean;
   continuousLasers?: readonly string[];
+  countdownRunning?(): boolean;
   disabled(id: string): boolean;
   contact(id: string): void;
   warn(id: string): void;
@@ -182,8 +183,11 @@ export class HazardSystem {
     const state = entry.state;
     state.alive = entry.alive;
     if (
-      (d.kind === 'laser_gate' || d.kind === 'electric_field') &&
-      this.hooks?.disabled(d.id)
+      ((d.kind === 'laser_gate' || d.kind === 'electric_field') &&
+        this.hooks?.disabled(d.id)) ||
+      (d.kind === 'electric_field' &&
+        d.activeWhile === 'countdown' &&
+        !this.hooks?.countdownRunning?.())
     ) {
       state.alive = false;
       state.phase = 'off';

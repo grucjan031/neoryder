@@ -1,0 +1,21 @@
+{
+  "id": "m18Krag",
+  "firstBreakS": 0,
+  "breakS": 1,
+  "maxAlive": 8,
+  "minSpawnDistance": 0,
+  "spawnPoints": [
+    { "x": 54, "y": 0, "z": 1 },
+    { "x": 62, "y": 0, "z": -1.8 },
+    { "x": 67, "y": 0, "z": 2 }
+  ],
+  "waves": [
+    {
+      "spawnIntervalS": 0.12,
+      "groups": [
+        { "enemy": "assaulter", "count": 3 },
+        { "enemy": "gunner", "count": 1 }
+      ]
+    }
+  ]
+}

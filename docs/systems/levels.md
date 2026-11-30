@@ -543,3 +543,39 @@ Sprawdzenie mechanik w scenie `?scene=mission&mission=m12-sluza&debug=1` po odbl
 ## Zakład Kalibracji (M13)
 
 Od śluzy przez magazyn i trzy skrzydła prowadzi trasa do hali 36 × 36 m oraz wschodniej windy. Osiem wnętrz korzysta z profilu `indoorIndustrial`. Każde ma cztery podwieszane lampy i dwie przyścienne listwy. Na galerię strzelców nad zachodnim wejściem prowadzi z boku hali piętnaście stopni na wysokość 3,6 m. Sterownia hali ma osobny bieg dziesięciu stopni. Sześć kolumn osłania stanowisko K-112. Przy rozbitych kapsułach i skrzyniach poziom przekazuje sześć punktów `debrisAnchors` do Chwytu Lind. Statyczne postacie przy windzie korzystają z `objectiveNpcs`. Kontrola regeneracji danych: `node tools/levels/buildM13.mjs`.
+
+## Niecka i bocznice Hut (M14)
+
+Kanał prowadzi pod mostem na plac przepompowni. Do kładki A prowadzi dziesięć stopni po 24 cm. Za łącznikiem i suchą nastawnią otwiera się węzeł 40 × 32 m z czterema kontenerami, dwiema parami szyn i suwnicą nr 4. Na południowym skraju placu piętnaście stopni prowadzi na kładkę snajpera 3,6 m nad torami. Checkpoint po walce obejmuje cały węzeł. Przejście przez blokadę i schody prowadzi na Kamienną.
+
+Poziom korzysta z profilu `drizzleWind` i stref osłoniętych przed deszczem. Trasę, rozmieszczenie fal i dialogi ze scenariusza odtwarza `node tools/levels/buildM14.mjs`.
+
+### M15 — Węzeł Kamienna
+
+`node tools/levels/buildM15.mjs` nakłada obronę na układ kryjówki po M14. Wejście do magazynu jest po stronie peronu 1, pod północną galerią przy x = −22. Z torów prowadzi do niego peron. Z obu krańców północnej galerii schody prowadzą na poziom szybu na wysokości 5,5 m. Natarcie korzysta ze wschodniego tunelu, kładki i zachodniej barykady. Tafla obejmuje tory i oba portale do krawędzi peronów.
+
+## Sala monitorów
+
+`node tools/levels/buildM16.mjs` generuje siedem sekcji od rampy pod estakadą Bulwaru po amfiteatr operatorski. Pion techniczny łączy posadzki parteru i piętra. Strefy opadu kończą się przy osłonach dachowych. W korytarzu trzy bramki działają przez 3 sekundy i gasną na 2 sekundy. Dwa lokalne wyłączniki odcinają po jednej bramce do końca misji.
+
+Patrole hali i przedpola mają osobne grupy alarmowe. Przy wykryciu grodzie zatrzymują przejście do czasu pokonania posiłków. Boczną trasę otwiera krata. Biurko Marty wyzwala rozmowę, a stanowisko Bajta wiąże obronę z pozycją eskorty.
+
+### Podstacje M17
+
+Flaga staticBatching uruchamia dodatkowe scalanie statyki komórkami oraz jeden przebieg naklejek po inicjalizacji pokoju. M17 ma trzy odnogi od wspólnego szybu. Lampy grid i trzy pasma okien gasną po sygnale blackoutOn. Emisyjne oznaczenia drogi powrotnej i sygnał Masztu są zasilane niezależnie.
+
+Węzeł łączy halę transformatorów Hut, taras pod estakadą i maszynownię Tamy. Szklana bariera tarasu ma niewidzialny kolider. Stan zaciemnienia steruje lampami bez wygładzania, panelami oraz oknami fasad i pierścieni panoramy. Fala przechodzi przez trzy pasma co 0,3 s. Około 10% wcześniej zapalonych okien przechodzi na ciepłe światło akumulatorów. Na Maszcie pozostają trzy czerwone lampy ostrzegawcze o częstotliwości 1 Hz.
+
+### Targ na Bulwarze w M18
+
+`node tools/levels/buildM18.mjs` odtwarza poziom, misję i fale. Trasa zaczyna się na dole schodów technicznych. Biegnie za straganami, przez pierwszy krąg synchronizacji, zalane pasaże i węzeł kablowy. Między obrzeżami, targiem, pasażami i węzłem przejścia mają naprzemienne wejścia po obu stronach osi. Zasłony wpisane w `sightScreenBlocks` ukrywają całkowicie przesłoniętą statykę. Z pomostu widać trzy czerwone obręcze masztu i emiter na wozie. Za placem wschodnia rampa schodzi do windy towarowej.
+
+`blackoutAtStart` włącza zaciemnienie już przy wejściu. Światła bateryjne i oznaczenia zejść zachowują zasilanie. Pole `chorusRelay` podaje środek rdzenia i pozycję emitera na maszcie, identyfikatory celu pojmania i celu zniszczenia oraz trzy wzmacniacze. `encounter.chorus` określa okres taktu i długość okna ataku. Na placu `periodSIfBonus` ustala okres po odłączeniu wzmacniaczy. Pusta lista `escort.hideSpots` oznacza trasę do windy bez wnęk.
+
+### Maszt w M19
+
+Generator `node tools/levels/buildM19.mjs` buduje siedem sekcji liniowego poziomu. Podesty leżą na wysokościach 0, 40, 80 i 130 m. Przy kodowniku trzeba wejść na krawędź platformy. Krata i bębny jadą razem z kinematyczną podłogą. Pole `liftSpawn` wiąże podest mijankowy z windą i procentem jazdy. Desant pojawia się przy krawędzi 2,5 m nad pokładem. Snajperzy mają własne balkony. Światło Idy znajduje się w scenie od wejścia z natężeniem zero. Po zerwaniu render interpoluje jego wysokość, rozjaśnia źródło i odsłania stożek z cząstkami. Zasięg podmuchów określa bryła `windZones[].zone`.
+
+W trybie debug `mission stage 1` do `mission stage 4` odtwarza dolny pomost albo jeden z trzech górnych przystanków. `lift state` pokazuje stan napędu, `lift speed 10` przyspiesza symulację jazdy dziesięciokrotnie, a `lift snap` uruchamia oczekującą trzecią platformę i zrywa hamulec z ograniczeniem opadu do dolnego przystanku.
+
+Maszt ma stalowe ramy i prowadnice z lampami, pokłady kratowe, pomosty techniczne oraz taras nawigacyjny ze śluzą w podstawie iglicy.

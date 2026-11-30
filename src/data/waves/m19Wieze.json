@@ -1,0 +1,15 @@
+{
+  "id": "m19Wieze",
+  "firstBreakS": 0,
+  "breakS": 1,
+  "maxAlive": 8,
+  "minSpawnDistance": 0,
+  "spawnPoints": [
+    { "x": 34, "y": 59, "z": -16 },
+    { "x": 46, "y": 71, "z": -19 },
+    { "x": 58, "y": 83, "z": -17 }
+  ],
+  "waves": [
+    { "spawnIntervalS": 0.18, "groups": [{ "enemy": "sniper", "count": 3 }] }
+  ]
+}

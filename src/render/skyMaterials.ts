@@ -4,6 +4,7 @@ import {
   DoubleSide,
   ShaderMaterial,
   Vector2,
+  Vector3,
 } from 'three';
 import { SKY_PALETTE } from './skyline';
 
@@ -28,6 +29,7 @@ export interface SkyUniforms {
   glowStrength: { value: number };
   cloudStrength: { value: number };
   cloudSpeed: { value: number };
+  windowGrid: { value: Vector3 };
   windowEmission: { value: number };
   beaconBrightness: { value: number };
   windowCycleHz: { value: number };
@@ -58,6 +60,7 @@ export function createSkyUniforms(): SkyUniforms {
     glowStrength: { value: 1 },
     cloudStrength: { value: 1 },
     cloudSpeed: { value: 0.004 },
+    windowGrid: { value: new Vector3(1, 1, 1) },
     windowEmission: { value: 1 },
     beaconBrightness: { value: 1 },
     windowCycleHz: { value: 0.18 },
@@ -132,6 +135,7 @@ const buildingCommon = /* glsl */ `
   uniform float time;
   uniform float windowEmission;
   uniform float elevated;
+  uniform vec3 windowGrid;
   uniform float windowCycleHz;
   uniform float windowAnimatedShare;
   uniform float windowFadeShare;
@@ -206,6 +210,12 @@ const buildingCommon = /* glsl */ `
     // Pojedyncze okna w innym odcieniu (bursztyn / błękit) ożywiają ciepłą biel.
     float odd = hash12(cell + seed);
     if (odd > 0.93) windowTint = paletteColor(odd > 0.975 ? 2.0 : 0.0);
+    float grid = vParams2.z < 1.0 ? windowGrid.x : (vParams2.z < 2.0 ? windowGrid.y : windowGrid.z);
+    if (grid < 1.0) {
+      float battery = step(hash12(cell * 2.37 + seed), 0.10);
+      windowLit *= mix(grid, 1.0, battery);
+      windowTint = mix(windowTint, vec3(1.0, 0.78, 0.48), battery * (1.0 - grid));
+    }
     windowTint *= 0.4 + 0.6 * hash12(cell * 1.3 + seed);
   }
 `;

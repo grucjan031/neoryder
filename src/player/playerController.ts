@@ -27,6 +27,12 @@ import { Stats, type StatId } from '../core/stats';
 import { PlayerStamina, staminaStatsSchema } from './stamina';
 import { CollisionGroup, interactionGroups } from '../physics';
 
+export interface PlayerWind {
+  x: number;
+  z: number;
+  groundFraction: number;
+}
+
 export interface PlayerState {
   /** Środek kapsuły. */
   position: Vec3;
@@ -173,7 +179,7 @@ export class PlayerController {
     this.setHeight(this.ctx.tuning.player.capsuleHeight, false);
   }
 
-  step(dt: number, input: InputSnapshot): void {
+  step(dt: number, input: InputSnapshot, wind?: PlayerWind): void {
     const s = this.state;
     const t = this.ctx.tuning.player;
     this.look(input);
@@ -260,16 +266,17 @@ export class PlayerController {
       s.velocity.y,
     );
     if (platform) this.controller.disableSnapToGround();
+    const windScale = wind && s.grounded && !dashing ? wind.groundFraction : 1;
     this.controller.computeColliderMovement(
       this.collider,
       {
-        x: s.velocity.x * dt,
+        x: (s.velocity.x + (wind?.x ?? 0) * windScale) * dt,
         y: platform
           ? 0
           : (s.grounded
               ? Math.min(s.velocity.y, -t.groundStickSpeed)
               : s.velocity.y) * dt,
-        z: s.velocity.z * dt,
+        z: (s.velocity.z + (wind?.z ?? 0) * windScale) * dt,
       },
       QueryFilterFlags.EXCLUDE_SENSORS,
       this.groups,

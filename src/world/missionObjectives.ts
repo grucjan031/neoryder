@@ -40,13 +40,34 @@ export class MissionObjectives {
   activeShutdown?: Shutdown;
   private readonly connection = new Map<string, number>();
   failed: string | null = null;
+  wipe?: MissionCheckpoint['wipe'];
+
+  dropPickup(id: string, position: Vec3): void {
+    this.wipe = { id, position: { ...position }, elapsedS: 0 };
+    this.hooks.signal(`objective:${id}:started`);
+  }
+
+  pickedWithin(id: string, seconds: number): boolean {
+    const pickup = this.mission.objectives.find((o) => o.id === id);
+    return (
+      pickup?.kind === 'pickup' &&
+      this.wipe?.id === id &&
+      this.objectives[id] === 'done' &&
+      this.wipe.elapsedS <=
+        Math.min(seconds, pickup.bonusWithinS ?? seconds) + 1e-9
+    );
+  }
   /** Host może blokować ukończenie (np. osłoną), zachowując widoczny kierunek celu. */
+  blockedByEncounter: (objective: MissionObjective) => boolean = () => false;
   canComplete: (objective: MissionObjective) => boolean = () => true;
+  /** Misje z okresową osłoną mogą wznowić walkę po utracie okna pojmania. */
+  retryCapture?: (id: string) => boolean;
+  parallelOptional = false;
   optionalAvailable: (objective: MissionObjective) => boolean = () => true;
   private readonly pauseAnnounced = new Set<string>();
   private readonly started = new Set<string>();
   constructor(
-    readonly mission: Pick<MissionDefinition, 'objectives'>,
+    readonly mission: Pick<MissionDefinition, 'objectives' | 'bonuses'>,
     readonly ids: readonly string[],
     state: Pick<RunState, 'objectives' | 'objectiveProgress'>,
     private readonly hooks: ObjectiveHooks,
@@ -70,6 +91,7 @@ export class MissionObjectives {
   position(objective: MissionObjective): Vec3 | null {
     if ('position' in objective) return objective.position;
     if (objective.kind !== 'pickup') return null;
+    if (this.wipe?.id === objective.id) return this.wipe.position;
     const parent = this.mission.objectives.find(
       (o) => o.id === objective.spawnAfter,
     );
@@ -82,9 +104,15 @@ export class MissionObjectives {
     };
   }
   unlocked(objective: MissionObjective): boolean {
+    const window = objective.availableWhileGroup;
+    if (window && this.groupDone(window.group) !== window.count) return false;
     if (isOptional(objective) && !this.optionalAvailable(objective))
       return false;
-    if (this.sequence) {
+    if (
+      this.sequence &&
+      !objective.parallel &&
+      !(this.parallelOptional && isOptional(objective))
+    ) {
       const index = this.sequence.indexOf(objective.id);
       if (
         index < 0 ||
@@ -97,6 +125,11 @@ export class MissionObjectives {
       : 'unlockAfter' in objective
         ? objective.unlockAfter.every((id) => this.satisfied(id))
         : true;
+  }
+  groupDone(group: string): number {
+    return this.mission.objectives.filter(
+      (o) => o.group === group && this.objectives[o.id] === 'done',
+    ).length;
   }
   private satisfied(id: string): boolean {
     return (
@@ -118,6 +151,15 @@ export class MissionObjectives {
       !this.unlocked(objective)
     )
       return false;
+    if (objective.kind === 'killBoss' && objective.timeoutS) {
+      // Przy wcześniejszym rozbiciu oddziału radio nadal domyka scenę ekstrakcji.
+      for (
+        let percent = Math.floor((this.progress[id] ?? 0) * 100) + 1;
+        percent <= 100;
+        percent++
+      )
+        this.hooks.signal(`objective:${id}:progress:${percent}`);
+    }
     this.objectives[id] = 'done';
     this.progress[id] = 1;
     delete this.fuses[id];
@@ -147,6 +189,11 @@ export class MissionObjectives {
     }
     if (objective.kind === 'sabotage') this.hooks.explode(objective);
     this.hooks.signal(`objective:${id}:done`);
+    if (objective.group) {
+      const count = this.groupDone(objective.group);
+      this.hooks.signal(`group:${objective.group}:${count}`);
+    }
+    if (this.wipe?.id === id) this.wipe = undefined;
     if (
       !isOptional(objective) &&
       this.mission.objectives.every((o) => this.satisfied(o.id))
@@ -179,6 +226,13 @@ export class MissionObjectives {
         (this.remainingS[objective.id] ?? objective.timeLimitS) - dt,
       );
       if (this.remainingS[objective.id]! <= 1e-9) {
+        if (this.retryCapture?.(objective.id)) {
+          this.objectives[objective.id] = 'pending';
+          delete this.progress[objective.id];
+          delete this.progress[objective.neutralizeWith];
+          delete this.remainingS[objective.id];
+          continue;
+        }
         this.failed = objective.id;
         return;
       }
@@ -192,28 +246,44 @@ export class MissionObjectives {
         !this.unlocked(objective)
       )
         continue;
+      if (objective.kind === 'killBoss' && objective.timeoutS) {
+        const before = this.progress[id] ?? 0;
+        const next = Math.min(1, before + dt / objective.timeoutS);
+        this.progress[id] = next;
+        for (
+          let percent = Math.floor(before * 100) + 1;
+          percent <= Math.floor(next * 100);
+          percent++
+        )
+          this.hooks.signal(`objective:${id}:progress:${percent}`);
+        if (next >= 1 - 1e-9) this.done(id);
+        continue;
+      }
       if (objective.kind === 'reach') {
         const remaining = this.remainingS[id] ?? objective.timeLimitS;
         if (!this.started.has(id)) {
           this.started.add(id);
           this.hooks.signal(`objective:${id}:started`);
         }
-        this.remainingS[id] = Math.max(0, remaining - dt);
-        // Upływ limitu ma pierwszeństwo przed dotarciem w tym samym kroku.
-        if (this.remainingS[id]! <= 1e-9) {
-          this.failed = id;
-          return;
+        if (remaining !== undefined) {
+          this.remainingS[id] = Math.max(0, remaining - dt);
+          if (this.remainingS[id]! <= 1e-9) {
+            this.failed = id;
+            return;
+          }
         }
         if (
           Math.hypot(
             player.x - objective.position.x,
             player.z - objective.position.z,
           ) <= objective.radiusM &&
-          Math.abs(player.y - objective.position.y) <= objective.radiusM
+          Math.abs(player.y - objective.position.y) <= objective.radiusM &&
+          this.done(id)
         )
-          this.done(id);
-        // Następny odcinek rozpocznie się w kolejnym kroku symulacji.
-        return;
+          return;
+        // Podczas marszu równoległe cele opcjonalne nadal mogą reagować.
+        if (!this.parallelOptional) return;
+        continue;
       }
       const fuse = this.fuses[id];
       if (fuse !== undefined) {
@@ -222,6 +292,23 @@ export class MissionObjectives {
         continue;
       }
       const position = this.position(objective);
+      if (
+        objective.kind === 'pickup' &&
+        (objective.wipeS ||
+          objective.bonusWithinS ||
+          objective.dropAtKill ||
+          this.mission.bonuses?.some(
+            (b) => b.kind === 'pickupWithin' && b.objective === id,
+          ))
+      ) {
+        if (!this.wipe && position) this.dropPickup(id, position);
+        if (this.wipe?.id !== id) continue;
+        this.wipe.elapsedS += dt;
+        if (objective.wipeS && this.wipe.elapsedS >= objective.wipeS - 1e-9) {
+          this.failed = id;
+          return;
+        }
+      }
       const radius =
         objective.kind === 'pickup'
           ? this.pickupRadiusM
@@ -237,11 +324,28 @@ export class MissionObjectives {
         continue;
       }
       if (objective.kind === 'defend') {
-        this.stepDefend(objective, dt, inside);
+        this.stepDefend(
+          objective,
+          dt,
+          inside && (!objective.withEscort || this.canComplete(objective)),
+        );
         continue;
       }
-      if (!inside) continue;
-      if (!this.started.has(id)) {
+      if (
+        this.blockedByEncounter(objective) ||
+        (objective.parallel && (!inside || !this.canComplete(objective)))
+      ) {
+        delete this.progress[id];
+        continue;
+      }
+      if (
+        !inside ||
+        (objective.kind === 'exit' &&
+          objective.withEscort &&
+          !this.canComplete(objective))
+      )
+        continue;
+      if (!this.started.has(id) && this.wipe?.id !== id) {
         this.started.add(id);
         this.hooks.signal(`objective:${id}:started`);
       }
@@ -333,7 +437,10 @@ export class MissionObjectives {
 
   resetTimers(): void {
     for (const o of this.mission.objectives) {
-      if (o.kind === 'shutdown' && this.objectives[o.id] !== 'done') {
+      if (
+        (o.kind === 'shutdown' || (o.kind === 'killBoss' && o.timeoutS)) &&
+        this.objectives[o.id] !== 'done'
+      ) {
         delete this.progress[o.id];
         delete this.paused[o.id];
       }
@@ -430,7 +537,8 @@ export class MissionCountdown {
       this.emit('countdown:' + this.config.id + ':started');
     }
     if (
-      trigger === 'objective:' + this.config.stopOn + ':done' &&
+      (trigger === this.config.stopOn ||
+        trigger === 'objective:' + this.config.stopOn + ':done') &&
       this.running
     ) {
       this.running = false;

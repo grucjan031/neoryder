@@ -65,6 +65,10 @@ M09, a `loadMissionDefinitions` odrzuca nieznane wymagania, dlatego tymczasowo
 M10 wymaga `m07-nocny-dyzur`. Po scaleniu M09 zmienić wymaganie w generatorze,
 wygenerować JSON i zmienić asercję w `missionM10Level.test.ts`.
 
+Opcjonalne `defend.progressLabel` i `defend.pausedLabel` zmieniają podpis paska
+postępu w HUD (domyślnie „Transfer”); M15 ma „Ewakuacja kamertonów” i
+„Czyszczenie terminala”.
+
 Opcjonalne `defend.checkpoints` to ściśle rosnące ułamki (0, 1). M10 ma `[0.5]`:
 odejście cofa do 0 lub 50%, zachowując podłączenie. Bez pola stare misje tylko
 pauzują. Powtórzone progi wysyłają ten sam klucz fali; host nie powiela aktywnego
@@ -406,3 +410,51 @@ Trzy zawory wymagają po 2 s interakcji w kolejności. Zamek serwisowy wymaga 3 
 Po ukończeniu Śluzy gracz wgrywa skrypt w trzech skrzydłach. Interakcję trzeba przytrzymać nieprzerwanie przez 2,5 s. Potem 15-sekundowa stabilizacja działa również po odejściu. Sekunda nieprzerwanej obecności jednego wroga w promieniu 2,5 m cofa postęp o połowę. Wygaszanie wznawia się po oczyszczeniu stanowiska. Kapsuły przechodzą na zieleń, a pobliscy wrogowie (25 m) otrzymują przez 20 s mnożnik `damageTaken` ×1,5. Przerwania zapisują się w próbie, również przed następnym checkpointem.
 
 Za Lind, dokumenty i ewakuację przysługuje 140 Danych i 2 Rdzenie pierwszego ukończenia. Rejestr ze sterowni przed pokonaniem Lind dodaje 25 Danych. Trzy wygaszenia bez przerwania dodają 1 Rdzeń. Ukończenie ustawia planszę aktu III. Polecenia debug to `shutdown status`, `shutdown interrupt <id>` i `shutdown done <id>`. Polecenie `mission hala` wygasza pozostałe skrzydła i przenosi do punktu przed halą.
+
+## M14 „Palacz”
+
+M13 wyświetla planszę aktu III. M14 otwiera się po „Kamertonie”. Przekaźnik przy bramie wymaga 1,5 s, po czym na kładce zaczyna działać 30-sekundowy cel `defend` z promieniem 6,25 m obejmującym także schody. Przy 30% postępu pojawia się jeden dron obserwacyjny. Skanuje plac i podejmuje walkę po wykryciu gracza. Bajt odzywa się przy 66%. Rozbrojenie czujnika przed końcem czuwania daje 20 Danych.
+
+Impuls na rozjeździe uruchamia dwie fale zasadzki. Po ich odparciu przychodzi dowódca z eskortą. Od śmierci dowódcy gracz ma 20 s na podniesienie tabletu i 10 s na zdobycie dodatkowego Rdzenia. Zegar zatrzymuje się po przejęciu. Pierwsze ukończenie daje 145 Danych i 2 Rdzenie. Tomasz opuszcza peron B. Symulacja ucieczki dowódcy pozostaje w backlogu.
+
+Do sprawdzenia na scenie `?scene=mission&mission=m14-palacz&debug=1` służą `tablet status`, `tablet drop` i `tablet wipe <s>`. Ostatnia komenda ustawia czas pozostały do wyczyszczenia.
+
+### M15 — Kamienna
+
+Po „Palaczu” tablica otwiera obronę stacji. Obecność przy schodach przez 75 s pozwala ewakuować kamertony. Obecność przy terminalu przez 35 s pozwala Bajtowi spalić dyski. Opuszczenie którejkolwiek strefy wstrzymuje jej zegar. Ładunek w odnodze daje dodatkowy Rdzeń, a każda z dwóch skrzyń w wagonie 10 Danych. Premie zamykają się wraz z końcem odpowiedniego etapu.
+
+Terminal Bajta pokazuje procent wytrzymałości. Przy połowie HP Bajt ostrzega przez radio. Zniszczenie terminalu ponawia etap łączności. Każda próba zaczyna się z pełnym HP terminalu i od nowa odlicza obronę. Końcowa wysokość wody pochodzi z `floodFinale.surfaceY` poziomu.
+
+Wybicie oddziału ekstrakcyjnego lub upływ 60 s uruchamia odliczanie zastawki. Po 90 s ustają posiłki, woda odcina tunele i po czterech sekundach można opuścić stację szybem. Zapis obejmuje zalanie. Pierwsze ukończenie daje 155 Danych i 2 Rdzenie. Na scenie `?scene=mission&mission=m15-kamienna&debug=1` komenda `mission stage <1-4>` rozpoczyna wskazany etap, a `flood now` przyspiesza otwarcie czynnej zastawki.
+
+## M16 — Sala monitorów
+
+Po obronie Kamiennej Kurier eskortuje Bajta przez budynek Orbis. Na stanowisku pobieranie zajmuje 25 sekund wspólnej obecności. Przy szybie Bajt musi być w promieniu 4 m od Kuriera. Śmierć eskortowanego przywraca checkpoint. Pierwsze ukończenie daje 95 Danych i 2 Rdzenie. Skrytka Nadii daje 10 Danych, archiwum taśm 20, a ciche wejście do końca pobierania 35. W kryjówce na biurku pojawiają się plany i odliczanie do uruchomienia Chóru.
+
+W scenie `?scene=mission&mission=m16-sala-monitorow&debug=1` można sprawdzić pięć etapów przez `mission stage <1-5>`, stan grup przez `alarm state` oraz eskortę przez `escort state` i `escort tp`.
+
+Grodzie M16 mają opcjonalne `closedDuringAlso` wskazujące drugie, niezależne spotkanie. Eskorta używa pary punktów `gateExits` po zachodniej i wschodniej stronie oraz pozycji i kąta `stationScreen` dla monitora pobierania. Radio `alarm:first` reaguje na pierwszy alarm przejścia. Przy zamknięciu grodzi Bajt trafia na stronę Kuriera. Po trzech sekundach bez drogi do Kuriera i wszystkich wnęk wraca na siatkę za jego plecami. Stałe panele świetlne Sali pochodzą z `displayPanels[]`, a monitor stanowiska zapala się po rozpoczęciu transferu.
+
+### M17 — Przerwa w dostawie
+
+Trzy szyny można opuścić w dowolnej kolejności. Zamek puszcza po pokonaniu elity hali, także gdy jej wsparcie pozostaje przy życiu. Pierwsza szyna daje 390 s na pozostałe i zasila łuki. Skrzynka w węźle działa między pierwszą a drugą szyną (+20 s, +25 Danych). Trzecia zatrzymuje zegar i uruchamia zaciemnienie. Zapas co najmniej minuty daje +30 Danych. Śmierć przywraca ostatni zapis po szynie, wygaśnięcie czasu przywraca start bez zegara.
+
+Zapis po każdej szynie obsługuje wszystkie sześć kolejności. Przy śmierci zegar zachowuje mniejszy z czasów checkpointu i chwili śmierci. Odpięcie kondensatorów zapisuje jednorazową premię. Wygaśnięcie cofa cele i spotkania do początku, zachowując zabójstwa i czas próby. Przy zablokowanej dźwigni HUD wskazuje obstawę. Wróg poniżej `tuning.level.killPlaneY` otrzymuje obrażenia `#hazard` bez kredytu gracza.
+
+### M18 — Strojenie
+
+Po wyłączeniu podstacji Kurier wraca na Bulwar. Przechodzi przez targ i węzeł kablowy na plac z wozem transmisyjnym. Spotkania z polem `chorus` korzystają ze wspólnego zegara. Rozjaśnienie na pół taktu przed pulsem zapowiada atak. Metronom słychać w sektorze zsynchronizowanego spotkania lub w obecności żywego członka oddziału. Pierścienie przekaźnika pokazują takt także w oddali. Do następnego pulsu liczą się parowania ciosów i pocisków od wrogów, którzy właśnie rozpoczęli atak. Trzecie wyzwala kwestię Bajta, a piąte daje 25 Danych. Odłączenie wszystkich trzech wzmacniaczy przed wejściem na plac daje 30 Danych i zmienia okres pulsu na placu z 2,4 na 3,0 s. Liczebność kręgu, węzła i obstawy skaluje trudność kampanii. Osobne spotkanie pojmania zachowuje jednego Tymona na każdym poziomie trudności.
+
+Tymon przy 10% zdrowia osuwa się na kolana. Kurier ma 12 s na zniszczenie odsłoniętego rdzenia przekaźnika. Po upływie okna wraca osłona, a Tymon odzyskuje 30% maksymalnego zdrowia i wznawia walkę. Zniszczenie rdzenia przerywa synchronizację. Winda kończy misję, gdy Tymon dotrze na odległość do 4 m od Kuriera. Pierwsze ukończenie daje 110 Danych i 2 Rdzenie.
+
+Scena `?scene=mission&mission=m18-strojenie&debug=1` udostępnia pięć punktów kontrolnych przez `mission stage <1-5>`. Stan zegara można odczytać przez `chorus state`, odsłonić rdzeń przez `relay open` i przenieść eskortę do Kuriera przez `escort tp`.
+
+Po powrocie na Kamienną Tymon siedzi na ławce w wagonie Miry przy stole z kubkami. Warunek `after` we wpisie `campaignGuests` w danych kryjówki włącza jego postać i dialog o kodach szybów serwisowych.
+
+### M19 — Pion
+
+Trzy kody Tymona otwierają drogę z Hut do Korony. Konsola przyjmuje trafienia hakerów przydzielonych do danego szybu. Przy 0 HP wyciąg staje. Przytrzymanie interakcji przy ekranie przez 2 s przywraca 50% HP. Nagroda za napęd wymaga co najmniej 75% na obu górnych przystankach. Druga premia wymaga oczyszczenia trzech balkonów przed ukończeniem celu na kratownicy. Stan premii trafia do zapisu po dojeździe.
+
+W połowie trzeciej jazdy hamulec puszcza. Po opadnięciu o 4 m w 0,6 s i zatrzymaniu na 1,5 s platforma rusza z 60% poprzedniej prędkości. Śluza otwiera się po pokonaniu straży. Pierwsze zwycięstwo daje 120 Danych i 3 Rdzenie, a premie kolejne 30 i 25 Danych.
+
+W M19 dane premii wskazują windy albo spotkanie oraz cel graniczny. Restart przejmuje interakcję. Wróg ginie po zejściu ponad 6 m poniżej własnej ostatniej podłogi. Odrzut Kuriera daje kredyt przez 3 s. Karę za upadek gracza nalicza system obrażeń z uwzględnieniem trybu god. Po przyjeździe do Korony odzywają się Ida i Bajt. Nadia mówi przy rozpoczęciu dwusekundowej interakcji ze śluzą. Po krótkim celu wyjścia podsumowanie czeka do końca radia.

@@ -1,5 +1,29 @@
-import type { HubLayout, HubNpcDef } from './hubSchema';
-import type { NpcConversation, NpcText, NpcTexts } from './hubNpcs';
+import { z } from 'zod';
+import npcData from '../data/hub/npcs.pl.json';
+import { hubNpcSchema, type HubLayout, type HubNpcDef } from './hubSchema';
+import {
+  npcTextsSchema,
+  type NpcConversation,
+  type NpcText,
+  type NpcTexts,
+} from './hubNpcs';
+
+const guests = z
+  .array(
+    z
+      .object({
+        after: z.string().min(1),
+        until: z.string().min(1).optional(),
+        host: z.string().min(1),
+        npc: hubNpcSchema,
+        text: npcTextsSchema.shape.npcs.element,
+      })
+      .refine(
+        (g) => g.npc.id === g.text.id,
+        'Id postaci i jej dialogu muszą się zgadzać.',
+      ),
+  )
+  .parse(npcData.campaignGuests);
 
 /** Czy element z warunkiem kampanii jest widoczny przy danym postępie (`after` ukończone, `until` jeszcze nie). */
 export function campaignVisible(
@@ -9,6 +33,22 @@ export function campaignVisible(
   if (gate.after !== undefined && !completed.has(gate.after)) return false;
   if (gate.until !== undefined && completed.has(gate.until)) return false;
   return true;
+}
+
+function presentGuests(
+  residents: readonly { id: string; after?: string; until?: string }[],
+  completed: ReadonlySet<string>,
+) {
+  const ids = new Set(
+    residents.filter((n) => campaignVisible(n, completed)).map((n) => n.id),
+  );
+  return guests.filter(
+    (g) =>
+      campaignVisible(g, completed) &&
+      campaignVisible(g.npc, completed) &&
+      ids.has(g.host) &&
+      !ids.has(g.npc.id),
+  );
 }
 
 /** Pozycja NPC wg postępu: ostatni pasujący wariant `campaignPositions` wygrywa. */
@@ -36,11 +76,18 @@ export function applyHubCampaign(
   ): T[] | undefined =>
     list?.filter((item) => campaignVisible(item, completed));
   const result: HubLayout = { ...layout };
+  if (layout.fires) result.fires = visible(layout.fires);
+  if (layout.setPieces) result.setPieces = visible(layout.setPieces);
   if (layout.panels) result.panels = visible(layout.panels);
   if (layout.neonTexts) result.neonTexts = visible(layout.neonTexts);
   if (layout.decor) result.decor = visible(layout.decor);
   if (layout.npcs)
-    result.npcs = layout.npcs.map((npc) => campaignNpc(npc, completed));
+    result.npcs = layout.npcs
+      .filter((npc) => campaignVisible(npc, completed))
+      .map((npc) => campaignNpc(npc, completed));
+  if (result.npcs)
+    for (const guest of presentGuests(result.npcs, completed))
+      result.npcs.push(campaignNpc(guest.npc, completed));
   return result;
 }
 
@@ -49,7 +96,12 @@ export function applyCampaignTexts(
   texts: NpcTexts,
   completed: ReadonlySet<string>,
 ): NpcTexts {
-  const npcs: NpcText[] = texts.npcs.map((npc) => {
+  const npcs: NpcText[] = [
+    ...texts.npcs,
+    ...presentGuests(texts.residents ?? texts.npcs, completed).map(
+      (guest) => guest.text,
+    ),
+  ].map((npc) => {
     const extra = (npc.campaignLines ?? [])
       .filter(({ after }) => completed.has(after))
       .flatMap(({ lines }) => lines);
@@ -74,11 +126,21 @@ export function collectCampaignMissionIds(
     if (item.after !== undefined) ids.push(item.after);
     if (item.until !== undefined) ids.push(item.until);
   };
+  layout.fires?.forEach(gate);
+  layout.setPieces?.forEach(gate);
   layout.panels?.forEach(gate);
   layout.neonTexts?.forEach(gate);
   layout.decor?.forEach(gate);
-  for (const npc of layout.npcs ?? [])
+  if (layout.id === 'hideout')
+    for (const guest of guests) {
+      gate(guest);
+      gate(guest.npc);
+      for (const p of guest.npc.campaignPositions ?? []) ids.push(p.after);
+    }
+  for (const npc of layout.npcs ?? []) {
+    gate(npc);
     for (const { after } of npc.campaignPositions ?? []) ids.push(after);
+  }
   texts.conversations?.forEach(gate);
   for (const npc of texts.npcs) {
     for (const { after } of npc.campaignLines ?? []) ids.push(after);

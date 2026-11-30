@@ -1,0 +1,23 @@
+{
+  "id": "m18Wezel",
+  "firstBreakS": 0,
+  "breakS": 1,
+  "maxAlive": 8,
+  "minSpawnDistance": 0,
+  "spawnPoints": [
+    { "x": 102, "y": 0, "z": 0.6 },
+    { "x": 111, "y": 0, "z": -1 },
+    { "x": 115, "y": 0, "z": 1 }
+  ],
+  "waves": [
+    {
+      "spawnIntervalS": 0.12,
+      "groups": [
+        { "enemy": "shielder", "count": 2 },
+        { "enemy": "gunner", "count": 1 },
+        { "enemy": "drone", "count": 1 },
+        { "enemy": "hacker", "count": 1 }
+      ]
+    }
+  ]
+}

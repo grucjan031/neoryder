@@ -11005,6 +11005,13 @@
     },
     {
       "id": "wolan",
+      "campaignPositions": [
+        {
+          "after": "m19-pion",
+          "position": { "x": 11.5, "z": 24.5 },
+          "rotationDeg": 90
+        }
+      ],
       "position": { "x": 11.8, "z": 24.6 },
       "rotationDeg": 200,
       "animation": "Idle_Loop",
@@ -11037,6 +11044,7 @@
     },
     {
       "id": "tomasz",
+      "until": "m14-palacz",
       "position": { "x": -11.25, "z": 22.95, "y": 0 },
       "rotationDeg": 139,
       "animation": "Sitting_Idle_Loop",
@@ -11459,10 +11467,30 @@
   ],
   "fires": [
     { "position": { "x": -3.2, "y": 0.95, "z": 7.6 }, "size": 1.05 },
-    { "position": { "x": -10, "y": 0.95, "z": 21.5 }, "size": 1 },
+    {
+      "position": { "x": -10, "y": 0.95, "z": 21.5 },
+      "size": 1,
+      "until": "m15-kamienna"
+    },
     { "position": { "x": 24.7, "y": 8.15, "z": 31.95 }, "size": 0.9 }
   ],
   "neonTexts": [
+    {
+      "text": "BULWAR — ZACIEMNIENIE",
+      "position": { "x": 14.2, "y": 2.06, "z": 14.042 },
+      "size": { "w": 2.4, "h": 0.3 },
+      "yaw": 0,
+      "color": "#6dff4a",
+      "after": "m17-przerwa-w-dostawie"
+    },
+    {
+      "text": "CHÓR: 3 DNI",
+      "position": { "x": 14.2, "y": 1.6, "z": 14.042 },
+      "size": { "w": 1.46, "h": 0.3 },
+      "yaw": 0,
+      "color": "#ffae1a",
+      "after": "m16-sala-monitorow"
+    },
     {
       "text": "POLIGON",
       "position": { "x": 39.97, "y": 3.4, "z": -3.5 },
@@ -13121,6 +13149,36 @@
   ],
   "decor": [
     {
+      "model": "fus_capacitor_bank",
+      "position": { "x": 12.5, "y": 0.8, "z": 24.5 },
+      "scale": 0.09,
+      "after": "m19-pion"
+    },
+    {
+      "model": "bw_stn_bar_table",
+      "position": { "x": -13, "y": 0, "z": -4.5 },
+      "scale": 1,
+      "after": "m18-strojenie"
+    },
+    {
+      "model": "fus_capacitor_bank",
+      "position": { "x": 15.8, "y": 0.436, "z": 14.9 },
+      "scale": 0.35,
+      "after": "m17-przerwa-w-dostawie"
+    },
+    {
+      "model": "city_street_lamp",
+      "position": { "x": 15.3, "y": 0.436, "z": 14.8 },
+      "scale": 0.35,
+      "after": "m17-przerwa-w-dostawie"
+    },
+    {
+      "model": "lab_briefing_holotable",
+      "position": { "x": 14.2, "y": 0.436, "z": 14.75 },
+      "scale": 0.42,
+      "after": "m16-sala-monitorow"
+    },
+    {
       "model": "met_track_segment",
       "position": { "x": -44, "y": -1.6, "z": -4.5 }
     },
@@ -14188,6 +14246,12 @@
       "position": { "x": -6, "y": -1.05, "z": 3.4 },
       "yaw": 0.25,
       "scale": 0.6
+    },
+    {
+      "model": "city_door",
+      "position": { "x": -22, "y": 0, "z": -12.5 },
+      "yaw": 1.1,
+      "after": "m15-kamienna"
     }
   ],
   "setPieces": [
@@ -14247,6 +14311,12 @@
         "M06 ODLEWNIA      PERON 1",
         "ZAJEZDNIA         ODWOLANY"
       ]
+    },
+    {
+      "kind": "waterSurface",
+      "position": { "x": 0, "y": -0.12, "z": 0 },
+      "size": { "x": 92, "z": 12 },
+      "after": "m15-kamienna"
     }
   ],
   "props": [

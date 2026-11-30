@@ -1,0 +1,717 @@
+import { expect, it, vi } from 'vitest';
+import {
+  Color,
+  type Object3D,
+  Frustum,
+  PerspectiveCamera,
+  Matrix4,
+  Mesh,
+  Scene,
+} from 'three';
+import { readFile } from 'node:fs/promises';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MissionView } from '../../src/render/missionView';
+import { AmbientFx } from '../../src/vfx/ambientFx';
+import { cloneCityModel } from '../../src/render/cityModels';
+import { getMaterial } from '../../src/render/materials';
+import { isOptional } from '../../src/world/missionSchema';
+import { MissionObjectives } from '../../src/world/missionObjectives';
+import { EventBus } from '../../src/core/events';
+import { GameLoop, SIM_DT } from '../../src/core/loop';
+import { Rng } from '../../src/core/rng';
+import { tuning } from '../../src/core/tuning';
+import { createMemorySaveStore } from '../../src/core/save';
+import { MetaManager } from '../../src/progression/meta';
+import { createStarterMetaState } from '../../src/progression/progressionSchema';
+import { saveMetaManager } from '../../src/progression/metaSave';
+import { CommandRegistry } from '../../src/ui/debugCommands';
+import { MissionScene } from '../../src/scenes/mission';
+import { levelSchema } from '../../src/world/levelSchema';
+import { levelDefinitions, levelWaves } from '../../src/world/levels';
+import { missionDefinitions } from '../../src/world/missions';
+import { applyHubCampaign } from '../../src/world/hubCampaign';
+import { loadHubLayout } from '../../src/world/hubSchema';
+import hideout from '../../src/data/hub/hideout.json';
+const id = 'm15-kamienna';
+const level = levelDefinitions.get(id)!;
+const mission = missionDefinitions.get(id)!;
+it('zachowuje liczbę brył i obiektów oprawy wszystkich wcześniejszych misji', () => {
+  const earlier = [...missionDefinitions.values()]
+    .filter((m) => m.number < 15 && m.level)
+    .sort((a, b) => a.number - b.number);
+  expect(
+    earlier.map((m) => {
+      const l = levelDefinitions.get(m.level!)!;
+      return [l.blocks, l.decor, l.setPieces, l.decals, l.lights, l.signs].map(
+        (items) => items?.length ?? 0,
+      );
+    }),
+  ).toEqual([
+    [149, 28, 0, 14, 41, 20],
+    [150, 8, 0, 37, 40, 6],
+    [277, 117, 0, 35, 35, 8],
+    [316, 103, 0, 46, 80, 18],
+    [166, 16, 0, 0, 48, 7],
+    [261, 33, 0, 28, 59, 14],
+    [442, 87, 0, 39, 101, 35],
+    [242, 126, 0, 25, 79, 21],
+    [138, 83, 0, 26, 42, 29],
+    [482, 164, 0, 93, 50, 23],
+    [646, 120, 0, 158, 43, 16],
+    [936, 250, 0, 128, 42, 13],
+    [750, 208, 0, 232, 50, 16],
+    [1155, 258, 0, 239, 50, 14],
+  ]);
+});
+it('oddala ładunek od wszystkich punktów spawnu i stanowisk', () => {
+  const charge = level.objectivePositions.odnoga!;
+  for (const point of level.encounters.flatMap((e) => [
+    ...e.spawnPoints,
+    ...Object.values(e.deployment ?? {}).flat(),
+  ])) {
+    expect(
+      Math.hypot(charge.x - point.x, charge.z - point.z),
+    ).toBeGreaterThanOrEqual(6);
+  }
+});
+it('bierze wysokość zalania i wygląd napisu z danych stacji', () => {
+  const flood = level.floodFinale!;
+  expect(flood.surfaceY).toBe(
+    hideout.setPieces.find((p) => p.kind === 'waterSurface' && p.after === id)!
+      .position.y,
+  );
+  expect(
+    levelSchema.safeParse({
+      ...level,
+      floodFinale: { ...flood, surfaceY: flood.position.y },
+    }).success,
+  ).toBe(false);
+  expect(level.terminalMessage).toMatchObject({ color: '#6dff4a', yawDeg: 0 });
+});
+it('odtwarza bryły, punkty orientacyjne i dodatki bojowe po M14', () => {
+  const hub = applyHubCampaign(
+    loadHubLayout(hideout),
+    new Set(
+      [...missionDefinitions.values()]
+        .filter((m) => m.number < 15)
+        .map((m) => m.id),
+    ),
+  );
+  expect(
+    level.blocks.slice(0, hub.blocks.length).map((b) => b.position),
+  ).toEqual(hub.blocks.map((b) => b.position));
+  expect(level.lights!.slice(0, hub.lights!.length)).toEqual(hub.lights);
+  expect(level.blocks.slice(hub.blocks.length)).toHaveLength(27);
+  for (const light of level.lights!.slice(hub.lights!.length)) {
+    expect(light.color).toBe('#ffae1a');
+    expect(light.intensity).toBeLessThanOrEqual(8);
+  }
+  expect(level.objectiveOrder).toEqual([
+    'antresola',
+    'odnoga',
+    'lacznosc',
+    'skrzynia-1',
+    'skrzynia-2',
+    'magazyn',
+    'zastawka',
+    'szyb',
+  ]);
+  expect(level.encounters.every((e) => levelWaves.has(e.wave))).toBe(true);
+  expect(mission.radio.at(-1)?.lines.at(-1)?.text).toBe('...Tomasz?');
+  expect(
+    mission.radio.find((r) => r.trigger === 'countdown:zastawka:10')?.lines[0]
+      ?.speaker,
+  ).toBe('szron');
+  expect(mission.bonuses?.map((b) => b.reward)).toEqual([
+    { cores: 1 },
+    { data: 10 },
+    { data: 10 },
+  ]);
+  const ramps = level.blocks.filter(
+    (b) => b.walkable && b.position.z === -11.5 && b.rotation?.z,
+  );
+  expect(ramps.map((b) => Math.sign(b.position.x)).sort()).toEqual([-1, 1]);
+  expect(
+    level.blocks.find(
+      (b) => b.model === 'met_drafting_table' && b.position.x === -4,
+    )?.position.z,
+  ).toBe(-10.9);
+  for (const [objective, zoneId] of [
+    ['szyb', 'gallery_n'],
+    ['skrzynia-1', 'wagon'],
+    ['skrzynia-2', 'wagon'],
+    ['lacznosc', 'server'],
+    ['magazyn', 'platform_n'],
+    ['odnoga', 'portal_e'],
+  ] as const) {
+    const p = level.objectivePositions[objective]!,
+      r = hub.zones!.find((z) => z.id === zoneId)!.rect;
+    expect(p.x >= r.x0 && p.x <= r.x1 && p.z >= r.z0 && p.z <= r.z1).toBe(true);
+  }
+  expect(level.objectivePositions.szyb!.y).toBe(5.5);
+  expect(level.checkpoints.map((p) => p.id)).toEqual([
+    'start',
+    'lacznosc',
+    'magazyn',
+    'zastawka',
+  ]);
+});
+it('odlicza ekstrakcję tylko w trzecim etapie i kończy ją również po wybiciu grupy', () => {
+  const simulate = (clear: boolean) => {
+    const events: string[] = [];
+    const model = new MissionObjectives(
+      mission,
+      level.objectiveOrder,
+      {},
+      { signal: (e) => events.push(e), explode() {} },
+      1,
+      1,
+      level.objectiveOrder,
+    );
+    model.step(61, level.playerSpawn);
+    expect(model.objectives.magazyn).not.toBe('done');
+    model.done('antresola');
+    model.done('lacznosc');
+    model.step(50, level.playerSpawn);
+    model.resetTimers();
+    model.step(59, level.playerSpawn);
+    expect(model.objectives.magazyn).not.toBe('done');
+    expect(
+      events.filter((e) => e === 'objective:magazyn:progress:80'),
+    ).toHaveLength(2);
+    if (clear) expect(model.done('magazyn')).toBe(true);
+    model.step(1, level.playerSpawn);
+    expect(model.objectives.magazyn).toBe('done');
+    expect(events.filter((e) => e === 'objective:magazyn:done')).toHaveLength(
+      1,
+    );
+    return events;
+  };
+  expect(simulate(false)).toEqual(simulate(false));
+  simulate(true);
+});
+async function missionRun(
+  loadModels = false,
+  world = new Scene(),
+  checkpoint?: ReturnType<typeof createMemorySaveStore>,
+) {
+  const store = checkpoint ?? createMemorySaveStore();
+  const meta = createStarterMetaState();
+  meta.campaign.completed = mission.requires;
+  await saveMetaManager(store, new MetaManager(meta));
+  const commands = new CommandRegistry();
+  const bus = new EventBus();
+  const scene = new MissionScene({
+    store,
+    loadModels,
+    navigate() {},
+    params: new URLSearchParams(
+      checkpoint ? { mission: id, continue: '1' } : { mission: id },
+    ),
+  });
+  await scene.init(
+    {
+      commands,
+      bus,
+      debug: true,
+      rng: new Rng('kamienna'),
+      tuning: structuredClone(tuning),
+      loop: new GameLoop({ step() {}, render() {} }),
+    },
+    world,
+  );
+  const room = scene['room']!;
+  const tick = (frames: number) => {
+    for (let i = 0; i < frames; i++)
+      scene.step(SIM_DT, {
+        held: new Set(),
+        pressed: new Set(),
+        released: new Set(),
+        lookDelta: { x: 0, y: 0 },
+      });
+  };
+  return { scene, room, commands, bus, store, tick };
+}
+it('prowadzi do celu wymaganego i równocześnie udostępnia interakcje poboczne', async () => {
+  const { scene, room, commands } = await missionRun();
+  try {
+    const model = room.objectiveModel()!;
+    const available = () =>
+      model.mission.objectives
+        .filter((o) => model.unlocked(o) && model.objectives[o.id] !== 'done')
+        .map((o) => o.id);
+    expect(available()).toEqual(['antresola', 'odnoga']);
+    commands.execute('mission stage 2');
+    expect(available()).toEqual(['lacznosc', 'skrzynia-1', 'skrzynia-2']);
+  } finally {
+    scene.dispose();
+  }
+});
+it('wiązkami dwóch hakerów przerywa obronę, ponawia checkpoint i przestaje zadawać obrażenia po ich zabiciu', async () => {
+  const { scene, room, commands, tick, bus, store } = await missionRun();
+  try {
+    const signal = vi.spyOn(
+      scene as unknown as { signal(trigger: string): void },
+      'signal',
+    );
+    const sources = new Set<number>();
+    bus.on('damage_dealt', (e) => {
+      if (e.source !== null && e.tags.includes('#hack')) sources.add(e.source);
+    });
+    commands.execute('mission stage 2');
+    commands.execute('tp 14 22 0 0 0');
+    const terminal = () =>
+      scene.query('mission') as {
+        terminalHp: number;
+        state: string;
+        failureMessage?: string;
+      };
+    const hp = tuning.missions.kamienna.terminalHp;
+    expect(terminal().terminalHp).toBe(hp);
+    let seconds = 0;
+    while (seconds < 46 && terminal().state === 'playing') {
+      tick(1);
+      seconds += SIM_DT;
+    }
+    console.info('Dwaj hakerzy', seconds);
+    expect(sources.size).toBe(2);
+    expect(
+      signal.mock.calls.filter(([name]) => name === 'terminal:half'),
+    ).toHaveLength(1);
+    expect(seconds).toBeGreaterThanOrEqual(20);
+    expect(seconds).toBeLessThanOrEqual(25);
+    expect(terminal()).toMatchObject({
+      state: 'respawning',
+      terminalHp: 0,
+      failureMessage: 'Terminal Bajta zniszczony — łączność zerwana.',
+    });
+    await scene['saving'];
+    expect((await store.loadMission!())?.checkpointId).toBe('lacznosc');
+    tick(Math.ceil(tuning.level.respawnDelayS / SIM_DT) + 1);
+    expect(terminal()).toMatchObject({ state: 'playing', terminalHp: hp });
+    tick(12 * 60);
+    const damaged = terminal().terminalHp;
+    expect(damaged).toBeLessThan(hp);
+    commands.execute('kill all');
+    tick(8 * 60);
+    expect(terminal().terminalHp).toBe(damaged);
+
+    commands.execute('mission stage 2');
+    tick(4 * 60);
+    const targets: number[] = [];
+    room['manager'].forEach((e) => {
+      if (e.definition.kind === 'hacker') targets.push(e.id);
+    });
+    expect(targets).toHaveLength(2);
+    room['damage'].deal(targets[1]!, {
+      source: room.playerId,
+      amount: 9999,
+      tags: ['#debug'],
+    });
+    seconds = 4;
+    while (seconds < 50 && terminal().state === 'playing') {
+      tick(1);
+      seconds += SIM_DT;
+    }
+    console.info('Jeden haker', seconds);
+    expect(seconds).toBeGreaterThan(36);
+    expect(seconds).toBeLessThan(45);
+    expect(terminal().terminalHp).toBe(0);
+  } finally {
+    scene.dispose();
+  }
+});
+it('wznawia zapis łączności z pełną wytrzymałością terminalu', async () => {
+  const first = await missionRun();
+  try {
+    first.commands.execute('mission stage 2');
+    first.tick(10 * 60);
+    const hp = tuning.missions.kamienna.terminalHp;
+    const health = (first.scene.query('mission') as { terminalHp: number })
+      .terminalHp;
+    expect(health).toBeGreaterThan(0);
+    expect(health).toBeLessThan(hp);
+    await first.scene['saving'];
+    first.scene.dispose();
+    const resumed = await missionRun(false, new Scene(), first.store);
+    try {
+      expect(resumed.scene.query('mission')).toMatchObject({
+        state: 'playing',
+        checkpointId: 'lacznosc',
+        terminalHp: hp,
+      });
+    } finally {
+      resumed.scene.dispose();
+    }
+  } finally {
+    first.scene.dispose();
+  }
+});
+it('ponawia 60 sekund po śmierci i wycofuje żywy oddział bez zabójstw i łupu', async () => {
+  const { scene, room, commands, tick, bus } = await missionRun();
+  try {
+    commands.execute('mission stage 3');
+    commands.execute('god');
+    tick(50 * 60);
+    bus.emit('player_died', { id: room.playerId });
+    tick(Math.ceil(tuning.level.respawnDelayS / SIM_DT) + 1);
+    tick(59 * 60);
+    expect(scene.query('mission')).toMatchObject({
+      state: 'playing',
+      activeEncounters: ['ekstrakcja'],
+      objectives: { magazyn: 'pending' },
+    });
+    const group = new Map<number, string>();
+    room['manager'].forEach((e) => {
+      if (!e.removed && e.current.state !== 'dead')
+        group.set(e.id, e.definition.id);
+    });
+    expect([...group.values()].sort()).toEqual([
+      'drone',
+      'executor',
+      'shielder',
+      'shielder',
+    ]);
+    const kills = scene.query('kills');
+    const death = vi.fn();
+    bus.on('enemy_killed', death);
+    tick(62);
+    expect(scene.query('mission')).toMatchObject({
+      objectives: { magazyn: 'done' },
+    });
+    expect([...group.keys()].filter((id) => room['damage'].health(id))).toEqual(
+      [],
+    );
+    expect(scene.query('kills')).toBe(kills);
+    expect(death).not.toHaveBeenCalled();
+  } finally {
+    scene.dispose();
+  }
+});
+it('zatapia obsadę po dojściu tafli i przez 30 sekund nie odtwarza fal', async () => {
+  const { scene, room, commands, tick, bus } = await missionRun();
+  try {
+    commands.execute('mission stage 4');
+    commands.execute('god');
+    const victims = new Set<number>();
+    bus.on('enemy_killed', (e) => victims.add(e.id));
+    const basin = room.spawnEncounterEnemy('turret', { x: 0, y: -1.6, z: 0 })!;
+    const platform = room.spawnEncounterEnemy('turret', { x: 10, y: 0, z: 7 })!;
+    const sniper = room.spawnEncounterEnemy('sniper', { x: -6, y: 5.5, z: 0 })!;
+    expect([basin, platform, sniper]).not.toContain(null);
+    commands.execute('flood now');
+    const spawns = vi.spyOn(room['manager'], 'spawn');
+    tick(30);
+    expect(victims.has(basin)).toBe(false);
+    tick(205);
+    expect(victims.has(basin)).toBe(true);
+    expect(victims.has(platform)).toBe(false);
+    expect(victims.has(sniper)).toBe(false);
+    tick(30 * 60);
+    expect(spawns).not.toHaveBeenCalled();
+    expect(scene.query('mission')).toMatchObject({
+      state: 'playing',
+      floodElapsedS: 4,
+    });
+  } finally {
+    scene.dispose();
+  }
+});
+it('odrzuca komendy w stanie failed bez zapisu nowej próby', async () => {
+  const { scene, commands, store } = await missionRun();
+  try {
+    scene['failPayload']();
+    await scene['saving'];
+    expect(scene.query('mission')).toMatchObject({ state: 'failed' });
+    expect(commands.execute('mission stage 1')).toBe('Misja nieaktywna.');
+    expect(commands.execute('flood now')).toBe('Misja nieaktywna.');
+    await scene['saving'];
+    expect(await store.loadMission!()).toBeNull();
+  } finally {
+    scene.dispose();
+  }
+});
+
+function loadLocalModels() {
+  return vi
+    .spyOn(GLTFLoader.prototype, 'loadAsync')
+    .mockImplementation(async (url) => {
+      const data = await readFile('public' + url);
+      return new GLTFLoader().parseAsync(
+        data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength),
+        '',
+      );
+    });
+}
+it('scala statykę w widokach serwerowni, magazynu i galerii', async () => {
+  const loader = loadLocalModels();
+  const world = new Scene();
+  const { scene } = await missionRun(true, world);
+  try {
+    const camera = new PerspectiveCamera(90, 16 / 9, 0.1, 200);
+    for (const [name, x, y, z] of [
+      ['serwerownia', 14, 1.7, 17],
+      ['magazyn', -18, 1.7, -8],
+      ['galeria', -12, 7.2, -11.5],
+    ] as const) {
+      camera.position.set(x, y, z);
+      camera.lookAt(0, 1, 0);
+      camera.updateMatrixWorld();
+      world.updateMatrixWorld(true);
+      const frustum = new Frustum().setFromProjectionMatrix(
+        new Matrix4().multiplyMatrices(
+          camera.projectionMatrix,
+          camera.matrixWorldInverse,
+        ),
+      );
+      const materials = new Set<string>();
+      let meshes = 0;
+      let flatSinglePass = 0;
+      world.traverseVisible((o) => {
+        if (
+          !(o instanceof Mesh) ||
+          (o.frustumCulled && !frustum.intersectsObject(o))
+        )
+          return;
+        meshes++;
+        if (
+          o.material.transparent &&
+          o.material.forceSinglePass &&
+          o.material.polygonOffset
+        )
+          flatSinglePass++;
+        for (const mat of Array.isArray(o.material) ? o.material : [o.material])
+          materials.add(mat.uuid);
+      });
+      console.info(name, { meshes, materials: materials.size, flatSinglePass });
+      expect(meshes, name).toBeLessThanOrEqual(360);
+      expect(flatSinglePass, name).toBeGreaterThan(0);
+    }
+  } finally {
+    scene.dispose();
+    loader.mockRestore();
+  }
+});
+it('sprawdza barwy osłon, rekwizytów, świateł, napisu i cząstek powodziowej stacji', async () => {
+  const loader = loadLocalModels();
+  const { scene } = await missionRun();
+  try {
+    const assertPalette = (root: Object3D) => {
+      const colors: string[] = [];
+      root.traverse((o) => {
+        if (!(o instanceof Mesh)) return;
+        for (const m of Array.isArray(o.material) ? o.material : [o.material]) {
+          if (m.color instanceof Color)
+            colors.push('#' + m.color.getHexString());
+          if (m.emissive instanceof Color)
+            colors.push('#' + m.emissive.getHexString());
+        }
+      });
+      expect(colors.length).toBeGreaterThan(0);
+      colors.forEach(checkColor);
+    };
+    const checkColor = (hex: string) => {
+      const { h, s } = new Color(hex).getHSL({ h: 0, s: 0, l: 0 });
+      expect(
+        s > 0.55 &&
+          (h * 360 < 12 ||
+            h * 360 > 348 ||
+            (h * 360 >= 172 && h * 360 <= 193) ||
+            (h * 360 >= 293 && h * 360 <= 327)),
+        hex,
+      ).toBe(false);
+    };
+    const covers = level.blocks.slice(-27);
+    for (const cover of covers)
+      checkColor('#' + getMaterial(cover.material!).color.getHexString());
+    for (const model of new Set(
+      covers
+        .map((b) => b.model!)
+        .concat(level.decor!.slice(-2).map((d) => d.model)),
+    ))
+      assertPalette((await cloneCityModel(model))!);
+    const model = scene['room']!.objectiveModel()!;
+    const view = new MissionView(model, tuning.mission.zoneRadiusM);
+    for (const o of model.mission.objectives.filter(isOptional)) {
+      const p = model.position(o)!;
+      assertPalette(
+        view.root.children.find(
+          (c) =>
+            c.position.x === p.x &&
+            c.position.y === p.y &&
+            c.position.z === p.z,
+        )!,
+      );
+    }
+    view.dispose();
+    checkColor(level.terminalMessage!.color!);
+    level.lights!.slice(-5).forEach((l) => checkColor(l.color));
+    const fx = new AmbientFx(level.ambientFx!.slice(-4));
+    fx.update(1.1, 1.1, new PerspectiveCamera());
+    for (const batch of [fx.steam, fx.sparks]) {
+      const emitted = batch.pool.particles.filter((p) => p.life > 0);
+      expect(emitted.length).toBeGreaterThan(0);
+      emitted.forEach((p) =>
+        checkColor('#' + p.color.toString(16).padStart(6, '0')),
+      );
+    }
+    fx.dispose();
+  } finally {
+    scene.dispose();
+    loader.mockRestore();
+  }
+});
+it('otwarcie zastawki usuwa obsadę torów bez kredytu, rani gracza i zapisuje zalanie', async () => {
+  const store = createMemorySaveStore(),
+    meta = createStarterMetaState();
+  meta.campaign.completed = mission.requires;
+  await saveMetaManager(store, new MetaManager(meta));
+  const commands = new CommandRegistry(),
+    bus = new EventBus();
+  const ctx = {
+    commands,
+    bus,
+    debug: true,
+    rng: new Rng('kamienna'),
+    tuning: structuredClone(tuning),
+    loop: new GameLoop({ step() {}, render() {} }),
+  };
+  const create = (resume = false) =>
+    new MissionScene({
+      store,
+      loadModels: false,
+      navigate() {},
+      params: new URLSearchParams(
+        'mission=' + id + (resume ? '&continue=1' : ''),
+      ),
+    });
+  let scene = create();
+  const tick = (n: number) => {
+    for (let i = 0; i < n; i++) {
+      scene.step(SIM_DT, {
+        held: new Set(),
+        pressed: new Set(),
+        released: new Set(),
+        lookDelta: { x: 0, y: 0 },
+      });
+    }
+  };
+  const hits: number[] = [];
+  bus.on('damage_dealt', (e) => {
+    if (
+      e.source === null &&
+      e.tags.includes('#hazard') &&
+      e.statuses?.some((s) => s.id === 'slowed')
+    )
+      hits.push(e.amount);
+  });
+  const drowned: number[] = [];
+  bus.on('enemy_killed', (e) => {
+    if (e.killer === null) drowned.push(e.id);
+  });
+  try {
+    const world = new Scene();
+    await scene.init(ctx, world);
+
+    commands.execute('mission stage 4');
+    await expect
+      .poll(async () => (await store.loadMission!())?.countdown?.running)
+      .toBe(true);
+    const dryCheckpoint = (await store.loadMission!())!;
+    tick(180);
+    expect(scene.query('mission')).toMatchObject({
+      activeEncounters: ['napor'],
+    });
+    scene.render(1);
+
+    commands.execute('tp 5 2 -90 0 -1.6');
+    commands.execute('flood now');
+    tick(241);
+    scene.render(1);
+    expect(hits.length).toBeGreaterThan(0);
+    expect(drowned.length).toBeGreaterThan(0);
+    expect(scene.query('mission')).toMatchObject({
+      activeEncounters: [],
+      floodElapsedS: 4,
+      objectives: { zastawka: 'done' },
+    });
+    await expect
+      .poll(async () => (await store.loadMission!())?.floodElapsedS)
+      .toBe(4);
+    const wetCheckpoint = (await store.loadMission!())!;
+    const firstHits = [...hits],
+      firstDrowned = drowned.length;
+    scene.dispose();
+    await store.saveMission!(dryCheckpoint);
+    scene = create(true);
+    await scene.init(ctx, new Scene());
+    hits.length = drowned.length = 0;
+    tick(180);
+    commands.execute('tp 5 2 -90 0 -1.6');
+    commands.execute('flood now');
+    tick(241);
+    expect(hits).toEqual(firstHits);
+    expect(drowned).toHaveLength(firstDrowned);
+    await expect
+      .poll(async () => (await store.loadMission!())?.floodElapsedS)
+      .toBe(4);
+    scene.dispose();
+    // Odwrót na antresolę ma pozwolić przeżyć pełne 90 s bez komendy god.
+    await store.saveMission!(dryCheckpoint);
+    scene = create(true);
+    await scene.init(ctx, new Scene());
+    commands.execute('tp -15 -11.6 0 0 5.5');
+    tick(90 * 60 + 2);
+    expect(scene.query('mission')).toMatchObject({
+      state: 'playing',
+      objectives: { zastawka: 'done' },
+    });
+    await expect
+      .poll(async () => (await store.loadMission!())?.objectives.zastawka)
+      .toBe('done');
+    scene.dispose();
+    await store.saveMission!(wetCheckpoint);
+    scene = create(true);
+    await scene.init(ctx, new Scene());
+    tick(2);
+    expect(scene.query('mission')).toMatchObject({
+      activeEncounters: [],
+      floodElapsedS: 4,
+    });
+    commands.execute('tp -15 -11.6 0 0 5.5');
+    tick(70);
+    await expect
+      .poll(async () => (await store.loadMeta())?.meta.campaign.completed)
+      .toContain(id);
+    await scene['saving'];
+    expect(scene.query('mission')).toMatchObject({ state: 'summary' });
+    const saved = await store.loadMission!();
+    expect(commands.execute('mission stage 1')).toBe('Misja nieaktywna.');
+    expect(commands.execute('flood now')).toBe('Misja nieaktywna.');
+    await scene['saving'];
+    expect(await store.loadMission!()).toEqual(saved);
+    expect((await store.loadMeta())!.meta.cores).toBeGreaterThanOrEqual(
+      meta.cores + 2,
+    );
+  } finally {
+    scene.dispose();
+  }
+}, 120000);
+
+it('paski obrony mają podpisy z fabuły zamiast domyślnego „Transfer”', () => {
+  const labels = Object.fromEntries(
+    mission.objectives
+      .filter((o) => o.kind === 'defend')
+      .map((o) => [o.id, [o.progressLabel, o.pausedLabel]]),
+  );
+  expect(labels).toEqual({
+    antresola: [
+      'Ewakuacja kamertonów',
+      'EWAKUACJA WSTRZYMANA — wróć pod schody',
+    ],
+    lacznosc: [
+      'Czyszczenie terminala',
+      'CZYSZCZENIE WSTRZYMANE — wróć do terminalu',
+    ],
+  });
+});
