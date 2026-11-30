@@ -63,7 +63,7 @@ export type RadioPriority = (typeof RADIO_PRIORITIES)[number];
  * misji liniowej (id sekcji, spotkania i punktu kontrolnego poziomu).
  */
 export const RADIO_TRIGGER =
-  /^(runStart|countdown:[^:\s]+:(started|stopped|[1-9]\d*)|hazard:[^:\s]+:warn|enterZone:[^:\s]+|objectivesDone|payload:attacked|uplink:[^:\s]+:(up|down)|boss:phase:[23]|boss:defeated|alarm:[^:\s]+|bonus:[^:\s]+:done|enterNode:[1-9]\d*|enterSection:[^:\s]+|encounter:[^:\s]+:(started|done)|checkpoint:[^:\s]+|objective:[^:]+:(started|done|paused|interrupted|progress:(100|[1-9]?\d)))$/;
+  /^(runStart|terminal:half|countdown:[^:\s]+:(started|stopped|[1-9]\d*)|hazard:[^:\s]+:warn|enterZone:[^:\s]+|objectivesDone|payload:attacked|uplink:[^:\s]+:(up|down)|boss:phase:[23]|boss:defeated|alarm:[^:\s]+|bonus:[^:\s]+:done|enterNode:[1-9]\d*|enterSection:[^:\s]+|encounter:[^:\s]+:(started|done)|checkpoint:[^:\s]+|objective:[^:]+:(started|done|paused|interrupted|progress:(100|[1-9]?\d)))$/;
 const hintEvents = [
   'player_jumped',
   'dash_used',
@@ -150,6 +150,7 @@ export const missionObjectiveSchema = z.discriminatedUnion('kind', [
   z.object({
     ...base,
     kind: z.literal('interact'),
+    prop: z.enum(['toolbox', 'charge']).optional(),
     disablesHazards: z.array(id).min(1).optional(),
     optional: z.boolean().optional(),
     position: vec3Schema,
@@ -162,6 +163,9 @@ export const missionObjectiveSchema = z.discriminatedUnion('kind', [
     position: vec3Schema,
     radiusM: positive,
     durationS: positive,
+    /** Podpis paska postępu w HUD (domyślnie „Transfer”) i komunikat przerwy. */
+    progressLabel: id.optional(),
+    pausedLabel: id.optional(),
     raiseAlarm: z
       .object({
         group: id,
@@ -196,7 +200,11 @@ export const missionObjectiveSchema = z.discriminatedUnion('kind', [
       .array(z.object({ atProgress: z.number().min(0).max(1), wave: id }))
       .optional(),
   }),
-  z.object({ ...base, kind: z.literal('killBoss') }),
+  z.object({
+    ...base,
+    kind: z.literal('killBoss'),
+    timeoutS: positive.optional(),
+  }),
   z.object({
     ...base,
     kind: z.literal('uplink'),
@@ -289,6 +297,7 @@ export const missionSchema = z
         ...base,
         startOn: id.regex(RADIO_TRIGGER),
         stopOn: id,
+        completeOnExpiry: id.optional(),
         limitS: positive,
         warnAtS: z.array(z.number().int().positive()),
       })
@@ -367,6 +376,8 @@ export const missionSchema = z
       clock &&
       (!mission.level ||
         !objectives.has(clock.stopOn) ||
+        (clock.completeOnExpiry !== undefined &&
+          !objectives.has(clock.completeOnExpiry)) ||
         clock.warnAtS.some((s) => s >= clock.limitS) ||
         new Set(clock.warnAtS).size !== clock.warnAtS.length)
     )

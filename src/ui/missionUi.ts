@@ -85,7 +85,7 @@ export class MissionHud {
         );
         row.label.textContent =
           connected || done
-            ? `${text.transfer}: ${percent}%${!done && this.model.paused[objective.id] ? `\n${text.transferPaused}` : ''}`
+            ? `${objective.progressLabel ?? text.transfer}: ${percent}%${!done && this.model.paused[objective.id] ? `\n${objective.pausedLabel ?? text.transferPaused}` : ''}`
             : `${text.connecting}: ${Math.floor((this.model.progress[`${objective.id}:connection`] ?? 0) * 100)}%`;
         row.label.style.whiteSpace = 'normal';
       }

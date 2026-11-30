@@ -105,6 +105,8 @@ export const tuning = {
     },
   },
   missions: {
+    flood: { riseS: 4 },
+    kamienna: { terminalHp: 14, terminalDamageScale: 1 },
     tablet: { blinkBelowS: 5, pulseHz: 1, urgentPulseHz: 4 },
     shutdown: { suppressDamageMult: 1.5 },
     countdown: { blinkS: 30 },
