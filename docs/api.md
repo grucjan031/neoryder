@@ -2815,3 +2815,13 @@ Opcjonalne `encounter.deployment` przypisuje archetypowi listę stanowisk starto
 ## M15 — obrona Kamiennej
 
 Opcjonalne `killBoss.timeoutS` kończy aktywny cel także po upływie limitu. Spotkanie z `bossFor` może zakończyć go wcześniej. `countdown.completeOnExpiry` wskazuje cel zaliczany po wyzerowaniu zegara. Spotkanie z `repeatUntil` powtarza ostatnią falę do ukończenia wskazanego celu. Pole `untilObjective` zatrzymuje posiłki po etapie, a `hackerTarget` wskazuje broniony terminal. Terminal ma hurtbox, a `missions.kamienna.terminalHp/terminalDamageScale` określają jego zdrowie i mnożnik trafień hakerów. Próg połowy HP wysyła `terminal:half`. Zniszczenie ponawia checkpoint z pełnym HP. `level.floodFinale` określa cel wyzwalający powódź, środek dna, końcową rzędną świata `surfaceY` (powyżej dna) i rozmiar zalewanej strefy w osiach XZ. Checkpoint przechowuje `floodElapsedS` w sekundach. Kryjówka filtruje także ognie i elementy `setPieces` według pól kampanii `after` i `until`.
+
+## M16 — eskorta i alarm piętra
+
+Każda grupa wykrycia uruchamia własne posiłki. Flaga alarmu eskorty wymaga podniesionej grupy i aktywnego spotkania tej grupy. Grodzie otwierają się, gdy zginie ostatni z aktualnych oddziałów.
+
+Opcjonalne `level.escort` podaje `id`, `label`, pozycje stóp `start`, `hideSpots[]`, `station` i zależność `startAfter?`. Scena przekazuje gotowość eskorty do `MissionObjectives.canComplete`. Cele `reach`, `defend` i `exit` mogą wymagać eskorty przez `withEscort`. Cel `reach` bez `timeLimitS` czeka na gracza bez odliczania. Checkpoint misji może przechować stan eskorty.
+
+Zależność od alarmu akceptuje dodatkowe grupy w `anyOf`. Wystarczy wykrycie przez jedną z wymienionych grup. Zależność dotyczy także posiłków uruchamianych progiem obrony. `noAlarm.alarmGroup` przyjmuje identyfikator albo niepustą listę. Wpis radia z `unlessAlarm: true` wymaga pustej historii alarmów. `stealth.visibleCone` oznacza widoczne pole skanu dronów patrolu.
+
+Grodzie M16 mają opcjonalne `closedDuringAlso` wskazujące drugie, niezależne spotkanie. Eskorta używa pary punktów `gateExits` po zachodniej i wschodniej stronie i pola `stationScreen` z pozycją i kątem monitora pobierania. Opcjonalne `displayPanels[]` definiują stałe powierzchnie świetlne przez `position`, `size`, `yaw` i `color`. Są scalane materiałami, nie dodają kolizji ani świateł punktowych. Radio `alarm:first` reaguje na pierwszy alarm przejścia.
