@@ -28,6 +28,8 @@ const STONE = 'mall_stone_floor';
 const INLAY = 'mall_terrazzo_inlay';
 const CEIL = 'mall_acoustic_ceiling';
 const SLOPE = Math.atan2(5.2, 10.4);
+const FILL_STEP = 0.5;
+const FILL_LIFT = 0.15;
 
 export const shots = [];
 
@@ -172,19 +174,53 @@ function escalator(k, x, yLow, zLow, zHigh) {
   );
 }
 
+/** Bieg schodów z wypełnionym spodem (kolumny co 0,5 m ukryte w płycie), bez ukośnego, ciemnego pustego klina. */
+function closedFlight(k, x, from, to, base) {
+  const run = Math.abs(to.z - from.z),
+    slope = (to.y - from.y) / (to.z - from.z);
+  k.p.ramp({
+    from: vec(x, from.y, from.z),
+    to: vec(x, to.y, to.z),
+    width: 2,
+    material: 'tread_plate',
+  });
+  const n = Math.ceil(run / FILL_STEP);
+  const dz = (to.z - from.z) / n;
+  for (let i = 0; i < n; i++) {
+    const zc = from.z + dz * (i + 0.5);
+    const edgeLow = Math.min(
+      from.y + slope * (zc - Math.abs(dz) / 2 - from.z),
+      from.y + slope * (zc + Math.abs(dz) / 2 - from.z),
+    );
+    const top = edgeLow - 0.4 + FILL_LIFT;
+    if (top - base < 0.05) continue;
+    k.arena.block({
+      size: vec(2, top - base, Math.abs(dz)),
+      position: vec(x, (top + base) / 2, zc),
+      material: 'concrete',
+      walkable: false,
+    });
+  }
+}
+
 function stairwell(k, s) {
   const lane = (n) => s * (n === 1 ? 17 : 15);
-  const flight = (n, y0, y1, z0, z1) =>
-    k.p.ramp({
-      from: vec(lane(n), y0, z0),
-      to: vec(lane(n), y1, z1),
-      width: 2,
-      material: 'tread_plate',
-    });
-  flight(1, 0, 2.6, -18, -23.2);
-  flight(2, 2.6, 5.2, -23.2, -18);
-  flight(1, 5.2, 7.8, -18, -23.2);
-  flight(2, 7.8, 10.4, -23.2, -18);
+  const flight = (n, y0, y1, z0, z1, base) =>
+    closedFlight(k, lane(n), vec(0, y0, z0), vec(0, y1, z1), base);
+  flight(1, 0, 2.6, -18, -23.2, 0);
+  flight(2, 2.6, 5.2, -23.2, -18, 0);
+  flight(1, 5.2, 7.8, -18, -23.2, 5.2);
+  flight(2, 7.8, 10.4, -23.2, -18, 7.8);
+  // Pod spocznikami: pełne bryły zamiast ciemnej pustki.
+  for (const y of [2.6, 7.8])
+    solid(
+      k,
+      R(Math.min(s * 14, s * 18), Math.max(s * 14, s * 18), -25, -23.2),
+      y === 2.6 ? 0 : 5.2,
+      y - SLAB,
+      'concrete',
+      { walkable: false },
+    );
   for (const y of [2.6, 7.8])
     deck(
       k,

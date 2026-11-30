@@ -55,6 +55,61 @@ function promo(k, p, x, z) {
   });
 }
 
+/**
+ * Zamknięte witryny z kratami na południowych ścianach pięter i na ślepych ścianach końców pasaży:
+ * zamiast pustych kafelków są drzwi/witryny, szyldy i własne światło. Kolizja stoi tuż przed ścianą.
+ */
+function facades(k, p) {
+  const place = (x, z, y, yaw, w, d, texture, tint) => {
+    deco(k, 'mall_storefront', x, y, z, yaw);
+    const sideways = Math.abs(Math.sin(yaw)) > 0.5;
+    const ox = sideways ? Math.sin(yaw) : 0,
+      oz = sideways ? 0 : Math.cos(yaw);
+    deco(k, 'mall_shutter_grille', x + ox * 0.1, y, z + oz * 0.1, yaw);
+    box(
+      k,
+      x + ox * 0.25,
+      y + 1.8,
+      z + oz * 0.25,
+      sideways ? d : w,
+      3.6,
+      sideways ? w : d,
+      'metal',
+      { visible: false, walkable: false },
+    );
+    k.neon(
+      texture,
+      x + ox * 0.55,
+      y + 4.15,
+      z + oz * 0.55,
+      2.6,
+      0.8,
+      yaw,
+      tint,
+      0,
+    );
+    k.light(x + ox * 1.6, y + 3.3, z + oz * 1.6, tint, 16, 9, {
+      groundGlow: false,
+    });
+    p.reserve(
+      sideways
+        ? R(x - 0.5, x + 0.5, z - 3, z + 3)
+        : R(x - 3, x + 3, z - 0.5, z + 0.5),
+      y,
+    );
+  };
+  for (const level of [1, 2]) {
+    const y = LEVELS[level];
+    place(-8, 25, y, PI, 6, 0.5, 'mall_opening', C.green);
+    place(8, 25, y, PI, 6, 0.5, 'mall_new_collection', C.amber);
+  }
+  for (const level of [0, 1, 2]) {
+    const y = LEVELS[level];
+    place(-18, 21.5, y, Q, 6, 0.5, 'mall_fashion', C.violet);
+    place(18, 21.5, y, -Q, 6, 0.5, 'mall_sale', C.amber);
+  }
+}
+
 /** Rekwizyty parteru: fontanna, ławki, kioski, ekspozycja samochodu, wyspy wypoczynkowe. */
 function groundFloor(k, p) {
   p.prop('mall_fountain', 0, 0);
@@ -107,24 +162,11 @@ function groundFloor(k, p) {
   p.prop('mall_directory', -2.5, -10.5);
   p.prop('mall_directory', 2, 11.5);
   // Mniejsze wyspy na środku przecinają puste pole widoczne z pasażu wschodniego.
-  p.prop('mall_planter', 1.8, -8.5);
+  for (const x of [1.15, 2.45]) p.prop('res_ficus_planter', x, -8.5);
   p.prop('mall_bench', 1.8, -10.4);
   p.prop('mall_trash_bin', 5.6, -5.2);
-  p.prop('mall_planter', -1.6, 8.4);
+  for (const x of [-2.25, -0.95]) p.prop('res_ficus_planter', x, 8.4);
   p.prop('mall_trash_bin', -1.6, 10.1);
-  // Przycinane drzewka w donicach: pień i trzy zwarte piętra korony, bez nowego GLB.
-  for (const [x, z] of [
-    [1.8, -8.5],
-    [-1.6, 8.4],
-  ]) {
-    box(k, x, 1.65, z, 0.16, 1.7, 0.16, 'wood', { walkable: false });
-    for (const [y, w, d] of [
-      [2.15, 1.7, 1.15],
-      [2.65, 1.35, 1.0],
-      [3.1, 0.85, 0.7],
-    ])
-      box(k, x, y, z, w, 0.65, d, 'container_olive', { walkable: false });
-  }
   promo(k, p, 6.5, 5.1);
   promo(k, p, -6.6, -3.0);
   for (const [x, z] of [
@@ -208,8 +250,8 @@ function upperFloors(k, p) {
         [-8, 21.5, 'mall_planter'],
         [8, 21.5, 'mall_planter'],
         [0, 19.6, 'mall_directory'],
-        [11, 24.4, 'mall_trash_bin'],
-        [-11, 24.4, 'mall_trash_bin'],
+        [12.6, 24.2, 'mall_trash_bin'],
+        [-12.6, 24.2, 'mall_trash_bin'],
       ],
     },
     2: {
@@ -237,8 +279,8 @@ function upperFloors(k, p) {
         [8, 21.5, 'mall_planter'],
         [-8, 22.5, 'mall_bench'],
         [0, 19.6, 'mall_directory'],
-        [11, 24.4, 'mall_trash_bin'],
-        [-11, 24.4, 'mall_trash_bin'],
+        [12.6, 24.2, 'mall_trash_bin'],
+        [-12.6, 24.2, 'mall_trash_bin'],
       ],
     },
   };
@@ -259,52 +301,44 @@ function upperFloors(k, p) {
   void k;
 }
 
-/** Skrzynie: 10 dużych przy kratach i 12 małych (chwytane Rezonansem) przy kioskach i na mostkach. */
+/**
+ * Skrzynie: 5 dużych i 6 małych (chwytane Rezonansem), pod ścianami i w narożnikach, poza osiami
+ * przejść i sprzed krat. Materiał container_graphite (PropRenderer na razie go ignoruje).
+ */
 function crates(k, p) {
   const big = [
-    [-17, 12, 0],
-    [-17, -12, 0],
-    [17, 12, 0],
-    [17, -12, 0],
-    [-17, -12, 1],
-    [17, -12, 1],
-    [17, 12, 1],
-    [-6, -24, 1],
-    [-17, 12, 2],
-    [17, -12, 2],
+    [-16.9, 24.4, 0],
+    [16.9, 24.4, 0],
+    [-16.9, 24.4, 1],
+    [16.9, 24.4, 2],
+    [-11.6, -24.4, 1],
   ];
-  for (const [x, z, level] of big) {
-    const y = LEVELS[level];
-    p.reserve(R(x - 0.5, x + 0.5, z - 0.5, z + 0.5), y);
-    k.arena.block({
-      position: vec(x, y + 0.5, z),
-      size: vec(1, 1, 1),
-      model: 'crate',
-    });
-  }
   const small = [
-    [-5, 10, 0],
     [-9.9, 9, 0],
     [10.9, -10, 0],
-    [6.4, -9, 0],
     [11, 2, 0],
-    [6.3, 2, 0],
-    [-9.5, -19.4, 1],
-    [9.5, -19.4, 1],
-    [-9.5, -19.4, 2],
-    [9.5, -19.4, 2],
-    [-3, 14, 0],
     [3, -16.6, 0],
+    [-9.5, -24.4, 1],
+    [9.5, -24.4, 2],
   ];
-  for (const [x, z, level] of small) {
-    const y = LEVELS[level];
-    p.reserve(R(x - 0.25, x + 0.25, z - 0.25, z + 0.25), y);
-    k.arena.block({
-      position: vec(x, y + 0.25, z),
-      size: vec(0.5, 0.5, 0.5),
-      model: 'crate_small',
-    });
-  }
+  for (const [list, size, model] of [
+    [big, 1, 'crate'],
+    [small, 0.5, 'crate_small'],
+  ])
+    for (const [x, z, level] of list) {
+      const y = LEVELS[level];
+      if (!p.free(x, z, y, size / 2 + 0.05))
+        throw new Error(
+          `Skrzynia (${x}, ${z}, L${level}) leży przy rekwizycie.`,
+        );
+      p.reserve(R(x - size / 2, x + size / 2, z - size / 2, z + size / 2), y);
+      k.arena.block({
+        position: vec(x, y + size / 2, z),
+        size: vec(size, size, size),
+        material: 'container_graphite',
+        model,
+      });
+    }
 }
 
 /** Zagrożenia parteru: bramka laserowa kordonu, pole elektryczne przy fontannie, dwie beczki. */
@@ -366,6 +400,11 @@ function gates(k) {
   k.neon('sake', 2.35, 2.6, 28.4, 1.6, 0.8, -Q, C.violet, 0.2);
   k.neon('hotel', -2.35, 1.6, 29, 1.4, 0.7, Q, C.green, 0.3);
   k.light(0, 3.5, 27.5, C.violet, 14, 7, { floorY: 0, groundGlow: false });
+  // Wnętrze przedsionka za szybą: świecące listwy pod szyldami na bocznych ścianach i dodatkowe światło,
+  // żeby szklane drzwi nie wyglądały jak czarna płyta.
+  for (const x of [-2.3, 2.3])
+    box(k, x, 0.9, 28.2, 0.06, 0.4, 3.4, 'light_panel', { walkable: false });
+  k.light(0, 2.6, 29.2, C.amber, 12, 7, { floorY: 0, groundGlow: false });
   box(k, 0, 3.6, 27.5, 1.4, 0.1, 0.5, 'light_panel', { walkable: false });
   for (const [x, z] of [
     [-1, 25.1],
@@ -451,8 +490,8 @@ function floorMarks(k) {
     [4.8, 10.4, -6.8],
   ];
   for (const [x, y, z] of combs) {
-    mark(k, 'mall_escalator_comb', x, y + 0.01, z, 2.2, 0.8, 0, C.warm, 0.9);
-    mark(k, 'mall_tactile_strip', x, y + 0.015, z, 2.2, 0.45, 0, C.warm, 0.9);
+    mark(k, 'mall_escalator_comb', x, y + 0.01, z, 2.2, 0.8, 0, C.warm, 0.6);
+    mark(k, 'mall_tactile_strip', x, y + 0.015, z, 2.2, 0.45, 0, C.warm, 0.6);
     for (const s of [-1, 1])
       box(k, x + s * 1.3, y + 0.5, z, 0.08, 1.0, 0.08, 'hivis', {
         walkable: false,
@@ -602,8 +641,9 @@ function lights(k) {
   ]) {
     const y0 = LEVELS[level];
     const top = level === 2 ? ROOF : y0 + STORY - 0.06;
-    k.light(x, top - 0.5, z, color, 32, 13, {
+    k.light(x, top - 1.0, z, color, 22, 12, {
       floorY: y0,
+      groundGlow: false,
       ...(flicker ? { flicker } : {}),
     });
   }
@@ -673,8 +713,9 @@ function signage(k) {
         );
   }
   // Oznaczenia klatek schodowych (zielone strzałki), na ścianie przy wejściach.
-  k.neon('arrow', -17.9, 2.6, -21.5, 1.8, 0.8, Q, C.green, 0);
-  k.neon('arrow', 17.9, 2.6, -21.5, 1.8, 0.8, -Q, C.green, 0);
+  // Wyżej niż spód biegu na lane 15, żeby bryła schodów nie zasłaniała strzałki od strony atrium.
+  k.neon('arrow', -17.9, 4.9, -21.5, 1.8, 0.8, Q, C.green, 0);
+  k.neon('arrow', 17.9, 4.9, -21.5, 1.8, 0.8, -Q, C.green, 0);
 }
 
 /** Spawny: 6 na parterze, 5 na L1, 5 na L2 (z wysokością kondygnacji). */
@@ -698,6 +739,7 @@ export const SPAWNS = [
 ];
 
 export function dress(k, placer) {
+  facades(k, placer);
   groundFloor(k, placer);
   upperFloors(k, placer);
   crates(k, placer);
