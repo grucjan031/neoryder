@@ -69,7 +69,7 @@ function structure(k) {
   ceilingSlab(k, R(10, 26, 0, 28), H_WING, MAT_CLEAN);
   ceilingSlab(k, R(-10, 10, 0, 28), H_HALL, MAT_CLEAN);
   ceilingSlab(k, R(-2.4, 2.4, 28, 29.2), 3.6, MAT_CLEAN);
-  ceilingSlab(k, ROOMS.B1, Y_B1_CEIL, MAT_BUNKER);
+  ceilingSlab(k, ROOMS.B1, Y_B1_CEIL, MAT_CLEAN);
   ceilingSlab(k, R(-2.4, 2.4, -45.2, -44), Y_BASEMENT + 3.4, MAT_BUNKER);
   ceilingSlab(k, ROOMS.B2, Y_B23_CEIL, MAT_CLEAN);
   ceilingSlab(k, ROOMS.B3, Y_B23_CEIL, MAT_BUNKER);
@@ -82,9 +82,13 @@ function structure(k) {
     [-2, 2, Y_PARTER, 3.2],
   ]);
   // Obudowa wnęki wejściowej entry.
-  solid(k, R(-2.4, -2, 28, 29.2), Y_PARTER, 3.6, MAT_CLEAN, { walkable: false });
+  solid(k, R(-2.4, -2, 28, 29.2), Y_PARTER, 3.6, MAT_CLEAN, {
+    walkable: false,
+  });
   solid(k, R(2, 2.4, 28, 29.2), Y_PARTER, 3.6, MAT_CLEAN, { walkable: false });
-  solid(k, R(-2.4, 2.4, 29, 29.4), Y_PARTER, 3.6, MAT_CLEAN, { walkable: false });
+  solid(k, R(-2.4, 2.4, 29, 29.4), Y_PARTER, 3.6, MAT_CLEAN, {
+    walkable: false,
+  });
 
   // Zachód (X = -26) i Wschód (X = +26) Parteru.
   segmentedWall(k, 'z', -26, 0, 28, Y_PARTER, H_WING, MAT_CLEAN);
@@ -143,30 +147,15 @@ function structure(k) {
   ]);
   blastDoorFrame(k, 0, Y_BASEMENT, -44, 0);
   // Obudowa wnęki wyjściowej exit.
-  solid(
-    k,
-    R(-2.4, -2, -45.2, -44),
-    Y_BASEMENT,
-    Y_BASEMENT + 3.4,
-    MAT_BUNKER,
-    { walkable: false },
-  );
-  solid(
-    k,
-    R(2, 2.4, -45.2, -44),
-    Y_BASEMENT,
-    Y_BASEMENT + 3.4,
-    MAT_BUNKER,
-    { walkable: false },
-  );
-  solid(
-    k,
-    R(-2.4, 2.4, -45.4, -45),
-    Y_BASEMENT,
-    Y_BASEMENT + 3.4,
-    MAT_BUNKER,
-    { walkable: false },
-  );
+  solid(k, R(-2.4, -2, -45.2, -44), Y_BASEMENT, Y_BASEMENT + 3.4, MAT_BUNKER, {
+    walkable: false,
+  });
+  solid(k, R(2, 2.4, -45.2, -44), Y_BASEMENT, Y_BASEMENT + 3.4, MAT_BUNKER, {
+    walkable: false,
+  });
+  solid(k, R(-2.4, 2.4, -45.4, -45), Y_BASEMENT, Y_BASEMENT + 3.4, MAT_BUNKER, {
+    walkable: false,
+  });
 
   // Zachodnia ściana B1 (X = -20) z dwiema bramami do Szatni B2: Z ∈ [-24, -20] i Z ∈ [-16, -12].
   const sideDoors = [
@@ -219,7 +208,16 @@ function structure(k) {
  * Boczne policzki, świecące listwy cokołowe LED i poręcze dla pochyłego biegu rampy.
  * Odsunięte na zewnątrz szerokości biegu i cofnięte o 0.45 m od progów, by nie zawężać nawigacji.
  */
-function rampSideRails(k, xCenter, width, yFrom, zFrom, yTo, zTo, ledMat = 'neon_amber') {
+function rampSideRails(
+  k,
+  xCenter,
+  width,
+  yFrom,
+  zFrom,
+  yTo,
+  zTo,
+  ledMat = 'neon_amber',
+) {
   const z0 = Math.min(zFrom, zTo) + 0.45;
   const z1 = Math.max(zFrom, zTo) - 0.45;
   const run = z1 - z0;
@@ -242,16 +240,48 @@ function rampSideRails(k, xCenter, width, yFrom, zFrom, yTo, zTo, ledMat = 'neon
       walkable: false,
     });
     // Świecąca listwa LED cokołu
-    box(k, x - side * 0.02, midY + ny * 0.23, midZ + nz * 0.23, 0.16, 0.05, len, ledMat, {
-      rotation: vec(rx, 0, 0),
-      walkable: false,
-    });
+    box(
+      k,
+      x - side * 0.02,
+      midY + ny * 0.23,
+      midZ + nz * 0.23,
+      0.16,
+      0.05,
+      len,
+      ledMat,
+      {
+        rotation: vec(rx, 0, 0),
+        walkable: false,
+      },
+    );
     // Pochyła poręcz górna
     box(k, x, midY + ny * 0.92, midZ + nz * 0.92, 0.08, 0.08, len, 'hivis', {
       rotation: vec(rx, 0, 0),
       walkable: false,
     });
   }
+}
+
+/** Rampa schodząca do posadzki piwnicy z zabudowanym klinem pod spodem (bez pustego spodu). */
+function closedRamp(k, from, to, width, floorY) {
+  k.p.ramp({ from, to, width, material: 'tread_plate' });
+  const run = Math.hypot(to.x - from.x, to.z - from.z);
+  const cosine = run / Math.hypot(run, to.y - from.y);
+  // Klin zaczyna się 1.2 m za górnym progiem: jego przedłużona płaszczyzna nie wchodzi w prześwit pomostu.
+  const t = 1.2 / run;
+  const top = {
+    x: from.x + (to.x - from.x) * t,
+    y: from.y + (to.y - from.y) * t,
+    z: from.z + (to.z - from.z) * t,
+  };
+  const support = k.p.ramp({
+    from: { ...top, y: top.y - 0.4 },
+    to: { ...to, y: to.y - 0.4 },
+    width,
+    material: MAT_BUNKER,
+    thickness: (top.y - 0.4 - floorY) * cosine + 0.05,
+  });
+  for (const block of support.blocks) block.walkable = false;
 }
 
 function circulation(k, placer) {
@@ -291,12 +321,13 @@ function circulation(k, placer) {
   // szer. 3.2 m, dł. 8.0 m, kąt 24.23° <= 26.6°.
   for (const sx of [-1, 1]) {
     const x = sx * 4.6;
-    k.p.ramp({
-      from: vec(x, Y_CATWALK, -6.6),
-      to: vec(x, Y_BASEMENT, -14.6),
-      width: 3.2,
-      material: 'tread_plate',
-    });
+    closedRamp(
+      k,
+      vec(x, Y_CATWALK, -6.6),
+      vec(x, Y_BASEMENT, -14.6),
+      3.2,
+      Y_BASEMENT,
+    );
     rampSideRails(
       k,
       x,
@@ -315,12 +346,13 @@ function circulation(k, placer) {
   // szer. 3.0 m, dł. 8.0 m (Z: -34 -> -42), kąt 24.23° <= 26.6°.
   for (const sx of [-1, 1]) {
     const x = sx * 18.5;
-    k.p.ramp({
-      from: vec(x, Y_CATWALK, -34),
-      to: vec(x, Y_BASEMENT, -42),
-      width: 3.0,
-      material: 'tread_plate',
-    });
+    closedRamp(
+      k,
+      vec(x, Y_CATWALK, -34),
+      vec(x, Y_BASEMENT, -42),
+      3.0,
+      Y_BASEMENT,
+    );
     rampSideRails(
       k,
       x,

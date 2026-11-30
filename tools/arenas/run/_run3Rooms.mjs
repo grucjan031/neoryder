@@ -52,10 +52,10 @@ export const COCOON_CLUSTERS = [
     id: 'SE',
     manifoldPos: [10, -0.8, -16.25],
     cocoons: [
-      { id: 'K-05', model: 'lab_cocoon_tall_cryo', x: 7.5, z: -14.0, turn: 0 },
-      { id: 'K-06', model: 'lab_cocoon_tall_cryo', x: 12.5, z: -14.0, turn: 0 },
-      { id: 'K-07', model: 'lab_cocoon_tall_cryo', x: 7.5, z: -18.5, turn: 2 },
-      { id: 'K-08', model: 'lab_cocoon_tall_cryo', x: 12.5, z: -18.5, turn: 2 },
+      { id: 'K-05', model: 'lab_cocoon_tall', x: 7.5, z: -14.0, turn: 0 },
+      { id: 'K-06', model: 'lab_cocoon_tall', x: 12.5, z: -14.0, turn: 0 },
+      { id: 'K-07', model: 'lab_cocoon_tall', x: 7.5, z: -18.5, turn: 2 },
+      { id: 'K-08', model: 'lab_cocoon_tall', x: 12.5, z: -18.5, turn: 2 },
     ],
   },
   {
@@ -72,10 +72,10 @@ export const COCOON_CLUSTERS = [
     id: 'NE',
     manifoldPos: [10, -0.8, -28.25],
     cocoons: [
-      { id: 'K-13', model: 'lab_cocoon_tall_cryo', x: 7.5, z: -26.0, turn: 0 },
-      { id: 'K-14', model: 'lab_cocoon_tall_cryo', x: 12.5, z: -26.0, turn: 0 },
-      { id: 'K-15', model: 'lab_cocoon_tall_cryo', x: 7.5, z: -30.5, turn: 2 },
-      { id: 'K-16', model: 'lab_cocoon_tall_cryo', x: 12.5, z: -30.5, turn: 2 },
+      { id: 'K-13', model: 'lab_cocoon_tall', x: 7.5, z: -26.0, turn: 0 },
+      { id: 'K-14', model: 'lab_cocoon_tall', x: 12.5, z: -26.0, turn: 0 },
+      { id: 'K-15', model: 'lab_cocoon_tall', x: 7.5, z: -30.5, turn: 2 },
+      { id: 'K-16', model: 'lab_cocoon_tall', x: 12.5, z: -30.5, turn: 2 },
     ],
   },
 ];
@@ -103,8 +103,12 @@ function buildRoomP1(k, p) {
     box(k, -25.72, 2.4, z, 0.16, H_WING, 0.32, 'trim', { walkable: false });
   for (const x of [-23.5, -18.5, -13.5])
     box(k, x, 2.4, 27.72, 0.32, H_WING, 0.16, 'trim', { walkable: false });
-  box(k, -18.0, 3.6, 27.74, 14.8, 0.08, 0.08, 'neon_amber', { walkable: false });
-  box(k, -25.74, 3.6, 21.0, 0.08, 0.08, 12.8, 'neon_amber', { walkable: false });
+  box(k, -18.0, 3.6, 27.74, 14.8, 0.08, 0.08, 'neon_amber', {
+    walkable: false,
+  });
+  box(k, -25.74, 3.6, 21.0, 0.08, 0.08, 12.8, 'neon_amber', {
+    walkable: false,
+  });
   for (const z of [17.5, 21.0, 24.5])
     box(k, -18.0, 4.68, z, 15.6, 0.22, 0.28, 'machine', {
       ceiling: true,
@@ -145,7 +149,9 @@ function buildRoomP2(k, p) {
   for (const z of [1.2, 5.0, 9.2, 13.0])
     box(k, -25.72, 2.4, z, 0.16, H_WING, 0.28, 'trim', { walkable: false });
   box(k, -25.74, 3.6, 7.0, 0.08, 0.08, 12.8, 'neon_amber', { walkable: false });
-  box(k, -10.26, 3.6, 7.0, 0.08, 0.08, 12.8, 'light_panel', { walkable: false });
+  box(k, -10.26, 3.6, 7.0, 0.08, 0.08, 12.8, 'light_panel', {
+    walkable: false,
+  });
   for (const z of [3.5, 7.0, 10.5])
     box(k, -18.0, 4.68, z, 15.6, 0.22, 0.28, 'machine', {
       ceiling: true,
@@ -274,17 +280,20 @@ function buildRoomP5(k, p) {
       box(k, x, H_HALL / 2, z, 1.0, H_HALL, 1.0, MAT_CLEAN, {
         walkable: false,
       });
-      box(k, x - sx * 0.52, H_HALL / 2, z, 0.06, H_HALL - 0.8, 0.14, 'neon_blue', {
-        walkable: false,
-      });
-      deco(
+      box(
         k,
-        'mall_security_fixture',
-        x - sx * 0.5,
-        1.25,
+        x - sx * 0.52,
+        H_HALL / 2,
         z,
-        sx > 0 ? -Q : Q,
+        0.06,
+        H_HALL - 0.8,
+        0.14,
+        'neon_blue',
+        {
+          walkable: false,
+        },
       );
+      deco(k, 'mall_security_fixture', x - sx * 0.5, 1.25, z, sx > 0 ? -Q : Q);
     }
   // Wyspa Głównej Konsoli Nadzoru Ośrodka (0, 0, 9.5) z kubkiem EE-4 i bocznymi modułami sprzętowymi.
   p.prop('lab_mainframe_console', 0, 9.5, Y_PARTER, 0);
@@ -296,7 +305,9 @@ function buildRoomP5(k, p) {
     const xWall = sx * 9.72;
     const xLed = sx * 9.63;
     const yaw = sx > 0 ? -Q : Q;
-    for (const [i, z] of [1.2, 4.4, 9.6, 12.5, 15.5, 18.4, 23.6, 26.8].entries()) {
+    for (const [i, z] of [
+      1.2, 4.4, 9.6, 12.5, 15.5, 18.4, 23.6, 26.8,
+    ].entries()) {
       box(k, xWall, H_HALL / 2, z, 0.18, H_HALL, 0.36, 'trim', {
         walkable: false,
       });
@@ -313,27 +324,27 @@ function buildRoomP5(k, p) {
       );
     }
     // Ciągły gzyms techniczny nad bramami (y = 3.55..3.75 m) oraz fryz podstropowy (y = 5.35..5.55 m)
-    box(k, sx * 9.74, 3.65, 14.0, 0.14, 0.2, 27.4, 'machine', { walkable: false });
-    box(k, sx * 9.66, 3.53, 14.0, 0.04, 0.05, 27.2, 'neon_blue', { walkable: false });
-    box(k, sx * 9.74, 5.45, 14.0, 0.16, 0.22, 27.4, 'trim', { walkable: false });
-    box(k, sx * 9.65, 5.32, 14.0, 0.04, 0.05, 27.2, 'light_panel', { walkable: false });
+    box(k, sx * 9.74, 3.65, 14.0, 0.14, 0.2, 27.4, 'machine', {
+      walkable: false,
+    });
+    box(k, sx * 9.66, 3.53, 14.0, 0.04, 0.05, 27.2, 'neon_blue', {
+      walkable: false,
+    });
+    box(k, sx * 9.74, 5.45, 14.0, 0.16, 0.22, 27.4, 'trim', {
+      walkable: false,
+    });
+    box(k, sx * 9.65, 5.32, 14.0, 0.04, 0.05, 27.2, 'light_panel', {
+      walkable: false,
+    });
     // Poziome odbojnice cokołowe między bramami (y = 1.05 m)
     for (const [z0, z1] of [
       [0.4, 4.2],
       [9.8, 18.2],
       [23.8, 27.6],
     ]) {
-      box(
-        k,
-        sx * 9.75,
-        1.05,
-        (z0 + z1) / 2,
-        0.1,
-        0.14,
-        z1 - z0,
-        'machine',
-        { walkable: false },
-      );
+      box(k, sx * 9.75, 1.05, (z0 + z1) / 2, 0.1, 0.14, z1 - z0, 'machine', {
+        walkable: false,
+      });
       box(
         k,
         sx * 9.69,
@@ -392,8 +403,7 @@ function buildRoomP5(k, p) {
   });
   // Oprawy sufitowe pod stropem Holu (y = 6.40 m).
   for (const x of [-4.5, 0, 4.5])
-    for (const z of [4.0, 11.0, 18.5, 24.5])
-      ceilingStrip(k, x, H_HALL, z, 0);
+    for (const z of [4.0, 11.0, 18.5, 24.5]) ceilingStrip(k, x, H_HALL, z, 0);
 }
 
 /** B1 — Wielka Sala Testów Humanoidalnych „Inkubator Chimera” (X ∈ [-20, 20], Z ∈ [-44, 0]). */
@@ -429,9 +439,6 @@ function buildRoomB1(k, p) {
       p.reserve(R(x - 0.25, x + 0.25, z - 0.25, z + 0.25), Y_BASEMENT);
       box(k, x, -3.6, z, 0.4, 3.2, 0.4, 'metal', { walkable: false });
     }
-    // Podpory konstrukcyjne pod środkami biegów Ramp Dolnych i Ramp Pomostowych Północnych.
-    box(k, sx * 4.6, -4.3, -9.5, 0.6, 1.8, 0.6, 'metal', { walkable: false });
-    box(k, sx * 18.5, -4.4, -37.0, 0.6, 1.6, 0.6, 'metal', { walkable: false });
   }
 
   // Rytm architektoniczny żelbetowych ścian B1 (widocznych w 06-corner-nw, 03-east, 05-west):
@@ -439,12 +446,14 @@ function buildRoomB1(k, p) {
   for (const sx of [-1, 1]) {
     const xPil = sx * 19.65;
     const xLed = sx * 19.48;
-    const ledColor = sx < 0 ? 'neon_green' : 'neon_blue';
+    const ledColor = sx < 0 ? 'neon_green' : 'neon_amber';
     // Pilastry od posadzki piwnicy do stropu na odcinku południowym i środkowym (poza bramami B2/B3)
     for (const z of [-2.0, -6.0, -10.2, -17.2, -18.8, -25.2, -29.2, -33.0]) {
       box(k, xPil, -0.4, z, 0.3, 9.6, 0.48, MAT_BUNKER, { walkable: false });
       box(k, xLed, 1.4, z, 0.06, 5.2, 0.12, 'trim', { walkable: false });
-      box(k, sx * 19.44, 1.4, z, 0.04, 4.4, 0.06, ledColor, { walkable: false });
+      box(k, sx * 19.44, 1.4, z, 0.04, 4.4, 0.06, ledColor, {
+        walkable: false,
+      });
     }
     // Górne pilastry nad Rampami Pomostowymi Północnymi (y = -0.8..+4.4 m, pełny prześwit na rampie)
     // Płytkie podziały lica i światło cokołu rozbijają gładki mur widoczny z corner-nw.
@@ -456,12 +465,20 @@ function buildRoomB1(k, p) {
     }
     for (const z of [-37.0, -41.0]) {
       box(k, xPil, 1.8, z, 0.3, 5.2, 0.48, MAT_BUNKER, { walkable: false });
-      box(k, sx * 19.44, 1.8, z, 0.04, 4.2, 0.06, ledColor, { walkable: false });
+      box(k, sx * 19.44, 1.8, z, 0.04, 4.2, 0.06, ledColor, {
+        walkable: false,
+      });
     }
     // Poziome koryta kablowe i gzymsy techniczne wzdłuż ścian bocznych B1 (y = +1.0 m oraz y = +3.6 m)
-    box(k, sx * 19.68, 1.0, -22.0, 0.24, 0.26, 43.2, 'machine', { walkable: false });
-    box(k, sx * 19.54, 1.0, -22.0, 0.04, 0.06, 43.0, ledColor, { walkable: false });
-    box(k, sx * 19.68, 3.6, -22.0, 0.26, 0.3, 43.2, 'trim', { walkable: false });
+    box(k, sx * 19.68, 1.0, -22.0, 0.24, 0.26, 43.2, 'machine', {
+      walkable: false,
+    });
+    box(k, sx * 19.54, 1.0, -22.0, 0.04, 0.06, 43.0, ledColor, {
+      walkable: false,
+    });
+    box(k, sx * 19.68, 3.6, -22.0, 0.26, 0.3, 43.2, 'trim', {
+      walkable: false,
+    });
     box(k, sx * 19.53, 3.6, -22.0, 0.04, 0.06, 43.0, 'light_panel', {
       walkable: false,
     });
@@ -477,7 +494,7 @@ function buildRoomB1(k, p) {
       0.08,
       5.6,
       0.04,
-      x < 0 ? 'neon_green' : 'neon_blue',
+      x < 0 ? 'neon_green' : 'neon_amber',
       { walkable: false },
     );
   }
@@ -494,11 +511,29 @@ function buildRoomB1(k, p) {
       ceiling: true,
       walkable: false,
     });
-  for (const sx of [-1, 1])
+  for (const sx of [-1, 1]) {
     box(k, sx * 10.0, 4.22, -22.0, 0.6, 0.28, 43.2, 'trim', {
       ceiling: true,
       walkable: false,
     });
+    box(k, sx * 17.2, 4.3, -22.0, 0.5, 0.1, 42.0, 'light_panel', {
+      ceiling: true,
+      walkable: false,
+    });
+    box(
+      k,
+      sx * 18.9,
+      4.12,
+      -22.0,
+      0.14,
+      0.08,
+      42.0,
+      sx < 0 ? 'neon_green' : 'neon_amber',
+      {
+        walkable: false,
+      },
+    );
+  }
 
   // Osłony w alei środkowej, pod spocznikiem oraz w północnej strefie ewakuacji (gęstość <= 7 m, ciemne materiały!).
   p.prop('lab_mainframe_console', 0, -9.5, Y_BASEMENT, 0);
@@ -521,8 +556,8 @@ function buildRoomB1(k, p) {
   p.prop('city_barrier', 4.2, -35.0, Y_BASEMENT, 0);
   p.prop('wh_weapon_case_stack', -7.5, -37.5, Y_BASEMENT, 0);
   p.prop('wh_weapon_case_stack', 7.5, -37.5, Y_BASEMENT, 0);
-  p.prop('lab_cocoon_incubator', -13.0, -37.5, Y_BASEMENT, 0);
-  p.prop('lab_cocoon_incubator', 13.0, -37.5, Y_BASEMENT, 0);
+  p.prop('lab_cocoon_incubator', -15.4, -37.5, Y_BASEMENT, 0);
+  p.prop('lab_cocoon_incubator', 15.4, -37.5, Y_BASEMENT, 0);
   p.prop('wh_weapon_case_stack', -11.5, -41.5, Y_BASEMENT, 0);
   p.prop('wh_weapon_case_stack', 11.5, -41.5, Y_BASEMENT, 0);
   p.prop('city_barrier', -11.5, -8.0, Y_BASEMENT, 0);
@@ -630,7 +665,7 @@ function buildRoomB3(k, p) {
   // Detal architektoniczny ścian B3: pilastry, listwy błękitno-fioletowe, ekrany, rury i przewieszenia kabli.
   for (const z of [-11.5, -16.5, -19.5, -23.0])
     box(k, 31.72, -3.0, z, 0.16, 4.4, 0.28, 'trim', { walkable: false });
-  box(k, 31.74, Y_BASEMENT + 3.4, -18.0, 0.08, 0.08, 14.8, 'neon_blue', {
+  box(k, 31.74, Y_BASEMENT + 3.4, -18.0, 0.08, 0.08, 14.8, 'neon_violet', {
     walkable: false,
   });
   deco(k, 'city_pipe_run', 31.78, Y_BASEMENT, -16.0, -Q);

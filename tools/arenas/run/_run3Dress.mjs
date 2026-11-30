@@ -110,14 +110,10 @@ function crates(k, p) {
   const big = [
     // Parter: P1, P2, P3, P4 (przy stanowiskach bocznych)
     [-12.2, Y_PARTER, 22.8],
-    [-18.0, Y_PARTER, 11.8],
     [18.0, Y_PARTER, 25.0],
-    [18.0, Y_PARTER, 11.5],
-    // Piwnica B1..B3
-    [-10.0, Y_BASEMENT, -16.25],
-    [10.0, Y_BASEMENT, -16.25],
-    [-3.8, Y_BASEMENT, -41.0],
-    [3.8, Y_BASEMENT, -41.0],
+    // Piwnica B1..B3 (pod ścianami, poza osiami przejść)
+    [-19.0, Y_BASEMENT, -8.0],
+    [19.0, Y_BASEMENT, -8.0],
     [30.3, Y_BASEMENT, -24.2], // B3: częściowo zasłania tabliczkę EE-2 EVIL CORP w narożniku NE
   ];
   for (const [x, y, z] of big) {
@@ -125,6 +121,7 @@ function crates(k, p) {
     k.arena.block({
       position: vec(x, y + 0.5, z),
       size: vec(1, 1, 1),
+      material: 'container_graphite',
       model: 'crate',
     });
   }
@@ -132,29 +129,21 @@ function crates(k, p) {
   const small = [
     // Parter
     [-16.8, Y_PARTER, 23.5],
-    [-19.2, Y_PARTER, 11.8],
     [16.8, Y_PARTER, 25.0],
-    [19.2, Y_PARTER, 11.5],
-    // Pomosty B1 (przy murze zewnętrznym / w zatoce konsoli, >= 2.1 m wolnego przejścia!)
+    // Pomosty B1 (przy murze zewnętrznym, >= 2.1 m wolnego przejścia)
     [-19.5, Y_CATWALK, -12.0],
     [19.5, Y_CATWALK, -12.0],
-    [-2.6, Y_CATWALK, -19.5],
-    [2.6, Y_CATWALK, -19.5],
     // Piwnica B1..B3
-    [-2.2, Y_BASEMENT, -9.5],
-    [2.2, Y_BASEMENT, -9.5],
-    [-2.8, Y_BASEMENT, -24.5],
-    [2.8, Y_BASEMENT, -24.5],
-    [-2.6, Y_BASEMENT, -36.5],
-    [2.6, Y_BASEMENT, -35.0],
+    [-19.3, Y_BASEMENT, -6.0],
+    [19.3, Y_BASEMENT, -6.0],
     [-23.0, Y_BASEMENT, -13.5],
-    [23.0, Y_BASEMENT, -18.0],
   ];
   for (const [x, y, z] of small) {
     p.reserve(R(x - 0.25, x + 0.25, z - 0.25, z + 0.25), y);
     k.arena.block({
       position: vec(x, y + 0.25, z),
       size: vec(0.5, 0.5, 0.5),
+      material: 'container_graphite',
       model: 'crate_small',
     });
   }
@@ -467,7 +456,18 @@ function easterEggsAndDecals(k) {
   ])
     mark(k, 'floor_hazard', 0, Y_PARTER + 0.011, z, w, h, 0, tint, 0.72);
   for (const sx of [-1, 1]) {
-    mark(k, 'floor_stop', sx * 4.6, Y_PARTER + 0.012, 1.2, 3.2, 0.8, PI, C.amber, 0.82);
+    mark(
+      k,
+      'floor_stop',
+      sx * 4.6,
+      Y_PARTER + 0.012,
+      1.2,
+      3.2,
+      0.8,
+      PI,
+      C.amber,
+      0.82,
+    );
     mark(
       k,
       LAB_TEXTURES.lab_clearance_line,
@@ -480,9 +480,42 @@ function easterEggsAndDecals(k) {
       C.amber,
       0.85,
     );
-    mark(k, 'floor_hazard', sx * 4.6, Y_CATWALK + 0.011, -6.1, 3.2, 0.75, 0, C.amber, 0.8);
-    mark(k, 'floor_arrow', sx * 7.5, Y_PARTER + 0.01, 21.0, 1.4, 1.5, sx < 0 ? Q : -Q, C.amber, 0.55);
-    mark(k, 'floor_arrow', sx * 7.5, Y_PARTER + 0.01, 7.0, 1.4, 1.5, sx < 0 ? Q : -Q, C.blue, 0.55);
+    mark(
+      k,
+      'floor_hazard',
+      sx * 4.6,
+      Y_CATWALK + 0.011,
+      -6.1,
+      3.2,
+      0.75,
+      0,
+      C.amber,
+      0.8,
+    );
+    mark(
+      k,
+      'floor_arrow',
+      sx * 7.5,
+      Y_PARTER + 0.01,
+      21.0,
+      1.4,
+      1.5,
+      sx < 0 ? Q : -Q,
+      C.amber,
+      0.55,
+    );
+    mark(
+      k,
+      'floor_arrow',
+      sx * 7.5,
+      Y_PARTER + 0.01,
+      7.0,
+      1.4,
+      1.5,
+      sx < 0 ? Q : -Q,
+      C.blue,
+      0.55,
+    );
   }
   for (const z of [23.8, 16.2, 12.2, 6.2, 2.8])
     mark(k, 'floor_arrow', 0, Y_PARTER + 0.01, z, 1.5, 1.7, PI, C.blue, 0.6);
@@ -791,12 +824,43 @@ function lights(k) {
   // --- PIWNICA (12 źródeł) ---
   // B1 Sala Testów Humanoidalnych (8):
   // 4 główne źródła w centrach 4 gniazd kokonów pod kolektorami `lab_ceiling_manifold`
-  k.light(-10, -0.9, -16.2, C.green, 38, 16, { floorY: Y_BASEMENT });
-  k.light(10, -0.9, -16.2, C.blue, 38, 16, { floorY: Y_BASEMENT });
-  k.light(-10, -0.9, -28.2, C.green, 38, 16, { floorY: Y_BASEMENT });
-  k.light(10, -0.9, -28.2, C.blue, 38, 16, { floorY: Y_BASEMENT });
+  const cocoonLight = { floorY: Y_BASEMENT, groundGlow: false };
+  k.light(-10, -0.9, -16.2, C.green, 22, 14, cocoonLight);
+  k.light(10, -0.9, -16.2, C.amber, 22, 14, cocoonLight);
+  k.light(-10, -0.9, -28.2, C.green, 22, 14, cocoonLight);
+  k.light(10, -0.9, -28.2, C.amber, 22, 14, cocoonLight);
+  // Słabe lampy przy ścianach bocznych: podświetlają strop i boczne aleje B1 (bez przepaleń).
+  for (const z of [-8, -18, -28, -38]) {
+    k.light(-17.8, 3.6, z, C.warm, 9, 10, {
+      floorY: Y_BASEMENT,
+      groundGlow: false,
+    });
+    k.light(17.8, 3.6, z, C.amber, 9, 10, {
+      floorY: Y_BASEMENT,
+      groundGlow: false,
+    });
+  }
+  // Pod pomostami: słabe światło robocze i oświetlenie ślepych końców pod południowym murem.
+  for (const z of [-3, -11, -21, -31]) {
+    k.light(-18.5, -3.5, z, C.green, 6, 7, {
+      floorY: Y_BASEMENT,
+      groundGlow: false,
+    });
+    k.light(18.5, -3.5, z, C.amber, 6, 7, {
+      floorY: Y_BASEMENT,
+      groundGlow: false,
+    });
+  }
+  for (const x of [-12, -7.5, 7.5, 12])
+    k.light(x, -2.6, -2.2, C.warm, 7, 8, {
+      floorY: Y_BASEMENT,
+      groundGlow: false,
+    });
   // 1 źródło nad Mostkiem Centralnym
-  k.light(0, 3.95, -22.0, C.amber, 26, 14, { floorY: Y_CATWALK });
+  k.light(0, 3.95, -22.0, C.amber, 22, 14, {
+    floorY: Y_CATWALK,
+    groundGlow: false,
+  });
   // 1 źródło nad spocznikiem pośrednim ramp
   k.light(0, 3.95, -5.0, C.warm, 24, 13, { floorY: Y_CATWALK });
   // 1 źródło fioletowe przy rozlanym elektrolicie Kokonu 04
@@ -813,11 +877,75 @@ function lights(k) {
   k.light(-26, -1.25, -24.2, C.green, 18, 9, { floorY: Y_BASEMENT });
 
   // B3 Zaplecze Serwerowe (2)
-  k.light(26, -1.25, -14.5, C.blue, 24, 11, { floorY: Y_BASEMENT });
-  k.light(26, -1.25, -21.5, C.violet, 24, 11, { floorY: Y_BASEMENT });
+  k.light(26, -1.25, -14.5, C.amber, 20, 11, {
+    floorY: Y_BASEMENT,
+    groundGlow: false,
+  });
+  k.light(26, -1.25, -21.5, C.violet, 20, 11, {
+    floorY: Y_BASEMENT,
+    groundGlow: false,
+  });
+  k.light(29, -3.2, -11.0, C.warm, 7, 7, {
+    floorY: Y_BASEMENT,
+    groundGlow: false,
+  });
+}
+
+/** Detal i światło ślepych ścian: południowy mur B1 pod parterem, drzwi serwisowe i obramienia wejść. */
+function deadEnds(k) {
+  const neon = (texture, x, y, z, w, h, yaw, tint) =>
+    k.neon(texture, x, y, z, w, h, yaw, tint, 0);
+  // Południowy mur B1 (Z = 0, lico Z = -0.2) pod spocznikiem i pomostami.
+  for (const x of [-17, -9.5, 9.5, 17])
+    deco(k, 'city_door', x, Y_BASEMENT, -0.22, PI);
+  for (const sx of [-1, 1]) {
+    box(
+      k,
+      sx * 13.2,
+      Y_BASEMENT + 2.2,
+      -0.24,
+      5.2,
+      0.1,
+      0.08,
+      sx < 0 ? 'neon_green' : 'neon_amber',
+      { walkable: false },
+    );
+    neon(
+      LAB_TEXTURES.lab_restricted_omega,
+      sx * 13.2,
+      Y_BASEMENT + 1.6,
+      -0.25,
+      2.2,
+      0.7,
+      PI,
+      C.amber,
+    );
+    deco(k, 'wh_wall_terminal', sx * 6.5, Y_BASEMENT + 1.2, -0.22, PI);
+  }
+  // Serwerownia B3: ściana południowa (Z = -10) i szyld nad wejściem.
+  deco(k, 'city_door', 29.0, Y_BASEMENT, -10.22, PI);
+  box(k, 26.0, Y_BASEMENT + 3.0, -10.24, 5.0, 0.1, 0.08, 'neon_violet', {
+    walkable: false,
+  });
+  // Szatnia B2: ściana północna ma już prysznice; ściana południowa dostaje drzwi i pasek.
+  deco(k, 'city_door', -30.0, Y_BASEMENT, -10.22, PI);
+  // Obramienia drzwi wejścia (Z = 28) i wyjścia (Z = -44): pionowe listwy i nadproże.
+  for (const [z, yb] of [
+    [27.7, Y_PARTER],
+    [-43.7, Y_BASEMENT],
+  ])
+    for (const sx of [-1, 1]) {
+      box(k, sx * 2.3, yb + 1.7, z, 0.12, 3.4, 0.12, 'neon_amber', {
+        walkable: false,
+      });
+    }
+  box(k, 0, Y_PARTER + 3.45, 27.7, 4.7, 0.12, 0.12, 'neon_amber', {
+    walkable: false,
+  });
 }
 
 export function dress(k, placer) {
+  deadEnds(k);
   crates(k, placer);
   hazards(k, placer);
   easterEggsAndDecals(k);
