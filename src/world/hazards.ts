@@ -219,7 +219,9 @@ export class HazardSystem {
         0,
         d.kind === 'flood'
           ? this.options.tuning.flood.warnS
-          : this.options.tuning.warnS,
+          : d.kind === 'electric_field'
+            ? (d.warnS ?? this.options.tuning.warnS)
+            : this.options.tuning.warnS,
       ),
       cycle.offS,
     );

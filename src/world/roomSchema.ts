@@ -47,6 +47,8 @@ export const hazardSchema = z.discriminatedUnion('kind', [
   }),
   z.object({
     kind: z.literal('electric_field'),
+    warnS: nonnegative.optional(),
+    palette: z.literal('orbis').optional(),
     activeWhile: z.literal('countdown').optional(),
     id: z.string().min(1),
     position: vec3Schema,
