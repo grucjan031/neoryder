@@ -12936,9 +12936,9 @@
     "semantic_hash": ""
   },
   "src/data/rooms/run4.json": {
-    "mtime": 1795766287.9331105,
-    "seen": 1795990375.4690394,
-    "ast_hash": "ca65be06700feb79b5c53e1ed8542bb1",
+    "mtime": 1796076703.375693,
+    "seen": 1796076960.835408,
+    "ast_hash": "00c515d4f14ab7bcc5390f05ab1586ed",
     "semantic_hash": ""
   },
   "src/data/scenes/elevatorTest.json": {
@@ -13026,27 +13026,27 @@
     "semantic_hash": ""
   },
   "tools/arenas/run/_run4Dress.mjs": {
-    "mtime": 1795766287.9531095,
-    "seen": 1795990375.4701676,
-    "ast_hash": "60b42a802f049653abcbdef66899aa97",
+    "mtime": 1796076463.5193446,
+    "seen": 1796076960.836778,
+    "ast_hash": "32974ab2e62dcf606d2db48789f9310f",
     "semantic_hash": ""
   },
   "tools/arenas/run/_run4Kit.mjs": {
-    "mtime": 1795766287.9541097,
-    "seen": 1795990375.4701684,
-    "ast_hash": "2ecefd144146e55c48afdae523e8ed37",
+    "mtime": 1796076463.5768569,
+    "seen": 1796076960.8367794,
+    "ast_hash": "b0b03932a8157de3ce3334cde3617bd2",
     "semantic_hash": ""
   },
   "tools/arenas/run/_run4Rooms.mjs": {
-    "mtime": 1795766287.9541097,
-    "seen": 1795990375.4701695,
-    "ast_hash": "a2b40ffeaf545abed1e5531d2b70995d",
+    "mtime": 1796076674.429312,
+    "seen": 1796076960.8367808,
+    "ast_hash": "b47fa0f20e9914eb2a09aeac1f93eb33",
     "semantic_hash": ""
   },
   "tools/arenas/run/run4.mjs": {
-    "mtime": 1795766287.9551096,
-    "seen": 1795990375.4702282,
-    "ast_hash": "f6ab1de1f9d5bad7b699132fcb7ab4fd",
+    "mtime": 1796076570.5335085,
+    "seen": 1796076960.83685,
+    "ast_hash": "36823e004bbd5a029ec8b58029d9441a",
     "semantic_hash": ""
   },
   "tools/blender/sets/kurogane_office.py": {
@@ -13416,21 +13416,21 @@
     "semantic_hash": ""
   },
   "src/data/rooms/run5.json": {
-    "mtime": 1795867960.628825,
-    "seen": 1795990375.4690404,
-    "ast_hash": "338bdeb56fbc398db5d272111439c514",
+    "mtime": 1796076703.5899277,
+    "seen": 1796076960.83541,
+    "ast_hash": "dfc3c895a3530bf3fa0e9df5dc7f61f2",
     "semantic_hash": ""
   },
   "src/data/rooms/run6.json": {
-    "mtime": 1795990285.333325,
-    "seen": 1795990375.4690416,
-    "ast_hash": "394580bfa664dd9b7b4d1b43e39e12aa",
+    "mtime": 1796076703.8349845,
+    "seen": 1796076960.8354113,
+    "ast_hash": "a43e186a74c7e4bad6675daa8f31093d",
     "semantic_hash": ""
   },
   "src/data/rooms/run7.json": {
-    "mtime": 1795799077.466793,
-    "seen": 1795990375.4690425,
-    "ast_hash": "b2bc0397cd9c766ca76a4cdc6bb6a354",
+    "mtime": 1796076957.91442,
+    "seen": 1796076960.8354127,
+    "ast_hash": "ecec1c8286dcdbc8f61275d9bb65506a",
     "semantic_hash": ""
   },
   "src/data/themes/kuroganeResidence.json": {
@@ -13524,75 +13524,75 @@
     "semantic_hash": ""
   },
   "tools/arenas/run/_run5Dress.mjs": {
-    "mtime": 1795799077.4943047,
-    "seen": 1795990375.4701707,
-    "ast_hash": "c242215794da361224eb40fc51207868",
+    "mtime": 1796076479.3679614,
+    "seen": 1796076960.8367817,
+    "ast_hash": "0ec796deda495f1f74bc3b9295b64b57",
     "semantic_hash": ""
   },
   "tools/arenas/run/_run5Kit.mjs": {
-    "mtime": 1795799077.4953046,
-    "seen": 1795990375.470172,
-    "ast_hash": "f593902c606e7b4b4014f8d470cd1b40",
+    "mtime": 1796076392.258206,
+    "seen": 1796076960.8367832,
+    "ast_hash": "b8b1d25564fa74cf5b1da3606cc1c0d7",
     "semantic_hash": ""
   },
   "tools/arenas/run/_run5Rooms.mjs": {
-    "mtime": 1795799077.4953046,
-    "seen": 1795990375.4701726,
-    "ast_hash": "f1b01c63236a01e9bfbb28c147ebc119",
+    "mtime": 1796076479.3919618,
+    "seen": 1796076960.8367841,
+    "ast_hash": "62b81cf5aed79abaae7b12181f703258",
     "semantic_hash": ""
   },
   "tools/arenas/run/_run6Dress.mjs": {
-    "mtime": 1795990285.375952,
-    "seen": 1795990375.4701738,
-    "ast_hash": "c78fbd34afa2f9d90f9949cbe245648c",
+    "mtime": 1796076603.0515008,
+    "seen": 1796076960.8367853,
+    "ast_hash": "426d2e472be70a485fe58bf0d5211ee8",
     "semantic_hash": ""
   },
   "tools/arenas/run/_run6Kit.mjs": {
-    "mtime": 1795990285.375952,
-    "seen": 1795990375.470175,
-    "ast_hash": "714d7037a8f009834b16a0e5a3349e83",
+    "mtime": 1796076476.7569354,
+    "seen": 1796076960.8367863,
+    "ast_hash": "4bca82bebb3f444eb782ed968c47ece2",
     "semantic_hash": ""
   },
   "tools/arenas/run/_run6Rooms.mjs": {
-    "mtime": 1795799077.4963033,
-    "seen": 1795990375.470176,
-    "ast_hash": "a2ae60e9dcb912935b11205bd01ed939",
+    "mtime": 1796076416.0833707,
+    "seen": 1796076960.8367877,
+    "ast_hash": "0a076f23110369ca83f42ce398c793cd",
     "semantic_hash": ""
   },
   "tools/arenas/run/_run7Dress.mjs": {
-    "mtime": 1795799077.4963033,
-    "seen": 1795990375.470177,
-    "ast_hash": "0210b4a6b581aba623d90f76de9560c7",
+    "mtime": 1796076432.8776262,
+    "seen": 1796076960.8367884,
+    "ast_hash": "782f8f4d4d7624aaef3ba60786bd56ac",
     "semantic_hash": ""
   },
   "tools/arenas/run/_run7Kit.mjs": {
-    "mtime": 1795799077.497304,
-    "seen": 1795990375.4701781,
-    "ast_hash": "2cb63b8e5ae680d2223284594b9ddc2a",
+    "mtime": 1796076937.5446377,
+    "seen": 1796076960.8367896,
+    "ast_hash": "f3c06efc8efaa7882ef627e9fdb33db8",
     "semantic_hash": ""
   },
   "tools/arenas/run/_run7Rooms.mjs": {
-    "mtime": 1795799077.497304,
-    "seen": 1795990375.4701793,
-    "ast_hash": "c73d651708126887109ce81eda68f3b4",
+    "mtime": 1796076500.6537297,
+    "seen": 1796076960.8367908,
+    "ast_hash": "4fe99adb55eab4cabb2e31f2d77385a9",
     "semantic_hash": ""
   },
   "tools/arenas/run/run5.mjs": {
-    "mtime": 1795867960.632828,
-    "seen": 1795990375.4702291,
-    "ast_hash": "6d88b5547bb894e13230e63f42322892",
+    "mtime": 1796076432.557571,
+    "seen": 1796076960.8368511,
+    "ast_hash": "8b0d6e208074683710577b03002bdc01",
     "semantic_hash": ""
   },
   "tools/arenas/run/run6.mjs": {
-    "mtime": 1795990285.3769526,
-    "seen": 1795990375.47023,
-    "ast_hash": "57b7fe267be6fe1d4c37c600167210c5",
+    "mtime": 1796076476.8314562,
+    "seen": 1796076960.8368526,
+    "ast_hash": "75673e30e7d9eb089933ec6a36dd990d",
     "semantic_hash": ""
   },
   "tools/arenas/run/run7.mjs": {
-    "mtime": 1795799077.4993038,
-    "seen": 1795990375.470231,
-    "ast_hash": "10fcf25836162701eaedfdaac7e99313",
+    "mtime": 1796076341.9301093,
+    "seen": 1796076960.836854,
+    "ast_hash": "f53ed69ec46f14550b770dca77adf7de",
     "semantic_hash": ""
   },
   "tools/blender/sets/bulwar_market.py": {
@@ -15726,9 +15726,9 @@
     "semantic_hash": ""
   },
   "src/data/rooms/run8.json": {
-    "mtime": 1795830966.1831114,
-    "seen": 1795990375.4690442,
-    "ast_hash": "d12bd36a78d00d37fa117e5757e83df3",
+    "mtime": 1796076704.3112597,
+    "seen": 1796076960.835414,
+    "ast_hash": "439947fce18e6a360f31ecf3a4d01d28",
     "semantic_hash": ""
   },
   "src/data/scenes/scientistTest.json": {
@@ -15816,27 +15816,27 @@
     "semantic_hash": ""
   },
   "tools/arenas/run/_run8Dress.mjs": {
-    "mtime": 1795830966.2046425,
-    "seen": 1795990375.4701805,
-    "ast_hash": "f24eed7e042f97b881e026177616b41e",
+    "mtime": 1796076343.542135,
+    "seen": 1796076960.8367922,
+    "ast_hash": "a942eb2785eb8292171205104f62b6e9",
     "semantic_hash": ""
   },
   "tools/arenas/run/_run8Kit.mjs": {
-    "mtime": 1795830966.205623,
-    "seen": 1795990375.470182,
-    "ast_hash": "f74a9d60caf70a63a274d666485d927d",
+    "mtime": 1796076343.5956447,
+    "seen": 1796076960.8367937,
+    "ast_hash": "bb8fa836ce3f75086ef319f1e801d054",
     "semantic_hash": ""
   },
   "tools/arenas/run/_run8Rooms.mjs": {
-    "mtime": 1795830966.205623,
-    "seen": 1795990375.4701836,
-    "ast_hash": "4f94caea86345f6c3ba48f717dd932c5",
+    "mtime": 1796076337.9173522,
+    "seen": 1796076960.8367946,
+    "ast_hash": "9cfd3886eae4b075fcfc3bca675e7c0d",
     "semantic_hash": ""
   },
   "tools/arenas/run/run8.mjs": {
-    "mtime": 1795830966.206623,
-    "seen": 1795990375.4702318,
-    "ast_hash": "687e9aacad2095130d70ec7fccb57940",
+    "mtime": 1796076343.5057714,
+    "seen": 1796076960.8368547,
+    "ast_hash": "f17e4036a4f77199f1f1119e35de1a74",
     "semantic_hash": ""
   },
   "tools/blender/sets/kurogane_fusion.py": {
