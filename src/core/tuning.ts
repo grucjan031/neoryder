@@ -105,6 +105,12 @@ export const tuning = {
     },
   },
   missions: {
+    blackout: {
+      durationS: 1.2,
+      bandDelayS: 0.3,
+      flashes: 2,
+      ambientScale: 0.72,
+    },
     salaMonitorow: {
       escortRecallM: 3,
       escortRecoveryS: 3,
@@ -133,6 +139,7 @@ export const tuning = {
   level: {
     maxAlive: 12,
     staticCellSizeM: 24,
+    killPlaneY: -16,
     respawnDelayS: 1.2,
   },
   modes: {

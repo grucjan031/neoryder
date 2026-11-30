@@ -72,10 +72,14 @@ export class MissionHud {
       const row = this.rows.get(objective.id);
       if (!row) continue;
       row.label.parentElement!.hidden =
-        this.currentOnly && objective.id !== current;
+        this.currentOnly &&
+        objective.id !== current &&
+        !(objective.parallel && this.model.unlocked(objective));
       const done = this.model.objectives[objective.id] === 'done';
       const fuse = this.model.fuses[objective.id];
       row.label.textContent = `${objective.label}${fuse === undefined ? (this.model.unlocked(objective) ? '' : ` · ${text.locked}`) : ` · ${text.fuse}: ${fuse.toFixed(1)} s`}`;
+      if (!done && this.model.blockedByEncounter(objective))
+        row.label.textContent += ' · ' + text.defeatGuard;
       if (objective.kind === 'defend') {
         const connected =
           (this.model.progress[`${objective.id}:connection`] ?? 0) >= 1 ||
@@ -173,6 +177,7 @@ export class MissionRadio {
     trigger: string,
     objectives?: Readonly<Record<string, string>>,
     alarmRaised = false,
+    countdownRunning = false,
   ): void {
     // Faza i ostatnie słowa muszą odpowiadać bieżącej walce, nie zaległej kolejce.
     if (trigger === 'boss:defeated' || /^boss:phase:[23]$/.test(trigger))
@@ -180,6 +185,8 @@ export class MissionRadio {
     for (const event of this.mission.radio)
       if (
         event.trigger === trigger &&
+        (event.whileCountdown === undefined ||
+          event.whileCountdown === countdownRunning) &&
         !(alarmRaised && event.unlessAlarm) &&
         (!event.beforeObjective ||
           objectives?.[event.beforeObjective] !== 'done')
@@ -281,11 +288,11 @@ export class MissionDirection {
       .replace('{label}', objective.label)
       .replace('{distance}', String(Math.round(Math.hypot(dx, dz))));
   }
-  setStatus(state: string, error: string | null): void {
+  setStatus(state: string, error: string | null, message?: string): void {
     this.status.textContent = error
       ? text.saveError
       : state === 'respawning'
-        ? text.respawning
+        ? (message ?? text.respawning)
         : '';
     this.retry.hidden = !error;
   }

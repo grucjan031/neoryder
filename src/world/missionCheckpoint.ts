@@ -31,6 +31,7 @@ export const missionCheckpointSchema = z.object({
       running: z.boolean(),
     })
     .optional(),
+  blackout: z.boolean().optional(),
   floodElapsedS: z.number().finite().nonnegative().optional(),
   elapsedS: z.number().finite().nonnegative(),
   wipe: z
