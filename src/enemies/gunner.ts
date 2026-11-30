@@ -211,6 +211,7 @@ export class Gunner implements Enemy {
         durationS: this.ranged.aimTelegraphS,
       });
     if (state === 'burst') {
+      this.deps.onAttackStart?.(this.id);
       this.shots = 0;
       this.nextShotS = 0;
     }
@@ -582,6 +583,7 @@ export class Gunner implements Enemy {
           : Math.abs(distance - r.preferredRange) <=
             r.rangeTolerance + epsilon) &&
         Math.abs(delta) <= turn + epsilon &&
+        this.deps.attackGate?.(this.id, r.aimTelegraphS) !== false &&
         this.engage()
       )
         this.transition('aim');

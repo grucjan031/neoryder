@@ -69,7 +69,7 @@ export class Assaulter implements Enemy {
   constructor(
     private readonly ctx: Pick<GameContext, 'bus' | 'rng' | 'tuning'>,
     private readonly deps: EnemyDependencies,
-    readonly definition: EnemyDefinition,
+    public definition: EnemyDefinition,
     position: Vec3,
   ) {
     if (!definition.body) throw new Error('Szturmowiec wymaga danych body.');
@@ -287,6 +287,8 @@ export class Assaulter implements Enemy {
         const dz = target.position.z - this.current.position.z;
         if (
           Math.hypot(dx, dz) <= this.definition.attackRange + epsilon &&
+          this.deps.attackGate?.(this.id, this.definition.telegraphS) !==
+            false &&
           this.engage(
             Math.hypot(dx, dz),
             this.definition.flankDistanceM ?? this.definition.attackRange,
@@ -310,6 +312,10 @@ export class Assaulter implements Enemy {
     });
   }
 
+  resetCombat(): void {
+    this.transition('idle');
+  }
+
   private transition(state: EnemyState): void {
     this.current.state = state;
     this.chimera?.transition(this.current, this.deps);
@@ -328,6 +334,7 @@ export class Assaulter implements Enemy {
           : 'swing',
         durationS: this.definition.telegraphS,
       });
+    if (state === 'swing') this.deps.onAttackStart?.(this.id);
     if (state === 'swing')
       this.hitbox = new Hitbox({
         owner: this.id,
@@ -553,7 +560,8 @@ export class Assaulter implements Enemy {
         engaged &&
         distance <= d.attackRange + epsilon &&
         this.cooldown <= epsilon &&
-        Math.abs(delta) <= turn + epsilon
+        Math.abs(delta) <= turn + epsilon &&
+        this.deps.attackGate?.(this.id, d.telegraphS) !== false
       )
         this.transition('telegraph');
     }

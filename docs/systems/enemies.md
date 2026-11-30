@@ -873,6 +873,10 @@ Scena `?scene=boss-test&boss=lind` zawiera sześć kolumn i cztery stanowiska ap
 
 Po pokonaniu Lind pozostaje na arenie z wyłączoną kolizją i implantem. Własny model `enemy_lind` korzysta z potoku Helixy i klipów manekina CC0.
 
+## Takt Chóru na targu
+
+W spotkaniach M18 przeciwnicy ustawiają się przed atakiem. Bramkę `attackGate(id, leadS)` sprawdzają przed wejściem w zamach lub celowanie. Po pełnym czasie zapowiedzi zaczyna się wymach albo pada pierwszy strzał salwy. Kolejne pociski zachowują odstępy określone w danych broni. Tymon używa parowalnego ciosu, a pojmanie i wznowienie walki usuwają jego hitbox i zwalniają token. Po wyłączeniu Chóru kolejne ataki rozpoczynają się zgodnie ze zwykłym czasem przygotowania.
+
 ## Dowódca oddziału uderzeniowego Orbis
 
 `orbisStrikeLead` ma 685 HP i prędkość ruchu 4,6 m/s. Używa modelu `enemy_sniper` w skali 1,07. W jednej fazie przeplata wachlarz trzech pocisków z zakłóceniem `gridHack`. W „Palaczu” towarzyszy mu dwóch tarczowników i dwóch hakerów. Miejsce jego śmierci wyznacza pozycję tabletu.
