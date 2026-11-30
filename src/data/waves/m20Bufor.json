@@ -1,0 +1,20 @@
+{
+  "id": "m20Bufor",
+  "firstBreakS": 0,
+  "breakS": 1,
+  "maxAlive": 8,
+  "minSpawnDistance": 0,
+  "spawnPoints": [
+    { "x": -43, "y": 0, "z": 4 },
+    { "x": -38, "y": 0, "z": -3 }
+  ],
+  "waves": [
+    {
+      "spawnIntervalS": 0.25,
+      "groups": [
+        { "enemy": "assaulter", "count": 2 },
+        { "enemy": "shielder", "count": 2 }
+      ]
+    }
+  ]
+}

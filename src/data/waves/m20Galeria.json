@@ -1,0 +1,11 @@
+{
+  "id": "m20Galeria",
+  "firstBreakS": 0,
+  "breakS": 1,
+  "maxAlive": 8,
+  "minSpawnDistance": 0,
+  "spawnPoints": [{ "x": -21, "y": 3, "z": 2.8 }],
+  "waves": [
+    { "spawnIntervalS": 0.25, "groups": [{ "enemy": "sniper", "count": 1 }] }
+  ]
+}

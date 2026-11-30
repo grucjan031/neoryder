@@ -1,0 +1,276 @@
+{
+  "id": "m20-cisza",
+  "level": "m20-cisza",
+  "title": "Cisza",
+  "campaignFinale": true,
+  "number": 20,
+  "act": 3,
+  "sectorId": "bulwar",
+  "summary": "Wgraj dysonans Wolan i wyłącz Chór na szczycie Masztu.",
+  "requires": ["m19-pion"],
+  "layers": 1,
+  "enemies": [
+    "turret",
+    "drone",
+    "hacker",
+    "sniper",
+    "shielder",
+    "assaulter",
+    "gunner"
+  ],
+  "fixedNodes": [
+    {
+      "layer": 1,
+      "type": "combat",
+      "roomId": "combatPlatforms",
+      "objectives": ["obrona", "nosnik", "transfer", "rdzen", "transmisja"],
+      "final": true
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obrona",
+      "kind": "reach",
+      "label": "Przełam obronę i dotrzyj pod rdzeń",
+      "position": { "x": 0, "y": 0, "z": 0 },
+      "radiusM": 3
+    },
+    {
+      "id": "nosnik",
+      "kind": "interact",
+      "label": "Podepnij nośnik Wolan",
+      "position": { "x": 0, "y": 0, "z": 0 },
+      "holdS": 1.5,
+      "prop": "authored",
+      "unlockAfter": ["obrona"],
+      "suppressPowers": true
+    },
+    {
+      "id": "transfer",
+      "kind": "defend",
+      "label": "Utrzymaj połączenie",
+      "position": { "x": 0, "y": 0, "z": 0 },
+      "durationS": 35,
+      "waves": [{ "atProgress": 0.8, "wave": "m20Desant" }],
+      "radiusM": 4,
+      "suppressPowers": true
+    },
+    { "id": "rdzen", "kind": "killBoss", "label": "Zniszcz rdzeń Chóru" },
+    {
+      "id": "transmisja",
+      "kind": "reach",
+      "label": "Podejdź do biurka Sarneckiego",
+      "position": { "x": 17.85, "y": 0, "z": 0 },
+      "radiusM": 1.5
+    }
+  ],
+  "briefing": [
+    {
+      "speaker": "szron",
+      "text": "Śluza na progu Korony jest nasza. Zostało ostatnie piętro nad nią — hala węzła Chóru i centrala sterowania."
+    },
+    {
+      "speaker": "wolan",
+      "text": "Kartridż z dysonansowym pakietem wpinasz w główną konsolę pod rdzeniem. Dopóki Chór pracuje na małej mocy, nie wyłączy ci Rezonansu, ale kiedy poczują zagrożenie, na pewno podbiją przeciwfazę."
+    },
+    {
+      "speaker": "mira",
+      "text": "Czyli w połowie walki możesz zostać, kurwa, z samym ostrzem i lufą. Sprawdź ogniwa i magazynki przed wyjściem, bo tam na górze nie będzie na co liczyć poza żelazem."
+    },
+    {
+      "speaker": "bajt",
+      "text": "Kiedy wepniesz nośnik, potrzebuję około trzydziestu pięciu sekund czystego łącza, żeby przepchnąć kod Wolan do rdzenia. Jak siądzie na nim dron-haker albo stracisz zasięg przy konsoli, transfer stanie w miejscu."
+    },
+    {
+      "speaker": "tymon",
+      "text": "Ochrona przy samym węźle będzie w pełnej synchronizacji. Czytaj rytm tak jak na Bulwarze, dopóki nie wejdzie dysonans. Zgrani jak pieprzony zegarek."
+    },
+    {
+      "speaker": "ida",
+      "text": "Gdy Chór zacznie zagłuszać na pełnej mocy, nie używaj na siłę Rezonansu — zaboli i nic nie pchnie. Poczekaj na sygnał Bajta."
+    },
+    {
+      "speaker": "szron",
+      "text": "Idziemy po to, żeby ten Maszt zamilkł przed świtem. Kanał otwarty, Kurier. Wchodź na górę."
+    }
+  ],
+  "debrief": [
+    {
+      "speaker": "bajt",
+      "text": "Miasto widziało wszystko na żywo. Żadnego cięcia, żadnego komentarza z offu — tylko puste ekrany z biura na szczycie i wyłączony węzeł. Orbis właśnie odwołał oświadczenie o awarii sieci, bo nikt na Bulwarze już im nie wierzy."
+    },
+    {
+      "speaker": "wolan",
+      "text": "Wszystkie Akordy w Neo-Rydzie zgasły. Część ludzi w przychodniach jest wściekła, bo stracili sprawność, za którą płacili w ratach; inni po raz pierwszy od miesięcy śpią bez szumu w głowie. Czternastu pacjentów zmarło, zanim wróciło zasilanie. Miejskie zasilanie wraca teraz na normalne tory poza Masztem."
+    },
+    {
+      "speaker": "szron",
+      "text": "Kurogane nie upadło, Helixa jutro otworzy inne skrzydło badań, a Orbis za pół roku postawi nowe kable. Ale kamertony z antresoli są wolne i Chór nigdy nie ruszył."
+    },
+    {
+      "speaker": "mira",
+      "text": "Tymon od wczoraj nic nie mówi. Nie wie, czy ma być wściekły za zabrany implant, czy wdzięczny, że znów jest w jednym kawałku."
+    },
+    { "speaker": "szron", "text": "Daj mu czas. Każdy tutaj coś spłacał." },
+    {
+      "speaker": "szron",
+      "text": "Tablica jest pusta. Pierwszy raz od dwunastu lat."
+    },
+    { "speaker": "mira", "text": "Nie przyzwyczajaj się." }
+  ],
+  "radio": [
+    {
+      "trigger": "enterSection:sluza",
+      "lines": [
+        {
+          "speaker": "bajt",
+          "text": "Jesteś za śluzą. Powietrze na górze jest czyste, nawet chmury zostały niżej."
+        },
+        {
+          "speaker": "szron",
+          "text": "Przed tobą pierścień antenowy. Zdejmuj wieżyczki z dystansu albo odcinaj im linię strzału między kolumnami."
+        }
+      ]
+    },
+    {
+      "trigger": "enterSection:korytarz",
+      "lines": [
+        {
+          "speaker": "bajt",
+          "text": "Jesteś za wewnętrznym progiem Masztu. Ekrany w korytarzu przełączyły się na tryb zamknięty — Sarnecki wie, że tam jesteś."
+        }
+      ]
+    },
+    {
+      "trigger": "enterSection:wezel",
+      "lines": [
+        {
+          "speaker": "sarnecki",
+          "text": "Sektor wejściowy stracony z wyprzedzeniem czterech minut względem modelu. Zamykam grodzie i zwiększam gęstość ognia wieżyczek o trzydzieści procent."
+        },
+        {
+          "speaker": "szron",
+          "text": "Nie odpowiada bezpośrednio tobie, mówi do własnych logów. Nie daj się zamknąć między krzyżowymi wieżyczkami i przebij się pod konsolę."
+        }
+      ]
+    },
+    {
+      "trigger": "objective:obrona:done",
+      "lines": [
+        {
+          "speaker": "sarnecki",
+          "text": "Ochrona zewnętrzna niewystarczająca. Włączam pełną przeciwfazę Chóru na sektorze szczytu."
+        },
+        {
+          "speaker": "wolan",
+          "text": "Przeciwfaza weszła! Twój Rezonans jest zagłuszony, Kurier — nie marnuj energii na moce, trzymaj się ostrza i broni!"
+        },
+        {
+          "speaker": "bajt",
+          "text": "Wpinaj kartridż w konsolę pod rdzeniem! Teraz!"
+        }
+      ]
+    },
+    {
+      "trigger": "objective:transfer:progress:20",
+      "lines": [
+        {
+          "speaker": "bajt",
+          "text": "Mam połączenie! Dwadzieścia procent... Trzymaj się w zasięgu konsoli i zdejmuj drony-hakery, próbują odciąć port!"
+        },
+        {
+          "speaker": "mira",
+          "text": "Tnij z bliska i paruj w rytmie, Kurier! Jak przeżyjesz jeszcze chwilę, cały ten system sam im się posypie!"
+        }
+      ]
+    },
+    {
+      "trigger": "objective:transfer:progress:60",
+      "lines": [
+        {
+          "speaker": "bajt",
+          "text": "Sześćdziesiąt procent... osiemdziesiąt... Kurwa, zrzuca ostatni oddział z górnej galerii!"
+        }
+      ]
+    },
+    {
+      "trigger": "objective:transfer:done",
+      "lines": [
+        { "speaker": "bajt", "text": "Sto procent! Dysonans poszedł w nośną!" },
+        {
+          "speaker": "wolan",
+          "text": "Przeciwfaza rozerwana! Twój Rezonans wrócił — rozbij rdzeń, zanim zdołają zrestartować węzeł!"
+        },
+        { "speaker": "szron", "text": "Dobij to do zera, Kurier." }
+      ]
+    },
+    {
+      "trigger": "objective:rdzen:done",
+      "lines": [
+        {
+          "speaker": "bajt",
+          "text": "Rdzeń martwy! Całe pasmo Chóru na Koronie zeszło do zera... Słyszysz? W eterze nie ma ani jednej nośnej Orbis."
+        },
+        {
+          "speaker": "mira",
+          "text": "Zostały jeszcze drzwi za komorą. Sprawdź, kto tam siedział przy tych ekranach."
+        }
+      ]
+    },
+    {
+      "trigger": "objective:transmisja:done",
+      "lines": [
+        {
+          "speaker": "sarnecki",
+          "text": "Drzwi nie są pancerne. Z wyłączonym węzłem nie ma już czego bronić."
+        },
+        {
+          "speaker": "bajt",
+          "text": "Kurier, trzymaj kadr w stronę biurka. Właśnie przepiąłem sygnał z tej kamery na wszystkie aktywne ekrany w Bulwarze, Tarasie i Koronie. Tym razem bez ich montażu."
+        },
+        {
+          "speaker": "sarnecki",
+          "text": "W mieście mieszka ponad dwa miliony ludzi. Bez wspólnego rytmu odsetek zdarzeń nieprzewidzianych rośnie o rząd wielkości: dostawy, kolej, szpitale. Zapewniłem im przewidywalność. Chętnie z niej korzystali."
+        },
+        {
+          "speaker": "sarnecki",
+          "text": "Węzeł wyłączycie. Jutro ktoś znowu zapłaci za spokój, za lepszy refleks, za porządek na swojej ulicy. Ktoś to kupi. Zawsze ktoś kupuje."
+        },
+        {
+          "speaker": "bajt",
+          "text": "Koniec przekazu. Wypalam główny przekaźnik na dachu... Maszt milknie, Kurier. Wracamy na Kamienną."
+        }
+      ]
+    }
+  ],
+  "hints": [
+    {
+      "id": "moce",
+      "trigger": "objective:obrona:done",
+      "text": "Moce zagłuszone — paruj ostrzem i strzelaj."
+    },
+    {
+      "id": "luki",
+      "trigger": "enterSection:wezel",
+      "text": "Czerwona kratka zapowiada łuk. Zejdź z pola przed impulsem."
+    }
+  ],
+  "bonuses": [
+    {
+      "id": "wiezyczki",
+      "kind": "encounterBefore",
+      "encounter": "szyny",
+      "until": "nosnik",
+      "label": "Zniszcz cztery wieżyczki przed transferem",
+      "reward": { "data": 30 }
+    },
+    {
+      "id": "bezResetu",
+      "kind": "portIntact",
+      "objective": "transfer",
+      "label": "Utrzymaj port bez resetu",
+      "reward": { "data": 40 }
+    }
+  ],
+  "rewards": { "firstClear": { "data": 150, "cores": 5 } }
+}
