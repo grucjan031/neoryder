@@ -1,0 +1,333 @@
+{
+  "id": "m18-strojenie",
+  "level": "m18-strojenie",
+  "title": "Strojenie",
+  "number": 18,
+  "act": 3,
+  "sectorId": "bulwar",
+  "summary": "Przerwij sygnał Chóru na targu Bulwaru i wyprowadź Tymona do windy Miry.",
+  "requires": ["m17-przerwa-w-dostawie"],
+  "layers": 7,
+  "enemies": ["assaulter", "gunner", "shielder", "drone", "hacker", "executor"],
+  "fixedNodes": [
+    {
+      "layer": 7,
+      "type": "combat",
+      "roomId": "alleyMarket",
+      "objectives": [
+        "targ",
+        "wezel",
+        "wzmacniacz-a",
+        "wzmacniacz-b",
+        "wzmacniacz-c",
+        "tymon",
+        "przekaznik",
+        "winda"
+      ],
+      "final": true
+    }
+  ],
+  "objectives": [
+    {
+      "id": "targ",
+      "kind": "reach",
+      "label": "Wejdź w pierwszy krąg",
+      "position": { "x": 47, "y": 0, "z": 0 },
+      "radiusM": 3
+    },
+    {
+      "id": "wezel",
+      "kind": "reach",
+      "label": "Przejdź przez węzeł wzmacniający",
+      "position": { "x": 118, "y": 0, "z": 0 },
+      "radiusM": 3
+    },
+    {
+      "id": "wzmacniacz-a",
+      "kind": "interact",
+      "label": "Odłącz wzmacniacz 1",
+      "position": { "x": 99, "y": 0, "z": -5 },
+      "group": "wzmacniacze",
+      "parallel": true,
+      "optional": true,
+      "holdS": 1,
+      "prop": "authored",
+      "unlockAfter": ["targ"]
+    },
+    {
+      "id": "wzmacniacz-b",
+      "kind": "interact",
+      "label": "Odłącz wzmacniacz 2",
+      "position": { "x": 109, "y": 0, "z": 6 },
+      "group": "wzmacniacze",
+      "parallel": true,
+      "optional": true,
+      "holdS": 1,
+      "prop": "authored",
+      "unlockAfter": ["targ"]
+    },
+    {
+      "id": "wzmacniacz-c",
+      "kind": "interact",
+      "label": "Odłącz wzmacniacz 3",
+      "position": { "x": 117, "y": 0, "z": -5 },
+      "group": "wzmacniacze",
+      "parallel": true,
+      "optional": true,
+      "holdS": 1,
+      "prop": "authored",
+      "unlockAfter": ["targ"]
+    },
+    {
+      "id": "tymon",
+      "kind": "subdue",
+      "label": "Ogłusz Tymona",
+      "targetName": "Tymon — Akord",
+      "hpFraction": 0.1,
+      "neutralizeWith": "przekaznik",
+      "timeLimitS": 12
+    },
+    {
+      "id": "przekaznik",
+      "kind": "interact",
+      "label": "Rozbij odsłonięty rdzeń Chóru",
+      "position": { "x": 156, "y": 0, "z": 0 },
+      "holdS": 1,
+      "prop": "authored",
+      "unlockAfter": ["tymon"]
+    },
+    {
+      "id": "winda",
+      "kind": "exit",
+      "label": "Doprowadź Tymona do windy",
+      "position": { "x": 186, "y": -2.4, "z": 0 },
+      "holdS": 1,
+      "withEscort": true,
+      "unlockAfter": ["przekaznik"]
+    }
+  ],
+  "briefing": [
+    {
+      "speaker": "bajt",
+      "text": "Przekaźnik stoi na głównym placu targowym Bulwaru. Ciągnie prąd prosto ze szczytu Masztu, jakby reszta dzielnicy w ogóle ich nie obchodziła."
+    },
+    {
+      "speaker": "wolan",
+      "text": "Bo nie obchodzi. Testują wąską wiązkę Chóru. Z moich odczytów wynika, że objęli każdego użytkownika Akordu w promieniu kilometra."
+    },
+    {
+      "speaker": "szron",
+      "text": "Co to znaczy w praktyce, kiedy wejdzie tam Kurier?"
+    },
+    {
+      "speaker": "wolan",
+      "text": "Dwie rzeczy. Zwykli mieszkańcy, którzy mają tani Akord z przychodni, prawdopodobnie staną bez ruchu — sieć wysyła sygnał podtrzymania bez rozkazów. Za to uzbrojone oddziały dostaną wspólny takt motoryczny."
+    },
+    { "speaker": "mira", "text": "Czyli będą uderzać jednocześnie?" },
+    {
+      "speaker": "wolan",
+      "text": "Dokładnie w tej samej dziesiątej sekundy. Zero wahania, zero własnej inicjatywy. Ale to działa w dwie strony — kto wyłapie rytm sygnału, wyłapie wszystkie ataki naraz."
+    },
+    { "speaker": "mira", "text": "Tymon tam jest." },
+    {
+      "speaker": "bajt",
+      "text": "Na skanie z drona nad placem mignęła jego sygnatura z Akordu. Stoi przy samym wozie przekaźnika."
+    },
+    {
+      "speaker": "mira",
+      "text": "Kurier, nie wolno go zabić. Zbij osłonę, ogłusz tak jak na placu z hologramami i rozwal tę skrzynkę, która nim steruje."
+    },
+    {
+      "speaker": "szron",
+      "text": "Pamiętaj o cywilach na targu. Nie rzucaj w tłum i nie puszczaj fali w ślepe zaułki, dopóki nie widzisz, kto stoi za rogiem."
+    },
+    {
+      "speaker": "wolan",
+      "text": "Przychodnie mają już niecałe pięć godzin baterii. Nie zatrzymuj się po drodze dłużej, niż trzeba."
+    },
+    {
+      "speaker": "szron",
+      "text": "Wchodzisz schodami z Niecki. Mira i ja mamy nasłuch, Bajt pilnuje częstotliwości. Ruszaj."
+    }
+  ],
+  "debrief": [
+    {
+      "speaker": "mira",
+      "text": "*(w wagonie-warsztacie, podając kubek z wodą)* Pij powoli. Ręce przestaną się trząść za dziesięć minut."
+    },
+    {
+      "speaker": "tymon",
+      "text": "Nie trzęsą się z zimna. Zastanawiam się tylko, co im jest w tych przychodniach, kiedy światło zgaśnie do końca."
+    },
+    {
+      "speaker": "wolan",
+      "text": "Zostały jeszcze cztery godziny zapasu, zanim wyłączą awaryjne generatory. Musimy wejść na Maszt przed świtem, żeby nie trzymać dołu miasta bez sieci przez kolejny dzień."
+    },
+    {
+      "speaker": "szron",
+      "text": "Potrzebujemy wejścia do środka Masztu od fundamentów w Hutach. Osłony zewnętrzne padły, ale wszystkie główne bramy i szyby towarowe mają osobne szyfrowanie."
+    },
+    { "speaker": "tymon", "text": "Ja je mam." },
+    {
+      "speaker": "bajt",
+      "text": "Że co, kurwa? Przecież zwinęli cię prosto z magazynu, nie pracowałeś przy sieci Orbis."
+    },
+    {
+      "speaker": "tymon",
+      "text": "Kiedy byłem w oddziale Kurogane przed tamtym pokazem, przez dwa tygodnie wozili nas, kurwa, na nocne ćwiczenia do szybu serwisowego Masztu. Orbis testował na nas przemieszczanie się w pionie na wypadek awarii głównych wind."
+    },
+    { "speaker": "mira", "text": "I pamiętasz te kody?" },
+    {
+      "speaker": "tymon",
+      "text": "Kody zmiany szybów i hasło awaryjne pierwszego poziomu mam w pamięci roboczej implantu. Zanim się rozstroi albo zgaśnie, lepiej spisz to na papier, Bajt."
+    },
+    {
+      "speaker": "bajt",
+      "text": "Już spisuję. Z tymi kodami możemy jechać kolejnymi windami od samych Hut aż pod poziom Korony, bez przebijania grodzi pancernych."
+    },
+    {
+      "speaker": "szron",
+      "text": "Dobra robota, Kurier. Tymon zostaje tutaj z Mirą, a Nadia sprawdzi z pamięci dawne czasy mijanek wind z lat kurierskich. Za godzinę ruszamy na Maszt."
+    }
+  ],
+  "radio": [
+    {
+      "trigger": "enterSection:schody",
+      "lines": [
+        {
+          "speaker": "bajt",
+          "text": "Sygnał nośny wchodzi bardzo czysto. Słyszysz ten niski brzęk w słuchawce? To nie zakłócenia — to metronom Chóru."
+        },
+        {
+          "speaker": "mira",
+          "text": "Cały Bulwar jest ciemny jak w dupie. Zostały tylko baterie przy budkach z jedzeniem. Uważaj na ludzi pod wiatami."
+        }
+      ]
+    },
+    {
+      "trigger": "enterSection:targ",
+      "lines": [
+        {
+          "speaker": "wolan",
+          "text": "Widzę z odczytu kilkanaście sygnatur w bezruchu. To cywile w strefie postoju — nie atakują i nie uciekną przed ostrzałem."
+        },
+        {
+          "speaker": "szron",
+          "text": "Oddział przed tobą właśnie się zsynchronizował. Słuchaj impulsu przed salwą: wszystkie lufy i ostrza schodzą w jednym takcie. Wykorzystaj to do parowania."
+        }
+      ]
+    },
+    {
+      "trigger": "chorus:parries:3",
+      "lines": [
+        {
+          "speaker": "bajt",
+          "text": "Nieźle! Ich własny sygnał podaje ci tempo na tacy. Kiedy zdejmujesz rytm, ich osłona sypie się cała naraz."
+        }
+      ]
+    },
+    {
+      "trigger": "enterSection:wezel",
+      "lines": [
+        {
+          "speaker": "wolan",
+          "text": "Na tym małym placu idzie trójfazowy rozgałęźnik do głównego przekaźnika. Jak zetniesz te trzy skrzynki po bokach, osłabisz pole na końcu targu."
+        },
+        {
+          "speaker": "mira",
+          "text": "Zrób to po drodze, jeśli starczy osłon. Na głównym placu każda sekunda bez zakłóceń się przyda."
+        }
+      ]
+    },
+    {
+      "trigger": "enterSection:plac",
+      "lines": [
+        {
+          "speaker": "bajt",
+          "text": "Przekaźnik stoi pod zadaszeniem wozu transmisyjnego. I... kurwa, tak, to Tymon. Jest sam przed maszyną, za nim reszta ochrony."
+        },
+        { "speaker": "mira", "text": "Tymon? Słyszysz nas?" },
+        {
+          "speaker": "szron",
+          "text": "Nie słyszy. Jest podpięty bezpośrednio pod węzeł. Kurier, nie próbuj z nim rozmawiać — zbij mu gardę i ogłusz, zanim wejdą posiłki z boków."
+        },
+        {
+          "speaker": "wolan",
+          "text": "Uwaga na jego Akord — w trybie Chóru kopiuje ruchy znacznie szybciej niż na pokazie dla inwestorów. Czytaj błysk przekaźnika, on wyprzedza jego ciosy o pół taktu."
+        }
+      ]
+    },
+    {
+      "trigger": "chorus:stun",
+      "lines": [
+        {
+          "speaker": "mira",
+          "text": "Teraz! Osunął się, pętla go trzyma na kolanach. Rozwal ten przekaźnik, zanim system zresetuje synchronizację!"
+        }
+      ]
+    },
+    {
+      "trigger": "chorus:off",
+      "lines": [
+        {
+          "speaker": "bajt",
+          "text": "Nośna spadła do zera! Wszystkie czerwone sygnatury wokół targu właśnie zgasły."
+        },
+        {
+          "speaker": "wolan",
+          "text": "Większość cywili wraca do siebie. Kilku starszych ludzi już nie wstanie, ich serca nie wytrzymały pętli. Zostaw ich medykom z budek i podejdź do Tymona, sprawdź czy oddycha."
+        },
+        {
+          "speaker": "tymon",
+          "text": "*(cicho, z trudem łapiąc oddech, na otwartym kanale z nadajnika Kuriera)* Co... gdzie jesteśmy? Co się, kurwa, stało z prądem na Bulwarze?"
+        },
+        {
+          "speaker": "mira",
+          "text": "Tymon. Trzymaj się pionu, jedziemy na dół."
+        },
+        {
+          "speaker": "tymon",
+          "text": "Słyszałem ich wszystkich naraz. To było… spokojne. Pierwszy raz w głowie nie było żadnego szumu, tylko jeden takt."
+        },
+        {
+          "speaker": "szron",
+          "text": "Przekaźnik padł. Zabierz go w stronę wschodniej rampy, Kurier. Zanim Orbis przyśle nowy oddział z góry."
+        }
+      ]
+    },
+    {
+      "trigger": "chorus:civilian",
+      "lines": [{ "speaker": "szron", "text": "Nie w tłum, Kurier!" }]
+    }
+  ],
+  "hints": [
+    {
+      "id": "rytm",
+      "trigger": "enterSection:targ",
+      "text": "Czerwony błysk to takt — paruj na pulsie."
+    },
+    {
+      "id": "cywile",
+      "trigger": "enterSection:schody",
+      "text": "Pod wiatami stoją cywile. Obchodź ich i uważaj na linię strzału."
+    }
+  ],
+  "bonuses": [
+    {
+      "id": "wzmacniacze",
+      "kind": "allObjectives",
+      "objectives": ["wzmacniacz-a", "wzmacniacz-b", "wzmacniacz-c"],
+      "beforeSection": "plac",
+      "label": "Odłączenie trzech wzmacniaczy",
+      "reward": { "data": 30 }
+    },
+    {
+      "id": "parowania",
+      "kind": "parriesOnPulse",
+      "count": 5,
+      "label": "Pięć parowań na pulsie",
+      "reward": { "data": 25 }
+    }
+  ],
+  "rewards": { "firstClear": { "data": 110, "cores": 2 } }
+}
