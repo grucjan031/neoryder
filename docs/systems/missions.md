@@ -440,3 +440,13 @@ Grodzie M16 mają opcjonalne `closedDuringAlso` wskazujące drugie, niezależne 
 Trzy szyny można opuścić w dowolnej kolejności. Zamek puszcza po pokonaniu elity hali, także gdy jej wsparcie pozostaje przy życiu. Pierwsza szyna daje 390 s na pozostałe i zasila łuki. Skrzynka w węźle działa między pierwszą a drugą szyną (+20 s, +25 Danych). Trzecia zatrzymuje zegar i uruchamia zaciemnienie. Zapas co najmniej minuty daje +30 Danych. Śmierć przywraca ostatni zapis po szynie, wygaśnięcie czasu przywraca start bez zegara.
 
 Zapis po każdej szynie obsługuje wszystkie sześć kolejności. Przy śmierci zegar zachowuje mniejszy z czasów checkpointu i chwili śmierci. Odpięcie kondensatorów zapisuje jednorazową premię. Wygaśnięcie cofa cele i spotkania do początku, zachowując zabójstwa i czas próby. Przy zablokowanej dźwigni HUD wskazuje obstawę. Wróg poniżej `tuning.level.killPlaneY` otrzymuje obrażenia `#hazard` bez kredytu gracza.
+
+### M18 — Strojenie
+
+Po wyłączeniu podstacji Kurier wraca na Bulwar. Przechodzi przez targ i węzeł kablowy na plac z wozem transmisyjnym. Spotkania z polem `chorus` korzystają ze wspólnego zegara. Rozjaśnienie na pół taktu przed pulsem zapowiada atak. Metronom słychać w sektorze zsynchronizowanego spotkania lub w obecności żywego członka oddziału. Pierścienie przekaźnika pokazują takt także w oddali. Do następnego pulsu liczą się parowania ciosów i pocisków od wrogów, którzy właśnie rozpoczęli atak. Trzecie wyzwala kwestię Bajta, a piąte daje 25 Danych. Odłączenie wszystkich trzech wzmacniaczy przed wejściem na plac daje 30 Danych i zmienia okres pulsu na placu z 2,4 na 3,0 s. Liczebność kręgu, węzła i obstawy skaluje trudność kampanii. Osobne spotkanie pojmania zachowuje jednego Tymona na każdym poziomie trudności.
+
+Tymon przy 10% zdrowia osuwa się na kolana. Kurier ma 12 s na zniszczenie odsłoniętego rdzenia przekaźnika. Po upływie okna wraca osłona, a Tymon odzyskuje 30% maksymalnego zdrowia i wznawia walkę. Zniszczenie rdzenia przerywa synchronizację. Winda kończy misję, gdy Tymon dotrze na odległość do 4 m od Kuriera. Pierwsze ukończenie daje 110 Danych i 2 Rdzenie.
+
+Scena `?scene=mission&mission=m18-strojenie&debug=1` udostępnia pięć punktów kontrolnych przez `mission stage <1-5>`. Stan zegara można odczytać przez `chorus state`, odsłonić rdzeń przez `relay open` i przenieść eskortę do Kuriera przez `escort tp`.
+
+Po powrocie na Kamienną Tymon siedzi na ławce w wagonie Miry przy stole z kubkami. Warunek `after` we wpisie `campaignGuests` w danych kryjówki włącza jego postać i dialog o kodach szybów serwisowych.

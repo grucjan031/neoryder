@@ -565,3 +565,9 @@ Patrole hali i przedpola mają osobne grupy alarmowe. Przy wykryciu grodzie zatr
 Flaga staticBatching uruchamia dodatkowe scalanie statyki komórkami oraz jeden przebieg naklejek po inicjalizacji pokoju. M17 ma trzy odnogi od wspólnego szybu. Lampy grid i trzy pasma okien gasną po sygnale blackoutOn. Emisyjne oznaczenia drogi powrotnej i sygnał Masztu są zasilane niezależnie.
 
 Węzeł łączy halę transformatorów Hut, taras pod estakadą i maszynownię Tamy. Szklana bariera tarasu ma niewidzialny kolider. Stan zaciemnienia steruje lampami bez wygładzania, panelami oraz oknami fasad i pierścieni panoramy. Fala przechodzi przez trzy pasma co 0,3 s. Około 10% wcześniej zapalonych okien przechodzi na ciepłe światło akumulatorów. Na Maszcie pozostają trzy czerwone lampy ostrzegawcze o częstotliwości 1 Hz.
+
+### Targ na Bulwarze w M18
+
+`node tools/levels/buildM18.mjs` odtwarza poziom, misję i fale. Trasa zaczyna się na dole schodów technicznych. Biegnie za straganami, przez pierwszy krąg synchronizacji, zalane pasaże i węzeł kablowy. Między obrzeżami, targiem, pasażami i węzłem przejścia mają naprzemienne wejścia po obu stronach osi. Zasłony wpisane w `sightScreenBlocks` ukrywają całkowicie przesłoniętą statykę. Z pomostu widać trzy czerwone obręcze masztu i emiter na wozie. Za placem wschodnia rampa schodzi do windy towarowej.
+
+`blackoutAtStart` włącza zaciemnienie już przy wejściu. Światła bateryjne i oznaczenia zejść zachowują zasilanie. Pole `chorusRelay` podaje środek rdzenia i pozycję emitera na maszcie, identyfikatory celu pojmania i celu zniszczenia oraz trzy wzmacniacze. `encounter.chorus` określa okres taktu i długość okna ataku. Na placu `periodSIfBonus` ustala okres po odłączeniu wzmacniaczy. Pusta lista `escort.hideSpots` oznacza trasę do windy bez wnęk.
