@@ -115,6 +115,7 @@ const checkpoint = (id, position, after) => ({
   ...(after && { after: obj(after) }),
 });
 const level = {
+  staticBatching: true,
   id,
   name: 'Węzeł Kamienna',
   theme: hub.theme,

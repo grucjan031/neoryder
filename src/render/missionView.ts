@@ -68,6 +68,7 @@ export class MissionView {
       ring: Mesh;
       lamp?: Mesh;
       gate?: Mesh;
+      lever?: Group;
       shutdownFlash?: { count: number; until: number };
       /** Diody szafy serwera: jedna siatka instancjonowana, jasność przez kolor instancji. */
       serverLeds?: { mesh: InstancedMesh; colors: Color[] };
@@ -136,6 +137,7 @@ export class MissionView {
       };
       let lamp: Mesh | undefined;
       let gate: Mesh | undefined;
+      let lever: Group | undefined;
       let serverLeds: { mesh: InstancedMesh; colors: Color[] } | undefined;
       if (
         (objective.kind === 'interact' && objective.prop === 'authored') ||
@@ -174,6 +176,22 @@ export class MissionView {
       } else if (objective.kind === 'pickup') {
         cube(0, 0.3, 0, 0.6, 0.4, 0.4, this.white);
         cube(0, 0.51, 0, 0.4, 0.02, 0.12, this.metal);
+      } else if (objective.kind === 'interact' && objective.prop === 'lever') {
+        object.rotation.y = objective.yaw ?? 0;
+        lever = new Group();
+        lever.position.set(0, 0.98, 0.68);
+        object.add(lever);
+        for (const x of [-0.22, 0.22]) {
+          cube(x, 0.98, 0.72, 0.15, 0.21, 0.24, this.serverMetal);
+          const arm = new Mesh(this.box, this.metal);
+          arm.scale.set(0.08, 0.66, 0.08);
+          arm.position.set(x, 0.32, 0);
+          lever.add(arm);
+        }
+        const grip = new Mesh(this.box, this.amber);
+        grip.scale.set(0.64, 0.13, 0.15);
+        grip.position.y = 0.64;
+        lever.add(grip);
       } else if (objective.kind === 'interact' && objective.prop) {
         if (objective.prop === 'toolbox') {
           cube(0, 0.26, 0, 0.9, 0.52, 0.54, this.serverMetal);
@@ -336,6 +354,7 @@ export class MissionView {
         bar,
         lamp,
         gate,
+        lever,
         serverLeds,
         shutdownFlash:
           objective.kind === 'shutdown' ? { count: 0, until: 0 } : undefined,
@@ -359,6 +378,11 @@ export class MissionView {
         this.model.objectives[objective.id] !== 'done';
       view.bar.scale.x = Math.max(0.01, this.model.progress[objective.id] ?? 0);
       const progress = this.model.progress[objective.id] ?? 0;
+      if (view.lever) {
+        const travel =
+          this.model.objectives[objective.id] === 'done' ? 1 : progress;
+        view.lever.rotation.x = Math.PI * (0.18 - travel * 0.72);
+      }
       const leds = view.serverLeds;
       if (leds && objective.kind === 'shutdown') {
         const done = this.model.objectives[objective.id] === 'done';

@@ -1,0 +1,331 @@
+{
+  "id": "m17-przerwa-w-dostawie",
+  "level": "m17-przerwa-w-dostawie",
+  "number": 17,
+  "act": 3,
+  "sectorId": "kurogane",
+  "title": "Przerwa w dostawie",
+  "summary": "Odetnij trzy podstacje zasilające osłony Masztu.",
+  "requires": ["m16-sala-monitorow"],
+  "layers": 4,
+  "enemies": [
+    "assaulter",
+    "gunner",
+    "shielder",
+    "sniper",
+    "drone",
+    "hacker",
+    "turret",
+    "executor"
+  ],
+  "fixedNodes": [
+    {
+      "layer": 4,
+      "type": "combat",
+      "roomId": "combatCorridor",
+      "objectives": ["huty", "bulwar", "tama", "kondensatory", "szyb"],
+      "final": true
+    }
+  ],
+  "objectives": [
+    {
+      "id": "huty",
+      "kind": "interact",
+      "label": "Opuść szynę — Huty",
+      "parallel": true,
+      "group": "podstacje",
+      "prop": "lever",
+      "yaw": 1.5707963267948966,
+      "holdS": 2.5,
+      "position": { "x": 57, "y": 0.6, "z": 0 },
+      "unlockAfter": [],
+      "disablesHazards": ["huty-luk-0", "huty-luk-1", "huty-luk-2"]
+    },
+    {
+      "id": "bulwar",
+      "kind": "interact",
+      "label": "Opuść szynę — Bulwar",
+      "parallel": true,
+      "group": "podstacje",
+      "prop": "lever",
+      "yaw": 3.141592653589793,
+      "holdS": 2.5,
+      "position": { "x": 0, "y": 3.24, "z": -55 },
+      "unlockAfter": [],
+      "disablesHazards": ["bulwar-luk-0", "bulwar-luk-1", "bulwar-luk-2"]
+    },
+    {
+      "id": "tama",
+      "kind": "interact",
+      "label": "Opuść szynę — Tama",
+      "parallel": true,
+      "group": "podstacje",
+      "prop": "lever",
+      "yaw": 0,
+      "holdS": 2.5,
+      "position": { "x": 0, "y": -2.76, "z": 57 },
+      "unlockAfter": [],
+      "disablesHazards": ["tama-luk-0", "tama-luk-1", "tama-luk-2"]
+    },
+    {
+      "id": "kondensatory",
+      "kind": "interact",
+      "label": "Odepnij kondensatory",
+      "availableWhileGroup": { "group": "podstacje", "count": 1 },
+      "prop": "toolbox",
+      "position": { "x": 4, "y": 0, "z": -4 },
+      "parallel": true,
+      "optional": true,
+      "holdS": 2,
+      "unlockAfter": []
+    },
+    {
+      "id": "szyb",
+      "kind": "exit",
+      "label": "Zejdź szybem na Kamienną",
+      "position": { "x": -7, "y": 0.21, "z": 0 },
+      "holdS": 1,
+      "unlockAfter": ["huty", "bulwar", "tama"]
+    }
+  ],
+  "briefing": [
+    {
+      "speaker": "mira",
+      "text": "Trzy podstacje. Huty na wschodzie, transformatory pod estakadą Bulwaru i stara rozdzielnia przy tamie w Niecce. Prowadzę przez radio."
+    },
+    {
+      "speaker": "szron",
+      "text": "Kolejność wybierasz na mapie podejścia. Dopóki nie zrzucisz pierwszej szyny, sieć pracuje normalnie i nie ma licznika."
+    },
+    {
+      "speaker": "mira",
+      "text": "Kiedy padnie pierwsza, Orbis przerzuci całe obciążenie na dwie pozostałe. Zacznie iskrzyć na placach, a system zamknie grodzie awaryjne, jeśli zejdzie za długo."
+    },
+    {
+      "speaker": "wolan",
+      "text": "Chcę przypomnieć o jednej rzeczy. Z tej samej linii zasilane są przychodnie Helixa na Bulwarze i stacje dializ w Niecce."
+    },
+    { "speaker": "mira", "text": "Przełączą się na akumulatory." },
+    {
+      "speaker": "wolan",
+      "text": "Na sześć godzin, może sześć i pół, jeśli odłączą oświetlenie. Potem ludzie z niskim Akordem i ciężsi pacjenci zostaną bez aparatury."
+    },
+    { "speaker": "mira", "text": "Ilu umrze, jeśli się nie wyrobimy?" },
+    {
+      "speaker": "wolan",
+      "text": "Kilkunastu na pewno. Dokładniej nie umiem policzyć."
+    },
+    {
+      "speaker": "mira",
+      "text": "Tymon też jest na ich aparaturze albo gorzej. Jeśli nie zdejmiemy osłon Masztu dziś w nocy, za dwa dni włączą Chór i nikt na dole nie będzie już sobą."
+    },
+    {
+      "speaker": "szron",
+      "text": "Czas jest krótki. Nie wracamy z pustymi rękami."
+    },
+    {
+      "speaker": "bajt",
+      "text": "Przy każdej podstacji postawili osobną ochronę — ciężki sprzęt Kurogane albo nowe jednostki Orbis. Zrób obejście, jeśli zobaczysz na podejściu kondensatory buforowe; jak je rozłączysz, zyskasz trochę sekund na zegarze."
+    },
+    {
+      "speaker": "mira",
+      "text": "Dość, kurwa, gadania. Sprzęt sprawdzony, Kurier? Wchodzisz w sieć szybów pod rozjazdami i wybierasz pierwszy cel."
+    }
+  ],
+  "debrief": [
+    {
+      "speaker": "bajt",
+      "text": "Osłony radiowe wokół dolnych pięter Masztu zniknęły z radaru. Ale spójrz na wykres zużycia — oni już przekierowują energię ze szczytu."
+    },
+    {
+      "speaker": "mira",
+      "text": "Z czego? Z własnych generatorów na Koronie?"
+    },
+    {
+      "speaker": "bajt",
+      "text": "Tak. I nie tylko tam. Na Bulwarze właśnie włączył się lokalny przekaźnik na zasilaniu awaryjnym Masztu. Ktoś próbuje robić test Chóru w środku zaciemnienia."
+    },
+    {
+      "speaker": "szron",
+      "text": "Po co robić test w ciemnym sektorze, kiedy zegar pełnego startu ma jeszcze dwa dni?"
+    },
+    {
+      "speaker": "wolan",
+      "text": "Żeby sprawdzić, czy po odcięciu podstacji nadal utrzymają synchronizację na mniejszym zasięgu. Albo żeby wysłać sygnał, którego nikt nie zagłuszy szumem sieci miejskiej."
+    },
+    {
+      "speaker": "mira",
+      "text": "Kto jest w zasięgu tego przekaźnika na Bulwarze?"
+    },
+    {
+      "speaker": "bajt",
+      "text": "Promień około kilometra wokół głównego targu. W tym wszyscy z Akordem na tym poziomie... i pewnie ci, których ściągnęli z Kamiennej."
+    },
+    { "speaker": "mira", "text": "Tymon." },
+    { "speaker": "szron", "text": "Nie wiemy na pewno, czy jest właśnie tam." },
+    {
+      "speaker": "mira",
+      "text": "Jest na tyle świeży po naszym strojeniu przez Idę, że na pewno spróbują go przepchnąć przez pierwszą próbę. Musimy rozbić ten przekaźnik teraz, zanim rozjadą się dalej i zanim skończą się baterie w przychodniach."
+    },
+    {
+      "speaker": "wolan",
+      "text": "Zostało pięć i pół godziny. Jeśli wejdziecie na targ, nie strzelajcie na oślep w tłum — zsynchronizowani cywile mogą nawet nie uciekać."
+    },
+    {
+      "speaker": "szron",
+      "text": "Odpocznij chwilę, Kurier. Zaraz wchodzimy na Bulwar."
+    }
+  ],
+  "radio": [
+    {
+      "trigger": "enterSection:wezel",
+      "lines": [
+        {
+          "speaker": "mira",
+          "text": "Jesteś na węźle zbornym. Huty są za wschodnim tunelem, Bulwar nad głową, tama w Niecce prosto w dół. Wybierz, od czego zaczynasz, i daj znać przed wejściem na halę."
+        }
+      ]
+    },
+    {
+      "trigger": "firstStation",
+      "lines": [
+        {
+          "speaker": "mira",
+          "text": "Elita na stanowisku. Zdejmij obstawę, zanim dotkniesz głównej szyny — jak staniesz przy dźwigni z ogniem na plecach, nie zdążysz pociągnąć."
+        }
+      ],
+      "whileCountdown": false
+    },
+    {
+      "trigger": "group:podstacje:1",
+      "lines": [
+        {
+          "speaker": "bajt",
+          "text": "Pierwsza spadła! Obciążenie skoczyło na dwie pozostałe o czterdzieści procent. Zegar idzie, mamy okno trochę ponad sześć minut."
+        },
+        {
+          "speaker": "mira",
+          "text": "Nie stój przy rozdzielni, wyjdź z zasięgu łuku i leć do następnej. Zostaw dobijanie niedobitków, jeśli nie blokują przejścia."
+        }
+      ]
+    },
+    {
+      "trigger": "enterSection:huty-podejscie",
+      "lines": [
+        {
+          "speaker": "mira",
+          "text": "Huty wyją na przeciążeniu. Uważaj na rozlane chłodziwo przy szafach — jak przeskoczy iskra, parzy przez pancerz."
+        },
+        {
+          "speaker": "szron",
+          "text": "Egzekutor pilnuje bramy wschodniej. Najpierw rozbij mu osłonę ogniową z boku."
+        }
+      ],
+      "whileCountdown": true,
+      "beforeObjective": "huty"
+    },
+    {
+      "trigger": "enterSection:bulwar-podejscie",
+      "lines": [
+        {
+          "speaker": "bajt",
+          "text": "Na estakadzie Bulwaru dorzucili drony-hakery do podstacji. Jak zaczną ci grzebać w interfejsie, zdejmuj je pierwsze."
+        },
+        {
+          "speaker": "mira",
+          "text": "Szybciej, kurwa. Na zegarze nie przybywa, a ten taras ma dwa wejścia dla snajperów z góry."
+        }
+      ],
+      "whileCountdown": true,
+      "beforeObjective": "bulwar"
+    },
+    {
+      "trigger": "enterSection:tama-podejscie",
+      "lines": [
+        {
+          "speaker": "mira",
+          "text": "Przy tamie woda stoi po kostki. Nie wpadaj w kałuże pod uszkodzonymi kablami, kiedy puszczają łuk."
+        },
+        {
+          "speaker": "bajt",
+          "text": "Sygnatura przy wyłączniku jest mocno czerwona — mają tam żołnierza z podkręconym Akordem. Trzymaj dystans przed falą uderzeniową."
+        }
+      ],
+      "whileCountdown": true,
+      "beforeObjective": "tama"
+    },
+    {
+      "trigger": "countdown:siec:120",
+      "lines": [
+        {
+          "speaker": "mira",
+          "text": "Dwie minuty! Jeśli nie zrzucisz ostatniej szyny przed automatycznym przełączeniem, cała robota pójdzie w cholerę i trzeba będzie wracać do punktu wyjścia."
+        }
+      ]
+    },
+    {
+      "trigger": "group:podstacje:3",
+      "lines": [
+        {
+          "speaker": "bajt",
+          "text": "Ostatnia poszła! Osłony zewnętrzne Masztu zeszły do zera... Czekaj. Kurwa, cała magistrala dolna leci w dół!"
+        },
+        {
+          "speaker": "mira",
+          "text": "Mówiłam, że polecą bezpieczniki na głównym rozdzielniku. Całe Huty i Niecka są czarne."
+        },
+        {
+          "speaker": "wolan",
+          "text": "Zgasiło połowę miasta. Przychodnie mają zapas na sześć godzin. Zdążcie."
+        },
+        {
+          "speaker": "mira",
+          "text": "Zbieraj się do szybu, Kurier. Zostały ci tylko światła na bateriach i własne ostrze, żeby wrócić na Kamienną."
+        }
+      ]
+    }
+  ],
+  "hints": [
+    {
+      "id": "przerzut",
+      "trigger": "enterSection:wezel",
+      "text": "Zegar ruszy po opuszczeniu pierwszej szyny."
+    },
+    {
+      "id": "luki",
+      "trigger": "group:podstacje:1",
+      "text": "Na czynnych podstacjach iskrzą transformatory. Przechodź między wyładowaniami."
+    }
+  ],
+  "countdown": {
+    "id": "siec",
+    "label": "Przeciążenie",
+    "startOn": "group:podstacje:1",
+    "stopOn": "group:podstacje:3",
+    "limitS": 390,
+    "warnAtS": [120, 60, 30, 10],
+    "onExpiry": { "resetTo": "start" },
+    "retryFromStart": "Sieć przełączyła obciążenie — grodzie transformatorów zamknięte."
+  },
+  "bonuses": [
+    {
+      "id": "kondensatory",
+      "kind": "objectiveDone",
+      "objective": "kondensatory",
+      "until": "kondensatory",
+      "addsCountdownS": 20,
+      "countdown": "siec",
+      "label": "Odpięcie kondensatorów",
+      "reward": { "data": 25 }
+    },
+    {
+      "id": "zapas",
+      "kind": "countdownRemaining",
+      "countdown": "siec",
+      "minS": 60,
+      "label": "Minuta zapasu",
+      "reward": { "data": 30 }
+    }
+  ],
+  "rewards": { "firstClear": { "data": 100, "cores": 2 } }
+}

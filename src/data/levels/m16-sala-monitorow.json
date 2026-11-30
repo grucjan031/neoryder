@@ -1,4 +1,5 @@
 {
+  "staticBatching": true,
   "id": "m16-sala-monitorow",
   "name": "Sala Monitorów Orbis",
   "type": "combat",

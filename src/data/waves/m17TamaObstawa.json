@@ -1,0 +1,21 @@
+{
+  "id": "m17TamaObstawa",
+  "firstBreakS": 0,
+  "breakS": 1,
+  "maxAlive": 8,
+  "minSpawnDistance": 0,
+  "spawnPoints": [
+    { "x": -1, "y": -3, "z": 50 },
+    { "x": 1, "y": -3, "z": 54 },
+    { "x": 0, "y": -3, "z": 51 }
+  ],
+  "waves": [
+    {
+      "spawnIntervalS": 0.28,
+      "groups": [
+        { "enemy": "turret", "count": 2 },
+        { "enemy": "hacker", "count": 1 }
+      ]
+    }
+  ]
+}

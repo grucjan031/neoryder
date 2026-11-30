@@ -11469,6 +11469,14 @@
   ],
   "neonTexts": [
     {
+      "text": "BULWAR — ZACIEMNIENIE",
+      "position": { "x": 14.2, "y": 2.06, "z": 14.042 },
+      "size": { "w": 2.4, "h": 0.3 },
+      "yaw": 0,
+      "color": "#6dff4a",
+      "after": "m17-przerwa-w-dostawie"
+    },
+    {
       "text": "CHÓR: 3 DNI",
       "position": { "x": 14.2, "y": 1.6, "z": 14.042 },
       "size": { "w": 1.46, "h": 0.3 },
@@ -13133,6 +13141,18 @@
     }
   ],
   "decor": [
+    {
+      "model": "fus_capacitor_bank",
+      "position": { "x": 15.8, "y": 0.436, "z": 14.9 },
+      "scale": 0.35,
+      "after": "m17-przerwa-w-dostawie"
+    },
+    {
+      "model": "city_street_lamp",
+      "position": { "x": 15.3, "y": 0.436, "z": 14.8 },
+      "scale": 0.35,
+      "after": "m17-przerwa-w-dostawie"
+    },
     {
       "model": "lab_briefing_holotable",
       "position": { "x": 14.2, "y": 0.436, "z": 14.75 },

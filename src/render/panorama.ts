@@ -64,6 +64,9 @@ export class Panorama extends Group {
     dome.userData.noOutline = true;
     this.sky.add(dome);
   }
+  setWindowGrid(near: number, middle: number, far: number) {
+    this.uniforms.windowGrid.value.set(near, middle, far);
+  }
   sync(dt: number, horizon?: ReturnType<typeof horizonParameters>): void {
     const t = tuning.render;
     const c = tuning.city;

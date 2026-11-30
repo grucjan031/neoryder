@@ -1,0 +1,21 @@
+{
+  "id": "m17BulwarPatrol",
+  "firstBreakS": 0,
+  "breakS": 1,
+  "maxAlive": 8,
+  "minSpawnDistance": 0,
+  "spawnPoints": [
+    { "x": 0, "y": 1.4, "z": -23.5 },
+    { "x": 0.6, "y": 2.3, "z": -32.5 }
+  ],
+  "waves": [
+    {
+      "spawnIntervalS": 0.28,
+      "groups": [
+        { "enemy": "assaulter", "count": 1 },
+        { "enemy": "gunner", "count": 1 },
+        { "enemy": "drone", "count": 1 }
+      ]
+    }
+  ]
+}

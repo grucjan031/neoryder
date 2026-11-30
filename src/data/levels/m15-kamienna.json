@@ -1,4 +1,5 @@
 {
+  "staticBatching": true,
   "id": "m15-kamienna",
   "name": "Węzeł Kamienna",
   "theme": "hideout",

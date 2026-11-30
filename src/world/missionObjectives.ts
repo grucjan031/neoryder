@@ -58,6 +58,7 @@ export class MissionObjectives {
     );
   }
   /** Host może blokować ukończenie (np. osłoną), zachowując widoczny kierunek celu. */
+  blockedByEncounter: (objective: MissionObjective) => boolean = () => false;
   canComplete: (objective: MissionObjective) => boolean = () => true;
   parallelOptional = false;
   optionalAvailable: (objective: MissionObjective) => boolean = () => true;
@@ -101,9 +102,15 @@ export class MissionObjectives {
     };
   }
   unlocked(objective: MissionObjective): boolean {
+    const window = objective.availableWhileGroup;
+    if (window && this.groupDone(window.group) !== window.count) return false;
     if (isOptional(objective) && !this.optionalAvailable(objective))
       return false;
-    if (this.sequence && !(this.parallelOptional && isOptional(objective))) {
+    if (
+      this.sequence &&
+      !objective.parallel &&
+      !(this.parallelOptional && isOptional(objective))
+    ) {
       const index = this.sequence.indexOf(objective.id);
       if (
         index < 0 ||
@@ -116,6 +123,11 @@ export class MissionObjectives {
       : 'unlockAfter' in objective
         ? objective.unlockAfter.every((id) => this.satisfied(id))
         : true;
+  }
+  groupDone(group: string): number {
+    return this.mission.objectives.filter(
+      (o) => o.group === group && this.objectives[o.id] === 'done',
+    ).length;
   }
   private satisfied(id: string): boolean {
     return (
@@ -175,6 +187,10 @@ export class MissionObjectives {
     }
     if (objective.kind === 'sabotage') this.hooks.explode(objective);
     this.hooks.signal(`objective:${id}:done`);
+    if (objective.group) {
+      const count = this.groupDone(objective.group);
+      this.hooks.signal(`group:${objective.group}:${count}`);
+    }
     if (this.wipe?.id === id) this.wipe = undefined;
     if (
       !isOptional(objective) &&
@@ -304,6 +320,13 @@ export class MissionObjectives {
           dt,
           inside && (!objective.withEscort || this.canComplete(objective)),
         );
+        continue;
+      }
+      if (
+        this.blockedByEncounter(objective) ||
+        (objective.parallel && (!inside || !this.canComplete(objective)))
+      ) {
+        delete this.progress[id];
         continue;
       }
       if (
@@ -505,7 +528,8 @@ export class MissionCountdown {
       this.emit('countdown:' + this.config.id + ':started');
     }
     if (
-      trigger === 'objective:' + this.config.stopOn + ':done' &&
+      (trigger === this.config.stopOn ||
+        trigger === 'objective:' + this.config.stopOn + ':done') &&
       this.running
     ) {
       this.running = false;

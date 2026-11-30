@@ -1,4 +1,6 @@
 import { z } from 'zod';
+import { ambienceSourceSchema } from '../audio/ambienceSchema';
+import { cityLightSchema, decorSchema, signSchema } from './dressingSchema';
 import {
   roomSchema,
   roomBlockSchema,
@@ -46,6 +48,31 @@ export const levelSchema = z
   .object(roomSchema.shape)
   .omit({ doors: true, bossEnemy: true, puzzle: true })
   .extend({
+    decor: z
+      .array(
+        decorSchema.extend({
+          grid: z.literal(true).optional(),
+          tint: z
+            .string()
+            .regex(/^#[0-9a-f]{6}$/i)
+            .optional(),
+        }),
+      )
+      .optional(),
+    signs: z
+      .array(signSchema.extend({ grid: z.literal(false).optional() }))
+      .optional(),
+    lights: z
+      .array(
+        cityLightSchema.extend({
+          grid: z.boolean().optional(),
+          band: z.number().int().min(0).max(2).optional(),
+        }),
+      )
+      .optional(),
+    ambience: z.array(ambienceSourceSchema).optional(),
+    blackoutOn: id.optional(),
+    staticBatching: z.literal(true).optional(),
     floodFinale: z
       .object({
         objective: id,
@@ -75,6 +102,10 @@ export const levelSchema = z
         z.object({
           position: vec3Schema,
           size: positiveVec3Schema,
+          grid: z.boolean().optional(),
+          band: z.number().int().min(0).max(2).optional(),
+          label: z.string().min(1).optional(),
+          beaconHz: z.number().positive().optional(),
           yaw: z.number().finite(),
           color: z.string().regex(/^#[0-9a-f]{6}$/i),
         }),
@@ -171,6 +202,7 @@ export const levelSchema = z
           position: vec3Schema,
           yawDeg: z.number().finite(),
           payloadDistanceM: z.number().finite().nonnegative().optional(),
+          onSignal: id.optional(),
           uplinkCheckpoint: z
             .object({ objective: id, progress: z.number().gt(0).lt(1) })
             .optional(),
@@ -343,6 +375,11 @@ export function loadLevel(
   waves: ReadonlyMap<string, WavesDefinition>,
 ): LevelDefinition {
   const level = levelSchema.parse(data);
+  if (
+    mission.countdown?.onExpiry &&
+    mission.countdown.onExpiry.resetTo !== level.checkpoints[0]?.id
+  )
+    throw new Error('Reset zegara musi wskazywać początkowy checkpoint.');
   const hazards = new Map(level.hazards?.map((h) => [h.id, h.kind]));
   for (const id of level.continuousLasers ?? [])
     if (hazards.get(id) !== 'laser_gate')
