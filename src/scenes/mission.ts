@@ -1,5 +1,12 @@
 import type { Scene as ThreeScene } from 'three';
-import { BoxGeometry, Mesh, MeshBasicMaterial } from 'three';
+import {
+  BoxGeometry,
+  Mesh,
+  MeshBasicMaterial,
+  Group,
+  DoubleSide,
+  type BufferGeometry,
+} from 'three';
 import { Boss } from '../enemies/boss';
 import { BossArenaFx } from '../render/bossArenaFx';
 import { HitSparks, HIT_SPARK_RED } from '../vfx/hitSparks';
@@ -45,7 +52,9 @@ import type {
   MissionDefinition,
   MissionObjective,
 } from '../world/missionSchema';
-import { missionHazards } from '../world/hazards';
+import { batchStaticGeometry } from '../render/staticBatch';
+import { WaterSurface } from '../render/city/waterSurface';
+import { HazardSystem, missionHazards } from '../world/hazards';
 import {
   MissionCountdown,
   type MissionObjectives,
@@ -64,6 +73,285 @@ import {
 import { RoomScene, type RoomCombatState } from './roomScene';
 import playerData from '../data/scenes/roomPlayer.json';
 import type { CameraPose, Scene } from './index';
+
+const TERMINAL_LOST = 'Terminal Bajta zniszczony — łączność zerwana.';
+
+class FloodMissionRoom extends RoomScene {
+  private readonly merged = new Set<BufferGeometry>();
+  override async init(ctx: GameContext, scene: ThreeScene) {
+    await super.init(ctx, scene);
+    if (!this.root.parent) return;
+    // W misji sufity są zawsze widoczne. Zachowujemy osobny podgląd sufitów w mapAudit.
+    const station = new Group();
+    this.root.add(station);
+    for (const name of [
+      'static-models',
+      'static-blocks',
+      'room-ceilings',
+      'static-decor',
+    ]) {
+      const group = this.root.getObjectByName(name);
+      if (group) station.add(group);
+    }
+    batchStaticGeometry(station, this.merged, {
+      triangleBudget: ctx.tuning.arena.batchTriangleBudget,
+      cellSize: ctx.tuning.level.staticCellSizeM,
+    });
+    // Naklejki są współpłaszczyznowe, również po scaleniu. Rysowanie tyłu osobno nic nie wnosi.
+    this.root.traverse((mesh) => {
+      if (!(mesh instanceof Mesh)) return;
+      const m = mesh.material;
+      if (
+        m instanceof MeshBasicMaterial &&
+        m.transparent &&
+        m.side === DoubleSide &&
+        m.polygonOffset &&
+        mesh.userData.noOutline
+      ) {
+        m.forceSinglePass = true;
+      }
+    });
+  }
+  private basin?: NonNullable<LevelDefinition['floodFinale']>;
+  private water?: WaterSurface;
+  private hazard?: HazardSystem;
+  private elapsed = 0;
+  private previousElapsed = 0;
+  private waterTime = 0;
+  private terminalId?: EntityId;
+  private terminalPosition?: Vec3;
+  private terminalObjective?: string;
+  private readonly hackers = new Set<EntityId>();
+  terminalHealth?: Health;
+  private terminalPanel?: HTMLDivElement;
+  private warned = false;
+
+  configureTerminal(objective: string, position: Vec3) {
+    const t = this.ctx.tuning.missions.kamienna;
+    const id = this.entities.create('terminal', 'neutral');
+    this.terminalId = id;
+    this.terminalPosition = { ...position, y: position.y + 1.4 };
+    this.terminalHealth = new Health(() => t.terminalHp);
+    this.damage.register(id, this.terminalHealth, {
+      guard: ({ source }) =>
+        source !== null &&
+        this.hackers.has(source) &&
+        this.objectiveModel()?.objectives[objective] !== 'done'
+          ? t.terminalDamageScale
+          : 0,
+    });
+    const p = this.terminalPosition;
+    const collider = this.world.createCollider(
+      this.rapier.ColliderDesc.cuboid(0.55, 0.65, 0.35)
+        .setTranslation(p.x, p.y, p.z)
+        .setSensor(true)
+        .setCollisionGroups(
+          interactionGroups(CollisionGroup.Player, CollisionGroup.Enemy),
+        ),
+    );
+    this.hurtboxes.add(id, collider);
+    this.entities.bindCollider(id, collider.handle);
+    if (typeof document !== 'undefined') {
+      this.terminalPanel = document.createElement('div');
+      this.terminalPanel.hidden = true;
+      document
+        .querySelector('.mission-goals > strong')
+        ?.after(this.terminalPanel);
+    }
+    this.terminalObjective = objective;
+  }
+  assignHacker(id: EntityId) {
+    this.hackers.add(id);
+    // Sabotażyści utrzymują stanowiska z linią strzału między szafami serwerów.
+    this.damage
+      .stats(id)
+      ?.add({ stat: 'moveSpeed', type: 'mult', value: 0, source: 'terminal' });
+  }
+  protected override enemyTarget(
+    enemy: { id: EntityId | null; position: Vec3 },
+    player: ReturnType<EnemyDependencies['getTarget']>,
+  ) {
+    if (
+      enemy.id !== null &&
+      this.hackers.has(enemy.id) &&
+      this.terminalId !== undefined &&
+      this.terminalPosition &&
+      this.terminalObjective &&
+      this.objectiveModel()?.objectives[this.terminalObjective] !== 'done'
+    )
+      return { id: this.terminalId, position: this.terminalPosition };
+    return super.enemyTarget(enemy, player);
+  }
+  releaseHackers() {
+    for (const id of this.hackers)
+      this.damage.stats(id)?.removeBySource('terminal');
+    this.hackers.clear();
+  }
+  terminalHalfReached() {
+    const hp = this.terminalHealth;
+    if (!hp || this.warned || hp.current > hp.max / 2) return false;
+    this.warned = true;
+    return true;
+  }
+  withdraw(ids: ReadonlySet<EntityId>) {
+    this.manager.forEach((enemy) => {
+      if (ids.has(enemy.id) && !enemy.removed) enemy.dispose();
+    });
+  }
+  get floodElapsed() {
+    return this.elapsed;
+  }
+  restoreFlood(elapsed: number) {
+    this.previousElapsed = this.elapsed = elapsed;
+  }
+  get floodComplete() {
+    return this.elapsed >= this.ctx.tuning.missions.flood.riseS;
+  }
+  configureFlood(basin: NonNullable<LevelDefinition['floodFinale']>) {
+    this.basin = basin;
+    this.water = new WaterSurface({
+      kind: 'waterSurface',
+      position: basin.position,
+      size: basin.size,
+    });
+    this.water.root.visible = false;
+    this.root.add(this.water.root);
+  }
+  stepFlood(dt: number) {
+    const basin = this.basin!;
+    const t = this.ctx.tuning;
+    this.previousElapsed = this.elapsed;
+    this.elapsed = Math.min(t.missions.flood.riseS, this.elapsed + dt);
+    this.waterTime += dt;
+    if (!this.hazard) {
+      this.hazard = new HazardSystem({
+        bus: this.ctx.bus,
+        damage: this.damage,
+        entities: this.entities,
+        hurtboxes: this.hurtboxes,
+        world: this.world,
+        playerId: this.playerId,
+        tuning: t.hazards,
+        hazards: [
+          {
+            id: 'zastawka',
+            kind: 'flood',
+            position: basin.position,
+            size: {
+              ...basin.size,
+              y: basin.surfaceY - basin.position.y,
+            },
+            cycle: { offS: 0, onS: Number.MAX_SAFE_INTEGER },
+          },
+        ],
+        targets: () => {
+          const p = this.player.getState();
+          if (p.position.y - p.height / 2 >= this.surfaceY(this.elapsed))
+            return [];
+          const radius = t.player.capsuleRadius;
+          return [
+            {
+              id: this.playerId,
+              position: p.position,
+              radius,
+              halfHeight: p.height / 2 - radius,
+            },
+          ];
+        },
+      });
+    }
+    this.hazard.step(dt);
+    this.manager.forEach((e) => {
+      const p = e.current.position;
+      if (
+        !e.removed &&
+        e.current.state !== 'dead' &&
+        Math.abs(p.x - basin.position.x) <= basin.size.x / 2 &&
+        Math.abs(p.z - basin.position.z) <= basin.size.z / 2 &&
+        p.y + (e.definition.body?.centerY ?? 0) < this.surfaceY(this.elapsed)
+      ) {
+        this.damage.deal(e.id, {
+          source: null,
+          amount: Number.MAX_SAFE_INTEGER,
+          tags: ['#hazard'],
+        });
+      }
+    });
+  }
+  private surfaceY(elapsed: number) {
+    const bottom = this.basin!.position.y;
+    const { riseS } = this.ctx.tuning.missions.flood;
+    const { surfaceY } = this.basin!;
+    return bottom + (surfaceY - bottom) * Math.min(1, elapsed / riseS);
+  }
+  override render(
+    alpha: number,
+    frameDt?: number,
+    cameraOverride?: CameraPose,
+  ) {
+    if (this.terminalPanel) {
+      const model = this.objectiveModel()!;
+      const goal = model.mission.objectives.find(
+        (o) =>
+          !isOptional(o) &&
+          model.objectives[o.id] !== 'done' &&
+          model.unlocked(o),
+      );
+      this.terminalPanel.hidden = goal?.kind !== 'defend';
+      if (goal?.kind === 'defend')
+        this.terminalPanel.textContent =
+          goal.id === this.terminalObjective
+            ? goal.label +
+              ' · Wytrzymałość: ' +
+              Math.ceil(
+                (100 * this.terminalHealth!.current) / this.terminalHealth!.max,
+              ) +
+              '%'
+            : goal.label;
+      if (this.terminalHealth?.dead)
+        this.terminalPanel.textContent = TERMINAL_LOST;
+    }
+    if (this.water && this.elapsed > 0) {
+      this.water.root.visible = true;
+      this.water.root.position.y = this.surfaceY(
+        this.previousElapsed + (this.elapsed - this.previousElapsed) * alpha,
+      );
+      this.water.update(this.waterTime);
+    }
+    super.render(alpha, frameDt, cameraOverride);
+  }
+  override resetLevelCombat(position: Vec3, yaw: number) {
+    this.waterTime = this.previousElapsed = this.elapsed = 0;
+    this.hackers.clear();
+    this.warned = false;
+    this.terminalHealth?.reset();
+    const model = this.objectiveModel();
+    if (
+      model &&
+      this.terminalObjective &&
+      model.objectives[this.terminalObjective] !== 'done'
+    ) {
+      delete model.progress[this.terminalObjective];
+      delete model.progress[this.terminalObjective + ':connection'];
+    }
+    this.hazard?.dispose();
+    this.hazard = undefined;
+    if (this.water) this.water.root.visible = false;
+    super.resetLevelCombat(position, yaw);
+  }
+  override dispose() {
+    this.hazard?.dispose();
+    for (const geo of this.merged) geo.dispose();
+    this.terminalPanel?.remove();
+    if (this.terminalId !== undefined) {
+      this.hurtboxes.removeEntity(this.terminalId);
+      this.damage.unregister(this.terminalId);
+      this.entities.destroy(this.terminalId);
+    }
+    this.water?.dispose();
+    super.dispose();
+  }
+}
 
 export interface MissionSceneOptions {
   params?: URLSearchParams;
@@ -276,19 +564,21 @@ export class MissionScene implements Scene {
           }
         },
       });
-    const Room = this.level.payload
-      ? PayloadMissionRoom
-      : definition.objectives.some((o) => o.kind === 'subdue')
-        ? SubdueMissionRoom
-        : definition.objectives.some((o) => o.kind === 'uplink')
-          ? UplinkMissionRoom
-          : definition.objectives.some((o) => o.kind === 'shutdown')
-            ? ShutdownMissionRoom
-            : definition.objectives.some(
-                  (o) => o.kind === 'pickup' && o.dropAtKill,
-                )
-              ? TabletMissionRoom
-              : RoomScene;
+    const Room = this.level.floodFinale
+      ? FloodMissionRoom
+      : this.level.payload
+        ? PayloadMissionRoom
+        : definition.objectives.some((o) => o.kind === 'subdue')
+          ? SubdueMissionRoom
+          : definition.objectives.some((o) => o.kind === 'uplink')
+            ? UplinkMissionRoom
+            : definition.objectives.some((o) => o.kind === 'shutdown')
+              ? ShutdownMissionRoom
+              : definition.objectives.some(
+                    (o) => o.kind === 'pickup' && o.dropAtKill,
+                  )
+                ? TabletMissionRoom
+                : RoomScene;
     this.room = new Room(
       { ...this.level, hazards, doors: [] },
       combat,
@@ -355,6 +645,17 @@ export class MissionScene implements Scene {
     const checkpoint = this.currentCheckpoint();
     const objectives = this.room.objectiveModel()!;
     objectives.wipe = structuredClone(this.snapshot.wipe);
+    if (this.room instanceof FloodMissionRoom && this.level.floodFinale) {
+      this.room.configureFlood(this.level.floodFinale);
+      const target = this.level.encounters.find(
+        (e) => e.hackerTarget,
+      )?.hackerTarget;
+      if (target)
+        this.room.configureTerminal(
+          target,
+          this.level.objectivePositions[target]!,
+        );
+    }
     if (this.room instanceof ShutdownMissionRoom) {
       this.room.configure(this.level);
       Object.assign(
@@ -362,10 +663,12 @@ export class MissionScene implements Scene {
         this.snapshot.shutdownInterruptions,
       );
     }
+    objectives.parallelOptional = this.room instanceof FloodMissionRoom;
     objectives.optionalAvailable = (o) => {
       if (
         (this.room instanceof ShutdownMissionRoom ||
-          this.room instanceof TabletMissionRoom) &&
+          this.room instanceof TabletMissionRoom ||
+          this.room instanceof FloodMissionRoom) &&
         definition.bonuses?.some(
           (b) =>
             b.kind === 'objectiveDone' &&
@@ -383,6 +686,9 @@ export class MissionScene implements Scene {
       );
     };
     objectives.canComplete = (objective) =>
+      (!(this.room instanceof FloodMissionRoom) ||
+        objective.kind !== 'exit' ||
+        this.room.floodComplete) &&
       (objective.kind !== 'uplink' ||
         this.uplinkRoom?.uplink.state === 'done') &&
       (!(this.room instanceof SubdueMissionRoom) ||
@@ -418,6 +724,8 @@ export class MissionScene implements Scene {
       document.querySelector('.mission-goals')?.append(this.clockPanel);
     }
     this.room.resetLevelCombat(checkpoint.position, checkpoint.yawDeg);
+    if (this.room instanceof FloodMissionRoom)
+      this.room.restoreFlood(this.snapshot.floodElapsedS ?? 0);
     if (this.room instanceof UplinkMissionRoom) {
       this.uplinkRoom = this.room;
       const o = objectives.mission.objectives.find(
@@ -455,7 +763,13 @@ export class MissionScene implements Scene {
         this.level.terminalMessage.position,
         this.level.terminalMessage.text,
       );
-      if (this.terminal) three.add(this.terminal.mesh);
+      if (this.terminal) {
+        const { yawDeg, color } = this.level.terminalMessage;
+        if (yawDeg !== undefined)
+          this.terminal.mesh.rotation.y = (yawDeg * Math.PI) / 180;
+        if (color) this.terminal.mesh.material.color.set(color);
+        three.add(this.terminal.mesh);
+      }
     }
     for (const npc of this.level.objectiveNpcs ?? []) {
       const t = ctx.tuning.player;
@@ -609,8 +923,10 @@ export class MissionScene implements Scene {
   }
 
   private signal(trigger: string, skipRadio = false): void {
-    this.countdown?.signal(trigger);
+    const finalClock = this.countdown?.config.completeOnExpiry;
+    if (!finalClock) this.countdown?.signal(trigger);
     if (!skipRadio) this.radio?.signal(trigger, this.objectives());
+    if (finalClock) this.countdown?.signal(trigger);
     if (this.hints && loadSettings().missionHints) this.hints.trigger(trigger);
   }
 
@@ -823,6 +1139,18 @@ export class MissionScene implements Scene {
     if (this.options.peaceful) return;
     if (this.active.has(id) || this.runtime.completed.has(id)) return;
     const encounter = this.level.encounters.find((item) => item.id === id)!;
+    const until = encounter.untilObjective ?? encounter.repeatUntil;
+    if (until && this.objectives()[until] === 'done') {
+      this.runtime.clear(id);
+      return;
+    }
+    if (
+      this.level.floodFinale &&
+      this.objectives()[this.level.floodFinale.objective] === 'done'
+    ) {
+      this.runtime.clear(id);
+      return;
+    }
     const definition = structuredClone(levelWaves.get(encounter.wave)!);
     const assaultPoints = definition.spawnPoints;
     definition.spawnPoints = encounter.spawnPoints;
@@ -844,6 +1172,8 @@ export class MissionScene implements Scene {
       definition,
       {
         spawn: (enemy, position) => {
+          if (encounter.repeatUntil && enemies.size >= definition.maxAlive)
+            return null;
           if (turn !== director.wave) {
             turn = director.wave;
             marked = 0;
@@ -900,7 +1230,15 @@ export class MissionScene implements Scene {
           );
           if (id !== null && encounter.stealth) patrolIndex++;
           if (id !== null && deployment) deployments.set(enemy, index + 1);
-          if (id !== null) enemies.add(id);
+          if (id !== null) {
+            enemies.add(id);
+            if (
+              enemy === 'hacker' &&
+              this.room instanceof FloodMissionRoom &&
+              encounter.hackerTarget
+            )
+              this.room.assignHacker(id);
+          }
           if (
             id !== null &&
             encounter.bossFor &&
@@ -930,6 +1268,12 @@ export class MissionScene implements Scene {
             this.room.bindCapture(id, encounter.bossFor);
           return id;
         },
+        ...(encounter.repeatUntil
+          ? {
+              endlessWave: (wave: number) =>
+                definition.waves[Math.min(wave, definition.waves.length) - 1]!,
+            }
+          : {}),
         playerPosition: () => this.room!.playerSnapshot().position,
         // Boss oraz obsadzone stanowiska patrolu mają stałą liczebność.
         ...(encounter.bossFor ||
@@ -940,12 +1284,18 @@ export class MissionScene implements Scene {
       waveBus,
       new Rng(this.snapshot.seed).fork(`encounter:${id}`),
     );
+    const untrack = encounter.repeatUntil
+      ? this.ctx.bus.on('enemy_killed', ({ id }) => {
+          enemies.delete(id);
+        })
+      : undefined;
     this.runtime.active.add(id);
     this.active.set(id, {
       director,
       enemies,
       dispose: () => {
         off?.();
+        untrack?.();
         director.dispose();
       },
     });
@@ -992,10 +1342,13 @@ export class MissionScene implements Scene {
           delete model.progress[o.id];
     }
     this.room!.resetLevelCombat(point.position, point.yawDeg);
+    if (this.room instanceof FloodMissionRoom)
+      this.room.restoreFlood(this.snapshot.floodElapsedS ?? 0);
     this.room!.objectiveModel()?.resetTimers();
     this.room!.objectiveModel()!.wipe = structuredClone(this.snapshot.wipe);
     this.payloadRoom?.restorePayload(point.payloadDistanceM!);
     this.restoreUplink();
+    this.failureMessage = undefined;
     this.state = 'playing';
     this.updateGates();
     this.persist();
@@ -1013,11 +1366,44 @@ export class MissionScene implements Scene {
     }
     if (this.state !== 'playing') return;
     if (this.countdown?.step(dt)) {
-      this.failPayload('Grodzie zamknęły się — okno procedur minęło.');
-      return;
+      const objective = this.countdown.config.completeOnExpiry;
+      if (objective) this.room!.objectiveModel()!.done(objective);
+      else {
+        this.failPayload('Grodzie zamknęły się — okno procedur minęło.');
+        return;
+      }
+    }
+    if (
+      this.room instanceof FloodMissionRoom &&
+      this.level.floodFinale &&
+      this.objectives()[this.level.floodFinale.objective] === 'done'
+    ) {
+      for (const [id, entry] of this.active) {
+        entry.dispose();
+        this.active.delete(id);
+        this.runtime.clear(id);
+      }
+      const complete = this.room.floodComplete;
+      this.room.stepFlood(dt);
+      if (
+        !complete &&
+        (this.snapshot.floodElapsedS === undefined || this.room.floodComplete)
+      ) {
+        this.snapshot.floodElapsedS = this.room.floodElapsed;
+        this.checkpoint(this.snapshot.checkpointId);
+      }
     }
     this.snapshot.elapsedS += dt;
     this.room!.step(dt, input);
+    if (this.room instanceof FloodMissionRoom) {
+      if (this.room.terminalHalfReached()) this.signal('terminal:half');
+      if (this.room.terminalHealth?.dead) {
+        this.failureMessage = TERMINAL_LOST;
+        this.state = 'respawning';
+        this.deathTimer = this.ctx.tuning.level.respawnDelayS;
+        return;
+      }
+    }
     if (this.room!.objectiveModel()?.failed) {
       if (
         this.definition.objectives.some(
@@ -1060,11 +1446,35 @@ export class MissionScene implements Scene {
     }
     this.pendingReinforcements.clear();
     for (const [id, entry] of this.active) {
+      const encounter = this.level.encounters.find((e) => e.id === id)!;
+      const until = encounter.untilObjective ?? encounter.repeatUntil;
+      if (until && this.objectives()[until] === 'done') {
+        if (encounter.hackerTarget && this.room instanceof FloodMissionRoom)
+          this.room.releaseHackers();
+        if (
+          encounter.bossFor === until &&
+          this.room instanceof FloodMissionRoom
+        )
+          this.room.withdraw(entry.enemies);
+        entry.dispose();
+        this.active.delete(id);
+        this.runtime.clear(id);
+        continue;
+      }
+      // Dalsza piechota może wejść, nawet gdy wieżyczka pierwszej fali nadal żyje.
+      if (
+        encounter.repeatUntil &&
+        entry.director.currentPhase === 'fighting' &&
+        entry.enemies.size <
+          Math.min(
+            levelWaves.get(encounter.wave)!.maxAlive,
+            this.ctx.tuning.level.maxAlive,
+          )
+      )
+        entry.director.goto(entry.director.wave + 1);
       entry.director.step(dt);
       const capture = this.definition.objectives.find(
-        (o) =>
-          o.kind === 'subdue' &&
-          this.level.encounters.find((e) => e.id === id)?.bossFor === o.id,
+        (o) => o.kind === 'subdue' && encounter.bossFor === o.id,
       );
       if (capture?.kind === 'subdue') {
         if (this.objectives()[capture.neutralizeWith] !== 'done') continue;
@@ -1076,7 +1486,6 @@ export class MissionScene implements Scene {
         this.signal(`encounter:${id}:done`);
         continue;
       }
-      const encounter = this.level.encounters.find((e) => e.id === id)!;
       const section =
         encounter.stealth &&
         this.level.sections.find((s) =>
@@ -1091,9 +1500,7 @@ export class MissionScene implements Scene {
         entry.dispose();
         this.active.delete(id);
         this.runtime.clear(id);
-        const bossFor = this.level.encounters.find(
-          (item) => item.id === id,
-        )?.bossFor;
+        const bossFor = encounter.bossFor;
         if (bossFor) {
           // Kolejność jak w pokoju bossa: ostatnie słowa, potem ukończenie celu.
           this.signal('boss:defeated');
@@ -1161,6 +1568,7 @@ export class MissionScene implements Scene {
       );
     });
     this.direction?.setStatus(this.state, this.saveError);
+
     const model = this.room?.objectiveModel();
     if (this.clockPanel && !this.countdown && model) {
       const wipe = model.wipe;
@@ -1385,6 +1793,43 @@ export class MissionScene implements Scene {
       );
       return 'Start misji.';
     });
+    if (this.level.floodFinale) {
+      register('mission stage', 'mission stage <1-4>', (args) => {
+        if (this.state !== 'playing' && this.state !== 'respawning')
+          return 'Misja nieaktywna.';
+        const index = Number(args[0]) - 1;
+        const point = this.level.checkpoints[index];
+        if (args.length !== 1 || !point) return 'Podaj etap 1–4.';
+        const model = this.room!.objectiveModel()!;
+        for (const key of Object.keys(model.progress))
+          delete model.progress[key];
+        const order = this.requiredIds();
+        for (const id of this.level.objectiveOrder)
+          model.objectives[id] =
+            order.includes(id) && order.indexOf(id) < index
+              ? 'done'
+              : 'pending';
+        this.snapshot.objectives = { ...model.objectives };
+        this.snapshot.completedEncounters = this.level.encounters
+          .slice(0, index)
+          .map((e) => e.id);
+        this.snapshot.bonusStates = {};
+        this.snapshot.checkpointId = point.id;
+        this.snapshot.countdown = undefined;
+        this.snapshot.floodElapsedS = undefined;
+        this.respawn();
+        if (index === 3) this.signal('objective:magazyn:done');
+        this.checkpoint(point.id);
+        return 'OK';
+      });
+      register('flood now', 'flood now', () => {
+        if (this.state !== 'playing' && this.state !== 'respawning')
+          return 'Misja nieaktywna.';
+        if (!this.countdown?.running) return 'Zastawka jest nieaktywna.';
+        this.countdown.remainingS = 0;
+        return 'OK';
+      });
+    }
     if (this.countdown) {
       register('countdown status', 'countdown status', () =>
         JSON.stringify({
@@ -1648,6 +2093,10 @@ export class MissionScene implements Scene {
             bonusStates: { ...this.runtime.bonusStates },
             inCombat: this.runtime.inCombat,
             activeEncounters: [...this.runtime.active],
+            ...(this.room instanceof FloodMissionRoom && {
+              floodElapsedS: this.room.floodElapsed,
+              terminalHp: this.room.terminalHealth?.current,
+            }),
             openGates: this.runtime.openGates(this.objectives()),
             elapsedS: this.snapshot.elapsedS,
             ...(this.room instanceof TabletMissionRoom
