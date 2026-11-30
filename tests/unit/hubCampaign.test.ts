@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import hideoutData from '../../src/data/hub/hideout.json';
 import npcTextData from '../../src/data/hub/npcs.pl.json';
@@ -10,7 +11,7 @@ import {
   campaignVisible,
   collectCampaignMissionIds,
 } from '../../src/world/hubCampaign';
-import { loadNpcTexts } from '../../src/world/hubNpcs';
+import { loadNpcTexts, NpcDialogue } from '../../src/world/hubNpcs';
 import { hubLayoutSchema, loadHubLayout } from '../../src/world/hubSchema';
 import { missionDefinitions } from '../../src/world/missions';
 import { lifeLayout, lifeTexts } from '../fixtures/hubLife';
@@ -20,6 +21,7 @@ const M3 = 'm03-list-przewozowy';
 const M6 = 'm06-odlewnia';
 const M14 = 'm14-palacz';
 const M16 = 'm16-sala-monitorow';
+const M18 = 'm18-strojenie';
 const layout = loadHubLayout(hideoutData);
 const texts = loadNpcTexts(npcTextData, layout.npcs);
 
@@ -83,7 +85,16 @@ it('id misji w polach kampanii istnieją w danych misji', () => {
 it('dane kryjówki mają wpisy dla misji dema i odejścia Tomasza po M14', () => {
   const ids = new Set(collectCampaignMissionIds(layout, texts));
   expect([...ids].sort()).toEqual(
-    [M1, M3, M6, M14, 'm15-kamienna', M16, 'm17-przerwa-w-dostawie'].sort(),
+    [
+      M1,
+      M3,
+      M6,
+      M14,
+      'm15-kamienna',
+      M16,
+      'm17-przerwa-w-dostawie',
+      M18,
+    ].sort(),
   );
   const react = (mission: string): number =>
     texts.npcs.filter((npc) => npc.reactions?.afterMission?.[mission]).length;
@@ -286,6 +297,85 @@ it('po każdym etapie kampanii rozmowy prowadzą tylko obecni NPC', () => {
           `${conversation.id}: ${id} po ${ids[n - 1] ?? 'starcie'}`,
         ).toBe(true);
   }
+});
+
+it('powrót ze Strojenia dodaje stół z kubkami w wagonie Miry i jej kwestię ze scenariusza', () => {
+  const completed = new Set(['m17-przerwa-w-dostawie']);
+  const table = () =>
+    applyHubCampaign(layout, completed).decor?.find(
+      (d) => d.model === 'bw_stn_bar_table' && d.after === M18,
+    );
+  const miraLines = () =>
+    applyCampaignTexts(texts, completed).npcs.find((npc) => npc.id === 'mira')!
+      .lines;
+  const line = 'Pij powoli. Ręce przestaną się trząść za dziesięć minut.';
+  expect(table()).toBeUndefined();
+  expect(miraLines()).not.toContain(line);
+  completed.add(M18);
+  const workshop = layout.stations.find((s) => s.id === 'workshop')!;
+  expect(table()).toBeDefined();
+  const glb = readFileSync(`public/assets/models/city/${table()!.model}.glb`);
+  const json = JSON.parse(
+    glb.toString('utf8', 20, 20 + glb.readUInt32LE(12)),
+  ) as { nodes: { name: string }[] };
+  expect(json.nodes.some((n) => n.name === 'cup')).toBe(true);
+  const { x, z } = table()!.position;
+  expect(
+    Math.hypot(x - workshop.position.x, z - workshop.position.z),
+  ).toBeLessThan(5);
+  expect(miraLines()).toContain(line);
+});
+
+it('po M18 Tymon siada obok Miry i można z nim porozmawiać', () => {
+  const completed = new Set(['m17-przerwa-w-dostawie']);
+  const resident = () =>
+    applyHubCampaign(layout, completed).npcs!.find((npc) => npc.id === 'tymon');
+  const dialogue = () =>
+    new NpcDialogue(applyCampaignTexts(texts, completed).npcs);
+  expect(resident()).toBeUndefined();
+  expect(dialogue().has('tymon')).toBe(false);
+  completed.add(M18);
+  const tymon = resident()!;
+  expect(tymon.animation).toBe('Sitting_Idle_Loop');
+  const mira = layout.npcs!.find((npc) => npc.id === 'mira')!;
+  expect(
+    Math.hypot(
+      tymon.position.x - mira.position.x,
+      tymon.position.z - mira.position.z,
+    ),
+  ).toBeLessThan(3);
+  const talk = dialogue();
+  expect(talk.talk('tymon')).toMatchObject({
+    name: 'Tymon',
+    role: 'Brat Miry',
+  });
+  expect(talk.talk('tymon')?.line).toContain('Kody zmiany szybów');
+  expect(() =>
+    hubLayoutSchema.parse(applyHubCampaign(layout, completed)),
+  ).not.toThrow();
+  const hostChanges = structuredClone(layout);
+  hostChanges.npcs!.find((n) => n.id === 'mira')!.until = 'koniec';
+  const plainTexts = structuredClone(npcTextData);
+  delete plainTexts.npcs.find((n) => n.id === 'mira')!.campaignLines;
+  const hostTexts = loadNpcTexts(plainTexts, hostChanges.npcs);
+  for (const progress of [new Set([M18]), new Set([M18, 'koniec'])]) {
+    const present = applyHubCampaign(hostChanges, progress).npcs!.some(
+      (n) => n.id === 'tymon',
+    );
+    expect(present).toBe(!progress.has('koniec'));
+    expect(
+      applyCampaignTexts(hostTexts, progress).npcs.some(
+        (n) => n.id === 'tymon',
+      ),
+    ).toBe(present);
+  }
+  const stage = applyHubCampaign(lifeLayout(), completed);
+  expect(stage.npcs!.some((npc) => npc.id === 'tymon')).toBe(false);
+  expect(
+    applyCampaignTexts(lifeTexts(), completed).npcs.some(
+      (npc) => npc.id === 'tymon',
+    ),
+  ).toBe(false);
 });
 
 it('po M17 włącza szyld, akumulator i kwestie dyżurne Miry i Bajta', () => {
