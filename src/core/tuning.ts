@@ -105,6 +105,12 @@ export const tuning = {
     },
   },
   missions: {
+    salaMonitorow: {
+      escortRecallM: 3,
+      escortRecoveryS: 3,
+      escortStationM: 1.5,
+      escortExitM: 4,
+    },
     flood: { riseS: 4 },
     kamienna: { terminalHp: 14, terminalDamageScale: 1 },
     tablet: { blinkBelowS: 5, pulseHz: 1, urgentPulseHz: 4 },
@@ -592,6 +598,11 @@ export const tuning = {
     rollLerpRate: 14,
   },
   render: {
+    stealthCone: {
+      opacity: 0.22,
+      suspiciousOpacity: 0.44,
+      floorOffsetM: 0.035,
+    },
     fusionReactor: {
       majorRadiusM: 6,
       plasmaRadiusM: 1.32,

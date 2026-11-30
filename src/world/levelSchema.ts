@@ -26,6 +26,7 @@ export const levelZoneSchema = z.discriminatedUnion('kind', [
 const dependency = z.object({
   kind: z.enum(['objective', 'encounter', 'alarm']),
   id,
+  anyOf: z.array(id).nonempty().optional(),
 });
 /**
  * Sojusznik na poziomie: `id` z `src/data/allies`, `spawn` to stopy. Bez `joinAfter` dołącza
@@ -55,6 +56,30 @@ export const levelSchema = z
       .refine((b) => b.surfaceY > b.position.y, 'Tafla musi leżeć powyżej dna')
       .optional(),
     objectiveOrder: z.array(id).min(1),
+    escort: z
+      .object({
+        id,
+        label: id,
+        start: vec3Schema,
+        hideSpots: z.array(vec3Schema).nonempty(),
+        station: vec3Schema,
+        gateExits: z.tuple([vec3Schema, vec3Schema]).optional(),
+        stationScreen: z
+          .object({ position: vec3Schema, yaw: z.number() })
+          .optional(),
+        startAfter: dependency.optional(),
+      })
+      .optional(),
+    displayPanels: z
+      .array(
+        z.object({
+          position: vec3Schema,
+          size: positiveVec3Schema,
+          yaw: z.number().finite(),
+          color: z.string().regex(/^#[0-9a-f]{6}$/i),
+        }),
+      )
+      .optional(),
     objectivePositions: z.record(id, vec3Schema),
     debrisAnchors: z.array(vec3Schema).optional(),
     continuousLasers: z.array(id).optional(),
@@ -111,6 +136,7 @@ export const levelSchema = z
         stealth: z
           .object({
             alarmGroup: id.optional(),
+            visibleCone: z.boolean().optional(),
             visionRangeM: z.number().finite().positive().optional(),
             visionAngleDeg: z.number().positive().max(360).optional(),
             patrols: z
@@ -160,6 +186,7 @@ export const levelSchema = z
         after: dependency,
         /** Brama zamyka się ponownie na czas aktywnego spotkania (arena bossa). */
         closedDuring: id.optional(),
+        closedDuringAlso: id.optional(),
       }),
     ),
     allies: z.array(levelAllySchema).optional(),
@@ -188,7 +215,7 @@ export const levelSchema = z
         level[key].map((entry) => entry.id),
         key,
       );
-    const known = (entry: z.infer<typeof dependency>) =>
+    const knownId = (entry: z.infer<typeof dependency>) =>
       entry.kind === 'objective'
         ? level.objectiveOrder.includes(entry.id)
         : entry.kind === 'alarm'
@@ -196,7 +223,13 @@ export const levelSchema = z
               (e) => e.stealth && (e.stealth.alarmGroup ?? e.id) === entry.id,
             )
           : level.encounters.some((encounter) => encounter.id === entry.id);
+    const known = (entry: z.infer<typeof dependency>) =>
+      knownId(entry) &&
+      (!entry.anyOf ||
+        (entry.kind === 'alarm' &&
+          entry.anyOf.every((id) => knownId({ kind: 'alarm', id }))));
     for (const entry of [
+      { after: level.escort?.startAfter },
       ...level.encounters,
       ...level.checkpoints,
       ...level.gates,
@@ -230,14 +263,12 @@ export const levelSchema = z
           message: `Nieznany cel postaci: ${npc.objective}`,
         });
     for (const gate of level.gates)
-      if (
-        gate.closedDuring &&
-        !level.encounters.some((item) => item.id === gate.closedDuring)
-      )
-        ctx.addIssue({
-          code: 'custom',
-          message: `Nieznane spotkanie bramy: ${gate.closedDuring}`,
-        });
+      for (const encounter of [gate.closedDuring, gate.closedDuringAlso])
+        if (encounter && !level.encounters.some((e) => e.id === encounter))
+          ctx.addIssue({
+            code: 'custom',
+            message: `Nieznane spotkanie bramy: ${encounter}`,
+          });
     for (const objective of level.objectiveOrder)
       if (!level.objectivePositions[objective])
         ctx.addIssue({
@@ -379,7 +410,7 @@ export function loadLevel(
   );
   for (const group of [
     ...(mission.bonuses ?? []).flatMap((b) =>
-      b.kind === 'noAlarm' ? [b.alarmGroup] : [],
+      b.kind === 'noAlarm' ? b.alarmGroup : [],
     ),
     ...mission.objectives.flatMap((o) =>
       o.kind === 'defend' && o.raiseAlarm ? [o.raiseAlarm.group] : [],
@@ -389,6 +420,11 @@ export function loadLevel(
       throw new Error(`Nieznana grupa alarmowa: ${group}`);
   if (mission.level !== level.id)
     throw new Error('Poziom nie odpowiada misji.');
+  if (
+    !level.escort &&
+    mission.objectives.some((o) => 'withEscort' in o && o.withEscort)
+  )
+    throw new Error('Cel wymaga eskorty poziomu.');
   if (
     level.objectiveOrder.length !== mission.objectives.length ||
     mission.objectives.some(
@@ -499,6 +535,9 @@ export function loadLevel(
           encounter.stealth?.patrols?.flatMap((patrol) => patrol.points) ?? [],
       ),
       ...(level.allies ?? []).map((ally) => ally.spawn),
+      ...(level.escort
+        ? [level.escort.start, level.escort.station, ...level.escort.hideSpots]
+        : []),
       ...(level.objectiveNpcs ?? []).map((npc) => npc.spawn),
       ...(level.payload?.route ?? []),
     ],

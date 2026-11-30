@@ -1,0 +1,22 @@
+{
+  "id": "m16Grodzie",
+  "firstBreakS": 0,
+  "breakS": 1,
+  "maxAlive": 6,
+  "minSpawnDistance": 0,
+  "spawnPoints": [
+    { "x": 125.5, "y": 10.08, "z": -4.25 },
+    { "x": 130, "y": 10.08, "z": 0.6 },
+    { "x": 134, "y": 10.08, "z": 1.2 }
+  ],
+  "waves": [
+    {
+      "spawnIntervalS": 0.24,
+      "groups": [
+        { "enemy": "hacker", "count": 1 },
+        { "enemy": "assaulter", "count": 1 },
+        { "enemy": "turret", "count": 1 }
+      ]
+    }
+  ]
+}

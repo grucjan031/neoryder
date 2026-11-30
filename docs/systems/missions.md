@@ -426,3 +426,11 @@ Po „Palaczu” tablica otwiera obronę stacji. Obecność przy schodach przez 
 Terminal Bajta pokazuje procent wytrzymałości. Przy połowie HP Bajt ostrzega przez radio. Zniszczenie terminalu ponawia etap łączności. Każda próba zaczyna się z pełnym HP terminalu i od nowa odlicza obronę. Końcowa wysokość wody pochodzi z `floodFinale.surfaceY` poziomu.
 
 Wybicie oddziału ekstrakcyjnego lub upływ 60 s uruchamia odliczanie zastawki. Po 90 s ustają posiłki, woda odcina tunele i po czterech sekundach można opuścić stację szybem. Zapis obejmuje zalanie. Pierwsze ukończenie daje 155 Danych i 2 Rdzenie. Na scenie `?scene=mission&mission=m15-kamienna&debug=1` komenda `mission stage <1-4>` rozpoczyna wskazany etap, a `flood now` przyspiesza otwarcie czynnej zastawki.
+
+## M16 — Sala monitorów
+
+Po obronie Kamiennej Kurier eskortuje Bajta przez budynek Orbis. Na stanowisku pobieranie zajmuje 25 sekund wspólnej obecności. Przy szybie Bajt musi być w promieniu 4 m od Kuriera. Śmierć eskortowanego przywraca checkpoint. Pierwsze ukończenie daje 95 Danych i 2 Rdzenie. Skrytka Nadii daje 10 Danych, archiwum taśm 20, a ciche wejście do końca pobierania 35. W kryjówce na biurku pojawiają się plany i odliczanie do uruchomienia Chóru.
+
+W scenie `?scene=mission&mission=m16-sala-monitorow&debug=1` można sprawdzić pięć etapów przez `mission stage <1-5>`, stan grup przez `alarm state` oraz eskortę przez `escort state` i `escort tp`.
+
+Grodzie M16 mają opcjonalne `closedDuringAlso` wskazujące drugie, niezależne spotkanie. Eskorta używa pary punktów `gateExits` po zachodniej i wschodniej stronie oraz pozycji i kąta `stationScreen` dla monitora pobierania. Radio `alarm:first` reaguje na pierwszy alarm przejścia. Przy zamknięciu grodzi Bajt trafia na stronę Kuriera. Po trzech sekundach bez drogi do Kuriera i wszystkich wnęk wraca na siatkę za jego plecami. Stałe panele świetlne Sali pochodzą z `displayPanels[]`, a monitor stanowiska zapala się po rozpoczęciu transferu.

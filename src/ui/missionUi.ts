@@ -169,13 +169,18 @@ export class MissionRadio {
     this.root.append(this.card.root);
     document.body.append(this.root);
   }
-  signal(trigger: string, objectives?: Readonly<Record<string, string>>): void {
+  signal(
+    trigger: string,
+    objectives?: Readonly<Record<string, string>>,
+    alarmRaised = false,
+  ): void {
     // Faza i ostatnie słowa muszą odpowiadać bieżącej walce, nie zaległej kolejce.
     if (trigger === 'boss:defeated' || /^boss:phase:[23]$/.test(trigger))
       this.queue.clear();
     for (const event of this.mission.radio)
       if (
         event.trigger === trigger &&
+        !(alarmRaised && event.unlessAlarm) &&
         (!event.beforeObjective ||
           objectives?.[event.beforeObjective] !== 'done')
       )

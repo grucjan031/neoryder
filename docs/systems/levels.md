@@ -553,3 +553,9 @@ Poziom korzysta z profilu `drizzleWind` i stref osłoniętych przed deszczem. Tr
 ### M15 — Węzeł Kamienna
 
 `node tools/levels/buildM15.mjs` nakłada obronę na układ kryjówki po M14. Wejście do magazynu jest po stronie peronu 1, pod północną galerią przy x = −22. Z torów prowadzi do niego peron. Z obu krańców północnej galerii schody prowadzą na poziom szybu na wysokości 5,5 m. Natarcie korzysta ze wschodniego tunelu, kładki i zachodniej barykady. Tafla obejmuje tory i oba portale do krawędzi peronów.
+
+## Sala monitorów
+
+`node tools/levels/buildM16.mjs` generuje siedem sekcji od rampy pod estakadą Bulwaru po amfiteatr operatorski. Pion techniczny łączy posadzki parteru i piętra. Strefy opadu kończą się przy osłonach dachowych. W korytarzu trzy bramki działają przez 3 sekundy i gasną na 2 sekundy. Dwa lokalne wyłączniki odcinają po jednej bramce do końca misji.
+
+Patrole hali i przedpola mają osobne grupy alarmowe. Przy wykryciu grodzie zatrzymują przejście do czasu pokonania posiłków. Boczną trasę otwiera krata. Biurko Marty wyzwala rozmowę, a stanowisko Bajta wiąże obronę z pozycją eskorty.

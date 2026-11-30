@@ -240,22 +240,25 @@ export class MissionObjectives {
           this.started.add(id);
           this.hooks.signal(`objective:${id}:started`);
         }
-        this.remainingS[id] = Math.max(0, remaining - dt);
-        // Upływ limitu ma pierwszeństwo przed dotarciem w tym samym kroku.
-        if (this.remainingS[id]! <= 1e-9) {
-          this.failed = id;
-          return;
+        if (remaining !== undefined) {
+          this.remainingS[id] = Math.max(0, remaining - dt);
+          if (this.remainingS[id]! <= 1e-9) {
+            this.failed = id;
+            return;
+          }
         }
         if (
           Math.hypot(
             player.x - objective.position.x,
             player.z - objective.position.z,
           ) <= objective.radiusM &&
-          Math.abs(player.y - objective.position.y) <= objective.radiusM
+          Math.abs(player.y - objective.position.y) <= objective.radiusM &&
+          this.done(id)
         )
-          this.done(id);
-        // Następny odcinek rozpocznie się w kolejnym kroku symulacji.
-        return;
+          return;
+        // Podczas marszu równoległe cele opcjonalne nadal mogą reagować.
+        if (!this.parallelOptional) return;
+        continue;
       }
       const fuse = this.fuses[id];
       if (fuse !== undefined) {
@@ -296,10 +299,20 @@ export class MissionObjectives {
         continue;
       }
       if (objective.kind === 'defend') {
-        this.stepDefend(objective, dt, inside);
+        this.stepDefend(
+          objective,
+          dt,
+          inside && (!objective.withEscort || this.canComplete(objective)),
+        );
         continue;
       }
-      if (!inside) continue;
+      if (
+        !inside ||
+        (objective.kind === 'exit' &&
+          objective.withEscort &&
+          !this.canComplete(objective))
+      )
+        continue;
       if (!this.started.has(id) && this.wipe?.id !== id) {
         this.started.add(id);
         this.hooks.signal(`objective:${id}:started`);

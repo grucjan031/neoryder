@@ -1,7 +1,12 @@
 import { setInputGlyph } from './inputGlyphs';
 import { tuning } from '../core/tuning';
 import text from '../data/ui/missionDialogue.pl.json';
-import type { DialogueLine, RadioPriority } from '../world/missionSchema';
+import {
+  missionSpeakerNames,
+  missionSpeakerIcons,
+  type DialogueLine,
+  type RadioPriority,
+} from '../world/missionSchema';
 
 /** W razie potrzeby dzieli przy końcu zdania, wyrazu lub znaku w długim wyrazie. */
 export function splitDialogueText(
@@ -156,9 +161,9 @@ export class MissionDialogueCard {
   }
 
   show(speaker: DialogueLine['speaker'], value: string): void {
-    const name = text.speakers[speaker];
+    const name = missionSpeakerNames[speaker];
     this.root.dataset.speaker = speaker;
-    this.icon.textContent = text.speakerIcons[speaker];
+    this.icon.textContent = missionSpeakerIcons[speaker];
     this.speaker.textContent = name;
     this.announcement.textContent = `${name}. ${value}`;
   }

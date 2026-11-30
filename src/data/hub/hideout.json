@@ -11469,6 +11469,14 @@
   ],
   "neonTexts": [
     {
+      "text": "CHÓR: 3 DNI",
+      "position": { "x": 14.2, "y": 1.6, "z": 14.042 },
+      "size": { "w": 1.46, "h": 0.3 },
+      "yaw": 0,
+      "color": "#ffae1a",
+      "after": "m16-sala-monitorow"
+    },
+    {
       "text": "POLIGON",
       "position": { "x": 39.97, "y": 3.4, "z": -3.5 },
       "size": { "w": 2.6, "h": 0.5 },
@@ -13125,6 +13133,12 @@
     }
   ],
   "decor": [
+    {
+      "model": "lab_briefing_holotable",
+      "position": { "x": 14.2, "y": 0.436, "z": 14.75 },
+      "scale": 0.42,
+      "after": "m16-sala-monitorow"
+    },
     {
       "model": "met_track_segment",
       "position": { "x": -44, "y": -1.6, "z": -4.5 }
