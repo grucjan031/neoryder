@@ -24,7 +24,7 @@ function shelves(k, x, z) {
     detail(k, x + dx, 1, z, 0.09, 2, 0.62, 'trim');
   for (const y of [0.18, 0.8, 1.42]) {
     detail(k, x, y, z, 2.5, 0.07, 0.65, 'trim');
-    for (const dx of [-0.8, -0.12, 0.7])
+    for (const dx of [-0.8, -0.12, 0.7]) {
       detail(
         k,
         x + dx,
@@ -33,8 +33,20 @@ function shelves(k, x, z) {
         0.56,
         0.39,
         0.51,
-        dx < 0 ? 'plaster' : 'plastic',
+        dx < 0 ? 'trim' : 'rubber',
       );
+      for (const side of [-1, 1])
+        detail(
+          k,
+          x + dx,
+          y + 0.24,
+          z + side * 0.265,
+          0.34,
+          0.07,
+          0.02,
+          'neon_green',
+        );
+    }
   }
 }
 
@@ -168,9 +180,7 @@ export function furnish(k, p) {
   for (const z of [22.2, 25, 27.8, 30.6])
     prop('pharmacy_dispenser', -27.28, z, 1);
   prop('reception_counter', -21.8, 26, 1);
-  for (const x of [-19, -16, -13])
-    for (const z of [30, 32.8])
-      prop('sample_fridge', x + (z === 32.8 ? 0.42 : 0), z, 2);
+  for (const x of [-20, -18, -16, -14, -12]) prop('sample_fridge', x, 32.9, 2);
   box(k, -13.6, 1.5, 28.8, 6.8, 3, 0.12, 'glass_clear');
   box(k, -21.9, 1.5, 31.3, 0.12, 3, 5, 'glass_clear');
   box(k, -20.9, 1.1, 28.8, 1.9, 2.2, 0.15, 'med_wall_panel');
@@ -213,7 +223,7 @@ export function furnish(k, p) {
     [3.8, 10],
   ]) {
     prop('operating_table', x, z);
-    prop('surgical_robot', x + 1.8, z, 3);
+    prop('surgical_robot', x + (x < 0 ? -2.2 : 2.1), z, 3);
     for (const dz of [-1.9, 1.9]) prop('med_cart', x, z + dz);
     const tx = x - 1.25;
     detail(k, tx, 0.75, z, 0.6, 1.5, 0.6, 'plaster');
@@ -392,8 +402,6 @@ export function furnish(k, p) {
     prop('info_totem', s * 11, -26);
     prop('waiting_seats', s * 9.8, -17.8, 2);
     prop('waiting_seats', s * 18, -27.3, 1);
-    prop('planter_bio', s * 19.7, -9.45, 0, 4.4);
-    prop('planter_bio', s * 11, -9.45, 1, 4.4);
     for (const [x, z] of [
       [13, -16],
       [20.8, -22.2],

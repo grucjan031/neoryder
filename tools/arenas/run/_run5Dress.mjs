@@ -240,11 +240,15 @@ export function dress(k) {
       size: vec(3, 2, 2),
       cycle: { onS: 3, offS: 2.5 },
     });
-    k.decal('floor_hazard', x, 0.018, z, 3, 2);
+    // Ciągłe pasy zamiast rozciągniętej tekstury decalu.
+    for (const dz of [-1, 1])
+      detail(k, x, 0.008, z + dz, 3, 0.012, 0.14, 'hazard', { walkable: true });
+    for (const dx of [-1.5, 1.5])
+      detail(k, x + dx, 0.008, z, 0.14, 0.012, 2, 'hazard', { walkable: true });
   }
   for (const [id, x, z] of [
     ['chlodnia', -22.6, 32.7],
-    ['serwis', 26, -24],
+    ['serwis', 22.6, -25.4],
   ])
     k.hazards.push({ kind: 'explosive_barrel', id, position: vec(x, 0, z) });
   lights(k);

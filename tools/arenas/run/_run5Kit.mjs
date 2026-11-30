@@ -390,22 +390,56 @@ function rail(k, p, axis, at, a, b) {
         box(k, x, y, z, axis === 'x' ? len : d, h, axis === 'x' ? d : len, m);
   }
 }
+// Zabudowany spód rampy: płyta chodzenia i niechodząca bryła zakopana w posadzce.
+function closedRamp(k, from, to, width, material = 'tread_plate') {
+  const run = Math.hypot(to.x - from.x, to.z - from.z);
+  const cosine = run / Math.hypot(run, to.y - from.y);
+  const ramp = k.p.ramp({ from, to, width, material });
+  const support = k.p.ramp({
+    from: { ...from, y: from.y - 0.4 },
+    to: { ...to, y: to.y - 0.4 },
+    width,
+    material,
+    thickness: Math.max(from.y, to.y) / cosine,
+  });
+  for (const block of support.blocks) block.walkable = false;
+  return ramp;
+}
+// Skośna barierka wzdłuż rampy: poręcz, listwa, drążek i słupki.
+function rampRail(k, axis, at, a, b, y, endY) {
+  const rise = endY - y;
+  const angle = Math.atan2(rise, b - a);
+  const length = Math.hypot(b - a, rise);
+  const piece = (along, h, span, height, depth, mat) =>
+    axis === 'x'
+      ? box(k, along, h, at, span, height, depth, mat, {
+          rotation: vec(0, 0, angle),
+        })
+      : box(k, at, h, along, depth, height, span, mat, {
+          rotation: vec(-angle, 0, 0),
+        });
+  const mid = (y + endY) / 2,
+    c = (a + b) / 2;
+  piece(c, mid + 1.065, length, 0.07, 0.08, 'trim');
+  piece(c, mid + 0.98, length, 0.025, 0.03, 'neon_amber');
+  piece(c, mid + 0.53, length, 0.05, 0.06, 'metal');
+  const n = Math.ceil((b - a) / 2.5);
+  for (let i = 0; i <= n; i++) {
+    const t = 0.04 / (b - a) + ((1 - 0.08 / (b - a)) * i) / n;
+    piece(a + (b - a) * t, y + rise * t + 0.52, 0.08, 1.04, 0.08, 'trim');
+  }
+}
 export function atrium(k, p) {
   for (const s of [-1, 1]) {
     glass(k, 'x', -38, s < 0 ? -28 : 4, s < 0 ? -4 : 28);
     glass(k, 'z', s * 28, -38, -10);
-    k.p.ramp({
-      from: vec(s * 26, 0, -22),
-      to: vec(s * 26, 4.4, -12),
-      width: 3,
-      material: 'tread_plate',
-    });
-    k.p.ramp({
-      from: vec(s * 22, 0, -33),
-      to: vec(s * 12, 4.4, -33),
-      width: 3,
-      material: 'tread_plate',
-    });
+    closedRamp(k, vec(s * 26, 0, -22), vec(s * 26, 4.4, -12), 3);
+    closedRamp(k, vec(s * 22, 0, -33), vec(s * 12, 4.4, -33), 3);
+    for (const x of [s * 26 - 1.55, s * 26 + 1.55])
+      rampRail(k, 'z', x, -22, -12, 0, 4.4);
+    for (const z of [-34.55, -31.45])
+      if (s < 0) rampRail(k, 'x', z, -22, -12, 0, 4.4);
+      else rampRail(k, 'x', z, 12, 22, 4.4, 0);
     rail(k, p, 'z', s * 1.93, -30.92, -12.08);
     rail(k, p, 'x', -11.93, s < 0 ? -24.5 : 2, s < 0 ? -2 : 24.5);
     rail(k, p, 'x', -11.93, s < 0 ? -27.8 : 27.5, s < 0 ? -27.5 : 27.8);
@@ -425,6 +459,11 @@ export function atrium(k, p) {
     R(-12, 12, -35, -31),
   ])
     deck(k, r, 4.4, stone, 0.3);
-  for (const z of [-11, -18, -24, -32])
+  for (const z of [-11, -18, -24, -32]) {
     box(k, 0, 9.8, z, 55.8, 0.4, 1.4, 'metal', { ceiling: true });
+    box(k, 0, 9.58, z, 54, 0.05, 0.1, 'neon_blue', { ceiling: true });
+  }
+  // Wkładki świetlne wzdłuż mostu (bez nowych źródeł światła).
+  for (const x of [-1.7, 1.7])
+    box(k, x, 4.405, -21.5, 0.06, 0.01, 18.6, 'neon_amber', { walkable: true });
 }
