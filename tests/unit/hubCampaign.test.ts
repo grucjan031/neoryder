@@ -83,7 +83,7 @@ it('id misji w polach kampanii istnieją w danych misji', () => {
 it('dane kryjówki mają wpisy dla misji dema i odejścia Tomasza po M14', () => {
   const ids = new Set(collectCampaignMissionIds(layout, texts));
   expect([...ids].sort()).toEqual(
-    [M1, M3, M6, M14, 'm15-kamienna', M16].sort(),
+    [M1, M3, M6, M14, 'm15-kamienna', M16, 'm17-przerwa-w-dostawie'].sort(),
   );
   const react = (mission: string): number =>
     texts.npcs.filter((npc) => npc.reactions?.afterMission?.[mission]).length;
@@ -285,5 +285,31 @@ it('po każdym etapie kampanii rozmowy prowadzą tylko obecni NPC', () => {
           present.has(id),
           `${conversation.id}: ${id} po ${ids[n - 1] ?? 'starcie'}`,
         ).toBe(true);
+  }
+});
+
+it('po M17 włącza szyld, akumulator i kwestie dyżurne Miry i Bajta', () => {
+  const id = 'm17-przerwa-w-dostawie';
+  for (const cleared of [false, true]) {
+    const completed = new Set(cleared ? [M16, id] : [M16]);
+    const hub = applyHubCampaign(layout, completed);
+    expect(hub.neonTexts?.some((n) => n.text === 'BULWAR — ZACIEMNIENIE')).toBe(
+      cleared,
+    );
+    expect(
+      hub.decor?.some(
+        (d) => d.after === id && d.model === 'fus_capacitor_bank',
+      ),
+    ).toBe(cleared);
+    for (const name of ['mira', 'bajt']) {
+      const line = texts.npcs
+        .find((n) => n.id === name)!
+        .campaignLines!.find((c) => c.after === id)!.lines[0]!;
+      expect(
+        applyCampaignTexts(texts, completed)
+          .npcs.find((n) => n.id === name)!
+          .lines.includes(line),
+      ).toBe(cleared);
+    }
   }
 });

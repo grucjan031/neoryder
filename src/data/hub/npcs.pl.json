@@ -46,6 +46,12 @@
       },
       "campaignLines": [
         {
+          "after": "m17-przerwa-w-dostawie",
+          "lines": [
+            "Sprawdź zasilanie ostrza. Na Bulwarze sami musimy sobie świecić."
+          ]
+        },
+        {
           "after": "m06-odlewnia",
           "lines": [
             "Po Odlewni Szron całymi godzinami wpatruje się w tablicę odjazdów. Nawet do warsztatu nie zagląda."
@@ -225,6 +231,12 @@
         }
       },
       "campaignLines": [
+        {
+          "after": "m17-przerwa-w-dostawie",
+          "lines": [
+            "Pod targiem działa przekaźnik. Widzę go nawet na awaryjnym zasilaniu."
+          ]
+        },
         {
           "after": "m01-maszty",
           "lines": [
