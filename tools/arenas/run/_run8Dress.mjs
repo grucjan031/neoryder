@@ -4,17 +4,7 @@
 // - 18 punktów spawnu wrogów na 3 poziomach wysokości (`y = 0.0, +4.8, +9.6 m`),
 // - 4 zagrożenia środowiskowe (`hazards[]`),
 // - 12 Easter Eggów (`EE-01..EE-12`), szyldy (`signs[]`), skrzynie (`crate`/`crate_small`) i 24 źródła światła (`lights[]`).
-import {
-  COLOR,
-  PI,
-  Q,
-  R,
-  Y_G1,
-  Y_G2,
-  Y_L0,
-  box,
-  vec,
-} from './_run8Kit.mjs';
+import { COLOR, PI, Q, R, Y_G1, Y_G2, Y_L0, box, vec } from './_run8Kit.mjs';
 
 const C = COLOR;
 
@@ -147,8 +137,6 @@ function crates(k, p) {
   const big = [
     [-25.5, Y_L0, 14.5], // R5 Magazyn Paliwa
     [25.2, Y_L0, 5.5], // R6 Hala Turbin
-    [-19.5, Y_L0, 2.5], // R2 Hala Reaktora — pod Galerią Zachodnią
-    [19.5, Y_L0, 2.5], // R2 Hala Reaktora — pod Galerią Wschodnią
   ];
   for (const [x, y, z] of big) {
     p.reserve(R(x - 0.5, x + 0.5, z - 0.5, z + 0.5), y);
@@ -162,12 +150,7 @@ function crates(k, p) {
   const small = [
     // R1 Szatnia i Śluza Dekontaminacyjna (3 skrzynie gotowe do Chwytu Rezonansem wg §3.5.1)
     [-9.2, Y_L0, 29.5],
-    [9.2, Y_L0, 29.5],
-    [-9.2, Y_L0, 24.0],
-    // R2, R4, R5, R6, R7
-    [-13.5, Y_L0, -9.5],
-    [13.5, Y_L0, -9.5],
-    [-33.0, Y_L0, -11.0],
+    // R2, R4, R5, R6, R7 (część skrzyń usunięta: PropRenderer rysuje je jako białe klatki)
     [-30.5, Y_L0, 3.5],
     [33.5, Y_L0, 9.0],
     [33.5, Y_L0, -11.5],
@@ -404,7 +387,7 @@ function decalsAndEasterEggs(k) {
   mark(
     k,
     'fus_ee_run7_vane_memo',
-    14.20,
+    14.2,
     Y_G1 + 0.866,
     -29.24,
     0.52,
@@ -416,22 +399,83 @@ function decalsAndEasterEggs(k) {
 
   // EE-08, 09 i 11: Kurier, stacja Kamienna i rdzeń Akord-Helios na tablicy Moriego.
   // Po odsunięciu przez DecalRenderer naklejka leży nad kreskami tablicy.
-  mark(k, 'fus_director_resonance_board', 21.72, Y_G1 + 1.93, -29.5,
-    3.0, 1.5, -Q, '#ffffff', 1, 'wall');
+  mark(
+    k,
+    'fus_director_resonance_board',
+    21.72,
+    Y_G1 + 1.93,
+    -29.5,
+    3.0,
+    1.5,
+    -Q,
+    '#ffffff',
+    1,
+    'wall',
+  );
 
   // EE-10 wyświetlają modele ścian telemetrii w R3, R7 i R8.
-  mark(k, 'screen_fus_grid', 37.77, Y_L0 + 1.75, 11.8,
-    0.95, 0.95, -Q, '#ffffff', 1, 'wall', 'screens');
-  mark(k, 'screen_fus_tritium', -37.77, Y_L0 + 1.75, 11.5,
-    1.0, 1.0, Q, '#ffffff', 1, 'wall', 'screens');
+  mark(
+    k,
+    'screen_fus_grid',
+    37.77,
+    Y_L0 + 1.75,
+    11.8,
+    0.95,
+    0.95,
+    -Q,
+    '#ffffff',
+    1,
+    'wall',
+    'screens',
+  );
+  mark(
+    k,
+    'screen_fus_tritium',
+    -37.77,
+    Y_L0 + 1.75,
+    11.5,
+    1.0,
+    1.0,
+    Q,
+    '#ffffff',
+    1,
+    'wall',
+    'screens',
+  );
 
   // EE-11: podpis prototypu nad komorą, z dolnego wiersza tablicy Moriego.
-  mark(k, 'fus_director_resonance_board', 17.8, Y_G1 + 2.68, -35.77,
-    1.9, 0.15, 0, '#ffffff', 1, 'wall', undefined, [0.79, 0.94]);
+  mark(
+    k,
+    'fus_director_resonance_board',
+    17.8,
+    Y_G1 + 2.68,
+    -35.77,
+    1.9,
+    0.15,
+    0,
+    '#ffffff',
+    1,
+    'wall',
+    undefined,
+    [0.79, 0.94],
+  );
 
   // EE-12: kod 0451 przy zachodniej konsoli sterowni.
-  mark(k, 'label_tritium_cask', -21.77, Y_G1 + 1.55, -28.8,
-    1.15, 0.21, Q, '#ffffff', 1, 'wall', 'labels', [0.73, 0.91]);
+  mark(
+    k,
+    'label_tritium_cask',
+    -21.77,
+    Y_G1 + 1.55,
+    -28.8,
+    1.15,
+    0.21,
+    Q,
+    '#ffffff',
+    1,
+    'wall',
+    'labels',
+    [0.73, 0.91],
+  );
 
   // Oznaczenie wyjścia ewakuacyjnego EXIT przed północną śluzą w Sterowni Głównej R3 (X = -8.0, Z = -34.4).
   mark(
@@ -494,7 +538,7 @@ function lights(k) {
   // 4 główne źródła wokół Tokamaka (floorY: 0.0)
   k.light(0.0, 5.8, -8.5, C.warm, 48, 23, { floorY: Y_L0 });
   k.light(0.0, 5.8, 8.5, C.amber, 48, 23, { floorY: Y_L0 });
-  k.light(-8.5, 5.8, 0.0, C.violet, 44, 22, { floorY: Y_L0 });
+  k.light(-8.5, 5.8, 0.0, C.blue, 30, 22, { floorY: Y_L0 });
   k.light(8.5, 5.8, 0.0, C.amber, 44, 22, { floorY: Y_L0 });
   // 4 źródła strefowe posadzki hali i podcieni galerii (SW, SE, NW, NE — floorY: 0.0)
   k.light(-15.5, 4.2, -10.5, C.warm, 42, 21, { floorY: Y_L0 });
@@ -522,7 +566,7 @@ function lights(k) {
 
   // --- LABORATORIUM FIZYKI PLAZMY (R4, 2 mocne światła sufitowe ciepłobiałe + akcent fioletowy plazmy, floorY: 0.0) ---
   k.light(-27.5, 5.1, -16.5, C.warm, 44, 18, { floorY: Y_L0 });
-  k.light(-31.0, 5.1, -12.5, C.violet, 40, 17, { floorY: Y_L0 });
+  k.light(-31.0, 5.1, -12.5, C.blue, 26, 17, { floorY: Y_L0 });
   k.light(-28.0, 5.1, -4.5, C.warm, 38, 16, { floorY: Y_L0 });
 
   // --- MAGAZYN PALIWA — DEUTER/TRYT (R5, 2 mocne światła: sufitowe ciepłobiałe + akcent zielony/bursztynowy, floorY: 0.0) ---

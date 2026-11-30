@@ -381,20 +381,10 @@ export function controlWindowWall(k, placer, x, y, z, turn = 0) {
     visible: false,
     walkable: false,
   });
-  box(
-    k,
-    x,
-    y + 2.725,
-    z,
-    odd ? 0.16 : 5.0,
-    3.35,
-    odd ? 5.0 : 0.16,
-    MAT_GLASS,
-    {
-      visible: false,
-      walkable: false,
-    },
-  );
+  box(k, x, y + 2.725, z, odd ? 0.16 : 5.0, 3.35, odd ? 5.0 : 0.16, MAT_GLASS, {
+    visible: false,
+    walkable: false,
+  });
 }
 
 /** Odcinki [a, b] z wyciętymi przerwami `gaps` (lista [od, do]). */
@@ -525,6 +515,7 @@ export function rampFlightWithRails(
   alongTo,
   ledMat = 'neon_amber',
   railSides = [-1, 1],
+  closed = false,
 ) {
   const from =
     axis === 'z'
@@ -540,6 +531,19 @@ export function rampFlightWithRails(
     width,
     material: 'tread_plate',
   });
+  if (closed) {
+    // Zabudowany spód: klin zagłębiony pod posadzkę, bez pustki pod biegiem.
+    const run0 = Math.hypot(to.x - from.x, to.z - from.z);
+    const cosine = run0 / Math.hypot(run0, to.y - from.y);
+    const support = k.p.ramp({
+      from: { ...from, y: from.y - 0.4 },
+      to: { ...to, y: to.y - 0.4 },
+      width,
+      material: 'tread_plate',
+      thickness: Math.max(from.y, to.y) / cosine,
+    });
+    for (const block of support.blocks) block.walkable = false;
+  }
   const a0 = Math.min(alongFrom, alongTo) + 0.45;
   const a1 = Math.max(alongFrom, alongTo) - 0.45;
   const run = a1 - a0;

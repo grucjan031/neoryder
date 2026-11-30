@@ -121,8 +121,8 @@ function buildRoomR2(k, p) {
   p.prop('fus_cryopump_unit', 14.8, 14.8, Y_L0, 2);
   p.prop('fus_tritium_cask_pallet', -18.0, 12.2, Y_L0, 0);
   p.prop('fus_tritium_cask_pallet', 18.0, 12.2, Y_L0, 0);
-  p.prop('fus_neutral_beam_injector', -4.6, 14.2, Y_L0, -1);
-  p.prop('fus_neutral_beam_injector', 4.6, 14.2, Y_L0, 1);
+  p.prop('fus_junction_box', -4.6, 14.2, Y_L0, -1);
+  p.prop('fus_junction_box', 4.6, 14.2, Y_L0, 1);
   p.prop('fus_junction_box', -10.2, 16.2, Y_L0, 0);
   p.prop('fus_junction_box', 10.2, 16.2, Y_L0, 0);
   p.prop('res_instrument_trolley', -12.4, 16.4, Y_L0, 0);
@@ -157,8 +157,8 @@ function buildRoomR2(k, p) {
   // --- Skupiska #7 (NW) i #8 (NE) przed Rampami #3/#4 i portalami do R4/R7 (poza spawnami #5 (-8,0,-13) i #6 (8,0,-13)): ---
   p.prop('fus_cryopump_unit', -10.8, -10.2, Y_L0, 0);
   p.prop('fus_cryopump_unit', 10.8, -10.2, Y_L0, 0);
-  p.prop('fus_neutral_beam_injector', -4.2, -13.2, Y_L0, 1);
-  p.prop('fus_neutral_beam_injector', 4.2, -13.2, Y_L0, -1);
+  p.prop('fus_junction_box', -4.2, -13.2, Y_L0, 1);
+  p.prop('fus_junction_box', 4.2, -13.2, Y_L0, -1);
   p.prop('fus_junction_box', -12.2, -15.0, Y_L0, 2);
   p.prop('fus_junction_box', 12.2, -15.0, Y_L0, 2);
   p.prop('fus_catwalk_railing', -11.2, -16.2, Y_L0, 0);
@@ -564,7 +564,6 @@ function buildRoomR8(k, p) {
   // osłaniające kryjówki HS-18, HS-19 i HS-20 i zostawiające pełny promień wokół spawnu #15 (11, 4.8, -26).
   p.prop('res_bookshelf_wall', 11.2, -35.2, Y_G1, 0);
   p.prop('res_decor_shelf', 8.5, -35.3, Y_G1, 0);
-  p.prop('lab_classified_cabinet', 8.2, -32.2, Y_G1, 0);
   p.prop('res_holo_globe_stand', 10.5, -32.2, Y_G1, 0);
   p.prop('bw_implant_showcase', 7.3, -26.2, Y_G1, 1);
   p.prop('fus_junction_box', 6.85, -33.6, Y_G1, 1);

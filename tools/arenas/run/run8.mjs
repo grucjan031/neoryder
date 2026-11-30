@@ -119,10 +119,42 @@ function structure(k, placer) {
     Y_G1 - 0.5,
     false,
   );
-  cofferedCeilingSlab(k, ROOMS.R4, Y_R4_CEIL, MAT_CEIL, SLAB, Y_L0 - 0.5, false);
-  cofferedCeilingSlab(k, ROOMS.R5, Y_R5_CEIL, MAT_CEIL, SLAB, Y_L0 - 0.5, false);
-  cofferedCeilingSlab(k, ROOMS.R6, Y_R6_CEIL, MAT_CEIL, SLAB, Y_L0 - 0.5, false);
-  cofferedCeilingSlab(k, ROOMS.R7, Y_R7_CEIL, MAT_CEIL, SLAB, Y_L0 - 0.5, false);
+  cofferedCeilingSlab(
+    k,
+    ROOMS.R4,
+    Y_R4_CEIL,
+    MAT_CEIL,
+    SLAB,
+    Y_L0 - 0.5,
+    false,
+  );
+  cofferedCeilingSlab(
+    k,
+    ROOMS.R5,
+    Y_R5_CEIL,
+    MAT_CEIL,
+    SLAB,
+    Y_L0 - 0.5,
+    false,
+  );
+  cofferedCeilingSlab(
+    k,
+    ROOMS.R6,
+    Y_R6_CEIL,
+    MAT_CEIL,
+    SLAB,
+    Y_L0 - 0.5,
+    false,
+  );
+  cofferedCeilingSlab(
+    k,
+    ROOMS.R7,
+    Y_R7_CEIL,
+    MAT_CEIL,
+    SLAB,
+    Y_L0 - 0.5,
+    false,
+  );
   cofferedCeilingSlab(
     k,
     ROOMS.R8,
@@ -297,7 +329,8 @@ function circulation(k, placer) {
     Y_G1,
     -16.0,
     'neon_amber',
-    [-1],
+    [-1, 1],
+    true,
   );
   placer.reserve(R(-16.2, -5.8, 18.2, 21.8), Y_L0);
   placer.reserve(R(-16.4, -15.6, 18.2, 21.8), Y_G1);
@@ -313,7 +346,8 @@ function circulation(k, placer) {
     Y_G1,
     16.0,
     'neon_amber',
-    [-1],
+    [-1, 1],
+    true,
   );
   placer.reserve(R(5.8, 16.2, 18.2, 21.8), Y_L0);
   placer.reserve(R(15.6, 16.4, 18.2, 21.8), Y_G1);
@@ -330,6 +364,7 @@ function circulation(k, placer) {
     -18.0,
     'neon_amber',
     [-1, 1],
+    true,
   );
   placer.reserve(R(-17.8, -14.6, -18.2, -7.8), Y_L0);
   placer.reserve(R(-17.8, -14.6, -18.4, -17.6), Y_G1);
@@ -346,6 +381,7 @@ function circulation(k, placer) {
     -18.0,
     'neon_amber',
     [-1, 1],
+    true,
   );
   placer.reserve(R(14.6, 17.8, -18.2, -7.8), Y_L0);
   placer.reserve(R(14.6, 17.8, -18.4, -17.6), Y_G1);

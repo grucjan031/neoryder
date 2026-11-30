@@ -4390,6 +4390,25 @@
       "walkable": true
     },
     {
+      "material": "tread_plate",
+      "position": {
+        "x": -12.152,
+        "y": -0.40000000000000013,
+        "z": 20
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": -0.44751997515716985
+      },
+      "size": {
+        "x": 11.092339699089637,
+        "y": 5.324323055563026,
+        "z": 3.2
+      },
+      "walkable": false
+    },
+    {
       "material": "trim",
       "position": {
         "x": -10.956726893241523,
@@ -4447,6 +4466,63 @@
       "walkable": false
     },
     {
+      "material": "trim",
+      "position": {
+        "x": -10.956726893241523,
+        "y": 2.490152305746827,
+        "z": 21.7
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": -0.44751997515716985
+      },
+      "size": {
+        "x": 10.094029126171572,
+        "y": 0.22,
+        "z": 0.14
+      },
+      "walkable": false
+    },
+    {
+      "material": "neon_amber",
+      "position": {
+        "x": -10.904799165131351,
+        "y": 2.59833507264302,
+        "z": 21.685
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": -0.44751997515716985
+      },
+      "size": {
+        "x": 10.094029126171572,
+        "y": 0.03,
+        "z": 0.08
+      },
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -10.593232796470314,
+        "y": 3.247431674020177,
+        "z": 21.7
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": -0.44751997515716985
+      },
+      "size": {
+        "x": 10.094029126171572,
+        "y": 0.08,
+        "z": 0.08
+      },
+      "walkable": false
+    },
+    {
       "material": "tread_plate",
       "position": {
         "x": 11.086546213516954,
@@ -4464,6 +4540,25 @@
         "z": 3.2
       },
       "walkable": true
+    },
+    {
+      "material": "tread_plate",
+      "position": {
+        "x": 12.152,
+        "y": -0.40000000000000013,
+        "z": 20
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0.44751997515716985
+      },
+      "size": {
+        "x": 11.092339699089637,
+        "y": 5.324323055563026,
+        "z": 3.2
+      },
+      "walkable": false
     },
     {
       "material": "trim",
@@ -4523,6 +4618,63 @@
       "walkable": false
     },
     {
+      "material": "trim",
+      "position": {
+        "x": 10.956726893241523,
+        "y": 2.490152305746827,
+        "z": 21.7
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0.44751997515716985
+      },
+      "size": {
+        "x": 10.094029126171572,
+        "y": 0.22,
+        "z": 0.14
+      },
+      "walkable": false
+    },
+    {
+      "material": "neon_amber",
+      "position": {
+        "x": 10.904799165131351,
+        "y": 2.59833507264302,
+        "z": 21.685
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0.44751997515716985
+      },
+      "size": {
+        "x": 10.094029126171572,
+        "y": 0.03,
+        "z": 0.08
+      },
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 10.593232796470314,
+        "y": 3.247431674020177,
+        "z": 21.7
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0.44751997515716985
+      },
+      "size": {
+        "x": 10.094029126171572,
+        "y": 0.08,
+        "z": 0.08
+      },
+      "walkable": false
+    },
+    {
       "material": "tread_plate",
       "position": {
         "x": -16.2,
@@ -4540,6 +4692,25 @@
         "z": 11.092339699089637
       },
       "walkable": true
+    },
+    {
+      "material": "tread_plate",
+      "position": {
+        "x": -16.2,
+        "y": -0.40000000000000013,
+        "z": -14.152
+      },
+      "rotation": {
+        "x": 0.44751997515716985,
+        "y": 0,
+        "z": 0
+      },
+      "size": {
+        "x": 2.8,
+        "y": 5.324323055563026,
+        "z": 11.092339699089637
+      },
+      "walkable": false
     },
     {
       "material": "trim",
@@ -4673,6 +4844,25 @@
         "z": 11.092339699089637
       },
       "walkable": true
+    },
+    {
+      "material": "tread_plate",
+      "position": {
+        "x": 16.2,
+        "y": -0.40000000000000013,
+        "z": -14.152
+      },
+      "rotation": {
+        "x": 0.44751997515716985,
+        "y": 0,
+        "z": 0
+      },
+      "size": {
+        "x": 2.8,
+        "y": 5.324323055563026,
+        "z": 11.092339699089637
+      },
+      "walkable": false
     },
     {
       "material": "trim",
@@ -6876,10 +7066,10 @@
     {
       "instance": true,
       "material": "metal",
-      "model": "fus_neutral_beam_injector",
+      "model": "fus_junction_box",
       "position": {
         "x": -4.6,
-        "y": 0.925,
+        "y": 0.575,
         "z": 14.2
       },
       "rotation": {
@@ -6888,18 +7078,18 @@
         "z": 0
       },
       "size": {
-        "x": 4.8,
-        "y": 1.85,
-        "z": 1.6
+        "x": 1.6,
+        "y": 1.15,
+        "z": 0.85
       }
     },
     {
       "instance": true,
       "material": "metal",
-      "model": "fus_neutral_beam_injector",
+      "model": "fus_junction_box",
       "position": {
         "x": 4.6,
-        "y": 0.925,
+        "y": 0.575,
         "z": 14.2
       },
       "rotation": {
@@ -6908,9 +7098,9 @@
         "z": 0
       },
       "size": {
-        "x": 4.8,
-        "y": 1.85,
-        "z": 1.6
+        "x": 1.6,
+        "y": 1.15,
+        "z": 0.85
       }
     },
     {
@@ -7411,10 +7601,10 @@
     {
       "instance": true,
       "material": "metal",
-      "model": "fus_neutral_beam_injector",
+      "model": "fus_junction_box",
       "position": {
         "x": -4.2,
-        "y": 0.925,
+        "y": 0.575,
         "z": -13.2
       },
       "rotation": {
@@ -7423,18 +7613,18 @@
         "z": 0
       },
       "size": {
-        "x": 4.8,
-        "y": 1.85,
-        "z": 1.6
+        "x": 1.6,
+        "y": 1.15,
+        "z": 0.85
       }
     },
     {
       "instance": true,
       "material": "metal",
-      "model": "fus_neutral_beam_injector",
+      "model": "fus_junction_box",
       "position": {
         "x": 4.2,
-        "y": 0.925,
+        "y": 0.575,
         "z": -13.2
       },
       "rotation": {
@@ -7443,9 +7633,9 @@
         "z": 0
       },
       "size": {
-        "x": 4.8,
-        "y": 1.85,
-        "z": 1.6
+        "x": 1.6,
+        "y": 1.15,
+        "z": 0.85
       }
     },
     {
@@ -10698,21 +10888,6 @@
     {
       "instance": true,
       "material": "metal",
-      "model": "lab_classified_cabinet",
-      "position": {
-        "x": 8.2,
-        "y": 5.9,
-        "z": -32.2
-      },
-      "size": {
-        "x": 1.6,
-        "y": 2.2,
-        "z": 0.85
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
       "model": "res_holo_globe_stand",
       "position": {
         "x": 10.5,
@@ -10945,102 +11120,11 @@
       }
     },
     {
-      "model": "crate",
-      "position": {
-        "x": -19.5,
-        "y": 0.5,
-        "z": 2.5
-      },
-      "size": {
-        "x": 1,
-        "y": 1,
-        "z": 1
-      }
-    },
-    {
-      "model": "crate",
-      "position": {
-        "x": 19.5,
-        "y": 0.5,
-        "z": 2.5
-      },
-      "size": {
-        "x": 1,
-        "y": 1,
-        "z": 1
-      }
-    },
-    {
       "model": "crate_small",
       "position": {
         "x": -9.2,
         "y": 0.25,
         "z": 29.5
-      },
-      "size": {
-        "x": 0.5,
-        "y": 0.5,
-        "z": 0.5
-      }
-    },
-    {
-      "model": "crate_small",
-      "position": {
-        "x": 9.2,
-        "y": 0.25,
-        "z": 29.5
-      },
-      "size": {
-        "x": 0.5,
-        "y": 0.5,
-        "z": 0.5
-      }
-    },
-    {
-      "model": "crate_small",
-      "position": {
-        "x": -9.2,
-        "y": 0.25,
-        "z": 24
-      },
-      "size": {
-        "x": 0.5,
-        "y": 0.5,
-        "z": 0.5
-      }
-    },
-    {
-      "model": "crate_small",
-      "position": {
-        "x": -13.5,
-        "y": 0.25,
-        "z": -9.5
-      },
-      "size": {
-        "x": 0.5,
-        "y": 0.5,
-        "z": 0.5
-      }
-    },
-    {
-      "model": "crate_small",
-      "position": {
-        "x": 13.5,
-        "y": 0.25,
-        "z": -9.5
-      },
-      "size": {
-        "x": 0.5,
-        "y": 0.5,
-        "z": 0.5
-      }
-    },
-    {
-      "model": "crate_small",
-      "position": {
-        "x": -33,
-        "y": 0.25,
-        "z": -11
       },
       "size": {
         "x": 0.5,
@@ -13663,9 +13747,9 @@
       "range": 23
     },
     {
-      "color": "#8a5cff",
+      "color": "#3d7bff",
       "floorY": 0,
-      "intensity": 44,
+      "intensity": 30,
       "position": {
         "x": -8.5,
         "y": 5.8,
@@ -13840,9 +13924,9 @@
       "range": 18
     },
     {
-      "color": "#8a5cff",
+      "color": "#3d7bff",
       "floorY": 0,
-      "intensity": 40,
+      "intensity": 26,
       "position": {
         "x": -31,
         "y": 5.1,
