@@ -39,7 +39,7 @@ function prop(k, model, x, z, y = 0, turn = 0, opts = {}) {
 function crates(k, model, positions) {
   const s = model === 'crate' ? 1 : 0.5;
   for (const [x, z] of positions)
-    k.arena.block({ position: vec(x, s / 2, z), size: vec(s, s, s), model });
+    box(k, x, s / 2, z, s, s, s, 'container_graphite', { model });
 }
 
 function lamp(
@@ -54,12 +54,23 @@ function lamp(
   flicker,
 ) {
   const y = underside - 0.45;
+  const lowCeiling = underside - floorY < 3.4;
   k.deco('wh_ceiling_lamp', x, y, z);
-  k.light(x, y, z, color, intensity, range, {
-    floorY,
-    cone: y - floorY < 2.8,
-    ...(flicker ? { flicker } : {}),
-  });
+  // Keep the source below the housing, away from the ceiling's specular hotspot.
+  k.light(
+    x,
+    y - 0.35,
+    z,
+    color,
+    intensity * (lowCeiling ? 0.22 : 0.55),
+    range,
+    {
+      floorY,
+      cone: false,
+      groundGlow: false,
+      ...(flicker ? { flicker } : {}),
+    },
+  );
 }
 
 function mark(k, texture, x, z, w, h, yaw = 0, tint = COLOR.warm, y = 0) {
@@ -82,7 +93,24 @@ function roof(k, rect, h, material = 'metal') {
   k.solid(rect, h, h + 0.4, material, { ceiling: true });
 }
 
-// Openings use [start, end, sill, head, fill]. A glass opening has a sill and
+// Bury the underside below the floor; the uphill end stays inside its landing.
+function closedRamp(k, from, to, width, material = 'tread_plate') {
+  const run = Math.hypot(to.x - from.x, to.z - from.z);
+  const cosine = run / Math.hypot(run, to.y - from.y);
+  // The thin walking plate keeps the navigation footprint at the actual ends.
+  const ramp = k.ramp(from, to, width, material);
+  const support = k.p.ramp({
+    from: { ...from, y: from.y - 0.4 },
+    to: { ...to, y: to.y - 0.4 },
+    width,
+    material,
+    thickness: Math.max(from.y, to.y) / cosine,
+  });
+  for (const block of support.blocks) block.walkable = false;
+  return ramp;
+}
+
+// Openings use [start, end, sill, head, fill]. A glazed opening has a sill and
 // a transparent pane. Door posts stand outside the clear opening.
 function wall(
   k,
@@ -174,12 +202,12 @@ function security(k) {
   wall(k, 'x', 30.5, -25, -6, 5.2, 'tiles_wall', [[-17, -13, 0, 3]], 1);
   wall(k, 'z', -24.5, 14, 30, 5.2, 'tiles_wall', [], 1);
   wall(k, 'z', -6, 14.25, 30, 7, 'machine', [[18, 22, 0, 2.65]]);
-  wall(k, 'x', 14, -24, -8.25, 5.4, 'tiles_wall', [
+  wall(k, 'x', 14, -24, -8.25, 6.4, 'tiles_wall', [
     [-18, -14, 0, 3.4],
-    [-12.7, -8.9, 3.45, 4.86, 'glass'],
+    [-12.7, -8.9, 3.45, 4.86, 'glass_clear'],
   ]);
   prop(k, 'build_site_office', -9.65, 15.8, 0, 0, { walkable: true });
-  k.ramp(vec(-8, 0, 28.5), vec(-8, 2.591, 22.5), 3, 'tread_plate');
+  closedRamp(k, vec(-8, 0, 28.5), vec(-8, 2.591, 22.5), 3);
   k.ground(R(-9.5, -6.5, 17.019, 22.5), 2.591, 'steel_grating', {
     thickness: 0.16,
   });
@@ -212,13 +240,18 @@ function security(k) {
   k.holo('holo_kurogane', -11.5, 1.45, 21.5, 1.8, 1.8, 0, COLOR.amber);
   k.light(-23.8, 1.78, 22.8, COLOR.blue, 10, 5, { groundGlow: false });
   k.neon('warsztat', -16, 4.05, 14.27, 2.6, 0.85, 0, COLOR.green, 0);
-  k.neon('arrow', -6.27, 3.24, 20, 1.45, 0.65, -quarter, COLOR.blue, 0);
   lamp(k, -15.45, 4.96, 23.8, COLOR.warm, 28, 13);
   lamp(k, -15, 4.96, 28.6, COLOR.amber, 22, 11, 0, {
     pattern: 'pulse',
     periodS: 2,
   });
-  lamp(k, -10.6, 5.2, 16.3, COLOR.blue, 18, 10, 2.591);
+  // A flush task strip keeps the low observation landing free of hanging lamps.
+  box(k, -10.6, 5.08, 16.3, 1.2, 0.08, 0.16, 'light_panel');
+  k.light(-10.6, 4.9, 16.3, COLOR.amber, 3, 5, {
+    floorY: 2.591,
+    cone: false,
+    groundGlow: false,
+  });
   lamp(k, -16, 5.2, 15.2, COLOR.green, 16, 9);
   for (const x of [-18.1, -12.85])
     mark(k, 'floor_lane_line', x, 24.25, 9, 0.5, quarter, COLOR.amber);
@@ -255,11 +288,14 @@ function power(k) {
   roof(k, servers, 7);
   wall(k, 'x', 30.5, -6, 13, 7, 'machine', [], 1);
   wall(k, 'z', 12.5, 14, 30, 7, 'smog_soot_wall', [], 1);
-  k.deck(R(5.5, 12, 22, 30), 1.6, 'tread_plate');
-  k.ramp(vec(1.5, 0, 24), vec(5.5, 1.6, 24), 3, 'tread_plate');
+  k.deck(R(6.3, 12, 22, 30), 1.6, 'tread_plate');
+  closedRamp(k, vec(1.5, 0, 24), vec(6.3, 1.6, 24), 3);
+  for (const z of [22.56, 25.44]) rail(k, 'x', z, 1.5, 6.3, 0, 1.6);
+  rail(k, 'x', 22.06, 6.35, 7.96, 1.6);
+  rail(k, 'z', 6.35, 25.5, 29.7, 1.6);
   prop(k, 'power_transformer', 8.7, 27.45, 1.6);
-  rail(k, 'x', 25.26, 5.75, 11.68, 1.6);
-  k.ramp(vec(9.75, 1.6, 22), vec(9.75, 3.2, 18), 3.5, 'tread_plate');
+  rail(k, 'x', 25.44, 6.3, 11.68, 1.6);
+  closedRamp(k, vec(9.75, 1.6, 22), vec(9.75, 3.2, 18), 3.5);
   rail(k, 'z', 8.05, 18, 22, 3.2, 1.6);
   k.ground(R(7.8, 11.7, 15.6, 18), 3.2, 'steel_grating');
   for (const z of [16, 17.7]) {
@@ -267,10 +303,10 @@ function power(k) {
     box(k, 8.05, 1.3, z, 0.2, 2.6, 0.2, 'metal');
   }
   k.ramp(vec(9.75, 3.2, 15.6), vec(9.75, 3.6, 14), 3.5, 'tread_plate');
-  rail(k, 'z', 7.88, 15.65, 17.9, 3.2);
-  for (const x of [-2, 2])
-    for (const z of [18.3, 19.7, x < 0 ? 24.5 : 27.2])
-      prop(k, 'wh_server_rack', x, z, 0, x === 2 && z === 19.7 ? -1 : 1);
+  rail(k, 'z', 8.05, 15.6, 18, 3.2);
+  for (const x of [-1.4, 1.8])
+    for (const z of [18.3, x < 0 ? 21.2 : 20.8, x < 0 ? 26.6 : 27.2])
+      prop(k, 'wh_server_rack', x, z, 0, 1);
   for (const x of [-3.8, 0.2]) prop(k, 'city_generator', x, 28.8);
   k.deco('wh_wall_terminal', 11.99, 4.2, 16.7, -quarter);
   for (const z of [19.5, 25.8]) k.deco('city_ac_unit', -5.74, 3.8, z, quarter);
@@ -304,12 +340,12 @@ function power(k) {
   }
   for (const [x, z, height] of [
     [3.38, 18.68, 2.5],
-    [5.72, 21.82, 1.12],
+    [5.72, 21.82, 2.5],
   ]) {
     box(k, x, height / 2, z, 0.22, height, 0.22, 'machine');
     box(k, x, height - 0.16, z, 0.24, 0.13, 0.24, 'neon_violet');
   }
-  k.light(3.38, 2.34, 18.81, COLOR.violet, 18, 8, {
+  k.light(3.38, 2.34, 18.81, COLOR.violet, 5, 5, {
     cone: false,
     groundGlow: false,
     flicker: { pattern: 'buzz', strength: 0.22 },
@@ -332,11 +368,18 @@ function calibration(k) {
   ])
     floor(k, rect, 'turbine_hall_floor');
   floor(k, R(-19, -13, -2, 0), 'steel_grating');
-  roof(k, workshop, 5.4);
-  wall(k, 'z', -24.5, -8, 14, 5.4, 'tiles_wall', [], 1);
-  wall(k, 'x', -8.5, -25, -8, 5.4, 'corrugated', [], 1);
-  k.ground(R(-13, -8, -8, 3), 3, 'steel_grating');
-  k.ramp(vec(-22, 0, -6.4), vec(-15, 3, -6.4), 2.8, 'tread_plate');
+  roof(k, workshop, 6.4);
+  wall(k, 'z', -24.5, -8, 14, 6.4, 'tiles_wall', [], 1);
+  wall(k, 'x', -8.5, -25, -8, 6.4, 'corrugated', [], 1);
+  for (const rect of [
+    R(-13, -8, -8, -7),
+    R(-13, -8.3, -7, -3),
+    R(-13, -8, -3, 3),
+  ])
+    k.ground(rect, 3, 'steel_grating');
+  closedRamp(k, vec(-22, 0, -6.4), vec(-15, 3, -6.4), 2.8);
+  rail(k, 'x', -5.04, -22, -15, 0, 3);
+  rail(k, 'x', -5.04, -15, -13, 3);
   k.ground(R(-15, -13, -7.8, -5), 3, 'steel_grating');
   for (const [x, z] of [
     [-12.75, -7.65],
@@ -390,13 +433,13 @@ function calibration(k) {
   ]);
   k.fx('sparks', -18.45, 0.8, -1, 0.8);
   k.fx('steam', -22.2, 3.95, 11.8, 0.8);
-  lamp(k, -16, 5.4, 7, COLOR.warm, 34, 14);
-  lamp(k, -16, 5.4, -4, COLOR.warm, 34, 14);
-  lamp(k, -16, 5.4, -1, COLOR.amber, 22, 10, 0, {
+  lamp(k, -16, 6.4, 7, COLOR.warm, 26, 12);
+  lamp(k, -16, 6.4, -4, COLOR.warm, 26, 12);
+  lamp(k, -16, 6.4, -1, COLOR.amber, 18, 9, 0, {
     pattern: 'pulse',
     periodS: 1.8,
   });
-  k.light(-10.5, 4.47, -7.81, COLOR.blue, 18, 10, { floorY: 3 });
+  lamp(k, -10.5, 6.4, -5.5, COLOR.amber, 12, 7, 3);
   for (const z of [-3.2, 1.25])
     mark(k, 'floor_hazard', -16, z, 5.2, 0.7, 0, COLOR.amber);
   for (const z of [8.7, 12.1])
@@ -412,10 +455,10 @@ function hallGalleries(k) {
   const deck = (rect) =>
     k.ground(rect, 3.6, 'steel_grating', { thickness: 0.3 });
   // Leave a notch for the transition from the lower workshop gallery.
-  deck(R(-8, -4, -13, -6.75));
-  deck(R(-6, -4, -6.75, -3.25));
-  deck(R(-8, -4, -3.25, 6));
-  k.ramp(vec(-8, 3, -5), vec(-6, 3.6, -5), 3.5, 'tread_plate');
+  deck(R(-8, -4, -13, -7));
+  deck(R(-5.8, -4, -7, -3));
+  deck(R(-8, -4, -3, 6));
+  closedRamp(k, vec(-8.3, 3, -5), vec(-5.8, 3.6, -5), 4);
   deck(R(24, 28, -13, 10));
   deck(R(8, 28, 10, 14));
   for (const x of [-6, 26]) {
@@ -638,7 +681,7 @@ function foremanBooth(k) {
     -34.6,
     6.6,
     'machine',
-    [[-37.4, -35.2, 4.5, 5.8, 'glass']],
+    [[-37.4, -35.2, 4.5, 5.8, 'glass_clear']],
     0.3,
     top,
   );
@@ -656,12 +699,15 @@ function foremanBooth(k) {
   );
   k.solid(R(-8, -4.5, -38, -34.6), 6.6, 6.8, 'machine');
   box(k, -6.6, top + 0.4, -37.55, 2.6, 0.8, 0.8, 'machine');
-  for (const x of [-7.4, -6.6, -5.8])
-    box(k, x, top + 1.0, -37.75, 0.62, 0.4, 0.06, 'neon_blue');
+  for (const x of [-7.4, -6.6, -5.8]) {
+    box(k, x, top + 0.84, -37.65, 0.12, 0.16, 0.12, 'metal');
+    box(k, x, top + 1.12, -37.65, 0.68, 0.44, 0.12, 'machine');
+    box(k, x, top + 1.12, -37.58, 0.56, 0.32, 0.02, 'light_panel');
+  }
   box(k, -5.3, top + 0.25, -36.4, 0.5, 0.5, 0.5, 'plastic');
   k.deco('wh_wall_terminal', -8, 4.9, -36.3, quarter);
   lamp(k, -6.2, 6.6, -36.2, COLOR.warm, 20, 8, top);
-  lamp(k, -5.5, 3.3, -35.5, COLOR.amber, 22, 10);
+  lamp(k, -5.5, 3.3, -35.5, COLOR.amber, 8, 5);
   mark(k, 'floor_hazard', -6.2, -23.8, 3.4, 0.7, 0, COLOR.amber);
   mark(k, 'floor_lane_line', -6.2, -26.8, 4.5, 0.4, quarter, COLOR.amber);
 }
@@ -681,8 +727,8 @@ function sortingLine(k) {
   box(k, 6.5, 0.45, -34.4, 0.1, 0.9, 1, 'hazard');
   prop(k, 'wh_weapon_case_stack', 7.2, -28, 0, 0);
   prop(k, 'wh_weapon_case_stack', 7.3, -34.4, 0, 0);
-  postLamp(k, 0.4, -31.2, 3.3, COLOR.warm, 26, 10);
-  postLamp(k, 4.6, -31.2, 3.3, COLOR.amber, 22, 9);
+  postLamp(k, 0.4, -29.4, 3.3, COLOR.warm, 14, 7);
+  postLamp(k, 4.6, -29.4, 3.3, COLOR.amber, 12, 7);
   prop(k, 'city_barrier', 8.3, -31, 0, 0);
   prop(k, 'city_barrier', 11.7, -31, 0, 0);
   mark(k, 'floor_hazard', 1.6, -26.7, 4.4, 0.6, 0, COLOR.amber);
@@ -738,25 +784,31 @@ function depositCage(k) {
   prop(k, 'wh_weapon_case_stack', 15.85, -36.9, 0, 1);
   prop(k, 'wh_workbench_weapons', 16.05, -33.1, 0, 1);
   k.arena.block({
-    position: vec(15.85, 0.5, -35.2),
+    position: vec(17.4, 0.5, -33.1),
     size: vec(1, 1, 1),
     model: 'crate',
+    material: 'container_graphite',
   });
   k.arena.block({
-    position: vec(16.62, 0.25, -34.7),
+    position: vec(17.4, 1.25, -33.1),
     size: vec(0.5, 0.5, 0.5),
     model: 'crate_small',
+    material: 'container_graphite',
   });
-  lamp(k, 16.6, 2.6, -34.8, COLOR.amber, 22, 8);
+  box(k, 16.6, 2.58, -34.8, 1.1, 0.06, 0.16, 'light_panel');
+  k.light(16.6, 2.4, -34.8, COLOR.amber, 3, 5, {
+    cone: false,
+    groundGlow: false,
+  });
   mark(k, 'floor_pallet_bay', 16.6, -34.8, 3, 5.4, 0, COLOR.amber);
   mark(k, 'floor_stop', 16.8, -30.6, 3.2, 0.8, 0, COLOR.amber);
 }
 
 // Container canyon between a two-high stack and the trailer.
 function containerYard(k) {
-  prop(k, 'port_container_20_olive', 21.4, -34.9, 0, 1);
-  prop(k, 'port_container_20_graphite', 21.4, -28.8, 0, 1);
-  prop(k, 'port_container_20_ochre', 21.4, -34.9, 2.591, 1);
+  prop(k, 'port_container_20_olive', 20, -34.9, 0, 1);
+  prop(k, 'port_container_20_graphite', 20, -28.8, 0, 1);
+  prop(k, 'port_container_20_ochre', 20, -34.9, 2.591, 1);
   lamp(k, 23.8, 11.38, -31, COLOR.warm, 40, 20);
   mark(k, 'floor_lane_line', 23.9, -31.5, 11, 0.5, quarter, COLOR.amber);
   mark(k, 'floor_hazard', 23.9, -25.3, 2.4, 0.6, 0, COLOR.amber);
@@ -769,6 +821,7 @@ function trailerBay(k) {
     z0 = -37.6,
     z1 = -27;
   k.ground(R(x0, x1, z0, z1), 1.2, 'tread_plate', { thickness: 0.2 });
+  k.solid(R(x0, x1, z0, z1), 0, 1, 'container_graphite');
   box(k, 26.4, 0.85, -32.3, 0.3, 0.35, 10.6, 'machine');
   for (const x of [25.05, 27.75])
     for (const z of [-29.5, -30.8]) box(k, x, 0.5, z, 0.3, 1, 1, 'rubber');
@@ -783,19 +836,23 @@ function trailerBay(k) {
   k.solid(R(x0, x1, z1 - 0.12, z1), 3.38, 3.5, 'hazard');
   k.ramp(vec(26.4, 0, -23.6), vec(26.4, 1.2, z1), 2.2, 'tread_plate');
   prop(k, 'wh_weapon_case_stack', 26.4, -36.6, 1.2, 1);
-  prop(k, 'wh_weapon_case_stack', 26.4, -34.8, 1.2, 1);
-  box(k, 26.4, 1.45, -32.8, 0.5, 0.5, 0.5, 'container_ochre');
-  lamp(k, 26.4, 3.5, -31.5, COLOR.warm, 22, 8, 1.2);
+  box(k, 27.15, 1.45, -35.1, 0.5, 0.5, 0.5, 'container_ochre');
+  box(k, 26.4, 3.43, -31.5, 1.1, 0.08, 0.16, 'light_panel');
+  k.light(26.4, 3.25, -31.5, COLOR.amber, 1.5, 4, {
+    floorY: 1.2,
+    cone: false,
+    groundGlow: false,
+  });
   for (const z of [-36.5, -32, -28.5])
     box(k, 25.14, 3.0, z, 0.08, 0.14, 0.3, 'neon_amber');
-  k.light(25.0, 3.0, -32, COLOR.amber, 16, 8, { groundGlow: false });
-  mark(k, 'floor_stop', 26.4, -22.6, 2.4, 0.7, 0, COLOR.amber);
+  mark(k, 'floor_stop', 23.7, -24, 1.8, 0.7, 0, COLOR.amber);
   mark(k, 'oil_stain', 26.4, -24.6, 2.4, 1.6);
 }
 
 // Scissor lift raised to 1.6 m with a pallet on top, reached by a ramp.
 function scissorLift(k) {
   k.ramp(vec(10.6, 0, -28.1), vec(15, 1.6, -28.1), 2, 'tread_plate');
+  for (const z of [-29.06, -27.14]) rail(k, 'x', z, 10.6, 15, 0, 1.6);
   k.ground(R(15, 18.2, -29.2, -27), 1.6, 'tread_plate', { thickness: 0.2 });
   box(k, 16.6, 0.125, -28.1, 2.8, 0.25, 2.1, 'machine');
   for (const z of [-28.95, -27.25]) {
@@ -823,7 +880,7 @@ function scissorLift(k) {
 // A rack frame leans on a crate stack; its load is strewn across the floor.
 function spilledRack(k) {
   for (const [z, mat, h, d] of [
-    [-24.0, 'hivis', 0.12, 1.2],
+    [-24.0, 'container_graphite', 0.12, 1.2],
     [-24.8, 'metal', 0.1, 0.1],
     [-23.2, 'metal', 0.1, 0.1],
   ])
@@ -837,6 +894,7 @@ function spilledRack(k) {
       position: vec(20, y, z),
       size: vec(1, 1, 1),
       model: 'crate',
+      material: 'container_graphite',
     });
   crates(k, 'crate_small', [
     [16.1, -23.2],
@@ -855,15 +913,15 @@ function spilledRack(k) {
 
 // Forklift charging stalls under the east gallery, nose to the lanes.
 function chargingStation(k) {
-  for (const z of [-3.8, -1.4, 1]) {
-    prop(k, 'wh_forklift', 26, z, 0, 2);
+  for (const z of [1.8, 6.2]) {
+    prop(k, 'wh_forklift', 26.8, z, 0, 1);
     box(k, 27.75, 0.7, z, 0.3, 1.4, 0.4, 'machine');
     box(k, 27.75, 1.5, z, 0.32, 0.18, 0.26, 'neon_amber');
-    mark(k, 'floor_pallet_bay', 25.9, z, 3.3, 1.7, 0, COLOR.amber);
+    mark(k, 'floor_pallet_bay', 26.8, z, 1.7, 3.3, 0, COLOR.amber);
   }
-  k.light(27.2, 1.7, -2.6, COLOR.amber, 16, 7, { groundGlow: false });
-  k.light(27.2, 1.7, 1, COLOR.amber, 16, 7, { groundGlow: false });
-  mark(k, 'floor_stop', 22.7, -1.4, 0.8, 5.6, 0, COLOR.amber);
+  k.light(27.2, 1.7, 1.8, COLOR.amber, 3, 4, { groundGlow: false });
+  k.light(27.2, 1.7, 6.2, COLOR.amber, 3, 4, { groundGlow: false });
+  mark(k, 'floor_stop', 24.7, 4, 3.2, 0.8, quarter, COLOR.amber);
 }
 
 function northYard(k) {
@@ -898,8 +956,8 @@ function dispatch(k) {
   wall(k, 'z', 28.5, 12, 14, 12.5, 'corrugated', [], 1);
   wall(k, 'z', -8.5, -38, -8.25, 12.5, 'corrugated', [], 1);
   wall(k, 'z', -8, -8.25, 14, 12.5, 'corrugated', [
-    [-7, -3, 2.68, 5.4],
-    [-2, 1.65, 3.25, 5.05, 'glass'],
+    [-7, -3, 2.68, 6.2],
+    [-2, 1.25, 3.25, 5.05, 'glass_clear'],
     [2, 7, 0, 3.45],
   ]);
   wall(k, 'x', 14, -8, 29, 12.5, 'corrugated', [
@@ -917,12 +975,12 @@ function dispatch(k) {
   northYard(k);
 
   for (const x of [0, 12])
-    for (const z of [-17, -13, -9, 0, 4, 8])
+    for (const z of [-17, -13, -9, 4, 8])
       for (const side of [-1, 1])
         prop(k, 'wh_pallet_rack', x + 0.6 * side, z, 0, side);
   for (const [x, z, turn] of [
     [4.2, 3.6, 0],
-    [18, -2, 1],
+    [19.6, -1.8, 1],
     [16.5, -21, 2],
   ])
     prop(k, 'wh_forklift', x, z, 0, turn);
@@ -933,7 +991,6 @@ function dispatch(k) {
     [0, COLOR.amber],
     [12, COLOR.green],
   ]) {
-    k.neon('arrow', x, 4.25, -2.04, 1.8, 0.78, Math.PI, color, 0);
     k.neon('arrow', x, 4.25, -6.96, 1.8, 0.78, 0, color, 0);
   }
   for (const z of [-20.2, -16.6]) k.deco('city_pipe_run', -8, 0, z, quarter);
@@ -942,7 +999,8 @@ function dispatch(k) {
   prop(k, 'port_container_20_ochre', 20.6, 7.4, 2.591);
   prop(k, 'port_container_20_navy', 20.5, -13.719, 0, 0, { walkable: true });
   prop(k, 'build_precast_stack', 19, -8.2, 0, 0, { walkable: true });
-  k.ramp(vec(26.5, 0, -8), vec(22, 1.6, -8), 2.6, 'tread_plate');
+  k.ramp(vec(26.5, 0, -8.2), vec(22, 1.6, -8.2), 2.2, 'tread_plate');
+  for (const z of [-9.26, -7.14]) rail(k, 'x', z, 22, 26.5, 1.6, 0);
   k.p.ramp({
     from: vec(20, 1.6, -9.403),
     to: vec(20, 2.591, -12.5),
@@ -950,6 +1008,7 @@ function dispatch(k) {
     thickness: 0.16,
     material: 'tread_plate',
   });
+  for (const x of [18.64, 21.36]) rail(k, 'z', x, -12.5, -9.403, 2.591, 1.6);
   for (const [x, z] of [
     [7.5, 2],
     [2.9, -6],
@@ -979,16 +1038,16 @@ function dispatch(k) {
   ])
     prop(k, 'city_highway_barrier', x, z);
   crates(k, 'crate', [
-    [3, 11],
-    [4.2, 11.1],
+    [5.8, 11],
+    [7, 11.1],
     [16.2, 10.2],
     [22, 1.7],
     [15.3, -9.25],
     [7.6, -8.2],
   ]);
   crates(k, 'crate_small', [
-    [3.4, 12.2],
-    [4.5, 12.2],
+    [5.8, 12.2],
+    [7, 12.2],
     [15.7, 11.1],
     [22.9, 1.3],
     [7.1, -7.3],
@@ -1022,13 +1081,13 @@ function dispatch(k) {
     for (const z of [1.2, -14]) {
       box(k, x + side * 0.53, 4.05, z, 1.06, 0.12, 0.48, 'machine');
       box(k, x + side * 0.91, 3.94, z, 0.23, 0.1, 0.44, 'light_white');
-      k.light(x + side * 1.04, 3.88, z, COLOR.warm, 28, 10, {
+      k.light(x + side * 1.04, 3.88, z, COLOR.warm, 8, 7, {
         groundGlow: false,
       });
     }
   }
   for (const x of [-6.5, 26]) {
-    lamp(k, x, 3.3, 1.5, COLOR.warm, 16, 10);
+    lamp(k, x, 3.3, 1.5, COLOR.warm, 6, 5);
     lamp(k, x, 11.38, -7, COLOR.blue, 22, 14, 3.6);
   }
   // Segments A B C D F G of a seven-segment nine, with slight gaps at the bends.
@@ -1095,7 +1154,7 @@ function dispatch(k) {
   ])
     mark(k, 'oil_stain', x, z, 3, 1.75);
   mark(k, 'floor_stop', 10, -36.6, 3.8, 0.8, 0, COLOR.green);
-  mark(k, 'floor_sector_k09', 9.5, -17.6, 3.5, 1.65, 0, COLOR.green);
+  mark(k, 'floor_sector_k09', 6, -17, 3.2, 1.4, 0, COLOR.green);
   mark(k, 'crack_floor', -5, 8.6, 2.4, 1.2);
   mark(k, 'manhole', 21, -20, 1.1, 1.1);
 }
@@ -1132,7 +1191,7 @@ export default function generate() {
     [0, 17],
     [-20, 10],
     [-15, 3],
-    [-16, -5],
+    [-16, -3.5],
     [-3, 9],
     [6, 6],
     [16, 8],
