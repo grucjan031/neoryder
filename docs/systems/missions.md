@@ -434,3 +434,9 @@ Po obronie Kamiennej Kurier eskortuje Bajta przez budynek Orbis. Na stanowisku p
 W scenie `?scene=mission&mission=m16-sala-monitorow&debug=1` można sprawdzić pięć etapów przez `mission stage <1-5>`, stan grup przez `alarm state` oraz eskortę przez `escort state` i `escort tp`.
 
 Grodzie M16 mają opcjonalne `closedDuringAlso` wskazujące drugie, niezależne spotkanie. Eskorta używa pary punktów `gateExits` po zachodniej i wschodniej stronie oraz pozycji i kąta `stationScreen` dla monitora pobierania. Radio `alarm:first` reaguje na pierwszy alarm przejścia. Przy zamknięciu grodzi Bajt trafia na stronę Kuriera. Po trzech sekundach bez drogi do Kuriera i wszystkich wnęk wraca na siatkę za jego plecami. Stałe panele świetlne Sali pochodzą z `displayPanels[]`, a monitor stanowiska zapala się po rozpoczęciu transferu.
+
+### M17 — Przerwa w dostawie
+
+Trzy szyny można opuścić w dowolnej kolejności. Zamek puszcza po pokonaniu elity hali, także gdy jej wsparcie pozostaje przy życiu. Pierwsza szyna daje 390 s na pozostałe i zasila łuki. Skrzynka w węźle działa między pierwszą a drugą szyną (+20 s, +25 Danych). Trzecia zatrzymuje zegar i uruchamia zaciemnienie. Zapas co najmniej minuty daje +30 Danych. Śmierć przywraca ostatni zapis po szynie, wygaśnięcie czasu przywraca start bez zegara.
+
+Zapis po każdej szynie obsługuje wszystkie sześć kolejności. Przy śmierci zegar zachowuje mniejszy z czasów checkpointu i chwili śmierci. Odpięcie kondensatorów zapisuje jednorazową premię. Wygaśnięcie cofa cele i spotkania do początku, zachowując zabójstwa i czas próby. Przy zablokowanej dźwigni HUD wskazuje obstawę. Wróg poniżej `tuning.level.killPlaneY` otrzymuje obrażenia `#hazard` bez kredytu gracza.

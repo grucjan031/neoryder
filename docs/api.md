@@ -2825,3 +2825,23 @@ Opcjonalne `level.escort` podaje `id`, `label`, pozycje stóp `start`, `hideSpot
 Zależność od alarmu akceptuje dodatkowe grupy w `anyOf`. Wystarczy wykrycie przez jedną z wymienionych grup. Zależność dotyczy także posiłków uruchamianych progiem obrony. `noAlarm.alarmGroup` przyjmuje identyfikator albo niepustą listę. Wpis radia z `unlessAlarm: true` wymaga pustej historii alarmów. `stealth.visibleCone` oznacza widoczne pole skanu dronów patrolu.
 
 Grodzie M16 mają opcjonalne `closedDuringAlso` wskazujące drugie, niezależne spotkanie. Eskorta używa pary punktów `gateExits` po zachodniej i wschodniej stronie i pola `stationScreen` z pozycją i kątem monitora pobierania. Opcjonalne `displayPanels[]` definiują stałe powierzchnie świetlne przez `position`, `size`, `yaw` i `color`. Są scalane materiałami, nie dodają kolizji ani świateł punktowych. Radio `alarm:first` reaguje na pierwszy alarm przejścia.
+
+### Grupy celów i zasilanie poziomu
+
+Cel z `parallel: true` pomija warunek kolejności listy. Nadal obowiązują `unlockAfter` i `level.objectiveAfter`. HUD może pokazać razem dostępne cele równoległe. Interakcja z `prop: "lever"` obraca rączkę zgodnie z postępem. Jej opcjonalne `yaw` jest kątem montażu w radianach.
+
+Po zaliczeniu celu z `group`, `MissionObjectives` emituje `group:<id>:<n>`. Liczbę `n` wyznacza z ukończonych celów, również po wczytaniu zapisu. `countdown.startOn` i `stopOn` przyjmują wyzwalacz. Dotychczasowe `stopOn` z samym id celu nadal zatrzymuje zegar po jego ukończeniu. `bonuses[].kind = "countdownRemaining"` wskazuje zegar przez `countdown` i porównuje zachowane sekundy z progiem `minS` w chwili zatrzymania.
+
+Punkt kontrolny z `onSignal` zapisuje się przy wskazanym zdarzeniu. W M17 po każdej szynie zapis obejmuje cele, spotkania, premie, czas i stan `blackout`. Zaliczone równoległe cele mogą występować w dowolnej kolejności. Cele sekwencyjne nadal wymagają ukończenia wcześniejszych celów obowiązkowych. Przy wygaśnięciu przeciążenia `retryFromStart` podaje komunikat porażki, a misja zapisuje początkowy checkpoint z trzema czynnymi szynami i nieuruchomionym zegarem.
+
+`radio[].whileCountdown` porównuje wartość logiczną ze stanem pracy zegara. `firstStation` oznacza pierwsze wejście do dowolnej hali podstacji. Pole elektryczne z `activeWhile: "countdown"` działa podczas odliczania, o ile cel interakcji nie odciął go przez `disablesHazards`.
+
+`level.staticBatching` włącza scalanie statyki po inicjalizacji pokoju. Sygnał `level.blackoutOn` uruchamia wygaszanie świateł i paneli z `grid: true`. Opcjonalne `band` (0–2) opóźnia zanik kolejnych pasm panoramy.
+
+Pole poziomu `ambience` zawiera źródła przestrzenne zgodne z `AmbienceSource`. Misja rejestruje je w AudioSystem przy inicjalizacji i zwalnia przy opuszczeniu poziomu.
+
+Cele obsługują `availableWhileGroup: { group, count }`. Premia `objectiveDone` może wskazać `countdown` oraz `addsCountdownS`. Misja dolicza czas raz przy zdobyciu premii. Pole `countdown.onExpiry.resetTo` wskazuje początkowy checkpoint próby. Śmierć przy biegnącym zegarze zachowuje mniejszy z czasów checkpointu i chwili śmierci.
+
+W poziomie z zaciemnieniem `displayPanels[].beaconHz` oznacza częstotliwość pulsowania kuli ostrzegawczej, a `label` zamienia panel w szyld z tekstem. Pola `size`, `position`, `yaw` i `color` definiują wymiary, umiejscowienie i barwę. Szyldy i lampy ostrzegawcze M17 mają `grid: false`.
+
+Dekoracja GLB z `grid: true` i opcjonalnym `tint` ma własne materiały emisyjne. Zaciemnienie wygasza nadruk ekranu i świetlne elementy obudowy razem z lampami sieci.

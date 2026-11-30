@@ -559,3 +559,9 @@ Poziom korzysta z profilu `drizzleWind` i stref osłoniętych przed deszczem. Tr
 `node tools/levels/buildM16.mjs` generuje siedem sekcji od rampy pod estakadą Bulwaru po amfiteatr operatorski. Pion techniczny łączy posadzki parteru i piętra. Strefy opadu kończą się przy osłonach dachowych. W korytarzu trzy bramki działają przez 3 sekundy i gasną na 2 sekundy. Dwa lokalne wyłączniki odcinają po jednej bramce do końca misji.
 
 Patrole hali i przedpola mają osobne grupy alarmowe. Przy wykryciu grodzie zatrzymują przejście do czasu pokonania posiłków. Boczną trasę otwiera krata. Biurko Marty wyzwala rozmowę, a stanowisko Bajta wiąże obronę z pozycją eskorty.
+
+### Podstacje M17
+
+Flaga staticBatching uruchamia dodatkowe scalanie statyki komórkami oraz jeden przebieg naklejek po inicjalizacji pokoju. M17 ma trzy odnogi od wspólnego szybu. Lampy grid i trzy pasma okien gasną po sygnale blackoutOn. Emisyjne oznaczenia drogi powrotnej i sygnał Masztu są zasilane niezależnie.
+
+Węzeł łączy halę transformatorów Hut, taras pod estakadą i maszynownię Tamy. Szklana bariera tarasu ma niewidzialny kolider. Stan zaciemnienia steruje lampami bez wygładzania, panelami oraz oknami fasad i pierścieni panoramy. Fala przechodzi przez trzy pasma co 0,3 s. Około 10% wcześniej zapalonych okien przechodzi na ciepłe światło akumulatorów. Na Maszcie pozostają trzy czerwone lampy ostrzegawcze o częstotliwości 1 Hz.
