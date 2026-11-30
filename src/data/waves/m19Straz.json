@@ -1,0 +1,21 @@
+{
+  "id": "m19Straz",
+  "firstBreakS": 0,
+  "breakS": 1,
+  "maxAlive": 8,
+  "minSpawnDistance": 0,
+  "spawnPoints": [
+    { "x": 94, "y": 130, "z": 3 },
+    { "x": 99, "y": 130, "z": -2 },
+    { "x": 102, "y": 130, "z": 3 }
+  ],
+  "waves": [
+    {
+      "spawnIntervalS": 0.18,
+      "groups": [
+        { "enemy": "shielder", "count": 1 },
+        { "enemy": "gunner", "count": 2 }
+      ]
+    }
+  ]
+}
