@@ -571,3 +571,11 @@ Węzeł łączy halę transformatorów Hut, taras pod estakadą i maszynownię T
 `node tools/levels/buildM18.mjs` odtwarza poziom, misję i fale. Trasa zaczyna się na dole schodów technicznych. Biegnie za straganami, przez pierwszy krąg synchronizacji, zalane pasaże i węzeł kablowy. Między obrzeżami, targiem, pasażami i węzłem przejścia mają naprzemienne wejścia po obu stronach osi. Zasłony wpisane w `sightScreenBlocks` ukrywają całkowicie przesłoniętą statykę. Z pomostu widać trzy czerwone obręcze masztu i emiter na wozie. Za placem wschodnia rampa schodzi do windy towarowej.
 
 `blackoutAtStart` włącza zaciemnienie już przy wejściu. Światła bateryjne i oznaczenia zejść zachowują zasilanie. Pole `chorusRelay` podaje środek rdzenia i pozycję emitera na maszcie, identyfikatory celu pojmania i celu zniszczenia oraz trzy wzmacniacze. `encounter.chorus` określa okres taktu i długość okna ataku. Na placu `periodSIfBonus` ustala okres po odłączeniu wzmacniaczy. Pusta lista `escort.hideSpots` oznacza trasę do windy bez wnęk.
+
+### Maszt w M19
+
+Generator `node tools/levels/buildM19.mjs` buduje siedem sekcji liniowego poziomu. Podesty leżą na wysokościach 0, 40, 80 i 130 m. Przy kodowniku trzeba wejść na krawędź platformy. Krata i bębny jadą razem z kinematyczną podłogą. Pole `liftSpawn` wiąże podest mijankowy z windą i procentem jazdy. Desant pojawia się przy krawędzi 2,5 m nad pokładem. Snajperzy mają własne balkony. Światło Idy znajduje się w scenie od wejścia z natężeniem zero. Po zerwaniu render interpoluje jego wysokość, rozjaśnia źródło i odsłania stożek z cząstkami. Zasięg podmuchów określa bryła `windZones[].zone`.
+
+W trybie debug `mission stage 1` do `mission stage 4` odtwarza dolny pomost albo jeden z trzech górnych przystanków. `lift state` pokazuje stan napędu, `lift speed 10` przyspiesza symulację jazdy dziesięciokrotnie, a `lift snap` uruchamia oczekującą trzecią platformę i zrywa hamulec z ograniczeniem opadu do dolnego przystanku.
+
+Maszt ma stalowe ramy i prowadnice z lampami, pokłady kratowe, pomosty techniczne oraz taras nawigacyjny ze śluzą w podstawie iglicy.

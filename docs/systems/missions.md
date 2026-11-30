@@ -450,3 +450,11 @@ Tymon przy 10% zdrowia osuwa się na kolana. Kurier ma 12 s na zniszczenie odsł
 Scena `?scene=mission&mission=m18-strojenie&debug=1` udostępnia pięć punktów kontrolnych przez `mission stage <1-5>`. Stan zegara można odczytać przez `chorus state`, odsłonić rdzeń przez `relay open` i przenieść eskortę do Kuriera przez `escort tp`.
 
 Po powrocie na Kamienną Tymon siedzi na ławce w wagonie Miry przy stole z kubkami. Warunek `after` we wpisie `campaignGuests` w danych kryjówki włącza jego postać i dialog o kodach szybów serwisowych.
+
+### M19 — Pion
+
+Trzy kody Tymona otwierają drogę z Hut do Korony. Konsola przyjmuje trafienia hakerów przydzielonych do danego szybu. Przy 0 HP wyciąg staje. Przytrzymanie interakcji przy ekranie przez 2 s przywraca 50% HP. Nagroda za napęd wymaga co najmniej 75% na obu górnych przystankach. Druga premia wymaga oczyszczenia trzech balkonów przed ukończeniem celu na kratownicy. Stan premii trafia do zapisu po dojeździe.
+
+W połowie trzeciej jazdy hamulec puszcza. Po opadnięciu o 4 m w 0,6 s i zatrzymaniu na 1,5 s platforma rusza z 60% poprzedniej prędkości. Śluza otwiera się po pokonaniu straży. Pierwsze zwycięstwo daje 120 Danych i 3 Rdzenie, a premie kolejne 30 i 25 Danych.
+
+W M19 dane premii wskazują windy albo spotkanie oraz cel graniczny. Restart przejmuje interakcję. Wróg ginie po zejściu ponad 6 m poniżej własnej ostatniej podłogi. Odrzut Kuriera daje kredyt przez 3 s. Karę za upadek gracza nalicza system obrażeń z uwzględnieniem trybu god. Po przyjeździe do Korony odzywają się Ida i Bajt. Nadia mówi przy rozpoczęciu dwusekundowej interakcji ze śluzą. Po krótkim celu wyjścia podsumowanie czeka do końca radia.
