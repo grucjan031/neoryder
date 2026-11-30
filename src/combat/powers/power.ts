@@ -20,6 +20,7 @@ export interface Power {
   readonly cooldownRemaining: number;
   readonly active: boolean;
   step(dt: number, input: PowerInput, worldDt?: number): void;
+  interrupt?(): void;
   reset(): void;
 }
 
@@ -72,6 +73,11 @@ export abstract class PowerBase<
 
   reset(): void {
     this.cooldownS = 0;
+    this.queued = false;
+    this.resetEffect();
+  }
+
+  interrupt(): void {
     this.queued = false;
     this.resetEffect();
   }

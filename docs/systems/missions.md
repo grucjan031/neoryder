@@ -1,5 +1,20 @@
 # Misje fabularne
 
+## M20 — Cisza
+
+Po M19 Kurier dociera do hali Korony. Pierwszy oddział blokuje dostęp do portu.
+Cztery wieżyczki mają osobne spotkanie. Zniszczenie ich przed podłączeniem
+nośnika daje 30 Danych. Przytrzymanie E przez 1,5 s podłącza nośnik. W czasie
+zagłuszenia działają ostrze i broń. Bajt potrzebuje 35 sekund połączenia w
+promieniu 4 m. Haker przy porcie zatrzymuje postęp. Po wyzerowaniu HP portu
+przytrzymanie E przywraca połączenie bez utraty przesłanej części.
+Transfer bez resetu daje 40 dodatkowych Danych. Po śmierci próba liczy się od punktu kontrolnego. Początek zagłuszenia kończy aktywne moce, upuszcza obiekt chwytu i kasuje wciśnięcia z hitstopu. Stacja serwisowa przejmuje drugi slot mocy w swoim zasięgu.
+
+Dysonans kończy takt oddziału. Co 0,4 s gaśnie kolejna wieżyczka. Rdzeń traci
+osłonę i opada w zasięg ostrza. Jego zniszczenie wyłącza pola elektryczne
+i otwiera biuro. Podejście do biurka rozpoczyna transmisję. Rozmowa odbywa się w zadaszonym gabinecie z panoramiczną szybą. Sarnecki siedzi przy lampce biurkowej. Misja rozlicza 150 Danych i 5 Rdzeni po opróżnieniu radia lub upływie 60 s od rozpoczęcia transmisji. Wpis M20 w `campaign.completed` oznacza ukończenie kampanii.
+Na Kamiennej Ida jest przy beczce Tomasza, a przy tablicy pojawia się epilog.
+
 ## M11 — Nadajnik
 
 Po Archiwum tablica odblokowuje dachy Bulwaru. Bufor na łączniku jest opcjonalny.
@@ -108,7 +123,7 @@ Wyzwalacze dostępne tylko w scenie liniowej (`mission`), sprawdzane z poziomem 
 | `encounter:<id>:done`      | spotkanie ukończone (także komendą `encounter clear`); przy bossie po `boss:defeated` i `objective:<id>:done`                |
 | `checkpoint:<id>`          | zapis punktu kontrolnego po dojściu do jego strefy (także komendą `checkpoint <id>`); punkt startowy nie zgłasza             |
 
-Dawne `enterNode:<n>` z pola `radio` sekcji poziomu działa nadal (M03, M06). Wskazówki dla danych: kwestia `story` powinna mieścić się na jednej karcie (`shortText` do `radioPageChars` znaków), na jednym wyzwalaczu najwyżej trzy kwestie, a rzeczy potrzebne przed konkretną walką daj jako `tactical` na `encounter:<poprzednie>:done` albo `enterSection`. Podgląd stanu: `query('missionRadio')` zwraca `{ active, pending: { tactical, story } }`; `mission radio <wyzwalacz>` zgłasza wyzwalacz ręcznie.
+Dawne `enterNode:<n>` z pola `radio` sekcji poziomu działa nadal (M03, M06). Wskazówki dla danych: kwestia `story` powinna mieścić się na jednej karcie (`shortText` do `radioPageChars` znaków), na jednym wyzwalaczu najwyżej trzy kwestie, a rzeczy potrzebne przed konkretną walką daj jako `tactical` na `encounter:<poprzednie>:done` albo `enterSection`. Podgląd stanu: `query('missionRadio')` zwraca `{ active, pending: { tactical, story } }`; `mission radio <wyzwalacz>` zgłasza wyzwalacz ręcznie, a `radio clear` czyści zaległą kolejkę (np. po przeskokach `mission stage` w testach e2e).
 
 Rozkład treści przeniesionej z odpraw:
 
@@ -185,7 +200,7 @@ z jednorazowym debriefem. Błąd zapisu jest widoczny w HUD; „Ponów zapis” 
 - Losowość: pokój dostaje `new Rng(seed)` (bez forka), każde spotkanie własny `new Rng(seed).fork('encounter:<id>')`. Spotkanie startuje, gdy gracz jest w jego strefie, a warunek `after` (cel `done` albo spotkanie ukończone) jest spełniony; liczba żywych to `min(maxAlive fali, tuning.level.maxAlive = 12)`, punkty spawnu z poziomu. Spotkanie kończy się, gdy `WaveDirector` osiągnie `done`. Posiłki celu (`sabotage.reinforcements`) startują spotkanie z `reinforcementFor` równym kluczowi (id celu).
 - Stany sceny: `loading → playing ↔ respawning`, `settling → summary` lub `error` (błąd zapisu; `mission retry` ponawia). `elapsedS` rośnie tylko w `playing`. Śmierć gracza w `playing` uruchamia `respawning` na `tuning.level.respawnDelayS`; odrodzenie niszczy aktywne spotkania, przywraca `completedEncounters` z punktu kontrolnego, teleportuje gracza (pozycja i kierunek punktu), zeruje postęp nieukończonych celów i lonty.
 - Finał: sygnał `objective:exit:done` ustawia flagę, a w następnym kroku `finish()`: `completed = true`, zapis rekordu, `applyRun` z podsumowaniem (`missionId`, `missionCompleted: true`, `outcome: 'victory'`, `kills` z rekordu misji, `roomsCleared`, `elitesCleared`, `layerReached` = 0, obrażenia 0, `elapsedS`, `loadoutId`, `threatLevel`) i `attemptId` jako `runId`, zapis meta, `clearMission`.
-- Komendy: `mission start`, `checkpoint <id>` (teleport i zapis), `objective done <id>`, `encounter clear`, `mission radio <wyzwalacz>`, `mission retry`; `query('mission')` zwraca `{ id, level, state, checkpointId, objectives, completedEncounters, activeEncounters, openGates, elapsedS, saveError }`, a `query('missionRadio')` stan kolejki radia.
+- Komendy: `mission start`, `checkpoint <id>` (teleport i zapis), `objective done <id>`, `encounter clear`, `mission radio <wyzwalacz>`, `radio clear`, `mission retry`; `query('mission')` zwraca `{ id, level, state, checkpointId, objectives, completedEncounters, activeEncounters, openGates, elapsedS, saveError }`, a `query('missionRadio')` stan kolejki radia.
 
 Format mapy i sprawdzenie w 30 sekund: [levels.md](levels.md).
 

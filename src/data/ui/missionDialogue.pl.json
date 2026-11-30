@@ -1,5 +1,7 @@
 {
   "defeatGuard": "najpierw pokonaj obstawę",
+  "suppressed": "ZAGŁUSZENIE — tylko ostrze i broń",
+  "campaignComplete": "Kampania ukończona — tryb wolny wkrótce",
   "heading": "Cele misji",
   "locked": "Zablokowana",
   "available": "Dostępna",
@@ -18,6 +20,7 @@
   "transfer": "Transfer",
   "transferPaused": "TRANSFER WSTRZYMANY — wróć do strefy",
   "speakers": {
+    "sarnecki": "Wiktor Sarnecki",
     "szron": "Szron",
     "mira": "Mira",
     "bajt": "Bajt",
@@ -29,6 +32,7 @@
     "brandt": "Brandt"
   },
   "speakerIcons": {
+    "sarnecki": "WS",
     "szron": "Sz",
     "mira": "Mi",
     "bajt": "Ba",
@@ -39,6 +43,9 @@
     "tymon": "Ty",
     "brandt": "Br"
   },
+  "coreName": "Węzeł Chóru",
+  "corePhase": "Węzeł Chóru · Faza {phase}",
+  "portReset": "PORT ZRESETOWANY — przytrzymaj {power2}",
   "soon": "Wkrótce",
   "continueMission": "Kontynuuj misję",
   "victory": "Misja ukończona",

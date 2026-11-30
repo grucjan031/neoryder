@@ -11472,7 +11472,12 @@
       "size": 1,
       "until": "m15-kamienna"
     },
-    { "position": { "x": 24.7, "y": 8.15, "z": 31.95 }, "size": 0.9 }
+    { "position": { "x": 24.7, "y": 8.15, "z": 31.95 }, "size": 0.9 },
+    {
+      "position": { "x": -10, "y": 0.95, "z": 21.5 },
+      "size": 1,
+      "after": "m20-cisza"
+    }
   ],
   "neonTexts": [
     {
@@ -11749,6 +11754,22 @@
       "size": { "w": 1, "h": 0.2 },
       "yaw": 3.1416,
       "color": "#ffae1a"
+    },
+    {
+      "text": "TABLICA PUSTA",
+      "position": { "x": -4, "y": 2.6, "z": -12.64 },
+      "size": { "w": 3, "h": 0.4 },
+      "yaw": 0,
+      "color": "#fff1d6",
+      "after": "m20-cisza"
+    },
+    {
+      "text": "Kampania ukończona — tryb wolny wkrótce",
+      "position": { "x": -4, "y": 2.24, "z": -12.64 },
+      "size": { "w": 6.4, "h": 0.28 },
+      "yaw": 0,
+      "color": "#fff1d6",
+      "after": "m20-cisza"
     }
   ],
   "signs": [
@@ -11980,6 +12001,14 @@
     },
     {
       "position": { "x": -10, "y": 1.6, "z": 21.5 },
+      "color": "#fff1d6",
+      "intensity": 2,
+      "range": 7,
+      "after": "m20-cisza"
+    },
+    {
+      "position": { "x": -10, "y": 1.6, "z": 21.5 },
+      "until": "m20-cisza",
       "color": "#ffae1a",
       "intensity": 2.2,
       "range": 7,
@@ -13170,7 +13199,8 @@
       "model": "city_street_lamp",
       "position": { "x": 15.3, "y": 0.436, "z": 14.8 },
       "scale": 0.35,
-      "after": "m17-przerwa-w-dostawie"
+      "after": "m17-przerwa-w-dostawie",
+      "until": "m20-cisza"
     },
     {
       "model": "lab_briefing_holotable",

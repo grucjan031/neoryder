@@ -344,6 +344,11 @@ export class GrabPower extends PowerBase<GrabPowerDefinition> {
     for (const off of this.off.splice(0)) off();
   }
 
+  override interrupt(): void {
+    if (this.held) this.release(false);
+    super.interrupt();
+  }
+
   protected override resetEffect(): void {
     const captured = [...(this.held ? [this.held] : []), ...this.flights];
     this.held = null;

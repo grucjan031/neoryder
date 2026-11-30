@@ -1,5 +1,20 @@
 # Poziomy liniowe
 
+## M20 — Korona
+
+Generator `node tools/levels/buildM20.mjs` zapisuje poziom, misję i fale. Sześć
+sekcji prowadzi od śluzy przez anteny, bufor ze skrzynką medyczną i galerię
+snajpera do dwupoziomowej hali oraz biura. Skrzynka przy bocznej ścianie bufora
+działa raz po wciśnięciu E. W hali sześć pól pracuje w cyklu 2 s aktywności
+i 4 s przerwy. Przesunięcia o sekundę dają dwa aktywne pola naraz, a ostatnia
+sekunda przerwy zapowiada łuk. Punkt kontrolny przy porcie pozwala odzyskać
+moce przed ponownym podłączeniem.
+
+Komendy `mission stage 1–5` wybierają śluzę, halę, port, odsłonięty rdzeń
+i biuro. `cisza phase 1–3` wybiera etap hali, a `transfer done` kończy
+aktywny transfer. Pomiar `M20_RENDER_BENCH=1` wykorzystuje RenderInfoProbe
+i te same ustawienia renderera co M19.
+
 ## M09 — Brat
 
 Generator `node tools/levels/buildM09.mjs` zapisuje poziom i pięć fal M09.

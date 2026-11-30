@@ -76,6 +76,13 @@ export function applyHubCampaign(
   ): T[] | undefined =>
     list?.filter((item) => campaignVisible(item, completed));
   const result: HubLayout = { ...layout };
+  if (layout.lights)
+    result.lights = visible(layout.lights)?.map((light) => {
+      if (!light.until) return light;
+      const active = { ...light };
+      delete active.until;
+      return active;
+    });
   if (layout.fires) result.fires = visible(layout.fires);
   if (layout.setPieces) result.setPieces = visible(layout.setPieces);
   if (layout.panels) result.panels = visible(layout.panels);
@@ -126,6 +133,7 @@ export function collectCampaignMissionIds(
     if (item.after !== undefined) ids.push(item.after);
     if (item.until !== undefined) ids.push(item.until);
   };
+  layout.lights?.forEach(gate);
   layout.fires?.forEach(gate);
   layout.setPieces?.forEach(gate);
   layout.panels?.forEach(gate);

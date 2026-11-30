@@ -25,6 +25,51 @@ const M18 = 'm18-strojenie';
 const layout = loadHubLayout(hideoutData);
 const texts = loadNpcTexts(npcTextData, layout.npcs);
 
+it('przywraca ogień i światło Tomasza, wyłącza awaryjną lampę, pokazuje epilog obecnych NPC', () => {
+  const all = [...missionDefinitions.values()].sort(
+    (a, b) => a.number - b.number,
+  );
+  for (let i = 0; i <= all.length; i++) {
+    const progress = new Set(all.slice(0, i).map((m) => m.id)),
+      hub = applyHubCampaign(layout, progress),
+      dialogue = applyCampaignTexts(texts, progress);
+    const finished = progress.has('m20-cisza');
+    for (const c of dialogue.conversations ?? [])
+      for (const line of c.lines)
+        expect(hub.npcs!.some((n) => n.id === line.npc)).toBe(true);
+    const barrel = hub.lights!.filter(
+      (l) =>
+        l.position.x === -10 && l.position.z === 21.5 && l.position.y === 1.6,
+    );
+    expect(barrel).toHaveLength(1);
+    expect(barrel[0]).toMatchObject(
+      finished
+        ? { color: '#fff1d6', intensity: 2, range: 7 }
+        : {
+            color: '#ffae1a',
+            intensity: 2.2,
+            range: 7,
+            flicker: { pattern: 'fail', strength: 0.25, periodS: 1.3 },
+          },
+    );
+    expect(hub.fires!.some((f) => f.after === 'm20-cisza')).toBe(finished);
+    expect(hub.lights!.some((l) => l.after === 'm20-cisza')).toBe(finished);
+    expect(hub.neonTexts!.some((s) => s.text === 'TABLICA PUSTA')).toBe(
+      finished,
+    );
+    if (finished) {
+      expect(hub.decor!.some((d) => d.until === 'm20-cisza')).toBe(false);
+      expect(hub.npcs!.find((n) => n.id === 'ida')!.position.z).toBe(22.95);
+      for (const name of ['bajt', 'wolan', 'szron', 'mira'])
+        expect(dialogue.npcs.find((n) => n.id === name)!.lines).toContain(
+          missionDefinitions
+            .get('m20-cisza')!
+            .debrief.find((l) => l.speaker === name)!.text,
+        );
+    }
+  }
+});
+
 it('po Pionie rozmowy prowadzą tylko obecni NPC, a Ida siedzi na peronie', () => {
   const progress = new Set([M18, 'm19-pion']);
   const active = applyHubCampaign(layout, progress).npcs!;
@@ -118,6 +163,7 @@ it('dane kryjówki mają wpisy dla misji dema i odejścia Tomasza po M14', () =>
       'm17-przerwa-w-dostawie',
       M18,
       'm19-pion',
+      'm20-cisza',
     ].sort(),
   );
   const react = (mission: string): number =>

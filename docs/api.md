@@ -1,5 +1,17 @@
 # API między modułami (kontrakty)
 
+## Finał na Koronie
+
+Poziom może wybrać profil `exitRadioTiming`. Profil wskazuje `tuning.missions[profil].exitRadioMaxWaitS` w sekundach. Po ukończeniu celu końcowego scena czeka na opróżnienie radia do tego limitu. `chorusCore` określa zasięg panelu, granice ekranów i opadów oraz pozycję drugiego monitora. `encounters[].chorus.members` wskazuje zsynchronizowane archetypy. Zagłuszenie przerywa moce i anuluje bufor wejścia przy wejściu w fazę. Reset portu zapisuje utratę premii na kolejnym punkcie kontrolnym.
+
+- `objectiveNpcs[].seated` określa postać, odcień marynarki oraz wysokość i przesunięcie siedziska. Widok odtwarza `Sitting_Idle_Loop`. Gracz podchodzi do celu obok biurka. Punkt NPC leży na siedzisku i nie rejestruje hurtboxa.
+- Pole `electric_field.warnS` określa lokalny czas ostrzeżenia przed impulsem,
+  ograniczony do długości przerwy. Domyślną wartością jest `tuning.hazards.warnS`.
+  Opcjonalna `palette: "orbis"` ustawia czerwony kolor kratki, jej krawędzi i impulsu.
+- Cel z `suppressPowers: true` odcina wejścia `power` (pierwszy slot) i `power2` na czas jego realizacji.
+- Poziom z `chorusCore` podaje pozycję jądra, cele podłączenia, transferu,
+  zniszczenia, strefę biura i położenie skrzynki serwisowej. Ukończenie transferu emituje `chorus:off`.
+
 ## Cywile Kurogane Arms
 
 - `RoomDefinition.civilians?: { id: string; position: Vec3; yaw?: number }[]`
