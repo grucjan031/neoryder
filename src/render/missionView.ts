@@ -1,6 +1,11 @@
 import {
   BoxGeometry,
   Color,
+  CylinderGeometry,
+  AmbientLight,
+  LineSegments,
+  LineBasicMaterial,
+  Float32BufferAttribute,
   Group,
   InstancedMesh,
   Matrix4,
@@ -10,13 +15,188 @@ import {
   MeshStandardMaterial,
   type Material,
   RingGeometry,
-  type BufferGeometry,
+  TorusGeometry,
+  BufferGeometry,
 } from 'three';
 import type { MissionObjectives } from '../world/missionObjectives';
 import { tuning } from '../core/tuning';
 import { createUrbanMaterial } from './urbanMaterials';
 import { batchStaticGeometry } from './staticBatch';
 export { MissionStealthView } from './stealthConeView';
+
+/** Krata z prześwitem i szpula kabla na otwartej platformie. */
+export class LiftDeckView {
+  readonly root = new Group();
+  private readonly material = new MeshStandardMaterial({
+    color: 0x515764,
+    roughness: 0.48,
+    metalness: 0.7,
+  });
+  private readonly grate: InstancedMesh;
+  private readonly spool = new CylinderGeometry(0.6, 0.6, 1.1, 16);
+  private readonly warning = new InstancedMesh(
+    new BoxGeometry(),
+    new MeshBasicMaterial(),
+    64,
+  );
+  constructor(width: number, depth: number) {
+    for (let i = 0; i < 64; i++) {
+      const side = Math.floor(i / 32),
+        along = ((i % 32) + 0.5) / 32 - 0.5;
+      this.warning.setMatrixAt(
+        i,
+        new Matrix4()
+          .makeScale(0.2, 0.06, depth / 32)
+          .setPosition(
+            (side ? 1 : -1) * (width / 2 - 0.1),
+            0.02,
+            along * depth,
+          ),
+      );
+      this.warning.setColorAt(i, new Color(i % 2 ? 0xffae1a : 0x191b20));
+    }
+    this.root.add(this.warning);
+    const bars = 32;
+    this.grate = new InstancedMesh(new BoxGeometry(), this.material, bars * 2);
+    for (let i = 0; i < bars; i++) {
+      const t = i / (bars - 1) - 0.5;
+      this.grate.setMatrixAt(
+        i,
+        new Matrix4()
+          .makeScale(0.09, 0.09, depth)
+          .setPosition(t * (width - 0.09), -0.045, 0),
+      );
+      this.grate.setMatrixAt(
+        bars + i,
+        new Matrix4()
+          .makeScale(width, 0.08, 0.09)
+          .setPosition(0, -0.09, t * (depth - 0.09)),
+      );
+    }
+    this.root.add(this.grate);
+    const drum = new Mesh(this.spool, this.material);
+    drum.rotation.z = Math.PI / 2;
+    drum.position.set(-width / 2 + 1, 0.62, depth / 2 - 1);
+    this.root.add(drum);
+  }
+  dispose() {
+    this.root.removeFromParent();
+    this.warning.dispose();
+    this.warning.geometry.dispose();
+    this.warning.material.dispose();
+    this.grate.dispose();
+    this.grate.geometry.dispose();
+    this.spool.dispose();
+    this.material.dispose();
+  }
+}
+
+/** Stałe liny wyciągu i koło hamulcowe u stóp Masztu. */
+export class MastRigView {
+  readonly root = new Group();
+  private readonly steel = new MeshStandardMaterial({
+    color: 0x565762,
+    metalness: 0.72,
+    roughness: 0.48,
+  });
+  private readonly rim = new MeshStandardMaterial({
+    color: 0xb47833,
+    metalness: 0.62,
+    roughness: 0.4,
+  });
+  constructor(level: import('../world/levelSchema').LevelDefinition) {
+    const lifts = level.elevators?.filter((c) => c.open) ?? [];
+    const cables = new InstancedMesh(
+      new CylinderGeometry(0.045, 0.045, 1, 8),
+      this.steel,
+      lifts.length * 4,
+    );
+    let i = 0;
+    for (const c of lifts) {
+      const low = c.stops[0]!.y,
+        high = c.stops.at(-1)!.y;
+      for (const sx of [-1, 1])
+        for (const sz of [-1, 1])
+          cables.setMatrixAt(
+            i++,
+            new Matrix4()
+              .makeScale(1, high - low, 1)
+              .setPosition(
+                c.x + sx * (c.width / 2 - 0.22),
+                (low + high) / 2,
+                c.z + sz * (c.depth / 2 - 0.22),
+              ),
+          );
+    }
+    this.root.add(cables);
+    if (level.brakeBed) {
+      const drum = new Mesh(new CylinderGeometry(2, 2, 1.3, 32), this.steel);
+      drum.rotation.x = Math.PI / 2;
+      drum.position.copy(level.brakeBed);
+      const rim = new Mesh(new TorusGeometry(1.85, 0.19, 8, 40), this.rim);
+      rim.position.copy(drum.position);
+      rim.position.z -= 0.7;
+      this.root.add(drum, rim);
+    }
+  }
+  dispose() {
+    this.root.removeFromParent();
+    this.root.traverse((o) => {
+      if (o instanceof InstancedMesh) o.dispose();
+      if (o instanceof Mesh) o.geometry.dispose();
+    });
+    this.steel.dispose();
+    this.rim.dispose();
+  }
+}
+
+/** Lokalna smuga opadu porusza się z graczem również w uproszczonej burzy. */
+export class MastRainView {
+  private readonly flash = new AmbientLight(0xc8d5ff, 0);
+  private readonly positions = new Float32Array(180 * 6);
+  private readonly geometry = new BufferGeometry();
+  private readonly material = new LineBasicMaterial({
+    color: 0x8291ad,
+    transparent: true,
+    opacity: 0.38,
+    depthWrite: false,
+  });
+  readonly root = new LineSegments(this.geometry, this.material);
+  constructor() {
+    this.geometry.setAttribute(
+      'position',
+      new Float32BufferAttribute(this.positions, 3),
+    );
+    this.root.frustumCulled = false;
+    this.root.add(this.flash);
+  }
+  update(
+    position: { x: number; y: number; z: number },
+    time: number,
+    windy: boolean,
+    flashes: boolean,
+  ) {
+    this.root.position.copy(position);
+    const points = this.geometry.getAttribute('position');
+    const slant = windy ? 0.85 : 0.32;
+    for (let i = 0; i < 180; i++) {
+      const y = 10 - ((time * 13 + i * 7.39) % 20);
+      const x = ((i * 5.39) % 22) - 11;
+      const z = ((i * 9.73 - y * slant + 40) % 22) - 11;
+      points.setXYZ(i * 2, x, y, z);
+      points.setXYZ(i * 2 + 1, x, y - 0.65, z + slant * 0.65);
+    }
+    points.needsUpdate = true;
+    const lightning = flashes && time % 13.7 < 0.13;
+    this.flash.intensity = lightning ? 1.4 : 0;
+    this.material.opacity = lightning ? 0.9 : windy ? 0.55 : 0.38;
+  }
+  dispose() {
+    this.root.removeFromParent();
+    this.geometry.dispose();
+    this.material.dispose();
+  }
+}
 
 /** Stałe powierzchnie emisyjne. Jedno wywołanie rysowania na kolor. */
 export function createDisplayPanels(
@@ -27,8 +207,17 @@ export function createDisplayPanels(
   const root = new Group();
   const geometry = new BoxGeometry();
   const meshes: InstancedMesh<BoxGeometry, MeshBasicMaterial>[] = [];
-  for (const color of new Set(panels.map((p) => p.color))) {
-    const group = panels.filter((p) => p.color === color);
+  const groups = new Map<string, typeof panels>();
+  for (const p of panels) {
+    const key = p.color + '/' + (p.gain ?? 1);
+    const group = groups.get(key) ?? [];
+    group.push(p);
+    groups.set(key, group);
+  }
+  for (const group of groups.values()) {
+    const color = new Color(group[0]!.color).multiplyScalar(
+      group[0]!.gain ?? 1,
+    );
     const mesh = new InstancedMesh(
       geometry,
       new MeshBasicMaterial({ color }),

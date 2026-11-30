@@ -28,7 +28,7 @@ export class ElevatorRoutes {
     private readonly locate: (p: Vec3) => number | undefined,
     private readonly walkSeconds: (from: number, to: number) => number,
   ) {
-    for (const def of defs)
+    for (const def of defs.filter((item) => !item.open))
       def.stops.forEach((s, stop) => {
         const position = facePoint(def, s.doorSide, s.y, t.landingOffsetM);
         const cell = locate(position);

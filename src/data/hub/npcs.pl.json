@@ -2,6 +2,32 @@
   "talkPrompt": "Porozmawiaj",
   "campaignGuests": [
     {
+      "after": "m19-pion",
+      "host": "wolan",
+      "npc": {
+        "id": "ida",
+        "position": { "x": 8.5, "y": 0, "z": -7 },
+        "rotationDeg": 20,
+        "animation": "Sitting_Idle_Loop",
+        "accent": "violet",
+        "seat": { "heightM": 0.45, "offset": { "x": 0, "y": -0.48, "z": 0.33 } }
+      },
+      "text": {
+        "id": "ida",
+        "name": "Ida",
+        "role": "Rezonantka",
+        "lines": ["Winda stoi na górnych ryglach. Nie spadnie."],
+        "campaignLines": [
+          {
+            "after": "m19-pion",
+            "lines": [
+              "Szyb był prosty. Trzeba było tylko złapać stal, zanim nabrała prędkości."
+            ]
+          }
+        ]
+      }
+    },
+    {
       "after": "m18-strojenie",
       "host": "mira",
       "npc": {
@@ -24,6 +50,12 @@
           "Nie trzęsą się z zimna. Zastanawiam się tylko, co im jest w tych przychodniach, kiedy światło zgaśnie do końca."
         ],
         "campaignLines": [
+          {
+            "after": "m19-pion",
+            "lines": [
+              "Na ile starczy nam jeszcze czasu w przychodniach na dole?"
+            ]
+          },
           {
             "after": "m18-strojenie",
             "lines": [
@@ -79,6 +111,12 @@
         }
       },
       "campaignLines": [
+        {
+          "after": "m19-pion",
+          "lines": [
+            "Dzięki za to tam na dole. Bez ciebie rozbiłoby platformę o fundament."
+          ]
+        },
         {
           "after": "m18-strojenie",
           "lines": ["Pij powoli. Ręce przestaną się trząść za dziesięć minut."]
@@ -146,6 +184,13 @@
         }
       },
       "campaignLines": [
+        {
+          "after": "m19-pion",
+          "lines": [
+            "Moduł dysonansu jest gotowy. Zgrałam go na wytrzymały nośnik, który wepniesz prosto w konsolę węzła Chóru, kiedy Bajt otworzy kanał.",
+            "Niecałe dwie godziny. Kiedy wejdziesz na Koronę, Kurier, Sarnecki pewnie przestawi cały system w tryb obrony wewnętrznej. Nie wpuści cię do środka bez walki."
+          ]
+        },
         {
           "after": "m06-odlewnia",
           "lines": [
@@ -269,6 +314,12 @@
         }
       },
       "campaignLines": [
+        {
+          "after": "m19-pion",
+          "lines": [
+            "Jak tylko przełamiesz pierwsze linie przy węźle i zobaczysz gniazdo wgrania, daj sygnał. Ja puszczam dysonans zdalnie przez twój nośnik, ale potrzebuję kilkudziesięciu sekund czystego połączenia."
+          ]
+        },
         {
           "after": "m17-przerwa-w-dostawie",
           "lines": [

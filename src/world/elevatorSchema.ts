@@ -23,6 +23,13 @@ export const elevatorSchema = z
     z: z.number().finite(),
     width: z.number().finite().positive(),
     depth: z.number().finite().positive(),
+    open: z.literal(true).optional(),
+    rails: z.array(doorSideSchema).optional(),
+    speedMS: z.number().finite().positive().optional(),
+    objectives: z
+      .object({ code: z.string().min(1), ride: z.string().min(1) })
+      .optional(),
+    brakeSnap: z.literal(true).optional(),
     stops: z
       .array(z.object({ y: z.number().finite(), doorSide: doorSideSchema }))
       .min(2),
@@ -33,6 +40,22 @@ export const elevatorSchema = z
       .optional(),
   })
   .superRefine((e, ctx) => {
+    if (
+      e.open &&
+      (e.startStop !== 0 ||
+        e.stops.length !== 2 ||
+        new Set(e.rails).size !== (e.rails?.length ?? 0))
+    )
+      ctx.addIssue({
+        code: 'custom',
+        message:
+          'Otwarta platforma wymaga dwóch przystanków, startu na dole i różnych boków barierek.',
+      });
+    if (!e.open && (e.rails || e.brakeSnap || e.speedMS))
+      ctx.addIssue({
+        code: 'custom',
+        message: 'Opcje platformy wymagają open.',
+      });
     if (e.startStop >= e.stops.length)
       ctx.addIssue({
         code: 'custom',
