@@ -29,20 +29,27 @@ export const dialogueLineSchema = z.object({
     'tymon',
     'brandt',
     'lind',
+    'marta',
   ]),
   text: id,
   shortText: id.optional(),
 });
 // Karta odprawy i kolejka radia korzystają z tych samych słowników JSON.
-Object.assign(dialogueText.speakers, { lind: 'Dr Agata Lind' });
-Object.assign(dialogueText.speakerIcons, { lind: 'AL' });
+export const missionSpeakerNames = Object.assign(dialogueText.speakers, {
+  lind: 'Dr Agata Lind',
+  marta: 'Marta Górska',
+});
+export const missionSpeakerIcons = Object.assign(dialogueText.speakerIcons, {
+  lind: 'AL',
+  marta: 'MG',
+});
 function hasCardEntry(
   speaker: string,
-): speaker is keyof typeof dialogueText.speakers &
-  keyof typeof dialogueText.speakerIcons {
+): speaker is keyof typeof missionSpeakerNames &
+  keyof typeof missionSpeakerIcons {
   return (
-    Object.hasOwn(dialogueText.speakers, speaker) &&
-    Object.hasOwn(dialogueText.speakerIcons, speaker)
+    Object.hasOwn(missionSpeakerNames, speaker) &&
+    Object.hasOwn(missionSpeakerIcons, speaker)
   );
 }
 const presentedDialogue = dialogueLineSchema.transform((line, ctx) => {
@@ -117,9 +124,10 @@ export const missionObjectiveSchema = z.discriminatedUnion('kind', [
   z.object({
     ...base,
     kind: z.literal('reach'),
+    withEscort: z.boolean().optional(),
     position: vec3Schema,
     radiusM: positive,
-    timeLimitS: positive,
+    timeLimitS: positive.optional(),
   }),
   z.object({
     ...base,
@@ -143,6 +151,7 @@ export const missionObjectiveSchema = z.discriminatedUnion('kind', [
   z.object({
     ...base,
     kind: z.literal('exit'),
+    withEscort: z.boolean().optional(),
     position: vec3Schema,
     holdS: positive,
     unlockAfter: z.array(id),
@@ -150,7 +159,7 @@ export const missionObjectiveSchema = z.discriminatedUnion('kind', [
   z.object({
     ...base,
     kind: z.literal('interact'),
-    prop: z.enum(['toolbox', 'charge']).optional(),
+    prop: z.enum(['toolbox', 'charge', 'authored']).optional(),
     disablesHazards: z.array(id).min(1).optional(),
     optional: z.boolean().optional(),
     position: vec3Schema,
@@ -160,6 +169,7 @@ export const missionObjectiveSchema = z.discriminatedUnion('kind', [
   z.object({
     ...base,
     kind: z.literal('defend'),
+    withEscort: z.boolean().optional(),
     position: vec3Schema,
     radiusM: positive,
     durationS: positive,
@@ -289,6 +299,7 @@ export const missionSchema = z
         /** `story` czeka na spokój (brak aktywnych spotkań); brak pola = `tactical`, od razu. */
         priority: z.enum(RADIO_PRIORITIES).optional(),
         beforeObjective: id.optional(),
+        unlessAlarm: z.boolean().optional(),
         lines: z.array(presentedDialogue).min(1),
       }),
     ),
@@ -322,7 +333,7 @@ export const missionSchema = z
           z.object({
             ...base,
             kind: z.literal('noAlarm'),
-            alarmGroup: id,
+            alarmGroup: z.union([id, z.array(id).nonempty()]),
             until: id,
             reward: bonusReward,
           }),
@@ -361,6 +372,13 @@ export const missionSchema = z
     const objectives = new Map(
       mission.objectives.map((objective) => [objective.id, objective]),
     );
+    if (
+      !mission.level &&
+      mission.objectives.some((o) => 'withEscort' in o && o.withEscort)
+    )
+      fail('Eskorta wymaga poziomu liniowego.');
+    if (!mission.level && mission.radio.some((line) => line.unlessAlarm))
+      fail('Warunek alarmu w radiu wymaga poziomu liniowego.');
     if (!mission.level && mission.objectives.some((o) => o.kind === 'reach'))
       fail(
         'Cel reach wymaga poziomu liniowego z obsługą powrotu do checkpointu.',

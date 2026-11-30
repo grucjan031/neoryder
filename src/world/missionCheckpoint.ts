@@ -10,6 +10,16 @@ export const missionCheckpointSchema = z.object({
   objectives: z.record(z.string(), z.enum(['pending', 'active', 'done'])),
   completedEncounters: z.array(z.string()),
   raisedAlarms: z.array(z.string()).optional(),
+  escort: z
+    .object({
+      position: z.object({ x: z.number(), y: z.number(), z: z.number() }),
+      hp: z.number().finite().nonnegative(),
+      state: z.enum(['waiting', 'following', 'holding', 'evacuated', 'dead']),
+      hideSpot: z.number().int().nonnegative().optional(),
+      alarmHandled: z.boolean(),
+    })
+    .optional(),
+  heardRadio: z.array(z.string()).optional(),
   bonusStates: z.record(z.string(), z.enum(['done', 'failed'])).optional(),
   shutdownInterruptions: z
     .record(z.string(), z.number().int().nonnegative())
