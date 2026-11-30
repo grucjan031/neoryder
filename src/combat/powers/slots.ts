@@ -25,6 +25,13 @@ export class PowerSlots {
     }
   }
 
+  interrupt(): void {
+    for (const power of this.slots) {
+      if (power?.interrupt) power.interrupt();
+      else power?.reset();
+    }
+  }
+
   reset(): void {
     for (const power of this.slots) power?.reset();
   }
