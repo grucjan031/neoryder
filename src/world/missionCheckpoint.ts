@@ -32,6 +32,23 @@ export const missionCheckpointSchema = z.object({
     })
     .optional(),
   blackout: z.boolean().optional(),
+  chorus: z
+    .object({
+      clock: z
+        .object({
+          elapsedS: z.number().nonnegative(),
+          periodS: z.number().positive(),
+          windowS: z.number().positive(),
+          active: z.boolean(),
+        })
+        .refine(
+          (c) => c.elapsedS < c.periodS && c.windowS <= c.periodS,
+          'Faza zegara poza zakresem.',
+        ),
+      parries: z.number().int().nonnegative(),
+      warned: z.boolean(),
+    })
+    .optional(),
   floodElapsedS: z.number().finite().nonnegative().optional(),
   elapsedS: z.number().finite().nonnegative(),
   wipe: z

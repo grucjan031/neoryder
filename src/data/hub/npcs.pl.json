@@ -1,5 +1,39 @@
 {
   "talkPrompt": "Porozmawiaj",
+  "campaignGuests": [
+    {
+      "after": "m18-strojenie",
+      "host": "mira",
+      "npc": {
+        "id": "tymon",
+        "position": { "x": -12.7, "y": 0, "z": -5.525 },
+        "rotationDeg": 16,
+        "animation": "Sitting_Idle_Loop",
+        "accent": "blue",
+        "look": { "shade": 4, "torso": "jacket", "headwear": "none" },
+        "seat": {
+          "heightM": 0.45,
+          "offset": { "x": -0.002812, "y": -0.48, "z": 0.333626 }
+        }
+      },
+      "text": {
+        "id": "tymon",
+        "name": "Tymon",
+        "role": "Brat Miry",
+        "lines": [
+          "Nie trzęsą się z zimna. Zastanawiam się tylko, co im jest w tych przychodniach, kiedy światło zgaśnie do końca."
+        ],
+        "campaignLines": [
+          {
+            "after": "m18-strojenie",
+            "lines": [
+              "Kody zmiany szybów i hasło awaryjne pierwszego poziomu mam w pamięci roboczej implantu. Zanim się rozstroi albo zgaśnie, lepiej spisz to na papier, Bajt."
+            ]
+          }
+        ]
+      }
+    }
+  ],
   "npcs": [
     {
       "id": "mira",
@@ -45,6 +79,10 @@
         }
       },
       "campaignLines": [
+        {
+          "after": "m18-strojenie",
+          "lines": ["Pij powoli. Ręce przestaną się trząść za dziesięć minut."]
+        },
         {
           "after": "m17-przerwa-w-dostawie",
           "lines": [

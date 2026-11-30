@@ -8,6 +8,9 @@ import {
   type BufferGeometry,
 } from 'three';
 import { BlackoutView } from '../render/blackoutView';
+import { Assaulter } from '../enemies/assaulter';
+import { Chorus } from '../world/chorus';
+import { ChorusView } from '../render/chorusView';
 import { Boss } from '../enemies/boss';
 import { BossArenaFx } from '../render/bossArenaFx';
 import { HitSparks, HIT_SPARK_RED } from '../vfx/hitSparks';
@@ -113,6 +116,11 @@ class MissionRoom extends RoomScene {
   }
   async loadGridModels(level: LevelDefinition) {
     await this.blackout?.loadGridModels(level.decor ?? [], this.root);
+    const grid = this.root.getObjectByName('grid-models');
+    if (level.chorusRelay && grid)
+      batchStaticGeometry(grid, this.merged, {
+        cellSize: this.ctx.tuning.level.staticCellSizeM,
+      });
   }
   updateBlackout(active: boolean, dt: number) {
     this.blackout?.update(active, dt, loadSettings().flashes);
@@ -143,6 +151,7 @@ class MissionRoom extends RoomScene {
     if (!this.root.parent) return;
     // W misji sufity są zawsze widoczne. Zachowujemy osobny podgląd sufitów w mapAudit.
     const station = new Group();
+    station.name = 'mission-static';
     this.root.add(station);
     for (const name of [
       'static-models',
@@ -484,6 +493,7 @@ export class MissionScene implements Scene {
   private chaseClock?: HTMLOutputElement;
   private readonly objectiveNpcs: EscortNpcView[] = [];
   private escortRoom?: EscortMissionRoom;
+  private chorusRoom?: ChorusMissionRoom;
 
   constructor(private readonly options: MissionSceneOptions = {}) {
     this.store = options.store ?? createIndexedDbSaveStore();
@@ -511,7 +521,7 @@ export class MissionScene implements Scene {
       throw new Error(`Misja nie ma poziomu: ${missionId}`);
     this.definition = definition;
     this.level = levelDefinitions.get(definition.level)!;
-    if (this.level.blackoutOn)
+    if (this.level.blackoutOn || this.level.blackoutAtStart)
       this.level = {
         ...this.level,
         lights: structuredClone(this.level.lights),
@@ -571,6 +581,7 @@ export class MissionScene implements Scene {
       };
     }
     if (this.disposed) return;
+    if (this.level.blackoutAtStart) this.snapshot.blackout = true;
     this.validateRadio();
     this.validateSnapshot();
     for (const objective of definition.objectives)
@@ -639,27 +650,29 @@ export class MissionScene implements Scene {
           }
         },
       });
-    const Room = this.level.escort
-      ? EscortMissionRoom
-      : this.level.floodFinale
-        ? FloodMissionRoom
-        : this.level.payload
-          ? PayloadMissionRoom
-          : definition.objectives.some((o) => o.kind === 'subdue')
-            ? SubdueMissionRoom
-            : definition.objectives.some((o) => o.kind === 'uplink')
-              ? UplinkMissionRoom
-              : definition.objectives.some((o) => o.kind === 'shutdown')
-                ? ShutdownMissionRoom
-                : definition.objectives.some(
-                      (o) => o.kind === 'pickup' && o.dropAtKill,
-                    )
-                  ? TabletMissionRoom
-                  : MissionRoom;
+    const Room = this.level.chorusRelay
+      ? ChorusMissionRoom
+      : this.level.escort
+        ? EscortMissionRoom
+        : this.level.floodFinale
+          ? FloodMissionRoom
+          : this.level.payload
+            ? PayloadMissionRoom
+            : definition.objectives.some((o) => o.kind === 'subdue')
+              ? SubdueMissionRoom
+              : definition.objectives.some((o) => o.kind === 'uplink')
+                ? UplinkMissionRoom
+                : definition.objectives.some((o) => o.kind === 'shutdown')
+                  ? ShutdownMissionRoom
+                  : definition.objectives.some(
+                        (o) => o.kind === 'pickup' && o.dropAtKill,
+                      )
+                    ? TabletMissionRoom
+                    : MissionRoom;
     this.room = new Room(
       {
         ...this.level,
-        ...(this.level.blackoutOn && {
+        ...((this.level.blackoutOn || this.level.blackoutAtStart) && {
           decor: this.level.decor?.filter((d) => !d.grid),
         }),
         hazards,
@@ -683,6 +696,13 @@ export class MissionScene implements Scene {
           type: 'combat',
           next: [],
         },
+        ...(this.level.chorusRelay && {
+          chorus: {
+            attackGate: (id: EntityId, leadS: number) =>
+              this.chorusRoom?.canAttack(id, leadS) ?? true,
+            onAttackStart: (id: EntityId) => this.chorusRoom?.recordAttack(id),
+          },
+        }),
         manualEncounter: true,
         loadModels: this.options.loadModels ?? true,
         staticCellSize: ctx.tuning.level.staticCellSizeM,
@@ -729,7 +749,10 @@ export class MissionScene implements Scene {
     if (this.level.ambience) ctx.audio?.setAmbience(this.level.ambience);
     if (this.level.staticBatching && this.room instanceof MissionRoom)
       this.room.batchStatic(ctx);
-    if (this.level.blackoutOn && this.room instanceof MissionRoom) {
+    if (
+      (this.level.blackoutOn || this.level.blackoutAtStart) &&
+      this.room instanceof MissionRoom
+    ) {
       this.room.configureBlackout(this.level, !!this.snapshot.blackout);
       if (this.options.loadModels ?? true)
         await this.room.loadGridModels(this.level);
@@ -742,6 +765,30 @@ export class MissionScene implements Scene {
       this.room.configure(this.level, this.options.loadModels ?? true);
       this.room.restoreEscort(this.snapshot.escort);
       this.snapshot.escort ??= this.room.escort.checkpoint();
+    }
+    if (this.room instanceof ChorusMissionRoom) {
+      this.chorusRoom = this.room;
+      this.room.configureChorus(this.level, (signal) => this.signal(signal));
+      this.room.restoreChorus(this.snapshot.chorus);
+      this.off.push(
+        ctx.bus.on('projectile_spawned', ({ id, owner }) =>
+          this.chorusRoom!.recordProjectile(id, owner),
+        ),
+        ctx.bus.on('parry_success', ({ defender, attacker, projectile }) => {
+          if (
+            defender !== this.room?.playerId ||
+            !this.chorusRoom!.countParry(attacker, projectile)
+          )
+            return;
+          const count = this.chorusRoom!.parries;
+          if (count === 3) this.signal('chorus:parries:3');
+          for (const b of definition.bonuses ?? [])
+            if (b.kind === 'parriesOnPulse' && count === b.count) {
+              this.runtime.bonusStates[b.id] = 'done';
+              this.signal(`bonus:${b.id}:done`);
+            }
+        }),
+      );
     }
     objectives.wipe = structuredClone(this.snapshot.wipe);
     if (this.room instanceof FloodMissionRoom && this.level.floodFinale) {
@@ -765,6 +812,15 @@ export class MissionScene implements Scene {
     objectives.parallelOptional =
       this.room instanceof FloodMissionRoom || !!this.escortRoom;
     objectives.optionalAvailable = (o) => {
+      if (
+        definition.bonuses?.some(
+          (b) =>
+            b.kind === 'allObjectives' &&
+            b.objectives.includes(o.id) &&
+            this.runtime.bonusStates[b.id] === 'failed',
+        )
+      )
+        return false;
       if (
         (this.room instanceof ShutdownMissionRoom ||
           this.room instanceof TabletMissionRoom ||
@@ -794,6 +850,7 @@ export class MissionScene implements Scene {
       );
     };
     objectives.canComplete = (objective) =>
+      (!this.chorusRoom || this.chorusRoom.permitsObjective(objective.id)) &&
       (!('withEscort' in objective && objective.withEscort) ||
         !!this.escortRoom?.canEscort(objective)) &&
       (!(this.room instanceof FloodMissionRoom) ||
@@ -999,7 +1056,18 @@ export class MissionScene implements Scene {
         this.escortRoom.evacuateEscort();
       }
       for (const b of this.definition.bonuses ?? []) {
-        if (b.kind === 'countdownRemaining') continue;
+        if (b.kind === 'allObjectives') {
+          if (
+            !this.runtime.bonusStates[b.id] &&
+            b.objectives.every((o) => this.objectives()[o] === 'done')
+          ) {
+            this.runtime.bonusStates[b.id] = 'done';
+            this.signal(`bonus:${b.id}:done`);
+          }
+          continue;
+        }
+        if (b.kind === 'countdownRemaining' || b.kind === 'parriesOnPulse')
+          continue;
         if (b.kind === 'pickupWithin') {
           if (b.objective === id && !this.runtime.bonusStates[b.id]) {
             const earned = this.room
@@ -1067,6 +1135,32 @@ export class MissionScene implements Scene {
   }
 
   private signal(trigger: string, skipRadio = false): void {
+    if (trigger === 'chorus:off') {
+      for (const encounter of this.level.encounters) {
+        if (
+          encounter.bossFor !== this.level.chorusRelay?.capture ||
+          !encounter.bossFor
+        )
+          continue;
+        const entry = this.active.get(encounter.id);
+        if (!entry) continue;
+        entry.director.stop();
+        entry.dispose();
+        this.active.delete(encounter.id);
+        this.runtime.clear(encounter.id);
+        this.room?.allyDependencyDone('encounter', encounter.id);
+        this.signal(`encounter:${encounter.id}:done`);
+        if (!this.runtime.inCombat)
+          this.ctx.bus.emit('wave_cleared', { wave: entry.director.wave });
+      }
+    }
+    for (const b of this.definition.bonuses ?? [])
+      if (
+        b.kind === 'allObjectives' &&
+        trigger === 'enterSection:' + b.beforeSection &&
+        !this.runtime.bonusStates[b.id]
+      )
+        this.runtime.bonusStates[b.id] = 'failed';
     const finalClock = this.countdown?.config.completeOnExpiry;
     if (!finalClock) this.countdown?.signal(trigger);
     for (const b of this.definition.bonuses ?? []) {
@@ -1103,7 +1197,9 @@ export class MissionScene implements Scene {
       );
       if (
         this.escortRoom &&
-        (trigger.startsWith('enterZone:') || trigger === 'alarm:first') &&
+        (trigger.startsWith('enterZone:') ||
+          trigger === 'alarm:first' ||
+          trigger === 'chorus:civilian') &&
         this.definition.radio.some((r) => r.trigger === trigger)
       ) {
         (this.snapshot.heardRadio ??= []).push(trigger);
@@ -1313,6 +1409,8 @@ export class MissionScene implements Scene {
   }
 
   private checkpoint(id: string): void {
+    if (this.chorusRoom)
+      this.snapshot.chorus = this.chorusRoom.checkpointChorus();
     if (this.escortRoom)
       this.snapshot.escort = this.escortRoom.escort.checkpoint();
     this.snapshot.objectives = { ...this.objectives() };
@@ -1342,6 +1440,23 @@ export class MissionScene implements Scene {
     ) {
       this.runtime.clear(id);
       return;
+    }
+    if (
+      this.level.chorusRelay &&
+      encounter.bossFor === this.level.chorusRelay.capture &&
+      this.objectives()[this.level.chorusRelay.objective] === 'done'
+    ) {
+      this.runtime.clear(id);
+      return;
+    }
+    if (encounter.chorus && this.chorusRoom) {
+      const bonus = this.definition.bonuses?.find(
+        (b) => b.kind === 'allObjectives',
+      );
+      this.chorusRoom.setBeat(
+        encounter.chorus,
+        !!bonus && this.runtime.bonusStates[bonus.id] === 'done',
+      );
     }
     const definition = structuredClone(levelWaves.get(encounter.wave)!);
     const assaultPoints = definition.spawnPoints;
@@ -1424,6 +1539,13 @@ export class MissionScene implements Scene {
                 }
               : undefined,
           );
+          if (id !== null && encounter.chorus) {
+            this.chorusRoom?.join(
+              id,
+              ['assaulter', 'shielder', 'gunner', 'executor'].includes(enemy),
+            );
+            if (encounter.bossFor) this.chorusRoom?.bindTymon(id);
+          }
           if (id !== null && encounter.stealth) patrolIndex++;
           if (id !== null && (deployment || encounter.stealth?.visibleCone))
             deployments.set(enemy, index + 1);
@@ -1573,6 +1695,14 @@ export class MissionScene implements Scene {
     }
     this.room!.resetLevelCombat(point.position, point.yawDeg);
     this.escortRoom?.restoreEscort(this.snapshot.escort);
+    this.chorusRoom?.restoreChorus(this.snapshot.chorus);
+    if (this.chorusRoom)
+      for (const bonus of this.definition.bonuses ?? [])
+        if (
+          bonus.kind === 'allObjectives' &&
+          !this.runtime.bonusStates[bonus.id]
+        )
+          this.sections.delete(bonus.beforeSection);
     if (this.escortRoom) {
       const model = this.escortRoom.objectiveModel()!;
       for (const o of model.mission.objectives)
@@ -1879,7 +2009,10 @@ export class MissionScene implements Scene {
 
   render(alpha: number, frameDt?: number, cameraOverride?: CameraPose): void {
     if (!this.ready || this.disposed) return;
-    if (this.level.blackoutOn && this.room instanceof MissionRoom)
+    if (
+      (this.level.blackoutOn || this.level.blackoutAtStart) &&
+      this.room instanceof MissionRoom
+    )
       this.room.updateBlackout(!!this.snapshot.blackout, frameDt ?? SIM_DT);
     this.room?.render(alpha, frameDt, cameraOverride);
     if (this.level.ambience)
@@ -1933,9 +2066,13 @@ export class MissionScene implements Scene {
     }
     if (model && this.chaseClock) {
       const current = Object.entries(model.remainingS)[0];
+      const goalId =
+        current && this.level.chorusRelay?.capture === current[0]
+          ? this.level.chorusRelay.objective
+          : current?.[0];
       this.chaseClock.hidden = !current;
       this.chaseClock.textContent = current
-        ? `${model.mission.objectives.find((o) => o.id === current[0])!.label} · ${Math.ceil(current[1])} s`
+        ? `${model.mission.objectives.find((o) => o.id === goalId)!.label} · ${Math.ceil(current[1])} s`
         : '';
     }
     if (model)
@@ -2133,6 +2270,16 @@ export class MissionScene implements Scene {
       );
       return 'Start misji.';
     });
+    if (this.chorusRoom) {
+      const room = this.chorusRoom;
+      register('chorus state', 'chorus state', () =>
+        JSON.stringify(room.query('chorus')),
+      );
+      register('relay open', 'relay open', () => {
+        room.debugOpen();
+        return 'OK';
+      });
+    }
     if (this.escortRoom) {
       const room = this.escortRoom;
       register('escort state', 'escort state — stan Bajta', () =>
@@ -2158,9 +2305,13 @@ export class MissionScene implements Scene {
           this.level.checkpoints[
             Math.min(stage - 1, this.level.checkpoints.length - 1)
           ]!;
-        const target =
-          stage === 5 ? room.escort.definition.station : checkpoint.position;
         const order = this.requiredIds();
+        const target =
+          this.chorusRoom && stage >= 2 && stage <= 4
+            ? this.level.objectivePositions[order[stage - 1]!]!
+            : stage === 5 && !this.chorusRoom
+              ? room.escort.definition.station
+              : checkpoint.position;
         const model = room.objectiveModel()!;
         for (const id of this.level.objectiveOrder)
           model.objectives[id] =
@@ -2172,6 +2323,7 @@ export class MissionScene implements Scene {
         this.snapshot.objectives = { ...model.objectives };
         this.snapshot.checkpointId = checkpoint.id;
         this.snapshot.escort = undefined;
+        if (this.chorusRoom) this.snapshot.chorus = undefined;
         this.snapshot.completedEncounters = [];
         this.snapshot.raisedAlarms = [];
         this.snapshot.bonusStates = {};
@@ -2179,7 +2331,15 @@ export class MissionScene implements Scene {
         this.sections.clear();
         this.respawn();
         room.teleportPlayer(target, checkpoint.yawDeg);
-        room.teleportEscort(target);
+        if (!this.chorusRoom || stage === 5) room.teleportEscort(target);
+        if (this.chorusRoom && stage === 4) {
+          const boss = this.level.encounters.find(
+            (e) => e.bossFor === this.level.chorusRelay!.capture,
+          )!;
+          this.runtime.active.add(boss.id);
+          this.startEncounter(boss.id);
+          this.chorusRoom.debugOpen();
+        }
         this.checkpoint(checkpoint.id);
         return 'OK';
       });
@@ -2492,6 +2652,7 @@ export class MissionScene implements Scene {
 
   query(name: string): unknown {
     if (name === 'payload') return this.payloadRoom?.payload.snapshot();
+    if (name === 'chorus') return this.chorusRoom?.query(name);
     if (name === 'escort') return this.escortRoom?.escort.snapshot();
     if (name === 'loading') return !this.ready && this.state !== 'summary';
     if (name === 'screen') return this.state;
@@ -2506,7 +2667,7 @@ export class MissionScene implements Scene {
             level: this.level.id,
             state: this.state,
             checkpointId: this.snapshot.checkpointId,
-            ...(this.level.blackoutOn && {
+            ...((this.level.blackoutOn || this.level.blackoutAtStart) && {
               blackout: !!this.snapshot.blackout,
             }),
             objectives: this.objectives(),
@@ -2568,6 +2729,7 @@ export class MissionScene implements Scene {
 /** Nawigacja wielopiętrowa AI z aktualnym stanem grodzi. Graf odtwarzamy tylko po zmianie przejścia. */
 class EscortMissionRoom extends MissionRoom {
   escort!: MissionEscort;
+  private rescuedCaptive = false;
   escortHealth!: Health;
   private escortId?: EntityId;
   private escortCollider!: Collider;
@@ -2588,6 +2750,7 @@ class EscortMissionRoom extends MissionRoom {
   >();
 
   configure(level: LevelDefinition, models: boolean) {
+    this.rescuedCaptive = !!level.chorusRelay;
     const settings = this.ctx.tuning;
     this.ensureNavigation = () =>
       (this.navigation ??= new ArenaNavigation(
@@ -2620,6 +2783,7 @@ class EscortMissionRoom extends MissionRoom {
     this.escortHealth = new Health(() => t.maxHealth);
     this.damage.register(this.escortId, this.escortHealth, {
       guard: ({ source }) =>
+        !this.rescuedCaptive &&
         this.currentEscort?.state !== 'evacuated' &&
         source !== null &&
         this.entities.team(source) === 'enemy'
@@ -2643,11 +2807,11 @@ class EscortMissionRoom extends MissionRoom {
       this.ctx.tuning,
       t.colliderHeightM,
       t.colliderRadiusM,
-      'bajt',
+      this.rescuedCaptive ? undefined : 'bajt',
     );
     this.root.add(this.escortView.root);
     if (models) void this.escortView.load();
-    if (level.displayPanels) {
+    if (level.displayPanels && !level.blackoutAtStart) {
       this.panels = createDisplayPanels(level.displayPanels);
       this.root.add(this.panels.root);
     }
@@ -2767,7 +2931,9 @@ class EscortMissionRoom extends MissionRoom {
       y: s.position.y + this.ctx.tuning.prototypes.escort.colliderHeightM / 2,
     });
     this.escortCollider.setEnabled(
-      s.state !== 'dead' && s.state !== 'evacuated',
+      (!this.rescuedCaptive || s.state !== 'waiting') &&
+        s.state !== 'dead' &&
+        s.state !== 'evacuated',
     );
   }
   protected override enemyTarget(
@@ -2776,6 +2942,7 @@ class EscortMissionRoom extends MissionRoom {
   ) {
     if (
       player &&
+      !this.rescuedCaptive &&
       this.escortId !== undefined &&
       !this.escortHealth.dead &&
       this.currentEscort &&
@@ -2863,6 +3030,10 @@ class EscortMissionRoom extends MissionRoom {
         s.motion,
         frameDt,
       );
+      if (this.rescuedCaptive && s.state === 'waiting')
+        this.escortView.root.visible = false;
+      if (this.escortPanel && this.rescuedCaptive)
+        this.escortPanel.hidden = s.state === 'waiting';
       if (this.escortLabel && this.escortBar) {
         this.escortLabel.textContent =
           s.state === 'dead'
@@ -2894,6 +3065,313 @@ class EscortMissionRoom extends MissionRoom {
   }
 }
 
+class ChorusMissionRoom extends EscortMissionRoom {
+  private config!: NonNullable<LevelDefinition['chorusRelay']>;
+  private clock = new Chorus();
+  // Wartość rozróżnia zsynchronizowanych żołnierzy od wsparcia tej samej fali.
+  private readonly members = new Map<EntityId, boolean>();
+  private readonly attackers = new Set<EntityId>();
+  private readonly volley = new Set<EntityId>();
+  private beatZones: LevelDefinition['encounters'][number]['zone'][] = [];
+  private readonly civilianIds: EntityId[] = [];
+  private relayId!: EntityId;
+  private core!: Health;
+  private tymon?: Enemy;
+  private threshold = 0;
+  private forced = false;
+  private warned = false;
+  parries = 0;
+  private signal!: (trigger: string) => void;
+  private chorusView?: ChorusView;
+
+  configureChorus(level: LevelDefinition, signal: (trigger: string) => void) {
+    this.config = level.chorusRelay!;
+    this.beatZones = level.encounters
+      .filter((e) => e.chorus)
+      .map((e) => e.zone);
+    this.signal = signal;
+    const { position, capture } = this.config;
+    const model = this.objectiveModel()!;
+    const goal = model.mission.objectives.find((o) => o.id === capture);
+    if (goal?.kind !== 'subdue') throw Error('Brak celu pojmania przekaźnika.');
+    this.threshold = goal.hpFraction;
+    model.retryCapture = (id) => {
+      if (id !== capture) return false;
+      const hp = this.tymon && this.damage.health(this.tymon.id);
+      hp?.set(hp.max * this.ctx.tuning.missions.chorus.reviveHpFraction);
+      if (this.tymon instanceof Assaulter) this.tymon.resetCombat();
+      this.forced = false;
+      return true;
+    };
+    this.relayId = this.entities.create('chorusRelay', 'neutral');
+    this.core = new Health(() => this.ctx.tuning.missions.chorus.relayHp);
+    this.damage.register(this.relayId, this.core, {
+      guard: ({ source }) =>
+        source === this.playerId && this.openS > 0 ? 1 : 0,
+    });
+    const groups = interactionGroups(
+      CollisionGroup.Enemy,
+      CollisionGroup.Player |
+        CollisionGroup.PlayerProjectile |
+        CollisionGroup.World,
+    );
+    const relay = this.world.createCollider(
+      this.rapier.ColliderDesc.cuboid(0.6, 0.45, 0.45)
+        .setSensor(true)
+        .setTranslation(position.x, position.y, position.z)
+        .setCollisionGroups(groups),
+    );
+    this.hurtboxes.add(this.relayId, relay);
+    this.entities.bindCollider(this.relayId, relay.handle);
+    const { bodyHeightM, radiusM } = this.ctx.tuning.civilians;
+    for (const { position: p } of level.civilians ?? []) {
+      const id = this.entities.create('civilian:accord', 'neutral');
+      this.civilianIds.push(id);
+      const collider = this.world.createCollider(
+        this.rapier.ColliderDesc.capsule(bodyHeightM / 2 - radiusM, radiusM)
+          .setTranslation(p.x, p.y + bodyHeightM / 2, p.z)
+          .setCollisionGroups(groups),
+      );
+      this.entities.bindCollider(id, collider.handle);
+      this.hurtboxes.add(id, collider);
+      this.damage.register(id, new Health(() => 1), {
+        guard: ({ source }) => {
+          if (source === this.playerId && !this.warned) {
+            this.warned = true;
+            signal('chorus:civilian');
+          }
+          return 0;
+        },
+      });
+    }
+    this.chorusView = new ChorusView(level, this.root);
+  }
+
+  restoreChorus(saved: MissionSave['chorus']) {
+    this.clock = new Chorus({}, saved?.clock);
+    this.parries = saved?.parries ?? 0;
+    this.warned = saved?.warned ?? false;
+    this.core.reset();
+    const model = this.objectiveModel()!;
+    if (model.objectives[this.config.objective] === 'done') {
+      this.clock.off();
+      this.core.set(0);
+    } else {
+      model.objectives[this.config.capture] = 'pending';
+      delete model.remainingS[this.config.capture];
+    }
+    this.tymon = undefined;
+    this.forced = false;
+    this.members.clear();
+    this.attackers.clear();
+    this.volley.clear();
+  }
+  checkpointChorus() {
+    return {
+      clock: this.clock.snapshot(),
+      parries: this.parries,
+      warned: this.warned,
+    };
+  }
+  setBeat(
+    config: NonNullable<LevelDefinition['encounters'][number]['chorus']>,
+    bonus: boolean,
+  ) {
+    const defaults = this.ctx.tuning.missions.chorus;
+    const period =
+      (bonus ? config.periodSIfBonus : undefined) ??
+      config.periodS ??
+      defaults.periodS;
+    this.clock = new Chorus(
+      {},
+      {
+        active: this.clock.active,
+        elapsedS: this.clock.phase * period,
+        periodS: period,
+        windowS: config.windowS ?? defaults.windowS,
+      },
+    );
+  }
+  join(id: EntityId, synchronized = true) {
+    this.members.set(id, synchronized);
+  }
+  canAttack(id: EntityId, leadS = 0) {
+    return (
+      !this.clock.active || !this.members.get(id) || this.clock.inWindow(leadS)
+    );
+  }
+  recordAttack(id: EntityId) {
+    if (this.members.get(id) && this.clock.inWindow()) this.attackers.add(id);
+  }
+  recordProjectile(id: EntityId, owner: EntityId) {
+    if (this.clock.active && this.attackers.has(owner)) this.volley.add(id);
+  }
+  countParry(id: EntityId | null, projectile: EntityId | null = null) {
+    if (projectile !== null && !this.volley.delete(projectile)) return false;
+    if (id === null || !this.clock.active || !this.attackers.has(id))
+      return false;
+    this.parries++;
+    return true;
+  }
+  bindTymon(id: EntityId) {
+    this.manager.forEach((enemy) => {
+      if (enemy.id !== id) return;
+      this.tymon = enemy;
+      if (enemy instanceof Assaulter)
+        enemy.definition = { ...enemy.definition, attackTags: ['#melee'] };
+      const hp = this.damage.health(id)!;
+      protectCaptive(enemy, hp, this.threshold);
+      if (this.forced) hp.set(hp.max * this.threshold);
+    });
+  }
+  get openS() {
+    const model = this.objectiveModel()!;
+    return this.clock.active && model.objectives[this.config.capture] === 'done'
+      ? (model.remainingS[this.config.capture] ??
+          this.ctx.tuning.missions.chorus.relayWindowS)
+      : 0;
+  }
+  permitsObjective(id: string) {
+    if (id === this.config.objective) return this.core.dead;
+    if (id !== this.config.capture || this.forced) return true;
+    const hp = this.tymon && this.damage.health(this.tymon.id);
+    return !!hp && hp.current <= hp.max * this.threshold + 1e-9;
+  }
+  debugOpen() {
+    if (!this.clock.active) return;
+    this.forced = true;
+    if (this.openS > 0)
+      this.objectiveModel()!.remainingS[this.config.capture] =
+        this.ctx.tuning.missions.chorus.relayWindowS;
+    if (this.tymon) {
+      const hp = this.damage.health(this.tymon.id)!;
+      hp.set(hp.max * this.threshold);
+    }
+    this.capture();
+  }
+  private capture() {
+    const model = this.objectiveModel()!;
+    if (model.done(this.config.capture)) {
+      if (this.tymon instanceof Assaulter) this.tymon.resetCombat();
+      model.remainingS[this.config.capture] =
+        this.ctx.tuning.missions.chorus.relayWindowS;
+      this.signal('chorus:stun');
+    }
+  }
+  override step(dt: number, input: InputSnapshot) {
+    const { pulse, warning } = this.clock.step(dt);
+    if (pulse || warning) {
+      const ids: EntityId[] = [];
+      let livingMember = false;
+      this.manager.forEach((enemy) => {
+        if (
+          !this.members.has(enemy.id) ||
+          enemy.removed ||
+          enemy.current.state === 'dead'
+        )
+          return;
+        livingMember = true;
+        if (this.members.get(enemy.id)) ids.push(enemy.id);
+      });
+      if (pulse) {
+        this.attackers.clear();
+        this.volley.clear();
+      }
+      const audible =
+        livingMember ||
+        this.beatZones.some((zone) =>
+          insideLevelZone(this.playerSnapshot().position, zone),
+        );
+      if (warning && audible) this.ctx.bus.emit('chorus:warning', { ids });
+      if (pulse && audible) {
+        this.ctx.bus.emit('chorus:pulse', { ids });
+        this.ctx.audio?.play('telegraph');
+      }
+    }
+    super.step(dt, input);
+    if (!this.clock.active) return;
+    const model = this.objectiveModel()!;
+    if (this.permitsObjective(this.config.capture)) this.capture();
+    if (!this.core.dead) return;
+    if (
+      model.objectives[this.config.objective] !== 'done' &&
+      !model.done(this.config.objective)
+    )
+      return;
+    this.clock.off();
+    if (this.tymon) {
+      const p = this.tymon.current.position;
+      this.teleportEscort(
+        p.y < this.ctx.tuning.level.killPlaneY
+          ? this.escort.definition.start
+          : {
+              ...p,
+              y: p.y - (this.tymon.definition.body?.controllerOffset ?? 0),
+            },
+      );
+      this.tymon.dispose();
+    }
+    this.signal('chorus:off');
+    this.ctx.bus.emit('chorus:off', {});
+  }
+  override render(
+    alpha: number,
+    frameDt = SIM_DT,
+    cameraOverride?: CameraPose,
+  ) {
+    if (this.chorusView) {
+      const enemies: Vec3[] = [];
+      this.manager.forEach((e) => {
+        if (this.members.get(e.id) && !e.removed && e.current.state !== 'dead')
+          enemies.push(e.current.position);
+      });
+      const goals = this.objectiveModel()!.objectives;
+      this.chorusView.update(
+        this.clock.phase,
+        this.clock.active,
+        enemies,
+        loadSettings().flashes,
+        this.config.amplifiers.map((id) => goals[id] === 'done'),
+        this.openS > 0,
+        frameDt,
+        this.ctx.camera,
+      );
+    }
+    super.render(alpha, frameDt, cameraOverride);
+    this.chorusView?.cullCovered(
+      cameraOverride?.position ??
+        this.ctx.camera?.position ??
+        this.playerSnapshot().position,
+    );
+  }
+  override query(name: string): unknown {
+    if (name === 'chorus')
+      return {
+        ...this.checkpointChorus(),
+        ...this.clock.snapshot(),
+        phase: this.clock.phase,
+        openS: this.openS,
+        position: this.config.position,
+        relayHp: this.core.current,
+        relayId: this.relayId,
+        civilianIds: [...this.civilianIds],
+        tymonId: this.tymon?.id,
+      };
+    return super.query(name);
+  }
+  override dispose() {
+    this.chorusView?.dispose();
+    for (const id of this.relayId === undefined
+      ? this.civilianIds
+      : [...this.civilianIds, this.relayId]) {
+      this.hurtboxes.removeEntity(id);
+      this.damage.unregister(id);
+      this.entities.destroy(id);
+    }
+    super.dispose();
+  }
+}
+
 class TabletMissionRoom extends MissionRoom {
   private carrier?: { enemy: Enemy; objective: string };
   trackBoss(id: EntityId, objective: string) {
@@ -2916,6 +3394,36 @@ class TabletMissionRoom extends MissionRoom {
       model.dropPickup(pickup.id, carrier.enemy.current.position);
     this.carrier = undefined;
   }
+}
+
+function protectCaptive(enemy: Enemy, health: Health, hpFraction: number) {
+  const apply = health.apply.bind(health);
+  const step = enemy.step.bind(enemy);
+  const subdued = () => health.current <= health.max * hpFraction;
+  // Limit po modyfikatorach; oryginalny BossHealth nadal pilnuje progów faz.
+  health.apply = (info) =>
+    apply({
+      amount: Math.min(
+        info.amount,
+        Math.max(0, health.current - health.max * hpFraction),
+      ),
+    });
+  enemy.step = (dt) => {
+    if (!subdued() || health.dead) {
+      step(dt);
+      return;
+    }
+    Object.assign(enemy.previous, structuredClone(enemy.current));
+    enemy.current.state = 'stunned';
+    enemy.current.knockdown = {
+      x: Math.sin(enemy.current.yaw),
+      z: Math.cos(enemy.current.yaw),
+    };
+    enemy.current.attack = undefined;
+    enemy.current.field = undefined;
+    enemy.current.speed = 0;
+    enemy.current.stateTimeS += dt;
+  };
 }
 
 /** Adapter pojmania: zmiany dotyczą wyłącznie instancji celu w tej misji. */
@@ -2952,33 +3460,7 @@ class SubdueMissionRoom extends MissionRoom {
     const enemy = target;
     const health = this.damage.health(id)!;
     this.captive = { enemy, health, objective };
-    const apply = health.apply.bind(health);
-    const step = enemy.step.bind(enemy);
-    const subdued = () => health.current <= health.max * objective.hpFraction;
-    // Limit po modyfikatorach; oryginalny BossHealth nadal pilnuje progów faz.
-    health.apply = (info) =>
-      apply({
-        amount: Math.min(
-          info.amount,
-          Math.max(0, health.current - health.max * objective.hpFraction),
-        ),
-      });
-    enemy.step = (dt) => {
-      if (!subdued() || health.dead) {
-        step(dt);
-        return;
-      }
-      Object.assign(enemy.previous, structuredClone(enemy.current));
-      enemy.current.state = 'stunned';
-      enemy.current.knockdown = {
-        x: Math.sin(enemy.current.yaw),
-        z: Math.cos(enemy.current.yaw),
-      };
-      enemy.current.attack = undefined;
-      enemy.current.field = undefined;
-      enemy.current.speed = 0;
-      enemy.current.stateTimeS += dt;
-    };
+    protectCaptive(enemy, health, objective.hpFraction);
     this.captureOff?.();
     this.captureOff = this.ctx.bus.on('enemy_killed', (event) => {
       if (event.id === id) model.failed = objective.id;

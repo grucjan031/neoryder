@@ -13142,6 +13142,12 @@
   ],
   "decor": [
     {
+      "model": "bw_stn_bar_table",
+      "position": { "x": -13, "y": 0, "z": -4.5 },
+      "scale": 1,
+      "after": "m18-strojenie"
+    },
+    {
       "model": "fus_capacitor_bank",
       "position": { "x": 15.8, "y": 0.436, "z": 14.9 },
       "scale": 0.35,

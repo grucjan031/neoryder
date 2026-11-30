@@ -1,0 +1,14 @@
+{
+  "id": "m18Pasaz",
+  "firstBreakS": 0,
+  "breakS": 1,
+  "maxAlive": 8,
+  "minSpawnDistance": 0,
+  "spawnPoints": [
+    { "x": 80, "y": 0, "z": 1.4 },
+    { "x": 89, "y": 0, "z": -1.4 }
+  ],
+  "waves": [
+    { "spawnIntervalS": 0.12, "groups": [{ "enemy": "drone", "count": 3 }] }
+  ]
+}

@@ -74,7 +74,9 @@ export const npcTextsSchema = z.object({
     }),
   ),
 });
-export type NpcTexts = z.infer<typeof npcTextsSchema>;
+export type NpcTexts = z.infer<typeof npcTextsSchema> & {
+  residents?: readonly HubNpcDef[];
+};
 export type NpcText = NpcTexts['npcs'][number];
 
 export function loadNpcTexts(
@@ -91,7 +93,7 @@ export function loadNpcTexts(
       if (npcs && !npcs.some((npc) => npc.id === id))
         throw new Error(`Nieznany NPC w rozmowie ${conversation.id}: ${id}.`);
   }
-  return texts;
+  return npcs ? { ...texts, residents: npcs } : texts;
 }
 
 /** Wymiary kolidera NPC (cylinder pionowy) i bryły `focus` do wyboru promieniem. */

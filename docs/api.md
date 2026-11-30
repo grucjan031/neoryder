@@ -2845,3 +2845,13 @@ Cele obsługują `availableWhileGroup: { group, count }`. Premia `objectiveDone`
 W poziomie z zaciemnieniem `displayPanels[].beaconHz` oznacza częstotliwość pulsowania kuli ostrzegawczej, a `label` zamienia panel w szyld z tekstem. Pola `size`, `position`, `yaw` i `color` definiują wymiary, umiejscowienie i barwę. Szyldy i lampy ostrzegawcze M17 mają `grid: false`.
 
 Dekoracja GLB z `grid: true` i opcjonalnym `tint` ma własne materiały emisyjne. Zaciemnienie wygasza nadruk ekranu i świetlne elementy obudowy razem z lampami sieci.
+
+### Chór i przekaźnik (M18)
+
+W M18 `sightScreenBlocks` wskazuje indeksy pionowych, nieobróconych płyt w `blocks`. Widok może odrzucić statyczną siatkę, jeśli cała jej obwiednia rzutuje się na płytę z pozycji kamery.
+
+Poziom z `blackoutAtStart: true` od pierwszej klatki używa wygaszonej sieci. Pole `chorusRelay` podaje pozycje rdzenia i emitera, identyfikatory celów pojmania i zniszczenia oraz trzech wzmacniaczy. Zsynchronizowane spotkanie podaje `chorus: { periodS, windowS, periodSIfBonus? }`. Opcjonalna zależność AI `attackGate?(id: EntityId, leadS: number): boolean` dopuszcza wejście w zapowiedź, jeśli po `leadS` jej koniec wypada w oknie pulsu. `onAttackStart?(id)` zgłasza początek wymachu lub salwy przed obsługą trafienia. `Assaulter.resetCombat()` usuwa hitbox i zwalnia token.
+
+EventBus publikuje `chorus:warning` pół okresu przed uderzeniem i `chorus:pulse` na jego początku (oba z polem `ids: EntityId[]`). Zniszczenie odsłoniętego rdzenia publikuje `chorus:off` z pustym obiektem. Premia `parriesOnPulse` przyznaje nagrodę po `count` parowaniach Kuriera przeciw uczestnikom, którzy rozpoczęli atak w bieżącym takcie. Pocisk identyfikuje strzelca przez `parry_success.attacker`. Rejestr `projectile_spawned` wiąże też identyfikator pocisku z salwą i wygasa na kolejnym pulsie.
+
+Premia `allObjectives` wymaga wykonania wszystkich celów z `objectives` przed pierwszym wejściem do sekcji `beforeSection`. Stan punktu kontrolnego obejmuje fazę i okres zegara, liczbę parowań, ostrzeżenie dla gracza i wynik premii. Odtworzenie punktu przed placem rozpoczyna walkę z Tymonem od początku. Punkt zapisany po zniszczeniu rdzenia wznawia eskortę z wyłączonym Chórem.

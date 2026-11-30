@@ -60,6 +60,8 @@ export class MissionObjectives {
   /** Host może blokować ukończenie (np. osłoną), zachowując widoczny kierunek celu. */
   blockedByEncounter: (objective: MissionObjective) => boolean = () => false;
   canComplete: (objective: MissionObjective) => boolean = () => true;
+  /** Misje z okresową osłoną mogą wznowić walkę po utracie okna pojmania. */
+  retryCapture?: (id: string) => boolean;
   parallelOptional = false;
   optionalAvailable: (objective: MissionObjective) => boolean = () => true;
   private readonly pauseAnnounced = new Set<string>();
@@ -224,6 +226,13 @@ export class MissionObjectives {
         (this.remainingS[objective.id] ?? objective.timeLimitS) - dt,
       );
       if (this.remainingS[objective.id]! <= 1e-9) {
+        if (this.retryCapture?.(objective.id)) {
+          this.objectives[objective.id] = 'pending';
+          delete this.progress[objective.id];
+          delete this.progress[objective.neutralizeWith];
+          delete this.remainingS[objective.id];
+          continue;
+        }
         this.failed = objective.id;
         return;
       }
