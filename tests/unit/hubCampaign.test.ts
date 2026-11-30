@@ -25,6 +25,29 @@ const M18 = 'm18-strojenie';
 const layout = loadHubLayout(hideoutData);
 const texts = loadNpcTexts(npcTextData, layout.npcs);
 
+it('po Pionie rozmowy prowadzą tylko obecni NPC, a Ida siedzi na peronie', () => {
+  const progress = new Set([M18, 'm19-pion']);
+  const active = applyHubCampaign(layout, progress).npcs!;
+  const dialogue = applyCampaignTexts(texts, progress);
+  for (const id of ['ida', 'mira', 'tymon', 'wolan', 'bajt']) {
+    expect(active.some((n) => n.id === id)).toBe(true);
+    expect(
+      dialogue.npcs
+        .find((n) => n.id === id)
+        ?.campaignLines?.some((l) => l.after === 'm19-pion'),
+    ).toBe(true);
+  }
+  for (const c of dialogue.conversations ?? [])
+    for (const line of c.lines)
+      expect(active.some((n) => n.id === line.npc)).toBe(true);
+  expect(active.find((n) => n.id === 'ida')?.animation).toBe(
+    'Sitting_Idle_Loop',
+  );
+  expect(
+    applyHubCampaign(layout, new Set([M18])).npcs?.some((n) => n.id === 'ida'),
+  ).toBe(false);
+});
+
 it('po zalaniu zostają woda, wyłamane drzwi i dwa pozostałe ognie', () => {
   const before = applyHubCampaign(layout, new Set([M14]));
   const after = applyHubCampaign(layout, new Set([M14, 'm15-kamienna']));
@@ -94,6 +117,7 @@ it('dane kryjówki mają wpisy dla misji dema i odejścia Tomasza po M14', () =>
       M16,
       'm17-przerwa-w-dostawie',
       M18,
+      'm19-pion',
     ].sort(),
   );
   const react = (mission: string): number =>
