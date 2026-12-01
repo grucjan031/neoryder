@@ -5,7 +5,9 @@ import {
   type AuditMapData,
 } from '../../src/world/mapAudit';
 import { auditMaps } from '../../tools/levels/mapAuditCatalog';
-import baseline from './mapAudit.baseline.json';
+import database from './mapAudit.baseline.json';
+import { canonicalRule } from '../../src/world/mapAuditRules';
+const { $aliases, ...baseline } = database;
 
 const pos = (x = 0, y = 0, z = 0) => ({ x, y, z });
 const block = (
@@ -248,6 +250,8 @@ it('raportuje osobno brakujące warstwy oprawy', () => {
 });
 
 it('każda mapa ma próg błędów', () => {
+  for (const [alias, id] of Object.entries($aliases))
+    expect(canonicalRule(alias)).toBe(id);
   expect([...auditMaps.keys()].sort()).toEqual(Object.keys(baseline).sort());
 });
 it.each(['run7', 'run8', 'run9'])(
@@ -256,15 +260,21 @@ it.each(['run7', 'run8', 'run9'])(
     expect(auditMap(auditMaps.get(mapId)!, { mapId })).toEqual([]);
   },
 );
+const modelTool = '../../tools/review/modelAudit.mjs';
+const { catalogCosts } = await import(modelTool);
+const costs = catalogCosts();
 it.each(Object.entries(baseline))(
-  '%s mieści się w bazowej liczbie error (%i)',
+  '%s mieści się w bazie każdej reguły',
   (mapId, limit) => {
-    const findings = auditMap(auditMaps.get(mapId)!, { mapId }).filter(
-      (f) => f.severity === 'error',
+    const counts: Record<string, number> = {};
+    for (const f of auditMap(auditMaps.get(mapId)!, {
+      mapId,
+      full: true,
+      costs,
+    }))
+      if (f.severity === 'error') counts[f.rule] = (counts[f.rule] ?? 0) + 1;
+    expect(counts, 'Wzrost oznacza regresję, po spadku obniż bazę.').toEqual(
+      limit,
     );
-    expect(
-      findings.length,
-      findings.map((f) => f.path + ' ' + f.message).join('\n'),
-    ).toBeLessThanOrEqual(limit);
   },
 );

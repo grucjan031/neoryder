@@ -203,11 +203,12 @@ for (const [i, [key, name, a, b, width, n]] of rooms.entries()) {
       });
       if (key === 'odwrot' && x < 178)
         decal('floor_lane_line', x, side * 2.7, 1.8, 0.14);
-      // Ślady wycieków biegną wzdłuż mocowań instalacji.
+      // Cała naklejka musi mieścić się na licu odcinka ściany.
+      const streakWidth = 0.85 + (Math.floor(x) % 3) * 0.35;
       wallDecal(
         'leak_streak',
-        v(x + 0.4, 1.3, side * (r - 0.018)),
-        0.85 + (Math.floor(x) % 3) * 0.35,
+        v(Math.min(x + 0.4, b - streakWidth / 2), 1.3, side * (r - 0.018)),
+        streakWidth,
         2.3,
         side < 0 ? 0 : Math.PI,
         { opacity: 0.52 },

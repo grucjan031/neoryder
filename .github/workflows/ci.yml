@@ -15,6 +15,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: node tools/review/ledger.mjs update --check
       - run: npm run typecheck
       - run: npm run lint
       - run: npm test

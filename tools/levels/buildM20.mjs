@@ -227,6 +227,13 @@ level.displayPanels.push({
   yaw: 0,
   beaconHz: 0.5,
 });
+level.auditIgnore ??= [];
+level.auditIgnore.push({
+  rule: 'forbiddenColor',
+  path: `displayPanels[${level.displayPanels.length - 1}].color`,
+  reason:
+    'Dioda kamery Chóru w biurze Sarneckiego: wróg patrzy, czerwień zgodna z ADR 0006.',
+});
 for (let i = 0; i < 14; i++)
   block(
     v(25 + i * 0.9, -8 - (i % 4), -8 + i * 2.3),
