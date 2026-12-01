@@ -165,6 +165,19 @@ describe('StatusSystem — efekty', () => {
     expect(dealt.filter((e) => e.target === a)).toHaveLength(2);
   });
 
+  it('Namiar zwiększa obrażenia gracza o 20% przez sześć sekund', () => {
+    const { damage, player, spawn, statuses, step } = setup();
+    const target = spawn(0);
+    statuses.apply(target, { id: 'marked', durationS: 6 }, player);
+    const hit = () =>
+      damage.deal(target, { amount: 10, source: player, tags: [] });
+    expect(hit()).toBeCloseTo(12);
+    step(6 - SIM_DT);
+    expect(hit()).toBeCloseTo(12);
+    step(SIM_DT);
+    expect(hit()).toBe(10);
+  });
+
   it('raises damageTaken by percent per overload stack and removes it on expiry', () => {
     const { damage, player, spawn, statuses, stats, step } = setup();
     const a = spawn(0);
@@ -240,6 +253,7 @@ describe('StatusSystem — efekty', () => {
     expect([...statusDefinitions.keys()].sort()).toEqual([
       'burning',
       'jammed',
+      'marked',
       'overload',
       'slowed',
       'stunned',

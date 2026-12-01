@@ -17,6 +17,9 @@ export const STAT_IDS = [
   'gravityScale',
   'arenaLightScale',
   'ammoCapacity',
+  'accuracy',
+  'engageRange',
+  'reloadTime',
 ] as const;
 export type StatId = (typeof STAT_IDS)[number];
 export type ModifierType = 'flat' | 'percent' | 'mult';

@@ -535,8 +535,13 @@ describe('warsztat: nawigacja klawiaturą i padem, porównanie statystyk', () =>
     expect(selectedTab(panel.root)).toBe('builds');
     expect(panel.root.querySelector('#workshop-pane-builds')).not.toBeNull();
     panel.cycleTab!(1);
+    expect(selectedTab(panel.root)).toBe('squad');
+    expect(panel.root.querySelector('#workshop-pane-squad')).not.toBeNull();
+    panel.cycleTab!(1);
     // Zapętlenie pomija ukrytą zakładkę Wydobycie.
     expect(selectedTab(panel.root)).toBe('weapon');
+    panel.cycleTab!(-1);
+    expect(selectedTab(panel.root)).toBe('squad');
     panel.cycleTab!(-1);
     expect(selectedTab(panel.root)).toBe('builds');
   });

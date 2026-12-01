@@ -2,6 +2,7 @@
   "id": "executor",
   "threatCost": 6,
   "kind": "executor",
+  "elite": true,
   "model": "enemy_executor",
   "grabbable": false,
   "maxHealth": 220,

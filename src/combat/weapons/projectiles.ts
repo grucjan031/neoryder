@@ -36,6 +36,7 @@ export interface ProjectileSpec {
   timed?: boolean;
   gravity?: number;
   explode?: {
+    enemiesOnly?: boolean;
     cluster?: Extract<WeaponDefinition, { fireMode: 'lob' }>['cluster'];
     radiusM: number;
     damage: number;
@@ -543,7 +544,11 @@ export class ProjectileSystem {
         point,
       });
     for (const box of targets) {
-      if (box.entity === owner) continue;
+      if (
+        box.entity === owner ||
+        (explosion.enemiesOnly && this.entities.team(box.entity) !== 'enemy')
+      )
+        continue;
       this.damage.deal(box.entity, {
         source: owner,
         weaponId,

@@ -35,6 +35,7 @@ import {
   loadSettings,
   SAVE_VERSION,
   type EndlessSavePort,
+  type SaveStore,
 } from '../core/save';
 import type {
   BoardResult,
@@ -42,7 +43,7 @@ import type {
   EndlessScore,
   ProfileId,
 } from '../core/endlessSave';
-import type { RunRewards } from '../core/metaTypes';
+import type { RunRewards, MetaState } from '../core/metaTypes';
 import { Stats, type StatModifier } from '../core/stats';
 import { DamageSystem, Health, Hurtboxes } from '../combat/damage';
 import { withBladeOverride } from '../combat/melee/bladeSchema';
@@ -84,6 +85,7 @@ import type { ResolvedLoadout } from '../progression/patches';
 import { SynergySystem } from '../progression/synergies';
 import { ImplantSystem, type ImplantDefinition } from '../progression/implants';
 import { MetaManager } from '../progression/meta';
+import { updateMetaManager } from '../progression/metaSave';
 import { createStarterMetaState } from '../progression/progressionSchema';
 import { createStyleLights } from '../render/lights';
 import { getMaterial } from '../render/materials';
@@ -110,6 +112,7 @@ import { StatusVfx } from '../vfx/statusVfx';
 import { loadWaves, WaveDirector } from '../world/waves';
 import type { WavesDefinition } from '../world/waves';
 import { AllySquad } from '../allies/squad';
+import { SceneAllyProgress } from '../allies/sceneProgress';
 import {
   buildFloorNavigation,
   SquadPresenter,
@@ -285,6 +288,10 @@ export class Arena implements Scene {
   /** Drużyna wybrana w kryjówce, na ekranie buildu albo `?squad=`; wraca przy każdym resecie. */
   private squadPicks: string[] = [];
   private completedMissions: string[] = [];
+  private readonly allyProgress = new SceneAllyProgress();
+  private roundId = '';
+  private roundPractice = false;
+  private readonly pendingRounds = new Map<string, () => Promise<void>>();
   private allyNav: AllyNavigation | null | undefined;
   private scaledWaves: { scale: number; def: WavesDefinition } = {
     scale: 1,
@@ -326,6 +333,7 @@ export class Arena implements Scene {
     private readonly endlessSaveOverride?: EndlessSavePort,
     /** Testy map: bez fal i wrogów. */
     private readonly peaceful = false,
+    private readonly metaStore: SaveStore = createIndexedDbSaveStore(),
   ) {}
 
   async init(ctx: GameContext, three: ThreeScene): Promise<void> {
@@ -351,8 +359,7 @@ export class Arena implements Scene {
       typeof location === 'undefined'
         ? []
         : parseSquadParam(new URLSearchParams(location.search).get('squad'));
-    if (this.selectBuild || requestedSquad.length > 0)
-      this.completedMissions = await this.loadCompletedMissions();
+    await this.loadSquadMeta();
     if (this.disposed) return;
     this.squadPicks = this.sanitizePicks(requestedSquad);
     this.rapier = await initPhysics();
@@ -484,6 +491,10 @@ export class Arena implements Scene {
       damage: this.damage,
       hurtboxes: this.hurtboxes,
       projectiles: this.projectiles,
+      progress: (id) => this.allyProgress.get(id),
+      statuses: this.statuses,
+      energy: () => this.energy,
+      aim: () => this.aim(),
       navigation: () => this.allyNavigation(),
       leader: () => {
         const state = this.player.getState();
@@ -499,13 +510,19 @@ export class Arena implements Scene {
         };
       },
       hostiles: () => {
-        const list: { id: EntityId; position: Vec3; centerM: number }[] = [];
+        const list: {
+          id: EntityId;
+          position: Vec3;
+          centerM: number;
+          elite: boolean;
+        }[] = [];
         this.manager.forEach((enemy) => {
           if (!enemy.removed && enemy.current.state !== 'dead')
             list.push({
               id: enemy.id,
               position: enemy.current.position,
               centerM: enemy.definition.body?.centerY ?? 0,
+              elite: !!(enemy.definition.elite || enemy.definition.boss),
             });
         });
         return list;
@@ -734,9 +751,14 @@ export class Arena implements Scene {
         if (killer === playerId) this.kills++;
       }),
       // Po fali wracają sojusznicy, którzy nie doczekali podniesienia.
-      ctx.bus.on('wave_cleared', () => this.squad.restore()),
+      ctx.bus.on('wave_cleared', ({ wave }) => {
+        this.squad.restore();
+        if (!this.infinite && wave === this.director.totalWaves)
+          this.finishArena('victory');
+      }),
     );
     this.joinSquad();
+    this.startArenaRound();
     this.registerCommands(playerId);
     this.emitHealth();
     this.heldItem.reset(this.loadout.startHeld);
@@ -1382,6 +1404,7 @@ export class Arena implements Scene {
       }
       barrier ??= power;
     }
+    if (this.squad.fieldBarrier?.active) barrier = this.squad.fieldBarrier;
     if (barrier && this.state === 'playing')
       this.barrierView.render(barrier, pose);
     else this.barrierView.root.visible = false;
@@ -1427,6 +1450,7 @@ export class Arena implements Scene {
     this.deadS = 0;
     this.director.stop();
     if (this.attempt) void this.finishEndless(this.attempt);
+    else this.finishArena('death');
     if (typeof document !== 'undefined') document.exitPointerLock?.();
   }
 
@@ -1503,35 +1527,44 @@ export class Arena implements Scene {
     const roomsCleared = endlessRewardRooms(score.wave, this.profile);
     const loadoutId = this.loadout.id;
     const implants = this.implants!.ids();
+    const allies = this.squad.snapshots();
+    let updated: MetaState['allies'] | undefined;
     attempt.settlement = 'saving';
     show();
     try {
       const result = await this.endlessSave!.finish(
         score,
-        roomsCleared === 0
+        roomsCleared === 0 && !allies.length
           ? undefined
           : (saved) => {
               const meta = saved
                 ? MetaManager.restore(saved.meta)
                 : new MetaManager(createStarterMetaState());
-              const result = meta.applyRun(
-                {
-                  outcome: 'death',
-                  seed: attempt.id,
-                  loadoutId,
-                  elapsedS: score.elapsedS,
-                  kills: 0,
-                  roomsCleared,
-                  elitesCleared: 0,
-                  threatLevel: 0,
-                  layerReached: score.wave,
-                  implants,
-                  damage: { melee: 0, power: 0, gun: 0, other: 0 },
-                },
-                attempt.id,
-              );
-              if (!result.applied) return null;
-              attempt.rewards = result.rewards;
+              if (!roomsCleared) {
+                if (!meta.applyAllyOutcome(allies, 'death', attempt.id))
+                  return null;
+              } else {
+                const result = meta.applyRun(
+                  {
+                    outcome: 'death',
+                    allies,
+                    seed: attempt.id,
+                    loadoutId,
+                    elapsedS: score.elapsedS,
+                    kills: 0,
+                    roomsCleared,
+                    elitesCleared: 0,
+                    threatLevel: 0,
+                    layerReached: score.wave,
+                    implants,
+                    damage: { melee: 0, power: 0, gun: 0, other: 0 },
+                  },
+                  attempt.id,
+                );
+                if (!result.applied) return null;
+                attempt.rewards = result.rewards;
+              }
+              updated = meta.state.allies;
               const stamp = Date.now();
               return {
                 saveVersion: SAVE_VERSION,
@@ -1543,6 +1576,7 @@ export class Arena implements Scene {
         this.profileId,
       );
       attempt.result = result;
+      if (updated) this.updateAllyProgress(updated);
       const best = result.board[0]!;
       this.best = { wave: best.wave, elapsedS: best.elapsedS };
       attempt.settlement = 'saved';
@@ -1562,6 +1596,7 @@ export class Arena implements Scene {
    * pozycja gracza. Fale i AI dostają świeże strumienie Rng — ten sam seed = ten sam przebieg.
    */
   reset(): void {
+    this.startArenaRound();
     this.manager.despawnAll();
     this.squad.dismiss();
     if (this.attempt) {
@@ -1643,13 +1678,52 @@ export class Arena implements Scene {
     );
   }
 
-  private async loadCompletedMissions(): Promise<string[]> {
+  private async loadSquadMeta(): Promise<void> {
     try {
-      const save = await createIndexedDbSaveStore().loadMeta();
-      return save?.meta.campaign.completed ?? [];
+      const save = await this.metaStore.loadMeta();
+      this.completedMissions = save?.meta.campaign.completed ?? [];
+      this.allyProgress.replace(save?.meta.allies ?? {});
     } catch {
-      return [];
+      // Scena debug bez IndexedDB działa na startowym poziomie drużyny.
     }
+  }
+
+  private updateAllyProgress(rows: MetaState['allies']): void {
+    if (this.disposed) return;
+    this.allyProgress.replace(rows);
+    for (const id of this.squadPicks) this.squad.refreshProgress(id);
+  }
+
+  private startArenaRound(): void {
+    if (this.infinite || this.peaceful) return;
+    for (const retry of this.pendingRounds.values()) void retry();
+    this.roundPractice = false;
+    this.roundId = `arena:${this.ctx.rng.getState()}:${Date.now()}:${++this.attemptNumber}`;
+  }
+
+  private finishArena(outcome: 'victory' | 'death'): void {
+    if (!this.roundId || this.roundPractice || !this.squad.size) return;
+    const id = this.roundId;
+    const allies = this.squad
+      .snapshots()
+      .map(({ id, kills }) => ({ id, kills }));
+    this.roundId = '';
+    const save = async (): Promise<void> => {
+      this.pendingRounds.delete(id);
+      try {
+        const manager = await updateMetaManager(this.metaStore, (meta) =>
+          meta.applyAllyOutcome(allies, outcome, id),
+        );
+        this.updateAllyProgress(manager.state.allies);
+      } catch (error) {
+        this.pendingRounds.set(id, save);
+        console.warn(
+          'Nie udało się zapisać doświadczenia drużyny. Kolejna próba areny ponowi zapis.',
+          error,
+        );
+      }
+    };
+    void save();
   }
 
   private allyNavigation(): AllyNavigation | null {
@@ -1792,6 +1866,7 @@ export class Arena implements Scene {
       const off = this.ctx.commands?.register(name, help, (args) => {
         if (this.attempt && name !== 'endless' && name !== 'execute')
           this.attempt.practice = true;
+        if (!this.infinite && name !== 'execute') this.roundPractice = true;
         return run(args);
       });
       if (off) this.off.push(off);
@@ -1816,6 +1891,9 @@ export class Arena implements Scene {
         },
       );
     this.squad.registerCommands(register);
+    this.allyProgress.register(register, (id) =>
+      this.squad.refreshProgress(id),
+    );
     register('tp', 'tp <x> <z> [yawDeg] [pitchDeg]', (args) => {
       const [x, z, yaw = 0, pitch = 0] = args.map(Number);
       if (
@@ -2103,6 +2181,12 @@ export class Arena implements Scene {
         return this.kills;
       case 'allies':
         return this.squad.snapshots();
+      case 'allyBarrier':
+        return this.squad.fieldBarrier?.active ?? false;
+      case 'allyMarked':
+        return this.enemyIds().filter((id) => this.statuses.has(id, 'marked'));
+      case 'allyProgress':
+        return this.allyProgress.query();
       case 'allyKills':
         return this.squad.kills;
       case 'squadOrder':

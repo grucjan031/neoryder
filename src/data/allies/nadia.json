@@ -30,7 +30,42 @@
     "pantsColor": "#3a3f47",
     "accentColor": "#ffae1a"
   },
+  "abilities": [
+    {
+      "id": "namiar",
+      "name": "Namiar",
+      "description": "Oznacza elitę lub bossa na 6 s. Oznaczony wróg otrzymuje o 20% więcej obrażeń.",
+      "unlockLevel": 2,
+      "cooldownS": 20,
+      "trigger": {
+        "kind": "elite"
+      },
+      "effect": {
+        "kind": "mark",
+        "status": "marked",
+        "durationS": 6
+      }
+    },
+    {
+      "id": "strzalPrzebijajacy",
+      "name": "Strzał przebijający",
+      "description": "Przy skupionym ogniu lub przeciw celowi z co najmniej 60% zdrowia strzela za potrójne obrażenia, przebijając dwa cele.",
+      "unlockLevel": 4,
+      "cooldownS": 15,
+      "trigger": {
+        "kind": "focusOrHealthy",
+        "minHp": 0.6
+      },
+      "effect": {
+        "kind": "pierce",
+        "multiplier": 3,
+        "targets": 2
+      }
+    }
+  ],
   "barks": {
+    "ability_namiar": ["Mam namiar!"],
+    "ability_strzalPrzebijajacy": ["Czysta linia, przebijam!"],
     "orderFocus": ["Widzę cel. Biorę go.", "Mam go na muszce."],
     "orderMove": ["Sprawdzę ten punkt.", "Idę na pozycję."],
     "orderFollow": ["Tuż za tobą.", "Widzę cię, ruszam."],

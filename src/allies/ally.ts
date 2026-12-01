@@ -6,6 +6,9 @@ import type { Stats } from '../core/stats';
 import type { Tuning } from '../core/tuning';
 import type { AllyBark, AllyDefinition } from './allySchema';
 import { selectAllyTarget } from './targeting';
+import { abilityTarget, type AbilityTarget } from './abilities';
+import type { AllyAbility } from './allySchema';
+import type { SquadMemberState } from './roster';
 
 export type AllyState =
   | 'follow'
@@ -19,7 +22,7 @@ export type { AllyOrder } from './orders';
 import type { AllyOrder, SquadOrder } from './orders';
 export type AllyMotion = 'idle' | 'walk' | 'run';
 export type AllyParams = Tuning['allies'];
-export type AllyReviveSource = 'player' | 'checkpoint' | 'debug';
+export type AllyReviveSource = 'player' | 'checkpoint' | 'debug' | 'injector';
 
 /** Wycinek `ArenaNavigation`; bez nawigacji sojusznik idzie prosto do celu, omijając ściany. */
 export interface AllyNavigation {
@@ -33,6 +36,8 @@ export interface AllyHostile {
   position: Vec3;
   centerM: number;
   attackingPlayer: boolean;
+  elite?: boolean;
+  hpFraction?: number;
 }
 
 /** Gracz: stopy, yaw kamery (przód = −sin, −cos) i to, czy żyje. */
@@ -40,6 +45,7 @@ export interface AllyLeader {
   position: Vec3;
   yaw: number;
   alive: boolean;
+  hpFraction?: number;
 }
 
 export interface AllyShot {
@@ -66,6 +72,12 @@ export interface AllyEnvironment {
   /** Stopy pozostałych aktywnych sojuszników. */
   mates(self: Ally): readonly Vec3[];
   fire(self: Ally, shot: AllyShot): void;
+  useAbility?(
+    self: Ally,
+    ability: AllyAbility,
+    target: AbilityTarget,
+    origin: Vec3,
+  ): boolean;
   emit(self: Ally, event: AllyEvent): void;
 }
 
@@ -113,6 +125,76 @@ const TELEPORT_ANGLES = [
  */
 export class Ally {
   kills = 0;
+  injectorUsed = false;
+  level = 1;
+  reviveAfterS?: number;
+  private readonly abilityCooldowns = new Map<string, number>();
+  restoreAttempt(
+    state: Pick<SquadMemberState, 'kills' | 'injectorUsed' | 'cooldowns'>,
+  ): void {
+    this.kills = state.kills ?? 0;
+    this.injectorUsed = state.injectorUsed ?? false;
+    this.abilityCooldowns.clear();
+    for (const ability of this.definition.abilities) {
+      const seconds = state.cooldowns?.[ability.id];
+      if (seconds && seconds > 0)
+        this.abilityCooldowns.set(ability.id, seconds);
+    }
+  }
+  exportCooldowns(): Record<string, number> | undefined {
+    if (this.abilityCooldowns.size)
+      return Object.fromEntries(this.abilityCooldowns);
+  }
+  refreshStats(next: Stats): void {
+    const fraction = this.health.current / this.health.max;
+    for (const source of new Set(
+      this.stats.modifiers().map((mod) => mod.source),
+    )) {
+      if (source === 'allyLevel' || source.startsWith('allyGear:'))
+        this.stats.removeBySource(source);
+    }
+    for (const mod of next.modifiers()) this.stats.add(mod);
+    this.health.set(fraction * this.health.max);
+  }
+  useAbility(
+    ability: AllyAbility,
+    force = false,
+    targetId = this.targetId,
+  ): boolean {
+    if (
+      this.down ||
+      !this.env.useAbility ||
+      (!force &&
+        (this.level < ability.unlockLevel ||
+          (this.abilityCooldowns.get(ability.id) ?? 0) > epsilon))
+    )
+      return false;
+    const target = abilityTarget(
+      ability,
+      {
+        origin: this.pos,
+        range: this.stats.get('engageRange'),
+        leader: this.env.leader(),
+        order: this.order,
+        hostiles: this.env.hostiles(),
+        targetId,
+        clear: (_, to) => this.env.clear(this.eye(), to),
+      },
+      force,
+    );
+    if (!target || !this.env.useAbility(this, ability, target, this.muzzle())) {
+      // Skan grup i linii wzroku ma rytm wyboru celu, także gdy brakuje skupiska.
+      if (!force) this.abilityCooldowns.set(ability.id, this.params.retargetS);
+      return false;
+    }
+    this.abilityCooldowns.set(ability.id, ability.cooldownS);
+    this.bark(`ability_${ability.id}`, true);
+    if (ability.effect.kind === 'pierce' || ability.effect.kind === 'lob') {
+      this.shotS = 0;
+      this.shots++;
+    }
+    return true;
+  }
   private _state: AllyState = 'follow';
   private _order: AllyOrder = 'follow';
   private _motion: AllyMotion = 'idle';
@@ -160,6 +242,12 @@ export class Ally {
     private readonly params: AllyParams,
     private readonly rng: Rng,
   ) {
+    if (!stats.getBase('engageRange'))
+      stats.setBase('engageRange', definition.engageRangeM);
+    if (!stats.getBase('reloadTime'))
+      stats.setBase('reloadTime', definition.weapon.reloadS);
+    if (!stats.getBase('accuracy'))
+      stats.setBase('accuracy', definition.accuracy);
     this.pos = { ...start };
     this.holdPoint = { ...start };
     this.anchor = { ...start };
@@ -282,7 +370,7 @@ export class Ally {
     this.env.emit(this, {
       type: 'bark',
       kind,
-      text: this.rng.pick(this.definition.barks[kind]),
+      text: this.rng.pick(this.definition.barks[kind]!),
     });
   }
 
@@ -295,6 +383,10 @@ export class Ally {
     this.invulnS = Math.max(0, this.invulnS - dt);
     this.barkS = Math.max(0, this.barkS - dt);
     this.coverRetryS = Math.max(0, this.coverRetryS - dt);
+    for (const [id, left] of this.abilityCooldowns) {
+      if (left <= dt + epsilon) this.abilityCooldowns.delete(id);
+      else this.abilityCooldowns.set(id, left - dt);
+    }
     if (this.down) {
       this.stepDowned(dt);
       return;
@@ -317,6 +409,8 @@ export class Ally {
     else if (gap > p.leashM) this.leashed = true;
     else if (gap <= p.leashResumeM) this.leashed = false;
     const target = this.acquire(dt);
+    for (const ability of this.definition.abilities)
+      if (this.useAbility(ability, false, target?.id ?? null)) break;
     if (this._state === 'takeCover') this.stepCover(dt, target);
     else if (this._state === 'reposition') this.stepReposition(dt, target);
     else if (
@@ -399,6 +493,15 @@ export class Ally {
   private stepDowned(dt: number): void {
     if (this._evacuated) return;
     this.downedS += dt;
+    if (
+      !this.injectorUsed &&
+      this.reviveAfterS !== undefined &&
+      this.downedS + epsilon >= this.reviveAfterS
+    ) {
+      this.injectorUsed = true;
+      this.revive('injector');
+      return;
+    }
     if (this.assisted) {
       this.assisted = false;
       this.setState('reviving');
@@ -454,7 +557,7 @@ export class Ally {
         attackingPlayer: hostile.attackingPlayer,
       })),
       {
-        rangeM: this.definition.engageRangeM,
+        rangeM: this.stats.get('engageRange'),
         attackerBias:
           this._order === 'cover' ? p.coverAttackerBias : p.playerAttackerBias,
         focusId: this.focusId,
@@ -513,7 +616,7 @@ export class Ally {
       }
     } else if (
       this.phaseS + epsilon >=
-      (this.phase === 'reload' ? w.reloadS : w.cooldownS)
+      (this.phase === 'reload' ? this.stats.get('reloadTime') : w.cooldownS)
     ) {
       this.phase = 'aim';
       this.phaseS = 0;
@@ -530,7 +633,8 @@ export class Ally {
     const dy = aim.y - origin.y;
     const dz = aim.z - origin.z;
     const spread =
-      (((1 - this.definition.accuracy) * this.params.maxSpreadDeg +
+      (((1 - Math.min(1, this.stats.get('accuracy'))) *
+        this.params.maxSpreadDeg +
         (w.pellets > 1 ? w.pelletSpreadDeg : 0)) *
         Math.PI) /
       180;

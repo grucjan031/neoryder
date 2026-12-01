@@ -21,6 +21,7 @@ import {
   shopCard,
   shopPreview,
   shopRows,
+  squadCards,
   splitId,
   toggleModuleLoadout,
   unlockRows,
@@ -38,7 +39,9 @@ import type {
   UnlockRow,
 } from './workshopState';
 
-type Category = ShopTab | 'equipment' | 'unlocks' | 'extraction' | 'builds';
+type Category =
+  ShopTab | 'equipment' | 'unlocks' | 'extraction' | 'builds' | 'squad';
+import squadText from '../../data/ui/squad.pl.json';
 import { achievementText } from '../achievementText';
 import { createLockIcon } from '../achievementIcons';
 import {
@@ -63,7 +66,7 @@ function el<K extends keyof HTMLElementTagNameMap>(
   return node;
 }
 
-function costLabel(row: UnlockRow): string {
+function costLabel(row: Pick<UnlockRow, 'cost'>): string {
   const parts: string[] = [];
   if (row.cost.data > 0) parts.push(`${row.cost.data} ${text.currency.data}`);
   if (row.cost.cores > 0)
@@ -223,6 +226,14 @@ export const createWorkshopPanel: HubPanelFactory = (
       refresh();
       return;
     }
+    await purchase(row, () => ctx.manager.buyUnlock(id));
+  };
+
+  const purchase = async (
+    row: Pick<UnlockRow, 'name' | 'cost'>,
+    change: () => void,
+  ): Promise<void> => {
+    if (busy || disposed) return;
     const { data, cores } = ctx.manager.state;
     const left = [
       `${data - row.cost.data} ${text.currency.data}`,
@@ -238,10 +249,7 @@ export const createWorkshopPanel: HubPanelFactory = (
       cancelLabel: text.shop.confirm.cancel,
     });
     if (!confirmed || disposed) return;
-    const ok = await run(
-      () => ctx.manager.buyUnlock(id),
-      fill(text.shop.purchased, { name: row.name }),
-    );
+    const ok = await run(change, fill(text.shop.purchased, { name: row.name }));
     if (ok) playUiSound('purchase');
   };
 
@@ -1176,6 +1184,111 @@ export const createWorkshopPanel: HubPanelFactory = (
     );
     return pane;
   };
+  const renderSquad = (): HTMLElement => {
+    const pane = el('section', 'workshop__pane workshop__squad ui-scroll');
+    pane.id = 'workshop-pane-squad';
+    pane.setAttribute('role', 'tabpanel');
+    pane.setAttribute('aria-label', squadText.title);
+    for (const card of squadCards(ctx.manager.state)) {
+      const group = el('article', 'ui-panel workshop__build-slot');
+      group.dataset.ally = card.id;
+      group.dataset.locked = String(Boolean(card.lockedHint));
+      group.append(
+        el('h3', 'ui-heading', card.name),
+        el('p', 'workshop__card-note', card.role),
+      );
+      if (card.lockedHint) group.append(el('p', '', card.lockedHint));
+      const level = fill(text.squad.level, { level: card.level });
+      const xp =
+        card.next === undefined
+          ? fill(text.squad.maxLevel, { xp: card.xp })
+          : fill(text.squad.xp, { xp: card.xp, next: card.next });
+      const bar = el('progress');
+      bar.max = card.next === undefined ? 1 : card.next - card.floor;
+      bar.value = card.next === undefined ? 1 : card.xp - card.floor;
+      bar.setAttribute('aria-label', `${card.name} · ${level} · ${xp}`);
+      group.append(el('p', 'ui-num', `${level} · ${xp}`), bar);
+      for (const ability of card.abilities) {
+        const row = el('div', 'workshop__ability');
+        row.dataset.ability = ability.id;
+        const mark = el(
+          'span',
+          'workshop__ability-mark',
+          ability.unlocked ? '◆' : '◇',
+        );
+        mark.setAttribute('aria-hidden', 'true');
+        const label = ability.unlocked
+          ? text.squad.unlocked
+          : fill(text.squad.requires, { level: ability.unlockLevel });
+        row.append(
+          mark,
+          el('strong', '', ability.name),
+          el('small', '', label),
+          el('p', '', ability.description),
+        );
+        group.append(row);
+      }
+      const table = el('table', 'workshop__stats');
+      const header = table.createTHead().insertRow();
+      for (const title of [
+        text.shop.columns.stat,
+        text.squad.base,
+        text.squad.current,
+      ]) {
+        const cell = el('th', '', title);
+        cell.scope = 'col';
+        header.append(cell);
+      }
+      table.append(statRows(card.lines, true));
+      group.append(table, el('h4', 'workshop__group-title', text.squad.gear));
+      for (const gear of card.gear) {
+        const { item } = gear;
+        const row = el('div', 'workshop__gear');
+        const details = el('div');
+        details.append(
+          el('strong', '', item.name),
+          el('p', 'workshop__card-note', item.description),
+        );
+        const action = gear.equipped
+          ? text.shop.unequip
+          : gear.owned
+            ? text.shop.equip
+            : text.unlocks.buy;
+        const label = gear.owner
+          ? fill(text.squad.equippedBy, { name: gear.owner })
+          : gear.owned
+            ? action
+            : `${action} · ${costLabel(item)}`;
+        const button = uiButton({
+          label,
+          onClick: () => {
+            if (gear.owned)
+              void run(() =>
+                ctx.manager.equipAllyGear(
+                  card.id,
+                  gear.equipped ? null : item.id,
+                ),
+              );
+            else
+              void purchase(item, () =>
+                ctx.manager.buyAllyGear(card.id, item.id),
+              );
+          },
+        });
+        button.dataset.key = `gear:${card.id}:${item.id}`;
+        button.setAttribute('aria-label', `${item.name} · ${label}`);
+        button.disabled =
+          busy ||
+          Boolean(card.lockedHint || gear.owner) ||
+          (!gear.owned && !gear.affordable);
+        row.append(details, button);
+        group.append(row);
+      }
+      pane.append(group);
+    }
+    return pane;
+  };
+
   const tabDefs: { id: Category; label: string }[] = [
     { id: 'extraction', label: text.shop.tabs.extraction },
     { id: 'weapon', label: text.shop.tabs.weapon },
@@ -1183,6 +1296,7 @@ export const createWorkshopPanel: HubPanelFactory = (
     { id: 'equipment', label: text.shop.tabs.equipment },
     { id: 'unlocks', label: text.shop.tabs.unlocks },
     { id: 'builds', label: text.builds.title },
+    { id: 'squad', label: squadText.title },
   ];
   const tabs: UiTabs = createTabs({
     prefix: 'workshop',
@@ -1260,6 +1374,9 @@ export const createWorkshopPanel: HubPanelFactory = (
       panes.unshift(extraction);
     }
     main.replaceChildren(...panes);
+    root.dataset.tab = tab;
+    side.hidden = tab === 'squad';
+    if (tab === 'squad') main.append(renderSquad());
     if (tab === 'builds') main.append(renderBuilds());
     side.replaceChildren(
       el('h2', 'ui-heading', text.preview.title),

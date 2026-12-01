@@ -1,4 +1,18 @@
 {
+  "squad": {
+    "level": "Poziom {level}",
+    "xp": "{xp} / {next} XP",
+    "maxLevel": "Maksymalny poziom · {xp} XP",
+    "unlocked": "Odblokowana",
+    "requires": "Od poziomu {level}",
+    "gear": "Wyposażenie",
+    "equippedBy": "Nosi: {name}",
+    "hp": "Zdrowie",
+    "accuracy": "Celność",
+    "base": "Baza",
+    "current": "Obecnie",
+    "role": { "rifleman": "Zwiadowczyni", "support": "Wsparcie" }
+  },
   "builds": {
     "title": "Buildy",
     "slot": "Slot {slot}",

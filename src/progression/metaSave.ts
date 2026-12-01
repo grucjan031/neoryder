@@ -1,6 +1,6 @@
 import type { EventBus } from '../core/events';
 import { SAVE_VERSION } from '../core/save';
-import type { SaveStore } from '../core/save';
+import type { MetaSave, SaveStore } from '../core/save';
 import { MetaManager } from './meta';
 import type { MetaRules } from './meta';
 import { createStarterMetaState } from './progressionSchema';
@@ -49,6 +49,41 @@ export async function loadMetaManagerStrict(
 }
 
 const queues = new WeakMap<SaveStore, Promise<void>>();
+
+/** Rozliczenie na ostatnim zatwierdzonym zapisie. W IndexedDB zmiany z kart gry są serializowane. */
+export async function updateMetaManager(
+  store: SaveStore,
+  change: (manager: MetaManager) => boolean,
+): Promise<MetaManager> {
+  let result!: MetaManager;
+  const apply = (saved: MetaSave | null): MetaSave | null => {
+    result = saved
+      ? MetaManager.restore(saved.meta)
+      : new MetaManager(createStarterMetaState());
+    if (!change(result)) return null;
+    const now = Date.now();
+    return {
+      saveVersion: SAVE_VERSION,
+      createdAt: saved?.createdAt ?? now,
+      updatedAt: now,
+      meta: result.serialize(),
+    };
+  };
+  const previous = queues.get(store) ?? Promise.resolve();
+  const write = previous.then(async () => {
+    if (store.updateMeta) await store.updateMeta(apply);
+    else {
+      const next = apply(await (store.loadMetaStrict?.() ?? store.loadMeta()));
+      if (next !== null) await store.saveMeta(next);
+    }
+  });
+  queues.set(
+    store,
+    write.catch(() => undefined),
+  );
+  await write;
+  return result;
+}
 
 /**
  * Zapisuje bieżący stan `MetaManager` w bieżącej `SAVE_VERSION` (zachowuje `createdAt` istniejącego

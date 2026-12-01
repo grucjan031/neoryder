@@ -31,11 +31,17 @@ export class BarrierPower extends PowerBase<BarrierPowerDefinition> {
   }
 
   protected override activate(): number {
-    this.remainingS = this.def.durationS;
+    this.deploy(this.def.durationS);
+    return 0;
+  }
+
+  /** Bariera drużyny używa własnego odnowienia i może trwać dłużej niż moc gracza. */
+  deploy(durationS: number): void {
+    this.resetEffect();
+    this.remainingS = durationS;
     this.offInterceptor = this.deps.projectiles!.addInterceptor((hit) =>
       this.intercept(hit),
     );
-    return 0;
   }
 
   protected override stepEffect(dt: number): void {
@@ -59,7 +65,10 @@ export class BarrierPower extends PowerBase<BarrierPowerDefinition> {
     const incoming = scale(normalize(hit.dir), -1);
     const cosHalf = Math.cos((this.def.arcDeg * Math.PI) / 360);
     if (dot(normalize(dir), incoming) < cosHalf - 1e-9) return false;
-    if (!this.deps.energy.spend(this.def.costPerReflect)) {
+    if (
+      this.def.costPerReflect > 0 &&
+      !this.deps.energy.spend(this.def.costPerReflect)
+    ) {
       this.resetEffect();
       return false;
     }

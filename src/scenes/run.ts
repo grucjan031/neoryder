@@ -327,11 +327,16 @@ export class RunScene implements Scene {
         } else this.schedule('end');
         // Rozliczenie po ustawieniu ciszy/przejścia: jego odświeżenie nie pokaże podsumowania za wcześnie.
         // Przyrosty osiągnięć dochodzą do podsumowania przed zapisem `ended`, więc przeżywają odświeżenie.
-        this.finishMeta(
-          this.tracker
-            ? { ...summary, achievements: this.tracker.tracked }
-            : summary,
-        );
+        const squad = this.roomReady
+          ? this.room?.exportState().squad
+          : undefined;
+        this.finishMeta({
+          ...summary,
+          ...(squad?.length && {
+            allies: squad.map(({ id, kills }) => ({ id, kills: kills ?? 0 })),
+          }),
+          ...(this.tracker && { achievements: this.tracker.tracked }),
+        });
       }),
     );
     if (this.options.dailyChallenge) {
@@ -452,6 +457,7 @@ export class RunScene implements Scene {
           talents: meta.talents,
           threatLevel: meta.threat.selected,
           baseMaxHealth: playerData.maxHealth,
+          allyProgress: meta.allies,
           squad,
         });
       } else {
@@ -460,6 +466,7 @@ export class RunScene implements Scene {
           mission,
           modeId,
           arenaId,
+          allyProgress: this.meta.state.allies,
           squad,
         });
       }
@@ -1122,6 +1129,7 @@ export class RunScene implements Scene {
     const room =
       this.options.createRoom?.(layout, state, waves) ??
       new RoomScene(layout, state, waves, {
+        allyProgress: this.meta.state.allies,
         implantDefinitions: this.options.implantDefinitions,
         missionSignal: (trigger) => this.missionRadio?.signal(trigger),
       });
@@ -1496,6 +1504,9 @@ export class RunScene implements Scene {
       'ally hold',
       'ally follow',
       'ally status',
+      'ally xp',
+      'ally gear',
+      'ally ability',
     ]) {
       register(name, `${name} — komenda aktywnego pokoju`, (args) =>
         this.roomReady && this.manager.screen === 'room'

@@ -1,0 +1,9 @@
+{
+  "thresholds": [0, 120, 320, 650, 1100],
+  "xpPerKill": 3,
+  "xpPerOutcome": { "victory": 40, "death": 15 },
+  "perLevel": [
+    { "stat": "maxHealth", "value": 0.06 },
+    { "stat": "damage", "value": 0.05 }
+  ]
+}

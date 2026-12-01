@@ -161,6 +161,38 @@ describe('drużyna w stanie runu', () => {
     }
   });
 
+  it('przenosi zabójstwa, zużycie autostrzykawki i premię HP przez zapis runu', () => {
+    const manager = run();
+    try {
+      const state = manager.newRun('rozwoj', 'classic', {
+        squad: ['szron'],
+        allyProgress: { szron: { xp: 400, gear: 'autostrzykawka' } },
+      });
+      const member = squadOf(state)[0]!;
+      expect(member.hp).toBeCloseTo(allyDefinitions.get('szron')!.hp * 1.12);
+      manager.selectNode('L1N0');
+      manager.completeRoom({
+        hp: 50,
+        squad: [{ ...member, hp: 0, kills: 4, injectorUsed: true }],
+      });
+      manager.heal(100, 100);
+      const saved = manager.serialize();
+      const restored = run();
+      try {
+        expect(squadOf(restored.restore(saved))).toEqual([
+          { ...member, kills: 4, injectorUsed: true },
+        ]);
+        expect(restored.finish('death').allies).toEqual([
+          { id: 'szron', kills: 4 },
+        ]);
+      } finally {
+        restored.dispose();
+      }
+    } finally {
+      manager.dispose();
+    }
+  });
+
   it('healSquad nie przekracza maksimum i zachowuje nieznane id', () => {
     expect(
       healSquad(

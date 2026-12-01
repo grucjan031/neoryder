@@ -23,6 +23,8 @@ import {
 } from '../world/modeSchema';
 import { ArenaNavigation } from '../world/arenaNavigation';
 import { AllySquad } from '../allies/squad';
+import { SceneAllyProgress } from '../allies/sceneProgress';
+import type { MetaState } from '../core/metaTypes';
 import type { Ally, AllyNavigation, AllySnapshot } from '../allies/ally';
 import { levelAllySchema, type LevelAlly } from '../world/levelSchema';
 import {
@@ -200,6 +202,8 @@ export type RoomCombatState = Pick<
 >;
 
 export interface RoomSceneOptions {
+  allyProgress?: MetaState['allies'];
+  savedAllies?: readonly SquadMemberState[];
   /** Host Chóru tworzy nieruchomy tłum z układu i steruje atakami zsynchronizowanych jednostek. */
   chorus?: Pick<EnemyDependencies, 'attackGate' | 'onAttackStart'>;
   node?: MapNode;
@@ -354,6 +358,7 @@ export class RoomScene implements Scene {
   private puzzleBeam?: GrabRenderer;
   private puzzleHud?: PuzzleHud;
   protected squad!: AllySquad;
+  private readonly allyProgress: SceneAllyProgress;
   private civilians?: CivilianPopulation;
   private readonly civilianViews = new Map<EntityId, CivilianView>();
   private presenter?: SquadPresenter;
@@ -368,6 +373,7 @@ export class RoomScene implements Scene {
     private readonly waves: WavesDefinition,
     private readonly options: RoomSceneOptions = {},
   ) {
+    this.allyProgress = new SceneAllyProgress(options.allyProgress);
     this.missionSignal = options.missionSignal;
     this.manualEncounter = options.manualEncounter ?? false;
     const node =
@@ -627,6 +633,10 @@ export class RoomScene implements Scene {
       damage: this.damage,
       hurtboxes: this.hurtboxes,
       projectiles: this.projectiles,
+      progress: (id) => this.allyProgress.get(id),
+      statuses: this.statuses,
+      aim: () => this.aim(),
+      energy: () => this.energy,
       navigation: () => this.allyNavigation(),
       leader: () => {
         const state = this.player.getState();
@@ -642,7 +652,12 @@ export class RoomScene implements Scene {
         };
       },
       hostiles: (includeUnalerted) => {
-        const list: { id: EntityId; position: Vec3; centerM: number }[] = [];
+        const list: {
+          id: EntityId;
+          position: Vec3;
+          centerM: number;
+          elite: boolean;
+        }[] = [];
         if (this.passiveEncounter || this.victoryHold) return list;
         this.manager.forEach((enemy) => {
           if (
@@ -656,6 +671,7 @@ export class RoomScene implements Scene {
               id: enemy.id,
               position: enemy.current.position,
               centerM: enemy.definition.body?.centerY ?? 0,
+              elite: !!(enemy.definition.elite || enemy.definition.boss),
             });
         });
         return list;
@@ -1074,7 +1090,8 @@ export class RoomScene implements Scene {
     this.world.step();
     // Drużyna z kryjówki wchodzi z graczem do każdego pokoju, ze zdrowiem z zapisu runu.
     for (const member of squadOf(this.run))
-      if (allyDefinitions.has(member.id)) this.squad.join(member.id, member.hp);
+      if (allyDefinitions.has(member.id))
+        this.squad.join(member.id, member.hp, member);
     ctx.bus.emit('room_entered', {
       nodeId: this.node.id,
       roomId: this.layout.id,
@@ -2336,6 +2353,7 @@ export class RoomScene implements Scene {
       }
       barrier ??= power;
     }
+    if (this.squad.fieldBarrier?.active) barrier = this.squad.fieldBarrier;
     if (barrier && this.state === 'playing')
       this.barrierView.render(barrier, pose);
     else this.barrierView.root.visible = false;
@@ -2651,7 +2669,10 @@ export class RoomScene implements Scene {
 
   /** Dodaje sojusznika z `src/data/allies` (stopy w `spawn`); null, gdy już jest albo brak miejsca. */
   addAlly(id: string, spawn: Vec3): Ally | null {
-    return this.squad.add(id, spawn);
+    const saved = this.options.savedAllies?.find((member) => member.id === id);
+    const ally = this.squad.add(id, spawn, saved?.hp);
+    if (saved) ally?.restoreAttempt(saved);
+    return ally;
   }
 
   /** Host (misja) zgłasza ukończony cel albo spotkanie: dołączają sojusznicy z `joinAfter`. */
@@ -2966,6 +2987,9 @@ export class RoomScene implements Scene {
       });
     }
     this.squad.registerCommands(register);
+    this.allyProgress.register(register, (id) =>
+      this.squad.refreshProgress(id),
+    );
     register('heist grab', 'heist grab', (args) => {
       const ok = args.length === 0 && this.heist?.grab();
       this.syncHeistCarry();
@@ -3398,6 +3422,12 @@ export class RoomScene implements Scene {
         return this.kills;
       case 'allies':
         return this.squad.snapshots();
+      case 'allyBarrier':
+        return this.squad.fieldBarrier?.active ?? false;
+      case 'allyMarked':
+        return this.enemyIds().filter((id) => this.statuses.has(id, 'marked'));
+      case 'allyProgress':
+        return this.allyProgress.query();
       case 'allyKills':
         return this.squad.kills;
       case 'squadOrder':

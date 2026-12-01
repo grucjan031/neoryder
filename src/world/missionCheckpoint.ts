@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { squadStateSchema } from '../allies/roster';
 import { savedLoadoutSchema } from '../progression/loadout';
 
 export const missionCheckpointSchema = z.object({
@@ -9,6 +10,7 @@ export const missionCheckpointSchema = z.object({
   checkpointId: z.string().min(1),
   objectives: z.record(z.string(), z.enum(['pending', 'active', 'done'])),
   completedEncounters: z.array(z.string()),
+  squad: squadStateSchema.optional(),
   raisedAlarms: z.array(z.string()).optional(),
   escort: z
     .object({
@@ -60,6 +62,7 @@ export const missionCheckpointSchema = z.object({
     .optional(),
   kills: z.number().int().nonnegative().optional(),
   completed: z.boolean(),
+  failed: z.boolean().optional(),
   loadout: savedLoadoutSchema,
   talents: z.array(z.string()),
   implants: z.array(z.string()),

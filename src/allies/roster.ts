@@ -8,11 +8,19 @@ import type { AllyDefinition } from './allySchema';
 export interface SquadMemberState {
   id: string;
   hp: number;
+  kills?: number;
+  cooldowns?: Record<string, number>;
+  injectorUsed?: boolean;
+  maxHp?: number;
 }
 
 export const squadMemberStateSchema: z.ZodType<SquadMemberState> = z.object({
   id: z.string().min(1),
   hp: z.number().finite().nonnegative(),
+  maxHp: z.number().finite().positive().optional(),
+  kills: z.number().int().nonnegative().optional(),
+  cooldowns: z.record(z.string(), z.number().finite().nonnegative()).optional(),
+  injectorUsed: z.boolean().optional(),
 });
 
 export const squadStateSchema = z.array(squadMemberStateSchema);
@@ -113,7 +121,7 @@ export function healSquad(
   definitions: ReadonlyMap<string, AllyDefinition> = allyDefinitions,
 ): SquadMemberState[] {
   return squad.map((member) => {
-    const max = definitions.get(member.id)?.hp;
+    const max = member.maxHp ?? definitions.get(member.id)?.hp;
     if (max === undefined || !(fraction > 0)) return { ...member };
     return { ...member, hp: Math.min(max, member.hp + max * fraction) };
   });

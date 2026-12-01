@@ -370,34 +370,46 @@ it('wznowienie checkpointu odtwarza wagon i ukończone blokady', async () => {
   expect(state(resumed.scene).openGates).toContain('gate-switch-1');
 });
 
-it('błąd zapisu porażki nie pozwala kończyć celów; retry usuwa próbę bez rozliczenia', async () => {
-  const store = await unlockedStore();
-  const clear = store.clearMission!;
-  store.clearMission = vi
-    .fn()
-    .mockRejectedValueOnce(new Error('offline'))
-    .mockImplementation(clear);
-  const error = vi.spyOn(console, 'error').mockImplementation(() => {});
-  try {
-    const { scene, commands, navigate } = await setup(store);
-    commands.execute('payload hp 0');
-    steps(scene, 1);
-    await vi.waitFor(() => expect(scene.query('saveError')).toBe('offline'));
-    expect(navigate).not.toHaveBeenCalled();
-    expect(commands.execute('objective done barricade')).toBe(
-      'Cel niedostępny.',
-    );
-    expect(commands.execute('checkpoint za-rogatka')).toBe(
-      'Niedostępny punkt kontrolny.',
-    );
-    commands.execute('mission retry');
-    await vi.waitFor(() => expect(navigate).toHaveBeenCalledWith('?scene=hub'));
-    expect(await store.loadMission!()).toBeNull();
-    expect(scene.query('screen')).toBe('failed');
-  } finally {
-    error.mockRestore();
-  }
-});
+it.each(['retry', 'resume'])(
+  'przerwane rozliczenie porażki przy %s przyznaje XP drużynie tylko raz',
+  async (mode) => {
+    const store = await unlockedStore();
+    const clear = store.clearMission!;
+    store.clearMission = vi
+      .fn()
+      .mockRejectedValueOnce(new Error('offline'))
+      .mockImplementation(clear);
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    try {
+      const { scene, commands, navigate } = await setup(store);
+      commands.execute('payload hp 0');
+      steps(scene, 1);
+      await vi.waitFor(() => expect(scene.query('saveError')).toBe('offline'));
+      expect(navigate).not.toHaveBeenCalled();
+      expect(commands.execute('objective done barricade')).toBe(
+        'Cel niedostępny.',
+      );
+      expect(commands.execute('checkpoint za-rogatka')).toBe(
+        'Niedostępny punkt kontrolny.',
+      );
+      expect((await store.loadMission!())?.failed).toBe(true);
+      const first = await store.loadMeta();
+      expect(first?.meta.allies.szron?.xp).toBe(15);
+      let navigateAfter = navigate;
+      if (mode === 'resume') {
+        scene.dispose();
+        navigateAfter = (await setup(store, true)).navigate;
+      } else commands.execute('mission retry');
+      await vi.waitFor(() =>
+        expect(navigateAfter).toHaveBeenCalledWith('?scene=hub'),
+      );
+      expect(await store.loadMission!()).toBeNull();
+      expect((await store.loadMeta())?.meta.allies).toEqual(first!.meta.allies);
+    } finally {
+      error.mockRestore();
+    }
+  },
+);
 
 it('przechodzi kapsułą całą trasę: interakcje, bramy, Egzekutor, rzeczywisty dojazd wagonu i tunel', async () => {
   const { scene, commands, store, bus } = await setup();

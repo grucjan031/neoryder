@@ -86,6 +86,7 @@ import { WaveDirector } from '../world/waves';
 import { preserveLiteFx } from '../render/fxMode';
 import {
   loadMetaManagerStrict,
+  updateMetaManager,
   saveMetaManager,
 } from '../progression/metaSave';
 import {
@@ -960,7 +961,7 @@ export class MissionScene implements Scene {
       const existing = await this.store.loadMission();
       if (this.disposed) return;
       // Najpierw rozliczamy ukończoną próbę, której zapis meta mógł zostać przerwany.
-      if (existing?.completed) {
+      if (existing?.completed || existing?.failed) {
         this.navigate(
           `?scene=mission&mission=${encodeURIComponent(existing.missionId)}&continue=1&debug=${ctx.debug ? '1' : '0'}`,
         );
@@ -1000,6 +1001,13 @@ export class MissionScene implements Scene {
       this.snapshot.raisedAlarms,
       this.snapshot.bonusStates,
     );
+    if (this.snapshot.failed) {
+      this.registerCommands();
+      this.ready = true;
+      this.failPayload();
+      await this.saving;
+      return;
+    }
     if (this.snapshot.completed) {
       this.registerCommands();
       if (typeof document !== 'undefined')
@@ -1115,6 +1123,8 @@ export class MissionScene implements Scene {
             onAttackStart: (id: EntityId) => this.chorusRoom?.recordAttack(id),
           },
         }),
+        allyProgress: meta.state.allies,
+        savedAllies: this.snapshot.squad,
         manualEncounter: true,
         loadModels: this.options.loadModels ?? true,
         staticCellSize: ctx.tuning.level.staticCellSizeM,
@@ -1915,6 +1925,8 @@ export class MissionScene implements Scene {
     if (!this.snapshot || this.disposed) return;
     if (!this.definition.bonuses?.length && !this.countdown)
       this.snapshot.objectives = { ...this.objectives() };
+    if (this.ready && this.room)
+      this.snapshot.squad = this.room.exportState().squad;
     const save = structuredClone(this.snapshot);
     this.enqueue(() => this.store.saveMission!(save));
   }
@@ -1948,8 +1960,8 @@ export class MissionScene implements Scene {
     this.snapshot.raisedAlarms = [...this.runtime.raisedAlarms];
     this.snapshot.bonusStates = { ...this.runtime.bonusStates };
     this.snapshot.completedEncounters = [...this.runtime.completed];
-    this.persist();
     this.room?.restoreAllies();
+    this.persist();
   }
 
   private startEncounter(id: string): void {
@@ -2705,8 +2717,22 @@ export class MissionScene implements Scene {
     this.failureMessage = message;
     this.state = 'failed';
     this.finishPending = false;
-    // Usunięcie próby jest za wcześniejszymi zapisami i może być ponowione po błędzie.
-    this.enqueue(() => this.store.clearMission!());
+    if (this.room) this.snapshot.squad = this.room.exportState().squad;
+    this.snapshot.failed = true;
+    const save = structuredClone(this.snapshot);
+    const allies = save.squad?.map(({ id, kills }) => ({
+      id,
+      kills: kills ?? 0,
+    }));
+    this.enqueue(async () => {
+      if (allies?.length) {
+        await this.store.saveMission!(save);
+        await updateMetaManager(this.store, (meta) =>
+          meta.applyAllyOutcome(allies, 'death', save.attemptId),
+        );
+      }
+      await this.store.clearMission!();
+    });
     void this.saving.then(() => {
       if (this.disposed || this.saveError) return;
       if (message && typeof document !== 'undefined') {
@@ -2749,6 +2775,10 @@ export class MissionScene implements Scene {
       const summary: RunSummary = {
         missionId: this.definition.id,
         missionCompleted: true,
+        allies: this.snapshot.squad?.map(({ id, kills }) => ({
+          id,
+          kills: kills ?? 0,
+        })),
         outcome: 'victory',
         seed: this.snapshot.seed,
         loadoutId: this.snapshot.loadout.id,

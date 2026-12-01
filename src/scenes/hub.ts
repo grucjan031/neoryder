@@ -97,6 +97,7 @@ import type { HubMapView } from '../ui/hubMap';
 import { HubPrompt } from '../ui/hubPrompt';
 import type { HubPanelRegistry, HubScreens } from '../ui/hubScreens';
 import { registerMetaCommands } from '../ui/metaCommands';
+import { queryAllyProgress } from '../allies/sceneProgress';
 import type { CommandHost } from '../ui/metaCommands';
 import { loadHubLayout } from '../world/hubSchema';
 import type { HubLayout, HubPropDef } from '../world/hubSchema';
@@ -1541,6 +1542,8 @@ export class HubScene implements Scene {
         return this.soundscape?.query() ?? [];
       case 'meta':
         return this.meta.state;
+      case 'allyProgress':
+        return queryAllyProgress(this.meta.state.allies);
       case 'achievements':
         return this.meta.state.achievements;
       case 'level':
@@ -1615,7 +1618,12 @@ export class HubScene implements Scene {
           return result;
         }),
     };
-    const metaCommands = registerMetaCommands(host, this.meta, this.metaStore!);
+    const metaCommands = registerMetaCommands(
+      host,
+      this.meta,
+      this.metaStore!,
+      { allies: true },
+    );
     this.off.push(() => metaCommands.dispose());
     register('cutaway', 'cutaway noodles|cat|skip', ([kind]) => {
       if (kind === 'skip') {
