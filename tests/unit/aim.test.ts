@@ -160,7 +160,7 @@ describe('mnożniki celowania', () => {
   );
   it('rozrzut: stożek zwężony o tuning.player.aim.spread', () => {
     const def = loadWeapon(scatterData);
-    if (def.fireMode === 'beam') throw new Error('oczekiwano strzelby');
+    if (def.fireMode !== 'spread') throw new Error('oczekiwano strzelby');
     const angles = (scale: number): number[] => {
       const shots: ProjectileSpec[] = [];
       fireProjectile(

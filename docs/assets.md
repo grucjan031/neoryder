@@ -1,5 +1,10 @@
 # Assety 3D — konwencje i katalog
 
+| Model własny (Blender) | Trójkąty | Charakterystyka                                                                 |
+| ---------------------- | -------: | ------------------------------------------------------------------------------- |
+| `arc_caster.glb`       |      900 | Trzy cewki z ceramicznymi izolatorami, kabel ogniwa i rozwidlony emiter.        |
+| `cluster_launcher.glb` |      976 | Bęben z sześcioma ceramicznymi denkami na każdym czole i cyanowym pierścieniem. |
+
 Modele są generowane proceduralnie skryptem `tools/blender/build_assets.py` (Blender 5.2, tryb wsadowy). Nie edytuj `.glb` ręcznie: zmień skrypt i zbuduj ponownie.
 
 ```bash

@@ -111,6 +111,8 @@ it('registers, loads scene data, switches on weapon1..3 pressed and retains heat
   expect(scene.query('weaponHeat')).toEqual({
     beam: 0,
     blaster: 0,
+    arcCaster: 0,
+    clusterLauncher: 0,
     crossbow: 0,
     emp: 0,
     revolver: 0,

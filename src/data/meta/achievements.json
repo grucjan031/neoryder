@@ -465,6 +465,36 @@
     }
   },
   {
+    "id": "mistrz-arc-caster",
+    "title": "Zamknięty obwód",
+    "category": "walka",
+    "kind": "counter",
+    "counter": "kills_arcCaster",
+    "target": 150,
+    "description": "Pokonaj 150 wrogów bronią „Łukomiot”.",
+    "hint": "Zadaj kończące trafienie bronią „Łukomiot”.",
+    "icon": "gun",
+    "reward": {
+      "cores": 1,
+      "unlocks": ["skin:mistrz-arc-caster"]
+    }
+  },
+  {
+    "id": "mistrz-cluster-launcher",
+    "title": "Pełna salwa",
+    "category": "walka",
+    "kind": "counter",
+    "counter": "kills_clusterLauncher",
+    "target": 150,
+    "description": "Pokonaj 150 wrogów bronią „Granatnik kasetowy”.",
+    "hint": "Zadaj kończące trafienie bronią „Granatnik kasetowy”.",
+    "icon": "gun",
+    "reward": {
+      "cores": 1,
+      "unlocks": ["skin:mistrz-cluster-launcher"]
+    }
+  },
+  {
     "id": "mistrz-crossbow",
     "title": "Cewka i bełt",
     "category": "walka",

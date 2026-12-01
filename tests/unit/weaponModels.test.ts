@@ -1,7 +1,11 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { Mesh } from 'three';
+import { Mesh, MeshStandardMaterial } from 'three';
+import { applyStyle } from '../../src/render/materials';
+import { applyFppSurfaces } from '../../src/render/fppMaterials';
+import { applyWeaponSkin } from '../../src/render/weaponSkin';
+import { skinDefinitions } from '../../src/progression/skinSchema';
 import type { Object3D } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { weaponDefinitions } from '../../src/combat/weapons/weaponSchema';
@@ -61,6 +65,8 @@ describe('modele broni: kontrakt GLB po szlifie', () => {
     'emp_launcher',
     'revolver',
     'smg',
+    'arc_caster',
+    'cluster_launcher',
     'mag_crossbow',
   ];
   const blades = ['plasma_blade', 'blade_twin', 'blade_staff'];
@@ -85,6 +91,35 @@ describe('modele broni: kontrakt GLB po szlifie', () => {
     async (model) => {
       // Szlif FPP (runda 2): szczegóły z oczu gracza, ale broń nadal ≤ 1000 trójkątów.
       expect(triangles(await load(model))).toBeLessThanOrEqual(GUN_BUDGET);
+    },
+  );
+
+  it.each([
+    ['arc_caster', 'mistrz-arc-caster', 'feed_cable'],
+    ['cluster_launcher', 'mistrz-cluster-launcher', 'cassette_bands'],
+  ])(
+    '%s zachowuje barwę ceramiki i przyjmuje skin mistrzowski',
+    async (model, skinId, part) => {
+      const root = await load(model);
+      applyStyle(root);
+      applyFppSurfaces(root);
+      const ceramic = root.getObjectByName('ceramic') as Mesh;
+      const original = ceramic.material as MeshStandardMaterial;
+      expect(original.color.getHexString()).toBe('c9c4b8');
+      const skin = skinDefinitions.get(skinId)!;
+      applyWeaponSkin(root, skin);
+      for (const node of ['ceramic', part, 'frame']) {
+        const mesh = root.getObjectByName(node) as Mesh;
+        expect(
+          (mesh.material as MeshStandardMaterial).color.getHexString(),
+        ).toBe(skin.colors.armor.slice(1));
+      }
+      const vents = root.getObjectByName('heat_vents') as Mesh;
+      expect(
+        (vents.material as MeshStandardMaterial).color.getHexString(),
+      ).toBe(skin.colors.accent.slice(1));
+      applyWeaponSkin(root, null);
+      expect(ceramic.material).toBe(original);
     },
   );
 

@@ -1,5 +1,11 @@
 # API między modułami (kontrakty)
 
+## Arsenał drugiej generacji
+
+Opcjonalne `damage_dealt.weaponId` identyfikuje broń, z której pochodzi pocisk, odłamek lub wybuch. Naszywki zachowują źródło zabójstwa po zmianie aktywnej broni.
+
+`weapon_arc` przekazuje `points` od początku promienia kamery do końca łuku, w kolejności trafień. W widoku FPP renderer umieszcza początek linii przy wylocie. Punkty są migawką strzału. Renderer odpowiada za czas błysku i kosmetyczne odchylenia. `WeaponDeps` dostarcza pozycję gracza, listę potencjalnych celów i zapytanie o ściany dla przeskoków.
+
 ## Finał na Koronie
 
 Poziom może wybrać profil `exitRadioTiming`. Profil wskazuje `tuning.missions[profil].exitRadioMaxWaitS` w sekundach. Po ukończeniu celu końcowego scena czeka na opróżnienie radia do tego limitu. `chorusCore` określa zasięg panelu, granice ekranów i opadów oraz pozycję drugiego monitora. `encounters[].chorus.members` wskazuje zsynchronizowane archetypy. Zagłuszenie przerywa moce i anuluje bufor wejścia przy wejściu w fazę. Reset portu zapisuje utratę premii na kolejnym punkcie kontrolnym.
@@ -905,6 +911,7 @@ export const STATUS_TAG = '#status'; export const STUNNED = 'stunned';
 interface WeaponBase {
   id: string; name: string;                       // name: tekst UI (pl)
   tags: string[]; statuses?: StatusApplication[];
+  overheatNova?: { radiusM: number; damage: number; knockback: number };
   activeCooling?: { windowStartS?: number; windowDurationS?: number; bonusS?: number; penaltyS?: number };
   // Obecność pola włącza chłodzenie. Pominięte czasy pochodzą z tuning.weapons.activeCooling.
 }
@@ -913,6 +920,10 @@ interface ShotWeaponBase extends WeaponBase {
   damage: number; fireRateHz: number;
   automatic: boolean;                             // false = jeden strzał na wciśnięcie
   heatPerShot: number;
+}
+interface ArcWeaponDefinition extends WeaponBase {
+  fireMode: 'arc'; automatic: true; damage: number; fireRateHz: number; heatPerShot: number;
+  rangeM: number; chainCount: number; chainRadiusM: number; chainFalloff: number;
 }
 interface BeamWeaponDefinition extends WeaponBase {
   fireMode: 'beam'; automatic: true;
@@ -923,6 +934,8 @@ interface BeamWeaponDefinition extends WeaponBase {
 // pierce:     + pierceCount (≥ 1), pierceFalloff (0..1)
 // beam:       osobny wariant BeamWeaponDefinition; bez damage/fireRateHz/heatPerShot i pól pocisku
 // lob:        projectileSpeed, projectileLifetimeS, spreadDeg, gravity, radiusM, explosionDamage
+// lob: opcjonalnie sticky oraz cluster { count, damage, radiusM, scatterM }.
+// Rozszczepiacz dodaje onKillSplit { count, damageScale, coneDeg } do projectile/pierce.
 // damage = obrażenia bezpośrednie; explosionDamage = obrażenia obszarowe; statuses przekazywane do wybuchu
 
 // src/combat/weapons/weapon.ts
@@ -930,7 +943,8 @@ export interface WeaponInput { triggerHeld: boolean; origin: Vec3; dir: Vec3; co
 // coolingPressed pobieramy z input.pressed.has('coolWeapon') dla dobytej broni. Domyślny klawisz G.
 export type CoolingPhase = 'waiting' | 'window' | 'late' | 'penalty' | 'success';
 export interface WeaponDeps {
-  projectiles: Pick<ProjectileSystem, 'spawn'>;
+  projectiles: Pick<ProjectileSystem, 'spawn'> & Partial<Pick<ProjectileSystem, 'nearbyTargets' | 'wallBetween'>>;
+  ownerPosition?(): Vec3;
   /** F2-04: promień lasera — pierwszy trafiony collider (wróg albo ściana). */
   castBeam?(origin: Vec3, dir: Vec3, rangeM: number): { target: EntityId | null; distance: number; point: Vec3; headshot?: boolean };
   damage?: DamageSystem;

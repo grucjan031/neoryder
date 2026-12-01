@@ -1,0 +1,20 @@
+{
+  "id": "stickyCharge",
+  "name": "Magnetyczny zaczep",
+  "description": "Granat przywiera do celu aż do wybuchu.",
+  "gen": 2,
+  "slot": "grip",
+  "visual": {
+    "shape": "angled",
+    "color": "white"
+  },
+  "weaponKinds": ["lob"],
+  "tags": ["#stickyCharge"],
+  "patches": [
+    {
+      "op": "set",
+      "path": "sticky",
+      "value": true
+    }
+  ]
+}

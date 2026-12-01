@@ -1245,6 +1245,8 @@ export const tuning = {
     coolDelayS: 0.25,
     /** Bufor spustu broni półautomatycznej: klik w ostatnich s odnowienia strzela po jego końcu. */
     triggerBufferS: 0.15,
+    clusterDelayMinS: 0.3,
+    clusterDelayMaxS: 0.6,
     maxProjectiles: 256,
     /** Błysk wylotu w widoku FPP (render, czas rzeczywisty): czas trwania w s i promień w m. */
     muzzleFlashS: 0.06,
@@ -1450,6 +1452,12 @@ export const tuning = {
     grabGlowRadiusM: 0.055,
     grabGlowOpacity: 1.1,
     grabOrbM: 0.2,
+    arcLifeS: 0.1,
+    arcCoreWidthM: 0.03,
+    arcSideWidthM: 0.015,
+    arcFlashSizeM: 0.25,
+    arcSegments: 5,
+    arcJitterM: 0.09,
     beamRadiusM: 0.018,
     /**
      * Klinga ostrza FPP (render/fppBladeFx.ts), komiksowa plazma: płaskie strefy w poprzek poświaty

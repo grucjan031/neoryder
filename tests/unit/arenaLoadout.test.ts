@@ -193,6 +193,7 @@ async function setup(loadout?: string, debug = false) {
   const scene = new Arena(false);
   const commands = new CommandRegistry();
   const three = new ThreeScene();
+  const camera = new PerspectiveCamera();
   await scene.init(
     {
       bus,
@@ -200,14 +201,14 @@ async function setup(loadout?: string, debug = false) {
       loop: new GameLoop({ step() {}, render() {} }),
       tuning: structuredClone(tuning),
       debug,
-      camera: new PerspectiveCamera(),
+      camera,
       commands,
     },
     three,
   );
   active.push(scene);
   commands.execute('god');
-  return { scene, commands, bus, switched, three };
+  return { scene, commands, bus, switched, three, camera };
 }
 
 it('keeps the F1 loadout without a parameter and ignores empty weapon and power slots', async () => {
@@ -379,7 +380,7 @@ it('supports a data loadout with beam and EMP, renders effects and stops the bea
   );
   const beamRender = vi.spyOn(BeamRenderer.prototype, 'render');
   const explosionRender = vi.spyOn(ExplosionRenderer.prototype, 'render');
-  const { scene, bus } = await setup();
+  const { scene, bus, camera } = await setup();
   const explosions = vi.fn();
   bus.on('explosion', explosions);
   scene.step(SIM_DT, firing);
@@ -387,7 +388,11 @@ it('supports a data loadout with beam and EMP, renders effects and stops the bea
   expect(beam).toMatchObject({ active: true, to: { z: -8 } });
   expect(beam?.to.x).toBeCloseTo(0);
   scene.render(1, SIM_DT);
-  expect(beamRender).toHaveBeenLastCalledWith(beam, expect.anything());
+  expect(beamRender).toHaveBeenLastCalledWith(
+    beam,
+    expect.anything(),
+    camera.position,
+  );
   expect(explosionRender).toHaveBeenLastCalledWith(SIM_DT);
   scene.step(SIM_DT, press('weapon2'));
   expect(beam).toMatchObject({ active: false });

@@ -1,0 +1,24 @@
+{
+  "id": "splitter",
+  "name": "Rozszczepiacz",
+  "description": "Po zabiciu celu pocisk rozpada się na trzy odłamki.",
+  "gen": 2,
+  "slot": "muzzle",
+  "visual": {
+    "shape": "brake",
+    "color": "white"
+  },
+  "weaponKinds": ["projectile", "pierce"],
+  "tags": ["#splitter"],
+  "patches": [
+    {
+      "op": "set",
+      "path": "onKillSplit",
+      "value": {
+        "count": 3,
+        "damageScale": 0.35,
+        "coneDeg": 40
+      }
+    }
+  ]
+}

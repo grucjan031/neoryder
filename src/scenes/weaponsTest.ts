@@ -148,7 +148,7 @@ export class WeaponsTest implements Scene {
       heatCapacity: data.heatCapacity,
       coolingRate: data.coolingRate,
     });
-    for (const definition of weaponDefinitions.values()) {
+    const install = (definition: Weapon['definition']) => {
       this.weapons.set(
         definition.id,
         new Weapon(
@@ -158,6 +158,7 @@ export class WeaponsTest implements Scene {
           {
             projectiles: this.projectiles,
             damage: this.damage,
+            ownerPosition: () => this.player.getState().position,
             castBeam: (origin, dir, rangeM) => {
               const hit = this.world.castRayAndGetNormal(
                 new Ray(origin, dir),
@@ -196,7 +197,8 @@ export class WeaponsTest implements Scene {
           definition,
         ),
       );
-    }
+    };
+    for (const definition of weaponDefinitions.values()) install(definition);
     for (const id of this.slots) {
       if (!this.weapons.has(id))
         throw new Error(`Nieznana broń w slocie: ${id}`);
@@ -206,7 +208,7 @@ export class WeaponsTest implements Scene {
       ctx.tuning.weapons.maxProjectiles,
       false,
     );
-    this.beamRenderer = new BeamRenderer();
+    this.beamRenderer = new BeamRenderer(ctx.bus);
     this.explosionRenderer = new ExplosionRenderer(ctx.bus);
     this.root.add(this.beamRenderer.root, this.explosionRenderer.root);
     three.background = new Color(ctx.tuning.render.world);
@@ -363,6 +365,7 @@ export class WeaponsTest implements Scene {
           else
             return `Dostępne: ${['none', ...available.map((m) => m.id)].join(', ')}`;
           this.mods.set(weaponId, installed);
+          install(moddedWeapon(weaponId, [...installed.values()])!);
           this.shownWeapon = '';
           this.syncWeaponView();
           return `Dodatki: ${[...installed.values()].join(', ') || 'brak'}`;
@@ -619,6 +622,7 @@ export class WeaponsTest implements Scene {
     this.beamRenderer.render(
       this.weapon.beam,
       camera ? this.fppView.beamOriginFor(camera) : this.fppView.beamOrigin,
+      camera?.position,
     );
     this.explosionRenderer.render(frameDt);
     if (this.bar) {

@@ -41,10 +41,10 @@ const summary = (over: Partial<RunSummary> = {}): RunSummary => ({
 });
 
 describe('dane osiągnięć (S4b-01)', () => {
-  it('ma 36 osiągnięć w czterech kategoriach z unikalnymi id', () => {
+  it('ma 38 osiągnięć w czterech kategoriach z unikalnymi id', () => {
     const list = loadAchievements(achievementsData);
-    expect(list).toHaveLength(36);
-    expect(new Set(list.map((def) => def.id)).size).toBe(36);
+    expect(list).toHaveLength(38);
+    expect(new Set(list.map((def) => def.id)).size).toBe(38);
     for (const category of ACHIEVEMENT_CATEGORIES)
       expect(list.some((def) => def.category === category)).toBe(true);
   });
@@ -86,6 +86,7 @@ describe('dane osiągnięć (S4b-01)', () => {
       expect(achievementDefinitions.has(required!)).toBe(true);
     expect(Object.fromEntries(gates)).toEqual({
       'blade:staffBlade': 'taniec-ostrza',
+      'module:stickyCharge': 'mistrz-emp',
       'weapon:crossbow': 'droga-strzelca',
       'power:focus': 'glos-rezonansu',
       'module:superconductor': 'reka-strzelca',
@@ -102,6 +103,7 @@ describe('dane osiągnięć (S4b-01)', () => {
       kills_melee: ['blade:'],
       kills_power: ['power:'],
       kills_gun: ['weapon:'],
+      kills_emp: ['weapon:emp'],
       execute_performed: ['blade:'],
       synergy_triggered: [],
       victories: [],
@@ -118,6 +120,15 @@ describe('dane osiągnięć (S4b-01)', () => {
       const prefixes = def.kind === 'flag' ? ['weapon:'] : needs[def.counter!];
       expect(prefixes).toBeDefined();
       for (const prefix of prefixes!) {
+        if (prefix === 'weapon:emp') {
+          const emp = loadUnlocks(unlocksData).find(
+            (option) => option.id === prefix,
+          );
+          expect(emp).toBeDefined();
+          expect(emp!.requiresAchievement).toBeUndefined();
+          expect(emp!.id).not.toBe(unlock.id);
+          continue;
+        }
         const owned = [...starter].filter((id) => id.startsWith(prefix));
         expect(owned.length).toBeGreaterThan(0);
         // Startowa pozycja tego rodzaju nie jest samym bramkowanym przedmiotem.

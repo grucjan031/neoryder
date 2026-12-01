@@ -1,5 +1,7 @@
 import type { GameContext } from '../../core/context';
 import type { EntityId, Team } from '../../core/events';
+import { normalize, sub } from '../../core/math';
+import { fireArc } from './fireModes/arc';
 import type { Vec3 } from '../../core/math';
 import { ResourcePool } from '../../core/resource';
 import type { Rng } from '../../core/rng';
@@ -27,7 +29,9 @@ export type CoolingPhase =
 export interface WeaponDeps {
   attackSpeed?(): number;
   ammo?: { available(): boolean; consume(): void };
-  projectiles: Pick<ProjectileSystem, 'spawn'>;
+  ownerPosition?(): Vec3;
+  projectiles: Pick<ProjectileSystem, 'spawn'> &
+    Partial<Pick<ProjectileSystem, 'nearbyTargets' | 'wallBetween'>>;
   castBeam?(
     origin: Vec3,
     dir: Vec3,
@@ -65,8 +69,11 @@ export class Weapon {
     readonly definition: WeaponDefinition,
     private readonly team: Team = 'player',
   ) {
-    if (definition.fireMode === 'beam' && (!deps.castBeam || !deps.damage))
-      throw new Error('Laser wymaga castBeam i damage');
+    if (
+      (definition.fireMode === 'beam' || definition.fireMode === 'arc') &&
+      (!deps.castBeam || !deps.damage)
+    )
+      throw new Error('Broń natychmiastowa wymaga castBeam i damage');
     this.beam =
       definition.fireMode === 'beam'
         ? {
@@ -108,11 +115,36 @@ export class Weapon {
 
   private startOverheat(): void {
     const config = this.ctx.tuning.weapons;
+    const entering = !this.overheated;
     this.lockS = config.overheatLockS;
     this.windowInS =
       this.definition.activeCooling?.windowStartS ??
       config.activeCooling.windowStartS;
     this.coolingAttempt = undefined;
+    const nova = this.definition.overheatNova;
+    const point = nova && entering ? this.deps.ownerPosition?.() : undefined;
+    if (nova && point) {
+      const tags = this.definition.tags;
+      for (const target of this.deps.projectiles.nearbyTargets?.(
+        point,
+        nova.radiusM,
+        this.owner,
+      ) ?? [])
+        this.deps.damage?.deal(target.id, {
+          source: this.owner,
+          amount: nova.damage,
+          knockback: nova.knockback,
+          dir: normalize(sub(target.position, point)),
+          point: target.position,
+          tags,
+        });
+      this.ctx.bus.emit('explosion', {
+        point: { ...point },
+        owner: this.owner,
+        radiusM: nova.radiusM,
+        tags,
+      });
+    }
   }
 
   private tryCooling(): void {
@@ -243,18 +275,22 @@ export class Weapon {
         (this.definition.aimSpreadScale ?? 1) -
         hipSpread) *
         aim;
-    fireProjectile(
-      this.definition,
-      this.deps.projectiles,
-      this.rng,
-      {
-        owner: this.owner,
-        team: this.team,
-        origin: input.origin,
-        dir: input.dir,
-      },
-      spreadScale,
-    );
+    if (this.definition.fireMode === 'arc') {
+      const points = fireArc(this.definition, input, this.owner, this.deps);
+      this.ctx.bus.emit('weapon_arc', { points });
+    } else
+      fireProjectile(
+        this.definition,
+        this.deps.projectiles,
+        this.rng,
+        {
+          owner: this.owner,
+          team: this.team,
+          origin: input.origin,
+          dir: input.dir,
+        },
+        spreadScale,
+      );
     const m = this.ctx.tuning.melee;
     const speed = Math.max(
       m.attackSpeedMin,

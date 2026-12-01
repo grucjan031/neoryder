@@ -304,6 +304,7 @@ describe('createWorkshopPanel', () => {
       '',
       'extendedCell',
       'incendiary',
+      'overloadCapacitor',
     ]);
     choice(panel.root, 'weapons', 'blaster')!.click();
     await flush();

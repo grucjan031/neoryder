@@ -1256,6 +1256,7 @@ def weapon_root(name, frame, vents, cell, muzzle_pos, extra=(), trim=None, grip=
         "sniper_rifle": (0, 0.30, 0.017), "beam": (0, 0.22, 0.018),
         "emp_launcher": (0, 0.20, 0.014),
         "revolver": (0, -0.032, -0.100), "smg": (0, 0.18, 0.012),
+        "arc_caster": (0, .18, .012), "cluster_launcher": (0, .20, .012),
         "mag_crossbow": (0, 0.24, 0.012),
     }
     empty("support", parent=root, location=support_positions[name], size=0.025)
@@ -1471,6 +1472,127 @@ def build_smg():
     vents = bm_merge(*_vent_bars(4, .151, .029, .003, .049, .062, .022, lean=.003))
     cell = block(-.016, -.014, .064, .082, -.076, -.040)
     return weapon_root("smg", frame, vents, cell, (0, .266, .055), trim=trim, grip=grip)
+
+
+def _arsenal_grip(support_y):
+    return bm_merge(
+        block(-.018, .018, -.069, -.019, -.105, .025, bevel=.003),
+        block(-.018, .018, support_y-.020, support_y+.020, -.026, .041, bevel=.003),
+    )
+
+
+def _coil_shell(y, inner):
+    # Dwie otwarte połówki przekroju tworzą wspólny torus bez nakładających się ścian.
+    bm = bmesh.new()
+    rings = []
+    for step in range(3):
+        angle = math.pi * (.5 + step / 2 + (0 if inner else 1))
+        radius = .035 + .008 * math.cos(angle)
+        rings.append([bm.verts.new((radius * math.cos(i * math.tau / 10),
+                                   y + .008 * math.sin(angle),
+                                   .058 + radius * math.sin(i * math.tau / 10))) for i in range(10)])
+    for a, b in zip(rings, rings[1:]):
+        for i in range(10):
+            j = (i + 1) % 10
+            bm.faces.new((a[i], b[i], b[j], a[j]))
+    return bm
+
+
+def _ceramic(root, parts):
+    # Blender przechowuje składowe RGB w przestrzeni liniowej.
+    PALETTE["mat_weapon_ceramic"] = (tuple(((c / 255 + .055) / 1.055) ** 2.4
+                                           for c in (201, 196, 184)) + (1,), None)
+    mesh_object("ceramic", bm_merge(*parts), "mat_weapon_ceramic", parent=root)
+
+
+def build_arc_caster():
+    coils = (.182, .220, .258)
+    frame = bm_merge(block(-.035, .035, -.095, .165, .023, .087, bevel=.006),
+                     _u_sight(-.046, -.034, .016, .086, .114, .005, .100),
+                     tube(.158, .298, .012, .012, z=.058),
+                     block(-.002, .002, .255, .264, .091, .104),
+                     tube(-.012, .108, .025, .025, 10, z=.005),
+                     *[_coil_shell(y, False) for y in coils])
+    horns = []
+    tips = []
+    for side in (-1, 1):
+        horn = block(-.009, .009, .283, .379, .051, .065)
+        for v in horn.verts:
+            t = (v.co.y - .283) / .096
+            v.co.x = v.co.x * (1 - .65 * t) + side * (.008 + .096 * t * math.tan(math.radians(12)))
+            v.co.z = .058 + (v.co.z - .058) * (1 - .55 * t)
+        horns.append(horn)
+        tips.append(bm_ico(.006, (side * (.008 + .096 * math.tan(math.radians(12))), .379, .058)))
+    trim = bm_merge(_fpp_trigger(.010, .022), *horns,
+                    *[tube(y, y+.007, .027, .027, 10, z=.005) for y in (.004, .086)],
+                    block(-.038, -.034, -.052, .043, .033, .066, bevel=.002),
+                    *[block(-.025, .025, y, y+.004, .086, .099) for y in (.076,.092,.108,.124,.140)])
+    vents = bm_merge(*[_coil_shell(y, True) for y in coils], *tips,
+                     block(-.026, -.024, .022, .067, .001, .009))
+    root = weapon_root("arc_caster", frame, vents, block(-.0385, -.038, -.043, .027, .045, .050),
+                       (0, .379, .058), trim=trim, grip=_arsenal_grip(.18))
+    _ceramic(root, [tube(y, y+.010, .0225, .0225, 10, z=.058) for y in (.196, .234)])
+    # Punkty kontrolne Béziera w układzie glTF, na prawym boku ogniwa i cewki.
+    a,b,c,d = map(Vector, ((.022,.005,-.032),(.080,-.016,-.048),
+                           (.063,.052,-.151),(.035,.058,-.182)))
+    points = []
+    for i in range(8):
+        t = i / 7
+        points.append((1-t)**3*a + 3*(1-t)**2*t*b + 3*(1-t)*t*t*c + t**3*d)
+    _city_tube(root, "feed_cable", points, radius=.008, sides=5, mat="mat_interactive")
+    return root
+
+
+def build_cluster_launcher():
+    # Niski grzbiet odsłania tylne denka z perspektywy kamery gracza.
+    frame = bm_merge(block(-.025, .025, -.078, .160, .010, .041, bevel=.004),
+                     slab([(-.182,.011),(-.068,.022),(-.068,.061),(-.182,.066)], -.020,.020),
+                     tube(-.040, .100, .060, .060, 12, z=.062),
+                     lathe([(.142,.038),(.294,.040),(.300,.036),(.300,.030),(.279,.030)], 12, z=.060),
+                     _u_sight(-.044,-.035,.025,.121,.161,.020,.126),
+                     block(-.025,.025,-.044,-.035,.156,.161),
+                     block(-.002,.002,.255,.264,.098,.140))
+    trim = bm_merge(_fpp_trigger(.010,.022), tube(.100,.148,.030,.023,z=.060),
+                    block(.025,.028,.104,.143,.018,.036),
+                    *[block(.028,.030,.103,.144,z,z+.003) for z in (.016,.036)],
+                    *[block(.028,.030,y,y+.003,.018,.036) for y in (.102,.143)])
+    caps, stripes = [], []
+    for i in range(6):
+        a = i * math.tau / 6
+        x,z = .040*math.cos(a), .062+.040*math.sin(a)
+        for face, direction in ((-.040,-1),(.100,1)):
+            # Osłonięte podstawy nie trafiają do GLB; opaska i denko mają wspólny obrys.
+            base, seam, tip = face, face + direction*.003, face + direction*.008
+            cap = tube(min(seam,tip), max(seam,tip), .015,.015,6,x=x,z=z)
+            stripe = tube(min(base,seam),max(base,seam),.015,.015,6,x=x,z=z)
+            cap.normal_update()
+            stripe.normal_update()
+            for polygon in list(cap.faces):
+                if polygon.normal.y * direction < -.99:
+                    cap.faces.remove(polygon)
+            for polygon in list(stripe.faces):
+                if abs(polygon.normal.y) > .99:
+                    stripe.faces.remove(polygon)
+            caps.append(cap)
+            stripes.append(stripe)
+    grip = bm_merge(_arsenal_grip(.20), block(-.022,.022,-.194,-.181,.002,.071,bevel=.003))
+    # Cztery ciemne wkładki na płaskich ściankach osłony lufy.
+    slots = []
+    for i in range(4):
+        slot = block(-.004,.004,.169,.275,.036,.039)
+        bmesh.ops.rotate(slot,verts=list(slot.verts),cent=(0,0,0),
+                         matrix=Matrix.Rotation(math.pi/2*i,3,"Y"))
+        bmesh.ops.translate(slot,verts=list(slot.verts),vec=(0,0,.060))
+        slots.append(slot)
+    # Otwarty profil pierścienia: obie krawędzie wracają w głąb bębna.
+    root = weapon_root("cluster_launcher",frame,None,block(-.026,-.025,.104,.142,.023,.028),
+                       (0,.300,.060),trim=trim,grip=bm_merge(grip,*slots))
+    _city_ring(root,"heat_vents",(0,.062,.042),radius=.020,axis="z",thickness=.0025,
+         mat="mat_player_cyan",segments=10)
+    _ceramic(root,caps)
+    PALETTE["mat_cassette_amber"] = ((.85,.37,.036,1),None)
+    mesh_object("cassette_bands",bm_merge(*stripes),"mat_cassette_amber",parent=root)
+    return root
 
 
 def build_mag_crossbow():
@@ -5742,6 +5864,8 @@ def main() -> None:
         "emp_launcher": build_emp_launcher,
         "revolver": build_revolver,
         "smg": build_smg,
+        "arc_caster": build_arc_caster,
+        "cluster_launcher": build_cluster_launcher,
         "mag_crossbow": build_mag_crossbow,
         "blade_twin": build_blade_twin,
         "blade_staff": build_blade_staff,

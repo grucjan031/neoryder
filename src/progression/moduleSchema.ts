@@ -78,6 +78,7 @@ export const moduleSchema = z
     id: z.string().min(1),
     name: z.string().min(1),
     description: z.string().min(1),
+    gen: z.union([z.literal(1), z.literal(2)]).default(1),
     slot: z.enum(MODULE_SLOTS),
     visual: z
       .object({

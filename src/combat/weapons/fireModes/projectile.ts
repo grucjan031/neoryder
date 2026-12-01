@@ -1,10 +1,30 @@
+import type { Tuning } from '../../../core/tuning';
 import type { Rng } from '../../../core/rng';
 import type { ProjectileSpec, ProjectileSystem } from '../projectiles';
 import type { WeaponDefinition } from '../weaponSchema';
 import { spreadDirection } from './spread';
 
+/** Ten sam rozrzut i zapalnik dla świata Rapier i symulatora balansu. */
+export function sampleClusterCharge(
+  rng: Rng,
+  scatterM: number,
+  weapons: Tuning['weapons'],
+) {
+  const lifetimeS = rng.float(
+    weapons.clusterDelayMinS,
+    weapons.clusterDelayMaxS,
+  );
+  const angle = rng.float(0, Math.PI * 2);
+  const distanceM = Math.sqrt(rng.next()) * scatterM;
+  return {
+    lifetimeS,
+    distanceM,
+    dir: { x: Math.cos(angle), y: 0, z: Math.sin(angle) },
+  };
+}
+
 export function fireProjectile(
-  definition: Exclude<WeaponDefinition, { fireMode: 'beam' }>,
+  definition: Exclude<WeaponDefinition, { fireMode: 'beam' | 'arc' }>,
   projectiles: Pick<ProjectileSystem, 'spawn'>,
   rng: Rng,
   aim: Pick<ProjectileSpec, 'owner' | 'team' | 'origin' | 'dir'>,
@@ -15,18 +35,26 @@ export function fireProjectile(
   for (let i = 0; i < count; i++) {
     projectiles.spawn({
       ...aim,
+      weaponId: definition.id,
       dir: spreadDirection(aim.dir, definition.spreadDeg * spreadScale, rng),
       speed: definition.projectileSpeed,
       damage: definition.damage,
       tags: definition.tags,
       lifetimeS: definition.projectileLifetimeS,
+      ...(definition.onKillSplit ||
+      (definition.fireMode === 'lob' && definition.cluster)
+        ? { effectRng: rng.fork(String(rng.next())) }
+        : {}),
+      ...(definition.onKillSplit ? { split: definition.onKillSplit } : {}),
       ...(definition.ricochets !== undefined
         ? { ricochets: definition.ricochets }
         : {}),
       ...(definition.fireMode === 'lob'
         ? {
             gravity: definition.gravity,
+            sticky: definition.sticky,
             explode: {
+              cluster: definition.cluster,
               radiusM: definition.radiusM,
               damage: definition.explosionDamage,
               tags: definition.tags,

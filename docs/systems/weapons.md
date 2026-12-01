@@ -1,5 +1,17 @@
 # Bronie i pociski — F1 #06, F2-03
 
+## Arsenał drugiej generacji
+
+Łukomiot (`arcCaster`) oddaje cztery strzały na sekundę. Pierwszy cel wyznacza promień kamery do 16 m. Każdy z maksymalnie trzech przeskoków wybiera najbliższego żywego wroga do 6 m, z wolną linią do celu. Przy równej odległości pierwszeństwo ma niższe ID encji. Kolejne trafienia zadają 75% obrażeń poprzedniego, a każdy cel może otrzymać tylko jedno trafienie na strzał.
+
+Granatnik kasetowy (`clusterLauncher`) używa trybu `lob`. Opcjonalne pole `cluster` określa liczbę, obrażenia, promień wybuchu i rozrzut podpocisków. Główna eksplozja zadaje 30 obrażeń w promieniu 3 m, a cztery ładunki po 10 obrażeń (promień 1,8 m, rozrzut 2 m) wybuchają po 0,3–0,6 s. Przy pełnym pokryciu to 70 obrażeń obszarowych na cel; EMP zadaje 8, bo jest granatem statusowym (przeciążenie), nie bronią obrażeń. Każdy wybuch przechodzi przez ochronę drużyn w `DamageSystem`.
+
+Łukomiot rysuje od emitera do kolejnych celów trzy wstęgi zwrócone do kamery. Wstęgi i błyski na końcach odcinków gasną w 0,1 s. Warsztat podaje 100 obrażeń na sekundę dla pierwszego celu oraz liczbę przeskoków i spadek obrażeń na przeskok.
+
+DPS granatników w warsztacie zakłada bezpośrednie trafienie i pełne pokrycie celu wybuchami. Kaseta zadaje 15 obrażeń przy trafieniu, 30 przy głównym wybuchu i 4 × 10 z podpocisków. Przy 0,8 strzału na sekundę daje to 68 obrażeń na sekundę (górna granica; pojedynczy cel rzadko łapie wszystkie podpociski). Dla EMP odpowiednia wartość to (2 + 8) × 0,8 = 8.
+
+Warsztat oznacza moduły drugiej generacji jako **GEN II**. Rozszczepiacz w slocie wylotowym tworzy po zabiciu trzy jednorazowe odłamki w stożku 40°, każdy za 35% obrażeń pocisku. Kondensator w slocie ogniwa przy wejściu w przegrzanie razi i odpycha wrogów do 4 m. Magnetyczny zaczep w podwieszeniu (`grip`) mocuje granat do trafionego celu do końca zapalnika. Zakup zaczepu wymaga naszywki mistrzowskiej EMP.
+
 Z5: `WeaponDeps.attackSpeed()` (opcjonalne, domyślnie 1) skraca odstęp pomiędzy
 strzałami do `1 / fireRateHz / attackSpeed`. Pokój i arena przekazują żywy odczyt
 `playerStats.attackSpeed` z bazą 1. Ograniczenie korzysta ze wspólnej pary

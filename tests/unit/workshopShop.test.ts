@@ -46,10 +46,10 @@ const NEW_MODULES = [
   'pulseCell',
 ] as const;
 
-type Shot = Exclude<WeaponDefinition, { fireMode: 'beam' }>;
+type Shot = Exclude<WeaponDefinition, { fireMode: 'beam' | 'arc' }>;
 const shot = (weaponId: string, modules: string[] = []): Shot => {
   const def = moddedWeapon(weaponId, modules);
-  if (!def || def.fireMode === 'beam') throw new Error('Test wymaga pocisków');
+  if (!def || !('spreadDeg' in def)) throw new Error('Test wymaga pocisków');
   return def;
 };
 
@@ -239,6 +239,59 @@ describe('nowe dodatki: efekty', () => {
     const plain = weaponSheet(weaponDefinitions.get('blaster')!);
     expect(pulse.damage!).toBeGreaterThan(plain.damage!);
     expect(pulse.dps!).toBeLessThanOrEqual(plain.dps!);
+  });
+});
+
+describe('arkusze Łukomiotu i granatników', () => {
+  const sheet = (id: string) => weaponSheet(weaponDefinitions.get(id)!);
+  it('pokazuje zasięg, przeskoki i DPS pierwszego celu', () => {
+    const arc = sheet('arcCaster');
+    expect(arc).toMatchObject({
+      rangeM: 16,
+      chainCount: 3,
+      chainFalloff: 25,
+      dps: 100,
+    });
+    expect(statLines(arc, null).map((row) => row.key)).not.toContain(
+      'hipSpread',
+    );
+    const rows = statLines(arc, sheet('blaster'));
+    expect(rows.find((row) => row.key === 'rangeM')).toMatchObject({
+      before: '—',
+      after: '16 m',
+      trend: 'same',
+    });
+    expect(rows.find((row) => row.key === 'projectileSpeed')).toMatchObject({
+      after: '—',
+      trend: 'same',
+    });
+    expect(rows.find((row) => row.key === 'dps')?.afterHint).toContain(
+      'pierwszy cel',
+    );
+  });
+  it('sumuje trafienie i wszystkie wybuchy kaset', () => {
+    const lob = sheet('clusterLauncher');
+    expect(lob).toMatchObject({
+      damage: 15,
+      explosionDamage: 30,
+      radiusM: 3,
+      dps: 68,
+    });
+    expect(
+      statLines(lob, null).find((row) => row.key === 'clusterCount')?.after,
+    ).toBe('4 × 10');
+  });
+  it('liczy EMP bez wiersza kaset', () => {
+    const emp = sheet('emp');
+    expect(emp).toMatchObject({
+      damage: 2,
+      explosionDamage: 8,
+      radiusM: 3.5,
+      dps: 8,
+    });
+    expect(statLines(emp, null).map((row) => row.key)).not.toContain(
+      'clusterCount',
+    );
   });
 });
 

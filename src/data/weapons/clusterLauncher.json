@@ -1,0 +1,37 @@
+{
+  "id": "clusterLauncher",
+  "name": "Granatnik kasetowy",
+  "fireMode": "lob",
+  "automatic": false,
+  "damage": 15,
+  "fireRateHz": 0.8,
+  "heatPerShot": 45,
+  "projectileSpeed": 14,
+  "projectileLifetimeS": 2,
+  "spreadDeg": 0,
+  "gravity": 12,
+  "radiusM": 3,
+  "explosionDamage": 30,
+  "cluster": {
+    "count": 4,
+    "damage": 10,
+    "radiusM": 1.8,
+    "scatterM": 2
+  },
+  "tags": ["#gun", "#wybuch", "#explosion"],
+  "model": "cluster_launcher",
+  "recoilScale": 1,
+  "ironSight": {
+    "rear": [0, 0.142, 0.04],
+    "front": [0, 0.141, -0.26]
+  },
+  "grip": {
+    "offset": [0.0003, -0.014, 0.032],
+    "pose": "gripRifle",
+    "firePose": "gripRifleFire",
+    "support": {
+      "offset": [0.0165, 0.0024, 0.0001],
+      "pose": "supportRifle"
+    }
+  }
+}

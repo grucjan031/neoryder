@@ -82,7 +82,7 @@ describe('nowe moduły warsztatu', () => {
     '%s przenosi status ogniwa na pocisk lub wybuch',
     (weaponId, moduleId, id, durationS) => {
       const weapon = moddedWeapon(weaponId, [moduleId]);
-      if (!weapon || weapon.fireMode === 'beam')
+      if (!weapon || !('projectileSpeed' in weapon))
         throw new Error('Test wymaga pocisków');
       const spawn = vi.fn<(spec: ProjectileSpec) => number>(() => 1);
       fireProjectile(weapon, { spawn }, new Rng('status'), {

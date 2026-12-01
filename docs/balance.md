@@ -1,6 +1,6 @@
 # Balans F2 — symulacja TTK
 
-Data wygenerowania (UTC): 2026-11-29. Generator: `npm run balance`.
+Data wygenerowania (UTC): 2026-12-01. Generator: `npm run balance`.
 
 **Bramka: ZALICZONA** (TTK paczki 5 wrogów, otwarta przestrzeń). Poza przedziałem: brak. Wariant przy ścianie jest informacyjny i nie wpływa na bramkę (w przedziale: NIE).
 Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2, mediana × 2]. Nieskończony TTK nie zalicza bramki. Ocena używa pełnej precyzji, tabele zaokrąglają do 0,001 s.
@@ -87,6 +87,18 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 
 | Narzędzie | Wróg | TTK (s) | DPS (HP/s) | TTK paczki ×5 (s) | DPS paczki (HP/s) |
 | --- | --- | ---: | ---: | ---: | ---: |
+| Łukomiot (arcCaster) | assaulter | 0.517 | 116.129 | 11.017 | 27.231 |
+| Łukomiot (arcCaster) | chimera | 5.767 | 38.150 | 37.267 | 29.517 |
+| Łukomiot (arcCaster) | drone | 0.017 | 1080.000 | 2.267 | 39.706 |
+| Łukomiot (arcCaster) | executor | 5.767 | 38.150 | 37.267 | 29.517 |
+| Łukomiot (arcCaster) | gunner | 0.267 | 168.750 | 6.017 | 37.396 |
+| Łukomiot (arcCaster) | hacker | 0.017 | 1440.000 | 2.267 | 52.941 |
+| Łukomiot (arcCaster) | helixGuard | 0.767 | 93.913 | 14.767 | 24.379 |
+| Łukomiot (arcCaster) | helixMedic | 0.267 | 120.000 | 6.017 | 26.593 |
+| Łukomiot (arcCaster) | rozstrojony | 0.267 | 168.750 | 6.017 | 37.396 |
+| Łukomiot (arcCaster) | shielder | 0.767 | 117.391 | 14.767 | 30.474 |
+| Łukomiot (arcCaster) | sniper | 0.267 | 131.250 | 6.017 | 29.086 |
+| Łukomiot (arcCaster) | turret | 0.517 | 135.484 | 11.017 | 31.770 |
 | Laser ciągły (beam) | assaulter | 1.500 | 40.000 | 19.883 | 15.088 |
 | Laser ciągły (beam) | chimera | 13.233 | 16.625 | 78.633 | 13.989 |
 | Laser ciągły (beam) | drone | 0.500 | 36.000 | 5.583 | 16.119 |
@@ -111,6 +123,18 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Blaster (blaster) | shielder | 0.683 | 131.707 | 9.350 | 48.128 |
 | Blaster (blaster) | sniper | 0.183 | 190.909 | 2.850 | 61.404 |
 | Blaster (blaster) | turret | 0.517 | 135.484 | 7.183 | 48.724 |
+| Granatnik kasetowy (clusterLauncher) | assaulter | 0.500 | 120.000 | 5.033 | 59.603 |
+| Granatnik kasetowy (clusterLauncher) | chimera | 2.867 | 76.744 | 17.550 | 62.678 |
+| Granatnik kasetowy (clusterLauncher) | drone | 0.017 | 1080.000 | 1.767 | 50.943 |
+| Granatnik kasetowy (clusterLauncher) | executor | 2.867 | 76.744 | 17.550 | 62.678 |
+| Granatnik kasetowy (clusterLauncher) | gunner | 0.017 | 2700.000 | 5.017 | 44.850 |
+| Granatnik kasetowy (clusterLauncher) | hacker | 0.017 | 1440.000 | 2.550 | 47.059 |
+| Granatnik kasetowy (clusterLauncher) | helixGuard | 0.517 | 139.355 | 6.767 | 53.202 |
+| Granatnik kasetowy (clusterLauncher) | helixMedic | 0.017 | 1920.000 | 3.783 | 42.291 |
+| Granatnik kasetowy (clusterLauncher) | rozstrojony | 0.017 | 2700.000 | 5.017 | 44.850 |
+| Granatnik kasetowy (clusterLauncher) | shielder | 1.267 | 71.053 | 8.000 | 56.250 |
+| Granatnik kasetowy (clusterLauncher) | sniper | 0.017 | 2100.000 | 3.783 | 46.256 |
+| Granatnik kasetowy (clusterLauncher) | turret | 0.517 | 135.484 | 5.650 | 61.947 |
 | Kusza magnetyczna (crossbow) | assaulter | 0.017 | 3600.000 | 4.483 | 66.914 |
 | Kusza magnetyczna (crossbow) | chimera | 0.017 | 13200.000 | 4.483 | 245.353 |
 | Kusza magnetyczna (crossbow) | drone | 0.017 | 1080.000 | 4.483 | 20.074 |
@@ -395,6 +419,10 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 
 | Narzędzie | Boss | TTK (s) | DPS (HP/s) | Wejścia w fazy (s) |
 | --- | --- | ---: | ---: | --- |
+| Łukomiot (arcCaster) | lind | 154.767 | 16.799 | 1 (0.000) → 2 (72.267) → 3 (126.517) |
+| Łukomiot (arcCaster) | orbisDirector | 26.767 | 26.899 | 1 (0.000) → 2 (7.517) → 3 (18.017) |
+| Łukomiot (arcCaster) | orbisStrikeLead | 21.767 | 31.470 | 1 (0.000) |
+| Łukomiot (arcCaster) | securityChief | 58.267 | 15.446 | 1 (0.000) → 2 (9.267) → 3 (21.517) |
 | Laser ciągły (beam) | lind | ∞ | 8.500 | 1 (0.000) → 2 (120.833) |
 | Laser ciągły (beam) | orbisDirector | 50.633 | 14.220 | 1 (0.000) → 2 (15.583) → 3 (34.283) |
 | Laser ciągły (beam) | orbisStrikeLead | 48.183 | 14.217 | 1 (0.000) |
@@ -403,6 +431,10 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Blaster (blaster) | orbisDirector | 15.683 | 45.909 | 1 (0.000) → 2 (3.350) → 3 (9.517) |
 | Blaster (blaster) | orbisStrikeLead | 13.683 | 50.061 | 1 (0.000) |
 | Blaster (blaster) | securityChief | 20.517 | 43.867 | 1 (0.000) → 2 (5.183) → 3 (13.517) |
+| Granatnik kasetowy (clusterLauncher) | lind | 51.267 | 50.715 | 1 (0.000) → 2 (23.767) → 3 (38.767) |
+| Granatnik kasetowy (clusterLauncher) | orbisDirector | 12.933 | 55.670 | 1 (0.000) → 2 (3.767) → 3 (8.767) |
+| Granatnik kasetowy (clusterLauncher) | orbisStrikeLead | 10.017 | 68.386 | 1 (0.000) |
+| Granatnik kasetowy (clusterLauncher) | securityChief | 23.767 | 37.868 | 1 (0.000) → 2 (5.017) → 3 (10.567) |
 | Kusza magnetyczna (crossbow) | lind | 11.183 | 232.489 | 1 (0.000) → 2 (3.367) → 3 (7.833) |
 | Kusza magnetyczna (crossbow) | orbisDirector | 2.250 | 320.000 | 1 (0.000) → 2 (0.017) → 3 (1.133) |
 | Kusza magnetyczna (crossbow) | orbisStrikeLead | 2.250 | 304.444 | 1 (0.000) |
@@ -474,6 +506,10 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 
 | Narzędzie | Boss | TTK (s) | DPS (HP/s) | Wejścia w fazy (s) |
 | --- | --- | ---: | ---: | --- |
+| Łukomiot (arcCaster) | lind | 154.767 | 16.799 | 1 (0.000) → 2 (72.267) → 3 (126.517) |
+| Łukomiot (arcCaster) | orbisDirector | 26.767 | 26.899 | 1 (0.000) → 2 (7.517) → 3 (18.017) |
+| Łukomiot (arcCaster) | orbisStrikeLead | 21.767 | 31.470 | 1 (0.000) |
+| Łukomiot (arcCaster) | securityChief | 58.267 | 15.446 | 1 (0.000) → 2 (9.267) → 3 (21.517) |
 | Laser ciągły (beam) | lind | ∞ | 8.500 | 1 (0.000) → 2 (120.833) |
 | Laser ciągły (beam) | orbisDirector | 50.633 | 14.220 | 1 (0.000) → 2 (15.583) → 3 (34.283) |
 | Laser ciągły (beam) | orbisStrikeLead | 48.183 | 14.217 | 1 (0.000) |
@@ -482,6 +518,10 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Blaster (blaster) | orbisDirector | 15.683 | 45.909 | 1 (0.000) → 2 (3.350) → 3 (9.517) |
 | Blaster (blaster) | orbisStrikeLead | 13.683 | 50.061 | 1 (0.000) |
 | Blaster (blaster) | securityChief | 20.517 | 43.867 | 1 (0.000) → 2 (5.183) → 3 (13.517) |
+| Granatnik kasetowy (clusterLauncher) | lind | 51.267 | 50.715 | 1 (0.000) → 2 (23.767) → 3 (38.767) |
+| Granatnik kasetowy (clusterLauncher) | orbisDirector | 12.933 | 55.670 | 1 (0.000) → 2 (3.767) → 3 (8.767) |
+| Granatnik kasetowy (clusterLauncher) | orbisStrikeLead | 10.017 | 68.386 | 1 (0.000) |
+| Granatnik kasetowy (clusterLauncher) | securityChief | 23.767 | 37.868 | 1 (0.000) → 2 (5.017) → 3 (10.567) |
 | Kusza magnetyczna (crossbow) | lind | 11.183 | 232.489 | 1 (0.000) → 2 (3.367) → 3 (7.833) |
 | Kusza magnetyczna (crossbow) | orbisDirector | 2.250 | 320.000 | 1 (0.000) → 2 (0.017) → 3 (1.133) |
 | Kusza magnetyczna (crossbow) | orbisStrikeLead | 2.250 | 304.444 | 1 (0.000) |

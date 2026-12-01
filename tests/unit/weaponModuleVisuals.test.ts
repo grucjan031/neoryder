@@ -209,6 +209,8 @@ describe('elementy modułów na modelach GLB', () => {
     'emp_launcher',
     'revolver',
     'smg',
+    'arc_caster',
+    'cluster_launcher',
     'mag_crossbow',
     'beam',
   ])(
@@ -266,7 +268,9 @@ describe('elementy modułów na modelach GLB', () => {
       const shared = vi.spyOn(fppMaterial('armor'), 'dispose');
       for (const module of moduleDefinitions.values()) {
         const detach = attachModuleVisuals(root, [module.id]);
-        expect(root.children.length).toBe(childCount + 1);
+        expect(root.children.length, `${name}: ${module.id}`).toBe(
+          childCount + 1,
+        );
         const visual = root.getObjectByName(`module_${module.visual.shape}`)!;
         expect(visual.userData.moduleSlot).toBe(module.slot);
         const meshes: Mesh[] = [];
