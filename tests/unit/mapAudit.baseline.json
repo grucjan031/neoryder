@@ -101,7 +101,7 @@
   },
   "m18-strojenie": {},
   "m19-pion": {
-    "forbiddenColor": 6,
+    "forbiddenColor": 3,
     "unreachable": 25
   },
   "m20-cisza": {},
