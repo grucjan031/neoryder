@@ -1,5 +1,7 @@
 # Przedmiot w ręku
 
+Łukomiot i granatnik kasetowy korzystają z dwuręcznych póz `gripRifle`, `gripRifleFire` i `supportRifle`. Węzeł `support` leży pod przednią częścią korpusu, odpowiednio 18 i 20 cm przed początkiem lokalnej osi broni. Współrzędne przyrządów i przesunięcia dłoni określa JSON każdej broni.
+
 Kod symulacji: `src/combat/heldItem.ts`. Scena: `?scene=arena&loadout=gunner&debug=1`.
 Gracz trzyma jeden przedmiot: ostrze plazmowe (`blade`) albo broń z wybranego
 slotu (`gun`). Moce F/E pozostają niezależne od tego wyboru.

@@ -69,7 +69,7 @@ export class AchievementTracker {
         this.kinds.delete(id);
         this.lastCategory.delete(id);
       }),
-      bus.on('damage_dealt', ({ source, target, amount, tags }) => {
+      bus.on('damage_dealt', ({ source, target, amount, tags, weaponId }) => {
         if (!this.live() || !(amount > 0)) return;
         if (target === this.playerId) {
           if (this.eliteRoom) this.eliteHit = true;
@@ -80,7 +80,7 @@ export class AchievementTracker {
         if (category)
           this.lastCategory.set(target, {
             category,
-            weapon: category === 'gun' ? this.weapon : undefined,
+            weapon: category === 'gun' ? (weaponId ?? this.weapon) : undefined,
           });
       }),
       bus.on('enemy_killed', ({ id, killer }) => {

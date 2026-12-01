@@ -86,9 +86,17 @@ function statRows(lines: StatLine[], compared: boolean) {
     const label = el('th', undefined, line.label);
     label.scope = 'row';
     tr.append(label);
-    if (compared)
-      tr.append(el('td', 'workshop__stats-before ui-num', line.before ?? ''));
+    if (compared) {
+      const before = el(
+        'td',
+        'workshop__stats-before ui-num',
+        line.before ?? '',
+      );
+      if (line.beforeHint) before.title = line.beforeHint;
+      tr.append(before);
+    }
     const after = el('td', 'workshop__stats-after ui-num', line.after);
+    if (line.afterHint) after.title = line.afterHint;
     if (line.trend !== 'same') {
       const trend = el('span', 'workshop__trend');
       trend.dataset.trend = line.trend;
@@ -301,6 +309,7 @@ export const createWorkshopPanel: HubPanelFactory = (
   const renderRowMain = (row: UnlockRow): HTMLElement => {
     const main = el('div', 'workshop__row-main');
     main.append(el('span', 'ui-list-item__title workshop__name', row.name));
+    if (row.gen === 2) main.append(uiBadge('GEN II'));
     const reason = row.status === 'owned' ? null : purchaseLabel(row);
     if (reason !== null) {
       const state = el('span', 'workshop__state is-blocked', reason);
@@ -685,6 +694,7 @@ export const createWorkshopPanel: HubPanelFactory = (
     node.dataset.equipped = String(row.equipped);
     const head = el('div', 'workshop__card-head');
     head.append(el('h3', 'workshop__card-name', row.name));
+    if (row.gen === 2) head.append(uiBadge('GEN II'));
     head.append(
       el(
         'span',

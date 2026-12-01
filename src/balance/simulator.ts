@@ -6,6 +6,7 @@ import { PlayerEnergy } from '../combat/powers/energy';
 import type { Power, PowerDeps } from '../combat/powers/power';
 import { createPower, powerDefinitions } from '../combat/powers/registry';
 import { StatusSystem } from '../combat/status';
+import { sampleClusterCharge } from '../combat/weapons/fireModes/projectile';
 import type { ProjectileSpec } from '../combat/weapons/projectiles';
 import { Weapon } from '../combat/weapons/weapon';
 import { weaponDefinitions } from '../combat/weapons/weaponSchema';
@@ -184,7 +185,7 @@ export function simulate(
   const ranges =
     attack.kind === 'weapon'
       ? [
-          attack.definition.fireMode === 'beam'
+          'rangeM' in attack.definition
             ? attack.definition.rangeM
             : attack.definition.projectileSpeed *
               attack.definition.projectileLifetimeS,
@@ -338,6 +339,7 @@ export function simulate(
     wasOverheated = overheated;
   });
 
+  const delayed: { at: number; damage: number; tags: readonly string[] }[] = [];
   const hit = (spec: ProjectileSpec): EntityId => {
     const count =
       (options.repeatPierce ?? true) ? (spec.pierce?.count ?? 1) : 1;
@@ -362,6 +364,22 @@ export function simulate(
         point: position,
         ...(spec.explode.statuses ? { statuses: spec.explode.statuses } : {}),
       });
+    const cluster = spec.explode?.cluster;
+    if (cluster && spec.effectRng) {
+      for (let i = 0; i < cluster.count; i++) {
+        const { lifetimeS, distanceM } = sampleClusterCharge(
+          spec.effectRng,
+          cluster.scatterM,
+          settings.weapons,
+        );
+        if (distanceM <= cluster.radiusM)
+          delayed.push({
+            at: result.elapsedS + lifetimeS,
+            damage: cluster.damage,
+            tags: spec.tags,
+          });
+      }
+    }
     return target;
   };
   const weapon =
@@ -433,6 +451,18 @@ export function simulate(
     energy.step(SIM_DT);
     boss?.step(SIM_DT);
     statuses.step(SIM_DT);
+    for (let i = delayed.length - 1; i >= 0; i--) {
+      const sub = delayed[i]!;
+      if (sub.at <= result.elapsedS) {
+        damage.deal(target, {
+          source: owner,
+          amount: sub.damage,
+          tags: sub.tags,
+          point: position,
+        });
+        delayed.splice(i, 1);
+      }
+    }
     if (!health.dead) {
       if (weapon) {
         // Zwolnienie spustu po strzale, ponawianie wciśnięć do końca cooldownu.

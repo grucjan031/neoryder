@@ -167,6 +167,14 @@ export const workshopText = z
       damage: z.string(),
       fireRate: z.string(),
       dps: z.string(),
+      arcDps: z.string(),
+      lobDps: z.string(),
+      rangeM: z.string(),
+      chainCount: z.string(),
+      chainFalloff: z.string(),
+      explosionDamage: z.string(),
+      radiusM: z.string(),
+      clusterCount: z.string(),
       hipSpread: z.string(),
       aimSpread: z.string(),
       aimIn: z.string(),
@@ -186,6 +194,7 @@ export const workshopText = z
       s: z.string(),
       pct: z.string(),
       times: z.string(),
+      m: z.string(),
       mPerS: z.string(),
       none: z.string(),
     }),
@@ -221,6 +230,7 @@ export type RowStatus =
   'owned' | 'buyable' | 'achievement' | 'level' | 'data' | 'cores';
 
 export interface UnlockRow {
+  gen?: 1 | 2;
   id: string;
   kind: ItemKind;
   name: string;
@@ -295,6 +305,7 @@ export function unlockRows(
     return {
       id,
       kind,
+      ...(kind === 'module' ? { gen: moduleDefinitions.get(key)?.gen } : {}),
       name: itemName(kind, key),
       cost: { data: def?.cost.data ?? 0, cores: def?.cost.cores ?? 0 },
       minLevel: def?.minLevel,
@@ -538,6 +549,12 @@ export const STAT_KEYS = [
   'damage',
   'fireRate',
   'dps',
+  'rangeM',
+  'chainCount',
+  'chainFalloff',
+  'explosionDamage',
+  'radiusM',
+  'clusterCount',
   'hipSpread',
   'aimSpread',
   'aimIn',
@@ -552,7 +569,9 @@ export const STAT_KEYS = [
   'ricochets',
 ] as const;
 export type StatKey = (typeof STAT_KEYS)[number];
-export type WeaponSheet = Record<StatKey, number | null>;
+export type WeaponSheet = Record<StatKey, number | null> & {
+  clusterDamage: number | null;
+};
 type Unit = keyof typeof workshopText.units;
 
 /** `core`: wiersz widoczny zawsze, gdy broń ma tę statystykę; pozostałe tylko przy zmianie. */
@@ -563,6 +582,12 @@ const STAT_RULES: Record<
   damage: { better: 'higher', core: true, unit: 'none' },
   fireRate: { better: 'higher', core: true, unit: 'perS' },
   dps: { better: 'higher', core: true, unit: 'perS' },
+  rangeM: { better: 'higher', core: true, unit: 'm' },
+  chainCount: { better: 'higher', core: true, unit: 'none' },
+  chainFalloff: { better: 'lower', core: true, unit: 'pct' },
+  explosionDamage: { better: 'higher', core: true, unit: 'none' },
+  radiusM: { better: 'higher', core: true, unit: 'm' },
+  clusterCount: { better: 'higher', core: true, unit: 'none' },
   hipSpread: { better: 'lower', core: true, unit: 'deg' },
   aimSpread: { better: 'lower', core: false, unit: 'deg' },
   aimIn: { better: 'lower', core: false, unit: 's' },
@@ -587,7 +612,16 @@ export function weaponSheet(def: WeaponDefinition): WeaponSheet {
   const aim = tuning.player.aim;
   const capacity =
     playerStats.get('heatCapacity') * (def.heatCapacityScale ?? 1);
+  const arc = def.fireMode === 'arc' ? def : null;
+  const lob = def.fireMode === 'lob' ? def : null;
   const shared = {
+    rangeM: arc?.rangeM ?? null,
+    chainCount: arc?.chainCount ?? null,
+    chainFalloff: arc ? round(arc.chainFalloff * 100) : null,
+    explosionDamage: lob?.explosionDamage ?? null,
+    radiusM: lob?.radiusM ?? null,
+    clusterCount: lob?.cluster?.count ?? null,
+    clusterDamage: lob?.cluster?.damage ?? null,
     aimIn: round(aim.inS * (def.aimInScale ?? 1)),
     zoom: round(1 / (def.aimFovScale ?? aim.fovScale)),
     heatCapacity: round(capacity),
@@ -610,21 +644,30 @@ export function weaponSheet(def: WeaponDefinition): WeaponSheet {
     };
   const perShot =
     def.damage * (def.fireMode === 'spread' ? def.pellets : 1) +
-    (def.fireMode === 'lob' ? def.explosionDamage : 0);
+    (def.fireMode === 'lob'
+      ? def.explosionDamage +
+        (def.cluster ? def.cluster.count * def.cluster.damage : 0)
+      : 0);
   return {
     ...shared,
-    damage: round(perShot),
+    damage: round(def.fireMode === 'lob' ? def.damage : perShot),
     fireRate: round(def.fireRateHz),
     dps: round(perShot * def.fireRateHz),
-    hipSpread: round(def.spreadDeg * (def.hipSpreadScale ?? 1)),
-    aimSpread: round(def.spreadDeg * aim.spread * (def.aimSpreadScale ?? 1)),
+    hipSpread:
+      def.fireMode === 'arc'
+        ? null
+        : round(def.spreadDeg * (def.hipSpreadScale ?? 1)),
+    aimSpread:
+      def.fireMode === 'arc'
+        ? null
+        : round(def.spreadDeg * aim.spread * (def.aimSpreadScale ?? 1)),
     recoil: round((def.recoilScale ?? 1) * 100),
     heatPerShot: round(def.heatPerShot),
     heatPerS: null,
     shots: Math.ceil(capacity / def.heatPerShot - 1e-9),
-    projectileSpeed: round(def.projectileSpeed),
-    pierce: def.pierceCount,
-    ricochets: def.ricochets ?? 0,
+    projectileSpeed: def.fireMode === 'arc' ? null : round(def.projectileSpeed),
+    pierce: def.fireMode === 'arc' ? null : def.pierceCount,
+    ricochets: def.fireMode === 'arc' ? null : (def.ricochets ?? 0),
   };
 }
 
@@ -637,12 +680,23 @@ export interface StatLine {
   before: string | null;
   after: string;
   trend: StatTrend;
+  beforeHint?: string;
+  afterHint?: string;
 }
 
-function formatStat(key: StatKey, value: number | null): string {
+function formatStat(key: StatKey, sheet: WeaponSheet): string {
+  const value = sheet[key];
   if (value === null) return '—';
+  if (key === 'clusterCount')
+    return `${value} × ${String(sheet.clusterDamage).replace('.', ',')}`;
   const unit = workshopText.units[STAT_RULES[key].unit];
   return `${String(value).replace('.', ',')}${unit}`;
+}
+
+function dpsHint(sheet: WeaponSheet | null): string | undefined {
+  if (sheet?.rangeM != null) return workshopText.stats.arcDps;
+  if (sheet?.radiusM != null) return workshopText.stats.lobDps;
+  return undefined;
 }
 
 /**
@@ -662,18 +716,25 @@ export function statLines(
     if (now === null && was === null) continue;
     if (!changed && !(rule.core && now !== null)) continue;
     let trend: StatTrend = 'same';
-    if (changed)
+    if (changed && now !== null && was !== null)
       trend =
-        rule.better === 'neutral' || now === null || was === null
+        rule.better === 'neutral'
           ? 'changed'
           : now > was === (rule.better === 'higher')
             ? 'better'
             : 'worse';
+    if (key === 'clusterCount' && now !== null && was !== null && before) {
+      const delta = now * after.clusterDamage! - was * before.clusterDamage!;
+      trend = delta > 0 ? 'better' : delta < 0 ? 'worse' : 'same';
+    }
     lines.push({
       key,
       label: workshopText.stats[key],
-      before: before ? formatStat(key, was) : null,
-      after: formatStat(key, now),
+      ...(key === 'dps'
+        ? { beforeHint: dpsHint(before), afterHint: dpsHint(after) }
+        : {}),
+      before: before ? formatStat(key, before) : null,
+      after: formatStat(key, after),
       trend,
     });
   }

@@ -28,6 +28,8 @@ export const ACHIEVEMENT_COUNTERS = [
   'kills_emp',
   'kills_revolver',
   'kills_smg',
+  'kills_arcCaster',
+  'kills_clusterLauncher',
   'kills_crossbow',
   'runs_ended',
   'victories',

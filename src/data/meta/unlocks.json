@@ -203,6 +203,47 @@
     "requiresAchievement": "droga-strzelca"
   },
   {
+    "id": "weapon:arcCaster",
+    "cost": {
+      "data": 190,
+      "cores": 5
+    },
+    "minLevel": 5
+  },
+  {
+    "id": "weapon:clusterLauncher",
+    "cost": {
+      "data": 190,
+      "cores": 5
+    },
+    "minLevel": 5
+  },
+  {
+    "id": "module:splitter",
+    "cost": {
+      "data": 240,
+      "cores": 6
+    },
+    "minLevel": 5
+  },
+  {
+    "id": "module:overloadCapacitor",
+    "cost": {
+      "data": 240,
+      "cores": 6
+    },
+    "minLevel": 5
+  },
+  {
+    "id": "module:stickyCharge",
+    "cost": {
+      "data": 240,
+      "cores": 6
+    },
+    "minLevel": 5,
+    "requiresAchievement": "mistrz-emp"
+  },
+  {
     "id": "power:grab",
     "cost": {
       "data": 80

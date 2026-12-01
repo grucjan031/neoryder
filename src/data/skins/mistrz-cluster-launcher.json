@@ -1,0 +1,18 @@
+{
+  "id": "mistrz-cluster-launcher",
+  "name": "Wzorzec: Granatnik kasetowy",
+  "description": "Stalowy bęben z ukośnym szrafem.",
+  "rarity": "mistrzowski",
+  "weapons": ["clusterLauncher"],
+  "colors": {
+    "armor": "#26343c",
+    "trim": "#82959b",
+    "grip": "#132025",
+    "accent": "#00e5ff"
+  },
+  "pattern": "hex",
+  "patternColor": "#4d5150",
+  "patternScale": 2,
+  "metalness": 0.6,
+  "roughness": 0.32
+}

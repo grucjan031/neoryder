@@ -1,0 +1,18 @@
+{
+  "id": "mistrz-arc-caster",
+  "name": "Wzorzec: Łukomiot",
+  "description": "Grafitowe płyty z siatką cewek.",
+  "rarity": "mistrzowski",
+  "weapons": ["arcCaster"],
+  "colors": {
+    "armor": "#26343c",
+    "trim": "#82959b",
+    "grip": "#132025",
+    "accent": "#00e5ff"
+  },
+  "pattern": "hex",
+  "patternColor": "#315260",
+  "patternScale": 3,
+  "metalness": 0.6,
+  "roughness": 0.32
+}

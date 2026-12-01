@@ -543,7 +543,7 @@ export class RoomScene implements Scene {
       ctx.tuning.weapons.maxProjectiles,
     );
     this.root.add(this.projectileView.root);
-    this.beamView = new BeamRenderer();
+    this.beamView = new BeamRenderer(ctx.bus);
     this.explosionView = new ExplosionRenderer(ctx.bus, {
       floorY: this.layout.playerSpawn.y,
       playerPosition: () => this.player.getState().position,
@@ -1752,6 +1752,7 @@ export class RoomScene implements Scene {
             projectiles: this.projectiles,
             attackSpeed: () => this.playerStats.get('attackSpeed'),
             damage: this.damage,
+            ownerPosition: () => this.player.getState().position,
             castBeam: (origin, dir, rangeM) =>
               this.castBeam(origin, dir, rangeM),
           },
@@ -2359,7 +2360,11 @@ export class RoomScene implements Scene {
       aim: this.heldItem.aim,
     });
     this.beamView.advance(frameDt);
-    this.beamView.render(this.weapon.beam, this.fppView.beamOriginFor(camera));
+    this.beamView.render(
+      this.weapon.beam,
+      this.fppView.beamOriginFor(camera),
+      camera.position,
+    );
     this.lightningView.render(powers, camera);
     this.puzzleBeam?.render(grab?.beam ?? null, alpha, camera);
   }

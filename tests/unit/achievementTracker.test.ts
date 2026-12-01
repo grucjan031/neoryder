@@ -21,11 +21,13 @@ function setup(options: Partial<AchievementTrackerOptions> = {}) {
     target: number,
     tags: string[],
     source: number | null = PLAYER,
+    weaponId?: string,
   ) =>
     bus.emit('damage_dealt', {
       source,
       target,
       amount: 5,
+      weaponId,
       tags,
       point: null,
       dir: null,
@@ -66,6 +68,18 @@ describe('AchievementTracker', () => {
       kills_gun: 1,
     });
     expect(tracker.tracked.flags).toEqual(['pierwsza-krew']);
+  });
+
+  it('przypisuje opóźniony wybuch do granatnika również po zmianie broni', () => {
+    const { tracker, bus, hit, kill } = setup();
+    bus.emit('weapon_switched', { owner: PLAYER, weapon: 'rifle', slot: 0 });
+    hit(10, ['#gun', '#wybuch'], PLAYER, 'clusterLauncher');
+    kill(10);
+    expect(tracker.tracked.counters).toMatchObject({
+      kills_gun: 1,
+      kills_clusterLauncher: 1,
+    });
+    expect(tracker.tracked.counters.kills_rifle).toBeUndefined();
   });
 
   it('ignoruje zabójstwa cudzego sprawcy i obrażenia od wrogów', () => {

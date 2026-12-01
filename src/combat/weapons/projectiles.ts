@@ -2,15 +2,21 @@ import { Ball, Ray } from '@dimforge/rapier3d-compat';
 import type { Collider, World } from '@dimforge/rapier3d-compat';
 import type { EntityRegistry } from '../../core/entities';
 import type { EntityId, EventBus, Team } from '../../core/events';
+import { add, distance, normalize, scale, sub } from '../../core/math';
 import type { Vec3 } from '../../core/math';
 import type { Tuning } from '../../core/tuning';
 import type { DamageSystem, Hurtboxes } from '../damage';
 import type { StatusApplication } from '../damage/types';
 import { CollisionGroup, interactionGroups } from '../../physics';
 import { queryHurtboxes } from '../damage/hurtbox';
+import type { Rng } from '../../core/rng';
+import { sampleClusterCharge } from './fireModes/projectile';
+import { spreadDirection } from './fireModes/spread';
+import type { WeaponDefinition } from './weaponSchema';
 import { blasterDefinition } from './weaponSchema';
 
 export interface ProjectileSpec {
+  weaponId?: string;
   owner: EntityId;
   team: Team;
   origin: Vec3;
@@ -23,8 +29,14 @@ export interface ProjectileSpec {
   statuses?: readonly StatusApplication[];
   pierce?: { count: number; falloff: number };
   ricochets?: number;
+  split?: Extract<WeaponDefinition, { fireMode: 'projectile' }>['onKillSplit'];
+  effectRng?: Rng;
+  ignoreTarget?: EntityId;
+  sticky?: boolean;
+  timed?: boolean;
   gravity?: number;
   explode?: {
+    cluster?: Extract<WeaponDefinition, { fireMode: 'lob' }>['cluster'];
     radiusM: number;
     damage: number;
     tags: readonly string[];
@@ -47,6 +59,7 @@ export interface ProjectileHit {
 export type ProjectileInterceptor = (hit: ProjectileHit) => boolean;
 
 interface Projectile {
+  weaponId?: string;
   id: EntityId | null;
   owner: EntityId;
   team: Team;
@@ -68,6 +81,16 @@ interface Projectile {
   velocityY: number;
   velocityX: number;
   velocityZ: number;
+  split?: ProjectileSpec['split'];
+  effectRng?: Rng;
+  sticky?: boolean;
+  timed?: boolean;
+  attachment?: {
+    handle: number;
+    entity: EntityId;
+    offset: Vec3;
+    multiplier: number;
+  };
   explode: ProjectileSpec['explode'];
 }
 
@@ -120,9 +143,12 @@ export class ProjectileSystem {
       this.pool.reduce((oldest, p) => (p.order < oldest.order ? p : oldest));
     this.release(slot);
     slot.hitTargets.length = 0;
+    if (spec.ignoreTarget !== undefined)
+      slot.hitTargets.push(spec.ignoreTarget);
     const id = this.entities.create('projectile', spec.team);
     Object.assign(slot, {
       id,
+      weaponId: spec.weaponId,
       owner: spec.owner,
       team: spec.team,
       firearmKnockback: spec.team === 'player' && spec.tags.includes('#gun'),
@@ -132,6 +158,11 @@ export class ProjectileSystem {
       remainingS: spec.lifetimeS ?? blasterDefinition.projectileLifetimeS,
       lifetimeS: spec.lifetimeS ?? blasterDefinition.projectileLifetimeS,
       order: this.sequence++,
+      split: spec.split,
+      effectRng: spec.effectRng,
+      sticky: spec.sticky,
+      timed: spec.timed,
+      attachment: undefined,
       statuses: spec.statuses?.map((status) => ({ ...status })),
       hitsRemaining: spec.pierce?.count ?? 1,
       ricochetsRemaining: spec.ricochets ?? 0,
@@ -156,6 +187,45 @@ export class ProjectileSystem {
       team: spec.team,
     });
     return id;
+  }
+
+  nearbyTargets(point: Vec3, radius: number, owner: EntityId) {
+    return queryHurtboxes(this.world, this.hurtboxes, new Ball(radius), point, {
+      x: 0,
+      y: 0,
+      z: 0,
+      w: 1,
+    })
+      .filter(
+        (box) =>
+          this.entities.team(box.entity) === 'enemy' &&
+          this.damage.canDamage(owner, box.entity) &&
+          !this.damage.health(box.entity)?.dead,
+      )
+      .map((box) => ({
+        id: box.entity,
+        position: {
+          ...this.world.getCollider(box.colliderHandle).translation(),
+        },
+      }))
+      .filter((target) => distance(target.position, point) <= radius);
+  }
+
+  wallBetween(from: Vec3, to: Vec3): boolean {
+    const length = distance(from, to);
+    return (
+      length > 0 &&
+      !!this.world.castRay(
+        new Ray(from, normalize(sub(to, from))),
+        length,
+        true,
+        undefined,
+        interactionGroups(
+          CollisionGroup.PlayerProjectile,
+          CollisionGroup.World,
+        ),
+      )
+    );
   }
 
   /** Rejestruje przechwytywanie trafień; zwraca funkcję wyrejestrowania. */
@@ -193,8 +263,15 @@ export class ProjectileSystem {
 
   step(dt: number): void {
     if (!(dt > 0)) return;
+    const endOrder = this.sequence;
     for (const p of this.pool) {
-      if (p.id === null) continue;
+      if (p.id === null || p.order >= endOrder) continue;
+      if (p.attachment) {
+        const { handle, entity, offset } = p.attachment;
+        const collider = this.world.getCollider(handle);
+        if (collider && this.hurtboxes.get(handle)?.entity === entity)
+          Object.assign(p.pos, add(collider.translation(), offset));
+      }
       const id = p.id;
       const travelS = Math.min(dt, Math.max(0, p.remainingS));
       let distance = p.speed * travelS;
@@ -249,6 +326,7 @@ export class ProjectileSystem {
           const info = {
             amount,
             source: p.owner,
+            weaponId: p.weaponId,
             tags: p.tags,
             point,
             dir: { ...p.dir },
@@ -316,8 +394,30 @@ export class ProjectileSystem {
             distance = Math.max(0, distance - hit.timeOfImpact - separation);
             continue;
           }
-          if (p.explode) {
+          if (
+            p.timed ||
+            (p.sticky && box && this.damage.canDamage(p.owner, box.entity))
+          ) {
             Object.assign(p.pos, point);
+            p.speed = 0;
+            p.gravity = 0;
+            if (p.sticky && box)
+              p.attachment = {
+                entity: box.entity,
+                handle: hit.collider.handle,
+                offset: sub(point, hit.collider.translation()),
+                multiplier: box.multiplier,
+              };
+            break;
+          }
+          if (p.explode) {
+            // Centra podpocisków po uderzeniu w ścianę leżą po dostępnej stronie powierzchni.
+            Object.assign(
+              p.pos,
+              !box && p.explode.cluster
+                ? add(point, scale(hit.normal, 1e-4))
+                : point,
+            );
             const directTarget = box?.entity;
             this.detonate(
               p,
@@ -328,6 +428,24 @@ export class ProjectileSystem {
             break;
           }
           // Zapisujemy trafienie lub zwalniamy slot przed synchroniczną emisją obrażeń.
+          const split = p.split;
+          const rng = p.effectRng;
+          const fragment =
+            box && split
+              ? {
+                  owner: p.owner,
+                  weaponId: p.weaponId,
+                  team: p.team,
+                  origin: point,
+                  dir: { ...p.dir },
+                  speed: p.speed,
+                  damage: p.damage * split.damageScale,
+                  tags: p.tags,
+                  lifetimeS: p.lifetimeS,
+                  ignoreTarget: box.entity,
+                }
+              : undefined;
+          const health = box && this.damage.health(box.entity);
           if (box) {
             p.hitTargets.push(box.entity);
             p.hitsRemaining--;
@@ -336,7 +454,19 @@ export class ProjectileSystem {
           Object.assign(p.pos, point);
           distance = Math.max(0, distance - hit.timeOfImpact);
           if (!box || p.hitsRemaining <= 0) this.release(p);
-          if (box) this.damage.deal(box.entity, info);
+          if (
+            box &&
+            this.damage.deal(box.entity, info) > 0 &&
+            health?.dead &&
+            fragment &&
+            split &&
+            rng
+          )
+            for (let i = 0; i < split.count; i++)
+              this.spawn({
+                ...fragment,
+                dir: spreadDirection(fragment.dir, split.coneDeg / 2, rng),
+              });
           continue;
         }
         p.pos.x += p.dir.x * distance;
@@ -361,7 +491,9 @@ export class ProjectileSystem {
   private canHit(collider: Collider, p: Projectile): boolean {
     const box = this.hurtboxes.get(collider.handle);
     if (box)
-      return box.entity !== p.owner && !p.hitTargets.includes(box.entity);
+      return (
+        !p.timed && box.entity !== p.owner && !p.hitTargets.includes(box.entity)
+      );
     const membership = collider.collisionGroups() >>> 16;
     return (membership & CollisionGroup.World) !== 0;
   }
@@ -385,6 +517,9 @@ export class ProjectileSystem {
     const explosion = p.explode!;
     const point = { ...p.pos };
     const owner = p.owner;
+    const team = p.team;
+    const weaponId = p.weaponId;
+    const rng = p.effectRng;
     const targets = queryHurtboxes(
       this.world,
       this.hurtboxes,
@@ -392,17 +527,58 @@ export class ProjectileSystem {
       point,
       { x: 0, y: 0, z: 0, w: 1 },
     );
+    const attached = p.attachment;
+    const contactDamage = p.damage * (attached?.multiplier ?? 1);
     this.release(p);
     directHit?.();
+    if (
+      attached &&
+      this.hurtboxes.get(attached.handle)?.entity === attached.entity
+    )
+      this.damage.deal(attached.entity, {
+        source: owner,
+        weaponId,
+        amount: contactDamage,
+        tags: explosion.tags,
+        point,
+      });
     for (const box of targets) {
       if (box.entity === owner) continue;
       this.damage.deal(box.entity, {
         source: owner,
+        weaponId,
         amount: explosion.damage,
         tags: explosion.tags,
         point,
         ...(explosion.statuses ? { statuses: explosion.statuses } : {}),
       });
+    }
+    if (explosion.cluster && rng) {
+      const cluster = explosion.cluster;
+      for (let i = 0; i < cluster.count; i++) {
+        const { dir, distanceM, lifetimeS } = sampleClusterCharge(
+          rng,
+          cluster.scatterM,
+          this.tuning.weapons,
+        );
+        this.spawn({
+          owner,
+          team,
+          origin: point,
+          weaponId,
+          dir,
+          speed: distanceM / lifetimeS,
+          damage: 0,
+          tags: explosion.tags,
+          lifetimeS,
+          timed: true,
+          explode: {
+            radiusM: cluster.radiusM,
+            damage: cluster.damage,
+            tags: explosion.tags,
+          },
+        });
+      }
     }
     this.bus.emit('explosion', {
       point,

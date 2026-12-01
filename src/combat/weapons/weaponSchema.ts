@@ -65,6 +65,13 @@ const weaponFields = {
   hipSpreadScale: z.number().finite().positive().optional(),
   /** Pojemność cieplna tej broni jako mnożnik statystyki `heatCapacity`. */
   heatCapacityScale: z.number().finite().positive().optional(),
+  overheatNova: z
+    .strictObject({
+      radiusM: z.number().positive(),
+      damage: z.number().positive(),
+      knockback: z.number().nonnegative(),
+    })
+    .optional(),
   activeCooling: z
     .strictObject({
       windowStartS: z.number().finite().nonnegative().optional(),
@@ -93,12 +100,31 @@ const projectileFields = {
   projectileSpeed: z.number().finite().positive(),
   projectileLifetimeS: z.number().finite().positive(),
   spreadDeg: z.number().finite().min(0).max(180),
+  onKillSplit: z
+    .strictObject({
+      count: z.number().int().positive(),
+      damageScale: z.number().positive(),
+      coneDeg: z.number().positive().max(179),
+    })
+    .optional(),
   ricochets: z.number().int().nonnegative().optional(),
   pierceCount: z.number().int().min(1).default(1),
   pierceFalloff: z.number().finite().min(0).max(1).default(0),
 };
 
 export const weaponSchema = z.discriminatedUnion('fireMode', [
+  z.strictObject({
+    ...weaponFields,
+    fireMode: z.literal('arc'),
+    automatic: z.literal(true),
+    damage: z.number().positive(),
+    fireRateHz: z.number().positive(),
+    heatPerShot: z.number().positive(),
+    rangeM: z.number().positive(),
+    chainCount: z.number().int().nonnegative(),
+    chainRadiusM: z.number().positive(),
+    chainFalloff: z.number().min(0).max(1),
+  }),
   z.object({ ...projectileFields, fireMode: z.literal('projectile') }),
   z
     .object({
@@ -114,6 +140,15 @@ export const weaponSchema = z.discriminatedUnion('fireMode', [
   z.object({
     ...projectileFields,
     fireMode: z.literal('lob'),
+    sticky: z.literal(true).optional(),
+    cluster: z
+      .strictObject({
+        count: z.number().int().positive(),
+        damage: z.number().positive(),
+        radiusM: z.number().positive(),
+        scatterM: z.number().nonnegative(),
+      })
+      .optional(),
     gravity: z.number().finite().positive(),
     radiusM: z.number().finite().positive(),
     explosionDamage: z.number().finite().positive(),

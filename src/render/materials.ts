@@ -8,7 +8,11 @@ import {
   NearestFilter,
   RedFormat,
 } from 'three';
-import type { Object3D, WebGLProgramParametersWithUniforms } from 'three';
+import type {
+  Material,
+  Object3D,
+  WebGLProgramParametersWithUniforms,
+} from 'three';
 import { tuning } from '../core/tuning';
 import {
   createUrbanMaterial,
@@ -232,7 +236,11 @@ export function syncMaterials(): void {
   syncPrintPower(getPowerLevel());
 }
 
-function materialForName(name: string): StyleMaterial {
+function styleMaterial(material: Material): Material {
+  const name = material.name;
+  // Barwy ceramiki i opasek kaset pochodzą bezpośrednio z GLB.
+  if (name === 'mat_weapon_ceramic' || name === 'mat_cassette_amber')
+    return material;
   const kind = names.get(name);
   if (kind) return getMaterial(kind);
   const print = printMaterial(name);
@@ -248,7 +256,7 @@ export function applyStyle(root: Object3D): void {
   root.traverse((object) => {
     if (!(object instanceof Mesh)) return;
     object.material = Array.isArray(object.material)
-      ? object.material.map((material) => materialForName(material.name))
-      : materialForName(object.material.name);
+      ? object.material.map(styleMaterial)
+      : styleMaterial(object.material);
   });
 }

@@ -48,6 +48,7 @@ export interface GameEvents {
   entity_spawned: { id: EntityId; kind: string };
   entity_despawned: { id: EntityId };
   damage_dealt: {
+    weaponId?: string;
     source: EntityId | null;
     target: EntityId;
     amount: number;
@@ -166,6 +167,7 @@ export interface GameEvents {
   held_item_changed: { owner: EntityId; held: HeldKind; weapon: string | null };
   blade_thrown: { owner: EntityId };
   blade_returned: { owner: EntityId };
+  weapon_arc: { points: Vec3[] };
   explosion: {
     point: Vec3;
     radiusM: number;

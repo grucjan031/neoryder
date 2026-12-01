@@ -180,6 +180,7 @@ export class DamageSystem {
       dir: info.dir ?? null,
       knockback: info.knockback ?? 0,
       killed,
+      ...(info.weaponId ? { weaponId: info.weaponId } : {}),
       ...(info.headshot ? { headshot: true } : {}),
       ...(blocked > 0 ? { blocked } : {}),
       ...(info.statuses !== undefined ? { statuses: info.statuses } : {}),

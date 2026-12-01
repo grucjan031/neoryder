@@ -22,6 +22,8 @@ describe('przedramię dłoni podpierającej w kadrze', () => {
     'beam',
     'emp',
     'smg',
+    'arcCaster',
+    'clusterLauncher',
     'crossbow',
   ] as const;
 

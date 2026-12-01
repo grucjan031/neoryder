@@ -14,6 +14,7 @@ import {
 import { DamageSystem, Health, Hurtboxes } from '../../src/combat/damage';
 import { ProjectileSystem } from '../../src/combat/weapons/projectiles';
 import type { ProjectileSpec } from '../../src/combat/weapons/projectiles';
+import { moddedWeapon } from '../../src/progression/moddedWeapon';
 import { Weapon } from '../../src/combat/weapons/weapon';
 import {
   loadWeapon,
@@ -50,7 +51,10 @@ function setupWeapon(
   );
   return {
     weapon: weapon as Weapon & {
-      readonly definition: Exclude<WeaponDefinition, { fireMode: 'beam' }>;
+      readonly definition: Exclude<
+        WeaponDefinition,
+        { fireMode: 'beam' | 'arc' }
+      >;
     },
     bus,
     rng,
@@ -62,8 +66,10 @@ function setupWeapon(
 describe('fire mode data', () => {
   it('loads all firearm JSON definitions and excludes the blade', () => {
     expect([...weaponDefinitions.keys()].sort()).toEqual([
+      'arcCaster',
       'beam',
       'blaster',
+      'clusterLauncher',
       'crossbow',
       'emp',
       'pistol',
@@ -275,6 +281,168 @@ function setupProjectiles(capacity = 16) {
     spec,
   };
 }
+
+describe('Arsenał drugiej generacji w świecie Rapier', () => {
+  function prepare(id: string, mods: string[] = [], seed = 'arsenal') {
+    const env = setupProjectiles();
+    const first = env.target(-2);
+    const weapon = new Weapon(
+      env.owner,
+      { bus: env.bus, rng: new Rng(seed), tuning },
+      new Stats({ heatCapacity: 100, coolingRate: 0 }),
+      {
+        projectiles: env.projectiles,
+        damage: env.damage,
+        ownerPosition: () => input.origin,
+        castBeam: () => ({
+          target: first.id,
+          point: { x: 0, y: 0, z: -2 },
+          distance: 2,
+        }),
+      },
+      moddedWeapon(id, mods)!,
+    );
+    return { ...env, weapon, first };
+  }
+
+  it('łuk odwiedza tylko trzy kolejne cele, rozstrzyga remis po ID i zatrzymuje się na ścianie', () => {
+    function run(wall: boolean) {
+      const { weapon, first, target, world, bus } = prepare('arcCaster');
+      const others = [-4, -6, -8, -10].map((z) => target(z));
+      target(-3, 'enemy', first.id);
+      if (wall)
+        world.createCollider(
+          rapier.ColliderDesc.cuboid(2, 2, 0.05)
+            .setTranslation(0, 0, -5)
+            .setCollisionGroups(
+              interactionGroups(CollisionGroup.World, 0xffff),
+            ),
+        );
+      world.step();
+      const hits: { target: number; amount: number }[] = [];
+      bus.on('damage_dealt', (e) =>
+        hits.push({ target: e.target, amount: e.amount }),
+      );
+      weapon.step(SIM_DT, input);
+      const def = weapon.definition;
+      if (def.fireMode !== 'arc') throw Error('Oczekiwano łuku');
+      const ids = [first, ...others].slice(0, wall ? 2 : 4).map((t) => t.id);
+      expect(hits).toEqual(
+        ids.map((target, i) => ({
+          target,
+          amount: def.damage * (1 - def.chainFalloff) ** i,
+        })),
+      );
+      return hits;
+    }
+    expect(run(false)).toEqual(run(false));
+    run(true);
+  });
+
+  it('przy jednakowej odległości łuk wybiera niższe ID spośród żywych wrogów', () => {
+    const { weapon, target, bus } = prepare('arcCaster');
+    const closerId = target(-4);
+    target(0);
+    const hits = vi.fn();
+    bus.on('damage_dealt', hits);
+    weapon.step(SIM_DT, input);
+    expect(hits.mock.calls[1]![0].target).toBe(closerId.id);
+  });
+
+  it('kaseta rozrzuca dokładną liczbę opóźnionych ładunków i chroni drużynę właściciela', () => {
+    const { weapon, bus, projectiles, first, target, owner, damage } =
+      prepare('clusterLauncher');
+    const dealt = vi.fn();
+    bus.on('damage_dealt', dealt);
+    const player = target(0, 'player', owner);
+    damage.register(owner, player.health);
+    const friend = target(-1, 'player');
+    const second = target(-3);
+    const events = vi.fn();
+    bus.on('explosion', events);
+    weapon.step(SIM_DT, input);
+    projectiles.step(0.16);
+    expect(events).toHaveBeenCalledTimes(1);
+    expect(projectiles.activeCount).toBe(4);
+    for (let i = 0; i < 17; i++) projectiles.step(SIM_DT);
+    expect(events).toHaveBeenCalledTimes(1);
+    for (let i = 0; i < 21; i++) projectiles.step(SIM_DT);
+    expect(events).toHaveBeenCalledTimes(5);
+    expect(first.health.current).toBe(1000 - 15 - 30 - 4 * 10);
+    expect(second.health.current).toBe(1000 - 30 - 4 * 10);
+    expect(friend.health.current).toBe(1000);
+    expect(player.health.current).toBe(1000);
+    expect(
+      dealt.mock.calls.every(([hit]) => hit.weaponId === 'clusterLauncher'),
+    ).toBe(true);
+  });
+
+  it('zaczep śledzi ruch trafionego celu do końca zapalnika', () => {
+    const { weapon, first, world, bus, projectiles } = prepare(
+      'clusterLauncher',
+      ['stickyCharge'],
+    );
+    const events = vi.fn();
+    bus.on('explosion', events);
+    weapon.step(SIM_DT, input);
+    projectiles.step(0.16);
+    expect(events).not.toHaveBeenCalled();
+    first.collider.setTranslation({ x: 4, y: 0, z: -2 });
+    world.step();
+    projectiles.step(1.85);
+    expect(events).toHaveBeenCalledTimes(1);
+    expect(events.mock.calls[0]![0].point.x).toBeCloseTo(4);
+    expect(first.health.current).toBe(1000 - 15 - 30);
+  });
+
+  it('rozszczepiacz rozbija pocisk tylko po zabiciu, a odłamki nie dziedziczą modułu', () => {
+    const { weapon, first, projectiles, bus } = prepare('pistol', ['splitter']);
+    weapon.step(SIM_DT, input);
+    projectiles.step(0.2);
+    expect(projectiles.activeCount).toBe(0);
+    expect(first.health.current).toBeLessThan(1000);
+    weapon.reset();
+    first.health.set(1);
+    const spawn = vi.spyOn(projectiles, 'spawn');
+    const killed = vi.fn();
+    bus.on('enemy_killed', killed);
+    weapon.step(SIM_DT, input);
+    projectiles.step(0.2);
+    expect(killed).toHaveBeenCalledTimes(1);
+    expect(spawn).toHaveBeenCalledTimes(4);
+    const parent = spawn.mock.calls[0]![0];
+    for (const [fragment] of spawn.mock.calls.slice(1)) {
+      expect(fragment.damage).toBeCloseTo(parent.damage * 0.35);
+      expect(fragment.split).toBeUndefined();
+      expect(fragment.ignoreTarget).toBe(first.id);
+      const cos =
+        fragment.dir.x * parent.dir.x +
+        fragment.dir.y * parent.dir.y +
+        fragment.dir.z * parent.dir.z;
+      expect(cos).toBeGreaterThanOrEqual(Math.cos(Math.PI / 9));
+    }
+  });
+
+  it('kondensator wyzwala pojedynczy impuls z odrzutem przy wejściu w przegrzanie', () => {
+    const { weapon, first, target, bus } = prepare('arcCaster', [
+      'overloadCapacitor',
+    ]);
+    const outside = target(-7);
+    const events = vi.fn();
+    bus.on('damage_dealt', events);
+    weapon.heat.set(weapon.heat.max);
+    weapon.step(SIM_DT, input);
+    weapon.step(SIM_DT, input);
+    weapon.overheat();
+    expect(events).toHaveBeenCalledTimes(1);
+    expect(events.mock.calls[0]![0]).toMatchObject({
+      target: first.id,
+      amount: 6,
+      knockback: 4,
+    });
+    expect(outside.health.current).toBe(1000);
+  });
+});
 
 describe('piercing sweeps with real Rapier', () => {
   it('rykoszet odbija lustrzanie od ściany raz, zużywa resztę kroku i ginie na następnej ścianie', () => {

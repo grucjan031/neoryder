@@ -53,6 +53,9 @@ describe('moduły broni', () => {
         'prism',
         'overloadCell',
         'stunCell',
+        'splitter',
+        'stickyCharge',
+        'overloadCapacitor',
       ].sort(),
     );
     const sample = moduleDefinitions.get('incendiary')!;
@@ -103,7 +106,7 @@ describe('moduły broni', () => {
       const choice = loadout(id, ['pierce', 'ricochet']);
       const result = resolveLoadout(choice, modulePatches(choice)).weapons[0]!;
       const base = weaponDefinitions.get(id)!;
-      if (result.fireMode === 'beam' || base.fireMode === 'beam')
+      if (!('projectileSpeed' in result) || !('projectileSpeed' in base))
         throw new Error('Test wymaga pocisków');
       expect(result.pierceCount).toBe(base.pierceCount + 1);
       expect(result.pierceFalloff).toBe(base.pierceFalloff);
@@ -125,7 +128,7 @@ describe('moduły broni', () => {
     const choice = loadout('pistol', ['superconductor']);
     const result = resolveLoadout(choice, modulePatches(choice)).weapons[0]!;
     const base = weaponDefinitions.get('pistol')!;
-    if (result.fireMode === 'beam' || base.fireMode === 'beam')
+    if (!('projectileSpeed' in result) || !('projectileSpeed' in base))
       throw new Error('Test wymaga pocisków');
     expect(result.projectileSpeed).toBe(base.projectileSpeed * 1.2);
     expect(result.heatPerShot).toBe(base.heatPerShot * 0.85);

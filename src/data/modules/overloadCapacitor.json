@@ -1,0 +1,24 @@
+{
+  "id": "overloadCapacitor",
+  "name": "Kondensator przeciążenia",
+  "description": "Przegrzanie razi i odpycha pobliskich wrogów.",
+  "gen": 2,
+  "slot": "cell",
+  "visual": {
+    "shape": "overload",
+    "color": "white"
+  },
+  "weaponKinds": ["beam", "arc", "projectile"],
+  "tags": ["#overloadCapacitor"],
+  "patches": [
+    {
+      "op": "set",
+      "path": "overheatNova",
+      "value": {
+        "radiusM": 4,
+        "damage": 6,
+        "knockback": 4
+      }
+    }
+  ]
+}
