@@ -2,11 +2,13 @@ import { readFileSync } from 'node:fs';
 import { ThirdPersonBody } from '../../src/render/thirdPersonBody';
 import {
   AnimationMixer,
+  Box3,
   BoxGeometry,
   LoopRepeat,
   Mesh,
   MeshToonMaterial,
   PerspectiveCamera,
+  Raycaster,
   SkinnedMesh,
   Vector3,
 } from 'three';
@@ -234,7 +236,8 @@ it('ubiera NPC wariantami npc_civilian.glb według look: skórowany strój bez b
   const bare = {
     ...base,
     id: 'bare',
-    look: { shade: 0, headwear: 'none', torso: 'none', prop: 'none' },
+    animation: 'Sitting_Idle_Loop',
+    look: { shade: 5, headwear: 'none', torso: 'jacket', prop: 'none' },
   } as const;
   const hooded = {
     ...bare,
@@ -245,6 +248,7 @@ it('ubiera NPC wariantami npc_civilian.glb według look: skórowany strój bez b
   const view = new HubNpcs(
     all.map((def) => new NpcRuntime(def, tuning.hub)),
     tuning,
+    (id) => (id === 'bare' ? { headwear: 'hair_bob' } : undefined),
   );
   const meshes = (root: Object3D, prefix = ''): Mesh[] => {
     const out: Mesh[] = [];
@@ -307,9 +311,91 @@ it('ubiera NPC wariantami npc_civilian.glb według look: skórowany strój bez b
       expect(skins.length).toBeGreaterThanOrEqual(4);
       expect(new Set(skins.map((skin) => skin.skeleton)).size).toBe(1);
       const head = meshes(root, 'headwear:');
-      const headwear = def.look?.headwear;
-      if (headwear) expect(head, def.id).toHaveLength(headCounts[headwear]);
+      const headwear = def.id === 'bare' ? 'hair_bob' : def.look?.headwear;
+      if (headwear === 'hair_bob') {
+        expect(head).toHaveLength(1);
+        expect(
+          head.every(
+            (mesh) =>
+              mesh.name === 'headwear:hair_bob' && mesh.userData.noOutline,
+          ),
+        ).toBe(true);
+      } else if (headwear)
+        expect(head, def.id).toHaveLength(headCounts[headwear]);
       expect(head.every((mesh) => mesh.parent?.name === 'DEF-head')).toBe(true);
+    }
+    const seated = view.root.getObjectByName('npc:bare')!;
+    const skin = seated.getObjectByName('civ_skin') as SkinnedMesh;
+    const bone = skin.skeleton.getBoneByName('DEF-head')!;
+    const jacket = seated.getObjectByName('top_jacket') as Mesh;
+    const bob = meshes(bone, 'headwear:hair_bob');
+    view.render(1, 0.3, seated.position, null);
+    view.root.updateMatrixWorld(true);
+    const toHead = bone.matrixWorld.clone().invert();
+    const headIndex = skin.skeleton.bones.indexOf(bone);
+    const joints = skin.geometry.getAttribute('skinIndex');
+    const weights = skin.geometry.getAttribute('skinWeight');
+    const point = new Vector3();
+    const crown = new Vector3(0, -Infinity, 0);
+    const back = new Vector3(0, 0, Infinity);
+    for (let i = 0; i < joints.count; i++) {
+      if (
+        ![0, 1, 2, 3].some(
+          (j) =>
+            joints.getComponent(i, j) === headIndex &&
+            weights.getComponent(i, j) > 0,
+        )
+      )
+        continue;
+      skin
+        .getVertexPosition(i, point)
+        .applyMatrix4(skin.matrixWorld)
+        .applyMatrix4(toHead);
+      // Skóra łączy głowę, kark i dłonie. Dolna nasada szyi należy do tułowia.
+      if (point.y < 0.02) continue;
+      if (point.y > crown.y) crown.copy(point);
+      if (point.z < back.z) back.copy(point);
+    }
+    expect(Number.isFinite(crown.y) && Number.isFinite(back.z)).toBe(true);
+    const bounds = new Box3();
+    const box = new Box3();
+    for (const mesh of bob) {
+      mesh.geometry.computeBoundingBox();
+      bounds.union(
+        box.copy(mesh.geometry.boundingBox!).applyMatrix4(mesh.matrix),
+      );
+    }
+    expect(bounds.max.y - crown.y).toBeGreaterThanOrEqual(0.015);
+    expect(back.z - bounds.min.z).toBeGreaterThanOrEqual(0.015);
+    expect(bounds.min.y).toBeLessThanOrEqual(0.03);
+
+    // Promienie sprawdzają, czy włosy są przed skórą także w tych dwóch miejscach.
+    for (const [skinPoint, outward] of [
+      [crown, new Vector3(0, 1, 0)],
+      [back, new Vector3(0, 0, -1)],
+    ] as const) {
+      const ray = new Raycaster(
+        skinPoint
+          .clone()
+          .addScaledVector(outward, 0.5)
+          .applyMatrix4(bone.matrixWorld),
+        outward.clone().negate().transformDirection(bone.matrixWorld),
+      );
+      const hit = ray.intersectObjects(bob, false)[0];
+      expect(hit).toBeDefined();
+      const clearance = hit!.point
+        .applyMatrix4(toHead)
+        .sub(skinPoint)
+        .dot(outward);
+      expect(clearance).toBeGreaterThanOrEqual(0.015);
+    }
+    const luma = (mesh: Mesh) => {
+      const { r, g, b } = (mesh.material as MeshToonMaterial).color;
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    for (const mesh of bob) {
+      expect(mesh.material).toBeInstanceOf(MeshToonMaterial);
+      expect(luma(mesh)).toBeLessThan(Math.min(luma(skin), luma(jacket)) / 2);
     }
     const legacy = [
       {
