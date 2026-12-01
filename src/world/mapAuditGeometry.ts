@@ -31,6 +31,27 @@ export function orientedBox(center: Vec3, size: Vec3, rotation?: Vec3): Box {
   return { center, axes, half, min: sub(center, r), max: add(center, r) };
 }
 
+/** Składa lokalną obwiednię modelu z obrotem i translacją kolidera rodzica. */
+export function inBlock(local: Box, parent: Box): Box {
+  const rotate = (p: Vec3) =>
+    add(
+      add(scale(parent.axes[0]!, p.x), scale(parent.axes[1]!, p.y)),
+      scale(parent.axes[2]!, p.z),
+    );
+  const center = add(parent.center, rotate(local.center)),
+    axes = local.axes.map(rotate);
+  const extent = (key: keyof Vec3) =>
+    axes.reduce((n, a, i) => n + Math.abs(a[key]) * local.half[i]!, 0);
+  const r = vec3(extent('x'), extent('y'), extent('z'));
+  return {
+    center,
+    axes,
+    half: local.half,
+    min: sub(center, r),
+    max: add(center, r),
+  };
+}
+
 export function modelPoint(
   position: Vec3,
   yaw: number,
@@ -57,6 +78,18 @@ export function contains(box: Box, point: Vec3, margin: number): boolean {
   return box.axes.every(
     (axis, i) => Math.abs(dot(axis, offset)) <= box.half[i]! + margin,
   );
+}
+
+/** Odległość od najbliższego lica OBB, również dla punktu wewnątrz. */
+export function surfaceDistance(box: Box, point: Vec3): number {
+  const delta = sub(point, box.center);
+  const distances = box.axes.map(
+    (axis, i) => Math.abs(dot(delta, axis)) - box.half[i]!,
+  );
+  const signed = Math.max(...distances);
+  return signed <= 0
+    ? -signed
+    : Math.hypot(...distances.map((n) => Math.max(0, n)));
 }
 
 // Test osi rozdzielających dla dwóch OBB. Ujemny margines wymaga penetracji w metrach.

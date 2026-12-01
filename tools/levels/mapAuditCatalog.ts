@@ -10,6 +10,10 @@ const files = import.meta.glob<AuditMapData>(
   { eager: true, import: 'default' },
 );
 
+const missions = import.meta.glob<{ objectives: AuditMapData['objectives'] }>(
+  '../../src/data/missions/*.json',
+  { eager: true, import: 'default' },
+);
 export const auditMaps = new Map<string, AuditMapData>();
 for (const [path, map] of Object.entries(files).sort(([a], [b]) =>
   a.localeCompare(b, 'en'),
@@ -21,5 +25,8 @@ for (const [path, map] of Object.entries(files).sort(([a], [b]) =>
       .pop()!
       .replace(/\.json$/, '');
   if (auditMaps.has(id)) throw new Error('Powtórzone id mapy: ' + id);
-  auditMaps.set(id, map);
+  const mission =
+    path.includes('/levels/') &&
+    missions['../../src/data/missions/' + id + '.json'];
+  auditMaps.set(id, mission ? { ...map, objectives: mission.objectives } : map);
 }

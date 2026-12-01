@@ -10,129 +10,46 @@ import hideout from '../data/themes/hideout.json';
 import {
   contains,
   intersects,
+  inBlock,
   modelPoint,
   orientedBox,
   surfaceY,
+  surfaceDistance,
   type Box,
 } from './mapAuditGeometry';
 
 // Metry świata. Montaż ścienny często zostawia szczelinę na ramę lub okap.
-const CONTACT = 0.18;
-const ANCHOR = 0.32;
+import {
+  thresholds as T,
+  exceptions,
+  geometricConfidence,
+  canonicalRule,
+  ruleWeight,
+  statisticalRules,
+  rules,
+  WALL_FIXTURES,
+  PASSAGE_FIXTURES,
+  CEILING_FIXTURES,
+  type Rule,
+} from './mapAuditRules';
+import {
+  inspectLayout,
+  type LayoutData,
+  type ModelCosts,
+} from './mapAuditLayout';
+const CONTACT = T.contact;
+const ANCHOR = T.anchor;
 // Odsunięcia instalacji na elewacjach z _runKit.face() sięgają 0,6 m.
-const WALL_MOUNT = 0.65;
-const WALL_FIXTURES = new Set([
-  'met_wall_tile_arch',
-  'met_cable_bundle_wall',
-  'met_departure_board',
-  'met_station_clock',
-  'met_ladder_steel',
-  'bw_stn_locker_wall',
-  'bw_stn_departure_board',
-  'bw_stn_ticket_window',
-  'bw_elevator_shaft_door',
-  'bw_elevator_call_panel',
-  'res_forest_glass_facade',
-  'res_interior_door_frame',
-  'res_elevator_shaft_door',
-  'res_elevator_call_panel',
-  'res_investigation_board_iskra',
-  'res_cctv_monitor_wall',
-  'res_wine_rack_wall',
-  'res_bookshelf_wall',
-  'res_garage_tool_wall',
-  'res_wall_art_triptych',
-  'res_oneway_mirror',
-  'res_holding_cage_bars',
-  'bw_targ_cold_door',
-  'bw_targ_drawer_wall',
-  'bw_door_portal',
-  'bw_curtain_wall_frame',
-  'bw_pharmacy_dispenser',
-  'city_ac_unit',
-  'city_awning',
-  'city_fire_escape',
-  'city_pipe_run',
-  'city_door',
-  'city_shutter',
-  'city_ad_screen',
-  'city_sign_box',
-  'city_neon_sign_frame',
-  'wh_wall_terminal',
-  'mall_storefront',
-  'mall_shutter_grille',
-  'mall_shoe_wall',
-  'mall_security_fixture',
-  'mall_floor_sign',
-  'mall_entrance_doors',
-  'lab_blast_door_frame',
-  'lab_observation_window',
-  'lab_corkboard_evidence',
-  'lab_decon_shower',
-  'lab_hazmat_suit_rack',
-  'off_facade_mullion',
-  'off_glass_partition_wall',
-  'off_glass_partition_door',
-  'off_elevator_shaft_door',
-  'off_elevator_call_panel',
-  'off_conf_screen_wall',
-  'off_whiteboard_wall',
-  'off_acoustic_wall_panel',
-]);
-// Ramy grodzi i bramki skanerów stoją na podłodze, ale w środku podstawy mają celowy otwór przejścia.
-const PASSAGE_FIXTURES = new Set([
-  'met_wall_tile_arch',
-  'met_tunnel_portal',
-  'bw_stn_ticket_gate',
-  'bw_stn_scanner_arch',
-  'bw_elevator_shaft_door',
-  'res_interior_door_frame',
-  'res_elevator_shaft_door',
-  'res_holding_cage_bars',
-  'res_biometric_arch',
-  'bw_targ_gate',
-  'bw_door_portal',
-  'bw_entry_scanner',
-  'bw_freight_lift_frame',
-  'lab_blast_door_frame',
-  'lab_bio_scanner_gate',
-  'off_glass_partition_door',
-  'off_elevator_shaft_door',
-  'off_security_turnstile',
-]);
-const CEILING_FIXTURES = new Set([
-  'met_vault_rib',
-  'met_vault_coffer_bay',
-  'met_pipe_run_ceiling',
-  'met_lamp_pendant',
-  'met_grate_ceiling',
-  'met_hanging_banner',
-  'bw_stn_hall_clock',
-  'bw_stn_pendant_lamp',
-  'res_chandelier_linear',
-  'res_interrogation_lamp',
-  'res_recessed_led_strip',
-  'bw_targ_paper_lantern',
-  'bw_targ_hanging_rack',
-  'bw_ceiling_panel',
-  'wh_ceiling_lamp',
-  'mall_ceiling_panel',
-  'mall_skylight',
-  'mall_hanging_banner',
-  'lab_ceiling_strip',
-  'lab_ceiling_manifold',
-  'off_ceiling_light_panel',
-  'off_linear_baffle_light',
-]);
-const EDGE = 0.35;
-const LARGE_HEIGHT = 0.6;
-const LARGE_BASE = 0.5;
-const PENETRATION = 0.22;
-const DUPLICATE = 0.015;
-const OUTER_WALL_MARGIN = 2;
-const MIN_SATURATION = 0.55;
-const MIN_VALUE = 0.5;
-const HUE_DISTANCE = 13;
+const WALL_MOUNT = T.wallMount;
+const EDGE = T.edge;
+const LARGE_HEIGHT = T.largeHeight;
+const LARGE_BASE = T.largeBase;
+const PENETRATION = T.penetration;
+const DUPLICATE = T.duplicate;
+const OUTER_WALL_MARGIN = T.outerWallMargin;
+const MIN_SATURATION = T.minSaturation;
+const MIN_VALUE = T.minValue;
+const HUE_DISTANCE = T.hueDistance;
 const RESERVED = [
   { hue: 358.4, name: 'czerwień' },
   { hue: 186.1, name: 'cyan' },
@@ -140,18 +57,26 @@ const RESERVED = [
 ];
 
 interface Placed {
+  role?: string;
   position: Vec3;
   color?: string;
   tint?: string;
   emissive?: string;
 }
 interface Block extends Placed {
+  noOutline?: boolean;
+  polygonOffset?: boolean;
+  layer?: string;
   size: Vec3;
   material?: string;
   model?: string;
   rotation?: Vec3;
   walkable?: boolean;
+  modelYaw?: number;
   visible?: boolean;
+  reason?: string;
+  edge?: string;
+  underpass?: boolean;
 }
 interface Decor extends Placed {
   model: string;
@@ -159,17 +84,21 @@ interface Decor extends Placed {
   scale?: number;
 }
 interface Panel extends Placed {
+  text?: string;
+  texture?: string;
   size: { w: number; h: number };
   yaw: number;
   kind?: string;
 }
-export interface AuditMapData {
+export interface AuditMapData extends LayoutData {
   id?: string;
   theme?: string;
   playerSpawn: Vec3;
   blocks: readonly Block[];
   lights?: readonly (Placed & {
     model?: string;
+    intensity?: number;
+    range?: number;
     yaw?: number;
     scale?: number;
   })[];
@@ -179,22 +108,30 @@ export interface AuditMapData {
   panels?: readonly Panel[];
   neonTexts?: readonly Panel[];
   props?: readonly { kind: string; position?: Vec3 }[];
-  stations?: readonly { sign?: Panel }[];
+  stations?: readonly {
+    focus?: { position: Vec3; size: Vec3 };
+    sign?: Panel;
+    position?: { x: number; z: number; y?: number };
+  }[];
   gates?: readonly { block: Block }[];
   doors?: readonly Block[];
-  arena?: { water?: { color: string; y: number } };
+  arena?: LayoutData['navigation'] & { water?: { color: string; y: number } };
 }
-type Rule =
-  | 'noCollisionLargeProp'
-  | 'floatingObject'
-  | 'outOfBounds'
-  | 'overlap'
-  | 'forbiddenColor'
-  | 'emptyRoom';
+
 export interface AuditFinding {
   mapId: string;
+  reproduce: {
+    url: string;
+    console: string;
+    view: 'clear' | 'blind';
+    target?: Vec3;
+  };
+  budgetConsole?: string;
+  player: Vec3;
   rule: Rule;
-  severity: 'error' | 'warn';
+  severity: 'error' | 'warn' | 'info';
+  score: number;
+  count: number;
   path: string;
   message: string;
   position: Vec3;
@@ -269,25 +206,62 @@ function ceilingContact(fixture: Box, support: Box): boolean {
 
 export function auditMap(
   map: AuditMapData,
-  opts: { mapId?: string } = {},
+  opts: { mapId?: string; full?: boolean; costs?: ModelCosts } = {},
 ): AuditFinding[] {
   const mapId = opts.mapId ?? map.id ?? 'arena';
   const findings: AuditFinding[] = [];
+  for (const entry of map.auditIgnore ?? [])
+    if (
+      !Object.hasOwn(rules, entry.rule) ||
+      !entry.reason?.trim() ||
+      !entry.path?.trim()
+    )
+      throw new Error(
+        `${mapId}: wyjątek wymaga znanej reguły, ścieżki i powodu`,
+      );
+  const clustered = new Map<string, AuditFinding[]>();
   const add = (
     rule: Rule,
     severity: AuditFinding['severity'],
     path: string,
     message: string,
     position: Vec3,
-  ) =>
-    findings.push({
+    confidence = severity === 'error' ? 1 : 0.8,
+  ) => {
+    const key = rule + ' ' + path + ' ' + severity;
+    const group = clustered.get(key) ?? [];
+    const score = Math.round(ruleWeight(rule) * confidence);
+    const existing = group.find(
+      (f) => distance(f.position, position) <= T.mergeRadius,
+    );
+    if (existing) {
+      existing.count++;
+      if (score <= existing.score) return;
+    }
+    const player = { ...map.playerSpawn };
+    const result: AuditFinding = {
+      player,
+      count: 1,
+      score,
+      reproduce: {
+        url: '?scene=map-walk&map=' + encodeURIComponent(mapId),
+        console: '',
+        view: 'blind',
+      },
       mapId,
       rule,
       severity,
       path,
       message,
-      position: { ...position },
-    });
+      position,
+    };
+    if (existing) Object.assign(existing, result, { count: existing.count });
+    else {
+      group.push(result);
+      clustered.set(key, group);
+      findings.push(result);
+    }
+  };
   const palette: Record<string, string | number> =
     themes[map.theme ?? 'white'] ?? white.render;
   function color(
@@ -298,7 +272,18 @@ export function auditMap(
   ) {
     if (!value) return;
     const reserved = reservedColor(value);
-    if (reserved)
+    const owner = path.match(/^(\w+)\[(\d+)\]/);
+    const group = owner && map[owner[1] as keyof AuditMapData];
+    const role =
+      Array.isArray(group) && owner ? group[Number(owner[2])]?.role : '';
+    if (
+      reserved &&
+      !(
+        (reserved === 'czerwień' && ['enemy', 'orbis'].includes(role)) ||
+        (reserved === 'cyan' && role === 'player') ||
+        (reserved === 'magenta' && role === 'resonance')
+      )
+    )
       add(
         'forbiddenColor',
         'error',
@@ -412,12 +397,20 @@ export function auditMap(
         : [],
     ),
   ].map(({ def, path }) => {
-    const model = models[def.model];
+    const bounds = opts.costs?.[def.model]?.bounds;
+    const model: Model | undefined =
+      models[def.model] ?? (bounds ? { ...bounds, materials: [] } : undefined);
     if (!model)
       throw new Error(
         `${mapId} ${path}: brak pomiaru GLB ${def.model}. Uruchom tools/levels/mapModelBounds.mjs.`,
       );
-    return { def, path, model, box: decorBox(def, model) };
+    return {
+      def,
+      path,
+      model,
+      mounted: WALL_FIXTURES.has(def.model) || CEILING_FIXTURES.has(def.model),
+      box: decorBox(def, model),
+    };
   });
   const supports = [...fixed.filter((b) => b.def.visible !== false), ...placed];
   // Dwie dekoracje wiszące obok siebie nie tworzą konstrukcji. Propaguj styk od bloków.
@@ -442,6 +435,21 @@ export function auditMap(
         anchored.add(item.box);
     }
   } while (anchored.size !== previousSize);
+  const anchors = supports.filter((s) => anchored.has(s.box));
+  const attachedCableEnds = placed.flatMap((item) => {
+    const ends =
+      item.model.ends?.map((q) =>
+        modelPoint(
+          item.def.position,
+          item.def.yaw ?? 0,
+          item.def.scale ?? 1,
+          q,
+        ),
+      ) ?? [];
+    return ends.some((end) => fixed.some((b) => contains(b.box, end, ANCHOR)))
+      ? ends.map((end) => ({ item, end }))
+      : [];
+  });
   const offFloor = (p: Vec3) => !aboveFloor(p) || behindWall(p);
   function outside(path: string, p: Vec3, attached: boolean) {
     if (floors.length && offFloor(p) && !attached)
@@ -546,7 +554,14 @@ export function auditMap(
     if (model.ends) {
       const missing = model.ends
         .map((end) => modelPoint(p, def.yaw ?? 0, def.scale ?? 1, end))
-        .filter((end) => !neighbors.some((n) => contains(n.box, end, ANCHOR)));
+        .filter(
+          (end) =>
+            !anchors.some((n) => contains(n.box, end, ANCHOR)) &&
+            !attachedCableEnds.some(
+              (other) =>
+                other.item !== item && distance(other.end, end) <= ANCHOR,
+            ),
+        );
       if (missing.length)
         add(
           'floatingObject',
@@ -554,6 +569,13 @@ export function auditMap(
           path,
           `${def.model}: bez zaczepienia ${missing.length}/2 końców.`,
           missing[0]!,
+          geometricConfidence(
+            anchors.reduce(
+              (d, n) => Math.min(d, surfaceDistance(n.box, missing[0]!)),
+              Infinity,
+            ),
+            ANCHOR,
+          ),
         );
     } else if (CEILING_FIXTURES.has(def.model)) {
       if (!neighbors.some((n) => ceilingContact(box, n.box)))
@@ -631,6 +653,16 @@ export function auditMap(
         box.half.every((h, k) => Math.abs(h - peer.box.half[k]!) < DUPLICATE) &&
         box.axes.every((a, k) => distance(a, peer.box.axes[k]!) < DUPLICATE);
       if (!exact) {
+        if (
+          [def.model, peer.def.model ?? ''].some(
+            (name) =>
+              WALL_FIXTURES.has(name) ||
+              CEILING_FIXTURES.has(name) ||
+              exceptions.embedded.test(name) ||
+              exceptions.hollow.test(name),
+          )
+        )
+          continue;
         if (!intersects(box, peer.box, -PENETRATION)) continue;
         // Obudowa pomostu, podpora pod dachem i lico okładziny często dzielą obwiednię.
         const buried =
@@ -724,5 +756,150 @@ export function auditMap(
         `Brak ${name} w danych mapy.`,
         map.playerSpawn,
       );
-  return findings;
+  let layout: ReturnType<typeof inspectLayout> | undefined;
+  if (opts.full) {
+    for (const [i, p] of (map.displayPanels ?? []).entries())
+      colors(p, `displayPanels[${i}]`);
+    for (const item of [...fixed, ...placed])
+      for (const hex of new Set(
+        opts.costs?.[item.def.model ?? '']?.colors ?? [],
+      ))
+        color(hex, item.path + '.model', item.def.position);
+    for (const f of findings.slice()) {
+      if (f.rule === 'floatingObject' && /^(decor|lights)\[/.test(f.path))
+        add(
+          'modelFloating',
+          f.severity,
+          f.path,
+          f.message,
+          f.position,
+          f.score / ruleWeight('floatingObject'),
+        );
+    }
+  }
+  if (opts.full || findings.length) {
+    const blockModels = fixed.flatMap(({ def, path, box }) => {
+      const name = def.model;
+      if (!name || def.visible === false) return [];
+      const geometry = models[name] ?? opts.costs?.[name]?.bounds;
+      if (!geometry) return [];
+      const fitted = ['pillar', 'cover_low', 'wall_segment'].includes(name);
+      const local = {
+        position: vec3(0, -def.size.y / 2, 0),
+        model: name,
+        yaw: def.modelYaw ?? 0,
+      };
+      const visual = fitted
+        ? box
+        : inBlock(decorBox(local, { ...geometry, materials: [] }), box);
+      return [
+        {
+          def: { model: name, position: visual.center },
+          path,
+          box: visual,
+          collider: box,
+        },
+      ];
+    });
+    layout = inspectLayout(
+      map,
+      blocks,
+      floorCandidates,
+      placed,
+      blockModels,
+      (rule, path, position, message, severity = 'warn', confidence) =>
+        opts.full && add(rule, severity, path, message, position, confidence),
+      opts.costs ?? {},
+      mapId,
+      fixed,
+    );
+  }
+  const groups = new Map<string, AuditFinding[]>();
+  for (const f of findings) {
+    if (
+      map.auditIgnore?.some(
+        (i) => canonicalRule(i.rule) === f.rule && i.path === f.path,
+      )
+    )
+      continue;
+    const location = opts.full
+      ? layout?.observer(f.position, f.path)
+      : undefined;
+    if (location && f.rule !== 'oneWayPit')
+      f.score = Math.round(
+        f.score *
+          (1 - 0.5 * Math.min(1, distance(location, f.position) / T.view)),
+      );
+    if (opts.full && !location && f.rule !== 'oneWayPit') {
+      f.score = Math.round(f.score * exceptions.hiddenVisibility);
+      if (f.severity === 'warn') f.severity = 'info';
+    }
+    if (
+      f.severity === 'warn' &&
+      opts.full &&
+      (statisticalRules.has(f.rule) ||
+        (f.score < T.warnScore && f.rule !== 'drawBudget'))
+    )
+      f.severity = 'info';
+    // Pola koloru i materiału należą do tej samej instancji. Podobiekty,
+    // np. znak stacji i blok bramy, zachowują własną ścieżkę.
+    const element = f.path.replace(
+      /\.(?:color|emissive|tint|model|material)$/,
+      '',
+    );
+    const key = f.rule + ' ' + element;
+    const group = groups.get(key) ?? [];
+    const existing = group.find(
+      (g) => distance(g.position, f.position) <= T.mergeRadius,
+    );
+    if (existing) {
+      const count = existing.count + f.count;
+      const priority = { error: 2, warn: 1, info: 0 };
+      if (
+        priority[f.severity] > priority[existing.severity] ||
+        (f.severity === existing.severity && f.score > existing.score)
+      )
+        Object.assign(existing, f);
+      existing.count = count;
+    } else group.push(f);
+    groups.set(key, group);
+  }
+  const results = [...groups.values()].flat();
+  for (const f of results) {
+    if (f.rule === 'drawBudget' || f.rule === 'triangleBudget') {
+      const yaw = f.message.match(/yaw ([-\d.]+)/)?.[1] ?? '0';
+      f.budgetConsole = `tp ${f.position.x} ${f.position.z} ${yaw} -4 ${f.position.y}`;
+    }
+    const shot = layout?.frame(f);
+    if (!shot) {
+      f.message +=
+        ' · Brak potwierdzonego kadru z osiągalnej podłogi. Pomiń zrzut.';
+      continue;
+    }
+    const { floor, center } = shot;
+    f.reproduce.target = center;
+    f.player = floor;
+    f.reproduce.view = 'clear';
+    const dx = floor.x - center.x,
+      dz = floor.z - center.z;
+    const yaw = (Math.atan2(dx, dz) * 180) / Math.PI;
+    const pitch =
+      (Math.atan2(center.y - floor.y - T.eye, Math.hypot(dx, dz)) * 180) /
+      Math.PI;
+    const command = mapId === 'hideout' ? 'hub tp' : 'tp';
+    const floorArg =
+      mapId === 'arena' || mapId === 'hideout' ? '' : ' ' + floor.y;
+    f.reproduce.console = `${command} ${floor.x} ${floor.z} ${yaw.toFixed(2)} ${pitch.toFixed(2)}${floorArg}`;
+    if (/spawnPoints|deployment|playerSpawn/i.test(f.path))
+      f.message +=
+        ' · Środek kadru wskazuje miejsce spawnu. Sprawdź podłoże i widoczność miejsca z wejścia.';
+    else if (
+      /objectivePositions|stations|interactions|checkpoints|arena\.points/.test(
+        f.path,
+      )
+    )
+      f.message +=
+        ' · W środku kadru sprawdź miejsce celu lub interakcji oraz dojście gracza.';
+  }
+  return results;
 }
