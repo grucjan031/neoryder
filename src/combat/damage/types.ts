@@ -13,6 +13,7 @@ export interface DamageInfo {
   amount: number;
   source: EntityId | null;
   weaponId?: string;
+  powerId?: string;
   /** '#melee' | '#gun' | '#power' | '#elektrycznosc' | '#heavy' | '#friendly_fire' | ... */
   tags: readonly string[];
   /** Punkt trafienia w świecie. */

@@ -1,3 +1,4 @@
+import { format } from 'prettier';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
@@ -451,13 +452,14 @@ describe('symulator TTK', () => {
     expect(runBalance()).toEqual(runBalance());
   });
 
-  it('raport w repo odpowiada bieżącej symulacji (data nie wpływa na liczby)', () => {
+  it('raport w repo odpowiada bieżącej symulacji (data nie wpływa na liczby)', async () => {
     const checkedIn = readFileSync('docs/balance.md', 'utf8');
     const date = checkedIn.match(
       /Data wygenerowania \(UTC\): (\d{4}-\d{2}-\d{2})/,
     )?.[1];
     expect(date).toBeDefined();
-    expect(renderReport(generateBalance(), date!)).toBe(checkedIn);
+    const markdown = renderReport(generateBalance(), date!);
+    expect(await format(markdown, { parser: 'markdown' })).toBe(checkedIn);
   });
 
   // Bramka rozstrzyga TTK paczki w otwartej przestrzeni; ściana jest informacyjna.

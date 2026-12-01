@@ -1,10 +1,9 @@
 import {
+  AdditiveBlending,
   BufferAttribute,
   BufferGeometry,
-  AdditiveBlending,
   DoubleSide,
   Sprite,
-  SpriteMaterial,
   CylinderGeometry,
   Group,
   Mesh,
@@ -17,7 +16,7 @@ import type { Weapon } from '../combat/weapons/weapon';
 import type { Vec3 } from '../core/math';
 import { tuning } from '../core/tuning';
 import { getMaterial } from './materials';
-import { fppGlowMaterial, fppGlowTexture, markGlow } from './fppMaterials';
+import { fppGlowMaterial, fppImpactMaterial, markGlow } from './fppMaterials';
 
 /**
  * Warstwy wiązki względem promienia z tuning. Tylko biały rdzeń jest bryłą z zapisem głębi;
@@ -69,14 +68,7 @@ class ArcFlash {
   readonly root = new Group();
   readonly ribbons = [arcRibbon(true), arcRibbon(false), arcRibbon(false)];
   private readonly impacts: Sprite[] = [];
-  private readonly impactMaterial = new SpriteMaterial({
-    map: fppGlowTexture(),
-    color: '#00e5ff',
-    transparent: true,
-    blending: AdditiveBlending,
-    depthWrite: false,
-    toneMapped: false,
-  });
+  private readonly impactMaterial = fppImpactMaterial();
   private readonly rng = new Rng('weapon-arc-vfx');
   private readonly centers = Array.from(
     { length: ARC_VERTICES },
@@ -93,7 +85,6 @@ class ArcFlash {
   constructor() {
     this.root.visible = false;
     for (const ribbon of this.ribbons) this.root.add(ribbon.mesh);
-    this.impactMaterial.userData.bloom = true;
     for (let i = 0; i < ARC_POINTS; i++) {
       const sprite = new Sprite(this.impactMaterial);
       sprite.userData.noOutline = true;

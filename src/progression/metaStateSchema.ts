@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { coreSlotsSchema } from './coreDefinitions';
 import { moduleLootSchema } from './moduleSchema';
 import {
   MAX_APPLIED_RUN_IDS,
@@ -14,6 +15,7 @@ export const loadoutChoiceSchema = z.object({
   weapons: ids.min(1).max(3),
   powers: ids.min(1).max(2),
   skins: z.record(z.string(), z.string()).default({}),
+  cores: coreSlotsSchema,
   modules: z.record(z.string().min(1), ids).default({}),
 });
 

@@ -1,4 +1,18 @@
-import { MAX_TIME_S, PACK_SIZE, PLAYER_STATS, runBalance } from './simulator';
+import { plasmaBladeDefinition } from '../combat/melee/bladeSchema';
+import {
+  slashWave,
+  homingMirror,
+  echo,
+  feedbackLoop,
+} from '../progression/coreDefinitions';
+import {
+  MAX_TIME_S,
+  PACK_SIZE,
+  PLAYER_STATS,
+  runBalance,
+  enemyDefinitions,
+  simulate,
+} from './simulator';
 import type { BalanceResult, PathRow } from './simulator';
 import { SIM_DT } from '../core/loop';
 import { renderMetaSection } from './metaSim';
@@ -61,6 +75,31 @@ function bossAttackTable(result: BalanceResult): string[] {
         return `| ${attack.name} (${attack.id}) | ${result.bosses[i]!.id} | ${number(value.ttkS)} | ${number(value.dps)} | ${phases} |`;
       }),
     ),
+  ];
+}
+
+function coreTable(): string[] {
+  const enemy = enemyDefinitions.get('helixGuard')!;
+  const ttk = (core?: 'echo' | 'feedbackLoop') =>
+    simulate({ kind: 'powers', ids: ['chain'], core }, enemy, {
+      count: PACK_SIZE,
+    }).ttkS;
+  const base = ttk();
+  const damage = plasmaBladeDefinition.heavy.damage * slashWave.damageScale;
+  return [
+    '## Rdzenie GEN II',
+    '',
+    '| Rdzeń | Scenariusz | Bez rdzenia | Z rdzeniem |',
+    '| --- | --- | ---: | ---: |',
+    `| ${slashWave.name} | Dodatkowy DPS na cel poza zasięgiem ostrza, przy jednym trafieniu fali co ${slashWave.cooldown} s | 0 HP/s | ${number(damage / slashWave.cooldown)} HP/s |`,
+    `| ${homingMirror.name} | Wróg strzela w blok gracza | nie modelowane | nie modelowane |`,
+    ...[echo, feedbackLoop].map(
+      (core) =>
+        `| ${core.name} | Błyskawica, TTK paczki ${PACK_SIZE} × ${enemy.id} w otwartej przestrzeni | ${number(base)} s | ${number(ttk(core.id))} s |`,
+    ),
+    '',
+    `Fala podaje górną granicę z danych ostrza plazmowego: ${damage} obrażeń pojedynczej fali. Cel stoi w linii lotu bez osłony. W pojedynku z Lustrem symulator pomija nadlatujące pociski. Obie moce korzystają z odnowień, energii i kolejnych zabójstw w symulacji walki.`,
+    '',
   ];
 }
 
@@ -153,6 +192,7 @@ export function renderReport(results: BalanceReport, date: string): string {
       '- Wynik jest liczbową podstawą decyzji o danych. Nie zastępuje playtestu 12 fal ani oceny feel.',
       '',
       ...renderMetaSection(),
+      ...coreTable(),
       '## Decyzje i strojenie',
       '',
       'Decyzje koordynatora, zastosowane zmiany i opcje strojenia opisuje [specyfikacja symulatora](systems/balance.md#decyzje-koordynatora-2026-11-14).',

@@ -61,6 +61,25 @@ it('pokazuje bieżący rozkaz i kontekst klawisza w osobnych liniach HUD-u druż
 });
 
 describe('Hud', () => {
+  it('pokazuje trzy kropki Echa, utrzymuje ładunek przy zmianie mocy i ukrywa kropki po zdjęciu rdzenia', () => {
+    const loadout = {
+      weapons: ['rifle'],
+      powers: ['push'],
+      cores: { power: 'echo' },
+    };
+    hud.setLoadout(loadout);
+    const dots = query('.hud__echo-charge');
+    expect(dots.hidden).toBe(false);
+    expect(dots.textContent).toBe('○○○');
+    bus.emit('power_echo_charge', { user: 1, charge: 2, total: 3 });
+    bus.emit('power_echo_charge', { user: 2, charge: 3, total: 3 });
+    hud.setLoadout({ ...loadout, powers: ['chain'] });
+    expect(dots.textContent).toBe('●●○');
+    bus.emit('power_echo_charge', { user: 1, charge: 3, total: 3 });
+    expect(dots.textContent).toBe('●●●');
+    bus.emit('power_echo_charge', { user: 1, charge: null, total: 3 });
+    expect(dots.hidden).toBe(true);
+  });
   it('shows jammed only for player power slots and clears on expiry and reset', () => {
     const loadout = { weapons: ['rifle'], powers: ['push', 'chain'] };
     hud.setLoadout(loadout);

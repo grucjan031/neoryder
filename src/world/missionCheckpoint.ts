@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { squadStateSchema } from '../allies/roster';
+import { echoChargeSchema } from '../progression/coreDefinitions';
 import { savedLoadoutSchema } from '../progression/loadout';
 
 export const missionCheckpointSchema = z.object({
@@ -10,6 +11,7 @@ export const missionCheckpointSchema = z.object({
   checkpointId: z.string().min(1),
   objectives: z.record(z.string(), z.enum(['pending', 'active', 'done'])),
   completedEncounters: z.array(z.string()),
+  echoCharge: echoChargeSchema,
   squad: squadStateSchema.optional(),
   raisedAlarms: z.array(z.string()).optional(),
   escort: z

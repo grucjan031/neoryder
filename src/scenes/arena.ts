@@ -25,6 +25,7 @@ import { BoxGeometry, Euler, Group, Mesh, Quaternion } from 'three';
 import type { BufferGeometry, Scene as ThreeScene } from 'three';
 import type { World } from '@dimforge/rapier3d-compat';
 import { z } from 'zod';
+import { sceneCores } from '../progression/coreEquipment';
 import type { GameContext } from '../core/context';
 import { EntityRegistry } from '../core/entities';
 import type { EntityId } from '../core/events';
@@ -1067,6 +1068,7 @@ export class Arena implements Scene {
       ),
     );
     this.weaponSlot = 0;
+    sceneCores(this.ctx).bind(this.blade, this.powers);
     this.weapons = this.resolved.weapons.map(
       (definition) =>
         new Weapon(

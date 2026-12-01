@@ -1,0 +1,12 @@
+{
+  "id": "slashWave",
+  "path": "blade",
+  "name": "Fala cięcia",
+  "description": "Ciężki cios wypuszcza falę, która przebija przeciwników na swojej drodze.",
+  "range": 9,
+  "speed": 22,
+  "width": 1.6,
+  "damageScale": 0.6,
+  "cooldown": 1.2,
+  "cost": { "data": 240, "cores": 6 }
+}

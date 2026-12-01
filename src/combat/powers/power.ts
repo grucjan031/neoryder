@@ -46,6 +46,11 @@ export abstract class PowerBase<
 > implements Power {
   private cooldownS = 0;
   private queued = false;
+  onCast?: () => void;
+
+  get coreContext(): Pick<PowerDeps, 'owner' | 'energy' | 'bus'> {
+    return this.deps;
+  }
 
   constructor(
     readonly def: Definition,
@@ -112,7 +117,17 @@ export abstract class PowerBase<
     }
     if (this.cooldownOnActivation) this.startCooldown();
     bus.emit('power_used', { power: this.def.id, user: owner });
+    this.onCast?.();
     return this.activate();
+  }
+
+  repeat(strength: number): void {
+    this.activate(strength);
+  }
+
+  reduceCooldown(seconds: number): void {
+    this.cooldownS = Math.max(0, this.cooldownS - seconds);
+    this.emitCooldown();
   }
 
   protected canActivate(): boolean {
@@ -129,14 +144,18 @@ export abstract class PowerBase<
 
   protected startCooldown(): void {
     this.cooldownS = this.def.cooldownS;
+    this.emitCooldown();
+  }
+
+  private emitCooldown(): void {
     this.deps.bus.emit('power_cooldown', {
       power: this.def.id,
       user: this.deps.owner,
-      cooldownS: this.def.cooldownS,
+      cooldownS: this.cooldownS,
     });
   }
 
-  protected abstract activate(): number;
+  protected abstract activate(strength?: number): number;
   protected abstract stepEffect(dt: number, input: PowerInput): void;
   protected abstract resetEffect(): void;
 }

@@ -38,7 +38,7 @@ export class ChainPower extends PowerBase<ChainPowerDefinition> {
     this.activeArcs.length = 0;
   }
 
-  protected override activate(): number {
+  protected override activate(strength = 1): number {
     const first = this.findFirstTarget();
     if (!first) return 0;
 
@@ -47,7 +47,7 @@ export class ChainPower extends PowerBase<ChainPowerDefinition> {
     const visited = new Set<EntityId>([first.id]);
     const points: Vec3[] = [{ ...origin }, { ...first.position }];
 
-    this.dealHit(origin, first, 0, forward);
+    this.dealHit(origin, first, 0, forward, strength);
 
     let current = first;
     for (let jump = 1; jump <= this.def.jumps; jump++) {
@@ -55,7 +55,7 @@ export class ChainPower extends PowerBase<ChainPowerDefinition> {
       if (!next) break;
       visited.add(next.id);
       points.push({ ...next.position });
-      this.dealHit(current.position, next, jump, forward);
+      this.dealHit(current.position, next, jump, forward, strength);
       current = next;
     }
 
@@ -68,13 +68,15 @@ export class ChainPower extends PowerBase<ChainPowerDefinition> {
     target: PushTarget,
     chainIndex: number,
     fallbackDir: Vec3,
+    strength: number,
   ): void {
     const to = sub(target.position, from);
     const dist = Math.hypot(to.x, to.y, to.z);
     const dir = dist > epsilon ? scale(to, 1 / dist) : fallbackDir;
     const amount = this.def.damage * Math.pow(1 - this.def.falloff, chainIndex);
     this.deps.damage.deal(target.id, {
-      amount,
+      amount: amount * strength,
+      powerId: this.def.id,
       source: this.deps.owner,
       tags: this.def.tags,
       point: { ...target.position },

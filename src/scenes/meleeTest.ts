@@ -23,6 +23,7 @@ import type { Collider, World } from '@dimforge/rapier3d-compat';
 import { z } from 'zod';
 import pushTestData from '../data/scenes/pushTest.json';
 import meleeTestData from '../data/scenes/meleeTest.json';
+import { sceneCores } from '../progression/coreEquipment';
 import type { GameContext } from '../core/context';
 import type { EntityId } from '../core/events';
 import { EntityRegistry } from '../core/entities';
@@ -40,7 +41,6 @@ import {
 import type { HitShape } from '../combat/melee/bladeSchema';
 import { ExecuteSystem, type ExecuteEnemy } from '../combat/melee/execute';
 import { PlayerEnergy } from '../combat/powers/energy';
-import { pushDefinition, ResonancePush } from '../combat/powers/push';
 import type { PowerDeps } from '../combat/powers/power';
 import { createPower, powerDefinitions } from '../combat/powers/registry';
 import { PowerSlots } from '../combat/powers/slots';
@@ -124,7 +124,7 @@ export class MeleeTest implements Scene {
   private projectiles!: ProjectileSystem;
   private projectileView!: ProjectileRenderer;
   private turretS = 1;
-  private ctx!: GameContext;
+  protected ctx!: GameContext;
   private three!: ThreeScene;
   private rapier!: Awaited<ReturnType<typeof initPhysics>>;
   private world!: World;
@@ -138,12 +138,12 @@ export class MeleeTest implements Scene {
   private previous!: PlayerState;
   private playerSpawn!: Vec3;
   private fpsCamera!: FpsCamera;
-  private blade!: PlasmaBlade;
+  protected blade!: PlasmaBlade;
   private execute: ExecuteSystem | null = null;
   private executeTarget: EntityId | null = null;
   private readonly flyingBlade = new FlyingBlade();
   private energy!: PlayerEnergy;
-  private push!: ResonancePush;
+  protected slots!: PowerSlots;
   private readonly playerStats = new Stats({
     maxHealth: 100,
     maxEnergy: 100,
@@ -325,6 +325,7 @@ export class MeleeTest implements Scene {
       castWall: (origin, dir, max) => this.castWall(origin, dir, max),
     });
 
+    sceneCores(ctx).bind(this.blade, this.slots);
     this.arcDebug.visible = false;
     this.fppView = new FppViewModel(ctx.bus, playerId, {
       bladeDefinition: this.initialBlade(),
@@ -372,11 +373,11 @@ export class MeleeTest implements Scene {
   }
 
   protected initPowers(deps: PowerDeps): void {
-    this.push = new ResonancePush(pushDefinition, deps, deps.bus, deps.tuning);
+    this.slots = new PowerSlots([createPower('push', deps)]);
   }
 
   protected stepPowers(dt: number, input: InputSnapshot): void {
-    this.push.step(dt, input);
+    this.slots.step(dt, input);
   }
 
   private createExecute(): void {
@@ -638,6 +639,14 @@ export class MeleeTest implements Scene {
       );
     }
     this.off.push(
+      commands.register('tp', 'tp <x> <z> — pozycja gracza', (args) => {
+        const [x, z] = args.map(Number);
+        if (args.length !== 2 || !Number.isFinite(x) || !Number.isFinite(z))
+          return 'Użycie: tp <x> <z>';
+        this.player.teleport({ ...this.playerSpawn, x: x!, z: z! });
+        this.previous = this.player.getState();
+        return 'Przeniesiono gracza.';
+      }),
       commands.register(
         'blade',
         `blade <id> — wariant ostrza (${[...bladeDefinitions.keys()].join(', ')})`,
@@ -686,6 +695,7 @@ export class MeleeTest implements Scene {
       d.vel = { x: 0, y: 0, z: 0 };
     }
     this.blade.reset();
+    this.slots.reset();
     this.player.teleport(this.playerSpawn);
     this.previous = this.player.getState();
     this.world.step();
@@ -812,7 +822,6 @@ export class MeleeTest implements Scene {
 export class PushTest extends MeleeTest {
   override readonly id = 'push-test';
   protected override withWall = true;
-  private slots!: PowerSlots;
   private powerDeps!: PowerDeps;
   private gameCtx!: GameContext;
 
@@ -855,19 +864,11 @@ export class PushTest extends MeleeTest {
           this.slots = new PowerSlots(
             [0, 1].map((i) => (i === slot ? power : this.slots.get(i))),
           );
+          sceneCores(ctx).bind(this.blade, this.slots);
           return `Slot ${slot + 1}: ${power.def.name}`;
         },
       ),
     );
-  }
-
-  protected override stepPowers(dt: number, input: InputSnapshot): void {
-    this.slots.step(dt, input);
-  }
-
-  override reset(): void {
-    super.reset();
-    this.slots.reset();
   }
 
   override render(alpha: number, frameDt = 1 / 60): void {

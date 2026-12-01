@@ -11,6 +11,7 @@ import type { Tuning } from '../../core/tuning';
  */
 export class PlayerEnergy {
   readonly pool: ResourcePool;
+  onPowerKill?: (id: string) => void;
   private lastEmitted = Number.NaN;
   private sinceEmitS = 0;
   private readonly off: (() => void)[] = [];
@@ -27,7 +28,8 @@ export class PlayerEnergy {
       regenDelayS: () => tuning.powers.energyRegenDelayS,
     });
     this.off.push(
-      bus.on('enemy_killed', ({ killer, tags }) => {
+      bus.on('enemy_killed', ({ killer, tags, powerId }) => {
+        if (killer === owner && powerId) this.onPowerKill?.(powerId);
         if (killer === owner && tags.includes('#melee'))
           this.add(tuning.powers.meleeKillEnergy);
       }),

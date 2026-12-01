@@ -1132,6 +1132,10 @@ Kamera sprawdza kolejno kąty +70°, −70°, +50°, −50°, +100° i −100° 
 - **Strojenie i debug.** Czasy, granice faz i odległości kamery zawiera `tuning.hub.cutaway`. Polecenia `cutaway noodles`, `cutaway cat` oraz `cutaway skip` odtwarzają oba ujęcia i powrót. `query('hubCutaway')` podaje `active`, `kind` i znormalizowany czas `t`.
 - `query('cutawayDebug')` zwraca pozycje animowanych kości i miski w świecie, pozycję spoczynkową na ladzie, rzut NDC postaci w rzeczywistej kamerze oraz kąt kadru i liczbę przesłonięć.
 
+### Rdzenie
+
+W warsztacie w zakładce „Odblokowania” są cztery rdzenie GEN II po 240 Danych i 6 Rdzeni. Lustro naprowadzające wymaga naszywki „Odbicie mistrza”, a Pętla zwrotna „Droga Rezonansu”. W zakładce „Wyposażenie” gracz wybiera jeden kupiony rdzeń ostrza i jeden kupiony rdzeń mocy. Pusty slot wyłącza efekt. Wybór trafia do zapisu wyposażenia, zapisanych buildów i wyposażenia startowego misji oraz runu. Punkt kontrolny misji i zapis pomiędzy pokojami runu zachowują liczbę użyć naliczonych do następnego Echa.
+
 ### Bloki i trasy na galerii
 
 Wymiary `size` są lokalne względem `rotation` (XYZ, radiany). Rampa ma pochylony collider Rapiera i podpiera kapsułę gracza. Pole `yaw` zachowuje dotychczasowe znaczenie dodatkowego obrotu modelu. Prefiks `met_` wskazuje katalog modeli miejskich. Bloki `ceiling: true` są scalane osobno i znikają w ujęciach audytu `top`, `high-west` i `high-east`.

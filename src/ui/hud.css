@@ -438,6 +438,14 @@
   left: 0;
   white-space: nowrap;
 }
+.hud__echo-charge {
+  position: absolute;
+  right: 0;
+  top: 0;
+  color: var(--c-resonance);
+  font-size: 12px;
+  letter-spacing: 1px;
+}
 .hud__power {
   position: relative;
   width: 68px;

@@ -33,6 +33,7 @@ export interface ActiveStatus {
 
 interface Instance extends ActiveStatus {
   tickS: number;
+  powerId?: string;
 }
 
 /**
@@ -57,7 +58,7 @@ export class StatusSystem implements StatusQuery {
       bus.on('damage_dealt', (event) => {
         if (!event.statuses || !(event.amount > 0) || event.killed) return;
         for (const app of event.statuses)
-          this.apply(event.target, app, event.source);
+          this.apply(event.target, app, event.source, event.powerId);
       }),
       bus.on('enemy_killed', ({ id }) => this.clear(id)),
       bus.on('player_died', ({ id }) => this.clear(id)),
@@ -95,6 +96,7 @@ export class StatusSystem implements StatusQuery {
     target: EntityId,
     app: StatusApplication,
     source: EntityId | null,
+    powerId?: string,
   ): boolean {
     const def = this.defs.get(app.id);
     if (!def) throw new Error(`Nieznany status: ${app.id}`);
@@ -113,6 +115,7 @@ export class StatusSystem implements StatusQuery {
       active.source === source
     ) {
       active.remainingS = Math.max(active.remainingS, app.durationS);
+      active.powerId = powerId;
       return true;
     }
     const instance = active ?? {
@@ -129,6 +132,7 @@ export class StatusSystem implements StatusQuery {
     );
     instance.remainingS = Math.max(instance.remainingS, app.durationS);
     instance.source = source;
+    instance.powerId = powerId;
     this.updateModifier(target, def, instance.stacks);
     this.bus.emit('status_applied', {
       target,
@@ -138,7 +142,7 @@ export class StatusSystem implements StatusQuery {
       source,
     });
     if (instance.stacks >= def.maxStacks && def.onMaxStacks)
-      this.trigger(target, def, source);
+      this.trigger(target, def, source, powerId);
     return true;
   }
 
@@ -158,6 +162,7 @@ export class StatusSystem implements StatusQuery {
             this.damage.deal(target, {
               amount: def.tick.damage * instance.stacks,
               source: instance.source,
+              powerId: instance.powerId,
               tags: [...def.tags, STATUS_TAG],
             });
             if (this.active.get(target)?.get(instance.id) !== instance) break;
@@ -232,12 +237,13 @@ export class StatusSystem implements StatusQuery {
     target: EntityId,
     def: StatusDefinition,
     source: EntityId | null,
+    powerId?: string,
   ): void {
     const effect = def.onMaxStacks;
     if (!effect) return;
     const center = this.deps.position(target);
     this.remove(target, def.id);
-    for (const app of effect.apply) this.apply(target, app, source);
+    for (const app of effect.apply) this.apply(target, app, source, powerId);
     const discharge = effect.discharge;
     if (!discharge || !center) return;
     for (const other of [...this.deps.targets()]) {
@@ -251,6 +257,7 @@ export class StatusSystem implements StatusQuery {
       if (distance > discharge.radiusM + epsilon) continue;
       this.damage.deal(other, {
         amount: discharge.damage,
+        powerId,
         source,
         tags: [...discharge.tags, STATUS_TAG],
         point: p,

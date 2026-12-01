@@ -48,6 +48,7 @@ export interface GameEvents {
   entity_spawned: { id: EntityId; kind: string };
   entity_despawned: { id: EntityId };
   damage_dealt: {
+    powerId?: string;
     weaponId?: string;
     source: EntityId | null;
     target: EntityId;
@@ -64,6 +65,7 @@ export interface GameEvents {
     statuses?: readonly StatusApplication[];
   };
   enemy_killed: {
+    powerId?: string;
     id: EntityId;
     killer: EntityId | null;
     tags: readonly string[];
@@ -76,6 +78,7 @@ export interface GameEvents {
     attacker: EntityId | null;
   };
   power_used: { power: string; user: EntityId };
+  power_echo_charge: { user: EntityId; charge: number | null; total: number };
   power_cooldown: { power: string; user: EntityId; cooldownS: number };
   power_released: { power: string; user: EntityId };
   resonance_push: {

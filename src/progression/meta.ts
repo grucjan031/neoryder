@@ -43,6 +43,7 @@ import { talentTrees } from './talentSchema';
 import type { TalentNode, TalentTree } from './talentSchema';
 import { threatLevels } from './threatSchema';
 import type { ThreatLevel } from './threatSchema';
+import { coreDefinitions, coreSlotsSchema } from './coreDefinitions';
 import { unlockDefinitions } from './unlocksSchema';
 import type { UnlockDefinition } from './unlocksSchema';
 import {
@@ -204,6 +205,13 @@ export class MetaManager {
   ) {
     this.current = structuredClone(state);
     this.current.allies ??= {};
+    this.current.loadout.cores = Object.fromEntries(
+      Object.entries(this.current.loadout.cores ?? {}).filter(
+        ([path, id]) =>
+          coreDefinitions.get(id)?.path === path &&
+          this.isUnlocked(`core:${id}`),
+      ),
+    );
     this.current.savedBuilds ??= [];
     this.events = events;
     this.rules = rules;
@@ -331,6 +339,7 @@ export class MetaManager {
       tags: [],
       skins: { ...this.current.loadout.skins },
       modules: sanitizeModules(weapons, modules),
+      cores: { ...this.current.loadout.cores },
     };
   }
 
@@ -625,6 +634,7 @@ export class MetaManager {
       ...choice.powers.map((id) => `power:${id}`),
       ...choice.weapons.slice(1).map((_, i) => `slot:weapon${i + 2}`),
       ...choice.powers.slice(1).map((_, i) => `slot:power${i + 2}`),
+      ...Object.values(choice.cores ?? {}).map((id) => `core:${id}`),
       ...Object.values(choice.skins).map((id) => `skin:${id}`),
       ...Object.values(choice.modules)
         .flat()
@@ -680,11 +690,18 @@ export class MetaManager {
       }
       modules[weaponId] = ids;
     }
+    const cores = coreSlotsSchema.parse(
+      choice.cores ?? this.current.loadout.cores,
+    );
+    for (const id of Object.values(cores))
+      if (id && !this.isUnlocked(`core:${id}`))
+        throw new Error(`Rdzeń nieodblokowany: ${id}.`);
     const skins = { ...(choice.skins ?? this.current.loadout.skins) };
     for (const [weapon, id] of Object.entries(skins))
       if (!ownedSkins(this.current, weapon).some((s) => s.id === id))
         throw new Error(workshopLabels.errors.skinUnavailable);
     this.current.loadout = {
+      cores,
       skins,
       blade: choice.blade,
       weapons: [...choice.weapons],

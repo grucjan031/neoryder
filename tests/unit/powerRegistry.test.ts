@@ -24,6 +24,7 @@ import {
 } from '../../src/combat/powers/registry';
 import { pushDefinition } from '../../src/combat/powers/push';
 import { PowerSlots } from '../../src/combat/powers/slots';
+import { CoreEquipment } from '../../src/progression/coreEquipment';
 import pushData from '../../src/data/powers/push.json';
 import shockwaveData from '../../src/data/powers/shockwave.json';
 
@@ -270,6 +271,91 @@ describe('sloty mocy', () => {
     expect(wave.cooldownRemaining).toBeCloseTo(
       wave.def.cooldownS - push.def.cooldownS,
     );
+  });
+});
+
+describe('rdzenie mocy', () => {
+  it('przepięcie przenosi ładunek, odłącza poprzedni slot i gubi zaplanowane trafienie', () => {
+    const equipment = new CoreEquipment();
+    const { deps } = setup();
+    const old = new ProbePower(pushDefinition, deps);
+    const first = new PowerSlots([old]);
+    equipment.load({ power: 'echo' }, 1);
+    equipment.bind(undefined, first);
+    old.use();
+    expect(first.echoCharge).toBe(2);
+    const next = new ProbePower(pushDefinition, deps);
+    const second = new PowerSlots([next]);
+    equipment.bind(undefined, second);
+    expect(old.onCast).toBeUndefined();
+    expect(second.echoCharge).toBe(2);
+    next.use();
+    expect(second.echoCharge).toBe(3);
+    equipment.load({ power: 'echo' });
+    equipment.bind(undefined, first);
+    expect(first.echoCharge).toBe(0);
+    second.step(1, snapshot);
+    expect(next.activate).toHaveBeenCalledTimes(1);
+    equipment.command(['power', 'feedbackLoop']);
+    expect(deps.energy.onPowerKill).toBeTypeOf('function');
+    equipment.bind();
+    expect(deps.energy.onPowerKill).toBeUndefined();
+  });
+  it('Echo liczy udane aktywacje obu slotów i powtarza trzecią po 30 krokach za darmo', () => {
+    function run() {
+      const { deps, targets } = setup();
+      const target = targets[0]!.id;
+      deps.damage.register(target, new Health(() => 1000));
+      const slots = new PowerSlots([
+        createPower('push', deps),
+        createPower('shockwave', deps),
+      ]);
+      slots.setCore('echo');
+      const charges: (number | null)[] = [];
+      deps.bus.on('power_echo_charge', ({ charge }) => charges.push(charge));
+      const cast = (action: 'power' | 'power2') =>
+        slots.step(SIM_DT, { ...snapshot, pressed: new Set([action]) });
+      cast('power');
+      cast('power');
+      cast('power2');
+      slots.step(1, snapshot);
+      cast('power');
+      expect(charges).toEqual([0, 1, 2, 3]);
+      const before = deps.damage.health(target)!.current;
+      deps.energy.set(0);
+      slots.step(0, snapshot);
+      for (let i = 0; i < 29; i++) slots.step(SIM_DT, snapshot);
+      expect(deps.damage.health(target)!.current).toBe(before);
+      slots.step(SIM_DT, snapshot);
+      expect(deps.damage.health(target)!.current).toBe(
+        before - pushDefinition.damage / 2,
+      );
+      expect(deps.energy.current).toBe(0);
+      expect(slots.echoCharge).toBe(0);
+      return charges;
+    }
+    expect(run()).toEqual(run());
+  });
+
+  it('Pętla zwrotna oddaje koszt i skraca odnowienie tylko mocy kończącej walkę', () => {
+    const { deps, targets } = setup();
+    const push = createPower('push', deps);
+    const wave = createPower('shockwave', deps);
+    const slots = new PowerSlots([push, wave]);
+    slots.setCore('feedbackLoop');
+    slots.step(SIM_DT, { ...snapshot, pressed: new Set(['power']) });
+    expect(deps.energy.current).toBe(90);
+    deps.damage.deal(targets[2]!.id, {
+      amount: 100,
+      tags: ['#gun'],
+      source: deps.owner,
+    });
+    expect(deps.energy.current).toBe(90);
+    deps.damage.register(targets[1]!.id, new Health(() => 5));
+    slots.step(SIM_DT, { ...snapshot, pressed: new Set(['power2']) });
+    expect(deps.energy.current).toBe(90 - wave.def.cost / 2);
+    expect(wave.cooldownRemaining).toBe(0.5);
+    expect(push.cooldownRemaining).toBeCloseTo(push.def.cooldownS - SIM_DT);
   });
 });
 

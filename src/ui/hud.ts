@@ -16,8 +16,9 @@ import { setInputGlyph, setInputHint } from './inputGlyphs';
 import { RunHud, defeatMessage, type RunHudSeed } from './runHud';
 import type { Loadout } from '../progression/loadout';
 import { synergyDefinitions } from '../progression/synergies';
+import { echo } from '../progression/coreDefinitions';
 
-type HudLoadout = Pick<Loadout, 'weapons' | 'powers'>;
+type HudLoadout = Pick<Loadout, 'weapons' | 'powers' | 'cores'>;
 
 interface HudOptions {
   sectorId?: string;
@@ -284,6 +285,8 @@ export class Hud {
   private readonly weapon = element('div', 'hud__weapon');
   private readonly slots = element('div', 'hud__slots');
   private readonly powers = element('div', 'hud__power-list');
+  private readonly echoCharge = element('span', 'hud__echo-charge');
+  private simulatedCharge?: number | null;
   private readonly waveLabel = element('span', 'hud__wave-label');
   private readonly waveLeft = element('span', 'hud__wave-left');
   private readonly wave = element('div', 'hud__wave');
@@ -506,6 +509,11 @@ export class Hud {
         );
         this.crosshairTicks.classList.add('hud__crosshair-ticks--fire');
       }),
+      bus.on('power_echo_charge', ({ user, charge, total }) => {
+        if (user !== opts.playerId) return;
+        this.simulatedCharge = charge;
+        this.showEchoCharge(charge, total);
+      }),
       bus.on('power_cooldown', ({ user, power, cooldownS }) => {
         if (user !== opts.playerId) return;
         for (const slot of this.powerSlots) {
@@ -631,7 +639,15 @@ export class Hud {
     this.jammed = false;
     for (const slot of this.powerSlots) slot.denial.dispose();
     this.powerSlots = [];
-    this.powers.replaceChildren();
+    this.powers.replaceChildren(this.echoCharge);
+    this.showEchoCharge(
+      this.simulatedCharge === undefined
+        ? loadout.cores?.power === echo.id
+          ? 0
+          : null
+        : this.simulatedCharge,
+      echo.casts,
+    );
     this.setWeaponName(
       weaponDefinitions.get(loadout.weapons[0] ?? '')?.name ?? text.empty,
     );
@@ -850,6 +866,16 @@ export class Hud {
     if (cd === slot.cd) return;
     slot.cd = cd;
     slot.node.style.setProperty('--cd', cd);
+  }
+
+  private showEchoCharge(charge: number | null, total: number): void {
+    this.echoCharge.hidden = charge === null;
+    if (charge === null) return;
+    setText(this.echoCharge, '●'.repeat(charge) + '○'.repeat(total - charge));
+    this.echoCharge.setAttribute(
+      'aria-label',
+      `${echo.name} ${charge}/${total}`,
+    );
   }
 
   private showCooldown(slot: (typeof this.powerSlots)[number]): void {

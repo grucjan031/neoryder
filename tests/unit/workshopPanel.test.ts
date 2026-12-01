@@ -172,6 +172,7 @@ describe('workshopState', () => {
       'blade',
       'slot',
       'module',
+      'core',
     ]);
     expect(groups[0]!.rows[0]!.status).toBe('owned');
     expect(groups[3]!.rows.map((r) => r.name)).toContain('Drugi slot broni');
@@ -328,6 +329,48 @@ describe('createWorkshopPanel', () => {
       ),
     ).toEqual(['']);
   });
+  it('kupuje rdzeń, zakłada go w odpowiednim slocie i pozwala go zdjąć', async () => {
+    const { manager, panel, save } = setup((m) => {
+      m.debugAddData(240);
+      m.debugAddCores(6);
+      m.debugGrantAchievement('pierwszy-zakup');
+    });
+    const trigger = (path: string) =>
+      panel.root.querySelector<HTMLButtonElement>(
+        `[data-core-path="${path}"]`,
+      )!;
+    const select = (value: string) =>
+      document.querySelector<HTMLElement>(
+        `.ui-select__option[data-value="${value}"]`,
+      );
+    trigger('blade').click();
+    expect(select('slashWave')).toBeNull();
+    trigger('blade').click();
+    expect(row(panel.root, 'core:homingMirror').dataset.status).toBe(
+      'achievement',
+    );
+    expect(row(panel.root, 'core:feedbackLoop').dataset.status).toBe(
+      'achievement',
+    );
+    const offer = row(panel.root, 'core:slashWave');
+    expect(offer.textContent).toContain('GEN II');
+    offer.querySelector('button')!.click();
+    await confirmModal();
+    expect(manager.state).toMatchObject({ data: 0, cores: 0 });
+    trigger('power').click();
+    expect(select('slashWave')).toBeNull();
+    trigger('power').click();
+    trigger('blade').click();
+    select('slashWave')!.click();
+    await flush();
+    expect(manager.loadout().cores).toEqual({ blade: 'slashWave' });
+    expect(save).toHaveBeenCalledTimes(2);
+    trigger('blade').click();
+    select('')!.click();
+    await flush();
+    expect(manager.loadout().cores).toEqual({});
+  });
+
   it('pokazuje Dane, Rdzenie i poziom w nagłówku', () => {
     const { root } = setup((m) => {
       m.debugAddData(42);

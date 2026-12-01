@@ -6,6 +6,7 @@ import type { BarrierPowerDefinition } from './powerSchema';
 
 export class BarrierPower extends PowerBase<BarrierPowerDefinition> {
   private remainingS = 0;
+  private freeTailS = 0;
   private flashS = 0;
   private offInterceptor: (() => void) | null = null;
 
@@ -35,6 +36,13 @@ export class BarrierPower extends PowerBase<BarrierPowerDefinition> {
     return 0;
   }
 
+  override repeat(strength: number): void {
+    const extra = this.def.durationS * strength;
+    if (!this.active) this.deploy(extra);
+    else this.remainingS += extra;
+    this.freeTailS += extra;
+  }
+
   /** Bariera drużyny używa własnego odnowienia i może trwać dłużej niż moc gracza. */
   deploy(durationS: number): void {
     this.resetEffect();
@@ -53,6 +61,7 @@ export class BarrierPower extends PowerBase<BarrierPowerDefinition> {
 
   protected override resetEffect(): void {
     this.remainingS = 0;
+    this.freeTailS = 0;
     this.flashS = 0;
     this.offInterceptor?.();
     this.offInterceptor = null;
@@ -67,6 +76,7 @@ export class BarrierPower extends PowerBase<BarrierPowerDefinition> {
     if (dot(normalize(dir), incoming) < cosHalf - 1e-9) return false;
     if (
       this.def.costPerReflect > 0 &&
+      this.remainingS > this.freeTailS &&
       !this.deps.energy.spend(this.def.costPerReflect)
     ) {
       this.resetEffect();
@@ -86,6 +96,7 @@ export class BarrierPower extends PowerBase<BarrierPowerDefinition> {
       this.deps.owner,
       'player',
       reflectedDir,
+      { powerId: this.def.id },
     );
     return true;
   }

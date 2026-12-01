@@ -2,6 +2,7 @@ import { DamageSystem, Health, Hurtboxes } from '../combat/damage';
 import { plasmaBladeDefinition } from '../combat/melee/bladeSchema';
 import type { BladeDefinition } from '../combat/melee/bladeSchema';
 import { PlasmaBlade } from '../combat/melee/plasmaBlade';
+import { PowerSlots } from '../combat/powers/slots';
 import { PlayerEnergy } from '../combat/powers/energy';
 import type { Power, PowerDeps } from '../combat/powers/power';
 import { createPower, powerDefinitions } from '../combat/powers/registry';
@@ -31,6 +32,13 @@ import type { SectorDefinition } from '../world/sectorSchema';
 import type { NodeType } from '../core/runTypes';
 
 export const MAX_TIME_S = 120;
+
+const powerInput: InputSnapshot = {
+  pressed: new Set(['power', 'power2']),
+  held: new Set(['power', 'power2']),
+  released: new Set(),
+  lookDelta: { x: 0, y: 0 },
+};
 
 /** Koszt rzeczywiście zaplanowanych wrogów na zadanej trasie, bez przywołań bossa. */
 export function simulateSectorPath(
@@ -87,7 +95,7 @@ export const PLAYER_STATS = {
 
 export type Attack =
   | { kind: 'weapon'; definition: WeaponDefinition }
-  | { kind: 'powers'; ids: readonly string[] }
+  | { kind: 'powers'; ids: readonly string[]; core?: 'echo' | 'feedbackLoop' }
   | { kind: 'blade'; definition: BladeDefinition; mode: 'combo' | 'heavy' };
 
 export interface SimulationOptions {
@@ -420,6 +428,9 @@ export function simulate(
           createPower(id, deps),
         )
       : [];
+  const coreSlots =
+    attack.kind === 'powers' && attack.core ? new PowerSlots(powers) : null;
+  if (attack.kind === 'powers') coreSlots?.setCore(attack.core);
   let box = hurtboxes.add(target, 0, hurtboxMultiplier);
   // Następca nie dostaje cięcia, które zabiło poprzednika: jedno cięcie = jeden cel.
   let bladeLocked = false;
@@ -477,9 +488,12 @@ export function simulate(
           }
         }
       }
-      for (const power of powers) {
-        if (health.dead) break;
-        power.step(SIM_DT, { pressed: true, held: true, released: false });
+      if (coreSlots) coreSlots.step(SIM_DT, powerInput);
+      else {
+        for (const power of powers) {
+          if (health.dead) break;
+          power.step(SIM_DT, { pressed: true, held: true, released: false });
+        }
       }
       if (blade && attack.kind === 'blade') {
         if (bladeLocked && blade.view().phase !== 'active') bladeLocked = false;

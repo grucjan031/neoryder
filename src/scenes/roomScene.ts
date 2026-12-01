@@ -100,6 +100,7 @@ import {
 import type { BufferGeometry, Object3D, Scene as ThreeScene } from 'three';
 import type { Collider, World } from '@dimforge/rapier3d-compat';
 import { z } from 'zod';
+import { sceneCores } from '../progression/coreEquipment';
 import type { GameContext } from '../core/context';
 import { EntityRegistry } from '../core/entities';
 import type { EntityId } from '../core/events';
@@ -191,6 +192,7 @@ export type RoomCombatState = Pick<
   | 'hp'
   | 'energy'
   | 'loadout'
+  | 'echoCharge'
   | 'talents'
   | 'threatLevel'
   | 'credits'
@@ -403,6 +405,7 @@ export class RoomScene implements Scene {
 
   async init(ctx: GameContext, three: ThreeScene): Promise<void> {
     this.ctx = ctx;
+    sceneCores(ctx).load(this.resolved.loadout.cores, this.run.echoCharge ?? 0);
     this.rapier = await initPhysics();
     if (this.disposed) return;
     this.world = new this.rapier.World({
@@ -1759,6 +1762,7 @@ export class RoomScene implements Scene {
       ),
     );
     this.weaponSlot = 0;
+    sceneCores(this.ctx).bind(this.blade, this.powers);
     this.weapons = this.resolved.weapons.map(
       (definition) =>
         new Weapon(
@@ -2615,9 +2619,10 @@ export class RoomScene implements Scene {
     this.previous = this.player.getState();
   }
 
-  resetLevelCombat(position: Vec3, yawDeg: number): void {
+  resetLevelCombat(position: Vec3, yawDeg: number, echoCharge = 0): void {
     const god = this.god;
     this.prepareEncounter({ invulnerable: god, passive: false });
+    this.powers.restoreEchoCharge(echoCharge);
     this.teleportPlayer(position, yawDeg);
     this.squad.restore(position);
     if (this.mission) {
@@ -2720,12 +2725,15 @@ export class RoomScene implements Scene {
     );
   }
 
-  exportState(): Pick<RunState, 'hp' | 'energy'> & {
+  exportState(): Pick<RunState, 'hp' | 'energy' | 'echoCharge'> & {
     squad?: SquadMemberState[];
   } {
     return {
       hp: this.health.current,
       energy: this.energy.current,
+      ...(this.powers?.storedEchoCharge
+        ? { echoCharge: this.powers.storedEchoCharge }
+        : {}),
       ...(this.squad.size > 0 ? { squad: this.squad.exportState() } : {}),
     };
   }

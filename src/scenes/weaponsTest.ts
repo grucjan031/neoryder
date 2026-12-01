@@ -3,16 +3,34 @@ import { Ray } from '@dimforge/rapier3d-compat';
 import { StatusSystem } from '../combat/status/statusSystem';
 import { BeamRenderer } from '../render/beamRenderer';
 import { ExplosionRenderer } from '../render/explosionRenderer';
-import { BoxGeometry, Color, Group, MathUtils, Mesh } from 'three';
+import {
+  BoxGeometry,
+  Color,
+  Euler,
+  Group,
+  MathUtils,
+  Mesh,
+  Quaternion,
+} from 'three';
 import GUI from 'lil-gui';
 import type { Object3D, Scene as ThreeScene } from 'three';
 import type { Collider, World } from '@dimforge/rapier3d-compat';
 import { z } from 'zod';
 import sceneData from '../data/scenes/weaponsTest.json';
+import playerData from '../data/scenes/roomPlayer.json';
+import { add, scale, sub, type Vec3 } from '../core/math';
+import { PlasmaBlade } from '../combat/melee/plasmaBlade';
+import { plasmaBladeDefinition } from '../combat/melee/bladeSchema';
+import { queryBladeArc, queryBladeSegment } from '../combat/melee/bladeQueries';
+import { FlyingBlade } from '../render/flyingBlade';
+import { PowerSlots } from '../combat/powers/slots';
+import { PlayerEnergy } from '../combat/powers/energy';
+import { createPower } from '../combat/powers/registry';
+import { sceneCores } from '../progression/coreEquipment';
 import type { GameContext } from '../core/context';
 import { EntityRegistry } from '../core/entities';
 import type { EntityId } from '../core/events';
-import type { Action, InputSnapshot } from '../core/input';
+import type { InputSnapshot } from '../core/input';
 import { loadSettings } from '../core/save';
 import { Stats } from '../core/stats';
 import { HeldItem } from '../combat/heldItem';
@@ -20,6 +38,7 @@ import { DamageSystem, Health, Hurtboxes } from '../combat/damage';
 import { Weapon } from '../combat/weapons/weapon';
 import type { WeaponInput } from '../combat/weapons/weapon';
 import {
+  blasterDefinition,
   weaponDefinitions,
   weaponModelOf,
 } from '../combat/weapons/weaponSchema';
@@ -51,6 +70,7 @@ const box = z.object({
 const data = z
   .object({
     slots: z.tuple([z.string(), z.string(), z.string()]),
+    powers: z.tuple([z.string(), z.string()]),
     heatCapacity: z.number().positive(),
     coolingRate: z.number().nonnegative(),
     playerSpawn: z.object({ x: z.number().finite(), z: z.number().finite() }),
@@ -71,9 +91,6 @@ interface Dummy {
   respawnS?: number;
 }
 
-const noActions: ReadonlySet<Action> = new Set();
-const aimAction: ReadonlySet<Action> = new Set(['aim']);
-
 export class WeaponsTest implements Scene {
   readonly id = 'weapons-test';
   private ctx!: GameContext;
@@ -93,6 +110,10 @@ export class WeaponsTest implements Scene {
   private readonly root = new Group();
   private fppView!: FppViewModel;
   private aimPreview!: HeldItem;
+  private blade!: PlasmaBlade;
+  private powers!: PowerSlots;
+  private energy!: PlayerEnergy;
+  private readonly flyingBlade = new FlyingBlade();
   private readonly skins = new Map<string, string>();
   private readonly optics = new Map<string, string>();
   /** Dodatki spoza optyki zakładane komendą `mod` (slot → id). */
@@ -145,6 +166,7 @@ export class WeaponsTest implements Scene {
       ctx.tuning,
     );
     const stats = new Stats({
+      ...playerData,
       heatCapacity: data.heatCapacity,
       coolingRate: data.coolingRate,
     });
@@ -245,6 +267,87 @@ export class WeaponsTest implements Scene {
       loadSettings(),
     );
     this.previous = this.player.getState();
+    this.hurtboxes.add(playerId, this.player.colliderHandle);
+    this.damage.register(playerId, new Health(() => stats.get('maxHealth')), {
+      stats,
+    });
+    const aim = () => this.aim();
+    const castWall = (origin: Vec3, dir: Vec3, max: number) =>
+      this.world.castRay(
+        new Ray(origin, dir),
+        max,
+        true,
+        undefined,
+        interactionGroups(CollisionGroup.Player, CollisionGroup.World),
+      )?.timeOfImpact ?? null;
+    this.energy = new PlayerEnergy(playerId, stats, ctx.bus, ctx.tuning);
+    this.blade = new PlasmaBlade(
+      plasmaBladeDefinition,
+      {
+        owner: playerId,
+        team: 'player',
+        stats,
+        damage: this.damage,
+        energy: this.energy.pool,
+        projectiles: this.projectiles,
+        aim,
+        castWall,
+        positionOf: (id) =>
+          this.dummies.find((dummy) => dummy.id === id)?.model.position ?? null,
+        hurtboxPosition: (box) =>
+          this.world.getCollider(box.colliderHandle)?.translation() ?? null,
+        queryArc: (reach, width) => {
+          const { origin, dir } = aim();
+          const { pitch, yaw } = this.player.getState();
+          return queryBladeArc(
+            this.world,
+            this.hurtboxes,
+            add(origin, scale(dir, reach / 2)),
+            new Quaternion().setFromEuler(new Euler(pitch, yaw, 0, 'YXZ')),
+            reach,
+            width,
+          );
+        },
+        querySegment: (from, to, radius, dash, dir) =>
+          queryBladeSegment(
+            this.world,
+            this.hurtboxes,
+            from,
+            to,
+            radius,
+            dash,
+            ctx.tuning.melee.dashCutHeightM,
+            dir,
+          ),
+        dashActive: () => this.player.getState().dashS > 0,
+      },
+      ctx.bus,
+      ctx.tuning,
+    );
+    this.powers = new PowerSlots(
+      data.powers.map((id) =>
+        createPower(id, {
+          owner: playerId,
+          bus: ctx.bus,
+          tuning: ctx.tuning,
+          energy: this.energy,
+          projectiles: this.projectiles,
+          statuses: this.statuses,
+          damage: this.damage,
+          aim,
+          castWall,
+          targets: () =>
+            this.dummies
+              .filter((d) => !d.health.dead)
+              .map((d) => ({ id: d.id, position: d.model.position })),
+        }),
+      ),
+    );
+    sceneCores(ctx).bind(this.blade, this.powers);
+    this.root.add(this.flyingBlade.root);
+    this.off.push(
+      this.projectiles.addInterceptor(this.blade.interceptProjectile),
+    );
     if (ctx.camera) this.legs = new FppLegs(three, ctx.tuning);
     this.aimPreview = new HeldItem(ctx.bus, playerId, ctx.tuning, 'gun');
     for (const position of data.dummyPositions) {
@@ -336,6 +439,21 @@ export class WeaponsTest implements Scene {
       return 'Oglądanie broni';
     });
     if (ctx.debug) {
+      register('parry-shot', 'parry-shot — manekin strzela do gracza', () => {
+        const shooter = this.dummies.find((d) => !d.health.dead);
+        if (!shooter) return 'Brak aktywnego manekina.';
+        const origin = shooter.model.position;
+        this.projectiles.spawn({
+          owner: shooter.id,
+          team: 'enemy',
+          origin,
+          dir: sub(this.player.getState().position, origin),
+          speed: blasterDefinition.projectileSpeed,
+          damage: blasterDefinition.damage,
+          tags: blasterDefinition.tags,
+        });
+        return 'Manekin oddał strzał.';
+      });
       register('skin', 'skin <id|none> — wygląd bieżącej broni', ([id]) => {
         const weapon = this.weapon.definition.id;
         const fits = [...skinDefinitions.values()].filter((s) =>
@@ -481,7 +599,10 @@ export class WeaponsTest implements Scene {
     for (const [index, action] of (
       ['weapon1', 'weapon2', 'weapon3'] as const
     ).entries()) {
-      if (input.pressed.has(action)) this.slot = index;
+      if (input.pressed.has(action)) {
+        this.slot = index;
+        this.aimPreview.requestGun();
+      }
     }
     this.damage.step(dt);
     this.statuses.step(dt);
@@ -504,28 +625,24 @@ export class WeaponsTest implements Scene {
     this.world.step();
     this.projectileRenderer.capturePrevious();
     const aim = this.aim();
+    this.syncWeaponView();
+    const state = this.blade.view().state;
+    const { bladeInput, triggerHeld } = this.aimPreview.step(dt, input, {
+      bladeBusy: state !== 'idle' && state !== 'throwing',
+      aimInScale: this.aimDefinition?.aimInScale,
+    });
+    this.blade.step(dt, bladeInput);
+    this.powers.step(dt, input);
+    this.energy.step(dt);
     for (const weapon of this.weapons.values()) {
       weapon.step(dt, {
         ...aim,
-        triggerHeld: weapon === this.weapon && input.held.has('attack'),
+        triggerHeld: weapon === this.weapon && triggerHeld,
         coolingPressed:
           weapon === this.weapon && input.pressed.has('coolWeapon'),
       });
     }
     this.projectiles.step(dt);
-    this.syncWeaponView();
-    this.aimPreview.step(
-      dt,
-      {
-        ...input,
-        held:
-          input.held.has('aim') || input.held.has('block')
-            ? aimAction
-            : noActions,
-        pressed: noActions,
-      },
-      { bladeBusy: false, aimInScale: this.aimDefinition?.aimInScale },
-    );
   }
 
   /** Widok FPP dostaje bieżącą broń i jej ciepło przez zdarzenia (jak w arenie). */
@@ -610,10 +727,12 @@ export class WeaponsTest implements Scene {
     }
     this.lights.sync();
     this.projectileRenderer.render(alpha);
+    this.flyingBlade.render(this.blade.view(), alpha, this.ctx.tuning);
     if (camera) {
       camera.updateMatrixWorld();
       this.fppView.place(camera.matrixWorld, frameDt, {
-        held: 'gun',
+        held: this.aimPreview.view(),
+        blade: this.blade.view(),
         horizontalSpeed: Math.hypot(current.velocity.x, current.velocity.z),
         aim: this.aimPreview.aim,
       });
@@ -674,6 +793,10 @@ export class WeaponsTest implements Scene {
     this.hud?.remove();
     this.aimGuide?.remove();
     this.aimPreview.dispose();
+    this.blade.dispose();
+    this.flyingBlade.dispose();
+    this.powers.reset();
+    this.energy.dispose();
     this.beamRenderer.dispose();
     this.explosionRenderer.dispose();
     this.statuses.dispose();

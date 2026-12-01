@@ -9,11 +9,13 @@ import { PlasmaBlade } from '../combat/melee/plasmaBlade';
 import { plasmaBladeDefinition } from '../combat/melee/bladeSchema';
 import { queryBladeArc, queryBladeSpin } from '../combat/melee/bladeQueries';
 import { FppBlade } from '../render/fppBlade';
+import { FlyingBlade } from '../render/flyingBlade';
 import bossText from '../data/ui/bossTest.pl.json';
 import hudText from '../data/ui/hud.pl.json';
 import { ProjectileRenderer } from '../render/projectileRenderer';
 import { DamageSystem, Health, Hurtboxes } from '../combat/damage';
 import { statusDefinitions, StatusSystem } from '../combat/status';
+import { sceneCores } from '../progression/coreEquipment';
 import type { GameContext } from '../core/context';
 import type { EntityId } from '../core/events';
 import type { Vec3 } from '../core/math';
@@ -119,6 +121,7 @@ export class AiTest implements Scene {
   private powers?: PowerSlots;
   private blade?: PlasmaBlade;
   private bladeView?: FppBlade;
+  private flyingBlade?: FlyingBlade;
   private barrierRenderer?: BarrierRenderer;
   private statusVfx!: StatusVfx;
   private statusView!: StatusVfxRenderer;
@@ -249,6 +252,8 @@ export class AiTest implements Scene {
           this.projectiles.addInterceptor(this.blade.interceptProjectile),
         );
         this.bladeView = new FppBlade();
+        this.flyingBlade = new FlyingBlade();
+        this.root.add(this.flyingBlade.root);
         this.root.add(this.bladeView.root);
         void this.bladeView.load(this.loadModels);
       }
@@ -283,6 +288,7 @@ export class AiTest implements Scene {
           }),
         ),
       );
+      sceneCores(ctx).bind(this.blade, this.powers);
       this.barrierRenderer = new BarrierRenderer(ctx.tuning);
       this.root.add(this.barrierRenderer.root);
     }
@@ -854,6 +860,7 @@ export class AiTest implements Scene {
     if (this.blade && this.bladeView) {
       camera.updateMatrixWorld();
       this.bladeView.place(camera.matrixWorld, this.blade.view(), frameDt);
+      this.flyingBlade?.render(this.blade.view(), alpha, this.ctx.tuning);
     }
     const barriers = [this.powers?.get(0), this.powers?.get(1)].filter(
       (power): power is BarrierPower => power instanceof BarrierPower,
@@ -899,6 +906,7 @@ export class AiTest implements Scene {
     this.disposed = true;
     this.blade?.dispose();
     this.bladeView?.dispose();
+    this.flyingBlade?.dispose();
     this.powers?.reset();
     this.energy?.dispose();
     this.barrierRenderer?.dispose();

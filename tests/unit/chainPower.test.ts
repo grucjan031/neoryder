@@ -4,6 +4,7 @@ import { Scene as ThreeScene } from 'three';
 import { DamageSystem, Health } from '../../src/combat/damage';
 import { ChainPower } from '../../src/combat/powers/chain';
 import { PlayerEnergy } from '../../src/combat/powers/energy';
+import { PowerSlots } from '../../src/combat/powers/slots';
 import type { PowerDeps, PowerInput } from '../../src/combat/powers/power';
 import type { PushTarget } from '../../src/combat/powers/push';
 import {
@@ -96,6 +97,30 @@ describe('Błyskawica (chain) — dane i rejestr', () => {
 });
 
 describe('Błyskawica — wybór pierwszego celu, przeskoki i obrażenia', () => {
+  it.each([true, false])(
+    'wyładowanie zwraca energię tylko za ostatni stos nałożony mocą (moc: %s)',
+    (powerFinishes) => {
+      const c = setup();
+      const slots = new PowerSlots([c.chain]);
+      slots.setCore('feedbackLoop');
+      const target = c.targets[0]!.id;
+      const neighbour = c.targets[1]!.id;
+      c.damage.register(neighbour, new Health(() => 4));
+      const status = { id: 'overload', durationS: 4 };
+      c.statuses.apply(target, status, c.deps.owner, 'chain');
+      c.statuses.apply(target, status, c.deps.owner, 'chain');
+      c.energy.set(10);
+      c.damage.deal(target, {
+        amount: 1,
+        source: c.deps.owner,
+        tags: powerFinishes ? ['#power'] : ['#gun'],
+        powerId: powerFinishes ? 'chain' : undefined,
+        statuses: [status],
+      });
+      expect(c.damage.health(neighbour)?.dead).toBe(true);
+      expect(c.energy.current).toBe(powerFinishes ? 15 : 10);
+    },
+  );
   it('wybiera cel o najmniejszym kącie do osi celowania (remis: bliższy), pomija cele poza stożkiem i zasięgiem', () => {
     const c = setup([
       { x: 4, y: 1, z: -3 }, // poza stożkiem 20°
