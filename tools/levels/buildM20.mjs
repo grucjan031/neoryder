@@ -269,7 +269,7 @@ const objectives = [
     kind: 'defend',
     label: 'Utrzymaj połączenie',
     position: p,
-    durationS: 35,
+    durationS: 28,
     waves: [{ atProgress: 0.8, wave: 'm20Desant' }],
     radiusM: 4,
     suppressPowers: true,
@@ -428,7 +428,7 @@ function lines(start, end) {
       ),
   ].map(([, speaker, text]) => ({
     speaker: speaker.toLowerCase(),
-    text: text.trim().replace(/^\*\(.*?\)\* /, ''),
+    text: text.trim().replace(/^([*_])\(.*?\)\1 /, ''),
   }));
 }
 const radio = lines('### W trakcie misji', '### Po misji');
@@ -438,7 +438,7 @@ level.terminalMessage = {
   position: v(-21, 2.4, -3.7),
   yawDeg: 0,
   color: white,
-  text: script.match(/komunikat Sarneckiego\):\*\* \*(.*?)\*/)[1],
+  text: script.match(/komunikat Sarneckiego\):\*\* ([_*])(.*?)\1/)[2],
 };
 files.set('missions/' + id, {
   id,

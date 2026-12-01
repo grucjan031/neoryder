@@ -50,7 +50,7 @@
       "kind": "defend",
       "label": "Utrzymaj połączenie",
       "position": { "x": 0, "y": 0, "z": 0 },
-      "durationS": 35,
+      "durationS": 28,
       "waves": [{ "atProgress": 0.8, "wave": "m20Desant" }],
       "radiusM": 4,
       "suppressPowers": true
@@ -79,7 +79,7 @@
     },
     {
       "speaker": "bajt",
-      "text": "Kiedy wepniesz nośnik, potrzebuję około trzydziestu pięciu sekund czystego łącza, żeby przepchnąć kod Wolan do rdzenia. Jak siądzie na nim dron-haker albo stracisz zasięg przy konsoli, transfer stanie w miejscu."
+      "text": "Kiedy wepniesz nośnik, potrzebuję dwudziestu ośmiu sekund czystego łącza, żeby przepchnąć kod Wolan do rdzenia. Jak siądzie na nim dron-haker albo stracisz zasięg przy konsoli, transfer stanie w miejscu."
     },
     {
       "speaker": "tymon",

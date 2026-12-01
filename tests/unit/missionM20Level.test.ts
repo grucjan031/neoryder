@@ -184,7 +184,7 @@ it('sprawdza materiały brył i emisję anten oraz zgodność dialogów ze scena
     ...script.matchAll(/^\*\*(\p{L}+)(?: \([^\n]*?\))?:\*\* (.+)$/gmu),
   ].map(([, speaker, line]) => ({
     speaker: speaker!.toLowerCase(),
-    text: line!.trim().replace(/^\*\(.*?\)\* /, ''),
+    text: line!.trim().replace(/^([*_])\(.*?\)\1 /, ''),
   }));
   expect([
     ...mission.briefing,
