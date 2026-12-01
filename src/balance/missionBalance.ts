@@ -1,6 +1,9 @@
 import { tuning } from '../core/tuning';
 import player from '../data/scenes/roomPlayer.json';
+import blaster from '../data/weapons/blaster.json';
+import chain from '../data/powers/chain.json';
 import type { EnemyDefinition } from '../enemies/enemySchema';
+import { loadoutDefinitions } from '../progression/loadout';
 import { insideLevelZone } from '../world/levelRuntime';
 import { levelDefinitions, levelWaves } from '../world/levels';
 import { missionCatalog } from '../world/missionCatalog';
@@ -47,13 +50,39 @@ export function attackDps(e: EnemyDefinition): number {
 }
 
 const mean = (values: number[]) =>
-  values.reduce((sum, n) => sum + n, 0) / values.length;
+  values.length ? values.reduce((sum, n) => sum + n, 0) / values.length : 0;
+
+interface EncounterRules {
+  rateScale?: (enemy: string) => number;
+  suppressed?: boolean;
+}
+
+function fallbackTtk(
+  balance: BalanceResult,
+  enemy: string,
+  pack: boolean,
+  blade: number,
+) {
+  const loadout = loadoutDefinitions.get('resonance')!;
+  const boss = balance.bosses.some((e) => e.id === enemy);
+  const index = (boss ? balance.bosses : balance.enemies).findIndex(
+    (e) => e.id === enemy,
+  );
+  const key = boss ? 'bossResults' : pack ? 'packResults' : 'results';
+  return Math.min(
+    blade,
+    ...loadout.weapons.map(
+      (id) => balance.attacks.find((a) => a.id === id)![key][index]!.ttkS,
+    ),
+  );
+}
 
 export function measureWave(
   wave: WavesDefinition,
   levelLimit: number,
   balance: BalanceResult,
   settings = reportSettings,
+  rules: EncounterRules = {},
 ) {
   const limit = Math.min(wave.maxAlive, levelLimit, tuning.level.maxAlive);
   const times = [0, 0, 0];
@@ -72,7 +101,8 @@ export function measureWave(
     for (const [enemy, count] of counts) {
       const e = enemyDefinitions.get(enemy)!;
       health += count * e.maxHealth;
-      const rate = attackDps(e) * settings.accuracy;
+      const rate =
+        attackDps(e) * settings.accuracy * (rules.rateScale?.(enemy) ?? 1);
       if (rate > highestDps) {
         highestDps = rate;
         priority = enemy;
@@ -82,8 +112,16 @@ export function measureWave(
         (row) => row.enemy === enemy,
       )!.ttkS;
       const pack = balance.paths.find((row) => row.enemy === enemy)?.ttkS;
-      for (const [i, first] of single.entries()) {
-        const next = pack ? (pack[i]! - first) / (PACK_SIZE - 1) : first;
+      for (const [i, singleTime] of single.entries()) {
+        const fallback = i === 1 && rules.suppressed;
+        const first = fallback
+          ? fallbackTtk(balance, enemy, false, single[0]!)
+          : singleTime;
+        const packTime =
+          pack &&
+          (fallback ? fallbackTtk(balance, enemy, true, pack[0]!) : pack[i]!);
+        const next =
+          packTime !== undefined ? (packTime - first) / (PACK_SIZE - 1) : first;
         duration[i]! += first + (count - 1) * next + count * settings.approachS;
       }
     }
@@ -118,15 +156,7 @@ export function analyzeAct(
   selection?: ReadonlySet<string>,
 ) {
   return [...missionCatalog.values()]
-    .filter((m) =>
-      selection
-        ? selection.has(m.id)
-        : m.act === 1 ||
-          (m.act === 2 &&
-            levelDefinitions
-              .get(m.level ?? '')
-              ?.encounters.some((e) => e.after?.kind === 'alarm')),
-    )
+    .filter((m) => !selection || selection.has(m.id))
     .sort((a, b) => a.number - b.number)
     .map((m) => {
       const level = levelDefinitions.get(m.level!)!;
@@ -182,29 +212,116 @@ export function analyzeAct(
                   : 'strefa';
           const wave = levelWaves.get(e.wave)!;
           const limit = level.maxAlive ?? tuning.level.maxAlive;
-          const measured = measureWave(wave, limit, balance, settings);
+          const end = m.objectives.find(
+            (o) => o.id === (e.repeatUntil ?? e.untilObjective),
+          );
+          const suppressed = !!(
+            (e.repeatUntil && end?.suppressPowers) ||
+            objective?.suppressPowers
+          );
+          const chorus = e.chorus;
+          const duty = chorus
+            ? (chorus.windowS ?? tuning.missions.chorus.windowS) /
+              (chorus.periodS ?? tuning.missions.chorus.periodS)
+            : 1;
+          const members = chorus?.members ?? [
+            'assaulter',
+            'shielder',
+            'gunner',
+            'executor',
+          ];
+          const rules = {
+            suppressed,
+            rateScale: (id: string) =>
+              id === 'hacker' && e.hackerTarget
+                ? 0
+                : members.includes(id)
+                  ? duty
+                  : 1,
+          };
+          const measure = (w: WavesDefinition) =>
+            measureWave(w, limit, balance, settings, rules);
+          const measured = measure(wave);
+          const ungated = chorus
+            ? measureWave(wave, limit, balance, settings, {
+                ...rules,
+                rateScale: (id) => (id === 'hacker' && e.hackerTarget ? 0 : 1),
+              }).percent
+            : measured.percent;
+          const clearTimes = measured.times.slice();
+          const unrestrictedPowerS = suppressed
+            ? measureWave(wave, limit, balance, settings).times[1]
+            : undefined;
           const clock = m.countdown;
-          if (e.repeatUntil && clock?.completeOnExpiry === e.repeatUntil) {
+          const defenseS =
+            e.repeatUntil && clock?.completeOnExpiry === e.repeatUntil
+              ? clock.limitS
+              : end?.kind === 'defend'
+                ? end.durationS
+                : undefined;
+          if (e.repeatUntil && defenseS === undefined)
+            throw new Error(`Brak czasu obrony: ${m.id}/${e.id}`);
+          let shorter: { duration: number; percent: number } | undefined;
+          if (defenseS !== undefined && (e.repeatUntil || !level.chorusCore)) {
             // Ekspozycja w oknie przetrwania: po pierwszych grupach pozostały czas zajmuje ostatni skład.
             const turns = wave.waves.map((turn) =>
-              measureWave({ ...wave, waves: [turn] }, limit, balance, settings),
+              measure({ ...wave, waves: [turn] }),
             );
-            measured.pressure = measured.times.map((_, path) => {
-              let remaining = Math.max(0, clock.limitS - wave.firstBreakS);
-              let pressure = 0;
-              for (const [index, turn] of turns.entries()) {
-                const duration = turn.times[path]!;
-                const exposure =
-                  index === turns.length - 1
-                    ? remaining
-                    : Math.min(remaining, duration);
-                pressure += (turn.pressure[path]! * exposure) / duration;
-                remaining -= exposure;
-              }
-              return pressure;
-            });
+            const exposureAt = (seconds: number) =>
+              clearTimes.map((_, path) => {
+                let remaining = Math.max(0, seconds - wave.firstBreakS);
+                let pressure = 0;
+                for (const [index, turn] of turns.entries()) {
+                  const duration = turn.times[path]!;
+                  const exposure =
+                    e.repeatUntil && index === turns.length - 1
+                      ? remaining
+                      : Math.min(remaining, duration);
+                  pressure += (turn.pressure[path]! * exposure) / duration;
+                  remaining -= exposure;
+                }
+                return pressure;
+              });
+            measured.pressure = exposureAt(defenseS);
+            if (e.repeatUntil) {
+              const duration = Math.round(defenseS * 0.8);
+              shorter = { duration, percent: mean(exposureAt(duration)) };
+            }
+            measured.times = measured.times.map((t) =>
+              e.repeatUntil ? defenseS : Math.min(t, defenseS),
+            );
           }
+          // Desant może przeżyć transfer. Pozostałą część składu zwalczamy już po wyłączeniu Chóru.
+          const overlapS =
+            objective?.kind === 'defend' &&
+            suppressed &&
+            threshold !== undefined
+              ? objective.durationS * (1 - threshold)
+              : undefined;
+          if (overlapS !== undefined) {
+            const after = measureWave(wave, limit, balance, settings);
+            measured.times = clearTimes.map(
+              (t, i) =>
+                Math.min(t, overlapS) +
+                Math.max(0, 1 - overlapS / t) * after.times[i]!,
+            );
+            measured.pressure = clearTimes.map(
+              (t, i) =>
+                Math.min(1, overlapS / t) * measured.pressure[i]! +
+                Math.max(0, 1 - overlapS / t) * after.pressure[i]!,
+            );
+          }
+          measured.seconds = mean(measured.times);
+          measured.percent = mean(measured.pressure);
           return {
+            duty,
+            clearTimes,
+            defenseS,
+            overlapS,
+            suppressed,
+            unrestrictedPowerS,
+            shorter,
+            ungated,
             id: e.id,
             wave: e.wave,
             section,
@@ -280,6 +397,16 @@ export function analyzeAct(
           };
         });
       return {
+        act: m.act,
+        number: m.number,
+        peaceful: level.sections
+          .filter(
+            (s) =>
+              level.chorusCore &&
+              insideLevelZone(level.chorusCore.office.position, s.zone),
+          )
+          .map((s) => s.id),
+        escortNpc: level.escort,
         id: m.id,
         title: m.title,
         rows,
@@ -295,6 +422,65 @@ type Mission = ReturnType<typeof analyzeAct>[number];
 const format = (v: number) => v.toFixed(1).replace('.', ',');
 const triple = (v: number[]) => v.map(format).join(' / ');
 const paths = ['Ostrze', 'Moc', 'Strzelec'];
+
+function finalActNotes(act: Mission[]) {
+  const mission = (n: number) => act.find((m) => m.number === n);
+  const m14 = mission(14),
+    m15 = mission(15),
+    m17 = mission(17),
+    m18 = mission(18),
+    m20 = mission(20);
+  if (!m14 || !m15 || !m17 || !m18 || !m20) return [];
+  const second = mean(act.filter((m) => m.act === 2).map((m) => m.percent));
+  const comparison = (p: number) =>
+    `${format(p / m14.percent)}× M14 i ${format(p / second)}× średniej aktu II`;
+  const surge = m15.rows.find((r) => r.id === 'napor')!;
+  const stairs = m15.rows.find((r) => r.id === 'wylom')!;
+  const port = m20.rows.find((r) => r.id === 'port')!;
+  const landing = m20.rows.find((r) => r.id === 'desant')!;
+  const rails = m20.rows.find((r) => r.id === 'szyny')!;
+  const overlap = landing.times.map(
+    (t, i) =>
+      port.pressure[i]! +
+      (Math.min(t, landing.overlapS!) * landing.peakDps * 100) /
+        player.maxHealth,
+  );
+  const core = tuning.missions.cisza;
+  const unitRate = rails.peakDps / rails.peak;
+  const before = mean(m18.rows.map((r) => r.ungated));
+  return [
+    '',
+    '## Akt III (M15–M20)',
+    '',
+    `Punkt odniesienia to średnia utrata HP na starcie, uśredniona po trzech ścieżkach. M14 (już akt III w katalogu) daje ${format(m14.percent)}%, a średnia siedmiu misji aktu II (M07–M13, równa waga misji) wynosi ${format(second)}%.`,
+    '',
+    `**M15 — schody i zastawka.** Schody wymagają ${stairs.defenseS} s obrony, lecz skończona fala wyczerpuje się po ${triple(stairs.times)} s przy stracie ${triple(stairs.pressure)}% HP. Przy zastawce natarcie powtarza ostatnią turę do upływu ${surge.defenseS} s. Kosztuje ${triple(surge.pressure)}% HP (${comparison(surge.percent)}). To pierwszy kandydat do próby bez god. Powódź narasta przez ${tuning.missions.flood.riseS} s po otwarciu zastawki.`,
+    '',
+    `**M18 — rytm Chóru.** Uczestnik taktu może zacząć atak tak, by trafić w okno. Model mnoży jego średni DPS przez ${format(100 * m18.rows[0]!.duty)}%. Niezsynchronizowani zachowują pełny DPS. Przy identycznych składach średnia misji zmienia się z ${format(before)}% bez bramki do ${format(m18.percent)}% z bramką (${comparison(m18.percent)}). M17 osiąga ${format(m17.percent)}% — ${m18.percent <= m17.percent ? 'M18 pozostaje poniżej M17' : 'M18 przekracza M17'}. Pojedyncza zsynchronizowana salwa może nadal trafić kilkoma atakami naraz.`,
+    '',
+    `**M20 — transfer.** Przez ${port.defenseS} s Moc używa szybszego z ostrza i podstawowej broni swojego zestawu. Jedna grupa portu zajmuje jej ${format(port.clearTimes[1]!)} s wobec ${format(port.unrestrictedPowerS!)} s z mocami (oba czasy z dojściem). Hakerzy celują w port (${core.portHp} HP). Ciągłe posiłki kosztują gracza ${triple(port.pressure)}% HP. Desant dołącza na ostatnie ${format(landing.overlapS!)} s. Razem w oknie transferu, przy uprzednio zniszczonych wieżyczkach: ${triple(overlap)}% HP (${comparison(mean(overlap))}). Przy pełnej obsadzie powtarzanej fali szybsza likwidacja zmienia liczbę wyczyszczonych grup, a średni DPS trwa do końca zegara.`,
+    '',
+    `**M20 — szyny, rdzeń i biuro.** W fazie 1 rdzeń osłania tarcza. ${rails.peak} wieżyczki dają łącznie ${format(rails.peakDps)} DPS. Jeśli wszystkie przetrwają transfer i utrzymają linię ognia, przez ${port.defenseS} s dołożą do ${format(rails.peakDps * port.defenseS!)} HP obrażeń. W fazie 3 Chór milknie, moce wracają, a rdzeń ma ${core.coreHp} HP. Ocalałe wieżyczki gasną kolejno co ${format(core.turretIntervalS)} s (ostatnia po ${format(rails.peak * core.turretIntervalS)} s). Przy pełnym składzie to jeszcze do ${format((unitRate * core.turretIntervalS * rails.peak * (rails.peak + 1)) / 2)} HP. Faza 4, biuro — bez walki.`,
+    '',
+    `Przy bazowych obrażeniach zniszczenie odsłoniętego rdzenia wymaga ${Math.ceil(core.coreHp / blaster.damage)} celnych trafień blasterem po ${blaster.damage} HP lub ${Math.ceil(core.coreHp / chain.damage)} bezpośrednich trafień Błyskawicą po ${chain.damage} HP. Czas zależy również od chłodzenia broni i dostępnej energii.`,
+    '',
+    '## Propozycje strojenia',
+    '',
+    ...(
+      [
+        [m15, surge, 'countdown.limitS', 'skrócenie najdłuższej ekspozycji'],
+        [
+          m20,
+          port,
+          'durationS celu transfer',
+          'mniej czasu pod ostrzałem bez mocy',
+        ],
+      ] as const
+    ).map(([{ id }, row, field, reason]) => {
+      return `- \`src/data/missions/${id}.json\`, \`${field}\`: ${row.defenseS} → ${row.shorter!.duration} s (−${row.defenseS! - row.shorter!.duration} s). Cel: ${reason}. Powtórne obliczenie dla \`${row.id}\` daje ${format(row.percent)} → ${format(row.shorter!.percent)}% HP, przed ewentualnym nakładaniem innych starć.`;
+    }),
+  ];
+}
 
 function changes(
   previous: { seconds: number; percent: number } | undefined,
@@ -323,9 +509,9 @@ export function renderMissionReport(
   const entries = act.flatMap((m) =>
     m.rows.map((row) => ({ mission: m.id, row })),
   );
-  const ranked = entries
-    .filter(({ row }) => Math.max(...row.pressure) > 60)
-    .sort((a, b) => Math.max(...b.row.pressure) - Math.max(...a.row.pressure));
+  const ranked = [...entries].sort(
+    (a, b) => Math.max(...b.row.pressure) - Math.max(...a.row.pressure),
+  );
   const lines = [
     '# Balans misji — fale i eskorta',
     '',
@@ -333,7 +519,7 @@ export function renderMissionReport(
     '',
     '## Założenia',
     '',
-    `Poziom normalny, bazowe ${player.maxHealth} HP gracza. Kolejność wartości w trójkach: Ostrze / Moc / Strzelec. Symulator z [raportu TTK](balance.md) wybiera dla typu wroga najlepsze combo lub ciężkie cięcie, priorytet mocy albo broń odpowiedniego loadoutu w otwartej przestrzeni. Pierwszy cel kosztuje pojedynczy TTK; każdy kolejny tego typu w tej samej turze kosztuje (TTK paczki − pojedynczy TTK) / ${PACK_SIZE - 1}. Boss korzysta z pojedynczego pomiaru. Dodano ${format(settings.approachS)} s dojścia na każdego wroga. Czasy obejmują wyłącznie czyszczenie.`,
+    `Poziom normalny, bazowe ${player.maxHealth} HP gracza. Kolejność wartości w trójkach: Ostrze / Moc / Strzelec. Symulator z [raportu TTK](balance.md) wybiera dla typu wroga najlepsze combo lub ciężkie cięcie, priorytet mocy albo broń odpowiedniego loadoutu w otwartej przestrzeni. Pierwszy cel kosztuje pojedynczy TTK; każdy kolejny tego typu w tej samej turze kosztuje (TTK paczki − pojedynczy TTK) / ${PACK_SIZE - 1}. Boss korzysta z pojedynczego pomiaru. Dodano ${format(settings.approachS)} s dojścia na każdego wroga. Dla powtarzanych fal czas wyznacza zegar obrony.`,
     '',
     `W każdej turze sumujemy DPS najsilniejszych przeciwników do limitu żywych i mnożymy przez skuteczność ${format(100 * settings.accuracy)}% oraz czas czyszczenia daną ścieżką. Sumujemy obrażenia kolejnych tur. To scenariusz utrzymania pełnej presji aż do ostatniego zabójstwa. Tabela pokazuje szczyt DPS po korekcie celności. Kolumna żywych podaje szczyt / maxAlive fali / maxAlive poziomu; dodatkowy limit globalny wynosi ${tuning.level.maxAlive}.`,
     '',
@@ -341,17 +527,13 @@ export function renderMissionReport(
     '',
     'Środek strefy startowej przypisuje starcie do sekcji. W sekcji zachowujemy kolejność wpisów poziomu. W M01 wybuch masztu przekazuje klucz celu przez RoomScene.reinforceMission. W M03 MissionObjectives przekazuje klucz celu i indeks po przekroczeniu progu obrony. MissionScene uruchamia wpis reinforcementFor o tym kluczu; blokada ponownego startu zapobiega podwójnemu naliczeniu posiłków po sabotażu, także przy aktywacji strefy. Spotkania mogą trwać równolegle.',
     '',
-    '## Dziesięć starć o najwyższej presji',
+    '## Top 15 starć o najwyższej presji',
     '',
-    'Ranking według największego odsetka HP spośród trzech ścieżek. Propozycje dotyczą prób w playteście.',
+    'Ranking według największej przewidywanej utraty HP na jednej ze ścieżek. Pełne zestawienie poniżej wskazuje także skoki ponad dwukrotne i ścieżki przekraczające budżet zdrowia.',
     '',
-    ...ranked.slice(0, 10).map(({ mission, row }, i) => {
+    ...ranked.slice(0, 15).map(({ mission, row }, i) => {
       const percent = Math.max(...row.pressure);
-      const proposal =
-        row.peak < row.waveLimit && row.peak > 1
-          ? `sprawdzić maxAlive ${row.waveLimit} → ${row.peak - 1} (obecny szczyt: ${row.peak})`
-          : `sprawdzić skład fali po usunięciu jednej jednostki typu ${row.priority}`;
-      return `${i + 1}. **${mission} / ${row.id}** (${row.wave}) — ${paths[row.pressure.indexOf(percent)]}, ${format(percent)}% HP; ${proposal}.`;
+      return `${i + 1}. **${mission} / ${row.id}** (${row.wave}) — ${paths[row.pressure.indexOf(percent)]}, ${format(percent)}% HP.`;
     }),
     '',
     '## Starcia w kolejności sekcji',
@@ -373,6 +555,8 @@ export function renderMissionReport(
       );
       previous = r;
     }
+    if (!m.rows.length || m.peaceful.length)
+      lines.push('', `Bez walki — ${m.peaceful.join(', ') || m.title}.`);
   }
   lines.push(
     '',
@@ -387,6 +571,41 @@ export function renderMissionReport(
         `| ${m.id} / ${e.id} | ${e.health} | ${format(e.speed)} | ${format(e.length)} | ${format(e.travelS)} | ${e.stops} | ${e.attackers} | ${format(e.targetedDps)} | ${format(e.reserve)}% | ${lowReserve(e.reserve) ? 'niski zapas' : '—'} |`,
       );
     }
+  for (const m of act) {
+    const npc = m.escortNpc;
+    if (!npc) continue;
+    const t = tuning.prototypes.escort;
+    const distance = Math.hypot(
+      npc.station.x - npc.start.x,
+      npc.station.y - npc.start.y,
+      npc.station.z - npc.start.z,
+    );
+    lines.push(
+      '',
+      `**${m.id} / ${npc.label}** — ${t.maxHealth} HP, marsz ${format(t.speedMps)} m/s. Od startu do celu w linii prostej ${format(distance)} m (${format(distance / t.speedMps)} s marszu). Kryjówki: ${npc.hideSpots.length}.`,
+    );
+    if (levelDefinitions.get(missionCatalog.get(m.id)!.level!)!.chorusRelay)
+      lines.push(
+        '',
+        'Po uwolnieniu Tymona przeciwnicy nie wybierają go jako celu, a filtr obrażeń NPC zeruje trafienia. Celowany DPS 0, zapas 100%.',
+      );
+    else {
+      const station = missionCatalog
+        .get(m.id)!
+        .objectives.find((o) => o.kind === 'defend' && o.withEscort);
+      const guards = m.rows.filter((r) =>
+        r.trigger.startsWith(station?.id + ':'),
+      );
+      const damage = guards.reduce(
+        (sum, r) => sum + (player.maxHealth * r.percent) / 100,
+        0,
+      );
+      lines.push(
+        '',
+        `Przy stanowisku Bajta (${station?.kind === 'defend' ? station.durationS : 0} s) alarm sprowadza ${guards.length} fale. Gdy Bajt jest bliższy każdemu strzelającemu niż gracz, przejęcie całego modelowanego ostrzału daje ${format(damage)} HP obrażeń i ${format(Math.max(0, 100 * (1 - damage / t.maxHealth)))}% zapasu. Bez alarmu te posiłki zadają 0. Podział ognia na trasie zależy od pozycji.`,
+      );
+    }
+  }
   lines.push(
     '',
     `Celowany DPS to najwyższa wśród tur oczekiwana suma DPS sabotażystów. Model uśrednia tasowaną kolejkę spawnów i trzy ścieżki gracza. Na zauważenie zasadzki zakłada ${format(settings.approachS)} s (jeden odcinek dojścia z modelu). Następnie na każdy cel przypada dojście i pojedynczy TTK. Ekspozycja kolejnego celu uwzględnia odstęp spawnów. Przy czystej linii ognia model zakłada trafienie dużego wagonu każdym atakiem. Osłony, prowokacja i przypadkowe trafienia zmieniają rzeczywisty wynik. HUD pokazuje bieżące i maksymalne HP wagonu.`,
@@ -423,22 +642,21 @@ export function renderMissionReport(
     );
   }
   lines.push(
+    ...finalActNotes(act),
     '',
     '## Ograniczenia',
+    '',
+    'Czas starcia oznacza ekspozycję. Dla repeatUntil odejmujemy początkową przerwę od czasu ostrzału, rozliczamy pierwsze składy do ich modelowego TTK, a ostatni utrzymujemy do końca obrony. HP i skład w tabeli opisują jeden przebieg zapisanych tur. Pomijamy opóźnienia uzupełniania składu, ruch w wodzie, alternatywne wejścia i przerwy postępu obrony. Hakerów atakujących terminal lub port uwzględniamy w TTK, a ich ostrzał pomijamy w utracie HP gracza. Reset portu i opóźnienie transferu mogą wydłużyć ekspozycję.',
+    '',
+    'Udział okna w okresie przybliża średni DPS. Gra sprawdza przewidywany moment trafienia po zapowiedzi. Model pomija serie trafień w jednym takcie, skrócenie walki przy ogłuszeniu Tymona oraz opcjonalne spowolnienie finałowego taktu M18 z 2,4 do 3 s (udział okna spada z 14,6% do 11,7%). Dla desantu M20 część grupy pozostałą po transferze szacujemy proporcją niewykorzystanego TTK. Wspólny ostrzał portu i desantu zakłada równoległą ekspozycję. Zajęcie gracza jedną grupą może wydłużyć życie drugiej. Czas niszczenia odsłoniętego rdzenia zależy od trafień, dystansu i wyposażenia. Nie przypisujemy neutralnemu rdzeniowi TTK wroga. Fale szyn liczymy przy aktywacji, a ich przeżycie do transferu przedstawiamy jako osobny wariant.',
+    '',
+    'Dla pieszej eskorty odległość w linii prostej pomija trasę wokół przeszkód, kryjówki, oczekiwanie i sprint. Dla Bajta podajemy scenariusz alarmu przy stanowisku z celnością przyjętą dla gracza. Zapas dla całej trasy zależy od pozycji gracza i NPC. Średnie misji obejmują także opcjonalne alarmy i starcia, które można ominąć.',
     '',
     'Model pomija oczekiwanie na spawny, osłony, tokeny ataku, utratę linii widzenia, podział ognia na sojuszników oraz zmniejszanie się liczby żywych. Zawyża ekspozycję, gdy gracz szybko eliminuje najgroźniejszy cel. Z kolei pominięcie nakładania się spotkań może zaniżyć presję. Celność gracza i warunki trafienia pochodzą z symulatora TTK. Wynik powyżej 100% oznacza wyczerpanie bazowego HP w tym scenariuszu, a nie zmierzone prawdopodobieństwo śmierci.',
     '',
     '## Wynik generatora',
     '',
-    `\`npm run balance:missions\` — liczba misji: ${act.length}, starć: ${entries.length}, eskort: ${act.reduce((sum, m) => sum + m.escorts.length, 0)}. ${ranked.length} starć przekracza 60% HP dla co najmniej jednej ścieżki.`,
-    '',
-    '### Sprawdzenia wersji R4 z 24.11.2026',
-    '',
-    '- `npm run check` — kod 0 po powtórzeniu bez Playwrighta. TypeScript i ESLint przeszły. Vitest: 3887 + 39 = 3926 zaliczonych testów w 319 plikach. Pierwsza próba przy równoległym E2E przekroczyła pięć budżetów w arenaPerf.',
-    '- `vitest run tests/unit/missionBalance.test.ts` — 4/4 testy przeszły, w tym niezależne generowanie tekstu i progi na syntetycznych danych.',
-    '- Próba mutacyjna — test progów wykrył 4/4 podstawień operatorów na granicach 60%, 100%, 25% i ×2.',
-    '- `npm run balance` — bramka otwartej przestrzeni zaliczona. Następnie `git diff --exit-code -- docs/balance.md` zwrócił kod 0.',
-    '- Playwright — 39/133 scenariuszy zaliczonych. Przebieg zatrzymano podczas demoPath, aby powtórzyć pomiary wydajności areny bez obciążenia przeglądarką.',
+    `\`npm run balance:missions\` — liczba misji: ${act.length}, starć: ${entries.length}, eskort: ${act.reduce((sum, m) => sum + m.escorts.length + Number(!!m.escortNpc), 0)}. ${ranked.filter(({ row }) => Math.max(...row.pressure) > 60).length} starć przekracza 60% HP dla co najmniej jednej ścieżki.`,
     '',
   );
   const transmitters = [...missionCatalog.values()].filter((m) =>
@@ -449,7 +667,7 @@ export function renderMissionReport(
       transmitters.flatMap((m) => [...m.requires, m.id]),
     );
     lines.push('## Porównanie aren nadajników z poprzednimi misjami', '');
-    for (const m of analyzeAct(runBalance(), settings, selection)) {
+    for (const m of act.filter((m) => selection.has(m.id))) {
       const objective = missionCatalog
         .get(m.id)!
         .objectives.find((o) => o.kind === 'defend' || o.kind === 'uplink');
@@ -475,11 +693,7 @@ export function renderMissionReport(
   const timed = [...missionCatalog.values()].filter((m) => m.countdown);
   if (timed.length) {
     lines.push('## Misje z oknem procedur', '');
-    for (const m of analyzeAct(
-      runBalance(),
-      settings,
-      new Set(timed.map((m) => m.id)),
-    )) {
+    for (const m of act.filter((row) => timed.some((m) => m.id === row.id))) {
       lines.push(
         '### ' + m.id + ' — ' + m.title,
         '',
@@ -503,10 +717,8 @@ export function renderMissionReport(
     m.objectives.some((o) => o.kind === 'shutdown'),
   );
   if (shutdowns.length) {
-    for (const m of analyzeAct(
-      runBalance(),
-      settings,
-      new Set(shutdowns.map((m) => m.id)),
+    for (const m of act.filter((row) =>
+      shutdowns.some((m) => m.id === row.id),
     )) {
       lines.push('### ' + m.id + ' — ' + m.title, '');
       for (const o of missionCatalog.get(m.id)!.objectives)
@@ -539,10 +751,8 @@ export function renderMissionReport(
   const tabletMissions = [...missionCatalog.values()].filter((m) =>
     m.objectives.some((o) => o.kind === 'pickup' && o.wipeS),
   );
-  for (const m of analyzeAct(
-    runBalance(),
-    settings,
-    new Set(tabletMissions.map((m) => m.id)),
+  for (const m of act.filter((row) =>
+    tabletMissions.some((m) => m.id === row.id),
   )) {
     lines.push('### ' + m.id + ' — ' + m.title, '');
     for (const o of missionCatalog.get(m.id)!.objectives)
@@ -558,10 +768,8 @@ export function renderMissionReport(
     const level = levelDefinitions.get(m.level ?? '');
     return level?.escort || level?.chorusCore;
   });
-  for (const m of analyzeAct(
-    runBalance(),
-    settings,
-    new Set(encounterMissions.map((m) => m.id)),
+  for (const m of act.filter((row) =>
+    encounterMissions.some((m) => m.id === row.id),
   )) {
     lines.push('### ' + m.id + ' — ' + m.title, '');
     for (const row of m.rows)

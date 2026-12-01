@@ -16,19 +16,18 @@ const act = analyzeAct(balance);
 
 describe('raport balansu misji', () => {
   it('odwzorowuje każde spotkanie poziomu raz, w kolejności sekcji', () => {
-    expect(act.map((m) => m.id.slice(0, 3))).toEqual([
-      'm01',
-      'm02',
-      'm03',
-      'm04',
-      'm05',
-      'm06',
-      'm07',
-    ]);
+    expect(act.map((m) => m.number)).toEqual(
+      Array.from({ length: 20 }, (_, i) => i + 1),
+    );
+    expect(act.map((m) => m.id)).toEqual(
+      [...missionCatalog.values()]
+        .sort((a, b) => a.number - b.number)
+        .map((m) => m.id),
+    );
     for (const mission of act) {
       const definition = missionCatalog.get(mission.id)!;
       const level = levelDefinitions.get(definition.level!)!;
-      expect(mission.rows.length).toBeGreaterThan(0);
+      expect(mission.rows.length + mission.peaceful.length).toBeGreaterThan(0);
       expect(mission.rows.map((r) => r.id).sort()).toEqual(
         level.encounters.map((e) => e.id).sort(),
       );
@@ -67,6 +66,36 @@ describe('raport balansu misji', () => {
         .filter((r) => r.trigger.startsWith('wybuch '))
         .map((r) => r.id),
     ).toEqual(['reinforce-mast-1', 'reinforce-mast-2', 'reinforce-mast-3']);
+  });
+
+  it('wiąże ekspozycję z czasem celu i aktualizuje średnią krzywej', () => {
+    const surge = act[14]!.rows.find((r) => r.id === 'napor')!;
+    expect(surge.times).toEqual([90, 90, 90]);
+    expect(surge.shorter!.percent).toBeLessThan(surge.percent);
+    const port = act[19]!.rows.find((r) => r.id === 'port')!;
+    expect(port.times).toEqual([35, 35, 35]);
+    expect(port.percent).toBeCloseTo(port.peakDps * 35);
+    expect(port.shorter!.percent).toBeCloseTo(port.peakDps * 28);
+    expect(port.clearTimes[1]).not.toBe(port.unrestrictedPowerS);
+    const drops = act[19]!.rows.find((r) => r.id === 'desant')!;
+    expect(drops.suppressed).toBe(true);
+    expect(drops.overlapS).toBeCloseTo(7);
+    expect(act[19]!.peaceful).toContain('biuro');
+    for (const m of act)
+      for (const r of m.rows)
+        expect(r.percent).toBeCloseTo(r.pressure.reduce((a, b) => a + b) / 3);
+  });
+
+  it('ogranicza DPS wyłącznie członkom Chóru i uwzględnia piesze eskorty', () => {
+    const m18 = act[17]!;
+    const circle = m18.rows.find((r) => r.id === 'tymon')!;
+    expect(circle.percent).toBeCloseTo((circle.ungated * 0.35) / 2.4);
+    const mixed = m18.rows.find((r) => r.id === 'wezel')!;
+    expect(mixed.percent).toBeGreaterThan(mixed.ungated * mixed.duty);
+    const passage = m18.rows.find((r) => r.id === 'pasaz')!;
+    expect(passage.percent).toBe(passage.ungated);
+    expect(act[15]!.escortNpc?.id).toBe('bajt');
+    expect(m18.escortNpc?.id).toBe('tymon');
   });
 
   it('rozlicza osobno tury, HP, limit żywych i czas ekspozycji', () => {
