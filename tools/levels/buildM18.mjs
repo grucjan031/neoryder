@@ -307,6 +307,13 @@ function cable(x1, x2, z) {
     v(Math.abs(x2 - x1), 0.05, 0.025),
     '#902827',
   );
+  level.auditIgnore ??= [];
+  level.auditIgnore.push({
+    rule: 'forbiddenColor',
+    path: `displayPanels[${level.displayPanels.length - 1}].color`,
+    reason:
+      'Kabel wrogiego wzmacniacza Chóru. Scenariusz M18, warstwa 5, wymaga czerwonej izolacji.',
+  });
 }
 for (const [i, p] of ampPositions.entries()) {
   if (i === 0) model('fus_junction_box', v(p.x, 0, p.z + 0.85), { scale: 1.1 });

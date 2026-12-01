@@ -223,7 +223,7 @@ block(v(15.22, 2.38, -1.28), v(0.41, 0.17, 0.18), 'rubber', {
 level.displayPanels.push({
   position: v(15.43, 2.38, -1.22),
   size: v(0.035, 0.035, 0.035),
-  color: '#e0262b',
+  color: '#ffb347',
   yaw: 0,
   beaconHz: 0.5,
 });

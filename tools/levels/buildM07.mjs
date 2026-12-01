@@ -234,7 +234,7 @@ decal('puddle2', 12, 2, 4.5, 2.5);
 decal('puddle1', 27, -3, 4, 2);
 decal('oil_stain', 33, 1, 2.5, 2.5);
 decal('manhole', 8, -2, 1.5, 1.5);
-wallDecal('poster_torn1', 0.1, 2.2, 6, 2, 2.8, Math.PI / 2);
+wallDecal('poster_torn1', 0.018, 2.2, 6, 2, 2.8, Math.PI / 2);
 fx('steam', 24, 0, -2.6, 3);
 fx('drip', 12, 7.6, 3, 4);
 fx('drip', 31, 7, -5, 3);
