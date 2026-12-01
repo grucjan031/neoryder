@@ -8432,6 +8432,32 @@
       "rotation": { "x": 0, "y": 0.25, "z": 0 }
     }
   ],
+  "campaignFurniture": [
+    {
+      "size": { "x": 2.08, "y": 1.94, "z": 0.92 },
+      "position": { "x": 15, "y": 6.47, "z": -11.85 },
+      "model": "met_bunk_bed",
+      "material": "metal",
+      "after": "m13-kamerton",
+      "until": "m15-kamienna"
+    },
+    {
+      "size": { "x": 2.08, "y": 1.94, "z": 0.92 },
+      "position": { "x": 18, "y": 6.47, "z": -11.85 },
+      "model": "met_bunk_bed",
+      "material": "metal",
+      "after": "m13-kamerton",
+      "until": "m15-kamienna"
+    },
+    {
+      "size": { "x": 0.84, "y": 0.64, "z": 2 },
+      "position": { "x": 13, "y": 0.32, "z": 20 },
+      "material": "metal",
+      "visible": false,
+      "after": "m04-ladunek-klasy-k",
+      "until": "m15-kamienna"
+    }
+  ],
   "stations": [
     {
       "id": "workshop",
@@ -10016,6 +10042,23 @@
       "position": { "x": 14.2, "y": 1.6, "z": 14.03 },
       "size": { "w": 1.6, "h": 0.9 },
       "yaw": 0
+    },
+    {
+      "kind": "screen",
+      "texture": "screen_news",
+      "position": { "x": 14.2, "y": 1.6, "z": 14.044 },
+      "size": { "w": 1.6, "h": 0.9 },
+      "yaw": 0,
+      "after": "m11-nadajnik",
+      "until": "m16-sala-monitorow"
+    },
+    {
+      "kind": "screen",
+      "texture": "screen_comms",
+      "position": { "x": -10.8, "y": 1.48, "z": -3.27 },
+      "size": { "w": 0.76, "h": 0.46 },
+      "yaw": 3.1416,
+      "after": "m01-maszty"
     },
     {
       "kind": "tiles",
@@ -11770,6 +11813,87 @@
       "yaw": 0,
       "color": "#fff1d6",
       "after": "m20-cisza"
+    },
+    {
+      "text": "OBŁAWY · MAGAZYN 9",
+      "position": { "x": -4, "y": 1.9, "z": -12.68 },
+      "yaw": 0,
+      "size": { "w": 2.4, "h": 0.32 },
+      "color": "#ffae1a",
+      "after": "m02-punkt-kontrolny",
+      "until": "m06-odlewnia"
+    },
+    {
+      "text": "KARTA WIRSKIEJ · DOSTĘP",
+      "position": { "x": 15, "y": 2.32, "z": 14.05 },
+      "yaw": 0,
+      "size": { "w": 2.5, "h": 0.32 },
+      "color": "#6dff4a",
+      "after": "m05-adiutant",
+      "until": "m06-odlewnia"
+    },
+    {
+      "text": "UMOWA TYMONA",
+      "position": { "x": -13, "y": 1.4, "z": -6.03 },
+      "yaw": 3.141592653589793,
+      "size": { "w": 1.25, "h": 0.28 },
+      "color": "#fff1d6",
+      "after": "m07-nocny-dyzur",
+      "until": "m09-brat"
+    },
+    {
+      "text": "MAGAZYN · KLUCZ U SZRONA",
+      "position": { "x": -26.6, "y": 1.95, "z": -12.9 },
+      "yaw": 0,
+      "size": { "w": 1.9, "h": 0.32 },
+      "color": "#ffae1a",
+      "after": "m09-brat",
+      "until": "m15-kamienna"
+    },
+    {
+      "text": "K-0 · KOPIA LOKALNA",
+      "position": { "x": 15, "y": 2.32, "z": 14.05 },
+      "yaw": 0,
+      "size": { "w": 2.5, "h": 0.32 },
+      "color": "#fff1d6",
+      "after": "m10-archiwum",
+      "until": "m11-nadajnik"
+    },
+    {
+      "text": "ORBIS · STOPKLATKA",
+      "position": { "x": 15, "y": 2.32, "z": 14.05 },
+      "yaw": 0,
+      "size": { "w": 2.5, "h": 0.32 },
+      "color": "#ffae1a",
+      "after": "m11-nadajnik",
+      "until": "m16-sala-monitorow"
+    },
+    {
+      "text": "ŚLUZA → TRZY SKRZYDŁA",
+      "position": { "x": -4, "y": 1.9, "z": -12.68 },
+      "yaw": 0,
+      "size": { "w": 2.45, "h": 0.32 },
+      "color": "#6dff4a",
+      "after": "m12-sluza",
+      "until": "m13-kamerton"
+    },
+    {
+      "text": "DYŻURKA · DO ŚWITU",
+      "position": { "x": -10.65, "y": 2.74, "z": 31.92 },
+      "yaw": 3.141592653589793,
+      "size": { "w": 2, "h": 0.32 },
+      "color": "#ffae1a",
+      "after": "m14-palacz",
+      "until": "m15-kamienna"
+    },
+    {
+      "text": "ANTRESOLA · CISZEJ",
+      "position": { "x": -4, "y": 1.9, "z": -12.68 },
+      "yaw": 0,
+      "size": { "w": 2.6, "h": 0.36 },
+      "color": "#fff1d6",
+      "after": "m13-kamerton",
+      "until": "m15-kamienna"
     }
   ],
   "signs": [
@@ -14282,6 +14406,18 @@
       "position": { "x": -22, "y": 0, "z": -12.5 },
       "yaw": 1.1,
       "after": "m15-kamienna"
+    },
+    {
+      "model": "bw_treatment_bed",
+      "position": { "x": 13, "y": 0, "z": 20 },
+      "after": "m04-ladunek-klasy-k",
+      "until": "m15-kamienna"
+    },
+    {
+      "model": "res_bar_stool",
+      "position": { "x": -8.8, "y": 0, "z": 21.8 },
+      "after": "m08-kwarantanna",
+      "until": "m19-pion"
     }
   ],
   "setPieces": [

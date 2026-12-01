@@ -2,6 +2,102 @@
   "talkPrompt": "Porozmawiaj",
   "campaignGuests": [
     {
+      "after": "m04-ladunek-klasy-k",
+      "until": "m08-kwarantanna",
+      "host": "wolan",
+      "npc": {
+        "id": "ida",
+        "position": { "x": 13, "y": 0.64, "z": 20 },
+        "rotationDeg": 0,
+        "accent": "violet",
+        "look": {
+          "shade": 3,
+          "headwear": "none",
+          "torso": "coat",
+          "prop": "none"
+        },
+        "bedRest": true
+      },
+      "text": {
+        "id": "ida",
+        "name": "K-112",
+        "role": "Pacjentka",
+        "lines": ["[Spod koca słychać równy oddech.]"]
+      }
+    },
+    {
+      "after": "m08-kwarantanna",
+      "until": "m19-pion",
+      "host": "wolan",
+      "npc": {
+        "id": "ida",
+        "position": { "x": -8.8, "z": 21.8 },
+        "rotationDeg": 270,
+        "accent": "violet",
+        "look": {
+          "shade": 3,
+          "headwear": "none",
+          "torso": "coat",
+          "prop": "none"
+        },
+        "animation": "Sitting_Idle_Loop",
+        "seat": { "heightM": 0.68, "offset": { "x": 0, "y": -0.48, "z": 0.33 } }
+      },
+      "text": {
+        "id": "ida",
+        "name": "Ida",
+        "role": "Rezonantka",
+        "lines": [
+          "Przy ogniu słyszę drewno. W sali obok mnie też ktoś leżał. Chciałabym pamiętać, jak brzmiał jego głos."
+        ]
+      }
+    },
+    {
+      "after": "m09-brat",
+      "until": "m15-kamienna",
+      "host": "mira",
+      "npc": {
+        "id": "tymon",
+        "position": { "x": -22.8, "z": -14.4 },
+        "rotationDeg": 0,
+        "accent": "blue",
+        "look": { "shade": 4, "torso": "jacket", "headwear": "none" },
+        "animation": "Idle_Loop"
+      },
+      "text": {
+        "id": "tymon",
+        "name": "Tymon",
+        "role": "Brat Miry",
+        "lines": [
+          "Mira? Możesz zostać z drugiej strony. Tylko jeszcze chwilę pogadaj."
+        ]
+      }
+    },
+    {
+      "after": "m13-kamerton",
+      "until": "m15-kamienna",
+      "host": "wolan",
+      "npc": {
+        "id": "ocalala",
+        "position": { "x": 16.5, "y": 5.5, "z": -11.8 },
+        "rotationDeg": 10,
+        "accent": "green",
+        "look": {
+          "shade": 9,
+          "torso": "vest",
+          "headwear": "bandana",
+          "prop": "none"
+        },
+        "animation": "Idle_Loop"
+      },
+      "text": {
+        "id": "ocalala",
+        "name": "Pacjentka z Tarasu",
+        "role": "Uwolniona z kapsuły",
+        "lines": ["Kazali mi zginać palce. Mogę już sama przytrzymać kubek."]
+      }
+    },
+    {
       "after": "m19-pion",
       "host": "wolan",
       "npc": {
@@ -20,7 +116,13 @@
             "position": { "x": -11.25, "y": 0, "z": 22.95 },
             "rotationDeg": 139
           }
-        ]
+        ],
+        "look": {
+          "shade": 3,
+          "headwear": "none",
+          "torso": "coat",
+          "prop": "none"
+        }
       },
       "text": {
         "id": "ida",
@@ -155,6 +257,18 @@
             "Tymon od wczoraj nic nie mówi. Nie wie, czy ma być wściekły za zabrany implant, czy wdzięczny, że znów jest w jednym kawałku.",
             "Nie przyzwyczajaj się."
           ]
+        },
+        {
+          "after": "m07-nocny-dyzur",
+          "lines": [
+            "Patrz na tę ostatnią literę. Od dzieciaka tak zawijał ogonek. Nie muszę porównywać podpisów."
+          ]
+        },
+        {
+          "after": "m09-brat",
+          "lines": [
+            "Przez te drzwi słyszę, kiedy brat przestaje chodzić. Wtedy najtrudniej mi tu wysiedzieć."
+          ]
         }
       ]
     },
@@ -224,6 +338,18 @@
           "after": "m20-cisza",
           "lines": [
             "Wszystkie Akordy w Neo-Rydzie zgasły. Część ludzi w przychodniach jest wściekła, bo stracili sprawność, za którą płacili w ratach; inni po raz pierwszy od miesięcy śpią bez szumu w głowie. Czternastu pacjentów zmarło, zanim wróciło zasilanie. Miejskie zasilanie wraca teraz na normalne tory poza Masztem."
+          ]
+        },
+        {
+          "after": "m04-ladunek-klasy-k",
+          "lines": [
+            "Na obudowie napisali K-112. Podaj mi koc, tu od torów ciągnie prosto na łóżko."
+          ]
+        },
+        {
+          "after": "m13-kamerton",
+          "lines": [
+            "Na antresoli ktoś poprosił, żeby obrócić pryczę. Chciał rano widzieć schody. Pierwsze życzenie od lat i mogłam je spełnić."
           ]
         }
       ]
@@ -297,6 +423,12 @@
             "Kurogane nie upadło, Helixa jutro otworzy inne skrzydło badań, a Orbis za pół roku postawi nowe kable. Ale kamertony z antresoli są wolne i Chór nigdy nie ruszył.",
             "Daj mu czas. Każdy tutaj coś spłacał.",
             "Tablica jest pusta. Pierwszy raz od dwunastu lat."
+          ]
+        },
+        {
+          "after": "m05-adiutant",
+          "lines": [
+            "Poznaję ten czytnik. Dziewięć lat minęło, a człowiek dalej pamięta, którą stroną wsunąć kartę."
           ]
         }
       ]
@@ -386,6 +518,18 @@
           "after": "m20-cisza",
           "lines": [
             "Miasto widziało wszystko na żywo. Żadnego cięcia, żadnego komentarza z offu — tylko puste ekrany z biura na szczycie i wyłączony węzeł. Orbis właśnie odwołał oświadczenie o awarii sieci, bo nikt na Bulwarze już im nie wierzy."
+          ]
+        },
+        {
+          "after": "m02-punkt-kontrolny",
+          "lines": [
+            "Jak ten boczny kanał trzaśnie dwa razy, to Nadia. Obiecałem jej osobną diodę, na razie musi wystarczyć moje ucho."
+          ]
+        },
+        {
+          "after": "m10-archiwum",
+          "lines": [
+            "Drugą kopię K-0 trzymam bez kabla. Tym razem do skasowania nazwiska trzeba by przyjść do mnie osobiście."
           ]
         }
       ]
@@ -506,6 +650,14 @@
         "Jak wrócisz z górnych sektorów, daj znać, co mówią na ulicy. Dobry głos w nocy niesie dalej niż najlepsze szyfry Bajta.",
         "W tej dawnej dyspozytorni za korytarzem służbowym zostały jeszcze oryginalne pulpity nastawcze. Przerobiłam je na konsoletę Radia Iskry.",
         "Przez szybę dyspozytorni nie słychać hałasu z hali peronowej, tylko ciche buczenie generatora Igi za ścianą."
+      ],
+      "campaignLines": [
+        {
+          "after": "m11-nadajnik",
+          "lines": [
+            "Puściłam ludziom oryginał. Oddzwoniła jedna kobieta. Pytała, czemu wycięłam komentarz Orbisu."
+          ]
+        }
       ]
     },
     {
@@ -566,7 +718,15 @@
             "Światło mrugnęło trzy razy, jak maszty szły w powietrze. Wiedziałam, że to Niecka, nie ja."
           ]
         }
-      }
+      },
+      "campaignLines": [
+        {
+          "after": "m12-sluza",
+          "lines": [
+            "Osiemnaście sekund zapasu przy śluzie. Dopisałam to na planie. Jak się komuś pomylą rury, niech spojrzy na zegarek."
+          ]
+        }
+      ]
     },
     {
       "id": "marek",
@@ -618,7 +778,21 @@
           "Wyglądasz, jakbyś próbował zatrzymać pociąg własną klatką, Kurierze. Zofia nie pozwala ci jeszcze pić bimbru, więc masz tu przynajmniej czystą wodę.",
           "Po takim zderzeniu z asfaltem nawet mój bimber wydałby ci się łagodny. Dobrze, że nasi wyciągnęli cię w porę — następny kieliszek wypijemy po wygranej."
         ]
-      }
+      },
+      "campaignLines": [
+        {
+          "after": "m08-kwarantanna",
+          "lines": [
+            "Postawiłem drugi stołek przy beczce. Doszła do niego sama. Tomasz ani razu nie wyciągnął ręki, chociaż widziałem, ile go to kosztowało."
+          ]
+        },
+        {
+          "after": "m14-palacz",
+          "lines": [
+            "Miałem zanieść Tomaszowi herbatę za bar. Stoi tu zimna. Nie wiem, co miałbym mu powiedzieć przez drzwi."
+          ]
+        }
+      ]
     },
     {
       "id": "nina",
@@ -1030,6 +1204,426 @@
     }
   ],
   "conversations": [
+    {
+      "id": "druzyna_m20",
+      "after": "m20-cisza",
+      "npcs": ["Nadia (radio)", "Szron (radio)", "mira"],
+      "lines": [
+        {
+          "npc": "Nadia (radio)",
+          "text": "Na Bulwarze pierwszy raz od rana pytają o drogę zamiast o godzinę końca świata."
+        },
+        {
+          "npc": "Szron (radio)",
+          "text": "A ja pierwszy raz nie mam co przypiąć do tablicy."
+        },
+        {
+          "npc": "mira",
+          "text": "To zdejmij kurtkę. Przy ogniu jest miejsce."
+        },
+        {
+          "npc": "Szron (radio)",
+          "text": "Zaraz przyjdę. Chcę jeszcze chwilę popatrzeć na te puste haczyki."
+        }
+      ]
+    },
+    {
+      "id": "druzyna_m19",
+      "after": "m19-pion",
+      "until": "m20-cisza",
+      "npcs": ["Nadia (radio)", "Szron (radio)", "mira"],
+      "lines": [
+        {
+          "npc": "Nadia (radio)",
+          "text": "Platforma stanęła. Przysięgam, jeszcze czuję ją w kolanach."
+        },
+        {
+          "npc": "Szron (radio)",
+          "text": "Moje kolana meldują to samo i domagają się przeniesienia do biura."
+        },
+        {
+          "npc": "mira",
+          "text": "Ida już nie pojedzie. Zanieś jej wodę, ja sprawdzę gniazdo nośnika."
+        }
+      ]
+    },
+    {
+      "id": "druzyna_m18",
+      "after": "m18-strojenie",
+      "until": "m19-pion",
+      "npcs": ["mira", "Szron (radio)", "Nadia (radio)"],
+      "lines": [
+        {
+          "npc": "mira",
+          "text": "Postawiłam mu wodę. Chciałam podtrzymać kubek, kazał mi puścić."
+        },
+        { "npc": "Szron (radio)", "text": "I co?" },
+        { "npc": "mira", "text": "Wypił sam. Potem podyktował kody." },
+        {
+          "npc": "Nadia (radio)",
+          "text": "Sprawdzę mijanki wind, póki pamiętam starą trasę."
+        }
+      ]
+    },
+    {
+      "id": "druzyna_m17",
+      "after": "m17-przerwa-w-dostawie",
+      "until": "m18-strojenie",
+      "npcs": ["Nadia (radio)", "mira", "Szron (radio)"],
+      "lines": [
+        {
+          "npc": "Nadia (radio)",
+          "text": "Na targu ciemno, a ludzie stoją w równych odstępach. Nikt nie szuka latarki."
+        },
+        { "npc": "mira", "text": "W zasięgu przekaźnika jest też mój brat." },
+        {
+          "npc": "Szron (radio)",
+          "text": "Prowadź nas głosem, Nadia. W takim tłumie wolę mieć wolne ręce."
+        }
+      ]
+    },
+    {
+      "id": "druzyna_m16",
+      "after": "m16-sala-monitorow",
+      "until": "m17-przerwa-w-dostawie",
+      "npcs": ["Nadia (radio)", "Szron (radio)", "mira"],
+      "lines": [
+        {
+          "npc": "Nadia (radio)",
+          "text": "Trzy noce. Ten zegar na biurku musi tak świecić?"
+        },
+        { "npc": "Szron (radio)", "text": "Mógłby jeszcze robić kawę." },
+        {
+          "npc": "mira",
+          "text": "Jak odłączymy jedną podstację, dwie przejmą obciążenie."
+        },
+        {
+          "npc": "Szron (radio)",
+          "text": "To zsynchronizujemy zegarki. Żadnego czekania na moją kolej."
+        }
+      ]
+    },
+    {
+      "id": "druzyna_m15",
+      "after": "m15-kamienna",
+      "until": "m16-sala-monitorow",
+      "npcs": ["Nadia (radio)", "mira", "Szron (radio)"],
+      "lines": [
+        {
+          "npc": "Nadia (radio)",
+          "text": "Ludzie z antresoli są u moich. Mam ich policzyć jeszcze raz?"
+        },
+        { "npc": "mira", "text": "Czy wśród nich był ktoś w kurtce Tymona?" },
+        {
+          "npc": "Nadia (radio)",
+          "text": "Nie było. Sprawdzę następne przejście."
+        },
+        {
+          "npc": "Szron (radio)",
+          "text": "Ja przeniosę suche skrzynie. Zostawcie jej radio."
+        }
+      ]
+    },
+    {
+      "id": "druzyna_m14",
+      "after": "m14-palacz",
+      "until": "m15-kamienna",
+      "npcs": ["Szron (radio)", "Nadia (radio)", "mira"],
+      "lines": [
+        {
+          "npc": "Szron (radio)",
+          "text": "Klucz od dyżurki leży przede mną. Ciągle mam ochotę poprosić Tomasza, żeby go przypilnował."
+        },
+        {
+          "npc": "Nadia (radio)",
+          "text": "Przy suwnicy mieli twoją notatkę. Pamiętaj o niej."
+        },
+        {
+          "npc": "Szron (radio)",
+          "text": "Pamiętam. Zmień wartę przy wejściu. Sam tu posiedzę do rana."
+        },
+        {
+          "npc": "mira",
+          "text": "Zapalę światło przy zejściu. Nie chcę po ciemku zgadywać, kto wraca."
+        }
+      ]
+    },
+    {
+      "id": "druzyna_m13",
+      "after": "m13-kamerton",
+      "until": "m14-palacz",
+      "npcs": ["mira", "Nadia (radio)", "Szron (radio)"],
+      "lines": [
+        {
+          "npc": "mira",
+          "text": "Jedna z kobiet poprosiła o buty. Na noszach, ledwo rusza nogą, a już chce buty."
+        },
+        {
+          "npc": "Nadia (radio)",
+          "text": "Jaki numer? Na targu bywam codziennie."
+        },
+        { "npc": "mira", "text": "Spytam, jak się obudzi." },
+        {
+          "npc": "Szron (radio)",
+          "text": "Weź też sznurówki. Rozkaz kapitana, gdyby kto pytał."
+        }
+      ]
+    },
+    {
+      "id": "druzyna_m12",
+      "after": "m12-sluza",
+      "until": "m13-kamerton",
+      "npcs": ["Szron (radio)", "Nadia (radio)", "mira"],
+      "lines": [
+        {
+          "npc": "Szron (radio)",
+          "text": "Przy śluzie obiecałem sobie, że nauczę się pływać."
+        },
+        { "npc": "Nadia (radio)", "text": "Z plecakiem?" },
+        {
+          "npc": "Szron (radio)",
+          "text": "Zacznę bez. Mira, na jutro szykuj nosze, po tych rurach nikt sam nie przejdzie."
+        },
+        {
+          "npc": "mira",
+          "text": "Nosze już mam. Przymierzmy je do tego zakrętu na planie, zanim ktoś na nich położy człowieka."
+        }
+      ]
+    },
+    {
+      "id": "druzyna_m11",
+      "after": "m11-nadajnik",
+      "until": "m12-sluza",
+      "npcs": ["Nadia (radio)", "Szron (radio)", "mira"],
+      "lines": [
+        {
+          "npc": "Nadia (radio)",
+          "text": "W kiosku puścili ten sam błysk trzy razy. Za trzecim ktoś wskazał mnie palcem."
+        },
+        {
+          "npc": "Szron (radio)",
+          "text": "Schowaj przepustkę. Przeczekaj zmianę."
+        },
+        {
+          "npc": "Nadia (radio)",
+          "text": "Już jestem za targiem. Następnym razem wybierzmy cel, którego nie da się przemontować."
+        },
+        {
+          "npc": "mira",
+          "text": "Daj mi znać, kiedy dojdziesz. Tym razem chcę to usłyszeć od ciebie."
+        }
+      ]
+    },
+    {
+      "id": "druzyna_m10",
+      "after": "m10-archiwum",
+      "until": "m11-nadajnik",
+      "npcs": ["Szron (radio)", "Nadia (radio)", "mira"],
+      "lines": [
+        {
+          "npc": "Szron (radio)",
+          "text": "Przez piętnaście lat nikt jej nie spytał, czyj podpis jest na pierwszej stronie."
+        },
+        {
+          "npc": "Nadia (radio)",
+          "text": "Teraz już widziałeś. Co zrobisz z kopią?"
+        },
+        {
+          "npc": "Szron (radio)",
+          "text": "Dam Bajtowi do sprawdzenia. A Helenie przyniosę wyniki Tymona, jak obiecałem."
+        },
+        {
+          "npc": "mira",
+          "text": "Przynieś oba wykresy. Na jednym widać, co się dzieje, kiedy Ida odchodzi od drzwi."
+        }
+      ]
+    },
+    {
+      "id": "druzyna_m09",
+      "after": "m09-brat",
+      "until": "m10-archiwum",
+      "npcs": ["mira", "Szron (radio)", "Nadia (radio)"],
+      "lines": [
+        {
+          "npc": "mira",
+          "text": "Słyszycie? Trzy kroki, obrót, trzy kroki. Tyle ma podłogi mój brat."
+        },
+        {
+          "npc": "Szron (radio)",
+          "text": "Mogę zostać pod drzwiami, jak chcesz odpocząć."
+        },
+        {
+          "npc": "Nadia (radio)",
+          "text": "Mam wolny kanał. Zawołaj, gdyby opaska puściła."
+        },
+        { "npc": "mira", "text": "Zostańcie jeszcze na linii." }
+      ]
+    },
+    {
+      "id": "druzyna_m08",
+      "after": "m08-kwarantanna",
+      "until": "m09-brat",
+      "npcs": ["Nadia (radio)", "mira", "Szron (radio)"],
+      "lines": [
+        {
+          "npc": "Nadia (radio)",
+          "text": "Ostatni z bloku zszedł z windy. Trzymał guzik, żeby nie odjechała pusta."
+        },
+        { "npc": "mira", "text": "Na kogo czekał?" },
+        {
+          "npc": "Nadia (radio)",
+          "text": "Nie spytałam. Otworzę im przejście przez Nieckę."
+        },
+        {
+          "npc": "Szron (radio)",
+          "text": "Dobrze. Dziś żadnych nazwisk na kanale."
+        }
+      ]
+    },
+    {
+      "id": "druzyna_m07",
+      "after": "m07-nocny-dyzur",
+      "until": "m08-kwarantanna",
+      "npcs": ["mira", "Nadia (radio)", "Szron (radio)"],
+      "lines": [
+        {
+          "npc": "mira",
+          "text": "Jedenaście miesięcy. Tyle razy miałam mu powiedzieć, żeby wpadł."
+        },
+        {
+          "npc": "Nadia (radio)",
+          "text": "Mira, podpis w rejestrze to jeszcze nie adres."
+        },
+        { "npc": "mira", "text": "Wiem. Tylko poznaję jego pismo." },
+        {
+          "npc": "Szron (radio)",
+          "text": "Zostaw kopię u siebie. Jak będzie adres, przyjdę osobiście."
+        }
+      ]
+    },
+    {
+      "id": "druzyna_m06",
+      "after": "m06-odlewnia",
+      "until": "m07-nocny-dyzur",
+      "npcs": ["Szron (radio)", "mira", "Nadia (radio)"],
+      "lines": [
+        {
+          "npc": "Szron (radio)",
+          "text": "Możesz już skreślić Huty. Mocniej, żeby z końca peronu było widać."
+        },
+        { "npc": "mira", "text": "Złamałeś mi kredę." },
+        {
+          "npc": "Nadia (radio)",
+          "text": "Zostaw kawałek. Na Bulwarze ktoś ciągle wydaje te implanty. Rano sprawdzę kolejkę."
+        }
+      ]
+    },
+    {
+      "id": "druzyna_m05",
+      "after": "m05-adiutant",
+      "until": "m06-odlewnia",
+      "npcs": ["Nadia (radio)", "Szron (radio)", "mira"],
+      "lines": [
+        { "npc": "Nadia (radio)", "text": "Karta weszła?" },
+        {
+          "npc": "Szron (radio)",
+          "text": "Za pierwszym razem. Kciuk pamięta lepiej, niż bym chciał."
+        },
+        {
+          "npc": "mira",
+          "text": "Możesz mi pokazać dolne wejście, zanim włączą piece?"
+        },
+        {
+          "npc": "Szron (radio)",
+          "text": "Daj ołówek. Zaczniemy od drzwi, które Brandt kazał zaspawać."
+        }
+      ]
+    },
+    {
+      "id": "druzyna_m04",
+      "after": "m04-ladunek-klasy-k",
+      "until": "m05-adiutant",
+      "npcs": ["mira", "Nadia (radio)", "Szron (radio)"],
+      "lines": [
+        {
+          "npc": "mira",
+          "text": "Zmieściła mi dłoń w obu swoich. Tak lekka, a wyrwała drzwi."
+        },
+        {
+          "npc": "Nadia (radio)",
+          "text": "Na Bulwarze pytają o wagon. Ani słowa o kobiecie."
+        },
+        {
+          "npc": "Szron (radio)",
+          "text": "Dobrze. Niech szukają wagonu. Ja dopilnuję, żeby miała tu cicho."
+        }
+      ]
+    },
+    {
+      "id": "druzyna_m03",
+      "after": "m03-list-przewozowy",
+      "until": "m04-ladunek-klasy-k",
+      "npcs": ["Nadia (radio)", "Szron (radio)", "mira"],
+      "lines": [
+        {
+          "npc": "Nadia (radio)",
+          "text": "Sprawdziłam odjazd dwa razy. Ten wagon nigdy nie stoi do rana."
+        },
+        {
+          "npc": "Szron (radio)",
+          "text": "Szkoda. Lubię pociągi, na które nie muszę biec."
+        },
+        {
+          "npc": "mira",
+          "text": "Przynieś mi klucz do zwrotnicy. Tym razem to pociąg poczeka na nas."
+        }
+      ]
+    },
+    {
+      "id": "druzyna_m02",
+      "after": "m02-punkt-kontrolny",
+      "until": "m03-list-przewozowy",
+      "npcs": ["Nadia (radio)", "Szron (radio)", "mira"],
+      "lines": [
+        {
+          "npc": "Nadia (radio)",
+          "text": "Bulwar odbiera. Wciąż mam na rękawie numer z celi."
+        },
+        {
+          "npc": "Szron (radio)",
+          "text": "Zostaw rękaw. Jak będziesz zszywać sama, spóźnisz się na zmianę."
+        },
+        {
+          "npc": "Nadia (radio)",
+          "text": "Spokojnie. W dyspozytorni patrzą na przepustki."
+        },
+        {
+          "npc": "mira",
+          "text": "To sprawdź, kto podpisuje odbiór w Magazynie 9."
+        }
+      ]
+    },
+    {
+      "id": "druzyna_m01",
+      "after": "m01-maszty",
+      "until": "m02-punkt-kontrolny",
+      "npcs": ["mira", "Szron (radio)"],
+      "lines": [
+        {
+          "npc": "mira",
+          "text": "Bajt zdjął z masztu obudowę. Wiesz, jak mały był ten czujnik?"
+        },
+        {
+          "npc": "Szron (radio)",
+          "text": "Na tyle, że przez tydzień chodziłem mu pod nosem."
+        },
+        { "npc": "mira", "text": "Ile takich minąłeś po drodze?" },
+        {
+          "npc": "Szron (radio)",
+          "text": "Rano przejdę trasę z kurierami. Tym razem popatrzymy w górę."
+        }
+      ]
+    },
     {
       "id": "hela_kuba_market",
       "npcs": ["hela", "kuba"],
@@ -1799,5 +2393,6 @@
         }
       ]
     }
-  ]
+  ],
+  "radioVoices": { "Szron (radio)": "mira", "Nadia (radio)": "mira" }
 }

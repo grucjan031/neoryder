@@ -299,6 +299,7 @@ export class HubNpcs {
       const baseYaw = (def.rotationDeg * Math.PI) / 180;
       root.position.copy(npcRootPosition(def));
       root.rotation.y = baseYaw;
+      if (def.bedRest) root.rotation.set(-Math.PI * 0.4, baseYaw, 0, 'YXZ');
       root.scale.setScalar(def.scale ?? 1);
       this.root.add(root);
       const marker = new Mesh(this.markerGeometry, this.markerMaterial);
