@@ -727,6 +727,19 @@ encounter(
   [v(121, 0, 4), v(118, 0, -5)],
   [{ gunner: 1, shielder: 1, sniper: 1 }],
 );
+// Po sygnale przy x=145 obie fale zamykają te same wyjścia z węzła.
+level.auditIgnore = [
+  'encounters[3].deployment.assaulter[0]',
+  'encounters[3].spawnPoints[0]',
+  'encounters[4].spawnPoints[0]',
+].flatMap((path) =>
+  ['spawnTooClose', 'spawnInView'].map((rule) => ({
+    path,
+    rule,
+    reason:
+      'docs/fabula/misje/misja-14-palacz.md, Punkt B: po sygnale oddział wychodzi z czterech stron i blokuje oba wyloty toru. Dowódca wchodzi po pierwszej fali.',
+  })),
+);
 const approaches = [
   v(131, 0, -0.6),
   v(164, 0, 0.6),

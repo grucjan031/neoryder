@@ -95,6 +95,9 @@ describe('raport balansu misji', () => {
     const passage = m18.rows.find((r) => r.id === 'pasaz')!;
     expect(passage.percent).toBe(passage.ungated);
     expect(act[15]!.escortNpc?.id).toBe('bajt');
+    expect(act[15]!.rows.find((r) => r.id === 'wartaPolnocna')?.sectionId).toBe(
+      'przedpole',
+    );
     expect(m18.escortNpc?.id).toBe('tymon');
   });
 

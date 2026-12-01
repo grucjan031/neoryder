@@ -70,11 +70,11 @@
     "noCollisionLargeProp": 1
   },
   "m02-punkt-kontrolny": {
-    "noCollisionLargeProp": 3
+    "noCollisionLargeProp": 2
   },
   "m03-list-przewozowy": {},
   "m04-ladunek-klasy-k": {
-    "noCollisionLargeProp": 34
+    "noCollisionLargeProp": 33
   },
   "m05-adiutant": {},
   "m06-odlewnia": {},
@@ -83,7 +83,7 @@
   },
   "m08-kwarantanna": {},
   "m09-brat": {
-    "noCollisionLargeProp": 13
+    "noCollisionLargeProp": 4
   },
   "m10-archiwum": {
     "noCollisionLargeProp": 3

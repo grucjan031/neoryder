@@ -254,7 +254,7 @@ it('dwa alarmy oddzielnie zamykają grodzie i uruchamiają schronienie', async (
         def.hideSpots.indexOf(spot),
       );
       expect(state().openGates.filter((g) => gates.includes(g))).toEqual([]);
-      const killed = new Set<number>();
+      const killed = new Map<number, string>();
       for (let i = 0; i < 200 && state().inCombat; i++) {
         room['manager'].forEach((enemy) => {
           if (enemy.current.state === 'dead') return;
@@ -263,11 +263,13 @@ it('dwa alarmy oddzielnie zamykają grodzie i uruchamiają schronienie', async (
             amount: 10000,
             tags: ['#gun'],
           });
-          killed.add(enemy.id);
+          killed.set(enemy.id, enemy.definition.id);
         });
         tick();
       }
-      expect(killed.size).toBe(3);
+      const expected = ['assaulter', 'hacker', 'turret'];
+      if (group === 'hala') expected.push('gunner'); // Warta od schodów już patroluje przedpole.
+      expect([...killed.values()].sort()).toEqual(expected.sort());
       expect(state().inCombat).toBe(false);
       expect(state().openGates).toEqual(expect.arrayContaining(gates));
       room.teleportPlayer(spot, 0);

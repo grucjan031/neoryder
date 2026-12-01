@@ -201,7 +201,11 @@ crate(101, 3.5);
 container(120, 10, 'graphite');
 // Suwnica i osłony finału; Egzekutor schodzi po uwolnieniu ostatniej grupy.
 prop('port_gantry_crane', 54, 0, 0, Math.PI / 2);
-for (const z of [-12, 12]) B(54, 1.3, z, 9, 2.6, 1.4, 'metal');
+for (const z of [-12, 12]) {
+  B(54, 1.3, z, 9, 2.6, 1.4, 'metal');
+  for (const x of [51, 57])
+    level.blocks.push({ ...block(x, 9.05, z, 0.9, 13.1, 0.9), visible: false });
+}
 container(71, 10, 'graphite');
 crate(67, 3.5);
 crate(43, -5);
@@ -304,8 +308,8 @@ fight(
   50,
   'm02Pursuit',
   [
-    [75, -3],
-    [75, 3],
+    [95, 12.5],
+    [97, 12.5],
   ],
   { after: objective('cell-3') },
 );

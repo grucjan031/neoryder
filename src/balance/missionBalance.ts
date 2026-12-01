@@ -184,6 +184,12 @@ export function analyzeAct(
                 s.zone,
               ),
             );
+          if (section < 0 && e.stealth?.patrols?.length) {
+            const route = e.stealth.patrols.flatMap((patrol) => patrol.points);
+            section = level.sections.findIndex((s) =>
+              route.every((point) => insideLevelZone(point, s.zone)),
+            );
+          }
           if (section < 0)
             throw new Error(`Starcie poza sekcjami: ${m.id}/${e.id}`);
           const key = e.reinforcementFor;

@@ -117,6 +117,15 @@ for (let x = 2; x < 260; x += 4) {
 }
 for (const x of [36, 62, 104, 156, 178, 220]) {
   decor('rail_signal_gantry', x, 0);
+  if (x === 36)
+    level.auditIgnore = [
+      {
+        rule: 'noCollisionLargeProp',
+        path: `decor[${level.decor.length - 1}]`,
+        reason:
+          'W nastawni obie stopy bramownicy (z = ±11 m) są całkowicie wewnątrz betonowych ścian (|z| = 10–12 m). Nad przejezdnym torem wisi kratownica na wysokości 6,2 m.',
+      },
+    ];
   light(x, 5, 0, '#ffae1a', 24, 20);
 }
 for (const x of [88, 146]) {
@@ -281,6 +290,9 @@ for (const [id, x, length, wave, groups, after] of encounters) {
     id,
     zone: zone(x, length, 28),
     wave,
+    ...(id !== 'executor'
+      ? { saboteurs: { patrol: 1, rogatka: 2, wschodni: 3 }[id] }
+      : {}),
     spawnPoints,
     ...(after ? { after: objective(after) } : {}),
     ...(id === 'executor' ? { bossFor: 'executor' } : {}),

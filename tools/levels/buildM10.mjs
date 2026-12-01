@@ -481,8 +481,8 @@ addEncounter(
   zone(178, 30),
   'm10Transfer',
   [
-    [160, -3],
-    [160, 3],
+    [198.3, -9.9],
+    [198.3, 9.9],
   ],
   { spawnHeightM: 4, reinforcementFor: 'transfer:0' },
 );

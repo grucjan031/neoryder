@@ -279,7 +279,7 @@ for (let index = 0; index < 2; index++)
     spawnPoints: [
       { x: 212, z: -6 },
       { x: 212, z: 6 },
-      { x: 209, z: 0 },
+      { x: 196.5, z: 10.5 },
     ],
   });
 level.spawnPoints = level.encounters.flatMap((item) => item.spawnPoints);

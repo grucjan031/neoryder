@@ -663,7 +663,7 @@ level.encounters.push(
   {
     id: 'pierwsza-zmiana',
     zone: { kind: 'sphere', position: v(TX, 1), radiusM: 9 },
-    wave: 'missionPatrol',
+    wave: 'm03Quay',
     spawnPoints: points([
       [TX - 6, -9.6],
       [TX, -10],
@@ -710,8 +710,8 @@ level.encounters.push(
     zone: hall,
     wave: 'm03Pursuit',
     spawnPoints: points([
-      [HX0 + 3, -5],
-      [HX0 + 3, 5],
+      [TX + 17, -10],
+      [TX + 17, 10],
       [HX0 + 6, -10],
       [HX0 + 6, 10],
     ]),
