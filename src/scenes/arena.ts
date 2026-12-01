@@ -36,8 +36,12 @@ import {
   SAVE_VERSION,
   type EndlessSavePort,
 } from '../core/save';
-import type { EndlessScore } from '../core/endlessSave';
-import { SIM_DT } from '../core/loop';
+import type {
+  BoardResult,
+  EndlessEntry,
+  EndlessScore,
+  ProfileId,
+} from '../core/endlessSave';
 import type { RunRewards } from '../core/metaTypes';
 import { Stats, type StatModifier } from '../core/stats';
 import { DamageSystem, Health, Hurtboxes } from '../combat/damage';
@@ -86,7 +90,12 @@ import { getMaterial } from '../render/materials';
 import { ProjectileRenderer } from '../render/projectileRenderer';
 import { BuildSelect } from '../ui/buildSelect';
 import { Hud } from '../ui/hud';
-import { EndlessScreens, endlessRecordLabel } from '../ui/endlessScreens';
+import {
+  EndlessScreens,
+  endlessRecordLabel,
+  freeplayText,
+  threatLabel,
+} from '../ui/endlessScreens';
 import endlessText from '../data/ui/endless.pl.json';
 import { preserveLiteFx } from '../render/fxMode';
 import { RunInventoryMenu, buildRunInventoryView } from '../ui/runInventory';
@@ -115,7 +124,10 @@ import {
 import type { AllyNavigation } from '../allies/ally';
 import {
   endlessImplantOffers,
-  endlessMutator,
+  endlessMutators,
+  endlessProfiles,
+  endlessEvent,
+  threatTier,
   endlessRewardRooms,
   endlessSpawnModifiers,
   planEndlessWave,
@@ -167,10 +179,11 @@ type ArenaState = 'select' | 'playing' | 'intermission' | 'dead';
 interface EndlessAttempt {
   id: string;
   wave: number;
-  ticks: number;
+  elapsedS: number;
   practice: boolean;
   settlement?: 'saving' | 'saved' | 'error' | 'practice';
   rewards?: RunRewards;
+  result?: BoardResult;
 }
 
 /**
@@ -285,6 +298,22 @@ export class Arena implements Scene {
   private attemptNumber = 0;
   private offers: ImplantDefinition[] = [];
   private preparedWave = 0;
+  private secondMutator?: ArenaMutator;
+  private seed: string | null = null;
+  private get infinite() {
+    return this.id === 'endless' || this.id === 'freeplay';
+  }
+  private get profileId(): ProfileId {
+    return this.id === 'freeplay' ? this.id : 'endless';
+  }
+  private get profile() {
+    return endlessProfiles.get(this.profileId)!;
+  }
+  private get briefing() {
+    return this.id === 'freeplay'
+      ? freeplayText.description
+      : endlessText.briefing;
+  }
 
   /**
    * @param selectBuild F2-17: bez `?loadout=` arena zaczyna od ekranu wyboru buildu
@@ -293,7 +322,7 @@ export class Arena implements Scene {
   constructor(
     private readonly loadModels = true,
     private readonly selectBuild = false,
-    readonly id: 'arena' | typeof ARENA_MUTATORS_SCENE | 'endless' = 'arena',
+    readonly id: 'arena' | typeof ARENA_MUTATORS_SCENE | ProfileId = 'arena',
     private readonly endlessSaveOverride?: EndlessSavePort,
     /** Testy map: bez fal i wrogów. */
     private readonly peaceful = false,
@@ -499,8 +528,18 @@ export class Arena implements Scene {
         },
         threatOrigin: () => this.player.getState().position,
         loadout: this.loadout,
-        totalWaves: this.id === 'endless' ? undefined : waves.waves.length,
-        deathScreen: this.id !== 'endless',
+        totalWaves: this.infinite ? undefined : waves.waves.length,
+        deathScreen: !this.infinite,
+        waveCaption:
+          this.id === 'freeplay'
+            ? (wave) =>
+                [
+                  threatLabel(threatTier(wave, this.profile)!),
+                  endlessEvent(wave, this.profile)?.label,
+                ]
+                  .filter(Boolean)
+                  .join(' · ')
+            : undefined,
         onRetry: () => this.retry(),
         ...(this.selectBuild
           ? { onChangeBuild: () => this.openBuildSelect() }
@@ -651,11 +690,11 @@ export class Arena implements Scene {
       });
     this.buildSelect?.setCompleted(this.completedMissions);
     if (this.squadPicks.length > 0) this.buildSelect?.setSquad(this.squadPicks);
-    if (this.id === 'endless') this.initEndless();
+    if (this.infinite) this.initEndless();
     this.applyMutator();
 
     this.director = new WaveDirector(
-      this.id === 'endless'
+      this.infinite
         ? {
             ...waves,
             get firstBreakS() {
@@ -669,7 +708,7 @@ export class Arena implements Scene {
       {
         spawn: (enemy, position) => this.spawnEnemy(enemy, position),
         playerPosition: () => this.player.getState().position,
-        ...(this.id === 'endless'
+        ...(this.infinite
           ? {
               endlessWave: (wave: number, countScale: number) => {
                 this.prepareEndlessWave(wave);
@@ -678,6 +717,7 @@ export class Arena implements Scene {
                   ctx.rng.fork(`endless:wave:${wave}`),
                   ctx.tuning.endless.spawnIntervalS,
                   countScale * this.squadScale(),
+                  this.profile,
                 );
               },
             }
@@ -723,12 +763,19 @@ export class Arena implements Scene {
       },
     });
     if (typeof document !== 'undefined')
-      this.endlessScreens = new EndlessScreens();
+      this.endlessScreens = new EndlessScreens(
+        this.id === 'freeplay' ? freeplayText.title : undefined,
+      );
+    this.off.push(
+      this.ctx.bus.on('run_started', ({ seed }) => {
+        this.seed = seed;
+      }),
+    );
     this.newEndlessAttempt();
     const briefing = (record: string): void =>
-      this.buildSelect?.setBriefing(`${endlessText.briefing} ${record}`);
+      this.buildSelect?.setBriefing(`${this.briefing} ${record}`);
     briefing('');
-    void this.endlessSave.loadBest().then(
+    void this.endlessSave.loadBest(this.profileId).then(
       (best) => {
         if (this.disposed || this.attempt?.settlement) return;
         this.best = best;
@@ -745,6 +792,7 @@ export class Arena implements Scene {
           wave,
           this.implants!.ids(),
           this.ctx.rng,
+          this.profile,
         );
       }),
     );
@@ -754,8 +802,10 @@ export class Arena implements Scene {
   private prepareEndlessWave(wave: number): void {
     if (this.preparedWave === wave) return;
     this.preparedWave = wave;
-    this.mutator = endlessMutator(wave, this.ctx.rng);
-    this.applyMutator(endlessSpawnModifiers(wave));
+    const [first, second] = endlessMutators(wave, this.ctx.rng, this.profile);
+    this.mutator = first ?? null;
+    this.secondMutator = second;
+    this.applyMutator(endlessSpawnModifiers(wave, this.profile));
   }
 
   private newEndlessAttempt(): void {
@@ -763,7 +813,7 @@ export class Arena implements Scene {
     this.attempt = {
       id: `endless:${this.ctx.rng.getState()}:${Date.now()}:${++this.attemptNumber}`,
       wave: 0,
-      ticks: 0,
+      elapsedS: 0,
       practice: false,
     };
   }
@@ -1171,7 +1221,7 @@ export class Arena implements Scene {
         this.openEndlessIntermission();
         return;
       }
-      if (dt > 0) this.attempt.ticks++;
+      this.attempt.elapsedS += dt;
     }
     // F2-06: gracz, ostrze, moce, broń i energia w czasie gracza (Skupienie), reszta w czasie świata.
     const pdt = this.ctx.feel?.playerDt(dt) ?? dt;
@@ -1400,14 +1450,30 @@ export class Arena implements Scene {
   private async finishEndless(attempt: EndlessAttempt): Promise<void> {
     if (attempt.settlement === 'saving' || attempt.settlement === 'saved')
       return;
-    const score = { wave: attempt.wave, elapsedS: attempt.ticks * SIM_DT };
+    const score: EndlessEntry = {
+      wave: attempt.wave,
+      elapsedS: attempt.elapsedS,
+      threatTier: threatTier(this.preparedWave, this.profile),
+      date: new Date().toISOString(),
+      seed: this.seed,
+      build: {
+        weapons: this.resolved.weapons.map((w) => w.id),
+        powers: this.resolved.powers.map((p) => p.id),
+        blade: this.blade.definition.id,
+      },
+      squad: [...this.squadPicks],
+      mutators: this.activeMutators.map((m) => m.id),
+    };
     const show = (): void => {
       if (this.disposed || this.attempt !== attempt) return;
       this.endlessScreens?.summary(
         score,
-        this.best,
         attempt.settlement === 'saved'
-          ? { status: 'saved', rewards: attempt.rewards }
+          ? {
+              status: 'saved',
+              rewards: attempt.rewards,
+              result: attempt.result,
+            }
           : { status: attempt.settlement! },
         {
           retry: () => this.retry(),
@@ -1429,13 +1495,13 @@ export class Arena implements Scene {
       show();
       return;
     }
-    const roomsCleared = endlessRewardRooms(score.wave);
+    const roomsCleared = endlessRewardRooms(score.wave, this.profile);
     const loadoutId = this.loadout.id;
     const implants = this.implants!.ids();
     attempt.settlement = 'saving';
     show();
     try {
-      const best = await this.endlessSave!.finish(
+      const result = await this.endlessSave!.finish(
         score,
         roomsCleared === 0
           ? undefined
@@ -1469,12 +1535,15 @@ export class Arena implements Scene {
                 meta: meta.serialize(),
               };
             },
+        this.profileId,
       );
-      this.best = best;
+      attempt.result = result;
+      const best = result.board[0]!;
+      this.best = { wave: best.wave, elapsedS: best.elapsedS };
       attempt.settlement = 'saved';
       if (!this.disposed)
         this.buildSelect?.setBriefing(
-          `${endlessText.briefing} ${endlessRecordLabel(best)}`,
+          `${this.briefing} ${endlessRecordLabel(this.best)}`,
         );
     } catch {
       attempt.settlement = 'error';
@@ -1497,6 +1566,7 @@ export class Arena implements Scene {
       this.implants?.clear();
       this.hud?.clearImplants();
       this.mutator = null;
+      this.secondMutator = undefined;
       this.god = false;
       this.playerStats.removeBySource('debug:god');
     }
@@ -1582,19 +1652,27 @@ export class Arena implements Scene {
     return this.allyNav;
   }
 
+  private get activeMutators(): ArenaMutator[] {
+    return this.mutator
+      ? [this.mutator, ...(this.secondMutator ? [this.secondMutator] : [])]
+      : [];
+  }
+
   private applyMutator(spawnModifiers: StatModifier[] = []): void {
     const mutator = this.mutator;
-    if (!mutator && this.id !== 'endless') return;
-    this.player.stats.removeBySource(MUTATOR_SOURCE);
-    this.playerStats.removeBySource(MUTATOR_SOURCE);
-    const effect = mutator?.effect;
-    if (effect) {
+    if (!mutator && !this.infinite) return;
+    for (const id of arenaMutators.keys()) {
+      this.player.stats.removeBySource(`${MUTATOR_SOURCE}:${id}`);
+      this.playerStats.removeBySource(`${MUTATOR_SOURCE}:${id}`);
+    }
+    const active = this.activeMutators;
+    for (const { id, effect } of active) {
       const { stat, value } = effect;
       const modifier: StatModifier = {
         stat,
         value,
         type: stat === 'ammoCapacity' ? 'flat' : 'mult',
-        source: MUTATOR_SOURCE,
+        source: `${MUTATOR_SOURCE}:${id}`,
       };
       if (stat === 'moveSpeed') spawnModifiers.push(modifier);
       else if (stat === 'gravityScale') this.player.stats.add(modifier);
@@ -1602,17 +1680,20 @@ export class Arena implements Scene {
     }
     this.manager.setSpawnModifiers(spawnModifiers);
     this.world.gravity.y = this.player.gravity;
-    this.ammoRemaining =
-      effect?.stat === 'ammoCapacity'
-        ? this.playerStats.get('ammoCapacity')
-        : null;
+    this.ammoRemaining = active.some(
+      ({ effect }) => effect.stat === 'ammoCapacity',
+    )
+      ? this.playerStats.get('ammoCapacity')
+      : null;
     if (this.id === ARENA_MUTATORS_SCENE && mutator)
       this.buildSelect?.setBriefing(`${mutator.name}. ${mutator.description}`);
     this.updateMutatorHud();
   }
 
   private updateMutatorHud(): void {
-    this.hud?.setArenaMutator(this.mutator?.name ?? '', this.ammoRemaining);
+    const labels = this.activeMutators.map((m) => m.name);
+
+    this.hud?.setArenaMutator(labels.join(' · '), this.ammoRemaining);
   }
 
   /** „Jeszcze raz” z HUD (gest użytkownika): reset i wznowienie pętli z przechwyceniem myszy. */
@@ -1936,9 +2017,10 @@ export class Arena implements Scene {
             wave: this.director.wave,
             score: {
               wave: this.attempt.wave,
-              elapsedS: this.attempt.ticks * SIM_DT,
+              elapsedS: this.attempt.elapsedS,
             },
             best: this.best && { ...this.best },
+            mutators: this.activeMutators.map((m) => m.id),
             implants: this.implants!.ids(),
             offers: this.offers.map(({ id }) => id),
             practice: this.attempt.practice,

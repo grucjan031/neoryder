@@ -1,4 +1,7 @@
 import { z } from 'zod';
+import { freeplayUnlocked } from '../../core/endlessSave';
+import { freeplayText, endlessRecordLabel } from '../endlessScreens';
+import endlessText from '../../data/ui/endless.pl.json';
 import { loadSettings, saveSettings } from '../../core/save';
 import { bulwarUnlocked } from '../../world/sectors';
 import type { ModeId } from '../../world/modeSchema';
@@ -333,6 +336,35 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
     });
 
   const modeGrid = group(text.groups.modes);
+  const freeplay = card(
+    'freeplay',
+    freeplayText.title,
+    'run',
+    text.types.mode,
+    () => {
+      const params = new URLSearchParams({ scene: 'freeplay' });
+      const picks = squadPicker.selected();
+      if (picks.length) params.set('squad', squadParam(picks));
+      if (seedInput.value.trim()) params.set('seed', seedInput.value.trim());
+      ctx.navigate(`?${params}`);
+    },
+    freeplayText.description,
+  );
+  freeplay.button.dataset.mode = 'freeplay';
+  freeplay.threat.hidden = true;
+  modeGrid.append(freeplay.button);
+  let record = endlessRecordLabel(null);
+  if (freeplayUnlocked(manager.state.campaign.completed))
+    void ctx.freeplayBest?.().then(
+      (best) => {
+        record = endlessRecordLabel(best);
+        if (!disposed) refresh();
+      },
+      () => {
+        record = endlessText.loadError;
+        if (!disposed) refresh();
+      },
+    );
   const runGrid = group(text.groups.run);
   const selectDefault = (): void => {
     disposeDialogue();
@@ -547,6 +579,10 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
     if (!selectedMode) describe(selectedMission);
     squadPicker.refresh();
     const completed = manager.state.campaign.completed;
+    const available = freeplayUnlocked(completed);
+    freeplay.button.setAttribute('aria-disabled', String(!available));
+    freeplay.button.dataset.state = available ? 'available' : 'locked';
+    freeplay.state.textContent = available ? record : freeplayText.locked;
     const { max, selected } = manager.state.threat;
     const threatName = threatLevels[selected];
     const badge = fill(text.threatBadge, { level: selected });

@@ -2,9 +2,10 @@ import { z } from 'zod';
 import type { Rng } from '../core/rng';
 import type { StatModifier } from '../core/stats';
 import data from '../data/modes/endless.json';
+import freeplayData from '../data/modes/freeplay.json';
 import { enemyRegistry } from '../enemies/registry';
 import { implantDefinitions } from '../progression/implants';
-import { rollArenaMutator } from './arenaMutators';
+import { arenaMutators, rollArenaMutator } from './arenaMutators';
 import type { WavesDefinition } from './waves';
 
 const count = z.int().positive();
@@ -17,6 +18,23 @@ const endlessSchema = z
     roster: z.array(z.strictObject({ fromWave: count, enemy: enemyId })).min(1),
     eliteEveryWaves: count,
     eliteEnemy: enemyId,
+    eliteEnemies: z.array(enemyId).nonempty().optional(),
+    threatTierEveryWaves: count.optional(),
+    stackMutatorsFromWave: count.optional(),
+    events: z
+      .array(
+        z.strictObject({
+          kind: z.enum(['elitePack', 'sniperNest', 'swarm']),
+          label: z.string().min(1),
+          everyWaves: count,
+          offset: z.int().nonnegative(),
+          pool: z.array(enemyId).nonempty().optional(),
+          countScale: z.number().positive().default(1),
+          healthScale: z.number().positive().default(1),
+          eliteCount: count.optional(),
+        }),
+      )
+      .optional(),
     mutatorEveryWaves: count,
     implantEveryWaves: count,
     implantChoices: count,
@@ -37,69 +55,123 @@ const endlessSchema = z
       new Set(roster.map(({ enemy }) => enemy)).size === roster.length,
   );
 
+export type EndlessProfile = z.infer<typeof endlessSchema>;
 export const endless = endlessSchema.parse(data);
+export const endlessProfiles = new Map<'endless' | 'freeplay', EndlessProfile>([
+  ['endless', endless],
+  ['freeplay', endlessSchema.parse(freeplayData)],
+]);
+
+export function endlessEvent(wave: number, profile: EndlessProfile) {
+  return profile.events?.find(
+    ({ everyWaves, offset }) => wave % everyWaves === offset,
+  );
+}
+
+export function threatTier(wave: number, profile: EndlessProfile) {
+  return profile.threatTierEveryWaves
+    ? 1 + Math.floor(Math.max(0, wave - 1) / profile.threatTierEveryWaves)
+    : null;
+}
 
 export function planEndlessWave(
   wave: number,
   rng: Rng,
   spawnIntervalS: number,
   countScale = 1,
+  profile = endless,
 ): WavesDefinition['waves'][number] {
-  const pool = endless.roster.filter(({ fromWave }) => fromWave <= wave);
+  const event = endlessEvent(wave, profile);
+  const pool =
+    event?.pool ??
+    profile.roster
+      .filter(({ fromWave }) => fromWave <= wave)
+      .map(({ enemy }) => enemy);
   const count = Math.min(
-    endless.maxCount,
+    Math.ceil(profile.maxCount * (event?.countScale ?? 1)),
     Math.max(
       1,
       Math.round(
-        (endless.baseCount +
-          Math.floor((wave - 1) / endless.addEnemyEveryWaves)) *
-          countScale,
+        (profile.baseCount +
+          Math.floor((wave - 1) / profile.addEnemyEveryWaves)) *
+          countScale *
+          (event?.countScale ?? 1),
       ),
     ),
   );
   const groups = new Map<string, number>();
   for (let i = 0; i < count; i++) {
-    const { enemy } = rng.pick(pool);
+    const enemy = event?.pool && i < pool.length ? pool[i]! : rng.pick(pool);
     groups.set(enemy, (groups.get(enemy) ?? 0) + 1);
   }
-  if (wave % endless.eliteEveryWaves === 0) groups.set(endless.eliteEnemy, 1);
+  const elites = event
+    ? (event.eliteCount ?? 0)
+    : Number(wave % profile.eliteEveryWaves === 0);
+  for (let i = 0; i < elites; i++) {
+    const enemy = profile.eliteEnemies
+      ? rng.pick(profile.eliteEnemies)
+      : profile.eliteEnemy;
+    groups.set(enemy, (groups.get(enemy) ?? 0) + 1);
+  }
   return {
     spawnIntervalS,
     groups: [...groups].map(([enemy, count]) => ({ enemy, count })),
   };
 }
 
-export function endlessSpawnModifiers(wave: number): StatModifier[] {
+export function endlessSpawnModifiers(
+  wave: number,
+  profile = endless,
+): StatModifier[] {
   const growth = Math.log1p(wave - 1);
   return [
     {
       stat: 'maxHealth',
       type: 'mult',
-      value: 1 + growth * endless.healthGrowth,
+      value:
+        (1 + growth * profile.healthGrowth) *
+        (endlessEvent(wave, profile)?.healthScale ?? 1),
       source: 'endless',
     },
     {
       stat: 'damage',
       type: 'mult',
-      value: 1 + growth * endless.damageGrowth,
+      value: 1 + growth * profile.damageGrowth,
       source: 'endless',
     },
   ];
 }
 
-export function endlessMutator(wave: number, rng: Rng) {
-  const rotation = Math.floor(wave / endless.mutatorEveryWaves);
+export function endlessMutator(wave: number, rng: Rng, profile = endless) {
+  const rotation = Math.floor(wave / profile.mutatorEveryWaves);
   return rotation === 0
     ? null
     : rollArenaMutator(rng.fork(`endless:mutator:${rotation}`));
+}
+
+export function endlessMutators(wave: number, rng: Rng, profile = endless) {
+  const first = endlessMutator(wave, rng, profile);
+  if (!first) return [];
+  if (!profile.stackMutatorsFromWave || wave < profile.stackMutatorsFromWave)
+    return [first];
+  const others = [...arenaMutators.values()].filter(
+    ({ id }) => id !== first.id,
+  );
+  return [
+    first,
+    rng
+      .fork(`freeplay:second:${Math.floor(wave / profile.mutatorEveryWaves)}`)
+      .pick(others),
+  ];
 }
 
 export function endlessImplantOffers(
   wave: number,
   owned: readonly string[],
   rng: Rng,
+  profile = endless,
 ) {
-  if (wave % endless.implantEveryWaves !== 0) return [];
+  if (wave % profile.implantEveryWaves !== 0) return [];
   const available = [...implantDefinitions.values()].filter(
     ({ id }) => !owned.includes(id),
   );
@@ -107,12 +179,12 @@ export function endlessImplantOffers(
   return rng
     .fork(`endless:implants:${wave}`)
     .shuffle(available)
-    .slice(0, endless.implantChoices);
+    .slice(0, profile.implantChoices);
 }
 
-export function endlessRewardRooms(wave: number): number {
+export function endlessRewardRooms(wave: number, profile = endless): number {
   return Math.min(
-    endless.maxRewardRooms,
-    Math.floor(wave / endless.wavesPerRewardRoom),
+    profile.maxRewardRooms,
+    Math.floor(wave / profile.wavesPerRewardRoom),
   );
 }

@@ -2251,12 +2251,17 @@ Materiały bloków Estakady: `gas_station_tiles`, `highway_asphalt_worn`,
   strumieni `Rng` dla numeru fali. Interwały fal są w `tuning.endless`.
   Stacja Areny w kryjówce udostępnia automatycznie linki przekazane przez
   `HubScreenActions.openArenaMutators`, `openDailyChallenge` i `openEndless`.
-- `SaveStore.endless` w obu wbudowanych magazynach udostępnia `loadBest()`
-  oraz `finish(score, updateMeta?)`. Rekord `endless` ma niezależną wersję
-  `endlessVersion: 1`. Wynik `{ wave, elapsedS }` to ukończone fale i czas
+- `SaveStore.endless.loadBoard(profile)` zwraca lokalne top 10. `loadBest(profile?)`
+  zachowuje format `{ wave, elapsedS }`. `finish(score, updateMeta?, profile?)`
+  zapisuje wynik w tabeli wskazanego profilu (domyślnie `endless`). Format v2
+  przenosi rekord v1 do tabeli `endless`. Wynik to ukończone fale i czas
   aktywnej gry. Przy remisie wygrywa krótszy czas. `finish` wybiera rekord
   w transakcji, w której może też zapisać meta zwrócone przez synchroniczne
   `updateMeta`. Callback może zwrócić `null`, aby zachować bieżące meta.
+  Wynik `finish` zawiera `{ board, rank }` z tej samej transakcji. `rank` liczy się od 1
+  i jest `null` poza top 10. Wiersz zawiera falę, czas, poziom zagrożenia, datę ISO,
+  seed, wyposażenie (`weapons`, `powers`, `blade`), drużynę i aktywne mutatory.
+  Wiersz przeniesiony z v1 ma puste listy i `null` dla nieznanych wartości.
   `MetaManager.applyRun` przyjmuje rozliczenie strefy jako ograniczoną
   liczbę jednostek nagrody za pokoje, z kluczem idempotencji próby.
 - `query('endless')` zwraca wynik bieżącej próby, rekord, implanty i dostępne

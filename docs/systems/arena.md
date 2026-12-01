@@ -174,6 +174,20 @@ Kontrola w 30 sekund: `?scene=arena&debug=1` → ekran wyboru, wybierz hybrydę,
 Testy: `arenaBuild.test.ts`, `buildSelect.test.ts`, `waves.test.ts`, `arenaPerf.test.ts`;
 e2e: `buildSelect.spec.ts` (każdy z sześciu buildów startuje arenę).
 
+## Endless i freeplay
+
+Profil `endless` zachowuje pierwotny skład fal, rotację warunków i nagrody.
+Po epilogu M20 tablica misji i poligon otwierają `freeplay` z wyborem ekwipunku i drużyny.
+Fale 1–5 mają poziom zagrożenia I, fale 6–10 poziom II itd.
+Pula obejmuje jednostki Helixy, Rozstrojonych i wieżyczki. Co pięć fal może pojawić się elita.
+W cyklu dwunastu fal trzecia to liczniejszy rój o obniżonym zdrowiu, siódma to snajperzy
+z dronami, a jedenasta to dwie elity z eskortą. Wydarzenie zastępuje zwykły skład fali.
+Od fali 15 działają dwa różne mutatory. Każdy zachowuje własne źródło modyfikatorów.
+
+Po śmierci osobna tabela każdego profilu pokazuje dziesięć najlepszych wyników.
+Liczą się ukończone fale, potem krótszy czas aktywnej gry. Próba treningowa nie trafia do tabeli.
+W debug wybierz `?scene=freeplay&debug=1`, uruchom build i wpisz `endless wave 15`.
+
 ## Otwarte (do playtestu / kolejnych zadań)
 
 - Gracz ma dwa obiekty `Stats`: `PlayerController.stats` (ruch, dash) i statystyki areny

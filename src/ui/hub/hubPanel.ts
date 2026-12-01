@@ -1,4 +1,5 @@
 import type { MissionSave } from '../../core/save';
+import type { EndlessScore } from '../../core/endlessSave';
 import type { MetaManager } from '../../progression/meta';
 import type { ActionBarItem } from '../components/actionBar';
 
@@ -11,6 +12,7 @@ import type { ActionBarItem } from '../components/actionBar';
 export interface HubPanelContext {
   readonly manager: MetaManager;
   readonly missionSave?: MissionSave | null;
+  freeplayBest?(): Promise<EndlessScore | null>;
   /** Zapisuje meta (`saveMetaManager`); rozwiązuje się po zapisie. */
   save(): Promise<void>;
   /** Przejście przez URL (zachowuje `debug=1` po stronie hosta). */

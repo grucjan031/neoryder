@@ -27,7 +27,12 @@ import { loadMusic } from './audio/musicSchema';
 import type { MusicState } from './audio/musicSchema';
 import sfxData from './data/audio/sfx.json';
 import musicData from './data/audio/music.json';
-import { loadSettings, saveSettings } from './core/save';
+import {
+  createIndexedDbSaveStore,
+  loadSettings,
+  saveSettings,
+} from './core/save';
+import { freeplayUnlocked } from './core/endlessSave';
 import { setDifficultyOverride } from './world/difficulty';
 import { applyQuality } from './render/quality';
 import { setRenderWarmUp, warmUpRender } from './render/renderWarmUp';
@@ -142,6 +147,14 @@ async function main(): Promise<void> {
       bootSplash.dismiss();
     }
     return;
+  }
+  if (requested === 'freeplay' && !debug) {
+    const saved = await createIndexedDbSaveStore().loadMeta();
+    if (!freeplayUnlocked(saved?.meta.campaign.completed ?? [])) {
+      params.set('scene', 'hub');
+      location.replace(`?${params}`);
+      return;
+    }
   }
   const sceneId = requested;
   const loadScene = Object.hasOwn(scenes, sceneId)
@@ -393,6 +406,7 @@ async function main(): Promise<void> {
     scene.id === 'mission' ||
     scene.id === 'range' ||
     scene.id === 'endless' ||
+    scene.id === 'freeplay' ||
     (scene.id === 'run' &&
       (scene.query?.('runState') as RunState | undefined)?.loadoutId ===
         'custom');

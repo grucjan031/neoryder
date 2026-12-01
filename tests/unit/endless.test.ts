@@ -17,6 +17,11 @@ import { createStarterMetaState } from '../../src/progression/progressionSchema'
 import { Arena } from '../../src/scenes/arena';
 import { CommandRegistry } from '../../src/ui/debugCommands';
 import {
+  scoreTime,
+  rankLabel,
+  equipmentLabel,
+} from '../../src/ui/endlessScreens';
+import {
   endless,
   endlessImplantOffers,
   endlessMutator,
@@ -32,6 +37,23 @@ const idle: InputSnapshot = {
   released: new Set(),
   lookDelta: { x: 0, y: 0 },
 };
+
+it('formatuje wynik, miejsce i pełną nazwę skróconego ekwipunku', () => {
+  expect([3.9, 59.99, 60, 6125].map(scoreTime)).toEqual([
+    '0:03',
+    '0:59',
+    '1:00',
+    '102:05',
+  ]);
+  expect(rankLabel(3)).toBe('Miejsce 3 z 10');
+  expect(rankLabel(null)).toBe('Poza dziesiątką');
+  expect(equipmentLabel(null).short).toBe('—');
+  const build = { blade: 'plasmaBlade', weapons: ['pistol'], powers: [] };
+  expect(equipmentLabel(build).short).toBe('Ostrze plazmowe · Pistolet');
+  const gear = equipmentLabel({ ...build, weapons: ['pistol', 'rifle'] });
+  expect(gear.short).toMatch(/^.{1,27}…$/);
+  expect(gear.full).toContain('Pistolet · ');
+});
 
 it('skład i mutatory są deterministyczne, a trudność rośnie po nasyceniu kolejki', () => {
   const rng = new Rng('strefa');
@@ -247,10 +269,30 @@ describe('rekord endless: odczyt', () => {
   it('brak rekordu to pusty rekord, a poprawny odczytuje się bez zmian', async () => {
     const store = createMemorySaveStore();
     expect(await store.endless!.loadBest()).toBeNull();
-    expect(decodeEndless(undefined)).toEqual({ status: 'ok', best: null });
+    expect(decodeEndless(undefined).boards).toEqual({
+      endless: [],
+      freeplay: [],
+    });
     expect(
       decodeEndless({ endlessVersion: 1, best: { wave: 3, elapsedS: 10 } }),
-    ).toEqual({ status: 'ok', best: { wave: 3, elapsedS: 10 } });
+    ).toEqual({
+      status: 'ok',
+      boards: {
+        endless: [
+          {
+            wave: 3,
+            elapsedS: 10,
+            date: null,
+            threatTier: null,
+            seed: null,
+            squad: [],
+            mutators: [],
+            build: null,
+          },
+        ],
+        freeplay: [],
+      },
+    });
   });
 
   it('zepsuty rekord jest wykrywany, nowszy osobno', () => {
@@ -259,7 +301,7 @@ describe('rekord endless: odczyt', () => {
     ).toBe('corrupt');
     expect(decodeEndless('x').status).toBe('corrupt');
     expect(
-      decodeEndless({ endlessVersion: 2, best: { wave: 9, elapsedS: 1 } })
+      decodeEndless({ endlessVersion: 3, best: { wave: 9, elapsedS: 1 } })
         .status,
     ).toBe('future');
   });
@@ -282,6 +324,31 @@ function rawPut(name: string, key: string, data: unknown): Promise<void> {
   });
 }
 
+it('pierwszy zapis freeplay przenosi stary rekord endless i zachowuje szczegóły próby', async () => {
+  const name = 'endless-migracja-freeplay';
+  const legacy = { wave: 18, elapsedS: 390 };
+  await rawPut(name, 'endless', { endlessVersion: 1, best: legacy });
+  const port = createIndexedDbSaveStore(name).endless!;
+  const score = {
+    wave: 7,
+    elapsedS: 132,
+    threatTier: 2,
+    date: '2026-12-01T09:00:00.000Z',
+    seed: 'po-finale',
+    build: { weapons: ['carbine'], powers: ['push'], blade: 'plasmaBlade' },
+    squad: ['ida'],
+    mutators: ['darkness'],
+  };
+  expect(await port.finish(score, undefined, 'freeplay')).toEqual({
+    rank: 1,
+    board: [score],
+  });
+  const reopened = createIndexedDbSaveStore(name).endless!;
+  expect(await reopened.loadBoard('freeplay')).toEqual([score]);
+  expect(await reopened.loadBest()).toEqual(legacy);
+  expect(await reopened.loadBoard('endless')).toHaveLength(1);
+});
+
 describe('rekord endless: zepsuty i nowszy w IndexedDB', () => {
   it('loadBest daje pusty rekord i ostrzeżenie, a finish przy nowszym odmawia bez ruszania meta', async () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
@@ -292,7 +359,7 @@ describe('rekord endless: zepsuty i nowszy w IndexedDB', () => {
     expect(warn).toHaveBeenCalledTimes(1);
 
     const futureName = 'test-endless-future';
-    const future = { endlessVersion: 2, best: { wave: 9, elapsedS: 1 } };
+    const future = { endlessVersion: 3, best: { wave: 9, elapsedS: 1 } };
     await rawPut(futureName, 'endless', future);
     const store = createIndexedDbSaveStore(futureName);
     expect(await store.endless!.loadBest()).toBeNull();
@@ -379,6 +446,10 @@ describe('Nieskończona strefa: poprawki przeglądu', () => {
     const before = scene.query('endless');
     for (let i = 0; i < 10; i++) scene.step(0, idle);
     expect(scene.query('endless')).toEqual(before);
+    scene.step(4 * SIM_DT, idle);
+    expect(scene.query('endless')).toMatchObject({
+      score: { elapsedS: 9 * SIM_DT },
+    });
   });
 
   it('ekwipunek nie otwiera się nad oczekującym wyborem implantu', async () => {
