@@ -2098,7 +2098,7 @@
     {
       "position": { "x": 15.43, "y": 2.38, "z": -1.22 },
       "size": { "x": 0.035, "y": 0.035, "z": 0.035 },
-      "color": "#ffb347",
+      "color": "#e0262b",
       "yaw": 0,
       "beaconHz": 0.5
     }
@@ -2446,6 +2446,13 @@
       "size": { "w": 1.6, "h": 0.6 },
       "yaw": 0,
       "tint": "#6dff4a"
+    }
+  ],
+  "auditIgnore": [
+    {
+      "rule": "forbiddenColor",
+      "path": "displayPanels[43].color",
+      "reason": "Dioda kamery Chóru w biurze Sarneckiego: wróg patrzy, czerwień zgodna z ADR 0006."
     }
   ],
   "objectiveOrder": ["obrona", "nosnik", "transfer", "rdzen", "transmisja"],
