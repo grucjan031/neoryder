@@ -1,6 +1,7 @@
 import { it, expect, vi } from 'vitest';
 import {
   Scene,
+  Color,
   Group,
   PerspectiveCamera,
   Matrix4,
@@ -94,7 +95,10 @@ it('waliduje odnogi, budżet i barwy Masztu', () => {
     ),
   ).toBe(true);
   const warning = level.displayPanels!.filter(
-    (p) => !palette.includes(p.color) && p.color !== '#e1e7ee',
+    (p) =>
+      !palette.includes(p.color) &&
+      p.color !== '#e1e7ee' &&
+      p.color !== '#151b23',
   );
   expect(warning).toHaveLength(3);
   for (const p of warning)
@@ -110,6 +114,30 @@ it('waliduje odnogi, budżet i barwy Masztu', () => {
     [],
   );
 });
+it('rysuje tablicę synoptyczną przy dźwigni T-3 światłem słabszym od uchwytu', () => {
+  const lever = level.objectivePositions.tama!;
+  const panels = level.displayPanels!.filter(
+    (p) =>
+      Math.abs(p.position.z - lever.z - 1.34) < 0.05 &&
+      Math.abs(p.position.y - lever.y - 1.5) < 0.5,
+  );
+  expect(panels).toHaveLength(8);
+  expect(panels.find((p) => p.color === '#151b23')).toMatchObject({
+    grid: false,
+    size: { x: 2.42, y: 1.08 },
+  });
+  const diagram = panels.filter((p) => p.grid);
+  expect(diagram.filter((p) => p.color === '#fff1d6')).toHaveLength(4);
+  expect(diagram.filter((p) => p.color === '#ffae1a')).toHaveLength(3);
+  const luminance = ({ r, g, b }: Color) =>
+    0.2126 * r + 0.7152 * g + 0.0722 * b;
+  const grip = luminance(new Color('#ffae1a'));
+  for (const trace of diagram)
+    expect(luminance(new Color(trace.color)) * (trace.gain ?? 1)).toBeLessThan(
+      grip,
+    );
+});
+
 it.each([
   ['huty', 'bulwar', 'tama', 60],
   ['bulwar', 'tama', 'huty', 59],
@@ -486,7 +514,7 @@ it('mieści widok każdej sekcji w budżecie siatek i grup materiałów', async 
   const { scene } = await missionRun(true, world);
   try {
     const gridModels = world.getObjectByName('grid-models');
-    expect(gridModels?.children).toHaveLength(4);
+    expect(gridModels?.children).toHaveLength(7);
     const lamps: MeshBasicMaterial[] = [];
     for (const model of gridModels!.children) {
       const local = new Set<MeshBasicMaterial>();

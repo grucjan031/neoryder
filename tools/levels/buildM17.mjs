@@ -53,12 +53,19 @@ const block = (position, size, material, extra = {}) =>
   });
 const panel = (position, size, color, grid = false, band = 0) =>
   level.displayPanels.push({ position, size, color, grid, band, yaw: 0 });
-function lamp(p, color, grid = true, band = 0) {
+function lamp(
+  p,
+  color,
+  grid = true,
+  band = 0,
+  intensity = grid ? 7 : 3,
+  range = grid ? 10 : 7,
+) {
   level.lights.push({
     position: p,
     color,
-    intensity: grid ? 7 : 3,
-    range: grid ? 10 : 7,
+    intensity,
+    range,
     grid,
     band,
     groundGlow: false,
@@ -370,19 +377,47 @@ for (const [i, key] of rails.entries()) {
     );
     for (let a = start + 1; a < end; a += 3)
       slab(a, width / 2 - 0.85, top + 4.5, 0.52, 0.8, 9, 'concrete');
-    model(
-      'dock_lock_gate',
-      p(center + 4, width / 2 - 1.6, top),
-      0.65,
-      -Math.PI / 2,
-      true,
-    );
-    model(
-      'dock_pump_house',
-      p(start + 3, width / 2 - 3, top),
-      0.31,
+    model('dock_lock_gate', p(end - 1, 7.5, top), 0.65, Math.PI, true);
+    // Wały biegną w poprzek hali. Włazy od strony nawy, doloty od ściany wody.
+    for (const z of [45, 54]) {
+      model(
+        'fus_steam_turbine_generator',
+        v(6.6, top, z),
+        1.2,
+        -Math.PI / 2,
+        true,
+      );
+      Object.assign(level.decor.at(-1), { grid: true, tint: amber });
+      for (let facet = 0; facet < 8; facet++) {
+        const angle = (facet * Math.PI) / 4;
+        block(
+          v(
+            11.55,
+            top + 1.86 + 0.63 * Math.cos(angle),
+            z + 0.63 * Math.sin(angle),
+          ),
+          v(3, 0.12, 0.56),
+          'metal',
+          { rotation: v(angle, 0, 0) },
+        );
+      }
+      lamp(v(5.3, 1.6, z), amber, true, 0, 27, 15);
+    }
+    // Belka suwnicy i dwa tory podsufitowe, ze światłem wzdłuż belki.
+    for (const x of [-11, 11]) {
+      block(v(x, 2.54, 50), v(0.35, 0.52, 19.5), 'metal');
+      for (const z of [43, 50, 57])
+        block(v(Math.sign(x) * 12, 2.17, z), v(2.2, 0.3, 0.36), 'metal');
+    }
+    model('port_warehouse_roof_truss', v(0, 2.8, 48), 0.74);
+    Object.assign(level.decor.at(-1), { grid: true, tint: white });
+    panel(v(0, 3.2, 48), v(21.8, 0.1, 0.16), white, true);
+    lamp(v(-4, 2.65, 48), white, true, 0, 36, 16);
+    lamp(v(0, 0.85, 57), white, true, 0, 20, 10);
+    board(
+      v(-3.2, -0.75, 59.72),
+      ['CIŚNIENIE   6,4 MPa', 'OBROTY   150 obr/min'],
       Math.PI,
-      true,
     );
     for (const offset of [-1, 1]) {
       block(
@@ -490,7 +525,30 @@ for (const [i, key] of rails.entries()) {
         'tread_plate',
       );
   slab(leverAlong + 1.7, 0, y + 1.2, 0.65, 3, 2.4, 'metal');
-  panel(p(leverAlong + 1.34, 0, y + 1.45), size(0.06, 2.55, 1.1), color, true);
+  if (key === 'tama') {
+    panel(p(leverAlong + 1.35, 0, y + 1.5), size(0.04, 2.42, 1.08), '#151b23');
+    const trace = (across, height, w, h, color, gain) =>
+      level.displayPanels.push({
+        position: p(leverAlong + 1.32, across, y + height),
+        size: size(0.012, w, h),
+        color,
+        gain,
+        grid: true,
+        yaw: 0,
+      });
+    trace(0, 1.75, 1.8, 0.028, white, 0.32);
+    for (const across of [-0.74, 0, 0.74]) {
+      trace(across, 1.606, 0.028, 0.26, white, 0.32);
+      trace(across, 1.414, 0.098, 0.098, amber, 0.52);
+    }
+  } else {
+    panel(
+      p(leverAlong + 1.34, 0, y + 1.45),
+      size(0.06, 2.55, 1.1),
+      color,
+      true,
+    );
+  }
   slab(leverAlong + 1.7, 0, y + 2.87, 0.25, 3.85, 0.88, 'metal');
   placard(
     p(leverAlong + 1.55, 0, y + 2.87),
@@ -499,7 +557,18 @@ for (const [i, key] of rails.entries()) {
     east ? -Math.PI / 2 : dir === 1 ? Math.PI : 0,
   );
   slab(leverAlong + 1, 0, y + 0.55, 0.65, 1.2, 1.1, 'metal');
-  lamp(p(start + 1, 2, top + 2.4), green, false);
+  if (i === 2) {
+    block(v(0, 2.12, 40), v(5.3, 0.58, 0.25), 'metal');
+    placard(v(0, 2.12, 39.84), 'TAMA ↓', green, Math.PI, 2.8, 0.52);
+    level.lights.push({
+      position: v(2, top + 2.4, 41),
+      color: green,
+      intensity: 3,
+      range: 7,
+      grid: false,
+      groundGlow: false,
+    });
+  } else lamp(p(start + 1, 2, top + 2.4), green, false);
   board(
     p(start + 1, -3.5, top + 2.2),
     ['WYJŚCIE', 'WĘZEŁ ZBORNY'],
