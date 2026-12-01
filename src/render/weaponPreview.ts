@@ -18,6 +18,8 @@ import {
   weaponDefinitions,
   weaponModelOf,
 } from '../combat/weapons/weaponSchema';
+import { applyWeaponNeon } from './weaponNeon';
+import { weaponNeons } from '../progression/cosmetics';
 import { skinDefinitions } from '../progression/skinSchema';
 import { applyWeaponSkin } from './weaponSkin';
 import { attachModuleVisuals } from './weaponModuleVisuals';
@@ -96,6 +98,8 @@ export class WeaponPreview {
   private basePitch = BASE_PITCH;
   private idle = IDLE_BEFORE_SPIN_S;
   private dragging: { id: number; x: number; y: number } | null = null;
+  private strips?: ReturnType<typeof applyWeaponNeon>;
+  private pulsing = false;
   private dirty = true;
   private running = false;
   private visible = true;
@@ -153,6 +157,7 @@ export class WeaponPreview {
     weaponId: string,
     moduleIds: readonly string[],
     skinId?: string,
+    neonId?: string,
   ): Promise<void> {
     if (this.disposed) return;
     const token = ++this.token;
@@ -166,6 +171,9 @@ export class WeaponPreview {
     const model = source.clone(true);
     applyWeaponSkin(model, skinDefinitions.get(skinId ?? '') ?? null);
     this.detachModules = attachModuleVisuals(model, moduleIds);
+    const neon = weaponNeons.get(neonId ?? '');
+    this.strips = applyWeaponNeon(model, neon);
+    this.pulsing = Boolean(neon?.pulse);
     model.traverse((node) => {
       if (node.name === 'laser_beam') node.visible = false;
     });
@@ -298,6 +306,9 @@ export class WeaponPreview {
   }
 
   private clearCurrent(): void {
+    this.strips?.dispose();
+    this.strips = undefined;
+    this.pulsing = false;
     // Materiały dodatków znikają razem z nimi: nie ma czego przywracać.
     this.lit = [];
     this.detachModules?.();
@@ -371,6 +382,10 @@ export class WeaponPreview {
     if (!this.running || this.disposed) return;
     const dt = this.last ? Math.min((time - this.last) / 1000, 0.1) : 0;
     this.last = time;
+    if (this.pulsing && !this.motion?.matches) {
+      this.strips?.update(time / 1000);
+      this.dirty = true;
+    }
     if (!this.dragging) {
       this.idle += dt;
       if (this.idle >= IDLE_BEFORE_SPIN_S) {

@@ -58,6 +58,8 @@ import {
   type SkinDefinition,
 } from './skinSchema';
 
+import { allyOutfits, bladeSkins, weaponNeons } from './cosmetics';
+
 export function ownedSkins(
   meta: MetaState,
   weaponId: string,
@@ -68,6 +70,7 @@ export function ownedSkins(
       meta.unlocks.includes('skin:' + skin.id),
   );
 }
+
 export function skinSource(skinId: string) {
   const id = 'skin:' + skinId;
   const unlock = unlockDefinitions.get(id);
@@ -338,6 +341,8 @@ export class MetaManager {
       powers: [...powers],
       tags: [],
       skins: { ...this.current.loadout.skins },
+      bladeSkin: this.current.loadout.bladeSkin,
+      weaponNeon: this.current.loadout.weaponNeon,
       modules: sanitizeModules(weapons, modules),
       cores: { ...this.current.loadout.cores },
     };
@@ -570,6 +575,20 @@ export class MetaManager {
     this.grantFlag(ACHIEVEMENT_IDS.firstPurchase);
   }
 
+  equipOutfit(ally: string, id: string): void {
+    this.checkAlly(ally);
+    const outfit = allyOutfits.get(id);
+    if (
+      id &&
+      (!outfit ||
+        outfit.ally !== ally ||
+        !this.hasAchievement(outfit.achievement))
+    )
+      throw new Error(workshopLabels.errors.skinUnavailable);
+    const row = (this.current.allies[ally] ??= { xp: 0, gear: null });
+    row.outfit = id;
+  }
+
   equipAllyGear(id: string, gearId: string | null): void {
     this.checkAlly(id);
     setAllyGear(this.current.allies, id, gearId, (gear) => {
@@ -700,7 +719,18 @@ export class MetaManager {
     for (const [weapon, id] of Object.entries(skins))
       if (!ownedSkins(this.current, weapon).some((s) => s.id === id))
         throw new Error(workshopLabels.errors.skinUnavailable);
+    const bladeSkin = choice.bladeSkin ?? this.current.loadout.bladeSkin ?? '';
+    const weaponNeon =
+      choice.weaponNeon ?? this.current.loadout.weaponNeon ?? '';
+    for (const [id, item] of [
+      [bladeSkin, bladeSkins.get(bladeSkin)],
+      [weaponNeon, weaponNeons.get(weaponNeon)],
+    ] as const)
+      if (id && (!item || !this.hasAchievement(item.achievement)))
+        throw new Error(workshopLabels.errors.skinUnavailable);
     this.current.loadout = {
+      bladeSkin,
+      weaponNeon,
       cores,
       skins,
       blade: choice.blade,
@@ -836,6 +866,14 @@ export class MetaManager {
   }
 
   debugUnlockAll(): void {
+    for (const item of [
+      ...bladeSkins.values(),
+      ...weaponNeons.values(),
+      ...allyOutfits.values(),
+      ...skinDefinitions.values(),
+    ])
+      if (item.achievement && this.achievementRules.has(item.achievement))
+        this.debugGrantAchievement(item.achievement);
     for (const id of this.rules.unlocks.keys())
       if (!this.isUnlocked(id)) this.current.unlocks.push(id);
     this.removeUnlockedModulesFromOffers();

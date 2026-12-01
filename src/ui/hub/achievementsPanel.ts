@@ -9,6 +9,11 @@ import {
 import type { AchievementDefinition } from '../../progression/achievementsSchema';
 import { unlockDefinitions } from '../../progression/unlocksSchema';
 import { createAchievementIcon } from '../achievementIcons';
+import {
+  allyOutfits,
+  bladeSkins,
+  weaponNeons,
+} from '../../progression/cosmetics';
 import { achievementText as text, fill, rewardLabel } from '../achievementText';
 import type { HubPanel } from './hubPanel';
 import { itemName, splitId } from './workshopState';
@@ -98,7 +103,14 @@ export function createAchievementsPanel(
       const item = itemName(kind, key);
       return kind === 'skin' ? fill(labels.panel.skinReward, { item }) : item;
     });
-    const reward = [rewardLabel(def.reward), ...items]
+    const cosmetics = [
+      ...bladeSkins.values(),
+      ...weaponNeons.values(),
+      ...allyOutfits.values(),
+    ]
+      .filter((item) => item.achievement === def.id)
+      .map((item) => item.name);
+    const reward = [rewardLabel(def.reward), ...items, ...cosmetics]
       .filter(Boolean)
       .join(text.reward.join);
     body.append(

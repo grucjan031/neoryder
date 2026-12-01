@@ -1,0 +1,11 @@
+{
+  "id": "kurtka-wolan",
+  "name": "Kurtka Wolan",
+  "ally": "nadia",
+  "torso": "jacket",
+  "parts": ["prop_toolbelt"],
+  "outerColor": "#4b5040",
+  "pantsColor": "#2e3128",
+  "accentColor": "#7ee08a",
+  "achievement": "pelna-kontrola"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "lod",
+  "name": "Lód",
+  "description": "Biały rdzeń w lodowej poświacie.",
+  "rarity": "rzadki",
+  "hilt": "#dfe8ee",
+  "trim": "#9fb3c2",
+  "glow": "#c8fbff",
+  "core": "#ffffff",
+  "metalness": 0.4,
+  "roughness": 0.35,
+  "achievement": "sto-parowan"
+}

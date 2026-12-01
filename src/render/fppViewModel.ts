@@ -7,6 +7,7 @@ import type { BladeView } from '../combat/melee/plasmaBlade';
 import type { EntityId, EventBus } from '../core/events';
 import { tuning } from '../core/tuning';
 import type { Tuning } from '../core/tuning';
+import { readCosmeticSelection } from '../progression/cosmeticSave';
 import { FppBlade } from './fppBlade';
 import { FppBlaster } from './fppBlaster';
 import type { FppBlasterOptions } from './fppBlaster';
@@ -52,6 +53,9 @@ export class FppViewModel {
   private readonly origin = new Vector3();
   private definition: BladeDefinition;
   private loadModels = true;
+  private choiceVersion = 0;
+  private disposed = false;
+  private readonly offChoice: () => void;
   private readonly unregister: () => void;
 
   constructor(
@@ -68,6 +72,12 @@ export class FppViewModel {
       modulesOf: options.modulesOf,
       tuning: t,
     });
+    this.offChoice = bus.on('loadout_changed', ({ loadout }) => {
+      this.choiceVersion++;
+      this.blaster.setNeon(loadout.weaponNeon);
+      if (this.blade.setFinish(loadout.bladeSkin))
+        void this.blade.load(this.loadModels, this.definition);
+    });
     this.motion = new FppMotion(t);
     this.inspector = new FppInspect(t.hands.inspect);
     this.offFired = bus.on('weapon_fired', ({ owner: who }) => {
@@ -83,6 +93,15 @@ export class FppViewModel {
 
   async load(loadModels = true): Promise<void> {
     this.loadModels = loadModels;
+    const version = this.choiceVersion;
+    if (loadModels) {
+      const selection = await readCosmeticSelection();
+      if (this.disposed) return;
+      if (selection && version === this.choiceVersion) {
+        this.blade.setFinish(selection.loadout.bladeSkin);
+        this.blaster.setNeon(selection.loadout.weaponNeon);
+      }
+    }
     await this.blade.load(loadModels, this.definition);
     await this.blaster.load(loadModels);
     await this.offhand.load(loadModels);
@@ -158,6 +177,8 @@ export class FppViewModel {
   }
 
   dispose(): void {
+    this.disposed = true;
+    this.offChoice();
     this.offFired();
     this.offSwing();
     this.blade.dispose();

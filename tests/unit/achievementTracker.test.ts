@@ -49,6 +49,55 @@ function setup(options: Partial<AchievementTrackerOptions> = {}) {
 }
 
 describe('AchievementTracker', () => {
+  it('ogłasza sześć naszywek kosmetycznych po właściwych zdarzeniach', () => {
+    const t = setup({
+      base: {
+        unlocked: [],
+        counters: {
+          parry_success: 99,
+          execute_performed: 9,
+          kills_gun: 74,
+          dash_used: 49,
+          ally_kills: 49,
+          ally_abilities: 9,
+        },
+      },
+    });
+    t.bus.emit('ally_spawned', { id: 2, ally: 'szron' });
+    t.bus.emit('ally_bark', {
+      id: 2,
+      ally: 'szron',
+      kind: 'contact',
+      text: '',
+    });
+    t.kill(20, 99);
+    expect(t.earned).toEqual([]);
+    t.bus.emit('ally_bark', {
+      id: 2,
+      ally: 'szron',
+      kind: 'ability_tarczaPolowa',
+      text: '',
+    });
+    t.kill(21, 2);
+    t.hit(22, ['#gun']);
+    t.kill(22);
+    t.bus.emit('parry_success', {
+      defender: PLAYER,
+      attacker: 9,
+      projectile: null,
+    });
+    t.bus.emit('execute_performed', { attacker: PLAYER, target: 9, point: V });
+    t.bus.emit('dash_used', { user: PLAYER, dir: V });
+    for (const badge of [
+      'sto-parowan',
+      'pierwsza-warta',
+      'linia-ognia',
+      'szybki-krok',
+      'zgrana-sekcja',
+      'wspolny-front',
+    ])
+      expect(t.earned).toContain(badge);
+  });
   it('przypisuje zabójstwo do kategorii ostatniego obrażenia gracza na wrogu', () => {
     const { tracker, hit, kill, bus } = setup();
     for (const id of [10, 11, 12, 13])

@@ -1,0 +1,11 @@
+{
+  "id": "puls",
+  "name": "Puls",
+  "color": "#00e5ff",
+  "pulse": {
+    "min": 0.7,
+    "max": 1,
+    "periodS": 1.6
+  },
+  "achievement": "szybki-krok"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "zwiad-zimowy",
+  "name": "Zwiad zimowy",
+  "ally": "nadia",
+  "torso": "coat",
+  "parts": ["prop_backpack"],
+  "outerColor": "#d9dde2",
+  "pantsColor": "#5a6068",
+  "accentColor": "#ffae1a",
+  "achievement": "zgrana-sekcja"
+}

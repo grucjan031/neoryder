@@ -73,6 +73,7 @@ interface BladeUniforms {
   bladeBands: { value: number };
   bladeBandWidth: { value: number };
   bladeBandSwell: { value: number };
+  bladeCoreColor: { value: Color };
   bladeInnerColor: { value: Color };
   bladeOuterColor: { value: Color };
 }
@@ -90,6 +91,7 @@ uniform float bladeOuterAlpha;
 uniform float bladeBands;
 uniform float bladeBandWidth;
 uniform float bladeBandSwell;
+uniform vec3 bladeCoreColor;
 uniform vec3 bladeInnerColor;
 uniform vec3 bladeOuterColor;`;
 
@@ -113,7 +115,7 @@ const bladeFragment = /* glsl */ `#include <map_fragment>
   float bladeOuterZone = 1.0 - smoothstep(bladeOuter - bladeAa, bladeOuter + bladeAa, bladeU);
   // Pasmo: jaśniejszy cyjan (#7ff8ff w sRGB; tu w przestrzeni liniowej), nie biel.
   vec3 bladeInnerTint = mix(bladeInnerColor, vec3(0.212, 0.94, 1.0), bladeBand * 0.6);
-  vec3 bladeColor = mix(mix(bladeOuterColor, bladeInnerTint, bladeInnerZone), vec3(1.0), bladeCoreZone);
+  vec3 bladeColor = mix(mix(bladeOuterColor, bladeInnerTint, bladeInnerZone), bladeCoreColor, bladeCoreZone);
 #ifdef BLADE_SOLID
   // Rdzeń i jasny cyjan: nieprzezroczyste, z zapisem głębi (mgła kompozycji ich nie przygasza).
   if (bladeInnerZone < 0.5) discard;
@@ -218,6 +220,7 @@ export class FppBladeFx {
     bladeBands: { value: 4 },
     bladeBandWidth: { value: 0.35 },
     bladeBandSwell: { value: 0.02 },
+    bladeCoreColor: { value: new Color(0xffffff) },
     bladeInnerColor: { value: new Color(BLADE_INNER_COLOR) },
     bladeOuterColor: { value: new Color(BLADE_OUTER_COLOR) },
   };
@@ -276,6 +279,14 @@ export class FppBladeFx {
     this.trailRoot.matrixAutoUpdate = false;
     this.root.add(this.trailRoot);
     markGlow(this.root);
+  }
+
+  setColors(glow?: string, core?: string): void {
+    this.coreMaterial.color.set(core ?? CORE_COLOR);
+    this.bladeUniforms.bladeCoreColor.value.set(core ?? 0xffffff);
+    this.bladeUniforms.bladeInnerColor.value.set(glow ?? BLADE_INNER_COLOR);
+    this.bladeUniforms.bladeOuterColor.value.set(glow ?? BLADE_OUTER_COLOR);
+    this.flareMaterial.color.set(glow ?? '#7ff4ff');
   }
 
   /** Zwęża rdzeń i nadaje mu biało-gorący materiał; rdzeń nie dostaje konturu. */

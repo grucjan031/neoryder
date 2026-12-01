@@ -115,6 +115,8 @@ export function createStarterMetaState(
       blade: starter.loadout.blade,
       weapons: [...starter.loadout.weapons],
       powers: [...starter.loadout.powers],
+      bladeSkin: '',
+      weaponNeon: '',
       skins: { ...starter.loadout.skins },
       modules: structuredClone(starter.loadout.modules),
     },

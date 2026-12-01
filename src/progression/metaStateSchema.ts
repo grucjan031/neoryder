@@ -12,6 +12,8 @@ const ids = z.array(z.string().min(1));
 
 export const loadoutChoiceSchema = z.object({
   blade: z.string().min(1),
+  bladeSkin: z.string().default(''),
+  weaponNeon: z.string().default(''),
   weapons: ids.min(1).max(3),
   powers: ids.min(1).max(2),
   skins: z.record(z.string(), z.string()).default({}),
@@ -41,7 +43,11 @@ export const metaStateSchema: z.ZodType<MetaState> = z
     allies: z
       .record(
         z.string().min(1),
-        z.object({ xp: count, gear: z.string().min(1).nullable() }),
+        z.object({
+          xp: count,
+          gear: z.string().min(1).nullable(),
+          outfit: z.string().default(''),
+        }),
       )
       .default({}),
     campaign: z.object({

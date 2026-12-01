@@ -4,6 +4,9 @@ import { Mesh, MeshToonMaterial } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { allyDefinitions } from '../../src/allies/allySchema';
 import { tuning } from '../../src/core/tuning';
+import * as cosmetics from '../../src/progression/cosmeticSave';
+import { MetaManager } from '../../src/progression/meta';
+import { createStarterMetaState } from '../../src/progression/progressionSchema';
 import { AllyView } from '../../src/render/allyView';
 
 vi.mock('../../src/scenes/hubNpcs', async (original) => {
@@ -31,6 +34,28 @@ vi.mock('../../src/enemies/enemyView', () => ({
 vi.mock('../../src/render/weaponModelLoader', () => ({
   loadWeaponScene: async () => null,
 }));
+
+it('Szron nosi zapisany strój w modelu cywila', async () => {
+  const meta = new MetaManager(createStarterMetaState());
+  meta.debugGrantAchievement('wspolny-front');
+  meta.equipOutfit('szron', 'nocny-konwoj');
+  const read = vi
+    .spyOn(cosmetics, 'readCosmeticSelection')
+    .mockResolvedValue(meta.serialize());
+  const view = new AllyView(tuning, allyDefinitions.get('szron')!);
+  try {
+    await view.load();
+    expect(view.root.getObjectByName('head_hood')).toBeInstanceOf(Mesh);
+    expect(view.root.getObjectByName('top_jacket')).toBeUndefined();
+    const hoodie = view.root.getObjectByName('top_hoodie') as Mesh;
+    expect((hoodie.material as MeshToonMaterial).color.getHexString()).toBe(
+      '1f2328',
+    );
+  } finally {
+    view.dispose();
+    read.mockRestore();
+  }
+});
 
 it.each(['nadia', 'szron'])(
   '%s: strój GLB ma kolor z danych i emisję w ciemności',

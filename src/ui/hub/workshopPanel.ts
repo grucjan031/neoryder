@@ -1,4 +1,10 @@
+import type { Cosmetic } from '../../progression/cosmetics';
 import type { LoadoutChoice } from '../../core/metaTypes';
+import {
+  allyOutfits,
+  bladeSkins,
+  weaponNeons,
+} from '../../progression/cosmetics';
 import { equipSkin, skinSource } from '../../progression/meta';
 import { achievementDefinitions } from '../../progression/achievementsSchema';
 import { skinDefinitions, skinFitsWeapon } from '../../progression/skinSchema';
@@ -439,6 +445,60 @@ export const createWorkshopPanel: HubPanelFactory = (
     return pane;
   };
 
+  function cosmeticPicker(
+    title: string,
+    key: string,
+    items: Iterable<Cosmetic>,
+    selected: string | undefined,
+    equip: (id: string) => void,
+    blocked = false,
+  ) {
+    const section = el('section', 'workshop__skins');
+    section.append(el('h3', 'ui-heading', title));
+    const grid = el('div', 'workshop__skin-grid');
+    for (const item of [null, ...items]) {
+      const id = item?.id ?? '';
+      const active = id === (selected ?? '');
+      const locked = item && !ctx.manager.hasAchievement(item.achievement);
+      const tile = el('div', 'workshop__skin');
+      const button = el(
+        'button',
+        'workshop__swatch',
+        item?.name ?? text.skins.factory,
+      );
+      button.type = 'button';
+      button.dataset.key = key + ':' + (id || 'factory');
+      button.setAttribute('aria-pressed', String(active));
+      button.disabled = busy || blocked || Boolean(locked) || active;
+      button.onclick = () => equip(id);
+      if (item) {
+        const colors =
+          'hilt' in item
+            ? [item.hilt, item.trim, item.glow]
+            : 'outerColor' in item
+              ? [item.outerColor, item.pantsColor, item.accentColor]
+              : [item.color, item.color, item.color];
+        ['--armor', '--trim', '--accent'].forEach((name, i) =>
+          button.style.setProperty(name, colors[i]!),
+        );
+      }
+      tile.append(button);
+      if (locked)
+        tile.append(
+          el(
+            'small',
+            'workshop__skin-note',
+            fill(text.skins.achievement, {
+              title: achievementDefinitions.get(item.achievement)!.title,
+            }),
+          ),
+        );
+      grid.append(tile);
+    }
+    section.append(grid);
+    return section;
+  }
+
   const renderSkins = (weapon: string): HTMLElement => {
     const state = ctx.manager.state;
     const equipped = state.loadout.skins[weapon] ?? null;
@@ -577,12 +637,15 @@ export const createWorkshopPanel: HubPanelFactory = (
           ? previewSkin(shown.weaponId)
           : ctx.manager.state.loadout.skins[shown.weaponId];
       previewBox.dataset.skin = skin ?? '';
-      const key = JSON.stringify([shown.weaponId, shown.moduleIds, skin]);
+      const neon = ctx.manager.state.loadout.weaponNeon;
+      const key = JSON.stringify([shown.weaponId, shown.moduleIds, skin, neon]);
       if (preview && key !== shownPreview) {
         shownPreview = key;
-        const loading = skin
-          ? preview.show(shown.weaponId, shown.moduleIds, skin)
-          : preview.show(shown.weaponId, shown.moduleIds);
+        const loading = neon
+          ? preview.show(shown.weaponId, shown.moduleIds, skin, neon)
+          : skin
+            ? preview.show(shown.weaponId, shown.moduleIds, skin)
+            : preview.show(shown.weaponId, shown.moduleIds);
         loading.catch(() => {});
       }
       preview?.highlight(shown.highlight);
@@ -954,7 +1017,17 @@ export const createWorkshopPanel: HubPanelFactory = (
       item.append(button);
       bladeList.append(item);
     }
-    blades.append(bladeList);
+    blades.append(
+      bladeList,
+      cosmeticPicker(
+        text.cosmetics.blade,
+        'bladeSkin',
+        bladeSkins.values(),
+        ctx.manager.state.loadout.bladeSkin,
+        (bladeSkin) =>
+          void setChoice({ ...ctx.manager.state.loadout, bladeSkin }),
+      ),
+    );
 
     const weapons = renderChoices(
       'weapons',
@@ -1239,6 +1312,16 @@ export const createWorkshopPanel: HubPanelFactory = (
         el('h3', 'ui-heading', card.name),
         el('p', 'workshop__card-note', card.role),
       );
+      group.append(
+        cosmeticPicker(
+          text.cosmetics.outfit,
+          'outfit:' + card.id,
+          [...allyOutfits.values()].filter((o) => o.ally === card.id),
+          ctx.manager.state.allies[card.id]?.outfit,
+          (id) => void run(() => ctx.manager.equipOutfit(card.id, id)),
+          Boolean(card.lockedHint),
+        ),
+      );
       if (card.lockedHint) group.append(el('p', '', card.lockedHint));
       const level = fill(text.squad.level, { level: card.level });
       const xp =
@@ -1424,7 +1507,19 @@ export const createWorkshopPanel: HubPanelFactory = (
       el('h2', 'ui-heading', text.preview.title),
       renderPreview(shown),
       ...(card ? [renderCard(card)] : []),
-      ...(shown && tab === 'weapon' ? [renderSkins(shown.weaponId)] : []),
+      ...(shown && tab === 'weapon'
+        ? [
+            renderSkins(shown.weaponId),
+            cosmeticPicker(
+              text.cosmetics.neon,
+              'weaponNeon',
+              weaponNeons.values(),
+              ctx.manager.state.loadout.weaponNeon,
+              (weaponNeon) =>
+                void setChoice({ ...ctx.manager.state.loadout, weaponNeon }),
+            ),
+          ]
+        : []),
     );
     if (focusKey && root.isConnected) {
       const focusTarget = [

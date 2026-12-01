@@ -25,6 +25,7 @@
     "invalid": "Wybierz slot od 1 do 3 i podaj nazwę.",
     "empty": "Pusty slot"
   },
+  "cosmetics": { "blade": "Skórka ostrza", "neon": "NEON", "outfit": "Strój" },
   "skins": {
     "title": "Skiny",
     "factory": "Fabryczny",
