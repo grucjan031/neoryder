@@ -31,6 +31,10 @@
     "accentColor": "#ffae1a"
   },
   "barks": {
+    "orderFocus": ["Widzę cel. Biorę go.", "Mam go na muszce."],
+    "orderMove": ["Sprawdzę ten punkt.", "Idę na pozycję."],
+    "orderFollow": ["Tuż za tobą.", "Widzę cię, ruszam."],
+    "orderCover": ["Pilnuję twojej flanki.", "Masz osłonę z lewej."],
     "contact": ["Kontakt!", "Widzę ich.", "Mam cel."],
     "reload": ["Przeładowuję!", "Zmieniam magazynek."],
     "downed": ["Dostałam! Nie dam rady wstać."],

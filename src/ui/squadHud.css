@@ -15,10 +15,30 @@
   display: none;
 }
 .squad-hud__order {
+  display: grid;
+  gap: 4px;
   margin: 0 0 6px;
+}
+.squad-hud__order-current,
+.squad-hud__order-hint {
+  margin: 0;
+  white-space: nowrap;
+}
+.squad-hud__order-current {
   color: var(--c-accent);
-  font-size: 14px;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
+}
+.squad-hud__order-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.squad-hud__order-hint kbd:not(.input-glyph)::before {
+  content: '[' / '';
+}
+.squad-hud__order-hint kbd:not(.input-glyph)::after {
+  content: ']' / '';
 }
 .squad-hud__list {
   display: grid;
@@ -140,9 +160,10 @@
 }
 @media (max-width: 900px) {
   .squad-hud {
-    width: 190px;
+    width: 224px;
   }
   .squad-hud__bark {
-    max-width: 160px;
+    box-sizing: border-box;
+    max-width: min(160px, calc(100vw - 100% - var(--hud-inset, 28px) - 16px));
   }
 }

@@ -81,7 +81,7 @@
     "bladeThrow": "Rzut ostrzem",
     "map": "Plan stacji",
     "inventory": "Menu ulepszeń (run)",
-    "squadCommand": "Drużyna: za mną / trzymaj pozycję",
+    "squadCommand": "Rozkaz kontekstowy drużyny",
     "pause": "Pauza"
   },
   "difficulty": "Poziom trudności",

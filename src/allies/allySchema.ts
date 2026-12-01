@@ -12,6 +12,10 @@ export const ALLY_BARKS = [
   'downed',
   'revived',
   'objective',
+  'orderFocus',
+  'orderMove',
+  'orderFollow',
+  'orderCover',
 ] as const;
 export type AllyBark = (typeof ALLY_BARKS)[number];
 
@@ -61,10 +65,12 @@ export const allySchema = z
       })
       .strict(),
     barks: z.object(
-      Object.fromEntries(ALLY_BARKS.map((kind) => [kind, lines])) as Record<
-        AllyBark,
-        typeof lines
-      >,
+      Object.fromEntries(
+        ALLY_BARKS.map((kind) => [
+          kind,
+          kind.startsWith('order') ? lines.length(2) : lines,
+        ]),
+      ) as Record<AllyBark, typeof lines>,
     ),
   })
   .strict();

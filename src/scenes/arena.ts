@@ -1249,8 +1249,8 @@ export class Arena implements Scene {
     // Powalony sojusznik w zasięgu: klawisz interakcji (Moc 2) podnosi go zamiast rzucać moc.
     const reviving = this.squad.reviveCandidate() !== null;
     this.powers.step(pdt, reviving ? withoutAction(input, 'power2') : input);
-    if (input.pressed.has('squadCommand') && this.squad.size > 0)
-      this.squad.toggleOrder();
+    if (this.squad.size > 0)
+      this.squad.aimCommand(this.aim(), input.pressed.has('squadCommand'));
     if (!(dt > 0)) {
       this.manager.step(dt);
       return;

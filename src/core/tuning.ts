@@ -2077,6 +2077,13 @@ export const tuning = {
     teleportBehindM: 3,
     /** Promień ustawienia drużyny wokół checkpointu albo gracza. */
     regroupRadiusM: 1.8,
+    orderRangeM: 60,
+    orderMoveRangeM: 30,
+    focusRangeScale: 1.5,
+    focusTimeoutS: 12,
+    coverFollowDistanceM: 1.6,
+    coverAttackerBias: 0.2,
+    coverOrderHpFraction: 0.7,
     /** W rozkazie „za mną”: dalej niż `leashM` przerywa walkę, wraca do niej w `leashResumeM`. */
     leashM: 24,
     leashResumeM: 14,

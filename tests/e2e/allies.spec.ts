@@ -116,10 +116,15 @@ test('ally-test: powalenie, podniesienie przez E i rozkaz klawiszem T', async ({
   expect(revived.hp).toBeLessThan(revived.maxHp);
   await expect(page.locator('.squad-hud__revive')).toBeHidden();
 
-  expect(await query<string>(page, 'squadOrder')).toBe('follow');
+  expect(await query(page, 'squadOrder')).toEqual({ order: 'follow' });
+  await command(page, 'look 0 85');
   await page.keyboard.press('KeyT');
-  await expect.poll(() => query<string>(page, 'squadOrder')).toBe('hold');
+  await expect
+    .poll(() => query(page, 'squadOrder'))
+    .toEqual({ order: 'cover' });
   await command(page, 'ally follow');
-  await expect.poll(() => query<string>(page, 'squadOrder')).toBe('follow');
+  await expect
+    .poll(() => query(page, 'squadOrder'))
+    .toEqual({ order: 'follow' });
   expect(errors).toEqual([]);
 });

@@ -61,6 +61,8 @@ export interface AllyTargetCandidate {
 
 export interface AllyTargetOptions {
   rangeM: number;
+  focusId?: EntityId | null;
+  focusRangeScale?: number;
   attackerBias: number;
   stickyBias: number;
   currentId?: EntityId | null;
@@ -79,6 +81,14 @@ export function selectAllyTarget(
   const ranked: { candidate: AllyTargetCandidate; score: number }[] = [];
   for (const candidate of candidates) {
     const d = distance(from, candidate.position);
+    if (candidate.id === options.focusId) {
+      if (
+        d <= options.rangeM * (options.focusRangeScale ?? 1) &&
+        visible(candidate)
+      )
+        return candidate;
+      continue;
+    }
     if (d > options.rangeM) continue;
     ranked.push({
       candidate,

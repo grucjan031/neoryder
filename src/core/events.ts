@@ -1,3 +1,5 @@
+import type { AllyBark } from '../allies/allySchema';
+import type { SquadOrder } from '../allies/orders';
 import type { Vec3 } from './math';
 import type { HeldKind } from '../combat/heldItem';
 import type { HubStationId, LoadoutChoiceInput, RunRewards } from './metaTypes';
@@ -239,10 +241,10 @@ export interface GameEvents {
   ally_bark: {
     id: EntityId;
     ally: string;
-    kind: 'contact' | 'reload' | 'downed' | 'revived' | 'objective';
+    kind: AllyBark;
     text: string;
   };
-  ally_order: { order: 'follow' | 'hold' };
+  ally_order: SquadOrder;
 }
 
 export type EventType = keyof GameEvents;

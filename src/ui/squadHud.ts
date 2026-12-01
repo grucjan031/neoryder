@@ -1,7 +1,8 @@
 import type { AllyOrder, AllySnapshot } from '../allies/ally';
+import { playUiSound } from '../audio/uiSounds';
 import type { EventBus } from '../core/events';
 import text from '../data/ui/allies.pl.json';
-import { setInputHint } from './inputGlyphs';
+import { setInputGlyph, setInputHint } from './inputGlyphs';
 import './squadHud.css';
 
 interface Row {
@@ -23,12 +24,14 @@ export interface SquadRevivePrompt {
  */
 export class SquadHud {
   private readonly root = document.createElement('section');
-  private readonly order = document.createElement('p');
+  private readonly orderName = document.createElement('span');
+  private readonly orderAction = document.createElement('span');
   private readonly list = document.createElement('ul');
   private readonly revive = document.createElement('p');
   private readonly reviveLabel = document.createElement('span');
   private readonly reviveFill = document.createElement('i');
   private readonly rows = new Map<string, Row>();
+  private readonly offOrder: () => void;
   private readonly off: () => void;
 
   constructor(
@@ -38,7 +41,18 @@ export class SquadHud {
     this.root.className = 'squad-hud';
     this.root.setAttribute('aria-label', text.title);
     this.root.hidden = true;
-    this.order.className = 'squad-hud__order';
+    const order = document.createElement('div');
+    order.className = 'squad-hud__order';
+    const current = document.createElement('p');
+    current.className = 'squad-hud__order-current';
+    current.append(`${text.title} // `, this.orderName);
+    const hint = document.createElement('p');
+    hint.className = 'squad-hud__order-hint';
+    const key = document.createElement('kbd');
+    key.className = 'ui-key';
+    setInputGlyph(key, 'squadCommand');
+    hint.append(key, ' ', this.orderAction);
+    order.append(current, hint);
     this.list.className = 'squad-hud__list';
     this.revive.className = 'squad-hud__revive';
     this.revive.setAttribute('role', 'status');
@@ -47,8 +61,9 @@ export class SquadHud {
     track.className = 'squad-hud__revive-track';
     track.append(this.reviveFill);
     this.revive.append(this.reviveLabel, track);
-    this.root.append(this.order, this.list, this.revive);
+    this.root.append(order, this.list, this.revive);
     document.body.append(this.root);
+    this.offOrder = bus.on('ally_order', () => playUiSound('confirm'));
     this.off = bus.on('ally_bark', ({ ally, text: line }) => {
       const row = this.rows.get(ally);
       if (!row) return;
@@ -61,14 +76,17 @@ export class SquadHud {
   update(
     allies: readonly AllySnapshot[],
     order: AllyOrder,
+    next: AllyOrder,
     revive: SquadRevivePrompt | null,
   ): void {
     this.root.hidden = allies.length === 0;
     if (this.root.hidden) return;
-    setInputHint(
-      this.order,
-      `${text.title}: ${text.orders[order]} [{squadCommand}]`,
-    );
+    const orderName = text.orders[order];
+    const orderAction = text.hints[next];
+    if (this.orderName.textContent !== orderName)
+      this.orderName.textContent = orderName;
+    if (this.orderAction.textContent !== orderAction)
+      this.orderAction.textContent = orderAction;
     const now = performance.now();
     const seen = new Set<string>();
     for (const ally of allies) {
@@ -102,6 +120,7 @@ export class SquadHud {
 
   dispose(): void {
     this.off();
+    this.offOrder();
     this.root.remove();
   }
 
