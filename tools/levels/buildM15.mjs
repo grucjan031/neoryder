@@ -323,7 +323,7 @@ const mission = {
   countdown: {
     id: 'zastawka',
     label: 'Otwarcie zastawki',
-    limitS: 90,
+    limitS: 72,
     warnAtS: [60, 30, 10],
     startOn: 'objective:magazyn:done',
     stopOn: 'zastawka',

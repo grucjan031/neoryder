@@ -1,7 +1,7 @@
 # Misja 20 — Cisza
 
-| Akt | Frakcja | Miejsce | Typ celu | Czas | Odblokowanie |
-| --- | --- | --- | --- | --- | --- |
+| Akt         | Frakcja    | Miejsce                                                        | Typ celu                           | Czas                                                                              | Odblokowanie                                                    |
+| ----------- | ---------- | -------------------------------------------------------------- | ---------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------- |
 | III (Finał) | Orbis Grid | Korona, szczyt Masztu (węzeł Chóru i biuro Dyrektora Systemów) | Finał — boss systemowy (trzy fazy) | Noc przed świtem (bez twardego limitu; tempo Fazy 2 wyznacza wgrywanie dysonansu) | Po Misji 19 (Pion); kończy kampanię i odblokowuje tryb freeplay |
 
 ## W skrócie
@@ -29,8 +29,8 @@ Wiktor Sarnecki od początku kampanii pozostawał wyłącznie głosem w transmis
   - Śmierć Kuriera (standardowy powrót do kryjówki i powtórka finałowego runu).
   - Przerwanie transferu w Fazie 2 nie kończy misji natychmiast, lecz zatrzymuje pasek postępu wgrywania do momentu oczyszczenia strefy przy konsoli przez Kuriera.
 - **Cele dodatkowe (opcjonalne) z nagrodą:**
-  - *Ukończenie Fazy 2 bez resetu konsoli wgrywania przez drony-hakery* — nagroda: +40 Danych.
-  - *Zniszczenie wszystkich czterech wieżyczek obwodowych w Fazie 1 przed przejściem do wgrywania dysonansu* — nagroda: +30 Danych.
+  - _Ukończenie Fazy 2 bez resetu konsoli wgrywania przez drony-hakery_ — nagroda: +40 Danych.
+  - _Zniszczenie wszystkich czterech wieżyczek obwodowych w Fazie 1 przed przejściem do wgrywania dysonansu_ — nagroda: +30 Danych.
 
 ## Mapa
 
@@ -43,7 +43,7 @@ Wiktor Sarnecki od początku kampanii pozostawał wyłącznie głosem w transmis
   - **Warstwa 5 (Węzeł Chóru — pokój bossa systemowego):** `bossRoom`. Okrągła, dwupoziomowa hala z zawieszonym pośrodku wielopierścieniowym rdzeniem Chóru. Na ścianach biegną szyny wieżyczek, z sufitu spuszczają się drony, a pod rdzeniem stoi konsola wgrania dysonansu z wyraźną strefą połączenia.
   - **Warstwa 6 (Biuro Dyrektora Systemów — stały pokój zakończenia):** niewielkie, wyciszone pomieszczenie za grubą grodzią techniczną za rdzeniem. Wykładzina tłumiąca kroki, biurko z jednym monitorem, panoramiczne okno na ciemne miasto bez prądu na dole i nieruchoma kamera transmisji miejskiej na ścianie. Brak wrogów i zagrożeń.
 - **Kluczowe miejsca i obiekty interaktywne:**
-  - **Konsola transferu dysonansu (Warstwa 5):** aktywowana interakcją na starcie Fazy 2 (ok. 1,5 s podpięcia nośnika Wolan); utrzymanie strefy w promieniu 4 m wokół konsoli przyspiesza transfer Bajta (ok. 35 s aktywnego czasu — do strojenia).
+  - **Konsola transferu dysonansu (Warstwa 5):** aktywowana interakcją na starcie Fazy 2 (ok. 1,5 s podpięcia nośnika Wolan); utrzymanie strefy w promieniu 4 m wokół konsoli przyspiesza transfer Bajta (28 s aktywnego czasu).
   - **Cztery wieżyczki szynowe na obwodzie (Warstwa 5):** można je niszczyć lub chwilowo wyłączać osłoną.
   - **Rdzeń Chóru (Warstwa 5):** w Fazie 3 po opadnięciu osłon przyjmuje bezpośrednie obrażenia od ostrza plazmowego, broni palnej i pełnych mocy Rezonansu.
   - **Gródź do biura i terminal transmisji (Warstwa 6):** otwiera się automatycznie po rozbiciu rdzenia.
@@ -72,7 +72,7 @@ Wiktor Sarnecki od początku kampanii pozostawał wyłącznie głosem w transmis
 **Szron:** Śluza na progu Korony jest nasza. Zostało ostatnie piętro nad nią — hala węzła Chóru i centrala sterowania.
 **Wolan:** Kartridż z dysonansowym pakietem wpinasz w główną konsolę pod rdzeniem. Dopóki Chór pracuje na małej mocy, nie wyłączy ci Rezonansu, ale kiedy poczują zagrożenie, na pewno podbiją przeciwfazę.
 **Mira:** Czyli w połowie walki możesz zostać, kurwa, z samym ostrzem i lufą. Sprawdź ogniwa i magazynki przed wyjściem, bo tam na górze nie będzie na co liczyć poza żelazem.
-**Bajt:** Kiedy wepniesz nośnik, potrzebuję około trzydziestu pięciu sekund czystego łącza, żeby przepchnąć kod Wolan do rdzenia. Jak siądzie na nim dron-haker albo stracisz zasięg przy konsoli, transfer stanie w miejscu.
+**Bajt:** Kiedy wepniesz nośnik, potrzebuję dwudziestu ośmiu sekund czystego łącza, żeby przepchnąć kod Wolan do rdzenia. Jak siądzie na nim dron-haker albo stracisz zasięg przy konsoli, transfer stanie w miejscu.
 **Tymon:** Ochrona przy samym węźle będzie w pełnej synchronizacji. Czytaj rytm tak jak na Bulwarze, dopóki nie wejdzie dysonans. Zgrani jak pieprzony zegarek.
 **Ida:** Gdy Chór zacznie zagłuszać na pełnej mocy, nie używaj na siłę Rezonansu — zaboli i nic nie pchnie. Poczekaj na sygnał Bajta.
 **Szron:** Idziemy po to, żeby ten Maszt zamilkł przed świtem. Kanał otwarty, Kurier. Wchodź na górę.
@@ -85,7 +85,7 @@ Wiktor Sarnecki od początku kampanii pozostawał wyłącznie głosem w transmis
 
 **Przed wejściem do komory węzła (Warstwa 4):**
 **Bajt:** Jesteś za wewnętrznym progiem Masztu. Ekrany w korytarzu przełączyły się na tryb zamknięty — Sarnecki wie, że tam jesteś.
-**Tekst na ekranach hali (komunikat Sarneckiego):** *Wykryto zakłócenie poziomu trzeciego. Przełączono obwód węzła na zarządzanie bezpośrednie.*
+**Tekst na ekranach hali (komunikat Sarneckiego):** _Wykryto zakłócenie poziomu trzeciego. Przełączono obwód węzła na zarządzanie bezpośrednie._
 
 **Faza 1 — wejście do węzła Chóru (Warstwa 5):**
 **Sarnecki (głośnik hali, spokojnie i bez emocji):** Sektor wejściowy stracony z wyprzedzeniem czterech minut względem modelu. Zamykam grodzie i zwiększam gęstość ognia wieżyczek o trzydzieści procent.
@@ -93,7 +93,7 @@ Wiktor Sarnecki od początku kampanii pozostawał wyłącznie głosem w transmis
 
 **Faza 2 — uruchomienie pełnego zagłuszania Chóru:**
 **Sarnecki (głośnik hali):** Ochrona zewnętrzna niewystarczająca. Włączam pełną przeciwfazę Chóru na sektorze szczytu.
-*(Czerwony puls przetacza się przez halę; ostrze plazmowe Kuriera przygasa na ułamek sekundy i wraca wyraźnym cyanem, ale ikony mocy Rezonansu blokują się pod czerwonym zakłóceniem.)*
+_(Czerwony puls przetacza się przez halę; ostrze plazmowe Kuriera przygasa na ułamek sekundy i wraca wyraźnym cyanem, ale ikony mocy Rezonansu blokują się pod czerwonym zakłóceniem.)_
 **Wolan:** Przeciwfaza weszła! Twój Rezonans jest zagłuszony, Kurier — nie marnuj energii na moce, trzymaj się ostrza i broni!
 **Bajt:** Wpinaj kartridż w konsolę pod rdzeniem! Teraz!
 
@@ -104,7 +104,7 @@ Wiktor Sarnecki od początku kampanii pozostawał wyłącznie głosem w transmis
 
 **Faza 3 — wgranie dysonansu i odsłonięcie rdzenia:**
 **Bajt:** Sto procent! Dysonans poszedł w nośną!
-*(Czerwone światło na rdzeniu pęka od środka magentowymi wyładowaniami; wieżyczki obwodowe wyłączają się kolejno z trzaskiem, a żołnierze na podłodze gubią takt.)*
+_(Czerwone światło na rdzeniu pęka od środka magentowymi wyładowaniami; wieżyczki obwodowe wyłączają się kolejno z trzaskiem, a żołnierze na podłodze gubią takt.)_
 **Wolan:** Przeciwfaza rozerwana! Twój Rezonans wrócił — rozbij rdzeń, zanim zdołają zrestartować węzeł!
 **Szron:** Dobij to do zera, Kurier.
 
@@ -113,10 +113,10 @@ Wiktor Sarnecki od początku kampanii pozostawał wyłącznie głosem w transmis
 **Mira:** Zostały jeszcze drzwi za komorą. Sprawdź, kto tam siedział przy tych ekranach.
 
 **Ciche biuro Sarneckiego (Warstwa 6 — bez walki):**
-*(Drzwi otwierają się bez oporu. W środku przy małym biurku z jedną ciepłą lampką siedzi Wiktor Sarnecki — zmęczony mężczyzna w ciemnej marynarce, bez implantów i bez broni. Za oknem widać wygaszony dół miasta. Na ścianie miga czerwona dioda otwartej przez Bajta kamery transmisyjnej.)*
+_(Drzwi otwierają się bez oporu. W środku przy małym biurku z jedną ciepłą lampką siedzi Wiktor Sarnecki — zmęczony mężczyzna w ciemnej marynarce, bez implantów i bez broni. Za oknem widać wygaszony dół miasta. Na ścianie miga czerwona dioda otwartej przez Bajta kamery transmisyjnej.)_
 **Sarnecki:** Drzwi nie są pancerne. Z wyłączonym węzłem nie ma już czego bronić.
 **Bajt (radio, cicho):** Kurier, trzymaj kadr w stronę biurka. Właśnie przepiąłem sygnał z tej kamery na wszystkie aktywne ekrany w Bulwarze, Tarasie i Koronie. Tym razem bez ich montażu.
-**Sarnecki:** *(patrzy krótko na kamerę, potem wraca wzrokiem do wygaszonego monitora na biurku)* W mieście mieszka ponad dwa miliony ludzi. Bez wspólnego rytmu odsetek zdarzeń nieprzewidzianych rośnie o rząd wielkości: dostawy, kolej, szpitale. Zapewniłem im przewidywalność. Chętnie z niej korzystali.
+**Sarnecki:** _(patrzy krótko na kamerę, potem wraca wzrokiem do wygaszonego monitora na biurku)_ W mieście mieszka ponad dwa miliony ludzi. Bez wspólnego rytmu odsetek zdarzeń nieprzewidzianych rośnie o rząd wielkości: dostawy, kolej, szpitale. Zapewniłem im przewidywalność. Chętnie z niej korzystali.
 **Sarnecki:** Węzeł wyłączycie. Jutro ktoś znowu zapłaci za spokój, za lepszy refleks, za porządek na swojej ulicy. Ktoś to kupi. Zawsze ktoś kupuje.
 **Bajt (radio):** Koniec przekazu. Wypalam główny przekaźnik na dachu... Maszt milknie, Kurier. Wracamy na Kamienną.
 
@@ -125,10 +125,10 @@ Wiktor Sarnecki od początku kampanii pozostawał wyłącznie głosem w transmis
 **Bajt:** Miasto widziało wszystko na żywo. Żadnego cięcia, żadnego komentarza z offu — tylko puste ekrany z biura na szczycie i wyłączony węzeł. Orbis właśnie odwołał oświadczenie o awarii sieci, bo nikt na Bulwarze już im nie wierzy.
 **Wolan:** Wszystkie Akordy w Neo-Rydzie zgasły. Część ludzi w przychodniach jest wściekła, bo stracili sprawność, za którą płacili w ratach; inni po raz pierwszy od miesięcy śpią bez szumu w głowie. Czternastu pacjentów zmarło, zanim wróciło zasilanie. Miejskie zasilanie wraca teraz na normalne tory poza Masztem.
 **Szron:** Kurogane nie upadło, Helixa jutro otworzy inne skrzydło badań, a Orbis za pół roku postawi nowe kable. Ale kamertony z antresoli są wolne i Chór nigdy nie ruszył.
-**Mira:** *(patrzy w stronę wagonu-warsztatu, gdzie siedzi Tymon z opuszczonymi dłońmi)* Tymon od wczoraj nic nie mówi. Nie wie, czy ma być wściekły za zabrany implant, czy wdzięczny, że znów jest w jednym kawałku.
+**Mira:** _(patrzy w stronę wagonu-warsztatu, gdzie siedzi Tymon z opuszczonymi dłońmi)_ Tymon od wczoraj nic nie mówi. Nie wie, czy ma być wściekły za zabrany implant, czy wdzięczny, że znów jest w jednym kawałku.
 **Szron:** Daj mu czas. Każdy tutaj coś spłacał.
-*(Ida podchodzi powoli do zimnej, osmalonej beczki Tomasza na peronie B. Wyciąga dłoń nad suchym drewnem. Krótki, spokojny błysk magentowego Rezonansu — i w beczce zapala się równy ogień.)*
-**Szron:** *(staje przy tablicy misji, patrząc na puste przypinki)* Tablica jest pusta. Pierwszy raz od dwunastu lat.
+_(Ida podchodzi powoli do zimnej, osmalonej beczki Tomasza na peronie B. Wyciąga dłoń nad suchym drewnem. Krótki, spokojny błysk magentowego Rezonansu — i w beczce zapala się równy ogień.)_
+**Szron:** _(staje przy tablicy misji, patrząc na puste przypinki)_ Tablica jest pusta. Pierwszy raz od dwunastu lat.
 **Mira:** Nie przyzwyczajaj się.
 
 ## Nagrody i konsekwencje

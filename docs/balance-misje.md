@@ -2,6 +2,8 @@
 
 Data wygenerowania (UTC): 2026-12-01. Generator: `npm run balance:missions`.
 
+**Zastosowano 2026-12-01: M15 72 s, M20 28 s.** Napór przy zastawce M15: 1045,7 → 836,6% HP dla każdej ścieżki. Port M20: 169,8 → 135,9% HP dla każdej ścieżki. Łącznie z desantem, przy uprzednio zniszczonych wieżyczkach: 180,3 / 180,2 / 179,2 → 146,0 / 146,0 / 145,2% HP.
+
 ## Założenia
 
 Poziom normalny, bazowe 100 HP gracza. Kolejność wartości w trójkach: Ostrze / Moc / Strzelec. Symulator z [raportu TTK](balance.md) wybiera dla typu wroga najlepsze combo lub ciężkie cięcie, priorytet mocy albo broń odpowiedniego loadoutu w otwartej przestrzeni. Pierwszy cel kosztuje pojedynczy TTK; każdy kolejny tego typu w tej samej turze kosztuje (TTK paczki − pojedynczy TTK) / 4. Boss korzysta z pojedynczego pomiaru. Dodano 1,5 s dojścia na każdego wroga. Dla powtarzanych fal czas wyznacza zegar obrony.
@@ -16,7 +18,7 @@ DPS serii = obrażenia pocisku × liczba pocisków / (celowanie + odstępy w ser
 
 Ranking według największej przewidywanej utraty HP na jednej ze ścieżek. Pełne zestawienie poniżej wskazuje także skoki ponad dwukrotne i ścieżki przekraczające budżet zdrowia.
 
-1. **m15-kamienna / napor** (m15Zastawka) — Ostrze, 1045,7% HP.
+1. **m15-kamienna / napor** (m15Zastawka) — Ostrze, 836,6% HP.
 2. **m06-odlewnia / formowanie-tyl** (m06Rozdzielnia) — Ostrze, 258,2% HP.
 3. **m08-kwarantanna / oslona-a** (m08Skrzydlo) — Strzelec, 226,3% HP.
 4. **m08-kwarantanna / oslona-b** (m08Skrzydlo) — Strzelec, 226,3% HP.
@@ -28,9 +30,9 @@ Ranking według największej przewidywanej utraty HP na jednej ze ścieżek. Pe�
 10. **m03-list-przewozowy / posterunek-magazynu** (m03Forecourt) — Ostrze, 189,1% HP.
 11. **m06-odlewnia / formowanie-front** (m06Formowanie) — Ostrze, 182,9% HP.
 12. **m19-pion / mijanka3p50** (m19Mijanka3p50) — Ostrze, 174,9% HP.
-13. **m20-cisza / port** (m20Port) — Ostrze, 169,8% HP.
-14. **m01-maszty / oslona-trzeciego** (m01MastThree) — Ostrze, 166,2% HP.
-15. **m05-adiutant / tarcze-suwnic** (m05Shields) — Strzelec, 160,9% HP.
+13. **m01-maszty / oslona-trzeciego** (m01MastThree) — Ostrze, 166,2% HP.
+14. **m05-adiutant / tarcze-suwnic** (m05Shields) — Strzelec, 160,9% HP.
+15. **m04-ladunek-klasy-k / wschodni** (m04Junction) — Ostrze, 159,5% HP.
 
 ## Starcia w kolejności sekcji
 
@@ -208,18 +210,18 @@ Flagi ścieżek według niezaokrąglonego wyniku: powyżej 60% HP ciężkie, pow
 
 ### m15-kamienna — Kamienna
 
-| Sekcja / starcie    | Wyzwalacz           | Fala i skład tur                                                                                    |  HP | Żywi       |  DPS | Czas (s)           | Utrata HP (%)            | Flagi ścieżek                  | Zmiana                               |
-| ------------------- | ------------------- | --------------------------------------------------------------------------------------------------- | --: | ---------- | ---: | ------------------ | ------------------------ | ------------------------------ | ------------------------------------ |
-| stacja / wylom      | strefa              | m15Wylom: assaulter ×1, gunner ×1, drone ×1 → assaulter ×1, drone ×1                                | 201 | 3 / 3 / 12 | 12,1 | 8,8 / 7,6 / 7,6    | 88,2 / 76,4 / 76,4       | ciężkie / ciężkie / ciężkie    | czas skok ×2,1, presja skok ×2,9     |
-| stacja / kladka     | strefa po antresola | m15Kladka: sniper ×1, hacker ×2, shielder ×1                                                        | 173 | 4 / 4 / 12 |  5,6 | 7,0 / 6,3 / 6,3    | 38,8 / 34,9 / 35,0       | — / — / —                      | czas spadek ×0,8, presja spadek ×0,5 |
-| stacja / ekstrakcja | strefa po lacznosc  | m15Magazyn: executor ×1, shielder ×2, drone ×1                                                      | 418 | 4 / 4 / 12 | 15,0 | 8,8 / 7,2 / 8,6    | 131,4 / 107,7 / 128,4    | zabójcze / zabójcze / zabójcze | presja skok ×3,4                     |
-| stacja / napor      | strefa po magazyn   | m15Zastawka: turret ×1, assaulter ×1, gunner ×1, shielder ×1 → assaulter ×1, gunner ×1, shielder ×1 | 460 | 3 / 3 / 12 | 11,7 | 90,0 / 90,0 / 90,0 | 1045,7 / 1045,7 / 1045,7 | zabójcze / zabójcze / zabójcze | czas skok ×11,0, presja skok ×8,5    |
+| Sekcja / starcie    | Wyzwalacz           | Fala i skład tur                                                                                    |  HP | Żywi       |  DPS | Czas (s)           | Utrata HP (%)         | Flagi ścieżek                  | Zmiana                               |
+| ------------------- | ------------------- | --------------------------------------------------------------------------------------------------- | --: | ---------- | ---: | ------------------ | --------------------- | ------------------------------ | ------------------------------------ |
+| stacja / wylom      | strefa              | m15Wylom: assaulter ×1, gunner ×1, drone ×1 → assaulter ×1, drone ×1                                | 201 | 3 / 3 / 12 | 12,1 | 8,8 / 7,6 / 7,6    | 88,2 / 76,4 / 76,4    | ciężkie / ciężkie / ciężkie    | czas skok ×2,1, presja skok ×2,9     |
+| stacja / kladka     | strefa po antresola | m15Kladka: sniper ×1, hacker ×2, shielder ×1                                                        | 173 | 4 / 4 / 12 |  5,6 | 7,0 / 6,3 / 6,3    | 38,8 / 34,9 / 35,0    | — / — / —                      | czas spadek ×0,8, presja spadek ×0,5 |
+| stacja / ekstrakcja | strefa po lacznosc  | m15Magazyn: executor ×1, shielder ×2, drone ×1                                                      | 418 | 4 / 4 / 12 | 15,0 | 8,8 / 7,2 / 8,6    | 131,4 / 107,7 / 128,4 | zabójcze / zabójcze / zabójcze | presja skok ×3,4                     |
+| stacja / napor      | strefa po magazyn   | m15Zastawka: turret ×1, assaulter ×1, gunner ×1, shielder ×1 → assaulter ×1, gunner ×1, shielder ×1 | 460 | 3 / 3 / 12 | 11,7 | 72,0 / 72,0 / 72,0 | 836,6 / 836,6 / 836,6 | zabójcze / zabójcze / zabójcze | czas skok ×8,8, presja skok ×6,8     |
 
 ### m16-sala-monitorow — Sala monitorów
 
 | Sekcja / starcie                    | Wyzwalacz                                             | Fala i skład tur                               |  HP | Żywi       |  DPS | Czas (s)        | Utrata HP (%)      | Flagi ścieżek               | Zmiana                               |
 | ----------------------------------- | ----------------------------------------------------- | ---------------------------------------------- | --: | ---------- | ---: | --------------- | ------------------ | --------------------------- | ------------------------------------ |
-| hala / kameryHali                   | strefa                                                | m16KameryHali: drone ×3                        |  54 | 3 / 6 / 14 | 10,2 | 5,0 / 4,9 / 5,0 | 51,1 / 50,4 / 50,7 | — / — / —                   | czas spadek ×0,1, presja spadek ×0,0 |
+| hala / kameryHali                   | strefa                                                | m16KameryHali: drone ×3                        |  54 | 3 / 6 / 14 | 10,2 | 5,0 / 4,9 / 5,0 | 51,1 / 50,4 / 50,7 | — / — / —                   | czas spadek ×0,1, presja spadek ×0,1 |
 | hala / wartownikHali                | strefa                                                | m16WartownikHali: gunner ×1                    |  45 | 1 / 6 / 14 |  5,0 | 1,8 / 1,5 / 1,5 | 8,7 / 7,5 / 7,5    | — / — / —                   | czas spadek ×0,3, presja spadek ×0,2 |
 | korytarz / alarm-korytarz           | po alarmie (hala)                                     | m16Grodzie: hacker ×1, assaulter ×1, turret ×1 | 154 | 3 / 6 / 14 |  6,8 | 5,4 / 4,5 / 4,5 | 36,9 / 31,0 / 31,0 | — / — / —                   | czas skok ×3,0, presja skok ×4,2     |
 | korytarz / alarm-korytarz-przedpole | po alarmie (przedpole)                                | m16Grodzie: hacker ×1, assaulter ×1, turret ×1 | 154 | 3 / 6 / 14 |  6,8 | 5,4 / 4,5 / 4,5 | 36,9 / 31,0 / 31,0 | — / — / —                   | —                                    |
@@ -273,8 +275,8 @@ Flagi ścieżek według niezaokrąglonego wyniku: powyżej 60% HP ciężkie, pow
 | korytarz / galeria | strefa              | m20Galeria: sniper ×1                         |  35 | 1 / 8 / 14 |  2,6 | 1,8 / 1,5 / 1,5    | 4,6 / 4,0 / 4,0       | — / — / —                      | czas spadek ×0,2, presja spadek ×0,3 |
 | wezel / szyny      | strefa              | m20Szyny: turret ×4                           | 280 | 4 / 8 / 14 | 12,0 | 8,4 / 7,6 / 8,0    | 101,0 / 90,9 / 96,2   | zabójcze / ciężkie / ciężkie   | czas skok ×5,0, presja skok ×22,9    |
 | wezel / obstawa    | strefa              | m20Obstawa: assaulter ×2, gunner ×2, drone ×2 | 246 | 6 / 8 / 14 |  9,3 | 11,1 / 10,1 / 10,6 | 103,5 / 94,2 / 99,0   | zabójcze / ciężkie / ciężkie   | —                                    |
-| wezel / port       | strefa po nosnik    | m20Port: hacker ×2, gunner ×2, drone ×1       | 156 | 5 / 8 / 14 |  4,9 | 35,0 / 35,0 / 35,0 | 169,8 / 169,8 / 169,8 | zabójcze / zabójcze / zabójcze | czas skok ×3,3                       |
-| wezel / desant     | transfer:0 przy 80% | m20Desant: assaulter ×2, gunner ×1            | 165 | 3 / 8 / 14 |  1,8 | 5,8 / 5,8 / 5,2    | 10,5 / 10,4 / 9,4     | — / — / —                      | czas spadek ×0,2, presja spadek ×0,1 |
+| wezel / port       | strefa po nosnik    | m20Port: hacker ×2, gunner ×2, drone ×1       | 156 | 5 / 8 / 14 |  4,9 | 28,0 / 28,0 / 28,0 | 135,9 / 135,9 / 135,9 | zabójcze / zabójcze / zabójcze | czas skok ×2,6                       |
+| wezel / desant     | transfer:0 przy 80% | m20Desant: assaulter ×2, gunner ×1            | 165 | 3 / 8 / 14 |  1,8 | 5,8 / 5,8 / 5,2    | 13,0 / 12,0 / 9,4     | — / — / —                      | czas spadek ×0,2, presja spadek ×0,1 |
 
 Bez walki — biuro.
 
@@ -316,12 +318,12 @@ Każde starcie i każda ścieżka mają równą wagę w średniej misji.
 | m12-sluza              |       4 |             4,3 |                  41,1 | czas spadek ×0,9, presja spadek ×0,9 |
 | m13-kamerton           |      12 |             7,1 |                  46,7 | —                                    |
 | m14-palacz             |       6 |             6,1 |                  53,9 | czas spadek ×0,9                     |
-| m15-kamienna           |       4 |            28,2 |                 321,2 | czas skok ×4,6, presja skok ×6,0     |
+| m15-kamienna           |       4 |            23,7 |                 268,9 | czas skok ×3,9, presja skok ×5,0     |
 | m16-sala-monitorow     |       9 |             3,5 |                  27,9 | czas spadek ×0,1, presja spadek ×0,1 |
 | m17-przerwa-w-dostawie |       9 |             4,6 |                  44,0 | —                                    |
 | m18-strojenie          |       5 |             5,8 |                  27,9 | presja spadek ×0,6                   |
 | m19-pion               |       6 |             5,4 |                  60,8 | czas spadek ×0,9, presja skok ×2,2   |
-| m20-cisza              |       7 |            10,8 |                  69,1 | —                                    |
+| m20-cisza              |       7 |             9,8 |                  64,5 | —                                    |
 
 Misje — przebieg niemalejący: czas nie, presja nie.
 
@@ -331,20 +333,20 @@ Starcia — przebieg niemalejący: czas nie, presja nie.
 
 Punkt odniesienia to średnia utrata HP na starcie, uśredniona po trzech ścieżkach. M14 (już akt III w katalogu) daje 53,9%, a średnia siedmiu misji aktu II (M07–M13, równa waga misji) wynosi 77,2%.
 
-**M15 — schody i zastawka.** Schody wymagają 75 s obrony, lecz skończona fala wyczerpuje się po 8,8 / 7,6 / 7,6 s przy stracie 88,2 / 76,4 / 76,4% HP. Przy zastawce natarcie powtarza ostatnią turę do upływu 90 s. Kosztuje 1045,7 / 1045,7 / 1045,7% HP (19,4× M14 i 13,5× średniej aktu II). To pierwszy kandydat do próby bez god. Powódź narasta przez 4 s po otwarciu zastawki.
+**M15 — schody i zastawka.** Schody wymagają 75 s obrony, lecz skończona fala wyczerpuje się po 8,8 / 7,6 / 7,6 s przy stracie 88,2 / 76,4 / 76,4% HP. Przy zastawce natarcie powtarza ostatnią turę do upływu 72 s. Kosztuje 836,6 / 836,6 / 836,6% HP (15,5× M14 i 10,8× średniej aktu II). To pierwszy kandydat do próby bez god. Powódź narasta przez 4 s po otwarciu zastawki.
 
 **M18 — rytm Chóru.** Uczestnik taktu może zacząć atak tak, by trafić w okno. Model mnoży jego średni DPS przez 14,6%. Niezsynchronizowani zachowują pełny DPS. Przy identycznych składach średnia misji zmienia się z 75,5% bez bramki do 27,9% z bramką (0,5× M14 i 0,4× średniej aktu II). M17 osiąga 44,0% — M18 pozostaje poniżej M17. Pojedyncza zsynchronizowana salwa może nadal trafić kilkoma atakami naraz.
 
-**M20 — transfer.** Przez 35 s Moc używa szybszego z ostrza i podstawowej broni swojego zestawu. Jedna grupa portu zajmuje jej 8,5 s wobec 8,2 s z mocami (oba czasy z dojściem). Hakerzy celują w port (100 HP). Ciągłe posiłki kosztują gracza 169,8 / 169,8 / 169,8% HP. Desant dołącza na ostatnie 7,0 s. Razem w oknie transferu, przy uprzednio zniszczonych wieżyczkach: 180,3 / 180,2 / 179,2% HP (3,3× M14 i 2,3× średniej aktu II). Przy pełnej obsadzie powtarzanej fali szybsza likwidacja zmienia liczbę wyczyszczonych grup, a średni DPS trwa do końca zegara.
+**M20 — transfer.** Przez 28 s Moc używa szybszego z ostrza i podstawowej broni swojego zestawu. Jedna grupa portu zajmuje jej 8,5 s wobec 8,2 s z mocami (oba czasy z dojściem). Hakerzy celują w port (100 HP). Ciągłe posiłki kosztują gracza 135,9 / 135,9 / 135,9% HP. Desant dołącza na ostatnie 5,6 s. Razem w oknie transferu, przy uprzednio zniszczonych wieżyczkach: 146,0 / 146,0 / 145,2% HP (2,7× M14 i 1,9× średniej aktu II). Przy pełnej obsadzie powtarzanej fali szybsza likwidacja zmienia liczbę wyczyszczonych grup, a średni DPS trwa do końca zegara.
 
-**M20 — szyny, rdzeń i biuro.** W fazie 1 rdzeń osłania tarcza. 4 wieżyczki dają łącznie 12,0 DPS. Jeśli wszystkie przetrwają transfer i utrzymają linię ognia, przez 35 s dołożą do 420,0 HP obrażeń. W fazie 3 Chór milknie, moce wracają, a rdzeń ma 480 HP. Ocalałe wieżyczki gasną kolejno co 0,4 s (ostatnia po 1,6 s). Przy pełnym składzie to jeszcze do 12,0 HP. Faza 4, biuro — bez walki.
+**M20 — szyny, rdzeń i biuro.** W fazie 1 rdzeń osłania tarcza. 4 wieżyczki dają łącznie 12,0 DPS. Jeśli wszystkie przetrwają transfer i utrzymają linię ognia, przez 28 s dołożą do 336,0 HP obrażeń. W fazie 3 Chór milknie, moce wracają, a rdzeń ma 480 HP. Ocalałe wieżyczki gasną kolejno co 0,4 s (ostatnia po 1,6 s). Przy pełnym składzie to jeszcze do 12,0 HP. Faza 4, biuro — bez walki.
 
 Przy bazowych obrażeniach zniszczenie odsłoniętego rdzenia wymaga 24 celnych trafień blasterem po 20 HP lub 8 bezpośrednich trafień Błyskawicą po 60 HP. Czas zależy również od chłodzenia broni i dostępnej energii.
 
 ## Propozycje strojenia
 
-- `src/data/missions/m15-kamienna.json`, `countdown.limitS`: 90 → 72 s (−18 s). Cel: skrócenie najdłuższej ekspozycji. Powtórne obliczenie dla `napor` daje 1045,7 → 836,6% HP, przed ewentualnym nakładaniem innych starć.
-- `src/data/missions/m20-cisza.json`, `durationS celu transfer`: 35 → 28 s (−7 s). Cel: mniej czasu pod ostrzałem bez mocy. Powtórne obliczenie dla `port` daje 169,8 → 135,9% HP, przed ewentualnym nakładaniem innych starć.
+- `src/data/missions/m15-kamienna.json`, `countdown.limitS`: 72 → 58 s (−14 s). Cel: skrócenie najdłuższej ekspozycji. Powtórne obliczenie dla `napor` daje 836,6 → 674,0% HP, przed ewentualnym nakładaniem innych starć.
+- `src/data/missions/m20-cisza.json`, `durationS celu transfer`: 28 → 22 s (−6 s). Cel: mniej czasu pod ostrzałem bez mocy. Powtórne obliczenie dla `port` daje 135,9 → 106,7% HP, przed ewentualnym nakładaniem innych starć.
 
 ## Ograniczenia
 
@@ -392,12 +394,12 @@ Limit okna: 600 s.
 
 ### m15-kamienna — Kamienna
 
-Limit okna: 90 s.
+Limit okna: 72 s.
 
 - m15Wylom · 12,1 DPS · 88,2 / 76,4 / 76,4% HP
 - m15Kladka · 5,6 DPS · 38,8 / 34,9 / 35,0% HP
 - m15Magazyn · 15,0 DPS · 131,4 / 107,7 / 128,4% HP
-- m15Zastawka · 11,7 DPS · 1045,7 / 1045,7 / 1045,7% HP
+- m15Zastawka · 11,7 DPS · 836,6 / 836,6 / 836,6% HP
 
 ### m17-przerwa-w-dostawie — Przerwa w dostawie
 
@@ -469,8 +471,8 @@ Limit okna: 390 s.
 - m20Galeria · strefa · 2,6 DPS · 4,6 / 4,0 / 4,0% HP
 - m20Szyny · strefa · 12,0 DPS · 101,0 / 90,9 / 96,2% HP
 - m20Obstawa · strefa · 9,3 DPS · 103,5 / 94,2 / 99,0% HP
-- m20Port · strefa po nosnik · 4,9 DPS · 169,8 / 169,8 / 169,8% HP
-- m20Desant · transfer:0 przy 80% · 1,8 DPS · 10,5 / 10,4 / 9,4% HP
+- m20Port · strefa po nosnik · 4,9 DPS · 135,9 / 135,9 / 135,9% HP
+- m20Desant · transfer:0 przy 80% · 1,8 DPS · 13,0 / 12,0 / 9,4% HP
 
 ### m19-pion — Pion
 

@@ -10,7 +10,7 @@ w oliwkowym żakiecie, z kasztanowymi włosami do żuchwy.
 Po M19 Kurier dociera do hali Korony. Pierwszy oddział blokuje dostęp do portu.
 Cztery wieżyczki mają osobne spotkanie. Zniszczenie ich przed podłączeniem
 nośnika daje 30 Danych. Przytrzymanie E przez 1,5 s podłącza nośnik. W czasie
-zagłuszenia działają ostrze i broń. Bajt potrzebuje 35 sekund połączenia w
+zagłuszenia działają ostrze i broń. Bajt potrzebuje 28 sekund połączenia w
 promieniu 4 m. Haker przy porcie zatrzymuje postęp. Po wyzerowaniu HP portu
 przytrzymanie E przywraca połączenie bez utraty przesłanej części.
 Transfer bez resetu daje 40 dodatkowych Danych. Po śmierci próba liczy się od punktu kontrolnego. Początek zagłuszenia kończy aktywne moce, upuszcza obiekt chwytu i kasuje wciśnięcia z hitstopu. Stacja serwisowa przejmuje drugi slot mocy w swoim zasięgu.
@@ -445,7 +445,7 @@ Po „Palaczu” tablica otwiera obronę stacji. Obecność przy schodach przez 
 
 Terminal Bajta pokazuje procent wytrzymałości. Przy połowie HP Bajt ostrzega przez radio. Zniszczenie terminalu ponawia etap łączności. Każda próba zaczyna się z pełnym HP terminalu i od nowa odlicza obronę. Końcowa wysokość wody pochodzi z `floodFinale.surfaceY` poziomu.
 
-Wybicie oddziału ekstrakcyjnego lub upływ 60 s uruchamia odliczanie zastawki. Po 90 s ustają posiłki, woda odcina tunele i po czterech sekundach można opuścić stację szybem. Zapis obejmuje zalanie. Pierwsze ukończenie daje 155 Danych i 2 Rdzenie. Na scenie `?scene=mission&mission=m15-kamienna&debug=1` komenda `mission stage <1-4>` rozpoczyna wskazany etap, a `flood now` przyspiesza otwarcie czynnej zastawki.
+Wybicie oddziału ekstrakcyjnego lub upływ 60 s uruchamia odliczanie zastawki. Po 72 s ustają posiłki, woda odcina tunele i po czterech sekundach można opuścić stację szybem. Zapis obejmuje zalanie. Pierwsze ukończenie daje 155 Danych i 2 Rdzenie. Na scenie `?scene=mission&mission=m15-kamienna&debug=1` komenda `mission stage <1-4>` rozpoczyna wskazany etap, a `flood now` przyspiesza otwarcie czynnej zastawki.
 
 ## M16 — Sala monitorów
 

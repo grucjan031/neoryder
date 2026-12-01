@@ -656,12 +656,16 @@ it('otwarcie zastawki usuwa obsadę torów bez kredytu, rani gracza i zapisuje z
       .poll(async () => (await store.loadMission!())?.floodElapsedS)
       .toBe(4);
     scene.dispose();
-    // Odwrót na antresolę ma pozwolić przeżyć pełne 90 s bez komendy god.
+    // Odwrót na antresolę ma pozwolić przeżyć pełne 72 s bez komendy god.
     await store.saveMission!(dryCheckpoint);
     scene = create(true);
     await scene.init(ctx, new Scene());
     commands.execute('tp -15 -11.6 0 0 5.5');
-    tick(90 * 60 + 2);
+    tick(72 * 60 - 2);
+    expect(scene.query('mission')).toMatchObject({
+      activeEncounters: ['napor'],
+    });
+    tick(4);
     expect(scene.query('mission')).toMatchObject({
       state: 'playing',
       objectives: { zastawka: 'done' },

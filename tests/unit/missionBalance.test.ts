@@ -70,16 +70,18 @@ describe('raport balansu misji', () => {
 
   it('wiąże ekspozycję z czasem celu i aktualizuje średnią krzywej', () => {
     const surge = act[14]!.rows.find((r) => r.id === 'napor')!;
-    expect(surge.times).toEqual([90, 90, 90]);
+    expect(surge.times).toEqual([72, 72, 72]);
     expect(surge.shorter!.percent).toBeLessThan(surge.percent);
     const port = act[19]!.rows.find((r) => r.id === 'port')!;
-    expect(port.times).toEqual([35, 35, 35]);
-    expect(port.percent).toBeCloseTo(port.peakDps * 35);
-    expect(port.shorter!.percent).toBeCloseTo(port.peakDps * 28);
+    expect(port.times).toEqual([28, 28, 28]);
+    expect(port.percent).toBeCloseTo(port.peakDps * 28);
+    expect(port.shorter!.percent).toBeCloseTo(
+      port.peakDps * port.shorter!.duration,
+    );
     expect(port.clearTimes[1]).not.toBe(port.unrestrictedPowerS);
     const drops = act[19]!.rows.find((r) => r.id === 'desant')!;
     expect(drops.suppressed).toBe(true);
-    expect(drops.overlapS).toBeCloseTo(7);
+    expect(drops.overlapS).toBeCloseTo(5.6);
     expect(act[19]!.peaceful).toContain('biuro');
     for (const m of act)
       for (const r of m.rows)
