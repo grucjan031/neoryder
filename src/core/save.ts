@@ -136,6 +136,10 @@ export interface SaveStore {
    */
   loadMetaStrict?(): Promise<MetaSave | null>;
   saveMeta(data: MetaSave): Promise<void>;
+  /** Odczyt i opcjonalny zapis meta w jednej transakcji. Zwrócenie null pomija zapis. */
+  updateMeta?(
+    change: (saved: MetaSave | null) => MetaSave | null,
+  ): Promise<boolean>;
   loadRun(): Promise<RunSave | null>;
   saveRun(data: RunSave): Promise<void>;
   clearRun(): Promise<void>;
@@ -157,6 +161,9 @@ const count = z.number().int().nonnegative();
 const runEndedSchema: z.ZodType<RunEnded> = z.object({
   runId: z.string().min(1),
   summary: z.object({
+    allies: z
+      .array(z.object({ id: z.string().min(1), kills: count }))
+      .optional(),
     modeId: modeIdSchema.optional(),
     missionId: z.string().min(1).optional(),
     missionCompleted: z.boolean().optional(),
@@ -424,6 +431,12 @@ export function createMemorySaveStore(): SaveStore {
     },
     loadMeta: async () => decode(meta, metaSchema, metaMigrations),
     loadMetaStrict: async () => decodeMetaStrict(meta),
+    updateMeta: async (change) => {
+      const next = change(decodeMetaStrict(meta));
+      if (next === null) return false;
+      meta = metaSchema.parse(next);
+      return true;
+    },
     saveMeta: async (data) => {
       assertWritable(meta);
       meta = structuredClone(metaSchema.parse(data));
@@ -496,7 +509,8 @@ export function createIndexedDbSaveStore(dbName = 'neoryder'): SaveStore {
 
   async function write(
     key: string,
-    value?: MetaSave | RunSave | MissionSave,
+    value?:
+      MetaSave | RunSave | MissionSave | ((raw: unknown) => MetaSave | null),
   ): Promise<void> {
     const db = await open();
     return new Promise((resolve, reject) => {
@@ -508,8 +522,10 @@ export function createIndexedDbSaveStore(dbName = 'neoryder'): SaveStore {
         try {
           assertWritable(request.result);
           backupCorrupt(store, key, request.result);
-          if (value === undefined) store.delete(key);
-          else store.put(value, key);
+          const next =
+            typeof value === 'function' ? value(request.result) : value;
+          if (next === undefined) store.delete(key);
+          else if (next !== null) store.put(next, key);
         } catch (error) {
           failure = error;
           tx.abort();
@@ -638,6 +654,16 @@ export function createIndexedDbSaveStore(dbName = 'neoryder'): SaveStore {
     loadMeta: async () =>
       decode(await read('meta'), metaSchema, metaMigrations),
     loadMetaStrict: async () => decodeMetaStrict(await read('meta')),
+    updateMeta: async (change) => {
+      let changed = false;
+      await write('meta', (raw) => {
+        const next = change(decodeMetaStrict(raw));
+        if (next === null) return null;
+        changed = true;
+        return metaSchema.parse(next);
+      });
+      return changed;
+    },
     saveMeta: async (data) => write('meta', metaSchema.parse(data)),
     loadRun: async () => decode(await read('run'), runSchema, runMigrations),
     saveRun: async (data) => write('run', runSchema.parse(data)),

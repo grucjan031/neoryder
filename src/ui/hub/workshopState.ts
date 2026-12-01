@@ -1,4 +1,15 @@
 import { z } from 'zod';
+import { allyDefinitions } from '../../allies/allySchema';
+import { isAllyUnlocked } from '../../allies/roster';
+import {
+  allyLevel,
+  allyProgression,
+  allyStats,
+  gearDefinitions,
+} from '../../allies/progression';
+import { missionCatalog } from '../../world/missionCatalog';
+import squadText from '../../data/ui/squad.pl.json';
+import type { MetaState } from '../../core/metaTypes';
 import { bladeDefinitions } from '../../combat/melee/bladeSchema';
 import { powerDefinitions } from '../../combat/powers/registry';
 import { weaponDefinitions } from '../../combat/weapons/weaponSchema';
@@ -24,6 +35,20 @@ import textData from '../../data/ui/workshop.pl.json';
 
 export const workshopText = z
   .object({
+    squad: z.object({
+      level: z.string(),
+      xp: z.string(),
+      maxLevel: z.string(),
+      unlocked: z.string(),
+      requires: z.string(),
+      gear: z.string(),
+      equippedBy: z.string(),
+      hp: z.string(),
+      accuracy: z.string(),
+      base: z.string(),
+      current: z.string(),
+      role: z.object({ rifleman: z.string(), support: z.string() }),
+    }),
     builds: z.object({
       title: z.string(),
       slot: z.string(),
@@ -674,7 +699,7 @@ export function weaponSheet(def: WeaponDefinition): WeaponSheet {
 export type StatTrend = 'better' | 'worse' | 'changed' | 'same';
 
 export interface StatLine {
-  key: StatKey;
+  key: StatKey | 'maxHealth' | 'accuracy';
   label: string;
   /** Wartość bazowa z jednostką; `null`, gdy karta nie ma porównania. */
   before: string | null;
@@ -682,6 +707,82 @@ export interface StatLine {
   trend: StatTrend;
   beforeHint?: string;
   afterHint?: string;
+}
+
+export function squadCards(state: MetaState) {
+  return [...allyDefinitions.values()].map((def) => {
+    const progress = state.allies[def.id] ?? { xp: 0, gear: null };
+    const level = allyLevel(progress.xp);
+    const unlocked = isAllyUnlocked(def, state.campaign.completed);
+    const missionId = def.unlock?.mission;
+    const mission = missionId && missionCatalog.get(missionId);
+    const lockedHint =
+      !unlocked && missionId
+        ? squadText.locked.replace(
+            '{mission}',
+            mission
+              ? `${String(mission.number).padStart(2, '0')} · ${mission.title}`
+              : missionId,
+          )
+        : null;
+    const stats = allyStats(def, progress);
+    const lines: StatLine[] = (
+      ['maxHealth', 'damage', 'accuracy'] as const
+    ).map((key) => {
+      const before = stats.getBase(key);
+      const after = stats.get(key);
+      const format = (n: number) =>
+        key === 'accuracy'
+          ? `${round(n * 100).toLocaleString('pl-PL')}%`
+          : round(n).toLocaleString('pl-PL');
+      return {
+        key,
+        label:
+          key === 'damage'
+            ? workshopText.stats.damage
+            : key === 'accuracy'
+              ? workshopText.squad.accuracy
+              : workshopText.squad.hp,
+        before: format(before),
+        after: format(after),
+        trend: before === after ? 'same' : after > before ? 'better' : 'worse',
+      };
+    });
+    const gear = [...gearDefinitions.values()]
+      .filter((item) => item.allowed.includes(def.id))
+      .map((item) => {
+        const ownerId = Object.entries(state.allies).find(
+          ([, member]) => member.gear === item.id,
+        )?.[0];
+        return {
+          item,
+          owned: state.unlocks.includes(`allyGear:${item.id}`),
+          equipped: progress.gear === item.id,
+          owner:
+            ownerId && ownerId !== def.id
+              ? allyDefinitions.get(ownerId)?.name
+              : undefined,
+          affordable:
+            state.data >= item.cost.data && state.cores >= item.cost.cores,
+        };
+      });
+    return {
+      id: def.id,
+      name: def.name,
+      role: workshopText.squad.role[def.role],
+      lockedHint,
+      xp: progress.xp,
+      level,
+      floor: allyProgression.thresholds[level - 1]!,
+      next: allyProgression.thresholds[level],
+      abilities: def.abilities.map((ability) => ({
+        ...ability,
+        unlocked: level >= ability.unlockLevel,
+      })),
+      gear,
+      lines,
+    };
+  });
 }
 
 function formatStat(key: StatKey, sheet: WeaponSheet): string {

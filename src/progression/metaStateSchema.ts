@@ -36,6 +36,12 @@ export const metaRunRecordSchema = z.object({
 /** Strukturalna walidacja stanu meta do zapisu; zawartość (id odblokowań) sprawdza MetaManager i dane. */
 export const metaStateSchema: z.ZodType<MetaState> = z
   .object({
+    allies: z
+      .record(
+        z.string().min(1),
+        z.object({ xp: count, gear: z.string().min(1).nullable() }),
+      )
+      .default({}),
     campaign: z.object({
       completed: ids,
       pendingDebrief: z.string().min(1).nullable(),

@@ -2,6 +2,7 @@
   "id": "helixGuard",
   "threatCost": 1.5,
   "kind": "gunner",
+  "elite": true,
   "model": "enemy_helix_guard",
   "grabbable": true,
   "maxHealth": 72,

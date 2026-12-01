@@ -84,6 +84,7 @@ export interface RunAchievementProgress {
 }
 
 export interface RunSummary {
+  allies?: { id: string; kills: number }[];
   modeId?: ModeId;
   missionId?: string;
   missionCompleted?: boolean;

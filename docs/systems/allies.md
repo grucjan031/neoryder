@@ -196,11 +196,24 @@ Pokoje bossa i zagadki są bez zmian.
 
 Zapytania areny: `allies`, `allyKills`, `squadOrder`, `squadPicks`.
 
+## Rozwój drużyny
+
+Każdy uczestnik otrzymuje 3 XP za własne zabójstwo oraz 40 XP za zwycięstwo lub 15 XP za porażkę. Rozliczenie następuje na koniec próby. Powrót do checkpointu misji i przejście do kolejnego pokoju runu zachowują postęp tej próby. Progi poziomów to 0, 120, 320, 650 i 1100 XP. Każdy poziom powyżej pierwszego daje +6% maksymalnego zdrowia i +5% obrażeń.
+
+| Sojusznik | Poziom 2                                                                                                       | Poziom 4                                                                                                                                                |
+| --------- | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Nadia     | Namiar oznacza elitę lub bossa na 6 s. Cała drużyna zadaje celowi o 20% więcej obrażeń. Odnowienie 20 s.       | Strzał przebijający trafia do dwóch celów za potrójne obrażenia przy rozkazie skupienia ognia lub przeciw celowi z co najmniej 60% HP. Odnowienie 15 s. |
+| Szron     | Tarcza polowa osłania gracza przez 5 s, gdy ma poniżej 40% HP i znajduje się w promieniu 8 m. Odnowienie 30 s. | Granat ogłuszający razi grupę co najmniej trzech wrogów w promieniu 4 m. Ogłuszenie trwa 1,5 s. Odnowienie 18 s.                                        |
+
+W zakładce **Drużyna** warsztatu zakup odblokowuje przedmiot na stałe. Aby przenieść go między sojusznikami, najpierw zdejmij go z aktualnego właściciela. Płyty, amunicja i autostrzykawka pasują do obu postaci. Nadia może też założyć celownik, a Szron chłodnicę. Autostrzykawka podnosi sojusznika po 4 s raz w danej próbie.
+
+W kryjówce `ally xp <id> <n>` dodaje XP, a `ally gear <id> <gearId|none>` zmienia wyposażenie w meta. W scenie walki te komendy działają na lokalnym składzie. W `?scene=ally-test&debug=1` można użyć `ally ability szron tarczaPolowa` i `ally ability nadia namiar`. Stan rozwoju pokazuje `query('allyProgress')`.
+
 ## Ograniczenia MVP
 
 - Sojusznicy nie reagują na zagrożenia otoczenia (`HazardSystem` ich nie widzi) i nie mają statusów.
 - Bez dźwięku strzałów i głosu (kwestie tylko jako napisy).
-- Zapis runu pamięta tylko zdrowie członków; rozkaz (`T`) i licznik zabójstw zaczynają się od nowa w każdym pokoju.
+- Rozkaz (`T`) zaczyna się od nowa w każdym pokoju.
 - Sloty dyrektora wrogów liczą się wokół gracza, także gdy wróg celuje w sojusznika.
 
 ## Testy

@@ -1,4 +1,12 @@
 import workshopLabels from '../data/ui/workshop.pl.json';
+import { allyDefinitions } from '../allies/allySchema';
+import {
+  addAllyXp,
+  allyOutcomeXp,
+  gearFor,
+  setAllyGear,
+} from '../allies/progression';
+import { isAllyUnlocked } from '../allies/roster';
 import type { EventBus } from '../core/events';
 import { Rng } from '../core/rng';
 import { tuning } from '../core/tuning';
@@ -195,6 +203,7 @@ export class MetaManager {
     rules: MetaRules = defaultMetaRules,
   ) {
     this.current = structuredClone(state);
+    this.current.allies ??= {};
     this.current.savedBuilds ??= [];
     this.events = events;
     this.rules = rules;
@@ -398,7 +407,7 @@ export class MetaManager {
           .shuffle(found)
           .slice(0, Math.max(0, tuning.run.deathModulePoolSize));
     if (moduleIds.length) s.pendingExtractions.push({ runId, moduleIds });
-    s.appliedRunIds = [...s.appliedRunIds, runId].slice(-MAX_APPLIED_RUN_IDS);
+    this.applyAllyOutcome(summary.allies ?? [], summary.outcome, runId);
     let threatUnlocked = false;
     if (
       victory &&
@@ -448,6 +457,32 @@ export class MetaManager {
 
   hasAchievement(id: string): boolean {
     return this.current.achievements.unlocked.includes(id);
+  }
+
+  /** Wspólny znacznik rozliczenia dla pełnych nagród i prób wynagradzających tylko drużynę. */
+  applyAllyOutcome(
+    members: readonly { id: string; kills: number }[],
+    outcome: RunSummary['outcome'],
+    attemptId: string,
+  ): boolean {
+    const state = this.current;
+    if (state.appliedRunIds.includes(attemptId)) return false;
+    const paid = new Set<string>();
+    for (const { id, kills } of members) {
+      if (
+        paid.has(id) ||
+        !allyDefinitions.has(id) ||
+        !Number.isSafeInteger(kills) ||
+        kills < 0
+      )
+        continue;
+      this.addAllyXp(id, allyOutcomeXp(kills, outcome));
+      paid.add(id);
+    }
+    state.appliedRunIds = [...state.appliedRunIds, attemptId].slice(
+      -MAX_APPLIED_RUN_IDS,
+    );
+    return true;
   }
 
   private get achievementRules(): ReadonlyMap<string, AchievementDefinition> {
@@ -500,6 +535,45 @@ export class MetaManager {
 
   clearDebrief(): void {
     this.current.campaign.pendingDebrief = null;
+  }
+
+  addAllyXp(id: string, amount: number): void {
+    addAllyXp(this.current.allies, id, amount);
+  }
+
+  private checkAlly(id: string): void {
+    const ally = allyDefinitions.get(id);
+    if (!ally || !isAllyUnlocked(ally, this.current.campaign.completed))
+      throw new Error('Sojusznik jest niedostępny.');
+  }
+
+  buyAllyGear(id: string, gearId: string): void {
+    this.checkAlly(id);
+    const { cost } = gearFor(id, gearId);
+    const key = `allyGear:${gearId}`;
+    if (this.isUnlocked(key)) throw new Error('Już odblokowane.');
+    if (this.current.data < cost.data) throw new Error('Za mało Danych.');
+    if (this.current.cores < cost.cores) throw new Error('Za mało Rdzeni.');
+    this.current.data -= cost.data;
+    this.current.cores -= cost.cores;
+    this.current.unlocks.push(key);
+    this.events?.emit('unlock_purchased', { id: key });
+    this.grantFlag(ACHIEVEMENT_IDS.firstPurchase);
+  }
+
+  equipAllyGear(id: string, gearId: string | null): void {
+    this.checkAlly(id);
+    setAllyGear(this.current.allies, id, gearId, (gear) => {
+      if (!this.isUnlocked(`allyGear:${gear}`))
+        throw new Error('Najpierw kup przedmiot.');
+    });
+  }
+
+  setDebugAllyGear(id: string, gearId: string | null): void {
+    setAllyGear(this.current.allies, id, gearId, (gear) => {
+      const key = `allyGear:${gear}`;
+      if (!this.isUnlocked(key)) this.current.unlocks.push(key);
+    });
   }
 
   buyUnlock(id: string): void {

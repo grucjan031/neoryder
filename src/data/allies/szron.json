@@ -29,7 +29,48 @@
     "pantsColor": "#33373d",
     "accentColor": "#ffae1a"
   },
+  "abilities": [
+    {
+      "id": "tarczaPolowa",
+      "name": "Tarcza polowa",
+      "description": "Osłania cię barierą przez 5 s, gdy masz mniej niż 40% zdrowia i jesteś w promieniu 8 m.",
+      "unlockLevel": 2,
+      "cooldownS": 30,
+      "trigger": {
+        "kind": "woundedLeader",
+        "belowHp": 0.4,
+        "radiusM": 8
+      },
+      "effect": {
+        "kind": "barrier",
+        "durationS": 5
+      }
+    },
+    {
+      "id": "granatOgluszajacy",
+      "name": "Granat ogłuszający",
+      "description": "Rzuca granat w skupisko co najmniej trzech wrogów. Wybuch ogłusza na 1,5 s.",
+      "unlockLevel": 4,
+      "cooldownS": 18,
+      "trigger": {
+        "kind": "cluster",
+        "count": 3,
+        "radiusM": 4
+      },
+      "effect": {
+        "kind": "lob",
+        "radiusM": 4,
+        "damage": 6,
+        "status": "stunned",
+        "durationS": 1.5,
+        "speed": 22,
+        "gravity": 9.81
+      }
+    }
+  ],
   "barks": {
+    "ability_tarczaPolowa": ["Trzymaj się, stawiam tarczę!"],
+    "ability_granatOgluszajacy": ["Granat, głowy nisko!"],
     "orderFocus": ["Ten? Już mój.", "Biorę wskazanego."],
     "orderMove": ["Tam stanę.", "Zajmę punkt."],
     "orderFollow": ["Idę.", "Prowadź."],

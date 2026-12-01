@@ -236,7 +236,7 @@ export interface GameEvents {
   ally_revived: {
     id: EntityId;
     ally: string;
-    by: 'player' | 'checkpoint' | 'debug';
+    by: 'player' | 'checkpoint' | 'debug' | 'injector';
   };
   /** Powalony nie doczekał pomocy: wraca przy następnym checkpoincie albo po fali. */
   ally_evacuated: { id: EntityId; ally: string };

@@ -17,7 +17,50 @@ export const ALLY_BARKS = [
   'orderFollow',
   'orderCover',
 ] as const;
-export type AllyBark = (typeof ALLY_BARKS)[number];
+type BasicBark = (typeof ALLY_BARKS)[number];
+export type AllyBark = BasicBark | `ability_${string}`;
+
+const fraction = z.number().min(0).max(1);
+export const abilitySchema = z.object({
+  id,
+  name: id,
+  description: id,
+  unlockLevel: z.union([z.literal(2), z.literal(4)]),
+  cooldownS: positive,
+  trigger: z.discriminatedUnion('kind', [
+    z.object({ kind: z.literal('elite') }),
+    z.object({ kind: z.literal('focusOrHealthy'), minHp: fraction }),
+    z.object({
+      kind: z.literal('woundedLeader'),
+      belowHp: fraction,
+      radiusM: positive,
+    }),
+    z.object({
+      kind: z.literal('cluster'),
+      count: z.number().int().positive(),
+      radiusM: positive,
+    }),
+  ]),
+  effect: z.discriminatedUnion('kind', [
+    z.object({ kind: z.literal('mark'), status: id, durationS: positive }),
+    z.object({
+      kind: z.literal('pierce'),
+      multiplier: positive,
+      targets: z.number().int().positive(),
+    }),
+    z.object({ kind: z.literal('barrier'), durationS: positive }),
+    z.object({
+      kind: z.literal('lob'),
+      radiusM: positive,
+      damage: positive,
+      status: id,
+      durationS: positive,
+      speed: positive,
+      gravity: positive,
+    }),
+  ]),
+});
+export type AllyAbility = z.infer<typeof abilitySchema>;
 
 /** Profil strzału jak u Strzelca: seria pocisków, przerwa, co kilka serii przeładowanie albo chłodzenie. */
 export const allyWeaponSchema = z
@@ -64,16 +107,37 @@ export const allySchema = z
         accentColor: color,
       })
       .strict(),
-    barks: z.object(
-      Object.fromEntries(
-        ALLY_BARKS.map((kind) => [
-          kind,
-          kind.startsWith('order') ? lines.length(2) : lines,
-        ]),
-      ) as Record<AllyBark, typeof lines>,
-    ),
+    abilities: z.tuple([abilitySchema, abilitySchema]),
+    barks: z
+      .object(
+        Object.fromEntries(
+          ALLY_BARKS.map((kind) => [
+            kind,
+            kind.startsWith('order') ? lines.length(2) : lines,
+          ]),
+        ) as Record<BasicBark, typeof lines>,
+      )
+      .catchall(lines),
   })
-  .strict();
+  .strict()
+  .superRefine((ally, ctx) => {
+    const [first, second] = ally.abilities;
+    if (
+      first.unlockLevel !== 2 ||
+      second.unlockLevel !== 4 ||
+      first.id === second.id
+    )
+      ctx.addIssue({
+        code: 'custom',
+        message: 'Wymagane są różne umiejętności na poziomie 2 i 4.',
+      });
+    for (const ability of ally.abilities)
+      if (!ally.barks[`ability_${ability.id}`])
+        ctx.addIssue({
+          code: 'custom',
+          message: `Brak kwestii umiejętności ${ability.id}.`,
+        });
+  });
 export type AllyDefinition = z.infer<typeof allySchema>;
 export type AllyWeapon = AllyDefinition['weapon'];
 
@@ -97,9 +161,16 @@ export function loadAllyDefinitions(
   return definitions;
 }
 
-const modules = import.meta.glob('../data/allies/*.json', {
-  eager: true,
-  import: 'default',
-});
+const modules = import.meta.glob(
+  [
+    '../data/allies/*.json',
+    '!../data/allies/gear.json',
+    '!../data/allies/progression.json',
+  ],
+  {
+    eager: true,
+    import: 'default',
+  },
+);
 
 export const allyDefinitions = loadAllyDefinitions(Object.values(modules));

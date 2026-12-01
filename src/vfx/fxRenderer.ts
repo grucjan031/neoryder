@@ -145,12 +145,7 @@ export class StatusVfxRenderer {
       caps.sparks,
       true,
     );
-    this.stars = new InstancedFx(
-      triangleGeometry(),
-      basic(),
-      caps.stars,
-      false,
-    );
+    this.stars = new InstancedFx(triangleGeometry(), basic(), caps.stars, true);
     this.root.add(this.flames.mesh, this.sparks.mesh, this.stars.mesh);
   }
 

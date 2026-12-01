@@ -1,0 +1,46 @@
+[
+  {
+    "id": "plytyBalistyczne",
+    "name": "Płyty balistyczne",
+    "description": "Podnoszą maksymalne zdrowie o 25%.",
+    "allowed": ["nadia", "szron"],
+    "cost": { "data": 60, "cores": 0 },
+    "modifiers": [{ "stat": "maxHealth", "value": 0.25 }]
+  },
+  {
+    "id": "amunicjaPrzeciwpancerna",
+    "name": "Amunicja przeciwpancerna",
+    "description": "Zwiększa obrażenia o 15%.",
+    "allowed": ["nadia", "szron"],
+    "cost": { "data": 80, "cores": 1 },
+    "modifiers": [{ "stat": "damage", "value": 0.15 }]
+  },
+  {
+    "id": "autostrzykawka",
+    "name": "Autostrzykawka",
+    "description": "Raz na próbę podnosi sojusznika 4 s po powaleniu.",
+    "allowed": ["nadia", "szron"],
+    "cost": { "data": 100, "cores": 1 },
+    "modifiers": [],
+    "reviveAfterS": 4
+  },
+  {
+    "id": "celownikZwiadowczy",
+    "name": "Celownik zwiadowczy",
+    "description": "Zwiększa celność o 10% i zasięg walki o 20%.",
+    "allowed": ["nadia"],
+    "cost": { "data": 70, "cores": 1 },
+    "modifiers": [
+      { "stat": "accuracy", "value": 0.1 },
+      { "stat": "engageRange", "value": 0.2 }
+    ]
+  },
+  {
+    "id": "chlodnicaLufy",
+    "name": "Chłodnica lufy",
+    "description": "Skraca przeładowanie o 25%.",
+    "allowed": ["szron"],
+    "cost": { "data": 70, "cores": 1 },
+    "modifiers": [{ "stat": "reloadTime", "value": -0.25 }]
+  }
+]

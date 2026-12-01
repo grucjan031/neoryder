@@ -1,5 +1,7 @@
 import { moduleDefinitions } from '../progression/moduleSchema';
 import { allyDefinitions } from '../allies/allySchema';
+import { allyStats } from '../allies/progression';
+import type { MetaState } from '../core/metaTypes';
 import { healSquad } from '../allies/roster';
 import type { SquadMemberState } from '../allies/roster';
 import {
@@ -77,6 +79,7 @@ export interface NewRunOptions {
   threatLevel?: number;
   /** Id członków drużyny gracza (już sprawdzone przez wołającego); domyślnie brak. */
   squad?: readonly string[];
+  allyProgress?: MetaState['allies'];
   /**
    * Bazowe `maxHealth` gracza bez talentów (domyślnie `initialHp` menedżera). Talenty podnoszące
    * `maxHealth` są uwzględniane w pełnym zdrowiu na starcie runu.
@@ -291,7 +294,11 @@ export class RunManager {
     const squad: SquadMemberState[] = [...new Set(options.squad ?? [])].flatMap(
       (id) => {
         const definition = allyDefinitions.get(id);
-        return definition ? [{ id, hp: definition.hp }] : [];
+        if (!definition) return [];
+        const hp = allyStats(definition, options.allyProgress?.[id]).get(
+          'maxHealth',
+        );
+        return [{ id, hp, ...(hp !== definition.hp && { maxHp: hp }) }];
       },
     );
     const threatLevel = options.threatLevel ?? 0;
@@ -441,7 +448,7 @@ export class RunManager {
       this.currentState.energy = Math.max(0, roomState.energy);
     if (roomState?.squad && this.currentState.squad)
       this.currentState.squad = roomState.squad.map((member) => ({
-        id: member.id,
+        ...member,
         hp: Math.max(0, member.hp),
       }));
 
@@ -716,6 +723,12 @@ export class RunManager {
     }
 
     const summary: RunSummary = {
+      ...(this.currentState.squad?.length && {
+        allies: this.currentState.squad.map(({ id, kills }) => ({
+          id,
+          kills: kills ?? 0,
+        })),
+      }),
       ...(this.currentState.modeId ? { modeId: this.currentState.modeId } : {}),
       ...(this.currentState.missionId
         ? {

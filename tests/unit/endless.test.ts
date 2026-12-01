@@ -15,6 +15,7 @@ import {
 import { tuning } from '../../src/core/tuning';
 import { createStarterMetaState } from '../../src/progression/progressionSchema';
 import { Arena } from '../../src/scenes/arena';
+import arenaWaves from '../../src/data/waves/arena.json';
 import { CommandRegistry } from '../../src/ui/debugCommands';
 import {
   scoreTime,
@@ -173,7 +174,7 @@ afterEach(() => {
   for (const scene of active.splice(0)) scene.dispose();
 });
 
-async function setupArena() {
+async function setupArena(mode: 'endless' | 'arena' | 'freeplay' = 'endless') {
   const store = createMemorySaveStore();
   const bus = new EventBus();
   let playerId = 0;
@@ -181,7 +182,7 @@ async function setupArena() {
     if (kind === 'player') playerId = id;
   });
   const commands = new CommandRegistry();
-  const scene = new Arena(false, false, 'endless', store.endless);
+  const scene = new Arena(false, false, mode, store.endless, false, store);
   const settings = structuredClone(tuning);
   settings.endless.firstBreakS = 0;
   settings.endless.breakS = 0;
@@ -263,6 +264,40 @@ it('śmierć rozlicza próbę jeden raz, aktualizuje rekord i pozwala zagrać od
     score: { wave: 0, elapsedS: 0 },
     implants: [],
   });
+});
+
+it.each(['endless', 'freeplay'] as const)(
+  'w %s śmierć z drużyną przed pierwszą falą rozlicza tylko XP sojusznika',
+  async (mode) => {
+    const { scene, die, store } = await setupArena(mode);
+    scene.chooseLoadout('classic', undefined, ['szron']);
+    die();
+    die();
+    await vi.waitFor(() =>
+      expect(scene.query('endless')).toMatchObject({ settlement: 'saved' }),
+    );
+    expect((await store.loadMeta())?.meta).toMatchObject({
+      xp: 0,
+      allies: { szron: { xp: 15, gear: null } },
+      stats: { runs: 0 },
+    });
+  },
+);
+
+it('zwycięstwo w ostatniej fali areny rozlicza próbę tylko raz, ponowna próba startuje z trwałym XP', async () => {
+  const { scene, die, store, bus } = await setupArena('arena');
+  scene.chooseLoadout('classic', undefined, ['szron']);
+  bus.emit('wave_cleared', { wave: arenaWaves.waves.length });
+  die();
+  await vi.waitFor(async () =>
+    expect((await store.loadMeta())?.meta.allies.szron?.xp).toBe(40),
+  );
+  scene.reset();
+  die();
+  await vi.waitFor(async () =>
+    expect((await store.loadMeta())?.meta.allies.szron?.xp).toBe(55),
+  );
+  expect(scene.query('allyProgress')).toMatchObject({ szron: { xp: 55 } });
 });
 
 describe('rekord endless: odczyt', () => {

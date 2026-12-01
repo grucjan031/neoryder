@@ -47,7 +47,13 @@ export interface MetaRunRecord {
   achievements?: string[];
 }
 
+export interface AllyProgress {
+  xp: number;
+  gear: string | null;
+}
+
 export interface MetaState {
+  allies: Record<string, AllyProgress>;
   /** W starszych stanach pole jest pominięte. */
   savedBuilds?: { id: number; name: string; loadout: LoadoutChoice }[];
   campaign: { completed: string[]; pendingDebrief: string | null };

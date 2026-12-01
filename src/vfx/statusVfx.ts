@@ -102,7 +102,8 @@ export class StatusVfx {
       for (const [status, effect] of map) {
         if (status === 'burning') this.emitFlames(body, effect, dt, t);
         else if (status === 'overload') this.emitSparks(body, effect, dt, t);
-        else if (status === 'stunned') this.placeStars(body, t);
+        else if (status === 'stunned' || status === 'marked')
+          this.placeStars(body, t, status === 'marked' ? 0xffae1a : WHITE);
       }
     }
   }
@@ -234,7 +235,7 @@ export class StatusVfx {
     }
   }
 
-  private placeStars(body: EnemyBody, t: Tuning['vfx']): void {
+  private placeStars(body: EnemyBody, t: Tuning['vfx'], color: number): void {
     for (let i = 0; i < t.statusStarCount; i++) {
       if (this.starCount >= this.stars.length) return;
       const s = this.stars[this.starCount++]!;
@@ -250,7 +251,7 @@ export class StatusVfx {
       s.dy = 0;
       s.dz = Math.sin(angle);
       s.roll = this.time * 3 + i;
-      s.color = WHITE;
+      s.color = color;
     }
   }
 }

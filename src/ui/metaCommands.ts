@@ -1,4 +1,5 @@
 import type { SaveStore } from '../core/save';
+import { registerAllyProgressCommands } from '../allies/sceneProgress';
 import type { MetaManager } from '../progression/meta';
 import { saveMetaManager } from '../progression/metaSave';
 
@@ -33,6 +34,7 @@ export function registerMetaCommands(
   host: CommandHost | undefined,
   manager: MetaManager,
   store: SaveStore,
+  options: { allies?: boolean } = {},
 ): MetaCommandsHandle {
   const offs: (() => void)[] = [];
   let pending: Promise<void> = Promise.resolve();
@@ -55,6 +57,12 @@ export function registerMetaCommands(
   register('meta state', 'meta state — stan meta-progresu (JSON)', () =>
     JSON.stringify(manager.state),
   );
+  if (options.allies)
+    registerAllyProgressCommands(register, {
+      addXp: (id, n) => manager.addAllyXp(id, n),
+      equip: (id, gear) => manager.setDebugAllyGear(id, gear),
+      changed: persist,
+    });
   for (const [name, label, apply] of [
     ['xp', 'Doświadczenie', (n: number) => manager.debugAddXp(n)],
     ['data', 'Dane', (n: number) => manager.debugAddData(n)],

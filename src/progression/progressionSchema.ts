@@ -103,6 +103,7 @@ export function createStarterMetaState(
 ): MetaState {
   return {
     xp: starter.xp,
+    allies: {},
     data: starter.data,
     cores: starter.cores,
     talents: [...starter.talents],

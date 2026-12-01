@@ -7,7 +7,15 @@ import type { GameContext } from '../core/context';
 import type { EntityRegistry } from '../core/entities';
 import type { EntityId } from '../core/events';
 import type { Vec3 } from '../core/math';
-import { Stats } from '../core/stats';
+import { allyStats, allyLevel, gearDefinitions } from './progression';
+import type { AllyProgress } from '../core/metaTypes';
+import type { PlayerEnergy } from '../combat/powers/energy';
+import { BarrierPower } from '../combat/powers/barrier';
+import { powerDefinitions } from '../combat/powers/definitions';
+import type { StatusSystem } from '../combat/status/statusSystem';
+import { length, normalize, sub, scale } from '../core/math';
+import type { AbilityTarget } from './abilities';
+import type { AllyAbility } from './allySchema';
 import { CollisionGroup, interactionGroups } from '../physics';
 import { resolveSquadOrder, type OrderHit, type SquadOrder } from './orders';
 import { Ally } from './ally';
@@ -41,6 +49,10 @@ export interface SquadHost {
   damage: DamageSystem;
   hurtboxes: Hurtboxes;
   projectiles: ProjectileSystem;
+  statuses?: Pick<StatusSystem, 'apply'>;
+  energy?(): PlayerEnergy;
+  aim?(): { origin: Vec3; dir: Vec3 };
+  progress?(id: string): AllyProgress | undefined;
   navigation(): AllyNavigation | null;
   leader(): SquadLeader;
   /** Żywi wrogowie: stopy i wysokość środka sylwetki. */
@@ -71,6 +83,7 @@ export type SquadCommandRegister = (
  * pociski drużyny gracza), podaje im świat przez Rapiera i wybiera cele wrogom (`targetFor`).
  */
 export class AllySquad {
+  fieldBarrier?: BarrierPower;
   private readonly members: Member[] = [];
   private readonly off: (() => void)[] = [];
   /** Kto ostatnio ranił gracza: id wroga → czas drużyny. */
@@ -93,7 +106,16 @@ export class AllySquad {
       clear: (from, to) => this.clear(from, to),
       ground: (point) => this.ground(point),
       hostiles: () => this.hostileCache,
-      leader: () => host.leader(),
+      leader: () => {
+        const leader = host.leader(),
+          health = host.damage.health(leader.id);
+        return {
+          ...leader,
+          hpFraction: health ? health.current / health.max : 1,
+        };
+      },
+      useAbility: (self, ability, target, origin) =>
+        this.useAbility(self, ability, target, origin),
       mates: (self) =>
         this.members
           .filter((m) => m.ally !== self && !m.ally.down)
@@ -157,11 +179,8 @@ export class AllySquad {
     const { entities, damage, hurtboxes, world, rapier } = this.host;
     // Drużyna neutralna w rejestrze: powalenie nie emituje `player_died` ani `enemy_killed`.
     const entity = entities.create(`ally:${id}`, 'neutral');
-    const stats = new Stats({
-      maxHealth: definition.hp,
-      moveSpeed: definition.moveSpeed,
-      damage: definition.weapon.damage,
-    });
+    const progress = this.host.progress?.(id);
+    const stats = allyStats(definition, progress);
     const health = new Health(() => stats.get('maxHealth'));
     const taken = new Set<number>(this.members.map((m) => m.ally.slot));
     let slot = 0;
@@ -177,6 +196,8 @@ export class AllySquad {
       t,
       this.host.ctx.rng.fork(`ally:${id}`),
     );
+    ally.level = allyLevel(progress?.xp ?? 0);
+    ally.reviveAfterS = gearDefinitions.get(progress?.gear ?? '')?.reviveAfterS;
     damage.register(entity, health, {
       stats,
       invulnerable: () => ally.invulnerable,
@@ -212,20 +233,39 @@ export class AllySquad {
   }
 
   /** Dołącza sojusznika przy graczu (wejście do pokoju); `hp` z zapisu runu, 0 = powalony. */
-  join(id: string, hp?: number): Ally | null {
-    return this.add(
+  join(id: string, hp?: number, state?: SquadMemberState): Ally | null {
+    const ally = this.add(
       id,
       this.spot(this.host.leader().position, this.members.length),
       hp,
     );
+    if (state) ally?.restoreAttempt(state);
+    return ally;
+  }
+
+  refreshProgress(id: string): void {
+    const ally = this.get(id);
+    if (!ally) return;
+    const progress = this.host.progress?.(id);
+    ally.level = allyLevel(progress?.xp ?? 0);
+    ally.reviveAfterS = gearDefinitions.get(progress?.gear ?? '')?.reviveAfterS;
+    ally.refreshStats(allyStats(ally.definition, progress));
   }
 
   /** Stan drużyny do zapisu runu; powalony ma zdrowie 0. */
   exportState(): SquadMemberState[] {
-    return this.members.map(({ ally }) => ({
-      id: ally.definition.id,
-      hp: ally.down ? 0 : ally.snapshot().hp,
-    }));
+    return this.members.map(({ ally }) => {
+      const { id, hp, maxHp } = ally.snapshot();
+      const cooldowns = ally.exportCooldowns();
+      return {
+        id,
+        hp,
+        ...(maxHp !== ally.definition.hp ? { maxHp } : {}),
+        ...(ally.kills ? { kills: ally.kills } : {}),
+        ...(cooldowns && { cooldowns }),
+        ...(ally.injectorUsed ? { injectorUsed: true } : {}),
+      };
+    });
   }
 
   remove(id: string): boolean {
@@ -238,6 +278,7 @@ export class AllySquad {
 
   /** Usuwa całą drużynę (reset sceny); rozkaz wraca do „za mną”. */
   dismiss(): void {
+    this.fieldBarrier?.reset();
     for (const member of this.members.splice(0)) this.release(member);
     this.attackers.clear();
     this.enemyTargets.clear();
@@ -389,13 +430,20 @@ export class AllySquad {
 
   /** `reviveHeld`: gracz trzyma klawisz interakcji (podnoszenie powalonego w zasięgu). */
   step(dt: number, reviveHeld: boolean): void {
-    if (!(dt > 0) || this.members.length === 0) return;
+    if (!(dt > 0)) return;
+    this.fieldBarrier?.step(dt, {
+      pressed: false,
+      held: false,
+      released: false,
+    });
+    if (this.members.length === 0) return;
     this.timeS += dt;
     const memory = this.host.ctx.tuning.allies.threatMemoryS;
     this.hostileCache = this.host
       .hostiles(this.order.order === 'focus')
       .map((hostile) => ({
         ...hostile,
+        hpFraction: this.hpFraction(hostile.id),
         attackingPlayer:
           (this.order.order === 'cover' &&
             this.enemyTargets.get(hostile.id) === this.host.leader().id) ||
@@ -510,6 +558,26 @@ export class AllySquad {
           : 'Sojusznik już jest w drużynie albo brak miejsca.';
       },
     );
+    register(
+      'ally ability',
+      'ally ability <id> <abilityId>',
+      ([id, abilityId, ...rest]) => {
+        const ally = this.get(id ?? '');
+        const ability = ally?.definition.abilities.find(
+          (a) => a.id === abilityId,
+        );
+        if (!ally || !ability || rest.length)
+          return 'Podaj sojusznika i jego umiejętność.';
+        this.hostileCache = this.host.hostiles(true).map((h) => ({
+          ...h,
+          hpFraction: this.hpFraction(h.id),
+          attackingPlayer: false,
+        }));
+        return ally.useAbility(ability, true)
+          ? ability.name
+          : 'Brak dostępnego celu.';
+      },
+    );
     register('ally down', 'ally down <id> — powal sojusznika', (a) =>
       a.length === 1 && this.knockDown(a[0]!)
         ? 'Sojusznik powalony.'
@@ -572,6 +640,7 @@ export class AllySquad {
   }
 
   dispose(): void {
+    this.fieldBarrier?.reset();
     for (const off of this.off.splice(0)) off();
     for (const member of this.members.splice(0)) this.release(member);
     this.attackers.clear();
@@ -579,6 +648,95 @@ export class AllySquad {
   }
 
   // ------------------------------------------------------------------ wnętrze
+
+  private hpFraction(id: EntityId): number {
+    const health = this.host.damage.health(id);
+    return health ? health.current / health.max : 1;
+  }
+
+  private useAbility(
+    self: Ally,
+    ability: AllyAbility,
+    target: AbilityTarget,
+    origin: Vec3,
+  ): boolean {
+    const effect = ability.effect;
+    const h = this.host;
+    if (effect.kind === 'mark')
+      return (
+        target.id !== undefined &&
+        !!h.statuses?.apply(
+          target.id,
+          { id: effect.status, durationS: effect.durationS },
+          self.entity,
+        )
+      );
+    if (effect.kind === 'barrier') {
+      const def = powerDefinitions.get('barrier');
+      if (def?.kind !== 'barrier' || !h.aim || !h.energy) return false;
+      this.fieldBarrier ??= new BarrierPower(
+        { ...def, costPerReflect: 0 },
+        {
+          owner: h.leader().id,
+          bus: h.ctx.bus,
+          tuning: h.ctx.tuning,
+          damage: h.damage,
+          energy: h.energy(),
+          aim: () => h.aim!(),
+          targets: () => this.hostileCache,
+          projectiles: h.projectiles,
+          castWall: () => null,
+        },
+      );
+      this.fieldBarrier.deploy(effect.durationS);
+      return true;
+    }
+    const offset = sub(target.position, origin),
+      w = self.definition.weapon;
+    if (
+      !this.clear(self.center(), origin) ||
+      !this.clear(origin, target.position)
+    )
+      return false;
+    const shot = {
+      owner: self.entity,
+      team: 'player' as const,
+      origin,
+      tags: w.tags,
+    };
+    if (effect.kind === 'pierce') {
+      h.projectiles.spawn({
+        ...shot,
+        dir: normalize(offset),
+        speed: w.projectileSpeed,
+        damage:
+          (h.damage.stats(self.entity)?.get('damage') ?? w.damage) *
+          effect.multiplier,
+        pierce: { count: effect.targets, falloff: 0 },
+        lifetimeS: w.projectileLifetimeS,
+      });
+    } else {
+      const time = Math.max(1e-6, length(offset) / effect.speed);
+      const velocity = scale(offset, 1 / time);
+      velocity.y += (effect.gravity * time) / 2;
+      h.projectiles.spawn({
+        ...shot,
+        dir: normalize(velocity),
+        speed: length(velocity),
+        gravity: effect.gravity,
+        damage: 0,
+        lifetimeS: time,
+        explode: {
+          enemiesOnly: true,
+          radiusM: effect.radiusM,
+          damage: effect.damage,
+          tags: w.tags,
+          statuses: [{ id: effect.status, durationS: effect.durationS }],
+        },
+      });
+    }
+    return true;
+  }
 
   private release(member: Member): void {
     const { entities, damage, hurtboxes, world } = this.host;

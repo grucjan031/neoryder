@@ -2902,3 +2902,11 @@ Opcjonalny argument `wind` w kroku pokoju i gracza przekazuje poziome składowe 
 Warsztat adresuje trzy sloty numerami 1–3. `MetaManager.saveBuild(slot, name)` zapisuje kopię wyboru, `applyBuild(slot)` zwraca listę brakujących odblokowań (pusta oznacza powodzenie), a `deleteBuild(slot)` zwalnia slot. Zapis na dysk wykonuje host warsztatu.
 
 `RangeMeter.record(tS, amount, flags)` przyjmuje dodatnie obrażenia i czas symulacji w sekundach, w kolejności trafień. `snapshot(tS)` podaje DPS z okna (tS − N, tS], najwyższy DPS od resetu, sumę obrażeń, liczbę trafień, udziały krytyków i punktów słabych oraz czas od pierwszego trafienia. `reset()` rozpoczyna nową serię. `ttkTable(dps, enemyIds)` zwraca w kolejności wejściowej wiersze z identyfikatorem wroga i czasem w sekundach.
+
+## R13-Z3 — rozwój sojuszników
+
+Meta przechowuje `allies[id] = { xp, gear }`. Poprzednie zapisy otrzymują pusty słownik. Warsztat i symulacja pobierają statystyki przez `allyStats(definition, progress)`. `MetaManager.buyAllyGear(allyId, gearId)` odblokowuje `allyGear:<gearId>` w `unlocks`. `equipAllyGear(allyId, gearId | null)` sprawdza właściciela, dostępność postaci i zgodność przedmiotu.
+
+`RunSummary.allies?: { id: string; kills: number }[]` trafia do `MetaManager.applyRun`. Tryby rozliczające wyłącznie drużynę wywołują `applyAllyOutcome(members, outcome, attemptId)`. Oba rozliczenia korzystają ze wspólnej reguły XP i historii rozliczonych prób. `SquadMemberState` przenosi między pokojami zdrowie, opcjonalne podwyższone maksimum, zabójstwa, zużycie autostrzykawki i pozostałe czasy odnowienia umiejętności w sekundach (`cooldowns`).
+
+`SquadHost.progress(id)` udostępnia rozwój postaci przy wejściu do sceny. Definicje sojuszników mają dwie pozycje `abilities` z warunkiem, efektem, poziomem i odnowieniem. Użycie emituje kwestię `ally_bark` z kluczem `ability_<id>`. Powrót po autostrzykawce emituje `ally_revived` z `by: 'injector'`. W debug `query('allyProgress')` zwraca słownik z XP, poziomem i wyposażeniem, `query('allyBarrier')` stan tarczy polowej, a `query('allyMarked')` identyfikatory oznaczonych żywych wrogów.
