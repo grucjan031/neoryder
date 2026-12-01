@@ -30,11 +30,12 @@ const allNodes: TalentNode[] = [...talentTrees.values()].flatMap(
 const nodeById = new Map(allNodes.map((node) => [node.id, node]));
 
 describe('dane drzewek talentów', () => {
-  it('ma komplet drzewek: 8 + 8 + 8 + 6 węzłów', () => {
+  it('ma komplet węzłów w czterech drzewkach', () => {
     expect([...talentTrees.keys()].sort()).toEqual([...TREE_IDS].sort());
-    for (const tree of ['blade', 'resonance', 'gunner'] as const)
-      expect(talentTrees.get(tree)?.nodes).toHaveLength(8);
-    expect(talentTrees.get('hybrid')?.nodes).toHaveLength(6);
+    expect(talentTrees.get('blade')?.nodes).toHaveLength(11);
+    expect(talentTrees.get('gunner')?.nodes).toHaveLength(11);
+    expect(talentTrees.get('resonance')?.nodes).toHaveLength(11);
+    expect(talentTrees.get('hybrid')?.nodes).toHaveLength(9);
   });
 
   it('wszystkie węzły mają polskie nazwy i opisy bez nazw chronionych', () => {
@@ -83,6 +84,54 @@ describe('dane drzewek talentów', () => {
       expect(node.tier).toBe(1);
       expect(node.effects.tags).toEqual([`#build_${tree}`]);
     }
+  });
+
+  it('każdy talent ma legalną ścieżkę zakupów w puli punktów do maksymalnego poziomu', () => {
+    const budget = defaultMetaRules.progression.levels.xpToNext.length;
+    const reachable = new Map<
+      TreeId,
+      { owned: Set<string>; spent: number }[]
+    >();
+    for (const [treeId, tree] of talentTrees) {
+      const states = [{ owned: new Set<string>(), spent: 0 }];
+      const seen = new Set(['']);
+      for (const state of states) {
+        for (const node of tree.nodes) {
+          if (
+            state.owned.has(node.id) ||
+            state.spent + node.cost > budget ||
+            state.spent < tree.tierThresholds[node.tier - 1]! ||
+            !node.requires.every((id) => state.owned.has(id))
+          )
+            continue;
+          const owned = new Set([...state.owned, node.id]);
+          const key = [...owned].sort().join(',');
+          if (seen.has(key)) continue;
+          seen.add(key);
+          states.push({ owned, spent: state.spent + node.cost });
+        }
+      }
+      reachable.set(treeId, states);
+    }
+    for (const [treeId, tree] of talentTrees)
+      for (const node of tree.nodes) {
+        let cost = Math.min(
+          ...reachable
+            .get(treeId)!
+            .filter((s) => s.owned.has(node.id))
+            .map((s) => s.spent),
+        );
+        for (const [path, need] of Object.entries(
+          node.requiresTreePoints ?? {},
+        ))
+          cost += Math.min(
+            ...reachable
+              .get(path as TreeId)!
+              .filter((s) => s.spent >= need)
+              .map((s) => s.spent),
+          );
+        expect(cost, node.id).toBeLessThanOrEqual(budget);
+      }
   });
 
   it('każdy węzeł jest osiągalny przy wystarczającej liczbie punktów (bez zakleszczeń progów)', () => {
@@ -394,6 +443,19 @@ describe('talenty w pokoju', () => {
     expect(scene.exportState()).not.toHaveProperty('stamina');
     const next = await setup(meta.state.talents);
     expect(next.scene.query('stamina')).toBe(100);
+  });
+
+  it('powalenie sojusznika w pokoju daje barierę także poza slotami mocy', async () => {
+    const { scene, commands } = await setup(['resonanceAllyBarrier']);
+    const powers = scene['powers'];
+    expect([powers.get(0)?.def.id, powers.get(1)?.def.id]).not.toContain(
+      'barrier',
+    );
+    commands.execute('ally spawn nadia');
+    expect(commands.execute('ally down nadia')).toBe('Sojusznik powalony.');
+    expect(powers.barrier?.active).toBe(true);
+    for (let i = 0; i < 181; i++) powers.step(SIM_DT, idle);
+    expect(powers.barrier?.active).toBe(false);
   });
 
   it('bez talentów synergia bladeDancer jest nieaktywna', async () => {

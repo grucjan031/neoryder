@@ -4,11 +4,17 @@
 
 ## Drzewka i progi
 
-Trzy drzewka ścieżek (Ostrze, Rezonans, Strzelec; po 8 węzłów) i drzewko Hybryd (6 węzłów), razem 30. Każdy węzeł ma `tier` 1–4, `cost` 1–3 punkty, `requires` (wszystkie wymagane węzły, dowolne drzewo) i opcjonalnie `requiresTreePoints` (punkty wydane w danym drzewku, tylko hybrydy).
+Ostrze ma 11 węzłów, Rezonans 11, Strzelec 11, a Hybrydy 9. Każdy węzeł ma `tier` 1–4, koszt od 1 do 3 punktów i listę wymaganych talentów w `requires`. Hybrydy mogą również wymagać punktów w innych drzewkach przez `requiresTreePoints`.
+
+Domknięcie na progu 4 Ostrza przy pierwszym trafieniu ostatniego cięcia kombo zwraca 8 energii i wzmacnia jedno następne cięcie o 15% przez 2 s. Bariera przy sojuszniku na progu 4 Rezonansu aktywuje barierę na 3 s przy powaleniu sojusznika w odległości do 6 m. Odnowienie wynosi 20 s.
+
+Na czwartym progu Ostrza Kontra impulsowa wyzwala falę przy parowaniu. Rezonans daje energię za zabójstwa sojuszników (Wspólny obieg) i zwiększa zasięg przeskoku oraz obrażenia Błyskawicy (Długi łuk). Strzelec zmniejsza ciepło Łukomiotu i granatnika (Radiator drugiej generacji), zwiększa obrażenia eksplozji granatnika (Ładunek odłamkowy) i daje dłuższy łańcuch Łukomiotu (Przekaźnik łukowy).
+
+Trzy nowe hybrydy na progu 4 wymagają po 5 punktów w obu drzewkach i kosztują po 2 punkty. Ostrze i Strzelec schładzają broń po parowaniu (Wylot awaryjny). Strzelec i Rezonans odnawiają energię po trafieniu elektrycznym (Kondensator polowy). Rezonans i Ostrze zmniejszają otrzymywane obrażenia po egzekucji (Osłona egzekutora).
 
 `tierThresholds[tier - 1]` to liczba punktów wydanych w **tym samym drzewku** (suma `cost` kupionych węzłów drzewka), jaka jest potrzebna, by kupić węzeł danego progu. Drzewka ścieżek mają progi `[0, 1, 4, 7]`: korzeń (próg 1, koszt 1) otwiera próg 2, a 4 punkty w drzewku próg 3. Hybrydy mają progi `[0, 0, 0, 0]` i opcjonalne `requiresTreePoints` (punkty wydane w drzewkach ścieżek; punkty wydane w hybrydach nie liczą się do drzewek źródłowych). `hybridDoubleJump` nie ma tego wymagania i jest dostępny od pierwszego punktu: daje `extraJumps +1`, odblokowując jeden skok w powietrzu za 25 wytrzymałości. Pokoje stosują modyfikator przez istniejący `TalentSystem` na `PlayerController.stats`.
 
-Uwaga o danych: pierwotne progi `[0, 2, 5, 8]` zakleszczały każde drzewko (jedyny węzeł progu 1 to korzeń za 1 punkt, a próg 2 wymagał 2), więc w F4-04 przesunięto je o 1. Test `talents.test.ts` pilnuje, że każdy z 30 węzłów jest osiągalny.
+Uwaga o danych: pierwotne progi `[0, 2, 5, 8]` zakleszczały każde drzewko (jedyny węzeł progu 1 to korzeń za 1 punkt, a próg 2 wymagał 2), więc w F4-04 przesunięto je o 1. Test `talents.test.ts` pilnuje, że każdy z 42 węzłów jest osiągalny.
 
 ## Zakup i reset
 
@@ -105,5 +111,7 @@ W pokoju (`room-test`, `run`): `talent <id>` dodaje talent na żywo (modyfikator
 | `hybridApexProtocol`    | Protokół Apex   | 1    | 3     | 3 pkt: blade, 3 pkt: resonance, 3 pkt: gunner | Zabójstwo daje +10 energii i −20 ciepła, a bazowe obrażenia, zdrowie i startowe kredyty rosną o 12%, 20 pkt i 40 kredytów. |
 
 ## Testy
+
+Przejście fazowe kosztuje 2 punkty i rozwija gałąź `bladeDashCut` po zakupie `bladeThrowEdge`. Przecięcie doskokiem strefy 1,5 m wokół wroga z aktywnym statusem przywraca 6 energii raz na doskok.
 
 `tests/unit/talents.test.ts` (dane: komplet węzłów, polskie teksty, limity, tagi korzeni, osiągalność, łatki względem celów; `resolveTalents`, `TalentSystem`, `newRun`, pokój bez przeglądarki z `bladeDancer`, łatkami i komendami) oraz `tests/unit/meta.test.ts` (zakup, progi, hybrydy, reset).

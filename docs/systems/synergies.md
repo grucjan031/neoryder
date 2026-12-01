@@ -1,5 +1,11 @@
 # Synergie buildów (F2-16)
 
+Dowódca wymaga przynajmniej jednej ścieżki i jednego członka drużyny. Rozkaz skupienia ognia nakłada na wskazany cel `exposed`, zwiększając otrzymywane obrażenia o 15% na 5 s. Kolejny rozkaz odświeża status.
+
+Rezonans przeciążenia daje 20 energii w chwili przegrzania broni gracza ze ścieżką Rezonansu. Odnowienie trwa 8 s.
+
+Burzownik wymaga tagów `#build_gunner` i `#build_resonance`. Po elektrycznym trafieniu gracza przeskok zadaje najbliższemu dodatkowemu celowi w promieniu 6 m obrażenia równe obrażeniom trafienia. Udany przeskok uruchamia sekundę odnowienia.
+
 Z5: `SynergyContext.stats` przyjmuje `Stats | readonly Stats[]`. Efekt
 `stat_modifier_timed` dodaje, odświeża i usuwa modyfikatory we wszystkich
 przekazanych instancjach, również przy wygaśnięciu, usunięciu wyzwalacza,
@@ -191,5 +197,7 @@ budżet dodatkowych obrażeń (w tym statusów) i leczenia, dodatnie odnowienia.
 3. Nowy rodzaj efektu lub warunku to zmiana kodu (`synergySchema` + `SynergySystem`) i test.
 
 ## Jak sprawdzić
+
+Saper wymaga tagów Ostrza i Strzelca. Zabójstwo z tagiem `#explosion` zwiększa szybkość ataku z ostrzem w ręce o 30% na 3 s. Tancerz kaset wymaga tagu Ostrza i zwiększa obrażenia ciosu wręcz o 15%, jeśli cel jest już spowolniony.
 
 `npx vitest run tests/unit/synergies.test.ts` — walidacja definicji, `requires`, warunki, efekty, brak pętli, odnowienie, trzy hybrydy z GDD. W grze: `?scene=arena&debug=1`, wybierz hybrydę, `__neoryder.query('synergies')` pokazuje aktywne synergie, a zdarzenie `synergy_triggered` — odpalenia; test integracji: `arenaBuild.test.ts`.

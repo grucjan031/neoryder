@@ -1,0 +1,11 @@
+{
+  "id": "cassetteDancer",
+  "name": "Tancerz kaset",
+  "requires": ["#build_blade"],
+  "when": {
+    "event": "before_hit",
+    "tagsAny": ["#melee"],
+    "targetStatus": "slowed"
+  },
+  "effects": [{ "kind": "hit_bonus", "type": "percent", "value": 0.15 }]
+}

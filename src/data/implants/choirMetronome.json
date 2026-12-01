@@ -1,0 +1,27 @@
+{
+  "id": "choirMetronome",
+  "name": "Metronom Chóru",
+  "description": "Co 4. trafienie w ciągu 3 s zadaje o 50% więcej obrażeń.",
+  "rarity": "rare",
+  "tags": ["#tempo"],
+  "modifiers": [],
+  "triggers": [
+    {
+      "when": {
+        "event": "before_hit"
+      },
+      "effects": [
+        {
+          "kind": "hit_bonus",
+          "type": "percent",
+          "value": 0.5,
+          "cadence": {
+            "hits": 4,
+            "windowS": 3
+          }
+        }
+      ]
+    }
+  ],
+  "upgradesTo": "choirMetronomePlus"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "helixDetonator",
+  "name": "Detonator Helixy",
+  "description": "Twoje wybuchy spowalniają wrogów w zasięgu na 2 s.",
+  "rarity": "rare",
+  "tags": ["#wybuch"],
+  "modifiers": [],
+  "triggers": [
+    {
+      "when": { "event": "explosion" },
+      "effects": [
+        { "kind": "blast_status", "status": "slowed", "durationS": 2 }
+      ]
+    }
+  ],
+  "upgradesTo": "helixDetonatorPlus"
+}

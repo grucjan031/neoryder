@@ -17,7 +17,11 @@ import type { StatusApplication } from '../damage/types';
 import { CollisionGroup, interactionGroups } from '../../physics';
 import { queryHurtboxes } from '../damage/hurtbox';
 import type { Rng } from '../../core/rng';
-import { sampleClusterCharge } from './fireModes/projectile';
+import {
+  blastDamageTags,
+  blastRadius,
+  sampleClusterCharge,
+} from './fireModes/projectile';
 import { spreadDirection } from './fireModes/spread';
 import type { WeaponDefinition } from './weaponSchema';
 import { blasterDefinition } from './weaponSchema';
@@ -612,10 +616,13 @@ export class ProjectileSystem {
     const weaponId = p.weaponId;
     const powerId = p.powerId;
     const rng = p.effectRng;
+    const radiusM = blastRadius(explosion.radiusM, this.damage.stats(owner));
+    const blastTags = blastDamageTags(explosion.tags);
+    const contactTags = p.tags;
     const targets = queryHurtboxes(
       this.world,
       this.hurtboxes,
-      new Ball(explosion.radiusM),
+      new Ball(radiusM),
       point,
       { x: 0, y: 0, z: 0, w: 1 },
     );
@@ -632,7 +639,7 @@ export class ProjectileSystem {
         weaponId,
         powerId,
         amount: contactDamage,
-        tags: explosion.tags,
+        tags: contactTags,
         point,
       });
     for (const box of targets) {
@@ -646,7 +653,7 @@ export class ProjectileSystem {
         weaponId,
         powerId,
         amount: explosion.damage,
-        tags: explosion.tags,
+        tags: blastTags,
         point,
         ...(explosion.statuses ? { statuses: explosion.statuses } : {}),
       });
@@ -681,9 +688,9 @@ export class ProjectileSystem {
     }
     this.bus.emit('explosion', {
       point,
-      radiusM: explosion.radiusM,
+      radiusM,
       owner,
-      tags: explosion.tags,
+      tags: blastTags,
     });
   }
 

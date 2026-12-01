@@ -20,6 +20,7 @@ import { SIM_DT } from '../../src/core/loop';
 import { tuning } from '../../src/core/tuning';
 import { generateBalance, renderReport } from '../../src/balance/report';
 import { enemySchema } from '../../src/enemies/enemySchema';
+import { synergyDefinitions } from '../../src/progression/synergies';
 
 const target = (maxHealth: number) => ({
   ...enemyDefinitions.get('assaulter')!,
@@ -55,6 +56,26 @@ function withPowers(
 }
 
 describe('symulator TTK', () => {
+  it('deterministycznie mierzy Burzownika na trzech egzekutorach', () => {
+    const synergy = synergyDefinitions.find(
+      (def) => def.id === 'stormBringer',
+    )!;
+    const attack = {
+      kind: 'weapon' as const,
+      definition: weaponDefinitions.get('arcCaster')!,
+    };
+    const enemy = enemyDefinitions.get('executor')!;
+    const options = { arcGroupSize: 3, buildTags: synergy.requires };
+    const base = simulate(attack, enemy, options);
+    const run = () =>
+      simulate(attack, enemy, { ...options, synergies: [synergy] });
+    const enhanced = run();
+    expect(enhanced).toEqual(run());
+    expect(enhanced.kills).toBe(3);
+    expect(enhanced.damage).toBeCloseTo(base.damage);
+    expect(enhanced.dps / base.dps).toBeGreaterThanOrEqual(1.08);
+    expect(enhanced.dps / base.dps).toBeLessThanOrEqual(1.25);
+  });
   it('ręcznie: 100 HP / 20 obrażeń = 5 strzałów co 0,5 s, pierwszy w kroku 1', () => {
     const result = simulate(weapon(), target(100));
     expect(result.shots).toBe(5);

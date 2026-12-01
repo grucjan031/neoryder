@@ -1,0 +1,29 @@
+{
+  "id": "sparkCoilPlus",
+  "name": "Iskrownik II",
+  "description": "Łukomiot i Błyskawica wykonują 1 dodatkowy przeskok. Obrażenia przeskoków rosną o 15%.",
+  "rarity": "epic",
+  "tags": ["#elektrycznosc"],
+  "modifiers": [],
+  "triggers": [
+    {
+      "when": {
+        "event": "electric_chain"
+      },
+      "effects": [
+        {
+          "kind": "chain_modifier",
+          "stat": "extraJumps",
+          "type": "flat",
+          "value": 1
+        },
+        {
+          "kind": "chain_modifier",
+          "stat": "damage",
+          "type": "percent",
+          "value": 0.15
+        }
+      ]
+    }
+  ]
+}

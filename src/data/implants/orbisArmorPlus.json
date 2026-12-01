@@ -1,0 +1,23 @@
+{
+  "id": "orbisArmorPlus",
+  "name": "Pancerz Orbis II",
+  "description": "Po otrzymaniu obrażeń kolejne trafienia zadają o 30% mniej obrażeń przez 1,5 s. Odnowienie 4 s.",
+  "rarity": "epic",
+  "tags": ["#pancerz"],
+  "modifiers": [],
+  "triggers": [
+    {
+      "when": { "event": "damage_dealt", "targetIsUser": true },
+      "effects": [
+        {
+          "kind": "stat_modifier_timed",
+          "stat": "damageTaken",
+          "type": "mult",
+          "value": 0.7,
+          "durationS": 1.5
+        }
+      ],
+      "cooldownS": 4
+    }
+  ]
+}

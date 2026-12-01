@@ -1,0 +1,15 @@
+{
+  "id": "stormBringer",
+  "name": "Burzownik",
+  "requires": ["#build_gunner", "#build_resonance"],
+  "when": { "event": "damage_dealt", "tagsAny": ["#elektrycznosc"] },
+  "effects": [
+    {
+      "kind": "chain_on_hit",
+      "jumpRangeM": 6,
+      "damageMult": 1,
+      "tags": ["#elektrycznosc"]
+    }
+  ],
+  "cooldownS": 1
+}

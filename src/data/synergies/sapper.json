@@ -1,0 +1,16 @@
+{
+  "id": "sapper",
+  "name": "Saper",
+  "requires": ["#build_gunner", "#build_blade"],
+  "when": { "event": "enemy_killed", "tagsAny": ["#explosion"] },
+  "effects": [
+    {
+      "kind": "stat_modifier_timed",
+      "stat": "attackSpeed",
+      "type": "percent",
+      "value": 0.3,
+      "durationS": 3,
+      "held": "blade"
+    }
+  ]
+}

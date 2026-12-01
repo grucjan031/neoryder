@@ -140,6 +140,11 @@ function isStatsList(value: unknown): value is readonly Stats[] {
  * przy wzroście `maxHealth` i emituje `implant_acquired`.
  */
 export class ImplantSystem {
+  private static readonly chains = new WeakMap<Stats, Stats>();
+
+  static chainStats(owner: Stats | undefined): Stats | undefined {
+    return owner && this.chains.get(owner);
+  }
   private readonly statsList: readonly Stats[];
   private readonly health?: ImplantHealthTarget;
   private readonly bus?: EventBus;
@@ -383,6 +388,15 @@ export class ImplantSystem {
   private applyModifiers(definition: ImplantDefinition): void {
     const source = implantSource(definition.id);
     for (const stats of this.statsList) {
+      for (const trigger of definition.triggers ?? []) {
+        if (trigger.when.event !== 'electric_chain') continue;
+        const chain =
+          ImplantSystem.chains.get(stats) ?? new Stats({ damage: 1 });
+        ImplantSystem.chains.set(stats, chain);
+        for (const effect of trigger.effects)
+          if (effect.kind === 'chain_modifier')
+            chain.add({ ...effect, source });
+      }
       for (const modifier of definition.modifiers) {
         stats.add({ ...modifier, source });
       }
@@ -393,6 +407,7 @@ export class ImplantSystem {
     const source = implantSource(id);
     for (const stats of this.statsList) {
       stats.removeBySource(source);
+      ImplantSystem.chains.get(stats)?.removeBySource(source);
     }
   }
 

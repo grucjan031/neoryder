@@ -54,7 +54,6 @@ import { ExecuteSystem, type ExecuteEnemy } from '../combat/melee/execute';
 import { HeldItem } from '../combat/heldItem';
 import type { HeldItemView } from '../combat/heldItem';
 import { PlayerEnergy } from '../combat/powers/energy';
-import { createPowerFromDefinition } from '../combat/powers/registry';
 import { PowerSlots } from '../combat/powers/slots';
 import { Weapon } from '../combat/weapons/weapon';
 import { weaponModelOf } from '../combat/weapons/weaponSchema';
@@ -691,6 +690,8 @@ export class Arena implements Scene {
         this.emitHealth();
       },
       userPosition: () => this.player.getState().position,
+      allyPosition: (ally) => this.squad?.get(ally)?.position ?? null,
+      grantBarrier: (seconds) => this.powers.barrier?.grant(seconds),
       applyStatus: (target, app) => this.statuses.apply(target, app, playerId),
       addEnergy: (n) => this.energy.add(n),
       coolWeapon: (amount) => this.weapon.vent(amount),
@@ -1036,37 +1037,33 @@ export class Arena implements Scene {
 
   private createEquipment(): void {
     this.powers?.reset();
-    this.powers = new PowerSlots(
-      this.resolved.powers.map((definition) =>
-        createPowerFromDefinition(definition, {
-          owner: this.player.id,
-          bus: this.ctx.bus,
-          tuning: this.ctx.tuning,
-          damage: this.damage,
-          statuses: this.statuses,
-          energy: this.energy,
-          projectiles: this.projectiles,
-          aim: () => this.aim(),
-          targets: () => {
-            const list: { id: EntityId; position: Vec3; physical: true }[] = [];
-            this.manager.forEach((e) => {
-              if (e.current.state !== 'dead')
-                list.push({
-                  id: e.id,
-                  physical: true,
-                  position: {
-                    ...e.current.position,
-                    // Środek ciała z danych wroga (Dron bez `body` to już środek kuli).
-                    y: e.current.position.y + (e.definition.body?.centerY ?? 0),
-                  },
-                });
+    this.powers = PowerSlots.fromDefinitions(this.resolved.powers, {
+      owner: this.player.id,
+      bus: this.ctx.bus,
+      tuning: this.ctx.tuning,
+      damage: this.damage,
+      statuses: this.statuses,
+      energy: this.energy,
+      projectiles: this.projectiles,
+      aim: () => this.aim(),
+      targets: () => {
+        const list: { id: EntityId; position: Vec3; physical: true }[] = [];
+        this.manager.forEach((e) => {
+          if (e.current.state !== 'dead')
+            list.push({
+              id: e.id,
+              physical: true,
+              position: {
+                ...e.current.position,
+                // Środek ciała z danych wroga (Dron bez `body` to już środek kuli).
+                y: e.current.position.y + (e.definition.body?.centerY ?? 0),
+              },
             });
-            return list;
-          },
-          castWall: (origin, dir, max) => this.castWall(origin, dir, max),
-        }),
-      ),
-    );
+        });
+        return list;
+      },
+      castWall: (origin, dir, max) => this.castWall(origin, dir, max),
+    });
     this.weaponSlot = 0;
     sceneCores(this.ctx).bind(this.blade, this.powers);
     this.weapons = this.resolved.weapons.map(
@@ -1397,7 +1394,7 @@ export class Arena implements Scene {
     );
     this.hud?.setAim(this.heldItem.aim);
     camera.position.set(pose.position.x, pose.position.y, pose.position.z);
-    let barrier: BarrierPower | undefined;
+    let barrier = this.powers.barrier;
     for (const power of powers) {
       if (!(power instanceof BarrierPower)) continue;
       if (power.active) {

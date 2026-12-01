@@ -17,11 +17,20 @@ it('dane ekranu: trzy czyste buildy i trzy hybrydy, każda z aktywną synergią'
     'resonancePistolero',
     'stormGunner',
   ]);
-  for (const option of clean) expect(option.synergies).toEqual([]);
+  for (const option of clean)
+    expect(option.synergies).toEqual(
+      option.id === 'resonance'
+        ? ['Rezonans przeciążenia']
+        : option.id === 'blade'
+          ? ['Tancerz kaset']
+          : [],
+    );
   for (const option of hybrids)
     expect(option.synergies.length).toBeGreaterThan(0);
   expect(options.find((o) => o.id === 'bladeDancer')!.synergies).toEqual([
     'Tancerz ostrzy',
+    'Tancerz kaset',
+    'Rezonans przeciążenia',
     'Rygiel',
     'Iskrowy rozłam',
   ]);

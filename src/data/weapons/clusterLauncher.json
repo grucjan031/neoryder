@@ -18,7 +18,7 @@
     "radiusM": 1.8,
     "scatterM": 2
   },
-  "tags": ["#gun", "#wybuch", "#explosion"],
+  "tags": ["#gun", "#wybuch"],
   "model": "cluster_launcher",
   "recoilScale": 1,
   "ironSight": {

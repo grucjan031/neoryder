@@ -38,6 +38,23 @@ interface Target {
 export class DamageSystem {
   private readonly targets = new Map<EntityId, Target>();
   private timeS = 0;
+  private readonly outgoingModifiers = new Map<
+    EntityId,
+    Set<(target: EntityId, hit: DamageInfo) => number>
+  >();
+
+  addOutgoingModifier(
+    source: EntityId,
+    modifier: (target: EntityId, hit: DamageInfo) => number,
+  ): () => void {
+    const modifiers = this.outgoingModifiers.get(source) ?? new Set();
+    modifiers.add(modifier);
+    this.outgoingModifiers.set(source, modifiers);
+    return () => {
+      modifiers.delete(modifier);
+      if (!modifiers.size) this.outgoingModifiers.delete(source);
+    };
+  }
   private readonly extraGuards = new Map<
     EntityId,
     ((info: DamageInfo) => number)[]
@@ -160,7 +177,17 @@ export class DamageSystem {
       else if (info.tags.includes('#power')) scale = scales.power ?? 1;
       else if (info.tags.includes('#gun')) scale = scales.ranged ?? 1;
     }
-    const base = info.amount * outgoing * guard * scale;
+    let base = info.amount * outgoing * guard * scale;
+    if (
+      base * taken > 0 &&
+      info.source !== null &&
+      !statusTick &&
+      !info.tags.includes('#hazard') &&
+      !info.tags.includes(DERIVED_DAMAGE_TAG)
+    ) {
+      for (const modifier of this.outgoingModifiers.get(info.source) ?? [])
+        base *= modifier(target, info);
+    }
     const dealt = entry.health.apply({ amount: base * taken });
     if (dealt <= 0) return 0;
     const blocked = Math.max(0, base * (takenNoBlock - taken));

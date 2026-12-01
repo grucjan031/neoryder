@@ -136,6 +136,20 @@ function setup(shooterPos: Vec3 = { x: 2, y: 1, z: -6 }) {
 }
 
 describe('Bariera — rzeczywiste pociski Rapier', () => {
+  it('przyznana bariera odbija pocisk i usuwa przechwytywanie po 3 s', () => {
+    const c = setup();
+    c.power.grant(3);
+    c.power.grant(3);
+    expect(c.projectiles.addInterceptor).toHaveBeenCalledTimes(1);
+    c.fire();
+    c.run(1);
+    expect(c.reflected).toHaveBeenCalledTimes(1);
+    expect(c.power.active).toBe(true);
+    c.run(2);
+    expect(c.power.active).toBe(false);
+    expect(c.remove).toHaveBeenCalledTimes(1);
+  });
+
   it.each([
     { angle: 90, reflects: false },
     { angle: data.arcDeg / 2, reflects: true },

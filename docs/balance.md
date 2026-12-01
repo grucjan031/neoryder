@@ -626,6 +626,38 @@ Wzrost presji na Bulwarze wynosi 18.1%.
 
 Fala podaje górną granicę z danych ostrza plazmowego: 48 obrażeń pojedynczej fali. Cel stoi w linii lotu bez osłony. W pojedynku z Lustrem symulator pomija nadlatujące pociski. Obie moce korzystają z odnowień, energii i kolejnych zabójstw w symulacji walki.
 
+## Synergie i implanty
+
+Łukomiot trafia grupę trzech wrogów jednego typu stojących co metr. Oba pomiary mają ten sam układ grupy i tagi gracza.
+
+| Dodatek          | Wróg                                            | TTK bez (s) | TTK z (s) | Zmiana TTK | DPS bez |   DPS z | Zmiana DPS |
+| ---------------- | ----------------------------------------------- | ----------: | --------: | ---------: | ------: | ------: | ---------: |
+| Burzownik        | 3 × gunner                                      |       0.517 |     0.517 |       0.0% | 261.290 | 261.290 |       0.0% |
+| Burzownik        | 3 × executor                                    |       9.517 |     7.767 |     -18.4% |  69.352 |  84.979 |      22.5% |
+| Burzownik        | 3 × assaulter                                   |       0.767 |     0.767 |       0.0% | 234.783 | 234.783 |       0.0% |
+| Metronom Chóru   | 3 × executor, Łukomiot                          |       9.517 |     9.267 |      -2.6% |  69.352 |  71.223 |       2.7% |
+| Metronom Chóru   | 3 × executor kolejno, Łukomiot                  |      21.517 |    18.267 |     -15.1% |  30.674 |  36.131 |      17.8% |
+| Domknięcie       | 3 × executor kolejno, kombo ostrza              |       4.917 |     4.917 |       0.0% | 134.237 | 134.237 |       0.0% |
+| Iskrownik        | 5 × executor, Łukomiot                          |      16.267 |    14.517 |     -10.8% |  67.623 |  75.775 |      12.1% |
+| Detonator Helixy | executor, granat EMP                            |      24.767 |    15.767 |     -36.3% |   8.883 |  13.953 |      57.1% |
+| Detonator Helixy | 3 × shielder kolejno, granatnik kasetowy        |       5.033 |     4.200 |     -16.6% |  53.642 |  64.286 |      19.8% |
+| Tancerz kaset    | executor, kombo ostrza w spowolnieniu           |       1.583 |     1.417 |     -10.5% | 138.947 | 155.294 |      11.8% |
+| Tancerz kaset    | 3 × gunner kolejno, kombo ostrza w spowolnieniu |       1.083 |     0.917 |     -15.4% | 124.615 | 147.273 |      18.2% |
+
+Saper i Kocioł reaktora — nie modelowane. Pomiar pojedynczego stylu nie przełącza granatnika ani przegrzanej broni na ostrze lub moc.
+
+Granat EMP służy do nakładania statusu. Wysoki względny wzrost z Detonatorem wynika z niskiego bazowego DPS granatu.
+
+Łącze drużyny i Bariera przy sojuszniku — nie modelowane. Gracz walczy bez sojuszników.
+
+Pancerz Orbis — nie modelowane. Zwykli wrogowie w pomiarze nie kontratakują, więc redukcja obrażeń gracza nie wpływa na TTK ani DPS.
+
+Dowódca — nie modelowane. Symulator prowadzi walkę bez sojuszników i rozkazów.
+
+Rezonans przeciążenia — nie modelowane. Przegrzanie daje energię, ale scenariusz pojedynczej broni nie wydaje jej na moce.
+
+Strojenie Burzownika na egzekutorach: przeskok za 50% obrażeń dał +2,7% DPS. Podniesiono mnożnik do 100%. W krótkich starciach z lekkimi wrogami dodatkowe obrażenia mogą nie zmienić liczby salw.
+
 ## Decyzje i strojenie
 
 Decyzje koordynatora, zastosowane zmiany i opcje strojenia opisuje [specyfikacja symulatora](systems/balance.md#decyzje-koordynatora-2026-11-14).

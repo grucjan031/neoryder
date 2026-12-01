@@ -1,0 +1,8 @@
+{
+  "id": "overloadResonance",
+  "name": "Rezonans przeciążenia",
+  "requires": ["#build_resonance"],
+  "when": { "event": "overheated" },
+  "effects": [{ "kind": "add_energy", "amount": 20 }],
+  "cooldownS": 8
+}

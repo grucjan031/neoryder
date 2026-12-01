@@ -1,8 +1,17 @@
+import { computeStat, type Stats } from '../../../core/stats';
 import type { Tuning } from '../../../core/tuning';
 import type { Rng } from '../../../core/rng';
 import type { ProjectileSpec, ProjectileSystem } from '../projectiles';
 import type { WeaponDefinition } from '../weaponSchema';
 import { spreadDirection } from './spread';
+
+export function blastRadius(base: number, stats?: Stats): number {
+  return computeStat(base, stats?.modifiers('explosionRadius') ?? []);
+}
+
+export function blastDamageTags(tags: readonly string[]): readonly string[] {
+  return tags.includes('#explosion') ? tags : [...tags, '#explosion'];
+}
 
 /** Ten sam rozrzut i zapalnik dla świata Rapier i symulatora balansu. */
 export function sampleClusterCharge(

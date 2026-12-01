@@ -1,0 +1,29 @@
+{
+  "id": "reactorBoilerPlus",
+  "name": "Kocioł reaktora II",
+  "description": "Przegrzanie daje +25% obrażeń ostrza i mocy na 4 s. Od razu usuwa 30% maksymalnego ciepła.",
+  "rarity": "epic",
+  "tags": ["#przegrzanie"],
+  "modifiers": [],
+  "triggers": [
+    {
+      "when": {
+        "event": "overheated"
+      },
+      "effects": [
+        {
+          "kind": "stat_modifier_timed",
+          "stat": "damage",
+          "type": "percent",
+          "value": 0.25,
+          "durationS": 4,
+          "hitTags": ["#melee", "#power"]
+        },
+        {
+          "kind": "cool_fraction",
+          "percent": 30
+        }
+      ]
+    }
+  ]
+}

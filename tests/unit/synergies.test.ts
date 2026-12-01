@@ -8,6 +8,12 @@ import { Stats } from '../../src/core/stats';
 import bladeDancerRaw from '../../src/data/synergies/bladeDancer.json';
 import resonancePistoleroRaw from '../../src/data/synergies/resonancePistolero.json';
 import stormGunnerRaw from '../../src/data/synergies/stormGunner.json';
+import stormBringer from '../../src/data/synergies/stormBringer.json';
+import orbisArmor from '../../src/data/implants/orbisArmor.json';
+import orbisArmorPlus from '../../src/data/implants/orbisArmorPlus.json';
+import { talentTrees } from '../../src/progression/talentSchema';
+import { loadImplant } from '../../src/progression/implantSchema';
+import { ImplantSystem } from '../../src/progression/implants';
 import {
   loadSynergyDefinitions,
   SynergySystem,
@@ -214,7 +220,11 @@ function setupArea(
   };
 }
 
-function setup(raws: readonly unknown[], tags: readonly string[] = BUILD) {
+function setup(
+  raws: readonly unknown[],
+  tags: readonly string[] = BUILD,
+  context: Partial<SynergyContext> = {},
+) {
   const bus = new EventBus();
   const registry = new EntityRegistry(bus);
   const damage = new DamageSystem(bus, registry);
@@ -248,6 +258,7 @@ function setup(raws: readonly unknown[], tags: readonly string[] = BUILD) {
       },
       targets: () => enemies,
       position: (id) => positions.get(id) ?? null,
+      ...context,
     },
     loadSynergyDefinitions(raws),
   );
@@ -273,22 +284,261 @@ function setup(raws: readonly unknown[], tags: readonly string[] = BUILD) {
 
 const parry = { defender: 1, projectile: 1, attacker: null } as const;
 
+it.each([false, true])(
+  'Iskrownik modyfikuje wyłącznie statystyki przeskoków (Plus %s)',
+  (plus) => {
+    const stats = new Stats({ extraJumps: 2, damage: 1 });
+    const implants = new ImplantSystem(stats);
+    implants.add(plus ? 'sparkCoilPlus' : 'sparkCoil');
+    const chain = ImplantSystem.chainStats(stats)!;
+    expect(chain.get('extraJumps')).toBe(1);
+    expect(chain.get('damage')).toBeCloseTo(plus ? 1.15 : 1);
+    expect(stats.get('extraJumps')).toBe(2);
+    implants.clear();
+    expect(chain.get('extraJumps')).toBe(0);
+    expect(chain.get('damage')).toBe(1);
+  },
+);
+
+it.each([false, true])(
+  'Detonator spowalnia wyłącznie cele wybuchu gracza (Plus %s)',
+  (plus) => {
+    const { bus, system, ctx, user, target, edge, applyStatus } = setupArea([
+      { kind: 'add_energy', amount: 1 },
+    ]);
+    const implants = new ImplantSystem(ctx.stats);
+    implants.add(plus ? 'helixDetonatorPlus' : 'helixDetonator');
+    system.setImplantTriggers(implants.triggers());
+    const blast = {
+      point: { x: 10, y: 0, z: 0 },
+      radiusM: 5,
+      tags: ['#explosion'],
+    };
+    bus.emit('explosion', { ...blast, owner: target });
+    expect(applyStatus).not.toHaveBeenCalled();
+    bus.emit('explosion', { ...blast, owner: user });
+    for (const id of [target, edge])
+      expect(applyStatus).toHaveBeenCalledWith(id, {
+        id: 'slowed',
+        durationS: plus ? 3 : 2,
+      });
+    expect(applyStatus).toHaveBeenCalledTimes(2);
+  },
+);
+
+it('Saper zlicza zabójstwo gracza i przyspiesza tylko ostrze przez 3 s', () => {
+  const { bus, player, system, stats } = setup(
+    synergyDefinitions.filter((d) => d.id === 'sapper'),
+  );
+  stats.setBase('attackSpeed', 1);
+  const hold = (held: 'blade' | 'gun') =>
+    bus.emit('held_item_changed', { owner: player, held, weapon: null });
+  const kill = (tags: string[], killer = player) =>
+    bus.emit('enemy_killed', { id: 20, killer, tags });
+  hold('blade');
+  kill(['#gun']);
+  kill(['#explosion'], 99);
+  expect(stats.get('attackSpeed')).toBe(1);
+  hold('gun');
+  kill(['#explosion']);
+  expect(stats.get('attackSpeed')).toBe(1);
+  hold('blade');
+  expect(stats.get('attackSpeed')).toBe(1.3);
+  system.step(3);
+  expect(stats.get('attackSpeed')).toBe(1);
+});
+
+it.each([false, true])(
+  'Metronom i Kocioł działają na właściwy cios (Plus %s)',
+  (plus) => {
+    const { damage, spawn, player, system, stats, bus, coolWeapon } = setup([]);
+    const target = spawn(0);
+    const implants = new ImplantSystem(stats);
+    const equip = (id: string) => {
+      implants.set([id + (plus ? 'Plus' : '')]);
+      system.setImplantTriggers(implants.triggers());
+    };
+    const hit = (tag: string) =>
+      damage.deal(target, { source: player, amount: 10, tags: [tag] });
+    equip('choirMetronome');
+    hit('#gun');
+    system.step(3.1);
+    for (let i = 1; i < (plus ? 3 : 4); i++) expect(hit('#gun')).toBe(10);
+    expect(hit('#gun')).toBe(15);
+    equip('reactorBoiler');
+    bus.emit('heat_changed', {
+      id: player,
+      overheated: true,
+      current: 80,
+      max: 80,
+    });
+    expect(hit('#gun')).toBe(10);
+    expect(hit('#melee')).toBe(12.5);
+    expect(hit('#power')).toBe(12.5);
+    if (plus) expect(coolWeapon).toHaveBeenCalledExactlyOnceWith(24);
+    else expect(coolWeapon).not.toHaveBeenCalled();
+    system.step(plus ? 4 : 3);
+    expect(hit('#power')).toBe(10);
+  },
+);
+
+it.each([false, true])(
+  'Łącze modyfikuje statystyki sojusznika i rozlicza zabójstwo (Plus %s)',
+  (plus) => {
+    const { damage, spawn, player, system, stats, bus, addEnergy } = setup([]);
+    const ally = spawn(0);
+    const allyStats = damage.stats(ally)!;
+    allyStats.setBase('damage', 20);
+    bus.emit('ally_spawned', { id: ally, ally: 'medic' });
+    const implants = new ImplantSystem(stats);
+    implants.add(plus ? 'squadLinkPlus' : 'squadLink');
+    system.setImplantTriggers(implants.triggers());
+    expect(allyStats.get('damage')).toBeCloseTo(plus ? 25 : 23);
+    bus.emit('enemy_killed', { id: spawn(1), killer: player, tags: [] });
+    expect(addEnergy).not.toHaveBeenCalled();
+    bus.emit('enemy_killed', { id: spawn(1), killer: ally, tags: [] });
+    expect(addEnergy).toHaveBeenCalledExactlyOnceWith(plus ? 6 : 4);
+    system.setImplantTriggers([]);
+    expect(allyStats.get('damage')).toBe(20);
+  },
+);
+
+it('Tancerz wzmacnia wyłącznie cios ostrza w spowolniony cel', () => {
+  const { damage, spawn, player, statusSet } = setup(
+    synergyDefinitions.filter((d) => d.id === 'cassetteDancer'),
+  );
+  const target = spawn(0);
+  const hit = (tag: string) =>
+    damage.deal(target, { source: player, amount: 20, tags: [tag] });
+  expect(hit('#melee')).toBe(20);
+  statusSet.add(`${target}:slowed`);
+  expect(hit('#gun')).toBe(20);
+  expect(hit('#melee')).toBe(23);
+});
+
+it('Rezonans przeciążenia daje energię przy wejściu w przegrzanie gracza po odnowieniu', () => {
+  const defs = synergyDefinitions.filter((d) => d.id === 'overloadResonance');
+  const { bus, player, system, addEnergy } = setup(defs, []);
+  const heat = (overheated: boolean, id = player) =>
+    bus.emit('heat_changed', { id, overheated, current: 100, max: 100 });
+  heat(true);
+  system.setTags(['#build_resonance']);
+  heat(false);
+  heat(true, player + 1);
+  expect(addEnergy).not.toHaveBeenCalled();
+  heat(true);
+  heat(false);
+  system.step(7);
+  heat(true);
+  system.step(1);
+  heat(true);
+  expect(addEnergy).toHaveBeenCalledExactlyOnceWith(20);
+  heat(false);
+  heat(true);
+  expect(addEnergy).toHaveBeenCalledTimes(2);
+});
+
+it('Dowódca odsłania wyłącznie cel rozkazu focus przy obecności sojusznika i ścieżki', () => {
+  const h = setupArea([{ kind: 'add_energy', amount: 1 }]);
+  const system = new SynergySystem(
+    h.bus,
+    h.ctx,
+    synergyDefinitions.filter((d) => d.id === 'squadCommander'),
+  );
+  const focus = () =>
+    h.bus.emit('ally_order', { order: 'focus', targetId: h.target });
+  system.setTags(['#build_blade']);
+  focus();
+  system.setTags([]);
+  h.bus.emit('ally_spawned', { id: h.edge, ally: 'medic' });
+  focus();
+  system.setTags(['#build_resonance']);
+  h.bus.emit('ally_order', { order: 'follow' });
+  expect(h.applyStatus).not.toHaveBeenCalled();
+  focus();
+  expect(h.applyStatus).toHaveBeenCalledExactlyOnceWith(h.target, {
+    id: 'exposed',
+    durationS: 5,
+    stacks: undefined,
+  });
+  h.bus.emit('entity_despawned', { id: h.edge });
+  focus();
+  expect(h.applyStatus).toHaveBeenCalledTimes(1);
+  system.dispose();
+});
+
+it('Burzownik wymaga obu ścieżek i trafienia elektrycznego, a przeskok odnawia się po sekundzie', () => {
+  const { system, damage, player, spawn, triggered, dealt } = setup(
+    [stormBringer],
+    ['#build_gunner'],
+  );
+  const target = spawn(0);
+  const other = spawn(2);
+  const hit = (tag: string) =>
+    damage.deal(target, { source: player, tags: [tag], amount: 10 });
+  hit('#elektrycznosc');
+  system.setTags(stormBringer.requires);
+  hit('#gun');
+  expect(triggered).toHaveLength(0);
+  hit('#elektrycznosc');
+  expect(dealt.filter((e) => e.target === other).map((e) => e.amount)).toEqual([
+    10,
+  ]);
+  system.step(0.75);
+  hit('#elektrycznosc');
+  expect(triggered).toHaveLength(1);
+  system.step(0.25);
+  hit('#elektrycznosc');
+  expect(triggered).toHaveLength(2);
+});
+
+it.each([
+  [orbisArmor, 6],
+  [orbisArmorPlus, 4],
+] as const)(
+  'Pancerz Orbis chroni po pierwszym ciosie i respektuje odnowienie %s',
+  (raw, cooldown) => {
+    const { damage, player, spawn, stats, system } = setup([]);
+    const def = loadImplant(raw);
+    system.setImplantTriggers(
+      def.triggers!.map((trigger) => ({ implantId: def.id, trigger })),
+    );
+    const enemy = spawn(1);
+    damage.register(player, new Health(() => 100), { stats });
+    const hit = () =>
+      damage.deal(player, { source: enemy, tags: ['#melee'], amount: 10 });
+    expect(hit()).toBe(10);
+    expect(hit()).toBe(7);
+    system.step(1.5);
+    expect(hit()).toBe(10);
+    expect(hit()).toBe(10);
+    system.step(cooldown - 1.5);
+    expect(hit()).toBe(10);
+    expect(hit()).toBe(7);
+  },
+);
+
 describe('SynergySystem — definicje', () => {
   it('loads and validates the three shipped definitions', () => {
     expect(synergyDefinitions.map((d) => d.id).sort()).toEqual([
       'bladeDancer',
       'bladeMastery',
+      'cassetteDancer',
       'closeCircuit',
       'emberRelay',
       'executionVent',
       'gunMastery',
       'killSwitch',
       'mirrorBurst',
+      'overloadResonance',
       'parryLock',
       'resonanceMastery',
       'resonancePistolero',
       'resonanceSiphon',
+      'sapper',
       'shockFracture',
+      'squadCommander',
+      'stormBringer',
       'stormGunner',
     ]);
   });
@@ -885,4 +1135,57 @@ describe('F3 tag counts and implant triggers', () => {
     hit(['#melee']);
     expect(addEnergy).toHaveBeenCalledTimes(2);
   });
+});
+
+it('Domknięcie wzmacnia wszystkie trafienia jednego następnego cięcia i wygasa po 2 s', () => {
+  const { bus, player, spawn, damage, addEnergy, system } = setup([]);
+  const trigger = talentTrees
+    .get('blade')!
+    .nodes.find((n) => n.id === 'bladeClosure')!.effects.triggers![0]!;
+  system.setImplantTriggers([{ implantId: 'bladeClosure', trigger }]);
+  const finish = (attacker = player) =>
+    bus.emit('combo_finished', { attacker });
+  const swing = () => bus.emit('melee_swing', { attacker: player, stage: 1 });
+  const hit = (tag: string) =>
+    damage.deal(spawn(0), { source: player, amount: 20, tags: [tag] });
+  finish(player + 1);
+  finish();
+  expect(addEnergy).toHaveBeenCalledExactlyOnceWith(8);
+  expect(hit('#bladeCut')).toBe(20);
+  swing();
+  expect(hit('#gun')).toBe(20);
+  expect(hit('#bladeCut')).toBe(23);
+  expect(hit('#bladeCut')).toBe(23);
+  swing();
+  expect(hit('#bladeCut')).toBe(20);
+  finish();
+  system.step(2);
+  swing();
+  expect(hit('#bladeCut')).toBe(20);
+});
+
+it('bariera obejmuje granicę 6 m i odnawia się po 20 s od skutecznej aktywacji', () => {
+  let x = 6.01;
+  const grantBarrier = vi.fn();
+  const { bus, system } = setup([], [], {
+    grantBarrier,
+    allyPosition: () => ({ x, y: 0, z: 0 }),
+    userPosition: () => ({ x: 0, y: 0, z: 0 }),
+  });
+  const trigger = talentTrees
+    .get('resonance')!
+    .nodes.find((n) => n.id === 'resonanceAllyBarrier')!.effects.triggers![0]!;
+  system.setImplantTriggers([{ implantId: 'resonanceAllyBarrier', trigger }]);
+  const down = () =>
+    bus.emit('ally_downed', { id: 2, ally: 'test', source: null });
+  down();
+  expect(grantBarrier).not.toHaveBeenCalled();
+  x = 6;
+  down();
+  system.step(19);
+  down();
+  expect(grantBarrier).toHaveBeenCalledExactlyOnceWith(3);
+  system.step(1);
+  down();
+  expect(grantBarrier).toHaveBeenCalledTimes(2);
 });

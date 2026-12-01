@@ -256,7 +256,7 @@ it.each(['wall', 'floor', 'enemy', 'lifetime'])(
     expect(explosion.mock.calls[0]?.[0]).toMatchObject({
       owner,
       radiusM: 3.5,
-      tags: ['#gun', '#elektrycznosc'],
+      tags: ['#gun', '#elektrycznosc', '#explosion'],
     });
     const point = explosion.mock.calls[0]![0].point;
     expect(point.y).toBeCloseTo(kind === 'floor' ? -0.95 : 0);

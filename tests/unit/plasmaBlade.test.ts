@@ -62,6 +62,7 @@ function setup(opts: { inRange?: boolean; enemyHp?: number } = {}) {
   for (const type of [
     'damage_dealt',
     'melee_swing',
+    'combo_finished',
     'hitstop',
     'melee_blocked',
   ] as const)
@@ -186,6 +187,7 @@ describe('combo', () => {
       .filter((e) => e.type === 'melee_swing')
       .map((e) => (e.payload as GameEvents['melee_swing']).stage);
     expect(stages).toEqual([1, 2, 3]);
+    expect(c.log.filter((e) => e.type === 'combo_finished')).toHaveLength(1);
   });
 
   it('reset combo poza oknem — kolejny cios znowu jest pierwszym', () => {

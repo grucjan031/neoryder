@@ -4,6 +4,8 @@ Implanty to per-runowe ulepszenia zdobywane z nagród po pokojach, w sklepie ora
 
 ## Schemat danych (`ImplantDefinition`)
 
+Pancerz Orbis zmniejsza obrażenia kolejnych trafień o 30% przez 1,5 s. Trafienie uruchamiające ochronę zadaje pełne obrażenia. Odnowienie zaczyna się w chwili tego trafienia i trwa 6 s, a po ulepszeniu do Pancerza Orbis II trwa 4 s.
+
 ```json
 {
   "id": "overclock",
@@ -95,6 +97,14 @@ W pokoju i arenie podpięto `heal` (z emisją `health_changed`), `userPosition`
 i `applyStatus` (zwraca wynik `StatusSystem.apply`).
 
 ## Integracja z `RoomScene` i sprawdzenie w 30 sekund
+
+| Implant          | Wersja podstawowa                                      | Wersja II                                                      |
+| ---------------- | ------------------------------------------------------ | -------------------------------------------------------------- |
+| Iskrownik        | Łukomiot i Błyskawica wykonują dodatkowy przeskok.     | Dodatkowo +15% obrażeń kolejnych celów.                        |
+| Detonator Helixy | Wybuch gracza spowalnia wrogów w zasięgu na 2 s.       | Spowolnienie trwa 3 s, promień wybuchów pocisków rośnie o 10%. |
+| Metronom Chóru   | Co czwarte trafienie w ciągu 3 s zadaje +50% obrażeń.  | Premia co trzecie trafienie.                                   |
+| Łącze drużyny    | +15% obrażeń sojuszników i 4 energii za ich zabójstwo. | +25% i 6 energii.                                              |
+| Kocioł reaktora  | Po przegrzaniu +25% obrażeń ostrza i mocy na 3 s.      | Premia trwa 4 s. Natychmiast usuwa 30% pojemności cieplnej.    |
 
 `RoomScene` domyślnie korzysta z `implantDefinitions` (z możliwością nadpisania przez `options.implantDefinitions` w testach) i przekazuje tagi z `ImplantSystem.tags()` do `SynergySystem`.
 

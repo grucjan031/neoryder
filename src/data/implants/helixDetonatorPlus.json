@@ -1,0 +1,16 @@
+{
+  "id": "helixDetonatorPlus",
+  "name": "Detonator Helixy II",
+  "description": "Twoje wybuchy spowalniają wrogów w zasięgu na 3 s. Promień wybuchów pocisków rośnie o 10%.",
+  "rarity": "epic",
+  "tags": ["#wybuch"],
+  "modifiers": [{ "stat": "explosionRadius", "type": "percent", "value": 0.1 }],
+  "triggers": [
+    {
+      "when": { "event": "explosion" },
+      "effects": [
+        { "kind": "blast_status", "status": "slowed", "durationS": 3 }
+      ]
+    }
+  ]
+}
