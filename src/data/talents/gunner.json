@@ -4,6 +4,78 @@
   "tierThresholds": [0, 1, 4, 7],
   "nodes": [
     {
+      "id": "gunnerGenCooling",
+      "name": "Radiator drugiej generacji",
+      "description": "Łukomiot i granatnik kasetowy wytwarzają o 15% mniej ciepła na strzał.",
+      "tier": 4,
+      "cost": 2,
+      "requires": ["gunnerCryoChamber"],
+      "effects": {
+        "patches": [
+          {
+            "target": "weapon:arcCaster",
+            "path": "heatPerShot",
+            "value": 0.85,
+            "op": "mul"
+          },
+          {
+            "target": "weapon:clusterLauncher",
+            "path": "heatPerShot",
+            "value": 0.85,
+            "op": "mul"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gunnerClusterPayload",
+      "name": "Ładunek odłamkowy",
+      "description": "Wybuch główny granatnika kasetowego i jego ładunki zadają o 15% więcej obrażeń.",
+      "tier": 4,
+      "cost": 2,
+      "requires": ["gunnerCryoChamber"],
+      "effects": {
+        "patches": [
+          {
+            "target": "weapon:clusterLauncher",
+            "path": "explosionDamage",
+            "value": 1.15,
+            "op": "mul"
+          },
+          {
+            "target": "weapon:clusterLauncher",
+            "path": "cluster.damage",
+            "value": 1.15,
+            "op": "mul"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gunnerArcRelay",
+      "name": "Przekaźnik łukowy",
+      "description": "Łukomiot trafia 1 dodatkowy cel i szuka następnego celu o 1 m dalej.",
+      "tier": 4,
+      "cost": 2,
+      "requires": ["gunnerSniperBeam"],
+      "effects": {
+        "patches": [
+          {
+            "target": "weapon:arcCaster",
+            "path": "chainCount",
+            "value": 1,
+            "op": "add"
+          },
+          {
+            "target": "weapon:arcCaster",
+            "path": "chainRadiusM",
+            "value": 1,
+            "op": "add"
+          }
+        ]
+      }
+    },
+    {
       "id": "gunnerRoot",
       "name": "Rdzeń Strzelca",
       "description": "Odblokowuje styl Strzelca i zmniejsza nagrzewanie wszystkich broni palnych o 15%.",

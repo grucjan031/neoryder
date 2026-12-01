@@ -4,6 +4,47 @@
   "tierThresholds": [0, 1, 4, 7],
   "nodes": [
     {
+      "id": "resonanceSquadCharge",
+      "name": "Wspólny obieg",
+      "description": "Zabójstwo sojusznika daje 8 energii. Odnowienie 1 s.",
+      "tier": 4,
+      "cost": 2,
+      "requires": ["resonanceCapacitor"],
+      "effects": {
+        "triggers": [
+          {
+            "when": { "event": "ally_kill" },
+            "effects": [{ "kind": "add_energy", "amount": 8 }],
+            "cooldownS": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "resonanceArcReach",
+      "name": "Długi łuk",
+      "description": "Błyskawica przeskakuje o 1 m dalej i zadaje o 10% więcej obrażeń.",
+      "tier": 4,
+      "cost": 2,
+      "requires": ["resonanceChainSplit"],
+      "effects": {
+        "patches": [
+          {
+            "target": "power:chain",
+            "path": "jumpRangeM",
+            "value": 1,
+            "op": "add"
+          },
+          {
+            "target": "power:chain",
+            "path": "damage",
+            "value": 1.1,
+            "op": "mul"
+          }
+        ]
+      }
+    },
+    {
       "id": "resonanceRoot",
       "name": "Rdzeń Rezonansu",
       "description": "Odblokowuje styl Rezonansu. Początkowy koszt energii wszystkich mocy −15%; koszt podtrzymania bez zmian.",
@@ -223,6 +264,31 @@
               { "kind": "cool_weapon", "amount": 20 }
             ],
             "cooldownS": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "resonanceAllyBarrier",
+      "name": "Bariera przy sojuszniku",
+      "description": "Powalenie sojusznika w promieniu 6 m daje ci barierę na 3 s. Odnowienie: 20 s.",
+      "tier": 4,
+      "cost": 2,
+      "requires": ["resonanceBarrierFocus"],
+      "effects": {
+        "triggers": [
+          {
+            "when": {
+              "event": "ally_downed",
+              "passRadiusM": 6
+            },
+            "effects": [
+              {
+                "kind": "grant_barrier",
+                "durationS": 3
+              }
+            ],
+            "cooldownS": 20
           }
         ]
       }

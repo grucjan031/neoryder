@@ -1,0 +1,24 @@
+{
+  "id": "sparkCoil",
+  "name": "Iskrownik",
+  "description": "Łukomiot i Błyskawica wykonują 1 dodatkowy przeskok.",
+  "rarity": "rare",
+  "tags": ["#elektrycznosc"],
+  "modifiers": [],
+  "triggers": [
+    {
+      "when": {
+        "event": "electric_chain"
+      },
+      "effects": [
+        {
+          "kind": "chain_modifier",
+          "stat": "extraJumps",
+          "type": "flat",
+          "value": 1
+        }
+      ]
+    }
+  ],
+  "upgradesTo": "sparkCoilPlus"
+}

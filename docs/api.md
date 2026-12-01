@@ -1,5 +1,11 @@
 # API między modułami (kontrakty)
 
+## Progresja R15
+
+`SynergySystem` rozpoznaje wejście w przegrzanie na zboczu `heat_changed.overheated` właściciela. Rozkaz `ally_order` z wariantem `focus` dostarcza cel. System śledzi członków drużyny przez `ally_spawned`, `ally_evacuated` i `entity_despawned`.
+
+`simulate(attack, enemy, options)` przyjmuje identyfikatory implantów w `implants`, definicje synergii w `synergies` i tagi gracza w `buildTags`. Opcja `arcGroupSize` mierzy jedno starcie Łukomiotu z kilkoma zwykłymi przeciwnikami. Licznik `count` nadal oznacza kolejnych przeciwników.
+
 ## Arsenał drugiej generacji
 
 Opcjonalne `damage_dealt.weaponId` identyfikuje broń, z której pochodzi pocisk, odłamek lub wybuch. Naszywki zachowują źródło zabójstwa po zmianie aktywnej broni.
@@ -2901,6 +2907,10 @@ Opcjonalny argument `wind` w kroku pokoju i gracza przekazuje poziome składowe 
 
 ## Ekwipunek warsztatu i strzelnicy
 
+W walce `DamageSystem.addOutgoingModifier(source, modifier)` rejestruje mnożnik pojedynczego trafienia. Funkcja otrzymuje cel i opis ciosu po sprawdzeniu obrony, przed odjęciem HP. Zwrócona funkcja usuwa rejestrację. Efekty liczą czas w krokach symulacji.
+
+`ImplantSystem.chainStats(ownerStats)` udostępnia modyfikatory `extraJumps` i `damage` dla przeskoków elektrycznych właściciela. Pierwsze trafienie liczy bazowe obrażenia. Doskoki postaci mają osobną pulę modyfikatorów.
+
 `MetaManager.missionEquipment()` zwraca startowe wyposażenie nowej misji i strzelnicy. Obejmuje loadout, talenty, początkowe implanty oraz poziom zagrożenia. Nowa misja zaczyna z pustą listą implantów.
 
 Warsztat adresuje trzy sloty numerami 1–3. `MetaManager.saveBuild(slot, name)` zapisuje kopię wyboru, `applyBuild(slot)` zwraca listę brakujących odblokowań (pusta oznacza powodzenie), a `deleteBuild(slot)` zwalnia slot. Zapis na dysk wykonuje host warsztatu.
@@ -2920,3 +2930,7 @@ Meta przechowuje `allies[id] = { xp, gear }`. Poprzednie zapisy otrzymują pusty
 `loadout.cores` przechowuje opcjonalne identyfikatory w slotach `blade` i `power`. Brak wyboru oznacza pusty slot. Sceny przekazują wybór do wspólnego wyposażenia, które stosuje go do `PlasmaBlade.setCore(id)` i `PowerSlots.setCore(id)`. Komenda `core <blade|power> <id|none>` zmienia slot na czas gry w scenie. `query('cores')` zwraca aktualne identyfikatory.
 
 Zdarzenie `power_echo_charge` przekazuje HUD identyfikator gracza `user`, liczbę zapalonych kropek `charge` oraz ich liczbę `total`. Wartość `null` ukrywa wskaźnik po zdjęciu rdzenia. Opcjonalne `echoCharge` w stanie runu i punkcie kontrolnym misji przechowuje liczbę użyć w rozpoczętej serii. Opcjonalne `powerId` w obrażeniach i zdarzeniu zabójstwa wskazuje moc odpowiedzialną za kończące trafienie.
+
+### Talenty i wybuchy R15
+
+Pierwsze skuteczne trafienie ostatniego lekkiego cięcia emituje `combo_finished` z polem `attacker`. Zdarzenie `melee_swing` rozpoczyna kolejne cięcie. Tag `#bladeCut` identyfikuje obrażenia cięcia. Kontekst synergii udostępnia pozycję powalonego sojusznika i aktywację bariery na podany czas. Pociski obliczają promień z modyfikatorów statystyki właściciela `explosionRadius` na bazie promienia danej eksplozji. Tylko obrażenia fali pocisku mają tag `#explosion`.

@@ -683,7 +683,7 @@ export class PlasmaBlade {
       const dealt = this.deps.damage.deal(box.entity, {
         amount,
         source: this.deps.owner,
-        tags: this.def.tags,
+        tags: dash ? [...this.def.tags, '#bladeCut'] : this.def.tags,
         ...(point ? { point: { ...point } } : {}),
         dir,
         knockback,
@@ -793,8 +793,8 @@ export class PlasmaBlade {
         damage: strike.damage,
         tags:
           this.state === 'heavy'
-            ? [...this.def.tags, PIERCE_BLOCK_TAG]
-            : this.def.tags,
+            ? [...this.def.tags, '#bladeCut', PIERCE_BLOCK_TAG]
+            : [...this.def.tags, '#bladeCut'],
         lifetimeS: this.phaseDuration(),
       });
       this.hitstopSent = false;
@@ -905,6 +905,8 @@ export class PlasmaBlade {
     hitbox.step(dt);
     if (dealtAny && !this.hitstopSent) {
       this.hitstopSent = true;
+      if (this.state === 'light' && this.stage === this.def.combo.length)
+        this.bus.emit('combo_finished', { attacker: this.deps.owner });
       const t = this.tuning.time;
       const heavy = this.state === 'heavy' || killed;
       this.bus.emit('hitstop', {

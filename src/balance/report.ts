@@ -10,9 +10,13 @@ import {
   PACK_SIZE,
   PLAYER_STATS,
   runBalance,
-  enemyDefinitions,
   simulate,
+  enemyDefinitions,
 } from './simulator';
+import { weaponDefinitions } from '../combat/weapons/weaponSchema';
+import type { SimulationOptions, Attack } from './simulator';
+import { talentTrees } from '../progression/talentSchema';
+import { synergyDefinitions } from '../progression/synergies';
 import type { BalanceResult, PathRow } from './simulator';
 import { SIM_DT } from '../core/loop';
 import { renderMetaSection } from './metaSim';
@@ -31,6 +35,143 @@ export type BalanceReport = ReturnType<typeof generateBalance>;
 
 const number = (value: number) =>
   Number.isFinite(value) ? value.toFixed(3) : '∞';
+
+function progressionTable(): string[] {
+  const attack = {
+    kind: 'weapon' as const,
+    definition: weaponDefinitions.get('arcCaster')!,
+  };
+  const synergy = synergyDefinitions.find((def) => def.id === 'stormBringer')!;
+  const options = { arcGroupSize: 3, buildTags: synergy.requires };
+  const compare = (
+    name: string,
+    label: string,
+    attack: Attack,
+    id: string,
+    scenario: SimulationOptions,
+    addon: SimulationOptions,
+  ) => {
+    const enemy = enemyDefinitions.get(id)!;
+    const base = simulate(attack, enemy, scenario);
+    const enhanced = simulate(attack, enemy, { ...scenario, ...addon });
+    const percent = (a: number, b: number) =>
+      ((b / a - 1) * 100).toFixed(1) + '%';
+    return `| ${name} | ${label} | ${number(base.ttkS)} | ${number(enhanced.ttkS)} | ${percent(base.ttkS, enhanced.ttkS)} | ${number(base.dps)} | ${number(enhanced.dps)} | ${percent(base.dps, enhanced.dps)} |`;
+  };
+  return [
+    '## Synergie i implanty',
+    '',
+    'Łukomiot trafia grupę trzech wrogów jednego typu stojących co metr. Oba pomiary mają ten sam układ grupy i tagi gracza.',
+    '',
+    '| Dodatek | Wróg | TTK bez (s) | TTK z (s) | Zmiana TTK | DPS bez | DPS z | Zmiana DPS |',
+    '| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |',
+    ...['gunner', 'executor', 'assaulter'].map((id) =>
+      compare('Burzownik', '3 × ' + id, attack, id, options, {
+        synergies: [synergy],
+      }),
+    ),
+    compare(
+      'Metronom Chóru',
+      '3 × executor, Łukomiot',
+      attack,
+      'executor',
+      options,
+      { implants: ['choirMetronome'] },
+    ),
+    compare(
+      'Metronom Chóru',
+      '3 × executor kolejno, Łukomiot',
+      attack,
+      'executor',
+      { count: 3 },
+      { implants: ['choirMetronome'] },
+    ),
+    compare(
+      'Domknięcie',
+      '3 × executor kolejno, kombo ostrza',
+      { kind: 'blade', definition: plasmaBladeDefinition, mode: 'combo' },
+      'executor',
+      { count: 3 },
+      {
+        synergies: talentTrees
+          .get('blade')!
+          .nodes.find((n) => n.id === 'bladeClosure')!
+          .effects.triggers!.map((trigger) => ({
+            ...trigger,
+            id: 'bladeClosure',
+            name: 'Domknięcie',
+            requires: [],
+          })),
+      },
+    ),
+    compare(
+      'Iskrownik',
+      '5 × executor, Łukomiot',
+      attack,
+      'executor',
+      { arcGroupSize: 5 },
+      { implants: ['sparkCoil'] },
+    ),
+    compare(
+      'Detonator Helixy',
+      'executor, granat EMP',
+      { kind: 'weapon', definition: weaponDefinitions.get('emp')! },
+      'executor',
+      {},
+      { implants: ['helixDetonator'] },
+    ),
+    compare(
+      'Detonator Helixy',
+      '3 × shielder kolejno, granatnik kasetowy',
+      { kind: 'weapon', definition: weaponDefinitions.get('clusterLauncher')! },
+      'shielder',
+      { count: 3 },
+      { implants: ['helixDetonator'] },
+    ),
+    compare(
+      'Tancerz kaset',
+      'executor, kombo ostrza w spowolnieniu',
+      { kind: 'blade', definition: plasmaBladeDefinition, mode: 'combo' },
+      'executor',
+      {
+        initialStatus: { id: 'slowed', durationS: 10 },
+        buildTags: ['#build_blade'],
+      },
+      {
+        synergies: synergyDefinitions.filter((d) => d.id === 'cassetteDancer'),
+      },
+    ),
+    compare(
+      'Tancerz kaset',
+      '3 × gunner kolejno, kombo ostrza w spowolnieniu',
+      { kind: 'blade', definition: plasmaBladeDefinition, mode: 'combo' },
+      'gunner',
+      {
+        count: 3,
+        initialStatus: { id: 'slowed', durationS: 3 },
+        buildTags: ['#build_blade'],
+      },
+      {
+        synergies: synergyDefinitions.filter((d) => d.id === 'cassetteDancer'),
+      },
+    ),
+    '',
+    'Saper i Kocioł reaktora — nie modelowane. Pomiar pojedynczego stylu nie przełącza granatnika ani przegrzanej broni na ostrze lub moc.',
+    '',
+    'Granat EMP służy do nakładania statusu. Wysoki względny wzrost z Detonatorem wynika z niskiego bazowego DPS granatu.',
+    '',
+    'Łącze drużyny i Bariera przy sojuszniku — nie modelowane. Gracz walczy bez sojuszników.',
+    '',
+    'Pancerz Orbis — nie modelowane. Zwykli wrogowie w pomiarze nie kontratakują, więc redukcja obrażeń gracza nie wpływa na TTK ani DPS.',
+    '',
+    'Dowódca — nie modelowane. Symulator prowadzi walkę bez sojuszników i rozkazów.',
+    '',
+    'Rezonans przeciążenia — nie modelowane. Przegrzanie daje energię, ale scenariusz pojedynczej broni nie wydaje jej na moce.',
+    '',
+    'Strojenie Burzownika na egzekutorach: przeskok za 50% obrażeń dał +2,7% DPS. Podniesiono mnożnik do 100%. W krótkich starciach z lekkimi wrogami dodatkowe obrażenia mogą nie zmienić liczby salw.',
+    '',
+  ];
+}
 
 function pathTable(rows: PathRow[], unit: string): string[] {
   return [
@@ -193,6 +334,7 @@ export function renderReport(results: BalanceReport, date: string): string {
       '',
       ...renderMetaSection(),
       ...coreTable(),
+      ...progressionTable(),
       '## Decyzje i strojenie',
       '',
       'Decyzje koordynatora, zastosowane zmiany i opcje strojenia opisuje [specyfikacja symulatora](systems/balance.md#decyzje-koordynatora-2026-11-14).',

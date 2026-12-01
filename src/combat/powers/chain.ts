@@ -1,4 +1,5 @@
 import type { EntityId } from '../../core/events';
+import { ImplantSystem } from '../../progression/implants';
 import type { Vec3 } from '../../core/math';
 import { dot, normalize, scale, sub } from '../../core/math';
 import { PowerBase } from './power';
@@ -50,12 +51,23 @@ export class ChainPower extends PowerBase<ChainPowerDefinition> {
     this.dealHit(origin, first, 0, forward, strength);
 
     let current = first;
-    for (let jump = 1; jump <= this.def.jumps; jump++) {
+    const chain = ImplantSystem.chainStats(
+      this.deps.damage.stats?.(this.deps.owner),
+    );
+    const jumps = this.def.jumps + (chain?.get('extraJumps') ?? 0);
+    for (let jump = 1; jump <= jumps; jump++) {
       const next = this.findNextTarget(current.position, visited);
       if (!next) break;
       visited.add(next.id);
       points.push({ ...next.position });
-      this.dealHit(current.position, next, jump, forward, strength);
+      this.dealHit(
+        current.position,
+        next,
+        jump,
+        forward,
+        strength,
+        chain?.get('damage') ?? 1,
+      );
       current = next;
     }
 
@@ -69,11 +81,13 @@ export class ChainPower extends PowerBase<ChainPowerDefinition> {
     chainIndex: number,
     fallbackDir: Vec3,
     strength: number,
+    multiplier = 1,
   ): void {
     const to = sub(target.position, from);
     const dist = Math.hypot(to.x, to.y, to.z);
     const dir = dist > epsilon ? scale(to, 1 / dist) : fallbackDir;
-    const amount = this.def.damage * Math.pow(1 - this.def.falloff, chainIndex);
+    const amount =
+      this.def.damage * Math.pow(1 - this.def.falloff, chainIndex) * multiplier;
     this.deps.damage.deal(target.id, {
       amount: amount * strength,
       powerId: this.def.id,

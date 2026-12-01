@@ -1,0 +1,16 @@
+{
+  "id": "squadCommander",
+  "name": "Dowódca",
+  "requires": ["#ally"],
+  "requiresAny": ["#build_blade", "#build_gunner", "#build_resonance"],
+  "when": { "event": "ally_order" },
+  "effects": [
+    {
+      "kind": "apply_status_area",
+      "at": "target",
+      "radiusM": 0,
+      "status": "exposed",
+      "durationS": 5
+    }
+  ]
+}

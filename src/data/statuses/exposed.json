@@ -1,0 +1,7 @@
+{
+  "id": "exposed",
+  "name": "Odsłonięcie",
+  "tags": [],
+  "maxStacks": 1,
+  "damageTakenPerStack": 0.15
+}

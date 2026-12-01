@@ -87,22 +87,28 @@ it('kliknięcie karty startuje run od fali 1 z wybranym ekwipunkiem i przechwytu
   expect(scene.query('enemies')).toBeGreaterThan(0);
 });
 
-it('hybrydy aktywują synergie z tagów ekwipunku, czyste buildy żadnej', async () => {
+it('arena aktywuje synergie odpowiadające tagom wybranego ekwipunku', async () => {
   const blade = await setup();
   blade.card('blade').click();
-  expect(blade.scene.query('synergies')).toEqual([]);
+  expect(blade.scene.query('synergies')).toEqual(['cassetteDancer']);
   blade.commands.execute('build');
   blade.card('bladeDancer').click();
   // Z11: para Ostrze+Rezonans ma też Rygiel i Iskrowy rozłam.
   expect(blade.scene.query('synergies')).toEqual([
     'bladeDancer',
+    'cassetteDancer',
+    'overloadResonance',
     'parryLock',
     'shockFracture',
   ]);
   blade.commands.execute('build');
   blade.card('stormGunner').click();
   expect(blade.scene.query('synergies')).toEqual(
-    expect.arrayContaining(['stormGunner', 'resonancePistolero']),
+    expect.arrayContaining([
+      'stormGunner',
+      'stormBringer',
+      'resonancePistolero',
+    ]),
   );
   expect(blade.scene.query('powerSlots')).toEqual(['chain', 'push']);
 });

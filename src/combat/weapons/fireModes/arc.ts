@@ -1,4 +1,5 @@
 import type { EntityId } from '../../../core/events';
+import { ImplantSystem } from '../../../progression/implants';
 import { distance, normalize, sub } from '../../../core/math';
 import type { WeaponDeps, WeaponInput } from '../weapon';
 import type { WeaponDefinition } from '../weaponSchema';
@@ -22,17 +23,22 @@ export function fireArc(
   let id = hit.target;
   let from = aim.origin;
   let point = hit.point;
-  for (let jump = 0; jump <= def.chainCount; jump++) {
+  const chain = ImplantSystem.chainStats(deps.damage?.stats?.(owner));
+  const jumps = def.chainCount + (chain?.get('extraJumps') ?? 0);
+  for (let jump = 0; jump <= jumps; jump++) {
     visited.add(id);
     deps.damage!.deal(id, {
       source: owner,
-      amount: def.damage * (1 - def.chainFalloff) ** jump,
+      amount:
+        def.damage *
+        (1 - def.chainFalloff) ** jump *
+        (jump ? (chain?.get('damage') ?? 1) : 1),
       tags: def.tags,
       point,
       dir: normalize(sub(point, from)),
       ...(def.statuses ? { statuses: def.statuses } : {}),
     });
-    if (jump === def.chainCount) break;
+    if (jump === jumps) break;
     const next = deps.projectiles
       .nearbyTargets?.(point, def.chainRadiusM, owner)
       .filter((candidate) => !visited.has(candidate.id))

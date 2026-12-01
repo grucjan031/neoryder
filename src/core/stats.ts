@@ -20,6 +20,7 @@ export const STAT_IDS = [
   'accuracy',
   'engageRange',
   'reloadTime',
+  'explosionRadius',
 ] as const;
 export type StatId = (typeof STAT_IDS)[number];
 export type ModifierType = 'flat' | 'percent' | 'mult';

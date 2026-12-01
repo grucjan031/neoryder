@@ -4,6 +4,94 @@
   "tierThresholds": [0, 0, 0, 0],
   "nodes": [
     {
+      "id": "hybridParryVent",
+      "name": "Wylot awaryjny",
+      "description": "Parowanie ostrzem usuwa 30 ciepła broni. Odnowienie 2 s.",
+      "tier": 4,
+      "cost": 2,
+      "requires": [],
+      "requiresTreePoints": {
+        "blade": 5,
+        "gunner": 5
+      },
+      "effects": {
+        "triggers": [
+          {
+            "when": {
+              "event": "parry_success"
+            },
+            "effects": [
+              {
+                "kind": "cool_weapon",
+                "amount": 30
+              }
+            ],
+            "cooldownS": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "hybridArcCapacitor",
+      "name": "Kondensator polowy",
+      "description": "Po trafieniu elektrycznym odzyskujesz 8 punktów energii. Odnowienie 2 s.",
+      "tier": 4,
+      "cost": 2,
+      "requires": [],
+      "requiresTreePoints": {
+        "gunner": 5,
+        "resonance": 5
+      },
+      "effects": {
+        "triggers": [
+          {
+            "when": {
+              "event": "damage_dealt",
+              "tagsAny": ["#elektrycznosc"]
+            },
+            "effects": [
+              {
+                "kind": "add_energy",
+                "amount": 8
+              }
+            ],
+            "cooldownS": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "hybridExecutionWard",
+      "name": "Osłona egzekutora",
+      "description": "Egzekucja zmniejsza otrzymywane obrażenia o 20% na 3 s. Odnowienie 2 s.",
+      "tier": 4,
+      "cost": 2,
+      "requires": [],
+      "requiresTreePoints": {
+        "resonance": 5,
+        "blade": 5
+      },
+      "effects": {
+        "triggers": [
+          {
+            "when": {
+              "event": "execute_performed"
+            },
+            "effects": [
+              {
+                "kind": "stat_modifier_timed",
+                "stat": "damageTaken",
+                "type": "mult",
+                "value": 0.8,
+                "durationS": 3
+              }
+            ],
+            "cooldownS": 2
+          }
+        ]
+      }
+    },
+    {
       "id": "hybridDoubleJump",
       "name": "Podwójny skok",
       "description": "Daje 1 dodatkowy skok w powietrzu. Koszt: 25 wytrzymałości.",

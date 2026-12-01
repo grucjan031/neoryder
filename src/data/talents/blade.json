@@ -4,6 +4,31 @@
   "tierThresholds": [0, 1, 4, 7],
   "nodes": [
     {
+      "id": "bladeCounterPulse",
+      "name": "Kontra impulsowa",
+      "description": "Po parowaniu fala zadaje pobliskim wrogom 20 obrażeń w promieniu 3 m. Odnowienie 2 s.",
+      "tier": 4,
+      "cost": 2,
+      "requires": ["bladeRiposte"],
+      "effects": {
+        "triggers": [
+          {
+            "when": { "event": "parry_success" },
+            "effects": [
+              {
+                "kind": "explode",
+                "at": "user",
+                "radiusM": 3,
+                "damage": 20,
+                "tags": ["#melee"]
+              }
+            ],
+            "cooldownS": 2
+          }
+        ]
+      }
+    },
+    {
       "id": "bladeRoot",
       "name": "Rdzeń Ostrza",
       "description": "Odblokowuje styl Ostrza. Zasięg cięć w serii +10%.",
@@ -353,6 +378,51 @@
               }
             ],
             "cooldownS": 1.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "bladeStatusPass",
+      "name": "Przejście fazowe",
+      "description": "Doskok w odległości do 1,5 m od wroga z aktywnym statusem daje 6 energii. Raz na doskok.",
+      "tier": 4,
+      "cost": 2,
+      "requires": ["bladeThrowEdge"],
+      "effects": {
+        "triggers": [
+          {
+            "when": { "event": "dash_status_pass", "passRadiusM": 1.5 },
+            "effects": [{ "kind": "add_energy", "amount": 6 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bladeClosure",
+      "name": "Domknięcie",
+      "description": "Trafienie ostatnim cięciem kombo zwraca 8 energii. Następne cięcie w ciągu 2 s zadaje o 15% więcej obrażeń.",
+      "tier": 4,
+      "cost": 2,
+      "requires": ["bladeThrowEdge"],
+      "effects": {
+        "triggers": [
+          {
+            "when": {
+              "event": "combo_finished"
+            },
+            "effects": [
+              {
+                "kind": "add_energy",
+                "amount": 8
+              },
+              {
+                "kind": "next_cut",
+                "type": "percent",
+                "value": 0.15,
+                "durationS": 2
+              }
+            ]
           }
         ]
       }

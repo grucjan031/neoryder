@@ -7,7 +7,11 @@ import { PlayerEnergy } from '../combat/powers/energy';
 import type { Power, PowerDeps } from '../combat/powers/power';
 import { createPower, powerDefinitions } from '../combat/powers/registry';
 import { StatusSystem } from '../combat/status';
-import { sampleClusterCharge } from '../combat/weapons/fireModes/projectile';
+import {
+  blastDamageTags,
+  blastRadius,
+  sampleClusterCharge,
+} from '../combat/weapons/fireModes/projectile';
 import type { ProjectileSpec } from '../combat/weapons/projectiles';
 import { Weapon } from '../combat/weapons/weapon';
 import { weaponDefinitions } from '../combat/weapons/weaponSchema';
@@ -26,6 +30,11 @@ import { Boss } from '../enemies/boss';
 import { enemySchema } from '../enemies/enemySchema';
 import type { BossPattern, EnemyDefinition } from '../enemies/enemySchema';
 import { loadoutDefinitions } from '../progression/loadout';
+import { ImplantSystem } from '../progression/implants';
+import {
+  SynergySystem,
+  type SynergyDefinition,
+} from '../progression/synergies';
 import { planWaves } from '../world/threat';
 import { roomDefinitions } from '../world/rooms';
 import type { SectorDefinition } from '../world/sectorSchema';
@@ -99,6 +108,13 @@ export type Attack =
   | { kind: 'blade'; definition: BladeDefinition; mode: 'combo' | 'heavy' };
 
 export interface SimulationOptions {
+  /** Status obecny na zwykłym przeciwniku na początku starcia. */
+  initialStatus?: { id: string; durationS: number };
+  implants?: readonly string[];
+  synergies?: readonly SynergyDefinition[];
+  buildTags?: readonly string[];
+  /** Cele Łukomiotu stoją co metr w otwartej przestrzeni. */
+  arcGroupSize?: number;
   maxTimeS?: number;
   playerStats?: Partial<Record<StatId, number>>;
   targetModifiers?: readonly StatModifier[];
@@ -185,8 +201,31 @@ export function simulate(
   const entities = new EntityRegistry(bus);
   const owner = entities.create('player', 'player');
   const damage = new DamageSystem(bus, entities);
-  const stats = new Stats({ ...PLAYER_STATS, ...options.playerStats });
-  const count = Math.max(1, Math.floor(options.count ?? 1));
+  const stats = new Stats({
+    damage: 1,
+    attackSpeed: 1,
+    ...PLAYER_STATS,
+    ...options.playerStats,
+  });
+  const grouped = options.arcGroupSize !== undefined;
+  if (
+    grouped &&
+    (attack.kind !== 'weapon' ||
+      attack.definition.fireMode !== 'arc' ||
+      enemy.kind === 'boss' ||
+      options.count !== undefined ||
+      !Number.isSafeInteger(options.arcGroupSize) ||
+      options.arcGroupSize! < 1)
+  )
+    throw new Error(
+      'Grupa wymaga Łukomiotu i zwykłych wrogów w jednym starciu.',
+    );
+  const count = Math.max(
+    1,
+    Math.floor(options.arcGroupSize ?? options.count ?? 1),
+  );
+  const implants = new ImplantSystem(stats);
+  implants.set(options.implants ?? []);
   const energy = new PlayerEnergy(owner, stats, bus, settings);
   const origin = { x: 0, y: 0, z: 0 };
   const dir = { x: 0, y: 0, z: -1 };
@@ -213,19 +252,25 @@ export function simulate(
   const hurtboxMultiplier = enemy.drone?.hurtboxMultiplier ?? 1;
   const aim = () => ({ origin, dir });
   const statuses = new StatusSystem(bus, damage, {
-    position: (id) => (id === target ? position : null),
-    targets: () => [target],
+    position: (id) =>
+      groupPositions.get(id) ?? (id === target ? position : null),
+    targets: () => (grouped ? liveTargets().map((t) => t.id) : [target]),
   });
   const hurtboxes = new Hurtboxes();
   const bossTimeline: BossTimelineEvent[] | undefined =
     enemy.kind === 'boss' ? [] : undefined;
   // Nieruchomy gracz przeżywa cały pomiar, ale przyjęty impuls blokuje moce jak na arenie.
   if (
+    options.implants?.length ||
+    options.synergies?.length ||
     enemy.boss?.phases.some((phase) =>
       phase.patterns.some((p) => p.kind === 'gridHack'),
     )
   )
-    damage.register(owner, new Health(() => Infinity));
+    damage.register(owner, new Health(() => Infinity), {
+      stats,
+      outgoing: () => stats.get('damage'),
+    });
   const result: SimulationResult = {
     ttkS: Infinity,
     kills: 0,
@@ -290,9 +335,25 @@ export function simulate(
       stats: targetStats,
       damageTakenScale: enemy.damageTakenScale,
     });
+    if (options.initialStatus) statuses.apply(id, options.initialStatus, owner);
     return { id, health, boss: null };
   };
   let { id: target, health, boss } = createTarget();
+  const groupPositions = new Map<EntityId, typeof position>();
+  const group = grouped
+    ? [
+        { id: target, health },
+        ...Array.from({ length: count - 1 }, createTarget),
+      ]
+    : [];
+  group.forEach((unit, index) =>
+    groupPositions.set(unit.id, { ...position, x: index }),
+  );
+  const liveTargets = () =>
+    group
+      .filter((unit) => !unit.health.dead)
+      .map((unit) => ({ id: unit.id, position: groupPositions.get(unit.id)! }));
+  const recordedKills = new Set<EntityId>();
   const removeTarget = () => {
     if (boss) {
       boss.dispose();
@@ -330,7 +391,7 @@ export function simulate(
     });
   }
   bus.on('damage_dealt', (event) => {
-    if (event.target !== target) return;
+    if (event.target !== target && !groupPositions.has(event.target)) return;
     result.damage += event.amount;
     if (event.tags.includes('#status')) result.statusDamage += event.amount;
   });
@@ -347,7 +408,13 @@ export function simulate(
     wasOverheated = overheated;
   });
 
-  const delayed: { at: number; damage: number; tags: readonly string[] }[] = [];
+  const delayed: {
+    at: number;
+    damage: number;
+    tags: readonly string[];
+    radiusM: number;
+    distanceM: number;
+  }[] = [];
   const hit = (spec: ProjectileSpec): EntityId => {
     const count =
       (options.repeatPierce ?? true) ? (spec.pierce?.count ?? 1) : 1;
@@ -363,15 +430,23 @@ export function simulate(
         point: position,
         ...(spec.statuses ? { statuses: spec.statuses } : {}),
       });
-    if (spec.explode)
+    if (spec.explode) {
+      const tags = blastDamageTags(spec.explode.tags);
       damage.deal(target, {
         source: spec.owner,
         amount: spec.explode.damage,
-        tags: spec.explode.tags,
+        tags,
         dir,
         point: position,
         ...(spec.explode.statuses ? { statuses: spec.explode.statuses } : {}),
       });
+      bus.emit('explosion', {
+        point: position,
+        radiusM: blastRadius(spec.explode.radiusM, stats),
+        owner: spec.owner,
+        tags,
+      });
+    }
     const cluster = spec.explode?.cluster;
     if (cluster && spec.effectRng) {
       for (let i = 0; i < cluster.count; i++) {
@@ -380,11 +455,14 @@ export function simulate(
           cluster.scatterM,
           settings.weapons,
         );
-        if (distanceM <= cluster.radiusM)
+        const radiusM = blastRadius(cluster.radiusM, stats);
+        if (distanceM <= radiusM)
           delayed.push({
             at: result.elapsedS + lifetimeS,
             damage: cluster.damage,
-            tags: spec.tags,
+            radiusM,
+            distanceM,
+            tags: blastDamageTags(spec.tags),
           });
       }
     }
@@ -397,12 +475,28 @@ export function simulate(
           { bus, rng: new Rng('balance'), tuning: settings },
           stats,
           {
-            projectiles: { spawn: hit },
+            projectiles: {
+              spawn: hit,
+              ...(grouped
+                ? {
+                    nearbyTargets: (point, radius) =>
+                      liveTargets().filter(
+                        (t) =>
+                          Math.hypot(
+                            t.position.x - point.x,
+                            t.position.z - point.z,
+                          ) <= radius,
+                      ),
+                    wallBetween: () => false,
+                  }
+                : {}),
+            },
+            attackSpeed: () => stats.get('attackSpeed'),
             damage,
             castBeam: () => ({
               target,
               distance: -position.z,
-              point: position,
+              point: groupPositions.get(target) ?? position,
             }),
           },
           attack.definition,
@@ -422,6 +516,25 @@ export function simulate(
       return wall !== undefined && wall !== null && wall <= max ? wall : null;
     },
   };
+  const synergy = new SynergySystem(
+    bus,
+    {
+      user: owner,
+      stats,
+      damage,
+      statuses,
+      addEnergy: (n) => energy.add(n),
+      coolWeapon: (amount) => weapon?.vent(amount),
+      targets: () => (grouped ? liveTargets().map((t) => t.id) : [target]),
+      position: (id) =>
+        groupPositions.get(id) ?? (id === target ? position : null),
+      userPosition: () => origin,
+      applyStatus: (id, app) => statuses.apply(id, app, owner),
+    },
+    options.synergies ?? [],
+  );
+  synergy.setTags([...(options.buildTags ?? []), ...implants.tags()]);
+  synergy.setImplantTriggers(implants.triggers());
   const powers: Power[] =
     attack.kind === 'powers'
       ? damagingPowerIds(attack.ids, result.warnings).map((id) =>
@@ -445,6 +558,7 @@ export function simulate(
             stats,
             energy: energy.pool,
             queryArc: () => (bladeLocked ? [] : [box]),
+            attackSpeed: () => stats.get('attackSpeed'),
             aim,
           },
           bus,
@@ -458,6 +572,7 @@ export function simulate(
   );
   for (let tick = 1; tick <= maxSteps; tick++) {
     result.elapsedS = tick * SIM_DT;
+    synergy.step(SIM_DT);
     damage.step(SIM_DT);
     energy.step(SIM_DT);
     boss?.step(SIM_DT);
@@ -470,6 +585,12 @@ export function simulate(
           amount: sub.damage,
           tags: sub.tags,
           point: position,
+        });
+        bus.emit('explosion', {
+          point: { ...position, x: position.x + sub.distanceM },
+          radiusM: sub.radiusM,
+          owner,
+          tags: sub.tags,
         });
         delayed.splice(i, 1);
       }
@@ -509,7 +630,20 @@ export function simulate(
         }
       }
     }
-    if (health.dead) {
+    if (grouped) {
+      for (const unit of group) {
+        if (!unit.health.dead || recordedKills.has(unit.id)) continue;
+        recordedKills.add(unit.id);
+        result.kills++;
+        result.killTimesS.push(result.elapsedS);
+      }
+      const next = group.find((unit) => !unit.health.dead);
+      if (!next) {
+        result.ttkS = result.elapsedS;
+        break;
+      }
+      ({ id: target, health } = next);
+    } else if (health.dead) {
       result.kills++;
       result.killTimesS.push(result.elapsedS);
       if (result.kills >= count) {
@@ -525,6 +659,7 @@ export function simulate(
   result.shots = weapon?.shots ?? 0;
   result.dps = result.elapsedS > 0 ? result.damage / result.elapsedS : 0;
   blade?.dispose();
+  synergy.dispose();
   if (boss) removeTarget();
   statuses.dispose();
   energy.dispose();

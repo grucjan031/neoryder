@@ -8,6 +8,11 @@
     "shockwave": "Odpycha dookoła do 4 m: 10 obrażeń, +20 za zderzenie ze ścianą. Koszt: 40 energii. Odnowienie: 1,5 s."
   },
   "synergies": {
+    "stormBringer": "Style Strzelca i Rezonansu. Trafienie elektryczne raz na 1 s razi dodatkowy cel do 6 m za 100% obrażeń trafienia.",
+    "squadCommander": "Z sojusznikiem rozkaz skupienia ognia odsłania wskazanego wroga na 5 s.",
+    "overloadResonance": "Styl Rezonansu. Przegrzanie broni przywraca 20 energii. Odnowienie 8 s.",
+    "cassetteDancer": "Styl Ostrza. Trafienie ostrzem spowolnionego celu zadaje o 15% więcej obrażeń.",
+    "sapper": "Style Ostrza i Strzelca. Zabójstwo wybuchem zwiększa szybkość ataku wręcz o 30% na 3 s.",
     "bladeDancer": "Style Ostrza i Rezonansu. Parowanie: +10 energii, odnowienie doskoku −50% na 3 s.",
     "bladeMastery": "Wymaga 3 tagów Ostrza. Zabójstwo przywraca 8 energii; odnowienie 2 s.",
     "closeCircuit": "Wymaga 2 tagów Ostrza i 1 Mocy. Trafienie ostrzem przeciążonego celu: +8 energii i +3 zdrowia; odnowienie 4 s.",
@@ -25,6 +30,7 @@
   },
   "statuses": {
     "marked": "Oznaczony wróg otrzymuje o 20% więcej obrażeń.",
+    "exposed": "Odsłonięty cel otrzymuje o 15% więcej obrażeń.",
     "burning": "Zadaje 4 obrażenia co 0,5 s. Maks. 1 ładunek; ponowne podpalenie może wydłużyć czas.",
     "overload": "+25% otrzymywanych obrażeń za ładunek. Przy 3: zużywa ładunki, ogłusza na 1,5 s i razi inne cele za 12 obrażeń w promieniu 4 m.",
     "jammed": "Blokuje użycie nowych mocy Rezonansu. Nie przerywa już aktywnych mocy. Czas zależy od źródła zagłuszenia.",

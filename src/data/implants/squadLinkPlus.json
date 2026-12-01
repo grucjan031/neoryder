@@ -1,0 +1,34 @@
+{
+  "id": "squadLinkPlus",
+  "name": "Łącze drużyny II",
+  "description": "Sojusznicy zadają o 25% więcej obrażeń. Każde ich zabójstwo daje ci 6 energii. Bez drużyny implant jest nieaktywny.",
+  "rarity": "epic",
+  "tags": ["#druzyna"],
+  "modifiers": [],
+  "triggers": [
+    {
+      "when": {
+        "event": "ally_present"
+      },
+      "effects": [
+        {
+          "kind": "ally_stat_modifier",
+          "stat": "damage",
+          "type": "percent",
+          "value": 0.25
+        }
+      ]
+    },
+    {
+      "when": {
+        "event": "ally_kill"
+      },
+      "effects": [
+        {
+          "kind": "add_energy",
+          "amount": 6
+        }
+      ]
+    }
+  ]
+}

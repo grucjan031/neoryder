@@ -1,5 +1,6 @@
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import type { World } from '@dimforge/rapier3d-compat';
+import { ImplantSystem } from '../../src/progression/implants';
 import { EventBus } from '../../src/core/events';
 import { EntityRegistry } from '../../src/core/entities';
 import { Rng } from '../../src/core/rng';
@@ -368,6 +369,8 @@ describe('Arsenał drugiej generacji w świecie Rapier', () => {
     expect(events).toHaveBeenCalledTimes(1);
     for (let i = 0; i < 21; i++) projectiles.step(SIM_DT);
     expect(events).toHaveBeenCalledTimes(5);
+    for (const [hit] of dealt.mock.calls)
+      expect(hit.tags.includes('#explosion')).toBe(hit.amount !== 15);
     expect(first.health.current).toBe(1000 - 15 - 30 - 4 * 10);
     expect(second.health.current).toBe(1000 - 30 - 4 * 10);
     expect(friend.health.current).toBe(1000);
@@ -376,6 +379,48 @@ describe('Arsenał drugiej generacji w świecie Rapier', () => {
       dealt.mock.calls.every(([hit]) => hit.weaponId === 'clusterLauncher'),
     ).toBe(true);
   });
+
+  it('fala EMP ma tag wybuchu, a kontakt go nie ma', () => {
+    const { weapon, bus, projectiles } = prepare('emp');
+    const hits = vi.fn();
+    bus.on('damage_dealt', hits);
+    weapon.step(SIM_DT, input);
+    for (let i = 0; i < 130; i++) projectiles.step(SIM_DT);
+    expect(
+      hits.mock.calls.map(([hit]) => [
+        hit.amount,
+        hit.tags.includes('#explosion'),
+      ]),
+    ).toEqual([
+      [2, false],
+      [8, true],
+    ]);
+  });
+
+  it.each([false, true])(
+    'fizyczny zasięg i zdarzenie wybuchu czytają promień właściciela (Plus %s)',
+    (plus) => {
+      const h = setupProjectiles();
+      const stats = new Stats({});
+      const implants = new ImplantSystem(stats);
+      implants.add(plus ? 'helixDetonatorPlus' : 'helixDetonator');
+      h.damage.register(h.owner, new Health(() => 100), { stats });
+      const edge = h.target(-4.7);
+      const blasts = vi.fn();
+      h.bus.on('explosion', blasts);
+      h.projectiles.spawn({
+        ...h.spec,
+        origin: { x: 0, y: 0, z: 0 },
+        speed: 0,
+        timed: true,
+        lifetimeS: 0.01,
+        explode: { damage: 10, radiusM: 4, tags: [] },
+      });
+      h.projectiles.step(0.02);
+      expect(edge.health.current).toBe(plus ? 990 : 1000);
+      expect(blasts.mock.calls[0]![0].radiusM).toBeCloseTo(plus ? 4.4 : 4);
+    },
+  );
 
   it('zaczep śledzi ruch trafionego celu do końca zapalnika', () => {
     const { weapon, first, world, bus, projectiles } = prepare(

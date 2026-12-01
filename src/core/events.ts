@@ -134,6 +134,7 @@ export interface GameEvents {
   };
   enemy_wall_slam: { id: EntityId; point: Vec3; normal: Vec3; speed: number };
   // F1 — wręcz (#07)
+  combo_finished: { attacker: EntityId };
   melee_swing: { attacker: EntityId; stage: 1 | 2 | 3 | 4 | 'heavy' };
   /** Sparowany cios wręcz (blok w oknie `meleeParryWindowMs`): obrażenia zanegowane, atakujący ogłuszony. */
   melee_parried: { defender: EntityId; attacker: EntityId; point: Vec3 };
