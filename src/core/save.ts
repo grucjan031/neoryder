@@ -36,7 +36,10 @@ import {
 } from './challengeSave';
 import {
   decodeEndless,
-  updateEndlessBest,
+  insertEndless,
+  type EndlessEntry,
+  type ProfileId,
+  type BoardResult,
   type EndlessScore,
 } from './endlessSave';
 
@@ -59,22 +62,32 @@ export interface MetaSave {
   updatedAt: number;
   meta: MetaState;
 }
-function bestOrWarn(decoded: ReturnType<typeof decodeEndless>) {
+function boardOrWarn(
+  decoded: ReturnType<typeof decodeEndless>,
+  profile: ProfileId,
+) {
   if (decoded.status !== 'ok')
     console.warn(
       decoded.status === 'future'
         ? 'Rekord endless pochodzi z nowszej wersji gry; pomijam.'
         : 'Rekord endless jest uszkodzony; pomijam.',
     );
-  return decoded.best;
+  return decoded.boards[profile];
+}
+
+function bestScore(board: EndlessEntry[]): EndlessScore | null {
+  const best = board[0];
+  return best ? { wave: best.wave, elapsedS: best.elapsedS } : null;
 }
 
 export interface EndlessSavePort {
-  loadBest(): Promise<EndlessScore | null>;
+  loadBest(profile?: ProfileId): Promise<EndlessScore | null>;
+  loadBoard(profile: ProfileId): Promise<EndlessEntry[]>;
   finish(
-    score: EndlessScore,
+    score: EndlessScore | EndlessEntry,
     updateMeta?: (saved: MetaSave | null) => MetaSave | null,
-  ): Promise<EndlessScore>;
+    profile?: ProfileId,
+  ): Promise<BoardResult>;
 }
 /**
  * Zakończony, jeszcze nierozliczony run (ADR 0007 pkt 2): wynik i podsumowanie dla `applyRun`.
@@ -369,16 +382,20 @@ export function createMemorySaveStore(): SaveStore {
   let endless: unknown = null;
   return {
     endless: {
-      loadBest: async () => bestOrWarn(decodeEndless(endless)),
-      finish: async (score, updateMeta) => {
+      loadBoard: async (profile) =>
+        boardOrWarn(decodeEndless(endless), profile),
+      async loadBest(profile = 'endless') {
+        return bestScore(await this.loadBoard(profile));
+      },
+      finish: async (score, updateMeta, profile = 'endless') => {
         const current = decodeEndless(endless);
         if (current.status === 'future')
           throw new Error('Zapis pochodzi z nowszej wersji gry.');
-        const next = updateEndlessBest(current.best, score);
+        const next = insertEndless(current.boards, profile, score);
         const nextMeta = updateMeta?.(decodeMetaStrict(meta));
         if (nextMeta) meta = metaSchema.parse(nextMeta);
-        if (next) endless = next;
-        return structuredClone(next?.best ?? current.best!);
+        endless = next.record;
+        return structuredClone(next.result);
       },
     },
     challenge: challengePort(
@@ -562,22 +579,26 @@ export function createIndexedDbSaveStore(dbName = 'neoryder'): SaveStore {
 
   return {
     endless: {
-      loadBest: async () => bestOrWarn(decodeEndless(await readRaw('endless'))),
-      async finish(score, updateMeta) {
+      loadBoard: async (profile) =>
+        boardOrWarn(decodeEndless(await readRaw('endless')), profile),
+      async loadBest(profile = 'endless') {
+        return bestScore(await this.loadBoard(profile));
+      },
+      async finish(score, updateMeta, profile = 'endless') {
         const db = await open();
         return new Promise((resolve, reject) => {
           const tx = db.transaction('saves', 'readwrite');
           const store = tx.objectStore('saves');
           const meta = updateMeta && store.get('meta');
           const request = store.get('endless');
-          let best: EndlessScore;
+          let result: BoardResult;
           let failure: unknown;
           request.onsuccess = () => {
             try {
               const current = decodeEndless(request.result);
               if (current.status === 'future')
                 throw new Error('Zapis pochodzi z nowszej wersji gry.');
-              const next = updateEndlessBest(current.best, score);
+              const next = insertEndless(current.boards, profile, score);
               const nextMeta =
                 meta && updateMeta(decodeMetaStrict(meta.result));
               if (nextMeta) store.put(metaSchema.parse(nextMeta), 'meta');
@@ -588,8 +609,8 @@ export function createIndexedDbSaveStore(dbName = 'neoryder'): SaveStore {
                   Date.now(),
                   corruptSuffix(),
                 ]);
-              if (next) store.put(next, 'endless');
-              best = next?.best ?? current.best!;
+              store.put(next.record, 'endless');
+              result = next.result;
             } catch (error) {
               failure = error;
               tx.abort();
@@ -597,7 +618,7 @@ export function createIndexedDbSaveStore(dbName = 'neoryder'): SaveStore {
           };
           tx.oncomplete = () => {
             db.close();
-            resolve(best);
+            resolve(result);
           };
           tx.onabort = () => {
             db.close();

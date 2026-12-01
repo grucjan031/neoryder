@@ -1,11 +1,30 @@
 {
   "title": "Nieskończona strefa",
+  "freeplay": {
+    "title": "Freeplay: Strefa bez końca",
+    "description": "Wracaj do strefy z drużyną. Przetrwaj fale elit, gniazda snajperów i roje przy rosnącym zagrożeniu.",
+    "locked": "Po ukończeniu kampanii",
+    "threat": "Zagrożenie {tier}",
+    "board": "Lokalna tabela wyników",
+    "rank": "Miejsce {rank} z 10",
+    "outside": "Poza dziesiątką"
+  },
   "briefing": "Przetrwaj jak najwięcej fal. Między falami zmieniają się warunki walki i pojawiają się implanty.",
   "intermission": "Wybierz implant",
   "summaryKicker": "Wynik strefy",
   "skip": "Pomiń implant",
-  "result": "Ukończone fale {wave} · {time} s",
-  "record": "Rekord · {wave} fal · {time} s",
+  "waves": "fal",
+  "columns": [
+    "#",
+    "Fale",
+    "Zagrożenie",
+    "Czas",
+    "Ekwipunek",
+    "Drużyna",
+    "Data"
+  ],
+  "newRecord": "NOWY REKORD",
+  "record": "Rekord · {wave} fal · {time}",
   "noRecord": "Brak rekordu",
   "loadError": "Nie udało się odczytać rekordu.",
   "savePending": "Zapisywanie wyniku…",

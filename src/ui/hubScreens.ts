@@ -1,12 +1,13 @@
-import type { MissionSave } from '../core/save';
+import type { HubPanelContext } from './hub/hubPanel';
 import { z } from 'zod';
 import { HUB_STATION_IDS } from '../core/metaTypes';
 import type { HubStationId } from '../core/metaTypes';
-import type { MetaManager } from '../progression/meta';
+
 import textData from '../data/ui/meta.pl.json';
 import runText from '../data/ui/run.pl.json';
 import endlessText from '../data/ui/endless.pl.json';
 import rangeText from '../data/ui/range.pl.json';
+import { freeplayText } from './endlessScreens';
 import { challengeText } from './challengeText';
 import type { HubPanel, HubPanelFactory } from './hub/hubPanel';
 import './hubScreens.css';
@@ -43,6 +44,7 @@ export interface HubScreenActions {
   openArenaMutators?(): void;
   openDailyChallenge?(): void;
   openEndless?(): void;
+  openFreeplay?(): void;
 }
 
 /** Nakładki stacji kryjówki wstrzykiwane do `HubScene`; implementacja HTML poniżej, w testach atrapa. */
@@ -58,12 +60,7 @@ export interface HubScreens {
 export type HubPanelRegistry = Partial<Record<HubStationId, HubPanelFactory>>;
 
 /** Zależności paneli (kontekst `HubPanelContext` bez `close`, który zapewnia nakładka). */
-export interface HubPanelHost {
-  readonly manager: MetaManager;
-  readonly missionSave?: MissionSave | null;
-  save(): Promise<void>;
-  navigate(url: string): void;
-}
+export type HubPanelHost = Omit<HubPanelContext, 'close'>;
 
 export interface HtmlHubScreensOptions {
   panels?: HubPanelRegistry;
@@ -129,6 +126,7 @@ export class HtmlHubScreens implements HubScreens {
       this.hosted = factory({
         manager: host.manager,
         missionSave: host.missionSave,
+        freeplayBest: host.freeplayBest,
         save: () => host.save(),
         navigate: (url) => host.navigate(url),
         close: actions.close,
@@ -228,6 +226,12 @@ export class HtmlHubScreens implements HubScreens {
         modes.daily,
       );
       add(endlessText.title, actions.openEndless, 'endless', modes.endless);
+      add(
+        freeplayText.title,
+        actions.openFreeplay,
+        'freeplay',
+        freeplayText.description,
+      );
     } else {
       inner.append(el('p', 'hub-screen__note', text.placeholder));
     }

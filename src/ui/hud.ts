@@ -33,6 +33,7 @@ interface HudOptions {
   loadout?: HudLoadout;
   /** Liczba fal do napisu „FALA 3 / 12”; bez niej pokazywany jest sam numer. */
   totalWaves?: number;
+  waveCaption?(wave: number): string;
   /** Stan runu do odtworzenia Kredytów i implantów w nowym pokoju. */
   run?: RunHudSeed;
 }
@@ -570,12 +571,14 @@ export class Hud {
         if (opts.showWaves === false) return;
         this.wave.hidden = false;
         const total = opts.totalWaves;
+        const wave = `${text.wave} ${number}`;
+        const caption = opts.waveCaption?.(number);
         setText(
           this.waveLabel,
-          `${text.wave} ${number}${total ? ` / ${total}` : ''}`,
+          `${wave}${total ? ` / ${total}` : ''}${caption ? ` · ${caption}` : ''}`,
         );
         this.setRemaining(count);
-        this.showBanner(`${text.wave} ${number}`, false);
+        this.showBanner(caption ? `${wave} · ${caption}` : wave, false);
       }),
       bus.on('wave_cleared', () => {
         if (opts.showWaves === false) return;

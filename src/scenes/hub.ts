@@ -69,6 +69,7 @@ import { hubGuideTarget, type HubGuideTarget } from '../world/hubGuide';
 import { createHubGreetings } from '../ui/hub/greetings';
 import type { MetaBar } from '../ui/hub/metaBar';
 import { createMissionsPanel } from '../ui/hub/missionsPanel';
+import { freeplayUnlocked } from '../core/endlessSave';
 import { missionDefinitions } from '../world/missions';
 import { showDebrief } from '../ui/missionUi';
 import { createTalentsPanel } from '../ui/hub/talentsPanel';
@@ -321,6 +322,8 @@ export class HubScene implements Scene {
         host: {
           manager: this.meta,
           missionSave,
+          freeplayBest: () =>
+            store.endless?.loadBest('freeplay') ?? Promise.resolve(null),
           save: () => saveMetaManager(store, this.meta),
           navigate: (url) =>
             this.go(new URLSearchParams(url.replace(/^\?/, ''))),
@@ -719,6 +722,9 @@ export class HubScene implements Scene {
             openArenaMutators: () => this.go({ scene: 'arena-mutators' }),
             openDailyChallenge: () => this.go({ daily: '1' }),
             openEndless: () => this.go({ scene: 'endless' }),
+            openFreeplay: freeplayUnlocked(this.meta.state.campaign.completed)
+              ? () => this.go({ scene: 'freeplay' })
+              : undefined,
           }
         : {}),
     });

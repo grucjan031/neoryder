@@ -1,0 +1,55 @@
+{
+  "baseCount": 4,
+  "addEnemyEveryWaves": 2,
+  "maxCount": 26,
+  "roster": [
+    { "fromWave": 1, "enemy": "assaulter" },
+    { "fromWave": 1, "enemy": "gunner" },
+    { "fromWave": 1, "enemy": "drone" },
+    { "fromWave": 4, "enemy": "shielder" },
+    { "fromWave": 6, "enemy": "sniper" },
+    { "fromWave": 8, "enemy": "hacker" },
+    { "fromWave": 10, "enemy": "helixGuard" },
+    { "fromWave": 12, "enemy": "helixMedic" },
+    { "fromWave": 15, "enemy": "rozstrojony" },
+    { "fromWave": 17, "enemy": "chimera" },
+    { "fromWave": 20, "enemy": "turret" }
+  ],
+  "eliteEveryWaves": 5,
+  "eliteEnemy": "executor",
+  "eliteEnemies": ["executor", "orbisStrikeLead"],
+  "mutatorEveryWaves": 3,
+  "stackMutatorsFromWave": 15,
+  "threatTierEveryWaves": 5,
+  "implantEveryWaves": 3,
+  "implantChoices": 3,
+  "healthGrowth": 0.045,
+  "damageGrowth": 0.03,
+  "wavesPerRewardRoom": 5,
+  "maxRewardRooms": 2,
+  "events": [
+    {
+      "kind": "swarm",
+      "label": "Rój",
+      "everyWaves": 12,
+      "offset": 3,
+      "pool": ["assaulter", "drone"],
+      "countScale": 2,
+      "healthScale": 0.55
+    },
+    {
+      "kind": "sniperNest",
+      "label": "Gniazdo snajperów",
+      "everyWaves": 12,
+      "offset": 7,
+      "pool": ["sniper", "drone"]
+    },
+    {
+      "kind": "elitePack",
+      "label": "Oddział elitarny",
+      "everyWaves": 12,
+      "offset": 11,
+      "eliteCount": 2
+    }
+  ]
+}

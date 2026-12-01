@@ -1,4 +1,11 @@
-import type { EndlessScore } from '../core/endlessSave';
+import { z } from 'zod';
+import type {
+  BoardResult,
+  EndlessEntry,
+  EndlessScore,
+} from '../core/endlessSave';
+import { allyDefinitions } from '../allies/allySchema';
+import { itemName } from './hub/workshopState';
 import text from '../data/ui/endless.pl.json';
 import inventoryText from '../data/ui/inventory.pl.json';
 import settingsText from '../data/ui/settings.pl.json';
@@ -12,13 +19,127 @@ import './runScreens.css';
 
 export function endlessRecordLabel(best: EndlessScore | null): string {
   return best
-    ? fill(text.record, { wave: best.wave, time: best.elapsedS.toFixed(1) })
+    ? fill(text.record, { wave: best.wave, time: scoreTime(best.elapsedS) })
     : text.noRecord;
+}
+
+export const freeplayText = z
+  .strictObject({
+    title: z.string(),
+    description: z.string(),
+    locked: z.string(),
+    threat: z.string(),
+    board: z.string(),
+    rank: z.string(),
+    outside: z.string(),
+  })
+  .parse(text.freeplay);
+
+export function scoreTime(seconds: number): string {
+  const whole = Math.floor(seconds + 1e-9);
+  return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, '0')}`;
+}
+
+export function rankLabel(rank: number | null): string {
+  return rank === null
+    ? freeplayText.outside
+    : fill(freeplayText.rank, { rank });
+}
+
+export function equipmentLabel(build: EndlessEntry['build']) {
+  const full = build
+    ? [
+        itemName('blade', build.blade),
+        ...build.weapons.map((id) => itemName('weapon', id)),
+      ]
+        .filter(Boolean)
+        .join(' · ')
+    : '';
+  return {
+    full,
+    short: full.length > 28 ? full.slice(0, 27).trimEnd() + '…' : full || '—',
+  };
+}
+
+function romanTier(tier: number): string {
+  if (tier >= 4000) return String(tier);
+  let roman = '';
+  for (const [value, symbol] of [
+    [1000, 'M'],
+    [900, 'CM'],
+    [500, 'D'],
+    [400, 'CD'],
+    [100, 'C'],
+    [90, 'XC'],
+    [50, 'L'],
+    [40, 'XL'],
+    [10, 'X'],
+    [9, 'IX'],
+    [5, 'V'],
+    [4, 'IV'],
+    [1, 'I'],
+  ] as const) {
+    roman += symbol.repeat(Math.floor(tier / value));
+    tier %= value;
+  }
+  return roman;
+}
+
+export function threatLabel(tier: number): string {
+  return fill(freeplayText.threat, { tier: romanTier(tier) });
+}
+
+function leaderboard({ board, rank }: BoardResult): HTMLElement {
+  const scroll = el('div', 'endless-board-scroll ui-scroll');
+  const table = el('table', 'endless-board');
+  table.createCaption().textContent = freeplayText.board;
+  const headers = table.createTHead().insertRow();
+  for (const label of text.columns) {
+    const th = el('th', undefined, label);
+    th.scope = 'col';
+    headers.append(th);
+  }
+  const body = table.createTBody();
+  board.forEach((entry, index) => {
+    const row = body.insertRow();
+    if (rank === index + 1) row.setAttribute('aria-current', 'true');
+    const gear = equipmentLabel(entry.build);
+    const names = entry.squad.map((id) => allyDefinitions.get(id)?.name ?? id);
+    const date = entry.date ? new Date(entry.date) : null;
+    for (const value of [
+      String(index + 1),
+      String(entry.wave),
+      entry.threatTier === null ? '—' : romanTier(entry.threatTier),
+      scoreTime(entry.elapsedS),
+    ])
+      row.insertCell().textContent = value;
+    const equipment = row.insertCell();
+    equipment.textContent = gear.short;
+    equipment.title = gear.full;
+    const squad = row.insertCell();
+    squad.textContent =
+      names
+        .map((name) =>
+          name
+            .split(/\s+/)
+            .map((part) => part.charAt(0))
+            .join(''),
+        )
+        .join(' · ') || '—';
+    squad.title = names.join(', ');
+    row.insertCell().textContent = date
+      ? [date.getDate(), date.getMonth() + 1]
+          .map((n) => String(n).padStart(2, '0'))
+          .join('.')
+      : '—';
+  });
+  scroll.append(table);
+  return scroll;
 }
 
 type SettlementView =
   | { status: 'saving' | 'error' | 'practice' }
-  | { status: 'saved'; rewards?: RunRewards };
+  | { status: 'saved'; rewards?: RunRewards; result?: BoardResult };
 
 /** Nakładki trybu nieskończonego: wybór implantu między falami i podsumowanie strefy. */
 export class EndlessScreens {
@@ -26,14 +147,14 @@ export class EndlessScreens {
   private readonly frame: HTMLElement;
   private readonly panel: HTMLElement;
 
-  constructor() {
-    this.root.className = 'run-screen';
+  constructor(private readonly title = text.title) {
+    this.root.className = 'run-screen endless-screen';
     const { frame, body } = createRunPanel();
     this.frame = frame;
     this.panel = body;
     this.root.hidden = true;
     this.root.setAttribute('role', 'dialog');
-    this.root.setAttribute('aria-label', text.title);
+    this.root.setAttribute('aria-label', this.title);
     this.root.append(this.frame);
     (document.querySelector('#app') ?? document.body).append(this.root);
   }
@@ -42,7 +163,7 @@ export class EndlessScreens {
     offers: readonly ImplantDefinition[],
     choose: (id?: string) => void,
   ): void {
-    this.show('reward', text.intermission, text.title);
+    this.show('reward', text.intermission, this.title);
     const cards = document.createElement('div');
     cards.className = 'run-screen__offers';
     for (const { id, name, description, rarity, tags } of offers) {
@@ -70,8 +191,7 @@ export class EndlessScreens {
   }
 
   summary(
-    score: EndlessScore,
-    best: EndlessScore | null,
+    score: EndlessEntry,
     result: SettlementView,
     actions: {
       retry(): void;
@@ -86,13 +206,23 @@ export class EndlessScreens {
       focused instanceof HTMLElement && this.root.contains(focused)
         ? focused.dataset.action
         : undefined;
-    this.show('summary', text.title, text.summaryKicker);
-    this.line(
-      fill(text.result, { wave: score.wave, time: score.elapsedS.toFixed(1) }),
-      undefined,
-      'run-screen__cause',
+    this.show('summary', this.title, text.summaryKicker);
+    const stats = el('div', 'endless-score');
+    stats.append(
+      el('strong', undefined, String(score.wave)),
+      el('span', undefined, text.waves),
+      el('b', undefined, scoreTime(score.elapsedS)),
     );
-    this.line(endlessRecordLabel(best), undefined, 'run-screen__meta-line');
+    if (score.threatTier !== null)
+      stats.append(el('span', undefined, threatLabel(score.threatTier)));
+    this.panel.append(stats);
+    if (result.status === 'saved' && result.result) {
+      const { rank } = result.result;
+      const place = el('div', 'endless-place', rankLabel(rank));
+      if (rank === 1)
+        place.append(el('span', 'endless-record', text.newRecord));
+      this.panel.append(place, leaderboard(result.result));
+    }
     const buttons = document.createElement('div');
     buttons.className = 'run-screen__actions';
     if (result.status === 'saving')
