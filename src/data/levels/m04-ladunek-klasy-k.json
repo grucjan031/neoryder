@@ -7563,5 +7563,12 @@
         "unlockAfter": "executor"
       }
     ]
-  }
+  },
+  "auditIgnore": [
+    {
+      "rule": "noCollisionLargeProp",
+      "path": "decor[52]",
+      "reason": "W nastawni obie stopy bramownicy (z = ±11 m) są całkowicie wewnątrz betonowych ścian (|z| = 10–12 m). Nad przejezdnym torem wisi kratownica na wysokości 6,2 m."
+    }
+  ]
 }

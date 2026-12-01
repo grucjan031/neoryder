@@ -222,7 +222,9 @@ for (const [x, z] of [
   box(x - 3, x + 3, 0, 2.591, z - 1.219, z + 1.219, 'container_graphite', {
     model: 'port_container_20_graphite',
   });
-  prop('city_crates', x + 4, z);
+  box(x + 4 - 0.606, x + 4 + 0.606, 0, 1.59, z - 0.628, z + 0.628, 'metal', {
+    model: 'city_crates',
+  });
 }
 // Budki techniczne za szkłem; personel pozostaje poza grywalną trasą.
 for (const z of [-7, 7]) {

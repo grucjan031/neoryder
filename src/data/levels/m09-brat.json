@@ -1315,6 +1315,20 @@
     },
     {
       "position": {
+        "x": 28,
+        "y": 0.795,
+        "z": 3
+      },
+      "size": {
+        "x": 1.2120000000000033,
+        "y": 1.59,
+        "z": 1.2560000000000002
+      },
+      "material": "metal",
+      "model": "city_crates"
+    },
+    {
+      "position": {
         "x": 66,
         "y": 1.2955,
         "z": -5
@@ -1326,6 +1340,20 @@
       },
       "material": "container_graphite",
       "model": "port_container_20_graphite"
+    },
+    {
+      "position": {
+        "x": 70,
+        "y": 0.795,
+        "z": -5
+      },
+      "size": {
+        "x": 1.211999999999989,
+        "y": 1.59,
+        "z": 1.2560000000000002
+      },
+      "material": "metal",
+      "model": "city_crates"
     },
     {
       "position": {
@@ -1343,6 +1371,20 @@
     },
     {
       "position": {
+        "x": 84,
+        "y": 0.795,
+        "z": 5
+      },
+      "size": {
+        "x": 1.211999999999989,
+        "y": 1.59,
+        "z": 1.2560000000000002
+      },
+      "material": "metal",
+      "model": "city_crates"
+    },
+    {
+      "position": {
         "x": 110,
         "y": 1.2955,
         "z": -7
@@ -1354,6 +1396,20 @@
       },
       "material": "container_graphite",
       "model": "port_container_20_graphite"
+    },
+    {
+      "position": {
+        "x": 114,
+        "y": 0.795,
+        "z": -7
+      },
+      "size": {
+        "x": 1.211999999999989,
+        "y": 1.59,
+        "z": 1.2560000000000002
+      },
+      "material": "metal",
+      "model": "city_crates"
     },
     {
       "position": {
@@ -1371,6 +1427,20 @@
     },
     {
       "position": {
+        "x": 130,
+        "y": 0.795,
+        "z": 7
+      },
+      "size": {
+        "x": 1.211999999999989,
+        "y": 1.59,
+        "z": 1.2560000000000002
+      },
+      "material": "metal",
+      "model": "city_crates"
+    },
+    {
+      "position": {
         "x": 153,
         "y": 1.2955,
         "z": -7
@@ -1382,6 +1452,20 @@
       },
       "material": "container_graphite",
       "model": "port_container_20_graphite"
+    },
+    {
+      "position": {
+        "x": 157,
+        "y": 0.795,
+        "z": -7
+      },
+      "size": {
+        "x": 1.211999999999989,
+        "y": 1.59,
+        "z": 1.2560000000000002
+      },
+      "material": "metal",
+      "model": "city_crates"
     },
     {
       "position": {
@@ -1399,6 +1483,20 @@
     },
     {
       "position": {
+        "x": 181,
+        "y": 0.795,
+        "z": 7
+      },
+      "size": {
+        "x": 1.211999999999989,
+        "y": 1.59,
+        "z": 1.2560000000000002
+      },
+      "material": "metal",
+      "model": "city_crates"
+    },
+    {
+      "position": {
         "x": 207,
         "y": 1.2955,
         "z": -8
@@ -1413,6 +1511,20 @@
     },
     {
       "position": {
+        "x": 211,
+        "y": 0.795,
+        "z": -8
+      },
+      "size": {
+        "x": 1.211999999999989,
+        "y": 1.59,
+        "z": 1.2560000000000002
+      },
+      "material": "metal",
+      "model": "city_crates"
+    },
+    {
+      "position": {
         "x": 228,
         "y": 1.2955,
         "z": 8
@@ -1424,6 +1536,20 @@
       },
       "material": "container_graphite",
       "model": "port_container_20_graphite"
+    },
+    {
+      "position": {
+        "x": 232,
+        "y": 0.795,
+        "z": 8
+      },
+      "size": {
+        "x": 1.211999999999989,
+        "y": 1.59,
+        "z": 1.2560000000000002
+      },
+      "material": "metal",
+      "model": "city_crates"
     },
     {
       "position": {
@@ -3347,87 +3473,6 @@
         "x": 42,
         "y": 0,
         "z": -3.7
-      },
-      "yaw": 0
-    },
-    {
-      "model": "city_crates",
-      "position": {
-        "x": 28,
-        "y": 0,
-        "z": 3
-      },
-      "yaw": 0
-    },
-    {
-      "model": "city_crates",
-      "position": {
-        "x": 70,
-        "y": 0,
-        "z": -5
-      },
-      "yaw": 0
-    },
-    {
-      "model": "city_crates",
-      "position": {
-        "x": 84,
-        "y": 0,
-        "z": 5
-      },
-      "yaw": 0
-    },
-    {
-      "model": "city_crates",
-      "position": {
-        "x": 114,
-        "y": 0,
-        "z": -7
-      },
-      "yaw": 0
-    },
-    {
-      "model": "city_crates",
-      "position": {
-        "x": 130,
-        "y": 0,
-        "z": 7
-      },
-      "yaw": 0
-    },
-    {
-      "model": "city_crates",
-      "position": {
-        "x": 157,
-        "y": 0,
-        "z": -7
-      },
-      "yaw": 0
-    },
-    {
-      "model": "city_crates",
-      "position": {
-        "x": 181,
-        "y": 0,
-        "z": 7
-      },
-      "yaw": 0
-    },
-    {
-      "model": "city_crates",
-      "position": {
-        "x": 211,
-        "y": 0,
-        "z": -8
-      },
-      "yaw": 0
-    },
-    {
-      "model": "city_crates",
-      "position": {
-        "x": 232,
-        "y": 0,
-        "z": 8
       },
       "yaw": 0
     },

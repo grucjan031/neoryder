@@ -9957,5 +9957,37 @@
     "dowodca",
     "tablet",
     "zejscie"
+  ],
+  "auditIgnore": [
+    {
+      "path": "encounters[3].deployment.assaulter[0]",
+      "rule": "spawnTooClose",
+      "reason": "docs/fabula/misje/misja-14-palacz.md, Punkt B: po sygnale oddział wychodzi z czterech stron i blokuje oba wyloty toru. Dowódca wchodzi po pierwszej fali."
+    },
+    {
+      "path": "encounters[3].deployment.assaulter[0]",
+      "rule": "spawnInView",
+      "reason": "docs/fabula/misje/misja-14-palacz.md, Punkt B: po sygnale oddział wychodzi z czterech stron i blokuje oba wyloty toru. Dowódca wchodzi po pierwszej fali."
+    },
+    {
+      "path": "encounters[3].spawnPoints[0]",
+      "rule": "spawnTooClose",
+      "reason": "docs/fabula/misje/misja-14-palacz.md, Punkt B: po sygnale oddział wychodzi z czterech stron i blokuje oba wyloty toru. Dowódca wchodzi po pierwszej fali."
+    },
+    {
+      "path": "encounters[3].spawnPoints[0]",
+      "rule": "spawnInView",
+      "reason": "docs/fabula/misje/misja-14-palacz.md, Punkt B: po sygnale oddział wychodzi z czterech stron i blokuje oba wyloty toru. Dowódca wchodzi po pierwszej fali."
+    },
+    {
+      "path": "encounters[4].spawnPoints[0]",
+      "rule": "spawnTooClose",
+      "reason": "docs/fabula/misje/misja-14-palacz.md, Punkt B: po sygnale oddział wychodzi z czterech stron i blokuje oba wyloty toru. Dowódca wchodzi po pierwszej fali."
+    },
+    {
+      "path": "encounters[4].spawnPoints[0]",
+      "rule": "spawnInView",
+      "reason": "docs/fabula/misje/misja-14-palacz.md, Punkt B: po sygnale oddział wychodzi z czterech stron i blokuje oba wyloty toru. Dowódca wchodzi po pierwszej fali."
+    }
   ]
 }

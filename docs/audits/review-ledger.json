@@ -270,31 +270,31 @@
     }
   },
   "m02-punkt-kontrolny": {
-    "hash": "30e1853be4cf5c0152573125e80e534266653b068d651a5795554fe654599a70",
+    "hash": "ae3e47aa67bbf14233f13921bc695b039fc880176a7c446445c6a2c05ea26032",
     "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
     "type": "map",
     "status": "audit-ok",
-    "findings": 55,
+    "findings": 50,
     "errors": {
-      "noCollisionLargeProp": 3
+      "noCollisionLargeProp": 2
     }
   },
   "m03-list-przewozowy": {
-    "hash": "a06de9aa602630fc2a63d46ebd4db0be9e703294313f40787e4b0a6fe86e2bf7",
+    "hash": "160e243f6c49f3d5767f53d28f68cf1b3c4372687f286ab03e30b99b079fe341",
     "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
     "type": "map",
     "status": "audit-ok",
-    "findings": 87,
+    "findings": 86,
     "errors": {}
   },
   "m04-ladunek-klasy-k": {
-    "hash": "5431dfd7277815f9b35d59d71df5330f183f873b741ca5846fc54070aba4c905",
+    "hash": "8f602130ce145cfa01a98555dc0afd8915aa495c37f7d5fbddc2b9c48da9c703",
     "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
     "type": "map",
     "status": "audit-ok",
-    "findings": 147,
+    "findings": 146,
     "errors": {
-      "noCollisionLargeProp": 34
+      "noCollisionLargeProp": 33
     }
   },
   "m05-adiutant": {
@@ -324,29 +324,29 @@
     }
   },
   "m08-kwarantanna": {
-    "hash": "2951013cff6c99a519e285cd4be5398d19bd33d6077e7fe2c5f19c5460fe8eee",
+    "hash": "a017cdd8d8c95f534e212909de7649377ba3e7e1d659a7cfbd8d827da69469ec",
     "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
     "type": "map",
     "status": "audit-ok",
-    "findings": 194,
+    "findings": 195,
     "errors": {}
   },
   "m09-brat": {
-    "hash": "8c9204caa52f0f7957953f2bd864f403a5e72905fbc79a5f2b3a6b87c58866d7",
+    "hash": "3fac5fb115fed1d1765716e54e1f1d31d4910540ac4411ecd9b39f1e999811bc",
     "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
     "type": "map",
     "status": "audit-ok",
-    "findings": 77,
+    "findings": 68,
     "errors": {
-      "noCollisionLargeProp": 13
+      "noCollisionLargeProp": 4
     }
   },
   "m10-archiwum": {
-    "hash": "4921478e9a28a0f1bcedd19a0916e4727ca8d0b701fa3bd8b5fafe10fa2a3f43",
+    "hash": "6509f83f04e0aeb7457714994ae368655ee5f6d415af0d07b0a327f61df4e6ba",
     "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
     "type": "map",
     "status": "audit-ok",
-    "findings": 209,
+    "findings": 205,
     "errors": {
       "noCollisionLargeProp": 3
     }
@@ -378,11 +378,11 @@
     "errors": {}
   },
   "m14-palacz": {
-    "hash": "a7c5d2ff00e5a45ea63a35b2158a8227a28e4b6dd6c80632148a827055402d9a",
+    "hash": "f89965f637d5756ae518643e76f460fbd7aee4e4b4d59820b37b227d8d8e1f1e",
     "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
     "type": "map",
     "status": "audit-ok",
-    "findings": 130,
+    "findings": 124,
     "errors": {}
   },
   "m15-kamienna": {
@@ -394,11 +394,11 @@
     "errors": {}
   },
   "m16-sala-monitorow": {
-    "hash": "161c95c9767f204c41c449ced42ae7199fe8e88917859c0bb99a79d169ba538e",
+    "hash": "a2d50e549c8b8b9421b24ab3c423cbd3c8bc66648321f62a30e75da9582880ca",
     "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
     "type": "map",
     "status": "audit-ok",
-    "findings": 67,
+    "findings": 66,
     "errors": {}
   },
   "m17-przerwa-w-dostawie": {
@@ -431,11 +431,11 @@
     }
   },
   "m20-cisza": {
-    "hash": "c03485669c946a2425363b5aa3a9d3177370efc32a4b1c58713027561905452d",
+    "hash": "4c66d173c5a83aaf741db062df0eab7f6c0f8c284a45827cad3fb69deb0bca60",
     "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
     "type": "map",
     "status": "audit-ok",
-    "findings": 39,
+    "findings": 37,
     "errors": {}
   },
   "noodleShop": {

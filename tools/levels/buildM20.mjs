@@ -174,9 +174,13 @@ for (let i = 0; i < 32; i++) {
 for (const sign of [-1, 1])
   for (let i = 0; i < 25; i++) {
     const y = (i + 1) * 0.2;
+    const x = -8 + i * 0.48;
+    // Krata sięga ściany hali, zamykając kieszeń za zewnętrzną krawędzią stopnia.
+    const inner = 10.8;
+    const outer = Math.sqrt(15 ** 2 - x ** 2);
     block(
-      v(-8 + i * 0.48, y / 2, sign * 11.8),
-      v(0.49, y, 2),
+      v(x, y / 2, sign * ((inner + outer) / 2)),
+      v(0.49, y, outer - inner),
       'steel_grating',
       { walkable: true },
     );

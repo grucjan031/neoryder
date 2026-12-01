@@ -828,13 +828,13 @@ function encounter(key, wave, zone, points, groups, options = {}) {
     ],
   });
 }
-function patrols(key, section, enemy, paths) {
+function patrols(key, section, enemy, paths, activationZone) {
   const group = level.sections.find((s) => s.id === section);
   const points = paths.map((p) => p[0]);
   encounter(
     key,
     'm16' + key[0].toUpperCase() + key.slice(1),
-    group.zone,
+    activationZone ?? group.zone,
     points,
     { [enemy]: paths.length },
     {
@@ -866,9 +866,14 @@ patrols('kameraPrzedpola', 'przedpole', 'drone', [
 patrols('wartaPrzedpola', 'przedpole', 'gunner', [
   [v(146, upper, 2), v(134.6, upper, 2)],
 ]);
-patrols('wartaPolnocna', 'przedpole', 'gunner', [
-  [v(135, upper, -2), v(150, upper, -2)],
-]);
+// Warta już patroluje za grodzią, kiedy gracz dociera do przedpola.
+patrols(
+  'wartaPolnocna',
+  'przedpole',
+  'gunner',
+  [[v(135, upper, -2), v(150, upper, -2)]],
+  box(v(118, 7), v(70, 16, 16)),
+);
 for (const group of ['hala', 'przedpole']) {
   const basic = group === 'hala';
   encounter(
