@@ -24,6 +24,8 @@ export interface LoadoutChoice {
   powers: string[];
   modules: Record<string, string[]>;
   skins: Record<string, string>;
+  bladeSkin?: string;
+  weaponNeon?: string;
 }
 
 /** Starsi nadawcy wyboru wyposażenia mogą pominąć mapę skinów. */
@@ -51,6 +53,7 @@ export interface MetaRunRecord {
 export interface AllyProgress {
   xp: number;
   gear: string | null;
+  outfit?: string;
 }
 
 export interface MetaState {

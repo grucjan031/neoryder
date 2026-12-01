@@ -108,6 +108,8 @@ export function createModuleVisual({
         : shape === 'laser'
           ? ACCENTS.green
           : ACCENTS[color];
+  accent.userData.neonStrip =
+    !sight && !['laser', 'extended', 'pulse'].includes(shape);
   accent.color.set(tint);
   accent.emissive.set(tint);
   accent.emissiveIntensity = MODULE_SHAPES_BY_SLOT.muzzle.includes(shape)

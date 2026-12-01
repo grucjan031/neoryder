@@ -1,0 +1,12 @@
+{
+  "id": "pion",
+  "name": "Pion",
+  "description": "Grafitowa rękojeść z bursztynowymi okuciami.",
+  "rarity": "rzadki",
+  "hilt": "#2a2d33",
+  "trim": "#ffae1a",
+  "glow": "#00d2f0",
+  "metalness": 0.72,
+  "roughness": 0.38,
+  "achievement": "pierwsza-warta"
+}

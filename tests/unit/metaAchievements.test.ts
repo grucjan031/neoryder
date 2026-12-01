@@ -67,18 +67,24 @@ describe('MetaManager: naszywki Iskry', () => {
     const unlocked: string[] = [];
     bus.on('achievement_unlocked', ({ id }) => unlocked.push(id));
     const meta = make(bus);
-    meta.applyRun(withProgress({ dash_used: 150 }), 'r1');
+    const first = meta.applyRun(withProgress({ dash_used: 150 }), 'r1');
+    expect(first.achievements).toEqual([
+      { id: 'szybki-krok', reward: { data: 0, cores: 0 } },
+    ]);
     const before = meta.state;
     const second = meta.applyRun(withProgress({ dash_used: 100 }), 'r2');
     expect(second.achievements).toEqual([
       { id: 'akrobata', reward: { data: 15, cores: 0 } },
     ]);
     expect(meta.state.data).toBe(before.data + 15 + second.rewards.data);
-    expect(meta.state.achievements.unlocked).toEqual(['akrobata']);
+    expect(meta.state.achievements.unlocked).toEqual([
+      'szybki-krok',
+      'akrobata',
+    ]);
     expect(meta.state.achievements.counters.dash_used).toBe(250);
     const third = meta.applyRun(withProgress({ dash_used: 100 }), 'r3');
     expect(third.achievements).toEqual([]);
-    expect(unlocked).toEqual(['akrobata']);
+    expect(unlocked).toEqual(['szybki-krok', 'akrobata']);
   });
 
   it('flagi odblokowują i dodają Rdzenie; nieznane flagi i liczniki są ignorowane', () => {

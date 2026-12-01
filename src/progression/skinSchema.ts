@@ -31,6 +31,7 @@ export const skinSchema = z
   .object({
     id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
     name: z.string().trim().min(1),
+    achievement: z.string().min(1).optional(),
     description: z.string().trim().min(1),
     rarity: z.enum(['standard', 'rzadki', 'elitarny', 'mistrzowski']),
     weapons: z.union([

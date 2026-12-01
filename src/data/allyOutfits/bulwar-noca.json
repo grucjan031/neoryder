@@ -1,0 +1,11 @@
+{
+  "id": "bulwar-noca",
+  "name": "Bulwar nocą",
+  "ally": "nadia",
+  "torso": "hoodie",
+  "parts": ["head_hood", "prop_satchel"],
+  "outerColor": "#2f3a4a",
+  "pantsColor": "#1e242c",
+  "accentColor": "#9b7bff",
+  "achievement": "cisza-w-niecce"
+}

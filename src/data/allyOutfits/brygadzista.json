@@ -1,0 +1,11 @@
+{
+  "id": "brygadzista",
+  "name": "Brygadzista",
+  "ally": "szron",
+  "torso": "vest",
+  "parts": ["prop_toolbelt", "prop_pouches"],
+  "outerColor": "#3e4a3a",
+  "pantsColor": "#2a3028",
+  "accentColor": "#ffae1a",
+  "achievement": "ja-tylko-dowoze"
+}

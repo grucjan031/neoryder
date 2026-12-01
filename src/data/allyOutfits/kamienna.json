@@ -1,0 +1,11 @@
+{
+  "id": "kamienna",
+  "name": "Kamienna",
+  "ally": "szron",
+  "torso": "coat",
+  "parts": ["role_szron", "prop_satchel"],
+  "outerColor": "#6b5a48",
+  "pantsColor": "#3a3128",
+  "accentColor": "#fff1d6",
+  "achievement": "weteran-hut"
+}

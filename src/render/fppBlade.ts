@@ -5,6 +5,8 @@ import {
   Group,
   Matrix4,
   Mesh,
+  MeshBasicMaterial,
+  MeshStandardMaterial,
   Quaternion,
   Vector3,
 } from 'three';
@@ -18,6 +20,7 @@ import { HandRig } from './handRig';
 import { bladeGrip } from './handPoses';
 import { FppBladeFx } from './fppBladeFx';
 import type { BladeFxItem } from './fppBladeFx';
+import { bladeSkins } from '../progression/cosmetics';
 import { applyFppSurfaces } from './fppMaterials';
 
 /** Poza ostrza w układzie kamery (pozycja, kąty Euler 'YXZ' w radianach). */
@@ -169,6 +172,37 @@ export class FppBlade {
     box: new Box3(),
   };
 
+  private skinId?: string;
+  private finish?: {
+    hilt: MeshStandardMaterial;
+    trim: MeshStandardMaterial;
+    glow: MeshBasicMaterial;
+  };
+
+  setFinish(skinId?: string): boolean {
+    if ((skinId || undefined) === this.skinId) return false;
+    this.skinId = skinId || undefined;
+    for (const material of Object.values(this.finish ?? {})) material.dispose();
+    this.finish = undefined;
+    const skin = bladeSkins.get(skinId ?? '');
+    this.fx.setColors(skin?.glow, skin?.core);
+    if (skin) {
+      const surface = (color: string) =>
+        new MeshStandardMaterial({
+          color,
+          roughness: skin.roughness,
+          metalness: skin.metalness,
+        });
+      this.finish = {
+        hilt: surface(skin.hilt),
+        trim: surface(skin.trim),
+        glow: new MeshBasicMaterial({ color: skin.glow, toneMapped: false }),
+      };
+      this.finish.glow.userData.bloom = true;
+    }
+    return true;
+  }
+
   constructor(def: BladeDefinition = plasmaBladeDefinition) {
     this.def = def;
     this.root.matrixAutoUpdate = false;
@@ -242,7 +276,7 @@ export class FppBlade {
       const bar = (z: number) => {
         const blade = new Mesh(
           new BoxGeometry(0.03, 0.03, 1.1 * length),
-          getMaterial('player'),
+          this.finish?.glow ?? getMaterial('player'),
         );
         blade.position.z = z;
         return blade;
@@ -252,6 +286,15 @@ export class FppBlade {
       return group;
     }
     const model = scene.clone(true);
+    const finish = this.finish;
+    if (finish)
+      model.traverse((node) => {
+        if (!(node instanceof Mesh)) return;
+        if (node.name === 'grip' || node.name === 'hilt')
+          node.material = finish.hilt;
+        if (node.name === 'trim') node.material = finish.trim;
+        if (node.name === 'emitter_ring') node.material = finish.glow;
+      });
     this.fx.styleModel(model);
     const front = model.getObjectByName('blade');
     if (fallback && front) front.scale.z = length;
@@ -424,6 +467,7 @@ export class FppBlade {
     this.generation++;
     this.mainHand.dispose();
     this.offHand.dispose();
+    for (const material of Object.values(this.finish ?? {})) material.dispose();
     this.fx.dispose();
     for (const hand of Object.values(this.hands))
       for (const child of hand.children) this.disposeBuilt(child);
