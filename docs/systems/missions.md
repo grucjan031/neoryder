@@ -1,5 +1,10 @@
 # Misje fabularne
 
+Opcjonalne `objectiveNpcs[].look` dobiera strój cywila przy celu. Pola `torso`, `prop`, `shade`
+i `headwear` odpowiadają wariantom widoku kryjówki. Misje obsługują również `headwear: "hair_bob"`.
+`seated` określa siedzisko i animację. W M16 Marta siedzi przy biurku w czwartym rzędzie,
+w oliwkowym żakiecie, z kasztanowymi włosami do żuchwy.
+
 ## M20 — Cisza
 
 Po M19 Kurier dociera do hali Korony. Pierwszy oddział blokuje dostęp do portu.
@@ -455,6 +460,8 @@ Grodzie M16 mają opcjonalne `closedDuringAlso` wskazujące drugie, niezależne 
 Trzy szyny można opuścić w dowolnej kolejności. Zamek puszcza po pokonaniu elity hali, także gdy jej wsparcie pozostaje przy życiu. Pierwsza szyna daje 390 s na pozostałe i zasila łuki. Skrzynka w węźle działa między pierwszą a drugą szyną (+20 s, +25 Danych). Trzecia zatrzymuje zegar i uruchamia zaciemnienie. Zapas co najmniej minuty daje +30 Danych. Śmierć przywraca ostatni zapis po szynie, wygaśnięcie czasu przywraca start bez zegara.
 
 Zapis po każdej szynie obsługuje wszystkie sześć kolejności. Przy śmierci zegar zachowuje mniejszy z czasów checkpointu i chwili śmierci. Odpięcie kondensatorów zapisuje jednorazową premię. Wygaśnięcie cofa cele i spotkania do początku, zachowując zabójstwa i czas próby. Przy zablokowanej dźwigni HUD wskazuje obstawę. Wróg poniżej `tuning.level.killPlaneY` otrzymuje obrażenia `#hazard` bez kredytu gracza.
+
+W maszynowni tamy za dźwignią T-3 jest ciemna tablica synoptyczna. Białe linie szyny i trzy bursztynowe wskaźniki przygasają razem z siecią.
 
 ### M18 — Strojenie
 

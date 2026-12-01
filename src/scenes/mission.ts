@@ -1389,21 +1389,21 @@ export class MissionScene implements Scene {
       }
     }
     for (const npc of this.level.objectiveNpcs ?? []) {
-      if (npc.seated) {
-        const { id, shade, heightM, offset } = npc.seated;
+      if (npc.seated || npc.look) {
+        const id = npc.seated?.id ?? npc.objective;
         const actor = new NpcRuntime(
           {
             id,
             position: npc.spawn,
             rotationDeg: npc.yawDeg,
-            look: { shade, torso: 'jacket' },
+            look: { shade: npc.seated?.shade, torso: 'jacket' },
             accent: 'white',
-            animation: 'Sitting_Idle_Loop',
-            seat: { heightM, offset },
+            animation: npc.seated ? 'Sitting_Idle_Loop' : 'Idle_Loop',
+            seat: npc.seated,
           },
           ctx.tuning.hub,
         );
-        const view = new HubNpcs([actor], ctx.tuning);
+        const view = new HubNpcs([actor], ctx.tuning, () => npc.look);
         this.objectiveNpcs.push(view);
         three.add(view.root);
         if (this.options.loadModels ?? true) await view.load();
@@ -2609,15 +2609,6 @@ export class MissionScene implements Scene {
         this.ctx.loop.paused || this.state !== 'playing',
       );
     this.objectiveNpcs.forEach((view, index) => {
-      if (view instanceof HubNpcs) {
-        view.render(
-          alpha,
-          frameDt ?? SIM_DT,
-          this.room!.playerSnapshot().position,
-          this.radio?.snapshot().active?.speaker ?? null,
-        );
-        return;
-      }
       const npc = this.level.objectiveNpcs![index]!;
       // Cywile celu reach znikają dopiero po wejściu grupy do bezpiecznego szybu.
       const evacuated =
@@ -2626,6 +2617,16 @@ export class MissionScene implements Scene {
         this.definition.objectives.some(
           (o) => o.id === npc.objective && o.kind === 'reach',
         );
+      if (view instanceof HubNpcs) {
+        view.root.visible = !evacuated;
+        view.render(
+          alpha,
+          frameDt ?? SIM_DT,
+          this.room!.playerSnapshot().position,
+          this.radio?.snapshot().active?.speaker ?? null,
+        );
+        return;
+      }
       view.update(
         { position: npc.spawn, yaw: (npc.yawDeg * Math.PI) / 180 },
         evacuated ? 'evacuated' : this.escortRoom ? 'holding' : 'waiting',

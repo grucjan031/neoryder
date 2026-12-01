@@ -237,12 +237,17 @@ for (const [i, [x, low, high, speedMS]] of lifts.entries()) {
       panel(v(97.5, 130.035, z), v(24.8, 0.04, 0.1), z < 0 ? white : blue);
       for (let x = 87; x <= 107; x += 4)
         model('bw_glass_balustrade', v(x, 130, z));
+      block(v(97, 130.55, z), v(24, 1.1, 0.12), 'metal', { visible: false });
+      for (const y of [130.52, 131.06])
+        block(v(109.44, y, z), v(0.88, 0.08, 0.12));
       block(v(99, 135, z), v(0.35, 10, 0.35));
-      panel(v(99, 140, z), v(0.42, 0.64, 0.42), white, 0, { beaconHz: 0.7 });
+      for (const y of [136.5, 138.4]) block(v(99, y, z), v(2.2, 0.09, 0.12));
+      panel(v(99, 140, z), v(0.42, 0.64, 0.42), amber, 0, { beaconHz: 0.7 });
     }
     for (const x of [85.15, 109.85])
       for (const z of [-6, 6]) {
         model('bw_glass_balustrade', v(x, 130, z), 1, Math.PI / 2);
+        block(v(x, 130.55, z), v(0.12, 1.1, 4), 'metal', { visible: false });
         panel(v(x, 130.035, z), v(0.1, 0.04, 4), x < 90 ? white : blue);
       }
     for (let x = 86; x < 110; x += 2)
@@ -273,7 +278,7 @@ for (const [i, [x, low, high, speedMS]] of lifts.entries()) {
           0.55 * Math.sin((i * 2 * Math.PI) / 3),
         ),
         v(0.4, 0.4, 0.4),
-        '#ec312a',
+        amber,
         0,
         { beaconHz: 1 },
       );
@@ -281,10 +286,43 @@ for (const [i, [x, low, high, speedMS]] of lifts.entries()) {
     block(v(103.7, 133.25), v(0.7, 0.45, 3.7));
     for (const z of [-0.76, 0.76])
       block(v(103.94, 131.5, z), v(0.22, 3, 1.48), 'fus_shield_panel');
-    panel(v(103.34, 131.6, 1.65), v(0.55, 0.8, 0.06), green, -Math.PI / 2, {
-      label: 'ŚLUZA',
+    block(v(103.65, 134), v(0.85, 0.95, 4.6));
+    panel(v(103.19, 134), v(4.2, 0.72, 0.04), white, -Math.PI / 2, {
+      label: 'ŚLUZA KORONY',
     });
-    panel(v(103.3, 132.15, 1.65), v(0.12, 0.16, 0.3), green);
+    panel(v(103.31, 133.25), v(0.06, 0.12, 3.46), white);
+    for (const z of [-1.65, 1.65])
+      panel(v(103.31, 131.6, z), v(0.06, 3.2, 0.12), white);
+    for (const z of [-2.7, 2.7]) {
+      block(v(103.1, 133.5, z), v(1.7, 0.16, 0.16));
+      block(v(102.35, 133.35, z), v(0.4, 0.4, 0.48), 'metal', {
+        rotation: v(0, 0, -0.58),
+      });
+      panel(v(102.55, 133.22, z), v(0.06, 0.22, 0.36), white);
+      lamp(v(102.6, 133.15, z), white, 16);
+    }
+    block(v(103.67, 131.35, 2.35), v(0.65, 0.95, 0.88));
+    panel(v(103.32, 131.35, 2.35), v(0.8, 0.5, 0.04), white, -Math.PI / 2, {
+      label: 'DOSTĘP',
+    });
+    for (const z of [-6.9, 6.9]) {
+      block(v(97, 130.12, z), v(20, 0.24, 0.48), 'steel_grating');
+      for (const x of [90, 94, 98, 102, 106])
+        block(v(x, 130.25, z), v(0.08, 0.04, 0.52));
+    }
+    level.decals = [v(90.5, 130.04, 2.6), v(97, 130.04, -3.4)].map(
+      (position) => ({
+        texture: 'puddle2',
+        surface: 'floor',
+        position,
+        size: { w: 2.8, h: 1.45 },
+        yaw: 0.18,
+      }),
+    );
+    block(v(91, 130.75, -3.6), v(2.4, 1.5, 1.1), 'fus_shield_panel');
+    block(v(98, 130.65, 3.8), v(2, 1.3, 1.4));
+    for (const x of [97.4, 97.7, 98, 98.3, 98.6])
+      block(v(x, 130.65, 3.07), v(0.1, 0.82, 0.08), 'steel_grating');
     for (const [name, x, z] of [
       ['city_roof_hvac_unit', 94, 5],
       ['city_satellite_cluster', 101, -6],

@@ -12,6 +12,15 @@ import type { MissionDefinition } from './missionSchema';
 import { wavesSchema, type WavesDefinition } from './waves';
 import { allyDefinitions } from '../allies/allySchema';
 import { insideLevelZone } from './levelRuntime';
+import { hubNpcSchema } from './hubSchema';
+
+const hubLook = hubNpcSchema.shape.look.unwrap();
+const objectiveLook = hubLook.extend({
+  headwear: z
+    .union([hubLook.shape.headwear.unwrap(), z.literal('hair_bob')])
+    .optional(),
+});
+export type ObjectiveNpcLook = z.infer<typeof objectiveLook>;
 
 const id = z.string().min(1);
 export const levelZoneSchema = z.discriminatedUnion('kind', [
@@ -177,6 +186,7 @@ export const levelSchema = z
       .array(
         z.object({
           objective: id,
+          look: objectiveLook.optional(),
           seated: z
             .object({
               id,

@@ -331,6 +331,10 @@ it('oddziela osłony hali, patrole obu pięter, warty i neutralne stanowisko Mar
   );
   const zone = level.radioZones!.find((z) => z.id === 'marta')!;
   expect(level.objectiveNpcs).toHaveLength(1);
+  expect(level.objectiveNpcs![0]).toMatchObject({
+    seated: { id: 'marta', shade: 5 },
+    look: { torso: 'jacket', headwear: 'hair_bob', prop: 'none' },
+  });
   expect(insideLevelZone(level.objectiveNpcs![0]!.spawn, zone.zone)).toBe(true);
   const waveGroups = level.encounters.flatMap((e) =>
     levelWaves.get(e.wave)!.waves.flatMap((w) => w.groups),

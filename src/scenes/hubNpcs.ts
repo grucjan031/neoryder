@@ -8,6 +8,7 @@ import {
   Group,
   LoopOnce,
   LoopRepeat,
+  MathUtils,
   Matrix4,
   Mesh,
   MeshBasicMaterial,
@@ -28,6 +29,7 @@ import type {
   Object3D,
   WebGLProgramParametersWithUniforms,
 } from 'three';
+import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { inOutfit, loadBody, loadClips } from '../render/npcAssets';
 export { inOutfit, loadBody, loadClips } from '../render/npcAssets';
@@ -37,6 +39,7 @@ import { gradientMap } from '../render/materials';
 import { isSeated, npcRootPosition, wrapAngle } from '../world/hubNpcs';
 import type { NpcRuntime } from '../world/hubNpcs';
 import type { HubNpcDef, NpcAccent, NpcAnimation } from '../world/hubSchema';
+import type { ObjectiveNpcLook } from '../world/levelSchema';
 import { hubInteractions } from '../world/hubInteractions';
 import type { ShotSphere } from './hubCutaway';
 
@@ -90,17 +93,20 @@ const KEY_OUTFITS: Record<
 const ALWAYS_PARTS = ['civ_skin', 'civ_pants', 'civ_boots'];
 
 /** Nazwy części `npc_civilian.glb` w stroju NPC (część obejmuje też węzły `<nazwa>_*`). */
-export function npcOutfit(def: HubNpcDef): string[] {
+export function npcOutfit(
+  def: HubNpcDef,
+  look: ObjectiveNpcLook | undefined = def.look,
+): string[] {
   const key = KEY_OUTFITS[def.id];
-  const torso = def.look?.torso ?? key?.torso ?? 'vest';
-  const prop = def.look?.prop;
+  const torso = look?.torso ?? key?.torso ?? 'vest';
+  const prop = look?.prop;
   const props =
     prop === undefined
       ? (key?.parts ?? [])
       : prop === 'none'
         ? []
         : [`prop_${prop}`];
-  const head = def.look?.headwear === 'hood' ? ['head_hood'] : [];
+  const head = look?.headwear === 'hood' ? ['head_hood'] : [];
   return [...ALWAYS_PARTS, ...TORSO_PARTS[torso], ...props, ...head];
 }
 
@@ -132,8 +138,60 @@ const hash = (text: string): number => {
   return (value >>> 0) / 4294967296;
 };
 
+type HeadwearShape =
+  BoxGeometry | SphereGeometry | CylinderGeometry | TorusGeometry | 'hair_bob';
+
+function createBobGeometry(): BufferGeometry {
+  const segments = 32;
+  const rows = 20;
+  const equator = Math.PI / 2;
+  const napeArc = 2.42;
+  const geometry = new SphereGeometry(
+    1,
+    segments,
+    rows,
+    0,
+    2 * Math.PI,
+    0,
+    equator,
+  );
+  const position = geometry.getAttribute('position');
+
+  // W przestrzeni DEF-head czubek skóry sięga y ≈ 0,260 m, a potylica z ≈ −0,123 m.
+  // Czasza opada od linii czoła do żuchwy po bokach i na karku.
+  for (let row = 0; row <= rows; row++) {
+    for (let column = 0; column <= segments; column++) {
+      const angle = (column / segments) * 2 * Math.PI;
+      const forward = Math.sin(angle);
+      const hemArc = MathUtils.lerp(
+        napeArc,
+        1.33,
+        MathUtils.smoothstep(forward, 0.2, 0.85),
+      );
+      const arc = (row / rows) * hemArc;
+      const crown = arc <= equator;
+      const skirt = (arc - equator) / (napeArc - equator);
+      const radius = crown ? Math.sin(arc) : 1 - 0.09 * skirt ** 2;
+      position.setXYZ(
+        row * (segments + 1) + column,
+        -0.111 * Math.cos(angle) * radius,
+        0.148 + (crown ? 0.131 : 0.177) * Math.cos(arc),
+        -0.01 + (forward >= 0 ? 0.138 : 0.144) * forward * radius,
+      );
+    }
+  }
+
+  geometry.deleteAttribute('normal');
+  geometry.deleteAttribute('uv');
+  const shell = mergeVertices(geometry);
+  geometry.dispose();
+  shell.computeVertexNormals();
+  return shell;
+}
+
 interface NpcView {
   def: HubNpcDef;
+  look: ObjectiveNpcLook;
   root: Group;
   state: NpcRuntime;
   actions: Map<string, AnimationAction>;
@@ -228,12 +286,14 @@ export class HubNpcs {
   constructor(
     states: readonly NpcRuntime[],
     private readonly tuning: Tuning,
+    lookFor?: (id: string) => ObjectiveNpcLook | undefined,
   ) {
     this.markerMaterial.color.multiplyScalar(tuning.hub.markerGlow);
     // Biel jest za mało nasycona dla heurystyki bloomu, a kontur rysowałby wokół znacznika ciemną obwódkę.
     this.markerMaterial.userData.bloom = true;
     states.forEach((state, index) => {
       const def = state.def;
+      const look = { ...def.look, ...lookFor?.(def.id) };
       const root = new Group();
       root.name = `npc:${def.id}`;
       const baseYaw = (def.rotationDeg * Math.PI) / 180;
@@ -256,6 +316,7 @@ export class HubNpcs {
       this.views.push({
         marker,
         def,
+        look,
         root,
         state,
         actions: new Map(),
@@ -263,7 +324,7 @@ export class HubNpcs {
         visible: true,
         animFrames:
           index % Math.max(1, Math.round(tuning.hub.npcAnimFarFrames)),
-        material: this.material(def.accent, def.look?.shade ?? index % 5),
+        material: this.material(def.accent, look.shade ?? index % 5),
         accent: this.accentMaterial(def.accent),
         skins: [],
         owned: [],
@@ -271,15 +332,17 @@ export class HubNpcs {
     });
   }
 
-  private geometry(
-    geometry: BoxGeometry | SphereGeometry | CylinderGeometry | TorusGeometry,
-  ): BufferGeometry {
-    const key = `${geometry.type}:${JSON.stringify(geometry.parameters)}`;
+  private geometry(shape: HeadwearShape): BufferGeometry {
+    const key =
+      shape === 'hair_bob'
+        ? shape
+        : `${shape.type}:${JSON.stringify(shape.parameters)}`;
     const shared = this.geometries.get(key);
     if (shared) {
-      geometry.dispose();
+      if (shape !== 'hair_bob') shape.dispose();
       return shared;
     }
+    const geometry = shape === 'hair_bob' ? createBobGeometry() : shape;
     this.geometries.set(key, geometry);
     return geometry;
   }
@@ -362,7 +425,7 @@ export class HubNpcs {
     if (this.disposed || !template) return;
     for (const view of this.views) {
       const instance = clone(template);
-      const parts = npcOutfit(view.def);
+      const parts = npcOutfit(view.def, view.look);
       const unused: Object3D[] = [];
       instance.traverse((node) => {
         if (!(node instanceof Mesh)) return;
@@ -414,6 +477,7 @@ export class HubNpcs {
    * `npc_civilian.glb` (`head_hood`).
    */
   private dress(view: NpcView, head: Object3D): void {
+    const headwear = view.look.headwear ?? view.def.id;
     const accent = view.accent;
     const cloth = new MeshToonMaterial({
       color: new Color('#262b36'),
@@ -421,7 +485,7 @@ export class HubNpcs {
     });
     view.owned.push(cloth);
     const add = (
-      geometry: BoxGeometry | SphereGeometry | CylinderGeometry | TorusGeometry,
+      geometry: HeadwearShape,
       material: Material,
       x: number,
       y: number,
@@ -430,7 +494,7 @@ export class HubNpcs {
       rz = 0,
     ): void => {
       const mesh = new Mesh(this.geometry(geometry), material);
-      mesh.name = `headwear:${view.def.look?.headwear ?? view.def.id}`;
+      mesh.name = `headwear:${headwear}`;
       mesh.position.set(x, y, z);
       mesh.rotation.set(rx, 0, rz);
       mesh.userData.noOutline = true;
@@ -448,8 +512,12 @@ export class HubNpcs {
       if (stripe)
         add(new BoxGeometry(0.1, 0.012, 0.004), accent, 0, 0.133, 0.15);
     };
-    const headwear = view.def.look?.headwear ?? view.def.id;
     switch (headwear) {
+      case 'hair_bob':
+        cloth.color.set('#322219');
+        cloth.side = DoubleSide;
+        add('hair_bob', cloth, 0, 0, 0);
+        break;
       case 'mira':
         add(
           new CylinderGeometry(0.11, 0.11, 0.03, 14, 1, true),

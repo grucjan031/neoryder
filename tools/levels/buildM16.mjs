@@ -647,9 +647,31 @@ for (const [row, r] of [4.5, 6.5, 8.5, 10.5, 12.5].entries()) {
       seat.y = floorAt(seat.x);
       if (isMarta) {
         marta = seat;
+        block(seat.x, seat.y + 0.24, seat.z, 0.5, 0.48, 0.5, 'fabric', {
+          instance: true,
+          walkable: true,
+        });
         piece(0, 0.58, 1.06, 0.05, 0.5, 0.05, 'metal');
         piece(0, 0.58, 1.36, 0.3, 0.15, 0.29, 'light_white');
-        piece(-0.18, -0.53, 0.94, 0.14, 0.21, 0.14, 'plaster');
+        // Ścianki dwunastokątnego kubka i papierowa opaska na wspólnej osi.
+        const cup = at(-0.18, -0.53, 0.83);
+        for (let side = 0; side < 12; side++) {
+          const phi = (side * Math.PI) / 6;
+          for (const [radius, mid, height, material] of [
+            [0.072, 0.1, 0.2, 'plaster'],
+            [0.074, 0.095, 0.057, 'wood'],
+          ])
+            block(
+              cup.x + radius * Math.sin(phi),
+              cup.y + mid,
+              cup.z + radius * Math.cos(phi),
+              2 * radius * Math.tan(Math.PI / 12),
+              height,
+              0.004,
+              material,
+              { rotation: v(0, phi), instance: true },
+            );
+        }
         const bulb = at(-0.08, 0.58, 1.25);
         light(bulb.x, bulb.y, bulb.z, '#ffdbac', 3, 3.5);
       } else {
@@ -685,7 +707,20 @@ level.radioZones = [
   // Od drugiego rzędu do biurka przy oknie: każda droga do obrony przekracza strefę rozmowy.
   { id: 'marta', zone: box(v(160, upper), v(9, 6, 28)) },
 ];
-level.objectiveNpcs = [{ objective: 'pobieranie', spawn: marta, yawDeg: -104 }];
+level.objectiveNpcs = [
+  {
+    objective: 'pobieranie',
+    spawn: marta,
+    yawDeg: 52,
+    seated: {
+      id: 'marta',
+      shade: 5,
+      heightM: 0.48,
+      offset: v(-0.002812, -0.48, 0.333626),
+    },
+    look: { torso: 'jacket', prop: 'none', headwear: 'hair_bob' },
+  },
+];
 level.escort = {
   id: 'bajt',
   label: 'Bajt',
