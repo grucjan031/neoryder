@@ -6,6 +6,7 @@ import type { MetaManager } from '../progression/meta';
 import textData from '../data/ui/meta.pl.json';
 import runText from '../data/ui/run.pl.json';
 import endlessText from '../data/ui/endless.pl.json';
+import rangeText from '../data/ui/range.pl.json';
 import { challengeText } from './challengeText';
 import type { HubPanel, HubPanelFactory } from './hub/hubPanel';
 import './hubScreens.css';
@@ -38,6 +39,7 @@ export interface HubScreenActions {
   close(): void;
   /** Tylko `arena`: przejście na poligon. */
   openArena?(): void;
+  openRange?(): void;
   openArenaMutators?(): void;
   openDailyChallenge?(): void;
   openEndless?(): void;
@@ -212,6 +214,7 @@ export class HtmlHubScreens implements HubScreens {
     };
     if (station === 'arena') {
       add(text.toArena, actions.openArena, 'arena', modes.arena, true);
+      add(rangeText.title, actions.openRange, 'range', rangeText.description);
       add(
         runText.mainMenu.arenaMutators,
         actions.openArenaMutators,

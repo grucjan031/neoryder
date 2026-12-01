@@ -18,6 +18,7 @@ export function defeatMessage(cause?: string): { cause: string; tip: string } {
 
 /** Stan runu potrzebny do odtworzenia HUD po wejściu do nowego pokoju. */
 export interface RunHudSeed {
+  hideCredits?: boolean;
   credits: number;
   implants: readonly string[];
 }
@@ -90,12 +91,8 @@ export class RunHud {
     this.implants.setAttribute('aria-label', text.implants);
     this.implants.dataset.micro = text.microImplants;
     this.boss = new BossBar(bus);
-    this.node.append(
-      this.credits,
-      this.implants,
-      this.boss.node,
-      this.boss.verdict,
-    );
+    if (!seed?.hideCredits) this.node.append(this.credits);
+    this.node.append(this.implants, this.boss.node, this.boss.verdict);
 
     if (seed) {
       this.setCredits(seed.credits);

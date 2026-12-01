@@ -469,3 +469,35 @@
 .workshop__choice[aria-pressed='true'][aria-disabled='true'] {
   opacity: 1;
 }
+
+.workshop__build-slot {
+  padding: 14px 18px;
+  margin-bottom: 12px;
+  display: grid;
+  gap: 8px;
+}
+.workshop__build-slot :is(h3, p) {
+  margin: 0;
+}
+.workshop__build-slot input {
+  box-sizing: border-box;
+  width: min(100%, 22em);
+  background: #0c1018;
+  color: var(--c-text);
+  border: 1px solid #475265;
+  padding: 6px 9px;
+  font: inherit;
+}
+.workshop__build-slot input:focus-visible {
+  outline: 1px solid var(--c-accent);
+  border-bottom: 2px solid var(--c-accent);
+}
+.workshop__build-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#workshop-pane-builds thead th {
+  text-align: left;
+  color: var(--c-accent);
+}

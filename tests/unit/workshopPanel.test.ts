@@ -529,11 +529,15 @@ describe('warsztat: nawigacja klawiaturą i padem, porównanie statystyk', () =>
     panel.cycleTab!(1);
     expect(selectedTab(panel.root)).toBe('equipment');
     panel.cycleTab!(1);
+    expect(selectedTab(panel.root)).toBe('unlocks');
+    panel.cycleTab!(1);
+    expect(selectedTab(panel.root)).toBe('builds');
+    expect(panel.root.querySelector('#workshop-pane-builds')).not.toBeNull();
     panel.cycleTab!(1);
     // Zapętlenie pomija ukrytą zakładkę Wydobycie.
     expect(selectedTab(panel.root)).toBe('weapon');
     panel.cycleTab!(-1);
-    expect(selectedTab(panel.root)).toBe('unlocks');
+    expect(selectedTab(panel.root)).toBe('builds');
   });
 
   it('wiersz sklepu wybiera się Enterem, a karta pokazuje ▲ lepiej i ▼ gorzej', () => {

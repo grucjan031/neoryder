@@ -216,6 +216,7 @@ export interface RoomSceneOptions {
   missionSignal?: (trigger: string) => void;
   /** Host sam rozpoczyna kolejne ćwiczenia; standardowy pokój nadal startuje fale. */
   manualEncounter?: boolean;
+  hideCredits?: boolean;
   loadModels?: boolean;
   /** Ekran śmierci ma przycisk „Jeszcze raz” (sceny testowe zagadki; w runie śmierć kończy bieg). */
   retry?: boolean;
@@ -769,7 +770,11 @@ export class RoomScene implements Scene {
               ...(this.puzzle && this.options.retry
                 ? { onRetry: () => this.retryPuzzle() }
                 : {}),
-              run: { credits: this.run.credits, implants: this.run.implants },
+              run: {
+                credits: this.run.credits,
+                implants: this.run.implants,
+                hideCredits: this.options.hideCredits,
+              },
             }),
       });
     this.player.stamina.set(this.player.stamina.max);

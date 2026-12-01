@@ -24,6 +24,18 @@ import textData from '../../data/ui/workshop.pl.json';
 
 export const workshopText = z
   .object({
+    builds: z.object({
+      title: z.string(),
+      slot: z.string(),
+      save: z.string(),
+      apply: z.string(),
+      remove: z.string(),
+      compare: z.string(),
+      comparison: z.string(),
+      missing: z.string(),
+      invalid: z.string(),
+      empty: z.string(),
+    }),
     skins: z.object({
       title: z.string(),
       factory: z.string(),
@@ -760,6 +772,41 @@ const sheetOf = (
   const def = moddedWeapon(weaponId, moduleIds);
   return def ? weaponSheet(def) : null;
 };
+
+export function compareBuilds(current: LoadoutChoice, saved: LoadoutChoice) {
+  const weapons = Array.from(
+    { length: Math.max(current.weapons.length, saved.weapons.length) },
+    (_, index) => {
+      const before = current.weapons[index];
+      const after = saved.weapons[index];
+      const base = before
+        ? sheetOf(before, current.modules[before] ?? [])
+        : null;
+      const target = after ? sheetOf(after, saved.modules[after] ?? []) : null;
+      const available = target ?? base;
+      return {
+        before,
+        after,
+        beforeModules: before ? (current.modules[before] ?? []) : [],
+        afterModules: after ? (saved.modules[after] ?? []) : [],
+        lines:
+          target && base
+            ? statLines(target, base)
+            : (available ? statLines(available, null) : []).map((line) => ({
+                ...line,
+                before: base ? line.after : '—',
+                after: target ? line.after : '—',
+                trend: 'changed' as const,
+              })),
+      };
+    },
+  );
+  return {
+    weapons,
+    blade: [current.blade, saved.blade] as const,
+    powers: [current.powers, saved.powers] as const,
+  };
+}
 
 /**
  * Karta przedmiotu sklepu: stan, akcja, powód blokady i tabela statystyk. Dla dodatku

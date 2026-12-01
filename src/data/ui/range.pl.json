@@ -1,0 +1,21 @@
+{
+  "title": "Strzelnica",
+  "description": "Manekiny, licznik DPS i wrogowie na żądanie, bez stawki",
+  "window": "DPS",
+  "peak": "Szczyt",
+  "total": "Obrażenia",
+  "hits": "Trafienia",
+  "crit": "Krytyki",
+  "head": "Głowy",
+  "ttk": "Czas pokonania",
+  "build": "Ekwipunek",
+  "terminal": "E · Wypuść przeciwnika",
+  "reset": "Wyzeruj",
+  "command": "range spawn <id> / clear / reset",
+  "enemies": {
+    "gunner": "Strzelec",
+    "helixGuard": "Strażnik Helix",
+    "shielder": "Tarczownik",
+    "orbisStrikeLead": "Dowódca Orbis"
+  }
+}

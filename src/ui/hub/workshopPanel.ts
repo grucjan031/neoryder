@@ -13,6 +13,7 @@ import uiText from '../../data/ui/ui.pl.json';
 import type { HubPanel, HubPanelContext, HubPanelFactory } from './hubPanel';
 import {
   equipmentState,
+  compareBuilds,
   groupRows,
   nextLoadout,
   itemName,
@@ -33,10 +34,11 @@ import type {
   ShopPreview,
   ShopRow,
   ShopTab,
+  StatLine,
   UnlockRow,
 } from './workshopState';
 
-type Category = ShopTab | 'equipment' | 'unlocks' | 'extraction';
+type Category = ShopTab | 'equipment' | 'unlocks' | 'extraction' | 'builds';
 import { achievementText } from '../achievementText';
 import { createLockIcon } from '../achievementIcons';
 import {
@@ -75,12 +77,40 @@ const TREND_MARK = {
   changed: '◆',
 } as const;
 
+function statRows(lines: StatLine[], compared: boolean) {
+  const body = el('tbody');
+  for (const line of lines) {
+    const tr = el('tr');
+    tr.dataset.stat = line.key;
+    tr.dataset.trend = line.trend;
+    const label = el('th', undefined, line.label);
+    label.scope = 'row';
+    tr.append(label);
+    if (compared)
+      tr.append(el('td', 'workshop__stats-before ui-num', line.before ?? ''));
+    const after = el('td', 'workshop__stats-after ui-num', line.after);
+    if (line.trend !== 'same') {
+      const trend = el('span', 'workshop__trend');
+      trend.dataset.trend = line.trend;
+      trend.append(
+        el('span', 'workshop__trend-mark', TREND_MARK[line.trend]),
+        el('span', 'workshop__trend-text', text.shop.trend[line.trend]),
+      );
+      after.append(trend);
+    }
+    tr.append(after);
+    body.append(tr);
+  }
+  return body;
+}
+
 export const createWorkshopPanel: HubPanelFactory = (
   ctx: HubPanelContext,
 ): HubPanel => {
   const root = el('div', 'workshop');
   root.dataset.panel = 'workshop';
   let status = '';
+  let buildSlot = 1;
   let disposed = false;
   let busy = false;
   let extractionNeedsSave = false;
@@ -707,32 +737,7 @@ export const createWorkshopPanel: HubPanelFactory = (
         thead.append(header);
         table.append(thead);
       }
-      const body = el('tbody');
-      for (const line of card.lines) {
-        const tr = el('tr');
-        tr.dataset.stat = line.key;
-        tr.dataset.trend = line.trend;
-        const label = el('th', undefined, line.label);
-        label.scope = 'row';
-        tr.append(label);
-        if (compared)
-          tr.append(
-            el('td', 'workshop__stats-before ui-num', line.before ?? ''),
-          );
-        const after = el('td', 'workshop__stats-after ui-num', line.after);
-        if (line.trend !== 'same') {
-          const trend = el('span', 'workshop__trend');
-          trend.dataset.trend = line.trend;
-          trend.append(
-            el('span', 'workshop__trend-mark', TREND_MARK[line.trend]),
-            el('span', 'workshop__trend-text', text.shop.trend[line.trend]),
-          );
-          after.append(trend);
-        }
-        tr.append(after);
-        body.append(tr);
-      }
-      table.append(body);
+      table.append(statRows(card.lines, compared));
       node.append(table);
       if (
         row.kind === 'module' &&
@@ -1010,12 +1015,164 @@ export const createWorkshopPanel: HubPanelFactory = (
   };
 
   const nav = el('nav', 'workshop__nav');
+  const renderBuilds = (): HTMLElement => {
+    const pane = el('section', 'workshop__pane ui-scroll');
+    pane.id = 'workshop-pane-builds';
+    pane.setAttribute('role', 'tabpanel');
+    const state = ctx.manager.state;
+    for (const slot of [1, 2, 3]) {
+      const saved = state.savedBuilds?.find((row) => row.id === slot);
+      const label = fill(text.builds.slot, { slot });
+      const group = el('div', 'ui-panel workshop__build-slot');
+      const name = el('input');
+      name.addEventListener('keydown', (event) => {
+        if (event.code === 'KeyQ' || event.code === 'KeyE')
+          event.stopPropagation();
+      });
+      name.value = saved?.name ?? label;
+      name.setAttribute('aria-label', label);
+      name.dataset.key = `build-name-${slot}`;
+      const kit = saved?.loadout;
+      const summary = kit
+        ? [
+            ...kit.weapons.map((id) => itemName('weapon', id)),
+            itemName('blade', kit.blade),
+            ...kit.powers.map((id) => itemName('power', id)),
+          ].join(' · ')
+        : text.builds.empty;
+      const actions = el('div', 'workshop__build-actions');
+      group.append(
+        el('h3', 'ui-heading', label),
+        el('p', 'workshop__card-note', summary),
+        name,
+        actions,
+      );
+      const button = (
+        action: 'save' | 'apply' | 'remove' | 'compare',
+        fn: () => void,
+      ) => {
+        const b = uiButton({ label: text.builds[action], onClick: fn });
+        b.dataset.key = `build-${action}-${slot}`;
+        b.disabled = busy || (!saved && action !== 'save');
+        actions.append(b);
+      };
+      button(
+        'save',
+        () =>
+          void run(() => {
+            ctx.manager.saveBuild(slot, name.value);
+            buildSlot = slot;
+          }),
+      );
+      button(
+        'apply',
+        () =>
+          void run(() => {
+            const missing = ctx.manager.applyBuild(slot);
+            if (missing.length)
+              throw new Error(`${text.builds.missing}: ${missing.join(', ')}`);
+          }),
+      );
+      button('remove', () => void run(() => ctx.manager.deleteBuild(slot)));
+      button('compare', () => {
+        buildSlot = slot;
+        refresh();
+      });
+      pane.append(group);
+    }
+    const selectedBuild = state.savedBuilds?.find(
+      (row) => row.id === buildSlot,
+    );
+    if (!selectedBuild) return pane;
+    const comparison = compareBuilds(state.loadout, selectedBuild.loadout);
+    pane.append(
+      el(
+        'h3',
+        'ui-heading',
+        `${text.builds.comparison} · ${selectedBuild.name}`,
+      ),
+    );
+    const sameItems = (a: readonly string[], b: readonly string[]) =>
+      a.length === b.length && a.every((id, i) => id === b[i]);
+    if (
+      comparison.weapons.every(
+        (w) =>
+          w.before === w.after &&
+          sameItems([...w.beforeModules].sort(), [...w.afterModules].sort()),
+      ) &&
+      comparison.blade[0] === comparison.blade[1] &&
+      sameItems(...comparison.powers)
+    ) {
+      pane.append(el('h4', 'workshop__card-note', 'Bez różnic'));
+      return pane;
+    }
+    for (const [index, weapon] of comparison.weapons.entries()) {
+      pane.append(
+        el(
+          'h4',
+          '',
+          'Broń ' +
+            (index + 1) +
+            ': ' +
+            [weapon.before, weapon.after]
+              .map((id) => (id ? itemName('weapon', id) : '—'))
+              .join(' → '),
+        ),
+      );
+      const table = el('table', 'workshop__stats');
+      if (weapon.beforeModules.length || weapon.afterModules.length)
+        pane.append(
+          el(
+            'p',
+            'workshop__card-note',
+            [weapon.beforeModules, weapon.afterModules]
+              .map(
+                (ids) =>
+                  ids.map((id) => itemName('module', id)).join(', ') || '—',
+              )
+              .join(' → '),
+          ),
+        );
+      const header = table.createTHead().insertRow();
+      for (const title of [
+        'Parametr',
+        'Bieżący',
+        'Zapisany: ' + selectedBuild.name,
+      ]) {
+        const th = el('th', '', title);
+        th.scope = 'col';
+        header.append(th);
+      }
+      table.append(statRows(weapon.lines, true));
+      pane.append(table);
+    }
+    pane.append(
+      el(
+        'p',
+        '',
+        'Ostrze: ' +
+          comparison.blade.map((id) => itemName('blade', id)).join(' → '),
+      ),
+      el(
+        'p',
+        '',
+        'Moce: ' +
+          comparison.powers
+            .map(
+              (ids) => ids.map((id) => itemName('power', id)).join(', ') || '—',
+            )
+            .join(' → '),
+      ),
+    );
+    return pane;
+  };
   const tabDefs: { id: Category; label: string }[] = [
     { id: 'extraction', label: text.shop.tabs.extraction },
     { id: 'weapon', label: text.shop.tabs.weapon },
     { id: 'module', label: text.shop.tabs.module },
     { id: 'equipment', label: text.shop.tabs.equipment },
     { id: 'unlocks', label: text.shop.tabs.unlocks },
+    { id: 'builds', label: text.builds.title },
   ];
   const tabs: UiTabs = createTabs({
     prefix: 'workshop',
@@ -1093,6 +1250,7 @@ export const createWorkshopPanel: HubPanelFactory = (
       panes.unshift(extraction);
     }
     main.replaceChildren(...panes);
+    if (tab === 'builds') main.append(renderBuilds());
     side.replaceChildren(
       el('h2', 'ui-heading', text.preview.title),
       renderPreview(shown),
