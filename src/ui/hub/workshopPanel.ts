@@ -318,6 +318,8 @@ export const createWorkshopPanel: HubPanelFactory = (
     const main = el('div', 'workshop__row-main');
     main.append(el('span', 'ui-list-item__title workshop__name', row.name));
     if (row.gen === 2) main.append(uiBadge('GEN II'));
+    if (row.description)
+      main.append(el('span', 'workshop__module-description', row.description));
     const reason = row.status === 'owned' ? null : purchaseLabel(row);
     if (reason !== null) {
       const state = el('span', 'workshop__state is-blocked', reason);
@@ -972,6 +974,36 @@ export const createWorkshopPanel: HubPanelFactory = (
         equipment.powers.slots,
       ),
     );
+    for (const slot of equipment.cores) {
+      const group = el('div', 'workshop__group');
+      const title = text.equipment.coreSlots[slot.path];
+      const heading = el('h3', 'ui-heading workshop__group-title', title);
+      heading.id = `core-label-${slot.path}`;
+      const field = createSelect<string>({
+        label: title,
+        labelledBy: heading.id,
+        value: slot.selected,
+        options: [
+          { value: '', label: text.equipment.emptyModule },
+          ...slot.options.map(({ id, name, description }) => ({
+            value: id,
+            label: name,
+            description,
+          })),
+        ],
+        onChange: (value) => {
+          const choice = ctx.manager.state.loadout;
+          const cores = { ...choice.cores };
+          if (value) cores[slot.path] = value;
+          else delete cores[slot.path];
+          void setChoice({ ...choice, cores });
+        },
+      });
+      field.trigger.dataset.corePath = slot.path;
+      field.trigger.dataset.key = `core:${slot.path}`;
+      group.append(heading, uiBadge('GEN II'), field.root);
+      section.append(group);
+    }
     for (const weapon of equipment.modules) {
       const group = el('div', 'workshop__modules');
       group.dataset.moduleWeapon = weapon.weaponId;
@@ -1118,11 +1150,21 @@ export const createWorkshopPanel: HubPanelFactory = (
           w.before === w.after &&
           sameItems([...w.beforeModules].sort(), [...w.afterModules].sort()),
       ) &&
+      comparison.cores.every(({ before, after }) => before === after) &&
       comparison.blade[0] === comparison.blade[1] &&
       sameItems(...comparison.powers)
     ) {
       pane.append(el('h4', 'workshop__card-note', 'Bez różnic'));
       return pane;
+    }
+    for (const { path, before, after } of comparison.cores) {
+      if (before === after) continue;
+      const names = [before, after].map((id) =>
+        id ? itemName('core', id) : '—',
+      );
+      pane.append(
+        el('p', '', `${text.equipment.coreSlots[path]}: ${names.join(' → ')}`),
+      );
     }
     for (const [index, weapon] of comparison.weapons.entries()) {
       pane.append(

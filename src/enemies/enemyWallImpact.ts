@@ -13,7 +13,7 @@ export interface WallSlam {
   cause: ImpactSource | null;
 }
 
-export type ImpactSource = Pick<DamageInfo, 'source' | 'tags'>;
+export type ImpactSource = Pick<DamageInfo, 'source' | 'tags' | 'powerId'>;
 
 export function wallSlamContact(
   impulse: { x: number; z: number },
@@ -54,6 +54,7 @@ export function resolveWallSlam(
   if (cause?.tags.includes('#power')) tags.push('#power');
   damage.deal(id, {
     amount: t.wallSlamDamage,
+    powerId: cause?.powerId,
     source,
     tags,
     point,

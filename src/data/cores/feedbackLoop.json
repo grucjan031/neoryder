@@ -1,0 +1,10 @@
+{
+  "id": "feedbackLoop",
+  "path": "power",
+  "name": "Pętla zwrotna",
+  "description": "Zabójstwo mocą zwraca połowę kosztu jej użycia i skraca jej odnowienie o sekundę.",
+  "refund": 0.5,
+  "cooldownReduction": 1,
+  "cost": { "data": 240, "cores": 6 },
+  "achievement": "droga-rezonansu"
+}

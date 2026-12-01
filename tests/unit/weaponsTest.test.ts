@@ -5,6 +5,7 @@ import { WeaponsTest } from '../../src/scenes/weaponsTest';
 import { scenes } from '../../src/scenes';
 import { CommandRegistry } from '../../src/ui/debugCommands';
 import { EventBus } from '../../src/core/events';
+import { CoreEquipment } from '../../src/progression/coreEquipment';
 import { Rng } from '../../src/core/rng';
 import { GameLoop, SIM_DT } from '../../src/core/loop';
 import { tuning } from '../../src/core/tuning';
@@ -36,10 +37,12 @@ async function setup(debug = false) {
   camera.add(cameraChild);
   const commands = new CommandRegistry();
   const bus = new EventBus();
+  const cores = new CoreEquipment();
   const settings = structuredClone(tuning);
   await scene.init(
     {
       bus,
+      cores,
       rng: new Rng('weapons-scene'),
       loop: new GameLoop({ step: () => {}, render: () => {} }),
       tuning: settings,
@@ -59,8 +62,35 @@ async function setup(debug = false) {
     commands,
     bus,
     settings,
+    cores,
   };
 }
+
+it('podłącza wybrane rdzenie do ciężkiego ciosu, parowania i mocy na strzelnicy testowej', async () => {
+  const { scene, bus, commands, cores } = await setup(true);
+  const advance = (n: number, snapshot = input) => {
+    for (let i = 0; i < n; i++) scene.step(SIM_DT, snapshot);
+  };
+  cores.command(['blade', 'slashWave']);
+  advance(1, { ...input, pressed: new Set(['swap']) });
+  advance(30);
+  advance(1, { ...firing, pressed: new Set(['attack']) });
+  advance(40, firing);
+  advance(45);
+  expect(scene.query('dummyHp')).toEqual([52, 52, 100, 100]);
+  cores.command(['blade', 'homingMirror']);
+  commands.execute('parry-shot');
+  advance(15, { ...input, held: new Set(['block']) });
+  expect(scene.query('dummyHp')).toEqual([0, 52, 100, 100]);
+  cores.command(['power', 'echo']);
+  const charges: (number | null)[] = [];
+  bus.on('power_echo_charge', (event) => charges.push(event.charge));
+  for (let i = 0; i < 3; i++) {
+    advance(1, { ...input, pressed: new Set(['power']) });
+    advance(40);
+  }
+  expect(charges).toEqual([0, 1, 2, 3, 0]);
+});
 
 it('test ADS optyki używa czasu wejścia, FOV lunety i płynnego wyjścia', async () => {
   const { scene, camera, commands, settings } = await setup(true);

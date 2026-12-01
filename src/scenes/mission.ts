@@ -804,7 +804,7 @@ class FloodMissionRoom extends MissionRoom {
     }
     super.render(alpha, frameDt, cameraOverride);
   }
-  override resetLevelCombat(position: Vec3, yaw: number) {
+  override resetLevelCombat(position: Vec3, yaw: number, echoCharge = 0) {
     this.waterTime = this.previousElapsed = this.elapsed = 0;
     this.hackers.clear();
     this.warned = false;
@@ -821,7 +821,7 @@ class FloodMissionRoom extends MissionRoom {
     this.hazard?.dispose();
     this.hazard = undefined;
     if (this.water) this.water.root.visible = false;
-    super.resetLevelCombat(position, yaw);
+    super.resetLevelCombat(position, yaw, echoCharge);
   }
   override dispose() {
     this.hazard?.dispose();
@@ -1343,7 +1343,11 @@ export class MissionScene implements Scene {
         'font-size:1.7rem;font-variant-numeric:tabular-nums;color:#ffc177';
       document.querySelector('.mission-goals')?.append(this.clockPanel);
     }
-    this.room.resetLevelCombat(checkpoint.position, checkpoint.yawDeg);
+    this.room.resetLevelCombat(
+      checkpoint.position,
+      checkpoint.yawDeg,
+      this.snapshot.echoCharge,
+    );
     if (this.room instanceof FloodMissionRoom)
       this.room.restoreFlood(this.snapshot.floodElapsedS ?? 0);
     if (this.room instanceof UplinkMissionRoom) {
@@ -1954,6 +1958,7 @@ export class MissionScene implements Scene {
       this.snapshot.escort = this.escortRoom.escort.checkpoint();
     this.snapshot.objectives = { ...this.objectives() };
     this.snapshot.checkpointId = id;
+    this.snapshot.echoCharge = this.room?.exportState().echoCharge;
     this.snapshot.wipe = structuredClone(this.room?.objectiveModel()?.wipe);
     this.signal(`checkpoint:${id}`);
     if (this.countdown) this.snapshot.countdown = this.countdown.snapshot();
@@ -2264,7 +2269,11 @@ export class MissionScene implements Scene {
         )
           delete model.progress[o.id];
     }
-    this.room!.resetLevelCombat(point.position, point.yawDeg);
+    this.room!.resetLevelCombat(
+      point.position,
+      point.yawDeg,
+      this.snapshot.echoCharge,
+    );
     if (this.room instanceof CiszaRoom) this.room.restore();
     if (this.room instanceof PionRoom)
       this.room.restore(point.position, this.objectives());
@@ -2320,6 +2329,7 @@ export class MissionScene implements Scene {
       if (objective) this.room!.objectiveModel()!.done(objective);
       else if (this.countdown.config.onExpiry) {
         this.snapshot.checkpointId = this.countdown.config.onExpiry.resetTo;
+        delete this.snapshot.echoCharge;
         for (const id of this.level.objectiveOrder)
           this.snapshot.objectives[id] = 'pending';
         this.snapshot.countdown = undefined;
@@ -4631,7 +4641,11 @@ class SubdueMissionRoom extends MissionRoom {
     super.step(dt, input);
   }
 
-  override resetLevelCombat(position: Vec3, yawDeg: number): void {
+  override resetLevelCombat(
+    position: Vec3,
+    yawDeg: number,
+    echoCharge = 0,
+  ): void {
     this.captureOff?.();
     this.captive = undefined;
     const model = this.objectiveModel();
@@ -4644,7 +4658,7 @@ class SubdueMissionRoom extends MissionRoom {
         model!.progress[objective.id] = 0;
         model!.progress[objective.neutralizeWith] = 0;
       }
-    super.resetLevelCombat(position, yawDeg);
+    super.resetLevelCombat(position, yawDeg, echoCharge);
   }
 
   override query(name: string): unknown {
@@ -4749,10 +4763,10 @@ class ShutdownMissionRoom extends MissionRoom {
         role.until = this.clock + this.ctx.tuning.missions.saboteurAggroS;
     });
   }
-  override resetLevelCombat(position: Vec3, yawDeg: number) {
+  override resetLevelCombat(position: Vec3, yawDeg: number, echoCharge = 0) {
     this.roles.clear();
     this.lind = undefined;
-    super.resetLevelCombat(position, yawDeg);
+    super.resetLevelCombat(position, yawDeg, echoCharge);
   }
   attachApparatus(id: EntityId) {
     this.manager.forEach((enemy) => {

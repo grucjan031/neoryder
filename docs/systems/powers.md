@@ -215,6 +215,14 @@ wciśnięcia, wybuch obszarowy i odczyt stanu przez renderer.
 
 `tests/unit/powers.test.ts` i `reviewFixes.test.ts` zachowują asercje F1 (energia, odmowy, stożek, ściana, hitstop i reset). `powerRegistry.test.ts` sprawdza ładowanie i błędy rejestru, wspólną bazę na osobnej mocy testowej, sloty i ich wspólną energię, Falę 360° oraz usuwanie oczekujących uderzeń. `chainPower.test.ts` sprawdza wybór pierwszego celu w stożku, kolejność przeskoków bez powtórzeń, przerwanie powyżej `jumpRangeM`, spadek obrażeń, nakładanie `overload` przez `StatusSystem`, blokadę przez ścianę, brak kosztu przy braku celu, wygasanie `arcs`. `lightningRenderer.test.ts` sprawdza `LightningRenderer`: materiały poświaty i rdzenia, rosnące uderzenie i błyski trafień, zanikanie, ponowne użycie geometrii, punkt dłoni i zwężanie z kamerą, zamrożenie kształtu w kubełku migotania, limit `lightningMaxArcs` i `dispose`; `arenaLoadout.test.ts` — podpięcie na arenie. `pushTest.test.ts` sprawdza dane sceny, F ze ścianą, E w hitstopie i za plecami, reset, komendę `power`, sprzątanie i zgodność scen F1. `tests/e2e/pushTest.spec.ts` pozostaje bez zmian (prawdziwe F: odrzut ponad 1 m, −40 HP, zużycie energii); uruchamia go menedżer.
 
+## Rdzenie
+
+W Wyposażeniu można założyć jeden rdzeń mocy. Echo liczy udane aktywacje obu slotów. Po trzeciej trzy kropki na HUD świecą do powtórzenia mocy po 0,5 s czasu gracza. Hitstop zatrzymuje odliczanie. Powtórzenie nie zużywa energii, nie nalicza kolejnej aktywacji i nie uruchamia odnowienia.
+
+Pchnięcie i Fala powtarzają stożek z połową obrażeń i odrzutu, a Błyskawica ponownie wybiera cele i zadaje połowę obrażeń. Echo Skupienia i Bariery dodaje bezpłatny czas działania równy połowie bazowego. Echo Chwytu rzuca dostępnym obiektem w kierunku celowania z połową obrażeń uderzenia. Drugi chwyt omija obiekt już trzymany. Jeden lub dwa ładunki przechodzą do kolejnego pokoju runu i jego zapisu. Zaplanowane powtórzenie dotyczy wyłącznie bieżącego pokoju.
+
+Pętla zwrotna zwraca za każdego zabitego mocą wroga połowę kosztu jej aktywacji i odejmuje sekundę od jej pozostałego odnowienia. Zabójstwo z opóźnionego uderzenia w ścianę, rzutu lub odbicia Barierą zachowuje identyfikator mocy. Zwrot uwzględnia koszt po modyfikacjach wyposażenia i pojemność puli energii.
+
 ## Skupienie (`focus.json`, `kind: 'focus'`, F2-06)
 
 Parametry startowe: `cost = 20`, `durationS = 3`, `drainPerS = 15`,

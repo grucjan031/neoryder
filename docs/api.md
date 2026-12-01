@@ -1088,6 +1088,10 @@ kontroler nie wymaga zmian. Tor kończy się w ostatnim kroku dashu.
 `BladeView.state` rozszerzone o `throwing` i `dashCut`.
 `BladeView.flight` = null albo `{ previous: Vec3, position: Vec3,
 previousAgeS: number, ageS: number, returning: boolean }` — do interpolacji renderu.
+`BladeView.wave` jest opcjonalna. Udostępnia `previous`, `position`, `dir`, `width`,
+`previousRemainingM` i `remainingM` do interpolacji fali cięcia oraz `impactAgeS`
+(`null` w locie, czas od uderzenia w ścianę w sekundach). Po uderzeniu pozycja
+pozostaje na końcu toru przez `tuning.vfx.hitFlashS`.
 Jedno dash-cięcie na dash; `dashCutGraceS` odliczane w czasie gracza.
 `fallbackDir` zachowuje kierunek dashu/celowania przy zerowym odcinku.
 Bufory rzutu i ataku używają `tuning.melee.attackBufferMs`, zamrożone w hitstopie.
@@ -2910,3 +2914,9 @@ Meta przechowuje `allies[id] = { xp, gear }`. Poprzednie zapisy otrzymują pusty
 `RunSummary.allies?: { id: string; kills: number }[]` trafia do `MetaManager.applyRun`. Tryby rozliczające wyłącznie drużynę wywołują `applyAllyOutcome(members, outcome, attemptId)`. Oba rozliczenia korzystają ze wspólnej reguły XP i historii rozliczonych prób. `SquadMemberState` przenosi między pokojami zdrowie, opcjonalne podwyższone maksimum, zabójstwa, zużycie autostrzykawki i pozostałe czasy odnowienia umiejętności w sekundach (`cooldowns`).
 
 `SquadHost.progress(id)` udostępnia rozwój postaci przy wejściu do sceny. Definicje sojuszników mają dwie pozycje `abilities` z warunkiem, efektem, poziomem i odnowieniem. Użycie emituje kwestię `ally_bark` z kluczem `ability_<id>`. Powrót po autostrzykawce emituje `ally_revived` z `by: 'injector'`. W debug `query('allyProgress')` zwraca słownik z XP, poziomem i wyposażeniem, `query('allyBarrier')` stan tarczy polowej, a `query('allyMarked')` identyfikatory oznaczonych żywych wrogów.
+
+## Rdzenie GEN II
+
+`loadout.cores` przechowuje opcjonalne identyfikatory w slotach `blade` i `power`. Brak wyboru oznacza pusty slot. Sceny przekazują wybór do wspólnego wyposażenia, które stosuje go do `PlasmaBlade.setCore(id)` i `PowerSlots.setCore(id)`. Komenda `core <blade|power> <id|none>` zmienia slot na czas gry w scenie. `query('cores')` zwraca aktualne identyfikatory.
+
+Zdarzenie `power_echo_charge` przekazuje HUD identyfikator gracza `user`, liczbę zapalonych kropek `charge` oraz ich liczbę `total`. Wartość `null` ukrywa wskaźnik po zdjęciu rdzenia. Opcjonalne `echoCharge` w stanie runu i punkcie kontrolnym misji przechowuje liczbę użyć w rozpoczętej serii. Opcjonalne `powerId` w obrażeniach i zdarzeniu zabójstwa wskazuje moc odpowiedzialną za kończące trafienie.

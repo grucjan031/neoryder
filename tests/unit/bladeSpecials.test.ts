@@ -14,6 +14,7 @@ import { PlasmaBlade } from '../../src/combat/melee/plasmaBlade';
 import { plasmaBladeDefinition } from '../../src/combat/melee/bladeSchema';
 import { queryBladeSegment } from '../../src/combat/melee/bladeQueries';
 import { FlyingBlade } from '../../src/render/flyingBlade';
+import { ProjectileSystem } from '../../src/combat/weapons/projectiles';
 import {
   CollisionGroup,
   initPhysics,
@@ -56,7 +57,15 @@ function setup(wallZ?: number) {
   const returned: GameEvents['blade_returned'][] = [];
   const swings: GameEvents['melee_swing'][] = [];
   const stops: number[] = [];
-  const reflect = vi.fn();
+  const projectiles = new ProjectileSystem(
+    world,
+    registry,
+    hurtboxes,
+    damage,
+    bus,
+    t,
+  );
+  const reflect = vi.spyOn(projectiles, 'reflect');
   bus.on('damage_dealt', (e) => hits.push(e));
   bus.on('blade_thrown', (e) => thrown.push(e));
   bus.on('blade_returned', (e) => returned.push(e));
@@ -88,7 +97,7 @@ function setup(wallZ?: number) {
       stats,
       energy,
       aim: () => pose,
-      projectiles: { reflect },
+      projectiles,
       dashActive: () => active,
       queryArc: () =>
         query(pose.origin, { ...pose.origin, z: pose.origin.z - 2 }, 1, true),
@@ -112,6 +121,7 @@ function setup(wallZ?: number) {
   );
   cleanup.push(() => {
     blade.dispose();
+    projectiles.dispose();
     world.free();
   });
   if (wallZ !== undefined)
@@ -316,15 +326,117 @@ describe('rzut ostrzem', () => {
     const renderer = new FlyingBlade();
     cleanup.push(() => renderer.dispose());
     renderer.render(c.blade.view(), 0, c.t);
-    const position = renderer.root.position.clone();
-    const rotation = renderer.root.rotation.clone();
+    const thrown = renderer.root.getObjectByName('thrownBlade')!;
+    const position = thrown.position.clone();
+    const rotation = thrown.rotation.clone();
+    expect(position.z).toBeCloseTo(view.flight!.position.z);
     renderer.render(c.blade.view(), 1, c.t);
-    expect(renderer.root.position).toEqual(position);
-    expect(renderer.root.rotation.toArray()).toEqual(rotation.toArray());
+    expect(thrown.position).toEqual(position);
+    expect(thrown.rotation.toArray()).toEqual(rotation.toArray());
     c.blade.reset();
     expect(c.blade.view().flight).toBeNull();
     expect(c.returned).toHaveLength(0);
   });
+});
+
+describe('rdzenie ostrza', () => {
+  function heavy(c: ReturnType<typeof setup>) {
+    c.step(input(['attack']));
+    c.step(
+      input([], ['attack']),
+      Math.ceil(c.t.melee.heavyChargeS / SIM_DT) + 1,
+    );
+    c.step();
+    while (c.blade.view().phase === 'windup') c.step();
+  }
+
+  it('fala przebywa 22 m/s, przebija cele w pasie i kończy lot na 9 m', () => {
+    const c = setup();
+    const first = c.enemy(-0.74, -3);
+    const second = c.enemy(0.74, -8.97);
+    const far = c.enemy(0, -9.1);
+    const outside = c.enemy(0.9, -5);
+    c.blade.setCore('slashWave');
+    heavy(c);
+    c.step();
+    expect(c.blade.view().wave?.position.z).toBeCloseTo(-22 * SIM_DT);
+    c.step(input(), 30);
+    expect(c.blade.view().wave).toBeUndefined();
+    expect(c.hits.map((h) => [h.target, h.amount])).toEqual([
+      [first.id, 72],
+      [second.id, 72],
+    ]);
+    expect([far.health.current, outside.health.current]).toEqual([1000, 1000]);
+  });
+
+  it('fala zatrzymuje się na ścianie, zanim dosięgnie celu po drugiej stronie', () => {
+    const c = setup(-5);
+    const before = c.enemy(0, -4.5);
+    const behind = c.enemy(0, -5.3);
+    c.blade.setCore('slashWave');
+    heavy(c);
+    c.step(input(), 14);
+    const impact = c.blade.view().wave;
+    expect(impact?.impactAgeS).toBe(0);
+    expect(impact?.position.z).toBeCloseTo(-4.9);
+    c.step(input(), 1, 0);
+    expect(c.blade.view().wave?.impactAgeS).toBe(0);
+    c.step(input(), 30);
+    expect(c.blade.view().wave).toBeUndefined();
+    expect(before.health.current).toBe(928);
+    expect(behind.health.current).toBe(1000);
+  });
+
+  it('szybki kolejny ciężki cios nie omija odnowienia fali', () => {
+    const c = setup();
+    c.t.melee.heavyRecoveryS = SIM_DT;
+    c.t.melee.heavyChargeS = c.t.melee.heavyHoldS;
+    c.blade.setCore('slashWave');
+    const target = c.enemy(0, -3);
+    heavy(c);
+    c.step(input(), 15);
+    heavy(c);
+    c.step(input(), 20);
+    expect(target.health.current).toBe(928);
+    c.step(input(), 72);
+    heavy(c);
+    c.step(input(), 20);
+    expect(target.health.current).toBe(856);
+  });
+
+  it.each([true, false])(
+    'lustro wybiera najbliższy żywy cel w stożku, cel dostępny = %s',
+    (available) => {
+      const c = setup();
+      const attacker = c.enemy(1.8, -2);
+      c.enemy(0, 1);
+      const dead = c.enemy(0, -1, 1.6, 1);
+      c.damage.deal(dead.id, { amount: 1, source: c.player, tags: [] });
+      if (available) {
+        c.enemy(0, -8);
+        c.enemy(1, -3);
+      }
+      c.blade.setCore('homingMirror');
+      c.step(input([], ['block']));
+      expect(
+        c.blade.interceptProjectile({
+          projectile: 999,
+          owner: attacker.id,
+          target: c.player,
+          team: 'enemy',
+          point: c.pose.origin,
+          dir: { x: 0, y: 0, z: 1 },
+          speed: 10,
+        }),
+      ).toBe(true);
+      const [, , , dir, opts] = c.reflect.mock.calls[0]!;
+      expect(dir.x).toBeCloseTo(available ? 1 / Math.sqrt(10) : 0);
+      expect(dir.z).toBeCloseTo(available ? -3 / Math.sqrt(10) : -1);
+      expect(opts?.damageMult).toBe(
+        c.t.melee.parryDamageMult * (available ? 2 : 1),
+      );
+    },
+  );
 });
 
 describe('dash-cięcie', () => {

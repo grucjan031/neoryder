@@ -1,5 +1,17 @@
 # Ostrze plazmowe (F1 #07)
 
+## Rdzenie
+
+Slot „Rdzeń ostrza” w Wyposażeniu przyjmuje jeden rdzeń GEN II. W scenie
+`melee-test` komenda `core blade slashWave` zakłada Falę cięcia, a
+`core blade homingMirror` zakłada Lustro naprowadzające.
+
+- **Fala cięcia** startuje z początkiem fazy aktywnej ciężkiego ciosu. Łuk o szerokości 1,6 m przebywa do 9 m z prędkością 22 m/s. Ściana zatrzymuje falę. Każdy napotkany przeciwnik otrzymuje jedno trafienie za 60% bazowych obrażeń ciężkiego ciosu danego ostrza. Odnowienie wynosi 1,2 s.
+  W FPP cyjanowy półksiężyc z jasną krawędzią i trzema słabnącymi odbiciami
+  pojawia się 0,8 m przed oczami. Wygasa na ostatnich 20% zasięgu albo
+  po zatrzymaniu na ścianie, któremu towarzyszy krótki błysk trafienia.
+- **Lustro naprowadzające** przy udanym parowaniu kieruje pocisk ku najbliższemu żywemu wrogowi w stożku 60° (po 30° od osi celowania). Takie odbicie zadaje dwukrotność zwykłych obrażeń odbicia. Gdy stożek jest pusty, działa podstawowe parowanie.
+
 Z5: `BladeDeps.attackSpeed()` (opcjonalne, domyślnie 1) dzieli czasy zamachu,
 fazy aktywnej i odnowienia lekkiego oraz ciężkiego ciosu. Odczyt pochodzi z
 `playerStats` pokoju/areny, baza wynosi 1. Mnożnik jest ograniczony przez

@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { bladeDefinitions } from '../combat/melee/bladeSchema';
 import { weaponDefinitions } from '../combat/weapons/weaponSchema';
 import { powerDefinitions } from '../combat/powers/definitions';
+import { coreSlotsSchema } from './coreDefinitions';
 import { sanitizeModules } from './moduleSchema';
 
 const uniqueIds = (ids: string[]): boolean => new Set(ids).size === ids.length;
@@ -30,6 +31,7 @@ export const loadoutSchema = z
       .refine(uniqueIds, 'Powtórzone id mocy'),
     tags: z.array(z.string().startsWith('#')),
     skins: z.record(z.string(), z.string()).optional(),
+    cores: coreSlotsSchema,
     modules: z.record(z.string().min(1), z.array(z.string())).optional(),
   })
   .transform((loadout) =>
@@ -43,7 +45,8 @@ export const loadoutSchema = z
 
 type NormalizedLoadout = z.infer<typeof loadoutSchema>;
 /** Wyposażenie podane przez scenę może pochodzić ze starszej definicji. */
-export type Loadout = NormalizedLoadout;
+export type Loadout = Omit<NormalizedLoadout, 'cores'> &
+  Partial<Pick<NormalizedLoadout, 'cores'>>;
 export const savedLoadoutSchema: z.ZodType<Loadout> = loadoutSchema;
 
 export function loadLoadout(data: unknown): Loadout {

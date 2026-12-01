@@ -40,6 +40,25 @@ function createTestMap(seed: string): SectorMap {
 }
 
 describe('RunManager (F3-05)', () => {
+  it('przenosi częściowy ładunek Echa przez zapis runu, a kolejna próba zaczyna się od zera', () => {
+    const manager = new RunManager(new EventBus(), createTestMap);
+    const loadout = {
+      ...loadoutDefinitions.get('resonance')!,
+      cores: { power: 'echo' },
+    };
+    manager.newRun('echo', loadout.id, { loadout });
+    manager.selectNode('L1N0');
+    manager.completeRoom({ hp: 100, energy: 55, echoCharge: 2 });
+    manager.returnToMap();
+    const restored = new RunManager(new EventBus(), createTestMap);
+    restored.restore(runStateSchema.parse(manager.serialize()));
+    expect(restored.state?.echoCharge).toBe(2);
+    expect(
+      restored.newRun('again', loadout.id, { loadout }).echoCharge ?? 0,
+    ).toBe(0);
+    restored.dispose();
+    manager.dispose();
+  });
   it.each([
     { talents: [], maxHealth: 140 },
     { talents: ['bladeRoot', 'bladeServoFrame'], maxHealth: 155 },

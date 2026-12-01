@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { moduleLootSchema } from '../progression/moduleSchema';
+import { echoChargeSchema } from '../progression/coreDefinitions';
 import { difficultyIdSchema, type DifficultyId } from './difficulty';
 import { modeIdSchema } from './modeSchema';
 import {
@@ -78,6 +79,7 @@ export const runStateSchema: z.ZodType<CheckpointRunState> = z
     visited: z.array(z.string().min(1)),
     hp: z.number().finite().nonnegative(),
     energy: z.number().finite().nonnegative(),
+    echoCharge: echoChargeSchema,
     credits: z.number().finite().nonnegative(),
     foundModules: moduleLootSchema.optional(),
     roomCredits: z

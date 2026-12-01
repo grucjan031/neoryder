@@ -64,6 +64,8 @@ export interface RunState {
   hp: number;
   /** Ciepło broni nie jest przenoszone między pokojami (broń startuje zimna). */
   energy: number;
+  /** Udane aktywacje od ostatniego Echa; zapisywany jest tylko częściowy ładunek. */
+  echoCharge?: number;
   credits: number;
   /** Id posiadanych implantów, bez duplikatów. */
   implants: string[];

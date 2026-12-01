@@ -39,6 +39,40 @@ it('otwiera starszy zapis i zachowuje numery niezależnych slotów po usunięciu
   expect(() => restored.saveBuild(4, 'Poza zakresem')).toThrow();
 });
 
+it('uzupełnia rdzenie w starym zapisie i zachowuje oba sloty w zapisie gracza i buildu', () => {
+  const legacy = createStarterMetaState();
+  delete legacy.loadout.cores;
+  const manager = MetaManager.restore(legacy);
+  expect(manager.loadout().cores).toEqual({});
+  expect(() =>
+    manager.setLoadout({ ...manager.state.loadout, cores: { power: 'echo' } }),
+  ).toThrow('nieodblokowany');
+  manager.debugUnlockAll();
+  const cores = { blade: 'slashWave', power: 'echo' };
+  manager.setLoadout({ ...manager.state.loadout, cores });
+  manager.saveBuild(2, 'Fala i echo');
+  const restored = MetaManager.restore(manager.serialize());
+  expect(restored.missionEquipment().loadout.cores).toEqual(cores);
+  expect(() =>
+    restored.setLoadout({
+      ...restored.state.loadout,
+      cores: { power: 'slashWave' },
+    }),
+  ).toThrow();
+  restored.setLoadout({ ...restored.state.loadout, cores: {} });
+  expect(
+    compareBuilds(
+      restored.state.loadout,
+      restored.state.savedBuilds![0]!.loadout,
+    ).cores,
+  ).toEqual([
+    { path: 'blade', before: undefined, after: cores.blade },
+    { path: 'power', before: undefined, after: cores.power },
+  ]);
+  expect(restored.applyBuild(2)).toEqual([]);
+  expect(restored.loadout().cores).toEqual(cores);
+});
+
 it('wymienia wszystkie brakujące odblokowania i zachowuje aktualny ekwipunek', () => {
   const manager = new MetaManager(createStarterMetaState());
   manager.saveBuild(2, 'Test');

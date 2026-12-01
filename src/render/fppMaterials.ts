@@ -7,6 +7,7 @@ import {
   MeshBasicMaterial,
   MeshToonMaterial,
   RGBAFormat,
+  SpriteMaterial,
 } from 'three';
 import type { Material, Object3D, Texture } from 'three';
 import { gradientMap } from './materials';
@@ -174,6 +175,22 @@ export function fppGlowMaterial(
     depthWrite: false,
     toneMapped: false,
     fog: false,
+  });
+  material.userData.bloom = true;
+  return material;
+}
+
+/** Addytywny błysk w punkcie trafienia, współdzielony przez wiązkę i falę cięcia. */
+export function fppImpactMaterial(
+  color: string = palette.cyan,
+): SpriteMaterial {
+  const material = new SpriteMaterial({
+    map: fppGlowTexture(),
+    color,
+    transparent: true,
+    blending: AdditiveBlending,
+    depthWrite: false,
+    toneMapped: false,
   });
   material.userData.bloom = true;
   return material;

@@ -7,6 +7,7 @@ import {
 
 const classic = {
   id: 'classic',
+  cores: {},
   name: 'Klasyczny',
   blade: 'plasmaBlade',
   startHeld: 'blade',
@@ -48,6 +49,8 @@ describe('Loadout', () => {
   });
 
   it.each([
+    { cores: { power: 'slashWave' } },
+    { cores: { blade: 'missing' } },
     { weapons: ['missing'] },
     { powers: ['missing'] },
     { blade: 'missing' },
@@ -73,6 +76,10 @@ describe('Loadout', () => {
         powers: ['push', 'shockwave'],
       }).weapons,
     ).toEqual(['beam', 'emp', 'sniper']);
+  });
+
+  it('odczytuje zapis runu sprzed wprowadzenia rdzeni', () => {
+    expect(loadLoadout({ ...classic, cores: undefined })).toEqual(classic);
   });
 
   it('rejects repeated loadout ids instead of overwriting data', () => {

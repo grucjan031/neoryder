@@ -111,6 +111,7 @@ export function createStarterMetaState(
     pendingExtractions: [],
     savedBuilds: [],
     loadout: {
+      cores: { ...starter.loadout.cores },
       blade: starter.loadout.blade,
       weapons: [...starter.loadout.weapons],
       powers: [...starter.loadout.powers],

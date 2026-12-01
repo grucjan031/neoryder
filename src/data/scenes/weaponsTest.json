@@ -1,5 +1,6 @@
 {
   "slots": ["pistol", "rifle", "scatter"],
+  "powers": ["push", "chain"],
   "heatCapacity": 100,
   "coolingRate": 45,
   "playerSpawn": { "x": 0, "z": 3 },
@@ -13,5 +14,5 @@
     [0, 1, -14]
   ],
   "hudLabel": "Broń i ciepło",
-  "controls": "1/2/3 — wybór broni | LPM — strzał | PPM — celowanie | weapon <id> — zmiana broni"
+  "controls": "1/2/3 — wybór broni | R — ostrze/broń | LPM — atak | PPM — celowanie/blok | F/E — moce | parry-shot — strzał manekina"
 }

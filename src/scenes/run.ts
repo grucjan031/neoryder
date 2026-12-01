@@ -90,7 +90,7 @@ export interface RunRoom extends Scene {
   missionState?(): Pick<RunState, 'objectives' | 'objectiveProgress'>;
   /** Cisza po zwycięstwie: pokój tylko „dogrywa” oprawę, gracz nie może już zginąć. */
   enterVictoryHold?(): void;
-  exportState(): Pick<RunState, 'hp' | 'energy'> & {
+  exportState(): Pick<RunState, 'hp' | 'energy' | 'echoCharge'> & {
     squad?: SquadMemberState[];
   };
 }

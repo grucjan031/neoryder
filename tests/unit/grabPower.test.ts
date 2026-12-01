@@ -205,6 +205,20 @@ function setup(overrides: Partial<typeof raw> = {}) {
 }
 
 describe('Chwyt — dane, wybór celu i odmowy', () => {
+  it('Echo rzuca drugim obiektem z miejsca bez opłaty i zachowuje pierwszy chwyt', () => {
+    const c = setup();
+    const held = c.box({ x: 0, y: 1.7, z: -3 });
+    const other = c.box({ x: 0.6, y: 1.7, z: -5 });
+    c.tick(press);
+    expect(c.power.heldTarget).toBe(held.id);
+    const energy = c.energy.current;
+    const before = other.body.translation();
+    c.power.repeat(0.5);
+    expect(other.body.linvel().z).toBeCloseTo(-raw.throwSpeed);
+    expect(other.body.translation()).toEqual(before);
+    expect(c.power.heldTarget).toBe(held.id);
+    expect(c.energy.current).toBe(energy);
+  });
   it('rejestruje kind grab i waliduje dane', () => {
     const c = setup();
     expect(createPower('grab', c.deps)).toBeInstanceOf(GrabPower);

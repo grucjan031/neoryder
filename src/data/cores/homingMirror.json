@@ -1,0 +1,10 @@
+{
+  "id": "homingMirror",
+  "path": "blade",
+  "name": "Lustro naprowadzające",
+  "description": "Sparowany pocisk kieruje się ku najbliższemu wrogowi przed graczem i zadaje mu podwójne obrażenia.",
+  "coneDegrees": 60,
+  "damageScale": 2,
+  "cost": { "data": 240, "cores": 6 },
+  "achievement": "odbicie-mistrza"
+}

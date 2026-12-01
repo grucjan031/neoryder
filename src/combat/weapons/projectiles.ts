@@ -1,8 +1,15 @@
-import { Ball, Ray } from '@dimforge/rapier3d-compat';
+import { Ball, Cuboid, Ray } from '@dimforge/rapier3d-compat';
 import type { Collider, World } from '@dimforge/rapier3d-compat';
 import type { EntityRegistry } from '../../core/entities';
 import type { EntityId, EventBus, Team } from '../../core/events';
-import { add, distance, normalize, scale, sub } from '../../core/math';
+import {
+  add,
+  directionInCone,
+  distance,
+  normalize,
+  scale,
+  sub,
+} from '../../core/math';
 import type { Vec3 } from '../../core/math';
 import type { Tuning } from '../../core/tuning';
 import type { DamageSystem, Hurtboxes } from '../damage';
@@ -16,6 +23,7 @@ import type { WeaponDefinition } from './weaponSchema';
 import { blasterDefinition } from './weaponSchema';
 
 export interface ProjectileSpec {
+  powerId?: string;
   weaponId?: string;
   owner: EntityId;
   team: Team;
@@ -60,6 +68,7 @@ export interface ProjectileHit {
 export type ProjectileInterceptor = (hit: ProjectileHit) => boolean;
 
 interface Projectile {
+  powerId?: string;
   weaponId?: string;
   id: EntityId | null;
   owner: EntityId;
@@ -149,6 +158,7 @@ export class ProjectileSystem {
     const id = this.entities.create('projectile', spec.team);
     Object.assign(slot, {
       id,
+      powerId: spec.powerId,
       weaponId: spec.weaponId,
       owner: spec.owner,
       team: spec.team,
@@ -229,6 +239,77 @@ export class ProjectileSystem {
     );
   }
 
+  nearestEnemyInCone(
+    origin: Vec3,
+    forward: Vec3,
+    degrees: number,
+  ): Vec3 | null {
+    const cosHalf = Math.cos((degrees * Math.PI) / 360);
+    let bestDistance = Infinity;
+    let bestHandle = Infinity;
+    let best: Vec3 | null = null;
+    for (const box of this.hurtboxes.values()) {
+      if (
+        this.entities.team(box.entity) !== 'enemy' ||
+        this.damage.health(box.entity)?.dead !== false
+      )
+        continue;
+      const collider = this.world.getCollider(box.colliderHandle);
+      if (!collider?.isEnabled()) continue;
+      const point = collider.translation();
+      if (!directionInCone(point, origin, forward, bestDistance, cosHalf))
+        continue;
+      const dist = distance(origin, point);
+      if (dist < bestDistance || collider.handle < bestHandle) {
+        bestDistance = dist;
+        bestHandle = collider.handle;
+        best = { ...point };
+      }
+    }
+    return best;
+  }
+
+  sweepRibbon(
+    from: Vec3,
+    dir: Vec3,
+    travel: number,
+    width: number,
+    thickness: number,
+  ) {
+    const yaw = Math.atan2(dir.x, dir.z) / 2;
+    const pitch = -Math.asin(Math.max(-1, Math.min(1, dir.y))) / 2;
+    const rotation = {
+      x: Math.cos(yaw) * Math.sin(pitch),
+      y: Math.sin(yaw) * Math.cos(pitch),
+      z: -Math.sin(yaw) * Math.sin(pitch),
+      w: Math.cos(yaw) * Math.cos(pitch),
+    };
+    const halfWidth = width / 2;
+    const halfHeight = thickness / 2;
+    const wall = this.world.castShape(
+      from,
+      rotation,
+      dir,
+      new Cuboid(halfWidth, halfHeight, 0),
+      0,
+      travel,
+      true,
+      undefined,
+      interactionGroups(CollisionGroup.PlayerProjectile, CollisionGroup.World),
+    );
+    const advance = wall?.time_of_impact ?? travel;
+    const end = add(from, scale(dir, advance));
+    const hits = queryHurtboxes(
+      this.world,
+      this.hurtboxes,
+      new Cuboid(halfWidth, halfHeight, advance / 2),
+      add(from, scale(dir, advance / 2)),
+      rotation,
+      interactionGroups(CollisionGroup.PlayerProjectile, CollisionGroup.Enemy),
+    );
+    return { end, hits, blocked: wall !== null };
+  }
+
   /** Rejestruje przechwytywanie trafień; zwraca funkcję wyrejestrowania. */
   addInterceptor(interceptor: ProjectileInterceptor): () => void {
     this.interceptors.push(interceptor);
@@ -243,7 +324,12 @@ export class ProjectileSystem {
     newOwner: EntityId,
     newTeam: Team,
     dir: Vec3,
-    opts: { speedMult?: number; damageMult?: number } = {},
+    opts: {
+      speedMult?: number;
+      damageMult?: number;
+      explosionDamageMult?: number;
+      powerId?: string;
+    } = {},
   ): void {
     const p = this.pool.find((p) => p.id === id);
     if (!p) return;
@@ -253,6 +339,8 @@ export class ProjectileSystem {
     p.velocityX = p.dir.x * p.speed;
     p.velocityZ = p.dir.z * p.speed;
     p.damage *= opts.damageMult ?? 1;
+    if (p.explode) p.explode.damage *= opts.explosionDamageMult ?? 1;
+    p.powerId = opts.powerId;
     p.owner = newOwner;
     p.team = newTeam;
     p.firearmKnockback = false;
@@ -326,6 +414,7 @@ export class ProjectileSystem {
           const weapons = this.tuning.weapons;
           const info = {
             amount,
+            powerId: p.powerId,
             source: p.owner,
             weaponId: p.weaponId,
             tags: p.tags,
@@ -435,6 +524,7 @@ export class ProjectileSystem {
             box && split
               ? {
                   owner: p.owner,
+                  powerId: p.powerId,
                   weaponId: p.weaponId,
                   team: p.team,
                   origin: point,
@@ -520,6 +610,7 @@ export class ProjectileSystem {
     const owner = p.owner;
     const team = p.team;
     const weaponId = p.weaponId;
+    const powerId = p.powerId;
     const rng = p.effectRng;
     const targets = queryHurtboxes(
       this.world,
@@ -539,6 +630,7 @@ export class ProjectileSystem {
       this.damage.deal(attached.entity, {
         source: owner,
         weaponId,
+        powerId,
         amount: contactDamage,
         tags: explosion.tags,
         point,
@@ -552,6 +644,7 @@ export class ProjectileSystem {
       this.damage.deal(box.entity, {
         source: owner,
         weaponId,
+        powerId,
         amount: explosion.damage,
         tags: explosion.tags,
         point,
@@ -571,6 +664,7 @@ export class ProjectileSystem {
           team,
           origin: point,
           weaponId,
+          powerId,
           dir,
           speed: distanceM / lifetimeS,
           damage: 0,

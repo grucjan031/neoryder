@@ -11,6 +11,7 @@ import { createPower } from '../combat/powers/registry';
 import { PowerSlots } from '../combat/powers/slots';
 import { StatusSystem } from '../combat/status';
 import { ProjectileSystem } from '../combat/weapons/projectiles';
+import { sceneCores } from '../progression/coreEquipment';
 import type { GameContext } from '../core/context';
 import { EntityRegistry } from '../core/entities';
 import type { InputSnapshot } from '../core/input';
@@ -198,6 +199,7 @@ export class GrabTest implements Scene {
       grab: this.grabPhysics,
     }) as GrabPower;
     this.slots = new PowerSlots([this.grab]);
+    sceneCores(ctx).bind(undefined, this.slots);
     this.grabRenderer = new GrabRenderer(ctx.tuning);
     this.root.add(
       this.lights,

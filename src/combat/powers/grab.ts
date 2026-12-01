@@ -13,6 +13,7 @@ interface Captured {
   ccd: boolean;
 }
 interface Flight extends Captured {
+  strength: number;
   velocity: Vec3;
   damaging: boolean;
   impacted: boolean;
@@ -95,6 +96,7 @@ export class GrabPower extends PowerBase<GrabPowerDefinition> {
     let closest: GrabTarget | null = null;
     let distance = this.def.rangeM + epsilon;
     for (const target of this.deps.grab?.targets() ?? []) {
+      if (target.id === this.held?.target.id) continue;
       if (target.controlled) continue;
       if (this.flights.some((flight) => flight.target.id === target.id))
         continue;
@@ -131,6 +133,21 @@ export class GrabPower extends PowerBase<GrabPowerDefinition> {
     this.subscribe();
     this.moveHeld();
     return 1;
+  }
+
+  override repeat(strength: number): void {
+    const target = this.findTarget();
+    if (!target || !target.grabbable || target.massKg > this.def.maxMassKg)
+      return;
+    const body = target.body;
+    const captured = {
+      target,
+      bodyType: body.bodyType(),
+      ccd: body.isCcdEnabled(),
+    };
+    target.setControlled?.(true);
+    this.subscribe();
+    this.launch(captured, true, strength);
   }
 
   protected override stepEffect(dt: number): void {
@@ -195,9 +212,24 @@ export class GrabPower extends PowerBase<GrabPowerDefinition> {
     if (!captured) return;
     this.held = null;
     this.visual = null;
+    if (captured.target.body.isValid())
+      this.deps.grab!.placeForRelease(captured.target);
+    this.launch(captured, throwing, 1);
+    this.startCooldown();
+    this.deps.bus.emit('power_released', {
+      power: this.def.id,
+      user: this.deps.owner,
+    });
+    this.unsubscribeIfIdle();
+  }
+
+  private launch(
+    captured: Captured,
+    throwing: boolean,
+    strength: number,
+  ): void {
     const body = captured.target.body;
     if (body.isValid()) {
-      this.deps.grab!.placeForRelease(captured.target);
       const velocity = throwing
         ? scale(normalize(this.deps.aim().dir), this.def.throwSpeed)
         : { x: 0, y: 0, z: 0 };
@@ -206,18 +238,13 @@ export class GrabPower extends PowerBase<GrabPowerDefinition> {
       body.setLinvel(velocity, true);
       this.flights.push({
         ...captured,
+        strength,
         velocity,
         damaging: throwing,
         impacted: false,
         fresh: true,
       });
     }
-    this.startCooldown();
-    this.deps.bus.emit('power_released', {
-      power: this.def.id,
-      user: this.deps.owner,
-    });
-    this.unsubscribeIfIdle();
   }
 
   private stepFlights(dt: number): void {
@@ -285,7 +312,8 @@ export class GrabPower extends PowerBase<GrabPowerDefinition> {
     for (const target of victims)
       this.deps.damage.deal(target, {
         source: this.deps.owner,
-        amount: this.def.impactDamage,
+        amount: this.def.impactDamage * flight.strength,
+        powerId: this.def.id,
         tags: this.def.tags,
         point: contact.point,
         dir: normalize(velocity),

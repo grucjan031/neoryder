@@ -4,6 +4,7 @@ import { powerDefinitions } from '../combat/powers/definitions';
 import { weaponDefinitions } from '../combat/weapons/weaponSchema';
 import { skinDefinitions } from './skinSchema';
 import unlocksData from '../data/meta/unlocks.json';
+import { coreDefinitions } from './coreDefinitions';
 import { moduleDefinitions } from './moduleSchema';
 
 export const SLOT_IDS = ['weapon2', 'weapon3', 'power2'] as const;
@@ -19,6 +20,7 @@ export const unlockIdSchema = z.string().superRefine((id, ctx) => {
       (kind === 'skin' && skinDefinitions.has(name)) ||
       (kind === 'power' && powerDefinitions.has(name)) ||
       (kind === 'blade' && bladeDefinitions.has(name)) ||
+      (kind === 'core' && coreDefinitions.has(name)) ||
       (kind === 'module' && moduleDefinitions.has(name)) ||
       (kind === 'slot' && (SLOT_IDS as readonly string[]).includes(name)));
   if (!known)
@@ -61,4 +63,11 @@ export function loadUnlockDefinitions(
   return new Map(loadUnlocks(data).map((unlock) => [unlock.id, unlock]));
 }
 
-export const unlockDefinitions = loadUnlockDefinitions(unlocksData);
+export const unlockDefinitions = loadUnlockDefinitions([
+  ...unlocksData,
+  ...[...coreDefinitions.values()].map(({ id, cost, achievement }) => ({
+    id: `core:${id}`,
+    cost,
+    requiresAchievement: achievement,
+  })),
+]);

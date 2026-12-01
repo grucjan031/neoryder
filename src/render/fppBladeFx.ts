@@ -16,6 +16,7 @@ import { loadSettings } from '../core/save';
 import type { Settings } from '../core/save';
 import { tuning as defaultTuning } from '../core/tuning';
 import type { Tuning } from '../core/tuning';
+import bladeGlow from '../data/render/bladeGlow.json';
 import { fppGlowMaterial, fppGlowTexture, markGlow } from './fppMaterials';
 
 /** Szerokość poświaty wokół rdzenia ostrza (m) i jej pulsowanie. */
@@ -35,10 +36,10 @@ const TRAIL_INNER = 0.35;
 const TRAIL_MIN_DEPTH_M = 0.35;
 
 /** Rdzeń modelu: biały-gorący; cyjan dają płaskie strefy poświaty. */
-const CORE_COLOR = '#e8feff';
+const CORE_COLOR = bladeGlow.core;
 /** Strefy klingi (komiks): jasny cyjan wokół rdzenia i ciemniejsza, półprzezroczysta otoczka. */
 const BLADE_INNER_COLOR = '#1ef2ff';
-const BLADE_OUTER_COLOR = '#00d2f0';
+const BLADE_OUTER_COLOR = bladeGlow.outer;
 /** Zaokrąglenie końców klingi: ułamek długości quada przy czubku i przy emiterze. */
 const BLADE_TIP_ROUND = 0.07;
 const BLADE_BASE_ROUND = 0.03;

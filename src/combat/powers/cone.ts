@@ -5,6 +5,7 @@ import { PowerBase } from './power';
 import type { ConePowerDefinition } from './powerSchema';
 
 interface PendingSlam {
+  strength: number;
   target: EntityId;
   remainingS: number;
   point: Vec3;
@@ -22,8 +23,9 @@ export class ConePower extends PowerBase<ConePowerDefinition> {
     this.pending.length = 0;
   }
 
-  protected override activate(): number {
+  protected override activate(strength = 1): number {
     const { owner } = this.deps;
+    const knockback = this.def.knockback * strength;
     this.deps.bus.emit('camera_shake', {
       intensity: this.deps.tuning.powers.pushShake,
       durationS: this.def.shakeDurationS,
@@ -39,7 +41,7 @@ export class ConePower extends PowerBase<ConePowerDefinition> {
         forward,
         cosHalf,
         range: this.def.range,
-        knockback: this.def.knockback,
+        knockback,
         lift: this.def.knockbackLift,
       });
     let hits = 0;
@@ -59,12 +61,13 @@ export class ConePower extends PowerBase<ConePowerDefinition> {
         z: away.z,
       });
       const dealt = this.deps.damage.deal(target.id, {
-        amount: this.def.damage,
+        amount: this.def.damage * strength,
+        powerId: this.def.id,
         source: owner,
         tags: this.def.tags,
         point: target.position,
         dir: push,
-        knockback: this.def.knockback,
+        knockback,
       });
       if (
         dealt <= 0 &&
@@ -81,7 +84,8 @@ export class ConePower extends PowerBase<ConePowerDefinition> {
       if (wall !== null && this.def.knockback > 0)
         this.pending.push({
           target: target.id,
-          remainingS: wall / this.def.knockback,
+          remainingS: wall / knockback,
+          strength,
           point: {
             x: target.position.x + flat.x * wall,
             y: target.position.y,
@@ -104,7 +108,8 @@ export class ConePower extends PowerBase<ConePowerDefinition> {
       if (slam.remainingS > 0) continue;
       this.pending.splice(i, 1);
       this.deps.damage.deal(slam.target, {
-        amount: this.def.wallSlamDamage,
+        amount: this.def.wallSlamDamage * slam.strength,
+        powerId: this.def.id,
         source: this.deps.owner,
         tags: [...this.def.tags, '#wall'],
         point: slam.point,

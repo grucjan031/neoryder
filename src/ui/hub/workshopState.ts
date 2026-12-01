@@ -29,6 +29,11 @@ import {
   moduleFitsWeapon,
   sanitizeModules,
 } from '../../progression/moduleSchema';
+import {
+  coreDefinitions,
+  type CorePath,
+  type CoreDefinition,
+} from '../../progression/coreDefinitions';
 import { moddedWeapon } from '../../progression/moddedWeapon';
 import playerData from '../../data/scenes/roomPlayer.json';
 import textData from '../../data/ui/workshop.pl.json';
@@ -96,6 +101,7 @@ export const workshopText = z
         blade: z.string(),
         skin: z.string(),
         slot: z.string(),
+        core: z.string(),
         module: z.string(),
       }),
     }),
@@ -119,6 +125,7 @@ export const workshopText = z
       slotOrder: z.string(),
       fullHint: z.string(),
       lastHint: z.string(),
+      coreSlots: z.object({ blade: z.string(), power: z.string() }),
       moduleSlot: z.string(),
       moduleSlots: z.object({
         muzzle: z.string(),
@@ -231,13 +238,14 @@ export const workshopText = z
   .parse(textData);
 
 export type ItemKind =
-  'weapon' | 'power' | 'blade' | 'slot' | 'module' | 'skin';
+  'weapon' | 'power' | 'blade' | 'slot' | 'module' | 'skin' | 'core';
 export const ITEM_KINDS: readonly ItemKind[] = [
   'weapon',
   'power',
   'blade',
   'slot',
   'module',
+  'core',
 ];
 
 /** Podzbiór `MetaManager` potrzebny do stanu warsztatu (tylko publiczne gettery). */
@@ -256,6 +264,7 @@ export type RowStatus =
 
 export interface UnlockRow {
   gen?: 1 | 2;
+  description?: string;
   id: string;
   kind: ItemKind;
   name: string;
@@ -276,6 +285,8 @@ export function splitId(id: string): { kind: ItemKind; key: string } {
 
 export function itemName(kind: ItemKind, key: string): string {
   switch (kind) {
+    case 'core':
+      return coreDefinitions.get(key)?.name ?? key;
     case 'skin':
       return skinDefinitions.get(key)?.name ?? key;
     case 'weapon':
@@ -330,6 +341,12 @@ export function unlockRows(
     return {
       id,
       kind,
+      ...(kind === 'core'
+        ? {
+            gen: 2 as const,
+            description: coreDefinitions.get(key)?.description,
+          }
+        : {}),
       ...(kind === 'module' ? { gen: moduleDefinitions.get(key)?.gen } : {}),
       name: itemName(kind, key),
       cost: { data: def?.cost.data ?? 0, cores: def?.cost.cores ?? 0 },
@@ -399,6 +416,7 @@ export interface ChoiceOption {
 }
 
 export interface EquipmentState {
+  cores: { path: CorePath; selected: string; options: CoreDefinition[] }[];
   blades: { key: string; name: string; selected: boolean }[];
   weapons: { options: ChoiceOption[]; used: number; slots: number };
   powers: { options: ChoiceOption[]; used: number; slots: number };
@@ -445,6 +463,13 @@ export function equipmentState(view: MetaView): EquipmentState {
   const weaponSlots = view.weaponSlots;
   const powerSlots = view.powerSlots;
   return {
+    cores: (['blade', 'power'] as const).map((path) => ({
+      path,
+      selected: loadout.cores?.[path] ?? '',
+      options: [...coreDefinitions.values()].filter(
+        (core) => core.path === path && view.isUnlocked(`core:${core.id}`),
+      ),
+    })),
     blades: unlocks
       .map(splitId)
       .filter((entry) => entry.kind === 'blade')
@@ -965,6 +990,11 @@ export function compareBuilds(current: LoadoutChoice, saved: LoadoutChoice) {
   );
   return {
     weapons,
+    cores: (['blade', 'power'] as const).map((path) => ({
+      path,
+      before: current.cores?.[path],
+      after: saved.cores?.[path],
+    })),
     blade: [current.blade, saved.blade] as const,
     powers: [current.powers, saved.powers] as const,
   };

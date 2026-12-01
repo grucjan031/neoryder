@@ -1,4 +1,5 @@
 import { writeFile } from 'node:fs/promises';
+import { format } from 'prettier';
 import { createServer } from 'vite';
 
 const server = await createServer({
@@ -13,7 +14,9 @@ try {
   const results = generateBalance();
   await writeFile(
     'docs/balance.md',
-    renderReport(results, new Date().toISOString().slice(0, 10)),
+    await format(renderReport(results, new Date().toISOString().slice(0, 10)), {
+      parser: 'markdown',
+    }),
     'utf8',
   );
   for (const warning of new Set([

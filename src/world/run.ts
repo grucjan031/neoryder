@@ -88,6 +88,7 @@ export interface NewRunOptions {
 }
 
 export interface RoomExportState {
+  echoCharge?: number;
   hp?: number;
   energy?: number;
   /** Stan drużyny na wyjściu z pokoju. */
@@ -446,6 +447,11 @@ export class RunManager {
       this.currentState.hp = Math.max(0, roomState.hp);
     if (roomState?.energy !== undefined && Number.isFinite(roomState.energy))
       this.currentState.energy = Math.max(0, roomState.energy);
+    if (roomState) {
+      if (roomState.echoCharge)
+        this.currentState.echoCharge = roomState.echoCharge;
+      else delete this.currentState.echoCharge;
+    }
     if (roomState?.squad && this.currentState.squad)
       this.currentState.squad = roomState.squad.map((member) => ({
         ...member,

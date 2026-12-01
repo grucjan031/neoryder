@@ -9,6 +9,8 @@ import { tuning, createTuningGui } from './core/tuning';
 import { applyLookPreset } from './render/lookPresets';
 import type { GameContext } from './core/context';
 import { scenes } from './scenes';
+import { loadMetaManager } from './progression/metaSave';
+import { sceneCores } from './progression/coreEquipment';
 import { defaultCommands as commands } from './ui/debugCommands';
 import { createDebugConsole } from './ui/debugConsole';
 import { createSceneMenu } from './ui/sceneMenu';
@@ -358,6 +360,9 @@ async function main(): Promise<void> {
     camera,
     commands,
   };
+  const cores = sceneCores(ctx);
+  const savedEquipment = await loadMetaManager(createIndexedDbSaveStore());
+  cores.load(savedEquipment.loadout().cores);
   const resize = (): void => {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
@@ -496,6 +501,9 @@ async function main(): Promise<void> {
   const gui = debug ? createTuningGui() : undefined;
   if (stats) document.body.append(stats.dom);
   const builtinOff = [
+    commands.register('core', 'core <blade|power> <id|none>', (args) =>
+      cores.command(args),
+    ),
     commands.register('help', 'help', () => commands.help()),
     commands.register('seed', 'seed', () => seed),
     commands.register('reset', 'reset', () => {
@@ -584,19 +592,24 @@ async function main(): Promise<void> {
       tick: () => loop.tick,
       sceneId: () => scene.id,
       query: (name: string) =>
-        name === 'frameProfile'
-          ? profiler?.averages
-          : name === 'renderInfo'
-            ? renderInfo?.snapshot
-            : name === 'audioState'
-              ? audio.state
-              : name === 'lastSound'
-                ? audio.lastSound
-                : name === 'music'
-                  ? { state: director?.state, playing: music?.playing ?? null }
-                  : name === 'recentSounds'
-                    ? [...audio.recentSounds]
-                    : scene.query?.(name),
+        name === 'cores'
+          ? cores.selection
+          : name === 'frameProfile'
+            ? profiler?.averages
+            : name === 'renderInfo'
+              ? renderInfo?.snapshot
+              : name === 'audioState'
+                ? audio.state
+                : name === 'lastSound'
+                  ? audio.lastSound
+                  : name === 'music'
+                    ? {
+                        state: director?.state,
+                        playing: music?.playing ?? null,
+                      }
+                    : name === 'recentSounds'
+                      ? [...audio.recentSounds]
+                      : scene.query?.(name),
       command,
     });
   }

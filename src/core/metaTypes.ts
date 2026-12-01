@@ -18,6 +18,7 @@ export type HubStationId = (typeof HUB_STATION_IDS)[number];
 
 /** Ekwipunek złożony w warsztacie (ADR 0007 pkt 6); do pełnego `Loadout` dochodzi `id: 'custom'` i puste `tags`. */
 export interface LoadoutChoice {
+  cores?: { blade?: string; power?: string };
   blade: string;
   weapons: string[];
   powers: string[];
@@ -65,7 +66,7 @@ export interface MetaState {
   cores: number;
   /** Kupione węzły drzewek. */
   talents: string[];
-  /** `weapon:<id>` | `power:<id>` | `blade:<id>` | `slot:<id>` | `module:<id>`. */
+  /** `weapon:<id>` | `power:<id>` | `blade:<id>` | `slot:<id>` | `module:<id>` | `core:<id>`. */
   unlocks: string[];
   pendingExtractions: { runId: string; moduleIds: string[] }[];
   /** Ekwipunek wybrany w warsztacie. */

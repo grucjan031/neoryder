@@ -41,6 +41,10 @@ export class Hurtboxes {
     return this.byHandle.get(colliderHandle);
   }
 
+  values(): IterableIterator<Hurtbox> {
+    return this.byHandle.values();
+  }
+
   removeEntity(entity: EntityId): void {
     for (const [handle, box] of this.byHandle)
       if (box.entity === entity) this.byHandle.delete(handle);

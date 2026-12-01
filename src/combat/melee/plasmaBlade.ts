@@ -1,6 +1,8 @@
 import type { EntityId, EventBus, GameEvents, Team } from '../../core/events';
 import type { InputSnapshot } from '../../core/input';
 import type { Vec3 } from '../../core/math';
+import { length, sub, vec3 } from '../../core/math';
+import { homingMirror, slashWave } from '../../progression/coreDefinitions';
 import type { ResourcePool } from '../../core/resource';
 import type { Stats } from '../../core/stats';
 import type { Tuning } from '../../core/tuning';
@@ -51,12 +53,22 @@ export interface BladeDeps {
   /** Punkt oczu i kierunek patrzenia (do punktu trafienia i kierunku odrzutu). */
   aim(): { origin: Vec3; dir: Vec3 };
   /** Parowanie (#10): system pocisków do odbicia i pozycje strzelców (cel odbicia). */
-  projectiles?: Pick<ProjectileSystem, 'reflect'>;
+  projectiles?: Pick<ProjectileSystem, 'reflect'> &
+    Partial<Pick<ProjectileSystem, 'nearestEnemyInCone' | 'sweepRibbon'>>;
   positionOf?(id: EntityId): Vec3 | null;
 }
 
 /** Stan do animacji ostrza (render) i do testów. */
 export interface BladeView {
+  wave?: {
+    previous: Vec3;
+    position: Vec3;
+    dir: Vec3;
+    width: number;
+    previousRemainingM: number;
+    remainingM: number;
+    impactAgeS: number | null;
+  };
   /** Zegar gracza: efekty FPP starzeją się razem z ostrzem, także w slowmo/hitstopie. */
   animationTimeS?: number;
   /** Czysto wizualne cięcie wykończenia; nie otwiera hitboxa ani combo. */
@@ -89,6 +101,19 @@ export interface BladeView {
  * zadaje ciężki cios przebijający blok.
  */
 export class PlasmaBlade {
+  private core?: string;
+  private readonly wave: NonNullable<BladeView['wave']> = {
+    previous: vec3(),
+    position: vec3(),
+    dir: vec3(),
+    width: slashWave.width,
+    previousRemainingM: 0,
+    remainingM: 0,
+    impactAgeS: null,
+  };
+  private waveActive = false;
+  private waveCooldown = 0;
+  private readonly waveHits = new Set<EntityId>();
   private animationTimeS = 0;
   private executionS: number | null = null;
   private flight: NonNullable<BladeView['flight']> | null = null;
@@ -144,6 +169,14 @@ export class PlasmaBlade {
     return this.def;
   }
 
+  setCore(id: string | undefined): void {
+    if (this.core === id) return;
+    this.core = id;
+    this.waveActive = false;
+    this.waveCooldown = 0;
+    this.waveHits.clear();
+  }
+
   /** Zmiana wariantu ostrza (nowy run): czyści stan zamachu, bloku i rzutu. */
   setDefinition(def: BladeDefinition): void {
     this.reset();
@@ -156,6 +189,16 @@ export class PlasmaBlade {
     const recoveryS = Math.max(0, executeRecoveryS) * this.def.timeScale;
     return {
       animationTimeS: this.animationTimeS,
+      ...(this.waveActive
+        ? {
+            wave: {
+              ...this.wave,
+              previous: { ...this.wave.previous },
+              position: { ...this.wave.position },
+              dir: { ...this.wave.dir },
+            },
+          }
+        : {}),
       execution:
         this.executionS === null
           ? null
@@ -199,7 +242,7 @@ export class PlasmaBlade {
     if (!projectiles || hit.target !== this.deps.owner) return false;
     if (this.state !== 'blocking' || hit.team === this.deps.team) return false;
     if (this.blockAgeS * 1000 > m.parryWindowMs) return false;
-    const { dir } = this.deps.aim();
+    const { origin, dir } = this.deps.aim();
     // Pocisk musi nadlatywać z przodu: kąt między -kierunkiem lotu a patrzeniem ≤ parryArcDeg/2.
     const facing = -(hit.dir.x * dir.x + hit.dir.y * dir.y + hit.dir.z * dir.z);
     const arcDeg = this.def.parryArcDeg ?? m.parryArcDeg;
@@ -212,10 +255,25 @@ export class PlasmaBlade {
           z: shooter.z - hit.point.z,
         })
       : { x: -hit.dir.x, y: -hit.dir.y, z: -hit.dir.z };
-    projectiles.reflect(hit.projectile, this.deps.owner, this.deps.team, back, {
-      speedMult: m.parrySpeedMult,
-      damageMult: m.parryDamageMult,
-    });
+    const target =
+      this.core === homingMirror.id
+        ? projectiles.nearestEnemyInCone?.(
+            origin,
+            dir,
+            homingMirror.coneDegrees,
+          )
+        : null;
+    projectiles.reflect(
+      hit.projectile,
+      this.deps.owner,
+      this.deps.team,
+      target ? normalizeVec(sub(target, hit.point), back) : back,
+      {
+        speedMult: m.parrySpeedMult,
+        damageMult: m.parryDamageMult * (target ? homingMirror.damageScale : 1),
+        ...(target ? { explosionDamageMult: homingMirror.damageScale } : {}),
+      },
+    );
     this.bus.emit('parry_success', {
       defender: this.deps.owner,
       projectile: hit.projectile,
@@ -293,6 +351,7 @@ export class PlasmaBlade {
 
   step(dt: number, input: InputSnapshot): void {
     const m = this.tuning.melee;
+    this.stepWave(dt);
     if (dt > 0) {
       this.animationTimeS += dt;
       if (this.executionS !== null) {
@@ -454,6 +513,9 @@ export class PlasmaBlade {
 
   /** Stan początkowy (nowy run): bez zamachu, bloku, buforów i blokady gardy. */
   reset(): void {
+    this.waveActive = false;
+    this.waveCooldown = 0;
+    this.waveHits.clear();
     this.executionS = null;
     this.exitBlock();
     this.flight = null;
@@ -705,6 +767,26 @@ export class PlasmaBlade {
     );
     if (phase === 'active') {
       const strike = this.strike();
+      if (
+        this.state === 'heavy' &&
+        this.core === slashWave.id &&
+        this.waveCooldown <= 0
+      ) {
+        const { origin, dir } = this.deps.aim();
+        const wave = this.wave;
+        Object.assign(wave.previous, origin);
+        Object.assign(wave.position, origin);
+        const dirLength = length(dir);
+        const scale = dirLength > 1e-9 ? 1 / dirLength : 0;
+        wave.dir.x = dir.x * scale;
+        wave.dir.y = dir.y * scale;
+        wave.dir.z = dir.z * scale;
+        wave.previousRemainingM = wave.remainingM = slashWave.range;
+        wave.impactAgeS = null;
+        this.waveActive = true;
+        this.waveCooldown = slashWave.cooldown;
+        this.waveHits.clear();
+      }
       this.hitbox = new Hitbox({
         owner: this.deps.owner,
         team: this.deps.team,
@@ -728,6 +810,57 @@ export class PlasmaBlade {
       this.hitbox = null;
       this.beginPhase('recovery');
     } else this.endSwing();
+  }
+
+  private stepWave(dt: number): void {
+    if (dt > 0) this.waveCooldown = Math.max(0, this.waveCooldown - dt);
+    if (!this.waveActive) return;
+    const wave = this.wave;
+    Object.assign(wave.previous, wave.position);
+    wave.previousRemainingM = wave.remainingM;
+    if (dt <= 0) return;
+    if (wave.impactAgeS !== null) {
+      wave.impactAgeS += dt;
+      this.waveActive = wave.impactAgeS < this.tuning.vfx.hitFlashS;
+      return;
+    }
+    if (wave.remainingM <= 0) {
+      this.waveActive = false;
+      return;
+    }
+    const travel = Math.min(wave.remainingM, slashWave.speed * dt);
+    const sweep = this.deps.projectiles?.sweepRibbon?.(
+      wave.position,
+      wave.dir,
+      travel,
+      wave.width,
+      this.tuning.melee.throwThicknessM,
+    );
+    if (!sweep) {
+      this.waveActive = false;
+      return;
+    }
+    Object.assign(wave.position, sweep.end);
+    for (const box of sweep.hits) {
+      if (this.waveHits.has(box.entity)) continue;
+      this.waveHits.add(box.entity);
+      this.deps.damage.deal(box.entity, {
+        source: this.deps.owner,
+        amount: this.def.heavy.damage * slashWave.damageScale * box.multiplier,
+        ...(box.headshot ? { headshot: true } : {}),
+        tags: [...this.def.tags, PIERCE_BLOCK_TAG],
+        point: this.deps.hurtboxPosition?.(box) ?? sweep.end,
+        dir: { ...wave.dir },
+      });
+    }
+    if (sweep.blocked) {
+      wave.remainingM -= Math.hypot(
+        wave.position.x - wave.previous.x,
+        wave.position.y - wave.previous.y,
+        wave.position.z - wave.previous.z,
+      );
+      wave.impactAgeS = 0;
+    } else wave.remainingM -= travel;
   }
 
   private endSwing(): void {

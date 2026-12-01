@@ -181,6 +181,32 @@ it('checkpoint zapisuje spotkania; śmierć przywraca pozycję, HP i cele, a res
   expect(resumed.scene.query('playerLook')).toMatchObject({ yawDeg: -90 });
 });
 
+it('checkpoint przywraca ładunek Echa po śmierci i po wznowieniu z dysku', async () => {
+  const store = createMemorySaveStore();
+  const meta = await loadMetaManagerStrict(store);
+  meta.debugUnlockAll();
+  meta.setLoadout({ ...meta.state.loadout, cores: { power: 'echo' } });
+  await saveMetaManager(store, meta);
+  const { scene, commands, bus } = await setup(store);
+  const charges: (number | null)[] = [];
+  bus.on('power_echo_charge', ({ charge }) => charges.push(charge));
+  const cast: InputSnapshot = { ...idle, pressed: new Set(['power']) };
+  scene.step(SIM_DT, cast);
+  expect(charges.at(-1)).toBe(1);
+  commands.execute('checkpoint po-maszcie-1');
+  await vi.waitFor(async () =>
+    expect((await store.loadMission!())?.echoCharge).toBe(1),
+  );
+  commands.execute('hurt 9999');
+  steps(scene, Math.ceil(tuning.level.respawnDelayS / SIM_DT) + 2);
+  expect(charges.at(-1)).toBe(1);
+  scene.dispose();
+  const resumed = await setup(store, true);
+  resumed.bus.on('power_echo_charge', ({ charge }) => charges.push(charge));
+  resumed.scene.step(SIM_DT, cast);
+  expect(charges.at(-1)).toBe(2);
+});
+
 it('zabójstwa gracza sumują się przez odrodzenie i wznowienie checkpointu', async () => {
   const { scene, commands, bus, store } = await setup();
   expect(commands.execute('spawn assaulter')).toBe('Utworzono: 1');

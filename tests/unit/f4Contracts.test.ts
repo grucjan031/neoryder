@@ -104,7 +104,9 @@ describe('dane meta F4 przechodzą schematy', () => {
 
   it('unlocks.json: wszystkie bronie, moce, ostrza i sloty poza startowymi', () => {
     const loaded = loadUnlockDefinitions(unlocksRaw);
-    expect(loaded.size).toBe(unlockDefinitions.size);
+    expect(
+      [...unlockDefinitions.keys()].filter((id) => !id.startsWith('core:')),
+    ).toEqual([...loaded.keys()]);
     const starter = new Set(progression.starter.unlocks);
     const expected = [
       ...[...weaponDefinitions.keys()].map((id) => `weapon:${id}`),

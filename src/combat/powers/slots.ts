@@ -1,11 +1,85 @@
 import type { InputSnapshot } from '../../core/input';
-import type { Power } from './power';
+import { echo, feedbackLoop } from '../../progression/coreDefinitions';
+import { PowerBase, type Power } from './power';
 
 export class PowerSlots {
   private readonly slots: readonly (Power | null)[];
+  private readonly corePowers: PowerBase[];
+  private core?: string;
+  private casts = 0;
+  private publishOnStep = false;
+  private readonly pending: { power: PowerBase; delay: number }[] = [];
 
   constructor(slots: readonly (Power | null)[]) {
     this.slots = slots.slice(0, 2);
+    this.corePowers = this.slots.filter(
+      (p): p is PowerBase => p instanceof PowerBase,
+    );
+  }
+
+  get echoCharge(): number | null {
+    if (this.core !== echo.id) return null;
+    return this.pending.length && !this.casts ? echo.casts : this.casts;
+  }
+
+  get storedEchoCharge(): number {
+    return this.casts;
+  }
+
+  restoreEchoCharge(charge: number): void {
+    if (this.core !== echo.id) return;
+    this.casts =
+      Number.isInteger(charge) && charge >= 0 && charge < echo.casts
+        ? charge
+        : 0;
+    this.emitCharge();
+  }
+
+  setCore(id: string | undefined): void {
+    if (this.core === id) return;
+    this.core = id;
+    this.publishOnStep = id === echo.id;
+    this.clearCharge();
+    const ctx = this.corePowers[0]?.coreContext;
+    if (!ctx) return;
+    ctx.energy.onPowerKill =
+      id === feedbackLoop.id
+        ? (powerId) => {
+            const source = this.corePowers.find(
+              (power) => power.def.id === powerId,
+            );
+            if (!source) return;
+            ctx.energy.add(source.def.cost * feedbackLoop.refund);
+            source.reduceCooldown(feedbackLoop.cooldownReduction);
+          }
+        : undefined;
+    for (const power of this.corePowers)
+      power.onCast =
+        id === echo.id
+          ? () => {
+              this.casts++;
+              if (this.casts === echo.casts) {
+                this.casts = 0;
+                this.pending.push({ power, delay: echo.delay });
+              }
+              this.emitCharge();
+            }
+          : undefined;
+  }
+
+  private emitCharge(): void {
+    const ctx = this.corePowers[0]?.coreContext;
+    ctx?.bus.emit('power_echo_charge', {
+      user: ctx.owner,
+      charge: this.echoCharge,
+      total: echo.casts,
+    });
+  }
+
+  private clearCharge(): void {
+    this.pending.length = 0;
+    this.casts = 0;
+    this.emitCharge();
   }
 
   get(slot: number): Power | null {
@@ -13,6 +87,17 @@ export class PowerSlots {
   }
 
   step(dt: number, input: InputSnapshot, worldDt?: number): void {
+    if (this.publishOnStep) {
+      this.publishOnStep = false;
+      this.emitCharge();
+    }
+    if (dt > 0) {
+      for (const pending of this.pending) pending.delay -= dt;
+      while (this.pending.length && this.pending[0]!.delay <= 1e-9) {
+        this.pending.shift()!.power.repeat(echo.strength);
+        this.emitCharge();
+      }
+    }
     for (const [slot, action] of (['power', 'power2'] as const).entries()) {
       const powerInput = {
         pressed: input.pressed.has(action),
@@ -26,6 +111,8 @@ export class PowerSlots {
   }
 
   interrupt(): void {
+    this.pending.length = 0;
+    if (this.core === echo.id) this.emitCharge();
     for (const power of this.slots) {
       if (power?.interrupt) power.interrupt();
       else power?.reset();
@@ -33,6 +120,7 @@ export class PowerSlots {
   }
 
   reset(): void {
+    if (this.core === echo.id) this.clearCharge();
     for (const power of this.slots) power?.reset();
   }
 }

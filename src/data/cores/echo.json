@@ -1,0 +1,10 @@
+{
+  "id": "echo",
+  "path": "power",
+  "name": "Echo",
+  "description": "Co trzecie użycie mocy wywołuje darmowe powtórzenie z połową siły.",
+  "casts": 3,
+  "delay": 0.5,
+  "strength": 0.5,
+  "cost": { "data": 240, "cores": 6 }
+}
