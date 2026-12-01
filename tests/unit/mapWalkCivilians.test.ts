@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
-import { Scene, SkinnedMesh } from 'three';
+import { Scene, SkinnedMesh, Vector3 } from 'three';
+import type { RagdollPose } from '../../src/civilians/ragdoll';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { expect, it, vi } from 'vitest';
 import type { CivilianSnapshot } from '../../src/civilians/civilian';
@@ -31,7 +32,8 @@ it('spacer po klinice wyświetla personel i symuluje cywili przy zatrzymanych fa
   const commands = new CommandRegistry();
   const three = new Scene();
   const walk = new MapWalkScene();
-  const people = () => walk.query('civilians') as CivilianSnapshot[];
+  const people = () =>
+    walk.query('civilians') as (CivilianSnapshot & { ragdoll?: RagdollPose })[];
   const idle = {
     held: new Set<never>(),
     released: new Set<never>(),
@@ -74,6 +76,35 @@ it('spacer po klinice wyświetla personel i symuluje cywili przy zatrzymanych fa
     commands.execute('civilian kill');
     walk.step(SIM_DT, idle);
     expect(people().some((c) => c.state === 'dead' && c.deathS > 0)).toBe(true);
+    for (let i = 0; i < 10; i++) walk.step(SIM_DT, idle);
+    const pose = people().find((c) => c.state === 'dead')!.ragdoll!;
+    const alpha = 0.35;
+    walk.render(alpha, SIM_DT);
+    const matches: boolean[] = [];
+    three.traverseVisible((node) => {
+      if (!(node instanceof SkinnedMesh) || !node.name.startsWith('top_coat'))
+        return;
+      matches.push(
+        [
+          ['DEF-hips', 0],
+          ['DEF-head', 1],
+          ['DEF-forearmR', 5],
+          ['DEF-shinL', 7],
+        ].every(([name, index]) => {
+          const n = Number(index);
+          const target = new Vector3()
+            .copy(pose.previous[n]!.position)
+            .lerp(pose.current[n]!.position, alpha);
+          return (
+            node.skeleton
+              .getBoneByName(String(name))!
+              .getWorldPosition(new Vector3())
+              .distanceTo(target) < 0.001
+          );
+        }),
+      );
+    });
+    expect(matches).toContain(true);
     expect(walk.query('enemies')).toBe(0);
   } finally {
     walk.dispose();

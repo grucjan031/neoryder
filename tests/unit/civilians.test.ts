@@ -24,7 +24,8 @@ import {
 import { buildFloorNavigation } from '../../src/allies/squadPresenter';
 import { loadRoom, roomSchema } from '../../src/world/roomSchema';
 import { createScientistTest } from '../../src/scenes/scientistTest';
-import { CivilianView } from '../../src/render/civilianView';
+import { RagdollTest } from '../../src/scenes/ragdollTest';
+import type { RagdollPose } from '../../src/civilians/ragdoll';
 import type { CivilianSnapshot } from '../../src/civilians/civilian';
 import type { Vec3 } from '../../src/core/math';
 import { CommandRegistry } from '../../src/ui/debugCommands';
@@ -164,12 +165,12 @@ describe('cywile — dane i zachowanie', () => {
     expect(JSON.parse(JSON.stringify(snapshot))).toEqual(snapshot);
   });
 
-  it('po śmierci zachowuje ciało i kierunek trafienia, a widok kończy upadek', () => {
+  it('po śmierci zachowuje stan, kierunek trafienia i fazę klipu', () => {
     const { civilian, health } = simulated();
     health.set(0);
     expect(civilian.kill(v(3, 4))).toBe(true);
     expect(civilian.kill(v(-1, 0))).toBe(false);
-    const view = new CivilianView(def, 0, tuning);
+    const motion = structuredClone(civilian.motion);
     for (let i = 0; i < 600; i++) civilian.step(SIM_DT, v(0, 1));
     expect(civilian.snapshot()).toMatchObject({
       state: 'dead',
@@ -178,16 +179,7 @@ describe('cywile — dane i zachowanie', () => {
       fallDirection: v(0.6, 0.8),
       deathS: params.fallDurationS,
     });
-    view.render(civilian, 1, SIM_DT);
-    const pivot = view.root.children[0]!;
-    expect(pivot.position.y).toBeCloseTo(params.corpseHeightM);
-    const position = pivot.position.clone(),
-      rotation = pivot.quaternion.clone();
-    view.render(civilian, 1, 5);
-    expect(pivot.position.equals(position)).toBe(true);
-    expect(pivot.quaternion.equals(rotation)).toBe(true);
-    expect(view.root.children).toHaveLength(1);
-    view.dispose();
+    expect(civilian.motion).toEqual(motion);
   });
 });
 
@@ -238,6 +230,45 @@ async function population() {
 }
 
 describe('cywile — integracja fizyki i pokoju', () => {
+  it('ragdoll-test obsługuje trafienie kierunkowe i pozostawia ciało w pokoju', async () => {
+    const scene = new RagdollTest(false),
+      commands = new CommandRegistry();
+    try {
+      await scene.init(
+        {
+          bus: new EventBus(),
+          rng: new Rng('stairs'),
+          tuning: structuredClone(tuning),
+          commands,
+          debug: false,
+          loop: new GameLoop({ step() {}, render() {} }),
+        },
+        new ThreeScene(),
+      );
+      const people = () =>
+        scene.query('civilians') as (CivilianSnapshot & {
+          ragdoll?: RagdollPose;
+        })[];
+      expect(people()).toHaveLength(4);
+      commands.execute('civilian kill 1 0 0 -3');
+      expect(people().every((p) => p.hp > 0)).toBe(true);
+      expect(commands.execute('civilian kill 1 0 0 22')).toContain('Trafiono');
+      const idle = {
+        held: new Set<never>(),
+        pressed: new Set<never>(),
+        released: new Set<never>(),
+        lookDelta: { x: 0, y: 0 },
+      };
+      for (let i = 0; i < 420; i++) scene.step(SIM_DT, idle);
+      const dead = people().filter((p) => p.state === 'dead');
+      expect(dead).toHaveLength(1);
+      expect(dead[0]!.ragdoll?.frozen).toBe(true);
+      expect(commands.execute('civilian status')).toContain('dead');
+      expect(scene.query('enemies')).toBe(0);
+    } finally {
+      scene.dispose();
+    }
+  });
   it('hurtbox przyjmuje rzeczywisty pocisk, zapytanie ostrza i Pchnięcie gracza', async () => {
     const p = await population();
     const projectiles = new ProjectileSystem(

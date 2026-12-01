@@ -18,6 +18,7 @@ export const CollisionGroup = {
   PlayerProjectile: 8,
   EnemyProjectile: 16,
   Debris: 32,
+  Corpse: 64,
 } as const;
 export function interactionGroups(member: number, filter: number): number {
   return (member << 16) | filter;
