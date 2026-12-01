@@ -48,6 +48,8 @@ export interface MetaRunRecord {
 }
 
 export interface MetaState {
+  /** W starszych stanach pole jest pominięte. */
+  savedBuilds?: { id: number; name: string; loadout: LoadoutChoice }[];
   campaign: { completed: string[]; pendingDebrief: string | null };
   /** Łączne doświadczenie; poziom wynika z krzywej w danych. */
   xp: number;

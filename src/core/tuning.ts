@@ -1,6 +1,13 @@
 import GUI from 'lil-gui';
 
 export const tuning = {
+  range: {
+    windowS: 5,
+    minSpanS: 0.5,
+    peakMinSpanS: 2,
+    hitFlashS: 0.14,
+    regenDelayS: 3,
+  },
   civilians: {
     bodyHeightM: 1.75,
     crouchHeightM: 1,

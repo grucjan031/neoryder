@@ -1984,6 +1984,7 @@ Komenda `hub chatter <id>` wymusza rozmowę; `query('hubChatter')` zwraca `line`
 interface HubScreenActions {
   close(): void;
   openArena?(): void;  // tylko 'arena'
+  openRange?(): void;  // tylko 'arena'; brak akcji ukrywa przycisk Strzelnica
 }
 interface HubScreens {  // wstrzykiwane do HubScene (opcja `screens`)
   show(station: HubStationId, actions: HubScreenActions): void;
@@ -2873,3 +2874,11 @@ Premia `allObjectives` wymaga wykonania wszystkich celów z `objectives` przed p
 Windę z `open` prowadzi misja, a `rails` wskazuje boki z barierką. `speedMS` oznacza metry na sekundę. Podłoga pozostaje kinematycznym ciałem kabiny. Sterownik `MissionLift` przyjmuje czas symulacji i oddaje wysokość stóp pasażerów. Zatrzymanie napędu zachowuje postęp. `lift:progress { id, percent }` zgłasza osiągnięcie progu desantu jeden raz, także gdy kabina po zerwaniu ponownie mija tę wysokość. `lift:snap { id }` i odpowiadający mu sygnał radiowy `lift:w3:snap` oznaczają początek opadania platformy.
 
 Opcjonalny argument `wind` w kroku pokoju i gracza przekazuje poziome składowe prędkości `x` i `z` w m/s oraz mnożnik `groundFraction` dla ruchu po ziemi. Skok i dash korzystają z pełnej prędkości wiatru. Przesunięcie korzysta z czasu gracza po hitstopie. Otwarta winda wskazuje kodownik i górny przystanek przez `objectives.code` i `objectives.ride`. Premia `liftIntegrity.lifts` wymienia platformy. Pola `towerSnipers.encounter` i `until` wskazują spotkanie i cel rozliczający premię. Opcjonalne `waitForExitRadio` opóźnia podsumowanie do zakończenia ostatniej karty radia, najdłużej o `tuning.missions.exitRadioMaxWaitS` (12 s), żeby zaległa kolejka nie blokowała końca misji. Pole `displayPanels[].gain` skaluje jasność emisji.
+
+## Ekwipunek warsztatu i strzelnicy
+
+`MetaManager.missionEquipment()` zwraca startowe wyposażenie nowej misji i strzelnicy. Obejmuje loadout, talenty, początkowe implanty oraz poziom zagrożenia. Nowa misja zaczyna z pustą listą implantów.
+
+Warsztat adresuje trzy sloty numerami 1–3. `MetaManager.saveBuild(slot, name)` zapisuje kopię wyboru, `applyBuild(slot)` zwraca listę brakujących odblokowań (pusta oznacza powodzenie), a `deleteBuild(slot)` zwalnia slot. Zapis na dysk wykonuje host warsztatu.
+
+`RangeMeter.record(tS, amount, flags)` przyjmuje dodatnie obrażenia i czas symulacji w sekundach, w kolejności trafień. `snapshot(tS)` podaje DPS z okna (tS − N, tS], najwyższy DPS od resetu, sumę obrażeń, liczbę trafień, udziały krytyków i punktów słabych oraz czas od pierwszego trafienia. `reset()` rozpoczyna nową serię. `ttkTable(dps, enemyIds)` zwraca w kolejności wejściowej wiersze z identyfikatorem wroga i czasem w sekundach.

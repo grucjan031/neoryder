@@ -54,6 +54,17 @@ export const metaStateSchema: z.ZodType<MetaState> = z
       )
       .default([]),
     loadout: loadoutChoiceSchema,
+    savedBuilds: z
+      .array(
+        z.object({
+          id: z.number().int().min(1).max(3),
+          name: z.string().trim().min(1),
+          loadout: loadoutChoiceSchema,
+        }),
+      )
+      .max(3)
+      .refine((rows) => new Set(rows.map((row) => row.id)).size === rows.length)
+      .default([]),
     threat: z.object({ max: count, selected: count }),
     stats: z.object({
       runs: count,

@@ -45,7 +45,10 @@ import type { PlayerState } from '../player/playerController';
 import type { MetaManager } from '../progression/meta';
 import { loadMetaManager, saveMetaManager } from '../progression/metaSave';
 import { CityDressing } from '../render/city/dressing';
-import { HideoutAmbience, hideoutAmbience } from '../render/city/hideoutAmbience';
+import {
+  HideoutAmbience,
+  hideoutAmbience,
+} from '../render/city/hideoutAmbience';
 import {
   addBlockVisual,
   blockCollider,
@@ -712,6 +715,7 @@ export class HubScene implements Scene {
       ...(station === 'arena'
         ? {
             openArena: () => this.go({ scene: 'arena' }),
+            openRange: () => this.go({ scene: 'range' }),
             openArenaMutators: () => this.go({ scene: 'arena-mutators' }),
             openDailyChallenge: () => this.go({ daily: '1' }),
             openEndless: () => this.go({ scene: 'endless' }),

@@ -981,10 +981,7 @@ export class MissionScene implements Scene {
         elapsedS: 0,
         kills: 0,
         completed: false,
-        loadout: meta.loadout(),
-        talents: [...meta.state.talents],
-        implants: [],
-        threatLevel: meta.state.threat.selected,
+        ...meta.missionEquipment(),
       };
     }
     if (this.disposed) return;

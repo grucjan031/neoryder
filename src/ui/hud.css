@@ -1,4 +1,4 @@
-﻿@font-face {
+@font-face {
   font-family: Rajdhani;
   src: url('/assets/fonts/Rajdhani-Medium.ttf') format('truetype');
   font-style: normal;
@@ -1481,5 +1481,104 @@
   70% {
     opacity: 1;
     transform: translateX(-50%);
+  }
+}
+
+.range-meter {
+  box-sizing: border-box;
+  position: fixed;
+  top: max(52px, 8vh);
+  left: clamp(8px, 2vw, 32px);
+  width: min(280px, 43vw);
+  pointer-events: none;
+  padding: 12px 16px;
+  color: var(--c-text);
+  background: var(--c-panel);
+  border: 1px solid var(--c-line);
+  border-left: 2px solid var(--c-accent);
+  font:
+    600 14px/1.17 Rajdhani,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.range-meter header {
+  color: var(--c-accent);
+  font-size: 11px;
+}
+.range-meter__score {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  padding-block: 4px;
+}
+.range-meter__score b:first-of-type {
+  font-size: 2.4em;
+  line-height: 1;
+  color: var(--c-warm);
+}
+.range-meter__score span:last-of-type {
+  margin-left: auto;
+}
+.range-meter__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 14px;
+  padding-block: 6px;
+  border-block: 1px solid var(--c-line);
+}
+.range-meter__grid div {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+}
+.range-meter :is(span, th, footer) {
+  color: var(--c-text-muted);
+}
+.range-meter table {
+  border-collapse: collapse;
+  width: 100%;
+}
+.range-meter :is(caption, h3) {
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  color: var(--c-accent);
+  font-size: 11px;
+  margin: 8px 0 3px;
+}
+.range-meter th {
+  text-align: left;
+  font-weight: 500;
+}
+.range-meter td {
+  text-align: right;
+}
+.range-meter footer {
+  border-top: 1px solid var(--c-line);
+  margin-top: 7px;
+  padding-top: 6px;
+}
+@media (max-width: 600px) {
+  .range-meter {
+    font-size: 11px;
+    padding: 6px 8px;
+  }
+  .range-meter__grid {
+    gap: 2px 6px;
+  }
+  .range-meter__grid div {
+    display: grid;
+  }
+  .range-meter__score {
+    flex-wrap: wrap;
+  }
+}
+@media (max-height: 520px) {
+  .range-meter {
+    top: 4px;
+    max-height: 58vh;
+    overflow: auto;
+    pointer-events: auto;
+    font-size: 12px;
   }
 }

@@ -195,6 +195,7 @@ export class MetaManager {
     rules: MetaRules = defaultMetaRules,
   ) {
     this.current = structuredClone(state);
+    this.current.savedBuilds ??= [];
     this.events = events;
     this.rules = rules;
     for (const id of this.current.achievements.unlocked)
@@ -321,6 +322,15 @@ export class MetaManager {
       tags: [],
       skins: { ...this.current.loadout.skins },
       modules: sanitizeModules(weapons, modules),
+    };
+  }
+
+  missionEquipment() {
+    return {
+      loadout: this.loadout(),
+      talents: [...this.current.talents],
+      implants: [] as string[],
+      threatLevel: this.current.threat.selected,
     };
   }
 
@@ -517,6 +527,53 @@ export class MetaManager {
     if (id.startsWith('module:')) this.removeUnlockedModulesFromOffers();
     this.events?.emit('unlock_purchased', { id });
     this.grantFlag(ACHIEVEMENT_IDS.firstPurchase);
+  }
+
+  saveBuild(slot: number, name: string): void {
+    name = name.trim();
+    if (!name || !Number.isInteger(slot) || slot < 1 || slot > 3)
+      throw new Error(workshopLabels.builds.invalid);
+    this.deleteBuild(slot);
+    this.current.savedBuilds!.push({
+      id: slot,
+      name,
+      loadout: structuredClone(this.current.loadout),
+    });
+  }
+
+  applyBuild(slot: number): string[] {
+    const saved = this.current.savedBuilds?.find((row) => row.id === slot);
+    if (!saved) throw new Error(workshopLabels.builds.empty);
+    const choice = saved.loadout;
+    const required = [
+      `blade:${choice.blade}`,
+      ...choice.weapons.map((id) => `weapon:${id}`),
+      ...choice.powers.map((id) => `power:${id}`),
+      ...choice.weapons.slice(1).map((_, i) => `slot:weapon${i + 2}`),
+      ...choice.powers.slice(1).map((_, i) => `slot:power${i + 2}`),
+      ...Object.values(choice.skins).map((id) => `skin:${id}`),
+      ...Object.values(choice.modules)
+        .flat()
+        .map((id) => `module:${id}`),
+    ];
+    const missing = [...new Set(required.filter((id) => !this.isUnlocked(id)))];
+    for (const [weapon, ids] of Object.entries(choice.modules)) {
+      for (const id of ids) {
+        const def = moduleDefinitions.get(id);
+        if (
+          (!def || !moduleFitsWeapon(def, weapon)) &&
+          !missing.includes(`module:${id}`)
+        )
+          missing.push(`module:${id}`);
+      }
+    }
+    if (!missing.length) this.setLoadout(choice);
+    return missing;
+  }
+
+  deleteBuild(slot: number): void {
+    this.current.savedBuilds =
+      this.current.savedBuilds?.filter((row) => row.id !== slot) ?? [];
   }
 
   setLoadout(choice: LoadoutChoiceInput): void {

@@ -18,6 +18,7 @@ export type SceneFactory = () => Scene;
 export type SceneLoader = () => Promise<SceneFactory>;
 // Każda scena to osobny import(): menu i ekran ładowania nie pobierają kodu scen, Rapiera ani danych pokoi.
 export const scenes: Record<string, SceneLoader> = {
+  range: () => import('./range').then((m) => () => new m.RangeScene()),
   'reactor-test': () =>
     import('./reactorTest').then((m) => () => new m.ReactorTest()),
   'scientist-test': () =>

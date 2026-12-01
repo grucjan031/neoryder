@@ -92,3 +92,7 @@ w `unlocks.json`; koszt w Danych, droższe także w Rdzeniach, opcjonalnie `minL
 ## Skiny
 
 Pięć skinów ma cenę w `unlocks.json` i korzysta z `buyUnlock`. Jedenaście jest nagrodami naszywek. Profil przechowuje posiadanie jako `skin:<id>`, a wybór osobno dla każdej broni w `loadout.skins`. Usunięcie wpisu przywraca fabryczne materiały. Migawka runu i punkt kontrolny misji zachowują wybór z początku próby. Schematy przyjmują brak mapy jako `{}` w zapisach v7.
+
+## Buildy w warsztacie
+
+Zakładka „Buildy” przechowuje trzy nazwane zestawy ekwipunku. Każdy obejmuje ostrze, kolejność broni i mocy, moduły oraz skiny. Porównanie czyta sloty w kolejności wyposażenia i uwzględnia statystyki broni po założeniu modułów. Założenie zestawu wymaga wszystkich zapisanych odblokowań. Starsza meta otwiera się z pustymi slotami.

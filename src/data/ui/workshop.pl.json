@@ -1,4 +1,16 @@
 {
+  "builds": {
+    "title": "Buildy",
+    "slot": "Slot {slot}",
+    "save": "Zapisz bieżący",
+    "apply": "Załóż",
+    "remove": "Usuń",
+    "compare": "Porównaj",
+    "comparison": "Bieżący → zapisany",
+    "missing": "Brakujące elementy",
+    "invalid": "Wybierz slot od 1 do 3 i podaj nazwę.",
+    "empty": "Pusty slot"
+  },
   "skins": {
     "title": "Skiny",
     "factory": "Fabryczny",
