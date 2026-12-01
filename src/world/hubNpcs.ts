@@ -49,6 +49,8 @@ const reactionLinesSchema = z
 /** Teksty rozmów (`src/data/hub/npcs.pl.json`). */
 export const npcTextsSchema = z.object({
   talkPrompt: z.string().min(1),
+  /** Nazwa nadawcy radiowego → NPC, przy którym stoi odbiornik. */
+  radioVoices: z.record(z.string().min(1), z.string().min(1)).optional(),
   conversations: z.array(npcConversationSchema).optional(),
   npcs: z.array(
     z.object({
@@ -90,7 +92,10 @@ export function loadNpcTexts(
       throw new Error(`Powtórzona rozmowa: ${conversation.id}.`);
     ids.add(conversation.id);
     for (const id of conversation.npcs)
-      if (npcs && !npcs.some((npc) => npc.id === id))
+      if (
+        npcs &&
+        !npcs.some((npc) => npc.id === (texts.radioVoices?.[id] ?? id))
+      )
         throw new Error(`Nieznany NPC w rozmowie ${conversation.id}: ${id}.`);
   }
   return npcs ? { ...texts, residents: npcs } : texts;
@@ -115,6 +120,12 @@ export function npcRootPosition(
   out.x = base.x;
   out.y = base.y;
   out.z = base.z;
+  if (npc.bedRest) {
+    const halfLength = (NPC_STANDING_HEIGHT_M * (npc.scale ?? 1)) / 2;
+    out.x += halfLength * Math.sin(yaw);
+    out.z += halfLength * Math.cos(yaw);
+    return out;
+  }
   if (!isSeated(npc) || !npc.seat) return out;
   const { heightM, offset } = npc.seat;
   const scale = npc.scale ?? 1;
@@ -124,7 +135,10 @@ export function npcRootPosition(
   return out;
 }
 
-export function npcHeight(npc: Pick<HubNpcDef, 'animation' | 'scale'>): number {
+export function npcHeight(
+  npc: Pick<HubNpcDef, 'animation' | 'scale' | 'bedRest'>,
+): number {
+  if (npc.bedRest) return NPC_RADIUS_M * 2 * (npc.scale ?? 1);
   return (
     (isSeated(npc) ? NPC_SEATED_HEIGHT_M : NPC_STANDING_HEIGHT_M) *
     (npc.scale ?? 1)
@@ -409,6 +423,7 @@ export class NpcRuntime {
     lookAt?: Vec3 | null,
     playerOnLevel = true,
   ): void {
+    if (this.def.bedRest) return;
     this.stepIdleVariety(dt, talking || speaking);
     Object.assign(this.previousPosition, this.position);
     this.previousBodyYaw = this.look.bodyYaw;
@@ -487,6 +502,7 @@ export class NpcRuntime {
   }
 
   animation(speaking: boolean): NpcAnimation {
+    if (this.def.bedRest) return 'Idle_Loop';
     const base = this.def.route
       ? this.route.moving
         ? (this.def.route.moveAnimation ?? 'Walk_Loop')

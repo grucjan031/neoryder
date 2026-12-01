@@ -36,6 +36,39 @@ const openHub = async (page: Page, extra = '') => {
   await waitSimSteps(page, 5);
 };
 
+test('rozmowę przy wagonie po Bracie zastępuje rozmowa o Archiwum', async ({
+  page,
+}) => {
+  await openHub(page);
+  for (const [missions, id] of [
+    ['m09-brat', 'druzyna_m09'],
+    ['m09-brat m10-archiwum', 'druzyna_m10'],
+  ] as const) {
+    await command(page, 'hub campaign ' + missions);
+    await page.waitForURL(
+      (url) =>
+        url.searchParams.get('campaign') === missions.replaceAll(' ', ','),
+      { timeout: LOAD_TIMEOUT },
+    );
+    await page.waitForFunction(
+      () => window.__neoryder?.sceneId() === 'hub',
+      null,
+      { timeout: LOAD_TIMEOUT },
+    );
+    await waitSimSteps(page, 5);
+    await command(page, 'hub tp -9 -5.3 60 0');
+    await expect(page.locator('.hub-chatter')).toBeVisible({
+      timeout: LOAD_TIMEOUT,
+    });
+    await expect(page.locator('.hub-chatter')).toHaveAttribute(
+      'data-conversation',
+      id,
+      { timeout: LOAD_TIMEOUT },
+    );
+  }
+  expect(await command(page, 'hub chatter druzyna_m09')).toContain('Użycie');
+});
+
 test('hub: świeży zapis prowadzi do Tablicy misji i chowa przewodnik przy nakładkach', async ({
   page,
 }) => {

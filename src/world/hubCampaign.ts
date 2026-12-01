@@ -42,13 +42,17 @@ function presentGuests(
   const ids = new Set(
     residents.filter((n) => campaignVisible(n, completed)).map((n) => n.id),
   );
-  return guests.filter(
-    (g) =>
-      campaignVisible(g, completed) &&
-      campaignVisible(g.npc, completed) &&
-      ids.has(g.host) &&
-      !ids.has(g.npc.id),
-  );
+  // Komenda debug przyjmuje również nieciągły postęp. Wtedy wybieramy najpóźniejszy pobyt gościa.
+  const present = new Map<string, (typeof guests)[number]>();
+  for (const guest of guests)
+    if (
+      campaignVisible(guest, completed) &&
+      campaignVisible(guest.npc, completed) &&
+      ids.has(guest.host) &&
+      !ids.has(guest.npc.id)
+    )
+      present.set(guest.npc.id, guest);
+  return [...present.values()];
 }
 
 /** Pozycja NPC wg postępu: ostatni pasujący wariant `campaignPositions` wygrywa. */
@@ -76,6 +80,8 @@ export function applyHubCampaign(
   ): T[] | undefined =>
     list?.filter((item) => campaignVisible(item, completed));
   const result: HubLayout = { ...layout };
+  if (layout.campaignFurniture)
+    result.campaignFurniture = visible(layout.campaignFurniture);
   if (layout.lights)
     result.lights = visible(layout.lights)?.map((light) => {
       if (!light.until) return light;
@@ -133,6 +139,7 @@ export function collectCampaignMissionIds(
     if (item.after !== undefined) ids.push(item.after);
     if (item.until !== undefined) ids.push(item.until);
   };
+  layout.campaignFurniture?.forEach(gate);
   layout.lights?.forEach(gate);
   layout.fires?.forEach(gate);
   layout.setPieces?.forEach(gate);

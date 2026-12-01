@@ -429,9 +429,18 @@ export class HubScene implements Scene {
     if (this.screensOption === undefined) this.warmth = new HubWarmth();
 
     this.buildNpcs();
+    const speakerPositions = new Map(
+      this.npcStates.map((state) => [state.def.id, state.position]),
+    );
+    for (const [voice, host] of Object.entries(
+      this.npcTexts.radioVoices ?? {},
+    )) {
+      const position = speakerPositions.get(host);
+      if (position) speakerPositions.set(voice, position);
+    }
     this.chatter = new HubChatter(
       this.npcTexts.conversations ?? [],
-      new Map(this.npcStates.map((state) => [state.def.id, state.position])),
+      speakerPositions,
       ctx.tuning.hub,
       ctx.bus,
     );
@@ -540,8 +549,11 @@ export class HubScene implements Scene {
     models.name = 'static-models';
     staticWorld.add(blocks, models);
     const ceilings = ceilingGroup(this.root, this.layout.blocks);
+    const solids = this.layout.blocks.concat(
+      this.layout.campaignFurniture ?? [],
+    );
     await Promise.all(
-      this.layout.blocks.map(
+      solids.map(
         async ({
           size,
           position,

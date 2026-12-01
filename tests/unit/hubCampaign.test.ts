@@ -14,6 +14,7 @@ import {
 import { loadNpcTexts, NpcDialogue } from '../../src/world/hubNpcs';
 import { hubLayoutSchema, loadHubLayout } from '../../src/world/hubSchema';
 import { missionDefinitions } from '../../src/world/missions';
+import { auditMap } from '../../src/world/mapAudit';
 import { lifeLayout, lifeTexts } from '../fixtures/hubLife';
 
 const M1 = 'm01-maszty';
@@ -36,7 +37,11 @@ it('przywraca ogień i światło Tomasza, wyłącza awaryjną lampę, pokazuje e
     const finished = progress.has('m20-cisza');
     for (const c of dialogue.conversations ?? [])
       for (const line of c.lines)
-        expect(hub.npcs!.some((n) => n.id === line.npc)).toBe(true);
+        expect(
+          hub.npcs!.some(
+            (n) => n.id === (dialogue.radioVoices?.[line.npc] ?? line.npc),
+          ),
+        ).toBe(true);
     const barrel = hub.lights!.filter(
       (l) =>
         l.position.x === -10 && l.position.z === 21.5 && l.position.y === 1.6,
@@ -84,7 +89,11 @@ it('po Pionie rozmowy prowadzą tylko obecni NPC, a Ida siedzi na peronie', () =
   }
   for (const c of dialogue.conversations ?? [])
     for (const line of c.lines)
-      expect(active.some((n) => n.id === line.npc)).toBe(true);
+      expect(
+        active.some(
+          (n) => n.id === (dialogue.radioVoices?.[line.npc] ?? line.npc),
+        ),
+      ).toBe(true);
   expect(active.find((n) => n.id === 'ida')?.animation).toBe(
     'Sitting_Idle_Loop',
   );
@@ -150,27 +159,86 @@ it('id misji w polach kampanii istnieją w danych misji', () => {
   );
 });
 
-it('dane kryjówki mają wpisy dla misji dema i odejścia Tomasza po M14', () => {
-  const ids = new Set(collectCampaignMissionIds(layout, texts));
-  expect([...ids].sort()).toEqual(
-    [
-      M1,
-      M3,
-      M6,
-      M14,
-      'm15-kamienna',
-      M16,
-      'm17-przerwa-w-dostawie',
-      M18,
-      'm19-pion',
-      'm20-cisza',
-    ].sort(),
+it('każda ukończona misja daje widoczny ślad i jedną aktualną rozmowę drużyny', () => {
+  const missions = [...missionDefinitions.values()].sort(
+    (a, b) => a.number - b.number,
   );
+  const completed = new Set<string>();
+  for (const [i, mission] of missions.entries()) {
+    completed.add(mission.id);
+    const hub = applyHubCampaign(layout, completed);
+    const spatial = [
+      hub.campaignFurniture,
+      hub.decor,
+      hub.neonTexts,
+      hub.panels,
+      hub.lights,
+      hub.setPieces,
+      hub.fires,
+    ];
+    expect(
+      spatial.some((list) => list?.some((item) => item.after === mission.id)),
+      mission.id,
+    ).toBe(true);
+    const team = applyCampaignTexts(texts, completed).conversations!.filter(
+      (c) => c.id.startsWith('druzyna_'),
+    );
+    expect(team, mission.id).toHaveLength(1);
+    expect(team[0]!.after).toBe(mission.id);
+    expect(team[0]!.until).toBe(missions[i + 1]?.id);
+    expect(team[0]!.lines.length).toBeGreaterThanOrEqual(3);
+    expect(team[0]!.lines.length).toBeLessThanOrEqual(6);
+    expect(team[0]!.npcs.includes('Nadia (radio)')).toBe(mission.number >= 2);
+  }
+});
+
+it('audytuje wyposażenie M13 razem z koliderami stacji i usuwa je po ewakuacji', () => {
+  const progress = new Set(['m04-ladunek-klasy-k', 'm13-kamerton']);
+  const active = applyHubCampaign(layout, progress);
+  const furniture = active.campaignFurniture!;
+  expect(
+    furniture.filter((item) => item.model === 'met_bunk_bed'),
+  ).toHaveLength(2);
+  expect(furniture.some((item) => item.visible === false)).toBe(true);
+  const findings = auditMap(
+    { ...hideoutData, blocks: [...hideoutData.blocks, ...furniture] },
+    { full: true },
+  );
+  expect(findings.filter((f) => f.severity === 'error')).toEqual([]);
+  progress.add('m15-kamienna');
+  expect(applyHubCampaign(layout, progress).campaignFurniture).toHaveLength(0);
+});
+
+it('mieszkańcy reagują na powrót z misji dema', () => {
   const react = (mission: string): number =>
     texts.npcs.filter((npc) => npc.reactions?.afterMission?.[mission]).length;
   expect(react(M1)).toBeGreaterThanOrEqual(4);
   expect(react(M3)).toBeGreaterThanOrEqual(3);
   expect(react(M6)).toBeGreaterThanOrEqual(5);
+});
+
+it('goście zmieniają miejsce, a nieciągły postęp debug nie powiela postaci', () => {
+  const progress = new Set([
+    'm04-ladunek-klasy-k',
+    'm08-kwarantanna',
+    'm09-brat',
+  ]);
+  const guests = (id: string) =>
+    applyHubCampaign(layout, progress).npcs!.filter((npc) => npc.id === id);
+  expect(guests('ida')).toHaveLength(1);
+  expect(guests('tymon')).toHaveLength(1);
+  progress.add('m13-kamerton');
+  expect(guests('ocalala')).toHaveLength(1);
+  progress.add('m15-kamienna');
+  expect(guests('tymon')).toHaveLength(0);
+  expect(guests('ocalala')).toHaveLength(0);
+  progress.delete('m15-kamienna');
+  progress.add(M18);
+  expect(guests('tymon')).toHaveLength(1);
+  expect(guests('tymon')[0]?.animation).toBe('Sitting_Idle_Loop');
+  expect(
+    applyCampaignTexts(texts, progress).npcs.filter((n) => n.id === 'tymon'),
+  ).toHaveLength(1);
 });
 
 it('otoczenie: elementy pojawiają się dopiero po misji', () => {
@@ -363,7 +431,7 @@ it('po każdym etapie kampanii rozmowy prowadzą tylko obecni NPC', () => {
       .conversations ?? [])
       for (const id of conversation.npcs)
         expect(
-          present.has(id),
+          present.has(texts.radioVoices?.[id] ?? id),
           `${conversation.id}: ${id} po ${ids[n - 1] ?? 'starcie'}`,
         ).toBe(true);
   }

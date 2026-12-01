@@ -230,6 +230,8 @@ export const hubNpcSchema = z
     id: z.string().regex(/^[a-z0-9_]+$/),
     position: z.object({ x: finite, y: finite.optional(), z: finite }),
     rotationDeg: finite,
+    /** Pacjent na odchylonym oparciu łóżka zabiegowego. */
+    bedRest: z.boolean().optional(),
     scale: finite.min(0.55).max(1.15).optional(),
     look: z
       .object({
@@ -408,6 +410,10 @@ export const hubLayoutSchema = z
     name: z.string().min(1),
     playerSpawn: vec3Schema,
     blocks: z.array(hubBlockSchema),
+    /** Ruchome wyposażenie pobytu. M15 współdzieli ze stacją stałą geometrię blocks. */
+    campaignFurniture: z
+      .array(hubBlockSchema.extend(campaignGateFields))
+      .optional(),
     stations: z.array(hubStationSchema).min(1),
     panels: z.array(hubPanelSchema).optional(),
     neonTexts: z.array(hubNeonTextSchema).optional(),
