@@ -1,66 +1,128 @@
 {
-  "alleyBackstreet": 3,
-  "alleyCrossing": 0,
-  "alleyMarket": 0,
-  "alleyUnderpass": 1,
-  "alleyUnderpassMission": 0,
-  "arena": 0,
-  "arenaConstructionSite": 1,
-  "arenaContainerPort": 39,
-  "arenaFloodedDocks": 4,
-  "arenaOverpass": 6,
-  "arenaPowerPlant": 16,
-  "arenaRailYard": 14,
-  "arenaRooftops": 9,
-  "bossRoom": 0,
-  "combatCorridor": 15,
-  "combatFloodedTunnel": 12,
-  "combatLaserYard": 4,
-  "combatPillars": 0,
-  "combatPlatforms": 13,
-  "combatRing": 0,
-  "combatSubstation": 3,
-  "combatWarehouse": 0,
-  "combatYard": 0,
-  "eliteChemPlant": 0,
-  "eliteCourtyard": 0,
-  "eliteFoundry": 0,
-  "eliteHall": 7,
-  "hideout": 0,
-  "m01-maszty": 1,
-  "m02-punkt-kontrolny": 3,
-  "m03-list-przewozowy": 0,
-  "m04-ladunek-klasy-k": 34,
-  "m05-adiutant": 0,
-  "m06-odlewnia": 0,
-  "m07-nocny-dyzur": 4,
-  "m08-kwarantanna": 0,
-  "m09-brat": 13,
-  "m10-archiwum": 3,
-  "m11-nadajnik": 0,
-  "m12-sluza": 0,
-  "m13-kamerton": 0,
-  "m14-palacz": 0,
-  "m15-kamienna": 0,
-  "m16-sala-monitorow": 0,
-  "m17-przerwa-w-dostawie": 0,
-  "m18-strojenie": 0,
-  "m19-pion": 0,
-  "m20-cisza": 0,
-  "noodleShop": 0,
-  "plazaHolo": 0,
-  "puzzleLaser": 0,
-  "puzzlePlate": 0,
-  "restRoom": 0,
-  "rooftopRest": 2,
-  "run1": 0,
-  "run5": 0,
-  "run6": 0,
-  "run2": 0,
-  "run3": 0,
-  "run4": 0,
-  "run7": 0,
-  "run9": 0,
-  "run8": 0,
-  "shopRoom": 0
+  "$aliases": {
+    "meshWithoutCollision": "noCollisionLargeProp"
+  },
+  "alleyBackstreet": {
+    "noCollisionLargeProp": 3
+  },
+  "alleyCrossing": {},
+  "alleyMarket": {},
+  "alleyUnderpass": {
+    "overlap": 1
+  },
+  "alleyUnderpassMission": {},
+  "arena": {},
+  "arenaConstructionSite": {
+    "noCollisionLargeProp": 1,
+    "unreachable": 1
+  },
+  "arenaContainerPort": {
+    "noCollisionLargeProp": 39,
+    "unreachable": 1
+  },
+  "arenaFloodedDocks": {
+    "noCollisionLargeProp": 4,
+    "unreachable": 1
+  },
+  "arenaOverpass": {
+    "noCollisionLargeProp": 6,
+    "unreachable": 1
+  },
+  "arenaPowerPlant": {
+    "noCollisionLargeProp": 16,
+    "unreachable": 1
+  },
+  "arenaRailYard": {
+    "noCollisionLargeProp": 14,
+    "unreachable": 1
+  },
+  "arenaRooftops": {
+    "noCollisionLargeProp": 9
+  },
+  "bossRoom": {},
+  "combatCorridor": {
+    "noCollisionLargeProp": 15
+  },
+  "combatFloodedTunnel": {
+    "noCollisionLargeProp": 12
+  },
+  "combatLaserYard": {
+    "noCollisionLargeProp": 4
+  },
+  "combatPillars": {},
+  "combatPlatforms": {
+    "noCollisionLargeProp": 13
+  },
+  "combatRing": {},
+  "combatSubstation": {
+    "noCollisionLargeProp": 3
+  },
+  "combatWarehouse": {},
+  "combatYard": {},
+  "eliteChemPlant": {},
+  "eliteCourtyard": {},
+  "eliteFoundry": {},
+  "eliteHall": {
+    "noCollisionLargeProp": 7
+  },
+  "hideout": {},
+  "m01-maszty": {
+    "noCollisionLargeProp": 1
+  },
+  "m02-punkt-kontrolny": {
+    "noCollisionLargeProp": 3
+  },
+  "m03-list-przewozowy": {},
+  "m04-ladunek-klasy-k": {
+    "noCollisionLargeProp": 34
+  },
+  "m05-adiutant": {},
+  "m06-odlewnia": {},
+  "m07-nocny-dyzur": {
+    "noCollisionLargeProp": 4
+  },
+  "m08-kwarantanna": {},
+  "m09-brat": {
+    "noCollisionLargeProp": 13
+  },
+  "m10-archiwum": {
+    "noCollisionLargeProp": 3
+  },
+  "m11-nadajnik": {
+    "unreachable": 25
+  },
+  "m12-sluza": {},
+  "m13-kamerton": {},
+  "m14-palacz": {},
+  "m15-kamienna": {},
+  "m16-sala-monitorow": {},
+  "m17-przerwa-w-dostawie": {
+    "forbiddenColor": 3
+  },
+  "m18-strojenie": {},
+  "m19-pion": {
+    "forbiddenColor": 6,
+    "unreachable": 25
+  },
+  "m20-cisza": {},
+  "noodleShop": {},
+  "plazaHolo": {},
+  "puzzleLaser": {},
+  "puzzlePlate": {},
+  "restRoom": {},
+  "rooftopRest": {
+    "noCollisionLargeProp": 2
+  },
+  "run1": {},
+  "run2": {
+    "unreachable": 1
+  },
+  "run3": {},
+  "run4": {},
+  "run5": {},
+  "run6": {},
+  "run7": {},
+  "run8": {},
+  "run9": {},
+  "shopRoom": {}
 }

@@ -1,0 +1,4165 @@
+{
+  "alleyBackstreet": {
+    "hash": "2ebf372ae7313f5b5ddceedf2ef4cbbb9f157550b17826e51e98f9e2aa4d5fe6",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 84,
+    "errors": {
+      "noCollisionLargeProp": 3
+    }
+  },
+  "alleyCrossing": {
+    "hash": "f1ef695a0c02dfd7b4a3e9cf4dd8724a163d39fcebc51bea198a5f3e7f7d7d00",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 100,
+    "errors": {}
+  },
+  "alleyMarket": {
+    "hash": "df84a52142b2adcaecf3cba26d42dbb221a7ba5d25a35953fa355cf0eb1cf10c",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 113,
+    "errors": {}
+  },
+  "alleyUnderpass": {
+    "hash": "1a4f3b525bdf52aeae613cf0caa6b3eec6040f07c69fca0c92073d41152d48cd",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 65,
+    "errors": {
+      "overlap": 1
+    }
+  },
+  "alleyUnderpassMission": {
+    "hash": "f78fc3d77809ac6a761ba7e805d501b600d58e61ae6b9fb6bb6a0358b4c0397f",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 24,
+    "errors": {}
+  },
+  "arena": {
+    "hash": "41901f8696d3e6cb2b41daaa5caa5cb0d5e297aae5fe28e2bd128acebc63cf08",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 1,
+    "errors": {}
+  },
+  "arenaConstructionSite": {
+    "hash": "9682afe7838f5704d4598098ec049104e0c63a8e051a4ca3e40789d280467527",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 197,
+    "errors": {
+      "noCollisionLargeProp": 1,
+      "unreachable": 1
+    }
+  },
+  "arenaContainerPort": {
+    "hash": "30b170c62ed1c701180aaa13e0e13b1b2c30448a7f9a5649cbcb0ed4f475122e",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 277,
+    "errors": {
+      "noCollisionLargeProp": 39,
+      "unreachable": 1
+    }
+  },
+  "arenaFloodedDocks": {
+    "hash": "8cc24972e17035a1c86ead7358aab4ee586e3cf39037c25cfeacdff242a0668d",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 117,
+    "errors": {
+      "noCollisionLargeProp": 4,
+      "unreachable": 1
+    }
+  },
+  "arenaOverpass": {
+    "hash": "3ad2f6e8ee6bcbb10c1bcf0b988bbb4001fe30d8fd36fac109eafbc0cd30a3ac",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 536,
+    "errors": {
+      "noCollisionLargeProp": 6,
+      "unreachable": 1
+    }
+  },
+  "arenaPowerPlant": {
+    "hash": "39af8f23348e665fa370c8f03b23fb539596c25d2f87ba56c9c05c7fa87e8936",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 208,
+    "errors": {
+      "noCollisionLargeProp": 16,
+      "unreachable": 1
+    }
+  },
+  "arenaRailYard": {
+    "hash": "6d816f31bebded07fd9276436c078364aa1f3f36cbc44f1ff6b413d9c4019a47",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 408,
+    "errors": {
+      "noCollisionLargeProp": 14,
+      "unreachable": 1
+    }
+  },
+  "arenaRooftops": {
+    "hash": "fe3255c7b6661264aca972b8f37ea0520395c7880efdf38d52e0604b67c7dd5e",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 476,
+    "errors": {
+      "noCollisionLargeProp": 9
+    }
+  },
+  "bossRoom": {
+    "hash": "ccf01038f0db9b4fef884523d85ec309131210aea28e5e3c97017a1431ed7f2f",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 10,
+    "errors": {}
+  },
+  "combatCorridor": {
+    "hash": "5765452ee36f4f5ff40fd5b5699b4cdeb6ce96a8f9352ae7cc1562cd52b1c21a",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 91,
+    "errors": {
+      "noCollisionLargeProp": 15
+    }
+  },
+  "combatFloodedTunnel": {
+    "hash": "6bd9c6ad0857a9346bb1b116f81442adc79cefbd7a911458cc73b08cf2f7d643",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 68,
+    "errors": {
+      "noCollisionLargeProp": 12
+    }
+  },
+  "combatLaserYard": {
+    "hash": "34ff5da300ccfa3215e0c2f1d2d1f4c46d9d88d13999ce1f372faed0a4f13c60",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 109,
+    "errors": {
+      "noCollisionLargeProp": 4
+    }
+  },
+  "combatPillars": {
+    "hash": "1f62bfe2bfaa4c6c76908038d2535e3be052c3356851f3d4d4057f9d2b6e9072",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 107,
+    "errors": {}
+  },
+  "combatPlatforms": {
+    "hash": "d3e4cd85727713ba84b86f418c70f0f5df148a215edfd0cf40f54f2ec6ea0c86",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 103,
+    "errors": {
+      "noCollisionLargeProp": 13
+    }
+  },
+  "combatRing": {
+    "hash": "45c0669e8e6e67cc40cb5701074340989b4370e3b9be6de37b229496cf298e15",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 20,
+    "errors": {}
+  },
+  "combatSubstation": {
+    "hash": "2a7ebaf121bf33427ae5f1e172ca3dba0b9ebb139763051fcfc132d1ac6d31ca",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 132,
+    "errors": {
+      "noCollisionLargeProp": 3
+    }
+  },
+  "combatWarehouse": {
+    "hash": "42465d09f854006c95e0bf000d0017114fc4a7c79c7a6280de51b6281855f4c4",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 122,
+    "errors": {}
+  },
+  "combatYard": {
+    "hash": "bb2e42037a8d843500b681c26ce79c7848558e5e443e792606044a633e5dac19",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 93,
+    "errors": {}
+  },
+  "eliteChemPlant": {
+    "hash": "237ac9bca382a095e2665b4ca137d6dff1edcc2f8ac128f7f05040dc003be970",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 153,
+    "errors": {}
+  },
+  "eliteCourtyard": {
+    "hash": "060dc1c8255e7d42c57892b4197c6682f43a09905f3030797f5ecfe07378537a",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 136,
+    "errors": {}
+  },
+  "eliteFoundry": {
+    "hash": "5f0fe0edece209f81757c7fdea2dc022dc64cce75d9ba1d906ac84f3f66468ba",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 146,
+    "errors": {}
+  },
+  "eliteHall": {
+    "hash": "619a5b455fd6fd0ee6ee0899d4543a3e356c9d32371677ac61908e57135dc472",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 155,
+    "errors": {
+      "noCollisionLargeProp": 7
+    }
+  },
+  "hideout": {
+    "hash": "ff400ccc9e492dc6df452898d10a7c85860c64556974056ecf7cedac75f6f746",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 83,
+    "errors": {}
+  },
+  "m01-maszty": {
+    "hash": "fbe49a9a1618ceadea31c3d09647b9d18638c188258de7c6a6c21894715aeee6",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 80,
+    "errors": {
+      "noCollisionLargeProp": 1
+    }
+  },
+  "m02-punkt-kontrolny": {
+    "hash": "30e1853be4cf5c0152573125e80e534266653b068d651a5795554fe654599a70",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 55,
+    "errors": {
+      "noCollisionLargeProp": 3
+    }
+  },
+  "m03-list-przewozowy": {
+    "hash": "a06de9aa602630fc2a63d46ebd4db0be9e703294313f40787e4b0a6fe86e2bf7",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 87,
+    "errors": {}
+  },
+  "m04-ladunek-klasy-k": {
+    "hash": "5431dfd7277815f9b35d59d71df5330f183f873b741ca5846fc54070aba4c905",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 147,
+    "errors": {
+      "noCollisionLargeProp": 34
+    }
+  },
+  "m05-adiutant": {
+    "hash": "b2ca4d13cb5d490ca40e335cac76c0dc26e8f7ce7f9169747eb4c782b4f3cacd",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 93,
+    "errors": {}
+  },
+  "m06-odlewnia": {
+    "hash": "2e039040af116028d7d029e9a94a271095109fd876644f95e9be7a6baa26607e",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 66,
+    "errors": {}
+  },
+  "m07-nocny-dyzur": {
+    "hash": "92cdb619c460a4e849ae612392e9e7e4cac24a0cb6977eec400acff5933c57fa",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 233,
+    "errors": {
+      "noCollisionLargeProp": 4
+    }
+  },
+  "m08-kwarantanna": {
+    "hash": "2951013cff6c99a519e285cd4be5398d19bd33d6077e7fe2c5f19c5460fe8eee",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 194,
+    "errors": {}
+  },
+  "m09-brat": {
+    "hash": "8c9204caa52f0f7957953f2bd864f403a5e72905fbc79a5f2b3a6b87c58866d7",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 77,
+    "errors": {
+      "noCollisionLargeProp": 13
+    }
+  },
+  "m10-archiwum": {
+    "hash": "4921478e9a28a0f1bcedd19a0916e4727ca8d0b701fa3bd8b5fafe10fa2a3f43",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 209,
+    "errors": {
+      "noCollisionLargeProp": 3
+    }
+  },
+  "m11-nadajnik": {
+    "hash": "3975715817f7071e1c10555519f67245682aab8c0da1533ea882fccfc400dd89",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 76,
+    "errors": {
+      "unreachable": 25
+    }
+  },
+  "m12-sluza": {
+    "hash": "12dae5e5598921e5c6d5c24eec205f426d674fc6727c5664e38ef4db83fb678c",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 149,
+    "errors": {}
+  },
+  "m13-kamerton": {
+    "hash": "4f6397e29a128917bf70b81b9ab574292fe0351e1462fbbc1a280a53b8e0b335",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 85,
+    "errors": {}
+  },
+  "m14-palacz": {
+    "hash": "a7c5d2ff00e5a45ea63a35b2158a8227a28e4b6dd6c80632148a827055402d9a",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 130,
+    "errors": {}
+  },
+  "m15-kamienna": {
+    "hash": "905ccbd4f4bf1bd7cf810df44d1805ce0d018c36ff260950a3db9f8e5225711f",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 65,
+    "errors": {}
+  },
+  "m16-sala-monitorow": {
+    "hash": "bd5e5db7dd5034d90b1e6e4ad375970ebb595d71e9fbe992a37f41321fbf1943",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 67,
+    "errors": {}
+  },
+  "m17-przerwa-w-dostawie": {
+    "hash": "25cd1409fb458857f1b7bfef4f9e24c9b4498ce2beafb877346be386858e7203",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 39,
+    "errors": {
+      "forbiddenColor": 3
+    }
+  },
+  "m18-strojenie": {
+    "hash": "9f7974b2ebd598ddb74e6cd19520a9b35f32cbd2c3f58806bf55d2564684f7f1",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 71,
+    "errors": {}
+  },
+  "m19-pion": {
+    "hash": "ec4f0fd006fcae3c840a2387968b468a27253b5d39c2000229303b352802a2e3",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 39,
+    "errors": {
+      "forbiddenColor": 6,
+      "unreachable": 25
+    }
+  },
+  "m20-cisza": {
+    "hash": "c03485669c946a2425363b5aa3a9d3177370efc32a4b1c58713027561905452d",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 39,
+    "errors": {}
+  },
+  "noodleShop": {
+    "hash": "fa0b305dfd662fe5558a149f5ee26bd146a3c911a2ace80caa2f53f5d50236eb",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 8,
+    "errors": {}
+  },
+  "plazaHolo": {
+    "hash": "ec5cd1141c8da123046a109dc1046d2c21a962858758d7db1d1d924f0c547b20",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 227,
+    "errors": {}
+  },
+  "puzzleLaser": {
+    "hash": "4e11a688635fd007d15e197c03c7084e0d510aec33e98d12d7d04937348fbb77",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 7,
+    "errors": {}
+  },
+  "puzzlePlate": {
+    "hash": "63d48afbea3bb36dbefc501f060ec3309ea5a969c36764ee1336aa3e3d441d8f",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 7,
+    "errors": {}
+  },
+  "restRoom": {
+    "hash": "c74b265cffca9183689442322b5f99282a68dd03476cc3f0e440600db59ce179",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 6,
+    "errors": {}
+  },
+  "rooftopRest": {
+    "hash": "07b7248c19ec96a4e0ca7893cd2f5fc865297c5fa8c3ca2e55495dd02883ea30",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 24,
+    "errors": {
+      "noCollisionLargeProp": 2
+    }
+  },
+  "run1": {
+    "hash": "e1e507b636fb4871a5cf0200497b20180f0ee5a8c52cfc42718dd63be3c53506",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 120,
+    "errors": {}
+  },
+  "run2": {
+    "hash": "ecfcb4ddc7fdf93b7201ddb485e40c5cc8f6a8b9bbc0de18cb4b8dc43d1a4ba2",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 218,
+    "errors": {
+      "unreachable": 1
+    }
+  },
+  "run3": {
+    "hash": "70400913a16304a2b89b3a41092338f214700d64b20da955dd552841a5f88e7e",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 125,
+    "errors": {}
+  },
+  "run4": {
+    "hash": "603fb53658f266fc2a7458a9ea99f03af59c4469bdf18794963ae4fc7bd216bd",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 170,
+    "errors": {}
+  },
+  "run5": {
+    "hash": "8db72b259e8ef6405d4f81d8aa3b460d630db9b4bb938c26178036faac03901c",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 72,
+    "errors": {}
+  },
+  "run6": {
+    "hash": "c98cf964d59852341f8579d3650727f14b6fb75683645ffadce660bfd05130cb",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 150,
+    "errors": {}
+  },
+  "run7": {
+    "hash": "36d443219e98fd605d399469bc9f6260bede24e01f95f910ae5beb0bb8bea121",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 237,
+    "errors": {}
+  },
+  "run8": {
+    "hash": "21b4c1a74266c8053aab1b615f5c538daf08446b059f2b38b388fd98f5436f8c",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 325,
+    "errors": {}
+  },
+  "run9": {
+    "hash": "19a0e13a93efe819fbe0dc8781c9a1a63a892a7edd918c72e352607d3d18f222",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 66,
+    "errors": {}
+  },
+  "shopRoom": {
+    "hash": "c41355194215f49db392931474fbc80e9e57d275c89fdc40d3f58c08dd38a790",
+    "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
+    "type": "map",
+    "status": "audit-ok",
+    "findings": 9,
+    "errors": {}
+  },
+  "model/beam.glb": {
+    "hash": "90a4f7bc9217dbf67fc3f8ae4c8e73455507a82428e26bc241f162cf3f2fe515",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 4,
+    "errors": {}
+  },
+  "model/blade_staff.glb": {
+    "hash": "49e727f843b1fa8058701d1ac369cc26abd8cbab7858faf1457d1e242b7e52a5",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 2,
+    "errors": {}
+  },
+  "model/blade_twin.glb": {
+    "hash": "24e921b7565c65252869a0fde743ddfb889bb98fc913c94bb8d92961b829a95b",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 1,
+    "errors": {}
+  },
+  "model/blaster.glb": {
+    "hash": "298506b479cf4bd1ab97e8665eb11b8c568fdae43895915ff541f42166cd384d",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 3,
+    "errors": {}
+  },
+  "model/city/build_hoarding_fence.glb": {
+    "hash": "1cc7a6f100c88699c6f76a27142fbe08912edcf017f85029d809732661d99765",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/build_mixer_truck.glb": {
+    "hash": "0c67948eb82cb250a8f96fa364edf9696b57aee99feda56880057f54b165ea46",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/build_pipe_stack.glb": {
+    "hash": "e43dfe4433ba925146017f2bbc62468a3effd7aef95659c0447b1a5c3938cf14",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/build_precast_stack.glb": {
+    "hash": "69227f16cce250339b181c7c2dc0d67f60a7f6bdd53f061dc01b00e439aa6cca",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/build_rebar_bundle.glb": {
+    "hash": "398c4ecbb437c3915dac5f37ad7df5625cf84fe1b5ac876e1d2dda5433a204cd",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/build_scaffold_bay.glb": {
+    "hash": "a4bb086062e4705eb3a0969efc24a91323a2bbd67f3f7d35a57fc95e5df2ddf4",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/build_site_office.glb": {
+    "hash": "387a2c982e8e89aee653c80b3c8772fdfbdedbb0e30bd5a33468c925b4db4161",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/build_site_office_stairs.glb": {
+    "hash": "19f4016cc18a4c4297d1ff8b67b33b74bd60e48e34b70eedbb33dc833c097b8e",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/build_tower_crane.glb": {
+    "hash": "5032eda5533ccc421012da352ac1b9fd30bce81605dd297dec99a1c3346bd6e6",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 2,
+    "errors": {}
+  },
+  "model/city/build_unfinished_column.glb": {
+    "hash": "393bfbbb7834281a8541b13d6b06701de7d253483fb222cbdf87d09c5274d023",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_calibration_chair.glb": {
+    "hash": "dbdd87c6118ee816e15e855c77d110929e957110f7f9ba3a9cc2185355119e1f",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 1,
+    "errors": {}
+  },
+  "model/city/bw_ceiling_panel.glb": {
+    "hash": "6f4e9602a4de0a525b9264503d53144950083a5dcd6d17ee15b71db96057da0a",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 1,
+    "errors": {}
+  },
+  "model/city/bw_curtain_wall_frame.glb": {
+    "hash": "52de94bcd2618ddb44c1466004d5e3d3bcfe4afef8e9912f55952a4bbd0e1ae8",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_door_portal.glb": {
+    "hash": "13112d8604807121bad3e4e43796878653bbf0852e56e39d7b607212c232be9e",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_elevator_cab.glb": {
+    "hash": "33b202fe5fc6e780c4786d506b114c3f2beb06fc8bdf4ff8f57e1b77eed5f23d",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_elevator_call_panel.glb": {
+    "hash": "bea335425010feb57103a1383aac3008ce597c90a79a6b2a334253ee63a8c929",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_elevator_shaft_door.glb": {
+    "hash": "23c2fff6591a1a75a6b8db35b2316c812cb68cb0061a994cb25320bb7c0c7d11",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_entry_scanner.glb": {
+    "hash": "fb4693b8201f5e0ab62e98a217f90926610942558a4981fb588b6c3b70c7824f",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_freight_lift_frame.glb": {
+    "hash": "986108f55ffbf6f408e044d66915077524dbf0ddcaa1561c7e4c0b78d6c9c3c0",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_glass_balustrade.glb": {
+    "hash": "61a1afebe83330fba254c10e6398bb7a5613270a3ab84f7e3a579779f80824f2",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_helix_sculpture.glb": {
+    "hash": "30fbe3e2540808d4462c1621afcdafe8daddfc6e4194ca1f5f2f166361ff18c1",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_implant_showcase.glb": {
+    "hash": "00f370704b44cf17b48c44e75fb75e096c1201a4fb8f7a5f9bef53de50e2a7f7",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_info_totem.glb": {
+    "hash": "3836909eefbafb6d426a36e4c0c9ce80ebcf4a1dac2007d342ab280cfc3bcb90",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_kamerton_cradle.glb": {
+    "hash": "97834b7c1f2fa17c4ea0f31c8edc95fce1367c13d7008428a1f6475a29beed44",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_lab_analyzer_bench.glb": {
+    "hash": "851136d1c7db99ebc36dd65742d6a8ec047cce91bca0401c67ba03b5716bb626",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_med_cart.glb": {
+    "hash": "bc9cfde5ff269da65d6a415b0c24b665ec759907f8b580155a1f8da6bdb65401",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_operating_table.glb": {
+    "hash": "cda52ef021e428c90b443feef5821a5266321602741c194f26f37af64b00dc68",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_pharmacy_dispenser.glb": {
+    "hash": "e92e84bb0ebb06f7d41a60c7ec63c43254ebdc2605124d3e9a5a41f823e9a554",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_planter_bio.glb": {
+    "hash": "cef043327e1dfd00b0b78f81528d3dc8c1fc07128567c22002b99d5062f400ed",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_reception_counter.glb": {
+    "hash": "1bb77bb3082f3812a004a599d97b0109f872028a887d7fb5e267d0aebe98c737",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_regen_pod.glb": {
+    "hash": "585471b59d956d0a780ef727018192f03ca9ad89290bb73e5a6bab2c24b6a8bb",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_regen_pod_open.glb": {
+    "hash": "d60ed33da55a469f778f06deaa19b422462d0ead6a76664e4a22a37696167503",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_resonance_scanner.glb": {
+    "hash": "c2a9603f0c828ba7dd3a98432658245149615ce8af06b578f924fb7fba77dc54",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_sample_fridge.glb": {
+    "hash": "40a5c2d23723283c3026a57b617a70ff707b02537b35b25ad1bab7c39fc377ef",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_stn_bar_table.glb": {
+    "hash": "1128892aff5804853e99fa8ce3549374fc9bd4a0ca8a566e9afa2f86f47a69f2",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_stn_bench.glb": {
+    "hash": "bc7f9132b137657e51e508955cc6463087c06e80af7898df547f4acd847ea04c",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_stn_departure_board.glb": {
+    "hash": "16442f6a28225d05f6a00cc5c4063403c0efd30aa5d232a129d5c4dda3c227b6",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_stn_hall_clock.glb": {
+    "hash": "6b18a5a4dc619db6210b59c56c7255cdc4a18a8ead1bb4025adeb5ba80e9a993",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_stn_handrail_set.glb": {
+    "hash": "229eb55f4dd51f9a4d01a807357b2195d2f476fd01e554ec52a86519ce324cab",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 1,
+    "errors": {}
+  },
+  "model/city/bw_stn_info_totem.glb": {
+    "hash": "ea0142fe34443e031b7024af9e1384d2e9a1093aeefec59cf26f43e9c9041cbb",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_stn_kiosk.glb": {
+    "hash": "25714a6aa30b3b7c57db4e188adaba280c22fbac1cfd115c462b63d24ff5f65b",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_stn_locker_wall.glb": {
+    "hash": "c314afd73d047234ac3f8f771186b9058a9cc9d19d651cdf21f0bdee0d2e39c7",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 1,
+    "errors": {}
+  },
+  "model/city/bw_stn_lost_found_shelf.glb": {
+    "hash": "a6ba05377341bf59039e8dc935a70b370995b9648dadb1185225ce47247860b6",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_stn_luggage_cart.glb": {
+    "hash": "431529f3a6ba99c03bc089aff7aa1d302956b8f8f5ae00b6e7f11c2c02891106",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_stn_milk_bar_counter.glb": {
+    "hash": "f88285055a40dc54532b272ebd9b2a383119987cd99f47c289cdbab0b0615bee",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_stn_pendant_lamp.glb": {
+    "hash": "0da35e93d731f37d8876d67b7b09f71f176eb020ca91fde8e2a3c78fb80590e7",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_stn_pendant_lamp_amber.glb": {
+    "hash": "8d529e6d943c10808e64e8812c5aa145d96e125760c268471d382f34db8695b2",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_stn_platform_bench.glb": {
+    "hash": "909380f885ea78dd447993bb36b9e789e4c17a4f63a1517f3c19001ce00c9fe8",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_stn_platform_pylon.glb": {
+    "hash": "0718690e2e5370b7732824d869577756db2ba2b3e20a76d94cb77706171c10a8",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_stn_queue_post_set.glb": {
+    "hash": "93306b1d002b9ea16fb1e20cd442a083add8a50c3c70edfe3a075114d9c172bc",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 1,
+    "errors": {}
+  },
+  "model/city/bw_stn_scanner_arch.glb": {
+    "hash": "44db1ffbe7f2e526b991c2b09cf9ddd74cb0b48577ee2acf226726a39e6d04ce",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_stn_screening_booth.glb": {
+    "hash": "8b0d77aedc5be8debe47f1831a829850802b0364a491c6788853f0fefa20d684",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_stn_seat_row.glb": {
+    "hash": "226ea2c6ac4f854538386bba14a580ad8f5d88ef874ba78b46c8843be22169c2",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_stn_sleep_pods.glb": {
+    "hash": "4201c8117932ddd42a188b06f9a9b43c44322da60c3c853c55a89aa506bccd61",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_stn_suitcase_pile.glb": {
+    "hash": "ad031dd2f46afdb0b586fb093d7582dd6b02d2434fb589ae6bfa55f434f1522b",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_stn_ticket_gate.glb": {
+    "hash": "a2cda435737fbcb5a0d5cd054f65e0ce9b649f555e07984cbafbcd33edfa0e63",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_stn_ticket_machine.glb": {
+    "hash": "905dc46cfeac01420d10d11ceefa9564a8aa2fccab6a380d40f17c35660658a6",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_stn_ticket_window.glb": {
+    "hash": "87a3447ebafc9a89ff7d51e68007ffca68bd3fc4b3f4a3d8249f321867bd9606",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_stn_vending.glb": {
+    "hash": "80fc1cf08dd9ab7b000c03224078e12bb112aa50bf283261e7c26725e8cfc48d",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_stn_waiting_seats.glb": {
+    "hash": "1a1c6595faa4544db1a23658c711ca69068ad376d561c22b8dbdedf59be54fed",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_stn_wet_floor_set.glb": {
+    "hash": "a68acc2a39ff2bd716bdbc7a318bed47b546df91f3f9e8721ccde42b27ba30aa",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 1,
+    "errors": {}
+  },
+  "model/city/bw_surgical_robot.glb": {
+    "hash": "9f058b8fb9b42eeb3ace41b4903d12b1a75fdea8484326395c4244dae3cb3be6",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_targ_cold_door.glb": {
+    "hash": "f9a1b6c5d3a12db83d69e46c639ee2ec66dc629cc848cdde5e2c5a3b82c2287c",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_targ_crate_stack.glb": {
+    "hash": "63c8ba22e1fbccb7a868419454d71f4c315d82c988bae77ce43f342855886207",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_targ_curtain_screen.glb": {
+    "hash": "6291a3d47b738ebbd7f00f8711df631e403444dfdf88b26b3a787baaca244d52",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 1,
+    "errors": {}
+  },
+  "model/city/bw_targ_drawer_wall.glb": {
+    "hash": "13bacb6928ec97a95e4f33cb382ae7c9559a438dec5c1cf83f9c1b577c9a5aec",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_targ_fish_table.glb": {
+    "hash": "589b620af4199e1d196758b9249af6274b64ba0bad35df22e6b0aeac92bcbf15",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_targ_gate.glb": {
+    "hash": "f947df4e58c0a461ab9f9813bbd2624623731b148a861b0353f454d7ffc47f5e",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_targ_hanging_rack.glb": {
+    "hash": "02ab60ac3790268dae1210115e7770352bc8eed33e8405aa0005b2cafadfc5c0",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 1,
+    "errors": {}
+  },
+  "model/city/bw_targ_implant_chair.glb": {
+    "hash": "5617d2e18d38985c2fbda8052da997462c0ca313e6d1009d6e1647dd60850e38",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_targ_neon_totem.glb": {
+    "hash": "b5047f07e18bf338f3c6f878febc361945d7d69e9e5fed2d980028c875d357ce",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_targ_noodle_cart.glb": {
+    "hash": "914cc19aabb04db0cb3e448f74091b5c870fa55fbe020fb140381b9072fa55f8",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_targ_paper_lantern.glb": {
+    "hash": "9f96dde7c405e897f9022dde81d9e006110b6f6cc0e9bdae053907fe1737d539",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_targ_paper_lantern_amber.glb": {
+    "hash": "31dbf49d95ea7344b15111584f84de23e94e2a7c711968045527385eaccc998d",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_targ_parts_stall.glb": {
+    "hash": "08b89b1e6c015cd0adce703c907ca292d35e959aa3f4be6a18f8b5b9edc637af",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_targ_shrine.glb": {
+    "hash": "c176b6e5c4374bfb627d3c720688a910cd53c3486585aa708b35d4c6805a3423",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_targ_stage.glb": {
+    "hash": "ab1db73b894a9b368c78c64e26326f2a63a1d034162150c88b1253fa8dd0b757",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_targ_stool_set.glb": {
+    "hash": "5d69130766fecf2d739201772750f3ed10db585381c7dd80f3fa6755eec2a322",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_targ_tarp_canopy.glb": {
+    "hash": "7a411c9228a545e54d7d90b8e59f5e1fb1335e36ddbb6860df32132d662b4871",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_targ_tea_counter.glb": {
+    "hash": "6bba8ea03d49493b6bafa8e22a185031b26ca7a207d366742bff3eed5695214b",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_targ_tea_table.glb": {
+    "hash": "2399b70f55db61d55fd444d0fe877b41e07f935242ebe3dfd25e05f4b9b5ff72",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_targ_wok_station.glb": {
+    "hash": "bc61246f2a05b03d7c830e47ef90662fd82ef80eeca99327835a894b7426ad62",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_treatment_bed.glb": {
+    "hash": "eee2081b24c9b32ea9f552369e03d9ba5979f1c783ae8fc3d200c7466047f3e1",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_treatment_screen.glb": {
+    "hash": "505ab60c25dc31c38a512466e6ab65771f771da67f093e1739ada546962d76cd",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/bw_waiting_seats.glb": {
+    "hash": "285c0e9399395a79315c33f81019716f3bb5281f6e762de55b9132e0c4e76246",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/city_ac_unit.glb": {
+    "hash": "0a46518a37886c2cb87fcb5079ea115e3053d864055071a165890aea139ff990",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/city_ad_screen.glb": {
+    "hash": "1006953de53ee35b47c9a201e592627908f41f9317c4b196aab1b780dc38ee7a",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/city_antenna.glb": {
+    "hash": "e5ccb097f83cd4e2b50db2dbeda229548086de5c73375df19906df0b35f0a3e5",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/city_awning.glb": {
+    "hash": "a2ad6af68c9e908b44d8f007a050e04aeb3363f5093873d18929c320a43781dd",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/city_barrier.glb": {
+    "hash": "22b09b336950ffbcdc04ba09905d3246e0d1286ea255dd8eb6fa4865b80a30d3",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/city_cable_span.glb": {
+    "hash": "0f419b56a40ed124ce534e343fce1aade7f08744822090ffb631da1638f038b5",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 2,
+    "errors": {}
+  },
+  "model/city/city_car.glb": {
+    "hash": "041a5497a7e01184ea9edca6f10cccfc21936f98f88655ade8dd9f69291fc816",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/city_crates.glb": {
+    "hash": "49385a91d56f126e1e7b9f92efeca8bcec7699bb3c96bbbf6b49fe25fe2073f5",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/city_door.glb": {
+    "hash": "877e96d539f65e0f7e45dd667f717d8ccb86ab7315f1d98e05d67e69762eef33",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/city_dumpster.glb": {
+    "hash": "ad6860e5b883aad8dc0b3ec1d43554065a2fa55e2e91153dc067a64b808d4a46",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/city_fire_escape.glb": {
+    "hash": "652fbc2f4d6db6da7c9f2ae631d48f59a28d7c01c48015037959f77b0809aacb",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/city_generator.glb": {
+    "hash": "2ce1ba181f13b1b5b65c7b8af9eba908ffb232888d6065133c147b6ef68ead86",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/city_highway_barrier.glb": {
+    "hash": "b07ad9831d29f19a9a7d2c22ab9e931d9591347a76bf19adf6e34416b2ecc454",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/city_highway_sign_gantry.glb": {
+    "hash": "d85f63190334524385b0c0b95036c6f7559af784ecf6ae150a25059f09c7329b",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/city_holo_projector.glb": {
+    "hash": "c9ea849ae6c0977c3e29743009c08d228b4b28d2de6beda6b49d8bce653f2ca1",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/city_kiosk.glb": {
+    "hash": "b7ce6490be36a25154a808d4a4f719047486d6a6e14fcc23644882737a0ac503",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/city_lantern_string.glb": {
+    "hash": "676935fd888e8af626cd0353743479d08329f5d3d694901f038d1756d36cddbf",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 1,
+    "errors": {}
+  },
+  "model/city/city_market_stall_canopy.glb": {
+    "hash": "2be05a36b695dd79a5a47261fd09480bd5d71abadbfab81bde1a9ca470061a7b",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/city_market_stall_canopy_violet.glb": {
+    "hash": "bdf986f5bf341a730dc94eff95f5b456770e0a1c189d374bbde693e3939f7f14",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/city_neon_sign_frame.glb": {
+    "hash": "cdfc0e2a4e9dac6f20fd3cbf43336f33c4cd867c80fe9a4c4363e561fdcde460",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/city_overpass_deck.glb": {
+    "hash": "473e714315d5cac7677eae49e6002e20ccb573e3cc096bcbcc58c7c92839693a",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/city_overpass_pillar.glb": {
+    "hash": "2dab816f954b2eb10661774160e6c05fe0e58e2be666937c6b3bd69f88d5dd28",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/city_pipe_run.glb": {
+    "hash": "fcf296ade48c5632013ee966394846f7e2cf126fb7a422b3e275415b6a790dae",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/city_roof_bridge.glb": {
+    "hash": "4ed703e42cf26dcbf6a94840a587dcae29dbc941d3f95cc4aa8b92bd5ae1bcbf",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/city_roof_hvac_unit.glb": {
+    "hash": "3714bf30e5bbf538c31947600b740404c48cc1edeaf8f4f280ca68d0f2b0eabc",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/city_roof_water_tank.glb": {
+    "hash": "5b5831bbd510b9ff55bebd8469fdc3cbe118189936f53d06cf144acd3b706a20",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/city_satellite_cluster.glb": {
+    "hash": "381945c63cdc3fed6a7907e9b847ceb1ce6122840555977e4eb18bc755896543",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/city_shutter.glb": {
+    "hash": "772bf1e2f0a2a66c4973daae26b0069f007eed72762dabaa9efcac4ac76f9067",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/city_sign_box.glb": {
+    "hash": "ae0cafe0612ad7b1b8ba345c98c68b4731ff473b079d8bd277e03434f570d7b9",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/city_smog_scrubber.glb": {
+    "hash": "b20883dade0efe3f1d79c045ea93f40f573487c79428ceee0504d9e0eea46be2",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/city_stall.glb": {
+    "hash": "fda9670b1262e75c3b9d3504ffd850f24df3fe8717221e4748d443607f18e024",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/city_street_lamp.glb": {
+    "hash": "150744f34c3c763f1e8c5c39564632d05943b9a42aea92a2e559c4dfcee50316",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/city_traffic_cone.glb": {
+    "hash": "760640a853be535a09306f00ef088fe84032458f7e1f2fae55c39713b7313289",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/city_trash_bags.glb": {
+    "hash": "b47d074536820d06d45433652373a3ae4b968dfffa95f900b7327a1c0f4a59ce",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/city_vending.glb": {
+    "hash": "f5df53e06641b98c0c4be31e18a9fecf3f0eadfbdcd1f76aad41601f50268175",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/city_vent_grate.glb": {
+    "hash": "e472ea3d8028248ea2a87b9f4ebf7a2b20c2a32971d2613abadd81429664d0f4",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/city_wrecked_car.glb": {
+    "hash": "316fa7f2dc41e628aaf934c928586be755fd1e9939eefbf6a58d87ce70faa872",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/dock_barge.glb": {
+    "hash": "c05dffa7a1ce9b445de8b781953402bd0f0df6f6569755264d8b72a7c2c0a383",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 1,
+    "errors": {}
+  },
+  "model/city/dock_half_sunken_car.glb": {
+    "hash": "57181bfd1923ea211c0d5c75c73e4f7b5a9b76956d8e694583aa235e889e6d87",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/dock_lock_gate.glb": {
+    "hash": "b1c206ec4195c5786d64d9a2d1e2c9307e2e6e1333ec35e2f1c573458111fe40",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/dock_mooring_post.glb": {
+    "hash": "4b034678de835b51b93d3399a87ee36979bd21e28d6862781fb015c0948d2f8e",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/dock_pontoon.glb": {
+    "hash": "14e80ba4d93c63334bc0d4ea9f7364c80cb5aaf7f7b683ce09eed63ec5c09752",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/dock_pump_house.glb": {
+    "hash": "c6c855207388b90d9efc9fdb2bb9e90301c6cc41dbd3aae48d2dd503a39114f8",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/dock_skiff.glb": {
+    "hash": "d6811633a6052e6780801f8f6b81e06f25a02811b2131d8a93f842c092baef19",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/fus_blast_door_frame.glb": {
+    "hash": "4527b10e6c4cec629ef91d28b2c87b9f17d5e3aece0851b7ab7c8e421bbf2b88",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/fus_capacitor_bank.glb": {
+    "hash": "1c185b5edfefa99cb54b74c1abaefd3126439f945143cd8d866436b221bc44f9",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/fus_catwalk_deck.glb": {
+    "hash": "32863eecc3696c1b764416e065b854ae0f45e7b791ca0423e5f434d56e7374b8",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/fus_catwalk_railing.glb": {
+    "hash": "f2bf5e947263e40016c67b090e712f29c0ec4776738103b59c482a46f2f64bfc",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/fus_ceiling_coffer_bay.glb": {
+    "hash": "b393e5213426b77a7feb59ac751a923749d5c8b39d42c96e56caa679c2d76324",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/fus_control_window_wall.glb": {
+    "hash": "46855cd75d81bd2d623388d5ab5bc691837face42ab9b63cdd73e5b747f0cccd",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/fus_coolant_pipe_arch.glb": {
+    "hash": "a881fc72e00611e36bd62e89be153872c4fb4f1de8f20c69dd1622a43ef74b9d",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 1,
+    "errors": {}
+  },
+  "model/city/fus_cryopump_unit.glb": {
+    "hash": "a3e82c36783c3574c9b63312a0c2ecef2fa7cfe80994c40cbe3828f32464520f",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/fus_decon_shower_arch.glb": {
+    "hash": "06d7e85533bbc356b63ec6a29f422fbde1d70dd90f256d215e7d79f93b38f45e",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/fus_deuterium_cryo_tank.glb": {
+    "hash": "6333f16c5ec03187107371c04fa996281f27c11506f1856396917d468fbc8d08",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/fus_diagnostic_console.glb": {
+    "hash": "72e8c91a73bc9d48e02af320058e9ea54eb4c0675cfd2b0442f3d1c03c0fded6",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/fus_director_desk.glb": {
+    "hash": "c17f999a26da6422bb1830f09661ad557d448995e5e41da52d4a6d41191317aa",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/fus_fuel_gantry_crane.glb": {
+    "hash": "ee53181e400db1ae2bffa478318079b90d6ef1917342d275238434ac8aa0aa51",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 1,
+    "errors": {}
+  },
+  "model/city/fus_heat_exchanger_tower.glb": {
+    "hash": "fb8c000cdbc71cfc3232d3b6c336b73de5865faa5ddf0e19ef9c1afd7e6ec438",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/fus_highbay_light_strip.glb": {
+    "hash": "b725d2aab01757a1b870d8109e2582cad31791f5921d79ba08d5cf72fa337da3",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/fus_junction_box.glb": {
+    "hash": "9df1365d68c39f8cf5d7eca63c9d7f8acdb48076cc326ab8bd9f4ca1eb18902c",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/fus_main_control_desk.glb": {
+    "hash": "d349200217ded7f4ed323d275155ff3c5f9931f649b578e761c98a79c556d7f9",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/fus_neutral_beam_injector.glb": {
+    "hash": "6ddb3cd5af60b9b0139b8fadea9bd7f4b697c021abe276fc7a32e7ae734b2f06",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/fus_overhead_cable_tray.glb": {
+    "hash": "13d98983e2f05229c019ac4aeaefa821d38b77a8a1c14dfebce94c5ee482d49d",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/fus_plasma_test_chamber.glb": {
+    "hash": "7cb1c02301a828f22ae377ea6e8ed1af1611e039ec7ef4d9685ee37113e8f679",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/fus_pulse_transformer.glb": {
+    "hash": "0ce2ee7de52559602d3f55b0292c99dd96d25d995bc02998dab76836ea5e8777",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/fus_quantum_server_rack.glb": {
+    "hash": "6fb995add86b1da9d8fc4ef58766cdcd0ecbc94f1de18a758728a04af5a83028",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/fus_shield_wall_panel.glb": {
+    "hash": "3b9d873d8a2c7ca1e5c834a8adbad90dc4bcfc9d2118375b1cdce85e6d8a3173",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/fus_steam_turbine_generator.glb": {
+    "hash": "50425b9acb2e1b503211f3c8614cdf1d76ba63f21ac0ec21d085306fef2daad5",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/fus_suit_locker_bank.glb": {
+    "hash": "f172eda175abe29514c93725021c173a4835d10234fb9bd5cdbb6a9110cfd93d",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/fus_telemetry_screen_wall.glb": {
+    "hash": "746113f5bdd59fa287038e74a8fba0cc5700438a0846f93bda7177a63af653ac",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/fus_tritium_cask_pallet.glb": {
+    "hash": "b12ff78d865a44f2065f6082c4ea82d97e2fd591f2498d4b4b2182348418af9d",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/fus_wall_pipe_manifold.glb": {
+    "hash": "abf2c626c586e112b39e4cc187439b9e2df0512c7cacbd4fec99bfb73656ea56",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/fus_wall_power_busbar.glb": {
+    "hash": "e7070f8d8298fa03a8ec8ba9b5fdeeb17a3a4e4f90f6922c5945add96f3d49f6",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/fus_whiteboard_equations.glb": {
+    "hash": "35cee43e9c169c17f47fb2301f6b1253d6dac9f17a2c1f45bdb8f5ce5a72b2a1",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/hw_broken_deck_end.glb": {
+    "hash": "04e169bff61e314d382fbd41aebd2d0d43af32353232b2d6e570dc3f3e3000bf",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/hw_camp_shack.glb": {
+    "hash": "f26ceddfe9afd444341d429ceb3fd96d1d686adb4ccacbb87e7e23cc1e026deb",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/hw_camp_tent_dome.glb": {
+    "hash": "0f41e89819477799df227443ac1458ad946113adf372b027250bbcfd3b289d92",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/hw_camp_tent_ridge.glb": {
+    "hash": "a724b41e736219bb7cd844ac9ac1d02d590d723e3d6bce0f12c257f017c548e5",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/hw_fire_barrel.glb": {
+    "hash": "32cf2fe0b2acbfc3f9905181cbe4298775c44a4d48226325d14e8badae118c01",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/hw_gas_canopy.glb": {
+    "hash": "095b7608aa595ecf2c3592dd3785a1328aa91a9a9e53d644892dc95bdea516af",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/hw_gas_pump.glb": {
+    "hash": "6a127c6dd3d40e0b74d9108794710506b436f3f932c0184b925472226b19f450",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/hw_storm_culvert.glb": {
+    "hash": "0918e5ad03e244777434ae0740ed66c7a6ef0f13d39ad969dd23316f51300540",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/hw_toll_booth.glb": {
+    "hash": "fae8a3ba7bbd2925d5c10ccb3584388acccaf1638df3b599e0093f370e64135c",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/hw_vent_tower.glb": {
+    "hash": "69a3b0686869d54b5e7183a9022b4efdabf43bd653a1349156e042401a24a3b0",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/lab_anomaly_containment_pod.glb": {
+    "hash": "a92714d3d3a185fcdb7bf18de4ba93c5445c2a3c1a8a9be0fec6b9ffaa9dea29",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/lab_bio_scanner_gate.glb": {
+    "hash": "85e1af376d22e5c911db80d754d19412fd66c0295dc81d9ab5597145bb5df9c5",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/lab_blast_door_frame.glb": {
+    "hash": "b0bda457dd9862bf207943b927f2128dddde6d7464418aacf8eb872a9719d47f",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/lab_briefing_holotable.glb": {
+    "hash": "bf506a140d57e239dcdeae652735ca59edf8a5c00ceb59a4a91f4f5f3ba9c877",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/lab_catwalk_rail.glb": {
+    "hash": "f80500f81221d8a1c766ec50e77337e89dfc10ab6afde6e0b885ccf3d1ec0cc6",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/lab_ceiling_manifold.glb": {
+    "hash": "439646cf5881e4850696e419a8407ce30b2b37c4c4ac61427988d54e147465d0",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/lab_ceiling_strip.glb": {
+    "hash": "3894ac929aa9597e9add8aa96245edc368d40699447362d230f7cff92e5b8ac5",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/lab_centrifuge_bench.glb": {
+    "hash": "ac8ce74640dc5ede2f2b1132a2657e577864e356553a243f0f6f531d9d436e89",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/lab_chem_fume_hood.glb": {
+    "hash": "9ea2fc34b364fa8f53f2a51073f15026a23f15dcb81cc6d44209a01e1e6abeca",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/lab_classified_cabinet.glb": {
+    "hash": "dc060765f50c31a406216fcec8590a6196375305c4fe2688578f8e01c00e9ecf",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/lab_cocoon_breached.glb": {
+    "hash": "045809249f6f038efab45565c5bcde79950fe2f4b3e935bdbfa7f784b1dd7360",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/lab_cocoon_incubator.glb": {
+    "hash": "69c001882dbaa0abb8d253faec411e24c42222b459294a86dc5239f29ffda352",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/lab_cocoon_tall.glb": {
+    "hash": "b91b49e9bd503074a1f0dfaf824f424c57730a347ba5e364b765140c3fc804c1",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/lab_cocoon_tall_cryo.glb": {
+    "hash": "96765525b74f75b9da690d719eb8a9daa37f4b274b90323b0877bb7c10a2f83f",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/lab_corkboard_evidence.glb": {
+    "hash": "14ab11ee5e6342cfa61b5cc3d90476e3497c86a9f67c859fbe12fb0688a30b20",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/lab_cryo_server_rack.glb": {
+    "hash": "cd73bb0dc36c47ac75d5407780a7e2feb8169acab89ab28c80c6c2fc72ed6bdb",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/lab_decon_shower.glb": {
+    "hash": "a37c928b839c451a2e59d3c320f1be3316b5b2efc41c3c0b38346afc285788f9",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/lab_freight_elevator.glb": {
+    "hash": "5dd0e5186c6f70f9b704d8f5a10bac52e34e722c99317e6ce5b828e17282018c",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/lab_hazmat_suit_rack.glb": {
+    "hash": "5f00b863c7cd4746b8b36125c7a5e4be633633e380362f8fddf0e1f3d93e2f09",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/lab_locker_bank.glb": {
+    "hash": "0cbd98ffcfd914110ceb0c6f57d6ebe7df55f639d7c377c621c35349088f7b05",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/lab_locker_bench.glb": {
+    "hash": "9f0e235e60738b0026560a1ca56e5e6923a7a38cb42025c19df5dd1b4424573f",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/lab_mainframe_console.glb": {
+    "hash": "21e0df38ee022fc145ab8f1a12f1641e2ce43fa2e617ab36898a3dcb22904248",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/lab_observation_window.glb": {
+    "hash": "518765af5ed61d3a088ea81080677238073b59a7e8d28365ea6c956ff8b72d37",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/lab_prototype_weapon_rack.glb": {
+    "hash": "71fdfa7bce2410f07b9168f008aaaf01f922c7c9b42749e73590974292963dfb",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 1,
+    "errors": {}
+  },
+  "model/city/lab_security_desk.glb": {
+    "hash": "a2997fcd4a7ee55e1e6d0de949a99a0f2d1af8d95d4f701164d8c0891cda6687",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/mall_bench.glb": {
+    "hash": "c053110239d41fde0c0b51851600a871d0e384418dbb832453f8d9a42308ff30",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/mall_cafe_set.glb": {
+    "hash": "dec54c7d8d859cacc8d739b0e10850b5a3af5582cb7e39e40f15147c36431d8f",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/mall_ceiling_panel.glb": {
+    "hash": "edb3b9f35dc3d38f188d1233df45fd1b3ecb9989e7b6911dcbfdc7f2164c791d",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/mall_checkout_counter.glb": {
+    "hash": "caa25a0e29bad10c9bbb3c0774628bcf71e56fe15962ddecd18ac059db587129",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/mall_clothes_rack.glb": {
+    "hash": "dadf94a9312245118e2601c06d827e0deab2f71b2b8ee5cd179a3bbf9ec86b98",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 1,
+    "errors": {}
+  },
+  "model/city/mall_clothes_rack_amber.glb": {
+    "hash": "012dba86c891cdf33b3c2e91bb0a97988f56187104cad9b96eda1d9ef4e26cf6",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 1,
+    "errors": {}
+  },
+  "model/city/mall_directory.glb": {
+    "hash": "640b6246a696cc2555b5d2a264dc9817c4932df7fe9da35f83b634963ecadda6",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/mall_display_table.glb": {
+    "hash": "5b54a98b0250a8d17a63536ef916dd4a03e4701381208d9cb43fb1667dde6547",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/mall_electronics_shelf.glb": {
+    "hash": "5cd31e540d47653209d556661680dc345a3e720c14d77d1e3a63a92dd8af693e",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/mall_elevator.glb": {
+    "hash": "e127bd2e03c036dcfbd1a9e7bc6000d8f0072333e2c902c3eda87a9f6f52c34f",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/mall_entrance_doors.glb": {
+    "hash": "6bf957d7e6879c437c026dc2ae40e4c55dda235c7b8f3167e9aa092bad6cdbeb",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/mall_escalator.glb": {
+    "hash": "42c23874034b0e8355fb10d3fac00c539a8bb45eda10b60e22e65bfe20a5e3ad",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/mall_fountain.glb": {
+    "hash": "8db6a9a6160b85693ccb477d2c58aa3eb065d83a02922fe282618e54cad824a4",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 1,
+    "errors": {}
+  },
+  "model/city/mall_glass_rail.glb": {
+    "hash": "88d84fbb83ba241fc542943fec712210449ca8e01abac4420bbbf0c9464d52a7",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/mall_kiosk.glb": {
+    "hash": "24e20c7648e7797f9db497c9643d293219053818b215eca6bacaf96e6529087c",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/mall_kurogane_display.glb": {
+    "hash": "b525b55b70c9162d10b06c3fd43d2e5300c6c662e28570551484e7e9f528a6ee",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/mall_mannequin.glb": {
+    "hash": "72c1d843be081147346f05267b1308126a2240bf6762f69f47e02a900e7396e8",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/mall_pharmacy_counter.glb": {
+    "hash": "351731a9359fe4fb02a9ee1ec921555e15ee39942d1739955b05c479e9509881",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 1,
+    "errors": {}
+  },
+  "model/city/mall_planter.glb": {
+    "hash": "1376424284983f5ed72cd6b030d67b510fd0cee7752c8639ca5c2cfd96b885e4",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/mall_promo_stand.glb": {
+    "hash": "98a399add7b40bfbe980dd4fc743faeade4225d6e25db01c6cacaf73c11b4c7c",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/mall_security_fixture.glb": {
+    "hash": "c0b6877f8b19f14050f8c73e176c5af1c20c9197d73f897de48f00fdd401fa5e",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/mall_security_gates.glb": {
+    "hash": "5fb4879597a7a637aee2b22910212bc50f370aa8c9d30fbd20a04e63622cbe9e",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/mall_shoe_wall.glb": {
+    "hash": "de306e62c79697886bc20bc00cd58d152250446174f04092597aaed5182611b0",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/mall_showcar.glb": {
+    "hash": "55ab4f5c512209f58227d73b457b8fcac8606a7e655d8873320021245e06bd43",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/mall_shutter_grille.glb": {
+    "hash": "b48b8d6b4835409e48c83277c11c019cd58a7c444c221afc466eccf7c6510e84",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/mall_skylight.glb": {
+    "hash": "ddc3228e9b4ed32659e8731ae6e1edcd47c7ac5b83ab874fefc32e2476e9d703",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/mall_storefront.glb": {
+    "hash": "264a23677f785636621def5e11a22e53cade2c277b54f636d1b755c0971dd01f",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/mall_trash_bin.glb": {
+    "hash": "64a01b745c0033ce23ec948ae9446b5dbb2188ffe366b6ffc8a5023e0ea97d38",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/met_bench_station.glb": {
+    "hash": "16f9d902ebd3114628685915e25fa26287f79046a0894560f364f977a6648f44",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/met_bunk_bed.glb": {
+    "hash": "fe1c5948356bdb6e816612c6b2249f2de34461dc8ebc694e31c109d7f0c15be3",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/met_cable_bundle_wall.glb": {
+    "hash": "f6af72ac20f6cce78b601944c66562ed43b15ef8c44779a2f28074aa13e62678",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/met_column_tiled.glb": {
+    "hash": "f67d348393936532acd2bb2605fe21498fb898941626a815b99da79f5e2a2278",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/met_curtain_rail.glb": {
+    "hash": "ca3b869dd7bbbb3533b32ed6c9af16bd5c3b39f6aa2e95b94fb3bb8ec449f2f6",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 1,
+    "errors": {}
+  },
+  "model/city/met_departure_board.glb": {
+    "hash": "0f44aa63684283bb62b946832179ef98c83fe11101563cf2f00eeeb66493efc8",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/met_drafting_table.glb": {
+    "hash": "dc70d6a3c8fc7249b4c413fa4315900bc3ac314334b281337a56b48fc3759342",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/met_escalator.glb": {
+    "hash": "6e9260104e2d0a550b4473d693f25d9384e28867e9542915e9ddb2c0f20f32c8",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 1,
+    "errors": {}
+  },
+  "model/city/met_footbridge.glb": {
+    "hash": "14f24d07a2d18e14db292d833931023c28c95c81d83264219b955b99cdfb66cf",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/met_gallery_railing.glb": {
+    "hash": "76b16da5cd897aadd52b25451550cfd59fa91b8d9ad3556c911eb6212db4cb7d",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/met_grate_ceiling.glb": {
+    "hash": "b0b7500b60460f1f924108f108b623e75d5b7e1ea234ad8299a7b352c1d7b3a2",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/met_hanging_banner.glb": {
+    "hash": "9a1ed2c8493b6f72178ce80f7525139d3aa93a5f7a19ad7bcec50fe8176c9fe0",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/met_kiosk_shutter.glb": {
+    "hash": "668311182fe32f0a42e29251b988453836b134716a830cb918460628797a26a8",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/met_ladder_steel.glb": {
+    "hash": "d3eb178f25c160a52935fd90cd97ecbc8a6ca96c1102dfcfb4d27a5a6e402731",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 1,
+    "errors": {}
+  },
+  "model/city/met_lamp_pendant.glb": {
+    "hash": "0808ca5e0c09652dccf7f36cbb287348b77b2ba7d6eaec23f13bc6517155db72",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/met_pipe_run_ceiling.glb": {
+    "hash": "5e4a4787c7e4405101892300ed58cb4079983ab64a2340155e18421dab9d7738",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/met_platform_edge.glb": {
+    "hash": "97509c1d85b66042e2c90be55822833f2aaf9601fb21d22837d3b9b4483876eb",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/met_rubble_pile.glb": {
+    "hash": "508e0ba462ef0dbb0a675c971db60c5d81f91e8a190c4ab59e5807923c3fe9f9",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/met_sandbag_wall.glb": {
+    "hash": "dc852bc6f458440605d84021102654119fca5d56d836ff88979ff19150f9dae8",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/met_shrine_candles.glb": {
+    "hash": "5501e4aed79946068990de6516f7b96929d274b8f6ba257fd5eec847f47130af",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/met_signal_lamp.glb": {
+    "hash": "e99b5a2b269887709387fcbda8057e7d5c77bf20fda750369faaae6aa87385f1",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/met_stairs_steel.glb": {
+    "hash": "8c783b9dceed20a1729cf4b4ecb2e90eec26aea85fd01e075058745a812911c4",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/met_station_clock.glb": {
+    "hash": "32e6699c9bd07bf2b9ea7b39938b7e9d90be73e370cb70cd8e8d92de262fcc55",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/met_ticket_booth.glb": {
+    "hash": "431399aa5fd72bb3f8df35d008c0afc32d20cfc1556a8e03c61f0b64164d8027",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/met_ticket_gate.glb": {
+    "hash": "47289534fdd53ba1f43edcdb3c19b44e636cbb564b92fdc83a3f7e4e4aa95fe9",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/met_track_buffer.glb": {
+    "hash": "6ad14bc827c86d4c2b8cddd1cefbdb7f54ef2191a15c5c8158660b234cff180b",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/met_track_segment.glb": {
+    "hash": "681c908aa24857e716d9b00032743ea335a6f696ef9867c1f0c07f3224613887",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/met_train_cab.glb": {
+    "hash": "efda3760ae9b22599b000806cf5db665ed9ce5f70a4a2fd6b9133c2d9cb47a90",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/met_train_car.glb": {
+    "hash": "020035d6d6a0c3c076af033c89a4c242f3fb2aa6c00904a4b99afde4ebb8002b",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 1,
+    "errors": {}
+  },
+  "model/city/met_train_car_open.glb": {
+    "hash": "6b80e8f490a7ab056afc8daa359c0a8821b63657b2f625a504194bcc4915de76",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/met_tunnel_portal.glb": {
+    "hash": "f1e2a295b977c594f2e0da431834cf87b50a94cfe014d07519ffab7866e46a4f",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/met_vault_coffer_bay.glb": {
+    "hash": "dd7994ad95208e809f4a2e6d6f5c8d6afb2ceeb15d831fb08854adec55c95ede",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 1,
+    "errors": {}
+  },
+  "model/city/met_vault_rib.glb": {
+    "hash": "415292d1f060a8ea989fcdbe274ae091036e847d20f357275ba4e013411e0d2c",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/met_wall_tile_arch.glb": {
+    "hash": "835bb61e9ac95f55158203262de890897fe09d85de5b0a5a639ebe983d7d06b4",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/off_acoustic_wall_panel.glb": {
+    "hash": "3d413a6d259a9bf4a783b1d53ab421c56c05ad604d94a0674488d871c2d779f4",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/off_atrium_glass_rail.glb": {
+    "hash": "4e80ee7855903f0027ab01525344111b1e78384f64e9ac2e73ce419daae4c763",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/off_ceiling_light_panel.glb": {
+    "hash": "ee39ba0378d58f6a61f14fff75d05cd9d005fb2571b80841f6d9c054959ec945",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/off_coffee_machine.glb": {
+    "hash": "c790de575d3d3726a026c894e62595c7a90c11cfaafa450ecf55bacc60f59fcc",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/off_conf_screen_wall.glb": {
+    "hash": "11c26ab3f41cf7a0bff77ffaa82c63b4b25d47ef1ba75331d0a89c730860a42a",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/off_conference_table.glb": {
+    "hash": "efa974937790126bf7f10b3e8f4972cde743a63092439fd3d71f26122df085f5",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/off_desk_pod.glb": {
+    "hash": "efd719eb6e61357e67580ac04b3838aea79baf8b4e27604d1f7cd6dd4687067c",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/off_elevator_cab.glb": {
+    "hash": "b1ce16244d80a27cf80a93a51ef556f400cd9fbf9dddbc1b2f0cc17b2da953bd",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/off_elevator_call_panel.glb": {
+    "hash": "c44622164201c5e1f5b1ccef27232d419fa62f8022bc104cfe88184f45aeef4f",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/off_elevator_shaft_door.glb": {
+    "hash": "18124abdfdbc517309719e964dfc1e31e6a21e07f1b8b3834bcbbe85751713ff",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/off_executive_desk.glb": {
+    "hash": "fd608deb5978cb34a2d912329d767b8cccac22a7a90ba18a86e5efcfbe765198",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/off_facade_mullion.glb": {
+    "hash": "221310b227681e2bcf0fe7a1c4c15783bc2e28590dbfad6a85db6d726e6804c3",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/off_filing_cabinet.glb": {
+    "hash": "81575d017fbfa48482e494b3a55a68773bb26c51b2f4e5ccb3e54b4627c23815",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/off_glass_partition_door.glb": {
+    "hash": "0d8b5e472cf732a86246949f554deae0c893f091dd1c040e0c28c583ad695f6e",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/off_glass_partition_wall.glb": {
+    "hash": "5164c3df8aa2f18fdedbb212ec6f97a557b6f5e4a3f04eb62790dc10d2199163",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/off_kitchenette_counter.glb": {
+    "hash": "c76a52bbd587b051535ce65e336179a52efda36091532cc8054f846fc019099b",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/off_linear_baffle_light.glb": {
+    "hash": "8f3123746cc0f49432af6ead303ead3be2568ec84aa0fdc5b30915ead1752dc7",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/off_lounge_sofa.glb": {
+    "hash": "f3d7c05944840f412b8c16304c1a541c18404dff672e68f0f832adf26e7541a4",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/off_office_chair.glb": {
+    "hash": "26fe9cafcc6f14a49e86cd116247ca06a0368a5ebef79351e64f3c75e601489c",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/off_office_planter.glb": {
+    "hash": "94aafea37f5986cbcf9e5db185fc8831761887890052042a07aae73027b54d03",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/off_office_printer.glb": {
+    "hash": "cf40f42229c76f2b96bc0b986bf1f38dc7aae69281bd91b45c334a0157d96699",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/off_office_server_rack.glb": {
+    "hash": "64aa889d1024920419efdf8d41e83b6d082a46c99ac6098b10e9df3ae00ebacd",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/off_reception_desk.glb": {
+    "hash": "9bc78c0f0b60a1e2a9b7915f5f0c0e469f4ef4a43a7d4729d415bb1b4a01bacd",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/off_security_turnstile.glb": {
+    "hash": "faad0902584653fdcffbb519b3bf4ed652f68cd07d23d659fa1aab261c701f87",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/off_whiteboard_wall.glb": {
+    "hash": "c244310eeb287f271cc8c8abdbd475effef2f30fa2df434117aa89f2675fa7ea",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/port_bollard.glb": {
+    "hash": "b57d837c9d7118cd45ab7192006fbd4e16d41dce74dd330fd26398f4317f8adb",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/port_bollard_rope.glb": {
+    "hash": "69c65a6ce76a51fa6e2b7609992711fd6dc46d79c02232d7c0b7485f5b3cfcf1",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/port_container_20_graphite.glb": {
+    "hash": "0310057bd575a682635c91ba542c848c40e9f165d5b52e747e4312dfe4df0689",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/port_container_20_navy.glb": {
+    "hash": "6bb2b429a3b06a139b066d02603dc91ebff6d82fba3e9ee6002448ccb373cfec",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/port_container_20_ochre.glb": {
+    "hash": "ab6f16ea67d5108d9c79d290e2b5c671008bc2b4c8b55fdea1693ea608512d3d",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/port_container_20_olive.glb": {
+    "hash": "f3cba908594bc0611ee44f9019640b39bcfe8dc781ec68746e1693b41787d9da",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/port_container_40_graphite.glb": {
+    "hash": "f4325269cd9c7dd9e217ed3ea69b48b72ddd1cc5e45dd5492d5e3a54d10f4503",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/port_container_40_navy.glb": {
+    "hash": "889dce62584c2765a2117a66ca170ab8778a7b1f114df1ce656d951c0355c963",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/port_container_40_ochre.glb": {
+    "hash": "5c846fc5f2be0397a0ec26dcb48540361651b127573f81796be7cedba4e6429d",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/port_container_40_olive.glb": {
+    "hash": "10a3b7192bbab67a563815fc65051425ef3ef6b9bbab16846d6f9f4e421c07ec",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/port_flatcar.glb": {
+    "hash": "eefbe70aeb36f0699cf5686984cd2eea0085f808cccca836655f55dcc9f02b53",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/port_freight_boxcar.glb": {
+    "hash": "93c9b39caa3c0e35dd851af6b1c9b6be3477bd1c759fffa85819eb70a5d18a69",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/port_freight_boxcar_open.glb": {
+    "hash": "af26b2d070388739e6a11969b228f1ac4b73807b5a257a7e6283470c20e6bbbf",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/port_gangway.glb": {
+    "hash": "82b86adb8c3cb023efbf7251b6d632ff970443ea80e891fd257e5b9baa5c804c",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/port_gantry_crane.glb": {
+    "hash": "5e762544a71e543e77c5f710d0f85c59a059b7148974122014568b3e169e26f5",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 1,
+    "errors": {}
+  },
+  "model/city/port_lashing_platform.glb": {
+    "hash": "a4edc95743496ac2883a88ad1d299fb58840e02f6ae0e0fee919dce6f64f18a3",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/port_light_tower.glb": {
+    "hash": "b580575c050808511b2fa76d0f5541e3942376fe105d93cea3beec8441d053e0",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/port_quay_edge.glb": {
+    "hash": "ab3a2293ee04b9653521a18d5b4a018fb818e5a9d3b97b9658e5bcaf8de803cf",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/port_reach_stacker.glb": {
+    "hash": "cea8ca957d2bdd03f9735eba7f0b7f5118e9b9b243905082559be8b73f7d8fa2",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/port_ship_bow.glb": {
+    "hash": "d8c475158430353911e7efab7716121d1cf1f9d00e803f393be0ff5473abd45d",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/port_ship_mid.glb": {
+    "hash": "3a56b4cdf4aca2564b04d58b32e40c18c736f279e406618797b4169ef01b493d",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 1,
+    "errors": {}
+  },
+  "model/city/port_ship_mid_hold.glb": {
+    "hash": "dacc79c5fb4ed4e214d2243ffa27ec1f44d35bba0939249fc559edfb9421de27",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/port_ship_stern.glb": {
+    "hash": "9bd2eb3307ed497822cba9d446b7a374b129d9955b4c449fd99d3247d1d4f38e",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/port_sts_crane.glb": {
+    "hash": "aec7199f2c2bd54b41712ecacb317021a0fe03794bd36c1f6b8eb78bb0c57da3",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 2,
+    "errors": {}
+  },
+  "model/city/port_warehouse_roof_truss.glb": {
+    "hash": "c7f0a55fa02bf586c8e4213a49822cafddba8b8aeee2b5ff73b075fd7943aea4",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/port_warehouse_shell_panel.glb": {
+    "hash": "655016ee4a29bd2e5865b99ccf7aca66e413d663ef9c417d13532d6c812d5334",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/power_chimney.glb": {
+    "hash": "b1d3e495ae113f56ff18c2614480a0875ced97eef7c107d48fde9b56223d7215",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 1,
+    "errors": {}
+  },
+  "model/city/power_cooling_tower.glb": {
+    "hash": "c748a0d8bb66ae0bc960f54667c542689355519b4d62670eaf275bb6d83774dd",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 2,
+    "errors": {}
+  },
+  "model/city/power_cooling_tower_breach.glb": {
+    "hash": "ba530c9b1d2a578c6b5009e50e9480bbcd0d40fac49ce650658b676e370cea29",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 2,
+    "errors": {}
+  },
+  "model/city/power_hv_pylon.glb": {
+    "hash": "8a6ee5861cb8346151508427729d7d3b8dd1e4f331d699e7b3db74f140d76aad",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 1,
+    "errors": {}
+  },
+  "model/city/power_pipe_rack.glb": {
+    "hash": "2d3bd28bdb745354400d02bc35f2ac4f3e07b82fc0a04eaae7619bb942f85984",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/power_slag_heap.glb": {
+    "hash": "2c9525d96c597f3e692c19ae619ceeaa3222a8771b77688300e35564b3bdcf57",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/power_transformer.glb": {
+    "hash": "37ece5076e1b56523b20be931a39991c22983538f6a17588233791ccab230776",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/power_turbine_housing.glb": {
+    "hash": "d49f31a48304b63302fb3e6e2803619263cc1c9a1b3ebbcb879d085b7e79591c",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/rail_catenary_mast.glb": {
+    "hash": "22e7a710232a790648f548d300372aa714eff19e244976364356bb961ed961d9",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/rail_control_tower.glb": {
+    "hash": "795f75eb602ba865bcd915932556eaa4a9a9a9313083f8400ecc1b8914994abb",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 1,
+    "errors": {}
+  },
+  "model/city/rail_maglev_car.glb": {
+    "hash": "2a770346edea4ae762a83670902cc486d4aee4e5599ef68996b314b86cad84df",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/rail_maglev_car_open.glb": {
+    "hash": "fbfab82cb58fac2b9e8b157d7cdb45d87d2cca65e88bea0fdebb1deb9c96d2f8",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/rail_maglev_head.glb": {
+    "hash": "a796b903df6c4687ae727f58005d020112cb828b418dd0bcfb81361aab310c63",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/rail_platform_canopy.glb": {
+    "hash": "f506a871c8cc653b6acb6510e3ae3c7c0f0ec1bc8ad11ba122f50c93207fc697",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/rail_signal_gantry.glb": {
+    "hash": "e511d14e21390e84a3ed394445e29fe92c47d5e09fdd10a6d0b96150508bd331",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/rail_snow_drift.glb": {
+    "hash": "5741664744c1f07f4b865b26e133d1add3027b0c9b7fa26a485dd895c32c9614",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/rail_snow_drift_long.glb": {
+    "hash": "848f7f721933448321fd5614d17349a52c0548f3e89f49e6e29cd0eba0b78e37",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/rail_snow_drift_patch.glb": {
+    "hash": "33cf005148fcf5c10ad29271c8c6d1e1a583012a6981d66e6f1199b08300b666",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/rail_track_buffer.glb": {
+    "hash": "aac00761d3cdd027eab7f32cd2501a7f34d1c96cfe3b0de7f8b728d892489c89",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/rail_track_straight.glb": {
+    "hash": "ff28dc2a75c107a4fa3dd0d1d913d1a94246594b179b3aa31223931fe50b817f",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/rail_turntable.glb": {
+    "hash": "8c2911be04ad1497811a4c742b78f9277fca9f55be8c247cec8a37743b665c4c",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 1,
+    "errors": {}
+  },
+  "model/city/res_abstract_sculpture.glb": {
+    "hash": "4c41ca2bb2bf6e20a6949c517515e46ccc868d69eedb30a22e938b6c5d3da111",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_arc_floor_lamp.glb": {
+    "hash": "5cf5d6da08f600bfb07e5882d54da78fa144f56ab882bdb456b1a6d21a1b6a0b",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 1,
+    "errors": {}
+  },
+  "model/city/res_armor_display_stand.glb": {
+    "hash": "a3efcde1ee459b7af8c78aee7352d0ca2e5168c8cdd5a6b4a7d3af1c53f60418",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_armored_limo.glb": {
+    "hash": "e443170ae17eaa5c6d83caacc48996216a836e650ae5023e0e90b7d1952c7d05",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_bar_stool.glb": {
+    "hash": "a469aa7c0932882e99c89ea666ffb820a4064bfb00c47cc86f2f53314fe1203f",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_biometric_arch.glb": {
+    "hash": "38557a9cb83b2e0873d4855ff128bb79a45a187de436d9fc93b54eb0ae662c43",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_blade_display_pedestal.glb": {
+    "hash": "813723bb8dbf9a49a6475ee8d76f1b3bab323ab32b064277a98fdd24b003a1ca",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_bonsai_pedestal.glb": {
+    "hash": "9f86d4dfabca5cb7e06b82070fa19ae94f4678e6d9127a1eefd347923fe49924",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_bookshelf_wall.glb": {
+    "hash": "83dfc6a78590233bf267a00fc004fd5c8482e10f6ab2038c3a83eb97c59fb73b",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_cctv_monitor_wall.glb": {
+    "hash": "30ab6f89fdb4d1d64ab78e5dea7767b314b2ba86a1b42de9a03131dca7acc987",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_chandelier_linear.glb": {
+    "hash": "0a545379de0ee2c800b686904f6bc771bbdebb6500a951850fa1baf88393c7ad",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 1,
+    "errors": {}
+  },
+  "model/city/res_coat_closet.glb": {
+    "hash": "74a5d723f2b0b8a6375564b346c94174058251522a9d25bac5d92d1bd14a1203",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_coffee_table_marble.glb": {
+    "hash": "023e34dc56a05872846fb35a9bda2b4424c11ed305a7a7c6c0f33456d925ad90",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_colonel_desk.glb": {
+    "hash": "9609d551bdc4724e0e376fedbcecd6b02a90d112a13fa767f5e0654d7d854e54",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_decor_shelf.glb": {
+    "hash": "ac701a47523241dbab2e49e0bf80298f55f32836eddfbb641c76ec0bb0271b03",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_dining_chair.glb": {
+    "hash": "ff3a21e8b910e27770a6c39faf4baefcdb53b0e1900e242777c2d64053cb34bf",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_dining_credenza.glb": {
+    "hash": "d55936d9e753ef3b1f49b7d6e3d75882edf7c458ef4be216cd0f7b95b33090d2",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_dining_table_long.glb": {
+    "hash": "2fde4e5aad614b7f907176918f2d09dceed62ee664e0ae8e982170eb83bb06a1",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_drone_charging_dock.glb": {
+    "hash": "dbb56dbfe229e4f0c2a69ed83a6efde6df57a5c1b03e05edd8e156e631a4935e",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_elevator_cab.glb": {
+    "hash": "446bda4bafff97f2c98d16bc9dd7f039d7e61d1190ccda7cfb7810335294411d",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_elevator_call_panel.glb": {
+    "hash": "561b6f26ae7ec7c72574000a4abb66fe9cfbf77c386b97304a290a791cf70ca9",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_elevator_shaft_door.glb": {
+    "hash": "ca775279a663cbb71065a173e22f28f60724e5db673b7889f3247158c701ff8c",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_ev_charger_pillar.glb": {
+    "hash": "fbfb3073a39206b8ffbbb8b561c042c2b45d51298814118b570029b9524bb4d6",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_ficus_planter.glb": {
+    "hash": "5c3624ec9cb7b81e90490d068dc86153a1c2e1dab443bfc8417d4943a2cd3058",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 1,
+    "errors": {}
+  },
+  "model/city/res_fireplace_column.glb": {
+    "hash": "0d9aebc56821381c37ba077110c8cbefe9ea78aa331bcd2e360013ce42ea9701",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_floor_drain_grate.glb": {
+    "hash": "f41aea71c0f06fa89aab821caf87591d9e1afaf3f79e496a48588bd218fc54b6",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_forest_glass_facade.glb": {
+    "hash": "d7b150587f1dca2941cec9959e9c61b2c5ff1528521b0018afa3e36cbf4b3aef",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_foyer_console.glb": {
+    "hash": "f2d10c7bf8cd5868e535f822689711b87c91dc90acc1bc9c12a798616b1dca76",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_freestanding_tub.glb": {
+    "hash": "fbe7c361162accc054f5fe697cc520db1559271aed8a56b863585452700dd353",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_garage_tool_wall.glb": {
+    "hash": "f7d22078dc242104365c52439ad2e4c7dd8f91466b017e11cc5c56e80bc7f497",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 1,
+    "errors": {}
+  },
+  "model/city/res_glass_balustrade.glb": {
+    "hash": "19a929e5fc96e6628779dbf56252783e4d274fa73e2f397b3193b7473e6f4ddb",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_grand_piano_holo.glb": {
+    "hash": "edc5adfd4634df10f715eaeb72f21b64169776ce725fe1910d9f375e36c49466",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_holding_cage_bars.glb": {
+    "hash": "967f7e9cd65e0449d650af0a81cf366cb0ba0742ea4c7e1a1a50d39053ba5d1b",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_holo_globe_stand.glb": {
+    "hash": "f7107dfc7e24a553a831fcbe7e2d52c61808638607a140ccfe60acd2750bb3f5",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_indoor_pool_basin.glb": {
+    "hash": "9b83545eb161b55975b5d02e412681440a06adb1ebbd88b5f2509f6fa38d14cd",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_instrument_trolley.glb": {
+    "hash": "c814d1d779a4f4a67f46123356ae46fc7c0094c3e983081d6c4b9f9866382a82",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_interior_door_frame.glb": {
+    "hash": "d54c2a88ec9a2ffcab9cf5e4d53eec2df173fdc8705781f0bd0712377e34530d",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_interrogation_chair.glb": {
+    "hash": "5eda01783f325ae0cc7b0bebce52f3d69eccb62990cbc15e5312deb9bdf7d193",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_interrogation_lamp.glb": {
+    "hash": "64bbe4593bf7b04a4517038c58049bcb4353e8075a558f1dcf86c34025e64588",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_investigation_board_iskra.glb": {
+    "hash": "331cd5df5923d025d9293e44f6f8879dc31ac9af5971e5e484f172cfb2f9264e",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_kitchen_cabinet_bank.glb": {
+    "hash": "d8710bbe7b02cdff9a6e9548441beac1b6966cebe8cf1b7259f703872d98351b",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_kitchen_island.glb": {
+    "hash": "5b0764c9167a74f94b85454fbf83eb2ff679b536cf99eb2a26396a29869022ba",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_lounge_armchair.glb": {
+    "hash": "4bc8ff9b379773164de922113612a1d1847b71ae5faf103c3274d5e9046b3ae8",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_luxury_sofa_l.glb": {
+    "hash": "f31f0fb1dd5b9e73b24bc1101cade95c30a0b66a0e457cb67c8e829dad1dd552",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_luxury_watch_case.glb": {
+    "hash": "e7f7f878a3f92befe96880ba1eb17b6a7ec7fb972bf3d23015e3c83a5fe7e3b1",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_marble_vanity.glb": {
+    "hash": "412cb8a0b804d34f504924cb4ddceff99e838072d41bafec29ece5ab3eea4de4",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 1,
+    "errors": {}
+  },
+  "model/city/res_master_bed_king.glb": {
+    "hash": "0437e37c2b7bc960a49b300ed8256d09756847eec757781f5b6318d6780b3b9f",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_nightstand.glb": {
+    "hash": "84ae26f69f683a7de2a4e86cd155b398aa4448878b915840b2d6c27c1dc0f151",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_oneway_mirror.glb": {
+    "hash": "6527adfd63379b3b5ae0613b9760d96405b32bb4c5db5261ca772c659d6d0b42",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_ottoman.glb": {
+    "hash": "d1a41939bc1116f492e4689e28a2c0e79c13833d2466b6dc48c320e187cf088d",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_pool_lounger.glb": {
+    "hash": "5d5ed8abd545914c5fc160438edb49451f0e0dd8becc0f2c53c8d14277343969",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_recessed_led_strip.glb": {
+    "hash": "999846f8a0e29a24ac2b00fa84fae2682438a0d95efac1d4414a1f64286b3886",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_recording_console.glb": {
+    "hash": "1b4594f4a43d1ae462ed83feb663b9e5d2958f3d453ce076bf569cfbb83282d1",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_sauna_cabin.glb": {
+    "hash": "0f35f50aba966489f16847785f89f9e46f362c6d3ecc751e4789c9ef8fbde84e",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_security_console.glb": {
+    "hash": "30dfc35b92abb74e5e7bc6750a5c56a98b58f7751d31fa35562af7c7e54e0158",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_side_table.glb": {
+    "hash": "abbb682305c416866c40446b182f8977b25fbe397d78cb1ad7a614a483ab5368",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_smart_fridge.glb": {
+    "hash": "f9e178ae735cdf9dd3c0b49d703f13611df413123ed20dc5ab8a6bb1392b90ff",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_table_lamp.glb": {
+    "hash": "7685e0c472a6f3b8a26257a644cd6cd9e1c4aa0180180c883e663d1ecf6527b8",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_tactical_gun_cabinet.glb": {
+    "hash": "967679495042810642f39095bc188a839f49f80f8f2e59cff95f76d69bb4f819",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_tasting_island.glb": {
+    "hash": "a29a7aaa6c273531e876da490d600d5d5e0ea9e871c7245f39db0628145352d7",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_trophy_case_tall.glb": {
+    "hash": "4b9b39a5b234621754826d41e723f144b31e15366525a28c29120f5014eca84b",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_tv_acoustic_wall.glb": {
+    "hash": "779a0506c0249d4109bc5c3bfc2d2233f4bc4eea67337070baa6e9728e9ae90e",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_wall_art_triptych.glb": {
+    "hash": "25dab4dbd971722f344733e41ab0acbb6d0af5bb440278214a3ad5b8858369d0",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_wardrobe_glass.glb": {
+    "hash": "521f0175355b2c906ab5937bc9b42abfe1a75bff7f381b6f513ee41a96420d21",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_whisky_bar_counter.glb": {
+    "hash": "93d38320372da013ddefe0e3873580b4d7d4bbef3e9a6e46444c205116a229e8",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_wine_barrel_rack.glb": {
+    "hash": "8e74d79c463c43c2f6b78437fc13bdc2957824bcd2815732f18bc7ff58a6bb6a",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_wine_rack_wall.glb": {
+    "hash": "f3f6b7f5375637ecab03bc07fcf2b59a990d458800e08fad86445d597d02c0b1",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/res_winter_garden_planter.glb": {
+    "hash": "bb37f64ed1bb4053289ff5c5ec20cc826ac97a8feeb1b537ff5bff59fda8f29c",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 1,
+    "errors": {}
+  },
+  "model/city/res_zen_water_wall.glb": {
+    "hash": "06b230f309a458e5c426bc7d4b4640cfb2d8a27028745ad1706853818f942dbb",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/roof_chimney_stack.glb": {
+    "hash": "33bfb7abe014d136f1c434de615d8448ba6477b6e19f373c2f2caa1db003d14d",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/roof_clock_tower.glb": {
+    "hash": "a1719f82c7b82ed6244cef7ffe7fd806f6185f212b39d68c8807ce070c277f84",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/roof_giant_sign.glb": {
+    "hash": "96c0bbfd29c984de8788a6beab65289c5b7b3a79658db314c06c63e85c90acab",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/roof_skylight.glb": {
+    "hash": "2093e969229c9a3bb6fe191988af9dae4b99e40c6955fca236cf802280cefeef",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/roof_stairwell_hut.glb": {
+    "hash": "d62aac0b14df13a8574b9b9fa637e08b0c05b98270e3f11aaf800a1685e6bf3b",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/wh_catwalk.glb": {
+    "hash": "739ac591c664eedd54159bb7f60e957432b3d9e910133d38ba95c432120cf524",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/wh_ceiling_lamp.glb": {
+    "hash": "fa447258072276dc6186e9a7a0254b81173ccf5c8794e9799db26e6bbd82bfcd",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/wh_conveyor_scanner.glb": {
+    "hash": "507b37230a1e0c5762bf96214f88c1ed5d71c1feca5d72b485639ca83c5bffa5",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/wh_crane_rail.glb": {
+    "hash": "22b1f007e120fb93214a3b43efe488f164166eaeeb7b4d1c7579d585908e897b",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/wh_forklift.glb": {
+    "hash": "d7470775050e54ce4dd6ce41cdeadbbcf71a908117115144019b760efe5bedf7",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/wh_hall_column.glb": {
+    "hash": "68468a3b6f60b3520575a840cfaed8fd1338c31091eceae8204fcea513a0f517",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/wh_overhead_crane.glb": {
+    "hash": "c0913f6edbba02cdd3c17eca269f3da98c77da9b4afdd42fe170d00164058d88",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/wh_pallet_rack.glb": {
+    "hash": "93f03a529fd359926e03cea03d60719d0a47d9427d5b29913e6bb6cc833ebdae",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/wh_server_rack.glb": {
+    "hash": "f7c827ef7f1fec04e1d0030eee5d2d2595b58e6ae3418cdbf7886f5daa7c1d4c",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/wh_wall_terminal.glb": {
+    "hash": "a13efbfa36101b36b03c43f67cb630942974684c075089d5601941382a780973",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/wh_weapon_case_stack.glb": {
+    "hash": "497d1e7beeb69fc2e86612cf1e620c62905b3370e0483464b6848b114bf07bf0",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/city/wh_workbench_weapons.glb": {
+    "hash": "7549946e9c2a335fe75ebb2422f05c9331f105a70ebe465c4b5b5597595b89b6",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/cover_low.glb": {
+    "hash": "41b93e55567a3dbe339de5cd4fe169ed2f2ac18812357ad19db0232f8684bbfd",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/crate.glb": {
+    "hash": "7eae93a067aab983c6619bc15c09d6e1ebdd52a2bff6cf2ded49014e2b113210",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/crate_small.glb": {
+    "hash": "643959e1a85679c77c46b4b9530046b4371cc81c9ddb4addfc98520ee9c313c3",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/emp_launcher.glb": {
+    "hash": "afde887c209f9946bb0b7a88dab1edc0d1249d50aa0699b241265c8f3430a3d1",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 3,
+    "errors": {}
+  },
+  "model/enemy_chimera.glb": {
+    "hash": "d925077e598610c64f50f11398f48dfcdb34fef9b7a1ea18f1e78b54cc3b983c",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/enemy_drone.glb": {
+    "hash": "2b5359dbb113772f188d042ab31e627a9b79e90ccf39d60881768e3702c2da44",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 2,
+    "errors": {}
+  },
+  "model/enemy_executor.glb": {
+    "hash": "7b24b5f62ffeef4a8360cd2f5d4ee9ad16bf78391b073673b2f3be0081090b93",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 1,
+    "errors": {}
+  },
+  "model/enemy_gunner.glb": {
+    "hash": "98e3c46b8736c92a72ce5f46fdc379c3e3fc8c3192ddca3516456b861e99b113",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 1,
+    "errors": {}
+  },
+  "model/enemy_helix_guard.glb": {
+    "hash": "433c7864a5b0dc990bbab3cb7836513f92b6744f318f26083ca77ad573d12054",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 1,
+    "errors": {}
+  },
+  "model/enemy_helix_medic.glb": {
+    "hash": "24998d6267328a543f7828225847eee60c7bb97cbc88016dee41b574b7786235",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/enemy_lind.glb": {
+    "hash": "8f76d18119846d4c3634e4815995bd89e46afb297be04159814bde3e7604c145",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 1,
+    "errors": {}
+  },
+  "model/enemy_projectile.glb": {
+    "hash": "2ee4fe0e3935b9aa33b11cdaec68830f65b49e75d7754382febc7e0d48e65be2",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/enemy_shielder.glb": {
+    "hash": "1d2715cb25dfea62d090f6e90483b2a1a3083c1484edcf7ecafd3e6eec42375a",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 1,
+    "errors": {}
+  },
+  "model/enemy_sniper.glb": {
+    "hash": "d625c5b588eedc87c3bdfc4c5a3ffcdf7667724b4fd671e5808b782ea77d323c",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 1,
+    "errors": {}
+  },
+  "model/enemy_trooper.glb": {
+    "hash": "79064eaeedc0a0f627b376b96be472957b6a650fd39f5dfa0a02d5b932175b1c",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 1,
+    "errors": {}
+  },
+  "model/enemy_turret.glb": {
+    "hash": "0b59963732e8e40df2029e978867bd848885b58fe081bea422f4e7ccc51b1f1b",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 1,
+    "errors": {}
+  },
+  "model/hub_cat.glb": {
+    "hash": "b2dffc2a4427c14e0e9bd1703f074f0efa5c7d810c90531c0d58894258c1ec5f",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/mag_crossbow.glb": {
+    "hash": "52152c7d7ccbda4fc60315b667958b1f10528c3eb158cb28596cf11495131ae0",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 3,
+    "errors": {}
+  },
+  "model/npc_anims.glb": {
+    "hash": "ef4a99124f97fba687a627b5c1022588cea3581c69a0c5017e43561c2e9cfb73",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 15,
+    "errors": {}
+  },
+  "model/npc_civilian.glb": {
+    "hash": "1184c05d75242745c71a396a5de8eea4cc0ef651cc78c6e50745b4dac0e0299d",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/pillar.glb": {
+    "hash": "16a139eb5bfff32119ded1d25bb755e766b5fb2c0d167cd97e7d9c99d4e2343b",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  },
+  "model/pistol.glb": {
+    "hash": "65afa43350e561cb5e0430275d7af62f88950aa2cf0ee570b7fd77a3f57dc194",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 3,
+    "errors": {}
+  },
+  "model/plasma_blade.glb": {
+    "hash": "aad9b9ab52f2647ac52cf1854667bed42f0a260525405f77cbb30cdc3277b987",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 1,
+    "errors": {}
+  },
+  "model/player_arm_L.glb": {
+    "hash": "2eccf0a3dc156b26a6595acf192228479d22e0bf25afb3524ec1b147e139db4f",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 6,
+    "errors": {}
+  },
+  "model/player_arm_R.glb": {
+    "hash": "51b0fbf55f68859b434904288b04e7c27b7cb0815092d6ec501d98bd35e81b14",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 6,
+    "errors": {}
+  },
+  "model/revolver.glb": {
+    "hash": "2da094543d49ae9a9b18bb10ba7c2d2de78af4c6bbe2c5a3dc692ee68c017419",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 4,
+    "errors": {}
+  },
+  "model/rifle.glb": {
+    "hash": "1257b40fca8ed2955dfa11ee25b34692bbacf6248d21d1ba41c04427ef14042f",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 3,
+    "errors": {}
+  },
+  "model/scatter.glb": {
+    "hash": "a3f00bdfe59d9bbe0a54ad91b1b6e0a5a515ecc17972a7cb943b566fbf1366f2",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 3,
+    "errors": {}
+  },
+  "model/smg.glb": {
+    "hash": "fc2e8787a9cfe9ee394362a1135187e2039884c1785928f5d0ad17989ff5bfc7",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 3,
+    "errors": {}
+  },
+  "model/sniper_rifle.glb": {
+    "hash": "0b12026d032b3464e6606f9e49e7758682cf88353b5df423a52c436074421958",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 3,
+    "errors": {}
+  },
+  "model/wall_segment.glb": {
+    "hash": "ecb271da7571eac1d65840a302be6e4bb25379707b7ae85f3c92b4a1deaad0d4",
+    "version": "732f594c01cbe86f86b3f0280d09c23d10f0c3693a86d3ea44f31c8a3d6f8f3f",
+    "type": "model",
+    "status": "audit-ok",
+    "findings": 0,
+    "errors": {}
+  }
+}

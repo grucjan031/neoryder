@@ -2514,6 +2514,23 @@
       "gain": 0.12
     }
   ],
+  "auditIgnore": [
+    {
+      "rule": "forbiddenColor",
+      "path": "displayPanels[13].color",
+      "reason": "Kabel wrogiego wzmacniacza Chóru. Scenariusz M18, warstwa 5, wymaga czerwonej izolacji."
+    },
+    {
+      "rule": "forbiddenColor",
+      "path": "displayPanels[14].color",
+      "reason": "Kabel wrogiego wzmacniacza Chóru. Scenariusz M18, warstwa 5, wymaga czerwonej izolacji."
+    },
+    {
+      "rule": "forbiddenColor",
+      "path": "displayPanels[15].color",
+      "reason": "Kabel wrogiego wzmacniacza Chóru. Scenariusz M18, warstwa 5, wymaga czerwonej izolacji."
+    }
+  ],
   "chorusRelay": {
     "position": { "x": 157.39200026901952, "y": 1.75, "z": 0.698811421776806 },
     "emitter": { "x": 158.06814834742187, "y": 8.55, "z": 0.5176380902050415 },
