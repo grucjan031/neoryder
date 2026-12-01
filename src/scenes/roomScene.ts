@@ -641,14 +641,16 @@ export class RoomScene implements Scene {
           alive: !this.health.dead,
         };
       },
-      hostiles: () => {
+      hostiles: (includeUnalerted) => {
         const list: { id: EntityId; position: Vec3; centerM: number }[] = [];
         if (this.passiveEncounter || this.victoryHold) return list;
         this.manager.forEach((enemy) => {
           if (
             !enemy.removed &&
             enemy.current.state !== 'dead' &&
-            (!enemy.perception || enemy.perception.state === 'alerted')
+            (includeUnalerted ||
+              !enemy.perception ||
+              enemy.perception.state === 'alerted')
           )
             list.push({
               id: enemy.id,
@@ -1988,8 +1990,8 @@ export class RoomScene implements Scene {
       reviving || this.focusedButton ? withoutAction(input, 'power2') : input,
       this.puzzle ? dt : undefined,
     );
-    if (input.pressed.has('squadCommand') && this.squad.size > 0)
-      this.squad.toggleOrder();
+    if (this.squad.size > 0)
+      this.squad.aimCommand(this.aim(), input.pressed.has('squadCommand'));
     if (!(dt > 0)) {
       this.manager.step(dt);
       return;

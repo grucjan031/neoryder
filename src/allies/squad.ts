@@ -9,6 +9,7 @@ import type { EntityId } from '../core/events';
 import type { Vec3 } from '../core/math';
 import { Stats } from '../core/stats';
 import { CollisionGroup, interactionGroups } from '../physics';
+import { resolveSquadOrder, type OrderHit, type SquadOrder } from './orders';
 import { Ally } from './ally';
 import type {
   AllyEnvironment,
@@ -16,7 +17,6 @@ import type {
   AllyHostile,
   AllyLeader,
   AllyNavigation,
-  AllyOrder,
   AllyReviveSource,
   AllySnapshot,
 } from './ally';
@@ -44,7 +44,9 @@ export interface SquadHost {
   navigation(): AllyNavigation | null;
   leader(): SquadLeader;
   /** Żywi wrogowie: stopy i wysokość środka sylwetki. */
-  hostiles(): readonly Omit<AllyHostile, 'attackingPlayer'>[];
+  hostiles(
+    includeUnalerted?: boolean,
+  ): readonly Omit<AllyHostile, 'attackingPlayer'>[];
 }
 
 export interface AllyPose {
@@ -77,7 +79,11 @@ export class AllySquad {
   private readonly enemyTargets = new Map<EntityId, EntityId>();
   private hostileCache: AllyHostile[] = [];
   private timeS = 0;
-  private _order: AllyOrder = 'follow';
+  private _order: SquadOrder = { order: 'follow' };
+  private resume: SquadOrder = { order: 'follow' };
+  private focusUntil = 0;
+  private formationYaw = 0;
+  private hit: OrderHit = null;
   private readonly env: AllyEnvironment;
 
   constructor(private readonly host: SquadHost) {
@@ -130,7 +136,7 @@ export class AllySquad {
   get size(): number {
     return this.members.length;
   }
-  get order(): AllyOrder {
+  get order(): SquadOrder {
     return this._order;
   }
   /** Zabójstwa całej drużyny (bez gracza). */
@@ -195,7 +201,7 @@ export class AllySquad {
     entities.bindCollider(entity, collider.handle);
     const member: Member = { ally, collider, previous: pose(ally) };
     this.members.push(member);
-    ally.setOrder(this._order);
+    ally.setOrder(this._order, this.formationYaw);
     if (hp !== undefined) {
       if (hp <= 0) ally.knockDown(null);
       else health.set(Math.min(hp, health.max));
@@ -235,19 +241,128 @@ export class AllySquad {
     for (const member of this.members.splice(0)) this.release(member);
     this.attackers.clear();
     this.enemyTargets.clear();
-    this._order = 'follow';
+    this._order = { order: 'follow' };
+    this.hit = null;
   }
 
-  setOrder(order: AllyOrder): void {
-    if (order === this._order) return;
-    this._order = order;
-    for (const { ally } of this.members) ally.setOrder(order);
-    this.host.ctx.bus.emit('ally_order', { order });
+  setOrder(order: 'hold' | 'follow'): void {
+    if (order !== this.order.order) this.issue({ order });
   }
 
-  toggleOrder(): AllyOrder {
-    this.setOrder(this._order === 'follow' ? 'hold' : 'follow');
-    return this._order;
+  toggleOrder(): 'hold' | 'follow' {
+    const next = this.order.order === 'follow' ? 'hold' : 'follow';
+    this.setOrder(next);
+    return next;
+  }
+
+  issue(command: SquadOrder): void {
+    this.applyOrder(command, false);
+  }
+
+  private applyOrder(command: SquadOrder, restoring: boolean): void {
+    if (command.order === 'focus') {
+      if (this.order.order !== 'focus')
+        this.resume =
+          this.order.order === 'move' ? this.order : { order: 'follow' };
+      this.focusUntil = this.timeS + this.host.ctx.tuning.allies.focusTimeoutS;
+    }
+    if (command.order === 'move' && !restoring)
+      this.formationYaw = this.host.leader().yaw;
+    this._order = command;
+    for (const { ally } of this.members)
+      ally.setOrder(command, this.formationYaw);
+    this.host.ctx.bus.emit('ally_order', command);
+    const kind = {
+      follow: 'orderFollow',
+      cover: 'orderCover',
+      focus: 'orderFocus',
+      move: 'orderMove',
+      hold: null,
+    } as const;
+    const bark = kind[command.order];
+    if (bark && !restoring)
+      this.members.find((m) => !m.ally.down)?.ally.bark(bark, true);
+  }
+
+  get nextOrder(): SquadOrder {
+    return resolveSquadOrder(
+      { hit: this.hit, current: this.order.order },
+      this.host.ctx.tuning.allies,
+    );
+  }
+
+  get focusTarget(): AllyHostile | undefined {
+    const command = this.order;
+    return command.order === 'focus'
+      ? this.hostileCache.find((h) => h.id === command.targetId)
+      : undefined;
+  }
+
+  aimCommand(
+    { origin, dir }: { origin: Vec3; dir: Vec3 },
+    pressed: boolean,
+  ): void {
+    const { world, hurtboxes, ctx } = this.host;
+    const t = ctx.tuning.allies;
+    const ray = new Ray(origin, dir);
+    const hit = world.castRayAndGetNormal(
+      ray,
+      Math.max(t.orderRangeM, t.orderMoveRangeM),
+      true,
+      undefined,
+      interactionGroups(
+        CollisionGroup.PlayerProjectile,
+        CollisionGroup.World | CollisionGroup.Enemy,
+      ),
+      undefined,
+      undefined,
+      (c) =>
+        hurtboxes.get(c.handle) !== undefined ||
+        ((c.collisionGroups() >>> 16) & CollisionGroup.World) !== 0,
+    );
+    this.hit = null;
+    if (hit) {
+      const distance = hit.timeOfImpact;
+      const entity = hurtboxes.get(hit.collider.handle)?.entity;
+      if (
+        entity !== undefined &&
+        this.host.entities.team(entity) === 'enemy' &&
+        !this.host.damage.health(entity)?.dead
+      )
+        this.hit = { kind: 'enemy', distance, targetId: entity };
+      else if (
+        entity === undefined &&
+        distance <= t.orderMoveRangeM &&
+        hit.normal.y >=
+          Math.cos((ctx.tuning.player.maxSlopeDeg * Math.PI) / 180)
+      ) {
+        const point = ray.pointAt(distance);
+        this.hit = {
+          kind: 'floor',
+          point: { ...point },
+          distance,
+          reachable: this.canMove(point),
+        };
+      }
+    }
+    if (pressed) this.issue(this.nextOrder);
+  }
+
+  private canMove(point: Vec3): boolean {
+    const nav = this.host.navigation();
+    const from = this.host.leader().position;
+    const t = this.host.ctx.tuning.allies;
+    if (!nav)
+      return (
+        Math.abs(point.y - from.y) <= t.maxStepM && this.ground(point) !== null
+      );
+    const path = nav.path(from, point);
+    const cell = path.at(-2);
+    return (
+      !!cell &&
+      Math.abs(cell.y - point.y) <= t.maxStepM &&
+      Math.hypot(cell.x - point.x, cell.z - point.z) <= t.navCellM
+    );
   }
 
   /** Powalony sojusznik w zasięgu gracza (najbliższy), którego można teraz podnieść. */
@@ -277,11 +392,20 @@ export class AllySquad {
     if (!(dt > 0) || this.members.length === 0) return;
     this.timeS += dt;
     const memory = this.host.ctx.tuning.allies.threatMemoryS;
-    this.hostileCache = this.host.hostiles().map((hostile) => ({
-      ...hostile,
-      attackingPlayer:
-        (this.attackers.get(hostile.id) ?? -Infinity) > this.timeS - memory,
-    }));
+    this.hostileCache = this.host
+      .hostiles(this.order.order === 'focus')
+      .map((hostile) => ({
+        ...hostile,
+        attackingPlayer:
+          (this.order.order === 'cover' &&
+            this.enemyTargets.get(hostile.id) === this.host.leader().id) ||
+          (this.attackers.get(hostile.id) ?? -Infinity) > this.timeS - memory,
+      }));
+    if (
+      this.order.order === 'focus' &&
+      (this.timeS >= this.focusUntil || !this.focusTarget)
+    )
+      this.applyOrder(this.resume, true);
     if (reviveHeld) this.reviveCandidate()?.assist();
     for (const member of this.members) {
       member.previous = pose(member.ally);
@@ -403,6 +527,44 @@ export class AllySquad {
     register('ally follow', 'ally follow — drużyna idzie za graczem', () => {
       this.setOrder('follow');
       return 'Drużyna idzie za graczem.';
+    });
+    register('ally cover', 'ally cover — osłaniaj gracza', () => {
+      this.issue({ order: 'cover' });
+      return 'Drużyna osłania gracza.';
+    });
+    register('ally focus', 'ally focus <enemyId|nearest>', (args) => {
+      const from = this.host.leader().position;
+      const distance = (h: Omit<AllyHostile, 'attackingPlayer'>) =>
+        Math.hypot(
+          h.position.x - from.x,
+          h.position.y - from.y,
+          h.position.z - from.z,
+        );
+      const enemies = this.host.hostiles(true);
+      const target =
+        args[0] === 'nearest'
+          ? [...enemies].sort((a, b) => distance(a) - distance(b))[0]
+          : enemies.find((h) => h.id === Number(args[0]));
+      if (args.length !== 1 || !target)
+        return 'Podaj identyfikator żywego wroga lub nearest.';
+      this.issue({ order: 'focus', targetId: target.id });
+      return 'Drużyna skupia ogień.';
+    });
+    register('ally move', 'ally move <x> <z>', (args) => {
+      const [x, z] = args.map(Number);
+      if (
+        args.length !== 2 ||
+        x === undefined ||
+        z === undefined ||
+        !Number.isFinite(x) ||
+        !Number.isFinite(z)
+      )
+        return 'Użycie: ally move <x> <z>';
+      const y = this.ground({ x, z, y: this.host.leader().position.y });
+      if (y === null || !this.canMove({ x, y, z }))
+        return 'Punkt nieosiągalny.';
+      this.issue({ order: 'move', point: { x, y, z } });
+      return 'Drużyna idzie na pozycję.';
     });
     register('ally status', 'ally status — stan drużyny', () =>
       JSON.stringify(this.snapshots()),

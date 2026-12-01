@@ -1,6 +1,19 @@
 {
   "title": "Drużyna",
-  "orders": { "follow": "za mną", "hold": "trzymać pozycję" },
+  "orders": {
+    "follow": "za mną",
+    "hold": "trzymać pozycję",
+    "focus": "skupiony ogień",
+    "move": "na pozycję",
+    "cover": "osłona"
+  },
+  "hints": {
+    "follow": "Za mną",
+    "hold": "Trzymaj pozycję",
+    "focus": "Skup ogień",
+    "move": "Idź tutaj",
+    "cover": "Osłaniaj mnie"
+  },
   "states": {
     "follow": "Idzie za tobą",
     "hold": "Trzyma pozycję",

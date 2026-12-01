@@ -2635,15 +2635,15 @@ System: `docs/systems/allies.md`. Kod: `src/allies/`, dane `src/data/allies/*.js
 | `ally_downed`    | `{ id, ally, source }`                                               | zdrowie 0; `source` to sprawca albo null          |
 | `ally_revived`   | `{ id, ally, by: 'player' \| 'checkpoint' \| 'debug' }`              | sojusznik wstał                                   |
 | `ally_evacuated` | `{ id, ally }`                                                       | nikt nie podniósł przez `downedTimeoutS`          |
-| `ally_bark`      | `{ id, ally, kind, text }`                                           | kwestia: `contact`, `reload`, `downed`, `revived`, `objective` |
-| `ally_order`     | `{ order: 'follow' \| 'hold' }`                                      | zmiana rozkazu drużyny                            |
+| `ally_bark`      | `{ id, ally, kind, text }`                                           | kwestia: `contact`, `reload`, `downed`, `revived`, `objective`, `orderFocus`, `orderMove`, `orderFollow`, `orderCover` |
+| `ally_order`     | `{ order: 'follow' \| 'hold' \| 'cover' } albo { order: 'move', point: Vec3 } albo { order: 'focus', targetId: EntityId }`                                      | zmiana rozkazu drużyny                            |
 
 Zabójstwo sojusznika to zwykłe `enemy_killed` z `killer` = encja sojusznika; obrażenia przechodzą
 przez `DamageSystem` (`damage_dealt`, `health_changed`).
 
 ### Wejście
 
-Akcja `squadCommand` (domyślnie `KeyT`) przełącza rozkaz drużyny. Podnoszenie powalonego używa
+Akcja `squadCommand` (domyślnie `KeyT`) wydaje kontekstowy rozkaz drużyny według promienia kamery. Podnoszenie powalonego używa
 akcji `power2` (klawisz interakcji); gdy powalony jest w zasięgu, moc 2 nie dostaje tego klawisza.
 
 ### Wybór celów — `src/allies/targeting.ts`
@@ -2651,7 +2651,7 @@ akcji `power2` (klawisz interakcji); gdy powalony jest w zasięgu, moc 2 nie dos
 ```ts
 selectHostileTarget(from, candidates: HostileCandidate[], { allyBias, stickyBias, currentId? })
   : HostileCandidate | null; // cel wroga: gracz ×1, sojusznik ×allyBias, bieżący cel ×stickyBias
-selectAllyTarget(from, candidates: AllyTargetCandidate[], { rangeM, attackerBias, stickyBias, currentId? }, visible)
+selectAllyTarget(from, candidates: AllyTargetCandidate[], { rangeM, attackerBias, stickyBias, currentId?, focusId?, focusRangeScale? }, visible)
   : AllyTargetCandidate | null; // cel sojusznika: najbliższy widoczny w zasięgu
 ```
 
@@ -2662,7 +2662,7 @@ bez argumentu zostaje dla dyrektora i `targetForward`.
 ### Drużyna — `src/allies/squad.ts`
 
 `new AllySquad(host: SquadHost)` — `host` podaje `ctx`, Rapiera, `entities`, `damage`, `hurtboxes`,
-`projectiles`, `navigation()`, `leader()` (gracz: id, stopy, yaw, czy żyje) i `hostiles()`.
+`projectiles`, `navigation()`, `leader()` (gracz: id, stopy, yaw, czy żyje) i `hostiles(includeUnalerted?)`.
 
 ```ts
 add(id: string, feet: Vec3, hp?: number): Ally | null;   remove(id: string): boolean;
@@ -2670,7 +2670,8 @@ join(id: string, hp?: number): Ally | null;  // przy graczu; hp 0 = powalony (st
 exportState(): { id: string; hp: number }[]; // do zapisu runu; powalony ma hp 0
 dismiss(): void;                             // usuwa całą drużynę (reset areny)
 step(dt: number, reviveHeld: boolean): void;
-setOrder(order: 'follow' | 'hold'): void;   toggleOrder(): AllyOrder;
+issue(command: SquadOrder): void; // payload ally_order; query('squadOrder') zwraca ten sam kształt
+setOrder(order: 'follow' | 'hold'): void; toggleOrder(): 'follow' | 'hold'; // zgodność z poprzednim API
 reviveCandidate(): Ally | null;             knockDown(id): boolean;   revive(id, by?): boolean;
 restore(at?: Vec3): void;                   bark(kind: AllyBark): void;
 targetFor(enemy, player | null): { id; position; yaw? } | null;
@@ -2682,7 +2683,7 @@ snapshots(): AllySnapshot[];                forEachPose(cb): void;    registerCo
 - `RoomSceneOptions.allies?: LevelAlly[]`; bez niego scena czyta `allies` z układu.
 - `addAlly(id, spawn)`, `allyDependencyDone(kind, id)`, `restoreAllies(position?)`, `allySnapshots()`.
 - `resetLevelCombat` stawia drużynę przy checkpoincie; `wave_cleared` przywraca ewakuowanych.
-- Zapytania: `allies`, `allyKills`, `squadOrder`. Komendy: `ally spawn|down|revive|hold|follow|status`.
+- Zapytania: `allies`, `allyKills`, `squadOrder`. Komendy: `ally spawn|down|revive|hold|follow|cover|focus <enemyId lub nearest>|move <x> <z>|status`.
 
 ### Drużyna w runie, trybach i na arenie — `src/allies/roster.ts`
 

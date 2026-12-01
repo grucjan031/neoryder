@@ -29,6 +29,7 @@ async function setup() {
   );
   const bus = new EventBus();
   const commands = new CommandRegistry();
+  const worldView = new Scene();
   await scene.init(
     {
       bus,
@@ -38,12 +39,13 @@ async function setup() {
       tuning: structuredClone(tuning),
       debug: false,
     },
-    new Scene(),
+    worldView,
   );
   const allies = () => scene.query('allies') as AllySnapshot[];
   return {
     scene,
     bus,
+    worldView,
     allies,
     ally: (id: string) => allies().find((a) => a.id === id)!,
     step: (n = 1, held: string[] = [], pressed: string[] = []) => {
@@ -88,6 +90,52 @@ describe('scena ally-test', () => {
     }
   }, 60_000);
 
+  it('znaczniki rozkazów zmieniają skalę i znikają po zmianie rozkazu', async () => {
+    const s = await setup();
+    try {
+      const move = s.worldView.getObjectByName('squadMoveMarker')!;
+      const focus = s.worldView.getObjectByName('squadFocusMarker')!;
+      const render = (frameDt = 0) => s.scene.render(1, frameDt);
+      expect(move.visible).toBe(false);
+      expect(focus.visible).toBe(false);
+
+      expect(s.run('ally move 0 4')).toBe('Drużyna idzie na pozycję.');
+      const order = s.scene.query('squadOrder') as { point: Vec3 };
+      render(0.2);
+      expect(move.visible).toBe(true);
+      expect(move.position.y).toBeCloseTo(order.point.y + 0.03);
+      expect(move.scale.x * 1.4).toBeCloseTo(0.6);
+      render(0.2);
+      expect(move.scale.x * 1.4).toBeGreaterThan(0.6);
+      expect(move.scale.x * 1.4).toBeLessThan(1.4);
+      render();
+      expect(move.scale.x * 1.4).toBeCloseTo(1.4);
+
+      expect(s.run('ally move 0 4')).toBe('Drużyna idzie na pozycję.');
+      render();
+      expect(move.scale.x * 1.4).toBeCloseTo(0.6);
+      s.run('ally follow');
+      render();
+      expect(move.visible).toBe(false);
+
+      s.run('spawn turret');
+      expect(s.run('ally focus nearest')).toBe('Drużyna skupia ogień.');
+      s.step();
+      render(0.5);
+      expect(focus.visible).toBe(true);
+      expect(focus.position.y).toBeCloseTo(0.7);
+      render(1);
+      expect(focus.scale.x).toBeCloseTo(1.08);
+      render();
+      expect(focus.scale.x).toBeCloseTo(0.92);
+      s.run('ally follow');
+      render();
+      expect(focus.visible).toBe(false);
+    } finally {
+      s.scene.dispose();
+    }
+  });
+
   it('wrogowie atakują sojuszników, gdy ci są bliżej niż gracz', async () => {
     const s = await setup();
     try {
@@ -130,9 +178,10 @@ describe('scena ally-test', () => {
       expect(events).toEqual(['down:nadia', 'up:nadia:player']);
 
       expect(s.run('ally hold')).toBe('Drużyna trzyma pozycję.');
-      expect(s.scene.query('squadOrder')).toBe('hold');
+      expect(s.scene.query('squadOrder')).toEqual({ order: 'hold' });
+      s.run('look 0 85');
       s.step(1, [], ['squadCommand']);
-      expect(s.scene.query('squadOrder')).toBe('follow');
+      expect(s.scene.query('squadOrder')).toEqual({ order: 'follow' });
       expect(s.run('ally follow')).toBe('Drużyna idzie za graczem.');
       expect(events.slice(2)).toEqual(['order:hold', 'order:follow']);
       expect(s.run('ally spawn nadia')).toMatch(/już jest/);

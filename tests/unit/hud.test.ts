@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { AllySnapshot } from '../../src/allies/ally';
 import { EventBus } from '../../src/core/events';
 import {
   Hud,
@@ -16,6 +17,48 @@ import { EntityRegistry } from '../../src/core/entities';
 import { SIM_DT } from '../../src/core/loop';
 import { Stats } from '../../src/core/stats';
 import { tuning } from '../../src/core/tuning';
+import { SquadHud } from '../../src/ui/squadHud';
+
+it('pokazuje bieżący rozkaz i kontekst klawisza w osobnych liniach HUD-u drużyny', () => {
+  const hud = new SquadHud(new EventBus(), () => 1);
+  const ally: AllySnapshot = {
+    id: 'nadia',
+    entity: 1,
+    name: 'Nadia',
+    role: 'rifleman',
+    state: 'follow',
+    order: 'follow',
+    position: { x: 0, y: 0, z: 0 },
+    yaw: 0,
+    hp: 100,
+    maxHp: 100,
+    motion: 'idle',
+    aiming: false,
+    shotS: null,
+    reviveProgress: 0,
+    evacuated: false,
+    target: null,
+    kills: 0,
+    shots: 0,
+    stuckEvents: 0,
+  };
+  try {
+    hud.update([ally], 'focus', 'focus', null);
+    const current = document.querySelector('.squad-hud__order-current');
+    const hint = document.querySelector('.squad-hud__order-hint');
+    const key = hint?.querySelector('kbd');
+    expect(current?.textContent).toBe('Drużyna // skupiony ogień');
+    expect(hint?.textContent).toBe('T Skup ogień');
+    expect(key?.textContent).toBe('T');
+
+    hud.update([ally], 'move', 'follow', null);
+    expect(current?.textContent).toBe('Drużyna // na pozycję');
+    expect(hint?.textContent).toBe('T Za mną');
+    expect(hint?.querySelector('kbd')).toBe(key);
+  } finally {
+    hud.dispose();
+  }
+});
 
 describe('Hud', () => {
   it('shows jammed only for player power slots and clears on expiry and reset', () => {

@@ -30,6 +30,10 @@
     "accentColor": "#ffae1a"
   },
   "barks": {
+    "orderFocus": ["Ten? Już mój.", "Biorę wskazanego."],
+    "orderMove": ["Tam stanę.", "Zajmę punkt."],
+    "orderFollow": ["Idę.", "Prowadź."],
+    "orderCover": ["Plecy masz czyste.", "Jestem przy tobie."],
     "contact": ["Kontakt. Biorę bliższych.", "Idą na nas."],
     "reload": ["Rozpraszacz gorący, chwila!", "Chłodzę lufę."],
     "downed": ["Leżę. Podnieś mnie."],

@@ -15,7 +15,8 @@ export type AllyState =
   | 'hold'
   | 'downed'
   | 'reviving';
-export type AllyOrder = 'follow' | 'hold';
+export type { AllyOrder } from './orders';
+import type { AllyOrder, SquadOrder } from './orders';
 export type AllyMotion = 'idle' | 'walk' | 'run';
 export type AllyParams = Tuning['allies'];
 export type AllyReviveSource = 'player' | 'checkpoint' | 'debug';
@@ -118,6 +119,7 @@ export class Ally {
   private _yaw = 0;
   private readonly pos: Vec3;
   private holdPoint: Vec3;
+  private focusId: EntityId | null = null;
   private targetId: EntityId | null = null;
   private retargetS = 0;
   private unseenS = 0;
@@ -191,12 +193,35 @@ export class Ally {
     return { x: this.pos.x, y: this.pos.y + this.params.chestM, z: this.pos.z };
   }
 
-  setOrder(order: AllyOrder): void {
+  private get anchorState(): 'follow' | 'hold' {
+    return this._order === 'hold' || this._order === 'move' ? 'hold' : 'follow';
+  }
+
+  private get followDistance(): number {
+    return this._order === 'cover'
+      ? this.params.coverFollowDistanceM
+      : this.definition.followDistanceM;
+  }
+
+  setOrder(
+    command: SquadOrder | 'follow' | 'hold',
+    formationYaw = this.env.leader().yaw,
+  ): void {
+    const issued = typeof command === 'string' ? { order: command } : command;
+    const { order } = issued;
     this._order = order;
+    this.focusId = issued.order === 'focus' ? issued.targetId : null;
+    this.targetId = null;
+    this.retargetS = 0;
+    this.resetCombat();
+    if (issued.order === 'move')
+      this.holdPoint = this.slotPoint(
+        { ...this.env.leader(), position: issued.point, yaw: formationYaw },
+        this.params.regroupRadiusM,
+      );
     this.moving = false;
     if (order === 'hold') this.holdPoint = { ...this.pos };
-    if (this._state === 'follow' || this._state === 'hold')
-      this.setState(order);
+    if (!this.down) this.setState(this.anchorState);
   }
 
   /** Gracz podnosi powalonego w tym kroku (wołać przed `step`). */
@@ -237,7 +262,7 @@ export class Ally {
     this.assisted = false;
     this._evacuated = false;
     if (this._order === 'hold') this.holdPoint = { ...this.pos };
-    this.setState(this._order);
+    this.setState(this.anchorState);
     this.env.emit(this, { type: 'revived', by });
     this.bark('revived', true);
   }
@@ -280,23 +305,53 @@ export class Ally {
     }
     const leader = this.env.leader();
     let gap = horizontal(this.pos, leader.position);
-    if (this._order === 'follow' && leader.alive && gap > p.teleportDistanceM) {
+    if (
+      this.anchorState === 'follow' &&
+      leader.alive &&
+      gap > p.teleportDistanceM
+    ) {
       this.teleportNear(leader);
       gap = horizontal(this.pos, leader.position);
     }
-    if (this._order !== 'follow' || !leader.alive) this.leashed = false;
+    if (this.anchorState !== 'follow' || !leader.alive) this.leashed = false;
     else if (gap > p.leashM) this.leashed = true;
     else if (gap <= p.leashResumeM) this.leashed = false;
     const target = this.acquire(dt);
     if (this._state === 'takeCover') this.stepCover(dt, target);
     else if (this._state === 'reposition') this.stepReposition(dt, target);
-    else if (target && !this.leashed) {
+    else if (
+      this._order === 'move' &&
+      horizontal(this.pos, this.holdPoint) > p.arrivalM
+    ) {
+      this.setState('hold');
+      if (!this.moveTo(this.holdPoint, this.stats.get('moveSpeed'), dt))
+        this.trackStuck(dt, leader);
+    } else if (target && !this.leashed) {
       this.setState('engage');
       this.stepEngage(dt, target);
     } else {
       this.resetCombat();
-      this.setState(this._order);
-      this.stepAnchor(dt, leader, gap);
+      this.setState(this.anchorState);
+      const focus =
+        this.focusId === null
+          ? undefined
+          : this.env.hostiles().find((h) => h.id === this.focusId);
+      if (focus && !this.leashed && leader.alive) {
+        const from = leader.position;
+        const scale = Math.min(
+          1,
+          p.leashM / Math.max(epsilon, horizontal(focus.position, from)),
+        );
+        this.moveTo(
+          {
+            x: from.x + (focus.position.x - from.x) * scale,
+            y: focus.position.y,
+            z: from.z + (focus.position.z - from.z) * scale,
+          },
+          this.stats.get('moveSpeed'),
+          dt,
+        );
+      } else this.stepAnchor(dt, leader, gap);
     }
     if (this._motion === 'idle') this.separate(dt);
   }
@@ -400,12 +455,19 @@ export class Ally {
       })),
       {
         rangeM: this.definition.engageRangeM,
-        attackerBias: p.playerAttackerBias,
+        attackerBias:
+          this._order === 'cover' ? p.coverAttackerBias : p.playerAttackerBias,
+        focusId: this.focusId,
+        focusRangeScale: p.focusRangeScale,
         stickyBias: p.stickyBias,
         currentId: this.targetId,
       },
       (candidate) => this.env.clear(eye, candidate.position),
     );
+    if (this.focusId !== null && picked?.id !== this.focusId) {
+      this.targetId = null;
+      return null;
+    }
     if (picked) {
       if (this.targetId === null) this.bark('contact');
       this.targetId = picked.id;
@@ -491,8 +553,12 @@ export class Ally {
 
   private afterBurst(target: AllyHostile): void {
     const p = this.params;
+    if (this._order === 'move') return;
     if (
-      this.health.current / this.health.max <= p.coverHpFraction &&
+      this.health.current / this.health.max <=
+        (this._order === 'cover'
+          ? p.coverOrderHpFraction
+          : p.coverHpFraction) &&
       this.coverRetryS <= 0
     ) {
       this.coverRetryS = p.coverRetryS;
@@ -592,7 +658,7 @@ export class Ally {
 
   private leaveTactic(target: AllyHostile | null): void {
     this.resetCombat();
-    this.setState(target && !this.leashed ? 'engage' : this._order);
+    this.setState(target && !this.leashed ? 'engage' : this.anchorState);
   }
 
   // ------------------------------------------------------------------ ruch
@@ -605,12 +671,14 @@ export class Ally {
       this.resetStuck();
       return;
     }
-    const follow = this._order === 'follow';
+    const follow = this.anchorState === 'follow';
     if (follow && !leader.alive) return;
     const goal = follow ? this.slotPoint(leader) : this.holdPoint;
     if (!this.moving)
       this.moving = follow
-        ? gap > this.definition.followDistanceM + p.followSlackM
+        ? this._order === 'cover'
+          ? horizontal(this.pos, goal) > p.arrivalM * 2
+          : gap > this.followDistance + p.followSlackM
         : horizontal(this.pos, goal) > p.arrivalM * 2;
     if (!this.moving) {
       this.resetStuck();
@@ -625,7 +693,7 @@ export class Ally {
   }
 
   /** Miejsce w szyku za plecami gracza; gdy zasłania je ściana, celem jest sam gracz. */
-  private slotPoint(leader: AllyLeader): Vec3 {
+  private slotPoint(leader: AllyLeader, distance = this.followDistance): Vec3 {
     const p = this.params;
     const rank = Math.floor(this.slot / 2) + 1;
     const angle =
@@ -635,9 +703,9 @@ export class Ally {
         ((p.slotSpreadDeg * Math.PI) / 180);
     // Za plecami: przeciwnie do przodu kamery (−sin, −cos).
     const point = {
-      x: leader.position.x + Math.sin(angle) * this.definition.followDistanceM,
+      x: leader.position.x + Math.sin(angle) * distance,
       y: leader.position.y,
-      z: leader.position.z + Math.cos(angle) * this.definition.followDistanceM,
+      z: leader.position.z + Math.cos(angle) * distance,
     };
     const ground = this.env.ground(point);
     const chest = (v: Vec3): Vec3 => ({ ...v, y: v.y + p.chestM });
@@ -778,7 +846,8 @@ export class Ally {
     if (this.stuckS < p.stuckS) return;
     this._stuckEvents++;
     this.avoidSide = -this.avoidSide;
-    if (this._order === 'follow' && leader.alive) this.teleportNear(leader);
+    if (this.anchorState === 'follow' && leader.alive)
+      this.teleportNear(leader);
     else {
       const next = this.env
         .navigation()

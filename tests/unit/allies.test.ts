@@ -14,6 +14,7 @@ import {
   allySchema,
   loadAllyDefinitions,
 } from '../../src/allies/allySchema';
+import { resolveSquadOrder, type OrderHit } from '../../src/allies/orders';
 import { AllySquad } from '../../src/allies/squad';
 import {
   selectAllyTarget,
@@ -41,6 +42,49 @@ import { missionDefinitions } from '../../src/world/missions';
 
 const DT = 1 / 60;
 const v = (x: number, z: number, y = 0): Vec3 => ({ x, y, z });
+
+describe('kontekst rozkazu', () => {
+  const point = v(2, 3);
+  const t = tuning.allies;
+  const enemy = {
+    kind: 'enemy',
+    targetId: 7,
+    distance: t.orderRangeM,
+  } as const;
+  const floor = {
+    kind: 'floor',
+    point,
+    reachable: true,
+    distance: t.orderMoveRangeM,
+  } as const;
+  it('akceptuje granicę zasięgu dla obu rodzajów trafień', () => {
+    expect(resolveSquadOrder({ hit: enemy, current: 'move' })).toEqual({
+      order: 'focus',
+      targetId: 7,
+    });
+    expect(resolveSquadOrder({ hit: floor, current: 'focus' })).toEqual({
+      order: 'move',
+      point,
+    });
+  });
+  it('brak trafienia, ściana, nieosiągalny punkt i zbyt duża odległość przełączają szyk', () => {
+    const misses: OrderHit[] = [
+      null,
+      { ...floor, reachable: false },
+      { ...floor, distance: floor.distance + 1 },
+      { ...enemy, distance: enemy.distance + 1 },
+    ];
+    for (const hit of misses) {
+      expect(resolveSquadOrder({ hit, current: 'follow' })).toEqual({
+        order: 'cover',
+      });
+      for (const current of ['focus', 'move', 'cover', 'hold'] as const)
+        expect(resolveSquadOrder({ hit, current })).toEqual({
+          order: 'follow',
+        });
+    }
+  });
+});
 
 describe('dane sojuszników', () => {
   it('ładuje Nadię i Szrona z kompletem kwestii i poprawnymi liczbami', () => {
@@ -70,6 +114,21 @@ describe('dane sojuszników', () => {
         barks: { ...nadiaData.barks, downed: [] },
       }).success,
     ).toBe(false);
+    for (const kind of [
+      'orderFocus',
+      'orderMove',
+      'orderFollow',
+      'orderCover',
+    ] as const) {
+      expect(
+        allySchema.safeParse({
+          ...nadiaData,
+          barks: { ...nadiaData.barks, [kind]: ['Jedna.'] },
+        }).success,
+      ).toBe(false);
+      for (const ally of allyDefinitions.values())
+        expect(new Set(ally.barks[kind]).size).toBe(2);
+    }
     expect(allySchema.safeParse({ ...nadiaData, extra: 1 }).success).toBe(
       false,
     );
@@ -284,6 +343,23 @@ const enemyAt = (x: number, z: number, id = 5): AllyHostile => ({
 });
 
 describe('maszyna stanów sojusznika', () => {
+  it('focus wybiera wskazanego w rozszerzonym zasięgu, cover woli zagrożenie dla gracza', () => {
+    const h = harness();
+    h.hostiles.push(
+      enemyAt(0, 5, 1),
+      { ...enemyAt(0, 16, 2), attackingPlayer: true },
+      enemyAt(0, 34, 3),
+    );
+    h.step(DT);
+    expect(h.ally.snapshot().target).toBe(1);
+    h.ally.setOrder({ order: 'cover' });
+    h.step(DT);
+    expect(h.ally.snapshot().target).toBe(2);
+    h.ally.setOrder({ order: 'focus', targetId: 3 });
+    h.step(DT);
+    expect(h.ally.snapshot().target).toBe(3);
+  });
+
   it('follow: stoi przy graczu, rusza za nim i dogania biegiem', () => {
     const h = harness();
     h.step(1);
@@ -529,6 +605,58 @@ describe('drużyna w świecie Rapiera', () => {
       t,
     };
   }
+
+  it('focus wraca do move po czasie i do follow po utracie wroga', async () => {
+    const s = await world();
+    try {
+      s.squad.join('nadia');
+      const move = { order: 'move', point: v(4, -4) } as const;
+      s.squad.issue(move);
+      s.squad.issue({ order: 'focus', targetId: s.enemyId });
+      s.step(s.t.allies.focusTimeoutS - DT);
+      expect(s.squad.order.order).toBe('focus');
+      s.step(2 * DT);
+      expect(s.squad.order).toEqual(move);
+      s.squad.setOrder('follow');
+      s.squad.issue({ order: 'focus', targetId: s.enemyId });
+      s.state.enemyAlive = false;
+      s.step(DT);
+      expect(s.squad.order).toEqual({ order: 'follow' });
+    } finally {
+      s.squad.dispose();
+      s.w.free();
+    }
+  });
+
+  it('move rozstawia drużynę wokół punktu i odtwarza szyk po walce', async () => {
+    const s = await world();
+    try {
+      const first = s.squad.join('nadia')!;
+      s.squad.join('szron');
+      const point = v(5, -4);
+      s.squad.issue({ order: 'move', point });
+      s.step(4);
+      const positions = s.squad.snapshots().map((a) => a.position);
+      for (const p of positions)
+        expect(Math.hypot(p.x - point.x, p.z - point.z)).toBeLessThan(3);
+      expect(Math.abs(positions[0]!.x - positions[1]!.x)).toBeGreaterThan(1);
+      s.wall.setEnabled(false);
+      s.step(2);
+      expect(first.snapshot().shots).toBeGreaterThan(0);
+      first.place(v(0, -6));
+      s.state.enemyAlive = false;
+      s.step(4);
+      expect(
+        Math.hypot(
+          first.position.x - positions[0]!.x,
+          first.position.z - positions[0]!.z,
+        ),
+      ).toBeLessThan(1);
+    } finally {
+      s.squad.dispose();
+      s.w.free();
+    }
+  });
 
   it('sojusznik nie strzela przez ścianę; po jej zniknięciu rani wroga pociskami drużyny', async () => {
     const s = await world();

@@ -14,17 +14,22 @@ Kontrakt: `docs/api.md`, sekcja „Sojusznicy”. Kod: `src/allies/` (symulacja)
 
 1. Stań i patrz: po 3 s rusza fala, sojusznicy strzelają, przy portretach pojawiają się kwestie.
 2. Przejdź na drugi koniec placu — drużyna idzie za tobą; wejdź w sojusznika — schodzi w bok.
-3. `T` — „trzymać pozycję”; odejdź, drużyna zostaje i walczy z miejsca. `T` jeszcze raz — wraca.
-4. `ally down nadia` — Nadia leży, bursztynowy pierścień. Podejdź, przytrzymaj `E` przez 2 s.
+3. Wyceluj we wroga i naciśnij `T`. Sprawdź romb nad celem i skupiony ogień. Po zabiciu celu romb znika.
+4. Wyceluj w podłogę kilka metrów dalej i naciśnij `T`. Drużyna zajmuje miejsca wokół cyanowego pierścienia.
+5. Spójrz w niebo. Z punktu pierwsze `T` przywołuje drużynę, kolejne włącza osłonę, następne przywraca zwykły szyk. Przed każdym naciśnięciem sprawdź podpowiedź HUD.
+6. `ally down nadia` — Nadia leży, bursztynowy pierścień. Podejdź, przytrzymaj `E` przez 2 s.
 
-| Komenda                    | Efekt                                                  |
-| -------------------------- | ------------------------------------------------------ |
-| `ally spawn <id>`          | dodaje sojusznika przy graczu (działa w każdym pokoju) |
-| `ally down <id>`           | powala sojusznika                                      |
-| `ally revive <id>`         | podnosi powalonego bez czekania                        |
-| `ally hold`, `ally follow` | rozkaz drużyny                                         |
-| `ally status`              | JSON ze stanem drużyny                                 |
-| `ally waves <on\|off>`     | tylko `ally-test`: zatrzymuje albo wznawia fale        |
+| Komenda                         | Efekt                                                  |
+| ------------------------------- | ------------------------------------------------------ |
+| `ally spawn <id>`               | dodaje sojusznika przy graczu (działa w każdym pokoju) |
+| `ally down <id>`                | powala sojusznika                                      |
+| `ally revive <id>`              | podnosi powalonego bez czekania                        |
+| `ally hold`, `ally follow`      | rozkaz drużyny                                         |
+| `ally focus <enemyId\|nearest>` | skupienie ognia na wskazanym albo najbliższym wrogu    |
+| `ally move <x> <z>`             | marsz na osiągalny punkt i utrzymanie szyku            |
+| `ally cover`                    | ciasny szyk osłaniający gracza                         |
+| `ally status`                   | JSON ze stanem drużyny                                 |
+| `ally waves <on\|off>`          | tylko `ally-test`: zatrzymuje albo wznawia fale        |
 
 Zapytania debug: `query('allies')` (migawki), `query('allyKills')`, `query('squadOrder')`.
 
@@ -41,7 +46,7 @@ Schemat `src/allies/allySchema.ts` (`allySchema`, ścisły). Nowy sojusznik = no
 | `followDistanceM`, `engageRangeM` | odstęp w szyku i zasięg podejmowania walki                                                                                                                                           |
 | `reviveS`                         | ile gracz trzyma klawisz, żeby podnieść                                                                                                                                              |
 | `look`                            | strój z części `npc_civilian.glb` i kolory (bez czerwieni, cyanu, magenty)                                                                                                           |
-| `barks`                           | kwestie po polsku: `contact`, `reload`, `downed`, `revived`, `objective`                                                                                                             |
+| `barks`                           | kwestie po polsku: `contact`, `reload`, `downed`, `revived`, `objective` oraz po dwa warianty `orderFocus`, `orderMove`, `orderFollow`, `orderCover`                                 |
 
 Na start: `nadia` (zwiadowczyni, karabin, szybka, celna) i `szron` (ciężki, rozpraszacz, wolniejszy,
 więcej zdrowia). Wspólne liczby zachowania (smycz, osłony, czasy, ustępowanie) są w
@@ -107,7 +112,10 @@ co dawniej (gracz). Dyrektor wrogów nadal ustawia sloty wokół gracza (`getTar
 
 ## Komendy gracza
 
-- `T` (akcja `squadCommand`, do zmiany w ustawieniach) przełącza „za mną” / „trzymać pozycję”.
+- `T` lub przytrzymanie krzyżaka w dół (`squadCommand`) wybiera rozkaz według pierwszego trafienia promienia kamery. HUD pokazuje bieżący rozkaz i działanie przycisku.
+- Wróg do 60 m: `focus`. Sojusznicy widzą wskazany cel do 1,5 × normalnego zasięgu, inaczej próbują podejść w granicach smyczy. Po 12 s albo utracie celu wracają do poprzedniego punktu lub do gracza.
+- Osiągalna podłoga do 30 m: `move`. Sojusznicy zajmują osobne miejsca wokół punktu według kąta szyku, strzelają z miejsca i wracają po przemieszczeniu.
+- Pozostałe trafienia: z `follow` przejście do `cover`, z każdego innego rozkazu do `follow`. Osłona skraca odstęp do 1,6 m, zwiększa preferencję przeciwników celujących w gracza lub ostatnio go raniących i podnosi próg szukania osłony. Wartości ustawia `tuning.allies`.
 - Podnoszenie: klawisz interakcji, czyli akcja `power2` (`E`) — jak w kryjówce. Gdy powalony jest
   w zasięgu, `RoomScene` odbiera ten klawisz mocom na czas podnoszenia.
 
@@ -119,8 +127,15 @@ szkielet), broń z `weapon.model` w dłoni, błysk wylotu. Nad głową mały cya
 pasek zdrowia tylko gdy ranny. Powalony leży, ma bursztynowy pierścień i pulsujący znacznik,
 podnoszony klęka. Pozycja i obrót są interpolowane w `render(alpha)`.
 
-`SquadHud` (lewa krawędź): portret z inicjałem, imię, stan, pasek zdrowia, rozkaz drużyny z klawiszem,
-dymek kwestii (`ally_bark`, widoczny `barkShowS`) i podpowiedź „Przytrzymaj [E] — podnieś: …”.
+Cyanowe klamry `focus` tworzą kwadrat 0,9 m wokół środka hurtboxa, zwrócony do kamery, i pulsują
+skalą ±8%. `move` oznacza punkt dziesięcioma segmentami pierścienia i kropką 0,03 m nad podłogą.
+Przez pierwsze 0,4 s promień rośnie z 0,6 do 1,4 m. Znacznik znika po zmianie rozkazu. Przy
+ograniczonym ruchu znaczniki od razu przyjmują docelową skalę.
+
+`SquadHud` (lewa krawędź): nad kafelkami sojuszników są dwie linie. Pierwsza pokazuje
+„DRUŻYNA //” i bieżący rozkaz, druga klawisz i czynność dostępną pod celownikiem. Kafelki
+pokazują inicjał, imię, stan, zdrowie i dymek kwestii (`ally_bark`, widoczny `barkShowS`).
+Po wejściu w zasięg podnoszenia pojawia się „Przytrzymaj [E] — podnieś: …”.
 
 ## Misje liniowe
 
