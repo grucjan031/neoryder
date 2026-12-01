@@ -180,7 +180,7 @@ export class PropPhysicsSystem {
     // World: blokuje ruch i wzrok; Enemy: hurtbox widoczny dla ostrza i pocisków.
     const groups = interactionGroups(
       CollisionGroup.World | CollisionGroup.Enemy,
-      0xffff,
+      dynamic ? 0xffff & ~CollisionGroup.Corpse : 0xffff,
     );
     const desc = ColliderDesc.cuboid(size.x / 2, size.y / 2, size.z / 2)
       .setCollisionGroups(groups)

@@ -46,9 +46,27 @@ Widok współdzieli cache modeli, klipy i wybór części stroju z postaciami hu
 (`render/npcAssets.ts`, kompatybilne eksporty w `scenes/hubNpcs.ts`). Fartuch
 `top_coat` ma sterylną biel/szarość, spodnie są ciemne; akcenty zgodne z ADR 0006.
 Bezczynność: `Idle_Loop`, bieg: `Jog_Fwd_Loop`, schowanie: `Crouch_Idle_Loop`.
-Po śmierci poza szkieletu zamiera, korzeń w ciągu 0,7 s obraca się i opada
-w kierunku trafienia. Kierunek i czas pochodzą z symulacji. Model ciała pozostaje
-do zwolnienia pokoju; brak rozpadu i zanikania.
+W chwili śmierci dziesięć ciał Rapiera przejmuje ruch tułowia z miednicą,
+głowy i po dwóch segmentów każdej kończyny. Pozycje początkowe odpowiadają fazie
+klipu oraz przejścia między animacjami. Próbki przegubów z oryginalnego GLB
+zapisano w milimetrach w `src/data/civilians/rig/poses.json`. Po zmianie szkieletu
+lub klipów można je odtworzyć poleceniem `node tools/bakeCivilianPose.mjs`.
+Ciała dziedziczą prędkość ruchu cywila. Punkt trafienia wybiera segment,
+kierunek i odrzut z `damage_dealt` wyznaczają impuls. Przy braku punktu
+uderzenie działa na górę tułowia. Kolana i łokcie mają zawiasy z limitem
+zgięcia liczonym względem anatomicznego wyprostu.
+
+Symulacja korzysta z kroku świata pokoju. Widok interpoluje kolejne pozycje
+i kwaterniony segmentów oraz ustawia kości modelu w kolejności od rodzica do
+dziecka. Warstwa `Corpse` umożliwia kontakty ze statyką i innymi ciałami
+cywili. Limity, masy, tarcie, tłumienie, progi spoczynku i impuls są dostępne
+w panelu `civilians.ragdoll`. Po osiądnięciu lub po upływie `maxSimS` ciało
+zostaje w ostatniej pozie. Przekroczenie `maxActive` zamraża najstarsze
+aktywne ciało. Po wyczerpaniu `maxBodies` najstarszy zestaw brył przechodzi
+do kolejnego cywila. Jego poprzedni właściciel zachowuje pozę do końca pokoju.
+W migawce `deathS` nadal zatrzymuje się na `fallDurationS`. Zakończenie
+symulacji upadku wskazuje `ragdoll.frozen`. Przy pełnym budżecie fizyki
+pokoju spawn przeciwnika może odzyskać najstarszy zestaw brył cywila.
 
 ## Sprawdzenie ręczne (30 sekund)
 
@@ -59,7 +77,7 @@ osłony i fala dwóch wrogów po 8 sekundach. Sprawdź:
   i pozostają w kuckach po podejściu gracza. Powtórzenie seeda daje ten sam wybór.
 - Biały fartuch i ciemne spodnie, brak czerwonej poświaty i broni.
 - Strzał, ostrze i moc zadają obrażenia; wrogowie ignorują naukowców.
-- Śmiertelne trafienie przewraca ciało od uderzenia w 0,7 s, również z kucek;
+- Śmiertelne trafienie przewraca ciało od uderzenia, również z kucek;
   ciało pozostaje po zabiciu wrogów i otwarciu wyjścia.
 - Celownik wspomagający wybiera wrogów; żywi naukowcy nie blokują ukończenia.
 
@@ -70,4 +88,9 @@ zadaje śmiertelne obrażenia najbliższemu żywemu (ta sama ścieżka co trafie
 `damage_dealt` → upadek ciała → `civilianKilled`). Działa w każdej scenie pokoju
 z cywilami, np. `?scene=room-test&room=run8`.
 W spacerze `?scene=map-walk&map=run5` personel kliniki korzysta z tej samej symulacji i animacji ucieczki, kucania oraz śmierci, przy zatrzymanych falach wrogów.
-Testy: `tests/unit/civilians.test.ts`. Weryfikację obrazu wykonuje manager.
+W `?scene=ragdoll-test&debug=1` czterech naukowców stoi na schodach, podeście
+i obok krawędzi. Komenda `civilian kill 1 0 0 18` trafia najbliższego żywego
+cywila od lewej. Porównaj z `civilian kill -1 0 0 6`. Sprawdź kontakt biodra
+ze stopniem, zgięcie kolan i łokci po spadnięciu oraz przejście gracza przez
+leżące ciało. Komendą `civilian spawn scientist` dodasz kolejne postacie.
+Testy opisują `civilians.test.ts`, `civilianRagdoll.test.ts` i `mapWalkCivilians.test.ts`.

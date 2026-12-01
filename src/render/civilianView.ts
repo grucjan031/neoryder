@@ -15,23 +15,27 @@ import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import type { Civilian } from '../civilians/civilian';
 import type { CivilianDefinition } from '../civilians/civilianSchema';
 import type { Tuning } from '../core/tuning';
+import { incomingWeight, segments } from '../civilians/rigPose';
+import type { Motion } from '../civilians/rigPose';
+import type { RagdollPose } from '../civilians/ragdoll';
 import { gradientMap } from './materials';
 import { inOutfit, loadBody, loadClips } from './npcAssets';
 
-/** Upadek jest wyłącznie wizualny: symulacja zachowuje kierunek i czas śmierci. */
+/** Kości dziedziczą ruch segmentów względem pozy z chwili trafienia. */
 export class CivilianView {
   readonly root = new Group();
   private readonly body = new Group();
-  private readonly pivot = new Group();
   private readonly actions = new Map<string, AnimationAction>();
   private readonly materials: Material[] = [];
   private readonly skins: SkinnedMesh[] = [];
   private readonly fallback: Mesh;
   private mixer?: AnimationMixer;
-  private action?: AnimationAction;
-  private animation?: string;
+  private bindings?: ({ bone: Object3D; initial: Quaternion } | undefined)[];
+  private frozen?: RagdollPose;
+  private readonly point = new Vector3();
+  private readonly parentRotation = new Quaternion();
+  private readonly nextRotation = new Quaternion();
   private disposed = false;
-  private readonly axis = new Vector3();
   private readonly rotation = new Quaternion();
 
   constructor(
@@ -40,9 +44,7 @@ export class CivilianView {
     private readonly tuning: Tuning,
   ) {
     const t = tuning.civilians;
-    this.root.add(this.pivot);
-    this.pivot.add(this.body);
-    this.body.position.y = -t.bodyHeightM / 2;
+    this.root.add(this.body);
     const material = new MeshToonMaterial({ color: '#e3e1d9', gradientMap });
     this.materials.push(material);
     this.fallback = new Mesh(
@@ -95,64 +97,76 @@ export class CivilianView {
     });
     for (const node of unused) node.removeFromParent();
     this.fallback.visible = false;
+    this.frozen = undefined;
+    this.bindings = undefined;
     this.body.add(instance);
     this.mixer = new AnimationMixer(instance);
     for (const clip of clips)
-      this.actions.set(clip.name, this.mixer.clipAction(clip));
+      if (['Idle_Loop', 'Jog_Fwd_Loop', 'Crouch_Idle_Loop'].includes(clip.name))
+        this.actions.set(clip.name, this.mixer.clipAction(clip));
   }
 
-  render(civilian: Civilian, alpha: number, dt: number): void {
+  private animate(motion: Motion, offset: number): void {
+    const weight = incomingWeight(
+      motion,
+      this.tuning.civilians.animFadeS,
+      offset,
+    );
+    for (const [clip, action] of this.actions) {
+      const current = clip === motion.clip;
+      const outgoing = clip === motion.outgoing?.clip;
+      action.enabled = current || outgoing;
+      if (!action.enabled) continue;
+      const time = current ? motion.time : motion.outgoing!.time;
+      action.play().setEffectiveWeight(current ? weight : 1 - weight);
+      action.time = Math.max(0, time + offset) % action.getClip().duration;
+    }
+    this.mixer?.update(0);
+  }
+
+  render(civilian: Civilian, alpha: number): void {
     const a = civilian.previous,
       b = civilian.current,
-      t = this.tuning.civilians;
+      doll = civilian.ragdoll;
+    if (doll && this.frozen === doll) return;
+    const fraction = doll ? 1 : alpha;
     this.root.position.set(
-      a.position.x + (b.position.x - a.position.x) * alpha,
-      a.position.y + (b.position.y - a.position.y) * alpha,
-      a.position.z + (b.position.z - a.position.z) * alpha,
+      a.position.x + (b.position.x - a.position.x) * fraction,
+      a.position.y + (b.position.y - a.position.y) * fraction,
+      a.position.z + (b.position.z - a.position.z) * fraction,
     );
     let yawDelta = b.yaw - a.yaw;
     yawDelta -= Math.PI * 2 * Math.round(yawDelta / (Math.PI * 2));
-    this.body.rotation.y = a.yaw + yawDelta * alpha;
-    if (b.state !== 'dead') {
-      const clip =
-        b.state === 'fleeing'
-          ? 'Jog_Fwd_Loop'
-          : b.state === 'crouching'
-            ? 'Crouch_Idle_Loop'
-            : 'Idle_Loop';
-      const next = this.actions.get(clip);
-      if (next && clip !== this.animation) {
-        next.reset().play();
-        this.action?.crossFadeTo(next, t.animFadeS, false);
-        this.action = next;
-        this.animation = clip;
-      }
-      this.mixer?.update(dt);
-      this.pivot.position.set(0, t.bodyHeightM / 2, 0);
-      this.pivot.quaternion.identity();
+    this.body.rotation.y = a.yaw + yawDelta * fraction;
+    if (!doll) {
+      this.animate(civilian.motion, (fraction - 1) * civilian.lastDt);
     } else {
-      // Jeśli model wczytał się dopiero po śmierci, ustaw bezczynność zamiast pozy bazowej.
-      if (!this.action && this.mixer) {
-        this.action = this.actions.get('Idle_Loop');
-        this.action?.play();
-        this.mixer.update(0);
+      if (!this.bindings) {
+        this.animate(civilian.motion, 0);
+        this.bindings = segments.map(({ bone: name }) => {
+          const bone = this.body.getObjectByName('DEF-' + name);
+          return bone
+            ? { bone, initial: bone.getWorldQuaternion(new Quaternion()) }
+            : undefined;
+        });
       }
-      const time =
-        a.state === 'dead'
-          ? a.deathS + (b.deathS - a.deathS) * alpha
-          : b.deathS * alpha;
-      const progress = Math.min(1, time / t.fallDurationS);
-      const eased = progress * progress * (3 - 2 * progress);
-      const dir = b.fallDirection;
-      this.body.position.y = -b.fallHeightM / 2;
-      this.axis.set(dir.z, 0, -dir.x).normalize();
-      this.rotation.setFromAxisAngle(this.axis, (Math.PI / 2) * eased);
-      this.pivot.quaternion.copy(this.rotation);
-      this.pivot.position.set(
-        dir.x * t.fallSlideM * eased,
-        (b.fallHeightM / 2) * (1 - eased) + t.corpseHeightM * eased,
-        dir.z * t.fallSlideM * eased,
-      );
+      for (const [i, binding] of this.bindings.entries()) {
+        const previous = doll.previous[i]!,
+          current = doll.current[i]!;
+        if (!binding && (i !== 0 || !this.fallback.visible)) continue;
+        this.rotation
+          .copy(previous.rotation)
+          .slerp(this.nextRotation.copy(current.rotation), alpha);
+        this.point.copy(previous.position).lerp(current.position, alpha);
+        const node = binding?.bone ?? this.fallback;
+        const parent = node.parent!;
+        node.position.copy(parent.worldToLocal(this.point));
+        if (binding) this.rotation.multiply(binding.initial);
+        node.quaternion
+          .copy(parent.getWorldQuaternion(this.parentRotation).invert())
+          .multiply(this.rotation);
+      }
+      if (doll.frozen) this.frozen = doll;
     }
     for (const skin of this.skins) skin.skeleton.update();
   }

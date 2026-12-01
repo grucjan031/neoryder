@@ -1672,8 +1672,11 @@ export class RoomScene implements Scene {
       Math.min(this.waves.maxAlive, this.layout.maxAlive ?? this.waves.maxAlive)
     )
       return null;
-    if (this.world.bodies.len() >= this.ctx.tuning.physics.maxDynamicBodies)
-      return null;
+    if (this.world.bodies.len() >= this.ctx.tuning.physics.maxDynamicBodies) {
+      this.civilians?.reserveBody();
+      if (this.world.bodies.len() >= this.ctx.tuning.physics.maxDynamicBodies)
+        return null;
+    }
     return this.manager.spawn(kind, position, stealth).id;
   }
 
@@ -2189,6 +2192,7 @@ export class RoomScene implements Scene {
     this.world.gravity.y = this.ctx.tuning.physics.gravity;
     this.world.timestep = dt;
     this.world.step();
+    this.civilians?.captureRagdolls(dt);
     this.props?.step(dt);
     if (this.scatter) {
       const p = this.player.getState();
@@ -2240,7 +2244,7 @@ export class RoomScene implements Scene {
         this.root.add(view.root);
         if (this.loadModels) void view.load();
       }
-      view.render(civilian, alpha, frameDt);
+      view.render(civilian, alpha);
     });
     for (const view of this.elevatorViews)
       view.render(alpha, this.focusedButton);
@@ -2974,22 +2978,38 @@ export class RoomScene implements Scene {
           )
           .join('\n'),
       );
-      register('civilian kill', 'civilian kill — najbliższy żywy cywil', () => {
-        const p = this.player.getState().position;
-        let best: { id: EntityId; d: number } | undefined;
-        for (const s of this.civilians!.snapshots()) {
-          if (s.state === 'dead') continue;
-          const d = Math.hypot(s.position.x - p.x, s.position.z - p.z);
-          if (!best || d < best.d) best = { id: s.id, d };
-        }
-        if (!best) return 'Brak żywych cywili.';
-        this.damage.deal(best.id, {
-          source: playerId,
-          amount: Number.MAX_VALUE,
-          tags: ['#debug'],
-        });
-        return `Trafiono cywila ${best.id}.`;
-      });
+      register(
+        'civilian kill',
+        'civilian kill [dx dy dz impuls] — najbliższy żywy cywil',
+        (args) => {
+          const [x, y, z, impulse] = args.map(Number);
+          if (
+            args.length &&
+            (args.length !== 4 ||
+              ![x, y, z, impulse].every(Number.isFinite) ||
+              !Math.hypot(x!, y!, z!) ||
+              impulse! < 0)
+          )
+            return 'civilian kill [dx dy dz impuls]';
+          const p = this.player.getState().position;
+          let best: { id: EntityId; d: number } | undefined;
+          for (const s of this.civilians!.snapshots()) {
+            if (s.state === 'dead') continue;
+            const d = Math.hypot(s.position.x - p.x, s.position.z - p.z);
+            if (!best || d < best.d) best = { id: s.id, d };
+          }
+          if (!best) return 'Brak żywych cywili.';
+          this.damage.deal(best.id, {
+            source: playerId,
+            amount: Number.MAX_VALUE,
+            tags: ['#debug'],
+            dir: args.length ? { x: x!, y: y!, z: z! } : this.aim().dir,
+            knockback:
+              impulse ?? this.ctx.tuning.civilians.ragdoll.debugImpulseNs,
+          });
+          return `Trafiono cywila ${best.id}.`;
+        },
+      );
     }
     this.squad.registerCommands(register);
     this.allyProgress.register(register, (id) =>

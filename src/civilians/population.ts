@@ -15,6 +15,8 @@ import { CollisionGroup, interactionGroups } from '../physics';
 import type { RoomDefinition } from '../world/roomSchema';
 import type { AllyNavigation } from '../allies/ally';
 import { Civilian } from './civilian';
+import { CivilianRagdolls } from './ragdoll';
+import { sampleRig } from './rigPose';
 import { civilianDefinitions } from './civilianSchema';
 import { automaticHideSpots, CivilianHiding } from './hiding';
 
@@ -41,12 +43,18 @@ export class CivilianPopulation {
   private readonly members: Member[] = [];
   private readonly hiding: CivilianHiding;
   private readonly off: () => void;
+  private readonly ragdolls: CivilianRagdolls;
 
   constructor(
     private readonly host: CivilianHost,
     room: RoomDefinition,
   ) {
     const t = host.ctx.tuning.civilians;
+    this.ragdolls = new CivilianRagdolls(
+      host.world,
+      t.ragdoll,
+      host.ctx.tuning.physics,
+    );
     this.hiding = new CivilianHiding(
       room.hideSpots ?? automaticHideSpots(room, t.hideInsetM),
       host.ctx.rng.fork('civilian-hiding'),
@@ -62,6 +70,15 @@ export class CivilianPopulation {
       if (!member || !member.civilian.kill(event.dir)) return;
       member.collider.setEnabled(false);
       host.hurtboxes.removeEntity(event.target);
+      const { civilian } = member;
+      const { position, yaw } = civilian.current;
+      civilian.ragdoll = this.ragdolls.spawn(
+        sampleRig(civilian.motion, t.animFadeS, position, yaw),
+        civilian.velocity,
+        event.dir,
+        event.knockback,
+        event.point,
+      );
       host.ctx.bus.emit('civilianKilled', {
         id: event.target,
         by: event.source,
@@ -165,7 +182,18 @@ export class CivilianPopulation {
   }
 
   snapshots() {
-    return this.members.map((m) => m.civilian.snapshot());
+    return this.members.map(({ civilian }) => ({
+      ...civilian.snapshot(),
+      ...(civilian.ragdoll
+        ? { ragdoll: structuredClone(civilian.ragdoll) }
+        : {}),
+    }));
+  }
+  captureRagdolls(dt: number) {
+    this.ragdolls.capture(dt);
+  }
+  reserveBody() {
+    this.ragdolls.trim(1);
   }
   forEachPose(cb: (civilian: Civilian) => void): void {
     for (const { civilian } of this.members) cb(civilian);
@@ -240,6 +268,7 @@ export class CivilianPopulation {
 
   dispose(): void {
     this.off();
+    this.ragdolls.dispose();
     for (const { civilian, collider, controller } of this.members.splice(0)) {
       const id = civilian.current.id;
       this.host.hurtboxes.removeEntity(id);

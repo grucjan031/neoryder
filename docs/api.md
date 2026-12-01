@@ -43,8 +43,15 @@ Poziom może wybrać profil `exitRadioTiming`. Profil wskazuje `tuning.missions[
 - `GameEvents.civilianPanicked: { id: EntityId }` — jednokrotnie po reakcji
   na widocznego gracza; `civilianKilled: { id: EntityId; by: EntityId | null }`
   — jednokrotnie po śmiertelnym trafieniu. Brak nagród i kar.
-- Render `CivilianView` interpoluje stan, odtwarza Idle/Jog/Crouch i przewraca
-  zamrożoną pozę w kierunku trafienia. Ciało pozostaje do `dispose()` pokoju.
+- Przy śmierci `CivilianPopulation` przekazuje aktualną pozę, prędkość ruchu
+  oraz `damage_dealt.dir/knockback/point` do fizyki cywili. Po kroku świata
+  host wywołuje `captureRagdolls(dt)`. `Civilian.ragdoll` udostępnia poprzednie
+  i bieżące transformacje segmentów w świecie oraz znacznik zamrożenia.
+  `CivilianView` interpoluje je i steruje kośćmi. Poza pozostaje do zwolnienia pokoju.
+  Przy pełnym budżecie świata `CivilianPopulation.reserveBody()` odzyskuje
+  najstarsze bryły przed spawnem przeciwnika.
+- `civilian kill [dx dy dz impuls]` trafia najbliższego żywego cywila.
+  Kierunek jest w osiach świata, impuls w N·s. Bez argumentów komenda używa kierunku celowania.
 - Scena `?scene=scientist-test`, zapytanie `query('civilians')`, komenda
   `civilian spawn scientist` (przed graczem) służą sprawdzeniu mechaniki.
 

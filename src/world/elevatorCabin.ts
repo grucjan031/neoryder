@@ -72,7 +72,12 @@ export class ElevatorCabin extends Elevator {
         b = part.size;
       const desc = ColliderDesc.cuboid(b.x / 2, b.y / 2, b.z / 2)
         .setTranslation(p.x, p.y, p.z)
-        .setCollisionGroups(interactionGroups(CollisionGroup.World, 0xffff));
+        .setCollisionGroups(
+          interactionGroups(
+            CollisionGroup.World,
+            part.cabin ? 0xffff & ~CollisionGroup.Corpse : 0xffff,
+          ),
+        );
       const col = world.createCollider(
         desc,
         part.cabin ? this.body : undefined,

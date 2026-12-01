@@ -4,6 +4,8 @@ import type { Tuning } from '../core/tuning';
 import type { Health } from '../combat/damage';
 import type { Stats } from '../core/stats';
 import type { CivilianDefinition } from './civilianSchema';
+import { advanceMotion, type Motion } from './rigPose';
+import type { RagdollPose } from './ragdoll';
 
 export interface CivilianSnapshot {
   id: EntityId;
@@ -32,6 +34,10 @@ export interface CivilianEnvironment {
 export class Civilian {
   readonly current: CivilianSnapshot;
   previous: CivilianSnapshot;
+  readonly motion: Motion = { clip: 'Idle_Loop', time: 0 };
+  velocity: Vec3 = { x: 0, y: 0, z: 0 };
+  lastDt = 0;
+  ragdoll?: RagdollPose;
 
   constructor(
     id: EntityId,
@@ -84,11 +90,32 @@ export class Civilian {
     this.previous = this.snapshot();
     if (!(dt > 0)) return;
     const s = this.current;
+    this.lastDt = dt;
     s.hp = this.health.current;
     if (s.state === 'dead') {
       s.deathS = Math.min(this.params.fallDurationS, s.deathS + dt);
       return;
     }
+    this.moveAlive(dt, player);
+    this.velocity = {
+      x: (s.position.x - this.previous.position.x) / dt,
+      y: (s.position.y - this.previous.position.y) / dt,
+      z: (s.position.z - this.previous.position.z) / dt,
+    };
+    advanceMotion(
+      this.motion,
+      s.state === 'crouching'
+        ? 'Crouch_Idle_Loop'
+        : s.state === 'fleeing'
+          ? 'Jog_Fwd_Loop'
+          : 'Idle_Loop',
+      dt,
+      this.params.animFadeS,
+    );
+  }
+
+  private moveAlive(dt: number, player: Vec3 | null) {
+    const s = this.current;
     if (s.state === 'crouching') return;
     if (s.state === 'idle') {
       if (!player || !this.sees(player)) {

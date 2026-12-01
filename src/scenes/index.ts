@@ -23,6 +23,8 @@ export const scenes: Record<string, SceneLoader> = {
     import('./reactorTest').then((m) => () => new m.ReactorTest()),
   'scientist-test': () =>
     import('./scientistTest').then((m) => () => m.createScientistTest()),
+  'ragdoll-test': () =>
+    import('./ragdollTest').then((m) => () => new m.RagdollTest()),
   'map-audit': () =>
     import('./mapAuditScene').then((m) => () => new m.MapAuditScene()),
   'map-walk': () => import('./mapWalk').then((m) => () => new m.MapWalkScene()),
