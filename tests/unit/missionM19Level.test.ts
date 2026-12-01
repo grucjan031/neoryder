@@ -122,10 +122,14 @@ it('waliduje trasę od fundamentu do śluzy, nagrody, kolory i budżet źródeł
   expect(
     level
       .displayPanels!.filter((p) => p.color === '#ec312a')
-      .every((p) => p.position.y > 200 || (p.position.z < -12 && p.beaconHz)),
+      .every((p) => p.position.z < -12 && p.beaconHz),
   ).toBe(true);
   expect(
-    level.lights!.every((l) => ['#6dff4a', '#ffae1a'].includes(l.color)),
+    level.lights!.every(
+      (l) =>
+        ['#6dff4a', '#ffae1a'].includes(l.color) ||
+        (l.position.y > 130 && l.color === '#fff1d6'),
+    ),
   ).toBe(true);
   expect(
     level.blocks.every((b) =>
@@ -852,6 +856,7 @@ export async function measure(points) {
         [55, 0, -85, 0],
         [80, 0, 10, -75],
         [93, 0, -75, 7],
+        ...Array.from({ length: 8 }, (_, i) => [86.5, 0, i * 45, 0]),
       ];
       const calls: { calls: number; lights: number }[] = await page.evaluate(
         `import(${JSON.stringify(entry)}).then(module => module.measure(${JSON.stringify(points)}))`,
