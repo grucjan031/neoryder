@@ -394,7 +394,7 @@
     "errors": {}
   },
   "m16-sala-monitorow": {
-    "hash": "bd5e5db7dd5034d90b1e6e4ad375970ebb595d71e9fbe992a37f41321fbf1943",
+    "hash": "161c95c9767f204c41c449ced42ae7199fe8e88917859c0bb99a79d169ba538e",
     "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
     "type": "map",
     "status": "audit-ok",
@@ -402,11 +402,11 @@
     "errors": {}
   },
   "m17-przerwa-w-dostawie": {
-    "hash": "25cd1409fb458857f1b7bfef4f9e24c9b4498ce2beafb877346be386858e7203",
+    "hash": "5b6c2f3674cbd5034a67de732294757b6ae0794278465602c8699d884995ce8b",
     "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
     "type": "map",
     "status": "audit-ok",
-    "findings": 39,
+    "findings": 55,
     "errors": {
       "forbiddenColor": 3
     }
@@ -420,13 +420,13 @@
     "errors": {}
   },
   "m19-pion": {
-    "hash": "ec4f0fd006fcae3c840a2387968b468a27253b5d39c2000229303b352802a2e3",
+    "hash": "da3ede884deac836cd6183887b344460d8f3fad2b04afd346b08aa6069491ac4",
     "version": "d27ad2ba349488c8990b3e15c5101c4673736adb625bc6b265ae7390a1961f72",
     "type": "map",
     "status": "audit-ok",
-    "findings": 39,
+    "findings": 36,
     "errors": {
-      "forbiddenColor": 6,
+      "forbiddenColor": 3,
       "unreachable": 25
     }
   },
