@@ -16,6 +16,10 @@
     {
       "id": "arena",
       "label": "TRAINING GROUND"
+    },
+    {
+      "id": "trophies",
+      "label": "TROPHIES"
     }
   ],
   "neonTexts": [

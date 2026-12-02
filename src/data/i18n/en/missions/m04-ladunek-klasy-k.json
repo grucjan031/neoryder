@@ -1,0 +1,182 @@
+{
+  "title": "Class K Cargo",
+  "summary": "Protect the hijacked railcar on the Huty sidings. Clear the track, defeat the Enforcer and get cargo K-112 to the Niecka tunnel.",
+  "objectives": [
+    {
+      "id": "barricade",
+      "label": "Clear the barricade from the track"
+    },
+    {
+      "id": "laser",
+      "label": "Cut power to the laser barrier"
+    },
+    {
+      "id": "switch-1",
+      "label": "Throw the first switch"
+    },
+    {
+      "id": "carts",
+      "label": "Clear the maintenance carts off the track"
+    },
+    {
+      "id": "switch-2",
+      "label": "Throw the second switch"
+    },
+    {
+      "id": "executor",
+      "label": "Defeat the Enforcer and Brandt's squad"
+    },
+    {
+      "id": "payload",
+      "label": "Get car K-112 to the tunnel"
+    },
+    {
+      "id": "exit",
+      "label": "Shut the gate and return to Kamienna"
+    }
+  ],
+  "briefing": [
+    {
+      "text": "Two manual switches and a laser barrier on the route. Can't throw those from the cab."
+    },
+    {
+      "text": "The car's armored. The refrigeration unit on the roof isn't."
+    },
+    {
+      "text": "Get the car to the mouth of the old service tunnel. We'll shut the gate behind you."
+    }
+  ],
+  "radio": [
+    {
+      "lines": [
+        {
+          "text": "Car's taking fire! Clear the track."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Switch thrown. Train's on the siding. Taking the yard brakes down to minimum. Watch both sides of the car."
+        },
+        {
+          "text": "Dispatch board's already flashing red. Unauthorized departure from track three."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Train's ours, on paper anyway. Wired a relay into the old diesel shunter on platform two. Fucking coal cart does twelve an hour. Any faster and it'll boil over."
+        },
+        {
+          "text": "Any slower and they'll catch it on foot. How long after the junction before they notice the car's off the main line?"
+        },
+        {
+          "text": "Two minutes till dispatch notices nothing registered on the scale at the lock. Then Brandt sends everything in east Huty."
+        },
+        {
+          "text": "Run alongside the car and clear the track."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "If that unit quits, we don't know what happens to the cargo."
+        },
+        {
+          "text": "Those crates aren't cold enough to freeze tissue, Szron. Four hundred kilos with independent power? Could be life support. Go easy on the jolts."
+        },
+        {
+          "text": "Sounds like someone's alive in there. Watch the bend past the overpass. They always slow down before the bridge."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Fuck, I'm stopped! Barrier dead ahead, track blocked. Power box is on the pole to the right of the shelter."
+        },
+        {
+          "text": "Silence the guns on the walkway, cut the barrier and pull the switch lever. Get back to the car as soon as you can."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "We're through. Roof cooler took a few hits but pressure's holding. Moving on."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Holy shit, pursuit vehicles coming in from the right, drones overhead! They're after the cooling unit!"
+        },
+        {
+          "text": "Bastards are pulling the couplings underneath! Get those troops away from my wheels before they cut my engine loose from the flatcar!"
+        },
+        {
+          "text": "Use the car for cover from the ramps. Clear those carts off the track ahead of the engine."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "I'm on Brandt's command channel! His pursuit team just landed on the platform before the tunnel. Enforcer's in the lead!"
+        },
+        {
+          "text": "Last stretch before the gate. If they seal that entrance, we're trapped between sheds. Break the escort and take down the Enforcer."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "What the fuck?! Container power just pegged the needle. Blew the fuses on my panel!"
+        },
+        {
+          "text": "Get away from the car doors! That voltage trace... that's no short!"
+        },
+        {
+          "text": "What happened? Courier, can you see inside?"
+        },
+        {
+          "text": "Doors are five meters from the track... Fuck. There really is someone in there. Hooked up to that white rig."
+        },
+        {
+          "text": "...What time is it?"
+        },
+        {
+          "text": "It's... a young woman. Code on her collar says K-112. Leave the main leads on her neck alone till you're down here."
+        },
+        {
+          "text": "Tunnel gate's clear. Take the car onto the dead-end track behind the gate. Go, Mira."
+        }
+      ]
+    }
+  ],
+  "debrief": [
+    {
+      "text": "We got the heaviest frame off in the tunnel. Hauled the rest here on a cart. Pulse is steady. She's out like she's under anesthesia."
+    },
+    {
+      "text": "Nothing on the container but the serial, K-112, and a Huty inspection stamp. No name. No chart."
+    },
+    {
+      "text": "I heard it over the relay. Tore the steel doors off in one move. Never touched the lock. Haven't seen Resonance like that in Niecka in years."
+    },
+    {
+      "text": "I know the electrode layout from old technical papers. Unusual lead gauge. It wasn't treating her. It kept her lightly sedated so they could read her pattern."
+    },
+    {
+      "text": "I'll leave her here in the comms corner. No sense wheeling her all over the platform. She'll wake when the IV drugs wear off. A few days at least."
+    },
+    {
+      "text": "If he sealed the network from outside, he's looking for our way in. Get ready. Before the route to Taras opens, we need a look at the servers in his base."
+    }
+  ]
+}

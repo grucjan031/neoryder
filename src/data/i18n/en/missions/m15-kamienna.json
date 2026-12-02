@@ -8,5 +8,258 @@
       "id": "woda",
       "text": "Climb onto the platform before the tracks flood."
     }
+  ],
+  "title": "Kamienna",
+  "summary": "Cover the evacuation of Kamienna station and escape through the upper shaft.",
+  "objectives": [
+    {
+      "id": "antresola",
+      "label": "Cover the mezzanine stairs",
+      "progressLabel": "Evacuating the tuning forks",
+      "pausedLabel": "EVACUATION PAUSED — get back to the stairs"
+    },
+    {
+      "id": "odnoga",
+      "label": "Collapse the side tunnel"
+    },
+    {
+      "id": "lacznosc",
+      "label": "Guard Bajt's terminal",
+      "progressLabel": "Wiping terminal",
+      "pausedLabel": "WIPE PAUSED — get back to the terminal"
+    },
+    {
+      "id": "skrzynia-1",
+      "label": "Secure the first crate"
+    },
+    {
+      "id": "skrzynia-2",
+      "label": "Secure the second crate"
+    },
+    {
+      "id": "magazyn",
+      "label": "Stop the extraction team"
+    },
+    {
+      "id": "zastawka",
+      "label": "Hold out until the floodgate opens"
+    },
+    {
+      "id": "szyb",
+      "label": "Enter the shaft"
+    }
+  ],
+  "briefing": [
+    {
+      "text": "Sensors in the north shaft just went dark. All four at once. Damp wiring doesn't do that."
+    },
+    {
+      "text": "Who's in the tunnel?"
+    },
+    {
+      "text": "Orbis encryption on shortwave. Heavy boots on the siding. They lost a squad in Huty and Stoker went quiet. Far as they're concerned, the deal's off. They're coming in before dawn."
+    },
+    {
+      "text": "Fuck, the tuning forks up on the mezzanine won't make it through the Niecka drain! Half of them can't stand!"
+    },
+    {
+      "text": "You and Dr. Wolan take them up the vent shaft above the mezzanine. Only take what you can carry."
+    },
+    {
+      "text": "I need three minutes at the comms terminal to grab the dissonance samples and wipe the rest of the archive!"
+    },
+    {
+      "text": "I'll dump it to a memory stick and fry the servers. If they get my desk intact, they'll have every route Nadia uses in Bulwar!"
+    },
+    {
+      "text": "What about Tymon?! He's in storage under the mezzanine!"
+    },
+    {
+      "text": "Hold them at the range and down on the tracks and we'll get him out in time. Courier, cover the range tunnel entrance and the board on platform A. Nobody gets through to the mezzanine stairs!"
+    }
+  ],
+  "debrief": [
+    {
+      "text": "Checked the drain outlet with a service drone. Water's cut off all three approach tunnels from Huty. Coalition troops pulled their gear out an hour ago. They think the whole station's under."
+    },
+    {
+      "text": "The tuning forks are with Nadia's friends in Niecka. Four of ours missing. Two stayed at the range. Two never made the shaft."
+    },
+    {
+      "text": "Five, damn it. Count Tymon."
+    },
+    {
+      "text": "I looked for a way down to the flood chamber at the end of platform B. Water's up to the ceiling. No sign of a body."
+    },
+    {
+      "text": "I'm sorry to say this out loud... Without that floodgate, none of us would've made it out."
+    },
+    {
+      "text": "I know. I'll remember both things."
+    },
+    {
+      "text": "We can settle old scores later. Orbis took Tymon because they knew he had their Chord. Before they use him for this Choir of theirs, I want their positions in Korona and the plans for the Mast."
+    },
+    {
+      "text": "Our hardware went up in smoke with my desk. Only one place has the full Mast plans and Choir's startup schedule. I spent two years there. The Orbis Monitor Room in Bulwar."
+    },
+    {
+      "text": "Then Kamienna stays open. Move the dry crates up to platform A and the mezzanine. Get five hours' rest. Then we're back at it. We're going into the Orbis network."
+    }
+  ],
+  "radio": [
+    {
+      "lines": [
+        {
+          "text": "They blew the range gate! Hold the line at the mission board!"
+        },
+        {
+          "text": "Mezzanine crew's in the shaft. Grenade under the left rail, Courier! I'll knock it away. Get behind the pillar!"
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Last three in the shaft. Stop at Mira's workshop car if you need supplies, then get across the tracks!"
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Fuck, snipers on the catwalk over the tracks! They've got me and Wolan pinned at the desk. Two hacker drones are already cutting our link!"
+        },
+        {
+          "text": "Push through the car or cross the track bed, Courier! If Bajt's terminal goes, we lose the M10 plans and our only lead on Choir!"
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "They're on my line! Get them off!"
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Got the copy! Drives are toast. My desk's just hot plastic. Wolan and I are pulling back across the catwalk!"
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Szron! Three Orbis and an Enforcer in the side tunnel! Cutting the padlock under the mezzanine. They want Tymon!"
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Courier, back across to platform A! Don't let them take him down the tracks!"
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Door's gone, bastards! He's on a stretcher... Courier, cut them off at the tunnel mouth!"
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "They dropped a jammer on the tracks and lined the catwalk with shield troops... They're taking him east through the side service shaft!"
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Fucking let go! He doesn't even have a gun. They'll hook him up to that machine again!"
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Go down there and you'll end up on the floor beside him! Get in the shaft now! Courier, let them go. Main assault's coming in under platform A!"
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "We're all up at the shaft grate! Second Kurogane company in the tunnel. You can't hold the tracks any longer!"
+        },
+        {
+          "text": "Courier, break off from the bar. Jump up to the mezzanine!"
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Leave the stairs. When they get under the mezzanine, it'll be too late to use the shaft."
+        },
+        {
+          "text": "Tomasz? Weren’t you behind the bar?"
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Damn duty room door never did latch right. Remember the old floodgate at the end of platform B, past the tank? The one on Niecka's upper drain?"
+        },
+        {
+          "text": "Stay out! Nobody's opened it since the flood. It'll drown the lower platforms and the chamber!"
+        },
+        {
+          "text": "That's what the architect had in mind when they closed the line. Water'll stop them in the tunnel faster than three rifles. Up to the mezzanine, Courier. Keep your eyes off the tracks."
+        },
+        {
+          "text": "Tomasz, let go of that damn wheel! Take the hall to the shaft! You hear me?!"
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Courier, up! Water's coming over the platform. Nobody left down there! Into the shaft, now!"
+        },
+        {
+          "text": "Wheel's stiff, Szron. Always was."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "...Tomasz?"
+        }
+      ]
+    }
+  ],
+  "countdown": {
+    "label": "Floodgate opening"
+  },
+  "bonuses": [
+    {
+      "id": "odnoga",
+      "label": "Collapse the side tunnel"
+    },
+    {
+      "id": "skrzynia-1",
+      "label": "Secure the first crate"
+    },
+    {
+      "id": "skrzynia-2",
+      "label": "Secure the second crate"
+    }
   ]
 }

@@ -1,0 +1,54 @@
+{
+  "title": "Before Dawn",
+  "summary": "If you ever come down to Kamienna after dark, look for the three signal lamps. I changed the glass in them myself.",
+  "contract": {
+    "offer": "Tomasz left me a tape for the morning shift. Got a minute? I'll put the job on the board."
+  },
+  "objectives": [
+    {
+      "id": "sygnal-1",
+      "label": "Light signal 1/3"
+    },
+    {
+      "id": "sygnal-2",
+      "label": "Light signal 2/3"
+    },
+    {
+      "id": "sygnal-3",
+      "label": "Light signal 3/3"
+    }
+  ],
+  "briefing": [
+    {
+      "text": "If you ever come down to Kamienna after dark, look for the three signal lamps. I changed the glass in them myself."
+    },
+    {
+      "text": "Light them before daybreak. People coming off nights need to see the way round the flooded track."
+    }
+  ],
+  "radio": [
+    {
+      "lines": [
+        {
+          "text": "First one's on the mezzanine. Hold the rail on the stairs. One step's short."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Second by the branch. Third where the stationmaster could see the whole platform."
+        }
+      ]
+    }
+  ],
+  "debrief": [
+    {
+      "text": "Tape's run out. Look down. You can see the path again."
+    }
+  ],
+  "countdown": {
+    "label": "Time till dawn",
+    "retryFromStart": "Daybreak. Run the signal route again."
+  }
+}

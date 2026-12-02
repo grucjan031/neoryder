@@ -1,0 +1,54 @@
+{
+  "title": "Off the Meter",
+  "summary": "Every time I start the pumps, three Kurogane meters under the overpass log the time. Two more nights and we'll get a knock at the switch room door.",
+  "contract": {
+    "offer": "Got a job. Meters under the overpass started logging the pumps' night draw. Route's on the board."
+  },
+  "objectives": [
+    {
+      "id": "licznik-1",
+      "label": "Take meter 1 off remote readout"
+    },
+    {
+      "id": "licznik-2",
+      "label": "Take meter 2 off remote readout"
+    },
+    {
+      "id": "licznik-3",
+      "label": "Take meter 3 off remote readout"
+    },
+    {
+      "id": "powrot",
+      "label": "Return to the entrance"
+    }
+  ],
+  "briefing": [
+    {
+      "text": "Every time I start the pumps, three Kurogane meters under the overpass log the time. Two more nights and we'll get a knock at the switch room door."
+    },
+    {
+      "text": "Set each one to local readout. Leave the cable alone or we'll be bailing with buckets."
+    }
+  ],
+  "radio": [
+    {
+      "lines": [
+        {
+          "text": "First box is by the old mast. Wait till the patrol's past it."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Ammeter down here didn't even twitch. Same with the others."
+        }
+      ]
+    }
+  ],
+  "debrief": [
+    {
+      "text": "Pumps running, nothing but zeros on the printout. I can finally bring the second circuit online."
+    }
+  ]
+}

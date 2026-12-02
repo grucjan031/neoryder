@@ -1,0 +1,50 @@
+{
+  "title": "Second Copy",
+  "summary": "There's a list of bed numbers in the Archive. One drive, zero copies. Guess which part bothers me.",
+  "contract": {
+    "offer": "Got a job. I need two free ports and someone to keep a connection open in the Archive."
+  },
+  "objectives": [
+    {
+      "id": "wejscie",
+      "label": "Connect the first relay"
+    },
+    {
+      "id": "powielacz",
+      "label": "Connect the second relay"
+    },
+    {
+      "id": "transfer",
+      "label": "Keep the transfer running"
+    }
+  ],
+  "briefing": [
+    {
+      "text": "There's a list of bed numbers in the Archive. One drive, zero copies. Guess which part bothers me."
+    },
+    {
+      "text": "Plug in a relay on each side of the service lock. Stay at the port till the lights go out."
+    }
+  ],
+  "radio": [
+    {
+      "lines": [
+        {
+          "text": "First plug's got a bent tab. Push till it clicks a second time."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Got a carrier. Second plug in, then back to the transfer port."
+        }
+      ]
+    }
+  ],
+  "debrief": [
+    {
+      "text": "Checksums match. They can unplug the whole rack now for all I care."
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "title": "Tymon's Chart",
+  "summary": "The copy of Tymon's chart is missing the back. I saw his signature there. I want to know what he signed.",
+  "contract": {
+    "offer": "Got a job. I need Tymon's original chart from the clinic. Quietly.",
+    "failOnAlarm": {
+      "message": "Clinic alarm tripped. Records moved."
+    }
+  },
+  "objectives": [
+    {
+      "id": "akta",
+      "label": "Retrieve the file without raising the alarm"
+    },
+    {
+      "id": "oslona",
+      "label": "Secure the folder"
+    },
+    {
+      "id": "powrot",
+      "label": "Return to the entrance"
+    }
+  ],
+  "briefing": [
+    {
+      "text": "The copy of Tymon's chart is missing the back. I saw his signature there. I want to know what he signed."
+    },
+    {
+      "text": "Get the folder from the cabinet by the pod. Slip it into the sleeve in storage. If anyone spots you, the file's gone."
+    }
+  ],
+  "radio": [
+    {
+      "lines": [
+        {
+          "text": "Patrol’s by the shelves. You’ve got time. Listen for their steps."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Keep it off the radio. Same way back. I’ll keep the channel open."
+        }
+      ]
+    }
+  ],
+  "debrief": [
+    {
+      "text": "He didn't sign off on a procedure. He signed for a jacket. They filled in the rest later."
+    }
+  ]
+}

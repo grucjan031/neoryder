@@ -1,0 +1,168 @@
+{
+  "title": "The Archive",
+  "summary": "Enter the Helixa tower in Taras alone. Open the archive, copy the equations Tymon needs, destroy the core and escape down the shaft. Bajt's on the radio. Buried in the file headers is Wolan's secret.",
+  "objectives": [
+    {
+      "id": "sluza",
+      "label": "Open the archive server room"
+    },
+    {
+      "id": "transfer",
+      "label": "Plug in the drive and hold the room"
+    },
+    {
+      "id": "rdzen",
+      "label": "Destroy the archive core"
+    },
+    {
+      "id": "exit",
+      "label": "Descend the service shaft"
+    }
+  ],
+  "briefing": [
+    {
+      "text": "Without the original documentation I can buy Tymon a few days at a time. I can't switch this thing off from memory."
+    },
+    {
+      "text": "One more thing. Once the files are copied, destroy the hardware. Core and backup drives."
+    },
+    {
+      "text": "All right. Courier, take the service lift from the edge of Bulwar. Copy the files, burn the core and come back down the same shaft before they seal the dome."
+    }
+  ],
+  "debrief": [
+    {
+      "text": "Yes. Fifteen years ago."
+    },
+    {
+      "text": "I left a week after the first permanent station went in."
+    },
+    {
+      "text": "Yes. *(pause)* I'm not asking you to believe me. I'm asking for someone to solve those equations. Nobody else can."
+    },
+    {
+      "text": "I'll start with Tymon."
+    },
+    {
+      "text": "You stay in the tech corner. Bajt and I see every report first."
+    },
+    {
+      "text": "Between us… before I copied it to Wolan's work drive, I made a second copy. Encrypted. Staying with me, just in case."
+    }
+  ],
+  "radio": [
+    {
+      "lines": [
+        {
+          "text": "Above the clouds now, Courier. Even the rain goes into steel gutters. Not a puddle on the concrete."
+        },
+        {
+          "text": "Looks tidy. Don't get comfortable. Check the edges of the upper galleries before stepping onto the open bridge."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "No schematics in the clinic database?"
+        },
+        {
+          "text": "Just calibration instructions for finished units. The math's in the old research archive on the edge of Taras. The whole neuroengineering division started there twenty years ago. Building's nearly empty now."
+        },
+        {
+          "text": "Checked the tower's traffic. Zero outbound connections. If that server's still there, it's well and truly cut off from the main Helixa system."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Taras isn't some warehouse run in Huty. They've got towers, snipers and very short response times."
+        },
+        {
+          "text": "I know. But without those files Ida has to keep Tymon going on her signal till she's got nothing left."
+        },
+        {
+          "text": "We have to go. If there's a way to get that shit out of his head without killing him, we're getting it tonight."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Red beam on the diagonal. Sniper one floor up under the dome. Hear a buzz before the shot? Step clear or deflect it with your blade."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Why? You said yourself nobody uses it."
+        },
+        {
+          "text": "If they find wiped drives without a scratch, they'll know exactly what we came for. A wrecked core looks like routine sabotage."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Old archive doors ahead. Two sniper teams on the balcony, two turrets by the lock."
+        },
+        {
+          "text": "Clear the high ground first, then open the doors. There's nowhere to fall back to."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Drive sees the core. Copying... fifteen-year-old formats, but the paths are readable."
+        },
+        {
+          "text": "Keep them away from the main rack while it writes. If the drives go before the transfer ends, we go home empty-handed."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Okay, halfway. Pulling the original protocol headers now to check we've got everything..."
+        },
+        {
+          "text": "Wait... fuck. “Protocol K-0. One-way motor cortex pattern transfer. Approved fifteen years ago. Lead designer, Dr. Helena Wolan.”"
+        },
+        null,
+        {
+          "text": "Wolan. Confirm."
+        },
+        {
+          "text": "Courier, as soon as the drive beeps, smash the cooling core."
+        },
+        {
+          "text": "Wolan, I'll ask you again. Whose name is on it?"
+        },
+        {
+          "text": "Do what I asked. We'll talk at the station."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Transfer complete. Pull the drive!"
+        },
+        {
+          "text": "Burn the core, Courier. Out to the walkway past the service shaft. Guards from the lower floors are already in the lift."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Shaft's clear on the Bulwar side. Come on down. I'm at the exit."
+        }
+      ]
+    }
+  ]
+}

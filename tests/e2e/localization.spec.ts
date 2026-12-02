@@ -1,21 +1,8 @@
 import { test, expect, type Page } from '@playwright/test';
 import { LOAD_TIMEOUT, waitSimSteps } from './helpers';
-import pending from './data/localizationZ2.json' with { type: 'json' };
-import residents from '../../src/data/hub/npcs.pl.json' with { type: 'json' };
 
-async function englishScreen(
-  page: Page,
-  screen: Exclude<keyof typeof pending, 'chatterScreens'>,
-) {
-  const text = await page.locator('body').innerText();
-  let ui = text;
-  for (const line of pending[screen])
-    ui = ui.replaceAll(line, '').replaceAll(line.toUpperCase(), '');
-  if (pending.chatterScreens.includes(screen)) {
-    for (const conversation of residents.conversations) {
-      for (const { text } of conversation.lines) ui = ui.replaceAll(text, '');
-    }
-  }
+async function englishScreen(page: Page, screen: string) {
+  const ui = await page.locator('body').innerText();
   expect
     .soft(
       ui.split('\n').filter((line) => /[ąćęłńóśźż]/iu.test(line)),

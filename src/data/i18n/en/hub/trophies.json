@@ -1,0 +1,101 @@
+{
+  "text": {
+    "heading": "Trophy wall",
+    "intro": "Keepsakes from what you've left behind. Each one goes up once your save confirms the feat.",
+    "count": "Earned: {done} of {total}",
+    "lockedHint": "Not earned yet.",
+    "earned": "Earned",
+    "categories": {
+      "boss": "Defeated foes",
+      "medal": "Time Trial medals",
+      "side": "Side jobs"
+    },
+    "medals": {
+      "gold": "Gold",
+      "silver": "Silver",
+      "bronze": "Bronze"
+    }
+  },
+  "trophies": [
+    {
+      "id": "boss_brandt",
+      "description": "Foundry security chief. His badge hangs here now.",
+      "title": "Oskar Brandt"
+    },
+    {
+      "id": "boss_lind",
+      "title": "Dr. Agata Lind",
+      "description": "Tuning Fork researcher. She left her access card behind."
+    },
+    {
+      "id": "boss_orbis_commander",
+      "title": "Orbis strike team commander",
+      "description": "A patch off the uniform of the commander who ran the chase."
+    },
+    {
+      "id": "boss_executor",
+      "title": "The Executor",
+      "description": "An armband from the checkpoint. It won't stop anyone again."
+    },
+    {
+      "id": "boss_choir_core",
+      "title": "Choir Core",
+      "description": "A shard of the dead core. It doesn't hum."
+    },
+    {
+      "id": "medal_m01",
+      "title": "Masts",
+      "description": "Medal for clearing “Masts” on Time Trial."
+    },
+    {
+      "id": "medal_m06",
+      "title": "The Foundry",
+      "description": "Medal for clearing “The Foundry” on Time Trial."
+    },
+    {
+      "id": "medal_m12",
+      "title": "The Lock",
+      "description": "Medal for clearing “The Lock” on Time Trial."
+    },
+    {
+      "id": "medal_m13",
+      "title": "Tuning Fork",
+      "description": "Medal for clearing “Tuning Fork” on Time Trial."
+    },
+    {
+      "id": "medal_m20",
+      "title": "Silence",
+      "description": "Medal for clearing “Silence” on Time Trial."
+    },
+    {
+      "id": "side_z01",
+      "title": "Off the Meter",
+      "description": "A keepsake from Iga's job."
+    },
+    {
+      "id": "side_z02",
+      "title": "Night Grind",
+      "description": "A keepsake from Rudy's job."
+    },
+    {
+      "id": "side_z03",
+      "title": "Tymon's Chart",
+      "description": "A keepsake from Mira's job."
+    },
+    {
+      "id": "side_z04",
+      "title": "Second Copy",
+      "description": "A keepsake from Bajt's job."
+    },
+    {
+      "id": "side_z05",
+      "title": "No Number",
+      "description": "A keepsake from Wolan's job."
+    },
+    {
+      "id": "side_z06",
+      "title": "Before Dawn",
+      "description": "A keepsake from Lena's job."
+    }
+  ]
+}
