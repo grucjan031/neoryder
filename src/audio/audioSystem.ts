@@ -39,6 +39,8 @@ interface Voice {
 /** Pola zdarzenia użyte w warunkach reguł. */
 interface EventFacts {
   kind?: GameEvents['hub_prop_used']['kind'];
+  channel?: GameEvents['radio_line']['channel'];
+  phase?: GameEvents['radio_line']['phase'];
   faunaKind?: 'meow' | 'rat';
   tags?: readonly string[];
   killed?: boolean;
@@ -367,6 +369,8 @@ export class AudioSystem {
           lowHealthRising: e.current > 0 && !was && this.lowHealth,
         };
       }
+      case 'radio_line':
+        return p as GameEvents['radio_line'];
       case 'hub_prop_used':
         return { kind: (p as GameEvents['hub_prop_used']).kind };
       case 'hub_fauna_sound': {
@@ -438,6 +442,8 @@ export class AudioSystem {
       f.telegraphKind !== when.telegraphKind
     )
       return false;
+    if (when.channel !== undefined && f.channel !== when.channel) return false;
+    if (when.phase !== undefined && f.phase !== when.phase) return false;
     if (when.kind !== undefined && f.kind !== when.kind) return false;
     if (when.faunaKind !== undefined && when.faunaKind !== f.faunaKind)
       return false;

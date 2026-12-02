@@ -18,6 +18,18 @@ function setup() {
   return { bus, audio, play };
 }
 
+it('otwarcie i zamknięcie kanałów radia, drużyny i lokalnego', () => {
+  const { bus, play } = setup();
+  for (const channel of ['radio', 'squad', 'local'] as const)
+    for (const phase of ['open', 'close'] as const)
+      bus.emit('radio_line', { speaker: 'test', channel, phase });
+  expect(play.mock.calls.map((c) => c[0])).toEqual([
+    'radioOpen',
+    'radioClose',
+    'squadOpen',
+  ]);
+});
+
 describe('audio S7-02 clarity', () => {
   it('waliduje wszystkie klucze mapy zdarzeń i cooldown nowych sygnałów', () => {
     for (const rule of def.rules) {

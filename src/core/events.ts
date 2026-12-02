@@ -19,6 +19,15 @@ export interface InputDevice {
 type ConquestPointId = 'A' | 'B' | 'C' | 'D' | 'E';
 
 export interface GameEvents {
+  mission_audio: {
+    palette: import('../audio/musicSchema').MusicPalette;
+    stealth: boolean;
+  };
+  radio_line: {
+    speaker: string;
+    channel: 'radio' | 'squad' | 'local';
+    phase: 'open' | 'close';
+  };
   'chorus:pulse': { ids: EntityId[] };
   'chorus:warning': { ids: EntityId[] };
   'chorus:off': Record<string, never>;

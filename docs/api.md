@@ -2883,6 +2883,10 @@ Punkt kontrolny z `onSignal` zapisuje się przy wskazanym zdarzeniu. W M17 po ka
 
 Pole poziomu `ambience` zawiera źródła przestrzenne zgodne z `AmbienceSource`. Misja rejestruje je w AudioSystem przy inicjalizacji i zwalnia przy opuszczeniu poziomu.
 
+Scena misji emituje `mission_audio: { palette: { calm, combat, boss, stealth }, stealth: boolean }` po inicjalizacji i przy zmianie fazy skradania. Wartości palety są identyfikatorami pętli. Alarm kończy skradanie i podtrzymuje muzykę walki. Załadowanie innej sceny przywraca domyślną paletę.
+
+`MissionRadio` powiadamia scenę o wyświetleniu i zdjęciu kwestii przez callback. Scena publikuje `radio_line: { speaker: string, channel: 'radio' | 'squad' | 'local', phase: 'open' | 'close' }`. SFX dobiera sygnał kanału, a muzyka ścisza się na czas wyświetlania.
+
 Cele obsługują `availableWhileGroup: { group, count }`. Premia `objectiveDone` może wskazać `countdown` oraz `addsCountdownS`. Misja dolicza czas raz przy zdobyciu premii. Pole `countdown.onExpiry.resetTo` wskazuje początkowy checkpoint próby. Śmierć przy biegnącym zegarze zachowuje mniejszy z czasów checkpointu i chwili śmierci.
 
 W poziomie z zaciemnieniem `displayPanels[].beaconHz` oznacza częstotliwość pulsowania kuli ostrzegawczej, a `label` zamienia panel w szyld z tekstem. Pola `size`, `position`, `yaw` i `color` definiują wymiary, umiejscowienie i barwę. Szyldy i lampy ostrzegawcze M17 mają `grid: false`.

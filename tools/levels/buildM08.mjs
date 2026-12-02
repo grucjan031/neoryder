@@ -26,6 +26,11 @@ const level = {
   name: 'Bulwar — odcięty blok mieszkalny',
   type: 'combat',
   theme: 'neonStreet',
+  ambience: [
+    { kind: 'radio', position: { x: 20, y: 2, z: -3 }, radiusM: 20 },
+    { kind: 'beep', position: { x: 70, y: 2, z: 2 }, radiusM: 24 },
+    { kind: 'hum', position: { x: 130, y: 2, z: -3 }, radiusM: 24 },
+  ],
   playerSpawn: v(5),
   blocks: [],
   spawnPoints: [],

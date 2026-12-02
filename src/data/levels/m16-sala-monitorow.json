@@ -5,6 +5,19 @@
   "type": "combat",
   "theme": "neonStreet",
   "weather": "bulwarNightMarket",
+  "ambience": [
+    { "kind": "hum", "position": { "x": 43, "y": 2, "z": 1 }, "radiusM": 20 },
+    {
+      "kind": "generator",
+      "position": { "x": 103, "y": 11, "z": -2 },
+      "radiusM": 18
+    },
+    {
+      "kind": "screens",
+      "position": { "x": 160, "y": 11, "z": 2 },
+      "radiusM": 24
+    }
+  ],
   "playerSpawn": { "x": 3, "y": 0, "z": 0.5 },
   "spawnPoints": [
     { "x": 61, "y": 0, "z": -9 },

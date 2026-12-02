@@ -3,6 +3,7 @@ import { z } from 'zod';
 /** Zdarzenia, które moduł audio umie obsłużyć (podzbiór GameEvents). */
 export const SFX_EVENTS = [
   'elevatorArrived',
+  'radio_line',
   'elevatorDeparted',
   'hub_prop_used',
   'hub_fauna_sound',
@@ -70,6 +71,8 @@ export type SfxSound = z.infer<typeof soundSchema>;
 const whenSchema = z
   .object({
     kind: z.enum(['jukebox', 'noodles', 'radio', 'bag']).optional(),
+    channel: z.enum(['radio', 'squad', 'local']).optional(),
+    phase: z.enum(['open', 'close']).optional(),
     faunaKind: z.enum(['meow', 'rat']).optional(),
     tagsAny: z.array(z.string()).optional(),
     tagsNone: z.array(z.string()).optional(),

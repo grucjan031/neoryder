@@ -103,6 +103,22 @@ export class AmbienceSynth {
     } else if (kind !== 'train') {
       const p = t.ambienceProfiles[kind];
       switch (kind) {
+        case 'hum':
+          layer('sawtooth', p.toneHz, 'bandpass', p.filterHz);
+          layer('sine', p.toneHz * 2, 'bandpass', p.filterHz, 0.4);
+          break;
+        case 'resonance':
+          layer('triangle', p.toneHz, 'lowpass', p.filterHz);
+          layer(
+            'triangle',
+            p.toneHz * 1.5 * 2 ** (t.ambienceResonanceCents / 1200),
+            'lowpass',
+            p.filterHz,
+          );
+          break;
+        case 'beep':
+          layer('buffer', 0, 'lowpass', p.filterHz);
+          break;
         case 'rain':
           layer('noise', 0, 'highpass', p.filterHz);
           break;
@@ -195,7 +211,24 @@ export class AmbienceSynth {
     const length = Math.max(1, Math.ceil(duration * ctx.sampleRate));
     const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
     const data = buffer.getChannelData(0);
-    if (kind === 'jukebox') {
+    if (kind === 'beep') {
+      const span = t.ambienceBeepDurationS;
+      for (
+        let at = 0;
+        at + span < duration;
+        at +=
+          t.ambienceBeepPeriodS +
+          rng.float(-t.ambienceBeepJitterS, t.ambienceBeepJitterS)
+      ) {
+        const start = Math.floor(at * ctx.sampleRate);
+        for (let j = 0; j < span * ctx.sampleRate; j++) {
+          const age = j / ctx.sampleRate;
+          data[start + j] =
+            Math.sin(2 * Math.PI * t.ambienceProfiles.beep.toneHz * age) *
+            Math.sin((Math.PI * age) / span) ** 2;
+        }
+      }
+    } else if (kind === 'jukebox') {
       // Oryginalna fraza bez melodii: osiem taktów basu i minorowych padów.
       const roots = phrase?.roots ?? t.ambienceJukeboxRoots;
       for (let i = 0; i < length; i++) {

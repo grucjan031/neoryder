@@ -24,6 +24,11 @@ const level = {
   type: 'combat',
   theme: 'neonStreet',
   weather: 'indoorIndustrial',
+  ambience: [
+    { kind: 'generator', position: { x: 30, y: 2, z: -3 }, radiusM: 24 },
+    { kind: 'beep', position: { x: 92, y: 2, z: 1 }, radiusM: 18 },
+    { kind: 'rumble', position: { x: 174, y: 2, z: -3 }, radiusM: 30 },
+  ],
   playerSpawn: v(3),
   spawnPoints: [v(159, 0, -4), v(188, 0, 4)],
   maxAlive: 10,

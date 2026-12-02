@@ -20,6 +20,11 @@
   ],
   "ambience": [
     {
+      "kind": "resonance",
+      "position": { "x": 0, "y": 2, "z": 0 },
+      "radiusM": 22
+    },
+    {
       "kind": "wind",
       "position": { "x": -65, "y": 2, "z": 0 },
       "radiusM": 24,

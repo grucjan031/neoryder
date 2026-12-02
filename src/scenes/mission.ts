@@ -1,3 +1,5 @@
+import { actPalettesSchema } from '../audio/musicSchema';
+import acts from '../data/audio/acts.json';
 import type { Scene as ThreeScene } from 'three';
 import {
   BoxGeometry,
@@ -858,6 +860,7 @@ type ActiveEncounter = {
 /** Host jednej ciągłej mapy; nie tworzy RunState ani RunManager. */
 export class MissionScene implements Scene {
   readonly id = 'mission';
+  private static readonly palettes = actPalettesSchema.parse(acts);
   private ctx!: GameContext;
   private definition!: MissionDefinition;
   private level!: LevelDefinition;
@@ -876,6 +879,30 @@ export class MissionScene implements Scene {
   private raceClock?: SpeedrunClock;
   private firstDown = false;
   private radio?: MissionRadio;
+  private lastStealth?: boolean;
+
+  private syncMissionAudio(): void {
+    const stealth =
+      this.runtime.raisedAlarms.size === 0 &&
+      (this.definition.bonuses?.some(
+        (b) =>
+          b.kind === 'noAlarm' &&
+          !this.runtime.bonusStates[b.id] &&
+          this.objectives()[b.until] !== 'done',
+      ) ||
+        this.level.encounters.some(
+          (e) => e.stealth && this.runtime.active.has(e.id),
+        ));
+    if (stealth === this.lastStealth) return;
+    this.lastStealth = stealth;
+    this.ctx.bus.emit('mission_audio', {
+      palette: {
+        ...MissionScene.palettes[this.definition.act],
+        ...this.definition.music,
+      },
+      stealth,
+    });
+  }
   private hints?: MissionHints;
   private hintPanel?: MissionHintPanel;
   private displayedHint: MissionHints['current'] = null;
@@ -1186,12 +1213,15 @@ export class MissionScene implements Scene {
     )
       this.initHints();
     if (typeof document !== 'undefined')
-      this.radio = new MissionRadio(definition);
+      this.radio = new MissionRadio(definition, (line) =>
+        ctx.bus.emit('radio_line', line),
+      );
     await this.room.init({ ...ctx, rng: new Rng(this.snapshot.seed) }, three);
     if (this.disposed) {
       this.room.dispose();
       return;
     }
+    this.syncMissionAudio();
     if (this.level.ambience) ctx.audio?.setAmbience(this.level.ambience);
     if (this.level.staticBatching && this.room instanceof MissionRoom)
       this.room.batchStatic(ctx);
@@ -2346,6 +2376,7 @@ export class MissionScene implements Scene {
       this.runtime.inCombat &&
         !(this.room instanceof CiszaRoom && this.room.phase === 4),
     );
+    this.syncMissionAudio();
     this.radio?.step(dt);
     this.updateHints(dt);
     if (this.state === 'respawning') {

@@ -4,6 +4,11 @@
   "type": "combat",
   "theme": "neonStreet",
   "weather": "drizzleWind",
+  "ambience": [
+    { "kind": "drip", "position": { "x": 8, "y": 2, "z": -1 }, "radiusM": 18 },
+    { "kind": "water", "position": { "x": 56, "y": 1, "z": 3 }, "radiusM": 22 },
+    { "kind": "radio", "position": { "x": 145, "y": 2, "z": 1 }, "radiusM": 23 }
+  ],
   "playerSpawn": { "x": 3, "y": 0, "z": 0 },
   "spawnPoints": [
     { "x": 162, "y": 0, "z": -5 },

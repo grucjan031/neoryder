@@ -8,9 +8,36 @@ export const MUSIC_LOOPS = ['calm', 'combat', 'boss'] as const;
  */
 export const CALM_VARIANTS = ['calmRain', 'calmDawn'] as const;
 export const JUKEBOX_LOOPS = ['calm', ...CALM_VARIANTS] as const;
-export const ALL_MUSIC_LOOPS = [...MUSIC_LOOPS, ...CALM_VARIANTS] as const;
+const SCORE_IDS = [
+  ...MUSIC_LOOPS,
+  ...CALM_VARIANTS,
+  'act1Calm',
+  'act2Calm',
+  'act2Combat',
+  'act3Calm',
+  'act3Combat',
+  'stealth',
+] as const;
+export const ALL_MUSIC_LOOPS = [...SCORE_IDS, 'act1Combat'] as const;
 export type MusicLoopId = (typeof ALL_MUSIC_LOOPS)[number];
 export type MusicState = MusicLoopId | 'off';
+
+export const musicPaletteSchema = z
+  .object({
+    calm: z.enum(ALL_MUSIC_LOOPS),
+    combat: z.enum(ALL_MUSIC_LOOPS),
+    boss: z.enum(ALL_MUSIC_LOOPS),
+    stealth: z.enum(ALL_MUSIC_LOOPS),
+  })
+  .strict();
+export type MusicPalette = z.infer<typeof musicPaletteSchema>;
+export const actPalettesSchema = z
+  .object({
+    '1': musicPaletteSchema,
+    '2': musicPaletteSchema,
+    '3': musicPaletteSchema,
+  })
+  .strict();
 
 const NOTE_RE = /^([A-G])([#b]?)(-?\d)$/;
 const SEMITONE: Record<string, number> = {
@@ -116,9 +143,10 @@ function parseToneToken(
   if (!m) return `zły token „${token}”`;
   const freqs: number[] = [];
   for (const name of (m[1] as string).split('+')) {
-    const midi = noteToMidi(name);
-    if (!Number.isFinite(midi)) return `zła nuta „${name}”`;
-    freqs.push(midiToHz(midi));
+    const absolute = /^(\d+(?:\.\d+)?)Hz$/.exec(name);
+    const hz = absolute ? Number(absolute[1]) : midiToHz(noteToMidi(name));
+    if (!Number.isFinite(hz) || hz <= 0) return `zła nuta „${name}”`;
+    freqs.push(hz);
   }
   const len = m[2] ? Number(m[2]) : 1;
   const vel = m[3] ? Number(m[3]) : 1;
@@ -160,12 +188,18 @@ export const musicSchema = z
         boss: musicLoopSchema,
         calmRain: musicLoopSchema,
         calmDawn: musicLoopSchema,
+        act1Calm: musicLoopSchema,
+        act2Calm: musicLoopSchema,
+        act2Combat: musicLoopSchema,
+        act3Calm: musicLoopSchema,
+        act3Combat: musicLoopSchema,
+        stealth: musicLoopSchema,
       })
       .strict(),
   })
   .strict()
   .superRefine((def, ctx) => {
-    for (const id of ALL_MUSIC_LOOPS) {
+    for (const id of SCORE_IDS) {
       const loop = def.loops[id];
       const ids = new Set<string>();
       for (const track of loop.tracks) {
@@ -180,7 +214,11 @@ export const musicSchema = z
           ctx.addIssue({ code: 'custom', message: `pętla ${id}: ${error}` });
       }
     }
-  });
+  })
+  .transform((def) => ({
+    ...def,
+    loops: { ...def.loops, act1Combat: def.loops.combat },
+  }));
 export type MusicDefinition = z.infer<typeof musicSchema>;
 
 export function loadMusic(data: unknown): MusicDefinition {
