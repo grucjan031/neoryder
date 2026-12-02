@@ -18,6 +18,14 @@ import sfxData from '../../src/data/audio/sfx.json';
 import { PostFxState } from '../../src/render/postFx';
 import { SettingsScreen } from '../../src/ui/settingsScreen';
 
+const accessibility = {
+  soundCaptions: false,
+  captionSize: '100',
+  captionBackground: 'dim',
+  toggleSprint: false,
+  toggleBlock: false,
+};
+
 afterEach(() => {
   localStorage.clear();
   vi.restoreAllMocks();
@@ -56,6 +64,7 @@ describe('Settings Z6', () => {
         JSON.stringify({ mouseSensitivity, fov, masterVolume: 0.4 }),
       );
       expect(loadSettings(localStorage)).toEqual({
+        accessibility,
         mouseSensitivity: expectedSensitivity,
         fov: expectedFov,
         masterVolume: 0.4,
@@ -146,6 +155,7 @@ describe('Settings Z6', () => {
       JSON.stringify({ mouseSensitivity: 2, fov: 80, masterVolume: 0.4 }),
     );
     expect(loadSettings(localStorage)).toEqual({
+      accessibility,
       mouseSensitivity: 2,
       fov: 80,
       masterVolume: 0.4,
@@ -189,6 +199,7 @@ describe('Settings Z6', () => {
       }),
     );
     expect(loadSettings(localStorage)).toEqual({
+      accessibility,
       mouseSensitivity: 3,
       fov: 60,
       masterVolume: 0.2,

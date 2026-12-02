@@ -23,6 +23,7 @@ export interface AudioSystemOptions {
   /** Głośność główna z ustawień gracza (Settings.masterVolume, 0..1). */
   masterVolume: () => number;
   sfxVolume?: () => number;
+  onCue?: (sound: string, point?: Vec3 | null, actor?: EntityId | null) => void;
   listener?: () => Listener | null;
   /** Kosmetyczny generator (warianty, pitch, szum) — nie wpływa na symulację. */
   seed?: string;
@@ -343,6 +344,8 @@ export class AudioSystem {
     for (const rule of this.def.rules) {
       if (rule.event !== event) continue;
       if (rule.when && !this.matches(rule.when, facts)) continue;
+      const point = 'point' in payload ? payload.point : facts.point;
+      this.opts.onCue?.(rule.sound, point, facts.actor);
       this.play(rule.sound, { point: facts.point ?? null });
       return;
     }
@@ -351,7 +354,10 @@ export class AudioSystem {
   private facts(event: SfxEvent, p: GameEvents[SfxEvent]): EventFacts {
     switch (event) {
       case 'enemy_telegraph':
-        return { telegraphKind: (p as GameEvents['enemy_telegraph']).kind };
+        return {
+          telegraphKind: (p as GameEvents['enemy_telegraph']).kind,
+          actor: (p as GameEvents['enemy_telegraph']).id,
+        };
       case 'currency_changed':
         return {
           positiveDelta: (p as GameEvents['currency_changed']).delta > 0,

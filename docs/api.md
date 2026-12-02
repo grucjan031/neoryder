@@ -1,5 +1,11 @@
 # API między modułami (kontrakty)
 
+## Dostępność R25
+
+`mission_cue` przekazuje HUD sygnał rozpoczęcia odliczania lub wejścia posiłków. AudioSystem przekazuje nazwę dopasowanego SFX i opcjonalną pozycję do `onCue` przed odtworzeniem, również przy wyciszeniu. Input odczytuje tryby przełączania w chwili naciśnięcia. Obrót klawiaturą trafia do istniejącego `lookDelta` na krok symulacji.
+
+HUD udostępnia napisom istniejącą listę źródeł zagrożenia w pokojach i na arenie. Opcjonalne `point` w `mission_cue`, `ally_downed` i `ally_revived` wskazuje pozycję zapalnika lub sojusznika. Gdy pozycja jest nieznana, HUD wyświetla sam tekst.
+
 ## Progresja R15
 
 `SynergySystem` rozpoznaje wejście w przegrzanie na zboczu `heat_changed.overheated` właściciela. Rozkaz `ally_order` z wariantem `focus` dostarcza cel. System śledzi członków drużyny przez `ally_spawned`, `ally_evacuated` i `entity_despawned`.

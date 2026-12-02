@@ -19,7 +19,7 @@ import type { UiScreen } from './components/screen';
 import { el } from './components/dom';
 import uiText from '../data/ui/ui.pl.json';
 import { uiLayers } from './layers';
-import { PAD_MENU_INPUT } from './padNavigation';
+import { navigationCandidates, PAD_MENU_INPUT } from './padNavigation';
 import type { PadFrame } from '../core/input/gamepad';
 
 const stationText = z.object({ title: z.string(), description: z.string() });
@@ -155,7 +155,10 @@ export class HtmlHubScreens implements HubScreens {
     ];
     this.actionBar.setItems(items);
     this.removeLayer = uiLayers.push(this.root, actions.close);
-    (first ?? this.hosted?.root.querySelector<HTMLElement>('button'))?.focus();
+    (
+      first ??
+      navigationCandidates(this.root).find((node) => node.tabIndex >= 0)
+    )?.focus();
   }
 
   /** Odświeża panel stacji ze stanu meta (np. po zdarzeniu meta). */

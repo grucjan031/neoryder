@@ -1762,6 +1762,8 @@ export class MissionScene implements Scene {
       )
         this.runtime.bonusStates[b.id] = 'failed';
     const finalClock = this.countdown?.config.completeOnExpiry;
+    if (/^countdown:[^:]+:started$/.test(trigger))
+      this.ctx.bus.emit('mission_cue', { kind: 'countdown' });
     if (!finalClock) this.countdown?.signal(trigger);
     for (const b of this.definition.bonuses ?? []) {
       if (b.kind !== 'objectiveDone' || this.runtime.bonusStates[b.id])
@@ -2069,6 +2071,8 @@ export class MissionScene implements Scene {
         !!bonus && this.runtime.bonusStates[bonus.id] === 'done',
       );
     }
+    if (encounter.reinforcementFor || encounter.after?.kind === 'alarm')
+      this.ctx.bus.emit('mission_cue', { kind: 'reinforcement' });
     const definition = structuredClone(levelWaves.get(encounter.wave)!);
     const assaultPoints = definition.spawnPoints;
     definition.spawnPoints = encounter.spawnPoints;

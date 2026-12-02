@@ -230,7 +230,9 @@ export class MissionRadio {
     this.root.className = 'mission-radio mission-radio--run';
     this.root.hidden = true;
     this.root.append(this.card.root);
-    document.body.append(this.root);
+    (document.querySelector('.caption-stack') ?? document.body).append(
+      this.root,
+    );
   }
   signal(
     trigger: string,

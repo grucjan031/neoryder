@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { LOAD_TIMEOUT } from './helpers';
 
 test('ustawienia zachowują czułość i przypisanie dash po przeładowaniu', async ({
   page,
@@ -39,9 +40,11 @@ test('Esc w room-test zatrzymuje tick, ustawienia pozostają w pauzie, Wznów ur
   page.on('console', (message) => {
     if (message.type() === 'error') errors.push(message.text());
   });
-  await page.goto('/?scene=room-test&debug=1');
+  await page.goto('/?scene=room-test&debug=1&fx=lite');
   await expect
-    .poll(() => page.evaluate(() => window.__neoryder?.tick() ?? 0))
+    .poll(() => page.evaluate(() => window.__neoryder?.tick() ?? 0), {
+      timeout: LOAD_TIMEOUT,
+    })
     .toBeGreaterThan(0);
   await page.keyboard.press('Escape');
   const pause = page.getByRole('dialog', { name: 'Pauza', exact: true });

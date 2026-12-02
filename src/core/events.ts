@@ -19,6 +19,7 @@ export interface InputDevice {
 type ConquestPointId = 'A' | 'B' | 'C' | 'D' | 'E';
 
 export interface GameEvents {
+  mission_cue: { kind: 'reinforcement' | 'countdown' | 'fuse'; point?: Vec3 };
   mission_audio: {
     palette: import('../audio/musicSchema').MusicPalette;
     stealth: boolean;
@@ -245,11 +246,17 @@ export interface GameEvents {
   // Sojusznicy (docs/systems/allies.md); `ally` to id definicji z `src/data/allies`.
   ally_spawned: { id: EntityId; ally: string };
   ally_state: { id: EntityId; ally: string; from: string; to: string };
-  ally_downed: { id: EntityId; ally: string; source: EntityId | null };
+  ally_downed: {
+    id: EntityId;
+    ally: string;
+    source: EntityId | null;
+    point?: Vec3;
+  };
   ally_revived: {
     id: EntityId;
     ally: string;
     by: 'player' | 'checkpoint' | 'debug' | 'injector';
+    point?: Vec3;
   };
   /** Powalony nie doczekał pomocy: wraca przy następnym checkpoincie albo po fali. */
   ally_evacuated: { id: EntityId; ally: string };

@@ -3,6 +3,7 @@ import { loadSettings } from '../core/save';
 import { tuning } from '../core/tuning';
 import type { Vec3 } from '../core/math';
 import {
+  bindThreatSources,
   selectThreatIndicators,
   type ThreatSource,
   type ThreatTelegraph,
@@ -449,6 +450,7 @@ export class Hud {
     window.addEventListener('keydown', this.onKeyDown, true);
     this.crosshairTicks.addEventListener('animationend', this.endFire);
     this.unsubscribe = [
+      bindThreatSources(bus, opts.threats),
       bus.on('enemy_telegraph', ({ id, kind, durationS }) => {
         if (opts.threats) this.telegraphs.set(id, { kind, durationS });
       }),

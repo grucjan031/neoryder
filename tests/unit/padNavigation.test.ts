@@ -56,7 +56,7 @@ it('rysuje aktualne glify Xbox i PlayStation oraz wraca do ustawionych klawiszy'
   const hint = document.createElement('p');
   document.body.append(hint);
   setInputHint(hint, '[{attack}] Wykończ · {map}');
-  expect(hint.textContent).toBe('[LPM] Wykończ · M');
+  expect(hint.textContent).toBe('[LPM / J] Wykończ · M');
   bus.emit('input:deviceChanged', { device: 'gamepad', layout: 'generic' });
   expect(hint.textContent).toBe('[RT] Wykończ · View (przytrzymaj)');
   expect(hint.querySelectorAll('kbd.input-glyph')).toHaveLength(2);
@@ -82,7 +82,7 @@ it('rysuje aktualne glify Xbox i PlayStation oraz wraca do ustawionych klawiszy'
     device: 'keyboardMouse',
     layout: 'generic',
   });
-  expect(hint.textContent).toBe('[LPM] Wykończ · M');
+  expect(hint.textContent).toBe('[LPM / J] Wykończ · M');
   expect(hint.querySelector('.input-glyph')).toBeNull();
   off();
 });

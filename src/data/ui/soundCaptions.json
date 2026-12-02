@@ -1,0 +1,176 @@
+{
+  "chorusWarning": {
+    "text": "Chór szykuje impuls",
+    "priority": 5,
+    "durationMs": 2200,
+    "direction": false
+  },
+  "chorusPulse": {
+    "text": "Impuls Chóru",
+    "priority": 4,
+    "durationMs": 1500,
+    "direction": false
+  },
+  "hub_meow": {
+    "text": "Miauczenie",
+    "priority": 1,
+    "durationMs": 1800,
+    "direction": true
+  },
+  "hub_rat": {
+    "text": "Pisk szczura",
+    "priority": 1,
+    "durationMs": 1500,
+    "direction": true
+  },
+  "elevatorBell": {
+    "text": "Winda na przystanku",
+    "priority": 2,
+    "durationMs": 2200,
+    "direction": false
+  },
+  "elevatorMotor": {
+    "text": "Winda rusza",
+    "priority": 1,
+    "durationMs": 2200,
+    "direction": false
+  },
+  "telegraph": {
+    "text": "Wróg szykuje atak",
+    "priority": 3,
+    "durationMs": 2200,
+    "direction": true
+  },
+  "telegraphAim": {
+    "text": "Wróg celuje",
+    "priority": 3,
+    "durationMs": 2200,
+    "direction": true
+  },
+  "telegraphHeavy": {
+    "text": "Nadciąga ciężki cios",
+    "priority": 4,
+    "durationMs": 2200,
+    "direction": true
+  },
+  "bossSpecial": {
+    "text": "Boss szykuje atak specjalny",
+    "priority": 6,
+    "durationMs": 3500,
+    "direction": true
+  },
+  "enemyShot": {
+    "text": "Strzał przeciwnika",
+    "priority": 2,
+    "durationMs": 2200,
+    "direction": true
+  },
+  "alarm": {
+    "text": "Alarm! Wykryto intruza",
+    "priority": 6,
+    "durationMs": 3500,
+    "direction": false
+  },
+  "stealth": {
+    "text": "Strefa skradania",
+    "priority": 2,
+    "durationMs": 2200,
+    "direction": false
+  },
+  "reinforcement": {
+    "text": "Nadchodzą posiłki",
+    "priority": 5,
+    "durationMs": 3500,
+    "direction": false
+  },
+  "waveStart": {
+    "text": "Początek fali",
+    "priority": 3,
+    "durationMs": 2200,
+    "direction": false
+  },
+  "waveCleared": {
+    "text": "Fala odparta",
+    "priority": 2,
+    "durationMs": 2200,
+    "direction": false
+  },
+  "fuse": {
+    "text": "Zapalnik uzbrojony",
+    "priority": 5,
+    "durationMs": 3500,
+    "direction": true
+  },
+  "countdown": {
+    "text": "Rozpoczęto odliczanie",
+    "priority": 5,
+    "durationMs": 3500,
+    "direction": false
+  },
+  "allyDown": {
+    "text": "Sojusznik potrzebuje pomocy",
+    "priority": 5,
+    "durationMs": 3500,
+    "direction": true
+  },
+  "allyRevived": {
+    "text": "Sojusznik znów na nogach",
+    "priority": 3,
+    "durationMs": 2200,
+    "direction": true
+  },
+  "overheat": {
+    "text": "Broń przegrzana",
+    "priority": 5,
+    "durationMs": 3500,
+    "direction": false
+  },
+  "heatWarning": {
+    "text": "Wysoka temperatura broni",
+    "priority": 3,
+    "durationMs": 2200,
+    "direction": false
+  },
+  "parry": {
+    "text": "Udane parowanie",
+    "priority": 3,
+    "durationMs": 2200,
+    "direction": false
+  },
+  "block": {
+    "text": "Cios zablokowany",
+    "priority": 2,
+    "durationMs": 2200,
+    "direction": false
+  },
+  "explosion": {
+    "text": "Wybuch",
+    "priority": 3,
+    "durationMs": 2200,
+    "direction": true
+  },
+  "lowHealth": {
+    "text": "Krytyczny stan zdrowia",
+    "priority": 5,
+    "durationMs": 3500,
+    "direction": false
+  },
+  "denied": {
+    "text": "Moc niedostępna",
+    "priority": 2,
+    "durationMs": 2200,
+    "direction": false
+  },
+  "enemyStep": {
+    "text": "Kroki przeciwnika",
+    "priority": 1,
+    "durationMs": 2200,
+    "direction": true
+  },
+  "emptyReload": {
+    "text": "Przeładowanie pustej broni",
+    "priority": 3,
+    "durationMs": 2200,
+    "direction": false
+  }
+}
