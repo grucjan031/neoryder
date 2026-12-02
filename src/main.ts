@@ -1,8 +1,7 @@
 import { openReplay, replayHeader, ReplaySession } from './ui/replaySession';
 import copy from './data/ui/gameplay.pl.json';
-import { format } from './core/i18n';
 import StatsPanel from 'stats.js';
-import { getLanguage, languageKey } from './core/i18n';
+import { format, getLanguage, languageKey } from './core/i18n';
 import { EventBus } from './core/events';
 import { Rng } from './core/rng';
 import { GameLoop } from './core/loop';

@@ -27,6 +27,8 @@
   "cameraTilt": "Camera tilt and zoom",
   "missionHints": "Mission hints",
   "missionHintsHint": "Show brief instructions the first time you encounter a mechanic.",
+  "autoReplay": "Keep recent runs",
+  "autoReplayHint": "Store the last three attempts so a bug can be replayed.",
   "quality": "Graphics quality",
   "qualityHint": "Quality changes take effect immediately.",
   "masterVolume": "Master volume",

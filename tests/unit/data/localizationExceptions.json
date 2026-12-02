@@ -4,7 +4,8 @@
     "src/ui/debugConsole.ts",
     "src/ui/sceneMenu.ts",
     "src/ui/mapTestScreen.ts",
-    "src/ui/metaCommands.ts"
+    "src/ui/metaCommands.ts",
+    "src/ui/replaySession.ts"
   ],
   "literals": [
     {
@@ -37,11 +38,11 @@
     },
     {
       "file": "src/scenes/tutorial.ts",
-      "value": "tutorial step \u003c1–11\u003e — wybierz ćwiczenie"
+      "value": "tutorial step <1–11> — wybierz ćwiczenie"
     },
     {
       "file": "src/scenes/tutorial.ts",
-      "value": "Użycie: tutorial step \u003c1–11\u003e"
+      "value": "Użycie: tutorial step <1–11>"
     },
     {
       "file": "src/ui/bootSplash.ts",
@@ -106,6 +107,42 @@
     {
       "file": "src/scenes/tutorial.ts",
       "value": "Nieznany wróg samouczka: "
+    },
+    {
+      "file": "src/ui/pauseMenu.ts",
+      "value": "Zapis przebiegu"
+    },
+    {
+      "file": "src/ui/pauseMenu.ts",
+      "value": "Nagrywaj"
+    },
+    {
+      "file": "src/ui/pauseMenu.ts",
+      "value": "Zatrzymaj"
+    },
+    {
+      "file": "src/ui/pauseMenu.ts",
+      "value": "Eksportuj"
+    },
+    {
+      "file": "src/ui/pauseMenu.ts",
+      "value": "Eksportuj poprzednią próbę"
+    },
+    {
+      "file": "src/ui/pauseMenu.ts",
+      "value": "Wczytaj plik"
+    },
+    {
+      "file": "src/ui/pauseMenu.ts",
+      "value": "Odtwórz ×1"
+    },
+    {
+      "file": "src/ui/pauseMenu.ts",
+      "value": "Odtwórz ×2"
+    },
+    {
+      "file": "src/ui/pauseMenu.ts",
+      "value": "Odtwórz ×4"
     }
   ]
 }
