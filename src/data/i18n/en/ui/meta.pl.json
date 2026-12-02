@@ -21,6 +21,10 @@
       "arena": {
         "title": "Training ground",
         "description": "This tunnel leads to the training ground. Practice against waves of enemies without risk."
+      },
+      "trophies": {
+        "title": "Trophy wall",
+        "description": "Keepsakes from defeated bosses, medals and side jobs."
       }
     },
     "placeholder": "Temporary screen. The full station will be available in a future update.",

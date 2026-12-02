@@ -143,6 +143,10 @@
     {
       "file": "src/ui/pauseMenu.ts",
       "value": "Odtwórz ×4"
+    },
+    {
+      "file": "src/scenes/mission.ts",
+      "value": "Tryb Na czas jest niedostępny dla tej misji."
     }
   ]
 }
