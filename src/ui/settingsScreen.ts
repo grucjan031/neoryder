@@ -289,6 +289,7 @@ export class SettingsScreen {
         settings.reduceMotion = base.reduceMotion;
         settings.flashes = base.flashes;
         settings.cameraTilt = base.cameraTilt;
+        settings.autoReplay = base.autoReplay;
         settings.missionHints = base.missionHints;
         settings.screenShake = base.screenShake;
         break;
@@ -451,6 +452,14 @@ export class SettingsScreen {
         s.reduceMotion,
         (value) => {
           s.reduceMotion = value;
+        },
+      );
+      this.toggleRow(
+        text.autoReplay,
+        text.autoReplayHint,
+        s.autoReplay !== false,
+        (value) => {
+          s.autoReplay = value;
         },
       );
       this.toggleRow(

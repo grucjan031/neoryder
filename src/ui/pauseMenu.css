@@ -1,4 +1,23 @@
 /* Pauza: wyśrodkowany panel nad rozmytym światem; komponenty z theme/components.css. */
+.replay-badge {
+  position: fixed;
+  top: 1rem;
+  left: 88px;
+  z-index: 100;
+  max-width: calc(100vw - 100px);
+  padding: 0.35rem 0.7rem;
+  color: #ffda96;
+  background: #191611;
+  font: 600 13px monospace;
+  pointer-events: none;
+}
+@media (max-width: 700px) {
+  .replay-badge {
+    left: 1rem;
+    top: 9.5rem;
+    max-width: calc(100vw - 2rem);
+  }
+}
 .pause-menu {
   box-sizing: border-box;
   width: min(26rem, calc(100vw - 2rem));
@@ -8,6 +27,13 @@
   background: transparent;
   color: var(--c-text);
   overflow: visible;
+}
+.pause-menu:has(details[open]) {
+  overflow-y: auto;
+}
+.pause-menu summary {
+  cursor: pointer;
+  padding: var(--sp-2);
 }
 .pause-menu[open] {
   animation: ui-enter var(--t-base) var(--ease);

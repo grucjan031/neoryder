@@ -102,6 +102,7 @@ import type { Collider, World } from '@dimforge/rapier3d-compat';
 import { z } from 'zod';
 import { sceneCores } from '../progression/coreEquipment';
 import type { GameContext } from '../core/context';
+import { hashSeed } from '../core/rng';
 import { EntityRegistry } from '../core/entities';
 import type { EntityId } from '../core/events';
 import type { InputSnapshot } from '../core/input';
@@ -1473,17 +1474,17 @@ export class RoomScene implements Scene {
     this.scatter = system;
     const objects: Object3D[] = [];
     for (const def of defs) {
-      const model = await cloneCityModel(def.model);
-      if (this.disposed) return;
-      if (!model || !isScatterModel(def.model)) continue;
-      model.position.copy(def.position);
-      model.rotation.y = def.yaw ?? 0;
-      model.scale.setScalar(def.scale ?? 1);
+      if (!isScatterModel(def.model)) continue;
       system.add({
         model: def.model,
         position: def.position,
         yaw: def.yaw ?? 0,
       });
+      const model = (await cloneCityModel(def.model)) ?? new Group();
+      if (this.disposed) return;
+      model.position.copy(def.position);
+      model.rotation.y = def.yaw ?? 0;
+      model.scale.setScalar(def.scale ?? 1);
       objects.push(model);
     }
     this.scatterView = new ScatterRenderer(system, objects);
@@ -3293,6 +3294,25 @@ export class RoomScene implements Scene {
   }
 
   query(name: string): unknown {
+    if (name === 'replayChecksum') {
+      let count = 0,
+        enemyHp = 0;
+      this.manager.forEach((enemy) => {
+        if (enemy.current.state === 'dead') return;
+        count++;
+        enemyHp += this.damage.health(enemy.id)?.current ?? 0;
+      });
+      return hashSeed(
+        JSON.stringify([
+          this.player.getState().position,
+          this.health.current,
+          count,
+          enemyHp,
+          this.ctx.rng.getState(),
+          this.query('missionObjectives'),
+        ]),
+      );
+    }
     if (name === 'civilians') return this.civilians?.snapshots() ?? [];
     if (name === 'horizon') return this.atmosphere?.horizon();
     if (name === 'weather') return this.dressing?.weatherId ?? null;

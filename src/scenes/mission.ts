@@ -52,6 +52,7 @@ import type { EscortSnapshot } from '../world/escortNpc';
 import { PrototypeHud } from '../ui/prototypeHud';
 import prototypeText from '../data/ui/prototypes.pl.json';
 import type { GameContext } from '../core/context';
+import { hashSeed } from '../core/rng';
 import { EventBus, type EntityId } from '../core/events';
 import type { InputSnapshot } from '../core/input';
 import type { RunSummary } from '../core/runTypes';
@@ -1014,7 +1015,7 @@ export class MissionScene implements Scene {
       const seed = params.get('seed') ?? String(ctx.rng.getState());
       this.snapshot = {
         saveVersion: SAVE_VERSION,
-        attemptId: `mission:${seed}:${Date.now()}`,
+        attemptId: `mission:${seed}:${ctx.attemptStartedAt ?? Date.now()}`,
         missionId,
         levelId: this.level.id,
         seed,
@@ -3511,6 +3512,15 @@ export class MissionScene implements Scene {
   }
 
   query(name: string): unknown {
+    if (name === 'replayChecksum')
+      return hashSeed(
+        JSON.stringify([
+          this.room?.query('replayChecksum'),
+          this.objectives(),
+          this.state,
+          this.ctx.rng.getState(),
+        ]),
+      );
     if (name === 'cisza' && this.room instanceof CiszaRoom)
       return this.room.status();
     if (name === 'payload') return this.payloadRoom?.payload.snapshot();

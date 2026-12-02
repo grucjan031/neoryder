@@ -6,6 +6,12 @@
 
 HUD udostępnia napisom istniejącą listę źródeł zagrożenia w pokojach i na arenie. Opcjonalne `point` w `mission_cue`, `ally_downed` i `ally_revived` wskazuje pozycję zapalnika lub sojusznika. Gdy pozycja jest nieznana, HUD wyświetla sam tekst.
 
+## Replay R24
+
+`ReplayRecorder.capture(step, snapshot, dt)` zapisuje wejście od kroku 1. `ReplayPlayer.next()` odtwarza kolejny snapshot albo zwraca `null` na końcu. `player.dt` dotyczy właśnie odczytanego kroku. Po `scene.step` sterownik odpytuje `query('replayChecksum')`. Pierwsza różnica emituje `replay_diverged { step, expected, actual }`. `query('replay')` udostępnia stan odtwarzacza, czas, krok i pierwszy rozjazd.
+
+`SaveStore.replays.list()` zwraca wpisy `{ name, json }` od najnowszego. `put(entry)` zastępuje wpis o tej samej nazwie i ogranicza historię do trzech prób w jednej transakcji. `GameContext.attemptStartedAt` i `replayWeek` ustalają dane kalendarzowe próby. Ekrany wyboru runu i areny rejestrują decyzje przez `replayChoice(ctx.replayChoices, nazwa, callback)`, żeby odtworzyć je przed odpowiednim krokiem. Format i sterowanie opisuje [system replay](systems/replay.md).
+
 ## Progresja R15
 
 `SynergySystem` rozpoznaje wejście w przegrzanie na zboczu `heat_changed.overheated` właściciela. Rozkaz `ally_order` z wariantem `focus` dostarcza cel. System śledzi członków drużyny przez `ally_spawned`, `ally_evacuated` i `entity_despawned`.

@@ -522,6 +522,7 @@ describe('settings', () => {
         toggleSprint: false,
         toggleBlock: false,
       },
+      autoReplay: true,
       mouseSensitivity: 1,
       fov: 90,
       masterVolume: 1,

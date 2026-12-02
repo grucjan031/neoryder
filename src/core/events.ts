@@ -20,6 +20,7 @@ type ConquestPointId = 'A' | 'B' | 'C' | 'D' | 'E';
 
 export interface GameEvents {
   mission_cue: { kind: 'reinforcement' | 'countdown' | 'fuse'; point?: Vec3 };
+  replay_diverged: { step: number; expected: number; actual: number | null };
   mission_audio: {
     palette: import('../audio/musicSchema').MusicPalette;
     stealth: boolean;

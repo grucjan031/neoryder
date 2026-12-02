@@ -27,6 +27,8 @@ import type { World } from '@dimforge/rapier3d-compat';
 import { z } from 'zod';
 import { sceneCores } from '../progression/coreEquipment';
 import type { GameContext } from '../core/context';
+import { replayChoice } from '../core/replayChoices';
+import { hashSeed } from '../core/rng';
 import { EntityRegistry } from '../core/entities';
 import type { EntityId } from '../core/events';
 import type { InputSnapshot } from '../core/input';
@@ -362,7 +364,7 @@ export class Arena implements Scene {
     if (this.id === ARENA_MUTATORS_SCENE)
       this.mutator = rollArenaMutator(ctx.rng);
     if (this.id === 'weekly')
-      this.weekly = weeklyChallenge(currentWeek(ctx.debug));
+      this.weekly = weeklyChallenge(ctx.replayWeek ?? currentWeek(ctx.debug));
     const requested =
       this.weekly && this.weekly.loadout !== 'any'
         ? this.weekly.loadout
@@ -728,11 +730,17 @@ export class Arena implements Scene {
       position: (id) => this.enemyPosition(id),
     });
     this.synergies.setTags(this.loadout.tags);
-    if (this.canChooseBuild && typeof document !== 'undefined')
+    if (this.canChooseBuild && typeof document !== 'undefined') {
+      const choose = replayChoice(
+        ctx.replayChoices,
+        'build',
+        (id, bladeId, squad) => this.chooseLoadout(id, bladeId, squad),
+      );
       this.buildSelect = new BuildSelect({
         onSelect: (id, bladeId, squad) =>
-          this.chooseLoadout(id, bladeId, squad ?? []),
+          choose(id, bladeId, [...(squad ?? [])]),
       });
+    }
     this.buildSelect?.setCompleted(this.completedMissions);
     if (this.squadPicks.length > 0) this.buildSelect?.setSquad(this.squadPicks);
     if (this.infinite) this.initEndless();
@@ -875,7 +883,7 @@ export class Arena implements Scene {
   private newEndlessAttempt(): void {
     this.preparedWave = 0;
     this.attempt = {
-      id: `endless:${this.ctx.rng.getState()}:${Date.now()}:${++this.attemptNumber}`,
+      id: `endless:${this.ctx.rng.getState()}:${this.ctx.attemptStartedAt ?? Date.now()}:${++this.attemptNumber}`,
       wave: 0,
       elapsedS: 0,
       practice: false,
@@ -1497,8 +1505,11 @@ export class Arena implements Scene {
     this.state = 'intermission';
     this.heldItem.cancelAim();
     this.player.setAim(0);
-    this.endlessScreens?.offer(this.offers, (id) =>
-      this.chooseEndlessImplant(id),
+    this.endlessScreens?.offer(
+      this.offers,
+      replayChoice(this.ctx.replayChoices, 'implant', (id) =>
+        this.chooseEndlessImplant(id),
+      ),
     );
     if (typeof document !== 'undefined') document.exitPointerLock?.();
   }
@@ -1747,7 +1758,7 @@ export class Arena implements Scene {
     if (this.infinite || this.peaceful) return;
     for (const retry of this.pendingRounds.values()) void retry();
     this.roundPractice = false;
-    this.roundId = `arena:${this.ctx.rng.getState()}:${Date.now()}:${++this.attemptNumber}`;
+    this.roundId = `arena:${this.ctx.rng.getState()}:${this.ctx.attemptStartedAt ?? Date.now()}:${++this.attemptNumber}`;
   }
 
   private finishArena(outcome: 'victory' | 'death'): void {
@@ -2148,6 +2159,25 @@ export class Arena implements Scene {
   }
 
   query(name: string): unknown {
+    if (name === 'replayChecksum') {
+      let count = 0,
+        enemyHp = 0;
+      this.manager.forEach((enemy) => {
+        if (enemy.current.state === 'dead') return;
+        count++;
+        enemyHp += this.damage.health(enemy.id)?.current ?? 0;
+      });
+      return hashSeed(
+        JSON.stringify([
+          this.player.getState().position,
+          this.health.current,
+          count,
+          enemyHp,
+          this.ctx.rng.getState(),
+          this.director.wave,
+        ]),
+      );
+    }
     if (name === 'weekly') return this.weekly;
     if (name === 'horizon') return this.atmosphere?.horizon();
     if (name === 'executable') return this.execute.readyIds();
