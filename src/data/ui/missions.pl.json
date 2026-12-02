@@ -17,8 +17,18 @@
         "many": ", +{count} Rdzeni"
       }
     },
-    "groups": { "story": "Fabuła", "modes": "Tryby", "run": "Run" },
-    "types": { "story": "Misja", "mode": "Tryb areny", "run": "Run" },
+    "groups": {
+      "side": "ZLECENIA",
+      "story": "Fabuła",
+      "modes": "Tryby",
+      "run": "Run"
+    },
+    "types": {
+      "side": "Zlecenie",
+      "story": "Misja",
+      "mode": "Tryb areny",
+      "run": "Run"
+    },
     "cardReward": "Nagroda: +{data} Danych",
     "threatBadge": "Zagrożenie {level}",
     "boardLabel": "Tablica misji",

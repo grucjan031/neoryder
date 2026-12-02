@@ -34,8 +34,18 @@ const text = z
       claimed: z.string(),
       cores: z.object({ one: z.string(), few: z.string(), many: z.string() }),
     }),
-    groups: z.object({ story: z.string(), modes: z.string(), run: z.string() }),
-    types: z.object({ story: z.string(), mode: z.string(), run: z.string() }),
+    groups: z.object({
+      story: z.string(),
+      side: z.string(),
+      modes: z.string(),
+      run: z.string(),
+    }),
+    types: z.object({
+      story: z.string(),
+      side: z.string(),
+      mode: z.string(),
+      run: z.string(),
+    }),
     cardReward: z.string(),
     threatBadge: z.string(),
     boardLabel: z.string(),
@@ -179,7 +189,7 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
     firstClear.hidden = !mission?.level;
     firstClear.textContent = !mission?.level
       ? ''
-      : manager.state.campaign.completed.includes(mission.id)
+      : completedFor(mission).includes(mission.id)
         ? text.firstClear.claimed
         : fill(text.firstClear.reward, {
             data: mission.rewards.firstClear.data,
@@ -268,6 +278,11 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
   };
 
   const storyGrid = group(text.groups.story);
+  const sideGrid = group(text.groups.side);
+  const completedFor = (mission: MissionDefinition) =>
+    mission.kind === 'side'
+      ? (manager.state.sideMissions?.completed ?? [])
+      : manager.state.campaign.completed;
   const missionCards = [...missionDefinitions.values()]
     .sort((a, b) => a.number - b.number)
     .map((mission) => {
@@ -281,7 +296,7 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
         mission.id,
         mission.title,
         'story',
-        text.types.story,
+        mission.kind === 'side' ? text.types.side : text.types.story,
         () => {
           selectedMission = mission;
           selectedMode = undefined;
@@ -331,7 +346,7 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
         reward,
       );
       parts.button.dataset.mission = mission.id;
-      storyGrid.append(parts.button);
+      (mission.kind === 'side' ? sideGrid : storyGrid).append(parts.button);
       return { mission, parts };
     });
 
@@ -590,7 +605,13 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
       parts.threat.textContent = badge;
       if (threatName) parts.threat.title = threatName.name;
     }
+    sideGrid.parentElement!.hidden =
+      !manager.state.sideMissions?.accepted.length;
     for (const { mission, parts } of missionCards) {
+      if (mission.kind === 'side')
+        parts.button.hidden = !manager.state.sideMissions?.accepted.includes(
+          mission.id,
+        );
       const missing = mission.requires.filter((id) => !completed.includes(id));
       const locked = !mission.level || missing.length > 0;
       parts.button.setAttribute('aria-disabled', String(locked));
@@ -598,7 +619,7 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
         ? 'soon'
         : missing.length
           ? 'locked'
-          : completed.includes(mission.id)
+          : completedFor(mission).includes(mission.id)
             ? 'completed'
             : 'available';
       parts.state.textContent = !mission.level
@@ -607,7 +628,7 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
           ? `${missionText.locked} · ${missionText.requires}${missing
               .map((id) => missionDefinitions.get(id)?.title ?? id)
               .join(', ')}`
-          : completed.includes(mission.id)
+          : completedFor(mission).includes(mission.id)
             ? missionText.completed
             : missionText.available;
       parts.threat.hidden = locked;

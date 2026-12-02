@@ -124,6 +124,7 @@ export function createStarterMetaState(
     stats: { runs: 0, victories: 0, deaths: 0, kills: 0, bestVictoryS: null },
     lastRuns: [],
     appliedRunIds: [],
+    sideMissions: { accepted: [], completed: [] },
     campaign: { completed: [], pendingDebrief: null },
     achievements: { unlocked: [], counters: {} },
   };

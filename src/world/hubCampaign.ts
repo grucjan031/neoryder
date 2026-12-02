@@ -1,12 +1,22 @@
 import { z } from 'zod';
+import sideFurniture from '../data/hub/sideFurniture.json';
 import npcData from '../data/hub/npcs.pl.json';
-import { hubNpcSchema, type HubLayout, type HubNpcDef } from './hubSchema';
+import {
+  hubLayoutSchema,
+  hubNpcSchema,
+  type HubLayout,
+  type HubNpcDef,
+} from './hubSchema';
 import {
   npcTextsSchema,
   type NpcConversation,
   type NpcText,
   type NpcTexts,
 } from './hubNpcs';
+
+const contractFurniture = hubLayoutSchema.shape.campaignFurniture
+  .unwrap()
+  .parse(sideFurniture);
 
 const guests = z
   .array(
@@ -82,6 +92,11 @@ export function applyHubCampaign(
   const result: HubLayout = { ...layout };
   if (layout.campaignFurniture)
     result.campaignFurniture = visible(layout.campaignFurniture);
+  if (layout.id === 'hideout')
+    result.campaignFurniture = [
+      ...(result.campaignFurniture ?? []),
+      ...contractFurniture.filter((item) => campaignVisible(item, completed)),
+    ];
   if (layout.lights)
     result.lights = visible(layout.lights)?.map((light) => {
       if (!light.until) return light;
@@ -140,6 +155,7 @@ export function collectCampaignMissionIds(
     if (item.until !== undefined) ids.push(item.until);
   };
   layout.campaignFurniture?.forEach(gate);
+  if (layout.id === 'hideout') contractFurniture.forEach(gate);
   layout.lights?.forEach(gate);
   layout.fires?.forEach(gate);
   layout.setPieces?.forEach(gate);

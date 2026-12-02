@@ -547,6 +547,9 @@ export function loadLevel(
     ),
   );
   for (const group of [
+    ...(mission.contract?.failOnAlarm
+      ? [mission.contract.failOnAlarm.group]
+      : []),
     ...(mission.bonuses ?? []).flatMap((b) =>
       b.kind === 'noAlarm' ? b.alarmGroup : [],
     ),

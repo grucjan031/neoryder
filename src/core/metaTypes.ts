@@ -60,6 +60,7 @@ export interface MetaState {
   allies: Record<string, AllyProgress>;
   /** W starszych stanach pole jest pominięte. */
   savedBuilds?: { id: number; name: string; loadout: LoadoutChoice }[];
+  sideMissions?: { accepted: string[]; completed: string[] };
   campaign: { completed: string[]; pendingDebrief: string | null };
   /** Łączne doświadczenie; poziom wynika z krzywej w danych. */
   xp: number;

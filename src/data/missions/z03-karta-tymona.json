@@ -1,0 +1,111 @@
+{
+  "id": "z03-karta-tymona",
+  "kind": "side",
+  "level": "m07-nocny-dyzur",
+  "number": 23,
+  "title": "Karta Tymona",
+  "summary": "Na kopii karty Tymona brakuje odwrotu. Widziałam na nim jego podpis. Chcę wiedzieć, pod czym.",
+  "act": 2,
+  "sectorId": "kurogane",
+  "requires": [],
+  "layers": 1,
+  "contract": {
+    "giver": "mira",
+    "contact": "mira",
+    "offer": "Mam robotę. Potrzebuję oryginalnej karty Tymona z przychodni. Po cichu.",
+    "after": "m09-brat",
+    "failOnAlarm": {
+      "group": "przychodnia",
+      "message": "Alarm w przychodni. Akta przeniesiono."
+    }
+  },
+  "fixedNodes": [
+    {
+      "layer": 1,
+      "type": "combat",
+      "roomId": "combatYard",
+      "final": true,
+      "objectives": ["akta", "oslona", "powrot"]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "akta",
+      "kind": "interact",
+      "label": "Wyjmij akta bez alarmu",
+      "position": {
+        "x": 198,
+        "y": 0,
+        "z": -7.6
+      },
+      "holdS": 2,
+      "unlockAfter": []
+    },
+    {
+      "id": "oslona",
+      "kind": "interact",
+      "label": "Zabezpiecz teczkę",
+      "position": {
+        "x": 176,
+        "y": 0,
+        "z": 0
+      },
+      "holdS": 2,
+      "unlockAfter": ["akta"]
+    },
+    {
+      "id": "powrot",
+      "kind": "exit",
+      "position": {
+        "x": 122,
+        "y": 0,
+        "z": 0
+      },
+      "label": "Wróć do wejścia",
+      "holdS": 2,
+      "unlockAfter": ["oslona"]
+    }
+  ],
+  "briefing": [
+    {
+      "speaker": "mira",
+      "text": "Na kopii karty Tymona brakuje odwrotu. Widziałam na nim jego podpis. Chcę wiedzieć, pod czym."
+    },
+    {
+      "speaker": "mira",
+      "text": "Wyjmij teczkę z szafki przy kapsule i włóż ją do osłony w magazynie. Jeśli cię zauważą, po aktach."
+    }
+  ],
+  "radio": [
+    {
+      "trigger": "runStart",
+      "lines": [
+        {
+          "speaker": "mira",
+          "text": "Patrol obchodzi halę od strony regałów. Masz czas, słyszysz ich kroki."
+        }
+      ]
+    },
+    {
+      "trigger": "objective:akta:done",
+      "lines": [
+        {
+          "speaker": "mira",
+          "text": "Nie czytaj przez radio. Wróć tą samą drogą, trzymam kanał otwarty."
+        }
+      ]
+    }
+  ],
+  "debrief": [
+    {
+      "speaker": "mira",
+      "text": "To nie zgoda na zabieg. Pokwitował odbiór kurtki. Resztę dopisali później."
+    }
+  ],
+  "rewards": {
+    "firstClear": {
+      "data": 35,
+      "cores": 1
+    }
+  }
+}

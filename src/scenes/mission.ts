@@ -67,7 +67,7 @@ import {
   type MissionSave,
   type SaveStore,
 } from '../core/save';
-import { levelDefinitions, levelWaves } from '../world/levels';
+import { levelForMission, levelWaves } from '../world/levels';
 import { insideLevelZone, LevelRuntime } from '../world/levelRuntime';
 import type { LevelDefinition } from '../world/levelSchema';
 import { missionDefinitions } from '../world/missions';
@@ -928,7 +928,7 @@ export class MissionScene implements Scene {
     if (!definition?.level)
       throw new Error(`Misja nie ma poziomu: ${missionId}`);
     this.definition = definition;
-    this.level = levelDefinitions.get(definition.level)!;
+    this.level = levelForMission(definition);
     if (this.level.blackoutOn || this.level.blackoutAtStart)
       this.level = {
         ...this.level,
@@ -943,6 +943,8 @@ export class MissionScene implements Scene {
     const meta = await loadMetaManagerStrict(this.store, ctx.bus);
     if (this.disposed) return;
     if (
+      (definition.kind === 'side' &&
+        !meta.state.sideMissions?.accepted.includes(missionId)) ||
       !definition.requires.every((id) =>
         meta.state.campaign.completed.includes(id),
       )
@@ -1152,7 +1154,7 @@ export class MissionScene implements Scene {
               definition.objectives.some(
                 (o) =>
                   (o.kind === 'exit' ||
-                    (this.level.chorusCore &&
+                    ((this.level.chorusCore || definition.kind === 'side') &&
                       o.id === this.level.objectiveOrder.at(-1))) &&
                   trigger === `objective:${o.id}:done`,
               )
@@ -1473,6 +1475,9 @@ export class MissionScene implements Scene {
           )
             this.runtime.bonusStates[b.id] = 'failed';
         this.signal(`alarm:${groupId}`, this.scriptedAlarm === groupId);
+        const failure = this.definition.contract?.failOnAlarm;
+        if (failure?.group === groupId && this.state === 'playing')
+          this.failPayload(failure.message);
       }),
       ctx.bus.on('enemy_killed', ({ id, killer }) => {
         if (this.room instanceof TabletMissionRoom) this.room.dropFrom(id);
@@ -2922,11 +2927,15 @@ export class MissionScene implements Scene {
       register('escort state', 'escort state — stan Bajta', () =>
         JSON.stringify(room.escort.snapshot()),
       );
-      register('escort tp', 'escort tp — przenieś Bajta do Kuriera', () => {
-        if (this.state !== 'playing') return 'Misja nieaktywna.';
-        room.teleportEscort(room.feet());
-        return 'OK';
-      });
+      register(
+        'escort tp',
+        'escort tp — przenieś eskortowaną osobę do Kuriera',
+        () => {
+          if (this.state !== 'playing') return 'Misja nieaktywna.';
+          room.teleportEscort(room.feet());
+          return 'OK';
+        },
+      );
       register('mission stage', 'mission stage <1-5>', (args) => {
         if (this.state !== 'playing' && this.state !== 'respawning')
           return 'Misja nieaktywna.';
@@ -3533,7 +3542,7 @@ class EscortMissionRoom extends MissionRoom {
       this.ctx.tuning,
       t.colliderHeightM,
       t.colliderRadiusM,
-      this.rescuedCaptive ? undefined : 'bajt',
+      level.escort!.id === 'bajt' ? 'bajt' : undefined,
     );
     this.root.add(this.escortView.root);
     if (models) void this.escortView.load();

@@ -1,0 +1,118 @@
+{
+  "id": "z06-przed-switem",
+  "kind": "side",
+  "level": "m15-kamienna",
+  "number": 26,
+  "title": "Przed świtem",
+  "summary": "Jak zejdziesz kiedyś na Kamienną po ciemku, poszukaj trzech lamp dyżurnych. Jeszcze sam wymieniałem w nich szkło.",
+  "act": 3,
+  "sectorId": "kurogane",
+  "requires": [],
+  "layers": 1,
+  "contract": {
+    "giver": "tomasz",
+    "contact": "lena",
+    "offer": "Tomasz zostawił mi taśmę dla porannej zmiany. Masz chwilę? Zlecenie wpiszę na tablicę.",
+    "after": "m16-sala-monitorow"
+  },
+  "fixedNodes": [
+    {
+      "layer": 1,
+      "type": "combat",
+      "roomId": "combatYard",
+      "final": true,
+      "objectives": ["sygnal-1", "sygnal-2", "sygnal-3"]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "sygnal-1",
+      "kind": "interact",
+      "label": "Zapal sygnał 1/3",
+      "position": {
+        "x": -20,
+        "y": 0,
+        "z": -8.5
+      },
+      "holdS": 2,
+      "unlockAfter": []
+    },
+    {
+      "id": "sygnal-2",
+      "kind": "interact",
+      "label": "Zapal sygnał 2/3",
+      "position": {
+        "x": 44,
+        "y": -1.6,
+        "z": -4
+      },
+      "holdS": 2,
+      "unlockAfter": ["sygnal-1"]
+    },
+    {
+      "id": "sygnal-3",
+      "kind": "interact",
+      "label": "Zapal sygnał 3/3",
+      "position": {
+        "x": 14,
+        "y": 0,
+        "z": 20
+      },
+      "holdS": 2,
+      "unlockAfter": ["sygnal-2"]
+    }
+  ],
+  "briefing": [
+    {
+      "speaker": "tomasz",
+      "text": "Jak zejdziesz kiedyś na Kamienną po ciemku, poszukaj trzech lamp dyżurnych. Jeszcze sam wymieniałem w nich szkło."
+    },
+    {
+      "speaker": "tomasz",
+      "text": "Zapal je przed pierwszym światłem. Ludzie wracający z nocki zobaczą, którędy obejść zalany tor."
+    }
+  ],
+  "radio": [
+    {
+      "trigger": "runStart",
+      "lines": [
+        {
+          "speaker": "tomasz",
+          "text": "Pierwsza na antresoli. Na schodach trzymaj się poręczy, jeden stopień jest krótszy."
+        }
+      ]
+    },
+    {
+      "trigger": "objective:sygnal-1:done",
+      "lines": [
+        {
+          "speaker": "tomasz",
+          "text": "Druga przy odnodze. Trzecia tam, skąd dyżurny widział dawniej cały peron."
+        }
+      ]
+    }
+  ],
+  "debrief": [
+    {
+      "speaker": "lena",
+      "text": "Taśma się skończyła. Popatrz z góry. Znowu widać przejście."
+    }
+  ],
+  "rewards": {
+    "firstClear": {
+      "data": 30
+    }
+  },
+  "countdown": {
+    "id": "swit",
+    "label": "Do świtu",
+    "startOn": "enterSection:stacja",
+    "stopOn": "sygnal-3",
+    "limitS": 180,
+    "warnAtS": [60, 20],
+    "onExpiry": {
+      "resetTo": "start"
+    },
+    "retryFromStart": "Świt. Powtórz trasę sygnałową."
+  }
+}

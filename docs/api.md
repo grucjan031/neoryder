@@ -2934,3 +2934,7 @@ Zdarzenie `power_echo_charge` przekazuje HUD identyfikator gracza `user`, liczb�
 ### Talenty i wybuchy R15
 
 Pierwsze skuteczne trafienie ostatniego lekkiego cięcia emituje `combo_finished` z polem `attacker`. Zdarzenie `melee_swing` rozpoczyna kolejne cięcie. Tag `#bladeCut` identyfikuje obrażenia cięcia. Kontekst synergii udostępnia pozycję powalonego sojusznika i aktywację bariery na podany czas. Pociski obliczają promień z modyfikatorów statystyki właściciela `explosionRadius` na bazie promienia danej eksplozji. Tylko obrażenia fali pocisku mają tag `#explosion`.
+
+### Zlecenia mieszkańców
+
+Definicja z `kind: side` wskazuje mapę przez `level`. Scena pobiera jej wariant przez `levelForMission(mission)`. Kryjówka wywołuje `MetaManager.acceptContract(contact, completed)` podczas rozmowy. Metazapis przechowuje przyjęte i ukończone zlecenia w `sideMissions.accepted` i `sideMissions.completed`.

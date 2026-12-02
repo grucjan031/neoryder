@@ -30,7 +30,7 @@ export interface HubGreetings {
 }
 
 export function hubArrivalContext(
-  meta: Pick<MetaState, 'stats' | 'lastRuns' | 'campaign'>,
+  meta: Pick<MetaState, 'stats' | 'lastRuns' | 'campaign' | 'sideMissions'>,
   greeted: string | null,
 ): HubArrivalContext | null {
   const last = meta.lastRuns[0];
@@ -44,7 +44,8 @@ export function hubArrivalContext(
   if (
     context?.kind === 'victory' &&
     missionId &&
-    meta.campaign.completed.includes(missionId)
+    (meta.campaign.completed.includes(missionId) ||
+      meta.sideMissions?.completed.includes(missionId))
   )
     context.missionId = missionId;
   return context?.key === greeted ? null : context;

@@ -1,0 +1,151 @@
+{
+  "id": "z02-nocny-przemial",
+  "kind": "side",
+  "level": "m06-odlewnia",
+  "number": 22,
+  "title": "Nocny przemiał",
+  "summary": "Na liście przewozowym ktoś wpisał ścierniwo. Sam sypałem to żyto do skrzynek. Poznam po wadze.",
+  "act": 1,
+  "sectorId": "kurogane",
+  "requires": [],
+  "layers": 1,
+  "contract": {
+    "giver": "rudy",
+    "contact": "rudy",
+    "offer": "Mam robotę dla kogoś, kto uniesie worek. W magazynie odlewni zostały cztery skrzynki żyta.",
+    "after": "m06-odlewnia"
+  },
+  "fixedNodes": [
+    {
+      "layer": 1,
+      "type": "combat",
+      "roomId": "combatYard",
+      "final": true,
+      "objectives": [
+        "plomba",
+        "zboze-1",
+        "zboze-2",
+        "zboze-3",
+        "zboze-4",
+        "winda"
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "plomba",
+      "kind": "interact",
+      "label": "Zerwij plombę magazynu",
+      "position": {
+        "x": 88,
+        "y": 0,
+        "z": 0
+      },
+      "holdS": 2,
+      "unlockAfter": []
+    },
+    {
+      "kind": "pickup",
+      "id": "zboze-1",
+      "label": "Zabierz skrzynkę zboża 1/4",
+      "spawnAfter": "plomba",
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "kind": "pickup",
+      "id": "zboze-2",
+      "label": "Zabierz skrzynkę zboża 2/4",
+      "spawnAfter": "zboze-1",
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "kind": "pickup",
+      "id": "zboze-3",
+      "label": "Zabierz skrzynkę zboża 3/4",
+      "spawnAfter": "zboze-2",
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "kind": "pickup",
+      "id": "zboze-4",
+      "label": "Zabierz skrzynkę zboża 4/4",
+      "spawnAfter": "zboze-3",
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "winda",
+      "kind": "defend",
+      "label": "Osłaniaj windę towarową",
+      "position": {
+        "x": 88,
+        "y": 0,
+        "z": 0
+      },
+      "radiusM": 5,
+      "durationS": 35,
+      "waves": [
+        {
+          "atProgress": 0.1,
+          "wave": "m06Formowanie"
+        }
+      ]
+    }
+  ],
+  "briefing": [
+    {
+      "speaker": "rudy",
+      "text": "Na liście przewozowym ktoś wpisał ścierniwo. Sam sypałem to żyto do skrzynek. Poznam po wadze."
+    },
+    {
+      "speaker": "rudy",
+      "text": "Weź cztery, a przy windzie przytrzymaj drzwi, aż platforma podjedzie."
+    }
+  ],
+  "radio": [
+    {
+      "trigger": "runStart",
+      "lines": [
+        {
+          "speaker": "rudy",
+          "text": "Rwij plombę. Deski zostaw, przydadzą się pod następny transport."
+        }
+      ]
+    },
+    {
+      "trigger": "objective:plomba:done",
+      "lines": [
+        {
+          "speaker": "rudy",
+          "text": "Na dnie każdej jest płótno. Złap za rogi, bo pod spodem wystają gwoździe."
+        }
+      ]
+    }
+  ],
+  "debrief": [
+    {
+      "speaker": "rudy",
+      "text": "Pierwszy bochen pójdzie do ludzi od pomp. Reszta niech poczeka, aż wystygnie."
+    }
+  ],
+  "rewards": {
+    "firstClear": {
+      "data": 30
+    }
+  }
+}

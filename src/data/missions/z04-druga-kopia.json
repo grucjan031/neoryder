@@ -1,0 +1,112 @@
+{
+  "id": "z04-druga-kopia",
+  "kind": "side",
+  "level": "m10-archiwum",
+  "number": 24,
+  "title": "Druga kopia",
+  "summary": "W Archiwum został spis numerów łóżek. Jeden dysk, zero kopii. Zgadnij, co mnie w tym martwi.",
+  "act": 2,
+  "sectorId": "kurogane",
+  "requires": [],
+  "layers": 1,
+  "contract": {
+    "giver": "bajt",
+    "contact": "bajt",
+    "offer": "Mam robotę. Potrzebuję dwóch wolnych portów i kogoś, kto utrzyma połączenie w Archiwum.",
+    "after": "m10-archiwum"
+  },
+  "fixedNodes": [
+    {
+      "layer": 1,
+      "type": "combat",
+      "roomId": "combatYard",
+      "final": true,
+      "objectives": ["wejscie", "powielacz", "transfer"]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "wejscie",
+      "kind": "interact",
+      "label": "Podłącz pierwszy przekaźnik",
+      "position": {
+        "x": 150,
+        "y": 4,
+        "z": 0
+      },
+      "holdS": 2,
+      "unlockAfter": []
+    },
+    {
+      "id": "powielacz",
+      "kind": "interact",
+      "label": "Podłącz drugi przekaźnik",
+      "position": {
+        "x": 188,
+        "y": 4,
+        "z": 0
+      },
+      "holdS": 2,
+      "unlockAfter": ["wejscie"]
+    },
+    {
+      "id": "transfer",
+      "kind": "defend",
+      "label": "Utrzymaj transfer",
+      "position": {
+        "x": 178,
+        "y": 4,
+        "z": 0
+      },
+      "radiusM": 5,
+      "durationS": 45,
+      "waves": [
+        {
+          "atProgress": 0.25,
+          "wave": "m10Transfer"
+        }
+      ]
+    }
+  ],
+  "briefing": [
+    {
+      "speaker": "bajt",
+      "text": "W Archiwum został spis numerów łóżek. Jeden dysk, zero kopii. Zgadnij, co mnie w tym martwi."
+    },
+    {
+      "speaker": "bajt",
+      "text": "Wepnij przekaźnik po obu stronach śluzy serwisowej i zostań przy porcie, aż zgasną kontrolki."
+    }
+  ],
+  "radio": [
+    {
+      "trigger": "runStart",
+      "lines": [
+        {
+          "speaker": "bajt",
+          "text": "Pierwszy wtyk ma wygięty język. Dociśnij, aż kliknie drugi raz."
+        }
+      ]
+    },
+    {
+      "trigger": "objective:wejscie:done",
+      "lines": [
+        {
+          "speaker": "bajt",
+          "text": "Widzę nośną. Po drugim wtyku wróć do portu transferowego."
+        }
+      ]
+    }
+  ],
+  "debrief": [
+    {
+      "speaker": "bajt",
+      "text": "Sumy się zgadzają. Teraz mogą sobie nawet odłączyć całą szafę."
+    }
+  ],
+  "rewards": {
+    "firstClear": {
+      "data": 35
+    }
+  }
+}

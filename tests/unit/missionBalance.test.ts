@@ -21,6 +21,7 @@ describe('raport balansu misji', () => {
     );
     expect(act.map((m) => m.id)).toEqual(
       [...missionCatalog.values()]
+        .filter((m) => m.kind !== 'side')
         .sort((a, b) => a.number - b.number)
         .map((m) => m.id),
     );
@@ -142,8 +143,9 @@ describe('raport balansu misji', () => {
   });
 
   it('dwa niezależne przebiegi generują identyczny tekst', () => {
-    expect(renderMissionReport(analyzeAct(), '2026-11-24')).toBe(
-      renderMissionReport(act, '2026-11-24'),
-    );
+    const report = renderMissionReport(act, '2026-11-24');
+    expect(renderMissionReport(analyzeAct(), '2026-11-24')).toBe(report);
+    for (const mission of missionCatalog.values())
+      if (mission.kind === 'side') expect(report).not.toContain(mission.id);
   });
 });

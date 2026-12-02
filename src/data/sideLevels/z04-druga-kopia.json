@@ -1,0 +1,112 @@
+{
+  "playerSpawn": {
+    "x": 30,
+    "y": 0,
+    "z": 0
+  },
+  "checkpoints": [
+    {
+      "id": "start",
+      "position": {
+        "x": 30,
+        "y": 0,
+        "z": 0
+      },
+      "yawDeg": -90,
+      "zone": {
+        "kind": "box",
+        "position": {
+          "x": 30,
+          "y": 0,
+          "z": 0
+        },
+        "size": {
+          "x": 5,
+          "y": 8,
+          "z": 5
+        }
+      }
+    }
+  ],
+  "objectiveOrder": ["wejscie", "powielacz", "transfer"],
+  "objectivePositions": {
+    "wejscie": {
+      "x": 150,
+      "y": 4,
+      "z": 0
+    },
+    "powielacz": {
+      "x": 188,
+      "y": 4,
+      "z": 0
+    },
+    "transfer": {
+      "x": 178,
+      "y": 4,
+      "z": 0
+    }
+  },
+  "encounters": [
+    {
+      "id": "straz-archiwum",
+      "zone": {
+        "kind": "box",
+        "position": {
+          "x": 130,
+          "y": 5,
+          "z": 0
+        },
+        "size": {
+          "x": 24,
+          "y": 18,
+          "z": 24
+        }
+      },
+      "wave": "m10Guard",
+      "spawnPoints": [
+        {
+          "x": 142,
+          "z": -7
+        },
+        {
+          "x": 144,
+          "z": 7
+        },
+        {
+          "x": 146,
+          "z": 0
+        }
+      ],
+      "spawnHeightM": 4
+    },
+    {
+      "id": "transfer-1",
+      "zone": {
+        "kind": "box",
+        "position": {
+          "x": 178,
+          "y": 5,
+          "z": 0
+        },
+        "size": {
+          "x": 30,
+          "y": 18,
+          "z": 24
+        }
+      },
+      "wave": "m10Transfer",
+      "spawnPoints": [
+        {
+          "x": 198.3,
+          "z": -9.9
+        },
+        {
+          "x": 198.3,
+          "z": 9.9
+        }
+      ],
+      "spawnHeightM": 4,
+      "reinforcementFor": "transfer:0"
+    }
+  ]
+}

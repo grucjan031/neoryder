@@ -1,0 +1,92 @@
+[
+  {
+    "after": "z01-lewy-prad",
+    "model": "fus_junction_box",
+    "size": {
+      "x": 0.52,
+      "y": 0.32,
+      "z": 0.38
+    },
+    "position": {
+      "x": 17,
+      "y": 0.16,
+      "z": -25.4
+    },
+    "material": "metal"
+  },
+  {
+    "after": "z02-nocny-przemial",
+    "model": "city_crates",
+    "size": {
+      "x": 0.52,
+      "y": 0.32,
+      "z": 0.38
+    },
+    "position": {
+      "x": 3.5,
+      "y": 0.16,
+      "z": 19.5
+    },
+    "material": "metal"
+  },
+  {
+    "after": "z03-karta-tymona",
+    "model": "bw_stn_suitcase_pile",
+    "size": {
+      "x": 0.52,
+      "y": 0.32,
+      "z": 0.38
+    },
+    "position": {
+      "x": -9.7,
+      "y": 0.16,
+      "z": -4.4
+    },
+    "material": "metal"
+  },
+  {
+    "after": "z04-druga-kopia",
+    "model": "fus_junction_box",
+    "size": {
+      "x": 0.52,
+      "y": 0.32,
+      "z": 0.38
+    },
+    "position": {
+      "x": 15,
+      "y": 0.16,
+      "z": 16.4
+    },
+    "material": "metal"
+  },
+  {
+    "after": "z05-bez-numeru",
+    "model": "bw_stn_suitcase_pile",
+    "size": {
+      "x": 0.52,
+      "y": 0.32,
+      "z": 0.38
+    },
+    "position": {
+      "x": 12.8,
+      "y": 0.16,
+      "z": 24.6
+    },
+    "material": "metal"
+  },
+  {
+    "after": "z06-przed-switem",
+    "model": "met_signal_lamp",
+    "size": {
+      "x": 0.52,
+      "y": 0.32,
+      "z": 0.38
+    },
+    "position": {
+      "x": 5.9,
+      "y": 0.16,
+      "z": -25.2
+    },
+    "material": "metal"
+  }
+]

@@ -50,6 +50,9 @@ export const metaStateSchema: z.ZodType<MetaState> = z
         }),
       )
       .default({}),
+    sideMissions: z
+      .object({ accepted: z.array(z.string()), completed: z.array(z.string()) })
+      .default({ accepted: [], completed: [] }),
     campaign: z.object({
       completed: ids,
       pendingDebrief: z.string().min(1).nullable(),
