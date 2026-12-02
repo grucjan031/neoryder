@@ -1,0 +1,40 @@
+{
+  "name": "Calibration Plant",
+  "sections": [
+    {
+      "id": "sluza",
+      "name": "Plant Airlock"
+    },
+    {
+      "id": "magazyn",
+      "name": "Reagent Storage"
+    },
+    {
+      "id": "skrzydlo-wsch",
+      "name": "East Wing"
+    },
+    {
+      "id": "skrzydlo-zach",
+      "name": "West Wing"
+    },
+    {
+      "id": "bufor",
+      "name": "Break Room"
+    },
+    {
+      "id": "skrzydlo-pln",
+      "name": "North Wing"
+    },
+    {
+      "id": "hala",
+      "name": "Main Calibration Hall"
+    },
+    {
+      "id": "winda",
+      "name": "Freight Lift"
+    }
+  ],
+  "terminalMessage": {
+    "text": "K-112"
+  }
+}

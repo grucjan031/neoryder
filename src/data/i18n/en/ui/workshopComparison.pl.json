@@ -1,0 +1,12 @@
+{
+  "same": "No differences",
+  "weapon": "Weapon {n}: {value}",
+  "stat": "Stat",
+  "current": "Current",
+  "saved": "Saved: {value}",
+  "blade": "Blade: {value}",
+  "powers": "Powers: {value}",
+  "slotUnknown": "Unknown module slot.",
+  "wrongSlot": "Module does not fit this slot.",
+  "unknownModule": "Unknown module."
+}

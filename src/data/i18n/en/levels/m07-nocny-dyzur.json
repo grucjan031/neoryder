@@ -1,0 +1,25 @@
+{
+  "name": "Bulwar — Helixa Clinic",
+  "sections": [
+    {
+      "id": "bulwar",
+      "name": "Bulwar and the Back of the Noodle Stand"
+    },
+    {
+      "id": "estakada",
+      "name": "Clinic Walkway"
+    },
+    {
+      "id": "przychodnia",
+      "name": "Helixa Clinic"
+    },
+    {
+      "id": "serwerownia",
+      "name": "Records Server Room"
+    },
+    {
+      "id": "targ",
+      "name": "Night Market and Freight Lift"
+    }
+  ]
+}

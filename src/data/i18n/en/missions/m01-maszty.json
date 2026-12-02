@@ -1,0 +1,40 @@
+{
+  "hints": [
+    {
+      "id": "ruch",
+      "text": "Move {moveForward}{moveLeft}{moveBack}{moveRight}. Jump {jump}."
+    },
+    {
+      "id": "mobilnosc",
+      "text": "Dash {dash} to close the gap. Sprint {sprint} and press {crouch} to slide."
+    },
+    {
+      "id": "ostrze",
+      "text": "Tap {attack} in rhythm to chain blade strikes. Hold and release for a heavy strike."
+    },
+    {
+      "id": "parowanie",
+      "text": "With your blade drawn, press {block} just before impact to deflect a shot."
+    },
+    {
+      "id": "bron",
+      "text": "Switch weapons with {swap}. Hold {aim} with a gun to aim."
+    },
+    {
+      "id": "przegrzanie",
+      "text": "Weapon overheated. Release the trigger to cool it or draw your blade with {swap}."
+    },
+    {
+      "id": "ladunek",
+      "text": "Stay near the box at the base of the mast until the charge is armed. Then move more than 4 m away."
+    },
+    {
+      "id": "pchniecie",
+      "text": "Resonance Push {power} knocks enemies and crates back. Use it to make space."
+    },
+    {
+      "id": "wykonczenie",
+      "text": "Approach a marked, stunned enemy. Aim at them and finish with your blade using {attack}."
+    }
+  ]
+}

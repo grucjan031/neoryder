@@ -1,0 +1,272 @@
+[
+  {
+    "id": "pierwsza-krew",
+    "title": "First Blood",
+    "description": "Defeat your first enemy.",
+    "hint": "Enter any enemy room and defeat one opponent."
+  },
+  {
+    "id": "zwierciadlo",
+    "title": "Mirror",
+    "description": "Parry 25 attacks with your blade by deflecting shots or melee strikes.",
+    "hint": "Block just before impact. Shots return to the shooter and melee attackers are stunned."
+  },
+  {
+    "id": "odbicie-mistrza",
+    "title": "Master Deflector",
+    "description": "Parry 150 attacks with your blade.",
+    "hint": "Parry shots and melee strikes across runs until the timing comes naturally."
+  },
+  {
+    "id": "egzekutor",
+    "title": "Executioner",
+    "description": "Execute 25 stunned enemies.",
+    "hint": "Stun an enemy and finish them when the execution marker appears."
+  },
+  {
+    "id": "seria",
+    "title": "Streak",
+    "description": "Defeat five enemies within two seconds.",
+    "hint": "Group enemies together and strike in quick succession."
+  },
+  {
+    "id": "rezonator",
+    "title": "Resonator",
+    "description": "Trigger 20 implant synergies.",
+    "hint": "Collect implants with matching tags to activate a synergy."
+  },
+  {
+    "id": "akrobata",
+    "title": "Acrobat",
+    "description": "Dash 200 times.",
+    "hint": "Dash out of the path of strikes and shots."
+  },
+  {
+    "id": "bez-zadrasniecia",
+    "title": "Without a Scratch",
+    "description": "Clear an elite room without losing health.",
+    "hint": "Enter an elite room and clear it without getting hit."
+  },
+  {
+    "id": "taniec-ostrza",
+    "title": "Blade Dance",
+    "description": "Defeat 150 enemies with a blade.",
+    "hint": "Land the killing blow with your blade."
+  },
+  {
+    "id": "glos-rezonansu",
+    "title": "Voice of Resonance",
+    "description": "Defeat 120 enemies with Resonance powers.",
+    "hint": "Finish enemies with powers to make progress."
+  },
+  {
+    "id": "reka-strzelca",
+    "title": "Gunner’s Hand",
+    "description": "Defeat 200 enemies with guns.",
+    "hint": "Land the killing shot with a gun."
+  },
+  {
+    "id": "droga-ostrza",
+    "title": "Path of the Blade",
+    "description": "Win a run with at least 80% of your damage from blades.",
+    "hint": "Win using your blade almost exclusively."
+  },
+  {
+    "id": "droga-rezonansu",
+    "title": "Path of Resonance",
+    "description": "Win a run with at least 80% of your damage from powers.",
+    "hint": "Win using Resonance powers almost exclusively."
+  },
+  {
+    "id": "droga-strzelca",
+    "title": "Path of the Gunner",
+    "description": "Win a run with at least 80% of your damage from guns.",
+    "hint": "Win using guns almost exclusively."
+  },
+  {
+    "id": "cisza-w-niecce",
+    "title": "Silence in Niecka",
+    "description": "Complete Mission 01, Masts.",
+    "hint": "Complete Mission 01 from the mission board."
+  },
+  {
+    "id": "list-w-reku",
+    "title": "Waybill in Hand",
+    "description": "Complete Mission 03, Waybill.",
+    "hint": "Complete Mission 03 from the mission board."
+  },
+  {
+    "id": "ja-tylko-dowoze",
+    "title": "I Just Deliver",
+    "description": "Complete Mission 06, Foundry.",
+    "hint": "Complete Mission 06 from the mission board."
+  },
+  {
+    "id": "pelna-kontrola",
+    "title": "Full Control",
+    "description": "Win a game of Control.",
+    "hint": "Select Control on the mission board and win."
+  },
+  {
+    "id": "trzy-punkty",
+    "title": "Three Points",
+    "description": "Hold A, B and C simultaneously in Control.",
+    "hint": "Capture all three points before the enemy retakes one."
+  },
+  {
+    "id": "pierwsze-zwyciestwo",
+    "title": "First Victory",
+    "description": "Win your first run.",
+    "hint": "Clear a sector and defeat its boss."
+  },
+  {
+    "id": "dziesiec-prob",
+    "title": "Ten Attempts",
+    "description": "Finish ten runs, win or lose.",
+    "hint": "Every finished run counts, including defeats."
+  },
+  {
+    "id": "upadek-brandta",
+    "title": "Brandt’s Fall",
+    "description": "Defeat the Kurogane Arms Security Director.",
+    "hint": "Reach the boss room and defeat him."
+  },
+  {
+    "id": "zagrozenie-3",
+    "title": "Threat 3",
+    "description": "Win a run at threat level 3 or higher.",
+    "hint": "Win runs to unlock higher threat levels, then win at level 3."
+  },
+  {
+    "id": "weteran-hut",
+    "title": "Foundry Veteran",
+    "description": "Win five runs in total.",
+    "hint": "Keep winning. Mission victories count too."
+  },
+  {
+    "id": "pierwszy-zakup",
+    "title": "First Purchase",
+    "description": "Buy your first workshop unlock.",
+    "hint": "Spend Data at the hideout workshop."
+  },
+  {
+    "id": "poziom-10",
+    "title": "Level 10",
+    "description": "Reach character level 10.",
+    "hint": "Earn experience by completing runs."
+  },
+  {
+    "id": "mistrz-blaster",
+    "title": "Street Pulse",
+    "description": "Defeat 150 enemies with the Blaster.",
+    "hint": "Equip the Blaster and land the killing shots."
+  },
+  {
+    "id": "mistrz-pistol",
+    "title": "Steady Hand",
+    "description": "Defeat 150 enemies with the Pistol.",
+    "hint": "Equip the Pistol and land the killing shots."
+  },
+  {
+    "id": "mistrz-rifle",
+    "title": "Even Rhythm",
+    "description": "Defeat 150 enemies with the Rifle.",
+    "hint": "Equip the Rifle and land the killing shots."
+  },
+  {
+    "id": "mistrz-scatter",
+    "title": "Wide Circle",
+    "description": "Defeat 150 enemies with the Scattergun.",
+    "hint": "Equip the Scattergun and land the killing shots."
+  },
+  {
+    "id": "mistrz-sniper",
+    "title": "Long Sight",
+    "description": "Defeat 150 enemies with the Sniper Rifle.",
+    "hint": "Equip the Sniper Rifle and land the killing shots."
+  },
+  {
+    "id": "mistrz-beam",
+    "title": "Line of Light",
+    "description": "Defeat 150 enemies with the Beam Laser.",
+    "hint": "Equip the Beam Laser and land the killing hits."
+  },
+  {
+    "id": "mistrz-emp",
+    "title": "Radio Silence",
+    "description": "Defeat 150 enemies with EMP Grenades.",
+    "hint": "Equip EMP Grenades and land the killing hits."
+  },
+  {
+    "id": "mistrz-revolver",
+    "title": "Six Chambers",
+    "description": "Defeat 150 enemies with the Revolver.",
+    "hint": "Equip the Revolver and land the killing shots."
+  },
+  {
+    "id": "mistrz-smg",
+    "title": "Lead Rain",
+    "description": "Defeat 150 enemies with the Submachine Gun.",
+    "hint": "Equip the Submachine Gun and land the killing shots."
+  },
+  {
+    "id": "mistrz-arc-caster",
+    "title": "Closed Circuit",
+    "description": "Defeat 150 enemies with the Arc Caster.",
+    "hint": "Land the killing hit with the Arc Caster."
+  },
+  {
+    "id": "mistrz-cluster-launcher",
+    "title": "Full Salvo",
+    "description": "Defeat 150 enemies with the Cluster Launcher.",
+    "hint": "Land the killing hit with the Cluster Launcher."
+  },
+  {
+    "id": "mistrz-crossbow",
+    "title": "Coil and Bolt",
+    "description": "Defeat 150 enemies with the Magnetic Crossbow.",
+    "hint": "Equip the Magnetic Crossbow and land the killing shots."
+  },
+  {
+    "id": "sto-parowan",
+    "title": "Hundred Parries",
+    "description": "Parry 100 attacks.",
+    "hint": "Raise your blade just before a shot or strike lands."
+  },
+  {
+    "id": "pierwsza-warta",
+    "title": "First Watch",
+    "description": "Perform ten executions.",
+    "hint": "Stun an enemy and execute when the marker appears."
+  },
+  {
+    "id": "linia-ognia",
+    "title": "Line of Fire",
+    "description": "Defeat 75 enemies with guns.",
+    "hint": "Land the killing shot with any gun."
+  },
+  {
+    "id": "szybki-krok",
+    "title": "Quick Step",
+    "description": "Dash 50 times.",
+    "hint": "Dash across multiple runs."
+  },
+  {
+    "id": "zgrana-sekcja",
+    "title": "In Sync",
+    "description": "Use ten ally abilities.",
+    "hint": "Bring an ally with an unlocked ability on a run."
+  },
+  {
+    "id": "wspolny-front",
+    "title": "United Front",
+    "description": "Have allies defeat 50 enemies.",
+    "hint": "Let squadmates land the killing blows."
+  },
+  {
+    "id": "zloty-kurier",
+    "title": "Golden Courier",
+    "description": "Earn gold in five different missions.",
+    "hint": "Replay completed missions in Time Trial."
+  }
+]

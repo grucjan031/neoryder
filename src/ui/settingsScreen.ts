@@ -20,6 +20,8 @@ import type { Settings } from '../core/save';
 import { applyQuality } from '../render/quality';
 import text from '../data/ui/settings.pl.json';
 import uiText from '../data/ui/ui.pl.json';
+import languageText from '../data/ui/language.pl.json';
+import { getLanguage, languageKey, type Language } from '../core/i18n';
 import defaults from '../data/inputBindings.json';
 import { tuning } from '../core/tuning';
 import { playUiSound } from '../audio/uiSounds';
@@ -312,6 +314,16 @@ export class SettingsScreen {
     const s = this.settings;
     if (tab === 'gameplay') {
       this.difficultyRow();
+      this.selectRow<Language>({
+        title: languageText.label,
+        dataSetting: 'language',
+        value: getLanguage(),
+        options: [
+          { value: 'pl', label: languageText.polish },
+          { value: 'en', label: languageText.english },
+        ],
+        onChange: (value) => void this.changeLanguage(value),
+      });
       this.sliderRow(
         'fov',
         text.fov,
@@ -662,6 +674,33 @@ export class SettingsScreen {
         this.persist();
       },
     });
+  }
+
+  private async changeLanguage(value: Language): Promise<void> {
+    if (value === getLanguage()) return;
+    if (
+      !(await uiConfirm({
+        title: languageText.confirm,
+        message: languageText.reload,
+        confirmLabel: uiText.confirm,
+        cancelLabel: uiText.cancel,
+      }))
+    ) {
+      this.renderTab('gameplay');
+      this.content
+        .querySelector<HTMLElement>('[data-setting="language"]')
+        ?.focus();
+      return;
+    }
+    const url = new URL(location.href);
+    try {
+      localStorage.setItem(languageKey, value);
+      url.searchParams.delete('lang');
+    } catch {
+      url.searchParams.set('lang', value);
+    }
+    history.replaceState(history.state, '', url.href);
+    location.reload();
   }
 
   private stepperRow(): void {

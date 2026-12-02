@@ -1,0 +1,25 @@
+{
+  "name": "Taras — Old Helixa Archive",
+  "sections": [
+    {
+      "id": "winda",
+      "name": "Freight Lift"
+    },
+    {
+      "id": "pasaz",
+      "name": "Taras Arcade"
+    },
+    {
+      "id": "wieza",
+      "name": "Research Tower"
+    },
+    {
+      "id": "archiwum",
+      "name": "Archive Server Room"
+    },
+    {
+      "id": "szyb",
+      "name": "Service Shaft"
+    }
+  ]
+}

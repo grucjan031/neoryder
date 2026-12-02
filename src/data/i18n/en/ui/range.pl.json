@@ -1,0 +1,22 @@
+{
+  "readout": " // READOUT",
+  "title": "Firing range",
+  "description": "Practice with dummies, a DPS meter and enemies on demand.",
+  "window": "DPS",
+  "peak": "Peak",
+  "total": "Damage",
+  "hits": "Hits",
+  "crit": "Critical hits",
+  "head": "Headshots",
+  "ttk": "Time to kill",
+  "build": "Loadout",
+  "terminal": "E · Release enemy",
+  "reset": "Reset",
+  "command": "range spawn <id> / clear / reset",
+  "enemies": {
+    "gunner": "Gunner",
+    "helixGuard": "Helix guard",
+    "shielder": "Shield bearer",
+    "orbisStrikeLead": "Orbis commander"
+  }
+}

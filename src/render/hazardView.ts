@@ -1,3 +1,4 @@
+import hazardText from '../data/ui/gameplay.pl.json';
 import {
   AdditiveBlending,
   BoxGeometry,
@@ -247,7 +248,7 @@ export class HazardView {
               ctx.font = 'bold 58px sans-serif';
               ctx.textAlign = 'center';
               ctx.textBaseline = 'middle';
-              ctx.fillText('STERYLIZACJA', 256, 48);
+              ctx.fillText(hazardText.sterilization, 256, 48);
               const map = new CanvasTexture(canvas);
               map.colorSpace = SRGBColorSpace;
               this.floodSign = new MeshBasicMaterial({ map });

@@ -1,0 +1,111 @@
+{
+  "files": [
+    "src/ui/debugCommands.ts",
+    "src/ui/debugConsole.ts",
+    "src/ui/sceneMenu.ts",
+    "src/ui/mapTestScreen.ts",
+    "src/ui/metaCommands.ts"
+  ],
+  "literals": [
+    {
+      "file": "src/scenes/run.ts",
+      "value": "Nie można zapisać wyniku wyzwania."
+    },
+    {
+      "file": "src/scenes/run.ts",
+      "value": "Nie można zapisać zakończenia runu."
+    },
+    {
+      "file": "src/scenes/run.ts",
+      "value": "Nie można odczytać meta-progresu; zapis nietknięty."
+    },
+    {
+      "file": "src/scenes/run.ts",
+      "value": "Nie można naliczyć nagród meta."
+    },
+    {
+      "file": "src/scenes/run.ts",
+      "value": "Nie można zapisać meta-progresu."
+    },
+    {
+      "file": "src/scenes/run.ts",
+      "value": "Nie można usunąć zapisu runu."
+    },
+    {
+      "file": "src/scenes/mission.ts",
+      "value": "drużyna"
+    },
+    {
+      "file": "src/scenes/tutorial.ts",
+      "value": "tutorial step \u003c1–11\u003e — wybierz ćwiczenie"
+    },
+    {
+      "file": "src/scenes/tutorial.ts",
+      "value": "Użycie: tutorial step \u003c1–11\u003e"
+    },
+    {
+      "file": "src/ui/bootSplash.ts",
+      "value": "Brak splasharów."
+    },
+    {
+      "file": "src/ui/buildSelect.ts",
+      "value": "Ekran wyboru buildu: powtórzony ekwipunek "
+    },
+    {
+      "file": "src/ui/splash.ts",
+      "value": "Powtórzony splash: "
+    },
+    {
+      "file": "src/scenes/mission.ts",
+      "value": "SaveStore nie obsługuje misji liniowych."
+    },
+    {
+      "file": "src/scenes/mission.ts",
+      "value": "Ukończony zapis ma niewykonane cele."
+    },
+    {
+      "file": "src/scenes/mission.ts",
+      "value": "Nieprawidłowa kolejność zapisanych celów."
+    },
+    {
+      "file": "src/scenes/mission.ts",
+      "value": "Brak celu pojmania przekaźnika."
+    },
+    {
+      "file": "src/scenes/run.ts",
+      "value": "Tryb i misja wykluczają się."
+    },
+    {
+      "file": "src/scenes/run.ts",
+      "value": "Zlecenie mieszkańca wymaga sceny misji liniowej."
+    },
+    {
+      "file": "src/scenes/run.ts",
+      "value": "Nie można odczytać zapisu runu; nowy run wstrzymany, żeby nie nadpisać nierozliczonej nagrody."
+    },
+    {
+      "file": "src/scenes/run.ts",
+      "value": "Nieznany pokój: "
+    },
+    {
+      "file": "src/scenes/run.ts",
+      "value": "Nieznany pokój w puli sektora: "
+    },
+    {
+      "file": "src/scenes/run.ts",
+      "value": "Brak układu zagadki dla węzła ."
+    },
+    {
+      "file": "src/scenes/roomScene.ts",
+      "value": "RoomScene wymaga bieżącego węzła w mapie runu."
+    },
+    {
+      "file": "src/scenes/roomScene.ts",
+      "value": "Wróg  nie jest bossem."
+    },
+    {
+      "file": "src/scenes/tutorial.ts",
+      "value": "Nieznany wróg samouczka: "
+    }
+  ]
+}

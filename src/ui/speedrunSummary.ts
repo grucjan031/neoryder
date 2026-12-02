@@ -1,3 +1,5 @@
+import copy from '../data/ui/rewards.pl.json';
+import { format, plural } from '../core/i18n';
 import type { MetaManager } from '../progression/meta';
 import text from '../data/ui/speedrun.pl.json';
 import { medals, raceTime, speedrun, type Medal } from '../world/speedrun';
@@ -105,7 +107,17 @@ export function showRaceSummary(
       el(
         'p',
         undefined,
-        `${text.reward} · +${data} Danych${cores ? ` · +${cores} Rdzeń` : ''}`,
+        format(copy.timeReward, { reward: text.reward, data }) +
+          (cores
+            ? format(
+                plural(cores, {
+                  one: copy.coreOne,
+                  few: copy.coreFew,
+                  many: copy.coreMany,
+                }),
+                { n: cores },
+              )
+            : ''),
       ),
     );
     body.append(reward);

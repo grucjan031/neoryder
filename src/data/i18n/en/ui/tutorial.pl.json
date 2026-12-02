@@ -1,0 +1,36 @@
+{
+  "title": "Tutorial",
+  "progress": "ISKRA TRAINING GROUND",
+  "done": "Step complete",
+  "completed": "Tutorial complete",
+  "hub": "Enter hideout",
+  "repeat": "Repeat",
+  "menuHint": "New here? Start here",
+  "unbound": "unbound — Settings",
+  "mouse": {
+    "0": "LMB",
+    "1": "MMB",
+    "2": "RMB"
+  },
+  "keys": {
+    "Space": "Space",
+    "ShiftLeft": "Shift",
+    "ShiftRight": "Shift",
+    "ControlLeft": "Ctrl",
+    "ControlRight": "Ctrl"
+  },
+  "padMove": "Look around with {look}. Use {move} to reach the bright marker ahead.",
+  "steps": {
+    "move": "Look around with your mouse. Use {moveForward} {moveBack} {moveLeft} {moveRight} to reach the bright marker ahead.",
+    "jump": "Jump onto the marked platform with {jump}, then press {jump} again in midair. Double Jump is unlocked here.",
+    "mobility": "Drop off the platform. Dash with {dash}. Sprint with {sprint} and press {crouch} to slide under the beam.",
+    "combo": "Approach the marked dummy. Tap {attack} three times in a steady rhythm. The dummy will not fight back.",
+    "heavy": "Face the shielded dummy. Hold {attack} to charge your blade, then release to break its guard.",
+    "parry": "Face the gunner with your blade drawn. Deflect two shots with {block} just before impact. Release between shots.",
+    "heat": "Switch to your blaster with {swap}. Hold {attack} until it overheats. Release to cool down. Use {block} to aim a gun or block with a blade.",
+    "push": "Approach the dummy in the right lane. Aim at it and use Push {power} to slam it into the wall.",
+    "execute": "Approach the weakened enemy with the pulsing marker. Aim at it with your blade drawn and press {attack} for a finisher.",
+    "fight": "Defeat three enemies using movement, parries and powers. They can hurt you. If you die, retry at full health.",
+    "complete": "You know the basics. Visit the hideout to choose your gear and talents before your first run."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "names": {
+    "orbisDirector": "Orbis Grid Systems Director",
+    "lind": "Dr Agata Lind"
+  },
+  "patternHelp": "boss pattern <type> — trigger a boss attack warning",
+  "patternInvalid": "Choose an available pattern and wait for the phase transition or stun to end.",
+  "counter": "Link down — counterattack",
+  "fan": "Volley — deflect a shot with your blade",
+  "summon": "Drones incoming",
+  "laserLow": "Low beam — jump",
+  "laserHigh": "High beam — slide",
+  "gridHack": "Network disruption — leave the circle"
+}

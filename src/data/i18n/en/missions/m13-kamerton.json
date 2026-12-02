@@ -1,0 +1,16 @@
+{
+  "hints": [
+    {
+      "id": "skrypt",
+      "text": "Hold {power2} at the console to upload Wolan’s script."
+    },
+    {
+      "id": "kolumny",
+      "text": "Take cover behind a pillar when Lind charges Push or Grip."
+    },
+    {
+      "id": "bariera",
+      "text": "Dash around the Barrier or break it with a heavy strike."
+    }
+  ]
+}

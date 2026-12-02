@@ -1,0 +1,12 @@
+{
+  "hints": [
+    {
+      "id": "kamery",
+      "text": "The red cone shows the camera’s view. Avoid it or take down the drone from behind."
+    },
+    {
+      "id": "wylaczniki",
+      "text": "Each panel on the left permanently disables one laser gate."
+    }
+  ]
+}

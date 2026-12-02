@@ -1,0 +1,76 @@
+import { afterEach, expect, test, vi } from 'vitest';
+import {
+  format,
+  localize,
+  plural,
+  setLanguageForTests,
+} from '../../src/core/i18n';
+afterEach(() => setLanguageForTests('pl'));
+test('scalanie zachowuje kolejność źródła, liczby i nieznane identyfikatory', () => {
+  const source = {
+    names: ['a', 'b'],
+    items: [
+      { id: 'a', text: 'A' },
+      { id: 'b', text: 'B' },
+    ],
+    n: 1,
+  };
+  setLanguageForTests('en');
+  expect(
+    localize(
+      source,
+      () => ({
+        names: ['First'],
+        items: [{ id: 'b', text: 'Second', extra: true }, { id: 'c' }],
+        n: 2,
+      }),
+      'example',
+    ),
+  ).toEqual({
+    names: ['First', 'b'],
+    items: [
+      { id: 'a', text: 'A' },
+      { id: 'b', text: 'Second' },
+    ],
+    n: 1,
+  });
+  expect(localize(source, () => undefined, 'example')).toBe(source);
+  setLanguageForTests('pl');
+  expect(
+    localize(
+      source,
+      () => {
+        throw Error();
+      },
+      'example',
+    ),
+  ).toBe(source);
+});
+test('odmiana PL/EN i podstawianie wartości', () => {
+  const forms = { one: 'one', few: 'few', many: 'many' };
+  expect([1, 2, 12, 22, 0].map((n) => plural(n, forms))).toEqual([
+    'one',
+    'few',
+    'many',
+    'few',
+    'many',
+  ]);
+  setLanguageForTests('en');
+  expect(plural(1, { one: 'Core', other: 'Cores' })).toBe('Core');
+  expect(plural(2, { one: 'Core', other: 'Cores' })).toBe('Cores');
+  expect(format('{n} {thing} ({n})', { n: 2, thing: 'Cores' })).toBe(
+    '2 Cores (2)',
+  );
+});
+test('wtyczka ładuje nakładkę podczas importu JSON', async () => {
+  vi.resetModules();
+  const i18n = await import('../../src/core/i18n');
+  try {
+    i18n.setLanguageForTests('en');
+    const { default: text } =
+      await import('../../src/data/ui/settings.pl.json');
+    expect(text.title).toBe('Settings');
+  } finally {
+    i18n.setLanguageForTests('pl');
+  }
+});

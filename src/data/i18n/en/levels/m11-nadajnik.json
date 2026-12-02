@@ -1,0 +1,32 @@
+{
+  "name": "Bulwar — Transmitter Roof",
+  "sections": [
+    {
+      "id": "klatka",
+      "name": "Service Stairwell"
+    },
+    {
+      "id": "lacznik",
+      "name": "Billboard Walkway"
+    },
+    {
+      "id": "zaplecze",
+      "name": "Service Area"
+    },
+    {
+      "id": "maszt",
+      "name": "Mast Roof"
+    },
+    {
+      "id": "zejscie",
+      "name": "Service Stairs"
+    },
+    {
+      "id": "plac",
+      "name": "Bulwar Arcade"
+    }
+  ],
+  "terminalMessage": {
+    "text": "Thank you for the footage."
+  }
+}

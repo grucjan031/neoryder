@@ -1,0 +1,23 @@
+{
+  "title": "Daily Challenge",
+  "kicker": "Iskra · daily mode",
+  "rules": "One attempt per local day. Leaving or reloading ends your attempt without a score.",
+  "today": "Today’s seed",
+  "start": "Start challenge",
+  "used": "You have used today’s attempt.",
+  "history": "Score history",
+  "empty": "No attempts yet.",
+  "noResult": "No recorded score",
+  "victory": "Victory",
+  "death": "Defeat",
+  "rooms": "Rooms",
+  "kills": "Enemies killed",
+  "time": "Time",
+  "loading": "Loading history…",
+  "loadError": "Could not read challenge history.",
+  "startError": "Could not save the start of this attempt.",
+  "saving": "Saving challenge score…",
+  "saveError": "Could not save challenge score.",
+  "retry": "Retry save",
+  "back": "Back to menu"
+}

@@ -1,0 +1,60 @@
+{
+  "name": "Gunner",
+  "nodes": [
+    {
+      "id": "gunnerGenCooling",
+      "name": "Gen II Heat Sink",
+      "description": "Arc Caster and Cluster Launcher generate 15% less heat per shot."
+    },
+    {
+      "id": "gunnerClusterPayload",
+      "name": "Fragmentation Charge",
+      "description": "Cluster Launcher blasts and submunitions deal 15% more damage."
+    },
+    {
+      "id": "gunnerArcRelay",
+      "name": "Arc Relay",
+      "description": "Arc Caster chains to one extra target and seeks targets 1 m farther away."
+    },
+    {
+      "id": "gunnerRoot",
+      "name": "Gunner Core",
+      "description": "Unlock Gunner style. All guns generate 15% less heat."
+    },
+    {
+      "id": "gunnerScatterChoke",
+      "name": "Scattergun: Tight Choke",
+      "description": "Fire two extra pellets and reduce spread by 2°."
+    },
+    {
+      "id": "gunnerRapidCaliber",
+      "name": "Blaster, Pistol and Rifle: Fast Action",
+      "description": "Blaster, Pistol and Rifle fire 20% faster. Blaster damage +15%."
+    },
+    {
+      "id": "gunnerCryoChamber",
+      "name": "Cryogenic Chamber",
+      "description": "Weapon heat capacity +25, cooling rate +20%."
+    },
+    {
+      "id": "gunnerSniperBeam",
+      "name": "Sniper Rifle and Beam Laser: Penetration",
+      "description": "Sniper Rifle pierces one extra target with 10 percentage points less damage loss per target. Beam Laser range +4 m."
+    },
+    {
+      "id": "gunnerEmpIncendiary",
+      "name": "EMP Grenade: Secondary Discharge",
+      "description": "EMP radius +1.5 m, Overload +1 stack. Start with 35 extra Credits."
+    },
+    {
+      "id": "gunnerIncendiaryRounds",
+      "name": "Pistol and Rifle: Thermal Ammo",
+      "description": "Pistol and Rifle ignite enemies for 3 s. Gun kills remove 25 heat. Cooldown 1 s."
+    },
+    {
+      "id": "gunnerHeadhunter",
+      "name": "Cold Precision",
+      "description": "Damage +12%, max health +15. Gun hits grant +25% cooling for 3 s. Cooldown 2 s."
+    }
+  ]
+}

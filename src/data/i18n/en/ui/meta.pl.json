@@ -1,0 +1,53 @@
+{
+  "hub": {
+    "guide": {
+      "missions": "Objective: {label} · {distance} m",
+      "talents": "Talent points available: {label} · {distance} m",
+      "firstRun": "Choose a mission and start your first run"
+    },
+    "stations": {
+      "talents": {
+        "title": "Talent terminal",
+        "description": "Level up to earn talent points. Spend them on Blade, Resonance, Gunner or Hybrid talents."
+      },
+      "workshop": {
+        "title": "Workshop",
+        "description": "Spend Data and Cores on permanent weapons, powers, blades, equipment slots and modules. Prices appear at checkout."
+      },
+      "missions": {
+        "title": "Mission board",
+        "description": "Choose your sector and threat level, then launch a run."
+      },
+      "arena": {
+        "title": "Training ground",
+        "description": "This tunnel leads to the training ground. Practice against waves of enemies without risk."
+      }
+    },
+    "placeholder": "Temporary screen. The full station will be available in a future update.",
+    "path": "Iskra Hideout",
+    "close": "Close",
+    "closeHint": "Press {back} to close. Look at the station and press {power2} to open it again.",
+    "interact": "Interact",
+    "toArena": "Enter training ground",
+    "map": {
+      "kicker": "ISKRA HIDEOUT // MAP",
+      "title": "Kamienna station map",
+      "hint": "{map} — close",
+      "padHint": "{back} — close",
+      "north": "North",
+      "legendLabel": "Map legend",
+      "legendStation": "Station",
+      "legendProp": "Prop",
+      "legendPlayer": "You"
+    }
+  },
+  "summary": {
+    "rewards": "Run rewards",
+    "xp": "Experience",
+    "data": "Data",
+    "cores": "Cores",
+    "levelUp": "Level up: {from} → {to}",
+    "threatUnlocked": "Threat level {level} unlocked",
+    "backToHub": "Return to hideout"
+  }
+}

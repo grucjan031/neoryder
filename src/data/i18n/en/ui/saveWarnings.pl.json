@@ -1,0 +1,5 @@
+{
+  "dismiss": "Dismiss",
+  "future": "This save is from a newer game version. Open that version to continue. Your save is protected.",
+  "invalid": "Could not read your save. The original and a backup have been kept. This progress cannot be resumed."
+}

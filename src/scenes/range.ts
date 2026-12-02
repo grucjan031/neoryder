@@ -48,6 +48,7 @@ const config = z
   .parse(raw);
 const t = z
   .object({
+    readout: z.string(),
     title: z.string(),
     description: z.string(),
     window: z.string(),
@@ -414,7 +415,7 @@ export class RangeScene implements Scene {
     reset.append(node('kbd', 'R', 'ui-key'), ' ' + t.reset);
     this.hint = node('div');
     hud.append(
-      node('header', t.title + ' // POMIAR', 'hud__micro'),
+      node('header', t.title + t.readout, 'hud__micro'),
       score,
       grid,
       table,

@@ -1,0 +1,240 @@
+{
+  "squad": {
+    "level": "Level {level}",
+    "xp": "{xp} / {next} XP",
+    "maxLevel": "Max level · {xp} XP",
+    "unlocked": "Unlocked",
+    "requires": "Level {level} required",
+    "gear": "Equipment",
+    "equippedBy": "Worn by {name}",
+    "hp": "Health",
+    "accuracy": "Accuracy",
+    "base": "Base",
+    "current": "Current",
+    "role": {
+      "rifleman": "Scout",
+      "support": "Support"
+    }
+  },
+  "builds": {
+    "title": "Builds",
+    "slot": "Slot {slot}",
+    "save": "Save current",
+    "apply": "Equip",
+    "remove": "Delete",
+    "compare": "Compare",
+    "comparison": "Current → saved",
+    "missing": "Missing items",
+    "invalid": "Choose a slot from 1 to 3 and enter a name.",
+    "empty": "Empty slot"
+  },
+  "cosmetics": {
+    "blade": "Blade skin",
+    "neon": "NEON",
+    "outfit": "Outfit"
+  },
+  "skins": {
+    "title": "Skins",
+    "factory": "Factory",
+    "equip": "Equip",
+    "equipped": "Equipped",
+    "buyData": "Buy — {n} Data",
+    "buyCores": "Buy — {n} Cores",
+    "achievement": "Patch reward: {title}",
+    "preview": "Preview: {name}",
+    "rarity": {
+      "standard": "Standard",
+      "rzadki": "Rare",
+      "elitarny": "Elite",
+      "mistrzowski": "Masterwork"
+    }
+  },
+  "extraction": {
+    "title": "Module extraction",
+    "choose": "Choose one module from run {seed}.",
+    "claim": "Extract {name}",
+    "saved": "Module unlocked. Install it in your loadout.",
+    "retry": "Retry extraction save"
+  },
+  "unlocks": {
+    "title": "Other unlocks",
+    "owned": "Owned",
+    "buy": "Buy",
+    "requiredLevel": "Requires level {level}",
+    "notEnough": {
+      "data": "Insufficient Data",
+      "cores": "Insufficient Cores"
+    },
+    "groups": {
+      "weapon": "Weapons",
+      "power": "Powers",
+      "blade": "Blades",
+      "slot": "Slots",
+      "skin": "Skins",
+      "module": "Modules",
+      "core": "GEN II Cores"
+    }
+  },
+  "header": {
+    "data": "Data",
+    "cores": "Cores",
+    "level": "Level"
+  },
+  "currency": {
+    "data": "Data",
+    "cores": "Cores"
+  },
+  "preview": {
+    "title": "Weapon preview",
+    "unavailable": "3D preview unavailable in this browser.",
+    "switchLabel": "Preview weapon"
+  },
+  "equipment": {
+    "title": "Loadout",
+    "blade": "Blade",
+    "weapons": "Weapons",
+    "powers": "Powers",
+    "counter": "{label}: {used}/{slots}",
+    "slotOrder": "Slot {n}",
+    "fullHint": "Slot limit reached",
+    "lastHint": "At least one item required",
+    "moduleSlot": "Module {n}",
+    "coreSlots": {
+      "blade": "Blade core",
+      "power": "Power core"
+    },
+    "moduleSlots": {
+      "muzzle": "Muzzle",
+      "cell": "Cell",
+      "optic": "Optic",
+      "grip": "Underbarrel"
+    },
+    "emptyModule": "— none —",
+    "slotLimitHint": "Limit: {n} attachments per weapon. Remove one to use this socket."
+  },
+  "bladeNames": {
+    "plasmaBlade": "Plasma blade",
+    "twinBlades": "Twin blades",
+    "staffBlade": "Double-ended blade"
+  },
+  "slotNames": {
+    "weapon2": "Second weapon slot",
+    "weapon3": "Third weapon slot",
+    "power2": "Second power slot"
+  },
+  "errors": {
+    "generic": "Operation failed.",
+    "skinUnavailable": "Skin locked or incompatible with this weapon."
+  },
+  "shop": {
+    "title": "Workshop store",
+    "tabsLabel": "Store category",
+    "tabs": {
+      "weapon": "Weapons",
+      "module": "Attachments",
+      "equipment": "Equipment",
+      "unlocks": "Unlocks",
+      "extraction": "Extraction"
+    },
+    "pickHint": "Select an item from the list.",
+    "priceFree": "free",
+    "purchased": "Purchased: {name}.",
+    "confirm": {
+      "title": "Buy {name}?",
+      "message": "Cost: {cost}. Remaining: {left}.",
+      "confirm": "Buy",
+      "cancel": "Cancel"
+    },
+    "listLabel": {
+      "weapon": "Weapons for sale",
+      "module": "Attachments for sale"
+    },
+    "equip": "Equip",
+    "unequip": "Remove",
+    "equipWeapon": "Add to loadout",
+    "unequipWeapon": "Remove from loadout",
+    "state": {
+      "equipped": "Equipped",
+      "inLoadout": "In loadout",
+      "owned": "Purchased"
+    },
+    "price": "Price",
+    "slot": "Socket",
+    "target": "Install on: {weapon}",
+    "fits": "Fits: {weapons}",
+    "tryOn": "Preview: {name} (unequipped)",
+    "slotsLabel": "{weapon} sockets",
+    "emptySlot": "empty",
+    "compareModule": "{weapon}: without → with attachment",
+    "compareWeapon": "Change from {baseline}",
+    "statsOnly": "Weapon stats",
+    "noChange": "This attachment changes projectile behavior. The stats below stay the same.",
+    "columns": {
+      "stat": "Stat",
+      "before": "Before",
+      "after": "After"
+    },
+    "trend": {
+      "better": "better",
+      "worse": "worse",
+      "changed": "changed",
+      "same": "unchanged"
+    },
+    "blocked": {
+      "unfit": "Does not fit {weapon}.",
+      "slots": "Limit: {n} attachments per weapon. Remove one first.",
+      "full": "No free weapon slot. Remove a weapon or buy a slot.",
+      "last": "Keep at least one weapon in your loadout.",
+      "noWeapon": "Select a weapon from your loadout to install this attachment."
+    }
+  },
+  "stats": {
+    "damage": "Shot damage",
+    "fireRate": "Fire rate",
+    "dps": "Damage per second",
+    "arcDps": "Damage per second (first target)",
+    "lobDps": "Damage per second (all blasts)",
+    "rangeM": "Range",
+    "chainCount": "Chain jumps",
+    "chainFalloff": "Damage loss per jump",
+    "explosionDamage": "Blast damage",
+    "radiusM": "Blast radius",
+    "clusterCount": "Submunitions",
+    "hipSpread": "Hip-fire spread",
+    "aimSpread": "Aimed spread",
+    "aimIn": "Aim time",
+    "zoom": "Aim zoom",
+    "recoil": "Recoil",
+    "heatPerShot": "Heat per shot",
+    "heatPerS": "Heat per second",
+    "heatCapacity": "Heat capacity",
+    "shots": "Shots to overheat",
+    "projectileSpeed": "Projectile speed",
+    "pierce": "Targets pierced",
+    "ricochets": "Ricochets"
+  },
+  "units": {
+    "perS": "/s",
+    "deg": "°",
+    "s": " s",
+    "pct": "%",
+    "times": "×",
+    "m": " m",
+    "mPerS": " m/s",
+    "none": ""
+  },
+  "weaponDescriptions": {
+    "blaster": "All-purpose automatic. Reliable damage at medium range.",
+    "pistol": "Accurate, hard-hitting semi-auto with low heat.",
+    "rifle": "Fast automatic with wide spread. Overwhelms targets up close.",
+    "scatter": "Fires a cluster of pellets. Devastating up close, weaker at range.",
+    "revolver": "Accurate semi-auto. One round can hit two enemies.",
+    "smg": "Fifteen shots per second with wide spread for close combat.",
+    "arcCaster": "Arcs to nearby enemies in sight.",
+    "clusterLauncher": "Each canister scatters four explosive charges on impact.",
+    "crossbow": "Bolts pierce up to four targets and briefly stun them.",
+    "emp": "Lobbed grenades deal area damage and overload electronics.",
+    "sniper": "One powerful shot punches through multiple targets.",
+    "beam": "Short-range beam deals continuous damage."
+  }
+}

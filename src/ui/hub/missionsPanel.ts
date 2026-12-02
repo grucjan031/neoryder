@@ -1,3 +1,5 @@
+import copy from '../../data/ui/gameplay.pl.json';
+import { format, plural } from '../../core/i18n';
 import { z } from 'zod';
 import { weeklyChallenge, currentWeek, weeklyRules } from '../../world/weekly';
 import { raceTime } from '../../world/speedrun';
@@ -84,14 +86,7 @@ const fill = (template: string, values: Record<string, string | number>) =>
 const percent = (fraction: number): number => Math.round(fraction * 100);
 
 function coresText(count: number, forms = text.threat.victoryCores): string {
-  const last = count % 10;
-  const form =
-    count === 1
-      ? forms.one
-      : last >= 2 && last <= 4 && (count % 100 < 12 || count % 100 > 14)
-        ? forms.few
-        : forms.many;
-  return fill(form, { count });
+  return format(plural(count, forms), { count });
 }
 
 /** Seed runu z kryjówki: czysto interfejsowy (symulacja dostaje go przez URL), więc nie przechodzi przez `Rng`. */
@@ -417,20 +412,17 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
   const challenge = weeklyChallenge(currentWeek(ctx.debug ?? false));
   const weekly = card(
     'weekly',
-    'Wyzwanie tygodnia',
+    copy.weekly,
     'run',
     text.types.mode,
     () => ctx.navigate('?scene=weekly'),
-    challenge.mutators.map((m) => m.name).join(' · ') +
-      ' · Ekwipunek: ' +
-      (loadoutDefinitions.get(challenge.loadout)?.name ?? 'Dowolny') +
-      ' · Przetrwaj ' +
-      challenge.goal +
-      ' fal · ' +
-      weeklyRules.reward.data +
-      ' Danych + ' +
-      weeklyRules.reward.cores +
-      ' Rdzenie',
+    format(copy.weeklyGoal, {
+      mutators: challenge.mutators.map((m) => m.name).join(' · '),
+      loadout: loadoutDefinitions.get(challenge.loadout)?.name ?? copy.any,
+      n: challenge.goal,
+      data: weeklyRules.reward.data,
+      cores: weeklyRules.reward.cores,
+    }),
   );
   weekly.button.dataset.mode = 'weekly';
   weekly.threat.hidden = true;
@@ -669,9 +661,7 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
       ? [
           challenge.week,
           weeklyRecord,
-          state.weekly.lastClaimedWeek === challenge.week
-            ? 'Nagroda odebrana'
-            : '',
+          state.weekly.lastClaimedWeek === challenge.week ? copy.claimed : '',
         ]
           .filter(Boolean)
           .join(' · ')

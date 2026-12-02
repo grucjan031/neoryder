@@ -1,3 +1,4 @@
+import copy from '../data/ui/loadoutErrors.pl.json';
 import { z } from 'zod';
 import type { AllyProgress } from '../core/metaTypes';
 import { Stats, STAT_IDS } from '../core/stats';
@@ -49,8 +50,7 @@ export const gearDefinitions: ReadonlyMap<string, AllyGear> = new Map(
 
 export function gearFor(id: string, gearId: string): AllyGear {
   const gear = gearDefinitions.get(gearId);
-  if (!gear?.allowed.includes(id))
-    throw new Error('Wyposażenie niedostępne dla tego sojusznika.');
+  if (!gear?.allowed.includes(id)) throw new Error(copy.incompatible);
   return gear;
 }
 
@@ -80,7 +80,7 @@ export function setAllyGear(
         ([other, row]) => other !== id && row.gear === gearId,
       )
     )
-      throw new Error('Przedmiot nosi inny sojusznik.');
+      throw new Error(copy.worn);
     validateOwnership?.(gearId);
   }
   const progress = (rows[id] ??= { xp: 0, gear: null });

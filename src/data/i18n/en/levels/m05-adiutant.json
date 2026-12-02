@@ -1,0 +1,25 @@
+{
+  "name": "Huty — Rooftops and Upper Viaducts",
+  "sections": [
+    {
+      "id": "dachy",
+      "name": "Rolling Mill Roof"
+    },
+    {
+      "id": "estakada",
+      "name": "Loading Viaduct"
+    },
+    {
+      "id": "maszynownia",
+      "name": "Rooftop Lift Machinery"
+    },
+    {
+      "id": "suwnice",
+      "name": "Foundry Gantry Junction"
+    },
+    {
+      "id": "ladowisko",
+      "name": "Sector Landing Pad"
+    }
+  ]
+}

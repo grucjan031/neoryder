@@ -1,0 +1,25 @@
+{
+  "name": "Huty — Foundry",
+  "sections": [
+    {
+      "id": "sluza",
+      "name": "Cooling Airlock"
+    },
+    {
+      "id": "piece",
+      "name": "Preheating Furnaces"
+    },
+    {
+      "id": "formowanie",
+      "name": "Molding Hall"
+    },
+    {
+      "id": "przedpokoj",
+      "name": "Staff Anteroom"
+    },
+    {
+      "id": "centrum",
+      "name": "Command Center"
+    }
+  ]
+}

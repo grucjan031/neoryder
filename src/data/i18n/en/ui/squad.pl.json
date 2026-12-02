@@ -1,0 +1,13 @@
+{
+  "title": "Squad",
+  "hint": "Take up to two companions. They enter every room with you and increase enemy numbers.",
+  "roles": {
+    "rifleman": "Gunner",
+    "support": "Support"
+  },
+  "selected": "In squad",
+  "available": "Click to recruit",
+  "locked": "Locked — complete mission: {mission}",
+  "summary": "Selected: {count} of {max}",
+  "none": "No squad"
+}

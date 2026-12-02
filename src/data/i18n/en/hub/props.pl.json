@@ -1,0 +1,19 @@
+{
+  "labels": {
+    "jukebox": "Change track",
+    "noodles": "Eat noodles",
+    "radio": "Toggle broadcast",
+    "bag": "Hit punching bag",
+    "petCat": "Pet Węgielek",
+    "seat": "Sit",
+    "stand": "Stand"
+  },
+  "jukebox": {
+    "speaker": "Jukebox",
+    "tracks": [
+      "Last Train from Kamienna",
+      "Rain Through the Grate",
+      "Dawn on Platform Two"
+    ]
+  }
+}
