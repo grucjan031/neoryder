@@ -69,7 +69,7 @@ test('Na czas prowadzi z ukończonej M01 do wyniku i rekordu na tablicy', async 
   await pad(0);
   const clock = page.locator('.mission-goals [data-speedrun-clock]');
   await expect(clock).toBeVisible({ timeout: LOAD_TIMEOUT });
-  await expect(clock).toContainText(/Do złota 2:\d\d/);
+  await expect(clock).toContainText(/Do złota 1:\d\d/);
   await waitSimSteps(page, 125);
   await expect(page.locator('.mission-hint')).toHaveCount(0);
   await command(page, 'speedrun finish');
@@ -82,7 +82,7 @@ test('Na czas prowadzi z ukończonej M01 do wyniku i rekordu na tablicy', async 
   );
   await expect(summary.locator('[data-medal="gold"]')).toHaveText('Złoto');
   await expect(summary).toContainText(
-    'Złoto ≤ 2:20 · Srebro ≤ 3:10 · Brąz ≤ 4:10',
+    'Złoto ≤ 1:55 · Srebro ≤ 2:35 · Brąz ≤ 3:25',
   );
   await expect(summary).toContainText('Nagroda za pierwszy medal');
   await expect(summary.getByRole('table')).toContainText('Lokalne top 5');

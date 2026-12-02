@@ -5,7 +5,7 @@ import { Scene } from 'three';
 import { MissionScene } from '../scenes/mission';
 import { missionDefinitions } from '../world/missions';
 import { blockingEncounter } from './gateNavigation';
-import { MissionBot, type BotView } from './missionBot';
+import { MissionBot, type BotView, type BotStop } from './missionBot';
 import { modelSpeedruns } from '../balance/speedrunModel';
 import { GameLoop, SIM_DT } from '../core/loop';
 import { EventBus } from '../core/events';
@@ -36,7 +36,7 @@ export async function runMission(
   seed: string,
   assist: boolean,
   difficulty: DifficultyId = 'normal',
-  limitS = thresholds[model.id]!.gold * tuning.bot.timeoutGold,
+  limitS = tuning.bot.missionLimitS,
 ) {
   const definition = missionDefinitions.get(model.id)!;
   const store = createMemorySaveStore();
@@ -109,7 +109,7 @@ export async function runMission(
         );
       },
     };
-    const stops = model.path.stops.slice(1).map((stop) => {
+    const stops: BotStop[] = model.path.stops.slice(1).map((stop) => {
       const lift = level.elevators?.find(
         (l) => l.objectives?.code === stop.id || l.objectives?.ride === stop.id,
       );
@@ -117,13 +117,28 @@ export async function runMission(
         level.chorusRelay?.objective === stop.id
           ? level.chorusRelay.position
           : level.chorusCore?.destroy === stop.id
-            ? level.chorusCore.position
+            ? {
+                ...level.chorusCore.position,
+                y: tuning.missions.cisza.openHeightM,
+              }
             : undefined;
       const objective = definition.objectives.find((o) => o.id === stop.id);
       const kind = objective?.kind;
       const radius =
         objective?.kind === 'sabotage' ? objective.blastRadiusM : undefined;
-      if (!lift) return { ...stop, kind, shoot, radius };
+      const guardRadius =
+        objective?.kind === 'defend' && objective.suppressPowers
+          ? objective.radiusM - tuning.bot.floorProbeM
+          : undefined;
+      if (!lift)
+        return {
+          ...stop,
+          kind,
+          shoot,
+          radius,
+          guardRadius,
+          waitForClock: definition.countdown?.completeOnExpiry === stop.id,
+        };
       const ride = lift.objectives?.ride === stop.id;
       const inset = tuning.player.capsuleRadius + tuning.bot.goalM;
       return {
@@ -159,6 +174,72 @@ export async function runMission(
         })),
       );
     }
+    // Obejście końca przegrody, potem powrót na oś schodów przed krawędzią podestu.
+    if (level.chorusRelay && level.sightScreenBlocks?.length) {
+      const screen = level.blocks[level.sightScreenBlocks.at(-1)!]!;
+      const margin = tuning.bot.waypointM + tuning.player.capsuleRadius;
+      const z = screen.position.z + screen.size.z / 2 + margin;
+      const x = screen.position.x;
+      const index = stops.findIndex((s) => s.id === 'cp-przed-placem');
+      if (index >= 0)
+        stops.splice(
+          index,
+          0,
+          ...[
+            { x: x - margin, z },
+            { x: x + margin, z },
+            { x: x + margin, z: 0 },
+          ].map((p, i) => ({
+            id: 'podejście-' + i,
+            point: { ...p, y: 0 },
+          })),
+        );
+    }
+    if (level.id === 'm15-kamienna') {
+      const entrance = stops.find((s) => s.id === 'antresola')!;
+      entrance.point = { x: -10, y: 5.5, z: -11.75 };
+      const waypoints = (
+        name: string,
+        coordinates: [number, number][],
+      ): BotStop[] =>
+        coordinates.map(([x, z], i) => ({
+          id: name + '-' + i,
+          point: { x, z, y: 0 },
+        }));
+      stops.unshift(
+        ...waypoints('schody-antresoli', [
+          [-38, -8],
+          [-38, -11.5],
+          [-37, -11.5],
+          [-27, -11.5],
+        ]),
+      );
+      stops.splice(
+        stops.findIndex((s) => s.id === 'lacznosc'),
+        0,
+        ...waypoints('przejście', [
+          [-6, -11.5],
+          [-6, 10],
+          [-5, 9],
+          [12, 10],
+          [12, 15],
+        ]),
+      );
+      // Powrót przez drzwi w ścianie peronu, po południowych schodach i po kładce nad torami.
+      stops.splice(
+        stops.findIndex((s) => s.id === 'szyb'),
+        0,
+        ...waypoints('powrót', [
+          [12, 15],
+          [12, 10],
+          [-38, 10],
+          [-38, 11.5],
+          [-27, 11.5],
+          [-6, 11.5],
+          [-6, -11.5],
+        ]),
+      );
+    }
     const bot = new MissionBot(
       stops,
       level.arena ||
@@ -176,6 +257,7 @@ export async function runMission(
         ? (view, goal) => blockingEncounter(level, view, goal)
         : undefined,
       model.id,
+      assist,
     );
     await scene.init(
       {
@@ -197,8 +279,28 @@ export async function runMission(
     let reason = 'limit czasu',
       success = false;
     let view = scene.query('botView') as BotView;
+    const segments = [];
+    let segment;
     for (let step = 1; step <= Math.ceil(limitS / SIM_DT); step++) {
       const input = bot.next(view);
+      if (!segment || segment.target !== bot.target) {
+        segment = {
+          target: bot.target,
+          steps: 0,
+          combatSteps: 0,
+          progressSteps: 0,
+          payloadSteps: {} as Record<string, number>,
+          start: { ...view.position },
+        };
+        segments.push(segment);
+      }
+      segment.steps++;
+      if (view.enemies.length) segment.combatSteps++;
+      if (view.payload) {
+        const status = view.payload.status;
+        segment.payloadSteps[status] = (segment.payloadSteps[status] ?? 0) + 1;
+      }
+      const progress = view.progress?.[bot.target] ?? 0;
       recorder.capture(step, input, SIM_DT);
       scene.step(SIM_DT, input);
       if (step % Math.round(tuning.replay.checksumEveryS / SIM_DT) === 0)
@@ -209,6 +311,8 @@ export async function runMission(
       if (step % 60 === 0)
         await new Promise<void>((resolve) => setImmediate(resolve));
       view = scene.query('botView') as BotView;
+      if ((view.progress?.[bot.target] ?? 0) > progress)
+        segment.progressSteps++;
       if (view.state === 'settling')
         await new Promise<void>((resolve) => setImmediate(resolve));
       if (scene.query('screen') === 'summary') {
@@ -251,6 +355,7 @@ export async function runMission(
       target: bot.target,
       time: file.steps * SIM_DT,
       checksum,
+      segments,
       file,
     };
   } finally {
@@ -283,7 +388,8 @@ export async function runSuite(options: {
   const dir = modeDir(assist);
   await mkdir(dir, { recursive: true });
   let passed = 0;
-  const rows = [];
+  const rows: (MissionResult &
+    Omit<Awaited<ReturnType<typeof runMission>>, 'file'>)[] = [];
   for (const model of selected) {
     const result = await runMission(model, options.seed, assist, difficulty);
     const { file, ...summary } = result;
@@ -316,11 +422,51 @@ export async function runSuite(options: {
       '-' + difficulty + '-' + encodeURIComponent(options.seed) + '.json';
     await writeFile(dir + '/results' + suffix, JSON.stringify(rows, null, 2));
     const counterpart = modeDir(!assist) + '/results' + suffix;
-    let other: MissionResult[] = [];
+    let other: typeof rows = [];
     try {
       other = JSON.parse(await readFile(counterpart, 'utf8'));
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
+    }
+    if (difficulty === 'normal' && options.seed === 'r24') {
+      // Plik kalibracyjny zawiera tylko pomiar. Progi i model mogą zmienić się po tej serii.
+      const observed = (list: typeof rows) =>
+        list.map(
+          ({
+            id,
+            success,
+            reason,
+            position,
+            target,
+            time,
+            replay,
+            checksum,
+            segments,
+          }) => ({
+            id,
+            success,
+            reason,
+            position,
+            target,
+            time,
+            replay,
+            checksum,
+            segments,
+          }),
+        );
+      await writeFile(
+        'docs/bot-misje.json',
+        await format(
+          JSON.stringify({
+            seed: options.seed,
+            difficulty,
+            stepS: SIM_DT,
+            normal: observed(assist ? other : rows),
+            assist: observed(assist ? rows : other),
+          }),
+          { parser: 'json' },
+        ),
+      );
     }
     await writeFile(
       'docs/bot-misje.md',
