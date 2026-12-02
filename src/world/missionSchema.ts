@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { musicPaletteSchema } from '../audio/musicSchema';
 import dialogueText from '../data/ui/missionDialogue.pl.json';
 import type { EventType } from '../core/events';
 import { actionSchema } from '../core/input';
@@ -256,6 +257,7 @@ export const missionSchema = z
     number: z.number().int().positive(),
     title: id,
     summary: id,
+    music: musicPaletteSchema.partial().optional(),
     act: z.union([z.literal(1), z.literal(2), z.literal(3)]),
     sectorId: id,
     kind: z.literal('side').optional(),

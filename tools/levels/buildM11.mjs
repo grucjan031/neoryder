@@ -26,6 +26,11 @@ const level = {
   theme: 'neonStreet',
   weather: 'rain',
   type: 'combat',
+  ambience: [
+    { kind: 'radio', position: { x: 43, y: 2, z: 3 }, radiusM: 22 },
+    { kind: 'wind', position: { x: 120, y: 3, z: 1 }, radiusM: 35 },
+    { kind: 'drip', position: { x: 199, y: 1, z: -2 }, radiusM: 22 },
+  ],
   playerSpawn: v(3),
   blocks: [],
   signs: [],

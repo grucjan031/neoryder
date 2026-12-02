@@ -4,6 +4,19 @@
   "type": "combat",
   "theme": "neonStreet",
   "weather": "indoorIndustrial",
+  "ambience": [
+    {
+      "kind": "generator",
+      "position": { "x": 30, "y": 2, "z": -3 },
+      "radiusM": 24
+    },
+    { "kind": "beep", "position": { "x": 92, "y": 2, "z": 1 }, "radiusM": 18 },
+    {
+      "kind": "rumble",
+      "position": { "x": 174, "y": 2, "z": -3 },
+      "radiusM": 30
+    }
+  ],
   "playerSpawn": { "x": 3, "y": 0, "z": 0 },
   "spawnPoints": [
     { "x": 159, "y": 0, "z": -4 },

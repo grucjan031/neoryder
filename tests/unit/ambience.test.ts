@@ -155,6 +155,21 @@ const source = (x = 0): AmbienceSource => ({
   gain: 1,
 });
 
+it.each(['hum', 'beep', 'resonance'] as const)(
+  'uruchamia i zwalnia źródło %s',
+  (kind) => {
+    const { audio, fake } = setup();
+    audio.setAmbience([{ ...source(), kind }]);
+    audio.updateAmbience(false);
+    expect(audio.activeAmbience[0]?.kind).toBe(kind);
+    expect(fake.log.started).toBeGreaterThan(0);
+    if (kind === 'beep')
+      expect(fake.log.buffers.at(-1)?.some((v) => v !== 0)).toBe(true);
+    audio.dispose();
+    expect(fake.log.stopped).toBe(fake.log.started);
+  },
+);
+
 it('trzy frazy jukebox mają różne tempa, bufory i akordy, a źródło przekazuje track', () => {
   const { ctx, log } = fakeBackend();
   const synth = new AmbienceSynth(

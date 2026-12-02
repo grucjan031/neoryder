@@ -10,6 +10,11 @@ const level = {
   type: 'combat',
   theme: 'neonStreet',
   staticBatching: true,
+  ambience: [
+    { kind: 'generator', position: { x: -8, y: 1, z: 0 }, radiusM: 23 },
+    { kind: 'wind', position: { x: 58, y: 81, z: 0 }, radiusM: 32 },
+    { kind: 'resonance', position: { x: 98, y: 131, z: 1 }, radiusM: 22 },
+  ],
   playerSpawn: v(-13, 0),
   spawnPoints: [v(-10, 0)],
   maxAlive: 12,

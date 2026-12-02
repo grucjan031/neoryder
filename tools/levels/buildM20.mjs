@@ -23,6 +23,7 @@ const level = {
     { position: v(0, 6), size: v(30, 15, 30) },
   ],
   ambience: [
+    { kind: 'resonance', position: { x: 0, y: 2, z: 0 }, radiusM: 22 },
     { kind: 'wind', position: v(-65, 2), radiusM: 24, gain: 0.4 },
     { kind: 'rain', position: v(-75, 2), radiusM: 18, gain: 0.3 },
   ],

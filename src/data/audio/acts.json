@@ -1,0 +1,20 @@
+{
+  "1": {
+    "calm": "act1Calm",
+    "combat": "act1Combat",
+    "boss": "boss",
+    "stealth": "stealth"
+  },
+  "2": {
+    "calm": "act2Calm",
+    "combat": "act2Combat",
+    "boss": "boss",
+    "stealth": "stealth"
+  },
+  "3": {
+    "calm": "act3Calm",
+    "combat": "act3Combat",
+    "boss": "boss",
+    "stealth": "stealth"
+  }
+}

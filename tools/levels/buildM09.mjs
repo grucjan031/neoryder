@@ -14,6 +14,11 @@ const level = {
   name: 'Bulwar — pokaz Akordu',
   type: 'combat',
   theme: 'neonStreet',
+  ambience: [
+    { kind: 'wind', position: { x: 24, y: 2, z: 2 }, radiusM: 25 },
+    { kind: 'radio', position: { x: 72, y: 2, z: -3 }, radiusM: 20 },
+    { kind: 'crowd', position: { x: 118, y: 2, z: 4 }, radiusM: 32 },
+  ],
   playerSpawn: v(5),
   maxAlive: 12,
   blocks: [],

@@ -52,6 +52,8 @@ export function selectAmbience(
 /** Źródła zasilane z sieci: przy spadku napięcia cichną proporcjonalnie do poziomu zasilania. */
 export const POWERED_AMBIENCE = new Set([
   'generator',
+  'hum',
+  'beep',
   'screens',
   'jukebox',
   'radio',

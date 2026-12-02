@@ -1,7 +1,7 @@
 // Renderuje pętle muzyki (src/data/audio/music.json) do WAV bez przeglądarki.
 // Uproszczona synteza offline (naiwne oscylatory, filtry RBJ) — do odsłuchu i kontroli
 // poziomów (szczyt, RMS), nie wierna kopia Web Audio.
-// Użycie: node tools/audio/renderMusic.mjs [katalog-wyjściowy] [calm|combat|boss]
+// Użycie: node tools/audio/renderMusic.mjs [katalog-wyjściowy] [id-pętli]
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -15,10 +15,15 @@ const data = JSON.parse(
 );
 const outDir = process.argv[2] ?? join(tmpdir(), 'neoryder-music');
 const only = process.argv[3];
+if (only === 'act1Combat') data.loops.act1Combat = data.loops.combat;
+if (only && !Object.hasOwn(data.loops, only))
+  throw new Error('Nieznana pętla: ' + only);
 mkdirSync(outDir, { recursive: true });
 
 const SEMI = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 const hz = (name) => {
+  const absolute = /^(\d+(?:\.\d+)?)Hz$/.exec(name);
+  if (absolute) return Number(absolute[1]);
   const m = /^([A-G])([#b]?)(-?\d)$/.exec(name);
   const midi =
     (Number(m[3]) + 1) * 12 +

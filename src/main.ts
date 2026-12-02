@@ -25,7 +25,7 @@ import { AudioSystem } from './audio/audioSystem';
 import { loadSfx } from './audio/sfxSchema';
 import { MusicSystem } from './audio/music';
 import { MusicDirector } from './audio/musicDirector';
-import { loadMusic } from './audio/musicSchema';
+import { ALL_MUSIC_LOOPS, loadMusic } from './audio/musicSchema';
 import type { MusicState } from './audio/musicSchema';
 import sfxData from './data/audio/sfx.json';
 import musicData from './data/audio/music.json';
@@ -349,6 +349,7 @@ async function main(): Promise<void> {
     director = new MusicDirector(bus, {
       now: musicClock,
       onState: (state) => music.setState(state),
+      onDuck: (active) => music.setRadioActive(active),
     });
   const ctx: GameContext = {
     // Wywoływane w geście użytkownika (np. „Jeszcze raz”): zdejmuje pauzę i przechwytuje mysz.
@@ -528,16 +529,16 @@ async function main(): Promise<void> {
     ),
     commands.register(
       'music',
-      'music <calm|combat|boss|off|auto> — wymuś muzykę',
+      'music <pętla|off|auto> — wymuś muzykę',
       (args) => {
         const mode = args[0];
         if (!music || !director)
           return 'Muzyka wyłączona (fx=lite / webdriver).';
         if (
           args.length !== 1 ||
-          !['calm', 'combat', 'boss', 'off', 'auto'].includes(mode ?? '')
+          ![...ALL_MUSIC_LOOPS, 'off', 'auto'].includes(mode ?? '')
         )
-          return 'Użycie: music <calm|combat|boss|off|auto>';
+          return 'Użycie: music <pętla|off|auto>';
         director.setOverride(mode === 'auto' ? null : (mode as MusicState));
         return `Muzyka: ${mode} (gra: ${music.playing ?? 'cisza'})`;
       },

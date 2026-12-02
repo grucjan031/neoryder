@@ -75,6 +75,8 @@ const SILENCE = 0.0001;
 export class MusicSystem {
   private ctx: AudioBackend | null = null;
   private out: GainNode | null = null;
+  private duck: GainNode | null = null;
+  private radioActive = false;
   private noise: AudioBuffer | null = null;
   private readonly rng: Rng;
   private readonly compiled = new Map<MusicLoopId, CompiledLoop>();
@@ -169,6 +171,22 @@ export class MusicSystem {
     }
   }
 
+  setRadioActive(active: boolean): void {
+    if (this.radioActive === active) return;
+    this.radioActive = active;
+    if (!this.ctx || !this.duck) return;
+    const gain = this.duck.gain;
+    const now = this.ctx.currentTime;
+    const audio = this.opts.tuning.audio;
+    const current = gain.value;
+    gain.cancelScheduledValues(now);
+    gain.setValueAtTime(current, now);
+    gain.linearRampToValueAtTime(
+      active ? audio.radioDuck : 1,
+      now + (active ? audio.radioDuckAttackS : audio.radioDuckReleaseS),
+    );
+  }
+
   updateVolume(): void {
     const ctx = this.ctx;
     if (!this.out || !ctx) return;
@@ -207,6 +225,7 @@ export class MusicSystem {
       this.out?.gain.cancelScheduledValues(now);
       this.out?.gain.setValueAtTime(0, now);
       this.out?.disconnect();
+      this.duck?.disconnect();
     } catch {
       // Kontekst mógł zostać już zamknięty.
     }
@@ -221,7 +240,12 @@ export class MusicSystem {
     if (!ctx) return null;
     this.ctx = ctx;
     this.out = ctx.createGain();
-    this.out.connect(ctx.destination);
+    this.duck = ctx.createGain();
+    this.duck.gain.value = this.radioActive
+      ? this.opts.tuning.audio.radioDuck
+      : 1;
+    this.out.connect(this.duck);
+    this.duck.connect(ctx.destination);
     this.noise = createNoiseBuffer(ctx, () => this.rng.next());
     this.updateVolume();
     return ctx;

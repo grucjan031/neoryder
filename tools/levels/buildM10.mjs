@@ -15,6 +15,11 @@ const level = {
   name: 'Taras — stare archiwum Helixy',
   type: 'combat',
   theme: 'neonStreet',
+  ambience: [
+    { kind: 'rumble', position: { x: 14, y: 2, z: 1 }, radiusM: 22 },
+    { kind: 'hum', position: { x: 126, y: 5, z: -2 }, radiusM: 25 },
+    { kind: 'screens', position: { x: 178, y: 5, z: 1 }, radiusM: 24 },
+  ],
   playerSpawn: v(5),
   maxAlive: 12,
   blocks: [],
