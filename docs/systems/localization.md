@@ -19,4 +19,4 @@ Język jest wybierany podczas uruchamiania. Parametr `?lang=en` albo `?lang=pl` 
 | Wyzwanie tygodnia       | Weekly Challenge       |
 | Skupienie               | Focus                  |
 
-Nazwy własne Iskra, Mira, Kurogane, Bulwar, Orbis i Helix zachowują pisownię źródłową.
+Nazwy własne Iskra, Mira, Kurogane, Bulwar, Orbis i Helixa (korporacja, też „Helixa Dynamics”) zachowują pisownię źródłową.

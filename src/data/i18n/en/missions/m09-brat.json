@@ -1,0 +1,179 @@
+{
+  "title": "Brother",
+  "summary": "Kurogane and Helixa are showing off the Chord in Bulwar. Break through the cordon with Nadia, subdue Tymon and fit the neutralizer. Hold the north gate for Mira's van. Her brother comes home alive.",
+  "objectives": [
+    {
+      "id": "tymon",
+      "label": "Take Tymon alive",
+      "targetName": "Tymon — Chord"
+    },
+    {
+      "id": "opaska",
+      "label": "Fit the neutralizer band"
+    },
+    {
+      "id": "brama",
+      "label": "Hold the north gate for Mira's van"
+    },
+    {
+      "id": "exit",
+      "label": "Get in Mira's van"
+    }
+  ],
+  "briefing": [
+    {
+      "text": "He's on the security roster for the demo. Tonight. Hologram plaza in upper Bulwar."
+    },
+    {
+      "text": "Hear that, Courier? Alive. If Tymon dies in that plaza, don't bother coming back through that gate."
+    },
+    {
+      "text": "I'll drop you two blocks out. Get him, head down the north ramp and hold the doors till I reach the barrier."
+    }
+  ],
+  "debrief": [
+    {
+      "text": "You had ideals. I had a payment due. Someone had to settle it before Kurogane sent a bailiff down for the last tools in your shop."
+    },
+    {
+      "text": "Enough. I keep the storeroom key. Tymon stays behind that door."
+    },
+    {
+      "text": "Szron… the band only slows the detuning. Without a sustaining signal his Chord will start failing before noon."
+    },
+    {
+      "text": "Ida, we need you to sustain him until we can strip that junk out safely. Otherwise he'll die in this room."
+    },
+    {
+      "text": "Please. Just till we find a way out of this."
+    },
+    {
+      "text": "Okay. But the door stays shut. I don't want him by the fire."
+    }
+  ],
+  "radio": [
+    {
+      "lines": [
+        {
+          "text": "Side alley behind the produce warehouse. Straight shot from here on the walkways above the rail line."
+        },
+        {
+          "text": "External feed's clear. Demo's started in the plaza. Even the roadside mics can hear it."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "This isn't up for debate. You're walking between two corps, right under a private gallery full of executives and security from both sides."
+        },
+        {
+          "text": "You saw what was left of that block yesterday. If his donor goes next week or an hour from now, there'll be nobody left to save."
+        },
+        {
+          "text": "I won't get people slaughtered for one soldier who signed up himself."
+        },
+        {
+          "text": "I'm fucking going tonight. With a support channel or without. Van's fueled up on the service ramp."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "If we're going in… Kurogane's got most of the outer cordon. Small Helixa team in the plaza. I can jam the exit camera for a minute before they notice something on the drive."
+        },
+        {
+          "text": "One minute won't cut it if the whole plaza's on alert."
+        },
+        {
+          "text": "Enough to get to the loading gate before they can bring the armored transports in."
+        },
+        {
+          "text": "Fine. My way. Eyes open. Take Wolan's neutralizer. It'll bring the implant voltage down without cutting it entirely."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Lighting crew in the booths by the entrance. Civilians, unarmed. Stay out of their windows and they won't hit the alarm."
+        },
+        {
+          "text": "Clear the cordon at the laser barrier and open the service passage."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Got the presentation audio. “…stable response under loads exceeding one hundred forty percent of nominal, a fully field-replaceable assembly and predictable unit cost…”"
+        },
+        {
+          "text": "Hell of a sales pitch. Three Chord troops in the plaza. Fourth's got a stronger shoulder signature. That's got to be Tymon."
+        },
+        {
+          "text": "That's him. By the left container. Drop his shield first. Watch how hard you hit."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Fit the band to the back of his neck only once he stops resisting. Hit too hard past the overload threshold and you'll permanently damage his motor cortex."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Watch the red discharges. His system copies the moves he learned on the security range. A push and a ranged throw."
+        },
+        {
+          "text": "Want to blind him? Take out the projectors on the sides of the plaza."
+        },
+        {
+          "text": "Keep off the wall, Courier. He reacts faster than a regular guard."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Pulse dropping. Circuit resistance just gave! Band on, now. Seconds before the implant starts jerking him around."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Didn't ask you to save me."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Out of the alley. Coming uphill. One minute if they leave the ramp gate open!"
+        },
+        {
+          "text": "Both security teams are coming down from the gallery. Draw them away from Tymon till the van clears the gate."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Thirty seconds. Save some energy for the entrance by the walkways."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "I'm fucking here! Get him in the back and climb in after him. Engine stays running!"
+        }
+      ]
+    }
+  ]
+}

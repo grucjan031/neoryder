@@ -8,5 +8,254 @@
       "id": "rury",
       "text": "Jump onto the pipes after the amber flash."
     }
+  ],
+  "title": "The Lock",
+  "summary": "Cross the treatment works under Taras and open a way into the Calibration Plant.",
+  "objectives": [
+    {
+      "id": "filtr-lewy",
+      "label": "Disable the first barrier"
+    },
+    {
+      "id": "filtr-drugi",
+      "label": "Disable the second barrier"
+    },
+    {
+      "id": "grodz-1",
+      "label": "Open the first bulkhead"
+    },
+    {
+      "id": "pompa-lewa",
+      "label": "Isolate the intake"
+    },
+    {
+      "id": "pompa-prawa",
+      "label": "Isolate the discharge line"
+    },
+    {
+      "id": "terminal-dyzurow",
+      "label": "Copy the duty roster"
+    },
+    {
+      "id": "grodz-2",
+      "label": "Turn the relocated valve"
+    },
+    {
+      "id": "grodz-3",
+      "label": "Close the third bulkhead"
+    },
+    {
+      "id": "zamek",
+      "label": "Plug in the service key"
+    },
+    {
+      "id": "exit",
+      "label": "Return through the overflow channel"
+    }
+  ],
+  "countdown": {
+    "label": "Maintenance window"
+  },
+  "bonuses": [
+    {
+      "id": "grafik",
+      "label": "Duty roster"
+    },
+    {
+      "id": "suche-buty",
+      "label": "Avoid contact with sterilant"
+    }
+  ],
+  "briefing": [
+    {
+      "text": "The campus upstairs has been under full guard since Bulwar. The front gate would cost us too many people."
+    },
+    {
+      "text": "One way in underneath. Medical waste treatment works between the Taras supports and the spillway."
+    },
+    {
+      "text": "Tried to pick up their cameras. Local loop, no city connection. I'm blind down there."
+    },
+    {
+      "text": "By design. I signed off on the first wing fifteen years ago. Between two and three a.m. the pumps flush both decontamination chambers on a fixed cycle. The pressure doors stay in service mode for that window."
+    },
+    {
+      "text": "How long's the window?"
+    },
+    {
+      "text": "About ten minutes before the system closes the bypasses. Miss any of the three manual valves and the lock under the plant stays shut till morning."
+    },
+    {
+      "text": "And what the fuck's in those pipes when the flush starts?"
+    },
+    {
+      "text": "Sterilizing solution. It won't kill you instantly. It'll eat through seals and skin in seconds, though. Stay on the upper pipes and walkways."
+    },
+    {
+      "text": "You're on radio guidance, Dr. Wolan. Stick to directions."
+    },
+    {
+      "text": "For the best."
+    },
+    {
+      "text": "It stinks of ozone there. And cold metal. Even with your eyes shut, you hear the pumps under the floor."
+    },
+    {
+      "text": "You're not going down there, Ida. Stay up here with Bajt."
+    },
+    {
+      "text": "She doesn't know we're coming yet. Once you cross that last bulkhead, she'll feel it."
+    },
+    {
+      "text": "Let's leave her little time to think. Channel's open, Courier. Go in before two."
+    }
+  ],
+  "debrief": [
+    {
+      "text": "Lock bypass works. Checked the terminal reading. We can open the Calibration Plant doors from below whenever we need."
+    },
+    {
+      "text": "How much time did that moved valve cost us?"
+    },
+    {
+      "text": "Eighteen seconds. Still got down to the lock before it sealed."
+    },
+    {
+      "text": "At least we know what to expect from the pipework. If they rerouted it after you left, Doctor, they could've added stations inside the plant too."
+    },
+    {
+      "text": "They could. Especially if production's up as much as the Bulwar register suggests."
+    },
+    {
+      "text": "Good directions, Helena. Without those plans we'd have lost half the night looking for bypasses under fire."
+    },
+    {
+      "text": "I signed off on those pipes fifteen years ago. Hardly grounds for thanks."
+    },
+    {
+      "text": "Agata's in there. Awake. Get near the central hall and she'll know right away it's someone from outside. Someone who isn't part of her machines."
+    },
+    {
+      "text": "Then she gets no time to put people at the exits. I'll pack the bulkhead gear and stretchers for the mezzanine."
+    },
+    {
+      "text": "Rest for an hour, Courier. Next time through that pipe we're bringing people out."
+    }
+  ],
+  "radio": [
+    {
+      "lines": [
+        {
+          "text": "You're in the overflow channel. Pipe ahead comes out under the filter hall."
+        },
+        {
+          "text": "Just pump noise on short range. Guards are on the upper levels. Mostly machines down here."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Laser barriers past the tanks. Cutoff boxes to the left of each row. If you're up against the clock, slide under the high beam."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Flush cycle's started. Ten minutes to cross both chambers and reach the main lock."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Watch the amber ceiling lights. Three seconds after the first flash, sterilant floods the basin. Get up on the overhead pipe."
+        },
+        {
+          "text": "And if that shit splashes your pants, leave the boot covers on while you run. They'll hold for a few steps. That's it."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Upper truss over the settling tank saves almost a minute, but there's nowhere to stop. Machine room on the side looks quieter."
+        },
+        {
+          "text": "Pick your route by the clock, Courier. No need to risk it if you're ahead."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Bypass valve should be on the center pillar between the two turrets."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Hold on... That pressure spike on your readout means they moved the manifold. They rebuilt this section after I left."
+        },
+        {
+          "text": "Where is it now?"
+        },
+        {
+          "text": "Let's trace it. Blue main along the ceiling goes right. Valve has to be at the end of that run, past the second laser line."
+        },
+        {
+          "text": "Fuck, you're right. Brief relay echo to the right! Nice call, Doc."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Bulkhead shut. System can't reverse the interlock now. You're in the dry passage under the plant."
+        },
+        {
+          "text": "Fit the key to the service lock by the armored doors. That'll give the stretcher teams a way in."
+        },
+        {
+          "text": "...Wait. Don't open those doors yet."
+        },
+        {
+          "text": "Ida? What's wrong?"
+        },
+        {
+          "text": "She's inside. Lind. I can feel her through the wall. Same pattern as mine, only louder. Colder."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Signal recorded, Courier. Back away from the lock. Take the return channel out. We'll all go in together once the evac team's ready."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Two minutes till the bulkheads close."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "One minute. Don't stop for the guards."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Thirty seconds, Courier. Now or wait till morning."
+        }
+      ]
+    }
   ]
 }

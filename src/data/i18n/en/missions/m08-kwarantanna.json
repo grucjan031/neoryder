@@ -1,0 +1,184 @@
+{
+  "title": "Quarantine",
+  "summary": "Helixa sealed a Bulwar apartment block after a whole batch of Chords went out of tune. Clear a route for three groups of civilians and cover their escape by freight lift. Szron's coming with you.",
+  "objectives": [
+    {
+      "id": "sluza-a",
+      "label": "Clear a route for group A"
+    },
+    {
+      "id": "grupa-a",
+      "label": "Escort group A to the safe shaft"
+    },
+    {
+      "id": "sluza-b",
+      "label": "Clear a route for group B"
+    },
+    {
+      "id": "grupa-b",
+      "label": "Escort group B to the safe shaft"
+    },
+    {
+      "id": "sluza-c",
+      "label": "Clear a route for group C"
+    },
+    {
+      "id": "grupa-c",
+      "label": "Escort group C to the safe shaft"
+    },
+    {
+      "id": "ewakuacja",
+      "label": "Cover all three groups at the lift"
+    },
+    {
+      "id": "exit",
+      "label": "Take the last lift down"
+    }
+  ],
+  "briefing": [
+    {
+      "text": "I don't want to sit. Something snapped beyond the overpass."
+    },
+    {
+      "text": "Six hours ago Helixa fenced off an old block on the edge of Bulwar. Official story's a coolant leak at the substation."
+    },
+    {
+      "text": "Go in before dawn, Courier. Find the people without implants. Get them to the freight lift by the rear ramp."
+    }
+  ],
+  "debrief": [
+    {
+      "text": "I left blankets by the passage to the water channel. They'll be home in Niecka before morning patrol."
+    },
+    {
+      "text": "All three groups accounted for. Dozens of bodies still inside. Those Helixa bastards shot some. The rest went over the rails."
+    },
+    {
+      "text": "Why did they all stop at once?"
+    },
+    {
+      "text": "The thing they were plugged into stopped."
+    },
+    {
+      "text": "The one who died… he was lying next to me."
+    },
+    {
+      "text": "Mira, stay on Kamienna till I give the word. First we need to know where those batches come from."
+    }
+  ],
+  "radio": [
+    {
+      "lines": [
+        {
+          "text": "You're at the quarantine gate. Helixa sensors say the air's clean. That leak story's for the cameras outside."
+        },
+        {
+          "text": "Ground floor and pharmacy on your right. Residential wings up top. Check the stairwell terminals for rooms with no active Chord signal."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Your pulse is steady, but you should stay seated."
+        },
+        {
+          "text": "What exactly?"
+        },
+        {
+          "text": "Someone screamed inside my head. So loud. Like wire being stripped off bone. Then silence. Ever since, the whole block above me shakes. Their hands keep missing the doors."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Holy shit, look at those readings… two groups fighting in there. Helixa troops are trying to sedate their own patients."
+        },
+        {
+          "text": "Their implants are firing junk pulses. They're not aiming. Anything moves, they go for it."
+        },
+        {
+          "text": "Fuck. So that's what it looks like when someone stops breathing at the other end of the cable."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Another fucking “leak.”"
+        },
+        {
+          "text": "Who's inside?"
+        },
+        {
+          "text": "Over half the tenants don't have Chords. Night warehouse crews. Families. Helixa won't let anyone out. Just sent a masked team in."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Signal from the laundry left of the corridor. Three people. No active combat implants."
+        },
+        {
+          "text": "Clear the approach to the gate. Wait till the grenades stop flying, then unlock it and send them down the service shaft."
+        },
+        {
+          "text": "Don't shout at them. With those lights in the hall they can barely hear themselves think."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Stay here, kid. Water's almost boiling."
+        },
+        {
+          "text": "Don't call me that. And leave that light on."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Channel's set. If they're shooting at each other, stay out of it. We're here for the people behind those doors."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Second floor. Corner flat beyond the open gallery. Cleanup crew's already gassing the stairwell to cut them off."
+        },
+        {
+          "text": "Leave space behind you on those walkways. Someone goes over the rail, you'll be a whole fucking floor down with them."
+        },
+        {
+          "text": "Hurry. Woman inside has a clean medical card. No Chord. She can open the stairs for the others."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Both wings are on their way down the shaft. Third group's still at the closed ramp shutters."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Last Helixa squad's at the lift. More detuned patients coming down the upper stairs. Clear the yard and hold the doors till everyone's aboard."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Car's full. Cables are moving. Ride down with them, Courier."
+        }
+      ]
+    }
+  ]
+}

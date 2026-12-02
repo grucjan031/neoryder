@@ -8,5 +8,271 @@
       "id": "wylaczniki",
       "text": "Each panel on the left permanently disables one laser gate."
     }
+  ],
+  "title": "Monitor Room",
+  "summary": "Get Bajt through the Orbis building in Bulwar and bring back the Mast plans.",
+  "objectives": [
+    {
+      "id": "brama",
+      "label": "Enter through the delivery gate"
+    },
+    {
+      "id": "skrytka",
+      "label": "Open Nadia's cache"
+    },
+    {
+      "id": "archiwum",
+      "label": "Disconnect the video relay"
+    },
+    {
+      "id": "wlaz",
+      "label": "Open the hatch for Bajt"
+    },
+    {
+      "id": "wylacznik-1",
+      "label": "Disable gate 1"
+    },
+    {
+      "id": "wylacznik-2",
+      "label": "Disable gate 2"
+    },
+    {
+      "id": "krata",
+      "label": "Open the side drain grate"
+    },
+    {
+      "id": "korytarz",
+      "label": "Cross the server corridor"
+    },
+    {
+      "id": "sala",
+      "label": "Get Bajt into the Monitor Room"
+    },
+    {
+      "id": "pobieranie",
+      "label": "Cover Bajt at the workstation",
+      "progressLabel": "Mast plans",
+      "pausedLabel": "Bajt is waiting at the workstation"
+    },
+    {
+      "id": "szyb",
+      "label": "Leave the shaft with Bajt"
+    }
+  ],
+  "briefing": [
+    {
+      "text": "Water stopped at the second pillar. Won't come any higher. We're staying at Kamienna, but we can't sit here waiting for another raid."
+    },
+    {
+      "text": "Storage under the mezzanine is empty. They only took Tymon. Didn't touch the gear."
+    },
+    {
+      "text": "They didn't come for soldering irons. They knew exactly who they wanted."
+    },
+    {
+      "text": "We'll go after Tymon as soon as we know what they're building on top of the Mast. Bajt, tell us about the building in Bulwar."
+    },
+    {
+      "text": "Orbis Monitor Room. Third floor above the loading bay. Mast plans and schedule are on a closed network behind my old desk. Only way in is by cable."
+    },
+    {
+      "text": "Any of your old crew still there who'd know your face?"
+    },
+    {
+      "text": "Probably nobody left from the shift I started on. People don't last more than two years in there."
+    },
+    {
+      "text": "Nadia here. Carts carrying matrices hit the north ramp in exactly twenty minutes. Driver always leaves the gate open a pallet's width. Saves him logging another job on the reader."
+    },
+    {
+      "text": "That's your way in with Bajt, Courier. Hold your fire going in unless you have to shoot."
+    },
+    {
+      "text": "Camera drones patrol narrow corridors with long red scan cones. Let one catch you in the light and send a pulse and they'll drop the bulkheads on five."
+    },
+    {
+      "text": "Once those bulkheads drop, you have to cut or blast them open. Then the whole floor comes running. Keep Bajt behind you and kill those fucking tin cans before they squeak."
+    },
+    {
+      "text": "I need the exact wiring for the Mast shields. Even with my signal, we'll never punch through the radio shielding up there without it."
+    },
+    {
+      "text": "Courier, take Bajt through the drain under the third pillar. Nadia will give you a clear way out under the overpass."
+    }
+  ],
+  "debrief": [
+    {
+      "text": "The whole Mast, from the foundations in Huty to the spire in Korona. And the full Choir startup schedule. Midnight, three nights from now."
+    },
+    {
+      "text": "Let me see the power diagrams. That node at the top doesn't run on one cable... Three external substations keep the shields up."
+    },
+    {
+      "text": "Where?"
+    },
+    {
+      "text": "One in Huty, one on the Bulwar overpass, one at the old dam in Niecka. Lose one and the grid shifts the load to the other two instantly."
+    },
+    {
+      "text": "So we can't pick them off over a week. All three have to go in the same window."
+    },
+    {
+      "text": "That'll keep the Mast shields down long enough to get through the floors."
+    },
+    {
+      "text": "Good. Sooner we cut their power, sooner we get to Tymon. I'll take the radio tomorrow."
+    },
+    {
+      "text": "Agreed. Get a few hours' sleep first. Tomorrow the lower city goes dark with them."
+    },
+    {
+      "text": "You know, Szron... that room was almost empty. Two rows of chairs, three people if that, just the fans humming. Machines do the rest now."
+    },
+    {
+      "text": "All the easier to pull the plug. Copy the plans for Wolan and get some sleep."
+    }
+  ],
+  "radio": [
+    {
+      "lines": [
+        {
+          "text": "I can see you from the train stop. Cart just went through the gate. About forty seconds till the guard's back in his booth."
+        },
+        {
+          "text": "Okay, I'm in. Hands are shaking a little. Haven't been here in three years. You lead, Courier."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "See those red cones by the ceiling? New patrols. Used to be people sitting in chairs."
+        },
+        {
+          "text": "Don't wait for them to turn away. Use the pallets for cover or drop the drone before it sends the alarm."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Fuck, it saw us! Hear that buzzer? Server corridor bulkheads just dropped."
+        },
+        {
+          "text": "Easy. Take the side drain or cut the lock. They'll come from above. Blade ready."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Clear. Never got across this floor that quietly, even when I worked here."
+        },
+        {
+          "text": "All quiet outside. Nobody's left the garage. Keep moving."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Used to have to scan your badge every ten meters here. Now you just have to time the laser gates."
+        },
+        {
+          "text": "Take your time, Courier. Switches on the left cut individual barriers for a few seconds."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Wait... one screen's lit in the corner. Someone's on nights."
+        },
+        {
+          "text": "Take them out quietly or slip past along the wall."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "No, wait. I know that profile... Marta?"
+        },
+        {
+          "text": "Fourth row, second from the window. Nobody's been assigned that desk in years. Figured you'd be the only one to come back for it, kid."
+        },
+        {
+          "text": "No patrol?"
+        },
+        {
+          "text": "What for? Nobody here tags anything anymore, Bajt. The drones do it."
+        },
+        {
+          "text": "Been long?"
+        },
+        {
+          "text": "Six months. Two people per shift. The rest are chairs."
+        },
+        {
+          "text": "Could’ve left."
+        },
+        {
+          "text": "Could've. Got a loan."
+        },
+        {
+          "text": "Marta..."
+        },
+        {
+          "text": "Save it. You left. I stayed. Somebody had to."
+        },
+        {
+          "text": "Remember that footage from the protest?"
+        },
+        {
+          "text": "I remember. Leave it there. Two hours till my shift ends. Do what you came for before the system checks the gate logs. I'll finish my coffee."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Cable's in. Same fucking chair, same screen. I've got the Mast layout... and the schedule file. Cover the door, Courier. Just in case."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Got it. Wait... Szron, you copy? Choir goes live in three days. Midnight sharp."
+        },
+        {
+          "text": "Three days. Pack up. Both of you, take the shaft to the overpass."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Hatch under span four is open. Left you the service ladder."
+        },
+        {
+          "text": "Data's on the drive. Nothing lost. Let's head down, Courier."
+        }
+      ]
+    }
+  ],
+  "bonuses": [
+    {
+      "id": "ciche-wejscie",
+      "label": "Quiet entry"
+    },
+    {
+      "id": "skrytka-nadii",
+      "label": "Nadia's cache"
+    },
+    {
+      "id": "archiwum-tasm",
+      "label": "Tape archive"
+    }
   ]
 }

@@ -1,0 +1,62 @@
+{
+  "title": "Night Grind",
+  "summary": "Waybill says grit. I shoveled that rye into the crates myself. I can tell by the weight.",
+  "contract": {
+    "offer": "Got a job for someone who can lift a sack. Four crates of rye left in the foundry warehouse."
+  },
+  "objectives": [
+    {
+      "id": "plomba",
+      "label": "Break the warehouse seal"
+    },
+    {
+      "id": "zboze-1",
+      "label": "Collect grain crate 1/4"
+    },
+    {
+      "id": "zboze-2",
+      "label": "Collect grain crate 2/4"
+    },
+    {
+      "id": "zboze-3",
+      "label": "Collect grain crate 3/4"
+    },
+    {
+      "id": "zboze-4",
+      "label": "Collect grain crate 4/4"
+    },
+    {
+      "id": "winda",
+      "label": "Cover the freight lift"
+    }
+  ],
+  "briefing": [
+    {
+      "text": "Waybill says grit. I shoveled that rye into the crates myself. I can tell by the weight."
+    },
+    {
+      "text": "Take all four. Hold the lift doors till the platform comes up."
+    }
+  ],
+  "radio": [
+    {
+      "lines": [
+        {
+          "text": "Break the seal. Leave the boards. We'll need them for the next load."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Canvas in each crate. Grab the corners. Nails poke through the bottom."
+        }
+      ]
+    }
+  ],
+  "debrief": [
+    {
+      "text": "First loaf goes to the pump crew. Everyone else can wait till it's cool."
+    }
+  ]
+}

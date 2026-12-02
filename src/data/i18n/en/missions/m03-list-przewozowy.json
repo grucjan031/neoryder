@@ -1,0 +1,179 @@
+{
+  "title": "Waybill",
+  "summary": "Nadia's tip leads Iskra to Warehouse 9 at the Huty freight docks, where detainees went after a positive implant scan. Courier enters the guarded port, faces Kurogane shield troops and drones, then holds the shipping terminal while Bajt's decoder copies the outbound freight records.",
+  "objectives": [
+    {
+      "id": "terminal",
+      "label": "Download the waybill"
+    },
+    {
+      "id": "exit",
+      "label": "Leave the warehouse through the dock gate"
+    }
+  ],
+  "interlude": {
+    "title": "Meanwhile at Iskra",
+    "lines": [
+      {
+        "text": "After the masts went down, Kurogane rounded up couriers with implants. They held them in containers at the siding."
+      },
+      {
+        "text": "Our other crew opened three containers before the transport came. Twelve people got out."
+      },
+      {
+        "text": "Nadia was one. She knows every inch of the Huty waterfront. As of today she's on our channel."
+      },
+      {
+        "text": "She says last month's detainees went to Warehouse 9 at the port. That's where you're headed."
+      }
+    ]
+  },
+  "briefing": [
+    {
+      "text": "Dock shift changes at midnight, but the lights never go out at Warehouse 9 anymore. Double patrol since yesterday."
+    },
+    {
+      "text": "Good to hear you from up there, Nadia. That thing looks like a soldering block, but it's got a short-range directional antenna. Plug it into the shipping terminal and stay within six meters."
+    },
+    {
+      "text": "Take the block. Find out where they're sending the people they scan."
+    }
+  ],
+  "debrief": [
+    {
+      "text": "Okay. Fried the damn socket on my decoder, but I've got three months of clean records. Only... none of this looks like a prisoner transfer."
+    },
+    {
+      "text": "Nobody's shipping people on paper. Same entry every seven days. “Class K biological cargo.” Four hundred twenty kilos gross, refrigerated container with its own power supply."
+    },
+    {
+      "text": "Northbound freight rail only. Main freight lift up to Taras. Consignee, Helixa Dynamics, Calibration Plant."
+    },
+    {
+      "text": "So there's no jail in Huty. They're taking them upstairs to the labs."
+    },
+    {
+      "text": "If it rides the rails out of Huty, that's my turf. Get me the switch layout at the yard. We'll take that car in transit."
+    },
+    {
+      "text": "Get everything you can on that car. We're at the junction in two nights."
+    }
+  ],
+  "radio": [
+    {
+      "lines": [
+        {
+          "text": "You're in the cable duct under pier one. Water's low. Motion sensors at the manhole are off. Nadia was right about maintenance."
+        },
+        {
+          "text": "Careful around the bend by the old cranes. Temporary laser gates."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "It's tight under the quay. Slippery after high tide. If the locks start closing, head for the water channel. Stay clear of the customs yard."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "New problem at the port. They've brought ballistic shield teams and light combat drones out of storage."
+        },
+        {
+          "text": "Don't take the shields head-on. Flank them or push them aside with Resonance. Drop the drones before they're overhead."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Heavy shield ahead. Two drones up high. Stay out of the gate light."
+        },
+        {
+          "text": "See how that plate covers the whole torso? Make them turn or pick off a drone from the side. Waiting won't win this one."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Nice reflexes. Drone had a video recorder. Didn't get a packet off to HQ."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Tall building with the green nine over the doors. Old cold store. Last gate before the warehouse is armed."
+        },
+        {
+          "text": "Clear the approach and get inside. Once you plug in the decoder, there'll be no time to poke around."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Shipping terminal's on the platform in the middle. I can see the blue server lights. Check the side ramps for manifests now, before we start transmitting."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Why the fuck can't you pull it from outside? Who wants to babysit a desk like a night watchman?"
+        },
+        {
+          "text": "Port's got its own copper-shielded network. No city lines. Step outside the circle and the buffer stalls. Lose the plug and we start from zero."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Connected! Stay within six meters of the console. Those steel racks chew up the signal."
+        },
+        {
+          "text": "First shift's coming off the left gallery. Hold the middle of the warehouse."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Damn, transfer stalled! Back to the terminal before the guard changes!"
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Bastards are sending shields down both stairs. They're trying to push you off the platform and back into cover!"
+        },
+        {
+          "text": "Drones overhead. Take out the spotters first, then break up the formation below. Under a minute left."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Last batch in the buffer. Ninety percent! I hear the heavy gate opening behind you. Finishing up and unlocking the dock exit!"
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Got it all! Pull the decoder and head down to the east dock. Bulkheads are open!"
+        },
+        {
+          "text": "Don't fight reinforcements out on the floor. Head for the channel. Boat's past the lock."
+        }
+      ]
+    }
+  ]
+}
