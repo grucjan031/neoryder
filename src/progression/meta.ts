@@ -372,21 +372,26 @@ export class MetaManager {
     const entry = this.rules.threat[summary.threatLevel];
     if (!entry)
       throw new Error(`Nieznany Poziom zagrożenia: ${summary.threatLevel}.`);
-    const linearMission = summary.missionId
-      ? missionCatalog.get(summary.missionId)?.level !== undefined
-      : false;
+    const mission = summary.missionId
+      ? missionCatalog.get(summary.missionId)
+      : undefined;
+    const linearMission = !!mission?.level;
     const victory = summary.outcome === 'victory';
     const rewards =
-      linearMission && (!victory || !summary.missionCompleted)
+      mission?.kind === 'side' ||
+      (linearMission && (!victory || !summary.missionCompleted))
         ? { xp: 0, data: 0, cores: 0 }
         : computeRunRewards(summary, entry, this.rules.progression.rewards);
     if (victory && summary.missionCompleted && summary.missionId) {
-      const mission = missionCatalog.get(summary.missionId);
       if (!mission) throw new Error(`Nieznana misja: ${summary.missionId}`);
-      if (!s.campaign.completed.includes(mission.id)) {
+      const completed =
+        mission.kind === 'side'
+          ? (s.sideMissions ??= { accepted: [], completed: [] }).completed
+          : s.campaign.completed;
+      if (!completed.includes(mission.id)) {
         rewards.data += mission.rewards.firstClear.data;
         rewards.cores += mission.rewards.firstClear.cores ?? 0;
-        s.campaign.completed.push(mission.id);
+        completed.push(mission.id);
       }
       s.campaign.pendingDebrief = mission.id;
     }
@@ -545,6 +550,20 @@ export class MetaManager {
   private grantFlag(id: string): void {
     for (const unlock of this.addAchievementProgress(undefined, [id]))
       this.events?.emit('achievement_unlocked', { id: unlock.id });
+  }
+
+  acceptContract(contact: string, completed: ReadonlySet<string>) {
+    const mission = [...missionCatalog.values()].find(
+      (m) => m.contract?.contact === contact && completed.has(m.contract.after),
+    );
+    if (!mission?.contract) return;
+    const state = (this.current.sideMissions ??= {
+      accepted: [],
+      completed: [],
+    });
+    if (state.accepted.includes(mission.id)) return;
+    state.accepted.push(mission.id);
+    return mission.contract.offer;
   }
 
   clearDebrief(): void {

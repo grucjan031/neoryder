@@ -20,6 +20,9 @@
   "transfer": "Transfer",
   "transferPaused": "TRANSFER WSTRZYMANY — wróć do strefy",
   "speakers": {
+    "lena": "Lena",
+    "iga": "Iga",
+    "rudy": "Rudy",
     "sarnecki": "Wiktor Sarnecki",
     "szron": "Szron",
     "mira": "Mira",
@@ -32,6 +35,9 @@
     "brandt": "Brandt"
   },
   "speakerIcons": {
+    "lena": "Le",
+    "iga": "Ig",
+    "rudy": "Ru",
     "sarnecki": "WS",
     "szron": "Sz",
     "mira": "Mi",

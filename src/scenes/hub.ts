@@ -349,7 +349,10 @@ export class HubScene implements Scene {
       loadedTexts,
       new Set(missionDefinitions.keys()),
     );
-    const completed = this.campaignCompleted();
+    const completed = new Set([
+      ...this.campaignCompleted(),
+      ...(this.meta.state.sideMissions?.completed ?? []),
+    ]);
     this.layout = applyHubCampaign(this.layout, completed);
     this.npcTexts = applyCampaignTexts(loadedTexts, completed);
     if (this.screensOption === undefined)
@@ -1008,6 +1011,13 @@ export class HubScene implements Scene {
   private talkTo(id: string, anywhere = false): NpcLine | null {
     const line = this.arrival?.react(id) ?? this.dialogue.talk(id);
     if (!line) return null;
+    const offer = this.meta.acceptContract(id, this.campaignCompleted());
+    if (offer) {
+      line.line = offer;
+      void saveMetaManager(this.metaStore!, this.meta).catch((error) =>
+        console.error('Zapis zlecenia', error),
+      );
+    }
     this.chatter.interrupt();
     const state = this.npcById.get(id);
     if (state?.def.route) state.route.moving = false;

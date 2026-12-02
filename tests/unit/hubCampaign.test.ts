@@ -26,6 +26,30 @@ const M18 = 'm18-strojenie';
 const layout = loadHubLayout(hideoutData);
 const texts = loadNpcTexts(npcTextData, layout.npcs);
 
+it('zleceniodawcy są dostępni po kampanii, a każde zlecenie dodaje rekwizyt i reakcję', () => {
+  const all = [...missionDefinitions.values()];
+  const campaign = new Set(all.filter((m) => !m.kind).map((m) => m.id));
+  const before = applyHubCampaign(layout, campaign);
+  for (const mission of all.filter((m) => m.kind === 'side')) {
+    const contact = mission.contract!.contact;
+    expect(before.npcs?.some((npc) => npc.id === contact)).toBe(true);
+    const after = new Set([...campaign, mission.id]);
+    const furniture = applyHubCampaign(layout, after).campaignFurniture ?? [];
+    expect(furniture.filter((item) => item.after === mission.id)).toHaveLength(
+      1,
+    );
+    expect(
+      before.campaignFurniture?.some((item) => item.after === mission.id),
+    ).toBe(false);
+    const npc = applyCampaignTexts(texts, after).npcs.find(
+      (n) => n.id === contact,
+    );
+    const reaction = npc?.reactions?.afterMission?.[mission.id]?.[0];
+    expect(reaction).toBeTruthy();
+    expect(npc?.lines).toContain(reaction);
+  }
+});
+
 it('przywraca ogień i światło Tomasza, wyłącza awaryjną lampę, pokazuje epilog obecnych NPC', () => {
   const all = [...missionDefinitions.values()].sort(
     (a, b) => a.number - b.number,
@@ -160,9 +184,9 @@ it('id misji w polach kampanii istnieją w danych misji', () => {
 });
 
 it('każda ukończona misja daje widoczny ślad i jedną aktualną rozmowę drużyny', () => {
-  const missions = [...missionDefinitions.values()].sort(
-    (a, b) => a.number - b.number,
-  );
+  const missions = [...missionDefinitions.values()]
+    .filter((m) => m.kind !== 'side')
+    .sort((a, b) => a.number - b.number);
   const completed = new Set<string>();
   for (const [i, mission] of missions.entries()) {
     completed.add(mission.id);

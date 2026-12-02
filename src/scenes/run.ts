@@ -423,6 +423,8 @@ export class RunScene implements Scene {
         throw new Error('Tryb i misja wykluczają się.');
       const missionId = params.get('mission');
       const mission = missionId ? missionDefinitions.get(missionId) : undefined;
+      if (mission?.kind === 'side')
+        throw new Error('Zlecenie mieszkańca wymaga sceny misji liniowej.');
       if (
         mission &&
         !mission.requires.every((id) =>
@@ -1391,6 +1393,8 @@ export class RunScene implements Scene {
         const mission = missionDefinitions.get(args[0] ?? '');
         if (
           !mission ||
+          (mission.kind === 'side' &&
+            !this.meta.state.sideMissions?.accepted.includes(mission.id)) ||
           !mission.requires.every((id) =>
             this.meta.state.campaign.completed.includes(id),
           )
@@ -1414,6 +1418,7 @@ export class RunScene implements Scene {
         if (this.challengeDay) return 'Komenda niedostępna w wyzwaniu dnia.';
         const mission = missionDefinitions.get(args[0] ?? '');
         if (args.length !== 1 || !mission) return 'Podaj istniejące id misji.';
+        if (mission.kind === 'side') return 'Podaj id misji głównej.';
         const state = this.meta.serialize();
         if (state.campaign.completed.includes(mission.id))
           return 'Misja już ukończona.';

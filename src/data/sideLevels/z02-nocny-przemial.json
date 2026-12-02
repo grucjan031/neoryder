@@ -1,0 +1,109 @@
+{
+  "playerSpawn": {
+    "x": 75,
+    "y": 0,
+    "z": 0
+  },
+  "checkpoints": [
+    {
+      "id": "start",
+      "position": {
+        "x": 75,
+        "y": 0,
+        "z": 0
+      },
+      "yawDeg": -90,
+      "zone": {
+        "kind": "box",
+        "position": {
+          "x": 75,
+          "y": 0,
+          "z": 0
+        },
+        "size": {
+          "x": 5,
+          "y": 8,
+          "z": 5
+        }
+      }
+    }
+  ],
+  "objectiveOrder": [
+    "plomba",
+    "zboze-1",
+    "zboze-2",
+    "zboze-3",
+    "zboze-4",
+    "winda"
+  ],
+  "objectivePositions": {
+    "plomba": {
+      "x": 88,
+      "y": 0,
+      "z": 0
+    },
+    "zboze-1": {
+      "x": 92,
+      "y": 0,
+      "z": 0
+    },
+    "zboze-2": {
+      "x": 103,
+      "y": 0,
+      "z": -8.5
+    },
+    "zboze-3": {
+      "x": 108,
+      "y": 0,
+      "z": 8
+    },
+    "zboze-4": {
+      "x": 105,
+      "y": 0,
+      "z": 2
+    },
+    "winda": {
+      "x": 88,
+      "y": 0,
+      "z": 0
+    }
+  },
+  "encounters": [
+    {
+      "id": "formowanie-front",
+      "zone": {
+        "kind": "box",
+        "position": {
+          "x": 92,
+          "y": 2,
+          "z": 0
+        },
+        "size": {
+          "x": 12,
+          "y": 8,
+          "z": 28
+        }
+      },
+      "wave": "m06Formowanie",
+      "spawnPoints": [
+        {
+          "x": 105,
+          "z": 2
+        },
+        {
+          "x": 107,
+          "z": -3.5
+        },
+        {
+          "x": 108,
+          "z": 8
+        },
+        {
+          "x": 103,
+          "z": -8.5
+        }
+      ],
+      "reinforcementFor": "winda:0"
+    }
+  ]
+}

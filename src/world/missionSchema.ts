@@ -26,6 +26,9 @@ const bonusReward = z
   .refine((r) => r.data !== undefined || r.cores !== undefined);
 export const dialogueLineSchema = z.object({
   speaker: z.enum([
+    'lena',
+    'iga',
+    'rudy',
     'szron',
     'mira',
     'bajt',
@@ -255,6 +258,16 @@ export const missionSchema = z
     summary: id,
     act: z.union([z.literal(1), z.literal(2), z.literal(3)]),
     sectorId: id,
+    kind: z.literal('side').optional(),
+    contract: z
+      .object({
+        giver: id,
+        contact: id,
+        offer: id,
+        after: id,
+        failOnAlarm: z.object({ group: id, message: id }).optional(),
+      })
+      .optional(),
     campaignFinale: z.literal(true).optional(),
     level: id.optional(),
     requires: z.array(id),
@@ -430,6 +443,14 @@ export const missionSchema = z
   })
   .superRefine((mission, ctx) => {
     const fail = (message: string) => ctx.addIssue({ code: 'custom', message });
+    if (
+      (mission.kind === 'side') !== Boolean(mission.contract) ||
+      (mission.contract &&
+        (!mission.level ||
+          mission.requires.length > 0 ||
+          mission.campaignFinale))
+    )
+      fail('Zlecenie wymaga kontaktu, poziomu i osobnej bramki.');
     const objectives = new Map(
       mission.objectives.map((objective) => [objective.id, objective]),
     );

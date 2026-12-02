@@ -272,7 +272,9 @@ it('odprawa misji ukrywa nagłówek Poziomu zagrożenia i listę, a Wstecz je pr
 it('karty są pogrupowane: Fabuła, Tryby, Run; typ i zagrożenie widać na karcie', () => {
   const { panel } = setup(2, 2);
   const groups = [
-    ...panel.root.querySelectorAll('.missions-panel__group-title'),
+    ...panel.root.querySelectorAll(
+      '.missions-panel__group:not([hidden]) > .missions-panel__group-title',
+    ),
   ].map((node) => node.textContent);
   expect(groups).toEqual(['Fabuła', 'Tryby', 'Run']);
   const story = panel.root.querySelector<HTMLElement>(

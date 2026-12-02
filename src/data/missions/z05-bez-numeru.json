@@ -1,0 +1,108 @@
+{
+  "id": "z05-bez-numeru",
+  "kind": "side",
+  "level": "m13-kamerton",
+  "number": 25,
+  "title": "Bez numeru",
+  "summary": "Z oddziału zabrano pościel, leki, nawet klamki. Na nocnej liście wciąż jest jeden pacjent.",
+  "act": 2,
+  "sectorId": "bulwar",
+  "requires": [],
+  "layers": 1,
+  "contract": {
+    "giver": "wolan",
+    "contact": "wolan",
+    "offer": "Mam dla ciebie robotę. Jeden pacjent nie dotarł do transportu. Znam numer jego sali.",
+    "after": "m13-kamerton"
+  },
+  "fixedNodes": [
+    {
+      "layer": 1,
+      "type": "combat",
+      "roomId": "combatYard",
+      "final": true,
+      "objectives": ["sala", "galeria", "powrot"]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "sala",
+      "kind": "interact",
+      "label": "Otwórz salę pacjenta",
+      "position": {
+        "x": 60,
+        "y": 0,
+        "z": 0
+      },
+      "holdS": 2,
+      "unlockAfter": []
+    },
+    {
+      "id": "galeria",
+      "kind": "reach",
+      "position": {
+        "x": 75,
+        "y": 0,
+        "z": 0
+      },
+      "label": "Doprowadź pacjenta do galerii",
+      "radiusM": 4,
+      "withEscort": true
+    },
+    {
+      "id": "powrot",
+      "kind": "exit",
+      "position": {
+        "x": 43,
+        "y": 0,
+        "z": 0
+      },
+      "label": "Wyprowadź pacjenta",
+      "holdS": 2,
+      "unlockAfter": ["galeria"],
+      "withEscort": true
+    }
+  ],
+  "briefing": [
+    {
+      "speaker": "wolan",
+      "text": "Z oddziału zabrano pościel, leki, nawet klamki. Na nocnej liście wciąż jest jeden pacjent."
+    },
+    {
+      "speaker": "wolan",
+      "text": "Otwórz salę, przeprowadź go przez galerię i zostań z nim aż do wyjścia."
+    }
+  ],
+  "radio": [
+    {
+      "trigger": "runStart",
+      "lines": [
+        {
+          "speaker": "wolan",
+          "text": "Zawołaj go po imieniu. Numer z opaski kojarzy mu się tylko z zabiegami."
+        }
+      ]
+    },
+    {
+      "trigger": "objective:sala:done",
+      "lines": [
+        {
+          "speaker": "wolan",
+          "text": "Jeśli stanie, zaczekaj. Ma sam przejść te kilka metrów."
+        }
+      ]
+    }
+  ],
+  "debrief": [
+    {
+      "speaker": "wolan",
+      "text": "Pytał, czy w łóżku wolno mu zdjąć buty. Powiedziałam, że tu już o tym decyduje sam."
+    }
+  ],
+  "rewards": {
+    "firstClear": {
+      "data": 40,
+      "cores": 1
+    }
+  }
+}
