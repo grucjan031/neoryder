@@ -126,6 +126,7 @@ co dawniej (gracz). Dyrektor wrogów nadal ustawia sloty wokół gracza (`getTar
 szkielet), broń z `weapon.model` w dłoni, błysk wylotu. Nad głową mały cyanowy znacznik drużyny;
 pasek zdrowia tylko gdy ranny. Powalony leży, ma bursztynowy pierścień i pulsujący znacznik,
 podnoszony klęka. Pozycja i obrót są interpolowane w `render(alpha)`.
+Usunięcie widoku sojusznika zwalnia tekstury kości jego szkieletu i geometrie broni wczytanej dla tej postaci.
 
 Cyanowe klamry `focus` tworzą kwadrat 0,9 m wokół środka hurtboxa, zwrócony do kamery, i pulsują
 skalą ±8%. `move` oznacza punkt dziesięcioma segmentami pierścienia i kropką 0,03 m nad podłogą.

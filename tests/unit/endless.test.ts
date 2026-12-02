@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { decodeEndless } from '../../src/core/endlessSave';
 import { PerspectiveCamera, Scene as ThreeScene } from 'three';
 import { EventBus } from '../../src/core/events';
+import { choiceSchema, ReplayChoices } from '../../src/core/replayChoices';
 import type { InputSnapshot } from '../../src/core/input';
 import { GameLoop, SIM_DT } from '../../src/core/loop';
 import { Rng } from '../../src/core/rng';
@@ -177,6 +178,7 @@ afterEach(() => {
 
 async function setupArena(
   mode: 'endless' | 'arena' | 'freeplay' | 'weekly' = 'endless',
+  replayChoices?: ReplayChoices,
 ) {
   const store = createMemorySaveStore();
   const bus = new EventBus();
@@ -194,6 +196,7 @@ async function setupArena(
     {
       bus,
       rng: new Rng('endless-integration'),
+      replayChoices,
       loop: new GameLoop({ step() {}, render() {} }),
       tuning: settings,
       debug: true,
@@ -286,6 +289,23 @@ it('po trzeciej fali wybór implantu zatrzymuje czas, a walka kontynuuje numerac
   expect(scene.query('endless')).toMatchObject({ settlement: 'practice' });
   expect(await store.endless!.loadBest()).toBeNull();
   expect(await store.loadMeta()).toBeNull();
+});
+
+it('odtwarza ponowną próbę wybraną z podsumowania areny', async () => {
+  const record = vi.fn();
+  const live = await setupArena('endless', new ReplayChoices(record, false));
+  live.die();
+  await vi.waitFor(() =>
+    expect(live.scene.query('endless')).toMatchObject({ settlement: 'saved' }),
+  );
+  document.querySelector<HTMLButtonElement>('[data-action=retry]')!.click();
+  expect(record).toHaveBeenCalledTimes(1);
+  const choices = new ReplayChoices(() => {}, true);
+  const playback = await setupArena('endless', choices);
+  playback.die();
+  expect(playback.scene.query('state')).toBe('dead');
+  choices.play(choiceSchema.parse({ step: 1, ...record.mock.calls[0]![0] }));
+  expect(playback.scene.query('state')).toBe('playing');
 });
 
 it('śmierć rozlicza próbę jeden raz, aktualizuje rekord i pozwala zagrać od nowa', async () => {

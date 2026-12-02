@@ -277,7 +277,8 @@ export class SynergySystem {
           this.fire('ally_downed', { allyDistance: distance(pos, player) });
       }),
       bus.on('explosion', (e) => {
-        if (e.owner === user) this.fire('explosion', { blast: e });
+        if (e.owner === user)
+          this.fire('explosion', { blast: e, tags: e.tags });
       }),
       bus.on('held_item_changed', (e) => {
         if (e.owner !== user || this.held === e.held) return;

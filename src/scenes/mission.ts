@@ -986,6 +986,8 @@ export class MissionScene implements Scene {
     )
       throw new Error('Misja jest zablokowana.');
     this.timed = params.get('speedrun') === '1';
+    if (this.timed && !Object.hasOwn(speedrun.missions, missionId))
+      throw new Error('Tryb Na czas jest niedostępny dla tej misji.');
     if (this.timed) this.raceRecord = meta.state.speedrun[missionId];
     if (
       this.timed &&

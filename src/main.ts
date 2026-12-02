@@ -22,6 +22,7 @@ import { MapTestScreen } from './ui/mapTestScreen';
 import { SettingsScreen } from './ui/settingsScreen';
 import type { RunState } from './core/runTypes';
 import { missionCatalog } from './world/missionCatalog';
+import { speedrun } from './world/speedrun';
 import { AudioSystem } from './audio/audioSystem';
 import { loadSfx } from './audio/sfxSchema';
 import { MusicSystem } from './audio/music';
@@ -654,6 +655,8 @@ async function main(): Promise<void> {
     builtinOff.push(
       commands.register('speedrun', 'speedrun <missionId>', ([id]) => {
         if (!missionCatalog.get(id ?? '')?.level) return 'Nieznana misja.';
+        if (!Object.hasOwn(speedrun.missions, id!))
+          return 'Tryb Na czas jest niedostępny dla tej misji.';
         const target = new URLSearchParams({
           scene: 'mission',
           mission: id!,

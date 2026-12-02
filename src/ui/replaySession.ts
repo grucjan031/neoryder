@@ -274,7 +274,10 @@ export class ReplaySession {
     if (this.player) {
       for (let i = 0; i < this.speed && this.state === 'playing'; i++) {
         const decisions = this.player.file.choices;
-        while (decisions[this.choiceIndex]?.step === this.step + 1)
+        while (
+          decisions[this.choiceIndex]?.step === this.step + 1 &&
+          !this.loading()
+        )
           this.choices.play(decisions[this.choiceIndex++]!);
         if (this.loading()) break;
         const snap = this.player.next();

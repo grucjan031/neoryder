@@ -306,6 +306,7 @@ export class Arena implements Scene {
   private attempt?: EndlessAttempt;
   private best: EndlessScore | null = null;
   private attemptNumber = 0;
+  private retry!: () => void;
   private offers: ImplantDefinition[] = [];
   private preparedWave = 0;
   private secondMutator?: ArenaMutator;
@@ -361,6 +362,10 @@ export class Arena implements Scene {
 
   async init(ctx: GameContext, three: ThreeScene): Promise<void> {
     this.ctx = ctx;
+    this.retry = replayChoice(ctx.replayChoices, 'retry', () => {
+      this.reset();
+      ctx.resume?.();
+    });
     if (this.id === ARENA_MUTATORS_SCENE)
       this.mutator = rollArenaMutator(ctx.rng);
     if (this.id === 'weekly')
@@ -1833,12 +1838,6 @@ export class Arena implements Scene {
     const labels = this.activeMutators.map((m) => m.name);
 
     this.hud?.setArenaMutator(labels.join(' · '), this.ammoRemaining);
-  }
-
-  /** „Jeszcze raz” z HUD (gest użytkownika): reset i wznowienie pętli z przechwyceniem myszy. */
-  private retry(): void {
-    this.reset();
-    this.ctx.resume?.();
   }
 
   /**
