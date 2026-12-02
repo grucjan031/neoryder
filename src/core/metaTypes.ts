@@ -57,6 +57,15 @@ export interface AllyProgress {
 }
 
 export interface MetaState {
+  speedrun: Record<
+    string,
+    {
+      bestS: number;
+      medal: 'gold' | 'silver' | 'bronze' | null;
+      history: { s: number; date: string }[];
+    }
+  >;
+  weekly: { lastClaimedWeek: string | null };
   allies: Record<string, AllyProgress>;
   /** W starszych stanach pole jest pominięte. */
   savedBuilds?: { id: number; name: string; loadout: LoadoutChoice }[];

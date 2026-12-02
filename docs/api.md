@@ -2938,3 +2938,7 @@ Pierwsze skuteczne trafienie ostatniego lekkiego cięcia emituje `combo_finished
 ### Zlecenia mieszkańców
 
 Definicja z `kind: side` wskazuje mapę przez `level`. Scena pobiera jej wariant przez `levelForMission(mission)`. Kryjówka wywołuje `MetaManager.acceptContract(contact, completed)` podczas rozmowy. Metazapis przechowuje przyjęte i ukończone zlecenia w `sideMissions.accepted` i `sideMissions.completed`.
+
+## R19 — kontrakt trybów
+
+`?scene=mission&mission=<id>&speedrun=1` uruchamia osobną próbę ukończonej misji. `MetaManager.recordSpeedrun(id, s, date)` aktualizuje rekord, historię i nagrody w jednej transakcji meta. Zwraca też `reward` (przyznaną nagrodę lub `null`) oraz `rank` (miejsce tej próby od 1 do 5 lub `null`). `?scene=weekly` używa klucza rankingu `weekly:YYYY-Www`. `MetaManager.claimWeekly(week, wave)` rozlicza cel po ukończeniu fali.

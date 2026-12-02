@@ -580,5 +580,17 @@
     "target": 50,
     "icon": "flag",
     "reward": {}
+  },
+  {
+    "id": "zloty-kurier",
+    "title": "Złoty kurier",
+    "category": "misje",
+    "kind": "counter",
+    "counter": "speedrun_gold",
+    "target": 5,
+    "description": "Zdobądź złoto w pięciu różnych misjach.",
+    "hint": "Powtórz ukończone misje w trybie Na czas.",
+    "icon": "trophy",
+    "reward": {}
   }
 ]

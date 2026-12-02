@@ -22,6 +22,8 @@ import {
   type TreeId,
 } from '../core/metaTypes';
 import type { RunAchievementProgress, RunSummary } from '../core/runTypes';
+import { medalAt, speedrun } from '../world/speedrun';
+import { validWeek, weeklyChallenge, weeklyRules } from '../world/weekly';
 import {
   ACHIEVEMENT_IDS,
   ACHIEVEMENT_RULES,
@@ -247,6 +249,54 @@ export class MetaManager {
 
   serialize(): MetaState {
     return structuredClone(this.current);
+  }
+
+  recordSpeedrun(id: string, s: number, date: string) {
+    const medal = medalAt(id, s);
+    const previous = this.current.speedrun[id];
+    const entry = { s, date };
+    const history = [...(previous?.history ?? []), entry]
+      .sort((a, b) => a.s - b.s)
+      .slice(0, 5);
+    const bestS = history[0]!.s;
+    this.current.speedrun[id] = { bestS, medal: medalAt(id, bestS), history };
+    const reward =
+      medal && (!previous || s < previous.bestS) && previous?.medal !== medal
+        ? speedrun.rewards[medal]
+        : null;
+    if (reward) {
+      this.current.data += reward.data;
+      this.current.cores += reward.cores;
+      if (medal === 'gold')
+        for (const unlock of this.addAchievementProgress({
+          counters: { speedrun_gold: 1 },
+          flags: [],
+        }))
+          this.events?.emit('achievement_unlocked', { id: unlock.id });
+    }
+    const rank = history.indexOf(entry) + 1;
+    return {
+      s,
+      medal,
+      previousS: previous?.bestS ?? null,
+      history,
+      reward,
+      rank: rank || null,
+    };
+  }
+
+  claimWeekly(week: string, wave: number) {
+    if (
+      !validWeek(week) ||
+      !Number.isInteger(wave) ||
+      wave < weeklyChallenge(week).goal ||
+      (this.current.weekly.lastClaimedWeek ?? '') >= week
+    )
+      return false;
+    this.current.weekly.lastClaimedWeek = week;
+    this.current.data += weeklyRules.reward.data;
+    this.current.cores += weeklyRules.reward.cores;
+    return true;
   }
 
   get xpProgress(): LevelInfo {

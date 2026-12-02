@@ -127,6 +127,8 @@ export class HtmlHubScreens implements HubScreens {
         manager: host.manager,
         missionSave: host.missionSave,
         freeplayBest: host.freeplayBest,
+        weeklyBest: host.weeklyBest,
+        debug: host.debug,
         save: () => host.save(),
         navigate: (url) => host.navigate(url),
         close: actions.close,

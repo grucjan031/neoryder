@@ -40,6 +40,28 @@ export const metaRunRecordSchema = z.object({
 /** Strukturalna walidacja stanu meta do zapisu; zawartość (id odblokowań) sprawdza MetaManager i dane. */
 export const metaStateSchema: z.ZodType<MetaState> = z
   .object({
+    speedrun: z
+      .record(
+        z.string(),
+        z.object({
+          bestS: z.number().nonnegative(),
+          medal: z.enum(['gold', 'silver', 'bronze']).nullable(),
+          history: z
+            .array(
+              z.object({ s: z.number().nonnegative(), date: z.iso.datetime() }),
+            )
+            .max(5),
+        }),
+      )
+      .default({}),
+    weekly: z
+      .object({
+        lastClaimedWeek: z
+          .string()
+          .regex(/^\d{4}-W\d{2}$/)
+          .nullable(),
+      })
+      .default({ lastClaimedWeek: null }),
     allies: z
       .record(
         z.string().min(1),

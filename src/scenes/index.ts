@@ -59,6 +59,8 @@ export const scenes: Record<string, SceneLoader> = {
     import('./styleTest').then((m) => () => new m.StyleTest()),
   'neon-test': () => import('./neonTest').then((m) => () => new m.NeonTest()),
   arena: () => import('./arena').then((m) => () => new m.Arena(true, true)),
+  weekly: () =>
+    import('./arena').then((m) => () => new m.Arena(true, true, 'weekly')),
   freeplay: () =>
     import('./arena').then((m) => () => new m.Arena(true, true, 'freeplay')),
   endless: () =>

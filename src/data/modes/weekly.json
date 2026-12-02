@@ -1,0 +1,9 @@
+{
+  "mutatorCount": 2,
+  "loadouts": ["blade", "gunner", "resonance", "classic", "any"],
+  "goalWaves": [12, 15, 18],
+  "reward": {
+    "data": 60,
+    "cores": 2
+  }
+}

@@ -195,7 +195,7 @@ export class EndlessScreens {
     result: SettlementView,
     actions: {
       retry(): void;
-      build(): void;
+      build?(): void;
       save(): void;
       leave(hub: boolean): void;
     },
@@ -245,6 +245,8 @@ export class EndlessScreens {
           }),
         ),
       );
+      if (result.rewards.cores)
+        box.append(el('p', undefined, 'Rdzenie · +' + result.rewards.cores));
       this.panel.append(box);
     }
     const retry = this.button(text.retry, actions.retry, 'retry');
@@ -252,7 +254,9 @@ export class EndlessScreens {
     retry.classList.remove('ui-button--secondary');
     buttons.append(
       retry,
-      this.button(text.build, actions.build, 'build'),
+      ...(actions.build
+        ? [this.button(text.build, actions.build, 'build')]
+        : []),
       this.button(settingsText.hub, () => actions.leave(true), 'hub'),
       this.button(settingsText.menu, () => actions.leave(false), 'menu'),
     );

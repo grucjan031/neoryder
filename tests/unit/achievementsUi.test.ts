@@ -54,10 +54,10 @@ describe('panel Naszywki Iskry', () => {
       'r1',
     );
     const panel = mount(createAchievementsPanel(meta));
-    expect(panel.root.querySelectorAll('.achv-card')).toHaveLength(44);
+    expect(panel.root.querySelectorAll('.achv-card')).toHaveLength(45);
     expect(panel.root.querySelectorAll('.achv-group')).toHaveLength(4);
     expect(panel.root.querySelector('.achv-panel__count')!.textContent).toBe(
-      'Zdobyte: 1 z 44',
+      'Zdobyte: 1 z 45',
     );
     const earned = card(panel.root, 'pierwsza-krew');
     expect(earned.dataset.state).toBe('earned');
@@ -114,7 +114,7 @@ describe('panel Naszywki Iskry', () => {
     panel.refresh();
     expect(card(panel.root, 'seria').dataset.state).toBe('earned');
     expect(panel.root.querySelector('.achv-panel__count')!.textContent).toBe(
-      'Zdobyte: 1 z 44',
+      'Zdobyte: 1 z 45',
     );
   });
 
@@ -141,7 +141,7 @@ describe('panel Naszywki Iskry', () => {
     last.click();
     expect(last.getAttribute('aria-selected')).toBe('true');
     expect(achievements.hidden).toBe(false);
-    expect(panel.root.querySelectorAll('.achv-card')).toHaveLength(44);
+    expect(panel.root.querySelectorAll('.achv-card')).toHaveLength(45);
     // Strzałki przechodzą po zakładkach, w tym wstecz do drzewka.
     last.dispatchEvent(
       new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }),

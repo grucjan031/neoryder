@@ -29,6 +29,68 @@
   gap: var(--sp-3);
 }
 
+.mission-tile {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+.mission-tile--timed {
+  position: relative;
+  align-self: stretch;
+  grid-template-rows: 1fr auto;
+  border: 1px solid var(--c-line);
+  background: var(--c-panel-raise);
+  clip-path: var(--cut-shape);
+}
+.mission-tile--timed:has(
+  > .mission-card:is(:hover, :focus-visible, [aria-pressed='true'])
+) {
+  border-color: var(--c-accent);
+  background: var(--c-panel-hover);
+}
+.mission-tile--timed > .mission-card.ui-interactive {
+  position: static;
+  border: 0;
+  background: transparent;
+  clip-path: none;
+  transform: none;
+}
+.mission-tile--timed > .mission-card::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+.mission-tile__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: var(--sp-2);
+  padding: 0 var(--sp-4) var(--sp-3);
+}
+.mission-tile__footer > .mission-card__reward {
+  margin-right: auto;
+  align-self: center;
+}
+.mission-tile__footer > .ui-button {
+  z-index: 1;
+  padding: var(--sp-1) var(--sp-2);
+  font-size: var(--fs-12);
+  letter-spacing: 0.06em;
+}
+.mission-tile__record {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-1);
+}
+.mission-tile__time {
+  font-variant-numeric: tabular-nums;
+}
+.mission-tile__record > .race-medal {
+  gap: var(--sp-1);
+  padding: 0.12em 0.35em;
+}
+
 /* Karta */
 .mission-card {
   display: grid;
@@ -264,5 +326,18 @@
   }
   .missions-panel__grid {
     grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .missions-panel {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: max-content;
+    align-content: start;
+    overflow: auto;
+  }
+  .missions-panel__main,
+  .missions-panel__side {
+    overflow: visible;
+    padding-right: 0;
   }
 }
