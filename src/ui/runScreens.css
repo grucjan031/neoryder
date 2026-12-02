@@ -351,8 +351,8 @@
   filter: saturate(0.6);
 }
 .run-screen .run-screen__card:disabled .run-screen__detail--price::after {
-  content: ' — za mało';
-  content: ' — za mało' / '';
+  content: attr(data-disabled-hint);
+  content: attr(data-disabled-hint) / '';
   color: var(--c-text-muted);
   font-weight: 500;
   letter-spacing: 0.04em;

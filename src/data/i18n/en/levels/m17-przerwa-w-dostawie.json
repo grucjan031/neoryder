@@ -1,0 +1,240 @@
+{
+  "name": "Power Outage",
+  "displayPanels": [
+    null,
+    null,
+    {
+      "label": "EXIT"
+    },
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    {
+      "label": "MAIN BUS H-1"
+    },
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    {
+      "label": "MAIN BUS B-2"
+    },
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    {
+      "label": "DANGER — HIGH VOLTAGE"
+    },
+    {
+      "label": "FLOOD ZONE"
+    },
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    {
+      "label": "MAIN BUS T-3"
+    },
+    {
+      "label": "DAM ↓"
+    },
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "setPieces": [
+    {
+      "rows": ["HUTY →", "BULWAR ↑", "DAM ↓"]
+    },
+    {
+      "rows": ["EXIT", "RENDEZVOUS POINT"]
+    },
+    {
+      "rows": ["EXIT", "RENDEZVOUS POINT"]
+    },
+    null,
+    {
+      "rows": ["PRESSURE   6.4 MPa", "SPEED   150 rpm"]
+    },
+    {
+      "rows": ["EXIT", "RENDEZVOUS POINT"]
+    }
+  ],
+  "sections": [
+    {
+      "id": "wezel",
+      "name": "Rendezvous Point"
+    },
+    {
+      "id": "huty-podejscie",
+      "name": "Approach — Huty"
+    },
+    {
+      "id": "huty",
+      "name": "Kurogane Switch Room"
+    },
+    {
+      "id": "bulwar-podejscie",
+      "name": "Approach — Bulwar"
+    },
+    {
+      "id": "bulwar",
+      "name": "Terrace Above the Market"
+    },
+    {
+      "id": "tama-podejscie",
+      "name": "Approach — Dam"
+    },
+    {
+      "id": "tama",
+      "name": "Dam Engine Room"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "hints": [
+    {
+      "id": "przerzut",
+      "text": "The timer starts when you leave the first rail."
+    },
+    {
+      "id": "luki",
+      "text": "Transformers spark at active substations. Cross between discharges."
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "titles": {
+    "map": "Sector map",
+    "room": "Room",
+    "reward": "Reward",
+    "shop": "Shop",
+    "rest": "Rest",
+    "summary": "Run summary"
+  },
+  "types": {
+    "combat": "Combat",
+    "elite": "Elite",
+    "shop": "Shop",
+    "rest": "Rest",
+    "puzzle": "Puzzle",
+    "boss": "Boss"
+  },
+  "kickers": {
+    "map": "Sector {sector} · map",
+    "room": "Sector {sector} · node",
+    "reward": "System · modification",
+    "shop": "Black market · contract",
+    "rest": "Buffer zone · calibration",
+    "summary": "Telemetry · report"
+  },
+  "hints": {
+    "pick": "Select",
+    "confirm": "Confirm"
+  },
+  "buyConfirm": {
+    "title": "Confirm purchase?",
+    "message": "Buy {name} for {price} credits? You will have {left} credits left.",
+    "confirm": "Buy",
+    "cancel": "Cancel"
+  },
+  "noRewards": "No rewards",
+  "eliteModule": "Bonus module for defeating an elite",
+  "extractionAvailable": "Extract one module from this run at the hideout workshop.",
+  "placeholder": "Temporary screen. Continue to proceed.",
+  "next": "Continue",
+  "menu": "Menu",
+  "loading": "Loading room…",
+  "victory": "Victory",
+  "death": "Defeat",
+  "keys": "Choose with {mouse} or {choice1} / {choice2} / {choice3}, then {confirm}. Use {tab} to reach the fourth node.",
+  "padKeys": "{navigate} to select a node. Press {confirm} to confirm.",
+  "hp": "Health",
+  "credits": "Credits",
+  "layer": "Layer",
+  "kills": "Kills",
+  "time": "Time",
+  "heal": "Healing",
+  "upgrade": "Upgrade",
+  "map": {
+    "legend": "Room types",
+    "current": "Current",
+    "visited": "Visited",
+    "available": "Available",
+    "locked": "Unavailable",
+    "seed": "Seed",
+    "symbols": {
+      "combat": "⚔",
+      "elite": "◆",
+      "shop": "¤",
+      "rest": "+",
+      "puzzle": "?",
+      "boss": "⬟"
+    }
+  },
+  "mainMenu": {
+    "title": "NEORYDER",
+    "subtitle": "Choose your path through the sector.",
+    "hub": "Hideout",
+    "newRun": "New run (presets)",
+    "continue": "Continue run",
+    "arena": "Training ground",
+    "arenaMutators": "Challenge arena",
+    "seed": "Seed (optional)",
+    "seedPlaceholder": "Leave blank for a new seed",
+    "loading": "Reading save…",
+    "noSave": "No saved run",
+    "unsettled": "Unclaimed reward. Continue to collect it.",
+    "settled": "Reward claimed. Continue to view the summary.",
+    "unsettledBroken": "Last run’s reward unavailable. Continue to view the summary.",
+    "saveError": "Could not read save.",
+    "back": "Back",
+    "debug": "Debug scenes",
+    "kicker": "ISKRA // TERMINAL",
+    "hubHint": "Visit Iskra’s base to gear up, choose missions and spend talent points.",
+    "continueHint": "Resume your saved run.",
+    "modes": "Modes",
+    "modesHint": "Training ground, challenge arena, daily challenge and endless zone.",
+    "modesTitle": "Game modes",
+    "modeDescriptions": {
+      "arena": "Practice combat in the arena.",
+      "arenaMutators": "Fight with combat modifiers.",
+      "daily": "One run with a shared seed each day.",
+      "endless": "Survive as many waves as you can."
+    },
+    "settingsHint": "Controls, video, audio and accessibility.",
+    "debugGroup": "Developer tools"
+  },
+  "rooms": "Rooms",
+  "implants": "Implants",
+  "damage": "Damage",
+  "seed": "Seed",
+  "newRun": "New run",
+  "rewardSaveError": "Could not save your reward.",
+  "rewardApplyError": "Could not grant the reward. Your run is saved. Discard it to start a new one.",
+  "retrySave": "Retry save",
+  "rewardPending": "Saving reward…",
+  "rewardAlreadySaved": "Reward already saved.",
+  "abandonReward": "Discard reward",
+  "abandonConfirm": "Confirm discard",
+  "leaving": "Saving…",
+  "noImplants": "No implants",
+  "synergies": "New synergies",
+  "nextRarity": "Next rarity",
+  "leave": "Exit",
+  "rarities": {
+    "common": "Common",
+    "rare": "Rare",
+    "epic": "Epic",
+    "legendary": "Legendary"
+  },
+  "paths": {
+    "melee": "Blade",
+    "power": "Power",
+    "gun": "Gunner",
+    "other": "Other"
+  }
+}

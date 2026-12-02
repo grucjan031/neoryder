@@ -1,0 +1,50 @@
+{
+  "name": "Hybrids",
+  "nodes": [
+    {
+      "id": "hybridParryVent",
+      "name": "Emergency Vent",
+      "description": "Blade parries remove 30 weapon heat. Cooldown 2 s."
+    },
+    {
+      "id": "hybridArcCapacitor",
+      "name": "Field Capacitor",
+      "description": "Electrical hits restore 8 energy. Cooldown 2 s."
+    },
+    {
+      "id": "hybridExecutionWard",
+      "name": "Executioner’s Shield",
+      "description": "Executions reduce incoming damage by 20% for 3 s. Cooldown 2 s."
+    },
+    {
+      "id": "hybridDoubleJump",
+      "name": "Double Jump",
+      "description": "Jump once more in midair for 25 stamina."
+    },
+    {
+      "id": "hybridStormDancer",
+      "name": "Storm Dancer",
+      "description": "Casting grants +20% attack speed and −30% dash cooldown for 3 s. Effect cooldown 2 s."
+    },
+    {
+      "id": "hybridResonanceGunner",
+      "name": "Resonance Trigger",
+      "description": "Lightning damage +20%. Power kills remove 40 heat. Cooldown 1.5 s."
+    },
+    {
+      "id": "hybridBladeGunner",
+      "name": "Blade and Barrel",
+      "description": "Dashes grant +18% damage for 2.5 s, cooldown 2 s. Blade kills remove 35 heat, cooldown 1.5 s."
+    },
+    {
+      "id": "hybridArcBlade",
+      "name": "Spark Blade",
+      "description": "Movement +10%. Blade hits arc up to 5 m for 35% damage. Cooldown 1.5 s."
+    },
+    {
+      "id": "hybridApexProtocol",
+      "name": "Apex Protocol",
+      "description": "Damage +12%, max health +20. Start with 40 extra Credits. Kills grant 10 energy and remove 20 heat. Cooldown 2 s."
+    }
+  ]
+}

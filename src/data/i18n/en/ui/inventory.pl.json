@@ -1,0 +1,28 @@
+{
+  "title": "Upgrades",
+  "kicker": "Iskra · paused",
+  "columns": {
+    "implants": "Implants",
+    "build": "Synergies and powers",
+    "weapons": "Weapons and modules"
+  },
+  "credits": "Credits",
+  "implants": "Implants",
+  "noImplants": "No implants. Find them in rewards, shops and rest stops.",
+  "noDescription": "No description.",
+  "synergies": "Synergies",
+  "noSynergies": "No active synergies.",
+  "powers": "Powers",
+  "weapons": "Weapons and modules",
+  "noModules": "no modules",
+  "blade": "Blade",
+  "close": "Return to game",
+  "hint": "{tab} or {back}: return to game",
+  "padHint": "{back}: return to game",
+  "rarities": {
+    "common": "Common",
+    "rare": "Rare",
+    "epic": "Epic",
+    "legendary": "Legendary"
+  }
+}

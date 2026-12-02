@@ -1,0 +1,89 @@
+{
+  "chorusWarning": {
+    "text": "Choir charging pulse"
+  },
+  "chorusPulse": {
+    "text": "Choir pulse"
+  },
+  "hub_meow": {
+    "text": "Cat meowing"
+  },
+  "hub_rat": {
+    "text": "Rat squeaking"
+  },
+  "elevatorBell": {
+    "text": "Lift arrived"
+  },
+  "elevatorMotor": {
+    "text": "Lift moving"
+  },
+  "telegraph": {
+    "text": "Enemy preparing attack"
+  },
+  "telegraphAim": {
+    "text": "Enemy aiming"
+  },
+  "telegraphHeavy": {
+    "text": "Heavy strike incoming"
+  },
+  "bossSpecial": {
+    "text": "Boss preparing special attack"
+  },
+  "enemyShot": {
+    "text": "Enemy gunfire"
+  },
+  "alarm": {
+    "text": "Alarm! Intruder detected"
+  },
+  "stealth": {
+    "text": "Stealth zone"
+  },
+  "reinforcement": {
+    "text": "Reinforcements incoming"
+  },
+  "waveStart": {
+    "text": "Wave starting"
+  },
+  "waveCleared": {
+    "text": "Wave cleared"
+  },
+  "fuse": {
+    "text": "Fuse armed"
+  },
+  "countdown": {
+    "text": "Countdown started"
+  },
+  "allyDown": {
+    "text": "Ally needs help"
+  },
+  "allyRevived": {
+    "text": "Ally revived"
+  },
+  "overheat": {
+    "text": "Weapon overheated"
+  },
+  "heatWarning": {
+    "text": "Weapon heat high"
+  },
+  "parry": {
+    "text": "Successful parry"
+  },
+  "block": {
+    "text": "Strike blocked"
+  },
+  "explosion": {
+    "text": "Explosion"
+  },
+  "lowHealth": {
+    "text": "Health critical"
+  },
+  "denied": {
+    "text": "Power unavailable"
+  },
+  "enemyStep": {
+    "text": "Enemy footsteps"
+  },
+  "emptyReload": {
+    "text": "Reloading empty weapon"
+  }
+}

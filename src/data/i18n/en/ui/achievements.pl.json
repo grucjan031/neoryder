@@ -1,0 +1,43 @@
+{
+  "panel": {
+    "tabsLabel": "Talent terminal",
+    "tabTalents": "Talent trees",
+    "tabAchievements": "Iskra patches",
+    "heading": "Iskra patches",
+    "count": "Earned: {done} of {total}",
+    "intro": "Patches mark milestones across runs. Each grants a one-time reward. Some unlock rare workshop purchases.",
+    "categories": {
+      "walka": "Combat",
+      "sciezki": "Paths",
+      "misje": "Missions and modes",
+      "progres": "Progress"
+    },
+    "earned": "Earned",
+    "missing": "Unearned",
+    "progress": "{current} / {target}",
+    "reward": "Reward: {reward}",
+    "skinReward": "Skin: {item}",
+    "noReward": "Reward: patch only",
+    "unlocksPurchase": "Unlocks purchase: {item}"
+  },
+  "reward": {
+    "data": "{n} Data",
+    "cores": {
+      "one": "{n} Core",
+      "few": "{n} Cores",
+      "many": "{n} Cores"
+    },
+    "join": " and "
+  },
+  "toast": {
+    "prefix": "Patch"
+  },
+  "summary": {
+    "heading": "New Iskra patches",
+    "line": "{title} — {reward}",
+    "lineNoReward": "{title}"
+  },
+  "workshop": {
+    "requires": "Requires patch: {title}"
+  }
+}

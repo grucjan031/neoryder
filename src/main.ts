@@ -1,5 +1,7 @@
 import { openReplay, replayHeader, ReplaySession } from './ui/replaySession';
+import copy from './data/ui/gameplay.pl.json';
 import StatsPanel from 'stats.js';
+import { format, getLanguage, languageKey } from './core/i18n';
 import { EventBus } from './core/events';
 import { Rng } from './core/rng';
 import { GameLoop } from './core/loop';
@@ -65,6 +67,15 @@ import {
 import { SoundCaptions } from './ui/soundCaptions';
 import { threatPosition } from './ui/threatIndicator';
 import './ui/styles.css';
+
+document.documentElement.lang = getLanguage();
+if (new URLSearchParams(location.search).has('lang')) {
+  try {
+    localStorage.setItem(languageKey, getLanguage());
+  } catch {
+    // Bieżąca strona korzysta z parametru również przy zablokowanym zapisie.
+  }
+}
 import './ui/pointerLockHint.css';
 
 let bootSplash: BootSplash | undefined;
@@ -212,7 +223,7 @@ async function main(): Promise<void> {
     getLiteFx() ? LITE_PIXEL_RATIO : window.devicePixelRatio,
   );
   renderer.domElement.tabIndex = 0;
-  renderer.domElement.setAttribute('aria-label', 'Scena NEORYDER');
+  renderer.domElement.setAttribute('aria-label', copy.sceneLabel);
   app.append(renderer.domElement);
   const pipeline = createRenderPipeline(renderer);
   const profiler = debug ? new FrameProfiler(renderer) : undefined;
@@ -449,9 +460,9 @@ async function main(): Promise<void> {
   const hint = document.createElement('p');
   hint.className = 'hint';
   const keyboardHint = debug
-    ? `NEORYDER / ${scene.id} · kliknij scenę, aby przechwycić mysz · {console} konsola`
-    : `NEORYDER / ${scene.id} · kliknij scenę, aby przechwycić mysz`;
-  const padHint = `NEORYDER / ${scene.id} · {pause} pauza`;
+    ? format(copy.pointerDebug, { scene: scene.id })
+    : format(copy.pointer, { scene: scene.id });
+  const padHint = format(copy.pad, { scene: scene.id });
   setInputHint(hint, keyboardHint, padHint);
   const hintOff = bus.on('input:deviceChanged', ({ device }) => {
     if (device === 'keyboardMouse' && !input.pointerLocked)
@@ -564,7 +575,7 @@ async function main(): Promise<void> {
       setInputHint(
         hint,
         debug
-          ? `NEORYDER / ${scene.id} · {console} konsola`
+          ? format(copy.consoleHint, { scene: scene.id })
           : `NEORYDER / ${scene.id}`,
         padHint,
       );
@@ -781,7 +792,6 @@ void main().catch((error: unknown) => {
   bootSplash?.dismiss();
   const message = document.createElement('p');
   message.className = 'scene-error';
-  message.textContent =
-    'Nie udało się uruchomić gry. Sprawdź obsługę WebGL2 i konsolę przeglądarki.';
+  message.textContent = copy.bootFailed;
   document.body.append(message);
 });

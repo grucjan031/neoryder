@@ -1,0 +1,26 @@
+{
+  "escort": {
+    "title": "Prisoner escort",
+    "waiting": "Stay near the prisoner to free them",
+    "following": "Escort the prisoner to extraction",
+    "holding": "Prisoner waiting — return to them",
+    "evacuated": "Prisoner extracted — success",
+    "dead": "Prisoner lost — failure",
+    "hp": "Prisoner health",
+    "free": "Freeing",
+    "stuck": "Times stuck"
+  },
+  "payload": {
+    "title": "Railcar escort",
+    "waitingPlayer": "Approach the railcar to move it",
+    "moving": "Railcar moving — protect it",
+    "contested": "Enemies nearby — railcar stopped",
+    "holding": "Station stop",
+    "arrived": "Railcar arrived — success",
+    "destroyed": "Railcar destroyed — failure",
+    "hp": "Railcar integrity",
+    "progress": "Route",
+    "next": "Next stop",
+    "departure": "Departs in"
+  }
+}

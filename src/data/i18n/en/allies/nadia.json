@@ -1,0 +1,28 @@
+{
+  "name": "Nadia",
+  "abilities": [
+    {
+      "id": "namiar",
+      "name": "Marked",
+      "description": "Marks an elite or boss for 6 s. The marked enemy takes 20% more damage."
+    },
+    {
+      "id": "strzalPrzebijajacy",
+      "name": "Piercing Shot",
+      "description": "When focusing fire or facing a target with at least 60% health, fires a triple-damage shot that pierces two targets."
+    }
+  ],
+  "barks": {
+    "ability_namiar": ["Target marked!"],
+    "ability_strzalPrzebijajacy": ["Clear shot. Firing through!"],
+    "orderFocus": ["I see the target. On it.", "Got them in my sights."],
+    "orderMove": ["I’ll check that spot.", "Moving into position."],
+    "orderFollow": ["Right behind you.", "I see you. Moving."],
+    "orderCover": ["Watching your flank.", "I’ve got your left."],
+    "contact": ["Contact!", "I see them.", "Got a target."],
+    "reload": ["Reloading!", "Changing mags."],
+    "downed": ["I’m hit! Can’t get up."],
+    "revived": ["Thanks. Back in the fight."],
+    "objective": ["Done. Let’s move."]
+  }
+}

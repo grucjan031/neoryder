@@ -1,0 +1,25 @@
+{
+  "name": "Huty — Warehouse 9",
+  "sections": [
+    {
+      "id": "nabrzeze",
+      "name": "Freight Quay"
+    },
+    {
+      "id": "plac-celny",
+      "name": "Customs Yard"
+    },
+    {
+      "id": "przedpole",
+      "name": "Warehouse 9 Approach"
+    },
+    {
+      "id": "magazyn",
+      "name": "Warehouse 9 — Shipping Terminal"
+    },
+    {
+      "id": "dok",
+      "name": "Loading Dock"
+    }
+  ]
+}

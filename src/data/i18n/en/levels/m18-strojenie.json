@@ -1,0 +1,61 @@
+{
+  "name": "Tuning",
+  "displayPanels": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    {
+      "label": "EXIT"
+    }
+  ],
+  "sections": [
+    {
+      "id": "schody",
+      "name": "Niecka Service Stairs"
+    },
+    {
+      "id": "obrzeza",
+      "name": "Behind the Stalls"
+    },
+    {
+      "id": "targ",
+      "name": "First Circle"
+    },
+    {
+      "id": "pasaze",
+      "name": "Flooded Arcade"
+    },
+    {
+      "id": "wezel",
+      "name": "Amplifier Node"
+    },
+    {
+      "id": "pomosty",
+      "name": "Market Walkway"
+    },
+    {
+      "id": "plac",
+      "name": "Relay Plaza"
+    },
+    {
+      "id": "rampa",
+      "name": "East Ramp"
+    }
+  ],
+  "escort": {
+    "label": "Tymon"
+  }
+}

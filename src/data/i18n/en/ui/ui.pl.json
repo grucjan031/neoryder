@@ -1,0 +1,34 @@
+{
+  "on": "On",
+  "off": "Off",
+  "select": "Select",
+  "confirm": "Confirm",
+  "cancel": "Cancel",
+  "back": "Back",
+  "close": "Close",
+  "tabs": "Tabs",
+  "navigate": "Navigate",
+  "adjust": "Adjust",
+  "reset": "Restore defaults",
+  "resume": "Resume",
+  "leave": {
+    "hub": {
+      "title": "Return to the hideout?",
+      "message": "Your current run or mission will end. Your saved progress will be kept.",
+      "confirm": "Return to hideout"
+    },
+    "menu": {
+      "title": "Exit to the main menu?",
+      "message": "Your current session will end. Your saved progress will be kept.",
+      "confirm": "Main menu"
+    }
+  },
+  "path": {
+    "mainMenu": "Main menu",
+    "pause": "Pause"
+  },
+  "loading": {
+    "label": "Loading",
+    "tipsLabel": "Tip"
+  }
+}

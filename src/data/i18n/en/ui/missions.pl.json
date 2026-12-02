@@ -1,0 +1,75 @@
+{
+  "missions": {
+    "district": {
+      "label": "District",
+      "kurogane": "Kurogane",
+      "bulwar": "Bulwar",
+      "locked": "Complete Night Shift",
+      "title": "Bulwar · Helixa Dynamics",
+      "description": "Above Niecka, masked security patrols the night markets and Helixa’s free clinics. Fights are tougher here and victories earn more Credits."
+    },
+    "firstClear": {
+      "reward": "First clear: +{data} Data",
+      "claimed": "First-clear reward claimed",
+      "cores": {
+        "one": ", +{count} Core",
+        "few": ", +{count} Cores",
+        "many": ", +{count} Cores"
+      }
+    },
+    "groups": {
+      "side": "CONTRACTS",
+      "story": "Story",
+      "modes": "Modes",
+      "run": "Run"
+    },
+    "types": {
+      "side": "Contract",
+      "story": "Mission",
+      "mode": "Arena mode",
+      "run": "Run"
+    },
+    "cardReward": "Reward: +{data} Data",
+    "threatBadge": "Threat {level}",
+    "boardLabel": "Mission board",
+    "detailsLabel": "Selection details",
+    "levelCaption": "Selected level: {level} · {name}",
+    "sector": {
+      "name": "Kurogane Arms",
+      "description": "Fight through the streets, arms factories and guarded warehouses of Kurogane’s industrial district to reach the sector boss."
+    },
+    "threat": {
+      "heading": "Threat level",
+      "level": "Level {level}",
+      "recommended": "recommended",
+      "locked": "Win at level {level} to unlock",
+      "modifiers": "Enemies: +{health}% health, +{damage}% damage, +{budget}% numbers",
+      "baseline": "No enemy modifiers",
+      "reward": "Rewards +{percent}%",
+      "baseReward": "Base rewards",
+      "victoryCores": {
+        "one": "+{count} Core for victory",
+        "few": "+{count} Cores for victory",
+        "many": "+{count} Cores for victory"
+      },
+      "saveError": "Could not save selection."
+    },
+    "seed": {
+      "label": "Seed (optional)",
+      "placeholder": "random"
+    },
+    "start": "Start run"
+  },
+  "bar": {
+    "dataHelp": "Earn Data by clearing rooms, defeating enemies and winning runs. Higher threat levels pay more. Spend Data on permanent workshop unlocks.",
+    "coresHelp": "Defeat elites and win runs to earn Cores. Spend them on rarer workshop unlocks.",
+    "freePointsHelp": "Level up to earn talent points. Spend them at the talent terminal.",
+    "label": "Progression",
+    "level": "Level {level}",
+    "xp": "{current} / {next} XP",
+    "xpMax": "MAX",
+    "data": "Data",
+    "cores": "Cores",
+    "freePoints": "Talent points: {count}"
+  }
+}

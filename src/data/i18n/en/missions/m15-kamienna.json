@@ -1,0 +1,12 @@
+{
+  "hints": [
+    {
+      "id": "tablica",
+      "text": "The steel sign on the platform blocks fire from the tracks."
+    },
+    {
+      "id": "woda",
+      "text": "Climb onto the platform before the tracks flood."
+    }
+  ]
+}

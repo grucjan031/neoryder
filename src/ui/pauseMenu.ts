@@ -32,7 +32,7 @@ export class PauseMenu {
     const panel = el('div', 'pause-menu__panel ui-panel');
     const inner = el('div', 'pause-menu__inner');
     inner.append(
-      el('p', 'ui-kicker', 'ISKRA // WSTRZYMANO'),
+      el('p', 'ui-kicker', text.pausedKicker),
       el('h1', 'ui-title', text.pause),
     );
     const list = el('div', 'pause-menu__list');

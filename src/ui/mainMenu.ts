@@ -9,6 +9,7 @@ import { SettingsScreen } from './settingsScreen';
 import { getSplashes, splashUrl } from './splash';
 import settingsText from '../data/ui/settings.pl.json';
 import uiText from '../data/ui/ui.pl.json';
+import gameplayText from '../data/ui/gameplay.pl.json';
 import tutorialText from '../data/ui/tutorial.pl.json';
 import { tutorialDone } from '../data/tutorial/schema';
 import { getLiteFx, preserveLiteFx } from '../render/fxMode';
@@ -182,7 +183,7 @@ export class MainMenu {
       });
     // TODO: tymczasowa zakładka „Testy map” do usunięcia po audycie map (widoczna zawsze).
     const mapTests = button(
-      'Testy map',
+      gameplayText.mapTests,
       () => {
         const params = new URLSearchParams({ maps: '1' });
         if (options.params?.get('debug') === '1') params.set('debug', '1');

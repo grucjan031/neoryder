@@ -1,0 +1,4 @@
+{
+  "name": "Limited Ammo",
+  "description": "All weapons share one ammo pool for the entire attempt. Each laser tick consumes one unit."
+}

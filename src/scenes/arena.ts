@@ -1,3 +1,5 @@
+import copy from '../data/ui/gameplay.pl.json';
+import { format } from '../core/i18n';
 import { padAimTargets } from './padAimTargets';
 import { blockMaterialSchema, dressingFields } from '../world/dressingSchema';
 import { worldEnvelope } from '../render/horizon';
@@ -330,12 +332,10 @@ export class Arena implements Scene {
   }
   private get briefing() {
     if (this.weekly)
-      return (
-        'Wyzwanie tygodnia · Przetrwaj ' +
-        this.weekly.goal +
-        ' fal · ' +
-        this.weekly.mutators.map((m) => m.name).join(' · ')
-      );
+      return format(copy.weeklyIntro, {
+        n: this.weekly.goal,
+        mutators: this.weekly.mutators.map((m) => m.name).join(' · '),
+      });
     return this.id === 'freeplay'
       ? freeplayText.description
       : endlessText.briefing;
@@ -828,7 +828,7 @@ export class Arena implements Scene {
     if (typeof document !== 'undefined')
       this.endlessScreens = new EndlessScreens(
         this.weekly
-          ? 'Wyzwanie tygodnia'
+          ? copy.weekly
           : this.id === 'freeplay'
             ? freeplayText.title
             : undefined,

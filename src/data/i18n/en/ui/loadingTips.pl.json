@@ -1,0 +1,128 @@
+{
+  "labels": {
+    "gameplay": "Tip",
+    "lore": "Neo-Ryd"
+  },
+  "tips": [
+    {
+      "text": "Sprint with {sprint} and press {crouch} to slide under obstacles."
+    },
+    {
+      "text": "Double Jump in the Hybrid tree gives you one extra midair jump for 25 stamina."
+    },
+    {
+      "text": "Three quick plasma blade attacks form a combo. The third slash reaches farthest and knocks enemies back."
+    },
+    {
+      "text": "Hold {attack} to charge a heavy blade strike and break an enemy shield."
+    },
+    {
+      "text": "Press {block} just before a shot hits to deflect it. Release between deflections."
+    },
+    {
+      "text": "Blocking with a blade costs energy for each hit and lets some damage through."
+    },
+    {
+      "text": "Throw your blade with {bladeThrow}. It travels up to 16 m before returning to your hand."
+    },
+    {
+      "text": "Twin blades attack faster with a four-hit combo and offer a weaker guard."
+    },
+    {
+      "text": "The double-ended blade has a 240° parry arc and a spinning heavy attack."
+    },
+    {
+      "text": "Sustained fire overheats guns. Release the trigger at the heat limit and let your weapon cool."
+    },
+    {
+      "text": "The pistol and sniper rifle fire powerful single shots."
+    },
+    {
+      "text": "The sniper rifle pierces up to three targets. The scattergun fires eight pellets at close range."
+    },
+    {
+      "text": "EMP grenades deal area damage and apply two stacks of Overload."
+    },
+    {
+      "text": "The beam laser deals continuous damage within 12 m and heats up quickly."
+    },
+    {
+      "text": "Resonance Push deals extra damage when you slam an enemy into a wall."
+    },
+    {
+      "text": "Grip and Throw lifts lightweight targets such as drones and hurls them away."
+    },
+    {
+      "text": "Lightning chains between nearby enemies and applies Overload. Shockwave pushes enemies away in all directions."
+    },
+    {
+      "text": "Barrier deflects incoming shots. Focus slows the world around you."
+    },
+    {
+      "text": "Visit the talent terminal for Blade, Resonance, Gunner and Hybrid talents. You can reset points for free."
+    },
+    {
+      "text": "You keep Data and Cores after a run. Spend them at the workshop on permanent gear and equipment slots."
+    },
+    {
+      "text": "Weapons have three module slots: muzzle, cell and optic. Each module must fit the weapon type."
+    },
+    {
+      "text": "Higher threat levels on the mission board strengthen enemies and increase rewards, including extra Cores."
+    },
+    {
+      "text": "Spend Credits on implants and healing during a run. Unspent Credits expire when it ends. Cores earned from elites appear in your summary."
+    },
+    {
+      "text": "Use the training ground in the hideout tunnel to test your gear against waves of enemies without risk."
+    },
+    {
+      "text": "Niecka is Neo-Ryd’s oldest flood district, filled with pumps and markets beneath the overpasses."
+    },
+    {
+      "text": "Iskra’s resistance cell shelters about thirty people in the abandoned Kamienna metro station."
+    },
+    {
+      "text": "Old Tomasz founded Iskra twelve years ago. He still tends the barrel fire on Platform B."
+    },
+    {
+      "text": "Captain Szron, a former Kurogane security lieutenant, runs Iskra’s operations. He’s a man of few words."
+    },
+    {
+      "text": "Iskra survives largely because the Coalition corporations consider it too small to warrant a full response."
+    },
+    {
+      "text": "Kurogane Arms controls weapons, security, patrol drones and listening masts in Neo-Ryd."
+    },
+    {
+      "text": "Helixa Dynamics runs free clinics and manufactures implants. Few people in Niecka trust it."
+    },
+    {
+      "text": "Orbis Grid controls the city network, surveillance cameras and media throughout Neo-Ryd."
+    },
+    {
+      "text": "Bajt worked in the Orbis Monitor Room before joining Iskra."
+    },
+    {
+      "text": "Mira keeps Iskra’s gear running. Her younger brother Tymon disappeared a year ago."
+    },
+    {
+      "text": "The Courier became a fugitive the night they stopped a falling container with Resonance alone."
+    },
+    {
+      "text": "The Coalition hunts Resonants because it cannot fully control their mental powers."
+    },
+    {
+      "text": "Dr Wolan studies Resonance and helps survivors hide from Coalition scanners."
+    },
+    {
+      "text": "Closed metro lines beneath Niecka connect flooded tunnels to the city’s industrial districts."
+    },
+    {
+      "text": "Iskra’s pirate radio broadcasts short night shows for Niecka, signing off before anyone can trace the signal."
+    },
+    {
+      "text": "Iskra sabotages Coalition infrastructure, frees detainees and steals corporate data."
+    }
+  ]
+}

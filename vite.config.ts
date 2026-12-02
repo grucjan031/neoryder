@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite';
+import { i18nPlugin } from './tools/i18n/vitePlugin';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 
@@ -18,6 +19,7 @@ try {
 }
 
 export default defineConfig({
+  plugins: [i18nPlugin()],
   define: {
     __APP_VERSION__: JSON.stringify(version),
     __APP_BUILD__: JSON.stringify(build),

@@ -1,0 +1,28 @@
+{
+  "name": "Szron",
+  "abilities": [
+    {
+      "id": "tarczaPolowa",
+      "name": "Field Shield",
+      "description": "Gives you a barrier for 5 s when your health falls below 40% and you are within 8 m."
+    },
+    {
+      "id": "granatOgluszajacy",
+      "name": "Stun Grenade",
+      "description": "Throws a grenade at groups of three or more enemies. The blast stuns for 1.5 s."
+    }
+  ],
+  "barks": {
+    "ability_tarczaPolowa": ["Hold on! Shield going up!"],
+    "ability_granatOgluszajacy": ["Grenade! Heads down!"],
+    "orderFocus": ["That one? Mine.", "Taking your target."],
+    "orderMove": ["I’ll hold there.", "Taking the point."],
+    "orderFollow": ["On my way.", "Lead on."],
+    "orderCover": ["Your back is clear.", "With you."],
+    "contact": ["Contact. Taking the nearest.", "They’re coming for us."],
+    "reload": ["Scattergun’s hot. One second!", "Cooling the barrel."],
+    "downed": ["I’m down. Get me up."],
+    "revived": ["On my feet. Go."],
+    "objective": ["Objective complete. Keep moving."]
+  }
+}

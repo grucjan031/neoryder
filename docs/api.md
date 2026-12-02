@@ -2969,3 +2969,7 @@ Definicja z `kind: side` wskazuje mapę przez `level`. Scena pobiera jej wariant
 ## Bot misji
 
 `MissionScene.query('botView')` zwraca pozycję środka kapsuły, obrót w radianach, HP, widoczne cele strzału, stan celów i fazę misji. Bot przekazuje decyzję do zwykłego `step(dt, input)`. Punkty trasy pochodzą z `missionRoute`.
+
+## Lokalizacja R26
+
+Import domyślny JSON z `src/data` zwraca dane w języku wybranym przy starcie. `src/core/i18n.ts` udostępnia `localize(source, overlay, path)`, `format(template, vars)` i `plural(n, forms)`. Ustawienie `neoryder:lang` jest niezależne od zapisu gry. Parametr `?lang=pl|en` ma pierwszeństwo.

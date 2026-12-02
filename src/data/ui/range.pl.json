@@ -1,4 +1,5 @@
 {
+  "readout": " // POMIAR",
   "title": "Strzelnica",
   "description": "Manekiny, licznik DPS i wrogowie na żądanie, bez stawki",
   "window": "DPS",

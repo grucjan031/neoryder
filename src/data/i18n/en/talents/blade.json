@@ -1,0 +1,60 @@
+{
+  "name": "Blade",
+  "nodes": [
+    {
+      "id": "bladeCounterPulse",
+      "name": "Pulse Counter",
+      "description": "Parries release a wave for 20 damage within 3 m. Cooldown 2 s."
+    },
+    {
+      "id": "bladeRoot",
+      "name": "Blade Core",
+      "description": "Unlock Blade style. Combo reach +10%."
+    },
+    {
+      "id": "bladeRiposte",
+      "name": "Parry Counter",
+      "description": "Parries grant 10 energy and cut dash cooldown by 30% for 3 s. Cooldown 1 s."
+    },
+    {
+      "id": "bladeDashCut",
+      "name": "Sliding Slash",
+      "description": "Dash slash: +25% damage, +0.5 m width. Works with all blades."
+    },
+    {
+      "id": "bladeServoFrame",
+      "name": "Blade Servos",
+      "description": "Attack speed +12%, max health +15."
+    },
+    {
+      "id": "bladeThrowEdge",
+      "name": "Plasma Boomerang",
+      "description": "All blade throws gain +25% damage and +4 m range. Start with 30 extra Credits."
+    },
+    {
+      "id": "bladeAegisBlock",
+      "name": "Deflection Guard",
+      "description": "Block lets through 10 percentage points less damage and costs 2 less energy per hit."
+    },
+    {
+      "id": "bladeHeavyBreaker",
+      "name": "Armor Breaker",
+      "description": "Heavy attacks gain +25% damage and +3 knockback. Heavy hits grant +10% damage for 4 s. Effect cooldown 2 s."
+    },
+    {
+      "id": "bladePhantomStep",
+      "name": "Ghost Step",
+      "description": "Damage +10%. Blade kills grant +20% movement and −25% dash cooldown for 3 s. Effect cooldown 1.5 s."
+    },
+    {
+      "id": "bladeStatusPass",
+      "name": "Phase Shift",
+      "description": "Dash within 1.5 m of an enemy with a status effect to gain 6 energy. Once per dash."
+    },
+    {
+      "id": "bladeClosure",
+      "name": "Closing Strike",
+      "description": "Land the final combo strike to regain 8 energy. Your next slash within 2 s deals 15% more damage."
+    }
+  ]
+}

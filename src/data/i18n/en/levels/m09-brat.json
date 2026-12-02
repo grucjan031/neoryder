@@ -1,0 +1,25 @@
+{
+  "name": "Bulwar — Chord Demonstration",
+  "sections": [
+    {
+      "id": "kladki",
+      "name": "Secured Bulwar Walkways"
+    },
+    {
+      "id": "kontrola",
+      "name": "Access Control"
+    },
+    {
+      "id": "pokaz",
+      "name": "Hologram Plaza"
+    },
+    {
+      "id": "pojedynek",
+      "name": "Tymon — Demonstration Area"
+    },
+    {
+      "id": "rampa",
+      "name": "North Loading Gate"
+    }
+  ]
+}

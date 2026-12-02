@@ -1,3 +1,5 @@
+import copy from '../data/ui/gameplay.pl.json';
+import { format } from '../core/i18n';
 import type { GameEvents } from '../core/events';
 import channels from '../data/ui/radioChannels.json';
 import type { Vec3 } from '../core/math';
@@ -98,7 +100,10 @@ export class MissionHud {
       const state = this.bonusState?.(id) ?? 'pending';
       if (state === row.dataset.state) continue;
       row.dataset.state = state;
-      row.textContent = `${state === 'done' ? '✓ ' : state === 'failed' ? '✗ ' : ''}Dodatkowo: ${row.dataset.label}`;
+      row.textContent = format(copy.optionalObjective, {
+        mark: state === 'done' ? '✓ ' : state === 'failed' ? '✗ ' : '',
+        label: row.dataset.label ?? '',
+      });
       row.style.textDecoration = state === 'failed' ? 'line-through' : '';
     }
     const current =
@@ -411,7 +416,11 @@ export function showLinearSummary(
   dialog.append(heading, title);
   for (const b of bonuses) {
     const row = document.createElement('p');
-    row.textContent = `${b.done ? '✓' : '✗'} ${b.label} · +${b.data} Danych`;
+    row.textContent = format(copy.bonusData, {
+      mark: b.done ? '✓' : '✗',
+      label: b.label,
+      data: b.data,
+    });
     dialog.append(row);
   }
   dialog.append(button);

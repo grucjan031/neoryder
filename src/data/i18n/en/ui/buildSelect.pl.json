@@ -1,0 +1,56 @@
+{
+  "title": "Choose loadout",
+  "kicker": "Iskra · loadout",
+  "startHint": "Choose a loadout and start",
+  "subtitle": "Choose your gear and fighting style before heading out.",
+  "hybridsTitle": "Hybrids",
+  "weapons": "Weapons",
+  "powers": "Powers",
+  "synergies": "Synergies",
+  "blade": {
+    "title": "Blade:",
+    "options": [
+      {
+        "id": "plasmaBlade",
+        "name": "Plasma blade",
+        "description": "Balanced three-hit combo with a strong guard."
+      },
+      {
+        "id": "twinBlades",
+        "name": "Twin blades",
+        "description": "Fast four-hit combo with a weaker guard."
+      },
+      {
+        "id": "staffBlade",
+        "name": "Double-ended blade",
+        "description": "Wide swings, a full spin and a wide deflection arc."
+      }
+    ]
+  },
+  "builds": [
+    {
+      "id": "blade",
+      "description": "Chain blade strikes, parries and dashes. Use your pistol at range."
+    },
+    {
+      "id": "resonance",
+      "description": "Wield Resonance. Lightning arcs between enemies and Push scatters groups or slams targets into walls."
+    },
+    {
+      "id": "gunner",
+      "description": "A rifle, scattergun and sniper rifle cover every range."
+    },
+    {
+      "id": "bladeDancer",
+      "description": "Parrying restores 10 energy and cuts dash cooldown by 50% for 3 s."
+    },
+    {
+      "id": "resonancePistolero",
+      "description": "Power kills fully cool your weapon."
+    },
+    {
+      "id": "stormGunner",
+      "description": "Shooting an overloaded target arcs to another within 6 m for 50% of the hit’s damage."
+    }
+  ]
+}

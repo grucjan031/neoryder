@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { format, plural } from '../core/i18n';
 import textData from '../data/ui/achievements.pl.json';
 import { ACHIEVEMENT_CATEGORIES } from '../progression/achievementsSchema';
 import type { AchievementReward } from '../progression/achievementsSchema';
@@ -43,14 +44,7 @@ export const fill = (
 
 function coresLabel(n: number): string {
   const forms = achievementText.reward.cores;
-  const last = n % 10;
-  const form =
-    n === 1
-      ? forms.one
-      : last >= 2 && last <= 4 && (n % 100 < 12 || n % 100 > 14)
-        ? forms.few
-        : forms.many;
-  return fill(form, { n });
+  return format(plural(n, forms), { n });
 }
 
 /** „10 Danych”, „1 Rdzeń”, „2 Rdzenie” (nagrody mieszane łączone spójnikiem). */

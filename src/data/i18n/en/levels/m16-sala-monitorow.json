@@ -1,0 +1,39 @@
+{
+  "name": "Orbis Monitor Room",
+  "sections": [
+    {
+      "id": "rampa",
+      "name": "Underpass Ramp"
+    },
+    {
+      "id": "zaplecze",
+      "name": "Delivery Bay"
+    },
+    {
+      "id": "hala",
+      "name": "Loading Hall"
+    },
+    {
+      "id": "pion",
+      "name": "Service Riser"
+    },
+    {
+      "id": "korytarz",
+      "name": "Server Corridor"
+    },
+    {
+      "id": "przedpole",
+      "name": "Monitor Room Approach"
+    },
+    {
+      "id": "sala",
+      "name": "Orbis Monitor Room"
+    }
+  ],
+  "terminalMessage": {
+    "text": "EXIT"
+  },
+  "escort": {
+    "label": "Bajt"
+  }
+}

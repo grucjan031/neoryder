@@ -1,3 +1,5 @@
+import copy from '../data/ui/loadoutErrors.pl.json';
+import { format } from '../core/i18n';
 import workshopLabels from '../data/ui/workshop.pl.json';
 import { allyDefinitions } from '../allies/allySchema';
 import {
@@ -163,7 +165,7 @@ function findTalentNode(id: string): { tree: TalentTree; node: TalentNode } {
     const node = tree.nodes.find((candidate) => candidate.id === id);
     if (node) return { tree, node };
   }
-  throw new Error(`Nieznany talent: ${id}.`);
+  throw new Error(format(copy.unknownTalent, { id }));
 }
 
 export interface MetaRules {
@@ -361,7 +363,7 @@ export class MetaManager {
       !offer?.moduleIds.includes(moduleId) ||
       this.isUnlocked(`module:${moduleId}`)
     )
-      throw new Error('Ten moduł nie jest dostępny do wydobycia.');
+      throw new Error(copy.unavailableModule);
     this.current.pendingExtractions = this.current.pendingExtractions.filter(
       (entry) => entry !== offer,
     );
@@ -627,16 +629,16 @@ export class MetaManager {
   private checkAlly(id: string): void {
     const ally = allyDefinitions.get(id);
     if (!ally || !isAllyUnlocked(ally, this.current.campaign.completed))
-      throw new Error('Sojusznik jest niedostępny.');
+      throw new Error(copy.ally);
   }
 
   buyAllyGear(id: string, gearId: string): void {
     this.checkAlly(id);
     const { cost } = gearFor(id, gearId);
     const key = `allyGear:${gearId}`;
-    if (this.isUnlocked(key)) throw new Error('Już odblokowane.');
-    if (this.current.data < cost.data) throw new Error('Za mało Danych.');
-    if (this.current.cores < cost.cores) throw new Error('Za mało Rdzeni.');
+    if (this.isUnlocked(key)) throw new Error(copy.unlocked);
+    if (this.current.data < cost.data) throw new Error(copy.data);
+    if (this.current.cores < cost.cores) throw new Error(copy.cores);
     this.current.data -= cost.data;
     this.current.cores -= cost.cores;
     this.current.unlocks.push(key);
@@ -661,8 +663,7 @@ export class MetaManager {
   equipAllyGear(id: string, gearId: string | null): void {
     this.checkAlly(id);
     setAllyGear(this.current.allies, id, gearId, (gear) => {
-      if (!this.isUnlocked(`allyGear:${gear}`))
-        throw new Error('Najpierw kup przedmiot.');
+      if (!this.isUnlocked(`allyGear:${gear}`)) throw new Error(copy.purchase);
     });
   }
 
@@ -675,23 +676,25 @@ export class MetaManager {
 
   buyUnlock(id: string): void {
     const def = this.rules.unlocks.get(id);
-    if (!def) throw new Error(`Nieznane odblokowanie: ${id}.`);
-    if (this.isUnlocked(id)) throw new Error('Już odblokowane.');
+    if (!def) throw new Error(format(copy.unknownUnlock, { id }));
+    if (this.isUnlocked(id)) throw new Error(copy.unlocked);
     if (
       def.requiresAchievement &&
       !this.hasAchievement(def.requiresAchievement)
     ) {
       const required = this.achievementRules.get(def.requiresAchievement);
       throw new Error(
-        `Wymagana naszywka: ${required?.title ?? def.requiresAchievement}.`,
+        format(copy.requiredPatch, {
+          name: required?.title ?? def.requiresAchievement,
+        }),
       );
     }
     if (def.minLevel !== undefined && this.level < def.minLevel)
-      throw new Error(`Wymagany poziom ${def.minLevel}.`);
+      throw new Error(format(copy.level, { n: def.minLevel }));
     const data = def.cost.data ?? 0;
     const cores = def.cost.cores ?? 0;
-    if (this.current.data < data) throw new Error('Za mało Danych.');
-    if (this.current.cores < cores) throw new Error('Za mało Rdzeni.');
+    if (this.current.data < data) throw new Error(copy.data);
+    if (this.current.cores < cores) throw new Error(copy.cores);
     this.current.data -= data;
     this.current.cores -= cores;
     this.current.unlocks.push(id);
@@ -750,9 +753,9 @@ export class MetaManager {
 
   setLoadout(choice: LoadoutChoiceInput): void {
     if (!this.isUnlocked(`blade:${choice.blade}`))
-      throw new Error(`Ostrze nieodblokowane: ${choice.blade}.`);
-    this.checkList(choice.weapons, 'weapon', 'broń', this.weaponSlots);
-    this.checkList(choice.powers, 'power', 'moc', this.powerSlots);
+      throw new Error(format(copy.lockedBlade, { id: choice.blade }));
+    this.checkList(choice.weapons, 'weapon', copy.weapon, this.weaponSlots);
+    this.checkList(choice.powers, 'power', copy.power, this.powerSlots);
     const modules: LoadoutChoice['modules'] = {};
     for (const [weaponId, installed] of Object.entries(choice.modules)) {
       const ids = installed.filter((id) => {
@@ -760,20 +763,22 @@ export class MetaManager {
         return module !== undefined && moduleFitsWeapon(module, weaponId);
       });
       if (!choice.weapons.includes(weaponId))
-        throw new Error(
-          `Moduły przypisane do broni spoza ekwipunku: ${weaponId}.`,
-        );
+        throw new Error(format(copy.outside, { weaponId }));
       if (ids.length > this.moduleSlotsPerWeapon)
-        throw new Error(`Limit modułów na broń: ${this.moduleSlotsPerWeapon}.`);
+        throw new Error(
+          format(copy.moduleLimit, { n: this.moduleSlotsPerWeapon }),
+        );
       if (new Set(ids).size !== ids.length)
-        throw new Error(`Powtórzone moduły broni: ${weaponId}.`);
+        throw new Error(format(copy.duplicates, { weaponId }));
       const slots = new Set<string>();
       for (const id of ids) {
         const module = moduleDefinitions.get(id);
         if (!module || !this.isUnlocked(`module:${id}`))
-          throw new Error(`Moduł nieodblokowany lub nieznany: ${id}.`);
+          throw new Error(format(copy.lockedModule, { id }));
         if (slots.has(module.slot))
-          throw new Error(`Slot ${module.slot} jest już zajęty: ${weaponId}.`);
+          throw new Error(
+            format(copy.occupied, { slot: module.slot, weaponId }),
+          );
         slots.add(module.slot);
       }
       modules[weaponId] = ids;
@@ -783,7 +788,7 @@ export class MetaManager {
     );
     for (const id of Object.values(cores))
       if (id && !this.isUnlocked(`core:${id}`))
-        throw new Error(`Rdzeń nieodblokowany: ${id}.`);
+        throw new Error(format(copy.lockedCore, { id }));
     const skins = { ...(choice.skins ?? this.current.loadout.skins) };
     for (const [weapon, id] of Object.entries(skins))
       if (!ownedSkins(this.current, weapon).some((s) => s.id === id))
@@ -819,14 +824,12 @@ export class MetaManager {
     slots: number,
   ): void {
     if (ids.length < 1 || ids.length > slots)
-      throw new Error(
-        `Liczba pozycji (${label}) musi mieścić się w 1..${slots}.`,
-      );
+      throw new Error(format(copy.slots, { label, slots }));
     if (new Set(ids).size !== ids.length)
-      throw new Error(`Powtórzone pozycje (${label}).`);
+      throw new Error(format(copy.duplicateItems, { label }));
     for (const id of ids)
       if (!this.isUnlocked(`${kind}:${id}`))
-        throw new Error(`Nieodblokowane (${label}): ${id}.`);
+        throw new Error(format(copy.lockedItem, { label, id }));
   }
 
   selectThreat(level: number): void {
@@ -835,9 +838,7 @@ export class MetaManager {
       level < 0 ||
       level > this.current.threat.max
     )
-      throw new Error(
-        `Poziom zagrożenia musi mieścić się w 0..${this.current.threat.max}.`,
-      );
+      throw new Error(format(copy.threat, { max: this.current.threat.max }));
     this.current.threat.selected = level;
     this.events?.emit('threat_selected', { level });
   }
@@ -848,23 +849,26 @@ export class MetaManager {
    */
   buyTalent(id: string): void {
     const { tree, node } = findTalentNode(id);
-    if (this.current.talents.includes(id)) throw new Error('Już kupione.');
+    if (this.current.talents.includes(id)) throw new Error(copy.bought);
     if (this.freePoints < node.cost)
-      throw new Error(`Za mało punktów talentów (koszt ${node.cost}).`);
+      throw new Error(format(copy.talentPoints, { cost: node.cost }));
     for (const required of node.requires)
       if (!this.current.talents.includes(required))
-        throw new Error(`Wymagany talent: ${required}.`);
+        throw new Error(format(copy.prerequisite, { required }));
     const threshold = tree.tierThresholds[node.tier - 1] ?? 0;
     if (this.spentInTree(tree.tree) < threshold)
       throw new Error(
-        `Wymagane ${threshold} pkt w drzewku ${tree.name} (próg ${node.tier}).`,
+        format(copy.tier, { threshold, tree: tree.name, tier: node.tier }),
       );
     for (const [requiredTree, points] of Object.entries(
       node.requiresTreePoints ?? {},
     )) {
       if (this.spentInTree(requiredTree as TreeId) < points)
         throw new Error(
-          `Wymagane ${points} pkt w drzewku ${talentTrees.get(requiredTree as TreeId)?.name ?? requiredTree}.`,
+          format(copy.points, {
+            points,
+            tree: talentTrees.get(requiredTree as TreeId)?.name ?? requiredTree,
+          }),
         );
     }
     this.current.talents.push(id);

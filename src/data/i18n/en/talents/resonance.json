@@ -1,0 +1,60 @@
+{
+  "name": "Resonance",
+  "nodes": [
+    {
+      "id": "resonanceSquadCharge",
+      "name": "Shared Circuit",
+      "description": "Ally kills grant 8 energy. Cooldown 1 s."
+    },
+    {
+      "id": "resonanceArcReach",
+      "name": "Long Arc",
+      "description": "Lightning jumps 1 m farther and deals 10% more damage."
+    },
+    {
+      "id": "resonanceRoot",
+      "name": "Resonance Core",
+      "description": "Unlock Resonance style. All powers cost 15% less energy to cast. Upkeep stays the same."
+    },
+    {
+      "id": "resonanceChainSplit",
+      "name": "Lightning: Fork",
+      "description": "Lightning gains one jump, +2 m jump range and +20% damage."
+    },
+    {
+      "id": "resonanceKineticWave",
+      "name": "Push and Shockwave: Kinetic Resonance",
+      "description": "Resonance Push and Shockwave gain +25% wall impact damage and +2 m range."
+    },
+    {
+      "id": "resonanceCapacitor",
+      "name": "Synaptic Capacitor",
+      "description": "Max energy +25, energy regeneration +3/s."
+    },
+    {
+      "id": "resonanceBarrierFocus",
+      "name": "Barrier and Focus: Stabilization",
+      "description": "Barrier and Focus last 1 s longer. Barrier arc expands to 220°."
+    },
+    {
+      "id": "resonanceGrabThrow",
+      "name": "Grip and Throw: Overload",
+      "description": "Mass limit +50 kg, impact damage +30%. Start with 25 extra Credits."
+    },
+    {
+      "id": "resonanceArcConduct",
+      "name": "Storm Conduction",
+      "description": "Electrical hits arc up to 5.5 m for 45% damage and grant +10% damage for 3 s. Cooldown 1.5 s."
+    },
+    {
+      "id": "resonanceFluxReturn",
+      "name": "Phase Reflection",
+      "description": "Damage +12%, max health +15. Deflecting a shot grants 8 energy and removes 20 heat. Cooldown 1 s."
+    },
+    {
+      "id": "resonanceAllyBarrier",
+      "name": "Squad Barrier",
+      "description": "If an ally goes down within 6 m, gain a barrier for 3 s. Cooldown 20 s."
+    }
+  ]
+}
