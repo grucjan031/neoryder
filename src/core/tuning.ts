@@ -36,7 +36,7 @@ export const tuning = {
     sidestepS: 1,
     stuckS: 18,
     progressM: 0.3,
-    timeoutGold: 3,
+    missionLimitS: 900,
     lowHpFraction: 0.4,
     aimTolerance: 0.12,
     evadeS: 0.8,

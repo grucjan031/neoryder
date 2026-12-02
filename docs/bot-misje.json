@@ -1,0 +1,5173 @@
+{
+  "seed": "r24",
+  "difficulty": "normal",
+  "stepS": 0.016666666666666666,
+  "normal": [
+    {
+      "id": "m01-maszty",
+      "success": true,
+      "reason": "",
+      "position": {
+        "x": 315.84793093341824,
+        "y": 0.9198738170598517,
+        "z": 0.005569150072261664
+      },
+      "target": "exit",
+      "time": 101.9,
+      "replay": "",
+      "checksum": 3371309338,
+      "segments": [
+        {
+          "target": "mast-1",
+          "steps": 1190,
+          "combatSteps": 322,
+          "progressSteps": 150,
+          "payloadSteps": {},
+          "start": { "x": 5, "y": 0.92, "z": 0 }
+        },
+        {
+          "target": "cp-po-maszcie-1",
+          "steps": 286,
+          "combatSteps": 152,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 82.14293706419795,
+            "y": 0.9194326139768236,
+            "z": -6.103138991733601
+          }
+        },
+        {
+          "target": "mast-2",
+          "steps": 1423,
+          "combatSteps": 439,
+          "progressSteps": 150,
+          "payloadSteps": {},
+          "start": {
+            "x": 103.466476932168,
+            "y": 0.9198458989267237,
+            "z": -0.1848885342478752
+          }
+        },
+        {
+          "target": "helix",
+          "steps": 144,
+          "combatSteps": 94,
+          "progressSteps": 1,
+          "payloadSteps": {},
+          "start": {
+            "x": 167.88699345793677,
+            "y": 0.920098799681,
+            "z": -0.2799377141489714
+          }
+        },
+        {
+          "target": "cp-po-helixie",
+          "steps": 94,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 174.77577245235443,
+            "y": 0.9205191423534416,
+            "z": 0.5628930851817131
+          }
+        },
+        {
+          "target": "mast-3",
+          "steps": 2062,
+          "combatSteps": 902,
+          "progressSteps": 150,
+          "payloadSteps": {},
+          "start": {
+            "x": 191.56481920182705,
+            "y": 0.9196061129769078,
+            "z": 0.0054504103027284145
+          }
+        },
+        {
+          "target": "cp-ewakuacja",
+          "steps": 498,
+          "combatSteps": 408,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 272.6319592115469,
+            "y": 1.6977249905467033,
+            "z": -2.9484886080026627
+          }
+        },
+        {
+          "target": "exit",
+          "steps": 417,
+          "combatSteps": 338,
+          "progressSteps": 120,
+          "payloadSteps": {},
+          "start": {
+            "x": 292.3572823256254,
+            "y": 0.9197847096656915,
+            "z": 0.2890729084610939
+          }
+        }
+      ]
+    },
+    {
+      "id": "m02-punkt-kontrolny",
+      "success": true,
+      "reason": "",
+      "position": {
+        "x": 7.9301018714675,
+        "y": 0.9200998974774848,
+        "z": 0.0005596993238725645
+      },
+      "target": "exit",
+      "time": 68.23333333333333,
+      "replay": "",
+      "checksum": 3048311758,
+      "segments": [
+        {
+          "target": "cp-bocznica",
+          "steps": 567,
+          "combatSteps": 234,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": { "x": 215, "y": 0.92, "z": 0 }
+        },
+        {
+          "target": "cp-plac",
+          "steps": 672,
+          "combatSteps": 349,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 166.03103073243983,
+            "y": 0.920099947223207,
+            "z": -0.5016153305768967
+          }
+        },
+        {
+          "target": "cell-1",
+          "steps": 668,
+          "combatSteps": 443,
+          "progressSteps": 120,
+          "payloadSteps": {},
+          "start": {
+            "x": 125.98138649389148,
+            "y": 0.9204597335483413,
+            "z": 0.5622681155800819
+          }
+        },
+        {
+          "target": "cell-2",
+          "steps": 486,
+          "combatSteps": 246,
+          "progressSteps": 120,
+          "payloadSteps": {},
+          "start": {
+            "x": 116.14865875243912,
+            "y": 0.9198497542674886,
+            "z": -7.324450693042891
+          }
+        },
+        {
+          "target": "cp-zbiorka",
+          "steps": 181,
+          "combatSteps": 180,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 93.84947129471834,
+            "y": 0.9199837876294623,
+            "z": 7.2696347236833905
+          }
+        },
+        {
+          "target": "cell-3",
+          "steps": 843,
+          "combatSteps": 507,
+          "progressSteps": 120,
+          "payloadSteps": {},
+          "start": {
+            "x": 76.53884203732014,
+            "y": 0.9198336124209163,
+            "z": 0.1985519863665104
+          }
+        },
+        {
+          "target": "executor",
+          "steps": 341,
+          "combatSteps": 160,
+          "progressSteps": 1,
+          "payloadSteps": {},
+          "start": {
+            "x": 61.030677897737945,
+            "y": 0.919573350045539,
+            "z": -7.365795270532942
+          }
+        },
+        {
+          "target": "cp-ewakuacja",
+          "steps": 120,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 47.742408875912986,
+            "y": 0.9200982673937688,
+            "z": 0.14951799640792274
+          }
+        },
+        {
+          "target": "exit",
+          "steps": 216,
+          "combatSteps": 78,
+          "progressSteps": 120,
+          "payloadSteps": {},
+          "start": {
+            "x": 26.51275770366192,
+            "y": 0.9198167832000763,
+            "z": 0.0034513482823967934
+          }
+        }
+      ]
+    },
+    {
+      "id": "m03-list-przewozowy",
+      "success": true,
+      "reason": "",
+      "position": {
+        "x": 244.09231507393025,
+        "y": 0.9200214131196844,
+        "z": -12.735925674457457
+      },
+      "target": "exit",
+      "time": 194.21666666666667,
+      "replay": "",
+      "checksum": 3726815993,
+      "segments": [
+        {
+          "target": "cp-plac-celny",
+          "steps": 715,
+          "combatSteps": 245,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": { "x": 5, "y": 0.92, "z": 0 }
+        },
+        {
+          "target": "cp-przedpole",
+          "steps": 2641,
+          "combatSteps": 1654,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 87.43474481999874,
+            "y": 0.9197429066334735,
+            "z": 0.19201072305440903
+          }
+        },
+        {
+          "target": "cp-magazyn",
+          "steps": 963,
+          "combatSteps": 727,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 136.10478620789945,
+            "y": 0.9195560423468123,
+            "z": 0.5808166414499283
+          }
+        },
+        {
+          "target": "terminal",
+          "steps": 6633,
+          "combatSteps": 1905,
+          "progressSteps": 5400,
+          "payloadSteps": {},
+          "start": {
+            "x": 180.31433177739382,
+            "y": 0.9198621680770884,
+            "z": 0.4463352859020233
+          }
+        },
+        {
+          "target": "cp-dok",
+          "steps": 372,
+          "combatSteps": 179,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 200.9219464702628,
+            "y": 0.9199535680745612,
+            "z": -0.4115234225358222
+          }
+        },
+        {
+          "target": "exit",
+          "steps": 329,
+          "combatSteps": 182,
+          "progressSteps": 120,
+          "payloadSteps": {},
+          "start": {
+            "x": 230.45711305737495,
+            "y": 0.9196053451159969,
+            "z": -0.36964965611696243
+          }
+        }
+      ]
+    },
+    {
+      "id": "m04-ladunek-klasy-k",
+      "success": true,
+      "reason": "",
+      "position": {
+        "x": 249.11549437698392,
+        "y": 0.919939024541236,
+        "z": 4.006563663483718
+      },
+      "target": "exit",
+      "time": 488.1166666666667,
+      "replay": "",
+      "checksum": 1133699084,
+      "segments": [
+        {
+          "target": "barricade",
+          "steps": 744,
+          "combatSteps": 241,
+          "progressSteps": 120,
+          "payloadSteps": {
+            "waitingPlayer": 40,
+            "moving": 479,
+            "contested": 180,
+            "holding": 45
+          },
+          "start": { "x": 12, "y": 0.92, "z": 4 }
+        },
+        {
+          "target": "laser",
+          "steps": 2343,
+          "combatSteps": 175,
+          "progressSteps": 120,
+          "payloadSteps": {
+            "moving": 302,
+            "waitingPlayer": 1065,
+            "contested": 976
+          },
+          "start": {
+            "x": 43.21574030435746,
+            "y": 0.9199276400540839,
+            "z": 4.650975227397673
+          }
+        },
+        {
+          "target": "switch-1",
+          "steps": 1091,
+          "combatSteps": 213,
+          "progressSteps": 120,
+          "payloadSteps": {
+            "waitingPlayer": 402,
+            "contested": 185,
+            "moving": 417,
+            "holding": 87
+          },
+          "start": {
+            "x": 66.6715352947358,
+            "y": 0.919941233638383,
+            "z": 3.9692784151884553
+          }
+        },
+        {
+          "target": "cp-za-rogatka",
+          "steps": 245,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": { "moving": 181, "waitingPlayer": 64 },
+          "start": {
+            "x": 85.03076176879912,
+            "y": 0.9200060201619635,
+            "z": -4.37217084876832
+          }
+        },
+        {
+          "target": "carts",
+          "steps": 20766,
+          "combatSteps": 484,
+          "progressSteps": 120,
+          "payloadSteps": {
+            "moving": 309,
+            "waitingPlayer": 10731,
+            "contested": 9726
+          },
+          "start": {
+            "x": 99.41189953684807,
+            "y": 1.285860888659954,
+            "z": 3.9639565348625183
+          }
+        },
+        {
+          "target": "switch-2",
+          "steps": 993,
+          "combatSteps": 44,
+          "progressSteps": 120,
+          "payloadSteps": {
+            "waitingPlayer": 328,
+            "moving": 503,
+            "holding": 162
+          },
+          "start": {
+            "x": 122.11010152101517,
+            "y": 1.2543812692165375,
+            "z": 2.8522768169641495
+          }
+        },
+        {
+          "target": "cp-przed-rozjazdem",
+          "steps": 252,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": { "moving": 185, "waitingPlayer": 67 },
+          "start": {
+            "x": 143.0308380702603,
+            "y": 0.9196148260380141,
+            "z": -4.4025850459044875
+          }
+        },
+        {
+          "target": "executor",
+          "steps": 958,
+          "combatSteps": 636,
+          "progressSteps": 1,
+          "payloadSteps": {
+            "waitingPlayer": 248,
+            "moving": 291,
+            "contested": 419
+          },
+          "start": {
+            "x": 159.5553820580244,
+            "y": 2.252953339368105,
+            "z": 3.9361750911921263
+          }
+        },
+        {
+          "target": "cp-tunel",
+          "steps": 1182,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": { "moving": 746, "waitingPlayer": 435, "holding": 1 },
+          "start": {
+            "x": 164.78101193532348,
+            "y": 1.8703696355223656,
+            "z": 7.020945623517036
+          }
+        },
+        {
+          "target": "payload",
+          "steps": 549,
+          "combatSteps": 0,
+          "progressSteps": 1,
+          "payloadSteps": { "waitingPlayer": 58, "moving": 491 },
+          "start": {
+            "x": 223.48127608001232,
+            "y": 1.4733977913856506,
+            "z": 3.7572500573587604
+          }
+        },
+        {
+          "target": "exit",
+          "steps": 164,
+          "combatSteps": 0,
+          "progressSteps": 120,
+          "payloadSteps": { "arrived": 164 },
+          "start": {
+            "x": 239.38880611211061,
+            "y": 0.919845899734355,
+            "z": 3.5001107997231884
+          }
+        }
+      ]
+    },
+    {
+      "id": "m05-adiutant",
+      "success": true,
+      "reason": "",
+      "position": {
+        "x": 248.18286134743786,
+        "y": 0.9194640351270209,
+        "z": -7.169170986872075
+      },
+      "target": "exit",
+      "time": 50.38333333333333,
+      "replay": "",
+      "checksum": 1352007532,
+      "segments": [
+        {
+          "target": "estakada",
+          "steps": 757,
+          "combatSteps": 287,
+          "progressSteps": 1,
+          "payloadSteps": {},
+          "start": { "x": 5, "y": 0.92, "z": 0 }
+        },
+        {
+          "target": "suwnice",
+          "steps": 1186,
+          "combatSteps": 952,
+          "progressSteps": 1,
+          "payloadSteps": {},
+          "start": {
+            "x": 90.1538133174181,
+            "y": 0.9200904613171588,
+            "z": -0.12783880438655615
+          }
+        },
+        {
+          "target": "ladowisko",
+          "steps": 173,
+          "combatSteps": 38,
+          "progressSteps": 1,
+          "payloadSteps": {},
+          "start": {
+            "x": 178.27036835998297,
+            "y": 0.9199999967531767,
+            "z": -0.9767861142754555
+          }
+        },
+        {
+          "target": "karta",
+          "steps": 732,
+          "combatSteps": 419,
+          "progressSteps": 1,
+          "payloadSteps": {},
+          "start": {
+            "x": 204.0440041422844,
+            "y": 0.9297276912257075,
+            "z": 0.018922305665910244
+          }
+        },
+        {
+          "target": "exit",
+          "steps": 175,
+          "combatSteps": 0,
+          "progressSteps": 120,
+          "payloadSteps": {},
+          "start": {
+            "x": 240.256469590473,
+            "y": 0.8873585520123015,
+            "z": 0.8817635923624039
+          }
+        }
+      ]
+    },
+    {
+      "id": "m06-odlewnia",
+      "success": true,
+      "reason": "",
+      "position": {
+        "x": 215.91110229491238,
+        "y": 0.9200030399297248,
+        "z": -11.696613111539733
+      },
+      "target": "exit",
+      "time": 108.98333333333333,
+      "replay": "",
+      "checksum": 3630040135,
+      "segments": [
+        {
+          "target": "cp-piece",
+          "steps": 544,
+          "combatSteps": 267,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": { "x": 5, "y": 0.92, "z": 0 }
+        },
+        {
+          "target": "cp-formowanie",
+          "steps": 798,
+          "combatSteps": 354,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 40.02730856835842,
+            "y": 0.9232230545021594,
+            "z": -0.5059352219104767
+          }
+        },
+        {
+          "target": "cp-przedpokoj",
+          "steps": 2047,
+          "combatSteps": 901,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 88.32199314795434,
+            "y": 0.9197401316996547,
+            "z": -0.47571565210819244
+          }
+        },
+        {
+          "target": "cp-przed-arena",
+          "steps": 1139,
+          "combatSteps": 708,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 139.78047110140324,
+            "y": 2.28006025403738,
+            "z": 0.5323444567620754
+          }
+        },
+        {
+          "target": "brandt",
+          "steps": 1438,
+          "combatSteps": 1035,
+          "progressSteps": 1,
+          "payloadSteps": {},
+          "start": {
+            "x": 166.55833333730698,
+            "y": 0.9198408556912909,
+            "z": 0.24999757909193931
+          }
+        },
+        {
+          "target": "cp-po-brandcie",
+          "steps": 87,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 189.04496374726295,
+            "y": 0.9197490570877562,
+            "z": -1.4604490995407104
+          }
+        },
+        {
+          "target": "server",
+          "steps": 292,
+          "combatSteps": 0,
+          "progressSteps": 180,
+          "payloadSteps": {},
+          "start": {
+            "x": 203.4393769800663,
+            "y": 0.9190087860260974,
+            "z": -0.07126887701451778
+          }
+        },
+        {
+          "target": "exit",
+          "steps": 194,
+          "combatSteps": 0,
+          "progressSteps": 120,
+          "payloadSteps": {},
+          "start": {
+            "x": 224.27078243767716,
+            "y": 0.9199998808035161,
+            "z": -7.165737152099609
+          }
+        }
+      ]
+    },
+    {
+      "id": "m07-nocny-dyzur",
+      "success": true,
+      "reason": "",
+      "position": {
+        "x": 326.2109423835809,
+        "y": 0.9199296504812082,
+        "z": -0.01415394626383204
+      },
+      "target": "exit",
+      "time": 212.79999999999998,
+      "replay": "",
+      "checksum": 369835062,
+      "segments": [
+        {
+          "target": "cp-ulica",
+          "steps": 96,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": { "x": 5, "y": 0.92, "z": 0 }
+        },
+        {
+          "target": "cp-kuchnia",
+          "steps": 155,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 21.532303735613823,
+            "y": 0.9200952325481921,
+            "z": 0.00011735434964066371
+          }
+        },
+        {
+          "target": "krata",
+          "steps": 181,
+          "combatSteps": 0,
+          "progressSteps": 90,
+          "payloadSteps": {},
+          "start": {
+            "x": 49.436684757471085,
+            "y": 0.9200975710627972,
+            "z": -0.00013049160043010488
+          }
+        },
+        {
+          "target": "cp-pomost",
+          "steps": 48,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 63.3677747170932,
+            "y": 0.9196147009788547,
+            "z": 0.03849774215495927
+          }
+        },
+        {
+          "target": "cp-hala",
+          "steps": 340,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 71.40337739884853,
+            "y": 0.9199945932487026,
+            "z": 0.0009253796524717472
+          }
+        },
+        {
+          "target": "cp-magazyn",
+          "steps": 1138,
+          "combatSteps": 335,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 121.40618691593409,
+            "y": 0.9196524230937939,
+            "z": -0.00031237065559253097
+          }
+        },
+        {
+          "target": "kapsula",
+          "steps": 491,
+          "combatSteps": 121,
+          "progressSteps": 1,
+          "payloadSteps": {},
+          "start": {
+            "x": 176.46045773196965,
+            "y": 0.9199485910867224,
+            "z": 0.33506061136722565
+          }
+        },
+        {
+          "target": "cp-serwerownia",
+          "steps": 125,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 198.1224428792484,
+            "y": 0.9195551277371123,
+            "z": -6.616576813161373
+          }
+        },
+        {
+          "target": "serwer",
+          "steps": 742,
+          "combatSteps": 203,
+          "progressSteps": 481,
+          "payloadSteps": {},
+          "start": {
+            "x": 209.55690486729145,
+            "y": 0.9200063889657031,
+            "z": -0.2554175406694412
+          }
+        },
+        {
+          "target": "cp-targ",
+          "steps": 161,
+          "combatSteps": 99,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 243.961982101202,
+            "y": 0.9228746234439313,
+            "z": 3.7861838787794113
+          }
+        },
+        {
+          "target": "cp-winda",
+          "steps": 9096,
+          "combatSteps": 4832,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 253.5362166762352,
+            "y": 0.9204327449551784,
+            "z": 0.08050846494734287
+          }
+        },
+        {
+          "target": "exit",
+          "steps": 195,
+          "combatSteps": 0,
+          "progressSteps": 180,
+          "payloadSteps": {},
+          "start": {
+            "x": 321.5418843626976,
+            "y": 0.9199760390256415,
+            "z": 0.24998576185953425
+          }
+        }
+      ]
+    },
+    {
+      "id": "m08-kwarantanna",
+      "success": true,
+      "reason": "",
+      "position": {
+        "x": 243.83973701306405,
+        "y": 0.9199802277798881,
+        "z": 0.013954706936118555
+      },
+      "target": "exit",
+      "time": 85.78333333333333,
+      "replay": "",
+      "checksum": 1714274682,
+      "segments": [
+        {
+          "target": "cp-skrzydlo-a",
+          "steps": 934,
+          "combatSteps": 613,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": { "x": 5, "y": 0.92, "z": 0 }
+        },
+        {
+          "target": "sluza-a",
+          "steps": 227,
+          "combatSteps": 0,
+          "progressSteps": 120,
+          "payloadSteps": {},
+          "start": {
+            "x": 43.104004479944706,
+            "y": 0.9195492809449206,
+            "z": -0.5095884799957275
+          }
+        },
+        {
+          "target": "grupa-a",
+          "steps": 102,
+          "combatSteps": 0,
+          "progressSteps": 1,
+          "payloadSteps": {},
+          "start": {
+            "x": 62.216346690663784,
+            "y": 0.9199951721166144,
+            "z": -0.0036906711765141154
+          }
+        },
+        {
+          "target": "cp-skrzydlo-b",
+          "steps": 772,
+          "combatSteps": 449,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 79.60103510320187,
+            "y": 0.9197568913732539,
+            "z": 0.00011582436400203733
+          }
+        },
+        {
+          "target": "sluza-b",
+          "steps": 231,
+          "combatSteps": 0,
+          "progressSteps": 120,
+          "payloadSteps": {},
+          "start": {
+            "x": 103.18577944487333,
+            "y": 0.919530380750075,
+            "z": 0.47951672971248627
+          }
+        },
+        {
+          "target": "grupa-b",
+          "steps": 104,
+          "combatSteps": 0,
+          "progressSteps": 1,
+          "payloadSteps": {},
+          "start": {
+            "x": 122.14616394045267,
+            "y": 0.9200527084758505,
+            "z": 0.0040157567714614465
+          }
+        },
+        {
+          "target": "cp-dziedziniec",
+          "steps": 289,
+          "combatSteps": 142,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 139.6626119017601,
+            "y": 0.9192313385938178,
+            "z": -0.00015634270312148146
+          }
+        },
+        {
+          "target": "sluza-c",
+          "steps": 393,
+          "combatSteps": 273,
+          "progressSteps": 120,
+          "payloadSteps": {},
+          "start": {
+            "x": 162.42026752233505,
+            "y": 1.788461096584797,
+            "z": -0.1460636928677559
+          }
+        },
+        {
+          "target": "grupa-c",
+          "steps": 123,
+          "combatSteps": 0,
+          "progressSteps": 1,
+          "payloadSteps": {},
+          "start": {
+            "x": 181.95523081377638,
+            "y": 0.9198528958295356,
+            "z": -0.13670679926872253
+          }
+        },
+        {
+          "target": "cp-winda",
+          "steps": 77,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 199.5060704499483,
+            "y": 0.9195994308029185,
+            "z": -0.01017101138131693
+          }
+        },
+        {
+          "target": "ewakuacja",
+          "steps": 1633,
+          "combatSteps": 426,
+          "progressSteps": 1500,
+          "payloadSteps": {},
+          "start": {
+            "x": 213.43510335683823,
+            "y": 0.9200997348525561,
+            "z": -0.00007447805546689779
+          }
+        },
+        {
+          "target": "exit",
+          "steps": 262,
+          "combatSteps": 79,
+          "progressSteps": 120,
+          "payloadSteps": {},
+          "start": {
+            "x": 221.80488595069338,
+            "y": 0.920099364426278,
+            "z": -0.2247009486665661
+          }
+        }
+      ]
+    },
+    {
+      "id": "m09-brat",
+      "success": true,
+      "reason": "",
+      "position": {
+        "x": 237.82951559931098,
+        "y": 0.9197378613753244,
+        "z": 0.05730898497859016
+      },
+      "target": "exit",
+      "time": 277.3333333333333,
+      "replay": "",
+      "checksum": 1102607715,
+      "segments": [
+        {
+          "target": "cp-kontrola",
+          "steps": 495,
+          "combatSteps": 102,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": { "x": 5, "y": 0.92, "z": 0 }
+        },
+        {
+          "target": "cp-pokaz",
+          "steps": 1416,
+          "combatSteps": 640,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 52.229440085589886,
+            "y": 0.9200141755791265,
+            "z": 0.5442570298910141
+          }
+        },
+        {
+          "target": "cp-przed-tymonem",
+          "steps": 941,
+          "combatSteps": 305,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 100.24700216378551,
+            "y": 0.9197226596807013,
+            "z": -0.4884873777627945
+          }
+        },
+        {
+          "target": "tymon",
+          "steps": 799,
+          "combatSteps": 677,
+          "progressSteps": 1,
+          "payloadSteps": {},
+          "start": {
+            "x": 136.2499785761065,
+            "y": 0.9335766043514013,
+            "z": -0.46085304021835327
+          }
+        },
+        {
+          "target": "opaska",
+          "steps": 145,
+          "combatSteps": 145,
+          "progressSteps": 90,
+          "payloadSteps": {},
+          "start": {
+            "x": 142.14711676817387,
+            "y": 0.9199007136558066,
+            "z": 14.283751957118511
+          }
+        },
+        {
+          "target": "cp-rampa",
+          "steps": 604,
+          "combatSteps": 604,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 145.60579577278622,
+            "y": 0.9198213482886786,
+            "z": 5.409878664844655
+          }
+        },
+        {
+          "target": "brama",
+          "steps": 11945,
+          "combatSteps": 10400,
+          "progressSteps": 3600,
+          "payloadSteps": {},
+          "start": {
+            "x": 197.5300923511386,
+            "y": 0.9212709130952135,
+            "z": 0.16988986637443304
+          }
+        },
+        {
+          "target": "exit",
+          "steps": 295,
+          "combatSteps": 295,
+          "progressSteps": 120,
+          "payloadSteps": {},
+          "start": {
+            "x": 216.25613124249503,
+            "y": 0.9196137135586469,
+            "z": 0.8731531798839569
+          }
+        }
+      ]
+    },
+    {
+      "id": "m10-archiwum",
+      "success": true,
+      "reason": "",
+      "position": {
+        "x": 243.892333984375,
+        "y": 0.919889602882904,
+        "z": 0.23705665314628277
+      },
+      "target": "exit",
+      "time": 80.81666666666666,
+      "replay": "",
+      "checksum": 223889283,
+      "segments": [
+        {
+          "target": "cp-pasaz",
+          "steps": 140,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": { "x": 5, "y": 0.92, "z": 0 }
+        },
+        {
+          "target": "cp-wieza",
+          "steps": 633,
+          "combatSteps": 224,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 29.458482772111893,
+            "y": 0.919860376539873,
+            "z": -0.0008197657880373299
+          }
+        },
+        {
+          "target": "sluza",
+          "steps": 801,
+          "combatSteps": 323,
+          "progressSteps": 120,
+          "payloadSteps": {},
+          "start": {
+            "x": 113.4273372143507,
+            "y": 4.921711303642951,
+            "z": -0.007490627001971006
+          }
+        },
+        {
+          "target": "cp-archiwum",
+          "steps": 70,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 150.01394653319676,
+            "y": 4.920099828879756,
+            "z": -0.3778380561672634
+          }
+        },
+        {
+          "target": "transfer",
+          "steps": 1988,
+          "combatSteps": 854,
+          "progressSteps": 1800,
+          "payloadSteps": {},
+          "start": {
+            "x": 159.48387730121613,
+            "y": 4.919796849106206,
+            "z": -0.0224887914955616
+          }
+        },
+        {
+          "target": "rdzen",
+          "steps": 527,
+          "combatSteps": 0,
+          "progressSteps": 180,
+          "payloadSteps": {},
+          "start": {
+            "x": 178.1946257538265,
+            "y": 4.919736984775227,
+            "z": 0.022610332816839218
+          }
+        },
+        {
+          "target": "cp-szyb",
+          "steps": 295,
+          "combatSteps": 159,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 182.14351844787598,
+            "y": 6.454543683677912,
+            "z": 0.15451736748218536
+          }
+        },
+        {
+          "target": "exit",
+          "steps": 395,
+          "combatSteps": 314,
+          "progressSteps": 180,
+          "payloadSteps": {},
+          "start": {
+            "x": 221.45875671505928,
+            "y": 0.9198983385940664,
+            "z": 0.020134817343205214
+          }
+        }
+      ]
+    },
+    {
+      "id": "m11-nadajnik",
+      "success": true,
+      "reason": "",
+      "position": {
+        "x": 198.9373931885032,
+        "y": 0.9200999570821295,
+        "z": 0.0005721970807939714
+      },
+      "target": "zejscie-kanal",
+      "time": 258.96666666666664,
+      "replay": "",
+      "checksum": 662643780,
+      "segments": [
+        {
+          "target": "cp-przed-masztem",
+          "steps": 1249,
+          "combatSteps": 653,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": { "x": 3, "y": 0.92, "z": 0 }
+        },
+        {
+          "target": "transmisja",
+          "steps": 12906,
+          "combatSteps": 2256,
+          "progressSteps": 12600,
+          "payloadSteps": {},
+          "start": {
+            "x": 93.41170492768288,
+            "y": 0.9211894879117608,
+            "z": -0.00696339039131999
+          }
+        },
+        {
+          "target": "cp-przed-placem",
+          "steps": 1084,
+          "combatSteps": 654,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 119.88267514619338,
+            "y": 1.2200999454798875,
+            "z": 0.00028382919845171273
+          }
+        },
+        {
+          "target": "zejscie-kanal",
+          "steps": 299,
+          "combatSteps": 0,
+          "progressSteps": 120,
+          "payloadSteps": {},
+          "start": {
+            "x": 173.47448502480984,
+            "y": 0.9200169278119574,
+            "z": 0.25000158668305517
+          }
+        }
+      ]
+    },
+    {
+      "id": "m12-sluza",
+      "success": true,
+      "reason": "",
+      "position": {
+        "x": 240.11205621035288,
+        "y": 0.9197223616574774,
+        "z": 0.000279236268967864
+      },
+      "target": "exit",
+      "time": 81.5,
+      "replay": "",
+      "checksum": 3892795871,
+      "segments": [
+        {
+          "target": "filtr-lewy",
+          "steps": 678,
+          "combatSteps": 388,
+          "progressSteps": 120,
+          "payloadSteps": {},
+          "start": { "x": 3, "y": 0.92, "z": -1 }
+        },
+        {
+          "target": "filtr-drugi",
+          "steps": 326,
+          "combatSteps": 0,
+          "progressSteps": 120,
+          "payloadSteps": {},
+          "start": {
+            "x": 31.886824449364212,
+            "y": 0.9200952761239023,
+            "z": -5.926697274337698
+          }
+        },
+        {
+          "target": "cp-start",
+          "steps": 615,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 48.94226073733669,
+            "y": 0.9197529388329713,
+            "z": -6.006734847409622
+          }
+        },
+        {
+          "target": "cp-przed-a",
+          "steps": 453,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 3.5037359297275543,
+            "y": 0.9177942110036383,
+            "z": -1.0003212429728592
+          }
+        },
+        {
+          "target": "schody-komora-a",
+          "steps": 26,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 65.46724469214678,
+            "y": 0.9188385588786332,
+            "z": -0.9994081172480946
+          }
+        },
+        {
+          "target": "grodz-1",
+          "steps": 525,
+          "combatSteps": 192,
+          "progressSteps": 120,
+          "payloadSteps": {},
+          "start": {
+            "x": 67.62740430235863,
+            "y": 0.9200438095067511,
+            "z": -2.6694577112793922
+          }
+        },
+        {
+          "target": "cp-po-pierwszej",
+          "steps": 42,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 105.88750457766336,
+            "y": 3.3192311359380255,
+            "z": -2.9999670982360755
+          }
+        },
+        {
+          "target": "osad-0",
+          "steps": 37,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 110.539910197258,
+            "y": 2.7092438973486423,
+            "z": -1.164998173713684
+          }
+        },
+        {
+          "target": "osad-1",
+          "steps": 384,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 115.7684274315834,
+            "y": 1.07871575653553,
+            "z": -0.10417642258107662
+          }
+        },
+        {
+          "target": "cp-przed-b",
+          "steps": 14,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 173.18700959533453,
+            "y": 1.4000999761556159,
+            "z": -0.0005957649991614744
+          }
+        },
+        {
+          "target": "schody-komora-b",
+          "steps": 282,
+          "combatSteps": 242,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 174.59613383561373,
+            "y": 0.9200296571289073,
+            "z": -0.7333006635308266
+          }
+        },
+        {
+          "target": "wejście-kładka",
+          "steps": 350,
+          "combatSteps": 235,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 176.65217167511582,
+            "y": 0.9455174431204796,
+            "z": -5.511202439665794
+          }
+        },
+        {
+          "target": "cp-obudowa",
+          "steps": 56,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 194.41121713072062,
+            "y": 3.3199997750343755,
+            "z": -5.919622782617807
+          }
+        },
+        {
+          "target": "zejście-kładka",
+          "steps": 77,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 194.99824610556243,
+            "y": 3.320737678441219,
+            "z": -0.5140461847186089
+          }
+        },
+        {
+          "target": "grodz-2",
+          "steps": 292,
+          "combatSteps": 0,
+          "progressSteps": 120,
+          "payloadSteps": {},
+          "start": {
+            "x": 195.01805785484612,
+            "y": 3.2939816547368537,
+            "z": 5.497303456068039
+          }
+        },
+        {
+          "target": "grodz-3",
+          "steps": 188,
+          "combatSteps": 0,
+          "progressSteps": 120,
+          "payloadSteps": {},
+          "start": {
+            "x": 221.57834820005792,
+            "y": 4.501764631051628,
+            "z": 5.997613186577496
+          }
+        },
+        {
+          "target": "cp-po-trzeciej",
+          "steps": 51,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 232.12182614489058,
+            "y": 0.9200492931340705,
+            "z": 1.9495054595490604
+          }
+        },
+        {
+          "target": "zamek",
+          "steps": 314,
+          "combatSteps": 0,
+          "progressSteps": 180,
+          "payloadSteps": {},
+          "start": {
+            "x": 233.71188506484032,
+            "y": 0.9200985103889252,
+            "z": -0.5311572700738907
+          }
+        },
+        {
+          "target": "exit",
+          "steps": 180,
+          "combatSteps": 0,
+          "progressSteps": 60,
+          "payloadSteps": {},
+          "start": {
+            "x": 256.8176578696814,
+            "y": 0.9200643731091986,
+            "z": -0.007513726595789187
+          }
+        }
+      ]
+    },
+    {
+      "id": "m13-kamerton",
+      "success": true,
+      "reason": "",
+      "position": {
+        "x": 201.24490670441946,
+        "y": 1.159742525574984,
+        "z": -0.023516376983934606
+      },
+      "target": "ewakuacja",
+      "time": 246.81666666666666,
+      "replay": "",
+      "checksum": 3528440918,
+      "segments": [
+        {
+          "target": "cp-przed-wsch",
+          "steps": 1362,
+          "combatSteps": 877,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": { "x": 3, "y": 0.92, "z": 0 }
+        },
+        {
+          "target": "skrzydlo-wsch",
+          "steps": 1426,
+          "combatSteps": 164,
+          "progressSteps": 900,
+          "payloadSteps": {},
+          "start": {
+            "x": 43.30481807887554,
+            "y": 0.9199616400292143,
+            "z": 0.44231827557086945
+          }
+        },
+        {
+          "target": "cp-przed-zach",
+          "steps": 248,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 60.10654830932617,
+            "y": 0.919995777629083,
+            "z": 0.07632054388523102
+          }
+        },
+        {
+          "target": "skrzydlo-zach",
+          "steps": 1621,
+          "combatSteps": 232,
+          "progressSteps": 900,
+          "payloadSteps": {},
+          "start": {
+            "x": 75.22531285881996,
+            "y": 0.9199626764093409,
+            "z": 0.3922531306743622
+          }
+        },
+        {
+          "target": "cp-przed-pln",
+          "steps": 142,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 104.99231720032405,
+            "y": 0.9193144076343742,
+            "z": 4.983183863246893
+          }
+        },
+        {
+          "target": "skrzydlo-pln",
+          "steps": 5497,
+          "combatSteps": 4058,
+          "progressSteps": 900,
+          "payloadSteps": {},
+          "start": {
+            "x": 122.52855062484741,
+            "y": 0.9200872016881476,
+            "z": 0.08143877424299717
+          }
+        },
+        {
+          "target": "cp-przed-hala",
+          "steps": 296,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 139.82309042458746,
+            "y": 0.9192665920418222,
+            "z": -0.047099336981773376
+          }
+        },
+        {
+          "target": "lind",
+          "steps": 3806,
+          "combatSteps": 2663,
+          "progressSteps": 1,
+          "payloadSteps": {},
+          "start": {
+            "x": 155.31717064790428,
+            "y": 0.9200979902598192,
+            "z": -0.3782569169998169
+          }
+        },
+        {
+          "target": "cp-po-walce",
+          "steps": 23,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 181.5734945833683,
+            "y": 0.9199887473951094,
+            "z": 0.0436583049595356
+          }
+        },
+        {
+          "target": "dokumenty",
+          "steps": 224,
+          "combatSteps": 0,
+          "progressSteps": 180,
+          "payloadSteps": {},
+          "start": {
+            "x": 177.44688074290752,
+            "y": 0.9211373194120824,
+            "z": 0.004174681147560477
+          }
+        },
+        {
+          "target": "ewakuacja",
+          "steps": 164,
+          "combatSteps": 0,
+          "progressSteps": 60,
+          "payloadSteps": {},
+          "start": {
+            "x": 181.23779296875,
+            "y": 0.9197088571818313,
+            "z": 1.895675778388977
+          }
+        }
+      ]
+    },
+    {
+      "id": "m14-palacz",
+      "success": true,
+      "reason": "",
+      "position": {
+        "x": 189.27106065353155,
+        "y": 0.9200256226686179,
+        "z": -0.027110741882115263
+      },
+      "target": "zejscie",
+      "time": 104.85,
+      "replay": "",
+      "checksum": 2318856435,
+      "segments": [
+        {
+          "target": "cp-przed-pompami",
+          "steps": 391,
+          "combatSteps": 169,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": { "x": 3, "y": 0.92, "z": 0 }
+        },
+        {
+          "target": "przekaznik-a",
+          "steps": 132,
+          "combatSteps": 0,
+          "progressSteps": 90,
+          "payloadSteps": {},
+          "start": {
+            "x": 38.55984863638878,
+            "y": 0.8913413157497416,
+            "z": 0.013849468901753426
+          }
+        },
+        {
+          "target": "punkt-a",
+          "steps": 1814,
+          "combatSteps": 17,
+          "progressSteps": 1800,
+          "payloadSteps": {},
+          "start": {
+            "x": 46.191384174428435,
+            "y": 0.9199189973805915,
+            "z": 4.092409764210288
+          }
+        },
+        {
+          "target": "cp-przed-nastawnia",
+          "steps": 252,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 54.49188607391719,
+            "y": 0.9196994205703959,
+            "z": 4.217728853295867
+          }
+        },
+        {
+          "target": "cp-przed-wezlem",
+          "steps": 331,
+          "combatSteps": 313,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 94.46472491323948,
+            "y": 0.8884984722171794,
+            "z": 0.06761340610682964
+          }
+        },
+        {
+          "target": "przekaznik-b",
+          "steps": 247,
+          "combatSteps": 247,
+          "progressSteps": 90,
+          "payloadSteps": {},
+          "start": {
+            "x": 126.45479116588831,
+            "y": 0.9199998188996688,
+            "z": 0.11776437610387802
+          }
+        },
+        {
+          "target": "dowodca",
+          "steps": 2574,
+          "combatSteps": 2542,
+          "progressSteps": 1,
+          "payloadSteps": {},
+          "start": {
+            "x": 144.829217047969,
+            "y": 0.9198194798009354,
+            "z": 0.13214637230885273
+          }
+        },
+        {
+          "target": "tablet",
+          "steps": 54,
+          "combatSteps": 0,
+          "progressSteps": 1,
+          "payloadSteps": {},
+          "start": {
+            "x": 160.11595465242863,
+            "y": 2.5683167660608888,
+            "z": 2.8954014275223017
+          }
+        },
+        {
+          "target": "cp-po-walce",
+          "steps": 102,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 161.62501692771912,
+            "y": 0.9212581350002438,
+            "z": -4.172185078263283
+          }
+        },
+        {
+          "target": "zejscie",
+          "steps": 394,
+          "combatSteps": 53,
+          "progressSteps": 60,
+          "payloadSteps": {},
+          "start": {
+            "x": 148.46790853142738,
+            "y": 0.9191961644028197,
+            "z": -0.17921487241983414
+          }
+        }
+      ]
+    },
+    {
+      "id": "m15-kamienna",
+      "success": true,
+      "reason": "",
+      "position": {
+        "x": -14.939942236898105,
+        "y": 6.419944627377845,
+        "z": -11.599543567871024
+      },
+      "target": "szyb",
+      "time": 282.46666666666664,
+      "replay": "",
+      "checksum": 4235196095,
+      "segments": [
+        {
+          "target": "schody-antresoli-0",
+          "steps": 332,
+          "combatSteps": 38,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": { "x": -4, "y": 0.92, "z": -8 }
+        },
+        {
+          "target": "schody-antresoli-1",
+          "steps": 273,
+          "combatSteps": 75,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": -37.719620533287525,
+            "y": 2.1830156967043877,
+            "z": -7.519901457024389
+          }
+        },
+        {
+          "target": "schody-antresoli-3",
+          "steps": 132,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": -37.436179019510746,
+            "y": 0.9198520516511053,
+            "z": -11.35939959436655
+          }
+        },
+        {
+          "target": "antresola",
+          "steps": 4000,
+          "combatSteps": 0,
+          "progressSteps": 4000,
+          "payloadSteps": {},
+          "start": {
+            "x": -27.582482300698757,
+            "y": 6.419976972945733,
+            "z": -11.500422344277467
+          }
+        },
+        {
+          "target": "przejście-0",
+          "steps": 73,
+          "combatSteps": 32,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": -10.156446982613033,
+            "y": 6.419892082660226,
+            "z": -11.748128890991211
+          }
+        },
+        {
+          "target": "przejście-1",
+          "steps": 509,
+          "combatSteps": 371,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": -6.510811187326908,
+            "y": 6.422303196275607,
+            "z": -11.52647363813594
+          }
+        },
+        {
+          "target": "przejście-2",
+          "steps": 28,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": -6.010412425035611,
+            "y": 6.419363962653733,
+            "z": 9.41171819716692
+          }
+        },
+        {
+          "target": "przejście-3",
+          "steps": 286,
+          "combatSteps": 53,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": -5.386286564171314,
+            "y": 6.4197280145890545,
+            "z": 9.382728293538094
+          }
+        },
+        {
+          "target": "przejście-4",
+          "steps": 128,
+          "combatSteps": 89,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 12.034999058349058,
+            "y": 7.909611126407981,
+            "z": 10.583544613793492
+          }
+        },
+        {
+          "target": "lacznosc",
+          "steps": 2111,
+          "combatSteps": 34,
+          "progressSteps": 2100,
+          "payloadSteps": {},
+          "start": {
+            "x": 11.968438354786485,
+            "y": 0.9200983639166225,
+            "z": 14.442393362522125
+          }
+        },
+        {
+          "target": "magazyn",
+          "steps": 3599,
+          "combatSteps": 2033,
+          "progressSteps": 3599,
+          "payloadSteps": {},
+          "start": {
+            "x": 13.941224101114308,
+            "y": 0.9187773690428003,
+            "z": 19.836591541868017
+          }
+        },
+        {
+          "target": "zastawka",
+          "steps": 4321,
+          "combatSteps": 0,
+          "progressSteps": 1,
+          "payloadSteps": {},
+          "start": {
+            "x": 8.369985336037644,
+            "y": 0.9199992105612864,
+            "z": 14.370027749908331
+          }
+        },
+        {
+          "target": "powrót-0",
+          "steps": 51,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 8.370101870481996,
+            "y": 0.9199992189824115,
+            "z": 14.369993172593297
+          }
+        },
+        {
+          "target": "powrót-1",
+          "steps": 51,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 11.485149428248405,
+            "y": 0.9200483841632376,
+            "z": 14.905312987044454
+          }
+        },
+        {
+          "target": "powrót-2",
+          "steps": 449,
+          "combatSteps": 38,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 12.007489959709346,
+            "y": 0.9121987020407687,
+            "z": 10.513482101261616
+          }
+        },
+        {
+          "target": "powrót-3",
+          "steps": 21,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": -37.44847599416971,
+            "y": 0.8988724743758212,
+            "z": 9.99813510934473
+          }
+        },
+        {
+          "target": "powrót-4",
+          "steps": 120,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": -37.9973858477897,
+            "y": 0.9010586721633445,
+            "z": 10.944642826914787
+          }
+        },
+        {
+          "target": "powrót-5",
+          "steps": 154,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": -27.58570158481598,
+            "y": 6.4203206181991845,
+            "z": 11.49996351458367
+          }
+        },
+        {
+          "target": "powrót-6",
+          "steps": 177,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": -6.536937892436981,
+            "y": 6.418828438268974,
+            "z": 11.499983299524501
+          }
+        },
+        {
+          "target": "szyb",
+          "steps": 133,
+          "combatSteps": 0,
+          "progressSteps": 60,
+          "payloadSteps": {},
+          "start": {
+            "x": -5.999811806290381,
+            "y": 6.419001737776853,
+            "z": -11.01244155317545
+          }
+        }
+      ]
+    },
+    {
+      "id": "m16-sala-monitorow",
+      "success": true,
+      "reason": "",
+      "position": {
+        "x": 156.16819787113855,
+        "y": 10.690197106989217,
+        "z": 12.575985141587267
+      },
+      "target": "szyb",
+      "time": 63.833333333333336,
+      "replay": "",
+      "checksum": 282182491,
+      "segments": [
+        {
+          "target": "brama",
+          "steps": 171,
+          "combatSteps": 0,
+          "progressSteps": 30,
+          "payloadSteps": {},
+          "start": { "x": 3, "y": 0.92, "z": 0.5 }
+        },
+        {
+          "target": "cp-przed-hala",
+          "steps": 163,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 29.485100492136553,
+            "y": 0.8929549289678107,
+            "z": 0.7499999406098755
+          }
+        },
+        {
+          "target": "wlaz",
+          "steps": 459,
+          "combatSteps": 118,
+          "progressSteps": 90,
+          "payloadSteps": {},
+          "start": {
+            "x": 53.645632684230804,
+            "y": 0.8976156545613776,
+            "z": 0.7500029738117746
+          }
+        },
+        {
+          "target": "cp-przed-korytarzem",
+          "steps": 350,
+          "combatSteps": 53,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 81.61045817191214,
+            "y": 0.9200497103665839,
+            "z": -2.428541135487677
+          }
+        },
+        {
+          "target": "korytarz",
+          "steps": 280,
+          "combatSteps": 36,
+          "progressSteps": 1,
+          "payloadSteps": {},
+          "start": {
+            "x": 94.51903891935945,
+            "y": 10.999972926620103,
+            "z": 1.99407958984375
+          }
+        },
+        {
+          "target": "cp-przed-sala",
+          "steps": 254,
+          "combatSteps": 36,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 129.3127583861351,
+            "y": 10.983497483823157,
+            "z": 1.7499990725703185
+          }
+        },
+        {
+          "target": "sala",
+          "steps": 100,
+          "combatSteps": 0,
+          "progressSteps": 1,
+          "payloadSteps": {},
+          "start": {
+            "x": 152.211925432086,
+            "y": 10.999962715599395,
+            "z": 0.42808616161346436
+          }
+        },
+        {
+          "target": "cp-marta",
+          "steps": 62,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 154.54692218013224,
+            "y": 10.999693731013394,
+            "z": 0.20050135056953877
+          }
+        },
+        {
+          "target": "pobieranie",
+          "steps": 1593,
+          "combatSteps": 0,
+          "progressSteps": 1500,
+          "payloadSteps": {},
+          "start": {
+            "x": 159.46879379451275,
+            "y": 10.300197290423966,
+            "z": 0.24982153211021796
+          }
+        },
+        {
+          "target": "szyb",
+          "steps": 398,
+          "combatSteps": 0,
+          "progressSteps": 60,
+          "payloadSteps": {},
+          "start": {
+            "x": 162.23661804286482,
+            "y": 9.950203551139566,
+            "z": 2.306795597076416
+          }
+        }
+      ]
+    },
+    {
+      "id": "m17-przerwa-w-dostawie",
+      "success": true,
+      "reason": "",
+      "position": {
+        "x": -7.216452771644981,
+        "y": 1.1300999166851398,
+        "z": -0.08386850777549171
+      },
+      "target": "szyb",
+      "time": 94.33333333333333,
+      "replay": "",
+      "checksum": 473848543,
+      "segments": [
+        {
+          "target": "huty",
+          "steps": 1628,
+          "combatSteps": 644,
+          "progressSteps": 154,
+          "payloadSteps": {},
+          "start": { "x": 0, "y": 0.92, "z": 3 }
+        },
+        {
+          "target": "szyna-1",
+          "steps": 508,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 57.30252456665039,
+            "y": 1.5199532342885504,
+            "z": 0.04761915302491104
+          }
+        },
+        {
+          "target": "bulwar",
+          "steps": 1218,
+          "combatSteps": 773,
+          "progressSteps": 150,
+          "payloadSteps": {},
+          "start": {
+            "x": 0.4890201464295387,
+            "y": 0.9199639017460868,
+            "z": 2.8626114055514336
+          }
+        },
+        {
+          "target": "szyna-2",
+          "steps": 561,
+          "combatSteps": 141,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": -0.11095361190356101,
+            "y": 4.1598495079015265,
+            "z": -55.09097295360045
+          }
+        },
+        {
+          "target": "tama",
+          "steps": 1251,
+          "combatSteps": 487,
+          "progressSteps": 150,
+          "payloadSteps": {},
+          "start": {
+            "x": 0.013281741179525852,
+            "y": 0.9200631400381099,
+            "z": 2.496532678604126
+          }
+        },
+        {
+          "target": "szyna-3",
+          "steps": 379,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 0.011659325455681824,
+            "y": -1.8400666247980553,
+            "z": 57.20210641311386
+          }
+        },
+        {
+          "target": "szyb",
+          "steps": 115,
+          "combatSteps": 0,
+          "progressSteps": 60,
+          "payloadSteps": {},
+          "start": {
+            "x": -0.044000293128192425,
+            "y": 0.9193289113973151,
+            "z": 3.5341849625110626
+          }
+        }
+      ]
+    },
+    {
+      "id": "m18-strojenie",
+      "success": true,
+      "reason": "",
+      "position": {
+        "x": 185.90847778320312,
+        "y": -1.479900216218084,
+        "z": -0.3254901554848004
+      },
+      "target": "winda",
+      "time": 51.38333333333333,
+      "replay": "",
+      "checksum": 2912873101,
+      "segments": [
+        {
+          "target": "cp-przed-targiem",
+          "steps": 266,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": { "x": 0, "y": -5.08, "z": 0 }
+        },
+        {
+          "target": "targ",
+          "steps": 56,
+          "combatSteps": 0,
+          "progressSteps": 1,
+          "payloadSteps": {},
+          "start": {
+            "x": 40.25631113280542,
+            "y": 0.9199719523749081,
+            "z": -1.9532528519630432
+          }
+        },
+        {
+          "target": "cp-przed-wezlem",
+          "steps": 670,
+          "combatSteps": 256,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 44.18629886955023,
+            "y": 0.917636675927497,
+            "z": -0.8407773524522781
+          }
+        },
+        {
+          "target": "wezel",
+          "steps": 932,
+          "combatSteps": 787,
+          "progressSteps": 1,
+          "payloadSteps": {},
+          "start": {
+            "x": 87.98448079824448,
+            "y": 0.9199871111195534,
+            "z": -2.7498582566950063
+          }
+        },
+        {
+          "target": "podejście-0",
+          "steps": 54,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 117.78941345214844,
+            "y": 0.9199841106601525,
+            "z": -0.03908102214336395
+          }
+        },
+        {
+          "target": "podejście-1",
+          "steps": 16,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 117.89167716354132,
+            "y": 0.9199705898063257,
+            "z": 3.8822068125009537
+          }
+        },
+        {
+          "target": "podejście-2",
+          "steps": 40,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 119.37607038021088,
+            "y": 0.9195798879300128,
+            "z": 4.36654750443995
+          }
+        },
+        {
+          "target": "cp-przed-placem",
+          "steps": 164,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 119.80592043697834,
+            "y": 0.9199989889166318,
+            "z": 0.41011592745780945
+          }
+        },
+        {
+          "target": "tymon",
+          "steps": 75,
+          "combatSteps": 68,
+          "progressSteps": 1,
+          "payloadSteps": {},
+          "start": {
+            "x": 145.06159871816635,
+            "y": 1.2117754518985748,
+            "z": 0.2499591898158542
+          }
+        },
+        {
+          "target": "przekaznik",
+          "steps": 76,
+          "combatSteps": 76,
+          "progressSteps": 1,
+          "payloadSteps": {},
+          "start": {
+            "x": 142.5843009352684,
+            "y": 2.6043885722756386,
+            "z": 1.1099164485931396
+          }
+        },
+        {
+          "target": "winda",
+          "steps": 734,
+          "combatSteps": 254,
+          "progressSteps": 60,
+          "payloadSteps": {},
+          "start": {
+            "x": 151.85956758260727,
+            "y": 0.9199997669784352,
+            "z": 1.0001986511051655
+          }
+        }
+      ]
+    },
+    {
+      "id": "m19-pion",
+      "success": true,
+      "reason": "",
+      "position": {
+        "x": 102.51955413818366,
+        "y": 130.90457998046622,
+        "z": -0.000005887547104072877
+      },
+      "target": "wejscie",
+      "time": 211.63333333333333,
+      "replay": "",
+      "checksum": 1605077418,
+      "segments": [
+        {
+          "target": "kod-1",
+          "steps": 133,
+          "combatSteps": 0,
+          "progressSteps": 90,
+          "payloadSteps": {},
+          "start": { "x": -13, "y": 0.92, "z": 0 }
+        },
+        {
+          "target": "jazda-1",
+          "steps": 3600,
+          "combatSteps": 150,
+          "progressSteps": 1,
+          "payloadSteps": {},
+          "start": {
+            "x": -4.114119529724121,
+            "y": 0.921,
+            "z": -0.00003323967393953353
+          }
+        },
+        {
+          "target": "kod-2",
+          "steps": 331,
+          "combatSteps": 0,
+          "progressSteps": 90,
+          "payloadSteps": {},
+          "start": {
+            "x": 0.12088826298713684,
+            "y": 40.921,
+            "z": -0.09656600654125214
+          }
+        },
+        {
+          "target": "jazda-2",
+          "steps": 3300,
+          "combatSteps": 463,
+          "progressSteps": 1,
+          "payloadSteps": {},
+          "start": {
+            "x": 30.90399169921875,
+            "y": 40.921,
+            "z": -0.00018388540775049478
+          }
+        },
+        {
+          "target": "kratownica",
+          "steps": 258,
+          "combatSteps": 0,
+          "progressSteps": 1,
+          "payloadSteps": {},
+          "start": {
+            "x": 34.98863983154297,
+            "y": 80.921,
+            "z": 0.0774443969130516
+          }
+        },
+        {
+          "target": "kod-3",
+          "steps": 131,
+          "combatSteps": 0,
+          "progressSteps": 90,
+          "payloadSteps": {},
+          "start": {
+            "x": 66.19036890566349,
+            "y": 80.8919762207006,
+            "z": 0.3753290921449661
+          }
+        },
+        {
+          "target": "jazda-3",
+          "steps": 4200,
+          "combatSteps": 182,
+          "progressSteps": 1,
+          "payloadSteps": {},
+          "start": {
+            "x": 75.94517517089844,
+            "y": 80.921,
+            "z": 0.009693790227174759
+          }
+        },
+        {
+          "target": "cp-przed-sluza",
+          "steps": 591,
+          "combatSteps": 387,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 80.06600952148438,
+            "y": 130.92100000000002,
+            "z": -0.04161947965621948
+          }
+        },
+        {
+          "target": "sluza",
+          "steps": 125,
+          "combatSteps": 0,
+          "progressSteps": 120,
+          "payloadSteps": {},
+          "start": {
+            "x": 100.4890574067831,
+            "y": 130.88813100585685,
+            "z": 0.00021445453603519127
+          }
+        },
+        {
+          "target": "wejscie",
+          "steps": 29,
+          "combatSteps": 0,
+          "progressSteps": 29,
+          "payloadSteps": {},
+          "start": {
+            "x": 102.5195846219433,
+            "y": 130.90148244627198,
+            "z": -9.421701200395265e-7
+          }
+        }
+      ]
+    },
+    {
+      "id": "m20-cisza",
+      "success": false,
+      "reason": "śmierć gracza",
+      "position": {
+        "x": -0.15875890851020813,
+        "y": 0.918355455789424,
+        "z": -2.186161793768406
+      },
+      "target": "transfer",
+      "time": 39.416666666666664,
+      "replay": "bot-replays/normal/m20-cisza-r24.neoreplay.json",
+      "checksum": 377884746,
+      "segments": [
+        {
+          "target": "cp-hala",
+          "steps": 988,
+          "combatSteps": 772,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": { "x": -77, "y": 0.92, "z": 0 }
+        },
+        {
+          "target": "obrona",
+          "steps": 1035,
+          "combatSteps": 1000,
+          "progressSteps": 1,
+          "payloadSteps": {},
+          "start": {
+            "x": -16.536585740745068,
+            "y": 0.9199966510641389,
+            "z": 0.14897457137703896
+          }
+        },
+        {
+          "target": "nosnik",
+          "steps": 103,
+          "combatSteps": 0,
+          "progressSteps": 90,
+          "payloadSteps": {},
+          "start": {
+            "x": -1.0225299894809723,
+            "y": 0.9198072664439678,
+            "z": -2.7131752371788025
+          }
+        },
+        {
+          "target": "transfer",
+          "steps": 239,
+          "combatSteps": 238,
+          "progressSteps": 239,
+          "payloadSteps": {},
+          "start": {
+            "x": 0.10832792618838705,
+            "y": 0.9174188805554877,
+            "z": 0.28745347835404544
+          }
+        }
+      ]
+    }
+  ],
+  "assist": [
+    {
+      "id": "m01-maszty",
+      "success": true,
+      "reason": "",
+      "position": {
+        "x": 315.8130493164281,
+        "y": 0.9199844194881734,
+        "z": 0.08201019145289479
+      },
+      "target": "exit",
+      "time": 107.91666666666667,
+      "replay": "",
+      "checksum": 744611384,
+      "segments": [
+        {
+          "target": "mast-1",
+          "steps": 1334,
+          "combatSteps": 231,
+          "progressSteps": 150,
+          "payloadSteps": {},
+          "start": { "x": 5, "y": 0.92, "z": 0 }
+        },
+        {
+          "target": "cp-po-maszcie-1",
+          "steps": 317,
+          "combatSteps": 178,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 83.85433212055909,
+            "y": 0.9199790192578803,
+            "z": 5.890126152413359
+          }
+        },
+        {
+          "target": "mast-2",
+          "steps": 1454,
+          "combatSteps": 401,
+          "progressSteps": 150,
+          "payloadSteps": {},
+          "start": {
+            "x": 103.53111346065998,
+            "y": 0.9197743778859149,
+            "z": 0.16422073915600777
+          }
+        },
+        {
+          "target": "helix",
+          "steps": 130,
+          "combatSteps": 95,
+          "progressSteps": 1,
+          "payloadSteps": {},
+          "start": {
+            "x": 167.87629698464184,
+            "y": 0.9200987497461028,
+            "z": -0.2879423201084137
+          }
+        },
+        {
+          "target": "cp-po-helixie",
+          "steps": 93,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 174.59534023702145,
+            "y": 0.9199147201725282,
+            "z": 0.2624325752258301
+          }
+        },
+        {
+          "target": "mast-3",
+          "steps": 2413,
+          "combatSteps": 748,
+          "progressSteps": 150,
+          "payloadSteps": {},
+          "start": {
+            "x": 191.45690982043743,
+            "y": 0.9198834134076606,
+            "z": 0.006615375867113471
+          }
+        },
+        {
+          "target": "cp-ewakuacja",
+          "steps": 352,
+          "combatSteps": 153,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 263.7933044433594,
+            "y": 0.9197148514722358,
+            "z": -0.006778975090099948
+          }
+        },
+        {
+          "target": "exit",
+          "steps": 382,
+          "combatSteps": 288,
+          "progressSteps": 120,
+          "payloadSteps": {},
+          "start": {
+            "x": 291.60121819376945,
+            "y": 0.9199386929903994,
+            "z": 0.24026089161634445
+          }
+        }
+      ]
+    },
+    {
+      "id": "m02-punkt-kontrolny",
+      "success": true,
+      "reason": "",
+      "position": {
+        "x": 8.076227174620307,
+        "y": 0.9186078144048224,
+        "z": 0.24183292686538158
+      },
+      "target": "exit",
+      "time": 55.916666666666664,
+      "replay": "",
+      "checksum": 1223376670,
+      "segments": [
+        {
+          "target": "cp-bocznica",
+          "steps": 567,
+          "combatSteps": 234,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": { "x": 215, "y": 0.92, "z": 0 }
+        },
+        {
+          "target": "cp-plac",
+          "steps": 413,
+          "combatSteps": 202,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 166.03103073243983,
+            "y": 0.920099947223207,
+            "z": -0.5016153305768967
+          }
+        },
+        {
+          "target": "cell-1",
+          "steps": 511,
+          "combatSteps": 344,
+          "progressSteps": 120,
+          "payloadSteps": {},
+          "start": {
+            "x": 126.06121318042278,
+            "y": 0.9196150701463921,
+            "z": -0.4468833655118942
+          }
+        },
+        {
+          "target": "cell-2",
+          "steps": 364,
+          "combatSteps": 110,
+          "progressSteps": 120,
+          "payloadSteps": {},
+          "start": {
+            "x": 116.25630183025758,
+            "y": 0.9200975816456776,
+            "z": -7.240188657004296
+          }
+        },
+        {
+          "target": "cp-zbiorka",
+          "steps": 184,
+          "combatSteps": 183,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 93.7908935348012,
+            "y": 0.9198914942971896,
+            "z": 7.2188285986672085
+          }
+        },
+        {
+          "target": "cell-3",
+          "steps": 650,
+          "combatSteps": 474,
+          "progressSteps": 120,
+          "payloadSteps": {},
+          "start": {
+            "x": 76.45144511014223,
+            "y": 0.9196897134534083,
+            "z": 0.23202230408787727
+          }
+        },
+        {
+          "target": "executor",
+          "steps": 306,
+          "combatSteps": 125,
+          "progressSteps": 1,
+          "payloadSteps": {},
+          "start": {
+            "x": 61.14928058014993,
+            "y": 0.9194115386926569,
+            "z": -7.332755275186287
+          }
+        },
+        {
+          "target": "cp-ewakuacja",
+          "steps": 120,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 47.79769902662606,
+            "y": 0.9173547277969192,
+            "z": 0.11709825200694013
+          }
+        },
+        {
+          "target": "exit",
+          "steps": 240,
+          "combatSteps": 201,
+          "progressSteps": 120,
+          "payloadSteps": {},
+          "start": {
+            "x": 26.571246534585953,
+            "y": 0.919346722010232,
+            "z": 0.002815895597450435
+          }
+        }
+      ]
+    },
+    {
+      "id": "m03-list-przewozowy",
+      "success": true,
+      "reason": "",
+      "position": {
+        "x": 244.0572654367615,
+        "y": 0.9200205219094642,
+        "z": -12.70945845098069
+      },
+      "target": "exit",
+      "time": 157.58333333333334,
+      "replay": "",
+      "checksum": 1656058164,
+      "segments": [
+        {
+          "target": "cp-plac-celny",
+          "steps": 708,
+          "combatSteps": 158,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": { "x": 5, "y": 0.92, "z": 0 }
+        },
+        {
+          "target": "cp-przedpole",
+          "steps": 1197,
+          "combatSteps": 777,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 87.8021085113287,
+            "y": 2.3200997188687325,
+            "z": 0.4887280911207199
+          }
+        },
+        {
+          "target": "cp-magazyn",
+          "steps": 808,
+          "combatSteps": 608,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 136.01209127157927,
+            "y": 0.9200998854794307,
+            "z": 0.562054730951786
+          }
+        },
+        {
+          "target": "terminal",
+          "steps": 6010,
+          "combatSteps": 1156,
+          "progressSteps": 5400,
+          "payloadSteps": {},
+          "start": {
+            "x": 180.34238486737013,
+            "y": 0.9192136583660613,
+            "z": 0.46839265525341034
+          }
+        },
+        {
+          "target": "cp-dok",
+          "steps": 502,
+          "combatSteps": 250,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 200.96199039386883,
+            "y": 0.9195393015106674,
+            "z": 0.13628075267267903
+          }
+        },
+        {
+          "target": "exit",
+          "steps": 230,
+          "combatSteps": 0,
+          "progressSteps": 120,
+          "payloadSteps": {},
+          "start": {
+            "x": 230.2249047756195,
+            "y": 0.9192581718598376,
+            "z": 0.38685326278209686
+          }
+        }
+      ]
+    },
+    {
+      "id": "m04-ladunek-klasy-k",
+      "success": true,
+      "reason": "",
+      "position": {
+        "x": 248.86135924133356,
+        "y": 0.9200413445432787,
+        "z": 3.993676024875356
+      },
+      "target": "exit",
+      "time": 428.6333333333333,
+      "replay": "",
+      "checksum": 1934689035,
+      "segments": [
+        {
+          "target": "barricade",
+          "steps": 750,
+          "combatSteps": 177,
+          "progressSteps": 120,
+          "payloadSteps": {
+            "waitingPlayer": 40,
+            "moving": 479,
+            "contested": 81,
+            "holding": 150
+          },
+          "start": { "x": 12, "y": 0.92, "z": 4 }
+        },
+        {
+          "target": "laser",
+          "steps": 3243,
+          "combatSteps": 179,
+          "progressSteps": 120,
+          "payloadSteps": {
+            "moving": 301,
+            "waitingPlayer": 1562,
+            "contested": 1380
+          },
+          "start": {
+            "x": 43.213680217080395,
+            "y": 0.9199287725423346,
+            "z": 4.6412511620699775
+          }
+        },
+        {
+          "target": "switch-1",
+          "steps": 1086,
+          "combatSteps": 184,
+          "progressSteps": 120,
+          "payloadSteps": {
+            "waitingPlayer": 394,
+            "contested": 85,
+            "moving": 418,
+            "holding": 189
+          },
+          "start": {
+            "x": 66.62336365506053,
+            "y": 0.9196142798100482,
+            "z": 3.783145912573673
+          }
+        },
+        {
+          "target": "cp-za-rogatka",
+          "steps": 244,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": { "moving": 180, "waitingPlayer": 64 },
+          "start": {
+            "x": 85.06381230934277,
+            "y": 0.919894574675709,
+            "z": -4.361706388638254
+          }
+        },
+        {
+          "target": "carts",
+          "steps": 16526,
+          "combatSteps": 589,
+          "progressSteps": 120,
+          "payloadSteps": {
+            "moving": 310,
+            "waitingPlayer": 8449,
+            "contested": 7767
+          },
+          "start": {
+            "x": 99.4400244653225,
+            "y": 1.7864407375454903,
+            "z": 3.960360685363412
+          }
+        },
+        {
+          "target": "switch-2",
+          "steps": 881,
+          "combatSteps": 44,
+          "progressSteps": 120,
+          "payloadSteps": {
+            "waitingPlayer": 270,
+            "moving": 503,
+            "holding": 108
+          },
+          "start": {
+            "x": 121.78363080247073,
+            "y": 0.9199262342881411,
+            "z": 3.5149651542305946
+          }
+        },
+        {
+          "target": "cp-przed-rozjazdem",
+          "steps": 251,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": { "moving": 184, "waitingPlayer": 67 },
+          "start": {
+            "x": 143.03877262185844,
+            "y": 0.898968143555976,
+            "z": -4.359259599884261
+          }
+        },
+        {
+          "target": "executor",
+          "steps": 912,
+          "combatSteps": 566,
+          "progressSteps": 1,
+          "payloadSteps": {
+            "waitingPlayer": 119,
+            "moving": 323,
+            "contested": 470
+          },
+          "start": {
+            "x": 159.46707545220852,
+            "y": 2.4391462188214064,
+            "z": 3.923086676746607
+          }
+        },
+        {
+          "target": "cp-tunel",
+          "steps": 1235,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": { "moving": 804, "waitingPlayer": 430, "holding": 1 },
+          "start": {
+            "x": 168.8425358682871,
+            "y": 2.067303914576769,
+            "z": -0.9409354329109192
+          }
+        },
+        {
+          "target": "payload",
+          "steps": 402,
+          "combatSteps": 0,
+          "progressSteps": 1,
+          "payloadSteps": { "moving": 402 },
+          "start": {
+            "x": 224.24290181871038,
+            "y": 0.9199520109032164,
+            "z": 3.4611147046089172
+          }
+        },
+        {
+          "target": "exit",
+          "steps": 188,
+          "combatSteps": 0,
+          "progressSteps": 120,
+          "payloadSteps": { "arrived": 188 },
+          "start": {
+            "x": 239.31582292169333,
+            "y": 0.9193358825941687,
+            "z": 3.4999602312682327
+          }
+        }
+      ]
+    },
+    {
+      "id": "m05-adiutant",
+      "success": true,
+      "reason": "",
+      "position": {
+        "x": 248.15283203126683,
+        "y": 0.9199958289391361,
+        "z": -7.143425436742831
+      },
+      "target": "exit",
+      "time": 46.46666666666667,
+      "replay": "",
+      "checksum": 4067082325,
+      "segments": [
+        {
+          "target": "estakada",
+          "steps": 757,
+          "combatSteps": 287,
+          "progressSteps": 1,
+          "payloadSteps": {},
+          "start": { "x": 5, "y": 0.92, "z": 0 }
+        },
+        {
+          "target": "suwnice",
+          "steps": 919,
+          "combatSteps": 456,
+          "progressSteps": 1,
+          "payloadSteps": {},
+          "start": {
+            "x": 90.1538133174181,
+            "y": 0.9200904613171588,
+            "z": -0.12783880438655615
+          }
+        },
+        {
+          "target": "ladowisko",
+          "steps": 171,
+          "combatSteps": 56,
+          "progressSteps": 1,
+          "payloadSteps": {},
+          "start": {
+            "x": 178.49598462879658,
+            "y": 0.9199999190459494,
+            "z": 1.2500023934438786
+          }
+        },
+        {
+          "target": "karta",
+          "steps": 766,
+          "combatSteps": 533,
+          "progressSteps": 1,
+          "payloadSteps": {},
+          "start": {
+            "x": 204.1349905282259,
+            "y": 0.9194766600849107,
+            "z": 0.5237938254140317
+          }
+        },
+        {
+          "target": "exit",
+          "steps": 175,
+          "combatSteps": 0,
+          "progressSteps": 120,
+          "payloadSteps": {},
+          "start": {
+            "x": 240.25676083157305,
+            "y": 0.9223665243480355,
+            "z": 0.955876424908638
+          }
+        }
+      ]
+    },
+    {
+      "id": "m06-odlewnia",
+      "success": true,
+      "reason": "",
+      "position": {
+        "x": 215.9841768154236,
+        "y": 0.9199304076464614,
+        "z": -11.53465452887393
+      },
+      "target": "exit",
+      "time": 93.36666666666666,
+      "replay": "",
+      "checksum": 3862571430,
+      "segments": [
+        {
+          "target": "cp-piece",
+          "steps": 505,
+          "combatSteps": 229,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": { "x": 5, "y": 0.92, "z": 0 }
+        },
+        {
+          "target": "cp-formowanie",
+          "steps": 924,
+          "combatSteps": 399,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 39.83714647591114,
+            "y": 0.9195857217346202,
+            "z": -0.49386186618357897
+          }
+        },
+        {
+          "target": "cp-przedpokoj",
+          "steps": 1789,
+          "combatSteps": 469,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 87.5199868902564,
+            "y": 0.9196803850791184,
+            "z": 0.15569902025163174
+          }
+        },
+        {
+          "target": "cp-przed-arena",
+          "steps": 719,
+          "combatSteps": 513,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 139.68455692194402,
+            "y": 0.9194687450653873,
+            "z": 0.48395972698926926
+          }
+        },
+        {
+          "target": "brandt",
+          "steps": 1108,
+          "combatSteps": 691,
+          "progressSteps": 1,
+          "payloadSteps": {},
+          "start": {
+            "x": 167.2523032799363,
+            "y": 0.9203202709904872,
+            "z": 0.49453626573085785
+          }
+        },
+        {
+          "target": "cp-po-brandcie",
+          "steps": 67,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 191.93968200683594,
+            "y": 0.9187833621908794,
+            "z": 0.002170400694012642
+          }
+        },
+        {
+          "target": "server",
+          "steps": 293,
+          "combatSteps": 0,
+          "progressSteps": 180,
+          "payloadSteps": {},
+          "start": {
+            "x": 203.45489394664764,
+            "y": 0.919654156678007,
+            "z": 0.000036804412957280874
+          }
+        },
+        {
+          "target": "exit",
+          "steps": 197,
+          "combatSteps": 0,
+          "progressSteps": 120,
+          "payloadSteps": {},
+          "start": {
+            "x": 224.19712829589844,
+            "y": 0.9199940888647689,
+            "z": -7.133462429046631
+          }
+        }
+      ]
+    },
+    {
+      "id": "m07-nocny-dyzur",
+      "success": true,
+      "reason": "",
+      "position": {
+        "x": 326.15652473278567,
+        "y": 0.9200498810969293,
+        "z": 0.014095057886891027
+      },
+      "target": "exit",
+      "time": 336.2833333333333,
+      "replay": "",
+      "checksum": 2868710282,
+      "segments": [
+        {
+          "target": "cp-ulica",
+          "steps": 96,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": { "x": 5, "y": 0.92, "z": 0 }
+        },
+        {
+          "target": "cp-kuchnia",
+          "steps": 155,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 21.532303735613823,
+            "y": 0.9200952325481921,
+            "z": 0.00011735434964066371
+          }
+        },
+        {
+          "target": "krata",
+          "steps": 181,
+          "combatSteps": 0,
+          "progressSteps": 90,
+          "payloadSteps": {},
+          "start": {
+            "x": 49.436684757471085,
+            "y": 0.9200975710627972,
+            "z": -0.00013049160043010488
+          }
+        },
+        {
+          "target": "cp-pomost",
+          "steps": 48,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 63.3677747170932,
+            "y": 0.9196147009788547,
+            "z": 0.03849774215495927
+          }
+        },
+        {
+          "target": "cp-hala",
+          "steps": 340,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 71.40337739884853,
+            "y": 0.9199945932487026,
+            "z": 0.0009253796524717472
+          }
+        },
+        {
+          "target": "cp-magazyn",
+          "steps": 981,
+          "combatSteps": 188,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 121.40618691593409,
+            "y": 0.9196524230937939,
+            "z": -0.00031237065559253097
+          }
+        },
+        {
+          "target": "kapsula",
+          "steps": 698,
+          "combatSteps": 237,
+          "progressSteps": 1,
+          "payloadSteps": {},
+          "start": {
+            "x": 176.13375732302666,
+            "y": 0.9195676242670743,
+            "z": 0.5037580579519272
+          }
+        },
+        {
+          "target": "cp-serwerownia",
+          "steps": 113,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 198.24533785425592,
+            "y": 0.9224249564576894,
+            "z": -6.725050263106823
+          }
+        },
+        {
+          "target": "serwer",
+          "steps": 794,
+          "combatSteps": 248,
+          "progressSteps": 481,
+          "payloadSteps": {},
+          "start": {
+            "x": 209.48806633800268,
+            "y": 0.9195225175935775,
+            "z": -0.2954953908920288
+          }
+        },
+        {
+          "target": "cp-targ",
+          "steps": 167,
+          "combatSteps": 114,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 240.90524812127114,
+            "y": 0.9200673322557122,
+            "z": -0.8468926250934601
+          }
+        },
+        {
+          "target": "cp-winda",
+          "steps": 16391,
+          "combatSteps": 11719,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 253.54557870328426,
+            "y": 0.919838868547231,
+            "z": -0.09694021940231323
+          }
+        },
+        {
+          "target": "exit",
+          "steps": 213,
+          "combatSteps": 0,
+          "progressSteps": 180,
+          "payloadSteps": {},
+          "start": {
+            "x": 322.2819913700223,
+            "y": 0.921695098746568,
+            "z": 0.42934761941432953
+          }
+        }
+      ]
+    },
+    {
+      "id": "m08-kwarantanna",
+      "success": true,
+      "reason": "",
+      "position": {
+        "x": 244.17253110309892,
+        "y": 0.9200230727001326,
+        "z": -0.0005403061514822485
+      },
+      "target": "exit",
+      "time": 91.11666666666666,
+      "replay": "",
+      "checksum": 2400096661,
+      "segments": [
+        {
+          "target": "cp-skrzydlo-a",
+          "steps": 852,
+          "combatSteps": 515,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": { "x": 5, "y": 0.92, "z": 0 }
+        },
+        {
+          "target": "sluza-a",
+          "steps": 232,
+          "combatSteps": 0,
+          "progressSteps": 120,
+          "payloadSteps": {},
+          "start": {
+            "x": 43.08712273277342,
+            "y": 0.9199244864939828,
+            "z": -0.5279824510216713
+          }
+        },
+        {
+          "target": "grupa-a",
+          "steps": 99,
+          "combatSteps": 0,
+          "progressSteps": 1,
+          "payloadSteps": {},
+          "start": {
+            "x": 62.297721862821035,
+            "y": 0.9199264479611884,
+            "z": 0.00024862616422183237
+          }
+        },
+        {
+          "target": "cp-skrzydlo-b",
+          "steps": 539,
+          "combatSteps": 234,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 79.67829030752182,
+            "y": 0.9186028919066302,
+            "z": -0.00016534892674258117
+          }
+        },
+        {
+          "target": "sluza-b",
+          "steps": 228,
+          "combatSteps": 0,
+          "progressSteps": 120,
+          "payloadSteps": {},
+          "start": {
+            "x": 102.92757547274232,
+            "y": 0.9205675553239416,
+            "z": -0.5732297897338867
+          }
+        },
+        {
+          "target": "grupa-b",
+          "steps": 99,
+          "combatSteps": 0,
+          "progressSteps": 1,
+          "payloadSteps": {},
+          "start": {
+            "x": 122.2649009836241,
+            "y": 0.9199150423082756,
+            "z": 0.0025739817647263408
+          }
+        },
+        {
+          "target": "cp-dziedziniec",
+          "steps": 286,
+          "combatSteps": 139,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 139.54582113027573,
+            "y": 0.9198584986661444,
+            "z": 0.00006945048289708211
+          }
+        },
+        {
+          "target": "sluza-c",
+          "steps": 1038,
+          "combatSteps": 874,
+          "progressSteps": 120,
+          "payloadSteps": {},
+          "start": {
+            "x": 162.42433378100395,
+            "y": 1.5028302893042564,
+            "z": 0.12876370549201965
+          }
+        },
+        {
+          "target": "grupa-c",
+          "steps": 109,
+          "combatSteps": 0,
+          "progressSteps": 1,
+          "payloadSteps": {},
+          "start": {
+            "x": 182.08535756197642,
+            "y": 0.9192519618009101,
+            "z": -0.15065543149540872
+          }
+        },
+        {
+          "target": "cp-winda",
+          "steps": 77,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 199.6492492556572,
+            "y": 0.9195078435586765,
+            "z": -0.02266143844462931
+          }
+        },
+        {
+          "target": "ewakuacja",
+          "steps": 1648,
+          "combatSteps": 407,
+          "progressSteps": 1500,
+          "payloadSteps": {},
+          "start": {
+            "x": 213.58001586794853,
+            "y": 0.9199486171637545,
+            "z": -0.0006257941422518343
+          }
+        },
+        {
+          "target": "exit",
+          "steps": 260,
+          "combatSteps": 0,
+          "progressSteps": 120,
+          "payloadSteps": {},
+          "start": {
+            "x": 221.848541381683,
+            "y": 0.9197355342839728,
+            "z": 0.048467709297369765
+          }
+        }
+      ]
+    },
+    {
+      "id": "m09-brat",
+      "success": true,
+      "reason": "",
+      "position": {
+        "x": 237.78376759902307,
+        "y": 0.9196344182419125,
+        "z": 0.09026297183734458
+      },
+      "target": "exit",
+      "time": 193.25,
+      "replay": "",
+      "checksum": 2918297808,
+      "segments": [
+        {
+          "target": "cp-kontrola",
+          "steps": 387,
+          "combatSteps": 83,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": { "x": 5, "y": 0.92, "z": 0 }
+        },
+        {
+          "target": "cp-pokaz",
+          "steps": 3026,
+          "combatSteps": 2144,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 51.49517859518528,
+            "y": 0.918719856235839,
+            "z": -0.0025406028726138175
+          }
+        },
+        {
+          "target": "cp-przed-tymonem",
+          "steps": 570,
+          "combatSteps": 283,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 100.18264704197645,
+            "y": 0.9200984939961927,
+            "z": 0.455655962228775
+          }
+        },
+        {
+          "target": "tymon",
+          "steps": 698,
+          "combatSteps": 603,
+          "progressSteps": 1,
+          "payloadSteps": {},
+          "start": {
+            "x": 135.59893630445004,
+            "y": 0.9191939329612069,
+            "z": 0.24991501851036446
+          }
+        },
+        {
+          "target": "opaska",
+          "steps": 185,
+          "combatSteps": 185,
+          "progressSteps": 90,
+          "payloadSteps": {},
+          "start": {
+            "x": 140.98462741076946,
+            "y": 1.0476142466068268,
+            "z": 13.182058498263359
+          }
+        },
+        {
+          "target": "cp-rampa",
+          "steps": 511,
+          "combatSteps": 511,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 144.11417824848513,
+            "y": 0.9199979044788051,
+            "z": -0.18952493336354337
+          }
+        },
+        {
+          "target": "brama",
+          "steps": 5918,
+          "combatSteps": 5465,
+          "progressSteps": 3600,
+          "payloadSteps": {},
+          "start": {
+            "x": 197.49397832900286,
+            "y": 0.9197963083570357,
+            "z": 0.20233678445219994
+          }
+        },
+        {
+          "target": "exit",
+          "steps": 300,
+          "combatSteps": 300,
+          "progressSteps": 120,
+          "payloadSteps": {},
+          "start": {
+            "x": 216.26334536536888,
+            "y": 0.9198054244552623,
+            "z": -0.9048652835190296
+          }
+        }
+      ]
+    },
+    {
+      "id": "m10-archiwum",
+      "success": true,
+      "reason": "",
+      "position": {
+        "x": 243.80899045367468,
+        "y": 0.919995442549407,
+        "z": -0.11457092314958586
+      },
+      "target": "exit",
+      "time": 79.83333333333333,
+      "replay": "",
+      "checksum": 2409212083,
+      "segments": [
+        {
+          "target": "cp-pasaz",
+          "steps": 140,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": { "x": 5, "y": 0.92, "z": 0 }
+        },
+        {
+          "target": "cp-wieza",
+          "steps": 631,
+          "combatSteps": 223,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 29.458482772111893,
+            "y": 0.919860376539873,
+            "z": -0.0008197657880373299
+          }
+        },
+        {
+          "target": "sluza",
+          "steps": 682,
+          "combatSteps": 311,
+          "progressSteps": 120,
+          "payloadSteps": {},
+          "start": {
+            "x": 113.5639710277319,
+            "y": 4.920207976188976,
+            "z": -0.013078463729470968
+          }
+        },
+        {
+          "target": "cp-archiwum",
+          "steps": 70,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 150.01571655272818,
+            "y": 4.920099793220288,
+            "z": -0.40466117861623874
+          }
+        },
+        {
+          "target": "transfer",
+          "steps": 1989,
+          "combatSteps": 658,
+          "progressSteps": 1800,
+          "payloadSteps": {},
+          "start": {
+            "x": 159.4909548163414,
+            "y": 4.9200142456029425,
+            "z": -0.023440899327397346
+          }
+        },
+        {
+          "target": "rdzen",
+          "steps": 533,
+          "combatSteps": 0,
+          "progressSteps": 180,
+          "payloadSteps": {},
+          "start": {
+            "x": 178.08944543069492,
+            "y": 4.9015840126012336,
+            "z": -0.005850042670772382
+          }
+        },
+        {
+          "target": "cp-szyb",
+          "steps": 350,
+          "combatSteps": 216,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 181.63290409876353,
+            "y": 4.919989111003815,
+            "z": -0.047574509566771894
+          }
+        },
+        {
+          "target": "exit",
+          "steps": 395,
+          "combatSteps": 309,
+          "progressSteps": 180,
+          "payloadSteps": {},
+          "start": {
+            "x": 221.52551187574863,
+            "y": 0.9199430974840652,
+            "z": -0.018608993850648403
+          }
+        }
+      ]
+    },
+    {
+      "id": "m11-nadajnik",
+      "success": true,
+      "reason": "",
+      "position": {
+        "x": 198.91510017239702,
+        "y": 0.9200974792183843,
+        "z": -0.0006517114773565424
+      },
+      "target": "zejscie-kanal",
+      "time": 235.54999999999998,
+      "replay": "",
+      "checksum": 3099986396,
+      "segments": [
+        {
+          "target": "cp-przed-masztem",
+          "steps": 577,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": { "x": 3, "y": 0.92, "z": 0 }
+        },
+        {
+          "target": "transmisja",
+          "steps": 12912,
+          "combatSteps": 0,
+          "progressSteps": 12600,
+          "payloadSteps": {},
+          "start": {
+            "x": 93.42849528044462,
+            "y": 0.9199685406638309,
+            "z": 0.00007920934422145365
+          }
+        },
+        {
+          "target": "cp-przed-placem",
+          "steps": 303,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 120.2092514038086,
+            "y": 1.2199909819100867,
+            "z": -0.0005296068848110735
+          }
+        },
+        {
+          "target": "zejscie-kanal",
+          "steps": 341,
+          "combatSteps": 0,
+          "progressSteps": 120,
+          "payloadSteps": {},
+          "start": {
+            "x": 173.56889241933823,
+            "y": 0.92003557481803,
+            "z": 0.00006684470645268448
+          }
+        }
+      ]
+    },
+    {
+      "id": "m12-sluza",
+      "success": true,
+      "reason": "",
+      "position": {
+        "x": 240.17167308530566,
+        "y": 0.9199195338223944,
+        "z": 0.00035884428552890313
+      },
+      "target": "exit",
+      "time": 66.13333333333333,
+      "replay": "",
+      "checksum": 2501941074,
+      "segments": [
+        {
+          "target": "filtr-lewy",
+          "steps": 431,
+          "combatSteps": 0,
+          "progressSteps": 120,
+          "payloadSteps": {},
+          "start": { "x": 3, "y": 0.92, "z": -1 }
+        },
+        {
+          "target": "filtr-drugi",
+          "steps": 408,
+          "combatSteps": 0,
+          "progressSteps": 120,
+          "payloadSteps": {},
+          "start": {
+            "x": 31.83641163454621,
+            "y": 0.9200107841970748,
+            "z": -5.89796868988887
+          }
+        },
+        {
+          "target": "cp-start",
+          "steps": 443,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 48.9005771529728,
+            "y": 0.9040562344525824,
+            "z": -5.987969826311428
+          }
+        },
+        {
+          "target": "cp-przed-a",
+          "steps": 461,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 3.5845763608813286,
+            "y": 0.9199999473057687,
+            "z": -1.0002806658958434
+          }
+        },
+        {
+          "target": "schody-komora-a",
+          "steps": 25,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 65.5126124843955,
+            "y": 0.9007713926548604,
+            "z": -0.9994315421208739
+          }
+        },
+        {
+          "target": "grodz-1",
+          "steps": 372,
+          "combatSteps": 0,
+          "progressSteps": 120,
+          "payloadSteps": {},
+          "start": {
+            "x": 67.63010893017054,
+            "y": 0.9032202495072852,
+            "z": -2.647275649011135
+          }
+        },
+        {
+          "target": "cp-po-pierwszej",
+          "steps": 41,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 105.87255839492303,
+            "y": 3.3199828800934483,
+            "z": -2.999965240600858
+          }
+        },
+        {
+          "target": "osad-0",
+          "steps": 37,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 110.45687215775251,
+            "y": 2.8124247826635838,
+            "z": -1.1908275447785854
+          }
+        },
+        {
+          "target": "osad-1",
+          "steps": 385,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 115.75489531457424,
+            "y": 1.067303106188774,
+            "z": -0.1084427610039711
+          }
+        },
+        {
+          "target": "cp-przed-b",
+          "steps": 14,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 173.12132044136524,
+            "y": 1.3999709486961365,
+            "z": -0.0009036144474521279
+          }
+        },
+        {
+          "target": "schody-komora-b",
+          "steps": 43,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 174.54307635128498,
+            "y": 0.9199555722807418,
+            "z": -0.7130644805729389
+          }
+        },
+        {
+          "target": "wejście-kładka",
+          "steps": 152,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 176.669402141124,
+            "y": 0.9751594141125679,
+            "z": -5.551027752459049
+          }
+        },
+        {
+          "target": "cp-obudowa",
+          "steps": 57,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 194.41881864517927,
+            "y": 3.320145968151337,
+            "z": -6.000728308434191
+          }
+        },
+        {
+          "target": "zejście-kładka",
+          "steps": 53,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 194.9927235370269,
+            "y": 3.320086570623971,
+            "z": -0.49230989068746567
+          }
+        },
+        {
+          "target": "grodz-2",
+          "steps": 311,
+          "combatSteps": 0,
+          "progressSteps": 120,
+          "payloadSteps": {},
+          "start": {
+            "x": 195.0186291281134,
+            "y": 3.319939171487931,
+            "z": 5.46740547567606
+          }
+        },
+        {
+          "target": "grodz-3",
+          "steps": 188,
+          "combatSteps": 0,
+          "progressSteps": 120,
+          "payloadSteps": {},
+          "start": {
+            "x": 221.87072753845158,
+            "y": 4.519443376149866,
+            "z": 6.000419139543225
+          }
+        },
+        {
+          "target": "cp-po-trzeciej",
+          "steps": 50,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 232.1740260629474,
+            "y": 0.9200488162969123,
+            "z": 1.9234817918570002
+          }
+        },
+        {
+          "target": "zamek",
+          "steps": 316,
+          "combatSteps": 0,
+          "progressSteps": 180,
+          "payloadSteps": {},
+          "start": {
+            "x": 233.71252924203873,
+            "y": 0.9206632002606057,
+            "z": -0.532564140856266
+          }
+        },
+        {
+          "target": "exit",
+          "steps": 181,
+          "combatSteps": 0,
+          "progressSteps": 60,
+          "payloadSteps": {},
+          "start": {
+            "x": 256.87847900390625,
+            "y": 0.9199635220502387,
+            "z": -0.005061557050794357
+          }
+        }
+      ]
+    },
+    {
+      "id": "m13-kamerton",
+      "success": true,
+      "reason": "",
+      "position": {
+        "x": 201.275543985455,
+        "y": 1.1599398431135342,
+        "z": -0.027203938935144834
+      },
+      "target": "ewakuacja",
+      "time": 130.3,
+      "replay": "",
+      "checksum": 3387278960,
+      "segments": [
+        {
+          "target": "cp-przed-wsch",
+          "steps": 364,
+          "combatSteps": 213,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": { "x": 3, "y": 0.92, "z": 0 }
+        },
+        {
+          "target": "skrzydlo-wsch",
+          "steps": 1276,
+          "combatSteps": 160,
+          "progressSteps": 900,
+          "payloadSteps": {},
+          "start": {
+            "x": 42.58630196750164,
+            "y": 0.9200991807920218,
+            "z": 0.0847231075167656
+          }
+        },
+        {
+          "target": "cp-przed-zach",
+          "steps": 276,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 59.93840789794922,
+            "y": 0.9194221926663886,
+            "z": -0.3572685420513153
+          }
+        },
+        {
+          "target": "skrzydlo-zach",
+          "steps": 1449,
+          "combatSteps": 223,
+          "progressSteps": 900,
+          "payloadSteps": {},
+          "start": {
+            "x": 75.32265787944198,
+            "y": 0.920061918142892,
+            "z": -0.3847893625497818
+          }
+        },
+        {
+          "target": "cp-przed-pln",
+          "steps": 140,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 105.01734924316406,
+            "y": 0.9193152023217408,
+            "z": 4.970606806375076
+          }
+        },
+        {
+          "target": "skrzydlo-pln",
+          "steps": 1558,
+          "combatSteps": 563,
+          "progressSteps": 900,
+          "payloadSteps": {},
+          "start": {
+            "x": 122.48782421648502,
+            "y": 0.9199847040508757,
+            "z": 0.0884899441152811
+          }
+        },
+        {
+          "target": "cp-przed-hala",
+          "steps": 403,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 140.24197387695312,
+            "y": 0.9185583121070522,
+            "z": 0.5519575476646423
+          }
+        },
+        {
+          "target": "lind",
+          "steps": 1938,
+          "combatSteps": 1838,
+          "progressSteps": 1,
+          "payloadSteps": {},
+          "start": {
+            "x": 155.22177001833916,
+            "y": 0.9200771179312142,
+            "z": 0.3853999227285385
+          }
+        },
+        {
+          "target": "cp-po-walce",
+          "steps": 49,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 169.22344142198563,
+            "y": 0.9207016645232216,
+            "z": 2.576644767075777
+          }
+        },
+        {
+          "target": "dokumenty",
+          "steps": 200,
+          "combatSteps": 0,
+          "progressSteps": 180,
+          "payloadSteps": {},
+          "start": {
+            "x": 176.4292806982994,
+            "y": 0.9199918210506439,
+            "z": 0.1589639112353325
+          }
+        },
+        {
+          "target": "ewakuacja",
+          "steps": 165,
+          "combatSteps": 0,
+          "progressSteps": 60,
+          "payloadSteps": {},
+          "start": {
+            "x": 181.26434326171875,
+            "y": 0.9060571623776923,
+            "z": 1.922103762626648
+          }
+        }
+      ]
+    },
+    {
+      "id": "m14-palacz",
+      "success": true,
+      "reason": "",
+      "position": {
+        "x": 189.23227301508064,
+        "y": 0.917770395433763,
+        "z": 0.0194640443782248
+      },
+      "target": "zejscie",
+      "time": 127.61666666666666,
+      "replay": "",
+      "checksum": 4093176366,
+      "segments": [
+        {
+          "target": "cp-przed-pompami",
+          "steps": 391,
+          "combatSteps": 169,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": { "x": 3, "y": 0.92, "z": 0 }
+        },
+        {
+          "target": "przekaznik-a",
+          "steps": 132,
+          "combatSteps": 0,
+          "progressSteps": 90,
+          "payloadSteps": {},
+          "start": {
+            "x": 38.55984863638878,
+            "y": 0.8913413157497416,
+            "z": 0.013849468901753426
+          }
+        },
+        {
+          "target": "punkt-a",
+          "steps": 1814,
+          "combatSteps": 17,
+          "progressSteps": 1800,
+          "payloadSteps": {},
+          "start": {
+            "x": 46.191384174428435,
+            "y": 0.9199189973805915,
+            "z": 4.092409764210288
+          }
+        },
+        {
+          "target": "cp-przed-nastawnia",
+          "steps": 252,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 54.49188607391719,
+            "y": 0.9196994205703959,
+            "z": 4.217728853295867
+          }
+        },
+        {
+          "target": "cp-przed-wezlem",
+          "steps": 330,
+          "combatSteps": 224,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 94.46472491323948,
+            "y": 0.8884984722171794,
+            "z": 0.06761340610682964
+          }
+        },
+        {
+          "target": "przekaznik-b",
+          "steps": 209,
+          "combatSteps": 0,
+          "progressSteps": 90,
+          "payloadSteps": {},
+          "start": {
+            "x": 126.56003925204277,
+            "y": 0.9199338213002193,
+            "z": -0.21643146872520447
+          }
+        },
+        {
+          "target": "dowodca",
+          "steps": 3878,
+          "combatSteps": 3708,
+          "progressSteps": 1,
+          "payloadSteps": {},
+          "start": {
+            "x": 144.82307350645095,
+            "y": 0.9199234793632058,
+            "z": -0.0007220547332984495
+          }
+        },
+        {
+          "target": "tablet",
+          "steps": 119,
+          "combatSteps": 91,
+          "progressSteps": 1,
+          "payloadSteps": {},
+          "start": {
+            "x": 166.39901090413332,
+            "y": 0.9199595107347704,
+            "z": 11.638698406517506
+          }
+        },
+        {
+          "target": "cp-po-walce",
+          "steps": 96,
+          "combatSteps": 3,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 164.12953447923064,
+            "y": 0.9321436574682593,
+            "z": 4.892119660973549
+          }
+        },
+        {
+          "target": "zejscie",
+          "steps": 436,
+          "combatSteps": 52,
+          "progressSteps": 60,
+          "payloadSteps": {},
+          "start": {
+            "x": 148.54726926982403,
+            "y": 0.9200740393280284,
+            "z": 0.15973198413848877
+          }
+        }
+      ]
+    },
+    {
+      "id": "m15-kamienna",
+      "success": true,
+      "reason": "",
+      "position": {
+        "x": -14.906514689421329,
+        "y": 6.420099860682967,
+        "z": -11.599028579989811
+      },
+      "target": "szyb",
+      "time": 286.3,
+      "replay": "",
+      "checksum": 214309782,
+      "segments": [
+        {
+          "target": "schody-antresoli-0",
+          "steps": 313,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": { "x": -4, "y": 0.92, "z": -8 }
+        },
+        {
+          "target": "schody-antresoli-1",
+          "steps": 263,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": -37.694348111748695,
+            "y": 0.919982222141698,
+            "z": -7.519948728186137
+          }
+        },
+        {
+          "target": "schody-antresoli-2",
+          "steps": 8,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": -38.49715615808964,
+            "y": 0.91984479065286,
+            "z": -11.414909593760967
+          }
+        },
+        {
+          "target": "schody-antresoli-3",
+          "steps": 101,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": -37.565329037606716,
+            "y": 0.9200052317100926,
+            "z": -11.468594994861633
+          }
+        },
+        {
+          "target": "antresola",
+          "steps": 4032,
+          "combatSteps": 0,
+          "progressSteps": 4032,
+          "payloadSteps": {},
+          "start": {
+            "x": -27.510317847132683,
+            "y": 6.420164851020672,
+            "z": -11.499751667586679
+          }
+        },
+        {
+          "target": "przejście-0",
+          "steps": 63,
+          "combatSteps": 23,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": -10.083841319183955,
+            "y": 6.420099742092134,
+            "z": -11.748817430716926
+          }
+        },
+        {
+          "target": "przejście-1",
+          "steps": 509,
+          "combatSteps": 371,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": -6.556433841586113,
+            "y": 6.419536171015352,
+            "z": -11.528681613504887
+          }
+        },
+        {
+          "target": "przejście-2",
+          "steps": 28,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": -6.008678153390065,
+            "y": 6.419483157042123,
+            "z": 9.475968457758427
+          }
+        },
+        {
+          "target": "przejście-3",
+          "steps": 561,
+          "combatSteps": 89,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": -5.4018088057637215,
+            "y": 6.419509662344353,
+            "z": 9.431801781058311
+          }
+        },
+        {
+          "target": "przejście-4",
+          "steps": 203,
+          "combatSteps": 177,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 11.64456239901483,
+            "y": 7.947869845665991,
+            "z": 10.43890181183815
+          }
+        },
+        {
+          "target": "lacznosc",
+          "steps": 2125,
+          "combatSteps": 6,
+          "progressSteps": 2100,
+          "payloadSteps": {},
+          "start": {
+            "x": 12.117596667259932,
+            "y": 1.5590464994311333,
+            "z": 14.479611299932003
+          }
+        },
+        {
+          "target": "magazyn",
+          "steps": 3599,
+          "combatSteps": 1,
+          "progressSteps": 3599,
+          "payloadSteps": {},
+          "start": {
+            "x": 13.94871276955871,
+            "y": 0.9188782724013436,
+            "z": 19.858949661254883
+          }
+        },
+        {
+          "target": "zastawka",
+          "steps": 4321,
+          "combatSteps": 0,
+          "progressSteps": 1,
+          "payloadSteps": {},
+          "start": {
+            "x": 8.371179729001597,
+            "y": 0.9199992975045461,
+            "z": 14.369839057719219
+          }
+        },
+        {
+          "target": "powrót-0",
+          "steps": 109,
+          "combatSteps": 56,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 8.370128657211266,
+            "y": 0.9199999073316576,
+            "z": 14.370000868818215
+          }
+        },
+        {
+          "target": "powrót-1",
+          "steps": 53,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 11.441844925284386,
+            "y": 0.9200488162969123,
+            "z": 14.885374596342444
+          }
+        },
+        {
+          "target": "powrót-2",
+          "steps": 299,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 11.993623212329112,
+            "y": 0.9199455549751292,
+            "z": 10.483811892569065
+          }
+        },
+        {
+          "target": "powrót-3",
+          "steps": 21,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": -37.49656342715025,
+            "y": 0.8968555090759764,
+            "z": 9.997615348431282
+          }
+        },
+        {
+          "target": "powrót-4",
+          "steps": 120,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": -38.018804259132594,
+            "y": 0.8989545946751605,
+            "z": 10.94395737349987
+          }
+        },
+        {
+          "target": "powrót-5",
+          "steps": 155,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": -27.52270121872425,
+            "y": 6.419999728692346,
+            "z": 11.500365392221283
+          }
+        },
+        {
+          "target": "powrót-6",
+          "steps": 171,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": -6.491660013794899,
+            "y": 6.419135557654954,
+            "z": 11.500050020073104
+          }
+        },
+        {
+          "target": "szyb",
+          "steps": 124,
+          "combatSteps": 0,
+          "progressSteps": 60,
+          "payloadSteps": {},
+          "start": {
+            "x": -6.000204332576686,
+            "y": 6.419253694060899,
+            "z": -10.949277743697166
+          }
+        }
+      ]
+    },
+    {
+      "id": "m16-sala-monitorow",
+      "success": true,
+      "reason": "",
+      "position": {
+        "x": 156.16705326659468,
+        "y": 10.690200056102185,
+        "z": 12.555189173373684
+      },
+      "target": "szyb",
+      "time": 62.333333333333336,
+      "replay": "",
+      "checksum": 4184137133,
+      "segments": [
+        {
+          "target": "brama",
+          "steps": 171,
+          "combatSteps": 0,
+          "progressSteps": 30,
+          "payloadSteps": {},
+          "start": { "x": 3, "y": 0.92, "z": 0.5 }
+        },
+        {
+          "target": "cp-przed-hala",
+          "steps": 163,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 29.485100492136553,
+            "y": 0.8929549289678107,
+            "z": 0.7499999406098755
+          }
+        },
+        {
+          "target": "wlaz",
+          "steps": 319,
+          "combatSteps": 0,
+          "progressSteps": 90,
+          "payloadSteps": {},
+          "start": {
+            "x": 53.645632684230804,
+            "y": 0.8976156545613776,
+            "z": 0.7500029738117746
+          }
+        },
+        {
+          "target": "cp-przed-korytarzem",
+          "steps": 468,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 81.6503829946984,
+            "y": 0.9199491632170975,
+            "z": -2.6905231562452343
+          }
+        },
+        {
+          "target": "korytarz",
+          "steps": 258,
+          "combatSteps": 0,
+          "progressSteps": 1,
+          "payloadSteps": {},
+          "start": {
+            "x": 93.65628611296415,
+            "y": 12.31296991975978,
+            "z": 1.7500010059352178
+          }
+        },
+        {
+          "target": "cp-przed-sala",
+          "steps": 183,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 129.3025153502822,
+            "y": 11.00267963646911,
+            "z": 1.7498446779281949
+          }
+        },
+        {
+          "target": "sala",
+          "steps": 115,
+          "combatSteps": 0,
+          "progressSteps": 1,
+          "payloadSteps": {},
+          "start": {
+            "x": 152.21882663294673,
+            "y": 10.999941113172099,
+            "z": 0.49059732258319855
+          }
+        },
+        {
+          "target": "cp-marta",
+          "steps": 31,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 154.43080082745587,
+            "y": 10.999145372006751,
+            "z": 0.2665085853003575
+          }
+        },
+        {
+          "target": "pobieranie",
+          "steps": 1625,
+          "combatSteps": 0,
+          "progressSteps": 1500,
+          "payloadSteps": {},
+          "start": {
+            "x": 159.5269502401352,
+            "y": 10.298985986039042,
+            "z": 0.25022680943948217
+          }
+        },
+        {
+          "target": "szyb",
+          "steps": 407,
+          "combatSteps": 0,
+          "progressSteps": 60,
+          "payloadSteps": {},
+          "start": {
+            "x": 162.21177672967946,
+            "y": 9.950039602874313,
+            "z": 2.6434770686871047
+          }
+        }
+      ]
+    },
+    {
+      "id": "m17-przerwa-w-dostawie",
+      "success": true,
+      "reason": "",
+      "position": {
+        "x": -7.238397511811854,
+        "y": 1.1299938065640163,
+        "z": -0.09897133985168693
+      },
+      "target": "szyb",
+      "time": 89.4,
+      "replay": "",
+      "checksum": 3476067102,
+      "segments": [
+        {
+          "target": "huty",
+          "steps": 1530,
+          "combatSteps": 477,
+          "progressSteps": 154,
+          "payloadSteps": {},
+          "start": { "x": 0, "y": 0.92, "z": 3 }
+        },
+        {
+          "target": "szyna-1",
+          "steps": 480,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 57.301830339325186,
+            "y": 1.5199998894604505,
+            "z": 0.045482363551855115
+          }
+        },
+        {
+          "target": "bulwar",
+          "steps": 1302,
+          "combatSteps": 507,
+          "progressSteps": 150,
+          "payloadSteps": {},
+          "start": {
+            "x": 0.5758252367377281,
+            "y": 0.9190742366481572,
+            "z": 2.8374333567917347
+          }
+        },
+        {
+          "target": "szyna-2",
+          "steps": 389,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": -0.020183078944689795,
+            "y": 4.160003009572392,
+            "z": -55.138347625732465
+          }
+        },
+        {
+          "target": "tama",
+          "steps": 1174,
+          "combatSteps": 363,
+          "progressSteps": 150,
+          "payloadSteps": {},
+          "start": {
+            "x": -0.0008910812175599858,
+            "y": 0.9200649244521628,
+            "z": 2.4278450682759285
+          }
+        },
+        {
+          "target": "szyna-3",
+          "steps": 374,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 0.01446946427428486,
+            "y": -1.8402732776667108,
+            "z": 57.21268473287949
+          }
+        },
+        {
+          "target": "szyb",
+          "steps": 115,
+          "combatSteps": 0,
+          "progressSteps": 60,
+          "payloadSteps": {},
+          "start": {
+            "x": -0.04177505895495415,
+            "y": 0.9200521296734223,
+            "z": 3.5285127088427544
+          }
+        }
+      ]
+    },
+    {
+      "id": "m18-strojenie",
+      "success": true,
+      "reason": "",
+      "position": {
+        "x": 186.13165283203125,
+        "y": -1.4799758361841668,
+        "z": 0.10409538068154234
+      },
+      "target": "winda",
+      "time": 76.48333333333333,
+      "replay": "",
+      "checksum": 3592721938,
+      "segments": [
+        {
+          "target": "cp-przed-targiem",
+          "steps": 266,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": { "x": 0, "y": -5.08, "z": 0 }
+        },
+        {
+          "target": "targ",
+          "steps": 56,
+          "combatSteps": 0,
+          "progressSteps": 1,
+          "payloadSteps": {},
+          "start": {
+            "x": 40.25631113280542,
+            "y": 0.9199719523749081,
+            "z": -1.9532528519630432
+          }
+        },
+        {
+          "target": "cp-przed-wezlem",
+          "steps": 596,
+          "combatSteps": 136,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 44.18629886955023,
+            "y": 0.917636675927497,
+            "z": -0.8407773524522781
+          }
+        },
+        {
+          "target": "wezel",
+          "steps": 751,
+          "combatSteps": 320,
+          "progressSteps": 1,
+          "payloadSteps": {},
+          "start": {
+            "x": 88.00080770254135,
+            "y": 0.9198630645405501,
+            "z": -2.7500544431354683
+          }
+        },
+        {
+          "target": "podejście-0",
+          "steps": 36,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 116.88794952630997,
+            "y": 0.9222698542289436,
+            "z": 2.750061762442783
+          }
+        },
+        {
+          "target": "podejście-1",
+          "steps": 18,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 117.90445367246866,
+            "y": 0.920360791918938,
+            "z": 3.930893301963806
+          }
+        },
+        {
+          "target": "podejście-2",
+          "steps": 48,
+          "combatSteps": 0,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 119.37315198034048,
+            "y": 0.9205839406349696,
+            "z": 4.327995647676289
+          }
+        },
+        {
+          "target": "cp-przed-placem",
+          "steps": 2323,
+          "combatSteps": 2110,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 119.78583645634353,
+            "y": 0.9200339151357184,
+            "z": 0.5487310215830803
+          }
+        },
+        {
+          "target": "przekaznik",
+          "steps": 73,
+          "combatSteps": 73,
+          "progressSteps": 22,
+          "payloadSteps": {},
+          "start": {
+            "x": 145.05247899889946,
+            "y": 1.2204722166061401,
+            "z": 0.25570566579699516
+          }
+        },
+        {
+          "target": "winda",
+          "steps": 422,
+          "combatSteps": 0,
+          "progressSteps": 60,
+          "payloadSteps": {},
+          "start": {
+            "x": 156.00958849315066,
+            "y": 0.9197779022036912,
+            "z": 0.060483279172331095
+          }
+        }
+      ]
+    },
+    {
+      "id": "m19-pion",
+      "success": true,
+      "reason": "",
+      "position": {
+        "x": 102.63536071777352,
+        "y": 130.91904122318374,
+        "z": 0.00063630857039251
+      },
+      "target": "wejscie",
+      "time": 210.2,
+      "replay": "",
+      "checksum": 3986792884,
+      "segments": [
+        {
+          "target": "kod-1",
+          "steps": 133,
+          "combatSteps": 0,
+          "progressSteps": 90,
+          "payloadSteps": {},
+          "start": { "x": -13, "y": 0.92, "z": 0 }
+        },
+        {
+          "target": "jazda-1",
+          "steps": 3600,
+          "combatSteps": 132,
+          "progressSteps": 1,
+          "payloadSteps": {},
+          "start": {
+            "x": -4.114119529724121,
+            "y": 0.921,
+            "z": -0.00003323967393953353
+          }
+        },
+        {
+          "target": "kod-2",
+          "steps": 322,
+          "combatSteps": 0,
+          "progressSteps": 90,
+          "payloadSteps": {},
+          "start": {
+            "x": -0.0007332859095185995,
+            "y": 40.921,
+            "z": -0.0601993054151535
+          }
+        },
+        {
+          "target": "jazda-2",
+          "steps": 3300,
+          "combatSteps": 250,
+          "progressSteps": 1,
+          "payloadSteps": {},
+          "start": {
+            "x": 30.932140350341797,
+            "y": 40.921,
+            "z": -0.00005188890645513311
+          }
+        },
+        {
+          "target": "kratownica",
+          "steps": 275,
+          "combatSteps": 0,
+          "progressSteps": 1,
+          "payloadSteps": {},
+          "start": {
+            "x": 35.17078399658203,
+            "y": 80.921,
+            "z": -0.0019116709008812904
+          }
+        },
+        {
+          "target": "kod-3",
+          "steps": 131,
+          "combatSteps": 0,
+          "progressSteps": 90,
+          "payloadSteps": {},
+          "start": {
+            "x": 66.15562929213047,
+            "y": 80.91800447756395,
+            "z": 0.37634577974677086
+          }
+        },
+        {
+          "target": "jazda-3",
+          "steps": 4200,
+          "combatSteps": 85,
+          "progressSteps": 1,
+          "payloadSteps": {},
+          "start": {
+            "x": 75.90093231201172,
+            "y": 80.921,
+            "z": 0.017084280028939247
+          }
+        },
+        {
+          "target": "cp-przed-sluza",
+          "steps": 497,
+          "combatSteps": 314,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": {
+            "x": 79.93313598632812,
+            "y": 130.92100000000002,
+            "z": 0.022086603567004204
+          }
+        },
+        {
+          "target": "sluza",
+          "steps": 125,
+          "combatSteps": 0,
+          "progressSteps": 120,
+          "payloadSteps": {},
+          "start": {
+            "x": 100.47568987309933,
+            "y": 130.9199331236814,
+            "z": -0.0004034011726616882
+          }
+        },
+        {
+          "target": "wejscie",
+          "steps": 29,
+          "combatSteps": 0,
+          "progressSteps": 29,
+          "payloadSteps": {},
+          "start": {
+            "x": 102.63536071780008,
+            "y": 130.91904122318374,
+            "z": 0.000636308570418908
+          }
+        }
+      ]
+    },
+    {
+      "id": "m20-cisza",
+      "success": false,
+      "reason": "śmierć gracza",
+      "position": {
+        "x": 0.7049387246370316,
+        "y": 0.9199168434706735,
+        "z": 2.0950990427518263
+      },
+      "target": "transfer",
+      "time": 51.4,
+      "replay": "bot-replays/assist/m20-cisza-r24.neoreplay.json",
+      "checksum": 2777232148,
+      "segments": [
+        {
+          "target": "cp-hala",
+          "steps": 818,
+          "combatSteps": 431,
+          "progressSteps": 0,
+          "payloadSteps": {},
+          "start": { "x": -77, "y": 0.92, "z": 0 }
+        },
+        {
+          "target": "obrona",
+          "steps": 884,
+          "combatSteps": 756,
+          "progressSteps": 1,
+          "payloadSteps": {},
+          "start": {
+            "x": -16.50320255756378,
+            "y": 0.9225316601805389,
+            "z": 0.0009975332068279386
+          }
+        },
+        {
+          "target": "nosnik",
+          "steps": 105,
+          "combatSteps": 0,
+          "progressSteps": 90,
+          "payloadSteps": {},
+          "start": {
+            "x": -1.6577307656407356,
+            "y": 0.9195267950926791,
+            "z": 2.4450631737709045
+          }
+        },
+        {
+          "target": "transfer",
+          "steps": 1277,
+          "combatSteps": 1276,
+          "progressSteps": 1277,
+          "payloadSteps": {},
+          "start": {
+            "x": 0.20282788790654527,
+            "y": 0.9200506640409003,
+            "z": -0.1685550071507791
+          }
+        }
+      ]
+    }
+  ]
+}

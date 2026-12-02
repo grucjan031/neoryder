@@ -14,6 +14,41 @@ const view: BotView = {
   state: 'playing',
   enemies: [],
 };
+it('podczas jazdy windą odpiera bliskiego przeciwnika bez tarczy', () => {
+  const bot = new MissionBot(
+    [{ id: 'a', point: start, ride: true, kind: 'reach' }],
+    undefined,
+    true,
+  );
+  const input = bot.next({
+    ...view,
+    enemies: [
+      {
+        x: 0,
+        y: tuning.player.eyeHeight - tuning.player.capsuleHeight / 2,
+        z: -3,
+      },
+    ],
+  });
+  expect(input.held.has('attack')).toBe(true);
+  expect(input.held.has('power')).toBe(true);
+});
+it('na podejściu do rampy M09 idzie do celu pod ostrzałem', () => {
+  const bot = new MissionBot(
+    [{ id: 'cp-rampa', point: end }],
+    undefined,
+    false,
+    true,
+    undefined,
+    'm09-brat',
+    true,
+  );
+  expect(
+    bot
+      .next({ ...view, enemies: [{ x: 0, y: 1, z: -3 }] })
+      .held.has('moveForward'),
+  ).toBe(true);
+});
 it('skręca do węzła grafu z ograniczoną prędkością', () => {
   const bot = new MissionBot([{ id: 'a', point: end }], {
     path: () => [start, { x: 10, y: 0, z: 0 }, end],
@@ -21,6 +56,33 @@ it('skręca do węzła grafu z ograniczoną prędkością', () => {
   expect(
     bot.next(view).lookDelta.x * tuning.player.lookSensitivity,
   ).toBeCloseTo(tuning.bot.turnRadS * SIM_DT);
+});
+it('M13 podchodzi bliżej na skrzydle w assist, zachowując dystans na Normalnym', () => {
+  const approach = (assist: boolean) =>
+    new MissionBot(
+      [{ id: 'a', point: end }],
+      undefined,
+      false,
+      true,
+      undefined,
+      'm13-kamerton',
+      assist,
+    ).next({ ...view, enemies: [{ x: 0, y: 1, z: -15 }] }).held;
+  expect(approach(false).has('moveBack')).toBe(true);
+  expect(approach(true).has('moveBack')).toBe(false);
+});
+it('M20 utrzymuje interakcję i porusza się w obronie konsoli pod ostrzałem', () => {
+  const bot = new MissionBot(
+    [{ id: 'a', kind: 'defend', point: start, guardRadius: 2 }],
+    undefined,
+    false,
+    true,
+    undefined,
+    'm20-cisza',
+  );
+  const held = bot.next({ ...view, enemies: [{ x: 0, y: 1, z: -4 }] }).held;
+  expect(held.has('power2')).toBe(true);
+  expect(held.has('moveRight')).toBe(true);
 });
 it('wybiera bliższego widocznego przeciwnika i pomija zaliczony cel', () => {
   const bot = new MissionBot([
@@ -50,4 +112,11 @@ it('próbuje skoku i obejścia przed zgłoszeniem utknięcia', () => {
   expect(actions.has('jump')).toBe(true);
   expect(actions.has('moveLeft') || actions.has('moveRight')).toBe(true);
   expect(bot.stuck).toBe(true);
+});
+it('czeka na otwarcie zastawki przez pełne odliczanie bez fałszywego utknięcia', () => {
+  const bot = new MissionBot([
+    { id: 'a', point: end, kind: 'killBoss', waitForClock: true },
+  ]);
+  for (let i = 0; i < 72 / SIM_DT; i++) bot.next(view);
+  expect(bot.stuck).toBe(false);
 });
