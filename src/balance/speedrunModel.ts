@@ -30,7 +30,7 @@ export function sustainedSpeed() {
   );
 }
 
-function route(
+export function missionRoute(
   level: LevelDefinition,
   ids: string[],
   walk: (a: Point, b: Point) => number,
@@ -81,6 +81,43 @@ function route(
   }
   // W Śluzie pozycja grodzi jest na pomoście. Dojście do niej po dnie komory nie uruchamia interakcji.
   if (level.id === 'm12-sluza') {
+    const sediment = level.hazards?.find((h) => h.id === 'osad');
+    if (sediment?.kind === 'flood') {
+      const bridge = level.blocks.find(
+        (b) =>
+          b.walkable &&
+          b.material === 'steel_grating' &&
+          b.position.x > sediment.position.x - sediment.size.x / 2 &&
+          b.position.x < sediment.position.x + sediment.size.x / 2 &&
+          b.size.x > sediment.size.z,
+      );
+      if (bridge) {
+        const steps = level.blocks.filter(
+          (b) =>
+            b.walkable &&
+            b.material === bridge.material &&
+            b.position.z === bridge.position.z &&
+            b.position.y > 0 &&
+            b.position.y < bridge.position.y,
+        );
+        const low = steps.filter(
+          (b) => b.position.y === Math.min(...steps.map((s) => s.position.y)),
+        );
+        const ends = [
+          low.filter((b) => b.position.x < bridge.position.x).at(-1),
+          low.find((b) => b.position.x > bridge.position.x),
+        ];
+        const i = stops.findIndex((s) => s.id === 'cp-przed-b');
+        if (i >= 0)
+          stops.splice(
+            i,
+            0,
+            ...ends.flatMap((b, j) =>
+              b ? [{ id: 'osad-' + j, point: b.position }] : [],
+            ),
+          );
+      }
+    }
     for (const [sectionId, goal] of [
       ['komora-a', 'grodz-1'],
       ['komora-b', 'grodz-2'],
@@ -223,7 +260,7 @@ export function modelSpeedruns() {
         0,
       );
     };
-    const path = route(level, ids, walk);
+    const path = missionRoute(level, ids, walk);
     for (const o of goals) {
       let seconds = 'holdS' in o ? o.holdS : 0;
       if (level.chorusRelay?.objective === o.id) seconds = 0; // Trafienie przekaźnika wywołuje done().

@@ -9,7 +9,7 @@ import { Rumble } from './core/input/rumble';
 import { tuning, createTuningGui } from './core/tuning';
 import { applyLookPreset } from './render/lookPresets';
 import type { GameContext } from './core/context';
-import { scenes } from './scenes';
+import { scenes, type Scene as GameScene } from './scenes';
 import { loadMetaManager } from './progression/metaSave';
 import { sceneCores } from './progression/coreEquipment';
 import { defaultCommands as commands } from './ui/debugCommands';
@@ -238,7 +238,13 @@ async function main(): Promise<void> {
   const header =
     playback?.header ??
     (await replayHeader(archiveStore, sceneId, seed, params));
-  const scene = createScene();
+  const scene: GameScene =
+    playback?.header.bot && sceneId === 'mission'
+      ? new (await import('./scenes/mission')).MissionScene({
+          loadModels: false,
+          peaceful: playback.header.bot.peaceful,
+        })
+      : createScene();
   const replay = new ReplaySession(
     header,
     playback,

@@ -13,3 +13,5 @@ graphify-out/cache/
 graphify-out/.graphify_*
 tools/textures/raw/
 debug.log
+
+bot-replays/
