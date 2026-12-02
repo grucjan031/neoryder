@@ -19,6 +19,17 @@
   "eliteEnemy": "executor",
   "eliteEnemies": ["executor", "orbisStrikeLead"],
   "mutatorEveryWaves": 3,
+  "variety": {
+    "cycleMutators": true,
+    "event": {
+      "kind": "swarm",
+      "label": "Rój szturmowy",
+      "everyWaves": 4,
+      "offset": 1,
+      "pool": ["drone", "gunner"],
+      "healthScale": 0.75
+    }
+  },
   "stackMutatorsFromWave": 15,
   "threatTierEveryWaves": 5,
   "implantEveryWaves": 3,

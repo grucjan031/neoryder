@@ -1,6 +1,15 @@
 import GUI from 'lil-gui';
 
 export const tuning = {
+  speedrunModel: {
+    routeFactor: 1.25,
+    // Kontrola M12: automat 39,6 s wobec 30,4 s modelu (+30%); człowiek ścina zakręty lepiej, bierzemy połowę.
+    liveRouteFactor: 1.15,
+    gold: 1.1,
+    silver: 1.35,
+    bronze: 1.8,
+    roundS: 5,
+  },
   range: {
     windowS: 5,
     minSpanS: 0.5,
