@@ -1,3 +1,4 @@
+import { openReplay, replayHeader, ReplaySession } from './ui/replaySession';
 import StatsPanel from 'stats.js';
 import { EventBus } from './core/events';
 import { Rng } from './core/rng';
@@ -84,6 +85,11 @@ async function main(): Promise<void> {
   const glyphsOff = bindInputGlyphs(bus);
   const unbindKeyboard = bindKeyboardNavigation(document);
   const navigation = new PadNavigation();
+  const archiveStore = createIndexedDbSaveStore();
+  const playback = await openReplay(
+    new URLSearchParams(location.search),
+    archiveStore.replays!,
+  );
   const params = new URLSearchParams(location.search);
   setDifficultyOverride(params.get('difficulty'));
   // Decyzja właściciela 18.11: nowy gracz startuje na Trudnym (Normalny ≈ dawna gra).
@@ -110,7 +116,8 @@ async function main(): Promise<void> {
     requested,
     getLiteFx() ? 1 : readSplashAct(),
   );
-  const debug = import.meta.env.DEV || params.get('debug') === '1';
+  const debug =
+    !!playback || import.meta.env.DEV || params.get('debug') === '1';
   if (requested === null) {
     const input = new Input(app, undefined, {
       bus,
@@ -190,14 +197,15 @@ async function main(): Promise<void> {
   ]);
   bootSplash?.setProgress(0.35);
   const seed =
-    sceneId === 'weekly'
+    playback?.header.seed ??
+    (sceneId === 'weekly'
       ? weeklyChallenge(currentWeek(debug)).key
       : (params.get('seed') ??
         (sceneId === 'arena-mutators'
           ? new Date().toISOString().slice(0, 10)
           : Array.from(crypto.getRandomValues(new Uint32Array(4)), (value) =>
               value.toString(16),
-            ).join('-')));
+            ).join('-'))));
   const renderer = new WebGLRenderer({ antialias: !getLiteFx() });
   renderer.setPixelRatio(
     getLiteFx() ? LITE_PIXEL_RATIO : window.devicePixelRatio,
@@ -227,13 +235,24 @@ async function main(): Promise<void> {
   );
   camera.position.set(8, 6, 10);
   camera.lookAt(0, 2, 0);
+  const header =
+    playback?.header ??
+    (await replayHeader(archiveStore, sceneId, seed, params));
   const scene = createScene();
+  const replay = new ReplaySession(
+    header,
+    playback,
+    archiveStore.replays!,
+    bus,
+    (name) => scene.query?.(name),
+  );
   const settings = loadSettings();
   tuning.camera.fov = settings.fov;
   const input = new Input(renderer.domElement, () => settings.bindings, {
     bus,
     settings: () => settings.gamepad,
     accessibility: () => settings.accessibility,
+    keyboardActions: !playback,
   });
   const rumble = new Rumble(
     bus,
@@ -248,6 +267,7 @@ async function main(): Promise<void> {
   const loop = new GameLoop(
     {
       beforeFrame: (frameDt) => {
+        if (replay.playback) return;
         let scope: HTMLElement | undefined;
         input.update(frameDt, () => {
           scope = padScope();
@@ -274,12 +294,18 @@ async function main(): Promise<void> {
       step: (dt) => {
         profiler?.begin('step');
         try {
-          scene.step(dt, input.snapshot());
+          replay.advance(
+            dt,
+            feel.playerDt(dt),
+            () => input.snapshot(),
+            (stepDt, snapshot) => scene.step(stepDt, snapshot),
+          );
         } finally {
           profiler?.end();
         }
       },
       render: (alpha, frameDt) => {
+        replay.render();
         syncAudioPause();
         stats?.begin();
         if (camera.fov !== tuning.camera.fov) {
@@ -372,10 +398,13 @@ async function main(): Promise<void> {
     input,
     bus,
     audio,
+    replayChoices: replay.choices,
+    attemptStartedAt: header.startedAt,
+    replayWeek: sceneId === 'weekly' ? seed.replace(/^weekly:/, '') : undefined,
     rng: new Rng(seed),
     loop,
     tuning,
-    debug,
+    debug: playback?.header.debug ?? debug,
     camera,
     commands,
   };
@@ -421,7 +450,7 @@ async function main(): Promise<void> {
     if (device === 'keyboardMouse' && !input.pointerLocked)
       setInputHint(hint, keyboardHint, padHint);
   });
-  app.append(hint);
+  if (!playback) app.append(hint);
   const ownsInterface = (): boolean =>
     document.querySelector(
       '.run-screen:not([hidden]), .hub-screen:not([hidden]), .build-select:not([hidden]), .hud__death:not([hidden]), [data-mission-summary][open], [data-speedrun-summary][open], [data-mission-debrief][open]',
@@ -472,6 +501,7 @@ async function main(): Promise<void> {
     () => pauseMenu.show(canReturnToHub()),
   );
   const pauseMenu = new PauseMenu({
+    replay: debug ? (args) => replay.command(args) : undefined,
     infoProvider: () => ({
       seed: (scene.query?.('runState') as RunState | undefined)?.seed ?? seed,
       scene: scene.id,
@@ -489,7 +519,12 @@ async function main(): Promise<void> {
     loop.paused = true;
     syncAudioPause();
     input.clear();
-    if (ownsInterface() || settingsScreen.visible || pauseMenu.visible) return;
+    if (
+      (!replay.playback && ownsInterface()) ||
+      settingsScreen.visible ||
+      pauseMenu.visible
+    )
+      return;
     pauseMenu.show(canReturnToHub());
     if (input.pointerLocked) document.exitPointerLock();
   };
@@ -501,7 +536,7 @@ async function main(): Promise<void> {
       (!event.isTrusted && input.activeDevice.device === 'gamepad') ||
       settingsScreen.visible ||
       pauseMenu.visible ||
-      ownsInterface() ||
+      (!replay.playback && ownsInterface()) ||
       padScope()?.matches('.hub-map, .sector-map, .mission-dialogue-player')
     )
       return;
@@ -517,7 +552,7 @@ async function main(): Promise<void> {
     loop.paused = false;
     syncAudioPause();
     unlockAudio();
-    input.requestPointerLock();
+    if (!replay.playback) input.requestPointerLock();
     if (input.activeDevice.device === 'keyboardMouse')
       setInputHint(
         hint,
@@ -529,12 +564,24 @@ async function main(): Promise<void> {
   };
   renderer.domElement.addEventListener('click', resume);
   const feel = new FeelSystem(bus, loop, tuning);
-  ctx.feel = feel;
-  const gui = debug ? createTuningGui() : undefined;
+  ctx.feel = playback
+    ? {
+        playerDt: (dt) => replay.playerDt ?? dt,
+        get focusActive() {
+          return feel.focusActive;
+        },
+      }
+    : feel;
+  const gui = debug && !playback ? createTuningGui() : undefined;
   if (stats) document.body.append(stats.dom);
   const builtinOff = [
     commands.register('core', 'core <blade|power> <id|none>', (args) =>
       cores.command(args),
+    ),
+    commands.register(
+      'replay',
+      'replay record|stop|export|load|play|speed',
+      (args) => replay.command(args),
     ),
     commands.register('help', 'help', () => commands.help()),
     commands.register('seed', 'seed', () => seed),
@@ -624,7 +671,10 @@ async function main(): Promise<void> {
         return week;
       }),
     );
-  const command = (line: string): string => commands.execute(line);
+  const command = (line: string): string =>
+    replay.playback && !/^replay(?:\s|$)/i.test(line.trim())
+      ? 'Podczas odtwarzania dostępne są polecenia replay.'
+      : commands.execute(line);
   if (profiler) {
     builtinOff.push(
       commands.register(
@@ -645,26 +695,28 @@ async function main(): Promise<void> {
       tick: () => loop.tick,
       sceneId: () => scene.id,
       query: (name: string) =>
-        name === 'weekly'
-          ? (scene.query?.('weekly') ?? weeklyChallenge(currentWeek(debug)))
-          : name === 'cores'
-            ? cores.selection
-            : name === 'frameProfile'
-              ? profiler?.averages
-              : name === 'renderInfo'
-                ? renderInfo?.snapshot
-                : name === 'audioState'
-                  ? audio.state
-                  : name === 'lastSound'
-                    ? audio.lastSound
-                    : name === 'music'
-                      ? {
-                          state: director?.state,
-                          playing: music?.playing ?? null,
-                        }
-                      : name === 'recentSounds'
-                        ? [...audio.recentSounds]
-                        : scene.query?.(name),
+        name === 'replay'
+          ? replay.status()
+          : name === 'weekly'
+            ? (scene.query?.('weekly') ?? weeklyChallenge(currentWeek(debug)))
+            : name === 'cores'
+              ? cores.selection
+              : name === 'frameProfile'
+                ? profiler?.averages
+                : name === 'renderInfo'
+                  ? renderInfo?.snapshot
+                  : name === 'audioState'
+                    ? audio.state
+                    : name === 'lastSound'
+                      ? audio.lastSound
+                      : name === 'music'
+                        ? {
+                            state: director?.state,
+                            playing: music?.playing ?? null,
+                          }
+                        : name === 'recentSounds'
+                          ? [...audio.recentSounds]
+                          : scene.query?.(name),
       command,
     });
   }
@@ -678,6 +730,7 @@ async function main(): Promise<void> {
     if (disposed) return;
     disposed = true;
     loop.stop();
+    replay.dispose();
     profiler?.dispose();
     focusOff();
     window.removeEventListener('keydown', pauseKey, true);

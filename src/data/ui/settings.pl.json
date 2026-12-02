@@ -24,6 +24,8 @@
   "screenShake": "Wstrząsy kamery",
   "flashes": "Błyski ekranu",
   "cameraTilt": "Przechyły i zoom kamery",
+  "autoReplay": "Zapis ostatnich przebiegów",
+  "autoReplayHint": "Pamiętaj trzy ostatnie próby do odtworzenia błędu.",
   "missionHints": "Podpowiedzi w misjach",
   "missionHintsHint": "Pokazuj krótkie instrukcje przy pierwszym spotkaniu z mechaniką.",
   "quality": "Jakość grafiki",

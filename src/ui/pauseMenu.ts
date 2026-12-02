@@ -20,6 +20,7 @@ export class PauseMenu {
   constructor(
     private readonly actions: {
       infoProvider?(): { seed: string; scene: string };
+      replay?(args: string[]): string;
       resume(): void;
       settings(): void;
       hub(): void;
@@ -46,6 +47,28 @@ export class PauseMenu {
     };
     button(text.resume, actions.resume, 'primary');
     button(text.title, actions.settings);
+    if (actions.replay) {
+      const details = document.createElement('details');
+      const summary = el('summary', '', 'Zapis przebiegu');
+      details.append(summary);
+      for (const [label, command] of Object.entries({
+        Nagrywaj: 'record',
+        Zatrzymaj: 'stop',
+        Eksportuj: 'export',
+        'Eksportuj poprzednią próbę': 'export 2',
+        'Wczytaj plik': 'load',
+        'Odtwórz ×1': 'play 1',
+        'Odtwórz ×2': 'play 2',
+        'Odtwórz ×4': 'play 4',
+      }))
+        details.append(
+          uiButton({
+            label,
+            onClick: () => actions.replay?.(command.split(' ')),
+          }),
+        );
+      list.append(details);
+    }
     button(aboutDemoText.title, () => this.about.showControls());
     button(aboutDemoText.report, () => {
       this.refreshInfo();
@@ -82,8 +105,12 @@ export class PauseMenu {
       event.stopPropagation();
       if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
       event.preventDefault();
-      const buttons = [...list.querySelectorAll('button')].filter(
-        (node) => !node.hidden,
+      const buttons = [
+        ...list.querySelectorAll<HTMLElement>('button, summary'),
+      ].filter(
+        (node) =>
+          !node.hidden &&
+          (node.tagName === 'SUMMARY' || !node.closest('details:not([open])')),
       );
       const index = buttons.indexOf(
         document.activeElement as HTMLButtonElement,

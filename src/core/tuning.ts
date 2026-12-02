@@ -10,6 +10,7 @@ export const tuning = {
     bronze: 1.8,
     roundS: 5,
   },
+  replay: { checksumEveryS: 1 },
   range: {
     windowS: 5,
     minSpanS: 0.5,
