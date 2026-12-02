@@ -637,6 +637,7 @@ export const tuning = {
   },
   /** Kamera FPP (#03). Wstrząs: trauma 0..1, amplituda = trauma² × shakeMax. Czasy w s. */
   camera: {
+    keyboardLookPxPerSecond: 850,
     fov: 90,
     /** Bliska płaszczyzna rąk i broni (m), również przy rozszerzonym horyzoncie. */
     viewmodelNearM: 0.03,

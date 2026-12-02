@@ -17,6 +17,7 @@ const distance = (a: Vec3, b: Vec3) =>
 export interface ObjectiveHooks {
   signal(trigger: string): void;
   explode(objective: Extract<MissionObjective, { kind: 'sabotage' }>): void;
+  fuseArmed?(position: Vec3): void;
   reinforce?(wave: string, key: string): void;
 }
 
@@ -375,8 +376,10 @@ export class MissionObjectives {
       this.progress[id] = Math.min(1, (this.progress[id] ?? 0) + dt / duration);
       if (this.progress[id]! < 1 - 1e-9) continue;
       this.progress[id] = 1;
-      if (objective.kind === 'sabotage') this.fuses[id] = objective.fuseS;
-      else this.done(id);
+      if (objective.kind === 'sabotage') {
+        this.fuses[id] = objective.fuseS;
+        this.hooks.fuseArmed?.(objective.position);
+      } else this.done(id);
     }
   }
 

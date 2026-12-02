@@ -141,8 +141,11 @@ export function inputGlyphLabel(
   const mouse = Object.entries(mouseBindings).find(
     ([, owner]) => owner === wanted,
   )?.[0];
+  if (mouse) {
+    const button = keyLabel(`mouse${mouse}`);
+    return code ? `${button} / ${keyLabel(code)}` : button;
+  }
   if (code) return keyLabel(code);
-  if (mouse) return keyLabel(`mouse${mouse}`);
   if (wanted === 'aim') return inputGlyphLabel('block', device, settings);
   return text.unbound;
 }

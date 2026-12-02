@@ -183,10 +183,9 @@ export class EndlessScreens {
       }
       cards.append(card);
     }
-    this.panel.append(
-      cards,
-      this.button(text.skip, () => choose()),
-    );
+    const skip = this.button(text.skip, () => choose());
+    skip.dataset.padBack = '';
+    this.panel.append(cards, skip);
     cards.querySelector('button')?.focus();
   }
 
@@ -318,6 +317,7 @@ export class EndlessScreens {
         ? 'run-screen__card ui-interactive'
         : 'ui-button ui-interactive ui-button--secondary';
     if (id) node.dataset.action = id;
+    if (id === 'hub') node.dataset.padBack = '';
     node.textContent = content;
     node.addEventListener('click', action);
     bindUiFeedback(node, 'confirm');

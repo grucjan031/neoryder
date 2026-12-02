@@ -125,6 +125,14 @@ it('zakładki: strzałki, Home/End i cycle przełączają wybór', () => {
       new KeyboardEvent('keydown', { key: 'Home', bubbles: true }),
     );
   expect(tabs.selected).toBe('a');
+  tabs.buttons.get('a')!.hidden = true;
+  tabs.select('c');
+  tabs.buttons
+    .get('c')!
+    .dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Home', bubbles: true }),
+    );
+  expect(tabs.selected).toBe('b');
 });
 
 it('stepper i przełącznik zmieniają wartość klawiaturą i klikiem', () => {

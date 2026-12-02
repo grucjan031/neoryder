@@ -671,7 +671,17 @@ export function createIndexedDbSaveStore(dbName = 'neoryder'): SaveStore {
   };
 }
 
+const accessibilitySchema = z.object({
+  soundCaptions: z.boolean().catch(false),
+  captionSize: z.enum(['100', '125', '150']).catch('100'),
+  captionBackground: z.enum(['none', 'dim', 'solid']).catch('dim'),
+  toggleSprint: z.boolean().catch(false),
+  toggleBlock: z.boolean().catch(false),
+});
+const defaultAccessibility = () => accessibilitySchema.parse({});
+
 export interface Settings {
+  accessibility: z.infer<typeof accessibilitySchema>;
   lastDistrict?: 'kurogane' | 'bulwar';
   /** Brak w starym zapisie = normal. */
   difficulty?: DifficultyId;
@@ -743,6 +753,7 @@ const gamepadSettingsSchema = z
   .catch(defaultGamepadSettings);
 
 const settingsSchema = z.object({
+  accessibility: accessibilitySchema.catch(defaultAccessibility),
   lastDistrict: z.enum(['kurogane', 'bulwar']).optional().catch(undefined),
   difficulty: difficultyIdSchema.optional().catch(undefined),
   mouseSensitivity: clampedSetting(SETTINGS_RANGES.mouseSensitivity, 1),
@@ -778,6 +789,7 @@ const settingsSchema = z.object({
 });
 const settingsKey = 'neoryder.settings';
 export const defaultSettings = (): Settings => ({
+  accessibility: defaultAccessibility(),
   mouseSensitivity: 1,
   fov: tuning.camera.fov,
   masterVolume: 1,

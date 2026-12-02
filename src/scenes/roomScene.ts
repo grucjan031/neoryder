@@ -995,6 +995,8 @@ export class RoomScene implements Scene {
     }
     if (this.run.modeId === 'assault') {
       this.assault = new Assault(assaultForArena(assaultMode, this.layout), {
+        fuseArmed: (point) =>
+          ctx.bus.emit('mission_cue', { kind: 'fuse', point }),
         signal: () => {},
         explode: (objective) => this.explodeMission(objective, playerId),
       });
@@ -1021,6 +1023,8 @@ export class RoomScene implements Scene {
           ? { objectives: this.options.linearMission.objectives }
           : this.run,
         {
+          fuseArmed: (point) =>
+            ctx.bus.emit('mission_cue', { kind: 'fuse', point }),
           signal: (trigger) => {
             this.missionSignal?.(trigger);
             const done = /^objective:(.+):done$/.exec(trigger);
@@ -2570,6 +2574,7 @@ export class RoomScene implements Scene {
       this.ctx.bus,
       this.ctx.rng.fork(`reinforcement:${key}`),
     );
+    this.ctx.bus.emit('mission_cue', { kind: 'reinforcement' });
     this.reinforcements.push(director);
     director.start();
   }

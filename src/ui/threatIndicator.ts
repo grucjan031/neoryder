@@ -1,4 +1,4 @@
-import type { EntityId } from '../core/events';
+import type { EntityId, EventBus } from '../core/events';
 import type { Vec3 } from '../core/math';
 
 /** Snapshot tylko do odczytu ze sceny; bez zależności od kontrolerów AI. */
@@ -10,6 +10,27 @@ export interface ThreatSource {
     readonly state: string;
     readonly stateTimeS: number;
   };
+}
+
+const sourcesByBus = new WeakMap<EventBus, () => readonly ThreatSource[]>();
+
+export function bindThreatSources(
+  bus: EventBus,
+  get: (() => readonly ThreatSource[]) | undefined,
+): () => void {
+  if (get) sourcesByBus.set(bus, get);
+  return () => {
+    if (sourcesByBus.get(bus) === get) sourcesByBus.delete(bus);
+  };
+}
+
+export function threatPosition(bus: EventBus, id: EntityId): Vec3 | null {
+  return (
+    sourcesByBus
+      .get(bus)?.()
+      .find((enemy) => enemy.id === id && !enemy.removed)?.current.position ??
+    null
+  );
 }
 
 export interface ThreatTelegraph {

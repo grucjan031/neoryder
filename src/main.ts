@@ -29,6 +29,7 @@ import { ALL_MUSIC_LOOPS, loadMusic } from './audio/musicSchema';
 import type { MusicState } from './audio/musicSchema';
 import sfxData from './data/audio/sfx.json';
 import musicData from './data/audio/music.json';
+import uiText from './data/ui/ui.pl.json';
 import {
   createIndexedDbSaveStore,
   loadSettings,
@@ -55,9 +56,12 @@ import { applyUiSettings } from './ui/theme/applySettings';
 import { uiSounds } from './audio/uiSounds';
 import {
   isNavigationButton,
+  bindKeyboardNavigation,
   PadNavigation,
   padScope,
 } from './ui/padNavigation';
+import { SoundCaptions } from './ui/soundCaptions';
+import { threatPosition } from './ui/threatIndicator';
 import './ui/styles.css';
 import './ui/pointerLockHint.css';
 
@@ -78,6 +82,7 @@ async function main(): Promise<void> {
   if (!app) throw new Error('Brak elementu aplikacji.');
   const bus = new EventBus();
   const glyphsOff = bindInputGlyphs(bus);
+  const unbindKeyboard = bindKeyboardNavigation(document);
   const navigation = new PadNavigation();
   const params = new URLSearchParams(location.search);
   setDifficultyOverride(params.get('difficulty'));
@@ -120,6 +125,7 @@ async function main(): Promise<void> {
       );
     });
     const disposePad = (): void => {
+      unbindKeyboard();
       stopPolling();
       input.dispose();
       glyphsOff();
@@ -227,6 +233,7 @@ async function main(): Promise<void> {
   const input = new Input(renderer.domElement, () => settings.bindings, {
     bus,
     settings: () => settings.gamepad,
+    accessibility: () => settings.accessibility,
   });
   const rumble = new Rumble(
     bus,
@@ -279,6 +286,7 @@ async function main(): Promise<void> {
           camera.fov = tuning.camera.fov;
           camera.updateProjectionMatrix();
         }
+        soundCaptions.render();
         feel.update(frameDt);
         profiler?.begin('sceneRender');
         try {
@@ -301,6 +309,12 @@ async function main(): Promise<void> {
     getLiteFx() ? { maxStepsPerFrame: LITE_MAX_STEPS_PER_FRAME } : {},
   );
   // Dźwięk przed sceną: musi usłyszeć entity_spawned gracza z init() sceny.
+  const soundCaptions = new SoundCaptions(
+    bus,
+    () => settings.accessibility.soundCaptions,
+    (id) => threatPosition(bus, id),
+    () => ({ position: camera.position, yaw: camera.rotation.y }),
+  );
   let audioContext: AudioContext | null = null;
   const audio = new AudioSystem(bus, loadSfx(sfxData), {
     createContext: () => {
@@ -311,6 +325,7 @@ async function main(): Promise<void> {
     tuning,
     masterVolume: () => settings.masterVolume,
     sfxVolume: () => settings.sfxVolume,
+    onCue: (sound, point, actor) => soundCaptions.show(sound, point, actor),
     listener: () => ({ position: camera.position, yaw: camera.rotation.y }),
   });
   let audioPaused = false;
@@ -420,6 +435,22 @@ async function main(): Promise<void> {
     (scene.id === 'run' &&
       (scene.query?.('runState') as RunState | undefined)?.loadoutId ===
         'custom');
+  const returnToHub = (): void => {
+    const query = new URLSearchParams({ scene: 'hub' });
+    if (params.get('debug') === '1') query.set('debug', '1');
+    preserveLiteFx(params, query);
+    location.assign(`/?${query}`);
+  };
+  const buildBar = document.querySelector('.build-select__bar');
+  if (buildBar && canReturnToHub()) {
+    const back = document.createElement('button');
+    back.type = 'button';
+    back.className = 'ui-button ui-interactive';
+    back.textContent = uiText.leave.hub.confirm;
+    back.dataset.padBack = '';
+    back.addEventListener('click', returnToHub);
+    buildBar.append(back);
+  }
   const settingsScreen = new SettingsScreen(
     settings,
     () => {
@@ -450,12 +481,7 @@ async function main(): Promise<void> {
       pauseMenu.hide();
       settingsScreen.show();
     },
-    hub: () => {
-      const query = new URLSearchParams({ scene: 'hub' });
-      if (params.get('debug') === '1') query.set('debug', '1');
-      preserveLiteFx(params, query);
-      location.assign(`/?${query}`);
-    },
+    hub: returnToHub,
     // TODO: powrót do listy „Testy map” (tymczasowe, do usunięcia po audycie map).
     menu: () => location.assign(scene.id === 'map-walk' ? '/?maps=1' : '/'),
   });
@@ -475,7 +501,8 @@ async function main(): Promise<void> {
       (!event.isTrusted && input.activeDevice.device === 'gamepad') ||
       settingsScreen.visible ||
       pauseMenu.visible ||
-      ownsInterface()
+      ownsInterface() ||
+      padScope()?.matches('.hub-map, .sector-map, .mission-dialogue-player')
     )
       return;
     if (document.querySelector('.debug-console:not([hidden])')) return;
@@ -659,6 +686,8 @@ async function main(): Promise<void> {
     feel.dispose();
     director?.dispose();
     music?.dispose();
+    unbindKeyboard();
+    soundCaptions.dispose();
     audio.dispose();
     for (const event of unlockEvents)
       window.removeEventListener(event, unlockAudio);

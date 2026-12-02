@@ -326,6 +326,7 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
               parts.button.focus();
             },
           });
+          back.dataset.padBack = '';
           disposeDialogue();
           const title = `${missionText.briefing} · ${mission.title}`;
           dialogue = new MissionDialogue([

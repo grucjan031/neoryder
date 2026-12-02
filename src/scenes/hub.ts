@@ -295,6 +295,16 @@ export class HubScene implements Scene {
       const skip = (event: KeyboardEvent) => {
         if (
           event.code === 'Escape' &&
+          this.talk &&
+          !document.querySelector('dialog[open]')
+        ) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          this.endTalk();
+          return;
+        }
+        if (
+          event.code === 'Escape' &&
           this.cutaway.active &&
           !document.querySelector(
             '.debug-console:not([hidden]), .pause-menu[open]',
@@ -342,7 +352,11 @@ export class HubScene implements Scene {
     }
     this.hubMap =
       this.options.hubMap ??
-      (this.screensOption === undefined ? new HubMap(this.layout) : null);
+      (this.screensOption === undefined
+        ? new HubMap(this.layout, undefined, (station) =>
+            this.stations.open(station),
+          )
+        : null);
     const loadedTexts = loadNpcTexts(
       this.options.npcTexts ?? npcTextData,
       this.layout.npcs ?? [],
