@@ -316,6 +316,8 @@ it.each([false, true])(
     };
     bus.emit('explosion', { ...blast, owner: target });
     expect(applyStatus).not.toHaveBeenCalled();
+    bus.emit('explosion', { ...blast, owner: user, tags: ['#synergy'] });
+    expect(applyStatus).not.toHaveBeenCalled();
     bus.emit('explosion', { ...blast, owner: user });
     for (const id of [target, edge])
       expect(applyStatus).toHaveBeenCalledWith(id, {

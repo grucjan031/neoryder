@@ -2,6 +2,7 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import { loadoutDefinitions } from '../../src/progression/loadout';
 import { HtmlRunScreens } from '../../src/ui/runScreens';
+import { ReplayChoices } from '../../src/core/replayChoices';
 import type { RunScreenView } from '../../src/ui/runScreens';
 
 const active = new Set<HtmlRunScreens>();
@@ -160,6 +161,25 @@ const confirmModal = async (): Promise<void> => {
     .click();
   await flush();
 };
+
+it('zapisuje wyjście ze sklepu jako decyzję next bez zdarzenia DOM', () => {
+  const screens = new HtmlRunScreens();
+  active.add(screens);
+  const record = vi.fn();
+  const choices = new ReplayChoices(record, false);
+  screens.show(
+    { ...view, screen: 'shop' },
+    {
+      selectNode() {},
+      menu() {},
+      next: choices.bind('next', () => {}),
+    },
+  );
+  document
+    .querySelector<HTMLButtonElement>('.run-screen__actions button:last-child')!
+    .click();
+  expect(record).toHaveBeenCalledExactlyOnceWith({ name: 'next', args: [] });
+});
 
 it('shop disables unaffordable items and rest forwards the upgrade id', async () => {
   const screens = new HtmlRunScreens();

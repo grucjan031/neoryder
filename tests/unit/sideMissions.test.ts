@@ -19,6 +19,38 @@ import { metaStateSchema } from '../../src/progression/metaStateSchema';
 const contracts = [...missionDefinitions.values()].filter(
   (m) => m.kind === 'side',
 );
+it('odrzuca próbę Na czas bez progów medali przed rozpoczęciem zlecenia', async () => {
+  const mission = missionDefinitions.get('z01-lewy-prad')!;
+  const store = createMemorySaveStore();
+  const meta = new MetaManager(createStarterMetaState());
+  meta.acceptContract(
+    mission.contract!.contact,
+    new Set([mission.contract!.after]),
+  );
+  await saveMetaManager(store, meta);
+  const scene = new MissionScene({
+    store,
+    loadModels: false,
+    params: new URLSearchParams({ mission: mission.id, speedrun: '1' }),
+  });
+  try {
+    await expect(
+      scene.init(
+        {
+          commands: new CommandRegistry(),
+          bus: new EventBus(),
+          rng: new Rng('z01'),
+          tuning,
+          debug: true,
+          loop: new GameLoop({ step() {}, render() {} }),
+        },
+        new Scene(),
+      ),
+    ).rejects.toThrow('Tryb Na czas jest niedostępny dla tej misji.');
+  } finally {
+    scene.dispose();
+  }
+});
 it('bramka R23 wymaga sześciu zleceń od różnych mieszkańców', () => {
   expect(
     new Set(contracts.map((m) => m.contract?.giver)).size,

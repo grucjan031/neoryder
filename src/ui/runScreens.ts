@@ -498,7 +498,7 @@ export class HtmlRunScreens implements RunScreens {
       );
       heal.classList.add('run-screen__heal');
       heal.disabled = view.state.credits < (view.healPrice ?? 0);
-      this.button(text.leave, actions.next, row);
+      this.button(text.leave, () => actions.next(), row);
       this.barHint();
     } else if (view.screen === 'rest') {
       const heal = this.button(text.heal, () => actions.rest?.('heal'));
@@ -516,7 +516,7 @@ export class HtmlRunScreens implements RunScreens {
       this.barHint();
     } else {
       this.line(text.placeholder);
-      this.button(text.next, actions.next);
+      this.button(text.next, () => actions.next());
     }
   }
 

@@ -127,7 +127,7 @@ Każde wyzwolenie emituje `synergy_triggered { synergy, user }`.
 
 ## Kolejność wykonania w `fire(event, facts)`
 
-1. Zdarzenie z tagiem `#synergy` jest odrzucane od razu.
+1. Zdarzenie z tagiem `#synergy` jest odrzucane od razu. Dotyczy to również wybuchów. Detonator Helixy spowalnia przy zwykłym wybuchu gracza, a wybuch pochodzący z synergii pomija.
 2. Iteracja po definicjach synergii (kolejność wczytania), potem po wyzwalaczach implantów i talentów. Dla każdej: zgodne `event`, aktywna (`requires` + `requiresCount`; wyzwalacze implantów mają `requires = []`, więc są zawsze aktywne), brak trwającego odnowienia, filtry `when` (dla `damage_dealt`: `source === user` albo `target === user` przy `targetIsUser`; `tagsAny`; `targetStatus` — brak celu lub brak `ctx.statuses` oznacza niespełnienie).
 3. Efekty wykonywane po kolei; wyzwolenie liczy się, jeśli co najmniej jeden zwrócił „zadziałał”. Dopiero wtedy startuje `cooldownS` (jeśli jest) i emitowane jest `synergy_triggered`. Kilka synergii może odpalić na to samo zdarzenie.
 4. Odnowienia i czasy efektów maleją w `step(dt)` (`dt <= 0` nic nie robi); odnowienie jest kasowane, gdy pozostały czas ≤ 0.

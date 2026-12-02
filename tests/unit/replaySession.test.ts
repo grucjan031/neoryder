@@ -6,6 +6,65 @@ import { replaySchema } from '../../src/core/replay';
 import { createMemorySaveStore, replayByteLimit } from '../../src/core/save';
 import { replayHeader, ReplaySession } from '../../src/ui/replaySession';
 
+it('odtwarza zakup z tego samego kroku dopiero po wczytaniu sklepu', async () => {
+  const store = createMemorySaveStore();
+  const header = await replayHeader(
+    store,
+    'run',
+    'sklep',
+    new URLSearchParams(),
+  );
+  const file = replaySchema.parse({
+    replayVersion: 1,
+    header,
+    steps: 1,
+    changes: [],
+    checksums: [],
+    choices: [
+      { step: 1, name: 'selectNode', args: ['shop'] },
+      { step: 1, name: 'buy', args: ['heal'] },
+    ],
+  });
+  let loading = false;
+  const session = new ReplaySession(
+    header,
+    file,
+    store.replays!,
+    new EventBus(),
+    (name) => name === 'loading' && loading,
+  );
+  const select = vi.fn(() => {
+    loading = true;
+  });
+  const buy = vi.fn();
+  const simulate = vi.fn();
+  session.choices.bind('selectNode', select);
+  session.choices.bind('buy', buy);
+  const advance = () =>
+    session.advance(
+      SIM_DT,
+      SIM_DT,
+      () => {
+        throw new Error('Wejście na żywo');
+      },
+      simulate,
+    );
+  try {
+    advance();
+    advance();
+    expect(select).toHaveBeenCalledExactlyOnceWith('shop');
+    expect(buy).not.toHaveBeenCalled();
+    expect(simulate).not.toHaveBeenCalled();
+    loading = false;
+    advance();
+    expect(buy).toHaveBeenCalledExactlyOnceWith('heal');
+    expect(simulate).toHaveBeenCalledTimes(1);
+    expect(session.status().state).toBe('finished');
+  } finally {
+    session.dispose();
+  }
+});
+
 it('zachowuje odtwarzalny początek po osiągnięciu limitu', async () => {
   const store = createMemorySaveStore();
   const header = await replayHeader(

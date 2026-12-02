@@ -9,6 +9,7 @@ export const choiceSchemas = {
   rest: z.tuple([z.enum(['heal', 'upgrade']), optionalId]),
   build: z.tuple([id, optionalId, z.array(id)]),
   implant: z.tuple([optionalId]),
+  retry: z.tuple([]),
 };
 type Name = keyof typeof choiceSchemas;
 type Args<K extends Name> = z.output<(typeof choiceSchemas)[K]>;

@@ -368,6 +368,8 @@ Co trzy fale freeplay dobiera kolejny zestaw mutatorów z przetasowanej puli. Od
 
 ## Na czas
 
+Tryb jest dostępny dla misji z progami medali w `src/data/modes/speedrun.json`. Ta sama lista obowiązuje przy starcie z konsoli i przez adres URL.
+
 Na tablicy ukończona misja dostaje drugi przycisk w swoim kafelku. Przycisk pokazuje najlepszy czas i odznakę medalu. Próba startuje od zera, pomija odprawę, podpowiedzi misji i oczekiwanie na radio przy wyjściu. Licznik sumuje kroki symulacji po zastosowaniu skali czasu. Pauza zatrzymuje zegar. Znaczniki trasy nadal obsługują skrypty poziomu. Śmierć lub niepowodzenie celu kończy próbę. Zapis kampanii pozostaje dostępny po powrocie.
 
 Medal zależy od czasu z pełną precyzją. HUD pokazuje dziesiąte części sekundy i czas do progu złota. Pierwsze osiągnięcie wyższej klasy daje nagrodę za medal tej próby (brąz 10 Danych, srebro 20, złoto 40 i Rdzeń). Bezpośrednie złoto daje 40 Danych i Rdzeń. Pięć różnych złotych misji odblokowuje naszywkę „Złoty kurier”. Podsumowanie pokazuje odznakę, różnicę do poprzedniego rekordu przy ukończeniu, progi misji, przyznaną nagrodę i tabelę pięciu najlepszych ukończeń. Z podsumowania można wrócić do kryjówki lub ponowić próbę tej samej misji z tym samym ziarnem.

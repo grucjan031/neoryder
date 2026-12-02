@@ -8,6 +8,8 @@ Plik UTF-8 `.neoreplay.json` ma wersję 1. Nagłówek przechowuje build, seed, s
 
 Kroki liczą się od 1. Każdy wpis `changes` zmienia wyłącznie wymienione pola. Odległość do następnego wpisu i końcowe `steps` kodują powtórzenia. Puste zbiory i zerowy ruch jawnie kończą impuls. Brak pada, powrót do domyślnego dt i powrót do zwykłego czasu gracza koduje `null`. Odtwarzacz stosuje czas zapisany dla danego kroku, również przy hitstopie. Ruch myszy jest zapisywany w pikselach przed przemnożeniem przez czułość w PlayerController. Nagranie zachowuje również zmianę czułości lub odwrócenia osi Y podczas próby. Analogowy ruch z pada trafia do pliku po przetworzeniu przez Input. Decyzje ekranów wyboru runu i areny zapisują się przed następnym krokiem.
 
+Wybór „Jeszcze raz” na arenie zapisuje się jako decyzja `retry`. Jeśli wybór węzła uruchomi ładowanie pokoju, odtwarzacz czeka na jego zakończenie przed kolejną decyzją, także gdy obie przypadają na ten sam krok.
+
 ## Źródła różnic
 
 - Seed generowany z kryptograficznego RNG w main trafia do nagłówka. Sceny bez jawnego parametru seed zachowują własne wyprowadzenie seeda z początkowego stanu RNG. Wyzwanie tygodniowe korzysta z tygodnia zakodowanego w seedzie.

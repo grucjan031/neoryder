@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, it, vi } from 'vitest';
-import { Mesh, MeshToonMaterial } from 'three';
+import { Mesh, MeshBasicMaterial, MeshToonMaterial, SkinnedMesh } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { allyDefinitions } from '../../src/allies/allySchema';
 import { tuning } from '../../src/core/tuning';
@@ -8,6 +8,7 @@ import * as cosmetics from '../../src/progression/cosmeticSave';
 import { MetaManager } from '../../src/progression/meta';
 import { createStarterMetaState } from '../../src/progression/progressionSchema';
 import { AllyView } from '../../src/render/allyView';
+import * as weapons from '../../src/render/weaponModelLoader';
 
 vi.mock('../../src/scenes/hubNpcs', async (original) => {
   const actual = await original<typeof import('../../src/scenes/hubNpcs')>();
@@ -55,6 +56,39 @@ it('Szron nosi zapisany strój w modelu cywila', async () => {
     view.dispose();
     read.mockRestore();
   }
+});
+
+it('zwalnia teksturę kości modelu drużyny po opuszczeniu pokoju', async () => {
+  const view = new AllyView(tuning, allyDefinitions.get('szron')!);
+  await view.load();
+  const jacket = view.root.getObjectByName('top_jacket');
+  expect(jacket).toBeInstanceOf(SkinnedMesh);
+  const skeleton = (jacket as SkinnedMesh).skeleton;
+  skeleton.computeBoneTexture();
+  const dispose = vi.fn();
+  skeleton.boneTexture!.addEventListener('dispose', dispose);
+  view.dispose();
+  expect(dispose).toHaveBeenCalledTimes(1);
+});
+
+it('zwalnia geometrię broni drużyny i zachowuje współdzielony materiał', async () => {
+  const weapon = new Mesh(undefined, new MeshBasicMaterial());
+  weapon.add(new Mesh(weapon.geometry, weapon.material));
+  const geometryDisposed = vi.fn();
+  const materialDisposed = vi.fn();
+  weapon.geometry.addEventListener('dispose', geometryDisposed);
+  weapon.material.addEventListener('dispose', materialDisposed);
+  const load = vi.spyOn(weapons, 'loadWeaponScene').mockResolvedValue(weapon);
+  const view = new AllyView(tuning, allyDefinitions.get('szron')!);
+  try {
+    await view.load();
+    expect(view.root.getObjectByName('allyWeapon')?.children).toContain(weapon);
+  } finally {
+    view.dispose();
+    load.mockRestore();
+  }
+  expect(geometryDisposed).toHaveBeenCalledTimes(1);
+  expect(materialDisposed).not.toHaveBeenCalled();
 });
 
 it.each(['nadia', 'szron'])(

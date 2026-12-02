@@ -70,7 +70,7 @@ export class AllyView {
   private readonly barFill: Mesh;
   private readonly ring: Mesh;
   private readonly flash: Mesh;
-  private readonly geometries: BufferGeometry[] = [];
+  private readonly geometries = new Set<BufferGeometry>();
   private readonly materials = new Map<string, Material>();
   private readonly actions = new Map<string, AnimationAction>();
   private readonly scratch = new Vector3();
@@ -205,6 +205,9 @@ export class AllyView {
     this.current = null;
     const hand = instance.getObjectByName(HAND_BONE);
     if (weapon && hand) {
+      weapon.traverse((node) => {
+        if (node instanceof Mesh) this.geometries.add(node.geometry);
+      });
       const grip = this.tuning.allies.weaponGrip;
       const holder = new Group();
       holder.name = 'allyWeapon';
@@ -283,13 +286,16 @@ export class AllyView {
   dispose(): void {
     this.disposed = true;
     this.mixer?.stopAllAction();
+    this.body.traverse((node) => {
+      if (node instanceof SkinnedMesh) node.skeleton.dispose();
+    });
     this.root.removeFromParent();
     for (const g of this.geometries) g.dispose();
     for (const m of this.materials.values()) m.dispose();
   }
 
   private own<T extends BufferGeometry>(geometry: T): T {
-    this.geometries.push(geometry);
+    this.geometries.add(geometry);
     return geometry;
   }
 
