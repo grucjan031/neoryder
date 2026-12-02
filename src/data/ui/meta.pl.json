@@ -21,6 +21,10 @@
       "arena": {
         "title": "Poligon",
         "description": "Tunel prowadzi na poligon treningowy: fale wrogów bez stawki."
+      },
+      "trophies": {
+        "title": "Ściana trofeów",
+        "description": "Pamiątki po pokonanych przeciwnikach, medalach i zleceniach pobocznych."
       }
     },
     "placeholder": "Ekran tymczasowy — pełna wersja trafi do kryjówki w kolejnych zadaniach.",

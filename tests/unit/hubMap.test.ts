@@ -128,6 +128,7 @@ describe('hubMapModel', () => {
       workshop: 'green',
       talents: 'violet',
       arena: 'blue',
+      trophies: 'white',
     });
     const missions = model.stations.find((s) => s.id === 'missions')!.point;
     const arena = model.stations.find((s) => s.id === 'arena')!.point;

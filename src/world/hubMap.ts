@@ -48,6 +48,7 @@ export const HUB_MAP_STATION_COLORS: Record<string, HubZoneColor> = {
   workshop: 'green',
   talents: 'violet',
   arena: 'blue',
+  trophies: 'white',
 };
 
 type MapLayout = Pick<HubLayout, 'blocks' | 'stations'> &

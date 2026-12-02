@@ -20,7 +20,7 @@ it('startuje ukryty, ma rolę dialogu i tytuł; toggle otwiera i zamyka', () => 
   expect(root.querySelectorAll('.hub-map__zone')).toHaveLength(
     layout.zones!.length,
   );
-  expect(root.querySelectorAll('.hub-map__station')).toHaveLength(4);
+  expect(root.querySelectorAll('.hub-map__station')).toHaveLength(5);
   map.toggle();
   expect(map.isOpen).toBe(false);
   map.dispose();

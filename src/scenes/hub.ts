@@ -74,6 +74,8 @@ import { missionDefinitions } from '../world/missions';
 import { showDebrief } from '../ui/missionUi';
 import { createTalentsPanel } from '../ui/hub/talentsPanel';
 import { createWorkshopPanel } from '../ui/hub/workshopPanel';
+import { createTrophiesPanel } from '../ui/hub/trophiesPanel';
+import { trophyDebug } from '../world/hubTrophies';
 import { HtmlHubScreens } from '../ui/hubScreens';
 import { HubChatterUi } from '../ui/hubChatter';
 import { HubChatter } from '../world/hubChatter';
@@ -150,6 +152,7 @@ const DEFAULT_PANELS: HubPanelRegistry = {
   missions: createMissionsPanel,
   talents: createTalentsPanel,
   workshop: createWorkshopPanel,
+  trophies: createTrophiesPanel,
 };
 
 const META_EVENTS = [
@@ -1760,6 +1763,19 @@ export class HubScene implements Scene {
       },
     );
     register(
+      'hub trophies',
+      'hub trophies <all|off> — pokaż wszystkie pamiątki na ścianie trofeów (tylko widok, bez zmiany zapisu)',
+      (args) => {
+        if (args.length !== 1 || (args[0] !== 'all' && args[0] !== 'off'))
+          return 'Użycie: hub trophies <all|off>';
+        trophyDebug.unlockAll = args[0] === 'all';
+        this.screens.refresh?.();
+        return trophyDebug.unlockAll
+          ? 'Ściana trofeów: wszystkie pamiątki odblokowane (widok)'
+          : 'Ściana trofeów: stan z zapisu';
+      },
+    );
+    register(
       'hub open',
       `hub open <${stationList}> — otwórz nakładkę stacji`,
       (args) => {
@@ -1900,6 +1916,7 @@ export class HubScene implements Scene {
   }
 
   dispose(): void {
+    trophyDebug.unlockAll = false;
     if (this.disposed) return;
     this.disposed = true;
     try {

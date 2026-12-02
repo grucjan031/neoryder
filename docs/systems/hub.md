@@ -120,7 +120,7 @@ styl: `docs/adr/0006-neon-noir.md`.
   bocznych: pościel, szafki, lampki-emisja, regały baru, stoliki, zdjęcia — runda 8), `build.mjs` (zapis).
   Po zmianie generatora: `node tools/hub/hideout/build.mjs --check`, `node tools/levels/mapAudit.mjs hideout`, testy `hub*`.
   Współrzędne w historycznych tabelach poprawek niżej (sprzed etapu D) dotyczą poprzedniego, mniejszego układu.
-  Walidacja: `src/world/hubSchema.ts` (`loadHubLayout`). Obecnie: ok. 1480 bloków (w tym listwy świecących łuków sklepienia i drobne rekwizyty pomieszczeń bocznych), ok. 205 poświat `glow`, 4 stacje, 30 NPC (2 na galeriach y 5,5),
+  Walidacja: `src/world/hubSchema.ts` (`loadHubLayout`). Obecnie: ok. 1480 bloków (w tym listwy świecących łuków sklepienia i drobne rekwizyty pomieszczeń bocznych), ok. 205 poświat `glow`, 5 stacji, 30 NPC (2 na galeriach y 5,5),
   ok. 245 `decor` (modele `met_*` i dekoracje targowe/mieszkalne na peronach), 36 `lights`, 8 `setPieces` (tablica odjazdów,
   snop światła w szybie, woda na torze T2), 3 ognie (beczka Tomasza w barze, krąg przy ognisku na P2 obok spawnu, ognisko na podeście szybu S4), 8 rekwizytów,
   17 stref planu. Runda poprawek po etapie D (XI 2026): wykończenie dolnego pasa ścian hali (cokół, bursztynowy pas linii,
@@ -599,6 +599,37 @@ zasłonić drogę, nacisnąć E przy NPC i odejść. Sprawdzić płynność obro
 kolizję z dzieckiem, napisy oraz powrót do trasy po dialogu. `hub chatter ada_mira` pozwala sprawdzić napisy
 bez czekania na zasięg lub odnowienie.
 
+## Ściana trofeów (stacja `trophies`)
+
+Piąta stacja kryjówki: pamiątki po postępie gracza. Stoi na wschodniej ścianie czołowej peronu P2 (x 40, z 7…12) — ślepy koniec
+poza ścieżkami, stanowiskami i trasami NPC; Ściana zaginionych S5 pozostaje nietknięta. Obiekty świata (generator
+`tools/hub/hideout/_life.mjs`, `buildTrophyWall`): płyta z blachy, trzy drewniane półki (y 1,1 / 1,7 / 2,3) i jasna płytka interaktywna (wymóg testu stacji: ciemny korpus plus jasny akcent), neon `TROFEA` w ciepłej bieli `#fff1d6`. Strefa: środek (38,2; 9,5), promień 1,2 m; znacznik i kolor planu stacji — ciepła biel.
+W świecie ściana jest oprawą, a pamiątki pokazuje panel (nie ma modeli zależnych od zapisu). Interakcja jak przy innych stacjach: spojrzenie + E
+→ `hub_station_opened { station: 'trophies' }` → `createTrophiesPanel` (`src/ui/hub/trophiesPanel.ts`).
+
+Dlaczego stacja, a nie rekwizyt `kind: 'trophy'`: blokada ruchu, podpowiedź, pauza i panele w scenie opierają się na `stations.opened`,
+a rekwizyt (`hub_prop_used`) nie otwiera nakładki. Dopisano więc `'trophies'` do `HUB_STATION_IDS` (`src/core/metaTypes.ts`; stacje nie
+trafiają do zapisu, więc migracja jest zbędna).
+
+### Dane i odblokowanie
+
+- `src/data/hub/trophies.json` (schemat zod: `src/world/hubTrophies.ts`, `loadTrophies`): `text` (nagłówki, kategorie, nazwy medali, `locked` = „???”)
+  i `trophies[]` z `id`, `category` (`boss` | `medal` | `side`), `title`, `description` (po polsku) oraz `unlock`:
+  - `{ type: 'mission', id }` — misja w `meta.campaign.completed` (kategoria `boss`; misje z walką z bossem: M06 Brandt, M13 dr Lind,
+    M14 dowódca Orbis, M02 Egzekutor, M20 rdzeń Chóru);
+  - `{ type: 'speedrunMedal', id, tier }` — `meta.speedrun[id].medal` co najmniej `tier` (bronze < silver < gold); widok pokazuje najwyższy zdobyty medal (kategoria `medal`);
+  - `{ type: 'sideMission', id }` — misja w `meta.sideMissions.completed` (kategoria `side`, zlecenia R23).
+
+  Walidacja: unikalne `id`, kategoria zgodna z typem warunku. Nowa pamiątka = nowy wpis w pliku; test sprawdza, że `unlock.id` wskazuje istniejącą misję właściwego rodzaju.
+
+- `evaluateTrophies(defs, meta)` i `trophyStatus` to czyste funkcje ze stanu `MetaState` (`campaign`, `speedrun`, `sideMissions`) — pamiątki nie mają własnego zapisu.
+- Panel: nagłówek, licznik „Zdobyte: X z Y” (`role=status`), sekcje kategorii, karty fokusowalne (strzałki, Home/End). Zdobyte: ikona w kolorze
+  kategorii (boss bursztyn, zlecenie ciepła biel, medal: złoto `#ffae1a`, srebro `#c9d2de`, brąz `#b9823f`), tytuł, opis; zablokowane: szara sylwetka, „???”
+  i „Jeszcze nie zdobyte.” bez ujawniania tytułu. Brak czerwieni, cyanu i magenty. Odświeżenie po zdarzeniach meta jak w pozostałych panelach.
+- Kontrola w 30 s (`?scene=hub&debug=1`): `hub tp 38.2 9.5 90 0` (kamera na ścianę), `hub trophies all`, `hub open trophies`; `hub trophies off` wraca do stanu z zapisu.
+- Testy: `tests/unit/hubTrophies.test.ts` (schemat, odblokowanie z zapisu, medale, panel, flaga debug), `hubScene.test.ts` (komenda; wspólny test stacji
+  sprawdza spojrzenie i E także dla `trophies`), `hubLayout.test.ts`, `hubMap.test.ts`.
+
 ## Nakładki (`HubScreens`)
 
 Interfejs `show(station, actions) / hide() / dispose()` wstrzykiwany przez opcję `screens` (w testach atrapa).
@@ -607,7 +638,7 @@ stacja bez fabryki w rejestrze (`arena`) zostaje zaślepką: tytuł, opis, notka
 zadaniach.”, przycisk „Przejdź na poligon” → `?scene=arena` (tylko `arena`) oraz „Zamknij” (Esc też zamyka, zdarzenie `keydown` na `window`,
 bez powtórzeń). Stacja z panelem pokazuje tytuł (bez opisu), panel, „Zamknij” i podpowiedź „Esc zamyka okno. Spójrz na stację i naciśnij E,
 by otworzyć ją ponownie.”; fokus trafia na pierwszy przycisk panelu (zaślepki: pierwszy przycisk). Nawigacja zachowuje `?debug=1`
-(i tryb lite FX). Teksty: `src/data/ui/meta.pl.json`, sekcja `hub` (tytuły: „Terminal drzewek”, „Warsztat”, „Tablica misji”, „Poligon”;
+(i tryb lite FX). Teksty: `src/data/ui/meta.pl.json`, sekcja `hub` (tytuły: „Terminal drzewek”, „Warsztat”, „Tablica misji”, „Poligon”, „Ściana trofeów”;
 opisy: talenty — „Punkty talentów zdobywasz przy awansie. Wydasz je na Ostrze, Rezonans, Strzelca i Hybrydy.”, warsztat — „Dane i Rdzenie płacą
 za trwałe odblokowania broni, mocy, ostrzy, miejsc ekwipunku i modułów. Cena jest przy zakupie.”, misje — „Tu wybierzesz sektor i Poziom zagrożenia,
 a stąd wyruszysz na run.”, poligon — „Tunel prowadzi na poligon treningowy: fale wrogów bez stawki.”).
@@ -655,8 +686,9 @@ trybie debug (`?debug=1` albo `npm run dev`). Bez `?scene=` gra zawsze pokazuje 
 
 ## Debug
 
-- `hub open <talents|workshop|missions|arena>`, `hub close`;
-- `hub look <talents|workshop|missions|arena|npc|propId>` — obraca kamerę na środek bryły `focus` stacji, NPC (id z
+- `hub open <talents|workshop|missions|arena|trophies>`, `hub close`;
+- `hub trophies <all|off>` — widok ściany trofeów z wszystkimi pamiątkami (flaga `trophyDebug.unlockAll`, bez zmiany zapisu; czyszczona przy `dispose`);
+- `hub look <talents|workshop|missions|arena|trophies|npc|propId>` — obraca kamerę na środek bryły `focus` stacji, NPC (id z
   `hideout.json`; cel o 0,35 m wyżej niż środek bryły) albo rekwizytu w następnym kroku;
 - `hub talk <npc>` — pokazuje kolejną kwestię NPC bez patrzenia na niego (nie wymaga bliskości; znika po 5 s; odrzucane przy otwartej stacji);
 - `hub use <propId>`, `hub sit <seatId>`, `hub stand`, `hub arrive <firstVisit|victory|death>`, `hub chatter <id>`, `hub kidscat`, `hub cat`,

@@ -8425,6 +8425,31 @@
       "rotation": { "x": 0, "y": 0.25, "z": 0 }
     },
     {
+      "size": { "x": 0.22, "y": 1.8, "z": 4.6 },
+      "position": { "x": 39.89, "y": 1.8, "z": 9.5 },
+      "material": "metal"
+    },
+    {
+      "size": { "x": 0.18, "y": 0.05, "z": 4.2 },
+      "position": { "x": 39.69, "y": 1.125, "z": 9.5 },
+      "material": "wood"
+    },
+    {
+      "size": { "x": 0.18, "y": 0.05, "z": 4.2 },
+      "position": { "x": 39.69, "y": 1.725, "z": 9.5 },
+      "material": "wood"
+    },
+    {
+      "size": { "x": 0.18, "y": 0.05, "z": 4.2 },
+      "position": { "x": 39.69, "y": 2.325, "z": 9.5 },
+      "material": "wood"
+    },
+    {
+      "size": { "x": 0.04, "y": 0.1, "z": 1 },
+      "position": { "x": 39.76, "y": 0.95, "z": 9.5 },
+      "material": "metal"
+    },
+    {
       "position": { "x": -32, "y": 0.48, "z": -7.4 },
       "size": { "x": 1.65, "y": 0.96, "z": 0.72 },
       "material": "metal",
@@ -9912,6 +9937,8 @@
       "yaw": 0.25,
       "scale": 0.6
     },
+    { "model": "bw_treatment_bed", "position": { "x": 13, "y": 0, "z": 20 } },
+    { "model": "res_bar_stool", "position": { "x": -8.8, "y": 0, "z": 21.8 } },
     { "model": "city_door", "position": { "x": -22, "y": 0, "z": -12.6 } },
     {
       "model": "city_vent_grate",
