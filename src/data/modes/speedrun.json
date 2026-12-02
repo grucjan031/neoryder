@@ -1,118 +1,29 @@
 {
   "missions": {
-    "m01-maszty": {
-      "gold": 150,
-      "silver": 195,
-      "bronze": 255
-    },
-    "m02-punkt-kontrolny": {
-      "gold": 145,
-      "silver": 190,
-      "bronze": 250
-    },
-    "m03-list-przewozowy": {
-      "gold": 200,
-      "silver": 260,
-      "bronze": 340
-    },
-    "m04-ladunek-klasy-k": {
-      "gold": 260,
-      "silver": 340,
-      "bronze": 445
-    },
-    "m05-adiutant": {
-      "gold": 125,
-      "silver": 165,
-      "bronze": 215
-    },
-    "m06-odlewnia": {
-      "gold": 155,
-      "silver": 205,
-      "bronze": 265
-    },
-    "m07-nocny-dyzur": {
-      "gold": 185,
-      "silver": 245,
-      "bronze": 315
-    },
-    "m08-kwarantanna": {
-      "gold": 170,
-      "silver": 225,
-      "bronze": 290
-    },
-    "m09-brat": {
-      "gold": 210,
-      "silver": 275,
-      "bronze": 360
-    },
-    "m10-archiwum": {
-      "gold": 165,
-      "silver": 215,
-      "bronze": 285
-    },
-    "m11-nadajnik": {
-      "gold": 325,
-      "silver": 425,
-      "bronze": 555
-    },
-    "m12-sluza": {
-      "gold": 145,
-      "silver": 190,
-      "bronze": 250
-    },
-    "m13-kamerton": {
-      "gold": 205,
-      "silver": 270,
-      "bronze": 350
-    },
-    "m14-palacz": {
-      "gold": 185,
-      "silver": 245,
-      "bronze": 315
-    },
-    "m15-kamienna": {
-      "gold": 265,
-      "silver": 345,
-      "bronze": 455
-    },
-    "m16-sala-monitorow": {
-      "gold": 185,
-      "silver": 245,
-      "bronze": 315
-    },
-    "m17-przerwa-w-dostawie": {
-      "gold": 165,
-      "silver": 215,
-      "bronze": 285
-    },
-    "m18-strojenie": {
-      "gold": 145,
-      "silver": 190,
-      "bronze": 250
-    },
-    "m19-pion": {
-      "gold": 150,
-      "silver": 195,
-      "bronze": 255
-    },
-    "m20-cisza": {
-      "gold": 180,
-      "silver": 235,
-      "bronze": 310
-    }
+    "m01-maszty": { "gold": 140, "silver": 190, "bronze": 250 },
+    "m02-punkt-kontrolny": { "gold": 60, "silver": 80, "bronze": 105 },
+    "m03-list-przewozowy": { "gold": 165, "silver": 225, "bronze": 295 },
+    "m04-ladunek-klasy-k": { "gold": 95, "silver": 130, "bronze": 175 },
+    "m05-adiutant": { "gold": 55, "silver": 70, "bronze": 95 },
+    "m06-odlewnia": { "gold": 95, "silver": 125, "bronze": 165 },
+    "m07-nocny-dyzur": { "gold": 80, "silver": 110, "bronze": 145 },
+    "m08-kwarantanna": { "gold": 105, "silver": 145, "bronze": 190 },
+    "m09-brat": { "gold": 130, "silver": 175, "bronze": 235 },
+    "m10-archiwum": { "gold": 100, "silver": 130, "bronze": 175 },
+    "m11-nadajnik": { "gold": 265, "silver": 355, "bronze": 475 },
+    "m12-sluza": { "gold": 50, "silver": 70, "bronze": 90 },
+    "m13-kamerton": { "gold": 120, "silver": 160, "bronze": 210 },
+    "m14-palacz": { "gold": 90, "silver": 120, "bronze": 160 },
+    "m15-kamienna": { "gold": 235, "silver": 315, "bronze": 420 },
+    "m16-sala-monitorow": { "gold": 85, "silver": 115, "bronze": 155 },
+    "m17-przerwa-w-dostawie": { "gold": 65, "silver": 85, "bronze": 115 },
+    "m18-strojenie": { "gold": 50, "silver": 70, "bronze": 90 },
+    "m19-pion": { "gold": 235, "silver": 315, "bronze": 420 },
+    "m20-cisza": { "gold": 70, "silver": 95, "bronze": 125 }
   },
   "rewards": {
-    "bronze": {
-      "data": 10,
-      "cores": 0
-    },
-    "silver": {
-      "data": 20,
-      "cores": 0
-    },
-    "gold": {
-      "data": 40,
-      "cores": 1
-    }
+    "bronze": { "data": 10, "cores": 0 },
+    "silver": { "data": 20, "cores": 0 },
+    "gold": { "data": 40, "cores": 1 }
   }
 }

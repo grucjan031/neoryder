@@ -82,7 +82,7 @@ test('Na czas prowadzi z ukończonej M01 do wyniku i rekordu na tablicy', async 
   );
   await expect(summary.locator('[data-medal="gold"]')).toHaveText('Złoto');
   await expect(summary).toContainText(
-    'Złoto ≤ 2:30 · Srebro ≤ 3:15 · Brąz ≤ 4:15',
+    'Złoto ≤ 2:20 · Srebro ≤ 3:10 · Brąz ≤ 4:10',
   );
   await expect(summary).toContainText('Nagroda za pierwszy medal');
   await expect(summary.getByRole('table')).toContainText('Lokalne top 5');

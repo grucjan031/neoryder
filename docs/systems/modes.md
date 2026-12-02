@@ -360,6 +360,10 @@ Oceń, czy przerwy pozwalają rozpoznać warunki walki, czy zmiana składu fali
 jest czytelna i czy Egzekutor podnosi presję bez zasłaniania zapowiedzi
 ataków innych wrogów.
 
+### Freeplay po kampanii
+
+Co trzy fale freeplay dobiera kolejny zestaw mutatorów z przetasowanej puli. Od fali 15 zestaw zawiera dwa mutatory. Na falach 1, 5, 9 i kolejnych co cztery pojawia się rój dronów ze strzelcami. Wyniki dziesięciu godzin modelowych i porównanie z wcześniejszą rotacją zawiera [raport F6](../balance-freeplay.md).
+
 # Tryby R19
 
 ## Na czas
@@ -370,30 +374,30 @@ Medal zależy od czasu z pełną precyzją. HUD pokazuje dziesiąte części sek
 
 ### Progi w sekundach
 
-Szacunki wykorzystują odległości między punktami trasy, obowiązkowe interakcje i spotkania. Automaty kampanii korzystają ze skrótów debug. Srebro daje około 30% zapasu względem złota, brąz około 70%, z zaokrągleniem do pięciu sekund. Kalibracja przejściem gracza należy do odbioru balansu.
+Model sumuje ruch, obowiązkowe timery i najszybsze czyszczenie blokujących spotkań spośród Ostrza, Mocy i Strzelca. Czas ruchu mnożymy przez 1,15: kontrola M12 pokazała, że automat biegł o 30% wolniej od modelu, a sprawny gracz traci na zakrętach mniej. Złoto wynosi 110% modelu. Srebro i brąz wynoszą 135% i 180% niezaokrąglonego złota. Każdy próg zaokrąglamy w górę do 5 s.
 
-| Misja                  | Złoto | Srebro | Brąz | Podstawa szacunku                              |
-| ---------------------- | ----: | -----: | ---: | ---------------------------------------------- |
-| m01-maszty             |   150 |    195 |  255 | Trzy maszty i ponad 280 m między checkpointami |
-| m02-punkt-kontrolny    |   145 |    190 |  250 | Trzy terminale i boss                          |
-| m03-list-przewozowy    |   200 |    260 |  340 | Obrona 90 s i dojście do wyjścia               |
-| m04-ladunek-klasy-k    |   260 |    340 |  445 | Eskorta ładunku, pięć interakcji i boss        |
-| m05-adiutant           |   125 |    165 |  215 | Trzy odcinki pościgu i odbiór przedmiotu       |
-| m06-odlewnia           |   155 |    205 |  265 | Walka z bossem i przebieg przez odlewnię       |
-| m07-nocny-dyzur        |   185 |    245 |  315 | Długi patrol i obrona tabletu                  |
-| m08-kwarantanna        |   170 |    225 |  290 | Trzy strefy i obrona 25 s                      |
-| m09-brat               |   210 |    275 |  360 | Pojmanie i obrona 60 s                         |
-| m10-archiwum           |   165 |    215 |  285 | Obrona archiwum 30 s i sabotaż                 |
-| m11-nadajnik           |   325 |    425 |  555 | Utrzymanie łącza 210 s                         |
-| m12-sluza              |   145 |    190 |  250 | Sekwencja przełączników i śluz                 |
-| m13-kamerton           |   205 |    270 |  350 | Trzy wyłączenia i boss                         |
-| m14-palacz             |   185 |    245 |  315 | Obrona 30 s oraz boss                          |
-| m15-kamienna           |   265 |    345 |  455 | Obrony 75 i 35 s oraz dwie walki z bossami     |
-| m16-sala-monitorow     |   185 |    245 |  315 | Kilka kondygnacji, konwój i obrona 25 s        |
-| m17-przerwa-w-dostawie |   165 |    215 |  285 | Trzy odgałęzienia i powroty                    |
-| m18-strojenie          |   145 |    190 |  250 | Strojenie i pojmanie                           |
-| m19-pion               |   150 |    195 |  255 | Windy i podejście na wysokość 130 m            |
-| m20-cisza              |   180 |    235 |  310 | Trzy fazy starcia i transfer 28 s              |
+| Misja                  | Złoto | Srebro | Brąz | Trasa / timery / walka (s) |
+| ---------------------- | ----: | -----: | ---: | -------------------------- |
+| m01-maszty             |   140 |    190 |  250 | 37.1 / 27.5 / 60.5         |
+| m02-punkt-kontrolny    |    60 |     80 |  105 | 26.0 / 8.0 / 17.4          |
+| m03-list-przewozowy    |   165 |    225 |  295 | 29.1 / 94.0 / 25.7         |
+| m04-ladunek-klasy-k    |    95 |    130 |  175 | 2.1 / 77.1 / 7.1           |
+| m05-adiutant           |    55 |     70 |   95 | 29.3 / 2.0 / 15.0          |
+| m06-odlewnia           |    95 |    125 |  165 | 27.4 / 5.0 / 50.2          |
+| m07-nocny-dyzur        |    80 |    110 |  145 | 38.7 / 13.5 / 19.3         |
+| m08-kwarantanna        |   105 |    145 |  190 | 28.5 / 35.0 / 30.9         |
+| m09-brat               |   130 |    175 |  235 | 27.8 / 63.5 / 24.9         |
+| m10-archiwum           |   100 |    130 |  175 | 28.6 / 45.0 / 13.2         |
+| m11-nadajnik           |   265 |    355 |  475 | 23.4 / 214.0 / 0.0         |
+| m12-sluza              |    50 |     70 |   90 | 34.9 / 10.0 / 0.0          |
+| m13-kamerton           |   120 |    160 |  210 | 24.3 / 56.5 / 25.2         |
+| m14-palacz             |    90 |    120 |  160 | 26.3 / 34.0 / 20.1         |
+| m15-kamienna           |   235 |    315 |  420 | 16.5 / 187.0 / 7.2         |
+| m16-sala-monitorow     |    85 |    115 |  155 | 0.8 / 75.6 / 0.0           |
+| m17-przerwa-w-dostawie |    65 |     85 |  115 | 41.3 / 8.5 / 6.3           |
+| m18-strojenie          |    50 |     70 |   90 | 23.5 / 9.5 / 11.0          |
+| m19-pion               |   235 |    315 |  420 | 198.8 / 7.0 / 5.0          |
+| m20-cisza              |    70 |     95 |  125 | 11.3 / 29.5 / 20.7         |
 
 ## Wyzwanie tygodnia
 

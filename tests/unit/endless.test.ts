@@ -31,6 +31,7 @@ import {
   planEndlessWave,
 } from '../../src/world/endless';
 import { WaveDirector } from '../../src/world/waves';
+import { simulateFreeplay } from '../../src/balance/freeplayVariety';
 
 const idle: InputSnapshot = {
   held: new Set(),
@@ -213,6 +214,31 @@ async function setupArena(
     },
   };
 }
+
+it('model F6 powtarza losowania areny aż do pierwszej oferty', async () => {
+  const trace = vi.spyOn(Rng.prototype, 'fork');
+  const labels = () =>
+    trace.mock.calls
+      .map(([key]) => key)
+      .filter(
+        (key) => key.startsWith('endless:') || key.startsWith('freeplay:'),
+      );
+  try {
+    const { step, commands } = await setupArena('freeplay');
+    for (let i = 0; i < 3; i++) {
+      step(20);
+      commands.execute('kill all');
+      step();
+    }
+    const game = labels();
+    expect(game.at(-1)).toBe('endless:implants:3');
+    trace.mockClear();
+    simulateFreeplay('endless-integration');
+    expect(labels().slice(0, game.length)).toEqual(game);
+  } finally {
+    trace.mockRestore();
+  }
+});
 
 it('arena tygodnia nakłada oba mutatory na pierwszą falę i wypłaca nagrodę przed śmiercią', async () => {
   const { scene, bus, die, store, step } = await setupArena('weekly');

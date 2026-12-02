@@ -75,7 +75,7 @@ it.each([
       const dialog = document.querySelector('[data-speedrun-summary]')!;
       expect(dialog.textContent).toContain(label);
       expect(dialog.textContent).toContain(
-        'Złoto ≤ 2:30 · Srebro ≤ 3:15 · Brąz ≤ 4:15',
+        'Złoto ≤ 2:20 · Srebro ≤ 3:10 · Brąz ≤ 4:10',
       );
       expect(!!dialog.querySelector('.race-summary__delta--better')).toBe(
         better,
