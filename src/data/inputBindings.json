@@ -1,5 +1,12 @@
 {
   "keyboard": {
+    "ArrowLeft": "lookLeft",
+    "ArrowRight": "lookRight",
+    "ArrowUp": "lookUp",
+    "ArrowDown": "lookDown",
+    "KeyJ": "attack",
+    "KeyK": "block",
+    "KeyL": "bladeThrow",
     "KeyW": "moveForward",
     "KeyS": "moveBack",
     "KeyA": "moveLeft",

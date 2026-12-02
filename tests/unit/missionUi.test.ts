@@ -8,6 +8,66 @@ import { splitDialogueText } from '../../src/ui/missionDialogue';
 import { MissionObjectives } from '../../src/world/missionObjectives';
 import { missionDefinitions } from '../../src/world/missions';
 
+it('jedno otwarcie na wypowiedź, także po zmianie rozmiaru i podziale na strony', () => {
+  const onLine = vi.fn();
+  const mission = missionDefinitions.get('m01-maszty')!;
+  const radio = new MissionRadio(
+    {
+      ...mission,
+      radio: [
+        {
+          trigger: 'runStart',
+          lines: [
+            { speaker: 'bajt', text: 'Sygnał z bazy. '.repeat(60) },
+            { speaker: 'nadia', text: 'Słyszę.' },
+          ],
+        },
+      ],
+    },
+    onLine,
+  );
+  try {
+    radio.signal('runStart');
+    radio.step(0);
+    window.dispatchEvent(new Event('resize'));
+    for (let i = 0; i < 60; i++) radio.step(100);
+    expect(onLine.mock.calls.map(([event]) => event)).toEqual([
+      { speaker: 'bajt', channel: 'radio', phase: 'open' },
+      { speaker: 'bajt', channel: 'radio', phase: 'close' },
+      { speaker: 'nadia', channel: 'squad', phase: 'open' },
+      { speaker: 'nadia', channel: 'squad', phase: 'close' },
+    ]);
+  } finally {
+    radio.dispose();
+  }
+});
+
+it('sygnał bossa bez następnej kwestii zamyka kanał', () => {
+  const onLine = vi.fn();
+  const mission = missionDefinitions.get('m01-maszty')!;
+  const radio = new MissionRadio(
+    {
+      ...mission,
+      radio: [
+        { trigger: 'runStart', lines: [{ speaker: 'mira', text: 'Czekaj.' }] },
+      ],
+    },
+    onLine,
+  );
+  try {
+    radio.signal('runStart');
+    radio.step(0);
+    radio.signal('boss:defeated');
+    radio.step(0);
+    expect(onLine.mock.calls.map(([event]) => event.phase)).toEqual([
+      'open',
+      'close',
+    ]);
+  } finally {
+    radio.dispose();
+  }
+});
+
 it('radio M06 natychmiast reaguje na fazę i śmierć bossa, pokazując imię i ikonę Brandta', () => {
   const radio = new MissionRadio(missionDefinitions.get('m06-odlewnia')!);
   try {

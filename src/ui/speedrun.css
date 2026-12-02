@@ -1,0 +1,111 @@
+.race-medal {
+  --medal-color: var(--c-text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  width: fit-content;
+  padding: var(--sp-1) var(--sp-2);
+  border: 1px solid currentColor;
+  background: color-mix(in srgb, var(--medal-color) 10%, transparent);
+  color: var(--medal-color);
+  font: 700 var(--fs-12) / 1.15 var(--font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.race-medal::before {
+  width: 0.45em;
+  height: 0.45em;
+  border: 1px solid currentColor;
+  background: currentColor;
+  content: '';
+  transform: rotate(45deg);
+}
+.race-medal[data-medal='gold'] {
+  --medal-color: #ffc94d;
+}
+.race-medal[data-medal='silver'] {
+  --medal-color: #c9d1d9;
+}
+.race-medal[data-medal='bronze'] {
+  --medal-color: #c98a4b;
+}
+.race-medal[data-medal='none']::before {
+  background: transparent;
+}
+.race-summary {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+}
+.race-summary:not([open]) {
+  display: none;
+}
+.race-summary::backdrop {
+  background: transparent;
+}
+.race-summary .run-screen__panel {
+  width: min(36rem, 100%);
+}
+.race-summary__score {
+  display: grid;
+  gap: var(--sp-2);
+}
+.race-summary__time {
+  color: var(--c-text);
+  font: 700 clamp(3rem, 8vw, 4.5rem) / 1 var(--font-display);
+}
+.race-summary__time,
+.race-summary .endless-board {
+  font-variant-numeric: tabular-nums;
+}
+.race-summary p.race-summary__delta--better {
+  color: var(--c-success);
+}
+.race-summary__thresholds {
+  font-size: var(--fs-12);
+}
+.race-summary .run-screen__rewards {
+  margin-bottom: var(--sp-4);
+}
+.race-summary .endless-board :first-child:is(th, td) {
+  text-align: left;
+}
+.race-summary .endless-board td[colspan] {
+  color: var(--c-text-muted);
+}
+@media (min-width: 640px) and (max-height: 480px) {
+  .race-summary .run-screen__panel {
+    width: min(58rem, 100%);
+  }
+  .race-summary .run-screen__scroll {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--sp-5);
+  }
+  .race-summary .run-screen__scroll > * {
+    grid-column: 1;
+  }
+  .race-summary .run-screen__head,
+  .race-summary .run-screen__actions {
+    grid-column: 1 / -1;
+  }
+  .race-summary .endless-board-scroll {
+    grid-area: 2 / 2 / span 3;
+    align-self: start;
+  }
+  .race-summary__time {
+    font-size: var(--fs-34);
+  }
+}
+@media (max-width: 480px) {
+  .race-summary .run-screen__scroll {
+    padding-inline: var(--sp-4);
+  }
+  .race-summary .run-screen__panel .run-screen__actions > button.ui-button {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}

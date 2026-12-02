@@ -24,6 +24,8 @@
   "screenShake": "Wstrząsy kamery",
   "flashes": "Błyski ekranu",
   "cameraTilt": "Przechyły i zoom kamery",
+  "autoReplay": "Zapis ostatnich przebiegów",
+  "autoReplayHint": "Pamiętaj trzy ostatnie próby do odtworzenia błędu.",
   "missionHints": "Podpowiedzi w misjach",
   "missionHintsHint": "Pokazuj krótkie instrukcje przy pierwszym spotkaniu z mechaniką.",
   "quality": "Jakość grafiki",
@@ -81,6 +83,10 @@
     "bladeThrow": "Rzut ostrzem",
     "map": "Plan stacji",
     "inventory": "Menu ulepszeń (run)",
+    "lookLeft": "Obrót w lewo",
+    "lookRight": "Obrót w prawo",
+    "lookUp": "Spójrz w górę",
+    "lookDown": "Spójrz w dół",
     "squadCommand": "Rozkaz kontekstowy drużyny",
     "pause": "Pauza"
   },
@@ -101,6 +107,25 @@
     "keyboard": "Sterowanie: klawiatura",
     "pad": "Sterowanie: pad",
     "access": "Dostępność"
+  },
+  "access": {
+    "captions": "Napisy dźwięków",
+    "captionsHint": "Pokazuje tekstem i strzałką kierunku to, co gra sygnalizuje tylko dźwiękiem: ataki spoza ekranu, alarm, posiłki, wołanie drużyny.",
+    "captionSize": "Rozmiar napisów",
+    "captionSizeHint": "Dotyczy napisów dźwięków i rozmów przez radio.",
+    "captionBackground": "Tło napisów",
+    "captionBackgroundHint": "Pełne tło poprawia czytelność na jasnych neonach.",
+    "backgrounds": {
+      "none": "Brak",
+      "dim": "Półprzezroczyste",
+      "solid": "Pełne"
+    },
+    "sprint": "Sprint",
+    "sprintHint": "Przełącz: jedno naciśnięcie włącza sprint, drugie wyłącza.",
+    "block": "Blok/celowanie",
+    "blockHint": "Przełącz: blok lub celowanie trwa bez trzymania klawisza.",
+    "hold": "Przytrzymaj",
+    "toggle": "Przełącz"
   },
   "tabsLabel": "Kategorie ustawień",
   "uiScale": "Skala interfejsu",

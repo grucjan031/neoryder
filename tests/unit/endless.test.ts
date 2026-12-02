@@ -31,6 +31,7 @@ import {
   planEndlessWave,
 } from '../../src/world/endless';
 import { WaveDirector } from '../../src/world/waves';
+import { simulateFreeplay } from '../../src/balance/freeplayVariety';
 
 const idle: InputSnapshot = {
   held: new Set(),
@@ -174,7 +175,9 @@ afterEach(() => {
   for (const scene of active.splice(0)) scene.dispose();
 });
 
-async function setupArena(mode: 'endless' | 'arena' | 'freeplay' = 'endless') {
+async function setupArena(
+  mode: 'endless' | 'arena' | 'freeplay' | 'weekly' = 'endless',
+) {
   const store = createMemorySaveStore();
   const bus = new EventBus();
   let playerId = 0;
@@ -212,6 +215,53 @@ async function setupArena(mode: 'endless' | 'arena' | 'freeplay' = 'endless') {
   };
 }
 
+it('model F6 powtarza losowania areny aż do pierwszej oferty', async () => {
+  const trace = vi.spyOn(Rng.prototype, 'fork');
+  const labels = () =>
+    trace.mock.calls
+      .map(([key]) => key)
+      .filter(
+        (key) => key.startsWith('endless:') || key.startsWith('freeplay:'),
+      );
+  try {
+    const { step, commands } = await setupArena('freeplay');
+    for (let i = 0; i < 3; i++) {
+      step(20);
+      commands.execute('kill all');
+      step();
+    }
+    const game = labels();
+    expect(game.at(-1)).toBe('endless:implants:3');
+    trace.mockClear();
+    simulateFreeplay('endless-integration');
+    expect(labels().slice(0, game.length)).toEqual(game);
+  } finally {
+    trace.mockRestore();
+  }
+});
+
+it('arena tygodnia nakłada oba mutatory na pierwszą falę i wypłaca nagrodę przed śmiercią', async () => {
+  const { scene, bus, die, store, step } = await setupArena('weekly');
+  const weekly = scene.query('weekly') as ReturnType<
+    typeof import('../../src/world/weekly').weeklyChallenge
+  >;
+  step(2);
+  expect(scene.query('endless')).toMatchObject({
+    mutators: weekly.mutators.map((m) => m.id),
+  });
+  bus.emit('wave_cleared', { wave: weekly.goal });
+  await vi.waitFor(async () =>
+    expect((await store.loadMeta())?.meta.weekly.lastClaimedWeek).toBe(
+      weekly.week,
+    ),
+  );
+  die();
+  await vi.waitFor(() =>
+    expect(scene.query('endless')).toMatchObject({ settlement: 'saved' }),
+  );
+  expect((await store.loadMeta())?.meta).toMatchObject({ data: 60, cores: 2 });
+  expect((await store.endless!.loadBest(weekly.key))?.wave).toBe(weekly.goal);
+});
 it('po trzeciej fali wybór implantu zatrzymuje czas, a walka kontynuuje numerację i mutator', async () => {
   const { scene, commands, store, step, die } = await setupArena();
   expect(commands.execute('endless wave 3')).toBe('Fala 3.');

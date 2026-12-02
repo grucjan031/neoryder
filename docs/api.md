@@ -1,5 +1,17 @@
 # API między modułami (kontrakty)
 
+## Dostępność R25
+
+`mission_cue` przekazuje HUD sygnał rozpoczęcia odliczania lub wejścia posiłków. AudioSystem przekazuje nazwę dopasowanego SFX i opcjonalną pozycję do `onCue` przed odtworzeniem, również przy wyciszeniu. Input odczytuje tryby przełączania w chwili naciśnięcia. Obrót klawiaturą trafia do istniejącego `lookDelta` na krok symulacji.
+
+HUD udostępnia napisom istniejącą listę źródeł zagrożenia w pokojach i na arenie. Opcjonalne `point` w `mission_cue`, `ally_downed` i `ally_revived` wskazuje pozycję zapalnika lub sojusznika. Gdy pozycja jest nieznana, HUD wyświetla sam tekst.
+
+## Replay R24
+
+`ReplayRecorder.capture(step, snapshot, dt)` zapisuje wejście od kroku 1. `ReplayPlayer.next()` odtwarza kolejny snapshot albo zwraca `null` na końcu. `player.dt` dotyczy właśnie odczytanego kroku. Po `scene.step` sterownik odpytuje `query('replayChecksum')`. Pierwsza różnica emituje `replay_diverged { step, expected, actual }`. `query('replay')` udostępnia stan odtwarzacza, czas, krok i pierwszy rozjazd.
+
+`SaveStore.replays.list()` zwraca wpisy `{ name, json }` od najnowszego. `put(entry)` zastępuje wpis o tej samej nazwie i ogranicza historię do trzech prób w jednej transakcji. `GameContext.attemptStartedAt` i `replayWeek` ustalają dane kalendarzowe próby. Ekrany wyboru runu i areny rejestrują decyzje przez `replayChoice(ctx.replayChoices, nazwa, callback)`, żeby odtworzyć je przed odpowiednim krokiem. Format i sterowanie opisuje [system replay](systems/replay.md).
+
 ## Progresja R15
 
 `SynergySystem` rozpoznaje wejście w przegrzanie na zboczu `heat_changed.overheated` właściciela. Rozkaz `ally_order` z wariantem `focus` dostarcza cel. System śledzi członków drużyny przez `ally_spawned`, `ally_evacuated` i `entity_despawned`.
@@ -2890,6 +2902,10 @@ Punkt kontrolny z `onSignal` zapisuje się przy wskazanym zdarzeniu. W M17 po ka
 
 Pole poziomu `ambience` zawiera źródła przestrzenne zgodne z `AmbienceSource`. Misja rejestruje je w AudioSystem przy inicjalizacji i zwalnia przy opuszczeniu poziomu.
 
+Scena misji emituje `mission_audio: { palette: { calm, combat, boss, stealth }, stealth: boolean }` po inicjalizacji i przy zmianie fazy skradania. Wartości palety są identyfikatorami pętli. Alarm kończy skradanie i podtrzymuje muzykę walki. Załadowanie innej sceny przywraca domyślną paletę.
+
+`MissionRadio` powiadamia scenę o wyświetleniu i zdjęciu kwestii przez callback. Scena publikuje `radio_line: { speaker: string, channel: 'radio' | 'squad' | 'local', phase: 'open' | 'close' }`. SFX dobiera sygnał kanału, a muzyka ścisza się na czas wyświetlania.
+
 Cele obsługują `availableWhileGroup: { group, count }`. Premia `objectiveDone` może wskazać `countdown` oraz `addsCountdownS`. Misja dolicza czas raz przy zdobyciu premii. Pole `countdown.onExpiry.resetTo` wskazuje początkowy checkpoint próby. Śmierć przy biegnącym zegarze zachowuje mniejszy z czasów checkpointu i chwili śmierci.
 
 W poziomie z zaciemnieniem `displayPanels[].beaconHz` oznacza częstotliwość pulsowania kuli ostrzegawczej, a `label` zamienia panel w szyld z tekstem. Pola `size`, `position`, `yaw` i `color` definiują wymiary, umiejscowienie i barwę. Szyldy i lampy ostrzegawcze M17 mają `grid: false`.
@@ -2941,3 +2957,11 @@ Zdarzenie `power_echo_charge` przekazuje HUD identyfikator gracza `user`, liczb�
 ### Talenty i wybuchy R15
 
 Pierwsze skuteczne trafienie ostatniego lekkiego cięcia emituje `combo_finished` z polem `attacker`. Zdarzenie `melee_swing` rozpoczyna kolejne cięcie. Tag `#bladeCut` identyfikuje obrażenia cięcia. Kontekst synergii udostępnia pozycję powalonego sojusznika i aktywację bariery na podany czas. Pociski obliczają promień z modyfikatorów statystyki właściciela `explosionRadius` na bazie promienia danej eksplozji. Tylko obrażenia fali pocisku mają tag `#explosion`.
+
+### Zlecenia mieszkańców
+
+Definicja z `kind: side` wskazuje mapę przez `level`. Scena pobiera jej wariant przez `levelForMission(mission)`. Kryjówka wywołuje `MetaManager.acceptContract(contact, completed)` podczas rozmowy. Metazapis przechowuje przyjęte i ukończone zlecenia w `sideMissions.accepted` i `sideMissions.completed`.
+
+## R19 — kontrakt trybów
+
+`?scene=mission&mission=<id>&speedrun=1` uruchamia osobną próbę ukończonej misji. `MetaManager.recordSpeedrun(id, s, date)` aktualizuje rekord, historię i nagrody w jednej transakcji meta. Zwraca też `reward` (przyznaną nagrodę lub `null`) oraz `rank` (miejsce tej próby od 1 do 5 lub `null`). `?scene=weekly` używa klucza rankingu `weekly:YYYY-Www`. `MetaManager.claimWeekly(week, wave)` rozlicza cel po ukończeniu fali.

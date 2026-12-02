@@ -97,6 +97,11 @@ const level = {
   type: 'combat',
   theme: 'neonStreet',
   weather: 'indoorIndustrial',
+  ambience: [
+    { kind: 'water', position: { x: 12, y: 1, z: -3 }, radiusM: 27 },
+    { kind: 'drip', position: { x: 146, y: 2, z: -1 }, radiusM: 22 },
+    { kind: 'generator', position: { x: 184, y: 1, z: -7 }, radiusM: 22 },
+  ],
   playerSpawn: v(3),
   maxAlive: 8,
   spawnPoints: [v(28)],

@@ -515,6 +515,14 @@ describe('settings', () => {
     const storage = memoryStorage();
     const defaults = loadSettings(storage);
     expect(defaults).toEqual({
+      accessibility: {
+        soundCaptions: false,
+        captionSize: '100',
+        captionBackground: 'dim',
+        toggleSprint: false,
+        toggleBlock: false,
+      },
+      autoReplay: true,
       mouseSensitivity: 1,
       fov: 90,
       masterVolume: 1,

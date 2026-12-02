@@ -1,0 +1,21 @@
+{
+  "title": "Na czas",
+  "medals": {
+    "gold": "Złoto",
+    "silver": "Srebro",
+    "bronze": "Brąz",
+    "none": "Bez medalu"
+  },
+  "goldRemaining": "Do złota",
+  "goldPassed": "Próg złota przekroczony",
+  "firstRecord": "Pierwszy rekord",
+  "recordDelta": "Różnica do rekordu",
+  "bestTime": "Najlepszy czas",
+  "reward": "Nagroda za pierwszy medal tej klasy",
+  "board": "Lokalne top 5",
+  "emptyBoard": "Brak ukończonych prób",
+  "columns": ["Miejsce", "Czas", "Data"],
+  "retry": "Jeszcze raz",
+  "back": "Wróć do kryjówki",
+  "failure": "Próba nieudana."
+}

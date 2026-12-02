@@ -1,0 +1,12 @@
+{
+  "id": "ceramika-helixy",
+  "name": "Ceramika Helixy",
+  "description": "Ceramiczny chwyt w kolorze kości.",
+  "rarity": "rzadki",
+  "hilt": "#f2e8d5",
+  "trim": "#c9c4b8",
+  "glow": "#5ff3e6",
+  "metalness": 0.15,
+  "roughness": 0.42,
+  "achievement": "taniec-ostrza"
+}

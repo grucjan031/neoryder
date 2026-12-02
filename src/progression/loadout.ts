@@ -30,6 +30,8 @@ export const loadoutSchema = z
       .max(2)
       .refine(uniqueIds, 'Powtórzone id mocy'),
     tags: z.array(z.string().startsWith('#')),
+    bladeSkin: z.string().optional(),
+    weaponNeon: z.string().optional(),
     skins: z.record(z.string(), z.string()).optional(),
     cores: coreSlotsSchema,
     modules: z.record(z.string().min(1), z.array(z.string())).optional(),

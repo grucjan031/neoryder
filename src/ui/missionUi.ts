@@ -1,3 +1,5 @@
+import type { GameEvents } from '../core/events';
+import channels from '../data/ui/radioChannels.json';
 import type { Vec3 } from '../core/math';
 import type { MissionDefinition, RadioPriority } from '../world/missionSchema';
 import type { MissionObjectives } from '../world/missionObjectives';
@@ -204,12 +206,33 @@ export class MissionRadio {
     this.queue.requeueActive();
     this.step(0);
   };
-  constructor(private readonly mission: MissionDefinition) {
+  private speaker?: string;
+  // Kolejka kopiuje karty. Znacznik łączy strony tej samej wypowiedzi po podziale i zmianie rozmiaru.
+  private utterance?: symbol;
+  private notify(speaker: string, phase: 'open' | 'close'): void {
+    const channel = channels.radio.includes(speaker)
+      ? 'radio'
+      : channels.squad.includes(speaker)
+        ? 'squad'
+        : 'local';
+    this.onLine?.({ speaker, channel, phase });
+  }
+  private closeLine(): void {
+    if (this.speaker !== undefined) this.notify(this.speaker, 'close');
+    this.speaker = undefined;
+    this.utterance = undefined;
+  }
+  constructor(
+    private readonly mission: MissionDefinition,
+    private readonly onLine?: (event: GameEvents['radio_line']) => void,
+  ) {
     window.addEventListener('resize', this.resize);
     this.root.className = 'mission-radio mission-radio--run';
     this.root.hidden = true;
     this.root.append(this.card.root);
-    document.body.append(this.root);
+    (document.querySelector('.caption-stack') ?? document.body).append(
+      this.root,
+    );
   }
   signal(
     trigger: string,
@@ -219,7 +242,7 @@ export class MissionRadio {
   ): void {
     // Faza i ostatnie słowa muszą odpowiadać bieżącej walce, nie zaległej kolejce.
     if (trigger === 'boss:defeated' || /^boss:phase:[23]$/.test(trigger))
-      this.queue.clear();
+      this.clear();
     for (const event of this.mission.radio)
       if (
         event.trigger === trigger &&
@@ -233,12 +256,14 @@ export class MissionRadio {
           event.lines.map(({ speaker, text, shortText }) => ({
             speaker,
             text: shortText ?? text,
+            utterance: Symbol(),
           })),
           event.priority ?? 'tactical',
         );
   }
   /** Debug: zaległa kolejka po przeskokach etapów (komenda `radio clear`). */
   clear(): void {
+    this.closeLine();
     this.queue.clear();
     this.root.hidden = true;
     delete this.root.dataset.priority;
@@ -252,11 +277,23 @@ export class MissionRadio {
     active: RadioCard | null;
     pending: Readonly<Record<RadioPriority, number>>;
   } {
-    return { active: this.queue.active ?? null, pending: this.queue.pending };
+    const card = this.queue.active;
+    return {
+      active: card
+        ? { speaker: card.speaker, text: card.text, priority: card.priority }
+        : null,
+      pending: this.queue.pending,
+    };
   }
   step(dt: number): void {
     const next = this.queue.step(dt);
     if (next === undefined) return;
+    const utterance =
+      next && 'utterance' in next && typeof next.utterance === 'symbol'
+        ? next.utterance
+        : undefined;
+    const sameLine = utterance !== undefined && utterance === this.utterance;
+    if (!sameLine) this.closeLine();
     if (next === null) {
       this.root.hidden = true;
       delete this.root.dataset.priority;
@@ -275,12 +312,15 @@ export class MissionRadio {
       return height === 0 || height <= 2 * lineHeight + 1;
     });
     this.queue.unshift(
-      rest.map((text) => ({ speaker: next.speaker, text })),
+      rest.map((text) => ({ speaker: next.speaker, text, utterance })),
       next.priority,
     );
     next.text = first!;
     paragraph.textContent = first!;
     this.card.show(next.speaker, first!);
+    this.speaker = next.speaker;
+    this.utterance = utterance;
+    if (!sameLine) this.notify(next.speaker, 'open');
     this.queue.hold(
       Math.max(
         tuning.mission.radioMinS,
@@ -289,6 +329,7 @@ export class MissionRadio {
     );
   }
   dispose(): void {
+    this.closeLine();
     window.removeEventListener('resize', this.resize);
     this.root.remove();
   }

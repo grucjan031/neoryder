@@ -1,4 +1,9 @@
 import { z } from 'zod';
+import { weeklyChallenge, currentWeek, weeklyRules } from '../../world/weekly';
+import { raceTime } from '../../world/speedrun';
+import speedrunText from '../../data/ui/speedrun.pl.json';
+import { medalBadge } from '../speedrunSummary';
+import { loadoutDefinitions } from '../../progression/loadout';
 import { freeplayUnlocked } from '../../core/endlessSave';
 import { freeplayText, endlessRecordLabel } from '../endlessScreens';
 import endlessText from '../../data/ui/endless.pl.json';
@@ -34,8 +39,18 @@ const text = z
       claimed: z.string(),
       cores: z.object({ one: z.string(), few: z.string(), many: z.string() }),
     }),
-    groups: z.object({ story: z.string(), modes: z.string(), run: z.string() }),
-    types: z.object({ story: z.string(), mode: z.string(), run: z.string() }),
+    groups: z.object({
+      story: z.string(),
+      side: z.string(),
+      modes: z.string(),
+      run: z.string(),
+    }),
+    types: z.object({
+      story: z.string(),
+      side: z.string(),
+      mode: z.string(),
+      run: z.string(),
+    }),
     cardReward: z.string(),
     threatBadge: z.string(),
     boardLabel: z.string(),
@@ -111,6 +126,7 @@ interface CardParts {
   button: HTMLButtonElement;
   state: HTMLElement;
   threat: HTMLElement;
+  meta: HTMLElement;
 }
 
 /** Tablica misji: karty pogrupowane (Fabuła / Tryby / Run), z prawej szczegóły wyboru, Poziom zagrożenia i start. */
@@ -179,7 +195,7 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
     firstClear.hidden = !mission?.level;
     firstClear.textContent = !mission?.level
       ? ''
-      : manager.state.campaign.completed.includes(mission.id)
+      : completedFor(mission).includes(mission.id)
         ? text.firstClear.claimed
         : fill(text.firstClear.reward, {
             data: mission.rewards.firstClear.data,
@@ -253,7 +269,7 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
       onClick();
     });
     bindUiFeedback(button, false);
-    const parts = { button, state, threat };
+    const parts = { button, state, threat, meta };
     cards.set(key, parts);
     return parts;
   };
@@ -268,6 +284,11 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
   };
 
   const storyGrid = group(text.groups.story);
+  const sideGrid = group(text.groups.side);
+  const completedFor = (mission: MissionDefinition) =>
+    mission.kind === 'side'
+      ? (manager.state.sideMissions?.completed ?? [])
+      : manager.state.campaign.completed;
   const missionCards = [...missionDefinitions.values()]
     .sort((a, b) => a.number - b.number)
     .map((mission) => {
@@ -281,7 +302,7 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
         mission.id,
         mission.title,
         'story',
-        text.types.story,
+        mission.kind === 'side' ? text.types.side : text.types.story,
         () => {
           selectedMission = mission;
           selectedMode = undefined;
@@ -305,6 +326,7 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
               parts.button.focus();
             },
           });
+          back.dataset.padBack = '';
           disposeDialogue();
           const title = `${missionText.briefing} · ${mission.title}`;
           dialogue = new MissionDialogue([
@@ -328,11 +350,38 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
           });
           sector.scrollIntoView?.({ block: 'start' });
         },
-        reward,
       );
       parts.button.dataset.mission = mission.id;
-      storyGrid.append(parts.button);
-      return { mission, parts };
+      const race = uiButton({
+        label: speedrunText.title,
+        variant: 'secondary',
+        onClick: () =>
+          ctx.navigate(
+            '?' +
+              new URLSearchParams({
+                scene: 'mission',
+                mission: mission.id,
+                speedrun: '1',
+              }),
+          ),
+      });
+      race.dataset.speedrun = mission.id;
+      race.setAttribute(
+        'aria-label',
+        `${speedrunText.title} · ${mission.title}`,
+      );
+      const best = el('span', 'mission-tile__record');
+      const raceBody = race.querySelector('.ui-button__body')!;
+      raceBody.append(best);
+      const footer = el('div', 'mission-tile__footer');
+      footer.append(race);
+      const rewardLine = reward
+        ? el('span', 'mission-card__reward', reward)
+        : undefined;
+      const tile = el('div', 'mission-tile');
+      tile.append(parts.button, footer);
+      (mission.kind === 'side' ? sideGrid : storyGrid).append(tile);
+      return { mission, parts, race, best, footer, tile, rewardLine };
     });
 
   const modeGrid = group(text.groups.modes);
@@ -362,6 +411,39 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
       },
       () => {
         record = endlessText.loadError;
+        if (!disposed) refresh();
+      },
+    );
+  const challenge = weeklyChallenge(currentWeek(ctx.debug ?? false));
+  const weekly = card(
+    'weekly',
+    'Wyzwanie tygodnia',
+    'run',
+    text.types.mode,
+    () => ctx.navigate('?scene=weekly'),
+    challenge.mutators.map((m) => m.name).join(' · ') +
+      ' · Ekwipunek: ' +
+      (loadoutDefinitions.get(challenge.loadout)?.name ?? 'Dowolny') +
+      ' · Przetrwaj ' +
+      challenge.goal +
+      ' fal · ' +
+      weeklyRules.reward.data +
+      ' Danych + ' +
+      weeklyRules.reward.cores +
+      ' Rdzenie',
+  );
+  weekly.button.dataset.mode = 'weekly';
+  weekly.threat.hidden = true;
+  modeGrid.append(weekly.button);
+  let weeklyRecord = endlessRecordLabel(null);
+  if (freeplayUnlocked(manager.state.campaign.completed))
+    void ctx.weeklyBest?.(challenge.key).then(
+      (best) => {
+        weeklyRecord = endlessRecordLabel(best);
+        if (!disposed) refresh();
+      },
+      () => {
+        weeklyRecord = endlessText.loadError;
         if (!disposed) refresh();
       },
     );
@@ -561,7 +643,8 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
   root.append(mainCol, side);
 
   function refresh(): void {
-    const unlocked = bulwarUnlocked(manager.state.campaign.completed);
+    const state = manager.state;
+    const unlocked = bulwarUnlocked(state.campaign.completed);
     selectedDistrict = unlocked
       ? (loadSettings().lastDistrict ?? 'kurogane')
       : 'kurogane';
@@ -578,8 +661,21 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
     }
     if (!selectedMode) describe(selectedMission);
     squadPicker.refresh();
-    const completed = manager.state.campaign.completed;
+    const completed = state.campaign.completed;
     const available = freeplayUnlocked(completed);
+    weekly.button.setAttribute('aria-disabled', String(!available));
+    weekly.button.dataset.state = available ? 'available' : 'locked';
+    weekly.state.textContent = available
+      ? [
+          challenge.week,
+          weeklyRecord,
+          state.weekly.lastClaimedWeek === challenge.week
+            ? 'Nagroda odebrana'
+            : '',
+        ]
+          .filter(Boolean)
+          .join(' · ')
+      : freeplayText.locked;
     freeplay.button.setAttribute('aria-disabled', String(!available));
     freeplay.button.dataset.state = available ? 'available' : 'locked';
     freeplay.state.textContent = available ? record : freeplayText.locked;
@@ -590,7 +686,21 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
       parts.threat.textContent = badge;
       if (threatName) parts.threat.title = threatName.name;
     }
-    for (const { mission, parts } of missionCards) {
+    sideGrid.parentElement!.hidden =
+      !manager.state.sideMissions?.accepted.length;
+    for (const {
+      mission,
+      parts,
+      race,
+      best,
+      footer,
+      tile,
+      rewardLine,
+    } of missionCards) {
+      if (mission.kind === 'side')
+        tile.hidden = !manager.state.sideMissions?.accepted.includes(
+          mission.id,
+        );
       const missing = mission.requires.filter((id) => !completed.includes(id));
       const locked = !mission.level || missing.length > 0;
       parts.button.setAttribute('aria-disabled', String(locked));
@@ -598,7 +708,7 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
         ? 'soon'
         : missing.length
           ? 'locked'
-          : completed.includes(mission.id)
+          : completedFor(mission).includes(mission.id)
             ? 'completed'
             : 'available';
       parts.state.textContent = !mission.level
@@ -607,9 +717,32 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
           ? `${missionText.locked} · ${missionText.requires}${missing
               .map((id) => missionDefinitions.get(id)?.title ?? id)
               .join(', ')}`
-          : completed.includes(mission.id)
+          : completedFor(mission).includes(mission.id)
             ? missionText.completed
             : missionText.available;
+      const canRace = !locked && completed.includes(mission.id);
+      footer.hidden = !canRace;
+      tile.classList.toggle('mission-tile--timed', canRace);
+      if (rewardLine) {
+        if (canRace && rewardLine.parentElement !== footer)
+          footer.prepend(rewardLine);
+        else if (!canRace && rewardLine.parentElement !== parts.meta)
+          parts.meta.append(rewardLine);
+      }
+      const record = state.speedrun[mission.id];
+      best.hidden = !record;
+      if (record) {
+        const time = raceTime(record.bestS);
+        const badge = medalBadge(record.medal);
+        best.replaceChildren(el('span', 'mission-tile__time', time), badge);
+        race.setAttribute(
+          'aria-description',
+          `${speedrunText.bestTime} ${time} · ${badge.textContent}`,
+        );
+      } else {
+        best.replaceChildren();
+        race.removeAttribute('aria-description');
+      }
       parts.threat.hidden = locked;
     }
     for (const { level, button, note } of buttons) {

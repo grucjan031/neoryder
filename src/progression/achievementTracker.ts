@@ -83,7 +83,13 @@ export class AchievementTracker {
             weapon: category === 'gun' ? (weaponId ?? this.weapon) : undefined,
           });
       }),
+      bus.on('ally_spawned', ({ id }) => this.kinds.set(id, 'ally')),
+      bus.on('ally_bark', ({ kind }) => {
+        if (kind.startsWith('ability_')) this.counted('ally_abilities');
+      }),
       bus.on('enemy_killed', ({ id, killer }) => {
+        if (killer !== null && this.kinds.get(killer) === 'ally')
+          this.counted('ally_kills');
         if (!this.live() || killer === null || killer !== this.playerId) return;
         this.setFlag(ACHIEVEMENT_IDS.firstKill);
         const hit = this.lastCategory.get(id);

@@ -13,6 +13,11 @@ const level = {
   type: 'combat',
   theme: 'neonStreet',
   weather: 'bulwarNightMarket',
+  ambience: [
+    { kind: 'hum', position: { x: 43, y: 2, z: 1 }, radiusM: 20 },
+    { kind: 'generator', position: { x: 103, y: 11, z: -2 }, radiusM: 18 },
+    { kind: 'screens', position: { x: 160, y: 11, z: 2 }, radiusM: 24 },
+  ],
   playerSpawn: v(3, 0, 0.5),
   spawnPoints: [v(61, 0, -9), v(76, 0, 7), v(138, upper, -2), v(149, upper, 2)],
   maxAlive: 14,

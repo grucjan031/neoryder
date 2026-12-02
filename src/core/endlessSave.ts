@@ -26,12 +26,22 @@ const entrySchema = scoreSchema.extend({
 const boardSchema = z.array(entrySchema).max(limit);
 const recordSchema = z.strictObject({
   endlessVersion: z.literal(ENDLESS_VERSION),
-  boards: z.strictObject({ endless: boardSchema, freeplay: boardSchema }),
+  boards: z
+    .object({ endless: boardSchema, freeplay: boardSchema })
+    .catchall(boardSchema)
+    .refine((b) =>
+      Object.keys(b).every(
+        (k) =>
+          k === 'endless' ||
+          k === 'freeplay' ||
+          /^weekly:\d{4}-W\d{2}$/.test(k),
+      ),
+    ),
 });
 export type EndlessScore = z.infer<typeof scoreSchema>;
 export type EndlessEntry = z.infer<typeof entrySchema>;
 export type EndlessBoards = z.infer<typeof recordSchema>['boards'];
-export type ProfileId = keyof EndlessBoards;
+export type ProfileId = 'endless' | 'freeplay' | `weekly:${string}`;
 export interface BoardResult {
   board: EndlessEntry[];
   rank: number | null;
@@ -75,7 +85,7 @@ export function insertEndless(
   score: EndlessScore | EndlessEntry,
 ) {
   const candidate = entry(score);
-  const sorted = [...boards[profile], candidate].sort(
+  const sorted = [...(boards[profile] ?? []), candidate].sort(
     (a, b) => b.wave - a.wave || a.elapsedS - b.elapsedS,
   );
   const board = sorted.slice(0, limit);

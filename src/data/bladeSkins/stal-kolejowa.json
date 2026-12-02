@@ -1,0 +1,12 @@
+{
+  "id": "stal-kolejowa",
+  "name": "Stal kolejowa",
+  "description": "Matowa stal z szyn Niecki.",
+  "rarity": "standard",
+  "hilt": "#4a4f57",
+  "trim": "#8a8f96",
+  "glow": "#00d2f0",
+  "metalness": 0.7,
+  "roughness": 0.8,
+  "achievement": "pierwsza-krew"
+}

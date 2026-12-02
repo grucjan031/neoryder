@@ -15,7 +15,43 @@ import {
 } from '../../src/audio/musicSchema';
 import type { MusicState } from '../../src/audio/musicSchema';
 import type { AudioBackend } from '../../src/audio/synth';
+import acts from '../../src/data/audio/acts.json';
+import { actPalettesSchema } from '../../src/audio/musicSchema';
 import musicData from '../../src/data/audio/music.json';
+
+it('paleta misji, skradanie, alarm i powrót do szafy', () => {
+  const palettes = actPalettesSchema.parse(acts);
+  const bus = new EventBus();
+  let time = 0;
+  const director = new MusicDirector(bus, {
+    now: () => time,
+    onState: () => {},
+  });
+  bus.emit('mission_audio', { palette: palettes[2], stealth: true });
+  bus.emit('scene_loaded', { sceneId: 'mission' });
+  expect(director.state).toBe('stealth');
+  bus.emit('alarm_raised', { groupId: 'patrol' });
+  expect(director.state).toBe('act2Combat');
+  time = 10;
+  director.poll();
+  expect(director.state).toBe('act2Calm');
+  bus.emit('scene_loaded', { sceneId: 'hub' });
+  expect(director.state).toBe('calm');
+  bus.emit('hub_prop_used', { prop: 'jukebox', kind: 'jukebox' });
+  expect(director.state).toBe('calmRain');
+  director.dispose();
+});
+
+it('kwestia ścisza osobną szynę muzyki i przywraca ją po zamknięciu', () => {
+  const { music, fake } = setupMusic();
+  music.setState('calm');
+  music.setRadioActive(true);
+  expect(fake.log.gains[1]!.ramps.at(-1)).toEqual({ v: 0.55, t: 0.25 });
+  fake.ctx.currentTime = 1;
+  music.setRadioActive(false);
+  expect(fake.log.gains[1]!.ramps.at(-1)).toEqual({ v: 1, t: 1.6 });
+  music.dispose();
+});
 
 const clone = (): typeof musicData => structuredClone(musicData);
 
@@ -36,7 +72,7 @@ describe('schemat muzyki', () => {
 
   it('warianty spokoju szafy mają inne tempo niż calm i poprawne wzorce', () => {
     const def = loadMusic(musicData);
-    expect(ALL_MUSIC_LOOPS).toHaveLength(MUSIC_LOOPS.length + 2);
+    expect(ALL_MUSIC_LOOPS).toHaveLength(Object.keys(def.loops).length);
     const bpms = new Set<number>([def.loops.calm.bpm]);
     for (const id of CALM_VARIANTS) {
       const loop = def.loops[id];
@@ -45,6 +81,21 @@ describe('schemat muzyki', () => {
         expect(compileTrack(loop, track).length).toBeGreaterThan(0);
     }
     expect(bpms.size).toBe(3);
+  });
+
+  it('sonary mają dokładnie 1320 Hz i grają naprzemiennie co dwa takty', () => {
+    const loop = loadMusic(musicData).loops.act2Calm;
+    const sonars = loop.tracks.filter((t) => t.id.startsWith('sonar'));
+    expect(
+      sonars.flatMap((track) =>
+        compileTrack(loop, track).map((e) => [e.step, e.freqs[0]]),
+      ),
+    ).toEqual([
+      [0, 1320],
+      [64, 1320],
+      [32, 1320],
+      [96, 1320],
+    ]);
   });
 
   it('parsuje nazwy nut', () => {
@@ -408,7 +459,7 @@ describe('MusicSystem', () => {
     const { music, fake } = setupMusic();
     music.setState('calm');
     music.update();
-    const oldBus = fake.log.gains[1]!; // [0] = wyjście, [1] = szyna calm
+    const oldBus = fake.log.gains[2]!; // wyjście, ducking, szyna calm
     expect(oldBus.ramps.at(-1)).toEqual({ v: 1, t: 1.8 });
     fake.ctx.currentTime = 10;
     music.setState('combat');

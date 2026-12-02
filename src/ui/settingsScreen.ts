@@ -284,10 +284,12 @@ export class SettingsScreen {
         settings.gamepad = defaultGamepadSettings();
         break;
       case 'access':
+        settings.accessibility = base.accessibility;
         settings.uiScale = base.uiScale;
         settings.reduceMotion = base.reduceMotion;
         settings.flashes = base.flashes;
         settings.cameraTilt = base.cameraTilt;
+        settings.autoReplay = base.autoReplay;
         settings.missionHints = base.missionHints;
         settings.screenShake = base.screenShake;
         break;
@@ -442,6 +444,7 @@ export class SettingsScreen {
       this.note(text.padBindingHint);
       this.bindingRows(actionSchema.options);
     } else {
+      this.accessibilityRows();
       this.stepperRow();
       this.toggleRow(
         text.reduceMotion,
@@ -449,6 +452,14 @@ export class SettingsScreen {
         s.reduceMotion,
         (value) => {
           s.reduceMotion = value;
+        },
+      );
+      this.toggleRow(
+        text.autoReplay,
+        text.autoReplayHint,
+        s.autoReplay !== false,
+        (value) => {
+          s.autoReplay = value;
         },
       );
       this.toggleRow(
@@ -480,6 +491,62 @@ export class SettingsScreen {
         true,
       );
     }
+  }
+
+  private accessibilityRows(): void {
+    const access = this.settings.accessibility;
+    const t = text.access;
+    this.toggleRow(
+      t.captions,
+      t.captionsHint,
+      access.soundCaptions,
+      (enabled) => {
+        this.settings.accessibility.soundCaptions = enabled;
+      },
+    );
+    this.selectRow({
+      title: t.captionSize,
+      description: t.captionSizeHint,
+      value: access.captionSize,
+      options: (['100', '125', '150'] as const).map((value) => ({
+        value,
+        label: value + '%',
+      })),
+      onChange: (value) => {
+        this.settings.accessibility.captionSize = value;
+        this.persist();
+      },
+    });
+    this.selectRow({
+      title: t.captionBackground,
+      description: t.captionBackgroundHint,
+      value: access.captionBackground,
+      options: (['none', 'dim', 'solid'] as const).map((value) => ({
+        value,
+        label: t.backgrounds[value],
+      })),
+      onChange: (value) => {
+        this.settings.accessibility.captionBackground = value;
+        this.persist();
+      },
+    });
+    for (const [key, title, description] of [
+      ['toggleSprint', t.sprint, t.sprintHint],
+      ['toggleBlock', t.block, t.blockHint],
+    ] as const)
+      this.selectRow({
+        title,
+        description,
+        value: access[key] ? 'toggle' : 'hold',
+        options: [
+          { value: 'hold', label: t.hold },
+          { value: 'toggle', label: t.toggle },
+        ],
+        onChange: (value) => {
+          this.settings.accessibility[key] = value === 'toggle';
+          this.persist();
+        },
+      });
   }
 
   private note(value: string): void {
@@ -622,6 +689,7 @@ export class SettingsScreen {
 
   private bindingRows(actions: readonly Action[]): void {
     for (const action of actions) {
+      if (action === 'lookLeft') this.note(text.tabs.access);
       const button = el('button', 'settings-screen__binding ui-interactive');
       button.type = 'button';
       button.dataset.action = action;

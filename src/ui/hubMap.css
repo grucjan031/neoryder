@@ -48,7 +48,10 @@
 }
 .hub-map__frame {
   position: relative;
-  width: min(calc(90vw - 3rem), calc((100dvh - var(--meta-bar-h, 0px) - 14rem) * var(--map-aspect, 1.5)));
+  width: min(
+    calc(90vw - 3rem),
+    calc((100dvh - var(--meta-bar-h, 0px) - 14rem) * var(--map-aspect, 1.5))
+  );
   aspect-ratio: var(--map-aspect, 1.5);
   border: 1px solid var(--c-line);
   background: rgb(3 7 14 / 70%);
@@ -168,6 +171,20 @@
 .hub-map__legend-mark--player {
   background: var(--c-player);
   clip-path: polygon(50% 0, 100% 100%, 50% 70%, 0 100%);
+}
+.hub-map__stations {
+  pointer-events: auto;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.hub-map__stations button {
+  background: #17191c;
+  color: #fff3dc;
+  padding: 0.3em 0.65em;
+  border: 1px solid #927451;
+  font: inherit;
 }
 .hub-map__hint {
   margin: 2px 0 0;

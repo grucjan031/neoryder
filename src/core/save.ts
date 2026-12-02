@@ -53,7 +53,7 @@ export const SAVE_VERSION = 7;
 export interface MissionSave extends MissionCheckpoint {
   saveVersion: number;
 }
-const missionSaveSchema = missionCheckpointSchema.extend({
+export const missionSaveSchema = missionCheckpointSchema.extend({
   saveVersion: z.literal(SAVE_VERSION),
 });
 export interface MetaSave {
@@ -72,7 +72,7 @@ function boardOrWarn(
         ? 'Rekord endless pochodzi z nowszej wersji gry; pomijam.'
         : 'Rekord endless jest uszkodzony; pomijam.',
     );
-  return decoded.boards[profile];
+  return decoded.boards[profile] ?? [];
 }
 
 function bestScore(board: EndlessEntry[]): EndlessScore | null {
@@ -127,7 +127,25 @@ export function migrate(
   return result;
 }
 
+type ReplayKey = 'replays' | 'replayImports';
+export interface ReplayEntry {
+  name: string;
+  json: string;
+}
+export const replayByteLimit = 8 * 1024 * 1024;
+function retainReplay(entries: ReplayEntry[], entry: ReplayEntry) {
+  if (new TextEncoder().encode(entry.json).length > replayByteLimit)
+    throw new Error('Zbyt duży plik przebiegu.');
+  return [entry, ...entries.filter((other) => other.name !== entry.name)].slice(
+    0,
+    3,
+  );
+}
 export interface SaveStore {
+  replays?: {
+    list(key?: ReplayKey): Promise<ReplayEntry[]>;
+    put(entry: ReplayEntry, key?: ReplayKey): Promise<void>;
+  };
   loadMeta(): Promise<MetaSave | null>;
   /**
    * Odczyt meta odróżniający brak zapisu (null) od zapisu nieczytelnego (uszkodzony, nowszej
@@ -151,7 +169,7 @@ export interface SaveStore {
   endless?: EndlessSavePort;
 }
 
-const metaSchema: z.ZodType<MetaSave> = z.object({
+export const metaSchema: z.ZodType<MetaSave> = z.object({
   saveVersion: z.literal(SAVE_VERSION),
   createdAt: z.number().finite(),
   updatedAt: z.number().finite(),
@@ -187,7 +205,7 @@ const runEndedSchema: z.ZodType<RunEnded> = z.object({
     achievements: runAchievementProgressSchema.optional(),
   }),
 });
-const runSchema: z.ZodType<RunSave> = z.object({
+export const runSchema: z.ZodType<RunSave> = z.object({
   saveVersion: z.literal(SAVE_VERSION),
   seed: z.string(),
   startedAt: z.number().finite(),
@@ -385,9 +403,19 @@ export function createMemorySaveStore(): SaveStore {
   let meta: unknown = null;
   let run: unknown = null;
   let mission: unknown = null;
+  const entries: Record<ReplayKey, ReplayEntry[]> = {
+    replays: [],
+    replayImports: [],
+  };
   let challenge: unknown = null;
   let endless: unknown = null;
   return {
+    replays: {
+      list: async (key = 'replays') => structuredClone(entries[key]),
+      put: async (entry, key = 'replays') => {
+        entries[key] = retainReplay(entries[key], entry);
+      },
+    },
     endless: {
       loadBoard: async (profile) =>
         boardOrWarn(decodeEndless(endless), profile),
@@ -453,7 +481,13 @@ export function createMemorySaveStore(): SaveStore {
   };
 }
 
+let playbackStore: SaveStore | undefined;
+export function usePlaybackStore(store: SaveStore, settings: Settings) {
+  playbackStore = store;
+  sharedSettings = settingsSchema.parse(settings);
+}
 export function createIndexedDbSaveStore(dbName = 'neoryder'): SaveStore {
+  if (playbackStore && dbName === 'neoryder') return playbackStore;
   // Krótkie połączenia nie blokują przyszłych aktualizacji schematu bazy.
   const open = (): Promise<IDBDatabase> =>
     new Promise((resolve, reject) => {
@@ -510,7 +544,10 @@ export function createIndexedDbSaveStore(dbName = 'neoryder'): SaveStore {
   async function write(
     key: string,
     value?:
-      MetaSave | RunSave | MissionSave | ((raw: unknown) => MetaSave | null),
+      | MetaSave
+      | RunSave
+      | MissionSave
+      | ((raw: unknown) => MetaSave | ReplayEntry[] | null),
   ): Promise<void> {
     const db = await open();
     return new Promise((resolve, reject) => {
@@ -520,8 +557,10 @@ export function createIndexedDbSaveStore(dbName = 'neoryder'): SaveStore {
       let failure: unknown;
       request.onsuccess = () => {
         try {
-          assertWritable(request.result);
-          backupCorrupt(store, key, request.result);
+          if (key !== 'replays' && key !== 'replayImports') {
+            assertWritable(request.result);
+            backupCorrupt(store, key, request.result);
+          }
           const next =
             typeof value === 'function' ? value(request.result) : value;
           if (next === undefined) store.delete(key);
@@ -643,6 +682,14 @@ export function createIndexedDbSaveStore(dbName = 'neoryder'): SaveStore {
         });
       },
     },
+    replays: {
+      list: async (key = 'replays') =>
+        ((await readRaw(key)) as ReplayEntry[] | undefined) ?? [],
+      put: (entry, key = 'replays') =>
+        write(key, (raw) =>
+          retainReplay((raw as ReplayEntry[] | undefined) ?? [], entry),
+        ),
+    },
     challenge: challengePort(() => readRaw('challenge'), updateChallenge),
     loadMission: async () => {
       const raw = await read('mission');
@@ -671,7 +718,17 @@ export function createIndexedDbSaveStore(dbName = 'neoryder'): SaveStore {
   };
 }
 
+const accessibilitySchema = z.object({
+  soundCaptions: z.boolean().catch(false),
+  captionSize: z.enum(['100', '125', '150']).catch('100'),
+  captionBackground: z.enum(['none', 'dim', 'solid']).catch('dim'),
+  toggleSprint: z.boolean().catch(false),
+  toggleBlock: z.boolean().catch(false),
+});
+const defaultAccessibility = () => accessibilitySchema.parse({});
+
 export interface Settings {
+  accessibility: z.infer<typeof accessibilitySchema>;
   lastDistrict?: 'kurogane' | 'bulwar';
   /** Brak w starym zapisie = normal. */
   difficulty?: DifficultyId;
@@ -691,6 +748,7 @@ export interface Settings {
   flashes: boolean;
   /** Przechyły kamery i kick FOV (ruch boczny, ślizg, dash); false = wyłączone (dostępność). */
   cameraTilt: boolean;
+  autoReplay?: boolean;
   missionHints: boolean;
   seenMissionHints: Record<string, string[]>;
   quality: 'low' | 'medium' | 'high';
@@ -742,7 +800,9 @@ const gamepadSettingsSchema = z
   })
   .catch(defaultGamepadSettings);
 
-const settingsSchema = z.object({
+export const settingsSchema = z.object({
+  accessibility: accessibilitySchema.catch(defaultAccessibility),
+  autoReplay: z.boolean().catch(true),
   lastDistrict: z.enum(['kurogane', 'bulwar']).optional().catch(undefined),
   difficulty: difficultyIdSchema.optional().catch(undefined),
   mouseSensitivity: clampedSetting(SETTINGS_RANGES.mouseSensitivity, 1),
@@ -778,6 +838,7 @@ const settingsSchema = z.object({
 });
 const settingsKey = 'neoryder.settings';
 export const defaultSettings = (): Settings => ({
+  accessibility: defaultAccessibility(),
   mouseSensitivity: 1,
   fov: tuning.camera.fov,
   masterVolume: 1,
@@ -790,6 +851,7 @@ export const defaultSettings = (): Settings => ({
   screenShake: 1,
   flashes: true,
   cameraTilt: true,
+  autoReplay: true,
   missionHints: true,
   seenMissionHints: {},
   quality: 'medium',
@@ -822,7 +884,8 @@ export function loadSettings(storage?: Storage): Settings {
 export function saveSettings(s: Settings, storage?: Storage): void {
   try {
     const parsed = settingsSchema.parse(s);
-    (storage ?? localStorage).setItem(settingsKey, JSON.stringify(parsed));
+    if (storage || !playbackStore)
+      (storage ?? localStorage).setItem(settingsKey, JSON.stringify(parsed));
     if (!storage && typeof window !== 'undefined') {
       if (sharedSettings) Object.assign(sharedSettings, parsed);
       else sharedSettings = parsed;

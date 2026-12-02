@@ -12,6 +12,8 @@ const ids = z.array(z.string().min(1));
 
 export const loadoutChoiceSchema = z.object({
   blade: z.string().min(1),
+  bladeSkin: z.string().default(''),
+  weaponNeon: z.string().default(''),
   weapons: ids.min(1).max(3),
   powers: ids.min(1).max(2),
   skins: z.record(z.string(), z.string()).default({}),
@@ -38,12 +40,41 @@ export const metaRunRecordSchema = z.object({
 /** Strukturalna walidacja stanu meta do zapisu; zawartość (id odblokowań) sprawdza MetaManager i dane. */
 export const metaStateSchema: z.ZodType<MetaState> = z
   .object({
+    speedrun: z
+      .record(
+        z.string(),
+        z.object({
+          bestS: z.number().nonnegative(),
+          medal: z.enum(['gold', 'silver', 'bronze']).nullable(),
+          history: z
+            .array(
+              z.object({ s: z.number().nonnegative(), date: z.iso.datetime() }),
+            )
+            .max(5),
+        }),
+      )
+      .default({}),
+    weekly: z
+      .object({
+        lastClaimedWeek: z
+          .string()
+          .regex(/^\d{4}-W\d{2}$/)
+          .nullable(),
+      })
+      .default({ lastClaimedWeek: null }),
     allies: z
       .record(
         z.string().min(1),
-        z.object({ xp: count, gear: z.string().min(1).nullable() }),
+        z.object({
+          xp: count,
+          gear: z.string().min(1).nullable(),
+          outfit: z.string().default(''),
+        }),
       )
       .default({}),
+    sideMissions: z
+      .object({ accepted: z.array(z.string()), completed: z.array(z.string()) })
+      .default({ accepted: [], completed: [] }),
     campaign: z.object({
       completed: ids,
       pendingDebrief: z.string().min(1).nullable(),

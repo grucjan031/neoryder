@@ -154,6 +154,30 @@
 .mission-goals [data-chase-clock][hidden] {
   display: none;
 }
+.mission-goals .mission-race {
+  margin-bottom: var(--sp-3);
+  border-bottom: 1px solid var(--c-line-strong);
+  padding-bottom: var(--sp-2);
+}
+.mission-race__label {
+  color: var(--c-accent);
+  font: 700 var(--fs-12) / 1.3 var(--font-display);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.mission-race__time {
+  color: var(--c-warm);
+  font: 700 var(--fs-34) / 1.1 var(--font-hud);
+  font-variant-numeric: tabular-nums;
+}
+.mission-race__target {
+  color: var(--c-accent-strong);
+  font-size: var(--fs-12);
+  font-variant-numeric: tabular-nums;
+}
+.mission-race__target--passed {
+  color: var(--c-text-muted);
+}
 .mission-goals span {
   display: block;
 }
@@ -275,6 +299,10 @@
   }
   .mission-goals > div {
     margin: 0;
+  }
+  .mission-goals .mission-race {
+    margin-bottom: var(--sp-1);
+    padding-block: var(--sp-1);
   }
   .mission-goals span {
     white-space: nowrap;

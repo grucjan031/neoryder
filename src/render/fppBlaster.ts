@@ -32,6 +32,8 @@ import type { WeaponGrip } from '../combat/weapons/weaponSchema';
 import { moddedWeapon } from '../progression/moddedWeapon';
 import { attachModuleVisuals } from './weaponModuleVisuals';
 import { skinDefinitions } from '../progression/skinSchema';
+import { applyWeaponNeon, neonBrightness } from './weaponNeon';
+import { weaponNeons, type WeaponNeon } from '../progression/cosmetics';
 import { applyWeaponSkin } from './weaponSkin';
 import { loadWeaponScene } from './weaponModelLoader';
 import { fppGlowMaterial, fppGlowTexture, markGlow } from './fppMaterials';
@@ -223,6 +225,8 @@ export class FppBlaster {
   private wanted = FALLBACK_MODEL;
   private weaponId: string | undefined;
   private readonly skinOf: FppBlasterOptions['skinOf'];
+  private neon?: WeaponNeon;
+  private strips?: ReturnType<typeof applyWeaponNeon>;
   private appliedSkin?: string;
   private readonly cold = COLD.clone();
   private readonly modulesOf: (weaponId: string) => readonly string[];
@@ -307,17 +311,19 @@ export class FppBlaster {
   }
 
   private setCurrent(model: Object3D, name: string): void {
+    this.strips?.dispose();
+    this.strips = undefined;
     this.detachModules?.();
     if (this.current) this.root.remove(this.current);
     this.root.remove(this.fallback);
     this.current = model;
-    this.refreshSkin(true);
     const iron = this.ironGeometry.get(model);
     iron?.removeFromParent();
     this.detachModules =
       this.weaponId === undefined
         ? undefined
         : attachModuleVisuals(model, this.modulesOf(this.weaponId));
+    this.refreshSkin(true);
     this.root.add(model);
     const target = model.getObjectByName('module_ads_sight');
     const rear = model.getObjectByName('module_ads_rear');
@@ -341,13 +347,23 @@ export class FppBlaster {
     this.flashLeft = 0;
   }
 
+  setNeon(id?: string): void {
+    const neon = weaponNeons.get(id ?? '');
+    if (neon === this.neon) return;
+    this.neon = neon;
+    this.refreshSkin(true);
+  }
+
   private refreshSkin(force = false): void {
     const id = this.weaponId && this.skinOf?.(this.weaponId);
     if (!force && id === this.appliedSkin) return;
     this.appliedSkin = id;
     const skin = skinDefinitions.get(id ?? '') ?? null;
-    applyWeaponSkin(this.current ?? this.fallback, skin);
-    this.cold.set(skin?.colors.accent ?? COLD);
+    this.strips?.dispose();
+    const model = this.current ?? this.fallback;
+    applyWeaponSkin(model, skin);
+    this.strips = applyWeaponNeon(model, this.neon);
+    this.cold.set(this.neon?.color ?? COLD);
   }
 
   private fetchModel(name: string): Promise<Object3D | null> {
@@ -467,6 +483,12 @@ export class FppBlaster {
         .multiplyScalar(0.6)
         .lerp(HOT, pulse);
     else this.heatMaterial.color.copy(this.cold).lerp(HOT, heat * heat);
+    if (this.neon?.pulse) {
+      this.strips?.update(this.time);
+      this.heatMaterial.color.multiplyScalar(
+        neonBrightness(this.neon, this.time),
+      );
+    }
     // Rozgrzany wylot: biało-cyjanowa poświata, przy przegrzaniu pulsuje.
     this.heatGlowMaterial.opacity = this.overheated
       ? 0.35 + 0.45 * pulse
@@ -563,6 +585,7 @@ export class FppBlaster {
   }
 
   dispose(): void {
+    this.strips?.dispose();
     this.disposed = true;
     this.detachModules?.();
     this.hand.dispose();

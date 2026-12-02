@@ -1,6 +1,16 @@
 import GUI from 'lil-gui';
 
 export const tuning = {
+  speedrunModel: {
+    routeFactor: 1.25,
+    // Kontrola M12: automat 39,6 s wobec 30,4 s modelu (+30%); człowiek ścina zakręty lepiej, bierzemy połowę.
+    liveRouteFactor: 1.15,
+    gold: 1.1,
+    silver: 1.35,
+    bronze: 1.8,
+    roundS: 5,
+  },
+  replay: { checksumEveryS: 1 },
   range: {
     windowS: 5,
     minSpanS: 0.5,
@@ -657,6 +667,7 @@ export const tuning = {
   },
   /** Kamera FPP (#03). Wstrząs: trauma 0..1, amplituda = trauma² × shakeMax. Czasy w s. */
   camera: {
+    keyboardLookPxPerSecond: 850,
     fov: 90,
     /** Bliska płaszczyzna rąk i broni (m), również przy rozszerzonym horyzoncie. */
     viewmodelNearM: 0.03,
@@ -1108,6 +1119,9 @@ export const tuning = {
     ambienceGain: 0.32,
     /** Poziom muzyki względem efektów (S7-02); mnoży masterGain × masterVolume × musicVolume. */
     musicGain: 0.35,
+    radioDuck: 0.55,
+    radioDuckAttackS: 0.25,
+    radioDuckReleaseS: 0.6,
     ambienceScreenClusterM: 4,
     ambienceLoopS: 12,
     ambienceLfoHz: 0.18,
@@ -1154,7 +1168,14 @@ export const tuning = {
     ambienceJukeboxChordSemitones: [12, 15, 19, 22],
     ambiencePurrPulseHz: 25,
     ambiencePurrDepth: 0.85,
+    ambienceBeepPeriodS: 1.1,
+    ambienceBeepJitterS: 0.06,
+    ambienceBeepDurationS: 0.08,
+    ambienceResonanceCents: 14,
     ambienceProfiles: {
+      hum: { radiusM: 15, gain: 0.21, filterHz: 220, toneHz: 100 },
+      beep: { radiusM: 14, gain: 0.45, filterHz: 2200, toneHz: 960 },
+      resonance: { radiusM: 24, gain: 0.35, filterHz: 600, toneHz: 110 },
       rain: { radiusM: 100, gain: 0.6, filterHz: 2400, toneHz: 0 },
       wind: { radiusM: 100, gain: 0.45, filterHz: 380, toneHz: 0 },
       purr: { radiusM: 3, gain: 0.2, filterHz: 160, toneHz: 0 },

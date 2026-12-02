@@ -1,5 +1,6 @@
 {
   "id": "mistrz-beam",
+  "achievement": "mistrz-beam",
   "name": "Wzorzec: Laser ciągły",
   "description": "Heksagonalna siatka otacza emiter wiązki.",
   "rarity": "mistrzowski",

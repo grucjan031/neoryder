@@ -1,0 +1,12 @@
+{
+  "id": "mosiadz-kamiennej",
+  "name": "Mosiądz Kamiennej",
+  "description": "Polerowany mosiądz na ciemnej rękojeści.",
+  "rarity": "rzadki",
+  "hilt": "#3a3530",
+  "trim": "#b08d57",
+  "glow": "#7ff6ff",
+  "metalness": 0.85,
+  "roughness": 0.22,
+  "achievement": "list-w-reku"
+}

@@ -8,7 +8,7 @@ export const isNavigationButton = (button: number): boolean =>
 const focusable =
   'button, a[href], input:not([type="hidden"]), select, textarea, summary, [tabindex]:not([tabindex="-1"]), [role="tab"]';
 const overlays =
-  '.run-screen, .hub-screen, .hub-map, .build-select, .hud__death, .mission-dialogue-player';
+  '.run-screen, .hub-screen, .hub-map, .sector-map, .build-select, .hud__death, .mission-dialogue-player';
 
 function visible(node: HTMLElement): boolean {
   for (
@@ -44,13 +44,92 @@ export function padScope(doc: Document = document): HTMLElement | undefined {
     modal ??
     dialogs.filter((dialog) => dialog.matches(':modal')).at(-1) ??
     dialogs.at(-1) ??
-    [...doc.querySelectorAll<HTMLElement>(overlays)].filter(visible).at(-1) ??
+    [...doc.querySelectorAll<HTMLElement>(overlays)]
+      .filter(
+        (node) =>
+          visible(node) &&
+          !(
+            node.matches('.mission-dialogue-player') &&
+            node.closest('.hub-screen, .run-screen')
+          ),
+      )
+      .at(-1) ??
     [
       ...doc.querySelectorAll<HTMLElement>(
         '.main-menu, .scene-menu, .challenge-screen',
       ),
     ].find(visible)
   );
+}
+
+export function navigationCandidates(root: HTMLElement): HTMLElement[] {
+  return [...root.querySelectorAll<HTMLElement>(focusable)].filter(
+    (node) =>
+      !node.matches(':disabled, [aria-disabled="true"]') && visible(node),
+  );
+}
+
+/** Natywne kontrolki obsługują aktywację i edycję, a zakres fokusu jest wspólny z padem. */
+export function bindKeyboardNavigation(doc: Document): () => void {
+  const navigate = (event: KeyboardEvent) => {
+    if (
+      event.defaultPrevented ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      ![
+        'Tab',
+        'ArrowDown',
+        'ArrowUp',
+        'ArrowLeft',
+        'ArrowRight',
+        'Escape',
+      ].includes(event.key)
+    )
+      return;
+    if (doc.querySelector('.debug-console:not([hidden])')) return;
+    const root = padScope(doc);
+    if (!root) return;
+    if (event.key === 'Escape') {
+      if (root.matches('dialog[open]')) return;
+      const back = [
+        ...root.querySelectorAll<HTMLButtonElement>('[data-pad-back]'),
+      ].find((node) => visible(node) && !node.disabled);
+      if (back) {
+        event.preventDefault();
+        event.stopPropagation();
+        back.click();
+      }
+      return;
+    }
+    const active = doc.activeElement;
+    if (
+      event.key !== 'Tab' &&
+      active?.matches(
+        'input, textarea, select, [role="tab"], [role="option"], [data-pad-adjust]',
+      )
+    )
+      return;
+    const nodes = navigationCandidates(root).filter(
+      (node) => node.tabIndex >= 0,
+    );
+    if (!nodes.length) return;
+    const index = nodes.findIndex((node) => node === active);
+    const backwards =
+      event.key === 'Tab'
+        ? event.shiftKey
+        : ['ArrowUp', 'ArrowLeft'].includes(event.key);
+    const next =
+      index < 0
+        ? backwards
+          ? nodes.length - 1
+          : 0
+        : (index + (backwards ? -1 : 1) + nodes.length) % nodes.length;
+    event.preventDefault();
+    nodes[next]?.focus();
+  };
+  doc.addEventListener('keydown', navigate);
+  return () => doc.removeEventListener('keydown', navigate);
 }
 
 function direction(frame: PadFrame): { x: number; y: number } {
@@ -118,12 +197,7 @@ export class PadNavigation {
     )
       return;
 
-    const candidates = [
-      ...root.querySelectorAll<HTMLElement>(focusable),
-    ].filter(
-      (node) =>
-        !node.matches(':disabled, [aria-disabled="true"]') && visible(node),
-    );
+    const candidates = navigationCandidates(root);
     const active = candidates.find(
       (node) => node === root.ownerDocument.activeElement,
     );

@@ -120,6 +120,11 @@ const level = {
   name: 'Węzeł Kamienna',
   theme: hub.theme,
   type: 'combat',
+  ambience: [
+    { kind: 'rumble', position: { x: -20, y: 1, z: -8 }, radiusM: 19 },
+    { kind: 'water', position: { x: 44, y: -1, z: -4 }, radiusM: 22 },
+    { kind: 'radio', position: { x: 14, y: 1, z: 20 }, radiusM: 15 },
+  ],
   playerSpawn: spawn,
   spawnPoints: east,
   blocks: [...blocks, ...covers],

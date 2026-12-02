@@ -15,7 +15,9 @@ it('pozwala przymierzyć zablokowany skin i wyjaśnia, jak go zdobyć', () => {
     close: vi.fn(),
   });
   try {
-    const tiles = panel.root.querySelectorAll<HTMLElement>('.workshop__skin');
+    const tiles = panel.root.querySelectorAll<HTMLElement>(
+      '.workshop__skin[data-skin]',
+    );
     expect(tiles[0]?.dataset.skin).toBe('factory');
     const tile = panel.root.querySelector<HTMLElement>(
       '[data-skin="kurtyna-brandta"]',

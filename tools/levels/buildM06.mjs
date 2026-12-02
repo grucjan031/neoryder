@@ -26,6 +26,11 @@ const level = {
   name: 'Huty — Odlewnia',
   type: 'combat',
   theme: 'neonStreet',
+  ambience: [
+    { kind: 'fire', position: { x: 60, y: 2, z: -3 }, radiusM: 35 },
+    { kind: 'steam', position: { x: 110, y: 2, z: 2 }, radiusM: 28 },
+    { kind: 'screens', position: { x: 224, y: 2, z: -7 }, radiusM: 18 },
+  ],
   playerSpawn: v(5),
   blocks: [],
   spawnPoints: [],

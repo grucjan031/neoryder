@@ -3,6 +3,19 @@
   "name": "Niecka — Punkt kontrolny",
   "type": "combat",
   "theme": "neonStreet",
+  "ambience": [
+    {
+      "kind": "radio",
+      "position": { "x": 195, "y": 2, "z": -3 },
+      "radiusM": 20
+    },
+    {
+      "kind": "rumble",
+      "position": { "x": 150, "y": 1, "z": 4 },
+      "radiusM": 25
+    },
+    { "kind": "hum", "position": { "x": 105, "y": 2, "z": -3 }, "radiusM": 20 }
+  ],
   "playerSpawn": {
     "x": 215,
     "y": 0,

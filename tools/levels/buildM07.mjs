@@ -18,6 +18,12 @@ const level = {
   name: 'Bulwar — przychodnia Helixy',
   type: 'combat',
   theme: 'neonStreet',
+  ambience: [
+    { kind: 'crowd', position: { x: 33, y: 2, z: 3 }, radiusM: 32 },
+    { kind: 'beep', position: { x: 162, y: 2, z: -4 }, radiusM: 26 },
+    { kind: 'screens', position: { x: 227, y: 2, z: 3 }, radiusM: 23 },
+    { kind: 'crowd', position: { x: 290, y: 2, z: -3 }, radiusM: 26 },
+  ],
   playerSpawn: v(5),
   blocks: [],
   spawnPoints: [],

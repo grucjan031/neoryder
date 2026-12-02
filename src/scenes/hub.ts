@@ -295,6 +295,16 @@ export class HubScene implements Scene {
       const skip = (event: KeyboardEvent) => {
         if (
           event.code === 'Escape' &&
+          this.talk &&
+          !document.querySelector('dialog[open]')
+        ) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          this.endTalk();
+          return;
+        }
+        if (
+          event.code === 'Escape' &&
           this.cutaway.active &&
           !document.querySelector(
             '.debug-console:not([hidden]), .pause-menu[open]',
@@ -323,6 +333,9 @@ export class HubScene implements Scene {
         host: {
           manager: this.meta,
           missionSave,
+          debug: ctx.debug,
+          weeklyBest: (key) =>
+            store.endless?.loadBest(key) ?? Promise.resolve(null),
           freeplayBest: () =>
             store.endless?.loadBest('freeplay') ?? Promise.resolve(null),
           save: () => saveMetaManager(store, this.meta),
@@ -339,7 +352,11 @@ export class HubScene implements Scene {
     }
     this.hubMap =
       this.options.hubMap ??
-      (this.screensOption === undefined ? new HubMap(this.layout) : null);
+      (this.screensOption === undefined
+        ? new HubMap(this.layout, undefined, (station) =>
+            this.stations.open(station),
+          )
+        : null);
     const loadedTexts = loadNpcTexts(
       this.options.npcTexts ?? npcTextData,
       this.layout.npcs ?? [],
@@ -349,7 +366,10 @@ export class HubScene implements Scene {
       loadedTexts,
       new Set(missionDefinitions.keys()),
     );
-    const completed = this.campaignCompleted();
+    const completed = new Set([
+      ...this.campaignCompleted(),
+      ...(this.meta.state.sideMissions?.completed ?? []),
+    ]);
     this.layout = applyHubCampaign(this.layout, completed);
     this.npcTexts = applyCampaignTexts(loadedTexts, completed);
     if (this.screensOption === undefined)
@@ -1008,6 +1028,13 @@ export class HubScene implements Scene {
   private talkTo(id: string, anywhere = false): NpcLine | null {
     const line = this.arrival?.react(id) ?? this.dialogue.talk(id);
     if (!line) return null;
+    const offer = this.meta.acceptContract(id, this.campaignCompleted());
+    if (offer) {
+      line.line = offer;
+      void saveMetaManager(this.metaStore!, this.meta).catch((error) =>
+        console.error('Zapis zlecenia', error),
+      );
+    }
     this.chatter.interrupt();
     const state = this.npcById.get(id);
     if (state?.def.route) state.route.moving = false;

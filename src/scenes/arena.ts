@@ -27,6 +27,8 @@ import type { World } from '@dimforge/rapier3d-compat';
 import { z } from 'zod';
 import { sceneCores } from '../progression/coreEquipment';
 import type { GameContext } from '../core/context';
+import { replayChoice } from '../core/replayChoices';
+import { hashSeed } from '../core/rng';
 import { EntityRegistry } from '../core/entities';
 import type { EntityId } from '../core/events';
 import type { InputSnapshot } from '../core/input';
@@ -85,6 +87,7 @@ import type { ResolvedLoadout } from '../progression/patches';
 import { SynergySystem } from '../progression/synergies';
 import { ImplantSystem, type ImplantDefinition } from '../progression/implants';
 import { MetaManager } from '../progression/meta';
+import { currentWeek, weeklyChallenge, weeklyRules } from '../world/weekly';
 import { updateMetaManager } from '../progression/metaSave';
 import { createStarterMetaState } from '../progression/progressionSchema';
 import { createStyleLights } from '../render/lights';
@@ -307,16 +310,31 @@ export class Arena implements Scene {
   private preparedWave = 0;
   private secondMutator?: ArenaMutator;
   private seed: string | null = null;
+  private weekly?: ReturnType<typeof weeklyChallenge>;
+  private get canChooseBuild() {
+    return this.selectBuild && (!this.weekly || this.weekly.loadout === 'any');
+  }
   private get infinite() {
-    return this.id === 'endless' || this.id === 'freeplay';
+    return (
+      this.id === 'endless' || this.id === 'freeplay' || this.id === 'weekly'
+    );
   }
   private get profileId(): ProfileId {
-    return this.id === 'freeplay' ? this.id : 'endless';
+    return this.weekly?.key ?? (this.id === 'freeplay' ? this.id : 'endless');
   }
   private get profile() {
-    return endlessProfiles.get(this.profileId)!;
+    return endlessProfiles.get(
+      this.id === 'weekly' || this.id === 'freeplay' ? this.id : 'endless',
+    )!;
   }
   private get briefing() {
+    if (this.weekly)
+      return (
+        'Wyzwanie tygodnia · Przetrwaj ' +
+        this.weekly.goal +
+        ' fal · ' +
+        this.weekly.mutators.map((m) => m.name).join(' · ')
+      );
     return this.id === 'freeplay'
       ? freeplayText.description
       : endlessText.briefing;
@@ -329,7 +347,12 @@ export class Arena implements Scene {
   constructor(
     private readonly loadModels = true,
     private readonly selectBuild = false,
-    readonly id: 'arena' | typeof ARENA_MUTATORS_SCENE | ProfileId = 'arena',
+    readonly id:
+      | 'arena'
+      | typeof ARENA_MUTATORS_SCENE
+      | 'endless'
+      | 'freeplay'
+      | 'weekly' = 'arena',
     private readonly endlessSaveOverride?: EndlessSavePort,
     /** Testy map: bez fal i wrogów. */
     private readonly peaceful = false,
@@ -340,10 +363,14 @@ export class Arena implements Scene {
     this.ctx = ctx;
     if (this.id === ARENA_MUTATORS_SCENE)
       this.mutator = rollArenaMutator(ctx.rng);
+    if (this.id === 'weekly')
+      this.weekly = weeklyChallenge(ctx.replayWeek ?? currentWeek(ctx.debug));
     const requested =
-      typeof location === 'undefined'
-        ? null
-        : new URLSearchParams(location.search).get('loadout');
+      this.weekly && this.weekly.loadout !== 'any'
+        ? this.weekly.loadout
+        : typeof location === 'undefined'
+          ? null
+          : new URLSearchParams(location.search).get('loadout');
     this.setLoadout(
       loadoutDefinitions.get(requested ?? 'classic') ??
         loadoutDefinitions.get('classic')!,
@@ -351,6 +378,7 @@ export class Arena implements Scene {
     if (requested !== null && !loadoutDefinitions.has(requested) && ctx.debug)
       console.warn(`Nieznany ekwipunek: ${requested}. Wybrano classic.`);
     this.bladeOverride =
+      (this.weekly && this.weekly.loadout !== 'any') ||
       typeof location === 'undefined'
         ? null
         : new URLSearchParams(location.search).get('blade');
@@ -558,7 +586,7 @@ export class Arena implements Scene {
                   .join(' · ')
             : undefined,
         onRetry: () => this.retry(),
-        ...(this.selectBuild
+        ...(this.canChooseBuild
           ? { onChangeBuild: () => this.openBuildSelect() }
           : {}),
       });
@@ -702,15 +730,22 @@ export class Arena implements Scene {
       position: (id) => this.enemyPosition(id),
     });
     this.synergies.setTags(this.loadout.tags);
-    if (this.selectBuild && typeof document !== 'undefined')
+    if (this.canChooseBuild && typeof document !== 'undefined') {
+      const choose = replayChoice(
+        ctx.replayChoices,
+        'build',
+        (id, bladeId, squad) => this.chooseLoadout(id, bladeId, squad),
+      );
       this.buildSelect = new BuildSelect({
         onSelect: (id, bladeId, squad) =>
-          this.chooseLoadout(id, bladeId, squad ?? []),
+          choose(id, bladeId, [...(squad ?? [])]),
       });
+    }
     this.buildSelect?.setCompleted(this.completedMissions);
     if (this.squadPicks.length > 0) this.buildSelect?.setSquad(this.squadPicks);
     if (this.infinite) this.initEndless();
-    this.applyMutator();
+    if (this.weekly) this.prepareEndlessWave(1);
+    else this.applyMutator();
 
     this.director = new WaveDirector(
       this.infinite
@@ -771,8 +806,7 @@ export class Arena implements Scene {
   }
 
   private initEndless(): void {
-    this.endlessSave =
-      this.endlessSaveOverride ?? createIndexedDbSaveStore().endless!;
+    this.endlessSave = this.endlessSaveOverride ?? this.metaStore.endless!;
     this.implants = new ImplantSystem({
       stats: [this.playerStats, this.player.stats],
       health: this.health,
@@ -788,7 +822,11 @@ export class Arena implements Scene {
     });
     if (typeof document !== 'undefined')
       this.endlessScreens = new EndlessScreens(
-        this.id === 'freeplay' ? freeplayText.title : undefined,
+        this.weekly
+          ? 'Wyzwanie tygodnia'
+          : this.id === 'freeplay'
+            ? freeplayText.title
+            : undefined,
       );
     this.off.push(
       this.ctx.bus.on('run_started', ({ seed }) => {
@@ -811,6 +849,14 @@ export class Arena implements Scene {
       this.ctx.bus.on('wave_cleared', ({ wave }) => {
         if (this.state !== 'playing' || !this.attempt) return;
         this.attempt.wave = wave;
+        const weekly = this.weekly;
+        const attempt = this.attempt;
+        if (weekly && wave === weekly.goal && !attempt.practice)
+          void updateMetaManager(this.metaStore, (meta) => {
+            const claimed = meta.claimWeekly(weekly.week, wave);
+            if (claimed) attempt.rewards = { xp: 0, ...weeklyRules.reward };
+            return claimed;
+          }).catch((error) => console.error('Zapis nagrody tygodnia:', error));
         this.prepareEndlessWave(wave + 1);
         this.offers = endlessImplantOffers(
           wave,
@@ -826,7 +872,9 @@ export class Arena implements Scene {
   private prepareEndlessWave(wave: number): void {
     if (this.preparedWave === wave) return;
     this.preparedWave = wave;
-    const [first, second] = endlessMutators(wave, this.ctx.rng, this.profile);
+    const [first, second] =
+      this.weekly?.mutators ??
+      endlessMutators(wave, this.ctx.rng, this.profile);
     this.mutator = first ?? null;
     this.secondMutator = second;
     this.applyMutator(endlessSpawnModifiers(wave, this.profile));
@@ -835,7 +883,7 @@ export class Arena implements Scene {
   private newEndlessAttempt(): void {
     this.preparedWave = 0;
     this.attempt = {
-      id: `endless:${this.ctx.rng.getState()}:${Date.now()}:${++this.attemptNumber}`,
+      id: `endless:${this.ctx.rng.getState()}:${this.ctx.attemptStartedAt ?? Date.now()}:${++this.attemptNumber}`,
       wave: 0,
       elapsedS: 0,
       practice: false,
@@ -1457,8 +1505,11 @@ export class Arena implements Scene {
     this.state = 'intermission';
     this.heldItem.cancelAim();
     this.player.setAim(0);
-    this.endlessScreens?.offer(this.offers, (id) =>
-      this.chooseEndlessImplant(id),
+    this.endlessScreens?.offer(
+      this.offers,
+      replayChoice(this.ctx.replayChoices, 'implant', (id) =>
+        this.chooseEndlessImplant(id),
+      ),
     );
     if (typeof document !== 'undefined') document.exitPointerLock?.();
   }
@@ -1505,8 +1556,11 @@ export class Arena implements Scene {
           : { status: attempt.settlement! },
         {
           retry: () => this.retry(),
-          build: () =>
-            this.selectBuild ? this.openBuildSelect() : this.retry(),
+          build:
+            this.weekly && !this.canChooseBuild
+              ? undefined
+              : () =>
+                  this.canChooseBuild ? this.openBuildSelect() : this.retry(),
           save: () => void this.finishEndless(attempt),
           leave: (hub) => {
             const params = new URLSearchParams(location.search);
@@ -1523,7 +1577,9 @@ export class Arena implements Scene {
       show();
       return;
     }
-    const roomsCleared = endlessRewardRooms(score.wave, this.profile);
+    const roomsCleared = this.weekly
+      ? 0
+      : endlessRewardRooms(score.wave, this.profile);
     const loadoutId = this.loadout.id;
     const implants = this.implants!.ids();
     const allies = this.squad.snapshots();
@@ -1533,13 +1589,17 @@ export class Arena implements Scene {
     try {
       const result = await this.endlessSave!.finish(
         score,
-        roomsCleared === 0 && !allies.length
+        !this.weekly && roomsCleared === 0 && !allies.length
           ? undefined
           : (saved) => {
               const meta = saved
                 ? MetaManager.restore(saved.meta)
                 : new MetaManager(createStarterMetaState());
-              if (!roomsCleared) {
+              if (this.weekly) {
+                if (!meta.claimWeekly(this.weekly.week, score.wave))
+                  return null;
+                attempt.rewards = { xp: 0, ...weeklyRules.reward };
+              } else if (!roomsCleared) {
                 if (!meta.applyAllyOutcome(allies, 'death', attempt.id))
                   return null;
               } else {
@@ -1609,7 +1669,8 @@ export class Arena implements Scene {
       this.god = false;
       this.playerStats.removeBySource('debug:god');
     }
-    this.applyMutator();
+    if (this.weekly) this.prepareEndlessWave(1);
+    else this.applyMutator();
     this.createExecute();
     this.statuses.reset();
     this.projectiles.dispose();
@@ -1697,7 +1758,7 @@ export class Arena implements Scene {
     if (this.infinite || this.peaceful) return;
     for (const retry of this.pendingRounds.values()) void retry();
     this.roundPractice = false;
-    this.roundId = `arena:${this.ctx.rng.getState()}:${Date.now()}:${++this.attemptNumber}`;
+    this.roundId = `arena:${this.ctx.rng.getState()}:${this.ctx.attemptStartedAt ?? Date.now()}:${++this.attemptNumber}`;
   }
 
   private finishArena(outcome: 'victory' | 'death'): void {
@@ -1790,7 +1851,13 @@ export class Arena implements Scene {
     squad?: readonly string[],
   ): boolean {
     const selected = loadoutDefinitions.get(id);
-    if (!selected) return false;
+    if (
+      !selected ||
+      (this.weekly &&
+        this.weekly.loadout !== 'any' &&
+        (id !== this.weekly.loadout || bladeId !== undefined))
+    )
+      return false;
     if (bladeId !== undefined) this.bladeOverride = bladeId;
     if (squad !== undefined) this.squadPicks = this.sanitizePicks(squad);
     this.setLoadout(selected);
@@ -1968,6 +2035,8 @@ export class Arena implements Scene {
       const selected = loadoutDefinitions.get(args[0] ?? '');
       if (args.length !== 1 || !selected)
         return `Dostępne ekwipunki: ${[...loadoutDefinitions.keys()].join(', ')}`;
+      if (this.weekly && !this.canChooseBuild)
+        return 'Narzucony ekwipunek tygodnia.';
       this.setLoadout(selected);
       this.reset();
       return `Ekwipunek: ${selected.name}`;
@@ -1990,7 +2059,7 @@ export class Arena implements Scene {
         return `Nałożono ${status} (${seconds} s) na wrogów: ${ids.length}`;
       },
     );
-    if (this.selectBuild)
+    if (this.canChooseBuild)
       register('build', 'build — ekran wyboru buildu (reset areny)', () => {
         this.openBuildSelect();
         return 'Wybierz build.';
@@ -2090,6 +2159,26 @@ export class Arena implements Scene {
   }
 
   query(name: string): unknown {
+    if (name === 'replayChecksum') {
+      let count = 0,
+        enemyHp = 0;
+      this.manager.forEach((enemy) => {
+        if (enemy.current.state === 'dead') return;
+        count++;
+        enemyHp += this.damage.health(enemy.id)?.current ?? 0;
+      });
+      return hashSeed(
+        JSON.stringify([
+          this.player.getState().position,
+          this.health.current,
+          count,
+          enemyHp,
+          this.ctx.rng.getState(),
+          this.director.wave,
+        ]),
+      );
+    }
+    if (name === 'weekly') return this.weekly;
     if (name === 'horizon') return this.atmosphere?.horizon();
     if (name === 'executable') return this.execute.readyIds();
     switch (name) {

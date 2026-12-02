@@ -23,6 +23,7 @@ export interface AudioSystemOptions {
   /** Głośność główna z ustawień gracza (Settings.masterVolume, 0..1). */
   masterVolume: () => number;
   sfxVolume?: () => number;
+  onCue?: (sound: string, point?: Vec3 | null, actor?: EntityId | null) => void;
   listener?: () => Listener | null;
   /** Kosmetyczny generator (warianty, pitch, szum) — nie wpływa na symulację. */
   seed?: string;
@@ -39,6 +40,8 @@ interface Voice {
 /** Pola zdarzenia użyte w warunkach reguł. */
 interface EventFacts {
   kind?: GameEvents['hub_prop_used']['kind'];
+  channel?: GameEvents['radio_line']['channel'];
+  phase?: GameEvents['radio_line']['phase'];
   faunaKind?: 'meow' | 'rat';
   tags?: readonly string[];
   killed?: boolean;
@@ -341,6 +344,8 @@ export class AudioSystem {
     for (const rule of this.def.rules) {
       if (rule.event !== event) continue;
       if (rule.when && !this.matches(rule.when, facts)) continue;
+      const point = 'point' in payload ? payload.point : facts.point;
+      this.opts.onCue?.(rule.sound, point, facts.actor);
       this.play(rule.sound, { point: facts.point ?? null });
       return;
     }
@@ -349,7 +354,10 @@ export class AudioSystem {
   private facts(event: SfxEvent, p: GameEvents[SfxEvent]): EventFacts {
     switch (event) {
       case 'enemy_telegraph':
-        return { telegraphKind: (p as GameEvents['enemy_telegraph']).kind };
+        return {
+          telegraphKind: (p as GameEvents['enemy_telegraph']).kind,
+          actor: (p as GameEvents['enemy_telegraph']).id,
+        };
       case 'currency_changed':
         return {
           positiveDelta: (p as GameEvents['currency_changed']).delta > 0,
@@ -367,6 +375,8 @@ export class AudioSystem {
           lowHealthRising: e.current > 0 && !was && this.lowHealth,
         };
       }
+      case 'radio_line':
+        return p as GameEvents['radio_line'];
       case 'hub_prop_used':
         return { kind: (p as GameEvents['hub_prop_used']).kind };
       case 'hub_fauna_sound': {
@@ -438,6 +448,8 @@ export class AudioSystem {
       f.telegraphKind !== when.telegraphKind
     )
       return false;
+    if (when.channel !== undefined && f.channel !== when.channel) return false;
+    if (when.phase !== undefined && f.phase !== when.phase) return false;
     if (when.kind !== undefined && f.kind !== when.kind) return false;
     if (when.faunaKind !== undefined && when.faunaKind !== f.faunaKind)
       return false;

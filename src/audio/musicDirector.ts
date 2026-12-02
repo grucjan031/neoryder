@@ -9,6 +9,7 @@ export interface MusicDirectorOptions {
   onState: (state: MusicState) => void;
   /** Ile sekund walka trwa po ostatniej aktywności (histereza). */
   combatHoldS?: number;
+  onDuck?: (active: boolean) => void;
 }
 
 /**
@@ -28,6 +29,8 @@ export class MusicDirector {
   private silenced = false;
   /** Numer utworu szafy grającej (0 = domyślny calm); kryjówka startuje od 0. */
   private jukebox = 0;
+  private palette?: import('./musicSchema').MusicPalette;
+  private stealth = false;
   private override: MusicState | null = null;
   private current: MusicState | null = null;
   private readonly off: (() => void)[] = [];
@@ -54,7 +57,24 @@ export class MusicDirector {
         this.jukebox = (this.jukebox + 1) % JUKEBOX_LOOPS.length;
         this.poll();
       }),
-      bus.on('scene_loaded', () => {
+      bus.on('mission_audio', ({ palette, stealth }) => {
+        this.palette = palette;
+        this.stealth = stealth;
+        this.poll();
+      }),
+      bus.on('radio_line', ({ phase }) => this.opts.onDuck?.(phase === 'open')),
+      bus.on('alarm_raised', () => {
+        if (!this.palette) return;
+        this.stealth = false;
+        this.touchCombat();
+        this.poll();
+      }),
+      bus.on('scene_loaded', ({ sceneId }) => {
+        // Główna pętla potwierdza wczytanie już po inicjalizacji pokoju misji.
+        if (sceneId === 'mission' && this.palette) return;
+        this.palette = undefined;
+        this.stealth = false;
+        this.opts.onDuck?.(false);
         this.jukebox = 0;
         this.bossId = null;
         this.waveActive = false;
@@ -123,9 +143,12 @@ export class MusicDirector {
 
   private compute(): MusicState {
     if (this.override) return this.override;
-    if (this.silenced) return 'calm';
-    if (this.bossId !== null) return 'boss';
-    if (this.waveActive || this.opts.now() < this.combatUntil) return 'combat';
+    if (this.silenced) return this.palette?.calm ?? 'calm';
+    if (this.bossId !== null) return this.palette?.boss ?? 'boss';
+    if (this.waveActive || this.opts.now() < this.combatUntil)
+      return this.palette?.combat ?? 'combat';
+    if (this.palette)
+      return this.stealth ? this.palette.stealth : this.palette.calm;
     return JUKEBOX_LOOPS[this.jukebox] ?? 'calm';
   }
 

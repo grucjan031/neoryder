@@ -23,6 +23,11 @@ const level = {
   name: 'Huty — dachy i górne estakady',
   type: 'combat',
   theme: 'neonStreet',
+  ambience: [
+    { kind: 'wind', position: { x: 20, y: 3, z: -3 }, radiusM: 45 },
+    { kind: 'generator', position: { x: 108, y: 2, z: 2 }, radiusM: 25 },
+    { kind: 'steam', position: { x: 152, y: 2, z: -2 }, radiusM: 22 },
+  ],
   playerSpawn: v(5),
   blocks: [],
   spawnPoints: [],

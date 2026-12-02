@@ -22,6 +22,8 @@ import {
   type TreeId,
 } from '../core/metaTypes';
 import type { RunAchievementProgress, RunSummary } from '../core/runTypes';
+import { medalAt, speedrun } from '../world/speedrun';
+import { validWeek, weeklyChallenge, weeklyRules } from '../world/weekly';
 import {
   ACHIEVEMENT_IDS,
   ACHIEVEMENT_RULES,
@@ -58,6 +60,8 @@ import {
   type SkinDefinition,
 } from './skinSchema';
 
+import { allyOutfits, bladeSkins, weaponNeons } from './cosmetics';
+
 export function ownedSkins(
   meta: MetaState,
   weaponId: string,
@@ -68,6 +72,7 @@ export function ownedSkins(
       meta.unlocks.includes('skin:' + skin.id),
   );
 }
+
 export function skinSource(skinId: string) {
   const id = 'skin:' + skinId;
   const unlock = unlockDefinitions.get(id);
@@ -246,6 +251,54 @@ export class MetaManager {
     return structuredClone(this.current);
   }
 
+  recordSpeedrun(id: string, s: number, date: string) {
+    const medal = medalAt(id, s);
+    const previous = this.current.speedrun[id];
+    const entry = { s, date };
+    const history = [...(previous?.history ?? []), entry]
+      .sort((a, b) => a.s - b.s)
+      .slice(0, 5);
+    const bestS = history[0]!.s;
+    this.current.speedrun[id] = { bestS, medal: medalAt(id, bestS), history };
+    const reward =
+      medal && (!previous || s < previous.bestS) && previous?.medal !== medal
+        ? speedrun.rewards[medal]
+        : null;
+    if (reward) {
+      this.current.data += reward.data;
+      this.current.cores += reward.cores;
+      if (medal === 'gold')
+        for (const unlock of this.addAchievementProgress({
+          counters: { speedrun_gold: 1 },
+          flags: [],
+        }))
+          this.events?.emit('achievement_unlocked', { id: unlock.id });
+    }
+    const rank = history.indexOf(entry) + 1;
+    return {
+      s,
+      medal,
+      previousS: previous?.bestS ?? null,
+      history,
+      reward,
+      rank: rank || null,
+    };
+  }
+
+  claimWeekly(week: string, wave: number) {
+    if (
+      !validWeek(week) ||
+      !Number.isInteger(wave) ||
+      wave < weeklyChallenge(week).goal ||
+      (this.current.weekly.lastClaimedWeek ?? '') >= week
+    )
+      return false;
+    this.current.weekly.lastClaimedWeek = week;
+    this.current.data += weeklyRules.reward.data;
+    this.current.cores += weeklyRules.reward.cores;
+    return true;
+  }
+
   get xpProgress(): LevelInfo {
     return levelFromXp(this.current.xp, this.rules.progression.levels.xpToNext);
   }
@@ -338,6 +391,8 @@ export class MetaManager {
       powers: [...powers],
       tags: [],
       skins: { ...this.current.loadout.skins },
+      bladeSkin: this.current.loadout.bladeSkin,
+      weaponNeon: this.current.loadout.weaponNeon,
       modules: sanitizeModules(weapons, modules),
       cores: { ...this.current.loadout.cores },
     };
@@ -367,21 +422,26 @@ export class MetaManager {
     const entry = this.rules.threat[summary.threatLevel];
     if (!entry)
       throw new Error(`Nieznany Poziom zagrożenia: ${summary.threatLevel}.`);
-    const linearMission = summary.missionId
-      ? missionCatalog.get(summary.missionId)?.level !== undefined
-      : false;
+    const mission = summary.missionId
+      ? missionCatalog.get(summary.missionId)
+      : undefined;
+    const linearMission = !!mission?.level;
     const victory = summary.outcome === 'victory';
     const rewards =
-      linearMission && (!victory || !summary.missionCompleted)
+      mission?.kind === 'side' ||
+      (linearMission && (!victory || !summary.missionCompleted))
         ? { xp: 0, data: 0, cores: 0 }
         : computeRunRewards(summary, entry, this.rules.progression.rewards);
     if (victory && summary.missionCompleted && summary.missionId) {
-      const mission = missionCatalog.get(summary.missionId);
       if (!mission) throw new Error(`Nieznana misja: ${summary.missionId}`);
-      if (!s.campaign.completed.includes(mission.id)) {
+      const completed =
+        mission.kind === 'side'
+          ? (s.sideMissions ??= { accepted: [], completed: [] }).completed
+          : s.campaign.completed;
+      if (!completed.includes(mission.id)) {
         rewards.data += mission.rewards.firstClear.data;
         rewards.cores += mission.rewards.firstClear.cores ?? 0;
-        s.campaign.completed.push(mission.id);
+        completed.push(mission.id);
       }
       s.campaign.pendingDebrief = mission.id;
     }
@@ -542,6 +602,20 @@ export class MetaManager {
       this.events?.emit('achievement_unlocked', { id: unlock.id });
   }
 
+  acceptContract(contact: string, completed: ReadonlySet<string>) {
+    const mission = [...missionCatalog.values()].find(
+      (m) => m.contract?.contact === contact && completed.has(m.contract.after),
+    );
+    if (!mission?.contract) return;
+    const state = (this.current.sideMissions ??= {
+      accepted: [],
+      completed: [],
+    });
+    if (state.accepted.includes(mission.id)) return;
+    state.accepted.push(mission.id);
+    return mission.contract.offer;
+  }
+
   clearDebrief(): void {
     this.current.campaign.pendingDebrief = null;
   }
@@ -568,6 +642,20 @@ export class MetaManager {
     this.current.unlocks.push(key);
     this.events?.emit('unlock_purchased', { id: key });
     this.grantFlag(ACHIEVEMENT_IDS.firstPurchase);
+  }
+
+  equipOutfit(ally: string, id: string): void {
+    this.checkAlly(ally);
+    const outfit = allyOutfits.get(id);
+    if (
+      id &&
+      (!outfit ||
+        outfit.ally !== ally ||
+        !this.hasAchievement(outfit.achievement))
+    )
+      throw new Error(workshopLabels.errors.skinUnavailable);
+    const row = (this.current.allies[ally] ??= { xp: 0, gear: null });
+    row.outfit = id;
   }
 
   equipAllyGear(id: string, gearId: string | null): void {
@@ -700,7 +788,18 @@ export class MetaManager {
     for (const [weapon, id] of Object.entries(skins))
       if (!ownedSkins(this.current, weapon).some((s) => s.id === id))
         throw new Error(workshopLabels.errors.skinUnavailable);
+    const bladeSkin = choice.bladeSkin ?? this.current.loadout.bladeSkin ?? '';
+    const weaponNeon =
+      choice.weaponNeon ?? this.current.loadout.weaponNeon ?? '';
+    for (const [id, item] of [
+      [bladeSkin, bladeSkins.get(bladeSkin)],
+      [weaponNeon, weaponNeons.get(weaponNeon)],
+    ] as const)
+      if (id && (!item || !this.hasAchievement(item.achievement)))
+        throw new Error(workshopLabels.errors.skinUnavailable);
     this.current.loadout = {
+      bladeSkin,
+      weaponNeon,
       cores,
       skins,
       blade: choice.blade,
@@ -836,6 +935,14 @@ export class MetaManager {
   }
 
   debugUnlockAll(): void {
+    for (const item of [
+      ...bladeSkins.values(),
+      ...weaponNeons.values(),
+      ...allyOutfits.values(),
+      ...skinDefinitions.values(),
+    ])
+      if (item.achievement && this.achievementRules.has(item.achievement))
+        this.debugGrantAchievement(item.achievement);
     for (const id of this.rules.unlocks.keys())
       if (!this.isUnlocked(id)) this.current.unlocks.push(id);
     this.removeUnlockedModulesFromOffers();

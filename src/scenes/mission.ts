@@ -1,3 +1,5 @@
+import { actPalettesSchema } from '../audio/musicSchema';
+import acts from '../data/audio/acts.json';
 import type { Scene as ThreeScene } from 'three';
 import {
   BoxGeometry,
@@ -50,6 +52,7 @@ import type { EscortSnapshot } from '../world/escortNpc';
 import { PrototypeHud } from '../ui/prototypeHud';
 import prototypeText from '../data/ui/prototypes.pl.json';
 import type { GameContext } from '../core/context';
+import { hashSeed } from '../core/rng';
 import { EventBus, type EntityId } from '../core/events';
 import type { InputSnapshot } from '../core/input';
 import type { RunSummary } from '../core/runTypes';
@@ -67,9 +70,13 @@ import {
   type MissionSave,
   type SaveStore,
 } from '../core/save';
-import { levelDefinitions, levelWaves } from '../world/levels';
+import { levelForMission, levelWaves } from '../world/levels';
 import { insideLevelZone, LevelRuntime } from '../world/levelRuntime';
 import type { LevelDefinition } from '../world/levelSchema';
+import { speedrun } from '../world/speedrun';
+import { showRaceSummary } from '../ui/speedrunSummary';
+import { SpeedrunClock } from '../ui/hudSpeedrun';
+import speedrunText from '../data/ui/speedrun.pl.json';
 import { missionDefinitions } from '../world/missions';
 import type {
   MissionDefinition,
@@ -854,6 +861,7 @@ type ActiveEncounter = {
 /** Host jednej ciągłej mapy; nie tworzy RunState ani RunManager. */
 export class MissionScene implements Scene {
   readonly id = 'mission';
+  private static readonly palettes = actPalettesSchema.parse(acts);
   private ctx!: GameContext;
   private definition!: MissionDefinition;
   private level!: LevelDefinition;
@@ -867,8 +875,35 @@ export class MissionScene implements Scene {
   private clockPanel?: HTMLOutputElement;
   private failureMessage?: string;
   private failureDialog?: HTMLDialogElement;
+  private timed = false;
+  private raceRecord?: ReturnType<MetaManager['serialize']>['speedrun'][string];
+  private raceClock?: SpeedrunClock;
   private firstDown = false;
   private radio?: MissionRadio;
+  private lastStealth?: boolean;
+
+  private syncMissionAudio(): void {
+    const stealth =
+      this.runtime.raisedAlarms.size === 0 &&
+      (this.definition.bonuses?.some(
+        (b) =>
+          b.kind === 'noAlarm' &&
+          !this.runtime.bonusStates[b.id] &&
+          this.objectives()[b.until] !== 'done',
+      ) ||
+        this.level.encounters.some(
+          (e) => e.stealth && this.runtime.active.has(e.id),
+        ));
+    if (stealth === this.lastStealth) return;
+    this.lastStealth = stealth;
+    this.ctx.bus.emit('mission_audio', {
+      palette: {
+        ...MissionScene.palettes[this.definition.act],
+        ...this.definition.music,
+      },
+      stealth,
+    });
+  }
   private hints?: MissionHints;
   private hintPanel?: MissionHintPanel;
   private displayedHint: MissionHints['current'] = null;
@@ -928,7 +963,7 @@ export class MissionScene implements Scene {
     if (!definition?.level)
       throw new Error(`Misja nie ma poziomu: ${missionId}`);
     this.definition = definition;
-    this.level = levelDefinitions.get(definition.level)!;
+    this.level = levelForMission(definition);
     if (this.level.blackoutOn || this.level.blackoutAtStart)
       this.level = {
         ...this.level,
@@ -943,12 +978,22 @@ export class MissionScene implements Scene {
     const meta = await loadMetaManagerStrict(this.store, ctx.bus);
     if (this.disposed) return;
     if (
+      (definition.kind === 'side' &&
+        !meta.state.sideMissions?.accepted.includes(missionId)) ||
       !definition.requires.every((id) =>
         meta.state.campaign.completed.includes(id),
       )
     )
       throw new Error('Misja jest zablokowana.');
-    if (params.get('continue') === '1') {
+    this.timed = params.get('speedrun') === '1';
+    if (this.timed) this.raceRecord = meta.state.speedrun[missionId];
+    if (
+      this.timed &&
+      !ctx.debug &&
+      !meta.state.campaign.completed.includes(missionId)
+    )
+      throw new Error('Najpierw ukończ misję.');
+    if (!this.timed && params.get('continue') === '1') {
       const saved = await this.store.loadMission();
       if (
         !saved ||
@@ -958,7 +1003,7 @@ export class MissionScene implements Scene {
         throw new Error('Brak punktu kontrolnego tej misji.');
       this.snapshot = { ...saved, kills: saved.kills ?? 0 };
     } else {
-      const existing = await this.store.loadMission();
+      const existing = this.timed ? null : await this.store.loadMission();
       if (this.disposed) return;
       // Najpierw rozliczamy ukończoną próbę, której zapis meta mógł zostać przerwany.
       if (existing?.completed || existing?.failed) {
@@ -970,7 +1015,7 @@ export class MissionScene implements Scene {
       const seed = params.get('seed') ?? String(ctx.rng.getState());
       this.snapshot = {
         saveVersion: SAVE_VERSION,
-        attemptId: `mission:${seed}:${Date.now()}`,
+        attemptId: `mission:${seed}:${ctx.attemptStartedAt ?? Date.now()}`,
         missionId,
         levelId: this.level.id,
         seed,
@@ -1152,7 +1197,7 @@ export class MissionScene implements Scene {
               definition.objectives.some(
                 (o) =>
                   (o.kind === 'exit' ||
-                    (this.level.chorusCore &&
+                    ((this.level.chorusCore || definition.kind === 'side') &&
                       o.id === this.level.objectiveOrder.at(-1))) &&
                   trigger === `objective:${o.id}:done`,
               )
@@ -1162,15 +1207,22 @@ export class MissionScene implements Scene {
         },
       },
     );
-    if (definition.hints?.length && typeof document !== 'undefined')
+    if (
+      !this.timed &&
+      definition.hints?.length &&
+      typeof document !== 'undefined'
+    )
       this.initHints();
     if (typeof document !== 'undefined')
-      this.radio = new MissionRadio(definition);
+      this.radio = new MissionRadio(definition, (line) =>
+        ctx.bus.emit('radio_line', line),
+      );
     await this.room.init({ ...ctx, rng: new Rng(this.snapshot.seed) }, three);
     if (this.disposed) {
       this.room.dispose();
       return;
     }
+    this.syncMissionAudio();
     if (this.level.ambience) ctx.audio?.setAmbience(this.level.ambience);
     if (this.level.staticBatching && this.room instanceof MissionRoom)
       this.room.batchStatic(ctx);
@@ -1473,6 +1525,9 @@ export class MissionScene implements Scene {
           )
             this.runtime.bonusStates[b.id] = 'failed';
         this.signal(`alarm:${groupId}`, this.scriptedAlarm === groupId);
+        const failure = this.definition.contract?.failOnAlarm;
+        if (failure?.group === groupId && this.state === 'playing')
+          this.failPayload(failure.message);
       }),
       ctx.bus.on('enemy_killed', ({ id, killer }) => {
         if (this.room instanceof TabletMissionRoom) this.room.dropFrom(id);
@@ -1484,6 +1539,7 @@ export class MissionScene implements Scene {
       }),
       ctx.bus.on('player_died', ({ id }) => {
         if (id !== this.room?.playerId || this.state !== 'playing') return;
+        if (this.timed) return this.failPayload('Koniec próby — gracz poległ.');
         if (this.countdown?.running && this.snapshot.countdown?.running) {
           this.snapshot.countdown.remainingS = Math.min(
             this.snapshot.countdown.remainingS,
@@ -1499,6 +1555,11 @@ export class MissionScene implements Scene {
         if (phase === 2 || phase === 3) this.signal(`boss:phase:${phase}`);
       }),
     );
+    const thresholds = speedrun.missions[missionId];
+    if (this.timed && thresholds && typeof document !== 'undefined') {
+      this.raceClock = new SpeedrunClock(thresholds.gold);
+      document.querySelector('.mission-goals')?.prepend(this.raceClock.root);
+    }
     this.registerCommands();
     this.state = 'playing';
     this.ready = true;
@@ -1702,6 +1763,8 @@ export class MissionScene implements Scene {
       )
         this.runtime.bonusStates[b.id] = 'failed';
     const finalClock = this.countdown?.config.completeOnExpiry;
+    if (/^countdown:[^:]+:started$/.test(trigger))
+      this.ctx.bus.emit('mission_cue', { kind: 'countdown' });
     if (!finalClock) this.countdown?.signal(trigger);
     for (const b of this.definition.bonuses ?? []) {
       if (b.kind !== 'objectiveDone' || this.runtime.bonusStates[b.id])
@@ -1926,7 +1989,7 @@ export class MissionScene implements Scene {
   }
 
   private persist(): void {
-    if (!this.snapshot || this.disposed) return;
+    if (this.timed || !this.snapshot || this.disposed) return;
     if (!this.definition.bonuses?.length && !this.countdown)
       this.snapshot.objectives = { ...this.objectives() };
     if (this.ready && this.room)
@@ -1965,7 +2028,7 @@ export class MissionScene implements Scene {
     this.snapshot.raisedAlarms = [...this.runtime.raisedAlarms];
     this.snapshot.bonusStates = { ...this.runtime.bonusStates };
     this.snapshot.completedEncounters = [...this.runtime.completed];
-    this.room?.restoreAllies();
+    if (!this.timed) this.room?.restoreAllies();
     this.persist();
   }
 
@@ -2009,6 +2072,8 @@ export class MissionScene implements Scene {
         !!bonus && this.runtime.bonusStates[bonus.id] === 'done',
       );
     }
+    if (encounter.reinforcementFor || encounter.after?.kind === 'alarm')
+      this.ctx.bus.emit('mission_cue', { kind: 'reinforcement' });
     const definition = structuredClone(levelWaves.get(encounter.wave)!);
     const assaultPoints = definition.spawnPoints;
     definition.spawnPoints = encounter.spawnPoints;
@@ -2316,14 +2381,20 @@ export class MissionScene implements Scene {
       this.runtime.inCombat &&
         !(this.room instanceof CiszaRoom && this.room.phase === 4),
     );
+    this.syncMissionAudio();
     this.radio?.step(dt);
     this.updateHints(dt);
     if (this.state === 'respawning') {
+      if (this.timed)
+        return this.failPayload(
+          this.failureMessage ?? 'Nie udało się wykonać celu.',
+        );
       this.deathTimer -= dt;
       if (this.deathTimer <= 0) this.respawn();
       return;
     }
     if (this.state !== 'playing') return;
+    this.snapshot.elapsedS += dt;
     if (this.countdown?.step(dt)) {
       const objective = this.countdown.config.completeOnExpiry;
       if (objective) this.room!.objectiveModel()!.done(objective);
@@ -2369,7 +2440,6 @@ export class MissionScene implements Scene {
         this.checkpoint(this.snapshot.checkpointId);
       }
     }
-    this.snapshot.elapsedS += dt;
     if (this.escortRoom && this.level.escort) {
       const model = this.room!.objectiveModel()!;
       const download = this.definition.objectives.find(
@@ -2396,6 +2466,7 @@ export class MissionScene implements Scene {
     if (this.room instanceof MissionRoom && !(this.room instanceof PionRoom))
       this.room.clearFallenEnemies();
     this.room!.step(dt, input);
+    if (this.timed && this.state !== 'playing') return;
     if (this.escortRoom?.escortHealth.dead) {
       this.failureMessage = ESCORT_LOST;
       this.state = 'respawning';
@@ -2600,6 +2671,7 @@ export class MissionScene implements Scene {
       // radia nie może w nieskończoność odsuwać końca misji.
       this.finishRadioWaitS += dt;
       if (
+        !this.timed &&
         radio &&
         (radio.active || radio.pending.tactical || radio.pending.story) &&
         this.finishRadioWaitS <
@@ -2653,6 +2725,7 @@ export class MissionScene implements Scene {
         frameDt ?? 0,
       );
     });
+    this.raceClock?.update(this.snapshot.elapsedS);
     this.direction?.setStatus(
       this.state,
       this.saveError,
@@ -2724,6 +2797,20 @@ export class MissionScene implements Scene {
   }
 
   private failPayload(message = this.failureMessage): void {
+    if (this.timed) {
+      if (this.state === 'failed') return;
+      this.state = 'failed';
+      this.showTimedSummary({
+        s: this.snapshot.elapsedS,
+        medal: null,
+        previousS: this.raceRecord?.bestS ?? null,
+        history: this.raceRecord?.history ?? [],
+        reward: null,
+        rank: null,
+        failure: message ?? speedrunText.failure,
+      });
+      return;
+    }
     this.failureMessage = message;
     this.state = 'failed';
     this.finishPending = false;
@@ -2762,11 +2849,51 @@ export class MissionScene implements Scene {
     });
   }
 
+  private showTimedSummary(
+    result: Parameters<typeof showRaceSummary>[1],
+  ): void {
+    if (this.disposed || typeof document === 'undefined') return;
+    this.disposeSummary = showRaceSummary(this.definition, result, {
+      retry: () =>
+        this.navigate(
+          `?${new URLSearchParams({
+            scene: 'mission',
+            mission: this.definition.id,
+            speedrun: '1',
+            seed: this.snapshot.seed,
+          })}`,
+        ),
+      back: () => this.navigate('?scene=hub'),
+    });
+  }
+
   private async finish(): Promise<void> {
     if (this.state === 'failed') return;
     if (this.state === 'settling' || this.state === 'summary' || this.disposed)
       return;
     this.state = 'settling';
+    if (this.timed) {
+      let result!: ReturnType<MetaManager['recordSpeedrun']>;
+      const date = new Date().toISOString();
+      try {
+        await updateMetaManager(this.store, (meta) => {
+          result = meta.recordSpeedrun(
+            this.definition.id,
+            this.snapshot.elapsedS,
+            date,
+          );
+          return true;
+        });
+      } catch (error) {
+        this.state = 'error';
+        this.saveError = String(error);
+        return;
+      }
+      this.state = 'summary';
+      this.saveError = null;
+      this.showTimedSummary(result);
+      return;
+    }
     this.snapshot.bonusStates = { ...this.runtime.bonusStates };
     this.snapshot.raisedAlarms = [...this.runtime.raisedAlarms];
     this.snapshot.completed = true;
@@ -2848,6 +2975,12 @@ export class MissionScene implements Scene {
       const off = this.ctx.commands?.register(name, help, run);
       if (off) this.off.push(off);
     };
+    if (this.timed && this.ctx.debug)
+      register('speedrun finish', 'speedrun finish — zakończ próbę', () => {
+        if (this.state !== 'playing') return 'Próba nieaktywna.';
+        void this.finish();
+        return 'Koniec próby.';
+      });
     register('alarm', 'alarm <grupa> | alarm state', ([group]) => {
       const groups = [
         ...new Set(
@@ -2922,11 +3055,15 @@ export class MissionScene implements Scene {
       register('escort state', 'escort state — stan Bajta', () =>
         JSON.stringify(room.escort.snapshot()),
       );
-      register('escort tp', 'escort tp — przenieś Bajta do Kuriera', () => {
-        if (this.state !== 'playing') return 'Misja nieaktywna.';
-        room.teleportEscort(room.feet());
-        return 'OK';
-      });
+      register(
+        'escort tp',
+        'escort tp — przenieś eskortowaną osobę do Kuriera',
+        () => {
+          if (this.state !== 'playing') return 'Misja nieaktywna.';
+          room.teleportEscort(room.feet());
+          return 'OK';
+        },
+      );
       register('mission stage', 'mission stage <1-5>', (args) => {
         if (this.state !== 'playing' && this.state !== 'respawning')
           return 'Misja nieaktywna.';
@@ -3375,6 +3512,15 @@ export class MissionScene implements Scene {
   }
 
   query(name: string): unknown {
+    if (name === 'replayChecksum')
+      return hashSeed(
+        JSON.stringify([
+          this.room?.query('replayChecksum'),
+          this.objectives(),
+          this.state,
+          this.ctx.rng.getState(),
+        ]),
+      );
     if (name === 'cisza' && this.room instanceof CiszaRoom)
       return this.room.status();
     if (name === 'payload') return this.payloadRoom?.payload.snapshot();
@@ -3382,6 +3528,14 @@ export class MissionScene implements Scene {
     if (name === 'escort') return this.escortRoom?.escort.snapshot();
     if (name === 'loading') return !this.ready && this.state !== 'summary';
     if (name === 'screen') return this.state;
+    if (name === 'speedrun')
+      return this.timed
+        ? {
+            missionId: this.definition.id,
+            elapsedS: this.snapshot.elapsedS,
+            state: this.state,
+          }
+        : null;
     if (name === 'saveError') return this.saveError;
     if (name === 'savePending')
       return this.pendingWrites > 0 || this.state === 'settling';
@@ -3445,6 +3599,7 @@ export class MissionScene implements Scene {
     this.direction?.dispose();
     this.chaseClock?.remove();
     this.clockPanel?.remove();
+    this.raceClock?.root.remove();
     this.failureDialog?.remove();
     for (const view of this.objectiveNpcs) view.dispose();
     this.terminal?.dispose();
@@ -3533,7 +3688,7 @@ class EscortMissionRoom extends MissionRoom {
       this.ctx.tuning,
       t.colliderHeightM,
       t.colliderRadiusM,
-      this.rescuedCaptive ? undefined : 'bajt',
+      level.escort!.id === 'bajt' ? 'bajt' : undefined,
     );
     this.root.add(this.escortView.root);
     if (models) void this.escortView.load();

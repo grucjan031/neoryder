@@ -2,6 +2,7 @@ import { z } from 'zod';
 import bindingsData from '../../data/inputBindings.json';
 import inputText from '../../data/ui/input.pl.json';
 import type { EventBus, InputDevice } from '../events';
+import { SIM_DT } from '../loop';
 import { tuning } from '../tuning';
 import { GamepadInput } from './gamepad';
 import type { GamepadBinding, GamepadMotion, GamepadSettings } from './gamepad';
@@ -34,6 +35,10 @@ export const actionSchema = z.enum([
   /** Komenda drużyny: sojusznicy idą za graczem albo trzymają pozycję (przełącznik). */
   'squadCommand',
   'pause',
+  'lookLeft',
+  'lookRight',
+  'lookUp',
+  'lookDown',
 ]);
 /** Pojedyncze zdarzenie ruchu myszy większe niż to (px) to artefakt przeglądarki, nie gest. */
 const MAX_MOUSE_DELTA = 400;
@@ -186,6 +191,7 @@ interface PadOptions {
   bus: EventBus;
   settings: () => GamepadSettings;
   keyboardActions?: boolean;
+  accessibility?: () => { toggleSprint: boolean; toggleBlock: boolean };
 }
 
 export class Input {
@@ -376,15 +382,33 @@ export class Input {
 
   private press(code: string, action: Action): void {
     if (this.down.has(code)) return;
+    const alreadyDown = [...this.down.values()].includes(action);
     this.down.set(code, action);
+    if (alreadyDown) return;
+    if (this.toggleEnabled(code, action) && this.held.delete(action)) {
+      this.released.add(action);
+      return;
+    }
     if (!this.held.has(action)) this.pressed.add(action);
     this.held.add(action);
   }
+  private toggleEnabled(code: string, action: Action): boolean {
+    // L3 ma własny przełącznik sprintu w GamepadInput.
+    if (code === 'pad:sprint') return false;
+    const options = this.padOptions?.accessibility?.();
+    return !!(action === 'sprint'
+      ? options?.toggleSprint
+      : (action === 'block' || action === 'aim') && options?.toggleBlock);
+  }
+
   private release(code: string): void {
     const action = this.down.get(code);
     if (!action) return;
     this.down.delete(code);
-    if (![...this.down.values()].includes(action)) {
+    if (
+      !this.toggleEnabled(code, action) &&
+      ![...this.down.values()].includes(action)
+    ) {
       this.held.delete(action);
       this.released.add(action);
     }
@@ -477,7 +501,20 @@ export class Input {
       held: new Set(this.held),
       pressed: new Set(this.pressed),
       released: new Set(this.released),
-      lookDelta: { ...this.lookDelta },
+      lookDelta: {
+        x:
+          this.lookDelta.x +
+          (Number(this.held.has('lookRight')) -
+            Number(this.held.has('lookLeft'))) *
+            tuning.camera.keyboardLookPxPerSecond *
+            SIM_DT,
+        y:
+          this.lookDelta.y +
+          (Number(this.held.has('lookDown')) -
+            Number(this.held.has('lookUp'))) *
+            tuning.camera.keyboardLookPxPerSecond *
+            SIM_DT,
+      },
       ...(this.gamepad.motion ? { gamepad: this.gamepad.motion } : {}),
     };
     this.pressed.clear();

@@ -78,7 +78,7 @@
       ]
     },
     "combat": {
-      "bpm": 126,
+      "bpm": 128,
       "beatsPerBar": 4,
       "stepsPerBeat": 4,
       "bars": 16,
@@ -86,7 +86,7 @@
         {
           "id": "kick",
           "kind": "kick",
-          "gain": 0.9,
+          "gain": 0.468,
           "pattern": [
             "x . . . x . . . x . . . x . . .",
             "x . . . x . . . x . . . x . . o"
@@ -95,7 +95,7 @@
         {
           "id": "snare",
           "kind": "snare",
-          "gain": 0.5,
+          "gain": 0.26,
           "pattern": [
             ". . . . x . . . . . . . x . . .",
             ". . . . x . . . . . . . x . . .",
@@ -106,7 +106,7 @@
         {
           "id": "hat",
           "kind": "hat",
-          "gain": 0.22,
+          "gain": 0.1144,
           "pattern": [
             "o . x . o . x . o . x . o . x .",
             "o . x . o . x . o . x . o o x o"
@@ -116,7 +116,7 @@
           "id": "bas",
           "kind": "tone",
           "wave": "sawtooth",
-          "gain": 0.5,
+          "gain": 0.26,
           "attackS": 0.005,
           "releaseS": 0.12,
           "filter": {
@@ -137,7 +137,7 @@
           "kind": "tone",
           "wave": "sawtooth",
           "detuneCents": 12,
-          "gain": 0.2,
+          "gain": 0.104,
           "attackS": 0.6,
           "releaseS": 1.2,
           "filter": {
@@ -156,7 +156,7 @@
           "id": "stab",
           "kind": "tone",
           "wave": "square",
-          "gain": 0.17,
+          "gain": 0.0884,
           "attackS": 0.004,
           "releaseS": 0.15,
           "pan": -0.25,
@@ -444,6 +444,353 @@
           "kind": "hat",
           "gain": 0.05,
           "pattern": [". . o . . . o . . . o . . . o o"]
+        }
+      ]
+    },
+    "act1Calm": {
+      "bpm": 80,
+      "bars": 8,
+      "stepsPerBeat": 4,
+      "beatsPerBar": 4,
+      "tracks": [
+        {
+          "id": "bas",
+          "kind": "tone",
+          "wave": "sawtooth",
+          "gain": 0.47,
+          "pattern": [
+            "D2 . D2 . D2 . D2 . D2 . D2 . D2 . D2 .",
+            "D2 . D2 . D2 . D2 . D2 . D2 . D2 . D2 .",
+            "Bb1 . Bb1 . Bb1 . Bb1 . Bb1 . Bb1 . Bb1 . Bb1 .",
+            "Bb1 . Bb1 . Bb1 . Bb1 . Bb1 . Bb1 . Bb1 . Bb1 ."
+          ],
+          "attackS": 0.01,
+          "releaseS": 0.25,
+          "filter": {
+            "type": "lowpass",
+            "freq": 180
+          }
+        },
+        {
+          "id": "hat",
+          "kind": "hat",
+          "gain": 0.14,
+          "pattern": [". . x . . . x . . . x . . . x ."]
+        },
+        {
+          "id": "pad",
+          "kind": "tone",
+          "wave": "sawtooth",
+          "gain": 0.25,
+          "pattern": [
+            "D3+F3+A3+C4+E4*32 . . . . . . . . . . . . . . .",
+            ". . . . . . . . . . . . . . . .",
+            "Bb2+D3+F3+A3*32 . . . . . . . . . . . . . . .",
+            ". . . . . . . . . . . . . . . ."
+          ],
+          "attackS": 0.8,
+          "releaseS": 1,
+          "filter": {
+            "type": "lowpass",
+            "freq": 700
+          }
+        }
+      ]
+    },
+    "act2Calm": {
+      "bpm": 68,
+      "bars": 8,
+      "stepsPerBeat": 4,
+      "beatsPerBar": 4,
+      "tracks": [
+        {
+          "id": "dzwonki",
+          "kind": "tone",
+          "wave": "sine",
+          "gain": 0.154,
+          "pattern": [
+            ". . E5 . . . . . . . . . G5 . . .",
+            ". . . . . . A5 . . . . . . . . .",
+            ". . . . . . . . B5 . . . . . . .",
+            ". . . D6 . . . . . . . . . . . ."
+          ],
+          "attackS": 0.01,
+          "releaseS": 1.5
+        },
+        {
+          "id": "sonar0",
+          "kind": "tone",
+          "wave": "sine",
+          "gain": 0.084,
+          "pattern": [
+            "1320Hz . . . . . . . . . . . . . . .",
+            ". . . . . . . . . . . . . . . .",
+            ". . . . . . . . . . . . . . . .",
+            ". . . . . . . . . . . . . . . ."
+          ],
+          "attackS": 0.01,
+          "releaseS": 2,
+          "pan": -0.4
+        },
+        {
+          "id": "sonar2",
+          "kind": "tone",
+          "wave": "sine",
+          "gain": 0.084,
+          "pattern": [
+            ". . . . . . . . . . . . . . . .",
+            ". . . . . . . . . . . . . . . .",
+            "1320Hz . . . . . . . . . . . . . . .",
+            ". . . . . . . . . . . . . . . ."
+          ],
+          "attackS": 0.01,
+          "releaseS": 2,
+          "pan": 0.4
+        },
+        {
+          "id": "pad",
+          "kind": "tone",
+          "wave": "triangle",
+          "gain": 0.224,
+          "pattern": [
+            "E3+G3+B3+F#4*32 . . . . . . . . . . . . . . .",
+            ". . . . . . . . . . . . . . . .",
+            "C3+E3+G3+B3*32 . . . . . . . . . . . . . . .",
+            ". . . . . . . . . . . . . . . ."
+          ],
+          "attackS": 1,
+          "releaseS": 1.3
+        },
+        {
+          "id": "sub",
+          "kind": "tone",
+          "wave": "sine",
+          "gain": 0.315,
+          "pattern": [
+            "E2*16 . . . . . . . . . . . . . . .",
+            "E2*16 . . . . . . . . . . . . . . .",
+            "C2*16 . . . . . . . . . . . . . . .",
+            "C2*16 . . . . . . . . . . . . . . ."
+          ],
+          "attackS": 0.1,
+          "releaseS": 0.4
+        }
+      ]
+    },
+    "act2Combat": {
+      "bpm": 118,
+      "bars": 8,
+      "stepsPerBeat": 4,
+      "beatsPerBar": 4,
+      "tracks": [
+        {
+          "id": "kick",
+          "kind": "kick",
+          "gain": 0.6205,
+          "pattern": ["x . . . . . . . . . x . . . . ."]
+        },
+        {
+          "id": "snare",
+          "kind": "snare",
+          "gain": 0.3796,
+          "pattern": [". . . . . . . . x . . . . . . ."]
+        },
+        {
+          "id": "hat",
+          "kind": "hat",
+          "gain": 0.1387,
+          "pattern": ["x . o o . o x . o . x o . o . x"]
+        },
+        {
+          "id": "bas",
+          "kind": "tone",
+          "wave": "sawtooth",
+          "gain": 0.3504,
+          "pattern": ["E2*3 . . . . . B1 . . . E2*2 . . . G2 ."],
+          "attackS": 0.006,
+          "releaseS": 0.15,
+          "filter": {
+            "type": "lowpass",
+            "freq": 600,
+            "freqEnd": 200
+          }
+        },
+        {
+          "id": "pad",
+          "kind": "tone",
+          "wave": "triangle",
+          "gain": 0.2044,
+          "pattern": [
+            "E3+G3+B3*16 . . . . . . . . . . . . . . .",
+            "C3+E3+B3*16 . . . . . . . . . . . . . . ."
+          ],
+          "attackS": 0.6,
+          "releaseS": 0.8,
+          "detuneCents": 18
+        }
+      ]
+    },
+    "act3Calm": {
+      "bpm": 60,
+      "bars": 8,
+      "stepsPerBeat": 4,
+      "beatsPerBar": 4,
+      "tracks": [
+        {
+          "id": "dron",
+          "kind": "tone",
+          "wave": "sine",
+          "gain": 0.351,
+          "pattern": [
+            "C2*64 . . . . . . . . . . . . . . .",
+            ". . . . . . . . . . . . . . . .",
+            ". . . . . . . . . . . . . . . .",
+            ". . . . . . . . . . . . . . . ."
+          ],
+          "attackS": 0.5,
+          "releaseS": 1
+        },
+        {
+          "id": "chor",
+          "kind": "tone",
+          "wave": "triangle",
+          "gain": 0.2652,
+          "pattern": [
+            "C3+Eb3+G3*16 . . . . . . . . . . . . . . .",
+            "Db3+F3+Ab3*16 . . . . . . . . . . . . . . .",
+            "Bb2+Db3+F3*16 . . . . . . . . . . . . . . .",
+            "C3+F3+G3*16 . . . . . . . . . . . . . . ."
+          ],
+          "attackS": 2.5,
+          "releaseS": 1.5,
+          "detuneCents": 17
+        },
+        {
+          "id": "dzwon",
+          "kind": "tone",
+          "wave": "sine",
+          "gain": 0.1794,
+          "pattern": [
+            "G5 . . . . . . . . . . . . . . .",
+            ". . . . . . . . . . . . . . . .",
+            ". . . . . . . . . . . . . . . .",
+            ". . . . . . . . . . . . . . . ."
+          ],
+          "attackS": 0.01,
+          "releaseS": 2.4
+        }
+      ]
+    },
+    "act3Combat": {
+      "bpm": 136,
+      "bars": 8,
+      "stepsPerBeat": 4,
+      "beatsPerBar": 4,
+      "tracks": [
+        {
+          "id": "kick",
+          "kind": "kick",
+          "gain": 0.5152,
+          "pattern": ["x . . . x . . . x . . . x . . ."]
+        },
+        {
+          "id": "snare",
+          "kind": "snare",
+          "gain": 0.308,
+          "pattern": [". . . . x . . . . . . . x . . ."]
+        },
+        {
+          "id": "hat",
+          "kind": "hat",
+          "gain": 0.112,
+          "pattern": ["x o x . x o x o x . x o x o x o"]
+        },
+        {
+          "id": "arp",
+          "kind": "tone",
+          "wave": "square",
+          "gain": 0.1176,
+          "pattern": [
+            "C4 Eb4 G4 Db4 C4 Eb4 G4 Db4 C4 Eb4 G4 Db4 C4 Eb4 G4 Db4"
+          ],
+          "attackS": 0.005,
+          "releaseS": 0.08,
+          "filter": {
+            "type": "lowpass",
+            "freq": 2800,
+            "freqEnd": 600
+          }
+        },
+        {
+          "id": "bas",
+          "kind": "tone",
+          "wave": "sawtooth",
+          "gain": 0.252,
+          "pattern": [
+            "C2 . C2 . C2 . C2 . C2 . C2 . C2 . C2 .",
+            "C2 . C2 . C2 . C2 . C2 . C2 . C2 . C2 .",
+            "C2 . C2 . C2 . C2 . C2 . C2 . C2 . C2 .",
+            "C2*4 . . . Gb2*4 . . . C2*8 . . . . . . ."
+          ],
+          "attackS": 0.01,
+          "releaseS": 0.25,
+          "filter": {
+            "type": "lowpass",
+            "freq": 430
+          }
+        },
+        {
+          "id": "alarm",
+          "kind": "tone",
+          "wave": "square",
+          "gain": 0.02632,
+          "pattern": [
+            ". . Db5 . . . . . . . C5 . . . . .",
+            ". . . . . . . . . . . . . . . ."
+          ],
+          "attackS": 0.01,
+          "releaseS": 0.25,
+          "filter": {
+            "type": "lowpass",
+            "freq": 1400
+          }
+        }
+      ]
+    },
+    "stealth": {
+      "bpm": 90,
+      "bars": 8,
+      "stepsPerBeat": 4,
+      "beatsPerBar": 4,
+      "tracks": [
+        {
+          "id": "sub",
+          "kind": "tone",
+          "wave": "sine",
+          "gain": 0.56,
+          "pattern": ["D2*2 . . . D2*2 . . . D2*2 . . . D2*2 . . ."],
+          "attackS": 0.015,
+          "releaseS": 0.3
+        },
+        {
+          "id": "hat",
+          "kind": "hat",
+          "gain": 0.07,
+          "pattern": ["o . o . o . o . o . o . o . o ."]
+        },
+        {
+          "id": "napiecie",
+          "kind": "tone",
+          "wave": "sine",
+          "gain": 0.035,
+          "pattern": [
+            "A6*64 . . . . . . . . . . . . . . .",
+            ". . . . . . . . . . . . . . . .",
+            ". . . . . . . . . . . . . . . .",
+            ". . . . . . . . . . . . . . . ."
+          ],
+          "attackS": 0.6,
+          "releaseS": 0.4
         }
       ]
     }

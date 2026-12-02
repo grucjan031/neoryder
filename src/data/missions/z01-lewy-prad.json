@@ -1,0 +1,118 @@
+{
+  "id": "z01-lewy-prad",
+  "kind": "side",
+  "level": "m01-maszty",
+  "number": 21,
+  "title": "Lewy prąd",
+  "summary": "Kiedy włączam pompy, trzy liczniki Kurogane pod estakadą zapisują godzinę. Jeszcze dwie noce i ktoś zapuka do rozdzielni.",
+  "act": 1,
+  "sectorId": "kurogane",
+  "requires": [],
+  "layers": 1,
+  "contract": {
+    "giver": "iga",
+    "contact": "iga",
+    "offer": "Mam robotę. Liczniki pod estakadą zaczęły spisywać nocny pobór pomp. Trasę masz na tablicy.",
+    "after": "m03-list-przewozowy"
+  },
+  "fixedNodes": [
+    {
+      "layer": 1,
+      "type": "combat",
+      "roomId": "combatYard",
+      "final": true,
+      "objectives": ["licznik-1", "licznik-2", "licznik-3", "powrot"]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "licznik-1",
+      "kind": "interact",
+      "label": "Odłącz odczyt licznika 1",
+      "position": {
+        "x": 82,
+        "y": 0,
+        "z": 0
+      },
+      "holdS": 2,
+      "unlockAfter": []
+    },
+    {
+      "id": "licznik-2",
+      "kind": "interact",
+      "label": "Odłącz odczyt licznika 2",
+      "position": {
+        "x": 104,
+        "y": 0,
+        "z": 0
+      },
+      "holdS": 2,
+      "unlockAfter": ["licznik-1"]
+    },
+    {
+      "id": "licznik-3",
+      "kind": "interact",
+      "label": "Odłącz odczyt licznika 3",
+      "position": {
+        "x": 174,
+        "y": 0,
+        "z": 0
+      },
+      "holdS": 2,
+      "unlockAfter": ["licznik-2"]
+    },
+    {
+      "id": "powrot",
+      "kind": "exit",
+      "position": {
+        "x": 50,
+        "y": 0,
+        "z": 0
+      },
+      "label": "Wróć do wejścia",
+      "holdS": 2,
+      "unlockAfter": ["licznik-3"]
+    }
+  ],
+  "briefing": [
+    {
+      "speaker": "iga",
+      "text": "Kiedy włączam pompy, trzy liczniki Kurogane pod estakadą zapisują godzinę. Jeszcze dwie noce i ktoś zapuka do rozdzielni."
+    },
+    {
+      "speaker": "iga",
+      "text": "Przestaw każdy na odczyt miejscowy. Sam kabel zostaw, bo będziemy wybierać wodę wiadrami."
+    }
+  ],
+  "radio": [
+    {
+      "trigger": "runStart",
+      "lines": [
+        {
+          "speaker": "iga",
+          "text": "Pierwsza puszka jest przy starym maszcie. Zaczekaj, aż patrol minie skrzynkę."
+        }
+      ]
+    },
+    {
+      "trigger": "objective:licznik-1:done",
+      "lines": [
+        {
+          "speaker": "iga",
+          "text": "Tu na dole amperomierz nawet nie drgnął. Tak samo z pozostałymi."
+        }
+      ]
+    }
+  ],
+  "debrief": [
+    {
+      "speaker": "iga",
+      "text": "Pompy chodzą, a na wydruku same zera. Mogę wreszcie puścić drugi obieg."
+    }
+  ],
+  "rewards": {
+    "firstClear": {
+      "data": 25
+    }
+  }
+}

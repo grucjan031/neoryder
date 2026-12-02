@@ -8,6 +8,9 @@ import type { Tuning } from './tuning';
 import type { Input } from './input';
 
 export interface GameContext {
+  attemptStartedAt?: number;
+  replayWeek?: string;
+  replayChoices?: import('./replayChoices').ReplayChoices;
   cores?: import('../progression/coreEquipment').CoreEquipment;
   input?: Pick<Input, 'activeDevice' | 'padFrame'>;
   bus: EventBus;

@@ -36,6 +36,7 @@ const endlessSchema = z
       )
       .optional(),
     mutatorEveryWaves: count,
+    cycleMutators: z.boolean().optional(),
     implantEveryWaves: count,
     implantChoices: count,
     healthGrowth: z.number().positive(),
@@ -57,9 +58,20 @@ const endlessSchema = z
 
 export type EndlessProfile = z.infer<typeof endlessSchema>;
 export const endless = endlessSchema.parse(data);
-export const endlessProfiles = new Map<'endless' | 'freeplay', EndlessProfile>([
+const { variety, ...campaignArena } = freeplayData;
+const weeklyArena = endlessSchema.parse(campaignArena);
+const freeplay = endlessSchema.parse({
+  ...campaignArena,
+  cycleMutators: variety.cycleMutators,
+  events: [...campaignArena.events, variety.event],
+});
+export const endlessProfiles = new Map<
+  'endless' | 'freeplay' | 'weekly',
+  EndlessProfile
+>([
+  ['weekly', weeklyArena],
   ['endless', endless],
-  ['freeplay', endlessSchema.parse(freeplayData)],
+  ['freeplay', freeplay],
 ]);
 
 export function endlessEvent(wave: number, profile: EndlessProfile) {
@@ -150,6 +162,30 @@ export function endlessMutator(wave: number, rng: Rng, profile = endless) {
 }
 
 export function endlessMutators(wave: number, rng: Rng, profile = endless) {
+  if (profile.cycleMutators) {
+    const rotation = Math.floor(wave / profile.mutatorEveryWaves);
+    if (!rotation) return [];
+    const catalog = [...arenaMutators.values()];
+    const stacked =
+      profile.stackMutatorsFromWave && wave >= profile.stackMutatorsFromWave;
+    const sets = stacked
+      ? catalog.flatMap((first, i) =>
+          catalog.slice(i + 1).map((second) => [first, second]),
+        )
+      : catalog.map((m) => [m]);
+    const index =
+      rotation -
+      (stacked
+        ? Math.floor(profile.stackMutatorsFromWave! / profile.mutatorEveryWaves)
+        : 1);
+    const deck = rng.fork('freeplay:mutators:' + sets.length).shuffle(sets);
+    // Pierwsza karta rozdziela cykle. Pozostałe tasujemy na nowo w każdym cyklu.
+    const [anchor, ...rest] = deck;
+    const cycle = Math.floor(index / deck.length);
+    return [anchor!, ...rng.fork('freeplay:cycle:' + cycle).shuffle(rest)][
+      index % deck.length
+    ]!;
+  }
   const first = endlessMutator(wave, rng, profile);
   if (!first) return [];
   if (!profile.stackMutatorsFromWave || wave < profile.stackMutatorsFromWave)

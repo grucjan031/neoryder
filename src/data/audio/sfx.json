@@ -5,7 +5,12 @@
       "pitch": [1, 1],
       "variants": [
         [
-          { "wave": "sine", "freq": 740, "durationS": 0.52, "gain": 0.5 },
+          {
+            "wave": "sine",
+            "freq": 740,
+            "durationS": 0.52,
+            "gain": 0.5
+          },
           {
             "wave": "sine",
             "freq": 988,
@@ -26,7 +31,10 @@
             "durationS": 2,
             "attackS": 0.26,
             "gain": 0.38,
-            "filter": { "type": "lowpass", "freq": 280 }
+            "filter": {
+              "type": "lowpass",
+              "freq": 280
+            }
           },
           {
             "wave": "sine",
@@ -983,11 +991,80 @@
           }
         ]
       ]
+    },
+    "radioOpen": {
+      "volume": 0.55,
+      "pitch": [1, 1],
+      "variants": [
+        [
+          {
+            "wave": "noise",
+            "durationS": 0.004,
+            "gain": 0.7
+          },
+          {
+            "wave": "noise",
+            "gain": 0.35,
+            "durationS": 0.09,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1800,
+              "q": 2
+            }
+          }
+        ]
+      ]
+    },
+    "radioClose": {
+      "volume": 0.55,
+      "pitch": [1, 1],
+      "variants": [
+        [
+          {
+            "wave": "noise",
+            "gain": 0.35,
+            "durationS": 0.07,
+            "filter": {
+              "type": "bandpass",
+              "freq": 2200,
+              "freqEnd": 900,
+              "q": 2
+            }
+          }
+        ]
+      ]
+    },
+    "squadOpen": {
+      "volume": 0.55,
+      "pitch": [1, 1],
+      "variants": [
+        [
+          {
+            "wave": "sine",
+            "freq": 1200,
+            "durationS": 0.03,
+            "gain": 0.28
+          },
+          {
+            "wave": "sine",
+            "freq": 1600,
+            "durationS": 0.03,
+            "gain": 0.28,
+            "delayS": 0.03
+          }
+        ]
+      ]
     }
   },
   "rules": [
-    { "event": "elevatorArrived", "sound": "elevatorBell" },
-    { "event": "elevatorDeparted", "sound": "elevatorMotor" },
+    {
+      "event": "elevatorArrived",
+      "sound": "elevatorBell"
+    },
+    {
+      "event": "elevatorDeparted",
+      "sound": "elevatorMotor"
+    },
     {
       "event": "enemy_telegraph",
       "when": {
@@ -1179,6 +1256,30 @@
         "heatWarningRising": true
       },
       "sound": "heatWarning"
+    },
+    {
+      "event": "radio_line",
+      "sound": "radioOpen",
+      "when": {
+        "channel": "radio",
+        "phase": "open"
+      }
+    },
+    {
+      "event": "radio_line",
+      "sound": "radioClose",
+      "when": {
+        "channel": "radio",
+        "phase": "close"
+      }
+    },
+    {
+      "event": "radio_line",
+      "sound": "squadOpen",
+      "when": {
+        "channel": "squad",
+        "phase": "open"
+      }
     }
   ],
   "alerts": {

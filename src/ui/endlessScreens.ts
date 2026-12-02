@@ -183,10 +183,9 @@ export class EndlessScreens {
       }
       cards.append(card);
     }
-    this.panel.append(
-      cards,
-      this.button(text.skip, () => choose()),
-    );
+    const skip = this.button(text.skip, () => choose());
+    skip.dataset.padBack = '';
+    this.panel.append(cards, skip);
     cards.querySelector('button')?.focus();
   }
 
@@ -195,7 +194,7 @@ export class EndlessScreens {
     result: SettlementView,
     actions: {
       retry(): void;
-      build(): void;
+      build?(): void;
       save(): void;
       leave(hub: boolean): void;
     },
@@ -245,6 +244,8 @@ export class EndlessScreens {
           }),
         ),
       );
+      if (result.rewards.cores)
+        box.append(el('p', undefined, 'Rdzenie · +' + result.rewards.cores));
       this.panel.append(box);
     }
     const retry = this.button(text.retry, actions.retry, 'retry');
@@ -252,7 +253,9 @@ export class EndlessScreens {
     retry.classList.remove('ui-button--secondary');
     buttons.append(
       retry,
-      this.button(text.build, actions.build, 'build'),
+      ...(actions.build
+        ? [this.button(text.build, actions.build, 'build')]
+        : []),
       this.button(settingsText.hub, () => actions.leave(true), 'hub'),
       this.button(settingsText.menu, () => actions.leave(false), 'menu'),
     );
@@ -314,6 +317,7 @@ export class EndlessScreens {
         ? 'run-screen__card ui-interactive'
         : 'ui-button ui-interactive ui-button--secondary';
     if (id) node.dataset.action = id;
+    if (id === 'hub') node.dataset.padBack = '';
     node.textContent = content;
     node.addEventListener('click', action);
     bindUiFeedback(node, 'confirm');

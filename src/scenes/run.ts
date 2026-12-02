@@ -4,6 +4,8 @@ import { modeDefinitions, modeSources } from '../world/modes';
 import { synergyDefinitions } from '../progression/synergies';
 import type { Scene as ThreeScene } from 'three';
 import type { GameContext } from '../core/context';
+import { replayChoice } from '../core/replayChoices';
+import { hashSeed } from '../core/rng';
 import type { EntityId } from '../core/events';
 import type { InputSnapshot } from '../core/input';
 import { Rng } from '../core/rng';
@@ -227,11 +229,15 @@ export class RunScene implements Scene {
       }
     }
     this.screens = this.options.screens ?? new HtmlRunScreens();
-    if (typeof document !== 'undefined')
+    if (typeof document !== 'undefined' && !ctx.replayChoices?.playback)
       this.inventory = new RunInventoryMenu(ctx, () =>
         buildRunInventoryView(this.manager.state),
       );
     this.manager = new RunManager(ctx.bus, {
+      now:
+        ctx.attemptStartedAt === undefined
+          ? undefined
+          : () => ctx.attemptStartedAt!,
       generateMap: (seed) => {
         if (this.options.dailyChallenge)
           return generateSectorMap(this.sector, seed);
@@ -423,6 +429,8 @@ export class RunScene implements Scene {
         throw new Error('Tryb i misja wykluczają się.');
       const missionId = params.get('mission');
       const mission = missionId ? missionDefinitions.get(missionId) : undefined;
+      if (mission?.kind === 'side')
+        throw new Error('Zlecenie mieszkańca wymaga sceny misji liniowej.');
       if (
         mission &&
         !mission.requires.every((id) =>
@@ -822,23 +830,27 @@ export class RunScene implements Scene {
         fallbackCredits: this.sector.economy?.puzzleCredits,
       },
       {
-        selectNode: (id) => {
+        selectNode: replayChoice(this.ctx.replayChoices, 'selectNode', (id) => {
           this.selectNode(id);
-        },
-        chooseReward: (id, moduleId) => {
-          if (this.economy.chooseReward(id, moduleId)) this.showMap();
-        },
-        buy: (id) => {
+        }),
+        chooseReward: replayChoice(
+          this.ctx.replayChoices,
+          'chooseReward',
+          (id, moduleId) => {
+            if (this.economy.chooseReward(id, moduleId)) this.showMap();
+          },
+        ),
+        buy: replayChoice(this.ctx.replayChoices, 'buy', (id) => {
           this.economy.buy(id);
           this.show();
-        },
-        rest: (choice, id) => {
+        }),
+        rest: replayChoice(this.ctx.replayChoices, 'rest', (choice, id) => {
           if (this.economy.rest(choice, id)) {
             this.disposeRoom();
             this.showMap();
           }
-        },
-        next: () => {
+        }),
+        next: replayChoice(this.ctx.replayChoices, 'next', () => {
           if (
             this.manager.screen === 'reward' &&
             this.economy.offerReward().length
@@ -849,7 +861,7 @@ export class RunScene implements Scene {
             this.disposeRoom();
             this.showMap();
           }
-        },
+        }),
         newRun: this.challengeDay
           ? undefined
           : () => {
@@ -1306,6 +1318,19 @@ export class RunScene implements Scene {
   }
 
   query(name: string): unknown {
+    if (name === 'replayChecksum')
+      return hashSeed(
+        JSON.stringify([
+          this.roomReady && this.room?.query?.('replayChecksum'),
+          this.manager.screen,
+          this.manager.state.objectives,
+          this.manager.state.objectiveProgress,
+          this.manager.state.hp,
+          this.manager.state.currentNodeId,
+          this.manager.state.seed,
+          this.ctx.rng.getState(),
+        ]),
+      );
     switch (name) {
       case 'mission':
         return this.manager.state.missionId
@@ -1391,6 +1416,8 @@ export class RunScene implements Scene {
         const mission = missionDefinitions.get(args[0] ?? '');
         if (
           !mission ||
+          (mission.kind === 'side' &&
+            !this.meta.state.sideMissions?.accepted.includes(mission.id)) ||
           !mission.requires.every((id) =>
             this.meta.state.campaign.completed.includes(id),
           )
@@ -1414,6 +1441,7 @@ export class RunScene implements Scene {
         if (this.challengeDay) return 'Komenda niedostępna w wyzwaniu dnia.';
         const mission = missionDefinitions.get(args[0] ?? '');
         if (args.length !== 1 || !mission) return 'Podaj istniejące id misji.';
+        if (mission.kind === 'side') return 'Podaj id misji głównej.';
         const state = this.meta.serialize();
         if (state.campaign.completed.includes(mission.id))
           return 'Misja już ukończona.';

@@ -1,4 +1,6 @@
 import { z } from 'zod';
+import { resolveBindings } from '../core/input';
+import { loadSettings } from '../core/save';
 import textData from '../data/ui/meta.pl.json';
 import { hubMapFrame, hubMapModel, hubMapPlayer } from '../world/hubMap';
 import type { HubMapFrame, HubMapPlayer } from '../world/hubMap';
@@ -58,13 +60,25 @@ export class HubMap implements HubMapView {
   private readonly frame: HubMapFrame;
   private sx = VIEW;
   private readonly onKey = (event: KeyboardEvent): void => {
-    if (this.root.hidden || event.code !== 'Escape' || event.repeat) return;
+    if (
+      this.root.hidden ||
+      event.repeat ||
+      !(
+        event.code === 'Escape' ||
+        (this.root.contains(document.activeElement) &&
+          resolveBindings(loadSettings().bindings)[event.code] === 'map')
+      )
+    )
+      return;
     this.close();
   };
 
   constructor(
     private readonly layout: HubLayout,
     parent: Element = document.querySelector('#app') ?? document.body,
+    private readonly openStation?: (
+      id: HubLayout['stations'][number]['id'],
+    ) => void,
   ) {
     this.frame = hubMapFrame(layout);
     this.root.className = 'hub-map';
@@ -103,6 +117,7 @@ export class HubMap implements HubMapView {
     if (!this.built) this.build();
     this.lastKey = '';
     this.root.hidden = false;
+    this.root.querySelector('button')?.focus();
   }
 
   private place(player: HubMapPlayer): void {
@@ -234,6 +249,17 @@ export class HubMap implements HubMapView {
     const hint = document.createElement('p');
     hint.className = 'hub-map__hint';
     setInputHint(hint, text.hint, text.padHint);
-    this.root.append(kicker, title, frame, legend, hint);
+    const stations = document.createElement('nav');
+    stations.className = 'hub-map__stations';
+    stations.setAttribute('aria-label', text.legendStation);
+    if (this.openStation)
+      for (const station of this.layout.stations) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = station.label;
+        button.addEventListener('click', () => this.openStation?.(station.id));
+        stations.append(button);
+      }
+    this.root.append(kicker, title, frame, legend, stations, hint);
   }
 }

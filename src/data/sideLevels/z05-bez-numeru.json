@@ -1,0 +1,105 @@
+{
+  "playerSpawn": {
+    "x": 43,
+    "y": 0,
+    "z": 0
+  },
+  "checkpoints": [
+    {
+      "id": "start",
+      "position": {
+        "x": 43,
+        "y": 0,
+        "z": 0
+      },
+      "yawDeg": -90,
+      "zone": {
+        "kind": "box",
+        "position": {
+          "x": 43,
+          "y": 0,
+          "z": 0
+        },
+        "size": {
+          "x": 5,
+          "y": 8,
+          "z": 5
+        }
+      }
+    }
+  ],
+  "objectiveOrder": ["sala", "galeria", "powrot"],
+  "objectivePositions": {
+    "sala": {
+      "x": 60,
+      "y": 0,
+      "z": 0
+    },
+    "galeria": {
+      "x": 75,
+      "y": 0,
+      "z": 0
+    },
+    "powrot": {
+      "x": 43,
+      "y": 0,
+      "z": 0
+    }
+  },
+  "encounters": [
+    {
+      "id": "Galeria",
+      "zone": {
+        "kind": "box",
+        "position": {
+          "x": 60,
+          "y": 3,
+          "z": 0
+        },
+        "size": {
+          "x": 31.5,
+          "y": 14,
+          "z": 28
+        }
+      },
+      "wave": "m13Galeria",
+      "spawnPoints": [
+        {
+          "x": 60,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 43,
+          "y": 0,
+          "z": 0
+        }
+      ]
+    }
+  ],
+  "escort": {
+    "id": "pacjent",
+    "label": "Pacjent",
+    "start": {
+      "x": 60,
+      "y": 0,
+      "z": 0
+    },
+    "station": {
+      "x": 43,
+      "y": 0,
+      "z": 0
+    },
+    "hideSpots": [],
+    "startAfter": {
+      "kind": "objective",
+      "id": "sala"
+    }
+  },
+  "objectiveAfter": {
+    "sala": {
+      "kind": "encounter",
+      "id": "Galeria"
+    }
+  }
+}

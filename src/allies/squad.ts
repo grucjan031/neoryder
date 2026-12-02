@@ -825,9 +825,17 @@ export class AllySquad {
     if (event.type === 'state')
       bus.emit('ally_state', { ...base, from: event.from, to: event.to });
     else if (event.type === 'downed')
-      bus.emit('ally_downed', { ...base, source: event.source });
+      bus.emit('ally_downed', {
+        ...base,
+        source: event.source,
+        point: { ...self.position },
+      });
     else if (event.type === 'revived')
-      bus.emit('ally_revived', { ...base, by: event.by });
+      bus.emit('ally_revived', {
+        ...base,
+        by: event.by,
+        point: { ...self.position },
+      });
     else if (event.type === 'evacuated') bus.emit('ally_evacuated', base);
     else bus.emit('ally_bark', { ...base, kind: event.kind, text: event.text });
   }

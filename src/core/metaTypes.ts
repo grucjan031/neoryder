@@ -24,6 +24,8 @@ export interface LoadoutChoice {
   powers: string[];
   modules: Record<string, string[]>;
   skins: Record<string, string>;
+  bladeSkin?: string;
+  weaponNeon?: string;
 }
 
 /** Starsi nadawcy wyboru wyposażenia mogą pominąć mapę skinów. */
@@ -51,12 +53,23 @@ export interface MetaRunRecord {
 export interface AllyProgress {
   xp: number;
   gear: string | null;
+  outfit?: string;
 }
 
 export interface MetaState {
+  speedrun: Record<
+    string,
+    {
+      bestS: number;
+      medal: 'gold' | 'silver' | 'bronze' | null;
+      history: { s: number; date: string }[];
+    }
+  >;
+  weekly: { lastClaimedWeek: string | null };
   allies: Record<string, AllyProgress>;
   /** W starszych stanach pole jest pominięte. */
   savedBuilds?: { id: number; name: string; loadout: LoadoutChoice }[];
+  sideMissions?: { accepted: string[]; completed: string[] };
   campaign: { completed: string[]; pendingDebrief: string | null };
   /** Łączne doświadczenie; poziom wynika z krzywej w danych. */
   xp: number;

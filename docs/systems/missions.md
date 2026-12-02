@@ -480,3 +480,9 @@ Trzy kody Tymona otwierają drogę z Hut do Korony. Konsola przyjmuje trafienia 
 W połowie trzeciej jazdy hamulec puszcza. Po opadnięciu o 4 m w 0,6 s i zatrzymaniu na 1,5 s platforma rusza z 60% poprzedniej prędkości. Śluza otwiera się po pokonaniu straży. Pierwsze zwycięstwo daje 120 Danych i 3 Rdzenie, a premie kolejne 30 i 25 Danych.
 
 W M19 dane premii wskazują windy albo spotkanie oraz cel graniczny. Restart przejmuje interakcję. Wróg ginie po zejściu ponad 6 m poniżej własnej ostatniej podłogi. Odrzut Kuriera daje kredyt przez 3 s. Karę za upadek gracza nalicza system obrażeń z uwzględnieniem trybu god. Po przyjeździe do Korony odzywają się Ida i Bajt. Nadia mówi przy rozpoczęciu dwusekundowej interakcji ze śluzą. Po krótkim celu wyjścia podsumowanie czeka do końca radia.
+
+### Zlecenia mieszkańców (R23)
+
+Po ukończeniu misji wskazanej w `contract.after` rozmowa z kontaktem dodaje zlecenie do tablicy. Można je przyjąć także w późniejszych aktach. Wariant liniowy bierze geometrię mapy głównej i nakłada cele, wejście i spotkania z `src/data/sideLevels/<id>.json`. Pierwszy sukces przyznaje nagrodę, debrief i trwały ślad w kryjówce. Kampania i jej raport balansu obejmują misje główne. Taśmę Tomasza po M16 przekazuje Lena.
+
+W przychodni alarm grupy wskazanej przez `contract.failOnAlarm.group` kończy próbę komunikatem z danych zlecenia. W Kamertonie otwarcie sali wymaga pokonania straży galerii. Pacjent musi dotrzeć z Kurierem do galerii i wyjścia. Na Kamiennej wejście na stację uruchamia trzyminutowy zegar. Świt przywraca początek trasy i pełny limit.

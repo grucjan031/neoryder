@@ -103,6 +103,8 @@ export function createStarterMetaState(
 ): MetaState {
   return {
     xp: starter.xp,
+    speedrun: {},
+    weekly: { lastClaimedWeek: null },
     allies: {},
     data: starter.data,
     cores: starter.cores,
@@ -115,6 +117,8 @@ export function createStarterMetaState(
       blade: starter.loadout.blade,
       weapons: [...starter.loadout.weapons],
       powers: [...starter.loadout.powers],
+      bladeSkin: '',
+      weaponNeon: '',
       skins: { ...starter.loadout.skins },
       modules: structuredClone(starter.loadout.modules),
     },
@@ -122,6 +126,7 @@ export function createStarterMetaState(
     stats: { runs: 0, victories: 0, deaths: 0, kills: 0, bestVictoryS: null },
     lastRuns: [],
     appliedRunIds: [],
+    sideMissions: { accepted: [], completed: [] },
     campaign: { completed: [], pendingDebrief: null },
     achievements: { unlocked: [], counters: {} },
   };

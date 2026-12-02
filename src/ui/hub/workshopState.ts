@@ -66,6 +66,11 @@ export const workshopText = z
       invalid: z.string(),
       empty: z.string(),
     }),
+    cosmetics: z.object({
+      blade: z.string(),
+      neon: z.string(),
+      outfit: z.string(),
+    }),
     skins: z.object({
       title: z.string(),
       factory: z.string(),

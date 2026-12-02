@@ -1,0 +1,11 @@
+{
+  "id": "nocny-konwoj",
+  "name": "Nocny konwój",
+  "ally": "szron",
+  "torso": "hoodie",
+  "parts": ["head_hood", "role_szron"],
+  "outerColor": "#1f2328",
+  "pantsColor": "#15181c",
+  "accentColor": "#4fb3ff",
+  "achievement": "wspolny-front"
+}

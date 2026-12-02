@@ -508,5 +508,89 @@
       "cores": 1,
       "unlocks": ["skin:mistrz-crossbow"]
     }
+  },
+  {
+    "id": "sto-parowan",
+    "title": "Sto parowań",
+    "description": "Sparuj 100 ataków.",
+    "hint": "Unieś ostrze tuż przed trafieniem pocisku lub ciosu.",
+    "category": "walka",
+    "kind": "counter",
+    "counter": "parry_success",
+    "target": 100,
+    "icon": "mirror",
+    "reward": {}
+  },
+  {
+    "id": "pierwsza-warta",
+    "title": "Pierwsza warta",
+    "description": "Wykonaj 10 egzekucji.",
+    "hint": "Ogłusz wroga i użyj egzekucji, gdy pojawi się znacznik.",
+    "category": "walka",
+    "kind": "counter",
+    "counter": "execute_performed",
+    "target": 10,
+    "icon": "execute",
+    "reward": {}
+  },
+  {
+    "id": "linia-ognia",
+    "title": "Linia ognia",
+    "description": "Pokonaj 75 wrogów bronią palną.",
+    "hint": "Zadaj kończące trafienie dowolną bronią palną.",
+    "category": "walka",
+    "kind": "counter",
+    "counter": "kills_gun",
+    "target": 75,
+    "icon": "gun",
+    "reward": {}
+  },
+  {
+    "id": "szybki-krok",
+    "title": "Szybki krok",
+    "description": "Wykonaj 50 doskoków.",
+    "hint": "Wykonuj doskoki w kolejnych runach.",
+    "category": "walka",
+    "kind": "counter",
+    "counter": "dash_used",
+    "target": 50,
+    "icon": "dash",
+    "reward": {}
+  },
+  {
+    "id": "zgrana-sekcja",
+    "title": "Zgrana sekcja",
+    "description": "Użyj 10 umiejętności sojuszników.",
+    "hint": "Zabierz na run sojusznika z odblokowaną umiejętnością.",
+    "category": "walka",
+    "kind": "counter",
+    "counter": "ally_abilities",
+    "target": 10,
+    "icon": "triad",
+    "reward": {}
+  },
+  {
+    "id": "wspolny-front",
+    "title": "Wspólny front",
+    "description": "Sojusznicy pokonują 50 wrogów.",
+    "hint": "Pozwól członkom drużyny zadawać kończące trafienia.",
+    "category": "walka",
+    "kind": "counter",
+    "counter": "ally_kills",
+    "target": 50,
+    "icon": "flag",
+    "reward": {}
+  },
+  {
+    "id": "zloty-kurier",
+    "title": "Złoty kurier",
+    "category": "misje",
+    "kind": "counter",
+    "counter": "speedrun_gold",
+    "target": 5,
+    "description": "Zdobądź złoto w pięciu różnych misjach.",
+    "hint": "Powtórz ukończone misje w trybie Na czas.",
+    "icon": "trophy",
+    "reward": {}
   }
 ]

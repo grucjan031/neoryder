@@ -29,6 +29,8 @@ import type { AllyPose } from '../allies/squad';
 import type { Tuning } from '../core/tuning';
 import { loadEnemyModel } from '../enemies/enemyView';
 import { inOutfit, loadBody, loadClips } from '../scenes/hubNpcs';
+import { allyOutfits } from '../progression/cosmetics';
+import { readCosmeticSelection } from '../progression/cosmeticSave';
 import { getMaterial, gradientMap } from './materials';
 import { loadWeaponScene } from './weaponModelLoader';
 
@@ -78,10 +80,13 @@ export class AllyView {
   private timeS = 0;
   private disposed = false;
 
+  private look: AllyDefinition['look'];
+
   constructor(
     private readonly tuning: Tuning,
     private readonly definition: AllyDefinition,
   ) {
+    this.look = definition.look;
     const t = tuning.allies;
     this.root.name = `ally:${definition.id}`;
     this.root.add(this.body);
@@ -148,14 +153,19 @@ export class AllyView {
 
   /** Podmienia kapsułę na postać z bronią; przy błędzie wczytania zostaje kapsuła. */
   async load(): Promise<void> {
-    const [template, clips, combat, weapon] = await Promise.all([
+    const [selection, template, clips, combat, weapon] = await Promise.all([
+      readCosmeticSelection(),
       loadBody(),
       loadClips(),
       loadEnemyModel(COMBAT_MODEL),
       loadWeaponScene(this.definition.weapon.model).catch(() => null),
     ]);
     if (this.disposed || !template) return;
-    const look = this.definition.look;
+    const outfit = allyOutfits.get(
+      selection?.allies[this.definition.id]?.outfit ?? '',
+    );
+    if (outfit?.ally === this.definition.id) this.look = outfit;
+    const look = this.look;
     const parts = [...BASE_PARTS, ...TORSO_PARTS[look.torso], ...look.parts];
     const instance = clone(template);
     const unused: Object3D[] = [];
@@ -310,7 +320,7 @@ export class AllyView {
   /** Materiał tkaniny po nazwie materiału z modelu; kolory stroju z danych sojusznika. */
   private cloth(name: string, accent: boolean): Material {
     const hub = this.tuning.hub;
-    const look = this.definition.look;
+    const look = this.look;
     const color = accent
       ? look.accentColor
       : name === 'mat_npc_pants'

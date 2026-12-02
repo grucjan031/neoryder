@@ -31,7 +31,10 @@ export const ACHIEVEMENT_COUNTERS = [
   'kills_arcCaster',
   'kills_clusterLauncher',
   'kills_crossbow',
+  'ally_abilities',
+  'ally_kills',
   'runs_ended',
+  'speedrun_gold',
   'victories',
 ] as const;
 export type AchievementCounter = (typeof ACHIEVEMENT_COUNTERS)[number];

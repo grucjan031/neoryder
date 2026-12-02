@@ -209,7 +209,33 @@ it('zachowuje dialogi scenariusza i oba warunki premii', () => {
   ]).toEqual(expected);
 });
 
-async function missionFixture() {
+it('M12 powtarza 1800 kroków z 30 zgodnymi sumami', async () => {
+  async function simulate() {
+    const { create, context } = await missionFixture(false);
+    const scene = create();
+    const checks: number[] = [];
+    try {
+      await scene.init(context, new Scene());
+      for (let i = 1; i <= 1800; i++) {
+        scene.step(SIM_DT, {
+          held: new Set(i % 240 < 120 ? ['moveForward'] : ['moveRight']),
+          pressed: new Set(i % 300 === 1 ? ['jump'] : []),
+          released: new Set(),
+          lookDelta: { x: i % 40 === 0 ? 4 : 0, y: 0 },
+        });
+        if (i % 60 === 0) checks.push(scene.query('replayChecksum') as number);
+      }
+    } finally {
+      scene.dispose();
+    }
+    return checks;
+  }
+  const first = await simulate();
+  expect(first).toHaveLength(30);
+  expect(new Set(first).size).toBeGreaterThan(1);
+  expect(await simulate()).toEqual(first);
+}, 60000);
+async function missionFixture(peaceful = true) {
   const store = createMemorySaveStore(),
     meta = createStarterMetaState();
   meta.campaign.completed = [...mission.requires];
@@ -226,7 +252,7 @@ async function missionFixture() {
   const create = (resume = false) =>
     new MissionScene({
       store,
-      peaceful: true,
+      peaceful,
       loadModels: false,
       navigate() {},
       params: new URLSearchParams(

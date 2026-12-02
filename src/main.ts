@@ -1,3 +1,4 @@
+import { openReplay, replayHeader, ReplaySession } from './ui/replaySession';
 import StatsPanel from 'stats.js';
 import { EventBus } from './core/events';
 import { Rng } from './core/rng';
@@ -25,15 +26,17 @@ import { AudioSystem } from './audio/audioSystem';
 import { loadSfx } from './audio/sfxSchema';
 import { MusicSystem } from './audio/music';
 import { MusicDirector } from './audio/musicDirector';
-import { loadMusic } from './audio/musicSchema';
+import { ALL_MUSIC_LOOPS, loadMusic } from './audio/musicSchema';
 import type { MusicState } from './audio/musicSchema';
 import sfxData from './data/audio/sfx.json';
 import musicData from './data/audio/music.json';
+import uiText from './data/ui/ui.pl.json';
 import {
   createIndexedDbSaveStore,
   loadSettings,
   saveSettings,
 } from './core/save';
+import { currentWeek, validWeek, weeklyChallenge } from './world/weekly';
 import { freeplayUnlocked } from './core/endlessSave';
 import { setDifficultyOverride } from './world/difficulty';
 import { applyQuality } from './render/quality';
@@ -54,9 +57,12 @@ import { applyUiSettings } from './ui/theme/applySettings';
 import { uiSounds } from './audio/uiSounds';
 import {
   isNavigationButton,
+  bindKeyboardNavigation,
   PadNavigation,
   padScope,
 } from './ui/padNavigation';
+import { SoundCaptions } from './ui/soundCaptions';
+import { threatPosition } from './ui/threatIndicator';
 import './ui/styles.css';
 import './ui/pointerLockHint.css';
 
@@ -77,7 +83,13 @@ async function main(): Promise<void> {
   if (!app) throw new Error('Brak elementu aplikacji.');
   const bus = new EventBus();
   const glyphsOff = bindInputGlyphs(bus);
+  const unbindKeyboard = bindKeyboardNavigation(document);
   const navigation = new PadNavigation();
+  const archiveStore = createIndexedDbSaveStore();
+  const playback = await openReplay(
+    new URLSearchParams(location.search),
+    archiveStore.replays!,
+  );
   const params = new URLSearchParams(location.search);
   setDifficultyOverride(params.get('difficulty'));
   // Decyzja właściciela 18.11: nowy gracz startuje na Trudnym (Normalny ≈ dawna gra).
@@ -104,7 +116,8 @@ async function main(): Promise<void> {
     requested,
     getLiteFx() ? 1 : readSplashAct(),
   );
-  const debug = import.meta.env.DEV || params.get('debug') === '1';
+  const debug =
+    !!playback || import.meta.env.DEV || params.get('debug') === '1';
   if (requested === null) {
     const input = new Input(app, undefined, {
       bus,
@@ -119,6 +132,7 @@ async function main(): Promise<void> {
       );
     });
     const disposePad = (): void => {
+      unbindKeyboard();
       stopPolling();
       input.dispose();
       glyphsOff();
@@ -150,7 +164,7 @@ async function main(): Promise<void> {
     }
     return;
   }
-  if (requested === 'freeplay' && !debug) {
+  if ((requested === 'freeplay' || requested === 'weekly') && !debug) {
     const saved = await createIndexedDbSaveStore().loadMeta();
     if (!freeplayUnlocked(saved?.meta.campaign.completed ?? [])) {
       params.set('scene', 'hub');
@@ -183,12 +197,15 @@ async function main(): Promise<void> {
   ]);
   bootSplash?.setProgress(0.35);
   const seed =
-    params.get('seed') ??
-    (sceneId === 'arena-mutators'
-      ? new Date().toISOString().slice(0, 10)
-      : Array.from(crypto.getRandomValues(new Uint32Array(4)), (value) =>
-          value.toString(16),
-        ).join('-'));
+    playback?.header.seed ??
+    (sceneId === 'weekly'
+      ? weeklyChallenge(currentWeek(debug)).key
+      : (params.get('seed') ??
+        (sceneId === 'arena-mutators'
+          ? new Date().toISOString().slice(0, 10)
+          : Array.from(crypto.getRandomValues(new Uint32Array(4)), (value) =>
+              value.toString(16),
+            ).join('-'))));
   const renderer = new WebGLRenderer({ antialias: !getLiteFx() });
   renderer.setPixelRatio(
     getLiteFx() ? LITE_PIXEL_RATIO : window.devicePixelRatio,
@@ -218,12 +235,24 @@ async function main(): Promise<void> {
   );
   camera.position.set(8, 6, 10);
   camera.lookAt(0, 2, 0);
+  const header =
+    playback?.header ??
+    (await replayHeader(archiveStore, sceneId, seed, params));
   const scene = createScene();
+  const replay = new ReplaySession(
+    header,
+    playback,
+    archiveStore.replays!,
+    bus,
+    (name) => scene.query?.(name),
+  );
   const settings = loadSettings();
   tuning.camera.fov = settings.fov;
   const input = new Input(renderer.domElement, () => settings.bindings, {
     bus,
     settings: () => settings.gamepad,
+    accessibility: () => settings.accessibility,
+    keyboardActions: !playback,
   });
   const rumble = new Rumble(
     bus,
@@ -238,6 +267,7 @@ async function main(): Promise<void> {
   const loop = new GameLoop(
     {
       beforeFrame: (frameDt) => {
+        if (replay.playback) return;
         let scope: HTMLElement | undefined;
         input.update(frameDt, () => {
           scope = padScope();
@@ -264,18 +294,25 @@ async function main(): Promise<void> {
       step: (dt) => {
         profiler?.begin('step');
         try {
-          scene.step(dt, input.snapshot());
+          replay.advance(
+            dt,
+            feel.playerDt(dt),
+            () => input.snapshot(),
+            (stepDt, snapshot) => scene.step(stepDt, snapshot),
+          );
         } finally {
           profiler?.end();
         }
       },
       render: (alpha, frameDt) => {
+        replay.render();
         syncAudioPause();
         stats?.begin();
         if (camera.fov !== tuning.camera.fov) {
           camera.fov = tuning.camera.fov;
           camera.updateProjectionMatrix();
         }
+        soundCaptions.render();
         feel.update(frameDt);
         profiler?.begin('sceneRender');
         try {
@@ -298,6 +335,12 @@ async function main(): Promise<void> {
     getLiteFx() ? { maxStepsPerFrame: LITE_MAX_STEPS_PER_FRAME } : {},
   );
   // Dźwięk przed sceną: musi usłyszeć entity_spawned gracza z init() sceny.
+  const soundCaptions = new SoundCaptions(
+    bus,
+    () => settings.accessibility.soundCaptions,
+    (id) => threatPosition(bus, id),
+    () => ({ position: camera.position, yaw: camera.rotation.y }),
+  );
   let audioContext: AudioContext | null = null;
   const audio = new AudioSystem(bus, loadSfx(sfxData), {
     createContext: () => {
@@ -308,6 +351,7 @@ async function main(): Promise<void> {
     tuning,
     masterVolume: () => settings.masterVolume,
     sfxVolume: () => settings.sfxVolume,
+    onCue: (sound, point, actor) => soundCaptions.show(sound, point, actor),
     listener: () => ({ position: camera.position, yaw: camera.rotation.y }),
   });
   let audioPaused = false;
@@ -346,6 +390,7 @@ async function main(): Promise<void> {
     director = new MusicDirector(bus, {
       now: musicClock,
       onState: (state) => music.setState(state),
+      onDuck: (active) => music.setRadioActive(active),
     });
   const ctx: GameContext = {
     // Wywoływane w geście użytkownika (np. „Jeszcze raz”): zdejmuje pauzę i przechwytuje mysz.
@@ -353,10 +398,13 @@ async function main(): Promise<void> {
     input,
     bus,
     audio,
+    replayChoices: replay.choices,
+    attemptStartedAt: header.startedAt,
+    replayWeek: sceneId === 'weekly' ? seed.replace(/^weekly:/, '') : undefined,
     rng: new Rng(seed),
     loop,
     tuning,
-    debug,
+    debug: playback?.header.debug ?? debug,
     camera,
     commands,
   };
@@ -402,19 +450,36 @@ async function main(): Promise<void> {
     if (device === 'keyboardMouse' && !input.pointerLocked)
       setInputHint(hint, keyboardHint, padHint);
   });
-  app.append(hint);
+  if (!playback) app.append(hint);
   const ownsInterface = (): boolean =>
     document.querySelector(
-      '.run-screen:not([hidden]), .hub-screen:not([hidden]), .build-select:not([hidden]), .hud__death:not([hidden]), [data-mission-summary][open], [data-mission-debrief][open]',
+      '.run-screen:not([hidden]), .hub-screen:not([hidden]), .build-select:not([hidden]), .hud__death:not([hidden]), [data-mission-summary][open], [data-speedrun-summary][open], [data-mission-debrief][open]',
     ) !== null;
   const canReturnToHub = (): boolean =>
     scene.id === 'mission' ||
     scene.id === 'range' ||
     scene.id === 'endless' ||
     scene.id === 'freeplay' ||
+    scene.id === 'weekly' ||
     (scene.id === 'run' &&
       (scene.query?.('runState') as RunState | undefined)?.loadoutId ===
         'custom');
+  const returnToHub = (): void => {
+    const query = new URLSearchParams({ scene: 'hub' });
+    if (params.get('debug') === '1') query.set('debug', '1');
+    preserveLiteFx(params, query);
+    location.assign(`/?${query}`);
+  };
+  const buildBar = document.querySelector('.build-select__bar');
+  if (buildBar && canReturnToHub()) {
+    const back = document.createElement('button');
+    back.type = 'button';
+    back.className = 'ui-button ui-interactive';
+    back.textContent = uiText.leave.hub.confirm;
+    back.dataset.padBack = '';
+    back.addEventListener('click', returnToHub);
+    buildBar.append(back);
+  }
   const settingsScreen = new SettingsScreen(
     settings,
     () => {
@@ -436,6 +501,7 @@ async function main(): Promise<void> {
     () => pauseMenu.show(canReturnToHub()),
   );
   const pauseMenu = new PauseMenu({
+    replay: debug ? (args) => replay.command(args) : undefined,
     infoProvider: () => ({
       seed: (scene.query?.('runState') as RunState | undefined)?.seed ?? seed,
       scene: scene.id,
@@ -445,12 +511,7 @@ async function main(): Promise<void> {
       pauseMenu.hide();
       settingsScreen.show();
     },
-    hub: () => {
-      const query = new URLSearchParams({ scene: 'hub' });
-      if (params.get('debug') === '1') query.set('debug', '1');
-      preserveLiteFx(params, query);
-      location.assign(`/?${query}`);
-    },
+    hub: returnToHub,
     // TODO: powrót do listy „Testy map” (tymczasowe, do usunięcia po audycie map).
     menu: () => location.assign(scene.id === 'map-walk' ? '/?maps=1' : '/'),
   });
@@ -458,7 +519,12 @@ async function main(): Promise<void> {
     loop.paused = true;
     syncAudioPause();
     input.clear();
-    if (ownsInterface() || settingsScreen.visible || pauseMenu.visible) return;
+    if (
+      (!replay.playback && ownsInterface()) ||
+      settingsScreen.visible ||
+      pauseMenu.visible
+    )
+      return;
     pauseMenu.show(canReturnToHub());
     if (input.pointerLocked) document.exitPointerLock();
   };
@@ -470,7 +536,8 @@ async function main(): Promise<void> {
       (!event.isTrusted && input.activeDevice.device === 'gamepad') ||
       settingsScreen.visible ||
       pauseMenu.visible ||
-      ownsInterface()
+      (!replay.playback && ownsInterface()) ||
+      padScope()?.matches('.hub-map, .sector-map, .mission-dialogue-player')
     )
       return;
     if (document.querySelector('.debug-console:not([hidden])')) return;
@@ -485,7 +552,7 @@ async function main(): Promise<void> {
     loop.paused = false;
     syncAudioPause();
     unlockAudio();
-    input.requestPointerLock();
+    if (!replay.playback) input.requestPointerLock();
     if (input.activeDevice.device === 'keyboardMouse')
       setInputHint(
         hint,
@@ -497,12 +564,24 @@ async function main(): Promise<void> {
   };
   renderer.domElement.addEventListener('click', resume);
   const feel = new FeelSystem(bus, loop, tuning);
-  ctx.feel = feel;
-  const gui = debug ? createTuningGui() : undefined;
+  ctx.feel = playback
+    ? {
+        playerDt: (dt) => replay.playerDt ?? dt,
+        get focusActive() {
+          return feel.focusActive;
+        },
+      }
+    : feel;
+  const gui = debug && !playback ? createTuningGui() : undefined;
   if (stats) document.body.append(stats.dom);
   const builtinOff = [
     commands.register('core', 'core <blade|power> <id|none>', (args) =>
       cores.command(args),
+    ),
+    commands.register(
+      'replay',
+      'replay record|stop|export|load|play|speed',
+      (args) => replay.command(args),
     ),
     commands.register('help', 'help', () => commands.help()),
     commands.register('seed', 'seed', () => seed),
@@ -524,16 +603,16 @@ async function main(): Promise<void> {
     ),
     commands.register(
       'music',
-      'music <calm|combat|boss|off|auto> — wymuś muzykę',
+      'music <pętla|off|auto> — wymuś muzykę',
       (args) => {
         const mode = args[0];
         if (!music || !director)
           return 'Muzyka wyłączona (fx=lite / webdriver).';
         if (
           args.length !== 1 ||
-          !['calm', 'combat', 'boss', 'off', 'auto'].includes(mode ?? '')
+          ![...ALL_MUSIC_LOOPS, 'off', 'auto'].includes(mode ?? '')
         )
-          return 'Użycie: music <calm|combat|boss|off|auto>';
+          return 'Użycie: music <pętla|off|auto>';
         director.setOverride(mode === 'auto' ? null : (mode as MusicState));
         return `Muzyka: ${mode} (gra: ${music.playing ?? 'cisza'})`;
       },
@@ -571,7 +650,31 @@ async function main(): Promise<void> {
         return 'Start misji.';
       }),
     );
-  const command = (line: string): string => commands.execute(line);
+  if (debug)
+    builtinOff.push(
+      commands.register('speedrun', 'speedrun <missionId>', ([id]) => {
+        if (!missionCatalog.get(id ?? '')?.level) return 'Nieznana misja.';
+        const target = new URLSearchParams({
+          scene: 'mission',
+          mission: id!,
+          speedrun: '1',
+          debug: '1',
+        });
+        preserveLiteFx(params, target);
+        location.assign('?' + target);
+        return 'Start próby.';
+      }),
+      commands.register('weekly week', 'weekly week <YYYY-Www>', ([week]) => {
+        if (!week || !validWeek(week)) return 'Niepoprawny tydzień ISO.';
+        sessionStorage.setItem('weeklyWeek', week);
+        location.reload();
+        return week;
+      }),
+    );
+  const command = (line: string): string =>
+    replay.playback && !/^replay(?:\s|$)/i.test(line.trim())
+      ? 'Podczas odtwarzania dostępne są polecenia replay.'
+      : commands.execute(line);
   if (profiler) {
     builtinOff.push(
       commands.register(
@@ -592,24 +695,28 @@ async function main(): Promise<void> {
       tick: () => loop.tick,
       sceneId: () => scene.id,
       query: (name: string) =>
-        name === 'cores'
-          ? cores.selection
-          : name === 'frameProfile'
-            ? profiler?.averages
-            : name === 'renderInfo'
-              ? renderInfo?.snapshot
-              : name === 'audioState'
-                ? audio.state
-                : name === 'lastSound'
-                  ? audio.lastSound
-                  : name === 'music'
-                    ? {
-                        state: director?.state,
-                        playing: music?.playing ?? null,
-                      }
-                    : name === 'recentSounds'
-                      ? [...audio.recentSounds]
-                      : scene.query?.(name),
+        name === 'replay'
+          ? replay.status()
+          : name === 'weekly'
+            ? (scene.query?.('weekly') ?? weeklyChallenge(currentWeek(debug)))
+            : name === 'cores'
+              ? cores.selection
+              : name === 'frameProfile'
+                ? profiler?.averages
+                : name === 'renderInfo'
+                  ? renderInfo?.snapshot
+                  : name === 'audioState'
+                    ? audio.state
+                    : name === 'lastSound'
+                      ? audio.lastSound
+                      : name === 'music'
+                        ? {
+                            state: director?.state,
+                            playing: music?.playing ?? null,
+                          }
+                        : name === 'recentSounds'
+                          ? [...audio.recentSounds]
+                          : scene.query?.(name),
       command,
     });
   }
@@ -623,6 +730,7 @@ async function main(): Promise<void> {
     if (disposed) return;
     disposed = true;
     loop.stop();
+    replay.dispose();
     profiler?.dispose();
     focusOff();
     window.removeEventListener('keydown', pauseKey, true);
@@ -631,6 +739,8 @@ async function main(): Promise<void> {
     feel.dispose();
     director?.dispose();
     music?.dispose();
+    unbindKeyboard();
+    soundCaptions.dispose();
     audio.dispose();
     for (const event of unlockEvents)
       window.removeEventListener(event, unlockAudio);

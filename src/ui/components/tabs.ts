@@ -41,7 +41,10 @@ export function createTabs(options: {
   }
   const buttons = new Map<string, HTMLButtonElement>();
   let selected = options.tabs[0]?.id ?? '';
-  const order = options.tabs.map((tab) => tab.id);
+  const available = () =>
+    [...buttons]
+      .filter(([, button]) => !button.hidden && !button.disabled)
+      .map(([id]) => id);
 
   const api: UiTabs = {
     root,
@@ -61,6 +64,7 @@ export function createTabs(options: {
       if (focus) buttons.get(id)?.focus();
     },
     cycle(direction) {
+      const order = available();
       const index = order.indexOf(selected);
       const next = order[(index + direction + order.length) % order.length];
       if (next && next !== selected) {
@@ -87,6 +91,7 @@ export function createTabs(options: {
   list.addEventListener('keydown', (event) => {
     if (![prevKey, nextKey, 'Home', 'End'].includes(event.key)) return;
     event.preventDefault();
+    const order = available();
     const index = order.indexOf(selected);
     const next =
       event.key === 'Home'

@@ -7,7 +7,11 @@
       "host": "wolan",
       "npc": {
         "id": "ida",
-        "position": { "x": 13, "y": 0.64, "z": 20 },
+        "position": {
+          "x": 13,
+          "y": 0.64,
+          "z": 20
+        },
         "rotationDeg": 0,
         "accent": "violet",
         "look": {
@@ -31,7 +35,10 @@
       "host": "wolan",
       "npc": {
         "id": "ida",
-        "position": { "x": -8.8, "z": 21.8 },
+        "position": {
+          "x": -8.8,
+          "z": 21.8
+        },
         "rotationDeg": 270,
         "accent": "violet",
         "look": {
@@ -41,7 +48,14 @@
           "prop": "none"
         },
         "animation": "Sitting_Idle_Loop",
-        "seat": { "heightM": 0.68, "offset": { "x": 0, "y": -0.48, "z": 0.33 } }
+        "seat": {
+          "heightM": 0.68,
+          "offset": {
+            "x": 0,
+            "y": -0.48,
+            "z": 0.33
+          }
+        }
       },
       "text": {
         "id": "ida",
@@ -58,10 +72,17 @@
       "host": "mira",
       "npc": {
         "id": "tymon",
-        "position": { "x": -22.8, "z": -14.4 },
+        "position": {
+          "x": -22.8,
+          "z": -14.4
+        },
         "rotationDeg": 0,
         "accent": "blue",
-        "look": { "shade": 4, "torso": "jacket", "headwear": "none" },
+        "look": {
+          "shade": 4,
+          "torso": "jacket",
+          "headwear": "none"
+        },
         "animation": "Idle_Loop"
       },
       "text": {
@@ -79,7 +100,11 @@
       "host": "wolan",
       "npc": {
         "id": "ocalala",
-        "position": { "x": 16.5, "y": 5.5, "z": -11.8 },
+        "position": {
+          "x": 16.5,
+          "y": 5.5,
+          "z": -11.8
+        },
         "rotationDeg": 10,
         "accent": "green",
         "look": {
@@ -102,18 +127,30 @@
       "host": "wolan",
       "npc": {
         "id": "ida",
-        "position": { "x": 8.5, "y": 0, "z": -7 },
+        "position": {
+          "x": 8.5,
+          "y": 0,
+          "z": -7
+        },
         "rotationDeg": 20,
         "animation": "Sitting_Idle_Loop",
         "accent": "violet",
         "seat": {
           "heightM": 0.45,
-          "offset": { "x": 0, "y": -0.48, "z": 0.33 }
+          "offset": {
+            "x": 0,
+            "y": -0.48,
+            "z": 0.33
+          }
         },
         "campaignPositions": [
           {
             "after": "m20-cisza",
-            "position": { "x": -11.25, "y": 0, "z": 22.95 },
+            "position": {
+              "x": -11.25,
+              "y": 0,
+              "z": 22.95
+            },
             "rotationDeg": 139
           }
         ],
@@ -144,14 +181,26 @@
       "host": "mira",
       "npc": {
         "id": "tymon",
-        "position": { "x": -12.7, "y": 0, "z": -5.525 },
+        "position": {
+          "x": -12.7,
+          "y": 0,
+          "z": -5.525
+        },
         "rotationDeg": 16,
         "animation": "Sitting_Idle_Loop",
         "accent": "blue",
-        "look": { "shade": 4, "torso": "jacket", "headwear": "none" },
+        "look": {
+          "shade": 4,
+          "torso": "jacket",
+          "headwear": "none"
+        },
         "seat": {
           "heightM": 0.45,
-          "offset": { "x": -0.002812, "y": -0.48, "z": 0.333626 }
+          "offset": {
+            "x": -0.002812,
+            "y": -0.48,
+            "z": 0.333626
+          }
         }
       },
       "text": {
@@ -219,6 +268,9 @@
           "m06-odlewnia": [
             "Pancerz wspomagany, tarcza, uderzenie z góry. Dwa miesiące roboty dla całej brygady, a tu jedna noc. Daj emiter, należy mu się przegląd.",
             "Szron stoi przy tablicy od powrotu. Nie zagaduj. Przynieś mu herbatę, więcej zdziałasz niż słowami."
+          ],
+          "z03-karta-tymona": [
+            "Mam jego podpis przy imieniu. Tym razem na właściwej stronie."
           ]
         }
       },
@@ -269,6 +321,12 @@
           "lines": [
             "Przez te drzwi słyszę, kiedy brat przestaje chodzić. Wtedy najtrudniej mi tu wysiedzieć."
           ]
+        },
+        {
+          "after": "z03-karta-tymona",
+          "lines": [
+            "Mam jego podpis przy imieniu. Tym razem na właściwej stronie."
+          ]
         }
       ]
     },
@@ -311,6 +369,9 @@
           "m06-odlewnia": [
             "Akord, kamerton. Te słowa w kontraktach... Nie. Muszę zobaczyć listę przekazanych, zanim cokolwiek powiem.",
             "Setki osób w sześć lat. Proszę, żeby Bajt pokazał mi tę listę jako pierwszej. Zanim zrobi to ktoś inny."
+          ],
+          "z05-bez-numeru": [
+            "Buty stoją pod łóżkiem. Pierwszą noc przespał bez budzenia."
           ]
         }
       },
@@ -350,6 +411,12 @@
           "after": "m13-kamerton",
           "lines": [
             "Na antresoli ktoś poprosił, żeby obrócić pryczę. Chciał rano widzieć schody. Pierwsze życzenie od lat i mogłam je spełnić."
+          ]
+        },
+        {
+          "after": "z05-bez-numeru",
+          "lines": [
+            "Buty stoją pod łóżkiem. Pierwszą noc przespał bez budzenia."
           ]
         }
       ]
@@ -473,6 +540,9 @@
           "m06-odlewnia": [
             "Serwer Brandta jest u mnie. Sześć lat kontraktów z Helixą, setki nazwisk na liście „przekazanych”. Czytam pierwszą setkę i muszę wyjść z pokoju.",
             "Jest jeszcze folder „Palacz”. Zaszyfrowany tak, że szkoda gadać. Łamię go dalej, ale nic nie obiecuję."
+          ],
+          "z04-druga-kopia": [
+            "Kartka z numerami leży u Wolan. A dysk? W pudełku. Bez sieci."
           ]
         }
       },
@@ -530,6 +600,12 @@
           "after": "m10-archiwum",
           "lines": [
             "Drugą kopię K-0 trzymam bez kabla. Tym razem do skasowania nazwiska trzeba by przyjść do mnie osobiście."
+          ]
+        },
+        {
+          "after": "z04-druga-kopia",
+          "lines": [
+            "Kartka z numerami leży u Wolan. A dysk? W pudełku. Bez sieci."
           ]
         }
       ]
@@ -657,8 +733,21 @@
           "lines": [
             "Puściłam ludziom oryginał. Oddzwoniła jedna kobieta. Pytała, czemu wycięłam komentarz Orbisu."
           ]
+        },
+        {
+          "after": "z06-przed-switem",
+          "lines": [
+            "Zostawiłam magnetofon przy lampie. Na pudełku jest jego pismo."
+          ]
         }
-      ]
+      ],
+      "reactions": {
+        "afterMission": {
+          "z06-przed-switem": [
+            "Zostawiłam magnetofon przy lampie. Na pudełku jest jego pismo."
+          ]
+        }
+      }
     },
     {
       "id": "zofia",
@@ -716,6 +805,9 @@
           "m01-maszty": [
             "Przy trzecim wybuchu stanęła pompa w dolnym szybie, na minutę. Ruszyła. Nie dziękuj, kopnęłam ją.",
             "Światło mrugnęło trzy razy, jak maszty szły w powietrze. Wiedziałam, że to Niecka, nie ja."
+          ],
+          "z01-lewy-prad": [
+            "Słyszysz obie pompy? Wczoraj o tej porze jedną musiałam już wyłączać."
           ]
         }
       },
@@ -724,6 +816,12 @@
           "after": "m12-sluza",
           "lines": [
             "Osiemnaście sekund zapasu przy śluzie. Dopisałam to na planie. Jak się komuś pomylą rury, niech spojrzy na zegarek."
+          ]
+        },
+        {
+          "after": "z01-lewy-prad",
+          "lines": [
+            "Słyszysz obie pompy? Wczoraj o tej porze jedną musiałam już wyłączać."
           ]
         }
       ]
@@ -777,7 +875,12 @@
         "death": [
           "Wyglądasz, jakbyś próbował zatrzymać pociąg własną klatką, Kurierze. Zofia nie pozwala ci jeszcze pić bimbru, więc masz tu przynajmniej czystą wodę.",
           "Po takim zderzeniu z asfaltem nawet mój bimber wydałby ci się łagodny. Dobrze, że nasi wyciągnęli cię w porę — następny kieliszek wypijemy po wygranej."
-        ]
+        ],
+        "afterMission": {
+          "z02-nocny-przemial": [
+            "Spróbuj piętki. Pierwsza mąka od miesiąca, której nie musiałem przesiewać dwa razy."
+          ]
+        }
       },
       "campaignLines": [
         {
@@ -790,6 +893,12 @@
           "after": "m14-palacz",
           "lines": [
             "Miałem zanieść Tomaszowi herbatę za bar. Stoi tu zimna. Nie wiem, co miałbym mu powiedzieć przez drzwi."
+          ]
+        },
+        {
+          "after": "z02-nocny-przemial",
+          "lines": [
+            "Spróbuj piętki. Pierwsza mąka od miesiąca, której nie musiałem przesiewać dwa razy."
           ]
         }
       ]
@@ -1257,8 +1366,14 @@
           "npc": "mira",
           "text": "Postawiłam mu wodę. Chciałam podtrzymać kubek, kazał mi puścić."
         },
-        { "npc": "Szron (radio)", "text": "I co?" },
-        { "npc": "mira", "text": "Wypił sam. Potem podyktował kody." },
+        {
+          "npc": "Szron (radio)",
+          "text": "I co?"
+        },
+        {
+          "npc": "mira",
+          "text": "Wypił sam. Potem podyktował kody."
+        },
         {
           "npc": "Nadia (radio)",
           "text": "Sprawdzę mijanki wind, póki pamiętam starą trasę."
@@ -1275,7 +1390,10 @@
           "npc": "Nadia (radio)",
           "text": "Na targu ciemno, a ludzie stoją w równych odstępach. Nikt nie szuka latarki."
         },
-        { "npc": "mira", "text": "W zasięgu przekaźnika jest też mój brat." },
+        {
+          "npc": "mira",
+          "text": "W zasięgu przekaźnika jest też mój brat."
+        },
         {
           "npc": "Szron (radio)",
           "text": "Prowadź nas głosem, Nadia. W takim tłumie wolę mieć wolne ręce."
@@ -1292,7 +1410,10 @@
           "npc": "Nadia (radio)",
           "text": "Trzy noce. Ten zegar na biurku musi tak świecić?"
         },
-        { "npc": "Szron (radio)", "text": "Mógłby jeszcze robić kawę." },
+        {
+          "npc": "Szron (radio)",
+          "text": "Mógłby jeszcze robić kawę."
+        },
         {
           "npc": "mira",
           "text": "Jak odłączymy jedną podstację, dwie przejmą obciążenie."
@@ -1313,7 +1434,10 @@
           "npc": "Nadia (radio)",
           "text": "Ludzie z antresoli są u moich. Mam ich policzyć jeszcze raz?"
         },
-        { "npc": "mira", "text": "Czy wśród nich był ktoś w kurtce Tymona?" },
+        {
+          "npc": "mira",
+          "text": "Czy wśród nich był ktoś w kurtce Tymona?"
+        },
         {
           "npc": "Nadia (radio)",
           "text": "Nie było. Sprawdzę następne przejście."
@@ -1362,7 +1486,10 @@
           "npc": "Nadia (radio)",
           "text": "Jaki numer? Na targu bywam codziennie."
         },
-        { "npc": "mira", "text": "Spytam, jak się obudzi." },
+        {
+          "npc": "mira",
+          "text": "Spytam, jak się obudzi."
+        },
         {
           "npc": "Szron (radio)",
           "text": "Weź też sznurówki. Rozkaz kapitana, gdyby kto pytał."
@@ -1379,7 +1506,10 @@
           "npc": "Szron (radio)",
           "text": "Przy śluzie obiecałem sobie, że nauczę się pływać."
         },
-        { "npc": "Nadia (radio)", "text": "Z plecakiem?" },
+        {
+          "npc": "Nadia (radio)",
+          "text": "Z plecakiem?"
+        },
         {
           "npc": "Szron (radio)",
           "text": "Zacznę bez. Mira, na jutro szykuj nosze, po tych rurach nikt sam nie przejdzie."
@@ -1456,7 +1586,10 @@
           "npc": "Nadia (radio)",
           "text": "Mam wolny kanał. Zawołaj, gdyby opaska puściła."
         },
-        { "npc": "mira", "text": "Zostańcie jeszcze na linii." }
+        {
+          "npc": "mira",
+          "text": "Zostańcie jeszcze na linii."
+        }
       ]
     },
     {
@@ -1469,7 +1602,10 @@
           "npc": "Nadia (radio)",
           "text": "Ostatni z bloku zszedł z windy. Trzymał guzik, żeby nie odjechała pusta."
         },
-        { "npc": "mira", "text": "Na kogo czekał?" },
+        {
+          "npc": "mira",
+          "text": "Na kogo czekał?"
+        },
         {
           "npc": "Nadia (radio)",
           "text": "Nie spytałam. Otworzę im przejście przez Nieckę."
@@ -1494,7 +1630,10 @@
           "npc": "Nadia (radio)",
           "text": "Mira, podpis w rejestrze to jeszcze nie adres."
         },
-        { "npc": "mira", "text": "Wiem. Tylko poznaję jego pismo." },
+        {
+          "npc": "mira",
+          "text": "Wiem. Tylko poznaję jego pismo."
+        },
         {
           "npc": "Szron (radio)",
           "text": "Zostaw kopię u siebie. Jak będzie adres, przyjdę osobiście."
@@ -1511,7 +1650,10 @@
           "npc": "Szron (radio)",
           "text": "Możesz już skreślić Huty. Mocniej, żeby z końca peronu było widać."
         },
-        { "npc": "mira", "text": "Złamałeś mi kredę." },
+        {
+          "npc": "mira",
+          "text": "Złamałeś mi kredę."
+        },
         {
           "npc": "Nadia (radio)",
           "text": "Zostaw kawałek. Na Bulwarze ktoś ciągle wydaje te implanty. Rano sprawdzę kolejkę."
@@ -1524,7 +1666,10 @@
       "until": "m06-odlewnia",
       "npcs": ["Nadia (radio)", "Szron (radio)", "mira"],
       "lines": [
-        { "npc": "Nadia (radio)", "text": "Karta weszła?" },
+        {
+          "npc": "Nadia (radio)",
+          "text": "Karta weszła?"
+        },
         {
           "npc": "Szron (radio)",
           "text": "Za pierwszym razem. Kciuk pamięta lepiej, niż bym chciał."
@@ -1617,7 +1762,10 @@
           "npc": "Szron (radio)",
           "text": "Na tyle, że przez tydzień chodziłem mu pod nosem."
         },
-        { "npc": "mira", "text": "Ile takich minąłeś po drodze?" },
+        {
+          "npc": "mira",
+          "text": "Ile takich minąłeś po drodze?"
+        },
         {
           "npc": "Szron (radio)",
           "text": "Rano przejdę trasę z kurierami. Tym razem popatrzymy w górę."
@@ -2394,5 +2542,8 @@
       ]
     }
   ],
-  "radioVoices": { "Szron (radio)": "mira", "Nadia (radio)": "mira" }
+  "radioVoices": {
+    "Szron (radio)": "mira",
+    "Nadia (radio)": "mira"
+  }
 }

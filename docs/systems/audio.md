@@ -264,7 +264,7 @@ przegrzania, cooldown, limit głosów, wygasanie, pitch w zakresie, panorama, od
 
 `AudioSystem.setAmbience(sources | null)` podmienia listę źródeł (kopiuje je) i niszczy dotychczasowy
 `Ambience`; grafy powstają dopiero w `AudioSystem.updateAmbience(paused)`, wołanym co klatkę przez scenę
-(obecnie tylko `HubSoundscape.render`). `setPowerLevel(0–1)` mnoży głośność źródeł zasilanych z sieci
+(w kryjówce i w misjach liniowych). `setPowerLevel(0–1)` mnoży głośność źródeł zasilanych z sieci
 (`generator`, `screens`, `jukebox`, `radio`). `updateAmbienceSource(index, position, gain)` przesuwa/
 zmienia źródło bez restartu grafów (gain przycinany do >= 0).
 
@@ -375,18 +375,16 @@ Profile pogody (`src/data/weather/*.json`, pole `ambience`) mogą zawierać źr�
 `AudioSystem.setAmbience` (pozycja początkowa 0,0,0) i co klatkę przesuwa do pozycji kamery przez
 `updateAmbienceSource` (więc słuchacz jest zawsze w środku źródła, tłumienie = 1). Parametry filtrów są w
 `tuning.audio.ambienceProfiles`, poziomy w danych pogody. Profile bez pola `ambience` nie tworzą audio
-pogody. Uwaga: grafy ambientu powstają tylko przez `updateAmbience`, które obecnie woła wyłącznie
-`HubSoundscape`. Szczegóły cyklu życia i odsłuchu: [weather.md](weather.md).
+pogody. Uwaga: grafy ambientu powstają tylko przez `updateAmbience`, które wołają scena misji i `HubSoundscape`. Szczegóły cyklu życia i odsłuchu: [weather.md](weather.md).
 
 ## Muzyka
 
-Syntezowana w locie (Web Audio, bez plików i cudzych próbek), pięć pętli w `src/data/audio/music.json`
+Syntezowana w locie (Web Audio, bez plików i cudzych próbek), partytury w `src/data/audio/music.json`
 (walidacja zod: `src/audio/musicSchema.ts`). Trzy „stany” sterowane walką: **calm** (kryjówka, mapa, poza
-walką; 74 BPM, pad + puls basu + delikatne arpeggio, bez perkusji), **combat** (126 BPM, bas ósemkowy,
+walką; 74 BPM, pad + puls basu + delikatne arpeggio, bez perkusji), **combat** (128 BPM, bas ósemkowy,
 kick/snare/hat, stabsy) i **boss** (140 BPM, 16-kowy bas, klastry z półtonami i trytonem, „alarm”) oraz dwa
 warianty spokoju wybierane szafą grającą w kryjówce: **calmRain** (62 BPM, pad trójkąt, bas sinus, „dzwonek”,
-deszczowy hat) i **calmDawn** (92 BPM, pad piła, puls trójkąt, arpeggio, cicha stopa i hat). Każda pętla
-ma 16 taktów po 4 uderzenia, 4 kroki na uderzenie.
+deszczowy hat) i **calmDawn** (92 BPM, pad piła, puls trójkąt, arpeggio, cicha stopa i hat). Pętle bazowe mają 16 taktów po 4 uderzenia, 4 kroki na uderzenie.
 
 - **Dane.** Pętla = `bpm` (40–220), `beatsPerBar` (1–8), `stepsPerBeat` (1–8),
   `bars` (8–16) i `tracks`; globalnie `fadeS` (0,2–6, obecnie 1,8 s). Ścieżka `tone` ma `wave`, `detuneCents`
@@ -394,40 +392,40 @@ ma 16 taktów po 4 uderzenia, 4 kroki na uderzenie.
   (typ, `freq`, opcjonalnie `freqEnd`/`q`) i `pan` (−1..1); ścieżki `kick`/`snare`/`hat` to perkusja. Każda
   ścieżka ma `id` (unikalne w pętli), `gain` (0–2) i `pattern`: tablica napisów, po jednym na takt, używana
   cyklicznie (jej długość musi dzielić `bars`); każdy takt ma dokładnie `beatsPerBar × stepsPerBeat` tokenów
-  rozdzielonych spacją. Token tonowy: `.` pauza, nuta `A1` (`C#3`, `Bb2`), akord `A3+C4+E4`, długość w
+  rozdzielonych spacją. Token tonowy: `.` pauza, częstotliwość (np. `1320Hz`) lub nuta `A1` (`C#3`, `Bb2`), akord `A3+C4+E4`, długość w
   krokach `*4` (domyślnie 1), głośność `@0.6` (0–1, domyślnie 1), np. `A3+C4*16@0.8`; perkusja: `.`, `x`
   (pełna siła 1), `o` (cicha 0,5). Nuta nie może wychodzić poza 4 takty od startu.
   Częstotliwość = `440 × 2^((MIDI − 69)/12)`, MIDI = `(oktawa+1)×12 + półton + (#:+1, b:−1)`.
 - **Ścieżki (wartości z `music.json`)**; wzorce (`pattern`) przenosi się razem z plikiem danych:
 
-| Pętla      | Ścieżka  | Rodzaj/fala | gain | detune | attack | release | filtr                      | pan   |
-| ---------- | -------- | ----------- | ---: | -----: | -----: | ------: | -------------------------- | ----- |
-| `calm`     | pad      | piła        | 0,34 |      9 |    1,6 |     2,2 | lowpass 650→1100 Hz, Q 0,7 | —     |
-|            | puls     | sinus       | 0,55 |      — |   0,02 |     0,5 | lowpass 160 Hz             | —     |
-|            | arpeggio | trójkąt     | 0,22 |      — |   0,01 |     0,9 | lowpass 2400 Hz, Q 0,8     | 0,3   |
-|            | szum     | hat         | 0,05 |      — |      — |       — | —                          | —     |
-| `combat`   | kick     | kick        |  0,9 |      — |      — |       — | —                          | —     |
-|            | snare    | snare       |  0,5 |      — |      — |       — | —                          | —     |
-|            | hat      | hat         | 0,22 |      — |      — |       — | —                          | —     |
-|            | bas      | piła        |  0,5 |      — |  0,005 |    0,12 | lowpass 520→240 Hz, Q 2    | —     |
-|            | pad      | piła        |  0,2 |     12 |    0,6 |     1,2 | lowpass 800 Hz, Q 0,8      | —     |
-|            | stab     | kwadrat     | 0,17 |      — |  0,004 |    0,15 | lowpass 2600→500 Hz, Q 1,5 | −0,25 |
-| `boss`     | kick     | kick        |    1 |      — |      — |       — | —                          | —     |
-|            | snare    | snare       |  0,6 |      — |      — |       — | —                          | —     |
-|            | hat      | hat         | 0,24 |      — |      — |       — | —                          | —     |
-|            | bas      | piła        |  0,5 |      6 |  0,004 |     0,1 | lowpass 420→180 Hz, Q 3    | —     |
-|            | klaster  | piła        |  0,2 |     18 |    0,5 |     1,4 | lowpass 900→1600 Hz, Q 1,2 | —     |
-|            | alarm    | kwadrat     | 0,09 |      — |   0,01 |    0,25 | bandpass 1500 Hz, Q 1,2    | 0,2   |
-|            | stab     | kwadrat     | 0,17 |      — |  0,003 |    0,12 | lowpass 3000→400 Hz, Q 2   | −0,25 |
-| `calmRain` | pad      | trójkąt     | 0,42 |      6 |    2,2 |     2,6 | lowpass 520→900 Hz, Q 0,6  | —     |
-|            | bas      | sinus       |  0,5 |      — |   0,03 |     0,8 | lowpass 140 Hz             | —     |
-|            | dzwonek  | sinus       |  0,2 |      — |  0,005 |     1,6 | lowpass 3200 Hz, Q 0,5     | −0,3  |
-|            | deszcz   | hat         | 0,03 |      — |      — |       — | —                          | —     |
-| `calmDawn` | pad      | piła        | 0,26 |     12 |    0,8 |     1,8 | lowpass 900→1800 Hz, Q 0,7 | —     |
-|            | puls     | trójkąt     | 0,55 |      — |   0,01 |     0,3 | lowpass 220 Hz             | —     |
-|            | arpeggio | trójkąt     | 0,24 |      — |   0,01 |     0,6 | lowpass 3000 Hz, Q 0,8     | 0,25  |
-|            | stopa    | kick        | 0,35 |      — |      — |       — | —                          | —     |
-|            | szum     | hat         | 0,05 |      — |      — |       — | —                          | —     |
+| Pętla      | Ścieżka  | Rodzaj/fala |   gain | detune | attack | release | filtr                      | pan   |
+| ---------- | -------- | ----------- | -----: | -----: | -----: | ------: | -------------------------- | ----- |
+| `calm`     | pad      | piła        |   0,34 |      9 |    1,6 |     2,2 | lowpass 650→1100 Hz, Q 0,7 | —     |
+|            | puls     | sinus       |   0,55 |      — |   0,02 |     0,5 | lowpass 160 Hz             | —     |
+|            | arpeggio | trójkąt     |   0,22 |      — |   0,01 |     0,9 | lowpass 2400 Hz, Q 0,8     | 0,3   |
+|            | szum     | hat         |   0,05 |      — |      — |       — | —                          | —     |
+| `combat`   | kick     | kick        |  0,468 |      — |      — |       — | —                          | —     |
+|            | snare    | snare       |   0,26 |      — |      — |       — | —                          | —     |
+|            | hat      | hat         | 0,1144 |      — |      — |       — | —                          | —     |
+|            | bas      | piła        |   0,26 |      — |  0,005 |    0,12 | lowpass 520→240 Hz, Q 2    | —     |
+|            | pad      | piła        |  0,104 |     12 |    0,6 |     1,2 | lowpass 800 Hz, Q 0,8      | —     |
+|            | stab     | kwadrat     | 0,0884 |      — |  0,004 |    0,15 | lowpass 2600→500 Hz, Q 1,5 | −0,25 |
+| `boss`     | kick     | kick        |      1 |      — |      — |       — | —                          | —     |
+|            | snare    | snare       |    0,6 |      — |      — |       — | —                          | —     |
+|            | hat      | hat         |   0,24 |      — |      — |       — | —                          | —     |
+|            | bas      | piła        |    0,5 |      6 |  0,004 |     0,1 | lowpass 420→180 Hz, Q 3    | —     |
+|            | klaster  | piła        |    0,2 |     18 |    0,5 |     1,4 | lowpass 900→1600 Hz, Q 1,2 | —     |
+|            | alarm    | kwadrat     |   0,09 |      — |   0,01 |    0,25 | bandpass 1500 Hz, Q 1,2    | 0,2   |
+|            | stab     | kwadrat     |   0,17 |      — |  0,003 |    0,12 | lowpass 3000→400 Hz, Q 2   | −0,25 |
+| `calmRain` | pad      | trójkąt     |   0,42 |      6 |    2,2 |     2,6 | lowpass 520→900 Hz, Q 0,6  | —     |
+|            | bas      | sinus       |    0,5 |      — |   0,03 |     0,8 | lowpass 140 Hz             | —     |
+|            | dzwonek  | sinus       |    0,2 |      — |  0,005 |     1,6 | lowpass 3200 Hz, Q 0,5     | −0,3  |
+|            | deszcz   | hat         |   0,03 |      — |      — |       — | —                          | —     |
+| `calmDawn` | pad      | piła        |   0,26 |     12 |    0,8 |     1,8 | lowpass 900→1800 Hz, Q 0,7 | —     |
+|            | puls     | trójkąt     |   0,55 |      — |   0,01 |     0,3 | lowpass 220 Hz             | —     |
+|            | arpeggio | trójkąt     |   0,24 |      — |   0,01 |     0,6 | lowpass 3000 Hz, Q 0,8     | 0,25  |
+|            | stopa    | kick        |   0,35 |      — |      — |       — | —                          | —     |
+|            | szum     | hat         |   0,05 |      — |      — |       — | —                          | —     |
 
 - **Synteza nuty tonowej** (`music.ts`, `tone`): głośność zdarzenia `g = gain ścieżki × @głośność`; szczyt
   obwiedni = `g / sqrt(liczba nut akordu × (detune ? 2 : 1))` (min 0,0001). Koniec nuty = start +
@@ -441,7 +439,7 @@ ma 16 taktów po 4 uderzenia, 4 kroki na uderzenie.
   zanik 0,17 s + trójkąt 190→120 Hz (0,1 s), atak 3 ms, zanik 0,12 s, gain 0,5·`g`. `hat` — szum highpass
   7500 Hz (Q 0,7), atak 2 ms, zanik 0,05 s. Szum perkusji: ten sam bufor szumu, start z losowego offsetu
   [0; 0,8) s z `Rng` muzyki. Zdarzenie perkusyjne ma `g = gain ścieżki × (1 lub 0,5)`.
-- **`MusicSystem`** (`music.ts`): `setState('calm'|'combat'|'boss'|'calmRain'|'calmDawn'|'off')`, `update()`,
+- **`MusicSystem`** (`music.ts`): `setState(MusicLoopId | 'off')`, `update()`,
   `dispose()`. Harmonogram z wyprzedzeniem (1,5 s) na `AudioContext.currentTime`: tyknięcie co 250 ms
   (`setInterval`) planuje kroki aż do horyzontu, więc opóźnienie timera i zawieszony kontekst (przed pierwszym
   gestem lub w pauzie) nie rozjeżdżają rytmu ani nie kumulują nut. Zmiana stanu to crossfade
@@ -463,14 +461,39 @@ ma 16 taktów po 4 uderzenia, 4 kroki na uderzenie.
   - `player_died` i `run_ended` → calm do następnej sceny lub nowego gracza (`entity_spawned` gracza zdejmuje
     wyciszenie).
   - `hub_prop_used` z `kind: jukebox` → następny utwór szafy (`(n + 1) mod 3`) i natychmiastowe przeliczenie.
-  - Stan początkowy po utworzeniu: `calm`. Sceny nie muszą nic przekazywać.
+  - Stan początkowy to `calm`. Misja liniowa wysyła paletę i fazę skradania przez `mission_audio`.
 - **Podpięcie** w `main.ts` (obok `AudioSystem`). Muzyka (system i dyrektor) jest wyłączona przy `?fx=lite` i
   pod automatem (`navigator.webdriver`: Playwright), więc e2e nie płacą za syntezę. Dyrektor zgłasza `calm`
   już przy utworzeniu, więc `MusicSystem` tworzy kontekst audio przy starcie (zawieszony do gestu).
-- **Debug.** Komenda `music <calm|combat|boss|off|auto>` (konsola `` ` ``; `auto` wraca do dyrektora; warianty
-  `calmRain`/`calmDawn` komenda nie przyjmuje), `window.__neoryder.query('music')` → `{ state, playing }`.
-  Odsłuch bez gry: `node tools/audio/renderMusic.mjs [katalog] [calm|combat|boss]` renderuje pętle do WAV
-  uproszczoną syntezą offline (32 kHz) i wypisuje szczyt/RMS (przybliżenie brzmienia, nie kopia Web Audio).
+- **Debug.** Komenda `music <id pętli|off|auto>` przyjmuje wszystkie nazwy, także alias `act1Combat`.
+  `window.__neoryder.query('music')` pokazuje stan i odtwarzaną pętlę. Renderer offline
+  `node tools/audio/renderMusic.mjs <katalog> <id pętli>` mierzy szczyt i RMS mono przy 32 kHz.
 - **Testy:** `tests/unit/music.test.ts` (schemat, dyrektor, harmonogram na atrapie kontekstu, crossfade,
   `dispose`, głośność, `musicVolume`).
 - **Sprzątanie i zaległości:** zakończone głosy SFX i nuty muzyki odpinają swoje węzły (`disconnect`), `play()` po `dispose()` zwraca `false`, muzyka przy zawieszonym kontekście nie planuje nut, a zaległość harmonogramu większa niż `tuning.audio.musicMaxCatchUpS` jest pomijana zamiast nadrabiana; koniec przejazdu pociągu ucisza dudnienie także bez źródeł ambientu.
+
+## Audio misji kampanii (R21)
+
+Palety z `src/data/audio/acts.json` określają spokój, walkę, bossa i skradanie. Opcjonalne
+`music` misji nadpisuje wskazane głosy palety. Akt I korzysta z basu piłowego w d-moll
+i wspólnej partytury `combat` pod nazwą `act1Combat` (128 BPM, obniżone gainy dla zapasu).
+W akcie II grają dzwonki e-moll z sonarem 1320 Hz po obu stronach panoramy i perkusja half-time.
+Akt III ma dron C z frygijskim chórem i szybkie kwadratowe arpeggio. Finał dziedziczy paletę
+aktu III, a dotychczasowe wyciszenie w biurze pozostaje częścią scenariusza.
+
+Scena wysyła paletę po inicjalizacji pokoju. Skradanie trwa, gdy pozostaje nierozstrzygnięty
+bonus `noAlarm` przed celem `until` lub trwa spotkanie z konfiguracją `stealth`. Pierwszy
+alarm uruchamia histerezę walki i blokuje skradanie do końca misji. Odtworzenie punktu
+kontrolnego uwzględnia zapisane alarmy. Ręczne wymuszenie ma pierwszeństwo, dalej wyciszenie
+do spokoju aktu, boss, walka, skradanie i spokój. Po powrocie do kryjówki gra szafa.
+
+Każdy poziom ma co najmniej trzy przestrzenne źródła. Nowe rodzaje to `hum`
+(piła 100 Hz z harmoniczną 200 Hz, filtr pasmowy i modulacja), `beep` (aparatura,
+960 Hz przez 80 ms co około 1,1 s) i `resonance` (dwa trójkąty 110 i 165 Hz,
+drugi rozstrojony o 14 centów). Neon i aparatura reagują na poziom zasilania.
+
+Mapa `src/data/ui/radioChannels.json` przypisuje Bajta i Mirę do bazy, Nadię i Szrona
+do drużyny. Pozostali mówią lokalnie. Baza ma klik i szum przy otwarciu, opadający szum
+przy zamknięciu. Drużyna ma dwuton przy otwarciu. Kanał lokalny jest cichy.
+Karta wyświetla całą stronę naraz. Każda widoczna kwestia ścisza muzykę do mnożnika 0,55
+w 0,25 s. Po zdjęciu karty mnożnik wraca do 1 w 0,6 s.

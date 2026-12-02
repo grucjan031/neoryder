@@ -156,7 +156,7 @@ export function analyzeAct(
   selection?: ReadonlySet<string>,
 ) {
   return [...missionCatalog.values()]
-    .filter((m) => !selection || selection.has(m.id))
+    .filter((m) => m.kind !== 'side' && (!selection || selection.has(m.id)))
     .sort((a, b) => a.number - b.number)
     .map((m) => {
       const level = levelDefinitions.get(m.level!)!;
@@ -665,7 +665,8 @@ export function renderMissionReport(
     `\`npm run balance:missions\` — liczba misji: ${act.length}, starć: ${entries.length}, eskort: ${act.reduce((sum, m) => sum + m.escorts.length + Number(!!m.escortNpc), 0)}. ${ranked.filter(({ row }) => Math.max(...row.pressure) > 60).length} starć przekracza 60% HP dla co najmniej jednej ścieżki.`,
     '',
   );
-  const transmitters = [...missionCatalog.values()].filter((m) =>
+  const reportedMissions = act.map((m) => missionCatalog.get(m.id)!);
+  const transmitters = reportedMissions.filter((m) =>
     m.objectives.some((o) => o.kind === 'uplink'),
   );
   if (transmitters.length) {
@@ -696,7 +697,7 @@ export function renderMissionReport(
       lines.push('');
     }
   }
-  const timed = [...missionCatalog.values()].filter((m) => m.countdown);
+  const timed = reportedMissions.filter((m) => m.countdown);
   if (timed.length) {
     lines.push('## Misje z oknem procedur', '');
     for (const m of act.filter((row) => timed.some((m) => m.id === row.id))) {
@@ -719,7 +720,7 @@ export function renderMissionReport(
       lines.push('');
     }
   }
-  const shutdowns = [...missionCatalog.values()].filter((m) =>
+  const shutdowns = reportedMissions.filter((m) =>
     m.objectives.some((o) => o.kind === 'shutdown'),
   );
   if (shutdowns.length) {
@@ -754,7 +755,7 @@ export function renderMissionReport(
       lines.push('');
     }
   }
-  const tabletMissions = [...missionCatalog.values()].filter((m) =>
+  const tabletMissions = reportedMissions.filter((m) =>
     m.objectives.some((o) => o.kind === 'pickup' && o.wipeS),
   );
   for (const m of act.filter((row) =>
@@ -770,7 +771,7 @@ export function renderMissionReport(
       );
     lines.push('');
   }
-  const encounterMissions = [...missionCatalog.values()].filter((m) => {
+  const encounterMissions = reportedMissions.filter((m) => {
     const level = levelDefinitions.get(m.level ?? '');
     return level?.escort || level?.chorusCore;
   });
@@ -784,7 +785,7 @@ export function renderMissionReport(
       );
     lines.push('');
   }
-  for (const m of missionCatalog.values()) {
+  for (const m of reportedMissions) {
     const lifts = levelDefinitions
       .get(m.level ?? '')
       ?.elevators?.filter((c) => c.open);

@@ -1,0 +1,12 @@
+{
+  "id": "kurogane-czern",
+  "name": "Kurogane czerń",
+  "description": "Czarny połysk arsenału Kurogane.",
+  "rarity": "rzadki",
+  "hilt": "#15171a",
+  "trim": "#2b2f35",
+  "glow": "#00e5ff",
+  "metalness": 0.8,
+  "roughness": 0.25,
+  "achievement": "upadek-brandta"
+}
