@@ -139,6 +139,35 @@ export function buildStations(L) {
   light(L, -4, 4.4, -9.6, C.amber, 2.1, 9);
   // Warsztat: lampka w wagonie.
   light(L, mira, 1.9, TRAIN_Z, C.green, 1.6, 7);
+  buildTrophyWall(L);
+}
+
+// Ściana trofeów: wschodnia ściana czołowa peronu P2 (x 40, z 7…12), ślepy koniec poza ścieżkami i stanowiskami.
+// Stacja `trophies` otwiera panel pamiątek; ściana w świecie to oprawa (pamiątki pokazuje panel).
+function buildTrophyWall(L) {
+  const z = 9.5;
+  box(L, 39.78, 40, 0.9, 2.7, z - 2.3, z + 2.3, 'metal');
+  for (const y of [1.1, 1.7, 2.3])
+    box(L, 39.6, 39.78, y, y + 0.05, z - 2.1, z + 2.1, 'wood');
+  box(L, 39.74, 39.78, 0.9, 1.0, z - 0.5, z + 0.5, 'metal', {
+    interactive: true,
+  });
+  L.stations.push({
+    id: 'trophies',
+    focus: {
+      position: { x: 39.8, y: 1.8, z },
+      size: { x: 0.4, y: 1.8, z: 4.6 },
+    },
+    position: pt(38.2, z),
+    radius: 1.2,
+    label: 'TROFEA',
+    sign: {
+      position: { x: 39.98, y: 3.1, z },
+      size: { w: 2.2, h: 0.4 },
+      yaw: -Q,
+      color: C.white,
+    },
+  });
 }
 
 export function buildProps(L) {

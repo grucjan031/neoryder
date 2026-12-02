@@ -1,0 +1,142 @@
+{
+  "text": {
+    "heading": "Ściana trofeów",
+    "intro": "Pamiątki po tym, co zostawiłeś za sobą. Każda pojawia się na ścianie, gdy zapis potwierdzi dokonanie.",
+    "count": "Zdobyte: {done} z {total}",
+    "locked": "???",
+    "lockedHint": "Jeszcze nie zdobyte.",
+    "earned": "Zdobyte",
+    "categories": {
+      "boss": "Pokonani przeciwnicy",
+      "medal": "Medale „Na czas”",
+      "side": "Zlecenia poboczne"
+    },
+    "medals": { "gold": "Złoto", "silver": "Srebro", "bronze": "Brąz" }
+  },
+  "trophies": [
+    {
+      "id": "boss_brandt",
+      "category": "boss",
+      "title": "Oskar Brandt",
+      "description": "Szef ochrony odlewni. Jego plakietka wisi teraz tutaj.",
+      "unlock": { "type": "mission", "id": "m06-odlewnia" }
+    },
+    {
+      "id": "boss_lind",
+      "category": "boss",
+      "title": "dr Agata Lind",
+      "description": "Badaczka z Kamertonu. Zostawiła po sobie kartę dostępu.",
+      "unlock": { "type": "mission", "id": "m13-kamerton" }
+    },
+    {
+      "id": "boss_orbis_commander",
+      "category": "boss",
+      "title": "Dowódca oddziału uderzeniowego Orbis",
+      "description": "Naszywka z munduru dowódcy, który prowadził pościg.",
+      "unlock": { "type": "mission", "id": "m14-palacz" }
+    },
+    {
+      "id": "boss_executor",
+      "category": "boss",
+      "title": "Egzekutor",
+      "description": "Opaska z punktu kontrolnego. Już nikogo nie zatrzyma.",
+      "unlock": { "type": "mission", "id": "m02-punkt-kontrolny" }
+    },
+    {
+      "id": "boss_choir_core",
+      "category": "boss",
+      "title": "Rdzeń Chóru",
+      "description": "Odłamek zgaszonego rdzenia. Nie szumi.",
+      "unlock": { "type": "mission", "id": "m20-cisza" }
+    },
+    {
+      "id": "medal_m01",
+      "category": "medal",
+      "title": "Maszty",
+      "description": "Medal za przejście misji „Maszty” na czas.",
+      "unlock": {
+        "type": "speedrunMedal",
+        "id": "m01-maszty",
+        "tier": "bronze"
+      }
+    },
+    {
+      "id": "medal_m06",
+      "category": "medal",
+      "title": "Odlewnia",
+      "description": "Medal za przejście misji „Odlewnia” na czas.",
+      "unlock": {
+        "type": "speedrunMedal",
+        "id": "m06-odlewnia",
+        "tier": "bronze"
+      }
+    },
+    {
+      "id": "medal_m12",
+      "category": "medal",
+      "title": "Śluza",
+      "description": "Medal za przejście misji „Śluza” na czas.",
+      "unlock": { "type": "speedrunMedal", "id": "m12-sluza", "tier": "bronze" }
+    },
+    {
+      "id": "medal_m13",
+      "category": "medal",
+      "title": "Kamerton",
+      "description": "Medal za przejście misji „Kamerton” na czas.",
+      "unlock": {
+        "type": "speedrunMedal",
+        "id": "m13-kamerton",
+        "tier": "bronze"
+      }
+    },
+    {
+      "id": "medal_m20",
+      "category": "medal",
+      "title": "Cisza",
+      "description": "Medal za przejście misji „Cisza” na czas.",
+      "unlock": { "type": "speedrunMedal", "id": "m20-cisza", "tier": "bronze" }
+    },
+    {
+      "id": "side_z01",
+      "category": "side",
+      "title": "Lewy prąd",
+      "description": "Pamiątka po zleceniu Igi.",
+      "unlock": { "type": "sideMission", "id": "z01-lewy-prad" }
+    },
+    {
+      "id": "side_z02",
+      "category": "side",
+      "title": "Nocny przemiał",
+      "description": "Pamiątka po zleceniu Rudego.",
+      "unlock": { "type": "sideMission", "id": "z02-nocny-przemial" }
+    },
+    {
+      "id": "side_z03",
+      "category": "side",
+      "title": "Karta Tymona",
+      "description": "Pamiątka po zleceniu Miry.",
+      "unlock": { "type": "sideMission", "id": "z03-karta-tymona" }
+    },
+    {
+      "id": "side_z04",
+      "category": "side",
+      "title": "Druga kopia",
+      "description": "Pamiątka po zleceniu Bajta.",
+      "unlock": { "type": "sideMission", "id": "z04-druga-kopia" }
+    },
+    {
+      "id": "side_z05",
+      "category": "side",
+      "title": "Bez numeru",
+      "description": "Pamiątka po zleceniu Wolan.",
+      "unlock": { "type": "sideMission", "id": "z05-bez-numeru" }
+    },
+    {
+      "id": "side_z06",
+      "category": "side",
+      "title": "Przed świtem",
+      "description": "Pamiątka po zleceniu Leny.",
+      "unlock": { "type": "sideMission", "id": "z06-przed-switem" }
+    }
+  ]
+}

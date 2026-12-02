@@ -19,6 +19,7 @@ export const STATION_MARKER_COLORS: Readonly<Record<string, string>> = {
   missions: '#ffae1a',
   talents: '#8a5cff',
   arena: '#3d7bff',
+  trophies: '#fff1d6',
 };
 const FALLBACK_COLOR = '#fff1d6';
 

@@ -8430,6 +8430,32 @@
       "position": { "x": -6.05, "y": -1.09, "z": 3.4 },
       "material": "wood",
       "rotation": { "x": 0, "y": 0.25, "z": 0 }
+    },
+    {
+      "size": { "x": 0.22, "y": 1.8, "z": 4.6 },
+      "position": { "x": 39.89, "y": 1.8, "z": 9.5 },
+      "material": "metal"
+    },
+    {
+      "size": { "x": 0.18, "y": 0.05, "z": 4.2 },
+      "position": { "x": 39.69, "y": 1.125, "z": 9.5 },
+      "material": "wood"
+    },
+    {
+      "size": { "x": 0.18, "y": 0.05, "z": 4.2 },
+      "position": { "x": 39.69, "y": 1.725, "z": 9.5 },
+      "material": "wood"
+    },
+    {
+      "size": { "x": 0.18, "y": 0.05, "z": 4.2 },
+      "position": { "x": 39.69, "y": 2.325, "z": 9.5 },
+      "material": "wood"
+    },
+    {
+      "size": { "x": 0.04, "y": 0.1, "z": 1 },
+      "position": { "x": 39.76, "y": 0.95, "z": 9.5 },
+      "material": "metal",
+      "interactive": true
     }
   ],
   "campaignFurniture": [
@@ -8521,6 +8547,22 @@
         "size": { "w": 2.6, "h": 0.6 },
         "yaw": -1.5707963267948966,
         "color": "#3d7bff"
+      }
+    },
+    {
+      "id": "trophies",
+      "focus": {
+        "position": { "x": 39.8, "y": 1.8, "z": 9.5 },
+        "size": { "x": 0.4, "y": 1.8, "z": 4.6 }
+      },
+      "position": { "x": 38.2, "z": 9.5 },
+      "radius": 1.2,
+      "label": "TROFEA",
+      "sign": {
+        "position": { "x": 39.98, "y": 3.1, "z": 9.5 },
+        "size": { "w": 2.2, "h": 0.4 },
+        "yaw": -1.5707963267948966,
+        "color": "#fff1d6"
       }
     }
   ],

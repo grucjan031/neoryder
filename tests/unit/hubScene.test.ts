@@ -1,4 +1,5 @@
 import setpieces from '../../src/data/scenes/hubSetpieces.json';
+import { trophyDebug } from '../../src/world/hubTrophies';
 import hideout from '../../src/data/hub/hideout.json';
 import hubProps from '../../src/data/hub/props.pl.json';
 import { afterEach, expect, it, vi } from 'vitest';
@@ -511,6 +512,18 @@ it.each(hideout.stations)(
     expect(opened).toEqual([station.id]);
   },
 );
+
+it('komenda hub trophies all/off przełącza widok pamiątek, a dispose czyści flagę', async () => {
+  const { scene, commands } = await setup();
+  expect(commands.execute('hub trophies all')).toContain('odblokowane');
+  expect(trophyDebug.unlockAll).toBe(true);
+  expect(commands.execute('hub trophies off')).toContain('z zapisu');
+  expect(trophyDebug.unlockAll).toBe(false);
+  expect(commands.execute('hub trophies x')).toContain('Użycie');
+  commands.execute('hub trophies all');
+  scene.dispose();
+  expect(trophyDebug.unlockAll).toBe(false);
+});
 
 const npcSpot = (scene: HubScene, id: string) =>
   (scene.query('npcs') as { id: string; x: number; z: number }[]).find(
