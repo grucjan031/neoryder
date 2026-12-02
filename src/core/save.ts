@@ -72,7 +72,7 @@ function boardOrWarn(
         ? 'Rekord endless pochodzi z nowszej wersji gry; pomijam.'
         : 'Rekord endless jest uszkodzony; pomijam.',
     );
-  return decoded.boards[profile];
+  return decoded.boards[profile] ?? [];
 }
 
 function bestScore(board: EndlessEntry[]): EndlessScore | null {

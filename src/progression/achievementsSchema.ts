@@ -34,6 +34,7 @@ export const ACHIEVEMENT_COUNTERS = [
   'ally_abilities',
   'ally_kills',
   'runs_ended',
+  'speedrun_gold',
   'victories',
 ] as const;
 export type AchievementCounter = (typeof ACHIEVEMENT_COUNTERS)[number];

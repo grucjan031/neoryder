@@ -57,9 +57,14 @@ const endlessSchema = z
 
 export type EndlessProfile = z.infer<typeof endlessSchema>;
 export const endless = endlessSchema.parse(data);
-export const endlessProfiles = new Map<'endless' | 'freeplay', EndlessProfile>([
+const freeplay = endlessSchema.parse(freeplayData);
+export const endlessProfiles = new Map<
+  'endless' | 'freeplay' | 'weekly',
+  EndlessProfile
+>([
+  ['weekly', freeplay],
   ['endless', endless],
-  ['freeplay', endlessSchema.parse(freeplayData)],
+  ['freeplay', freeplay],
 ]);
 
 export function endlessEvent(wave: number, profile: EndlessProfile) {

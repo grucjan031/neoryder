@@ -359,3 +359,46 @@ trening. Rekord i nagrodę sprawdź w osobnej próbie kończącej się śmierci�
 Oceń, czy przerwy pozwalają rozpoznać warunki walki, czy zmiana składu fali
 jest czytelna i czy Egzekutor podnosi presję bez zasłaniania zapowiedzi
 ataków innych wrogów.
+
+# Tryby R19
+
+## Na czas
+
+Na tablicy ukończona misja dostaje drugi przycisk w swoim kafelku. Przycisk pokazuje najlepszy czas i odznakę medalu. Próba startuje od zera, pomija odprawę, podpowiedzi misji i oczekiwanie na radio przy wyjściu. Licznik sumuje kroki symulacji po zastosowaniu skali czasu. Pauza zatrzymuje zegar. Znaczniki trasy nadal obsługują skrypty poziomu. Śmierć lub niepowodzenie celu kończy próbę. Zapis kampanii pozostaje dostępny po powrocie.
+
+Medal zależy od czasu z pełną precyzją. HUD pokazuje dziesiąte części sekundy i czas do progu złota. Pierwsze osiągnięcie wyższej klasy daje nagrodę za medal tej próby (brąz 10 Danych, srebro 20, złoto 40 i Rdzeń). Bezpośrednie złoto daje 40 Danych i Rdzeń. Pięć różnych złotych misji odblokowuje naszywkę „Złoty kurier”. Podsumowanie pokazuje odznakę, różnicę do poprzedniego rekordu przy ukończeniu, progi misji, przyznaną nagrodę i tabelę pięciu najlepszych ukończeń. Z podsumowania można wrócić do kryjówki lub ponowić próbę tej samej misji z tym samym ziarnem.
+
+### Progi w sekundach
+
+Szacunki wykorzystują odległości między punktami trasy, obowiązkowe interakcje i spotkania. Automaty kampanii korzystają ze skrótów debug. Srebro daje około 30% zapasu względem złota, brąz około 70%, z zaokrągleniem do pięciu sekund. Kalibracja przejściem gracza należy do odbioru balansu.
+
+| Misja                  | Złoto | Srebro | Brąz | Podstawa szacunku                              |
+| ---------------------- | ----: | -----: | ---: | ---------------------------------------------- |
+| m01-maszty             |   150 |    195 |  255 | Trzy maszty i ponad 280 m między checkpointami |
+| m02-punkt-kontrolny    |   145 |    190 |  250 | Trzy terminale i boss                          |
+| m03-list-przewozowy    |   200 |    260 |  340 | Obrona 90 s i dojście do wyjścia               |
+| m04-ladunek-klasy-k    |   260 |    340 |  445 | Eskorta ładunku, pięć interakcji i boss        |
+| m05-adiutant           |   125 |    165 |  215 | Trzy odcinki pościgu i odbiór przedmiotu       |
+| m06-odlewnia           |   155 |    205 |  265 | Walka z bossem i przebieg przez odlewnię       |
+| m07-nocny-dyzur        |   185 |    245 |  315 | Długi patrol i obrona tabletu                  |
+| m08-kwarantanna        |   170 |    225 |  290 | Trzy strefy i obrona 25 s                      |
+| m09-brat               |   210 |    275 |  360 | Pojmanie i obrona 60 s                         |
+| m10-archiwum           |   165 |    215 |  285 | Obrona archiwum 30 s i sabotaż                 |
+| m11-nadajnik           |   325 |    425 |  555 | Utrzymanie łącza 210 s                         |
+| m12-sluza              |   145 |    190 |  250 | Sekwencja przełączników i śluz                 |
+| m13-kamerton           |   205 |    270 |  350 | Trzy wyłączenia i boss                         |
+| m14-palacz             |   185 |    245 |  315 | Obrona 30 s oraz boss                          |
+| m15-kamienna           |   265 |    345 |  455 | Obrony 75 i 35 s oraz dwie walki z bossami     |
+| m16-sala-monitorow     |   185 |    245 |  315 | Kilka kondygnacji, konwój i obrona 25 s        |
+| m17-przerwa-w-dostawie |   165 |    215 |  285 | Trzy odgałęzienia i powroty                    |
+| m18-strojenie          |   145 |    190 |  250 | Strojenie i pojmanie                           |
+| m19-pion               |   150 |    195 |  255 | Windy i podejście na wysokość 130 m            |
+| m20-cisza              |   180 |    235 |  310 | Trzy fazy starcia i transfer 28 s              |
+
+## Wyzwanie tygodnia
+
+Po ukończeniu M20 tablica udostępnia arenę tygodnia. Rok i tydzień ISO w UTC wyznaczają seed fal, dwa różne mutatory, wyposażenie oraz cel 12, 15 lub 18 ukończonych fal. Przy opcji „Dowolny” gracz wybiera ekwipunek. Po ukończeniu docelowej fali gracz otrzymuje 60 Danych i 2 Rdzenie. Można grać dalej na wynik. Lokalna tabela przechowuje dziesięć prób na tydzień, sortuje po liczbie ukończonych fal, a przy remisie po czasie. Trening z komendami areny korzysta z istniejących zasad freeplay.
+
+## Debug
+
+`speedrun <missionId>` rozpoczyna próbę, `speedrun finish` wywołuje rozliczenie. `query('speedrun')` zwraca misję, czas i stan. `weekly week <YYYY-Www>` ustawia tydzień na czas sesji debug i przeładowuje scenę. `query('weekly')` podaje klucz rankingu, mutatory, wyposażenie i cel.

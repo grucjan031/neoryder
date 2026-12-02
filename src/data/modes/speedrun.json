@@ -1,0 +1,118 @@
+{
+  "missions": {
+    "m01-maszty": {
+      "gold": 150,
+      "silver": 195,
+      "bronze": 255
+    },
+    "m02-punkt-kontrolny": {
+      "gold": 145,
+      "silver": 190,
+      "bronze": 250
+    },
+    "m03-list-przewozowy": {
+      "gold": 200,
+      "silver": 260,
+      "bronze": 340
+    },
+    "m04-ladunek-klasy-k": {
+      "gold": 260,
+      "silver": 340,
+      "bronze": 445
+    },
+    "m05-adiutant": {
+      "gold": 125,
+      "silver": 165,
+      "bronze": 215
+    },
+    "m06-odlewnia": {
+      "gold": 155,
+      "silver": 205,
+      "bronze": 265
+    },
+    "m07-nocny-dyzur": {
+      "gold": 185,
+      "silver": 245,
+      "bronze": 315
+    },
+    "m08-kwarantanna": {
+      "gold": 170,
+      "silver": 225,
+      "bronze": 290
+    },
+    "m09-brat": {
+      "gold": 210,
+      "silver": 275,
+      "bronze": 360
+    },
+    "m10-archiwum": {
+      "gold": 165,
+      "silver": 215,
+      "bronze": 285
+    },
+    "m11-nadajnik": {
+      "gold": 325,
+      "silver": 425,
+      "bronze": 555
+    },
+    "m12-sluza": {
+      "gold": 145,
+      "silver": 190,
+      "bronze": 250
+    },
+    "m13-kamerton": {
+      "gold": 205,
+      "silver": 270,
+      "bronze": 350
+    },
+    "m14-palacz": {
+      "gold": 185,
+      "silver": 245,
+      "bronze": 315
+    },
+    "m15-kamienna": {
+      "gold": 265,
+      "silver": 345,
+      "bronze": 455
+    },
+    "m16-sala-monitorow": {
+      "gold": 185,
+      "silver": 245,
+      "bronze": 315
+    },
+    "m17-przerwa-w-dostawie": {
+      "gold": 165,
+      "silver": 215,
+      "bronze": 285
+    },
+    "m18-strojenie": {
+      "gold": 145,
+      "silver": 190,
+      "bronze": 250
+    },
+    "m19-pion": {
+      "gold": 150,
+      "silver": 195,
+      "bronze": 255
+    },
+    "m20-cisza": {
+      "gold": 180,
+      "silver": 235,
+      "bronze": 310
+    }
+  },
+  "rewards": {
+    "bronze": {
+      "data": 10,
+      "cores": 0
+    },
+    "silver": {
+      "data": 20,
+      "cores": 0
+    },
+    "gold": {
+      "data": 40,
+      "cores": 1
+    }
+  }
+}

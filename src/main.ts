@@ -34,6 +34,7 @@ import {
   loadSettings,
   saveSettings,
 } from './core/save';
+import { currentWeek, validWeek, weeklyChallenge } from './world/weekly';
 import { freeplayUnlocked } from './core/endlessSave';
 import { setDifficultyOverride } from './world/difficulty';
 import { applyQuality } from './render/quality';
@@ -150,7 +151,7 @@ async function main(): Promise<void> {
     }
     return;
   }
-  if (requested === 'freeplay' && !debug) {
+  if ((requested === 'freeplay' || requested === 'weekly') && !debug) {
     const saved = await createIndexedDbSaveStore().loadMeta();
     if (!freeplayUnlocked(saved?.meta.campaign.completed ?? [])) {
       params.set('scene', 'hub');
@@ -183,12 +184,14 @@ async function main(): Promise<void> {
   ]);
   bootSplash?.setProgress(0.35);
   const seed =
-    params.get('seed') ??
-    (sceneId === 'arena-mutators'
-      ? new Date().toISOString().slice(0, 10)
-      : Array.from(crypto.getRandomValues(new Uint32Array(4)), (value) =>
-          value.toString(16),
-        ).join('-'));
+    sceneId === 'weekly'
+      ? weeklyChallenge(currentWeek(debug)).key
+      : (params.get('seed') ??
+        (sceneId === 'arena-mutators'
+          ? new Date().toISOString().slice(0, 10)
+          : Array.from(crypto.getRandomValues(new Uint32Array(4)), (value) =>
+              value.toString(16),
+            ).join('-')));
   const renderer = new WebGLRenderer({ antialias: !getLiteFx() });
   renderer.setPixelRatio(
     getLiteFx() ? LITE_PIXEL_RATIO : window.devicePixelRatio,
@@ -405,13 +408,14 @@ async function main(): Promise<void> {
   app.append(hint);
   const ownsInterface = (): boolean =>
     document.querySelector(
-      '.run-screen:not([hidden]), .hub-screen:not([hidden]), .build-select:not([hidden]), .hud__death:not([hidden]), [data-mission-summary][open], [data-mission-debrief][open]',
+      '.run-screen:not([hidden]), .hub-screen:not([hidden]), .build-select:not([hidden]), .hud__death:not([hidden]), [data-mission-summary][open], [data-speedrun-summary][open], [data-mission-debrief][open]',
     ) !== null;
   const canReturnToHub = (): boolean =>
     scene.id === 'mission' ||
     scene.id === 'range' ||
     scene.id === 'endless' ||
     scene.id === 'freeplay' ||
+    scene.id === 'weekly' ||
     (scene.id === 'run' &&
       (scene.query?.('runState') as RunState | undefined)?.loadoutId ===
         'custom');
@@ -571,6 +575,27 @@ async function main(): Promise<void> {
         return 'Start misji.';
       }),
     );
+  if (debug)
+    builtinOff.push(
+      commands.register('speedrun', 'speedrun <missionId>', ([id]) => {
+        if (!missionCatalog.get(id ?? '')?.level) return 'Nieznana misja.';
+        const target = new URLSearchParams({
+          scene: 'mission',
+          mission: id!,
+          speedrun: '1',
+          debug: '1',
+        });
+        preserveLiteFx(params, target);
+        location.assign('?' + target);
+        return 'Start próby.';
+      }),
+      commands.register('weekly week', 'weekly week <YYYY-Www>', ([week]) => {
+        if (!week || !validWeek(week)) return 'Niepoprawny tydzień ISO.';
+        sessionStorage.setItem('weeklyWeek', week);
+        location.reload();
+        return week;
+      }),
+    );
   const command = (line: string): string => commands.execute(line);
   if (profiler) {
     builtinOff.push(
@@ -592,24 +617,26 @@ async function main(): Promise<void> {
       tick: () => loop.tick,
       sceneId: () => scene.id,
       query: (name: string) =>
-        name === 'cores'
-          ? cores.selection
-          : name === 'frameProfile'
-            ? profiler?.averages
-            : name === 'renderInfo'
-              ? renderInfo?.snapshot
-              : name === 'audioState'
-                ? audio.state
-                : name === 'lastSound'
-                  ? audio.lastSound
-                  : name === 'music'
-                    ? {
-                        state: director?.state,
-                        playing: music?.playing ?? null,
-                      }
-                    : name === 'recentSounds'
-                      ? [...audio.recentSounds]
-                      : scene.query?.(name),
+        name === 'weekly'
+          ? (scene.query?.('weekly') ?? weeklyChallenge(currentWeek(debug)))
+          : name === 'cores'
+            ? cores.selection
+            : name === 'frameProfile'
+              ? profiler?.averages
+              : name === 'renderInfo'
+                ? renderInfo?.snapshot
+                : name === 'audioState'
+                  ? audio.state
+                  : name === 'lastSound'
+                    ? audio.lastSound
+                    : name === 'music'
+                      ? {
+                          state: director?.state,
+                          playing: music?.playing ?? null,
+                        }
+                      : name === 'recentSounds'
+                        ? [...audio.recentSounds]
+                        : scene.query?.(name),
       command,
     });
   }

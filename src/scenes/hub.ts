@@ -323,6 +323,9 @@ export class HubScene implements Scene {
         host: {
           manager: this.meta,
           missionSave,
+          debug: ctx.debug,
+          weeklyBest: (key) =>
+            store.endless?.loadBest(key) ?? Promise.resolve(null),
           freeplayBest: () =>
             store.endless?.loadBest('freeplay') ?? Promise.resolve(null),
           save: () => saveMetaManager(store, this.meta),

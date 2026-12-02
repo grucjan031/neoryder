@@ -41,9 +41,14 @@ afterEach(() => active.splice(0).forEach((scene) => scene.dispose()));
 async function setup(
   store: SaveStore = createMemorySaveStore(),
   resume = false,
+  timed = false,
 ) {
   const commands = new CommandRegistry();
   const bus = new EventBus();
+  let playerId = 0;
+  bus.on('entity_spawned', (e) => {
+    if (e.kind === 'player') playerId = e.id;
+  });
   const navigate = vi.fn();
   const three = new ThreeScene();
   const scene = new MissionScene({
@@ -51,7 +56,7 @@ async function setup(
     loadModels: false,
     navigate,
     params: new URLSearchParams(
-      `mission=m01-maszty&seed=linear-unit${resume ? '&continue=1' : ''}`,
+      `mission=m01-maszty&seed=linear-unit&speedrun=${Number(timed)}${resume ? '&continue=1' : ''}`,
     ),
   });
   active.push(scene);
@@ -66,7 +71,7 @@ async function setup(
     },
     three,
   );
-  return { scene, commands, bus, store, three, navigate };
+  return { scene, commands, bus, store, three, navigate, playerId };
 }
 const state = (scene: MissionScene) =>
   scene.query('mission') as {
@@ -81,6 +86,27 @@ function steps(scene: MissionScene, count: number) {
   for (let index = 0; index < count; index++) scene.step(SIM_DT, idle);
 }
 
+it('Na czas sumuje kroki symulacji i kończy próbę po śmierci, zachowując punkt kampanii', async () => {
+  const store = createMemorySaveStore();
+  await setup(store);
+  const checkpoint = await store.loadMission!();
+  const { scene, bus, playerId } = await setup(store, true, true);
+  const loop = new GameLoop({
+    step: (dt) => scene.step(dt, idle),
+    render() {},
+  });
+  loop.timeScale = 3;
+  loop.advance(4 * SIM_DT * 1000);
+  loop.paused = true;
+  loop.advance(500);
+  expect(scene.query('speedrun')).toMatchObject({
+    elapsedS: expect.closeTo(12 * SIM_DT, 8),
+  });
+  bus.emit('player_died', { id: playerId });
+  steps(scene, 10);
+  expect(scene.query('screen')).toBe('failed');
+  expect(await store.loadMission!()).toEqual(checkpoint);
+});
 it('bryły panoramy nie przecinają podłogi na żadnym odcinku M01', async () => {
   const { three } = await setup();
   const floor = levelDefinitions

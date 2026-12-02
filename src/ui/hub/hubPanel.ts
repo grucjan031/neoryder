@@ -12,6 +12,8 @@ import type { ActionBarItem } from '../components/actionBar';
 export interface HubPanelContext {
   readonly manager: MetaManager;
   readonly missionSave?: MissionSave | null;
+  readonly debug?: boolean;
+  weeklyBest?(key: `weekly:${string}`): Promise<EndlessScore | null>;
   freeplayBest?(): Promise<EndlessScore | null>;
   /** Zapisuje meta (`saveMetaManager`); rozwiązuje się po zapisie. */
   save(): Promise<void>;

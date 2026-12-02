@@ -33,6 +33,32 @@ function setup(max = 0, selected = 0, completed: string[] = []) {
   return { manager, save, navigate, panel, level };
 }
 
+it('umieszcza akcję Na czas i odznakę rekordu w tym samym kafelku co misję', () => {
+  const { manager, navigate, panel } = setup(0, 0, ['m01-maszty']);
+  const mission = panel.root.querySelector('[data-mission="m01-maszty"]')!;
+  const race = panel.root.querySelector<HTMLButtonElement>(
+    '[data-speedrun="m01-maszty"]',
+  )!;
+  const tile = mission.closest('.mission-tile')!;
+  expect(tile.contains(race)).toBe(true);
+  expect(mission.contains(race)).toBe(false);
+  expect(race.closest('[hidden]')).toBeNull();
+  expect(
+    panel.root
+      .querySelector('[data-speedrun="m02-punkt-kontrolny"]')
+      ?.closest('[hidden]'),
+  ).not.toBeNull();
+  expect(race.textContent).toBe('Na czas');
+  manager.recordSpeedrun('m01-maszty', 73.2, '2026-01-01');
+  panel.refresh();
+  expect(race.textContent).toContain('1:13.2');
+  expect(race.querySelector('[data-medal="gold"]')?.textContent).toBe('Złoto');
+  race.click();
+  expect(navigate).toHaveBeenCalledWith(
+    '?scene=mission&mission=m01-maszty&speedrun=1',
+  );
+});
+
 it('blokada pokazuje tytuł wymaganej misji (bez numeracji), a nieznany wymóg zachowuje id', () => {
   const original = missionDefinitions.get('m01-maszty')!;
   const required = [...missionDefinitions.values()].find(
