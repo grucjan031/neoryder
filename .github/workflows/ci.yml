@@ -45,3 +45,20 @@ jobs:
             playwright-report/
             test-results/
           retention-days: 14
+
+  bot-missions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run bot:missions -- --smoke
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: bot-mission-replays
+          path: bot-replays/**/*.neoreplay.json

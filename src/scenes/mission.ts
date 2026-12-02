@@ -3521,6 +3521,52 @@ export class MissionScene implements Scene {
           this.ctx.rng.getState(),
         ]),
       );
+    if (name === 'botView' && this.room) {
+      const look = this.room.query('playerLook') as {
+        yawDeg: number;
+        pitchDeg: number;
+      };
+      const { targets, positions } = this.room.query('botTargets') as {
+        targets: Vec3[];
+        positions: Map<number, Vec3>;
+      };
+      const encounterTargets = Object.fromEntries(
+        [...this.active].map(([id, e]) => [
+          id,
+          [...e.enemies].flatMap((i) => positions.get(i) ?? []),
+        ]),
+      );
+      return {
+        position: this.room.query('playerPos'),
+        yaw: (look.yawDeg * Math.PI) / 180,
+        pitch: (look.pitchDeg * Math.PI) / 180,
+        hp: this.room.query('playerHp'),
+        maxHp: this.room.query('playerMaxHp'),
+        wind: this.level.windZones?.find((w) =>
+          insideLevelZone(this.room!.playerSnapshot().position, w.zone),
+        )?.dir,
+        grounded: this.room.playerSnapshot().grounded,
+        enemies: targets,
+        encounterTargets,
+        cleared: [...this.runtime.completed],
+        openGates: this.runtime.openGates(this.objectives()),
+        captive: this.room.query('subdue'),
+        encounters: [...this.runtime.active],
+        failureObjective: this.room.objectiveModel()?.failed,
+        objectives: { ...this.objectives() },
+        progress: { ...this.room.objectiveModel()?.progress },
+        repair: this.uplinkRoom?.uplink.nodes.find((n) => n.state === 'down')
+          ?.position,
+        terrain: this.room.query('botTerrain'),
+        kills: this.snapshot.kills,
+        cooling: this.room.query('botCooling'),
+        escort: this.escortRoom?.escort.snapshot(),
+        payload: this.payloadRoom?.payload.snapshot(),
+        pickup: this.room.objectiveModel()?.wipe,
+        state: this.state,
+        failure: this.failureMessage,
+      };
+    }
     if (name === 'cisza' && this.room instanceof CiszaRoom)
       return this.room.status();
     if (name === 'payload') return this.payloadRoom?.payload.snapshot();

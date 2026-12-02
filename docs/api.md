@@ -2965,3 +2965,7 @@ Definicja z `kind: side` wskazuje mapę przez `level`. Scena pobiera jej wariant
 ## R19 — kontrakt trybów
 
 `?scene=mission&mission=<id>&speedrun=1` uruchamia osobną próbę ukończonej misji. `MetaManager.recordSpeedrun(id, s, date)` aktualizuje rekord, historię i nagrody w jednej transakcji meta. Zwraca też `reward` (przyznaną nagrodę lub `null`) oraz `rank` (miejsce tej próby od 1 do 5 lub `null`). `?scene=weekly` używa klucza rankingu `weekly:YYYY-Www`. `MetaManager.claimWeekly(week, wave)` rozlicza cel po ukończeniu fali.
+
+## Bot misji
+
+`MissionScene.query('botView')` zwraca pozycję środka kapsuły, obrót w radianach, HP, widoczne cele strzału, stan celów i fazę misji. Bot przekazuje decyzję do zwykłego `step(dt, input)`. Punkty trasy pochodzą z `missionRoute`.

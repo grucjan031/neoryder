@@ -37,6 +37,7 @@ export const replaySettingsSchema = settingsSchema.pick({
   quality: true,
 });
 const headerSchema = z.object({
+  bot: z.object({ peaceful: z.boolean() }).optional(),
   debug: z.boolean(),
   startedAt: z.int().nonnegative(),
   buildInfo: z.object({ version: z.string(), build: z.string() }),

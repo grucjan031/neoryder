@@ -1,5 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
-import { readFile } from 'node:fs/promises';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { mkdir, readFile } from 'node:fs/promises';
 import { waitSimSteps, LOAD_TIMEOUT } from './helpers';
 const query = (page: Page, key: string) =>
   page.evaluate((k) => window.__neoryder?.query(k), key);
@@ -124,4 +126,15 @@ test('M12 sygnalizuje pierwszą różnicę po zmianie seeda', async ({ page }) =
       expected: file.checksums[0].value,
     },
   });
+});
+
+test('plik bota zachowuje zgodność przez pierwsze 10 sekund', async ({
+  page,
+}, info) => {
+  const path = info.outputPath('m12.neoreplay.json');
+  await mkdir(info.outputDir, { recursive: true });
+  await promisify(execFile)(process.execPath, ['tests/bot/m12.mjs', path]);
+  await page.goto('/?scene=sandbox&fx=lite&debug=1');
+  await play(page, await readFile(path, 'utf8'));
+  expect(await query(page, 'replay')).toMatchObject({ divergence: null });
 });

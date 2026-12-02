@@ -3401,6 +3401,45 @@ export class RoomScene implements Scene {
           z: snapshot?.position.z,
         };
       }
+      case 'botTerrain': {
+        const { origin } = this.aim();
+        return (dx: number, dz: number) => {
+          const probe = this.ctx.tuning.bot.floorProbeM;
+          const floor = this.castWall(
+            { x: origin.x + dx * probe, y: origin.y, z: origin.z + dz * probe },
+            { x: 0, y: -1, z: 0 },
+            this.ctx.tuning.player.eyeHeight + this.ctx.tuning.bot.floorDropM,
+          );
+          if (floor === null) return -1;
+          return this.castWall(origin, { x: dx, y: 0, z: dz }, probe) ?? probe;
+        };
+      }
+      case 'botCooling':
+        return this.weapon.coolingPhase === 'window';
+      case 'botTargets': {
+        const { origin } = this.aim();
+        const targets: Vec3[] = [];
+        const positions = new Map<number, Vec3>();
+        this.manager.forEach((enemy) => {
+          if (enemy.removed || enemy.current.state === 'dead') return;
+          const p = { ...enemy.current.position };
+          p.y += enemy.definition.body?.headY ?? 0;
+          const dx = p.x - origin.x,
+            dy = p.y - origin.y,
+            dz = p.z - origin.z;
+          const d = Math.hypot(dx, dy, dz);
+          const visible =
+            d > 0 &&
+            this.castWall(origin, { x: dx / d, y: dy / d, z: dz / d }, d) ===
+              null;
+          positions.set(enemy.id, p);
+          if (visible)
+            targets.push(
+              Object.assign(p, { shieldUp: enemy.current.shieldUp }),
+            );
+        });
+        return { targets, positions };
+      }
       case 'enemyDirector':
         return this.manager.director?.snapshot() ?? null;
       case 'playerLook': {
