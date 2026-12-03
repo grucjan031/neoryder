@@ -96,14 +96,17 @@ function reach(from: Goal, goal: Goal): Goal[] {
   return path;
 }
 
-it('run2: ze startu można dojść do wyjścia i do wszystkich 16 spawnów na trzech kondygnacjach', () => {
-  const exit = room.doors.find((door) => door.role === 'exit')!;
+it('run2: ze startu można dojść do obu drzwi i wszystkich 16 spawnów na trzech kondygnacjach', () => {
   expect(room.spawnPoints).toHaveLength(16);
   const levels = room.spawnPoints.map((p) => p.y ?? 0);
   expect(levels.filter((y) => y === 0)).toHaveLength(6);
   expect(levels.filter((y) => y === L1)).toHaveLength(5);
   expect(levels.filter((y) => y === L2)).toHaveLength(5);
-  reach(room.playerSpawn, { ...exit.position, y: 0 });
+  for (const door of room.doors) {
+    for (const dz of [-1.25, 0, 1.25])
+      reach(room.playerSpawn, { x: door.position.x, y: 0, z: door.position.z + dz });
+  }
+  for (const { position } of room.arena!.points) reach(room.playerSpawn, position);
   for (const p of room.spawnPoints)
     reach(room.playerSpawn, { x: p.x, y: p.y ?? 0, z: p.z });
 });

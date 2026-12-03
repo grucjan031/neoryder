@@ -704,3 +704,55 @@ Prettier dla zmienionych rejestrów, generatorów i testu materiałów oraz
 w PATH; raport grafu przeczytano, zależności potwierdzono w wskazanych plikach.
 Pełnego e2e nie uruchamiano (poza kontrolami wymaganymi w briefie). Logi:
 `artifacts/maps/run2/e3-blender.log`, `e3-targeted.log`, `e3-check.log`.
+
+## Przegląd błędów (2026-12-03)
+
+Pozycje w metrach, w kolejności `(x, y, z)`. L0, L1 i L2 oznaczają
+posadzki na wysokościach 0, 5,2 i 10,4 m. Wiersze ze znakiem ± obejmują
+obie strony pasażu.
+
+| Błąd | Pozycja | Poprawka |
+| --- | --- | --- |
+| Punkt areny B w fontannie, punkt C za obrysem wolnej komórki przy kiosku i ławce | B `(0, 0, 0)`, C `(9, 0, -12)` | Przeniesiono środki na wolną posadzkę w tych samych strefach: B `(4, 0, 6)`, C `(11, 0, -12.5)`. |
+| Stałe szklane drzwi odcinały wejście gry. Za wyjściem kończyła się posadzka | Szkło `(0, 1.5, 25.5)`, entry `(0, 1.5, 29.5)`, exit `(0, 1.5, -30)` | Wejście gry stoi przy Z = 28,5, a stałe szkło z dopasowaną kolizją zamyka zewnętrzny koniec wiatrołapu przy Z = 31,44. Posadzki sięgają obu stron skrzydeł. |
+| Spawny widoczne od strony wejścia lub zbyt blisko startu | L0 `(-16.8, 0, 8)`, `(16.8, 0, 9)`, `(-10.5, 0, 5)`, `(10.5, 0, -4)`, `(-10, 0, -20.5)`, `(10.5, 0, -20.5)` | Przesunięto odpowiednio do `(-15.3, 0, 6.5)`, `(14.8, 0, 7)`, `(-12.5, 0, 7.5)`, `(12.5, 0, -3)`, `(-12, 0, -20)`, `(12, 0, -20)`. |
+| Spawny bez pełnego zasłonięcia na piętrach i spawn 5,2 m od gracza | L1 `(-16.8, 5.2, 9)`, `(0, 5.2, 4.5)`, `(0, 5.2, -21.5)`, `(0, 5.2, 22)`. L2 `(0, 10.4, -4.5)`, `(3, 10.4, -21.5)` | Cele L1 to `(-17, 5.2, 12)`, `(16, 5.2, 3.5)`, `(-12, 5.2, -20)`, `(11, 5.2, 20)`. Cele L2 to `(16, 10.4, -4)`, `(12, 10.4, -20)`. Rozkład spawnów na piętrach to nadal 6/5/5. |
+| Szyb windy sięgał w obwiednię świetlika. Szafka słupowa wchodziła w obwiednię donicy | Winda `(0, 0, -16)`, donica `(9.6, 0.675, 9.6)`, szafka `(11.5, 1.1, 9)` | Dopasowano wysokość szybu i jego kolizji do 15,6 m i przysunięto go do krawędzi pasażu. Donicę przesunięto na X = 9,2. |
+| Fartuchy schodów ruchomych wchodziły pod pełne płyty, kolizje poręczy kończyły się przed grzebieniem | Górne końce ESC-1 `(4.8, 5.2, 6)`, ESC-2 `(-4.8, 5.2, -18)`, ESC-3 `(-4.8, 10.4, 16.4)`, ESC-4 `(4.8, 10.4, -7.6)` | Wybrania boczne zostawiają miejsce fartuchom i zachowują 2 m przejścia. Kolizje poręczy dochodzą do końców modelu. Fragment balustrady nad niskim końcem ESC-4 przy `(4.8, 10.4, -18.1)` ma osobne krótkie przęsło. |
+| Odkryte krawędzie klatek, wnęka pod górnym biegiem i współpłaszczyznowe boki wypełnienia | Klatki X = ±15 i ±17, Z od −23,2 do −18. Krawędź L2 `(±17, 10.4, -18)` | Osłonięto krawędź L2 i styki biegów. Domknięto wnękę i cofnięto boki wypełnienia o 1 cm. |
+| Jeden szeroki niewidoczny blok przed atrapą witryny wykraczał poza kratę i ramę | `(±18, L0/L1/L2, 21.5)` i `(±8, L1/L2, 25)` | Kolizja odpowiada grubości kraty i szerokości słupków, a stałe mury podpierają fasady. Kraty 15 lokali otrzymały połowę głębokości równą pomiarowi modelu. |
+| Szyldy na samym licu witryn, za blisko słupa, przed płotkiem lub przed płaszczyzną stojaka | 30 fryzów 15 lokali przy X = ±18 i Z = −25, 15 tablic godzin na środku ich portali, 10 fasad jak wyżej. Numery kondygnacji `(±11.43, L0/L1/L2+2.5, 9)`, plakaty `(±8, L1/L2+0.6, 18)`, stojaki `(6.5, 0, 5.1)` i `(-6.6, 0, -3)` | Dołożono pełne podkłady pod szyldy. Dwa plakaty trafiają na południowe lico słupa, dwa na tabliczki balustrad. Stojaki mają własny nadruk, więc usunięto wiszące przed nim kopie. |
+| Pęknięcie pod mokrymi śladami, decale za krawędzią posadzki i nakładanie na tym samym Y | Kałuże `(-1, 0.01, 25.1)`, `(1.4, 0.01, 24.2)`, `(-0.4, 0.01, 23.2)`, `(0.9, 0.01, 22.5)`, `(-2, 0.01, -7)`. Ślady `(-1.6, 0.01, 23.8)` i `(1.8, 0.01, 22.6)`, listwy `(±16.5, 0.01, 21)`, pas lasera `(0, 0.01, 16.5)` | Uzupełniono próg, skrócono listwy, dopasowano szerokość naklejek do grzebieni i rozdzielono przecinające się warstwy o 3–9 mm. Mapa ma decale posadzki. |
+| Rozciągnięte tekstury | Dziesięć szyldów atrap przy X = ±18, Z = 21,5 lub X = ±8, Z = 25. Listwy X = ±12,5 / ±17,2, pas lasera Z = 16,5. Pięć hologramów sklepów S-03, S-05, S-07, S-14 i S-15 | Panele i hologramy zachowują proporcje tekstur, a długie oznaczenia posadzki składają się z powtarzanych segmentów. Przesunięto źródło hologramu S-05 do cokołu. S-15 otrzymał projektor na blacie `(23.7, 11.56, 12)`. |
+| Przenikanie desek, towaru i elementów wyposażenia witryn, wiszące towary i klosze | Regały tylne przy X = ±24,05, m.in. `(-24.05, 0.32, 15.6)`. Bramka i gabloty przy każdym z dwóch portali sklepów, tablety `(-19.94, 1.3, 7.5)`, `(-19.94, 6.5, 7.5)`, `(19.94, L0/L2+1.3, -16.5 lub 7.5)`. Klosze S-15 przy X = 21,05, Y = 14,3, Z = 8/10/12/14/16 | Rozdzielono lica słupków i półek oraz LED w S-12. Skorygowano odstępy bramek, tabletów i ekspozycji. Podparto produkty w gablotach i podwieszono klosze. |
+| Światła bez bliskich opraw i plamy uciekające z powierzchni | Atrapy `(±16.4, L0/L1/L2+3.3, 21.5)`, `(±8, L1/L2+3.3, 23.4)`. Pasaż `(±6, 3.74, 21.5)`, wejście `(0, 3.5, 27.5)`, `(0, 2.6, 29.2)`, wyjście `(0, 3.3, -25.6)`, świetlik `(0, 16.4, ±8)`, kabina `(0, 6.8, -16)`, drzwi szybu `(0, 13.5, -16)`, fontanna `(±1.8, 0.8, 0)` i `(0, 2.8, 0)`, mostki `(-9, 7.65, 3.2)` i `(9, 12.85, -3.2)` | Źródła przypisano do paneli, dyfuzorów i emisji modeli. Skorygowano wysokość kabiny, oparto kasetony o stropy, dodano jawne `floorY` i wyłączono plamy na powierzchni basenu oraz przy krawędziach mostków. |
+
+### Ustalenia dla architekta
+
+- `src/world/mapAuditLayout.ts:261–268` bada widoczność na jednej wysokości
+  względem stóp i używa brył kolizji. Audyt wejściowy dawał 0 `spawnInView`,
+  podczas gdy promienie od oka na wysokości 1,65 m trafiały bez zasłony
+  w punkty `(-10.5, 0, 5)`, `(10.5, 0, -4)` i `(10.5, 0, -20.5)`.
+  Po przesunięciu promienie do trzech próbek każdego z 16 spawnów
+  trafiają w widoczne nieprzezroczyste siatki lub bryły z obu pozycji obserwacji.
+- `src/world/mapAuditLayout.ts:414–482,1083–1124` nadal zwraca dwa
+  informacyjne `fallOff` przy `(-5.12, 10.37, 16.34)` i
+  `(4.48, 10.37, -7.66)`. Testy podparcia i prześwitu obejmują połączenie
+  w obu miejscach na całych 2 m pasa oraz trasę nawigacji w obu kierunkach.
+- `tools/blender/sets/mall_atrium.py:178–211` definiuje fartuchy, których
+  wewnętrzne krawędzie na ostatnich 0,6 m zachodzą o 5 cm na nominalny
+  pas 2 m. Pomiar trójkątów nadal wykazuje kontakt mocowań pod posadzką
+  przy `(4.8, 5.2, 6)` i `(-4.8, 5.2, -18)` oraz przy dwóch podestach
+  L2 wymienionych w tabeli. Zachowano podparcie przejścia. Całkowite
+  usunięcie styku bez zmiany szerokości przejścia wymaga edycji GLB.
+- `tests/unit/roomBlockModelFit.test.ts:62` używa przybliżonej obwiedni.
+  Stojak przy `(6.5, 0, 5.1)` ma po pomiarze wierzchołków głębokość
+  0,800 m zgodną z katalogiem, a obwiednia testu zwraca 0,888 m.
+  Kolizja stojaka ma 0,800 m.
+
+Wstępny audyt kosztów nadal wskazuje klatki powyżej docelowych 800 wywołań
+rysowania, np. 1070 przy `(-12, 0, -20)`. Jest to estymacja narzędzia
+(`src/world/mapAuditLayout.ts:190,1569–1582`). Zrzuty, kontakt kapsuły
+podczas sterowania FPP, sortowanie szkła i rzeczywisty budżet renderu
+wymagają odbioru w `?scene=map-walk&map=run2`. Chromium zwrócił
+`browserType.launch: spawn EPERM` po uruchomieniu Vite z loaderem runner.
