@@ -252,6 +252,8 @@ Walki i elity w obu sektorach (Kurogane i Bulwar) losują z jednej puli `run1`�
 
 Stacja maglevu „Bulwar Północny” (`run9`, poza pulami do odbioru) ma osiem stref i 18 spawnów. W `?scene=room-test&room=run9&debug=1` można przejść między peronami przez środkowy wagon, wschodni wagon lub kładkę na wysokości 4,8 m. Z hali na galerię prowadzą rampa i winda.
 
+Opuszczona hala „Skład 7” (`run10`, poza pulami do odbioru) to jedno pomieszczenie 60 × 84 m z sześcioma strefami H1–H6, osiemnastoma spawnami i profilem pogody `abandonedHall`. Światło dają wyłącznie ogniska (`ambientFx: fire` z `flicker: fire`), zielony szyld wyjścia i trzy snopy zimnego światła z dziur w dachu; lampy sufitowe są martwe. Układ, wdrożenie i odstępstwa: [run10](../maps/run10.md). Podgląd: `?scene=room-test&room=run10&debug=1`.
+
 ## Wnętrza przemysłowe
 
 Każdy pokój z `arena` buduje `ArenaNavigation`. Gdy choć jeden blok ma `walkable: true`, siatka powstaje wyłącznie z oznaczonych powierzchni. Oznacz także posadzkę i stopnie albo rampy łączące piętra. W takim układzie `arena.navigationMaxRiseM` określa dopuszczalną różnicę wysokości między sąsiednimi komórkami, a `arena.navigationHeadroomM` wymagany prześwit. Zwykli przeciwnicy naziemni korzystają z trasy do celu podczas pościgu. Przejęcie, Szturm i Kradzież rdzenia używają własnych celów i punktów odrodzenia.

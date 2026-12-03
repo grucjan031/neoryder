@@ -5,6 +5,7 @@ import { tuning } from '../core/tuning';
 import { CityParticleBatch } from '../render/city/particles';
 import { disposeCityGroup } from '../render/city/resources';
 import type { AmbientFxDef } from '../world/dressingSchema';
+import { AmbientFire } from './ambientFire';
 
 export class AmbientFx {
   readonly root = new Group();
@@ -14,6 +15,7 @@ export class AmbientFx {
   readonly splashes: CityParticleBatch;
   private readonly rng: Rng;
   private readonly emitters: { def: AmbientFxDef; next: number }[];
+  private readonly fire?: AmbientFire;
   private readonly steamColor = new Color();
   private disposed = false;
 
@@ -40,7 +42,14 @@ export class AmbientFx {
       this.drips.mesh,
       this.splashes.mesh,
     );
-    this.emitters = defs.map((def) => ({ def, next: this.rng.float(0, 1) }));
+    this.emitters = defs
+      .filter((def) => def.kind !== 'fire' && def.kind !== 'smoke')
+      .map((def) => ({ def, next: this.rng.float(0, 1) }));
+    const fire = defs.filter(
+      (def) => def.kind === 'fire' || def.kind === 'smoke',
+    );
+    if (fire.length)
+      this.fire = new AmbientFire(this.root, fire, this.rng.fork('fire'));
   }
 
   update(dtWorldS: number, _dtRealS: number, camera: Camera): void {
@@ -136,6 +145,7 @@ export class AmbientFx {
     this.sparks.render(camera);
     this.drips.render(camera);
     this.splashes.render(camera, t.splashGrowth);
+    this.fire?.update(dt, camera);
   }
 
   dispose(): void {
@@ -143,6 +153,7 @@ export class AmbientFx {
     this.disposed = true;
     for (const batch of [this.steam, this.sparks, this.drips, this.splashes])
       batch.pool.clear();
+    this.fire?.clear();
     disposeCityGroup(this.root);
   }
 }

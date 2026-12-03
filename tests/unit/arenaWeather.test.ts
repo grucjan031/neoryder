@@ -92,6 +92,7 @@ describe('pogoda z danych', () => {
   });
   it('waliduje profile, limity i kolory wyładowań', () => {
     expect([...weatherDefinitions.keys()].sort()).toEqual([
+      'abandonedHall',
       'ashfall',
       'bulwarNightMarket',
       'bulwarStationNight',
@@ -121,6 +122,55 @@ describe('pogoda z danych', () => {
     ])
       expect(weatherSchema.safeParse(invalid).success).toBe(false);
     expect(() => loadWeatherDefinitions([rain, rain])).toThrow('Powtórzona');
+  });
+  it('opuszczona hala ma niską mgłę i warstwy wiatru oraz ognia', () => {
+    const profile = weatherDefinitions.get('abandonedHall')!;
+    const warehouse = weatherDefinitions.get('kuroganeWarehouse')!;
+    expect(profile.precipitation.kind).toBe('none');
+    expect(profile.lightning.enabled).toBe(false);
+    expect(profile.fog.color).toBe('#0e1118');
+    expect(profile.dust.density).toBeGreaterThan(warehouse.dust.density);
+    expect(profile.fog.heightM).toBeLessThan(warehouse.fog.heightM);
+    expect(profile.lighting!.hemiIntensity).toBeLessThan(
+      warehouse.lighting!.hemiIntensity,
+    );
+    expect(profile.lighting!.keyIntensity).toBeLessThan(
+      warehouse.lighting!.keyIntensity,
+    );
+    expect(profile.ambience.map((source) => source.kind)).toEqual([
+      'wind',
+      'fire',
+    ]);
+  });
+  it('odświeża warstwy dźwiękowe pogody z pozycji kamery', () => {
+    const audio = {
+      setAmbience: vi.fn(),
+      updateAmbienceSource: vi.fn(),
+      updateAmbience: vi.fn(),
+    };
+    const dressing = new CityDressing(
+      new Group(),
+      { weather: 'abandonedHall' },
+      themeDefinitions.get('white')!,
+      0,
+      'hall-sound',
+      audio,
+    );
+    try {
+      const camera = new PerspectiveCamera();
+      camera.position.set(1, 2, 3);
+      dressing.render(0, camera);
+      expect(audio.updateAmbienceSource).toHaveBeenNthCalledWith(
+        2,
+        1,
+        camera.position,
+        weatherDefinitions.get('abandonedHall')!.ambience[1]!.gain,
+      );
+      expect(audio.updateAmbience).toHaveBeenCalledOnce();
+    } finally {
+      dressing.dispose();
+    }
+    expect(audio.setAmbience).toHaveBeenLastCalledWith(null);
   });
   it('Helixa ma spokojny deszcz, włączoną panoramę i wyłączone błyskawice', () => {
     const profile = weatherSchema.parse(weatherDefinitions.get('helixaClinic'));

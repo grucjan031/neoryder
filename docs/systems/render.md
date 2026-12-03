@@ -68,7 +68,7 @@ mieszanie bitów daje deterministyczny szum indeksowany czasem; źródła otrzym
 osobne ziarna przez `Rng.fork` z ziarna oprawy sceny. Czas jest sumą dodatnich
 `dtRealS` z renderu, bez zegara systemowego i bez wpływu na symulację.
 
-Format danych: `flicker: { pattern: 'buzz' | 'fail' | 'pulse', strength?: 0..1,
+Format danych: `flicker: { pattern: 'buzz' | 'fail' | 'pulse' | 'fire', strength?: 0..1,
 periodS?: liczba dodatnia }` w światłach, napisach i znakach stacji kryjówki.
 Domyślne parametry w `tuning.city.flicker*` są dostępne w lil-gui.
 Szczegóły wzorów i zgodność starszego formatu liczbowego: [city.md](city.md#wzory-migotania).
@@ -81,7 +81,10 @@ Każdy napis ma własny materiał i zwalnia go ze swoim rendererem; materiały
 współdzielone przez pozostałą oprawę nie są zmieniane.
 
 `loadSettings().flashes` jest sprawdzane przy aktualizacji renderu: wyłącza
-`buzz` i `fail` (stała jasność), pozostawia `pulse`. Debug:
+`buzz` i `fail` (stała jasność), pozostawia `pulse` i `fire`. Wzór ognia łączy
+dwie sinusoidy o różnych częstotliwościach z wygładzonym szumem zależnym od
+ziarna. `periodS` skaluje tempo całego wzoru. Oświetloną posadzkę i beczki
+można obejrzeć pod `?scene=fire-test&debug=1`. Pozostałe wzory:
 `?scene=city-fx-test&seed=migotanie`; bursztyn/zieleń/fiolet pokazują kolejno
 buzz/fail/pulse, widoczne w ciągu 30 s. Weryfikacja automatyczna:
 `tests/unit/flicker.test.ts` (wzory, schematy, powrót lampy do puli, niezależne

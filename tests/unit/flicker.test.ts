@@ -28,7 +28,7 @@ import {
   hubStationSignSchema,
 } from '../../src/world/hubSchema';
 
-const patterns = ['buzz', 'fail', 'pulse'] as const;
+const patterns = ['buzz', 'fail', 'pulse', 'fire'] as const;
 const originalCity = { ...tuning.city };
 const owned: { dispose(): void }[] = [];
 function own<T extends { dispose(): void }>(item: T): T {
@@ -164,12 +164,34 @@ describe('flickerIntensity', () => {
     ).toBeGreaterThan(400);
   });
 
-  it('ograniczenie błysków wyłącza buzz/fail, pozostawia pulse', () => {
+  it('fire jest łagodne i zmienia tempo wraz z periodS', () => {
+    const seed = 41;
+    const strength = 1;
+    const period = 0.6;
+    const samples = Array.from({ length: 2400 }, (_, i) =>
+      flickerIntensity('fire', i / 1000, seed, strength, period),
+    );
+    expect(Math.max(...samples) - Math.min(...samples)).toBeGreaterThan(0.1);
+    expect(Math.min(...samples)).toBeGreaterThanOrEqual(
+      1 - tuning.city.flickerFireDepth,
+    );
+    for (const [i, sample] of samples.entries()) {
+      expect(sample).toBe(
+        flickerIntensity('fire', i / 500, seed, strength, period * 2),
+      );
+      if (i > 0) expect(Math.abs(sample - samples[i - 1]!)).toBeLessThan(0.01);
+    }
+    expect(samples[127]).not.toBe(samples[727]);
+  });
+
+  it('ograniczenie błysków wyłącza buzz/fail, pozostawia pulse i fire', () => {
     for (const pattern of patterns) {
       const def: FlickerDef = { pattern };
       for (let t = 0; t < 20; t += 0.05)
         expect(sourceFlicker(def, t, 3, false)).toBe(
-          pattern === 'pulse' ? flickerIntensity(pattern, t, 3) : 1,
+          pattern === 'pulse' || pattern === 'fire'
+            ? flickerIntensity(pattern, t, 3)
+            : 1,
         );
     }
   });

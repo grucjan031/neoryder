@@ -468,3 +468,23 @@ odstępów i dodatkową pulę pyłu. Bez profilu pozostaje stara ścieżka deszc
 rozbryzgów, stref bez deszczu i burzy. Wszystko jest kosmetyczne, aktualizowane
 czasem świata i sprzątane z właścicielem sceny. Dane, limity i test 30 s:
 [weather.md](weather.md).
+
+## Ogień i dym otoczenia
+
+`ambientFx: [{ kind: "fire", position, scale?, rate? }]` ustawia podstawę
+ognia, np. tuż nad wsadem w beczce. Domyślna skala 1 daje palenisko o średnicy
+około 0,6 m. Płomienie zmieniają kształt i wysokość, żar unosi się i gaśnie,
+a ciemny dym wznosi się około 4 m, rozszerza i zanika. Ogień korzysta z
+pomarańczu, bursztynu i żółci. `kind: "smoke"` emituje sam dym.
+
+`rate` określa liczbę emisji płomienia lub samodzielnego dymu na sekundę.
+W ognisku żar i dym podążają proporcjonalnie za tempem płomieni. `rate: 0`
+wyłącza źródło. `tuning.city.ambientFire` zawiera domyślne tempa, rozmiary,
+prędkości i pojemności. Wszystkie emitery w `AmbientFx` współdzielą trzy
+bufory instancji. Przebieg koloru używa jednego draw calla dla addytywnych
+płomieni, jednego dla addytywnego żaru i jednego dla dymu z miękką alfą.
+Światła punktowe definiuje się obok emiterów w `lights`.
+
+Podgląd w 30 s: `?scene=fire-test&debug=1`. Sprawdź najbliższą beczkę,
+unoszące się punkty żaru, dym widoczny na tle ściany i zmiany oświetlenia
+posadzki. Dalej stoi dziewięć kolejnych źródeł z tych samych pul.

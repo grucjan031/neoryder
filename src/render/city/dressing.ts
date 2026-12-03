@@ -322,7 +322,7 @@ export class CityDressing {
       const flashes = loadSettings().flashes;
       for (const reactor of this.reactors)
         reactor.update(this.renderTimeS, flashes);
-      this.audio?.updateAmbience?.();
+      if (!this.weatherId || !camera) this.audio?.updateAmbience?.();
     }
     if (!camera) return;
     frameProfiler?.begin('city');
@@ -347,6 +347,7 @@ export class CityDressing {
       profile.ambience.forEach((a, index) =>
         this.audio!.updateAmbienceSource(index, camera.position, a.gain),
       );
+      this.audio.updateAmbience?.();
     }
     if (this.weather) {
       const density = this.weather.params.density;

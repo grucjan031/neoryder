@@ -166,7 +166,7 @@ export const blockMaterialSchema = z.enum(BLOCK_MATERIALS);
 export type BlockMaterial = z.infer<typeof blockMaterialSchema>;
 
 export const flickerSchema = z.object({
-  pattern: z.enum(['buzz', 'fail', 'pulse']),
+  pattern: z.enum(['buzz', 'fail', 'pulse', 'fire']),
   strength: unit.optional(),
   periodS: positive.optional(),
 });
@@ -218,6 +218,8 @@ export const decalSchema = z.object({
   surface: z.enum(['wall', 'floor']),
   tint: hexColor.optional(),
   opacity: unit.optional(),
+  /** true = materiał oświetlany przez światła sceny (ogniska, hemisfera, mgła); brak = nieoświetlony. */
+  lit: z.boolean().optional(),
 });
 export type DecalDef = z.infer<typeof decalSchema>;
 
@@ -255,11 +257,12 @@ export function wallDecalFitsBlock(
   );
 }
 
-/** Efekt otoczenia: para z kratki, iskry z przewodu, kapanie z rynny. */
+/** Kosmetyczny emiter efektów otoczenia. */
 export const ambientFxSchema = z.object({
-  kind: z.enum(['steam', 'sparks', 'drip']),
+  kind: z.enum(['steam', 'sparks', 'drip', 'fire', 'smoke']),
   position: vec3,
   rate: nonnegative.optional(),
+  scale: positive.optional(),
 });
 export type AmbientFxDef = z.infer<typeof ambientFxSchema>;
 

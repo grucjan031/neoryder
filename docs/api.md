@@ -124,12 +124,14 @@ Obie granice liczy się od góry w przedziale 0–1, a `bottom` musi być więks
 ## Migotanie oprawy
 
 `FlickerDef` (`src/world/dressingSchema.ts`): `{ pattern: 'buzz' | 'fail' |
-'pulse', strength?: number (0..1), periodS?: number (>0) }`. Opcjonalne
+'pulse' | 'fire', strength?: number (0..1), periodS?: number (>0) }`. Opcjonalne
 `lights[].flicker`, `signs[].flicker` i `stations[].sign.flicker` korzystają z tego
 formatu. Napisy zachowują także starszy format liczbowy 0..1.
 `flickerIntensity(pattern, t, seed, strength?, periodS?)` w
 `src/render/city/flicker.ts` zwraca mnożnik 0..1 bez Three.js, DOM, stanu i alokacji.
 Czas w sekundach pochodzi z renderu; seed źródła z osobnego `Rng` sceny.
+`flicker.pattern: "fire"` daje łagodne, nieregularne przygasanie. `periodS` skaluje
+tempo zmian, a `strength` głębokość. Wzór pozostaje aktywny przy wyłączonych błyskach.
 `CityLights(defs, floorY?, seed?)` przyjmuje kosmetyczne ziarno sceny; `floorY` może być
 liczbą albo tablicą wysokości plam (indeks jak `defs`). `CityDressing` liczy ją przez
 `lightSpotFloors(defs, floorY, layout.blocks)`: światło niżej niż `floorY` (np. w wykopie)
@@ -137,7 +139,7 @@ kładzie plamę na najwyższej nieobróconej bryle pod sobą; pozostałe zostaj�
 `lights[].groundGlow: false` pomija addytywną plamę pod źródłem.
 Źródło nadal konkuruje o pulę świateł punktowych.
 `HubDecor(panels, stations, fires?, hubTuning?, neonTexts?, seed?)` przyjmuje je dla napisów.
-Wyłączenie `Settings.flashes` daje stałą jasność dla buzz/fail; pulse pozostaje.
+Wyłączenie `Settings.flashes` daje stałą jasność dla `buzz` i `fail`.
 
 ## Reakcje mieszkańców na przybycie do kryjówki
 
@@ -2428,6 +2430,11 @@ rusza po `tuning.mission.radioCalmDelayS` bez walki albo, pojedynczo, po
 - `RoomDefinition.weather?: string`: id profilu z `src/data/weather`; brak zachowuje
   pogodę motywu bez zmiany parametrów. `CityDressing.setWeather(id)` przełącza
   oprawę i tło audio bez wpływu na symulację. `dispose()` przywraca ustawienia.
+- `RoomDefinition.ambientFx[]` obsługuje `kind: "fire"` (płomienie, żar i dym)
+  oraz `kind: "smoke"` (dym). `position` określa podstawę efektu,
+  `scale` skaluje efekt przestrzennie (domyślnie 1, średnica około 0,6 m dla ognia),
+  a `rate` podaje emisje płomieni lub dymu na sekundę. Dla ognia tempo żaru i dymu
+  rośnie proporcjonalnie do `rate`. Wartość 0 wyłącza emiter.
 - `RoomDefinition.arena?`: punkty A/B/C oraz parametry scalania i nawigacji areny;
   opcjonalne `spawnPoints` nadpisuje spawny tylko dla trybu, `exclusive` wyłącza
   pokój ze zwykłych pul. Spawny gracza pozostają w danych pokoju. `blocks[].instance?`
