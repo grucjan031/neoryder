@@ -1,6 +1,7 @@
 // Mapa run10 „Skład 7”: konstrukcje i wyposażenie stref H1–H6 (kolizje, modele, spawny).
 // Plik z prefiksem `_` nie jest generatorem.
 import { createPlacer } from './_run3Kit.mjs';
+import { Box3, Euler, Matrix4, Vector3 } from 'three';
 import {
   R,
   vec,
@@ -76,6 +77,7 @@ export function createCtx(k) {
     grid: new Uint8Array(GW * GH),
     start: [35, 81],
     all: [],
+    flatDecor: [],
   };
   // Każdy blok stojący na posadzce zamyka komórki 1 m, które przecina (jak walidator pokoju).
   const addBlock = k.arena.block;
@@ -154,13 +156,13 @@ export function put(c, model, x, z, { y = 0, turn = 0, material } = {}) {
   if (c.keep.some((r) => inRect(r, x, z))) return null;
   // Wokół punktów kamer (zrzuty, start) nic nie leży w promieniu 3 m, chyba że to konstrukcja.
   if (!CRITICAL.has(model) && c.avoid?.some(([ax, az]) => Math.hypot(ax - x, az - z) < 3)) return null;
-  if (y === 0) {
-    const d = dims(model);
-    const odd = turn % 2 !== 0;
-    const hx = (odd ? d.d : d.w) / 2,
-      hz = (odd ? d.w : d.d) / 2;
-    if (!keepsConnected(c, { minX: x - hx, maxX: x + hx, minZ: z - hz, maxZ: z + hz })) return null;
-  }
+  const d = dims(model);
+  const odd = turn % 2 !== 0;
+  const hx = (odd ? d.d : d.w) / 2,
+    hz = (odd ? d.w : d.d) / 2;
+  const rect = R(x - hx, x + hx, z - hz, z + hz);
+  if (rect.minX < -FX || rect.maxX > FX || rect.minZ < -FZ || rect.maxZ > FZ) return null;
+  if (y === 0 && !keepsConnected(c, rect)) return null;
   try {
     return c.p.prop(model, x, z, y, turn, material ? { material } : {});
   } catch {
@@ -187,8 +189,37 @@ export function must(c, model, x, z, o = {}) {
   return b;
 }
 /** Dekoracja bez kolizji (płaskie rekwizyty). */
-export function flat(c, model, x, z, yaw = 0, y = 0) {
-  return c.k.deco(model, x, y, z, yaw);
+function flat(c, model, x, z, yaw = 0, y = 0) {
+  c.flatDecor.push({ model, x, y, z, yaw });
+}
+
+/** Sprawdza obrócone obrysy po ustawieniu wszystkich przeszkód i płyt posadzki. */
+export function mountFlatDecor(c) {
+  const solids = c.all.map((b) =>
+    new Box3().setFromCenterAndSize(new Vector3(), new Vector3().copy(b.size))
+      .applyMatrix4(new Matrix4().makeRotationFromEuler(new Euler(b.rotation?.x, b.rotation?.y, b.rotation?.z)))
+      .translate(new Vector3().copy(b.position)));
+  const slabs = c.all.flatMap((b, i) => b.walkable && !b.rotation ? [solids[i]] : []);
+  const placed = [];
+  for (const {model, x, y, z, yaw} of c.flatDecor) {
+    const d = dims(model);
+    const bounds = new Box3(
+      new Vector3(d.cx - d.w / 2, d.y0, d.cz - d.d / 2),
+      new Vector3(d.cx + d.w / 2, d.y0 + d.h, d.cz + d.d / 2),
+    ).applyMatrix4(new Matrix4().makeRotationY(yaw)).translate(new Vector3(x, y, z));
+    for (const [dx, dz] of [[0, 0], [1, 0], [0, 1], [-1, 0], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+      const candidate = bounds.clone().translate(new Vector3(dx, 0, dz));
+      const supported = slabs.some(({ min, max }) => Math.abs(max.y - candidate.min.y) < 0.001 &&
+        min.x <= candidate.min.x && max.x >= candidate.max.x && min.z <= candidate.min.z && max.z >= candidate.max.z);
+      // Dolna płaszczyzna dekoracji może stykać się z posadzką.
+      const interior = candidate.clone().expandByScalar(-0.002);
+      if (!supported || solids.some((solid) => solid.intersectsBox(interior)) ||
+          placed.some((other) => other.intersectsBox(interior))) continue;
+      c.k.deco(model, x + dx, y, z + dz, yaw);
+      placed.push(candidate);
+      break;
+    }
+  }
 }
 /** Rezerwacja rzutu konstrukcji na poziomie y. */
 export function reserve(c, x0, x1, z0, z1, y = 0) {
@@ -224,16 +255,19 @@ export function shell(c) {
     truss(k, z);
   // Ściany.
   hallWall(k, 'x', Z0, 1, [[12, 16, 3.4]]); // północ: brama wyjścia
-  hallWall(k, 'x', Z1, -1, [[-2, 2, 3.4]], { skipRibs: [-24, -12, 12, 24] }); // południe: wejście i rolety
+  hallWall(k, 'x', Z1, -1, [[-2, 2, 3.4]], {
+    skipRibs: [-24, -12, 12, 24],
+    trimGaps: [-24, -12, 0, 12, 24].map((x) => [x - 2.5, x + 2.5]),
+  });
   hallWall(k, 'z', X0, 1);
-  hallWall(k, 'z', X1, -1);
+  hallWall(k, 'z', X1, -1, [], { trimGaps: [[-35.9, -30.1]] });
   // Słupy z głowicami, podłużnice między nimi.
   for (const x of COLUMN_X)
     for (const z of COLUMN_Z) {
       must(c, 'wh_hall_column', x, z);
       box(k, x, 10.55, z, 1.5, 0.9, 1.0, 'machine', { ceiling: true });
       // Zasłania fabryczną żółtą tabliczkę „04” modelu: brudna sadzowa łata na licu.
-      box(k, x - 0.23, 1.58, z + 0.43, 0.66, 0.76, 0.03, 'machine');
+      box(k, x - 0.23, 1.58, z + 0.32, 0.53, 0.76, 0.08, 'machine');
     }
   for (const x of COLUMN_X) box(k, x, 10.1, 0, 0.5, 0.45, 82, 'machine', { ceiling: true });
 }
@@ -269,7 +303,7 @@ export function h1(c) {
   must(c, 'ab_forklift_wreck', 6, 22.5, { turn: 3 });
 
   // Gruz przy wybitej bramie (X = −12) i osłony.
-  must(c, 'ab_debris_pile', -12, 37.2, { y: 1.2 });
+  must(c, 'ab_debris_pile', -12, 39.55, { y: 1.2 });
   must(c, 'ab_roof_sheet_fallen', -16.5, 34.5);
   must(c, 'ab_roof_sheet_fallen', -12.3, 24.5, { turn: 1 });
   must(c, 'ab_debris_pile', -12.5, 26.8, { turn: 1 });
@@ -364,21 +398,32 @@ export function h2(c) {
       });
       put(c, 'ab_debris_pile', RACK_ROWS[row] - side * 1.9, z + 1.2, { turn: i % 4 });
     });
-  // Oparty regał z tunelem w alei C–D (z = −9): dekoracja + skośna płyta kolizji.
+  // Oparty regał w alei C–D: kolizje wzdłuż ram i półek z siatki GLB.
   const lean = dims('ab_rack_tall_leaning');
-  const lx = -6.5,
+  const lx = -6.4,
     lz = -9;
   c.p.reserve(R(lx - lean.w / 2, lx + lean.w / 2, lz - lean.d / 2, lz + lean.d / 2), 0);
   k.deco('ab_rack_tall_leaning', lx, 0, lz, 0);
-  const foot = lx - 1.7,
-    topX = lx + 2.6,
-    run = topX - foot,
-    rise = 7.46;
-  const len = Math.hypot(run, rise);
-  box(k, (foot + topX) / 2, rise / 2, lz, len, 0.4, lean.d, 'metal', {
-    rotation: vec(0, 0, Math.atan2(rise, run)),
-    visible: false,
-  });
+  const rackBeam = (x0, y0, x1, y1, z, thickness, depth) =>
+    box(k, lx + (x0 + x1) / 2, (y0 + y1) / 2, lz + z,
+      Math.hypot(x1 - x0, y1 - y0), thickness, depth, 'metal',
+      { rotation: vec(0, 0, Math.atan2(y1 - y0, x1 - x0)), visible: false });
+  for (const z of [-2.4, 0, 2.4]) {
+    rackBeam(-2.87, 0.89, 1.72, 7.42, z, 0.12, 0.12);
+    rackBeam(-1.69, 0.06, 2.9, 6.59, z, 0.12, 0.12);
+    rackBeam(-1.66, 0.09, -1.47, 2.91, z, 0.09, 0.08);
+    rackBeam(-1.47, 2.91, 1.44, 4.46, z, 0.09, 0.08);
+    rackBeam(1.44, 4.46, 1.68, 7.36, z, 0.09, 0.08);
+  }
+  for (const [x0, y0, x1, y1] of [
+    [-2.12, 1.10, -0.99, 1.89],
+    [-0.51, 3.40, 0.62, 4.19],
+    [1.37, 6.08, 2.5, 6.87],
+  ])
+    for (const z of [-1.825, -0.915, 0, 1.155, 1.92])
+      rackBeam(x0, y0, x1, y1, z, 0.1, 0.095);
+  for (const z of [0.62, 0.85, 1.32, 1.55])
+    rackBeam(-1.96, 1.29, -0.91, 2.02, z, 0.1, 0.18);
   // Rampa z blachy na przewrócony regał (y = 1,62).
   k.p.ramp({
     from: vec(-15, 0, -6.6),
@@ -441,8 +486,8 @@ export function h4(c) {
   const { k } = c;
   for (const [m, x, z, t] of [
     // Plandeki przy słupach północnej linii obozu, namioty po bokach.
-    ['ab_tarp_shelter', -8, 8.6, 0],
-    ['ab_tarp_shelter', 8, 8.8, 2],
+    ['ab_tarp_shelter', -2.5, 11, 1],
+    ['ab_tarp_shelter', 11, 8.8, 1],
     ['hw_camp_tent_dome', 8.4, -3, 3],
     ['hw_camp_tent_dome', -8.6, -2.8, 1],
     // Sześć materacy wokół trzech ognisk (trójkąt ok. 5,6 m).
@@ -478,15 +523,15 @@ export function h4(c) {
   ])
     put(c, m, x, z, { turn: t });
   // Linki z praniem rozpięte między słupami (z = 0 i z = 12): dobytek obozowiczów, nad głowami (≥ 2,25 m).
-  for (const z of [0, 12])
-    for (const [x0, x1] of [
-      [-9.3, -0.7],
-      [0.7, 9.3],
-    ]) {
-      box(k, (x0 + x1) / 2, 2.76, z, x1 - x0, 0.04, 0.04, 'trim');
+  for (const columnZ of [0, 12])
+    for (const x of [-10, 0]) {
+      // Półka I‑profilu ma pełny przekrój przy z = ±0,24 m.
+      const z = columnZ + 0.24;
+      const x0 = x + 0.02;
+      const x1 = x + 9.52;
+      box(k, (x0 + x1) / 2, 2.75, z, x1 - x0, 0.04, 0.04, 'trim');
       for (const f of [0.2, 0.5, 0.8]) {
-        const x = x0 + (x1 - x0) * f;
-        box(k, x, 2.49, z, 0.5, 0.48, 0.03, 'fabric');
+        box(k, x0 + (x1 - x0) * f, 2.49, z, 0.5, 0.48, 0.03, 'fabric');
       }
     }
   scatter(c, R(-11, 11, -5, 11.5), 'ab_crate_broken', 3);
@@ -508,14 +553,10 @@ export function h5(c) {
       c.p.reserve(R(x - 0.5, x + 0.5, z - 0.5, z + 0.5), 0);
     }
   // Schody: z południa (od H4) i od wschodu (od H6).
-  const s1 = stairsSolid(k, { x: -16, z: -20.55, dz: -1, width: 2.2, top: 4.2 });
-  // Niskie burty po bokach pierwszych schodów (osłona 1,1 m i zabezpieczenie boków biegu).
-  for (const sx of [-17.4, -14.6]) box(k, sx, 0.55, -23.75, 0.1, 1.1, 6.4, 'metal');
+  stairsSolid(k, { x: -16, z: -20.6, dz: -1, width: 2.2, top: 4.2, guards: [-1, 1] });
   reserve(c, -17.3, -14.7, -27, -20.5);
-  const s2 = stairsSolid(k, { x: -5.6, z: -33, dx: -1, width: 2.4, top: 4.2 });
+  stairsSolid(k, { x: -5.6, z: -33, dx: -1, width: 2.4, top: 4.2, guards: [-1, 1] });
   reserve(c, -12, -5.5, -34.4, -31.6);
-  void s1;
-  void s2;
   // Balustrady: południowa krawędź (z przerwą na schody i pomost), wschodnia (z przerwą na schody).
   railing(k, 'x', -27, -28, -17.2, 4.2);
   railing(k, 'x', -27, -14.8, -12, 4.2, { skipEnd: true });
@@ -552,10 +593,10 @@ export function h5(c) {
   for (const [m, x, z, t] of [
     ['off_executive_desk', -26.5, -40.6, 2],
     ['off_office_chair', -26.8, -39.2, 1],
-    ['off_filing_cabinet', -29.2, -37, 1],
+    ['off_filing_cabinet', -28.8, -37.3, 1],
     ['off_filing_cabinet', -22.6, -41.2, 0],
     ['off_filing_cabinet', -20.9, -41.2, 0],
-    ['wh_server_rack', -29.2, -39.6, 1],
+    ['wh_server_rack', -28.75, -39.6, 1],
     ['ab_crate_broken', -22.2, -36.2, 0],
     ['city_trash_bags', -28.9, -35.2, 0],
   ])
@@ -599,17 +640,17 @@ export function catwalk(c) {
   const { k } = c;
   // Północny odcinek pomostu: z antresoli (z = −27) do z = −16, zejście schodami na południe.
   deck(k, R(-30, -28, -27, -16), 4.2, 'scaffold_planks', 0.25);
-  stairsSolid(k, { x: -29, z: -9.6, dz: -1, width: 2, top: 4.2 });
+  stairsSolid(k, { x: -29, z: -9.6, dz: -1, width: 2, top: 4.2, guards: [-1] });
   reserve(c, -30, -28, -16, -9.5);
   railing(k, 'z', -28, -26.9, -16, 4.2);
   // Południowy odcinek: z = −3,5 … 0 i zejście na południe.
   deck(k, R(-30, -28, -3.5, 0), 4.2, 'scaffold_planks', 0.25);
-  stairsSolid(k, { x: -29, z: 6.4, dz: -1, width: 2, top: 4.2 });
+  stairsSolid(k, { x: -29, z: 6.4, dz: -1, width: 2, top: 4.2, guards: [-1] });
   reserve(c, -30, -28, 0, 6.5);
   railing(k, 'z', -28, -3.5, 0, 4.2);
   railing(k, 'x', -3.5, -30, -28, 4.2, { skipEnd: true });
   // Zawalony środek leży na posadzce.
-  must(c, 'ab_catwalk_collapsed', -28.4, -6.6, { turn: 0 });
+  must(c, 'ab_catwalk_collapsed', -28.02, -6.6, { turn: 0 });
 }
 
 // ---------------------------------------------------------------- H6
@@ -687,11 +728,11 @@ function emptiest(c) {
   }
   return [best[0] - (best[2] * 0.5) / 2 + 0.25, best[1] - (best[2] * 0.5) / 2 + 0.25, best[2] * 0.5];
 }
-/** Dokłada osłony w największych pustych kwadratach, aż żaden nie przekroczy 7,5 m. */
+/** Dokłada osłony w największych pustych kwadratach, aż żaden nie przekroczy 8 m. */
 export function fillHoles(c) {
   for (let n = 0; n < 40; n++) {
     const [cx, cz, side] = emptiest(c);
-    if (side <= 7.5) return n;
+    if (side <= 8) return n;
     let placed = false;
     const offsets = [[0, 0]];
     for (let r = 0.5; r <= 5.5; r += 0.5)

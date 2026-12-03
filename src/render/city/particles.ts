@@ -161,10 +161,15 @@ export class CityParticleBatch {
    * `nearFade` > 0: cząstka bliżej niż `nearFade × rozmiar` od kamery gaśnie (znika całkiem poniżej połowy tej odległości),
    * żeby płomień i dym z bliska nie zasłaniały ekranu.
    */
-  render(camera: Camera, growth = 0, nearFade = 0, minAngle = 0): void {
+  render(
+    camera: Camera,
+    growth = 0,
+    nearFade = 0,
+    minAngle = 0,
+    densityStep = getQuality().particleDensity,
+  ): void {
     let count = 0;
     let density = 0;
-    const densityStep = getQuality().particleDensity;
     for (const p of this.pool.particles) {
       if (p.life === 0) continue;
       density += densityStep;

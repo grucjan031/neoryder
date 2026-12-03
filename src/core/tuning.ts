@@ -517,6 +517,7 @@ export const tuning = {
     /** Wybór świateł do puli: ważność jasnych źródeł (0..1) i premia histerezy dla przydzielonych. */
     lightImportance: 0.6,
     lightKeepBonus: 0.5,
+    lightKeepFrustumM: 1,
     /** Profil plamy pod światłem: wyższy wykładnik = węższa, miększa poświata. */
     lightSpotPower: 2,
     /** Poświata neonów i hologramów na ścianie: siła, rozmiar względem napisu, mnożnik dla hologramów, profil. */
@@ -640,7 +641,7 @@ export const tuning = {
         rate: 24,
         lifeS: 0.7,
         sizeM: 0.46,
-        spreadM: 0.2,
+        spreadM: 0.16,
         offsetY: 0.26,
         riseMS: 0.84,
         driftMS: 0.2,

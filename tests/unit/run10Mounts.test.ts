@@ -1,5 +1,9 @@
-import { Box3, Euler, Matrix4, Quaternion, Vector3 } from 'three';
+import { readFile } from 'node:fs/promises';
+import { Box3, Euler, Matrix4, Quaternion, Raycaster, Vector3 } from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { expect, it } from 'vitest';
+import { tuning } from '../../src/core/tuning';
+import { wallDecalFitsBlock } from '../../src/world/dressingSchema';
 import { roomDefinitions } from '../../src/world/rooms';
 const room = roomDefinitions.get('run10')!;
 const blocks = room.blocks.filter((b) => b.visible !== false);
@@ -25,15 +29,117 @@ const isFire = (b: (typeof blocks)[number]) =>
   b.model === 'ab_pallet_fire' ||
   b.model === 'ab_candle_shrine';
 
-it('mocuje graffiti, plakaty i szyld do widocznej konstrukcji', () => {
-  for (const s of [
-    ...room.signs!,
-    ...room.decals!.filter((d) => d.surface === 'wall'),
-  ])
+it('mocuje szyld do widocznej konstrukcji', () => {
+  for (const s of room.signs!)
     expect(
       blocks.some((b) => gap(s.position, b) < 0.101),
       JSON.stringify(s),
     ).toBe(true);
+});
+
+it('mocuje cały decal ścienny do widocznej ściany lub płyty opartej na konstrukcji', async () => {
+  const raw = await readFile('public/assets/models/city/wh_hall_column.glb');
+  const { scene: column } = await new GLTFLoader().parseAsync(
+    Uint8Array.from(raw).buffer,
+    '',
+  );
+  column.updateMatrixWorld(true);
+  const ray = new Raycaster();
+  const opaque = blocks.filter(
+    (b) => !b.model && !b.ceiling && !b.walkable && !b.rotation,
+  );
+  const walls = opaque.filter(
+    (b) =>
+      b.material === 'corrugated' ||
+      b.material === 'rust' ||
+      b.material === 'smog_soot_wall',
+  );
+  for (const d of room.decals!.filter((decal) => decal.surface === 'wall')) {
+    const normal = new Vector3(Math.sin(d.yaw), 0, Math.cos(d.yaw));
+    const axis = Math.abs(normal.x) > 0.5 ? 'x' : 'z';
+    const along = axis === 'x' ? 'z' : 'x';
+    const side = Math.sign(normal[axis]);
+    const supported = opaque.some((plate) => {
+      if (!wallDecalFitsBlock(d, plate)) return false;
+      const front = plate.position[axis] + (side * plate.size[axis]) / 2;
+      if ((d.position[axis] - front) * side < -0.001) return false;
+      if (plate.size[axis] >= 0.2 - 1e-6 && walls.includes(plate)) return true;
+      const back = front - side * plate.size[axis];
+      // Próbki przy krawędziach płyty pozwalają oprzeć ją na sąsiednich pasach tej samej ściany.
+      const againstWall = [-0.49, 0, 0.49].every((u) =>
+        [-0.49, 0, 0.49].every((v) => {
+          const sample = new Vector3().copy(plate.position);
+          sample[axis] = back;
+          sample[along] += u * plate.size[along];
+          sample.y += v * plate.size.y;
+          return walls.some(
+            (wall) =>
+              wall.size[axis] >= 0.2 - 1e-6 &&
+              (wall.position[axis] - back) * side < 0 &&
+              gap(sample, wall) <= 0.1,
+          );
+        }),
+      );
+      if (againstWall) return true;
+      return (
+        axis === 'z' &&
+        blocks.some((b) => {
+          if (
+            b.model !== 'wh_hall_column' ||
+            b.rotation ||
+            gap(plate.position, b) > 0.1
+          )
+            return false;
+          // Półka słupa jest węższa od AABB. Sprawdź kontakt z siatką GLB w pasie mocowania.
+          return [-0.4, 0.4].every((v) => {
+            const point = new Vector3(
+              plate.position.x - 0.23,
+              plate.position.y + v * plate.size.y,
+              back,
+            ).sub(
+              new Vector3(
+                b.position.x,
+                b.position.y - b.size.y / 2,
+                b.position.z,
+              ),
+            );
+            ray.set(
+              point.addScaledVector(normal, 0.1),
+              normal.clone().negate(),
+            );
+            return (
+              (ray.intersectObject(column)[0]?.distance ?? Infinity) <= 0.2
+            );
+          });
+        })
+      );
+    });
+    expect(supported, JSON.stringify(d)).toBe(true);
+  }
+});
+
+it('oddziela przecinające się warstwy decali posadzki', () => {
+  const floor = room
+    .decals!.filter((d) => d.surface === 'floor')
+    .map((d) => {
+      const c = Math.abs(Math.cos(d.yaw));
+      const s = Math.abs(Math.sin(d.yaw));
+      return {
+        d,
+        x: (c * d.size.w + s * d.size.h) / 2,
+        z: (s * d.size.w + c * d.size.h) / 2,
+      };
+    });
+  for (const [i, { d, x, z }] of floor.entries())
+    for (const other of floor.slice(i + 1))
+      if (
+        Math.abs(d.position.x - other.d.position.x) < x + other.x &&
+        Math.abs(d.position.z - other.d.position.z) < z + other.z
+      )
+        expect(
+          Math.abs(d.position.y - other.d.position.y),
+          JSON.stringify([d, other.d]),
+        ).toBeGreaterThanOrEqual(0.002 - 1e-8);
 });
 it('zasila halę wyłącznie ogniskami: 10–15 źródeł, bez czerwieni i stożków', () => {
   expect(room.lights!.length).toBeLessThanOrEqual(64);
@@ -58,8 +164,10 @@ it('zasila halę wyłącznie ogniskami: 10–15 źródeł, bez czerwieni i stoż
     expect(
       barrels.some(
         (b) =>
-          Math.hypot(f.position.x - b.position.x, f.position.z - b.position.z) <
-          0.2,
+          gap(f.position, b) === 0 &&
+          Math.hypot(f.position.x - b.position.x, f.position.z - b.position.z) +
+            tuning.city.ambientFire.flame.spreadM * (f.scale ?? 1) <=
+            Math.min(b.size.x, b.size.z) / 2,
       ),
     ).toBe(true);
   for (const l of room.lights!) {
@@ -117,10 +225,14 @@ it('utrzymuje oprawy z dala od ścian i przy widocznym źródle', () => {
   }
 });
 it('zapala wyłącznie rozbite lampy: ok. 30 opraw, osiem na kablu, dwie z iskrami', () => {
-  const lamps = room.decor!.filter((d) => d.model.startsWith('ab_ceiling_lamp'));
+  const lamps = room.decor!.filter((d) =>
+    d.model.startsWith('ab_ceiling_lamp'),
+  );
   expect(lamps.length).toBeGreaterThanOrEqual(28);
   expect(lamps.length).toBeLessThanOrEqual(36);
-  expect(lamps.filter((d) => d.model.endsWith('dangling')).length).toBeGreaterThanOrEqual(6);
+  expect(
+    lamps.filter((d) => d.model.endsWith('dangling')).length,
+  ).toBeGreaterThanOrEqual(6);
   expect(room.ambientFx!.filter((f) => f.kind === 'sparks')).toHaveLength(2);
   // Żadne światło punktowe nie wisi pod stropem.
   for (const l of room.lights!) expect(l.position.y).toBeLessThan(7);
@@ -152,7 +264,9 @@ it('ma trzy snopy zimnego światła pod dziurami w dachu z kałużą i kapaniem'
     ).toBe(true);
     expect(
       room.ambientFx!.some(
-        (f) => f.kind === 'drip' && Math.hypot(f.position.x - x, f.position.z - z) < 2,
+        (f) =>
+          f.kind === 'drip' &&
+          Math.hypot(f.position.x - x, f.position.z - z) < 2,
       ),
     ).toBe(true);
   }
@@ -177,10 +291,15 @@ it('maluje graffiti: wszystkie czternaście napisów, każda strefa co najmniej 
     'tymek_crossed',
     'wire_crown_skull',
   ];
-  const graffiti = room.decals!.filter((d) => d.texture.startsWith('ab_graffiti_'));
+  const graffiti = room.decals!.filter((d) =>
+    d.texture.startsWith('ab_graffiti_'),
+  );
   expect(graffiti.length).toBeGreaterThanOrEqual(14);
   for (const n of names)
-    expect(graffiti.some((d) => d.texture === 'ab_graffiti_' + n), n).toBe(true);
+    expect(
+      graffiti.some((d) => d.texture === 'ab_graffiti_' + n),
+      n,
+    ).toBe(true);
   const zones: [string, number[]][] = [
     ['H1', [-30, 30, 18, 42]],
     ['H2', [-30, 0, -24, 18]],
@@ -200,7 +319,9 @@ it('maluje graffiti: wszystkie czternaście napisów, każda strefa co najmniej 
       ).length,
       name,
     ).toBeGreaterThanOrEqual(2);
-  const shrine = graffiti.filter((d) => d.position.x > 29 && d.position.z < -24);
+  const shrine = graffiti.filter(
+    (d) => d.position.x > 29 && d.position.z < -24,
+  );
   expect(shrine.length).toBeGreaterThanOrEqual(4);
   const biggest = graffiti.reduce((a, b) => (b.size.w > a.size.w ? b : a));
   expect(biggest.texture).toBe('ab_graffiti_dead_inside');

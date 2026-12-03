@@ -1,7 +1,7 @@
 // Mapa run10 „Skład 7”: oprawa — ogniska, rozbite lampy, snopy światła, graffiti, decale, zrzuty kontrolne.
 // Plik z prefiksem `_` nie jest generatorem.
 import { box, vec, rng, HOLES, Z0, Z1, X0, X1 } from './_run10Kit.mjs';
-import { FIRES, put, flat } from './_run10Zones.mjs';
+import { FIRES, put, mountFlatDecor } from './_run10Zones.mjs';
 
 const FIRE_COLORS = ['#ff9a3c', '#ffa63f', '#ffb347', '#ff9f3a'];
 const PI = Math.PI;
@@ -46,10 +46,10 @@ export function fires(c) {
   FIRES.forEach((f, i) => {
     const [, x, y, z, kind, power] = f;
     const { color, height } = fireLight(f, i);
-    // Beczka: płomień ~1 m nad krawędzią; ognisko z palet większe i gęstsze.
+    // Podstawa emitera mieści się w palenisku, a płomienie wznoszą się nad krawędzią.
     k.ambientFx.push({
       kind: 'fire',
-      position: vec(x, y + (kind === 'barrel' ? 0.82 : 0.32), z),
+      position: vec(x, y + (kind === 'barrel' ? 0.71 : 0.27), z),
       scale: kind === 'barrel' ? 1.7 : 2.5,
       rate: kind === 'barrel' ? 30 : 42,
     });
@@ -76,7 +76,11 @@ export function lamps(c) {
   const rnd = rng(77);
   const slots = [];
   for (const z of [-36, -24, -12, 0, 12, 24, 36])
-    for (const x of [-24, -12, 0, 12, 24]) slots.push([x + (rnd() - 0.5) * 3, z + (rnd() - 0.5) * 0.6]);
+    for (const x of [-24, -12, 0, 12, 24]) {
+      const offsetX = (rnd() - 0.5) * 3;
+      rnd(); // Zachowaj rozmieszczenie pozostałych lamp po usunięciu przesunięcia w Z.
+      slots.push([x + offsetX, z]);
+    }
   const dangling = new Set([2, 7, 11, 14, 18, 23, 27, 31]);
   let n = 0,
     glass = 0,
@@ -170,10 +174,12 @@ export function graffiti(c) {
   g('ab_graffiti_wire_crown_skull', xE, 2.6, 9, 2.4, 1.6, E);
   g('ab_graffiti_nikt_nie_wraca', xE, 2.7, -3, 3.3, 2.2, E);
   g('ab_graffiti_spiral', xE, 2.6, -15, 3.0, 2.0, E);
-  // H4: słupy obozowiska (strona północna: normalna +Z, południowa: −Z); decale leżą na AABB słupa.
-  // Lico +Z słupa ma rdzawą łatę (y 1,2–2,0), więc napisy na nim wiszą wyżej.
-  const col = (tex, x, z, side, w, h, y) =>
-    wallDecal(k, tex, x, side > 0 ? y + 1.0 : y, z + side * 0.415, w, h, side > 0 ? N : S, 0.03);
+  // Szerokie blachy przykręcone do stalowej półki słupa (rzeczywiste lico GLB na ±0,28).
+  const col = (tex, x, z, side, w, h, y) => {
+    const height = side > 0 ? y + 1 : y;
+    box(k, x, height, z + side * 0.35, w + 0.12, h + 0.12, 0.16, 'metal');
+    wallDecal(k, tex, x, height, z + side * 0.43, w, h, side > 0 ? N : S, 0.006);
+  };
   col('ab_graffiti_pusto', 0, 0, 1, 0.9, 1.35, 1.75);
   col('ab_graffiti_pusto', 0, 12, -1, 0.9, 1.35, 1.75);
   col('ab_graffiti_hollow_face', -10, 0, 1, 1.3, 0.87, 1.7);
@@ -297,16 +303,47 @@ export function exitSign(c) {
 /** Wrota bram: rolety południowe i brama wyjścia (dekoracje przy ścianie). */
 export function gates(c) {
   const { k } = c;
-  const zs = Z1 - 0.3 - 0.15;
-  for (const [x, model, dz] of [
-    [-24, 'ab_shutter_door_closed', 0],
-    [-12, 'ab_shutter_door_broken', 0],
-    [0, 'ab_shutter_door_half', 0],
-    [12, 'ab_shutter_door_closed', 0],
-    [24, 'ab_shutter_door_closed', 0],
+  const zs = Z1 - 0.3;
+  for (const [x, model] of [
+    [-24, 'ab_shutter_door_closed'],
+    [-12, 'ab_shutter_door_broken'],
+    [12, 'ab_shutter_door_closed'],
+    [24, 'ab_shutter_door_closed'],
   ])
-    k.deco(model, x, x === 0 ? 0 : 1.2, zs - dz, PI);
-  k.deco('ab_shutter_door_half', 14, 0, Z0 + 0.3 + 0.15, 0);
+    k.deco(model, x, 1.2, zs - (x === -12 ? 0.15 : 0.2), PI);
+  for (const [x, edge, side] of [[0, Z1, -1], [14, Z0, 1]]) {
+    k.deco('ab_shutter_door_half', x, 0, edge + side * 0.52, side > 0 ? 0 : PI);
+    // Nadproże podniesionej rolety i zamknięty przedsionek za drzwiami rozgrywki.
+    spanGate(k, x, 2.38, 3.4, edge + side * 0.52, 0.12);
+    box(k, x, -0.5, edge - side * 0.9, 4.5, 1, 1.8, 'concrete_raw_cast', { walkable: true });
+    for (const dx of [-2.125, 2.125])
+      box(k, x + dx, 1.7, edge - side * 0.9, 0.25, 3.4, 1.8, 'corrugated');
+    spanGate(k, x, 0, 3.4, edge - side * 1.7, 0.2);
+    box(k, x, 3.5, edge - side * 0.9, 4.5, 0.2, 1.8, 'corrugated', { ceiling: true });
+  }
+}
+
+function spanGate(k, x, bottom, top, z, depth) {
+  box(k, x, (bottom + top) / 2, z, 4, top - bottom, depth, 'corrugated');
+}
+
+/** Warstwy w miejscach przecięć różnią się o co najmniej 2 mm. */
+function layerFloorDecals(decals) {
+  const floor = decals.filter((d) => d.surface === 'floor')
+    .sort((a, b) => a.position.y - b.position.y);
+  const footprints = floor.map((d) => {
+    const c = Math.abs(Math.cos(d.yaw));
+    const s = Math.abs(Math.sin(d.yaw));
+    return { x: (c * d.size.w + s * d.size.h) / 2, z: (s * d.size.w + c * d.size.h) / 2 };
+  });
+  for (const [i, d] of floor.entries())
+    for (let j = 0; j < i; j++) {
+      const other = floor[j];
+      if (Math.abs(d.position.x - other.position.x) < footprints[i].x + footprints[j].x &&
+          Math.abs(d.position.z - other.position.z) < footprints[i].z + footprints[j].z &&
+          d.position.y < other.position.y + 0.002)
+        d.position.y = other.position.y + 0.002;
+    }
 }
 
 /** Wszystkie decale tej mapy są oświetlane (`lit`): daleko od ognia ciemne, w blasku ciepłe i czytelne. */
@@ -413,7 +450,8 @@ export function dress(c) {
   exitSign(c);
   gates(c);
   fillWalls(c);
+  mountFlatDecor(c);
+  layerFloorDecals(c.k.decals);
   litDecals(c);
-  void flat;
   return { lamps: lampsN };
 }

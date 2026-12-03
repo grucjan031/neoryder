@@ -1,5 +1,4 @@
 import { expect, it } from 'vitest';
-import { execFileSync } from 'node:child_process';
 import { ArenaNavigation } from '../../src/world/arenaNavigation';
 import { roomDefinitions } from '../../src/world/rooms';
 import { tuning } from '../../src/core/tuning';
@@ -22,14 +21,16 @@ it('łączy start z bramą wyjścia i osiemnastoma spawnami', () => {
   for (const p of [...room.spawnPoints, point(14, -41.5)])
     reach(room.playerSpawn, point(p.x, p.z, 'y' in p ? (p.y ?? 0) : 0));
 });
-it('generator opisuje sześć stref hali', () => {
-  const script =
-    "import build from './tools/arenas/run/run10.mjs';console.log(JSON.stringify(build().metadata.zones.map(z=>z.name)))";
-  const names = JSON.parse(
-    execFileSync(process.execPath, ['--input-type=module', '-e', script], {
-      encoding: 'utf8',
-    }),
-  );
+it('prowadzi przez oba progi na podesty przedsionków', () => {
+  reach(room.playerSpawn, point(0, 42.8));
+  reach(room.playerSpawn, point(14, -42.8));
+});
+it('generator opisuje sześć stref hali', async () => {
+  const generators = import.meta.glob<() => {
+    metadata: { zones: { name: string }[] };
+  }>('../../tools/arenas/run/run10.mjs', { import: 'default' });
+  const build = await generators['../../tools/arenas/run/run10.mjs']!();
+  const names = build().metadata.zones.map((zone) => zone.name);
   expect(names).toEqual([
     'Doki załadunkowe',
     'Aleje wysokiego składu',
@@ -38,6 +39,15 @@ it('generator opisuje sześć stref hali', () => {
     'Biuro na antresoli',
     'Kapliczka i wyłamana klatka',
   ]);
+});
+
+it('dochodzi na oba podesty doków od strony ramp i schodów', () => {
+  for (const side of [-1, 1]) {
+    const ramp = reach(point(side * 27.6, 32), point(side * 27.6, 39.4, 1.2));
+    expect(ramp.some((p) => p.y > 0.3 && p.y < 0.9)).toBe(true);
+    const stairs = reach(point(side * 6.7, 40.2), point(side * 9.5, 40.2, 1.2));
+    expect(stairs.some((p) => p.y > 0.1 && p.y < 1.2)).toBe(true);
+  }
 });
 it('ma w każdej strefie co najmniej dwa spawny', () => {
   const inside = (p: { x: number; z: number }, r: number[]) =>

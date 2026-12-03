@@ -76,7 +76,7 @@ function cut(a, b, gaps) {
  * `side`: kierunek do wnętrza hali (+1 / −1). `holes`: [od, do, wysokość] przejść od posadzki.
  * Dolne 2,2 m to beton, wyżej naprzemiennie blacha falista i rdza w modułach 3 m, żebra co 6 m.
  */
-export function hallWall(k, axis, at, side, holes = [], { skipRibs = [] } = {}) {
+export function hallWall(k, axis, at, side, holes = [], { skipRibs = [], trimGaps = [] } = {}) {
   const a = axis === 'x' ? X0 : Z0,
     b = axis === 'x' ? X1 : Z1;
   const put = (lo, hi, y0, y1, material, depth = WALL_T, off = 0) => {
@@ -110,7 +110,7 @@ export function hallWall(k, axis, at, side, holes = [], { skipRibs = [] } = {}) 
     put(c - 0.2, c + 0.2, 0, 12.9, 'metal', 0.22, WALL_T);
   }
   for (const y of [4.6, 8.4]) {
-    for (const [s0, s1] of cut(a, b, door))
+    for (const [s0, s1] of cut(a, b, y === 4.6 ? [...door, ...trimGaps] : door))
       put(s0, s1, y - 0.16, y + 0.16, 'trim', 0.12, WALL_T);
   }
 }
@@ -176,7 +176,7 @@ export function truss(k, z, opts = {}) {
  */
 export function stairsSolid(
   k,
-  { x, z, dx = 0, dz = 0, width, top, material = 'tread_plate', rise = 0.21 },
+  { x, z, dx = 0, dz = 0, width, top, material = 'tread_plate', rise = 0.21, guards = [] },
 ) {
   const count = Math.ceil(top / rise);
   const stepH = top / count;
@@ -200,7 +200,20 @@ export function stairsSolid(
       ),
     );
   }
-  return { run: count * depth, blocks, count };
+  const run = count * depth;
+  for (const side of guards) {
+    const edgeX = x + dz * (width / 2 - 0.06) * side;
+    const edgeZ = z + dx * (width / 2 - 0.06) * side;
+    const angle = Math.atan2(top, run);
+    box(k, edgeX + dx * run / 2, top / 2 + 1.03, edgeZ + dz * run / 2,
+      dx ? Math.hypot(run, top) : 0.07, 0.07, dz ? Math.hypot(run, top) : 0.07, 'trim',
+      { rotation: vec(-dz * angle, 0, dx * angle) });
+    for (let i = 0; i < count; i += 4) {
+      const t = (i + 0.5) * depth;
+      box(k, edgeX + dx * t, (i + 1) * stepH + 0.48, edgeZ + dz * t, 0.08, 0.96, 0.08, 'metal');
+    }
+  }
+  return { run, blocks, count };
 }
 
 /** Balustrada: słupki co 2 m, poręcz i pas pośredni; kolizja pełna (cienkie bryły). */

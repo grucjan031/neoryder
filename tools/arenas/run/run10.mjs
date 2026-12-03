@@ -4,14 +4,14 @@ import { createCtx, furnish, reach, ZONES } from './_run10Zones.mjs';
 import { dress, shots } from './_run10Dress.mjs';
 export { shots } from './_run10Dress.mjs';
 
-/** Spawny: [x, z, y]; ≥ 2 na strefę, żaden nie widzi startu (0, 39). */
+/** Spawny: [x, z, y]; ≥ 2 na strefę, żaden nie widzi startu (5, 39,5). */
 const SPAWNS = [
   [-17, 27],
   [19.5, 29.3],
-  [-9, 21],
+  [-16, 21.5],
   [-23, 14],
   [-15, 4],
-  [-13, 14],
+  [-18, 14],
   [-24, -6],
   [-6.5, -1.5],
   [15, 11],

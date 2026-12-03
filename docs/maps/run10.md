@@ -174,3 +174,36 @@ Wszystkie bloki używają istniejących materiałów (`concrete`, `concrete_raw_
 - Ogniska mają własne źródła w H2 (f03, f04, f13), pod antresolą (f10, f15) i przy klatce H6 (f14); pas x −10…10, z −30…−24 jest nadal skromnie oświetlony.
 - Pas podłogi tuż przy ognisku jest mocno rozświetlony (ciepła plama z soczystą sadzą); ognie są hojne, żeby ściany 6–8 m dalej były czytelne.
 - Brak e2e dla run10; wizualna kontrola tylko zrzutami `room-test`.
+
+### Poprawki po zgłoszeniach
+
+Współrzędne w metrach, w kolejności (x, y, z). Tabela podaje miejsca zauważonych
+usterek przed poprawką.
+
+| Miejsce | Usterka i poprawka |
+|---|---|
+| Graffiti na słupach (0, 2.75, 0.445), (0, 1.75, 11.555), (−10, 2.7, 0.445), (10, 2.7, 0.445), (−10, 1.7, 11.555), (10, 1.7, 11.555), (0, 2.7, 24.445), (10, 2.7, 24.445) | Obrys kolizji sięgał dalej niż stalowa półka, a napisy wystawały też na boki. Zamocowano osiem blach do rzeczywistych półek słupów. Łaty zasłaniające fabryczne tabliczki na 35 słupach przysunięto do tych samych półek. |
+| Kapliczka, płyta (29.675, 2.8, −33) | Wystający pas przy y = 4,6 m przecinał płytę i zasłaniał górę napisów. Pas kończy się przy krawędziach płyty. |
+| Gruz (−12, 1.2, 37.2) oraz kartony i blacha np. (−17.15, 1.2, 41.37), (11.62, 1.2, 41.61), (24.3, 0, 6.61) | Gruz przesunięto za krawędź podestu na z = 39,55. Generator sprawdza obrócone obrysy dekoracji względem płyt i przeszkód. Dla każdej niepoprawnej pozycji próbuje sąsiednich miejsc, a przy braku miejsca pomija dekorację. |
+| Zawalony pomost (−28.4, 0, −6.6), szafa (−29.2, 4.2, −37), szafa serwerowa (−29.2, 4.2, −39.6) | Modele wchodziły w ścianę lub jej żebra. Pomost przesunięto na x = −28,02, szafy na (−28.8, 4.2, −37.3) i (−28.75, 4.2, −39.6). Generator odrzuca rekwizyty wystające poza wewnętrzne lico obwodowych ścian, np. gruz (28.81, 0, −3.33) i kontener na odpady (29.27, 0, 0.62). |
+| Oparty regał (−6.5, 0, −9) | Jedna ukośna bryła przecinała puste pola ram i omijała część metalowych elementów. Kolizje odpowiadają teraz ramom, wspornikom i dolnym deskom. Regał stoi na x = −6,4. |
+| Obozowisko, plandeki planowane przy (−8, 0, 8.6) i (8, 0, 8.8) | Generator pomijał oba zajęte miejsca. Plandeki stoją przy (−2.5, 0, 11) i (11, 0, 8.8). Cztery linki na z = 0 i 12 dosunięto do stalowych półek słupów. |
+| Schody H5 (−16, 0, −20.55), (−5.6, 0, −33), zachodni pomost (−29, 0, −9.6) i (−29, 0, 6.4) | Dodano poręcze na odsłoniętych bokach. Południowy bieg antresoli dochodzi do krawędzi pokładu w z = −27. |
+| Progi (0, 0, 41.5) i (14, 0, −41.5) | Za podniesionymi roletami można było opuścić obrys posadzki. Dodano nadproża i zamknięte przedsionki z podłogą do z = ±43,8. |
+| Lampy poza pasami kratownic, np. (−24.22, 10.49, −36.27), (11.15, 10.49, −12.30), (−12.49, 10.91, 35.98) | Wyrównano lampy do pasów nośnych kratownic. Światła f03 i f06 odpowiadają ogniskom z palet, a zielone światło odpowiada szyldowi wyjścia. |
+| Kałuże (−14, 0.02, −5), (16, 0.02, −13), (0.5, 0.02, 26) i ich mniejsze nakładki. Pęknięcia i plamy m.in. (22.4, 0.0125, 35.07), (11.78, 0.0125, 4.64), (24.11, 0.0125, 14.75), (20.64, 0.0125, −2.08), (22.39, 0.0125, 31.62), (21.7, 0.0125, 30.32), (−12.11, 0.0125, −29.62) | Przecinające się naklejki dostają warstwy oddalone o co najmniej 2 mm. |
+| Spawny (−7.7, 0, 21.75) i (−13, 0, 14.5) | Były widoczne od wejścia. Przeniesiono je na (−15.29, 0, 22.21) i (−18, 0, 12). |
+| Paleniska f01–f15, np. beczka f02 (5.2, 0, 33.2) i palety f03 (−15, 0, −2.4) | Obniżono podstawy emiterów i zmniejszono rozrzut startowy płomieni. W beczce punkt narodzin w poziomie mieści się w jej otworze. |
+
+Na low renderer wybierał co czwartą pozycję z listy żywych cząstek. Gdy jedna
+gasła, indeks pozostałych się przesuwał i część płomieni pojawiała się lub
+znikała w tej samej klatce. Jakość zmienia teraz tempo emisji u źródła, a
+narodziny rozkładają się w czasie kroku. Osobno poszerzono frustum dla świateł
+już przydzielonych, żeby mały ruch kamery przy krawędzi kadru nie powodował
+naprzemiennego wygaszania i rozjaśniania. Ranking korzysta z intensywności
+bazowej, a migotanie mnoży końcową emisję światła.
+
+Scena do szybkiego sprawdzenia `?scene=room-test&room=run10&debug=1`. Na low
+podejdź od startu do beczki f02, powoli przesuwając skraj kadru przez ognisko.
+W H2 przejdź pod opartym regałem i wejdź po rampie na przewrócony regał.
+Sprawdź też mocowania napisów na słupach H4 i dojście od obu stron antresoli.
