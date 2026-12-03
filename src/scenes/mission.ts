@@ -879,6 +879,7 @@ export class MissionScene implements Scene {
   private countdown?: MissionCountdown;
   private clockPanel?: HTMLOutputElement;
   private failureMessage?: string;
+  private debugNoFail = false;
   private failureDialog?: HTMLDialogElement;
   private timed = false;
   private raceRecord?: ReturnType<MetaManager['serialize']>['speedrun'][string];
@@ -1533,7 +1534,11 @@ export class MissionScene implements Scene {
             this.runtime.bonusStates[b.id] = 'failed';
         this.signal(`alarm:${groupId}`, this.scriptedAlarm === groupId);
         const failure = this.definition.contract?.failOnAlarm;
-        if (failure?.group === groupId && this.state === 'playing')
+        if (
+          !this.debugNoFail &&
+          failure?.group === groupId &&
+          this.state === 'playing'
+        )
           this.failPayload(failure.message);
       }),
       ctx.bus.on('enemy_killed', ({ id, killer }) => {
@@ -2473,7 +2478,7 @@ export class MissionScene implements Scene {
       this.room.clearFallenEnemies();
     this.room!.step(dt, input);
     if (this.timed && this.state !== 'playing') return;
-    if (this.escortRoom?.escortHealth.dead) {
+    if (!this.debugNoFail && this.escortRoom?.escortHealth.dead) {
       this.failureMessage = ESCORT_LOST;
       this.state = 'respawning';
       this.finishPending = false;
@@ -3039,6 +3044,16 @@ export class MissionScene implements Scene {
       this.updateHints(0);
       return 'OK';
     });
+    if (this.ctx.debug && this.definition.kind === 'side')
+      register(
+        'mission nofail',
+        'mission nofail on|off — alarm kontraktu i utrata eskorty',
+        ([mode]) => {
+          if (mode !== 'on' && mode !== 'off') return 'mission nofail on|off';
+          this.debugNoFail = mode === 'on';
+          return 'OK';
+        },
+      );
     register('mission start', 'mission start <id>', (args) => {
       const mission = missionDefinitions.get(args[0] ?? '');
       if (args.length !== 1 || !mission?.level)

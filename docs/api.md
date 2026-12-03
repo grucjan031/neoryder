@@ -695,6 +695,11 @@ Pilnuje `tests/unit/sceneRegistry.test.ts` (domknięcie importów statycznych `m
 
 ## Debug — `window.__neoryder`
 
+W trybie debug `query('viewProbe')` udostępnia lokalny obiekt pomiarowy z metodami
+`snapshot()` (liczniki widoku), `programs()` i `disable(feature)`. Wywołanie
+`disable('baseline')` odtwarza poprzedni stan. Komenda misji pobocznych
+`mission nofail on|off` pomija porażkę od alarmu kontraktu i odrodzenie po utracie eskorty.
+
 W trybie debug i w e2e gra wystawia uchwyt (tylko odczyt + komendy):
 
 ```ts

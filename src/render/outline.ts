@@ -811,6 +811,7 @@ export class StylePipeline {
   private reflections: ReflectionPass | undefined;
   private wetNormals: WetNormals | undefined;
   private postFx: PostFxPass | undefined;
+  private debugCopy: FullscreenPass | undefined;
   private readonly postFxState = new PostFxState();
   private lastRenderMs = 0;
   private offEvents: (() => void) | undefined;
@@ -942,7 +943,11 @@ export class StylePipeline {
     uniforms.floorTolerance.value = Math.max(t.reflectionFloorTolerance, 0.001);
     const horizon = scene.userData.horizon as
       ReturnType<typeof horizonParameters> | undefined;
-    uniforms.fogStrength.value = horizon ? 1 : t.fogStrength;
+    uniforms.fogStrength.value = scene.userData.debugWeatherOff
+      ? 0
+      : horizon
+        ? 1
+        : t.fogStrength;
     uniforms.skyFlash.value = loadSettings().flashes ? t.skyFlash : 0;
     // Stary błysk zachowuje dokładne składowe liniowe, profile wybierają ciepłą biel.
     if (tuning.weather.skyFlashColor === '#9eadef')
@@ -1060,6 +1065,21 @@ export class StylePipeline {
       scene.overrideMaterial = override;
       scene.background = background;
       renderer.setClearColor(this.clearColor, clearAlpha);
+      if (scene.userData.debugCompositeOff) {
+        this.debugCopy ??= new FullscreenPass(
+          new ShaderMaterial({
+            uniforms: { colorMap: { value: this.colorTarget.texture } },
+            vertexShader: fullscreenVertex,
+            fragmentShader:
+              'varying vec2 vUv; uniform sampler2D colorMap; void main(){ gl_FragColor = texture2D(colorMap,vUv); }',
+            depthTest: false,
+            depthWrite: false,
+            toneMapped: false,
+          }),
+        );
+        this.debugCopy.render(renderer, target, 'composite');
+        return;
+      }
       if (t.inkWidth > 0) {
         this.edgePass.render(renderer, this.edgeTarget, 'composite');
         uniforms.edgeMap.value = this.edgeTarget.texture;
@@ -1137,6 +1157,7 @@ export class StylePipeline {
     this.skyBackground.material.dispose();
     this.composite.dispose();
     this.edgePass.dispose();
+    this.debugCopy?.dispose();
     this.edgeTarget.dispose();
     this.postFx?.dispose();
     this.bloom?.dispose();

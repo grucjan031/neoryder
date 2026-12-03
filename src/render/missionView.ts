@@ -163,6 +163,7 @@ export class MastRainView {
   });
   readonly root = new LineSegments(this.geometry, this.material);
   constructor() {
+    this.root.name = 'mast-rain';
     this.geometry.setAttribute(
       'position',
       new Float32BufferAttribute(this.positions, 3),

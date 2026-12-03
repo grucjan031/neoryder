@@ -1407,7 +1407,7 @@ npm run perf:bench -- --scenario hub,boss --quality high
 ```
 
 Opcje: `--quality low|medium|high`, `--seconds N` (pomiar, domyślnie 10), `--scenario <lista>`
-(`hub,combat,heaviest,boss,shatter,transition,arenas`), `--runs N` (domyślnie 2), `--gpu high|low`
+(`hub,combat,heaviest,boss,shatter,transition,arenas,missions,memory`), `--runs N` (domyślnie 2), `--gpu high|low`
 (`low` = `--force_low_power_gpu`), `--cpu-throttle N`, `--uncapped`, `--port`, `--load-timeout <s>`
 (limit wczytania sceny, domyślnie 45), `--idle-threshold <%>` i `--idle-timeout-min` (czekanie na
 spokojny CPU przed każdym przypadkiem), `--no-wait-idle`. Wynik: `perf-report/bench-<konfiguracja>-<data>.json`
@@ -1417,7 +1417,7 @@ i wszystkie `pageerror`/`console.error`/`console.warn` z nazwą sceny.
 
 ### Scenariusze
 
-Każdy przypadek: wczytanie, rozgrzewka 3 s, pomiar `--seconds` (god włączony). Profiler klatki
+Standardowy pomiar sceny obejmuje wczytanie, rozgrzewkę 3 s i okno `--seconds` (god włączony). Profiler klatki
 jest włączony w oknie pomiaru, więc wartości mają jego niewielki narzut.
 
 | Scenariusz   | Co mierzy                                                                                                                                                                                                                                       |
@@ -1430,11 +1430,62 @@ jest włączony w oknie pomiaru, więc wartości mają jego niewielki narzut.
 | `transition` | kryjówka → `mission start m01-maszty` (przeładowanie strony): czas do pierwszej klatki i do stanu `playing` zegarem ściennym, najdłuższe klatki podczas wczytywania, statystyki 5 s po starcie                                                  |
 | `arenas`     | 7 aren Przejęcia (`?scene=conquest&arena=`), Szturm, Kradzież rdzenia i poziom misji M01                                                                                                                                                        |
 
+`npm run perf:missions` buduje grę i uruchamia `missions,memory --md`. Opcja `--md` dodaje
+`perf-report/missions-<konfiguracja>-<data>.md` z wartościami kolejnych przebiegów oddzielonymi ukośnikiem.
+
+- `missions` domyślnie obejmuje M01–M20 i Z01–Z06. Filtr przyjmuje pełne identyfikatory, np.
+  `--mission m01-maszty,m12-sluza`. Start z kryjówki mierzy czas ścienny od komendy do pierwszej
+  klatki rAF i stanu `playing`, najdłuższe klatki ładowania oraz maksimum pierwszych 3 s gry.
+  Trasa pochodzi z `missionRoute` i pełnej kolejności celów poziomu (dla Z z warstwy zlecenia).
+  Wymagania kampanii i przyjęcie zlecenia skrypt przygotowuje przed rozpoczęciem pomiaru.
+  Trasa obejmuje start, znaczniki, cele opcjonalne i wyjście. Przy celu zamykającym misję kamera
+  stoi tuż przed strefą aktywacji od strony poprzedniego punktu, aby wejście w podsumowanie
+  nie przerwało pomiaru. JSON podaje pozycję celu i pozycję teleportu. W każdym punkcie `tp` ustawia też
+  wysokość podłogi. Przy włączonym `god` każdy kierunek 0/90/180/270° ma 1 s na ustalenie widoku
+  i stałe okno 0,75 s pomiaru, niezależne od `--seconds`. FPS i percentyle liczone są ze wspólnej
+  puli klatek. Najgorszy widok ma największy koszt etapu pipeline GPU (CPU, gdy brak próbek GPU).
+  Tabela podaje maksima calls i trójkątów tego widoku, JSON zawiera także maksima całej trasy.
+  Symbol ⚠ oznacza przy vsync 1% low < 50 FPS lub p99 > 20 ms, a w każdym trybie czas do
+  `playing` > 8 s, klatkę po starcie > 100 ms lub > 800 calls w dowolnym widoku (ADR 0011 D8).
+- `memory` uruchamia Chromium z `--js-flags=--expose-gc`. Cztery razy w tej samej karcie
+  startuje M01, czeka 5 s po `playing` i wraca przez menu pauzy z potwierdzeniem. Oba przejścia
+  przeładowują dokument. Po każdym powrocie skrypt czeka na klatkę kryjówki i 1 s ustalenia,
+  wywołuje GC i zapisuje stertę JS, geometrie
+  i tekstury kryjówki. Różnica cykli 1→4 opisuje zmianę pamięci po kolejnych startach kryjówki.
+
 Pokoje bez punktów spawnu (`noodleShop`, `restRoom`, `rooftopRest`, `shopRoom`) nie wczytują się w
 `room-test` (walidacja fal), więc przegląd je pomija (`skippedRooms` w JSON). Pomiary z 20 XI
 powstały przed dodaniem tego pominięcia i zawierają 4 wpisy `survey` z błędem wczytania.
 
 ### Metryki
+
+Opcja `node tools/perf/benchmark.mjs --port 4220 --profile-views <raport-Z1.json>`
+odtwarza trasę z raportu i wybiera trzy najdroższe kierunki według czasu GPU.
+`--mission` ogranicza zbiór identyfikatorów. Mapy źródłowe dla profilu JS daje
+`npm run build -- --configLoader runner --sourcemap hidden`. Ślady Chromium
+i próbki robocze trafiają do katalogu tymczasowego wypisanego w terminalu.
+
+Dla Z03 i Z05 narzędzie włącza `mission nofail on`: zachowuje wykrywanie,
+alarm, spotkania i obrażenia, pomija przejście do porażki od alarmu kontraktu
+oraz do odrodzenia po utracie eskorty. Przełącznik działa w misjach pobocznych
+w trybie debug. `mission nofail off` przywraca zwykłe warunki.
+
+`--features cityLights` ogranicza ablację do limitu dwóch źródeł z puli
+oświetlenia miasta (`tuning.city.maxLights`). Lista cech przyjmuje identyfikatory
+po przecinku. `--startup-only` rejestruje same starty M08, M14 i M19.
+`--cpu-only` zapisuje trzysekundowy profil JS najdroższego widoku M20 w plikach
+`m20.cpuprofile` i `cpu.json` (czasy własne oraz stosy przechodzące przez potok).
+
+Obiekt `query('viewProbe')` udostępnia `snapshot()`, `programs()` i
+`disable(feature)`. Każde wywołanie odtwarza poprzedni stan. `baseline` odtwarza
+pełny widok. `ink` zeruje szerokość tuszu i grubość konturu, `bloom`, `reflections`,
+`shadows` i `postFx` korzystają z przełączników potoku. `composite` kopiuje
+kolor do celu zamiast końcowej kompozycji i tuszu. `rim` usuwa kod poświaty
+z programów materiałów wroga. `lights` zachowuje pierwsze cztery włączone
+światła punktowe lub stożkowe w kolejności drzewa. `weather` ukrywa render
+opadu i rozbryzgów oraz wyłącza mgłę. `panorama`, `VFX` i `civilians`
+ukrywają odpowiednie obiekty sceny. `surfaces` wyłącza próbkowanie gotowych
+map komiksowych korzystających z uniformu `surfaceReady`.
 
 Średni FPS, 1% low (średnia z najgorszego 1% czasów klatek rAF, przeliczona na FPS), p99 czasu
 klatki, liczba klatek > 33,3 ms i > 50 ms, najdłuższa klatka, średnie CPU/GPU ms na etap

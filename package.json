@@ -26,7 +26,8 @@
     "bench:ai": "node tools/perf/ai.mjs",
     "review:changed": "node tools/review/changed.mjs",
     "wasm": "node tools/buildWasm.mjs",
-    "perf:bench": "vite build && node tools/perf/benchmark.mjs"
+    "perf:bench": "vite build && node tools/perf/benchmark.mjs",
+    "perf:missions": "vite build --configLoader runner && node tools/perf/benchmark.mjs --scenario missions,memory --md"
   },
   "dependencies": {
     "@dimforge/rapier3d-compat": "^0.21.0",

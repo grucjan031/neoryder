@@ -202,10 +202,12 @@ async function main(): Promise<void> {
     createScene,
     { PerspectiveCamera, Scene: ThreeScene, WebGLRenderer },
     { createRenderPipeline },
+    probeModule,
   ] = await Promise.all([
     loadScene(),
     import('three'),
     import('./render/outline'),
+    debug ? import('./render/viewProbe') : undefined,
   ]);
   bootSplash?.setProgress(0.35);
   const seed =
@@ -711,32 +713,35 @@ async function main(): Promise<void> {
   }
   const disposeConsole = debug ? createDebugConsole(command) : undefined;
   if (debug) {
+    const viewProbe = probeModule?.createViewProbe(three, camera, renderer);
     window.__neoryder = Object.freeze({
       tick: () => loop.tick,
       sceneId: () => scene.id,
       query: (name: string) =>
-        name === 'replay'
-          ? replay.status()
-          : name === 'weekly'
-            ? (scene.query?.('weekly') ?? weeklyChallenge(currentWeek(debug)))
-            : name === 'cores'
-              ? cores.selection
-              : name === 'frameProfile'
-                ? profiler?.averages
-                : name === 'renderInfo'
-                  ? renderInfo?.snapshot
-                  : name === 'audioState'
-                    ? audio.state
-                    : name === 'lastSound'
-                      ? audio.lastSound
-                      : name === 'music'
-                        ? {
-                            state: director?.state,
-                            playing: music?.playing ?? null,
-                          }
-                        : name === 'recentSounds'
-                          ? [...audio.recentSounds]
-                          : scene.query?.(name),
+        name === 'viewProbe'
+          ? viewProbe
+          : name === 'replay'
+            ? replay.status()
+            : name === 'weekly'
+              ? (scene.query?.('weekly') ?? weeklyChallenge(currentWeek(debug)))
+              : name === 'cores'
+                ? cores.selection
+                : name === 'frameProfile'
+                  ? profiler?.averages
+                  : name === 'renderInfo'
+                    ? renderInfo?.snapshot
+                    : name === 'audioState'
+                      ? audio.state
+                      : name === 'lastSound'
+                        ? audio.lastSound
+                        : name === 'music'
+                          ? {
+                              state: director?.state,
+                              playing: music?.playing ?? null,
+                            }
+                          : name === 'recentSounds'
+                            ? [...audio.recentSounds]
+                            : scene.query?.(name),
       command,
     });
   }

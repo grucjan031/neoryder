@@ -142,6 +142,7 @@ export class CityParticleBatch {
       this.pool.capacity,
     );
     this.mesh.instanceMatrix.setUsage(DynamicDrawUsage);
+    this.mesh.userData.particleKind = kind;
     if (plume) {
       this.ages = new InstancedBufferAttribute(
         new Float32Array(this.pool.capacity),
