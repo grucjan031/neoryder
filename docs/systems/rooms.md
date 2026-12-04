@@ -1,5 +1,17 @@
 # Pokoje runu — F3-03
 
+## Run14: dekoracja cel
+
+Opcjonalne `inmates` jest odrębne od `civilians`: więźniowie nie uczestniczą
+w symulacji i nie są celami walki. Kontrakt w `docs/api.md`, walidator
+`inmateSchema.ts`, czysta trajektoria w `render/inmateMotion.ts`, widok
+`render/inmateView.ts`. Każdy zajęty lokal ma gruby kolider `glass_clear`
+w stalowej ramie oraz osobną podłogę, ściany i strop. Siedem pozycji obejmuje
+siedzenie, spacer, obserwowanie szyby, odpoczynek na pryczy, ćwiczenia,
+opieranie się oraz nieruchome ciało. Lokalne seedy z numeru celi i seeda
+pokoju zapewniają powtarzalność bez zużywania generatora losowego runu.
+Dokument mapy: `docs/maps/run14.md`; scena: `?scene=room-test&room=run14`.
+
 ## Żywe zbiorniki — run13
 
 Opcjonalne `aquariums` opisuje kosmetyczne objętości wody, siedlisko i ławice.
@@ -301,3 +313,7 @@ W pierwszych trzech grupach reżyser losuje dwa punkty i wybiera ten z krótszą
 Walidator porównuje wierzch posadzki z poziomem startu z tolerancją 0,000001 m. Komórkę 1 × 1 m może podpierać kilka przylegających płyt. Dla prostokątnego bloku obróconego o ćwierć obrotu wokół Y walidator zamienia szerokość i głębokość obrysu.
 
 Pokój testowy `?scene=room-test&room=indoorTest&debug=1` ma pomost ze stopniami, światło ze stożkiem, profil wnętrza, trzy oznaczenia BHP i profilowaną ścianę. Obejdź przegrodę i wejdź na podest podczas fali, żeby sprawdzić trasę pościgu.
+
+### Reflektor obrotowy
+
+Opcjonalny wpis `setPieces[]` z rodzajem `searchlight` przyjmuje pozycję osi w metrach, bazowy azymut `yaw`, półzakres obrotu `sweepRad` (0…π), kąt skierowania w dół `tiltRad` (0…π/2) i okres pełnego cyklu `periodS` (>0). Lokalny kierunek zerowy to +Z. Soczewka, snop i plama światła śledzą ten sam zegar renderowania. Reflektor jest dekoracją bez kolizji.

@@ -10,6 +10,7 @@ export { placeBlockModel } from './staticBlocks';
 import { CivilianPopulation } from '../civilians/population';
 import { CivilianView } from '../render/civilianView';
 import { AquariumView } from '../render/aquariumView';
+import { InmateView } from '../render/inmateView';
 import { padAimTargets } from './padAimTargets';
 import { Conquest } from '../world/conquest';
 import { conquestMode, assaultMode, heistMode } from '../world/modes';
@@ -367,6 +368,9 @@ export class RoomScene implements Scene {
   private aquariumView?: AquariumView;
   private aquariumTimeS = 0;
   private aquariumReviewTimeS?: number;
+  private inmateView?: InmateView;
+  private inmateTimeS = 0;
+  private inmateReviewTimeS?: number;
   private presenter?: SquadPresenter;
   /** Siatka dla sojuszników w pokojach bez nawigacji trybu; null, gdy nie da się jej zbudować. */
   private allyNav: AllyNavigation | null | undefined;
@@ -444,6 +448,14 @@ export class RoomScene implements Scene {
     this.root.add(this.lights);
     if (this.loadModels && this.layout.aquariums?.length)
       this.aquariumView = new AquariumView(this.root, this.layout.aquariums);
+    if (this.loadModels && this.layout.inmates?.length) {
+      this.inmateView = new InmateView(
+        this.root,
+        this.layout.inmates,
+        `${'seed' in this.run ? this.run.seed : 'level'}:${this.layout.id}`,
+      );
+      await this.inmateView.load();
+    }
     if (this.layout.arena?.exclusive || this.layout.arena?.spawnRing) {
       this.staticWorld = new Group();
       this.staticWorld.name = 'static-world';
@@ -2245,6 +2257,8 @@ export class RoomScene implements Scene {
   ): void {
     this.aquariumTimeS += frameDt;
     this.aquariumView?.render(this.aquariumReviewTimeS ?? this.aquariumTimeS);
+    this.inmateTimeS += frameDt;
+    this.inmateView?.render(this.inmateReviewTimeS ?? this.inmateTimeS);
     this.civilians?.forEachPose((civilian) => {
       let view = this.civilianViews.get(civilian.current.id);
       if (!view) {
@@ -2949,6 +2963,18 @@ export class RoomScene implements Scene {
       const off = this.ctx.commands?.register(name, help, run);
       if (off) this.off.push(off);
     };
+    if (this.layout.inmates?.length)
+      register('inmates time', 'inmates time <sekundy|live>', (args) => {
+        if (args.length === 1 && args[0] === 'live') {
+          this.inmateReviewTimeS = undefined;
+          return 'Animacja więźniów: czas sceny.';
+        }
+        const time = Number(args[0]);
+        if (args.length !== 1 || !Number.isFinite(time) || time < 0)
+          return 'inmates time <sekundy|live>';
+        this.inmateReviewTimeS = time;
+        return `Czas więźniów: ${time} s`;
+      });
     if (this.layout.aquariums?.length)
       register('aquarium time', 'aquarium time <sekundy|live>', (args) => {
         if (args[0] === 'live') {
@@ -3558,6 +3584,7 @@ export class RoomScene implements Scene {
 
   dispose(): void {
     this.aquariumView?.dispose();
+    this.inmateView?.dispose();
     if (this.disposed) return;
     this.disposed = true;
     try {
