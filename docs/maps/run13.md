@@ -239,3 +239,7 @@ Pozycje w metrach, w kolejności `(x, y, z)`. Przy powtarzalnej geometrii podano
 | Okna i ekrany nad wejściem w złej wysokości lub bez podparcia | okna `(x, 1.82 → 2.235, 20.86)`, ekrany `(-8.2, 2.1, 35.74)`, `(9, 3.85, 35.74)` | Skorygowano wysokość mocowań i dodano płyty nośne ekranów w ścianie `z = 35.74`. |
 
 Audyt po poprawkach: `node tools/levels/mapAudit.mjs run11 run13` bez błędów i ostrzeżeń.
+
+## Przegląd wizualny (2026-12-04)
+
+Zrzuty `tools/screens/mapInspector.mjs --shots-only` (7 arkuszy 2×2, oś główna `z = 30 … 6,8`; `artifacts/qa1204/before/run13/`). Skały, rośliny i fauna zbiorników mieszczą się w szybach, stoją na piasku i mają naturalną skalę; nie widać z-fightingu, dziur ani rozciągniętych szyldów. Szkielet wieloryba i dźwigary stropu bez przenikań. Poprawek nie było. Poza kadrem zostały boczne alkowy (nie ma ich na osi głównej).

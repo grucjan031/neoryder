@@ -149,3 +149,7 @@ Pozycje w metrach, w kolejności `(x, y, z)`. Przy powtarzalnej geometrii podano
 | Współpłaszczyznowe boki podkładki tabliczki i marmurowej skrzynki podziękowań (z-fighting) | `(11.3, 0.92, 10.895)` | Zwężono tabliczkę do `0,88 × 0,22 m`, by podkładka nie leżała w płaszczyźnie boków skrzynki. |
 
 Audyt po poprawkach: `node tools/levels/mapAudit.mjs run11 run13` bez błędów i ostrzeżeń.
+
+## Przegląd wizualny (2026-12-04)
+
+Zrzuty `tools/screens/mapInspector.mjs --shots-only` (14 arkuszy 2×2: hol, korytarz skrzydła, wejście do kontraktu; `artifacts/qa1204/before/run11/`). Brak widocznego z-fightingu, dziur, wiszących lub przenikających się obiektów, rozciągniętych decali i szyldów. Ciemne, pełne słupy w holu są zamierzone (kolumny). Poprawek nie było. Poza kadrem zostały sale boczne poza osią kroku 9 m.

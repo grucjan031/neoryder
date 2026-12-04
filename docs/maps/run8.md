@@ -684,3 +684,11 @@ Drugi przegląd obejmuje pominięte styki konstrukcji. Pozycje w metrach `(x, y,
 | Na czterech narożnikach G1 nakładały się podstawy, szkło i listwy LED sąsiednich odcinków poręczy. | `(±18.09, 5.84, 5.91)`, `(±16.09, 5.84, 16.09)`. | Poprzeczne odcinki kończą się na bocznym licu poręczy podłużnej, z uwzględnieniem najszerszej podstawy 18 cm. |
 
 Pomiar obwiedni modeli po obrocie i skali nie wykazał nowych przecięć modeli z modelami ani ścianami; poziome dekoracje sprawdzają także istniejące testy promieni na rzeczywistym blacie GLB. Nowy `run8Geometry.test.ts` bada odsłonięte wspólne spody brył, również tego samego materiału, oraz zgodność JSON z generatorem. Testy mocowań i nawigacji pozostają zielone. Audyt: **0 error / 0 warn**. Chromium nie uruchamiano zgodnie z briefem; do ręcznego odbioru pozostaje FPP w powyższej scenie.
+
+## Przegląd wizualny (2026-12-04)
+
+Przejrzano arkusze `mapInspector --shots-only` (33 punkty × 4 kierunki, `artifacts/map_scr_qa_before/run8`): szatnia, korytarze, reaktor, antresola serwerowni i pomosty. Nie znaleziono przenikania brył, wiszących elementów, z-fightingu ani rozciągniętych szyldów.
+
+| Błąd | Pozycja | Poprawka |
+|---|---|---|
+| Brak wykrytych błędów wizualnych | n/d | Bez zmian |

@@ -279,3 +279,11 @@ Pozycje w metrach `(x, y, z)`, przed poprawką. Pominięte wcześniej styki znal
 | Oznakowanie windy, dwa znaki zagrożenia i cztery szyldy nadal miały zniekształcone proporcje. | `(8.4, 0.014, 16.2)`, `(0.5, 0.018, 4.6)`, `(-26, 0.018, -34.7)`, `(0, 3.62, 33.71)` oraz szyldy tła `(-43.98, 9, -42)`, `(-69.98, 34, -30)`, `(59.98, 23, -18)`. | Przywrócono proporcje 2:1 dla oznaczenia windy i neonów tła, 1:1 dla znaków zagrożenia i 4:1 dla nazwy stacji. |
 
 Nowy `run9Geometry.test.ts` sprawdza odsłonięte wspólne spody brył, proporcje wskazanych tekstur oraz zgodność JSON z generatorem. Pomiary obwiedni modeli po obrocie i skali nie wskazały nowych przecięć modeli. Istniejące testy pełnego podparcia naklejek, `floorY`, mocowań, spawnów i przepraw przechodzą. Audyt: **0 error / 0 warn**. Chromium nie uruchamiano; ręczny odbiór: `?scene=map-walk&map=run9&debug=1`, szczególnie świetlik i obie bramownice kładki.
+
+## Przegląd wizualny (2026-12-04)
+
+Przejrzano arkusze `mapInspector --shots-only` (40 punktów × 4 kierunki, `artifacts/map_scr_qa_before/run9`): stołówka, hala, kapsuły, peron, pociąg i antresola. Nie znaleziono przenikania brył, wiszących elementów, z-fightingu ani rozciągniętych szyldów.
+
+| Błąd | Pozycja | Poprawka |
+|---|---|---|
+| Brak wykrytych błędów wizualnych | n/d | Bez zmian |

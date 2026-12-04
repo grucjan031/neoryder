@@ -267,3 +267,13 @@ Pozycje podano w metrach `(x, y, z)`, przed poprawką. Drugi przegląd wykrył p
 | Słupki balustrad miały spody współpłaszczyznowe z listwami podstawy, także na odsłoniętych krawędziach antresoli i pomostu. | Np. `(-28, 4.2, -26.9)`, `(-28, 4.2, -3.5)`, `(-12, 4.2, -27)`. | Słupki oparto na wierzchu podstawy 12 cm, zachowując dotychczasową wysokość poręczy i boczną kolizję. |
 
 Nowy `run10Geometry.test.ts` mierzy odsłonięte wspólne spody brył i pełne obwiednie belek oraz sprawdza zgodność JSON z generatorem. Pomiary obróconych i skalowanych dekoracji oraz istniejące testy nie wykazały nowych przecięć modeli między sobą. Przejścia, spawny, podparcie naklejek, mocowania i `floorY` weryfikują dotychczasowe testy mapy; pozostają zielone. Audyt: **0 error / 0 warn**. Chromium nie uruchamiano; ręczny odbiór: `?scene=map-walk&map=run10&debug=1`, spód antresoli i wsporniki lamp w snopach.
+
+## Przegląd wizualny (2026-12-04)
+
+Przejrzano arkusze zrzutów `mapInspector --shots-only` (40 punktów × 4 kierunki) z `artifacts/map_scr_qa_before/run10`. Zrzuty z liczbami nie wykazały przenikania brył, wiszących obiektów, z-fightingu ani rozciągniętych szyldów. Jedna uwaga:
+
+| Błąd | Pozycja | Poprawka |
+|---|---|---|
+| Prześwietlenie biura na antresoli: światło ogniska f11 (moc 67, promień 17) wisi 1,5 m pod sufitem 3-metrowego pomieszczenia, tworząc jasną plamę na suficie i wypłukując całe wnętrze. | `(-25, 5.7, -38.5)`, ujęcie `p036` (−25,5, 4,2, −34,5) | Moc światła f11 obniżona z 67 do 45 w `_run10Zones.mjs`; JSON przegenerowany. Zrzut po (hotspot od samego płomienia na suficie pozostaje): `artifacts/map_scr_qa_after/run10/run10_p036.jpg`. |
+
+Otwarte (decyzja projektowa): hale H2/H4 w punktach `p005`, `p007`, `p028` są bardzo ciemne poza kręgami ognisk; nie zmieniano oświetlenia ogólnego.
