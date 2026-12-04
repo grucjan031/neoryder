@@ -1,0 +1,84 @@
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { createRunRoom, R, vec } from './_runKit.mjs';
+import { classes, gallery, hall, shell } from './_run11Kit.mjs';
+import { furnish } from './_run11Rooms.mjs';
+import { dress } from './_run11Dress.mjs';
+export { shots } from './_run11Dress.mjs';
+
+const CLASS_SPAWNS = [
+  [
+    [11.5, 12.5],
+    [16.5, 15.5],
+  ],
+  [
+    [11.5, 0.5],
+    [16.5, 6.5],
+  ],
+  [
+    [6.5, -14.5],
+    [16.5, -5.5],
+  ],
+  [
+    [5.5, -24.5],
+    [16.5, -17.5],
+  ],
+  [
+    [9.5, -37.5],
+    [16.5, -32.5],
+  ],
+];
+
+export default function generate() {
+  const k = createRunRoom({
+    id: 'run11',
+    name: 'Akademia Kurogane — piętro 64',
+    weather: 'kuroganeOfficeTower',
+    bounds: R(-16, 18, -40, 40),
+    startX: 0,
+    exitX: 0,
+  });
+  shell(k);
+  furnish(k);
+  dress(k);
+  k.arena.roomMeta({ panoramaDropM: 180 });
+  for (const [x, z] of [
+    [-11.5, 23.5],
+    [11.5, 23.5],
+    [-12.5, 30.5],
+    [12.5, 30.5],
+    [-1.5, -14.5],
+    [1.5, -36.5],
+    ...CLASS_SPAWNS.flat(),
+  ]) {
+    k.arena.floorSpawn(vec(x, 0, z));
+  }
+  k.finish({
+    zones: [
+      ['Aula', hall, 'open'],
+      ['Galeria klas', gallery, 'interior'],
+      ...classes.map((c) => [c.name, c.rect, 'dense']),
+    ],
+    points: [
+      ['A', 0, 0, 30],
+      ['B', 0, 0, 0],
+      ['C', 0, 0, -34],
+    ],
+    maxAlive: 8,
+    minSpawnDistance: 10,
+    spawnRing: { minM: 10, maxM: 27 },
+  });
+  k.arena.arenaMeta({
+    batchCellM: 40,
+    navigationCellM: 0.5,
+    navigationClearanceM: 0.4,
+    navigationHeadroomM: 2.2,
+  });
+  return k.arena;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
+  generate().write(
+    fileURLToPath(
+      new URL('../../../src/data/rooms/run11.json', import.meta.url),
+    ),
+  );

@@ -1,0 +1,122 @@
+# Run11 — Akademia Kurogane, piętro 64
+
+Szkoła funduje dzieciom stypendia, dopóki ich odpowiedzi mieszczą się w kluczu. Wycieczki szkolne odwołano. Na parterze stacji Bulwar Północny ktoś wciąż czeka na ucznia z piętra 64.
+
+Z wejścia widać otwartą księgę nad portalem auli i inkrustowany mosiężny herb w czarnym marmurze posadzki. Ten sam znak wraca w rozchylonych głowicach filarów, trzech wiszących oprawach i na afiszach stypendialnych. Za recepcją szeroka posadzka przechodzi w galerię klas wykończoną ciemnym orzechem, marmurem Nero, mosiądzem i przydymionym szkłem. W kolejnych pracowniach lekcje stają się coraz bardziej osobiste — od publicznego licznika wdzięczności, przez kabiny kalibracji wspomnień i podświetlaną makietę sektorów, aż po pojedynczy fotel pod kamerami w sali korekty postaw.
+
+## Plan
+
+Jeden poziom, posadzka na Y = 0. Północ to −Z. Liczby na brzegach oznaczają metry. Przejścia do sal leżą blisko południowego krańca każdej pracowni.
+
+```text
+                    X −4        +4                   +18
+           Z −40       +--EXIT---+---------------------+
+                       :         | 05 Korekta postaw   :
+                       :         D                     :
+             −28       :         +---------------------+
+                       :         | 04 Chór szkolny     :
+                       :         D                     :
+             −16       :         +---------------------+
+           MIASTO      : GALERIA | 03 Kartografia      :   MIASTO
+                       :         D                     :
+              −4       :         +---------------------+
+                       :         | 02 Pamięć instytucji:
+                       :         D                     :
+              +8       :         +---------------------+
+                       :         | 01 Wdzięczność      :
+                       :         D                     :
+           X −16       :         |                     :
+             +20  +----+   DDD   +---------------------+
+                  :     H E R B     plan zajęć         :
+                  :        dwie lady recepcji          :
+                  :             AULA                   :
+                  :   fotele                fotele     :
+             +40  +---------------ENTRY----------------+
+                  D otwarty próg     : fasada szklana
+```
+
+| Strefa                      | X      | Z       | Strop | Wyposażenie i rola w walce                                                                                                                                                                                                                                                                              |
+| --------------------------- | ------ | ------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Aula                        | −16…18 | 20…40   | 8,6 m | Dwie lady recepcyjne z gablotami uzbrojenia za plecami, kanapy i fotele wypoczynkowe, nisze biblioteczne oraz donice przy szybach pozwalające obejść recepcję bokiem.                                                                                                                                   |
+| Galeria klas                | −4…4   | −40…20  | 4,8 m | Długa oś strzału pod kasetonowym stropem. Po zachodniej stronie marmurowe pilastry, ławki z porzuconymi kurtkami, donice z bonsai i szafki uczniów (w tym otwarta szafka nr 19). Po wschodniej stronie naświetla z ciemnego szkła, pięć otwartych pracowni i pięć par zamkniętych drzwi do sal ćwiczeń. |
+| 01 Wdzięczność korporacyjna | 4…18   | 8…20    | 4,8 m | Dwa rzędy ławek i stanowisk zwrócone ku tablicy, osobny ekran z żywym wykresem „Licznik wdzięczności” (94,2%) oraz centralny postument „Skrzynka podziękowań” przed katedrą.                                                                                                                            |
+| 02 Pamięć instytucji        | 4…18   | −4…8    | 4,8 m | Sześć kabin kalibracyjnych z fotelami i podwieszonymi hełmami-słuchawkami za ściankami z ciemnego szkła, ściana szuflad katalogowych archiwum oraz trzy nakładające się przestrzenne herby na marmurowej tarczy.                                                                                        |
+| 03 Kartografia opieki       | 4…18   | −16…−4  | 4,8 m | Duży podświetlany stół-makieta miasta pośrodku (miniaturowe wieżowce i nitka maglevu), holograficzny globus na postumencie oraz ławki ustawione w czworobok wokół stołu.                                                                                                                                |
+| 04 Chór szkolny             | 4…18   | −28…−16 | 4,8 m | Dwu-stopniowe podesty chóralne (0,20 i 0,40 m) w półkolu z terminalami słuchowymi, słuchawkami i ćwiczeniówkami, podwyższony pulpit dyrygenta oraz fortepian holograficzny.                                                                                                                             |
+| 05 Pokój korekty postaw     | 4…18   | −40…−28 | 4,8 m | Jedyny fotel korekcyjny pośrodku sali pod krzyżakiem czterech kamer i pierścieniem światła, lustro weneckie i przeszklona kabina obserwacyjna z konsolą nadzoru, a z tyłu sali dwa rzędy ławek ustawione jak widownia. Betonowa posadzka i chłodne, surowe światło.                                     |
+
+## Przejścia i posiłki
+
+Drzwi kontraktowe mają 4 × 3 m. Wejście leży na (0, 40), start na (0, 37), a wyjście na (0, −40). Z auli do galerii prowadzi portal o szerokości 6,8 m przy Z = 20. Środki otworów do klas na X = 4 leżą kolejno przy Z = 16,8 / 4,8 / −7,2 / −19,2 / −31,2. Każdy otwór ma 3,6 × 3,1 m przed obramowaniem z ciemnego marmuru, orzecha i mosiądzu, a nad nim biegnie przeszklone naświetle.
+
+| Próg           | Otwór w ścianie      | Co widać od wejścia                                                                                                                                               |
+| -------------- | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Aula → galeria | Z = 20, X = −3,4…3,4 | Kasetonowy strop z mosiężnymi listwami, liniowymi żyrandolami i dwoma pasami światła prowadzącymi do wyjścia; po lewej neony sąsiednich wież i rząd ławek/szafek. |
+| Galeria → 01   | X = 4, Z = 15…18,6   | Rzędy ławek z plecakami i zeszytami zwrócone na tablicę, świecący wykres licznika wdzięczności oraz postument skrzynki podziękowań.                               |
+| Galeria → 02   | X = 4, Z = 3…6,6     | Ściana szuflad archiwum po lewej, fotele z podwieszonymi obręczami hełmów pośrodku i trzy nakładające się herby obok tablicy.                                     |
+| Galeria → 03   | X = 4, Z = −9…−5,4   | Podświetlany zielono stół-makieta sektorów na środku sali, ławki dookoła oraz oprawiony rysunek domu pod kinkietem na zachodniej ścianie.                         |
+| Galeria → 04   | X = 4, Z = −21…−17,4 | Półkoliste stopnie podestów z terminalami odsłuchowymi, fortepian po lewej i podwyższony pulpit dyrygenta na tle tablicy „Jeden głos”.                            |
+| Galeria → 05   | X = 4, Z = −33…−29,4 | Chłodna, surowo oświetlona sala: pojedynczy fotel pod głowicą kamer na środku, szyba kabiny nadzoru po lewej i tylne ławki widowni po prawej.                     |
+
+Szesnaście punktów posiłków obejmuje cztery stanowiska w auli, dwa w galerii i po dwa w każdej klasie (wszystkie osiągalne na siatce 1 m z zachowaniem min. 10 m od progu startowego). Dyrektor utrzymuje najwyżej ośmiu przeciwników jednocześnie.
+
+## Sufity, luksus wykończenia i żywe miasto za oknem
+
+Wszystkie strefy otrzymały pełną architekturę sufitu i ścian bez płaskich biurowych powierzchni i czarnych pustek:
+
+- **Sufity kasetonowe:** płyty akustyczne `mall_acoustic_ceiling` ujęte w belki z ciemnego orzecha (`res_dark_walnut`) z mosiężnymi listwami (`hivis`), światłem pośrednim ukrytym we wnękach (`light_panel` oraz barwne listwy strefowe) i podwieszanymi żyrandolami `res_chandelier_linear`. Nad osią auli wiszą trzy wznoszące się oprawy w kształcie rozchylonych ksiąg.
+- **Wnętrza klas i galerii:** lamperia z czarnego marmuru `res_nero_marble` z podwójną mosiężną żyłką, pilastry orzechowe, przeszklenia z przydymionego szkła (`glass`) i inkrustowane dywany zlicowane z posadzką (`Y = 0`), co eliminuje migotanie płaszczyzn i progi kolizji.
+- **Światło punktowe (22 źródła, limit 64):** ciepła baza (`#ffe5be` / `#ffae1a`) w auli, galerii i salach 01–04 kontrastuje z chłodnym, stalowobłękitnym oświetleniem sali 05 (`#dce8ff` oraz listwy `#3d7bff` bez naruszania zarezerwowanych barw Neon Noir). Wszystkie światła mają wyłączone `groundGlow`.
+- **Żywe miasto w deszczu (`kuroganeOfficeTower`, `panoramaDropM: 180`):** poza proceduralną panoramą z przelotami i gasnącymi oknami, za zachodnią i wschodnią fasadą stoi dziewięć uskokowych wieżowców z antenami, pióropuszami pary (`steam`), osiemnastoma szyldami neonowymi i hologramami (`pulse`, `buzz`, `fail`, skanowanie hologramów), dziesięcioma trójwymiarowymi ślizgaczami powietrznymi z białymi reflektorami i bursztynowymi smugami silników, dwoma głębokimi wiaduktami kolei maglev w dole kanionu oraz trzema snopami światła (`lightShaft`).
+
+## Pięć lekcji i ślady obecności uczniów
+
+W każdej pracowni i w galerii widoczne są ślady przerwanych zajęć: plecaki oparte o nogi ławek, złożone mundurki z mosiężnymi dystynkcjami przewieszone przez oparcia krzeseł, otwarte zeszyty z długopisami, kubki i termosy, porzucone świecące tablety, rozsypane arkusze na posadzce oraz mosiężne odznaki lojalności.
+
+| Pracownia         | Układ sali i rekwizyty lekcji                                                                                                                                                                                             | Polecenie z tablicy                              |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| 01 Wdzięczność    | Dwa rzędy dwuosobowych ławek zwrócone w stronę tablicy, katedra nauczyciela, osobny ekran z wykresem słupkowym „Licznik wdzięczności” oraz centralny postument „Skrzynka podziękowań” ze szczeliną wrzutową.              | „Wymień trzy rzeczy, które zawdzięczasz firmie.” |
+| 02 Pamięć         | Sześć foteli kalibracyjnych z podwieszonymi hełmami-słuchawkami i przegrodami z ciemnego szkła, ściana szuflad archiwum katalogowego, wózek aparaturowy i trzy nakładające się herby na marmurowej tarczy.                | „Zachowaj tylko zatwierdzone wspomnienie.”       |
+| 03 Kartografia    | Centralny podświetlany stół-mapa miasta z makietą wieżowców i nitką maglevu, holograficzny globus na marmurowym cokole oraz cztery ławki ustawione wokół stołu.                                                           | „Zaznacz dzielnice objęte opieką Kurogane.”      |
+| 04 Chór           | Dwa półkoliste stopnie podestów chóralnych z terminalami słuchowymi, słuchawkami i rozłożonymi ćwiczeniówkami, podwyższony pulpit dyrygenta oraz fortepian holograficzny.                                                 | „Oddychaj, kiedy oddycha chór.”                  |
+| 05 Korekta postaw | Pojedynczy fotel na mosiężnie obramowanym podeście na środku sali pod głowicą czterech kamer i ścianą monitorów, lustro weneckie i kabina obserwacyjna z konsolą nadzoru, a z tyłu dwie ławki widowni w chłodnym świetle. | „Poczekaj, aż odpowiedź stanie się twoja.”       |
+
+## Easter eggi (rzeczy pozostawione przez uczniów)
+
+Wszystkie pięć easter eggów jest widocznych bezpośrednio w grze i ma dedykowane kadry zbliżeń (`run11-eg-*.png`):
+
+| Kadr          | Gdzie szukać (X, Z)                                                                           | Co widać                                                                                                                                                                                                          |
+| ------------- | --------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `eg-01`       | Sala 01, pod blatem przedniej zachodniej ławki (`X ≈ 8,0`, `Z ≈ 12,1`)                        | Kartka z symbolem błyskawicy Iskry: „ISKRA — NIE ODDAWAJ KARTY. Pociąg na Kamienną nadal jeździ.” — odpowiedź na odwołany kurs ze stacji w `run9`.                                                                |
+| `eg-03`       | Sala 03, wewnętrzna strona zachodniej ściany pod mosiężnym kinkietem (`X ≈ 4,3`, `Z ≈ −12,8`) | Wyrwana kartka z zeszytu z rysunkiem domu i czteroosobowej rodziny, podpisem „Tu jest nasz dom.” oraz pieczątką wydziału: „ODDANE DO POPRAWY. ZNOWU. BRAK DZIELNICY W ATLASIE OPIEKI”.                            |
+| `eg-aula`     | Aula, wnęka między wschodnimi regałami bibliotecznymi z tyłu holu (`X ≈ 14,3`, `Z ≈ 37,7`)    | Ukryty przy lampce „BILET NA OKAZICIELA” kolei maglev ze stacji Bulwar Północny (peron 02, kierunek Kamienna), w którym kod zastępuje nazwisko ucznia.                                                            |
+| `eg-05`       | Sala 05, tylna ścianka ławki widowni z widokiem na fotel korekcyjny (`X ≈ 8,5`, `Z ≈ −30,9`)  | Wydrapane kreski odliczania i ostrzeżenie poprzedniego wychowanka: „NIE MÓW TAK OD RAZU / LICZ ODDECHY DO SIEDMIU. / ICH ODPOWIEDŹ NIE JEST TWOJA.”                                                               |
+| `eg-korytarz` | Galeria klas, otwarta na oścież szafka nr 19 przy zachodniej szybie (`X ≈ −3,7`, `Z ≈ −15,0`) | Podświetlony schowek z kontrabandą („SZAFKA 19 • DRUGIE DNO”): magnetofon kasetowy, termos, pudełko i spis rzeczy („Taśmy z muzyką spoza chóru, Słuchawki bez filtra korekcyjnego, Plan stacji Bulwar Północny”). |
+
+## Odtworzenie, metryki i odbiór
+
+- Generator pokoju: `node tools/arenas/run/run11.mjs` → zapisuje `src/data/rooms/run11.json` (2095 brył, 22 światła, 123 decale, 18 szyldów/hologramów, 3 `setPieces`, 16 spawnów).
+- Generator atlasów WebP: `python tools/textures/run11.py` → zapisuje `public/assets/textures/decals/ak_{lekcje,tablice,afisze,zeszyt,wystawa}.webp`.
+- Audyt mapy: `node tools/levels/mapAudit.mjs run11` → `0 error, 0 warn`.
+- Zrzuty WebGL i liczniki: `python tools/screens/run11Shots.py` → zapisuje 13 kadrów PNG w `artifacts/maps/run11/` (wymaga lokalnych portów dla serwera i Chromium CDP; pojedynczy kadr np. `python tools/screens/run11Shots.py sala-05`).
+- Podgląd w grze: `?scene=room-test&room=run11&debug=1`. Mapa pozostaje poza `roomPools` do czasu odbioru przez człowieka.
+
+### Oceny kadrów i wywołania rysowania
+
+Wszystkie kadry mieszczą się wyraźnie poniżej celu 650 wywołań rysowania z `run9` (gdzie główne kadry osiągają 614–706 wywołań) oraz poniżej limitu 1,0 mln trójkątów:
+
+| Kadr          | Wywołania przed | Wywołania po | Trójkąty po | Ocena po | Zakres weryfikacji                                                                                               |
+| ------------- | --------------: | -----------: | ----------: | -------: | ---------------------------------------------------------------------------------------------------------------- |
+| `aula`        |             375 |          600 |     320 532 | 8,5 / 10 | Kasetonowy strop z oprawami-księgami, marmurowy herb, recepcje, oś galerii i wieżowce po obu stronach.           |
+| `korytarz`    |             360 |          541 |     319 600 | 8,5 / 10 | Pełny sufit kasetonowy, zagospodarowana lewa fasada (ławki, szafki, neony miasta), naświetla i wgląd do sali 01. |
+| `sala-01`     |             351 |          531 |     319 564 | 8,0 / 10 | Rzędy ku tablicy, żywy wykres „Licznik wdzięczności”, postument „Skrzynka podziękowań”, ślady uczniów.           |
+| `sala-02`     |             333 |          498 |     319 424 | 8,0 / 10 | Sześć kabin z hełmami-słuchawkami, ściana szuflad archiwum, trzy nakładające się herby na tarczy.                |
+| `sala-03`     |             295 |          443 |     310 266 | 8,5 / 10 | Centralny podświetlany stół-mapa miasta, globus, ławki wokół stołu, rysunek domu pod kinkietem.                  |
+| `sala-04`     |             267 |          408 |     307 404 | 8,5 / 10 | Półkoliste podesty chóru, pulpit dyrygenta, terminale słuchowe z ćwiczeniówkami, fortepian.                      |
+| `sala-05`     |             248 |          354 |     302 194 | 8,5 / 10 | Pojedynczy fotel pod kamerami, lustro weneckie i kabina nadzoru, tylne ławki widowni, chłodne światło.           |
+| `miasto`      |             240 |          377 |     307 280 | 8,0 / 10 | Wielowarstwowe wieżowce w deszczu, animowane hologramy i neony, ślizgacze powietrzne, maglev w dole.             |
+| `eg-01`       |               — |          507 |     319 454 | 8,5 / 10 | Zbliżenie kartki Iskry pod ławką w sali 01 („Pociąg na Kamienną nadal jeździ”).                                  |
+| `eg-03`       |               — |          417 |     314 658 | 8,5 / 10 | Zbliżenie rysunku domu z pieczątką „Oddane do poprawy. Znowu.” w sali 03.                                        |
+| `eg-aula`     |               — |          244 |     275 580 | 8,5 / 10 | Zbliżenie biletu na okaziciela we wschodniej biblioteczce auli.                                                  |
+| `eg-05`       |               — |          337 |     307 274 | 8,5 / 10 | Zbliżenie wydrapanego napisu na tylnej ławce widowni w sali 05.                                                  |
+| `eg-korytarz` |               — |          380 |     312 876 | 9,0 / 10 | Zbliżenie otwartej szafki nr 19 ze schowkiem kontrabandy w galerii.                                              |
