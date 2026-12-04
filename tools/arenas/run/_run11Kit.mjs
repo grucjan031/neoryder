@@ -70,12 +70,12 @@ export function panel(
     nz = Math.round(Math.cos(turn * Q));
   box(
     k,
-    x - nx * 0.065,
+    x - nx * 0.085,
     y,
-    z - nz * 0.065,
-    nx ? 0.11 : w + 0.12,
+    z - nz * 0.085,
+    nx ? 0.15 : w + 0.12,
     h + 0.12,
-    nz ? 0.11 : w + 0.12,
+    nz ? 0.15 : w + 0.12,
     frameMat,
   );
   box(
@@ -118,7 +118,7 @@ export function flatSheet(
     textureBand: [row / count, (row + 1) / count],
     surface: 'floor',
     position: vec(x, y, z),
-    size: { w, h },
+    size: { w, h: Math.min(h, w / (texture === 'ak_lekcje' ? 8 / 3 : 2)) },
     yaw,
     opacity,
   });
@@ -269,8 +269,10 @@ function classCeiling(k, c) {
     box(k, bx, h - 0.31, z, 0.06, 0.025, 10.92, trimMat, opts);
   }
   for (const bz of [z - 2.0, z + 2.0]) {
-    box(k, 11, h - 0.15, bz, 12.96, 0.3, 0.28, beamMat, opts);
-    box(k, 11, h - 0.31, bz, 12.92, 0.025, 0.06, trimMat, opts);
+    for (const [left, right] of spans(4.52, 17.48, [[8.36, 8.64], [13.36, 13.64]]))
+      box(k, (left + right) / 2, h - 0.15, bz, right - left, 0.3, 0.28, beamMat, opts);
+    for (const [left, right] of spans(4.54, 17.46, [[8.47, 8.53], [13.47, 13.53]]))
+      box(k, (left + right) / 2, h - 0.31, bz, right - left, 0.025, 0.06, trimMat, opts);
   }
   // Pośrednie panele świetlne wewnątrz środkowych kasetonów.
   for (const kx of [6.5, 11, 15.5]) {
@@ -334,7 +336,9 @@ export function shell(k) {
       material: baseMat,
       thickness: 0.55,
     });
-    for (const [r, mat] of innerRects) deck(k, r, 0, mat, 0.55);
+    for (const [i, [rect, material]] of innerRects.entries())
+      k.p.slab({ rect, material, y: 0, thickness: 0.55,
+        holes: innerRects.slice(i + 1).map(([later]) => later) });
   };
 
   // 1. Posadzki stref — wszystkie rozłączne z wierzchem dokładnie na Y = 0 (zero z-fightingu i pełna drożność siatki 1 m).
@@ -449,9 +453,9 @@ export function shell(k) {
     box(k, 0, 4.65, z, 5.6, 0.3, 0.26, 'res_dark_walnut', galCeilOpts);
     box(k, 0, 4.49, z, 5.5, 0.03, 0.06, 'hivis', galCeilOpts);
     // Co drugi kaseton ma ciepłe rozświetlenie poprzeczne eliminujące ciemny sufit w perspektywie.
-    if (Math.abs(z % 6) < 0.1) {
-      box(k, 0, 4.76, z + 1.5, 3.8, 0.04, 0.28, 'light_panel', galCeilOpts);
-      box(k, 0, 4.76, z + 1.5, 1.6, 0.045, 0.08, 'neon_amber', galCeilOpts);
+    if ((z + 38) % 6 === 0) {
+      box(k, 0, 4.78, z + 1.5, 3.8, 0.04, 0.28, 'light_panel', galCeilOpts);
+      box(k, 0, 4.75, z + 1.5, 1.6, 0.02, 0.08, 'neon_amber', galCeilOpts);
     }
   }
 
@@ -500,6 +504,16 @@ export function shell(k) {
   portal(k, 'x', 40, 0, 4, 3, 'light_panel');
   portal(k, 'x', 20, 0, 6.8, 4.15, 'neon_amber');
   portal(k, 'x', -40, 0, 4, 3, 'light_panel');
+
+  // Wnęka przejmuje gracza po otwarciu drzwi kontraktowych.
+  for (const z of [-40, 40]) {
+    const side = Math.sign(z);
+    box(k, 0, -0.15, z + side * 0.5, 4.4, 0.3, 1, 'metal', { walkable: true });
+    for (const x of [-2.1, 2.1])
+      box(k, x, 1.5, z + side * 0.56, 0.2, 3, 0.88, 'metal');
+    box(k, 0, 1.5, z + side * 0.95, 4, 3, 0.1, 'metal');
+    box(k, 0, 3.1, z + side * 0.5, 4.4, 0.2, 1, 'metal', { ceiling: true });
+  }
 
   // 6. Przeszklone fasady panoramiczne.
   glazing(k, -16, 20, 40, 8.6, 1);

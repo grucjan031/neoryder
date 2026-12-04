@@ -7,7 +7,7 @@ function bench(k, x, z, side, length = 3.5) {
   for (const dz of [-length * 0.36, length * 0.36])
     box(k, x, 0.24, z + dz, 0.72, 0.48, 0.22, 'res_nero_marble');
   box(k, x + side * 0.5, 0.46, z, 0.035, 0.045, length - 0.18, 'neon_amber');
-  box(k, x - side * 0.48, 0.12, z, 0.03, 0.035, length - 0.3, 'light_panel');
+  box(k, x - side * 0.375, 0.24, z, 0.03, 0.035, length - 0.3, 'light_panel');
 }
 
 function receptionCounter(k, x, z, width, depth, row) {
@@ -26,10 +26,13 @@ function receptionCounter(k, x, z, width, depth, row) {
   const innerSide = x - Math.sign(x) * (width / 2);
   box(k, innerSide, 0.56, z, 0.05, 0.68, depth - 0.24, 'light_panel');
   box(k, innerSide - Math.sign(x) * 0.03, 1.03, z, 0.03, 0.045, depth + 0.06, 'neon_amber');
+  // Ekran kasjera osłania stanowisko posiłków za kontuarem.
+  box(k, x, 1.68, z + 0.36, 2.44, 0.96, 0.14, 'machine');
+  box(k, x, 1.76, z + 0.44, 1.45, 0.56, 0.025, 'light_panel');
   // Terminale kasowe na blacie
   for (const dx of [-width * 0.28, width * 0.28]) {
     box(k, x + dx, 1.32, z - 0.08, 0.52, 0.3, 0.1, 'machine');
-    box(k, x + dx, 1.34, z + 0.0, 0.44, 0.22, 0.025, 'light_panel');
+    box(k, x + dx, 1.34, z - 0.018, 0.44, 0.22, 0.025, 'light_panel');
   }
 }
 
@@ -53,6 +56,8 @@ function jellyfishColumn(k, x, z) {
   box(k, x, 8.36, z, 2.76, 0.88, 2.76, 'res_nero_marble', ceiling);
   box(k, x, 7.94, z, 2.84, 0.06, 2.84, 'neon_amber', ceiling);
   box(k, x, 8.06, z, 2.8, 0.07, 2.8, 'light_panel', ceiling);
+
+  box(k, x, 1.77, z - 1.22, 2.16, 1.68, 0.08, 'machine');
 
   // Niski pulpit telemetrii przed kolumną
   box(k, x, 0.52, z + 1.66, 1.35, 1.04, 0.48, 'res_nero_marble');
@@ -91,7 +96,8 @@ export function furnish(k) {
     [-1.6, -24],
   ]) {
     box(k, x, 0.64, z, 1.76, 1.28, 1.56, 'res_nero_marble');
-    box(k, x, 1.31, z, 1.86, 0.07, 1.66, 'hivis');
+    box(k, x, 1.315, z, 1.86, 0.07, 1.66, 'hivis');
+    box(k, x, 1.75, z, 1.66, 0.8, 1.2, 'machine');
     box(k, x, 0.76, z + 0.8, 1.42, 0.34, 0.035, 'machine');
     box(k, x, 1.12, z + 0.8, 1.36, 0.05, 0.03, 'neon_amber');
     box(k, x, 0.76, z - 0.8, 1.36, 0.05, 0.03, 'light_panel');
@@ -99,7 +105,7 @@ export function furnish(k) {
 
   // Witryna sklepu z pamiątkami pod tablicą darczyńcy (obniżona do 2,35 m, by nie zasłaniała tablicy).
   for (const x of [6.4, 8.9, 11.4]) {
-    box(k, x, 1.16, 35.42, 2.1, 2.32, 0.5, 'res_dark_walnut');
+    box(k, x, 1.16, 35.42, 2.1, 2.32, 0.2, 'res_dark_walnut');
     box(k, x, 2.34, 35.38, 2.18, 0.06, 0.58, 'hivis');
     box(k, x, 2.26, 35.16, 1.96, 0.04, 0.06, 'light_panel');
     for (const y of [0.62, 1.28, 1.92]) {
@@ -108,8 +114,8 @@ export function furnish(k) {
         box(
           k,
           x + i * 0.54,
-          y + 0.16,
-          35.06,
+          y + 0.155,
+          34.88,
           0.28,
           0.24,
           0.18,
@@ -120,7 +126,7 @@ export function furnish(k) {
   }
 
   // Ślady zwiedzających: porzucone bilety, plecak i dziecięcy podest przy szybie.
-  box(k, -12.8, 0.74, 31.3, 0.4, 0.36, 0.25, 'res_plush_carpet');
+  box(k, -13.25, 0.785, 31.3, 0.4, 0.36, 0.25, 'res_plush_carpet');
   box(k, 11.8, 0.1, 21.2, 0.8, 0.2, 0.7, 'metal');
   for (const [x, z] of [
     [-3.2, 28.5],

@@ -6,24 +6,27 @@ export const tunnel = R(-4, 4, -40, 12);
 const ceiling = { ceiling: true, walkable: false };
 
 export function panel(k, row, x, y, z, w, h, turn = 0, texture = 'oc_species') {
+  // Jeden wiersz obu atlasów ma 1024 × 384 px.
+  w = Math.min(w, h * 8 / 3);
+  h = w * 3 / 8;
   const yaw = (turn * Math.PI) / 2;
   const nx = Math.round(Math.sin(yaw)),
     nz = Math.round(Math.cos(yaw));
   box(
     k,
-    x - nx * 0.06,
+    x - nx * 0.031,
     y,
-    z - nz * 0.06,
-    nx ? 0.12 : w + 0.12,
+    z - nz * 0.031,
+    nx ? 0.06 : w + 0.12,
     h + 0.12,
-    nz ? 0.12 : w + 0.12,
+    nz ? 0.06 : w + 0.12,
     'res_nero_marble',
   );
   box(
     k,
-    x - nx * 0.09,
+    x - nx * 0.091,
     y,
-    z - nz * 0.09,
+    z - nz * 0.091,
     nx ? 0.06 : w + 0.2,
     h + 0.2,
     nz ? 0.06 : w + 0.2,
@@ -56,8 +59,8 @@ function glass(k, x, a, b, h) {
     );
     box(
       k,
-      x - Math.sign(x) * 0.19,
-      y + (y < 1 ? 0.12 : -0.12),
+      x - Math.sign(x) * 0.1875,
+      y,
       (a + b) / 2,
       0.035,
       0.04,
@@ -113,19 +116,20 @@ function doorWall(k, z, halfWidth, height, facing) {
   }
   // Futurystyczne dwuskrzydłowe drzwi śluzy wejściowej z bursztynową listwą rygla i czytnikiem.
   if (facing < 0) {
+    const leaf = z + 1.39;
     for (const s of [-1, 1]) {
-      box(k, s * 0.99, 1.5, z - 0.52, 1.94, 2.96, 0.06, 'container_navy');
-      box(k, s * 0.99, 2.22, z - 0.56, 1.62, 0.98, 0.045, 'lab_cleanroom_wall');
-      box(k, s * 0.99, 0.68, z - 0.56, 1.62, 0.98, 0.045, 'tread_plate');
-      box(k, s * 0.99, 1.46, z - 0.57, 1.76, 0.22, 0.05, 'machine');
+      box(k, s * 0.99, 1.5, leaf - 0.52, 1.94, 2.96, 0.06, 'container_navy');
+      box(k, s * 0.99, 2.22, leaf - 0.56, 1.62, 0.98, 0.045, 'lab_cleanroom_wall');
+      box(k, s * 0.99, 0.68, leaf - 0.56, 1.62, 0.98, 0.045, 'tread_plate');
+      box(k, s * 0.99, 1.46, leaf - 0.57, 1.76, 0.22, 0.05, 'machine');
       // Bursztynowe listwy ryglowania i centralna szczelina śluzy
-      box(k, s * 0.98, 1.46, z - 0.602, 1.68, 0.055, 0.025, 'neon_amber');
-      box(k, s * 0.07, 1.5, z - 0.602, 0.055, 2.78, 0.03, 'neon_amber');
-      box(k, s * 1.84, 1.5, z - 0.59, 0.06, 2.78, 0.03, 'hivis');
+      box(k, s * 0.98, 1.46, leaf - 0.602, 1.68, 0.055, 0.025, 'neon_amber');
+      box(k, s * 0.07, 1.5, leaf - 0.602, 0.055, 2.78, 0.03, 'neon_amber');
+      box(k, s * 1.84, 1.5, leaf - 0.59, 0.06, 2.78, 0.03, 'hivis');
       // Wizjer statusu i rygle mechaniczne
-      box(k, s * 1.12, 2.28, z - 0.595, 0.58, 0.16, 0.025, 'light_panel');
-      box(k, s * 0.42, 2.02, z - 0.595, 0.24, 0.09, 0.03, 'hivis');
-      box(k, s * 0.42, 0.92, z - 0.595, 0.24, 0.09, 0.03, 'hivis');
+      box(k, s * 1.12, 2.28, leaf - 0.595, 0.58, 0.16, 0.025, 'light_panel');
+      box(k, s * 0.42, 2.02, leaf - 0.595, 0.24, 0.09, 0.03, 'hivis');
+      box(k, s * 0.42, 0.92, leaf - 0.595, 0.24, 0.09, 0.03, 'hivis');
     }
     // Terminal kontroli dostępu przy prawym ościeżu śluzy
     box(k, -2.68, 1.26, z - 0.34, 0.28, 0.52, 0.14, 'machine');
@@ -150,8 +154,23 @@ function doorWall(k, z, halfWidth, height, facing) {
 }
 
 export function shell(k) {
-  deck(k, hall, 0, 'off_polished_granite', 0.5);
-  deck(k, tunnel, 0, 'met_rubber_floor', 0.5);
+  for (const [rect, material] of [[hall, 'off_polished_granite'], [tunnel, 'met_rubber_floor']]) {
+    const strips = [];
+    const strip = (x, z, width, length, finish) =>
+      strips.push([R(x - width / 2, x + width / 2, z - length / 2, z + length / 2), finish]);
+    for (const side of [-1, 1]) {
+      if (rect === hall) {
+        strip(side * 11.6, 24, 0.045, 23.8, 'hivis');
+        strip(side * 3.6, 22.2, 0.04, 19.6, 'neon_amber');
+      } else {
+        strip(side * 2.5, -14, 0.035, 51.8, 'light_panel');
+        for (let z = -39; z <= 10; z += 4)
+          strip(side * 2.95, z + 1.4, 0.04, 2.4, 'neon_amber');
+      }
+    }
+    k.p.slab({ rect, y: 0, material, thickness: 0.5, holes: strips.map(([r]) => r) });
+    for (const [r, finish] of strips) deck(k, r, 0, finish, 0.5);
+  }
   for (const [x, a, b, h] of [
     [-16, 12, 36, 9],
     [16, 12, 36, 9],
@@ -161,6 +180,16 @@ export function shell(k) {
     glass(k, x, a, b, h);
   doorWall(k, 36, 16, 9, -1);
   doorWall(k, -40, 4, 6.6, 1);
+
+  // Wnęka przejmuje gracza po otwarciu drzwi kontraktowych.
+  for (const z of [-40, 36]) {
+    const side = Math.sign(z);
+    box(k, 0, -0.15, z + side * 0.5, 4.4, 0.3, 1, 'metal', { walkable: true });
+    for (const x of [-2.1, 2.1])
+      box(k, x, 1.5, z + side * 0.5, 0.2, 3, 1, 'metal');
+    box(k, 0, 1.5, z + side * 0.95, 4, 3, 0.1, 'metal');
+    box(k, 0, 3.1, z + side * 0.5, 4.4, 0.2, 1, 'metal', { ceiling: true });
+  }
 
   // Pełna ściana portalu łączącego hol z tunelem: pilastry, lamperia i podświetlany fryz.
   segmentedWall(k, 'x', 12, -16, 16, 0, 9, 'metal', [[-4, 4, 0, 6.6]], 0.3);
@@ -184,28 +213,22 @@ export function shell(k) {
 
   // Szkło nad holem i tunelem: zwierzęta widoczne także nad głową.
   box(k, 0, 9.05, 24, 32, 0.1, 24, 'glass_clear', ceiling);
-  box(k, 0, 6.67, -14, 7.86, 0.08, 51.86, 'glass_clear', ceiling);
+  box(k, 0, 6.67, -14, 8.0, 0.08, 52.0, 'glass_clear', ceiling);
   for (let z = -39; z <= 10; z += 4) {
-    box(k, 0, 6.4, z, 8, 0.3, 0.24, 'metal', ceiling);
-    box(k, 0, 6.22, z, 7.6, 0.04, 0.07, 'hivis', ceiling);
+    box(k, 0, 6.4, z, 7.66, 0.3, 0.24, 'metal', ceiling);
+    box(k, 0, 6.23, z, 7.6, 0.04, 0.07, 'hivis', ceiling);
     for (const s of [-1, 1]) {
-      box(k, s * 3.45, 6.12, z, 0.5, 0.1, 0.4, 'light_panel', ceiling);
-      box(k, s * 2.95, 0.012, z + 1.4, 0.04, 0.02, 2.4, 'neon_amber');
+      box(k, s * 3.45, 6.16, z, 0.5, 0.1, 0.4, 'light_panel', ceiling);
     }
   }
   for (let z = 12; z <= 36; z += 4) {
-    box(k, 0, 8.84, z, 32, 0.32, 0.24, 'metal', ceiling);
-    box(k, 0, 8.65, z, 31.7, 0.035, 0.06, 'hivis', ceiling);
+    box(k, 0, 8.84, z, 31.66, 0.32, 0.24, 'metal', ceiling);
+    box(k, 0, 8.66, z, 31.5, 0.04, 0.06, 'hivis', ceiling);
   }
   for (const x of [-10, 0, 10])
-    box(k, x, 8.9, 24, 0.18, 0.2, 24, 'metal', ceiling);
+    for (let z = 14; z < 36; z += 4)
+      box(k, x, 8.9, z, 0.18, 0.2, 3.76, 'metal', ceiling);
 
-  // Kierunkowe inkrustacje posadzki prowadzące przez oś wejścia do tunelu.
-  for (const s of [-1, 1]) {
-    box(k, s * 11.6, 0.012, 24, 0.045, 0.02, 23.8, 'hivis');
-    box(k, s * 3.6, 0.012, 22.2, 0.04, 0.02, 19.6, 'neon_amber');
-    box(k, s * 2.5, 0.012, -14, 0.035, 0.02, 51.8, 'light_panel');
-  }
   k.rainShelters.push(
     { position: vec(0, 4.5, 24), size: vec(32, 9, 24) },
     { position: vec(0, 3.3, -14), size: vec(8, 6.6, 52) },

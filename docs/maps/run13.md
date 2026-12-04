@@ -222,3 +222,20 @@ Nie zmieniono innych map, ich danych ani zastanych plików `graphify-out`.
 Nie wykonywano commita ani zmiany gałęzi. Review architekta i odbiór w walce
 pozostają po stronie prowadzącego; mapa nadal jest dostępna do oględzin jako
 `room-test&room=run13`.
+
+## Przegląd błędów (2026-12-04)
+
+Pozycje w metrach, w kolejności `(x, y, z)`. Przy powtarzalnej geometrii podano osie lub zakres występowania. Zmiany wprowadzono w `tools/arenas/run/_run13*.mjs` i `src/render/aquariumModels.ts`, a `src/data/rooms/run13.json` odtworzono bez różnic.
+
+| Błąd | Pozycja | Poprawka |
+|---|---|---|
+| Skały i inne dekoracje zbiorników wystawały poza szybę (17 z 118 skał), np. skała zbiornika `reef-east` przy `(17.2, 0.48, 16.3)` przez szybę `x = 16` i `migration-east` przy `(5.4, 0.44, -34.9)` przez szybę `x = 4` | wszystkie zbiorniki, `reef-east (17.2, 0.48, 16.3)`, `migration-east (5.4, 0.44, -34.9)` | Każdą dekorację skalowano i przesuwano (`seatDecoration`) tak, by mieściła się we wnętrzu zbiornika (margines 25 cm od szyb, 5 cm od wody) i stała na piasku o grubości `aquariumSandDepth = 0.08`. |
+| Wieloryb zawieszony pod kątem i poza osią szklanego stropu | `(0, 5.54, 24)` | Ustawiono szkielet bez obrotu, a jego grzbiet zakończono przy wysokości `y = 8.64`. |
+| Współpłaszczyznowe i zbyt wąskie belki oraz szyby stropu | `(0, 6.67, -14)`, belki `(0, 6.4, z)`, `(0, 8.84, z)` | Szybę poszerzono do `8,0 × 52,0 m`, belki skrócono do lic wnętrza, a dźwigary dachu podzielono na odcinki `3,76 m`. |
+| Pasy inkrustacji w posadzce nałożone na płytę w tej samej płaszczyźnie | `(±11.6, 0, 24)`, `(±3.6, 0, 22.2)`, `(±2.5, 0, -14)`, `(±2.95, 0, z + 1.4)` | Wycięto otwory w płycie posadzki i ułożono pasy jako osobne warstwy. |
+| Drzwi, kasy i ekrany wchodzące w ściany lub wiszące bez mocowania | skrzydła `(±0.99, 1.5, z + 0.87)`, ekrany `(x, 1.68 / 1.77, z + 0.36 / -1.22)`, panel `(-3.29, 1.58, -36)` | Ustawiono skrzydła i okucia na licu ściany oraz dodano płyty nośne ekranów. |
+| Brak wnęk przy drzwiach kontraktowych | `(0, 0, -40.5)`, `(0, 0, 36.5)` | Dodano wnęki z posadzką, ścianami i sufitem. Światła przy wnękach ustawiono na `floorY: 0`. |
+| Spawny wrogów na linii wzroku wejścia lub w pobliżu kolizji | `(-8, 0, 15.5)`, `(8, 0, 15.5)`, `(-11.5, 0, 27.5)`, `(11.5, 0, 27.5)`, `(-1.5, 0, 0.5)`, `(2, 0, -12.5)` | Przeniesiono spawny poza linię wzroku wejścia i z dala od kolizji. |
+| Okna i ekrany nad wejściem w złej wysokości lub bez podparcia | okna `(x, 1.82 → 2.235, 20.86)`, ekrany `(-8.2, 2.1, 35.74)`, `(9, 3.85, 35.74)` | Skorygowano wysokość mocowań i dodano płyty nośne ekranów w ścianie `z = 35.74`. |
+
+Audyt po poprawkach: `node tools/levels/mapAudit.mjs run11 run13` bez błędów i ostrzeżeń.

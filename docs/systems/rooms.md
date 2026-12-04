@@ -20,6 +20,11 @@ zapisu i losowań runu. Przy `loadModels=false` nie jest tworzony.
 `dispose()` zwalnia wszystkie własne zasoby; cache modeli miejskich pozostaje
 niezmieniony. Pozostałe pokoje bez tego pola zachowują dotychczasowe zachowanie.
 
+Dekoracje siedliska (`seatDecoration` w `aquariumModels.ts`) są osadzane
+indywidualnie: każda jest w razie potrzeby zmniejszana i przesuwana tak, by
+mieściła się we wnętrzu zbiornika (margines od szyb do 25 cm, od lustra wody
+do 5 cm, uwzględniając kołysanie) i stała na piasku (`aquariumSandDepth`).
+
 Próba w 30 sekund: `?scene=room-test&room=run13&debug=1`, `god on`, `run clear`,
 `tp -15.2 26.4 106 28`, `aquarium time 12`, potem `aquarium time 13`.
 Rekin zmienia pozycję; `aquarium time live` przywraca płynną animację.

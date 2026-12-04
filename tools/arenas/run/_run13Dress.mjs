@@ -376,10 +376,10 @@ export function dress(k) {
   k.arena.roomMeta({ aquariums: livingTanks() });
 
   // Podwieszony szkielet płetwala pod szklanym stropem holu, na tle wody i płaszczek
-  k.deco('oc_whale', 0, 6.35, 24.4, -0.22, 1.08);
+  k.deco('oc_whale', 0, 8.64 - 2.88 * 1.08, 24, 0, 1.08);
   k.decals.push({
     texture: 'oc_gallery',
-    position: vec(0, 0, 26.2),
+    position: vec(0, 0.006, 26.2),
     size: { w: 6.2, h: 6.2 },
     surface: 'floor',
     yaw: 0,
@@ -391,7 +391,7 @@ export function dress(k) {
     k.signs.push({
       kind: 'holo',
       texture: 'oc_telemetry',
-      position: vec(x, 1.82, 20.88),
+      position: vec(x, 2.235, 20.86),
       size: { w: 2.2, h: 1.1 },
       yaw: 0,
       tint: '#fff1d6',
@@ -399,6 +399,7 @@ export function dress(k) {
   }
 
   // Tablice instytucji na pełnych ścianach
+  box(k, 0, 5.75, 35.74, 6.54, 2.56, 0.12, 'metal');
   panel(k, 6, 0, 5.75, 35.56, 9.6, 2.4, 2);
   panel(k, 7, 0, 4.65, -39.72, 3.4, 1.0, 0);
   panel(k, 0, -10.4, 3.6, 12.26, 5.6, 2.1);
@@ -417,19 +418,21 @@ export function dress(k) {
   }
 
   // Oświetlenie punktowe (8 źródeł przy oprawach): zasięgi dobrane tak, by nie dawać białych plam na szkle akwariów.
-  k.light(0, 9.75, 24.4, '#fff1d6', 24, 15.2, { groundGlow: false });
-  k.light(-7.8, 1.5, 29.9, '#fff1d6', 14, 5.5, { groundGlow: false });
-  k.light(7.8, 1.5, 29.9, '#fff1d6', 14, 5.5, { groundGlow: false });
-  k.light(0, 3.1, 35.0, '#ffae1a', 13, 5.4, { groundGlow: false });
-  k.light(0, 6.4, 12.7, '#fff1d6', 14, 2.5, { groundGlow: false });
-  k.light(-1.6, 1.35, 2, '#fff1d6', 11, 2.3, { groundGlow: false });
-  k.light(1.6, 1.35, -10, '#fff1d6', 11, 2.3, { groundGlow: false });
-  k.light(-1.6, 1.35, -24, '#fff1d6', 11, 2.3, { groundGlow: false });
+  k.light(0, 8.5, 24, '#fff1d6', 24, 15.2, { groundGlow: false, floorY: 0 });
+  k.light(-7.8, 1.5, 29.9, '#fff1d6', 14, 5.5, { groundGlow: false, floorY: 0 });
+  k.light(7.8, 1.5, 29.9, '#fff1d6', 14, 5.5, { groundGlow: false, floorY: 0 });
+  k.light(0, 3.1, 35.0, '#ffae1a', 13, 5.4, { groundGlow: false, floorY: 0 });
+  k.light(0, 6.4, 12.7, '#fff1d6', 14, 2.5, { groundGlow: false, floorY: 0 });
+  k.light(-1.6, 1.36, 2.87, '#fff1d6', 11, 2.3, { groundGlow: false, floorY: 0 });
+  k.light(1.6, 1.36, -9.13, '#fff1d6', 11, 2.3, { groundGlow: false, floorY: 0 });
+  k.light(-1.6, 1.36, -23.13, '#fff1d6', 11, 2.3, { groundGlow: false, floorY: 0 });
 
   // Trzy odkrycia narracyjne: odwołana wycieczka, darczyńca i niepokorny rekin nr 19.
+  for (const [x,y,w] of [[-8.2,2.1,3.3],[9,3.85,2.9]])
+    box(k, x, y, 35.74, w, 1.28, 0.12, 'metal');
   panel(k, 0, -8.2, 2.1, 35.56, 3.4, 1.2, 2, 'oc_secrets');
   panel(k, 1, 9.0, 3.85, 35.56, 2.8, 1.2, 2, 'oc_secrets');
-  panel(k, 2, -3.28, 1.58, -36, 2.0, 0.9, 1, 'oc_secrets');
+  panel(k, 2, -3.29, 1.58, -36, 2.0, 0.9, 1, 'oc_secrets');
   box(k, -3.66, 0.8, -36, 0.5, 1.6, 2.2, 'res_nero_marble');
 }
 

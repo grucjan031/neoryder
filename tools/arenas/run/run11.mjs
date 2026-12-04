@@ -42,12 +42,12 @@ export default function generate() {
   dress(k);
   k.arena.roomMeta({ panoramaDropM: 180 });
   for (const [x, z] of [
-    [-11.5, 23.5],
-    [11.5, 23.5],
-    [-12.5, 30.5],
-    [12.5, 30.5],
-    [-1.5, -14.5],
-    [1.5, -36.5],
+    [-8, 22.5],
+    [8, 22.5],
+    [-6, 24],
+    [6, 24],
+    [5, -14],
+    [5.5, -35.5],
     ...CLASS_SPAWNS.flat(),
   ]) {
     k.arena.floorSpawn(vec(x, 0, z));

@@ -988,16 +988,54 @@ export function aquariumAnimal(
   return m.finish();
 }
 
-export function habitatGeometry(
+type TankSize = { x: number; y: number; z: number };
+
+// Cokół szyby sięga 17 cm w głąb wody, a ściana śluzy 20 cm.
+function seatDecoration(geometry: BufferGeometry, size: TankSize): void {
+  const pos = geometry.getAttribute('position');
+  const sway = geometry.getAttribute('aquariumSway');
+  const min = new Vector3(Infinity, Infinity, Infinity);
+  const max = new Vector3(-Infinity, -Infinity, -Infinity);
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+    const dx = Math.abs(sway.getX(i)), dz = 0.65 * dx;
+    min.x = Math.min(min.x, x - dx);
+    max.x = Math.max(max.x, x + dx);
+    min.y = Math.min(min.y, y);
+    max.y = Math.max(max.y, y);
+    min.z = Math.min(min.z, z - dz);
+    max.z = Math.max(max.z, z + dz);
+  }
+
+  const halfX = size.x / 2 - Math.min(0.25, size.x / 4);
+  const halfZ = size.z / 2 - Math.min(0.25, size.z / 4);
+  const floor = -size.y / 2 + Math.min(aquariumSandDepth, size.y / 4);
+  const ceiling = size.y / 2 - Math.min(0.05, size.y / 4);
+  const scale = Math.min(1, 2 * halfX / (max.x - min.x),
+    (ceiling - floor) / (max.y - min.y), 2 * halfZ / (max.z - min.z));
+  const shift = (lo: number, hi: number, half: number) =>
+    Math.max(-half - lo * scale, Math.min(0, half - hi * scale));
+
+  if (scale < 1) {
+    geometry.scale(scale, scale, scale);
+    for (let i = 0; i < sway.count; i++) sway.setX(i, sway.getX(i) * scale);
+  }
+  geometry.translate(shift(min.x, max.x, halfX), floor - min.y * scale,
+    shift(min.z, max.z, halfZ));
+}
+
+export const aquariumSandDepth = 0.08;
+
+export function* habitatDecorations(
   seed: number,
   count: number,
-  size: { x: number; y: number; z: number },
+  size: TankSize,
   noise: (i: number) => number,
   glassSign = 0,
-): BufferGeometry {
-  const m = new AquariumModel(true);
+): Generator<BufferGeometry> {
   const base = -size.y / 2;
   for (let i = 0; i < count; i++) {
+    const m = new AquariumModel(true);
     const rawX = noise(i * 7 + seed) - 0.5;
     // Zagęszczamy rafę w pasie dobrze widocznym zza szyby, zachowując głębię tła.
     const biasedX =
@@ -1141,7 +1179,16 @@ export function habitatGeometry(
         );
       }
     }
+    const geometry = m.finish(false);
+    seatDecoration(geometry, size);
+    yield geometry;
   }
-  if (!count) m.add(new IcosahedronGeometry(0.01), '#42546c', 0, base, 0);
-  return m.finish(false);
+}
+
+export function habitatGeometry(...args: Parameters<typeof habitatDecorations>): BufferGeometry {
+  const decorations = [...habitatDecorations(...args)];
+  if (!decorations.length) return new BufferGeometry().setAttribute('position', new Float32BufferAttribute([], 3));
+  const habitat = mergeGeometries(decorations)!;
+  decorations.forEach((g) => g.dispose());
+  return habitat;
 }

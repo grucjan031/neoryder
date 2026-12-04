@@ -42,7 +42,7 @@ function neighborTower(k, cfg) {
 
   // Dach: anteny, klimatyzatory i smuga pary w wietrze.
   deco(k, 'city_antenna', x, top + crownH + 1.1, z, side < 0 ? Q : -Q);
-  deco(k, 'city_ac_unit', x + side * 1.2, top + 0.1, z + 1.4, 0);
+  deco(k, 'city_ac_unit', x + side * (w * 0.36 + 0.58), top, z + 1.4, 0);
   k.fx('steam', x, top + crownH + 1.2, z, 0.65);
 
   const face = x - side * (w / 2 + 0.05);
@@ -72,12 +72,14 @@ function neighborTower(k, cfg) {
 
   // Migający szyld neonowy na fasadzie.
   if (neonTex) {
+    const width = Math.min(w * 0.78, 8.2);
+    box(k, face, top - 4.4, z, 0.11, 4.0, width + 0.1, 'machine');
     k.neon(
       neonTex,
-      face - side * 0.1,
+      face - side * 0.145,
       top - 4.4,
       z,
-      Math.min(w * 0.78, 8.2),
+      width,
       3.9,
       -side * Q,
       neonTint,
@@ -131,11 +133,9 @@ function canyonMaglevViaduct(k, x, deckY, trainZ, dirZ) {
 export function dress(k) {
   // 1. OŚWIETLENIE WNĘTRZ: oprawy kasetonowe `res_chandelier_linear`, zero przepalonych plam na suficie!
   // Galeria klas (60 m): oprawy i ciepłe światła punktowe rozłożone równomiernie.
-  for (const z of [15, 3, -9, -21, -33]) {
+  for (const z of [15, 3, -9, -21, -33, -37]) {
     deco(k, 'res_chandelier_linear', 0, 4.8 - 0.45, z, 0);
-  }
-  for (const z of [15.5, 4.5, -6.5, -17.5, -28.5, -37.5]) {
-    k.light(-0.2, 2.85, z, '#ffd3a0', 22, 15, {
+    k.light(0, 4.04, z, '#ffd3a0', 22, 15, {
       floorY: 0,
       groundGlow: false,
       cone: false,
@@ -147,33 +147,33 @@ export function dress(k) {
     const { z, accent, cold } = c;
     if (cold) {
       // Sala 05 Korekta postaw: surowe oprawy techniczne i zimne światło nad pojedynczym krzesłem.
-      deco(k, 'lab_ceiling_strip', 8.6, 4.8 - 0.35, z + 3.2, 0);
-      deco(k, 'lab_ceiling_strip', 14.2, 4.8 - 0.35, z + 3.2, 0);
+      deco(k, 'lab_ceiling_strip', 8.6, 4.4775 - 0.35, z + 2.0, 0);
+      deco(k, 'lab_ceiling_strip', 14.2, 4.4775 - 0.35, z + 2.0, 0);
       k.light(11.4, 2.75, z - 1.2, '#dce8ff', 5, 9, {
         floorY: 0,
         groundGlow: false,
         cone: false,
       });
-      k.light(14.2, 2.55, z + 2.8, COLOR.blue, 14, 13, {
+      k.light(14.2, 3.85, z + 2.0, COLOR.blue, 14, 13, {
         floorY: 0,
         groundGlow: false,
         cone: false,
         flicker: { pattern: 'buzz', strength: 0.16 },
       });
-      k.light(6.0, 2.45, z - 3.4, COLOR.blue, 12, 10, {
+      k.light(6.15, 1.65, z - 4.0, COLOR.blue, 12, 10, {
         floorY: 0,
         groundGlow: false,
         cone: false,
       });
     } else {
-      deco(k, 'res_chandelier_linear', 8.5, 4.8 - 0.45, z + 0.6, 0);
-      deco(k, 'res_chandelier_linear', 13.8, 4.8 - 0.45, z - 1.8, 0);
-      k.light(8.5, 2.6, z + 1.4, '#ffd3a0', 17, 14, {
-        floorY: 0,
+      deco(k, 'res_chandelier_linear', 8.5, 4.4775 - 0.45, z + 0.6, Q);
+      deco(k, 'res_chandelier_linear', 13.5, 4.4775 - 0.45, z - 2.0, 0);
+      k.light(8.5, 3.75, z + 0.6, '#ffd3a0', 17, 14, {
+        floorY: c.index === 3 ? 0.2 : 0,
         groundGlow: false,
         cone: false,
       });
-      k.light(13.8, 2.6, z - 2.0, COLOR[accent], 18, 14, {
+      k.light(13.5, 3.75, z - 2.0, COLOR[accent], 18, 14, {
         floorY: 0,
         groundGlow: false,
         cone: false,
@@ -246,10 +246,10 @@ export function dress(k) {
 
   // Aula: żyrandole liniowe nad strefami recepcji oraz trzy monumentalne oprawy-księgi na osi.
   for (const x of [-11.2, 11.2]) {
-    for (const z of [24.5, 34.5]) {
-      deco(k, 'res_chandelier_linear', x, 8.6 - 0.45, z, 0);
+    for (const z of [25, 35]) {
+      deco(k, 'res_chandelier_linear', x, 8.0925 - 0.45, z, 0);
     }
-    k.light(x, 4.5, 31.5, '#ffd3a0', 46, 20, {
+    k.light(x, 7.3, 35, '#ffd3a0', 46, 20, {
       floorY: 0,
       groundGlow: false,
       cone: false,
@@ -271,15 +271,15 @@ export function dress(k) {
       box(
         k,
         side * 2.04,
-        (8.6 + y + 0.43) / 2,
+        (8.6 + y + 0.40) / 2,
         z,
         0.045,
-        8.6 - y - 0.43,
+        8.6 - y - 0.40,
         0.045,
         'metal',
       );
     }
-    k.light(0, y - 1.15, z, '#ffd3a0', 38, 22, {
+    k.light(0, y - 0.7, z, '#ffd3a0', 38, 22, {
       floorY: 0,
       groundGlow: false,
       cone: false,

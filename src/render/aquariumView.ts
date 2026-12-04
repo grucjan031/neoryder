@@ -27,7 +27,7 @@ import type {
 } from '../world/aquariumSchema';
 import { gradientMap } from './materials';
 import { aquariumNoise, aquariumPose } from './aquariumMotion';
-import { aquariumAnimal, habitatGeometry } from './aquariumModels';
+import { aquariumAnimal, aquariumSandDepth, habitatGeometry } from './aquariumModels';
 
 interface ShoalView {
   tank: AquariumDefinition;
@@ -210,10 +210,10 @@ export class AquariumView {
       };
       sandMat.customProgramCacheKey = () => 'aquarium-sand';
       const sand = this.mesh(
-        new BoxGeometry(s.x - 0.1, 0.08, s.z - 0.1),
+        new BoxGeometry(s.x - 0.1, aquariumSandDepth, s.z - 0.1),
         sandMat,
       );
-      sand.position.set(p.x, p.y - s.y / 2 + 0.04, p.z);
+      sand.position.set(p.x, p.y - s.y / 2 + aquariumSandDepth / 2, p.z);
 
       const glassSign = Math.abs(p.x) > 4 ? -Math.sign(p.x) : 0;
       const habitatMat = new MeshToonMaterial({

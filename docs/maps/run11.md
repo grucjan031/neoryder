@@ -130,3 +130,22 @@ Wszystkie kadry mieszczą się wyraźnie poniżej celu 650 wywołań rysowania z
 | `eg-aula`     |               — |          244 |     277 430 | 8,5 / 10 | Zbliżenie biletu na okaziciela we wschodniej biblioteczce auli.                                                  |
 | `eg-05`       |               — |          343 |     310 548 | 8,5 / 10 | Zbliżenie wydrapanego napisu na tylnej ławce widowni w sali 05.                                                  |
 | `eg-korytarz` |               — |          380 |     315 996 | 9,0 / 10 | Zbliżenie otwartej szafki nr 19 ze schowkiem kontrabandy w galerii.                                              |
+
+## Przegląd błędów (2026-12-04)
+
+Pozycje w metrach, w kolejności `(x, y, z)`. Przy powtarzalnej geometrii podano osie lub zakres występowania. Zmiany wprowadzono w generatorach `tools/arenas/run/_run11*.mjs`, a `src/data/rooms/run11.json` odtworzono bez różnic.
+
+| Błąd | Pozycja | Poprawka |
+|---|---|---|
+| Wolne końce belek stropu auli i wystające poza lico wykończenia belki oraz listwy | `(11, 8.45, 14…36)`, `y = 8.6` | Belki i listwy podzielono na odcinki omijające zawiesia i dociągnięto do wewnętrznych lic ścian. Zawiesia osadzono na `y ≈ 8,09`. |
+| Oprawy-księgi i światła zawieszone poza sufitem lub przenikające belki | sale `x = 8,5 / 13,5`, `y = 4,48`; aula `(x, 8,09, 25 / 35)` | Obniżono punkty zawieszenia do sufitu i przeniesiono źródła światła pod oprawy. Sala 05 ma światło przy fotelu na `(8.5, 3.75, z + 0.6)`. |
+| Plansze, tablice i naklejki wiszące przed ścianą lub wchodzące w ścianę | tablice `(5, 3.72, z - 2.7)`, lekcje `(4.29, 3.52, z - 0.8)`, wystawy `(11.2 / 11.4 / 11.6, 2.25, z + 5.68)` | Skorygowano odsunięcie od lica i proporcje plansz do atlasu 8:3. Dodano płyty nośne za nadrukami. |
+| Ławki w sali 05 stojące na podwyższeniu z blatem w posadzce | `(14.3, 0.22, z + 4.65)` | Podwyższono ławkę o `baseY = 0.22` razem z krzesłami i przedmiotami. Podium powiększono do `z + 4.05…5.8`. |
+| Meble przecinające się ze ścianą lub sąsiednim meblem | segregator `(8.75, 0, z + 5.4)`, krzesło `(7.6, 0, z - 5.4)`, konsola `(6.15, 0, z - 4)`, regały `(-10.85 / -14.15, 0, 39.4)`, lampa `(±13.72, 0, 35.2)` | Odsunięto przedmioty o 10–75 cm od kolidujących obiektów. |
+| Kolizje podwieszonych elementów na podwójnych słupkach i ścianach klatki | `(cx ± 0.98, 4.08, cz)`, `(cx, 3.32, cz ± 0.56)`, `(±6, 1.02, 25.4)` | Pojedynczy słupek i belkę rozdzielono na dwa elementy omijające model. Podwyższono ścianki do `2.04 m`. |
+| Nałożone na siebie warstwy posadzki i dekoracji w tej samej płaszczyźnie | `(x, 0.006, z)` | Wszystkie dekory posadzkowe podniesiono o 6 mm, a otwory posadzki wycięto pod nadruki. |
+| Brak wnęk przejmujących gracza za drzwiami kontraktowymi | `(0, 0, ±40.5)` | Dodano wnęki z podłogą, ścianami i sufitem oraz zaktualizowano punkty światła na `floorY: 0`. |
+| Spawny w polu widzenia wejścia lub w kolizji z meblami | `(-8, 0, 22.5)`, `(8, 0, 22.5)`, `(-6, 0, 24)`, `(6, 0, 24)`, `(5, 0, -14)`, `(5.5, 0, -35.5)` | Przeniesiono spawny na wolne miejsca, osłonięte meblami. |
+| Współpłaszczyznowe boki podkładki tabliczki i marmurowej skrzynki podziękowań (z-fighting) | `(11.3, 0.92, 10.895)` | Zwężono tabliczkę do `0,88 × 0,22 m`, by podkładka nie leżała w płaszczyźnie boków skrzynki. |
+
+Audyt po poprawkach: `node tools/levels/mapAudit.mjs run11 run13` bez błędów i ostrzeżeń.

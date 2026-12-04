@@ -127,7 +127,7 @@ function scatteredFloor(k, x, z, yaw = 0.2, y = 0) {
   k.decals.push({
     texture: 'off_scattered_contracts',
     surface: 'floor',
-    position: vec(x, y, z),
+    position: vec(x, y + 0.006, z),
     size: { w: 0.92, h: 0.92 },
     yaw,
     opacity: 0.92,
@@ -135,7 +135,7 @@ function scatteredFloor(k, x, z, yaw = 0.2, y = 0) {
 }
 
 /** Dwustanowiskowa luksusowa ławka Akademii (niska sylwetka niezasłaniająca tablicy, pełna osłona w walce). */
-function academyBench(k, x, z, turn = 0, seed = 0, withEasterEgg01 = false) {
+function academyBench(k, x, z, turn = 0, seed = 0, withEasterEgg01 = false, baseY = 0) {
   const alongZ = Math.abs(turn) % 2 === 1;
   const w = alongZ ? 0.86 : 2.6,
     d = alongZ ? 2.6 : 0.86;
@@ -146,7 +146,7 @@ function academyBench(k, x, z, turn = 0, seed = 0, withEasterEgg01 = false) {
     box(
       k,
       lx,
-      0.37,
+      baseY + 0.37,
       lz,
       alongZ ? 0.78 : 0.14,
       0.74,
@@ -156,7 +156,7 @@ function academyBench(k, x, z, turn = 0, seed = 0, withEasterEgg01 = false) {
     box(
       k,
       lx,
-      0.03,
+      baseY + 0.03,
       lz,
       alongZ ? 0.82 : 0.18,
       0.06,
@@ -170,22 +170,22 @@ function academyBench(k, x, z, turn = 0, seed = 0, withEasterEgg01 = false) {
   box(
     k,
     fx,
-    0.4,
+    baseY + 0.4,
     fz,
     alongZ ? 0.08 : 2.36,
     0.68,
     alongZ ? 2.36 : 0.08,
     'res_dark_walnut',
   );
-  box(k, x, 0.765, z, w, 0.05, d, 'res_dark_walnut');
-  box(k, x, 0.792, z, w + 0.02, 0.016, d + 0.02, 'hivis');
+  box(k, x, baseY + 0.765, z, w, 0.05, d, 'res_dark_walnut');
+  box(k, x, baseY + 0.792, z, w + 0.02, 0.016, d + 0.02, 'hivis');
   // Niski pulpit z ciemnego szkła od przodu (wys. 0.98 m — nie zasłania środka sali!).
   const rx = x - Math.round(Math.sin(turn * Q)) * 0.36,
     rz = z - Math.round(Math.cos(turn * Q)) * 0.36;
   box(
     k,
     rx,
-    0.89,
+    baseY + 0.89,
     rz,
     alongZ ? 0.05 : 2.48,
     0.18,
@@ -194,12 +194,12 @@ function academyBench(k, x, z, turn = 0, seed = 0, withEasterEgg01 = false) {
   );
 
   if (!alongZ) {
-    deskItems(k, x - 0.62, 0.795, z + 0.04, seed);
-    deskItems(k, x + 0.62, 0.795, z + 0.04, seed + 1);
+    deskItems(k, x - 0.62, baseY + 0.8, z + 0.04, seed);
+    deskItems(k, x + 0.62, baseY + 0.8, z + 0.04, seed + 1);
   } else {
-    box(k, x, 0.81, z - 0.58, 0.26, 0.025, 0.36, 'plaster');
-    box(k, x, 0.81, z + 0.58, 0.24, 0.02, 0.28, 'metal');
-    box(k, x, 0.825, z + 0.58, 0.2, 0.006, 0.22, 'light_panel');
+    box(k, x, baseY + 0.81, z - 0.58, 0.26, 0.025, 0.36, 'plaster');
+    box(k, x, baseY + 0.81, z + 0.58, 0.24, 0.02, 0.28, 'metal');
+    box(k, x, baseY + 0.825, z + 0.58, 0.2, 0.006, 0.22, 'light_panel');
   }
 
   if (withEasterEgg01) {
@@ -234,21 +234,21 @@ function academyBench(k, x, z, turn = 0, seed = 0, withEasterEgg01 = false) {
   for (const [idx, off] of [-0.64, 0.64].entries()) {
     const cx = x + (alongZ ? nx * 0.68 : off),
       cz = z + (alongZ ? off : nz * 0.68);
-    studentChair(k, cx, cz, (turn + 2) % 4, seed + idx);
+    studentChair(k, cx, cz, (turn + 2) % 4, seed + idx, baseY);
   }
   if (seed % 2 === 0 && x < 12) {
     backpack(
       k,
       x + (alongZ ? nx * 0.42 : 1.36),
       z + (alongZ ? 1.36 : nz * 0.42),
-      seed,
+      seed, baseY,
     );
   } else {
     backpack(
       k,
       x + (alongZ ? nx * 0.42 : -1.36),
       z + (alongZ ? -1.36 : nz * 0.42),
-      seed,
+      seed, baseY,
     );
   }
 }
@@ -258,9 +258,9 @@ function commonClassSignage(k, c) {
   const { index, z } = c;
   // Tabliczka przy otwartym portalu i przy zamkniętej sali ćwiczeń.
   panel(k, 'ak_tablice', index, 10, 3.76, 2.05, z + 0.32, 1.62, 0.405, -1);
-  panel(k, 'ak_tablice', 5, 10, 3.74, 2.38, z - 2.7, 1.5, 0.375, -1);
+  panel(k, 'ak_tablice', 5, 10, 3.72, 2.38, z - 2.7, 1.5, 0.375, -1);
   // Podwieszony semafor numeru sali w korytarzu.
-  box(k, 2.85, 4.12, z + 4.88, 0.045, 1.32, 0.045, 'hivis');
+  box(k, 2.85, 4.13, z + 4.88, 0.045, 1.34, 0.045, 'hivis');
   panel(k, 'ak_tablice', index, 10, 2.85, 3.52, z + 4.96, 1.96, 0.49);
   // Afisz stypendialny przy oknie na ścianie północnej.
   panel(k, 'ak_afisze', 1 + (index % 2), 3, 16.25, 2.42, z - 5.74, 1.5, 2.25);
@@ -356,7 +356,7 @@ function cartographyWallDisplays(k, z) {
 
 /** Metalowe panele dokumentacji korekt zamiast pustych tafli, z żebrami i przypiętymi arkuszami. */
 function correctionWallDisplays(k, z) {
-  panel(k, 'ak_lekcje', 4, 8, 4.29, 3.05, z - 2.6, 3.4, 1.28, 1, 'metal');
+  panel(k, 'ak_lekcje', 4, 8, 4.29, 3.52, z - 0.8, 3.4, 1.28, 1, 'metal');
   panel(k, 'ak_zeszyt', 5, 6, 5.85, 2.75, z - 5.73, 2.12, 1.06, 0, 'metal');
   for (const x of [7.2, 14.8]) {
     for (const dx of [-1.4, 0, 1.4]) {
@@ -386,7 +386,7 @@ function furnishSala01(k, c) {
 
   // Katedra prowadzącego po lewej oraz drzewko bonsai patrona po prawej.
   prop(k, 'off_executive_desk', 7.6, z - 4.35, 0, 0);
-  prop(k, 'off_office_chair', 7.6, z - 5.15, 0, 0);
+  prop(k, 'off_office_chair', 7.6, z - 5.4, 0, 0);
   prop(k, 'res_bonsai_pedestal', 15.6, z - 4.45, 0, 0);
   prop(k, 'res_foyer_console', 16.85, z - 3.4, 0, -1);
 
@@ -400,7 +400,7 @@ function furnishSala01(k, c) {
   box(k, bx, 1.41, bz, 0.96, 0.1, 0.62, 'res_dark_walnut');
   // Podświetlona szczelina wrzutowa, mosiężny grzebień i tablica „Skrzynka podziękowań”.
   box(k, bx, 1.475, bz, 0.58, 0.03, 0.09, 'neon_amber');
-  panel(k, 'ak_tablice', 8, 10, bx, 0.92, bz + 0.43, 0.92, 0.23);
+  panel(k, 'ak_tablice', 8, 10, bx, 0.92, bz + 0.43, 0.88, 0.22);
   // Stos kart do wypełnienia obok skrzynki i rozsypane podziękowania u podstawy.
   box(k, bx + 0.32, 1.475, bz + 0.16, 0.24, 0.035, 0.18, 'plaster');
   scatteredFloor(k, bx - 0.85, bz + 0.65, 0.35);
@@ -460,7 +460,8 @@ function memoryBooth(k, x, z, idx) {
   const sx = x + (idx % 2 === 0 ? 1.08 : -1.08);
   box(k, sx, 0.34, z + 0.2, 0.46, 0.68, 0.52, 'res_dark_walnut');
   box(k, sx, 0.69, z + 0.2, 0.48, 0.03, 0.54, 'res_nero_marble');
-  deskItems(k, sx, 0.705, z + 0.2, idx + 1);
+  box(k, sx, 0.717, z + 0.2, 0.36, 0.024, 0.22, 'plaster');
+  flatSheet(k, 'ak_zeszyt', 5, 6, sx, 0.731, z + 0.2, 0.34, 0.17);
   if (idx % 2 === 0) backpack(k, sx, z - 0.32, idx);
 }
 
@@ -482,14 +483,14 @@ function furnishSala02(k, c) {
   prop(k, 'bw_targ_drawer_wall', 4.55, z - 3.6, 0, 1);
   prop(k, 'bw_targ_drawer_wall', 4.55, z - 0.4, 0, 1);
   for (const dz of [-3.6, -0.4]) {
-    box(k, 4.55, 2.86, dz, 0.56, 0.08, 3.06, 'hivis');
-    box(k, 4.82, 2.92, dz, 0.05, 0.04, 2.9, 'neon_violet');
+    box(k, 4.55, 2.84, z + dz, 0.56, 0.08, 3.06, 'hivis');
+    box(k, 4.82, 2.90, z + dz, 0.05, 0.04, 2.9, 'neon_violet');
   }
   prop(k, 'lab_classified_cabinet', 14.9, z - 5.35, 0, 0);
   prop(k, 'res_trophy_case_tall', 16.95, z - 3.4, 0, -1);
-  prop(k, 'off_filing_cabinet', 8.2, z + 5.4, 0, 2);
+  prop(k, 'off_filing_cabinet', 8.75, z + 5.4, 0, 2);
   prop(k, 'off_filing_cabinet', 14.2, z + 5.4, 0, 2);
-  panel(k, 'ak_wystawa', 1, 5, 11.2, 2.25, z + 5.74, 2.8, 1.96, 2);
+  panel(k, 'ak_wystawa', 1, 5, 11.2, 2.25, z + 5.68, 2.8, 1.96, 2);
 
   // Konsola nadzoru korekty wspomnień i wózek z kasetami archiwalnymi.
   prop(k, 'res_recording_console', 11.4, z - 4.25, 0, 0);
@@ -522,7 +523,7 @@ function furnishSala03(k, c) {
 
   panel(k, 'ak_lekcje', 2, 8, 11.4, 2.68, z - 5.74, 5.6, 2.12);
   panel(k, 'ak_wystawa', 2, 5, 6.3, 2.52, z - 5.74, 2.5, 1.75);
-  panel(k, 'ak_wystawa', 2, 5, 11.4, 2.25, z + 5.74, 2.8, 1.96, 2);
+  panel(k, 'ak_wystawa', 2, 5, 11.4, 2.25, z + 5.68, 2.8, 1.96, 2);
 
   // GLOBUS HOLOGRAFICZNY na marmurowo-mosiężnym postumencie.
   box(k, 15.6, 0.18, z - 4.35, 1.65, 0.36, 1.65, 'res_nero_marble');
@@ -697,26 +698,26 @@ function furnishSala04(k, c) {
   box(k, 11.76, 1.41, z - 2.52, 0.025, 0.025, 0.38, 'plaster'); // batuta
 
   prop(k, 'res_grand_piano_holo', 7.5, z - 3.6, 0, 0);
-  prop(k, 'res_bar_stool', 8.85, z - 3.1, 0, 0);
+  prop(k, 'res_bar_stool', 8.96, z - 3.1, 0, 0);
   prop(k, 'res_recording_console', 15.1, z - 4.1, 0, 0);
   prop(k, 'res_trophy_case_tall', 16.05, z - 5.42, 0, 0);
 
   // PODESTY CHÓRU W PÓŁKOLU (trzy skrzydła wokół dyrygenta, 2 stopnie po 0.20 m -> 0.40 m, z przejściem tylnym Z ∈ [-18, -16.2]).
   // 1) Skrzydło zachodnie (X ∈ [6.7, 8.9], Z ∈ [-23.4, -19.4]):
   deck(k, R(7.8, 8.9, z - 1.4, z + 2.6), 0.2, 'res_plush_carpet', 0.2);
-  deck(k, R(6.7, 7.8, z - 1.4, z + 2.6), 0.4, 'res_plush_carpet', 0.4);
+  deck(k, R(6.35, 7.8, z - 1.4, z + 2.6), 0.4, 'res_plush_carpet', 0.4);
   box(k, 8.9, 0.19, z + 0.6, 0.05, 0.03, 4.0, 'neon_blue', { walkable: true });
   box(k, 7.8, 0.39, z + 0.6, 0.05, 0.03, 4.0, 'hivis', { walkable: true });
 
   // 2) Łuk środkowy (X ∈ [9.3, 13.5], Z ∈ [-21.2, -18.6]):
   deck(k, R(9.3, 13.5, z + 0.8, z + 2.1), 0.2, 'res_plush_carpet', 0.2);
-  deck(k, R(9.3, 13.5, z + 2.1, z + 3.4), 0.4, 'res_plush_carpet', 0.4);
+  deck(k, R(9.3, 13.5, z + 2.1, z + 3.75), 0.4, 'res_plush_carpet', 0.4);
   box(k, 11.4, 0.19, z + 0.8, 4.2, 0.03, 0.05, 'neon_blue', { walkable: true });
   box(k, 11.4, 0.39, z + 2.1, 4.2, 0.03, 0.05, 'hivis', { walkable: true });
 
   // 3) Skrzydło wschodnie (X ∈ [13.9, 15.8], Z ∈ [-23.4, -19.4]):
   deck(k, R(13.9, 14.85, z - 1.4, z + 2.6), 0.2, 'res_plush_carpet', 0.2);
-  deck(k, R(14.85, 15.8, z - 1.4, z + 2.6), 0.4, 'res_plush_carpet', 0.4);
+  deck(k, R(14.85, 16.3, z - 1.4, z + 2.6), 0.4, 'res_plush_carpet', 0.4);
   box(k, 13.9, 0.19, z + 0.6, 0.05, 0.03, 4.0, 'neon_blue', { walkable: true });
   box(k, 14.85, 0.39, z + 0.6, 0.05, 0.03, 4.0, 'hivis', { walkable: true });
 
@@ -754,7 +755,7 @@ function furnishSala05(k, c) {
   // Chłodna, surowa tablica z celownikiem oraz ściana monitorów CCTV.
   panel(k, 'ak_lekcje', 4, 8, 11.4, 2.68, z - 5.74, 5.6, 2.12, 0, 'metal');
   prop(k, 'res_cctv_monitor_wall', 15.6, z - 5.45, 0, 0);
-  panel(k, 'ak_wystawa', 4, 5, 11.6, 2.25, z + 5.74, 2.8, 1.96, 2, 'metal');
+  panel(k, 'ak_wystawa', 4, 5, 11.6, 2.25, z + 5.68, 2.8, 1.96, 2, 'metal');
 
   // JEDNO KRZESŁO NA ŚRODKU POD KAMERAMI / MONITORINGIEM (X = 11.4, Z = -35.2) — pełna pustka wokół niego!
   const cx = 11.4,
@@ -763,9 +764,11 @@ function furnishSala05(k, c) {
   prop(k, 'res_interrogation_chair', cx, cz, 0, 0);
 
   // Podwieszony ring kamer i surowej lampy bezpośrednio nad pojedynczym krzesłem!
-  box(k, cx, 4.05, cz, 0.08, 1.5, 0.08, 'metal', { ceiling: true });
+  for (const dx of [-0.98, 0.98])
+    box(k, cx + dx, 4.0825, cz, 0.06, 1.435, 0.06, 'metal', { ceiling: true });
   box(k, cx, 3.32, cz, 2.1, 0.09, 0.14, 'metal');
-  box(k, cx, 3.32, cz, 0.14, 0.09, 2.1, 'metal');
+  for (const dz of [-0.56, 0.56])
+    box(k, cx, 3.32, cz + dz, 0.14, 0.09, 0.98, 'metal');
   deco(k, 'res_interrogation_lamp', cx, 4.8 - 0.63, cz);
   for (const [kx, kz, rotY] of [
     [cx - 0.98, cz, 0.6],
@@ -789,7 +792,7 @@ function furnishSala05(k, c) {
   for (const pz of [z - 5.75, z - 4.0, z - 2.25]) {
     box(k, 7.35, 1.95, pz, 0.24, 2.9, 0.12, 'metal');
   }
-  prop(k, 'res_security_console', 5.8, z - 4.0, 0, 1);
+  prop(k, 'res_security_console', 6.15, z - 4.0, 0, 1);
   prop(k, 'off_office_chair', 4.95, z - 4.0, 0, 1);
 
   // Wózek z aparaturą pomiarową z boku (osłona wschodniej flanki bez zasłaniania środka!).
@@ -810,6 +813,7 @@ function furnishSala05(k, c) {
   deskItems(k, egX - 0.6, 0.795, egZ, 3);
   deskItems(k, egX + 0.6, 0.795, egZ, 4);
   // Wydrapany napis na tylnej płycie ławki widowni (widoczny czysto z (9.1, -29.35)!).
+  box(k, egX, 0.57, egZ + 0.19, 0.82, 0.34, 0.08, 'res_dark_walnut');
   panel(
     k,
     'ak_zeszyt',
@@ -829,8 +833,8 @@ function furnishSala05(k, c) {
 
   // Wschodnie ławki widowni w dwóch rzędach na podeście z tyłu sali.
   academyBench(k, 14.3, z + 2.7, 0, 7);
-  deck(k, R(12.6, 16.4, z + 4.1, z + 5.6), 0.22, 'res_nero_marble', 0.22);
-  academyBench(k, 14.3, z + 4.65, 0, 8);
+  deck(k, R(12.6, 16.4, z + 4.05, z + 5.8), 0.22, 'res_nero_marble', 0.22);
+  academyBench(k, 14.3, z + 4.65, 0, 8, false, 0.22);
 
   scatteredFloor(k, 11.4, z + 1.2, 0.1);
   scatteredFloor(k, 15.8, z + 0.4, -0.45);
@@ -885,8 +889,8 @@ export function furnish(k) {
 
     // Lada recepcji z marmurowo-mosiężną ścianką patronacką za plecami.
     prop(k, 'off_reception_desk', s * 6.0, 27.0);
-    box(k, s * 6.0, 0.68, 25.4, 3.8, 1.36, 0.26, 'res_nero_marble');
-    box(k, s * 6.0, 1.38, 25.4, 3.88, 0.045, 0.3, 'hivis');
+    box(k, s * 6.0, 1.02, 25.4, 3.8, 2.04, 0.26, 'res_nero_marble');
+    box(k, s * 6.0, 2.0625, 25.4, 3.88, 0.045, 0.3, 'hivis');
     prop(k, 'res_bonsai_pedestal', s * 9.5, 27.0);
 
     prop(k, 'res_winter_garden_planter', s * 6.4, 33.4);
@@ -894,7 +898,7 @@ export function furnish(k) {
     prop(k, 'res_coffee_table_marble', s * 11.3, 32.7);
     prop(k, 'res_lounge_armchair', s * 13.2, 32.7, 0, -s);
     prop(k, 'res_luxury_sofa_l', s * 11.3, 35.4, 0, 2);
-    prop(k, 'res_arc_floor_lamp', s * 13.5, 35.2, 0, s > 0 ? -1 : 1);
+    prop(k, 'res_arc_floor_lamp', s * 13.72, 35.2, 0, s > 0 ? -1 : 1);
     deskItems(k, s * 11.3, 0.555, 32.7, s > 0 ? 1 : 2);
     backpack(k, s * 9.3, 33.5, s > 0 ? 0 : 3);
 
@@ -929,8 +933,8 @@ export function furnish(k) {
   }
 
   // Biblioteka na tyłach Auli + EASTER EGG eg-aula (ukryty bilet na okaziciela na Bulwar Północny!).
-  prop(k, 'res_bookshelf_wall', -11.6, 39.4, 0, 2);
-  prop(k, 'res_bookshelf_wall', -15.0, 39.4, 0, 2);
+  prop(k, 'res_bookshelf_wall', -10.85, 39.4, 0, 2);
+  prop(k, 'res_bookshelf_wall', -14.15, 39.4, 0, 2);
   prop(k, 'res_bookshelf_wall', 10.4, 39.4, 0, 2);
   prop(k, 'res_bookshelf_wall', 15.2, 39.4, 0, 2);
   // Centralna wnęka czytelnicza we wschodniej biblioteczce (X = 12.8, Z = 39.35) z lampką i biletem eg-aula.
