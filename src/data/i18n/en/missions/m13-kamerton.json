@@ -1,0 +1,310 @@
+{
+  "hints": [
+    {
+      "id": "skrypt",
+      "text": "Hold {power2} at the console to upload Wolan’s script."
+    },
+    {
+      "id": "kolumny",
+      "text": "Take cover behind a pillar when Lind charges Push or Grip."
+    },
+    {
+      "id": "bariera",
+      "text": "Dash around the Barrier or break it with a heavy strike."
+    }
+  ],
+  "title": "Tuning Fork",
+  "summary": "Disconnect the pods at the Calibration Plant and get the Helixa prisoners out.",
+  "objectives": [
+    {
+      "id": "skrzydlo-wsch",
+      "label": "East Wing"
+    },
+    {
+      "id": "skrzydlo-zach",
+      "label": "West Wing"
+    },
+    {
+      "id": "skrzydlo-pln",
+      "label": "North Wing"
+    },
+    {
+      "id": "rejestr",
+      "label": "Copy the purchase ledger"
+    },
+    {
+      "id": "lind",
+      "label": "Defeat Dr. Agata Lind"
+    },
+    {
+      "id": "dokumenty",
+      "label": "Download the shipping records"
+    },
+    {
+      "id": "ewakuacja",
+      "label": "Evacuate the survivors"
+    }
+  ],
+  "briefing": [
+    {
+      "text": "The lock under the plant is open. Morning shift starts in an hour. We go now."
+    },
+    {
+      "text": "Sending the shutdown script to your reader. Plug it into the wing console at each bank of pods. Don't yank the cables. Cut power cold and the donor's heart stops in thirty seconds."
+    },
+    {
+      "text": "My crew's in the shaft behind the east freight lift. Open the doors across the main hall and we'll come up with stretchers."
+    },
+    {
+      "text": "Remember the main terminal in the central hall. If Helixa keeps its Chord customer list there, I want every invoice from the last two years."
+    },
+    {
+      "text": "Dr. Lind won't come down to the wings herself until you shut off the first row. She'll be waiting in the middle room. Where my bed used to be."
+    },
+    {
+      "text": "If she's as good as her file says, she's running a copy of your moves. Don't let her pin you against a wall."
+    },
+    {
+      "text": "Agata thinks she's turned a medical error into something you can mass-produce. You won't talk her round. Stop her and shut the equipment down."
+    },
+    {
+      "text": "Three wings, main hall, lift. Move, Courier."
+    }
+  ],
+  "debrief": [
+    {
+      "text": "Twelve on stretchers. Four walked out. We've set up cots all along the mezzanine."
+    },
+    {
+      "text": "Most haven't used their muscles in two to five years. They'll live, but it'll be weeks before they're out of bed. Three died coming off support in the north wing. In their condition it was a matter of time."
+    },
+    {
+      "text": "It's quieter in my head. First time since the night those container doors opened."
+    },
+    {
+      "text": "Wish I could say the same for my desk. Look at these Calibration Plant invoices. Kurogane hasn't taken even a third of the Chords in two years. Orbis Grid's been quietly buying up everything Lind made."
+    },
+    {
+      "text": "What's a network and camera company doing with tens of thousands of military Resonance implants?"
+    },
+    {
+      "text": "Project name's “Choir.” That's all I can get from the Helixa files. The final contracts are signed with Korona keys."
+    },
+    {
+      "text": "At least nobody's being held under that floor in Taras tonight. Dr. Wolan can look after them on the mezzanine. It's quiet down here. We've got hot water."
+    },
+    {
+      "text": "We're done with the lower city and the labs. Someone at the top bought every batch of that junk before it reached the clinics. Put the upper sectors of Korona on the board."
+    },
+    {
+      "text": "One more thing, Szron. While you were in the plant, my script finally cracked that encrypted folder we got off Brandt at the Foundry. “Stoker.”"
+    },
+    {
+      "text": "What's in it?"
+    },
+    {
+      "text": "Come over to my desk. Let's read this off the platform."
+    }
+  ],
+  "radio": [
+    {
+      "lines": [
+        {
+          "text": "You're in. Lock's shut behind you. No alarm on the main floor yet. Take a right for the east wing."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "If she's as good as her file says, she's running a copy of your moves. Don't let her pin you against a wall."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Sending the shutdown script to your reader. Plug it into the wing console at each bank of pods. Don't yank the cables. Cut power cold and the donor's heart stops in thirty seconds."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Load spike on the plant grid. Plug in the script and security gets a yellow light upstairs. Hold for fifteen seconds or so until the pods unlock."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Remember the main terminal in the central hall. If Helixa keeps its Chord customer list there, I want every invoice from the last two years."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "...Just the north room left. She knows. I can feel her drawing the signal across the hall, looking for my old station."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Load spike on the plant grid. Plug in the script and security gets a yellow light upstairs. Hold for fifteen seconds or so until the pods unlock."
+        },
+        {
+          "text": "Countdown's steady. Keep them off the console connection."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Countdown's steady. Keep them off the console connection.",
+          "shortText": "Keep them off the console connection."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "First six are clear. Vitals normal."
+        },
+        {
+          "text": "Hear that crackle? The guards at the door just lost their red shields. Fucking finally. Move before they reset!"
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Countdown's steady. Keep them off the console connection."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Countdown's steady. Keep them off the console connection.",
+          "shortText": "Keep them off the console connection."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Two wings offline. Corridors are filling up. They're pulling everyone down from the upper wing on campus."
+        },
+        {
+          "text": "...Just the north room left. She knows. I can feel her drawing the signal across the hall, looking for my old station."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Countdown's steady. Keep them off the console connection."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Countdown's steady. Keep them off the console connection.",
+          "shortText": "Keep them off the console connection."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Hear that crackle? The guards at the door just lost their red shields. Fucking finally. Move before they reset!"
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Dr. Lind won't come down to the wings herself until you shut off the first row. She'll be waiting in the middle room. Where my bed used to be."
+        },
+        {
+          "text": "Well. No pass, no entry in the system. Yet there in the override code is my old supervisor's signature."
+        },
+        {
+          "text": "Agata... shut down the remaining backup stations. You know what that kind of draw does without a tuning fork."
+        },
+        {
+          "text": "Fifteen years, Helena, and you're still counting individual cases when there are thousands of stable implants on the market. Let's see what the original is worth outside a clinic."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Courier, watch her left hand! She's lifting everything off the floor with the same Grip you use. Get clear of the beam before her fist closes!"
+        },
+        {
+          "text": "A clean replica. Didn't even need the full matrix. One good sample from K-112 did it."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Now! Backup lines in the floor are down. Her Chord has nothing left to lock onto!"
+        },
+        {
+          "text": "No... lost the carrier... reset the buffer... why won't the loop hold..."
+        },
+        {
+          "text": "Fuck, she cuts out like a blown speaker! When she freezes after the discharge, finish off her shields!"
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Pattern mismatch... twenty percent... Changes nothing. The clinics in Bulwar are full."
+        },
+        {
+          "text": "Get the drives from the console behind her, Courier. Leave her. She's unarmed."
+        },
+        {
+          "text": "We just make them... Do you know who buys them? Think we did all this for a few patrols in Huty?"
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Wait... shit, I've got the main shipping ledger! Twenty-four months of Chord production... every single batch went to one buyer."
+        },
+        {
+          "text": "Who?"
+        },
+        {
+          "text": "Orbis Grid. Order code for Project Choir. This isn't for their guards. They're buying everything."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Lift doors open! Coming in with stretchers. Cover the corridor, Courier. We're taking them down!"
+        }
+      ]
+    }
+  ],
+  "bonuses": [
+    {
+      "id": "zakupy",
+      "label": "Purchase ledger"
+    },
+    {
+      "id": "bez-przerwan",
+      "label": "Uninterrupted shutdown"
+    }
+  ]
+}

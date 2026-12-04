@@ -1,0 +1,25 @@
+{
+  "name": "Niecka — Checkpoint",
+  "sections": [
+    {
+      "id": "kordon",
+      "name": "Embankment Cordon"
+    },
+    {
+      "id": "bocznica",
+      "name": "Siding — Screening Ramp"
+    },
+    {
+      "id": "cele",
+      "name": "Container Yard — Helixa Scanner"
+    },
+    {
+      "id": "dowodztwo",
+      "name": "Gantry — Command Post"
+    },
+    {
+      "id": "ewakuacja",
+      "name": "West Gate — Return Canal"
+    }
+  ]
+}

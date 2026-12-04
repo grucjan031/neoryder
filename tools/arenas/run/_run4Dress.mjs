@@ -1,6 +1,18 @@
 // Oprawa wizualna biurowca: tekstury, zagro?enia, skrzynie,
 // szyldy, światła i 18 punktów spawnu mapy run4 (Wieżowiec Korporacyjny Kurogane Arms — Piętra 60–62).
-import { COLOR, PI, Q, R, Y_L0, Y_L1, Y_L2, box, vec } from './_run4Kit.mjs';
+import {
+  COLOR,
+  PI,
+  Q,
+  R,
+  Y_ATRIUM_CEIL,
+  Y_L0,
+  Y_L1,
+  Y_L2,
+  box,
+  ceilingLightPanel,
+  vec,
+} from './_run4Kit.mjs';
 
 const C = COLOR;
 
@@ -38,12 +50,12 @@ function mark(
 export const SPAWNS = [
   // Piętro 60 (7)
   [-15, Y_L0, 21], // 1: R2 Openspace — południe
-  [-25, Y_L0, 14], // 2: R2 Openspace — przy fasadzie W
+  [-25, Y_L0, 16], // 2: R2 Openspace — przy fasadzie W
   [-18, Y_L0, 1], // 3: R2 Openspace — północ
-  [16, Y_L0, 21], // 4: R3 Korytarz Panoramowy — południe
+  [16, Y_L0, 16], // 4: R3 Korytarz Panoramowy — za ścianą lobby
   [25, Y_L0, 7], // 5: R3 Korytarz Panoramowy — przy oknie E
-  [0, Y_L0, -4.6], // 6: A0 Atrium — przed szybem windy L0 (lewa, poza zabudową klatki #1)
-  [4, Y_L0, -6], // 7: A0 Atrium — prawa strona szybu windy L0
+  [-7.7, Y_L0, -1.8], // 6: A0 Atrium — osłonięty zachodni bok
+  [8, Y_L0, -2], // 7: A0 Atrium — prawa strona, przed zabudową schodów
   // Piętro 61 (6)
   [-18, Y_L1, 4], // 8: R4 Sala Konferencyjna „Aegis” — S
   [-24, Y_L1, -8], // 9: R4 Sala Konferencyjna „Aegis” — N
@@ -183,11 +195,11 @@ function decals(k) {
     [-16.8, Y_L0, 7.2, 0.95, -0.4],
     [15.5, Y_L1, -21.2, 1.05, 0.2],
     [14.2, Y_L1, -15.6, 0.95, -0.5],
-    [-18.9, Y_L2 + 0.776, -18.19, 0.34, 0.24],
+    [-18.1, Y_L2, -17.3, 0.34, 0.24],
     [-20.5, Y_L2, -24.4, 0.85, 0.15],
-    [18.9, Y_L2 + 0.776, -18.19, 0.34, -0.22],
+    [18.1, Y_L2, -17.3, 0.34, -0.22],
     [20.5, Y_L2, -24.4, 0.85, -0.25],
-    [-17.9, Y_L2 + 0.776, -34.69, 0.34, 0.18],
+    [-17, Y_L2, -34.1, 0.34, 0.18],
   ]) {
     mark(
       k,
@@ -207,64 +219,11 @@ function decals(k) {
   // off_conf_screen_wall, off_executive_desk i off_coffee_machine.
   for (const [texture, x, y, z, w, h, yaw] of [
     ['off_kpi_poster', -10.22, Y_L0 + 2.4, 16.5, 0.9, 1.35, -Q],
-    ['off_kpi_poster', -14.5, Y_L1 + 1.75, -12.22, 0.9, 1.35, PI],
-    ['off_printer_error_note', 10.22, Y_L1 + 1.65, -21.5, 0.65, 0.65, Q],
-    ['off_coffee_rules', -10.22, Y_L1 + 1.6, -15.0, 0.82, 0.82, -Q],
+    ['off_kpi_poster', -16.6, Y_L1 + 1.75, -12.22, 0.9, 1.35, PI],
+    ['off_printer_error_note', 10.22, Y_L1 + 1.65, -23.2, 0.65, 0.65, Q],
+    ['off_coffee_rules', -10.22, Y_L1 + 1.6, -15.8, 0.82, 0.82, -Q],
   ]) {
     mark(k, texture, x, y, z, w, h, yaw, '#ffffff', 0.96, 'wall');
-  }
-
-  // Sta?e skrzyd?a szklanych portali. Ka?dy pas ma osobny blok no?ny.
-  for (const [x, y, z, alongX, facing] of [
-    [-10, Y_L0, 1, false, 1],
-    [10, Y_L0, 1, false, -1],
-    [-10, Y_L1, 2, false, 1],
-    [10, Y_L1, 2, false, -1],
-    [-20, Y_L1, -12, true, 1],
-    [20, Y_L1, -12, true, 1],
-    [-10, Y_L2, -22, false, 1],
-    [10, Y_L2, -22, false, -1],
-  ]) {
-    for (const offset of [-1.6, 1.6]) {
-      const px = x + (alongX ? offset : facing * 0.14);
-      const pz = z + (alongX ? facing * 0.14 : offset);
-      mark(
-        k,
-        'off_glass_frost_stripe',
-        px,
-        y + 1.3,
-        pz,
-        0.72,
-        0.36,
-        alongX ? 0 : facing * Q,
-        '#ffffff',
-        0.8,
-        'wall',
-      );
-    }
-  }
-
-  for (const [x, y, z, yaw] of [
-    [-29.9, Y_L0 + 2.2, 14.0, Q],
-    [29.9, Y_L0 + 2.2, 14.0, -Q],
-    [-29.9, Y_L1 + 2.2, -18.0, Q],
-    [29.9, Y_L1 + 2.2, -5.0, -Q],
-    [-23.9, Y_L2 + 2.4, -35.0, Q],
-    [23.9, Y_L2 + 2.4, -35.0, -Q],
-  ]) {
-    mark(
-      k,
-      'off_rain_streaks_glass',
-      x,
-      y,
-      z,
-      2.6,
-      2.6,
-      yaw,
-      '#ffffff',
-      0.66,
-      'wall',
-    );
   }
 
   mark(
@@ -288,105 +247,116 @@ function signage(k) {
 
   // R1: oznakowanie za ladami i mniejszy szyld nad przej?ciem do atrium.
   for (const x of [-5.2, 5.2])
-    neon('off_kurogane_hq', x, Y_L0 + 1.96, 11.24, 3.14, 0);
+    neon('off_kurogane_hq', x, Y_L0 + 1.78, 11.22, 3.14, 0);
   neon('off_kurogane_hq', 0, Y_L0 + 4.4, 10.23, 1.46, 0);
 
   // Szyby i doj?cia do schod?w. Wysokie szyldy windy pozostawiaj? widoczne
   // drzwi, a tablice pi?ter wisz? obok nich.
   for (const [y, z, yaw, floor] of [
-    [Y_L0, -12.05, 0, 'off_floor_60'],
-    [Y_L1, -12.05, 0, 'off_floor_61'],
-    [Y_L2, -15.95, PI, 'off_floor_62'],
+    [Y_L0 + 4.02, -12.05, 0, 'off_floor_60'],
+    [Y_L1 + 4.02, -12.05, 0, 'off_floor_61'],
+    [Y_L2 + 4.2, -16.092, PI, 'off_floor_62'],
   ]) {
-    neon('off_elevator_sign', 0, y + 4.02, z, 2.4, yaw);
-    neon(floor, Math.cos(yaw) * -2.95, y + 4.02, z, 2.05, yaw);
+    neon('off_elevator_sign', 0, y, z, 2.4, yaw);
+    neon(floor, Math.cos(yaw) * -2.95, y, z, 2.05, yaw);
   }
 
-  neon('off_floor_60', -9.77, Y_L0 + 2.55, 4.8, 2.1, Q);
-  neon('off_floor_60', 10.23, Y_L0 + 2.55, 21.0, 1.75, Q);
-  neon('off_floor_61', -9.79, Y_L1 + 3.92, -3.0, 2.15, Q);
-  neon('off_floor_61', 9.79, Y_L1 + 3.92, -3.0, 2.15, -Q);
+  neon('off_floor_60', -9.77, Y_L0 + 2.55, 4.25, 2.1, Q);
+  neon('off_floor_60', 10.23, Y_L0 + 2.55, 18.0, 1.75, Q);
+  neon('off_floor_61', -9.79, Y_L1 + 4.2, -3.0, 2.15, Q);
+  neon('off_floor_61', 9.79, Y_L1 + 4.2, -3.0, 2.15, -Q);
   for (const x of [-7.8, 7.8])
-    neon('off_floor_62', x, Y_L2 + 4.2, -16.12, 2.0, PI);
+    neon('off_floor_62', x, Y_L2 + 4.2, -16.092, 2.0, PI);
 
-  neon('off_conf_aegis', -9.77, Y_L1 + 3.98, 2.0, 2.8, Q);
-  neon('off_conf_vanguard', 9.77, Y_L1 + 3.98, 2.0, 2.8, -Q);
-  neon('off_sky_lounge', -20.0, Y_L1 + 4.0, -11.77, 2.6, 0);
-  neon('off_it_repro', 20.0, Y_L1 + 4.0, -11.77, 2.6, 0);
-  neon('off_sky_lounge', -9.77, Y_L1 + 4.0, -19.0, 2.6, Q);
-  neon('off_it_repro', 9.77, Y_L1 + 4.0, -19.0, 2.6, -Q);
-  neon('off_boardroom', 0, Y_L2 + 4.18, -27.77, 3.1, 0);
-  neon('off_boardroom', 0, Y_L2 + 4.18, -28.23, 3.1, PI);
+  neon('off_conf_aegis', -9.79, Y_L1 + 4.2, 2.0, 2.2, Q);
+  neon('off_conf_vanguard', 9.79, Y_L1 + 4.2, 2.0, 2.2, -Q);
+  neon('off_sky_lounge', -20.0, Y_L1 + 4.2, -11.77, 2.2, 0);
+  neon('off_it_repro', 20.0, Y_L1 + 4.2, -11.77, 2.2, 0);
+  neon('off_sky_lounge', -9.77, Y_L1 + 4.2, -19.0, 2.2, Q);
+  neon('off_it_repro', 9.77, Y_L1 + 4.2, -19.0, 2.2, -Q);
+  neon('off_boardroom', 0, Y_L2 + 4.2, -27.77, 2.2, 0);
+  neon('off_boardroom', 0, Y_L2 + 4.2, -28.23, 2.2, PI);
 
-  // Portal wyjścia ewakuacyjnego EXIT na północnej fasadzie R10 (Z = -41.85).
-  k.neon('arrow', 0, Y_L2 + 3.6, -41.85, 2.6, 0.9, 0, C.green, 0);
+  // Portal wyjścia ewakuacyjnego EXIT na północnej fasadzie R10.
+  k.neon('arrow', 0, Y_L2 + 3.8, -41.908, 1.8, 0.9, 0, C.green, 0);
   box(k, 0, Y_L2 + 3.25, -41.88, 4.4, 0.12, 0.2, 'light_panel', {
     walkable: false,
   });
 }
 
-/**
- * 24 źródła światła `lights[]` (§5.3 docs/maps/run4.md):
- * - 9 na Piętrze 60 (`floorY: 0.0`),
- * - 9 na Piętrze 61 (`floorY: 4.8`),
- * - 6 na Piętrze 62 (`floorY: 9.6`),
- * - 100% bez `cone: true` (0 smug wolumetrycznych!)
- * - Wszystkie źródła punktowe są odsunięte o >= 2.0–2.4 m poniżej płyt stropowych i opraw sufitowych
- *   (`y = floorY + 2.4 m`) oraz mają obniżoną intensywność (`14..18`), co całkowicie eliminuje
- *   kule/łzy bloomu pod stropem w `01-spawn` i `07-corner-se`!
- */
+/** Źródła tuż pod dyfuzorami opraw. Wysokości posadzek sterują plamami CityLights. */
 function lights(k) {
-  // Bez stożków i bez plam `groundGlow` na posadzce (jasne elipsy/kule przy kamerze); słabsze, by nie przepalać stropów.
-  const light = (x, y, z, color, intensity, range, opts = {}) =>
-    k.light(x, y, z, color, Math.round(intensity * 0.8), range, {
-      ...opts,
-      cone: false,
-      groundGlow: false,
-    });
-  // --- PIĘTRO 60 (L0, 9 źródeł, y = 2.4 m — 2.4 m poniżej stropu 4.8 m) ---
-  // R1 Lobby Główne (2 — odsunięte na boki stref oczekiwania, poza centralną osią strzałki!)
-  light(-5.0, Y_L0 + 2.4, 20.5, C.warm, 15, 15, { floorY: Y_L0 });
-  light(5.0, Y_L0 + 2.4, 15.0, C.amber, 15, 15, { floorY: Y_L0 });
-  // R2 Wielki Openspace (3)
-  light(-20.0, Y_L0 + 2.4, 23.0, C.warm, 16, 15, { floorY: Y_L0 });
-  light(-20.0, Y_L0 + 2.4, 13.0, C.blue, 16, 15, { floorY: Y_L0 });
-  light(-20.0, Y_L0 + 2.2, 3.0, C.warm, 15, 14, { floorY: Y_L0 });
-  // R3 Korytarz Panoramowy (2 — obniżone z 4.35 do 2.4 m i stłumione do 15, zero kuli bloomu w 07-corner-se!)
-  light(20.0, Y_L0 + 2.4, 21.0, C.warm, 15, 15, { floorY: Y_L0 });
-  light(20.0, Y_L0 + 2.2, 7.0, C.blue, 15, 14, { floorY: Y_L0 });
-  // A0 Atrium Parter (2)
-  light(0, Y_L0 + 2.6, 2.0, C.warm, 18, 16, { floorY: Y_L0 });
-  light(0, Y_L0 + 2.3, -10.0, C.amber, 15, 14, { floorY: Y_L0 });
+  const light = (
+    x,
+    fixtureBottom,
+    z,
+    floorY,
+    color,
+    intensity,
+    range,
+    flicker,
+  ) =>
+    k.light(
+      x,
+      fixtureBottom - 0.12,
+      z,
+      color,
+      Math.round(intensity * 0.8),
+      range,
+      {
+        floorY,
+        cone: false,
+        groundGlow: false,
+        ...(flicker ? { flicker } : {}),
+      },
+    );
 
-  // --- PIĘTRO 61 (L1, 9 źródeł, y = Y_L1 + 2.4 m = 7.2 m — 2.0..2.4 m poniżej stropu) ---
-  // R4 Sala Konferencyjna „Aegis” (2)
-  light(-16.0, Y_L1 + 2.4, -3.5, C.warm, 16, 15, { floorY: Y_L1 });
-  light(-24.0, Y_L1 + 2.4, -2.0, C.blue, 15, 14, { floorY: Y_L1 });
-  // R5 Sala Konferencyjna „Vanguard” (2)
-  light(16.0, Y_L1 + 2.4, -3.5, C.warm, 16, 15, { floorY: Y_L1 });
-  light(24.0, Y_L1 + 2.4, -2.0, C.violet, 15, 14, { floorY: Y_L1 });
-  // R6 Kuchnia „Sky Lounge” (2)
-  light(-17.0, Y_L1 + 2.2, -18.0, C.amber, 15, 13, { floorY: Y_L1 });
-  light(-25.0, Y_L1 + 2.2, -18.0, C.green, 14, 12, { floorY: Y_L1 });
-  // R7 Serwerownia i Drukarnia (2)
-  light(15.0, Y_L1 + 2.2, -18.0, C.warm, 15, 13, { floorY: Y_L1 });
-  light(24.0, Y_L1 + 2.2, -18.0, C.blue, 16, 13, {
-    floorY: Y_L1,
-    flicker: { pattern: 'buzz', strength: 0.2 },
-  });
-  // A0 Mostek Windy L1 (1)
-  light(0, Y_L1 + 2.4, -10.0, C.amber, 15, 14, { floorY: Y_L1 });
+  // L0: lobby, openspace, korytarz i panele na spodzie mostków.
+  light(-6.4, 4.5, 22.5, Y_L0, C.warm, 15, 15);
+  light(6.4, 4.5, 17.5, Y_L0, C.amber, 15, 15);
+  light(-22.5, 4.5, 21.5, Y_L0, C.warm, 16, 15);
+  light(-17.5, 4.5, 11, Y_L0, C.blue, 16, 15);
+  light(-22.5, 4.1, 5.2, Y_L0, C.warm, 15, 14);
+  light(22, 4.5, 22, Y_L0, C.warm, 15, 15);
+  light(22, 4.1, 5.2, Y_L0, C.blue, 15, 14);
+  light(0, 4.36, 6.5, Y_L0, C.warm, 18, 16);
+  light(0, 4.36, -10.2, Y_L0, C.amber, 15, 14);
 
-  // --- PIĘTRO 62 (L2, 6 źródeł, y = Y_L2 + 2.4 m = 12.0 m — 2.4..2.8 m poniżej stropu) ---
-  // R8 Szklane Gabinety W (1)
-  light(-17.0, Y_L2 + 2.4, -22.0, C.amber, 15, 13, { floorY: Y_L2 });
-  // R9 Foyer Zarządu i Szklane Gabinety E (2)
-  light(0, Y_L2 + 2.4, -20.0, C.warm, 16, 14, { floorY: Y_L2 });
-  light(17.0, Y_L2 + 2.4, -22.0, C.violet, 15, 13, { floorY: Y_L2 });
-  // R10 Gabinet Zarządu „Penthouse” (3)
-  light(0, Y_L2 + 2.5, -35.0, C.amber, 18, 16, { floorY: Y_L2 });
-  light(-16.0, Y_L2 + 2.5, -35.0, C.warm, 16, 14, { floorY: Y_L2 });
-  light(0, Y_L2 + 2.3, -40.5, C.green, 16, 14, { floorY: Y_L2 });
+  // L1: sale konferencyjne, pomieszczenia boczne i lampa zawieszona nad mostkiem.
+  light(-14, 9.25, -2.5, Y_L1, C.warm, 16, 15);
+  light(-26, 9.25, -2.5, Y_L1, C.blue, 15, 14);
+  light(14, 9.25, -2.5, Y_L1, C.warm, 16, 15);
+  light(26, 9.25, -2.5, Y_L1, C.violet, 15, 14);
+  light(-14.5, 8.9, -21, Y_L1, C.amber, 15, 13);
+  light(-27, 9.3, -21, Y_L1, C.green, 14, 12);
+  light(14.5, 8.9, -21, Y_L1, C.warm, 15, 13);
+  light(21, 8.9, -21, Y_L1, C.blue, 16, 13, { pattern: 'buzz', strength: 0.2 });
+
+  const mountY = 11.6;
+  for (const x of [-0.86, 0.86])
+    box(
+      k,
+      x,
+      (mountY + Y_ATRIUM_CEIL) / 2,
+      -10,
+      0.045,
+      Y_ATRIUM_CEIL - mountY,
+      0.045,
+      'metal',
+      {
+        walkable: false,
+      },
+    );
+  ceilingLightPanel(k, 0, mountY, -10);
+  light(0, mountY - 0.3, -10, Y_L1, C.amber, 15, 14);
+
+  // L2: gabinety, foyer i gabinet zarządu.
+  light(-20.5, 14.1, -19, Y_L2, C.amber, 15, 13);
+  light(0, 14.1, -19, Y_L2, C.warm, 16, 14);
+  light(20.5, 14.1, -19, Y_L2, C.violet, 15, 13);
+  light(0, 14.45, -35, Y_L2, C.amber, 18, 16);
+  light(-18, 14.45, -35, Y_L2, C.warm, 16, 14);
+  light(0, 14.45, -38.5, Y_L2, C.green, 16, 14);
 }
 
 export function dress(k, placer) {

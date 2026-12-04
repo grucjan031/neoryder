@@ -1,3 +1,4 @@
+import copy from '../data/ui/gameplay.pl.json';
 import { implantDefinitions } from '../progression/implants';
 import { moduleDefinitions } from '../progression/moduleSchema';
 import type { ApplyRunResult } from '../progression/meta';
@@ -239,7 +240,7 @@ export class HtmlRunScreens implements RunScreens {
 
   constructor(parent = document.querySelector('#app') ?? document.body) {
     this.root.className = 'run-screen';
-    this.root.setAttribute('aria-label', 'Wyprawa');
+    this.root.setAttribute('aria-label', copy.expedition);
     const { frame, body } = createRunPanel();
     this.frame = frame;
     this.panel = body;
@@ -796,7 +797,11 @@ export class HtmlRunScreens implements RunScreens {
       next.dataset.rarity = offer.nextRarity;
     }
     if (offer.price !== undefined)
-      this.detail(button, `${offer.price} ${text.credits}`, 'price');
+      this.detail(
+        button,
+        `${offer.price} ${text.credits}`,
+        'price',
+      ).dataset.disabledHint = copy.insufficient;
     return button;
   }
 

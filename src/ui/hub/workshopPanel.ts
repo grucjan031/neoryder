@@ -1,3 +1,5 @@
+import { format } from '../../core/i18n';
+import copy from '../../data/ui/workshopComparison.pl.json';
 import type { Cosmetic } from '../../progression/cosmetics';
 import type { LoadoutChoice } from '../../core/metaTypes';
 import {
@@ -1227,7 +1229,7 @@ export const createWorkshopPanel: HubPanelFactory = (
       comparison.blade[0] === comparison.blade[1] &&
       sameItems(...comparison.powers)
     ) {
-      pane.append(el('h4', 'workshop__card-note', 'Bez różnic'));
+      pane.append(el('h4', 'workshop__card-note', copy.same));
       return pane;
     }
     for (const { path, before, after } of comparison.cores) {
@@ -1244,12 +1246,12 @@ export const createWorkshopPanel: HubPanelFactory = (
         el(
           'h4',
           '',
-          'Broń ' +
-            (index + 1) +
-            ': ' +
-            [weapon.before, weapon.after]
+          format(copy.weapon, {
+            n: index + 1,
+            value: [weapon.before, weapon.after]
               .map((id) => (id ? itemName('weapon', id) : '—'))
               .join(' → '),
+          }),
         ),
       );
       const table = el('table', 'workshop__stats');
@@ -1268,9 +1270,9 @@ export const createWorkshopPanel: HubPanelFactory = (
         );
       const header = table.createTHead().insertRow();
       for (const title of [
-        'Parametr',
-        'Bieżący',
-        'Zapisany: ' + selectedBuild.name,
+        copy.stat,
+        copy.current,
+        format(copy.saved, { value: selectedBuild.name }),
       ]) {
         const th = el('th', '', title);
         th.scope = 'col';
@@ -1283,18 +1285,22 @@ export const createWorkshopPanel: HubPanelFactory = (
       el(
         'p',
         '',
-        'Ostrze: ' +
-          comparison.blade.map((id) => itemName('blade', id)).join(' → '),
+        format(copy.blade, {
+          value: comparison.blade
+            .map((id) => itemName('blade', id))
+            .join(' → '),
+        }),
       ),
       el(
         'p',
         '',
-        'Moce: ' +
-          comparison.powers
+        format(copy.powers, {
+          value: comparison.powers
             .map(
               (ids) => ids.map((id) => itemName('power', id)).join(', ') || '—',
             )
             .join(' → '),
+        }),
       ),
     );
     return pane;

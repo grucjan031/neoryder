@@ -1,0 +1,28 @@
+{
+  "name": "Kamienna Junction",
+  "setPieces": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    {
+      "rows": [
+        "M01 MASTS        PLATFORM 1",
+        "M03 WAYBILL      PLATFORM 2",
+        "M06 FOUNDRY      PLATFORM 1",
+        "DEPOT            CANCELLED"
+      ]
+    }
+  ],
+  "terminalMessage": {
+    "text": "EXIT"
+  },
+  "sections": [
+    {
+      "id": "stacja",
+      "name": "Kamienna Junction"
+    }
+  ]
+}

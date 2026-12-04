@@ -1,6 +1,7 @@
 import { readFileSync, statSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { resolveTextureKey } from '../../src/render/comicSurfaces';
+import { roomDefinitions } from '../../src/world/rooms';
 import catalog from '../../tools/textures/catalog.json';
 import comicCatalog from '../../tools/textures/komiks/catalog.json';
 
@@ -42,4 +43,16 @@ it('wiąże katalogi tekstur biurowca z manifestami i plikami WebP', () => {
   expect(
     surfaces.map(({ id }) => resolveTextureKey('surfaces', id, true)).sort(),
   ).toEqual(comic.map(({ id }) => `komiks/surfaces/${id}`).sort());
+});
+
+it('zachowuje proporcje tekstur szyldów i decali run4', () => {
+  const room = roomDefinitions.get('run4')!;
+  for (const mark of [...room.signs!, ...room.decals!]) {
+    const texture = catalog.find(({ id }) => id === mark.texture);
+    expect(texture, mark.texture).toBeDefined();
+    expect(
+      mark.size.w / mark.size.h,
+      JSON.stringify(mark.position),
+    ).toBeCloseTo(texture!.width / texture!.height, 5);
+  }
 });

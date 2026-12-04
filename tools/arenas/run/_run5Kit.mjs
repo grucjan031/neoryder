@@ -39,7 +39,10 @@ export function monitor(k, x, y, z, w, h, t, texture, stand = false) {
     t % 2 ? w + 0.1 : 0.12,
     'rubber',
   );
-  if (stand) detail(k, bx, y / 2, bz, 0.12, y, 0.12, 'trim');
+  if (stand) {
+    const base = y - (h + 0.1) / 2;
+    detail(k, bx, base / 2, bz, 0.08, base, 0.08, 'trim');
+  }
   k.decal(texture, x, y, z, w, h, t * Q, 'wall', 1);
 }
 export function outline(k, x, z, w, d, material) {
@@ -271,11 +274,11 @@ function direction(k, x, z, turn, side, id, y = 4.12) {
     dz = Math.cos(yaw);
   // Pod południową galerią między nadprożem a płytą dostępne jest tylko 0,4 m.
   const underGallery = z === -8 && side < 0;
-  const height = underGallery ? 0.36 : 0.8;
-  const width = underGallery ? 0.72 : 1.6;
+  const height = underGallery ? 0.23 : 0.8;
+  const width = height * 2;
   const centerY = underGallery ? 3.9 : y;
   // SignRenderer dodaje własne halo 1,6×. Grafitowy nośnik obejmuje cały
-  // jego rzut; pod galerią górną część nośnika zasłania krawędź płyty.
+  // jego rzut, także pod galerią.
   const boardWidth = width * 1.6;
   detail(
     k,
@@ -341,20 +344,21 @@ export function shell(k) {
     direction(k, x, z, t, -1, b);
   }
   frame(k, 'bw_entry_scanner', 0, 32, 0, 3, 3);
-  for (const side of [-1, 1]) box(k, side * 3, 5, -36.5, 2, 10, 3, panel);
+  for (const side of [-1, 1]) box(k, side * 3.25, 5, -36.5, 1.5, 10, 3, panel);
   frame(k, 'bw_freight_lift_frame', 0, -38, 0, 4, 3);
-  box(k, 0, 7.1, -38, 4, 5.8, 0.4, panel);
+  box(k, 0, 7.1, -38, 5, 5.8, 0.4, panel);
   direction(k, 0, -38, 0, 1, 9, 4.7);
   direction(k, 0, -38, 0, -1, 8, 4.7);
   for (const [z, mat] of [
     [34.5, floor],
     [-38.5, stone],
   ]) {
-    deck(k, R(-2, 2, z - 0.5, z + 0.5), 0, mat, 1);
+    const halfWidth = z < 0 ? 2.5 : 2;
+    deck(k, R(-halfWidth, halfWidth, z - 0.5, z + 0.5), 0, mat, 1);
     const s = Math.sign(z);
-    box(k, 0, 1.8, z + s * 0.65, 4.5, 3.6, 0.3, panel);
+    box(k, 0, 1.8, z + s * 0.65, 2 * halfWidth + 0.52, 3.6, 0.3, panel);
     for (const side of [-1, 1])
-      box(k, side * 2.13, 1.8, z, 0.26, 3.6, 1, panel);
+      box(k, side * (halfWidth + 0.13), 1.8, z, 0.26, 3.6, 1, panel);
     k.rainShelters.push({ position: vec(0, 1.75, z), size: vec(4, 3.9, 1) });
   }
 }
@@ -422,7 +426,7 @@ function rampRail(k, axis, at, a, b, y, endY) {
     c = (a + b) / 2;
   piece(c, mid + 1.065, length, 0.07, 0.08, 'trim');
   piece(c, mid + 0.98, length, 0.025, 0.03, 'neon_amber');
-  piece(c, mid + 0.53, length, 0.05, 0.06, 'metal');
+  piece(c, mid + 0.52, length, 0.88 * Math.cos(angle), 0.025, 'glass_clear');
   const n = Math.ceil((b - a) / 2.5);
   for (let i = 0; i <= n; i++) {
     const t = 0.04 / (b - a) + ((1 - 0.08 / (b - a)) * i) / n;
@@ -435,9 +439,9 @@ export function atrium(k, p) {
     glass(k, 'z', s * 28, -38, -10);
     closedRamp(k, vec(s * 26, 0, -22), vec(s * 26, 4.4, -12), 3);
     closedRamp(k, vec(s * 22, 0, -33), vec(s * 12, 4.4, -33), 3);
-    for (const x of [s * 26 - 1.55, s * 26 + 1.55])
+    for (const x of [s * 26 - 1.5, s * 26 + 1.5])
       rampRail(k, 'z', x, -22, -12, 0, 4.4);
-    for (const z of [-34.55, -31.45])
+    for (const z of [-34.5, -31.5])
       if (s < 0) rampRail(k, 'x', z, -22, -12, 0, 4.4);
       else rampRail(k, 'x', z, 12, 22, 4.4, 0);
     rail(k, p, 'z', s * 1.93, -30.92, -12.08);
@@ -461,7 +465,7 @@ export function atrium(k, p) {
     deck(k, r, 4.4, stone, 0.3);
   for (const z of [-11, -18, -24, -32]) {
     box(k, 0, 9.8, z, 55.8, 0.4, 1.4, 'metal', { ceiling: true });
-    box(k, 0, 9.58, z, 54, 0.05, 0.1, 'neon_blue', { ceiling: true });
+    box(k, 0, 9.58, z + 0.65, 54, 0.05, 0.1, 'neon_blue', { ceiling: true });
   }
   // Wkładki świetlne wzdłuż mostu (bez nowych źródeł światła).
   for (const x of [-1.7, 1.7])

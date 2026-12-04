@@ -1,0 +1,11 @@
+{
+  "plate": "Place the crate inside the pressure plate ring.",
+  "laser": "Move cover across the beam to disable the gate.",
+  "grab": "Hold Grip and aim the object at the target.",
+  "push": "Walk into the object to push it.",
+  "skip": "[{key}] Skip puzzle and forfeit reward",
+  "solved": "Puzzle solved",
+  "skipped": "Puzzle skipped",
+  "debugStatus": "puzzle status — inspect the puzzle object and target",
+  "debugUnavailable": "No active puzzle."
+}

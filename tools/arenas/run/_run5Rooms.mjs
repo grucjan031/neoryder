@@ -1,5 +1,16 @@
-import { box, dims, vec } from './_run3Kit.mjs';
+import { box, dims, Q, R, vec } from './_run3Kit.mjs';
 import { detail, monitor, outline } from './_run5Kit.mjs';
+
+function roundCollider(k, x, y, z, diameter, height) {
+  // Cztery wpisane prostokąty wypełniają okrąg bez kolizji w pustych narożnikach.
+  const width = diameter * Math.cos(Math.PI / 8);
+  const depth = diameter * Math.sin(Math.PI / 8);
+  for (let i = 0; i < 4; i++)
+    box(k, x, y + height / 2, z, width, height, depth, 'metal', {
+      rotation: vec(0, (i * Q) / 2, 0),
+      visible: false,
+    });
+}
 
 function table(k, x, z, w, d, h = 0.82) {
   detail(k, x, h - 0.045, z, w, 0.09, d, 'plaster');
@@ -48,6 +59,7 @@ function shelves(k, x, z) {
         );
     }
   }
+  detail(k, x, 1.965, z, 2.5, 0.07, 0.65, 'trim');
 }
 
 function cabinets(k, p) {
@@ -103,8 +115,8 @@ function cabinets(k, p) {
         0,
         'med_screen_vitals',
       );
-      detail(k, x + side * 1.42, 1.22, z, 0.05, 1.75, 2.3, 'fabric');
-      box(k, x + side * 1.39, 1.72, z, 0.08, 0.09, 0.56, 'light_panel');
+      detail(k, x + side * 1.452, 1.22, z, 0.04, 1.75, 2.3, 'fabric');
+      box(k, x + side * 1.4, 1.72, z, 0.08, 0.09, 0.56, 'light_panel');
       const front = x - side * 1.42;
       box(k, front, 1.43, z + 1.55, 0.08, 0.56, 0.38, 'rubber');
       for (const [seg, dz, y, h] of [
@@ -132,12 +144,20 @@ function cabinets(k, p) {
 export function furnish(k, p) {
   const prop = (name, x, z, turn = 0, y = 0) =>
     p.prop('bw_' + name, x, z, y, turn);
+  const planter = (x, z, turn = 0) => {
+    p.reserve(R(x - 1.2, x + 1.2, z - 1.2, z + 1.2));
+    k.deco('bw_planter_bio', x, 0, z, turn * Q);
+    roundCollider(k, x, 0, z, 2.4, 0.67);
+  };
   // Cztery automaty: nadruki i obudowy mogą się scalić z materiałami statyki.
   const vending = (x, z) =>
     p.prop('city_vending', x, z, 0, 2, { instance: false });
   prop('reception_counter', -5, 22.4);
   prop('reception_counter', -7.5, 24, 1);
-  k.deco('wh_wall_terminal', -8.75, 1.15, 20.3);
+  k.deco('wh_wall_terminal', -8.75, 1.15, 20.2);
+  box(k, -8.75, 1.615, 20.273, 1.42, 0.93, 0.146, 'metal', {
+    visible: false,
+  });
   for (const center of [24, 30]) {
     for (const side of [-1, 1])
       for (const x of [3.2, 7])
@@ -147,11 +167,11 @@ export function furnish(k, p) {
       detail(k, 5.1, 0.599, center + dz, 0.32, 0.038, 0.24, 'plastic');
   }
   prop('info_totem', -2.7, 31.8);
-  prop('planter_bio', -5, 28.6);
-  prop('planter_bio', -4.45, 32.45);
+  planter(-5, 28.6);
+  planter(-4.45, 32.45);
   prop('info_totem', 2.9, 21.3);
   for (const [x, z, screen] of [
-    [-3, 25, 'vitals'],
+    [-3.3, 28.6, 'vitals'],
     [7.3, 32.6, 'scan'],
   ]) {
     detail(k, x, 2.4, z, 0.78, 4.8, 0.78, 'plaster');
@@ -187,7 +207,7 @@ export function furnish(k, p) {
   box(k, -18.475, 0.015, 28.8, 2.95, 0.03, 0.82, 'tread_plate');
   for (const x of [-15.8, -12.5]) prop('lab_analyzer_bench', x, 21);
   p.prop('mall_electronics_shelf', -24.7, 33, 0, 2);
-  shelves(k, -23, 21);
+  shelves(k, -23, 20.545);
   shelves(k, -15.2, 27.95);
   for (const z of [23, 26, 29])
     detail(k, -24.8, 0.48, z, 0.12, 0.96, 0.12, 'trim');
@@ -223,7 +243,12 @@ export function furnish(k, p) {
     [3.8, 10],
   ]) {
     prop('operating_table', x, z);
-    prop('surgical_robot', x + (x < 0 ? -2.2 : 2.1), z, 3);
+    const robotX = x + (x < 0 ? -2.2 : 2.1);
+    p.reserve(R(robotX - 0.8054, robotX + 0.8054, z - 1.2, z + 1.2));
+    k.deco('bw_surgical_robot', robotX, 0, z, 3 * Q);
+    box(k, robotX + 0.32, 1.45, z, 0.96, 2.9, 0.96, 'metal', {
+      visible: false,
+    });
     for (const dz of [-1.9, 1.9]) prop('med_cart', x, z + dz);
     const tx = x - 1.25;
     detail(k, tx, 0.75, z, 0.6, 1.5, 0.6, 'plaster');
@@ -266,18 +291,18 @@ export function furnish(k, p) {
     [-1.5, 1.5],
     [5, 9.7],
   ]) {
-    detail(k, (a + b) / 2, 0.25, 7, b - a, 0.5, 0.2, 'plaster');
-    detail(k, (a + b) / 2, 1.65, 7, b - a, 2.3, 0.12, 'glass_clear');
+    detail(k, (a + b) / 2, 0.25, 7, b - a - 0.2, 0.5, 0.2, 'plaster');
+    detail(k, (a + b) / 2, 1.65, 7, b - a - 0.18, 2.3, 0.12, 'glass_clear');
     for (const x of [a + 0.05, b - 0.05])
-      detail(k, x, 1.4, 7, 0.1, 2.8, 0.2, 'trim');
+      detail(k, x, 1.4, 7, 0.1, 2.8, 0.23, 'trim');
   }
   for (const x of [-6, 6]) {
-    detail(k, x, 0.25, 15.8, 5, 0.5, 0.2, 'plaster');
-    detail(k, x, 1.6, 15.8, 5, 2.2, 0.12, 'glass_clear');
+    detail(k, x, 0.25, 15.8, 4.8, 0.5, 0.2, 'plaster');
+    detail(k, x, 1.6, 15.8, 4.82, 2.2, 0.12, 'glass_clear');
     for (const dx of [-2.45, 2.45])
-      detail(k, x + dx, 1.35, 15.8, 0.1, 2.7, 0.2, 'trim');
+      detail(k, x + dx, 1.35, 15.8, 0.1, 2.7, 0.23, 'trim');
   }
-  for (const z of [-4.8, 2.4, 8.6]) prop('implant_showcase', -8.8, z);
+  for (const z of [-4.8, 2.4, 8.6]) prop('implant_showcase', -9.3, z);
   for (const [x, z, t] of [
     [3, -2, 1],
     [-3, -3, 3],
@@ -292,13 +317,11 @@ export function furnish(k, p) {
     box(k, x, 1.22, 19, 0.07, 0.28, 0.07, 'metal');
   }
   for (const x of [-6, -4.7, -3.5]) {
-    detail(k, x, 1.72, 19.64, 0.3, 0.48, 0.27, 'plastic');
-    detail(k, x, 2.55, 19.47, 1.17, 0.77, 0.6, 'plaster');
+    detail(k, x, 1.72, 19.665, 0.3, 0.48, 0.27, 'plastic');
+    detail(k, x, 2.55, 19.5, 1.17, 0.77, 0.6, 'plaster');
   }
   box(k, -3.15, 1.14, 18.3, 0.32, 0.28, 0.28, 'light_panel');
   prop('kamerton_cradle', -19, -1);
-  // Front tabliczki jest cofnięty względem zewnętrznego obrysu cokołu.
-  box(k, -19, 1, 0.006, 0.5, 0.25, 0.05, 'trim', { visible: false });
   for (const [x, z, t] of [
     [-23, -3, 1],
     [-23, 1.4, 1],
@@ -373,16 +396,20 @@ export function furnish(k, p) {
     detail(k, 22.7, 0.45, z, 0.14, 0.9, 0.14, 'hivis');
   table(k, 22, -6.8, 3.1, 0.85);
   monitor(k, 22, 1.46, -6.8, 0.9, 0.45, 0, 'med_screen_vitals', true);
-  // Wózek oparty na tylnym uchwycie. Druga orientacja przekątnej
-  // zachowuje podstawę obróconej obwiedni na poziomie posadzki.
+  // W tej pozycji dolne koło siatki GLB jest 66,14 mm nad spodem
+  // obróconej obwiedni. Opuść cały zestaw, by wózek oparł się na posadzce.
   const cart = dims('bw_med_cart');
   p.prop('bw_med_cart', 20, 1.5, 0, 0, {
     rotation: vec(-2 * Math.atan2(cart.d, cart.h), 0, 0),
+    position: vec(20, cart.h / 2 - 0.06614, 1.5),
   });
   prop('lab_analyzer_bench', 26, -6.8);
   for (const s of [-1, 1]) {
     box(k, 14 * s, 0.27, -23, 3.4, 0.54, 3.4, 'trim');
-    prop('helix_sculpture', 14 * s, -23, 0, 0.54);
+    p.reserve(R(14 * s - 1.5, 14 * s + 1.5, -24.5, -21.5), 0.54);
+    k.deco('bw_helix_sculpture', 14 * s, 0.54, -23);
+    roundCollider(k, 14 * s, 0.54, -23, 3, 0.9);
+    box(k, 14 * s, 4.99, -23, 0.2, 7.1, 0.2, 'metal', { visible: false });
     for (const [x, z] of [
       [6, -16],
       [21, -16],
@@ -391,7 +418,7 @@ export function furnish(k, p) {
       [10, -20],
       [20, -29],
     ])
-      prop('planter_bio', s * x, z, (x + 3 + (s > 0 ? 1 : 0)) % 4);
+      planter(s * x, z, (x + 3 + (s > 0 ? 1 : 0)) % 4);
     for (const [x, z] of [
       [4.5, -24],
       [4.5, -29.4],
@@ -410,7 +437,7 @@ export function furnish(k, p) {
       prop('waiting_seats', s * x, z, 2);
     box(k, s * 1.5, 2.05, -20, 0.4, 4.1, 0.4, 'metal');
     for (const x of [7, 16]) prop('waiting_seats', s * x, -9.1, 2, 4.4);
-    prop('waiting_seats', s * 6.5, -31.6, 2, 4.4);
+    prop('waiting_seats', s * 6.5, -32.4, 2, 4.4);
   }
   prop('reception_counter', -10, -11);
   vending(-13, -9.2);

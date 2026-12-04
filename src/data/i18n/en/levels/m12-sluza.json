@@ -1,0 +1,32 @@
+{
+  "name": "Airlock",
+  "sections": [
+    {
+      "id": "kolektor",
+      "name": "Overflow Collector"
+    },
+    {
+      "id": "filtry",
+      "name": "Filter Hall"
+    },
+    {
+      "id": "komora-a",
+      "name": "Decontamination Chamber A"
+    },
+    {
+      "id": "osadnik",
+      "name": "Settling Tank and Engine Room"
+    },
+    {
+      "id": "komora-b",
+      "name": "Pump Chamber B"
+    },
+    {
+      "id": "lacznik",
+      "name": "Calibration Plant Link"
+    }
+  ],
+  "terminalMessage": {
+    "text": "INACTIVE"
+  }
+}

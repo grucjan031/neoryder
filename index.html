@@ -156,17 +156,23 @@
   <body>
     <div id="boot-splash">
       <div class="boot-splash__brand">NEORYDER</div>
-      <div class="boot-splash__loading" aria-live="polite">Ładowanie…</div>
+      <div class="boot-splash__loading" aria-live="polite"></div>
       <div
         class="boot-splash__progress is-indeterminate"
         role="progressbar"
-        aria-label="Ładowanie"
+        aria-labelledby="boot-loading-label"
         aria-valuemin="0"
         aria-valuemax="100"
       >
         <span></span>
       </div>
     </div>
+    <script type="module">
+      import ui from './src/data/ui/ui.pl.json';
+      const label = document.querySelector('.boot-splash__loading');
+      label.id = 'boot-loading-label';
+      label.textContent = ui.loading.label + '…';
+    </script>
     <div id="app"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>

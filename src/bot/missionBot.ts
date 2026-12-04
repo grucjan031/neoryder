@@ -43,6 +43,8 @@ export interface BotStop {
   radius?: number;
   ride?: boolean;
   shoot?: Vec3;
+  guardRadius?: number;
+  waitForClock?: boolean;
 }
 const horizontal = (a: Vec3, b: Vec3) => Math.hypot(a.x - b.x, a.z - b.z);
 const angle = (n: number) => Math.atan2(Math.sin(n), Math.cos(n));
@@ -83,9 +85,13 @@ export class MissionBot {
     private readonly narrowWalkways = false,
     private readonly preferGraph = true,
     private readonly blocked?: (view: BotView, goal: Vec3) => Vec3 | undefined,
-    missionId = '',
+    private readonly missionId = '',
+    assisted = false,
   ) {
-    const tactic = campaignTactics[missionId];
+    const tactic =
+      assisted && missionId === 'm13-kamerton'
+        ? 'flank'
+        : campaignTactics[missionId];
     this.pursueHidden = tactic === 'suppress';
     this.closeOnShield = tactic !== 'distant';
     this.rules = tactic
@@ -158,6 +164,7 @@ export class MissionBot {
       };
     }
     if (view.repair && stop?.kind === 'uplink') dest = view.repair;
+    if (stop?.waitForClock) dest = p;
     const captive =
       view.captive?.subdued && !view.captive.captured
         ? view.captive.position
@@ -188,6 +195,20 @@ export class MissionBot {
     }
     this.progress = progress;
     this.kills = view.kills ?? 0;
+    if (
+      (stop?.guardRadius || (stop?.ride && stop.kind === 'reach')) &&
+      stop &&
+      view.enemies.length
+    ) {
+      const phase = this.time / rules.evadeS;
+      const radius = stop.guardRadius ?? rules.floorProbeM;
+      dest = {
+        ...stop.point,
+        x: stop.point.x + radius * Math.cos(phase),
+        z: stop.point.z + radius * Math.sin(phase),
+      };
+      if (stop.guardRadius) held.add('power2');
+    }
     const distance = horizontal(p, dest);
     const remaining =
       view.payload && stop?.kind === 'escortPayload'
@@ -230,8 +251,7 @@ export class MissionBot {
     const heading = (g: Vec3) => Math.atan2(p.x - g.x, p.z - g.z);
     const traverse = this.narrowWalkways && moving;
     if (captive) enemy = undefined;
-    if (traverse && moving && (!view.enemies.length || stop?.ride || view.wind))
-      enemy = undefined;
+    if (traverse && moving && !view.enemies.length) enemy = undefined;
     const yaw = enemy ? heading(enemy) : moving ? heading(dest) : view.yaw;
     const pitch = enemy
       ? Math.atan2(
@@ -253,7 +273,7 @@ export class MissionBot {
     )
       held.add('attack');
     if (
-      shielding &&
+      (shielding || stop?.ride || this.missionId === 'm20-cisza') &&
       enemy &&
       horizontal(p, enemy) < push.range &&
       Math.abs(yawError) < rules.aimTolerance &&
@@ -270,6 +290,8 @@ export class MissionBot {
       !this.narrowWalkways &&
       !stop?.ride &&
       stop?.kind !== 'escortPayload' &&
+      !(this.missionId === 'm20-cisza' && stop?.kind === 'defend') &&
+      !(this.missionId === 'm09-brat' && stop?.id === 'cp-rampa') &&
       horizontal(p, enemy) < rules.combatRangeM;
     if (enemy && fighting && moving && this.idle < rules.stuckS / 2) {
       if (horizontal(p, enemy) < rules.retreatRangeM) held.add('moveBack');
@@ -278,7 +300,13 @@ export class MissionBot {
       );
     }
     if (
-      !(traverse && enemy && !view.wind && this.idle < rules.sidestepAfterS) &&
+      !(
+        traverse &&
+        enemy &&
+        !stop?.ride &&
+        !view.wind &&
+        this.idle < rules.sidestepAfterS
+      ) &&
       (!fighting || this.idle >= rules.stuckS / 2) &&
       moving &&
       (enemy || Math.abs(yawError) < rules.turnBeforeMoving)
@@ -309,6 +337,11 @@ export class MissionBot {
       held.add(
         Math.floor(this.time / rules.evadeS) % 2 ? 'moveRight' : 'moveLeft',
       );
+    if (stop?.ride && !moving && enemy) {
+      held.add(
+        Math.floor(this.time / rules.evadeS) % 2 ? 'moveLeft' : 'moveRight',
+      );
+    }
     if (view.wind && (!view.grounded || held.has('jump'))) {
       const cross =
         view.wind.x * Math.cos(view.yaw) - view.wind.z * Math.sin(view.yaw);

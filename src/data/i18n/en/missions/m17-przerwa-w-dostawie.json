@@ -1,0 +1,205 @@
+{
+  "hints": [
+    {
+      "id": "przerzut",
+      "text": "The timer starts when you leave the first rail."
+    },
+    {
+      "id": "luki",
+      "text": "Transformers spark at active substations. Cross between discharges."
+    }
+  ],
+  "title": "Power Cut",
+  "summary": "Cut power to the three substations feeding the Mast shields.",
+  "objectives": [
+    {
+      "id": "huty",
+      "label": "Drop the busbar — Huty"
+    },
+    {
+      "id": "bulwar",
+      "label": "Drop the busbar — Bulwar"
+    },
+    {
+      "id": "tama",
+      "label": "Drop the busbar — Dam"
+    },
+    {
+      "id": "kondensatory",
+      "label": "Disconnect the capacitors"
+    },
+    {
+      "id": "szyb",
+      "label": "Take the shaft down to Kamienna"
+    }
+  ],
+  "briefing": [
+    {
+      "text": "Three substations. Huty to the east, the transformers under the Bulwar overpass, the old switchgear at the Niecka dam. I'll guide you by radio."
+    },
+    {
+      "text": "Pick your route on the approach map. Until you drop the first busbar, the grid runs normally and the clock stays off."
+    },
+    {
+      "text": "Once the first goes down, Orbis shifts the whole load to the other two. Arcs will start jumping in the yards. Take too long and the emergency bulkheads close."
+    },
+    {
+      "text": "One reminder. That same line feeds the Helixa clinics in Bulwar and the dialysis stations in Niecka."
+    },
+    {
+      "text": "They'll switch to batteries."
+    },
+    {
+      "text": "For six hours. Six and a half if they kill the lights. After that, people with weak Chords and the critical patients lose life support."
+    },
+    {
+      "text": "How many die if we're late?"
+    },
+    {
+      "text": "A dozen at least. Can't give you a closer count."
+    },
+    {
+      "text": "Tymon's on their machines too. Or worse. If we don't take the Mast shields down tonight, Choir goes live in two days. Nobody down here will be themselves anymore."
+    },
+    {
+      "text": "Time's short. We come back with something."
+    },
+    {
+      "text": "Each substation's got its own detail. Kurogane heavies or the new Orbis units. Take a detour if you spot buffer capacitors on the way in. Disconnect them and you'll buy a few seconds."
+    },
+    {
+      "text": "Enough fucking talk. Gear checked, Courier? Get into the shafts under the junctions and pick your first target."
+    }
+  ],
+  "debrief": [
+    {
+      "text": "Radio shields round the lower Mast floors are off the radar. But look at the load curve. They're already rerouting power from the top."
+    },
+    {
+      "text": "From where? Their own generators in Korona?"
+    },
+    {
+      "text": "Yes. And there's more. A local relay in Bulwar just came online on Mast backup power. Someone's testing Choir in the middle of the blackout."
+    },
+    {
+      "text": "Why test in a dark sector with two days left till launch?"
+    },
+    {
+      "text": "To see if they can still hold sync at short range with the substations down. Or to send a signal the city grid's noise can't drown out."
+    },
+    {
+      "text": "Who's in range of that relay in Bulwar?"
+    },
+    {
+      "text": "About a kilometer around the main market. Everyone with a Chord on that level... and probably whoever they took from Kamienna."
+    },
+    {
+      "text": "Tymon."
+    },
+    {
+      "text": "We don't know for sure he's there."
+    },
+    {
+      "text": "Ida only just tuned him. They'll want him in the first trial. We need to smash that relay now, before they move on and the clinics run out of battery."
+    },
+    {
+      "text": "Five and a half hours left. When you reach the market, watch your fire. Civilians in sync might not even run."
+    },
+    {
+      "text": "Take a breather, Courier. We're heading into Bulwar in a minute."
+    }
+  ],
+  "radio": [
+    {
+      "lines": [
+        {
+          "text": "You're at the junction. Huty through the east tunnel, Bulwar overhead, Niecka dam straight down. Pick one and call in before you enter the hall."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Elite guards in position. Clear them before you touch the main busbar. You won't get that lever down with someone firing into your back."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "First one's down! Load on the other two jumped forty percent. Clock's running. Just over six minutes."
+        },
+        {
+          "text": "Move away from the switchgear. Get clear of the arc and on to the next one. Leave the stragglers unless they're in your way."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Huty's howling under the load. Watch the coolant spills by the cabinets. One spark and it'll burn through armor."
+        },
+        {
+          "text": "Enforcer at the east gate. Take out his covering fire on the flank first."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "They've put hacker drones at the Bulwar overpass substation. If they start messing with your interface, take them out first."
+        },
+        {
+          "text": "Fucking move. Clock's ticking and snipers have two ways onto that terrace from above."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Ankle-deep water by the dam. Stay out of puddles under the damaged cables when they start arcing."
+        },
+        {
+          "text": "Bright red signature by the switch. Soldier with an overclocked Chord. Stay clear of the shockwave."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Two minutes! Drop that last busbar before the automatic switchover or the whole job's shot. We'll have to start over."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Last one's down! Outer Mast shields at zero... Wait. Fuck, the whole lower grid's going down!"
+        },
+        {
+          "text": "Told you the main switchboard fuses would blow. All of Huty and Niecka just went dark."
+        },
+        {
+          "text": "Half the city's out. Clinics have six hours on backup. Make it count."
+        },
+        {
+          "text": "Get to the shaft, Courier. All you've got to get back to Kamienna is battery lights and your blade."
+        }
+      ]
+    }
+  ],
+  "countdown": {
+    "label": "Overload",
+    "retryFromStart": "Grid switched over. Transformer bulkheads closed."
+  },
+  "bonuses": [
+    {
+      "id": "kondensatory",
+      "label": "Capacitors disconnected"
+    },
+    {
+      "id": "zapas",
+      "label": "One minute to spare"
+    }
+  ]
+}

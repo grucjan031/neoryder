@@ -1,3 +1,4 @@
+import copy from '../data/ui/saveWarnings.pl.json';
 import { z } from 'zod';
 import {
   missionCheckpointSchema,
@@ -319,7 +320,7 @@ function showSaveWarning(message: string): void {
   }
   const close = document.createElement('button');
   close.type = 'button';
-  close.textContent = 'Zamknij komunikat';
+  close.textContent = copy.dismiss;
   close.addEventListener('click', () => notice.remove());
   notice.replaceChildren(document.createTextNode(message), close);
   notice.showPopover?.();
@@ -332,9 +333,7 @@ function decode<T>(
 ): T | null {
   if (raw == null) return null;
   if (isFuture(raw)) {
-    showSaveWarning(
-      'Zapis pochodzi z nowszej wersji gry. Otwórz nowszą wersję, aby kontynuować; zapis jest chroniony przed zmianami.',
-    );
+    showSaveWarning(copy.future);
     console.warn(
       'Zapis pochodzi z nowszej wersji gry; pozostaje nienaruszony.',
     );
@@ -351,9 +350,7 @@ function decode<T>(
       return null;
     return schema.parse(migrated);
   } catch (error) {
-    showSaveWarning(
-      'Nie można odczytać zapisu. Zachowano oryginał i kopię bezpieczeństwa; ten postęp nie może zostać wznowiony.',
-    );
+    showSaveWarning(copy.invalid);
     console.warn('Nie można odczytać zapisu.', error);
     return null;
   }

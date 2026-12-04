@@ -1,3 +1,4 @@
+import copy from '../data/ui/gameplay.pl.json';
 import { z } from 'zod';
 import { actionSchema, resolveBindings } from '../core/input';
 import { loadSettings } from '../core/save';
@@ -72,13 +73,9 @@ export class AboutDemo {
       list.append(label, value);
     }
     const look = document.createElement('p');
-    setInputHint(look, text.look, '{look} — rozglądanie');
+    setInputHint(look, text.look, copy.look);
     const pause = document.createElement('p');
-    setInputHint(
-      pause,
-      text.pauseKey,
-      '{pause} — pauza. {back} — zamknij okno',
-    );
+    setInputHint(pause, text.pauseKey, copy.padControls);
     const heading = document.createElement('h2');
     heading.textContent = text.saveTitle;
     const save = document.createElement('p');

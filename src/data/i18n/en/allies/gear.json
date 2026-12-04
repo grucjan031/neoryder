@@ -1,0 +1,27 @@
+[
+  {
+    "id": "plytyBalistyczne",
+    "name": "Ballistic Plates",
+    "description": "Increase max health by 25%."
+  },
+  {
+    "id": "amunicjaPrzeciwpancerna",
+    "name": "Armor-Piercing Ammo",
+    "description": "Increase damage by 15%."
+  },
+  {
+    "id": "autostrzykawka",
+    "name": "Auto-Injector",
+    "description": "Once per attempt, revives the ally 4 s after they go down."
+  },
+  {
+    "id": "celownikZwiadowczy",
+    "name": "Scout Sight",
+    "description": "Increases accuracy by 10% and combat range by 20%."
+  },
+  {
+    "id": "chlodnicaLufy",
+    "name": "Barrel Cooler",
+    "description": "Reduces reload time by 25%."
+  }
+]

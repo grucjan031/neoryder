@@ -1,0 +1,36 @@
+{
+  "name": "Niecka and the Huty Sidings",
+  "sections": [
+    {
+      "id": "kanal",
+      "name": "Drainage Canal"
+    },
+    {
+      "id": "uliczka",
+      "name": "Alley Under the Bridge"
+    },
+    {
+      "id": "przepompownia",
+      "name": "Niecka Pumping Station 3"
+    },
+    {
+      "id": "lacznik",
+      "name": "Collector Junction"
+    },
+    {
+      "id": "nastawnia",
+      "name": "Signal Box and Container Yard"
+    },
+    {
+      "id": "wezel",
+      "name": "Switch Under Gantry No. 4"
+    },
+    {
+      "id": "odwrot",
+      "name": "Descent to Kamienna"
+    }
+  ],
+  "terminalMessage": {
+    "text": "NIECKA PUMPING STATION 3"
+  }
+}

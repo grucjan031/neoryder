@@ -68,20 +68,35 @@ mieszanie bitów daje deterministyczny szum indeksowany czasem; źródła otrzym
 osobne ziarna przez `Rng.fork` z ziarna oprawy sceny. Czas jest sumą dodatnich
 `dtRealS` z renderu, bez zegara systemowego i bez wpływu na symulację.
 
-Format danych: `flicker: { pattern: 'buzz' | 'fail' | 'pulse', strength?: 0..1,
+Format danych: `flicker: { pattern: 'buzz' | 'fail' | 'pulse' | 'fire', strength?: 0..1,
 periodS?: liczba dodatnia }` w światłach, napisach i znakach stacji kryjówki.
 Domyślne parametry w `tuning.city.flicker*` są dostępne w lil-gui.
 Szczegóły wzorów i zgodność starszego formatu liczbowego: [city.md](city.md#wzory-migotania).
 
 `CityLights` oddziela bazowe wygładzanie puli od mnożnika migotania, dzięki czemu
 krótkie zaniki nie są wygładzane. Selekcja pozostaje oparta na jasności bazowej,
-a czas źródła biegnie również poza pulą. `SignRenderer` mnoży emisję shadera,
+a czas źródła biegnie również poza pulą. Wcześniej przydzielone źródło korzysta
+z premii `tuning.city.lightKeepBonus` i dodatkowego marginesu frustum
+`tuning.city.lightKeepFrustumM`. Przy przekazaniu slotu poprzednie światło
+wygasa, po czym nowe rozjaśnia się od zera. Oba przejścia wykorzystują czas
+rzeczywisty, a limity puli wynoszą 2, 4 i 8 odpowiednio dla low, medium i high.
+`SignRenderer` mnoży emisję shadera,
 halo i projektor. `HubDecor` mnoży kolor emisyjnego materiału napisu stacji.
 Każdy napis ma własny materiał i zwalnia go ze swoim rendererem; materiały
 współdzielone przez pozostałą oprawę nie są zmieniane.
 
+`AmbientFire` stosuje `particleDensity` do tempa emisji każdego źródła płomieni,
+żaru i dymu. Cząstka zachowuje widoczność przez całe życie, z obwiednią shadera
+oraz ciągłą korektą rozmiaru przez `nearFade` i `minAngle`. Losowanie wyglądu
+ma osobny strumień dla każdego emitera i warstwy. Wiek i pozycja nowej cząstki
+uwzględniają jej moment emisji w kroku. Jeśli pula jest pełna, czeka na miejsce
+zwolnione przez wygasającą cząstkę.
+
 `loadSettings().flashes` jest sprawdzane przy aktualizacji renderu: wyłącza
-`buzz` i `fail` (stała jasność), pozostawia `pulse`. Debug:
+`buzz` i `fail` (stała jasność), pozostawia `pulse` i `fire`. Wzór ognia łączy
+dwie sinusoidy o różnych częstotliwościach z wygładzonym szumem zależnym od
+ziarna. `periodS` skaluje tempo całego wzoru. Oświetloną posadzkę i beczki
+można obejrzeć pod `?scene=fire-test&debug=1`. Pozostałe wzory:
 `?scene=city-fx-test&seed=migotanie`; bursztyn/zieleń/fiolet pokazują kolejno
 buzz/fail/pulse, widoczne w ciągu 30 s. Weryfikacja automatyczna:
 `tests/unit/flicker.test.ts` (wzory, schematy, powrót lampy do puli, niezależne

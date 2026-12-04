@@ -1,13 +1,13 @@
 ﻿// 15 sklepów galerii „Atrium Nova” (run2): wnęki 6,5 m za kratami, towar na trzech planach.
 // Układ lokalny sklepu: `u` = głębokość od linii pasażu, `v` = położenie wzdłuż fasady, `h` = wysokość nad posadzką.
 // Gracz i wrogowie nie wchodzą do sklepów (kraty mają kolizję), więc towar to głównie dekoracje i bryły.
-import { readFileSync } from 'node:fs';
 import {
   COLOR,
   Q,
   box,
   deco,
   dims,
+  fitSign,
   makeFrame,
   solid,
   storyH,
@@ -17,11 +17,6 @@ import {
 const BACK = 6.5; // wewnętrzne lico tylnej ściany (u)
 const WALL = 0.9; // lico ściany frontowej od strony wnętrza (u)
 const C = COLOR;
-const signSizes = new Map(
-  JSON.parse(
-    readFileSync(new URL('../../textures/catalog.json', import.meta.url), 'utf8'),
-  ).map(({ id, width, height }) => [id, { width, height }]),
-);
 
 /** Rozmieszczenie dekoracji w jednym sklepie z kontrolą nakładania się obwiedni. */
 function shopKit(k, def) {
@@ -75,16 +70,14 @@ function shopKit(k, def) {
     /** Neon: `u` = odległość od linii pasażu (0 = lico fasady), `face` jak w M. */
     neon(texture, u, v, h, w, hh, face, tint, flicker = 0) {
       const p = f.at(u, v);
-      const size = signSizes.get(texture);
-      if (!size) throw new Error(`Brak wymiarów tekstury ${texture}.`);
-      const fit = Math.min(w / size.width, hh / size.height);
+      const size = fitSign(texture, w, hh);
       k.neon(
         texture,
         p.x,
         y0 + h,
         p.z,
-        size.width * fit,
-        size.height * fit,
+        size.w,
+        size.h,
         f.front + face * Q,
         tint,
         flicker,
@@ -92,7 +85,8 @@ function shopKit(k, def) {
     },
     holo(texture, u, v, h, w, hh, tint) {
       const p = f.at(u, v);
-      k.holo(texture, p.x, y0 + h, p.z, w, hh, f.front, tint);
+      const size = fitSign(texture, w, hh);
+      k.holo(texture, p.x, y0 + h, p.z, size.w, size.h, f.front, tint);
     },
     /** Plakat na ścianie (naklejka z kolorem). */
     poster(texture, u, v, h, w, hh, face, tint, opacity = 0.8) {
@@ -135,7 +129,7 @@ function shopKit(k, def) {
     const n = Math.max(2, Math.round((v1 - v0) / 2.4));
     for (let i = 0; i <= n; i++) {
       const v = v0 + ((v1 - v0) * i) / n;
-      S.B(u0, BACK, v - 0.04, v + 0.04, 0, top, 'metal');
+      S.B(u0 + 0.12, u0 + 0.2, v - 0.04, v + 0.04, 0, top, 'metal');
     }
     for (let r = 0; r < rows; r++) {
       const hb = base + r * pitch;
@@ -260,7 +254,7 @@ function shopKit(k, def) {
     const display = (u0, u1, ...rest) => S.B(u0 - 0.65, u1 - 0.65, ...rest);
     if (!fashion)
       for (const v of [-3, 3]) {
-        display(1.8, 2.3, v - 0.5, v + 0.5, 0, 0.65, 'trim');
+        display(1.8, 2.3, v - 0.5, v + 0.5, 0, 0.72, 'trim');
         display(1.79, 1.84, v - 0.46, v + 0.46, 0.65, 0.72, 'light_panel');
         // Otwarta gablota: ciemny tył, szklane boki, pełne jasne bryły towaru.
         display(2.28, 2.34, v - 0.5, v + 0.5, 0.72, 2.35, 'lacquer');
@@ -287,6 +281,7 @@ function shopKit(k, def) {
         if (['S-02', 'S-11'].includes(def.id)) {
           // Dwie duże pary butów: rozpoznawalna podeszwa i cholewka.
           for (const h of [0.82, 1.5]) {
+            display(1.86, 2.28, v - 0.44, v + 0.44, h - 0.1, h, 'metal');
             display(1.87, 2.2, v - 0.36, v + 0.36, h, h + 0.09, 'light_panel');
             display(
               1.96,
@@ -300,6 +295,7 @@ function shopKit(k, def) {
           }
         } else if (['S-04', 'S-08', 'S-13', 'S-15'].includes(def.id)) {
           // Flakony / opakowania / naczynia o trzech wysokościach.
+          display(1.86, 2.28, v - 0.44, v + 0.44, 0.72, 0.8, 'metal');
           for (const [dv, h] of [
             [-0.27, 0.65],
             [0, 1.05],
@@ -326,19 +322,20 @@ function shopKit(k, def) {
           }
         } else if (['S-05', 'S-10'].includes(def.id)) {
           // Tors pancerza lub stojak biżuterii: barki, korpus i szyja.
-          display(1.9, 2.15, v - 0.28, v + 0.28, 1.05, 1.8, 'light_panel');
+          display(1.86, 2.28, v - 0.44, v + 0.44, 1.0, 1.05, 'metal');
+          display(1.9, 2.15, v - 0.28, v + 0.28, 1.05, 1.65, 'light_panel');
           display(1.9, 2.15, v - 0.4, v + 0.4, 1.65, 1.86, 'light_panel');
           display(1.97, 2.1, v - 0.12, v + 0.12, 1.86, 2.08, 'light_panel');
         } else {
           // Pionowy produkt z ekranem i podstawą (AV, optyka, książki, drony).
           display(1.9, 2.15, v - 0.34, v + 0.34, 0.95, 1.95, 'light_panel');
           display(1.88, 1.9, v - 0.24, v + 0.24, 1.16, 1.78, 'neon_blue');
-          display(1.86, 2.2, v - 0.4, v + 0.4, 0.76, 0.86, 'light_panel');
+          display(1.86, 2.2, v - 0.4, v + 0.4, 0.72, 0.95, 'light_panel');
         }
       }
     // Ekran z treścią, zamiast kolejnej pustej poziomej listwy.
-    S.B(1.86, 2.02, -4.98, -4.02, 0.1, 2.6, 'trim');
-    S.neon(def.sign, 1.83, -4.5, 1.65, 0.84, 1.55, 0, '#c1b8a6', 0);
+    S.B(1.46, 1.62, -4.98, -4.02, 0, 2.6, 'trim');
+    S.neon(def.sign, 1.43, -4.5, 1.65, 0.84, 1.55, 0, '#c1b8a6', 0);
     // Szeroki panel za logo rozjaśnia tylną ścianę nawet poza pulą PointLight.
     S.B(BACK - 0.04, BACK, -5.7, 5.7, 2.75, 4.45, 'light_panel');
     if (fashion)
@@ -350,7 +347,7 @@ function shopKit(k, def) {
   /** Elementy wspólne: kasa, bramki, panele sufitowe, listwy akcentu, szyld i logo na tylnej ścianie. */
   S.common = ({ checkout, accent }) => {
     for (const v of [-3, 3]) {
-      S.M('mall_security_gates', 1.35, v, 0);
+      S.M('mall_security_gates', 0.82, v, 0);
       S.M('mall_ceiling_panel', 3.4, v, 1, storyH(def.level) - 0.45);
       // Pełny dyfuzor widoczny także wtedy, gdy sklep nie mieści się w puli PointLight.
       S.B(
@@ -377,11 +374,14 @@ function shopKit(k, def) {
     S.B(BACK - 0.06, BACK, -5.8, 5.8, 3.3, 3.36, accent);
     S.B(BACK - 0.06, BACK, -5.8, 5.8, 0.1, 0.16, accent);
     S.neon(def.sign, BACK - 0.08, 0, 3.65, 4.4, 1.5, 0, C.warm, 0);
-    for (const v of [-3, 3])
-      S.neon(def.sign, -0.1, v, 4.1, 3.8, 0.95, 0, C.warm, 0);
+    for (const v of [-3, 3]) {
+      S.B(-0.06, 0.03, v - 1.95, v + 1.95, 3.6, 4.6, 'trim');
+      S.neon(def.sign, -0.075, v, 4.1, 3.8, 0.95, 0, C.warm, 0);
+    }
     if (['S-01', 'S-02', 'S-04', 'S-05'].includes(def.id))
       S.light(3.4, 3, storyH(def.level) - 0.48, C.warm, 85, 10);
-    S.neon('mall_opening', 0.22, 0, 2.2, 0.65, 0.98, 0, C.warm, 0);
+    S.B(-0.035, 0.5, -0.35, 0.35, 1.65, 2.75, 'trim');
+    S.neon('mall_opening', -0.05, 0, 2.2, 0.65, 0.98, 0, C.warm, 0);
     if (!def.noPoster) {
       S.neon(
         'mall_new_collection',
@@ -409,7 +409,7 @@ function front(k, def) {
     deco(k, 'mall_storefront', o.x, y0, o.z, f.front);
     const g = f.at(0.4, m);
     deco(k, 'mall_shutter_grille', g.x, y0, g.z, f.front);
-    solid(k, f.rect(0.32, 0.48, m - 2, m + 2), y0, y0 + 3.6, 'metal', {
+    solid(k, f.rect(0.31, 0.49, m - 2, m + 2), y0, y0 + 3.6, 'metal', {
       visible: false,
       walkable: false,
     });
@@ -534,8 +534,8 @@ export const SHOPS = [
     noPoster: true,
     fill(S) {
       S.common({ checkout: [2.9, -4.5], accent: 'neon_blue' });
-      S.M('mall_electronics_shelf', BACK - 0.45, -3.6, 0);
-      S.M('mall_electronics_shelf', BACK - 0.45, 3.6, 0);
+      S.M('mall_electronics_shelf', BACK - 0.5, -3.6, 0);
+      S.M('mall_electronics_shelf', BACK - 0.5, 3.6, 0);
       S.M('wh_server_rack', BACK - 0.55, -0.7, 0);
       S.M('wh_server_rack', BACK - 0.55, 0.7, 0);
       S.B(2.5, 3.1, -0.6, 0.6, 0, 0.9, 'machine');
@@ -604,8 +604,8 @@ export const SHOPS = [
     tint: C.amber,
     fill(S) {
       S.common({ checkout: [2.6, 4.5], accent: 'neon_amber' });
-      S.M('mall_kurogane_display', BACK - 0.5, -3.6, 0);
-      S.M('mall_kurogane_display', BACK - 0.5, 3.6, 0);
+      S.M('mall_kurogane_display', BACK - 0.55, -3.6, 0);
+      S.M('mall_kurogane_display', BACK - 0.55, 3.6, 0);
       S.M('wh_workbench_weapons', 5.0, 0, 0);
       S.M('wh_weapon_case_stack', 3.8, -3.6, 0);
       S.M('wh_weapon_case_stack', 3.8, 3.6, 0);
@@ -616,7 +616,7 @@ export const SHOPS = [
       }
       S.B(3.2, 3.6, -0.4, 0.4, 0, 1.1, 'machine');
       S.B(3.25, 3.55, -0.3, 0.3, 1.1, 1.14, 'neon_amber');
-      S.holo('holo_kurogane', 3.4, 0, 1.9, 1.6, 1.6, C.amber);
+      S.holo('holo_kurogane', 3.4, 0, 1.56, 1.6, 1.6, C.amber);
       S.screens(-1.8, 1.8, 2.5, 2, G(['neon_blue']));
     },
   },
@@ -730,7 +730,7 @@ export const SHOPS = [
     tint: C.violet,
     fill(S) {
       S.common({ checkout: [4.2, 4.5], accent: 'neon_violet' });
-      S.M('mall_electronics_shelf', BACK - 0.45, -3.6, 0);
+      S.M('mall_electronics_shelf', BACK - 0.5, -3.6, 0);
       S.M('city_ad_screen', BACK - 0.1, 3.6, 0, 0.4);
       S.M('mall_promo_stand', 2.4, 0, 0);
       for (const v of [-5.2, -4.0, 4.0, 5.2]) {
@@ -759,8 +759,8 @@ export const SHOPS = [
     tint: C.warm,
     fill(S) {
       S.common({ checkout: [4.2, 0], accent: 'neon_amber' });
-      S.M('mall_kurogane_display', BACK - 0.5, -3.6, 0);
-      S.M('mall_kurogane_display', BACK - 0.5, 3.6, 0);
+      S.M('mall_kurogane_display', BACK - 0.55, -3.6, 0);
+      S.M('mall_kurogane_display', BACK - 0.55, 3.6, 0);
       S.B(BACK - 0.3, BACK, -1.0, 1.0, 0.6, 2.6, 'metal');
       S.B(BACK - 0.4, BACK - 0.3, -0.8, 0.8, 0.8, 2.4, 'trim');
       S.B(BACK - 0.45, BACK - 0.4, -0.1, 0.1, 1.5, 1.7, 'neon_green');
@@ -849,7 +849,7 @@ export const SHOPS = [
         );
       S.B(2.0, 2.8, -3.2, -2.4, 0, 0.45, 'fabric');
       S.B(1.7, 1.75, -3.0, -2.6, 0, 1.6, 'metal');
-      S.B(1.6, 1.9, -3.1, -2.5, 1.6, 1.8, 'light_panel');
+      S.B(1.68, 1.9, -2.96, -2.41, 1.6, 1.8, 'light_panel');
       S.screens(4.0, 5.6, 2.6, 1, G(['neon_blue']));
     },
   },
@@ -940,12 +940,13 @@ export const SHOPS = [
       S.B(5.35, 6.05, -5.2, 5.2, 1.1, 1.16, 'lacquer');
       S.B(5.6, 5.9, -4.0, -2.6, 1.16, 1.6, 'metal');
       S.B(5.6, 5.9, 2.6, 4.0, 1.16, 1.5, 'machine');
-      for (const v of [-5, 5])
+      for (const v of [-5.3, 5.3])
         S.B(3.0, 3.1, v - 0.05, v + 0.05, 0, storyH(2), 'metal');
       // Własne klosze nie uruchamiają automatycznych LampCones dekoracji city_lantern_string.
       for (const v of [-4, -2, 0, 2, 4]) {
         S.B(3.0, 3.1, v - 0.3, v + 0.3, 3.35, 3.9, 'light_panel');
         S.B(2.98, 3.12, v - 0.33, v + 0.33, 3.9, 3.96, 'wood');
+        S.B(3.04, 3.06, v - 0.01, v + 0.01, 3.96, storyH(2), 'metal');
       }
       for (let i = 0; i < 9; i++)
         S.B(
@@ -957,7 +958,8 @@ export const SHOPS = [
           3.4,
           i % 2 ? 'wood' : 'lacquer',
         );
-      S.holo('holo_noodles', 4.2, 0, 2.2, 1.4, 1.4, C.green);
+      S.M('city_holo_projector', 5.7, 0, 0, 1.16);
+      S.holo('holo_noodles', 5.7, 0, 1.75, 1.4, 1.4, C.green);
     },
   },
 ];

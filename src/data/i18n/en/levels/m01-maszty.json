@@ -1,0 +1,33 @@
+{
+  "name": "Niecka — Masts",
+  "sections": [
+    {
+      "id": "sluza",
+      "name": "Underpass Airlock"
+    },
+    {
+      "id": "targ",
+      "name": "Night Market"
+    },
+    {
+      "id": "tunel",
+      "name": "Flooded Passage"
+    },
+    {
+      "id": "dziedziniec",
+      "name": "Transmitter Yard"
+    },
+    {
+      "id": "zaplecze",
+      "name": "Behind the Scaffolding"
+    },
+    {
+      "id": "plac",
+      "name": "Helixa Plaza"
+    },
+    {
+      "id": "kanal",
+      "name": "Discharge Canal"
+    }
+  ]
+}

@@ -3,8 +3,9 @@ import { roof } from './_run9Kit.mjs';
 
 function train(k, p) {
   k.solid(R(-30, 30, -30, -24), -1.65, -1.2, 'concrete');
-  for (const z of [-28.5, -25.5]) box(k, 0, -1.11, z, 60, 0.18, 0.16, 'metal');
-  for (let x = -29; x < 30; x += 1.5)
+  for (const z of [-28.5, -25.5])
+    box(k, 0, -1.11, z, 58.2, 0.18, 0.16, 'metal');
+  for (let x = -29; x < 29.1; x += 1.5)
     box(k, x, -1.15, -27, 0.18, 0.1, 4, 'trim');
   const openings = [];
   for (const x of [-20, 0, 20]) {
@@ -27,7 +28,7 @@ function train(k, p) {
         });
       }
       box(k, x + s * 8.93, 1.7, -27, 0.14, 3.4, 4.4, 'metal');
-      for (const [lo, hi] of spans(x - 9, x + 9, doors)) {
+      for (const [lo, hi] of spans(x - 8.86, x + 8.86, doors)) {
         const mid = (lo + hi) / 2,
           w = hi - lo;
         box(k, mid, 0.62, z, w, 1.24, 0.14, 'metal');
@@ -38,13 +39,14 @@ function train(k, p) {
         for (let c = lo + 0.1; c < hi; c += 1.8)
           box(k, c, 1.85, z, 0.09, 1.22, 0.17, 'trim');
         if (x === -20) box(k, mid, 2.43, z, w, 0.06, 0.16, 'neon_green');
+        const liveryWidth = Math.min(w - 0.2, 3.2);
         k.decal(
           'stn_train_livery',
           mid,
           0.71,
           z + s * 0.082,
-          Math.min(w - 0.2, 6),
-          0.64,
+          liveryWidth,
+          liveryWidth / 4,
           s > 0 ? 0 : 2 * Q,
           'wall',
           1,
@@ -67,17 +69,21 @@ function train(k, p) {
         );
         box(k, (lo + hi) / 2, 2.9, z, hi - lo, 1, 0.14, 'metal');
         box(k, (lo + hi) / 2, 2.45, z, hi - lo, 0.07, 0.18, 'neon_amber');
+        for (const jamb of [lo, hi])
+          box(k, jamb, 0.55, -27 + s * 2.6, 0.08, 1.1, 0.8, 'metal');
       }
       for (const dx of [-7.45, -2.55, 0, 2.55, 7.45])
         p.prop('bw_stn_seat_row', x + dx, -27 + s * 1.61, 0, s > 0 ? 2 : 0);
       for (const dx of [-7.45, 2.55]) {
         // Początek modelu leży na listwie podłogowej. Tylko słupki blokują przejście.
-        const rz = -27 + s * 1.13;
+        const rz = -27 + s * 1.04;
         k.deco('bw_stn_handrail_set', x + dx, 0, rz, Q);
-        for (const off of [-0.9, 0.9])
-          box(k, x + dx + off, 1.15, rz, 0.08, 2.3, 0.08, 'metal', {
+        for (const off of [-0.928, 0.928]) {
+          box(k, x + dx + off, 1.15, rz, 0.068, 2.3, 0.068, 'metal', {
             visible: false,
           });
+          box(k, x + dx + off, 2.85, rz, 0.065, 1.1, 0.065, 'metal');
+        }
       }
     }
     p.prop('bw_stn_suitcase_pile', x - 8.05, -27);
@@ -85,15 +91,30 @@ function train(k, p) {
   for (const z of [-30, -24]) {
     for (const [lo, hi] of spans(-30, 30, openings)) {
       box(k, (hi + lo) / 2, 0.55, z, hi - lo, 1.1, 0.12, 'metal');
-      k.decal(
-        'stn_platform_edge',
+      box(k, (hi + lo) / 2, 1.45, z, hi - lo, 0.7, 0.08, 'glass_clear');
+      const side = z === -30 ? -1 : 1;
+      box(
+        k,
         (hi + lo) / 2,
-        0.014,
-        z + (z === -30 ? -0.43 : 0.43),
+        1.04,
+        z + side * 0.08,
         hi - lo,
-        0.65,
-        z === -30 ? Math.PI : 0,
+        0.05,
+        0.04,
+        side < 0 ? 'neon_amber' : 'neon_blue',
       );
+      const tiles = Math.ceil((hi - lo) / 2.6);
+      const width = (hi - lo) / tiles;
+      for (let i = 0; i < tiles; i++)
+        k.decal(
+          'stn_platform_edge',
+          lo + width * (i + 0.5),
+          0.014,
+          z + (z === -30 ? -0.43 : 0.43),
+          width - 0.01,
+          (width - 0.01) / 4,
+          z === -30 ? Math.PI : 0,
+        );
     }
   }
   for (const x of [-10, 10])
@@ -108,8 +129,20 @@ function train(k, p) {
         i % 2 ? 3.5 : 3.8,
         'rubber',
       );
-  for (const x of [-29.55, 29.55])
+  for (const x of [-29.55, 29.55]) {
     p.prop('city_highway_barrier', x, -27, -1.2, 1);
+    box(k, Math.sign(x) * 30, 1.1, -27, 0.08, 4.6, 6, 'glass_clear');
+  }
+}
+
+function scanner(k, x, z) {
+  k.deco('bw_stn_scanner_arch', x, 0, z);
+  // Wieże i głowica obejmują model, pozostawiając światło skanera.
+  for (const side of [-1, 1])
+    box(k, x + side * 0.584, 1.22, z, 0.232, 2.4, 0.64, 'metal', {
+      visible: false,
+    });
+  box(k, x, 2.32, z, 1.4, 0.36, 0.7, 'metal', { visible: false });
 }
 export function furnish(k, p) {
   const row = (name, points, turn = 0) => {
@@ -130,7 +163,7 @@ export function furnish(k, p) {
     0,
   );
   for (const z of [23.45, 25.9, 32])
-    p.prop('bw_stn_ticket_window', 9.55, z, 0, -1);
+    p.prop('bw_stn_ticket_window', 9.45, z, 0, -1);
   row('info_totem', [
     [-3, 28],
     [5.3, 28],
@@ -187,7 +220,9 @@ export function furnish(k, p) {
   );
   row(
     'suitcase_pile',
-    [17, 26].flatMap((x) => [15, 24, 31].map((z) => [x, z])),
+    [17, 26].flatMap((x) =>
+      [15, 24, 31].map((z) => [x === 26 && z === 31 ? 26.2 : x, z]),
+    ),
   );
   row(
     'lost_found_shelf',
@@ -214,12 +249,12 @@ export function furnish(k, p) {
   box(k, 0, 10.3, 0, 0.12, 3.4, 0.12, 'trim');
   for (const x of [-5, 5]) {
     p.prop('bw_stn_departure_board', x, -13.45, 7);
-    k.decal('stn_board_departures', x, 8.12, -13.24, 5.6, 1.76, 0, 'wall', 1);
+    for (const dx of [-2.25, 2.25])
+      box(k, x + dx, 8.9, -13.74, 0.14, 0.18, 0.18, 'metal');
+    box(k, x, 8, -13.275, 3.54, 1.78, 0.03, 'metal');
+    k.decal('stn_board_departures', x, 8, -13.253, 3.52, 1.76, 0, 'wall', 1);
   }
-  row(
-    'scanner_arch',
-    [15, 21, 25].flatMap((x) => [-8, 0.5].map((z) => [x, z])),
-  );
+  for (const x of [15, 21, 25]) for (const z of [-8, 0.5]) scanner(k, x, z);
   row(
     'queue_post_set',
     [15, 19, 23, 26, 12.2].flatMap((x) => [-5.4, -2.3].map((z) => [x, z])),
@@ -230,7 +265,8 @@ export function furnish(k, p) {
     -1,
   );
   for (const z of [-11, -4, 3]) p.prop('bw_med_cart', 17, z);
-  for (const x of [12.5, 24]) p.prop('bw_sample_fridge', x, 4.8);
+  p.prop('bw_sample_fridge', 12.5, 4.8);
+  p.prop('bw_sample_fridge', 24, 4.2);
   row('sleep_pods', [
     [-28, -10, 1],
     [-28, -5, 1],
@@ -297,8 +333,9 @@ export function furnish(k, p) {
       box(k, x, top - 0.22, z, 1.6, 0.08, 0.25, 'light_panel', {
         ceiling: true,
       });
-    box(k, x, (top - 0.14) / 2, -23, 0.2, top - 0.14, 0.2, 'metal');
-    box(k, x, top - 0.07, -23, 0.66, 0.14, 0.66, 'trim');
+    const columnX = x === 15 ? 16.6 : x;
+    box(k, columnX, (top - 0.14) / 2, -23, 0.2, top - 0.14, 0.2, 'metal');
+    box(k, columnX, top - 0.07, -23, 0.66, 0.14, 0.66, 'trim');
   }
   for (const x of [-23, -17, -9, 20, 26]) p.prop('city_crates', x, -36.6);
   box(k, -26, 1.15, -36.7, 2, 2.3, 0.85, 'metal');

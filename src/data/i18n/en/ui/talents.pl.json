@@ -1,0 +1,42 @@
+{
+  "freePoints": "Talent points: {n}",
+  "level": "Level {n}",
+  "trees": {
+    "blade": "Blade",
+    "resonance": "Resonance",
+    "gunner": "Gunner",
+    "hybrid": "Hybrids"
+  },
+  "tier": "Tier {tier}",
+  "tierRequirement": "requires {need} pts · {spent} spent",
+  "tierOpen": "no requirements · {spent} spent",
+  "cost": "Cost: {n} talent pts",
+  "costShort": "{n} pts",
+  "states": {
+    "bought": "purchased",
+    "available": "available",
+    "locked": "locked"
+  },
+  "reasons": {
+    "requires": "requires: {name}",
+    "tier": "threshold: {n} pts in tree",
+    "points": "insufficient points",
+    "treePoints": "requires {parts}",
+    "treePart": "{n} pts in {tree}",
+    "treeJoin": " and "
+  },
+  "detailsHint": "Select a node to see its effect, cost and requirements.",
+  "detailsCost": "Cost: {n} talent pts",
+  "buy": "Buy · {n} pts",
+  "treesLabel": "Talent trees",
+  "hybridNote": "Spend points in other trees to unlock hybrids.",
+  "reset": "Reset talents",
+  "resetConfirm": {
+    "title": "Reset talents?",
+    "message": "All spent talent points will be refunded for you to spend again.",
+    "confirm": "Reset"
+  },
+  "resetDone": "Talents reset.",
+  "bought": "Purchased: {name}.",
+  "saveFailed": "Could not save progress."
+}

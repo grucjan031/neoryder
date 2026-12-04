@@ -1,0 +1,266 @@
+{
+  "hints": [
+    {
+      "id": "ruch",
+      "text": "Move {moveForward}{moveLeft}{moveBack}{moveRight}. Jump {jump}."
+    },
+    {
+      "id": "mobilnosc",
+      "text": "Dash {dash} to close the gap. Sprint {sprint} and press {crouch} to slide."
+    },
+    {
+      "id": "ostrze",
+      "text": "Tap {attack} in rhythm to chain blade strikes. Hold and release for a heavy strike."
+    },
+    {
+      "id": "parowanie",
+      "text": "With your blade drawn, press {block} just before impact to deflect a shot."
+    },
+    {
+      "id": "bron",
+      "text": "Switch weapons with {swap}. Hold {aim} with a gun to aim."
+    },
+    {
+      "id": "przegrzanie",
+      "text": "Weapon overheated. Release the trigger to cool it or draw your blade with {swap}."
+    },
+    {
+      "id": "ladunek",
+      "text": "Stay near the box at the base of the mast until the charge is armed. Then move more than 4 m away."
+    },
+    {
+      "id": "pchniecie",
+      "text": "Resonance Push {power} knocks enemies and crates back. Use it to make space."
+    },
+    {
+      "id": "wykonczenie",
+      "text": "Approach a marked, stunned enemy. Aim at them and finish with your blade using {attack}."
+    }
+  ],
+  "title": "Masts",
+  "objectives": [
+    {
+      "id": "mast-1",
+      "label": "Destroy mast 1"
+    },
+    {
+      "id": "mast-2",
+      "label": "Destroy mast 2"
+    },
+    {
+      "id": "mast-3",
+      "label": "Destroy mast 3"
+    },
+    {
+      "id": "helix",
+      "label": "Secure the Helixa module"
+    },
+    {
+      "id": "exit",
+      "label": "Leave the sector through the hatch"
+    }
+  ],
+  "briefing": [
+    {
+      "text": "Three masts in Niecka. Went up tonight, all on the same band that picked you up on the ramp."
+    },
+    {
+      "text": "Calibration ends at six. Once they're in sync, every Resonance spike down here will light up like a rooftop beacon."
+    },
+    {
+      "text": "Move out. After the third mast, take the old spillway straight to Kamienna."
+    }
+  ],
+  "debrief": [
+    {
+      "text": "Got it. Peeled off the Kurogane casing. Inside, it's Helixa Dynamics electronics all the way down."
+    },
+    {
+      "text": "Comms gear?"
+    },
+    {
+      "text": "No. I know this circuit from the old Bulwar specs. It's a medical scanner for motor implants. They pulled the sensor head and hooked it up to a radio amp."
+    },
+    {
+      "text": "What the hell does an arms dealer need a medical scanner for in an alley under the overpass?"
+    },
+    {
+      "text": "Beats me. It wasn't just picking up discharges. It wanted a particular motor cortex signature. Like someone's checking who on the street's carrying more than cheap wiring on credit."
+    },
+    {
+      "text": "In the morning we'll see who else they picked up before those masts went dark. Get some rest."
+    }
+  ],
+  "radio": [
+    {
+      "lines": [
+        {
+          "text": "Read me clear? You're under the third support. The steps down to the drain are behind you."
+        },
+        {
+          "text": "Follow the wall east. There was a burned-out streetlight there yesterday, amber glass. The alleys start just past it.",
+          "shortText": "Follow the wall east. The alleys start past the burned-out light."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Short-range comms are up. Go through the lock under the third pillar. On the air, you're Courier.",
+          "shortText": "Short-range comms. Your call sign's Courier."
+        },
+        {
+          "text": "I'll talk you through. I know every dry alley and every dead end under that overpass."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Masts are coming in clear. First one's just past the junction, a hundred meters out."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "You've got till dawn. Mira made the charges."
+        },
+        {
+          "text": "Three of them. Short fuses. Put them on the power box at the base. Leave the frame alone.",
+          "shortText": "Three charges, short fuses. Power box at the base. Leave the frame alone."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Turret dead ahead of the entrance. Take it out first or break its line of sight."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Stay four meters clear while it's ticking. We're fresh out of spare couriers."
+        },
+        {
+          "text": "Says the woman who built those fuses out of flea-market watches."
+        },
+        {
+          "text": "The watches work. How'd your frequency scanner do last week?"
+        },
+        {
+          "text": "Enough. At least one turret per mast. Each blast will draw patrols from the next street. Keep moving when you can.",
+          "shortText": "Enough. Turret at each mast. The blast will draw patrols. Keep the firefights short."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Four meters, remember. Once that red LED goes out, don't go back for a fucking thing."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "First one's silent. Rest of the network just upped power thirty percent. They know it isn't a blown fuse.",
+          "shortText": "First one's down. Network power's up 30%. They know it's sabotage."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Two squads coming off the side street. Keep moving across the square. Use cover."
+        },
+        {
+          "text": "Right, through the gap behind the rubble skip. They always leave half a meter so the garbage truck can turn."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "You sure? Last time you went that way the pumps still worked."
+        },
+        {
+          "text": "Concrete doesn't move, Szron. And patrols still like to keep their boots dry.",
+          "shortText": "Concrete doesn't move, Szron. Patrols like dry boots."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Second transmitter's at the old market, behind the shutters. Someone wired it straight into a city power box."
+        },
+        {
+          "text": "Only ways off that square are west or through the stalls. Pick one before they seal the entrances."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Wait. Something in that scrap's still fucking live. Intact module under the cover. Grab it for the shop."
+        },
+        {
+          "text": "Hang on. Just got its service ID before you put it away. That's no Kurogane unit. It's got a Helixa Dynamics signature."
+        },
+        {
+          "text": "Speculate later. Bag it and head for the third mast. Patrols are already on your trail."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Take something warm to drink before you head into that rain. Wind comes off the river down there.",
+          "shortText": "Wind comes off the river down there."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Watch the walkways flanking the spillway. For years that's how they've sealed the outlet when someone's down below."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Two turrets have the square in a crossfire. Step into the middle too soon and the reinforcements will pin you to the wall."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Third one's fucking down! Bands are clear in Niecka. No way they're tuning anything before dawn."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Heavier squad moving off the square. Tunnel hatch is by the east wall, behind the transformer."
+        },
+        {
+          "text": "Open it and climb down. Spin the wheel from inside and they'll need torches to get through."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Few more meters, Courier. Closing the monitoring channel behind you."
+        }
+      ]
+    }
+  ],
+  "summary": "The night of the ramp incident, Kurogane Arms puts up three makeshift listening masts in Niecka to get a fix on Courier before dawn. Courier slips into the alleys under the overpasses, blows the relays with Mira's charges and fights off the patrols drawn by each blast."
+}

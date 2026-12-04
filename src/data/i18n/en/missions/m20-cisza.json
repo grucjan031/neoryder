@@ -1,0 +1,193 @@
+{
+  "hints": [
+    {
+      "id": "moce",
+      "text": "Powers jammed. Parry with your blade and shoot."
+    },
+    {
+      "id": "luki",
+      "text": "A red grid warns of an incoming arc. Leave the area before the pulse."
+    }
+  ],
+  "title": "Silence",
+  "summary": "Upload Wolan's dissonance and silence Choir at the top of the Mast.",
+  "objectives": [
+    {
+      "id": "obrona",
+      "label": "Break through to the base of the core"
+    },
+    {
+      "id": "nosnik",
+      "label": "Plug in Wolan's drive"
+    },
+    {
+      "id": "transfer",
+      "label": "Keep the connection open"
+    },
+    {
+      "id": "rdzen",
+      "label": "Destroy the Choir core"
+    },
+    {
+      "id": "transmisja",
+      "label": "Approach Sarnecki's desk"
+    }
+  ],
+  "briefing": [
+    {
+      "text": "The lock at the edge of Korona is ours. One floor left above it. The Choir node hall and central control."
+    },
+    {
+      "text": "Plug the dissonance cartridge into the main console under the core. Choir can't cut your Resonance at low power. Once they see a threat, they'll crank up the antiphase."
+    },
+    {
+      "text": "Means halfway through the fight you could be down to your fucking blade and gun. Check your cells and mags before you go. Up there, steel's all you can count on."
+    },
+    {
+      "text": "Once the drive's in, I need twenty-eight seconds of clean signal to push Wolan's code to the core. If a hacker drone lands on it or you move out of console range, the transfer stalls."
+    },
+    {
+      "text": "Node security will be in full sync. Read the beat like you did in Bulwar until the dissonance kicks in. They run like fucking clockwork."
+    },
+    {
+      "text": "When Choir starts jamming at full power, ease off the Resonance. It'll hurt and nothing will move. Wait for Bajt's signal."
+    },
+    {
+      "text": "We're going in so that Mast goes quiet before dawn. Channel's open, Courier. Head up."
+    }
+  ],
+  "debrief": [
+    {
+      "text": "The city saw it live. No edits, no voice-over. Just blank screens in the office at the top and the node shut down. Orbis pulled its statement about a network fault. Nobody in Bulwar buys it anymore."
+    },
+    {
+      "text": "Every Chord in Neo-Ryd went dark. Some clinic patients are furious. They've lost abilities they're still paying off. Others are sleeping without that noise in their heads for the first time in months. Fourteen patients died before the power came back. The city grid is returning to normal everywhere except the Mast."
+    },
+    {
+      "text": "Kurogane's still standing. Helixa will open another research wing tomorrow. Orbis will lay new cable in six months. But the tuning forks on the mezzanine are free, and Choir never went live."
+    },
+    {
+      "text": "Tymon hasn't said a word since yesterday. Can't decide whether he's angry they took his implant or grateful to be back in one piece."
+    },
+    {
+      "text": "Give him time. Everyone here had something to pay off."
+    },
+    {
+      "text": "Board's empty. First time in twelve years."
+    },
+    {
+      "text": "Don't get used to it."
+    }
+  ],
+  "radio": [
+    {
+      "lines": [
+        {
+          "text": "You're through the lock. Air's clean up here. Even the clouds are below you."
+        },
+        {
+          "text": "Antenna ring ahead. Pick off the turrets at range or keep the pillars between you and their guns."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "You're past the Mast's inner gate. Corridor screens just went into lockdown. Sarnecki knows you're there."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Entry sector lost four minutes ahead of projections. Closing bulkheads. Increasing turret fire density by thirty percent."
+        },
+        {
+          "text": "He's talking to his logs. Stay out of the turret crossfire and push on to the console."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Outer security inadequate. Activating full Choir antiphase across the summit sector."
+        },
+        {
+          "text": "Antiphase is up! Your Resonance is jammed, Courier. Save your energy. Stick to blade and gun!"
+        },
+        {
+          "text": "Cartridge in the console under the core! Now!"
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Got a link! Twenty percent... Stay in console range. Drop the hacker drones. They're trying to cut the port!"
+        },
+        {
+          "text": "Get in close and parry on the beat, Courier! Hold out a little longer and their whole system comes apart!"
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Sixty percent... eighty... Fuck, he's sending the last squad down from the upper gallery!"
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "A hundred percent! Dissonance on the carrier!"
+        },
+        {
+          "text": "Antiphase is broken! Your Resonance is back. Smash the core before they can restart the node!"
+        },
+        {
+          "text": "Take it to zero, Courier."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Core's dead! Whole Choir band in Korona just hit zero... Hear that? Not a single Orbis carrier on the air."
+        },
+        {
+          "text": "One door left behind the chamber. See who was sitting at those screens."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Door's unarmored. With the node offline there's nothing left to defend."
+        },
+        {
+          "text": "Courier, keep the shot on the desk. I patched your camera through to every live screen in Bulwar, Taras and Korona. They don't get to edit this one."
+        },
+        {
+          "text": "Over two million people live in this city. Without a common rhythm, the rate of unforeseen events rises tenfold. Deliveries. Rail. Hospitals. I gave them predictability. They were happy to use it."
+        },
+        {
+          "text": "You'll shut the node down. Tomorrow someone will pay for peace of mind, quicker reflexes, order on their street. Someone will buy it. Someone always does."
+        },
+        {
+          "text": "End of broadcast. Burning out the main relay on the roof... Mast's going quiet, Courier. Let's go home to Kamienna."
+        }
+      ]
+    }
+  ],
+  "bonuses": [
+    {
+      "id": "wiezyczki",
+      "label": "Destroy four turrets before the transfer"
+    },
+    {
+      "id": "bezResetu",
+      "label": "Keep the port up without a reset"
+    }
+  ]
+}

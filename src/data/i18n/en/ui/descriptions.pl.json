@@ -1,0 +1,40 @@
+{
+  "powers": {
+    "barrier": "Deflects shots in a 160° arc for 2 s. Costs 20 energy plus 5 per deflection. Cooldown 4 s.",
+    "chain": "Deals 60 damage at up to 14 m. Jumps three times within 5 m, losing 25% damage per jump. Overload lasts 4 s. Costs 10 energy. Cooldown 0.4 s.",
+    "focus": "Slows the world to 30% speed for up to 3 s. Costs 20 energy plus 15/s. Cooldown 4 s.",
+    "grab": "Hold up to 100 kg within 12 m for up to 5 s. Throw for 35 impact damage. Costs 20 energy plus 12/s. Cooldown 1.5 s.",
+    "push": "Push enemies in a 70° cone up to 7 m for 35 damage, plus 30 on wall impact. Costs 10 energy. Cooldown 0.6 s.",
+    "shockwave": "Push enemies within 4 m for 10 damage, plus 20 on wall impact. Costs 40 energy. Cooldown 1.5 s."
+  },
+  "synergies": {
+    "stormBringer": "Gunner and Resonance styles. Electrical hits arc to another target within 6 m for full hit damage once per second.",
+    "squadCommander": "With an ally, Focus Fire exposes the selected enemy for 5 s.",
+    "overloadResonance": "Resonance style. Overheating restores 20 energy. Cooldown 8 s.",
+    "cassetteDancer": "Blade style. Blade hits deal 15% extra damage to slowed targets.",
+    "sapper": "Blade and Gunner styles. Blast kills grant +30% melee attack speed for 3 s.",
+    "bladeDancer": "Blade and Resonance styles. Parries grant 10 energy and cut dash cooldown by 50% for 3 s.",
+    "bladeMastery": "Requires 3 Blade tags. Kills restore 8 energy. Cooldown 2 s.",
+    "closeCircuit": "Requires 2 Blade tags and 1 Power tag. Blade hits on overloaded targets restore 8 energy and 3 health. Cooldown 4 s.",
+    "emberRelay": "Resonance and Gunner styles. Power hits on burning targets trigger an 8-damage blast within 2 m. Cooldown 3 s.",
+    "executionVent": "Blade and Gunner styles. Finishers remove 30 heat and boost movement ×1.12 for 2 s. Cooldown 3 s.",
+    "gunMastery": "Requires 3 Weapon tags. Kills remove 15 weapon heat. Cooldown 2 s.",
+    "killSwitch": "Blade and Gunner styles. Gun kills grant 6 energy and cut dash cooldown by 40% for 2 s. Effect cooldown 3 s.",
+    "mirrorBurst": "Requires 3 Electric tags. Deflect a shot to release an 8-damage blast within 2.5 m. Cooldown 4 s.",
+    "parryLock": "Blade and Resonance styles. Parries stun enemies within 2.5 m for 0.6 s. Cooldown 4 s.",
+    "resonanceMastery": "Requires 3 Power tags. Casting grants +15% damage for 3 s. Cooldown 2 s.",
+    "resonancePistolero": "Resonance and Gunner styles. Power kills clear all weapon heat.",
+    "resonanceSiphon": "Resonance and Gunner styles. Power kills restore 4 health. Cooldown 4 s.",
+    "shockFracture": "Blade and Resonance styles. Blade hits on stunned targets trigger an 8-damage blast within 2 m. Cooldown 3 s.",
+    "stormGunner": "Gunner and Resonance styles. Shooting overloaded targets arcs up to 6 m for 50% hit damage."
+  },
+  "statuses": {
+    "marked": "Marked enemies take 20% more damage.",
+    "exposed": "Exposed targets take 15% more damage.",
+    "burning": "Deals 4 damage every 0.5 s. Limited to one stack. Reapplying can extend the burn.",
+    "overload": "Each stack increases damage taken by 25%. At three stacks, discharge to stun for 1.5 s and deal 12 damage to other targets within 4 m.",
+    "jammed": "Prevents new Resonance casts. Active powers continue. Duration depends on the source.",
+    "stunned": "Interrupts the enemy and prevents further attacks while active. Duration depends on the source.",
+    "slowed": "Movement ×0.65 and 1 damage every 0.25 s while in syringe mist. Leave the cloud to clear it."
+  }
+}

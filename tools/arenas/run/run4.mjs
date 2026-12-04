@@ -73,10 +73,11 @@ function structure(k, placer) {
   deck(k, R(2.4, 5.6, -8, 5), Y_L1, MAT_GRANITE);
   deck(k, R(5.6, 6.4, -3, 5), Y_L1, MAT_GRANITE);
   // Północny Mostek Windy L1 (X ∈ [-5.6, 5.6], Z ∈ [-12.4, -8.0]) — odsunięty o 0.8 m od Klatek #3 i #4 (|X| >= 6.4).
-  deck(k, R(-5.6, 5.6, -12.4, -8), Y_L1, MAT_GRANITE);
+  deck(k, R(-5.62, 5.6, -12.4, -8), Y_L1, MAT_GRANITE);
   // Boczne obejścia szybu windy (Z ∈ [-16, -12.4]) i Północna Galeria L1 (Z ∈ [-24, -16], pod stropem L2 y = 9.2 m).
   deck(k, R(-5.6, -1.6, -16, -12.4), Y_L1, MAT_GRANITE);
   deck(k, R(1.6, 5.6, -16, -12.4), Y_L1, MAT_GRANITE);
+  deck(k, R(-1.6, 1.6, -16, -15.6), Y_L1, MAT_GRANITE);
   deck(k, R(-10, 10, -24, -16), Y_L1, MAT_GRANITE);
 
   // 3. Piętro 62 (L2, y = 9.60 m, płyta 9.20..9.60 m).
@@ -113,7 +114,9 @@ function structure(k, placer) {
   // --- POZIOM L0 (y = 0.00..4.80 m) ---
   glassFacade(k, 'x', 30, -30, -10, Y_L0, Y_L0_CEIL, 1);
   glassFacade(k, 'x', 30, 10, 30, Y_L0, Y_L0_CEIL, 1);
-  glassFacade(k, 'x', 30, -10, 10, Y_L0, Y_L0_CEIL, 1, [[-2, 2, Y_L0, 3.2]]);
+  glassFacade(k, 'x', 30, -10, 10, Y_L0, Y_L0_CEIL, 1, [
+    [-2.4, 2.4, Y_L0, 3.62],
+  ]);
   // Obudowa wnęki wejściowej entry.
   solid(k, R(-2.4, -2, 30, 31.2), Y_L0, 3.6, MAT_WOOD_SLAT, {
     walkable: false,
@@ -125,53 +128,57 @@ function structure(k, placer) {
 
   glassFacade(k, 'z', -30, -2, 30, Y_L0, Y_L0_CEIL, -1);
   glassFacade(k, 'z', 30, -2, 30, Y_L0, Y_L0_CEIL, 1);
-  glassFacade(k, 'x', -2, -30, -10, Y_L0, Y_L0_CEIL, -1);
-  glassFacade(k, 'x', -2, 10, 30, Y_L0, Y_L0_CEIL, -1);
+  glassFacade(k, 'x', -2, -30, -10, Y_L0, Y_L0_CEIL - 0.02, -1);
+  glassFacade(k, 'x', -2, 10, 30, Y_L0, Y_L0_CEIL - 0.02, -1);
   glassFacade(k, 'z', -10, -16, -2, Y_L0, Y_L0_CEIL, -1);
   glassFacade(k, 'z', 10, -16, -2, Y_L0, Y_L0_CEIL, 1);
-  glassFacade(k, 'x', -16, -10, 10, Y_L0, Y_L0_CEIL, -1);
+  glassFacade(k, 'x', -16, -10, 10, Y_L0, Y_L0_CEIL + 0.02, -1);
 
   // Portal główny z Recepcji R1 do Atrium A0 (Z = 10, szerokość 12 m: X ∈ [-6, 6]).
   segmentedWall(k, 'x', 10, -10, 10, Y_L0, Y_L0_CEIL, MAT_WOOD_SLAT, [
     [-6, 6, Y_L0, 4.0],
   ]);
   // Ściana R2 <-> R1/A0 (X = -10, bramy Z ∈ [-1, 3] i Z ∈ [18, 22]).
-  segmentedWall(k, 'z', -10, -2, 30, Y_L0, Y_L0_CEIL, MAT_WOOD_SLAT, [
+  segmentedWall(k, 'z', -10, -2, 8, Y_L0, Y_L0_CEIL - 0.02, MAT_WOOD_SLAT, [
     [-1, 3, Y_L0, 3.6],
+  ]);
+  segmentedWall(k, 'z', -10, 8, 30, Y_L0, Y_L0_CEIL, MAT_WOOD_SLAT, [
     [18, 22, Y_L0, 3.6],
   ]);
   glassPartitionDoor(k, placer, -10, Y_L0, 1, 1);
   glassPartitionDoor(k, placer, -10, Y_L0, 20, 1);
   // Ściana R3 <-> R1/A0 (X = +10, bramy Z ∈ [-1, 3] i Z ∈ [22, 26] — poza Klatką #2 Z <= 20!).
-  segmentedWall(k, 'z', 10, -2, 30, Y_L0, Y_L0_CEIL, MAT_WOOD_SLAT, [
+  segmentedWall(k, 'z', 10, -2, 8, Y_L0, Y_L0_CEIL - 0.02, MAT_WOOD_SLAT, [
     [-1, 3, Y_L0, 3.6],
+  ]);
+  segmentedWall(k, 'z', 10, 8, 30, Y_L0, Y_L0_CEIL, MAT_WOOD_SLAT, [
     [22, 26, Y_L0, 3.6],
   ]);
   glassPartitionDoor(k, placer, 10, Y_L0, 1, 1);
   glassPartitionDoor(k, placer, 10, Y_L0, 24, 1);
 
   // --- POZIOM L1 (y = 4.80..9.60 m) ---
-  glassFacade(k, 'x', 8, -30, -10, Y_L1, Y_L1_CEIL, 1);
-  glassFacade(k, 'x', 8, -10, 10, Y_L1, Y_ATRIUM_CEIL, 1);
-  glassFacade(k, 'x', 8, 14, 30, Y_L1, Y_L1_CEIL, 1);
+  glassFacade(k, 'x', 8, -30, -10, Y_L1 - 0.02, Y_L1_CEIL, 1);
+  glassFacade(k, 'x', 8, -10, 10, Y_L1 - 0.02, Y_ATRIUM_CEIL, 1);
+  glassFacade(k, 'x', 8, 14, 30, Y_L1 - 0.02, Y_L1_CEIL, 1);
   // Obudowa szybu Klatki Schodowej #2 ponad dachem L0 (X ∈ [10, 14], Z ∈ [8, 20.4], y = 4.8..9.6 m).
-  glassFacade(k, 'z', 10, 8, 20.4, Y_L1, Y_L1_CEIL, -1);
-  glassFacade(k, 'z', 14, 8, 20.4, Y_L1, Y_L1_CEIL, 1);
-  glassFacade(k, 'x', 20.4, 10, 14, Y_L1, Y_L1_CEIL, 1);
+  glassFacade(k, 'z', 10, 8, 20.4, Y_L1 - 0.02, Y_L1_CEIL, -1);
+  glassFacade(k, 'z', 14, 8, 20.4, Y_L1 - 0.02, Y_L1_CEIL, 1);
+  glassFacade(k, 'x', 20.4, 10, 14, Y_L1 - 0.02, Y_L1_CEIL, 1);
 
   glassFacade(k, 'z', -30, -24, 8, Y_L1, Y_L1_CEIL, -1);
   glassFacade(k, 'z', 30, -24, 8, Y_L1, Y_L1_CEIL, 1);
-  glassFacade(k, 'x', -24, -30, 30, Y_L1, Y_L1_CEIL, -1);
+  glassFacade(k, 'x', -24, -30, 30, Y_L1, Y_L1_CEIL - 0.02, -1);
 
   // Przeszklone ścianki działowe Sal Konferencyjnych R4 i R5 od strony Atrium (X = ±10, Z ∈ [-12, 8]):
   // 4 pełne moduły `off_glass_partition_wall` (Z = -10, -6, -2, +6) + drzwi `off_glass_partition_door` (Z = +2).
   for (const sx of [-1, 1]) {
     const x = sx * 10;
-    glassPartitionWall(k, placer, x, Y_L1, -10, 1);
-    glassPartitionWall(k, placer, x, Y_L1, -6, 1);
-    glassPartitionWall(k, placer, x, Y_L1, -2, 1);
+    glassPartitionWall(k, placer, x, Y_L1, -11.8, -8);
+    glassPartitionWall(k, placer, x, Y_L1, -8, -4);
+    glassPartitionWall(k, placer, x, Y_L1, -4, 0);
     glassPartitionDoor(k, placer, x, Y_L1, 2, 1);
-    glassPartitionWall(k, placer, x, Y_L1, 6, 1);
+    glassPartitionWall(k, placer, x, Y_L1, 4, 7.8);
     solid(
       k,
       R(x - 0.18, x + 0.18, -12, 8),
@@ -194,11 +201,11 @@ function structure(k, placer) {
   ]);
   glassPartitionDoor(k, placer, 20, Y_L1, -12, 0);
 
-  segmentedWall(k, 'z', -10, -24, -12, Y_L1, Y_L1_CEIL, MAT_WOOD_SLAT, [
+  segmentedWall(k, 'z', -10, -24, -12, Y_L1, Y_L1_CEIL - 0.02, MAT_WOOD_SLAT, [
     [-21, -17, Y_L1, Y_L1 + 3.6],
   ]);
   glassPartitionDoor(k, placer, -10, Y_L1, -19, 1);
-  segmentedWall(k, 'z', 10, -24, -12, Y_L1, Y_L1_CEIL, MAT_WOOD_SLAT, [
+  segmentedWall(k, 'z', 10, -24, -12, Y_L1, Y_L1_CEIL - 0.02, MAT_WOOD_SLAT, [
     [-21, -17, Y_L1, Y_L1 + 3.6],
   ]);
   glassPartitionDoor(k, placer, 10, Y_L1, -19, 1);
@@ -206,17 +213,35 @@ function structure(k, placer) {
   // --- POZIOM L2 (y = 9.60..14.80 m) oraz Górne Atrium (y = 9.60..15.20 m) ---
   glassFacade(k, 'z', -10, -16, 8, Y_L2, Y_ATRIUM_CEIL, -1);
   glassFacade(k, 'z', 10, -16, 8, Y_L2, Y_ATRIUM_CEIL, 1);
-  glassFacade(k, 'x', -16, -10, 10, Y_L2 + 3.6, Y_ATRIUM_CEIL, -1);
+  glassFacade(k, 'x', -16, -9.82, 9.82, Y_L2 + 3.6, Y_ATRIUM_CEIL, -1, [
+    [-9, -6.6, Y_L2 + 3.6, Y_L2 + 4.8],
+    [-1.95, 4.03, Y_L2 + 3.6, Y_L2 + 4.8],
+    [6.6, 9, Y_L2 + 3.6, Y_L2 + 4.8],
+  ]);
+  for (const x of [-7.8, 7.8])
+    box(k, x, Y_L2 + 4.2, -16, 2.4, 1.2, 0.16, MAT_WOOD_SLAT, {
+      walkable: false,
+    });
 
-  glassFacade(k, 'x', -16, -24, -10, Y_L2, Y_L2_CEIL, 1);
-  glassFacade(k, 'x', -16, 10, 24, Y_L2, Y_L2_CEIL, 1);
+  glassFacade(k, 'x', -16, -24, -10, Y_L2 - 0.02, Y_L2_CEIL, 1);
+  glassFacade(k, 'x', -16, 10, 24, Y_L2 - 0.02, Y_L2_CEIL, 1);
   glassFacade(k, 'z', -24, -28, -16, Y_L2, Y_L2_CEIL, -1);
   glassFacade(k, 'z', 24, -28, -16, Y_L2, Y_L2_CEIL, 1);
   glassFacade(k, 'z', -24, -42, -28, Y_L2, Y_R10_CEIL, -1);
   glassFacade(k, 'z', 24, -42, -28, Y_L2, Y_R10_CEIL, 1);
   glassFacade(k, 'x', -42, -24, 24, Y_L2, Y_R10_CEIL, -1, [
-    [-2, 2, Y_L2, Y_L2 + 3.2],
+    [-2.4, 2.4, Y_L2, Y_L2 + 4.3],
   ]);
+  solid(
+    k,
+    R(-2.4, 2.4, -42.08, -41.92),
+    Y_L2 + 3.2,
+    Y_L2 + 4.3,
+    MAT_WOOD_SLAT,
+    {
+      walkable: false,
+    },
+  );
   // Obudowa wnęki wyjściowej exit na Piętrze 62.
   solid(k, R(-2.4, -2, -43.2, -42), Y_L2, Y_L2 + 3.6, MAT_WOOD_SLAT, {
     walkable: false,
@@ -231,12 +256,12 @@ function structure(k, placer) {
   // Przeszklone ścianki działowe między Foyer Zarządu a Gabinetami R8 i R9-E (X = ±10, Z ∈ [-28, -16]).
   for (const sx of [-1, 1]) {
     const x = sx * 10;
-    glassPartitionWall(k, placer, x, Y_L2, -26, 1);
+    glassPartitionWall(k, placer, x, Y_L2, -27.8, -24);
     glassPartitionDoor(k, placer, x, Y_L2, -22, 1);
-    glassPartitionWall(k, placer, x, Y_L2, -18, 1);
+    glassPartitionWall(k, placer, x, Y_L2, -20, -16.2);
     solid(
       k,
-      R(x - 0.18, x + 0.18, -28, -16),
+      R(x - 0.18, x + 0.18, -27.8, -16),
       Y_L2 + 3.6,
       Y_L2_CEIL,
       MAT_WOOD_SLAT,
@@ -268,7 +293,7 @@ function circulation(k, placer) {
   // 1. Klatka #1: Schody Główne Atrium Zachód (L0 <-> L1, w otworze Atrium X ∈ [-5.6, -2.4], Z: +5.0 -> -8.0).
   // Całkowicie wewnątrz pustki OTWÓR ATRIUM (brak płyty L1 nad biegami!), łączą L0 bezpośrednio z Mostkiem Windy L1.
   stairFlightWithRails(k, -4.0, 3.2, Y_L0, 5.0, Y_M01, 0.0, 'neon_amber', 0);
-  deck(k, R(-5.6, -2.4, -3.0, 0.0), Y_M01, MAT_GRANITE);
+  deck(k, R(-5.62, -2.38, -3.0, 0.0), Y_M01, MAT_GRANITE);
   closeLandingUnderside(k, R(-5.6, -2.4, -3.0, 0.0), Y_M01, 0);
   stairFlightWithRails(k, -4.0, 3.2, Y_M01, -3.0, Y_L1, -8.0, 'neon_amber', 0);
   placer.reserve(R(-5.8, -2.2, 2.0, 5.4), Y_L0);
@@ -276,7 +301,7 @@ function circulation(k, placer) {
 
   // 2. Klatka #2: Schody Panoramowe Wschód w R3 (L0 <-> L1, X ∈ [10.4, 13.6], Z: +20.0 -> +7.0).
   stairFlightWithRails(k, 12.0, 3.2, Y_L0, 20.0, Y_M01, 15.0, 'neon_blue', 0);
-  deck(k, R(10.4, 13.6, 12.0, 15.0), Y_M01, MAT_GRANITE);
+  deck(k, R(10.38, 13.62, 12.0, 15.0), Y_M01, MAT_GRANITE);
   closeLandingUnderside(k, R(10.4, 13.6, 12.0, 15.0), Y_M01, 0);
   stairFlightWithRails(k, 12.0, 3.2, Y_M01, 12.0, Y_L1, 7.0, 'neon_blue', 0);
   placer.reserve(R(10.2, 13.8, 14.8, 20.4), Y_L0);
@@ -286,7 +311,7 @@ function circulation(k, placer) {
   // 3. Klatka #3: Schody Główne Atrium Wschód (L1 <-> L2, X ∈ [6.4, 9.6], Z: -3.0 -> -16.0).
   // Na zewnętrznej wschodniej krawędzi Atrium, poza rzutem Mostka Windy L1 (X ∈ [-5.6, 5.6]) — brak podłogi L1 pod biegami!
   stairFlightWithRails(k, 8.0, 3.2, Y_L1, -3.0, Y_M12, -8.0, 'neon_violet', 0);
-  deck(k, R(6.4, 9.6, -11.0, -8.0), Y_M12, MAT_GRANITE);
+  deck(k, R(6.38, 9.62, -11.0, -8.0), Y_M12, MAT_GRANITE);
   closeLandingUnderside(k, R(6.4, 9.6, -11.0, -8.0), Y_M12, 0);
   stairFlightWithRails(
     k,
@@ -306,7 +331,7 @@ function circulation(k, placer) {
   // 4. Klatka #4: Schody Górne Atrium Zachód (L1 <-> L2, X ∈ [-9.6, -6.4], Z: -3.0 -> -16.0).
   // Symetrycznie na zewnętrznej zachodniej krawędzi Atrium, poza rzutem Mostka Windy L1 (X ∈ [-5.6, 5.6])!
   stairFlightWithRails(k, -8.0, 3.2, Y_L1, -3.0, Y_M12, -8.0, 'neon_amber', 0);
-  deck(k, R(-9.6, -6.4, -11.0, -8.0), Y_M12, MAT_GRANITE);
+  deck(k, R(-9.62, -6.38, -11.0, -8.0), Y_M12, MAT_GRANITE);
   closeLandingUnderside(k, R(-9.6, -6.4, -11.0, -8.0), Y_M12, 0);
   stairFlightWithRails(
     k,
@@ -340,6 +365,14 @@ function rails(k) {
   atriumGlassRail(k, 'z', -6.47, -2.8, 5.0, Y_L1);
   atriumGlassRail(k, 'z', 2.47, -7.9, 5.0, Y_L1);
   atriumGlassRail(k, 'z', 5.53, -7.9, -3.0, Y_L1);
+  atriumGlassRail(k, 'x', -2.93, -10, -9.6, Y_L1);
+  atriumGlassRail(k, 'x', -2.93, 5.6, 6.4, Y_L1);
+  atriumGlassRail(k, 'x', -2.93, 9.6, 10, Y_L1);
+
+  // Boki wycięcia nad Klatką #2 w sali R5. Próg w osi biegu pozostaje otwarty.
+  atriumGlassRail(k, 'z', 14.07, 7, 8, Y_L1);
+  atriumGlassRail(k, 'x', 6.93, 10, 10.4, Y_L1);
+  atriumGlassRail(k, 'x', 6.93, 13.6, 14.07, Y_L1);
 
   // Północny Mostek Windy L1: krawędź południowa (Z = -8.07) z przerwami na Klatkę #1 [-5.6, -2.4] i Pomost E [2.4, 5.6].
   for (const [s0, s1] of spans(-5.6, 5.6, [
@@ -358,13 +391,18 @@ function rails(k) {
   // Krawędź południowa Foyer Zarządu L2 nad pustką Atrium (Z = -16.07), między Klatką #4, szybem windy i Klatką #3.
   atriumGlassRail(k, 'x', -16.07, -6.3, -1.9, Y_L2);
   atriumGlassRail(k, 'x', -16.07, 1.9, 6.3, Y_L2);
+  atriumGlassRail(k, 'x', -16.07, -10, -9.6, Y_L2);
+  atriumGlassRail(k, 'x', -16.07, 9.6, 10, Y_L2);
 
   // Balustrady spoczników pośrednich M01 (y = 2.4 m) i M12 (y = 7.2 m).
-  atriumGlassRail(k, 'z', -5.53, -2.9, -0.1, Y_M01);
-  atriumGlassRail(k, 'z', -2.47, -2.9, -0.1, Y_M01);
-  atriumGlassRail(k, 'z', 13.53, 12.1, 14.9, Y_M01);
-  atriumGlassRail(k, 'z', 6.47, -10.9, -8.1, Y_M12);
-  atriumGlassRail(k, 'z', -6.47, -10.9, -8.1, Y_M12);
+  for (const [x, a, b, y] of [
+    [-4, -3, 0, Y_M01],
+    [12, 12, 15, Y_M01],
+    [-8, -11, -8, Y_M12],
+    [8, -11, -8, Y_M12],
+  ])
+    for (const side of [-1, 1])
+      atriumGlassRail(k, 'z', x + side * 1.53, a, b, y);
 }
 
 export default function generate() {

@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { execFileSync } from 'node:child_process';
+import { Box3, Euler, Matrix4, Ray, Vector3 } from 'three';
 import { ArenaNavigation } from '../../src/world/arenaNavigation';
 import { roomDefinitions } from '../../src/world/rooms';
 import { tuning } from '../../src/core/tuning';
@@ -23,17 +23,61 @@ it('łączy start z windą i osiemnastoma kieszeniami na dwóch poziomach', () =
   for (const p of [...room.spawnPoints, point(14, -38.5)])
     reach(room.playerSpawn, point(p.x, p.z, p.y));
 });
-it('generator zapisuje osiem stref targu', () => {
-  const result = execFileSync(
-    process.execPath,
-    [
-      '--input-type=module',
-      '-e',
-      "import build from './tools/arenas/run/run6.mjs';console.log(JSON.stringify(build().metadata.zones.map(z=>z.kind)))",
-    ],
-    { encoding: 'utf8' },
-  );
-  expect(JSON.parse(result)).toEqual([
+it('prowadzi od startu przez oba progi do zamkniętych przedsionków', () => {
+  reach(room.playerSpawn, point(0, 35.8));
+  reach(room.playerSpawn, point(14, -39.8));
+});
+
+it('chowa wszystkie kieszenie przed wzrokiem gracza na starcie', () => {
+  const minSpawnDistance = 10;
+  expect(room.minSpawnDistance).toBe(minSpawnDistance);
+  const eye = new Vector3()
+    .copy(room.playerSpawn)
+    .add(new Vector3(0, tuning.player.eyeHeight, 0));
+  const cover = room.blocks
+    .filter((b) => !b.material?.includes('glass'))
+    .map((b) => ({
+      box: new Box3().setFromCenterAndSize(
+        new Vector3(),
+        new Vector3().copy(b.size),
+      ),
+      local: new Matrix4()
+        .makeRotationFromEuler(
+          new Euler(b.rotation?.x ?? 0, b.rotation?.y ?? 0, b.rotation?.z ?? 0),
+        )
+        .setPosition(new Vector3().copy(b.position))
+        .invert(),
+    }));
+  for (const spawn of room.spawnPoints) {
+    const target = new Vector3(
+      spawn.x,
+      (spawn.y ?? 0) + tuning.player.eyeHeight,
+      spawn.z,
+    );
+    const ray = new Ray(eye, target.clone().sub(eye).normalize());
+    expect(
+      target.distanceTo(eye),
+      JSON.stringify(spawn),
+    ).toBeGreaterThanOrEqual(minSpawnDistance);
+    expect(
+      cover.some(({ box, local }) => {
+        const localRay = ray.clone().applyMatrix4(local);
+        const hit = localRay.intersectBox(box, new Vector3());
+        return hit && hit.distanceTo(localRay.origin) < target.distanceTo(eye);
+      }),
+      JSON.stringify(spawn),
+    ).toBe(true);
+  }
+});
+
+it('generator zapisuje osiem stref targu', async () => {
+  const generators = import.meta.glob<
+    () => {
+      metadata: { zones: { kind: string }[] };
+    }
+  >('../../tools/arenas/run/run6.mjs', { import: 'default' });
+  const build = await generators['../../tools/arenas/run/run6.mjs']!();
+  expect(build().metadata.zones.map((zone) => zone.kind)).toEqual([
     'interior',
     'dense',
     'interior',

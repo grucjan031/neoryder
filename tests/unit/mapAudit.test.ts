@@ -254,7 +254,7 @@ it('każda mapa ma próg błędów', () => {
     expect(canonicalRule(alias)).toBe(id);
   expect([...auditMaps.keys()].sort()).toEqual(Object.keys(baseline).sort());
 });
-it.each(['run7', 'run8', 'run9'])(
+it.each(['run7', 'run8', 'run9', 'run10'])(
   '%s przechodzi audyt także bez ostrzeżeń',
   (mapId) => {
     expect(auditMap(auditMaps.get(mapId)!, { mapId })).toEqual([]);

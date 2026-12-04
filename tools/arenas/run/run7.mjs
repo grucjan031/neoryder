@@ -47,7 +47,11 @@ function structure(k, placer) {
   deck(k, R(-10, -1.3, 13.7, 16), Y_L0, MAT_MARBLE, 0.6);
   deck(k, R(1.3, 10, 13.7, 16), Y_L0, MAT_MARBLE, 0.6);
   // Próg drzwi wejściowych entry (południe R1 między Klatką #1 X = -5.2 a szybem windy X = -1.6).
-  deck(k, R(-5.0, -1.6, 16, 17), Y_L0, MAT_MARBLE, 0.4);
+  deck(k, R(-4.8, -1.6, 16, 17.4), Y_L0, MAT_MARBLE, 0.4);
+  for (const x of [-4.94, -1.46])
+    box(k, x, 1.8, 16.8, 0.28, 3.6, 1.6, MAT_CONCRETE);
+  box(k, -3.2, 1.8, 17.6, 3.76, 3.6, 0.4, MAT_CONCRETE);
+  ceilingSlab(k, R(-5.08, -1.32, 16.2, 17.8), 3.6);
 
   deck(k, ROOMS.R2, Y_L0, MAT_WALNUT, 0.6);
   deck(k, ROOMS.R3, Y_L0, MAT_WALNUT, 0.6);
@@ -106,7 +110,15 @@ function structure(k, placer) {
   }
 
   // 4. Piwnica (B, y = -4.80 m, płyta -5.40..-4.80 m).
-  deck(k, ROOMS.R13, Y_B, MAT_BUNKER, 0.6);
+  // Kieszeń na odpływ pod fotelem. Krata wystaje ponad beton o 8 mm.
+  for (const rect of [
+    R(-28, -19.7, 16, 32),
+    R(-18.3, -10, 16, 32),
+    R(-19.7, -18.3, 16, 23.3),
+    R(-19.7, -18.3, 24.7, 32),
+  ])
+    deck(k, rect, Y_B, MAT_BUNKER, 0.6);
+  deck(k, R(-19.7, -18.3, 23.3, 24.7), Y_B - 0.052, 'machine', 0.548);
   // Posadzka Winiarni R14 (X ∈ [-10, 10], Z ∈ [16, 32]) wycięta wokół szybu windy X ∈ [-1.3, 1.3], Z ∈ [16.0, 16.3].
   deck(k, R(-10, 10, 16.3, 32), Y_B, MAT_WALNUT, 0.6);
   deck(k, R(-10, -1.3, 16, 16.3), Y_B, MAT_WALNUT, 0.6);
@@ -176,7 +188,16 @@ function structure(k, placer) {
   ceilingSlab(k, ROOMS.R7, Y_L0_CEIL, MAT_CEIL);
 
   // Wysoki strop nad Dwukondygnacyjnym Salonem R2 (y = 9.60..10.00 m) oraz Piętrem L1 (R8..R12, y = 9.60..10.00 m).
-  ceilingSlab(k, ROOMS.R2, Y_SALON_CEIL, MAT_CEIL);
+  // Kasetony dochodzą do kołnierza kominka, a płyta stropowa zamyka jego górę.
+  ceilingSlab(
+    k,
+    ROOMS.R2,
+    Y_SALON_CEIL,
+    MAT_CEIL,
+    SLAB,
+    Y_L0 - 0.5,
+    R(3.1, 5.9, -12.4, -10.6),
+  );
   ceilingSlab(k, R(-30, 30, -30, -18), Y_L1_CEIL, MAT_CEIL, SLAB, Y_L1 - 0.5);
   ceilingSlab(k, R(-24, 24, -42, -30), Y_L1_CEIL, MAT_CEIL, SLAB, Y_L1 - 0.5);
 
@@ -184,7 +205,7 @@ function structure(k, placer) {
   segmentedWall(k, 'x', 16, -28, -10, Y_B, Y_B_CEIL, MAT_BUNKER);
   segmentedWall(k, 'x', 16, 10, 28, Y_B, Y_B_CEIL, MAT_BUNKER);
   segmentedWall(k, 'x', 16, -10, -8.4, Y_B, Y_B_CEIL, MAT_CONCRETE);
-  segmentedWall(k, 'x', 16, -5.2, -1.6, Y_B, Y_B_CEIL, MAT_CONCRETE);
+  segmentedWall(k, 'x', 16, -5.2, -1.6, Y_B, Y_B_CEIL + 0.024, MAT_CONCRETE);
   segmentedWall(k, 'x', 16, 1.6, 5.2, Y_B, Y_B_CEIL, MAT_CONCRETE);
   segmentedWall(k, 'x', 16, 8.4, 10, Y_B, Y_B_CEIL, MAT_CONCRETE);
   segmentedWall(k, 'x', 16, -8.4, -5.2, Y_B, -0.4, MAT_CONCRETE);
@@ -243,12 +264,12 @@ function structure(k, placer) {
     [5.2, 8.4, Y_L0, Y_L0 + 3.8],
   ]);
   // Przeszklone obudowy górnych biegów Klatek Schodowych #1 i #2 ponad tarasem Piwnicy (Z ∈ [16, 24.2]).
-  forestGlassFacade(k, 'z', -8.6, 16, 24.2, Y_L0, Y_L0_CEIL, -1);
-  forestGlassFacade(k, 'z', -5.0, 16, 24.2, Y_L0, Y_L0_CEIL, 1);
-  forestGlassFacade(k, 'x', 24.2, -8.6, -5.0, Y_L0, Y_L0_CEIL, 1);
-  forestGlassFacade(k, 'z', 5.0, 16, 24.2, Y_L0, Y_L0_CEIL, -1);
-  forestGlassFacade(k, 'z', 8.6, 16, 24.2, Y_L0, Y_L0_CEIL, 1);
-  forestGlassFacade(k, 'x', 24.2, 5.0, 8.6, Y_L0, Y_L0_CEIL, 1);
+  forestGlassFacade(k, 'z', -8.6, 16, 24.2, Y_L0, Y_L0_CEIL, -1, [], 0.032);
+  forestGlassFacade(k, 'z', -5.0, 16, 24.2, Y_L0, Y_L0_CEIL, 1, [], 0.032);
+  forestGlassFacade(k, 'x', 24.2, -8.6, -5.0, Y_L0, Y_L0_CEIL, 1, [], 0.032);
+  forestGlassFacade(k, 'z', 5.0, 16, 24.2, Y_L0, Y_L0_CEIL, -1, [], 0.032);
+  forestGlassFacade(k, 'z', 8.6, 16, 24.2, Y_L0, Y_L0_CEIL, 1, [], 0.032);
+  forestGlassFacade(k, 'x', 24.2, 5.0, 8.6, Y_L0, Y_L0_CEIL, 1, [], 0.032);
 
   // Ściany działowe Parteru L0:
   // Ściana Z = +4 (R3/R2/R5 <-> R6/R1/R7):
@@ -257,9 +278,9 @@ function structure(k, placer) {
   ]);
   interiorDoorFrame(k, placer, -23, Y_L0, 4, 0);
 
-  segmentedWall(k, 'x', 4, -16, 16, Y_L0, Y_L0_CEIL, MAT_CONCRETE, [
+  segmentedWall(k, 'x', 4, -16, 16, Y_L0, Y_L0_CEIL + 0.034, MAT_CONCRETE, [
     [-14, -10, Y_L0, Y_L0 + 3.6],
-    [-5, 5, Y_L0, Y_L0 + 4.0],
+    [-5, 5, Y_L0, Y_L0 + 3.5],
     [10, 14, Y_L0, Y_L0 + 3.6],
   ]);
   interiorDoorFrame(k, placer, -12, Y_L0, 4, 0);
@@ -299,7 +320,7 @@ function structure(k, placer) {
     -18,
     4,
     Y_L0,
-    Y_L0_CEIL,
+    Y_L0_CEIL + 0.024,
     MAT_WALNUT,
     salonSideOpenings,
   );
@@ -313,7 +334,7 @@ function structure(k, placer) {
     -18,
     4,
     Y_L0,
-    Y_L0_CEIL,
+    Y_L0_CEIL + 0.024,
     MAT_CONCRETE,
     salonSideOpenings,
   );
@@ -323,22 +344,26 @@ function structure(k, placer) {
   // 8. Piętro L1 oraz górna kondygnacja Salonu R2 (y = 4.80..9.60 m):
   // Górne przeszklenia Dwukondygnacyjnego Salonu R2 (y = 4.80..9.60 m) oraz przeszklona ściana R2-M <-> R8/R9/R10 (Z = -18):
   forestGlassFacade(k, 'x', 4, -16, 16, Y_L1, Y_SALON_CEIL, 1);
-  forestGlassFacade(k, 'z', -16, -18, 4, Y_L1, Y_SALON_CEIL, -1);
-  forestGlassFacade(k, 'z', 16, -18, 4, Y_L1, Y_SALON_CEIL, 1);
+  for (const x of [-16, 16]) {
+    box(k, x, 7.2, -17.88, 0.28, 4.8, 0.16, 'metal');
+    forestGlassFacade(k, 'z', x, -17.8, 4, Y_L1, Y_SALON_CEIL, Math.sign(x));
+  }
   forestGlassFacade(k, 'x', -18, -16, 16, Y_L1, Y_SALON_CEIL, -1, [
     [-16, -12, Y_L1, Y_L1 + 3.6],
-    [-2, 2, Y_L1, Y_L1 + 3.6],
-    [12, 16, Y_L1, Y_L1 + 3.6],
+    [-2, 2, Y_L1, Y_SALON_CEIL],
+    [12, 16, Y_L1, Y_SALON_CEIL],
   ]);
+  for (const x of [0, 14])
+    box(k, x, Y_L1 + 4.2, -18, 4, 1.2, 0.28, MAT_CONCRETE);
   interiorDoorFrame(k, placer, -14, Y_L1, -18, 0);
   interiorDoorFrame(k, placer, 0, Y_L1, -18, 0);
   interiorDoorFrame(k, placer, 14, Y_L1, -18, 0);
 
   // Zewnętrzne ściany i przeszklenia Piętra L1 (R8, R9, R10, R11, R12):
-  forestGlassFacade(k, 'x', -18, -30, -16, Y_L1, Y_L1_CEIL, 1);
-  forestGlassFacade(k, 'x', -18, 16, 30, Y_L1, Y_L1_CEIL, 1);
+  forestGlassFacade(k, 'x', -18.2, -30, -16, Y_L1, Y_L1_CEIL, 1);
+  forestGlassFacade(k, 'x', -18.2, 16, 30, Y_L1, Y_L1_CEIL, 1);
   forestGlassFacade(k, 'z', -30, -30, -18, Y_L1, Y_L1_CEIL, -1);
-  segmentedWall(k, 'z', 30, -30, -18, Y_L1, Y_L1_CEIL, MAT_CONCRETE);
+  segmentedWall(k, 'z', 30, -30, -18.18, Y_L1, Y_L1_CEIL, MAT_CONCRETE);
 
   // Ściany działowe R9 <-> R8 (X = -12) oraz R8 <-> R10 (X = +12):
   segmentedWall(k, 'z', -12, -30, -18, Y_L1, Y_L1_CEIL, MAT_WALNUT, [
@@ -387,7 +412,7 @@ function landingMass(k, rect, y, floorY) {
 function circulation(k, placer) {
   // 1. Klatka #1: Schody Piwniczne Zachodnie (L0 <-> B, X ∈ [-8.4, -5.2], Z: +16.0 -> +21.0 -> +24.0 -> +29.0).
   stairFlightWithRails(k, -6.8, 3.2, Y_L0, 16.0, Y_MB0, 21.0, 'neon_amber');
-  deck(k, R(-8.4, -5.2, 21.0, 24.0), Y_MB0, MAT_CONCRETE);
+  deck(k, R(-8.42, -5.18, 21.0, 24.0), Y_MB0, MAT_CONCRETE);
   landingMass(k, R(-8.4, -5.2, 21.0, 24.0), Y_MB0, Y_B);
   stairFlightWithRails(k, -6.8, 3.2, Y_MB0, 24.0, Y_B, 29.0, 'neon_amber', Y_B);
   placer.reserve(R(-8.5, -5.1, 15.2, 16.4), Y_L0);
@@ -396,7 +421,7 @@ function circulation(k, placer) {
 
   // 2. Klatka #2: Schody Piwniczne Wschodnie (L0 <-> B, X ∈ [+5.2, +8.4], Z: +16.0 -> +21.0 -> +24.0 -> +29.0).
   stairFlightWithRails(k, 6.8, 3.2, Y_L0, 16.0, Y_MB0, 21.0, 'neon_blue');
-  deck(k, R(5.2, 8.4, 21.0, 24.0), Y_MB0, MAT_CONCRETE);
+  deck(k, R(5.18, 8.42, 21.0, 24.0), Y_MB0, MAT_CONCRETE);
   landingMass(k, R(5.2, 8.4, 21.0, 24.0), Y_MB0, Y_B);
   stairFlightWithRails(k, 6.8, 3.2, Y_MB0, 24.0, Y_B, 29.0, 'neon_blue', Y_B);
   placer.reserve(R(5.1, 8.5, 15.2, 16.4), Y_L0);
@@ -405,7 +430,7 @@ function circulation(k, placer) {
 
   // 3. Klatka #3: Schody Salonowe Zachodnie (L0 <-> L1, X ∈ [-15.2, -12.0], Z: -1.8 -> -6.8 -> -9.8 -> -14.8).
   stairFlightWithRails(k, -13.6, 3.2, Y_L0, -2.0, Y_M01, -7.0, 'neon_amber');
-  deck(k, R(-15.2, -12.0, -10.0, -7.0), Y_M01, MAT_WALNUT);
+  deck(k, R(-15.22, -11.98, -10.0, -7.0), Y_M01, MAT_WALNUT);
   stairFlightWithRails(k, -13.6, 3.2, Y_M01, -10.0, Y_L1, -15.0, 'neon_amber');
   placer.reserve(R(-15.3, -11.9, -4.8, -1.4), Y_L0);
   placer.reserve(R(-15.3, -11.9, -10.0, -6.6), Y_M01);
@@ -413,7 +438,7 @@ function circulation(k, placer) {
 
   // 4. Klatka #4: Schody Salonowe Wschodnie (L0 <-> L1, X ∈ [+12.0, +15.2], Z: -1.8 -> -6.8 -> -9.8 -> -14.8).
   stairFlightWithRails(k, 13.6, 3.2, Y_L0, -2.0, Y_M01, -7.0, 'neon_amber');
-  deck(k, R(12.0, 15.2, -10.0, -7.0), Y_M01, MAT_WALNUT);
+  deck(k, R(11.98, 15.22, -10.0, -7.0), Y_M01, MAT_WALNUT);
   stairFlightWithRails(k, 13.6, 3.2, Y_M01, -10.0, Y_L1, -15.0, 'neon_amber');
   placer.reserve(R(11.9, 15.3, -4.8, -1.4), Y_L0);
   placer.reserve(R(11.9, 15.3, -10.0, -6.6), Y_M01);
@@ -433,6 +458,11 @@ function rails(k) {
   // Poprzeczne barierki zabezpieczające otwory Klatek #3 i #4 od południa na L1 (Z = -1.88).
   glassBalustrade(k, 'x', -1.88, -15.2, -12.0, Y_L1);
   glassBalustrade(k, 'x', -1.88, 12.0, 15.2, Y_L1);
+  for (const side of [-1, 1]) {
+    // Odrębne barierki na piętrze, na obu bokach otworów nad wyższymi biegami.
+    for (const x of [11.92, 15.28])
+      glassBalustrade(k, 'z', x * side, -14.8, -2.0, Y_L1);
+  }
 
   // Balustrady spoczników pośrednich M01 (y = +2.4 m) i MB0 (y = -2.4 m).
   glassBalustrade(k, 'z', -15.12, -9.7, -6.9, Y_M01);
@@ -452,7 +482,7 @@ export default function generate() {
     weather: 'kuroganeForestResidence',
     theme: 'kuroganeResidence',
     bounds: R(-30, 30, -43, 33),
-    startX: -4,
+    startX: -3.2,
     exitX: 19,
   });
   k.arena.arenaMeta({
@@ -491,8 +521,8 @@ export default function generate() {
       {
         id: 'entry',
         role: 'entry',
-        position: vec(-4, Y_L0 + 1.5, 16.5),
-        size: vec(4, 3, 1),
+        position: vec(-3.2, Y_L0 + 1.5, 16.85),
+        size: vec(3.2, 3, 0.6),
       },
       {
         id: 'exit',

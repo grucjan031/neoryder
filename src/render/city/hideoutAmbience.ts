@@ -253,6 +253,7 @@ export class HideoutAmbience {
       );
       if (!lamp) return light;
       const { pattern } = lamp;
+      if (pattern === 'fire') return { ...light, flicker: { pattern } };
       const controls = {
         buzz: ['lampBuzzStrength', 'lampBuzzPeriodS'],
         fail: ['lampFailStrength', 'lampFailPeriodS'],

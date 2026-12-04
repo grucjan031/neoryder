@@ -7,7 +7,13 @@ import { roomDefinitions } from '../../src/world/rooms';
 it('run1: ze śluzy można dojść do wyjścia, spawnów i wszystkich podestów', () => {
   const room = roomDefinitions.get('run1')!;
   const nav = new ArenaNavigation(room);
-  const exit = room.doors.find((door) => door.role === 'exit')!;
+  const doors = room.doors.flatMap(({ position, size }) =>
+    [-1, 0, 1].map((side) => ({
+      ...position,
+      y: 0,
+      z: position.z + side * (size.z / 2 + 0.8),
+    })),
+  );
   const platforms = [
     [-10.75, 2.591, 16.25], // dach dyżurki
     [-8.25, 2.591, 21.25], // spocznik przy wejściu do rozdzielni
@@ -33,7 +39,7 @@ it('run1: ze śluzy można dojść do wyjścia, spawnów i wszystkich podestów'
     [26.25, 1.2, -30.25], // wnętrze naczepy przez tylną rampę
   ] as const;
   const goals = [
-    { ...exit.position, y: 0 },
+    ...doors,
     ...platforms.map(([x, y, z]) => ({ x, y, z })),
     ...room.spawnPoints.map((p) => ({ ...p, y: 0 })),
   ];

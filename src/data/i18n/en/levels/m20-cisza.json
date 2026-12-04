@@ -1,0 +1,32 @@
+{
+  "name": "Silence",
+  "sections": [
+    {
+      "id": "sluza",
+      "name": "Crown Airlock"
+    },
+    {
+      "id": "pierscien",
+      "name": "Antenna Ring"
+    },
+    {
+      "id": "bufor",
+      "name": "Antechamber Buffer"
+    },
+    {
+      "id": "korytarz",
+      "name": "Node Approach"
+    },
+    {
+      "id": "wezel",
+      "name": "Choir Node"
+    },
+    {
+      "id": "biuro",
+      "name": "Sarnecki’s Office"
+    }
+  ],
+  "terminalMessage": {
+    "text": "Level three interference detected. Node circuit switched to direct control."
+  }
+}

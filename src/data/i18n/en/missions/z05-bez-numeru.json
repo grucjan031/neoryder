@@ -1,0 +1,50 @@
+{
+  "title": "No Number",
+  "summary": "They stripped the ward. Sheets, meds, even the door handles. There's still one patient on the night list.",
+  "contract": {
+    "offer": "I've got a job for you. One patient never made the transport. I know his room number."
+  },
+  "objectives": [
+    {
+      "id": "sala",
+      "label": "Open the patient's room"
+    },
+    {
+      "id": "galeria",
+      "label": "Escort the patient to the gallery"
+    },
+    {
+      "id": "powrot",
+      "label": "Get the patient out"
+    }
+  ],
+  "briefing": [
+    {
+      "text": "They stripped the ward. Sheets, meds, even the door handles. There's still one patient on the night list."
+    },
+    {
+      "text": "Open his room, walk him through the gallery and stay with him all the way out."
+    }
+  ],
+  "radio": [
+    {
+      "lines": [
+        {
+          "text": "Call him by name. That wristband number just makes him think of procedures."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "If he stops, wait. Let him walk those last few meters himself."
+        }
+      ]
+    }
+  ],
+  "debrief": [
+    {
+      "text": "He asked if he could take his shoes off in bed. I told him he gets to decide that here."
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "title": "Checkpoint",
+  "summary": "Kurogane is locking couriers in containers at the old siding in Niecka. Open three cells, free Nadia Korsak and take down the Enforcer to get the detainees out the west gate.",
+  "objectives": [
+    {
+      "id": "cell-1",
+      "label": "Unbolt the first cell"
+    },
+    {
+      "id": "cell-2",
+      "label": "Free Nadia from the second cell"
+    },
+    {
+      "id": "cell-3",
+      "label": "Unbolt the third cell"
+    },
+    {
+      "id": "executor",
+      "label": "Defeat the Enforcer and his guards"
+    },
+    {
+      "id": "exit",
+      "label": "Withdraw through the west gate"
+    }
+  ],
+  "briefing": [
+    {
+      "text": "Eleven night-shift couriers missing since morning. Every signal cuts out at the old siding under the embankment."
+    },
+    {
+      "text": "Checked the old siding plans. Ordinary shipping containers. They've fitted power bolts to the doors."
+    },
+    {
+      "text": "If she's in there, she comes out alive. Keep the firefights short. Open three containers and get everyone out the west gate."
+    }
+  ],
+  "debrief": [
+    {
+      "text": "Fresh dressing on the arm. Everyone else made it back in one piece. Nadia's already gone up to Bulwar."
+    },
+    {
+      "text": "That's what she said. Old friends at dispatch, valid pass for the freight corridors. She'll check in on your encrypted relay, Bajt."
+    },
+    {
+      "text": "Definitely not. The Helixa scanner checked motor cortex response to a pulse, just like the mast sensor. Test clean and you got a fine or went back for second shift. Everyone else got shipped on."
+    },
+    {
+      "text": "To Warehouse 9 at the Huty docks."
+    },
+    {
+      "text": "Just like Nadia said. No names on the manifests, only dates and truck numbers. To see where they go from port, we'll need the shipping terminal on site."
+    },
+    {
+      "text": "Let everyone catch their breath first. Tomorrow night we'll scout the approaches to the docks."
+    }
+  ],
+  "radio": [
+    {
+      "lines": [
+        {
+          "text": "You're below the brick embankment. At least five patrols up top. They're keeping their lights low along the tracks."
+        },
+        {
+          "text": "Stay in the shadow of the retaining wall. Entry ramp's two hundred meters east.",
+          "shortText": "Stay in the shadow of the retaining wall. Head for the entry ramp."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "No new masts. They're picking people off the street by hand before they lose sight of them."
+        },
+        {
+          "text": "They also took Nadia Korsak from dispatch that shift. You know her from the lower routes, right?"
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "See the scooters under that tarp? Bastards cut the tracker out of every frame. Someone really doesn't want the courier firms looking for their people."
+        },
+        {
+          "text": "Take out the turret at the barrier. Keep going into the siding."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Control box is always on the right of the doors. Two hits with the blade or a short across the wires and the bolt gives.",
+          "shortText": "Control box to the right of the doors. Get up to the bolt and short the wires."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "There's some white gear in the yard I've never seen in a Kurogane armory. If you can get to the console, grab the logs before they wipe them.",
+          "shortText": "White gear in the yard. Never seen that in a Kurogane armory."
+        },
+        {
+          "text": "Civilians don't wear armor, Courier. Once the doors open, get them off the tracks and into cover."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "First doors are opening! Get everyone behind the weigh station. The lights don't reach the left side of the yard."
+        },
+        {
+          "text": "Good. Two containers left. Second one's behind the white scanner shelter."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Wait... is that really you? Thought they hauled you off two weeks ago with the rest of the night run."
+        },
+        {
+          "text": "Nadia, this is Szron. Read me on the handset? Keep everyone back. Stay in cover."
+        },
+        {
+          "text": "Copy. Listen. They run everyone past this white medical scanner. Clean scan, step aside. Last month, anyone who set off a beep at head height got herded like cattle onto trucks for Warehouse 9 at the docks."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Same white plastic as the second mast, only in a medical housing. Plug in for a second and I'll pull the serial numbers.",
+          "shortText": "Same white plastic as the second mast, only in a medical housing."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Expect heavier guards at the gate. Clear a path and get everyone out."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Watch the roof by the gantry crane. Heavy armor coming out of checkpoint command. The Enforcer. Don't let him pin you to a wall."
+        },
+        {
+          "text": "Third container's right next to them. Fuck, I can hear people banging on the inside! Cover us while we get up against the railcars!"
+        },
+        {
+          "text": "Forget the gate while that bastard's still standing. Drop him or knock him off the track, then pull the bolt on cell three.",
+          "shortText": "Forget the gate while that bastard's still standing."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "West gate unlocked. Route into the drains beyond the embankment is clear for three minutes."
+        },
+        {
+          "text": "Everyone's out! Come with us before they send backup from the main Huty gate!"
+        },
+        {
+          "text": "Seal the passage after the last one through. Head back to Kamienna. Good work."
+        }
+      ]
+    }
+  ]
+}

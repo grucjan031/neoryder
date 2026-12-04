@@ -32,6 +32,26 @@ export function flickerIntensity(
     const period = periodS ?? f.flickerBuzzPeriodS;
     return 1 - depth * f.flickerBuzzDepth * noise(seed, Math.floor(t / period));
   }
+  if (pattern === 'fire') {
+    const time = t / (periodS ?? f.flickerFirePeriodS) + noise(seed, 0);
+    const base = 0.5 + 0.5 * Math.sin(time * Math.PI * 2);
+    const flutter =
+      0.5 +
+      0.5 *
+        Math.sin(
+          (time * f.flickerFireFlutterRatio + noise(seed, 1)) * Math.PI * 2,
+        );
+    const index = Math.floor(time);
+    const local = time - index;
+    const smooth = local * local * (3 - 2 * local);
+    const from = noise(seed, index + 2);
+    const drift = from + (noise(seed, index + 3) - from) * smooth;
+    const wave =
+      base * (1 - f.flickerFireFlutterWeight - f.flickerFireNoiseWeight) +
+      flutter * f.flickerFireFlutterWeight +
+      drift * f.flickerFireNoiseWeight;
+    return 1 - depth * f.flickerFireDepth * Math.max(0, Math.min(1, wave));
+  }
   const period = periodS ?? f.flickerFailPeriodS;
   const shifted = t + noise(seed, 0) * period;
   const cycle = Math.floor(shifted / period);
@@ -72,7 +92,8 @@ export function sourceFlicker(
   seed: number,
   flashes: boolean,
 ): number {
-  if (!def || (!flashes && def.pattern !== 'pulse')) return 1;
+  if (!def || (!flashes && (def.pattern === 'buzz' || def.pattern === 'fail')))
+    return 1;
   if (def.strength === 0) return 1;
   return flickerIntensity(def.pattern, t, seed, def.strength, def.periodS);
 }

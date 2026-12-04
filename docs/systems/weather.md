@@ -16,6 +16,7 @@ burzy. Nie ma zdarzeń rozgrywki, sił fizycznych ani wpływu pogody na AI lub o
 | snow                | Wolne, niebieskawobiałe płatki, gęstość 0,38          | 1,1 m/s + porywy  | Chłodna mgła 24–170 m, matowy śnieg         |
 | ashfall             | Szare i ciepłoszare płatki, gęstość 0,28              | 1,6 m/s + porywy  | Ciepła mgła 24–145 m, sucho                 |
 | kuroganeOfficeTower | Deszcz za szybą (gęstość 0,42; wnętrze w `rainShelters`) | 0,85 m/s + porywy | Zerowa mgła we wnętrzu, połysk 0,65, panorama |
+| abandonedHall | Bez opadu i wyładowań, ciemny pył o gęstości 0,68 | 0,55 m/s + porywy | Granatowa mgła `#0e1118` nisko nad posadzką, matowa podłoga |
 
 Przypisanie do aren (pole `weather` w `src/data/rooms/*.json`): `arenaContainerPort`
 = storm, `arenaFloodedDocks` = rain, `arenaOverpass` = smog, `arenaRooftops` =
@@ -76,7 +77,7 @@ parametry mgły odległościowej. `surface` steruje połyskiem materiałów miej
 siłą istniejących odbić neonów i maską kałuż. Nie dodaje SSR ani odbić całej sceny.
 `lightning` określa przedział losowania czasu, jasność, czas zaniku i wyłącznie
 ciepłą biel `#fff1d6`. `dust` określa gęstość, rozmiar, czas życia, kolor i alfę.
-`ambience` definiuje warstwy rain/wind/generator z głośnością i zasięgiem.
+`ambience` definiuje warstwy rain/wind/generator/crowd/fire z głośnością i zasięgiem.
 
 Przełączenie profilu (`CityDressing.setWeather`, patrz niżej) kopiuje wartości do
 `tuning.render` i uniformów materiałów: `fog.color` → `fogColor`, `fog.density` →
@@ -272,6 +273,7 @@ Warstwy audio wykorzystują `AmbienceSynth`: filtrowany szum i istniejącą
 modulację głośności (LFO `ambienceLfoHz` 0,18 Hz razy losowo 0,7–1,3, głębokość
 0,25; dobroć filtru 0,7). `rain` = szum, filtr górnoprzepustowy 2400 Hz; `wind` =
 szum, dolnoprzepustowy 380 Hz; `generator` = piła 52 Hz, dolnoprzepustowy 190 Hz.
+`abandonedHall` używa wiatru i syntezowanego trzaskania `fire` jako tła hali.
 Głośność warstwy bierze się z `ambience[].gain` profilu (aktualizowana co klatkę),
 a źródła podążają za kamerą (stała głośność, bez przesuwania panoramy).
 Odblokowanie dźwięku po geście, głośność i pauza pozostają w AudioSystem.

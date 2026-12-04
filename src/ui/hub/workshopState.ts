@@ -1,3 +1,5 @@
+import copy from '../../data/ui/workshopComparison.pl.json';
+import { getLanguage } from '../../core/i18n';
 import { z } from 'zod';
 import { allyDefinitions } from '../../allies/allySchema';
 import { isAllyUnlocked } from '../../allies/roster';
@@ -573,9 +575,9 @@ export function nextModuleLoadout(
 ): LoadoutChoice {
   const current = view.state.loadout;
   const target = MODULE_SLOTS[slot];
-  if (!target) throw new Error('Nieznany slot modułu.');
+  if (!target) throw new Error(copy.slotUnknown);
   if (moduleId && moduleDefinitions.get(moduleId)?.slot !== target)
-    throw new Error('Moduł nie pasuje do slotu.');
+    throw new Error(copy.wrongSlot);
   const ids = (current.modules[weaponId] ?? []).filter(
     (id) =>
       moduleDefinitions.has(id) && moduleDefinitions.get(id)?.slot !== target,
@@ -763,8 +765,8 @@ export function squadCards(state: MetaState) {
       const after = stats.get(key);
       const format = (n: number) =>
         key === 'accuracy'
-          ? `${round(n * 100).toLocaleString('pl-PL')}%`
-          : round(n).toLocaleString('pl-PL');
+          ? `${round(n * 100).toLocaleString(getLanguage())}%`
+          : round(n).toLocaleString(getLanguage());
       return {
         key,
         label:
@@ -1088,7 +1090,7 @@ export function toggleModuleLoadout(
   install: boolean,
 ): LoadoutChoice {
   const slot = moduleDefinitions.get(moduleId)?.slot;
-  if (!slot) throw new Error('Nieznany moduł.');
+  if (!slot) throw new Error(copy.unknownModule);
   return nextModuleLoadout(
     view,
     weaponId,

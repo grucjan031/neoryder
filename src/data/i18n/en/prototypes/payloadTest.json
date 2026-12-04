@@ -1,0 +1,16 @@
+{
+  "stops": [
+    {
+      "id": "gate",
+      "name": "Freight Gate"
+    },
+    {
+      "id": "junction",
+      "name": "East Junction"
+    },
+    {
+      "id": "viaduct",
+      "name": "Viaduct"
+    }
+  ]
+}

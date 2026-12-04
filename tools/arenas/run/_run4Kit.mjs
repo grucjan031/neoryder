@@ -131,13 +131,39 @@ export function ceilingSlab(
  */
 export function prop(k, model, x, z, y = 0, turn = 0, opts = {}) {
   const d = dims(model);
+  const yaw = turn * Q;
+  const size = vec(d.w, d.h, d.d);
+  const position = vec(x, y + d.h / 2, z);
+  const rotation = turn ? { rotation: vec(0, yaw, 0) } : {};
+  if (d.cx || d.cz || d.y0) {
+    // Model ścienny ma początek na tylnej ścianie. Collider opisuje jego obrócony środek.
+    const c = Math.cos(yaw);
+    const s = Math.sin(yaw);
+    deco(
+      k,
+      model,
+      x - d.cx * c - d.cz * s,
+      y - d.y0,
+      z + d.cx * s - d.cz * c,
+      yaw,
+    );
+    return k.arena.block({
+      size,
+      position,
+      material: 'metal',
+      visible: false,
+      walkable: false,
+      ...rotation,
+      ...opts,
+    });
+  }
   return k.arena.block({
     model,
-    size: vec(d.w, d.h, d.d),
-    position: vec(x, y + d.h / 2, z),
+    size,
+    position,
     material: 'metal',
     instance: true,
-    ...(turn ? { rotation: vec(0, turn * Q, 0) } : {}),
+    ...rotation,
     ...opts,
   });
 }
@@ -225,22 +251,27 @@ export function planterTree(k, x, y, z) {
 
 /**
  * Bramki optyczne kontroli dostępu VIP `off_security_turnstile` (`3.2 × 1.15 × 1.4 m`, `PASSAGE_FIXTURES`):
- * dekoracja + 2 boczne niewidoczne kolidery postumentów (`0.45 × 1.15 × 1.4 m` na ±1.35 m),
- * zostawiające pośrodku wolne przejście 2.25 m.
+ * Osobne kolidery podstaw i złożonych skrzydeł, mierzone w lokalnym układzie GLB.
  */
 export function securityTurnstile(k, placer, x, y, z, turn = 0) {
   const odd = Math.abs(turn) % 2 === 1;
-  deco(k, 'off_security_turnstile', x, y, z, turn * Q);
+  const yaw = turn * Q;
+  deco(k, 'off_security_turnstile', x, y, z, yaw);
   for (const side of [-1, 1]) {
-    const px = odd ? x : x + side * 1.35;
-    const pz = odd ? z + side * 1.35 : z;
-    const sx = odd ? 1.4 : 0.45;
-    const sz = odd ? 0.45 : 1.4;
-    placer.reserve(R(px - sx / 2, px + sx / 2, pz - sz / 2, pz + sz / 2), y);
-    box(k, px, y + 0.575, pz, sx, 1.15, sz, 'metal', {
-      visible: false,
-      walkable: false,
-    });
+    for (const [dx, dy, dz, w, h, d] of [
+      [side * 1.37, 0.575, 0, 0.46, 1.15, 1.4],
+      [side * 1.13, 0.64, -0.16, 0.06, 0.53, 0.77],
+    ]) {
+      const px = x + dx * Math.cos(yaw) + dz * Math.sin(yaw);
+      const pz = z - dx * Math.sin(yaw) + dz * Math.cos(yaw);
+      const sx = odd ? d : w;
+      const sz = odd ? w : d;
+      placer.reserve(R(px - sx / 2, px + sx / 2, pz - sz / 2, pz + sz / 2), y);
+      box(k, px, y + dy, pz, sx, h, sz, 'metal', {
+        visible: false,
+        walkable: false,
+      });
+    }
   }
 }
 
@@ -271,10 +302,18 @@ export function glassPartitionDoor(k, placer, x, y, z, turn = 0) {
 }
 
 /**
- * Wewnętrzna szklana ścianka działowa `off_glass_partition_wall` (`4.0 × 3.6 × 0.18 m`).
+ * Wewnętrzna szklana ścianka działowa. Skrajne przęsła kończą się przed prostopadłą ścianą.
  */
-export function glassPartitionWall(k, placer, x, y, z, turn = 0) {
-  return placer.prop('off_glass_partition_wall', x, z, y, turn);
+export function glassPartitionWall(k, placer, x, y, start, end) {
+  const z = (start + end) / 2;
+  const length = end - start;
+  if (length === 4) return placer.prop('off_glass_partition_wall', x, z, y, 1);
+  placer.reserve(R(x - 0.09, x + 0.09, start, end), y);
+  box(k, x, y + 1.8, z, 0.1, 3.6, length - 0.22, MAT_GLASS, {
+    walkable: false,
+  });
+  for (const edge of [start + 0.055, end - 0.055])
+    box(k, x, y + 1.8, edge, 0.18, 3.6, 0.11, 'trim', { walkable: false });
 }
 
 /** Odcinki [a, b] z wyciętymi przerwami `gaps` (lista [od, do]). */
@@ -370,15 +409,41 @@ export function glassFacade(
     axis === 'x' ? (outwardSign < 0 ? 0 : PI) : outwardSign < 0 ? Q : -Q;
   const gaps = openings.map(([a, b]) => [a, b]);
   for (const [s0, s1] of spans(start, end, gaps)) {
-    const len = s1 - s0;
-    const count = Math.floor(len / 4 + 1e-6);
-    for (let y = yBottom; y + 4.8 <= yTop + 1e-5; y += 4.8) {
+    // Odsunięte od prostopadłych modułów, których profile wystają do 0,20 m.
+    const inset = axis === 'z' ? 0.21 : 0;
+    for (let y = yBottom; yTop - y >= 4.779; y += 4.8) {
+      const scale = Math.min(1, (yTop - y) / 4.8);
+      const width = 4 * scale;
+      const count = Math.floor((s1 - s0 - 2 * inset + 1e-6) / width);
       for (let i = 0; i < count; i++) {
-        const c = s0 + i * 4 + 2;
+        const c = s0 + inset + (i + 0.5) * width;
         const x = axis === 'x' ? c : at;
         const z = axis === 'x' ? at : c;
-        deco(k, 'off_facade_mullion', x, y, z, yaw);
+        deco(
+          k,
+          'off_facade_mullion',
+          x,
+          y,
+          z,
+          yaw,
+          scale === 1 ? undefined : scale,
+        );
       }
+      if (!count) continue;
+      // Sąsiednie konwektory tworzą jeden ciągły cokół od pierwszej do ostatniej ramy.
+      const length = width * count;
+      const center = s0 + inset + length / 2;
+      box(
+        k,
+        (axis === 'x' ? center : at) + Math.sin(yaw) * 0.025 * scale,
+        y + 0.11 * scale,
+        (axis === 'x' ? at : center) + Math.cos(yaw) * 0.025 * scale,
+        axis === 'x' ? length : 0.35 * scale,
+        0.22 * scale,
+        axis === 'z' ? length : 0.35 * scale,
+        'metal',
+        { visible: false, walkable: false },
+      );
     }
   }
 }
@@ -487,7 +552,7 @@ export function closeLandingUnderside(k, rect, y, base) {
 /**
  * Reprezentacyjny bieg schodów w osi Z (`rotation.x`, nachylenie 25.64° <= 26.6°)
  * z bocznymi policzkami ze stali, listwami świetlnymi i poręczami z orzecha.
- * Poręcze są odsunięte na zewnątrz szerokości biegu i cofnięte o 0.45 m od progów.
+ * Szkło łączy poręcz z krawędzią biegu i balustradami spocznika.
  */
 export function stairFlightWithRails(
   k,
@@ -508,8 +573,8 @@ export function stairFlightWithRails(
   });
   if (base !== null)
     closeFlightUnderside(k, xCenter, width, yFrom, zFrom, yTo, zTo, base);
-  const z0 = Math.min(zFrom, zTo) + 0.45;
-  const z1 = Math.max(zFrom, zTo) - 0.45;
+  const z0 = Math.min(zFrom, zTo) + 0.06;
+  const z1 = Math.max(zFrom, zTo) - 0.06;
   const run = z1 - z0;
   if (run <= 0.5) return;
   const totalRun = Math.abs(zTo - zFrom);
@@ -520,29 +585,21 @@ export function stairFlightWithRails(
   const len = Math.hypot(run, rise);
   const midY = (yFrom + yTo) / 2;
   const midZ = (zFrom + zTo) / 2;
-  const ny = Math.cos(rx);
-  const nz = Math.sin(rx);
   for (const side of [-1, 1]) {
-    const x = xCenter + side * (width / 2 + 0.1);
-    box(k, x, midY + ny * 0.1, midZ + nz * 0.1, 0.14, 0.22, len, 'trim', {
+    const x = xCenter + side * (width / 2 - 0.07);
+    box(k, x, midY + 0.1, midZ, 0.14, 0.22, len, 'trim', {
       rotation: vec(rx, 0, 0),
       walkable: false,
     });
-    box(
-      k,
-      x - side * 0.02,
-      midY + ny * 0.23,
-      midZ + nz * 0.23,
-      0.16,
-      0.05,
-      len,
-      ledMat,
-      {
-        rotation: vec(rx, 0, 0),
-        walkable: false,
-      },
-    );
-    box(k, x, midY + ny * 0.94, midZ + nz * 0.94, 0.08, 0.08, len, 'wood', {
+    box(k, x, midY + 0.23, midZ, 0.08, 0.05, len, ledMat, {
+      rotation: vec(rx, 0, 0),
+      walkable: false,
+    });
+    box(k, x, midY + 0.59, midZ, 0.05, 0.8, len, MAT_GLASS, {
+      rotation: vec(rx, 0, 0),
+      walkable: false,
+    });
+    box(k, x, midY + 0.98, midZ, 0.08, 0.08, len, 'wood', {
       rotation: vec(rx, 0, 0),
       walkable: false,
     });

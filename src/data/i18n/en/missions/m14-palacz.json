@@ -1,0 +1,229 @@
+{
+  "hints": [
+    {
+      "id": "reflektory",
+      "text": "Searchlights sweep from the west. Use the containers as cover from the sniper on the walkway."
+    },
+    {
+      "id": "czyszczenie",
+      "text": "You have 20 seconds to retrieve the tablet."
+    }
+  ],
+  "title": "Stoker",
+  "summary": "Watch the pumping station and the junction under the gantry crane. Get the Orbis commander's orders.",
+  "objectives": [
+    {
+      "id": "przekaznik-a",
+      "label": "Send a signal at the gate"
+    },
+    {
+      "id": "czujnik",
+      "label": "Disarm the tracking sensor"
+    },
+    {
+      "id": "punkt-a",
+      "label": "Keep watch on the catwalk"
+    },
+    {
+      "id": "przekaznik-b",
+      "label": "Send a pulse at the junction"
+    },
+    {
+      "id": "dowodca",
+      "label": "Defeat the Orbis commander"
+    },
+    {
+      "id": "tablet",
+      "label": "Take the tablet"
+    },
+    {
+      "id": "zejscie",
+      "label": "Head down to Kamienna"
+    }
+  ],
+  "briefing": [
+    {
+      "text": "Brandt's folder cracked an hour ago. Twenty-four files, all signed with the same code name. “Stoker.”"
+    },
+    {
+      "text": "Nine years of reports from Niecka. Started two weeks after I pulled the first people out after the pumping station crackdown."
+    },
+    {
+      "text": "Our informant never gave them a list from the Hideout. Only reported Resonants who showed up on the grid out in the city, alone. Last report's dated the night the container fell on the ramp."
+    },
+    {
+      "text": "Besides me and Bajt, four people saw today's schedule on the mission board. Mira, Dr. Wolan, Nadia and Tomasz. I told each one we were moving someone we freed from Taras with a light escort. Gave each a different location."
+    },
+    {
+      "text": "I've got city cameras on the two sites by Bulwar and the port. I'll watch those. You take the other two, in Niecka and Huty."
+    },
+    {
+      "text": "I'm keeping who got which site to myself. Less guessing on comms. Harder for anyone to hear it in your voice."
+    },
+    {
+      "text": "If a cleanup crew from Korona shows up instead of a regular patrol, leave enough of the commander to search. Those crews carry tablets with their full deployment orders."
+    },
+    {
+      "text": "Take the side stairs. Quietly. Skip the goodbyes on the platform. Back at two with an answer."
+    }
+  ],
+  "debrief": [
+    {
+      "text": "What's going on, Szron? You haul us all out on the platform at three in the morning and nobody's brought any cargo back?"
+    },
+    {
+      "text": "There was no cargo. There was an Orbis strike team with Kurogane troops right under crane four."
+    },
+    {
+      "text": "From the commander's tablet. Word for word, the note Szron left you, Tomasz."
+    },
+    {
+      "text": "Tomasz... you built this station yourself."
+    },
+    {
+      "text": "That's right. Twelve years ago."
+    },
+    {
+      "text": "Nine years ago you went to Brandt. Every report's in the Foundry folder. First one right after the pumping station. Last one the night Courier stopped that container in Huty."
+    },
+    {
+      "text": "I never reported anyone from this station. Not one of the thirty of us."
+    },
+    {
+      "text": "Courier only joined us after that night! You sent a fucking squad after them!"
+    },
+    {
+      "text": "Didn't know who it was. Saw a stranger on the port camera and passed the lead to Brandt, like I did every few months. That was the deal. I kept loners with nobody looking out for them from stirring things up down here. They stayed out of the old tunnels below the flood line."
+    },
+    {
+      "text": "You bought us peace with strangers off the street. People who ended up on tables under that campus."
+    },
+    {
+      "text": "I'd never heard the words “tuning fork.” Thought they locked them in cells like they used to in Huty. But if you'd known sooner... If you'd seen how many of ours lived through those nine damn years because the patrols skipped Kamienna..."
+    },
+    {
+      "text": "Spare me the numbers. Nobody fucking asked you to make that deal."
+    },
+    {
+      "text": "Because I knew you'd never allow it. Somebody had to get their hands dirty so you could keep yours clean at the mission board."
+    },
+    {
+      "text": "At least now I know how you always knew the patrol routes under the overpass."
+    },
+    {
+      "text": "I'll stay till morning if you want. Or I can go now."
+    },
+    {
+      "text": "You're not walking out in the dark to tell them where we are. Lock yourself in the old duty room behind the bar. At dawn I'll open the side shaft past Niecka. Head west. Never come back to this address."
+    },
+    {
+      "text": "All right, Szron. I won't try the handle."
+    },
+    {
+      "text": "Better keep watch till morning, Szron. That commander never made it back from Huty. Korona already knows something's fucked."
+    }
+  ],
+  "radio": [
+    {
+      "lines": [
+        {
+          "text": "Channel's closed. Only Szron and I can listen on this frequency. Head for the old pumping station. That's site A."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Switch on the relay at the pump house gate, then get up on the catwalk. Give them thirty seconds to react."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "...Twenty seconds. Port camera's clear. So's the overpass in Bulwar. Your end?"
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "One scout drone on its usual route. Doesn't know the signal frequency. Keep heading east to Huty. Site B."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Checked the other two sites again. No movement. Even the regular patrols are staying clear. If someone sold the route, it's the junction under crane four."
+        },
+        {
+          "text": "Get your gear ready. Orbis Grid took over Kurogane intel after Brandt died. They'll send more than Foundry shield troops."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Shit, movement on every approach track! Three unmarked vans, all linked straight to the Korona grid!"
+        },
+        {
+          "text": "They're not looking for suspects. They're setting a roadblock for the exact time of our fake shipment. Stop them. Drop the commander before he wipes the tablet!"
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Got their channel. “Wrong fucking cargo. Just one. Take 'em down.” Guy out front has an encrypted terminal on his forearm."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Once he drops, you've got seconds before the memory wipe kicks in!"
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Got the dump! Give me a second on the header... Here's the order. “Intercept at one thirty, old junction under crane four, unescorted cargo.”"
+        },
+        {
+          "text": "...Read the second line back. Exactly."
+        },
+        {
+          "text": "“Old junction under crane four, unescorted cargo, window between one and two.”"
+        },
+        {
+          "text": "Only one person got those words in that order."
+        },
+        {
+          "text": "Szron... you sure you didn't mix up the notes?"
+        },
+        {
+          "text": "I don't mix things like that up. Get out, Courier. Straight back to Kamienna."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Leave the stragglers at the siding unless they're blocking the way down. Nobody gets to the station ahead of us before dawn."
+        }
+      ]
+    }
+  ],
+  "bonuses": [
+    {
+      "id": "rozbrojenie",
+      "label": "Sensor disarmed"
+    },
+    {
+      "id": "szybki-zrzut",
+      "label": "Tablet secured in 10 seconds"
+    }
+  ]
+}

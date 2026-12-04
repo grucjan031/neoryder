@@ -1,0 +1,207 @@
+{
+  "hints": [
+    {
+      "id": "naped",
+      "text": "Hacker drones land on the console. Take them out before the platform stops."
+    },
+    {
+      "id": "wiatr",
+      "text": "Gusts push you sideways in the air. Stay on the main beams."
+    }
+  ],
+  "title": "The Shaft",
+  "summary": "Ride the open Mast shafts up to the edge of Korona.",
+  "objectives": [
+    {
+      "id": "kod-1",
+      "label": "Enter the code for shaft 1"
+    },
+    {
+      "id": "jazda-1",
+      "label": "Reach the upper landing"
+    },
+    {
+      "id": "kod-2",
+      "label": "Enter the code for shaft 2"
+    },
+    {
+      "id": "jazda-2",
+      "label": "Reach the upper landing"
+    },
+    {
+      "id": "kratownica",
+      "label": "Cross the truss"
+    },
+    {
+      "id": "kod-3",
+      "label": "Enter the code for shaft 3"
+    },
+    {
+      "id": "jazda-3",
+      "label": "Reach the upper landing"
+    },
+    {
+      "id": "sluza",
+      "label": "Secure the Korona lock"
+    },
+    {
+      "id": "wejscie",
+      "label": "Enter Korona"
+    }
+  ],
+  "briefing": [
+    {
+      "text": "Shaft one starts at the east foundation in Huty. First code ends in three. Second one shifts every fifteen minutes. Uploaded both to your comm, Courier."
+    },
+    {
+      "text": "Codes open the gates, but the lifts still run on the old ballast schedules. I know them from running packages up the night shaft."
+    },
+    {
+      "text": "Walk us through it, Nadia."
+    },
+    {
+      "text": "First ride takes a minute. Thirty seconds in, it slows at the Bulwar lock. That's where the shift crew jumps on. On the second ride the Taras towers can't see you on the left. Snipers use the cables on the right."
+    },
+    {
+      "text": "If their hacker drones reach the lift console, you'll be stuck halfway up like a target on a range. Drop them before they tap the drive."
+    },
+    {
+      "text": "I'll go to the foundations in Huty. Stay at the foot of the shaft."
+    },
+    {
+      "text": "Ida, you'll be out in the open if a patrol comes down."
+    },
+    {
+      "text": "It's dark down in Huty. Nobody's looking there now. If they try to jam the platform or cut it loose from above, I'll feel the tension in the cables before your sensors do."
+    },
+    {
+      "text": "Can you stay in range straight up the shaft? That's a few hundred meters of lift."
+    },
+    {
+      "text": "Shaft's straight as a pipe. As long as you can see the light at the bottom."
+    },
+    {
+      "text": "All right. Courier, go up from the base to the edge of Korona and secure the service lock. Then it's just the summit and Wolan's dissonance. Get moving."
+    }
+  ],
+  "debrief": [
+    {
+      "text": "Dissonance module's ready. I've copied it to a rugged drive. Plug it straight into the Choir node console when Bajt opens the channel."
+    },
+    {
+      "text": "*(sitting on the edge of the dry platform, breathing hard, hands wrapped in wet bandages)* Lift's on the upper catches. It won't fall."
+    },
+    {
+      "text": "Thanks for what you did down there. Platform would've hit the foundations without you."
+    },
+    {
+      "text": "The shaft was straight. Just had to catch the steel before it picked up speed."
+    },
+    {
+      "text": "How much time do the clinics down there have left?"
+    },
+    {
+      "text": "Just under two hours. Once you reach Korona, Courier, Sarnecki will likely switch the whole system to internal defense. He'll put up a fight."
+    },
+    {
+      "text": "Break through the first line at the node. When you see the upload port, give me a signal. I'll run the dissonance remotely through your drive. I need a clean link for a good thirty seconds."
+    },
+    {
+      "text": "The lock in Korona's waiting for you. We finish this tonight."
+    }
+  ],
+  "radio": [
+    {
+      "lines": [
+        {
+          "text": "I'm at the lower landing. Just water and wind in the pipes down here. Code took. Lift's yours, Courier."
+        },
+        {
+          "text": "Watch the clock when you set off. One minute to ride before the Bulwar gate closes for its service cycle."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Thirty seconds. You're passing the old courier junction! Watch the left landing. That's where the inspectors used to jump aboard."
+        },
+        {
+          "text": "Orbis security knows the same damn shortcuts we do. Don't let them pin you against the open edge."
+        },
+        {
+          "text": "Two went off the left landing. Nobody's bringing them back up."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Wind's easily sixty klicks an hour up here. No long jumps into a gust. Stick to the main beams."
+        },
+        {
+          "text": "Red beams on the right are snipers in the Taras towers. Pick them off at range or duck behind the switchgear when the laser changes color. That's when they fire."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Shit, hacker drone on the drive box! Platform's slowing. Knock it off and reset the panel or you'll be stuck between floors!"
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Look out! Orbis just blew the clamps on the top pulley! Counterweight's dropping!"
+        },
+        {
+          "text": "Fuck, the mechanical brake isn't holding. Sensors just hit zero! Grab something!"
+        },
+        {
+          "text": "What the fuck is that light down there...?"
+        },
+        {
+          "text": "*(strained but steady)* Got the brake. Holding it from below."
+        },
+        {
+          "text": "Ida, one channel can't hold that weight! You'll lose it!"
+        },
+        {
+          "text": "I won't let go. Eyes up, Courier. Clear the way ahead. Lift's still moving, just slower."
+        },
+        {
+          "text": "Hear that? Don't waste her time, Courier. One more wave and you're at Korona."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "You're at the upper landing... I can feel the catches slotting in. Letting go."
+        },
+        {
+          "text": "Sensors are wild, but she's alive. Got her signal. Off the landing, behind a pillar."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Lock secured from the inside? Good. Side shaft's clear. Head back for Wolan's module. Then it's straight to the top."
+        }
+      ]
+    }
+  ],
+  "bonuses": [
+    {
+      "id": "konsola",
+      "label": "Protect both lift drives"
+    },
+    {
+      "id": "snajperzy",
+      "label": "Drop three snipers before the end of the truss"
+    }
+  ]
+}

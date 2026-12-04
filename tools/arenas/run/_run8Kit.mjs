@@ -44,15 +44,13 @@ export const ROOMS = {
   R7: R(22, 38, -22, -4), // Serwerownia Diagnostyczna i Kwantowa Kontrola Cewki (L0 NE)
   R8: R(6, 22, -36, -22), // Biuro Kierownika Naukowego Projektu „Helios” — Dr Haruto Mori (G1 N-E)
   // Segmenty Galerii Poziomu 1 (G1, y = +4.80 m, szer. 4.0 m)
-  G1_N: R(-18, 18, -22, -18),
-  G1_NW: R(-22, -18, -22, -18),
-  G1_NE: R(18, 22, -22, -18),
-  G1_W: R(-22, -18, -18, 6),
-  G1_E: R(18, 22, -18, 6),
+  G1_N: R(-17.8, 17.8, -22, -18),
+  G1_W: R(-21.8, -18, -18, 6),
+  G1_E: R(18, 21.8, -18, 6),
   G1_SW: R(-22, -16, 16, 22),
   G1_SE: R(16, 22, 16, 22),
   // Segmenty Galerii Poziomu 2 (G2, y = +9.60 m, szer. 3.2 m)
-  G2_N: R(-22, 22, -22, -18.8),
+  G2_N: R(-22, 22, -21.8, -18.8),
   G2_W: R(-22, -18.8, -18.8, 6),
   G2_E: R(18.8, 22, -18.8, 6),
 };
@@ -149,18 +147,14 @@ export function ceilingCoffers(k, rect, yBottom, material = MAT_CONCRETE) {
       material,
       opts,
     );
+  const crossBeamSpans = spans(
+    rect.minX + 0.4,
+    rect.maxX - 0.4,
+    xs.map((x) => [x - 0.13, x + 0.13]),
+  );
   for (const z of zs)
-    box(
-      k,
-      (rect.minX + rect.maxX) / 2,
-      y,
-      z,
-      w - 0.4,
-      depth,
-      0.26,
-      'metal',
-      opts,
-    );
+    for (const [from, to] of crossBeamSpans)
+      box(k, (from + to) / 2, y, z, to - from, depth, 0.26, 'metal', opts);
   for (const side of [-1, 1]) {
     box(
       k,
@@ -236,7 +230,12 @@ export function cofferedCeilingSlab(
     const stepZ = d >= 36 ? 12 : 8;
     for (let x = rect.minX + 4.5; x <= rect.maxX - 4.5; x += stepX) {
       for (let z = rect.minZ + 4.5; z <= rect.maxZ - 4.5; z += stepZ) {
-        deco(k, 'fus_ceiling_coffer_bay', x, yBottom - 0.65, z, 0);
+        deco(k, 'fus_ceiling_coffer_bay', x, yBottom - 0.36 - 0.65, z, 0);
+        for (const side of [-1, 1])
+          box(k, x + side * 2.6, yBottom - 0.18, z, 0.12, 0.36, 0.12, 'metal', {
+            ceiling: true,
+            walkable: false,
+          });
       }
     }
   }
@@ -265,20 +264,48 @@ export function deco(k, model, x, y, z, yaw = 0, scale) {
   return k.deco(model, x, y, z, yaw, scale);
 }
 
-/**
- * Przemysłowa oprawa LED wysokiego składowania `fus_highbay_light_strip` (`4.0 × 0.35 × 0.65 m`):
- * montowana 0.35 m poniżej spodu stropu `ceilingY` (`mat_light_panel`).
- */
-export function highbayLightStrip(k, x, ceilingY, z, yaw = 0) {
-  return deco(k, 'fus_highbay_light_strip', x, ceilingY - 0.35, z, yaw);
+/** Model wiszący na dwóch stalowych zawiesiach. */
+export function suspend(k, model, x, z, topY, supportY, yaw = 0, scale = 1) {
+  const { w, h, y0 } = dims(model);
+  if (supportY > topY)
+    for (const side of [-1, 1]) {
+      const offset = (side * w * scale) / 3;
+      box(
+        k,
+        x + Math.cos(yaw) * offset,
+        (topY + supportY) / 2,
+        z - Math.sin(yaw) * offset,
+        0.08,
+        supportY - topY,
+        0.08,
+        'trim',
+        { ceiling: true, walkable: false },
+      );
+    }
+  return deco(k, model, x, topY - (h + y0) * scale, z, yaw, scale);
 }
 
 /**
  * Podwieszane koryto kablowe `fus_overhead_cable_tray` (`6.0 × 0.85 × 1.20 m`):
  * montowane 0.85 m poniżej spodu konstrukcji `supportBottomY`.
  */
-export function overheadCableTray(k, x, supportBottomY, z, yaw = 0) {
-  return deco(k, 'fus_overhead_cable_tray', x, supportBottomY - 0.85, z, yaw);
+export function overheadCableTray(
+  k,
+  x,
+  supportBottomY,
+  z,
+  yaw = 0,
+  clearance = 0.37,
+) {
+  return suspend(
+    k,
+    'fus_overhead_cable_tray',
+    x,
+    z,
+    supportBottomY - clearance,
+    supportBottomY,
+    yaw,
+  );
 }
 
 /**
@@ -291,80 +318,130 @@ export function ceilingCovePanel(k, x, ceilingY, z, w, d) {
   });
 }
 
-/**
- * Pancerny portal grodziowy elektrowni `fus_blast_door_frame` (`4.0 × 3.8 × 0.36 m`):
- * dekoracja + 2 boczne niewidoczne kolidery ościeży (`0.45 × 3.8 × 0.36 m` na ±1.775 m)
- * oraz nadproże (`4.0 × 0.4 × 0.36 m` na y + 3.60 m). Wolne światło przejścia: 3.10 × 3.40 m.
- */
+function portalCollider(k, placer, x, y, z, turn, dx, dy, dz, w, h, d) {
+  const cos = Math.round(Math.cos(turn * Q));
+  const sin = Math.round(Math.sin(turn * Q));
+  const px = x + cos * dx + sin * dz;
+  const pz = z + cos * dz - sin * dx;
+  const sx = cos ? w : d;
+  const sz = cos ? d : w;
+  if (dy - h / 2 < 0.1)
+    placer.reserve(R(px - sx / 2, px + sx / 2, pz - sz / 2, pz + sz / 2), y);
+  box(k, px, y + dy, pz, sx, h, sz, 'metal', {
+    visible: false,
+    walkable: false,
+  });
+}
+
+/** Ościeżnice, wsunięte skrzydła i nadproże odpowiadają osobnym częściom GLB. */
 export function blastDoorFrame(k, placer, x, y, z, turn = 0) {
-  const odd = Math.abs(turn) % 2 === 1;
   deco(k, 'fus_blast_door_frame', x, y, z, turn * Q);
   for (const side of [-1, 1]) {
-    const px = odd ? x : x + side * 1.775;
-    const pz = odd ? z + side * 1.775 : z;
-    const sx = odd ? 0.36 : 0.45;
-    const sz = odd ? 0.45 : 0.36;
-    placer.reserve(R(px - sx / 2, px + sx / 2, pz - sz / 2, pz + sz / 2), y);
-    box(k, px, y + 1.9, pz, sx, 3.8, sz, 'metal', {
-      visible: false,
-      walkable: false,
-    });
+    portalCollider(
+      k,
+      placer,
+      x,
+      y,
+      z,
+      turn,
+      side * 1.79,
+      1.9,
+      0,
+      0.42,
+      3.8,
+      0.36,
+    );
+    portalCollider(
+      k,
+      placer,
+      x,
+      y,
+      z,
+      turn,
+      side * 1.65,
+      1.65,
+      0.075,
+      0.16,
+      3.3,
+      0.16,
+    );
   }
-  box(k, x, y + 3.6, z, odd ? 0.36 : 4.0, 0.4, odd ? 4.0 : 0.36, 'metal', {
-    visible: false,
-    walkable: false,
-  });
+  portalCollider(k, placer, x, y, z, turn, 0, 3.55, 0, 3.2, 0.5, 0.36);
 }
 
-/**
- * Komora natrysku dekontaminacyjnego i bramka dozymetryczna `fus_decon_shower_arch` (`3.4 × 2.8 × 1.6 m`):
- * dekoracja + 2 boczne niewidoczne kolidery ścianek (`0.45 × 2.8 × 1.6 m` na ±1.475 m)
- * oraz górny łuk (`3.4 × 0.35 × 1.6 m` na y + 2.625 m). Wolne przejście w środku: 2.50 × 2.45 m.
- */
-export function deconShowerArch(k, placer, x, y, z, turn = 0) {
-  const odd = Math.abs(turn) % 2 === 1;
-  deco(k, 'fus_decon_shower_arch', x, y, z, turn * Q);
+/** Otwarty natrysk z dwoma stalowymi ramami i cienkimi szklanymi bokami. */
+export function deconShowerArch(k, placer, x, y, z) {
+  deco(k, 'fus_decon_shower_arch', x, y, z);
   for (const side of [-1, 1]) {
-    const px = odd ? x : x + side * 1.475;
-    const pz = odd ? z + side * 1.475 : z;
-    const sx = odd ? 1.6 : 0.45;
-    const sz = odd ? 0.45 : 1.6;
-    placer.reserve(R(px - sx / 2, px + sx / 2, pz - sz / 2, pz + sz / 2), y);
-    box(k, px, y + 1.4, pz, sx, 2.8, sz, 'metal', {
-      visible: false,
-      walkable: false,
-    });
+    for (const end of [-1, 1])
+      portalCollider(
+        k,
+        placer,
+        x,
+        y,
+        z,
+        0,
+        side * 1.47,
+        1.4,
+        end * 0.72,
+        0.45,
+        2.8,
+        0.16,
+      );
+    portalCollider(
+      k,
+      placer,
+      x,
+      y,
+      z,
+      0,
+      side * 1.47,
+      1.35,
+      0,
+      0.06,
+      2.5,
+      1.35,
+    );
   }
-  box(k, x, y + 2.625, z, odd ? 1.6 : 3.4, 0.35, odd ? 3.4 : 1.6, 'metal', {
-    visible: false,
-    walkable: false,
-  });
+  for (const end of [-1, 1])
+    portalCollider(
+      k,
+      placer,
+      x,
+      y,
+      z,
+      0,
+      0,
+      2.68,
+      end * 0.72,
+      2.55,
+      0.24,
+      0.16,
+    );
 }
 
-/**
- * Wysoki łuk rurociągu ciekłego helu `fus_coolant_pipe_arch` (`1.6 × 4.4 × 4.8 m`):
- * dekoracja + 2 boczne kolidery kolumn (`1.6 × 3.4 × 0.7 m` na ±2.05 m wzdłuż rozpiętości 4.8 m)
- * oraz górny łącznik (`1.6 × 1.0 × 4.8 m` na y = 3.4..4.4 m).
- * Prześwit pod łukiem: 3.40 m szerokości × 3.40 m wysokości (>= 2.20 m!).
- */
+/** Rura chłodziwa na dwóch stopach. Przekrój kolumn jest węższy od ich stóp. */
 export function coolantPipeArch(k, placer, x, y, z, turn = 0) {
-  const odd = Math.abs(turn) % 2 === 1;
   deco(k, 'fus_coolant_pipe_arch', x, y, z, turn * Q);
   for (const side of [-1, 1]) {
-    const px = odd ? x + side * 2.05 : x;
-    const pz = odd ? z : z + side * 2.05;
-    const sx = odd ? 0.7 : 1.6;
-    const sz = odd ? 1.6 : 0.7;
-    placer.reserve(R(px - sx / 2, px + sx / 2, pz - sz / 2, pz + sz / 2), y);
-    box(k, px, y + 1.7, pz, sx, 3.4, sz, 'metal', {
-      visible: false,
-      walkable: false,
-    });
+    portalCollider(k, placer, x, y, z, turn, 0, 0.08, side * 2, 1.6, 0.16, 0.8);
+    portalCollider(k, placer, x, y, z, turn, 0, 1.89, side * 2, 0.8, 3.46, 0.8);
+    portalCollider(
+      k,
+      placer,
+      x,
+      y,
+      z,
+      turn,
+      0,
+      3.83,
+      side * 1.78,
+      0.72,
+      0.72,
+      1.12,
+    );
   }
-  box(k, x, y + 3.9, z, odd ? 4.8 : 1.6, 1.0, odd ? 1.6 : 4.8, 'metal', {
-    visible: false,
-    walkable: false,
-  });
+  portalCollider(k, placer, x, y, z, turn, 0, 4.05, 0, 0.72, 0.72, 3);
 }
 
 /**
@@ -525,12 +602,13 @@ export function rampFlightWithRails(
     axis === 'z'
       ? vec(centerOrtho, yTo, alongTo)
       : vec(alongTo, yTo, centerOrtho);
-  k.p.ramp({
+  const ramp = k.p.ramp({
     from,
     to,
     width,
     material: 'tread_plate',
   });
+  if (!closed) for (const block of ramp.blocks) block.underpass = true;
   if (closed) {
     // Zabudowany spód: klin zagłębiony pod posadzkę, bez pustki pod biegiem.
     const run0 = Math.hypot(to.x - from.x, to.z - from.z);
@@ -544,8 +622,8 @@ export function rampFlightWithRails(
     });
     for (const block of support.blocks) block.walkable = false;
   }
-  const a0 = Math.min(alongFrom, alongTo) + 0.45;
-  const a1 = Math.max(alongFrom, alongTo) - 0.45;
+  const a0 = Math.min(alongFrom, alongTo);
+  const a1 = Math.max(alongFrom, alongTo);
   const run = a1 - a0;
   if (run <= 0.5) return;
   const totalRun = Math.abs(alongTo - alongFrom);
@@ -560,7 +638,7 @@ export function rampFlightWithRails(
     const ny = Math.cos(rx);
     const nz = Math.sin(rx);
     for (const side of railSides) {
-      const x = centerOrtho + side * (width / 2 + 0.1);
+      const x = centerOrtho + side * (width / 2 - 0.06);
       box(k, x, midY + ny * 0.1, midAlong + nz * 0.1, 0.14, 0.22, len, 'trim', {
         rotation: vec(rx, 0, 0),
         walkable: false,
@@ -582,6 +660,17 @@ export function rampFlightWithRails(
       box(
         k,
         x,
+        midY + ny * 0.57,
+        midAlong + nz * 0.57,
+        0.06,
+        0.68,
+        len,
+        MAT_GLASS,
+        { rotation: vec(rx, 0, 0), walkable: false },
+      );
+      box(
+        k,
+        x,
         midY + ny * 0.94,
         midAlong + nz * 0.94,
         0.08,
@@ -599,11 +688,22 @@ export function rampFlightWithRails(
     const ny = Math.cos(angle);
     const nx = -dir * Math.sin(angle);
     for (const side of railSides) {
-      const z = centerOrtho + side * (width / 2 + 0.1);
+      const z = centerOrtho + side * (width / 2 - 0.06);
       box(k, midAlong + nx * 0.1, midY + ny * 0.1, z, len, 0.22, 0.14, 'trim', {
         rotation: vec(0, 0, rz),
         walkable: false,
       });
+      box(
+        k,
+        midAlong + nx * 0.57,
+        midY + ny * 0.57,
+        z,
+        len,
+        0.68,
+        0.06,
+        MAT_GLASS,
+        { rotation: vec(0, 0, rz), walkable: false },
+      );
       box(
         k,
         midAlong + nx * 0.22,

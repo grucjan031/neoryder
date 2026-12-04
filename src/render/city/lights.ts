@@ -38,6 +38,8 @@ export interface LightPriority {
   keepBonus: number;
   /** Indeksy aktualnie przydzielone do puli. */
   keep?: ReadonlySet<number>;
+  /** Dodatkowy margines frustum dla źródeł już przydzielonych. */
+  keepFrustumM?: number;
 }
 
 // Tylko instancje poziomu objęte aktywnym zaciemnieniem mają sterowanie klatkowe.
@@ -86,14 +88,15 @@ export function selectCityLights(
   let count = 0;
   for (let index = 0; index < defs.length; index++) {
     const def = defs[index]!;
+    const kept = priority?.keep?.has(index) ?? false;
     scratchSphere.center.copy(def.position);
-    scratchSphere.radius = def.range;
+    scratchSphere.radius = def.range + (kept ? (priority?.keepFrustumM ?? 0) : 0);
     if (!scratchFrustum.intersectsSphere(scratchSphere)) continue;
     const distance = lightScore(
       scratchOrigin.distanceToSquared(def.position),
       def,
       priority,
-      priority?.keep?.has(index) ?? false,
+      kept,
     );
     let entry = candidatePool[count];
     if (!entry) {
@@ -216,6 +219,7 @@ export class CityLights {
       if (index !== null) assigned.add(index);
     this.priority.importance = tuning.city.lightImportance;
     this.priority.keepBonus = tuning.city.lightKeepBonus;
+    this.priority.keepFrustumM = tuning.city.lightKeepFrustumM;
     const selected = selectCityLights(
       this.defs,
       camera,

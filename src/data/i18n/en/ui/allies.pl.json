@@ -1,0 +1,29 @@
+{
+  "title": "Squad",
+  "orders": {
+    "follow": "follow me",
+    "hold": "hold position",
+    "focus": "focus fire",
+    "move": "move there",
+    "cover": "cover me"
+  },
+  "hints": {
+    "follow": "Follow me",
+    "hold": "Hold position",
+    "focus": "Focus fire",
+    "move": "Move here",
+    "cover": "Cover me"
+  },
+  "states": {
+    "follow": "Following you",
+    "hold": "Holding position",
+    "engage": "In combat",
+    "takeCover": "In cover",
+    "reposition": "Moving",
+    "downed": "Down",
+    "reviving": "Getting up",
+    "evacuated": "Returns at checkpoint"
+  },
+  "revive": "Hold {key} to revive {name}",
+  "hp": "Health"
+}

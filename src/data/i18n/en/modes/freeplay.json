@@ -1,0 +1,18 @@
+{
+  "variety": {
+    "event": {
+      "label": "Assault Swarm"
+    }
+  },
+  "events": [
+    {
+      "label": "Swarm"
+    },
+    {
+      "label": "Sniper Nest"
+    },
+    {
+      "label": "Elite Squad"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "causeLabel": "Cause",
+  "tipLabel": "Tip",
+  "causes": {
+    "unknown": {
+      "label": "Unknown last hit",
+      "tips": ["Keep moving and use cover when health is low."]
+    },
+    "chimera": {
+      "label": "Chimera",
+      "tips": ["Dodge its claws. Strike back when it stops to look around."]
+    },
+    "assaulter": {
+      "label": "Assault trooper",
+      "tips": ["Dodge out of melee range, then counter with your blade."]
+    },
+    "gunner": {
+      "label": "Gunner",
+      "tips": ["Break line of sight or deflect shots with your blade."]
+    },
+    "drone": {
+      "label": "Drone",
+      "tips": ["Look above the fight. Shoot the drone or use Grip."]
+    },
+    "executor": {
+      "label": "Enforcer",
+      "tips": [
+        "An amber warning means the strike breaks through your guard. Dodge."
+      ]
+    },
+    "shielder": {
+      "label": "Shield bearer",
+      "tips": ["Charge a heavy strike to break the shield."]
+    },
+    "sniper": {
+      "label": "Sniper",
+      "tips": ["Take cover when you see the aiming beam."]
+    },
+    "turret": {
+      "label": "Turret",
+      "tips": ["Break line of sight and attack from cover."]
+    },
+    "medic": {
+      "label": "Helixa medic",
+      "tips": [
+        "The mist burns and slows you. Sidestep the cloud and close in. The medic flees from melee."
+      ]
+    },
+    "hacker": {
+      "label": "Hacker",
+      "tips": [
+        "Jamming prevents you from casting powers. Break line of sight and use a gun or blade."
+      ]
+    },
+    "boss": {
+      "label": "Kurogane Arms Security Director",
+      "tips": ["Dodge telegraphed strikes. Attack when the phase shield drops."]
+    },
+    "burning": {
+      "label": "Burning",
+      "tips": [
+        "Fire keeps dealing damage after a hit. Look for healing when health is low."
+      ]
+    },
+    "overload": {
+      "label": "Overload discharge",
+      "tips": ["Move away from overloaded targets before they discharge."]
+    },
+    "electricHazard": {
+      "label": "Electrical hazard",
+      "tips": ["Leave the electrified zone before continuing the fight."]
+    },
+    "laserHazard": {
+      "label": "Laser hazard",
+      "tips": ["Watch the laser cycle. Cross when the beam goes dark."]
+    },
+    "explosion": {
+      "label": "Blast hazard",
+      "tips": [
+        "Keep your distance from explosive objects, even when shooting them."
+      ]
+    },
+    "hazard": {
+      "label": "Environmental hazard",
+      "tips": ["Leave the danger zone before rejoining the fight."]
+    },
+    "timeout": {
+      "label": "Time expired",
+      "tips": [
+        "Go straight to the active objective. Fight only when enemies block progress."
+      ]
+    },
+    "objectiveLost": {
+      "label": "Objective lost",
+      "tips": [
+        "Watch the objective on your HUD. Retake the zone before chasing enemies."
+      ]
+    }
+  }
+}

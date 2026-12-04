@@ -1,0 +1,223 @@
+{
+  "hints": [
+    {
+      "id": "naprawa",
+      "text": "Hold [E] to repair the node."
+    }
+  ],
+  "title": "The Transmitter",
+  "summary": "Put Iskra's evidence on the screens in Bulwar. Three mast nodes on the old market roof keep the band open.",
+  "objectives": [
+    {
+      "id": "bufor",
+      "label": "Bypass the ad buffer"
+    },
+    {
+      "id": "transmisja",
+      "label": "Start the transmitter",
+      "nodes": [
+        {
+          "id": "polnocny",
+          "label": "North"
+        },
+        {
+          "id": "wschodni",
+          "label": "East"
+        },
+        {
+          "id": "zachodni",
+          "label": "West"
+        }
+      ]
+    },
+    {
+      "id": "zejscie-kanal",
+      "label": "Climb down to the drain"
+    }
+  ],
+  "bonuses": [
+    {
+      "id": "obejscie",
+      "label": "Bypass the buffer"
+    },
+    {
+      "id": "stabilnosc",
+      "label": "Keep two nodes online"
+    }
+  ],
+  "briefing": [
+    {
+      "text": "We've sat on Brandt's lists and the quarantine footage for a week. If they're going to change anything, Bulwar needs to see them before the clinics change shifts."
+    },
+    {
+      "text": "Mast over the old market's been dead three years. Still wired to the same panels as half the billboards in the district."
+    },
+    {
+      "text": "Rigged a bypass at the main box yesterday before sunrise. Link three nodes on the roof and keep the band open just under four minutes."
+    }
+  ],
+  "debrief": [
+    {
+      "text": "They kept one frame of ours. The one with the cyan blade flashing on the roof. Cut the rest so by tomorrow half of Bulwar will report a neoryder on silhouette alone."
+    },
+    {
+      "text": "What a fucking waste. Risked a channel and a life for thirty minutes of free Orbis advertising."
+    },
+    {
+      "text": "It wasn't thirty minutes. They had that package ready. All they needed was a plausible suspect from the street. We gave them a face nobody could see."
+    },
+    {
+      "text": "Enough. You all heard it. We can't beat them on screens they own."
+    },
+    {
+      "text": "Now what? Pretend nothing happened?"
+    },
+    {
+      "text": "No. We're done writing leaflets. Next target's under the Taras campus. As long as the Calibration Plant runs, they'll keep making Chords whatever people think down here."
+    }
+  ],
+  "radio": [
+    {
+      "lines": [
+        {
+          "text": "Checked the stairs on the noodle stall side. Roof hatch seal's broken. Since the riots the Helixa patrols stick to the ground floor."
+        },
+        {
+          "text": "How many minutes up there?"
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Back area's clear. Wind's coming off the river up top. Stay low by the vents."
+        },
+        {
+          "text": "Reading you clear. Link bridge ahead. Remember, Orbis mounts its own motion sensors there for the ads."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "See that box under the purple neon? Dump the buffer and the automation at Central will need a good ten seconds to restart."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Orbis won't take a breach like this quietly. Expect drones and people on the ledges before the timer's halfway down."
+        },
+        {
+          "text": "Three megabits of plain text, quarantine scans and the port manifests. No Iskra marks. Nothing leading back to Niecka."
+        },
+        {
+          "text": "Double-check for headers from Kamienna?"
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Wasn't hired yesterday, Mira."
+        },
+        {
+          "text": "If this goes out on the open band, Helixa will close the clinics for a day or two hours, then rename the programs."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Nobody asked for a forecast, Dr. Wolan. Gear up, Courier. Nadia takes you to the roof access, then Bajt has the channel."
+        },
+        {
+          "text": "Past the green sign behind the stalls, take the narrow stairs on the left. Call when you see rain."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "There. Old truss in the middle, three nodes around the edges. Hook up the main console. Stay near the walkways."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "If a node drops and goes red, jump to its box and bring it back. Don't wait for it to burn out the others."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "We're live. Screens over the market just flickered. People down there are looking up."
+        },
+        {
+          "text": "Twenty quiet seconds before the raid. Watch the roofline."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Damn, they've spotted the tap! Two hacker drones heading straight for the west node. Drop them first or they'll cut the feed midstream."
+        },
+        {
+          "text": "Snipers to your right on the next ledge too. Don't hang around by the boxes."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Seventy percent! Foundry list's through, along with the footage from the sealed block."
+        },
+        {
+          "text": "One more minute, Courier. Drop team coming through the upper lock. Bastards are heading straight for the middle of the roof."
+        },
+        {
+          "text": "I've got bandwidth maxed out. Don't let them drop all three nodes at once!"
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Hundred percent! Closed the loop and fried the mast terminal so they can't trace us back."
+        },
+        {
+          "text": "Good work. Off the roof, down toward the lower arcade. Move before they seal the stairwells from below."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Courier... at the screen in the square yet? Look up."
+        },
+        {
+          "text": "What? Feed went out clean our end. Twelve nodes confirmed."
+        },
+        {
+          "text": "Look. That's not our tape. They've cut it into a raid on a clinic. Spliced burning containers from Huty into the street footage."
+        },
+        {
+          "text": "Half an hour, fuck... It takes that long just to copy the raw file. They've even got a voice-over!"
+        },
+        {
+          "text": "Leave the screen. Little terminal by the gate down. Just lit up on a clear channel."
+        },
+        {
+          "text": "That's no bot... System signature from Korona. Wiktor Sarnecki. “Thank you for the footage.”"
+        },
+        {
+          "text": "Back to the drain, Courier. We're done here."
+        }
+      ]
+    }
+  ]
+}

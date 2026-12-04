@@ -29,7 +29,7 @@ export default function generate() {
   furnish(k, p);
   dress(k);
   for (const [x, z, y = 0] of [
-    [7, 32],
+    [-8.1, 23.3],
     [-26, 12],
     [-14, 27],
     [12, 12],
@@ -45,7 +45,7 @@ export default function generate() {
     [-21, -35],
     [23, -35],
     [20, -27],
-    [-8.5, 1, 4.8],
+    [-8.5, -8, 4.8],
     [0, -21, 4.8],
   ]) {
     if (!p.free(x, z, y, 0.62)) throw Error('Zajęty spawn ' + [x, z, y]);

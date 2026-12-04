@@ -376,28 +376,28 @@ Medal zależy od czasu z pełną precyzją. HUD pokazuje dziesiąte części sek
 
 ### Progi w sekundach
 
-Model sumuje ruch, obowiązkowe timery i najszybsze czyszczenie blokujących spotkań spośród Ostrza, Mocy i Strzelca. Czas ruchu mnożymy przez 1,15: kontrola M12 pokazała, że automat biegł o 30% wolniej od modelu, a sprawny gracz traci na zakrętach mniej. Złoto wynosi 110% modelu. Srebro i brąz wynoszą 135% i 180% niezaokrąglonego złota. Każdy próg zaokrąglamy w górę do 5 s.
+Podstawą jest mniejszy z dwóch czasów: modelu i ukończonej próby bota r24 na Normalnym bez assist. Przy porażce decyduje model. Złoto wynosi 110% podstawy, co najmniej sumę obowiązkowych timerów. Srebro i brąz wynoszą 135% i 180% niezaokrąglonego złota. Każdy próg zaokrąglamy w górę do 5 s. Jeśli brąz po zaokrągleniu jest krótszy niż ukończona próba normalna, podnosimy go do 110% czasu bota, również w górę do 5 s.
 
 | Misja                  | Złoto | Srebro | Brąz | Trasa / timery / walka (s) |
 | ---------------------- | ----: | -----: | ---: | -------------------------- |
-| m01-maszty             |   140 |    190 |  250 | 37.1 / 27.5 / 60.5         |
+| m01-maszty             |   115 |    155 |  205 | 31.7 / 27.5 / 60.5         |
 | m02-punkt-kontrolny    |    60 |     80 |  105 | 26.0 / 8.0 / 17.4          |
 | m03-list-przewozowy    |   165 |    225 |  295 | 29.1 / 94.0 / 25.7         |
-| m04-ladunek-klasy-k    |    95 |    130 |  175 | 2.1 / 77.1 / 7.1           |
+| m04-ladunek-klasy-k    |   120 |    160 |  540 | 2.1 / 77.1 / 26.7          |
 | m05-adiutant           |    55 |     70 |   95 | 29.3 / 2.0 / 15.0          |
 | m06-odlewnia           |    95 |    125 |  165 | 27.4 / 5.0 / 50.2          |
-| m07-nocny-dyzur        |    80 |    110 |  145 | 38.7 / 13.5 / 19.3         |
-| m08-kwarantanna        |   105 |    145 |  190 | 28.5 / 35.0 / 30.9         |
-| m09-brat               |   130 |    175 |  235 | 27.8 / 63.5 / 24.9         |
-| m10-archiwum           |   100 |    130 |  175 | 28.6 / 45.0 / 13.2         |
+| m07-nocny-dyzur        |    80 |    110 |  235 | 38.7 / 13.5 / 19.3         |
+| m08-kwarantanna        |    95 |    130 |  170 | 27.8 / 35.0 / 30.9         |
+| m09-brat               |   130 |    175 |  310 | 26.9 / 63.5 / 24.9         |
+| m10-archiwum           |    90 |    125 |  165 | 24.5 / 45.0 / 13.2         |
 | m11-nadajnik           |   265 |    355 |  475 | 23.4 / 214.0 / 0.0         |
-| m12-sluza              |    50 |     70 |   90 | 34.9 / 10.0 / 0.0          |
-| m13-kamerton           |   120 |    160 |  210 | 24.3 / 56.5 / 25.2         |
+| m12-sluza              |    50 |     70 |   90 | 35.0 / 10.0 / 0.0          |
+| m13-kamerton           |   120 |    160 |  275 | 24.3 / 56.5 / 25.2         |
 | m14-palacz             |    90 |    120 |  160 | 26.3 / 34.0 / 20.1         |
 | m15-kamienna           |   235 |    315 |  420 | 16.5 / 187.0 / 7.2         |
-| m16-sala-monitorow     |    85 |    115 |  155 | 0.8 / 75.6 / 0.0           |
+| m16-sala-monitorow     |    65 |     85 |  115 | 27.6 / 28.0 / 0.0          |
 | m17-przerwa-w-dostawie |    65 |     85 |  115 | 41.3 / 8.5 / 6.3           |
-| m18-strojenie          |    50 |     70 |   90 | 23.5 / 9.5 / 11.0          |
+| m18-strojenie          |    45 |     60 |   80 | 28.2 / 1.0 / 11.0          |
 | m19-pion               |   235 |    315 |  420 | 198.8 / 7.0 / 5.0          |
 | m20-cisza              |    70 |     95 |  125 | 11.3 / 29.5 / 20.7         |
 

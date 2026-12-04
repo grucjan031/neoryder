@@ -1,0 +1,2100 @@
+{
+  "talkPrompt": "Talk",
+  "campaignGuests": [
+    {
+      "text": {
+        "name": "K-112",
+        "role": "Patient",
+        "lines": ["[Steady breathing under the blanket.]"]
+      }
+    },
+    {
+      "text": {
+        "name": "Ida",
+        "role": "Resonant",
+        "lines": [
+          "By the fire I can hear the wood crackle. There was someone in the next room too. I wish I could remember his voice."
+        ]
+      }
+    },
+    {
+      "text": {
+        "name": "Tymon",
+        "role": "Mira's brother",
+        "lines": ["Mira? You can stay on that side. Just talk a little longer."]
+      }
+    },
+    {
+      "text": {
+        "name": "Patient from Taras",
+        "role": "Freed from a pod",
+        "lines": [
+          "They told me to bend my fingers. I can hold a cup on my own now."
+        ]
+      }
+    },
+    {
+      "text": {
+        "name": "Ida",
+        "role": "Resonant",
+        "lines": ["The lift's on the upper locking pins. It'll hold."],
+        "campaignLines": [
+          {
+            "lines": [
+              "Straight shaft. Just had to catch the steel before it picked up speed."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text": {
+        "name": "Tymon",
+        "role": "Mira's brother",
+        "lines": [
+          "My hands aren't shaking from the cold. I keep thinking about those people in the clinics when the lights go out for good."
+        ],
+        "campaignLines": [
+          {
+            "lines": ["How long have we got left at the clinics down below?"]
+          },
+          {
+            "lines": [
+              "The shaft changeover codes and the level one override are in my implant's working memory. Get them on paper, Bajt, before it drifts or dies."
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "npcs": [
+    {
+      "id": "mira",
+      "name": "Mira",
+      "role": "Mechanic",
+      "lines": [
+        "Hands off the welder unless you're done with those eyebrows. Got Data? You can unlock new toys and powers at my bench.",
+        "You've only got so many gear slots. Before you head out, pick what'll actually keep you alive in Kurogane territory.",
+        "Kurogane Arms makes thick armor. Their gun cooling's a joke. Watch your own heat or you'll be holding hot scrap.",
+        "The plasma blade's holding calibration. I tuned it myself. Scratch it on a shield and you can polish it yourself too.",
+        "This station's falling apart faster than a cheap Helixa implant. My workshop'll outlive us all.",
+        "I set up shop in the middle car. At least the steel sides keep the damp off the electronics.",
+        "Keep your boots off the roof while I'm calibrating the emitter. Every footstep shows up in the beam."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "Saw you on the range. Your blade holds a steady arc. Come by the bench and pick out your gear before you hit the streets.",
+          "Half the station's talking about the new face on the platform. You can impress them later. Come check your kit before your first run."
+        ],
+        "victory": [
+          "Back in one piece. Even got some paint left on your armor. Got any Data? We can unlock something heavier at the bench.",
+          "Kurogane's probably still counting busted drones and here you are without a scratch. Nice work, Courier. Let's see that blade.",
+          "Word is you cleared the sector faster than Iga patches fuses. Bring the haul over. We'll tune up the rest of your toys."
+        ],
+        "death": [
+          "They'd barely carried you out of the tunnel before I had to hammer your emitter housing straight. Quit testing their armor with your skull.",
+          "Good to see you up. Your kit came back looking like Niecka scrap. I've tightened the contacts. The rest takes practice.",
+          "Patrol pulled you out just in time. Your grip was scorched black. Take a breath and check your modules before you head back."
+        ],
+        "afterMission": {
+          "m01-maszty": [
+            "Three charges, three bangs, no detonators left. Tell Bajt those market watches work.",
+            "Nothing left of the masts but poles and smoke. Sit. I'll check your blade before it gets too used to the rain."
+          ],
+          "m03-list-przewozowy": [
+            "Shield troops and drones in the same port. New Kurogane toys. Bring me the bits. I want to know what those shields are made of.",
+            "One console, ninety seconds and the whole port on your back. Nice work. Gear on the bench. I'll check the coils."
+          ],
+          "m06-odlewnia": [
+            "Powered armor, a shield, an overhead strike. Two months' work for a whole crew, gone in one night. Hand me the emitter. It's earned a service.",
+            "Szron's been at the board since we got back. Leave him be. A cup of tea will do more than words."
+          ],
+          "z03-karta-tymona": [
+            "His signature's by his name. Right side of the page this time."
+          ]
+        }
+      },
+      "campaignLines": [
+        {
+          "lines": [
+            "Thanks for that. Without you the platform would've hit the foundation."
+          ]
+        },
+        {
+          "lines": ["Sip it. Your hands'll stop shaking in ten minutes."]
+        },
+        {
+          "lines": [
+            "Check the blade's power supply. On Bulwar we bring our own light."
+          ]
+        },
+        {
+          "lines": [
+            "Since the Foundry, Szron spends hours staring at the departures board. Doesn't even stop by the workshop."
+          ]
+        },
+        {
+          "lines": [
+            "I've got his padlock. I'd rather have the key and hear him griping about the lock from the other side."
+          ]
+        },
+        {
+          "lines": [
+            "Tymon hasn't said a word since yesterday. Can't decide whether he's mad we took his implant or glad he's back in one piece.",
+            "Don't get used to it."
+          ]
+        },
+        {
+          "lines": [
+            "See that last letter? He's curled the tail like that since he was a kid. I don't need a signature sample."
+          ]
+        },
+        {
+          "lines": [
+            "Through that door I can hear when my brother stops pacing. That's when it's hardest to sit here."
+          ]
+        },
+        {
+          "lines": [
+            "His signature's by his name. Right side of the page this time."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wolan",
+      "name": "Dr. Wolan",
+      "role": "Resonance researcher",
+      "lines": [
+        "Your motor cortex is handling the load well. Don't overdo it. You can develop new talent paths at the terminal.",
+        "If this node layout isn't working for you, reset it at the terminal. It's free. Neuroplasticity gives you room to experiment.",
+        "Channeling Resonance into your limbs unlocks a double jump and improves stamina. You'll appreciate both topside.",
+        "The Coalition hunts Resonants because it can't fully control us. Here with Iskra, you're among your own.",
+        "Remember to mask your implant signature from the scanners. Even our best agents need time to recover.",
+        "The server room behind the south platform has the steadiest cooling in Kamienna Junction. At least the damp doesn't upset the instruments.",
+        "On your way to the terminal, visit the wall of the missing in the alcove behind the arcade. Those are the people we're here for."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "Your readings after range training are remarkably stable. The terminal's ready if you'd like to tune your paths before your first run.",
+          "Welcome to Kamienna, Courier. Take a moment to calibrate your nodes before you head into the sectors. You'll have little time up there."
+        ],
+        "victory": [
+          "Excellent result. Cortical load is well within safe limits. We can develop the next connections at the terminal.",
+          "A clean signature and a full set of sector readings. Your Resonance is responding more smoothly. I can see it on every graph.",
+          "Calm and alert after a run, no sign of drift. Days like this tell me we were right to bring you into Iskra."
+        ],
+        "death": [
+          "Easy. You're in the Hideout. The team got you out when you lost consciousness. Give your nervous system a moment. Everything's settling down.",
+          "That kind of overload can drop anyone, even with strong Resonance. If your node layout feels restrictive, change it at the terminal.",
+          "Good to see your eyes open. Zofia dressed your wounds. I've damped the voltage spikes in your implant. Give yourself time before your next run."
+        ],
+        "afterMission": {
+          "m01-maszty": [
+            "May I see that cartridge, if Bajt's done with it? That Helixa mark on the sensor... No, it's nothing. Later.",
+            "The masts never picked up your Resonance before dawn. A good result. I wonder how many more nights we'll have like it."
+          ],
+          "m03-list-przewozowy": [
+            "Class K... Bajt, the whole recipient column, please. I need every entry."
+          ],
+          "m06-odlewnia": [
+            "Chord. Tuning fork. Those words in the contracts... No. I need the transfer list before I can say anything.",
+            "Hundreds of people in six years. Please ask Bajt to show me that list first. Before someone else does."
+          ],
+          "z05-bez-numeru": [
+            "His shoes are under the bed. First night, he slept right through."
+          ]
+        }
+      },
+      "campaignLines": [
+        {
+          "lines": [
+            "The dissonance module's ready. It's on a rugged drive. Plug it straight into the Choir node console once Bajt opens the channel.",
+            "Just under two hours. Once you reach Korona, Courier, Sarnecki will likely switch the whole system to internal defense. Expect a fight."
+          ]
+        },
+        {
+          "lines": [
+            "There are hundreds of names on the transfer list. I'm checking each batch number. Please give me some quiet."
+          ]
+        },
+        {
+          "lines": [
+            "Three lines converge here. Shut one down and the other two take its load."
+          ]
+        },
+        {
+          "lines": [
+            "Every Chord in Neo-Ryd went dark. Some clinic patients are furious. They've lost abilities they're still paying for. Others are sleeping without a hum in their heads for the first time in months. Fourteen patients died before power returned. Outside the Mast, the city grid is returning to normal."
+          ]
+        },
+        {
+          "lines": [
+            "K-112 on the casing. Pass me a blanket. The draft off the tracks hits the bed."
+          ]
+        },
+        {
+          "lines": [
+            "Someone on the mezzanine asked me to turn his bunk so he could see the stairs in the morning. His first request in years, and I could grant it."
+          ]
+        },
+        {
+          "lines": [
+            "His shoes are under the bed. First night, he slept right through."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "szron",
+      "name": "Captain Szron",
+      "role": "Operations coordinator",
+      "lines": [
+        "Board's up to date. Higher threat means heavier fire. Better rewards too.",
+        "Today's target is the Kurogane Arms sector. Their security director keeps a tough garrison there. Take recon seriously.",
+        "Elites carry Cores. If you've got energy to spare and a clear shot, take them first.",
+        "Catch your breath and stock up before you enter the boss arena. A dead agent brings home no Data.",
+        "Topside has credits and armor. We've got grit and a range through the east gate. Warm up before you hit the tunnel.",
+        "From under this walkway on platform one I can see both tracks and the side entrances. Nobody crosses the hall unreported.",
+        "That old split-flap departures board makes a fine mission board. The station clock above it tells us how long till the next patrol."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "Range work's over. The real job starts now. Report to the mission board when you're ready for your first sector.",
+          "Good to see you at your post, Courier. All Iskra asks is a cool head and someone who comes home with the job done."
+        ],
+        "victory": [
+          "Mission complete, sector clear. That's how a run should go. Take your Data to Mira and prep for the next one.",
+          "Clean work. You've shown the corps that even inside their own walls, Neo-Ryd isn't all theirs.",
+          "You brought everything home and kept the channel clear. Feeling confident? We can raise the stakes next time."
+        ],
+        "death": [
+          "Recon got you out under fire before they sealed the block. Spare me the excuses. Figure out what went wrong and learn from it.",
+          "Even the best go down under heavy fire. You're back on the platform. That buys us another shot.",
+          "Topside got the better of you this time. We don't leave our own on the pavement. Get patched up, reload, and we'll try again."
+        ],
+        "afterMission": {
+          "m01-maszty": [
+            "Three masts down. We're clear till morning. Save the cheers. Kurogane will put up four.",
+            "Airwaves quiet over Niecka. Logged. Get some rest. The next job'll come too soon."
+          ],
+          "m03-list-przewozowy": [
+            "That container leaves for Taras in two days. Rest now while you can.",
+            "Good work at the port. We know where and when. Now we plan."
+          ],
+          "m06-odlewnia": [
+            "I crossed Huty off the board myself. Wanted it in my own hand. Get some rest, Courier.",
+            "“I just deliver.” Waited nine years to hear him say it. What else was there to say?"
+          ]
+        }
+      },
+      "campaignLines": [
+        {
+          "lines": [
+            "The masts are down. Kurogane will come back to fill that gap with better gear. Till then we've got breathing room."
+          ]
+        },
+        {
+          "lines": [
+            "Warehouse 9 is behind us. The train's still rolling. We'll make a plan once Bajt's finished reading."
+          ]
+        },
+        {
+          "lines": [
+            "Brandt was my commander. He closed my file. Marked me down as drowned. I let him. I'm done pretending it happened to somebody else.",
+            "Huty's off the board. The way to Bulwar and Taras is open. We head up, once everyone's had some sleep."
+          ]
+        },
+        {
+          "lines": [
+            "Kurogane's still standing. Tomorrow Helixa opens another research wing. In six months Orbis will lay new cable. But the tuning forks on the mezzanine are free, and the Choir never went live.",
+            "Give him time. We all owed somebody.",
+            "Board's empty. First time in twelve years."
+          ]
+        },
+        {
+          "lines": [
+            "I know that reader. Nine years on and my hand still knows which way the card goes in."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bajt",
+      "name": "Bajt",
+      "role": "Hacker",
+      "lines": [
+        "I'm listening in on Coalition crypto. Orbis Grid's patching its firewalls with duct tape again. Embarrassing stuff.",
+        "Traffic on the intercept. Scout drones up, snipers in position. Stand still and they'll tag you in a second.",
+        "Picking up Credits on runs? Spend them at a shop on the way. When you die, the network wipes them anyway.",
+        "Caught some Helixa Dynamics pings. They're testing stimulants on Kurogane security again. Handy little fact, huh?",
+        "Got a clean channel to your comm. No static. Soon as I crack the next Orbis node, I'll drop the feed on your HUD.",
+        "Those server racks date back to the express trains through Kamienna. A little fresh silicon and they chew through Orbis ciphers just fine.",
+        "Ran fiber from the server room across the high bridge straight to Lena's dispatch booth. Zero signal loss across the hall."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "Saw your range logs. Nice reaction times. Once you're in the sector I'll throw fresh intercept markers on your HUD.",
+          "Your comm link's up. Zero lag. One tip for your first run topside. Don't stand where someone's already shooting."
+        ],
+        "victory": [
+          "You made a hell of a mess of Kurogane's logs! Half their patrols are chasing a ghost on the alarm channel and you're down here drinking tea.",
+          "Beautiful run. No trace on the main Orbis nodes. I could decode packets like these till sunrise.",
+          "Watched you fold their garrison on telemetry. Didn't even break a sweat. Take the Data to the shop and we'll plan another raid."
+        ],
+        "death": [
+          "Your signal flatlined. Nearly sent half the platform out with stretchers. Good thing the patrol got to you before the scanners did.",
+          "Ouch. That heart rate trace looked ugly on my screen. At least we got you back. The network'll forget the fuss soon enough.",
+          "All your run Credits are still in that sector. What counts is you're back underground. I'll reset your channel. We go again when you're up to it."
+        ],
+        "afterMission": {
+          "m01-maszty": [
+            "Masts went dark. End of triangulation. I'm staring at this white cartridge wondering what Kurogane wanted with a medical sensor.",
+            "Helixa sensor in a Kurogane mast. No idea what it means yet. Don't like it."
+          ],
+          "m03-list-przewozowy": [
+            "Got the shipping ledgers. Every week, a refrigerated container to the Helixa Calibration Plant. “Class K biological cargo.” I'd rather not guess what's inside.",
+            "Download hit a hundred percent. Now I keep reading it over and wishing I'd never learned how."
+          ],
+          "m06-odlewnia": [
+            "Got Brandt's server. Six years of Helixa contracts. Hundreds of names marked “transferred.” Read the first hundred. Had to leave the room.",
+            "There's a folder called “Stoker.” Encryption's a real piece of work. I'll keep cracking at it. No promises."
+          ],
+          "z04-druga-kopia": [
+            "Wolan has the sheet with the numbers. The drive? In a box. Offline."
+          ]
+        }
+      },
+      "campaignLines": [
+        {
+          "lines": [
+            "Break through the first line at the node. When you see the upload port, give me a signal. I'll send the dissonance through your drive. I need half a minute or so on a clean link."
+          ]
+        },
+        {
+          "lines": [
+            "Relay's live under the market. I can see it even on backup power."
+          ]
+        },
+        {
+          "lines": [
+            "Took the mast module apart. Modified implant scanner, white Helixa sticker on the casing. Kurogane and Helixa under one roof. What's the angle?",
+            "Dead masts show green on my screen. One of them blinks, I'll be the first to know."
+          ]
+        },
+        {
+          "lines": [
+            "Train leaves at the same time every week. Kurogane hates changing its schedule. We can use that."
+          ]
+        },
+        {
+          "lines": [
+            "Foundry dump's three times the size of my drive. Helixa contracts, tuning forks, Chord. That's my winter reading sorted."
+          ]
+        },
+        {
+          "lines": [
+            "Marta left my chair by the window. I didn't even ask her what she'll do in three days."
+          ]
+        },
+        {
+          "lines": [
+            "City saw it all live. No cuts, no voiceover. Just blank screens in the office up top and a dead node. Orbis pulled its network outage statement. Nobody on Bulwar buys it anymore."
+          ]
+        },
+        {
+          "lines": [
+            "Two pops on that side channel means Nadia. I promised her a light of her own. For now she's got my ear."
+          ]
+        },
+        {
+          "lines": [
+            "Second copy of K-0 stays unplugged. This time anyone who wants to erase a name has to come see me in person."
+          ]
+        },
+        {
+          "lines": [
+            "Wolan has the sheet with the numbers. The drive? In a box. Offline."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tomasz",
+      "name": "Old Tomasz",
+      "role": "Veteran",
+      "lines": [
+        "I remember Neo-Ryd before the corps took away the sky. Down here, all that keeps us warm is this barrel and our memories.",
+        "A plasma blade's good for more than swinging, kid. Time a parry right and a whole volley goes back at the shooter.",
+        "When they've got more firepower, stay out of the open. Find cover. Even the best armor gives eventually.",
+        "Saw Iskra grow from a handful of runaways from the upper levels. Take care of what we've built.",
+        "Hands shaking? Sit by the fire a bit. Even veterans in this city have to put the blade down sometimes.",
+        "Less of a draft off the flooded track by the Last Train in the arcade than out in the hall.",
+        "Sometimes I walk over to the old escalator shaft and watch the rain through the grate. Good to know there's still a sky above Kamienna."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "Heard your blade crack on the range, kid. Steady hand. Warm it by the barrel before you go out in the rain. No rush to catch a bullet.",
+          "First run's the one that stays with you. Leave the weight of the city here. Do your bit and come back before the watch changes."
+        ],
+        "victory": [
+          "Saw it in your eyes. Knew you'd walk back under your own steam. Sit by the fire before they send you down another tunnel.",
+          "Nice work, kid. Been a while since anyone gave Kurogane security a bloody nose like that. Feels warmer here in Iskra already.",
+          "You brought more than Data back from topside. You bought us another quiet evening on the platform. Mind that fire. You know how easily it goes out."
+        ],
+        "death": [
+          "Easy, kid. You're back by the barrel. The lads pulled you out of an alley black with soot. You're breathing the air down here again. That's what counts.",
+          "Anyone who's fought a corp's landed hard on wet asphalt once or twice. Glad our people were close enough to bring you home.",
+          "Give those hands a rest. Everyone's a second too slow sometimes. Sit by the fire. Tomorrow you can remind them why they're scared of the dark."
+        ],
+        "afterMission": {
+          "m01-maszty": [
+            "Patrols went where the going was easy. Told you they would. Sit by the fire before you freeze.",
+            "Burnt-out lamp, dry alley, hatch by the wall. Route checked out. Get dry, kid."
+          ],
+          "m06-odlewnia": [
+            "I'm not celebrating, kid. A man who ran a whole district doesn't die without a ripple. Sit by the fire.",
+            "Brandt… I knew the name. Everybody did. Glad Szron's by the board and not here by the fire. I'd rather he didn't look my way just yet."
+          ]
+        }
+      },
+      "campaignLines": [
+        {
+          "lines": [
+            "Helixa, you say? New to me. I knew Kurogane. Helixa sounds like a new name on the same old sign."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hela",
+      "name": "Hela",
+      "role": "Cook",
+      "lines": [
+        "Sit yourself down, Courier. Broth won't put strength in your legs if you drink it standing up. Kuba brought more turnips than noodles again, but you'll leave full.",
+        "Everyone's chasing Data and forgetting to eat. Before you head out, stop by the range tunnel. At least nobody shoots live rounds in there.",
+        "Raise the threat in Kurogane and things get rough. No heroics on an empty stomach. What good are rewards if you don't come home?",
+        "Just let Szron tell me he hasn't time for a bowl again. Nine years underground and he's skinny as a pump cable.",
+        "This old canteen behind the north platform has the best extractor fans in Kamienna Junction. At least the steam off my pots stays out of the service corridor.",
+        "Kuba gripes about lugging sacks across the bridges from the ticket hall. Funny how his bowl's always first in line for stew."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "Before you stick your nose out of that tunnel, have some groats and stew. Quickest hands on the range won't help you on an empty stomach."
+        ],
+        "victory": [
+          "There you are, alive and hungry! Saved you a double helping of hot noodles in the pot. Sit. Eat.",
+          "Heard you gave the folks topside a good scare. Extra piece of dried meat in your broth today. You've earned a hot meal."
+        ],
+        "death": [
+          "Soon as they carried you in, I put some bones on for stock. Take your time. Even half a bowl will get you back on your feet quicker.",
+          "Enough playing tough and skipping dinner, Courier. Here's warm bread and hot soup. Get some strength back before you go again."
+        ],
+        "afterMission": {
+          "m06-odlewnia": [
+            "Szron hasn't eaten today. I won't spoon-feed him. Left a bowl by the board. It can go cold. You, sit down and eat."
+          ]
+        }
+      }
+    },
+    {
+      "id": "jarek",
+      "name": "Jarek",
+      "role": "Network technician",
+      "lines": [
+        "Hear that? Orbis changed the camera ciphers by the overpass. Three streets over they're still on the old cable. Heard Szron brought you in himself.",
+        "I tap the Orbis trunk lines between three and four, when half of Niecka's asleep. Even their algorithms miss the bandwidth I skim then.",
+        "Someone stopped a container on the Huty ramp just by thinking it. That's the word at the market under the overpass. Shh. If Szron asks, I said nothing.",
+        "Ewa says I talk too much. Somebody in this hole has to know what's going on upstairs. You get two words a shift out of her if you're lucky.",
+        "Ran fresh twisted pair along the upper gallery. Five and a half meters over the platform, nobody steps on my connectors.",
+        "Sometimes I climb the ladder to the car roof and look down on both platforms. From up there Kamienna Junction looks like a whole city underground."
+      ]
+    },
+    {
+      "id": "ewa",
+      "name": "Ewa",
+      "role": "Scout",
+      "lines": [
+        "Jarek thinks he sees everything through a stolen cable. Then he's surprised Kurogane put new masts on the overpass. Come topside in the rain. Then we'll talk.",
+        "Drones fly in pairs over the canal now. Turn at the old Helixa sign every four minutes. At least they show up on time. Unlike our coffee.",
+        "Got back an hour ago. Still got Niecka sloshing around in my boots. Want to know where to steer clear? Make it quick. My eyes won't stay open.",
+        "They call you “the new kid with the container” like you're a sideshow on Bulwar. All I care about is whether you watch your step topside.",
+        "When I come off patrol soaked through, I head straight for the sleeper at the end of the train. Nobody shines a light in my eyes there.",
+        "Up on the footbridge you can see who's hanging around the west barricade and who's heading to Hela's for food."
+      ]
+    },
+    {
+      "id": "lena",
+      "name": "Lena",
+      "role": "Iskra Radio",
+      "lines": [
+        "Good to see you, Courier. At night all Niecka hears is pumps and Orbis propaganda. I give them a few minutes of a real voice on the air.",
+        "Short broadcasts from a mobile relay under the overpass. Kurogane's listening vans don't have time to get a fix. Three minutes of truth and we're gone.",
+        "People on the flooded blocks don't need slogans. They turn on the radio to hear there's still someone down here fighting who hasn't sold out to the Coalition.",
+        "When you're back, tell me what the streets up top are saying. A voice in the night carries further than Bajt's best ciphers.",
+        "This old dispatch room beyond the service corridor still had its original signal panels. Turned them into the Iskra Radio console.",
+        "Through the dispatch glass you can't hear the platform hall. Just the quiet hum of Iga's generator through the wall."
+      ],
+      "campaignLines": [
+        {
+          "lines": [
+            "I aired the original. One woman called back. Asked why I'd cut the Orbis commentary."
+          ]
+        },
+        {
+          "lines": [
+            "Left the tape recorder by the lamp. That's his handwriting on the box."
+          ]
+        }
+      ],
+      "reactions": {
+        "afterMission": {
+          "z06-przed-switem": [
+            "Left the tape recorder by the lamp. That's his handwriting on the box."
+          ]
+        }
+      }
+    },
+    {
+      "id": "zofia",
+      "name": "Zofia",
+      "role": "Medic",
+      "lines": [
+        "Hands first. Then you can sit. Helixa clinics patch you up so you'll be back for another dose in a month. Here you get a clean bandage and some peace.",
+        "I hate digging out fragments from sniper rounds. See a red laser on you, you've got a split second to dodge or block.",
+        "No time to hesitate in the sector. If an enemy staggers, finish them up close before it's you I'm stitching up.",
+        "Kamienna's damp does nobody any good, especially at Teo's age. Good thing Tomasz tends the fire in the arcade. Half the station would be sick without it.",
+        "Set up the aid station in the old changing rooms behind the north platform. Cots and curtains give the wounded a little peace.",
+        "That drip from the vault over the south track means I'm always short of dry blankets in the quarters."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "Glad I got a look at your hands before your first run. I've got clean bandages, but I'd rather not try them out on you today."
+        ],
+        "victory": [
+          "Nothing deeper than a scratch this time. Come back like that more often. Gauze doesn't grow on the tracks.",
+          "Steady pulse. No drag in your left leg. Best medical report I could ask for after a run. Keep it up."
+        ],
+        "death": [
+          "Easy with that shoulder. I've just stitched the cut and changed the dressing. If the patrol had been late you'd still be under their lights.",
+          "Washed half the canal off your face and wrapped your ribs tight. Sit still for an hour. Give the gel under the dressing time to stop stinging."
+        ]
+      }
+    },
+    {
+      "id": "teo",
+      "name": "Teo",
+      "role": "Former train driver",
+      "lines": [
+        "Thirty years ago I brought my train in here at six on the dot. Before the lower level of Niecka flooded, platform two smelled of ozone and grease instead of mold.",
+        "Tunnels past Kamienna run under the whole city, though half have caved in. In the dark you can tell by the echo if you're headed for the river or the factories.",
+        "Kids think this station's always been a Hideout. I remember people running through here to work in Huty before the corps put up walls and gates.",
+        "Zofia's on at me for sitting in a draft again. After all those years in a cab I can't sit in a corner. At least you can't hear drones down here.",
+        "That dead train on the north track's the kind I used to drive. Last car's a sleeper now. Scratches on the console in the cab are still mine.",
+        "It's quiet behind the curtains in that maze of old changing rooms. Sometimes I miss looking out at the signals in the tunnel."
+      ]
+    },
+    {
+      "id": "iga",
+      "name": "Iga",
+      "role": "Electrician",
+      "lines": [
+        "Watch that cable. Haven't insulated the jumper yet. We're stealing power from a Kurogane substation. Lights flicker, someone's working on their grid.",
+        "Mira took my last working relays from the switch room for her shop. Fine way to treat the friend keeping your pumps running.",
+        "If the shaft pumps stop for two hours, water from the south track comes up onto the platform. But sure, tuning Mira's welder is more important.",
+        "This metro wiring's held up better than half the gear topside. Just have to know which box to kick and which to give a wide berth.",
+        "Generator in the north switch room's purring today. If nobody sneaks a heater onto the line, we'll make it to morning.",
+        "Got to get back up on the gallery and change those platform lights. Fifteen meters of vaulted ceiling and half the hall's already in shadow."
+      ],
+      "reactions": {
+        "afterMission": {
+          "m01-maszty": [
+            "Third blast stopped the pump in the lower shaft for a minute. It's running. Don't thank me. I kicked it.",
+            "Lights blinked three times when the masts blew. Knew that was Niecka, not me."
+          ],
+          "z01-lewy-prad": [
+            "Hear both pumps? Yesterday by now I'd already had to shut one down."
+          ]
+        }
+      },
+      "campaignLines": [
+        {
+          "lines": [
+            "Eighteen seconds to spare at the lock. Wrote it on the plan. Anyone gets the pipes mixed up, tell them to check their watch."
+          ]
+        },
+        {
+          "lines": [
+            "Hear both pumps? Yesterday by now I'd already had to shut one down."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "marek",
+      "name": "Marek",
+      "role": "Trader",
+      "lines": [
+        "Nothing's free in the ticket hall. Parts for batteries, batteries for filters. Everything's got a price. Even the quiet Grzesiek keeps at the west barricade.",
+        "Bringing back Data and Cores? Visit Mira's car. New weapons, powers, extra gear slots. You can unlock the lot there.",
+        "Any gun takes three modules. Ricochet, Pierce, Incendiary, Superconductor. A good module turns a pistol into a pretty convincing argument.",
+        "Getting hard to find clean meds outside Helixa channels at the market under the overpasses. Anyone asking where my stock comes from can't afford the rest.",
+        "Set up between the gates and the ticket windows behind platform two. Sturdy booths. Węgielek moved into one and won't let me put my crates down.",
+        "Rain and streetlight get through the grate over the buried escalators. At least it's always dry under the ticket windows."
+      ]
+    },
+    {
+      "id": "grzes",
+      "name": "Grzesiek",
+      "role": "Sentry",
+      "lines": [
+        "Easy, Courier. Nothing moves past the barricade at the west portal without me knowing. I sit by the floodlight and listen for Kurogane drones.",
+        "West tunnel watch is nine hours staring at sandbags and one minute when the water drips out of rhythm. Wakes you right up.",
+        "Marek guards his stall like it's an Orbis vault. Half that junk wouldn't last through a Niecka shower. Keep it quiet or he'll cut my cracker ration.",
+        "Outside the tunnel, keep quiet around the manholes. Echoes travel further than you'd think in the closed metro lines.",
+        "Barricade floodlight warms me up better than canteen coffee. Anything comes out of the dark between the track pillars, I'll see it first.",
+        "From the west portal I can watch both bridges across the tracks and the nose of that dead train."
+      ]
+    },
+    {
+      "id": "rudy",
+      "name": "Rudy",
+      "role": "Bartender",
+      "lines": [
+        "Pour you some courage, or are you on your way back? I'll distill anything that doesn't glow in the dark or come with a Helixa label.",
+        "My moonshine's got one thing over Niecka water. Kills every germ, including any that might get ideas about starting a family in it.",
+        "Draft off the platform cuts right through you. At the Last Train you warm your hands at Tomasz's barrel or take a shot from me. Mine's got a better aftertaste.",
+        "People say I should open up on Bulwar. Sure. Print the address on a receipt for Kurogane security while I'm at it.",
+        "Set up the Last Train in the old kiosk arcade behind the south platform. Those shutters go back to rationed cigarettes. Bar'll stand up to a brawl or two.",
+        "Damp creeps up from the flooded track, but when Nina turns up the jukebox and Tomasz feeds the fire, this arcade feels like home."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "First trip up under the sky, eh? Come back for a glass of my special. We'll toast your success or wash the dust out of your lungs."
+        ],
+        "victory": [
+          "Look who's back from the sector without so much as a chip in the glass! First round's on me. Better get in before Bajt takes over the bar.",
+          "Heard you made a proper mess up there. Pull up a stool. I'll pour you something stronger than Niecka rain."
+        ],
+        "death": [
+          "You look like you tried to stop a train with your chest, Courier. Zofia's got you off the moonshine. Here, have some clean water, at least.",
+          "After hitting the asphalt that hard even my moonshine would go down easy. Glad they got you out in time. Next drink's for a win."
+        ],
+        "afterMission": {
+          "z02-nocny-przemial": [
+            "Try the heel. First flour in a month I didn't have to sift twice."
+          ]
+        }
+      },
+      "campaignLines": [
+        {
+          "lines": [
+            "Put a second stool by the barrel. She walked to it herself. Tomasz didn't reach out once, though I saw what that cost him."
+          ]
+        },
+        {
+          "lines": [
+            "Meant to take Tomasz his tea behind the bar. It's sitting here cold. Don't know what I'd say to him through that door."
+          ]
+        },
+        {
+          "lines": [
+            "Try the heel. First flour in a month I didn't have to sift twice."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nina",
+      "name": "Nina",
+      "role": "Smuggler",
+      "lines": [
+        "This old jukebox has more character than the whole station. Spend half the night dodging patrols between Bulwar and Niecka and your legs need a dance.",
+        "Hauling from the upper districts is easy if your papers are good and you know which customs officer likes music more than checking crate bottoms.",
+        "Everyone here looks like they're carrying Neo-Ryd on their back. Someone's got to put a loud record on or those pumps will drive us nuts.",
+        "Don't look at me like I don't know what's going on topside. I just don't brag about every load I've smuggled in earshot of the whole platform.",
+        "The kiosk arcade by the Last Train sounds a hundred times better than the main hall with its fifteen-meter ceiling.",
+        "I carry the crates through the ticket gates. Have to watch I don't wake the cat in the booth."
+      ]
+    },
+    {
+      "id": "witek",
+      "name": "Witek",
+      "role": "Combat instructor",
+      "lines": [
+        "In the Huty cages you learned fast. Muscle without rhythm puts you on the mat. Bag won't hit back, but it doesn't forgive sloppy footwork.",
+        "Don't flail with the blade. Three quick cuts make a combo. Heavy swing breaks shields. A dash into a slash opens a way through too.",
+        "Burst coming at you? Block just before impact to send the rounds back. Drop your guard between shots. Holding it up just burns energy.",
+        "Szron once sent me two kids from topside who thought fighting looked like an Orbis ad. Ten minutes on the bag wiped those grins off.",
+        "Range past the east portal has room for a run-up and a slash. Tunnel echo tells you straight off if your feet are landing right.",
+        "Before you head out from the departures board on platform one, give me ten sets on the bag. Your hands'll find the beat."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "You move well on the range. Keep those feet moving in the sector. Heavy strike for shields. Guard down between bursts to save energy."
+        ],
+        "victory": [
+          "Good pace. Marks on your blade tell me you held that block too long under fire. Next time, parry late and slash out of a dash.",
+          "Scraped through. When it gets crowded, count three cuts instead of swinging blind. Use cover and stay out of corners."
+        ],
+        "death": [
+          "Too much time pushing into the open without cover. Next time, get clear of the sniper's red laser before you even think of hitting back.",
+          "Enemy staggers, finish them right there. Don't backpedal into someone else's fire. Work those feet on the bag and get back in."
+        ]
+      }
+    },
+    {
+      "id": "kuba",
+      "name": "Kuba",
+      "role": "Porter",
+      "lines": [
+        "Ticket hall, over the tracks to Hela's canteen and back, four times a day. My knees remember every sack of groats I've hauled down here.",
+        "Market under the overpass raised food prices again. Kurogane closed the side road. Try telling Hela that. She'll send you back with the empty crate.",
+        "Someone sets a new toolbox in the ticket booths and my back starts aching. “Only a few kilos,” they say. Then I can barely drag it across the platform.",
+        "At least Kamienna's dry unless you stand over the flooded track. At the market under the viaduct the pipes drip right down your back.",
+        "Getting sacks through those old ticket gates in the south wing takes patience. Good thing we pulled the turnstiles out.",
+        "Tried a shortcut across the upper gallery and bridge once. Five and a half meters up. Nearly died getting a full crate up those stairs."
+      ]
+    },
+    {
+      "id": "pawel",
+      "name": "Paweł",
+      "role": "Patrol officer",
+      "lines": [
+        "West portal barricade checked. Sensors intact. Everyone in this cell needs to know the alarm drill or we'll end up like the safe houses on the outskirts.",
+        "Captain Szron keeps it short. No time for poetry on duty. If everyone followed his lead there'd be less wandering about on the platform.",
+        "I patrol the galleries and footbridge every forty minutes, even when the whole hall shakes. Discipline keeps us alive more than sandbags do.",
+        "You're cleared for the sector, Courier. Stick to the plan. Report to the mission board before heading into the tunnel.",
+        "Upper galleries and footbridge sit five and a half meters up. Clear view of both platforms. Easy to spot anyone breaking regs.",
+        "On my rounds I check the grate over the dead escalator shaft and Grzesiek's barricade at the west portal. No surprises from topside."
+      ]
+    },
+    {
+      "id": "ola",
+      "name": "Ola",
+      "role": "Platform kid",
+      "lines": [
+        "Hey, you're the Courier! Jarek said you stopped a huge crate just by looking and it flashed pink. Can you do it again when you get back?",
+        "I know we need a grown-up to go near Tomasz's barrel, but Staś has cold hands. Besides, we're guarding the train. Even if it can't go anywhere.",
+        "When I'm big I'm not carrying crates like Kuba. I'm getting a glowing blade like yours. Mira won't even let us touch a screwdriver in the shop.",
+        "Staś and I saw a scout peeking down through the grate over the old escalators. Szron told us to stay quiet on the platform.",
+        "I drew hopscotch on platform two! Hop carefully by the edge or you'll splash water up from the track!",
+        "Staś and I have a secret Hideout under the gallery stairs. Sometimes we climb the ladder to the car roof while Mira's welding."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "Is this your first time up there? If you see something shiny or a giant robot, remember every bit! You can tell me and Staś when you're back!"
+        ],
+        "victory": [
+          "You're back! Staś bet your blade's even brighter than when you left. Turn it on a second so I can check?",
+          "Jarek said you made such a racket up there all the drones got lost. Will you show us how you do that pink flash sometime?"
+        ],
+        "death": [
+          "They told me and Staś to be quiet while they carried you out of the tunnel. You look better now. I brought you an old train ticket for luck!",
+          "Miss Zofia said you just got a bit banged up on the city stairs and need a rest. When you're better can we play bouncing shots back again?"
+        ]
+      }
+    },
+    {
+      "id": "stas",
+      "name": "Staś",
+      "role": "Platform kid",
+      "lines": [
+        "Ola says you can lift heavy stuff without your hands. I tried lifting a rock by the tracks yesterday. Didn't even wobble.",
+        "I'm a bit scared when the pump howls in the tunnel, but Ola always goes first. Tomasz says nobody can hurt us in Kamienna.",
+        "I like Hela's noodles. She gives me extra soup when nobody's looking. Won't let me run on the stairs with my bowl though.",
+        "I saw a purple flash on the doctor's screen. Does yours glow like that when you do Resonance tricks?",
+        "Ola and I have our base under the gallery stairs. We play hopscotch on platform two. Drew the squares ourselves in chalk.",
+        "Węgielek sleeps in the old ticket window behind platform two. If I sneak up by the gates he lets me scratch behind his ear."
+      ]
+    },
+    {
+      "id": "bogna",
+      "name": "Bogna",
+      "role": "Washerwoman",
+      "lines": [
+        "A bowl of rainwater gets most things out. Huty grease, canal rust, blood sometimes. I can tell where you've been by the stains before you even sit down.",
+        "The whole station passes through my hands, one sleeve at a time. Want gossip? Forget Bajt's comms. Look who brings in a coat full of Niecka mud.",
+        "I sit in the canteen mending a pile of other people's clothes till my thread gives out. Keep that wet coat off Feliks's clean work. He'll chase you with his awl.",
+        "Heavy twine'll keep out wind. Won't stop a Kurogane round. Get something from Mira's car that won't come back to me in shreds.",
+        "Old canteen behind the north platform's the warmest spot in Kamienna. Washing dries quicker here than behind the curtains in the quarters.",
+        "Kids got colored chalk all over their sleeves on platform two again. At least they're staying out of the puddles by the flooded track."
+      ]
+    },
+    {
+      "id": "feliks",
+      "name": "Feliks",
+      "role": "Cobbler",
+      "lines": [
+        "Even stitches, waxed thread, no rushing. Scouts come back with a sole torn off and expect a miracle in five minutes.",
+        "Used to stitch leather and briefcases on Bulwar for men in clean coats. Now I patch boots and jackets. Less talk. More point to it.",
+        "Bogna across the table talks enough for both of us. I'd sooner count stitches. Bringing a wet jacket in? Shake the sand out of the pockets first.",
+        "Crooked patch'll rub your heel raw in one run through Niecka. Set the boots neatly by the table leg. I'll get to them when I've finished this upper.",
+        "Good light over my table in the old canteen. None of those drafts that whistle through the platform hall.",
+        "Kuba wears out heels on the track bridges and at the ticket gates faster than I can cut rubber for soles."
+      ]
+    },
+    {
+      "id": "kaja",
+      "name": "Kaja",
+      "role": "Fire tender",
+      "lines": [
+        "Sit closer, Courier. There's always a draft from the tunnel on platform two. I'm not heating the whole hall.",
+        "All I burn is old sleepers and dry market crates. Throw plastic in there and you can breathe that gray smoke yourself.",
+        "Tomasz has his barrel in the arcade by the bar. I mind this one by the tracks. Someone has to welcome the soaked ones before they get to the canteen.",
+        "I look across at that departures board twelve hours a day. All trains canceled, but you lot run more often than the express.",
+        "Bogna's washing overhead, flooded track by my side. Miracle this barrel burns anything more than memories.",
+        "Don't ask me about Szron's grand strategy. My job's simple. While sparks fly from this barrel, the station hasn't frozen over."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "Fresh off the range? Warm your hands while you can. Only heat up there comes off the coil of a Kurogane rifle.",
+          "New folks always look up at the ceiling first, then at the fire. Grab a crate before Szron remembers you've got legs."
+        ],
+        "victory": [
+          "Walked back on your own and you're not smoking any worse than my barrel. Pretty decent for a sector run.",
+          "You're alive. I'll throw a dry slat on the grate for the occasion. Can't quite afford fireworks under this roof."
+        ],
+        "death": [
+          "They carried you in wet as a rag off the south track. Sit by the coals. I'll wring your coat out before Zofia starts yelling again.",
+          "Concrete's hard up there, huh? Warm your bones by the barrel. Mira's best blade won't do a thing for the cold."
+        ],
+        "afterMission": {
+          "m01-maszty": [
+            "Three bangs in Niecka and it's nicer sitting by the fire already. At least nobody's pointing a scanner down here today.",
+            "Iga swore the place blue when the lights blinked. Flame in my barrel didn't even twitch. Old ways win."
+          ],
+          "m03-list-przewozowy": [
+            "Refrigerated freight to Helixa under shield escort. Up there they ship cold by the container. Down here we blow on coals. Fair division of labor."
+          ],
+          "m06-odlewnia": [
+            "Foundry had furnaces enough for half a district. Still ended up in cold cement. I'll feed the barrel. Nobody on the platform's sleeping tonight.",
+            "Szron crossed out Huty. Stands there under the board like he's turned to stone. Leave him be. Quiet enough at the fire today."
+          ]
+        }
+      }
+    },
+    {
+      "id": "bruno",
+      "name": "Bruno",
+      "role": "Track fitter",
+      "lines": [
+        "I keep Kamienna's rails in shape even if we haven't had a train in years. When a rail rings under my wrench, I know the tunnel's still alive.",
+        "Sleepers on the north side are bone dry. Down on the south track the water eats bolts faster than I can grease the threads.",
+        "Know every switch under this city from the river to Huty. Give me a crowbar and a light and I'll walk you right under a Kurogane patrol's nose.",
+        "Built the walkways across the track out of oak sleepers and checker plate. Kuba could wheel half the market across and they wouldn't budge.",
+        "Third rail's long been disconnected, but I wouldn't lick it to check. Iga's run half her stolen lines under the cover.",
+        "I like sitting by Kaja's barrel after my track rounds. Spend a day smelling rust and wet ballast and woodsmoke smells like perfume."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "Finally, someone who'll go into a tunnel! Coming back from the range, mind the joints by the east portal. Easy place to turn an ankle.",
+          "Welcome to Kamienna, kid! Get lost underground, follow the dry rail. It'll bring you straight to our signal."
+        ],
+        "victory": [
+          "Ha! Heard the echo down the vent shaft. You kicked up a racket topside! Grab a crate. Tell me how their shields cracked.",
+          "Back straight as a rail fresh from the mill! You've earned a pint at Rudy's, or at least a hot bowl from the cart."
+        ],
+        "death": [
+          "Christ, you look like a ballast trolley ran you over. Good thing the lads hauled you through the hatch before the drones showed.",
+          "Nothing broken for good if you can sit up by yourself! Brush the rubble off your knees, warm your bones by the barrel. Use cover next time."
+        ],
+        "afterMission": {
+          "m01-maszty": [
+            "When those three masts came down in Niecka the ballast shook under the north track! Lovely bang. Nearly dropped my wrench."
+          ],
+          "m03-list-przewozowy": [
+            "Port siding? I know that stretch! Used to replace the switch points there myself before Kurogane fenced off the waterfront."
+          ],
+          "m06-odlewnia": [
+            "The Foundry in Huty… Best rail steel we ever got, before Brandt turned the works into his own fortress. Glad that's over.",
+            "After that Huty raid even the old ribs in the roof look lighter. Sit by the fire, brother. You've earned a long break."
+          ]
+        }
+      }
+    },
+    {
+      "id": "irena",
+      "name": "Irena",
+      "role": "Former conductor",
+      "lines": [
+        "Used to check tickets on the express here. Now I keep the fire lit on platform two and make sure everyone has a place to come home to.",
+        "Night the station closed, Teo and I saw the last crowd out through the gates. They told us to say there was a fault under the river. Two weeks, tops.",
+        "Clock over the departures board stopped at eleven forty exactly. Szron counts watch changes by it. I still see the night shift running late.",
+        "The green wall tiles and the Kamienna mosaic survived the flood and the Coalition. Those old masons did good work. Can't say that for today's Orbis seals.",
+        "Still carry my conductor's bag. Where the ticket punch used to go I keep dry dressings and spare flashlight batteries for the patrols.",
+        "Kids play hopscotch right where the queue for the first car used to form. At least laughter still travels the same way under this roof."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "Welcome to Kamienna Junction, Courier. I don't check tickets anymore. For an assignment, see Captain Szron by the board on platform one.",
+          "Good to see somebody new on this side of the gates. Warm your hands at our fire. Take a look around before your first trip down the tunnel."
+        ],
+        "victory": [
+          "Right on time from the upper sector. In my day that would've gone in the dispatch log. Rest by the fire a minute, Courier.",
+          "I keep a count in my head of everyone going out the east portal. Good to tick your trip off under safe returns."
+        ],
+        "death": [
+          "The patrol brought you back to the station. That's what matters. Beyond the gates it's rough. Here nobody gets left alone on cold terrazzo.",
+          "Take a deep breath. You're on platform two. Kaja's fed the fire. Sit on a crate until your hands stop shaking."
+        ],
+        "afterMission": {
+          "m01-maszty": [
+            "Those masts in Niecka had people scared to go near the old metro entrances. Tonight the whole district's breathing a little easier.",
+            "Three blasts topside. Down here, just the tiles clinking under the vault. Good work, Courier. That run was yours."
+          ],
+          "m03-list-przewozowy": [
+            "Waybills with no names. Just numbers and “Class K”… In my day we carried people home in passenger cars. Not in sealed refrigerator cars."
+          ],
+          "m06-odlewnia": [
+            "So many passengers on the old Huty line never came back from night shift. At least we know who signed their death warrants at the Foundry.",
+            "Watched Szron cross Huty off the departures board. That line's been dead for years. Today we closed it for good."
+          ]
+        }
+      }
+    },
+    {
+      "id": "olek",
+      "name": "Olek",
+      "role": "Courier",
+      "lines": [
+        "Noodles from the platform cart are the best thing I've eaten today. Grabbing a second bowl quick. Got a message to run under the overpass in an hour.",
+        "Topside's buzzing, brother! Canal market's talking about somebody taking on Kurogane patrols single-handed. Sounds a lot like you.",
+        "Cut under Bulwar yesterday. Orbis put up new “safe city” holograms. Two blocks over it's razor wire and armored trucks.",
+        "My job's a flat sprint from manhole to manhole. Package for Lena, parts for Mira, back before a drone can turn its head.",
+        "Hela put the broth cart on platform two for people like us. Five minutes between runs, no time to get down to the main canteen.",
+        "Seen the old ads in the escalator shaft? Helixa pushes worse crap on people topside. Just dresses it up in prettier neon."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "Hey, Iskra's new Courier! Keep your speed up on those roofs and in the alleys. Kurogane snipers are too slow for a moving target.",
+          "Fresh off the range, huh? Grab a hot bowl from the cart. It's pouring topside and nobody up there hands out free broth!"
+        ],
+        "victory": [
+          "Knew you'd beat the clock! Saw three trucks with sirens going under the viaduct. You sure got their blood pressure up!",
+          "Quick out, quick back. Just our style! Grab some hot noodles before Kuba eats the lot on his way from the market."
+        ],
+        "death": [
+          "Hey, you're alive! When they carried you through the tunnel I thought you were done for. Tougher than you look. Grab something hot on your feet!",
+          "Every courier rounds a corner into a patrol sometime. Shake it off! Dust off your jacket, get some broth at the cart. Take the next corner wider."
+        ],
+        "afterMission": {
+          "m01-maszty": [
+            "Man, when those three masts went up in Niecka, people on the roofs under the overpass threw open their windows and clapped! Whole street's talking!"
+          ],
+          "m03-list-przewozowy": [
+            "Roadblocks at three port crossings till dawn! I ran through a side drain. Those Kurogane guards looked like they'd lost their paychecks."
+          ],
+          "m06-odlewnia": [
+            "Nobody topside believes Brandt's Foundry fell in one night. In Huty people stand outside the gates staring up at the cold stacks.",
+            "After that run in Huty you can skip the line for seconds till the end of the year! Even Hela lets people slurp their noodles today."
+          ]
+        }
+      }
+    },
+    {
+      "id": "lucja",
+      "name": "Łucja",
+      "role": "Washerwoman",
+      "lines": [
+        "Mind the lines, Courier. Laundry takes two days to dry here with the damp coming off the tunnel.",
+        "Out of that wet coat, love. You'll catch cold. I'll get you a dry blanket and hang it up. It'll dry quicker by Kaja.",
+        "Know Bruno's been patching the same sleeve for three weeks? I told him, get a new jacket or quit crawling under the tracks.",
+        "Your washing tells me everything. Whose shirt smells of grease, whose smells of powder, who comes back with blood on a cuff and calls it sauce.",
+        "Soap's from Huty, old stock. Scrub the collar, leave the sleeves. Collar's where the worst of the dirt collects.",
+        "Get out from under the lines. It's dripping down your neck. Sit, I'll brew something hot. You look done in."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "New here? Give me that jacket. I'll wash it. No arguing. You smell like a Kurogane warehouse after rain.",
+          "Ah, you're the new Courier. Skinny thing. Come by platform two. I'll always have something dry for you."
+        ],
+        "victory": [
+          "You're back, thank God. Clothes on the line, you to the canteen. No arguments. I do the mothering here.",
+          "All in one piece? Show me your hands. Good. Boots by the fire. I'll scrub your sleeves before that dries."
+        ],
+        "death": [
+          "Good heavens, you're soaked. Off with the lot. I'll get a blanket and hot tea. Zofia can look you over when you stop shaking.",
+          "Hush now. I've washed worse than your jacket. Sit with Kaja. I'll see to the rest."
+        ],
+        "afterMission": {
+          "m01-maszty": [
+            "Masts went up in Niecka and the soot's made it all the way here. Bring me that jacket today. Tomorrow it'll be set for good.",
+            "Olek says the people on the roofs clapped. Lovely, but that smoke's given me a week's washing."
+          ],
+          "m03-list-przewozowy": [
+            "Port, containers, cold storage. You smell of frozen food and grease. Hand it over. Once it's dry nobody'll know it went near the port."
+          ],
+          "m06-odlewnia": [
+            "Ash came in from the Foundry and settled on my lines. I'll wash it all again. Gladly. Means you won.",
+            "Szron's stood under that board without a word since morning. Take him hot tea. He won't take it from me and he'll freeze."
+          ]
+        }
+      }
+    },
+    {
+      "id": "tadek",
+      "name": "Tadek",
+      "role": "Market vendor",
+      "lines": [
+        "Batteries, candles, hardtack from Huty. Platform one's cheaper than the market. My word.",
+        "Last one, Courier. Really is! Last week's was the last one too, but this one's even more the last one. Trust me.",
+        "Hand-crank flashlight, nearly new. Nearly, because one crank snapped off. Other one works a treat. Half price for you.",
+        "Past that barricade at the west portal, there's a whole stockpile of goods. So they say. I stay away. I'm a merchant, not an idiot.",
+        "Trade runs on trust. Fellow from Kurogane wanted to buy from me. Turned him down. He'd have paid with a bullet.",
+        "Don't haggle like that. I hate it when someone's right. Fine. Ten percent off. Not a word or you'll ruin me."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "New at the station? Come look around. Everything's the last one. Don't wait. Won't be here tomorrow.",
+          "Evening! Tadek. I trade in whatever's going. You need it, I have it. And if I don't, I'll find it."
+        ],
+        "victory": [
+          "Back rich in experience and poor in ammo, I'll bet. Just happen to have one box left. Special price today only.",
+          "You made it back in one piece. Come back to me too. I know a good customer by the fact they survive. What'll it be?"
+        ],
+        "death": [
+          "Oof, look at you. Forget the grand missions. Buy yourself a decent helmet. Last one. Discount for you.",
+          "And what did you go and do that for? No judgment. Just saying I've still got a medkit. Last one, naturally."
+        ],
+        "afterMission": {
+          "m01-maszty": [
+            "Since the masts in Niecka, everyone wants batteries. Last ones went in an hour. Next shipment tomorrow. Last shipment, of course.",
+            "People are talking about you with admiration. I say wonderful. Happy customers pay without haggling. Almost."
+          ],
+          "m03-list-przewozowy": [
+            "Port and cold stores, eh? Anything left from that cargo, I'll gladly take it on consignment. Fair deal as always."
+          ],
+          "m06-odlewnia": [
+            "Foundry fell and I've not a scrap of iron as a keepsake. Got something in your pocket? I'll buy. Good price.",
+            "Szron crossed out Huty. Makes Huty hardtack a collector's item. Two packs left. Last two. Let's talk price."
+          ]
+        }
+      }
+    },
+    {
+      "id": "wiesia",
+      "name": "Wiesia",
+      "role": "Lookout",
+      "lines": [
+        "I see the whole platform from here. I log who comes out of the tunnels and when.",
+        "Kurogane patrol goes over every forty minutes. Seven minutes late today. Bad sign.",
+        "Ghost trains. Three yesterday. Two the day before. No lights, no sound. I write down the times. Nobody asks why.",
+        "Map on the table isn't decoration. Each pin's a patrol, an entrance or a drone. Touch one and I'll have your fingers.",
+        "I talk little and watch a lot. Talk too much, you miss things. Szron knows what he's got. That's why I'm here.",
+        "West portal barricaded. Tadek says there's nothing there. Been counting longer than him. Something moves sometimes."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "New arrival. Logged. Came down at eighteen twelve. Get some rest. Let me count.",
+          "Quiet on the stairs. Good. Patrol above. Step away from the rail. You're visible from the hall."
+        ],
+        "victory": [
+          "You're back. Logging the time. Two patrols changed course because of you. Good work. Keep it quiet.",
+          "Nineteen forty. In one piece. Good. Off to the canteen. I'll enter it in the log."
+        ],
+        "death": [
+          "Carried you in at twenty-three fifteen. Logged. Rest. I'll watch the tunnel for you.",
+          "Trail from the stairs to Zofia. Noted. Stay down. No time for bravery."
+        ],
+        "afterMission": {
+          "m01-maszty": [
+            "Three blasts in Niecka. Logged at two oh seven. Patrol up top turned back ten minutes later. Good result.",
+            "After the masts, drones flew over the district for an hour. Then left. Counted."
+          ],
+          "m03-list-przewozowy": [
+            "Port. Kurogane moved two patrols to the waterfront. Three hours with fewer eyes on our station. Logged."
+          ],
+          "m06-odlewnia": [
+            "Foundry. Stack went dark. Glow over Huty gone at three ten. Ghost train passed at four. First in a week.",
+            "Szron stands by the board watching the map. I watch him. We're both counting something."
+          ]
+        }
+      }
+    }
+  ],
+  "conversations": [
+    {
+      "id": "druzyna_m20",
+      "npcs": ["Nadia (radio)", "Szron (radio)"],
+      "lines": [
+        {
+          "npc": "Nadia (radio)",
+          "text": "First time today folks on Bulwar want directions instead of an ETA on the apocalypse."
+        },
+        {
+          "npc": "Szron (radio)",
+          "text": "And for once I've got nothing to pin to the board."
+        },
+        {
+          "text": "Then take your coat off. There's room by the fire."
+        },
+        {
+          "npc": "Szron (radio)",
+          "text": "I'll be right there. Just want another minute to look at those empty hooks."
+        }
+      ]
+    },
+    {
+      "id": "druzyna_m19",
+      "npcs": ["Nadia (radio)", "Szron (radio)"],
+      "lines": [
+        {
+          "npc": "Nadia (radio)",
+          "text": "Platform's stopped. Swear I can still feel it in my knees."
+        },
+        {
+          "npc": "Szron (radio)",
+          "text": "My knees report the same. They're requesting a desk job."
+        },
+        {
+          "text": "Ida's done riding that thing. Take her some water. I'll check the drive port."
+        }
+      ]
+    },
+    {
+      "id": "druzyna_m18",
+      "npcs": [null, "Szron (radio)", "Nadia (radio)"],
+      "lines": [
+        {
+          "text": "Set some water by him. Tried to steady the cup. He told me to let go."
+        },
+        {
+          "npc": "Szron (radio)",
+          "text": "And?"
+        },
+        {
+          "text": "Drank it himself. Dictated the codes."
+        },
+        {
+          "npc": "Nadia (radio)",
+          "text": "I'll check the lift sidings while the route's fresh."
+        }
+      ]
+    },
+    {
+      "id": "druzyna_m17",
+      "npcs": ["Nadia (radio)", null, "Szron (radio)"],
+      "lines": [
+        {
+          "npc": "Nadia (radio)",
+          "text": "Market's dark. People are standing evenly spaced. Nobody's reaching for a flashlight."
+        },
+        {
+          "text": "My brother's in range of that relay too."
+        },
+        {
+          "npc": "Szron (radio)",
+          "text": "Talk us through it, Nadia. I'd like my hands free in a crowd like that."
+        }
+      ]
+    },
+    {
+      "id": "druzyna_m16",
+      "npcs": ["Nadia (radio)", "Szron (radio)"],
+      "lines": [
+        {
+          "npc": "Nadia (radio)",
+          "text": "Three nights. Does that desk clock have to glow so bright?"
+        },
+        {
+          "npc": "Szron (radio)",
+          "text": "It could at least make coffee."
+        },
+        {
+          "text": "Cut one substation and the other two take the load."
+        },
+        {
+          "npc": "Szron (radio)",
+          "text": "Then we sync our watches. Nobody waits for me to go first."
+        }
+      ]
+    },
+    {
+      "id": "druzyna_m15",
+      "npcs": ["Nadia (radio)", null, "Szron (radio)"],
+      "lines": [
+        {
+          "npc": "Nadia (radio)",
+          "text": "My people have the ones from the mezzanine. Want another head count?"
+        },
+        {
+          "text": "Was anyone wearing Tymon's jacket?"
+        },
+        {
+          "npc": "Nadia (radio)",
+          "text": "No. I'll check the next crossing."
+        },
+        {
+          "npc": "Szron (radio)",
+          "text": "I'll move the dry crates. Leave her the radio."
+        }
+      ]
+    },
+    {
+      "id": "druzyna_m14",
+      "npcs": ["Szron (radio)", "Nadia (radio)"],
+      "lines": [
+        {
+          "npc": "Szron (radio)",
+          "text": "Got the duty room key right here. I keep wanting to ask Tomasz to look after it."
+        },
+        {
+          "npc": "Nadia (radio)",
+          "text": "They had your note by the overhead crane. Remember that."
+        },
+        {
+          "npc": "Szron (radio)",
+          "text": "I remember. Relieve the door guard. I'll sit here alone till dawn."
+        },
+        {
+          "text": "I'll light the stairs. I'm done guessing who's coming back in the dark."
+        }
+      ]
+    },
+    {
+      "id": "druzyna_m13",
+      "npcs": [null, "Nadia (radio)", "Szron (radio)"],
+      "lines": [
+        {
+          "text": "One woman asked for shoes. On a stretcher, can barely move her leg, and she wants shoes."
+        },
+        {
+          "npc": "Nadia (radio)",
+          "text": "What size? I'm at the market every day."
+        },
+        {
+          "text": "I'll ask when she wakes up."
+        },
+        {
+          "npc": "Szron (radio)",
+          "text": "Get laces too. Captain's orders, if anyone asks."
+        }
+      ]
+    },
+    {
+      "id": "druzyna_m12",
+      "npcs": ["Szron (radio)", "Nadia (radio)"],
+      "lines": [
+        {
+          "npc": "Szron (radio)",
+          "text": "At the lock I made myself a promise. I'm learning to swim."
+        },
+        {
+          "npc": "Nadia (radio)",
+          "text": "With a pack?"
+        },
+        {
+          "npc": "Szron (radio)",
+          "text": "I'll start without. Mira, stretchers for tomorrow. Nobody can cross those pipes alone."
+        },
+        {
+          "text": "Already got stretchers. Let's see if they'll take that bend on the plan before we put someone on one."
+        }
+      ]
+    },
+    {
+      "id": "druzyna_m11",
+      "npcs": ["Nadia (radio)", "Szron (radio)"],
+      "lines": [
+        {
+          "npc": "Nadia (radio)",
+          "text": "Kiosk played the same flash three times. Third time, someone pointed at me."
+        },
+        {
+          "npc": "Szron (radio)",
+          "text": "Put your pass away. Wait out the shift."
+        },
+        {
+          "npc": "Nadia (radio)",
+          "text": "Already past the market. Next time let's pick a target they can't recut."
+        },
+        {
+          "text": "Let me know when you get there. I want to hear it from you this time."
+        }
+      ]
+    },
+    {
+      "id": "druzyna_m10",
+      "npcs": ["Szron (radio)", "Nadia (radio)"],
+      "lines": [
+        {
+          "npc": "Szron (radio)",
+          "text": "Fifteen years and nobody asked her whose signature was on the first page."
+        },
+        {
+          "npc": "Nadia (radio)",
+          "text": "Now you've seen it. What'll you do with the copy?"
+        },
+        {
+          "npc": "Szron (radio)",
+          "text": "I'll have Bajt check it. And I'll bring Helena Tymon's results, like I promised."
+        },
+        {
+          "text": "Bring both graphs. One shows what happens when Ida steps away from the door."
+        }
+      ]
+    },
+    {
+      "id": "druzyna_m09",
+      "npcs": [null, "Szron (radio)", "Nadia (radio)"],
+      "lines": [
+        {
+          "text": "Hear that? Three steps, turn, three steps. That's all the floor my brother has."
+        },
+        {
+          "npc": "Szron (radio)",
+          "text": "I can stay by the door if you need a rest."
+        },
+        {
+          "npc": "Nadia (radio)",
+          "text": "I've got a channel free. Call if the band comes loose."
+        },
+        {
+          "text": "Stay on a little longer."
+        }
+      ]
+    },
+    {
+      "id": "druzyna_m08",
+      "npcs": ["Nadia (radio)", null, "Szron (radio)"],
+      "lines": [
+        {
+          "npc": "Nadia (radio)",
+          "text": "Last one from the block got off the lift. Held the button so it wouldn't leave empty."
+        },
+        {
+          "text": "Waiting for who?"
+        },
+        {
+          "npc": "Nadia (radio)",
+          "text": "Didn't ask. I'll clear them a way through Niecka."
+        },
+        {
+          "npc": "Szron (radio)",
+          "text": "Good. No names on this channel today."
+        }
+      ]
+    },
+    {
+      "id": "druzyna_m07",
+      "npcs": [null, "Nadia (radio)", "Szron (radio)"],
+      "lines": [
+        {
+          "text": "Eleven months. All those times I meant to tell him to come over."
+        },
+        {
+          "npc": "Nadia (radio)",
+          "text": "Mira, a signature in a ledger isn't an address."
+        },
+        {
+          "text": "I know. I just know his handwriting."
+        },
+        {
+          "npc": "Szron (radio)",
+          "text": "Keep the copy. When we have an address I'll come in person."
+        }
+      ]
+    },
+    {
+      "id": "druzyna_m06",
+      "npcs": ["Szron (radio)", null, "Nadia (radio)"],
+      "lines": [
+        {
+          "npc": "Szron (radio)",
+          "text": "Cross Huty off now. Press hard. Make it show from the far platform end."
+        },
+        {
+          "text": "You broke my chalk."
+        },
+        {
+          "npc": "Nadia (radio)",
+          "text": "Save a piece. They're still handing out implants on Bulwar. I'll check the line tomorrow."
+        }
+      ]
+    },
+    {
+      "id": "druzyna_m05",
+      "npcs": ["Nadia (radio)", "Szron (radio)"],
+      "lines": [
+        {
+          "npc": "Nadia (radio)",
+          "text": "Card work?"
+        },
+        {
+          "npc": "Szron (radio)",
+          "text": "First try. My thumb remembers better than I'd like."
+        },
+        {
+          "text": "Show me the lower entrance before the furnaces fire up?"
+        },
+        {
+          "npc": "Szron (radio)",
+          "text": "Give me a pencil. We'll start with the door Brandt had welded shut."
+        }
+      ]
+    },
+    {
+      "id": "druzyna_m04",
+      "npcs": [null, "Nadia (radio)", "Szron (radio)"],
+      "lines": [
+        {
+          "text": "My hand fit in both of hers. So light, and she tore those doors off."
+        },
+        {
+          "npc": "Nadia (radio)",
+          "text": "Bulwar's asking about the railcar. Nobody mentions her."
+        },
+        {
+          "npc": "Szron (radio)",
+          "text": "Good. Let them look for the car. I'll keep it quiet for her here."
+        }
+      ]
+    },
+    {
+      "id": "druzyna_m03",
+      "npcs": ["Nadia (radio)", "Szron (radio)"],
+      "lines": [
+        {
+          "npc": "Nadia (radio)",
+          "text": "Checked the departure twice. That car never stays till morning."
+        },
+        {
+          "npc": "Szron (radio)",
+          "text": "Shame. I like trains I don't have to run for."
+        },
+        {
+          "text": "Bring me the switch key. This time the train can wait for us."
+        }
+      ]
+    },
+    {
+      "id": "druzyna_m02",
+      "npcs": ["Nadia (radio)", "Szron (radio)"],
+      "lines": [
+        {
+          "npc": "Nadia (radio)",
+          "text": "Bulwar receiving. Still got the cell number on my sleeve."
+        },
+        {
+          "npc": "Szron (radio)",
+          "text": "Leave the sleeve. Start sewing it yourself and you'll miss your shift."
+        },
+        {
+          "npc": "Nadia (radio)",
+          "text": "Relax. Dispatch checks passes."
+        },
+        {
+          "text": "Then find out who signs for deliveries at Warehouse 9."
+        }
+      ]
+    },
+    {
+      "id": "druzyna_m01",
+      "npcs": [null, "Szron (radio)"],
+      "lines": [
+        {
+          "text": "Bajt took the casing off the mast. Know how small that sensor was?"
+        },
+        {
+          "npc": "Szron (radio)",
+          "text": "Small enough I spent a week walking right under it."
+        },
+        {
+          "text": "How many did you pass on the way?"
+        },
+        {
+          "npc": "Szron (radio)",
+          "text": "I'll walk it with the couriers at dawn. This time we'll look up."
+        }
+      ]
+    },
+    {
+      "id": "hela_kuba_market",
+      "lines": [
+        {
+          "text": "Turnips and dried soy again, Hela. Under the overpass that sack cost us twice what it did last week."
+        },
+        {
+          "text": "They see that tired face of yours, Kuba, and charge you the sucker tax. Set it by the pots. I'll work some magic."
+        },
+        {
+          "text": "My knees can't wait for magic. Send Paweł next time. Let him wave the rulebook at them."
+        },
+        {
+          "text": "Paweł would inspect their scales and we'd miss dinner. Here, have some hot broth. Sit a spell."
+        }
+      ]
+    },
+    {
+      "id": "jarek_ewa_courier",
+      "lines": [
+        {
+          "text": "I'm telling you, Ewa, the relay crew saw it. The new guy stopped a container with nothing but Resonance."
+        },
+        {
+          "text": "Jarek, you also heard Orbis was shutting off the Bulwar cameras in June. How about watching the drone routes over the canal?"
+        },
+        {
+          "text": "I did! Two pass the old Helixa sign, then turn toward the Kurogane masts. Still say Szron brought home an ace."
+        },
+        {
+          "text": "Let's hope your ace knows to duck when a sniper's laser comes on. We'll see about the rest."
+        }
+      ]
+    },
+    {
+      "id": "rudy_nina_jukebox",
+      "lines": [
+        {
+          "text": "Rudy, shift that jukebox half a tone. The bass is rattling like a busted Orbis speaker again."
+        },
+        {
+          "text": "That's my glasses rattling, Nina. They know you've been to Bulwar. What'd you bring me this time?"
+        },
+        {
+          "text": "Some clean filters and an old record nobody topside plays anymore. Guy at customs couldn't take his eyes off his phone."
+        },
+        {
+          "text": "Good music earns a double. Watch yourself next time, though. They're changing guards more often on Bulwar."
+        }
+      ]
+    },
+    {
+      "id": "tomasz_rudy_barrel",
+      "lines": [
+        {
+          "text": "Twelve years, Rudy, and that barrel by the kiosks still gives off more heat than half the radiators in the old Niecka blocks."
+        },
+        {
+          "text": "Smoke still stings like it did on day one, Tomasz. Remember the six of us sitting here in the dark without a single lamp?"
+        },
+        {
+          "text": "I do. Nobody thought we'd last till winter. Now we've got a workshop, a radio, even kids running up and down the platform."
+        },
+        {
+          "text": "Long as the Coalition thinks we're a handful of shadows in an old subway, we can keep feeding the fire a little longer."
+        }
+      ]
+    },
+    {
+      "id": "marek_grzes_tunnel",
+      "lines": [
+        {
+          "text": "Marek, it's been too quiet past the west barricade for an hour. Even the rats by the sandbags quit scratching."
+        },
+        {
+          "text": "Sold the last of my jerky in the ticket hall. No food, even the rats go shopping under the overpass."
+        },
+        {
+          "text": "I'm serious. Another scout circled the canal and you've got cells laid out in the ticket booths like a window display."
+        },
+        {
+          "text": "Easy, Grzesiek. Hear anything besides water dripping off the ceiling and we'll pack up shop. Till then, watch the gate."
+        }
+      ]
+    },
+    {
+      "id": "lena_radio_broadcast",
+      "lines": [
+        {
+          "text": "You're on the night frequency, deep in Niecka. This one's for everyone still awake with the lights out."
+        },
+        {
+          "text": "Orbis Grid's news says all's quiet and productivity's up. You know what the silence outside your window costs."
+        },
+        {
+          "text": "Watch yourselves under the overpasses after midnight. Steer clear of the free clinics by the canal. Someone down here is still keeping watch."
+        },
+        {
+          "text": "I'll leave you with a bit of the old signal from before the flood. Cutting the transmitter before they get a fix. Catch you tomorrow."
+        }
+      ]
+    },
+    {
+      "id": "zofia_teo_station",
+      "lines": [
+        {
+          "text": "Teo, that vest is off again. Want to catch pneumonia and end up with those butchers at Helixa?"
+        },
+        {
+          "text": "I'd sooner freeze in the tunnel, Zofia, than let them near me with a free needle. Kamienna used to have a proper infirmary by dispatch."
+        },
+        {
+          "text": "I remember. I'd stop by after my shift sometimes. Before the south track flooded, people knew what medicine they were taking."
+        },
+        {
+          "text": "And the trains ran every ten minutes. Still, we've got you and clean bandages. That's something these days."
+        }
+      ]
+    },
+    {
+      "id": "ola_stas_game",
+      "lines": [
+        {
+          "text": "Okay, Staś, you're a Kurogane drone flying over the tracks. I'm the Courier and I knock all your shots back!"
+        },
+        {
+          "text": "I don't wanna be the drone! I'm always the bad guy and I always fall behind the bench."
+        },
+        {
+          "text": "Somebody has to or who does Iskra fight? We'll swap after. You can have the stick plasma blade."
+        },
+        {
+          "text": "Promise? Don't hit so hard this time. Zofia had to look at my elbow yesterday."
+        }
+      ]
+    },
+    {
+      "id": "ola_stas_cat",
+      "lines": [
+        {
+          "text": "Ola, look! Węgielek isn't scared! I think he's purring. Hear it?"
+        },
+        {
+          "text": "Shh, you'll scare him off. He is! He's purring! He's warm like a little stove."
+        },
+        {
+          "text": "Can we take him back to our room? Then he'd be ours forever."
+        },
+        {
+          "text": "Tomasz says Węgielek's the whole station's cat. We can come see him whenever we want, though."
+        }
+      ]
+    },
+    {
+      "id": "wolan_bajt_night_shift",
+      "lines": [
+        {
+          "text": "Dr. Wolan, these packets from the encrypted Orbis channels show odd overhead when I measure network activity in Niecka."
+        },
+        {
+          "text": "Set those network graphs aside for now, Bajt. Compare them with the last few days of Resonance readings. I want the cortical load threshold."
+        },
+        {
+          "text": "Sure, pulling them up on the other screen. Wish half the servers didn't run as hot as an old blaster in this damp."
+        },
+        {
+          "text": "We can work in peace as long as nobody topside checks our logs. We'll trade off on night watch in an hour."
+        }
+      ]
+    },
+    {
+      "id": "witek_bag_drill",
+      "lines": [
+        {
+          "text": "One, two, three. From the hip. Stop on the third cut and you'll eat a counter in the cage."
+        },
+        {
+          "text": "Guard up, elbow in. You've got a split second to parry. That round won't slow down for you."
+        },
+        {
+          "text": "Breathe. Sidestep. Come down hard. Ten more sets before this hall goes quiet."
+        },
+        {
+          "text": "Fuck, there goes the seam on the bag again. Mira'll kill me if I come begging for another strip of tape."
+        }
+      ]
+    },
+    {
+      "id": "hela_jarek_ewa_supper",
+      "lines": [
+        {
+          "text": "Slide your bowl over, Ewa. There's more hot soup. Back from Niecka and you haven't even got that wet coat off."
+        },
+        {
+          "text": "Heard what they're saying under the overpass? A whole patrol vanished by the Orbis tower last night. Nobody knows who took them."
+        },
+        {
+          "text": "Jarek, let her eat. She's barely in out of the rain and you're serving up market gossip for dinner."
+        },
+        {
+          "text": "It's true, Hela! The night crew at the relay said even the signatures disappeared from..."
+        },
+        {
+          "text": "Jarek, shut up and eat your turnip. I'm back on canal duty at midnight. Give the rumors a rest."
+        }
+      ]
+    },
+    {
+      "id": "tomasz_nina_dance",
+      "lines": [
+        {
+          "text": "Tomasz, leave that barrel for a minute. Come over to the jukebox. Found some old vinyl on Bulwar that's still got a few plays in it."
+        },
+        {
+          "text": "These knees are only good for sitting by the fire, Nina. Leave the dancing to kids with some spring in their legs."
+        },
+        {
+          "text": "Quit hiding behind your age. Everybody walks around here stiff as a Kurogane guard. One song won't kill you."
+        },
+        {
+          "text": "Ah, those dances by the platform before the big flood. Somebody used to wire the speakers straight into the lights."
+        },
+        {
+          "text": "That's what I mean, old man. Give the record three minutes. Let this station remember it's alive."
+        }
+      ]
+    },
+    {
+      "id": "mira_workbench",
+      "lines": [
+        {
+          "text": "Right. One more contact on the emitter coil and the voltage should hold steady."
+        },
+        {
+          "text": "Who soldered this, and were they wearing welding gloves? The rail's bent and there's solder down the side."
+        },
+        {
+          "text": "Fuck. Another short to ground. Good thing I took my fingers off the housing before it arced."
+        },
+        {
+          "text": "Right. In goes Iga's spare relay. If she doesn't notice till tonight, I might live."
+        }
+      ]
+    },
+    {
+      "id": "iga_wiring",
+      "lines": [
+        {
+          "text": "Great. Left phase is flickering again. This wiring's been here since the first trains, before the flood."
+        },
+        {
+          "text": "Damn it. The whole box is green from the damp. Those fuses are hanging on out of courtesy."
+        },
+        {
+          "text": "And of course we're two relays short. Mira's using my wall as her personal parts bin again."
+        },
+        {
+          "text": "If those pumps quit tonight and we're ankle-deep in Niecka water, I'll jam this scrap in her welder myself."
+        }
+      ]
+    },
+    {
+      "id": "teo_old_trains",
+      "lines": [
+        {
+          "text": "Six oh two. Train out of Kamienna never left a minute late... even when it was bucketing down topside."
+        },
+        {
+          "text": "There was a little click at the rail joint before the second switch. Could've shut your eyes and known when to brake."
+        },
+        {
+          "text": "Transformers would hum on platform two. The night shift from Huty would doze off on the benches."
+        },
+        {
+          "text": "Now it's just pumps and rain coming through the grate over the stairs. But behind my curtain in the locker room, I close my eyes and still feel the rails shake under my bunk."
+        }
+      ]
+    },
+    {
+      "id": "szron_planning",
+      "lines": [
+        {
+          "text": "Two recon teams back at four. Third holds the west stairs till the scanners go quiet."
+        },
+        {
+          "text": "One short on the north flank. Three hours short on sleep, every one of us. Got to trim that schedule again."
+        },
+        {
+          "text": "Midnight. Six minutes between Kurogane patrol shifts. Enough if everyone's on time."
+        }
+      ]
+    },
+    {
+      "id": "bogna_feliks_mending",
+      "lines": [
+        {
+          "text": "Look at these boots, Feliks. Somebody must've walked straight through the Niecka canal after night shift. The sole squelches."
+        },
+        {
+          "text": "Ewa. Only one who comes back that muddy without a word. Put them by the heat. I'll stitch them when they're dry."
+        },
+        {
+          "text": "Sole's split right at the toe and the upper's barely hanging on. Thought they were headed for the bin."
+        },
+        {
+          "text": "Shame to waste good leather. I'll cut a patch from an old belt and wax it. Good for a few more night rounds."
+        },
+        {
+          "text": "Too right. Nothing goes to waste in Kamienna. If it can't go back on a scout's feet, I can use it for rags."
+        }
+      ]
+    },
+    {
+      "id": "wolan_bajt_kaseta",
+      "lines": [
+        {
+          "text": "Doctor, that cartridge from the mast has a Helixa batch number. Look like anything you've seen?"
+        },
+        {
+          "text": "Let me see the number. ... No. I haven't. Write it down, please. Don't send it anywhere."
+        },
+        {
+          "text": "Send it? I hardly dare breathe near that thing."
+        },
+        {
+          "text": "Good. I'll check the archive tomorrow morning."
+        }
+      ]
+    },
+    {
+      "id": "mira_tomasz_tarcze",
+      "lines": [
+        {
+          "text": "Tomasz, ever seen shield troops like that? Full ballistic shield, stiff as a steel door."
+        },
+        {
+          "text": "Never in Niecka. Kurogane used to save them for the big jobs. Something at the port's worth guarding."
+        },
+        {
+          "text": "Class K."
+        },
+        {
+          "text": "Mm. Ask Szron what that means. Those letters aren't my department."
+        }
+      ]
+    },
+    {
+      "id": "iga_szron_miska",
+      "lines": [
+        {
+          "text": "Captain, Hela left you a bowl. It's getting cold."
+        },
+        {
+          "text": "In a minute."
+        },
+        {
+          "text": "That board won't turn back the clock, Captain."
+        },
+        {
+          "text": "I know, Iga. Back to your pumps."
+        }
+      ]
+    },
+    {
+      "id": "teo_zofia_last_train",
+      "lines": [
+        {
+          "text": "That train on the north track? I drove it in the night the line closed. They told me to kill the headlights and leave the keys at dispatch."
+        },
+        {
+          "text": "I remember, Teo. People stood at the gates with everything they owned in shopping bags. Nobody believed the subway was closing for good."
+        },
+        {
+          "text": "Just repairs to the tunnel under the river, they said. Two weeks, tops. Twenty years later I'm still sleeping three walls away from my cab."
+        },
+        {
+          "text": "At least your train still has a roof over it and keeps Mira's shop warm. Lie still now. That cough's starting up again."
+        }
+      ]
+    },
+    {
+      "id": "tomasz_nina_first_settlers",
+      "lines": [
+        {
+          "text": "Tomasz, who first came down to Kamienna after the flood? Szron won't talk about it."
+        },
+        {
+          "text": "Szron, me and three of the old dock crew. We came down the escalator shaft on ropes. All the gates were welded shut."
+        },
+        {
+          "text": "And you just stayed? In a dark tunnel full of water?"
+        },
+        {
+          "text": "Teo found dry cable in the switch room. I lit some old railroad ties in this barrel. Once there was a fire and a roof, more people came down."
+        }
+      ]
+    },
+    {
+      "id": "marek_kuba_bargain",
+      "lines": [
+        {
+          "text": "Kuba, easy with that crate by the gates! Those are Mira's capacitors in there, not turnips for Hela."
+        },
+        {
+          "text": "Maybe if you'd written “light” on the lid, my back would've gone easier on it. Where do I put it, ticket booth three?"
+        },
+        {
+          "text": "You nuts? Węgielek sleeps in booth three. Last time I moved his blanket two inches he clawed up the best holster I had for sale."
+        },
+        {
+          "text": "Great. Even the cat gets his own place with a window in this Hideout. I get to hump sacks across the walkways."
+        }
+      ]
+    },
+    {
+      "id": "hela_bogna_feliks_rations",
+      "lines": [
+        {
+          "text": "Bogna, Feliks, put the needles and awls down for ten minutes. Once the stew gets cold even a scout can't chew through that soy."
+        },
+        {
+          "text": "Coming, Hela. Just finishing a patch on this sleeve. Be nice to get something in that pot that didn't grow in the shade of an overpass."
+        },
+        {
+          "text": "Quit griping, Bogna. Long as there's no sole from my bench in my bowl, Hela's cooking is fine by me."
+        },
+        {
+          "text": "Very funny, cobbler. One more word about my cooking and tomorrow you both get plain turnip water for seconds."
+        }
+      ]
+    },
+    {
+      "id": "wolan_bajt_stolen_power",
+      "lines": [
+        {
+          "text": "Doctor, bus voltage is wandering again. Iga's drawing full power from the Kurogane substation. Bet Mira's fired up the welder in her car."
+        },
+        {
+          "text": "Switch the terminal to the buffer capacitors, Bajt. I'm not losing node calibration every time someone welds on the platform."
+        },
+        {
+          "text": "Switching now. Best part? Kurogane still logs our power draw as “emergency lighting, disused tunnel.”"
+        },
+        {
+          "text": "Let's keep it that way. As long as their accountants believe in those lights, our servers get free cooling."
+        }
+      ]
+    },
+    {
+      "id": "szron_mira_flooded_track",
+      "lines": [
+        {
+          "text": "Mira, Iga says the water in the south basin is up three centimeters. Ease off the power in the car while the pumps are running."
+        },
+        {
+          "text": "Captain, half that leak's coming through a cracked ceiling panel. Best I can do in winter is put a bigger bucket under it."
+        },
+        {
+          "text": "A bucket won't keep the way to platform two dry. If the walkways flood, Kuba can't get supplies through from the ticket hall."
+        },
+        {
+          "text": "Fine. I'll shut the induction furnace down overnight. If we're short on heat-treated blade cells tomorrow, the Courier can take it up with the switch room."
+        }
+      ]
+    },
+    {
+      "id": "grzes_pawel_gallery_watch",
+      "lines": [
+        {
+          "text": "Grzesiek, how's the west gate? Saw from the walkway you'd swung the searchlight onto the left rail."
+        },
+        {
+          "text": "Something rang against steel past the barricade twenty minutes ago. Sounded like an old signal coming down. Too quiet in there since."
+        },
+        {
+          "text": "Bajt's scanners are clear. I'll double the rounds on both galleries anyway. With a roof this high, tunnel echoes carry right up to the arch."
+        },
+        {
+          "text": "I've got my finger on the lamp switch. Anything glints between those sandbags, this whole hall's gonna know about it."
+        }
+      ]
+    },
+    {
+      "id": "tomasz_nina_missing_wall",
+      "lines": [
+        {
+          "text": "See the new photo, Nina? Someone pinned it up in the alcove behind the bar this morning. Night shift at the locks. Kid was barely twenty."
+        },
+        {
+          "text": "I saw. Left some candles from my last run by the wall of the missing. These stay lit even in the draft off the platform."
+        },
+        {
+          "text": "Marta, Piotr, Mateusz... Less room on those tiles every day, and Orbis is still calling it voluntary relocation."
+        },
+        {
+          "text": "That's why I leave the jukebox on till morning, Tomasz. If one of them finds their way back through the tunnels, they'll hear us waiting."
+        }
+      ]
+    },
+    {
+      "id": "ola_stas_kuba_cat_crown",
+      "lines": [
+        {
+          "text": "Hey, little ones, out from under my feet! I trip on those chalk boxes and platform two's getting buried in dried turnips."
+        },
+        {
+          "text": "Watch the lines, Kuba! You're stepping on our crown! Węgielek caught a huge rat by the ticket booths so we made him king of the station."
+        },
+        {
+          "text": "We even left him some sausage under the gallery stairs. He ate it and went right back to sleep behind the glass in his booth."
+        },
+        {
+          "text": "Smart cat. Eats his ration, naps in a dry booth, nobody asks him to haul sacks across the tracks."
+        }
+      ]
+    },
+    {
+      "id": "lena_iga_night_hum",
+      "lines": [
+        {
+          "text": "Iga, can you hear me through the wall? I'm live across Niecka in three minutes. Keep your hands off the main fuse."
+        },
+        {
+          "text": "Relax, Lena. Your mixing desk's on its own circuit. Even if Kurogane sends a test pulse down the line, your radio will stay in phase."
+        },
+        {
+          "text": "Thanks. Since midnight I've had this low rumble in my headphones from the west tunnel. Feels like something's vibrating under the ballast."
+        },
+        {
+          "text": "I feel it on the transformer casing too. You stay on the mic. I'll watch the meters till the scouts get back."
+        }
+      ]
+    },
+    {
+      "id": "kaja_bruno_irena_fire",
+      "lines": [
+        {
+          "text": "Twenty years since the last train and I still look down the west tunnel expecting headlights to swing around the bend."
+        },
+        {
+          "text": "You'll see a rat in a hard hat first, Irena. I took up two lengths of rail past the barricade myself. No track drone's getting onto the platform."
+        },
+        {
+          "text": "Good thing, too. Got enough oak ties out of that track to keep this barrel burning till next winter."
+        },
+        {
+          "text": "Laugh all you like. Long as that fire's lit on platform two, every courier coming in from the dark knows they're home."
+        },
+        {
+          "text": "That's why I stay awake on watch, conductor. Pass me two more dry slats from under the bench. Fog's rolling in off the flooded track again."
+        }
+      ]
+    },
+    {
+      "id": "olek_hela_noodles",
+      "lines": [
+        {
+          "text": "Hela, that broth from your cart's saving my life! It's so cold under the overpass the Kurogane patrols have their visors frozen to their helmets."
+        },
+        {
+          "text": "Less talk, more noodles, Olek. They're getting cold. What are they shouting at the market under the viaduct now?"
+        },
+        {
+          "text": "Word is Orbis doubled the bounty for leads on Resonants. The traders still point the drones down dead ends by the canal."
+        },
+        {
+          "text": "Everyone in Niecka knows who patches their roof and who puts up gates. Here, have seconds. Get that report in before Szron starts whistling."
+        }
+      ]
+    },
+    {
+      "id": "lucja_kaja_laundry",
+      "lines": [
+        {
+          "text": "Kaja, easy on the fire! You're smoking my sheets. Two days they took to dry, and now they'll smell like old railroad ties."
+        },
+        {
+          "text": "Try the other line. Without this fire the platform would frost over and you'd be hanging ice out to dry."
+        },
+        {
+          "text": "I know, I know, you're saving our skins. But Bruno's shirt still smells of grease. Add tar and I'll never wash it out."
+        },
+        {
+          "text": "Bring it here. I'll dry it over the embers. Smoke'll clear by morning. Ask him about that sleeve first."
+        }
+      ]
+    }
+  ]
+}

@@ -37,6 +37,7 @@ import {
   Y_R6_CEIL,
   Y_R7_CEIL,
   blastDoorFrame,
+  box,
   catwalkRailing,
   cofferedCeilingSlab,
   controlWindowWall,
@@ -70,14 +71,14 @@ function structure(k, placer) {
   deck(k, R(-10, -6, -37, -36), Y_G1, MAT_TILE, SLAB);
 
   // Podbudowa konstrukcyjna i kanały kablowe pod R3 i R8 (§3.3.A: Z ∈ [-36, -22], y = -0.60..+4.40 m).
-  solid(k, R(-22, 22, -36, -22), -0.6, Y_G1 - SLAB, MAT_CONCRETE, {
+  solid(k, R(-22, 22, -36, -22.2), -0.6, Y_G1 - SLAB, MAT_CONCRETE, {
     walkable: false,
   });
 
   // Galerie obwodowe Poziomu 1 (G1, y = +4.80 m, szer. 4.0 m) w Hali Reaktora R2:
   // Narożniki NW i NE używają modelu pomostu `fus_catwalk_deck` (4.0 × 0.4 × 4.0 m, walkable: true).
-  prop(k, 'fus_catwalk_deck', -20, -20, Y_G1 - SLAB, 0, { walkable: true });
-  prop(k, 'fus_catwalk_deck', 20, -20, Y_G1 - SLAB, 0, { walkable: true });
+  prop(k, 'fus_catwalk_deck', -19.8, -20, Y_G1 - SLAB, 0, { walkable: true });
+  prop(k, 'fus_catwalk_deck', 19.8, -20, Y_G1 - SLAB, 0, { walkable: true });
   deck(k, ROOMS.G1_N, Y_G1, MAT_GRATING, SLAB);
   deck(k, ROOMS.G1_W, Y_G1, MAT_GRATING, SLAB);
   deck(k, ROOMS.G1_E, Y_G1, MAT_GRATING, SLAB);
@@ -260,7 +261,7 @@ function structure(k, placer) {
 
   // --- Ściana północna Hali Reaktora R2 (Z = -22, X ∈ [-22, 22]) oraz R3 Sterownia i R8 Biuro na G1 ---
   // Dolna część pod Galerią Północną G1-N (y = 0.0..4.8 m):
-  segmentedWall(k, 'x', -22, -22, 22, Y_L0, Y_G1, MAT_CONCRETE);
+  segmentedWall(k, 'x', -22, -22, 22, Y_L0, Y_G1 - SLAB, MAT_CONCRETE);
 
   // Poziom G1 (y = 4.8..9.6 m, styk G1-N <-> R3/R8):
   // - 2 portale do Sterowni R3: X ∈ [-20, -16] oraz X ∈ [1, 5],
@@ -397,7 +398,7 @@ function circulation(k, placer) {
     Y_G2,
     6.0,
     'neon_amber',
-    [1],
+    [-1, 1],
   );
   placer.reserve(R(-21.8, -18.8, 15.6, 16.4), Y_G1);
   placer.reserve(R(-21.8, -18.8, 5.6, 6.4), Y_G2);
@@ -413,7 +414,7 @@ function circulation(k, placer) {
     Y_G2,
     6.0,
     'neon_amber',
-    [-1],
+    [-1, 1],
   );
   placer.reserve(R(18.8, 21.8, 15.6, 16.4), Y_G1);
   placer.reserve(R(18.8, 21.8, 5.6, 6.4), Y_G2);
@@ -427,8 +428,8 @@ function rails(k) {
   catwalkRailing(k, 'x', -18.09, -14.5, 14.5, Y_G1);
 
   // Wewnętrzne krawędzie Galerii Zachodniej G1-W (X = -18.09) i Wschodniej G1-E (X = +18.09) na Z ∈ [-18, +6].
-  catwalkRailing(k, 'z', -18.09, -18.0, 5.8, Y_G1);
-  catwalkRailing(k, 'z', 18.09, -18.0, 5.8, Y_G1);
+  catwalkRailing(k, 'z', -18.09, -18.0, 5.91, Y_G1);
+  catwalkRailing(k, 'z', 18.09, -18.0, 5.91, Y_G1);
   // Poprzeczne barierki zamykające południowy koniec G1-W i G1-E przed szybem Ramp #5 i #6 (Z = +5.91).
   catwalkRailing(k, 'x', 5.91, -21.8, -18.1, Y_G1);
   catwalkRailing(k, 'x', 5.91, 18.1, 21.8, Y_G1);
@@ -440,11 +441,15 @@ function rails(k) {
   catwalkRailing(k, 'x', 16.09, 16.1, 18.8, Y_G1);
 
   // 2. Poziom Galerii 2 (G2, y = +9.60 m):
-  // Południowa krawędź Galerii Górnej Północnej G2-N (Z = -18.89, X ∈ [-18.8, +18.8]).
-  catwalkRailing(k, 'x', -18.89, -18.8, 18.8, Y_G2);
+  // Pełna osłona na odcinku barierki zasłania północny spawn od śluzy wejściowej.
+  catwalkRailing(k, 'x', -18.89, -18.8, -1.2, Y_G2);
+  box(k, 0, Y_G2 + 1.05, -18.92, 2.4, 2.1, 0.24, MAT_SHIELD, {
+    walkable: false,
+  });
+  catwalkRailing(k, 'x', -18.89, 1.2, 18.8, Y_G2);
   // Wewnętrzne krawędzie Galerii Górnej Zachodniej G2-W (X = -18.89) i Wschodniej G2-E (X = +18.89) na Z ∈ [-18.8, +5.8].
-  catwalkRailing(k, 'z', -18.89, -18.8, 5.8, Y_G2);
-  catwalkRailing(k, 'z', 18.89, -18.8, 5.8, Y_G2);
+  catwalkRailing(k, 'z', -18.89, -18.8, 6, Y_G2);
+  catwalkRailing(k, 'z', 18.89, -18.8, 6, Y_G2);
 }
 
 export default function generate() {

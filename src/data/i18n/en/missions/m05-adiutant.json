@@ -1,0 +1,167 @@
+{
+  "title": "The Adjutant",
+  "summary": "Chase Hanna Wirska's convoy across the Huty rooftops. Bypass the bulkheads, beat the snipers and escort, take her card for Brandt's security network and vanish down the service shaft.",
+  "objectives": [
+    {
+      "id": "estakada",
+      "label": "Catch the convoy beyond the overpass"
+    },
+    {
+      "id": "suwnice",
+      "label": "Cut across the gantry cranes"
+    },
+    {
+      "id": "ladowisko",
+      "label": "Reach the pad before the transport"
+    },
+    {
+      "id": "karta",
+      "label": "Beat the escort and take Wirska's card"
+    },
+    {
+      "id": "exit",
+      "label": "Escape down the shaft behind the stacks"
+    }
+  ],
+  "briefing": [
+    {
+      "text": "Brandt cut Huty off the grid. His adjutant, Hanna Wirska, is taking a physical access card to the landing pad."
+    },
+    {
+      "text": "Take the roofs. Pipes above the bulkheads. You can slide under the side shutter."
+    },
+    {
+      "text": "Take out the escort. Spare Wirska. We need that card intact."
+    }
+  ],
+  "debrief": [
+    {
+      "text": "Card's clean. No remote wipe. We've got the service entrance under the foundry and the key to Brandt's security network."
+    },
+    {
+      "text": "Death certificate, Szron? All week you talked like you knew Brandt from the papers."
+    },
+    {
+      "text": "I served under him. Nine years ago."
+    },
+    {
+      "text": "There was a kid at one valve with a wrench. Sixteen, maybe. Wirska reports in an hour. Then Brandt knows everything. We go tonight."
+    },
+    {
+      "text": "Foundry runs all night. Furnace noise will cover our entry."
+    },
+    {
+      "text": "Card opens the lower service doors. Gear up, Courier."
+    }
+  ],
+  "radio": [
+    {
+      "lines": [
+        {
+          "text": "Wirska's card is pinging a hundred meters ahead, fourth-floor level. They're already moving toward the overpass.",
+          "shortText": "Wirska's on the upper overpasses. Card signal's ahead."
+        },
+        {
+          "text": "Go after them. Don't get stuck trading shots on the walkways if you can get past."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Wirska. I know her file. Lose the escort and she won't fight to the last round. But she's got a fifteen-minute lead and a clear road."
+        },
+        {
+          "text": "Wind that high can knock you off a wet pipe. Watch the edge, Courier."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Bastards sealed the main lock on the overpass! Clock's running. You've got ninety seconds to break through or they'll reach the pad early!",
+          "shortText": "Main lock's shut! Clock's running. Shortcut by the side shutter."
+        },
+        {
+          "text": "Right of the gate, by the junction boxes. Service shutter's twenty centimeters off the concrete. Slide under. Forget the lock!",
+          "shortText": "Side shutter's ajar. Slide under or jump across the vents."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Back on their tail! They've taken the fast route to the old gantry cranes."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Old pipes and half-open service shutters everywhere. Why pick a lock when you can go over or slide under?"
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Here's the fun part. Shields on the lower walkway, yellow crane arms over a drop up top. Dash in midair or you won't make the next roof.",
+          "shortText": "Shields on the lower walkway. Take the crane beams up top. Double jump and dash the gaps."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "If she makes that chopper, the card leaves the sector.",
+          "shortText": "Pad ahead. Get there before the transport!"
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Watch it! Red lines in the rain. Snipers on the high ledges around the pad. Keep moving on the apron.",
+          "shortText": "Snipers on the upper ledges! Keep moving on the apron."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Wirska's at the railing! Transport coming from the east. One minute to clear the roof!",
+          "shortText": "Wirska's at the rail! Finish the escort on the pad and take the card."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Wirska, open channel. “Fuck this. I'm done. A director's signature isn't worth a bullet. Card's in my right jacket pocket.”"
+        },
+        {
+          "text": "Leave the gun where it is, Lieutenant. The card and tonight's shift codes."
+        },
+        {
+          "text": "Wirska asks, “Wait... I know that voice. Szron?”"
+        },
+        {
+          "text": "Your radio stays with us. By the time your ride gets here, we'll be out of the sector."
+        },
+        {
+          "text": "Wirska says, “Impossible... Brandt told the whole garrison you drowned in Niecka nine years ago. They read out your death certificate at the briefing after the pump station.”"
+        },
+        {
+          "text": "Guess he didn't read to the end. Take the card, Courier. Down the shaft behind the stacks."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "K-112's blood pressure is still very low. Brandt's server's our only chance to find out why Helixa buys those readings."
+        }
+      ]
+    }
+  ]
+}

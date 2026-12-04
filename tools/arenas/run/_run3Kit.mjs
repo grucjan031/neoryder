@@ -123,9 +123,42 @@ export function deco(k, model, x, y, z, yaw = 0, scale) {
   return k.deco(model, x, y, z, yaw, scale);
 }
 
+/** Piony przyścienne mają kolizję na rurach, z wolnym miejscem między nimi. */
+export function wallPipeRun(k, x, y, z, yaw, scale) {
+  deco(k, 'city_pipe_run', x, y, z, yaw, scale);
+  const modelScale = scale ?? 1;
+  const sin = Math.sin(yaw);
+  const cos = Math.cos(yaw);
+  // Środki i średnice odcinków odpowiadają geometrii city_pipe_run.
+  for (const [pipeX, diameter] of [[-0.18, 0.15], [0.16, 0.09]]) {
+    for (const [x0, y0, x1, y1] of [
+      [pipeX, 0.08, pipeX, 2.7],
+      [pipeX, 2.7, pipeX + 0.2, 2.9],
+      [pipeX + 0.2, 2.9, pipeX + 0.2, 5.85],
+    ]) {
+      const localX = (x0 + x1) / 2;
+      box(
+        k,
+        x + modelScale * (localX * cos + 0.22 * sin),
+        y + (modelScale * (y0 + y1)) / 2,
+        z + modelScale * (-localX * sin + 0.22 * cos),
+        diameter * modelScale,
+        Math.hypot(x1 - x0, y1 - y0) * modelScale,
+        diameter * modelScale,
+        'metal',
+        {
+          rotation: vec(0, yaw, -Math.atan2(x1 - x0, y1 - y0)),
+          visible: false,
+          walkable: false,
+        },
+      );
+    }
+  }
+}
+
 /**
  * Oprawa sufitowa `lab_ceiling_strip` (`2.4 × 0.35 × 0.6 m`, `CEILING_FIXTURES`):
- * montowana 0.35 m poniżej spodu stropu `ceilingY`, tak by uchwyty miały styk ze stropem.
+ * montowana poniżej powierzchni `ceilingY`, do której dochodzą uchwyty.
  */
 export function ceilingStrip(k, x, ceilingY, z, yaw = 0) {
   return deco(k, 'lab_ceiling_strip', x, ceilingY - 0.35, z, yaw);
@@ -197,8 +230,7 @@ export function blastDoorFrame(k, x, y, z, turn = 0) {
 }
 
 /**
- * Kabina prysznica dekontaminacyjnego `lab_decon_shower` (`1.8 × 2.4 × 1.6 m`, `WALL_FIXTURES`):
- * dekoracja + 2 boczne niewidoczne kolidery ścianek (`0.12 × 2.4 × 1.6 m`).
+ * Kabina prysznica: osobne kolidery brodzika, dwóch ścianek i górnej obudowy.
  */
 export function deconShower(k, placer, x, y, z, turn = 0) {
   const odd = Math.abs(turn) % 2 === 1;
@@ -206,14 +238,32 @@ export function deconShower(k, placer, x, y, z, turn = 0) {
   for (const side of [-1, 1]) {
     const px = odd ? x : x + side * 0.84;
     const pz = odd ? z + side * 0.84 : z;
-    const sx = odd ? 1.6 : 0.12;
-    const sz = odd ? 0.12 : 1.6;
+    const sx = odd ? 1.56 : 0.12;
+    const sz = odd ? 0.12 : 1.56;
     placer.reserve(R(px - sx / 2, px + sx / 2, pz - sz / 2, pz + sz / 2), y);
-    box(k, px, y + 1.2, pz, sx, 2.4, sz, 'glass_clear', {
+    box(k, px, y + 1.18, pz, sx, 2.1, sz, 'glass_clear', {
       visible: false,
       walkable: false,
     });
   }
+  for (const [bottom, height] of [
+    [0, 0.13],
+    [2.21, 0.19],
+  ])
+    box(
+      k,
+      x,
+      y + bottom + height / 2,
+      z,
+      odd ? 1.6 : 1.8,
+      height,
+      odd ? 1.8 : 1.6,
+      'metal',
+      {
+        visible: false,
+        walkable: false,
+      },
+    );
 }
 
 /**

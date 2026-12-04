@@ -1,0 +1,21 @@
+{
+  "title": "Time Trial",
+  "medals": {
+    "gold": "Gold",
+    "silver": "Silver",
+    "bronze": "Bronze",
+    "none": "No medal"
+  },
+  "goldRemaining": "Time to gold",
+  "goldPassed": "Gold time exceeded",
+  "firstRecord": "First record",
+  "recordDelta": "Difference from best",
+  "bestTime": "Best time",
+  "reward": "First medal reward for this tier",
+  "board": "Local top five",
+  "emptyBoard": "No completed attempts",
+  "columns": ["Rank", "Time", "Date"],
+  "retry": "Try again",
+  "back": "Return to hideout",
+  "failure": "Attempt failed."
+}

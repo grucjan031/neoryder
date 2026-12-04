@@ -18,6 +18,61 @@ export const NORTH = 25;
 /** Wysokość w świetle kondygnacji: L2 sięga stropu dachu (5,2 m), niższe 4,8 m. */
 export const storyH = (level) => (level === 2 ? ROOF - LEVELS[2] : STORY);
 
+const textureSizes = new Map(
+  JSON.parse(
+    readFileSync(
+      new URL('../../textures/catalog.json', import.meta.url),
+      'utf8',
+    ),
+  ).map(({ id, width, height }) => [id, { width, height }]),
+);
+
+export function textureAspect(texture) {
+  const size = textureSizes.get(texture);
+  if (!size) throw new Error(`Brak wymiarów tekstury ${texture}.`);
+  return size.width / size.height;
+}
+
+export function fitSign(texture, width, height) {
+  const aspect = textureAspect(texture);
+  const w = Math.min(width, height * aspect);
+  return { w, h: w / aspect };
+}
+
+// Boczne fartuchy górnych grzebieni sięgają 0,6 m pod spocznik.
+const escalatorLandings = [
+  { y: LEVELS[1], x: 4.8, z0: 5.4, z1: 6 },
+  { y: LEVELS[1], x: -4.8, z0: -18.6, z1: -18 },
+  { y: LEVELS[2], x: -4.8, z0: 16.4, z1: 17 },
+  { y: LEVELS[2], x: 4.8, z0: -7.6, z1: -7 },
+];
+
+export function landingRects(rect, y) {
+  let parts = [rect];
+  for (const { y: level, x, z0, z1 } of escalatorLandings) {
+    if (level !== y) continue;
+    for (const [a, b] of [
+      [x - 1.21, x - 1],
+      [x + 1, x + 1.21],
+    ]) {
+      parts = parts.flatMap(({ minX, maxX, minZ, maxZ }) => {
+        const x0 = Math.max(a, minX),
+          x1 = Math.min(b, maxX);
+        const low = Math.max(z0, minZ),
+          high = Math.min(z1, maxZ);
+        if (x1 <= x0 || high <= low) return [R(minX, maxX, minZ, maxZ)];
+        return [
+          R(minX, x0, minZ, maxZ),
+          R(x1, maxX, minZ, maxZ),
+          R(x0, x1, minZ, low),
+          R(x0, x1, high, maxZ),
+        ].filter((r) => r.maxX - r.minX > 1e-6 && r.maxZ - r.minZ > 1e-6);
+      });
+    }
+  }
+  return parts;
+}
+
 const measured = JSON.parse(
   readFileSync(
     new URL('../../../src/data/render/mapModelBounds.json', import.meta.url),

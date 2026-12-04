@@ -10,8 +10,12 @@ import {
   STORY,
   box,
   deco,
+  dims,
+  fitSign,
+  landingRects,
   prop,
   solid,
+  textureAspect,
   vec,
 } from './_run2Kit.mjs';
 
@@ -43,24 +47,43 @@ function mark(
   });
 }
 
-/** Stojak promocyjny: dekoracja z niewidocznym kolliderem (blok modelu ma inny wymiar niż pomiar). */
+function tiledMark(k, texture, x, y, z, width, height, yaw, tint, opacity) {
+  const repeats = Math.max(
+    1,
+    Math.round(width / (height * textureAspect(texture))),
+  );
+  const tileWidth = width / repeats;
+  for (let i = 0; i < repeats; i++) {
+    const offset = (i + 0.5) * tileWidth - width / 2;
+    mark(
+      k,
+      texture,
+      x + Math.cos(yaw) * offset,
+      y,
+      z - Math.sin(yaw) * offset,
+      tileWidth,
+      height,
+      yaw,
+      tint,
+      opacity,
+    );
+  }
+}
+
 function promo(k, p, x, z) {
-  p.reserve(R(x - 0.4, x + 0.4, z - 0.4, z + 0.4), 0);
-  deco(k, 'mall_promo_stand', x, 0, z, 0);
-  k.arena.block({
-    size: vec(0.8, 1.354, 0.8),
-    position: vec(x, 0.677, z),
-    material: 'metal',
-    visible: false,
-  });
+  const model = 'mall_promo_stand';
+  const { w, h, d } = dims(model);
+  p.reserve(R(x - w / 2, x + w / 2, z - d / 2, z + d / 2), 0);
+  deco(k, model, x, 0, z);
+  box(k, x, h / 2, z, w, h, d, 'metal', { visible: false });
 }
 
 /**
  * Zamknięte witryny z kratami na południowych ścianach pięter i na ślepych ścianach końców pasaży:
- * zamiast pustych kafelków są drzwi/witryny, szyldy i własne światło. Kolizja stoi tuż przed ścianą.
+ * zamiast pustych kafelków są drzwi/witryny, szyldy i własne światło.
  */
 function facades(k, p) {
-  const place = (x, z, y, yaw, w, d, texture, tint) => {
+  const place = (x, z, y, yaw, texture, tint) => {
     deco(k, 'mall_storefront', x, y, z, yaw);
     const sideways = Math.abs(Math.sin(yaw)) > 0.5;
     const ox = sideways ? Math.sin(yaw) : 0,
@@ -68,27 +91,56 @@ function facades(k, p) {
     deco(k, 'mall_shutter_grille', x + ox * 0.1, y, z + oz * 0.1, yaw);
     box(
       k,
-      x + ox * 0.25,
+      x + ox * 0.1,
       y + 1.8,
-      z + oz * 0.25,
-      sideways ? d : w,
+      z + oz * 0.1,
+      sideways ? 0.18 : 4,
       3.6,
-      sideways ? w : d,
+      sideways ? 4 : 0.18,
       'metal',
       { visible: false, walkable: false },
     );
+    for (const edge of [-2.9, -2.1, 2.1, 2.9])
+      box(
+        k,
+        x + ox * 0.245 + oz * edge,
+        y + 1.8,
+        z + oz * 0.245 + ox * edge,
+        sideways ? 0.49 : 0.2,
+        3.6,
+        sideways ? 0.2 : 0.49,
+        'metal',
+        { visible: false, walkable: false },
+      );
+    box(
+      k,
+      x + ox * 0.48,
+      y + 4.15,
+      z + oz * 0.48,
+      sideways ? 0.095 : 2.75,
+      0.86,
+      sideways ? 2.75 : 0.095,
+      'trim',
+      { walkable: false },
+    );
+    const size = fitSign(texture, 2.6, 0.8);
     k.neon(
       texture,
       x + ox * 0.55,
       y + 4.15,
       z + oz * 0.55,
-      2.6,
-      0.8,
+      size.w,
+      size.h,
       yaw,
       tint,
       0,
     );
-    k.light(x + ox * 1.6, y + 3.3, z + oz * 1.6, tint, 16, 9, {
+    const lx = x + ox * 2.15,
+      lz = sideways ? 23.3 : z + oz * 2.15;
+    const ceiling = y === LEVELS[2] ? ROOF : y + STORY - 0.14;
+    const base = ceilingPanel(k, lx, ceiling, lz, yaw + Q);
+    k.light(lx, base - 0.05, lz, tint, 16, 9, {
+      floorY: y,
       groundGlow: false,
     });
     p.reserve(
@@ -100,13 +152,13 @@ function facades(k, p) {
   };
   for (const level of [1, 2]) {
     const y = LEVELS[level];
-    place(-8, 25, y, PI, 6, 0.5, 'mall_opening', C.green);
-    place(8, 25, y, PI, 6, 0.5, 'mall_new_collection', C.amber);
+    place(-8, 25, y, PI, 'mall_opening', C.green);
+    place(8, 25, y, PI, 'mall_new_collection', C.amber);
   }
   for (const level of [0, 1, 2]) {
     const y = LEVELS[level];
-    place(-18, 21.5, y, Q, 6, 0.5, 'mall_fashion', C.violet);
-    place(18, 21.5, y, -Q, 6, 0.5, 'mall_sale', C.amber);
+    place(-18, 21.5, y, Q, 'mall_fashion', C.violet);
+    place(18, 21.5, y, -Q, 'mall_sale', C.amber);
   }
 }
 
@@ -153,7 +205,7 @@ function groundFloor(k, p) {
     p.prop('mall_bench', x, z + 1.9);
   }
   // Trzecia wyspa i planter przy ESC-1 przełamują wschodnią część atrium.
-  p.prop('mall_planter', 9.6, 9.6);
+  p.prop('mall_planter', 9.2, 9.6);
   p.prop('mall_bench', 9.6, 11.5);
   p.prop('mall_planter', 9.8, 15.5, 0, 1);
   p.prop('mall_planter', -9.5, -14.6);
@@ -169,22 +221,6 @@ function groundFloor(k, p) {
   p.prop('mall_trash_bin', -1.6, 10.1);
   promo(k, p, 6.5, 5.1);
   promo(k, p, -6.6, -3.0);
-  for (const [x, z] of [
-    [6.5, 5.1],
-    [-6.6, -3.0],
-  ])
-    for (const yaw of [0, PI])
-      k.neon(
-        'mall_sale',
-        x,
-        0.85,
-        z + (yaw ? -0.16 : 0.16),
-        0.48,
-        0.72,
-        yaw,
-        C.warm,
-        0,
-      );
   // Pasaże boczne.
   for (const [z, kind] of [
     [-14, 'mall_planter'],
@@ -379,47 +415,65 @@ function hazards(k, p) {
     box(k, x, 1.26, -0.8, 0.24, 0.12, 0.24, 'neon_violet', { walkable: false });
   }
   k.light(-8.85, 1.45, -0.8, C.violet, 18, 8, {
+    floorY: 0,
     groundGlow: false,
     flicker: { pattern: 'buzz', strength: 0.3 },
   });
   k.fx('sparks', -7.5, 0.9, -0.8, 1.2);
   mark(k, 'floor_hazard', -7.5, 0.01, -0.8, 3.0, 3.8, 0, C.amber, 0.6);
-  mark(k, 'floor_hazard', 0, 0.01, 16.5, 10.6, 0.9, 0, C.amber, 0.6);
+  tiledMark(k, 'floor_hazard', 0, 0.007, 16.5, 10.6, 0.9, 0, C.amber, 0.6);
 }
 
 /** Wejście główne za startem i wyjście ewakuacyjne na północy. */
 function gates(k) {
-  deco(k, 'mall_entrance_doors', 0, 0, 25.5, 0);
-  k.arena.block({
-    size: vec(4.8, 3, 0.3),
-    position: vec(0, 1.5, 25.5),
-    material: 'metal',
-    visible: false,
-  });
+  prop(k, 'mall_entrance_doors', 0, 31.44);
+  box(k, 0, 3.3, 31.44, 4.8, 0.6, 0.32, 'trim');
   k.neon('bar_24h', -2.35, 2.5, 27.6, 1.8, 0.9, Q, C.amber, 0.2);
   k.neon('sake', 2.35, 2.6, 28.4, 1.6, 0.8, -Q, C.violet, 0.2);
   k.neon('hotel', -2.35, 1.6, 29, 1.4, 0.7, Q, C.green, 0.3);
-  k.light(0, 3.5, 27.5, C.violet, 14, 7, { floorY: 0, groundGlow: false });
+  k.light(0, 3.0, 27.6, C.violet, 14, 7, { floorY: 0, groundGlow: false });
   // Wnętrze przedsionka za szybą: świecące listwy pod szyldami na bocznych ścianach i dodatkowe światło,
   // żeby szklane drzwi nie wyglądały jak czarna płyta.
   for (const x of [-2.3, 2.3])
     box(k, x, 0.9, 28.2, 0.06, 0.4, 3.4, 'light_panel', { walkable: false });
-  k.light(0, 2.6, 29.2, C.amber, 12, 7, { floorY: 0, groundGlow: false });
-  box(k, 0, 3.6, 27.5, 1.4, 0.1, 0.5, 'light_panel', { walkable: false });
-  for (const [x, z] of [
-    [-1, 25.1],
-    [1.4, 24.2],
-    [-0.4, 23.2],
-    [0.9, 22.5],
+  k.light(0, 3.0, 29.3, C.amber, 12, 7, { floorY: 0, groundGlow: false });
+  for (const z of [27.6, 29.3]) ceilingPanel(k, 0, 3.48, z, 0);
+  for (const [x, z, lift] of [
+    [-1, 25.1, 0.01],
+    [1.4, 24.2, 0.01],
+    [-0.4, 23.2, 0.01],
+    [0.9, 22.5, 0.013],
   ])
-    mark(k, 'puddle1', x, 0.01, z, 1.6, 1.2, x * 3, '#8fa5c8', 0.55);
+    mark(k, 'puddle1', x, lift, z, 1.6, 1.2, x * 3, '#8fa5c8', 0.55);
   mark(k, 'puddle2', 0, 0.01, 27.5, 3.6, 2.4, 0, '#8fa5c8', 0.7);
-  mark(k, 'mall_wet_footprints', -1.6, 0.01, 23.8, 1.2, 2.6, 0.4, C.warm, 0.48);
-  mark(k, 'mall_wet_footprints', 1.8, 0.01, 22.6, 1.2, 2.4, -0.3, C.warm, 0.48);
+  mark(
+    k,
+    'mall_wet_footprints',
+    -1.6,
+    0.016,
+    23.8,
+    1.2,
+    2.6,
+    0.4,
+    C.warm,
+    0.48,
+  );
+  mark(
+    k,
+    'mall_wet_footprints',
+    1.8,
+    0.016,
+    22.6,
+    1.2,
+    2.4,
+    -0.3,
+    C.warm,
+    0.48,
+  );
   // Wyjście: zielony portal nad otworem i strzałki drogi ewakuacyjnej.
   k.neon('arrow', 0, 3.9, -24.9, 2.6, 1.0, 0, C.green, 0);
   box(k, 0, 3.55, -25.4, 5.0, 0.12, 0.3, 'neon_green', { walkable: false });
-  k.light(0, 3.3, -25.6, C.green, 28, 13, { floorY: 0 });
+  k.light(0, 2.8, -27.75, C.green, 28, 13, { floorY: 0 });
   deco(k, 'mall_security_fixture', -3.2, 1.1, -25, Q * 0);
   for (const z of [-21, -17.5, 8, 13.5, 19])
     mark(k, 'floor_arrow', 0, 0.01, z, 1.4, 1.6, PI, C.green, 0.55);
@@ -453,7 +507,7 @@ function floorMarks(k) {
     [-2, -7, 0.5],
     [6.8, -11, -0.4],
   ]) {
-    mark(k, 'puddle2', x, 0.01, z, 3.2, 1.8, yaw, '#8fa5c8', 0.48);
+    mark(k, 'puddle2', x, 0.007, z, 3.2, 1.8, yaw, '#8fa5c8', 0.48);
     mark(
       k,
       'mall_wet_footprints',
@@ -469,14 +523,47 @@ function floorMarks(k) {
   }
   for (const s of [-1, 1]) {
     for (const z of [-12, -4, 4, 12])
-      mark(k, 'mall_tactile_strip', s * 12.5, 0.01, z, 6, 0.4, Q, C.warm, 0.85);
-    mark(k, 'mall_tactile_strip', s * 16.5, 0.01, 21, 5, 0.4, 0, C.warm, 0.85);
+      tiledMark(
+        k,
+        'mall_tactile_strip',
+        s * 12.5,
+        0.01,
+        z,
+        6,
+        0.4,
+        Q,
+        C.warm,
+        0.85,
+      );
+    tiledMark(
+      k,
+      'mall_tactile_strip',
+      s * 16.25,
+      0.01,
+      21,
+      3.4,
+      0.4,
+      0,
+      C.warm,
+      0.85,
+    );
   }
   for (const level of [0, 1, 2]) {
     const y = LEVELS[level] + 0.01;
     for (const z of [-10, -2, 6, 14])
       for (const s of [-1, 1])
-        mark(k, 'mall_tactile_strip', s * 17.2, y, z, 6, 0.3, Q, C.warm, 0.75);
+        tiledMark(
+          k,
+          'mall_tactile_strip',
+          s * 17.2,
+          y,
+          z,
+          6,
+          0.3,
+          Q,
+          C.warm,
+          0.75,
+        );
   }
   // Pasy ostrzegawcze przed grzebieniami ruchomych schodów (zatrzymane: przejście jest wolne).
   const combs = [
@@ -490,8 +577,19 @@ function floorMarks(k) {
     [4.8, 10.4, -6.8],
   ];
   for (const [x, y, z] of combs) {
-    mark(k, 'mall_escalator_comb', x, y + 0.01, z, 2.2, 0.8, 0, C.warm, 0.6);
-    mark(k, 'mall_tactile_strip', x, y + 0.015, z, 2.2, 0.45, 0, C.warm, 0.6);
+    mark(k, 'mall_escalator_comb', x, y + 0.01, z, 2, 0.8, 0, C.warm, 0.6);
+    tiledMark(
+      k,
+      'mall_tactile_strip',
+      x,
+      y + 0.015,
+      z,
+      2,
+      0.45,
+      0,
+      C.warm,
+      0.6,
+    );
     for (const s of [-1, 1])
       box(k, x + s * 1.3, y + 0.5, z, 0.08, 1.0, 0.08, 'hivis', {
         walkable: false,
@@ -499,7 +597,7 @@ function floorMarks(k) {
   }
   for (const x of [-17, 17])
     for (const y of LEVELS)
-      mark(
+      tiledMark(
         k,
         'mall_tactile_strip',
         x,
@@ -516,7 +614,9 @@ function floorMarks(k) {
 /** Kasetony spodów balkonów i mostków: jasne pola otoczone ciemnym rusztem. */
 function soffits(k) {
   const tile = (x, y, z, w, d) => {
-    box(k, x, y, z, w, 0.04, d, 'mall_acoustic_ceiling', { walkable: false });
+    box(k, x, y + 0.02, z, w, 0.08, d, 'mall_acoustic_ceiling', {
+      walkable: false,
+    });
   };
   for (const level of [1, 2]) {
     const y = LEVELS[level] - 0.52;
@@ -535,11 +635,20 @@ function soffits(k) {
     for (const s of [-1, 1])
       for (const z of [-23.3, -20.3]) {
         tile(s * 13, y, z, 1.85, 2.85);
-        deco(k, 'mall_ceiling_panel', s * 13, y - 0.45, z, Q);
+        ceilingPanel(k, s * 13, y - 0.02, z, Q);
       }
     const z = level === 1 ? 4.5 : -4.5;
-    for (const x of [-10.5, -7.5, -4.5, -1.5, 1.5, 4.5, 7.5, 10.5])
-      tile(x, y, z, 2.85, 2.75);
+    for (const x of [-10.5, -7.5, -4.5, -1.5, 1.5, 4.5, 7.5, 10.5]) {
+      const rect = R(x - 1.425, x + 1.425, z - 1.375, z + 1.375);
+      for (const part of landingRects(rect, LEVELS[level]))
+        tile(
+          (part.minX + part.maxX) / 2,
+          y,
+          (part.minZ + part.maxZ) / 2,
+          part.maxX - part.minX,
+          part.maxZ - part.minZ,
+        );
+    }
     for (const x of [-7.5, 7.5])
       box(k, x, y - 0.03, z, 2, 0.02, 0.8, 'light_panel', {
         walkable: false,
@@ -559,32 +668,42 @@ function soffits(k) {
         walkable: false,
       });
     }
-    for (const z of [-23.3, -20.3]) {
-      deco(k, 'mall_ceiling_panel', s * 16, ROOF - 0.45, z, 0);
-    }
+    for (const z of [-23.3, -20.3])
+      for (const x of [15, 17]) ceilingPanel(k, s * x, ROOF - 0.14, z, Q);
   }
   // Podwieszane kasetony w obu przedsionkach.
   for (const [z, y, length] of [
-    [28.25, 3.52, 4.5],
-    [-27.75, 3.32, 5.5],
+    [28.8, 3.54, 5.6],
+    [-28.4, 3.34, 6.8],
   ]) {
     for (const s of [-1, 1]) tile(s * 1.2, y, z, 2.25, length - 0.15);
-    deco(k, 'mall_ceiling_panel', 0, y - 0.45, z, Q);
+    if (z < 0) ceilingPanel(k, 0, y - 0.02, -27.75, 0);
   }
+}
+
+function ceilingPanel(k, x, underside, z, yaw) {
+  const y = underside - 0.45;
+  deco(k, 'mall_ceiling_panel', x, y, z, yaw);
+  return y;
 }
 
 /** Światła: świetlik, fontanna, winda, mostki, klucz. Każde światło ma widoczną oprawę. */
 function lights(k) {
   // Fontanna: dwa niebieskie światła w basenie i bursztynowy rdzeń rzeźby (oprawy w modelu).
-  k.light(-1.8, 0.8, 0, C.blue, 28, 14, { floorY: 0 });
-  k.light(1.8, 0.8, 0, C.blue, 28, 14, { floorY: 0 });
-  k.light(0, 2.8, 0, C.amber, 24, 12, { groundGlow: false });
+  k.light(-1.8, 0.82, 0, C.blue, 28, 14, { floorY: 0, groundGlow: false });
+  k.light(1.8, 0.82, 0, C.blue, 28, 14, { floorY: 0, groundGlow: false });
+  k.light(0.52, 3.69, 0.38, C.amber, 24, 12, { floorY: 0, groundGlow: false });
   // Świetlik: dwa chłodne źródła w kratownicy.
-  k.light(0, 16.4, -8, C.blue, 36, 22, { groundGlow: false });
-  k.light(0, 16.4, 8, C.blue, 36, 22, { groundGlow: false });
+  for (const z of [-9, 9]) {
+    box(k, 0, 15.75, z, 0.75, 0.06, 0.14, 'light_panel');
+    k.light(0, 15.68, z, C.blue, 36, 22, { floorY: 0, groundGlow: false });
+  }
   // Winda panoramiczna: kabina i szyb.
-  k.light(0, 6.8, -16, C.blue, 26, 14, { floorY: 5.2 });
-  k.light(0, 13.5, -16, C.amber, 20, 12, { groundGlow: false });
+  k.light(0, 8.78, -16.22, C.blue, 26, 14, {
+    floorY: (6.72 * 15.6) / 15.8,
+    groundGlow: false,
+  });
+  k.light(0, 12.95, -14.41, C.amber, 20, 12, { floorY: 0, groundGlow: false });
   // Mostki: słupki-latarnie na balustradzie.
   for (const [x, y, z] of [
     [-9, LEVELS[1], 3.2],
@@ -592,19 +711,19 @@ function lights(k) {
   ]) {
     box(k, x, y + 1.25, z, 0.12, 2.5, 0.12, 'metal', { walkable: false });
     box(k, x, y + 2.55, z, 0.5, 0.12, 0.5, 'light_panel', { walkable: false });
-    k.light(x, y + 2.45, z, C.warm, 20, 12, { floorY: y });
+    k.light(x, y + 2.45, z, C.warm, 20, 12, { floorY: y, groundGlow: false });
   }
   // Pasaże: kasetony sufitowe (decor) w trzech rzędach na każdej kondygnacji, wybrane świecą.
   for (const level of [0, 1, 2]) {
     const y0 = LEVELS[level];
     const top = level === 2 ? ROOF : y0 + STORY - 0.06;
-    const yaw = (a) => a;
+    const underside = level === 2 ? ROOF : top - 0.08;
     const panel = (x, z, rot) => {
-      deco(k, 'mall_ceiling_panel', x, top - 0.45, z, yaw(rot));
+      const base = ceilingPanel(k, x, underside, z, rot);
       box(
         k,
         x,
-        top - 0.46,
+        base - 0.008,
         z,
         rot ? 0.8 : 2.0,
         0.025,
@@ -616,7 +735,7 @@ function lights(k) {
     for (const s of [-1, 1])
       for (const z of [-15, -9, -3, 3, 9, 15, 21]) panel(s * 15, z, Q);
     for (const s of [-1, 1])
-      for (const x of [-8, -2, 4, 10]) panel(x, s * 21.5, 0);
+      for (const x of [-6, -2, 2, 6]) panel(x, s * 21.5, 0);
     // Listwy na spodach balkonów podkreślają krawędzie i oświetlają wizualnie stropy.
     if (level < 2) {
       for (const s of [-1, 1])
@@ -640,8 +759,8 @@ function lights(k) {
     [15, 2, 9, C.amber, { pattern: 'pulse', periodS: 2.4 }],
   ]) {
     const y0 = LEVELS[level];
-    const top = level === 2 ? ROOF : y0 + STORY - 0.06;
-    k.light(x, top - 1.0, z, color, 22, 12, {
+    const top = level === 2 ? ROOF : y0 + STORY - 0.14;
+    k.light(x, top - 0.5, z, color, 22, 12, {
       floorY: y0,
       groundGlow: false,
       ...(flicker ? { flicker } : {}),
@@ -675,9 +794,10 @@ function signage(k) {
   for (const level of [0, 1, 2]) {
     const y = LEVELS[level];
     for (const s of [-1, 1]) {
+      box(k, s * 11.48, y + 2.5, 9, 0.04, 0.96, 1.9, 'trim');
       k.neon(
         `floor_l${level}`,
-        s * 11.43,
+        s * 11.445,
         y + 2.5,
         9,
         1.8,
@@ -699,18 +819,21 @@ function signage(k) {
       );
     }
     if (level)
-      for (const x of [-8, 8])
+      for (const x of [-8, 8]) {
+        const face = x < 0 ? 18.5 : 18.17;
+        if (x > 0) box(k, x, y + 0.6, face - 0.025, 0.76, 1.1, 0.05, 'trim');
         k.neon(
           'mall_new_collection',
           x,
           y + 0.6,
-          18.0,
+          face + 0.015,
           0.7,
           1.05,
-          PI,
+          0,
           C.warm,
           0,
         );
+      }
   }
   // Oznaczenia klatek schodowych (zielone strzałki), na ścianie przy wejściach.
   // Wyżej niż spód biegu na lane 15, żeby bryła schodów nie zasłaniała strzałki od strony atrium.
@@ -720,22 +843,22 @@ function signage(k) {
 
 /** Spawny: 6 na parterze, 5 na L1, 5 na L2 (z wysokością kondygnacji). */
 export const SPAWNS = [
-  [-16.8, 0, 8],
-  [16.8, 0, 9],
-  [-10.5, 0, 5],
-  [10.5, 0, -4],
-  [-10, 0, -20.5],
-  [10.5, 0, -20.5],
-  [-16.8, 5.2, 9],
+  [-15.3, 0, 6.5],
+  [14.8, 0, 7],
+  [-12.5, 0, 7.5],
+  [12.5, 0, -3],
+  [-12, 0, -20],
+  [12, 0, -20],
+  [-17, 5.2, 12],
   [16.8, 5.2, -9],
-  [0, 5.2, 4.5],
-  [0, 5.2, -21.5],
-  [0, 5.2, 22],
+  [16, 5.2, 3.5],
+  [-12, 5.2, -20],
+  [11, 5.2, 20],
   [-16.8, 10.4, 10],
   [16.8, 10.4, 10],
-  [0, 10.4, -4.5],
+  [16, 10.4, -4],
   [-16.8, 10.4, -5],
-  [3, 10.4, -21.5],
+  [12, 10.4, -20],
 ];
 
 export function dress(k, placer) {

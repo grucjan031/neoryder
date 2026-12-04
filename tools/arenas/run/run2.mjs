@@ -18,6 +18,7 @@ import {
   deck,
   deco,
   glassRail,
+  landingRects,
   solid,
   spans,
   storyH,
@@ -55,7 +56,9 @@ function structure(k) {
   // L1 i L2: pasaże wokół otworu atrium. Narożne otwory 4 × 7 m to klatki schodowe.
   for (const level of [1, 2]) {
     const y = LEVELS[level];
-    const d = (rect, m) => deck(k, rect, y, m);
+    const d = (rect, m) => {
+      for (const part of landingRects(rect, y)) deck(k, part, y, m);
+    };
     for (const s of [-1, 1]) {
       const mirror = (x0, x1, z0, z1) =>
         R(Math.min(s * x0, s * x1), Math.max(s * x0, s * x1), z0, z1);
@@ -73,7 +76,8 @@ function structure(k) {
     d(R(-12, 12, -19, -18), INLAY);
     d(R(-12, 12, 18, 19), INLAY);
     for (const rect of [R(-12, 12, -25, -18), R(-12, 12, 18, 25)])
-      solid(k, rect, y - SLAB - 0.06, y - SLAB, CEIL, { walkable: false });
+      for (const part of landingRects(rect, y))
+        solid(k, part, y - SLAB - 0.06, y - SLAB, CEIL, { walkable: false });
   }
   // Strop nad L2 (ukrywany w ujęciach z góry). Atrium zamyka świetlik.
   for (const rect of [
@@ -109,16 +113,18 @@ function structure(k) {
   solid(k, R(-12, -2.4, -31.5, -25), -1, STORY, 'tiles_wall');
   solid(k, R(2.4, 12, -31.5, -25), -1, STORY, 'tiles_wall');
   solid(k, R(-2.4, 2.4, -31.5, -25), 3.4, STORY, 'trim');
-  solid(k, R(-2.4, 2.4, -31.5, -30.5), -1, 3.4, 'tiles_wall');
-  deck(k, R(-2.4, 2.4, -30.5, -25), 0, INLAY, 1);
+  solid(k, R(-2.4, 2.4, -32.5, -31.5), 3.4, STORY, 'trim');
+  solid(k, R(-2.4, 2.4, -32.5, -31.8), -1, 3.4, 'tiles_wall');
+  for (const x of [-2.9, 2.9]) box(k, x, 1.2, -32, 1, 4.4, 1, 'tiles_wall');
+  deck(k, R(-2.4, 2.4, -31.8, -25), 0, INLAY, 1);
   solid(k, R(-12.5, 12.5, -32.5, -31.5), STORY, ROOF, 'plaster');
   solid(k, R(-12.5, -12, -31.5, -25), STORY, ROOF, 'plaster');
   solid(k, R(12, 12.5, -31.5, -25), STORY, ROOF, 'plaster');
   // Przedsionek wejścia: ciemna wnęka ze szkłem, neonami ulicy i zamkniętym skrzydłem drzwi gry.
-  solid(k, R(-3.4, -2.4, 26, 30.5), -1, 3.6, 'tiles_wall');
-  solid(k, R(2.4, 3.4, 26, 30.5), -1, 3.6, 'tiles_wall');
-  solid(k, R(-3.4, 3.4, 26, 30.5), 3.6, 4.2, 'trim');
-  solid(k, R(-2.4, 2.4, 26, 30.5), -1, 0, 'paving', { walkable: false });
+  solid(k, R(-3.4, -2.4, 26, 31.6), -1, 3.6, 'tiles_wall');
+  solid(k, R(2.4, 3.4, 26, 31.6), -1, 3.6, 'tiles_wall');
+  solid(k, R(-3.4, 3.4, 26, 31.6), 3.6, 4.2, 'trim');
+  deck(k, R(-2.4, 2.4, 25, 31.6), 0, 'paving', 1);
   // Zaplecza (drzwi serwisowe) na bokach W i E oraz na północy L1 i L2.
   for (const level of [0, 1, 2]) {
     const y = LEVELS[level];
@@ -164,6 +170,17 @@ function escalator(k, x, yLow, zLow, zHigh) {
       material: 'metal',
       visible: false,
     });
+  for (const [end, direction] of [
+    [from, -1],
+    [to, 1],
+  ]) {
+    const z = end.z + direction * Math.sign(to.z - from.z) * 0.3;
+    for (const side of [-1, 1])
+      box(k, x + side * 1.1, end.y + 0.48, z, 0.2, 0.96, 0.6, 'metal', {
+        visible: false,
+        walkable: false,
+      });
+  }
   deco(
     k,
     'mall_escalator',
@@ -178,11 +195,26 @@ function escalator(k, x, yLow, zLow, zHigh) {
 function closedFlight(k, x, from, to, base) {
   const run = Math.abs(to.z - from.z),
     slope = (to.y - from.y) / (to.z - from.z);
-  k.p.ramp({
+  const {
+    blocks: [ramp],
+  } = k.p.ramp({
     from: vec(x, from.y, from.z),
     to: vec(x, to.y, to.z),
     width: 2,
     material: 'tread_plate',
+  });
+  const rx = ramp.rotation.x;
+  const railHeight = 1.1;
+  const side = Math.abs(x) === 17 ? Math.sign(x) : -Math.sign(x);
+  k.arena.block({
+    size: vec(0.12, railHeight, ramp.size.z),
+    position: vec(
+      x - side * 0.94,
+      (from.y + to.y) / 2 + (Math.cos(rx) * railHeight) / 2,
+      (from.z + to.z) / 2 + (Math.sin(rx) * railHeight) / 2,
+    ),
+    rotation: { ...ramp.rotation },
+    material: 'glass_clear',
   });
   const n = Math.ceil(run / FILL_STEP);
   const dz = (to.z - from.z) / n;
@@ -195,7 +227,7 @@ function closedFlight(k, x, from, to, base) {
     const top = edgeLow - 0.4 + FILL_LIFT;
     if (top - base < 0.05) continue;
     k.arena.block({
-      size: vec(2, top - base, Math.abs(dz)),
+      size: vec(1.98, top - base, Math.abs(dz)),
       position: vec(x, (top + base) / 2, zc),
       material: 'concrete',
       walkable: false,
@@ -210,7 +242,7 @@ function stairwell(k, s) {
   flight(1, 0, 2.6, -18, -23.2, 0);
   flight(2, 2.6, 5.2, -23.2, -18, 0);
   flight(1, 5.2, 7.8, -18, -23.2, 5.2);
-  flight(2, 7.8, 10.4, -23.2, -18, 7.8);
+  flight(2, 7.8, 10.4, -23.2, -18, 5.2);
   // Pod spocznikami: pełne bryły zamiast ciemnej pustki.
   for (const y of [2.6, 7.8])
     solid(
@@ -241,10 +273,12 @@ function circulation(k, placer) {
   stairwell(k, -1);
   stairwell(k, 1);
   // Mostki nad atrium i podesty wyjść ze schodów.
-  deck(k, R(-12, 12, 3, 6), LEVELS[1], STONE);
-  solid(k, R(-12, 12, 3, 6), LEVELS[1] - SLAB - 0.06, LEVELS[1] - SLAB, CEIL, {
-    walkable: false,
-  });
+  for (const rect of landingRects(R(-12, 12, 3, 6), LEVELS[1])) {
+    deck(k, rect, LEVELS[1], STONE);
+    solid(k, rect, LEVELS[1] - SLAB - 0.06, LEVELS[1] - SLAB, CEIL, {
+      walkable: false,
+    });
+  }
   deck(k, R(-12, 12, -6, -3), LEVELS[2], STONE);
   solid(
     k,
@@ -256,8 +290,9 @@ function circulation(k, placer) {
       walkable: false,
     },
   );
-  deck(k, R(3.6, 6, -7.6, -6), LEVELS[2], STONE);
-  deck(k, R(-6, -3.6, 16.4, 18), LEVELS[2], STONE);
+  for (const pad of [R(3.6, 6, -7.6, -6), R(-6, -3.6, 16.4, 18)])
+    for (const rect of landingRects(pad, LEVELS[2]))
+      deck(k, rect, LEVELS[2], STONE);
   // Słupy konstrukcyjne atrium.
   for (const s of [-1, 1])
     for (const z of [-18, -9, 0, 9, 18]) {
@@ -268,14 +303,15 @@ function circulation(k, placer) {
   box(k, -8, ROOF / 2, 18, 1, ROOF, 1, 'concrete');
   placer.reserve(R(-8.5, -7.5, 17.5, 18.5), 0);
   // Winda panoramiczna przy północnym brzegu atrium (kabina zatrzymana między L1 a L2).
-  deco(k, 'mall_elevator', 0, 0, -16);
-  k.arena.block({
-    size: vec(3.6, 15.8, 3.6),
-    position: vec(0, 7.9, -16),
-    material: 'metal',
+  k.deco('mall_elevator', 0, 0, -16.22, 0, 15.6 / 15.8);
+  const halfShaft = (1.8 * 15.6) / 15.8;
+  box(k, 0, 7.8, -16.22, 2 * halfShaft, 15.6, 2 * halfShaft, 'metal', {
     visible: false,
   });
-  placer.reserve(R(-1.8, 1.8, -17.8, -14.2), 0);
+  placer.reserve(
+    R(-halfShaft, halfShaft, -16.22 - halfShaft, -16.22 + halfShaft),
+    0,
+  );
   // Świetlik: sześć modułów z belką kalenicową (podparcie widocznej oprawy stropowej).
   for (const z of [-15, -9, -3, 3, 9, 15]) {
     deco(k, 'mall_skylight', 0, ROOF, z);
@@ -300,13 +336,14 @@ function rails(k) {
     const north =
       level === 1
         ? [
-            [-1.8, 1.8],
             [-6, -3.6],
             [3.6, 6],
           ]
-        : [[-1.8, 1.8]];
+        : [[3.5, 6.1]];
+    // Dolny koniec ESC-4 jest 5,2 m pod barierką L2.
     for (const [s0, s1] of spans(-11.5, 11.5, north))
       glassRail(k, 'x', -18.1, s0, s1, y);
+    if (level === 2) glassRail(k, 'x', -18.1, 3.5, 6.1, y);
     // Tylko podest ESC-3 podpiera przejście przez południową krawędź atrium.
     const south = level === 2 ? [[-6, -3.6]] : [];
     for (const [s0, s1] of spans(-11.5, 11.5, south))
@@ -314,6 +351,15 @@ function rails(k) {
     // Otwory klatek schodowych (wschodnia krawędź, wzdłuż biegów).
     for (const s of [-1, 1]) glassRail(k, 'z', s * 13.93, -24.8, -18.4, y);
   }
+  for (const s of [-1, 1])
+    glassRail(
+      k,
+      'x',
+      -17.93,
+      Math.min(s * 16, s * 18),
+      Math.max(s * 16, s * 18),
+      LEVELS[2],
+    );
   // Mostek L1: boki z przerwami na wejścia ruchomych schodów (ESC-1 i ESC-3).
   for (const [s0, s1] of spans(-11.9, 11.9, []))
     glassRail(k, 'x', 3.07, s0, s1, LEVELS[1]);
@@ -338,7 +384,7 @@ export default function generate() {
     id: 'run2',
     name: 'Galeria handlowa Atrium Nova',
     weather: 'mallAfterHours',
-    bounds: R(-25.5, 25.5, -32.5, 30),
+    bounds: R(-25.5, 25.5, -32.5, 31.6),
     startX: 0,
     exitX: 0,
   });
@@ -356,7 +402,7 @@ export default function generate() {
   k.arena.roomMeta({
     playerSpawn: vec(0, 0, 22),
     doors: [
-      ['entry', 29.5],
+      ['entry', 28.5],
       ['exit', -30],
     ].map(([role, z]) => ({
       id: role,
@@ -373,8 +419,8 @@ export default function generate() {
   k.finish({
     points: [
       ['A', -9, 0, 12],
-      ['B', 0, 0, 0],
-      ['C', 9, 0, -12],
+      ['B', 4, 0, 6],
+      ['C', 11, 0, -12.5],
     ],
     zones: [
       ['Parter i atrium', R(-18, 18, -25, 25), 'open'],

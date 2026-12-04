@@ -1,0 +1,25 @@
+{
+  "title": "Controls and saves",
+  "report": "Report an issue",
+  "close": "Back",
+  "saveTitle": "Saved progress",
+  "saveDescription": "Campaign and permanent progress are saved in this browser after each mission or run. Missions have checkpoints. Runs are saved after each room. Clearing browser data deletes your save. Saves do not sync across browsers or devices.",
+  "copied": "Technical details copied. Paste them into your report and describe the issue.",
+  "copyFallback": "Copy failed. The technical details are selected. Copy them and paste them into your report.",
+  "copyPending": "Copying technical details…",
+  "reportLink": "Open issue tracker",
+  "reportData": "Report details",
+  "pauseKey": "{pause} — pause / close overlay",
+  "look": "Mouse — look around",
+  "missing": "none",
+  "seedUnavailable": "Could not read the seed from your save.",
+  "labels": {
+    "version": "Version",
+    "build": "Build",
+    "seed": "Seed",
+    "scene": "Scene",
+    "userAgent": "Browser",
+    "resolution": "Window resolution",
+    "date": "ISO date"
+  }
+}

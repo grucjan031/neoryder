@@ -1,3 +1,4 @@
+import copy from '../data/ui/gameplay.pl.json';
 import { z } from 'zod';
 import text from '../data/ui/buildSelect.pl.json';
 import {
@@ -48,7 +49,7 @@ const buildSelectSchema = z.object({
         z.object({
           id: z
             .string()
-            .refine((id) => bladeDefinitions.has(id), 'Nieznane ostrze'),
+            .refine((id) => bladeDefinitions.has(id), copy.unknownBlade),
           name: z.string().min(1),
           description: z.string().min(1),
         }),

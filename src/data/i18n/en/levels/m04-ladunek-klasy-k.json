@@ -1,0 +1,53 @@
+{
+  "name": "Huty — Class K Sidings",
+  "sections": [
+    {
+      "id": "nastawnia",
+      "name": "Marshalling Signal Box"
+    },
+    {
+      "id": "rogatka",
+      "name": "Freight Gate and Checkpoint"
+    },
+    {
+      "id": "wschodni",
+      "name": "East Junction"
+    },
+    {
+      "id": "rozjazd",
+      "name": "Exit Junction"
+    },
+    {
+      "id": "tunel",
+      "name": "Niecka Service Tunnel"
+    }
+  ],
+  "payload": {
+    "stops": [
+      {
+        "id": "barricade",
+        "name": "Loading Barricade"
+      },
+      {
+        "id": "laser",
+        "name": "Laser Checkpoint"
+      },
+      {
+        "id": "switch-1",
+        "name": "First Switch"
+      },
+      {
+        "id": "carts",
+        "name": "Carts at the Junction"
+      },
+      {
+        "id": "switch-2",
+        "name": "Second Switch"
+      },
+      {
+        "id": "executor",
+        "name": "Brandt’s Squad"
+      }
+    ]
+  }
+}

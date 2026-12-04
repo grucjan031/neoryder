@@ -21,6 +21,7 @@ export const scenes: Record<string, SceneLoader> = {
   range: () => import('./range').then((m) => () => new m.RangeScene()),
   'reactor-test': () =>
     import('./reactorTest').then((m) => () => new m.ReactorTest()),
+  'fire-test': () => import('./fireTest').then((m) => () => new m.FireTest()),
   'scientist-test': () =>
     import('./scientistTest').then((m) => () => m.createScientistTest()),
   'ragdoll-test': () =>

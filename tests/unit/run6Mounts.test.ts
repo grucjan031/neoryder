@@ -1,7 +1,8 @@
 import { Box3, Euler, Matrix4, Quaternion, Ray, Vector3 } from 'three';
-import { execFileSync } from 'node:child_process';
 import { expect, it } from 'vitest';
 import { roomDefinitions } from '../../src/world/rooms';
+import { wallDecalFitsBlock } from '../../src/world/dressingSchema';
+
 const room = roomDefinitions.get('run6')!;
 const blocks = room.blocks.filter((b) => b.visible !== false);
 type Point = { x: number; y: number; z: number };
@@ -25,15 +26,57 @@ function gap(p: Point, b: (typeof blocks)[number]) {
   );
 }
 it('mocuje szyldy, ekrany i plakaty do widocznej konstrukcji', () => {
+  const carriers = blocks.filter(
+    (b) => !b.model && !/glass|grating|fence|mesh/.test(b.material ?? ''),
+  );
   for (const s of [
     ...room.signs!,
     ...room.decals!.filter((d) => d.surface === 'wall'),
   ])
     expect(
-      blocks.some((b) => gap(s.position, b) < 0.101),
+      carriers.some((b) =>
+        wallDecalFitsBlock({ ...s, surface: 'wall', yaw: s.yaw ?? 0 }, b),
+      ),
       s.texture,
     ).toBe(true);
 });
+
+it('podpiera całą powierzchnię naklejek podłogowych i rozdziela warstwy o 2 mm', () => {
+  const decals = room.decals!.filter((d) => d.surface === 'floor');
+  for (const [i, d] of decals.entries()) {
+    const yaw = d.yaw ?? 0;
+    const corners = [-0.5, 0.5].flatMap((side) =>
+      [-0.5, 0.5].map((end) => {
+        const x = side * d.size.w;
+        const z = end * d.size.h;
+        return new Vector3(
+          d.position.x + Math.cos(yaw) * x + Math.sin(yaw) * z,
+          d.position.y,
+          d.position.z - Math.sin(yaw) * x + Math.cos(yaw) * z,
+        );
+      }),
+    );
+    expect(
+      blocks.some(
+        (b) => !b.model && corners.every((point) => gap(point, b) < 0.025),
+      ),
+      d.texture,
+    ).toBe(true);
+    for (const b of decals.slice(i + 1)) {
+      const a = new Box3().setFromPoints(corners);
+      if (
+        a.min.x < b.position.x + b.size.w / 2 &&
+        a.max.x > b.position.x - b.size.w / 2 &&
+        a.min.z < b.position.z + b.size.h / 2 &&
+        a.max.z > b.position.z - b.size.h / 2
+      )
+        expect(Math.abs(d.position.y - b.position.y)).toBeGreaterThanOrEqual(
+          0.002,
+        );
+    }
+  }
+});
+
 it('utrzymuje oprawy z dala od ścian i wyłącza plamy światła', () => {
   expect(room.lights!.length).toBeLessThanOrEqual(64);
   const walls = blocks.filter(
@@ -42,6 +85,23 @@ it('utrzymuje oprawy z dala od ścian i wyłącza plamy światła', () => {
   );
   const lamps = room.decor!.filter((d) =>
     d.model.startsWith('bw_targ_paper_lantern'),
+  );
+  const stage = room.decor!.find((d) => d.model === 'bw_targ_stage')!;
+  const stageSpots = [-2.88, 2.88].map(
+    (x) =>
+      new Vector3(
+        stage.position.x + x,
+        stage.position.y + 4.5,
+        stage.position.z - 1.409,
+      ),
+  );
+  const floors = room.blocks.filter(
+    (b) =>
+      b.walkable ||
+      (b.visible === false &&
+        b.position.x === 32.6 &&
+        b.position.y === 0.8 &&
+        b.position.z === -26),
   );
   for (const l of room.lights!) {
     expect(l.groundGlow).toBe(false);
@@ -57,12 +117,34 @@ it('utrzymuje oprawy z dala od ścian i wyłącza plamy światła', () => {
           Math.hypot(l.position.x - d.position.x, l.position.z - d.position.z) <
             0.02 && Math.abs(l.position.y - d.position.y) < 0.3,
       ) ||
+        stageSpots.some(
+          (p) => p.distanceTo(new Vector3().copy(l.position)) < 0.4,
+        ) ||
         blocks.some(
           (b) =>
             (b.material?.startsWith('neon_') ||
               ['rubber', 'light_panel'].includes(b.material ?? '')) &&
             gap(l.position, b) < 0.42,
         ),
+      JSON.stringify(l),
+    ).toBe(true);
+    const floor = Math.max(
+      ...floors.map((b) => {
+        const ray = new Ray(
+          new Vector3().copy(l.position),
+          new Vector3(0, -1, 0),
+        ).applyMatrix4(local(b));
+        const hit = ray.intersectBox(bounds(b), new Vector3());
+        return hit ? l.position.y - hit.distanceTo(ray.origin) : -Infinity;
+      }),
+    );
+    expect(l.floorY, JSON.stringify(l)).toBeCloseTo(floor, 3);
+    expect(
+      blocks.every((b) => {
+        const point = new Vector3().copy(l.position).applyMatrix4(local(b));
+        return !bounds(b).expandByScalar(-0.002).containsPoint(point);
+      }),
+      JSON.stringify(l),
     ).toBe(true);
     for (const slab of blocks.filter(
       (b) => (b.ceiling && Math.max(b.size.x, b.size.z) >= 4) || b.walkable,
@@ -97,7 +179,7 @@ it('chroni pełne połacie i zostawia obie szczeliny i pas doku pod deszczem', (
     expect(sheltered(20, z)).toBe(true);
   }
 });
-it('kadruje dwanaście pisanek z dwóch metrów bez przesłon z brył', () => {
+it('kadruje dwanaście pisanek z dwóch metrów bez przesłon z brył', async () => {
   type Shot = {
     name: string;
     x: number;
@@ -106,16 +188,13 @@ it('kadruje dwanaście pisanek z dwóch metrów bez przesłon z brył', () => {
     yaw: number;
     pitch: number;
   };
-  const result = execFileSync(
-    process.execPath,
-    [
-      '--input-type=module',
-      '-e',
-      "import {shots} from './tools/arenas/run/run6.mjs';console.log(JSON.stringify(shots))",
-    ],
-    { encoding: 'utf8' },
+  const generators = import.meta.glob<Shot[]>(
+    '../../tools/arenas/run/run6.mjs',
+    {
+      import: 'shots',
+    },
   );
-  const shots: Shot[] = JSON.parse(result);
+  const shots = await generators['../../tools/arenas/run/run6.mjs']!();
   const eggs = room.decals!.filter((d) => d.texture.startsWith('targ_ee_'));
   expect(eggs).toHaveLength(12);
   expect(shots).toHaveLength(35);

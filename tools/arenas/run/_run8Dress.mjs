@@ -4,7 +4,26 @@
 // - 18 punktów spawnu wrogów na 3 poziomach wysokości (`y = 0.0, +4.8, +9.6 m`),
 // - 4 zagrożenia środowiskowe (`hazards[]`),
 // - 12 Easter Eggów (`EE-01..EE-12`), szyldy (`signs[]`), skrzynie (`crate`/`crate_small`) i 24 źródła światła (`lights[]`).
-import { COLOR, PI, Q, R, Y_G1, Y_G2, Y_L0, box, vec } from './_run8Kit.mjs';
+import {
+  COLOR,
+  PI,
+  Q,
+  R,
+  Y_G1,
+  Y_G2,
+  Y_L0,
+  Y_G1_CEIL,
+  Y_HALL_CEIL,
+  Y_R1_CEIL,
+  Y_R4_CEIL,
+  Y_R5_CEIL,
+  Y_R6_CEIL,
+  Y_R7_CEIL,
+  box,
+  dims,
+  suspend,
+  vec,
+} from './_run8Kit.mjs';
 
 const C = COLOR;
 
@@ -123,9 +142,9 @@ export const SPAWNS = [
   // Poziom Galerii G1 (5)
   [-20, Y_G1, 0], // 11: R2-G1W Galeria Techniczna Zachodnia
   [20, Y_G1, 0], // 12: R2-G1E Galeria Techniczna Wschodnia
-  [-14, Y_G1, -30], // 13: R3 Sterownia Główna — zachód
-  [-2, Y_G1, -30], // 14: R3 Sterownia Główna — wschód
-  [11, Y_G1, -26], // 15: R8 Biuro Kierownika Naukowego
+  [-17.7, Y_G1, -30], // 13: R3 Sterownia Główna — za zachodnim filarem okna
+  [0.65, Y_G1, -30], // 14: R3 Sterownia Główna — za wschodnim filarem okna
+  [14.55, Y_G1, -25.1], // 15: R8 Biuro Kierownika Naukowego, za pełnym filarem przy oknie
   // Poziom Galerii Górnej G2 (3)
   [-20.4, Y_G2, -6], // 16: R2-G2W Galeria Górna Zachodnia
   [0, Y_G2, -20.4], // 17: R2-G2N Galeria Górna Północna (nad oknem Sterowni R3)
@@ -339,11 +358,11 @@ function decalsAndEasterEggs(k) {
   mark(
     k,
     'fus_ee_run3_run4_directives',
-    13.55,
-    Y_G1 + 0.866,
-    -29.24,
-    0.52,
-    0.52,
+    13.15,
+    Y_G1 + 0.857,
+    -29,
+    0.22,
+    0.22,
     0.15,
     '#ffffff',
     0.96,
@@ -387,24 +406,26 @@ function decalsAndEasterEggs(k) {
   mark(
     k,
     'fus_ee_run7_vane_memo',
-    14.2,
-    Y_G1 + 0.866,
-    -29.24,
-    0.52,
-    0.52,
+    14.16,
+    Y_G1 + 0.857,
+    -29,
+    0.22,
+    0.22,
     -0.18,
     '#ffffff',
     0.96,
   );
 
   // EE-08, 09 i 11: Kurier, stacja Kamienna i rdzeń Akord-Helios na tablicy Moriego.
-  // Po odsunięciu przez DecalRenderer naklejka leży nad kreskami tablicy.
+  box(k, 21.77, Y_G1 + 1.93, -29.3, 0.06, 1.66, 3.16, 'metal', {
+    walkable: false,
+  });
   mark(
     k,
     'fus_director_resonance_board',
-    21.72,
+    21.724,
     Y_G1 + 1.93,
-    -29.5,
+    -29.3,
     3.0,
     1.5,
     -Q,
@@ -450,7 +471,7 @@ function decalsAndEasterEggs(k) {
     17.8,
     Y_G1 + 2.68,
     -35.77,
-    1.9,
+    2.0,
     0.15,
     0,
     '#ffffff',
@@ -498,34 +519,31 @@ function signage(k) {
     k.neon(texture, x, y, z, w, w / 2, yaw, '#ffffff', 0);
 
   // R1 / R2: nad Portalem Głównym do Hali Reaktora (Z = +22, X = 0)
-  neon('fus_helios_reactor_hall', 0, Y_L0 + 4.25, 22.24, 3.4, 0);
-  neon('fus_helios_reactor_hall', 0, Y_L0 + 4.25, 21.76, 3.4, PI);
+  neon('fus_helios_reactor_hall', 0, Y_L0 + 4.12, 22.22, 1.16, 0);
+  neon('fus_helios_reactor_hall', 0, Y_L0 + 4.27, 21.78, 1.8, PI);
 
   // R3 Sterownia Główna (nad portalami z Galerii Północnej G1-N, Z = -22, y = +4.8 m)
-  neon('fus_main_control_room', -18.0, Y_G1 + 4.15, -21.76, 2.8, 0);
-  neon('fus_main_control_room', 3.0, Y_G1 + 4.15, -21.76, 2.8, 0);
+  neon('fus_main_control_room', -18.0, Y_G1 + 4.25, -21.78, 1.72, 0);
+  neon('fus_main_control_room', 3.0, Y_G1 + 4.25, -21.78, 1.72, 0);
 
   // R4 Laboratorium Fizyki Plazmy (X = -22, nad portalami Z = -14 i Z = -3)
-  neon('fus_plasma_lab', -21.76, Y_L0 + 4.2, -14.0, 2.8, Q);
-  neon('fus_plasma_lab', -21.76, Y_L0 + 4.2, -3.0, 2.8, Q);
+  neon('fus_plasma_lab', -21.78, Y_L0 + 4.29, -14.0, 1.88, Q);
+  neon('fus_plasma_lab', -21.78, Y_L0 + 4.29, -3.0, 1.88, Q);
 
   // R5 Magazyn Paliwa Fuzyjnego Deuter / Tryt (X = -22, nad portalami Z = +5 i Z = +15)
-  neon('fus_fuel_storage_dt', -21.76, Y_L0 + 4.2, 5.0, 2.8, Q);
-  neon('fus_fuel_storage_dt', -21.76, Y_L0 + 4.2, 15.0, 2.8, Q);
+  neon('fus_fuel_storage_dt', -21.78, Y_L0 + 4.29, 5.0, 1.88, Q);
+  neon('fus_fuel_storage_dt', -21.78, Y_L0 + 4.29, 15.0, 1.88, Q);
 
   // R6 Hala Turbin i Wymienników Ciepła (X = +22, nad portalami Z = +3 i Z = +15)
-  neon('fus_turbine_exchanger_hall', 21.76, Y_L0 + 4.2, 3.0, 2.8, -Q);
-  neon('fus_turbine_exchanger_hall', 21.76, Y_L0 + 4.2, 15.0, 2.8, -Q);
+  neon('fus_turbine_exchanger_hall', 21.78, Y_L0 + 4.29, 3.0, 1.88, -Q);
+  neon('fus_turbine_exchanger_hall', 21.78, Y_L0 + 4.29, 15.0, 1.88, -Q);
 
   // R7 Serwerownia Diagnostyczna (X = +22, nad portalem Z = -14) oraz R8 Biuro Kierownika Naukowego (Z = -22, X = +17)
-  neon('fus_quantum_diagnostics', 21.76, Y_L0 + 4.2, -14.0, 2.8, -Q);
-  neon('fus_quantum_diagnostics', 17.0, Y_G1 + 4.15, -21.76, 2.8, 0);
+  neon('fus_quantum_diagnostics', 21.78, Y_L0 + 4.29, -14.0, 1.88, -Q);
+  neon('fus_quantum_diagnostics', 17.0, Y_G1 + 4.25, -21.78, 1.72, 0);
 
   // Portal wyjścia ewakuacyjnego EXIT na północnej ścianie Sterowni Głównej R3 (X = -8.0, Y = +8.25, Z = -35.76).
-  k.neon('arrow', -8.0, Y_G1 + 3.55, -35.76, 2.6, 0.9, 0, C.green, 0);
-  box(k, -8.0, Y_G1 + 3.3, -35.8, 4.4, 0.12, 0.2, 'light_panel', {
-    walkable: false,
-  });
+  k.neon('arrow', -8, Y_G1 + 3.65, -35.78, 1.56, 0.78, 0, C.green, 0);
 }
 
 /**
@@ -534,57 +552,59 @@ function signage(k) {
  * - każde z jawnym `floorY` (`0.0`, `4.8` lub `9.6 m`).
  */
 function lights(k) {
-  // --- GŁÓWNA HALA REAKTORA (R2, 12 źródeł: jaśniejsze światło ogólne high-bay + poświata wokół Tokamaka i obwodu pod galeriami) ---
-  // 4 główne źródła wokół Tokamaka (floorY: 0.0)
-  k.light(0.0, 5.8, -8.5, C.warm, 48, 23, { floorY: Y_L0 });
-  k.light(0.0, 5.8, 8.5, C.amber, 48, 23, { floorY: Y_L0 });
-  k.light(-8.5, 5.8, 0.0, C.blue, 30, 22, { floorY: Y_L0 });
-  k.light(8.5, 5.8, 0.0, C.amber, 44, 22, { floorY: Y_L0 });
-  // 4 źródła strefowe posadzki hali i podcieni galerii (SW, SE, NW, NE — floorY: 0.0)
-  k.light(-15.5, 4.2, -10.5, C.warm, 42, 21, { floorY: Y_L0 });
-  k.light(15.5, 4.2, -10.5, C.amber, 42, 21, { floorY: Y_L0 });
-  k.light(-15.5, 4.2, 11.5, C.amber, 44, 21, { floorY: Y_L0 });
-  k.light(15.5, 4.2, 11.5, C.warm, 44, 21, { floorY: Y_L0 });
-  // 2 źródła na poziomie Galerii G1 (floorY: 4.8)
-  k.light(-20.0, 8.5, -2.0, C.amber, 36, 17, { floorY: Y_G1 });
-  k.light(20.0, 8.5, -2.0, C.amber, 36, 17, { floorY: Y_G1 });
-  // 2 źródła high-bay pod stropem i na poziomie Galerii Górnej G2 (floorY: 9.6 / 0.0)
-  k.light(0.0, 13.8, -20.4, C.warm, 38, 18, { floorY: Y_G2 });
-  k.light(0.0, 15.5, 0.0, C.warm, 50, 26, { floorY: Y_L0 });
-
-  // --- SZATNIA I ŚLUZA DEKONTAMINACYJNA (R1, 2 źródła: stonowane ciepłobiałe i bursztynowe, floorY: 0.0) ---
-  k.light(0.0, 4.3, 29.5, C.warm, 26, 14, {
-    floorY: Y_L0,
-    groundGlow: false,
-  });
-  k.light(0.0, 4.3, 23.5, C.amber, 28, 14, { floorY: Y_L0 });
-
-  // --- STEROWNIA GŁÓWNA REAKTORA (R3, 2 główne światła: ciepłobiałe sufitowe + akcent zielony/bursztynowy, floorY: 4.8) ---
-  k.light(-11.0, 9.1, -27.5, C.warm, 42, 18, { floorY: Y_G1 });
-  k.light(-3.5, 9.1, -29.0, C.amber, 38, 17, { floorY: Y_G1 });
-  k.light(-8.0, 8.5, -35.0, C.green, 32, 14, { floorY: Y_G1 });
-
-  // --- LABORATORIUM FIZYKI PLAZMY (R4, 2 mocne światła sufitowe ciepłobiałe + akcent fioletowy plazmy, floorY: 0.0) ---
-  k.light(-27.5, 5.1, -16.5, C.warm, 44, 18, { floorY: Y_L0 });
-  k.light(-31.0, 5.1, -12.5, C.blue, 26, 17, { floorY: Y_L0 });
-  k.light(-28.0, 5.1, -4.5, C.warm, 38, 16, { floorY: Y_L0 });
-
-  // --- MAGAZYN PALIWA — DEUTER/TRYT (R5, 2 mocne światła: sufitowe ciepłobiałe + akcent zielony/bursztynowy, floorY: 0.0) ---
-  k.light(-29.0, 6.4, 6.0, C.green, 38, 17, { floorY: Y_L0 });
-  k.light(-29.0, 6.4, 15.5, C.warm, 44, 18, { floorY: Y_L0 });
-
-  // --- HALA TURBIN I WYMIENNIKÓW CIEPŁA (R6, 2 mocne światła sufitowe ciepłobiałe + akcent bursztynowy, floorY: 0.0) ---
-  k.light(28.5, 7.2, 3.5, C.amber, 42, 18, { floorY: Y_L0 });
-  k.light(27.0, 7.2, 15.5, C.warm, 46, 19, { floorY: Y_L0 });
-  k.light(29.0, 7.2, 19.2, C.amber, 40, 16, { floorY: Y_L0 });
-
-  // --- SERWEROWNIA DIAGNOSTYCZNA (R7, 2 mocne światła: sufitowe ciepłobiałe + akcent zielony, floorY: 0.0) ---
-  k.light(29.0, 5.1, -16.5, C.warm, 42, 17, { floorY: Y_L0 });
-  k.light(30.5, 5.1, -9.0, C.green, 38, 16, { floorY: Y_L0 });
-
-  // --- BIURO KIEROWNIKA NAUKOWEGO (R8, 2 mocne światła: ciepłobiałe nad biurkiem + bursztynowy akcent na tablicę Rezonansu, floorY: 4.8) ---
-  k.light(13.5, 9.1, -28.5, C.warm, 42, 17, { floorY: Y_G1 });
-  k.light(19.2, 8.8, -29.5, C.amber, 38, 15, { floorY: Y_G1 });
+  const model = 'fus_highbay_light_strip';
+  const fixture = (x, y, z, supportY, yaw = 0, scale = 0.6) => {
+    const topY = y + 0.12 + dims(model).h * scale;
+    suspend(k, model, x, z, topY, supportY, yaw, scale);
+  };
+  const lamp = (
+    x,
+    y,
+    z,
+    supportY,
+    color,
+    intensity,
+    range,
+    floorY,
+    yaw = 0,
+    groundGlow = true,
+  ) => {
+    fixture(x, y, z, supportY, yaw);
+    k.light(x, y, z, color, intensity, range, { floorY, groundGlow });
+  };
+  // R2: oprawy pod sklepieniem i pod obydwoma poziomami galerii.
+  lamp(0, 17.9, -8.5, Y_HALL_CEIL, C.warm, 48, 23, Y_L0);
+  lamp(0, 17.9, 8.5, Y_HALL_CEIL, C.amber, 48, 23, Y_L0);
+  lamp(-8.5, 17.9, 0, Y_HALL_CEIL, C.blue, 30, 22, Y_L0);
+  lamp(8.5, 17.9, 0, Y_HALL_CEIL, C.amber, 44, 22, Y_L0);
+  lamp(-19.1, 3.95, -10.5, 4.4, C.warm, 42, 21, Y_L0, Q);
+  lamp(19.1, 3.95, -10.5, 4.4, C.amber, 42, 21, Y_L0, Q);
+  lamp(-19, 3.95, 17.5, 4.4, C.amber, 44, 21, Y_L0);
+  lamp(19, 3.95, 17.5, 4.4, C.warm, 44, 21, Y_L0);
+  lamp(-19.4, 8.5, -2, 9.2, C.amber, 36, 17, Y_G1, Q, false);
+  lamp(19.4, 8.5, -2, 9.2, C.amber, 36, 17, Y_G1, Q, false);
+  lamp(0, 17.9, -20.1, Y_HALL_CEIL, C.warm, 38, 18, Y_G2, 0, false);
+  lamp(0, 17.9, 0, Y_HALL_CEIL, C.warm, 50, 26, Y_L0, 0, false);
+  for (const x of [-15, 15])
+    for (const z of [-11, -1, 11, 16]) fixture(x, 17.9, z, Y_HALL_CEIL);
+  // R1, R3 i skrzydła boczne: każda lampa pod płytą własnej strefy.
+  lamp(0, 4.05, 30, Y_R1_CEIL, C.warm, 26, 14, Y_L0, 0, false);
+  lamp(-3.5, 4.05, 24.7, Y_R1_CEIL, C.amber, 28, 14, Y_L0, Q);
+  lamp(-11, 8.85, -26.8, Y_G1_CEIL, C.warm, 42, 18, Y_G1);
+  lamp(-3.5, 8.85, -30.4, Y_G1_CEIL, C.amber, 38, 17, Y_G1);
+  lamp(-8, 8.55, -33.9, Y_G1_CEIL, C.green, 32, 14, Y_G1);
+  lamp(-26.5, 4.85, -16.5, Y_R4_CEIL, C.warm, 44, 18, Y_L0, Q);
+  lamp(-34, 4.85, -12.5, Y_R4_CEIL, C.blue, 26, 17, Y_L0, Q);
+  lamp(-26.5, 4.85, -4.5, Y_R4_CEIL, C.warm, 38, 16, Y_L0, Q);
+  lamp(-29, 6.4, 9, Y_R5_CEIL, C.green, 38, 17, Y_L0);
+  lamp(-29, 6.4, 13.7, Y_R5_CEIL, C.warm, 44, 18, Y_L0);
+  lamp(28.5, 7.2, 3.5, Y_R6_CEIL, C.amber, 42, 18, Y_L0);
+  lamp(28, 7.2, 15.5, Y_R6_CEIL, C.warm, 46, 19, Y_L0);
+  lamp(29, 7.2, 19.2, Y_R6_CEIL, C.amber, 40, 16, Y_L0);
+  lamp(34.75, 4.85, -16.5, Y_R7_CEIL, C.warm, 42, 17, Y_L0);
+  lamp(30.5, 4.85, -8.5, Y_R7_CEIL, C.green, 38, 16, Y_L0);
+  lamp(13.5, 8.85, -28.5, Y_G1_CEIL, C.warm, 42, 17, Y_G1);
+  lamp(19.2, 8.8, -29.5, Y_G1_CEIL, C.amber, 38, 15, Y_G1);
 }
 
 export function dress(k, placer) {

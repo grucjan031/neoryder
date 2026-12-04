@@ -121,7 +121,7 @@ function walls(k, key, r, h, color) {
       b - 0.24,
       holes.filter((o) => o[2] === 0).map((o) => o.slice(0, 2)),
     )) {
-      const strip = (c, y, len, height, depth, mat, offset = 0.19) =>
+      const strip = (c, y, len, height, depth, mat, offset = 0.18) =>
         box(
           k,
           turn ? at + side * (offset + depth / 2) : c,
@@ -135,7 +135,7 @@ function walls(k, key, r, h, color) {
       if (key === 'hala' && turn && at === 10 && lo >= 16) continue; // Lico szybu zastępuje lamperię.
       const mid = (lo + hi) / 2;
       if (key === 'hala') strip(mid, 8.6, hi - lo, 0.22, 0.16, 'concrete');
-      if (key !== 'hala')
+      if (key !== 'hala' && !edge)
         strip(
           mid,
           h > 6 ? 3.9 : h - 0.3,
@@ -234,7 +234,9 @@ export function shell(k) {
             [-13, 13, 8],
             [13, 30, 7],
           ]
-        : [[r.minX, r.maxX, h]];
+        : key === 'hala'
+          ? [[r.minX + 0.18, r.maxX - 0.18, h]]
+          : [[r.minX, r.maxX, h]];
       for (const [lo, hi, top] of spans)
         box(k, (lo + hi) / 2, top - 0.09, z, hi - lo, 0.18, 0.14, 'metal', {
           ceiling: true,
@@ -260,18 +262,18 @@ export function shell(k) {
       k.neon(
         'stn_sign_' + (side > 0 ? plus : minus),
         x + Math.sin(yaw) * 0.29,
-        3.6,
+        3.62,
         z + Math.cos(yaw) * 0.29,
-        2,
-        0.39,
+        side < 0 && minus === 'stacja' ? 1.8 : 1,
+        0.5,
         yaw,
         COLOR.warm,
         0,
       );
     }
-    box(k, x, 3.61, z, t ? 0.56 : w + 0.32, 0.42, t ? w + 0.32 : 0.56, 'metal');
+    box(k, x, 3.62, z, t ? 0.56 : w + 0.32, 0.6, t ? w + 0.32 : 0.56, 'metal');
   }
-  k.neon('stn_sign_peron1', 0, 3.6, -13.8, 3.2, 0.52, 0, COLOR.warm, 0);
+  k.neon('stn_sign_peron1', 0, 3.6, -13.8, 1.3, 0.65, 0, COLOR.warm, 0);
   for (const [x, z, dir] of [
     [0, 34, 1],
     [14, -38, -1],
@@ -294,7 +296,7 @@ export function shell(k) {
       0,
       8.24,
       -14 + s * 0.27,
-      2,
+      0.8,
       0.4,
       s > 0 ? 0 : Math.PI,
       COLOR.warm,
@@ -302,7 +304,7 @@ export function shell(k) {
     );
   }
   box(k, 0, 8.24, -14, 4.3, 0.45, 0.52, 'metal');
-  k.deco('bw_freight_lift_frame', 14, 0, -38);
+  k.deco('bw_freight_lift_frame', 14, 0, -37.16);
 }
 export function upper(k) {
   for (const r of [
@@ -415,6 +417,9 @@ export function upper(k) {
         mat,
       );
   }
+  // Szkło nad poręczą zamyka możliwość przeskoczenia na dach wagonu.
+  for (const x of [-2, 2])
+    box(k, x, 6.275, -26.75, 0.09, 0.69, 12.5, 'glass_clear');
   // Dwustronna bramownica na granicy peronów, nad odkrytym przęsłem.
   for (const side of [-1, 1]) {
     box(k, side * 2.08, 6.42, -24, 0.16, 3.24, 0.28, 'trim');
@@ -423,7 +428,7 @@ export function upper(k) {
       0,
       8.21,
       -24 + side * 0.16,
-      1.7,
+      0.72,
       0.36,
       side > 0 ? 0 : Math.PI,
       COLOR.warm,
@@ -432,7 +437,8 @@ export function upper(k) {
   }
   box(k, 0, 8.21, -24, 4.32, 0.38, 0.3, 'metal');
   // Trzy ściany obudowy stoją poza obrysem ruchomej kabiny.
+  k.solid(R(7.2, 9.8, 17.7, 20.3), -1, -0.1, 'concrete');
   box(k, 7.11, 3.88, 19, 0.18, 7.76, 2.96, 'metal');
   box(k, 8.5, 3.88, 20.4, 2.6, 7.76, 0.18, 'metal');
-  box(k, 9.9, 3.88, 19, 0.16, 7.76, 2.96, 'metal');
+  box(k, 9.875, 3.88, 19, 0.15, 7.76, 2.96, 'metal');
 }

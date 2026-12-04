@@ -28,6 +28,7 @@ import { AmbientFx } from '../../src/vfx/ambientFx';
 import { Weather, wrapRainAxis } from '../../src/vfx/weather';
 import { CityFxTest } from '../../src/scenes/cityFxTest';
 import { CommandRegistry } from '../../src/ui/debugCommands';
+import { ambientFxSchema } from '../../src/world/dressingSchema';
 import type { CityLightDef, SignDef } from '../../src/world/dressingSchema';
 
 const originalCity = { ...tuning.city };
@@ -240,6 +241,60 @@ describe('deszcz', () => {
 });
 
 describe('pule atmosfery', () => {
+  it('waliduje ogień i dym oraz opcjonalne parametry emiterów', () => {
+    const position = { x: 0, y: 1, z: -3 };
+    expect(ambientFxSchema.parse({ kind: 'fire', position })).toEqual({
+      kind: 'fire',
+      position,
+    });
+    expect(
+      ambientFxSchema.safeParse({ kind: 'smoke', position, scale: 2, rate: 0 })
+        .success,
+    ).toBe(true);
+    for (const fields of [
+      { kind: 'flames' },
+      { scale: 0 },
+      { scale: Infinity },
+      { rate: -1 },
+    ]) {
+      expect(
+        ambientFxSchema.safeParse({ kind: 'fire', position, ...fields })
+          .success,
+      ).toBe(false);
+    }
+  });
+
+  it('dziesięć ognisk współdzieli trzy pule, a sam dym używa jednej', () => {
+    const position = { x: 0, y: 1, z: -3 };
+    const fire = own(
+      new AmbientFx(
+        Array.from({ length: 10 }, (_, x) => ({
+          kind: 'fire',
+          position: { ...position, x },
+        })),
+      ),
+    );
+    const smoke = own(new AmbientFx([{ kind: 'smoke', position, scale: 2 }]));
+    const disabled = own(new AmbientFx([{ kind: 'fire', position, rate: 0 }]));
+    const cam = camera();
+    for (let i = 0; i < 150; i++) {
+      fire.update(1 / 60, 1 / 60, cam);
+      smoke.update(1 / 60, 1 / 60, cam);
+      disabled.update(1 / 60, 1 / 60, cam);
+    }
+    const active = (fx: AmbientFx) =>
+      fx.root.children
+        .filter((mesh) => mesh instanceof InstancedMesh && mesh.count > 0)
+        .map((mesh) => mesh.name);
+    expect(active(fire)).toEqual([
+      'ambient-fire:smoke',
+      'ambient-fire:flame',
+      'ambient-fire:ember',
+    ]);
+    expect(active(smoke)).toEqual(['ambient-fire:smoke']);
+    expect(active(disabled)).toEqual([]);
+  });
+
   it('nie przekracza limitów przy bardzo wysokiej emisji i tworzy rozbryzgi kapania', () => {
     tuning.city.steamMax = 5;
     tuning.city.sparkMax = 7;

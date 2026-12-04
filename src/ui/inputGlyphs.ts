@@ -1,3 +1,4 @@
+import copy from '../data/ui/gameplay.pl.json';
 import type { EventBus, InputDevice } from '../core/events';
 import {
   actionSchema,
@@ -59,8 +60,8 @@ const movement: readonly Action[] = [
 const fixedKeys = {
   back: 'Esc',
   confirm: 'Enter',
-  advance: 'Spacja',
-  mouse: 'mysz',
+  advance: copy.space,
+  mouse: copy.mouse,
   console: '`',
   tab: 'Tab',
   choice1: '1',

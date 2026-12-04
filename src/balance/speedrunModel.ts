@@ -202,7 +202,9 @@ export function missionRoute(
   return { stops, meters, liftS };
 }
 
-export function modelSpeedruns() {
+export function modelSpeedruns(
+  botTimes: ReadonlyMap<string, number> = new Map(),
+) {
   const balance = runBalance();
   return analyzeAct(balance).map((act) => {
     const mission = missionCatalog.get(act.id)!;
@@ -275,29 +277,32 @@ export function modelSpeedruns() {
     }
     if (level.floodFinale)
       timers.push({ id: 'zalanie', seconds: tuning.missions.flood.riseS });
-    let sharedMeters = 0;
+    let sharedMeters = 0,
+      escortWalkS = 0;
     for (const escort of act.escorts) {
       timers.push({ id: escort.id, seconds: escort.travelS });
+      notes.push(
+        `Przejazd wagonu: ${escort.length} m przy ${escort.speed} m/s; gracz musi pozostać w promieniu ${tuning.prototypes.payload.pushRadiusM} m.`,
+      );
       sharedMeters += escort.length;
     }
     if (level.escort) {
       const npc = level.escort;
-      const points = [npc.start, ...(npc.gateExits ?? []), npc.station];
+      const points = [npc.start, npc.station];
       const exit = goals.find((o) => o.kind === 'exit' && o.withEscort);
       if (exit) points.push(level.objectivePositions[exit.id]!);
       const length = points
         .slice(1)
         .reduce((sum, p, i) => sum + walk(points[i]!, p), 0);
-      timers.push({
-        id: npc.id,
-        seconds: length / tuning.prototypes.escort.speedMps,
-      });
+      // EscortNpc dogania prowadzącego biegiem; marsz odbywa się równolegle z ruchem gracza.
+      escortWalkS = length / tuning.prototypes.escort.catchUpSpeedMps;
+      notes.push(
+        `Dogonienie prowadzącego: ${length.toFixed(1)} m przy ${tuning.prototypes.escort.catchUpSpeedMps} m/s. Wyjścia grodzi służą do awaryjnego przestawienia NPC.`,
+      );
       sharedMeters += length;
     }
     if (sharedMeters)
-      notes.push(
-        `Wspólny marsz/jazda ${sharedMeters.toFixed(1)} m w timerze eskorty; bez zatrzymań NPC.`,
-      );
+      notes.push(`Wspólny odcinek eskorty: ${sharedMeters.toFixed(1)} m.`);
     const needed = new Set<string>();
     // Obie grodzie M05 mają opisane w danych radia boczne przejścia.
     const bypass =
@@ -319,6 +324,12 @@ export function modelSpeedruns() {
     }
     for (const e of level.encounters)
       if (e.bossFor && ids.includes(e.bossFor)) requireEncounter(e.id);
+    if (level.payload) {
+      for (const e of level.encounters) if (e.saboteurs) requireEncounter(e.id);
+      notes.push(
+        `Wagon stoi przy wrogu w promieniu ${tuning.prototypes.payload.contestRadiusM} m. Model przewiduje usunięcie fal sabotażystów. Odjazd z postojów zależy od celów: ${level.payload.stops.map((s) => s.unlockAfter).join(', ')}.`,
+      );
+    }
     const fights = act.rows
       .filter((e) => needed.has(e.id))
       .map((e) => {
@@ -349,17 +360,48 @@ export function modelSpeedruns() {
         `Obiekt neutralny (${target}): ${hp} HP / ${dps.toFixed(1)} DPS blastera na bossach.`,
       );
     }
+    const metersPerSecond = sustainedSpeed() / rules.liveRouteFactor;
+    let concurrentMeters = 0;
+    for (const goal of goals) {
+      const index = path.stops.findIndex((s) => s.id === goal.id);
+      const next = path.stops[index + 1];
+      if (index < 0 || !next) continue;
+      const leg = distance(path.stops[index]!.point, next.point);
+      // Po uzbrojeniu zapalnik odlicza również poza celem. Obrońca może
+      // podejść do krawędzi strefy w kierunku wyjścia w czasie obrony.
+      if (goal.kind === 'sabotage')
+        concurrentMeters += Math.min(leg, goal.fuseS * metersPerSecond);
+      if (
+        goal.kind === 'defend' &&
+        !goal.withEscort &&
+        next.id === goals.at(-1)?.id
+      )
+        concurrentMeters += Math.min(
+          leg,
+          goal.radiusM,
+          goal.durationS * metersPerSecond,
+        );
+    }
+    if (concurrentMeters)
+      notes.push(
+        `Ruch podczas odliczania obejmuje ${concurrentMeters.toFixed(1)} m kolejnych odcinków.`,
+      );
     const routeS =
-      (Math.max(0, path.meters - sharedMeters) / sustainedSpeed()) *
-        rules.liveRouteFactor +
-      path.liftS;
+      Math.max(0, path.meters - sharedMeters - concurrentMeters) /
+        metersPerSecond +
+      path.liftS +
+      escortWalkS;
     if (path.liftS)
       notes.push(`Windy ${path.liftS.toFixed(1)} s z zerwaniem hamulca.`);
     const timerS = timers.reduce((n, t) => n + t.seconds, 0),
       combatS = fights.reduce((n, t) => n + t.seconds, 0);
     const model = routeS + timerS + combatS;
     const ceil = (s: number) => Math.ceil(s / rules.roundS) * rules.roundS;
-    const gold = model * rules.gold;
+    const bot = botTimes.get(act.id);
+    const basis = Math.min(model, bot ?? Infinity);
+    const gold = Math.max(timerS, basis * rules.gold);
+    const standardBronze = ceil(gold * rules.bronze);
+    const bronzeRaised = bot !== undefined && standardBronze < bot;
     const covered = new Set(
       level.encounters
         .filter((e) => {
@@ -382,6 +424,9 @@ export function modelSpeedruns() {
     return {
       id: act.id,
       model,
+      basis,
+      bot,
+      bronzeRaised,
       routeS,
       timerS,
       combatS,
@@ -396,7 +441,7 @@ export function modelSpeedruns() {
       medals: {
         gold: ceil(gold),
         silver: ceil(gold * rules.silver),
-        bronze: ceil(gold * rules.bronze),
+        bronze: bronzeRaised ? ceil(bot * rules.gold) : standardBronze,
       },
     };
   });

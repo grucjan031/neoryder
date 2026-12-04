@@ -1,0 +1,29 @@
+{
+  "title": "Endless Zone",
+  "freeplay": {
+    "title": "Freeplay: Endless Zone",
+    "description": "Return with your squad. Survive elite waves, sniper nests and swarms as the threat rises.",
+    "locked": "Complete the campaign to unlock",
+    "threat": "Threat {tier}",
+    "board": "Local leaderboard",
+    "rank": "Rank {rank} of 10",
+    "outside": "Outside the top ten"
+  },
+  "briefing": "Survive as many waves as you can. Conditions change and implants appear between waves.",
+  "intermission": "Choose implant",
+  "summaryKicker": "Zone result",
+  "skip": "Skip implant",
+  "waves": "waves",
+  "columns": ["#", "Waves", "Threat", "Time", "Loadout", "Squad", "Date"],
+  "newRecord": "NEW RECORD",
+  "record": "Best · {wave} waves · {time}",
+  "noRecord": "No record",
+  "loadError": "Could not read record.",
+  "savePending": "Saving score…",
+  "saveError": "Could not save the score or reward.",
+  "saveRetry": "Retry save",
+  "reward": "Reward · {xp} XP · {data} Data",
+  "debugResult": "Practice attempt · unranked",
+  "retry": "Try again",
+  "build": "Change loadout"
+}

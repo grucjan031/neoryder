@@ -3,6 +3,7 @@ import {
   Group,
   Mesh,
   MeshBasicMaterial,
+  MeshLambertMaterial,
   PlaneGeometry,
 } from 'three';
 import type { Camera } from 'three';
@@ -19,7 +20,10 @@ export class DecalRenderer {
 
   constructor(defs: readonly DecalDef[], load?: TextureLoad) {
     this.textures = new CityTextures(load);
-    const materials = new Map<string, MeshBasicMaterial>();
+    const materials = new Map<
+      string,
+      MeshBasicMaterial | MeshLambertMaterial
+    >();
     const decals: Mesh[] = [];
     for (const def of defs) {
       // Wspólna płaszczyzna zachowuje kolejność głębi rozłącznych naklejek.
@@ -36,11 +40,13 @@ export class DecalRenderer {
         def.texture,
         def.tint ?? '#ffffff',
         def.opacity ?? 1,
+        def.lit === true,
         plane,
       ]);
       let material = materials.get(key);
       if (!material) {
-        const shared = new MeshBasicMaterial({
+        // `lit`: materiał oświetlany (punktowe, hemisfera, mgła); domyślnie nieoświetlony.
+        const params = {
           color: def.tint ?? '#ffffff',
           transparent: true,
           opacity: def.opacity ?? 1,
@@ -49,7 +55,10 @@ export class DecalRenderer {
           polygonOffsetFactor: -1,
           polygonOffsetUnits: -1,
           side: DoubleSide,
-        });
+        };
+        const shared = def.lit
+          ? new MeshLambertMaterial(params)
+          : new MeshBasicMaterial(params);
         shared.userData.bloom = false;
         this.textures.request(
           def.textureFolder ?? 'decals',

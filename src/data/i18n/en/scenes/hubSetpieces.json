@@ -1,0 +1,16 @@
+{
+  "name": "Kamienna — Visual Test",
+  "stations": [
+    {
+      "id": "missions",
+      "label": "Missions"
+    }
+  ],
+  "setPieces": [
+    {
+      "rows": ["06:12  KAMIENNA", "06:18  PLATFORM 02", "06:24  DEPOT"]
+    },
+    null,
+    null
+  ]
+}

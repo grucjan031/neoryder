@@ -1,20 +1,19 @@
 import { box, prop, Q, COLOR, vec } from './_run3Kit.mjs';
 import { rooms } from './_run9Kit.mjs';
-import { monitor } from './_run5Kit.mjs';
 
 const eggs = [
   ['kamienna', -7.72, -13.6, 0, 0.98, 0.49],
   ['reka', 24, 30.4, 2, 1.2, 1.8],
-  ['bar', -28.29, 11, 1, 1.2, 1.8],
-  ['skan', 15, -7.43, 0, 1.2, 1.8],
-  ['kapsuly', -26.83, -10, 1, 1.2, 1.8],
+  ['bar', -28.1, 11, 1, 1.2, 1.8],
+  ['skan', 13.45, -7.43, 0, 1.2, 1.8],
+  ['kapsuly', -26.65, -10, 1, 1.2, 1.8],
   ['peron', 9, -22.8, 0, 1, 0.5],
-  ['nadia', 20, 20.36, 0, 0.45, 0.45],
-  ['iskra', -5, 24.92, 0, 0.9, 0.45],
-  ['automat', -23, 3.54, 2, 0.9, 0.45],
+  ['nadia', 20, 20.46, 0, 0.45, 0.45],
+  ['iskra', -5, 25.02, 0, 0.9, 0.45],
+  ['automat', -23, 3.44, 2, 0.9, 0.45],
   ['miejsce', 0, -29.04, 0, 1, 0.5],
-  ['opoznienie', 18.15, -16.52, 2, 1, 0.5],
-  ['bagaz', 20, -35.9, 0, 1, 0.5],
+  ['opoznienie', 18.15, -16.6, 2, 1, 0.5],
+  ['bagaz', 20, -35.8, 0, 1, 0.5],
 ];
 function look(name, x, z, floorY, tx, ty, tz) {
   return {
@@ -88,7 +87,7 @@ export const shots = [
 const accents = [
   [
     [-6, 26],
-    [5, 25],
+    [6, 25],
     [-5, 30],
     [6, 30],
   ],
@@ -118,7 +117,7 @@ const accents = [
   ],
   [
     [-24, -9],
-    [-15, -9],
+    [-14, -9],
     [-24, 1],
     [-16, 2],
   ],
@@ -130,7 +129,7 @@ const accents = [
   ],
   [
     [-24, -34],
-    [-15, -35],
+    [-16, -35],
     [16, -34],
     [25, -35],
   ],
@@ -138,12 +137,15 @@ const accents = [
 const WARM_TINT = '#ffd3a0';
 function lighting(k) {
   for (const [i, [, key, r, h, color]] of rooms.entries()) {
+    const platform = key.startsWith('peron');
+    const roofHeight = (x) => (platform && Math.abs(x) < 13 ? 8 : h);
     const baseZ = key === 'peron2' ? -34 : (r.minZ + r.maxZ) / 2;
     for (const [x, z] of accents[i]) {
-      const y = h - (key === 'hala' ? 3 : 1.55);
+      const top = roofHeight(x);
+      const y = top - (key === 'hala' ? 3 : 1.55);
       const accent =
-        key === 'peron2' && (x === -15 || x === 16) ? 'blue' : color;
-      box(k, x, (h + y) / 2, z, 0.035, h - y, 0.035, 'trim');
+        key === 'peron2' && (x === -16 || x === 16) ? 'blue' : color;
+      box(k, x, (top + y) / 2, z, 0.035, top - y, 0.035, 'trim');
       box(
         k,
         x,
@@ -184,7 +186,6 @@ function lighting(k) {
       }
       continue;
     }
-    const platform = key.startsWith('peron');
     const basePower = platform ? 14.4 : 8;
     for (let j = 0; j < 6; j++) {
       const columnX = r.minX + ((r.maxX - r.minX) * ((j % 3) + 1)) / 4;
@@ -194,9 +195,10 @@ function lighting(k) {
       const z =
         baseZ +
         (j < 3 ? -1 : 1) *
-          (key.startsWith('peron') ? 1.65 : (r.maxZ - r.minZ) / 4);
-      const top = key.startsWith('peron') && Math.abs(x) < 13 ? 8 : h;
-      const lit = key === 'kontrola' ? j % 2 === 0 : j === 0 || j === 5;
+          (key === 'peron2' ? 1 : platform ? 1.65 : (r.maxZ - r.minZ) / 4);
+      const top = roofHeight(x);
+      const lit =
+        key === 'kontrola' ? [1, 2, 4].includes(j) : j === 0 || j === 5;
       const y = top - 1.4;
       prop(k, 'bw_stn_pendant_lamp', x, z, y);
       if (lit)
@@ -217,15 +219,35 @@ function lighting(k) {
   box(k, 0, 5.97, 0, 0.55, 0.06, 0.55, 'light_panel');
   k.light(0, 5.81, 0, WARM_TINT, 16, 13, { groundGlow: false, floorY: 0 });
 }
+function screen(k, x, y, z, w, h, t, texture, stand = false) {
+  const yaw = t * Q;
+  const bx = x - Math.sin(yaw) * 0.067;
+  const bz = z - Math.cos(yaw) * 0.067;
+  box(
+    k,
+    bx,
+    y,
+    bz,
+    t % 2 ? 0.12 : w + 0.1,
+    h + 0.1,
+    t % 2 ? w + 0.1 : 0.12,
+    'metal',
+  );
+  if (stand) {
+    const height = y - (h + 0.1) / 2;
+    box(k, bx, height / 2, bz, 0.08, height, 0.08, 'metal');
+  }
+  k.decal(texture, x, y, z, w, h, yaw, 'wall', 1);
+}
 export function dress(k) {
   lighting(k);
   for (const [texture, x, z, w, h, yaw] of [
-    ['floor_arrow', 0, 27, 1.4, 2.4, 0],
-    ['floor_stop', -21, 12, 2.4, 0.8, Q],
-    ['floor_pallet_bay', 23, 15, 3, 2, 0],
+    ['floor_arrow', 0, 27, 2, 2, 0],
+    ['floor_stop', -21, 12, 1.8, 1.8, Q],
+    ['floor_pallet_bay', 23, 15, 2, 2, 0],
     ['off_elevator_floor_zone', 8.4, 16.2, 2.1, 1.2, 0],
-    ['med_floor_wayline', 18, -4, 1.1, 5, 0],
-    ['floor_lane_line', -20, -8, 1, 5, 0],
+    ['med_floor_wayline', 18, -4, 5, 0.625, Q],
+    ['floor_lane_line', -20, -8, 5, 1.094, Q],
   ])
     k.decal(texture, x, 0.014, z, w, h, yaw);
   for (const [x, z] of [
@@ -234,32 +256,43 @@ export function dress(k) {
   ])
     k.decal('floor_hazard', x, 0.018, z, 3, 2);
   for (const [id, x, z, t, w, h] of eggs)
-    monitor(
-      k,
-      x,
-      1.6,
-      z,
-      w,
-      h,
-      t,
-      'stn_ee_' + id,
-      ['kamienna', 'reka', 'peron', 'bagaz'].includes(id),
-    );
+    screen(k, x, 1.6, z, w, h, t, 'stn_ee_' + id, id !== 'opoznienie');
   for (const [x, z] of [
     [-3, 28],
     [-3, 15],
-  ])
-    k.decal('stn_map_network', x, 1.55, z + 0.21, 0.68, 1.16, 0, 'wall', 1);
-  monitor(k, -29.66, 2.75, 14, 1.2, 1.8, 1, 'stn_menu_bar');
+  ]) {
+    box(k, x, 1.55, z + 0.151, 0.7, 1.04, 0.072, 'metal');
+    k.decal('stn_map_network', x, 1.55, z + 0.194, 0.68, 1.02, 0, 'wall', 1);
+  }
+  screen(k, -29.72, 2.75, 14, 1.2, 1.8, 1, 'stn_menu_bar');
   for (const z of [-10, 0])
-    monitor(k, 26.99, 1.75, z, 1.05, 1.52, -1, 'stn_screen_helixa');
-  for (const x of [-25, -16, -12])
-    k.decal('stn_pod_numbers', x, 2.27, -10.88, 1.7, 0.42, 0, 'wall', 1);
+    screen(k, 26.99, 1.75, z, 1.05, 1.52, -1, 'stn_screen_helixa', true);
+  // Płyta z numerami stoi na górnym pokładzie kapsuł, nad żaluzjami.
+  for (const x of [-25, -16, -12]) {
+    box(k, x, 2.8, -11.02, 1.8, 0.4, 0.12, 'metal');
+    k.decals.push({
+      texture: 'stn_pod_numbers',
+      surface: 'wall',
+      position: vec(x, 2.8, -10.953),
+      size: { w: 1.7, h: 0.34 },
+      yaw: 0,
+      opacity: 1,
+      textureBand: [0.3, 0.7],
+    });
+  }
+  box(k, 18.15, 1.6, -16.385, 0.14, 0.16, 0.08, 'metal');
   for (const [x, z] of [
     [0.1, 3.4],
     [-0.3, 5.1],
   ]) {
-    k.decal(x > 0 ? 'puddle1' : 'puddle2', x, 0.015, z, 2.6, 2.4);
+    k.decal(
+      x > 0 ? 'puddle1' : 'puddle2',
+      x,
+      x > 0 ? 0.015 : 0.021,
+      z,
+      2.6,
+      2.4,
+    );
     k.fx('drip', x, 11.95, z, 0.85);
   }
   for (const side of [-1, 1]) {

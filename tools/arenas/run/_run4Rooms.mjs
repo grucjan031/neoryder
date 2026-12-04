@@ -59,8 +59,8 @@ function buildRoomR1(k, p) {
   p.prop('off_lounge_sofa', 5.4, 25.1, Y_L0, 0);
   p.prop('off_lounge_sofa', 5.4, 28.5, Y_L0, 2);
   p.prop('off_lounge_sofa', 8.0, 27.3, Y_L0, -1);
-  p.prop('off_office_planter', 2.8, 25.4, Y_L0, -1);
-  p.prop('off_office_planter', 2.8, 28.2, Y_L0, -1);
+  p.prop('off_office_planter', 2.8, 24.7, Y_L0, -1);
+  p.prop('off_office_planter', 2.8, 28.55, Y_L0, -1);
 
   // Północne strefy oczekiwania przed recepcją (Z = 17.2, z wolnym dojściem do bramy R2 na Z = 20).
   for (const sx of [-1, 1]) {
@@ -86,7 +86,7 @@ function buildRoomR1(k, p) {
   for (const sx of [-1, 1]) {
     const wx = sx * 5.2;
     p.reserve(R(wx - 2.25, wx + 2.25, 10.8, 11.25), Y_L0);
-    box(k, wx, Y_L0 + 1.5, 11.0, 4.4, 3.0, 0.34, MAT_WOOD_SLAT, {
+    box(k, wx, Y_L0 + 1.49, 11.0, 4.4, 2.98, 0.34, MAT_WOOD_SLAT, {
       walkable: false,
     });
     box(k, wx, Y_L0 + 1.5, 11.19, 3.4, 2.2, 0.04, MAT_GRANITE, {
@@ -95,7 +95,7 @@ function buildRoomR1(k, p) {
     box(k, wx, Y_L0 + 2.96, 11.0, 4.48, 0.08, 0.4, 'light_panel', {
       walkable: false,
     });
-    deco(k, 'off_acoustic_wall_panel', wx, Y_L0 + 0.3, 10.82, PI);
+    deco(k, 'off_acoustic_wall_panel', wx, Y_L0 + 0.3, 10.83, PI);
   }
   p.prop('mall_directory', -2.15, 13.8, Y_L0, 0);
   p.prop('mall_directory', 2.15, 13.8, Y_L0, 0);
@@ -190,12 +190,12 @@ function buildRoomR2(k, p) {
   deco(k, 'off_acoustic_wall_panel', -10.2, 1.0, 25.0, -Q);
   deco(k, 'wh_wall_terminal', -10.2, 1.2, 3.8, -Q);
   deco(k, 'mall_security_fixture', -10.2, 1.25, 22.8, -Q);
-  box(k, -10.26, 3.65, 14.0, 0.08, 0.08, 30.8, 'light_panel', {
+  box(k, -10.24, 3.65, 14.0, 0.08, 0.08, 30.8, 'light_panel', {
     walkable: false,
   });
 
   // Oprawy sufitowe i doświetlenie narożników R2: pod stropem południowym (y = 4.8 m, Z > 8) i pod L1 (y = 4.4 m, Z <= 8).
-  for (const x of [-27.5, -22.5, -17.5, -12.5]) {
+  for (const x of [-27.35, -22.5, -17.5, -12.65]) {
     for (const z of [11.0, 16.0, 21.5, 27.0])
       ceilingLightPanel(k, x, Y_L0_CEIL, z, 0);
     for (const z of [0.2, 5.2]) ceilingLightPanel(k, x, 4.4, z, 0);
@@ -259,8 +259,8 @@ function buildRoomR3(k, p) {
   p.prop('off_acoustic_wall_panel', 13.9, 10.2, Y_L0, 1);
   p.prop('off_filing_cabinet', 14.25, 12.5, Y_L0, 1);
   p.prop('off_filing_cabinet', 14.25, 15.8, Y_L0, 1);
-  p.prop('off_acoustic_wall_panel', 13.9, 18.2, Y_L0, 1);
-  p.prop('off_office_planter', 15.6, 18.2, Y_L0, 1);
+  p.prop('off_acoustic_wall_panel', 14.53, 18.2, Y_L0, 1);
+  p.prop('off_office_planter', 16.1, 18.2, Y_L0, 1);
 
   p.prop('off_lounge_sofa', 14.8, 24.5, Y_L0, 0);
   p.prop('off_filing_cabinet', 11.2, 27.8, Y_L0, 1);
@@ -276,16 +276,17 @@ function buildRoomR3(k, p) {
   p.prop('off_office_planter', 25.8, 28.4, Y_L0, 0);
 
   // Ściana wideo notowań giełdowych i panele na ścianie zachodniej R3 (X = +10.2).
-  deco(k, 'off_conf_screen_wall', 10.2, 0.9, 4.0, Q);
+  // Między portalem (z = 3) a zabudową schodów (z = 7) jest 4 m ściany.
+  deco(k, 'off_conf_screen_wall', 10.2, 0.9, 5, Q, 0.92);
   deco(k, 'off_whiteboard_wall', 10.2, 1.05, 27.5, Q);
   deco(k, 'city_ad_screen', 10.2, 1.2, 20.8, Q);
-  deco(k, 'wh_wall_terminal', 10.2, 1.2, -0.8, Q);
-  box(k, 10.26, 3.65, 14.0, 0.08, 0.08, 30.8, 'light_panel', {
+  deco(k, 'wh_wall_terminal', 10.2, 1.2, 19.35, Q);
+  box(k, 10.24, 3.65, 14.0, 0.08, 0.08, 30.8, 'light_panel', {
     walkable: false,
   });
 
   // Oprawy sufitowe i doświetlenie narożników w R3 (poza szybem Klatki #2 X ∈ [10, 14], Z ∈ [8, 20.4]).
-  for (const x of [16.5, 22.0, 27.5]) {
+  for (const x of [16.5, 22.0, 27.35]) {
     for (const z of [11.0, 16.5, 22.0, 27.5])
       ceilingLightPanel(k, x, Y_L0_CEIL, z, 0);
     for (const z of [0.2, 5.2]) ceilingLightPanel(k, x, 4.4, z, 0);
@@ -326,15 +327,12 @@ function buildAtriumA0(k, p) {
     }
   }
   // Belki nadprożowe szybu windy na poszczególnych piętrach (oparcie dla szyldów pięter).
-  for (const [y, z, side] of [
-    [Y_L0, -12.2, -1],
-    [Y_L1, -12.2, -1],
-    [Y_L2, -15.8, 1],
-  ]) {
-    box(k, side * 1.04, y + 4.02, z, 5.98, 1.25, 0.24, 'trim', {
+  for (const y of [Y_L0, Y_L1]) {
+    box(k, -1.04, y + 4.02, -12.2, 5.98, 1.25, 0.24, 'trim', {
       walkable: false,
     });
   }
+  box(k, 1.04, Y_L2 + 4.2, -16, 5.98, 1.2, 0.16, 'trim', { walkable: false });
 
   // Obudowa pod pierwszym biegiem zachodnich schodów (Klatka #1).
   // (zabudowę spodu biegów robi closeFlightUnderside w run4.mjs).
@@ -345,7 +343,7 @@ function buildAtriumA0(k, p) {
 
   // Symetryczne niskie osłony po bokach obu herbów KA (X ≈ ±2.0..±3.2), zbijające największy pusty kwadrat
   // na L0 znacznie poniżej 8.0 m bez wchodzenia w pas centralny >= 3.1 m i podejście do Klatki #1 (Z ∈ [5.0, 6.8]).
-  waistDivider(k, p, -1.95, Y_L0, 3.5, 0.32, 2.2);
+  waistDivider(k, p, -2.21, Y_L0, 3.5, 0.3, 2.2);
   waistDivider(k, p, 2.4, Y_L0, 2.0, 0.32, 2.4);
   p.prop('off_office_planter', -3.2, 8.0, Y_L0, 1);
   p.prop('off_office_planter', 3.2, 8.0, Y_L0, -1);
@@ -380,7 +378,7 @@ function buildAtriumA0(k, p) {
   // szafy na akta, ścianki akustyczne, donice i siedziska (z pełną drożnością bramy R2 Z ∈ [-1, +3] i Klatki #1).
   p.prop('mall_directory', -2.8, -9.2, Y_L0, 0);
   // Zachodni brzeg A0 (X < -6.4, Z ∈ [-16, -3]) zajmują zabudowane spody klatek schodowych #1/#4.
-  p.prop('off_acoustic_wall_panel', -9.42, 6.6, Y_L0, 1);
+  p.prop('off_acoustic_wall_panel', -9.73, 6.6, Y_L0, 1);
   p.prop('off_lounge_sofa', -7.5, 6.8, Y_L0, 2);
   p.prop('off_office_planter', -7.5, 8.2, Y_L0, 0);
 
@@ -410,8 +408,8 @@ function buildAtriumA0(k, p) {
       ceiling: true,
       walkable: false,
     });
-    linearBaffleLight(k, -4.5, Y_ATRIUM_CEIL, z, 0);
-    linearBaffleLight(k, 4.5, Y_ATRIUM_CEIL, z, 0);
+    linearBaffleLight(k, -4.5, Y_ATRIUM_CEIL - 0.355, z, 0);
+    linearBaffleLight(k, 4.5, Y_ATRIUM_CEIL - 0.355, z, 0);
   }
   // Ciepłe panele light_panel na spodach mostków L1 (y = 4.40 m) oraz nad Północną Galerią L1 (y = 9.20 m).
   for (const x of [-6.0, 0, 6.0]) ceilingCovePanel(k, x, 4.4, 6.5, 3.6, 0.8);
@@ -447,10 +445,10 @@ function buildRoomR4(k, p) {
   box(k, -19.5, Y_L1 + 2.96, -4.6, 0.42, 0.08, 7.28, 'light_panel', {
     walkable: false,
   });
-  deco(k, 'off_conf_screen_wall', -19.3, Y_L1 + 0.45, -5.9, Q);
-  deco(k, 'off_whiteboard_wall', -19.3, Y_L1 + 0.85, -2.3, Q);
-  deco(k, 'off_whiteboard_wall', -19.7, Y_L1 + 0.85, -5.9, -Q);
-  deco(k, 'off_acoustic_wall_panel', -19.7, Y_L1 + 0.45, -2.6, -Q);
+  deco(k, 'off_conf_screen_wall', -19.32, Y_L1 + 0.45, -5.9, Q);
+  deco(k, 'off_whiteboard_wall', -19.32, Y_L1 + 0.85, -2.3, Q);
+  deco(k, 'off_whiteboard_wall', -19.68, Y_L1 + 0.85, -5.9, -Q);
+  deco(k, 'off_acoustic_wall_panel', -19.68, Y_L1 + 0.45, -2.6, -Q);
 
   // 3. Drugi Stół Konferencyjny w głębi sali (X = -24.5, Z = -1.5, poza spawnami (-18,4.8,4) i (-24,4.8,-8))
   // otoczony 8 fotelami `off_office_chair`.
@@ -474,7 +472,7 @@ function buildRoomR4(k, p) {
   deco(k, 'off_conf_screen_wall', -15.5, Y_L1 + 0.9, -11.8, 0);
   deco(k, 'off_whiteboard_wall', -25.0, Y_L1 + 1.05, -11.8, 0);
   deco(k, 'off_acoustic_wall_panel', -11.8, Y_L1 + 1.0, -11.8, 0);
-  deco(k, 'wh_wall_terminal', -18.5, Y_L1 + 1.2, -11.8, 0);
+  deco(k, 'wh_wall_terminal', -23, Y_L1 + 1.2, -11.8, 0);
 
   // Reprezentacyjne oprawy lamelowe i panele narożne pod stropem R4 (y = 9.60 m).
   for (const x of [-26, -20, -14])
@@ -506,10 +504,10 @@ function buildRoomR5(k, p) {
   box(k, 19.5, Y_L1 + 2.96, -4.6, 0.42, 0.08, 7.28, 'light_panel', {
     walkable: false,
   });
-  deco(k, 'off_conf_screen_wall', 19.3, Y_L1 + 0.45, -5.9, -Q);
-  deco(k, 'off_whiteboard_wall', 19.3, Y_L1 + 0.85, -2.3, -Q);
-  deco(k, 'off_whiteboard_wall', 19.7, Y_L1 + 0.85, -5.9, Q);
-  deco(k, 'off_acoustic_wall_panel', 19.7, Y_L1 + 0.45, -2.6, Q);
+  deco(k, 'off_conf_screen_wall', 19.32, Y_L1 + 0.45, -5.9, -Q);
+  deco(k, 'off_whiteboard_wall', 19.32, Y_L1 + 0.85, -2.3, -Q);
+  deco(k, 'off_whiteboard_wall', 19.68, Y_L1 + 0.85, -5.9, Q);
+  deco(k, 'off_acoustic_wall_panel', 19.68, Y_L1 + 0.45, -2.6, Q);
 
   // 3. Drugi Stół Konferencyjny w głębi sali (X = +24.5, Z = -1.5, poza spawnami (18,4.8,4) i (24,4.8,-8))
   // otoczony 8 fotelami `off_office_chair`.
@@ -528,12 +526,12 @@ function buildRoomR5(k, p) {
   p.prop('off_office_planter', 15.8, 6.2, Y_L1, 0);
   p.prop('off_office_planter', 11.8, -5.5, Y_L1, -1);
   p.prop('off_office_planter', 28.8, -9.5, Y_L1, -1);
-  p.prop('off_filing_cabinet', 13.5, -10.8, Y_L1, 0);
+  p.prop('off_filing_cabinet', 12.2, -11.425, Y_L1, 0);
 
   deco(k, 'off_conf_screen_wall', 15.5, Y_L1 + 0.9, -11.8, 0);
   deco(k, 'off_whiteboard_wall', 25.0, Y_L1 + 1.05, -11.8, 0);
   deco(k, 'off_acoustic_wall_panel', 28.2, Y_L1 + 1.0, -11.8, 0);
-  deco(k, 'wh_wall_terminal', 18.5, Y_L1 + 1.2, -11.8, 0);
+  deco(k, 'wh_wall_terminal', 23, Y_L1 + 1.2, -11.8, 0);
 
   // Oprawy lamelowe i panele narożne pod stropem R5 (y = 9.60 m).
   for (const x of [14, 20, 26])
@@ -737,7 +735,7 @@ function buildRoomR10(k, p) {
   deco(k, 'off_conf_screen_wall', 8.5, Y_L2 + 0.9, -28.2, PI);
   deco(k, 'off_acoustic_wall_panel', -20.5, Y_L2 + 1.0, -28.2, PI);
   deco(k, 'off_acoustic_wall_panel', 20.5, Y_L2 + 1.0, -28.2, PI);
-  box(k, 0, Y_L2 + 4.1, -28.24, 46.8, 0.08, 0.08, 'light_panel', {
+  box(k, 0, Y_L2 + 4.78, -28.24, 46.8, 0.08, 0.08, 'light_panel', {
     walkable: false,
   });
 

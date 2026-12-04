@@ -1,0 +1,226 @@
+{
+  "title": "The Foundry",
+  "summary": "Enter Kurogane security HQ in Huty. Defeat Oskar Brandt, copy the main security server and leave the Foundry by freight lift.",
+  "objectives": [
+    {
+      "id": "brandt",
+      "label": "Defeat Oskar Brandt"
+    },
+    {
+      "id": "server",
+      "label": "Copy the security server"
+    },
+    {
+      "id": "exit",
+      "label": "Leave the Foundry by freight lift"
+    }
+  ],
+  "interlude": {
+    "title": "Meanwhile at Iskra",
+    "lines": [
+      {
+        "text": "Two nights ago Mira threw a switch in the yard and hijacked a car carrying a Class K container."
+      },
+      {
+        "text": "No freight inside. A woman on life support. Designation K-112."
+      },
+      {
+        "text": "Her name's Ida. She opened her eyes for a moment and tore the doors off with one discharge. Been asleep ever since."
+      },
+      {
+        "text": "She's by Bajt's station. I'll stay with the equipment."
+      },
+      {
+        "text": "Brandt locked down Huty. Courier caught his adjutant, Lieutenant Wirska, at the landing pad. Took out the escort and got her security access card."
+      },
+      {
+        "text": "We let her go. She's had time to report in. They'll be waiting at the Foundry."
+      }
+    ]
+  },
+  "briefing": [
+    {
+      "text": "Card opens the east cooling system entrance. After Wirska's report, nobody upstairs is in for a surprise. They'll call in every shift."
+    },
+    {
+      "text": "Foundry's big and loud. Easy to get turned around between furnaces at night. Keep track of the exits to the freight lift."
+    },
+    {
+      "text": "Deal with Brandt and get the server. We can talk when you're back."
+    }
+  ],
+  "debrief": [
+    {
+      "text": "I've got Brandt's whole server. Six years of records, no gaps. All starts with the same Helixa Dynamics contract."
+    },
+    {
+      "text": "Hundreds. Three hundred eighteen people in the “handover” logs. A date and a motor cortex scan for each one. Two words keep turning up in their mail. Never seen either in a spec."
+    },
+    {
+      "text": "“Chord” and “tuning fork.” Helixa pays by the number of working tuning forks and the batches of Chords coming out of the Calibration Plant."
+    },
+    {
+      "text": "At least that'll keep Huty off our backs. Without Brandt it'll take them weeks to put a new command together down here."
+    },
+    {
+      "text": "One more thing. Buried in Brandt's partition is a hidden folder. Local encryption, off the Kurogane network. File name's “Stoker.”"
+    },
+    {
+      "text": "Nadia's found a free Helixa clinic in Bulwar signing people up for odd motor implants. Dr. Wolan stays with Ida's rig. We'll move recon up to the overpasses."
+    }
+  ],
+  "radio": [
+    {
+      "lines": [
+        {
+          "text": "Lock took Wirska's card first try! Cooling lock's open. You're on the main service route under the halls."
+        },
+        {
+          "text": "Straight to the molding halls. Remember, they've read the reports. They know how you fight."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Once he's down, the server's against the back wall of his office, behind tempered glass. Plug my drive into a free port. Give it three seconds. The script does the rest."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "If those transport lists go back years... check the Taras batch codes. They might say what happened to the people before K-112."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Main cooling valves on either side of the hall. Break them and the pressure upstairs drops. Less steam further in, and some of the auto turrets lose power."
+        },
+        {
+          "text": "Shields on the right, drones getting ready up top. Clear the hall before you enter the switch room."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Last line before Brandt's office. Past them it's just the armored doors to command."
+        },
+        {
+          "text": "Supervisor's terminal is live in the side office. If you get three quiet seconds after the fight, copy the staff list. We can check it against the server."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Brandt always wears heavy powered armor on the floor. Fan launcher, jump actuators. When he comes down on the steel deck, stay clear of the edge."
+        },
+        {
+          "text": "One more thing. If he raises his energy shield, your blade'll skate right off. Break it first with heavy fire or Resonance."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "You're in. Watch the upper platform. Brandt's coming out of..."
+        },
+        {
+          "text": "Leave that channel open, Lieutenant. Knew your accent from the first word."
+        },
+        {
+          "text": "Fuck, he's on our command frequency!"
+        },
+        {
+          "text": "Brandt."
+        },
+        {
+          "text": "Wirska heard an old Kurogane voice on the air. Nine years, Szron. All that time in the drains under Niecka?"
+        },
+        {
+          "text": "Someone had to look after the people down here once you started rounding them up for the corps."
+        },
+        {
+          "text": "I upheld the contract. At the pump station then. Here today. Marking you drowned when I closed your file was a favor. Kept the people upstairs off your back for a decade."
+        },
+        {
+          "text": "Street couriers paid for that peace. You turned your unit into freight guards for the Helixa labs."
+        },
+        {
+          "text": "I did what the contract called for. Now let's see who you sent in your place."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Fuck, he's jumping! As soon as his knees bend, get clear of where he'll land!"
+        },
+        {
+          "text": "There's a brief opening at his flank between volleys. Don't let him pin you to the rail."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Open side locks. Intercept teams to the main floor."
+        },
+        {
+          "text": "Field shield's up! Backup coming in from the sides! Break that shield with Resonance or heavy fire. Nothing else'll touch him!"
+        },
+        {
+          "text": "Take out the teams coming through the locks first. Don't let them get behind you while you work on the shield."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Armor's split at the joints! He's charging the shield again. Shorter cycle this time. Push him to the middle before it comes back!"
+        },
+        {
+          "text": "See the procedure through. Seal the exits."
+        },
+        {
+          "text": "Last of his backup on the floor. Finish it, Courier."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "...So what? They'll send another."
+        },
+        {
+          "text": "...I just deliver."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Check his pulse. ...Good. Plug the drive into the main server by the wall."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Copying! Three seconds... full security partition and another set of files off his private drive!"
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Freight lift on your left is unlocked. Get out before the Bulwar squads arrive."
+        }
+      ]
+    }
+  ]
+}

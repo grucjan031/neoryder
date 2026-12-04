@@ -1,0 +1,25 @@
+{
+  "name": "Bulwar — Sealed Apartment Block",
+  "sections": [
+    {
+      "id": "kordon",
+      "name": "Quarantine Cordon"
+    },
+    {
+      "id": "skrzydlo-a",
+      "name": "Wing A — Laundry and Service Shaft"
+    },
+    {
+      "id": "skrzydlo-b",
+      "name": "Wing B — Courtyard and Galleries"
+    },
+    {
+      "id": "dziedziniec",
+      "name": "Unloading Yard"
+    },
+    {
+      "id": "winda",
+      "name": "Extraction Point — Freight Lift"
+    }
+  ]
+}

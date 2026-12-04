@@ -1,0 +1,223 @@
+{
+  "hints": [
+    {
+      "id": "rytm",
+      "text": "The red flash marks the beat. Parry on the pulse."
+    },
+    {
+      "id": "cywile",
+      "text": "Civilians under the awnings. Go around. Watch your line of fire."
+    }
+  ],
+  "title": "Tuning",
+  "summary": "Cut the Choir signal at the Bulwar market and get Tymon to Mira's lift.",
+  "objectives": [
+    {
+      "id": "targ",
+      "label": "Enter the first ring"
+    },
+    {
+      "id": "wezel",
+      "label": "Pass through the amplifier node"
+    },
+    {
+      "id": "wzmacniacz-a",
+      "label": "Disconnect amplifier 1"
+    },
+    {
+      "id": "wzmacniacz-b",
+      "label": "Disconnect amplifier 2"
+    },
+    {
+      "id": "wzmacniacz-c",
+      "label": "Disconnect amplifier 3"
+    },
+    {
+      "id": "tymon",
+      "label": "Stun Tymon",
+      "targetName": "Tymon — Chord"
+    },
+    {
+      "id": "przekaznik",
+      "label": "Smash the exposed Choir core"
+    },
+    {
+      "id": "winda",
+      "label": "Get Tymon to the lift"
+    }
+  ],
+  "briefing": [
+    {
+      "text": "Relay's in the main market square in Bulwar. Drawing power straight from the top of the Mast, like they couldn't care less about the rest of the district."
+    },
+    {
+      "text": "They couldn't. They're testing a narrow Choir beam. Readings say they've got every Chord user within a kilometer."
+    },
+    {
+      "text": "What's that going to look like when Courier gets there?"
+    },
+    {
+      "text": "Two things. Locals with cheap clinic Chords will probably stand still. The network's sending a hold signal with no commands. Armed units get a shared beat for their movements."
+    },
+    {
+      "text": "So they'll strike together?"
+    },
+    {
+      "text": "Within the same tenth of a second. No hesitation, no initiative. Cuts both ways, though. Catch the beat and you can read every attack at once."
+    },
+    {
+      "text": "Tymon's there."
+    },
+    {
+      "text": "His Chord signature flashed on the drone scan over the square. He's right by the relay truck."
+    },
+    {
+      "text": "Courier, I need him alive. Drop his shield, stun him like you did in the hologram plaza, then smash the box pulling his strings."
+    },
+    {
+      "text": "Watch the civilians at the market. Don't throw anything into the crowd. Check who's round the corner before you send a wave down a blind alley."
+    },
+    {
+      "text": "Clinics have just under five hours of battery left. Only stop if you have to."
+    },
+    {
+      "text": "Take the stairs from Niecka. Mira and I are listening. Bajt's watching the frequency. Go."
+    }
+  ],
+  "debrief": [
+    {
+      "text": "*(in the workshop car, handing over a cup of water)* Sip it. Your hands'll stop shaking in ten minutes."
+    },
+    {
+      "text": "It's not the cold. I keep thinking about the people in those clinics. What happens when the lights go out for good?"
+    },
+    {
+      "text": "Four hours of backup left before they shut off the emergency generators. We need to get into the Mast before dawn. The lower city can't spend another day off the grid."
+    },
+    {
+      "text": "We need a way into the Mast through the foundations in Huty. Outer shields are down, but the main gates and freight shafts all have their own codes."
+    },
+    {
+      "text": "I've got them."
+    },
+    {
+      "text": "The fuck you do. They took you straight from storage. You never worked on the Orbis grid."
+    },
+    {
+      "text": "Before that demo, when I was with Kurogane, they hauled us to the Mast service shaft for night drills for two fucking weeks. Orbis was testing how we'd move between floors if the main lifts failed."
+    },
+    {
+      "text": "And you remember the codes?"
+    },
+    {
+      "text": "Shaft transfer codes and the level one emergency password are in my implant's working memory. Get them down on paper before it drifts out of tune or dies, Bajt."
+    },
+    {
+      "text": "Writing them down now. With these we can ride the lifts from Huty all the way up to Korona without cutting through armored bulkheads."
+    },
+    {
+      "text": "Good work, Courier. Tymon stays here with Mira. Nadia, see if you remember when those lifts pass each other from your courier days. We leave for the Mast in an hour."
+    }
+  ],
+  "radio": [
+    {
+      "lines": [
+        {
+          "text": "Carrier's coming through clean. Hear that low buzz in your earpiece? That's the Choir metronome."
+        },
+        {
+          "text": "Dark as shit out in Bulwar. Only lights left are the food stalls on battery. Watch for people under the awnings."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Picking up a dozen or so stationary signatures. Civilians in the holding zone. They won't attack or get out of the line of fire."
+        },
+        {
+          "text": "Squad ahead just synced. Listen for the pulse before the volley. Every gun and blade comes down on the same beat. Time your parry to it."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Nice! Their own signal's giving you the tempo. Break their rhythm and all their guards drop at once."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Three-phase junction in this little square feeds the main relay. Take out those three boxes on the sides to weaken the field at the far end of the market."
+        },
+        {
+          "text": "Do it on the way if you've got enough cover. Every second free of interference in the main square helps."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Relay's under the broadcast truck's awning. And... fuck, yeah, that's Tymon. Alone in front of the rig. Rest of the guards behind him."
+        },
+        {
+          "text": "Tymon? Can you hear us?"
+        },
+        {
+          "text": "He can't hear us. He's wired straight into the node. Save your breath, Courier. Break his guard and stun him before reinforcements hit the flanks."
+        },
+        {
+          "text": "Watch his Chord. In Choir mode he copies moves much faster than at the investor demo. Watch the relay flash. It's half a beat ahead of his strikes."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Now! He's down. Loop's holding him on his knees. Smash the relay before the system resets sync!"
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Carrier's at zero! Every red signature around the market just went dark."
+        },
+        {
+          "text": "Most of the civilians are coming round. A few of the older ones won't get up. Their hearts couldn't take the loop. Leave them to the stall medics. Check if Tymon's breathing."
+        },
+        {
+          "text": "*(quietly, short of breath, over Courier's open channel)* What... where are we? What the fuck happened to the power in Bulwar?"
+        },
+        {
+          "text": "Tymon. Stay on your feet. We're going down."
+        },
+        {
+          "text": "I could hear them all at once. It was… peaceful. First time there was no noise in my head. Just one beat."
+        },
+        {
+          "text": "Relay's down. Get him to the east ramp, Courier. Before Orbis sends another squad from upstairs."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Watch the crowd!"
+        }
+      ]
+    }
+  ],
+  "bonuses": [
+    {
+      "id": "wzmacniacze",
+      "label": "Three amplifiers disconnected"
+    },
+    {
+      "id": "parowania",
+      "label": "Five parries on the beat"
+    }
+  ]
+}

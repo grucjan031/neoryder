@@ -1,0 +1,12 @@
+{
+  "same": "Bez różnic",
+  "weapon": "Broń {n}: {value}",
+  "stat": "Parametr",
+  "current": "Bieżący",
+  "saved": "Zapisany: {value}",
+  "blade": "Ostrze: {value}",
+  "powers": "Moce: {value}",
+  "slotUnknown": "Nieznany slot modułu.",
+  "wrongSlot": "Moduł nie pasuje do slotu.",
+  "unknownModule": "Nieznany moduł."
+}

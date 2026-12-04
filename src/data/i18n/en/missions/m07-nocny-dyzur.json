@@ -1,0 +1,210 @@
+{
+  "title": "Night Shift",
+  "summary": "Iskra investigates the free Helixa Dynamics clinic by the market in Bulwar. Courier slips in through a noodle stall after dark, steals a factory Chord sample from storage and copies the patient register. When the alarm goes off, the only way to the freight lift is back through the market.",
+  "objectives": [
+    {
+      "id": "krata",
+      "label": "Cut the gate lock behind the noodle stall"
+    },
+    {
+      "id": "kapsula",
+      "label": "Take the Chord sample capsule"
+    },
+    {
+      "id": "serwer",
+      "label": "Copy the patient register from the server"
+    },
+    {
+      "id": "exit",
+      "label": "Take the freight lift down to Niecka"
+    }
+  ],
+  "briefing": [
+    {
+      "text": "Clinic's on the west corner of the market, right under the overpass loop. By six in the morning the line snakes back to the water dispenser."
+    },
+    {
+      "text": "I need an intact production capsule. It should be in saline in the treatment storeroom fridge. Mind the casing."
+    },
+    {
+      "text": "Go quietly at first. Helixa runs a skeleton night shift, but sound the alarm and they'll seal the market off from the overpass."
+    }
+  ],
+  "debrief": [
+    {
+      "text": "Capsule's intact. Fluid's still clear. Tomorrow I'll open it and see how they connect the electrodes to the motor cortex."
+    },
+    {
+      "text": "Sorting it now. Forty-two hundred names from Bulwar and Niecka. Mostly couriers, warehouse hands, crane operators..."
+    },
+    {
+      "text": "Tymon. Eleven months ago. Age, motor implant serial from the shop downstairs, address... the old flat in Niecka."
+    },
+    {
+      "text": "That can't be his signature. They took him on shift at the port. He didn't even make it home."
+    },
+    {
+      "text": "Don't say anything. A year. I checked every burned-out container and every list in Huty. He was one floor up signing his own fucking name."
+    },
+    {
+      "text": "Enough for today. Give her a minute at the table. Courier, without that list we'd still be looking blind. Rest up before the next run."
+    }
+  ],
+  "radio": [
+    {
+      "lines": [
+        {
+          "text": "People actually take this shit by choice?"
+        },
+        {
+          "text": "Free if you sign on with Kurogane security. Everyone else pays in installments. Half what a private shop charges for a regular motor implant."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Sounds like a deal with a catch the size of a dock crane."
+        },
+        {
+          "text": "Front door's out. Nadia found a side route."
+        },
+        {
+          "text": "Noodle stall two doors down. Owner closes at eleven. Won't be back before five. Rear gate opens onto the walkway behind the clinic."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "You inside? Kitchen should be empty. Fan switch over the stove sparks sometimes."
+        },
+        {
+          "text": "Comms clear. Through the gate at the back. Exam room windows start just past the dumpster."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Take my reader for the local server too. I want a year's admissions. Names, dates, batch numbers. Who signed up and who never got asked."
+        },
+        {
+          "text": "Check for people they picked up in Niecka too. We're still missing a dozen or so from last spring."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "If you're spotted, keep moving past the doors. We need that database here."
+        },
+        {
+          "text": "Insulated bag's on your right buckle. Wedge the capsule tight in the foam or it'll crack the first time you jump off a wall."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Still clear. Stick to the cubicles."
+        },
+        {
+          "text": "Two patrols upstairs. Sensors in the main passage. Go through the treatment bays to dodge the beams. Stay out of the middle."
+        },
+        {
+          "text": "Rooms on the left hold dressings and blank forms. Storeroom's at the far end, past the double doors."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Patrol's on open comms. They see you."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Sample bagged. Radio quiet. Twenty Data for you."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Fuck, they caught movement in the hall. Front shutters are dropping."
+        },
+        {
+          "text": "Keep going. Service shaft over reception's still open. Take the sample straight to the server."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Fridge is by the filter wall. Capsules have a series code on the batch label."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Got it? Good. Press the lid down before you run."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Reader sees the drive. Copying patient register... hang on, over four thousand entries. Give me a few seconds."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Damn it. Server just flagged the copy. Whole building's about to be up."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Smooth masks and two drones coming from the avenue. Get in among the stalls to break their line of fire. Stay out of the square."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Watch those syringe grenades. When that cloud spreads over the pavement, it locks up your joints and eats your mask filter."
+        },
+        {
+          "text": "Behind the electronics stall there's a way down to the edge of the overpass. Old freight lift to Niecka's there."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Whole file's in memory. Shut the lift gate before they reach the walkway."
+        }
+      ]
+    },
+    {
+      "lines": [
+        {
+          "text": "Good work, Courier. Head down. See you on Kamienna."
+        }
+      ]
+    }
+  ],
+  "bonuses": [
+    {
+      "id": "ciche-przejscie",
+      "label": "Reach the storeroom undetected"
+    }
+  ]
+}

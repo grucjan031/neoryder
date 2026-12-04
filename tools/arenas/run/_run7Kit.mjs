@@ -19,6 +19,7 @@ export const Y_B_CEIL = 0; // Strop / taras nad Piwnicą B (Z ∈ [16, 32])
 export const Y_L0_CEIL = 4.8; // Strop nad pomieszczeniami bocznymi Parteru L0 (R1, R3, R4, R5, R6, R7)
 export const Y_L1_CEIL = 9.6; // Strop nad Piętrem L1 (R8..R12)
 export const Y_SALON_CEIL = 9.6; // Wysoki dach Dwukondygnacyjnego Salonu R2 (H = 9.60 m)
+export const Y_POOL = -0.16; // Płytkie dno poniżej lustra wody (-0.13 m).
 
 /** Grubości płyt stropowych i ścian działowych. */
 export const SLAB = 0.4;
@@ -114,10 +115,10 @@ export function rug(k, x, z, y, w, d) {
     box(
       k,
       x + side * (w / 2 - 0.06),
-      y + 0.008,
+      y + 0.009,
       z,
       0.06,
-      0.002,
+      0.004,
       d - 0.06,
       MAT_WALNUT,
       { walkable: true },
@@ -125,10 +126,10 @@ export function rug(k, x, z, y, w, d) {
     box(
       k,
       x,
-      y + 0.008,
+      y + 0.009,
       z + side * (d / 2 - 0.06),
       w - 0.18,
-      0.002,
+      0.004,
       0.06,
       MAT_WALNUT,
       { walkable: true },
@@ -158,6 +159,7 @@ export function ceilingSlab(
   material = MAT_CEIL,
   thickness = SLAB,
   shelterBottom = Y_L0 - 0.5,
+  cofferCutout,
 ) {
   addRainShelter(k, rect, shelterBottom, yBottom + thickness + 0.2);
   const slab = k.solid(rect, yBottom, yBottom + thickness, material, {
@@ -169,68 +171,70 @@ export function ceilingSlab(
     rect,
     yBottom,
     yBottom > Y_B_CEIL ? MAT_WALNUT : MAT_CONCRETE,
+    cofferCutout,
   );
   return slab;
 }
 
+const cofferBeams = new WeakMap();
+
 /** Kasetony z orzecha pod stropem: belki co ~3.2 m i obwodowy pas, żeby strop nie był czarną płaszczyzną. */
-function ceilingCoffers(k, rect, yBottom, material) {
+function ceilingCoffers(k, rect, yBottom, material, cutout) {
   const w = rect.maxX - rect.minX;
   const d = rect.maxZ - rect.minZ;
   if (w < 4 || d < 4) return;
   const depth = 0.32;
   const y = yBottom - depth / 2;
   const opts = { ceiling: true, walkable: false };
+  const registered = cofferBeams.get(k) ?? [];
+  cofferBeams.set(k, registered);
+  const beam = (x, z, width, length) =>
+    registered.push(box(k, x, y, z, width, depth, length, material, opts));
   const beams = (lo, span) => {
     const n = Math.max(1, Math.round(span / 3.2));
     return Array.from({ length: n - 1 }, (_, i) => lo + ((i + 1) * span) / n);
   };
-  for (const x of beams(rect.minX, w))
-    box(
-      k,
-      x,
-      y,
-      (rect.minZ + rect.maxZ) / 2,
-      0.22,
-      depth,
-      d - 0.4,
-      material,
-      opts,
-    );
-  for (const z of beams(rect.minZ, d))
-    box(
-      k,
-      (rect.minX + rect.maxX) / 2,
-      y,
-      z,
-      w - 0.4,
-      depth,
-      0.22,
-      material,
-      opts,
-    );
+  const beamWidth = 0.22;
+  for (const x of beams(rect.minX, w)) {
+    if (
+      cutout &&
+      x + beamWidth / 2 > cutout.minX &&
+      x - beamWidth / 2 < cutout.maxX
+    ) {
+      for (const [a, b] of spans(rect.minZ + 0.2, rect.maxZ - 0.2, [
+        [cutout.minZ, cutout.maxZ],
+      ]))
+        beam(x, (a + b) / 2, beamWidth, b - a);
+    } else {
+      beam(x, (rect.minZ + rect.maxZ) / 2, beamWidth, d - 0.4);
+    }
+  }
+  for (const z of beams(rect.minZ, d)) {
+    if (
+      cutout &&
+      z + beamWidth / 2 > cutout.minZ &&
+      z - beamWidth / 2 < cutout.maxZ
+    ) {
+      for (const [a, b] of spans(rect.minX + 0.2, rect.maxX - 0.2, [
+        [cutout.minX, cutout.maxX],
+      ]))
+        beam((a + b) / 2, z, b - a, beamWidth);
+    } else {
+      beam((rect.minX + rect.maxX) / 2, z, w - 0.4, beamWidth);
+    }
+  }
   for (const side of [-1, 1]) {
-    box(
-      k,
+    beam(
       (rect.minX + rect.maxX) / 2,
-      y,
       side < 0 ? rect.minZ + 0.2 : rect.maxZ - 0.2,
       w,
-      depth,
       0.4,
-      material,
-      opts,
     );
-    box(
-      k,
+    beam(
       side < 0 ? rect.minX + 0.2 : rect.maxX - 0.2,
-      y,
       (rect.minZ + rect.maxZ) / 2,
       0.4,
-      depth,
       d - 0.8,
-      material,
-      opts,
     );
   }
 }
@@ -270,6 +274,27 @@ export function deco(k, model, x, y, z, yaw = 0, scale) {
   return k.deco(model, x, y, z, yaw, scale);
 }
 
+export function arcLamp(k, placer, x, z, y, turn) {
+  const yaw = turn * Q;
+  const point = (offset) => [
+    x + offset * Math.cos(yaw),
+    z - offset * Math.sin(yaw),
+  ];
+  const [baseX, baseZ] = point(-0.52);
+  placer.reserve(R(baseX - 0.32, baseX + 0.32, baseZ - 0.32, baseZ + 0.32), y);
+  deco(k, 'res_arc_floor_lamp', x, y, z, yaw);
+  const collider = (offset, elevation, width, height) => {
+    const [px, pz] = point(offset);
+    box(k, px, y + elevation, pz, width, height, width, 'metal', {
+      visible: false,
+      walkable: false,
+    });
+  };
+  collider(-0.52, 0.045, 0.6, 0.09);
+  collider(-0.52, 0.62, 0.05, 1.06);
+  collider(0.64, 1.67, 0.44, 0.2);
+}
+
 /**
  * Wąska szczelina w suficie. Audyt z góry ukrywa ją razem ze stropem.
  */
@@ -289,7 +314,25 @@ export function recessedLedStrip(k, x, ceilingY, z, yaw = 0) {
  * montowany 0.45 m poniżej spodu stropu `ceilingY` (`mat_light_panel`).
  */
 export function chandelierLinear(k, x, ceilingY, z, yaw = 0) {
-  return deco(k, 'res_chandelier_linear', x, ceilingY - 0.45, z, yaw);
+  const roseTop = ceilingY - 0.32;
+  for (const side of [-1, 1]) {
+    const offset = side * 1.2;
+    box(
+      k,
+      x + Math.cos(yaw) * offset,
+      roseTop + 0.155,
+      z - Math.sin(yaw) * offset,
+      0.035,
+      0.33,
+      0.035,
+      'metal',
+      {
+        ceiling: true,
+        walkable: false,
+      },
+    );
+  }
+  return deco(k, 'res_chandelier_linear', x, roseTop - 0.45, z, yaw);
 }
 
 /**
@@ -297,7 +340,17 @@ export function chandelierLinear(k, x, ceilingY, z, yaw = 0) {
  * rozjaśniający obwód pomieszczeń i spody antresoli bez stożków i bez bloomu.
  */
 export function ceilingCovePanel(k, x, ceilingY, z, w, d) {
-  return box(k, x, ceilingY - 0.02, z, w, 0.04, d, 'light_panel', {
+  const touching = (cofferBeams.get(k) ?? []).filter(
+    ({ position, size }) =>
+      Math.abs(position.y + size.y / 2 - ceilingY) < 1e-6 &&
+      Math.abs(position.x - x) < (size.x + w) / 2 - 1e-6 &&
+      Math.abs(position.z - z) < (size.z + d) / 2 - 1e-6,
+  );
+  const mountY = Math.min(
+    ceilingY,
+    ...touching.map(({ position, size }) => position.y - size.y / 2),
+  );
+  return box(k, x, mountY - 0.02, z, w, 0.04, d, 'light_panel', {
     ceiling: true,
     walkable: false,
   });
@@ -341,6 +394,10 @@ export function biometricArch(k, placer, x, y, z, turn = 0) {
       walkable: false,
     });
   }
+  box(k, x, y + 2.43, z, odd ? 0.84 : 2.6, 0.27, odd ? 2.6 : 0.84, 'metal', {
+    visible: false,
+    walkable: false,
+  });
 }
 
 /**
@@ -362,7 +419,7 @@ export function interiorDoorFrame(k, placer, x, y, z, turn = 0) {
       walkable: false,
     });
   }
-  box(k, x, y + 3.4, z, odd ? 0.28 : 4.0, 0.4, odd ? 4.0 : 0.28, 'metal', {
+  box(k, x, y + 3.42, z, odd ? 0.28 : 3.1, 0.36, odd ? 3.1 : 0.28, 'metal', {
     visible: false,
     walkable: false,
   });
@@ -373,27 +430,42 @@ export function interiorDoorFrame(k, placer, x, y, z, turn = 0) {
  * dekoracja + 2 boczne kolidery kraty poza otwartymi drzwiami celi (prześwit w środku 2.00 m).
  */
 export function holdingCageBars(k, placer, x, y, z, turn = 0) {
-  const odd = Math.abs(turn) % 2 === 1;
   deco(k, 'res_holding_cage_bars', x, y, z, turn * Q);
-  for (const side of [-1, 1]) {
-    const px = odd ? x : x + side * 1.5;
-    const pz = odd ? z + side * 1.5 : z;
-    const sx = odd ? 0.22 : 1.0;
-    const sz = odd ? 1.0 : 0.22;
-    placer.reserve(R(px - sx / 2, px + sx / 2, pz - sz / 2, pz + sz / 2), y);
-    box(k, px, y + 1.7, pz, sx, 3.4, sz, 'metal', {
-      visible: false,
-      walkable: false,
-    });
-  }
-  box(k, x, y + 3.25, z, odd ? 0.22 : 4.0, 0.3, odd ? 4.0 : 0.22, 'metal', {
-    visible: false,
-    walkable: false,
-  });
+  const odd = Math.abs(turn) % 2 === 1;
+  const cagePart = (from, to, bottom, top) => {
+    const offset = ((from + to) / 2) * (turn >= 2 ? -1 : 1);
+    const px = odd ? x : x + offset;
+    const pz = odd ? z - offset : z;
+    const width = odd ? 0.22 : to - from;
+    const depth = odd ? to - from : 0.22;
+    placer.reserve(
+      R(px - width / 2, px + width / 2, pz - depth / 2, pz + depth / 2),
+      y,
+    );
+    box(
+      k,
+      px,
+      y + (bottom + top) / 2,
+      pz,
+      width,
+      top - bottom,
+      depth,
+      'metal',
+      {
+        visible: false,
+        walkable: false,
+      },
+    );
+  };
+  // Skrzydło jest odłożone na lewo. Otwór w modelu leży między x = 0,65 i 1,9.
+  cagePart(-2, 0.65, 0, 3.4);
+  cagePart(1.9, 2, 0, 3.4);
+  cagePart(0.65, 1.9, 0, 0.14);
+  cagePart(0.65, 1.9, 3.26, 3.4);
 }
 
 /** Odcinki [a, b] z wyciętymi przerwami `gaps` (lista [od, do]). */
-export function spans(a, b, gaps = []) {
+export function spans(a, b, gaps = [], minLength = 0.2) {
   let out = [[a, b]];
   for (const [g0, g1] of gaps) {
     out = out.flatMap(([s0, s1]) => {
@@ -404,7 +476,7 @@ export function spans(a, b, gaps = []) {
       return parts;
     });
   }
-  return out.filter(([s0, s1]) => s1 - s0 > 0.2);
+  return out.filter(([s0, s1]) => s1 - s0 > minLength);
 }
 
 /** Okładziny na pełnych odcinkach ścian; otwory i tafle pozostają odsłonięte. */
@@ -545,6 +617,7 @@ export function forestGlassFacade(
   yTop,
   outwardSign,
   openings = [],
+  sillDepth = 0,
 ) {
   const glassOpenings = [...openings];
   const yaw =
@@ -583,12 +656,29 @@ export function forestGlassFacade(
     at,
     start,
     end,
-    yBottom,
+    yBottom + (sillDepth ? 0.04 : 0),
     yTop,
     MAT_GLASS,
     glassOpenings,
     0.16,
   );
+  if (sillDepth) {
+    // Dolna krawędź resztkowych tafli zachodzi w strop; pełne moduły mają własne ramy.
+    for (const [a, b] of spans(
+      start,
+      end,
+      glassOpenings.map(([a, b]) => [a, b]),
+      1e-5,
+    )) {
+      const rect =
+        axis === 'x'
+          ? R(a, b, at - 0.08, at + 0.08)
+          : R(at - 0.08, at + 0.08, a, b);
+      solid(k, rect, yBottom - sillDepth, yBottom + 0.04, 'metal', {
+        walkable: false,
+      });
+    }
+  }
 }
 
 /**
@@ -612,10 +702,10 @@ export function glassBalustrade(k, axis, at, a, b, y) {
         box(
           k,
           axis === 'x' ? c : x,
-          y + 0.55,
+          y + 0.603,
           axis === 'x' ? z : c,
           0.08,
-          1.1,
+          0.994,
           0.08,
           'trim',
           { walkable: false },
@@ -683,7 +773,7 @@ export function glassBalustrade(k, axis, at, a, b, y) {
 /**
  * Reprezentacyjny bieg schodów w osi Z (`rotation.x`, nachylenie 25.64° <= 26.6°)
  * z bocznymi policzkami ze stali, listwami świetlnymi i poręczami z orzecha.
- * Poręcze są odsunięte na zewnątrz szerokości biegu i cofnięte o 0.45 m od progów.
+ * Poręcze są odsunięte na zewnątrz szerokości biegu i dochodzą do osłon spoczników.
  */
 export function stairFlightWithRails(
   k,
@@ -701,6 +791,7 @@ export function stairFlightWithRails(
     to: vec(xCenter, yTo, zTo),
     width,
     material: 'tread_plate',
+    thickness: 0.32,
   });
   if (floorY !== null) {
     // Zabudowany spód biegu: klin od spodu stopni do posadzki zamiast wiszącej płyty.
@@ -717,8 +808,8 @@ export function stairFlightWithRails(
       for (const block of support.blocks) block.walkable = false;
     }
   }
-  const z0 = Math.min(zFrom, zTo) + 0.45;
-  const z1 = Math.max(zFrom, zTo) - 0.45;
+  const z0 = Math.min(zFrom, zTo) + 0.12;
+  const z1 = Math.max(zFrom, zTo) - 0.12;
   const run = z1 - z0;
   if (run <= 0.5) return;
   const totalRun = Math.abs(zTo - zFrom);
@@ -755,6 +846,20 @@ export function stairFlightWithRails(
       rotation: vec(rx, 0, 0),
       walkable: false,
     });
+    box(
+      k,
+      x,
+      midY + ny * 0.585,
+      midZ + nz * 0.585,
+      0.028,
+      0.7,
+      len - 0.045,
+      MAT_GLASS,
+      {
+        rotation: vec(rx, 0, 0),
+        walkable: false,
+      },
+    );
     // Poręcz oparta na słupkach i dolnej poprzeczce, nie wisi w powietrzu.
     box(k, x, midY + ny * 0.5, midZ + nz * 0.5, 0.05, 0.05, len, 'trim', {
       rotation: vec(rx, 0, 0),

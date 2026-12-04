@@ -129,8 +129,8 @@ i walidację osiągalności). Kolory to `#rrggbb`, id tekstur to `[a-z0-9_]+`
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `signs[]`       | `kind` (`neon` / `holo`), `texture`, `position`, `size {w, h}` (m), `yaw` (rad; płaszczyzna patrzy w +Z przy 0), opcjonalnie `tint`, `flicker` (liczba 0..1 albo obiekt wzoru) |
 | `lights[]`      | `position`, `color`, `intensity` > 0, `range` > 0, opcjonalnie `groundGlow` (false = bez plamy), `flicker` (obiekt), `floorY` (podłoga plamy)                                  |
-| `decals[]`      | `texture`, `position`, `size {w, h}`, `yaw`, `surface` (`wall` / `floor`), opcjonalnie `opacity` 0..1                                                                          |
-| `ambientFx[]`   | `kind` (`steam` / `sparks` / `drip`), `position`, opcjonalnie `rate` ≥ 0 (emisje na sekundę, dla iskier serie na sekundę; 0 wyłącza)                                           |
+| `decals[]`      | `texture`, `position`, `size {w, h}`, `yaw`, `surface` (`wall` / `floor`), opcjonalnie `opacity` 0..1, `tint`, `lit` (true = materiał oświetlany: reaguje na światła punktowe, hemisferę i mgłę; brak = nieoświetlony, jak dotąd) |
+| `ambientFx[]`   | `kind` (`steam` / `sparks` / `drip` / `fire` / `smoke`), `position`, opcjonalnie `rate` ≥ 0 (emisje na sekundę, dla iskier serię liczy się jako jedną emisję), opcjonalnie `scale` > 0 dla ognia i dymu |
 | `rainShelters`  | lista AABB `{ position (środek), size (pełne wymiary XYZ) }`                                                                                                                   |
 | `decor[]`       | `model` (plik `/assets/models/city/<model>.glb`), `position`, opcjonalnie `yaw`, `scale`; bez kolizji                                                                          |
 | `weather`       | id profilu pogody ([weather.md](weather.md))                                                                                                                                   |
@@ -153,9 +153,11 @@ Opcjonalne `flicker` w `lights[]`, `signs[]` oraz `stations[].sign` kryjówki:
 
 `pattern`: `buzz` (szybkie, drobne drgania), `fail` (długi stabilny odcinek,
 seria 2–5 przygaśnięć, czasem pełne wyłączenie na 0,3 s), `pulse` (sinusoidalne
-oddychanie). `strength` jest opcjonalne, 0..1 (0 = stała jasność), domyślnie
+pulsowanie), `fire` (łagodne, nieregularne pulsowanie). `strength` jest
+opcjonalne, 0..1 (0 = stała jasność), domyślnie
 `tuning.city.flickerStrength` = 0,8. `periodS` musi być dodatnie; domyślnie
-`buzz` = 1/37 s, `fail` = 8 s, `pulse` = 4 s. Dla `fail` okres określa średni
+`buzz` = 1/37 s, `fail` = 8 s, `pulse` = 4 s, tempo bazowe `fire` = 0,72 s.
+Dla `fail` okres określa średni
 odstęp serii z rozrzutem; bardzo krótkie okresy skracają całą serię, zachowując
 stabilną część. Dla `buzz` okres określa krok zmian jasności. Parametry wzorów
 są w `tuning.city.flicker*`, także w lil-gui. Starsze liczbowe `signs[].flicker`
@@ -177,6 +179,9 @@ ziarno źródła = fork RNG po indeksie definicji). Z `d = strength` (0 → zaws
   pełne wyłączenie (mnożnik 0) na `flickerFailDarkS` 0,3 s; poza tym 1. Czas serii
   jest skalowany w dół (`min(1, period * (0,5 − jitter/2) / (dips * (dip + gap) + dark))`),
   by zmieścić się w cyklu.
+- `fire`: ciągłe przygasanie sterowane dwiema sinusoidami i interpolowanym
+  szumem. `flickerFirePeriodS` 0,72 s ustala tempo, `flickerFireDepth` 0,44
+  ogranicza amplitudę, a `strength` skaluje przygasanie.
 
 Starszy algorytm (liczbowe `flicker` `f`, tylko gdy „błyski” włączone): co
 `signOutageS` (0,09 s) losowanie wyłączenia z szansą `1 − exp(−f * signOutageRate (1,4) * signOutageS)`;
@@ -193,7 +198,7 @@ bazowej, więc przygasanie nie zmienia priorytetów. Źródło spoza puli nie do
 dodatkowego PointLight; po powrocie używa aktualnego czasu i własnego ziarna.
 Napisy mają niezależne materiały (również napisy stacji).
 Wyłączenie „Błyski ekranu” (`Settings.flashes`) od następnej klatki wyłącza
-`buzz`, `fail` i starsze migotanie; `pulse` pozostaje aktywne.
+`buzz`, `fail` i starsze migotanie. `pulse` i `fire` pozostają aktywne.
 
 Podgląd w 30 s: `?scene=city-fx-test&seed=migotanie`. Od wejścia kolory lamp
 i odpowiadających im neonów: bursztyn = `buzz`, zieleń = `fail`, fiolet = `pulse`,

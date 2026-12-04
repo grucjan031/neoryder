@@ -1,0 +1,42 @@
+{
+  "heading": "Arena modes",
+  "conquest": "Control",
+  "description": "Capture A, B and C. Hold at least two points to drain Coalition reinforcements. You have one life.",
+  "start": "Start Control",
+  "soon": [],
+  "heist": {
+    "title": "Core Heist",
+    "description": "Steal the core and hold extraction for 3 s. Carrying the core limits speed to 75% and disables sprint and dash. You have three lives. Recover the core if dropped.",
+    "start": "Start Core Heist",
+    "base": "At Coalition base",
+    "player": "Carrying core",
+    "dropped": "Dropped — recover it",
+    "enemy": "Enemy returning core",
+    "core": "CORE",
+    "extraction": "EXTRACTION",
+    "carry": "75% speed · no sprint or dash",
+    "lives": "Lives",
+    "respawn": "Respawn in",
+    "progress": "Extraction progress"
+  },
+  "assault": {
+    "title": "Assault",
+    "description": "Destroy stations A and B to advance through three sectors. You have three lives. On death, return to the start of the sector.",
+    "start": "Start Assault",
+    "sector": "Sector",
+    "station": "Station",
+    "lives": "Lives",
+    "intact": "Intact",
+    "planting": "Planting",
+    "fuse": "Fuse",
+    "destroyed": "Destroyed",
+    "front": "Front advanced",
+    "respawn": "Respawn in"
+  },
+  "tickets": "Coalition reserves",
+  "player": "Under your control",
+  "enemy": "Coalition control",
+  "neutral": "Neutral",
+  "contested": "Contested",
+  "captured": "Capturing"
+}

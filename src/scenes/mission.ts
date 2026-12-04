@@ -1,3 +1,5 @@
+import copy from '../data/ui/missionStatus.pl.json';
+import { format } from '../core/i18n';
 import { actPalettesSchema } from '../audio/musicSchema';
 import acts from '../data/audio/acts.json';
 import type { Scene as ThreeScene } from 'three';
@@ -106,8 +108,8 @@ import { RoomScene, type RoomCombatState } from './roomScene';
 import playerData from '../data/scenes/roomPlayer.json';
 import type { CameraPose, Scene } from './index';
 
-const TERMINAL_LOST = 'Terminal Bajta zniszczony — łączność zerwana.';
-const ESCORT_LOST = 'Bajt nie żyje — plany zostały w Sali.';
+const TERMINAL_LOST = copy.terminalLost;
+const ESCORT_LOST = copy.escortLost;
 
 class MissionRuntime extends LevelRuntime {
   override openGates(objectives: Readonly<Record<string, string>>) {
@@ -326,7 +328,7 @@ class PionRoom extends MissionRoom {
         label = document.createElement('span'),
         hp = document.createElement('progress');
       hp.max = this.ctx.tuning.missions.pion.consoleHp;
-      hp.setAttribute('aria-label', 'Wytrzymałość napędu');
+      hp.setAttribute('aria-label', copy.driveIntegrity);
       root.hidden = true;
       root.dataset.current = 'true';
       root.append(label, hp);
@@ -510,8 +512,10 @@ class PionRoom extends MissionRoom {
       if (this.status && terminal && c === active) {
         const label =
           lift.phase === 'stalled'
-            ? 'Napęd zatrzymany — przytrzymaj interakcję przy konsoli (2 s).'
-            : 'Napęd ' + Math.round((lift.hp / t.consoleHp) * 100) + '%';
+            ? copy.driveStalled
+            : format(copy.drive, {
+                n: Math.round((lift.hp / t.consoleHp) * 100),
+              });
         if (this.status.label.textContent !== label)
           this.status.label.textContent = label;
         this.status.hp.value = lift.hp;
@@ -792,12 +796,13 @@ class FloodMissionRoom extends MissionRoom {
       if (goal?.kind === 'defend')
         this.terminalPanel.textContent =
           goal.id === this.terminalObjective
-            ? goal.label +
-              ' · Wytrzymałość: ' +
-              Math.ceil(
-                (100 * this.terminalHealth!.current) / this.terminalHealth!.max,
-              ) +
-              '%'
+            ? format(copy.integrity, {
+                label: goal.label,
+                n: Math.ceil(
+                  (100 * this.terminalHealth!.current) /
+                    this.terminalHealth!.max,
+                ),
+              })
             : goal.label;
       if (this.terminalHealth?.dead)
         this.terminalPanel.textContent = TERMINAL_LOST;
@@ -984,7 +989,7 @@ export class MissionScene implements Scene {
         meta.state.campaign.completed.includes(id),
       )
     )
-      throw new Error('Misja jest zablokowana.');
+      throw new Error(copy.missionLocked);
     this.timed = params.get('speedrun') === '1';
     if (this.timed && !Object.hasOwn(speedrun.missions, missionId))
       throw new Error('Tryb Na czas jest niedostępny dla tej misji.');
@@ -994,7 +999,7 @@ export class MissionScene implements Scene {
       !ctx.debug &&
       !meta.state.campaign.completed.includes(missionId)
     )
-      throw new Error('Najpierw ukończ misję.');
+      throw new Error(copy.finishFirst);
     if (!this.timed && params.get('continue') === '1') {
       const saved = await this.store.loadMission();
       if (
@@ -1002,7 +1007,7 @@ export class MissionScene implements Scene {
         saved.missionId !== missionId ||
         saved.levelId !== this.level.id
       )
-        throw new Error('Brak punktu kontrolnego tej misji.');
+        throw new Error(copy.noCheckpoint);
       this.snapshot = { ...saved, kills: saved.kills ?? 0 };
     } else {
       const existing = this.timed ? null : await this.store.loadMission();
@@ -1541,7 +1546,7 @@ export class MissionScene implements Scene {
       }),
       ctx.bus.on('player_died', ({ id }) => {
         if (id !== this.room?.playerId || this.state !== 'playing') return;
-        if (this.timed) return this.failPayload('Koniec próby — gracz poległ.');
+        if (this.timed) return this.failPayload(copy.trialFailed);
         if (this.countdown?.running && this.snapshot.countdown?.running) {
           this.snapshot.countdown.remainingS = Math.min(
             this.snapshot.countdown.remainingS,
@@ -1939,7 +1944,8 @@ export class MissionScene implements Scene {
         this.level.objectiveOrder.indexOf(b.id),
     );
     for (const objective of mission.objectives) {
-      if (isOptional(objective)) objective.label += ' (opcjonalnie)';
+      if (isOptional(objective))
+        objective.label = format(copy.optional, { label: objective.label });
       const position = this.level.objectivePositions[objective.id]!;
       if ('position' in objective) objective.position = position;
       if (objective.kind === 'pickup') {
@@ -2388,9 +2394,7 @@ export class MissionScene implements Scene {
     this.updateHints(dt);
     if (this.state === 'respawning') {
       if (this.timed)
-        return this.failPayload(
-          this.failureMessage ?? 'Nie udało się wykonać celu.',
-        );
+        return this.failPayload(this.failureMessage ?? copy.objectiveFailed);
       this.deathTimer -= dt;
       if (this.deathTimer <= 0) this.respawn();
       return;
@@ -2418,7 +2422,7 @@ export class MissionScene implements Scene {
         this.deathTimer = this.ctx.tuning.level.respawnDelayS;
         return;
       } else {
-        this.failPayload('Grodzie zamknęły się — okno procedur minęło.');
+        this.failPayload(copy.bulkheads);
         return;
       }
     }
@@ -2494,7 +2498,7 @@ export class MissionScene implements Scene {
             o.id === this.room!.objectiveModel()?.failed,
         )
       ) {
-        this.failPayload('Tablet wyczyszczony');
+        this.failPayload(copy.tabletWiped);
         return;
       }
       if (
@@ -2740,7 +2744,9 @@ export class MissionScene implements Scene {
       const pickup = this.definition.objectives.find((o) => o.id === wipe?.id);
       this.clockPanel.hidden = !wipe || this.state !== 'playing';
       if (wipe && pickup?.kind === 'pickup' && pickup.wipeS)
-        this.clockPanel.textContent = `Czyszczenie tabletu — ${Math.max(0, Math.ceil(pickup.wipeS - wipe.elapsedS))} s`;
+        this.clockPanel.textContent = format(copy.wiping, {
+          seconds: Math.max(0, Math.ceil(pickup.wipeS - wipe.elapsedS)),
+        });
     }
     if (this.clockPanel && this.countdown) {
       const seconds = Math.ceil(this.countdown.remainingS);
@@ -2837,7 +2843,7 @@ export class MissionScene implements Scene {
       if (message && typeof document !== 'undefined') {
         const dialog = (this.failureDialog = document.createElement('dialog'));
         const back = document.createElement('button');
-        back.textContent = 'Wróć do kryjówki';
+        back.textContent = copy.back;
         dialog.className = 'mission-debrief';
         dialog.append(message, back);
         document.body.append(dialog);
@@ -2933,7 +2939,7 @@ export class MissionScene implements Scene {
       const result = meta.applyRun(summary, this.snapshot.attemptId);
       const bonuses = (this.definition.bonuses ?? []).map((b) => ({
         label: b.reward.cores
-          ? `${b.label} (+${b.reward.cores} rdzeń)`
+          ? format(copy.core, { label: b.label, cores: b.reward.cores })
           : b.label,
         done: this.runtime.bonusStates[b.id] === 'done',
         data:
@@ -3771,7 +3777,7 @@ class EscortMissionRoom extends MissionRoom {
       this.escortBar.max = t.maxHealth;
       this.escortBar.setAttribute(
         'aria-label',
-        'Zdrowie: ' + this.escort.definition.label,
+        format(copy.escortHealth, { label: this.escort.definition.label }),
       );
       this.escortPanel.append(this.escortLabel, this.escortBar);
       document
@@ -5031,8 +5037,10 @@ class ShutdownMissionRoom extends MissionRoom {
       bar.hidden = active?.id !== id;
       if (active?.id === id) {
         row.dataset.shutdown = '';
-        label.textContent =
-          active.label + ' — stabilizacja ' + Math.floor(100 * bar.value) + '%';
+        label.textContent = format(copy.stabilizing, {
+          label: active.label,
+          percent: Math.floor(100 * bar.value),
+        });
       } else delete row.dataset.shutdown;
     }
   }
@@ -5231,18 +5239,18 @@ class UplinkMissionRoom extends MissionRoom {
       );
     const active = u.nodes.filter((n) => n.state === 'up').length;
     this.uplinkHud?.update({
-      title: 'Nadajnik',
+      title: copy.transmitter,
       detail: u.nodes
         .map((n) => n.label[0] + (n.state === 'up' ? ' ✓' : ' ✗'))
         .join('   '),
       status: u.nearRepair(p)
-        ? 'Przytrzymaj [E] — napraw węzeł'
+        ? copy.repair
         : nearConsole && (u.state === 'idle' || u.state === 'starting')
-          ? 'Przytrzymaj [E] — uruchom transmisję'
+          ? copy.transmit
           : '',
-      hp: { label: 'Aktywne węzły', current: active, max: u.nodes.length },
+      hp: { label: copy.nodes, current: active, max: u.nodes.length },
       bar: {
-        label: `Przesył · ${Math.floor(u.progress * 100)}%`,
+        label: format(copy.transfer, { n: Math.floor(u.progress * 100) }),
         value: u.progress,
       },
       outcome: null,

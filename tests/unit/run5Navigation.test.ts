@@ -20,6 +20,7 @@ it('dociera do windy, ośmiu sal i wszystkich spawnów na właściwym piętrze',
   expect(room.spawnPoints).toHaveLength(18);
   expect(room.spawnPoints.filter((p) => p.y === 4.4)).toHaveLength(2);
   const goals = [
+    point(0, 34.5),
     point(0, -38.5),
     point(-1, 27),
     point(-24, 24),
@@ -32,6 +33,12 @@ it('dociera do windy, ośmiu sal i wszystkich spawnów na właściwym piętrze',
   ];
   for (const p of [...goals, ...room.spawnPoints])
     reach(room.playerSpawn, point(p.x, p.z, p.y));
+  expect(room.minSpawnDistance).toBe(10);
+  for (const spawn of room.spawnPoints)
+    expect(
+      Math.hypot(spawn.x - room.playerSpawn.x, spawn.z - room.playerSpawn.z),
+      JSON.stringify(spawn),
+    ).toBeGreaterThanOrEqual(10);
 });
 it('przechodzi po antresoli i pokonuje wszystkie cztery rampy bez objazdów', () => {
   const upper = [
@@ -83,6 +90,13 @@ it('kapsuła mieści się na starcie i przy każdym spawnie', () => {
   }
 });
 it('na posadzce nie ma pustego kwadratu większego niż 8 m', () => {
+  const ornaments = room.decor!.flatMap(({ model, position }) => {
+    if (model === 'bw_planter_bio') return [{ ...position, radius: 1.2 }];
+    if (model === 'bw_helix_sculpture') return [{ ...position, radius: 1.5 }];
+    if (model === 'bw_surgical_robot')
+      return [{ ...position, x: position.x + 0.32, radius: 0.48 }];
+    return [];
+  });
   const covers = room.blocks
     .filter(
       (b) =>
@@ -105,7 +119,8 @@ it('na posadzce nie ma pustego kwadratu większego niż 8 m', () => {
         covers.some(
           (b) =>
             Math.abs(x - b.x) <= b.hx + 0.2 && Math.abs(z - b.z) <= b.hz + 0.2,
-        )
+        ) ||
+        ornaments.some((p) => Math.hypot(x - p.x, z - p.z) <= p.radius + 0.2)
       )
         continue;
       row[i] = 1 + Math.min(row[i - 1]!, prev[i]!, prev[i - 1]!);
