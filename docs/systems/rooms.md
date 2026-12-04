@@ -1,5 +1,31 @@
 # Pokoje runu — F3-03
 
+## Żywe zbiorniki — run13
+
+Opcjonalne `aquariums` opisuje kosmetyczne objętości wody, siedlisko i ławice.
+Kontrakt pól: [API](../api.md#żywe-zbiorniki-oceanarium--run13).
+Zod sprawdza zamkniętą paletę Neon Noir, unikalne id, limity liczebności oraz
+`abs(center) + range + scale ≤ size / 2` dla każdej osi. `scale` obejmuje model
+i maksymalną deformację płetw; środek toru jest lokalny względem środka wody.
+Nie należy prowadzić toru przez dekoracyjne skały; szyby, dno i krawędzie
+zbiornika pozostają poza obwiednią zwierząt.
+
+`AquariumView` ma własne instancje gatunków i shader animujący ciało/płetwy.
+Każda ławica to jeden `InstancedMesh`; kamienie, wodorosty i korale są scalone
+w jedną geometrię na zbiornik. Bąbelki są instancjami, snopy światła używają
+przezroczystości wygaszanej przy krawędzi. Piasek otrzymuje tanie ruchome
+kaustyki. `substrate: false` zostawia widok w górę przez zbiornik stropowy.
+Widok używa zegara prezentacji `RoomScene`, bez `step()`, kolizji, encji,
+zapisu i losowań runu. Przy `loadModels=false` nie jest tworzony.
+`dispose()` zwalnia wszystkie własne zasoby; cache modeli miejskich pozostaje
+niezmieniony. Pozostałe pokoje bez tego pola zachowują dotychczasowe zachowanie.
+
+Próba w 30 sekund: `?scene=room-test&room=run13&debug=1`, `god on`, `run clear`,
+`tp -15.2 26.4 106 28`, `aquarium time 12`, potem `aquarium time 13`.
+Rekin zmienia pozycję; `aquarium time live` przywraca płynną animację.
+Run13, podobnie jak run11, jest dostępny przez automatyczny rejestr pokoi
+i scenę `room-test`, poza pulami sektora do odbioru przez człowieka.
+
 Opcjonalne `panoramaDropM` obniża podstawę zabudowy i świateł panoramy względem posadzki startowej o podaną liczbę metrów. Domyślne `0` zachowuje dotychczasowy horyzont.
 
 `src/world/roomSchema.ts` rozszerza istniejący schemat F3-01 o walidację

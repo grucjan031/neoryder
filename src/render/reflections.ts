@@ -17,6 +17,8 @@ export class WetNormals {
   private readonly swappedMeshes: Mesh[] = [];
   private readonly swappedMaterials: (Material | Material[])[] = [];
   private material(source: Material): MeshNormalMaterial {
+    if (source.userData.normalMaterial instanceof MeshNormalMaterial)
+      return source.userData.normalMaterial;
     const wetness =
       typeof source.userData.wetness === 'number' ? source.userData.wetness : 0;
     let material = this.materials.get(wetness);

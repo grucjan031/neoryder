@@ -9,6 +9,7 @@ import {
 export { placeBlockModel } from './staticBlocks';
 import { CivilianPopulation } from '../civilians/population';
 import { CivilianView } from '../render/civilianView';
+import { AquariumView } from '../render/aquariumView';
 import { padAimTargets } from './padAimTargets';
 import { Conquest } from '../world/conquest';
 import { conquestMode, assaultMode, heistMode } from '../world/modes';
@@ -363,6 +364,9 @@ export class RoomScene implements Scene {
   private readonly allyProgress: SceneAllyProgress;
   private civilians?: CivilianPopulation;
   private readonly civilianViews = new Map<EntityId, CivilianView>();
+  private aquariumView?: AquariumView;
+  private aquariumTimeS = 0;
+  private aquariumReviewTimeS?: number;
   private presenter?: SquadPresenter;
   /** Siatka dla sojuszników w pokojach bez nawigacji trybu; null, gdy nie da się jej zbudować. */
   private allyNav: AllyNavigation | null | undefined;
@@ -438,6 +442,8 @@ export class RoomScene implements Scene {
     );
     three.add(this.root);
     this.root.add(this.lights);
+    if (this.loadModels && this.layout.aquariums?.length)
+      this.aquariumView = new AquariumView(this.root, this.layout.aquariums);
     if (this.layout.arena?.exclusive || this.layout.arena?.spawnRing) {
       this.staticWorld = new Group();
       this.staticWorld.name = 'static-world';
@@ -2237,6 +2243,8 @@ export class RoomScene implements Scene {
     frameDt = 1 / 60,
     cameraOverride?: { position: Vector3; rotation: Euler },
   ): void {
+    this.aquariumTimeS += frameDt;
+    this.aquariumView?.render(this.aquariumReviewTimeS ?? this.aquariumTimeS);
     this.civilians?.forEachPose((civilian) => {
       let view = this.civilianViews.get(civilian.current.id);
       if (!view) {
@@ -2941,6 +2949,18 @@ export class RoomScene implements Scene {
       const off = this.ctx.commands?.register(name, help, run);
       if (off) this.off.push(off);
     };
+    if (this.layout.aquariums?.length)
+      register('aquarium time', 'aquarium time <sekundy|live>', (args) => {
+        if (args[0] === 'live') {
+          this.aquariumReviewTimeS = undefined;
+          return 'Animacja zbiorników: czas sceny.';
+        }
+        const time = Number(args[0]);
+        if (args.length !== 1 || !Number.isFinite(time) || time < 0)
+          return 'aquarium time <sekundy|live>';
+        this.aquariumReviewTimeS = time;
+        return `Czas zbiorników: ${time} s`;
+      });
     if (this.puzzle)
       register('puzzle status', puzzleText.debugStatus, () =>
         JSON.stringify(this.query('puzzle')),
@@ -3537,6 +3557,7 @@ export class RoomScene implements Scene {
   }
 
   dispose(): void {
+    this.aquariumView?.dispose();
     if (this.disposed) return;
     this.disposed = true;
     try {

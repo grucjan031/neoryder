@@ -126,6 +126,7 @@
   "city_market_stall_canopy": {"min":[-1.512,0,-1],"max":[1.512,2.612,1],"materials":["mat_cable","mat_lacquer","mat_metal","mat_neon_amber","mat_paint","mat_trim","mat_wood"]},
   "city_market_stall_canopy_violet": {"min":[-1.512,0,-1],"max":[1.512,2.612,1],"materials":["mat_cable","mat_fabric","mat_metal","mat_neon_amber","mat_paint","mat_trim","mat_wood"]},
   "city_neon_sign_frame": {"min":[-3,0,-0.9],"max":[3,3,0.9],"materials":["mat_concrete","mat_machine","mat_metal","mat_neon_amber","mat_neon_violet","mat_trim"]},
+  "oc_whale": {"min":[-6.4904,-1.4127,-2.2894],"max":[5.9727,2.88,2.2894],"materials":["mat_cable","mat_clinic_laminate","mat_plaster"]},
   "city_overpass_deck": {"min":[-7,0,-6],"max":[7,2.6,6],"materials":["mat_asphalt","mat_concrete","mat_hivis","mat_rubber","mat_trim"]},
   "city_overpass_pillar": {"min":[-1.25,0,-1.2563],"max":[1.25,10,1.2562],"materials":["mat_concrete","mat_hazard","mat_metal","mat_trim"]},
   "city_pipe_run": {"min":[-0.3,0,0],"max":[0.48,6.06,0.374],"materials":["mat_hivis","mat_neon_white","mat_paint","mat_rust","mat_trim"]},
