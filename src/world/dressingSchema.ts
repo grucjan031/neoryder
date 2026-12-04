@@ -19,6 +19,14 @@ const size2 = z.object({ w: positive, h: positive });
 
 export const setPieceSchema = z.discriminatedUnion('kind', [
   z.object({
+    kind: z.literal('searchlight'),
+    position: vec3,
+    yaw: finite,
+    sweepRad: nonnegative.max(Math.PI),
+    tiltRad: positive.max(Math.PI / 2),
+    periodS: positive,
+  }).strict(),
+  z.object({
     kind: z.literal('fusionReactor'),
     position: vec3,
     yaw: finite.optional(),

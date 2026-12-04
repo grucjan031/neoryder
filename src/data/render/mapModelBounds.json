@@ -435,5 +435,15 @@
   "met_hanging_banner": {"min":[-1.2,0,-0.05],"max":[1.2,2.912,0.05],"materials":["mat_cable","mat_fabric","mat_machine","mat_metal","mat_neon_amber","mat_plaster","mat_trim"]},
   "met_lamp_pendant": {"min":[-0.31,0,-0.31],"max":[0.31,1.5,0.31],"materials":["mat_hivis","mat_light_panel","mat_metal","mat_paint","mat_plaster","mat_trim"]},
   "met_ladder_steel": {"min":[-0.378,0,-0.452],"max":[0.378,3.2,0.452],"materials":["mat_hivis","mat_machine","mat_metal"]},
-  "met_track_buffer": {"min":[-1.45,0,-0.9],"max":[1.45,1.54,0.9],"materials":["mat_cable","mat_concrete","mat_hivis","mat_lacquer","mat_machine","mat_metal","mat_neon_amber","mat_rubber","mat_trim"]}
+  "met_track_buffer": {"min":[-1.45,0,-0.9],"max":[1.45,1.54,0.9],"materials":["mat_cable","mat_concrete","mat_hivis","mat_lacquer","mat_machine","mat_metal","mat_neon_amber","mat_rubber","mat_trim"]},
+  "pr_bunk": {"min":[-0.59,0,-1.1],"max":[0.59,0.98,1.1],"materials":["mat_fabric","mat_metal","mat_plaster","mat_rubber","mat_trim"]},
+  "pr_bunk_broken": {"min":[-0.8465,-0.0554,-1.1],"max":[0.5476,1.2287,1.1],"materials":["mat_fabric","mat_metal","mat_plaster","mat_rubber","mat_trim"]},
+  "pr_camera": {"min":[-0.175,-0.3,-0.06],"max":[0.175,0.18,0.845],"materials":["mat_metal","mat_neon_amber","mat_neon_blue","mat_plaster","mat_rubber","mat_trim"]},
+  "pr_drone": {"min":[-1.04,-0.28,-0.36],"max":[1.04,0.28,0.44],"materials":["mat_hivis","mat_light_panel","mat_metal","mat_neon_amber","mat_rubber","mat_trim"]},
+  "pr_console": {"min":[-1.25,0,-0.575],"max":[1.25,1.7711,0.475],"materials":["mat_hivis","mat_light_panel","mat_metal","mat_neon_amber","mat_rubber","mat_trim"]},
+  "pr_mess_table": {"min":[-1.9,0,-1.36],"max":[1.9,1.12,1.36],"materials":["mat_fabric","mat_metal","mat_plaster","mat_trim"]},
+  "pr_safety_net": {"min":[-0.975,-0.045,-1.56],"max":[0.975,0.045,1.56],"materials":["mat_metal","mat_rubber"]},
+  "pr_stair_flight": {"min":[-1.5,-0.03,-10],"max":[1.5,4.732,0],"materials":["mat_metal","mat_neon_amber"]},
+  "pr_sanitary_unit": {"min":[-0.36,0,-0.29],"max":[0.36,1.2725,0.59],"materials":["mat_metal","mat_rubber","mat_trim"]},
+  "pr_tipped_stool": {"min":[-0.26,-0.0031,-0.0841],"max":[0.76,0.5031,0.559],"materials":["mat_fabric","mat_plaster","mat_rubber","mat_trim"]}
 }
