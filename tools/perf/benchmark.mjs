@@ -33,6 +33,7 @@ const { values } = parseArgs({
     'startup-only': { type: 'boolean' },
     'cpu-only': { type: 'boolean' },
     md: { type: 'boolean' },
+    stats: { type: 'boolean', default: false },
     runs: { type: 'string', default: '2' },
     gpu: { type: 'string', default: 'high' },
     'cpu-throttle': { type: 'string', default: '1' },
@@ -262,11 +263,26 @@ const READY = {
   },
 };
 
-async function openPage(browser, base, def, quality, withProbe) {
+async function openPage(
+  browser,
+  base,
+  def,
+  quality,
+  withProbe,
+  stats = values.stats,
+) {
   const context = await browser.newContext({
     viewport: { width: 1920, height: 1080 },
     deviceScaleFactor: 1,
   });
+  if (!stats)
+    await context.addInitScript(() => {
+      const url = new URL(location.href);
+      if (url.protocol.startsWith('http') && url.searchParams.has('debug')) {
+        url.searchParams.set('stats', '0');
+        history.replaceState(null, '', url);
+      }
+    });
   await context.addInitScript((quality) => {
     try {
       const raw = localStorage.getItem('neoryder.settings');

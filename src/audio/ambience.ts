@@ -84,6 +84,11 @@ export class Ambience {
     this.sources = sources ?? [];
   }
 
+  async prepare(): Promise<void> {
+    for (const source of this.sources)
+      await this.synth.prepare(source.kind, source.track);
+  }
+
   get snapshot(): { kind: string; gain: number }[] {
     return this.active.map((s) => ({ ...s }));
   }

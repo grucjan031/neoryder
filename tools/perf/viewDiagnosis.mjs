@@ -425,6 +425,7 @@ export async function diagnose(options, api) {
         def,
         options.quality,
         true,
+        options.stats,
       );
       try {
         await api.prepareMissionPage(page);

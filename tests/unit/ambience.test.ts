@@ -122,7 +122,7 @@ function fakeBackend() {
   return { ctx: ctx as unknown as AudioBackend & { state: string }, log };
 }
 
-function setup() {
+function setup(deferAmbienceUntilPrepared = false) {
   const fake = fakeBackend();
   const bus = new EventBus();
   const t = structuredClone(tuning);
@@ -136,6 +136,7 @@ function setup() {
     masterVolume: () => master,
     sfxVolume: () => sfxVolume,
     seed: 'ambience-test',
+    deferAmbienceUntilPrepared,
   });
   return {
     fake,
@@ -167,6 +168,35 @@ it.each(['hum', 'beep', 'resonance'] as const)(
       expect(fake.log.buffers.at(-1)?.some((v) => v !== 0)).toBe(true);
     audio.dispose();
     expect(fake.log.stopped).toBe(fake.log.started);
+  },
+);
+
+it.each(['beep', 'radio', 'fire', 'drip', 'jukebox'] as const)(
+  'przygotowanie %s daje identyczne bajty PCM i używa bufora ponownie',
+  async (kind) => {
+    const cold = setup();
+    const warm = setup(true);
+    for (const { audio } of [cold, warm])
+      audio.setAmbience([{ ...source(), kind, track: 2 }]);
+    cold.audio.updateAmbience();
+    warm.audio.updateAmbience();
+    expect(warm.fake.log.buffers).toHaveLength(0);
+    warm.fake.ctx.state = 'suspended';
+    await warm.audio.prepareAmbience();
+    expect(warm.fake.log.started).toBe(0);
+    const count = warm.fake.log.buffers.length;
+    expect(count).toBe(cold.fake.log.buffers.length);
+    warm.fake.ctx.state = 'running';
+    warm.audio.updateAmbience();
+    expect(warm.fake.log.buffers).toHaveLength(count);
+    expect(
+      Buffer.compare(
+        Buffer.from(cold.fake.log.buffers.at(-1)!.buffer as ArrayBuffer),
+        Buffer.from(warm.fake.log.buffers.at(-1)!.buffer as ArrayBuffer),
+      ),
+    ).toBe(0);
+    cold.audio.dispose();
+    warm.audio.dispose();
   },
 );
 

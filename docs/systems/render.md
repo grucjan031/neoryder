@@ -852,6 +852,10 @@ klatki `pipeline.render(three, camera, frameDt)` (po `scene.render(alpha, frameD
 
 ## Rozgrzewka renderu (wczytywanie sceny)
 
+Podczas budowy pokoju misja rozpoczyna pobieranie i dekodowanie tekstur powierzchni wskazanych przez materiały bloków. Kompilacja shaderów korzysta z tych samych wpisów w pamięci podręcznej.
+
+Misja renderuje bieżącą pozę za ekranem ładowania z zerowym przyrostem czasu. Dzięki temu dekoracje, widoki postaci i HUD powstają przed rozgrzewką potoku GPU. Radio mierzy pierwsze kwestie początku misji i sekcji, w której stoi gracz. Pierwsza podpowiedź sterowania jest już narysowana pod nakładką. Gracz zobaczy ją zgodnie z opóźnieniem zapisanym w misji. Synteza ambience w porcjach, budowa interfejsu i kompilacja GPU mogą się nakładać. Aplikacja odczytuje wymiary dokumentu i rysuje widok startowy po przywróceniu zwykłego odrzucania obiektów spoza kadru. Przed zdjęciem nakładki czeka na próbki audio i wykonanie poleceń GPU.
+
 Pomiar S1-04 (RTX 4070, build produkcyjny, 20 XI 2026) wykazał jedną długą klatkę (0,2–2,9 s) tuż po zdjęciu ekranu ładowania:
 m01 z kryjówki 1,6–1,9 s, arena Przejęcia „Container Port” 2,2–2,9 s, napad na magazyn 2,3–2,7 s. Przyczyna: Three.js kompiluje i
 linkuje shadery synchronicznie przy pierwszym rysowaniu (`WebGLProgram.getUniforms` → `onFirstUse` czeka na `LINK_STATUS`), a
@@ -1393,6 +1397,8 @@ stałe: `enemyRim1.00` i `enemyRim0.60`. Poświata jest częścią materiału, w
 `enemyRimAt()` to odpowiednik shadera w TS do testów (`tests/unit/enemyRim.test.ts`).
 
 ## Pomiar referencyjny (S1-04)
+
+Benchmark i diagnoza widoków domyślnie dodają `stats=0` do stron debug, także po przejściu z kryjówki do misji. Parametr wyłącza tworzenie i odświeżanie panelu stats.js. Opcja `--stats` przywraca panel na potrzeby porównań z wcześniejszymi pomiarami.
 
 Powtarzalny pomiar wydajności na prawdziwym GPU: build produkcyjny, `vite preview` na porcie 4174
 (skrypt sam go startuje i zamyka), Chromium z Playwrighta (`--use-angle=d3d11`), viewport 1920×1080,

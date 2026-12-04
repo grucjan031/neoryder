@@ -544,6 +544,8 @@ export class HubScene implements Scene {
       this.layout,
       this.fauna.sources,
     );
+    await ctx.audio?.prepareAmbience();
+    if (this.disposed) return;
     this.world.step();
     this.render(1);
     const debriefId = this.meta.state.campaign.pendingDebrief;

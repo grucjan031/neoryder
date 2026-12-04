@@ -196,6 +196,34 @@ export class AmbienceSynth {
     const key = `${kind}:${kind === 'jukebox' ? track : 0}`;
     const cached = this.buffers.get(key);
     if (cached) return cached;
+    const synthesis = this.synthesize(kind, track);
+    let result = synthesis.next();
+    while (!result.done) result = synthesis.next();
+    this.buffers.set(key, result.value);
+    return result.value;
+  }
+
+  async prepare(kind: AmbienceKind, track = 0): Promise<void> {
+    if (!['fire', 'drip', 'radio', 'beep', 'jukebox'].includes(kind)) return;
+    const key = `${kind}:${kind === 'jukebox' ? track : 0}`;
+    if (this.buffers.has(key)) return;
+    let deadline = performance.now() + 6;
+    const synthesis = this.synthesize(kind, track);
+    let result = synthesis.next();
+    while (!result.done) {
+      if (performance.now() >= deadline) {
+        await new Promise<void>((resolve) => setTimeout(resolve, 0));
+        deadline = performance.now() + 6;
+      }
+      result = synthesis.next();
+    }
+    this.buffers.set(key, result.value);
+  }
+
+  private *synthesize(
+    kind: AmbienceKind,
+    track: number,
+  ): Generator<void, AudioBuffer> {
     const { t, ctx } = this;
     const rng = this.rng.fork(kind);
     const phrase =
@@ -222,6 +250,7 @@ export class AmbienceSynth {
       ) {
         const start = Math.floor(at * ctx.sampleRate);
         for (let j = 0; j < span * ctx.sampleRate; j++) {
+          if (j % 2048 === 0) yield;
           const age = j / ctx.sampleRate;
           data[start + j] =
             Math.sin(2 * Math.PI * t.ambienceProfiles.beep.toneHz * age) *
@@ -232,6 +261,7 @@ export class AmbienceSynth {
       // Oryginalna fraza bez melodii: osiem taktów basu i minorowych padów.
       const roots = phrase?.roots ?? t.ambienceJukeboxRoots;
       for (let i = 0; i < length; i++) {
+        if (i % 2048 === 0) yield;
         const time = i / ctx.sampleRate;
         const root =
           t.ambienceJukeboxRootHz *
@@ -252,7 +282,8 @@ export class AmbienceSynth {
           t.ambienceJukeboxPadGain * pad * padEnv;
       }
     } else {
-      for (let i = 0; i < length; i++)
+      for (let i = 0; i < length; i++) {
+        if (i % 2048 === 0) yield;
         data[i] =
           (rng.next() * 2 - 1) *
           (kind === 'drip'
@@ -260,6 +291,7 @@ export class AmbienceSynth {
             : kind === 'fire'
               ? t.ambienceFireNoiseFloorGain
               : t.ambienceNoiseFloorGain);
+      }
       let time = 0;
       while (time < duration) {
         const drip = kind === 'drip';
@@ -269,6 +301,7 @@ export class AmbienceSynth {
             ? t.ambienceFireCrackleS
             : t.ambienceRadioToneS;
         for (let j = 0; j < span * ctx.sampleRate; j++) {
+          if (j % 2048 === 0) yield;
           const index = Math.floor(time * ctx.sampleRate) + j;
           if (index >= length) break;
           const age = j / ctx.sampleRate;
@@ -291,14 +324,15 @@ export class AmbienceSynth {
               : t.ambienceRadioToneRate);
       }
       // Gładka spoina zapętlenia.
-      for (let i = 0; i < length; i++)
+      for (let i = 0; i < length; i++) {
+        if (i % 2048 === 0) yield;
         data[i]! *= Math.min(
           1,
           i / ctx.sampleRate / t.ambienceFireCrackleS,
           (length - 1 - i) / ctx.sampleRate / t.ambienceFireCrackleS,
         );
+      }
     }
-    this.buffers.set(key, buffer);
     return buffer;
   }
 }

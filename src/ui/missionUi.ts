@@ -206,7 +206,9 @@ export class MissionRadio {
   private readonly root = document.createElement('div');
   private readonly card = new MissionDialogueCard();
   private readonly queue = new RadioQueue();
+  private readonly openingPages = new Map<string, string[]>();
   private readonly resize = () => {
+    this.openingPages.clear();
     if (!this.queue.active) return;
     this.queue.requeueActive();
     this.step(0);
@@ -266,6 +268,27 @@ export class MissionRadio {
           event.priority ?? 'tactical',
         );
   }
+  prepareOpening(sectionTriggers: readonly string[] = []): void {
+    if (!this.root.hidden) return;
+    this.root.hidden = false;
+    try {
+      for (const event of this.mission.radio) {
+        if (
+          event.trigger !== 'runStart' &&
+          !sectionTriggers.includes(event.trigger)
+        )
+          continue;
+        const opening = event.lines[0];
+        if (!opening) continue;
+        const value = opening.shortText ?? opening.text;
+        this.openingPages.set(value, this.measurePages(value));
+      }
+    } finally {
+      this.card.line.textContent = '';
+      this.root.hidden = true;
+    }
+  }
+
   /** Debug: zaległa kolejka po przeskokach etapów (komenda `radio clear`). */
   clear(): void {
     this.closeLine();
@@ -307,21 +330,15 @@ export class MissionRadio {
     }
     this.root.hidden = false;
     this.root.dataset.priority = next.priority;
-    const paragraph = this.card.line;
-    const lineHeight = parseFloat(getComputedStyle(paragraph).lineHeight);
-    const [first, ...rest] = splitDialogueText(next.text, (value) => {
-      if (Array.from(value).length > tuning.mission.radioPageChars)
-        return false;
-      paragraph.textContent = value;
-      const height = paragraph.getBoundingClientRect().height;
-      return height === 0 || height <= 2 * lineHeight + 1;
-    });
+    const [first, ...rest] =
+      this.openingPages.get(next.text) ?? this.measurePages(next.text);
+    this.openingPages.delete(next.text);
     this.queue.unshift(
       rest.map((text) => ({ speaker: next.speaker, text, utterance })),
       next.priority,
     );
     next.text = first!;
-    paragraph.textContent = first!;
+    this.card.line.textContent = first!;
     this.card.show(next.speaker, first!);
     this.speaker = next.speaker;
     this.utterance = utterance;
@@ -333,6 +350,18 @@ export class MissionRadio {
       ),
     );
   }
+  private measurePages(text: string): string[] {
+    const paragraph = this.card.line;
+    const lineHeight = parseFloat(getComputedStyle(paragraph).lineHeight);
+    return splitDialogueText(text, (value) => {
+      if (Array.from(value).length > tuning.mission.radioPageChars)
+        return false;
+      paragraph.textContent = value;
+      const height = paragraph.getBoundingClientRect().height;
+      return height === 0 || height <= 2 * lineHeight + 1;
+    });
+  }
+
   dispose(): void {
     this.closeLine();
     window.removeEventListener('resize', this.resize);

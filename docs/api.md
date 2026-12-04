@@ -2912,6 +2912,8 @@ Punkt kontrolny z `onSignal` zapisuje się przy wskazanym zdarzeniu. W M17 po ka
 
 `level.staticBatching` włącza scalanie statyki po inicjalizacji pokoju. Sygnał `level.blackoutOn` uruchamia wygaszanie świateł i paneli z `grid: true`. Opcjonalne `band` (0–2) opóźnia zanik kolejnych pasm panoramy.
 
+`AudioSystem.prepareAmbience()` przygotowuje kontekst i bufory aktualnie zarejestrowanych źródeł podczas wczytywania. Nie uruchamia odtwarzania.
+
 Pole poziomu `ambience` zawiera źródła przestrzenne zgodne z `AmbienceSource`. Misja rejestruje je w AudioSystem przy inicjalizacji i zwalnia przy opuszczeniu poziomu.
 
 Scena misji emituje `mission_audio: { palette: { calm, combat, boss, stealth }, stealth: boolean }` po inicjalizacji i przy zmianie fazy skradania. Wartości palety są identyfikatorami pętli. Alarm kończy skradanie i podtrzymuje muzykę walki. Załadowanie innej sceny przywraca domyślną paletę.
