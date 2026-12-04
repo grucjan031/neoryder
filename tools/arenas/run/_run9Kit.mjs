@@ -134,16 +134,23 @@ function walls(k, key, r, h, color) {
         );
       if (key === 'hala' && turn && at === 10 && lo >= 16) continue; // Lico szybu zastępuje lamperię.
       const mid = (lo + hi) / 2;
-      if (key === 'hala') strip(mid, 8.6, hi - lo, 0.22, 0.16, 'concrete');
-      if (key !== 'hala' && !edge)
+      if (key === 'hala') {
+        const trimLo = turn ? lo : Math.max(lo, r.minX + 0.34);
+        const trimHi = turn ? hi : Math.min(hi, r.maxX - 0.34);
+        strip((trimLo + trimHi) / 2, 8.6, trimHi - trimLo, 0.22, 0.16, 'concrete');
+      }
+      if (key !== 'hala' && !edge) {
+        const trimLo = turn ? lo : Math.max(lo, r.minX + 0.25);
+        const trimHi = turn ? hi : Math.min(hi, r.maxX - 0.25);
         strip(
-          mid,
+          (trimLo + trimHi) / 2,
           h > 6 ? 3.9 : h - 0.3,
-          hi - lo,
+          trimHi - trimLo,
           0.05,
           0.07,
           key === 'kasy' ? 'light_panel' : 'neon_' + color,
         );
+      }
       if (edge) continue;
       if (key === 'hala') {
         strip(mid, 0.7, hi - lo, 1.4, 0.06, 'stn_wall_tiles');
@@ -211,7 +218,11 @@ export function shell(k) {
       ])
         roof(k, R(a, b, c, d), h, glass ? 'glass_clear' : 'concrete');
       for (const z of [-10, 2, 6, 18])
-        box(k, 0, h - 0.08, z, 6, 0.16, 0.12, 'metal', { ceiling: true });
+        for (const [lo, hi] of spans(-2.94, 2.94, [
+          [-1.06, -0.94],
+          [0.94, 1.06],
+        ]))
+          box(k, (lo + hi) / 2, h - 0.08, z, hi - lo, 0.16, 0.12, 'metal', { ceiling: true });
       for (const x of [-3, -1, 1, 3])
         box(k, x, h - 0.08, 4, 0.12, 0.16, 28, 'metal', { ceiling: true });
     } else {
@@ -265,7 +276,7 @@ export function shell(k) {
         3.62,
         z + Math.cos(yaw) * 0.29,
         side < 0 && minus === 'stacja' ? 1.8 : 1,
-        0.5,
+        side < 0 && minus === 'stacja' ? 0.45 : 0.5,
         yaw,
         COLOR.warm,
         0,
@@ -321,7 +332,8 @@ export function upper(k) {
     [false, -11, -7, 7],
     [true, 7, -11, 17.7],
   ]) {
-    const mid = (start + end) / 2;
+    const trimStart = alongZ ? start + 0.045 : start;
+    const mid = (trimStart + end) / 2;
     box(
       k,
       alongZ ? edge : mid,
@@ -329,7 +341,7 @@ export function upper(k) {
       alongZ ? mid : edge,
       alongZ ? 0.09 : end - start,
       0.09,
-      alongZ ? end - start : 0.09,
+      alongZ ? end - trimStart : 0.09,
       'neon_amber',
     );
     for (let at = start + 2; at < end; at += 4) {
@@ -393,33 +405,39 @@ export function upper(k) {
     [1, -7, -11, 5],
     [1, -7, 8, 16],
     [0, 16, -10, -7],
-    [0, 5, -7, -4],
+    [0, 5, -6.955, -4.045],
     [1, -4, 5, 8],
     [1, 7, -11, 17.7],
-    [0, -11, -7, 7],
+    [0, -11, -6.955, 6.955],
     [1, -2, -36, -20.5],
     [1, -2, -17.5, -14],
     [1, 2, -33, -14],
-    [0, -36, -2, 2],
+    [0, -36, -1.955, 1.955],
   ]) {
-    for (const [y, h, mat] of [
-      [5.33, 1.06, (t ? a : at) < -14 ? 'glass_clear' : 'concrete'],
-      [5.88, 0.1, 'trim'],
-    ])
-      box(
-        k,
-        t ? at : (a + b) / 2,
-        y,
-        t ? (a + b) / 2 : at,
-        t ? 0.09 : b - a,
-        h,
-        t ? b - a : 0.09,
-        mat,
-      );
+    const segments =
+      t && Math.abs(at) === 2
+        ? spans(a, Math.min(b, -14.3), [[-24.14, -23.86]])
+        : [[a, b]];
+    for (const [from, to] of segments)
+      for (const [y, h, mat] of [
+        [5.33, 1.06, (t ? a : at) < -14 ? 'glass_clear' : 'concrete'],
+        [5.88, 0.1, 'trim'],
+      ])
+        box(
+          k,
+          t ? at : (from + to) / 2,
+          y,
+          t ? (from + to) / 2 : at,
+          t ? 0.09 : to - from,
+          h,
+          t ? to - from : 0.09,
+          mat,
+        );
   }
   // Szkło nad poręczą zamyka możliwość przeskoczenia na dach wagonu.
   for (const x of [-2, 2])
-    box(k, x, 6.275, -26.75, 0.09, 0.69, 12.5, 'glass_clear');
+    for (const [lo, hi] of spans(-33, -20.5, [[-24.14, -23.86]]))
+      box(k, x, 6.275, (lo + hi) / 2, 0.09, 0.69, hi - lo, 'glass_clear');
   // Dwustronna bramownica na granicy peronów, nad odkrytym przęsłem.
   for (const side of [-1, 1]) {
     box(k, side * 2.08, 6.42, -24, 0.16, 3.24, 0.28, 'trim');

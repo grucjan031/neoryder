@@ -110,7 +110,11 @@ export function hallWall(k, axis, at, side, holes = [], { skipRibs = [], trimGap
     put(c - 0.2, c + 0.2, 0, 12.9, 'metal', 0.22, WALL_T);
   }
   for (const y of [4.6, 8.4]) {
-    for (const [s0, s1] of cut(a, b, y === 4.6 ? [...door, ...trimGaps] : door))
+    for (const [s0, s1] of cut(
+      axis === 'x' ? a + 0.42 : a,
+      axis === 'x' ? b - 0.42 : b,
+      y === 4.6 ? [...door, ...trimGaps] : door,
+    ))
       put(s0, s1, y - 0.16, y + 0.16, 'trim', 0.12, WALL_T);
   }
 }
@@ -233,7 +237,7 @@ export function railing(k, axis, at, a, b, y, opts = {}) {
   at2(mid, len, 0.12, y + 0.06, material);
   const n = Math.max(1, Math.round(len / 2));
   for (let i = skipStart ? 1 : 0; i <= (skipEnd ? n - 1 : n); i++)
-    at2(a + (len * i) / n, 0.1, 1.1, y + 0.55, material, 0.1);
+    at2(a + (len * i) / n, 0.1, 0.98, y + 0.61, material, 0.1);
 }
 
 export { R, vec, box, deck, ceilingSlab, segmentedWall, Q, dims };

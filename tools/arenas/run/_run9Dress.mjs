@@ -245,7 +245,7 @@ export function dress(k) {
     ['floor_arrow', 0, 27, 2, 2, 0],
     ['floor_stop', -21, 12, 1.8, 1.8, Q],
     ['floor_pallet_bay', 23, 15, 2, 2, 0],
-    ['off_elevator_floor_zone', 8.4, 16.2, 2.1, 1.2, 0],
+    ['off_elevator_floor_zone', 8.4, 16.2, 2.1, 1.05, 0],
     ['med_floor_wayline', 18, -4, 5, 0.625, Q],
     ['floor_lane_line', -20, -8, 5, 1.094, Q],
   ])
@@ -254,7 +254,7 @@ export function dress(k) {
     [0.5, 4.6],
     [-26, -34.7],
   ])
-    k.decal('floor_hazard', x, 0.018, z, 3, 2);
+    k.decal('floor_hazard', x, 0.018, z, 2, 2);
   for (const [id, x, z, t, w, h] of eggs)
     screen(k, x, 1.6, z, w, h, t, 'stn_ee_' + id, id !== 'opoznienie');
   for (const [x, z] of [
@@ -320,7 +320,7 @@ export function dress(k) {
         'holo_koi',
       ][i],
       position: vec(x - Math.sign(x) * (w / 2 + 0.02), h - 16, z),
-      size: { w: 5.2, h: 3 },
+      size: { w: 5.2, h: i % 2 ? 3 : 2.6 },
       yaw: -Math.sign(x) * Q,
       tint: [COLOR.amber, COLOR.blue, COLOR.violet][i % 3],
       flicker: { pattern: i % 2 ? 'buzz' : 'pulse', periodS: 2 + i * 0.3 },

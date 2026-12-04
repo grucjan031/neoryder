@@ -672,3 +672,15 @@ Do sprawdzenia przez architekta:
 - `src/scenes/roomScene.ts:458–469` dodaje wiszące modele do grupy dekoracji, a `src/scenes/mapAuditScene.ts:140,164` ukrywa wyłącznie grupę stropów. Ujęcia z góry mogą zostawiać widoczny model kasetonu, np. przy `(-17.5, 18.19, -17.5)`, po ukryciu płyty i zawiesi.
 
 Podgląd FPP: `?scene=map-walk&map=run8&debug=1`. Zestawienie i testy obejmują geometrię, punkty spawnu i nawigację. Ocena oświetlenia i ruchu w Chromium wymaga uruchomienia poza sandboxem, ponieważ Playwright zwrócił `spawn EPERM`.
+
+## Przegląd błędów (2026-12-04)
+
+Drugi przegląd obejmuje pominięte styki konstrukcji. Pozycje w metrach `(x, y, z)` odnoszą się do geometrii przed poprawką.
+
+| Błąd | Pozycja | Poprawka |
+|---|---|---|
+| Podłużne żebra kończyły się 20 cm wewnątrz gzymsów i dublowały ich dolne lica. Poprzedni przegląd rozdzielił tylko żebra poprzeczne. | R1 `(±7.2/±2.4, 4.44, 22.2)`, R2 `(±13.2/±4.4, 18.84, ±21.8)`, analogiczne końce żeber R3–R8 na `y = 9.24/5.24/6.84/7.64`. | Skrócono podłużne żebra do wewnętrznych lic obu gzymsów, po 20 cm na końcu. |
+| Cztery zawiesia kasetonów R1 częściowo przecinały poprzeczne żebro i miały z nim wspólny spód. | `(x ∈ {-10.1, -4.9, -2.1, 3.1}, 4.62, 26.5)`. | Pozycja zawiesia uwzględnia pełne półszerokości żebra i pręta. Przesunięto je o 2,33 cm wzdłuż krawędzi kasetonu, zachowując połączenie ze stropem. |
+| Na czterech narożnikach G1 nakładały się podstawy, szkło i listwy LED sąsiednich odcinków poręczy. | `(±18.09, 5.84, 5.91)`, `(±16.09, 5.84, 16.09)`. | Poprzeczne odcinki kończą się na bocznym licu poręczy podłużnej, z uwzględnieniem najszerszej podstawy 18 cm. |
+
+Pomiar obwiedni modeli po obrocie i skali nie wykazał nowych przecięć modeli z modelami ani ścianami; poziome dekoracje sprawdzają także istniejące testy promieni na rzeczywistym blacie GLB. Nowy `run8Geometry.test.ts` bada odsłonięte wspólne spody brył, również tego samego materiału, oraz zgodność JSON z generatorem. Testy mocowań i nawigacji pozostają zielone. Audyt: **0 error / 0 warn**. Chromium nie uruchamiano zgodnie z briefem; do ręcznego odbioru pozostaje FPP w powyższej scenie.

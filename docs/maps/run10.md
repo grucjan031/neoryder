@@ -254,3 +254,16 @@ Proceduralny rozsyp i osłony zostały przeliczone po zmianie obrysów. Zachowan
 - Reguła `spawnInView` sprawdza promień na jednej wysokości względem przybliżonych brył oraz ogranicza kąt i odległość. Przed poprawką pomijała m.in. sylwetkę przy (−15.29, 0, 22.21). Test mapy używa dziewięciu promieni na sylwetkę i siatek GLB przy obu wejściowych punktach obserwacji. [Test widoczności audytu](../../src/world/mapAuditLayout.ts#L261), [warunki zgłoszenia](../../src/world/mapAuditLayout.ts#L818).
 
 Rapier potwierdza przejście kapsuły gracza przez oba progi, obie rampy i oba biegi doków, oba biegi antresoli, schody obu odcinków pomostu, tunel i rampę H2. Zrzuty FPP, budżet GPU i próby skoków z ulepszeniami wymagają uruchomienia gry. Chromium w sesji audytu zwrócił `spawn EPERM`.
+
+## Przegląd błędów (2026-12-04)
+
+Pozycje podano w metrach `(x, y, z)`, przed poprawką. Drugi przegląd wykrył pominięte styki i pełne obrysy konstrukcji pod antresolą.
+
+| Błąd | Pozycja | Poprawka |
+|---|---|---|
+| Dwanaście skrzyżowań belek antresoli miało zdublowane dolne lica. Cztery podłużnice kończyły się na `z = -42.5`, 50 cm poza granicą mapy i 80 cm za wewnętrznym licem ściany. | `(x ∈ {-29.4, -24, -18, -12.5}, 3.66, z ∈ {-41.3, -34, -27.6})`, końce `(x, 3.78, -42.5)`. | Rozdzielono poprzeczne belki na styczne odcinki między podłużnicami. Pełne obwiednie konstrukcji mieszczą się między wewnętrznymi licami ścian i pod pokładem. |
+| Wsporniki dwóch lamp w snopach wchodziły 30 cm w dolne pasy kratownic, dublując dolne i boczne lica. | `(-12.8, 11, 0)`, `(1.7, 11, 24)`. | Wspornik zaczyna się na bocznym licu kratownicy i nadal dochodzi do zawiesia oprawy. |
+| Poziome listwy ścienne nachodziły na siebie w czterech narożnikach na dwóch wysokościach. | `(±29.64, 4.6/8.4, ±41.64)`. | Listwy ścian północnej i południowej dochodzą do wewnętrznych bocznych lic listew ścian wschodniej i zachodniej. |
+| Słupki balustrad miały spody współpłaszczyznowe z listwami podstawy, także na odsłoniętych krawędziach antresoli i pomostu. | Np. `(-28, 4.2, -26.9)`, `(-28, 4.2, -3.5)`, `(-12, 4.2, -27)`. | Słupki oparto na wierzchu podstawy 12 cm, zachowując dotychczasową wysokość poręczy i boczną kolizję. |
+
+Nowy `run10Geometry.test.ts` mierzy odsłonięte wspólne spody brył i pełne obwiednie belek oraz sprawdza zgodność JSON z generatorem. Pomiary obróconych i skalowanych dekoracji oraz istniejące testy nie wykazały nowych przecięć modeli między sobą. Przejścia, spawny, podparcie naklejek, mocowania i `floorY` weryfikują dotychczasowe testy mapy; pozostają zielone. Audyt: **0 error / 0 warn**. Chromium nie uruchamiano; ręczny odbiór: `?scene=map-walk&map=run10&debug=1`, spód antresoli i wsporniki lamp w snopach.

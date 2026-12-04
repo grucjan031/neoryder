@@ -1,6 +1,6 @@
 // Mapa run10 „Skład 7”: konstrukcje i wyposażenie stref H1–H6 (kolizje, modele, spawny).
 // Plik z prefiksem `_` nie jest generatorem.
-import { createPlacer } from './_run3Kit.mjs';
+import { createPlacer, spans } from './_run3Kit.mjs';
 import { Box3, Euler, Matrix4, Vector3 } from 'three';
 import {
   R,
@@ -564,8 +564,15 @@ export function h5(c) {
   // Antresola y = 4,2: pokład 0,3 m, belki i słupy podpierające.
   const dk = R(-30, -12, -42, -27);
   deck(k, dk, 4.2, 'boardwalk_planks', 0.3);
-  for (const z of [-41.3, -34, -27.6]) box(k, -21, 3.78, z, 18, 0.24, 0.3, 'trim');
-  for (const x of [-29.4, -24, -18, -12.5]) box(k, x, 3.78, -35, 0.3, 0.24, 15, 'trim');
+  const beamXs = [-29.4, -24, -18, -12.5];
+  for (const z of [-41.3, -34, -27.6])
+    for (const [lo, hi] of spans(
+      -29.7,
+      -12,
+      beamXs.map((x) => [x - 0.15, x + 0.15]),
+    ))
+      box(k, (lo + hi) / 2, 3.78, z, hi - lo, 0.24, 0.3, 'trim');
+  for (const x of beamXs) box(k, x, 3.78, -34.6, 0.3, 0.24, 14.2, 'trim');
   for (const x of [-24, -18, -12.5])
     for (const z of [-34.5, -28.2]) {
       box(k, x, 1.95, z, 0.34, 3.9, 0.34, 'metal');

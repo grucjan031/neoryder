@@ -132,7 +132,17 @@ export function shafts(c) {
     const truss = [-36, -24, -12, 0, 12, 24, 36].reduce((a, b) => (Math.abs(b - lampZ) < Math.abs(a - lampZ) ? b : a));
     // Belka-wspornik od kratownicy do zawiesia lampy (dekoracja musi mieć styk z konstrukcją).
     if (Math.abs(truss - lampZ) > 0.3)
-      box(k, h.x + 1.2, 11.0, (truss + lampZ) / 2, 0.16, 0.18, Math.abs(truss - lampZ) + 0.3, 'machine', { ceiling: true });
+      box(
+        k,
+        h.x + 1.2,
+        11.0,
+        (truss + lampZ) / 2 + Math.sign(lampZ - truss) * 0.15,
+        0.16,
+        0.18,
+        Math.abs(truss - lampZ),
+        'machine',
+        { ceiling: true },
+      );
     k.deco('ab_ceiling_lamp_dangling', h.x + 1.2, 10.91, lampZ, i * 1.7);
     put(c, 'ab_roof_sheet_fallen', h.x + 2.6, h.z - 0.5, { turn: i });
   }

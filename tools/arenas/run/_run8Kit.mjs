@@ -143,7 +143,7 @@ export function ceilingCoffers(k, rect, yBottom, material = MAT_CONCRETE) {
       (rect.minZ + rect.maxZ) / 2,
       0.26,
       depth,
-      d - 0.4,
+      d - 0.8,
       material,
       opts,
     );
@@ -231,8 +231,18 @@ export function cofferedCeilingSlab(
     for (let x = rect.minX + 4.5; x <= rect.maxX - 4.5; x += stepX) {
       for (let z = rect.minZ + 4.5; z <= rect.maxZ - 4.5; z += stepZ) {
         deco(k, 'fus_ceiling_coffer_bay', x, yBottom - 0.36 - 0.65, z, 0);
+        const beamCount = Math.max(
+          1,
+          Math.round(d / (Math.max(w, d) >= 36 ? 8.8 : 4.4)),
+        );
+        let mountZ = z;
+        for (let i = 1; i < beamCount; i++) {
+          const beamZ = rect.minZ + (i * d) / beamCount;
+          if (Math.abs(mountZ - beamZ) < 0.19)
+            mountZ = beamZ + (mountZ < beamZ ? -0.19 : 0.19);
+        }
         for (const side of [-1, 1])
-          box(k, x + side * 2.6, yBottom - 0.18, z, 0.12, 0.36, 0.12, 'metal', {
+          box(k, x + side * 2.6, yBottom - 0.18, mountZ, 0.12, 0.36, 0.12, 'metal', {
             ceiling: true,
             walkable: false,
           });

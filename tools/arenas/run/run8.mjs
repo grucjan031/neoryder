@@ -431,14 +431,14 @@ function rails(k) {
   catwalkRailing(k, 'z', -18.09, -18.0, 5.91, Y_G1);
   catwalkRailing(k, 'z', 18.09, -18.0, 5.91, Y_G1);
   // Poprzeczne barierki zamykające południowy koniec G1-W i G1-E przed szybem Ramp #5 i #6 (Z = +5.91).
-  catwalkRailing(k, 'x', 5.91, -21.8, -18.1, Y_G1);
-  catwalkRailing(k, 'x', 5.91, 18.1, 21.8, Y_G1);
+  catwalkRailing(k, 'x', 5.91, -21.8, -18.18, Y_G1);
+  catwalkRailing(k, 'x', 5.91, 18.18, 21.8, Y_G1);
 
   // Barierki spoczników południowych G1-SW i G1-SE (y = +4.80 m, poza wejściami z Ramp #1/#2 i na Rampy #5/#6).
   catwalkRailing(k, 'z', -16.09, 16.0, 18.2, Y_G1);
-  catwalkRailing(k, 'x', 16.09, -18.8, -16.1, Y_G1);
+  catwalkRailing(k, 'x', 16.09, -18.8, -16.18, Y_G1);
   catwalkRailing(k, 'z', 16.09, 16.0, 18.2, Y_G1);
-  catwalkRailing(k, 'x', 16.09, 16.1, 18.8, Y_G1);
+  catwalkRailing(k, 'x', 16.09, 16.18, 18.8, Y_G1);
 
   // 2. Poziom Galerii 2 (G2, y = +9.60 m):
   // Pełna osłona na odcinku barierki zasłania północny spawn od śluzy wejściowej.

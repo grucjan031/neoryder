@@ -266,3 +266,16 @@ Audyt po poprawkach ma 0 błędów i 0 ostrzeżeń. Test trasy obejmuje oba port
 Pierwsze wygenerowanie danych przed poprawkami odtworzyło różnicę w wymiarach czterech słupków względem zapisanego JSON. Źródłem była geometria wspólnego monitora w `tools/arenas/run/_run5Kit.mjs:29–46`. Mocowania przy `(-7.72, 1.6, -13.6)`, `(24, 1.6, 30.4)`, `(9, 1.6, -22.8)` i `(20, 1.6, -35.9)` są teraz definiowane w generatorze stacji razem z pozostałymi ekranami.
 
 **Do sprawdzenia przez architekta:** `src/world/mapAuditLayout.ts:927–944` bada dojście z obu stron drzwi. Punkty `(0, 0, 35.78)` i `(14, 0, -39.78)` wypadają za ścianami celowo zamkniętych wnęk. `wallDecalFitsBlock` w `src/world/dressingSchema.ts:249–264` traktuje obwiednię jak pełny nośnik i nie filtruje widoczności ani przezroczystości. Przykład sprzed poprawki to numery kapsuł przy `(-25, 2.27, -10.88)`, gdzie obwiednia obejmuje żaluzje i przestrzeń przed nimi. `src/world/mapAuditLayout.ts:1156–1168` liczy 9 źródeł w promieniu 12 m przy `(-6.25, 4.44, 8.75)`. Limit renderera wynosi 8 (`src/core/tuning.ts:509`), a dobór źródeł odbywa się w `src/render/city/lights.ts:223–228`. Oględziny w Chromium i pomiar wywołań rysowania wymagają środowiska, w którym można uruchomić przeglądarkę.
+
+## Przegląd błędów (2026-12-04)
+
+Pozycje w metrach `(x, y, z)`, przed poprawką. Pominięte wcześniej styki znaleziono pomiarem lic; proporcje oznakowania porównano z wymiarami plików WebP.
+
+| Błąd | Pozycja | Poprawka |
+|---|---|---|
+| Siatka świetlika miała 16 wspólnych dolnych lic na skrzyżowaniach ram. | `(x ∈ {-3, -1, 1, 3}, 11.84, z ∈ {-10, 2, 6, 18})`. | Podzielono ramy poprzeczne na odcinki między bocznymi licami ram podłużnych. |
+| Poziome gzymsy hali zachodziły po 10 cm na prostopadłe gzymsy; listwy świetlne pozostałych pomieszczeń nakładały się w narożnikach na polach 1 × 1 cm. | Hala `(±9.74, 8.49, -13.74/21.74)`; przykładowo hala biletowa `(±9.755, 5.675, 22.245/33.755)`, pasaż `(-29.755, 4.475, 6.245/33.755)`. | Długości poziomych listew uwzględniają odsunięcie i pełną głębokość listew ścian bocznych. |
+| Narożniki balustrad oraz LED galerii miały wspólne lica; szkło i poręcze kładki wchodziły w słupy obu bramownic. | Galeria `(±7, 4.495, -11)`, `(-7/-4, 5.88, 5)`; kładka `(±2, 5.33/6.275, -24/-14)` i `(-2, 5.88, -36)`. | Rozdzielono narożniki, a przy bramownicach wycięto z balustrad i nadstawek dokładny obrys słupów. Zachowano ciągłość osłony przed spadkiem. |
+| Oznakowanie windy, dwa znaki zagrożenia i cztery szyldy nadal miały zniekształcone proporcje. | `(8.4, 0.014, 16.2)`, `(0.5, 0.018, 4.6)`, `(-26, 0.018, -34.7)`, `(0, 3.62, 33.71)` oraz szyldy tła `(-43.98, 9, -42)`, `(-69.98, 34, -30)`, `(59.98, 23, -18)`. | Przywrócono proporcje 2:1 dla oznaczenia windy i neonów tła, 1:1 dla znaków zagrożenia i 4:1 dla nazwy stacji. |
+
+Nowy `run9Geometry.test.ts` sprawdza odsłonięte wspólne spody brył, proporcje wskazanych tekstur oraz zgodność JSON z generatorem. Pomiary obwiedni modeli po obrocie i skali nie wskazały nowych przecięć modeli. Istniejące testy pełnego podparcia naklejek, `floorY`, mocowań, spawnów i przepraw przechodzą. Audyt: **0 error / 0 warn**. Chromium nie uruchamiano; ręczny odbiór: `?scene=map-walk&map=run9&debug=1`, szczególnie świetlik i obie bramownice kładki.
