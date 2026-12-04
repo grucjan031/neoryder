@@ -30,6 +30,7 @@ import type { AudioSystem } from '../../audio/audioSystem';
 import { weatherDefinitions } from '../weatherSchema';
 import { urbanUniforms } from '../urbanMaterials';
 import { FusionReactor } from '../fusionReactor';
+import { Searchlight } from './searchlight';
 import { DepartureBoard } from './departureBoard';
 import { LightShaft } from './lightShaft';
 import { WaterSurface } from './waterSurface';
@@ -93,7 +94,7 @@ export function lightSpotFloors(
  */
 export class CityDressing {
   private readonly reactors: FusionReactor[] = [];
-  private readonly metroPieces: (DepartureBoard | LightShaft | WaterSurface)[] =
+  private readonly metroPieces: (DepartureBoard | LightShaft | WaterSurface | Searchlight)[] =
     [];
   private renderTimeS = 0;
   private readonly signs?: SignRenderer;
@@ -137,7 +138,9 @@ export class CityDressing {
             ? new DepartureBoard(def)
             : def.kind === 'lightShaft'
               ? new LightShaft(def)
-              : new WaterSurface(def);
+              : def.kind === 'searchlight'
+                ? new Searchlight(def)
+                : new WaterSurface(def);
         this.metroPieces.push(piece);
         roots.push(piece.root);
       }

@@ -1,0 +1,112 @@
+{
+  "atrium-parter": {
+    "timeS": 12,
+    "fov": 84,
+    "renderInfo": {
+      "calls": 884,
+      "triangles": 497660,
+      "geometries": 385,
+      "textures": 279
+    }
+  },
+  "atrium-gora": {
+    "timeS": 12,
+    "fov": 81,
+    "renderInfo": {
+      "calls": 889,
+      "triangles": 497720,
+      "geometries": 385,
+      "textures": 279
+    }
+  },
+  "galeria-cele": {
+    "timeS": 12,
+    "fov": 72,
+    "renderInfo": {
+      "calls": 749,
+      "triangles": 485444,
+      "geometries": 385,
+      "textures": 279
+    }
+  },
+  "wiezien": {
+    "timeS": 12,
+    "fov": 60,
+    "renderInfo": {
+      "calls": 550,
+      "triangles": 460562,
+      "geometries": 385,
+      "textures": 279
+    }
+  },
+  "martwy-galeria": {
+    "timeS": 12,
+    "fov": 60,
+    "renderInfo": {
+      "calls": 591,
+      "triangles": 462920,
+      "geometries": 385,
+      "textures": 279
+    }
+  },
+  "martwy-blisko": {
+    "timeS": 12,
+    "fov": 60,
+    "renderInfo": {
+      "calls": 553,
+      "triangles": 460830,
+      "geometries": 385,
+      "textures": 279
+    }
+  },
+  "drzwi": {
+    "timeS": 12,
+    "fov": 80,
+    "renderInfo": {
+      "calls": 537,
+      "triangles": 459542,
+      "geometries": 385,
+      "textures": 279
+    }
+  },
+  "dyzurka": {
+    "timeS": 12,
+    "fov": 60,
+    "renderInfo": {
+      "calls": 863,
+      "triangles": 497528,
+      "geometries": 385,
+      "textures": 279
+    }
+  },
+  "eg-akademia": {
+    "timeS": 12,
+    "fov": 60,
+    "renderInfo": {
+      "calls": 615,
+      "triangles": 468322,
+      "geometries": 385,
+      "textures": 279
+    }
+  },
+  "eg-nereida": {
+    "timeS": 12,
+    "fov": 60,
+    "renderInfo": {
+      "calls": 576,
+      "triangles": 463082,
+      "geometries": 385,
+      "textures": 279
+    }
+  },
+  "eg-cela19": {
+    "timeS": 12,
+    "fov": 60,
+    "renderInfo": {
+      "calls": 570,
+      "triangles": 462600,
+      "geometries": 385,
+      "textures": 279
+    }
+  }
+}

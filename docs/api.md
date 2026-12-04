@@ -1,5 +1,24 @@
 # API między modułami (kontrakty)
 
+## Dekoracyjni więźniowie — run14
+
+`RoomDefinition.inmates?: InmateDefinition[]` (`world/inmateSchema.ts`) opisuje
+wyłącznie oprawę cel. Pola: unikalne `id`, `cell` (1–36), `position` (stopy,
+albo kotwica leżenia), `yaw`, `pose` (`sit | pace | glass | rest | exercise |
+lean | dead`), `seed` (liczba całkowita), `outfit` (`slate | olive | sand`),
+`paceRadiusM` (0–1 m), `speed` (0,1–2). Zamknięty kontrakt odrzuca obce pola,
+niepoprawne liczby i powtórzone identyfikatory/numerację cel.
+
+`render/InmateView` klonuje ten sam szkielet `npc_civilian.glb` i używa
+`npc_anims.glb` przez `npcAssets`, tak jak mieszkańcy kryjówki. Pozy leżące
+i oparte modyfikują kości po próbce animacji. Martwy więzień ma stały czas
+animacji i asymetryczną pozę. `inmatePose(def, timeS, roomSeed)` jest czystą
+funkcją kosmetyczną: lokalny hash seeda ustala fazę i wariant stroju, bez
+`Rng` runu, ciał Rapier, obrażeń, eventów, zapisu ani interakcji. Granice cel
+i kolizja przeszkleń pochodzą wyłącznie z `blocks`. Inicjalizacja/zwalnianie
+w `RoomScene`, aktualizacja tylko w `render`. Debug `inmates time <s|live>`
+pozwala powtórzyć ujęcie i porównać ruch po sekundzie.
+
 ## Dostępność R25
 
 `mission_cue` przekazuje HUD sygnał rozpoczęcia odliczania lub wejścia posiłków. AudioSystem przekazuje nazwę dopasowanego SFX i opcjonalną pozycję do `onCue` przed odtworzeniem, również przy wyciszeniu. Input odczytuje tryby przełączania w chwili naciśnięcia. Obrót klawiaturą trafia do istniejącego `lookDelta` na krok symulacji.
@@ -3019,3 +3038,7 @@ sceny w sekundach; `dispose()` usuwa siatki, geometrie i materiały. RoomScene
 wywołuje widok tylko z renderu; `loadModels=false` pomija go jak dekoracje.
 Zbiorniki nie tworzą colliderów, encji, zdarzeń ani stanu zapisu. Szyby są
 zwykłymi blokami `glass_clear`, osłony i podłogi należą do układu pokoju.
+
+### Reflektor obrotowy
+
+Opcjonalny wpis `setPieces[]` z rodzajem `searchlight` przyjmuje pozycję osi w metrach, bazowy azymut `yaw`, półzakres obrotu `sweepRad` (0…π), kąt skierowania w dół `tiltRad` (0…π/2) i okres pełnego cyklu `periodS` (>0). Lokalny kierunek zerowy to +Z. Soczewka, snop i plama światła śledzą ten sam zegar renderowania. Reflektor jest dekoracją bez kolizji.
