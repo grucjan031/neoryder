@@ -149,7 +149,7 @@ export function dress(k) {
       // Sala 05 Korekta postaw: surowe oprawy techniczne i zimne światło nad pojedynczym krzesłem.
       deco(k, 'lab_ceiling_strip', 8.6, 4.8 - 0.35, z + 3.2, 0);
       deco(k, 'lab_ceiling_strip', 14.2, 4.8 - 0.35, z + 3.2, 0);
-      k.light(11.4, 2.75, z - 1.2, '#dce8ff', 24, 13.5, {
+      k.light(11.4, 2.75, z - 1.2, '#dce8ff', 5, 9, {
         floorY: 0,
         groundGlow: false,
         cone: false,
@@ -256,23 +256,25 @@ export function dress(k) {
     });
   }
   for (const [z, y] of [
-    [24.0, 6.5],
-    [29.5, 5.95],
-    [35.0, 5.4],
+    [24.0, 7.25],
+    [28.0, 7.25],
+    [31.5, 7.25],
   ]) {
     for (const side of [-1, 1]) {
       const rot = vec(0, 0, side * 0.33);
-      box(k, side * 1.5, y, z, 3.16, 0.14, 0.56, 'hivis', { rotation: rot });
-      box(k, side * 1.5, y - 0.08, z, 3.15, 0.06, 0.52, 'neon_amber', {
+      box(k, side * 1.05, y, z, 2.22, 0.14, 0.44, 'res_dark_walnut', {
+        rotation: rot,
+      });
+      box(k, side * 1.05, y - 0.08, z, 2.2, 0.04, 0.045, 'neon_amber', {
         rotation: rot,
       });
       box(
         k,
-        side * 2.85,
-        (8.6 + y + 0.49) / 2,
+        side * 2.04,
+        (8.6 + y + 0.43) / 2,
         z,
         0.045,
-        8.6 - y - 0.49,
+        8.6 - y - 0.43,
         0.045,
         'metal',
       );
