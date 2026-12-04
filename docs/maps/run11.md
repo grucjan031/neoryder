@@ -64,7 +64,7 @@ Szesnaście punktów posiłków obejmuje cztery stanowiska w auli, dwa w galerii
 
 Wszystkie strefy otrzymały pełną architekturę sufitu i ścian bez płaskich biurowych powierzchni i czarnych pustek:
 
-- **Sufity kasetonowe:** płyty akustyczne `mall_acoustic_ceiling` ujęte w belki z ciemnego orzecha (`res_dark_walnut`) z mosiężnymi listwami (`hivis`), światłem pośrednim ukrytym we wnękach (`light_panel` oraz barwne listwy strefowe) i podwieszanymi żyrandolami `res_chandelier_linear`. Nad osią auli wiszą trzy wznoszące się oprawy w kształcie rozchylonych ksiąg.
+- **Sufity kasetonowe:** płyty akustyczne `mall_acoustic_ceiling` ujęte w belki z ciemnego orzecha (`res_dark_walnut`) z mosiężnymi listwami (`hivis`), światłem pośrednim ukrytym we wnękach (`light_panel` oraz barwne listwy strefowe) i podwieszanymi żyrandolami `res_chandelier_linear`. Nad osią auli wiszą trzy kompaktowe oprawy w kształcie rozchylonych ksiąg, na wysokości 7,25 m przy Z = 24 / 28 / 31,5. Orzechowe skrzydła mają tylko wąski bursztynowy pas emisyjny, dzięki czemu z wejścia widać całe oprawy.
 - **Wnętrza klas i galerii:** lamperia z czarnego marmuru `res_nero_marble` z podwójną mosiężną żyłką, pilastry orzechowe, przeszklenia z przydymionego szkła (`glass`) i inkrustowane dywany zlicowane z posadzką (`Y = 0`), co eliminuje migotanie płaszczyzn i progi kolizji.
 - **Światło punktowe (22 źródła, limit 64):** ciepła baza (`#ffe5be` / `#ffae1a`) w auli, galerii i salach 01–04 kontrastuje z chłodnym, stalowobłękitnym oświetleniem sali 05 (`#dce8ff` oraz listwy `#3d7bff` bez naruszania zarezerwowanych barw Neon Noir). Wszystkie światła mają wyłączone `groundGlow`.
 - **Żywe miasto w deszczu (`kuroganeOfficeTower`, `panoramaDropM: 180`):** poza proceduralną panoramą z przelotami i gasnącymi oknami, za zachodnią i wschodnią fasadą stoi dziewięć uskokowych wieżowców z antenami, pióropuszami pary (`steam`), osiemnastoma szyldami neonowymi i hologramami (`pulse`, `buzz`, `fail`, skanowanie hologramów), dziesięcioma trójwymiarowymi ślizgaczami powietrznymi z białymi reflektorami i bursztynowymi smugami silników, dwoma głębokimi wiaduktami kolei maglev w dole kanionu oraz trzema snopami światła (`lightShaft`).
@@ -81,6 +81,14 @@ W każdej pracowni i w galerii widoczne są ślady przerwanych zajęć: plecaki 
 | 04 Chór           | Dwa półkoliste stopnie podestów chóralnych z terminalami słuchowymi, słuchawkami i rozłożonymi ćwiczeniówkami, podwyższony pulpit dyrygenta oraz fortepian holograficzny.                                                 | „Oddychaj, kiedy oddycha chór.”                  |
 | 05 Korekta postaw | Pojedynczy fotel na mosiężnie obramowanym podeście na środku sali pod głowicą czterech kamer i ścianą monitorów, lustro weneckie i kabina obserwacyjna z konsolą nadzoru, a z tyłu dwie ławki widowni w chłodnym świetle. | „Poczekaj, aż odpowiedź stanie się twoja.”       |
 
+### Wyposażenie ścian — poprawki wizualne
+
+- **Sala 01:** zachodnia ściana ma dwa płytkie, otwarte regały z ciemnego orzecha z mosiężnymi krawędziami, oliwkowymi i ochrowymi segregatorami z etykietami oraz odznakami na marmurowych podstawkach. Regały flankują plakat „Moje stypendium”; orzechowa okładzina zastępuje pustą granatową taflę.
+- **Sala 03:** nad rysunkiem domu na zachodniej ścianie wisi oprawiony atlas dzielnic `ak_lekcje` (pas 7), a na ścianie południowej plansza „Nasze dzielnice” z `ak_wystawa` (pas 2). Pod planszami stoją niskie orzechowe kasety z rulonami map i oliwkowymi opaskami. Rysunek ucznia i jego kinkiet pozostają odsłonięte.
+- **Sala 05:** zamiast pustych tafli są stalowe panele dokumentacji korekt: schemat lekcji nad lustrem, karta ćwiczeń na północnej ścianie kabiny oraz dwa żebrowane panele z przypiętymi kartami lojalności i tabliczkami „Nadzór korekcyjny” na ścianie południowej. Wykorzystują `ak_lekcje`, `ak_zeszyt` i `ak_tablice`, bez nowych tekstur.
+- Regały, kasety, ramy i żebra są bryłami z kolizją. Pozostają przy ścianach, poza progami klas i punktami posiłków.
+- Zimne światło nad fotelem w sali 05 ma moc 5 (wcześniej 24) i zasięg 9 m (wcześniej 13,5 m). Chłodna paleta i betonowa posadzka pozostają, a sufit i podłoga nie mają przepalonych białych owali.
+
 ## Easter eggi (rzeczy pozostawione przez uczniów)
 
 Wszystkie pięć easter eggów jest widocznych bezpośrednio w grze i ma dedykowane kadry zbliżeń (`run11-eg-*.png`):
@@ -95,10 +103,12 @@ Wszystkie pięć easter eggów jest widocznych bezpośrednio w grze i ma dedykow
 
 ## Odtworzenie, metryki i odbiór
 
-- Generator pokoju: `node tools/arenas/run/run11.mjs` → zapisuje `src/data/rooms/run11.json` (2095 brył, 22 światła, 123 decale, 18 szyldów/hologramów, 3 `setPieces`, 16 spawnów).
+- Generator pokoju: `node tools/arenas/run/run11.mjs` → zapisuje `src/data/rooms/run11.json` (2231 brył, 22 światła, 131 decali, 18 szyldów/hologramów, 3 `setPieces`, 16 spawnów).
 - Generator atlasów WebP: `python tools/textures/run11.py` → zapisuje `public/assets/textures/decals/ak_{lekcje,tablice,afisze,zeszyt,wystawa}.webp`.
 - Audyt mapy: `node tools/levels/mapAudit.mjs run11` → `0 error, 0 warn`.
 - Zrzuty WebGL i liczniki: `python tools/screens/run11Shots.py` → zapisuje 13 kadrów PNG w `artifacts/maps/run11/` (wymaga lokalnych portów dla serwera i Chromium CDP; pojedynczy kadr np. `python tools/screens/run11Shots.py sala-05`).
+- Po poprawkach komplet 13 ujęć odtworzono przez `python tools/screens/run11Shots.py --angle d3d11`; SwiftShader przerywał pracę Chromium. Obejrzano ponownie `aula`, `sala-01`, `sala-03` i `sala-05`: wyposażenie wypełnia puste pola ścian, brak białych przepaleń w sali 05 i uciętej pomarańczowej oprawy w auli.
+- Dwa uruchomienia generatora dały identyczny SHA-256 JSON: `EDB7C23C885F9AC93BB6A98E2660DA2B431A6F74D7F21A9915895535107EBC63`. Wskazane testy nawigacji i audytu: 88/88; `npm run typecheck` oraz `npm run lint` bez błędów.
 - Podgląd w grze: `?scene=room-test&room=run11&debug=1`. Mapa pozostaje poza `roomPools` do czasu odbioru przez człowieka.
 
 ### Oceny kadrów i wywołania rysowania
@@ -107,16 +117,16 @@ Wszystkie kadry mieszczą się wyraźnie poniżej celu 650 wywołań rysowania z
 
 | Kadr          | Wywołania przed | Wywołania po | Trójkąty po | Ocena po | Zakres weryfikacji                                                                                               |
 | ------------- | --------------: | -----------: | ----------: | -------: | ---------------------------------------------------------------------------------------------------------------- |
-| `aula`        |             375 |          600 |     320 532 | 8,5 / 10 | Kasetonowy strop z oprawami-księgami, marmurowy herb, recepcje, oś galerii i wieżowce po obu stronach.           |
-| `korytarz`    |             360 |          541 |     319 600 | 8,5 / 10 | Pełny sufit kasetonowy, zagospodarowana lewa fasada (ławki, szafki, neony miasta), naświetla i wgląd do sali 01. |
-| `sala-01`     |             351 |          531 |     319 564 | 8,0 / 10 | Rzędy ku tablicy, żywy wykres „Licznik wdzięczności”, postument „Skrzynka podziękowań”, ślady uczniów.           |
-| `sala-02`     |             333 |          498 |     319 424 | 8,0 / 10 | Sześć kabin z hełmami-słuchawkami, ściana szuflad archiwum, trzy nakładające się herby na tarczy.                |
-| `sala-03`     |             295 |          443 |     310 266 | 8,5 / 10 | Centralny podświetlany stół-mapa miasta, globus, ławki wokół stołu, rysunek domu pod kinkietem.                  |
-| `sala-04`     |             267 |          408 |     307 404 | 8,5 / 10 | Półkoliste podesty chóru, pulpit dyrygenta, terminale słuchowe z ćwiczeniówkami, fortepian.                      |
-| `sala-05`     |             248 |          354 |     302 194 | 8,5 / 10 | Pojedynczy fotel pod kamerami, lustro weneckie i kabina nadzoru, tylne ławki widowni, chłodne światło.           |
-| `miasto`      |             240 |          377 |     307 280 | 8,0 / 10 | Wielowarstwowe wieżowce w deszczu, animowane hologramy i neony, ślizgacze powietrzne, maglev w dole.             |
-| `eg-01`       |               — |          507 |     319 454 | 8,5 / 10 | Zbliżenie kartki Iskry pod ławką w sali 01 („Pociąg na Kamienną nadal jeździ”).                                  |
-| `eg-03`       |               — |          417 |     314 658 | 8,5 / 10 | Zbliżenie rysunku domu z pieczątką „Oddane do poprawy. Znowu.” w sali 03.                                        |
-| `eg-aula`     |               — |          244 |     275 580 | 8,5 / 10 | Zbliżenie biletu na okaziciela we wschodniej biblioteczce auli.                                                  |
-| `eg-05`       |               — |          337 |     307 274 | 8,5 / 10 | Zbliżenie wydrapanego napisu na tylnej ławce widowni w sali 05.                                                  |
-| `eg-korytarz` |               — |          380 |     312 876 | 9,0 / 10 | Zbliżenie otwartej szafki nr 19 ze schowkiem kontrabandy w galerii.                                              |
+| `aula`        |             375 |          618 |     323 794 | 8,5 / 10 | Kasetonowy strop z oprawami-księgami, marmurowy herb, recepcje, oś galerii i wieżowce po obu stronach.           |
+| `korytarz`    |             360 |          559 |     322 930 | 8,5 / 10 | Pełny sufit kasetonowy, zagospodarowana lewa fasada (ławki, szafki, neony miasta), naświetla i wgląd do sali 01. |
+| `sala-01`     |             351 |          549 |     322 894 | 8,0 / 10 | Rzędy ku tablicy, żywy wykres „Licznik wdzięczności”, postument „Skrzynka podziękowań”, ślady uczniów.           |
+| `sala-02`     |             333 |          516 |     322 718 | 8,0 / 10 | Sześć kabin z hełmami-słuchawkami, ściana szuflad archiwum, trzy nakładające się herby na tarczy.                |
+| `sala-03`     |             295 |          461 |     313 564 | 8,5 / 10 | Centralny podświetlany stół-mapa miasta, globus, ławki wokół stołu, rysunek domu pod kinkietem.                  |
+| `sala-04`     |             267 |          422 |     310 690 | 8,5 / 10 | Półkoliste podesty chóru, pulpit dyrygenta, terminale słuchowe z ćwiczeniówkami, fortepian.                      |
+| `sala-05`     |             248 |          366 |     305 478 | 8,5 / 10 | Pojedynczy fotel pod kamerami, lustro weneckie i kabina nadzoru, tylne ławki widowni, chłodne światło.           |
+| `miasto`      |             240 |          377 |     310 398 | 8,0 / 10 | Wielowarstwowe wieżowce w deszczu, animowane hologramy i neony, ślizgacze powietrzne, maglev w dole.             |
+| `eg-01`       |               — |          525 |     322 750 | 8,5 / 10 | Zbliżenie kartki Iskry pod ławką w sali 01 („Pociąg na Kamienną nadal jeździ”).                                  |
+| `eg-03`       |               — |          419 |     317 782 | 8,5 / 10 | Zbliżenie rysunku domu z pieczątką „Oddane do poprawy. Znowu.” w sali 03.                                        |
+| `eg-aula`     |               — |          244 |     277 430 | 8,5 / 10 | Zbliżenie biletu na okaziciela we wschodniej biblioteczce auli.                                                  |
+| `eg-05`       |               — |          343 |     310 548 | 8,5 / 10 | Zbliżenie wydrapanego napisu na tylnej ławce widowni w sali 05.                                                  |
+| `eg-korytarz` |               — |          380 |     315 996 | 9,0 / 10 | Zbliżenie otwartej szafki nr 19 ze schowkiem kontrabandy w galerii.                                              |

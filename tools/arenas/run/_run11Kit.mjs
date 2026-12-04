@@ -283,15 +283,20 @@ function classCeiling(k, c) {
 
 /** Marmurowa lamperia, mosiężne listwy i tafle ciemnego szkła wewnątrz każdej klasy. */
 function classInteriorWalls(k, c) {
-  const { z, cold } = c;
+  const { z, cold, index } = c;
   const dadoMat = 'res_nero_marble';
   const trimMat = cold ? 'metal' : 'hivis';
+  const displayMat = [0, 2, 4].includes(index)
+    ? cold
+      ? 'metal'
+      : 'res_dark_walnut'
+    : 'glass';
   // Ściana północna (tablicowa, Z = z - 6, lico wewnętrzne z - 5.88).
   box(k, 11, 0.44, z - 5.83, 13.6, 0.88, 0.09, dadoMat);
   box(k, 11, 0.9, z - 5.81, 13.6, 0.04, 0.11, trimMat);
   // Tafle ciemnego szkła po bokach głównej tablicy w mosiężnych ramach.
   for (const gx of [5.85, 16.15]) {
-    box(k, gx, 2.45, z - 5.84, 2.5, 2.7, 0.05, 'glass');
+    box(k, gx, 2.45, z - 5.84, 2.5, 2.7, 0.05, displayMat);
     for (const sx of [-1.26, 1.26])
       box(k, gx + sx, 2.45, z - 5.82, 0.045, 2.74, 0.07, trimMat);
   }
@@ -300,7 +305,7 @@ function classInteriorWalls(k, c) {
   box(k, 11, 0.44, z + 5.83, 13.6, 0.88, 0.09, dadoMat);
   box(k, 11, 0.9, z + 5.81, 13.6, 0.04, 0.11, trimMat);
   for (const gx of [7.2, 14.8]) {
-    box(k, gx, 2.35, z + 5.84, 3.2, 2.3, 0.05, 'glass');
+    box(k, gx, 2.35, z + 5.84, 3.2, 2.3, 0.05, displayMat);
     box(k, gx, 3.52, z + 5.82, 3.28, 0.045, 0.07, trimMat);
   }
   for (const px of [11.0]) {
@@ -314,7 +319,7 @@ function classInteriorWalls(k, c) {
     box(k, 4.17, 0.44, mid, 0.09, 0.88, len, dadoMat);
     box(k, 4.19, 0.9, mid, 0.11, 0.04, len, trimMat);
     if (len > 3.2) {
-      box(k, 4.16, 2.35, mid, 0.05, 2.3, len - 0.8, 'glass');
+      box(k, 4.16, 2.35, mid, 0.05, 2.3, len - 0.8, displayMat);
       box(k, 4.18, 3.52, mid, 0.07, 0.045, len - 0.72, trimMat);
     }
   }

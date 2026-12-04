@@ -266,6 +266,110 @@ function commonClassSignage(k, c) {
   panel(k, 'ak_afisze', 1 + (index % 2), 3, 16.25, 2.42, z - 5.74, 1.5, 2.25);
 }
 
+/** Przyścienny regał segregatorów i odznak; bryły mają kolizję, próg zaczyna się dalej na Z + 0.85. */
+function gratitudeShelves(k, z, width) {
+  box(k, 4.25, 1.67, z, 0.12, 3.34, width, 'res_dark_walnut');
+  for (const side of [-1, 1]) {
+    box(
+      k,
+      4.26,
+      1.67,
+      z + side * (width / 2 - 0.04),
+      0.1,
+      3.34,
+      0.08,
+      'res_dark_walnut',
+    );
+  }
+  for (const y of [0.08, 0.88, 1.68, 2.48, 3.3]) {
+    box(k, 4.36, y, z, 0.32, 0.08, width, 'res_dark_walnut');
+    box(k, 4.53, y, z, 0.025, 0.035, width, 'hivis');
+  }
+  for (const y of [0.92, 1.72]) {
+    const count = Math.floor((width - 0.2) / 0.17);
+    for (let i = 0; i < count; i++) {
+      const bz = z - width / 2 + 0.19 + i * 0.17;
+      box(
+        k,
+        4.37,
+        y + 0.29,
+        bz,
+        0.22,
+        0.58,
+        0.13,
+        i % 2 ? 'container_olive' : 'container_ochre',
+      );
+      box(k, 4.485, y + 0.34, bz, 0.012, 0.15, 0.08, 'plaster');
+    }
+  }
+  for (const offset of [-0.23, 0.23]) {
+    box(k, 4.38, 2.55, z + offset, 0.24, 0.06, 0.3, 'res_nero_marble');
+    box(k, 4.38, 2.8, z + offset, 0.06, 0.44, 0.06, 'hivis');
+    box(k, 4.38, 3.01, z + offset, 0.22, 0.12, 0.23, 'hivis');
+  }
+}
+
+/** Atlas na zachodniej ścianie oraz plansza sektorów z kasetami map na ścianie tylnej. */
+function cartographyWallDisplays(k, z) {
+  panel(k, 'ak_lekcje', 7, 8, 4.28, 2.83, z - 2.6, 3.3, 1.24, 1);
+  panel(k, 'ak_wystawa', 2, 5, 14.8, 2.42, z + 5.73, 2.8, 1.96, 2);
+  for (const [x, rz, west] of [
+    [4.5, z - 0.25, true],
+    [14.8, z + 5.5, false],
+  ]) {
+    box(
+      k,
+      x,
+      0.42,
+      rz,
+      west ? 0.5 : 2.9,
+      0.84,
+      west ? 1.5 : 0.5,
+      'res_dark_walnut',
+    );
+    box(k, x, 0.86, rz, west ? 0.54 : 2.94, 0.04, west ? 1.54 : 0.54, 'hivis');
+    for (let i = 0; i < 6; i++) {
+      const offset = (i - 2.5) * 0.19;
+      box(
+        k,
+        x + (west ? 0 : offset),
+        1.18,
+        rz + (west ? offset : 0),
+        0.09,
+        0.6,
+        0.09,
+        'plaster',
+      );
+      box(
+        k,
+        x + (west ? 0 : offset),
+        1.08,
+        rz + (west ? offset : 0),
+        0.1,
+        0.045,
+        0.1,
+        'container_olive',
+      );
+    }
+  }
+}
+
+/** Metalowe panele dokumentacji korekt zamiast pustych tafli, z żebrami i przypiętymi arkuszami. */
+function correctionWallDisplays(k, z) {
+  panel(k, 'ak_lekcje', 4, 8, 4.29, 3.05, z - 2.6, 3.4, 1.28, 1, 'metal');
+  panel(k, 'ak_zeszyt', 5, 6, 5.85, 2.75, z - 5.73, 2.12, 1.06, 0, 'metal');
+  for (const x of [7.2, 14.8]) {
+    for (const dx of [-1.4, 0, 1.4]) {
+      box(k, x + dx, 2.35, z + 5.78, 0.045, 2.24, 0.06, 'trim');
+    }
+    panel(k, 'ak_zeszyt', 5, 6, x, 2.55, z + 5.71, 2.5, 1.25, 2, 'metal');
+    panel(k, 'ak_tablice', 9, 10, x, 1.55, z + 5.71, 2.1, 0.525, 2, 'metal');
+    for (const dx of [-1.1, 1.1]) {
+      box(k, x + dx, 3.19, z + 5.65, 0.09, 0.1, 0.025, 'hivis');
+    }
+  }
+}
+
 /** SALA 01 — Wdzięczność korporacyjna (z = 14, Z ∈ [8, 20]): rzędy w stronę tablicy, licznik wdzięczności, skrzynka podziękowań, eg-01. */
 function furnishSala01(k, c) {
   const { z } = c; // z = 14
@@ -277,6 +381,8 @@ function furnishSala01(k, c) {
   panel(k, 'ak_lekcje', 6, 8, 14.1, 2.58, z - 5.72, 3.1, 1.18);
   panel(k, 'ak_wystawa', 0, 5, 5.75, 2.52, z - 5.74, 2.05, 1.44);
   panel(k, 'ak_wystawa', 0, 5, 4.28, 2.15, z - 2.6, 2.6, 1.82, 1);
+  gratitudeShelves(k, z - 4.85, 0.95);
+  gratitudeShelves(k, z - 0.35, 1.45);
 
   // Katedra prowadzącego po lewej oraz drzewko bonsai patrona po prawej.
   prop(k, 'off_executive_desk', 7.6, z - 4.35, 0, 0);
@@ -411,6 +517,7 @@ function furnishSala02(k, c) {
 function furnishSala03(k, c) {
   const { z } = c; // z = -10
   commonClassSignage(k, c);
+  cartographyWallDisplays(k, z);
   rug(k, 11.5, z + 0.2, 10.4, 8.8);
 
   panel(k, 'ak_lekcje', 2, 8, 11.4, 2.68, z - 5.74, 5.6, 2.12);
@@ -642,6 +749,7 @@ function furnishSala04(k, c) {
 function furnishSala05(k, c) {
   const { z } = c; // z = -34
   commonClassSignage(k, c);
+  correctionWallDisplays(k, z);
 
   // Chłodna, surowa tablica z celownikiem oraz ściana monitorów CCTV.
   panel(k, 'ak_lekcje', 4, 8, 11.4, 2.68, z - 5.74, 5.6, 2.12, 0, 'metal');
