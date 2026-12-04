@@ -1,6 +1,4 @@
 import { tuning } from '../core/tuning';
-import { surfaceTexture, type SurfaceTexture } from './surfaceTextures';
-import { urbanKinds, urbanLooks } from './urbanMaterials';
 
 /**
  * Rozgrzewka renderu: kompilacja shaderów i wysłanie tekstur na GPU, zanim zniknie ekran ładowania.
@@ -29,21 +27,9 @@ export async function finishWarmUpFrame(
 
 let current: RenderWarmUp | undefined;
 
-/** Rozpoczyna dekodowanie map poziomu równolegle z budową pokoju i modeli. */
-export function prepareMissionSurfaces(
-  blocks: readonly { material?: string | undefined }[],
-): void {
-  if (!current) return;
-  const materials = new Set(blocks.map((block) => block.material));
-  const textures = new Set<SurfaceTexture>();
-  for (const kind of urbanKinds) {
-    if (!materials.has(kind)) continue;
-    const look = urbanLooks[kind];
-    if ('flat' in look && look.flat) continue;
-    textures.add(look.texture);
-  }
-  if (textures.size) textures.add('grime');
-  for (const texture of textures) surfaceTexture(texture);
+/** Czy `main.ts` zarejestrował rozgrzewkę (jest prawdziwy renderer). */
+export function renderWarmUpActive(): boolean {
+  return current !== undefined;
 }
 
 /** `main.ts` rejestruje rozgrzewkę swojego pipeline'u; `undefined` ją wyłącza (testy, sprzątanie). */

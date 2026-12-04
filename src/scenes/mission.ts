@@ -15,7 +15,7 @@ import type { PlayerWind } from '../player/playerController';
 import { HubNpcs } from './hubNpcs';
 import { NpcRuntime } from '../world/hubNpcs';
 import { createUrbanMaterial } from '../render/urbanMaterials';
-import { prepareMissionSurfaces } from '../render/renderWarmUp';
+import { prepareMissionSurfaces } from '../render/missionSurfaces';
 import { IdaGlowView } from '../render/idaGlowView';
 import { BlackoutView } from '../render/blackoutView';
 import { Assaulter } from '../enemies/assaulter';
