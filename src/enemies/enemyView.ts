@@ -48,6 +48,7 @@ import {
 } from './heldShield';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { applyStyle, getMaterial } from '../render/materials';
+import { mergeRigidParts } from './rigidMerge';
 import type { Enemy } from './types';
 import { LindView } from '../render/lindView';
 import { Boss } from './boss';
@@ -175,6 +176,29 @@ const SHIELD_BODY_PARTS = [
 ] as const;
 /** Kości bez własnej bryły (dłoń trzymająca tarczę) — kula o promieniu shieldHandRadiusM. */
 const SHIELD_BODY_POINTS = ['DEF-handL'] as const;
+/**
+ * Części, do których kod sięga po nazwie (puls zapowiedzi, materiał ciężkiego ciosu, płytki
+ * bossa, szkło Helixa, implant Linda). Zostają osobnymi siatkami; reszta sztywnych części
+ * scala się ze skórą (`mergeRigidParts`).
+ */
+const NAMED_PARTS = [
+  'visor',
+  'baton_tip',
+  'chest_core',
+  'monocle',
+  'collar',
+  'shoulder_pad_L',
+  'case_glass',
+  'temple_implant',
+  'eye',
+] as const;
+function rigidKeep(scene: Object3D): Set<string> {
+  const keep = new Set<string>(NAMED_PARTS);
+  // Odstęp tarczy od ciała i hełmu liczy się z położeń konkretnych płytek.
+  if (scene.getObjectByName('shield'))
+    for (const name of [...SHIELD_BODY_PARTS, 'helmet']) keep.add(name);
+  return keep;
+}
 const BOSS_SHIELD_BAR_M = 0.07;
 /** Pierścień korony bossa w metrach modelu Egzekutora: promień, wysokość środka, odsunięcie w tył. */
 const BOSS_HALO: [number, number, number] = [0.36, 2.02, -0.3];
@@ -206,6 +230,7 @@ export function loadEnemyModel(name: string): Promise<Object3D | null> {
             materials.add(material);
       });
       applyStyle(scene);
+      mergeRigidParts(scene, rigidKeep(scene));
       markGlowNoOutline(scene);
       for (const material of materials) material.dispose();
       return scene;
