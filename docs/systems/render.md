@@ -1585,3 +1585,50 @@ Głębia przebiegu normalnych jest potrzebna również za granicą zaniku tuszu.
 Do porównania dwóch buildów z sondą przechwytywania służy `node tools/perf/viewDiff.mjs --a URL_A --b URL_B --archive ARCHIWUM_Z1.json`. Opcja `--mission` wybiera jedną misję lub `hub`, a `--targets canvas,mask,normals` ogranicza zestaw celów. Narzędzie odtwarza postoje z archiwum, steruje zegarem i klatkami strony, blokuje deszcz i cząstki na czas zdjęcia oraz zachowuje mgłę. Dla maski HDR liczy różnice przed ograniczeniem kanałów do zakresu PNG. Raport JSON podaje maksimum w jednostkach 1/255, odsetek identycznych pikseli i odsetek mieszczących się w progu. Współrzędne ramki są domknięte i liczone od lewego górnego rogu.
 
 W tej samej klatce `viewDiff` zapisuje do `passes.json` przyrosty calls i trójkątów z `renderer.info` oraz liczbę obiektów z materiałem widocznych w hierarchii na warstwie kamery. Ostatni licznik obejmuje kandydatów przed testem frustum i widoczności materiału. Liczniki świata i rąk sumują się w obrębie celu. W jakości medium kolumna kompozycji obejmuje mapę krawędzi i końcowy quad, a rozmycie obejmuje cztery quady. Osobne polecenie `--compare-builds` zapisuje w katalogu pomiaru architekta dane `timings.json` i tabelę `timings.md`.
+
+### Wyniki R27 (4 XII 2026, RTX 3060 Laptop)
+
+Sprzęt: laptop z RTX 3060 Laptop GPU (ANGLE/D3D11), zasilanie sieciowe. Build produkcyjny, vsync, `medium`, 1920×1080, DPR 1, `stats=0`. Polecenie: `npm run perf:missions -- --runs 2`. Wartości to przebiegi 1/2. „Max po starcie” oznacza najdłuższą klatkę w pierwszych 3 s po `playing`. „Najgorszy widok” to kadr z największym czasem `pipeline` GPU na trasie misji.
+
+| Misja                  | Do playing s | Max po starcie ms | Avg FPS   | 1% low    | p99 ms | Klatki > 33 ms | Najgorszy widok: calls / tys. trójkątów / GPU ms |
+| ---------------------- | ------------ | ----------------- | --------- | --------- | ------ | -------------- | ------------------------------------------------ |
+| M01 Maszty             | 4,0/4,1      | 31/34             | 59,8/59,8 | 46,1/46,1 | 16,8   | 2/2            | 1248 / 230 / 13,2                                |
+| M02 Punkt kontrolny    | 3,7/3,9      | 33/30             | 59,9/59,9 | 48,8/51,5 | 16,8   | 2/1            | 1286 / 236 / 14,1                                |
+| M03 List przewozowy    | 3,9/4,0      | 50/48             | 59,9/60,0 | 51,7/55,3 | 16,8   | 2/1            | —                                                |
+| M04 Ładunek klasy K    | 3,6/3,7      | 35/39             | 60,0/60,0 | 57,0/59,5 | 16,8   | 1/0            | —                                                |
+| M05 Adiutant           | 3,6/3,5      | 29/29             | 60,0/60,0 | 59,5/59,5 | 16,8   | 0/0            | —                                                |
+| M06 Odlewnia           | 4,0/3,8      | 29/36             | 60,0/60,0 | 59,5/59,5 | 16,8   | 0/0            | —                                                |
+| M07 Nocny dyżur        | 4,1/3,9      | 45/47             | 59,8/59,8 | 43,4/43,4 | 16,8   | 4/3            | 1439 / 342 / 16,2                                |
+| M08 Kwarantanna        | 4,0/3,9      | 36/37             | 60,0/60,0 | 57,2/59,5 | 16,8   | 0/0            | —                                                |
+| M09 Brat               | 4,1/4,1      | 30/28             | 60,0/60,0 | 56,3/56,3 | 16,8   | 0/1            | —                                                |
+| M10 Archiwum           | 3,8/3,9      | 50/44             | 59,9/59,9 | 53,3/53,4 | 16,8   | 2/1            | —                                                |
+| M11 Nadajnik           | 4,3/4,1      | 33/37             | 60,0/60,0 | 59,5/59,5 | 16,8   | 0/0            | —                                                |
+| M12 Śluza              | 4,0/4,2      | 25/26             | 60,0/60,0 | 58,2/58,2 | 16,8   | 1/1            | —                                                |
+| M13 Kamerton           | 4,0/3,9      | 34/42             | 60,0/59,7 | 57,2/39,8 | 16,8   | 1/1            | 1176 / 622 / 14,7                                |
+| M14 Palacz             | 5,0/5,0      | 24/24             | 60,0/60,0 | 59,5/59,5 | 16,8   | 0/0            | 1041 / 454 / 14,9                                |
+| M15 Kamienna           | 5,3/5,3      | 29/29             | 60,0/60,0 | 59,5/59,5 | 16,8   | 0/0            | —                                                |
+| M16 Sala monitorów     | 4,0/3,9      | 43/51             | 60,0/60,0 | 57,6/57,6 | 16,8   | 1/1            | 1046 / 173 / 13,7                                |
+| M17 Przerwa w dostawie | 3,8/3,9      | 43/54             | 60,0/60,0 | 59,5/59,5 | 16,8   | 0/0            | 1217 / 215 / 14,2                                |
+| M18 Strojenie          | 4,7/4,8      | 59/36             | 59,8/59,8 | 43,8/45,3 | 16,8   | 4/4            | 1091 / 294 / 14,0                                |
+| M19 Pion               | 3,7/3,7      | 28/32             | 60,0/60,0 | 59,5/59,5 | 16,8   | 0/0            | —                                                |
+| M20 Cisza              | 4,0/3,9      | 22/22             | 59,9/59,9 | 51,7/51,7 | 16,8   | 1/1            | 1032 / 143 / 11,9                                |
+| Z01 Lewy prąd          | 3,8/3,8      | 35/37             | 60,0/60,0 | 59,5/59,5 | 16,8   | 0/0            | —                                                |
+| Z02 Nocny przemiał     | 3,8/3,9      | 35/33             | 60,0/60,0 | 59,5/59,5 | 16,8   | 0/0            | —                                                |
+| Z03 Karta Tymona       | 3,8/3,9      | 45/49             | 60,0/60,0 | 59,5/59,5 | 16,8   | 0/0            | —                                                |
+| Z04 Druga kopia        | 3,9/3,8      | 37/41             | 60,0/60,0 | 59,5/59,5 | 16,8   | 0/0            | —                                                |
+| Z05 Bez numeru         | 3,9/3,6      | 30/37             | 60,0/60,0 | 59,5/59,5 | 16,8   | 0/0            | —                                                |
+| Z06 Przed świtem       | 4,9/5,0      | 41/36             | 60,0/60,0 | 59,5/59,5 | 16,8   | 0/0            | —                                                |
+
+Kreska w ostatniej kolumnie oznacza widok w budżecie (≤ 800 calls). Pamięć: 4 cykle kryjówka → M01 → kryjówka. Sterta po GC 153,7 → 157,6 MB, geometrie 1175 i tekstury 302 bez zmian. Każde przejście przeładowuje dokument, więc wyciek między misjami nie jest możliwy.
+
+**Co dały zmiany R27, a co warunki pomiaru.** Pierwszy pomiar (3 XII, ten sam laptop) dał znacznie gorsze wyniki: M20 39,5 FPS, M13 1% low 16,4, M07 86 klatek > 33 ms. Kontrola A/B 4 XII w tych samych warunkach dla M01, M07, M13 i M16:
+
+|                    | max po starcie ms   | 1% low                         |
+| ------------------ | ------------------- | ------------------------------ |
+| 19b90b33, przed Z3 | 205, 156, 107, 123  | 56,3 / 43,4 / 38,7 / 52,4      |
+| po Z3, `stats=0`   | 31–47, 34–42, 43–51 | 46,1 / 43,4 / 39,8–57,2 / 57,6 |
+| po Z3, `--stats`   | 35, 40, 57, 68      | 48,3 / 39,9 / 38,7 / 59,5      |
+
+Stary build trzyma dziś 60 FPS średnio. Słabe wyniki z 3 XII wynikały więc z warunków laptopa (tryb zasilania lub temperatura), nie z kodu. Panel stats.js nie zmienia średniego FPS. Zmiany R27 realnie skróciły szarpnięcie po starcie misji ze 107–350 ms do 22–59 ms (Z3b). Maska bloomu (Z3a) odciąża CPU przy identycznym obrazie. Zapas w najgorszych widokach jest mały: pipeline GPU 13–16 ms przy budżecie 16,7 ms. Przy słabszym zasilaniu laptop spada więc poniżej 60 FPS w M07, M13, M18 i M20. Dziewięć misji przekracza budżet 800 calls (ADR 0011 D8) w najgorszym widoku.
+
+**Otwarte (dalsza część R27).** Pozostaje pomiar na zasilaniu bateryjnym lub w trybie oszczędzania energii oraz na zintegrowanym GPU (`--gpu low`). Liczbę wywołań w dziewięciu misjach powyżej budżetu da się obniżyć scalaniem siatek modeli wrogów (ok. 20 siatek na wroga, w M01 405 siatek wrogów w kadrze) i scalaniem geometrii poziomu. Rysowanie maski bloomu i normalnych w przebiegu koloru (MRT) usunęłoby dwa z trzech przebiegów sceny, ale ma wysokie ryzyko dla wyglądu. W M14 walidacja przechodniości mapy przy wczytaniu trwa 2,2 s (`src/world/roomSchema.ts`).
