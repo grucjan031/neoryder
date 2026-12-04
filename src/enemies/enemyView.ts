@@ -48,7 +48,7 @@ import {
 } from './heldShield';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { applyStyle, getMaterial } from '../render/materials';
-import { mergeRigidParts } from './rigidMerge';
+import { mergeRigidParts, mergeStaticSiblings } from './rigidMerge';
 import type { Enemy } from './types';
 import { LindView } from '../render/lindView';
 import { Boss } from './boss';
@@ -192,12 +192,20 @@ const NAMED_PARTS = [
   'temple_implant',
   'eye',
 ] as const;
-function rigidKeep(scene: Object3D): Set<string> {
-  const keep = new Set<string>(NAMED_PARTS);
-  // Odstęp tarczy od ciała i hełmu liczy się z położeń konkretnych płytek.
-  if (scene.getObjectByName('shield'))
-    for (const name of [...SHIELD_BODY_PARTS, 'helmet']) keep.add(name);
-  return keep;
+/** Węzły bez szkieletu ruszane przez widoki drona i wieżyczki (wirniki, głowica, lufy, antena). */
+const STATIC_KEEP = new Set<string>([
+  ...NAMED_PARTS,
+  'antenna',
+  'turret_head',
+  'barrels',
+]);
+const staticKeep = (name: string): boolean =>
+  STATIC_KEEP.has(name) || name.startsWith('rotor');
+/** Odstęp tarczy od ciała i hełmu liczy się z obwiedni tych płytek: zostają jako niewidoczne węzły. */
+function rigidProxies(scene: Object3D): Set<string> {
+  return scene.getObjectByName('shield')
+    ? new Set<string>([...SHIELD_BODY_PARTS, 'helmet'])
+    : new Set<string>();
 }
 const BOSS_SHIELD_BAR_M = 0.07;
 /** Pierścień korony bossa w metrach modelu Egzekutora: promień, wysokość środka, odsunięcie w tył. */
@@ -230,7 +238,8 @@ export function loadEnemyModel(name: string): Promise<Object3D | null> {
             materials.add(material);
       });
       applyStyle(scene);
-      mergeRigidParts(scene, rigidKeep(scene));
+      mergeRigidParts(scene, new Set(NAMED_PARTS), rigidProxies(scene));
+      mergeStaticSiblings(scene, staticKeep);
       markGlowNoOutline(scene);
       for (const material of materials) material.dispose();
       return scene;

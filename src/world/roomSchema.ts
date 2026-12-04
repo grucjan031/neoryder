@@ -422,6 +422,30 @@ function validatePuzzle(room: RoomDefinition, ctx: z.RefinementCtx): void {
   }
 }
 
+const GRID_KEY_STRIDE = 2 ** 26;
+const cellKey = (cx: number, cz: number): number => cx * GRID_KEY_STRIDE + cz;
+
+/** Kubełki siatki 1 m: komórka -> prostokąty, które mogą ją przecinać (kolejność wejściowa zachowana). */
+function bucketRects(rects: Rect[]): Map<number, Rect[]> {
+  const grid = new Map<number, Rect[]>();
+  for (const rect of rects) {
+    const x0 = Math.floor(rect.minX);
+    const z0 = Math.floor(rect.minZ);
+    const x1 = Math.max(x0, Math.ceil(rect.maxX) - 1);
+    const z1 = Math.max(z0, Math.ceil(rect.maxZ) - 1);
+    for (let cx = x0; cx <= x1; cx++)
+      for (let cz = z0; cz <= z1; cz++) {
+        const key = cellKey(cx, cz);
+        const bucket = grid.get(key);
+        if (bucket) bucket.push(rect);
+        else grid.set(key, [rect]);
+      }
+  }
+  return grid;
+}
+
+const NO_RECTS: Rect[] = [];
+
 /** Pełne pokrycie komórki, także gdy szew dwóch płyt przecina jej wnętrze. */
 function supportedCell(floors: Rect[], x: number, z: number): boolean {
   if (floors.some((r) => contains(r, x, z) && contains(r, x + 1, z + 1)))
@@ -601,6 +625,26 @@ export function validateLayout(
         );
     }
   }
+  const floorGrid = bucketRects(floors);
+  const obstacleGrid = bucketRects(obstacles);
+  // Punkt na brzegu prostokąta (w tym zerowej szerokości) może leżeć w komórce sąsiedniej.
+  const containsPoint = (
+    grid: Map<number, Rect[]>,
+    x: number,
+    z: number,
+  ): boolean => {
+    const cx = Math.floor(x);
+    const cz = Math.floor(z);
+    for (let dx = 0; dx >= -1; dx--)
+      for (let dz = 0; dz >= -1; dz--)
+        if (
+          grid
+            .get(cellKey(cx + dx, cz + dz))
+            ?.some((rect) => contains(rect, x, z))
+        )
+          return true;
+    return false;
+  };
   const elevated = points.map(
     (point) =>
       point.y !== undefined && Math.abs(point.y - groundY) > FLOOR_EPSILON_M,
@@ -641,7 +685,7 @@ export function validateLayout(
       }
       return true;
     }
-    if (!floors.some((floor) => contains(floor, point.x, point.z))) {
+    if (!containsPoint(floorGrid, point.x, point.z)) {
       ctx.addIssue({
         code: 'custom',
         path,
@@ -649,7 +693,7 @@ export function validateLayout(
       });
       return false;
     }
-    if (obstacles.some((block) => contains(block, point.x, point.z))) {
+    if (containsPoint(obstacleGrid, point.x, point.z)) {
       ctx.addIssue({
         code: 'custom',
         path,
@@ -662,25 +706,28 @@ export function validateLayout(
   if (!valid[0]) return;
 
   // Komórki 1 m; przecięcie wnętrza komórki z blokiem zamyka ją także dla cienkich ścian.
-  const walkable = (x: number, z: number): boolean =>
-    supportedCell(floors, x, z) &&
-    !obstacles.some(
+  const walkable = (x: number, z: number): boolean => {
+    const key = cellKey(x, z);
+    const support = floorGrid.get(key) ?? NO_RECTS;
+    if (!supportedCell(support, x, z)) return false;
+    const blockers = obstacleGrid.get(key) ?? NO_RECTS;
+    return !blockers.some(
       (block) =>
         block.minX < x + 1 &&
         block.maxX > x &&
         block.minZ < z + 1 &&
         block.maxZ > z,
     );
-  const key = (x: number, z: number): string => `${x},${z}`;
-  const start = {
-    x: Math.floor(room.playerSpawn.x),
-    z: Math.floor(room.playerSpawn.z),
   };
-  const visited = new Set<string>();
-  const queue: { x: number; z: number }[] = [];
-  if (walkable(start.x, start.z)) {
-    visited.add(key(start.x, start.z));
-    queue.push(start);
+  const startX = Math.floor(room.playerSpawn.x);
+  const startZ = Math.floor(room.playerSpawn.z);
+  const visited = new Set<number>();
+  const queueX: number[] = [];
+  const queueZ: number[] = [];
+  if (walkable(startX, startZ)) {
+    visited.add(cellKey(startX, startZ));
+    queueX.push(startX);
+    queueZ.push(startZ);
   } else {
     ctx.addIssue({
       code: 'custom',
@@ -689,25 +736,26 @@ export function validateLayout(
     });
     return;
   }
-  for (let index = 0; index < queue.length; index++) {
-    const point = queue[index]!;
-    for (const next of [
-      { x: point.x - 1, z: point.z },
-      { x: point.x + 1, z: point.z },
-      { x: point.x, z: point.z - 1 },
-      { x: point.x, z: point.z + 1 },
-    ]) {
-      const id = key(next.x, next.z);
-      if (visited.has(id) || !walkable(next.x, next.z)) continue;
-      visited.add(id);
-      queue.push(next);
-    }
+  const visit = (x: number, z: number): void => {
+    const id = cellKey(x, z);
+    if (visited.has(id) || !walkable(x, z)) return;
+    visited.add(id);
+    queueX.push(x);
+    queueZ.push(z);
+  };
+  for (let index = 0; index < queueX.length; index++) {
+    const x = queueX[index]!;
+    const z = queueZ[index]!;
+    visit(x - 1, z);
+    visit(x + 1, z);
+    visit(x, z - 1);
+    visit(x, z + 1);
   }
   room.spawnPoints.forEach((point, index) => {
     if (
       valid[index + 1] &&
       !elevated[index + 1] &&
-      !visited.has(key(Math.floor(point.x), Math.floor(point.z)))
+      !visited.has(cellKey(Math.floor(point.x), Math.floor(point.z)))
     )
       ctx.addIssue({
         code: 'custom',

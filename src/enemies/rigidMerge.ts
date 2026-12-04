@@ -128,7 +128,7 @@ type ArrayConstructor16 = Uint8ArrayConstructor | Uint16ArrayConstructor;
 export interface RigidMergeResult {
   /** Siatki sztywne wchłonięte przez skórę. */
   merged: number;
-  /** Siatki w modelu po scaleniu (z ciałem). */
+  /** Siatki w modelu po scaleniu (z ciałem i niewidocznymi węzłami pomiarowymi). */
   meshes: number;
 }
 
@@ -142,6 +142,11 @@ export interface RigidMergeResult {
 export function mergeRigidParts(
   root: Object3D,
   keep: ReadonlySet<string>,
+  /**
+   * Części scalane do rysowania, ale zostawione w drzewie jako niewidoczne węzły: kod
+   * liczy z nich położenia i obwiednie (np. odstęp tarczy), a nie generują wywołań.
+   */
+  proxies: ReadonlySet<string> = new Set(),
 ): RigidMergeResult {
   const skins: SkinnedMesh[] = [];
   let meshes = 0;
@@ -221,9 +226,73 @@ export function mergeRigidParts(
       mesh.updateMatrixWorld(true);
       mesh.bind(skin.skeleton, skin.bindMatrix);
     }
-    for (const { mesh } of parts) mesh.removeFromParent();
+    for (const { mesh } of parts) {
+      if (!proxies.has(mesh.name)) {
+        mesh.removeFromParent();
+        continue;
+      }
+      mesh.visible = false;
+      mesh.userData.rigidProxy = true;
+    }
     merged += parts.length;
-    meshes -= parts.length - (withBody ? 0 : 1);
+    const removed = parts.filter(({ mesh }) => !proxies.has(mesh.name)).length;
+    meshes -= removed - (withBody ? 0 : 1);
   }
   return { merged, meshes };
+}
+
+/**
+ * Scala liście-siatki o tym samym materiale pod jednym rodzicem, który nie jest kością
+ * (tarcza, karabin, kadłub drona, głowica wieżyczki): część zachowuje położenie względem
+ * rodzica, więc ruch rodzica przenosi się bez zmian. Zwraca liczbę usuniętych siatek.
+ */
+export function mergeStaticSiblings(
+  root: Object3D,
+  keep: (name: string) => boolean,
+): number {
+  const parents = new Set<Object3D>();
+  root.traverse((node) => {
+    if (node.parent && !(node.parent instanceof Bone)) parents.add(node.parent);
+  });
+  let removed = 0;
+  for (const parent of parents) {
+    const groups = new Map<string, Mesh[]>();
+    for (const node of parent.children) {
+      if (!(node instanceof Mesh) || node instanceof SkinnedMesh) continue;
+      if (node.children.length || keep(node.name) || node.userData.rigidProxy)
+        continue;
+      const key = mergeKey(node);
+      if (!key) continue;
+      let group = groups.get(key);
+      if (!group) groups.set(key, (group = []));
+      group.push(node);
+    }
+    for (const parts of groups.values()) {
+      if (parts.length < 2) continue;
+      const geometries = parts.map((part) => {
+        part.updateMatrix();
+        return part.geometry.clone().applyMatrix4(part.matrix);
+      });
+      const geometry = padUvs(geometries)
+        ? mergeGeometries(geometries, false)
+        : null;
+      for (const g of geometries) g.dispose();
+      if (!geometry) continue;
+      geometry.computeBoundingBox();
+      geometry.computeBoundingSphere();
+      const first = parts[0]!;
+      const mesh = new Mesh(geometry, first.material);
+      mesh.name = `static:${(first.material as Material).name || 'merged'}`;
+      mesh.castShadow = first.castShadow;
+      mesh.receiveShadow = first.receiveShadow;
+      mesh.renderOrder = first.renderOrder;
+      mesh.layers.mask = first.layers.mask;
+      mesh.frustumCulled = first.frustumCulled;
+      mesh.userData = structuredClone({ ...first.userData, name: undefined });
+      parent.add(mesh);
+      for (const part of parts) part.removeFromParent();
+      removed += parts.length - 1;
+    }
+  }
+  return removed;
 }

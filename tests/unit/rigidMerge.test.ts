@@ -11,7 +11,10 @@ import {
 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js';
-import { mergeRigidParts } from '../../src/enemies/rigidMerge';
+import {
+  mergeRigidParts,
+  mergeStaticSiblings,
+} from '../../src/enemies/rigidMerge';
 
 async function load(name: string) {
   const file = readFileSync(
@@ -23,10 +26,12 @@ async function load(name: string) {
   );
 }
 
-/** Wierzchołki wszystkich siatek w świecie (skóry liczone na CPU), posortowane, z nazwą materiału. */
-function worldVertices(root: Object3D): string[] {
+type Vertex = { material: string; x: number; y: number; z: number };
+
+/** Wierzchołki wszystkich widocznych siatek w świecie (skóry liczone na CPU). */
+function worldVertices(root: Object3D): Vertex[] {
   root.updateMatrixWorld(true);
-  const out: string[] = [];
+  const out: Vertex[] = [];
   const v = new Vector3();
   root.traverse((node) => {
     if (!(node instanceof Mesh) || !node.visible) return;
@@ -36,12 +41,46 @@ function worldVertices(root: Object3D): string[] {
       if (node instanceof SkinnedMesh) node.getVertexPosition(i, v);
       else v.fromBufferAttribute(node.geometry.getAttribute('position'), i);
       v.applyMatrix4(node.matrixWorld);
-      out.push(
-        `${material} ${v.x.toFixed(3)} ${v.y.toFixed(3)} ${v.z.toFixed(3)}`,
-      );
+      out.push({ material, x: v.x, y: v.y, z: v.z });
     }
   });
-  return out.sort();
+  return out;
+}
+
+/** Liczba wierzchołków B bez pary w A (ten sam materiał, odległość ≤ tolerancji); multizbiory. */
+function unmatched(a: Vertex[], b: Vertex[], tolerance = 1e-4): number {
+  const cell = (n: number) => Math.floor(n / 0.01);
+  const buckets = new Map<string, Vertex[]>();
+  for (const p of a) {
+    const k = `${p.material}|${cell(p.x)}|${cell(p.y)}|${cell(p.z)}`;
+    const list = buckets.get(k);
+    if (list) list.push(p);
+    else buckets.set(k, [p]);
+  }
+  let missing = 0;
+  for (const p of b) {
+    let found = false;
+    search: for (let dx = -1; dx <= 1; dx++)
+      for (let dy = -1; dy <= 1; dy++)
+        for (let dz = -1; dz <= 1; dz++) {
+          const k = `${p.material}|${cell(p.x) + dx}|${cell(p.y) + dy}|${cell(p.z) + dz}`;
+          const list = buckets.get(k);
+          const i =
+            list?.findIndex(
+              (q) =>
+                Math.abs(q.x - p.x) <= tolerance &&
+                Math.abs(q.y - p.y) <= tolerance &&
+                Math.abs(q.z - p.z) <= tolerance,
+            ) ?? -1;
+          if (list && i >= 0) {
+            list.splice(i, 1);
+            found = true;
+            break search;
+          }
+        }
+    if (!found) missing++;
+  }
+  return missing;
 }
 
 function meshCount(root: Object3D): number {
@@ -100,13 +139,33 @@ describe('mergeRigidParts', () => {
         const a = worldVertices(original);
         const b = worldVertices(merged);
         expect(b.length).toBe(a.length);
-        let mismatches = 0;
-        for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) mismatches++;
-        // Zaokrąglenie do mm może rozjechać pojedyncze wartości na granicy.
-        expect(mismatches / a.length).toBeLessThan(0.002);
+        expect(unmatched(a, b)).toBe(0);
       }
     },
   );
+
+  it('węzły pomiarowe zostają w drzewie niewidoczne, z tą samą obwiednią w świecie', async () => {
+    const { scene } = await load('enemy_shielder');
+    const original = clone(scene);
+    const names = ['chest_plate', 'helmet'];
+    mergeRigidParts(scene, new Set(), new Set(names));
+    scene.updateMatrixWorld(true);
+    original.updateMatrixWorld(true);
+    let visible = 0;
+    scene.traverse((node) => {
+      if (node instanceof Mesh && node.visible) visible++;
+    });
+    expect(visible).toBeLessThanOrEqual(13);
+    for (const name of names) {
+      const proxy = scene.getObjectByName(name) as Mesh;
+      const source = original.getObjectByName(name) as Mesh;
+      expect(proxy.visible).toBe(false);
+      expect(proxy.matrixWorld.equals(source.matrixWorld)).toBe(true);
+      expect(proxy.geometry.getAttribute('position').count).toBe(
+        source.geometry.getAttribute('position').count,
+      );
+    }
+  });
 
   it('model bez skóry zostaje bez zmian', async () => {
     const { scene } = await load('enemy_turret');
@@ -114,4 +173,30 @@ describe('mergeRigidParts', () => {
     expect(mergeRigidParts(scene, new Set()).merged).toBe(0);
     expect(meshCount(scene)).toBe(before);
   });
+
+  it.each(['enemy_turret', 'enemy_drone', 'enemy_shielder', 'enemy_gunner'])(
+    '%s: scalanie rodzeństwa nie przesuwa wierzchołków, a ruchome węzły zostają',
+    async (name) => {
+      const { scene } = await load(name);
+      const original = clone(scene);
+      const keep = (n: string) =>
+        ['turret_head', 'barrels', 'eye', 'baton_tip'].includes(n) ||
+        n.startsWith('rotor');
+      const before = meshCount(scene);
+      const removed = mergeStaticSiblings(scene, keep);
+      expect(removed).toBeGreaterThan(0);
+      expect(meshCount(scene)).toBe(before - removed);
+      for (const n of ['turret_head', 'barrels', 'eye'])
+        expect(!!scene.getObjectByName(n)).toBe(!!original.getObjectByName(n));
+      // Ruch rodzica (np. obrót głowicy) przenosi się na scalone części.
+      for (const root of [scene, original]) {
+        const head = root.getObjectByName('turret_head');
+        if (head) head.rotation.y += 0.7;
+      }
+      const a = worldVertices(original);
+      const b = worldVertices(scene);
+      expect(b.length).toBe(a.length);
+      expect(unmatched(a, b)).toBe(0);
+    },
+  );
 });
