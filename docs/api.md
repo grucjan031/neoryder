@@ -695,6 +695,11 @@ Pilnuje `tests/unit/sceneRegistry.test.ts` (domknięcie importów statycznych `m
 
 ## Debug — `window.__neoryder`
 
+W trybie debug `query('viewProbe')` udostępnia lokalny obiekt pomiarowy z metodami
+`snapshot()` (liczniki widoku), `programs()` i `disable(feature)`. Wywołanie
+`disable('baseline')` odtwarza poprzedni stan. Komenda misji pobocznych
+`mission nofail on|off` pomija porażkę od alarmu kontraktu i odrodzenie po utracie eskorty.
+
 W trybie debug i w e2e gra wystawia uchwyt (tylko odczyt + komendy):
 
 ```ts
@@ -2906,6 +2911,8 @@ Punkt kontrolny z `onSignal` zapisuje się przy wskazanym zdarzeniu. W M17 po ka
 `radio[].whileCountdown` porównuje wartość logiczną ze stanem pracy zegara. `firstStation` oznacza pierwsze wejście do dowolnej hali podstacji. Pole elektryczne z `activeWhile: "countdown"` działa podczas odliczania, o ile cel interakcji nie odciął go przez `disablesHazards`.
 
 `level.staticBatching` włącza scalanie statyki po inicjalizacji pokoju. Sygnał `level.blackoutOn` uruchamia wygaszanie świateł i paneli z `grid: true`. Opcjonalne `band` (0–2) opóźnia zanik kolejnych pasm panoramy.
+
+`AudioSystem.prepareAmbience()` przygotowuje kontekst i bufory aktualnie zarejestrowanych źródeł podczas wczytywania. Nie uruchamia odtwarzania.
 
 Pole poziomu `ambience` zawiera źródła przestrzenne zgodne z `AmbienceSource`. Misja rejestruje je w AudioSystem przy inicjalizacji i zwalnia przy opuszczeniu poziomu.
 

@@ -262,6 +262,8 @@ przegrzania, cooldown, limit głosów, wygasanie, pitch w zakresie, panorama, od
 
 ## Otoczenie (ambient)
 
+W trakcie wczytywania `prepareAmbience()` zakłada wspólny kontekst i przygotowuje próbki dla zarejestrowanych źródeł poziomu, pogody lub kryjówki. Synteza oddaje wątek przeglądarce między porcjami. Odtwarzanie korzysta z tych samych buforów, a wznowienie zawieszonego kontekstu pozostaje powiązane z gestem gracza.
+
 `AudioSystem.setAmbience(sources | null)` podmienia listę źródeł (kopiuje je) i niszczy dotychczasowy
 `Ambience`; grafy powstają dopiero w `AudioSystem.updateAmbience(paused)`, wołanym co klatkę przez scenę
 (w kryjówce i w misjach liniowych). `setPowerLevel(0–1)` mnoży głośność źródeł zasilanych z sieci

@@ -44,12 +44,14 @@ it.each([0, 1, 2, 3])(
       },
     );
     expect(result).toBe(true);
-    expect(samples).toEqual([
-      [0.3125, 0.3125],
-      [0.4375, 0.3125],
-      [0.3125, 0.4375],
-      [0.4375, 0.4375],
-    ]);
+    expect(samples).toEqual(
+      [
+        [0.3125, 0.3125],
+        [0.4375, 0.3125],
+        [0.3125, 0.4375],
+        [0.4375, 0.4375],
+      ].slice(0, visible + 1),
+    );
   },
 );
 
@@ -306,7 +308,8 @@ it('zachowuje proceduralny bloomMaterial oraz pomija nieemisyjny deszcz', () => 
   f.scene.add(facade, rain, holo);
   f.renderer.render.mockImplementation((scene: Scene) => {
     if (scene !== f.scene) return;
-    expect(rain.material.visible).toBe(false);
+    expect(rain.visible).toBe(false);
+    expect(rain.material.visible).toBe(true);
     expect(holo.material).toMatchObject({
       visible: true,
       transparent: true,
@@ -318,6 +321,7 @@ it('zachowuje proceduralny bloomMaterial oraz pomija nieemisyjny deszcz', () => 
   });
   f.pass.render(f.gpu, f.scene, f.camera, f.color);
   expect(f.renderer.render).toHaveBeenCalledTimes(5);
+  expect(rain.visible).toBe(true);
   f.pass.dispose();
 });
 

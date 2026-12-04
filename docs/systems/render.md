@@ -852,6 +852,10 @@ klatki `pipeline.render(three, camera, frameDt)` (po `scene.render(alpha, frameD
 
 ## Rozgrzewka renderu (wczytywanie sceny)
 
+Podczas budowy pokoju misja rozpoczyna pobieranie i dekodowanie tekstur powierzchni wskazanych przez materiały bloków. Kompilacja shaderów korzysta z tych samych wpisów w pamięci podręcznej.
+
+Misja renderuje bieżącą pozę za ekranem ładowania z zerowym przyrostem czasu. Dzięki temu dekoracje, widoki postaci i HUD powstają przed rozgrzewką potoku GPU. Radio mierzy pierwsze kwestie początku misji i sekcji, w której stoi gracz. Pierwsza podpowiedź sterowania jest już narysowana pod nakładką. Gracz zobaczy ją zgodnie z opóźnieniem zapisanym w misji. Synteza ambience w porcjach, budowa interfejsu i kompilacja GPU mogą się nakładać. Aplikacja odczytuje wymiary dokumentu i rysuje widok startowy po przywróceniu zwykłego odrzucania obiektów spoza kadru. Przed zdjęciem nakładki czeka na próbki audio i wykonanie poleceń GPU.
+
 Pomiar S1-04 (RTX 4070, build produkcyjny, 20 XI 2026) wykazał jedną długą klatkę (0,2–2,9 s) tuż po zdjęciu ekranu ładowania:
 m01 z kryjówki 1,6–1,9 s, arena Przejęcia „Container Port” 2,2–2,9 s, napad na magazyn 2,3–2,7 s. Przyczyna: Three.js kompiluje i
 linkuje shadery synchronicznie przy pierwszym rysowaniu (`WebGLProgram.getUniforms` → `onFirstUse` czeka na `LINK_STATUS`), a
@@ -1394,6 +1398,8 @@ stałe: `enemyRim1.00` i `enemyRim0.60`. Poświata jest częścią materiału, w
 
 ## Pomiar referencyjny (S1-04)
 
+Benchmark i diagnoza widoków domyślnie dodają `stats=0` do stron debug, także po przejściu z kryjówki do misji. Parametr wyłącza tworzenie i odświeżanie panelu stats.js. Opcja `--stats` przywraca panel na potrzeby porównań z wcześniejszymi pomiarami.
+
 Powtarzalny pomiar wydajności na prawdziwym GPU: build produkcyjny, `vite preview` na porcie 4174
 (skrypt sam go startuje i zamyka), Chromium z Playwrighta (`--use-angle=d3d11`), viewport 1920×1080,
 DPR 1, profil jakości `medium` (decyzja D5). Skrypt: `tools/perf/benchmark.mjs`.
@@ -1407,7 +1413,7 @@ npm run perf:bench -- --scenario hub,boss --quality high
 ```
 
 Opcje: `--quality low|medium|high`, `--seconds N` (pomiar, domyślnie 10), `--scenario <lista>`
-(`hub,combat,heaviest,boss,shatter,transition,arenas`), `--runs N` (domyślnie 2), `--gpu high|low`
+(`hub,combat,heaviest,boss,shatter,transition,arenas,missions,memory`), `--runs N` (domyślnie 2), `--gpu high|low`
 (`low` = `--force_low_power_gpu`), `--cpu-throttle N`, `--uncapped`, `--port`, `--load-timeout <s>`
 (limit wczytania sceny, domyślnie 45), `--idle-threshold <%>` i `--idle-timeout-min` (czekanie na
 spokojny CPU przed każdym przypadkiem), `--no-wait-idle`. Wynik: `perf-report/bench-<konfiguracja>-<data>.json`
@@ -1417,7 +1423,7 @@ i wszystkie `pageerror`/`console.error`/`console.warn` z nazwą sceny.
 
 ### Scenariusze
 
-Każdy przypadek: wczytanie, rozgrzewka 3 s, pomiar `--seconds` (god włączony). Profiler klatki
+Standardowy pomiar sceny obejmuje wczytanie, rozgrzewkę 3 s i okno `--seconds` (god włączony). Profiler klatki
 jest włączony w oknie pomiaru, więc wartości mają jego niewielki narzut.
 
 | Scenariusz   | Co mierzy                                                                                                                                                                                                                                       |
@@ -1430,11 +1436,62 @@ jest włączony w oknie pomiaru, więc wartości mają jego niewielki narzut.
 | `transition` | kryjówka → `mission start m01-maszty` (przeładowanie strony): czas do pierwszej klatki i do stanu `playing` zegarem ściennym, najdłuższe klatki podczas wczytywania, statystyki 5 s po starcie                                                  |
 | `arenas`     | 7 aren Przejęcia (`?scene=conquest&arena=`), Szturm, Kradzież rdzenia i poziom misji M01                                                                                                                                                        |
 
+`npm run perf:missions` buduje grę i uruchamia `missions,memory --md`. Opcja `--md` dodaje
+`perf-report/missions-<konfiguracja>-<data>.md` z wartościami kolejnych przebiegów oddzielonymi ukośnikiem.
+
+- `missions` domyślnie obejmuje M01–M20 i Z01–Z06. Filtr przyjmuje pełne identyfikatory, np.
+  `--mission m01-maszty,m12-sluza`. Start z kryjówki mierzy czas ścienny od komendy do pierwszej
+  klatki rAF i stanu `playing`, najdłuższe klatki ładowania oraz maksimum pierwszych 3 s gry.
+  Trasa pochodzi z `missionRoute` i pełnej kolejności celów poziomu (dla Z z warstwy zlecenia).
+  Wymagania kampanii i przyjęcie zlecenia skrypt przygotowuje przed rozpoczęciem pomiaru.
+  Trasa obejmuje start, znaczniki, cele opcjonalne i wyjście. Przy celu zamykającym misję kamera
+  stoi tuż przed strefą aktywacji od strony poprzedniego punktu, aby wejście w podsumowanie
+  nie przerwało pomiaru. JSON podaje pozycję celu i pozycję teleportu. W każdym punkcie `tp` ustawia też
+  wysokość podłogi. Przy włączonym `god` każdy kierunek 0/90/180/270° ma 1 s na ustalenie widoku
+  i stałe okno 0,75 s pomiaru, niezależne od `--seconds`. FPS i percentyle liczone są ze wspólnej
+  puli klatek. Najgorszy widok ma największy koszt etapu pipeline GPU (CPU, gdy brak próbek GPU).
+  Tabela podaje maksima calls i trójkątów tego widoku, JSON zawiera także maksima całej trasy.
+  Symbol ⚠ oznacza przy vsync 1% low < 50 FPS lub p99 > 20 ms, a w każdym trybie czas do
+  `playing` > 8 s, klatkę po starcie > 100 ms lub > 800 calls w dowolnym widoku (ADR 0011 D8).
+- `memory` uruchamia Chromium z `--js-flags=--expose-gc`. Cztery razy w tej samej karcie
+  startuje M01, czeka 5 s po `playing` i wraca przez menu pauzy z potwierdzeniem. Oba przejścia
+  przeładowują dokument. Po każdym powrocie skrypt czeka na klatkę kryjówki i 1 s ustalenia,
+  wywołuje GC i zapisuje stertę JS, geometrie
+  i tekstury kryjówki. Różnica cykli 1→4 opisuje zmianę pamięci po kolejnych startach kryjówki.
+
 Pokoje bez punktów spawnu (`noodleShop`, `restRoom`, `rooftopRest`, `shopRoom`) nie wczytują się w
 `room-test` (walidacja fal), więc przegląd je pomija (`skippedRooms` w JSON). Pomiary z 20 XI
 powstały przed dodaniem tego pominięcia i zawierają 4 wpisy `survey` z błędem wczytania.
 
 ### Metryki
+
+Opcja `node tools/perf/benchmark.mjs --port 4220 --profile-views <raport-Z1.json>`
+odtwarza trasę z raportu i wybiera trzy najdroższe kierunki według czasu GPU.
+`--mission` ogranicza zbiór identyfikatorów. Mapy źródłowe dla profilu JS daje
+`npm run build -- --configLoader runner --sourcemap hidden`. Ślady Chromium
+i próbki robocze trafiają do katalogu tymczasowego wypisanego w terminalu.
+
+Dla Z03 i Z05 narzędzie włącza `mission nofail on`: zachowuje wykrywanie,
+alarm, spotkania i obrażenia, pomija przejście do porażki od alarmu kontraktu
+oraz do odrodzenia po utracie eskorty. Przełącznik działa w misjach pobocznych
+w trybie debug. `mission nofail off` przywraca zwykłe warunki.
+
+`--features cityLights` ogranicza ablację do limitu dwóch źródeł z puli
+oświetlenia miasta (`tuning.city.maxLights`). Lista cech przyjmuje identyfikatory
+po przecinku. `--startup-only` rejestruje same starty M08, M14 i M19.
+`--cpu-only` zapisuje trzysekundowy profil JS najdroższego widoku M20 w plikach
+`m20.cpuprofile` i `cpu.json` (czasy własne oraz stosy przechodzące przez potok).
+
+Obiekt `query('viewProbe')` udostępnia `snapshot()`, `programs()` i
+`disable(feature)`. Każde wywołanie odtwarza poprzedni stan. `baseline` odtwarza
+pełny widok. `ink` zeruje szerokość tuszu i grubość konturu, `bloom`, `reflections`,
+`shadows` i `postFx` korzystają z przełączników potoku. `composite` kopiuje
+kolor do celu zamiast końcowej kompozycji i tuszu. `rim` usuwa kod poświaty
+z programów materiałów wroga. `lights` zachowuje pierwsze cztery włączone
+światła punktowe lub stożkowe w kolejności drzewa. `weather` ukrywa render
+opadu i rozbryzgów oraz wyłącza mgłę. `panorama`, `VFX` i `civilians`
+ukrywają odpowiednie obiekty sceny. `surfaces` wyłącza próbkowanie gotowych
+map komiksowych korzystających z uniformu `surfaceReady`.
 
 Średni FPS, 1% low (średnia z najgorszego 1% czasów klatek rAF, przeliczona na FPS), p99 czasu
 klatki, liczba klatek > 33,3 ms i > 50 ms, najdłuższa klatka, średnie CPU/GPU ms na etap
@@ -1516,3 +1573,62 @@ Pole `setPieces` jest wspólne dla kryjówki i pokojów. `CityDressing` aktualiz
 - `waterSurface` kładzie lustro wody o wymiarach `size: {x,z}` wokół `position`. Animowane normalne zniekształcają odbicie otoczenia. Punkty `drips` w układzie świata wyznaczają środki rozchodzących się kręgów.
 
 Materiały `met_*` (`met_terrazzo`, `met_wall_tile_green`, `met_wall_tile_cream`, `met_vault_concrete`, `met_ballast`, `met_platform_edge_strip`, `met_rubber_floor`) są w `src/data/render/arenaMaterials.json` i na liście `BLOCK_MATERIALS`. Brakująca tekstura `met_rubber_floor` zastępowana jest wzorem `rubber_fender`.
+
+## R27 — przebiegi sceny
+
+W worktree R27-Z3a polecenie `node tools/perf/viewDiffBuilds.mjs` przygotowuje dwa buildy w `perf-report/viewdiff-builds`. A używa przebiegów z 19b90b33, B używa bieżącego renderera. Oba korzystają z identycznej sondy i reszty kodu tego worktree. Serwuje je `npx vite preview --configLoader runner --outDir perf-report/viewdiff-builds --port 4221 --strictPort`. Do pomiaru kosztu służy `node tools/perf/benchmark.mjs --profile-views ARCHIWUM_Z1.json --compare-builds http://localhost:4221/A.html,http://localhost:4221/B.html`.
+
+W masce świata z dostępną głębią koloru niewidoczny materiał źródłowy lub brak emisji oznacza brak fragmentu. Render pomija cały liść. Rodzic może mieć świecące dzieci, więc zachowuje widoczność i dostaje niewidoczny materiał. W siatkach wielomateriałowych decyzja zapada osobno dla każdej grupy. Własny materiał emisji w `userData.bloomMaterial` ma pierwszeństwo, potem flaga logiczna `userData.bloom`. Bez flagi świecą materiały Basic siatek i linii, Sprite i Points, jeżeli różnica największej i najmniejszej liniowej składowej RGB przekracza 0,5. Samo pole `emissive` ani shader obwódki wroga nie kwalifikują materiału do maski. Odbicia, ręce i wywołania bez głębi koloru korzystają z lokalnych zasłon. Wariant emisyjny synchronizuje właściwości materiału raz na przebieg. Klasyfikacja odbywa się w każdej klatce, także po zmianach koloru, materiału lub hierarchii.
+
+Głębia przebiegu normalnych jest potrzebna również za granicą zaniku tuszu. Kompozycja odtwarza z niej odległość do mgły, pozycję świata dla mgły wysokościowej i faktury farby oraz pokrycie powierzchni dla pasm cienia i kreskowania. Przebieg mokrych normalnych zapisuje mokrość do kanału alfa. Kompozycja odbić czyta ten kanał, kierunek normalnej i położenie podłogi. Obrys sylwetki korzysta z sąsiednich próbek głębi. Osobna głębia viewmodelu pozwala zachować tusz na dłoniach i usunąć go z rdzenia ostrza. Niebo i zasłony maski świata korzystają z głębi koloru, a końcowy postprocess impulsów czyta skomponowany kolor. Przy aktywnym tuszu świata kompozycja pobiera sylwetkę i detal z gotowej mapy krawędzi. Próba ograniczenia drugiego filtra Sobela do sąsiedztwa viewmodelu zwiększyła koszt GPU kompozycji w kontroli na tej samej scenie. W grze pozostał pierwotny shader.
+
+Do porównania dwóch buildów z sondą przechwytywania służy `node tools/perf/viewDiff.mjs --a URL_A --b URL_B --archive ARCHIWUM_Z1.json`. Opcja `--mission` wybiera jedną misję lub `hub`, a `--targets canvas,mask,normals` ogranicza zestaw celów. Narzędzie odtwarza postoje z archiwum, steruje zegarem i klatkami strony, blokuje deszcz i cząstki na czas zdjęcia oraz zachowuje mgłę. Dla maski HDR liczy różnice przed ograniczeniem kanałów do zakresu PNG. Raport JSON podaje maksimum w jednostkach 1/255, odsetek identycznych pikseli i odsetek mieszczących się w progu. Współrzędne ramki są domknięte i liczone od lewego górnego rogu.
+
+W tej samej klatce `viewDiff` zapisuje do `passes.json` przyrosty calls i trójkątów z `renderer.info` oraz liczbę obiektów z materiałem widocznych w hierarchii na warstwie kamery. Ostatni licznik obejmuje kandydatów przed testem frustum i widoczności materiału. Liczniki świata i rąk sumują się w obrębie celu. W jakości medium kolumna kompozycji obejmuje mapę krawędzi i końcowy quad, a rozmycie obejmuje cztery quady. Osobne polecenie `--compare-builds` zapisuje w katalogu pomiaru architekta dane `timings.json` i tabelę `timings.md`.
+
+### Wyniki R27 (4 XII 2026, RTX 3060 Laptop)
+
+Sprzęt: laptop z RTX 3060 Laptop GPU (ANGLE/D3D11), zasilanie sieciowe. Build produkcyjny, vsync, `medium`, 1920×1080, DPR 1, `stats=0`. Polecenie: `npm run perf:missions -- --runs 2`. Wartości to przebiegi 1/2. „Max po starcie” oznacza najdłuższą klatkę w pierwszych 3 s po `playing`. „Najgorszy widok” to kadr z największym czasem `pipeline` GPU na trasie misji.
+
+| Misja                  | Do playing s | Max po starcie ms | Avg FPS   | 1% low    | p99 ms | Klatki > 33 ms | Najgorszy widok: calls / tys. trójkątów / GPU ms |
+| ---------------------- | ------------ | ----------------- | --------- | --------- | ------ | -------------- | ------------------------------------------------ |
+| M01 Maszty             | 4,0/4,1      | 31/34             | 59,8/59,8 | 46,1/46,1 | 16,8   | 2/2            | 1248 / 230 / 13,2                                |
+| M02 Punkt kontrolny    | 3,7/3,9      | 33/30             | 59,9/59,9 | 48,8/51,5 | 16,8   | 2/1            | 1286 / 236 / 14,1                                |
+| M03 List przewozowy    | 3,9/4,0      | 50/48             | 59,9/60,0 | 51,7/55,3 | 16,8   | 2/1            | —                                                |
+| M04 Ładunek klasy K    | 3,6/3,7      | 35/39             | 60,0/60,0 | 57,0/59,5 | 16,8   | 1/0            | —                                                |
+| M05 Adiutant           | 3,6/3,5      | 29/29             | 60,0/60,0 | 59,5/59,5 | 16,8   | 0/0            | —                                                |
+| M06 Odlewnia           | 4,0/3,8      | 29/36             | 60,0/60,0 | 59,5/59,5 | 16,8   | 0/0            | —                                                |
+| M07 Nocny dyżur        | 4,1/3,9      | 45/47             | 59,8/59,8 | 43,4/43,4 | 16,8   | 4/3            | 1439 / 342 / 16,2                                |
+| M08 Kwarantanna        | 4,0/3,9      | 36/37             | 60,0/60,0 | 57,2/59,5 | 16,8   | 0/0            | —                                                |
+| M09 Brat               | 4,1/4,1      | 30/28             | 60,0/60,0 | 56,3/56,3 | 16,8   | 0/1            | —                                                |
+| M10 Archiwum           | 3,8/3,9      | 50/44             | 59,9/59,9 | 53,3/53,4 | 16,8   | 2/1            | —                                                |
+| M11 Nadajnik           | 4,3/4,1      | 33/37             | 60,0/60,0 | 59,5/59,5 | 16,8   | 0/0            | —                                                |
+| M12 Śluza              | 4,0/4,2      | 25/26             | 60,0/60,0 | 58,2/58,2 | 16,8   | 1/1            | —                                                |
+| M13 Kamerton           | 4,0/3,9      | 34/42             | 60,0/59,7 | 57,2/39,8 | 16,8   | 1/1            | 1176 / 622 / 14,7                                |
+| M14 Palacz             | 5,0/5,0      | 24/24             | 60,0/60,0 | 59,5/59,5 | 16,8   | 0/0            | 1041 / 454 / 14,9                                |
+| M15 Kamienna           | 5,3/5,3      | 29/29             | 60,0/60,0 | 59,5/59,5 | 16,8   | 0/0            | —                                                |
+| M16 Sala monitorów     | 4,0/3,9      | 43/51             | 60,0/60,0 | 57,6/57,6 | 16,8   | 1/1            | 1046 / 173 / 13,7                                |
+| M17 Przerwa w dostawie | 3,8/3,9      | 43/54             | 60,0/60,0 | 59,5/59,5 | 16,8   | 0/0            | 1217 / 215 / 14,2                                |
+| M18 Strojenie          | 4,7/4,8      | 59/36             | 59,8/59,8 | 43,8/45,3 | 16,8   | 4/4            | 1091 / 294 / 14,0                                |
+| M19 Pion               | 3,7/3,7      | 28/32             | 60,0/60,0 | 59,5/59,5 | 16,8   | 0/0            | —                                                |
+| M20 Cisza              | 4,0/3,9      | 22/22             | 59,9/59,9 | 51,7/51,7 | 16,8   | 1/1            | 1032 / 143 / 11,9                                |
+| Z01 Lewy prąd          | 3,8/3,8      | 35/37             | 60,0/60,0 | 59,5/59,5 | 16,8   | 0/0            | —                                                |
+| Z02 Nocny przemiał     | 3,8/3,9      | 35/33             | 60,0/60,0 | 59,5/59,5 | 16,8   | 0/0            | —                                                |
+| Z03 Karta Tymona       | 3,8/3,9      | 45/49             | 60,0/60,0 | 59,5/59,5 | 16,8   | 0/0            | —                                                |
+| Z04 Druga kopia        | 3,9/3,8      | 37/41             | 60,0/60,0 | 59,5/59,5 | 16,8   | 0/0            | —                                                |
+| Z05 Bez numeru         | 3,9/3,6      | 30/37             | 60,0/60,0 | 59,5/59,5 | 16,8   | 0/0            | —                                                |
+| Z06 Przed świtem       | 4,9/5,0      | 41/36             | 60,0/60,0 | 59,5/59,5 | 16,8   | 0/0            | —                                                |
+
+Kreska w ostatniej kolumnie oznacza widok w budżecie (≤ 800 calls). Pamięć: 4 cykle kryjówka → M01 → kryjówka. Sterta po GC 153,7 → 157,6 MB, geometrie 1175 i tekstury 302 bez zmian. Każde przejście przeładowuje dokument, więc wyciek między misjami nie jest możliwy.
+
+**Co dały zmiany R27, a co warunki pomiaru.** Pierwszy pomiar (3 XII, ten sam laptop) dał znacznie gorsze wyniki: M20 39,5 FPS, M13 1% low 16,4, M07 86 klatek > 33 ms. Kontrola A/B 4 XII w tych samych warunkach dla M01, M07, M13 i M16:
+
+|                    | max po starcie ms   | 1% low                         |
+| ------------------ | ------------------- | ------------------------------ |
+| 19b90b33, przed Z3 | 205, 156, 107, 123  | 56,3 / 43,4 / 38,7 / 52,4      |
+| po Z3, `stats=0`   | 31–47, 34–42, 43–51 | 46,1 / 43,4 / 39,8–57,2 / 57,6 |
+| po Z3, `--stats`   | 35, 40, 57, 68      | 48,3 / 39,9 / 38,7 / 59,5      |
+
+Stary build trzyma dziś 60 FPS średnio. Słabe wyniki z 3 XII wynikały więc z warunków laptopa (tryb zasilania lub temperatura), nie z kodu. Panel stats.js nie zmienia średniego FPS. Zmiany R27 realnie skróciły szarpnięcie po starcie misji ze 107–350 ms do 22–59 ms (Z3b). Maska bloomu (Z3a) odciąża CPU przy identycznym obrazie. Zapas w najgorszych widokach jest mały: pipeline GPU 13–16 ms przy budżecie 16,7 ms. Przy słabszym zasilaniu laptop spada więc poniżej 60 FPS w M07, M13, M18 i M20. Dziewięć misji przekracza budżet 800 calls (ADR 0011 D8) w najgorszym widoku.
+
+**Otwarte (dalsza część R27).** Pozostaje pomiar na zasilaniu bateryjnym lub w trybie oszczędzania energii oraz na zintegrowanym GPU (`--gpu low`). Liczbę wywołań w dziewięciu misjach powyżej budżetu da się obniżyć scalaniem siatek modeli wrogów (ok. 20 siatek na wroga, w M01 405 siatek wrogów w kadrze) i scalaniem geometrii poziomu. Rysowanie maski bloomu i normalnych w przebiegu koloru (MRT) usunęłoby dwa z trzech przebiegów sceny, ale ma wysokie ryzyko dla wyglądu. W M14 walidacja przechodniości mapy przy wczytaniu trwa 2,2 s (`src/world/roomSchema.ts`).

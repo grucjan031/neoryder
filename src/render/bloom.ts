@@ -92,7 +92,6 @@ export function bloomDepthVisible(
   sampleDepth: (u: number, v: number) => number,
   sampleViewmodelDepth?: (u: number, v: number) => number,
 ): boolean {
-  let visible = false;
   for (const offset of depthOffsets) {
     const u =
       (Math.min(
@@ -119,12 +118,13 @@ export function bloomDepthVisible(
       gradient[0] * (u * maskSize[0] - fragment[0]) +
       gradient[1] * (v * maskSize[1] - fragment[1]);
     const sceneDepth = sampleDepth(u, v);
-    visible =
-      visible ||
-      (projected <= sceneDepth + depthTolerance &&
-        (sampleViewmodelDepth?.(u, v) ?? 1) >= 1);
+    if (
+      projected <= sceneDepth + depthTolerance &&
+      (sampleViewmodelDepth?.(u, v) ?? 1) >= 1
+    )
+      return true;
   }
-  return visible;
+  return false;
 }
 
 const depthDeclarations = /* glsl */ `
@@ -140,7 +140,7 @@ const depthComparison = /* glsl */ `
   bool bloomVisible = false;
   ${depthOffsets
     .map(
-      ([x, y]) => /* glsl */ `{
+      ([x, y]) => /* glsl */ `if (!bloomVisible) {
     vec2 bloomSampleUv = (clamp(floor((bloomUv + vec2(${x}, ${y}) / bloomMaskSize) * bloomColorSize), vec2(0.0), bloomColorSize - 1.0) + 0.5) / bloomColorSize;
     vec2 bloomDelta = bloomSampleUv * bloomMaskSize - gl_FragCoord.xy;
     float bloomDepth = gl_FragCoord.z + dot(bloomGradient, bloomDelta);
@@ -214,8 +214,9 @@ export class BloomPass {
   private readonly omitted = new MeshBasicMaterial({ visible: false });
   private readonly variants = new Map<
     Material,
-    { material: Material; version: number; release: () => void }
+    { material: Material; version: number; pass: number; release: () => void }
   >();
+  private maskPass = 0;
   private readonly materialArrays = new WeakMap<Object3D, Material[]>();
   private readonly depthUniforms = {
     bloomColorDepth: { value: null as Texture | null },
@@ -289,6 +290,7 @@ export class BloomPass {
     frameProfiler?.begin(this.reflection ? 'reflectionMask' : 'bloomMask');
     try {
       this.renderMask(renderer, scene, camera);
+      if (!this.reflection) scene.userData.captureRenderTarget?.('mask');
     } finally {
       frameProfiler?.end();
     }
@@ -363,10 +365,17 @@ export class BloomPass {
         emission.removeEventListener('dispose', release);
       };
       emission.addEventListener('dispose', release);
-      cached = { material: variant, version: emission.version, release };
+      cached = {
+        material: variant,
+        version: emission.version,
+        pass: -1,
+        release,
+      };
       this.variants.set(emission, cached);
     }
     const variant = cached.material;
+    if (cached.pass === this.maskPass) return variant;
+    cached.pass = this.maskPass;
     // Bez Material.copy(): ShaderMaterial.copy klonuje uniformy, a Material.copy
     // serializuje userData. Referencje zachowują też animowane uniformy i kolory.
     const from = emission as unknown as Record<string, unknown>;
@@ -391,6 +400,7 @@ export class BloomPass {
     const background = scene.background;
     renderer.getClearColor(this.clearColor);
     const clearAlpha = renderer.getClearAlpha();
+    this.maskPass++;
     try {
       scene.traverseVisible((object) => {
         const { material } = object as Renderable;
@@ -399,8 +409,7 @@ export class BloomPass {
           this.depthUniforms.bloomColorDepth.value &&
           !object.layers.isEnabled(VIEWMODEL_LAYER)
         ) {
-          this.swappedMeshes.push(object as Mesh);
-          this.swappedMaterials.push(material);
+          let replacement: Material | Material[];
           if (Array.isArray(material)) {
             let selected = this.materialArrays.get(object);
             if (!selected) {
@@ -410,10 +419,23 @@ export class BloomPass {
             selected.length = material.length;
             for (let i = 0; i < material.length; i++)
               selected[i] = this.selectiveMaterial(material[i]!);
-            (object as Renderable).material = selected;
+            replacement = selected;
           } else {
-            (object as Renderable).material = this.selectiveMaterial(material);
+            replacement = this.selectiveMaterial(material);
           }
+          if (
+            !object.children.length &&
+            (Array.isArray(replacement)
+              ? replacement.every((m) => m === this.omitted)
+              : replacement === this.omitted)
+          ) {
+            this.hidden.push(object);
+            object.visible = false;
+            return;
+          }
+          this.swappedMeshes.push(object as Mesh);
+          this.swappedMaterials.push(material);
+          (object as Renderable).material = replacement;
           return;
         }
         if ('isMesh' in object) {

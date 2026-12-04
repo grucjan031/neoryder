@@ -7,6 +7,18 @@ import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { chromium } from '@playwright/test';
+import { missionRoutes } from './missionRoutes.mjs';
+import { missionMarkdown } from './missionMarkdown.mjs';
+import { diagnose } from './viewDiagnosis.mjs';
+
+// Progi raportowe R27. Limit wywołań rysowania pochodzi z ADR 0011 D8.
+const BUDGET = {
+  low1Fps: 50,
+  p99Ms: 20,
+  playingMs: 8000,
+  firstMaxMs: 100,
+  calls: 800,
+};
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const { values } = parseArgs({
@@ -14,6 +26,14 @@ const { values } = parseArgs({
     quality: { type: 'string', default: 'medium' },
     seconds: { type: 'string', default: '10' },
     scenario: { type: 'string', default: 'all' },
+    mission: { type: 'string' },
+    'profile-views': { type: 'string' },
+    'compare-builds': { type: 'string' },
+    features: { type: 'string' },
+    'startup-only': { type: 'boolean' },
+    'cpu-only': { type: 'boolean' },
+    md: { type: 'boolean' },
+    stats: { type: 'boolean', default: false },
     runs: { type: 'string', default: '2' },
     gpu: { type: 'string', default: 'high' },
     'cpu-throttle': { type: 'string', default: '1' },
@@ -36,6 +56,8 @@ const SCENARIOS = [
   'shatter',
   'transition',
   'arenas',
+  'missions',
+  'memory',
 ];
 const seconds = Number(values.seconds);
 const runs = Number(values.runs);
@@ -139,6 +161,8 @@ async function startPreview() {
     [
       join(ROOT, 'node_modules/vite/bin/vite.js'),
       'preview',
+      '--configLoader',
+      'runner',
       '--host',
       '127.0.0.1',
       '--port',
@@ -188,7 +212,7 @@ const FIRST_MS = 3000;
 function firstSecondsStats(probe) {
   if (probe.readyAt === null) return null;
   const entries = probe.frames.filter(
-    ([t]) => t > probe.readyAt && t <= probe.readyAt + FIRST_MS,
+    ([t, dt]) => t > probe.readyAt && t - dt < probe.readyAt + FIRST_MS,
   );
   const inWindow = entries.map(([, d]) => d);
   if (!inWindow.length) return null;
@@ -239,11 +263,26 @@ const READY = {
   },
 };
 
-async function openPage(browser, base, def, quality, withProbe) {
+async function openPage(
+  browser,
+  base,
+  def,
+  quality,
+  withProbe,
+  stats = values.stats,
+) {
   const context = await browser.newContext({
     viewport: { width: 1920, height: 1080 },
     deviceScaleFactor: 1,
   });
+  if (!stats)
+    await context.addInitScript(() => {
+      const url = new URL(location.href);
+      if (url.protocol.startsWith('http') && url.searchParams.has('debug')) {
+        url.searchParams.set('stats', '0');
+        history.replaceState(null, '', url);
+      }
+    });
   await context.addInitScript((quality) => {
     try {
       const raw = localStorage.getItem('neoryder.settings');
@@ -269,6 +308,7 @@ async function openPage(browser, base, def, quality, withProbe) {
           const now = performance.now();
           if (probe.last !== undefined)
             probe.frames.push([now, now - probe.last]);
+          probe.first ??= now;
           probe.last = now;
           if (probe.readyAt === null) {
             try {
@@ -277,7 +317,8 @@ async function openPage(browser, base, def, quality, withProbe) {
               // scena jeszcze się nie wczytała
             }
           }
-          requestAnimationFrame(loop);
+          if (probe.readyAt === null || now < probe.readyAt + 5000)
+            requestAnimationFrame(loop);
         };
         requestAnimationFrame(loop);
       },
@@ -285,6 +326,7 @@ async function openPage(browser, base, def, quality, withProbe) {
     );
   }
   const page = await context.newPage();
+  page.setDefaultTimeout(loadTimeoutMs);
   const issues = { pageErrors: [], consoleErrors: [], consoleWarnings: [] };
   page.on('pageerror', (e) => issues.pageErrors.push(e.message));
   page.on('console', (m) => {
@@ -305,20 +347,27 @@ async function waitReady(page, def) {
     await page.waitForFunction(def.waitFor, undefined, { timeout: 60_000 });
 }
 
+function graphicsInfo(page) {
+  return page.evaluate(() => {
+    const gl = document.querySelector('#app canvas')?.getContext('webgl2');
+    const ext = gl?.getExtension('WEBGL_debug_renderer_info');
+    return {
+      userAgent: navigator.userAgent,
+      gpu: ext
+        ? {
+            vendor: String(gl.getParameter(ext.UNMASKED_VENDOR_WEBGL)),
+            renderer: String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)),
+          }
+        : null,
+    };
+  });
+}
+
 // Pomiar w stronie: pętla rAF z czasami klatek, próbkowanie profilera i liczników.
 async function measureInPage(page, ms, killAtMs) {
   return page.evaluate(
     async ({ ms, killAtMs }) => {
       const debug = window.__neoryder;
-      const gl = document.querySelector('#app canvas')?.getContext('webgl2');
-      const ext = gl?.getExtension('WEBGL_debug_renderer_info');
-      const gpu =
-        gl && ext
-          ? {
-              vendor: String(gl.getParameter(ext.UNMASKED_VENDOR_WEBGL)),
-              renderer: String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)),
-            }
-          : null;
       const heap = () => performance.memory?.usedJSHeapSize ?? null;
       const counters = () => ({
         enemies: Number(debug.query('enemies') ?? 0) || 0,
@@ -332,6 +381,8 @@ async function measureInPage(page, ms, killAtMs) {
       let stageN = 0;
       let callsSum = 0;
       let trisSum = 0;
+      let maxCalls = 0;
+      let maxTriangles = 0;
       let infoN = 0;
       let renderInfoMem = null;
       let profileMeta = null;
@@ -369,6 +420,8 @@ async function measureInPage(page, ms, killAtMs) {
           if (info) {
             callsSum += info.calls;
             trisSum += info.triangles;
+            maxCalls = Math.max(maxCalls, info.calls);
+            maxTriangles = Math.max(maxTriangles, info.triangles);
             infoN++;
             renderInfoMem = {
               geometries: info.geometries,
@@ -387,7 +440,8 @@ async function measureInPage(page, ms, killAtMs) {
             sampleProfile();
             lastSample = now;
           }
-          if (now - start < ms) requestAnimationFrame(frame);
+          if (now - start < ms || deltas.length < 2)
+            requestAnimationFrame(frame);
           else resolve();
         };
         requestAnimationFrame(frame);
@@ -403,8 +457,6 @@ async function measureInPage(page, ms, killAtMs) {
       return {
         deltas: deltas.slice(1),
         killIndex: killIndex === null ? null : killIndex - 1,
-        gpu,
-        userAgent: navigator.userAgent,
         heapBefore,
         heapAfter: heap(),
         stages,
@@ -413,6 +465,8 @@ async function measureInPage(page, ms, killAtMs) {
           ? {
               calls: callsSum / infoN,
               triangles: trisSum / infoN,
+              maxCalls,
+              maxTriangles,
               ...renderInfoMem,
             }
           : null,
@@ -454,8 +508,7 @@ async function runStandard(browser, base, def, ms, warmupMs) {
       heapAfterMB: raw.heapAfter && raw.heapAfter / 1048576,
       countersLast: raw.countersLast,
       countersPeak: raw.countersPeak,
-      gpu: raw.gpu,
-      userAgent: raw.userAgent,
+      ...(await graphicsInfo(page)),
       gpuTimerAvailable: raw.profileMeta?.gpuAvailable ?? null,
     };
     if (raw.killIndex !== null) {
@@ -471,7 +524,143 @@ async function runStandard(browser, base, def, ms, warmupMs) {
   }
 }
 
+const command = (page, line) =>
+  page.evaluate((line) => window.__neoryder.command(line), line);
+const heapMB = (page) =>
+  page.evaluate(() => performance.memory.usedJSHeapSize / 1048576);
+
+async function prepareMissionPage(page) {
+  await page.addInitScript(() => {
+    const url = new URL(location.href);
+    if (
+      ['mission', 'hub'].includes(url.searchParams.get('scene')) &&
+      !url.searchParams.has('seed')
+    ) {
+      url.searchParams.set('seed', 'bench');
+      history.replaceState(null, '', url);
+    }
+    document.addEventListener(
+      'webglcontextlost',
+      (event) => {
+        if (event.target === document.querySelector('#app > canvas'))
+          window.__benchContextLost = true;
+      },
+      true,
+    );
+  });
+}
+
+async function startMission(page, id, timeout = loadTimeoutMs) {
+  const started = await page.evaluate((id) => {
+    const now = performance.timeOrigin + performance.now();
+    const reply = window.__neoryder.command('mission start ' + id);
+    if (reply !== 'Start misji.') throw Error(reply);
+    return now;
+  }, id);
+  await page.waitForURL((url) => url.searchParams.get('mission') === id, {
+    timeout,
+  });
+  await page.waitForFunction(READY.playing, undefined, { timeout });
+  return started;
+}
+
+async function openMissionHub(page, base, def) {
+  if (def.requires?.length) {
+    await page.goto(`${base}?scene=run&debug=1&seed=bench`);
+    await page.waitForFunction(
+      () => window.__neoryder?.query('screen') === 'map',
+    );
+    for (const id of def.requires) {
+      const reply = await command(page, 'campaign complete ' + id);
+      if (reply !== 'Zapis kampanii zlecony.') throw Error(reply);
+      await page.waitForFunction(
+        () => window.__neoryder.query('savePending') === false,
+      );
+    }
+  }
+  const hub = new URL(base);
+  hub.search = 'scene=hub&debug=1&seed=bench';
+  if (def.contract) hub.searchParams.set('campaign', def.contract.after);
+  await page.goto(hub.href);
+  await waitReady(page, { ready: 'sceneId', expectScene: 'hub' });
+  if (def.contract) {
+    await command(page, 'hub talk ' + def.contract.contact);
+    await page.waitForFunction(
+      (id) =>
+        window.__neoryder.query('meta')?.sideMissions?.accepted.includes(id),
+      def.name,
+    );
+  }
+}
+
+async function measureRoute(page, stops) {
+  const views = [];
+  const deltas = [];
+  for (const { id, label, point, cameraPoint = point } of stops) {
+    const tp = await command(
+      page,
+      `tp ${cameraPoint.x} ${cameraPoint.z} 0 0 ${cameraPoint.y}`,
+    );
+    if (!tp.startsWith('Gracz:')) throw Error(tp);
+    for (const yaw of [0, 90, 180, 270]) {
+      const look = await command(page, `look ${yaw} 0`);
+      if (!look.startsWith('Kamera:')) throw Error(look);
+      await page.waitForTimeout(1000);
+      let timeout;
+      try {
+        const raw = await Promise.race([
+          measureInPage(page, 750, null),
+          new Promise((_, reject) => {
+            timeout = setTimeout(
+              () => reject(Error('Brak klatek rAF: ' + id)),
+              loadTimeoutMs,
+            );
+          }),
+        ]);
+        const screen = await page.evaluate(() =>
+          window.__benchContextLost
+            ? 'webglcontextlost'
+            : window.__neoryder.query('screen'),
+        );
+        if (screen !== 'playing') throw Error(`${id} (${yaw}°): ${screen}`);
+        const pipeline = raw.stages.pipeline;
+        if (!pipeline || !raw.renderInfo || !raw.deltas.length)
+          throw Error('Brak próbek: ' + id);
+        views.push({
+          id,
+          label,
+          point,
+          cameraPoint,
+          yaw,
+          pipeline,
+          calls: raw.renderInfo.maxCalls,
+          triangles: raw.renderInfo.maxTriangles,
+          deltas: raw.deltas,
+        });
+        deltas.push(...raw.deltas);
+      } finally {
+        clearTimeout(timeout);
+      }
+    }
+  }
+  const gpuViews = views.filter((view) => view.pipeline.gpuMs !== null);
+  const metric = gpuViews.length ? 'gpuMs' : 'cpuMs';
+  const worstView = (gpuViews.length ? gpuViews : views).reduce((a, b) =>
+    a.pipeline[metric] >= b.pipeline[metric] ? a : b,
+  );
+  return {
+    views,
+    worstView: { ...worstView, deltas: undefined, metric },
+    stats: frameStats(deltas),
+    ...(await graphicsInfo(page)),
+    maxCalls: Math.max(...views.map((v) => v.calls)),
+    maxTriangles: Math.max(...views.map((v) => v.triangles)),
+  };
+}
+
 async function runTransition(browser, base, def) {
+  if (def.error) throw Error(def.error);
+  const id = def.name ?? 'm01-maszty';
   const { context, page, issues } = await openPage(
     browser,
     base,
@@ -480,29 +669,35 @@ async function runTransition(browser, base, def) {
     true,
   );
   try {
-    await page.goto(`${base}?scene=hub&debug=1&seed=bench`);
-    await waitReady(page, { ready: 'sceneId', expectScene: 'hub' });
+    if (def.route) await prepareMissionPage(page);
+    await openMissionHub(page, base, def);
     await page.waitForTimeout(WARMUP_MS);
-    const t0 = Date.now();
-    await page.evaluate(() =>
-      window.__neoryder.command('mission start m01-maszty'),
+    const t0 = await startMission(
+      page,
+      id,
+      def.route ? loadTimeoutMs : 150_000,
     );
-    await (async () => {
-      const deadline = Date.now() + 150_000;
-      while (Date.now() < deadline) {
-        const v = await page
-          .evaluate(() => window.__bp?.readyAt ?? null)
-          .catch(() => null);
-        if (v !== null) return v;
-        await sleep(100);
+    if (def.route) {
+      const reply = await command(page, 'god');
+      if (!reply.includes('włączona')) throw Error(reply);
+      if (['z03-karta-tymona', 'z05-bez-numeru'].includes(id)) {
+        const result = await command(page, 'mission nofail on');
+        if (result !== 'OK') throw Error(result);
       }
-      throw new Error('Przejście: scena misji nie osiągnęła stanu playing.');
-    })();
-    await page.waitForTimeout(5000);
+    }
+    const heapBeforeMB = def.route ? await heapMB(page) : null;
+    await page.waitForFunction(
+      (ms) =>
+        window.__bp.readyAt !== null &&
+        window.__bp.last >= window.__bp.readyAt + ms,
+      def.route ? FIRST_MS : 5000,
+      { timeout: loadTimeoutMs },
+    );
     const probe = await page.evaluate(() => ({
       origin: performance.timeOrigin,
       frames: window.__bp.frames,
       readyAt: window.__bp.readyAt,
+      first: window.__bp.first,
     }));
     const loading = probe.frames
       .filter(([t]) => t <= probe.readyAt)
@@ -510,10 +705,10 @@ async function runTransition(browser, base, def) {
     const after = probe.frames
       .filter(([t]) => t > probe.readyAt)
       .map(([, d]) => d);
-    const firstFrameMs = probe.origin + (probe.frames[0]?.[0] ?? 0) - t0;
+    const firstFrameMs = probe.origin + probe.first - t0;
     return {
       transition: {
-        route: 'hub -> mission m01-maszty (przeładowanie strony)',
+        route: `hub -> mission ${id} (przeładowanie strony)`,
         timeToFirstFrameMs: firstFrameMs,
         timeToPlayingMs: probe.origin + probe.readyAt - t0,
         longestFramesWhileLoadingMs: [...loading]
@@ -523,11 +718,83 @@ async function runTransition(browser, base, def) {
       },
       first3s: firstSecondsStats(probe),
       stats: frameStats(after),
+      ...(def.route
+        ? {
+            ...(await measureRoute(page, def.route)),
+            ...(['z03-karta-tymona', 'z05-bez-numeru'].includes(id) && {
+              routeEnd: await page.evaluate(() => {
+                const { state, raisedAlarms, escort } =
+                  window.__neoryder.query('mission');
+                return { state, raisedAlarms, escortHp: escort?.hp };
+              }),
+            }),
+            heapBeforeMB,
+            heapAfterMB: await heapMB(page),
+          }
+        : {}),
       issues,
     };
   } catch (e) {
     e.issues = issues;
     throw e;
+  } finally {
+    await context.close();
+  }
+}
+
+async function runMemory(browser, base) {
+  const { context, page, issues } = await openPage(
+    browser,
+    base,
+    {},
+    values.quality,
+    false,
+  );
+  const cycles = [];
+  const result = {
+    mode: 'Przeładowanie strony w obie strony. Pomiar startu kryjówki po powrocie.',
+    cycles,
+    issues,
+  };
+  try {
+    await prepareMissionPage(page);
+    await page.goto(`${base}?scene=hub&debug=1&seed=bench`);
+    await waitReady(page, { ready: 'sceneId', expectScene: 'hub' });
+    for (let cycle = 1; cycle <= 4; cycle++) {
+      await startMission(page, 'm01-maszty');
+      await page.waitForTimeout(5000);
+      await page.keyboard.press('Escape');
+      const back = { name: 'Wróć do kryjówki', exact: true };
+      await page.locator('.pause-menu[open]').getByRole('button', back).click();
+      await page.locator('.ui-modal[open]').getByRole('button', back).click();
+      await waitReady(page, { ready: 'sceneId', expectScene: 'hub' });
+      await page.waitForFunction(
+        () => window.__neoryder.query('renderInfo')?.calls > 0,
+      );
+      await page.waitForTimeout(1000);
+      cycles.push(
+        await page.evaluate((cycle) => {
+          window.gc();
+          const { geometries, textures } =
+            window.__neoryder.query('renderInfo');
+          return {
+            cycle,
+            heapBytes: performance.memory.usedJSHeapSize,
+            geometries,
+            textures,
+          };
+        }, cycle),
+      );
+    }
+    result.growth = Object.fromEntries(
+      ['heapBytes', 'geometries', 'textures'].map((key) => [
+        key,
+        cycles[3][key] - cycles[0][key],
+      ]),
+    );
+    return { ...result, ...(await graphicsInfo(page)) };
+  } catch (error) {
+    return { ...result, error: error.message };
   } finally {
     await context.close();
   }
@@ -600,6 +867,7 @@ function launchArgs() {
     '--enable-precise-memory-info',
   ];
   if (values.gpu === 'low') args.push('--force_low_power_gpu');
+  if (wanted.includes('memory')) args.push('--js-flags=--expose-gc');
   if (values.uncapped)
     args.push('--disable-gpu-vsync', '--disable-frame-rate-limit');
   return args;
@@ -626,6 +894,8 @@ async function main() {
   );
   report_skipped = skippedRooms;
   const cases = buildCases(roomIds, conquest.arenas);
+  if (wanted.includes('missions'))
+    cases.missions = await missionRoutes(values.mission);
   const { child, base } = await startPreview();
   const report = {
     date: new Date().toISOString(),
@@ -637,6 +907,7 @@ async function main() {
       cpuThrottle: throttle,
       uncapped: values.uncapped,
       scenarios: wanted,
+      missions: cases.missions?.map((def) => def.name),
       viewport: '1920x1080@1',
     },
     idleChecks: [],
@@ -654,7 +925,14 @@ async function main() {
       console.log(
         `[run ${run}] obciążenie CPU przed pomiarem: ${idle.cpuLoadPct.toFixed(1)}%${idle.timedOut ? ' (PRZEKROCZONY limit czekania)' : ''}`,
       );
-      const browser = await chromium.launch({ args: launchArgs() });
+      let browser;
+      try {
+        browser = await chromium.launch({ args: launchArgs() });
+      } catch (error) {
+        report.launchError = String(error.message);
+        process.exitCode = 1;
+        break;
+      }
       const runResult = { run, results: [] };
       const record = (def, data) => {
         runResult.results.push({
@@ -666,6 +944,12 @@ async function main() {
         if (data.userAgent && !report.userAgent)
           report.userAgent = data.userAgent;
         const s = data.stats;
+        if (data.growth) {
+          console.log(
+            `  memory/${def.name}: 4 cykle, przyrost sterty ${f1(data.growth.heapBytes / 1048576)} MB, geometrie ${data.growth.geometries}, tekstury ${data.growth.textures}`,
+          );
+          return;
+        }
         console.log(
           `  ${def.scenario}/${def.name}: ${s ? `${f1(s.avgFps)} FPS, 1%low ${f1(s.low1Fps)}, p99 ${f1(s.p99Ms)} ms, >33ms: ${s.over33}` : 'BRAK DANYCH'}${data.error ? ` BŁĄD: ${data.error}` : ''}`,
         );
@@ -738,6 +1022,13 @@ async function main() {
                   WARMUP_MS,
                 ),
               );
+          } else if (name === 'missions') {
+            for (const def of cases.missions)
+              await safe(def, () => runTransition(browser, base, def));
+          } else if (name === 'memory') {
+            await safe({ scenario: name, name: 'm01-maszty' }, () =>
+              runMemory(browser, base),
+            );
           } else if (name === 'transition') {
             await safe({ scenario: 'transition', name: 'hub->mission' }, () =>
               runTransition(browser, base, {}),
@@ -763,7 +1054,9 @@ async function main() {
 function printTables(report) {
   const rows = [];
   const first = report.runs[0]?.results ?? [];
-  for (const r of first.filter((x) => x.scenario !== 'survey')) {
+  for (const r of first.filter(
+    (x) => x.scenario !== 'survey' && x.scenario !== 'memory',
+  )) {
     const others = report.runs
       .slice(1)
       .map((run) =>
@@ -800,7 +1093,7 @@ function printTables(report) {
       'różnica FPS %': diff === null ? '-' : f1(diff),
     });
   }
-  console.table(rows);
+  if (rows.length) console.table(rows);
   if (report.surveyRanking)
     console.table(
       report.surveyRanking.map((r) => ({
@@ -815,46 +1108,108 @@ function printTables(report) {
     );
 }
 
-const report = await main();
-report.skippedRooms = report_skipped;
-const software = /swiftshader|llvmpipe|software/i.test(
-  `${report.gpuInfo?.renderer ?? ''} ${report.gpuInfo?.vendor ?? ''}`,
-);
-report.softwareRenderer = software;
-const tag = [
-  `gpu-${values.gpu}`,
-  values.uncapped ? 'uncapped' : 'vsync',
-  throttle > 1 ? `cpu${throttle}x` : '',
-  values.quality,
-  values.tag,
-]
-  .filter(Boolean)
-  .join('-');
-const dir = join(ROOT, 'perf-report');
-await mkdir(dir, { recursive: true });
-const path = join(
-  dir,
-  `bench-${tag}-${report.date.replace(/[:.]/g, '-')}.json`,
-);
-await writeFile(path, JSON.stringify(report, null, 2) + '\n', 'utf8');
-printTables(report);
-console.log(
-  `GPU: ${report.gpuInfo?.renderer ?? '?'} (${report.gpuInfo?.vendor ?? '?'})`,
-);
-if (software)
-  console.error(
-    'UWAGA: renderer programowy (SwiftShader) — wynik nie jest pomiarem GPU!',
+if (values['profile-views']) {
+  const dir = await diagnose(values, {
+    missionRoutes,
+    startPreview,
+    openPage,
+    prepareMissionPage,
+    openMissionHub,
+    startMission,
+    command,
+    measureInPage,
+    graphicsInfo,
+    launch: () => chromium.launch({ args: launchArgs() }),
+  });
+  if (values.md && !values['compare-builds']) {
+    const { viewMarkdown } = await import('./viewMarkdown.mjs');
+    const report = await viewMarkdown(dir);
+    const startup = [];
+    for (const file of (await readdir(dir)).filter((name) =>
+      name.endsWith('-evidence.json'),
+    )) {
+      const { ms, programs, self } = JSON.parse(
+        await readFile(join(dir, file), 'utf8'),
+      );
+      startup.push(
+        `- ${file.replace('-evidence.json', '')}: ${ms.toFixed(1)} ms, programy ${programs.map((p) => p.programs).join(' → ')}. ${self
+          .slice(0, 3)
+          .map(([name, t]) => name + ' ' + t.toFixed(1) + ' ms')
+          .join(', ')}.`,
+      );
+    }
+    const path = join(
+      ROOT,
+      'perf-report',
+      `profile-views-${new Date().toISOString().replace(/[:.]/g, '-')}.md`,
+    );
+    await mkdir(join(ROOT, 'perf-report'), { recursive: true });
+    await writeFile(
+      path,
+      [
+        '# Profil widoków misji',
+        'Próbki i ślady: ' + dir,
+        startup.join('\n'),
+        report.markdown,
+      ]
+        .filter(Boolean)
+        .join('\n\n') + '\n',
+      'utf8',
+    );
+    console.log('Raport widoków:', path);
+  }
+  process.exitCode = 0;
+} else {
+  const report = await main();
+  if (report.launchError) console.error(report.launchError);
+  report.skippedRooms = report_skipped;
+  const software = /swiftshader|llvmpipe|software/i.test(
+    `${report.gpuInfo?.renderer ?? ''} ${report.gpuInfo?.vendor ?? ''}`,
   );
-console.log(`Raport: ${path}`);
-const issues = report.runs.flatMap((run) =>
-  run.results.flatMap((r) =>
-    [
-      ...(r.issues?.pageErrors ?? []).map(() => 'pageerror'),
-      ...(r.issues?.consoleErrors ?? []).map(() => 'error'),
-    ].map((k) => `${run.run}:${r.scenario}/${r.name}:${k}`),
-  ),
-);
-if (issues.length)
+  report.softwareRenderer = software;
+  const tag = [
+    `gpu-${values.gpu}`,
+    values.uncapped ? 'uncapped' : 'vsync',
+    throttle > 1 ? `cpu${throttle}x` : '',
+    values.quality,
+    values.tag,
+  ]
+    .filter(Boolean)
+    .join('-');
+  const dir = join(ROOT, 'perf-report');
+  await mkdir(dir, { recursive: true });
+  const path = join(
+    dir,
+    `bench-${tag}-${report.date.replace(/[:.]/g, '-')}.json`,
+  );
+  await writeFile(path, JSON.stringify(report, null, 2) + '\n', 'utf8');
+  if (values.md) {
+    const mdPath = join(
+      dir,
+      `missions-${tag}-${report.date.replace(/[:.]/g, '-')}.md`,
+    );
+    await writeFile(mdPath, missionMarkdown(report, BUDGET), 'utf8');
+    console.log(`Markdown: ${mdPath}`);
+  }
+  printTables(report);
   console.log(
-    `Błędy konsoli/strony w ${issues.length} miejscach (szczegóły w JSON).`,
+    `GPU: ${report.gpuInfo?.renderer ?? '?'} (${report.gpuInfo?.vendor ?? '?'})`,
   );
+  if (software)
+    console.error(
+      'UWAGA: renderer programowy (SwiftShader) — wynik nie jest pomiarem GPU!',
+    );
+  console.log(`Raport: ${path}`);
+  const issues = report.runs.flatMap((run) =>
+    run.results.flatMap((r) =>
+      [
+        ...(r.issues?.pageErrors ?? []).map(() => 'pageerror'),
+        ...(r.issues?.consoleErrors ?? []).map(() => 'error'),
+      ].map((k) => `${run.run}:${r.scenario}/${r.name}:${k}`),
+    ),
+  );
+  if (issues.length)
+    console.log(
+      `Błędy konsoli/strony w ${issues.length} miejscach (szczegóły w JSON).`,
+    );
+}

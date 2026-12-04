@@ -15,6 +15,7 @@ import type { PlayerWind } from '../player/playerController';
 import { HubNpcs } from './hubNpcs';
 import { NpcRuntime } from '../world/hubNpcs';
 import { createUrbanMaterial } from '../render/urbanMaterials';
+import { prepareMissionSurfaces } from '../render/missionSurfaces';
 import { IdaGlowView } from '../render/idaGlowView';
 import { BlackoutView } from '../render/blackoutView';
 import { Assaulter } from '../enemies/assaulter';
@@ -879,6 +880,7 @@ export class MissionScene implements Scene {
   private countdown?: MissionCountdown;
   private clockPanel?: HTMLOutputElement;
   private failureMessage?: string;
+  private debugNoFail = false;
   private failureDialog?: HTMLDialogElement;
   private timed = false;
   private raceRecord?: ReturnType<MetaManager['serialize']>['speedrun'][string];
@@ -1068,6 +1070,7 @@ export class MissionScene implements Scene {
       await this.finish();
       return;
     }
+    prepareMissionSurfaces(this.level.blocks);
     const combat: RoomCombatState = {
       hp: playerData.maxHealth,
       energy: playerData.maxEnergy,
@@ -1533,7 +1536,11 @@ export class MissionScene implements Scene {
             this.runtime.bonusStates[b.id] = 'failed';
         this.signal(`alarm:${groupId}`, this.scriptedAlarm === groupId);
         const failure = this.definition.contract?.failOnAlarm;
-        if (failure?.group === groupId && this.state === 'playing')
+        if (
+          !this.debugNoFail &&
+          failure?.group === groupId &&
+          this.state === 'playing'
+        )
           this.failPayload(failure.message);
       }),
       ctx.bus.on('enemy_killed', ({ id, killer }) => {
@@ -1573,6 +1580,15 @@ export class MissionScene implements Scene {
     this.updateGates();
     this.persist();
     this.signal('runStart');
+    if (this.radio) {
+      const position = this.room.playerSnapshot().position;
+      const sections = this.level.sections.filter((section) =>
+        insideLevelZone(position, section.zone),
+      );
+      this.radio.prepareOpening(
+        sections.map((section) => `enterSection:${section.id}`),
+      );
+    }
     await this.saving;
   }
 
@@ -1822,8 +1838,18 @@ export class MissionScene implements Scene {
 
   private initHints(): void {
     const { id, hints } = this.definition;
-    this.hints = new MissionHints(hints!, loadSettings().seenMissionHints[id]);
-    this.hintPanel = new MissionHintPanel();
+    const seen = loadSettings().seenMissionHints[id];
+    this.hints = new MissionHints(hints!, seen);
+    this.hintPanel = new MissionHintPanel(
+      hints?.find(
+        (hint) => hint.trigger === 'runStart' && !seen?.includes(hint.id),
+      ),
+    );
+    this.off.push(
+      this.ctx.bus.once('scene_loaded', () =>
+        this.hintPanel?.finishPreparation(),
+      ),
+    );
     const event = (name: HintEvent, actor?: EntityId) => {
       if (
         this.state === 'playing' &&
@@ -2473,7 +2499,7 @@ export class MissionScene implements Scene {
       this.room.clearFallenEnemies();
     this.room!.step(dt, input);
     if (this.timed && this.state !== 'playing') return;
-    if (this.escortRoom?.escortHealth.dead) {
+    if (!this.debugNoFail && this.escortRoom?.escortHealth.dead) {
       this.failureMessage = ESCORT_LOST;
       this.state = 'respawning';
       this.finishPending = false;
@@ -3039,6 +3065,16 @@ export class MissionScene implements Scene {
       this.updateHints(0);
       return 'OK';
     });
+    if (this.ctx.debug && this.definition.kind === 'side')
+      register(
+        'mission nofail',
+        'mission nofail on|off — alarm kontraktu i utrata eskorty',
+        ([mode]) => {
+          if (mode !== 'on' && mode !== 'off') return 'mission nofail on|off';
+          this.debugNoFail = mode === 'on';
+          return 'OK';
+        },
+      );
     register('mission start', 'mission start <id>', (args) => {
       const mission = missionDefinitions.get(args[0] ?? '');
       if (args.length !== 1 || !mission?.level)

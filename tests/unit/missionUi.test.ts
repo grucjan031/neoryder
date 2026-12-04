@@ -4,6 +4,7 @@ import { MetaManager } from '../../src/progression/meta';
 import { createStarterMetaState } from '../../src/progression/progressionSchema';
 import { createMissionsPanel } from '../../src/ui/hub/missionsPanel';
 import { MissionHud, MissionRadio } from '../../src/ui/missionUi';
+import { MissionHintPanel } from '../../src/ui/missionHints';
 import { splitDialogueText } from '../../src/ui/missionDialogue';
 import { MissionObjectives } from '../../src/world/missionObjectives';
 import { missionDefinitions } from '../../src/world/missions';
@@ -28,7 +29,17 @@ it('jedno otwarcie na wypowiedź, także po zmianie rozmiaru i podziale na stron
   );
   try {
     radio.signal('runStart');
+    const line = document.querySelector<HTMLElement>(
+      '.mission-radio .mission-dialogue__text',
+    )!;
+    const measure = vi.spyOn(line, 'getBoundingClientRect');
+    radio.prepareOpening();
+    expect(measure).toHaveBeenCalled();
+    expect(onLine).not.toHaveBeenCalled();
+    expect(radio.snapshot().active).toBeNull();
+    measure.mockClear();
     radio.step(0);
+    expect(measure).not.toHaveBeenCalled();
     window.dispatchEvent(new Event('resize'));
     for (let i = 0; i < 60; i++) radio.step(100);
     expect(onLine.mock.calls.map(([event]) => event)).toEqual([
@@ -39,6 +50,47 @@ it('jedno otwarcie na wypowiedź, także po zmianie rozmiaru i podziale na stron
     ]);
   } finally {
     radio.dispose();
+  }
+});
+
+it('M14 mierzy kwestię sekcji startowej przed wejściem gracza', () => {
+  const radio = new MissionRadio(missionDefinitions.get('m14-palacz')!);
+  try {
+    radio.prepareOpening(['enterSection:kanal']);
+    const line = document.querySelector<HTMLElement>(
+      '.mission-radio .mission-dialogue__text',
+    )!;
+    const measure = vi.spyOn(line, 'getBoundingClientRect');
+    radio.signal('enterSection:kanal');
+    radio.step(0);
+    expect(radio.snapshot().active).not.toBeNull();
+    expect(measure).not.toHaveBeenCalled();
+  } finally {
+    radio.dispose();
+  }
+});
+
+it('M01 buduje klawisze podpowiedzi przed jej wyświetleniem', () => {
+  const hint = missionDefinitions.get('m01-maszty')!.hints![0]!;
+  const splash = document.createElement('div');
+  splash.id = 'boot-splash';
+  document.body.append(splash);
+  const panel = new MissionHintPanel(hint);
+  try {
+    const root = document.querySelector<HTMLElement>('.mission-hint')!;
+    const key = root.querySelector('kbd');
+    expect(key).not.toBeNull();
+    expect(root.dataset.missionHint).toBeUndefined();
+    expect(root.inert).toBe(true);
+    panel.finishPreparation();
+    expect(root.style.visibility).toBe('');
+    expect(root.inert).toBe(false);
+    panel.show(hint);
+    expect(root.querySelector('kbd')).toBe(key);
+    expect(root.dataset.missionHint).toBe(hint.id);
+  } finally {
+    panel.dispose();
+    splash.remove();
   }
 });
 

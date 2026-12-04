@@ -186,3 +186,20 @@ export function surfaceTexture(name: SurfaceTexture): TextureEntry {
     : (fallback[name] ?? name);
   return assetTexture('surfaces', resolved);
 }
+
+/** Wyłącza próbki gotowych powierzchni komiksowych na czas ablacji debug. */
+export function debugDisableComicTextures(): () => void {
+  const active = [...entries].filter(([key, entry]) => {
+    const [folder, id] = key.split('/');
+    return (
+      folder === 'surfaces' &&
+      id &&
+      entry.ready.value &&
+      resolveTextureKey('surfaces', id).startsWith('komiks/')
+    );
+  });
+  for (const [, entry] of active) entry.ready.value = 0;
+  return () => {
+    for (const [, entry] of active) entry.ready.value = 1;
+  };
+}

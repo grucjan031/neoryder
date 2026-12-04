@@ -69,6 +69,29 @@ it('wyłączenie obrysu pomija cele pośrednie i nadal synchronizuje paletę', (
   pipeline.dispose();
 });
 
+it('zachowuje powierzchnię za zanikiem tuszu w głębi używanej przez mgłę', () => {
+  const { renderer, pipeline } = fixture();
+  const scene = new Scene();
+  const distant = new Mesh();
+  distant.position.z = -(tuning.render.inkFadeFarM + 50);
+  scene.add(distant);
+  let observed = false;
+  renderer.render.mockImplementation((drawn: Scene) => {
+    if (
+      drawn === scene &&
+      drawn.overrideMaterial instanceof MeshNormalMaterial
+    ) {
+      expect(distant.visible).toBe(true);
+      expect(distant.layers.isEnabled(0)).toBe(true);
+      observed = true;
+    }
+  });
+  pipeline.render(scene, new PerspectiveCamera(60, 1, 0.1, 1000));
+  expect(observed).toBe(true);
+  distant.geometry.dispose();
+  pipeline.dispose();
+});
+
 it('rysuje kolor, normalne z głębią i kompozycję; przywraca stan i skaluje cele przez DPR', () => {
   const { renderer, pipeline, clearColor } = fixture();
   tuning.render.bloom = 0;

@@ -23,6 +23,7 @@ export interface AudioSystemOptions {
   /** Głośność główna z ustawień gracza (Settings.masterVolume, 0..1). */
   masterVolume: () => number;
   sfxVolume?: () => number;
+  deferAmbienceUntilPrepared?: boolean;
   onCue?: (sound: string, point?: Vec3 | null, actor?: EntityId | null) => void;
   listener?: () => Listener | null;
   /** Kosmetyczny generator (warianty, pitch, szum) — nie wpływa na symulację. */
@@ -84,6 +85,7 @@ export class AudioSystem {
   private powerLevel = 1;
   private trainTuning: Tuning['hub'] | undefined;
   private disposed = false;
+  private awaitingAmbience: boolean;
   /** Ostatnio odtworzony dźwięk (debug, testy). */
   lastSound: string | null = null;
   /** Ostatnie odtworzone dźwięki, najnowszy na końcu (debug, testy). */
@@ -94,6 +96,7 @@ export class AudioSystem {
     private readonly def: SfxDefinition,
     private readonly opts: AudioSystemOptions,
   ) {
+    this.awaitingAmbience = !!opts.deferAmbienceUntilPrepared;
     this.rng = new Rng(opts.seed ?? 'audio');
     this.off.push(
       bus.on('entity_spawned', ({ id, kind }) => {
@@ -184,9 +187,31 @@ export class AudioSystem {
     this.trainTuning = hubTuning;
   }
 
+  async prepareAmbience(): Promise<void> {
+    const ctx = this.getContext();
+    if (ctx && this.ambienceSources) await this.ensureAmbience(ctx)?.prepare();
+    this.awaitingAmbience = false;
+  }
+
+  private ensureAmbience(ctx: AudioBackend): Ambience | null {
+    if (!this.master || !this.noise) return null;
+    if (!this.ambience) {
+      this.ambience = new Ambience(
+        ctx,
+        this.master,
+        this.noise,
+        this.opts.tuning.audio,
+        `${this.opts.seed ?? 'audio'}:ambience`,
+      );
+      this.ambience.setSources(this.ambienceSources);
+    }
+    return this.ambience;
+  }
+
   updateAmbience(paused = false): void {
     if (
       this.disposed ||
+      this.awaitingAmbience ||
       (!this.ambienceSources &&
         this.trainProgress === null &&
         !this.ambience &&
@@ -208,17 +233,7 @@ export class AudioSystem {
       );
     if (!this.ambienceSources && this.trainProgress === null && !this.ambience)
       return;
-    if (!this.ambience) {
-      this.ambience = new Ambience(
-        ctx,
-        this.master,
-        this.noise,
-        this.opts.tuning.audio,
-        `${this.opts.seed ?? 'audio'}:ambience`,
-      );
-      this.ambience.setSources(this.ambienceSources);
-    }
-    this.ambience.update(
+    this.ensureAmbience(ctx)?.update(
       this.opts.listener?.() ?? null,
       paused,
       this.trainProgress,

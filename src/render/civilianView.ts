@@ -44,6 +44,7 @@ export class CivilianView {
     private readonly tuning: Tuning,
   ) {
     const t = tuning.civilians;
+    this.root.name = 'civilian:' + this.def.id;
     this.root.add(this.body);
     const material = new MeshToonMaterial({ color: '#e3e1d9', gradientMap });
     this.materials.push(material);

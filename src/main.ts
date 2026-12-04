@@ -43,7 +43,11 @@ import { currentWeek, validWeek, weeklyChallenge } from './world/weekly';
 import { freeplayUnlocked } from './core/endlessSave';
 import { setDifficultyOverride } from './world/difficulty';
 import { applyQuality } from './render/quality';
-import { setRenderWarmUp, warmUpRender } from './render/renderWarmUp';
+import {
+  finishWarmUpFrame,
+  setRenderWarmUp,
+  warmUpRender,
+} from './render/renderWarmUp';
 import {
   LITE_MAX_STEPS_PER_FRAME,
   LITE_PIXEL_RATIO,
@@ -202,10 +206,12 @@ async function main(): Promise<void> {
     createScene,
     { PerspectiveCamera, Scene: ThreeScene, WebGLRenderer },
     { createRenderPipeline },
+    probeModule,
   ] = await Promise.all([
     loadScene(),
     import('three'),
     import('./render/outline'),
+    debug ? import('./render/viewProbe') : undefined,
   ]);
   bootSplash?.setProgress(0.35);
   const seed =
@@ -281,7 +287,8 @@ async function main(): Promise<void> {
     () => camera.position,
   );
   pipeline.bindEvents(bus);
-  const stats = debug ? new StatsPanel() : undefined;
+  const stats =
+    debug && params.get('stats') !== '0' ? new StatsPanel() : undefined;
   const loop = new GameLoop(
     {
       beforeFrame: (frameDt) => {
@@ -369,6 +376,7 @@ async function main(): Promise<void> {
     tuning,
     masterVolume: () => settings.masterVolume,
     sfxVolume: () => settings.sfxVolume,
+    deferAmbienceUntilPrepared: scene.id === 'mission' || scene.id === 'hub',
     onCue: (sound, point, actor) => soundCaptions.show(sound, point, actor),
     listener: () => ({ position: camera.position, yaw: camera.rotation.y }),
   });
@@ -440,23 +448,41 @@ async function main(): Promise<void> {
   resize();
   // Tryb lite (testy na rendererze programowym) nie rozgrzewa: nakładka i tak nie ma obrazu.
   if (!getLiteFx())
-    setRenderWarmUp((cancelled) => pipeline.warmUp(three, camera, cancelled));
+    setRenderWarmUp(async (cancelled) => {
+      await pipeline.warmUp(three, camera, cancelled);
+      if (scene.id === 'mission' && !cancelled()) {
+        // Po pierwszym rysowaniu kolejne zdekodowane mapy trafią do widoku startowego.
+        await new Promise<void>((resolve) =>
+          requestAnimationFrame(() => resolve()),
+        );
+        if (cancelled()) return;
+        pipeline.render(three, camera, 0);
+        await finishWarmUpFrame(
+          renderer.getContext() as WebGL2RenderingContext,
+          cancelled,
+        );
+      }
+    });
   const stopLoadingPoll = pollPadFrames((dt) => input.update(dt, false));
   bootSplash?.setProgress(0.55);
+  let preparedAudio: Promise<void> | undefined;
   try {
     await scene.init(ctx, three);
+    if (scene.id === 'mission') {
+      scene.render(1, 0);
+      preparedAudio = audio.prepareAmbience();
+    }
     bootSplash?.setProgress(0.8);
     window.addEventListener('resize', resize);
-    // Ekran startowy zasłania obraz do `scene_loaded`.
-    try {
-      await warmUpRender();
-    } catch (error) {
-      console.warn('Rozgrzewka renderu nie powiodła się.', error);
-    }
-    bootSplash?.setProgress(0.95);
   } finally {
     stopLoadingPoll();
   }
+  const warmed = Promise.all([
+    warmUpRender().catch((error: unknown) =>
+      console.warn('Rozgrzewka renderu nie powiodła się.', error),
+    ),
+    preparedAudio,
+  ]);
   const hint = document.createElement('p');
   hint.className = 'hint';
   const keyboardHint = debug
@@ -710,33 +736,41 @@ async function main(): Promise<void> {
     );
   }
   const disposeConsole = debug ? createDebugConsole(command) : undefined;
+  document.body.getBoundingClientRect();
+  await warmed;
+  if (preparedAudio)
+    audio.updateAmbience(loop.paused || scene.query?.('screen') !== 'playing');
+  bootSplash?.setProgress(0.95);
   if (debug) {
+    const viewProbe = probeModule?.createViewProbe(three, camera, renderer);
     window.__neoryder = Object.freeze({
       tick: () => loop.tick,
       sceneId: () => scene.id,
       query: (name: string) =>
-        name === 'replay'
-          ? replay.status()
-          : name === 'weekly'
-            ? (scene.query?.('weekly') ?? weeklyChallenge(currentWeek(debug)))
-            : name === 'cores'
-              ? cores.selection
-              : name === 'frameProfile'
-                ? profiler?.averages
-                : name === 'renderInfo'
-                  ? renderInfo?.snapshot
-                  : name === 'audioState'
-                    ? audio.state
-                    : name === 'lastSound'
-                      ? audio.lastSound
-                      : name === 'music'
-                        ? {
-                            state: director?.state,
-                            playing: music?.playing ?? null,
-                          }
-                        : name === 'recentSounds'
-                          ? [...audio.recentSounds]
-                          : scene.query?.(name),
+        name === 'viewProbe'
+          ? viewProbe
+          : name === 'replay'
+            ? replay.status()
+            : name === 'weekly'
+              ? (scene.query?.('weekly') ?? weeklyChallenge(currentWeek(debug)))
+              : name === 'cores'
+                ? cores.selection
+                : name === 'frameProfile'
+                  ? profiler?.averages
+                  : name === 'renderInfo'
+                    ? renderInfo?.snapshot
+                    : name === 'audioState'
+                      ? audio.state
+                      : name === 'lastSound'
+                        ? audio.lastSound
+                        : name === 'music'
+                          ? {
+                              state: director?.state,
+                              playing: music?.playing ?? null,
+                            }
+                          : name === 'recentSounds'
+                            ? [...audio.recentSounds]
+                            : scene.query?.(name),
       command,
     });
   }
