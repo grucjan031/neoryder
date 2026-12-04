@@ -3,7 +3,11 @@ import { describe, expect, it } from 'vitest';
 import yard from './fixtures/legacyYard.json';
 import pillars from '../../src/data/rooms/combatPillars.json';
 import { loadRoom, roomSchema } from '../../src/world/roomSchema';
-import { loadRoomDefinitions, roomDefinitions } from '../../src/world/rooms';
+import {
+  loadLazyRoomDefinitions,
+  loadRoomDefinitions,
+  roomDefinitions,
+} from '../../src/world/rooms';
 import { generateSectorMap } from '../../src/world/sectorMap';
 import { kuroganeSector } from '../../src/world/sectors';
 
@@ -17,6 +21,21 @@ const roomFiles = Object.keys(
 );
 
 describe('pokoje F3: format, loader i układ', () => {
+  it('wymusza walidację wszystkich pokoi (leniwy rejestr nie ukrywa błędów danych)', () => {
+    const rooms = [...roomDefinitions.values()];
+    expect(rooms).toHaveLength(roomDefinitions.size);
+    for (const room of rooms) expect(roomDefinitions.get(room.id)).toBe(room);
+  });
+
+  it('leniwy loader waliduje pokój dopiero przy dostępie i zapamiętuje wynik', () => {
+    const lazy = loadLazyRoomDefinitions([yard, { ...pillars, doors: [] }]);
+    expect(lazy.size).toBe(2);
+    expect(lazy.has(pillars.id)).toBe(true);
+    expect(lazy.get(yard.id)).toBe(lazy.get(yard.id));
+    expect(() => lazy.get(pillars.id)).toThrow();
+    expect(() => loadLazyRoomDefinitions([yard, yard])).toThrow('Powtórzone');
+  });
+
   it('ładuje wszystkie pliki JSON z katalogu i zachowuje dane układu', () => {
     expect([...roomDefinitions.keys()].sort()).toEqual([...roomFiles].sort());
     expect(roomDefinitions.size).toBeGreaterThanOrEqual(2);

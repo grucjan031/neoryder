@@ -53,6 +53,13 @@ zawierają polski komunikat oraz ścieżkę pola (np. `spawnPoints.0`).
 `src/data/rooms/*.json`. Powtórzone id pokoju powoduje błąd zamiast nadpisania.
 Dodanie pokoju wymaga wyłącznie nowego pliku JSON.
 
+`roomDefinitions` jest leniwym `ReadonlyMap`: surowe JSON-y wczytuje eager
+`import.meta.glob`, ale schemat zod pokoju jest uruchamiany dopiero przy
+pierwszym `get`/`values`/`entries` danego pokoju i wynik jest cache'owany
+(`keys`, `has`, `size` nie parsują; powtórzone id wykrywane przy tworzeniu).
+`loadRoomDefinitions` pozostaje eager (testy). Test `rooms.test.ts` wymusza
+parsowanie wszystkich pokoi, więc zepsuty JSON nadal oblewa `npm test`.
+
 ## Format i granice
 
 Pokoje i arena przyjmują pola oprawy z `dressingSchema.ts`: `theme`, `signs`,
