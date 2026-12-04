@@ -2980,3 +2980,35 @@ Definicja z `kind: side` wskazuje mapę przez `level`. Scena pobiera jej wariant
 ## Lokalizacja R26
 
 Import domyślny JSON z `src/data` zwraca dane w języku wybranym przy starcie. `src/core/i18n.ts` udostępnia `localize(source, overlay, path)`, `format(template, vars)` i `plural(n, forms)`. Ustawienie `neoryder:lang` jest niezależne od zapisu gry. Parametr `?lang=pl|en` ma pierwszeństwo.
+# Żywe zbiorniki oceanarium — run13
+
+Komenda debug `aquarium time <sekundy|live>` ustawia deterministyczny czas
+ujęcia albo przywraca animację według zegara prezentacji sceny.
+
+Opcjonalne `RoomDefinition.aquariums: AquariumDefinition[]` opisuje wyłącznie
+kosmetykę. Definicja: unikalne `id`, całkowity `seed`, `position` (środek wody),
+`size` (dodatnie wymiary AABB), `waterColor`, `sandColor`, `habitatCount`,
+`bubbleCount`, `shafts` oraz `shoals`. Kolory: granat, stalowy błękit, morska
+zieleń, fiolet, bursztyn i ciepła biel; bez czerwieni, cyanu i magenty.
+`substrate: false` pomija piasek i siedlisko w zbiorniku nad szklanym stropem.
+
+Opcjonalne `floorCausticsY` określa wysokość posadzki pod zbiornikiem, na którą
+rzucany jest animowany wzór światła. Dekoracja zajmuje rzut poziomy zbiornika.
+
+Ławica: `species` (`shark | ray | school | jelly | turtle | reef | wrasse | angelfish | butterfly`), `count`,
+`scale` (promień obwiedni modelu w metrach), `speed` (rad/s), `color`,
+`center` (lokalny środek toru względem środka wody), `range` (półosie toru),
+`schoolSpread` (rozrzut fazy 0…1), `tailBeatHz`, `tailAmplitude`.
+Schemat odrzuca tor, którego `abs(center) + range + scale` wychodzi poza
+połowę wymiaru zbiornika. Limit: 8 zbiorników, 12 ławic/zbiornik,
+512 osobników/ławicę, 2048 osobników/zbiornik; parametry liczbowe w JSON.
+
+`aquariumPose(tank, shoal, index, timeS)` w `render/aquariumMotion.ts` jest
+czystą funkcją pozycji i kierunku. Nie używa zegara globalnego, DOM, Three.js
+ani strumienia `Rng` runu. Ziarno zbiornika i czas wyznaczają także deformacje.
+`AquariumView(parent, definitions)` tworzy instancje modeli proceduralnych,
+siedlisko, bąbelki i snopy światła. `render(timeS)` przyjmuje czas prezentacji
+sceny w sekundach; `dispose()` usuwa siatki, geometrie i materiały. RoomScene
+wywołuje widok tylko z renderu; `loadModels=false` pomija go jak dekoracje.
+Zbiorniki nie tworzą colliderów, encji, zdarzeń ani stanu zapisu. Szyby są
+zwykłymi blokami `glass_clear`, osłony i podłogi należą do układu pokoju.

@@ -4,6 +4,7 @@ import {
   type ElevatorDefinition,
 } from './elevatorSchema';
 import { z } from 'zod';
+import { aquariumsSchema } from './aquariumSchema';
 import { length, scale, sub } from '../core/math';
 import { tuning } from '../core/tuning';
 import { blockMaterialSchema, dressingFields } from './dressingSchema';
@@ -215,6 +216,7 @@ export const roomSchema = z
     type: z.enum(NODE_TYPES),
     playerSpawn: vec3Schema,
     panoramaDropM: nonnegative.optional(),
+    aquariums: aquariumsSchema.optional(),
     arena: arenaSchema.optional(),
     blocks: z.array(roomBlockSchema),
     civilians: z

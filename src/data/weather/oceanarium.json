@@ -1,0 +1,50 @@
+{
+  "id": "oceanarium",
+  "title": "Oceanarium Nereida — wnętrze po godzinach",
+  "precipitation": {
+    "kind": "rain",
+    "density": 0,
+    "speed": 1,
+    "color": "#658cac",
+    "opacity": 0,
+    "exposureS": 0.025,
+    "widthM": 0.013
+  },
+  "wind": {
+    "direction": { "x": 1, "z": 0 },
+    "strength": 0,
+    "gustStrength": 0,
+    "gustPeriodS": 7
+  },
+  "fog": {
+    "color": "#10233c",
+    "density": 0,
+    "heightM": 20,
+    "strength": 0,
+    "nearM": 75,
+    "farM": 200
+  },
+  "surface": { "gloss": 0, "reflections": 0.36, "puddles": 0 },
+  "lighting": {
+    "hemiIntensity": 2.9,
+    "keyIntensity": 1.35,
+    "panoramaEnabled": false
+  },
+  "sky": { "horizonColor": "#10233c" },
+  "lightning": {
+    "enabled": false,
+    "minIntervalS": 25,
+    "maxIntervalS": 55,
+    "brightness": 0,
+    "color": "#fff1d6",
+    "decayS": 0.18
+  },
+  "dust": {
+    "density": 0,
+    "sizeM": 0.08,
+    "opacity": 0,
+    "color": "#a8bdd0",
+    "lifeS": 10
+  },
+  "ambience": [{ "kind": "generator", "gain": 0.05, "radiusM": 90 }]
+}

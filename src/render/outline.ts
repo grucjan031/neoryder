@@ -1006,7 +1006,10 @@ export class StylePipeline {
         renderer.setClearColor(0x000000, 0);
         renderer.setRenderTarget(this.normalTarget);
         restoreHidden = hideNoOutline(scene);
-        if (uniforms.reflectionStrength.value > 0) {
+        if (
+          uniforms.reflectionStrength.value > 0 ||
+          scene.getObjectByName('living-aquariums')
+        ) {
           this.wetNormals ??= new WetNormals();
           this.wetNormals.render(
             renderer,

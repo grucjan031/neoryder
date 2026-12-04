@@ -1,0 +1,122 @@
+{
+  "hol-wejscie": {
+    "timeS": 12,
+    "fov": 90,
+    "renderInfo": {
+      "calls": 361,
+      "triangles": 4136524,
+      "geometries": 195,
+      "textures": 47
+    }
+  },
+  "rekin": {
+    "timeS": 12,
+    "fov": 60,
+    "renderInfo": {
+      "calls": 208,
+      "triangles": 2055534,
+      "geometries": 195,
+      "textures": 47
+    }
+  },
+  "meduzy": {
+    "timeS": 12,
+    "fov": 60,
+    "renderInfo": {
+      "calls": 234,
+      "triangles": 2454408,
+      "geometries": 195,
+      "textures": 47
+    }
+  },
+  "plaszczka": {
+    "timeS": 12,
+    "fov": 60,
+    "renderInfo": {
+      "calls": 180,
+      "triangles": 1125922,
+      "geometries": 195,
+      "textures": 47
+    }
+  },
+  "lawica": {
+    "timeS": 12,
+    "fov": 60,
+    "renderInfo": {
+      "calls": 208,
+      "triangles": 2062920,
+      "geometries": 195,
+      "textures": 47
+    }
+  },
+  "zolw": {
+    "timeS": 12,
+    "fov": 60,
+    "renderInfo": {
+      "calls": 184,
+      "triangles": 1125950,
+      "geometries": 195,
+      "textures": 47
+    }
+  },
+  "korytarz": {
+    "timeS": 12,
+    "fov": 90,
+    "renderInfo": {
+      "calls": 249,
+      "triangles": 2354636,
+      "geometries": 195,
+      "textures": 47
+    }
+  },
+  "drzwi": {
+    "timeS": 12,
+    "fov": 90,
+    "renderInfo": {
+      "calls": 188,
+      "triangles": 394106,
+      "geometries": 195,
+      "textures": 47
+    }
+  },
+  "hol-tunel": {
+    "timeS": 12,
+    "fov": 90,
+    "renderInfo": {
+      "calls": 329,
+      "triangles": 3758918,
+      "geometries": 195,
+      "textures": 47
+    }
+  },
+  "eg-wycieczka": {
+    "timeS": 12,
+    "fov": 90,
+    "renderInfo": {
+      "calls": 195,
+      "triangles": 769770,
+      "geometries": 195,
+      "textures": 47
+    }
+  },
+  "eg-darczynca": {
+    "timeS": 12,
+    "fov": 90,
+    "renderInfo": {
+      "calls": 195,
+      "triangles": 1126458,
+      "geometries": 195,
+      "textures": 47
+    }
+  },
+  "eg-rekin19": {
+    "timeS": 12,
+    "fov": 90,
+    "renderInfo": {
+      "calls": 213,
+      "triangles": 2063056,
+      "geometries": 195,
+      "textures": 47
+    }
+  }
+}
