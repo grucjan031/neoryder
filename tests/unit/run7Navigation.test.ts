@@ -137,12 +137,18 @@ it('run7: winda piwniczna ma podparte progi i trasy w obie strony, schody pozost
   }
 });
 
-it('run7: wszystkie 20 spawnów i wyjście są osiągalne po schodach', () => {
+it('run7: wszystkie 20 spawnów i oba progi są osiągalne po schodach', () => {
   expect(room.spawnPoints).toHaveLength(20);
   for (const p of room.spawnPoints)
     reach(room.playerSpawn, { ...p, y: p.y ?? 0 });
-  const exit = room.doors.find((d) => d.role === 'exit')!;
-  reach(room.playerSpawn, { ...exit.position, y: -4.8 });
+  for (const door of room.doors) {
+    const { x, y, z } = door.position;
+    reach(room.playerSpawn, {
+      x,
+      y: y - door.size.y / 2,
+      z: z - door.size.z / 2 - tuning.player.capsuleRadius,
+    });
+  }
 });
 
 it('run7: kapsuła mieści się na starcie i we wszystkich 20 punktach spawnu', () => {
@@ -330,6 +336,31 @@ const occluders = [
       };
     }),
 ];
+
+it('run7: z holu i progu wejściowego nie widać punktów spawnu', () => {
+  const entry = room.doors.find((door) => door.role === 'entry')!;
+  const approach = {
+    x: entry.position.x,
+    y: entry.position.y - entry.size.y / 2,
+    z: entry.position.z - entry.size.z / 2 - tuning.player.capsuleRadius,
+  };
+  for (const start of [room.playerSpawn, approach]) {
+    const eye = new Vector3(start.x, start.y + 1.65, start.z);
+    for (const p of room.spawnPoints) {
+      const target = new Vector3(p.x, (p.y ?? room.playerSpawn.y) + 1.3, p.z);
+      const delta = target.sub(eye);
+      const distance = delta.length();
+      const ray = new Ray(eye, delta.normalize());
+      expect(
+        occluders.some(({ box }) => {
+          const hit = ray.intersectBox(box, new Vector3());
+          return hit !== null && eye.distanceTo(hit) < distance - 0.01;
+        }),
+        JSON.stringify({ start, spawn: p }),
+      ).toBe(true);
+    }
+  }
+});
 
 it.each([
   { id: 'Salon', eye: [-2, 1.65, -15.5], end: [-2, 1.65, -22] },

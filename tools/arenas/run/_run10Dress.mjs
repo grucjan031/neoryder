@@ -1,6 +1,6 @@
 // Mapa run10 „Skład 7”: oprawa — ogniska, rozbite lampy, snopy światła, graffiti, decale, zrzuty kontrolne.
 // Plik z prefiksem `_` nie jest generatorem.
-import { box, vec, rng, HOLES, Z0, Z1, X0, X1 } from './_run10Kit.mjs';
+import { box, vec, rng, dims, HOLES, COLUMN_X, ROOF_Y, Z0, Z1, X0, X1 } from './_run10Kit.mjs';
 import { FIRES, put, mountFlatDecor } from './_run10Zones.mjs';
 
 const FIRE_COLORS = ['#ff9a3c', '#ffa63f', '#ffb347', '#ff9f3a'];
@@ -88,14 +88,23 @@ export function lamps(c) {
   slots.forEach(([x, z], i) => {
     if (i % 7 === 5) return; // przerwy: lampy zerwane i wyniesione
     const yaw = rnd() < 0.5 ? 0 : PI / 2;
-    if (dangling.has(i)) {
-      k.deco('ab_ceiling_lamp_dangling', x, 10.91, z, yaw + rnd() * 0.5);
-      if (hung++ % 4 === 1) k.fx('sparks', x + 0.15, 6.7, z, 0.1);
-    } else k.deco('ab_ceiling_lamp_broken', x, 10.49, z, yaw);
+    const hanging = dangling.has(i);
+    const model = hanging ? 'ab_ceiling_lamp_dangling' : 'ab_ceiling_lamp_broken';
+    const angle = hanging ? yaw + rnd() * 0.5 : yaw;
+    const d = dims(model);
+    const centerX = d.cx * Math.cos(angle) + d.cz * Math.sin(angle);
+    const halfX = (d.w * Math.abs(Math.cos(angle)) + d.d * Math.abs(Math.sin(angle))) / 2;
+    const clearance = 0.75 + halfX + 0.02; // głowica słupa i 2 cm luzu
+    const column = COLUMN_X.find((cx) => Math.abs(cx - x - centerX) < clearance);
+    const lampX = column === undefined ? x : column + (x < column ? -clearance : clearance) - centerX;
+    if (hanging) {
+      k.deco(model, lampX, 10.91, z, angle);
+      if (hung++ % 4 === 1) k.fx('sparks', lampX + 0.15, 6.7, z, 0.1);
+    } else k.deco(model, lampX, 10.91 - d.h, z, angle);
     // Szkło pod lampą na posadzce, co trzecia.
     if (n % 3 === 0 && glass < 12) {
       glass++;
-      k.decal('ab_glass_shards', x, 0.011, z, 2.6, 2.6, rnd() * 6.28, 'floor', 0.9);
+      k.decal('ab_glass_shards', lampX, 0.011, z, 2.6, 2.6, rnd() * 6.28, 'floor', 0.9);
     }
     n++;
   });
@@ -107,8 +116,8 @@ export function shafts(c) {
   for (const [i, h] of HOLES.entries()) {
     k.setPieces.push({
       kind: 'lightShaft',
-      position: vec(h.x, 12.8, h.z),
-      size: vec(h.s - 0.2, 12.7, h.s - 0.2),
+      position: vec(h.x, ROOF_Y, h.z),
+      size: vec(h.s - 0.2, ROOF_Y, h.s - 0.2),
       color: '#3d7bff',
       intensity: 1.0,
     });
@@ -291,9 +300,15 @@ export function exitSign(c) {
     opacity: 1,
   });
   box(k, 14, 5.3, z, 1.2, 0.04, 0.05, 'neon_green');
-  // Strzałka w prawo przy szyldzie: jedyny wpis `signs`, prowadzi do bramy wyjścia (x = 14).
-  k.neon('arrow', 12.3, 5.75, Z0 + 0.32, 0.8, 0.4, 0, '#6dff4a', { pattern: 'fail', periodS: 7 });
-  k.arena.light(vec(14, 5.9, Z0 + 1.9), '#6dff4a', 12, 8, {
+  // Strzałka mieści się na osobnej płycie przykręconej do nadproża.
+  box(k, 12.3, 5.75, z, 0.92, 0.52, 0.08, 'machine');
+  k.neon('arrow', 12.3, 5.75, z + 0.046, 0.8, 0.4, 0, '#6dff4a', { pattern: 'fail', periodS: 7 });
+  // Oprawa wysunięta na wsporniku daje zielone światło bez wtapiania plamy w ścianę.
+  const lampZ = Z0 + 1.93;
+  box(k, 14, 6.09, (z + lampZ) / 2, 0.1, 0.1, lampZ - z, 'machine');
+  box(k, 14, 5.99, lampZ, 0.3, 0.13, 0.24, 'machine');
+  box(k, 14, 5.916, lampZ, 0.23, 0.016, 0.17, 'neon_green');
+  k.arena.light(vec(14, 5.9, lampZ), '#6dff4a', 12, 8, {
     groundGlow: false,
     floorY: 0,
     flicker: { pattern: 'fail' },
@@ -304,17 +319,35 @@ export function exitSign(c) {
 export function gates(c) {
   const { k } = c;
   const zs = Z1 - 0.3;
+  const guides = (x, y, z) => {
+    for (const dx of [-2.44, 2.44])
+      box(k, x + dx, y + 2.5, z, 0.12, 5, 0.23, 'metal', { visible: false });
+  };
   for (const [x, model] of [
     [-24, 'ab_shutter_door_closed'],
     [-12, 'ab_shutter_door_broken'],
     [12, 'ab_shutter_door_closed'],
     [24, 'ab_shutter_door_closed'],
-  ])
-    k.deco(model, x, 1.2, zs - (x === -12 ? 0.15 : 0.2), PI);
+  ]) {
+    const d = dims(model);
+    const curtainZ = zs + d.cz - d.d / 2;
+    k.deco(model, x, 1.2, curtainZ, PI);
+    // Prowadnice wystają przed ścianę. Środkowa wyrwa w wybitej rolecie pozostaje wolna.
+    guides(x, 1.2, curtainZ);
+    if (model.endsWith('_broken')) {
+      for (const side of [-1, 1])
+        box(k, x + side * 1.67, 2.425, curtainZ, 1.44, 2.45, 0.07, 'metal', { visible: false });
+      box(k, x, 4.785, curtainZ, 4.78, 2.27, 0.07, 'metal', { visible: false });
+    } else {
+      box(k, x, 3.56, curtainZ, 4.78, 4.72, 0.07, 'metal', { visible: false });
+    }
+  }
   for (const [x, edge, side] of [[0, Z1, -1], [14, Z0, 1]]) {
-    k.deco('ab_shutter_door_half', x, 0, edge + side * 0.52, side > 0 ? 0 : PI);
-    // Nadproże podniesionej rolety i zamknięty przedsionek za drzwiami rozgrywki.
-    spanGate(k, x, 2.38, 3.4, edge + side * 0.52, 0.12);
+    const z = edge + side * 0.52;
+    k.deco('ab_shutter_door_half', x, 0, z, side > 0 ? 0 : PI);
+    guides(x, 0, z);
+    box(k, x, 3.61, z, 4.78, 2.22, 0.071, 'metal', { visible: false });
+    // Zamknięty przedsionek za drzwiami rozgrywki.
     box(k, x, -0.5, edge - side * 0.9, 4.5, 1, 1.8, 'concrete_raw_cast', { walkable: true });
     for (const dx of [-2.125, 2.125])
       box(k, x + dx, 1.7, edge - side * 0.9, 0.25, 3.4, 1.8, 'corrugated');
@@ -428,15 +461,18 @@ export function weathering(c) {
   const spot = () => [+(-27 + rnd() * 54).toFixed(2), +(-39 + rnd() * 78).toFixed(2)];
   for (let i = 0; i < 26; i++) {
     const [x, z] = spot();
-    k.decal('crack_floor', x, 0.0125, z, 2.6 + rnd() * 1.6, 2.6 + rnd() * 1.6, rnd() * 6.28, 'floor', 0.9);
+    const size = 2.6 + (rnd() + rnd()) * 0.8;
+    k.decal('crack_floor', x, 0.0125, z, size, size, rnd() * 6.28, 'floor', 0.9);
   }
   for (let i = 0; i < 10; i++) {
     const [x, z] = spot();
-    k.decal('oil_stain', x, 0.0125, z, 1.8 + rnd() * 1.2, 1.8 + rnd() * 1.2, rnd() * 6.28, 'floor', 0.5);
+    const size = 1.8 + (rnd() + rnd()) * 0.6;
+    k.decal('oil_stain', x, 0.0125, z, size, size, rnd() * 6.28, 'floor', 0.5);
   }
   for (let i = 0; i < 16; i++) {
     const [x, z] = spot();
-    k.decal('ab_glass_shards', x, 0.0115, z, 1.6 + rnd() * 1.4, 1.6 + rnd() * 1.4, rnd() * 6.28, 'floor', 0.9);
+    const size = 1.6 + (rnd() + rnd()) * 0.7;
+    k.decal('ab_glass_shards', x, 0.0115, z, size, size, rnd() * 6.28, 'floor', 0.9);
   }
 }
 

@@ -200,13 +200,18 @@ export function mountFlatDecor(c) {
       .applyMatrix4(new Matrix4().makeRotationFromEuler(new Euler(b.rotation?.x, b.rotation?.y, b.rotation?.z)))
       .translate(new Vector3().copy(b.position)));
   const slabs = c.all.flatMap((b, i) => b.walkable && !b.rotation ? [solids[i]] : []);
-  const placed = [];
-  for (const {model, x, y, z, yaw} of c.flatDecor) {
+  const decorBounds = (model, x, y, z, yaw, scale = 1) => {
     const d = dims(model);
-    const bounds = new Box3(
-      new Vector3(d.cx - d.w / 2, d.y0, d.cz - d.d / 2),
-      new Vector3(d.cx + d.w / 2, d.y0 + d.h, d.cz + d.d / 2),
+    return new Box3(
+      new Vector3(d.cx - d.w / 2, d.y0, d.cz - d.d / 2).multiplyScalar(scale),
+      new Vector3(d.cx + d.w / 2, d.y0 + d.h, d.cz + d.d / 2).multiplyScalar(scale),
     ).applyMatrix4(new Matrix4().makeRotationY(yaw)).translate(new Vector3(x, y, z));
+  };
+  const placed = c.k.arena.toRoom().decor.map(({ model, position: { x, y, z }, yaw, scale }) =>
+    decorBounds(model, x, y, z, yaw, scale),
+  );
+  for (const {model, x, y, z, yaw} of c.flatDecor) {
+    const bounds = decorBounds(model, x, y, z, yaw);
     for (const [dx, dz] of [[0, 0], [1, 0], [0, 1], [-1, 0], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
       const candidate = bounds.clone().translate(new Vector3(dx, 0, dz));
       const supported = slabs.some(({ min, max }) => Math.abs(max.y - candidate.min.y) < 0.001 &&
@@ -254,7 +259,7 @@ export function shell(c) {
   for (const z of [...COLUMN_Z, -42 + 0.3, 42 - 0.3].filter((z) => Math.abs(z) < 40 || true))
     truss(k, z);
   // Ściany.
-  hallWall(k, 'x', Z0, 1, [[12, 16, 3.4]]); // północ: brama wyjścia
+  hallWall(k, 'x', Z0, 1, [[12, 16, 3.4]], { trimGaps: [[11.5, 16.5]] });
   hallWall(k, 'x', Z1, -1, [[-2, 2, 3.4]], {
     skipRibs: [-24, -12, 12, 24],
     trimGaps: [-24, -12, 0, 12, 24].map((x) => [x - 2.5, x + 2.5]),
@@ -368,12 +373,19 @@ export function h2(c) {
     D: [-23, -19, -15, -11, -7],
   };
   for (const [row, zs] of Object.entries(rows))
-    for (const z of zs) must(c, 'wh_pallet_rack', RACK_ROWS[row], z, { turn: 1 });
+    for (const z of zs) {
+      const x = row === 'D' && (z === -11 || z === -7) ? -2.72 : RACK_ROWS[row];
+      must(c, 'wh_pallet_rack', x, z, { turn: 1 });
+    }
   // Domino: dwa przewrócone regały w alei B–C; pierwszy z wejściem na 1,6 m.
   const top1 = must(c, 'ab_rack_tall_toppled', -15, -15);
   top1.walkable = true;
   // Wrapper bloków trzyma oryginał, więc znacznik `walkable` (to nie osłona) trzeba dopisać także tam.
   c.all.findLast((b) => b.model === 'ab_rack_tall_toppled' && b.position.x === -15 && b.position.z === -15).walkable = true;
+  // Blacha i poręcze wyznaczają ciąg od rampy do stanowiska na przewróconym regale.
+  deck(k, R(-16.3, -13.7, -17.48, -12.5), 1.62, 'corrugated', 0.06);
+  for (const x of [-16.3, -13.7]) railing(k, 'z', x, -17.48, -12.5, 1.62);
+  railing(k, 'x', -17.48, -16.3, -13.7, 1.62, { skipStart: true, skipEnd: true });
   // Regały, które runęły wzdłuż rzędu (dwa moduły = 8 m): leżą na posadzce jako osłony 1,6 m.
   for (const [x, z] of [
     [-23.4, -20.1],
@@ -400,7 +412,7 @@ export function h2(c) {
     });
   // Oparty regał w alei C–D: kolizje wzdłuż ram i półek z siatki GLB.
   const lean = dims('ab_rack_tall_leaning');
-  const lx = -6.4,
+  const lx = -6.34,
     lz = -9;
   c.p.reserve(R(lx - lean.w / 2, lx + lean.w / 2, lz - lean.d / 2, lz + lean.d / 2), 0);
   k.deco('ab_rack_tall_leaning', lx, 0, lz, 0);
@@ -419,9 +431,16 @@ export function h2(c) {
     [-2.12, 1.10, -0.99, 1.89],
     [-0.51, 3.40, 0.62, 4.19],
     [1.37, 6.08, 2.5, 6.87],
-  ])
+  ]) {
     for (const z of [-1.825, -0.915, 0, 1.155, 1.92])
       rackBeam(x0, y0, x1, y1, z, 0.1, 0.095);
+    // Trawersy wzdłuż Z zamykają krawędzie półek, pozostawiając wolny środek tunelu.
+    for (const [x, y] of [[x0 + 0.015, y0 + 0.015], [x1 + 0.015, y1 + 0.015]])
+      box(k, lx + x, y, lz, 0.15, 0.085, 4.8, 'metal', {
+        rotation: vec(0, 0, Math.atan2(y1 - y0, x1 - x0)),
+        visible: false,
+      });
+  }
   for (const z of [0.62, 0.85, 1.32, 1.55])
     rackBeam(-1.96, 1.29, -0.91, 2.02, z, 0.1, 0.18);
   // Rampa z blachy na przewrócony regał (y = 1,62).
@@ -589,6 +608,9 @@ export function h5(c) {
   ]);
   wallSpan('z', -20, -41.9, -34, [[-40.6, -37.4, 5.2, 6.5]]);
   span(k, -29.9, -19.9, 7.2, 7.45, -41.9, -33.9, 'corrugated', { ceiling: true });
+  // Wysoki fartuch blachy osłania nieużytkowy dach od strony tarasu.
+  span(k, -29.9, -19.9, 7.45, 9.0, -34.1, -33.9, 'corrugated', { ceiling: true });
+  span(k, -20.1, -19.9, 7.45, 9.0, -41.9, -34.1, 'corrugated', { ceiling: true });
   // Wyposażenie biura (poziom 4,2).
   for (const [m, x, z, t] of [
     ['off_executive_desk', -26.5, -40.6, 2],
@@ -655,13 +677,59 @@ export function catwalk(c) {
 
 // ---------------------------------------------------------------- H6
 
+const CAGE_PANELS = [
+  [5.2, -40.4, 0],
+  [8.5, -40.4, 0],
+  [3.4, -37.8, 1],
+  [8.5, -37.2, 3],
+];
+
 export function h6(c) {
   const { k } = c;
   // Klatka depozytowa: ogrodzenie z rozcięciami wokół skrzyń broni.
-  must(c, 'ab_cage_fence_torn', 5.2, -40.4, { turn: 0 });
-  must(c, 'ab_cage_fence_torn', 8.5, -40.4, { turn: 0 });
-  must(c, 'ab_cage_fence_torn', 3.4, -37.8, { turn: 1 });
-  must(c, 'ab_cage_fence_torn', 8.5, -37.2, { turn: 3 });
+  for (const [x, z, turn] of CAGE_PANELS) {
+    const yaw = turn * Q;
+    const d = dims('ab_cage_fence_torn');
+    const [hx, hz] = (turn % 2 ? [d.d, d.w] : [d.w, d.d]).map((v) => v / 2);
+    const footprint = R(x - hx, x + hx, z - hz, z + hz);
+    c.p.reserve(footprint);
+    markRect(c, footprint);
+    k.deco('ab_cage_fence_torn', x, 0, z, yaw);
+    const proxy = (dx, y, dz, w, h, depth, angle = 0) =>
+      box(
+        k,
+        x + dx * Math.cos(yaw) + dz * Math.sin(yaw),
+        y,
+        z - dx * Math.sin(yaw) + dz * Math.cos(yaw),
+        w,
+        h,
+        depth,
+        'metal',
+        { rotation: vec(0, yaw + angle, 0), visible: false },
+      );
+    proxy(0, 2.48, 0, 3, 0.059, 0.063);
+    for (const side of [-1, 1]) {
+      proxy(side * 1.13, 1.24, 0, 0.74, 2.4, 0.05);
+      proxy(side * 1.5, 0.035, 0, 0.18, 0.07, 0.18);
+      // Rozcięta siatka odgina się najmocniej przy posadzce.
+      for (let band = 0; band < 4; band++) {
+        const y = 0.345 + band * 0.6;
+        const bend = 1 - ((y - 0.045) / 2.39) ** 2;
+        const atX = side * 0.48 * bend;
+        const atZ = (side > 0 ? 0.54 : -0.4212) * bend;
+        const edgeX = side * 0.76;
+        proxy(
+          (atX + edgeX) / 2,
+          y,
+          atZ / 2,
+          Math.hypot(edgeX - atX, atZ),
+          0.6,
+          0.09,
+          Math.atan2(atZ * side, Math.abs(edgeX - atX)),
+        );
+      }
+    }
+  }
   for (const [m, x, z, t] of [
     ['wh_weapon_case_stack', 5.8, -38.4, 0],
     ['wh_weapon_case_stack', 7.8, -38.0, 1],
@@ -772,6 +840,7 @@ export function fillBare(c, radius = 3.3) {
     for (const q of pts) q.d = Math.min(q.d, Math.hypot(q.x - x, q.z - z));
   };
   for (const b of solid) touch(b.position.x, b.position.z);
+  for (const [x, z] of CAGE_PANELS) touch(x, z);
   const kinds = ['ab_crate_broken', 'ab_debris_pile', 'ab_shopping_cart', 'city_crates', 'ab_roof_sheet_fallen', 'ab_crate_broken', 'ab_debris_pile', 'met_rubble_pile'];
   let placed = 0;
   for (let n = 0; n < 600; n++) {

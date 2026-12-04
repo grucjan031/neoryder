@@ -4,26 +4,26 @@ import { createCtx, furnish, reach, ZONES } from './_run10Zones.mjs';
 import { dress, shots } from './_run10Dress.mjs';
 export { shots } from './_run10Dress.mjs';
 
-/** Spawny: [x, z, y]; ≥ 2 na strefę, żaden nie widzi startu (5, 39,5). */
+/** Spawny: [x, z, y]; ≥ 2 na strefę, zasłonięte od startu i bramy wejściowej. */
 const SPAWNS = [
-  [-17, 27],
-  [19.5, 29.3],
-  [-16, 21.5],
-  [-23, 14],
-  [-15, 4],
-  [-18, 14],
-  [-24, -6],
-  [-6.5, -1.5],
-  [15, 11],
-  [20, 6],
-  [18, -15],
-  [9, -9],
-  [-8, -1],
-  [-9, 5],
+  [-21.25, 23.35],
+  [21, 29.3],
+  [-22.75, 22],
+  [-28.15, 16.95],
+  [-17.75, -1.15],
+  [-24.6, 8.5],
+  [-23.85, -7.3],
+  [-4.75, -1.5],
+  [21.05, 9.7],
+  [22.6, 7.2],
+  [17.3, -15.25],
+  [9.9, -13.15],
+  [-5.05, -4.05],
+  [-3.9, 3.05],
   [-20, -30],
-  [-17.8, -32.5, 4.2],
-  [13, -31],
-  [24, -36],
+  [-18.25, -34.75, 4.2],
+  [10.75, -30],
+  [22.85, -35.5],
 ];
 
 export default function generate() {
@@ -51,7 +51,7 @@ export default function generate() {
         const t = (a / Math.max(1, Math.round(r * 8))) * Math.PI * 2;
         const x = +(x0 + r * Math.cos(t)).toFixed(2),
           z = +(z0 + r * Math.sin(t)).toFixed(2);
-        if (c.p.free(x, z, y, 0.9) && cellOk(x, z, y)) spot = [x, z];
+        if (c.p.free(x, z, y, 0.55) && cellOk(x, z, y)) spot = [x, z];
       }
     if (!spot) throw Error('Brak miejsca na spawn ' + [x0, z0, y]);
     k.arena.floorSpawn(vec(spot[0], y, spot[1]));

@@ -50,13 +50,10 @@ const targets = [
   { id: 'Tablica Rezonansu Dr. Moriego FPP', x: 19.5, y: 4.8, z: -29.5 },
 ];
 
-it.each(targets)(
-  'run8: $id jest osiągalne ze startu i z powrotem',
-  (goal) => {
-    reach(room.playerSpawn, goal);
-    reach(goal, room.playerSpawn);
-  },
-);
+it.each(targets)('run8: $id jest osiągalne ze startu i z powrotem', (goal) => {
+  reach(room.playerSpawn, goal);
+  reach(goal, room.playerSpawn);
+});
 
 const rampEnds = [
   // Rampa #1 (SW L0 <-> G1-SW, wzdłuż X na Z = 20.0)
@@ -101,12 +98,19 @@ it.each(rampEnds)(
   },
 );
 
-it('run8: wszystkie 18 spawnów i wyjście w Sterowni Głównej R3 są osiągalne', () => {
+it('run8: wszystkie 18 spawnów i dojścia do obu drzwi są osiągalne', () => {
   expect(room.spawnPoints).toHaveLength(18);
   for (const p of room.spawnPoints)
     reach(room.playerSpawn, { ...p, y: p.y ?? 0 });
-  const exit = room.doors.find((d) => d.role === 'exit')!;
-  reach(room.playerSpawn, { ...exit.position, y: 4.8 });
+  for (const { role, position, size } of room.doors) {
+    const interior = {
+      ...position,
+      y: position.y - size.y / 2,
+      z: position.z + (role === 'exit' ? 1 : -1),
+    };
+    reach(room.playerSpawn, interior);
+    reach(interior, room.playerSpawn);
+  }
 });
 
 it('run8: Tokamak setPiece, 8 naukowców i 20 kryjówek są obecne i osiągalne', () => {
@@ -284,6 +288,24 @@ const occluders = [
       };
     }),
 ];
+
+it('run8: zasłania wszystkie punkty spawnu przed wzrokiem gracza przy wejściu', () => {
+  for (const z of [room.playerSpawn.z, 35.5]) {
+    const origin = new Vector3(0, room.playerSpawn.y + 1.65, z);
+    for (const spawn of room.spawnPoints) {
+      const target = new Vector3(spawn.x, (spawn.y ?? 0) + 1.7, spawn.z);
+      const distance = target.distanceTo(origin);
+      const ray = new Ray(origin, target.sub(origin).normalize());
+      expect(
+        occluders.some(({ box }) => {
+          const hit = ray.intersectBox(box, new Vector3());
+          return hit !== null && origin.distanceTo(hit) < distance;
+        }),
+        JSON.stringify({ origin, spawn }),
+      ).toBe(true);
+    }
+  }
+});
 
 it.each([
   {

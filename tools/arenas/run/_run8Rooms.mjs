@@ -7,14 +7,12 @@
 //   R8 (Biuro Kierownika Naukowego Projektu „Helios” — Dr Haruto Mori).
 // - Poziom Galerii 2 G2 (y = +9.6 m): Górne pomosty inspekcyjne i bojowe G2 w R2.
 import {
-  MAT_CONCRETE,
   MAT_SHIELD,
   PI,
   Q,
   R,
   Y_G1,
   Y_G1_CEIL,
-  Y_HALL_CEIL,
   Y_L0,
   Y_R1_CEIL,
   Y_R4_CEIL,
@@ -26,14 +24,14 @@ import {
   coolantPipeArch,
   deconShowerArch,
   deco,
-  highbayLightStrip,
+  dims,
   overheadCableTray,
+  suspend,
 } from './_run8Kit.mjs';
 
 /**
  * Kolizja podstawy Tokamaka „Kurogane Helios-IV” w centrum Hali Reaktora R2 (§4.3 docs/maps/run8.md):
- * 1) Dolny cokół dywertora (y = 0.00..2.40 m, walkable: false): 3 krzyżujące się bloki ośmiokątnego
- *    postumentu wpisane w okrąg R = 6.0 m (`12.0 × 2.4 × 5.0 m`, `5.0 × 2.4 × 12.0 m`, `8.6 × 2.4 × 8.6 m`).
+ * 1) Dolny cokół dywertora (y = 0.00..2.40 m, walkable: false): styczne segmenty postumentu.
  * 2) Centralna kolumna solenoidu (y = 2.40..9.60 m, walkable: false, visible: false):
  *    pionowy rdzeń `4.8 × 7.2 × 4.8 m` na `(0, 6.0, 0)`.
  */
@@ -41,13 +39,28 @@ export function buildReactorBaseCollider(k, p) {
   p.reserve(R(-6.15, 6.15, -2.6, 2.6), Y_L0);
   p.reserve(R(-2.6, 2.6, -6.15, 6.15), Y_L0);
   p.reserve(R(-4.45, 4.45, -4.45, 4.45), Y_L0);
-  box(k, 0, 1.2, 0, 12.0, 2.4, 5.0, MAT_SHIELD, { walkable: false });
-  box(k, 0, 1.2, 0, 5.0, 2.4, 12.0, MAT_SHIELD, { walkable: false });
-  box(k, 0, 1.2, 0, 8.6, 2.4, 8.6, MAT_CONCRETE, { walkable: false });
-  // Żółto-czarne pasy ostrzegawcze wokół cokołu podstawy reaktora:
-  box(k, 0, 0.12, 0, 12.24, 0.24, 5.16, 'hazard', { walkable: false });
-  box(k, 0, 0.12, 0, 5.16, 0.24, 12.24, 'hazard', { walkable: false });
-  box(k, 0, 0.12, 0, 8.84, 0.24, 8.84, 'hazard', { walkable: false });
+  const tier = (y, height, widths, edges, middleMaterial) => {
+    const opts = { walkable: false };
+    box(k, 0, y, 0, widths[0], height, 2 * edges[0], middleMaterial, opts);
+    for (const side of [-1, 1])
+      for (let i = 1; i < edges.length; i++) {
+        const from = edges[i - 1];
+        const to = edges[i];
+        box(
+          k,
+          0,
+          y,
+          (side * (from + to)) / 2,
+          widths[i],
+          height,
+          to - from,
+          middleMaterial,
+          opts,
+        );
+      }
+  };
+  tier(1.2, 2.4, [12, 8.6, 5], [2.5, 4.3, 6], MAT_SHIELD);
+  tier(0.12, 0.24, [12.24, 8.84, 5.16], [2.58, 4.42, 6.12], 'hazard');
   box(k, 0, 6.0, 0, 4.8, 7.2, 4.8, MAT_SHIELD, {
     visible: false,
     walkable: false,
@@ -59,8 +72,8 @@ function buildRoomR1(k, p) {
   // 2 komory pryszniców dekontaminacyjnych `fus_decon_shower_arch` (3.4 × 2.8 × 1.6 m)
   // ustawione symetrycznie po bokach osi przejścia z playerSpawn (0, 0, 31) do Portalu Głównego R1<->R2 (X ∈ [-4, 4], Z = 22).
   // Na X = ±2.4, Z = 26.5 oba tunele są w kadrze 01-spawn, a środek X = 0 zostawia czysty widok na Tokamak!
-  deconShowerArch(k, p, -2.4, Y_L0, 26.5, 0);
-  deconShowerArch(k, p, 2.4, Y_L0, 26.5, 0);
+  deconShowerArch(k, p, -2.4, Y_L0, 26.5);
+  deconShowerArch(k, p, 2.4, Y_L0, 26.5);
 
   // 4 szafy z kombinezonami radiacyjnymi `fus_suit_locker_bank` (3.2 × 2.3 × 0.8 m) przy ścianie W i E.
   p.prop('fus_suit_locker_bank', -11.35, 25.5, Y_L0, 1);
@@ -78,16 +91,12 @@ function buildRoomR1(k, p) {
   p.prop('fus_wall_pipe_manifold', -8.5, 35.48, Y_L0, 2);
   p.prop('fus_wall_pipe_manifold', 8.5, 35.48, Y_L0, 2);
 
-  deco(k, 'wh_wall_terminal', -5.5, Y_L0 + 1.2, 22.25, 0);
-  deco(k, 'wh_wall_terminal', 5.5, Y_L0 + 1.2, 22.25, 0);
-  deco(k, 'mall_security_fixture', -11.75, Y_L0 + 1.3, 29.0, Q);
-  deco(k, 'mall_security_fixture', 11.75, Y_L0 + 1.3, 29.0, -Q);
+  deco(k, 'wh_wall_terminal', -5.5, Y_L0 + 1.2, 22.2, 0);
+  deco(k, 'wh_wall_terminal', 5.5, Y_L0 + 1.2, 22.2, 0);
+  deco(k, 'mall_security_fixture', -11.8, Y_L0 + 1.3, 29.0, Q);
+  deco(k, 'mall_security_fixture', 11.8, Y_L0 + 1.3, 29.0, -Q);
 
   // Oprawy sufitowe i panele świetlne pod stropem Szatni R1 (y = 4.80 m).
-  for (const x of [-6.0, 0, 6.0]) {
-    highbayLightStrip(k, x, Y_R1_CEIL, 25.5, 0);
-    highbayLightStrip(k, x, Y_R1_CEIL, 32.5, 0);
-  }
   ceilingCovePanel(k, -10.8, Y_R1_CEIL, 29.0, 0.45, 11.0);
   ceilingCovePanel(k, 10.8, Y_R1_CEIL, 29.0, 0.45, 11.0);
 }
@@ -106,21 +115,21 @@ function buildRoomR2(k, p) {
   p.prop('fus_pulse_transformer', 3.8, 7.2, Y_L0, 2);
 
   // 4 Pancerne Skrzynie Rozdzielcze `fus_junction_box` (1.6 × 1.15 × 0.85 m) przy zachodniej i wschodniej podstawie cokołu.
-  p.prop('fus_junction_box', -6.6, -1.8, Y_L0, 1);
-  p.prop('fus_junction_box', -6.6, 1.8, Y_L0, 1);
-  p.prop('fus_junction_box', 6.6, -1.8, Y_L0, -1);
-  p.prop('fus_junction_box', 6.6, 1.8, Y_L0, -1);
+  p.prop('fus_junction_box', -7.4, -1.8, Y_L0, 1);
+  p.prop('fus_junction_box', -7.4, 1.8, Y_L0, 1);
+  p.prop('fus_junction_box', 7.4, -1.8, Y_L0, -1);
+  p.prop('fus_junction_box', 7.4, 1.8, Y_L0, -1);
 
   // 3. 8 tematycznych skupisk osłon na posadzce głównej L0 (y = 0.00 m) między wejściami a Tokamakiem:
   // --- Skupiska #1 (SW) i #2 (SE) przed portalami z R1/R5/R6 (poza spawnami #1 (-8,0,14) i #2 (8,0,14)): ---
   p.prop('fus_cryopump_unit', -10.8, 10.5, Y_L0, 2);
   p.prop('fus_cryopump_unit', 10.8, 10.5, Y_L0, 2);
-  p.prop('fus_catwalk_railing', -10.8, 12.2, Y_L0, 0);
-  p.prop('fus_catwalk_railing', 10.8, 12.2, Y_L0, 0);
+  p.prop('fus_catwalk_railing', -10.8, 11.88, Y_L0, 0);
+  p.prop('fus_catwalk_railing', 10.8, 11.88, Y_L0, 0);
   p.prop('fus_cryopump_unit', -14.8, 14.8, Y_L0, 2);
   p.prop('fus_cryopump_unit', 14.8, 14.8, Y_L0, 2);
-  p.prop('fus_tritium_cask_pallet', -18.0, 12.2, Y_L0, 0);
-  p.prop('fus_tritium_cask_pallet', 18.0, 12.2, Y_L0, 0);
+  p.prop('fus_tritium_cask_pallet', -17.75, 10.95, Y_L0, 0);
+  p.prop('fus_tritium_cask_pallet', 17.75, 10.95, Y_L0, 0);
   p.prop('fus_junction_box', -4.6, 14.2, Y_L0, -1);
   p.prop('fus_junction_box', 4.6, 14.2, Y_L0, 1);
   p.prop('fus_junction_box', -10.2, 16.2, Y_L0, 0);
@@ -147,8 +156,8 @@ function buildRoomR2(k, p) {
   p.prop('fus_catwalk_railing', 13.8, -3.8, Y_L0, -1);
   p.prop('fus_diagnostic_console', -12.0, -0.8, Y_L0, 1);
   p.prop('fus_diagnostic_console', 12.0, -0.8, Y_L0, -1);
-  p.prop('fus_junction_box', -12.1, -3.5, Y_L0, 1);
-  p.prop('fus_junction_box', 12.1, -3.5, Y_L0, -1);
+  p.prop('fus_junction_box', -12.1, -3.75, Y_L0, 1);
+  p.prop('fus_junction_box', 12.1, -3.75, Y_L0, -1);
   p.prop('res_instrument_trolley', -9.2, -3.5, Y_L0, 0);
   p.prop('res_instrument_trolley', 9.2, -3.5, Y_L0, 0);
   p.prop('fus_diagnostic_console', 0.0, -11.5, Y_L0, 0);
@@ -177,8 +186,8 @@ function buildRoomR2(k, p) {
   coolantPipeArch(k, p, 8.2, Y_L0, -6.5, 0);
   coolantPipeArch(k, p, -8.2, Y_L0, 6.5, 0);
   coolantPipeArch(k, p, 8.2, Y_L0, 6.5, 0);
-  coolantPipeArch(k, p, -14.8, Y_L0, 11.8, 1);
-  coolantPipeArch(k, p, 14.8, Y_L0, 11.8, 1);
+  coolantPipeArch(k, p, -14.8, Y_L0, 12.9, 1);
+  coolantPipeArch(k, p, 14.8, Y_L0, 12.9, 1);
 
   // 4. Ścienne płyty ekranowania `fus_shield_wall_panel` (4.0 × 4.8 × 0.35 m),
   // kolektory rur `fus_wall_pipe_manifold` (4.0 × 3.6 × 0.55 m) i szynoprzewody `fus_wall_power_busbar` (4.0 × 4.2 × 0.45 m)
@@ -193,9 +202,22 @@ function buildRoomR2(k, p) {
   p.prop('fus_wall_power_busbar', 4.5, -21.52, Y_L0, 0);
   p.prop('fus_wall_power_busbar', -21.52, 19.5, Y_L0, 1);
   p.prop('fus_wall_power_busbar', 21.52, 19.5, Y_L0, -1);
-  p.prop('fus_shield_wall_panel', -9.0, -21.58, Y_L0, 0);
-  p.prop('fus_shield_wall_panel', 0.0, -21.58, Y_L0, 0);
-  p.prop('fus_shield_wall_panel', 9.0, -21.58, Y_L0, 0);
+  const panel = 'fus_shield_wall_panel';
+  const { w, h, d } = dims(panel);
+  const height = 4.3;
+  const scale = height / h;
+  for (const x of [-9, 0, 9]) {
+    const z = -21.8 + (d * scale) / 2;
+    deco(k, panel, x, Y_L0, z, 0, scale);
+    box(k, x, height / 2, z, w * scale, height, d * scale, MAT_SHIELD, {
+      visible: false,
+      walkable: false,
+    });
+    p.reserve(
+      R(x - (w * scale) / 2, x + (w * scale) / 2, -21.8, -21.8 + d * scale),
+      Y_L0,
+    );
+  }
   p.prop('fus_shield_wall_panel', -21.58, 9.5, Y_L0, 1);
   p.prop('fus_shield_wall_panel', 21.58, 9.5, Y_L0, -1);
 
@@ -227,44 +249,21 @@ function buildRoomR2(k, p) {
   // Podwieszane koryta kablowe `fus_overhead_cable_tray` (6.0 × 0.85 × 1.2 m) oraz oprawy liniowe `fus_highbay_light_strip`
   // pod płytą Galerii G1 (spód y = 4.40 m) i pod płytą Galerii G2 (spód y = 9.20 m), rozświetlające cały obwód hali R2.
   for (const x of [-13.5, -6.5, 0.0, 6.5, 13.5]) {
-    overheadCableTray(k, x, 4.4, -20.6, 0);
-  }
-  for (const x of [-11.5, -4.0, 4.0, 11.5]) {
-    highbayLightStrip(k, x, 4.4, -18.8, 0);
+    overheadCableTray(k, x, 4.4, -20.6, 0, 0);
   }
   for (const z of [-13.5, -6.0, 1.5]) {
-    overheadCableTray(k, -20.6, 4.4, z, Q);
-    overheadCableTray(k, 20.6, 4.4, z, Q);
+    overheadCableTray(k, -20.6, 4.4, z, Q, 0);
+    overheadCableTray(k, 20.6, 4.4, z, Q, 0);
   }
-  for (const z of [-15.2, -9.5, -3.5, 2.5]) {
-    highbayLightStrip(k, -18.8, 4.4, z, Q);
-    highbayLightStrip(k, 18.8, 4.4, z, Q);
-  }
-  highbayLightStrip(k, -19.0, 4.4, 17.5, 0);
-  highbayLightStrip(k, 19.0, 4.4, 17.5, 0);
 
   for (const x of [-13.0, -5.0, 5.0, 13.0]) {
-    overheadCableTray(k, x, 9.2, -20.8, 0);
-  }
-  for (const x of [-11.5, -3.5, 3.5, 11.5]) {
-    highbayLightStrip(k, x, 9.2, -19.4, 0);
+    overheadCableTray(k, x, 9.2, -20.55, 0, 0);
   }
   for (const z of [-13.5, -5.0, 2.0]) {
-    overheadCableTray(k, -20.8, 9.2, z, Q);
-    overheadCableTray(k, 20.8, 9.2, z, Q);
-  }
-  for (const z of [-14.0, -7.5, -1.0]) {
-    highbayLightStrip(k, -19.4, 9.2, z, Q);
-    highbayLightStrip(k, 19.4, 9.2, z, Q);
+    overheadCableTray(k, -20.3, 9.2, z, Q, 0);
+    overheadCableTray(k, 20.3, 9.2, z, Q, 0);
   }
 
-  // Gęsta siatka opraw przemysłowych `fus_highbay_light_strip` pod sklepieniem Hali Reaktora (y = 19.20 m)
-  // oraz ciągłe pasy `light_panel` pod zewnętrzną i wewnętrzną krawędzią galerii G1/G2.
-  for (const x of [-15.0, -5.0, 5.0, 15.0]) {
-    for (const z of [-15.0, -5.0, 5.0, 15.0]) {
-      highbayLightStrip(k, x, Y_HALL_CEIL, z, 0);
-    }
-  }
   ceilingCovePanel(k, 0, 4.4, -18.2, 35.0, 0.38);
   ceilingCovePanel(k, 0, 4.4, -21.4, 35.0, 0.38);
   ceilingCovePanel(k, -18.2, 4.4, -6.0, 0.38, 23.0);
@@ -287,11 +286,11 @@ function buildRoomR3(k, p) {
   // zwrócone ku 15-metrowemu oknu obserwacyjnemu na Tokamak (Z = -22, X ∈ [-15, 0], turn = 2 -> operatorzy patrzą w +Z na reaktor!):
   // - Rząd pierwszy (Z = -24.8): przy konsolach pracują naukowcy C5 (-11, 4.8, -26.5) i C6 (-3, 4.8, -26.5),
   //   a między konsolami i parapetem okna leżą kryjówki HS-06 (-13.5, 4.8, -23.2) i HS-07 (-2.5, 4.8, -23.2).
-  p.prop('fus_main_control_desk', -11.0, -24.8, Y_G1, 2);
+  p.prop('fus_main_control_desk', -11.6, -24.8, Y_G1, 2);
   p.prop('fus_diagnostic_console', -7.5, -24.8, Y_G1, 2);
-  p.prop('fus_main_control_desk', -4.0, -24.8, Y_G1, 2);
+  p.prop('fus_main_control_desk', -3.4, -24.8, Y_G1, 2);
   // - Rząd drugi (Z = -32.2) oraz centralny stół holograficzny (Z = -31.8):
-  //   za spawnami #13 (-14, 4.8, -30) i #14 (-2, 4.8, -30) oraz punktem C (-8, 4.8, -29).
+  //   za spawnami #13 i #14 oraz punktem C (-8, 4.8, -29).
   p.prop('fus_main_control_desk', -14.0, -32.2, Y_G1, 2);
   p.prop('lab_briefing_holotable', -8.0, -31.8, Y_G1, 0);
   p.prop('fus_main_control_desk', -2.0, -32.2, Y_G1, 2);
@@ -312,18 +311,14 @@ function buildRoomR3(k, p) {
   // na ścianie północnej (Z = -35.66) oraz monitor CCTV i rurociągi na ścianach bocznych.
   deco(k, 'fus_telemetry_screen_wall', -14.5, Y_G1 + 1.1, -35.66, 0);
   deco(k, 'fus_telemetry_screen_wall', -1.0, Y_G1 + 1.1, -35.66, 0);
-  deco(k, 'res_cctv_monitor_wall', -21.75, Y_G1 + 1.1, -26.5, Q);
-  deco(k, 'wh_wall_terminal', 5.75, Y_G1 + 1.25, -22.8, -Q);
-  deco(k, 'city_pipe_run', -12.0, Y_G1, -35.78, 0);
-  deco(k, 'city_pipe_run', -4.0, Y_G1, -35.78, 0);
+  deco(k, 'res_cctv_monitor_wall', -21.675, Y_G1 + 1.1, -26.5, Q);
+  deco(k, 'wh_wall_terminal', 5.8, Y_G1 + 1.25, -23.1, -Q);
+  deco(k, 'city_pipe_run', -11.6, Y_G1, -35.8, 0, 0.72);
+  deco(k, 'city_pipe_run', -4.0, Y_G1, -35.8, 0, 0.72);
 
   // Koryta kablowe, oprawy sufitowe i ciepłobiałe pasy pod stropem Sterowni R3 (y = 9.60 m).
   overheadCableTray(k, -14.0, Y_G1_CEIL, -28.5, 0);
   overheadCableTray(k, -2.0, Y_G1_CEIL, -28.5, 0);
-  for (const x of [-16.0, -8.0, 0.0]) {
-    highbayLightStrip(k, x, Y_G1_CEIL, -25.2, 0);
-    highbayLightStrip(k, x, Y_G1_CEIL, -32.8, 0);
-  }
   ceilingCovePanel(k, -8.0, Y_G1_CEIL, -34.8, 24.0, 0.45);
   ceilingCovePanel(k, -8.0, Y_G1_CEIL, -23.2, 24.0, 0.45);
 }
@@ -359,9 +354,9 @@ function buildRoomR4(k, p) {
   p.prop('fus_wall_pipe_manifold', -33.5, -21.48, Y_L0, 0);
   p.prop('fus_wall_pipe_manifold', -25.0, -0.48, Y_L0, 2);
   p.prop('fus_shield_wall_panel', -37.58, -11.0, Y_L0, 1);
-  deco(k, 'city_pipe_run', -22.22, Y_L0, -11.2, -Q);
-  deco(k, 'city_pipe_run', -28.8, Y_L0, -21.78, 0);
-  deco(k, 'wh_wall_terminal', -22.25, Y_L0 + 1.25, -16.6, -Q);
+  deco(k, 'city_pipe_run', -22.2, Y_L0, -11.2, -Q, 0.85);
+  deco(k, 'city_pipe_run', -27.4, Y_L0, -21.8, 0, 0.85);
+  deco(k, 'wh_wall_terminal', -24.65, Y_L0 + 1.25, -21.8, 0);
 
   // Podświetlana Tablica z Równaniami Magnetohydrodynamiki `fus_whiteboard_equations` (3.2 × 1.75 × 0.18 m)
   // na ścianie zachodniej (X = -37.71, Z = -6.0 — tuż przy naukowcu C4 (-34, 0, -6)) oraz na ścianie północnej.
@@ -371,8 +366,6 @@ function buildRoomR4(k, p) {
   // Koryta kablowe i oprawy sufitowe pod stropem Laboratorium R4 (y = 5.60 m).
   for (const z of [-17.5, -11.0, -4.5]) {
     overheadCableTray(k, -30.0, Y_R4_CEIL, z, 0);
-    highbayLightStrip(k, -34.2, Y_R4_CEIL, z, 0);
-    highbayLightStrip(k, -25.8, Y_R4_CEIL, z, 0);
   }
   ceilingCovePanel(k, -36.8, Y_R4_CEIL, -11.0, 0.45, 18.0);
   ceilingCovePanel(k, -23.2, Y_R4_CEIL, -11.0, 0.45, 18.0);
@@ -381,8 +374,8 @@ function buildRoomR4(k, p) {
 /** R5 — Magazyn Paliwa Fuzyjnego: Deuter / Tryt (L0, X ∈ [-38, -22], Z ∈ [0, 22], y = 0.0 m). */
 function buildRoomR5(k, p) {
   // 2 Suwnice Magazynu Paliwa `fus_fuel_gantry_crane` (14.0 × 1.4 × 3.2 m) pod stropem (y = 7.2 - 1.4 = 5.80 m).
-  deco(k, 'fus_fuel_gantry_crane', -30.0, Y_R5_CEIL - 1.4, 6.5, 0);
-  deco(k, 'fus_fuel_gantry_crane', -30.0, Y_R5_CEIL - 1.4, 16.5, 0);
+  suspend(k, 'fus_fuel_gantry_crane', -30, 6.5, Y_R5_CEIL - 0.4, Y_R5_CEIL);
+  suspend(k, 'fus_fuel_gantry_crane', -30, 16.5, Y_R5_CEIL - 0.4, Y_R5_CEIL);
 
   // 4 Palety Beczek Izotopowych Deuter / Tryt `fus_tritium_cask_pallet` (2.2 × 1.45 × 2.2 m)
   // — poza spawnem #8 (-28, 0, 16) oraz wiązką lasera `fuel-vault-isotope-laser` (Z = 11.0, X ∈ [-36.5, -29.5]).
@@ -413,9 +406,9 @@ function buildRoomR5(k, p) {
   p.prop('fus_wall_pipe_manifold', -25.5, 21.48, Y_L0, 2);
   p.prop('fus_wall_power_busbar', -22.48, 19.5, Y_L0, -1);
   p.prop('fus_shield_wall_panel', -37.58, 8.5, Y_L0, 1);
-  deco(k, 'city_pipe_run', -37.78, Y_L0, 3.2, Q);
-  deco(k, 'city_pipe_run', -22.22, Y_L0, 10.0, -Q);
-  deco(k, 'wh_wall_terminal', -22.25, Y_L0 + 1.25, 1.8, -Q);
+  deco(k, 'city_pipe_run', -37.8, Y_L0, 3.2, Q);
+  deco(k, 'city_pipe_run', -22.2, Y_L0, 10.0, -Q);
+  deco(k, 'wh_wall_terminal', -22.2, Y_L0 + 1.25, 1.8, -Q);
 
   // Pylony emitera bramki laserowej Hazard #2 `fuel-vault-isotope-laser` (Z = 11.0, X: -36.5 -> -29.5).
   for (const x of [-36.75, -29.25]) {
@@ -431,10 +424,6 @@ function buildRoomR5(k, p) {
   overheadCableTray(k, -30.0, Y_R5_CEIL, 2.5, 0);
   overheadCableTray(k, -30.0, Y_R5_CEIL, 11.5, 0);
   overheadCableTray(k, -30.0, Y_R5_CEIL, 19.5, 0);
-  for (const z of [3.5, 9.5, 14.0, 19.5]) {
-    highbayLightStrip(k, -34.0, Y_R5_CEIL, z, 0);
-    highbayLightStrip(k, -26.0, Y_R5_CEIL, z, 0);
-  }
   ceilingCovePanel(k, -36.8, Y_R5_CEIL, 11.0, 0.45, 18.0);
   ceilingCovePanel(k, -23.2, Y_R5_CEIL, 11.0, 0.45, 18.0);
 }
@@ -473,9 +462,9 @@ function buildRoomR6(k, p) {
   p.prop('fus_wall_pipe_manifold', 31.2, 21.48, Y_L0, 2);
   p.prop('fus_shield_wall_panel', 37.58, -1.5, Y_L0, -1);
   p.prop('fus_shield_wall_panel', 37.58, 19.5, Y_L0, -1);
-  deco(k, 'city_pipe_run', 22.22, Y_L0, 12.2, Q);
-  deco(k, 'city_pipe_run', 26.8, Y_L0, 21.78, PI);
-  deco(k, 'wh_wall_terminal', 22.25, Y_L0 + 1.25, 6.2, Q);
+  deco(k, 'city_pipe_run', 22.2, Y_L0, 12.2, Q);
+  deco(k, 'city_pipe_run', 26.8, Y_L0, 21.8, PI);
+  deco(k, 'wh_wall_terminal', 22.2, Y_L0 + 1.25, 6.2, Q);
 
   k.fx('steam', 35.8, Y_L0 + 1.5, 9.0, 0.85);
   k.fx('steam', 29.8, Y_L0 + 1.5, 3.2, 0.65);
@@ -483,10 +472,6 @@ function buildRoomR6(k, p) {
   overheadCableTray(k, 26.0, Y_R6_CEIL, 3.0, Q);
   overheadCableTray(k, 26.0, Y_R6_CEIL, 15.0, Q);
   overheadCableTray(k, 33.0, Y_R6_CEIL, 9.0, Q);
-  for (const z of [-1.0, 4.5, 10.0, 15.5, 20.0]) {
-    highbayLightStrip(k, 25.5, Y_R6_CEIL, z, 0);
-    highbayLightStrip(k, 33.2, Y_R6_CEIL, z, 0);
-  }
   ceilingCovePanel(k, 36.8, Y_R6_CEIL, 9.0, 0.45, 22.0);
   ceilingCovePanel(k, 23.2, Y_R6_CEIL, 9.0, 0.45, 22.0);
 }
@@ -518,11 +503,11 @@ function buildRoomR7(k, p) {
   p.prop('fus_wall_power_busbar', 37.52, -10.2, Y_L0, -1);
   p.prop('fus_wall_pipe_manifold', 35.0, -4.48, Y_L0, 2);
   p.prop('fus_shield_wall_panel', 25.5, -21.58, Y_L0, 0);
-  deco(k, 'fus_telemetry_screen_wall', 37.66, Y_L0 + 1.1, -14.5, -Q);
-  deco(k, 'fus_telemetry_screen_wall', 25.0, Y_L0 + 1.1, -4.34, Math.PI);
-  deco(k, 'city_pipe_run', 22.22, Y_L0, -19.5, Q);
-  deco(k, 'city_pipe_run', 34.8, Y_L0, -21.78, 0);
-  deco(k, 'wh_wall_terminal', 22.25, Y_L0 + 1.25, -11.5, Q);
+  deco(k, 'fus_telemetry_screen_wall', 37.66, Y_L0 + 1.1, -14.75, -Q);
+  deco(k, 'fus_telemetry_screen_wall', 25.0, Y_L0 + 1.1, -4.35, Math.PI);
+  deco(k, 'city_pipe_run', 22.2, Y_L0, -19.5, Q, 0.85);
+  deco(k, 'city_pipe_run', 34.8, Y_L0, -21.8, 0, 0.85);
+  deco(k, 'wh_wall_terminal', 22.2, Y_L0 + 1.25, -11.5, Q);
 
   // Pylony emitera bramki laserowej Hazard #3 `server-coil-control-laser` (Z = -13.0, X: 24.0 -> 30.0).
   for (const x of [23.75, 30.25]) {
@@ -537,10 +522,6 @@ function buildRoomR7(k, p) {
 
   overheadCableTray(k, 30.0, Y_R7_CEIL, -16.5, 0);
   overheadCableTray(k, 30.0, Y_R7_CEIL, -11.0, 0);
-  for (const z of [-19.0, -13.0, -7.0]) {
-    highbayLightStrip(k, 26.2, Y_R7_CEIL, z, 0);
-    highbayLightStrip(k, 33.8, Y_R7_CEIL, z, 0);
-  }
   ceilingCovePanel(k, 36.8, Y_R7_CEIL, -13.0, 0.45, 14.0);
   ceilingCovePanel(k, 23.2, Y_R7_CEIL, -13.0, 0.45, 14.0);
 }
@@ -571,14 +552,13 @@ function buildRoomR8(k, p) {
   p.prop('res_lounge_armchair', 20.2, -28.2, Y_G1, -1);
   p.prop('res_coffee_table_marble', 18.0, -25.8, Y_G1, 1);
   p.prop('res_ficus_planter', 7.4, -23.5, Y_G1, 0);
-  p.prop('fus_wall_power_busbar', 21.52, -33.0, Y_G1, -1);
+  p.prop('fus_wall_power_busbar', 21.52, -33.4, Y_G1, -1);
 
   // 4. Tablica Schematu Zasilania Sztucznych Implantów Rezonansu `fus_whiteboard_equations` (3.2 × 1.75 × 0.18 m)
   // Rama częściowo wpuszczona w ścianę wschodnią, pod dekalem z wynikami badań.
-  deco(k, 'fus_whiteboard_equations', 21.74, Y_G1 + 1.05, -29.5, -Q);
-  deco(k, 'fus_telemetry_screen_wall', 14.5, Y_G1 + 1.1, -35.66, 0);
-  deco(k, 'city_pipe_run', 6.22, Y_G1, -33.5, Q);
-  deco(k, 'wh_wall_terminal', 20.2, Y_G1 + 1.25, -35.75, 0);
+  deco(k, 'fus_telemetry_screen_wall', 15.3, Y_G1 + 1.1, -35.66, 0);
+  deco(k, 'city_pipe_run', 6.2, Y_G1, -32.3, Q, 0.72);
+  deco(k, 'wh_wall_terminal', 20.2, Y_G1 + 1.25, -35.8, 0);
   // Dedykowane oprawy `light_panel` oświetlające tablicę `fus_whiteboard_equations` oraz biurko dyrektora dr. Moriego:
   box(k, 21.72, Y_G1 + 2.95, -29.5, 0.18, 0.08, 3.4, 'light_panel', {
     walkable: false,
@@ -589,11 +569,6 @@ function buildRoomR8(k, p) {
 
   // Koryto kablowe i oprawy sufitowe pod stropem Biura R8 (y = 9.60 m).
   overheadCableTray(k, 14.0, Y_G1_CEIL, -33.0, 0);
-  for (const x of [10.5, 17.5]) {
-    highbayLightStrip(k, x, Y_G1_CEIL, -25.8, 0);
-    highbayLightStrip(k, x, Y_G1_CEIL, -29.5, 0);
-    highbayLightStrip(k, x, Y_G1_CEIL, -33.2, 0);
-  }
   ceilingCovePanel(k, 14.0, Y_G1_CEIL, -34.8, 13.0, 0.45);
   ceilingCovePanel(k, 20.8, Y_G1_CEIL, -29.0, 0.45, 11.5);
 }

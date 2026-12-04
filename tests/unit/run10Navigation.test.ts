@@ -1,7 +1,24 @@
+import { readFile } from 'node:fs/promises';
+import {
+  Box3,
+  BoxGeometry,
+  DoubleSide,
+  Euler,
+  Mesh,
+  MeshBasicMaterial,
+  Raycaster,
+  Vector3,
+} from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { expect, it } from 'vitest';
 import { ArenaNavigation } from '../../src/world/arenaNavigation';
 import { roomDefinitions } from '../../src/world/rooms';
 import { tuning } from '../../src/core/tuning';
+import { EventBus } from '../../src/core/events';
+import { SIM_DT } from '../../src/core/loop';
+import { initPhysics } from '../../src/physics';
+import { PlayerController } from '../../src/player/playerController';
+import { blockCollider, blockQuaternion } from '../../src/scenes/staticBlocks';
 const room = roomDefinitions.get('run10')!;
 const nav = new ArenaNavigation(room);
 const point = (x: number, z: number, y = 0) => ({ x, y, z });
@@ -20,6 +37,87 @@ it('łączy start z bramą wyjścia i osiemnastoma spawnami', () => {
   expect(room.spawnPoints).toHaveLength(18);
   for (const p of [...room.spawnPoints, point(14, -41.5)])
     reach(room.playerSpawn, point(p.x, p.z, 'y' in p ? (p.y ?? 0) : 0));
+});
+it('zasłania sylwetki spawnów od punktu startu i bramy wejściowej', async () => {
+  const visible = room.blocks.filter(
+    (b) => b.visible !== false && b.material !== 'glass_clear',
+  );
+  const names = new Set(
+    [...visible, ...room.decor!].flatMap((b) => (b.model ? [b.model] : [])),
+  );
+  const loader = new GLTFLoader();
+  const models = new Map(
+    await Promise.all(
+      [...names].map(async (name) => {
+        const raw = await readFile(`public/assets/models/city/${name}.glb`);
+        const { scene } = await loader.parseAsync(
+          Uint8Array.from(raw).buffer,
+          '',
+        );
+        return [name, scene] as const;
+      }),
+    ),
+  );
+  const opaque = new MeshBasicMaterial({ side: DoubleSide });
+  const solids = visible.map((b) => {
+    const r = new Euler(b.rotation?.x, b.rotation?.y, b.rotation?.z);
+    const node = b.model
+      ? models.get(b.model)!.clone()
+      : new Mesh(new BoxGeometry(b.size.x, b.size.y, b.size.z), opaque);
+    node.position.copy(b.position);
+    node.rotation.copy(r);
+    if (b.model)
+      node.position.add(new Vector3(0, -b.size.y / 2, 0).applyEuler(r));
+    return node;
+  });
+  for (const d of room.decor!) {
+    const node = models.get(d.model)!.clone();
+    node.position.copy(d.position);
+    node.rotation.y = d.yaw ?? 0;
+    node.scale.setScalar(d.scale ?? 1);
+    solids.push(node);
+  }
+  const obstructions = solids.map((node) => {
+    node.updateMatrixWorld(true);
+    return { node, bounds: new Box3().setFromObject(node, true) };
+  });
+  const entry = room.doors.find((door) => door.role === 'entry')!;
+  const ray = new Raycaster();
+  for (const origin of [
+    room.playerSpawn,
+    { ...entry.position, y: entry.position.y - entry.size.y / 2 },
+  ]) {
+    const eye = new Vector3().copy(origin);
+    eye.y += tuning.player.eyeHeight;
+    for (const p of room.spawnPoints) {
+      const feet = new Vector3(p.x, p.y ?? 0, p.z);
+      const left = feet
+        .clone()
+        .sub(eye)
+        .setY(0)
+        .normalize()
+        .cross(new Vector3(0, 1, 0));
+      for (const y of [0.6, 1.2, 1.65]) {
+        for (const x of [-0.22, 0, 0.22]) {
+          const direction = feet
+            .clone()
+            .add(new Vector3(0, y, 0))
+            .addScaledVector(left, x)
+            .sub(eye);
+          ray.far = direction.length() - 0.001;
+          ray.set(eye, direction.normalize());
+          expect(
+            obstructions.some(
+              ({ node, bounds }) =>
+                ray.ray.intersectsBox(bounds) &&
+                ray.intersectObject(node).length > 0,
+            ),
+            JSON.stringify({ origin, p, x, y }),
+          ).toBe(true);
+        }
+      }
+    }
+  }
 });
 it('prowadzi przez oba progi na podesty przedsionków', () => {
   reach(room.playerSpawn, point(0, 42.8));
@@ -91,6 +189,94 @@ it('prowadzi tunelem pod opartym regałem i na leżący regał', () => {
   expect(tunnel.some((p) => Math.abs(p.z + 9) < 1 && p.x > -7 && p.x < -3.6)).toBe(true);
   const top = reach(room.playerSpawn, point(-15, -15, 1.62));
   expect(top.some((p) => p.y > 0.5 && p.y < 1.6)).toBe(true);
+});
+
+it('prowadzi kapsułę gracza przez progi, rampy, schody i tunel', async () => {
+  const rapier = await initPhysics();
+  const world = new rapier.World({ x: 0, y: tuning.physics.gravity, z: 0 });
+  for (const b of room.blocks)
+    world.createCollider(
+      blockCollider(
+        rapier.ColliderDesc,
+        b.size,
+        b.position,
+        blockQuaternion(b.rotation),
+      ),
+    );
+  const height =
+    tuning.player.capsuleHeight / 2 + tuning.player.controllerOffset;
+  const player = new PlayerController(
+    42,
+    world,
+    { bus: new EventBus(), tuning },
+    {
+      ...room.playerSpawn,
+      y: height,
+    },
+  );
+  const idle = {
+    held: new Set<never>(),
+    pressed: new Set<never>(),
+    released: new Set<never>(),
+    lookDelta: { x: 0, y: 0 },
+  };
+  const settle = () => {
+    for (let i = 0; i < 10; i++) {
+      player.step(SIM_DT, idle);
+      world.step();
+    }
+  };
+  try {
+    world.step();
+    for (const [from, to] of [
+      [point(0, 40), point(0, 43)],
+      [point(14, -40), point(14, -43)],
+      [point(27.6, 31), point(27.6, 39.4, 1.2)],
+      [point(-27.6, 31), point(-27.6, 39.4, 1.2)],
+      [point(6.7, 40.2), point(9.5, 40.2, 1.2)],
+      [point(-6.7, 40.2), point(-9.5, 40.2, 1.2)],
+      [point(-16, -19.2), point(-16, -27.6, 4.2)],
+      [point(-4.5, -33), point(-13, -33, 4.2)],
+      [point(-29, -9.1), point(-29, -17, 4.2)],
+      [point(-29, 6.7), point(-29, -2, 4.2)],
+      [point(-5.2, -14), point(-5.2, -4)],
+      [point(-15, -6.6), point(-15, -15, 1.62)],
+    ] as const) {
+      player.teleport({ ...from, y: from.y + height });
+      settle();
+      const state = player.getState();
+      for (let i = 0; i < 240; i++) {
+        const { position, yaw: facing } = player.getState();
+        if (Math.hypot(position.x - to.x, position.z - to.z) < 0.15) break;
+        const yaw = Math.atan2(position.x - to.x, position.z - to.z);
+        player.step(SIM_DT, {
+          ...idle,
+          held: new Set(['moveForward']),
+          lookDelta: {
+            x: (facing - yaw) / tuning.player.lookSensitivity,
+            y: 0,
+          },
+        });
+        world.step();
+      }
+      const { position } = player.getState();
+      const label = JSON.stringify({
+        from,
+        to,
+        position,
+        start: state.position,
+      });
+      expect(
+        Math.hypot(position.x - to.x, position.z - to.z),
+        label,
+      ).toBeLessThan(0.15);
+      settle();
+      expect(player.getState().position.y - height, label).toBeCloseTo(to.y, 1);
+    }
+  } finally {
+    player.dispose();
+    world.free();
+  }
 });
 function footprint(b: (typeof room.blocks)[number]) {
   const swap = Math.abs(Math.cos(b.rotation?.y ?? 0)) < 0.001;

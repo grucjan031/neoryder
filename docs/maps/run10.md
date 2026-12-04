@@ -207,3 +207,50 @@ Scena do szybkiego sprawdzenia `?scene=room-test&room=run10&debug=1`. Na low
 podejdź od startu do beczki f02, powoli przesuwając skraj kadru przez ognisko.
 W H2 przejdź pod opartym regałem i wejdź po rampie na przewrócony regał.
 Sprawdź też mocowania napisów na słupach H4 i dojście od obu stron antresoli.
+
+## Przegląd błędów (2026-12-03)
+
+Pozycje w metrach, w kolejności (x, y, z). Dla usterek montażu podano pozycje sprzed poprawki.
+
+| Błąd | Pozycja | Poprawka |
+|---|---|---|
+| Oprawy przecinały słupy i ich głowice. | (−0.234, 10.91, −24), (10.891, 10.49, −24), (0.294, 10.49, 0), (−1.479, 10.49, 12), (10.879, 10.91, 12), (1.042, 10.91, 24), (0.394, 10.49, 36) | Oprawy odsunięto wzdłuż pasów kratownicy na podstawie obróconych AABB. Szkło i iskry przesunięto razem z oprawami. |
+| Oparty regał przecinał stojące regały. Część podłużnych trawersów nie zatrzymywała kapsuły. | (−6.4, 0, −9), (−3, 3, −11), (−3, 3, −7) | Rozdzielono obwiednie trzech modeli i dodano cienkie kolizje wzdłuż trawersów. Kapsuła przechodzi tunelem po posadzce. |
+| Na stanowisku nad przewróconym regałem kolizja tworzyła niewidoczną płaszczyznę nad ramą. Przy zejściu poza rampę spadek wynosił 1,62 m. | (−15, 1.62, −15) | Dodano widoczną blaszaną nawierzchnię od rampy i trzy odcinki poręczy. |
+| Niska przerwa pod poręczami na odsłoniętych schodach. | (−16.42, 3.15, −25.24), (−16.42, 3.36, −25.56), (−16.42, 3.78, −26.20), (−16.42, 3.99, −26.52), analogiczne biegi od wschodu i przy zachodnim pomoście | Dodano środkowe pasy do istniejących poręczy. |
+| Od strony tarasu można było próbować skoku ze skrzyń na dach biura. | Dach przy (−24.9, 7.45, −33.9) i (−19.9, 7.45, −37.9), przykładowa skrzynia przy (−19, 5.3, −29.1) | Odsłonięte krawędzie dachu mają widoczną osłonę z blachy do y = 9 m. |
+| Wybita roleta przecinała ścianę. Kartony przecinały obwiednie pozostałych rolet, a żebro nad wyjściem przechodziło przez prowadnice. | Roleta (−12, 1.2, 41.55), kartony (−21.78, 1.2, 40.23) i (11.62, 1.2, 40.61), pas nad bramą (14, 4.6, −41.64) | Cofnięto krawędź pasa poza prowadnice. Pozycje rolet wynikają z ich AABB, a rozmieszczenie kartonów uwzględnia zamontowane rolety. |
+| Podniesione rolety miały zastępcze nadproże niższe o 12 cm od dolnej krawędzi modelu. Brakowało kolizji prowadnic. | (0, 2.38, 41.48), (14, 2.38, −41.48), boczne prowadnice obu progów i doków (x osi bramy ± 2,44 m) | Kolizje odpowiadają kurtynom i prowadnicom. Dolna krawędź podniesionych kurtyn jest na 2,50 m, a przedsionki nadal są osiągalne. |
+| Pełne kolizje paneli klatki sięgały do przodu i tyłu na całej szerokości, choć siatka odgina się tylko przy rozcięciach. | (5.2, 0, −40.4), (8.5, 0, −40.4), (3.4, 0, −37.8), (8.5, 0, −37.2) | Zastąpiono pełne obwiednie cienkimi kolizjami prostych odcinków, odgiętych fragmentów i ram. |
+| Strzałka wyjścia odstawała od ściany, a punkt zielonego światła był odsunięty od widocznego źródła. | (12.3, 5.75, −41.68) i (14, 5.9, −40.1) | Strzałka ma pełną płytę montażową. Zielone światło jest pod oprawą na wsporniku i w odległości ponad 1,6 m od ściany. |
+| Rozbryzgi trzech snopów były 10 cm za wysoko względem nominalnego offsetu renderera. | (−14, 0.109, −5), (16, 0.109, −13), (0.5, 0.109, 26) | Snop kończy się na y = 0. Renderer odkłada pierścień 9 mm nad posadzką. |
+| Kwadratowe tekstury pęknięć, oleju i szkła były losowo rozciągane na dwóch osiach. | 52 decale posadzki, np. (22.4, 0.0125, 35.07), (11.78, 0.0125, 4.64), (24.11, 0.0125, 14.75) | Zachowano rozrzut skali i obrotu z generatora przy proporcji 1:1. Ponownie wyliczono odstępy warstw. |
+| Sylwetki spawnów były częściowo lub w całości widoczne od startu albo od bramy. | Punkty w tabeli poniżej | Przeniesiono 16 punktów za widoczną geometrię. Wszystkie 18 mieści kapsułę i ma dojście; liczba punktów w strefach spełnia próg mapy. |
+
+| Spawn przed poprawką | Spawn po poprawce |
+|---|---|
+| (−16.5, 0, 27) | (−21.25, 0, 23.35) |
+| (−15.29, 0, 22.21) | (−22.75, 0, 22) |
+| (−26.92, 0, 14.78) | (−28.15, 0, 16.95) |
+| (−13.7, 0, 3.25) | (−17.75, 0, −1.15) |
+| (−18, 0, 12) | (−24.6, 0, 8.5) |
+| (−24, 0, −7.5) | (−23.85, 0, −7.3) |
+| (−6.5, 0, −1.5) | (−4.75, 0, −1.5) |
+| (16.5, 0, 11) | (21.05, 0, 9.7) |
+| (20, 0, 5) | (22.6, 0, 7.2) |
+| (18, 0, −15) | (17.3, 0, −15.25) |
+| (9, 0, −9) | (9.9, 0, −13.15) |
+| (−8, 0, −1) | (−5.05, 0, −4.05) |
+| (−6.5, 0, 5) | (−3.9, 0, 3.05) |
+| (−17.8, 4.2, −34.5) | (−18.25, 4.2, −34.75) |
+| (12, 0, −31) | (10.75, 0, −30) |
+| (24, 0, −36) | (22.85, 0, −35.5) |
+
+Proceduralny rozsyp i osłony zostały przeliczone po zmianie obrysów. Zachowano 18 spawnów, sześć stref, oba progi, profil pogody i układ 15 palenisk.
+
+**Dla architekta**
+
+- `mapAudit` nadal zwraca dwa wpisy informacyjne `lampWithoutFixture` przy paleniskach (−15, 1.45, −2.4) i (10.5, 1.45, −15). Kod mierzy odległość do paneli i fizycznych brył, więc pomija płomień z `ambientFx: fire` widoczny nad paletami. [Reguła mocowania światła](../../src/world/mapAuditLayout.ts#L1133).
+- Reguła `spawnInView` sprawdza promień na jednej wysokości względem przybliżonych brył oraz ogranicza kąt i odległość. Przed poprawką pomijała m.in. sylwetkę przy (−15.29, 0, 22.21). Test mapy używa dziewięciu promieni na sylwetkę i siatek GLB przy obu wejściowych punktach obserwacji. [Test widoczności audytu](../../src/world/mapAuditLayout.ts#L261), [warunki zgłoszenia](../../src/world/mapAuditLayout.ts#L818).
+
+Rapier potwierdza przejście kapsuły gracza przez oba progi, obie rampy i oba biegi doków, oba biegi antresoli, schody obu odcinków pomostu, tunel i rampę H2. Zrzuty FPP, budżet GPU i próby skoków z ulepszeniami wymagają uruchomienia gry. Chromium w sesji audytu zwrócił `spawn EPERM`.

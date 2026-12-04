@@ -3,6 +3,7 @@ import { Box3, Euler, Matrix4, Quaternion, Raycaster, Vector3 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { expect, it } from 'vitest';
 import { tuning } from '../../src/core/tuning';
+import mapModelBounds from '../../src/data/render/mapModelBounds.json';
 import { wallDecalFitsBlock } from '../../src/world/dressingSchema';
 import { roomDefinitions } from '../../src/world/rooms';
 const room = roomDefinitions.get('run10')!;
@@ -28,13 +29,83 @@ const isFire = (b: (typeof blocks)[number]) =>
   b.model === 'ab_burn_barrel' ||
   b.model === 'ab_pallet_fire' ||
   b.model === 'ab_candle_shrine';
+const measured = new Map(Object.entries(mapModelBounds));
+
+it('oddziela obrócone obwiednie modeli i oprawy od głowic słupów', () => {
+  const props = blocks.flatMap((b) => {
+    if (!b.model) return [];
+    const data = measured.get(b.model)!;
+    const bounds = new Box3(
+      new Vector3().fromArray(data.min),
+      new Vector3().fromArray(data.max),
+    )
+      .translate(new Vector3(0, -b.size.y / 2, 0))
+      .applyMatrix4(local(b).invert());
+    return [{ name: b.model, bounds }];
+  });
+  const capitals = blocks
+    .filter((b) => b.ceiling && b.position.y === 10.55 && b.size.x === 1.5)
+    .map((b) =>
+      new Box3().setFromCenterAndSize(
+        new Vector3().copy(b.position),
+        new Vector3().copy(b.size),
+      ),
+    );
+  for (const d of room.decor!) {
+    const data = measured.get(d.model)!;
+    const bounds = new Box3(
+      new Vector3().fromArray(data.min).multiplyScalar(d.scale ?? 1),
+      new Vector3().fromArray(data.max).multiplyScalar(d.scale ?? 1),
+    )
+      .applyMatrix4(new Matrix4().makeRotationY(d.yaw ?? 0))
+      .translate(new Vector3().copy(d.position));
+    const interior = bounds.clone().expandByScalar(-0.002);
+    const overlap = props.find((prop) => interior.intersectsBox(prop.bounds));
+    expect(overlap?.name, JSON.stringify(d)).toBeUndefined();
+    if (d.model.startsWith('ab_ceiling_lamp')) {
+      expect(
+        capitals.some((b) => interior.intersectsBox(b)),
+        JSON.stringify(d),
+      ).toBe(false);
+      expect(
+        blocks.some(
+          (b) =>
+            b.ceiling &&
+            Math.abs(b.position.y - b.size.y / 2 - bounds.max.y) < 0.001 &&
+            gap({ ...d.position, y: bounds.max.y }, b) < 0.001,
+        ),
+        JSON.stringify(d),
+      ).toBe(true);
+    }
+    props.push({ name: d.model, bounds });
+  }
+});
 
 it('mocuje szyld do widocznej konstrukcji', () => {
-  for (const s of room.signs!)
+  for (const s of room.signs!) {
+    const frame = tuning.city.signFrameM;
+    const plane = new Matrix4()
+      .makeRotationY(s.yaw)
+      .setPosition(new Vector3().copy(s.position));
+    const corners = [-1, 1].flatMap((x) =>
+      [-1, 1].map((y) =>
+        new Vector3(
+          (x * (s.size.w + frame)) / 2,
+          (y * (s.size.h + frame)) / 2,
+          -frame / 2,
+        ).applyMatrix4(plane),
+      ),
+    );
     expect(
-      blocks.some((b) => gap(s.position, b) < 0.101),
+      blocks.some(
+        (b) =>
+          !b.model &&
+          b.material === 'machine' &&
+          corners.every((p) => gap(p, b) < 0.001),
+      ),
       JSON.stringify(s),
     ).toBe(true);
+  }
 });
 
 it('mocuje cały decal ścienny do widocznej ściany lub płyty opartej na konstrukcji', async () => {
@@ -141,6 +212,46 @@ it('oddziela przecinające się warstwy decali posadzki', () => {
           JSON.stringify([d, other.d]),
         ).toBeGreaterThanOrEqual(0.002 - 1e-8);
 });
+
+it('opiera narożniki decali podłogowych i floorY świateł na płytach posadzki', () => {
+  const floors = blocks.filter((b) => b.walkable && !b.rotation && !b.model);
+  const onFloor = (p: Vector3, offset: number) =>
+    floors.some((b) => {
+      const top = b.position.y + b.size.y / 2;
+      return (
+        p.y >= top - 1e-8 &&
+        p.y <= top + offset &&
+        gap(new Vector3(p.x, top, p.z), b) < 1e-6
+      );
+    });
+  for (const d of room.decals!.filter((d) => d.surface === 'floor')) {
+    const plane = new Matrix4()
+      .makeRotationY(d.yaw)
+      .setPosition(new Vector3().copy(d.position));
+    for (const x of [-1, 1])
+      for (const z of [-1, 1])
+        expect(
+          onFloor(
+            new Vector3((x * d.size.w) / 2, 0, (z * d.size.h) / 2).applyMatrix4(
+              plane,
+            ),
+            0.05,
+          ),
+          JSON.stringify(d),
+        ).toBe(true);
+  }
+  for (const l of room.lights!) {
+    const position = new Vector3().copy(l.position);
+    expect(
+      onFloor(position.clone().setY(l.floorY!), 1e-6),
+      JSON.stringify(l),
+    ).toBe(true);
+    expect(
+      blocks.every((b) => gap(position, b) > 0.001),
+      JSON.stringify(l),
+    ).toBe(true);
+  }
+});
 it('zasila halę wyłącznie ogniskami: 10–15 źródeł, bez czerwieni i stożków', () => {
   expect(room.lights!.length).toBeLessThanOrEqual(64);
   const fire = room.lights!.filter((l) => l.flicker?.pattern === 'fire');
@@ -242,6 +353,7 @@ it('ma trzy snopy zimnego światła pod dziurami w dachu z kałużą i kapaniem'
   expect(shafts).toHaveLength(3);
   for (const s of shafts) {
     expect(s.color).toBe('#3d7bff');
+    expect(s.position.y - s.size.y).toBeCloseTo(room.playerSpawn.y, 3);
     const x = s.position.x,
       z = s.position.z;
     const roof = blocks.filter((b) => b.ceiling && b.position.y > 12);

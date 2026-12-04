@@ -205,9 +205,11 @@ export function stairsSolid(
     const edgeX = x + dz * (width / 2 - 0.06) * side;
     const edgeZ = z + dx * (width / 2 - 0.06) * side;
     const angle = Math.atan2(top, run);
-    box(k, edgeX + dx * run / 2, top / 2 + 1.03, edgeZ + dz * run / 2,
-      dx ? Math.hypot(run, top) : 0.07, 0.07, dz ? Math.hypot(run, top) : 0.07, 'trim',
-      { rotation: vec(-dz * angle, 0, dx * angle) });
+    const railLength = Math.hypot(run, top);
+    for (const [height, thickness] of [[1.03, 0.07], [0.48, 0.24]])
+      box(k, edgeX + dx * run / 2, top / 2 + height, edgeZ + dz * run / 2,
+        dx ? railLength : 0.07, thickness, dz ? railLength : 0.07, 'trim',
+        { rotation: vec(-dz * angle, 0, dx * angle) });
     for (let i = 0; i < count; i += 4) {
       const t = (i + 0.5) * depth;
       box(k, edgeX + dx * t, (i + 1) * stepH + 0.48, edgeZ + dz * t, 0.08, 0.96, 0.08, 'metal');

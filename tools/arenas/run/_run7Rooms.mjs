@@ -19,18 +19,30 @@ import {
   Y_L0_CEIL,
   Y_L1,
   Y_L1_CEIL,
+  Y_POOL,
   Y_SALON_CEIL,
+  arcLamp,
   biometricArch,
   box,
   ceilingCovePanel,
   chandelierLinear,
   deco,
+  deck,
   holdingCageBars,
+  prop,
   recessedLedStrip,
   rug,
   solid,
   waistDivider,
 } from './_run7Kit.mjs';
+
+function elevatorCallPanel(k, x, y, z, yaw) {
+  deco(k, 'res_elevator_call_panel', x, y, z, yaw);
+  box(k, x, y + 0.7, z, 0.38, 1.4, 0.18, 'metal', {
+    visible: false,
+    walkable: false,
+  });
+}
 
 /** R1 — Hol Wejściowy i Foyer z Szatnią (L0, X ∈ [-10, 10], Z ∈ [4, 16], y = 0.0 m). */
 function buildRoomR1(k, p) {
@@ -67,7 +79,7 @@ function buildRoomR1(k, p) {
   });
   // Portal szybu windy Stop 1 (L0, doorSide: "n", Z = 13.7) i panel wezwania (-1.65, 0.0, 13.58).
   deco(k, 'res_elevator_shaft_door', 0, Y_L0, 13.7, PI);
-  deco(k, 'res_elevator_call_panel', -1.65, Y_L0, 13.58, PI);
+  elevatorCallPanel(k, -1.65, Y_L0, 13.39, PI);
 
   // Kordon dwóch bramek biometrycznych `res_biometric_arch` (Z = 8.2):
   // Zachodnia na osi startu gracza (-4, 0, 12) -> portal Salonu, wschodnia na X = +4.0.
@@ -138,9 +150,9 @@ function buildRoomR2(k, p) {
   for (const x of [8.3, 10.1]) p.prop('res_bar_stool', x, -8.5, Y_L0);
   p.prop('res_side_table', 5.8, -6.5, Y_L0);
   deco(k, 'res_table_lamp', 5.8, Y_L0 + 0.57, -6.5);
-  p.prop('res_arc_floor_lamp', 6.0, -4.1, Y_L0, 2);
+  arcLamp(k, p, 6.0, -4.1, Y_L0, 2);
   p.prop('res_side_table', -9.2, -6.8, Y_L0);
-  p.prop('res_arc_floor_lamp', -10.4, -8.5, Y_L0, 1);
+  arcLamp(k, p, -10.4, -8.5, Y_L0, 1);
   p.prop('res_wine_rack_wall', 9.2, -10.85, Y_L0, 0);
   p.prop('res_ficus_planter', 5.2, -14.2, Y_L0, 0);
 
@@ -164,8 +176,8 @@ function buildRoomR2(k, p) {
   p.prop('res_ficus_planter', 13.8, -16.8, Y_L0, 0);
 
   // Obrazy `res_wall_art_triptych` na południowej ścianie Salonu (Z = +3.80, X = -7.5 z EE-11 oraz X = +7.5).
-  deco(k, 'res_wall_art_triptych', -7.5, Y_L0 + 1.55, 3.74, PI);
-  deco(k, 'res_wall_art_triptych', 7.5, Y_L0 + 1.55, 3.74, PI);
+  deco(k, 'res_wall_art_triptych', -7.5, Y_L0 + 1.44, 3.63, PI);
+  deco(k, 'res_wall_art_triptych', 7.5, Y_L0 + 1.44, 3.63, PI);
 
   // 6. Wyposażenie Antresoli Salonu `R2-M` (y = +4.80 m, poza spawnami (-14.4,4.8,-1) i (14.4,4.8,-1)):
   p.prop('res_lounge_armchair', -6.8, -17.1, Y_L1, 0);
@@ -212,10 +224,10 @@ function buildRoomR3(k, p) {
   p.prop('res_dining_credenza', -18.6, -4.8, Y_L0);
   waistDivider(k, p, -19.5, Y_L0, -2.2, 2.4, 0.38);
   p.prop('res_ficus_planter', -28.4, 2.8, Y_L0, 0);
-  p.prop('res_ficus_planter', -18.8, 3.2, Y_L0, 0);
+  p.prop('res_ficus_planter', -18.8, 3.0, Y_L0, 0);
 
   // Obraz ścienny i oprawy sufitowe w Jadalni R3.
-  deco(k, 'res_wall_art_triptych', -16.22, Y_L0 + 1.5, -3.5, -Q);
+  deco(k, 'res_wall_art_triptych', -16.37, Y_L0 + 1.4, -3.5, -Q);
   chandelierLinear(k, -26.5, Y_L0_CEIL, -1.0, Q);
   recessedLedStrip(k, -23.0, Y_L0_CEIL, -4.5, 0);
   recessedLedStrip(k, -23.0, Y_L0_CEIL, 2.5, 0);
@@ -252,15 +264,20 @@ function buildRoomR4(k, p) {
 
 /** R5 — Kryty Basen i Ogród Zimowy „Pawilon Deszczu” (L0 E, X ∈ [16, 30], Z ∈ [-18, 4], y = 0.0 m). */
 function buildRoomR5(k, p) {
-  // Niecka Krytego Basenu `res_indoor_pool_basin` (6.0 × 0.45 × 14.0 m) wpuszczona w posadzkę R5
-  // (X ∈ [20, 26], Z ∈ [-14, 0], wierzch wody na y = 0.00 m z `walkable: true` — gracz i AI mogą biec przez wodę!).
-  k.arena.block({
-    model: 'res_indoor_pool_basin',
-    size: { x: 6, y: 0.45, z: 14 },
-    position: { x: 23, y: Y_L0 - 0.225, z: -7 },
-    material: MAT_MARBLE,
-    instance: true,
-    walkable: true,
+  deco(k, 'res_indoor_pool_basin', 23, Y_L0 - 0.45, -7);
+  // Płyta ruchu tuż pod lustrem wody zachowuje widoczne dno i stopnie modelu.
+  deck(k, R(20.4, 25.6, -13.6, -0.4), Y_POOL, 'machine', 0.27, {
+    visible: false,
+  });
+  for (const rect of [
+    R(20, 20.4, -14, 0),
+    R(25.6, 26, -14, 0),
+    R(20.4, 25.6, -14, -13.6),
+    R(20.4, 25.6, -0.4, 0),
+  ])
+    deck(k, rect, Y_L0, MAT_MARBLE, 0.45, { visible: false });
+  deck(k, R(20.55, 25.45, -1.13, -0.65), Y_L0 - 0.09, 'metal', 0.18, {
+    visible: false,
   });
   k.fx('steam', 23.0, Y_L0 + 0.1, -10.5, 0.8);
   k.fx('steam', 23.0, Y_L0 + 0.1, -3.5, 0.8);
@@ -297,11 +314,7 @@ function buildRoomR6(k, p) {
 
   // Ściana narzędziowa `res_garage_tool_wall` (3.4 × 2.2 × 0.45 m) na ścianie północnej (Z = +4.2)
   // ze stołem diagnostycznym, obok raportu Easter Egg #1 (`res_ee_run1_forklift_memo.webp` na X = -18.0).
-  deco(k, 'res_garage_tool_wall', -16.8, Y_L0 + 0.4, 4.42, 0);
-  p.reserve(R(-18.6, -15.0, 4.2, 5.1), Y_L0);
-  box(k, -16.8, Y_L0 + 0.5, 4.65, 3.4, 1.0, 0.5, 'metal', {
-    walkable: false,
-  });
+  p.prop('res_garage_tool_wall', -16.8, 4.56, Y_L0);
 
   // Kolumna szybkiego ładowania EV (X = -24.2, Z = +13.5).
   p.prop('res_ev_charger_pillar', -24.2, 13.5, Y_L0);
@@ -313,8 +326,8 @@ function buildRoomR6(k, p) {
 
   deco(k, 'city_shutter', -29.75, Y_L0, 8.2, Q);
   deco(k, 'city_shutter', -29.75, Y_L0, 12.8, Q);
-  deco(k, 'city_pipe_run', -29.7, Y_L0, 5.2, Q);
-  deco(k, 'city_ac_unit', -25.0, Y_L0 + 3.2, 15.75, PI);
+  deco(k, 'city_pipe_run', -29.74, Y_L0, 5.2, Q, 0.72);
+  deco(k, 'city_ac_unit', -25.0, Y_L0 + 3.42, 15.8, PI);
 
   for (const x of [-26.0, -20.0, -14.0]) {
     recessedLedStrip(k, x, Y_L0_CEIL, 7.2, 0);
@@ -325,7 +338,7 @@ function buildRoomR6(k, p) {
 
 /** R7 — Pokój Ochrony Parteru i Zbrojownia Straży (L0 SE, X ∈ [10, 30], Z ∈ [4, 16], y = 0.0 m). */
 function buildRoomR7(k, p) {
-  // Konsole monitoringu obwodowego wokół spawnu #10 (18, 0, 10) — z pełnym marginesem > 1.5 m od spawnu i lasera X = 24.0.
+  // Konsole monitoringu obwodowego. Spawn #10 (22, 0, 13) osłania południowe ościeże.
   p.prop('res_recording_console', 18.0, 6.6, Y_L0, 0);
   p.prop('res_lounge_armchair', 18.0, 5.5, Y_L0, 0);
   p.prop('res_security_console', 18.0, 13.4, Y_L0, 2);
@@ -352,7 +365,7 @@ function buildRoomR7(k, p) {
   p.prop('res_drone_charging_dock', 26.8, 5.4, Y_L0);
 
   // Ściana monitorów CCTV `res_cctv_monitor_wall` na południowej ścianie R7 (Z = +15.78).
-  deco(k, 'res_cctv_monitor_wall', 18.0, Y_L0 + 0.9, 15.78, PI);
+  deco(k, 'res_cctv_monitor_wall', 18.0, Y_L0 + 0.65, 15.61, PI);
   deco(k, 'wh_wall_terminal', 10.22, Y_L0 + 1.2, 6.2, Q);
   deco(k, 'mall_security_fixture', 10.22, Y_L0 + 1.25, 13.8, Q);
 
@@ -367,9 +380,9 @@ function buildRoomR7(k, p) {
 function buildRoomR8(k, p) {
   // 1. GŁÓWNA TABLICA ŚLEDCZA „OPERACJA ISKRA” `res_investigation_board_iskra` (3.2 × 1.8 × 0.22 m)
   // na centralnej ścianie północnej gabinetu (X = 0.0, Y = 5.85, Z = -29.78).
-  p.prop('res_investigation_board_iskra', 0, -29.69, Y_L1 + 1.05);
-  // Dedykowana listwa oświetleniowa `light_panel` nad Tablicą Śledczą „Iskra”.
-  box(k, 0, Y_L1 + 3.05, -29.72, 3.6, 0.08, 0.18, 'light_panel', {
+  p.prop('res_investigation_board_iskra', 0, -29.58, Y_L1 + 1.05);
+  // Listwa mieści się między pionowymi listwami ściany i dolega do okładziny.
+  box(k, 0, Y_L1 + 3.05, -29.72, 3.4, 0.08, 0.18, 'light_panel', {
     walkable: false,
   });
 
@@ -414,7 +427,7 @@ function buildRoomR9(k, p) {
   p.prop('res_bookshelf_wall', -21.0, -27.2, Y_L1, 0);
   p.prop('res_bookshelf_wall', -21.0, -20.8, Y_L1, 0);
   p.prop('res_bookshelf_wall', -25.6, -29.3, Y_L1, 0);
-  p.prop('res_bookshelf_wall', -25.6, -18.7, Y_L1, 2);
+  p.prop('res_bookshelf_wall', -25.6, -18.82, Y_L1, 2);
 
   // Strefa czytelnicza z Holo-Globusem `res_holo_globe_stand` i stolikiem z księgami Easter Egg #9.
   p.prop('res_holo_globe_stand', -25.8, -24.5, Y_L1, 0);
@@ -422,11 +435,11 @@ function buildRoomR9(k, p) {
   p.prop('res_lounge_armchair', -28.2, -24.0, Y_L1, 1);
   p.prop('res_side_table', -28.2, -22.6, Y_L1);
   deco(k, 'res_table_lamp', -28.2, Y_L1 + 0.57, -22.6);
-  p.prop('res_arc_floor_lamp', -28.2, -25.5, Y_L1, 1);
+  arcLamp(k, p, -28.2, -25.5, Y_L1, 1);
   p.prop('res_ottoman', -27.0, -22.7, Y_L1);
   p.prop('res_colonel_desk', -16.0, -24.0, Y_L1, 1);
   p.prop('res_lounge_armchair', -17.6, -24.0, Y_L1, 1);
-  p.prop('res_decor_shelf', -13.2, -28.8, Y_L1);
+  p.prop('res_decor_shelf', -13.29, -28.8, Y_L1);
   p.prop('res_ficus_planter', -28.4, -19.6, Y_L1, 1);
   p.prop('res_ficus_planter', -28.4, -28.4, Y_L1, 1);
 
@@ -503,10 +516,10 @@ function buildRoomR11(k, p) {
   p.prop('res_tv_acoustic_wall', -10.0, -30.55, Y_L1, 2);
   p.prop('res_lounge_armchair', -20.6, -38.7, Y_L1, 1);
   p.prop('res_side_table', -19.2, -38.7, Y_L1);
-  p.prop('res_arc_floor_lamp', -22.7, -38.1, Y_L1, 1);
+  arcLamp(k, p, -21.9, -38.45, Y_L1, 1);
   for (const x of [-16.2, -11.8]) {
     p.prop('res_nightstand', x, -35.7, Y_L1);
-    deco(k, 'res_table_lamp', x, Y_L1 + 0.6, -35.7);
+    deco(k, 'res_table_lamp', x + 0.1, Y_L1 + 0.58, -35.72);
   }
   p.prop('res_ottoman', -14.0, -32.8, Y_L1);
 
@@ -514,8 +527,8 @@ function buildRoomR11(k, p) {
   // 2 szafy `res_wardrobe_glass` (3.2 × 2.4 × 0.85 m), ścianka ekspozycyjna na X = +1.5, Z = -36.0 (nośnik EE-02!)
   // oraz gablota zegarków `res_luxury_watch_case`.
   // Szafy przy wschodniej i południowej ścianie, żeby pas wzdłuż szyby północnej był wolny.
-  p.prop('res_wardrobe_glass', 3.375, -32.1, Y_L1, -1);
-  p.prop('res_wardrobe_glass', 0.3, -30.65, Y_L1, 2);
+  p.prop('res_wardrobe_glass', 3.25, -32.1, Y_L1, -1);
+  p.prop('res_wardrobe_glass', 0.3, -30.76, Y_L1, 2);
   p.prop('res_luxury_watch_case', -8.8, -35.5, Y_L1, 1);
   p.prop('res_ottoman', -4.2, -36.0, Y_L1);
 
@@ -563,7 +576,9 @@ function buildRoomR13(k, p) {
   // Fotel Przesłuchań z Pasami `res_interrogation_chair` (1.25 × 1.45 × 1.35 m),
   // Krata Odpływowa w posadzce pod fotelem oraz nisko zawieszona zimno-biała Lampa Przesłuchań (`light_panel`).
   p.prop('res_interrogation_chair', -19.0, 24.0, Y_B, 0);
-  deco(k, 'res_floor_drain_grate', -19.0, Y_B - 0.052, 24.0);
+  prop(k, 'res_floor_drain_grate', -19.0, 24.0, Y_B - 0.052, 0, {
+    walkable: true,
+  });
   box(k, -19.0, -0.455, 24.0, 0.06, 0.91, 0.06, 'metal', {
     ceiling: true,
     walkable: false,
@@ -588,7 +603,7 @@ function buildRoomR13(k, p) {
 
   // 4. Lustro Weneckie na ścianie zachodniej (X = -27.76, Z = +24.0) oraz Konsola Nagrań `res_recording_console`
   // (X = -26.2, Z = +24.0 — 3.75 m na zachód od spawnu #17 (-22, -4.8, 24)).
-  deco(k, 'res_oneway_mirror', -27.77, Y_B + 0.8, 24.0, Q);
+  deco(k, 'res_oneway_mirror', -27.655, Y_B + 0.8, 24.0, Q);
   p.prop('res_recording_console', -26.2, 24.0, Y_B, 1);
   p.prop('res_lounge_armchair', -24.9, 24.0, Y_B, -1);
 
@@ -596,13 +611,13 @@ function buildRoomR13(k, p) {
   p.prop('res_tactical_gun_cabinet', -26.2, 17.0, Y_B);
   p.prop('lab_cryo_server_rack', -23.2, 17.0, Y_B, 0);
   p.prop('res_recording_console', -15.5, 17.2, Y_B);
-  deco(k, 'city_pipe_run', -27.7, Y_B, 19.0, Q);
-  deco(k, 'city_ac_unit', -20.0, Y_B + 3.2, 16.25, 0);
+  deco(k, 'city_pipe_run', -27.74, Y_B, 19.0, Q, 0.72);
+  deco(k, 'city_ac_unit', -20.0, Y_B + 3.42, 16.2, 0);
   deco(k, 'wh_wall_terminal', -10.22, Y_B + 1.2, 24.0, -Q);
 
   for (const x of [-24.0, -19.0, -14.0]) {
     recessedLedStrip(k, x, Y_B_CEIL, 19.5, 0);
-    recessedLedStrip(k, x, Y_B_CEIL, 24.0, 0);
+    if (x !== -19.0) recessedLedStrip(k, x, Y_B_CEIL, 24.0, 0);
     recessedLedStrip(k, x, Y_B_CEIL, 27.5, 0);
   }
 }
@@ -614,7 +629,7 @@ function buildRoomR14(k, p) {
     walkable: false,
   });
   deco(k, 'res_elevator_shaft_door', 0, Y_B, 16.3, 0);
-  deco(k, 'res_elevator_call_panel', 1.65, Y_B, 16.42, 0);
+  elevatorCallPanel(k, 1.65, Y_B, 16.61, 0);
 
   // Kamienno-dębowy Stół Degustacyjny w centrum Winiarni (X = 0.0, Z = +26.2 — poza spawnem #18 (0,-4.8,21) i punktem C (0,-4.8,24))
   // z kartą degustacyjną Easter Egg #7 (`res_ee_vintage_2048_wine.webp`).
@@ -647,7 +662,7 @@ function buildRoomR14(k, p) {
 /** R15 — Podziemny Bunkier Ochrony, Serwerownia i Śluza Ewakuacyjna (Piwnica B SE, X ∈ [10, 28], Z ∈ [16, 32], y = -4.80 m). */
 function buildRoomR15(k, p) {
   // 1. Wielka Ściana Monitorów CCTV `res_cctv_monitor_wall` (4.0 × 2.4 × 0.25 m) na ścianie wschodniej (X = +27.78, Z = +21.5).
-  deco(k, 'res_cctv_monitor_wall', 27.78, Y_B + 0.9, 21.5, -Q);
+  deco(k, 'res_cctv_monitor_wall', 27.61, Y_B + 0.65, 21.5, -Q);
 
   // 2. Szafy serwerowe Orbis Grid wokół pola wyładowań UPS `bunker-ups-discharge` (23.5, -3.8, 25.0).
   for (const x of [21.5, 23.5, 25.5])
@@ -669,8 +684,8 @@ function buildRoomR15(k, p) {
   p.prop('res_holo_globe_stand', 13.8, 20.6, Y_B, 0);
   p.prop('res_drone_charging_dock', 12.4, 27.6, Y_B, 1);
   p.prop('res_coat_closet', 26.6, 26.6, Y_B, -1);
-  deco(k, 'city_ac_unit', 24.0, Y_B + 3.2, 16.25, 0);
-  deco(k, 'city_pipe_run', 27.7, Y_B, 29.0, -Q);
+  deco(k, 'city_ac_unit', 24.0, Y_B + 3.42, 16.2, 0);
+  deco(k, 'city_pipe_run', 27.74, Y_B, 29.0, -Q, 0.72);
   deco(k, 'wh_wall_terminal', 10.22, Y_B + 1.2, 24.0, Q);
   deco(k, 'mall_security_fixture', 16.2, Y_B + 1.25, 31.78, PI);
 

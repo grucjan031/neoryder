@@ -1,5 +1,4 @@
 import { expect, it } from 'vitest';
-import { execFileSync } from 'node:child_process';
 import { ArenaNavigation } from '../../src/world/arenaNavigation';
 import { roomDefinitions } from '../../src/world/rooms';
 import { tuning } from '../../src/core/tuning';
@@ -17,21 +16,23 @@ function reach(a: ReturnType<typeof point>, b: ReturnType<typeof point>) {
   expect(arrived!.y).toBeCloseTo(b.y, 1);
   return path;
 }
-it('łączy start z windą i osiemnastoma kieszeniami na dwóch poziomach', () => {
+it('łączy oba portale z osiemnastoma kieszeniami na dwóch poziomach', () => {
   expect(room.spawnPoints).toHaveLength(18);
   expect(room.spawnPoints.filter((p) => p.y === 4.8)).toHaveLength(2);
-  for (const p of [...room.spawnPoints, point(14, -38.5)])
+  for (const p of [
+    ...room.spawnPoints,
+    ...room.doors.map((door) => ({ ...door.position, y: 0 })),
+  ])
     reach(room.playerSpawn, point(p.x, p.z, p.y));
 });
-it('generator opisuje osiem stref dworca', () => {
-  const script =
-    "import build from './tools/arenas/run/run9.mjs';console.log(JSON.stringify(build().metadata.zones.map(z=>z.name)))";
-  const names = JSON.parse(
-    execFileSync(process.execPath, ['--input-type=module', '-e', script], {
-      encoding: 'utf8',
-    }),
-  );
-  expect(names).toEqual([
+it('generator opisuje osiem stref dworca', async () => {
+  const generator = '../../tools/arenas/run/run9.mjs';
+  const {
+    default: build,
+  }: {
+    default: () => { metadata: { zones: { name: string }[] } };
+  } = await import(generator);
+  expect(build().metadata.zones.map((zone) => zone.name)).toEqual([
     'Hala biletowa',
     'Pasaż „Peron Zero”',
     'Przechowalnia bagażu',
@@ -147,6 +148,17 @@ it('chroni oba brzegi toru i zachowuje cztery pary przejść z posadzką', () =>
           b.position.y + b.size.y / 2 >= 1.099,
       );
       expect(barrier, JSON.stringify([x, edge])).toBe(!door);
+      if (!door)
+        expect(
+          room.blocks.some(
+            (b) =>
+              b.material === 'glass_clear' &&
+              b.position.z === edge &&
+              Math.abs(x - b.position.x) < b.size.x / 2 &&
+              b.position.y + b.size.y / 2 >= 1.799 &&
+              b.position.y - b.size.y / 2 <= 1.101,
+          ),
+        ).toBe(true);
       if (door)
         expect(
           room.blocks.some(
@@ -158,6 +170,28 @@ it('chroni oba brzegi toru i zachowuje cztery pary przejść z posadzką', () =>
           ),
         ).toBe(true);
     }
+  }
+});
+it('zostawia prześwit dla kapsuły w każdym skanerze', () => {
+  const scanners = room.decor!.filter((d) => d.model === 'bw_stn_scanner_arch');
+  expect(scanners).toHaveLength(6);
+  for (const {
+    position: { x, z },
+  } of scanners) {
+    const proxies = room.blocks.filter(
+      (b) =>
+        b.visible === false &&
+        b.position.z === z &&
+        Math.abs(b.position.x - x) < 0.7,
+    );
+    expect(proxies).toHaveLength(3);
+    for (const b of proxies)
+      expect(
+        Math.abs(b.position.x - x) - b.size.x / 2 >=
+          tuning.player.capsuleRadius ||
+          b.position.y - b.size.y / 2 >= tuning.player.capsuleHeight,
+        JSON.stringify(b),
+      ).toBe(true);
   }
 });
 it('utrzymuje nachylenie biegów i prześwit do poziomych pokładów i stropów', () => {
@@ -205,6 +239,24 @@ function footprint(b: (typeof room.blocks)[number]) {
     hz: (swap ? b.size.x : b.size.z) / 2,
   };
 }
+it('zostawia prostą drogę przez każdą parę drzwi wagonów', () => {
+  for (const x of [-5, 5, 15, 25]) {
+    for (const b of room.blocks) {
+      if (
+        b.position.y + b.size.y / 2 <= 0 ||
+        b.position.y - b.size.y / 2 >= tuning.player.capsuleHeight
+      )
+        continue;
+      const r = footprint(b);
+      const dx = Math.max(0, Math.abs(x - r.x) - r.hx);
+      const dz = Math.max(0, r.z - r.hz + 23, -31 - (r.z + r.hz));
+      expect(
+        Math.hypot(dx, dz),
+        JSON.stringify([x, b.position]),
+      ).toBeGreaterThanOrEqual(tuning.player.capsuleRadius);
+    }
+  }
+});
 it('kapsuły posiłków i gracza mieszczą się między przeszkodami', () => {
   for (const p of [room.playerSpawn, ...room.spawnPoints]) {
     const y = p.y ?? 0;
