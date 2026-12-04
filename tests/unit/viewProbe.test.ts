@@ -1,5 +1,6 @@
 import {
   BoxGeometry,
+  DefaultLoadingManager,
   Group,
   Mesh,
   MeshBasicMaterial,
@@ -10,6 +11,56 @@ import {
 import type { WebGLRenderer } from 'three';
 import { expect, it } from 'vitest';
 import { createViewProbe } from '../../src/render/viewProbe';
+
+it('czeka na oba modele przed następnym krokiem porównania', async () => {
+  const manager = DefaultLoadingManager;
+  const start = manager.onStart;
+  const load = manager.onLoad;
+  const wait = createViewProbe(
+    new Scene(),
+    new PerspectiveCamera(),
+    {} as WebGLRenderer,
+  ).trackAssetLoads();
+  try {
+    manager.itemStart('model-a');
+    manager.itemStart('model-b');
+    let ready = false;
+    const finished = wait().then(() => {
+      ready = true;
+    });
+    manager.itemEnd('model-a');
+    await Promise.resolve();
+    expect(ready).toBe(false);
+    manager.itemEnd('model-b');
+    await finished;
+    expect(ready).toBe(true);
+  } finally {
+    manager.onStart = start;
+    manager.onLoad = load;
+  }
+});
+
+it('mierzy dystans korzenia i oddziela siatki w kadrze od siatek za kamerą', () => {
+  const scene = new Scene();
+  const camera = new PerspectiveCamera(60, 1, 0.1, 1000);
+  const root = new Group();
+  root.position.z = -150;
+  const surface = new Mesh(new BoxGeometry(), new MeshBasicMaterial());
+  const behind = surface.clone();
+  behind.position.z = 200;
+  const marker = new Group();
+  marker.name = 'executeMarker';
+  root.add(marker, surface, behind);
+  scene.add(root);
+  scene.updateMatrixWorld();
+  const probe = createViewProbe(scene, camera, {} as WebGLRenderer);
+  expect(probe.enemyDistances().enemies).toEqual([
+    { distance: 150, meshes: 2, inFrame: 1 },
+  ]);
+  expect(surface.visible).toBe(true);
+  surface.geometry.dispose();
+  surface.material.dispose();
+});
 
 it('liczy widoczną instancję cywila, zachowuje stan ukrytego cywila i przywraca światło', () => {
   const scene = new Scene();

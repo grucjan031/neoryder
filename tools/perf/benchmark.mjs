@@ -28,6 +28,7 @@ const { values } = parseArgs({
     scenario: { type: 'string', default: 'all' },
     mission: { type: 'string' },
     'profile-views': { type: 'string' },
+    'compare-builds': { type: 'string' },
     features: { type: 'string' },
     'startup-only': { type: 'boolean' },
     'cpu-only': { type: 'boolean' },
@@ -1104,7 +1105,7 @@ if (values['profile-views']) {
     graphicsInfo,
     launch: () => chromium.launch({ args: launchArgs() }),
   });
-  if (values.md) {
+  if (values.md && !values['compare-builds']) {
     const { viewMarkdown } = await import('./viewMarkdown.mjs');
     const report = await viewMarkdown(dir);
     const startup = [];

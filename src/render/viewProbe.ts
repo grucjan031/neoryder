@@ -1,4 +1,5 @@
 import {
+  DefaultLoadingManager,
   Frustum,
   InstancedBufferGeometry,
   InstancedMesh,
@@ -9,6 +10,7 @@ import {
   Points,
   PointLight,
   SpotLight,
+  Vector3,
 } from 'three';
 import type { Camera, Object3D, Scene, WebGLRenderer } from 'three';
 import { tuning } from '../core/tuning';
@@ -126,6 +128,7 @@ export function createViewProbe(
         set(t, 'fogStrength', 0);
         set(scene, 'fog', null);
         break;
+      case 'comparison':
       case 'rim':
       case 'lights':
       case 'panorama':
@@ -155,9 +158,10 @@ export function createViewProbe(
           node.visible &&
           (node instanceof PointLight || node instanceof SpotLight) &&
           ++lights > 4) ||
-        (feature === 'weather' && weather(node)) ||
+        ((feature === 'weather' || feature === 'comparison') &&
+          weather(node)) ||
         (feature === 'panorama' && /panorama/.test(ancestry(node))) ||
-        (feature === 'VFX' &&
+        ((feature === 'VFX' || feature === 'comparison') &&
           (node instanceof Mesh ||
             node instanceof Points ||
             node instanceof Line) &&
@@ -174,6 +178,68 @@ export function createViewProbe(
   }
   return {
     disable,
+    inspectFrame<T>(inspect: (renderer: WebGLRenderer, scene: Scene) => T): T {
+      return inspect(renderer, scene);
+    },
+    /** Test obrazu wstrzymuje zegar aż do zakończenia dekodowania modeli danego kroku. */
+    trackAssetLoads() {
+      let ready = Promise.resolve();
+      let completed: (() => void) | undefined;
+      const start = DefaultLoadingManager.onStart;
+      const load = DefaultLoadingManager.onLoad;
+      DefaultLoadingManager.onStart = (...args) => {
+        ready = new Promise<void>((resolve) => {
+          completed = resolve;
+        });
+        start?.(...args);
+      };
+      DefaultLoadingManager.onLoad = () => {
+        completed?.();
+        load?.();
+      };
+      return () => ready;
+    },
+    captureTargets(callback?: (stage: string) => void) {
+      scene.userData.captureRenderTarget = callback;
+    },
+    enemyDistances() {
+      const eye = camera.getWorldPosition(new Vector3());
+      const position = new Vector3();
+      const enemies: { distance: number; meshes: number; inFrame: number }[] =
+        [];
+      const frustum = new Frustum().setFromProjectionMatrix(
+        new Matrix4().multiplyMatrices(
+          camera.projectionMatrix,
+          camera.matrixWorldInverse,
+        ),
+      );
+      scene.traverseVisible((root) => {
+        if (!root.children.some((c) => c.name === 'executeMarker')) return;
+        let meshes = 0,
+          inFrame = 0;
+        root.traverseVisible((node) => {
+          if (!(node instanceof Mesh) || !node.layers.test(camera.layers))
+            return;
+          const materials = Array.isArray(node.material)
+            ? node.material
+            : [node.material];
+          if (!materials.some((m) => m.visible)) return;
+          meshes++;
+          if (!node.frustumCulled || frustum.intersectsObject(node)) inFrame++;
+        });
+        enemies.push({
+          distance: root.getWorldPosition(position).distanceTo(eye),
+          meshes,
+          inFrame,
+        });
+      });
+      return {
+        enemies,
+        horizon: scene.userData.horizon,
+        fogFar: tuning.render.fogFar,
+        fogStrength: tuning.render.fogStrength,
+      };
+    },
     programs: () => renderer.info.programs?.length ?? 0,
     snapshot() {
       const frustum = new Frustum().setFromProjectionMatrix(

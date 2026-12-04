@@ -24,6 +24,80 @@ const TRACE = /^m(08|14|19)-/;
 const PROFILE = /^m(01|02|07|08|13|14|15|16|18|20)-/;
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+function comparisonTable(rows, builds) {
+  const stages = ['pipeline', 'color', 'normals', 'bloomMask', 'composite'];
+  const table = [
+    '| Widok | ' + stages.join(' | ') + ' | Calls | Trójkąty |',
+    '|---|---|---|---|---|---|---|---|',
+  ];
+  const ms = (value) => (Number.isFinite(value) ? value.toFixed(2) : 'brak');
+  for (const a of rows.filter((row) => row.base === builds[0])) {
+    const b = rows.find(
+      (row) =>
+        row.base === builds[1] &&
+        row.mission === a.mission &&
+        row.id === a.id &&
+        row.yaw === a.yaw,
+    );
+    if (!b) throw Error('Brak pary dla ' + a.mission + ' ' + a.id);
+    const cells = stages.map((stage) =>
+      [a, b]
+        .map((row) => {
+          const sample = row.stages[stage];
+          return ms(sample?.cpuMs) + '/' + ms(sample?.gpuMs);
+        })
+        .join(' → '),
+    );
+    for (const key of ['calls', 'triangles'])
+      cells.push(
+        [a, b].map((row) => Math.round(row.renderInfo[key])).join(' → '),
+      );
+    table.push(
+      '| ' +
+        [a.mission + ' ' + a.id + ' ' + a.yaw + '°', ...cells].join(' | ') +
+        ' |',
+    );
+  }
+  return (
+    'CPU/GPU w ms, build A → B. Calls i trójkąty uśrednione w oknie próbki.\n\n' +
+    table.join('\n') +
+    '\n'
+  );
+}
+
+export async function unlockMission(page, base, mission) {
+  const { requires } = JSON.parse(
+    await readFile(
+      new URL('../../src/data/missions/' + mission + '.json', import.meta.url),
+      'utf8',
+    ),
+  );
+  if (!requires.length) return;
+  const url = new URL(base);
+  url.search = 'scene=run&debug=1&seed=bench';
+  await page.goto(url.href);
+  await page.waitForFunction(
+    () => {
+      window.advanceViewFrame?.(0);
+      return window.__neoryder?.query('screen') === 'map';
+    },
+    undefined,
+    { polling: 50, timeout: 90000 },
+  );
+  for (const id of requires) {
+    const reply = await page.evaluate(
+      (id) => window.__neoryder.command('campaign complete ' + id),
+      id,
+    );
+    if (reply !== 'Zapis kampanii zlecony.') throw Error(reply);
+    await page.waitForFunction(
+      () => window.__neoryder.query('savePending') === false,
+      undefined,
+      { polling: 50 },
+    );
+  }
+}
+
 async function cpuProfile(cdp, dir) {
   await cdp.send('Profiler.enable');
   await cdp.send('Profiler.start');
@@ -229,6 +303,111 @@ export async function diagnose(options, api) {
       (!selected || selected.includes(r.name)),
   );
   if (!cases.length) throw Error('Brak pasujących misji w archiwum');
+  if (options['compare-builds']) {
+    const builds = options['compare-builds'].split(',');
+    if (builds.length !== 2 || new Set(builds).size !== 2)
+      throw Error('Podaj dwa różne adresy buildów A i B.');
+    const browser = await api.launch();
+    const rows = [];
+    const dir = await mkdtemp(join(tmpdir(), 'neoryder-z3-timing-'));
+    console.log('Pomiary A/B:', dir);
+    try {
+      for (const original of cases.filter((r) => PROFILE.test(r.name))) {
+        const selected = [...original.views]
+          .sort((a, b) => b.pipeline.gpuMs - a.pipeline.gpuMs)
+          .slice(0, 3);
+        for (const base of builds) {
+          const { page, context } = await api.openPage(
+            browser,
+            base,
+            original,
+            options.quality,
+            false,
+          );
+          try {
+            await unlockMission(page, base, original.name);
+            const url = new URL(base);
+            url.search = new URLSearchParams({
+              scene: 'mission',
+              mission: original.name,
+              debug: '1',
+              seed: 'bench',
+            });
+            await page.goto(url.href);
+            await page.waitForFunction(
+              () => window.__neoryder?.query('screen') === 'playing',
+            );
+            const graphics = await api.graphicsInfo(page);
+            if (!/RTX 3060 Laptop/i.test(graphics.gpu?.renderer))
+              throw Error('GPU: ' + graphics.gpu?.renderer);
+            await api.command(page, 'god');
+            for (const v of original.views) {
+              if (v.yaw === 0) {
+                const p = v.cameraPoint;
+                const reply = await api.command(
+                  page,
+                  `tp ${p.x} ${p.z} 0 0 ${p.y}`,
+                );
+                if (!reply.startsWith('Gracz:')) throw Error(reply);
+              }
+              await api.command(page, 'look ' + v.yaw + ' 0');
+              await page.waitForTimeout(1000);
+              if (!selected.includes(v)) {
+                await page.waitForTimeout(750);
+                continue;
+              }
+              const sample = await api.measureInPage(page, 2200, null);
+              if (
+                !Number.isFinite(sample.stages.pipeline?.gpuMs) ||
+                (await page.evaluate(() =>
+                  window.__neoryder.query('screen'),
+                )) !== 'playing'
+              )
+                throw Error('Brak poprawnej próbki');
+              await api.command(page, 'timescale 0');
+              const counts = await page.evaluate(() =>
+                window.__neoryder.query('viewProbe').snapshot(),
+              );
+              const enemyInfo = /^m(01|13)-/.test(original.name)
+                ? await page.evaluate(() =>
+                    window.__neoryder.query('viewProbe').enemyDistances?.(),
+                  )
+                : undefined;
+              rows.push({
+                mission: original.name,
+                id: v.id,
+                yaw: v.yaw,
+                base,
+                stages: sample.stages,
+                renderInfo: sample.renderInfo,
+                counts,
+                enemyInfo,
+              });
+              await writeFile(join(dir, 'timings.json'), JSON.stringify(rows));
+              console.log(
+                original.name,
+                v.id,
+                v.yaw,
+                base,
+                sample.stages.pipeline,
+              );
+              await api.command(page, 'timescale 1');
+              if (
+                v === original.views.findLast((view) => selected.includes(view))
+              )
+                break;
+            }
+          } finally {
+            await context.close();
+          }
+        }
+      }
+    } finally {
+      await browser.close();
+    }
+    await writeFile(join(dir, 'timings.md'), comparisonTable(rows, builds));
+    return dir;
+  }
   const dir = await mkdtemp(join(tmpdir(), 'neoryder-r27-'));
   console.log('Próbki robocze:', dir);
   const definitions = await api.missionRoutes(

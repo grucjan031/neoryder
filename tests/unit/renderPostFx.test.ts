@@ -108,20 +108,17 @@ it('maska bloomu pomija bryły nieświecące i przywraca materiały', () => {
   scene.add(neon, wall);
   tuning.render.postFx = 0;
   let maskNeon: unknown;
-  let maskWall: unknown;
   renderer.render.mockImplementation((rendered: Scene) => {
     if (renderer.render.mock.calls.length !== 3) return;
     expect(rendered.overrideMaterial).toBeNull();
     maskNeon = neon.material;
-    maskWall = wall.material;
+    expect(wall.visible).toBe(false);
+    expect(wall.material).toBe(getMaterial('world'));
   });
   pipeline.render(scene, new PerspectiveCamera(), 0.016);
   expect(maskNeon).not.toBe(getMaterial('player'));
   expect(maskNeon).toMatchObject({ depthTest: true, depthWrite: false });
-  expect(maskWall).not.toBe(getMaterial('world'));
-  expect(maskWall).toMatchObject({
-    visible: false,
-  });
+  expect(wall.visible).toBe(true);
   expect(wall.material).toBe(getMaterial('world'));
   expect(neon.material).toBe(getMaterial('player'));
   pipeline.dispose();

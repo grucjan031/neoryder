@@ -1029,6 +1029,7 @@ export class StylePipeline {
         }
         restoreHidden();
         restoreHidden = null;
+        scene.userData.captureRenderTarget?.('normals');
       } finally {
         frameProfiler?.end();
       }
@@ -1095,7 +1096,7 @@ export class StylePipeline {
         this.composite.render(renderer, target, 'composite');
       }
     } finally {
-      restoreHidden?.();
+      (restoreHidden as (() => void) | null)?.();
       scene.overrideMaterial = override;
       scene.background = background;
       renderer.setClearColor(this.clearColor, clearAlpha);
