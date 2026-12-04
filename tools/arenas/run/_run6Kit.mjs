@@ -97,6 +97,37 @@ export const portals = [
   [-4, -26, 1, 4, 7, 8],
   [14, -38, 0, 4, 9, 8],
 ];
+export function panel(
+  k,
+  x,
+  y,
+  z,
+  w,
+  h,
+  turn,
+  texture,
+  { depth = 0.12, baseY } = {},
+) {
+  const yaw = turn * Q;
+  const offset = depth / 2 + 0.007;
+  const cx = x - Math.sin(yaw) * offset;
+  const cz = z - Math.cos(yaw) * offset;
+  box(
+    k,
+    cx,
+    y,
+    cz,
+    turn % 2 ? depth : w + 0.1,
+    h + 0.1,
+    turn % 2 ? w + 0.1 : depth,
+    'rubber',
+  );
+  if (baseY !== undefined) {
+    const height = y - (h + 0.1) / 2 - baseY;
+    box(k, cx, baseY + height / 2, cz, 0.08, height, 0.08, 'trim');
+  }
+  k.decal(texture, x, y, z, w, h, yaw, 'wall', 1);
+}
 // Balustrada wzdłuż osi `axis` (x albo z) na odcinku [a, b]; wysokość y na początku, endY na końcu.
 export function rail(k, axis, at, a, b, y, endY = y) {
   const rise = endY - y;
@@ -113,20 +144,7 @@ export function rail(k, axis, at, a, b, y, endY = y) {
           walkable: false,
           ...(slope ? { rotation: vec(-slope, 0, 0) } : {}),
         });
-  piece((a + b) / 2, mid + 1.05, length, 0.06, 0.08, 'neon_amber', angle);
-  piece((a + b) / 2, mid + 0.55, length, 0.05, 0.06, 'metal', angle);
-  const spans = Math.max(1, Math.ceil((b - a) / 2.5));
-  for (let i = 0; i <= spans; i++) {
-    const along = a + 0.04 + ((b - a - 0.08) * i) / spans;
-    piece(
-      along,
-      y + (rise * (along - a)) / (b - a) + 0.52,
-      0.08,
-      1.04,
-      0.08,
-      'trim',
-    );
-  }
+  piece((a + b) / 2, mid + 0.55, length, 1.1, 0.08, 'metal', angle);
 }
 // Rampa z balustradami. `closed`: spód zabudowany klinem zakopanym pod posadzką (niechodzalnym);
 // inaczej burty i słupy, gdy pod rampą ma zostać przejście.
@@ -299,27 +317,32 @@ export function shell(k) {
       const gate = z === 34,
         lift = z === -38;
       const yaw = (t + (side < 0 ? 2 : 0)) * Q,
-        offset = gate ? 0.55 : lift ? 0.57 : 0.27;
+        offset = gate ? 0.15 : lift ? 0.57 : 0.27;
       const y = gate ? 4.88 : lift ? 3.77 : 3.61,
         width = gate ? 4.9 : 1.56,
         height = gate ? 0.92 : 0.36;
-      const px = x + Math.sin(yaw) * offset,
-        pz = z + Math.cos(yaw) * offset;
+      const depth = gate ? 0.3 : lift ? 0.28 : 0.09;
+      const px =
+          x + Math.sin(yaw) * (lift ? offset - (depth - 0.09) / 2 : offset),
+        pz =
+          z +
+          (gate ? 0.51 : 0) +
+          Math.cos(yaw) * (lift ? offset - (depth - 0.09) / 2 : offset);
       box(
         k,
         px,
         y,
         pz,
-        t ? 0.09 : width + 0.14,
+        t ? depth : width + 0.14,
         height + 0.08,
-        t ? width + 0.14 : 0.09,
+        t ? width + 0.14 : depth,
         'rubber',
       );
       k.neon(
         'targ_sign_' + (rooms[id - 1]?.[1] ?? 'winda'),
-        px + 0.052 * Math.sin(yaw),
+        px + (depth / 2 + 0.007) * Math.sin(yaw),
         y,
-        pz + 0.052 * Math.cos(yaw),
+        pz + (depth / 2 + 0.007) * Math.cos(yaw),
         width,
         height,
         yaw,
@@ -332,18 +355,63 @@ export function shell(k) {
     [0, 34, 'bw_targ_gate'],
     [14, -38, 'bw_freight_lift_frame'],
   ]) {
-    k.deco(model, x, 0, z);
+    const entry = z > 0;
+    k.deco(model, x, entry ? 0 : 0.004, entry ? z + 0.51 : z);
     const s = Math.sign(z);
+    const tunnel = 2.5;
     deck(
       k,
-      R(x - 2.4, x + 2.4, Math.min(z, z + s), Math.max(z, z + s)),
+      R(
+        x - 2.4,
+        x + 2.4,
+        Math.min(z, z + s * tunnel),
+        Math.max(z, z + s * tunnel),
+      ),
       0,
       'targ_wet_pavers',
       1,
     );
-    box(k, x, 1.7, z + s * 1.14, 4.8, 3.4, 0.28, 'metal');
+    const height = entry ? 6.05 : 4.4;
+    roof(
+      k,
+      R(
+        x - 2.4,
+        x + 2.4,
+        Math.min(z, z + s * tunnel),
+        Math.max(z, z + s * tunnel),
+      ),
+      height,
+      'roof_tar',
+    );
+    box(k, x, height / 2, z + s * (tunnel + 0.14), 4.8, height, 0.28, 'metal');
     for (const sign of [-1, 1])
-      box(k, x + sign * 2.25, 1.7, z + s * 0.5, 0.3, 3.4, 1, 'metal');
+      box(
+        k,
+        x + sign * 2.25,
+        height / 2,
+        z + (s * tunnel) / 2,
+        0.3,
+        height,
+        tunnel,
+        'metal',
+      );
+    if (entry)
+      for (const sign of [-1, 1]) {
+        const outerX = x + sign * 4.05;
+        const tunnelX = x + sign * 2.4;
+        deck(
+          k,
+          R(Math.min(outerX, tunnelX), Math.max(outerX, tunnelX), z, z + 1.05),
+          0,
+          'targ_wet_pavers',
+          1,
+          { walkable: false },
+        );
+        box(k, x + sign * 3.44, 0.11, z + 0.51, 0.82, 0.22, 1, 'metal', {
+          visible: false,
+        });
+        box(k, x + sign * 2.2, 5.34, z + 0.52, 0.07, 0.12, 0.43, 'trim');
+      }
   }
 }
 export function upper(k) {
@@ -372,6 +440,8 @@ export function upper(k) {
     ['z', -7.6, -30, -18],
     ['x', -18, -9.6, -7.6],
     ['x', -18, -4, 17.5],
+    ['z', 17.5, -18, -17.66],
+    ['z', 17.5, -14.34, -14],
     ['x', -14, -5.8, 5.8],
     ['x', -14, 9.6, 17.5],
     ['z', -9.6, -14, 16],
@@ -397,11 +467,8 @@ export function upper(k) {
         mat,
         opts,
       );
-    beam((a + b) / 2, 4.69, b - a, 0.74, 0.09, 'wood', { visible: false });
-    beam((a + b) / 2, 5.24, b - a, 0.1, 0.12, 'targ_wood_planks');
-    for (const y of [4.52, 4.86])
-      beam((a + b) / 2, y, b - a, 0.06, 0.08, 'metal');
-    for (let c = a + 0.15; c < b; c += 2) beam(c, 4.7, 0.11, 1, 0.14, 'trim');
+    beam((a + b) / 2, 4.68, b - a, 0.96, 0.09, 'wood');
+    beam((a + b) / 2, 5.2, b - a - 0.04, 0.085, 0.12, 'targ_wood_planks');
   }
   for (const x of [-9.25, 9.25])
     for (const z of [-12, 2, 11]) box(k, x, 1.96, z, 0.28, 3.92, 0.28, 'metal');

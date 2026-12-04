@@ -142,6 +142,8 @@ it('run4: ze startu można dojść po schodach oraz z windą do wyjścia na 62. 
   expect(levels.filter((y) => y === Y_L1)).toHaveLength(6);
   expect(levels.filter((y) => y === Y_L2)).toHaveLength(5);
   const exitGoal = { x: exit.position.x, y: Y_L2, z: exit.position.z };
+  const entry = room.doors.find((door) => door.role === 'entry')!;
+  reach(room.playerSpawn, { ...entry.position, y: Y_L0 }, stairsNav);
   reach(room.playerSpawn, exitGoal, nav);
   reach(room.playerSpawn, exitGoal, stairsNav);
   for (const p of room.spawnPoints) {

@@ -22,6 +22,7 @@ import {
   deco,
   observationWindow,
   solid,
+  wallPipeRun,
 } from './_run3Kit.mjs';
 
 /**
@@ -115,14 +116,14 @@ function buildRoomP1(k, p) {
       walkable: false,
     });
   for (const x of [-22, -14])
-    for (const z of [17.5, 24.5]) ceilingStrip(k, x, H_WING, z, 0);
+    for (const z of [17.5, 24.5]) ceilingStrip(k, x, 4.57, z, 0);
   deco(k, 'mall_security_fixture', -10.2, 1.2, 24.5, -Q);
   deco(k, 'wh_wall_terminal', -10.2, 1.2, 17.8, -Q);
   deco(k, 'city_door', -25.8, 0, 22.8, Q);
   deco(k, 'city_ad_screen', -19.5, 1.2, 27.78, PI);
   deco(k, 'city_ad_screen', -23.0, 1.2, 14.22, 0);
   deco(k, 'lab_corkboard_evidence', -13.0, 1.1, 14.22, 0);
-  deco(k, 'city_pipe_run', -25.78, -1.2, 14.8, Q);
+  wallPipeRun(k, -25.8, Y_PARTER, 16.4, Q, 0.79);
 }
 
 /** P2 — Czarne Archiwum i Sala Odpraw „Strefa 51” (X ∈ [-26, -10], Z ∈ [0, 14], y = 0). */
@@ -158,12 +159,12 @@ function buildRoomP2(k, p) {
       walkable: false,
     });
   for (const x of [-22, -14])
-    for (const z of [3.5, 10.5]) ceilingStrip(k, x, H_WING, z, 0);
+    for (const z of [3.5, 10.5]) ceilingStrip(k, x, 4.57, z, 0);
   deco(k, 'mall_security_fixture', -10.2, 1.2, 11.2, -Q);
   deco(k, 'wh_wall_terminal', -10.2, 1.2, 3.6, -Q);
   deco(k, 'city_ad_screen', -23.0, 1.2, 13.78, PI);
   deco(k, 'city_ad_screen', -13.0, 1.2, 13.78, PI);
-  deco(k, 'city_pipe_run', -23.0, -1.2, 0.22, 0);
+  wallPipeRun(k, -23.0, Y_PARTER, 0.2, 0, 0.79);
 }
 
 /** P3 — Laboratorium Biochemii i Ksenobiologii (X ∈ [10, 26], Z ∈ [14, 28], y = 0). */
@@ -191,8 +192,8 @@ function buildRoomP3(k, p) {
       ceiling: true,
       walkable: false,
     });
-  deco(k, 'city_pipe_run', 25.78, -1.2, 21.0, -Q);
-  deco(k, 'city_pipe_run', 18.0, -1.2, 27.78, PI);
+  wallPipeRun(k, 25.8, Y_PARTER, 22.0, -Q, 0.79);
+  wallPipeRun(k, 18.0, Y_PARTER, 27.8, PI, 0.79);
   deco(k, 'lab_corkboard_evidence', 10.22, 1.1, 25.2, Q);
   deco(k, 'city_ad_screen', 13.0, 1.2, 14.22, 0);
   deco(k, 'city_ad_screen', 23.0, 1.2, 14.22, 0);
@@ -206,7 +207,7 @@ function buildRoomP3(k, p) {
     k.fx('steam', x, 0.06, z, 0.55);
   }
   for (const x of [14, 22])
-    for (const z of [17.5, 24.5]) ceilingStrip(k, x, H_WING, z, 0);
+    for (const z of [17.5, 24.5]) ceilingStrip(k, x, 4.57, z, 0);
   deco(k, 'mall_security_fixture', 10.2, 1.2, 16.8, Q);
 }
 
@@ -239,13 +240,13 @@ function buildRoomP4(k, p) {
       ceiling: true,
       walkable: false,
     });
-  deco(k, 'wh_wall_terminal', 10.2, 1.2, 9.8, Q);
+  deco(k, 'wh_wall_terminal', 10.2, 1.2, 10.4, Q);
   deco(k, 'mall_security_fixture', 10.2, 1.2, 3.5, Q);
   deco(k, 'city_ad_screen', 10.22, 1.2, 1.8, Q);
   deco(k, 'lab_corkboard_evidence', 22.8, 1.1, 0.22, 0);
-  deco(k, 'city_pipe_run', 25.78, -1.2, 2.2, -Q);
+  wallPipeRun(k, 25.8, Y_PARTER, 2.2, -Q, 0.79);
   for (const x of [14, 22])
-    for (const z of [3.5, 10.5]) ceilingStrip(k, x, H_WING, z, 0);
+    for (const z of [3.5, 10.5]) ceilingStrip(k, x, 4.57, z, 0);
 }
 
 /** P5 — Centralny Hol Badawczy i Szyb Windy Towarowej (X ∈ [-10, 10], Z ∈ [0, 28], y = 0). */
@@ -293,12 +294,12 @@ function buildRoomP5(k, p) {
           walkable: false,
         },
       );
-      deco(k, 'mall_security_fixture', x - sx * 0.5, 1.25, z, sx > 0 ? -Q : Q);
+      deco(k, 'mall_security_fixture', x, 1.25, z + 0.5, 0);
     }
   // Wyspa Głównej Konsoli Nadzoru Ośrodka (0, 0, 9.5) z kubkiem EE-4 i bocznymi modułami sprzętowymi.
   p.prop('lab_mainframe_console', 0, 9.5, Y_PARTER, 0);
-  p.prop('wh_weapon_case_stack', -2.6, 9.5, Y_PARTER, 1);
-  p.prop('wh_weapon_case_stack', 2.6, 9.5, Y_PARTER, 1);
+  p.prop('wh_weapon_case_stack', -3.4, 9.5, Y_PARTER, 1);
+  p.prop('wh_weapon_case_stack', 3.4, 9.5, Y_PARTER, 1);
 
   // Rytm architektoniczny ścian P5: pilastry co ~3.5 m, poziome listwy świetlne, drzwi serwisowe, ekrany i rury.
   for (const sx of [-1, 1]) {
@@ -333,7 +334,7 @@ function buildRoomP5(k, p) {
     box(k, sx * 9.74, 5.45, 14.0, 0.16, 0.22, 27.4, 'trim', {
       walkable: false,
     });
-    box(k, sx * 9.65, 5.32, 14.0, 0.04, 0.05, 27.2, 'light_panel', {
+    box(k, sx * 9.64, 5.32, 14.0, 0.06, 0.05, 27.2, 'light_panel', {
       walkable: false,
     });
     // Poziome odbojnice cokołowe między bramami (y = 1.05 m)
@@ -358,11 +359,11 @@ function buildRoomP5(k, p) {
       );
     }
     // Wyposażenie ścian bocznych Holu: rury, ekrany informacyjne i terminale
-    deco(k, 'city_pipe_run', sx * 9.78, 0, 2.8, yaw);
-    deco(k, 'city_pipe_run', sx * 9.78, 0, 14.0, yaw);
+    wallPipeRun(k, sx * 9.8, 0, 2.2, yaw, 0.88);
+    wallPipeRun(k, sx * 9.8, 0, 14.0, yaw, 0.88);
     deco(k, 'city_ad_screen', sx * 9.78, 1.35, 11.0, yaw);
     deco(k, 'city_ad_screen', sx * 9.78, 1.35, 17.0, yaw);
-    deco(k, 'wh_wall_terminal', sx * 9.78, 1.2, 24.4, yaw);
+    deco(k, 'wh_wall_terminal', sx * 9.8, 1.2, 25.2, yaw);
   }
   // Ściana południowa Holu (Z = 27.78): tablice informacyjne i drzwi techniczne po bokach wejścia
   for (const sx of [-1, 1]) {
@@ -380,7 +381,7 @@ function buildRoomP5(k, p) {
       ceiling: true,
       walkable: false,
     });
-  for (const z of [4.2, 14.0, 23.8])
+  for (const z of [3.25, 13.14, 25.6])
     deco(k, 'city_cable_span', 0, 5.95, z, 0, 1.96);
   for (const [x, z] of [
     [-4.5, 16.5],
@@ -392,18 +393,27 @@ function buildRoomP5(k, p) {
     k.fx('steam', x, 0.06, z, 0.45);
   }
 
-  // Północna krawędź Holu (X = 0, Z = -1.6, Y = -5.2..+6.4 m): Szyb Windy Towarowej.
-  deco(k, 'lab_freight_elevator', 0, Y_BASEMENT, -1.6, 0);
+  // Nieczynna winda mieści się między murem oporowym a spocznikiem. Szyby zamykają obrys kabiny.
+  box(k, 0, Y_BASEMENT + 0.1, -1.8, 3.9, 0.2, 3.2, 'machine', {
+    walkable: false,
+  });
+  deco(k, 'lab_freight_elevator', 0, Y_BASEMENT + 0.2, -1.8, 0, 0.79);
   p.reserve(R(-2.4, 2.4, -3.6, 0.4), Y_PARTER);
   p.reserve(R(-2.4, 2.4, -3.6, 0.4), Y_CATWALK);
   p.reserve(R(-2.4, 2.4, -3.6, 0.4), Y_BASEMENT);
-  box(k, 0, 0.6, -1.6, 4.8, 11.6, 4.0, 'metal', {
-    visible: false,
-    walkable: false,
-  });
+  for (const sx of [-1, 1]) {
+    box(k, sx * 1.94, -0.4, -1.8, 0.08, 9.6, 3.2, 'glass_clear', {
+      walkable: false,
+    });
+    box(k, 0, -0.4, -1.8 + sx * 1.62, 3.96, 9.6, 0.08, 'glass_clear', {
+      walkable: false,
+    });
+  }
   // Oprawy sufitowe pod stropem Holu (y = 6.40 m).
-  for (const x of [-4.5, 0, 4.5])
-    for (const z of [4.0, 11.0, 18.5, 24.5]) ceilingStrip(k, x, H_HALL, z, 0);
+  for (const x of [-4.5, 0, 4.5]) ceilingStrip(k, x, 6.06, 11);
+  for (const z of [4, 18.5, 24.5]) ceilingStrip(k, 0, H_HALL, z);
+  for (const x of [-4.5, 4.5])
+    for (const z of [5, 18.5, 23.6]) ceilingStrip(k, x, 6.09, z, Q);
 }
 
 /** B1 — Wielka Sala Testów Humanoidalnych „Inkubator Chimera” (X ∈ [-20, 20], Z ∈ [-44, 0]). */
@@ -512,11 +522,11 @@ function buildRoomB1(k, p) {
       walkable: false,
     });
   for (const sx of [-1, 1]) {
-    box(k, sx * 10.0, 4.22, -22.0, 0.6, 0.28, 43.2, 'trim', {
+    box(k, sx * 6.6, 4.22, -22.0, 0.6, 0.28, 43.2, 'trim', {
       ceiling: true,
       walkable: false,
     });
-    box(k, sx * 17.2, 4.3, -22.0, 0.5, 0.1, 42.0, 'light_panel', {
+    box(k, sx * 16.55, 4.3, -22.0, 0.5, 0.1, 42.0, 'light_panel', {
       ceiling: true,
       walkable: false,
     });
@@ -571,7 +581,7 @@ function buildRoomB1(k, p) {
 
   // Piony rur i kratki wentylacyjne (w tym kratka przy K-04, dokąd uciekł Obiekt 04!).
   for (const [x, z] of [
-    [-7.5, -21.2],
+    [-7.5, -21.8],
     [7.5, -21.2],
     [-10.0, -35.0],
     [10.0, -35.0],
@@ -580,17 +590,17 @@ function buildRoomB1(k, p) {
     k.fx('steam', x, Y_BASEMENT + 0.06, z, 0.7);
   }
   for (const x of [-12.5, -8.5, 8.5, 12.5]) {
-    deco(k, 'city_pipe_run', x, Y_BASEMENT, -43.78, 0);
+    wallPipeRun(k, x, Y_BASEMENT, -43.78, 0);
   }
-  for (const z of [-12, -26]) {
-    deco(k, 'city_pipe_run', -19.78, Y_CATWALK, z, Q);
-    deco(k, 'city_pipe_run', 19.78, Y_CATWALK, z, -Q);
+  for (const z of [-11, -26]) {
+    wallPipeRun(k, -19.8, Y_CATWALK, z, Q, 0.88);
+    wallPipeRun(k, 19.8, Y_CATWALK, z, -Q, 0.88);
   }
 
   // Oprawy sufitowe na stropie Wielkiej Sali (y = +4.40 m) oraz listwy light_panel pod pomostami.
   for (const x of [-15, -5, 5, 15])
     for (const z of [-8, -16, -22, -28, -37])
-      ceilingStrip(k, x, Y_B1_CEIL, z, 0);
+      ceilingStrip(k, x, z === -22 ? 4.02 : Y_B1_CEIL, z, 0);
   for (const sx of [-1, 1])
     solid(
       k,
@@ -631,7 +641,7 @@ function buildRoomB2(k, p) {
   k.fx('steam', -28.5, Y_BASEMENT + 1.8, -24.9, 0.9);
   k.fx('steam', -23.5, Y_BASEMENT + 1.8, -24.9, 0.9);
   for (const x of [-28.5, -23.5])
-    deco(k, 'city_vent_grate', x, Y_BASEMENT, -23.0);
+    deco(k, 'city_vent_grate', x, Y_BASEMENT, -23.85, 0, 0.45);
   // Detal architektoniczny ścian B2: pilastry, listwy, ekrany, terminale, rury.
   for (const z of [-11.5, -16.5, -19.5, -24.5])
     box(k, -31.72, -3.0, z, 0.16, 4.4, 0.28, 'trim', { walkable: false });
@@ -641,9 +651,9 @@ function buildRoomB2(k, p) {
   for (const x of [-29, -23])
     for (const z of [-14, -22]) ceilingStrip(k, x, Y_B23_CEIL, z, 0);
   deco(k, 'mall_security_fixture', -20.22, Y_BASEMENT + 1.2, -18.0, -Q);
-  deco(k, 'city_ad_screen', -31.78, Y_BASEMENT + 1.2, -11.2, Q);
+  deco(k, 'city_ad_screen', -31.78, Y_BASEMENT + 1.2, -12.4, Q);
   deco(k, 'wh_wall_terminal', -26.0, Y_BASEMENT + 1.2, -10.22, PI);
-  deco(k, 'city_pipe_run', -26.0, Y_BASEMENT - 1.2, -25.78, 0);
+  wallPipeRun(k, -26.0, Y_BASEMENT, -25.8, 0, 0.72);
   deco(k, 'city_ac_unit', -31.78, Y_BASEMENT + 2.8, -18.0, Q);
 }
 
@@ -668,14 +678,14 @@ function buildRoomB3(k, p) {
   box(k, 31.74, Y_BASEMENT + 3.4, -18.0, 0.08, 0.08, 14.8, 'neon_violet', {
     walkable: false,
   });
-  deco(k, 'city_pipe_run', 31.78, Y_BASEMENT, -16.0, -Q);
-  deco(k, 'city_pipe_run', 31.78, Y_BASEMENT, -20.0, -Q);
-  deco(k, 'city_ac_unit', 31.78, Y_BASEMENT + 2.4, -19.5, -Q);
+  wallPipeRun(k, 31.8, Y_BASEMENT, -16.0, -Q, 0.72);
+  wallPipeRun(k, 31.8, Y_BASEMENT, -20.55, -Q, 0.72);
+  deco(k, 'city_ac_unit', 31.8, Y_BASEMENT + 2.4, -18.35, -Q);
   deco(k, 'city_ad_screen', 22.2, Y_BASEMENT + 1.2, -10.22, PI);
   deco(k, 'city_ad_screen', 22.2, Y_BASEMENT + 1.2, -25.78, 0);
-  deco(k, 'mall_security_fixture', 31.78, Y_BASEMENT + 1.2, -11.5, -Q);
-  deco(k, 'city_cable_span', 26.0, Y_B23_CEIL - 0.1, -17.0, 0, 1.2);
-  deco(k, 'city_cable_span', 26.0, Y_B23_CEIL - 0.1, -19.2, 0, 1.2);
+  deco(k, 'mall_security_fixture', 31.8, Y_BASEMENT + 1.2, -12.1, -Q);
+  deco(k, 'city_cable_span', 26.0, Y_B23_CEIL - 0.1, -17.0, 0, 1.16);
+  deco(k, 'city_cable_span', 26.0, Y_B23_CEIL - 0.1, -18.95, 0, 1.16);
   // Oprawy sufitowe pod stropem B3 (y = -0.80 m).
   for (const x of [23, 29])
     for (const z of [-14, -22]) ceilingStrip(k, x, Y_B23_CEIL, z, 0);

@@ -1,6 +1,95 @@
 import { box, Q, R, deck, vec } from './_run3Kit.mjs';
-import { monitor } from './_run5Kit.mjs';
-import { ramp } from './_run6Kit.mjs';
+import { panel, ramp } from './_run6Kit.mjs';
+
+function canopy(k, x, z) {
+  k.deco('bw_targ_tarp_canopy', x, 0, z);
+  for (const dx of [-1, 1])
+    for (const dz of [-1, 1]) {
+      const height = 3.6 - (dx > 0 ? 0.1 : 0) - (dz > 0 ? 0.07 : 0);
+      box(
+        k,
+        x + dx * 1.9,
+        height / 2,
+        z + dz * 1.4,
+        0.088,
+        height,
+        0.088,
+        'metal',
+        {
+          visible: false,
+        },
+      );
+    }
+}
+
+function totem(k, x, z, scale = 1) {
+  const collider = (dx, y, dz, w, h, d) =>
+    box(
+      k,
+      x + dx * scale,
+      y * scale,
+      z + dz * scale,
+      w * scale,
+      h * scale,
+      d * scale,
+      'metal',
+      {
+        visible: false,
+      },
+    );
+  k.deco('bw_targ_neon_totem', x, 0, z, 0, scale);
+  collider(0, 0.082, 0, 0.91, 0.164, 0.6);
+  collider(0, 2.83, -0.075, 0.15, 5.43, 0.2);
+  for (let i = 0; i < 5; i++)
+    collider((-1) ** i * 0.125, 1.11 + i * 0.94, 0.047, 0.75, 0.83, 0.25);
+}
+
+function pillar(k, x, z) {
+  const scale = 0.982;
+  const collider = (dx, y, dz, w, h, d) =>
+    box(
+      k,
+      x + dx * scale,
+      y * scale,
+      z + dz * scale,
+      w * scale,
+      h * scale,
+      d * scale,
+      'concrete',
+      {
+        visible: false,
+      },
+    );
+  k.deco('city_overpass_pillar', x, 0, z, 0, scale);
+  collider(0, 0.225, 0, 2.5, 0.45, 2.5);
+  collider(0, 4.6, 0, 1.65, 8.3, 1.8);
+  collider(0, 9.1, 0, 2.075, 0.8, 2.15);
+  collider(0, 9.75, 0, 2.5, 0.5, 2.5);
+  collider(1.05, 4.8, -0.95, 0.17, 8.8, 0.17);
+}
+
+function wagon(k) {
+  const x = 32.6;
+  const z = -26;
+  const collider = (along, y, across, length, height, width) =>
+    box(k, x + across, y, z - along, width, height, length, 'metal', {
+      visible: false,
+    });
+  k.deco('rail_maglev_car_open', x, 0, z, Q);
+  collider(0, 0.8, 0, 24.4, 0.6, 3.88);
+  collider(0, 3.75, 0, 24.4, 0.7, 3.88);
+  for (const side of [-1, 1]) {
+    collider(side * 12.14, 2.25, 0, 0.12, 2.3, 3.64);
+    for (const [a, b] of [
+      [-12.2, -7],
+      [-5.5, 5.5],
+      [7, 12.2],
+    ]) {
+      collider((a + b) / 2, 2.25, side * 1.88, b - a, 2.3, 0.12);
+      collider((a + b) / 2, 1.325, side * 1.585, b - a - 0.6, 0.45, 0.47);
+    }
+  }
+}
 export function furnish(k, p) {
   const prop = (id, x, z, y = 0, t = 0) => p.prop('bw_targ_' + id, x, z, y, t);
   const rack = (x, h, z, t = 0) =>
@@ -15,17 +104,18 @@ export function furnish(k, p) {
     box(k, x, 0.52, 26.85, 2.9, 1.04, 0.62, 'wood');
     for (const dx of [-0.95, 0, 0.95])
       k.deco('bw_targ_crate_stack', x + dx, 1.04, 26.85, 0, 0.57);
-    k.deco('bw_targ_neon_totem', x, 0, 31, 0, 0.86);
-    box(k, x, 2.58, 31, 0.86, 5.16, 0.516, 'metal', { visible: false });
+    totem(k, x, 31, 0.86);
   }
   prop('shrine', -7.8, 23.1);
-  monitor(k, 9.66, 2.05, 24, 2.5, 1.22, -1, 'targ_poster_wall');
+  panel(k, 9.66, 2.05, 24, 2.5, 1.22, -1, 'targ_poster_wall', { depth: 0.16 });
   for (const s of [-1, 1])
     for (const z of [9.5, 16.5, 23.5, 30.5]) {
       const x = -20 + s * 6,
         t = -s;
       prop('noodle_cart', x, z, 0, t);
-      monitor(k, x + t * 0.83, 1.42, z, 0.66, 0.93, t, 'targ_menu_board');
+      panel(k, x + t * 0.9, 1.42, z, 0.66, 0.93, t, 'targ_menu_board', {
+        baseY: 0,
+      });
       prop('stool_set', -20 + s * 2.65, z);
       k.fx('steam', x, 1.65, z, 0.45);
     }
@@ -35,12 +125,7 @@ export function furnish(k, p) {
   }
   for (const x of [-22.65, -17.35])
     for (const z of [9.5, 16.5, 23.5, 30.5]) {
-      k.deco('bw_targ_tarp_canopy', x, 0, z);
-      for (const s of [-1, 1])
-        for (const t of [-1, 1])
-          box(k, x + 1.86 * s, 1.72, z + 1.36 * t, 0.09, 3.44, 0.09, 'metal', {
-            visible: false,
-          });
+      canopy(k, x, z);
       k.rainShelters.push({ position: vec(x, 1.8, z), size: vec(4, 3.6, 3) });
     }
   for (const z of [8, 21, 32]) k.deco('city_trash_bags', -28.5, 0, z);
@@ -58,8 +143,7 @@ export function furnish(k, p) {
         box(k, binX + dx, 0.5, z + dx, 0.3, 0.17, 0.32, 'plaster', {
           rotation: vec(0, dx, dx),
         });
-      box(k, binX, 0.23, z + 0.85, 0.42, 0.46, 0.42, 'trim');
-      box(k, binX, 0.46, z + 0.85, 0.33, 0.025, 0.33, 'rubber');
+      box(k, binX, 0.27, z, 0.89, 0.1, 0.86, 'trim');
     }
   // Kasety na moduły w pasażu oraz zamykane apteczki gabinetu.
   for (const side of [-1, 1])
@@ -86,17 +170,19 @@ export function furnish(k, p) {
     }
   for (const x of [15, 25]) for (const z of [10, 17, 24, 31]) rack(x, 5.2, z);
   for (const z of [14, 23]) prop('cold_door', 29.58, z, 0, -1);
-  box(k, 29.46, 0.76, 30.7, 0.52, 1.52, 1.45, 'metal');
-  k.deco('city_ac_unit', 29.19, 0.81, 30.7, -Q);
-  box(k, 29.46, 0.76, 10.9, 0.52, 1.52, 1.45, 'metal');
-  k.deco('city_ac_unit', 29.19, 0.81, 10.9, -Q);
+  for (const z of [30.7, 10.9]) {
+    box(k, 29.46, 0.76, z, 0.52, 1.52, 1.45, 'metal');
+    box(k, 28.95, 0.775, z, 0.57, 0.07, 0.93, 'trim');
+    k.deco('city_ac_unit', 29.19, 0.81, z, -Q);
+    box(k, 28.94, 1.11, z, 0.5, 0.6, 0.89, 'metal', { visible: false });
+  }
   for (const y of [2.95, 3.16]) box(k, 29.63, y, 20, 0.12, 0.12, 23, 'trim');
   for (const z of [12, 21, 30]) {
     box(k, 27.55, 0.04, z, 3.4, 0.08, 0.09, 'rubber');
     box(k, 25.65, 0.04, z + 0.24, 0.69, 0.08, 0.09, 'rubber', {
       rotation: vec(0, 0.8, 0),
     });
-    k.deco('city_vent_grate', 25.3, 0, z + 0.6);
+    k.deco('city_vent_grate', 24.25, 0, z + 0.85);
   }
   for (const [x, z] of [
     [16.8, 11],
@@ -145,12 +231,17 @@ export function furnish(k, p) {
   box(k, 2.5, 1.29, -7.475, 0.4, 0.24, 0.05, 'light_panel');
   k.deco('bw_targ_stage', 0, 0, -10.5);
   deck(k, R(-4, 4, -13, -8), 1.2, 'wood', 1.2, { visible: false });
-  box(k, 0, 0.56, -8.035, 7.95, 1.12, 0.09, 'wood');
+  box(k, 0, 1.74, -9.72, 0.81, 1.08, 0.58, 'metal', { visible: false });
   for (const s of [-1, 1]) {
     box(k, s * 3.72, 3.17, -12.3, 0.44, 3.94, 0.44, 'metal', {
       visible: false,
     });
-    monitor(k, s * 2.33, 2.85, -12.2, 2.24, 3.02, 0, 'targ_screen_show');
+    panel(k, s * 2.33, 2.85, -12.2, 2.24, 3.02, 0, 'targ_screen_show', {
+      baseY: 1.2,
+    });
+    box(k, s * 3.33, 1.69, -9.57, 0.64, 0.98, 0.57, 'metal', {
+      visible: false,
+    });
     ramp(k, vec(s * 4.85, 0, -6.4), vec(s * 4.85, 1.2, -9.4), 1.7, 'wood', {
       closed: true,
       sides: [s],
@@ -162,8 +253,11 @@ export function furnish(k, p) {
       'wood',
       1.2,
     );
-    p.prop('city_overpass_pillar', s * 4.7, -2);
-    p.prop('city_overpass_pillar', s * 7.65, 18.8);
+    for (const [x, z] of [
+      [s * 4.5, -2],
+      [s * 7.65, 18.8],
+    ])
+      pillar(k, x, z);
     for (const [i, z] of [-0.6, 7.7, 12].entries())
       p.prop(
         i % 2 ? 'city_stall' : 'city_market_stall_canopy',
@@ -172,16 +266,10 @@ export function furnish(k, p) {
         0,
         -s,
       );
-    prop('neon_totem', s * 5.8, 20.2);
+    totem(k, s * 5.8, 20.2);
     for (const z of [-4.85, 1.5]) {
       const x = s * 4.35;
-      const canopyX = s * 5.05;
-      k.deco('bw_targ_tarp_canopy', canopyX, 0, z);
-      for (const dx of [-1.86, 1.86])
-        for (const dz of [-1.36, 1.36])
-          box(k, canopyX + dx, 1.72, z + dz, 0.09, 3.44, 0.09, 'metal', {
-            visible: false,
-          });
+      canopy(k, s * 4.65, z);
       box(k, x, 0.49, z, 1.94, 0.98, 0.7, 'wood');
       for (const dx of [-0.55, 0.55]) {
         box(k, x + dx, 1.17, z, 0.82, 0.38, 0.62, 'wood');
@@ -305,12 +393,17 @@ export function furnish(k, p) {
   p.prop('city_crates', 6.5, -32.5);
   // Wagon długości 25 m stoi na torze po miejskiej stronie peronu.
   deck(k, R(30, 35, -39, -13), 0, 'concrete', 1);
-  p.prop('rail_maglev_car_open', 32.6, -26, 0, 1);
+  wagon(k);
   for (let z = -36; z <= -16; z += 4)
     p.prop('city_highway_barrier', 29.55, z, 0, 1);
+  // Przeszklenie sięga ponad zasięg skoku z pomostu i stosów kontenerów.
+  box(k, 29.96, 0.46, -26, 0.09, 0.92, 24, 'metal');
+  box(k, 29.96, 4.86, -26, 0.08, 7.9, 24, 'glass_clear');
+  for (let z = -38; z <= -14; z += 4)
+    box(k, 29.96, 4.86, z, 0.13, 7.9, 0.13, 'trim');
   for (const [id, x, z] of [
-    ['scena', 3.4, -5.3],
-    ['agregat', 26.1, 30.5],
+    ['scena', 0.45, -5.3],
+    ['agregat', 27.1, 29.3],
   ]) {
     k.hazards.push({
       id,

@@ -17,7 +17,7 @@ export default function generate() {
     id: 'run6',
     name: 'Bulwar — nocny targ pod estakadą',
     weather: 'bulwarNightMarket',
-    bounds: R(-30, 30, -39, 35),
+    bounds: R(-30, 30, -40.5, 36.5),
     startX: 0,
     exitX: 14,
   });
@@ -51,24 +51,24 @@ export default function generate() {
   dress(k, p);
   city(k);
   for (const [x, z, y = 0] of [
-    [7.6, 30],
+    [9.5, 27.5],
     [-28, 10],
     [-23, 20],
     [-12, 30],
     [13, 12],
-    [26, 28],
+    [24, 29.5],
     [-26, -8],
     [-13, 2],
     [13, -9],
     [26, 1],
-    [-6, 10],
-    [6, 1.5],
+    [-8.5, 15],
+    [-6.8, -11.2],
     [-23, -17],
     [-13, -26],
     [1, -28],
     [20, -34],
     [-23, -34, 4.2],
-    [7.5, 2, 4.2],
+    [7.6, -11.5, 4.2],
   ]) {
     if (!p.free(x, z, y, 0.65)) throw Error('Zajęty spawn ' + [x, z, y]);
     k.arena.floorSpawn(vec(x, y, z));

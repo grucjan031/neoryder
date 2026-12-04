@@ -1,20 +1,28 @@
 import { box, Q, COLOR, vec } from './_run3Kit.mjs';
-import { monitor } from './_run5Kit.mjs';
-import { rooms } from './_run6Kit.mjs';
-import { topAt } from '../lib/geometry.mjs';
+import { panel, rooms } from './_run6Kit.mjs';
+import { topAt, verticalRange } from '../lib/geometry.mjs';
+
+const drainPositions = {
+  1: { 8.1: [-28.7, 9.35], 13.5: [-29.25, 13.5], 18.9: [-29.25, 18.9] },
+  3: { '-6.5': [-26.4, -6.5] },
+  4: { '-6.5': [11.1, -7.15], 4.3: [11.3, 3.6] },
+  5: { '-11.9': [-8.5, -11.9], '-1.1': [-8.7, -3.1], 20.5: [-4.75, 19.9] },
+  6: { '-25.1': [-25.1, -25.1], '-19.7': [-25.1, -17.9] },
+};
+
 export const eggs = [
-  ['zupa', -25.16, 1.6, 8.55, 1.2, 1.8, 1],
-  ['pokaz', 4.08, 1.6, -11.9, 1.2, 1.8, 1],
-  ['list_gonczy', 3.41, 1.6, 33.42, 1.2, 1.8, 2],
-  ['nadia', 14, 0.72, 25.38, 0.45, 0.45, 2],
-  ['cennik', -23.21, 1.6, -10, 1.2, 1.8, 1],
+  ['zupa', -25.16, 1.6, 8.55, 1.2, 1.8, 1, { baseY: 0 }],
+  ['pokaz', 4.2, 1.6, -11.9, 1.2, 1.8, 1, { baseY: 0 }],
+  ['list_gonczy', 3.41, 1.6, 33.67, 1.2, 1.8, 2, { depth: 0.15 }],
+  ['nadia', 14, 0.55, 25.38, 0.45, 0.45, 2],
+  ['cennik', -23.21, 1.6, -10, 1.2, 1.8, 1, { baseY: 0 }],
   ['origami', -17.34, 0.72, -20.2, 0.45, 0.45, null],
-  ['herbata', -17, 1.6, -31.42, 0.96, 0.48, 0],
-  ['kamienna', 17.65, 1.6, -37.7, 1.1, 0.55, 0],
-  ['dyplom', 29.69, 1.6, -4, 1.2, 1.2, -1],
-  ['ulotka', -7.65, 1.6, 17.5, 1.2, 1.8, 2],
-  ['kot', -7.8, 1.6, 23.53, 0.94, 0.47, 0],
-  ['parasolki', 2, 1.6, -23.74, 1.16, 0.58, 0],
+  ['herbata', -17, 1.6, -31.42, 0.96, 0.48, 0, { baseY: 0 }],
+  ['kamienna', 17.65, 1.6, -37.7, 1.1, 0.55, 0, { depth: 0.13 }],
+  ['dyplom', 29.69, 1.6, -4, 1.2, 1.2, -1, { depth: 0.13 }],
+  ['ulotka', -7.65, 1.6, 17.79, 1.2, 1.8, 2, { depth: 0.14 }],
+  ['kot', -7.8, 1.6, 23.53, 0.94, 0.47, 0, { baseY: 0 }],
+  ['parasolki', 2, 1.6, -23.74, 1.16, 0.58, 0, { depth: 0.16 }],
 ];
 function look(name, x, z, floorY, tx, ty, tz) {
   return {
@@ -113,7 +121,6 @@ export function dress(k, p) {
     [-5.2, 32.6],
     [-8.7, 31],
     [8.7, 24],
-    [8.7, 26],
     [6.4, 23.8],
     [8.7, 32],
     [21, -9],
@@ -126,7 +133,10 @@ export function dress(k, p) {
     [20, 1],
   ])
     chest(k, x, z);
-  for (const [id, x, y, z, w, h, t] of eggs) {
+  chest(k, 7.05, 28.45);
+  k.deco('bw_targ_crate_stack', 7.05, 1.005, 28.45, 0, 0.7);
+  box(k, 7.05, 1.53, 28.45, 0.84, 1.05, 0.63, 'metal', { visible: false });
+  for (const [id, x, y, z, w, h, t, mount] of eggs) {
     if (t === null) {
       box(k, x, y - 0.03, z, w + 0.04, 0.05, h + 0.04, 'wood');
       k.decal('targ_ee_' + id, x, y, z, w, h, 0, 'floor', 1);
@@ -138,22 +148,17 @@ export function dress(k, p) {
         box(k, x + dx, y + dy, z, sx, sy, 0.1, 'light_panel', {
           rotation: vec(0, 0, tilt),
         });
-    } else
-      monitor(
-        k,
-        x,
-        y,
-        z,
-        w,
-        h,
-        t,
-        'targ_ee_' + id,
-        ['zupa', 'pokaz', 'kamienna'].includes(id),
-      );
+    } else panel(k, x, y, z, w, h, t, 'targ_ee_' + id, mount);
   }
-  box(k, 0, 4.96, -12.03, 3.4, 0.62, 0.12, 'rubber');
+  box(k, 0, 4.96, -12.132, 3.4, 0.62, 0.324, 'rubber');
   k.neon('targ_sign_scena', 0, 4.96, -11.96, 3.2, 0.56, 0, COLOR.violet, 0);
   const surfaces = k.arena.toRoom().blocks.filter((b) => b.walkable);
+  const floorBelow = (x, y, z) =>
+    Math.max(
+      ...surfaces
+        .map((b) => topAt(b, x, z))
+        .filter((top) => top !== undefined && top < y),
+    );
   const lightPower = [46, 60, 68, 47, 51, 85, 150, 85];
   for (const [i, [, , r, h]] of rooms.entries()) {
     const warmHall = [0, 1, 6].includes(i);
@@ -166,7 +171,9 @@ export function dress(k, p) {
       for (let b = 0; b < zs; b++) {
         const x =
             i === 6
-              ? -27.5 + a * 3
+              ? a === 3
+                ? -18.1
+                : -27.5 + a * 3
               : r.minX + ((a + 0.5) * (r.maxX - r.minX)) / xs,
           z = r.minZ + ((b + 0.5) * (r.maxZ - r.minZ)) / zs;
         if (
@@ -205,24 +212,12 @@ export function dress(k, p) {
           });
           box(k, x, y, z, 1.44, 0.07, 0.28, 'light_panel', { ceiling: true });
         }
+        const lightY = y - (warmHall ? 0.16 : 0.36);
         if (powered && lit++ % (i === 6 ? 1 : i === 4 ? 2 : 3) === 0)
-          k.light(
-            x,
-            y - (warmHall ? 0.16 : 0.36),
-            z,
-            COLOR.warm,
-            lightPower[i],
-            16,
-            {
-              groundGlow: false,
-              floorY: Math.max(
-                0,
-                ...surfaces
-                  .map((b) => topAt(b, x, z) ?? 0)
-                  .filter((top) => top < y),
-              ),
-            },
-          );
+          k.light(x, lightY, z, COLOR.warm, lightPower[i], 16, {
+            groundGlow: false,
+            floorY: floorBelow(x, lightY, z),
+          });
       }
     // Niskie skrzynie kupieckie z listwami i pokrywą, wzdłuż tylnych ścian.
     const outer = i === 7 ? r.minZ + 0.95 : r.maxZ - 0.95;
@@ -247,7 +242,7 @@ export function dress(k, p) {
     }
     for (let z = r.minZ + 2.1; z < r.maxZ - 1; z += 5.4) {
       // Numery stanowisk tylko tam, gdzie stoją kramy: w alei garkuchni i na placu.
-      if (i === 1 || i === 5)
+      if (i === 1 || (i === 5 && z > -8))
         k.decal(
           'targ_floor_stall_marks',
           (r.minX + r.maxX) / 2 + 0.7,
@@ -256,10 +251,14 @@ export function dress(k, p) {
           2.5,
           0.59,
         );
-      k.deco('city_vent_grate', r.minX + 1.3, 0, z);
+      const [grateX, grateZ] = drainPositions[i]?.[Number(z.toFixed(1))] ?? [
+        r.minX + 1.3,
+        z,
+      ];
+      k.deco('city_vent_grate', grateX, 0, grateZ);
     }
     if (i !== 7)
-      monitor(
+      panel(
         k,
         r.minX + 0.34,
         2.05,
@@ -268,6 +267,7 @@ export function dress(k, p) {
         1.22,
         1,
         'targ_poster_wall',
+        { depth: 0.16 },
       );
   }
   for (const [x, z] of [
@@ -279,9 +279,11 @@ export function dress(k, p) {
     [-24, 3],
     [-17, -32],
   ])
-    monitor(k, x, 1, z + 0.89, 1, 0.4, 0, 'targ_price_tags', true);
-  for (const z of [9.5, 16.5, 23.5, 30.5])
-    monitor(k, -22.65, 3.28, z + 1.52, 1.55, 0.48, 0, 'targ_tarp_pattern');
+    panel(k, x, 1, z + 0.89, 1, 0.4, 0, 'targ_price_tags', { baseY: 0 });
+  for (const z of [9.5, 16.5, 23.5, 30.5]) {
+    box(k, -22.65, 3.47, z + 1.38, 3.8, 0.065, 0.06, 'trim');
+    panel(k, -22.65, 3.28, z + 1.52, 1.55, 0.48, 0, 'targ_tarp_pattern');
+  }
   for (const x of [-2, 2])
     for (const z of [-6, 2, 10, 18]) {
       k.decal(z > 5 ? 'puddle1' : 'puddle2', x, 0.013, z, 1.8, 3.4);
@@ -297,13 +299,13 @@ export function dress(k, p) {
     [-20.5, 2.65, -33, 'warm'],
     [4.8, 2.65, 5.5, 'warm'],
     [-6, 2.2, 30.6, 'amber'],
-    [-25.2, 2, 16.5, 'amber'],
-    [-14.8, 2, 23.5, 'amber'],
+    [-24.8, 2, 16.5, 'amber'],
+    [-15.2, 2, 23.5, 'amber'],
     [26.8, 2.15, 14, 'green'],
     [26.8, 2.15, 23, 'green'],
     [26.7, 1.85, -10.4, 'green'],
-    [-24, 2.68, -3, 'violet'],
-    [-16, 2.68, 3, 'violet'],
+    [-24, 2.86, -3, 'violet'],
+    [-16, 2.86, 3, 'violet'],
     [-17, 2.52, -32, 'amber'],
   ]) {
     box(k, x, y + 0.06, z, 1.35, 0.12, 0.23, 'metal');
@@ -332,8 +334,8 @@ export function dress(k, p) {
       },
     );
   }
-  for (const x of [-2.33, 2.33])
-    k.light(x, 3.1, -11.94, COLOR.violet, 30, 16, {
+  for (const x of [-2.88, 2.88])
+    k.light(x, 4.37, -11.6, COLOR.violet, 30, 16, {
       floorY: 1.2,
       groundGlow: false,
     });
@@ -350,17 +352,23 @@ export function dress(k, p) {
     ['targ_poster_wall', 17.4, 2.3, -13.66, 2.5, 1.22, 0],
     ['targ_screen_show', 27, 2.05, -13.66, 1.5, 2.02, 0],
   ])
-    monitor(k, x, y, z, w, h, t, texture);
-  // Barwa stref: mocne akcenty bez opraw, z dala od ścian; wygrywają z ciepłą bazą o miejsce w puli świateł.
+    panel(k, x, y, z, w, h, t, texture, { depth: 0.16 });
+  // Akcenty osadzone pod najbliższym stropem albo pomostem.
+  const mounts = k.arena
+    .toRoom()
+    .blocks.filter(
+      (b) => b.walkable || (b.ceiling && Math.max(b.size.x, b.size.z) >= 4),
+    );
   for (const [color, y, power, points] of ACCENTS)
     for (const [x, z] of points) {
       // Pod galeriami placu światło dają oprawy powyżej; akcent przy murze zostawiał białą plamę.
       const shine = Math.abs(x) !== 7.6;
       // Każdy akcent ma widoczne źródło: świetlówkę na lince od stropu albo spodu pomostu.
-      const zone = rooms.find(
-        ([, , r]) => x > r.minX && x < r.maxX && z > r.minZ && z < r.maxZ,
+      const top = Math.min(
+        ...mounts
+          .map((b) => verticalRange(b, x, z)?.min ?? Infinity)
+          .filter((underside) => underside > y + 0.19),
       );
-      const top = zone[3] > 9 ? 3.92 : zone[3];
       box(k, x, y + 0.15, z, 0.9, 0.07, 0.07, 'neon_' + color);
       box(k, x, (y + 0.19 + top) / 2, z, 0.03, top - y - 0.19, 0.03, 'trim');
       if (shine)
@@ -372,7 +380,7 @@ export function dress(k, p) {
           power * (z < -20 && x < -4 ? 0.6 : 1),
           12,
           {
-            floorY: 0,
+            floorY: floorBelow(x, y, z),
             groundGlow: false,
           },
         );
@@ -392,9 +400,9 @@ export function dress(k, p) {
     [-26, 'green', 8],
     [-18, 'amber', 14],
   ]) {
-    box(k, 32.6, 2.42, z, 0.12, 0.05, 0.9, 'neon_' + color);
-    k.light(32.6, 2.3, z, COLOR[color], power, 8, {
-      floorY: 0,
+    box(k, 32.6, 3.375, z, 0.12, 0.05, 0.9, 'neon_' + color);
+    k.light(32.6, 3.24, z, COLOR[color], power, 8, {
+      floorY: 1.1,
       groundGlow: false,
     });
   }
@@ -418,7 +426,7 @@ const ACCENTS = [
       [7.6, -9],
       [-7.6, 5],
       [7.6, 5],
-      [-27, -24],
+      [-25.5, -24],
       [-21.8, -23.8],
       [-15.2, -23.8],
       [-8.6, -23.8],

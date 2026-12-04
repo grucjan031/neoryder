@@ -5,7 +5,7 @@ const PI = Math.PI;
 const eggs = [
   ['screen_queue_404', -5, 2.55, 22.08, 2.4, 1.2, 0],
   ['poster_akord_free', 9.79, 1.6, 30.2, 1.2, 1.8, -1],
-  ['card_tymon', -4, 0.978, 22.57, 0.5, 0.5, 0],
+  ['card_tymon', -3.72, 0.969, 22.655, 0.32, 0.32, 0],
   ['poster_pills', -27.79, 1.6, 32.45, 1.2, 1.8, 1],
   ['note_pin_1234', -20.9, 1.6, 28.716, 0.45, 0.45, 2],
   ['eye_chart', -13, 1.65, 6.21, 1, 1.5, 0],
@@ -62,8 +62,10 @@ export const shots = [
 export function dress(k) {
   for (const [i, [id, x, y, z, w, h, t]] of eggs.entries()) {
     if ([0, 8, 11].includes(i)) monitor(k, x, y, z, w, h, t, 'med_' + id, true);
-    else
+    else {
+      if (i === 2) detail(k, x, 0.976, z, 0.34, 0.006, 0.34, 'trim');
       k.decal('med_' + id, x, y, z, w, h, t * Q, i === 2 ? 'floor' : 'wall', 1);
+    }
   }
   for (const z of [11, 13, 15])
     monitor(k, -27.78, 2, z, 1, 2, 1, 'med_screen_scan');
@@ -86,32 +88,29 @@ export function dress(k) {
     );
   for (const x of [3.8, 7.2])
     k.decal('med_poster_helixa_care', x, 1.6, 20.21, 1.2, 1.8, 0, 'wall', 1);
-  k.holo('holo_helixa', -2.85, 2, 20.22, 1.45, 1.45, 0, COLOR.blue);
-  // DecalRenderer scala tylko rozłączne prostokąty na tej samej płaszczyźnie.
-  // Na łączeniach i skrzyżowaniach zachowaj pełną długość obu nadruków.
+  k.holo('holo_helixa', -3.55, 2, 20.2, 1.45, 1.45, 0, COLOR.blue);
+  // Przecinające się nadruki mają co najmniej 2 mm odstępu.
   const layers = [];
-  function wayline(x, z, length, vertical) {
-    const hw = vertical ? 0.25 : length / 2;
-    const hd = vertical ? length / 2 : 0.25;
+  function floorMark(texture, x, z, width, height, vertical = false) {
+    const hw = (vertical ? height : width) / 2;
+    const hd = (vertical ? width : height) / 2;
     const bounds = { x0: x - hw, x1: x + hw, z0: z - hd, z1: z + hd };
-    let layer = layers.findIndex((others) =>
-      others.every(
-        (b) =>
-          b.x1 < bounds.x0 ||
-          bounds.x1 < b.x0 ||
-          b.z1 < bounds.z0 ||
-          bounds.z1 < b.z0,
-      ),
-    );
+    const overlaps = (b) =>
+      Math.min(b.x1, bounds.x1) - Math.max(b.x0, bounds.x0) > 1e-6 &&
+      Math.min(b.z1, bounds.z1) - Math.max(b.z0, bounds.z0) > 1e-6;
+    let layer =
+      texture === 'med_floor_wayline'
+        ? layers.findIndex((others) => !others.some(overlaps))
+        : layers.findLastIndex((others) => others.some(overlaps)) + 1;
     if (layer === -1) layer = layers.length;
     (layers[layer] ??= []).push(bounds);
     k.decal(
-      'med_floor_wayline',
+      texture,
       x,
-      0.0121 + layer * 0.0001,
+      0.012 + layer * 0.0025,
       z,
-      length,
-      0.5,
+      width,
+      height,
       vertical ? Q : 0,
     );
   }
@@ -201,31 +200,36 @@ export function dress(k) {
       const [x, z] = route[j - 1],
         [tx, tz] = route[j],
         length = Math.hypot(tx - x, tz - z),
-        parts = Math.ceil(length / 8);
+        parts = Math.ceil(length / 4);
       for (let part = 0; part < parts; part++) {
         const f = (part + 0.5) / parts;
-        wayline(x + (tx - x) * f, z + (tz - z) * f, length / parts, x === tx);
+        floorMark(
+          'med_floor_wayline',
+          x + (tx - x) * f,
+          z + (tz - z) * f,
+          length / parts,
+          0.5,
+          x === tx,
+        );
       }
     }
   for (const [x, z, t] of portals)
     for (const side of [-1, 1]) {
       const offset = z === 34 && side === 1 ? 0.39 : 1.05;
       const width = 1.2;
-      k.decal(
+      floorMark(
         'med_floor_cross',
         x + (t ? side * offset : 0),
-        0.019,
         z + (t ? 0 : side * offset),
         width,
         width,
       );
     }
-  for (const x of [-14, 14])
-    k.decal('med_floor_helix_logo', x, 0.013, -23, 6, 6);
+  for (const x of [-14, 14]) floorMark('med_floor_helix_logo', x, -23, 6, 6);
   for (const z of [-4.3, 0.3])
-    k.decal('med_quarantine_tape', 21, 0.018, z, 3.4, 0.42);
-  k.decal('med_floor_helix_logo', -19, 0.013, -1, 4.8, 4.8);
-  k.decal('med_quarantine_tape', 19, 0.012, 4.6, 5, 0.52);
+    floorMark('med_quarantine_tape', 21, z, 3.4, 0.42);
+  floorMark('med_floor_helix_logo', -19, -1, 4.8, 4.8);
+  floorMark('med_quarantine_tape', 19, 4.6, 4.16, 0.52);
   // Pas w poprzek wejścia przyklejony do górnej belki między kopułami.
   box(k, 14, 2.39, -3.5, 0.055, 0.3, 3.1, 'trim');
   k.decal('med_quarantine_tape', 14.031, 2.39, -3.5, 3, 0.28, Q, 'wall', 1);
@@ -264,7 +268,7 @@ function lights(k) {
   for (let x = -22.5; x <= 22.5; x += 4.5) ceiling(x, 4.1, -10);
   for (const z of [-14.5, -19, -23.5, -28]) ceiling(0, 4.1, z);
   for (const x of [-9, -4.5, 0, 4.5, 9]) ceiling(x, 4.1, -32.03);
-  for (const x of [-12, 12])
+  for (const x of [-11, 11])
     for (const z of [-18, -32]) ceiling(x, 9.6, z, z === -32 ? 4.4 : 0);
   for (const s of [-1, 1]) {
     for (const [dx, c] of [
@@ -281,7 +285,7 @@ function lights(k) {
       [6, -16],
       [7, -27],
     ])
-      k.light(s * x, 1.05, z, COLOR.warm, 6, 8, {
+      k.light(s * x, 0.5, z - 1.1, COLOR.warm, 6, 8, {
         floorY: 0,
         groundGlow: false,
       });
@@ -289,15 +293,18 @@ function lights(k) {
   detail(k, -26.4, 2, 25, 1.1, 0.1, 0.14, 'trim');
   detail(k, -16, 1.9, 32.3, 0.15, 0.12, 0.46, 'trim');
   for (const [x, y, z, c] of [
-    [-25.9, 2, 25, 'green'],
-    [-16, 1.9, 32.12, 'blue'],
+    [-25.9, 1.92, 25, 'green'],
+    [-16, 1.81, 32.12, 'blue'],
     [-19, 1.86, 12.43, 'blue'],
     [-19, 3.23, -1, 'violet'],
     [14.586, 2.1, -2, 'green'],
     [23.414, 2.1, 1, 'green'],
   ]) {
     detail(k, x, y, z, 0.12, 0.09, 0.12, 'neon_' + c);
-    k.light(x, y, z, COLOR[c], 8, 9, { floorY: 0, groundGlow: false });
+    k.light(x, y - 0.06, z, COLOR[c], 8, 9, {
+      floorY: 0,
+      groundGlow: false,
+    });
   }
 }
 export function city(k) {

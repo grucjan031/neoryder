@@ -58,8 +58,8 @@ function structure(k) {
   // Środkowy spocznik sięga Z = -3.4 m, podpierając od spodu dolny styk Ramp Górnych (Z = -3.6 m).
   deck(k, R(-6.4, 6.4, -6.6, -3.4), Y_CATWALK, MAT_GRATING);
   // Pomost Zachodni i Wschodni (szer. 3.0 m, nad bramami do B2 i B3, prześwit pod spodem 3.20 m).
-  deck(k, R(-20, -17, -34, -6.6), Y_CATWALK, MAT_GRATING);
-  deck(k, R(17, 20, -34, -6.6), Y_CATWALK, MAT_GRATING);
+  deck(k, R(-19.8, -17, -34, -6.6), Y_CATWALK, MAT_GRATING);
+  deck(k, R(17, 19.8, -34, -6.6), Y_CATWALK, MAT_GRATING);
   // Mostek Centralny B1 (szer. 3.0 m) + zatoka konsoli nadzoru (X ∈ [-3.5, 3.5], Z ∈ [-20.5, -18.8]).
   deck(k, R(-17, 17, -23.5, -20.5), Y_CATWALK, MAT_GRATING);
   deck(k, R(-3.5, 3.5, -20.5, -18.8), Y_CATWALK, MAT_GRATING);
@@ -70,7 +70,7 @@ function structure(k) {
   ceilingSlab(k, R(-10, 10, 0, 28), H_HALL, MAT_CLEAN);
   ceilingSlab(k, R(-2.4, 2.4, 28, 29.2), 3.6, MAT_CLEAN);
   ceilingSlab(k, ROOMS.B1, Y_B1_CEIL, MAT_CLEAN);
-  ceilingSlab(k, R(-2.4, 2.4, -45.2, -44), Y_BASEMENT + 3.4, MAT_BUNKER);
+  ceilingSlab(k, R(-2.4, 2.4, -45.2, -44), Y_BASEMENT + 3.8, MAT_BUNKER);
   ceilingSlab(k, ROOMS.B2, Y_B23_CEIL, MAT_CLEAN);
   ceilingSlab(k, ROOMS.B3, Y_B23_CEIL, MAT_BUNKER);
 
@@ -96,18 +96,18 @@ function structure(k) {
 
   // Ściany działowe P1/P2 (Z = 14, brama [-20, -16]) oraz P3/P4 (Z = 14, brama [16, 20]).
   segmentedWall(k, 'x', 14, -26, -10, Y_PARTER, H_WING, MAT_CLEAN, [
-    [-20, -16, Y_PARTER, 3.4],
+    [-20.4, -15.6, Y_PARTER, 3.8],
   ]);
   blastDoorFrame(k, -18, Y_PARTER, 14, 0);
   segmentedWall(k, 'x', 14, 10, 26, Y_PARTER, H_WING, MAT_CLEAN, [
-    [16, 20, Y_PARTER, 3.4],
+    [15.6, 20.4, Y_PARTER, 3.8],
   ]);
   blastDoorFrame(k, 18, Y_PARTER, 14, 0);
 
   // Ściany działowe P1-P2 / P5 (X = -10) oraz P3-P4 / P5 (X = +10) z bramami [5, 9] i [19, 23].
   const hallOpenings = [
-    [5, 9, Y_PARTER, 3.4],
-    [19, 23, Y_PARTER, 3.4],
+    [4.6, 9.4, Y_PARTER, 3.8],
+    [18.6, 23.4, Y_PARTER, 3.8],
   ];
   segmentedWall(k, 'z', -10, 0, 28, Y_PARTER, H_WING, MAT_CLEAN, hallOpenings);
   segmentedWall(k, 'z', -10, 0, 28, H_WING, H_HALL, MAT_CLEAN);
@@ -132,8 +132,8 @@ function structure(k) {
     [11.5, 19.5, 1.0, 3.6],
   ]);
   // Portal zejścia z Holu P5 do B1 (X ∈ [-10, 10], Z = 0): otwarty w X ∈ [-6.4, 6.4], Y ∈ [-1.6, 4.4].
-  segmentedWall(k, 'x', 0, -10, -6.4, Y_CATWALK, H_HALL, MAT_CLEAN);
-  segmentedWall(k, 'x', 0, 6.4, 10, Y_CATWALK, H_HALL, MAT_CLEAN);
+  segmentedWall(k, 'x', 0, -10, -6.4, Y_PARTER, H_HALL, MAT_CLEAN);
+  segmentedWall(k, 'x', 0, 6.4, 10, Y_PARTER, H_HALL, MAT_CLEAN);
   segmentedWall(k, 'x', 0, -6.4, 6.4, Y_B1_CEIL, H_HALL, MAT_CLEAN);
   // Dolny mur oporowy Piwnicy B1 pod Parterem na Z = 0 (od y = -5.2 do spodu galerii / parteru).
   segmentedWall(k, 'x', 0, -20, 20, Y_BASEMENT, Y_CATWALK, MAT_BUNKER);
@@ -143,24 +143,31 @@ function structure(k) {
   // 6. Ściany Piwnicy (B1, B2, B3).
   // Północna ściana B1 (Z = -44) z bramą wyjściową exit [-2, 2].
   segmentedWall(k, 'x', -44, -20, 20, Y_BASEMENT, Y_B1_CEIL, MAT_BUNKER, [
-    [-2, 2, Y_BASEMENT, Y_BASEMENT + 3.2],
+    [-2.4, 2.4, Y_BASEMENT, Y_BASEMENT + 3.8],
   ]);
   blastDoorFrame(k, 0, Y_BASEMENT, -44, 0);
   // Obudowa wnęki wyjściowej exit.
-  solid(k, R(-2.4, -2, -45.2, -44), Y_BASEMENT, Y_BASEMENT + 3.4, MAT_BUNKER, {
+  solid(
+    k,
+    R(-2.4, -2, -45.2, -44.3),
+    Y_BASEMENT,
+    Y_BASEMENT + 3.8,
+    MAT_BUNKER,
+    {
+      walkable: false,
+    },
+  );
+  solid(k, R(2, 2.4, -45.2, -44.3), Y_BASEMENT, Y_BASEMENT + 3.8, MAT_BUNKER, {
     walkable: false,
   });
-  solid(k, R(2, 2.4, -45.2, -44), Y_BASEMENT, Y_BASEMENT + 3.4, MAT_BUNKER, {
-    walkable: false,
-  });
-  solid(k, R(-2.4, 2.4, -45.4, -45), Y_BASEMENT, Y_BASEMENT + 3.4, MAT_BUNKER, {
+  solid(k, R(-2.4, 2.4, -45.4, -45), Y_BASEMENT, Y_BASEMENT + 3.8, MAT_BUNKER, {
     walkable: false,
   });
 
   // Zachodnia ściana B1 (X = -20) z dwiema bramami do Szatni B2: Z ∈ [-24, -20] i Z ∈ [-16, -12].
   const sideDoors = [
-    [-24, -20, Y_BASEMENT, Y_BASEMENT + 3.2],
-    [-16, -12, Y_BASEMENT, Y_BASEMENT + 3.2],
+    [-24.4, -19.6, Y_BASEMENT, Y_BASEMENT + 3.8],
+    [-16.4, -11.6, Y_BASEMENT, Y_BASEMENT + 3.8],
   ];
   segmentedWall(
     k,
@@ -173,8 +180,8 @@ function structure(k) {
     MAT_BUNKER,
     sideDoors,
   );
-  blastDoorFrame(k, -20, Y_BASEMENT, -22, 1);
-  blastDoorFrame(k, -20, Y_BASEMENT, -14, 1);
+  blastDoorFrame(k, -20.1, Y_BASEMENT, -22, 1);
+  blastDoorFrame(k, -20.1, Y_BASEMENT, -14, 1);
 
   // Wschodnia ściana B1 (X = +20) z dwiema bramami do Serwerowni B3: Z ∈ [-24, -20] i Z ∈ [-16, -12].
   segmentedWall(
@@ -188,8 +195,8 @@ function structure(k) {
     MAT_BUNKER,
     sideDoors,
   );
-  blastDoorFrame(k, 20, Y_BASEMENT, -22, -1);
-  blastDoorFrame(k, 20, Y_BASEMENT, -14, -1);
+  blastDoorFrame(k, 20.1, Y_BASEMENT, -22, -1);
+  blastDoorFrame(k, 20.1, Y_BASEMENT, -14, -1);
 
   // Mury zewnętrzne Szatni Dekontaminacyjnej B2 (X ∈ [-32, -20], Z ∈ [-26, -10]).
   segmentedWall(k, 'z', -32, -26, -10, Y_BASEMENT, Y_B23_CEIL, 'tiles_wall');
@@ -205,8 +212,7 @@ function structure(k) {
 // --- Komunikacja pionowa: 6 biegów ramp (czysty obrót rotation.x, nachylenie <= 26.6°) ---------
 
 /**
- * Boczne policzki, świecące listwy cokołowe LED i poręcze dla pochyłego biegu rampy.
- * Odsunięte na zewnątrz szerokości biegu i cofnięte o 0.45 m od progów, by nie zawężać nawigacji.
+ * Boczne policzki i poręcze dochodzą do progów, a stalowe wypełnienie łączy je z biegiem.
  */
 function rampSideRails(
   k,
@@ -218,14 +224,10 @@ function rampSideRails(
   zTo,
   ledMat = 'neon_amber',
 ) {
-  const z0 = Math.min(zFrom, zTo) + 0.45;
-  const z1 = Math.max(zFrom, zTo) - 0.45;
-  const run = z1 - z0;
-  if (run <= 0.5) return;
-  const totalRun = Math.abs(zTo - zFrom);
-  const rise = ((yTo - yFrom) * run) / totalRun;
+  const run = Math.abs(zTo - zFrom);
+  const rise = yTo - yFrom;
   const dz = Math.sign(zTo - zFrom);
-  const angle = Math.atan2(yTo - yFrom, totalRun);
+  const angle = Math.atan2(rise, run);
   const rx = -dz * angle;
   const len = Math.hypot(run, rise);
   const midY = (yFrom + yTo) / 2;
@@ -233,7 +235,7 @@ function rampSideRails(
   const ny = Math.cos(rx);
   const nz = Math.sin(rx);
   for (const side of [-1, 1]) {
-    const x = xCenter + side * (width / 2 + 0.1);
+    const x = xCenter + side * (width / 2 - 0.025);
     // Stalowy policzek cokołu
     box(k, x, midY + ny * 0.1, midZ + nz * 0.1, 0.14, 0.22, len, 'trim', {
       rotation: vec(rx, 0, 0),
@@ -254,6 +256,10 @@ function rampSideRails(
         walkable: false,
       },
     );
+    box(k, x, midY + ny * 0.58, midZ + nz * 0.58, 0.06, 0.66, len, 'metal', {
+      rotation: vec(rx, 0, 0),
+      walkable: false,
+    });
     // Pochyła poręcz górna
     box(k, x, midY + ny * 0.92, midZ + nz * 0.92, 0.08, 0.08, len, 'hivis', {
       rotation: vec(rx, 0, 0),
@@ -274,6 +280,18 @@ function closedRamp(k, from, to, width, floorY) {
     y: from.y + (to.y - from.y) * t,
     z: from.z + (to.z - from.z) * t,
   };
+  // Pod pierwszym odcinkiem klin nie zostawia wnęki, do której da się wejść od strony piwnicy.
+  box(
+    k,
+    from.x,
+    (top.y - 0.4 + floorY) / 2,
+    (top.z + from.z) / 2,
+    width - 0.04,
+    top.y - 0.4 - floorY,
+    Math.abs(top.z - from.z),
+    MAT_BUNKER,
+    { walkable: false },
+  );
   const support = k.p.ramp({
     from: { ...top, y: top.y - 0.4 },
     to: { ...to, y: to.y - 0.4 },
@@ -307,7 +325,7 @@ function circulation(k, placer) {
     );
     solid(
       k,
-      R(sx > 0 ? 6.36 : -6.56, sx > 0 ? 6.56 : -6.36, -3.5, -0.1),
+      R(sx > 0 ? 6.36 : -6.56, sx > 0 ? 6.56 : -6.36, -3.46, -0.14),
       -0.85,
       -0.77,
       'neon_amber',
@@ -342,35 +360,37 @@ function circulation(k, placer) {
     placer.reserve(R(x - 1.6, x + 1.6, -14.8, -6.4), Y_BASEMENT);
   }
 
-  // 3. Dwa biegi Ramp Pomostowych Północnych (Pomosty Zach./Wsch. y=-1.6 -> Posadzka B1 y=-5.2):
-  // szer. 3.0 m, dł. 8.0 m (Z: -34 -> -42), kąt 24.23° <= 26.6°.
+  // 3. Dwa biegi Ramp Pomostowych Północnych (Pomosty Zach./Wsch. y=-1.6 -> Posadzka B1 y=-5.2).
+  // Wewnętrzny bok rampy wystaje nieznacznie poza bok pomostu i rozdziela wspólne lica.
   for (const sx of [-1, 1]) {
-    const x = sx * 18.5;
+    const x = sx * 18.4;
+    const width = 2.85;
     closedRamp(
       k,
       vec(x, Y_CATWALK, -34),
       vec(x, Y_BASEMENT, -42),
-      3.0,
+      width,
       Y_BASEMENT,
     );
     rampSideRails(
       k,
       x,
-      3.0,
+      width,
       Y_CATWALK,
       -34,
       Y_BASEMENT,
       -42,
       sx < 0 ? 'neon_green' : 'neon_blue',
     );
-    placer.reserve(R(x - 1.5, x + 1.5, -42.2, -33.8), Y_CATWALK);
-    placer.reserve(R(x - 1.5, x + 1.5, -42.2, -33.8), Y_BASEMENT);
+    placer.reserve(R(x - width / 2, x + width / 2, -42.2, -33.8), Y_CATWALK);
+    placer.reserve(R(x - width / 2, x + width / 2, -42.2, -33.8), Y_BASEMENT);
   }
 }
 
 // --- Balustrady pomostów obserwacyjnych `lab_catwalk_rail` (z przerwami na wejścia z ramp) -----
 
 function rails(k) {
+  catwalkRail(k, 'x', 0.075, -2.72, 2.72, Y_PARTER);
   // Krawędź południowego spocznika i galerii (Z = -6.53, z przerwami na Rampy Dolne [-6.2,-3.0] i [3.0,6.2]).
   for (const [s0, s1] of spans(-17, 17, [
     [-6.2, -3.0],

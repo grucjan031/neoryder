@@ -1,4 +1,5 @@
 import { expect, it } from 'vitest';
+import { Box3, Ray, Vector3 } from 'three';
 import { tuning } from '../../src/core/tuning';
 import { ArenaNavigation } from '../../src/world/arenaNavigation';
 import { ArenaSurfaceNavigation } from '../../src/world/arenaSurfaceNavigation';
@@ -75,6 +76,38 @@ it('run3: ze startu można dojść do wyjścia w piwnicy i do wszystkich 16 spaw
   reach(room.playerSpawn, { x: exit.position.x, y: Y_BASEMENT, z: exit.position.z });
   for (const p of room.spawnPoints)
     reach(room.playerSpawn, { x: p.x, y: p.y ?? 0, z: p.z });
+});
+
+it('run3: przed oboma skrzydłami drzwi jest dojście od strony areny', () => {
+  for (const door of room.doors) {
+    const inward = door.role === 'entry' ? -1 : 1;
+    reach(room.playerSpawn, {
+      x: door.position.x,
+      y: door.position.y - door.size.y / 2,
+      z: door.position.z + inward * (door.size.z / 2 + 0.65),
+    });
+  }
+});
+
+it('run3: z punktu startu pełne przegrody zasłaniają siedem spawnów parteru na wysokości oczu', () => {
+  const eye = new Vector3().copy(room.playerSpawn);
+  eye.y += tuning.player.eyeHeight;
+  const walls = room.blocks
+    .filter((b) => b.visible !== false && !b.model && !b.rotation &&
+      !b.walkable && !b.ceiling && b.size.y >= 2 &&
+      !['glass', 'glass_clear', 'steel_grating'].includes(b.material ?? ''))
+    .map((b) => new Box3().setFromCenterAndSize(
+      new Vector3().copy(b.position), new Vector3().copy(b.size),
+    ));
+  for (const spawn of room.spawnPoints.filter((p) => (p.y ?? 0) === Y_PARTER)) {
+    const target = new Vector3(spawn.x, Y_PARTER + tuning.arena.waveSpawnSightHeightM, spawn.z);
+    const ray = new Ray(eye, target.clone().sub(eye).normalize());
+    const blocked = walls.some((wall) => {
+      const hit = ray.intersectBox(wall, new Vector3());
+      return hit && hit.distanceToSquared(eye) < target.distanceToSquared(eye);
+    });
+    expect(blocked, JSON.stringify(spawn)).toBe(true);
+  }
 });
 
 it('run3: wszystkie 8 pomieszczeń (P1..P5, B1..B3), spoczniki i pomosty są osiągalne w obie strony', () => {
