@@ -19,7 +19,8 @@
             "gain": 0.35
           }
         ]
-      ]
+      ],
+      "samples": ["elevatorBell_1.mp3"]
     },
     "elevatorMotor": {
       "volume": 0.24,
@@ -45,7 +46,8 @@
             "gain": 0.3
           }
         ]
-      ]
+      ],
+      "samples": ["elevatorMotor_1.mp3"]
     },
     "bagHit": {
       "variants": [
@@ -101,7 +103,8 @@
             "gain": 1
           }
         ]
-      ]
+      ],
+      "samples": ["explosion_1.mp3", "explosion_2.mp3", "explosion_3.mp3"]
     },
     "swing": {
       "volume": 0.35,
@@ -136,7 +139,8 @@
             }
           }
         ]
-      ]
+      ],
+      "samples": ["swing_1.mp3", "swing_2.mp3", "swing_3.mp3"]
     },
     "hitLight": {
       "volume": 0.6,
@@ -179,7 +183,8 @@
             "gain": 0.7
           }
         ]
-      ]
+      ],
+      "samples": ["hitLight_1.mp3", "hitLight_2.mp3", "hitLight_3.mp3"]
     },
     "hitHeavy": {
       "volume": 0.8,
@@ -212,7 +217,8 @@
             "gain": 0.25
           }
         ]
-      ]
+      ],
+      "samples": ["hitHeavy_1.mp3", "hitHeavy_2.mp3", "hitHeavy_3.mp3"]
     },
     "hitGun": {
       "volume": 0.45,
@@ -238,7 +244,8 @@
             "gain": 0.5
           }
         ]
-      ]
+      ],
+      "samples": ["hitGun_1.mp3", "hitGun_2.mp3", "hitGun_3.mp3"]
     },
     "kill": {
       "volume": 0.75,
@@ -334,7 +341,8 @@
             "gain": 0.6
           }
         ]
-      ]
+      ],
+      "samples": ["kill_1.mp3", "kill_2.mp3", "kill_3.mp3"]
     },
     "wallSlam": {
       "volume": 0.8,
@@ -359,7 +367,8 @@
             }
           }
         ]
-      ]
+      ],
+      "samples": ["wallSlam_1.mp3"]
     },
     "block": {
       "volume": 0.6,
@@ -384,7 +393,8 @@
             "attackS": 0.003
           }
         ]
-      ]
+      ],
+      "samples": ["block_1.mp3", "block_2.mp3", "block_3.mp3"]
     },
     "parry": {
       "volume": 0.7,
@@ -432,7 +442,8 @@
             "attackS": 0.001
           }
         ]
-      ]
+      ],
+      "samples": ["parry_1.mp3", "parry_2.mp3", "parry_3.mp3"]
     },
     "blasterShot": {
       "volume": 0.4,
@@ -460,7 +471,8 @@
             }
           }
         ]
-      ]
+      ],
+      "samples": ["blasterShot_1.mp3", "blasterShot_2.mp3", "blasterShot_3.mp3"]
     },
     "enemyShot": {
       "volume": 0.35,
@@ -479,7 +491,8 @@
             }
           }
         ]
-      ]
+      ],
+      "samples": ["enemyShot_1.mp3", "enemyShot_2.mp3", "enemyShot_3.mp3"]
     },
     "overheat": {
       "volume": 0.6,
@@ -506,7 +519,8 @@
             "gain": 0.4
           }
         ]
-      ]
+      ],
+      "samples": ["overheat_1.mp3"]
     },
     "push": {
       "volume": 0.75,
@@ -539,7 +553,8 @@
             "gain": 0.12
           }
         ]
-      ]
+      ],
+      "samples": ["push_1.mp3"]
     },
     "denied": {
       "volume": 0.4,
@@ -569,7 +584,8 @@
             }
           }
         ]
-      ]
+      ],
+      "samples": ["denied_1.mp3"]
     },
     "land": {
       "volume": 0.5,
@@ -593,7 +609,8 @@
             }
           }
         ]
-      ]
+      ],
+      "samples": ["land_1.mp3", "land_2.mp3", "land_3.mp3"]
     },
     "dash": {
       "volume": 0.45,
@@ -613,7 +630,8 @@
             }
           }
         ]
-      ]
+      ],
+      "samples": ["dash_1.mp3", "dash_2.mp3", "dash_3.mp3"]
     },
     "playerHurt": {
       "volume": 0.7,
@@ -641,7 +659,8 @@
             }
           }
         ]
-      ]
+      ],
+      "samples": ["playerHurt_1.mp3", "playerHurt_2.mp3", "playerHurt_3.mp3"]
     },
     "telegraph": {
       "volume": 0.3,
@@ -658,7 +677,8 @@
             "attackS": 0.04
           }
         ]
-      ]
+      ],
+      "samples": ["telegraph_1.mp3", "telegraph_2.mp3", "telegraph_3.mp3"]
     },
     "waveStart": {
       "volume": 0.5,
@@ -679,7 +699,8 @@
             "delayS": 0.14
           }
         ]
-      ]
+      ],
+      "samples": ["waveStart_1.mp3"]
     },
     "waveCleared": {
       "volume": 0.5,
@@ -707,7 +728,8 @@
             "delayS": 0.2
           }
         ]
-      ]
+      ],
+      "samples": ["waveCleared_1.mp3"]
     },
     "hub_meow": {
       "variants": [
@@ -731,7 +753,8 @@
       "volume": 0.22,
       "pitch": [0.94, 1.06],
       "spatial": true,
-      "cooldownS": 20
+      "cooldownS": 20,
+      "samples": ["hub_meow_1.mp3"]
     },
     "hub_rat": {
       "variants": [
@@ -778,7 +801,8 @@
       "volume": 0.14,
       "pitch": [0.95, 1.08],
       "spatial": true,
-      "cooldownS": 0.5
+      "cooldownS": 0.5,
+      "samples": ["hub_rat_1.mp3"]
     },
     "heatWarning": {
       "volume": 0.6,
@@ -803,7 +827,8 @@
             "attackS": 0.04
           }
         ]
-      ]
+      ],
+      "samples": ["heatWarning_1.mp3"]
     },
     "lowHealth": {
       "volume": 0.65,
@@ -854,7 +879,8 @@
             "attackS": 0.01
           }
         ]
-      ]
+      ],
+      "samples": ["lowHealth_1.mp3"]
     },
     "telegraphAim": {
       "volume": 0.6,
@@ -872,7 +898,8 @@
             "freqEnd": 3400
           }
         ]
-      ]
+      ],
+      "samples": ["telegraphAim_1.mp3"]
     },
     "pickup": {
       "volume": 0.6,
@@ -905,6 +932,12 @@
             "attackS": 0.025
           }
         ]
+      ],
+      "samples": [
+        "pickup_1.mp3",
+        "pickup_2.mp3",
+        "pickup_3.mp3",
+        "pickup_4.mp3"
       ]
     },
     "runReward": {
@@ -946,7 +979,8 @@
             "attackS": 0.06
           }
         ]
-      ]
+      ],
+      "samples": ["runReward_1.mp3"]
     },
     "telegraphHeavy": {
       "volume": 0.55,
@@ -990,7 +1024,8 @@
             "attackS": 0.002
           }
         ]
-      ]
+      ],
+      "samples": ["telegraphHeavy_1.mp3"]
     },
     "radioOpen": {
       "volume": 0.55,
@@ -1013,7 +1048,8 @@
             }
           }
         ]
-      ]
+      ],
+      "samples": ["radioOpen_1.mp3"]
     },
     "radioClose": {
       "volume": 0.55,
@@ -1032,7 +1068,8 @@
             }
           }
         ]
-      ]
+      ],
+      "samples": ["radioClose_1.mp3"]
     },
     "squadOpen": {
       "volume": 0.55,
@@ -1054,6 +1091,545 @@
           }
         ]
       ]
+    },
+    "shot_pistol": {
+      "volume": 0.4,
+      "pitch": [0.93, 1.1],
+      "variants": [
+        [
+          {
+            "wave": "sawtooth",
+            "freq": 950,
+            "freqEnd": 180,
+            "durationS": 0.12,
+            "gain": 0.35,
+            "filter": {
+              "type": "lowpass",
+              "freq": 3000
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.035,
+            "gain": 0.35,
+            "filter": {
+              "type": "highpass",
+              "freq": 2500
+            }
+          }
+        ]
+      ],
+      "samples": ["shot_pistol_1.mp3", "shot_pistol_2.mp3", "shot_pistol_3.mp3"]
+    },
+    "shot_revolver": {
+      "volume": 0.4,
+      "pitch": [0.93, 1.1],
+      "variants": [
+        [
+          {
+            "wave": "sawtooth",
+            "freq": 950,
+            "freqEnd": 180,
+            "durationS": 0.12,
+            "gain": 0.35,
+            "filter": {
+              "type": "lowpass",
+              "freq": 3000
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.035,
+            "gain": 0.35,
+            "filter": {
+              "type": "highpass",
+              "freq": 2500
+            }
+          }
+        ]
+      ],
+      "samples": [
+        "shot_revolver_1.mp3",
+        "shot_revolver_2.mp3",
+        "shot_revolver_3.mp3"
+      ]
+    },
+    "shot_rifle": {
+      "volume": 0.4,
+      "pitch": [0.93, 1.1],
+      "variants": [
+        [
+          {
+            "wave": "sawtooth",
+            "freq": 950,
+            "freqEnd": 180,
+            "durationS": 0.12,
+            "gain": 0.35,
+            "filter": {
+              "type": "lowpass",
+              "freq": 3000
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.035,
+            "gain": 0.35,
+            "filter": {
+              "type": "highpass",
+              "freq": 2500
+            }
+          }
+        ]
+      ],
+      "samples": ["shot_rifle_1.mp3", "shot_rifle_2.mp3", "shot_rifle_3.mp3"]
+    },
+    "shot_smg": {
+      "volume": 0.4,
+      "pitch": [0.93, 1.1],
+      "variants": [
+        [
+          {
+            "wave": "sawtooth",
+            "freq": 950,
+            "freqEnd": 180,
+            "durationS": 0.12,
+            "gain": 0.35,
+            "filter": {
+              "type": "lowpass",
+              "freq": 3000
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.035,
+            "gain": 0.35,
+            "filter": {
+              "type": "highpass",
+              "freq": 2500
+            }
+          }
+        ]
+      ],
+      "samples": ["shot_smg_1.mp3", "shot_smg_2.mp3", "shot_smg_3.mp3"]
+    },
+    "shot_scatter": {
+      "volume": 0.4,
+      "pitch": [0.93, 1.1],
+      "variants": [
+        [
+          {
+            "wave": "sawtooth",
+            "freq": 950,
+            "freqEnd": 180,
+            "durationS": 0.12,
+            "gain": 0.35,
+            "filter": {
+              "type": "lowpass",
+              "freq": 3000
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.035,
+            "gain": 0.35,
+            "filter": {
+              "type": "highpass",
+              "freq": 2500
+            }
+          }
+        ]
+      ],
+      "samples": [
+        "shot_scatter_1.mp3",
+        "shot_scatter_2.mp3",
+        "shot_scatter_3.mp3"
+      ]
+    },
+    "shot_sniper": {
+      "volume": 0.4,
+      "pitch": [0.93, 1.1],
+      "variants": [
+        [
+          {
+            "wave": "sawtooth",
+            "freq": 950,
+            "freqEnd": 180,
+            "durationS": 0.12,
+            "gain": 0.35,
+            "filter": {
+              "type": "lowpass",
+              "freq": 3000
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.035,
+            "gain": 0.35,
+            "filter": {
+              "type": "highpass",
+              "freq": 2500
+            }
+          }
+        ]
+      ],
+      "samples": ["shot_sniper_1.mp3", "shot_sniper_2.mp3", "shot_sniper_3.mp3"]
+    },
+    "shot_beam": {
+      "volume": 0.4,
+      "pitch": [0.93, 1.1],
+      "variants": [
+        [
+          {
+            "wave": "sawtooth",
+            "freq": 950,
+            "freqEnd": 180,
+            "durationS": 0.12,
+            "gain": 0.35,
+            "filter": {
+              "type": "lowpass",
+              "freq": 3000
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.035,
+            "gain": 0.35,
+            "filter": {
+              "type": "highpass",
+              "freq": 2500
+            }
+          }
+        ]
+      ],
+      "samples": ["shot_beam_1.mp3"]
+    },
+    "shot_arc": {
+      "volume": 0.4,
+      "pitch": [0.93, 1.1],
+      "variants": [
+        [
+          {
+            "wave": "sawtooth",
+            "freq": 950,
+            "freqEnd": 180,
+            "durationS": 0.12,
+            "gain": 0.35,
+            "filter": {
+              "type": "lowpass",
+              "freq": 3000
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.035,
+            "gain": 0.35,
+            "filter": {
+              "type": "highpass",
+              "freq": 2500
+            }
+          }
+        ]
+      ],
+      "samples": ["shot_arc_1.mp3", "shot_arc_2.mp3", "shot_arc_3.mp3"]
+    },
+    "shot_crossbow": {
+      "volume": 0.4,
+      "pitch": [0.93, 1.1],
+      "variants": [
+        [
+          {
+            "wave": "sawtooth",
+            "freq": 950,
+            "freqEnd": 180,
+            "durationS": 0.12,
+            "gain": 0.35,
+            "filter": {
+              "type": "lowpass",
+              "freq": 3000
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.035,
+            "gain": 0.35,
+            "filter": {
+              "type": "highpass",
+              "freq": 2500
+            }
+          }
+        ]
+      ],
+      "samples": [
+        "shot_crossbow_1.mp3",
+        "shot_crossbow_2.mp3",
+        "shot_crossbow_3.mp3"
+      ]
+    },
+    "shot_grenade": {
+      "volume": 0.4,
+      "pitch": [0.93, 1.1],
+      "variants": [
+        [
+          {
+            "wave": "sawtooth",
+            "freq": 950,
+            "freqEnd": 180,
+            "durationS": 0.12,
+            "gain": 0.35,
+            "filter": {
+              "type": "lowpass",
+              "freq": 3000
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.035,
+            "gain": 0.35,
+            "filter": {
+              "type": "highpass",
+              "freq": 2500
+            }
+          }
+        ]
+      ],
+      "samples": [
+        "shot_grenade_1.mp3",
+        "shot_grenade_2.mp3",
+        "shot_grenade_3.mp3"
+      ]
+    },
+    "emp": {
+      "volume": 0.4,
+      "pitch": [0.93, 1.1],
+      "variants": [
+        [
+          {
+            "wave": "sawtooth",
+            "freq": 950,
+            "freqEnd": 180,
+            "durationS": 0.12,
+            "gain": 0.35,
+            "filter": {
+              "type": "lowpass",
+              "freq": 3000
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.035,
+            "gain": 0.35,
+            "filter": {
+              "type": "highpass",
+              "freq": 2500
+            }
+          }
+        ]
+      ],
+      "samples": ["emp_1.mp3"]
+    },
+    "power_grab": {
+      "volume": 0.75,
+      "pitch": [0.95, 1.05],
+      "variants": [
+        [
+          {
+            "wave": "noise",
+            "durationS": 0.38,
+            "attackS": 0.03,
+            "gain": 0.8,
+            "filter": {
+              "type": "lowpass",
+              "freq": 250,
+              "freqEnd": 1400
+            }
+          },
+          {
+            "wave": "sine",
+            "freq": 85,
+            "freqEnd": 40,
+            "durationS": 0.32,
+            "gain": 0.9
+          },
+          {
+            "wave": "triangle",
+            "freq": 660,
+            "freqEnd": 990,
+            "durationS": 0.2,
+            "gain": 0.12
+          }
+        ]
+      ],
+      "samples": ["power_grab_1.mp3"]
+    },
+    "power_chain": {
+      "volume": 0.75,
+      "pitch": [0.95, 1.05],
+      "variants": [
+        [
+          {
+            "wave": "noise",
+            "durationS": 0.38,
+            "attackS": 0.03,
+            "gain": 0.8,
+            "filter": {
+              "type": "lowpass",
+              "freq": 250,
+              "freqEnd": 1400
+            }
+          },
+          {
+            "wave": "sine",
+            "freq": 85,
+            "freqEnd": 40,
+            "durationS": 0.32,
+            "gain": 0.9
+          },
+          {
+            "wave": "triangle",
+            "freq": 660,
+            "freqEnd": 990,
+            "durationS": 0.2,
+            "gain": 0.12
+          }
+        ]
+      ],
+      "samples": ["power_chain_1.mp3"]
+    },
+    "power_shockwave": {
+      "volume": 0.75,
+      "pitch": [0.95, 1.05],
+      "variants": [
+        [
+          {
+            "wave": "noise",
+            "durationS": 0.38,
+            "attackS": 0.03,
+            "gain": 0.8,
+            "filter": {
+              "type": "lowpass",
+              "freq": 250,
+              "freqEnd": 1400
+            }
+          },
+          {
+            "wave": "sine",
+            "freq": 85,
+            "freqEnd": 40,
+            "durationS": 0.32,
+            "gain": 0.9
+          },
+          {
+            "wave": "triangle",
+            "freq": 660,
+            "freqEnd": 990,
+            "durationS": 0.2,
+            "gain": 0.12
+          }
+        ]
+      ],
+      "samples": ["power_shockwave_1.mp3"]
+    },
+    "power_barrier": {
+      "volume": 0.75,
+      "pitch": [0.95, 1.05],
+      "variants": [
+        [
+          {
+            "wave": "noise",
+            "durationS": 0.38,
+            "attackS": 0.03,
+            "gain": 0.8,
+            "filter": {
+              "type": "lowpass",
+              "freq": 250,
+              "freqEnd": 1400
+            }
+          },
+          {
+            "wave": "sine",
+            "freq": 85,
+            "freqEnd": 40,
+            "durationS": 0.32,
+            "gain": 0.9
+          },
+          {
+            "wave": "triangle",
+            "freq": 660,
+            "freqEnd": 990,
+            "durationS": 0.2,
+            "gain": 0.12
+          }
+        ]
+      ],
+      "samples": ["power_barrier_1.mp3"]
+    },
+    "power_focus": {
+      "volume": 0.75,
+      "pitch": [0.95, 1.05],
+      "variants": [
+        [
+          {
+            "wave": "noise",
+            "durationS": 0.38,
+            "attackS": 0.03,
+            "gain": 0.8,
+            "filter": {
+              "type": "lowpass",
+              "freq": 250,
+              "freqEnd": 1400
+            }
+          },
+          {
+            "wave": "sine",
+            "freq": 85,
+            "freqEnd": 40,
+            "durationS": 0.32,
+            "gain": 0.9
+          },
+          {
+            "wave": "triangle",
+            "freq": 660,
+            "freqEnd": 990,
+            "durationS": 0.2,
+            "gain": 0.12
+          }
+        ]
+      ],
+      "samples": ["power_focus_1.mp3"]
+    },
+    "execute": {
+      "volume": 0.8,
+      "pitch": [0.9, 1.05],
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "noise",
+            "durationS": 0.16,
+            "gain": 0.8,
+            "filter": {
+              "type": "lowpass",
+              "freq": 1600,
+              "freqEnd": 400
+            }
+          },
+          {
+            "wave": "sine",
+            "freq": 150,
+            "freqEnd": 45,
+            "durationS": 0.28,
+            "gain": 1
+          },
+          {
+            "wave": "square",
+            "freq": 75,
+            "freqEnd": 50,
+            "durationS": 0.1,
+            "gain": 0.25
+          }
+        ]
+      ],
+      "samples": ["execute_1.mp3"]
     }
   },
   "rules": [
@@ -1108,7 +1684,7 @@
     },
     {
       "event": "execute_performed",
-      "sound": "hitHeavy"
+      "sound": "execute"
     },
     {
       "event": "damage_dealt",
@@ -1170,6 +1746,94 @@
     {
       "event": "weapon_fired",
       "when": {
+        "actorIsPlayer": true,
+        "weapon": "pistol"
+      },
+      "sound": "shot_pistol"
+    },
+    {
+      "event": "weapon_fired",
+      "when": {
+        "actorIsPlayer": true,
+        "weapon": "revolver"
+      },
+      "sound": "shot_revolver"
+    },
+    {
+      "event": "weapon_fired",
+      "when": {
+        "actorIsPlayer": true,
+        "weapon": "rifle"
+      },
+      "sound": "shot_rifle"
+    },
+    {
+      "event": "weapon_fired",
+      "when": {
+        "actorIsPlayer": true,
+        "weapon": "smg"
+      },
+      "sound": "shot_smg"
+    },
+    {
+      "event": "weapon_fired",
+      "when": {
+        "actorIsPlayer": true,
+        "weapon": "scatter"
+      },
+      "sound": "shot_scatter"
+    },
+    {
+      "event": "weapon_fired",
+      "when": {
+        "actorIsPlayer": true,
+        "weapon": "sniper"
+      },
+      "sound": "shot_sniper"
+    },
+    {
+      "event": "weapon_fired",
+      "when": {
+        "actorIsPlayer": true,
+        "weapon": "beam"
+      },
+      "sound": "shot_beam"
+    },
+    {
+      "event": "weapon_fired",
+      "when": {
+        "actorIsPlayer": true,
+        "weapon": "arcCaster"
+      },
+      "sound": "shot_arc"
+    },
+    {
+      "event": "weapon_fired",
+      "when": {
+        "actorIsPlayer": true,
+        "weapon": "crossbow"
+      },
+      "sound": "shot_crossbow"
+    },
+    {
+      "event": "weapon_fired",
+      "when": {
+        "actorIsPlayer": true,
+        "weapon": "clusterLauncher"
+      },
+      "sound": "shot_grenade"
+    },
+    {
+      "event": "weapon_fired",
+      "when": {
+        "actorIsPlayer": true,
+        "weapon": "emp"
+      },
+      "sound": "emp"
+    },
+    {
+      "event": "weapon_fired",
+      "when": {
         "actorIsPlayer": true
       },
       "sound": "blasterShot"
@@ -1187,6 +1851,46 @@
         "overheatRising": true
       },
       "sound": "overheat"
+    },
+    {
+      "event": "power_used",
+      "when": {
+        "actorIsPlayer": true,
+        "power": "grab"
+      },
+      "sound": "power_grab"
+    },
+    {
+      "event": "power_used",
+      "when": {
+        "actorIsPlayer": true,
+        "power": "chain"
+      },
+      "sound": "power_chain"
+    },
+    {
+      "event": "power_used",
+      "when": {
+        "actorIsPlayer": true,
+        "power": "shockwave"
+      },
+      "sound": "power_shockwave"
+    },
+    {
+      "event": "power_used",
+      "when": {
+        "actorIsPlayer": true,
+        "power": "barrier"
+      },
+      "sound": "power_barrier"
+    },
+    {
+      "event": "power_used",
+      "when": {
+        "actorIsPlayer": true,
+        "power": "focus"
+      },
+      "sound": "power_focus"
     },
     {
       "event": "power_used",

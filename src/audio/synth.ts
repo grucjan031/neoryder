@@ -18,6 +18,8 @@ export interface AudioBackend {
   createStereoPanner(): StereoPannerNode;
   resume(): Promise<void>;
   close?(): Promise<void>;
+  /** Dekodowanie nagranych próbek (brak = tylko synteza). */
+  decodeAudioData?(data: ArrayBuffer): Promise<AudioBuffer>;
 }
 
 /** Najcichszy poziom dla ramp wykładniczych (nie mogą dojść do 0). */
@@ -112,4 +114,21 @@ export function createNoiseBuffer(
   const data = buffer.getChannelData(0);
   for (let i = 0; i < length; i++) data[i] = random() * 2 - 1;
   return buffer;
+}
+
+/** Odtwarza nagraną próbkę; pitch zmienia prędkość odtwarzania. */
+export function playSample(
+  ctx: AudioBackend,
+  out: AudioNode,
+  buffer: AudioBuffer,
+  pitch: number,
+  startAt = ctx.currentTime,
+): PlayedLayers {
+  const source = ctx.createBufferSource();
+  source.buffer = buffer;
+  source.playbackRate.setValueAtTime(pitch, startAt);
+  source.connect(out);
+  source.start(startAt);
+  source.onended = () => source.disconnect();
+  return { sources: [source], endTime: startAt + buffer.duration / pitch };
 }

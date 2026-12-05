@@ -64,6 +64,14 @@ export const soundSchema = z.object({
   spatial: z.boolean().optional(),
   /** Minimalny odstęp między odtworzeniami tego dźwięku (s) — przeciw spamowi. */
   cooldownS: z.number().nonnegative().optional(),
+  /**
+   * Nagrane próbki (pliki w public/assets/sfx/) — losowana jedna. Gdy żadna nie jest
+   * jeszcze wczytana (albo brak Web Audio), gra syntezę z `variants`.
+   */
+  samples: z
+    .array(z.string().regex(/^[\w-]+\.(mp3|ogg|wav)$/))
+    .min(1)
+    .optional(),
 });
 export type SfxSound = z.infer<typeof soundSchema>;
 
@@ -88,6 +96,10 @@ const whenSchema = z
     heatWarningRising: z.boolean().optional(),
     lowHealthRising: z.boolean().optional(),
     telegraphKind: z.string().optional(),
+    /** weapon_fired: id broni. */
+    weapon: z.string().optional(),
+    /** power_used: id mocy. */
+    power: z.string().optional(),
     positiveDelta: z.boolean().optional(),
   })
   .strict();

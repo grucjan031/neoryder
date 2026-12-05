@@ -5,7 +5,8 @@ Właściciel: Grafika, VFX i audio. Kod: `src/audio/` (`audioSystem.ts`, `synth.
 dane: `src/data/audio/sfx.json`, `src/data/audio/music.json`, `src/data/hub/ambience.json`, liczby w
 `tuning.audio` (`src/core/tuning.ts`), scena: `?scene=sfx-test`.
 
-Wszystkie dźwięki, ambient i muzyka są syntezowane w locie, bez plików audio. Dokument opisuje zachowanie
+Efekty (SFX) grają nagrane próbki z `public/assets/sfx/` (sekcja „Nagrane próbki” niżej); do ich wczytania
+i jako zapas gra synteza. Ambient i muzyka są syntezowane w locie, bez plików audio. Dokument opisuje zachowanie
 na tyle dokładnie, by odtworzyć je w innym silniku (przepisy, reguły i wartości są w plikach danych, które
 przechodzą 1:1).
 
@@ -78,6 +79,28 @@ przechodzą 1:1).
   (ten sam zestaw zdarzeń), ale aplikacja jej nie używa; scena `sfx-test` tylko o niej wspomina w komentarzu.
 - **Debug:** `AudioSystem.state` (`none|suspended|running|closed`), `lastSound` i `recentSounds` (ostatnie 16)
   służą diagnostyce i testom.
+
+## Nagrane próbki
+
+- Dźwięk w `sfx.json` może mieć `samples`: listę plików (MP3/OGG/WAV) z `public/assets/sfx/`. Przy odtworzeniu
+  losowana jest jedna wczytana próbka (kosmetyczny `Rng`), `pitch` z zakresu danych zmienia prędkość
+  odtwarzania, a głośność to `volume` × `tuning.audio.sampleGain` (0,6). Panorama, tłumienie, `cooldownS`
+  i limit głosów działają tak samo jak dla syntezy.
+- Próbki wczytują się w tle (`fetch` + `decodeAudioData`) zaraz po utworzeniu kontekstu audio. Dopóki
+  próbka danego dźwięku się nie wczyta, albo gdy jej pobranie się nie uda, gra przepis syntezy z `variants`,
+  który pozostaje obowiązkowy.
+- Źródło: ElevenLabs (model `eleven_text_to_sound_v3`), prompty w `docs/sfx-prompty.md`, nazwy plików
+  `<dźwięk>_<n>.mp3`. Wygenerowane na planie darmowym na czas testów; **przed premierą trzeba wykupić
+  licencję komercyjną i w razie potrzeby wygenerować pliki ponownie** (wyjątek od zasady CC0/własne,
+  decyzja właściciela projektu).
+- Strzał gracza ma osobny dźwięk dla każdej broni (`when.weapon` = id broni: `shot_pistol`, `shot_revolver`,
+  `shot_rifle`, `shot_smg`, `shot_scatter`, `shot_sniper`, `shot_beam`, `shot_arc`, `shot_crossbow`,
+  `shot_grenade` dla `clusterLauncher`, `emp`), a moc — dla każdej mocy (`when.power`: `power_grab`,
+  `power_chain`, `power_shockwave`, `power_barrier`, `power_focus`). Broń lub moc bez własnej reguły gra
+  `blasterShot` / `push`. Egzekucja gra `execute`.
+- Bez próbek (na razie syntezą): `bagHit`, `squadOpen`. Wygenerowane, ale jeszcze niepodpięte (brak zdarzeń
+  lub osobnych systemów): kroki, pętle drona i wieżyczki, buczenie ostrza, ambienty, dźwięki UI,
+  `shield_hit`, `enemy_alert`, `implant` — pliki w `artifacts/sfx_eleven/` (poza repo).
 
 ## Reguły zdarzenie → dźwięk (stan obecny)
 

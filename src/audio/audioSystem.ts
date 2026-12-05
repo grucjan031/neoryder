@@ -4,7 +4,7 @@ import { Rng } from '../core/rng';
 import type { Tuning } from '../core/tuning';
 import { SFX_EVENTS } from './sfxSchema';
 import type { SfxDefinition, SfxEvent, SfxWhen } from './sfxSchema';
-import { createNoiseBuffer, playLayers } from './synth';
+import { createNoiseBuffer, playLayers, playSample } from './synth';
 import type { AudioBackend } from './synth';
 import { Ambience } from './ambience';
 import type { AmbienceSource } from './ambienceSchema';
@@ -28,6 +28,17 @@ export interface AudioSystemOptions {
   listener?: () => Listener | null;
   /** Kosmetyczny generator (warianty, pitch, szum) — nie wpływa na symulację. */
   seed?: string;
+  /** Pobiera plik próbki (domyślnie fetch z /assets/sfx/); null = bez próbek. */
+  loadSample?: ((file: string) => Promise<ArrayBuffer>) | null;
+}
+
+const SAMPLE_DIR = '/assets/sfx/';
+
+function fetchSample(file: string): Promise<ArrayBuffer> {
+  return fetch(SAMPLE_DIR + file).then((r) => {
+    if (!r.ok) throw new Error(`${file}: HTTP ${r.status}`);
+    return r.arrayBuffer();
+  });
 }
 
 interface Voice {
@@ -55,12 +66,15 @@ interface EventFacts {
   heatWarningRising?: boolean;
   lowHealthRising?: boolean;
   telegraphKind?: string;
+  weapon?: string;
+  power?: string;
   positiveDelta?: boolean;
   point?: Vec3 | null;
 }
 
 /**
- * Dźwięki gry (F1 #14): syntezowane w locie z przepisów w src/data/audio/sfx.json.
+ * Dźwięki gry (F1 #14): nagrane próbki (public/assets/sfx/), a do ich wczytania
+ * synteza w locie z przepisów w src/data/audio/sfx.json.
  * Słucha zdarzeń EventBus i wybiera dźwięk pierwszą pasującą regułą. Jedyne miejsce
  * obsługi odblokowania audio (attachUnlock). Gracza rozpoznaje po entity_spawned kind='player'.
  */
@@ -86,6 +100,8 @@ export class AudioSystem {
   private trainTuning: Tuning['hub'] | undefined;
   private disposed = false;
   private awaitingAmbience: boolean;
+  /** Zdekodowane próbki wg nazwy pliku. */
+  private readonly samples = new Map<string, AudioBuffer>();
   /** Ostatnio odtworzony dźwięk (debug, testy). */
   lastSound: string | null = null;
   /** Ostatnie odtworzone dźwięki, najnowszy na końcu (debug, testy). */
@@ -144,6 +160,11 @@ export class AudioSystem {
   get activeVoices(): number {
     this.prune();
     return this.voices.length;
+  }
+
+  /** Liczba wczytanych próbek (debug, testy). */
+  get loadedSamples(): number {
+    return this.samples.size;
   }
 
   get soundNames(): string[] {
@@ -311,14 +332,20 @@ export class AudioSystem {
       voiceGain.connect(panner);
       out = panner;
     }
-    voiceGain.gain.setValueAtTime(level, now);
-    out.connect(this.master);
-
-    const variant = this.rng.pick(sound.variants);
     // Pitch z zakresu danych: [min, max) z kosmetycznego generatora (min == max — bez zmian).
     const [low, high] = sound.pitch;
     const pitch = high > low ? this.rng.float(low, high) : low;
-    const played = playLayers(ctx, voiceGain, variant, pitch, this.noise, now);
+    const loaded = sound.samples?.flatMap((f) => this.samples.get(f) ?? []);
+    let played;
+    if (loaded?.length) {
+      level *= a.sampleGain;
+      played = playSample(ctx, voiceGain, this.rng.pick(loaded), pitch, now);
+    } else {
+      const variant = this.rng.pick(sound.variants);
+      played = playLayers(ctx, voiceGain, variant, pitch, this.noise, now);
+    }
+    voiceGain.gain.setValueAtTime(level, now);
+    out.connect(this.master);
     this.voices.push({
       sound: name,
       endTime: played.endTime,
@@ -410,14 +437,18 @@ export class AudioSystem {
       }
       case 'melee_swing':
         return { actor: (p as GameEvents['melee_swing']).attacker };
-      case 'weapon_fired':
-        return { actor: (p as GameEvents['weapon_fired']).owner };
+      case 'weapon_fired': {
+        const e = p as GameEvents['weapon_fired'];
+        return { actor: e.owner, weapon: e.weapon };
+      }
       case 'projectile_spawned': {
         const e = p as GameEvents['projectile_spawned'];
         return { actor: e.owner, team: e.team };
       }
-      case 'power_used':
-        return { actor: (p as GameEvents['power_used']).user };
+      case 'power_used': {
+        const e = p as GameEvents['power_used'];
+        return { actor: e.user, power: e.power };
+      }
       case 'power_denied':
         return { actor: (p as GameEvents['power_denied']).user };
       case 'dash_used':
@@ -463,6 +494,8 @@ export class AudioSystem {
       f.telegraphKind !== when.telegraphKind
     )
       return false;
+    if (when.weapon !== undefined && f.weapon !== when.weapon) return false;
+    if (when.power !== undefined && f.power !== when.power) return false;
     if (when.channel !== undefined && f.channel !== when.channel) return false;
     if (when.phase !== undefined && f.phase !== when.phase) return false;
     if (when.kind !== undefined && f.kind !== when.kind) return false;
@@ -510,7 +543,30 @@ export class AudioSystem {
     this.master = ctx.createGain();
     this.master.connect(ctx.destination);
     this.noise = createNoiseBuffer(ctx, () => this.rng.next());
+    this.loadSamples(ctx);
     return ctx;
+  }
+
+  /** Wczytuje próbki w tle; do czasu wczytania dźwięk gra syntezą. */
+  private loadSamples(ctx: AudioBackend): void {
+    const load =
+      this.opts.loadSample === undefined
+        ? typeof fetch === 'undefined'
+          ? null
+          : fetchSample
+        : this.opts.loadSample;
+    if (!load || !ctx.decodeAudioData) return;
+    const files = new Set(
+      Object.values(this.def.sounds).flatMap((s) => s.samples ?? []),
+    );
+    for (const file of files)
+      void load(file)
+        .then((data) => ctx.decodeAudioData!(data))
+        .then((buffer) => {
+          if (!this.disposed && this.ctx === ctx)
+            this.samples.set(file, buffer);
+        })
+        .catch(() => undefined);
   }
 
   private prune(): void {
