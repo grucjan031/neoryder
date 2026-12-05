@@ -1642,3 +1642,19 @@ Powód to ilość zawartości, nie pojedyncza funkcja. Liczniki WebGL w czasie s
 ### R27 — scalanie sztywnych części wrogów (4 XII 2026)
 
 `loadEnemyModel` scala we wzorcu GLB sztywne części przypięte bezpośrednio do kości jedynej skóry (`src/enemies/rigidMerge.ts`). Części o tym samym materiale trafiają do jednej `SkinnedMesh` z wagą 1 na kości-rodzicu, więc ruszają się jak przedtem. Brakujące UV dopełniają się zerami, czyli wartością, którą WebGL podaje dla brakującego atrybutu. Osobnymi siatkami zostają części, do których kod sięga po nazwie (`NAMED_PARTS` w `enemyView.ts`). W modelu z tarczą płytki, z których liczy się odstęp tarczy, scalają się do rysowania, ale zostają w drzewie jako niewidoczne węzły pomiarowe (`userData.rigidProxy`). Drugi krok, `mergeStaticSiblings`, scala liście o tym samym materiale pod rodzicem, który nie jest kością: części tarczy i karabinu, kadłub drona, korpus i głowicę wieżyczki. Wirniki, głowica, lufy i oko zostają osobno, bo widoki je obracają lub pulsują. Widoczne siatki na wroga: strzelec 39 → 8, szturmowiec 36 → 9, egzekutor 52 → 9, snajper 39 → 10, tarczownik 42 → 12, Helix 24/28 → 6/7, Lind 28 → 7, wieżyczka 37 → 12, dron 26 → 11. W `?scene=helix-test` wywołania rysowania spadły 2–4× (np. trzech strzelców: 412 → 122) przy tej samej liczbie trójkątów. Różnice pikseli przed/po mieszczą się w szumie powtarzalności. Test `tests/unit/rigidMerge.test.ts` sprawdza, że każdy wierzchołek w świecie ma parę w modelu przed scaleniem (tolerancja 0,1 mm) w kilku pozach klipów i po obrocie głowicy wieżyczki.
+
+**Budżet wywołań po scaleniu (5 XII 2026).** `perf:missions` dla dziewięciu misji, które 4 XII przekraczały 800 calls (build `292be217`, RTX 3060 Laptop, medium, vsync, 1 przebieg). Liczba wywołań jest deterministyczna: najgorszy widok każdej z nich mieści się teraz w budżecie ADR 0011 D8.
+
+| Misja                  | Najgorszy widok (cel, kąt) | calls 4 XII → 5 XII | tys. trójkątów |
+| ---------------------- | -------------------------- | ------------------- | -------------- |
+| M01 Maszty             | cp-po-helixie 90°          | 1248 → 444          | 174            |
+| M02 Punkt kontrolny    | brama zachodnia 270°       | 1286 → 583          | 236            |
+| M07 Nocny dyżur        | cp-magazyn 90°             | 1439 → 702          | 283            |
+| M13 Kamerton           | ewakuacja ocalałych 90°    | 1176 → 622          | 622            |
+| M14 Palacz             | impuls na rozjeździe 90°   | 1041 → 559          | 434            |
+| M16 Sala monitorów     | Bajt do Sali Monitorów 90° | 1046 → 558          | 173            |
+| M17 Przerwa w dostawie | szyna — Tama 0°            | 1217 → 661          | 215            |
+| M18 Strojenie          | pierwszy krąg 0°           | 1091 → 187          | 197            |
+| M20 Cisza              | rdzeń Chóru 270°           | 1032 → 334          | 122            |
+
+Czasy klatek z tego przebiegu nie nadają się do porównania z tabelą 4 XII: w trakcie pomiaru na tym samym komputerze działały inne procesy (kilkanaście procesów Node, Python, Blender), więc 1% low i p99 są zaniżone. Pomiar FPS po scaleniu trzeba powtórzyć na bezczynnym komputerze.
