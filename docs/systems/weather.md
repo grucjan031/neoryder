@@ -6,17 +6,17 @@ zod) w warstwie renderu; wszystkie pliki z katalogu ładuje `weatherDefinitions`
 zachowuje dokładnie dotychczasową ścieżkę motywu: deszcz, mgłę, połysk i częstotliwość
 burzy. Nie ma zdarzeń rozgrywki, sił fizycznych ani wpływu pogody na AI lub obrażenia.
 
-| Profil      | Opad / pył                                   | Wiatr            | Widoczność i nawierzchnia           |
-| ----------- | -------------------------------------------- | ---------------- | ----------------------------------- |
-| rain        | Dotychczasowe smugi neonStreet, gęstość 0,65 | 1 m/s            | Dotychczasowa mgła i odbicia        |
-| storm       | Ulewa, pełna pula                            | 7 m/s + porywy   | Mocny połysk, wyładowania co 5–13 s |
-| smog        | Bez opadu, miękkie billboardy pyłu           | 0,65 m/s         | Gęsta mgła do wysokości 9 m         |
-| drizzleWind | Krótkie, cienkie smugi mżawki                | 10 m/s + porywy  | Umiarkowana mgła i mokrość          |
-| clearNight  | Bez opadu i pyłu                             | 0,5 m/s          | Lekka mgiełka i mokre plamy         |
-| snow                | Wolne, niebieskawobiałe płatki, gęstość 0,38          | 1,1 m/s + porywy  | Chłodna mgła 24–170 m, matowy śnieg         |
-| ashfall             | Szare i ciepłoszare płatki, gęstość 0,28              | 1,6 m/s + porywy  | Ciepła mgła 24–145 m, sucho                 |
-| kuroganeOfficeTower | Deszcz za szybą (gęstość 0,42; wnętrze w `rainShelters`) | 0,85 m/s + porywy | Zerowa mgła we wnętrzu, połysk 0,65, panorama |
-| abandonedHall | Bez opadu i wyładowań, ciemny pył o gęstości 0,68 | 0,55 m/s + porywy | Granatowa mgła `#0e1118` nisko nad posadzką, matowa podłoga |
+| Profil              | Opad / pył                                                | Wiatr             | Widoczność i nawierzchnia                                   |
+| ------------------- | --------------------------------------------------------- | ----------------- | ----------------------------------------------------------- |
+| rain                | Dotychczasowe smugi neonStreet, gęstość 0,455             | 1 m/s             | Dotychczasowa mgła i odbicia                                |
+| storm               | Ulewa, 85% puli                                           | 7 m/s + porywy    | Mocny połysk, wyładowania co 5–13 s                         |
+| smog                | Bez opadu, miękkie billboardy pyłu                        | 0,65 m/s          | Gęsta mgła do wysokości 9 m                                 |
+| drizzleWind         | Krótkie, cienkie smugi mżawki                             | 10 m/s + porywy   | Umiarkowana mgła i mokrość                                  |
+| clearNight          | Bez opadu i pyłu                                          | 0,5 m/s           | Lekka mgiełka i mokre plamy                                 |
+| snow                | Wolne, niebieskawobiałe płatki, gęstość 0,38              | 1,1 m/s + porywy  | Chłodna mgła 24–170 m, matowy śnieg                         |
+| ashfall             | Szare i ciepłoszare płatki, gęstość 0,28                  | 1,6 m/s + porywy  | Ciepła mgła 24–145 m, sucho                                 |
+| kuroganeOfficeTower | Deszcz za szybą (gęstość 0,294; wnętrze w `rainShelters`) | 0,85 m/s + porywy | Zerowa mgła we wnętrzu, połysk 0,65, panorama               |
+| abandonedHall       | Bez opadu i wyładowań, ciemny pył o gęstości 0,68         | 0,55 m/s + porywy | Granatowa mgła `#0e1118` nisko nad posadzką, matowa podłoga |
 
 Przypisanie do aren (pole `weather` w `src/data/rooms/*.json`): `arenaContainerPort`
 = storm, `arenaFloodedDocks` = rain, `arenaOverpass` = smog, `arenaRooftops` =
@@ -30,36 +30,36 @@ wartość), `ambience[].radiusM` = 100, `dust` poza smogiem: gęstość 0, rozmi
 alfa 0,12, kolor `#8991a0`, życie 8 s. Pola `precipitation.exposureS` i `widthM`
 dla profili bez opadu i dla płatków są wymagane przez schemat, ale nieużywane.
 
-| Profil      | Opad: rodzaj, gęstość, prędkość m/s, kolor, alfa | `exposureS` / `widthM` | Wiatr: kierunek XZ, siła m/s, porywy (0..1), okres porywów s |
-| ----------- | ------------------------------------------------ | ---------------------- | ------------------------------------------------------------ |
-| rain        | rain, 0,65, 18, `#8294b0`, 0,26                  | 0,025 / 0,013          | (1; 0), 1, 0, 8                                              |
-| storm       | rain, 1, 27, `#8294b0`, 0,32                     | 0,032 / 0,015          | (0,8; 0,6), 7, 0,55, 6                                       |
-| smog        | none, 0, 18, `#8294b0`, 0,26                     | 0,025 / 0,013          | (1; 0), 0,65, 0,2, 11                                        |
-| drizzleWind | drizzle, 0,4, 8, `#8294b0`, 0,19                 | 0,014 / 0,009          | (−0,6; 0,8), 10, 0,7, 4                                      |
-| clearNight  | none, 0, 18, `#8294b0`, 0,26                     | 0,025 / 0,013          | (1; 0), 0,5, 0, 8                                            |
-| snow        | snow, 0,38, 1,2, `#c8d3eb`, 0,55                 | (nieużywane)           | (1; 0,4), 1,1, 0,3, 9                                        |
+| Profil              | Opad: rodzaj, gęstość, prędkość m/s, kolor, alfa | `exposureS` / `widthM` | Wiatr: kierunek XZ, siła m/s, porywy (0..1), okres porywów s |
+| ------------------- | ------------------------------------------------ | ---------------------- | ------------------------------------------------------------ |
+| rain                | rain, 0,455, 18, `#8294b0`, 0,26                 | 0,025 / 0,013          | (1; 0), 1, 0, 8                                              |
+| storm               | rain, 0,85, 27, `#8294b0`, 0,32                  | 0,032 / 0,015          | (0,8; 0,6), 7, 0,55, 6                                       |
+| smog                | none, 0, 18, `#8294b0`, 0,26                     | 0,025 / 0,013          | (1; 0), 0,65, 0,2, 11                                        |
+| drizzleWind         | drizzle, 0,28, 8, `#8294b0`, 0,19                | 0,014 / 0,009          | (−0,6; 0,8), 10, 0,7, 4                                      |
+| clearNight          | none, 0, 18, `#8294b0`, 0,26                     | 0,025 / 0,013          | (1; 0), 0,5, 0, 8                                            |
+| snow                | snow, 0,38, 1,2, `#c8d3eb`, 0,55                 | (nieużywane)           | (1; 0,4), 1,1, 0,3, 9                                        |
 | ashfall             | ash, 0,28, 0,55, `#a29e94`, 0,42                 | (nieużywane)           | (1; 0,4), 1,6, 0,3, 9                                        |
-| kuroganeOfficeTower | rain, 0,42, 18, `#889bb8`, 0,28                  | 0,025 / 0,013          | (1; −0,35), 0,85, 0,25, 7                                    |
+| kuroganeOfficeTower | rain, 0,294, 18, `#889bb8`, 0,28                 | 0,025 / 0,013          | (1; −0,35), 0,85, 0,25, 7                                    |
 
-| Profil      | Mgła: kolor, `density`, `heightM`, `strength`, `nearM`, `farM` | Nawierzchnia: `gloss`, `reflections`, `puddles`    |
-| ----------- | -------------------------------------------------------------- | -------------------------------------------------- |
-| rain        | `#2b1f3d`, 0,025, 2,0833 (= 1/0,48), 0,72, 18, 135             | 0, 0,95, 1                                         |
-| storm       | `#2b1f3d`, 0,035, 5, 0,65, 25, 145                             | 0,9, 1, 1                                          |
-| smog        | `#2e3040`, 0,035, 9, 0,75, 8, 100                              | 0,1, 0,2, 0,3                                      |
-| drizzleWind | `#2b1f3d`, 0,035, 3, 0,6, 15, 130                              | 0,5, 0,65, 0,65                                    |
-| clearNight  | `#2b1f3d`, 0,005, 2, 0,25, 45, 200                             | 0,05, 0,25, 0,25                                   |
-| snow        | `#303d59`, 0,014, 12, 0,65, 24, 170                            | 0, 0, 0; `snowCoverage` 0,6, `snowColor` `#9aa6bf` |
-| ashfall             | `#504535`, 0,022, 12, 0,65, 24, 145                            | 0, 0, 0 (`snowCoverage` 0)                         |
+| Profil              | Mgła: kolor, `density`, `heightM`, `strength`, `nearM`, `farM` | Nawierzchnia: `gloss`, `reflections`, `puddles`             |
+| ------------------- | -------------------------------------------------------------- | ----------------------------------------------------------- |
+| rain                | `#2b1f3d`, 0,025, 2,0833 (= 1/0,48), 0,72, 18, 135             | 0, 0,95, 1                                                  |
+| storm               | `#2b1f3d`, 0,035, 5, 0,65, 25, 145                             | 0,9, 1, 1                                                   |
+| smog                | `#2e3040`, 0,035, 9, 0,75, 8, 100                              | 0,1, 0,2, 0,3                                               |
+| drizzleWind         | `#2b1f3d`, 0,035, 3, 0,6, 15, 130                              | 0,5, 0,65, 0,65                                             |
+| clearNight          | `#2b1f3d`, 0,005, 2, 0,25, 45, 200                             | 0,05, 0,25, 0,25                                            |
+| snow                | `#303d59`, 0,014, 12, 0,65, 24, 170                            | 0, 0, 0; `snowCoverage` 0,6, `snowColor` `#9aa6bf`          |
+| ashfall             | `#504535`, 0,022, 12, 0,65, 24, 145                            | 0, 0, 0 (`snowCoverage` 0)                                  |
 | kuroganeOfficeTower | `#0b101d`, 0, 20, 0, 90, 240                                   | 0,65, 0,82, 0,15 (`lighting`: hemi 4,4, key 1,55, panorama) |
 
-| Profil      | Wyładowania: włączone, odstęp min–max s, jasność, zanik s | Pył: gęstość, rozmiar m, życie s | `sky.horizonColor` | Audio (`kind` gain)      |
-| ----------- | --------------------------------------------------------- | -------------------------------- | ------------------ | ------------------------ |
-| rain        | tak, 25–55, 1, 0,18                                       | 0                                | —                  | rain 0,5; wind 0,1       |
-| storm       | tak, 5–13, 1,4, 0,28                                      | 0                                | —                  | rain 0,85; wind 0,5      |
-| smog        | nie                                                       | 0,8, 0,23, 8                     | —                  | wind 0,16                |
-| drizzleWind | nie                                                       | 0                                | —                  | rain 0,2; wind 0,7       |
-| clearNight  | nie                                                       | 0                                | —                  | wind 0,08                |
-| snow        | nie (45–90, 0,15)                                         | 0                                | `#344363`          | wind 0,12                |
+| Profil              | Wyładowania: włączone, odstęp min–max s, jasność, zanik s | Pył: gęstość, rozmiar m, życie s | `sky.horizonColor` | Audio (`kind` gain)      |
+| ------------------- | --------------------------------------------------------- | -------------------------------- | ------------------ | ------------------------ |
+| rain                | tak, 25–55, 1, 0,18                                       | 0                                | —                  | rain 0,5; wind 0,1       |
+| storm               | tak, 5–13, 1,4, 0,28                                      | 0                                | —                  | rain 0,85; wind 0,5      |
+| smog                | nie                                                       | 0,8, 0,23, 8                     | —                  | wind 0,16                |
+| drizzleWind         | nie                                                       | 0                                | —                  | rain 0,2; wind 0,7       |
+| clearNight          | nie                                                       | 0                                | —                  | wind 0,08                |
+| snow                | nie (45–90, 0,15)                                         | 0                                | `#344363`          | wind 0,12                |
 | ashfall             | nie (45–90, 0,15)                                         | 0                                | `#715632`          | wind 0,09; generator 0,3 |
 | kuroganeOfficeTower | nie (25–55, 0,18, jasność 0)                              | 0                                | `#2b1f3d`          | generator 0,08; wind 0,1 |
 
@@ -328,3 +328,7 @@ Przełącz pogodę na `kuroganeOfficeTower` i z powrotem: tło powinno zmieniać
 miasto/las bez przebudowy pokoju. Test `forestLayout.test.ts` sprawdza walidację,
 przełączanie i przywracanie rodzaju panoramy; `arenaWeather.test.ts` nadal
 sprawdza wszystkie profile i zakazane barwy.
+
+Grudzień 2026: deszcz przygaszony o 30% we wszystkich profilach z opadem (gęstość
+i głośność szumu deszczu ×0,7, także `rain` w motywach `neonStreet` i `kuroganeResidence`),
+a `quality.rainDensity` domyślnie 0,5.

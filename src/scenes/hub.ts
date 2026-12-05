@@ -67,6 +67,7 @@ import { createMetaBar } from '../ui/hub/metaBar';
 import { HubGuide } from '../ui/hubGuide';
 import { hubGuideTarget, type HubGuideTarget } from '../world/hubGuide';
 import { createHubGreetings } from '../ui/hub/greetings';
+import { voiceLine } from '../audio/voiceLines';
 import type { MetaBar } from '../ui/hub/metaBar';
 import { createMissionsPanel } from '../ui/hub/missionsPanel';
 import { freeplayUnlocked } from '../core/endlessSave';
@@ -382,7 +383,10 @@ export class HubScene implements Scene {
       eventData,
       new Set(npcTextData.npcs.map(({ id }) => id)),
     );
-    this.dialogue = new NpcDialogue(this.npcTexts.npcs);
+    const talkRng = ctx.rng.fork('hub-talk-start');
+    this.dialogue = new NpcDialogue(this.npcTexts.npcs, (_id, count) =>
+      talkRng.int(0, count - 1),
+    );
     this.greetings = this.options.greetings ?? createHubGreetings();
     this.setArrival(hubArrivalContext(this.meta.state, this.greetings.last()));
     this.rapier = await initPhysics();
@@ -466,6 +470,7 @@ export class HubScene implements Scene {
       speakerPositions,
       ctx.tuning.hub,
       ctx.bus,
+      (npc, text) => voiceLine(npc, text)?.durationS,
     );
     this.powerDip = new HubPowerDip(
       ctx.rng.fork('hub-power-dip'),
@@ -1043,12 +1048,24 @@ export class HubScene implements Scene {
     this.chatter.interrupt();
     const state = this.npcById.get(id);
     if (state?.def.route) state.route.moving = false;
-    this.talk = { line, remainingS: this.ctx.tuning.hub.npcLineS, anywhere };
+    const voiced = voiceLine(id, line.line)?.durationS;
+    this.talk = {
+      line,
+      remainingS: Math.max(
+        this.ctx.tuning.hub.npcLineS,
+        voiced === undefined
+          ? 0
+          : voiced + this.ctx.tuning.hub.chatterVoicePadS,
+      ),
+      anywhere,
+    };
+    this.ctx.bus.emit('hub_npc_talk', { npc: id, text: line.line });
     this.dialogUi?.show(line);
     return line;
   }
 
   private endTalk(): void {
+    if (this.talk) this.ctx.bus.emit('hub_chatter_stopped', {});
     this.talk = null;
     this.dialogUi?.hide();
   }

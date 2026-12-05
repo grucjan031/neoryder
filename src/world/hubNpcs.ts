@@ -168,11 +168,18 @@ export interface NpcLine {
   line: string;
 }
 
-/** Kolejność kwestii: każdy NPC ma własny licznik; kolejne `talk` daje kolejne kwestie w pętli. */
+/**
+ * Kolejność kwestii: każdy NPC ma własny licznik; kolejne `talk` daje kolejne kwestie w pętli.
+ * `startAt` wybiera pierwszą kwestię NPC w tej wizycie (losowo ze seeda), żeby każda wizyta
+ * nie zaczynała się od tego samego zdania.
+ */
 export class NpcDialogue {
   private readonly cursor = new Map<string, number>();
 
-  constructor(private readonly texts: readonly NpcText[]) {}
+  constructor(
+    private readonly texts: readonly NpcText[],
+    private readonly startAt: (id: string, count: number) => number = () => 0,
+  ) {}
 
   has(id: string): boolean {
     return this.texts.some((npc) => npc.id === id);
@@ -181,7 +188,10 @@ export class NpcDialogue {
   talk(id: string): NpcLine | null {
     const npc = this.texts.find((entry) => entry.id === id);
     if (!npc) return null;
-    const index = this.cursor.get(id) ?? 0;
+    const index =
+      this.cursor.get(id) ??
+      Math.max(0, Math.floor(this.startAt(id, npc.lines.length))) %
+        npc.lines.length;
     this.cursor.set(id, (index + 1) % npc.lines.length);
     return {
       id,

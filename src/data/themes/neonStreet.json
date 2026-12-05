@@ -93,7 +93,7 @@
   },
   "rain": {
     "enabled": true,
-    "density": 0.65,
+    "density": 0.455,
     "speed": 18,
     "windX": 1,
     "color": "#8294b0",

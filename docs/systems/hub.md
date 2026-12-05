@@ -529,12 +529,17 @@ Wszystkie miejsca i kierunki odpowiadają przygotowanym rekwizytom, bez korekt w
 - Teksty mogą zawierać `conversations: [{ id, npcs: [id], radiusM?, lines: [{ npc, text }] }]`.
   Uczestników jest 1–3, każda kwestia należy do uczestnika, wszystkie id muszą istnieć w układzie;
   scena sprawdza to przez `loadNpcTexts(data, layout.npcs)`.
-- `HubChatter` (`src/world/hubChatter.ts`) wybiera jedną najbliższą rozmowę w `radiusM` (domyślnie
+- `HubChatter` (`src/world/hubChatter.ts`) wybiera rozmowę w `radiusM` (domyślnie
   `chatterRadiusM`, 5 m) od środka bieżących pozycji uczestników. Otwarcie stacji lub dymek E blokuje
   start i przerywa aktywną rozmowę. Kwestia trwa `chatterLineBaseS + chatterLineCharS * text.length`,
-  między kwestiami jest `chatterGapS`. Po ostatniej kwestii odnowienie tej rozmowy trwa `chatterCooldownS`
-  (45 s). Wyjście poza promień + `chatterExitMarginM` przerywa; powrót zaczyna od pierwszej kwestii.
-  Przerwanie nie nakłada odnowienia. Każda nowa kwestia emituje `hub_chatter_line { conversation, npc, text }`.
+  między kwestiami jest `chatterGapS`; nagrana kwestia trwa co najmniej nagranie + `chatterVoicePadS`.
+  Wybór: najpierw rozmowy słyszane najrzadziej, potem najbliższe — grupa przechodzi przez wszystkie tematy, zanim
+  powtórzy pierwszy. Po ostatniej kwestii odnowienie tej rozmowy trwa `chatterCooldownS` (240 s), a inne rozmowy
+  z tymi samymi NPC czekają `chatterGroupGapS` (25 s). Wyjście poza promień + `chatterExitMarginM` przerywa; powrót zaczyna od pierwszej kwestii.
+  Przerwanie nie nakłada odnowienia. Każda nowa kwestia emituje `hub_chatter_line { conversation, npc, text, point }`, przerwanie aktywnej rozmowy —
+  `hub_chatter_stopped`. Rozmowa z graczem (E) zaczyna od wylosowanej kwestii (`NpcDialogue(texts, startAt)`, `Rng`
+  z seeda `hub-talk-start`), więc NPC nie wita każdym razem tym samym zdaniem; emituje `hub_npc_talk`.
+- Głos: `VoicePlayer` czyta nagrane kwestie (patrz `docs/systems/audio.md`, „Głosy NPC”); bez nagrania zostaje sam napis.
 - Mówca w bezczynności przechodzi w `Idle_Talking_Loop` lub `Sitting_Talking_Loop`, z crossfade;
   po kwestii wraca do swojego klipu. Ruch i inne zajęcia zachowują swój klip. `HubChatterUi`
   (`src/ui/hubChatter.ts`, CSS) rysuje mniejsze, półprzezroczyste napisy nad dymkiem/podpowiedzią (`bottom: 26%`, środek poziomo,

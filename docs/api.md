@@ -1992,10 +1992,14 @@ unlock_purchased: { id: string };
 loadout_changed: { loadout: LoadoutChoice };
 threat_selected: { level: number };
 hub_station_opened: { station: HubStationId };
-hub_chatter_line: { conversation: string; npc: string; text: string };
+hub_chatter_line: { conversation: string; npc: string; text: string; point?: Vec3 | null };
+hub_chatter_stopped: Record<string, never>;
+hub_npc_talk: { npc: string; text: string; point?: Vec3 | null };
 ```
 
-Emitują: `MetaManager` (zdarzenia meta), scena kryjówki (`hub_station_opened`) i `HubChatter` (`hub_chatter_line`).
+Emitują: `MetaManager` (zdarzenia meta), scena kryjówki (`hub_station_opened`, `hub_npc_talk` przy rozmowie E, `hub_chatter_stopped` przy jej końcu) i `HubChatter`
+(`hub_chatter_line` z pozycją mówcy, `hub_chatter_stopped` przy przerwaniu). Słucha ich `VoicePlayer` (`src/audio/voicePlayer.ts`),
+który czyta nagrane kwestie z mapy `src/data/audio/voice.json` (`voiceLine(npc, text)` w `src/audio/voiceLines.ts`).
 
 ### Naszywki Iskry — osiągnięcia (S4b-01)
 
@@ -2050,7 +2054,8 @@ przełącza klipy z crossfade i ogranicza aktualizacje odległych mixerów.
 `NpcTexts.conversations?`: `{ id; npcs: string[]; radiusM?; lines: {npc; text}[] }[]`.
 `loadNpcTexts(data, npcs?)` sprawdza schemat i przy przekazanym układzie także id uczestników.
 `src/world/hubChatter.ts`: `HubChatter.step(dt, player, blocked)` wybiera najbliższą rozmowę
-w promieniu od środka bieżących pozycji uczestników, obsługuje kwestie, przerwy i odnowienie.
+w promieniu od środka bieżących pozycji uczestników, obsługuje kwestie, przerwy i odnowienie. Piąty argument konstruktora `lineDuration(npc, text)` zwraca
+czas nagrania (s) albo `undefined`; kwestia trwa wtedy co najmniej nagranie + `chatterVoicePadS`.
 `interrupt()` przerywa bez odnowienia; `force(id)` pomija odległość i odnowienie do końca rozmowy.
 `line` to `{ conversation, npc, text } | null`; nowe kwestie emitują `hub_chatter_line`.
 `HubChatterUi.update(line)` aktualizuje DOM tylko przy zmianie kwestii, wyłącznie z renderu sceny.

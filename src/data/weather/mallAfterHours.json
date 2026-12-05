@@ -3,7 +3,7 @@
   "title": "Galeria po zamknięciu",
   "precipitation": {
     "kind": "rain",
-    "density": 0.55,
+    "density": 0.385,
     "speed": 19,
     "color": "#889bb8",
     "opacity": 0.32,
@@ -55,7 +55,7 @@
     },
     {
       "kind": "rain",
-      "gain": 0.08,
+      "gain": 0.056,
       "radiusM": 90
     }
   ],

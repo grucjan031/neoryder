@@ -67,7 +67,7 @@
         "z": 32
       },
       "radiusM": 14,
-      "gain": 0.4
+      "gain": 0.28
     },
     {
       "kind": "wind",

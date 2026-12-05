@@ -593,7 +593,7 @@ export const tuning = {
     rainHeightM: 14,
     rainDepthM: 28,
     rainSpeed: 18,
-    rainDensity: 0.7,
+    rainDensity: 0.5,
     rainWindX: -2.2,
     rainColor: '#a6a4c4',
     rainOpacity: 0.26,
@@ -1200,6 +1200,13 @@ export const tuning = {
     maxVoices: 24,
     /** Mnożnik głośności nagranych próbek względem `volume` z sfx.json (synteza ma 1). */
     sampleGain: 0.6,
+    /** Głos NPC (nagrane kwestie): poziom względem masterGain × masterVolume × sfxVolume. */
+    voiceGain: 1.1,
+    /** Do tej odległości głos NPC gra pełną głośnością, dalej słabnie 1/odległość (m). */
+    voiceRefDistanceM: 3.5,
+    voiceMaxPan: 0.5,
+    /** Wyciszenie przerwanej kwestii (s). */
+    voiceFadeOutS: 0.25,
     /** Zaległość harmonogramu muzyki (s) powyżej której kroki są pomijane zamiast nadrabiane (np. po powrocie z ukrytej karty). */
     musicMaxCatchUpS: 0.5,
     masterGain: 0.7,
@@ -2163,7 +2170,12 @@ export const tuning = {
     chatterLineBaseS: 1.8,
     chatterLineCharS: 0.045,
     chatterGapS: 0.45,
-    chatterCooldownS: 45,
+    /** Po wysłuchaniu rozmowa wraca najwcześniej po tym czasie (i dopiero gdy grupa nie ma rzadziej słyszanych). */
+    chatterCooldownS: 240,
+    /** Przerwa grupy NPC po skończonej rozmowie, zanim zacznie inny temat (s). */
+    chatterGroupGapS: 25,
+    /** Zapas po nagranej kwestii, zanim padnie następna (s). */
+    chatterVoicePadS: 0.35,
     chatterExitMarginM: 1,
     /** NPC zwraca się do gracza w tym zasięgu (m); tułów obraca się z tą prędkością (rad/s). */
     npcTurnRangeM: 4.5,

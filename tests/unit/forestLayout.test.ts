@@ -94,7 +94,7 @@ describe('tło lasu rezydencji', () => {
     expect(profile.lighting?.panoramaKind).toBe('forest');
     expect(profile.precipitation).toMatchObject({
       kind: 'rain',
-      density: 0.52,
+      density: 0.364,
     });
     expect(profile.fog.density).toBe(0);
     expect(profile.fog.strength).toBe(0);

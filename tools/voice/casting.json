@@ -1,0 +1,82 @@
+{
+  "model": "eleven_v3",
+  "speakers": {
+    "mira": {
+      "voiceId": "DAbt4ua9QcE7MISTjwx1",
+      "voice": "Katarzyna – energiczny"
+    },
+    "wolan": { "voiceId": "2AI3SLYKkKZsvZEiHd3D", "voice": "Dr Daria" },
+    "szron": { "voiceId": "EddyV9SbH4NOAFUULPyo", "voice": "Radek – mocny" },
+    "bajt": {
+      "voiceId": "Pi85ZJmCbQNBRhQJ2nsi",
+      "voice": "Milan – ekspresyjny"
+    },
+    "tomasz": {
+      "voiceId": "4sTkAZ73VySRfc1SEE97",
+      "voice": "Warsaw Raw – chropawy"
+    },
+    "hela": { "voiceId": "2IG19NvuEAFSWMSkq7wB", "voice": "Kasia – ciepły" },
+    "jarek": {
+      "voiceId": "ihTsqWCgsTDbANOCuZD2",
+      "voice": "Jarosław – stanowczy"
+    },
+    "ewa": { "voiceId": "mQq2zdGT1zEfDbh8W95l", "voice": "Agnieszka" },
+    "lena": {
+      "voiceId": "hq1SDzCP9HutY7Ea9PAW",
+      "voice": "Kinga – energiczny"
+    },
+    "zofia": {
+      "voiceId": "8y9hPKVdMTYQBh0Vpxj9",
+      "voice": "Justyna – spokojny"
+    },
+    "teo": {
+      "voiceId": "Pf3gemeo1TeJ5cCLFI3k",
+      "voice": "Rafał – zachrypnięty"
+    },
+    "iga": { "voiceId": "krT8bQ9QkNHGgJmCDKmG", "voice": "Lidia – energiczny" },
+    "marek": { "voiceId": "qD7rMvciQxmLkWfr9PmS", "voice": "Artur" },
+    "grzes": {
+      "voiceId": "relIjtcZUm59LCnmL7vw",
+      "voice": "Maks – niski, spokojny"
+    },
+    "rudy": { "voiceId": "bwhymd1UcFEihyvPSEoR", "voice": "Friday – dojrzały" },
+    "nina": { "voiceId": "bJUWUVSg4bTJwWWsqDQq", "voice": "Maja" },
+    "witek": { "voiceId": "yeOapfWYEXqVf0eEXcQS", "voice": "Irek – głęboki" },
+    "kuba": { "voiceId": "DdhcXssi8RQou076mJid", "voice": "Emil – zwyczajny" },
+    "pawel": { "voiceId": "uPeXyAUvljDRLYs8zgwt", "voice": "Adrian – niski" },
+    "ola": { "voiceId": "5NJx3YreuBEwRpE2BG5G", "voice": "Zofia – młody" },
+    "stas": { "voiceId": "p0KQaxqGrT7xcRWSJiHp", "voice": "Marcel – młody" },
+    "bogna": { "voiceId": "hUOwEbB0toAbasLPm8ar", "voice": "Magda" },
+    "feliks": { "voiceId": "03puyee4RhrhUMXytIaV", "voice": "Bogumił" },
+    "kaja": { "voiceId": "AwWFxYalAvioLDuxV9WV", "voice": "Natalia" },
+    "bruno": {
+      "voiceId": "uYdQvzQCLvm4TYMhpGQ8",
+      "voice": "Maciej v2 – niski"
+    },
+    "irena": { "voiceId": "ITNQJp1lNjWbRXyrydj4", "voice": "Melania" },
+    "olek": { "voiceId": "UZy3NyjAd3hmqPm3bqkP", "voice": "Niemek" },
+    "lucja": { "voiceId": "F4S1QHSHuBfGEaPzx8aN", "voice": "Ania" },
+    "tadek": { "voiceId": "O5E3cVy77H6AKr8Jbu6z", "voice": "Karol – pogodny" },
+    "wiesia": { "voiceId": "YGg7N78ooMLvv9bwsM9K", "voice": "Izabela" },
+    "ida": {
+      "voiceId": "KYGxyTzRBFFiKRbXfzzg",
+      "voice": "Adrianna – delikatny"
+    },
+    "tymon": {
+      "voiceId": "Z85HLFIURgDHWb4DHd03",
+      "voice": "Wojtek – spokojny"
+    },
+    "ocalala": {
+      "voiceId": "7LEQ13LhVIz4qkVNiSLJ",
+      "voice": "Syś – delikatny"
+    },
+    "nadia": {
+      "voiceId": "ykDBnRZutaXI5uM62p9r",
+      "voice": "Nikola – rzeczowy"
+    },
+    "marta": { "voiceId": "GdkzDKpMmeAQJgBUaW9v", "voice": "KateCosm" },
+    "lind": { "voiceId": "IDrzjvZ8BqUT8jrbEDYW", "voice": "Adrian – narrator" },
+    "brandt": { "voiceId": "JHnzg6iyx8Ja0wCbTg5A", "voice": "BG" },
+    "sarnecki": { "voiceId": "dGOCXrG2aErNK7lSWll0", "voice": "Paweł Rz" }
+  }
+}

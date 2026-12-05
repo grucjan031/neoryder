@@ -32,6 +32,7 @@ import { MusicDirector } from './audio/musicDirector';
 import { ALL_MUSIC_LOOPS, loadMusic } from './audio/musicSchema';
 import type { MusicState } from './audio/musicSchema';
 import sfxData from './data/audio/sfx.json';
+import { VoicePlayer } from './audio/voicePlayer';
 import musicData from './data/audio/music.json';
 import uiText from './data/ui/ui.pl.json';
 import {
@@ -380,6 +381,14 @@ async function main(): Promise<void> {
     onCue: (sound, point, actor) => soundCaptions.show(sound, point, actor),
     listener: () => ({ position: camera.position, yaw: camera.rotation.y }),
   });
+  const voice = new VoicePlayer(bus, {
+    getContext: () => audio.getContext(),
+    tuning,
+    masterVolume: () => settings.masterVolume,
+    voiceVolume: () => settings.sfxVolume,
+    listener: () => ({ position: camera.position, yaw: camera.rotation.y }),
+  });
+  void voice;
   let audioPaused = false;
   const syncAudioPause = (): void => {
     if (loop.paused && !audioPaused && audioContext) {

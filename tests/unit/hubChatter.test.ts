@@ -165,9 +165,9 @@ it('pojedyncze powitanie pomija promień, emituje zdarzenie, wygasa i podlega bl
   const { chatter, lines, t } = setup();
   const line = { conversation: 'arrival', npc: 'kid', text: 'Witaj!' };
   chatter.say(line);
-  expect(lines).toEqual([line]);
+  expect(lines).toEqual([{ ...line, point: null }]);
   chatter.step(0.1, far, false);
-  expect(chatter.line).toEqual(line);
+  expect(chatter.line).toEqual({ ...line, point: null });
   chatter.step(
     t.chatterLineBaseS + t.chatterLineCharS * line.text.length,
     far,

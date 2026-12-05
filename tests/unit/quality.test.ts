@@ -210,7 +210,7 @@ it('high zachowuje zapisane wartości sprzed Z9, motyw i pełne DPR', () => {
   expect(tuning.render.bloom).toBe(1);
   expect(tuning.city.maxLights).toBe(8);
   expect(tuning.city.rainMax).toBe(4000);
-  expect(tuning.city.rainDensity).toBe(0.7);
+  expect(tuning.city.rainDensity).toBe(0.5);
   expect(getQuality()).toEqual({
     pixelRatio: 0,
     outline: 1,

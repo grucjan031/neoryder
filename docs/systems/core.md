@@ -227,5 +227,5 @@ owner, owners}`, `boss_spawned {id, name, maxHealth, phaseThresholds[]}`, `boss_
 - Meta i kryjówka: `meta_rewards {runId, rewards, levelBefore, levelAfter}`, `level_up {level}`, `talents_changed {talents[]}`,
   `unlock_purchased {id}`, `loadout_changed {loadout}`, `threat_selected {level}`, `achievement_earned {id}` (tracker w runie),
   `achievement_unlocked {id}` (zapis w meta), `hub_prop_used {prop, kind 'jukebox'|'noodles'|'radio'|'bag'}`,
-  `hub_station_opened {station}`, `hub_chatter_line {conversation, npc, text}`, `hub_fauna_sound {kind 'meow'|'rat', point}`,
+  `hub_station_opened {station}`, `hub_chatter_line {conversation, npc, text, point?}`, `hub_chatter_stopped {}`, `hub_npc_talk {npc, text, point?}`, `hub_fauna_sound {kind 'meow'|'rat', point}`,
   `hub_train_passed {durationS}`, `hub_power_dip {durationS}`.

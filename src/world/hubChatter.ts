@@ -7,13 +7,19 @@ export interface ChatterLine {
   conversation: string;
   npc: string;
   text: string;
+  point?: Vec3 | null;
 }
 interface Conversation {
   def: NpcConversation;
   positions: readonly Vec3[];
   lines: ChatterLine[];
   cooldown: number;
+  /** Ile razy rozmowa padła do końca — najpierw grają te słyszane najrzadziej. */
+  plays: number;
 }
+
+/** Długość nagranej kwestii (s) albo undefined, gdy jest tylko napis. */
+export type LineDuration = (npc: string, text: string) => number | undefined;
 
 /** Deterministyczny zegar rozmów. Pozycje uczestników są referencjami do stanu symulacji. */
 export class HubChatter {
@@ -31,6 +37,7 @@ export class HubChatter {
     positions: ReadonlyMap<string, Vec3>,
     private readonly tuning: Tuning['hub'],
     private readonly bus?: EventBus,
+    private readonly lineDuration: LineDuration = () => undefined,
   ) {
     this.conversations = defs.map((def) => ({
       def,
@@ -46,6 +53,7 @@ export class HubChatter {
         text,
       })),
       cooldown: 0,
+      plays: 0,
     }));
   }
 
@@ -68,6 +76,7 @@ export class HubChatter {
           entry.def.npcs.some((npc) => active.def.npcs.includes(npc))
         )
           entry.cooldown = this.tuning.chatterCooldownS;
+    if (this.active) this.bus?.emit('hub_chatter_stopped', {});
     this.active = null;
     this.current = null;
     this.lastSpeaker = -1;
@@ -119,6 +128,7 @@ export class HubChatter {
         positions: [],
         lines: [line],
         cooldown: 0,
+        plays: 0,
       },
       true,
     );
@@ -138,6 +148,7 @@ export class HubChatter {
   }
 
   private start(entry: Conversation, forced: boolean): void {
+    if (this.active) this.interrupt();
     this.active = entry;
     this.forced = forced;
     this.index = 0;
@@ -145,12 +156,19 @@ export class HubChatter {
   }
 
   private showLine(): void {
-    this.current = this.active!.lines[this.index]!;
-    this.lastSpeaker = this.active!.def.npcs.indexOf(this.current.npc);
+    const line = this.active!.lines[this.index]!;
+    this.lastSpeaker = this.active!.def.npcs.indexOf(line.npc);
+    this.current = {
+      ...line,
+      point: line.point ?? this.active!.positions[this.lastSpeaker] ?? null,
+    };
     this.gap = false;
-    this.left =
+    const voiced = this.lineDuration(line.npc, line.text);
+    this.left = Math.max(
       this.tuning.chatterLineBaseS +
-      this.tuning.chatterLineCharS * this.current.text.length;
+        this.tuning.chatterLineCharS * line.text.length,
+      voiced === undefined ? 0 : voiced + this.tuning.chatterVoicePadS,
+    );
     this.bus?.emit('hub_chatter_line', this.current);
   }
 
@@ -163,14 +181,19 @@ export class HubChatter {
       return;
     }
     if (!this.active) {
+      // W zasięgu wygrywa rozmowa słyszana najrzadziej, przy remisie najbliższa —
+      // ta sama grupa NPC nie powtarza jednej wymiany, dopóki ma inne.
       let nearest: Conversation | null = null;
       let nearestDistance = Infinity;
       for (const entry of this.conversations) {
         if (entry.cooldown > 0) continue;
         const distance = this.distance(entry, player);
+        if (distance > (entry.def.radiusM ?? this.tuning.chatterRadiusM))
+          continue;
         if (
-          distance <= (entry.def.radiusM ?? this.tuning.chatterRadiusM) &&
-          distance < nearestDistance
+          !nearest ||
+          entry.plays < nearest.plays ||
+          (entry.plays === nearest.plays && distance < nearestDistance)
         ) {
           nearest = entry;
           nearestDistance = distance;
@@ -195,7 +218,19 @@ export class HubChatter {
         this.index++;
         this.showLine();
       } else if (this.index === this.active.lines.length - 1) {
-        this.active.cooldown = this.tuning.chatterCooldownS;
+        const done = this.active;
+        done.plays++;
+        done.cooldown = this.tuning.chatterCooldownS;
+        // Ta sama grupa robi przerwę, zanim zacznie kolejny temat.
+        for (const entry of this.conversations)
+          if (
+            entry !== done &&
+            entry.def.npcs.some((npc) => done.def.npcs.includes(npc))
+          )
+            entry.cooldown = Math.max(
+              entry.cooldown,
+              this.tuning.chatterGroupGapS,
+            );
         this.interrupt();
       } else {
         this.current = null;

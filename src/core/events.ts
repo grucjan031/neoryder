@@ -243,7 +243,17 @@ export interface GameEvents {
     kind: 'jukebox' | 'noodles' | 'radio' | 'bag';
   };
   hub_station_opened: { station: HubStationId };
-  hub_chatter_line: { conversation: string; npc: string; text: string };
+  hub_chatter_line: {
+    conversation: string;
+    npc: string;
+    text: string;
+    /** Pozycja mówiącego (głos przestrzenny); brak = rekwizyt, powitanie bez pozycji. */
+    point?: Vec3 | null;
+  };
+  /** Rozmowa w kryjówce przerwana (gracz odszedł, zagadał, otworzył stanowisko) — głos cichnie. */
+  hub_chatter_stopped: Record<string, never>;
+  /** Kwestia NPC po rozmowie z graczem (E); głos czyta ją, jeśli jest nagrana. */
+  hub_npc_talk: { npc: string; text: string; point?: Vec3 | null };
   // Sojusznicy (docs/systems/allies.md); `ally` to id definicji z `src/data/allies`.
   ally_spawned: { id: EntityId; ally: string };
   ally_state: { id: EntityId; ally: string; from: string; to: string };

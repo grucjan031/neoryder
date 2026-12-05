@@ -3,7 +3,7 @@
   "title": "Burza portowa",
   "precipitation": {
     "kind": "rain",
-    "density": 1,
+    "density": 0.85,
     "speed": 27,
     "color": "#8294b0",
     "opacity": 0.32,
@@ -50,7 +50,7 @@
   "ambience": [
     {
       "kind": "rain",
-      "gain": 0.85,
+      "gain": 0.722,
       "radiusM": 100
     },
     {

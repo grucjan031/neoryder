@@ -102,6 +102,21 @@ przechodzą 1:1).
   lub osobnych systemów): kroki, pętle drona i wieżyczki, buczenie ostrza, ambienty, dźwięki UI,
   `shield_hit`, `enemy_alert`, `implant` — pliki w `artifacts/sfx_eleven/` (poza repo).
 
+## Głosy NPC
+
+- `VoicePlayer` (`src/audio/voicePlayer.ts`) słucha `hub_chatter_line` i `hub_npc_talk` i czyta nagraną kwestię
+  z `public/assets/voice/<klucz>.mp3`. Klucz to `<mówca>_<FNV-1a tekstu>` (`voiceKey` w `src/audio/voiceLines.ts`;
+  didaskalia `[...]` są pomijane, aliasy radiowe w `voice.json`). Mapa nagrań i długości: `src/data/audio/voice.json`.
+- Gra jedna kwestia naraz; nowa ucina poprzednią, `hub_chatter_stopped` i `scene_loaded` wyciszają w
+  `voiceFadeOutS`. Głośność: `masterGain × voiceGain × master × głośność SFX`; panorama i tłumienie od pozycji mówcy
+  (`voiceRefDistanceM`, `voiceMaxPan`). Kwestia bez nagrania zostaje samym napisem.
+- Mapa wszystkich kwestii i stan nagrania: `docs/dialogi-glos.md` (generuje `node tools/voice/voiceMap.mjs`).
+  Kolejka do nagrania: `artifacts/voice_eleven/queue.tsv`; obsada głosów ElevenLabs: `tools/voice/casting.json`
+  (model `eleven_v3`). Po pobraniu pliku: `node tools/voice/voiceMap.mjs --add <klucz>=<sekundy> ...`.
+- Na razie głos działa tylko w kryjówce (rozmowy NPC i rozmowa E). Misje mają kwestie w mapie, ale
+  `MissionRadio` nie emituje jeszcze tekstu — podpięcie głosu w misjach jest do zrobienia.
+- Licencja jak dla próbek SFX: plan darmowy na czas testów, przed premierą wykupić licencję komercyjną.
+
 ## Reguły zdarzenie → dźwięk (stan obecny)
 
 Kolejność w tabeli = kolejność sprawdzania w `sfx.json` dla danego zdarzenia.

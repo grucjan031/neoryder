@@ -192,14 +192,14 @@ describe('pogoda z danych', () => {
     );
     expect(profile).toMatchObject({
       title: 'Nocny targ na Bulwarze',
-      precipitation: { kind: 'rain', density: 0.36 },
+      precipitation: { kind: 'rain', density: 0.252 },
       fog: { density: 0.004 },
       surface: { gloss: 0.1, reflections: 0.7, puddles: 0.45 },
       lighting: { panoramaEnabled: true },
       sky: { horizonColor: '#2b1f3d' },
       lightning: { enabled: false },
       ambience: [
-        { kind: 'rain', gain: 0.3, radiusM: 100 },
+        { kind: 'rain', gain: 0.21, radiusM: 100 },
         { kind: 'crowd', gain: 0.06, radiusM: 100 },
       ],
     });
@@ -209,7 +209,7 @@ describe('pogoda z danych', () => {
       weatherDefinitions.get('bulwarStationNight'),
     );
     expect(profile).toMatchObject({
-      precipitation: { kind: 'rain', density: 0.4 },
+      precipitation: { kind: 'rain', density: 0.28 },
       fog: { density: 0.004 },
       surface: { gloss: 0.1, reflections: 0.7, puddles: 0.4 },
       lighting: {
@@ -219,7 +219,7 @@ describe('pogoda z danych', () => {
       },
       sky: { horizonColor: '#22283f' },
       lightning: { enabled: false },
-      ambience: [{ kind: 'rain', gain: 0.3, radiusM: 100 }],
+      ambience: [{ kind: 'rain', gain: 0.21, radiusM: 100 }],
     });
   });
   it('Biurowiec Kurogane ma deszcz za szybą, włączoną panoramę, zerową mgłę i brak błyskawic', () => {
@@ -227,7 +227,7 @@ describe('pogoda z danych', () => {
       weatherDefinitions.get('kuroganeOfficeTower'),
     );
     expect(profile.precipitation.kind).toBe('rain');
-    expect(profile.precipitation.density).toBeCloseTo(0.42);
+    expect(profile.precipitation.density).toBeCloseTo(0.294);
     expect(profile.fog.density).toBe(0);
     expect(profile.fog.strength).toBe(0);
     expect(profile.dust.density).toBe(0);
