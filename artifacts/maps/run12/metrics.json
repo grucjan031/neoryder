@@ -3,120 +3,120 @@
     "fov": 76,
     "angle": "d3d11",
     "renderInfo": {
-      "calls": 400,
-      "triangles": 144058,
-      "geometries": 176,
-      "textures": 88
+      "calls": 452,
+      "triangles": 192722,
+      "geometries": 197,
+      "textures": 93
     }
   },
   "studio": {
     "fov": 75,
     "angle": "d3d11",
     "renderInfo": {
-      "calls": 343,
-      "triangles": 139190,
-      "geometries": 176,
-      "textures": 88
+      "calls": 391,
+      "triangles": 187792,
+      "geometries": 197,
+      "textures": 93
     }
   },
   "studio-iskra": {
     "fov": 75,
     "angle": "d3d11",
     "renderInfo": {
-      "calls": 343,
-      "triangles": 139190,
-      "geometries": 176,
-      "textures": 89
+      "calls": 392,
+      "triangles": 187794,
+      "geometries": 197,
+      "textures": 94
     }
   },
   "serwerownia": {
-    "fov": 77,
+    "fov": 74,
     "angle": "d3d11",
     "renderInfo": {
-      "calls": 220,
-      "triangles": 114152,
-      "geometries": 176,
-      "textures": 88
+      "calls": 308,
+      "triangles": 173812,
+      "geometries": 196,
+      "textures": 92
     }
   },
   "rezyserka": {
     "fov": 77,
     "angle": "d3d11",
     "renderInfo": {
-      "calls": 386,
-      "triangles": 143950,
-      "geometries": 176,
-      "textures": 88
+      "calls": 445,
+      "triangles": 192640,
+      "geometries": 196,
+      "textures": 90
     }
   },
   "magazyn": {
     "fov": 74,
     "angle": "d3d11",
     "renderInfo": {
-      "calls": 228,
-      "triangles": 124396,
-      "geometries": 176,
-      "textures": 88
+      "calls": 275,
+      "triangles": 173024,
+      "geometries": 196,
+      "textures": 92
     }
   },
   "prezenter": {
     "fov": 60,
     "angle": "d3d11",
     "renderInfo": {
-      "calls": 226,
-      "triangles": 118106,
-      "geometries": 176,
-      "textures": 88
+      "calls": 268,
+      "triangles": 167034,
+      "geometries": 196,
+      "textures": 92
     }
   },
   "operator": {
     "fov": 60,
     "angle": "d3d11",
     "renderInfo": {
-      "calls": 305,
-      "triangles": 133872,
-      "geometries": 176,
-      "textures": 88
+      "calls": 356,
+      "triangles": 182532,
+      "geometries": 197,
+      "textures": 92
     }
   },
   "realizator": {
     "fov": 60,
     "angle": "d3d11",
     "renderInfo": {
-      "calls": 239,
-      "triangles": 126554,
-      "geometries": 176,
-      "textures": 88
+      "calls": 294,
+      "triangles": 174952,
+      "geometries": 196,
+      "textures": 92
     }
   },
   "technik": {
     "fov": 60,
     "angle": "d3d11",
     "renderInfo": {
-      "calls": 282,
-      "triangles": 133186,
-      "geometries": 176,
-      "textures": 88
+      "calls": 337,
+      "triangles": 181936,
+      "geometries": 196,
+      "textures": 92
     }
   },
   "asystentka": {
     "fov": 60,
     "angle": "d3d11",
     "renderInfo": {
-      "calls": 216,
-      "triangles": 122532,
-      "geometries": 176,
-      "textures": 88
+      "calls": 265,
+      "triangles": 170828,
+      "geometries": 196,
+      "textures": 92
     }
   },
   "wyjscie": {
     "fov": 66,
     "angle": "d3d11",
     "renderInfo": {
-      "calls": 205,
-      "triangles": 110526,
-      "geometries": 176,
-      "textures": 88
+      "calls": 248,
+      "triangles": 153714,
+      "geometries": 196,
+      "textures": 92
     }
   }
 }

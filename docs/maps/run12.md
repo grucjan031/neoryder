@@ -50,22 +50,35 @@ W serwerowni podejdź do pulpitu pod tablicą **SERWEROWNIA**, spójrz na panel 
 
 ## Kadry do odbioru
 
-**Ocena wizualna czeka na zrzuty z gry.** W tym sandboxie Chromium headless shell z D3D11 i SwiftShader zakończył proces przy pierwszym kadrze. Log obu prób wskazuje `FATAL:mojo/public/cpp/platform/platform_channel.cc:112` i odmowę dostępu `0x5`. Próg odbioru wynosi **7,5/10 dla każdego kadru**. Liczba wywołań rysowania i trójkątów wymaga rzeczywistej klatki WebGL.
+Zrzuty z 5 XII: RTX 4070, Chromium headless shell z ANGLE D3D11, 1280 × 720, jakość `medium`, seed `shots`, ekwipunek `resonancePistolero` (pistolet nie zasłania środka kadru jak ostrze). Ocena Opusa, próg **7,5/10 dla każdego kadru**. Najgorszy widok ma 452 wywołania, poniżej budżetu 800 (ADR 0011 D8).
 
 | Kadr | Co sprawdzić w obrazie | Ocena /10 | Draw calls | Trójkąty |
 | --- | --- | ---: | ---: | ---: |
-| `hol` | Logo nad recepcją, rytm podsufitki, wejścia do studia | — | — | — |
-| `studio` | Trzy telebimy, stół, statywy i podwieszone rampy | — | — | — |
-| `studio-iskra` | Ten sam punkt widzenia i tekst Iskry na całej ścianie | — | — | — |
-| `serwerownia` | Matryca na końcu przejścia między szafami | — | — | — |
-| `rezyserka` | Suwaki, odsłuch i widoczność studia za szybą | — | — | — |
-| `magazyn` | Kufry, regały i orientacja względem wyjść | — | — | — |
-| `prezenter` | Twarz, krawat i sylwetka nad blatem | — | — | — |
-| `operator` | Zestaw operatorski przy kamerze | — | — | — |
-| `realizator` | Mikrofon na pałąku oraz przepustka | — | — | — |
-| `technik` | Kamizelka i szczegóły pasa na tle szaf | — | — | — |
-| `asystentka` | Strój, przepustka i sylwetka w magazynie | — | — | — |
-| `wyjscie` | Oznaczenie północnej śluzy na tle scenografii | — | — | — |
+| `hol` | Logo nad recepcją, rytm podsufitki, wejścia do studia | 7,5 | 452 | 192 722 |
+| `studio` | Trzy telebimy, stół, statywy i podwieszone rampy | 8 | 391 | 187 792 |
+| `studio-iskra` | Ten sam punkt widzenia i tekst Iskry na całej ścianie | 8 | 392 | 187 794 |
+| `serwerownia` | Matryca na końcu przejścia między szafami | 8 | 308 | 173 812 |
+| `rezyserka` | Suwaki, odsłuch i widoczność studia za szybą | 7,5 | 445 | 192 640 |
+| `magazyn` | Kufry, regały i orientacja względem wyjść | 7,5 | 275 | 173 024 |
+| `prezenter` | Twarz, krawat i sylwetka nad blatem | 7,5 | 268 | 167 034 |
+| `operator` | Zestaw operatorski przy kamerze | 8 | 356 | 182 532 |
+| `realizator` | Mikrofon na pałąku oraz przepustka | 8 | 294 | 174 952 |
+| `technik` | Kamizelka i szczegóły pasa na tle szaf | 8 | 337 | 181 936 |
+| `asystentka` | Strój, przepustka i sylwetka w magazynie | 7,5 | 265 | 170 828 |
+| `wyjscie` | Oznaczenie północnej śluzy na tle scenografii | 7,5 | 248 | 153 714 |
+
+### Runda poprawek po pierwszych zrzutach
+
+Pierwsza runda zrzutów miała kilka kadrów poniżej progu. Poprawki:
+
+- **Hol.** Front lady recepcji (`off_reception_desk`) nosił napis „KUROGANE ARMS” z modelu magazynu broni. Przykrywa go tablica Wektorium.
+- **Serwerownia.** Nad szeregami szaf biegną koryta kabli, a przy matrycy stoją skrzynki zasilania. Zielone lampy zaplecza mają moc 30 zamiast 18. Kadr patrzy teraz wzdłuż zimnego korytarza na matrycę TX i nie zaczyna się od ściany szafy.
+- **Reżyserka.** Pod tylną ścianą jest stanowisko wydawcy z krzesłem. Ściany mają panele akustyczne. Druga, mniejsza ściana monitorów stoi przy drzwiach do serwerowni.
+- **Magazyn.** Powstała garderoba programu z dwoma wieszakami kostiumów, szafkami ekipy, wózkiem sprzętowym i panelem akustycznym. Ciepłe lampy mają moc 22 i wiszą niżej.
+- **Studio.** Na tylnej ścianie wisi podgląd emisji, który świeci własnym obrazem. Za operatorem nie ma już czarnej plamy. Dodatkowe światło punktowe wypychało bursztynowe lampy studia z puli aktywnych świateł, dlatego go nie użyto.
+- **Skrypt zrzutów.** Nie używa już flag `--single-process` ani `--in-process-gpu`, bo pod Windows kończyły się błędem `0xC0000409`. Sprzątanie katalogu tymczasowego nie przerywa skryptu, gdy Chromium jeszcze trzyma log.
+
+Plama światła na suficie magazynu i holu pochodzi ze wspólnego efektu świecących paneli. Ten sam efekt występuje na innych mapach i nie jest błędem tej mapy. Ciepła poświata sufitu w kadrze `studio` zależy od tego, które światła selekcja utrzymała po drodze od startu. Nie świadczy to o samej mapie.
 
 ## Odtworzenie
 

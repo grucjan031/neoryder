@@ -951,6 +951,19 @@
     {
       "material": "lacquer",
       "position": {
+        "x": -4.8,
+        "y": 0.62,
+        "z": 8.33
+      },
+      "size": {
+        "x": 3.42,
+        "y": 0.94,
+        "z": 0.16
+      }
+    },
+    {
+      "material": "lacquer",
+      "position": {
         "x": -5,
         "y": 3.55,
         "z": 4.26
@@ -5901,6 +5914,19 @@
       }
     },
     {
+      "material": "lacquer",
+      "position": {
+        "x": -8,
+        "y": 3.1,
+        "z": 3.79
+      },
+      "size": {
+        "x": 4.5200000000000005,
+        "y": 2.3200000000000003,
+        "z": 0.16
+      }
+    },
+    {
       "instance": true,
       "material": "metal",
       "model": "off_office_server_rack",
@@ -6076,6 +6102,36 @@
       }
     },
     {
+      "instance": true,
+      "material": "metal",
+      "model": "fus_junction_box",
+      "position": {
+        "x": 9.6,
+        "y": 0.575,
+        "z": -18.45
+      },
+      "size": {
+        "x": 1.6,
+        "y": 1.15,
+        "z": 0.85
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "fus_junction_box",
+      "position": {
+        "x": 16.4,
+        "y": 0.575,
+        "z": -18.45
+      },
+      "size": {
+        "x": 1.6,
+        "y": 1.15,
+        "z": 0.85
+      }
+    },
+    {
       "material": "lacquer",
       "position": {
         "x": 13,
@@ -6192,6 +6248,46 @@
         "x": 4.12,
         "y": 1.12,
         "z": 0.16
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "off_executive_desk",
+      "position": {
+        "x": 12.1,
+        "y": 0.575,
+        "z": 2.85
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.141592653589793,
+        "z": 0
+      },
+      "size": {
+        "x": 2.6,
+        "y": 1.15,
+        "z": 1.2
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "off_office_chair",
+      "position": {
+        "x": 12.1,
+        "y": 0.525,
+        "z": 1.75
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.141592653589793,
+        "z": 0
+      },
+      "size": {
+        "x": 0.7,
+        "y": 1.05,
+        "z": 0.7
       }
     },
     {
@@ -6332,6 +6428,86 @@
         "x": 1.9,
         "y": 2.22,
         "z": 0.5
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "mall_clothes_rack",
+      "position": {
+        "x": 8.58,
+        "y": 0.9095,
+        "z": 13.3
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.5707963267948966,
+        "z": 0
+      },
+      "size": {
+        "x": 2.12,
+        "y": 1.819,
+        "z": 0.78
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "mall_clothes_rack_amber",
+      "position": {
+        "x": 8.58,
+        "y": 0.9095,
+        "z": 17
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.5707963267948966,
+        "z": 0
+      },
+      "size": {
+        "x": 2.12,
+        "y": 1.819,
+        "z": 0.78
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "lab_locker_bank",
+      "position": {
+        "x": 17.64,
+        "y": 1.05,
+        "z": 8.1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1.5707963267948966,
+        "z": 0
+      },
+      "size": {
+        "x": 2.4,
+        "y": 2.1,
+        "z": 0.65
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "bw_stn_luggage_cart",
+      "position": {
+        "x": 14,
+        "y": 0.75,
+        "z": 15.6
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.7853981633974483,
+        "z": 0
+      },
+      "size": {
+        "x": 1.5,
+        "y": 1.5,
+        "z": 0.8
       }
     },
     {
@@ -6636,6 +6812,21 @@
     {
       "opacity": 1,
       "position": {
+        "x": -4.8,
+        "y": 0.62,
+        "z": 8.42
+      },
+      "size": {
+        "h": 0.82,
+        "w": 3.3
+      },
+      "surface": "wall",
+      "texture": "tv_ident",
+      "yaw": 0
+    },
+    {
+      "opacity": 1,
+      "position": {
         "x": -5,
         "y": 3.55,
         "z": 4.35
@@ -6726,6 +6917,21 @@
     {
       "opacity": 1,
       "position": {
+        "x": -8,
+        "y": 3.1,
+        "z": 3.7
+      },
+      "size": {
+        "h": 2.2,
+        "w": 4.4
+      },
+      "surface": "wall",
+      "texture": "tv_live",
+      "yaw": 3.141592653589793
+    },
+    {
+      "opacity": 1,
+      "position": {
         "x": 13,
         "y": 1.86,
         "z": -18.6
@@ -6784,7 +6990,72 @@
       "yaw": 3.141592653589793
     }
   ],
-  "decor": [],
+  "decor": [
+    {
+      "model": "fus_overhead_cable_tray",
+      "position": {
+        "x": 9.6,
+        "y": 2.95,
+        "z": -13.35
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
+      "model": "fus_overhead_cable_tray",
+      "position": {
+        "x": 16.9,
+        "y": 2.95,
+        "z": -13.35
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
+      "model": "off_acoustic_wall_panel",
+      "position": {
+        "x": 9.4,
+        "y": 0.75,
+        "z": 3.92
+      },
+      "yaw": 3.141592653589793
+    },
+    {
+      "model": "off_acoustic_wall_panel",
+      "position": {
+        "x": 12.1,
+        "y": 0.75,
+        "z": 3.92
+      },
+      "yaw": 3.141592653589793
+    },
+    {
+      "model": "off_acoustic_wall_panel",
+      "position": {
+        "x": 9.6,
+        "y": 0.75,
+        "z": -6.92
+      },
+      "yaw": 0
+    },
+    {
+      "model": "res_cctv_monitor_wall",
+      "position": {
+        "x": 17.83,
+        "y": 0.35,
+        "z": -5.55
+      },
+      "scale": 0.7,
+      "yaw": -1.5707963267948966
+    },
+    {
+      "model": "off_acoustic_wall_panel",
+      "position": {
+        "x": 17.74,
+        "y": 0.7,
+        "z": 11
+      },
+      "yaw": -1.5707963267948966
+    }
+  ],
   "director": {
     "attackTokens": 3,
     "maxHoldS": 4,
@@ -6978,53 +7249,63 @@
     },
     {
       "color": "#6dff4a",
-      "intensity": 18,
+      "intensity": 16,
       "position": {
         "x": 13,
-        "y": 3.42,
-        "z": -14.1
+        "y": 1.4,
+        "z": -17.2
       },
-      "range": 9
+      "range": 6
     },
     {
       "color": "#6dff4a",
-      "intensity": 18,
+      "intensity": 30,
       "position": {
         "x": 13,
-        "y": 3.42,
+        "y": 2.9,
+        "z": -14.1
+      },
+      "range": 11
+    },
+    {
+      "color": "#6dff4a",
+      "intensity": 30,
+      "position": {
+        "x": 13,
+        "y": 2.9,
         "z": -9.1
       },
-      "range": 9
+      "range": 11
     },
     {
       "color": "#fff1d6",
-      "intensity": 18,
+      "intensity": 22,
       "position": {
         "x": 13,
-        "y": 3.42,
+        "y": 2.9,
         "z": -2
       },
-      "range": 9
+      "range": 11
     },
     {
       "color": "#fff1d6",
-      "intensity": 18,
+      "intensity": 22,
       "position": {
         "x": 13,
-        "y": 3.42,
+        "y": 2.9,
         "z": 7.2
       },
-      "range": 9
+      "range": 11
     },
     {
       "color": "#fff1d6",
-      "intensity": 18,
+      "intensity": 22,
       "position": {
         "x": 13,
-        "y": 3.42,
+        "y": 2.9,
         "z": 14.4
       },
-      "range": 9
+      "range": 11
     }
   ],
   "maxAlive": 8,

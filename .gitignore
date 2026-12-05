@@ -15,3 +15,4 @@ tools/textures/raw/
 debug.log
 
 bot-replays/
+__pycache__/

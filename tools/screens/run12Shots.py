@@ -23,18 +23,18 @@ def capture(shot, base, width, angle):
     with ExitStack() as stack:
         scratch = Path(tempfile.gettempdir()).resolve() / ("neoryder-run12-" + uuid.uuid4().hex)
         scratch.mkdir()
-        stack.callback(shutil.rmtree, scratch)
+        stack.callback(shutil.rmtree, scratch, ignore_errors=True)
         log = stack.enter_context((scratch / "chromium.log").open("wb"))
         port = available_port()
         browser = subprocess.Popen([
-            chromium_binary(), "--headless", "--no-sandbox", "--single-process", "--in-process-gpu",
-            "--incognito", "--in-process-network-service", "--disable-gpu-compositing",
+            chromium_binary(), "--headless", "--no-sandbox",
+            "--incognito",
             f"--use-angle={angle}", "--use-gl=angle", "--enable-unsafe-swiftshader",
             "--disable-gpu-watchdog", "--disable-site-isolation-trials", "--disable-audio-output",
             "--disable-gpu-shader-disk-cache", "--disable-features=AudioServiceOutOfProcess",
             f"--user-data-dir={scratch / 'profile'}", f"--remote-debugging-port={port}",
             f"--window-size={width},{round(width * 9 / 16)}",
-            base + f"?scene=map-walk&map=run12&debug=1&seed=shots&reviewFov={shot['fov']}",
+            base + f"?scene=map-walk&map=run12&debug=1&seed=shots&loadout=resonancePistolero&reviewFov={shot['fov']}",
         ], stdout=log, stderr=log)
         stack.callback(stop, browser)
 

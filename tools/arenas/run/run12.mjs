@@ -15,7 +15,7 @@ export const shots = [
     fov: 75,
     hacked: true,
   },
-  { name: 'serwerownia', x: 10, z: -13.1, yaw: -29, pitch: 2, fov: 77 },
+  { name: 'serwerownia', x: 12.6, z: -7.9, yaw: 4, pitch: 0, fov: 74 },
   { name: 'rezyserka', x: 15.7, z: 2.2, yaw: 52, pitch: 0, fov: 77 },
   { name: 'magazyn', x: 10.1, z: 8.3, yaw: -145, pitch: 1, fov: 74 },
   {

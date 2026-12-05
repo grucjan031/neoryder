@@ -1,4 +1,4 @@
-import { box, prop } from './_run3Kit.mjs';
+import { box, deco, prop } from './_run3Kit.mjs';
 import { COLOR, vec } from './_runKit.mjs';
 
 const Q = Math.PI / 2;
@@ -23,6 +23,8 @@ export function plaque(k, id, x, y, z, w, h, turn = 0) {
 
 export function lobby(k) {
   prop(k, 'off_reception_desk', -4.8, 7.5);
+  // Front lady z magazynu broni nosi cudzy znak; stacja przykrywa go własnym.
+  plaque(k, 'ident', -4.8, 0.62, 8.42, 3.3, 0.82);
   plaque(k, 'ident', -5, 3.55, 4.35, 10.8, 2.7);
   for (const [x, z, turn] of [
     [-17.82, 9, 1],
@@ -189,6 +191,8 @@ export function studio(k) {
     [3, -6, COLOR.warm],
   ])
     k.light(x, 4.35, z, col, 32, 14);
+  // Podgląd emisji na tylnej ścianie: tło za operatorem nie znika w czerni.
+  plaque(k, 'live', -8, 3.1, 3.7, 4.4, 2.2, 2);
   return screens;
 }
 
@@ -198,6 +202,11 @@ export function technical(k) {
     for (const z of [-17, -14.9, -11.8, -9.7])
       prop(k, 'off_office_server_rack', x, z, 0, x < 13 ? 1 : -1);
   prop(k, 'lab_mainframe_console', 13, -18.12);
+  // Koryta kabli nad szeregami szaf i skrzynki zasilania przy matrycy.
+  for (const x of [9.6, 16.9])
+    deco(k, 'fus_overhead_cable_tray', x, 2.95, -13.35, Q);
+  for (const x of [9.6, 16.4]) prop(k, 'fus_junction_box', x, -18.45);
+  k.light(13, 1.4, -17.2, COLOR.green, 16, 6);
   const position = vec(13, 1.86, -18.6);
   frame(k, 13, 1.86, -18.6, 1.65, 0.83);
   k.decal('tv_patch', 13, 1.86, -18.6, 1.65, 0.83, 0, 'wall', 1);
@@ -207,6 +216,13 @@ export function technical(k) {
   prop(k, 'off_office_chair', 11, -1, 0, 1);
   prop(k, 'res_security_console', 16.9, -2.1, 0, -1);
   plaque(k, 'control', 13.05, 2.5, -6.66, 4, 1);
+  // Rząd wydawcy pod tylną ścianą i wygłuszenie, które oddziela salę od korytarza.
+  prop(k, 'off_executive_desk', 12.1, 2.85, 0, 2);
+  prop(k, 'off_office_chair', 12.1, 1.75, 0, 2);
+  for (const x of [9.4, 12.1])
+    deco(k, 'off_acoustic_wall_panel', x, 0.75, 3.92, Math.PI);
+  deco(k, 'off_acoustic_wall_panel', 9.6, 0.75, -6.92);
+  deco(k, 'res_cctv_monitor_wall', 17.83, 0.35, -5.55, -Q, 0.7);
   prop(k, 'res_cctv_monitor_wall', 17.83, -2.1, 1.43, -1);
   // Stosy waliz transportowych, otwarte regały i stanowisko wydania.
   for (const [x, z, q] of [
@@ -218,12 +234,25 @@ export function technical(k) {
   ])
     prop(k, 'wh_weapon_case_stack', x, z, 0, q);
   for (const x of [14.2, 16.4]) prop(k, 'res_decor_shelf', x, 18.64);
+  // Garderoba programu: wieszaki z kostiumami, szafki ekipy i wózek sprzętowy.
+  prop(k, 'mall_clothes_rack', 8.58, 13.3, 0, 1);
+  prop(k, 'mall_clothes_rack_amber', 8.58, 17.0, 0, 1);
+  prop(k, 'lab_locker_bank', 17.64, 8.1, 0, -1);
+  prop(k, 'bw_stn_luggage_cart', 14, 15.6, 0, 0.5);
+  deco(k, 'off_acoustic_wall_panel', 17.74, 0.7, 11, -Q);
   prop(k, 'off_executive_desk', 11.3, 5.4);
   plaque(k, 'store', 13, 2.84, 18.84, 4.1, 1.025, 2);
   for (const z of [-14.1, -9.1, -2, 7.2, 14.4]) {
     box(k, 13, 3.8, z, 4.9, 0.18, 0.32, 'machine', overhead);
     box(k, 13, 3.69, z, 4.65, 0.038, 0.23, 'light_panel', overhead);
-    k.light(13, 3.42, z, z < -7 ? COLOR.green : COLOR.warm, 18, 9);
+    k.light(
+      13,
+      2.9,
+      z,
+      z < -7 ? COLOR.green : COLOR.warm,
+      z < -7 ? 30 : 22,
+      11,
+    );
   }
   return { position, size: vec(1.75, 0.96, 0.18) };
 }
