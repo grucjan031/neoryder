@@ -1,0 +1,122 @@
+{
+  "hol": {
+    "fov": 76,
+    "angle": "d3d11",
+    "renderInfo": {
+      "calls": 400,
+      "triangles": 144058,
+      "geometries": 176,
+      "textures": 88
+    }
+  },
+  "studio": {
+    "fov": 75,
+    "angle": "d3d11",
+    "renderInfo": {
+      "calls": 343,
+      "triangles": 139190,
+      "geometries": 176,
+      "textures": 88
+    }
+  },
+  "studio-iskra": {
+    "fov": 75,
+    "angle": "d3d11",
+    "renderInfo": {
+      "calls": 343,
+      "triangles": 139190,
+      "geometries": 176,
+      "textures": 89
+    }
+  },
+  "serwerownia": {
+    "fov": 77,
+    "angle": "d3d11",
+    "renderInfo": {
+      "calls": 220,
+      "triangles": 114152,
+      "geometries": 176,
+      "textures": 88
+    }
+  },
+  "rezyserka": {
+    "fov": 77,
+    "angle": "d3d11",
+    "renderInfo": {
+      "calls": 386,
+      "triangles": 143950,
+      "geometries": 176,
+      "textures": 88
+    }
+  },
+  "magazyn": {
+    "fov": 74,
+    "angle": "d3d11",
+    "renderInfo": {
+      "calls": 228,
+      "triangles": 124396,
+      "geometries": 176,
+      "textures": 88
+    }
+  },
+  "prezenter": {
+    "fov": 60,
+    "angle": "d3d11",
+    "renderInfo": {
+      "calls": 226,
+      "triangles": 118106,
+      "geometries": 176,
+      "textures": 88
+    }
+  },
+  "operator": {
+    "fov": 60,
+    "angle": "d3d11",
+    "renderInfo": {
+      "calls": 305,
+      "triangles": 133872,
+      "geometries": 176,
+      "textures": 88
+    }
+  },
+  "realizator": {
+    "fov": 60,
+    "angle": "d3d11",
+    "renderInfo": {
+      "calls": 239,
+      "triangles": 126554,
+      "geometries": 176,
+      "textures": 88
+    }
+  },
+  "technik": {
+    "fov": 60,
+    "angle": "d3d11",
+    "renderInfo": {
+      "calls": 282,
+      "triangles": 133186,
+      "geometries": 176,
+      "textures": 88
+    }
+  },
+  "asystentka": {
+    "fov": 60,
+    "angle": "d3d11",
+    "renderInfo": {
+      "calls": 216,
+      "triangles": 122532,
+      "geometries": 176,
+      "textures": 88
+    }
+  },
+  "wyjscie": {
+    "fov": 66,
+    "angle": "d3d11",
+    "renderInfo": {
+      "calls": 205,
+      "triangles": 110526,
+      "geometries": 176,
+      "textures": 88
+    }
+  }
+}

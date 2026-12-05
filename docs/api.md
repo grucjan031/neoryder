@@ -55,7 +55,15 @@ Poziom może wybrać profil `exitRadioTiming`. Profil wskazuje `tuning.missions[
 - Poziom z `chorusCore` podaje pozycję jądra, cele podłączenia, transferu,
   zniszczenia, strefę biura i położenie skrzynki serwisowej. Ukończenie transferu emituje `chorus:off`.
 
-## Cywile Kurogane Arms
+## Transmisja studia
+
+- Opcjonalne `RoomDefinition.broadcast` zawiera bryłę `terminal: { position, size }`, identyfikatory tekstur `liveTexture` i `hackedTexture` z katalogu `decals` oraz `screens: [{ id, position, size: { w, h }, yaw }]`. Pozycja oznacza środek powierzchni ekranu, yaw w radianach.
+- Celownik korzysta z testu promienia i zasięgu interakcji kryjówki oraz przesłon świata pokoju. Akcja `power2` przy podpowiedzi „Hakuj” przełącza wszystkie ekrany na resztę pobytu. Komenda `broadcast hack` korzysta z tego samego przełączenia. `query('broadcast')` zwraca `{ hacked, screens: [{ id, texture }] }` lub `null` poza stacją. Stan należy do instancji pokoju.
+
+## Cywile w pokojach walki
+
+- Identyfikator spawnu wybiera również wygląd. W run12 definicje `tvAnchor`, `tvCamera`, `tvDirector`, `tvTechnician` i `tvAssistant` wybierają części tego samego animowanego modelu przez `clothingVariants[].parts`. Obsługuje je wspólna symulacja cywilów.
+- Opcjonalne `clothingVariants[].materialColors` przypisuje nazwom materiałów modelu kolory RGB w zapisie `#rrggbb`. Widok stosuje je przed standardową paletą stroju. Dodatki przypięte do kości podążają za animacją i ragdollem.
 
 - `RoomDefinition.civilians?: { id: string; position: Vec3; yaw?: number }[]`
   wskazuje definicje `src/data/civilians/*.json`; pozycja to stopy, yaw w radianach

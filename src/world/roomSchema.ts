@@ -8,7 +8,11 @@ import { aquariumsSchema } from './aquariumSchema';
 import { inmatesSchema } from './inmateSchema';
 import { length, scale, sub } from '../core/math';
 import { tuning } from '../core/tuning';
-import { blockMaterialSchema, dressingFields } from './dressingSchema';
+import {
+  blockMaterialSchema,
+  decalSchema,
+  dressingFields,
+} from './dressingSchema';
 import { NODE_TYPES } from '../core/runTypes';
 import { directorConfigSchema } from '../enemies/director';
 import { insideLevelZone } from './levelRuntime';
@@ -219,6 +223,24 @@ export const roomSchema = z
     panoramaDropM: nonnegative.optional(),
     aquariums: aquariumsSchema.optional(),
     inmates: inmatesSchema.optional(),
+    broadcast: z
+      .object({
+        terminal: z.object({ position: vec3Schema, size: positiveVec3Schema }),
+        liveTexture: decalSchema.shape.texture,
+        hackedTexture: decalSchema.shape.texture,
+        screens: z
+          .array(
+            decalSchema
+              .pick({ position: true, size: true, yaw: true })
+              .extend({ id: z.string().min(1) }),
+          )
+          .min(1)
+          .refine(
+            (screens) =>
+              new Set(screens.map((s) => s.id)).size === screens.length,
+          ),
+      })
+      .optional(),
     arena: arenaSchema.optional(),
     blocks: z.array(roomBlockSchema),
     civilians: z

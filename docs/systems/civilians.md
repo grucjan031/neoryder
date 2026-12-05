@@ -1,10 +1,12 @@
-# Cywile — naukowcy Kurogane Arms
+# Cywile — naukowcy Kurogane Arms i pracownicy stacji TV
 
 Neutralne postacie w pokojach walki: nie atakują, nie są przeciwnikami ani
 sojusznikami. Nie uczestniczą w dyrektorze walki, aim assist, celowaniu wrogów,
 liczeniu zabójstw wrogów ani warunku ukończenia pokoju. Brak nagród i kar.
 
 ## Dane i symulacja
+
+W run12 identyfikator definicji w spawnie określa zawód i strój. Prezenter ma marynarkę i krawat, operator bluzę i ładownice, realizator zestaw słuchawkowy z mikrofonem, technik kamizelkę i pas narzędziowy, a asystentka fartuch roboczy na koszuli i identyfikator produkcji. Każdy ma osobny plik `src/data/civilians/tv*.json` z częściami garderoby i paletą. Pole `materialColors` wariantu pozwala nadać tkaninom, włosom i skórze osobne odcienie. Dodatki ekipy powstają na szkielecie cywila w `tools/arenas/run/_run12Crew.mjs`. Wszystkie pięć ról korzysta z parametrów percepcji, ruchu i zdrowia naukowca, tej samej maszyny stanów i tej samej fizyki trafień.
 
 `src/data/civilians/scientist.json`, walidacja zod w `civilianSchema.ts`:
 `id`, `model`, `clothingVariants` (`parts`, `coatColor`, `pantsColor`, `accent`),

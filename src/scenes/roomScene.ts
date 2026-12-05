@@ -11,6 +11,8 @@ import { CivilianPopulation } from '../civilians/population';
 import { CivilianView } from '../render/civilianView';
 import { AquariumView } from '../render/aquariumView';
 import { InmateView } from '../render/inmateView';
+import { BroadcastView } from '../render/broadcastView';
+import { rayAabbDistance } from '../world/hubStations';
 import { padAimTargets } from './padAimTargets';
 import { Conquest } from '../world/conquest';
 import { conquestMode, assaultMode, heistMode } from '../world/modes';
@@ -366,6 +368,10 @@ export class RoomScene implements Scene {
   private civilians?: CivilianPopulation;
   private readonly civilianViews = new Map<EntityId, CivilianView>();
   private aquariumView?: AquariumView;
+  private broadcastView?: BroadcastView;
+  private broadcastHacked = false;
+  private terminalFocused = false;
+  private terminalKeyDown = false;
   private aquariumTimeS = 0;
   private aquariumReviewTimeS?: number;
   private inmateView?: InmateView;
@@ -446,6 +452,10 @@ export class RoomScene implements Scene {
     );
     three.add(this.root);
     this.root.add(this.lights);
+    if (this.layout.broadcast) {
+      this.broadcastView = new BroadcastView(this.layout.broadcast);
+      this.root.add(this.broadcastView.root);
+    }
     if (this.loadModels && this.layout.aquariums?.length)
       this.aquariumView = new AquariumView(this.root, this.layout.aquariums);
     if (this.loadModels && this.layout.inmates?.length) {
@@ -2028,11 +2038,24 @@ export class RoomScene implements Scene {
     this.blade.step(pdt, bladeInput);
     // Powalony sojusznik w zasięgu: klawisz interakcji (Moc 2) podnosi go zamiast rzucać moc.
     if (this.passengers) this.focusElevator(input.pressed.has('power2'));
+    if (this.layout.broadcast) {
+      this.terminalFocused = !this.broadcastHacked && this.focusTerminal();
+      if (this.terminalFocused && input.pressed.has('power2')) {
+        this.hackBroadcast();
+        this.terminalKeyDown = true;
+      }
+    }
+    const usingTerminal = this.terminalFocused || this.terminalKeyDown;
+    if (!input.held.has('power2')) this.terminalKeyDown = false;
     const reviving =
-      !this.focusedButton && this.squad.reviveCandidate() !== null;
+      !usingTerminal &&
+      !this.focusedButton &&
+      this.squad.reviveCandidate() !== null;
     this.powers.step(
       pdt,
-      reviving || this.focusedButton ? withoutAction(input, 'power2') : input,
+      usingTerminal || reviving || this.focusedButton
+        ? withoutAction(input, 'power2')
+        : input,
       this.puzzle ? dt : undefined,
     );
     if (this.squad.size > 0)
@@ -2250,12 +2273,37 @@ export class RoomScene implements Scene {
       selected.request(selected.buttonTarget(this.focusedButton)!);
   }
 
+  private focusTerminal(): boolean {
+    const { origin, dir } = this.aim();
+    const { interactRangeM, focusPaddingM } = this.ctx.tuning.hub;
+    const distance = rayAabbDistance(
+      origin,
+      dir,
+      this.layout.broadcast!.terminal,
+      focusPaddingM,
+    );
+    return (
+      distance !== null &&
+      distance <= interactRangeM &&
+      distance <= (this.castWall(origin, dir, interactRangeM) ?? interactRangeM)
+    );
+  }
+
+  private hackBroadcast(): boolean {
+    if (this.broadcastHacked || !this.layout.broadcast) return false;
+    this.broadcastHacked = true;
+    this.terminalFocused = false;
+    return true;
+  }
+
   render(
     alpha: number,
     frameDt = 1 / 60,
     cameraOverride?: { position: Vector3; rotation: Euler },
   ): void {
     this.aquariumTimeS += frameDt;
+    if (this.broadcastHacked && this.broadcastView && this.layout.broadcast)
+      this.broadcastView.show(this.layout.broadcast.hackedTexture);
     this.aquariumView?.render(this.aquariumReviewTimeS ?? this.aquariumTimeS);
     this.inmateTimeS += frameDt;
     this.inmateView?.render(this.inmateReviewTimeS ?? this.inmateTimeS);
@@ -2288,7 +2336,11 @@ export class RoomScene implements Scene {
         this.heldItem.held === 'blade' &&
         this.blade.view().state !== 'throwing' &&
         this.executeTarget !== null,
-      this.state === 'playing' ? this.focusedButton?.action : undefined,
+      this.state === 'playing'
+        ? this.terminalFocused
+          ? 'hack'
+          : this.focusedButton?.action
+        : undefined,
     );
     this.hazardView.advance(frameDt);
     this.hazardView.update(this.hazards.state(), alpha);
@@ -2963,6 +3015,13 @@ export class RoomScene implements Scene {
       const off = this.ctx.commands?.register(name, help, run);
       if (off) this.off.push(off);
     };
+    if (this.layout.broadcast)
+      register(
+        'broadcast hack',
+        'broadcast hack — przejmij sygnał studia',
+        () =>
+          this.hackBroadcast() ? 'Przejęto sygnał.' : 'Sygnał już przejęty.',
+      );
     if (this.layout.inmates?.length)
       register('inmates time', 'inmates time <sekundy|live>', (args) => {
         if (args.length === 1 && args[0] === 'live') {
@@ -3380,6 +3439,20 @@ export class RoomScene implements Scene {
       );
     }
     if (name === 'civilians') return this.civilians?.snapshots() ?? [];
+    if (name === 'broadcast') {
+      const def = this.layout.broadcast;
+      return def
+        ? {
+            hacked: this.broadcastHacked,
+            screens: def.screens.map(({ id }) => ({
+              id,
+              texture: this.broadcastHacked
+                ? def.hackedTexture
+                : def.liveTexture,
+            })),
+          }
+        : null;
+    }
     if (name === 'horizon') return this.atmosphere?.horizon();
     if (name === 'weather') return this.dressing?.weatherId ?? null;
     if (name === 'executable') return this.execute.readyIds();
@@ -3583,6 +3656,7 @@ export class RoomScene implements Scene {
   }
 
   dispose(): void {
+    this.broadcastView?.dispose();
     this.aquariumView?.dispose();
     this.inmateView?.dispose();
     if (this.disposed) return;

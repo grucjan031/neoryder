@@ -1,0 +1,34 @@
+{
+  "id": "tvTechnician",
+  "model": "/assets/models/npc_tv_crew.glb",
+  "clothingVariants": [
+    {
+      "parts": [
+        "civ_skin",
+        "civ_pants",
+        "civ_boots",
+        "top_shirt",
+        "over_vest",
+        "prop_toolbelt",
+        "tv_face",
+        "tv_crop"
+      ],
+      "materialColors": {
+        "mat_npc_skin": "#a27c63",
+        "tv_hair": "#4a4848",
+        "tv_features": "#3d3433",
+        "mat_npc_shirt": "#4e585c",
+        "mat_npc_gear": "#53443c",
+        "mat_npc_metal": "#93999a"
+      },
+      "coatColor": "#9d7840",
+      "pantsColor": "#394037",
+      "accent": "#6dff4a"
+    }
+  ],
+  "maxHealth": 40,
+  "fleeSpeedMps": 5,
+  "visionRangeM": 18,
+  "visionAngleDeg": 160,
+  "reactionS": 0.3
+}

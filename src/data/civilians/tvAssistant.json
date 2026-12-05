@@ -1,0 +1,36 @@
+{
+  "id": "tvAssistant",
+  "model": "/assets/models/npc_tv_crew.glb",
+  "clothingVariants": [
+    {
+      "parts": [
+        "civ_skin",
+        "civ_pants",
+        "civ_boots",
+        "top_shirt",
+        "over_apron",
+        "tv_face",
+        "tv_crop",
+        "tv_bun",
+        "tv_pass"
+      ],
+      "materialColors": {
+        "mat_npc_skin": "#b68e70",
+        "tv_hair": "#47392e",
+        "tv_features": "#3d3433",
+        "mat_npc_shirt": "#b9abb4",
+        "mat_npc_gear": "#746580",
+        "tv_equipment": "#313840",
+        "tv_passcard": "#e2c481"
+      },
+      "coatColor": "#82728d",
+      "pantsColor": "#3a3447",
+      "accent": "#8a5cff"
+    }
+  ],
+  "maxHealth": 40,
+  "fleeSpeedMps": 5,
+  "visionRangeM": 18,
+  "visionAngleDeg": 160,
+  "reactionS": 0.3
+}

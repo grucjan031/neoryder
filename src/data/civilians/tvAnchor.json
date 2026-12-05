@@ -1,0 +1,34 @@
+{
+  "id": "tvAnchor",
+  "model": "/assets/models/npc_tv_crew.glb",
+  "clothingVariants": [
+    {
+      "parts": [
+        "civ_skin",
+        "civ_pants",
+        "civ_boots",
+        "top_jacket",
+        "tv_face",
+        "tv_crop",
+        "tv_tie",
+        "tv_lapel"
+      ],
+      "materialColors": {
+        "mat_npc_skin": "#ceaa8f",
+        "tv_hair": "#49382e",
+        "tv_features": "#3d3433",
+        "mat_npc_shirt": "#dfdcd0",
+        "tv_silk": "#bc9156",
+        "tv_equipment": "#313840"
+      },
+      "coatColor": "#263347",
+      "pantsColor": "#202934",
+      "accent": "#fff1d6"
+    }
+  ],
+  "maxHealth": 40,
+  "fleeSpeedMps": 5,
+  "visionRangeM": 18,
+  "visionAngleDeg": 160,
+  "reactionS": 0.3
+}

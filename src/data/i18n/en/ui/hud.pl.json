@@ -1,4 +1,5 @@
 {
+  "hack": "Hack",
   "elevator": {
     "call": "Call lift",
     "up": "Lift · UP",

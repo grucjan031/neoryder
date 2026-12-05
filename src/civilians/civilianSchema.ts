@@ -11,6 +11,7 @@ export const civilianSchema = z.object({
         parts: z.array(z.string().min(1)).min(1),
         coatColor: color,
         pantsColor: color,
+        materialColors: z.record(z.string().min(1), color).optional(),
         accent: z.enum(['#ffae1a', '#6dff4a', '#8a5cff', '#3d7bff', '#fff1d6']),
       }),
     )

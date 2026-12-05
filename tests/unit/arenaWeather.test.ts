@@ -112,6 +112,7 @@ describe('pogoda z danych', () => {
       'smog',
       'snow',
       'storm',
+      'vektorium',
     ]);
     for (const profile of weatherDefinitions.values())
       expect(weatherSchema.safeParse(profile).success).toBe(true);

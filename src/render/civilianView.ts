@@ -71,6 +71,7 @@ export class CivilianView {
       mat_npc_accent: outfit.accent,
       mat_npc_skin: this.tuning.hub.npcSkinColor,
       mat_npc_boots: this.tuning.hub.npcBootsColor,
+      ...outfit.materialColors,
     };
     const materials = new Map<string, Material>();
     instance.traverse((node) => {

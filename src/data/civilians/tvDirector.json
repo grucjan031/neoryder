@@ -1,0 +1,35 @@
+{
+  "id": "tvDirector",
+  "model": "/assets/models/npc_tv_crew.glb",
+  "clothingVariants": [
+    {
+      "parts": [
+        "civ_skin",
+        "civ_pants",
+        "civ_boots",
+        "top_shirt",
+        "prop_satchel",
+        "tv_face",
+        "tv_crop",
+        "tv_intercom",
+        "tv_pass"
+      ],
+      "materialColors": {
+        "mat_npc_skin": "#d7af8e",
+        "tv_hair": "#635044",
+        "tv_features": "#3d3433",
+        "mat_npc_gear": "#4d4036",
+        "tv_equipment": "#313840",
+        "tv_passcard": "#e2c481"
+      },
+      "coatColor": "#436587",
+      "pantsColor": "#263244",
+      "accent": "#3d7bff"
+    }
+  ],
+  "maxHealth": 40,
+  "fleeSpeedMps": 5,
+  "visionRangeM": 18,
+  "visionAngleDeg": 160,
+  "reactionS": 0.3
+}

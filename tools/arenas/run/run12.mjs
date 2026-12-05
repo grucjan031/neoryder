@@ -1,0 +1,233 @@
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { createRunRoom, R, vec } from './_runKit.mjs';
+import { box, deck, ceilingSlab, segmentedWall } from './_run3Kit.mjs';
+import { lobby, studio, technical, plaque } from './_run12Set.mjs';
+
+export const shots = [
+  { name: 'hol', x: -8, z: 16.7, yaw: -14, pitch: 6, fov: 76 },
+  { name: 'studio', x: -8.5, z: 0.9, yaw: -17, pitch: 6, fov: 75 },
+  {
+    name: 'studio-iskra',
+    x: -8.5,
+    z: 0.9,
+    yaw: -17,
+    pitch: 6,
+    fov: 75,
+    hacked: true,
+  },
+  { name: 'serwerownia', x: 10, z: -13.1, yaw: -29, pitch: 2, fov: 77 },
+  { name: 'rezyserka', x: 15.7, z: 2.2, yaw: 52, pitch: 0, fov: 77 },
+  { name: 'magazyn', x: 10.1, z: 8.3, yaw: -145, pitch: 1, fov: 74 },
+  {
+    name: 'prezenter',
+    x: -2.7,
+    z: -12.4,
+    yaw: 5,
+    pitch: -6,
+    fov: 60,
+    role: 'tvAnchor',
+  },
+  {
+    name: 'operator',
+    x: -8.9,
+    z: -6.3,
+    yaw: -172,
+    pitch: -8,
+    fov: 60,
+    role: 'tvCamera',
+  },
+  {
+    name: 'realizator',
+    x: 10.8,
+    z: -3.1,
+    yaw: -115,
+    pitch: -8,
+    fov: 60,
+    role: 'tvDirector',
+  },
+  {
+    name: 'technik',
+    x: 14.2,
+    z: -15.6,
+    yaw: -143,
+    pitch: -8,
+    fov: 60,
+    role: 'tvTechnician',
+  },
+  {
+    name: 'asystentka',
+    x: 9.9,
+    z: 12.7,
+    yaw: -115,
+    pitch: -8,
+    fov: 60,
+    role: 'tvAssistant',
+  },
+  { name: 'wyjscie', x: -13.9, z: -12.6, yaw: 11, pitch: 7, fov: 66 },
+];
+
+function shell(k) {
+  const lobbyFloor = R(-18, 8, 4, 19);
+  const studioFloor = R(-18, 8, -19, 4);
+  for (const [rect, mat, h] of [
+    [lobbyFloor, 'off_polished_granite', 6.3],
+    [studioFloor, 'met_rubber_floor', 6.3],
+    [R(8, 18, -19, 19), 'off_carpet_tile', 3.9],
+  ]) {
+    deck(k, rect, 0, mat);
+    ceilingSlab(k, rect, h, 'mall_acoustic_ceiling');
+  }
+  k.perimeter({
+    heights: [6.65],
+    thickness: 0.5,
+    material: 'lab_bunker_concrete',
+  });
+  // Dwa wejścia z holu flankują ścianę recepcji.
+  segmentedWall(k, 'x', 4, -18, 8, 0, 6.3, 'off_wood_slat_wall', [
+    [-16, -12, 0, 3.7],
+    [2, 6, 0, 3.7],
+  ]);
+  segmentedWall(k, 'z', 8, -19, 19, 0, 6.3, 'container_navy', [
+    [-12.4, -9.6, 0, 2.9],
+    [-6.4, -4.4, 0, 2.9],
+    [-4, 1, 1.05, 2.95],
+    [7, 10, 0, 2.9],
+  ]);
+  box(k, 8, 2, -1.5, 0.12, 1.9, 5, 'glass_clear');
+  for (const z of [-3.95, -1.5, 0.95])
+    box(k, 8, 2, z, 0.18, 1.9, 0.07, 'metal');
+  for (const z of [-7, 4])
+    segmentedWall(k, 'x', z, 8.2, 18, 0, 3.9, 'lab_cleanroom_wall', [
+      [14.8, 17.4, 0, 2.9],
+    ]);
+  for (const [x, z, facing] of [
+    [-5, 19, -1],
+    [-15, -19, 1],
+  ]) {
+    const farZ = z - facing * 2.8;
+    const recess = R(x - 2.4, x + 2.4, Math.min(z, farZ), Math.max(z, farZ));
+    deck(k, recess, 0, 'tread_plate');
+    const jambZ = z - facing * 0.5;
+    ceilingSlab(
+      k,
+      R(x - 2.4, x + 2.4, Math.min(jambZ, farZ), Math.max(jambZ, farZ)),
+      3.35,
+      'machine',
+    );
+    for (const side of [-1, 1]) {
+      box(
+        k,
+        x + side * 2.35,
+        1.675,
+        (farZ + z) / 2,
+        0.12,
+        3.35,
+        2.8,
+        'container_graphite',
+      );
+      box(k, x + side * 2.17, 1.59, z, 0.26, 3.18, 0.7, 'machine');
+      box(
+        k,
+        x + side * 2.17,
+        1.64,
+        z + facing * 0.37,
+        0.075,
+        2.94,
+        0.04,
+        'neon_amber',
+      );
+      // Dwa skrzydła w głębi wnęki, za objętością przejścia.
+      box(k, x + side * 1.13, 1.68, farZ, 2.24, 3.36, 0.24, 'container_navy');
+    }
+    box(k, x, 3.29, z, 4.65, 0.22, 0.7, 'machine');
+  }
+  plaque(k, 'exit', -15, 3.97, -18.91, 4, 1);
+}
+
+export default function generate() {
+  const k = createRunRoom({
+    id: 'run12',
+    name: 'Wektorium • Dom Jednego Sygnału',
+    weather: 'vektorium',
+    bounds: R(-18, 18, -19, 19),
+    startX: -5,
+    exitX: -15,
+  });
+  shell(k);
+  lobby(k);
+  const screens = studio(k);
+  const terminal = technical(k);
+  k.arena.roomMeta({
+    broadcast: {
+      terminal,
+      liveTexture: 'tv_live',
+      hackedTexture: 'tv_hacked',
+      screens,
+    },
+  });
+  for (const [id, x, z, yaw] of [
+    ['tvAnchor', -3, -15.8, 0],
+    ['tvCamera', -8.5, -3.8, Math.PI],
+    ['tvDirector', 13.2, -2, -Math.PI / 2],
+    ['tvTechnician', 15.7, -13.6, -2.5],
+    ['tvAssistant', 12.5, 13.9, -1.9],
+  ])
+    k.civilians.push({ id, position: vec(x, 0, z), yaw });
+  for (const [x, z] of [
+    [-11, -16.8],
+    [5.4, -15.4],
+    [-16, -7],
+    [2, -1],
+    [10.8, -17.3],
+    [16, -9.1],
+    [16.4, 0.6],
+    [10, 1.9],
+    [16.3, 16.6],
+    [9.4, 15.7],
+    [-15.7, 11],
+    [5.4, 12.6],
+  ])
+    k.hideSpots.push(vec(x, 0, z));
+  for (const [x, z] of [
+    [-15, -10],
+    [-10, -13],
+    [-5, -8],
+    [4, -12],
+    [5, -5],
+    [10.5, -14],
+    [12.4, -9],
+    [13.5, 1],
+    [12, 7],
+    [14, 11],
+  ])
+    k.arena.floorSpawn(vec(x, 0, z));
+  k.finish({
+    zones: [
+      ['Hol', R(-18, 8, 4, 19), 'interior'],
+      ['Studio', R(-18, 8, -19, 4), 'open'],
+      ['Serwerownia', R(8, 18, -19, -7), 'interior'],
+      ['Reżyserka', R(8, 18, -7, 4), 'interior'],
+      ['Magazyn', R(8, 18, 4, 19), 'interior'],
+    ],
+    points: [
+      ['A', -5, 0, 12],
+      ['B', -13, 0, -6],
+      ['C', 12, 0, -11],
+    ],
+    maxAlive: 8,
+    minSpawnDistance: 10,
+    spawnRing: { minM: 10, maxM: 36 },
+  });
+  k.arena.arenaMeta({
+    navigationCellM: 0.5,
+    navigationClearanceM: 0.4,
+    batchCellM: 16,
+  });
+  return k.arena;
+}
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
+  generate().write(
+    fileURLToPath(
+      new URL('../../../src/data/rooms/run12.json', import.meta.url),
+    ),
+  );
