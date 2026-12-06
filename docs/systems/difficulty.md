@@ -18,7 +18,7 @@ Poziomy: `easy` (Łatwy), `normal` (Normalny), `hard` (Trudny), `nightmare` (Kos
 | `spread`           | 1,4  | 0,9    | 0,8  | 0,6       | mnożnik rozrzutu; efektywnie `spreadDeg × spread / accuracy` (≤ 90°)                                                                   |
 | `burstBreak`       | 1,3  | 1,0    | 0,8  | 0,65      | przerwy między seriami i atakami (`cooldownS`, `hack.hackCooldownS`, `cooldownS` wzorców bossa)                                        |
 | `flankChance`      | 0,1  | 0,45   | 0,65 | 0,9       | szansa flankowania Szturmowca                                                                                                          |
-| `coverUse`         | 0,15 | 0,35   | 0,65 | 0,85      | szansa szukania osłony przez Strzelca                                                                                                  |
+| `coverUse`         | 0,3  | 0,75   | 0,9  | 1,0       | szansa szukania osłony przez Strzelca                                                                                                  |
 | `groupAttack`      | 0    | 0,35   | 0,7  | 1,0       | szansa skoordynowanej pary zapowiedzi i ostrzału przy bloku; 0 = brak koordynacji                                                      |
 | `heavyDodgeChance` | 0,05 | 0,2    | 0,45 | 0,7       | odskok wroga wręcz przed ciężkim ciosem gracza                                                                                         |
 | `dashDodgeChance`  | 0,1  | 0,3    | 0,6  | 0,85      | Strzelec przerywa celowanie i ucieka w bok przed doskokiem                                                                             |
@@ -57,9 +57,9 @@ Promienie taktyczne (`src/enemies/tactics.ts`, `clearWorld`) widzą tylko geomet
    Partnerem jest dowolny wróg `assaulter`/`executor`/`shielder` w stanie `telegraph` lub `swing`. Losowania w kolejności: `chance(flankChance)`, `chance(0.5)` (strona), `float(flankMinDeg, flankMaxDeg)`.
    Flankowanie startuje tylko ze stanu `idle`/`chase` i nie w marszu do celu misji (`moveGoal`).
 2. **Krycie się (Strzelec)**, `src/enemies/gunner.ts` (`seekCover`, `updateCover`).
-   Po serii (zamiast `cooldown`) albo co krok przy HP ≤ `coverLowHp` (0,35) — z ograniczeniem `tacticRetryS` 1,5 s — z szansą `coverUse` szuka w promieniu `coverRadiusM`/2 = 3 m, potem 6 m (`coverSamples` = 16 kierunków, losowy `float(0, 2π)` przesunięcia startowego) punktu bez linii strzału do gracza,
-   osiągalnego prostą drogą, z podłożem i dość szerokiego dla kapsuły. Idzie tam, czeka 1,2 s za osłoną (bez celowania),
-   wraca na poprzednią pozycję i strzela kolejną serią. Bez osłony zostaje jak dziś. Snajper nie korzysta z osłony.
+   Po serii (zamiast `cooldown`), po trafieniu poza celowaniem i serią albo co krok przy HP ≤ `coverLowHp` (0,35) — z ograniczeniem `tacticRetryS` 1,5 s — z szansą `coverUse` szuka na pierścieniach 2, 4 i 6 m (`coverRadiusM` × 1/3, 2/3, 1; `coverSamples` = 16 kierunków, losowy `float(0, 2π)` przesunięcia startowego) punktu bez linii strzału do gracza,
+   osiągalnego prostą drogą, z podłożem i dość szerokiego dla kapsuły. Bierze najbliższy pierścień z wynikiem; w nim punkt najmniej zbliżający do gracza poniżej dolnej granicy pasma. Idzie tam, czeka 1,2 s za osłoną (bez celowania),
+   potem wychyla się w najbliższe miejsce z linią strzału w promieniu `peekRadiusM` = 6 m (pierwsza próbka w stronę gracza; bez takiego miejsca wraca na poprzednią pozycję) i strzela kolejną serią. Wyjście kończy się, gdy tylko widzi gracza. Bez osłony zostaje jak dziś. Snajper nie korzysta z osłony.
    Widoczność z osłony jest sprawdzana co `coverCheckS` = 0,25 s (cache), szukanie najwyżej raz na `tacticRetryS` = 1,5 s; dojście do osłony i powrót mają limit `coverTravelS` = 3 s, podłoże sprawdza promień `coverGroundProbeM` = 2 m. Osłonę zakłada tylko `kind: 'gunner'` (nie Snajper, nie Wieżyczka).
 3. **Atak grupowy**, `src/enemies/director.ts` (`requestGroupToken`, `pressure`).
    Wróg wręcz, który już ma token i jest obrócony do gracza w zasięgu ciosu, przy pierwszym zgłoszeniu losuje `coordination.chance(groupAttack)`; jeśli wypadnie,

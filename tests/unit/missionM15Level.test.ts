@@ -258,6 +258,8 @@ it('wiązkami dwóch hakerów przerywa obronę, ponawia checkpoint i przestaje z
     bus.on('damage_dealt', (e) => {
       if (e.source !== null && e.tags.includes('#hack')) sources.add(e.source);
     });
+    // Strzelcy ostrzeliwują bezczynnego gracza z dystansu; test mierzy tylko tempo hakerów.
+    commands.execute('god');
     commands.execute('mission stage 2');
     commands.execute('tp 14 22 0 0 0');
     const terminal = () =>

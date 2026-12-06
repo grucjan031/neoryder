@@ -1498,6 +1498,12 @@ export const tuning = {
     coverTravelS: 3,
     coverGroundProbeM: 2,
     coverLowHp: 0.35,
+    /** Promień szukania miejsca z linią strzału, gdy strzelec nie widzi celu (wychylenie zamiast pościgu). */
+    peekRadiusM: 6,
+    /** Co tyle sekund strzelec czekający na strzał zmienia stronę kroku w bok (bez krążenia wokół gracza). */
+    strafeFlipS: 1.4,
+    /** Strzelec bliżej niż pasmo dystansu strzela, gdy odwrót trwa już tyle sekund. */
+    closeShotAfterS: 2.5,
     groupWindowS: 0.35,
     groupMinAngleDeg: 60,
     blockPressureS: 1.2,

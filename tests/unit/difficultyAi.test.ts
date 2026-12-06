@@ -79,6 +79,36 @@ describe('taktyczne AI w rzeczywistym Rapierze', () => {
     }
   });
 
+  it('Strzelec za ścianą wychyla się w bok do linii strzału zamiast biec na gracza', async () => {
+    const a = await difficultyArena('normal', 'peek');
+    try {
+      a.obstacle({ x: 0, y: 1.5, z: 6 }, { x: 4, y: 3, z: 0.6 });
+      const enemy = a.spawn('gunner', { x: 0, y: 0, z: 9 });
+      a.world.step();
+      let shotAt: { x: number; z: number } | null = null;
+      a.bus.on('projectile_spawned', ({ owner }) => {
+        if (owner === enemy.id && !shotAt)
+          shotAt = { ...enemy.current.position };
+      });
+      let closest = Infinity;
+      for (let i = 0; i < 360 && !shotAt; i++) {
+        a.step();
+        closest = Math.min(
+          closest,
+          Math.hypot(enemy.current.position.x, enemy.current.position.z),
+        );
+      }
+      expect(shotAt).not.toBeNull();
+      const p = shotAt as unknown as { x: number; z: number };
+      // Wyszedł za krawędź ściany (|x| > 2), ale nie obiegł jej w stronę gracza.
+      expect(Math.abs(p.x)).toBeGreaterThan(2);
+      expect(p.z).toBeGreaterThan(6);
+      expect(closest).toBeGreaterThan(6);
+    } finally {
+      a.dispose();
+    }
+  });
+
   it('bez osłony Strzelec nadal oddaje kolejne serie', async () => {
     const a = await difficultyArena('nightmare', 'no-cover');
     try {

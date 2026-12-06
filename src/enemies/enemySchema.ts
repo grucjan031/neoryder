@@ -208,6 +208,8 @@ export const bossSchema = z
 export const gunnerFields = z.object({
   preferredRange: positive,
   rangeTolerance: positive,
+  /** Najdalszy dystans, z którego strzela, gdy widzi cel; domyślnie górna granica pasma. */
+  maxRange: positive.optional(),
   aimTelegraphS: positive,
   burstCount: z.number().int().positive(),
   burstIntervalS: positive,

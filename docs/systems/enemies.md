@@ -267,7 +267,7 @@ Kolejność losowań wroga (zmiana kolejności zmienia przebieg tego samego seed
 - Dron/haker: w konstruktorze `chance(0.5)` (kierunek krążenia: sukces = +1); w `fire`: `float(−s, s)` yaw, potem pitch;
   dron przy wyborze drogi z narożnika losuje `float(0, 2π)` jako przesunięcie kątowe próbek.
 - Strzelec/Snajper/Wieżyczka: wejście w `reposition` — `chance(0.5)` (strafe); `fire` — yaw, potem pitch (`float(−s, s)`);
-  próba ściany `steer`: `float(0, repathJitter)` po każdej próbie; osłona: `chance(coverUse)`, potem `float(0, 2π)`;
+  próba ściany `steer`: `float(0, repathJitter)` po każdej próbie; osłona: `chance(coverUse)`, potem `float(0, 2π)`; wychylenie bez losowania;
   unik doskoku: `chance(dashDodgeChance)`, `chance(0.5)`; początek okna presji: `chance(groupAttack)`;
 - Szturmowiec/Tarczownik/Egzekutor: próba ściany — `chance(0.5)` (strona omijania) tylko gdy ściana, i zawsze `float(0, repathJitter)`;
   flankowanie: `chance(flankChance)`, `chance(0.5)`, `float(flankMinDeg, flankMaxDeg)`; unik: `chance(heavyDodgeChance)`;
@@ -387,14 +387,25 @@ zdarzeń zatwierdza Architekt w `docs/api.md` przed implementacją.
 ## Strzelec — F1 #09
 
 `gunner` jest drugim archetypem w rejestrze. `src/data/enemies/gunner.json`
-ustala 45 HP, prędkość ruchu 3,4 m/s i preferowany dystans 9 m z tolerancją
-2 m (pasmo 7–11 m). Pola dystansowe są opcjonalne dla innych archetypów;
+ustala 45 HP, prędkość ruchu 3,4 m/s, preferowany dystans 9 m z tolerancją
+2 m (pasmo 7–11 m) i `maxRange` 22 m (Snajper 38 m; brak pola = górna granica pasma). Pola dystansowe są opcjonalne dla innych archetypów;
 walidator wymaga ich i `body` dla `kind: 'gunner'`. Dane Szturmowca pozostają poprawne.
 `maxHealth`, `moveSpeed` i obrażenia pocisku przechodzą przez `Stats`.
 
 Cykl: `idle → reposition → aim → burst → cooldown → reposition`.
-Z bliska Strzelec odchodzi, z daleka podchodzi, dodając lekki ruch boczny
-(`strafeScale`). Stronę i rozrzut wybiera wyłącznie własny strumień
+**Walka z dystansu.** Widząc cel nie dalej niż `maxRange`, Strzelec strzela z miejsca, nie podchodzi
+do pasma. Bliżej niż dolna granica pasma najpierw odchodzi; strzela z bliska dopiero, gdy odwrót trwa
+`tuning.enemies.closeShotAfterS` = 2,5 s (przyparty do ściany). Dalej niż `maxRange` podchodzi.
+Czekając na token, stoi i co `strafeFlipS` = 1,4 s zmienia stronę kroku w bok (`strafeScale`), zamiast
+krążyć po slotach dyrektora wokół gracza.
+**Wychylenie.** Bez linii strzału (cel w `maxRange`, stan `reposition`, bez osłony i uniku) co `tacticRetryS`
+szuka najbliższego punktu z linią strzału w promieniu `peekRadiusM` = 6 m (pierścienie 2/4/6 m,
+16 kierunków od kierunku do celu; osiągalny prostą drogą, z podłożem) i idzie tam najwyżej
+`coverTravelS`; manewr kończy się, gdy zobaczy cel. Bez takiego punktu podchodzi jak wcześniej
+(na misji — trasą nawigacji). Na misjach z nawigacją (`routeToPlayer`) marsz do gracza trwa tylko,
+gdy Strzelec nie walczy (brak celu w zasięgu i widoku) i nie wykonuje manewru osłony ani wychylenia;
+dawny próg `conquest.detectRangeM` (10 m) dotyczy już tylko trybów areny.
+Osłona po serii i po trafieniu: `docs/systems/difficulty.md`, punkt 2. Stronę i rozrzut wybiera wyłącznie własny strumień
 strumień wroga (`fork('ai')`). Korzysta z `EnemyBody`, separacji sąsiadów oraz
 istniejącej próby ściany `tuning.enemies.wallProbe`.
 
@@ -434,9 +445,9 @@ Reset czyści aktywne pociski, a dispose usuwa pulę i zasoby renderu.
 
 Kontrola w 30 sekund: `?scene=ai-test&debug=1&seed=gunner`, `kill all`,
 `spawn gunner 1`. Sprawdź pulsowanie wizjera przed serią, widoczność wolnych
-pocisków i możliwość zejścia z toru lotu. Podejdź bliżej niż 7 m, potem odejdź
-ponad 11 m; wróg powinien odzyskać dystans. Osłoń się filarem — nie powinien
-strzelać przez ścianę. `god` pozwala obserwować kolejne serie bez śmierci.
+pocisków i możliwość zejścia z toru lotu. Podejdź bliżej niż 7 m — wróg odchodzi;
+odejdź na 15–20 m — strzela dalej z miejsca, bez podchodzenia. Osłoń się filarem — nie
+strzela przez ścianę, tylko wychodzi w bok do linii strzału. Po serii chowa się za `cover_low`. `god` pozwala obserwować kolejne serie bez śmierci.
 
 Testy Rapiera w `enemies.test.ts` obejmują dane obu archetypów, dystans,
 zapowiedź, serię, LOS, prędkość i obrażenia pocisku, odbicie, deterministyczność
@@ -488,9 +499,9 @@ albo utrata celu go oddaje. `flankDistanceM` musi być większy niż `attackRang
 graczem (przybycie liczone względem bieżącego punktu); marsz do celu trybu
 przerywa manewr osłony Strzelca.
 
-**Strzelec.** Prosi o token strzału dopiero, gdy jest w paśmie dystansu, widzi
-cel i jest do niego obrócony. Bez tokenu, przy widocznym celu, czeka w slocie
-na promieniu `preferredRange`. Bez widoczności działa jak w F1 (podchodzi).
+**Strzelec.** Prosi o token strzału dopiero, gdy widzi cel w `maxRange` i jest
+do niego obrócony. Bez tokenu czeka tam, gdzie stoi (nie korzysta ze slotów `shot`).
+Bez widoczności wychyla się albo podchodzi (sekcja Strzelec).
 Token trzymają celowanie i seria. Przejście w `cooldown`, utrata widoczności,
 ogłuszenie albo śmierć go oddaje.
 

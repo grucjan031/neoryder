@@ -45,6 +45,11 @@ export class Gunner implements Enemy {
   private coverHidden = false;
   private tacticRetryS = 0;
   private evadeS = 0;
+  /** Czas na dojście do miejsca z linią strzału (wychylenie); 0 = brak manewru. */
+  private peekS = 0;
+  private peekRetryS = 0;
+  private hurt = false;
+  private strafeS = 0;
   private pressureSeen = false;
   private pressureReady = false;
   private carry: EnemyCarry | null = null;
@@ -52,6 +57,8 @@ export class Gunner implements Enemy {
   private readonly off: (() => void)[] = [];
   private readonly rng;
   private readonly ranged;
+  /** Najdalszy dystans strzału przy widocznym celu. */
+  private readonly maxRange: number;
   private readonly projectiles;
   private stunS = 0;
   private strafe = 0;
@@ -71,6 +78,9 @@ export class Gunner implements Enemy {
     position: Vec3,
   ) {
     this.ranged = gunnerFields.parse(definition);
+    this.maxRange =
+      this.ranged.maxRange ??
+      this.ranged.preferredRange + this.ranged.rangeTolerance;
     if (!definition.body) throw new Error('Strzelec wymaga danych body.');
     if (!deps.projectiles)
       throw new Error('Strzelec wymaga ProjectileSystem sceny.');
@@ -123,6 +133,7 @@ export class Gunner implements Enemy {
         const side = this.rng.chance(0.5) ? 1 : -1;
         const travel = this.stats.get('moveSpeed') * t.evadeS;
         this.coverPhase = null;
+        this.peekS = 0;
         this.transition('reposition');
         this.tacticalGoal = {
           x: this.current.position.x + (dz / distance) * side * travel,
@@ -139,6 +150,7 @@ export class Gunner implements Enemy {
           event.killed
         )
           return;
+        this.hurt = true;
         const target = deps.getTarget();
         const dir =
           event.dir ??
@@ -188,6 +200,7 @@ export class Gunner implements Enemy {
       this.coverPhase = null;
       this.tacticalGoal = undefined;
       this.evadeS = 0;
+      this.peekS = 0;
     }
     this.current.state = state;
     this.current.stateTimeS = 0;
@@ -311,34 +324,41 @@ export class Gunner implements Enemy {
     });
   }
 
-  private seekCover(target: Vec3): void {
+  /**
+   * Najbliższy punkt (pierścienie co 1/3 promienia) osiągalny prostą drogą, z podłożem i dość
+   * szeroki dla kapsuły: zasłonięty od celu (`visible` false, osłona) albo z linią strzału w zasięgu
+   * (`visible` true, wychylenie). W pierścieniu wygrywa punkt najmniej bliższy celowi niż dolna
+   * granica pasma; remis — pierwsza próbka od kąta `offset`.
+   */
+  private findSpot(
+    origin: Vec3,
+    target: Vec3,
+    radiusM: number,
+    offset: number,
+    visible: boolean,
+  ): Vec3 | null {
     const t = this.ctx.tuning.enemies;
-    // Osłona tylko dla Strzelca: Snajper po strzale zostaje na pozycji (F2-13).
-    if (
-      this.definition.kind !== 'gunner' ||
-      this.definition.stationary ||
-      this.coverPhase ||
-      this.evadeS > 0 ||
-      this.tacticRetryS > 0
-    )
-      return;
-    this.tacticRetryS = t.tacticRetryS;
-    if (!this.rng.chance(this.deps.difficulty?.coverUse ?? 0)) return;
-    const p = this.current.position;
     const lift = this.ranged.muzzle.y;
-    const from = { ...p, y: p.y + lift };
-    const offset = this.rng.float(0, Math.PI * 2);
-    for (const radius of [t.coverRadiusM / 2, t.coverRadiusM]) {
+    const from = { ...origin, y: origin.y + lift };
+    const width = this.definition.body!.radius;
+    const near = this.ranged.preferredRange - this.ranged.rangeTolerance;
+    for (const ring of [1 / 3, 2 / 3, 1]) {
+      const radius = radiusM * ring;
+      let best: Vec3 | null = null;
+      let bestScore = Infinity;
       for (let i = 0; i < t.coverSamples; i++) {
         const angle = offset + (i * Math.PI * 2) / t.coverSamples;
         const goal = {
-          x: p.x + Math.sin(angle) * radius,
-          y: p.y,
-          z: p.z + Math.cos(angle) * radius,
+          x: origin.x + Math.sin(angle) * radius,
+          y: origin.y,
+          z: origin.z + Math.cos(angle) * radius,
         };
+        const reach = Math.hypot(target.x - goal.x, target.z - goal.z);
+        const score = Math.max(0, near - reach);
+        if (score >= bestScore || (visible && reach > this.maxRange)) continue;
         const eye = { ...goal, y: goal.y + lift };
         if (
-          clearWorld(this.deps, eye, target) ||
+          clearWorld(this.deps, eye, target) !== visible ||
           !clearWorld(this.deps, from, eye) ||
           clearWorld(this.deps, eye, {
             ...goal,
@@ -347,7 +367,6 @@ export class Gunner implements Enemy {
         )
           continue;
         // Promienie na bokach kapsuły eliminują punkty przy zbyt wąskich przejściach.
-        const width = this.definition.body!.radius;
         if (
           ![1, -1].every((side) =>
             clearWorld(
@@ -366,15 +385,60 @@ export class Gunner implements Enemy {
           )
         )
           continue;
-        this.coverExit = { ...p };
-        this.tacticalGoal = goal;
-        this.coverPhase = 'travel';
-        this.coverS = t.coverTravelS;
-        this.coverCheckS = 0;
-        this.transition('reposition');
-        return;
+        best = goal;
+        bestScore = score;
       }
+      if (best) return best;
     }
+    return null;
+  }
+
+  private seekCover(target: Vec3): void {
+    const t = this.ctx.tuning.enemies;
+    // Osłona tylko dla Strzelca: Snajper po strzale zostaje na pozycji (F2-13).
+    if (
+      this.definition.kind !== 'gunner' ||
+      this.definition.stationary ||
+      this.coverPhase ||
+      this.evadeS > 0 ||
+      this.tacticRetryS > 0
+    )
+      return;
+    this.tacticRetryS = t.tacticRetryS;
+    if (!this.rng.chance(this.deps.difficulty?.coverUse ?? 0)) return;
+    const p = this.current.position;
+    const goal = this.findSpot(
+      p,
+      target,
+      t.coverRadiusM,
+      this.rng.float(0, Math.PI * 2),
+      false,
+    );
+    if (!goal) return;
+    this.peekS = 0;
+    this.coverExit = { ...p };
+    this.tacticalGoal = goal;
+    this.coverPhase = 'travel';
+    this.coverS = t.coverTravelS;
+    this.coverCheckS = 0;
+    this.transition('reposition');
+  }
+
+  /** Bez linii strzału: wyjście zza przeszkody do najbliższego miejsca, z którego widać cel. */
+  private seekPeek(target: Vec3): void {
+    const t = this.ctx.tuning.enemies;
+    this.peekRetryS = t.tacticRetryS;
+    const p = this.current.position;
+    const goal = this.findSpot(
+      p,
+      target,
+      t.peekRadiusM,
+      Math.atan2(target.x - p.x, target.z - p.z),
+      true,
+    );
+    if (!goal) return;
+    this.tacticalGoal = goal;
+    this.peekS = t.coverTravelS;
   }
 
   private updateCover(dt: number, target: Vec3): void {
@@ -399,13 +463,24 @@ export class Gunner implements Enemy {
       this.coverPhase === 'hold' &&
       (this.coverS <= epsilon || !hidden)
     ) {
+      // Wychylenie z osłony w najbliższe miejsce z linią strzału; bez niego powrót na starą pozycję.
       this.coverPhase = 'exit';
       this.coverS = this.ctx.tuning.enemies.coverTravelS;
-      this.tacticalGoal = this.coverExit ?? undefined;
+      this.tacticalGoal =
+        this.findSpot(
+          p,
+          target,
+          this.ctx.tuning.enemies.peekRadiusM,
+          Math.atan2(target.x - p.x, target.z - p.z),
+          true,
+        ) ??
+        this.coverExit ??
+        undefined;
       this.transition('reposition');
     } else if (
       this.coverPhase !== 'hold' &&
       (this.coverS <= epsilon ||
+        (this.coverPhase === 'exit' && !hidden) ||
         (this.coverPhase === 'exit' &&
           this.tacticalGoal &&
           Math.hypot(this.tacticalGoal.x - p.x, this.tacticalGoal.z - p.z) <=
@@ -507,40 +582,82 @@ export class Gunner implements Enemy {
     this.holdStun();
     this.tacticRetryS = Math.max(0, this.tacticRetryS - dt);
     this.evadeS = Math.max(0, this.evadeS - dt);
-    if (this.evadeS <= epsilon && !this.coverPhase)
-      this.tacticalGoal = undefined;
+    this.peekRetryS = Math.max(0, this.peekRetryS - dt);
     const target = this.deps.getTarget();
-    const march =
-      this.moveGoal &&
-      (!target ||
-        (this.routeToPlayer && this.moveGoalFinal === false) ||
-        Math.hypot(
-          target.position.x - s.position.x,
-          target.position.z - s.position.z,
-        ) >
-          (this.carry?.defendRangeM ??
-            this.ctx.tuning.modes.conquest.detectRangeM))
-        ? this.moveGoal
-        : undefined;
-    // Marsz do celu trybu przerywa manewr osłony (stary punkt przesłaniałby marsz).
-    if (march && this.coverPhase) {
-      this.coverPhase = null;
-      this.coverExit = null;
-      this.tacticalGoal = undefined;
-    }
     const dx = target ? target.position.x - s.position.x : 0;
     const dz = target ? target.position.z - s.position.z : 0;
     const distance = Math.hypot(dx, dz);
     const los = target !== null && this.hasLos(target.position);
+    // Widzi cel w zasięgu strzału: walczy z miejsca, zamiast iść trasą do gracza. Za blisko
+    // najpierw odchodzi; strzela z bliska dopiero, gdy odwrót trwa `closeShotAfterS` (np. przyparty do ściany).
+    const engage =
+      los &&
+      distance <= this.maxRange &&
+      (distance >=
+        this.ranged.preferredRange - this.ranged.rangeTolerance - epsilon ||
+        (s.state === 'reposition' &&
+          s.stateTimeS >= this.ctx.tuning.enemies.closeShotAfterS));
+    if (this.peekS > epsilon) {
+      this.peekS -= dt;
+      const goal = this.tacticalGoal;
+      if (
+        los ||
+        !goal ||
+        this.peekS <= epsilon ||
+        Math.hypot(goal.x - s.position.x, goal.z - s.position.z) <=
+          this.ctx.tuning.enemies.tacticArrivalM
+      ) {
+        this.peekS = 0;
+        this.tacticalGoal = undefined;
+      }
+    }
+    if (this.evadeS <= epsilon && !this.coverPhase && this.peekS <= epsilon)
+      this.tacticalGoal = undefined;
+    if (
+      target &&
+      !los &&
+      !this.definition.stationary &&
+      (!this.moveGoal || this.routeToPlayer) &&
+      s.state === 'reposition' &&
+      !this.coverPhase &&
+      this.evadeS <= epsilon &&
+      this.peekS <= epsilon &&
+      this.peekRetryS <= epsilon &&
+      distance <= this.maxRange
+    )
+      this.seekPeek(target.position);
+    const busy = this.coverPhase !== null || this.peekS > epsilon;
+    const march =
+      this.moveGoal &&
+      (!target ||
+        (this.routeToPlayer
+          ? !busy &&
+            !engage &&
+            (this.moveGoalFinal === false || distance > this.maxRange)
+          : distance >
+            (this.carry?.defendRangeM ??
+              this.ctx.tuning.modes.conquest.detectRangeM)))
+        ? this.moveGoal
+        : undefined;
+    // Marsz do celu trybu przerywa manewr osłony (stary punkt przesłaniałby marsz).
+    if (march && busy) {
+      this.coverPhase = null;
+      this.coverExit = null;
+      this.peekS = 0;
+      this.tacticalGoal = undefined;
+    }
     if (target && !march && !s.controlled && s.state !== 'stunned') {
       const health = this.deps.damage.health(this.id);
+      // Trafiony na otwartej przestrzeni albo ranny szuka osłony (nie przerywa celowania i serii).
       if (
-        health &&
-        health.current / health.max <= this.ctx.tuning.enemies.coverLowHp
+        (this.hurt && s.state !== 'aim' && s.state !== 'burst') ||
+        (health &&
+          health.current / health.max <= this.ctx.tuning.enemies.coverLowHp)
       )
         this.seekCover(target.position);
       this.updateCover(dt, target.position);
     }
+    this.hurt = false;
     const pressure = this.deps.director?.pressure?.() ?? false;
     if (!pressure) {
       this.pressureSeen = false;
@@ -578,10 +695,7 @@ export class Gunner implements Enemy {
       if (
         s.state === 'reposition' &&
         los &&
-        ((this.pressureReady && distance <= d.attackRange) || d.stationary
-          ? distance <= d.attackRange
-          : Math.abs(distance - r.preferredRange) <=
-            r.rangeTolerance + epsilon) &&
+        (d.stationary ? distance <= d.attackRange : engage) &&
         Math.abs(delta) <= turn + epsilon &&
         this.deps.attackGate?.(this.id, r.aimTelegraphS) !== false &&
         this.engage()
@@ -605,15 +719,9 @@ export class Gunner implements Enemy {
     if (d.stationary) return;
     let vx = 0,
       vz = 0;
-    // Z dyrektorem i widocznym celem: czekanie na token w slocie na preferowanym dystansie.
+    // Przy widocznym celu czeka na token tam, gdzie stoi (bez krążenia po slotach wokół gracza).
     const goal =
-      this.tacticalGoal ??
-      (march && s.state === 'reposition'
-        ? march
-        : s.state === 'reposition' && target && los
-          ? (this.deps.director?.slot(this.id, 'shot', r.preferredRange) ??
-            null)
-          : null);
+      this.tacticalGoal ?? (march && s.state === 'reposition' ? march : null);
     if (goal) {
       const gx = goal.x - s.position.x,
         gz = goal.z - s.position.z;
@@ -642,11 +750,19 @@ export class Gunner implements Enemy {
       distance > epsilon
     ) {
       const radial =
-        !los || distance > r.preferredRange + r.rangeTolerance
+        !los || distance > this.maxRange
           ? 1
           : distance < r.preferredRange - r.rangeTolerance
             ? -1
             : 0;
+      // Krok w bok w obie strony na zmianę zamiast ciągłego okrążania gracza.
+      if (los && radial === 0) {
+        this.strafeS += dt;
+        if (this.strafeS >= this.ctx.tuning.enemies.strafeFlipS) {
+          this.strafeS = 0;
+          this.strafe = -this.strafe;
+        }
+      }
       // Próba ściany w kierunku faktycznego ruchu (cofanie się sprawdza ścianę za plecami).
       this.steer(
         dt,

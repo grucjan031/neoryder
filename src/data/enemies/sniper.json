@@ -48,6 +48,7 @@
   },
   "preferredRange": 16,
   "rangeTolerance": 3.5,
+  "maxRange": 38,
   "aimTelegraphS": 1.6,
   "burstCount": 1,
   "burstIntervalS": 0.2,

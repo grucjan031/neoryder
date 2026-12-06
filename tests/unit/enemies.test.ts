@@ -661,24 +661,37 @@ describe('Strzelec — prawdziwy Rapier i ProjectileSystem', () => {
       );
   });
 
-  it.each([2, 18])(
-    'moves from %s m into the 7–11 m band with seeded strafe',
-    (range) => {
-      const f = setup('range', range, 'gunner');
-      f.steps(20);
-      expect(f.enemy.current.position.z * (range < 7 ? -1 : 1)).toBeGreaterThan(
-        0.5,
-      );
-      expect(Math.abs(f.enemy.current.position.x)).toBeGreaterThan(0);
-      for (let i = 0; i < 300 && f.enemy.current.state !== 'aim'; i++)
-        f.steps();
-      const p = f.enemy.current.position;
-      const distance = Math.hypot(p.x, p.z - range);
-      expect(f.enemy.current.state).toBe('aim');
-      expect(distance).toBeGreaterThanOrEqual(7 - 1e-5);
-      expect(distance).toBeLessThanOrEqual(11 + 1e-5);
-    },
-  );
+  it('backs away from 2 m into the 7–11 m band with seeded strafe before aiming', () => {
+    const range = 2;
+    const f = setup('range', range, 'gunner');
+    f.steps(20);
+    expect(-f.enemy.current.position.z).toBeGreaterThan(0.5);
+    expect(Math.abs(f.enemy.current.position.x)).toBeGreaterThan(0);
+    for (let i = 0; i < 300 && f.enemy.current.state !== 'aim'; i++) f.steps();
+    const p = f.enemy.current.position;
+    const distance = Math.hypot(p.x, p.z - range);
+    expect(f.enemy.current.state).toBe('aim');
+    expect(distance).toBeGreaterThanOrEqual(7 - 1e-5);
+    expect(distance).toBeLessThanOrEqual(11 + 1e-5);
+  });
+
+  it('shoots from 18 m without closing in (maxRange 22 m)', () => {
+    const f = setup('far', 18, 'gunner');
+    for (let i = 0; i < 60 && f.enemy.current.state !== 'aim'; i++) f.steps();
+    expect(f.enemy.current.state).toBe('aim');
+    const p = f.enemy.current.position;
+    expect(Math.hypot(p.x, p.z - 18)).toBeGreaterThan(17);
+  });
+
+  it('closes in from 30 m only to its maximum range of 22 m, then aims', () => {
+    const f = setup('farther', 30, 'gunner');
+    for (let i = 0; i < 600 && f.enemy.current.state !== 'aim'; i++) f.steps();
+    expect(f.enemy.current.state).toBe('aim');
+    const p = f.enemy.current.position;
+    const distance = Math.hypot(p.x, p.z - 30);
+    expect(distance).toBeLessThanOrEqual(22 + 1e-5);
+    expect(distance).toBeGreaterThan(19);
+  });
 
   it('waits a full aim telegraph, fires exactly three shots at the current target and cools down', () => {
     const f = setup('burst', 9, 'gunner');
