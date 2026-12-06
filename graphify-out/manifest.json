@@ -366,9 +366,9 @@
     "semantic_hash": ""
   },
   "src/core/tuning.ts": {
-    "mtime": 1796513170.5658877,
-    "seen": 1796513305.5951104,
-    "ast_hash": "1dbf92a6856652beceb66c5b63ad1353",
+    "mtime": 1796515593.893554,
+    "seen": 1796515734.8308225,
+    "ast_hash": "be21d8428ca8a134cdadef9b1ff69eac",
     "semantic_hash": ""
   },
   "src/data/audio/sfx.json": {
@@ -414,9 +414,9 @@
     "semantic_hash": ""
   },
   "src/data/enemies/gunner.json": {
-    "mtime": 1795426091.536604,
-    "seen": 1795990375.4688332,
-    "ast_hash": "3113cfd20c785ca2b8a3502a79d89560",
+    "mtime": 1796515593.8945549,
+    "seen": 1796515734.8309202,
+    "ast_hash": "0ef26c5f1da78466b814e93940b74ee6",
     "semantic_hash": ""
   },
   "src/data/enemies/hacker.json": {
@@ -438,9 +438,9 @@
     "semantic_hash": ""
   },
   "src/data/enemies/sniper.json": {
-    "mtime": 1795426091.5396042,
-    "seen": 1795990375.468846,
-    "ast_hash": "e1b11c9ed50b8dea68ed0a018081195f",
+    "mtime": 1796515593.8955543,
+    "seen": 1796515734.8309479,
+    "ast_hash": "a917d8c824cdd39ae373bf4f413e5f7d",
     "semantic_hash": ""
   },
   "src/data/enemies/turret.json": {
@@ -1638,9 +1638,9 @@
     "semantic_hash": ""
   },
   "src/enemies/enemySchema.ts": {
-    "mtime": 1796294039.3282144,
-    "seen": 1796294140.1994457,
-    "ast_hash": "06c51a3fcf96310bb7f6a81e29048ace",
+    "mtime": 1796515593.896554,
+    "seen": 1796515734.8328278,
+    "ast_hash": "94d0cf2aa2fd13141395f1b9fc3fee72",
     "semantic_hash": ""
   },
   "src/enemies/enemyView.ts": {
@@ -1650,9 +1650,9 @@
     "semantic_hash": ""
   },
   "src/enemies/gunner.ts": {
-    "mtime": 1796061906.725377,
-    "seen": 1796061937.2678666,
-    "ast_hash": "e9573bae56670a641481aa73045c960f",
+    "mtime": 1796515593.896554,
+    "seen": 1796515734.832835,
+    "ast_hash": "d279b72b9bf2825f9e35699b556ecf21",
     "semantic_hash": ""
   },
   "src/enemies/hacker.ts": {
@@ -3438,9 +3438,9 @@
     "semantic_hash": ""
   },
   "tests/unit/enemies.test.ts": {
-    "mtime": 1795812936.5973938,
-    "seen": 1795990375.4698284,
-    "ast_hash": "aa8e55f74a2eb22dbfca2adb957a9e36",
+    "mtime": 1796515593.8995535,
+    "seen": 1796515734.8340359,
+    "ast_hash": "e8fa5f9a19afd7ba04e7f7c68cc26398",
     "semantic_hash": ""
   },
   "tests/unit/enemiesZ16.test.ts": {
@@ -4938,9 +4938,9 @@
     "semantic_hash": ""
   },
   "docs/systems/enemies.md": {
-    "mtime": 1796061906.6973765,
-    "seen": 1796061937.2690856,
-    "ast_hash": "6fc02b1b164000b6c1415b2ca9c7a013",
+    "mtime": 1796515593.8925538,
+    "seen": 1796515734.835773,
+    "ast_hash": "373c88e140a23ba414835e3f576b4f91",
     "semantic_hash": ""
   },
   "docs/systems/hands.md": {
@@ -8172,9 +8172,9 @@
     "semantic_hash": ""
   },
   "src/data/difficulty.json": {
-    "mtime": 1795036062.0331454,
-    "seen": 1795990375.4688256,
-    "ast_hash": "6adfc7c8d00ea87281fe319652793663",
+    "mtime": 1796515593.8945549,
+    "seen": 1796515734.8309078,
+    "ast_hash": "bafceca687eb9235ab3f7f7a8b7caa9e",
     "semantic_hash": ""
   },
   "src/data/ui/inventory.pl.json": {
@@ -8226,9 +8226,9 @@
     "semantic_hash": ""
   },
   "tests/unit/difficultyAi.test.ts": {
-    "mtime": 1795036062.1520097,
-    "seen": 1795990375.4698215,
-    "ast_hash": "56a1a31705cd43bc2557e560860a4922",
+    "mtime": 1796515593.8985536,
+    "seen": 1796515734.8340194,
+    "ast_hash": "131f63eaa4ec237c8fef4021fda79b73",
     "semantic_hash": ""
   },
   "tests/unit/difficultyHarness.ts": {
@@ -8280,9 +8280,9 @@
     "semantic_hash": ""
   },
   "docs/systems/difficulty.md": {
-    "mtime": 1795187114.8375497,
-    "seen": 1795990375.470432,
-    "ast_hash": "670237f19e279e0b4ed63b63fb56486e",
+    "mtime": 1796515593.8915544,
+    "seen": 1796515734.8357697,
+    "ast_hash": "b5da5725146ed44707c7917e2ea083f9",
     "semantic_hash": ""
   },
   "rust/Cargo.toml": {
@@ -11226,9 +11226,9 @@
     "semantic_hash": ""
   },
   "src/data/enemies/helixGuard.json": {
-    "mtime": 1796294039.2046828,
-    "seen": 1796294140.1985164,
-    "ast_hash": "ef894311e51a36f4c9d82abbe3581ab4",
+    "mtime": 1796515593.8955543,
+    "seen": 1796515734.830925,
+    "ast_hash": "77e8f75f346df34ebe9f78b7e7111d55",
     "semantic_hash": ""
   },
   "src/data/enemies/helixMedic.json": {
@@ -24558,9 +24558,9 @@
     "semantic_hash": ""
   },
   "tests/unit/missionM15Level.test.ts": {
-    "mtime": 1796294039.3917282,
-    "seen": 1796294140.2002034,
-    "ast_hash": "97751499b634ad82fd42e072426e38a0",
+    "mtime": 1796515593.8995535,
+    "seen": 1796515734.834337,
+    "ast_hash": "97fb489fe5be17a67013ebf87610d8d0",
     "semantic_hash": ""
   },
   "tests/unit/missionM16Level.test.ts": {
