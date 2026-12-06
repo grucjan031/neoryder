@@ -1,10 +1,11 @@
 import { Rng } from '../core/rng';
 
 /**
- * Wybór pokoi dla kolejnych węzłów ścieżki runu bez powtórki pod rząd.
+ * Wybór pokoi dla kolejnych węzłów ścieżki runu bez powtórek w obrębie runu.
  * `candidatesFor` zwraca posortowaną po id listę kandydatów węzła (dla węzła
- * `fixed` jednoelementową). Pokój poprzedniego węzła jest wykluczany tylko
- * wtedy, gdy zostaje co najmniej jeden kandydat. Losowanie: ten sam fork
+ * `fixed` jednoelementową). Najpierw losowane są pokoje jeszcze nieużyte na
+ * ścieżce; gdy pula się wyczerpie — wszystkie poza pokojem poprzedniego węzła;
+ * gdy i to nic nie zostawia — cała pula. Losowanie: ten sam fork
  * `room-layout:<nodeId>` co bez reguły. Wynik zależy wyłącznie od seeda i ścieżki.
  */
 export function pickRoomChain(
@@ -17,10 +18,11 @@ export function pickRoomChain(
   for (const [index, nodeId] of nodeIds.entries()) {
     const previous = index > 0 ? picked[index - 1] : undefined;
     const all = candidatesFor(nodeId);
-    const rest = all.filter((id) => id !== previous);
+    const unused = all.filter((id) => !picked.includes(id));
+    const notPrevious = all.filter((id) => id !== previous);
     const room = rng
       .fork(`room-layout:${nodeId}`)
-      .pick(rest.length ? rest : all);
+      .pick(unused.length ? unused : notPrevious.length ? notPrevious : all);
     picked.push(room);
   }
   return picked;
