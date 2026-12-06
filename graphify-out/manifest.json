@@ -5034,9 +5034,9 @@
     "semantic_hash": ""
   },
   "docs/systems/rooms.md": {
-    "mtime": 1796504999.983575,
-    "seen": 1796505097.421131,
-    "ast_hash": "658b025d7b40ede612c670bc0d0ef190",
+    "mtime": 1796561798.9135194,
+    "seen": 1796562451.6051142,
+    "ast_hash": "41cff598c5b92a93d70b79ee164dcbb8",
     "semantic_hash": ""
   },
   "docs/systems/run.md": {
@@ -12132,15 +12132,15 @@
     "semantic_hash": ""
   },
   "src/world/roomChain.ts": {
-    "mtime": 1795646352.6612422,
-    "seen": 1795990375.4696412,
-    "ast_hash": "fffd5c824ac03e7a7b005d0c38c73274",
+    "mtime": 1796561798.7944596,
+    "seen": 1796562451.6037908,
+    "ast_hash": "6babf4bf5d047e61a8171951ad39fef5",
     "semantic_hash": ""
   },
   "tests/unit/roomChain.test.ts": {
-    "mtime": 1795646352.6797557,
-    "seen": 1795990375.4700184,
-    "ast_hash": "31975742e049a9ed5302dd21d23a704b",
+    "mtime": 1796561798.8179803,
+    "seen": 1796562451.6042905,
+    "ast_hash": "7865fb82676f5ef08d061980140437ca",
     "semantic_hash": ""
   },
   "artifacts/models/mall/mall_bench.png": {

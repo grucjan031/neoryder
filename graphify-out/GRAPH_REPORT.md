@@ -1,7 +1,7 @@
 # Graph Report - neoryder  (2026-12-06)
 
 ## Corpus Check
-- 2438 files · ~4,224,419 words
+- 2438 files · ~4,224,568 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 564 file(s) not represented in the graph (top: .glb 497, .css 40, (none) 9)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `d2d8e770`
+- Built from commit: `6bcc97bd`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -489,16 +489,16 @@
 10. `Stats` - 218 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Integracja` --references--> `AudioSystem`  [INFERRED]
-  docs/systems/audio.md → src/audio/audioSystem.ts
-- `Jak podpiąć w grze` --references--> `MusicSystem`  [INFERRED]
-  docs/muzyka-prompty.md → src/audio/music.ts
-- `Plik i granica symulacji` --references--> `changes()`  [INFERRED]
-  docs/systems/replay.md → src/balance/missionBalance.ts
-- `Blok` --references--> `DamageSystem`  [INFERRED]
-  docs/systems/melee.md → src/combat/damage/damageSystem.ts
-- `Obrażenia i wrogowie` --references--> `Health`  [INFERRED]
-  docs/systems/prototypes-s4-03.md → src/combat/damage/health.ts
+- `Zagadka z Chwytem (F3-19)` --references--> `arena()`  [INFERRED]
+  docs/systems/rooms.md → tests/unit/director.test.ts
+- `Mapy Neon Noir` --references--> `neonStreet()`  [INFERRED]
+  docs/systems/rooms.md → tests/unit/enemyRim.test.ts
+- `Opcjonalna pogoda i metadane areny` --references--> `arena()`  [INFERRED]
+  docs/systems/rooms.md → tests/unit/director.test.ts
+- `10. Kolejne rundy rozwoju (od 23 XI 2026)` --references--> `RailPayload`  [INFERRED]
+  docs/plan-rozwoju-2026-2027.md → src/world/railPayload.ts
+- `Wrogowie — manekin CC0 ze szkieletem` --references--> `EnemyView`  [INFERRED]
+  docs/assets.md → src/enemies/enemyView.ts
 
 ## Import Cycles
 - 2-file cycle: `src/audio/ambience.ts -> src/audio/audioSystem.ts -> src/audio/ambience.ts`
@@ -1995,7 +1995,7 @@ Cohesion: 0.29
 Nodes (6): Co mierzyć (wpisz do tabeli), Playtest F4 — bramka „meta-progres i kryjówka”, Pytania o feel (1–5 i jedno zdanie), Start, Tabela wyników, Wynik bramki
 
 ## Knowledge Gaps
-- **85 isolated node(s):** `neoryder-sim`, `ADR-0006`, `ADR-0003`, `ADR-0007`, `ADR-0007` (+80 more)
+- **85 isolated node(s):** `ADR-0011`, `ADR-0006`, `ADR-0006`, `ADR-0006`, `ADR-0006` (+80 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 4941 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **98 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -2003,15 +2003,15 @@ Nodes (6): Co mierzyć (wpisz do tabeli), Playtest F4 — bramka „meta-progres
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `RoomScene` connect `RoomScene` to `mission.ts`, `EventBus`, `aquariumModels.ts`, `fixed`, `Weapon`, `PlayerController`, `HazardSystem`, `ImplantSystem`, `ArenaNavigation`, `SceneAtmosphere`, `_city_box`, `prototypes.ts`, `fppBlaster.ts`, `EntityId`, `run14Inmates.test.ts`, `BossArenaFx`, `Hud`, `createStarterMetaState`, `runTypes.ts`, `prototypeScene.ts`, `three`, `Vec3`, `.render`, `elevatorCabin.ts`, `1.1. Jak dziś działają mapy runów (`rooms`) i poziomy misji (`levels`)`, `roomSchema.ts`, `DebrisSystem`, `Backlog — pomysły „po premierze / poza bieżącą fazą”`, `scenes/run.ts`, `prims.mjs`, `SaveStore`, `roomScene.ts`, `missionUi.ts`, `Run14 — Panoptykon, korporacyjny blok penitencjarny`, `meta.ts`, `LightningRenderer`, `Tryby areny`, `getMaterial`, `Poziomy liniowe`, `MetaManager`, `.emit`, `PropPhysicsSystem`, `A. Zmiany w kodzie silnika (nie da się zrobić samymi danymi JSON)`, `Prototypy eskorty więźnia i wagonu (S4-03)`, `Wymagane zmiany kodu (analiza `RoomScene`, `GrabPuzzleView` i dokumentacji)`, `AllySquad`, `validateLayout`, `1. Ocena ogólna`, `Stats`, `SynergySystem`, `buildM18.mjs`, `.disposeParts`, `HitSparks`, `Sojusznicy`, `HazardView`, `Assety 3D — konwencje i katalog`, `bossBar.ts`, `loadSettings`, `neonStreet`, `.install`, `batchStaticGeometry`, `RoomDefinition`?**
-  _High betweenness centrality (0.121) - this node is a cross-community bridge._
+  _High betweenness centrality (0.097) - this node is a cross-community bridge._
 - **Are the 17 inferred relationships involving `EventBus` (e.g. with `Architektura (obowiązuje każdego agenta)` and `4. Każdy pokój = nowy świat Rapier i nowa instancja sceny`) actually correct?**
   _`EventBus` has 17 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `neoryder-sim`, `ADR-0006`, `ADR-0003` to the rest of the system?**
+- **What connects `ADR-0011`, `ADR-0006`, `ADR-0006` to the rest of the system?**
   _85 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `arena.mjs` be split into smaller, more focused modules?**
   _Cohesion score 0.06377551020408163 - nodes in this community are weakly interconnected._
 - **Why does `Vec3` connect `Vec3` to `mission.ts`, `EventBus`, `EscortTest`, `Weapon`, `PlayerController`, `hubStationMarkers.ts`, `HazardSystem`, `sub`, `EntityId`, `prototypeViews.ts`, `ArenaNavigation`, `fppBlaster.ts`, `RoomScene`, `BossArenaFx`, `tuning.ts`, `HubScene`, `createStarterMetaState`, `ArenaSurfaceNavigation`, `three`, `Ally`, `prototypeScene.ts`, `runMissionBots.ts`, `RunState`, `AudioSystem`, `DebrisSystem`, `.render`, `AllyEnvironment`, `roomSchema.ts`, `elevatorCabin.ts`, `gamepad.ts`, `main.ts`, `roomScene.ts`, `uplink.ts`, `world/hubNpcs.ts`, `missionUi.ts`, `LightningRenderer`, `hubCampaign.test.ts`, `weaponSchema.ts`, `neoryder_sim.js`, `hubPowerDip.test.ts`, `getMaterial`, `HubPropView`, `.emit`, `inputGlyphs.ts`, `hubStations.ts`, `PropPhysicsSystem`, `Prototypy eskorty więźnia i wagonu (S4-03)`, `AllySquad`, `powers/registry.ts`, `arenaSurfaceNavigation.ts`, `ChainPower`, `Stats`, `ragdoll.ts`, `SynergySystem`, `EnemyFlinch`, `AudioBackend`, `mapAudit.ts`, `hud.ts`, `EscortNpc`, `HitSparks`, `RailPayload`, `HubFaunaRuntime`, `loadSettings`, `VoicePlayer`, `hub.ts`, `batchStaticGeometry`, `RoomDefinition`, `GrabPower`?**
-  _High betweenness centrality (0.070) - this node is a cross-community bridge._
+  _High betweenness centrality (0.062) - this node is a cross-community bridge._
 - **Should `_run7Kit.mjs` be split into smaller, more focused modules?**
   _Cohesion score 0.08019853709508883 - nodes in this community are weakly interconnected._
 - **Why does `three` connect `three` to `run1Mounts.test.ts`, `_run7Kit.mjs`, `mission.ts`, `aquariumModels.ts`, `EventBus`, `run2Mounts.test.ts`, `allyView.ts`, `hubStationMarkers.ts`, `drone`, `cityPropsTest.ts`, `ArenaNavigation`, `prototypeViews.ts`, `rigidMerge.test.ts`, `SceneAtmosphere`, `fppBlaster.ts`, `RoomScene`, `heldShield.ts`, `run14Inmates.test.ts`, `materials.ts`, `RunState`, `tuning.ts`, `run9Mounts.test.ts`, `createStarterMetaState`, `ref_node_path`, `runTypes.ts`, `prototypeScene.ts`, `save.ts`, `runMissionBots.ts`, `run3Mounts.test.ts`, `enemyHeldBoss.test.ts`, `_run15Models.mjs`, `elevatorCabin.ts`, `.render`, `roomSchema.ts`, `_run10Zones.mjs`, `bakeCivilianPose.mjs`, `fusionReactor.test.ts`, `scenes/run.ts`, `main.ts`, `roomScene.ts`, `prims.mjs`, `world/hubNpcs.ts`, `LightningRenderer`, `weaponSchema.ts`, `hubPowerDip.test.ts`, `hubSchema.ts`, `getMaterial`, `run10Mounts.test.ts`, `ref_node_fs`, `PropPhysicsSystem`, `auditMap`, `powers/registry.ts`, `endless.test.ts`, `ref_node_path`, `arenaSurfaceNavigation.ts`, `ragdoll.ts`, `HtmlRunScreens`, `viewDiffBuilds.mjs`, `package.json`, `dependencies`, `HitSparks`, `run8Navigation.test.ts`, `kipRig.test.ts`, `enemyView.ts`, `run6Mounts.test.ts`, `validate.mjs`, `hubScene.test.ts`, `viewProbe.ts`, `hub.ts`, `zod`, `outline.ts`, `batchStaticGeometry`, `RoomDefinition`, `_run12Crew.mjs`?**
