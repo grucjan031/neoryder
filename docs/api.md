@@ -69,6 +69,7 @@ Poziom może wybrać profil `exitRadioTiming`. Profil wskazuje `tuning.missions[
   wskazuje definicje `src/data/civilians/*.json`; pozycja to stopy, yaw w radianach
   (model patrzy w +Z). `hideSpots?: Vec3[]` podaje kryjówki; brak uruchamia
   wybór z geometrii bloków. Każda instancja ma osobny `EntityId`.
+- Definicja cywila ma opcjonalne `idleClip` (`Idle_Loop` | `Idle_Talking_Loop` | `Dance_Loop`, domyślnie `Idle_Loop`) — klip bezczynności; goście klubu: `clubDancer`, `clubPatron`.
 - `CivilianPopulation` (`src/civilians/population.ts`) tworzy neutralne encje,
   `Stats`, `Health` i hurtboxy. `step(dt, playerFeet | null)` działa w stałym
   kroku; `snapshots()` zwraca serializowalne pozycje, yaw, HP, stan,

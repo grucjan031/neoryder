@@ -80,6 +80,15 @@ const metroKinds = [
   'met_rubber_floor',
 ] as const;
 
+const clubKinds = [
+  'dc_dancefloor_tile',
+  'dc_acoustic_wall',
+  'dc_black_lacquer',
+  'dc_velvet_upholstery',
+  'dc_rubber_floor_dark',
+  'dc_mirror_tiles',
+] as const;
+
 const residenceKinds = [
   'res_arch_concrete',
   'res_dark_walnut',
@@ -170,6 +179,7 @@ const portLooks = z
       ...labKinds,
       ...offKinds,
       ...residenceKinds,
+      ...clubKinds,
       ...fusionKinds,
       ...metroKinds,
       ...medKinds,
@@ -200,6 +210,8 @@ const portLooks = z
         ...labKinds,
         ...offKinds,
         ...residenceKinds,
+        ...clubKinds,
+      ...clubKinds,
         ...fusionKinds,
         ...metroKinds,
         ...medKinds,
@@ -243,6 +255,7 @@ export const urbanKinds = [
   ...labKinds,
   ...offKinds,
   ...residenceKinds,
+  ...clubKinds,
   ...fusionKinds,
   ...metroKinds,
   ...medKinds,

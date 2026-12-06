@@ -1,0 +1,58 @@
+{
+  "id": "clubDancer",
+  "model": "/assets/models/npc_civilian.glb",
+  "clothingVariants": [
+    {
+      "parts": [
+        "civ_skin",
+        "civ_pants",
+        "civ_boots",
+        "top_shirt",
+        "top_jacket"
+      ],
+      "materialColors": {
+        "mat_npc_skin": "#af886e",
+        "mat_npc_shirt": "#2a2f4a"
+      },
+      "coatColor": "#1c2340",
+      "pantsColor": "#14161c",
+      "accent": "#8a5cff"
+    },
+    {
+      "parts": ["civ_skin", "civ_pants", "civ_boots", "top_shirt"],
+      "materialColors": {
+        "mat_npc_skin": "#8d6a52",
+        "mat_npc_shirt": "#2f2540"
+      },
+      "coatColor": "#2a2d33",
+      "pantsColor": "#101216",
+      "accent": "#3d7bff"
+    },
+    {
+      "parts": ["civ_skin", "civ_pants", "civ_boots", "top_jacket"],
+      "materialColors": {
+        "mat_npc_skin": "#c49a7c",
+        "mat_npc_shirt": "#15171c"
+      },
+      "coatColor": "#221836",
+      "pantsColor": "#1a1d26",
+      "accent": "#ffae1a"
+    },
+    {
+      "parts": ["civ_skin", "civ_pants", "civ_boots", "top_hoodie"],
+      "materialColors": {
+        "mat_npc_skin": "#6f5040",
+        "mat_npc_shirt": "#2a2d33"
+      },
+      "coatColor": "#2e3320",
+      "pantsColor": "#15171c",
+      "accent": "#6dff4a"
+    }
+  ],
+  "maxHealth": 40,
+  "fleeSpeedMps": 5,
+  "visionRangeM": 11,
+  "visionAngleDeg": 160,
+  "reactionS": 0.6,
+  "idleClip": "Dance_Loop"
+}

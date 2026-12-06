@@ -78,6 +78,12 @@ export const BLOCK_MATERIALS = [
   'res_dark_walnut',
   'res_nero_marble',
   'res_plush_carpet',
+  'dc_dancefloor_tile',
+  'dc_acoustic_wall',
+  'dc_black_lacquer',
+  'dc_velvet_upholstery',
+  'dc_rubber_floor_dark',
+  'dc_mirror_tiles',
 
   'rail_ballast',
   'rail_sleeper_concrete',
@@ -215,7 +221,7 @@ export type CityLightDef = z.infer<typeof cityLightSchema>;
 /** Naklejka na ścianę (graffiti, plakat) lub podłogę (kałuża, oznakowanie): `/assets/textures/decals/<texture>.webp` z kanałem alfa. */
 export const decalSchema = z.object({
   texture: textureId,
-  textureFolder: z.enum(['screens', 'labels']).optional(),
+  textureFolder: z.enum(['screens', 'labels', 'posters']).optional(),
   textureBand: z
     .tuple([unit, unit])
     .refine(([top, bottom]) => top < bottom)

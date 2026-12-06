@@ -1,0 +1,549 @@
+// Klub PULS (run15): bryła, wyposażenie, oprawa i kadry kontrolne.
+// Północ = −Z (wyjście), południe = +Z (wejście). Obwiednia X −20…20, Z −26…26.
+import { COLOR, R, vec } from './_runKit.mjs';
+import { box, deck, segmentedWall } from './_run3Kit.mjs';
+
+const Q = Math.PI / 2;
+const overhead = { ceiling: true, walkable: false };
+const solidHidden = { visible: false, walkable: false };
+
+export const HALL_H = 9;
+export const LOW_H = 4.2;
+export const FLOOR = R(-9, 9, -7, 9); // parkiet
+export const STAGE = R(-7, 7, -16, -11); // scena DJ-a
+export const STAGE_Y = 1.1;
+export const VIP_Y = 0.45;
+export const VIP_ROOMS = [
+  { id: 'VIP 1', z0: -14, z1: -6 },
+  { id: 'VIP 2', z0: -5, z1: 3 },
+  { id: 'VIP 3', z0: 4, z1: 12 },
+];
+
+/** Kolider bez widoku pod dekorację (GLB). */
+function hit(k, x, y, z, w, h, d) {
+  box(k, x, y + h / 2, z, w, h, d, 'metal', solidHidden);
+}
+
+export function shell(k) {
+  // Posadzki: foyer (dywan), sala (granit), zaplecze (guma), parkiet podniesiony o 6 cm.
+  deck(k, R(-20, 20, 17, 26), 0, 'res_plush_carpet', 0.45);
+  deck(k, R(-20, 20, -16, 17), 0, 'off_polished_granite', 0.45);
+  deck(k, R(-20, 20, -19.5, -16), 0, 'dc_rubber_floor_dark', 0.45);
+  deck(k, R(-10, 20, -26, -19.5), 0, 'dc_rubber_floor_dark', 0.45);
+  deck(k, R(-20, -10, -26, -19.5), 0, 'tiles_wall', 0.45);
+  deck(k, FLOOR, 0.06, 'dc_dancefloor_tile', 0.1);
+  // Rama parkietu: stalowa listwa i fioletowa linia świetlna.
+  for (const [x, z, w, d] of [
+    [0, FLOOR.minZ, 18.2, 0.1],
+    [0, FLOOR.maxZ, 18.2, 0.1],
+    [FLOOR.minX, 1, 0.1, 16.2],
+    [FLOOR.maxX, 1, 0.1, 16.2],
+  ]) {
+    box(k, x, 0.03, z, w, 0.06, d, 'trim', { walkable: true });
+    box(k, x, 0.0605, z, w * 0.98, 0.002, d * 0.6, 'neon_violet', {
+      walkable: true,
+    });
+  }
+
+  // Ściany zewnętrzne: drzwi wejścia (Z=26) i wyjścia (Z=−26) w osi X=0.
+  const door = [[-2.2, 2.2, 0, 3.4]];
+  segmentedWall(k, 'x', 26.3, -20.6, 20.6, 0, LOW_H + 0.4, 'dc_black_lacquer', door, 0.6);
+  segmentedWall(k, 'x', -26.3, -20.6, 20.6, 0, LOW_H + 0.4, 'lab_bunker_concrete', door, 0.6);
+  for (const s of [-1, 1]) {
+    // Sala: pełna wysokość, panele akustyczne.
+    segmentedWall(k, 'z', s * 20.3, -16, 17, 0, HALL_H + 0.4, 'dc_acoustic_wall', [], 0.6);
+    segmentedWall(k, 'z', s * 20.3, 17, 26.6, 0, LOW_H + 0.4, 'dc_black_lacquer', [], 0.6);
+    segmentedWall(k, 'z', s * 20.3, -26.6, -16, 0, LOW_H + 0.4, 'lab_bunker_concrete', [], 0.6);
+  }
+  // Przegroda foyer / sala: dwa przejścia po 8 m, nad nimi pełna ściana do stropu sali.
+  segmentedWall(
+    k,
+    'x',
+    17.2,
+    -20,
+    20,
+    0,
+    HALL_H,
+    'dc_black_lacquer',
+    [
+      [-12, -4, 0, 3.6],
+      [4, 12, 0, 3.6],
+    ],
+    0.4,
+  );
+  // Przegroda sala / zaplecze za sceną: boczne przejścia przy ścianach.
+  segmentedWall(
+    k,
+    'x',
+    -16.2,
+    -20,
+    20,
+    0,
+    HALL_H,
+    'dc_acoustic_wall',
+    [
+      [-17.5, -12, 0, 3.6],
+      [12, 17.5, 0, 3.6],
+    ],
+    0.4,
+  );
+
+  // Stropy: sala 9 m, foyer i zaplecze 4,2 m.
+  box(k, 0, HALL_H + 0.2, 0.5, 40.6, 0.4, 33.4, 'dc_acoustic_wall', overhead);
+  box(k, 0, LOW_H + 0.2, 21.7, 40.6, 0.4, 9.2, 'dc_black_lacquer', overhead);
+  box(k, 0, LOW_H + 0.2, -21.2, 40.6, 0.4, 10.2, 'lab_bunker_concrete', overhead);
+  // Żebra sufitu sali i pasy światła.
+  for (const z of [-12, -4, 4, 12])
+    box(k, 0, HALL_H - 0.25, z, 40, 0.5, 0.3, 'container_graphite', overhead);
+  for (const x of [-15, 15])
+    box(k, x, HALL_H - 0.06, 0.5, 0.18, 0.06, 32, 'neon_violet', overhead);
+
+  // Pionowe listwy neonowe na ścianach sali (rytm 4 m), poza ścianą baru.
+  for (const s of [-1, 1])
+    for (let z = -13; z <= 15; z += 4) {
+      if (s < 0 && z > -10 && z < 10) continue;
+      if (s > 0 && z > -15 && z < 13) continue;
+      box(k, s * 19.98, 4.5, z, 0.04, 7, 0.06, z % 8 === 3 ? 'neon_blue' : 'neon_violet', { walkable: false });
+    }
+  for (const x of [-16, -12, 12, 16])
+    box(k, x, 4.5, 16.98, 0.06, 7, 0.04, 'neon_violet', { walkable: false });
+  k.rainShelters.push({ position: vec(0, 5, 0), size: vec(42, 10, 54) });
+}
+
+function danceFloor(k) {
+  // Kratownica świateł nad parkietem.
+  const ty = 7.6;
+  for (const [x, z, w, d] of [
+    [0, FLOOR.minZ + 0.5, 17.4, 0.35],
+    [0, FLOOR.maxZ - 0.5, 17.4, 0.35],
+    [FLOOR.minX + 0.5, 1, 0.35, 15.4],
+    [FLOOR.maxX - 0.5, 1, 0.35, 15.4],
+  ])
+    box(k, x, ty, z, w, 0.35, d, 'metal', overhead);
+  for (const x of [FLOOR.minX + 0.5, FLOOR.maxX - 0.5])
+    for (const z of [FLOOR.minZ + 0.5, FLOOR.maxZ - 0.5])
+      box(k, x, (ty + HALL_H) / 2, z, 0.08, HALL_H - ty, 0.08, 'trim', overhead);
+  // Ruchome głowy wzdłuż kratownicy, skierowane do środka.
+  for (let x = -6; x <= 6; x += 3)
+    for (const [z, yaw] of [
+      [FLOOR.minZ + 0.5, 0],
+      [FLOOR.maxZ - 0.5, Math.PI],
+    ])
+      k.deco('dc_moving_head', x, ty - 0.18, z, yaw);
+  for (const z of [-3, 1, 5])
+    for (const [x, yaw] of [
+      [FLOOR.minX + 0.5, Q],
+      [FLOOR.maxX - 0.5, -Q],
+    ])
+      k.deco('dc_moving_head', x, ty - 0.18, z, yaw);
+  // Kula lustrzana nad środkiem parkietu.
+  k.deco('dc_mirror_ball', 0, HALL_H, 1);
+  k.light(0, 6.2, 1, COLOR.warm, 22, 9, { floorY: 0.06, groundGlow: true });
+  k.light(0.9, 6.6, 1.8, COLOR.warm, 30, 3, { groundGlow: false });
+  k.light(-0.9, 6.4, 0.2, COLOR.violet, 26, 3, { groundGlow: false });
+
+  // Reflektory obrotowe na narożnikach kratownicy.
+  for (const [x, z, yaw, period] of [
+    [-8.4, -6.4, 0.75, 9],
+    [8.4, -6.4, -0.75, 11],
+    [-8.4, 8.4, 2.4, 10],
+    [8.4, 8.4, -2.4, 12],
+  ])
+    k.setPieces.push({
+      kind: 'searchlight',
+      position: vec(x, ty - 0.4, z),
+      yaw,
+      sweepRad: 0.85,
+      tiltRad: 0.95,
+      periodS: period,
+    });
+  // Snopy światła nad parkietem.
+  for (const x of [-4.5, 4.5])
+    k.setPieces.push({
+      kind: 'lightShaft',
+      position: vec(x, 3.8, 1),
+      size: vec(1.4, 7.4, 1.4),
+      color: COLOR.blue,
+      intensity: 0.5,
+    });
+
+  // Podświetlane płyty parkietu: deterministyczny wzór (bez Rng), ok. 40% płyt świeci.
+  const glow = ['neon_violet', 'neon_blue', 'neon_violet', 'neon_amber'];
+  for (let x = FLOOR.minX + 0.5; x < FLOOR.maxX; x += 1)
+    for (let z = FLOOR.minZ + 0.5; z < FLOOR.maxZ; z += 1) {
+      const h = Math.abs(Math.sin(x * 12.9898 + z * 78.233) * 43758.5453) % 1;
+      const ring = Math.abs(Math.hypot(x, z - 1) - 4.5) < 0.6;
+      if (h > 0.62 || ring)
+        box(k, x, 0.062, z, 0.84, 0.004, 0.84, ring ? 'neon_violet' : glow[Math.floor(h * 97) % 4], {
+          walkable: true,
+        });
+    }
+  // Pulsujące światła spod parkietu (kolory i okresy przesunięte).
+  const palette = [COLOR.violet, COLOR.blue, COLOR.amber, COLOR.green];
+  let i = 0;
+  for (const x of [-6, 0, 6])
+    for (const z of [-3.5, 1, 5.5]) {
+      k.light(x, 0.5, z, palette[i % 4], 9, 5, {
+        floorY: 0.06,
+        groundGlow: true,
+        flicker: { pattern: 'pulse', strength: 0.7, periodS: 0.47 * (1 + (i % 3)) },
+      });
+      i++;
+    }
+  // Stożki z kratownicy w kolorach klubu.
+  for (const [x, z, c] of [
+    [-6, -5, COLOR.violet],
+    [6, -5, COLOR.blue],
+    [-6, 7, COLOR.blue],
+    [6, 7, COLOR.violet],
+  ])
+    k.light(x, ty - 0.3, z, c, 55, 12, { cone: true, floorY: 0.06, groundGlow: true });
+
+  // Podesty go-go: osłona do pasa na środku parkietu.
+  for (const x of [-4.2, 4.2]) {
+    box(k, x, 0.06 + 0.45, 1, 1.8, 0.9, 1.8, 'dc_black_lacquer');
+    box(k, x, 0.06 + 0.92, 1, 1.86, 0.04, 1.86, 'trim', { walkable: false });
+    for (const [dx, dz, w, d] of [
+      [0, -0.91, 1.8, 0.02],
+      [0, 0.91, 1.8, 0.02],
+      [-0.91, 0, 0.02, 1.8],
+      [0.91, 0, 0.02, 1.8],
+    ])
+      box(k, x + dx, 0.06 + 0.2, 1 + dz, w, 0.04, d, 'neon_amber', { walkable: false });
+  }
+  // Lustrzane kolumny wokół parkietu: pełna osłona.
+  for (const x of [-10.8, 10.8])
+    for (const z of [-4.5, 6.5]) {
+      box(k, x, HALL_H / 2, z, 1.2, HALL_H, 1.2, 'dc_mirror_tiles');
+      box(k, x, 0.15, z, 1.32, 0.3, 1.32, 'trim', { walkable: false });
+    }
+  // Wysokie stoliki koktajlowe przy krawędzi parkietu.
+  for (const [x, z] of [
+    [-11.2, 1],
+    [11.2, 1],
+    [-6.5, 11.5],
+    [0, 12.5],
+    [6.5, 11.5],
+    [-12.6, 12.8],
+  ]) {
+    k.deco('dc_cocktail_table', x, 0, z);
+    hit(k, x, 0, z, 0.8, 1.1, 0.8);
+  }
+}
+
+function stage(k) {
+  const { minX, maxX, minZ, maxZ } = STAGE;
+  deck(k, STAGE, STAGE_Y, 'dc_black_lacquer', STAGE_Y);
+  box(k, 0, STAGE_Y - 0.01, (minZ + maxZ) / 2, maxX - minX - 0.2, 0.02, maxZ - minZ - 0.2, 'steel_grating', {
+    walkable: true,
+  });
+  box(k, 0, 0.55, maxZ + 0.02, maxX - minX, 0.05, 0.04, 'neon_violet', { walkable: false });
+  box(k, 0, 0.25, maxZ + 0.02, maxX - minX, 0.03, 0.04, 'neon_blue', { walkable: false });
+  // Schody boczne (rampy) na scenę.
+  for (const s of [-1, 1])
+    k.ramp(vec(s * 9.8, 0, -12.6), vec(s * 7, STAGE_Y, -12.6), 2.2, 'tread_plate');
+  // Konsola DJ-a i głośniki.
+  k.deco('dc_dj_console', 0, STAGE_Y, -12.4);
+  hit(k, 0, STAGE_Y, -12.4, 2.6, 1.05, 0.9);
+  for (const s of [-1, 1]) {
+    k.deco('dc_speaker', s * 5.6, STAGE_Y, -15.2);
+    hit(k, s * 5.6, STAGE_Y, -15.2, 1.1, 2.4, 0.9);
+    k.deco('dc_speaker', s * 11.4, 0, -15.1);
+    hit(k, s * 11.4, 0, -15.1, 1.1, 2.4, 0.9);
+    k.deco('dc_speaker', s * 11.4, 2.4, -15.1);
+  }
+  k.holo('dc_holo_dj', 0, 5.0, -15.92, 4.6, 2.3, 0, COLOR.warm);
+  k.neon('dc_sign_club', 0, 7.6, -15.95, 6.4, 3.2, 0, COLOR.warm, 0.05);
+  for (const s of [-1, 1])
+    k.decals.push({
+      texture: 'dc_screen_dj',
+      textureFolder: 'screens',
+      surface: 'wall',
+      position: vec(s * 9.6, 4.6, -15.97),
+      yaw: 0,
+      size: { w: 4.4, h: 2.2 },
+      opacity: 1,
+    });
+  k.light(0, 4.2, -13.5, COLOR.violet, 40, 10, { floorY: STAGE_Y });
+  k.light(0, 2.4, -12, COLOR.amber, 10, 4, { floorY: STAGE_Y, groundGlow: false });
+}
+
+function bar(k) {
+  // Lada wyspowa przy zachodniej ścianie, przejścia obsługi na obu końcach.
+  const x0 = -15.4,
+    x1 = -14.1,
+    z0 = -9,
+    z1 = 10;
+  box(k, (x0 + x1) / 2 + 0.1, 0.55, (z0 + z1) / 2, 1.0, 1.1, z1 - z0, 'dc_black_lacquer');
+  box(k, (x0 + x1) / 2, 1.14, (z0 + z1) / 2, x1 - x0, 0.08, z1 - z0 + 0.2, 'res_nero_marble', {
+    walkable: false,
+  });
+  box(k, x1 + 0.02, 0.12, (z0 + z1) / 2, 0.03, 0.04, z1 - z0, 'neon_amber', { walkable: false });
+  box(k, x1 + 0.03, 1.09, (z0 + z1) / 2, 0.02, 0.02, z1 - z0, 'neon_violet', { walkable: false });
+  // Regały z butelkami na ścianie za barem.
+  for (const z of [-6.5, -2.2, 2.1, 6.4]) {
+    k.deco('dc_bottle_shelf', -19.78, 0, z, Q);
+    hit(k, -19.78, 0, z, 0.42, 2.43, 4);
+  }
+  for (const z of [-4.35, 4.25])
+    k.decals.push({
+      texture: 'dc_screen_drinks',
+      textureFolder: 'screens',
+      surface: 'wall',
+      position: vec(-19.96, 4.7, z),
+      yaw: Q,
+      size: { w: 1.7, h: 3.4 },
+      opacity: 1,
+    });
+  k.neon('dc_sign_bar', -19.94, 4.8, 0, 6.4, 3.2, Q, COLOR.blue, 0.06);
+  // Hokery po stronie sali.
+  for (let z = z0 + 0.8; z < z1 - 0.3; z += 1.35) k.deco('dc_bar_stool', -13.45, 0, z);
+  // Światło nad ladą i podświetlenie półek.
+  for (const z of [-6, 0.5, 7])
+    k.light(-14.8, 3.6, z, COLOR.amber, 26, 7, { floorY: 0, groundGlow: true });
+  for (const z of [-4.3, 4.3]) k.light(-19, 2.2, z, COLOR.warm, 12, 5, { groundGlow: false });
+  // Lampy wiszące nad ladą.
+  for (const z of [-7, -3.5, 0, 3.5, 7]) {
+    box(k, -14.75, 5.6, z, 0.02, 6.8, 0.02, 'trim', overhead);
+    box(k, -14.75, 2.15, z, 0.3, 0.18, 0.3, 'light_panel', overhead);
+  }
+}
+
+function vip(k) {
+  // Podest VIP z dywanem, szklana ściana z drzwiami do każdej loży.
+  deck(k, R(13.2, 20, -14, 12), VIP_Y, 'res_plush_carpet', VIP_Y);
+  const glassX = 13.2;
+  const roomH = 3.6;
+  for (const { z0, z1 } of VIP_ROOMS) {
+    const mid = (z0 + z1) / 2;
+    k.ramp(vec(11.2, 0, mid), vec(glassX, VIP_Y, mid), 2, 'res_plush_carpet');
+    for (const [a, b] of [
+      [z0, mid - 1.1],
+      [mid + 1.1, z1],
+    ]) {
+      box(k, glassX, VIP_Y + roomH / 2, (a + b) / 2, 0.12, roomH, b - a, 'glass_clear', {
+        walkable: false,
+      });
+      box(k, glassX - 0.08, VIP_Y + 0.06, (a + b) / 2, 0.02, 0.03, b - a, 'neon_violet', {
+        walkable: false,
+      });
+    }
+    for (const z of [z0, mid - 1.1, mid + 1.1, z1])
+      box(k, glassX, VIP_Y + roomH / 2, z, 0.2, roomH, 0.16, 'dc_black_lacquer', { walkable: false });
+    box(k, glassX, VIP_Y + roomH + 0.1, mid, 0.3, 0.2, z1 - z0, 'dc_black_lacquer', { walkable: false });
+    // Tylna ściana z pikowanym aksamitem.
+    box(k, 19.85, VIP_Y + roomH / 2, mid, 0.3, roomH, z1 - z0, 'dc_velvet_upholstery', { walkable: false });
+    // Strop loży z fioletową linią.
+    box(k, 16.6, VIP_Y + roomH + 0.15, mid, 7, 0.3, z1 - z0, 'dc_black_lacquer', overhead);
+    box(k, 16.6, VIP_Y + roomH - 0.03, mid, 6, 0.04, 0.06, 'neon_violet', overhead);
+    // Kanapa U (otwarta do szyby) i stolik.
+    k.deco('dc_sofa_u', 18.3, VIP_Y, mid, -Q);
+    hit(k, 18.75, VIP_Y, mid, 1.5, 0.96, 3.2);
+    hit(k, 17.6, VIP_Y, mid - 1.25, 1.0, 0.7, 0.7);
+    hit(k, 17.6, VIP_Y, mid + 1.25, 1.0, 0.7, 0.7);
+    k.deco('dc_lounge_table', 16.6, VIP_Y, mid, Q);
+    hit(k, 16.6, VIP_Y, mid, 0.72, 0.43, 1.3);
+    // Liny przy wejściu.
+    for (const s of [-1, 1]) k.deco('dc_velvet_rope', 11.6, 0, mid + s * 1.9, Q);
+  }
+  // Ściany działowe lóż.
+  for (const z of [-14, -5.5, 3.5, 12])
+    box(k, 16.6, VIP_Y + 1.8, z, 6.8, 3.6, 0.3, 'dc_black_lacquer', { walkable: false });
+  // Ściana nad lożami do stropu sali.
+  box(k, glassX, (VIP_Y + 3.9 + HALL_H) / 2, -1, 0.3, HALL_H - VIP_Y - 3.9, 26.4, 'dc_black_lacquer', {
+    walkable: false,
+  });
+  k.neon('dc_sign_vip', glassX - 0.18, 5.6, -1, 4.6, 2.3, -Q, COLOR.amber, 0.04);
+  // Światła lóż: ciepłe w 1 i 3, fioletowe w 2.
+  for (const [{ z0, z1 }, c] of VIP_ROOMS.map((r, i) => [r, i === 1 ? COLOR.violet : COLOR.amber]))
+    k.light(16.8, VIP_Y + 3.2, (z0 + z1) / 2, c, 24, 6, { floorY: VIP_Y, groundGlow: true });
+}
+
+function foyer(k) {
+  // Szatnia (wschód): lada i wieszaki.
+  box(k, 13.6, 0.55, 21.6, 0.9, 1.1, 6, 'dc_black_lacquer');
+  box(k, 13.6, 1.13, 21.6, 1.1, 0.06, 6.2, 'res_nero_marble', { walkable: false });
+  box(k, 13.13, 0.12, 21.6, 0.02, 0.04, 6, 'neon_amber', { walkable: false });
+  for (const z of [19.8, 23.4]) {
+    k.deco('dc_coat_rack', 18.4, 0, z, Q);
+    hit(k, 18.4, 0, z, 0.5, 1.8, 3);
+  }
+  // Kolejka między słupkami z liną, pulpit selekcjonera.
+  for (const s of [-1, 1])
+    for (const z of [19.6, 21.8]) k.deco('dc_velvet_rope', s * 3, 0, z, Q);
+  box(k, -4.4, 0.6, 21.5, 0.7, 1.2, 0.55, 'dc_black_lacquer');
+  box(k, -4.4, 1.22, 21.5, 0.8, 0.04, 0.65, 'trim', { walkable: false });
+  // Ławki wzdłuż zachodniej ściany.
+  for (const z of [19.5, 23.5]) {
+    box(k, -19.2, 0.25, z, 1.2, 0.5, 2.8, 'dc_black_lacquer');
+    box(k, -19.2, 0.53, z, 1.1, 0.06, 2.7, 'dc_velvet_upholstery', { walkable: false });
+  }
+  k.holo('dc_holo_dancer', -19.85, 2.25, 21.5, 1.7, 3.4, Q, COLOR.violet);
+  // Neon PULS nad przejściem na salę, widoczny ze startu.
+  k.neon('dc_sign_club', 0, 2.3, 16.95, 5.6, 2.8, 0, COLOR.warm, 0.03);
+  for (const [x, tex] of [
+    [-8, 'dc_poster_event'],
+    [8, 'dc_poster_rules'],
+  ])
+    k.decals.push({
+      texture: tex,
+      textureFolder: 'posters',
+      surface: 'wall',
+      position: vec(x, 1.8, 25.97),
+      yaw: Math.PI,
+      size: { w: 1.6, h: 1.6 },
+      opacity: 1,
+    });
+  for (const x of [-12, 0, 12]) k.light(x, 3.7, 21.5, COLOR.warm, 34, 10, { floorY: 0 });
+  for (const s of [-1, 1]) {
+    box(k, s * 19.98, 3.3, 21.7, 0.04, 0.05, 8.6, 'neon_violet', { walkable: false });
+    box(k, s * 19.98, 0.12, 21.7, 0.04, 0.04, 8.6, 'neon_amber', { walkable: false });
+    k.light(s * 18.5, 3, 21.5, COLOR.violet, 14, 7, { floorY: 0, groundGlow: false });
+  }
+  for (const x of [-15, -9, 9, 15]) box(k, x, 2.1, 17.42, 0.05, 3.2, 0.04, 'neon_violet', { walkable: false });
+  for (const x of [-8, 8]) box(k, x, LOW_H - 0.04, 21.5, 6, 0.06, 0.22, 'light_panel', overhead);
+  box(k, 0, LOW_H - 0.04, 18.3, 30, 0.05, 0.08, 'neon_violet', overhead);
+}
+
+function backstage(k) {
+  // WC (zachód) z drzwiami od korytarza.
+  const wc = R(-20, -10, -26, -19.5);
+  segmentedWall(k, 'x', wc.maxZ, wc.minX, wc.maxX, 0, LOW_H, 'plaster', [[-16.5, -14.5, 0, 2.6]], 0.3);
+  segmentedWall(k, 'z', wc.maxX, wc.minZ, wc.maxZ, 0, LOW_H, 'plaster', [], 0.3);
+  for (const x of [-18.5, -16.5, -14.5, -12.5]) {
+    box(k, x, 1.1, -24.2, 0.08, 2.2, 3.4, 'container_graphite', { walkable: false });
+  }
+  box(k, -19.4, 0.45, -21.6, 0.8, 0.9, 3.4, 'dc_black_lacquer');
+  k.neon('dc_sign_wc', -15.5, 3.15, -19.32, 2.4, 1.2, 0, COLOR.warm, 0.1);
+  k.light(-15, 3.8, -22.5, COLOR.warm, 20, 7, { floorY: 0, flicker: { pattern: 'buzz', strength: 0.25 } });
+
+  // Magazyn personelu (wschód): skrzynie jako osłony.
+  const store = R(10, 20, -26, -19.5);
+  segmentedWall(k, 'x', store.maxZ, store.minX, store.maxX, 0, LOW_H, 'plaster', [[13, 16, 0, 2.8]], 0.3);
+  segmentedWall(k, 'z', store.minX, store.minZ, store.maxZ, 0, LOW_H, 'plaster', [], 0.3);
+  k.neon('dc_sign_staff', 14.5, 3.25, -19.32, 3.4, 1.0, 0, COLOR.amber, 0.08);
+  for (const [x, z, q] of [
+    [12.2, -24.4, 0],
+    [18.4, -24.6, 1],
+    [17.8, -21.2, 0],
+  ])
+    k.prop('city_crates', x, z, { quarter: q });
+  k.light(15, 3.8, -23, COLOR.amber, 14, 7, { floorY: 0 });
+
+  // Korytarz do wyjścia: niskie osłony i oświetlenie.
+  for (const [x, z] of [
+    [-6, -21.5],
+    [6, -22.5],
+  ]) {
+    box(k, x, 0.6, z, 2.4, 1.2, 0.9, 'container_graphite');
+    box(k, x, 1.22, z, 2.5, 0.04, 1, 'trim', { walkable: false });
+  }
+  for (const x of [-15, -5, 5, 15]) box(k, x, LOW_H - 0.04, -17.8, 2.4, 0.06, 0.2, 'light_panel', overhead);
+  for (const x of [-12, 0, 12]) k.light(x, 3.7, -18, '#dce8ff', 16, 8, { floorY: 0 });
+  k.neon('arrow', 0, 3.75, -25.95, 1.6, 0.8, 0, COLOR.green, 0.05);
+  k.light(0, 3.4, -24.8, COLOR.green, 14, 6, { floorY: 0 });
+}
+
+function eggs(k) {
+  // EE-1: kreski na stoliku w loży VIP 2.
+  const vip2 = (VIP_ROOMS[1].z0 + VIP_ROOMS[1].z1) / 2;
+  k.decal('dc_ee_counter_lines', 16.6, VIP_Y + 0.428, vip2 + 0.2, 0.55, 0.55, 0.3, 'floor', 1);
+  // EE-2: lista VIP na pulpicie selekcjonera.
+  k.decal('dc_ee_vip_list', -4.4, 1.245, 21.5, 0.5, 0.5, 0.2, 'floor', 1);
+  // EE-3: serwetka z numerem szafki 19 na ladzie baru.
+  k.decal('dc_ee_napkin', -14.75, 1.185, 3.3, 0.32, 0.32, 1.1, 'floor', 1);
+  // EE-4: zerwana opaska PULS — STREFA 0 na podłodze loży VIP 1.
+  const vip1 = (VIP_ROOMS[0].z0 + VIP_ROOMS[0].z1) / 2;
+  k.decal('dc_ee_wristband', 15, VIP_Y + 0.005, vip1 - 2.4, 0.4, 0.4, 0.7, 'floor', 1);
+  // Ślady imprezy.
+  for (const [x, z, yaw] of [
+    [-3, -2, 0.4],
+    [5.5, 6.2, 1.9],
+    [-12.4, 7.8, 0.2],
+    [8.8, 13.5, 2.6],
+  ])
+    k.decal('dc_floor_spill', x, 0.075, z, 0.9, 0.9, yaw, 'floor', 0.9);
+  for (const [x, z, yaw] of [
+    [-2, 4, 0],
+    [3, -4.5, 1.2],
+    [6.8, 1.5, 2.1],
+    [-7, -5, 0.7],
+    [0.5, 10.5, 1.4],
+  ])
+    k.decal('dc_floor_confetti', x, 0.072, z, 1.6, 1.6, yaw, 'floor', 0.95);
+}
+
+/** Goście klubu (cywile): tańczą na parkiecie, rozmawiają przy barze i w lożach. */
+function guests(k) {
+  const dancers = [
+    [-6.5, -4.5],
+    [-2.5, -5.2],
+    [2.2, -3.4],
+    [6.6, -4.4],
+    [-7, 3.8],
+    [-1.6, 1.8],
+    [1.9, 4.4],
+    [7.1, 5.2],
+    [-3.8, 7.3],
+    [3.6, 7.8],
+    [-1, -1.2],
+  ];
+  dancers.forEach(([x, z], i) =>
+    k.civilians.push({
+      id: 'clubDancer',
+      position: vec(x, 0.06, z),
+      yaw: Math.atan2(-x, -z + 1) + ((i % 3) - 1) * 0.5,
+    }),
+  );
+  for (const [x, y, z, yaw] of [
+    [-12.9, 0, -5.2, -Q],
+    [-12.9, 0, -3.9, -Q + 0.4],
+    [-12.9, 0, 5.1, -Q],
+    [-12.4, 0, 6.3, Math.PI],
+    [15.4, VIP_Y, -1.8, Q],
+    [15.4, VIP_Y, 9.8, Q - 0.3],
+    [16.4, 0, 22.2, -Q],
+  ])
+    k.civilians.push({ id: 'clubPatron', position: vec(x, y, z), yaw });
+}
+
+export function furnish(k) {
+  danceFloor(k);
+  stage(k);
+  bar(k);
+  vip(k);
+  foyer(k);
+  backstage(k);
+}
+
+export function dress(k) {
+  eggs(k);
+  guests(k);
+}
+
+function view(name, x, y, z, tx, ty, tz, timeS = 12, fov = 75) {
+  const deg = 180 / Math.PI;
+  return {
+    name,
+    x,
+    z,
+    floorY: y,
+    yaw: Math.atan2(x - tx, z - tz) * deg,
+    pitch: Math.atan2(ty - y - 1.65, Math.hypot(tx - x, tz - z)) * deg,
+    timeS,
+    fov,
+  };
+}
+export const shots = [
+  view('wejscie', 0, 0, 23, 0, 2.6, 14, 12, 80),
+  view('parkiet', 0, 0, 15.5, 0, 3, -6, 12, 84),
+  view('scena', 2, 0, 0, 0, 3.5, -15, 12, 78),
+  view('bar', -10.5, 0, 9.5, -16, 2, -2, 12, 74),
+  view('loze-vip', 6, 0, 2, 16, 2.2, -1, 12, 78),
+  view('vip-srodek', 14.2, VIP_Y, -1.2, 18, 1, -1, 12, 72),
+  view('z-gory-sceny', 0, STAGE_Y, -13.8, 0, 1.5, 6, 12, 84),
+  view('zaplecze', 14.5, 0, -14.5, 0, 1.6, -24, 12, 80),
+  view('eg-kreski', 15.2, VIP_Y, -0.9, 16.6, VIP_Y + 0.43, -0.6, 12, 55),
+  view('eg-lista', -3.6, 0, 22.4, -4.4, 1.25, 21.5, 12, 55),
+  view('eg-serwetka', -13.6, 0, 3.6, -14.75, 1.19, 3.3, 12, 55),
+];

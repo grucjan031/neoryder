@@ -1,0 +1,58 @@
+{
+  "id": "clubPatron",
+  "model": "/assets/models/npc_civilian.glb",
+  "clothingVariants": [
+    {
+      "parts": [
+        "civ_skin",
+        "civ_pants",
+        "civ_boots",
+        "top_shirt",
+        "top_jacket"
+      ],
+      "materialColors": {
+        "mat_npc_skin": "#8d6a52",
+        "mat_npc_shirt": "#2a2d33"
+      },
+      "coatColor": "#101114",
+      "pantsColor": "#1b2038",
+      "accent": "#ffae1a"
+    },
+    {
+      "parts": ["civ_skin", "civ_pants", "civ_boots", "top_jacket"],
+      "materialColors": {
+        "mat_npc_skin": "#af886e",
+        "mat_npc_shirt": "#e0d9c8"
+      },
+      "coatColor": "#1c2340",
+      "pantsColor": "#101216",
+      "accent": "#fff1d6"
+    },
+    {
+      "parts": ["civ_skin", "civ_pants", "civ_boots", "top_shirt", "over_vest"],
+      "materialColors": {
+        "mat_npc_skin": "#c49a7c",
+        "mat_npc_shirt": "#221836"
+      },
+      "coatColor": "#2a2d33",
+      "pantsColor": "#14161c",
+      "accent": "#8a5cff"
+    },
+    {
+      "parts": ["civ_skin", "civ_pants", "civ_boots", "top_coat"],
+      "materialColors": {
+        "mat_npc_skin": "#6f5040",
+        "mat_npc_shirt": "#15171c"
+      },
+      "coatColor": "#2e3320",
+      "pantsColor": "#1a1d26",
+      "accent": "#3d7bff"
+    }
+  ],
+  "maxHealth": 40,
+  "fleeSpeedMps": 5,
+  "visionRangeM": 11,
+  "visionAngleDeg": 160,
+  "reactionS": 0.6,
+  "idleClip": "Idle_Talking_Loop"
+}

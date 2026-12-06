@@ -3580,5 +3580,245 @@
     "prompt": "One square opaque edge-to-edge game texture, a little battered chalkboard price board from a stall in the fictional abandoned Polish metro market. Flat orthographic view straight at the charcoal slate face, thin scuffed warm-brown wooden rim and nail marks contained near the corners. Hand-lettered large, very clear Polish chalk text exactly these four lines: ‘CENNIK’, ‘HERBATA 3’, ‘CHLEB 5’, ‘ZUPA 8’. Digits aligned to the right with a visible gap, nothing else written. Small honey-amber hand-drawn chalk divider below the heading and subtle mug and loaf doodles in empty corners only. Warm ivory chalk, a little muted violet and amber chalk, with erased swirls and scratched slate, bold black toon line contour on the frame, graphic novel. No scene behind board, no perspective, no real brand, logo or watermark. No red, teal, cyan, pink or magenta.",
     "set": "hideout",
     "lossless": true
+  },
+  {
+    "id": "dc_dancefloor_tile",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Parkiet klubu PULS: matowe grafitowe szkło 4×4 z fioletową i błękitną poświatą.",
+    "subject": "top-down seamless texture of a futuristic nightclub dance floor, square frosted glass tiles 4x4 grid with thin brushed steel seams, dark graphite glass with faint violet and royal blue light diffusing from below, scuff marks and shoe scratches, flat orthographic, tileable",
+    "prompt": "top-down seamless texture of a futuristic nightclub dance floor, square frosted glass tiles 4x4 grid with thin brushed steel seams, dark graphite glass with faint violet (#8a5cff) and royal blue (#3d7bff) light diffusing from below, subtle scuff marks and shoe scratches, flat orthographic view, strictly tileable edge-to-edge with exact 4x4 equal square grid aligned to image borders. Stylized Neon Noir game texture, even flat orthographic lighting, no perspective, no vignette, no watermark. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta.",
+    "set": "dc"
+  },
+  {
+    "id": "dc_dancefloor_mask",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Maska 4×4 kafelków parkietu do animacji podświetlenia w shaderze.",
+    "subject": "seamless grayscale mask, 4x4 grid of square tiles, each tile pure white with soft rounded corners, black seams between tiles 3% width, flat, no shading",
+    "prompt": "seamless grayscale mask, exact 4x4 grid of 16 equal square tiles aligned edge-to-edge, each tile pure white (#ffffff) with soft rounded corners, pure black (#000000) seams between tiles about 3% width (half seam width at the outer border so it tiles seamlessly), completely flat 2D graphic mask, no shading, no gradients, no noise, no 3D effect, no perspective.",
+    "set": "dc"
+  },
+  {
+    "id": "dc_acoustic_wall",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Ściany akustyczne klubu: granatowe piramidki pianki w tkaninie.",
+    "subject": "seamless texture of nightclub acoustic wall panels, dark navy fabric-wrapped pyramidal foam diamonds, subtle shadows, flat orthographic, tileable",
+    "prompt": "seamless texture of nightclub acoustic wall panels, dark navy (#1a2236 to #2a3344) fabric-wrapped pyramidal foam diamonds in a clean repeating geometric grid, subtle soft shadows defining the pyramid facets, flat orthographic front-on view, strictly tileable edge-to-edge. Stylized Neon Noir game texture, cool dark navy/graphite palette, even flat lighting, no perspective, no vignette, no watermark. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta.",
+    "set": "dc"
+  },
+  {
+    "id": "dc_black_lacquer",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Czarny lakier z mosiężnymi pionowymi intarsjami (VIP, front baru).",
+    "subject": "seamless texture of glossy black lacquered wall panels with thin brass inlay lines in vertical rhythm, faint reflections, luxury nightclub, flat, tileable",
+    "prompt": "seamless texture of glossy black lacquered wall panels with thin brushed brass/amber (#c89b44) inlay lines in clean vertical rhythm, faint cool dark navy reflections and micro surface sheen, luxury cyberpunk nightclub VIP wall, flat orthographic front-on view, strictly tileable edge-to-edge. Stylized Neon Noir game texture, deep charcoal-black lacquer with understated warm brass vertical pinstripes, even flat lighting, no perspective, no vignette, no watermark. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta.",
+    "set": "dc"
+  },
+  {
+    "id": "dc_velvet_upholstery",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Głęboko fioletowy pikowany welur Chesterfield (kanapy VIP).",
+    "subject": "seamless texture of deep violet tufted velvet upholstery, chesterfield button pattern, soft sheen, flat orthographic, tileable",
+    "prompt": "seamless texture of deep indigo-violet (#2a1e47 to #4a3578, leaning cool violet-blue, NOT magenta or pink) tufted velvet upholstery, classic chesterfield diamond button pattern with soft velvet sheen and gentle folds between buttons, flat orthographic front-on view, strictly tileable edge-to-edge. Stylized Neon Noir game texture, cool deep indigo-violet palette, even flat lighting, no perspective, no vignette, no watermark. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta.",
+    "set": "dc"
+  },
+  {
+    "id": "dc_rubber_floor_dark",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Ciemnografitowa guma z wypustkami, plamami i kurzem (korytarze, zaplecze).",
+    "subject": "seamless texture of dark graphite studded rubber flooring with sticky spilled drink stains and dust, nightclub back corridor, flat, tileable",
+    "prompt": "seamless texture of dark graphite (#1f2633 to #323c4e) studded coin-pattern rubber flooring with subtle sticky dried spilled drink stains and fine dust in crevices, worn nightclub back corridor floor, flat orthographic top-down view, strictly tileable edge-to-edge. Stylized Neon Noir game texture, cool charcoal/graphite palette, even flat lighting, no perspective, no vignette, no watermark. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta.",
+    "set": "dc"
+  },
+  {
+    "id": "dc_mirror_tiles",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Mozaika drobnych kwadratowych luster na ciemnej fudze (kolumny, sufit).",
+    "subject": "seamless texture of small square mirror mosaic tiles on dark grout, like a disco ball surface flattened, cool reflections of amber and blue points, flat, tileable",
+    "prompt": "seamless texture of strictly uniform small square mirror mosaic tiles (all tiles identical square size in a perfectly straight regular grid, e.g. 16x16 equal squares) on thin dark charcoal grout, like a disco ball surface flattened, dark cool graphite/navy mirror squares catching subtle reflections of amber (#ffae1a) and royal blue (#3d7bff) light points, flat orthographic view, strictly tileable edge-to-edge. Stylized Neon Noir game texture, cool dark mirror mosaic with understated amber and royal blue glints, even flat lighting, no perspective, no vignette, no watermark. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta.",
+    "set": "dc"
+  },
+  {
+    "id": "dc_sign_vip",
+    "category": "signs",
+    "width": 512,
+    "height": 256,
+    "description": "Bursztynowy neon VIP z ramą art-deco.",
+    "subject": "amber neon sign 'VIP' with an art-deco frame, black background",
+    "prompt": "glowing amber (#ffae1a) neon sign reading exactly 'VIP' framed by an elegant geometric art-deco neon tube border/frame, on a PURE SOLID BLACK (#000000) background. Flat front-on 2D orthographic game texture, at least 15% pure black margin on all four sides, pure black corners. No wall, no bricks, no cords, no perspective, no extra text. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta.",
+    "set": "dc"
+  },
+  {
+    "id": "dc_sign_bar",
+    "category": "signs",
+    "width": 512,
+    "height": 256,
+    "description": "Błękitny neon BAR ORBITA z ikoną planety z pierścieniem.",
+    "subject": "royal blue neon sign 'BAR ORBITA' with a small planet ring icon, black background",
+    "prompt": "glowing royal blue (#3d7bff, deep electric royal blue, NOT cyan or turquoise) neon sign reading exactly 'BAR ORBITA' with a small sleek stylized planet-with-ring neon tube icon beside the text, on a PURE SOLID BLACK (#000000) background. Flat front-on 2D orthographic game texture, at least 15% pure black margin on all four sides, pure black corners. No wall, no bricks, no cords, no perspective, no extra text. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta.",
+    "set": "dc"
+  },
+  {
+    "id": "dc_sign_club",
+    "category": "signs",
+    "width": 512,
+    "height": 256,
+    "description": "Neon klubu PULS w fiolecie i ciepłej bieli z falą dźwiękową.",
+    "subject": "glowing neon sign 'PULS' in violet and warm white tube letters, futuristic nightclub logo with a sound wave line, black background",
+    "prompt": "glowing neon sign reading exactly 'PULS' in violet (#8a5cff, leaning cool blue-violet, NOT magenta/pink) and warm white (#fff1d6) glass neon tube letters, futuristic cyberpunk nightclub logo with a clean glowing horizontal sound wave line running underneath or through the emblem, on a PURE SOLID BLACK (#000000) background. Flat front-on 2D orthographic game texture, at least 15% pure black margin on all four sides, pure black corners. No wall, no bricks, no cords, no perspective, no extra text. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta.",
+    "set": "dc"
+  },
+  {
+    "id": "dc_sign_wc",
+    "category": "signs",
+    "width": 512,
+    "height": 256,
+    "description": "Ciepłobiały neon WC z zieloną strzałką.",
+    "subject": "warm white neon sign 'WC' with green arrow, black background",
+    "prompt": "glowing warm white (#fff1d6) neon sign reading exactly 'WC' paired with a crisp glowing neon green (#6dff4a) arrow pointing right beside it, on a PURE SOLID BLACK (#000000) background. Flat front-on 2D orthographic game texture, at least 15% pure black margin on all four sides, pure black corners. No wall, no bricks, no cords, no perspective, no extra text. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta.",
+    "set": "dc"
+  },
+  {
+    "id": "dc_sign_staff",
+    "category": "signs",
+    "width": 512,
+    "height": 256,
+    "description": "Bursztynowy podświetlany napis szablonowy TYLKO PERSONEL.",
+    "subject": "amber stencil-style illuminated sign 'TYLKO PERSONEL', black background",
+    "prompt": "glowing amber (#ffae1a) illuminated industrial stencil-style sign reading exactly 'TYLKO PERSONEL', clean crisp uppercase stencil typography with thin amber underline or hairline frame, on a PURE SOLID BLACK (#000000) background. Flat front-on 2D orthographic game texture, at least 15% pure black margin on all four sides, pure black corners. No wall, no metal plate, no screws, no perspective, no extra text. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta.",
+    "set": "dc"
+  },
+  {
+    "id": "dc_holo_dancer",
+    "category": "holo",
+    "width": 512,
+    "height": 1024,
+    "description": "Hologram sylwetki tancerki z fioletowo-błękitnych linii skanowania i cząsteczek.",
+    "subject": "holographic projection of a stylized dancing woman silhouette made of violet and blue scanlines and light particles, translucent with gaps, black background",
+    "prompt": "holographic projection of a stylized futuristic dancing woman silhouette made of horizontal violet (#8a5cff, cool blue-violet) and royal blue (#3d7bff) glowing scanlines and floating light particles, translucent holographic effect with dark gaps between scanlines, centered vertically on a PURE SOLID BLACK (#000000) background. Flat front-on 2D orthographic additive game texture, at least 12% pure black margin on all sides and 100% pure black corners. No projector base, no floor, no text, no watermark. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta.",
+    "set": "dc"
+  },
+  {
+    "id": "dc_holo_dj",
+    "category": "holo",
+    "width": 1024,
+    "height": 512,
+    "description": "Szeroki hologram widma equalizera i zarysu konsoli DJ.",
+    "subject": "holographic wide banner of an equalizer spectrum and a DJ deck outline, amber and green glowing lines, black background",
+    "prompt": "holographic wide 2:1 banner of an audio equalizer spectrum bars and a clean futuristic wireframe DJ turntable deck outline, glowing amber (#ffae1a) and neon green (#6dff4a) holographic scanlines and crisp vector-like light lines, translucent with dark gaps, on a PURE SOLID BLACK (#000000) background. Flat front-on 2D orthographic additive game texture, at least 12% pure black margin on all sides and 100% pure black corners. No room, no hardware bezel, no watermark. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta.",
+    "set": "dc"
+  },
+  {
+    "id": "dc_screen_dj",
+    "category": "screens",
+    "width": 1024,
+    "height": 512,
+    "description": "Ekran oprogramowania DJ: dwa decki z falami, BPM 128, crossfader, tracklista.",
+    "subject": "DJ booth software screen, two waveform decks, BPM 128, crossfader, tracklist with fictional track names, violet and amber UI, black background",
+    "prompt": "wide 2:1 futuristic cyberpunk DJ booth software UI screen, showing two horizontal audio waveform decks (Deck A & Deck B), prominent readout 'BPM 128', sleek crossfader slider, and a small tracklist with fictional cyberpunk track names (e.g. 'PULS 01 - SZRON', 'NOCNY SEKTOR', 'ORBITA 128'), crisp violet (#8a5cff), amber (#ffae1a) and warm white (#fff1d6) glowing vector UI on a PURE SOLID BLACK (#000000) background. Flat front-on 2D orthographic game texture, at least 10% pure black margin on all four sides and pure black corners. No monitor bezel, no perspective, no real brands. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta.",
+    "set": "dc"
+  },
+  {
+    "id": "dc_screen_drinks",
+    "category": "screens",
+    "width": 512,
+    "height": 1024,
+    "description": "Pionowe cyfrowe menu baru z fikcyjnymi koktajlami i cenami w KR.",
+    "subject": "vertical digital bar menu board in Polish, fictional cyberpunk cocktails with prices in KR (e.g. 'Neonowy Szron 45 KR', 'Rezonator 60 KR'), warm white and amber text, black background",
+    "prompt": "vertical 1:2 digital cyberpunk nightclub bar menu board in Polish, crisp legible uppercase typography in warm white (#fff1d6) and glowing amber (#ffae1a) with thin geometric amber dividers, on a PURE SOLID BLACK (#000000) background. Exact Polish header 'BAR ORBITA — MENU' and fictional cyberpunk cocktails with prices in KR: 'NEONOWY SZRON   45 KR', 'REZONATOR   60 KR', 'NOCNY PULS   50 KR', 'ZŁOTY OBWÓD   55 KR', 'CHŁÓD SEKTORA   40 KR', 'ORBITALNY TONIK   35 KR'. Flat front-on 2D orthographic game texture, at least 10% pure black margin on all sides and pure black corners. No monitor bezel, no perspective, no real brands. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta.",
+    "set": "dc"
+  },
+  {
+    "id": "dc_poster_event",
+    "category": "posters",
+    "width": 512,
+    "height": 512,
+    "description": "Plakat imprezy klubowej NOC PULSU — DJ SZRON — piątek 23:00.",
+    "subject": "nightclub event poster 'NOC PULSU — DJ SZRON — piątek 23:00', bold futuristic typography, violet and amber, dark background, slightly worn",
+    "prompt": "square 1:1 opaque full-bleed cyberpunk nightclub event poster, flat front-on orthographic game texture. Exact Polish text cleanly legible: 'NOC PULSU', 'DJ SZRON', 'PIĄTEK 23:00'. Bold futuristic graphic typography, geometric soundwave and equalizer art in cool blue-violet (#8a5cff), glowing amber (#ffae1a) and warm white (#fff1d6) on a deep dark navy-charcoal (#0d1220) background, subtle paper wear, light creases and scuffs near edges. No wall, no frame, no perspective, no real brands, no watermark. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta.",
+    "set": "dc"
+  },
+  {
+    "id": "dc_poster_rules",
+    "category": "posters",
+    "width": 512,
+    "height": 512,
+    "description": "Regulamin klubu PULS: zakaz broni, zgłoszenie implantów, ochrona Kurogane.",
+    "subject": "club house rules poster in Polish: 'Bez broni na parkiecie', 'Implanty bojowe zgłoś w szatni', 'Ochrona Kurogane ma zawsze rację', clean corporate layout, dark navy with amber",
+    "prompt": "square 1:1 opaque full-bleed corporate nightclub house rules poster in Polish, flat front-on orthographic game texture. Clean authoritative corporate layout on deep dark navy (#121a2b) with crisp amber (#ffae1a) border lines, small numbered badges, and warm white (#fff1d6) bold legible sans-serif Polish text reading exactly: header 'REGULAMIN KLUBU PULS', and three clear rules: '1. BEZ BRONI NA PARKIECIE', '2. IMPLANTY BOJOWE ZGŁOŚ W SZATNI', '3. OCHRONA KUROGANE MA ZAWSZE RACJĘ'. Subtle matte print grain, no wall, no perspective, no watermark. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta.",
+    "set": "dc"
+  },
+  {
+    "id": "dc_ee_counter_lines",
+    "category": "decals",
+    "width": 512,
+    "height": 512,
+    "description": "Easter egg VIP: trzy kreski białego proszku obok czarnej karty z bursztynowym logo.",
+    "subject": "top-down view of a few neat lines of white powder on a dark surface, next to a black credit card with an amber stylized logo, isolated on pure green #00ff00 background, no surface visible",
+    "prompt": "top-down flat orthographic game decal showing three neat thin parallel lines of fine white crystalline powder next to a sleek matte black metallic VIP access/credit card with a small minimalist amber (#ffae1a) geometric logo emblem, completely isolated and centered on a FLAT SOLID PURE CHROMA GREEN (#00ff00) background with generous empty #00ff00 margin around all edges and all four corners pure #00ff00. No table, no countertop, no surface, no drop shadow onto the green, no text, no real brands. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta.",
+    "set": "dc"
+  },
+  {
+    "id": "dc_ee_vip_list",
+    "category": "decals",
+    "width": 512,
+    "height": 512,
+    "description": "Easter egg: lista gości LISTA VIP z zakreślonym płk. K. Vane i skreślonym Bajtem.",
+    "subject": "clipboard paper guest list 'LISTA VIP' in Polish with handwritten fictional names, one name 'płk. K. Vane' circled and another 'Bajt' crossed out with note 'wpuścić tylnymi drzwiami', isolated on pure green #00ff00 background",
+    "prompt": "top-down flat orthographic game decal of a dark metal clipboard holding a slightly worn cream-white paper guest list titled 'LISTA VIP' in bold Polish text, with neat handwritten fictional names in dark ink: 'M. KOWALSKI', 'płk. K. Vane' (circled in bold amber/gold highlighter ink, NOT red), 'S. NOWAK', 'Bajt' (crossed out in dark ink with handwritten Polish margin note 'wpuścić tylnymi drzwiami'), 'E. KROK'. Completely isolated and centered on a FLAT SOLID PURE CHROMA GREEN (#00ff00) background with generous empty #00ff00 margin on all sides and all four corners pure #00ff00. No table, no drop shadow, no watermark. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta.",
+    "set": "dc"
+  },
+  {
+    "id": "dc_ee_napkin",
+    "category": "decals",
+    "width": 512,
+    "height": 512,
+    "description": "Easter egg: pomięta serwetka z notatką 'szafka 19 — nie otwieraj' i śladem po szklance.",
+    "subject": "crumpled bar napkin with handwritten note in Polish 'szafka 19 — nie otwieraj', drink ring stain, isolated on pure green #00ff00 background",
+    "prompt": "top-down flat orthographic game decal of a single crumpled square off-white/cream paper cocktail bar napkin with a faint amber-brown circular drink glass ring stain and dark ink handwritten Polish note clearly legible reading 'szafka 19 — nie otwieraj'. Completely isolated and centered on a FLAT SOLID PURE CHROMA GREEN (#00ff00) background with generous empty #00ff00 margin around all edges and all four corners pure #00ff00. No table, no bar surface, no cast shadow onto the green, no watermark. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta.",
+    "set": "dc"
+  },
+  {
+    "id": "dc_ee_wristband",
+    "category": "decals",
+    "width": 512,
+    "height": 512,
+    "description": "Easter egg: zerwana papierowa opaska VIP 'PULS — STREFA 0' z kodem kreskowym.",
+    "subject": "torn nightclub VIP paper wristband with barcode and print 'PULS — STREFA 0', isolated on pure green #00ff00 background",
+    "prompt": "top-down flat orthographic game decal of a single torn, slightly crinkled cyberpunk nightclub VIP paper wristband laid diagonally, deep navy-violet (#2a2154) and amber (#ffae1a) band featuring a crisp black-and-white barcode and bold clean printed Polish text 'PULS — STREFA 0', jagged torn paper end. Completely isolated and centered on a FLAT SOLID PURE CHROMA GREEN (#00ff00) background with generous empty #00ff00 margin on all sides and all four corners pure #00ff00. No floor, no cast shadow, no watermark. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta.",
+    "set": "dc"
+  },
+  {
+    "id": "dc_floor_spill",
+    "category": "decals",
+    "width": 512,
+    "height": 512,
+    "description": "Rozlany koktajl z odłamkiem szkła i plasterkiem cytryny.",
+    "subject": "top-down sticky spilled cocktail stain with broken glass shard and a lemon slice, isolated on pure green #00ff00 background",
+    "prompt": "top-down flat orthographic game decal of a glossy sticky spilled golden-amber cocktail puddle stain with a small translucent broken glass shard and a fresh yellow lemon slice lying in the splash, completely isolated and centered on a FLAT SOLID PURE CHROMA GREEN (#00ff00) background with generous empty #00ff00 margin on all sides and all four corners pure #00ff00. No floor, no cast shadow, no text. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta.",
+    "set": "dc"
+  },
+  {
+    "id": "dc_floor_confetti",
+    "category": "decals",
+    "width": 512,
+    "height": 512,
+    "description": "Rozsypane metaliczne konfetti i patyczki glow-stick w bursztynie, fiolecie i zieleni.",
+    "subject": "top-down scattered metallic confetti and glow-stick pieces in amber, violet, green, isolated on pure green #00ff00 background",
+    "prompt": "top-down flat orthographic game decal of a loose circular cluster of small scattered metallic foil confetti squares and a few short thin glowing nightclub glow-stick tubes in amber (#ffae1a), cool blue-violet (#8a5cff), and pale lime-yellow-green (#a8ff4a) with subtle dark outlines so each piece stands out clearly, completely isolated and centered on a FLAT SOLID PURE CHROMA GREEN (#00ff00) background with at least 12% empty #00ff00 margin on all sides and all four corners pure #00ff00. No floor, no cast shadow, no text. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta.",
+    "set": "dc"
   }
 ]

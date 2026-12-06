@@ -21,8 +21,11 @@ export const civilianSchema = z.object({
   visionRangeM: positive,
   visionAngleDeg: positive.max(360),
   reactionS: z.number().finite().nonnegative(),
+  idleClip: z
+    .enum(['Idle_Loop', 'Idle_Talking_Loop', 'Dance_Loop'])
+    .default('Idle_Loop'),
 });
-export type CivilianDefinition = z.infer<typeof civilianSchema>;
+export type CivilianDefinition = z.output<typeof civilianSchema>;
 const modules = import.meta.glob('../data/civilians/*.json', {
   eager: true,
   import: 'default',

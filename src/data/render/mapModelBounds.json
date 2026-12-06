@@ -445,5 +445,16 @@
   "pr_safety_net": {"min":[-0.975,-0.045,-1.56],"max":[0.975,0.045,1.56],"materials":["mat_metal","mat_rubber"]},
   "pr_stair_flight": {"min":[-1.5,-0.03,-10],"max":[1.5,4.732,0],"materials":["mat_metal","mat_neon_amber"]},
   "pr_sanitary_unit": {"min":[-0.36,0,-0.29],"max":[0.36,1.2725,0.59],"materials":["mat_metal","mat_rubber","mat_trim"]},
-  "pr_tipped_stool": {"min":[-0.26,-0.0031,-0.0841],"max":[0.76,0.5031,0.559],"materials":["mat_fabric","mat_plaster","mat_rubber","mat_trim"]}
+  "pr_tipped_stool": {"min":[-0.26,-0.0031,-0.0841],"max":[0.76,0.5031,0.559],"materials":["mat_fabric","mat_plaster","mat_rubber","mat_trim"]},
+  "dc_mirror_ball": {"min":[-0.742,-2.67,-0.742],"max":[0.742,0,0.742],"materials":["mat_dc_mirror_tiles","mat_metal","mat_trim"]},
+  "dc_bar_stool": {"min":[-0.2167,0,-0.22],"max":[0.2167,0.805,0.22],"materials":["mat_dc_velvet_upholstery","mat_neon_violet","mat_trim"]},
+  "dc_sofa_u": {"min":[-1.6,0,-1.21],"max":[1.6,0.96,1.2],"materials":["mat_dc_velvet_upholstery","mat_lacquer","mat_neon_violet","mat_trim"]},
+  "dc_lounge_table": {"min":[-0.65,0.02,-0.366],"max":[0.65,0.425,0.366],"materials":["mat_lacquer","mat_neon_amber"]},
+  "dc_cocktail_table": {"min":[-0.432,0,-0.432],"max":[0.432,1.1,0.432],"materials":["mat_lacquer","mat_metal","mat_neon_amber","mat_trim"]},
+  "dc_speaker": {"min":[-0.55,0,-0.45],"max":[0.55,2.4,0.495],"materials":["mat_fabric","mat_metal","mat_neon_blue","mat_rubber","mat_trim"]},
+  "dc_dj_console": {"min":[-1.3,0,-0.4558],"max":[1.3,1.5942,0.46],"materials":["mat_lacquer","mat_light_panel","mat_metal","mat_neon_amber","mat_neon_blue","mat_neon_violet","mat_rubber"]},
+  "dc_bottle_shelf": {"min":[-2,0,-0.2],"max":[2,2.43,0.21],"materials":["mat_lacquer","mat_neon_amber","mat_neon_amber","mat_neon_green","mat_neon_violet","mat_neon_violet","mat_trim"]},
+  "dc_velvet_rope": {"min":[-1.06,0,-0.16],"max":[1.06,1.01,0.16],"materials":["mat_dc_velvet_upholstery","mat_trim"]},
+  "dc_coat_rack": {"min":[-1.5,0,-0.24],"max":[1.5,1.8,0.24],"materials":["mat_dc_velvet_upholstery","mat_fabric","mat_plastic","mat_trim"]},
+  "dc_moving_head": {"min":[-0.16,-0.5947,-0.14],"max":[0.16,0,0.2448],"materials":["mat_light_panel","mat_metal","mat_rubber"]}
 }

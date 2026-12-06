@@ -1,0 +1,70 @@
+{
+  "id": "club",
+  "title": "Klub PULS — nocna dyskoteka",
+  "precipitation": {
+    "kind": "rain",
+    "density": 0,
+    "speed": 1,
+    "color": "#658cac",
+    "opacity": 0,
+    "exposureS": 0.025,
+    "widthM": 0.013
+  },
+  "wind": {
+    "direction": {
+      "x": 1,
+      "z": 0
+    },
+    "strength": 0,
+    "gustStrength": 0,
+    "gustPeriodS": 7
+  },
+  "fog": {
+    "color": "#140f2a",
+    "density": 0.012,
+    "heightM": 9,
+    "strength": 0.35,
+    "nearM": 18,
+    "farM": 70
+  },
+  "surface": {
+    "gloss": 0,
+    "reflections": 0.5,
+    "puddles": 0
+  },
+  "lighting": {
+    "hemiIntensity": 1.6,
+    "keyIntensity": 0.7,
+    "panoramaEnabled": false
+  },
+  "sky": {
+    "horizonColor": "#140f2a"
+  },
+  "lightning": {
+    "enabled": false,
+    "minIntervalS": 25,
+    "maxIntervalS": 55,
+    "brightness": 0,
+    "color": "#fff1d6",
+    "decayS": 0.18
+  },
+  "dust": {
+    "density": 0.35,
+    "sizeM": 0.05,
+    "opacity": 0.18,
+    "color": "#b9a8e0",
+    "lifeS": 12
+  },
+  "ambience": [
+    {
+      "kind": "crowd",
+      "gain": 0.08,
+      "radiusM": 40
+    },
+    {
+      "kind": "generator",
+      "gain": 0.06,
+      "radiusM": 60
+    }
+  ]
+}
