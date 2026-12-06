@@ -32,7 +32,7 @@ const joints = bones.map((name) => {
 const mixer = new AnimationMixer(scene);
 const point = new Vector3();
 const clips = {};
-for (const name of ['Idle_Loop', 'Jog_Fwd_Loop', 'Crouch_Idle_Loop']) {
+for (const name of ['Idle_Loop', 'Idle_Talking_Loop', 'Dance_Loop', 'Jog_Fwd_Loop', 'Crouch_Idle_Loop']) {
   const clip = animations.find((a) => a.name === name);
   const count = Math.round(clip.duration * 30); // źródłowy klatkaż GLB
   const action = mixer.clipAction(clip).play();

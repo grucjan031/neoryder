@@ -104,7 +104,15 @@ export class CivilianView {
     this.body.add(instance);
     this.mixer = new AnimationMixer(instance);
     for (const clip of clips)
-      if (['Idle_Loop', 'Jog_Fwd_Loop', 'Crouch_Idle_Loop'].includes(clip.name))
+      if (
+        [
+          'Idle_Loop',
+          'Idle_Talking_Loop',
+          'Dance_Loop',
+          'Jog_Fwd_Loop',
+          'Crouch_Idle_Loop',
+        ].includes(clip.name)
+      )
         this.actions.set(clip.name, this.mixer.clipAction(clip));
   }
 

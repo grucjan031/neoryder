@@ -1,0 +1,55 @@
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { createRunRoom } from './_runKit.mjs';
+import { shell, furnish, dress } from './_run15Club.mjs';
+import { R, vec } from './_runKit.mjs';
+export { shots } from './_run15Club.mjs';
+
+export default function generate() {
+  const k = createRunRoom({
+    id: 'run15',
+    name: 'Klub PULS — nocna dyskoteka',
+    weather: 'club',
+    bounds: R(-20, 20, -26, 26),
+    startX: 0,
+    exitX: 0,
+  });
+  shell(k);
+  furnish(k);
+  dress(k);
+  for (const [x, z] of [
+    [-15.5, -21],
+    [15, -21.5],
+    [0, -23.5],
+    [-16.5, -13],
+    [16.5, -15],
+    [-17.5, 13.5],
+    [10, -9],
+  ])
+    k.arena.floorSpawn(vec(x, 0, z));
+  k.finish({
+    zones: [
+      ['Foyer', R(-20, 20, 17, 26), 'interior'],
+      ['Sala', R(-20, 20, -16, 17), 'open'],
+      ['Zaplecze', R(-20, 20, -26, -16), 'interior'],
+    ],
+    points: [
+      ['A', 0, 0, 1],
+      ['B', -12, 0, 0],
+      ['C', 16, 0.45, -1],
+    ],
+    maxAlive: 8,
+    minSpawnDistance: 10,
+    spawnRing: { minM: 10, maxM: 45 },
+  });
+  k.arena.arenaMeta({
+    batchCellM: 20,
+    navigationCellM: 0.5,
+    navigationClearanceM: 0.4,
+    navigationHeadroomM: 2.2,
+  });
+  return k.arena;
+}
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
+  generate().write(
+    fileURLToPath(new URL('../../../src/data/rooms/run15.json', import.meta.url)),
+  );

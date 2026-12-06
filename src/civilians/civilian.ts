@@ -34,7 +34,7 @@ export interface CivilianEnvironment {
 export class Civilian {
   readonly current: CivilianSnapshot;
   previous: CivilianSnapshot;
-  readonly motion: Motion = { clip: 'Idle_Loop', time: 0 };
+  readonly motion: Motion;
   velocity: Vec3 = { x: 0, y: 0, z: 0 };
   lastDt = 0;
   ragdoll?: RagdollPose;
@@ -50,6 +50,11 @@ export class Civilian {
     private readonly params: Tuning['civilians'],
     private readonly env: CivilianEnvironment,
   ) {
+    // Deterministyczne przesunięcie fazy, by goście nie poruszali się synchronicznie.
+    this.motion = {
+      clip: definition.idleClip,
+      time: ((Math.imul(id, 2654435761) >>> 0) / 2 ** 32) * 7,
+    };
     this.current = {
       id,
       definition: definition.id,
@@ -108,7 +113,7 @@ export class Civilian {
         ? 'Crouch_Idle_Loop'
         : s.state === 'fleeing'
           ? 'Jog_Fwd_Loop'
-          : 'Idle_Loop',
+          : this.definition.idleClip,
       dt,
       this.params.animFadeS,
     );

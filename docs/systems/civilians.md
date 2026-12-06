@@ -35,6 +35,14 @@ pozostaje w stanie ucieczki i ponawia wybór; nie przenika przez ścianę.
 nawigacji oraz kontrolera postaci Rapiera z kolizją świata. Stan do odczytu
 jest serializowalny; nie zawiera Three.js ani DOM. Nie zmienia formatu zapisu runu.
 
+Opcjonalne pole `idleClip` (`Idle_Loop` | `Idle_Talking_Loop` | `Dance_Loop`)
+wybiera klip bezczynności; panika, kucanie i ragdoll działają bez zmian. Faza
+klipu startuje z deterministycznym przesunięciem z id encji, więc goście nie
+poruszają się synchronicznie. Goście klubu „PULS” (run15): `clubDancer` (taniec)
+i `clubPatron` (rozmowa przy barze), stroje w ciemnych tkaninach z akcentami
+z palety ADR 0006, zdrowie i prędkość jak naukowiec, ale `visionRangeM` 11
+i `reactionS` 0,6 (głośna muzyka). Klipy bezczynności są wypiekane w `poses.json`.
+
 ## Obrażenia i widok
 
 Każdy cywil ma neutralną encję, `Stats`, `Health` oraz hurtbox. Grupa kolizji
@@ -47,7 +55,7 @@ emituje `civilianKilled { id, by }`; panika emituje `civilianPanicked { id }`.
 Widok współdzieli cache modeli, klipy i wybór części stroju z postaciami hubu
 (`render/npcAssets.ts`, kompatybilne eksporty w `scenes/hubNpcs.ts`). Fartuch
 `top_coat` ma sterylną biel/szarość, spodnie są ciemne; akcenty zgodne z ADR 0006.
-Bezczynność: `Idle_Loop`, bieg: `Jog_Fwd_Loop`, schowanie: `Crouch_Idle_Loop`.
+Bezczynność: `idleClip` definicji (domyślnie `Idle_Loop`), bieg: `Jog_Fwd_Loop`, schowanie: `Crouch_Idle_Loop`.
 W chwili śmierci dziesięć ciał Rapiera przejmuje ruch tułowia z miednicą,
 głowy i po dwóch segmentów każdej kończyny. Pozycje początkowe odpowiadają fazie
 klipu oraz przejścia między animacjami. Próbki przegubów z oryginalnego GLB

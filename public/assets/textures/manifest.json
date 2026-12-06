@@ -3678,5 +3678,245 @@
     "dominantColor": "#292421",
     "description": "S1, stragan spożywczy. Kredowy cennik herbaty, chleba i zupy.",
     "bytes": 100902
+  },
+  {
+    "id": "dc_dancefloor_tile",
+    "category": "surfaces",
+    "path": "surfaces/dc_dancefloor_tile.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#383758",
+    "description": "Parkiet klubu PULS: matowe grafitowe szkło 4×4 z fioletową i błękitną poświatą.",
+    "bytes": 33900
+  },
+  {
+    "id": "dc_dancefloor_mask",
+    "category": "surfaces",
+    "path": "surfaces/dc_dancefloor_mask.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#ffffff",
+    "description": "Maska 4×4 kafelków parkietu do animacji podświetlenia w shaderze.",
+    "bytes": 137626
+  },
+  {
+    "id": "dc_acoustic_wall",
+    "category": "surfaces",
+    "path": "surfaces/dc_acoustic_wall.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#141c28",
+    "description": "Ściany akustyczne klubu: granatowe piramidki pianki w tkaninie.",
+    "bytes": 55542
+  },
+  {
+    "id": "dc_black_lacquer",
+    "category": "surfaces",
+    "path": "surfaces/dc_black_lacquer.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#333c47",
+    "description": "Czarny lakier z mosiężnymi pionowymi intarsjami (VIP, front baru).",
+    "bytes": 26588
+  },
+  {
+    "id": "dc_velvet_upholstery",
+    "category": "surfaces",
+    "path": "surfaces/dc_velvet_upholstery.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#191539",
+    "description": "Głęboko fioletowy pikowany welur Chesterfield (kanapy VIP).",
+    "bytes": 181226
+  },
+  {
+    "id": "dc_rubber_floor_dark",
+    "category": "surfaces",
+    "path": "surfaces/dc_rubber_floor_dark.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#333a3d",
+    "description": "Ciemnografitowa guma z wypustkami, plamami i kurzem (korytarze, zaplecze).",
+    "bytes": 109414
+  },
+  {
+    "id": "dc_mirror_tiles",
+    "category": "surfaces",
+    "path": "surfaces/dc_mirror_tiles.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#131b26",
+    "description": "Mozaika drobnych kwadratowych luster na ciemnej fudze (kolumny, sufit).",
+    "bytes": 59836
+  },
+  {
+    "id": "dc_sign_vip",
+    "category": "signs",
+    "path": "signs/dc_sign_vip.webp",
+    "width": 512,
+    "height": 256,
+    "dominantColor": "#271501",
+    "description": "Bursztynowy neon VIP z ramą art-deco.",
+    "bytes": 10394
+  },
+  {
+    "id": "dc_sign_bar",
+    "category": "signs",
+    "path": "signs/dc_sign_bar.webp",
+    "width": 512,
+    "height": 256,
+    "dominantColor": "#010526",
+    "description": "Błękitny neon BAR ORBITA z ikoną planety z pierścieniem.",
+    "bytes": 7502
+  },
+  {
+    "id": "dc_sign_club",
+    "category": "signs",
+    "path": "signs/dc_sign_club.webp",
+    "width": 512,
+    "height": 256,
+    "dominantColor": "#fffcf6",
+    "description": "Neon klubu PULS w fiolecie i ciepłej bieli z falą dźwiękową.",
+    "bytes": 7860
+  },
+  {
+    "id": "dc_sign_wc",
+    "category": "signs",
+    "path": "signs/dc_sign_wc.webp",
+    "width": 512,
+    "height": 256,
+    "dominantColor": "#fff4db",
+    "description": "Ciepłobiały neon WC z zieloną strzałką.",
+    "bytes": 8728
+  },
+  {
+    "id": "dc_sign_staff",
+    "category": "signs",
+    "path": "signs/dc_sign_staff.webp",
+    "width": 512,
+    "height": 256,
+    "dominantColor": "#fab112",
+    "description": "Bursztynowy podświetlany napis szablonowy TYLKO PERSONEL.",
+    "bytes": 6724
+  },
+  {
+    "id": "dc_holo_dancer",
+    "category": "holo",
+    "path": "holo/dc_holo_dancer.webp",
+    "width": 512,
+    "height": 1024,
+    "dominantColor": "#060026",
+    "description": "Hologram sylwetki tancerki z fioletowo-błękitnych linii skanowania i cząsteczek.",
+    "bytes": 51698
+  },
+  {
+    "id": "dc_holo_dj",
+    "category": "holo",
+    "path": "holo/dc_holo_dj.webp",
+    "width": 1024,
+    "height": 512,
+    "dominantColor": "#261900",
+    "description": "Szeroki hologram widma equalizera i zarysu konsoli DJ.",
+    "bytes": 75624
+  },
+  {
+    "id": "dc_screen_dj",
+    "category": "screens",
+    "path": "screens/dc_screen_dj.webp",
+    "width": 1024,
+    "height": 512,
+    "dominantColor": "#372161",
+    "description": "Ekran oprogramowania DJ: dwa decki z falami, BPM 128, crossfader, tracklista.",
+    "bytes": 63444
+  },
+  {
+    "id": "dc_screen_drinks",
+    "category": "screens",
+    "path": "screens/dc_screen_drinks.webp",
+    "width": 512,
+    "height": 1024,
+    "dominantColor": "#fcfbf9",
+    "description": "Pionowe cyfrowe menu baru z fikcyjnymi koktajlami i cenami w KR.",
+    "bytes": 33542
+  },
+  {
+    "id": "dc_poster_event",
+    "category": "posters",
+    "path": "posters/dc_poster_event.webp",
+    "width": 512,
+    "height": 512,
+    "dominantColor": "#030522",
+    "description": "Plakat imprezy klubowej NOC PULSU — DJ SZRON — piątek 23:00.",
+    "bytes": 44020
+  },
+  {
+    "id": "dc_poster_rules",
+    "category": "posters",
+    "path": "posters/dc_poster_rules.webp",
+    "width": 512,
+    "height": 512,
+    "dominantColor": "#181733",
+    "description": "Regulamin klubu PULS: zakaz broni, zgłoszenie implantów, ochrona Kurogane.",
+    "bytes": 17864
+  },
+  {
+    "id": "dc_ee_counter_lines",
+    "category": "decals",
+    "path": "decals/dc_ee_counter_lines.webp",
+    "width": 512,
+    "height": 512,
+    "dominantColor": "#f6f6f6",
+    "description": "Easter egg VIP: trzy kreski białego proszku obok czarnej karty z bursztynowym logo.",
+    "bytes": 34288
+  },
+  {
+    "id": "dc_ee_vip_list",
+    "category": "decals",
+    "path": "decals/dc_ee_vip_list.webp",
+    "width": 512,
+    "height": 512,
+    "dominantColor": "#ece5d5",
+    "description": "Easter egg: lista gości LISTA VIP z zakreślonym płk. K. Vane i skreślonym Bajtem.",
+    "bytes": 38600
+  },
+  {
+    "id": "dc_ee_napkin",
+    "category": "decals",
+    "path": "decals/dc_ee_napkin.webp",
+    "width": 512,
+    "height": 512,
+    "dominantColor": "#f5f4eb",
+    "description": "Easter egg: pomięta serwetka z notatką 'szafka 19 — nie otwieraj' i śladem po szklance.",
+    "bytes": 39820
+  },
+  {
+    "id": "dc_ee_wristband",
+    "category": "decals",
+    "path": "decals/dc_ee_wristband.webp",
+    "width": 512,
+    "height": 512,
+    "dominantColor": "#352268",
+    "description": "Easter egg: zerwana papierowa opaska VIP 'PULS — STREFA 0' z kodem kreskowym.",
+    "bytes": 20110
+  },
+  {
+    "id": "dc_floor_spill",
+    "category": "decals",
+    "path": "decals/dc_floor_spill.webp",
+    "width": 512,
+    "height": 512,
+    "dominantColor": "#b08311",
+    "description": "Rozlany koktajl z odłamkiem szkła i plasterkiem cytryny.",
+    "bytes": 14048
+  },
+  {
+    "id": "dc_floor_confetti",
+    "category": "decals",
+    "path": "decals/dc_floor_confetti.webp",
+    "width": 512,
+    "height": 512,
+    "dominantColor": "#cd9516",
+    "description": "Rozsypane metaliczne konfetti i patyczki glow-stick w bursztynie, fiolecie i zieleni.",
+    "bytes": 81466
   }
 ]

@@ -496,5 +496,59 @@
     "wetness": 0.05,
     "tint": "#2c313b",
     "texture": "met_rubber_floor"
+  },
+  "dc_dancefloor_tile": {
+    "tint": "#4a4d66",
+    "scale": 0.5,
+    "roughness": 0.12,
+    "metalness": 0.2,
+    "bump": 0.15,
+    "wetness": 0.85,
+    "texture": "dc_dancefloor_tile"
+  },
+  "dc_acoustic_wall": {
+    "tint": "#2c3346",
+    "scale": 0.5,
+    "roughness": 0.9,
+    "metalness": 0.02,
+    "bump": 0.7,
+    "wetness": 0.0,
+    "texture": "dc_acoustic_wall"
+  },
+  "dc_black_lacquer": {
+    "tint": "#2a2c34",
+    "scale": 0.33,
+    "roughness": 0.14,
+    "metalness": 0.25,
+    "bump": 0.1,
+    "wetness": 0.7,
+    "texture": "dc_black_lacquer"
+  },
+  "dc_velvet_upholstery": {
+    "tint": "#4a3f6e",
+    "scale": 0.7,
+    "roughness": 0.85,
+    "metalness": 0.02,
+    "bump": 0.6,
+    "wetness": 0.0,
+    "texture": "dc_velvet_upholstery"
+  },
+  "dc_rubber_floor_dark": {
+    "tint": "#3a404c",
+    "scale": 0.6,
+    "roughness": 0.75,
+    "metalness": 0.04,
+    "bump": 0.5,
+    "wetness": 0.25,
+    "texture": "dc_rubber_floor_dark"
+  },
+  "dc_mirror_tiles": {
+    "tint": "#7a8296",
+    "scale": 0.6,
+    "roughness": 0.08,
+    "metalness": 0.75,
+    "bump": 0.2,
+    "wetness": 0.6,
+    "texture": "dc_mirror_tiles"
   }
 }

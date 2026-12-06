@@ -97,6 +97,7 @@ describe('pogoda z danych', () => {
       'bulwarNightMarket',
       'bulwarStationNight',
       'clearNight',
+      'club',
       'drizzleWind',
       'helixaClinic',
       'indoorIndustrial',
