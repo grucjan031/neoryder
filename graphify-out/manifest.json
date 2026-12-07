@@ -366,9 +366,9 @@
     "semantic_hash": ""
   },
   "src/core/tuning.ts": {
-    "mtime": 1796515593.893554,
-    "seen": 1796515734.8308225,
-    "ast_hash": "be21d8428ca8a134cdadef9b1ff69eac",
+    "mtime": 1796670060.3030815,
+    "seen": 1796671131.5546055,
+    "ast_hash": "42868b4f33437e7784f145617d8b6ee7",
     "semantic_hash": ""
   },
   "src/data/audio/sfx.json": {
@@ -1698,9 +1698,9 @@
     "semantic_hash": ""
   },
   "src/enemies/views.ts": {
-    "mtime": 1795611443.5000901,
-    "seen": 1795990375.4693048,
-    "ast_hash": "13c605562e1cabeb28b559f03b1b9d08",
+    "mtime": 1796669946.5009763,
+    "seen": 1796671131.5565693,
+    "ast_hash": "26f73de8444a839fc7b840f2a2b9ced4",
     "semantic_hash": ""
   },
   "src/main.ts": {
@@ -2220,9 +2220,9 @@
     "semantic_hash": ""
   },
   "src/scenes/arena.ts": {
-    "mtime": 1796294039.3412144,
-    "seen": 1796294140.1996107,
-    "ast_hash": "f33fbe317c65bc872e671c7800547422",
+    "mtime": 1796669946.9476893,
+    "seen": 1796671131.5568516,
+    "ast_hash": "d9186bb6e4369f787eb21f407cefc889",
     "semantic_hash": ""
   },
   "src/scenes/blasterTest.ts": {
@@ -2346,9 +2346,9 @@
     "semantic_hash": ""
   },
   "src/scenes/roomScene.ts": {
-    "mtime": 1796504999.9925754,
-    "seen": 1796505097.419779,
-    "ast_hash": "2433de1b482f0578bfb75e8e11da6db0",
+    "mtime": 1796669946.8255718,
+    "seen": 1796671131.5569448,
+    "ast_hash": "d475b0a3dfd95e067c646d55eff69e66",
     "semantic_hash": ""
   },
   "src/scenes/roomTest.ts": {
@@ -4938,9 +4938,9 @@
     "semantic_hash": ""
   },
   "docs/systems/enemies.md": {
-    "mtime": 1796515593.8925538,
-    "seen": 1796515734.835773,
-    "ast_hash": "373c88e140a23ba414835e3f576b4f91",
+    "mtime": 1796670641.9541562,
+    "seen": 1796671131.55959,
+    "ast_hash": "816d8a6a6fa23402f1fb7186408180b9",
     "semantic_hash": ""
   },
   "docs/systems/hands.md": {
@@ -37773,6 +37773,24 @@
     "mtime": 1796576233.9442728,
     "seen": 1796664094.2010262,
     "ast_hash": "71e3a0de243b3272d3c09695892349df",
+    "semantic_hash": ""
+  },
+  "src/enemies/enemyLevel.ts": {
+    "mtime": 1796669905.0515535,
+    "seen": 1796671131.5565295,
+    "ast_hash": "3830ad548610457c6cc24bf0cd8a7b5b",
+    "semantic_hash": ""
+  },
+  "src/enemies/overheadBar.ts": {
+    "mtime": 1796669946.5314858,
+    "seen": 1796671131.5565495,
+    "ast_hash": "9922781f744475f3074fffc1fa01c6ef",
+    "semantic_hash": ""
+  },
+  "tests/unit/enemyLevel.test.ts": {
+    "mtime": 1796669971.9835937,
+    "seen": 1796671131.5577226,
+    "ast_hash": "70f1b1e98de6cc67e378d28b808e4b8a",
     "semantic_hash": ""
   },
   "package-lock.json": {

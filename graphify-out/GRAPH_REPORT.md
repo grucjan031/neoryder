@@ -1,33 +1,33 @@
 # Graph Report - neoryder  (2026-12-07)
 
 ## Corpus Check
-- 2471 files · ~4,922,618 words
+- 2474 files · ~4,923,837 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 566 file(s) not represented in the graph (top: .glb 497, .css 40, (none) 9)
 
 ## Summary
-- 15635 nodes · 53398 edges · 451 communities (355 shown, 96 thin omitted)
-- Extraction: 86% EXTRACTED · 14% INFERRED · 0% AMBIGUOUS · INFERRED: 7412 edges (avg confidence: 0.89)
+- 15653 nodes · 53383 edges · 471 communities (376 shown, 95 thin omitted)
+- Extraction: 86% EXTRACTED · 14% INFERRED · 0% AMBIGUOUS · INFERRED: 7373 edges (avg confidence: 0.89)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `6d0ac3c1`
+- Built from commit: `93f5c685`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - arena.mjs
 - _run7Kit.mjs
-- mission.ts
+- missionSchema.ts
 - EventBus
-- .registerCommands
+- Assault
 - perception.ts
 - events.ts
-- simulator.ts
+- Bronie i pociski — F1 #06, F2-03
 - PlayerController
 - handRig.test.ts
 - cityPropsTest.ts
-- inspectLayout
+- Weather
 - SceneAtmosphere
 - _city_box
 - main
@@ -41,22 +41,23 @@
 - HubScene
 - MissionScene
 - ArenaSurfaceNavigation
-- three
+- dressingSchema.ts
+- _run3Kit.mjs
 - save.ts
 - arenaConstructionSite.mjs
 - Wyniki według mapy
 - box
 - outline.ts
 - R
-- EnemyDependencies
+- ArenaNavigation
 - elevatorCabin.ts
 - quad
-- waves.ts
+- roomScene.test.ts
 - _run10Zones.mjs
 - frameProfiler
 - @playwright/test
 - missionsPanel.ts
-- replay.ts
+- HazardSystem
 - RunScene
 - fusionReactor.test.ts
 - scenes/run.ts
@@ -66,10 +67,10 @@
 - hubSchema.ts
 - construction_power.py
 - world/hubMap.ts
-- metaTypes.ts
+- talentsPanel.ts
 - run2.mjs
 - buildM10.mjs
-- hubCampaign.test.ts
+- HubArrival
 - hubLayout.test.ts
 - neoryder_sim.js
 - buildM16.mjs
@@ -80,17 +81,17 @@
 - fppBlade.ts
 - buildM12.mjs
 - musicSchema.ts
-- enemyView.ts
+- EnemyView
 - Arena
-- auditMap
+- seed
 - warehouse_abandoned.py
 - AllySquad
-- powers/registry.ts
+- meleeTest.ts
 - AudioBackend
 - 1. Ocena ogólna
-- missionBalance.ts
-- vitest
-- themes.ts
+- endless.ts
+- rooms.ts
+- outline.ts
 - TalentSystem
 - Dialogi — mapa nagrań głosu
 - panel
@@ -98,12 +99,12 @@
 - with
 - Stats
 - NEORYDER — Game Design Document
-- missionM17Level.test.ts
+- CameraPose
 - SynergySystem
 - fppMaterials.ts
 - buildM18.mjs
 - fppBladeFx.ts
-- HtmlRunScreens
+- textClarity.test.ts
 - Zarys fabuły — NEORYDER
 - NEORYDER — Roadmapa dla agentów AI
 - mapAudit.ts
@@ -113,9 +114,9 @@
 - _run5Kit.mjs
 - Trzeci pakiet (2026-11-15) — prompty końcowe
 - API między modułami (kontrakty)
-- HubPanel
+- hub.ts
 - EscortNpc
-- Tuning
+- roomScene.ts
 - RailPayload
 - EscortMissionRoom
 - ref_node_url
@@ -125,85 +126,85 @@
 - MissionScene
 - extractNpcAnimations.mjs
 - Assety 3D — konwencje i katalog
-- .flushTransitions
-- fppViewModel.ts
+- runScene.test.ts
+- Tuning
 - build_assets.py
 - ReplaySession
 - loadSettings
 - sys
-- ScatterProps
+- splash.test.ts
 - fppInspect.ts
 - compilerOptions
 - Playtest kryjówki — lista kontrolna (15–20 minut)
 - neonStreet
-- achievementsSchema.ts
+- meta.ts
 - Narzędzia i prompty tekstur NEORYDER
 - BloomPass
 - Starcia w kolejności sekcji
-- CityDressing
+- batchStaticGeometry
 - hideoutAmbience.ts
-- 3. Plan zmian dla programisty
+- arena
 - NEORYDER — backlog rozwoju (etapy po kolei)
-- mapAuditRules.test.ts
-- ref_node_path
+- _run7Rooms.mjs
+- viewSweep.mjs
 - aquariumModels.ts
 - _hall.mjs
-- hazardView.ts
-- RunEconomy
+- resonanceWaveFx.ts
+- RunManager
 - 3.5. Szczegółowy opis wszystkich 15 pomieszczeń — wyposażenie, osłony, linie strzału i rola w walce
 - drone
-- _NpcBody
-- ImplantSystem
-- EntityId
+- _SkinMesh
+- roster.ts
+- EnemyDirector
 - Pakiet dużych aren — 2026-11-17
 - buildM14.mjs
-- ADR 0005 — Pętla runu (F3)
+- RunState
 - build_player_arm
-- AchievementTracker
-- run12.mjs
+- HitSparks
+- ChorusMissionRoom
 - Decyzje
 - Zadania
-- BossArenaFx
+- runHud.ts
 - buildM15.mjs
-- hud.ts
+- Hud
 - ref_node_path
-- NEORYDER — plan rozwoju (etapy po kolei, bez dat)
-- runTypes.ts
+- MissionRadio
+- implants.ts
 - Ally
 - hubDecor.ts
-- Pokoje runu — F3-03
-- Kontrakty F3 (zatwierdzone 2026-11-14, ADR 0005)
+- .chooseRoom
+- payloadTest.ts
 - AudioSystem
 - rooms.md
 - _run15Models.mjs
-- metaBar.ts
-- contentZ11.test.ts
-- .step
-- 1.1. Jak dziś działają mapy runów (`rooms`) i poziomy misji (`levels`)
+- PowerBase
+- enemyView.ts
+- AllyEnvironment
+- overlap
 - ArenaBuilder
-- gamepad.ts
-- ceilingContact
+- BossArenaFx
+- Dokument projektowy mapy `run7` — REZYDENCJA PUŁKOWNIKA KUROGANE ARMS („WILLA KUROYAMA // ENKLAWA LEŚNA”)
 - Backlog — pomysły „po premierze / poza bieżącą fazą”
 - 3. Projekt architektoniczny mapy `run4` — 10 pomieszczeń + Atrium na 3 kondygnacjach (`L0`, `L1`, `L2`)
 - Misja 01 — Maszty
 - enemyView.ts
-- after
+- buildM01.mjs
 - main.ts
-- roomScene.ts
+- initPhysics
 - uplink.ts
 - run13Shots.py
-- Dokument projektowy mapy `run9` — Stacja maglevu „Bulwar Północny”
+- wallDecalFitsBlock
 - package.json
-- FusionReactor
+- CityDressing
 - LightningRenderer
 - Kryjówka Iskry od nowa — „Węzeł Kamienna” (projekt, XI 2026)
-- Misja 05 — Adiutant
+- Boss — F3-16
 - weaponModuleVisuals.ts
 - Misja 06 — Odlewnia
 - buildM08.mjs
 - Poziomy liniowe
 - arenaRooftops.mjs
-- PadTest
+- zod
 - hubStations.ts
 - buildM17.mjs
 - MissionRadio
@@ -212,7 +213,7 @@
 - Prototypy eskorty więźnia i wagonu (S4-03)
 - Misja 10 — Archiwum
 - Dokument projektowy mapy `run8` — ELEKTROWNIA FUZYJNA KUROGANE ARMS („KOMPLEKS TOKAMAKA HELIOS-IV”)
-- Wymagane zmiany kodu (analiza `RoomScene`, `GrabPuzzleView` i dokumentacji)
+- GrabPuzzle
 - Splasharty NEORYDER
 - Playtest F1 — bramka „chcę zagrać jeszcze raz”
 - Playtest F3 — bramka „pełny run z bossem”
@@ -222,8 +223,8 @@
 - voiceMap.mjs
 - pathlib
 - run13.py
-- Misja 11 — Nadajnik
-- 3.5. Szczegółowy opis wszystkich 8 pomieszczeń (`R1`..`R8`) — wyposażenie, osłony, linie strzału i rola w walce
+- GrabPower
+- _run13Kit.mjs
 - Dokument projektowy mapy `run6` — Nocny targ pod estakadą (Bulwar)
 - [F1][Ruch i kamera] Kontroler FPP na character controllerze Rapier
 - Misja 20 — Cisza
@@ -241,19 +242,19 @@
 - scripts
 - runInventory.ts
 - S1 — kontrakt misji i kampanii
-- CityPropsTest
+- missionBalance.ts
 - buildM20.mjs
-- railPayload.ts
-- 3.5. Szczegółowy opis 10 pomieszczeń i Atrium — wyposażenie, przeszklenia, osłony i walka
-- S0 — domknięcie podstaw
+- RailPayload
+- light
+- heldShield.ts
 - textures/process.py
 - Misje z oknem procedur
-- viewSweep.mjs
+- bloom.ts
 - Pakiet grafik HUD
 - Decyzje koordynatora (2026-11-14)
 - HazardView
 - pull_request_template.md
-- roomReachability.test.ts
+- roomSchema.ts
 - backlog.md
 - 0001-stack.md
 - 0002-rng.md
@@ -275,11 +276,11 @@
 - ui/README.md
 - vfx/README.md
 - world/README.md
-- prototypeViews.ts
+- EscortTest
 - HubSoundscape
 - buildM04.mjs
 - src_data_meta_progression
-- weather
+- Oprawa miasta — Neon Noir
 - ref_node_fs
 - buildM02.mjs
 - rigidMerge.test.ts
@@ -293,45 +294,45 @@
 - Misja 02 — Punkt kontrolny
 - Rozbudowa kryjówki Iskra — 2026-11-15
 - missionM10.spec.ts
-- PrototypeHud
+- Ostrze plazmowe (F1 #07)
 - lib.rs
 - PrototypeScene
-- Sandbox
+- missionBot.ts
 - syncMaterials
-- Misja 03 — List przewozowy
-- Misja 12 — Śluza
+- schema.ts
+- prototypes.ts
 - Przepisy SFX (`sfx.json`, 29 dźwięków)
 - Dokument projektowy mapy `run5` — przychodnia Helixa Dynamics („Klinika na 61. piętrze”)
 - Lekcje z historii NEORYDER
-- Misja 16 — Sala monitorów
+- Audyt map i modeli
 - S10-02 — przejście dema na jednym zapisie
 - Pakiet kryj?wki Iskra ? 2026-11-15
 - noOutline.ts
 - hubCutaway.spec.ts
 - ADR 0010 — Misje jako liniowe poziomy
 - Balans misji — fale i eskorta
-- DebugHandle
-- .dispose
+- generate
+- disposeCityGroup
 - walk
 - SimGraph
 - Misja liniowa M01 (kontrakt D1–D8)
 - Sterowanie, zapis i zgłaszanie problemów
-- defeatMessage
+- difficulty.ts
 - Decyzje koordynatora (2026-11-14)
 - hud/process.py
 - cores.spec.ts
 - Run14 — Panoptykon, korporacyjny blok penitencjarny
 - campaignActIII.spec.ts
-- S4 — „Odlewnia” i prototypy
+- balance/report.ts
 - missionM08.spec.ts
 - missionM09.spec.ts
-- Conquest
+- Tryby areny
 - Lista węzłów
 - os
 - optimize.py
 - NEORYDER
 - lounge_armchair
-- Decyzje wspólne
+- FeelSystem
 - Zmiany w NEORYDER
 - windowAtlas.test.ts
 - PropPhysicsSystem
@@ -368,49 +369,62 @@
 - shots
 - Misja 08 — Kwarantanna
 - AGENTS.md — zasady dla agentów NEORYDER
-- viewDiagnosis.mjs
+- ref_node_path
 - Misja 17 — Przerwa w dostawie
 - Misja 18 — Strojenie
-- Dane
+- enemyHeldBoss.test.ts
 - dl.sh
 - UiSounds
-- armored_limo
+- Pipeline stylu
 - labels
-- Subscription
-- validate.mjs
+- Misja 04 — Ładunek klasy K
+- Misja 07 — Nocny dyżur
+- Misja 13 — Kamerton
 - vdl.sh
-- S5–S6 — testy nowych graczy
+- Misja 14 — Palacz
+- Misja 19 — Pion
 - voice.test.ts
-- Ambience
+- BossTest
+- run3Mounts.test.ts
+- FocusPower
 - viewMarkdown.mjs
 - .install
 - hub.spec.ts
 - hubScene.test.ts
-- roomSchema.ts
+- modeSchema.ts
 - _run12Crew.mjs
+- .add
 - allies.spec.ts
 - json
 - allySchema.ts
+- prototypeViews.ts
 - MusicDirector
+- box
 - [F1][Ruch i kamera] Kamera FPP: FOV i wstrząs
 - hubStationMarkers.ts
 - ForestPanorama
+- _run7Dress.mjs
 - run12.py
+- buildM09.mjs
 - F1/README.md
 - [F1][Grafika, VFX i audio] Shader: biały świat, czerwoni wrogowie
 - Run12 — Wektorium, Dom Jednego Sygnału
 - [F1][Bronie] Blaster z przegrzaniem i pociski z poolingiem
-- run14Inmates.test.ts
+- allyView.ts
+- LayerManager
 - freeplay.spec.ts
 - [F1][AI wrogów] Archetyp Szturmowiec
 - [F1][AI wrogów] Archetyp Strzelec i wolne widoczne pociski
 - [F1][Walka wręcz] Parowanie pocisków ostrzem
+- run9Mounts.test.ts
 - [F1][Grafika, VFX i audio] Rozpad wrogów na odłamki z poolingiem
 - run14.py
 - [F1][Grafika, VFX i audio] SFX trafień
 - [F1][UI/UX] Minimalny HUD: zdrowie, energia, ciepło
 - Run15 — Klub PULS, nocna dyskoteka
-- S9–S10 — jakość wydania
+- ADR 0008 — Misje fabularne i postęp kampanii
+- Kontrakty F2 (zatwierdzone 2026-11-14, ADR 0004)
+- Areny Przejęcia, Szturmu i Kradzieży rdzenia
 - Playtest demo — testy nowych graczy (S5-01, S6-01)
 - WaveDirector
 - .render
@@ -419,14 +433,14 @@
 - [F1][Walka wręcz] Ostrze plazmowe: combo, ciężki atak, blok
 - CoreEquipment
 - Zadania fazy F1 — Prototyp walki
-- S7–S8 — zawartość i zamknięcie zakresu
+- viewProbe.ts
 - bakeCivilianPose.mjs
 - Dostępność
 - range.md
 - ReviewFiles
 - Run11 — Akademia Kurogane, piętro 64
 - prototypes.spec.ts
-- S1 — kontrakt misji i kampanii
+- weaponSkin.ts
 - MissionObjectives
 - missionM07.spec.ts
 - missionOdlewnia.spec.ts
@@ -436,165 +450,176 @@
 - missionList.spec.ts
 - missionM02.spec.ts
 - missionM05.spec.ts
-- .emit
+- SquadMemberState
+- PlasmaBlade
 - missionM20.spec.ts
 - achievements.spec.ts
 - squadOrders.spec.ts
-- DebrisRenderer
+- 4.1. Nowe modele 3D (`tools/blender/sets/kurogane_office.py` → `public/assets/models/city/off_*.glb`)
+- 6. Kryteria akceptacji i etapy prac (A–E)
+- 2.1. Priorytet P0 — MUSI BYĆ PRZED `run2`
 - meta.ts
-- S2b — tryby areny (decyzja właściciela 17 XI 2026)
+- hideoutAmbienceSchema.ts
 - range.spec.ts
 - RunInventoryMenu
-- 3. Projekt mapy `run2` — GALERIA HANDLOWA „ATRIUM NOVA”
-- UiSelect
+- run6Mounts.test.ts
+- render-sfx.mjs
 - panel
 - [F1][Architekt] Arena z falami wrogów i konsola debug (spawn)
+- Sojusznicy
+- arenaMutators.ts
 - ReviewFiles
 - Bossowie — pojedyncze starcia (informacyjnie)
 - replay.spec.ts
 - [F1][Moce] Pchnięcie Rezonansu i pasek energii
 - Vec3
-- Playtest F4 — bramka „meta-progres i kryjówka”
+- bot/report.ts
 - ReviewFiles
 - aboutDemo.spec.ts
+- Odtworzenie próby
+- Page
 
 ## God Nodes (most connected - your core abstractions)
 1. `Vec3` - 620 edges
 2. `EventBus` - 518 edges
-3. `vitest` - 437 edges
-4. `tuning` - 420 edges
-5. `three` - 368 edges
+3. `vitest` - 438 edges
+4. `tuning` - 422 edges
+5. `three` - 369 edges
 6. `Rng` - 346 edges
 7. `EntityId` - 324 edges
-8. `RoomScene` - 310 edges
+8. `RoomScene` - 307 edges
 9. `vec()` - 248 edges
 10. `Stats` - 218 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Pełne dane profili` --references--> `lighting()`  [INFERRED]
-  docs/systems/weather.md → tools/arenas/run/_run9Dress.mjs
-- `10. Kolejne rundy rozwoju (od 23 XI 2026)` --references--> `RailPayload`  [INFERRED]
-  docs/plan-rozwoju-2026-2027.md → src/world/railPayload.ts
-- `Wrogowie — manekin CC0 ze szkieletem` --references--> `EnemyView`  [INFERRED]
-  docs/assets.md → src/enemies/enemyView.ts
-- `Decyzje wspólne` --references--> `StatusSystem`  [INFERRED]
-  docs/issues/F2/README.md → src/combat/status/statusSystem.ts
-- `16 Synergie` --references--> `SynergySystem`  [INFERRED]
-  docs/issues/F2/README.md → src/progression/synergies.ts
+- `Symulacja i maszyna stanów` --references--> `Assaulter`  [INFERRED]
+  docs/systems/enemies.md → src/enemies/assaulter.ts
+- `Wykrywanie` --references--> `EnemyManager`  [INFERRED]
+  docs/systems/enemies.md → src/enemies/manager.ts
+- `1.3. Samodzielne tryby falowe Areny (`?scene=arena`, `?scene=endless`, `?scene=arena-mutators`)` --references--> `Arena`  [INFERRED]
+  docs/audits/mapy-runow.md → src/scenes/arena.ts
+- `5. Wdrożenie` --references--> `RoomScene`  [INFERRED]
+  docs/audits/maps/puzzleLaser.md → src/scenes/roomScene.ts
+- `Potok, zasoby i paleta` --references--> `RoomScene`  [INFERRED]
+  docs/maps/run14.md → src/scenes/roomScene.ts
 
 ## Import Cycles
 - 2-file cycle: `src/audio/ambience.ts -> src/audio/audioSystem.ts -> src/audio/ambience.ts`
 - 2-file cycle: `src/world/arenaNavigation.ts -> src/world/modeSchema.ts -> src/world/arenaNavigation.ts`
 
-## Communities (451 total, 96 thin omitted)
+## Communities (471 total, 95 thin omitted)
 
 ### Community 0 - "arena.mjs"
-Cohesion: 0.06
+Cohesion: 0.07
 Nodes (17): canonical(), POINT_IDS, stableJson(), writeJson(), Issue, Measurement, RunLimits, Bind (+9 more)
 
 ### Community 1 - "_run7Kit.mjs"
-Cohesion: 0.08
-Nodes (84): 5.4. Plan generatora `tools/arenas/run/run7.mjs` i modułów pomocniczych `_run7*.mjs`, circulation(), generate(), landingMass(), rails(), structure(), decalsAndEasterEggs(), dress() (+76 more)
+Cohesion: 0.09
+Nodes (46): circulation(), generate(), landingMass(), rails(), structure(), addRainShelter(), ceilingCoffers(), ceilingSlab() (+38 more)
 
-### Community 2 - "mission.ts"
-Cohesion: 0.02
-Nodes (133): M09 — Brat, M09 — Brat, Migracje, Niezawodność sesji i zapisu, Ograniczenia znane, Przechowywanie, Uszkodzenie i kopie bezpieczeństwa, Weryfikacja (+125 more)
+### Community 2 - "missionSchema.ts"
+Cohesion: 0.08
+Nodes (24): MissionHintPanel, MissionHints, base, bonusReward, checkpoints, count, dialogueLineSchema, hasCardEntry() (+16 more)
 
 ### Community 3 - "EventBus"
-Cohesion: 0.02
-Nodes (222): ADR-0003, lil-gui, three, blockingEncounter(), angle(), BotStop, BotView, campaignTactics (+214 more)
+Cohesion: 0.01
+Nodes (264): ADR-0003, ADR-0006, three, vitest, Model, weaponGripSchema, ConquestPointId, EventBus (+256 more)
 
-### Community 4 - ".registerCommands"
-Cohesion: 0.06
-Nodes (11): Kradzież rdzenia S2b-03, 5. Wdrożenie, Korekta po przeglądzie zrzutów, MissionView, AssaultView, HeistView, Assault, Heist (+3 more)
+### Community 4 - "Assault"
+Cohesion: 0.15
+Nodes (5): MissionView, AssaultView, Assault, advance(), create()
 
 ### Community 5 - "perception.ts"
 Cohesion: 0.08
-Nodes (15): AlarmGroup, bearing(), Config, distance(), Encounter, Los, Observer, observerPose() (+7 more)
+Nodes (16): AlarmGroup, bearing(), Config, distance(), Encounter, Los, Observer, observerPose() (+8 more)
 
 ### Community 6 - "events.ts"
 Cohesion: 0.04
-Nodes (63): _axis_point(), _ballast(), _bellows(), _boom_bottom(), _bow_anchor(), hull_point(), _bow_outline(), box() (+55 more)
+Nodes (62): _axis_point(), _ballast(), _bellows(), _boom_bottom(), _bow_anchor(), hull_point(), _bow_outline(), box() (+54 more)
 
-### Community 7 - "simulator.ts"
-Cohesion: 0.02
-Nodes (99): 03 Tryby strzału i dane broni, Sprawdzenie, Aktywne chłodzenie blastera, Arsenał drugiej generacji, Bronie i pociski — F1 #06, F2-03, Ciepło, Dane blastera, Ekwipunek areny (F2-15) (+91 more)
+### Community 7 - "Bronie i pociski — F1 #06, F2-03"
+Cohesion: 0.10
+Nodes (14): Aktywne chłodzenie blastera, Bronie i pociski — F1 #06, F2-03, Ciepło, Dane blastera, Modele broni i błysk wylotu, Pola modyfikowane przez dodatki, Poligon F2: weapons-test, Render i scena testowa (+6 more)
 
 ### Community 8 - "PlayerController"
-Cohesion: 0.07
-Nodes (19): Statystyki — `src/core/stats.ts`, Wymagania, Slide i przysiad (F1 #04), StatId, accelerateTowards(), halfSegment(), horizontalSpeed(), PlayerController (+11 more)
+Cohesion: 0.10
+Nodes (15): Kamera FPP (F1 #03), Kolejność kroku `step(dt, input)`, Pad, Parametry `tuning.player`, Ruch FPP — F1 #02, Scena i ręczna weryfikacja, Slide i przysiad (F1 #04), accelerateTowards() (+7 more)
 
 ### Community 9 - "handRig.test.ts"
 Cohesion: 0.09
-Nodes (21): surfaceFor(), angle, bladeGrip, handNodes, HandPose, handPoses, handPosesSchema, HandSocket (+13 more)
+Nodes (22): ResolvedGrip, surfaceFor(), angle, bladeGrip, handNodes, HandPose, handPoses, handPosesSchema (+14 more)
 
 ### Community 10 - "cityPropsTest.ts"
 Cohesion: 0.03
-Nodes (63): MaterialKind, CITY_PROP_MODELS, CONSTRUCTION_POWER_LIGHTS, CONSTRUCTION_POWER_PROP_MODELS, constructionPowerSlots, LIGHT_COLORS, Mount, OVERPASS_ROOFS_DOCKS_BOUNDS (+55 more)
+Nodes (65): MaterialKind, CITY_PROP_MODELS, CityPropsTest, CONSTRUCTION_POWER_LIGHTS, CONSTRUCTION_POWER_PROP_MODELS, constructionPowerSlots, LIGHT_COLORS, Mount (+57 more)
 
-### Community 11 - "inspectLayout"
-Cohesion: 0.21
-Nodes (13): horizontal(), inspectLayout(), allWalkCells(), clearLanding(), enemyContact(), fraction(), frame(), intersectionFraction() (+5 more)
+### Community 11 - "Weather"
+Cohesion: 0.06
+Nodes (29): Profile pogody, Mapowanie jakości i tryb lite, Rozbryzgi bez pętli po kroplach, Ruch w shaderze, ChorusView, CityParticleBatch, getPowerLevel(), WeatherProfile (+21 more)
 
 ### Community 12 - "SceneAtmosphere"
-Cohesion: 0.05
-Nodes (55): Tło leśne rezydencji — run7 F-01–F-04, 1.2. Kluczowe nauczki z `run1`–`run3` oraz `bulwar1` zastosowane w `run4`, 1. Analiza silnika i nauczki z `run1`–`run3`, 2.1. Priorytet P0 — MUSI BYĆ PRZED `run4`, 6.1. Kryteria akceptacji (automatyczne CLI i wizualne na zrzutach audytu), 6.2. Etapy prac (A–E), 6. Kryteria akceptacji i etapy prac (A–E), A. Kryteria automatyczne (CLI i testy jednostkowe) (+47 more)
+Cohesion: 0.03
+Nodes (92): Motywy i miejska oprawa renderu (Neon Noir), Tło leśne rezydencji — run7 F-01–F-04, 1.2. Kluczowe nauczki z `run1`–`run3` oraz `bulwar1` zastosowane w `run4`, 1. Analiza silnika i nauczki z `run1`–`run3`, 2.1. Priorytet P0 — MUSI BYĆ PRZED `run4`, 2.2. Priorytet P1 — Szlif po pierwszym odbiorze wizualnym, 2. Lista braków („fundamenty”) z priorytetem P0 / P1, 6.1. Kryteria akceptacji (automatyczne CLI i wizualne na zrzutach audytu) (+84 more)
 
 ### Community 13 - "_city_box"
-Cohesion: 0.05
-Nodes (89): Miasto, build_city_ac_unit(), build_city_ad_screen(), build_city_antenna(), build_city_assets(), build_city_awning(), build_city_barrier(), build_city_cable_span() (+81 more)
+Cohesion: 0.06
+Nodes (81): Miasto, build_city_ac_unit(), build_city_ad_screen(), build_city_antenna(), build_city_assets(), build_city_awning(), build_city_barrier(), build_city_cable_span() (+73 more)
 
 ### Community 14 - "main"
-Cohesion: 0.07
-Nodes (52): Bronie i ostrza F2, Punkt podparcia broni, _arsenal_grip(), attach_hand_item(), band(), block(), bm_merge(), build_arc_caster() (+44 more)
+Cohesion: 0.08
+Nodes (47): Bronie i ostrza F2, Punkt podparcia broni, _arsenal_grip(), attach_hand_item(), band(), block(), build_arc_caster(), build_beam() (+39 more)
 
 ### Community 15 - "fppBlaster.ts"
-Cohesion: 0.07
-Nodes (23): Chwyt dopasowany do broni (pole `grip`), Model rąk — taktyczna rękawica (szlif 2026-11-18), ironSightOfModel(), WeaponGrip, weaponGripOfModel(), weaponGripSchema, AdsSight, adsSight() (+15 more)
+Cohesion: 0.08
+Nodes (20): Menu i mapa (F3-13), Wspólny widok FPP, Chwyt dopasowany do broni (pole `grip`), Gest mocy i wolna lewa dłoń, Model rąk — taktyczna rękawica (szlif 2026-11-18), Render przegubowych dłoni, Wygląd przedmiotów FPP (czysto wizualny), Zamiana i kołysanie (+12 more)
 
 ### Community 16 - "_run4Kit.mjs"
 Cohesion: 0.09
 Nodes (73): 5.4. Plan generatora `tools/arenas/run/run4.mjs` i modułów pomocniczych `_run4*.mjs`, circulation(), generate(), rails(), structure(), crates(), dress(), hazards() (+65 more)
 
 ### Community 17 - "box"
-Cohesion: 0.06
-Nodes (60): write_bounds(), pool_lounger(), arc(), badge(), bench_station(), bolt_outline(), bolts(), bunk_bed() (+52 more)
+Cohesion: 0.08
+Nodes (49): write_bounds(), arc(), badge(), bench_station(), bolt_outline(), bolts(), bunk_bed(), cab_front() (+41 more)
 
 ### Community 18 - "simulator.ts"
 Cohesion: 0.05
-Nodes (56): Dane — `src/data/allies/*.json`, Jak sprawdzić w 30 sekund, Komendy gracza, Ograniczenia MVP, Rozwój drużyny, Sojusznicy, Testy, _arch_window() (+48 more)
+Nodes (54): _arch_window(), bounds(), build_dock_barge(), build_dock_half_sunken_car(), build_dock_lock_gate(), build_dock_mooring_post(), build_dock_pontoon(), build_dock_pump_house() (+46 more)
 
 ### Community 19 - "materials.ts"
-Cohesion: 0.03
-Nodes (80): Przebudowa lokalna, Tekstury komiksowe NEORYDER, Zasady użycia, Zawartość i skróty promptów, COMIC_ALIASES, COMIC_SURFACES, resolveTextureKey(), StyleMaterial (+72 more)
+Cohesion: 0.04
+Nodes (56): COMIC_ALIASES, COMIC_SURFACES, resolveTextureKey(), activeLook(), DEFAULT_LOOK, LOOK_PRESETS, LookId, prepareMissionSurfaces() (+48 more)
 
 ### Community 20 - "RunState"
 Cohesion: 0.08
-Nodes (65): Katalog, Partia C (podstacja, magazyn, złomowisko i pięć elit), Generated, rooms, Generated, rooms, generate(), p_bridge() (+57 more)
+Nodes (67): Katalog, Partia C (podstacja, magazyn, złomowisko i pięć elit), Generated, rooms, Generated, rooms, generate(), p_bridge() (+59 more)
 
 ### Community 21 - "hub.ts"
-Cohesion: 0.05
-Nodes (39): gradientMap, ThirdPersonBody, DEFAULT_PANELS, EMPTY_ACTIONS, IDLE_BLADE, META_EVENTS, SEAT_MOVE_ACTIONS, stationList (+31 more)
+Cohesion: 0.08
+Nodes (19): gradientMap, ThirdPersonBody, catState(), CutawayKind, ease(), HubCutaway, intersects(), noodlesState() (+11 more)
 
 ### Community 22 - "HubScene"
-Cohesion: 0.04
-Nodes (17): Rekwizyty kryjówki, Nakładki (`HubScreens`), Reakcje na powrót, Zwierzęta, HubStationMarkers, HubScene, HubPropView, HubDialog (+9 more)
+Cohesion: 0.08
+Nodes (8): Reakcje na powrót, Zwierzęta, HubStationMarkers, HubScene, HubPrompt, HubChatter, NpcDialogue, HubProps
 
 ### Community 23 - "MissionScene"
-Cohesion: 0.03
-Nodes (58): Wyzwalacze i kolejka radia, 1.3. Samodzielne tryby falowe Areny (`?scene=arena`, `?scene=endless`, `?scene=arena-mutators`), 1.4. Misje fabularne M01–M10 (`?scene=mission&mission=<id>`), 1. Jak powstaje run (sektory → pokoje, losowanie, pule i wagi), M10 — Archiwum, Radio w trakcie misji, ChorusMissionRoom, MissionRuntime (+50 more)
+Cohesion: 0.05
+Nodes (55): Wyzwalacze i kolejka radia, M10 — Archiwum, runMission(), loadMetaManagerStrict(), updateMetaManager(), MissionRuntime, MissionScene, terminalMessage() (+47 more)
 
 ### Community 24 - "ArenaSurfaceNavigation"
-Cohesion: 0.12
-Nodes (7): Wzorzec dla kolejnych pokoi (z partii A), ArenaSurfaceNavigation, ElevatorRoutes, EnemyBatch, MovingAgent, RouteGraph, waypoint()
+Cohesion: 0.08
+Nodes (22): 1.1. Jak dziś działają mapy runów (`rooms`) i poziomy misji (`levels`), 1.2. Decyzja architektoniczna: `run1` jako pokój (`rooms`) czy poziom (`levels`)?, 1. Analiza silnika, 3.1. Idea, narracja miejsca i klimat „noc po zamknięciu”, 3.3. Rzuty kondygnacji ze współrzędnymi (L0, L1, L2), 3.4. Lista 15 sklepów (każdy inny branżowo, z nazwą, neonem i ekspozycją widoczną za kratą), 3.5. Komunikacja pionowa i pozioma: ruchome schody, winda, klatki schodowe, mostki, start i wyjście, 3.6. Walka między piętrami, linie wzroku przez atrium, osłony i hazardy (+14 more)
 
-### Community 25 - "three"
-Cohesion: 0.02
-Nodes (139): Spadek napięcia w kryjówce, 1.4. Świetlik dachowy z deszczem, profil pogody wnętrza i budżet świateł, Koszt struktury pokoju po scalaniu Z19, Ocena świateł (poprawka oświetlenia), Migotanie świateł i neonów, Profile pogody, Mapowanie jakości i tryb lite, Rozbryzgi bez pętli po kroplach (+131 more)
+### Community 25 - "dressingSchema.ts"
+Cohesion: 0.04
+Nodes (62): Koszt struktury pokoju po scalaniu Z19, Naklejki i światła, Ocena świateł (poprawka oświetlenia), DepartureBoard, DressingLayout, LAMP_MODEL, LampFixture, lampLightDefs() (+54 more)
+
+### Community 26 - "_run3Kit.mjs"
+Cohesion: 0.10
+Nodes (57): circulation(), closedRamp(), generate(), rails(), rampSideRails(), structure(), crates(), deadEnds() (+49 more)
 
 ### Community 27 - "save.ts"
-Cohesion: 0.03
-Nodes (69): Wyzwanie dnia, beginChallenge(), CHALLENGE_VERSION, challengeDateSchema, ChallengeDecoded, ChallengeHistory, ChallengeMigration, challengeMigrations (+61 more)
+Cohesion: 0.04
+Nodes (62): beginChallenge(), challengeDateSchema, ChallengeDecoded, ChallengeHistory, ChallengeMigration, challengeMigrations, challengePort(), ChallengeRecord (+54 more)
 
 ### Community 28 - "arenaConstructionSite.mjs"
 Cohesion: 0.09
@@ -605,135 +630,135 @@ Cohesion: 0.04
 Nodes (46): alleyBackstreet, alleyCrossing, alleyMarket, alleyUnderpass, alleyUnderpassMission, arena, arenaConstructionSite, arenaContainerPort (+38 more)
 
 ### Community 30 - "box"
-Cohesion: 0.05
-Nodes (135): CLASS_SPAWNS, canyonMaglevViaduct(), dress(), flyingSpinner(), neighborTower(), shots, addRainShelter(), classCeiling() (+127 more)
+Cohesion: 0.06
+Nodes (91): Fundamenty wnętrz runu, Pełne dane profili, CLASS_SPAWNS, canyonMaglevViaduct(), dress(), flyingSpinner(), neighborTower(), shots (+83 more)
 
 ### Community 31 - "outline.ts"
-Cohesion: 0.06
-Nodes (48): Kiedy Rust/WASM ma sens, Metoda, Profil wydajności — czy przenosić moduły do Rusta (20 XI 2026), Rekomendacje (kolejność wg zysku do kosztu), Wykonane, Wyniki (przed poprawką), depthOffsets, Renderable (+40 more)
+Cohesion: 0.08
+Nodes (30): Viewmodel zawsze na wierzchu, Metoda, Profil wydajności — czy przenosić moduły do Rusta (20 XI 2026), Rekomendacje (kolejność wg zysku do kosztu), Wykonane, Wyniki (przed poprawką), bloomDepthVisible(), WetNormals (+22 more)
 
 ### Community 32 - "R"
 Cohesion: 0.08
 Nodes (71): 7.4. Plan generatora `tools/arenas/run/run8.mjs` i modułów pomocniczych `_run8*.mjs`, circulation(), generate(), rails(), structure(), CIVILIANS, crates(), decalsAndEasterEggs() (+63 more)
 
-### Community 33 - "EnemyDependencies"
-Cohesion: 0.04
-Nodes (25): Wybór celów — `src/allies/targeting.ts`, Assaulter, copy(), ChimeraBehavior, copy(), Drone, isOrbiting(), EnemyBody (+17 more)
+### Community 33 - "ArenaNavigation"
+Cohesion: 0.05
+Nodes (30): Testy, Ryzyka dla wersji produkcyjnej, ElevatorTest, ArenaNavigation, gap(), ObservedScene, eye(), reach() (+22 more)
 
 ### Community 34 - "elevatorCabin.ts"
 Cohesion: 0.07
-Nodes (35): Windy pokojowe, Format danych — `RoomDefinition.elevators`, Jak sprawdzić w 30 sekund, Maszyna stanów i fizyka — `src/world/elevator.ts`, `src/world/elevatorCabin.ts`, Nawigacja i AI wrogów — `src/world/elevatorRoutes.ts`, `src/world/elevatorPassengers.ts`, Panele, HUD i render — `src/render/elevatorView.ts`, `src/ui/hud.ts`, Tuning — `tuning.elevator`, Windy pokojowe (+27 more)
+Nodes (38): 2.1. Przejścia (światło ≥ 4,0 × 3,2 m, bez drzwi; rama i szyld strefy docelowej), 2.2. Poziom górny `y = 4.8`, 2.3. Tor i pociąg, 2.4. Winda, 2.5. Deszcz, świetlik, panorama, 2.6. Walka, 2. Układ, Format danych — `RoomDefinition.elevators` (+30 more)
 
 ### Community 35 - "quad"
-Cohesion: 0.07
-Nodes (54): calibration_chair(), casters(), ceiling_panel(), curtain_wall_frame(), door_portal(), entry_scanner(), freight_lift_frame(), glass_balustrade() (+46 more)
+Cohesion: 0.06
+Nodes (86): calibration_chair(), casters(), ceiling_panel(), curtain_wall_frame(), door_portal(), entry_scanner(), freight_lift_frame(), glass_balustrade() (+78 more)
 
-### Community 36 - "waves.ts"
-Cohesion: 0.04
-Nodes (57): Prototypy eskorty więźnia i wagonu (S4-03), 08 Budżet zagrożenia, Testy, Wejście i wyjście, AllyTest, AllyTestDefinition, allyTestSchema, createAllyTest() (+49 more)
+### Community 36 - "roomScene.test.ts"
+Cohesion: 0.08
+Nodes (15): RagdollTest, createPuzzleTest(), createRoomTest(), PuzzleTest, roomTestRun(), testRoomById(), wall, wallLabels (+7 more)
 
 ### Community 37 - "_run10Zones.mjs"
-Cohesion: 0.06
-Nodes (82): 9.2 Runda 3 (XI 2026, ocena wyjściowa ok. 7,5/10), 1.3. Przezierne kraty sklepowe, szkło balustrad i widoczność towaru za kratą, 2.1. Priorytet P0 — MUSI BYĆ PRZED `run2`, B. Nowe materiały powierzchniowe, profil pogody i tekstury (dane + zasoby), C. Nowy zestaw modeli 3D galerii handlowej (`tools/blender/sets/mall_atrium.py` → `public/assets/models/city/mall_*.glb`), Tabela 1: Modele architektoniczne, komunikacji pionowej i wyposażenia pasażu (`P0`), Tabela 2: Modele ekspozycji sklepowych za przeziernymi kratami (`P0` — zestaw towaru widocznego w witrynach), SPAWNS (+74 more)
+Cohesion: 0.07
+Nodes (76): 1.3. Przezierne kraty sklepowe, szkło balustrad i widoczność towaru za kratą, generate(), SPAWNS, backing(), dress(), exitSign(), fillWalls(), FIRE_COLORS (+68 more)
 
 ### Community 38 - "frameProfiler"
-Cohesion: 0.08
-Nodes (19): Dash (F1 #04), Kamera FPP (F1 #03), Nogi gracza w FPP, Pad, Parametry `tuning.player`, Ruch FPP — F1 #02, Scena i ręczna weryfikacja, Counter (+11 more)
+Cohesion: 0.16
+Nodes (6): Nogi gracza w FPP, frameProfiler, setFrameProfiler(), fixture(), pipelineFixture(), renderDefaults
 
 ### Community 39 - "@playwright/test"
 Cohesion: 0.08
 Nodes (10): @playwright/test, open(), builds, LOAD_TIMEOUT, SIM_TIMEOUT, waitSimSteps(), Loadout, Meta (+2 more)
 
 ### Community 40 - "missionsPanel.ts"
-Cohesion: 0.05
-Nodes (64): Lokalizacja, Słownik, isAllyUnlocked(), squadParam(), freeplayUnlocked(), format(), language, localize() (+56 more)
+Cohesion: 0.04
+Nodes (53): Lokalizacja, Słownik, squadParam(), freeplayUnlocked(), getLanguage(), Language, language, languageKey (+45 more)
 
-### Community 41 - "replay.ts"
-Cohesion: 0.10
-Nodes (21): actions, Change, changeSchema, headerSchema, index, MouseSettings, ReplayHeader, replaySchema (+13 more)
+### Community 41 - "HazardSystem"
+Cohesion: 0.07
+Nodes (13): Jak sprawdzić w 30 sekund, Komendy gracza, Maszyna stanów — `src/allies/ally.ts`, Ograniczenia MVP, Render i HUD, Rozwój drużyny, Sojusznicy, Testy (+5 more)
 
 ### Community 42 - "RunScene"
-Cohesion: 0.15
-Nodes (4): RunEnded, ApplyRunResult, runIdOf(), RunScene
+Cohesion: 0.05
+Nodes (20): Host runu (F3-07), Rozliczanie nagród i wznowienie runu (`RunScene`), RunEnded, ApplyRunResult, runIdOf(), RunRoom, RunSavePort, RunScene (+12 more)
 
 ### Community 43 - "fusionReactor.test.ts"
 Cohesion: 0.06
-Nodes (24): filter, layerSchema, loadSfx(), SFX_EVENTS, SfxLayer, sfxSchema, SfxSound, soundSchema (+16 more)
+Nodes (20): filter, layerSchema, SFX_EVENTS, SfxLayer, sfxSchema, SfxSound, soundSchema, whenSchema (+12 more)
 
 ### Community 44 - "scenes/run.ts"
-Cohesion: 0.02
-Nodes (161): 5. Stan próby (run) a stan kampanii (meta), Drużyna w runie, trybach i na arenie — `src/allies/roster.ts`, Misje (ADR 0008), `RunState` i `RunSummary` (rozszerzenie `src/core/runTypes.ts`), Szturm S2b-02, Tryby areny S2b-01, 1.1. Standardowy run sektorowy (`?scene=run` oraz Wyzwanie Dnia `?scene=challenge`), 1.2. Tryby wielkoobszarowe: Przejęcie, Szturm, Kradzież (`?scene=run&mode=conquest|assault|heist`, `?scene=conquest`) (+153 more)
+Cohesion: 0.03
+Nodes (97): Konsekwencje dla kontraktów (`docs/api.md`, dopisać w F3-01 po akceptacji), 01 Kontrakty F3, 07 RunScene, 08 Budżet zagrożenia, Wyzwanie dnia, Mapa misji (`generateMissionMap`), fake-indexeddb, simulateSectorPath() (+89 more)
 
 ### Community 45 - "prims.mjs"
 Cohesion: 0.06
-Nodes (77): Elektrownia, rect(), syntheticRun(), generate(), ADR-0011, palette, rect(), bounds (+69 more)
+Nodes (72): Determinizm (Rng), blank(), rect(), rect(), syntheticRun(), generate(), ADR-0011, palette (+64 more)
 
 ### Community 46 - "kurogane_residence.py"
 Cohesion: 0.04
-Nodes (157): blast_door_frame(), capacitor_bank(), catwalk_deck(), catwalk_railing(), ceiling_coffer_bay(), console_body(), control_window_wall(), coolant_pipe_arch() (+149 more)
+Nodes (154): Port kontenerowy (arena Przejęcie), blast_door_frame(), capacitor_bank(), catwalk_deck(), catwalk_railing(), ceiling_coffer_bay(), console_body(), coolant_pipe_arch() (+146 more)
 
 ### Community 47 - "vec"
-Cohesion: 0.20
-Nodes (41): vec(), belt(), bounds, box(), calibration(), chargingStation(), closedRamp(), containerYard() (+33 more)
+Cohesion: 0.15
+Nodes (48): generate(), gantryWalk(), racks(), serviceRoad(), ADR-0011, railYard(), rect(), vec() (+40 more)
 
 ### Community 48 - "hubSchema.ts"
 Cohesion: 0.03
-Nodes (98): NPC, Skala, trasy i podsłuchane rozmowy, NpcView, HubChatterUi, BLOCK_MATERIALS, decorSchema, ChatterLine, Conversation (+90 more)
+Nodes (94): Kryjówka — `src/ui/hubScreens.ts`, `src/world/hubSchema.ts`, `src/world/hubStations.ts` (F4-07), Skala, trasy i podsłuchane rozmowy, NpcView, BLOCK_MATERIALS, decorSchema, dressingFields, HubArrivalContext, hubArrivalContext() (+86 more)
 
 ### Community 49 - "construction_power.py"
-Cohesion: 0.11
-Nodes (44): Budowa i elektrownia, 1.4. Dostępne modele 3D (`public/assets/models/` i `src/data/render/mapModelBounds.json`), 3.10. Punkty spawnu wrogów (`spawnPoints`) i konfiguracja `director`, 3.11. Pułapki na typowe bugi i jak ich uniknąć, 3.1. Idea i narracja miejsca, 3.2. Układ 4 pomieszczeń — wymiary, współrzędne i rzut z góry (ASCII), 3.3. Połączenia, przepływ walki i linie wzroku, 3.4. Pion (wielopoziomowość) w każdym pomieszczeniu (+36 more)
+Cohesion: 0.12
+Nodes (43): Budowa i elektrownia, 1.4. Dostępne modele 3D (`public/assets/models/` i `src/data/render/mapModelBounds.json`), 3.10. Punkty spawnu wrogów (`spawnPoints`) i konfiguracja `director`, 3.1. Idea i narracja miejsca, 3.2. Układ 4 pomieszczeń — wymiary, współrzędne i rzut z góry (ASCII), 3.3. Połączenia, przepływ walki i linie wzroku, 3.4. Pion (wielopoziomowość) w każdym pomieszczeniu, 3.5. Rozmieszczenie osłon, zagrożeń (`hazards`) i stref walki (pod Ostrze, Rezonans i Strzelca) (+35 more)
 
 ### Community 50 - "world/hubMap.ts"
-Cohesion: 0.09
-Nodes (24): HubMap, num(), svgEl(), area(), boundsOf(), captionFor(), HUB_MAP_STATION_COLORS, HubMapCaption (+16 more)
+Cohesion: 0.08
+Nodes (25): HubMap, num(), svgEl(), area(), boundsOf(), captionFor(), HUB_MAP_STATION_COLORS, HubMapCaption (+17 more)
 
-### Community 51 - "metaTypes.ts"
-Cohesion: 0.06
-Nodes (48): DefinitionPatch, MAX_APPLIED_RUN_IDS, MAX_LAST_RUNS, TREE_IDS, TreeId, ADR-0007, talentPoints(), ResolvedTalents (+40 more)
+### Community 51 - "talentsPanel.ts"
+Cohesion: 0.04
+Nodes (51): Skala interfejsu, TreeId, ACHIEVEMENT_CATEGORIES, ACHIEVEMENT_ICONS, TalentNode, TalentTree, AchievementIconKey, achievementIconKeys() (+43 more)
 
 ### Community 52 - "run2.mjs"
 Cohesion: 0.08
-Nodes (61): 2.1. Priorytet P0 — MUSI BYĆ PRZED `run3`, 2.2. Priorytet P1 — Szlif po pierwszym odbiorze wizualnym, 2. Lista braków („fundamenty”) z priorytetem P0 / P1, A. Zmiany w kodzie silnika (Etap A — ok. 30 linii TS), B. Nowe materiały powierzchniowe, profil pogody i tekstury (Etap A/C — dane + zasoby), circulation(), closedFlight(), escalator() (+53 more)
+Nodes (56): circulation(), closedFlight(), escalator(), generate(), rails(), shots, SLOPE, stairwell() (+48 more)
 
 ### Community 53 - "buildM10.mjs"
-Cohesion: 0.05
-Nodes (34): LayerManager, blocks, floorAt(), floors, gap(), Mark, masonry, Point (+26 more)
+Cohesion: 0.14
+Nodes (17): addEncounter(), B(), block(), briefing, cover(), debrief, gate(), level (+9 more)
 
-### Community 54 - "hubCampaign.test.ts"
-Cohesion: 0.11
-Nodes (22): Reakcje mieszkańców na przybycie do kryjówki, Kryjówka po misjach (S2-03, S7-01), Znaczniki reakcji, createHubGreetings(), HubArrival, HubArrivalContext, hubArrivalContext(), HubArrivalKind (+14 more)
+### Community 54 - "HubArrival"
+Cohesion: 0.16
+Nodes (7): Reakcje mieszkańców na przybycie do kryjówki, Znaczniki reakcji, HubDialog, HubArrival, reactionPool(), NpcLine, NpcText
 
 ### Community 55 - "hubLayout.test.ts"
-Cohesion: 0.10
-Nodes (15): Fauna kryjówki, HUB_STATION_IDS, loadHubInteractions(), bodyBlocks, campaignStages(), Copy, Data, floorBlocks (+7 more)
+Cohesion: 0.08
+Nodes (26): Fauna kryjówki, applyCampaignTexts(), applyHubCampaign(), assertCampaignMissions(), campaignNpc(), campaignVisible(), collectCampaignMissionIds(), contractFurniture (+18 more)
 
 ### Community 56 - "neoryder_sim.js"
-Cohesion: 0.12
-Nodes (21): ADR 0012 — wsadowa nawigacja i sąsiedztwo AI, Pomiar i decyzja, Uruchamianie i powtarzanie pomiaru, Wynik na Windows, Node 22.13.0, binary, cachedTextDecoder, decodeText(), getArrayU32FromWasm0() (+13 more)
+Cohesion: 0.07
+Nodes (33): ADR 0012 — wsadowa nawigacja i sąsiedztwo AI, Pomiar i decyzja, Uruchamianie i powtarzanie pomiaru, Wynik na Windows, Node 22.13.0, binary, cachedTextDecoder, decodeText(), getArrayU32FromWasm0() (+25 more)
 
 ### Community 57 - "buildM16.mjs"
 Cohesion: 0.08
 Nodes (33): Wykrywanie w spotkaniach, alarm, begin(), block(), bounds, box(), decal(), dialogue (+25 more)
 
 ### Community 58 - "Boss"
-Cohesion: 0.09
-Nodes (17): Boss (F3-16) — `src/enemies/boss.ts`, Boss, BossDependencies, BossHealth, BossMinion, copy(), BossPattern, ShieldPattern (+9 more)
+Cohesion: 0.11
+Nodes (5): Boss, BossPattern, ShieldPattern, BarrierPattern, LindArena
 
 ### Community 59 - "loadSettings"
 Cohesion: 0.03
-Nodes (132): Dźwięki UI, Ekrany U1, Komponenty (`src/ui/theme/components.css` + `src/ui/components/*.ts`), Kryjówka (U2), Menedżer warstw, Pasek akcji, Run i tryby (U3), Skala interfejsu (+124 more)
+Nodes (105): Dźwięki UI, Ekrany U1, Komponenty (`src/ui/theme/components.css` + `src/ui/components/*.ts`), Kryjówka (U2), Menedżer warstw, Pasek akcji, Run i tryby (U3), System interfejsu („Neon Noir console”) (+97 more)
 
 ### Community 60 - "MetaManager"
 Cohesion: 0.02
-Nodes (105): 5. Zapis runu, 10. Kryjówka (hub), 11. Debug i testy, 1. Stan meta-progresu, 2. Nagrody za run, 3. Poziom postaci, 4. Drzewka talentów, 6. Odblokowania i ekwipunek z warsztatu (+97 more)
+Nodes (122): 1. Stan meta-progresu, 2. Nagrody za run, 8. Zapis, Ekwipunek i synergie (F2-15, F2-16), Integracja runu z meta (F4-06) — `src/progression/metaSave.ts`, `src/ui/metaCommands.ts`, `src/scenes/run.ts`, Kontrakty F4 (zatwierdzone 2026-11-15, ADR 0007), Naszywki Iskry — osiągnięcia (S4b-01), Poziom zagrożenia (F4-05) — `src/world/threat.ts`, `src/enemies/manager.ts` (+114 more)
 
 ### Community 61 - "Pełne prompty wysłane do generatora"
 Cohesion: 0.06
 Nodes (34): arrow — signs, 512×256, asphalt_puddles — surfaces, 1024×1024, asphalt — surfaces, 1024×1024, bar_24h — signs, 512×256, bar_mleczny — signs, 512×256, brick — surfaces, 1024×1024, cat_cafe — signs, 512×256, concrete — surfaces, 1024×1024 (+26 more)
 
 ### Community 62 - "fppBlade.ts"
-Cohesion: 0.12
+Cohesion: 0.11
 Nodes (18): BladeDefinition, BladeView, BladePose, easeInOut(), easeOut(), EXECUTION_SWING, FppBlade, Hand (+10 more)
 
 ### Community 63 - "buildM12.mjs"
@@ -742,63 +767,59 @@ Nodes (19): M04 — Ładunek klasy K, block(), box(), decal(), deck(), encounter
 
 ### Community 64 - "musicSchema.ts"
 Cohesion: 0.06
-Nodes (41): CompiledLoop, MusicSystemOptions, MusicTimer, Run, ScheduledEvent, actPalettesSchema, ALL_MUSIC_LOOPS, CALM_VARIANTS (+33 more)
+Nodes (42): CompiledLoop, MusicSystem, MusicTimer, Run, ScheduledEvent, actPalettesSchema, ALL_MUSIC_LOOPS, CALM_VARIANTS (+34 more)
 
-### Community 65 - "enemyView.ts"
-Cohesion: 0.02
-Nodes (97): Boss — F3-16, Boss: wezwanie i tarcza łamana — F3-17, Chimera, Dodawanie wariantu i archetypu, Dowódca oddziału uderzeniowego Orbis, Dr Agata Lind, Kontrola modeli CC0 w 30 sekund, Nawigacja, ruch i animacja (+89 more)
+### Community 65 - "EnemyView"
+Cohesion: 0.07
+Nodes (11): Dane — `src/data/allies/*.json`, gaitWeights(), rifleman(), EnemyFlinch, defaultModel(), EnemyView, markGlowNoOutline(), ShieldHeadClearance (+3 more)
 
 ### Community 66 - "Arena"
-Cohesion: 0.05
-Nodes (15): Ekrany ładowania: splasharty i porady, Przygotowanie modeli instancji dużych aren (ADR 0011), Z3: wykończenia ostrzem, Z8: widoki i kamera debug, Port kontenerowy (arena Przejęcie), Zestaw „port i zajezdnia” (ADR 0011), Wynikłe z zadań F3, queryAllyProgress() (+7 more)
+Cohesion: 0.06
+Nodes (18): 5. Łatki definicji (zmiana działania przez dane), Arena wyzwań F6, Nieskończona strefa (F6), Łatki definicji i ResolvedLoadout (F4-03) — `src/progression/patches.ts`, Katalog, Zestaw aren Przejęcia: estakada i targ na dachach, Zestaw „port i zajezdnia” (ADR 0011), Drużyna w innych trybach (+10 more)
 
-### Community 67 - "auditMap"
-Cohesion: 0.12
-Nodes (33): vec3(), viewpoints(), look(), close(), open(), auditMap(), behindWall(), color() (+25 more)
+### Community 67 - "seed"
+Cohesion: 0.05
+Nodes (40): 1. Mapa sektora: graf warstwowy z seeda, 10. Kryjówka (hub), 11. Debug i testy, 3. Poziom postaci, 4. Drzewka talentów, 6. Odblokowania i ekwipunek z warsztatu, 7. Poziom zagrożenia, 9. Zdarzenia (do `GameEvents`) (+32 more)
 
 ### Community 68 - "warehouse_abandoned.py"
-Cohesion: 0.08
-Nodes (39): burn_barrel(), candle_shrine(), cardboard_scatter(), catwalk_collapsed(), ceiling_lamp_dangling(), debris_pile(), forklift_wreck(), main() (+31 more)
+Cohesion: 0.07
+Nodes (47): abstract_sculpture(), armored_limo(), planter(), chunk(), rubble_pile(), loft(), burn_barrel(), candle_shrine() (+39 more)
 
-### Community 69 - "AllySquad"
-Cohesion: 0.08
-Nodes (9): Drużyna w innych trybach, Render i HUD, SquadOrder, allyLevel(), allyStats(), AllySquad, pose(), SquadPresenter (+1 more)
-
-### Community 70 - "powers/registry.ts"
-Cohesion: 0.02
-Nodes (94): 1. Bronie: tryby strzału w kodzie, liczby w danych, 2. Moce: jeden interfejs i rejestr, 4. Skupienie: osobna skala czasu gracza, 5. Synergie na tagach (dane), 6. AI: tokeny ataku i sloty flankowania, 7. Balans: symulacja TTK z danych, ADR 0004 — Architektura arsenału (F2), Konsekwencje dla kontraktów (`docs/api.md`, dopisać przy starcie F2) (+86 more)
+### Community 70 - "meleeTest.ts"
+Cohesion: 0.04
+Nodes (64): 2. Moce: jeden interfejs i rejestr, 05 Rejestr mocy, drugi slot, Fala uderzeniowa, 08 Bariera, Ekwipunek (F2-15), Błyskawica (`chain.json`, `kind: 'chain'`, F2-07), Dwa sloty, Fala uderzeniowa (`shockwave.json`, klawisz E w push-test), Pchnięcie Rezonansu (`ResonancePush`, klawisz F) (+56 more)
 
 ### Community 71 - "AudioBackend"
 Cohesion: 0.11
 Nodes (22): block(), bounds, briefing, debrief, decal(), files, furnishing(), level (+14 more)
 
 ### Community 72 - "1. Ocena ogólna"
-Cohesion: 0.09
-Nodes (22): 1. Ocena ogólna, 2. Lista konkretnych błędów w danych JSON, 3. Plan poprawek gotowy dla programisty, 4. Kryteria odbioru (co musi być widać po poprawkach), A. Obiekty bez zaczepienia (wiszące w powietrzu), Audyt level designu i plan poprawek mapy `bossRoom` (*Sala zarządu Kurogane Arms*), B. Modele bez kolizji w grywalnej przestrzeni i przenikanie, C. Duplikaty w danych (+14 more)
-
-### Community 73 - "missionBalance.ts"
 Cohesion: 0.08
-Nodes (42): simulateFreeplay(), simulateHourSet(), varietySeeds, analyzeAct(), attackDps(), changes(), EncounterRules, fallbackTtk() (+34 more)
+Nodes (24): 1. Ocena ogólna, 2. Lista konkretnych błędów w danych JSON, 3. Plan poprawek gotowy dla programisty, 4. Kryteria odbioru (co musi być widać po poprawkach), 5. Wdrożenie, A. Obiekty bez zaczepienia (wiszące w powietrzu), Audyt level designu i plan poprawek mapy `bossRoom` (*Sala zarządu Kurogane Arms*), B. Modele bez kolizji w grywalnej przestrzeni i przenikanie (+16 more)
 
-### Community 74 - "vitest"
-Cohesion: 0.02
-Nodes (76): Priorytet 3 — Kalkomanie tłumaczące zagadkę na posadzce i detale ścian (`decals[0..7]`), vitest, RenderInfoSnapshot, wallDecalFitsBlock(), loadHubLayout(), point, blank(), rect() (+68 more)
+### Community 73 - "endless.ts"
+Cohesion: 0.17
+Nodes (20): simulateFreeplay(), simulateHourSet(), varietySeeds, rollArenaMutator(), count, endless, endlessEvent(), endlessImplantOffers() (+12 more)
 
-### Community 75 - "themes.ts"
-Cohesion: 0.08
-Nodes (29): Motywy i miejska oprawa renderu (Neon Noir), Dodawanie obiektu, Grubość i zanik tuszu z odległością, Horyzont i zasięg widzenia, Integracja w main.ts, Kasetony emisyjne bez bloomu (run2, E3), Koszt i kontrola, Motywy Neon Noir (+21 more)
+### Community 74 - "rooms.ts"
+Cohesion: 0.03
+Nodes (47): loadLazyRoomDefinitions(), loadRoomDefinitions(), modules, roomDefinitions, loadRoom(), nearWall, start, newRooms (+39 more)
+
+### Community 75 - "outline.ts"
+Cohesion: 0.11
+Nodes (22): Mechanizm, Ograniczenia, Pomiar i debug, Rozgrzewka renderu (wczytywanie sceny), Wyniki, compileForPass(), createRenderPipeline(), disableCulling() (+14 more)
 
 ### Community 76 - "TalentSystem"
 Cohesion: 0.13
-Nodes (11): Debug, Drzewka i progi, `resolveTalents` i `TalentSystem`, System: Drzewka talentów (F4-04), Testy, Walidacja danych (`talentSchema.ts`), Zakup i reset, ImplantHealthTarget (+3 more)
+Nodes (13): 09 Implanty, Debug, Drzewka i progi, Efekty węzła (`effects`), `resolveTalents` i `TalentSystem`, System: Drzewka talentów (F4-04), Testy, Walidacja danych (`talentSchema.ts`) (+5 more)
 
 ### Community 77 - "Dialogi — mapa nagrań głosu"
 Cohesion: 0.06
 Nodes (33): Dialogi — mapa nagrań głosu, Kryjówka — goście kampanii, Kryjówka — kwestie kampanii, Kryjówka — reakcje i powitania, Kryjówka — rozmowa z graczem, Kryjówka — rozmowy NPC, Misje — m01-maszty, Misje — m02-punkt-kontrolny (+25 more)
 
 ### Community 78 - "panel"
-Cohesion: 0.06
-Nodes (89): boards(), box(), component(), fish(), point(), fit(), frame(), gourd() (+81 more)
+Cohesion: 0.05
+Nodes (91): main(), surgical_robot(), turned(), boards(), box(), component(), fish(), point() (+83 more)
 
 ### Community 79 - "SynergySystem"
 Cohesion: 0.09
@@ -809,36 +830,36 @@ Cohesion: 0.09
 Nodes (28): runs-on, steps, timeout-minutes, runs-on, steps, timeout-minutes, needs, runs-on (+20 more)
 
 ### Community 81 - "Stats"
-Cohesion: 0.03
-Nodes (153): Architektura (obowiązuje każdego agenta), ADR 0003 — Kontrakty fazy F1, Decyzje, Konsekwencje dla zadań F1, Kontrakty, 3. Statusy przez obrażenia, Cywile w pokojach walki, Zdarzenia (`GameEvents`) (+145 more)
+Cohesion: 0.02
+Nodes (277): Architektura (obowiązuje każdego agenta), ADR 0003 — Kontrakty fazy F1, Decyzje, Konsekwencje dla zadań F1, Kontrakty, 1. Bronie: tryby strzału w kodzie, liczby w danych, 3. Statusy przez obrażenia, 4. Każdy pokój = nowy świat Rapier i nowa instancja sceny (+269 more)
 
 ### Community 82 - "NEORYDER — Game Design Document"
 Cohesion: 0.07
 Nodes (26): 10. Tryby gry, 11. Styl wizualny i audio, 12. Świat i frakcje (szkic), 13. Zakres demo (F7), 14. Zakres F1 (bieżąca faza), 15. Poza zakresem (nie robimy w demo), 16. Ryzyka i zasady produkcji, 1. Wizja i pitch (+18 more)
 
-### Community 83 - "missionM17Level.test.ts"
-Cohesion: 0.04
-Nodes (18): Oświetlenie, BlackoutView, gridBrightness(), ChorusView, blackoutLightScale, IdaGlowView, StyleLights, createDisplayPanels() (+10 more)
+### Community 83 - "CameraPose"
+Cohesion: 0.08
+Nodes (8): Oświetlenie, BlackoutView, gridBrightness(), MastRainView, CameraPose, MissionRoom, ShutdownMissionRoom, TabletMissionRoom
 
 ### Community 84 - "SynergySystem"
-Cohesion: 0.07
-Nodes (24): Ekran wyboru buildu i fale F2 (F2-17), Dane, zdarzenia i widok, Kontrola w 30 sekund, Przedmiot w ręku, Integracja z `RoomScene` i sprawdzenie w 30 sekund, API, Brak pętli, Dane w grze (+16 more)
+Cohesion: 0.10
+Nodes (15): Ekran wyboru buildu i fale F2 (F2-17), Brak pętli, Dane w grze, Efekty (`effects`, co najmniej jeden), F3-10: implanty i progi, Jak dodać synergię, Jak sprawdzić, Kolejność wykonania w `fire(event, facts)` (+7 more)
 
 ### Community 85 - "fppMaterials.ts"
 Cohesion: 0.09
-Nodes (17): slashWave, arcRibbon(), loadModel(), addRim(), applyFppSurfaces(), cache, fppGlowTexture(), fppImpactMaterial() (+9 more)
+Nodes (14): slashWave, arcRibbon(), loadModel(), addRim(), applyFppSurfaces(), cache, fppGlowTexture(), fppImpactMaterial() (+6 more)
 
 ### Community 86 - "buildM18.mjs"
 Cohesion: 0.09
 Nodes (30): amplifiers, ampPositions, block(), bounds, cable(), chorus, civilian(), emitter (+22 more)
 
 ### Community 87 - "fppBladeFx.ts"
-Cohesion: 0.11
-Nodes (14): BladeEdge, bladeEdges(), BladeFxItem, BladeUniforms, cachedEdges(), edgeCache, FppBladeFx, FppBladeFxOptions (+6 more)
+Cohesion: 0.12
+Nodes (15): BladeEdge, bladeEdges(), BladeFxItem, BladeUniforms, cachedEdges(), edgeCache, FppBladeFx, FppBladeFxOptions (+7 more)
 
-### Community 88 - "HtmlRunScreens"
-Cohesion: 0.04
-Nodes (40): Menu i mapa sektora — F3-13, Splasharty i porady ładowania, Podłączenia, getLiteFx(), BootSplash, readSplashAct(), showBootSplash(), getTips() (+32 more)
+### Community 88 - "textClarity.test.ts"
+Cohesion: 0.03
+Nodes (44): Wersja, sterowanie, zgłoszenia, Czytelność tekstów — S10-01, Pierwsze minuty w kryjówce, Podłączenia, Weryfikacja, CoolingPhase, districtName(), createMetaBar() (+36 more)
 
 ### Community 89 - "Zarys fabuły — NEORYDER"
 Cohesion: 0.08
@@ -849,16 +870,16 @@ Cohesion: 0.08
 Nodes (23): Bronie laserowe (ścieżka Strzelec), F1 — Prototyp walki (vertical slice „feel”), F2 — Arsenał i ścieżki buildów, F3 — Pętla runu (roguelite), F4 — Meta-progres i kryjówka, F5 — Misje i fabuła, F6 — Freeplay, F7 — Polish, balans i demo (+15 more)
 
 ### Community 91 - "mapAudit.ts"
-Cohesion: 0.06
-Nodes (45): LoadedMapScene, AuditFinding, AuditMapData, Block, Decor, Model, Panel, Placed (+37 more)
+Cohesion: 0.03
+Nodes (110): vec3(), viewpoints(), close(), open(), AuditFinding, auditMap(), behindWall(), color() (+102 more)
 
 ### Community 92 - "run6.py"
-Cohesion: 0.13
-Nodes (30): build(), clamp_reserved_hsv(), encode(), flood_green_key(), prepare(), update_index(), verify(), build() (+22 more)
+Cohesion: 0.14
+Nodes (28): build(), clamp_reserved_hsv(), encode(), update_index(), verify(), build(), export(), update_index() (+20 more)
 
 ### Community 93 - "_run15Club.mjs"
-Cohesion: 0.08
-Nodes (40): generate(), dress(), livingTanks(), shoal(), shots, ceiling, doorWall(), glass() (+32 more)
+Cohesion: 0.13
+Nodes (23): generate(), backstage(), bar(), danceFloor(), dress(), eggs(), FLOOR, foyer() (+15 more)
 
 ### Community 94 - "Balans F2 — symulacja TTK"
 Cohesion: 0.13
@@ -873,28 +894,28 @@ Cohesion: 0.08
 Nodes (25): arcade — sign, 512×256, beer — sign, 512×256, cocktail — sign, 512×512, crack_floor — decal, 512×512, floor_stop — decal, 512×512, graffiti_piece — decal, 512×512, graffiti_tag3 — decal, 512×512, holo_cat — holo, 512×1024 (+17 more)
 
 ### Community 97 - "API między modułami (kontrakty)"
-Cohesion: 0.09
-Nodes (21): API między modułami (kontrakty), Arena wyzwań F6, Arsenał drugiej generacji, Debug — `window.__neoryder`, Dostępność R25, EventBus — `src/core/events.ts`, Finał na Koronie, Fizyka — `src/physics/` (+13 more)
+Cohesion: 0.05
+Nodes (36): API między modułami (kontrakty), Arsenał drugiej generacji, Debug — `window.__neoryder`, Dekoracyjni więźniowie — run14, Dostępność R25, EventBus — `src/core/events.ts`, Finał na Koronie, Fizyka — `src/physics/` (+28 more)
 
-### Community 98 - "HubPanel"
-Cohesion: 0.15
-Nodes (8): HubSceneOptions, HubPanel, HtmlHubScreens, HubPanelRegistry, active, create(), createHosted(), createTabbed()
+### Community 98 - "hub.ts"
+Cohesion: 0.04
+Nodes (36): Spadek napięcia, setPowerLevel(), DEFAULT_PANELS, EMPTY_ACTIONS, HubSceneOptions, IDLE_BLADE, META_EVENTS, SEAT_MOVE_ACTIONS (+28 more)
 
 ### Community 99 - "EscortNpc"
-Cohesion: 0.13
-Nodes (6): EscortNavigation, EscortNpc, horizontal(), evac, run(), straight
+Cohesion: 0.11
+Nodes (9): EscortNavigation, EscortNpc, horizontal(), distance(), MissionEscort, evac, run(), straight (+1 more)
 
-### Community 100 - "Tuning"
-Cohesion: 0.02
-Nodes (82): Zapis — `src/core/save.ts`, Co łączy, Helixa Dynamics, Efekty statusów na wrogach, Szlif efektów walki (Neon Noir), Zdarzenia i sylwetka, AudioSystemOptions, Tuning (+74 more)
+### Community 100 - "roomScene.ts"
+Cohesion: 0.01
+Nodes (179): ADR-0007, Wymagania, Co łączy, Dodanie sceny debug, Pasek zdrowia i poziom nad wrogiem, Szlif efektów walki (Neon Noir), Zdarzenia i sylwetka, Ekwipunek areny (F2-15) (+171 more)
 
 ### Community 101 - "RailPayload"
-Cohesion: 0.09
-Nodes (9): PayloadMissionRoom, PayloadTest, lerpPose(), PayloadView, horizontal(), PayloadHooks, RailPayload, payloadScene() (+1 more)
+Cohesion: 0.13
+Nodes (5): PayloadMissionRoom, PayloadTest, PayloadView, ZoneMarker, payloadScene()
 
 ### Community 102 - "EscortMissionRoom"
-Cohesion: 0.18
-Nodes (4): EscortMissionRoom, distance(), MissionEscort, tickEscort()
+Cohesion: 0.19
+Nodes (3): EscortMissionRoom, lerpPose(), EscortSnapshot
 
 ### Community 103 - "ref_node_url"
 Cohesion: 0.24
@@ -905,12 +926,12 @@ Cohesion: 0.09
 Nodes (30): args, ask(), contactSheet(), generatorFiles(), inside(), inspectShot(), launch(), maps (+22 more)
 
 ### Community 105 - "speedrunModel.ts"
-Cohesion: 0.36
-Nodes (6): Bot misji fabularnych, distance(), missionRoute(), modelSpeedruns(), Point, sustainedSpeed()
+Cohesion: 0.23
+Nodes (10): Bot misji, Bot misji fabularnych, generateBalance(), permutations(), runBalance(), distance(), missionRoute(), modelSpeedruns() (+2 more)
 
 ### Community 106 - "HubFaunaRuntime"
-Cohesion: 0.10
-Nodes (10): HubFauna, HubFaunaRuntime, pose(), remember(), FaunaGround, hubLayoutSchema, standingNpcs(), renderSound() (+2 more)
+Cohesion: 0.07
+Nodes (20): AnimalView, CatClip, catClip(), CatView, HubFauna, loader, CatRuntime, FaunaPose (+12 more)
 
 ### Community 107 - "MissionScene"
 Cohesion: 0.18
@@ -921,40 +942,40 @@ Cohesion: 0.10
 Nodes (21): accessors, animations, bin, binHead, body, bufferViews, chunks, CLIPS (+13 more)
 
 ### Community 109 - "Assety 3D — konwencje i katalog"
+Cohesion: 0.05
+Nodes (36): Assety 3D — konwencje i katalog, Budowanie i kontrola wizualna, Elektrownia fuzyjna (run8) — poprawki modeli, Galeria handlowa (run2), `hub_cat.glb` (kot Węgielek), Katalog i odbiór wizualny, Konwencje (obowiązkowe dla nowych modeli), Kryjówka — cywil NPC i kot (+28 more)
+
+### Community 110 - "runScene.test.ts"
 Cohesion: 0.07
-Nodes (29): Assety 3D — konwencje i katalog, Biurowiec Kurogane Arms (run4), Budowanie i kontrola wizualna, Elektrownia fuzyjna (run8) — poprawki modeli, Galeria handlowa (run2), Katalog, Katalog i odbiór wizualny, Konwencje (obowiązkowe dla nowych modeli) (+21 more)
+Nodes (18): Wyzwanie dnia, 14 Ekrany nagrody, sklepu i odpoczynku, RunSceneOptions, RunScreenActions, RunScreens, RunScreenView, RunScreen, Screens (+10 more)
 
-### Community 110 - ".flushTransitions"
-Cohesion: 0.10
-Nodes (5): mountWeatherControls(), WeatherTest, AchievementToast, advanceRewardDelay(), advanceVictoryHold()
-
-### Community 111 - "fppViewModel.ts"
-Cohesion: 0.15
-Nodes (14): Gest mocy i wolna lewa dłoń, Render przegubowych dłoni, Wygląd przedmiotów FPP (czysto wizualny), Zamiana i kołysanie, Dłonie FPP — animacja, HeldItemView, FppBlasterOptions, FppMotion (+6 more)
+### Community 111 - "Tuning"
+Cohesion: 0.04
+Nodes (46): ambienceAttenuation(), POWERED_AMBIENCE, selectAmbience(), ambienceKindSchema, ambienceSchema, ambienceSourceSchema, loadAmbience(), AudioSystemOptions (+38 more)
 
 ### Community 112 - "build_assets.py"
-Cohesion: 0.03
-Nodes (82): bm_box(), bm_ico(), bm_prism(), build_enemy_cc0(), at(), horn(), piece(), plate() (+74 more)
+Cohesion: 0.05
+Nodes (59): bm_box(), bm_ico(), bm_merge(), bm_prism(), build_blade_staff(), build_enemy_cc0(), at(), horn() (+51 more)
 
 ### Community 113 - "ReplaySession"
-Cohesion: 0.09
-Nodes (12): Replay R24, ReplayFile, ReplayPlayer, ReplayRecorder, ReplayChoices, ReplaySession, active, confirmModal() (+4 more)
+Cohesion: 0.05
+Nodes (42): Replay R24, actions, Change, changeSchema, headerSchema, index, MouseSettings, ReplayFile (+34 more)
 
 ### Community 114 - "loadSettings"
-Cohesion: 0.08
-Nodes (17): BindingOverrides, TutorialMachine, markTutorialDone(), TutorialCondition, tutorialConditionSchema, tutorialDoneKey, tutorialEvents, tutorialEventSchema (+9 more)
+Cohesion: 0.13
+Nodes (4): TutorialMachine, TutorialStep, Tutorial, TutorialPanel
 
 ### Community 115 - "sys"
-Cohesion: 0.17
-Nodes (19): export(), palette(), export(), studio(), export(), export(), fit_dimensions(), color() (+11 more)
+Cohesion: 0.14
+Nodes (23): export(), palette(), export(), studio(), export(), export(), fit_dimensions(), color() (+15 more)
 
-### Community 116 - "ScatterProps"
-Cohesion: 0.16
-Nodes (6): Wywracalne dekoracje (fizyka B-P3), ScatterRenderer, rotate(), ScatterProps, yawQuat(), setup()
+### Community 116 - "splash.test.ts"
+Cohesion: 0.10
+Nodes (27): Ekrany ładowania: splasharty i porady, Splasharty i porady ładowania, hashSeed(), getLiteFx(), BootSplash, readSplashAct(), showBootSplash(), getTips() (+19 more)
 
 ### Community 117 - "fppInspect.ts"
 Cohesion: 0.15
-Nodes (10): HeldKind, blend(), FppInspect, InspectKey, inspectPose(), InspectTuning, Pose, smoothstep() (+2 more)
+Nodes (9): blend(), FppInspect, InspectKey, inspectPose(), InspectTuning, Pose, smoothstep(), Triple (+1 more)
 
 ### Community 118 - "compilerOptions"
 Cohesion: 0.11
@@ -965,84 +986,84 @@ Cohesion: 0.12
 Nodes (16): 10. Dźwięk otoczenia i pociąg, 11. Migotanie świateł, napisów i spadek napięcia (`hub dip`), 12. Wydajność (licznik FPS w trybie debug), 13. Uwagi do „feel”, 1. Ekrany ładowania, 2. Spacer po strefach (`hub tp` / `hub look`), 3. Mieszkańcy (23 NPC), 4. Podsłuchane rozmowy (+8 more)
 
 ### Community 120 - "neonStreet"
-Cohesion: 0.05
-Nodes (101): 2. Realizacja na istniejącej pętli (bez przepisywania zapisu i nagród), Montaż bloków pokoju (skala do kolizji), 1. Ocena obecnego stanu, 2. Koncepcja miejsca w świecie gry i różnica wobec `bossRoom`, 4. Kryteria odbioru dla zrzutów po zmianach, Audyt level designu i plan przebudowy mapy `arena` (_Nielegalny Ring Walk „Klatka”_), Czym jest to miejsce: _Nielegalny Ring Walk „Klatka” (Podziemny Krąg Iskry w Dolnym Mieście)_, Czytelność (2,5 / 5) (+93 more)
-
-### Community 121 - "achievementsSchema.ts"
 Cohesion: 0.06
-Nodes (50): AchievementsState, RunAchievementProgress, ACHIEVEMENT_IDS, ACHIEVEMENT_RULES, achievementProgress(), addCounter(), characterLevel(), DamageCategory (+42 more)
+Nodes (82): 2. Realizacja na istniejącej pętli (bez przepisywania zapisu i nagród), 5. Wdrożenie, Korekta po przeglądzie zrzutów „after”, Priorytet 2 — Likwidacja czarnego kloca `blocks[13]` i budowa architektury 4-kolumnowej Rotundy, okapów i nadproży (`weather`, `blocks`, `rainShelters`), Klimat (1,5 / 5), Wymagane zmiany kodu (analiza `RoomScene`, `HazardView` i opcjonalnego `workArea`), Priorytet 1 — Architektura bramownicy wagowej, portali śluz i bocznych zadaszeń (`blocks[7..13]` + `rainShelters`), Wymagane zmiany kodu (analiza `RoomScene`, `GrabPuzzleView` i dokumentacji) (+74 more)
+
+### Community 121 - "meta.ts"
+Cohesion: 0.02
+Nodes (160): Talenty (F4-04) — `src/progression/talents.ts`, `src/progression/meta.ts`, 01 Kontrakty F4, Debug i testy, Format łatki, Przykłady, resolveLoadout, Łatki definicji i ResolvedLoadout — F4-03, Ścieżki (+152 more)
 
 ### Community 122 - "Narzędzia i prompty tekstur NEORYDER"
 Cohesion: 0.13
 Nodes (15): Drugi pakiet — 17 tekstur (2026-11-15), Kontrola i ponowne generowanie, labels — chroma green background #00ff00, Narzędzia i prompty tekstur NEORYDER, Odtworzenie, Pakiet run3 — Etap C, Pakiet run5 — med, Pakiet run6 — targ (+7 more)
 
 ### Community 123 - "BloomPass"
-Cohesion: 0.06
-Nodes (21): Atmosfera i głębia, Kolejność w shaderze kompozycji, Kompozycja końcowa i impulsy, Koszt, Parametry `tuning.render`, Pipeline stylu, Z20 — selektywna maska z głębią koloru, bloomDepthVisible() (+13 more)
+Cohesion: 0.12
+Nodes (7): Z20 — selektywna maska z głębią koloru, BloomPass, isEmissive(), FullscreenPass, StylePipeline, PostFxPass, ReflectionPass
 
 ### Community 124 - "Starcia w kolejności sekcji"
 Cohesion: 0.10
 Nodes (21): m01-maszty — Maszty, m02-punkt-kontrolny — Punkt kontrolny, m03-list-przewozowy — List przewozowy, m04-ladunek-klasy-k — Ładunek klasy K, m05-adiutant — Adiutant, m06-odlewnia — Odlewnia, m07-nocny-dyzur — Nocny dyżur, m08-kwarantanna — Kwarantanna (+13 more)
 
-### Community 125 - "CityDressing"
-Cohesion: 0.03
-Nodes (83): Migotanie oprawy, Estakada, dachy, doki (duże areny, ADR 0011), 3. Plan zmian gotowy dla programisty, 5. Wdrożenie, Korekta po przeglądzie zrzutów „after”, Priorytet 1 — Motyw Neon Noir, materiały istniejących bloków i naprawa geometrii `blocks[0..15]`, Priorytet 2 — Rozbudowa geometrii `blocks` (bramownica ringu, zadaszenia doków, średnie podesty skokowe, wysokie osłony obwodowe i fasady tła), Priorytet 3 — Oświetlenie punktowe (`lights[0..7]`, dokładnie 8 źródeł w limicie ADR 0006 pkt 7) (+75 more)
+### Community 125 - "batchStaticGeometry"
+Cohesion: 0.09
+Nodes (37): Estakada, dachy, doki (duże areny, ADR 0011), Wymagane zmiany kodu (analiza obsługi pól w `src/scenes/arena.ts` względem `src/scenes/roomScene.ts`), 2.2. Priorytet P1 — MOŻE PÓŹNIEJ (po pierwszym wdrożeniu `run1`), 2. Lista braków („fundamenty”) z priorytetem, 4.1. Kryteria automatyczne (CLI i testy), 4.2. Kryteria wizualne i kompozycyjne (sprawdzalne na zrzutach PNG i w `?scene=map-walk&map=run1`), 4. Kryteria akceptacji (sprawdzalne w `mapAudit` i na zrzutach), 5.1. Etapy wdrożenia (+29 more)
 
 ### Community 126 - "hideoutAmbience.ts"
-Cohesion: 0.10
-Nodes (7): Żywa stacja, emissionAge(), HideoutAmbience, samePoint(), SpriteBatch, WaterSurface, FloodMissionRoom
+Cohesion: 0.21
+Nodes (4): emissionAge(), HideoutAmbience, samePoint(), SpriteBatch
 
-### Community 127 - "3. Plan zmian dla programisty"
-Cohesion: 0.11
-Nodes (18): 1. Ocena obecnego stanu, 1. Osłony i linie strzału (Sightlines), 2. Pętle ruchu (Movement Loops), 3. Plan zmian dla programisty, 3. Wysokości i obiekty interaktywne (Wertykalność i Rezonans), 4. Czytelność wrogów i przestrzeni, 4. Kryteria odbioru na zrzutach, Audyt level designu i plan przebudowy pokoju walki `combatRing` (*Rotunda kolumnowa*) (+10 more)
+### Community 127 - "arena"
+Cohesion: 0.03
+Nodes (81): Montaż bloków pokoju (skala do kolizji), 1. Ocena obecnego stanu, 2. Koncepcja miejsca w świecie gry i różnica wobec `bossRoom`, 4. Kryteria odbioru dla zrzutów po zmianach, Audyt level designu i plan przebudowy mapy `arena` (_Nielegalny Ring Walk „Klatka”_), Czym jest to miejsce: _Nielegalny Ring Walk „Klatka” (Podziemny Krąg Iskry w Dolnym Mieście)_, Czytelność (2,5 / 5), Dlaczego ta koncepcja idealnie pasuje do falowej areny (Arena / Endless / Mutatory) (+73 more)
 
 ### Community 128 - "NEORYDER — backlog rozwoju (etapy po kolei)"
-Cohesion: 0.13
-Nodes (15): NEORYDER — backlog rozwoju (etapy po kolei), S11-01 Publikacja dema, S11–S12 — publikacja, S12-01 Pierwsza aktualizacja, S2-01 Tablica misji, odprawa, cel w HUD, S2-02 „Maszty” — sabotaż trzech masztów, S2-03 Reakcja Kamiennej po Masztach, S2 — „Maszty” (+7 more)
+Cohesion: 0.04
+Nodes (56): NEORYDER — backlog rozwoju (etapy po kolei), S0-01 Bezpieczne rozliczenie runu po błędzie zapisu, S0-02 Playtest F2 — trzy czyste ścieżki, S0-03 Playtest F4 — 5 runów od zera, S0-04 Decyzje zakresowe D1, D2 (wstępnie), D4, S0-05 Splasharty wg aktu fabuły, S0-06 Róż podłogi areny bossa, S0-07 Celowanie pod PPM z bronią palną (+48 more)
 
-### Community 129 - "mapAuditRules.test.ts"
-Cohesion: 0.12
-Nodes (18): base, box(), car, cases, cost, enemy, Example, floor (+10 more)
+### Community 129 - "_run7Rooms.mjs"
+Cohesion: 0.30
+Nodes (28): 5.4. Plan generatora `tools/arenas/run/run7.mjs` i modułów pomocniczych `_run7*.mjs`, arcLamp(), biometricArch(), box(), ceilingCovePanel(), chandelierLinear(), deco(), holdingCageBars() (+20 more)
 
-### Community 130 - "ref_node_path"
-Cohesion: 0.06
-Nodes (26): { values }, dataDir, modelDir, here, [output, ...ids], seconds, url, { values } (+18 more)
+### Community 130 - "viewSweep.mjs"
+Cohesion: 0.07
+Nodes (20): { values }, seconds, url, { values }, def, ADR-0011, page, points (+12 more)
 
 ### Community 131 - "aquariumModels.ts"
 Cohesion: 0.07
 Nodes (50): Easter eggi, Fauna i siedlisko, Odbiór zrzutów i wydajność, Plan, Potok i kontrola, Przegląd błędów (2026-12-04), Przegląd wizualny (2026-12-04), Przejścia, posiłki i osłony (+42 more)
 
 ### Community 132 - "_hall.mjs"
+Cohesion: 0.05
+Nodes (129): 9.1 Runda poprawek po etapie D (XI 2026, ocena wyjściowa ok. 6,5–7/10), Plan stacji, M07 — Nocny dyżur, Kamerton — finał aktu II, Krzywa aktu I, M02 — uwolnienie kurierów, M05 — Adiutant, M08 — Kwarantanna (+121 more)
+
+### Community 133 - "resonanceWaveFx.ts"
+Cohesion: 0.20
+Nodes (8): ConeLike, isCone(), MAGENTA, material(), PALE, ResonanceWaveFx, Wave, Y
+
+### Community 134 - "RunManager"
 Cohesion: 0.06
-Nodes (111): 9.1 Runda poprawek po etapie D (XI 2026, ocena wyjściowa ok. 6,5–7/10), Plan stacji, buildHideout(), out, ARCH_N, ARCH_S, archSigns(), buildHall() (+103 more)
-
-### Community 133 - "hazardView.ts"
-Cohesion: 0.13
-Nodes (13): frameStep(), MAX_FRAME_STEP_S, UP, View, Wreck, ConeLike, isCone(), MAGENTA (+5 more)
-
-### Community 134 - "RunEconomy"
-Cohesion: 0.21
-Nodes (5): Nagrody i ekonomia (F3-10/11), F3-11: nagrody i ekonomia, F4-06: start z kryjówki i nagrody meta, RunEconomy, ShopItem
+Nodes (30): Misje (ADR 0008), Nagrody i ekonomia (F3-10/11), `RunState` i `RunSummary` (rozszerzenie `src/core/runTypes.ts`), Szturm S2b-02, Tryby areny S2b-01, 05 RunState i RunManager, F3-11: nagrody i ekonomia, F4-06: start z kryjówki i nagrody meta (+22 more)
 
 ### Community 135 - "3.5. Szczegółowy opis wszystkich 15 pomieszczeń — wyposażenie, osłony, linie strzału i rola w walce"
-Cohesion: 0.05
-Nodes (39): 10. `R10` — Sala Trofeów i Kolekcja Ostrzy „Sanktuarium Kurogane” (`L1`, `X ∈ [+12, +30], Z ∈ [-30, -18], y = +4.80 m`), 11. `R11` — Sypialnia Pułkownika i Garderoba „Apartament Główny” (`L1`, `X ∈ [-24, +4], Z ∈ [-42, -30], y = +4.80 m`), 12. `R12` — Prywatne Spa, Sauna i Łazienka Marmurowa (`L1`, `X ∈ [+4, +24], Z ∈ [-42, -30], y = +4.80 m`), 13. `R13` — Sala Tortur i Przesłuchań „Komora Wydobywania Danych” (`Piwnica B`, `X ∈ [-28, -10], Z ∈ [+16, +32], y = -4.80 m`), 14. `R14` — Prywatna Winiarnia i Degustatornia „Krypta Roczników” (`Piwnica B`, `X ∈ [-10, +10], Z ∈ [+16, +32], y = -4.80 m`), 15. `R15` — Podziemny Bunkier Ochrony, Serwerownia i Śluza Ewakuacyjna (`Piwnica B`, `X ∈ [+10, +28], Z ∈ [+16, +32], y = -4.80 m`), 1.2. Kluczowe nauczki z `run1`–`run4` zastosowane w `run7`, 1. Analiza silnika i nauczki z `run1`–`run4` oraz `bulwar1` (+31 more)
+Cohesion: 0.08
+Nodes (26): 10. `R10` — Sala Trofeów i Kolekcja Ostrzy „Sanktuarium Kurogane” (`L1`, `X ∈ [+12, +30], Z ∈ [-30, -18], y = +4.80 m`), 11. `R11` — Sypialnia Pułkownika i Garderoba „Apartament Główny” (`L1`, `X ∈ [-24, +4], Z ∈ [-42, -30], y = +4.80 m`), 12. `R12` — Prywatne Spa, Sauna i Łazienka Marmurowa (`L1`, `X ∈ [+4, +24], Z ∈ [-42, -30], y = +4.80 m`), 13. `R13` — Sala Tortur i Przesłuchań „Komora Wydobywania Danych” (`Piwnica B`, `X ∈ [-28, -10], Z ∈ [+16, +32], y = -4.80 m`), 14. `R14` — Prywatna Winiarnia i Degustatornia „Krypta Roczników” (`Piwnica B`, `X ∈ [-10, +10], Z ∈ [+16, +32], y = -4.80 m`), 15. `R15` — Podziemny Bunkier Ochrony, Serwerownia i Śluza Ewakuacyjna (`Piwnica B`, `X ∈ [+10, +28], Z ∈ [+16, +32], y = -4.80 m`), 1. `R1` — Hol Wejściowy i Foyer z Szatnią (`L0`, `X ∈ [-10, +10], Z ∈ [+4, +16], y = 0.00 m`), 2. `R2` — Wielki Dwukondygnacyjny Salon z Antresolą i Panoramą Lasu (`L0 + L1`, `X ∈ [-16, +16], Z ∈ [-18, +4], y = 0.00..9.60 m`) (+18 more)
 
 ### Community 136 - "drone"
-Cohesion: 0.03
-Nodes (93): Akt I — Huty (Kurogane Arms), Akt II — Bulwar i Taras (Helixa Dynamics), Akt III — Korona (Orbis Grid), Materiał z gry do wykorzystania w opisach map, Cel misji, Dialogi, Mapa, Misja 04 — Ładunek klasy K (+85 more)
+Cohesion: 0.02
+Nodes (95): Akt I — Huty (Kurogane Arms), Akt II — Bulwar i Taras (Helixa Dynamics), Akt III — Korona (Orbis Grid), Materiał z gry do wykorzystania w opisach map, Cel misji, Dialogi, Mapa, Misja 03 — List przewozowy (+87 more)
 
-### Community 137 - "_NpcBody"
-Cohesion: 0.27
-Nodes (3): _fill_rings(), _NpcBody, _support()
+### Community 137 - "_SkinMesh"
+Cohesion: 0.06
+Nodes (29): _cat_const(), _cat_mesh(), w_body(), _cat_tube(), center_of(), _fill_rings(), _npc_boots(), _npc_hood() (+21 more)
 
-### Community 138 - "ImplantSystem"
-Cohesion: 0.17
-Nodes (7): `ImplantSystem` i nakładanie na `Stats`, Implanty (F3-09), Pula implantów (24 definicje, 6 łańcuchów ulepszeń), implantSource(), ImplantSystem, ImplantTrigger, TalentTrigger
+### Community 138 - "roster.ts"
+Cohesion: 0.15
+Nodes (23): Drużyna w runie, trybach i na arenie — `src/allies/roster.ts`, healSquad(), isAllyUnlocked(), parseSquadParam(), sanitizeSquad(), scaleWavesForSquad(), squadCountScale(), squadHealthModifiers() (+15 more)
 
-### Community 139 - "EntityId"
-Cohesion: 0.03
-Nodes (54): Bronie (F2-03, F2-04), Ekran wyboru buildu i fale F2 (F2-17), Ekwipunek i synergie (F2-15, F2-16), Kontrakty F2 (zatwierdzone 2026-11-14, ADR 0004), Przedmiot w ręku (arena), Skupienie — skala czasu gracza (F2-06), Statusy (F2-01, F2-02), Wejście (F2-01) (+46 more)
+### Community 139 - "EnemyDirector"
+Cohesion: 0.11
+Nodes (9): F2-09 — przegląd zewnętrzny, Decyzje wspólne, Stan (2026-11-14), Tabela zadań, Zadania fazy F2 — Arsenał i ścieżki buildów, DirectorDeps, EnemyDirector, config() (+1 more)
 
 ### Community 140 - "Pakiet dużych aren — 2026-11-17"
 Cohesion: 0.14
@@ -1052,105 +1073,101 @@ Nodes (14): container_corrugated_graphite — surfaces, 1024×1024, container_co
 Cohesion: 0.10
 Nodes (23): approaches, block(), bounds, box(), colors, decal(), files, floorByRoom (+15 more)
 
-### Community 142 - "ADR 0005 — Pętla runu (F3)"
-Cohesion: 0.12
-Nodes (15): 10. Nowe zdarzenia (propozycja do `docs/api.md`, bez edycji teraz), 1. Mapa sektora: graf warstwowy z seeda, 2. Pokoje: ręcznie zrobione moduły w danych, 3. Budżet zagrożenia i fale pokoju, 6. Implanty per run, `Stats` i synergie na tagach, 7. Nagrody i ekonomia, 8. Boss: Dyrektor Ochrony Kurogane Arms, 9. UI i przepływ ekranów (+7 more)
+### Community 142 - "RunState"
+Cohesion: 0.03
+Nodes (62): 10. Nowe zdarzenia (propozycja do `docs/api.md`, bez edycji teraz), 2. Pokoje: ręcznie zrobione moduły w danych, 3. Budżet zagrożenia i fale pokoju, 5. Zapis runu, 6. Implanty per run, `Stats` i synergie na tagach, 7. Nagrody i ekonomia, 8. Boss: Dyrektor Ochrony Kurogane Arms, 9. UI i przepływ ekranów (+54 more)
 
 ### Community 143 - "build_player_arm"
 Cohesion: 0.07
-Nodes (23): build_player_arm(), finger_plate(), point(), palm_detail(), vertex(), _finger_point(), _finger_section(), _fpp_band() (+15 more)
+Nodes (25): build_player_arm(), finger_plate(), point(), palm_detail(), vertex(), _finger_point(), _finger_section(), _fpp_band() (+17 more)
 
-### Community 144 - "AchievementTracker"
-Cohesion: 0.23
-Nodes (6): Rozliczanie nagród i wznowienie runu (`RunScene`), AchievementTracker, Owner, setup(), V, applied()
-
-### Community 145 - "run12.mjs"
-Cohesion: 0.31
-Nodes (12): generate(), shell(), shots, camera(), frame(), lobby(), overhead, plaque() (+4 more)
+### Community 144 - "HitSparks"
+Cohesion: 0.05
+Nodes (39): Arena bossa bez różu (ADR 0006), Efekty statusów na wrogach, Iskry trafień, Odłamki drona, Odłamki otoczenia (fizyka B-P1), Odłamki wrogów — F1 #12, Ogień i dym otoczenia, Parametry (+31 more)
 
 ### Community 146 - "Decyzje"
 Cohesion: 0.14
 Nodes (13): ADR 0009 — Misje liniowe, Alternatywy odrzucone, D1. Osobna scena `mission`, D2. Poziom jako jedna ciągła mapa, D3. Struktura M01 „Maszty”, D4. Punkty kontrolne i zapis, D5. Wyposażenie i nagrody, D6. Zgodność i dostępność misji (+5 more)
 
 ### Community 147 - "Zadania"
-Cohesion: 0.08
-Nodes (19): F2-09 — przegląd zewnętrzny, 04 Ciągły laser i granat EMP, 06 Skupienie, 07 Błyskawica, 09 Chwyt i rzut, 10 Rzut ostrzem i dash-cięcie, 12 EnemyDirector, 13 Snajper i Dron (+11 more)
+Cohesion: 0.12
+Nodes (15): 02 StatusSystem, 04 Ciągły laser i granat EMP, 07 Błyskawica, 09 Chwyt i rzut, 10 Rzut ostrzem i dash-cięcie, 11 Warianty ostrzy, 12 EnemyDirector, 13 Snajper i Dron (+7 more)
 
-### Community 148 - "BossArenaFx"
-Cohesion: 0.05
-Nodes (31): Akord dr Lind, TTK bossa — `src/balance/simulator.ts`, Dyrektor Systemów Orbis Grid, HUD runu (F3-15), Arena bossa bez różu (ADR 0006), Odłamki drona, Odłamki wrogów — F1 #12, Ogień i dym otoczenia (+23 more)
+### Community 148 - "runHud.ts"
+Cohesion: 0.15
+Nodes (12): HUD runu (F3-15), BossBar, element(), mountBossBar(), restartAnimation(), ROMAN, roman(), element() (+4 more)
 
 ### Community 149 - "buildM15.mjs"
 Cohesion: 0.09
 Nodes (23): blocks, checkpoint(), completed, covers, east, encounter(), encounters, files (+15 more)
 
-### Community 150 - "hud.ts"
-Cohesion: 0.06
-Nodes (34): Ekran śmierci i wybór buildu, HUD — F1 #15, F2-15, nowy HUD, Integracja w scenie areny, Kontrola w 30 sekund, Kryjówka: przewodnik i objaśnienia — S10-01, S10-01: zapowiedzi ataków, Styl — wizjer hełmu, Układ (+26 more)
-
 ### Community 151 - "ref_node_path"
+Cohesion: 0.14
+Nodes (29): { values, positionals }, changedMaps(), hash(), inventory(), ledger(), ledgerPath, maps(), normalize() (+21 more)
+
+### Community 152 - "MissionRadio"
 Cohesion: 0.13
-Nodes (30): { values, positionals }, changed, changedMaps(), hash(), inventory(), ledger(), ledgerPath, maps() (+22 more)
+Nodes (6): Misje-runy: mapa, pokoje, cele (reguły do odtworzenia), Radio w trakcie misji, RadioQueue, MissionRadio, play(), step()
 
-### Community 152 - "NEORYDER — plan rozwoju (etapy po kolei, bez dat)"
-Cohesion: 0.18
-Nodes (11): 10. Kolejne rundy rozwoju (od 23 XI 2026), 1. Stan repozytorium — co potwierdzono, 2. Cel półrocza, 3. Założenia pojemności, 4. Etapy (kolejność), 5. Zależności (kolejność, której nie zmieniamy), 6. Decyzje właściciela, 7. Ryzyka (+3 more)
-
-### Community 153 - "runTypes.ts"
-Cohesion: 0.02
-Nodes (107): Konsekwencje dla kontraktów (`docs/api.md`, dopisać w F3-01 po akceptacji), 01 Kontrakty F3, Schemat danych (`ImplantDefinition`), EventType, MapNode, NodeType, RARITIES, RoomPlanner (+99 more)
+### Community 153 - "implants.ts"
+Cohesion: 0.05
+Nodes (56): Generator mapy (F3-02) — `src/world/sectorMap.ts`, Kontrakty F3 (zatwierdzone 2026-11-14, ADR 0005), Render dłoni FPP, Schematy zod danych F3 (F3-01), Wspólne typy runu — `src/core/runTypes.ts`, Zapis runu (F3-06) — `src/core/save.ts`, Zarządca stanu runu (F3-05) — `src/world/run.ts`, Zdarzenia dopisywane do `GameEvents` (F3-01) — `src/core/events.ts` (+48 more)
 
 ### Community 154 - "Ally"
 Cohesion: 0.12
-Nodes (3): aimPoint(), Ally, Member
+Nodes (4): aimPoint(), Ally, horizontal(), Member
 
 ### Community 155 - "hubDecor.ts"
-Cohesion: 0.17
-Nodes (13): Kryjówka — `src/ui/hubScreens.ts`, `src/world/hubSchema.ts`, `src/world/hubStations.ts` (F4-07), 9.3 Runda 4 (XI 2026, ocena wyjściowa ok. 7,8/10), 9.4 Runda 5 (XI 2026, ocena wyjściowa ok. 8,0/10), 9.5 Runda 6 (XI 2026, ocena wyjściowa ok. 8,2/10, najsłabsze światło), 9.6 Runda 8 (XI 2026, ocena wyjściowa ok. 8,4/10, słabe pomieszczenia boczne), 9. Realizacja etapu D (generator, XI 2026), Układ i dane, Wygląd okładzin, napisów, płomieni i beczek (`HubDecor`, `HubScene.buildBlocks`) (+5 more)
+Cohesion: 0.05
+Nodes (43): 9.2 Runda 3 (XI 2026, ocena wyjściowa ok. 7,5/10), 9.3 Runda 4 (XI 2026, ocena wyjściowa ok. 7,8/10), 9.4 Runda 5 (XI 2026, ocena wyjściowa ok. 8,0/10), 9.5 Runda 6 (XI 2026, ocena wyjściowa ok. 8,2/10, najsłabsze światło), 9.6 Runda 8 (XI 2026, ocena wyjściowa ok. 8,4/10, słabe pomieszczenia boczne), 9. Realizacja etapu D (generator, XI 2026), Układ i dane, Wygląd okładzin, napisów, płomieni i beczek (`HubDecor`, `HubScene.buildBlocks`) (+35 more)
 
-### Community 156 - "Pokoje runu — F3-03"
-Cohesion: 0.13
-Nodes (16): Audyt danych i oględziny, Bulwar, Dane i sprawdzenie, Losowanie pokoju dla węzła (`RunScene.chooseRoom`), Mapy Neon Noir, Mapy w motywie neonStreet, Materiały galerii, Opcjonalna pogoda i metadane areny (+8 more)
+### Community 156 - ".chooseRoom"
+Cohesion: 0.29
+Nodes (8): Kształt pokoju runu, Profil `run` i katalog `tools/arenas/run/`, Losowanie pokoju dla węzła (`RunScene.chooseRoom`), Pokoje sektora Kurogane Arms (F3-12), Mission, pathToNode(), pickRoomChain(), path
 
-### Community 157 - "Kontrakty F3 (zatwierdzone 2026-11-14, ADR 0005)"
-Cohesion: 0.14
-Nodes (12): Generator mapy (F3-02) — `src/world/sectorMap.ts`, Host runu (F3-07), Implanty (F3-09) — `src/progression/implants.ts`, Kontrakty F3 (zatwierdzone 2026-11-14, ADR 0005), Render dłoni FPP, Schematy zod danych F3 (F3-01), Wspólne typy runu — `src/core/runTypes.ts`, Zapis runu (F3-06) — `src/core/save.ts` (+4 more)
+### Community 157 - "payloadTest.ts"
+Cohesion: 0.12
+Nodes (14): createEscortTest(), createPayloadTest(), protoBaseWaves(), protoParams(), PrototypeTarget, block(), hall, point() (+6 more)
 
 ### Community 158 - "AudioSystem"
-Cohesion: 0.09
-Nodes (12): Audio, Warstwy pogody, Zasady, AudioSystem, disconnectVoice(), Listener, stopVoice(), Voice (+4 more)
+Cohesion: 0.07
+Nodes (18): Chór i przekaźnik (M18), Grupy celów i zasilanie poziomu, M16 — eskorta i alarm piętra, Audio, Otoczenie (ambient), Warstwy pogody, Zasady, Ograniczenia (+10 more)
 
 ### Community 159 - "rooms.md"
-Cohesion: 0.06
-Nodes (26): Pomiary nowych GLB, Rezydencja run7 — druga partia modeli, Weryfikacja, ADR 0006 — Neon Noir (kierunek artystyczny), Decyzja, Konsekwencje, Kontekst, Rozważone alternatywy (+18 more)
+Cohesion: 0.08
+Nodes (14): Pomiary nowych GLB, Rezydencja run7 — druga partia modeli, Weryfikacja, ADR 0006 — Neon Noir (kierunek artystyczny), Decyzja, Konsekwencje, Kontekst, Rozważone alternatywy (+6 more)
 
 ### Community 160 - "_run15Models.mjs"
 Cohesion: 0.17
 Nodes (16): barStool(), bottleShelf(), coatRack(), cocktailTable(), colors, djConsole(), emissive, kit() (+8 more)
 
-### Community 161 - "metaBar.ts"
-Cohesion: 0.22
-Nodes (10): progression, createMetaBar(), fill(), META_BAR_EVENTS, MetaBar, span(), text, active (+2 more)
+### Community 161 - "PowerBase"
+Cohesion: 0.12
+Nodes (5): Moce (F2-05 … F2-09), Z16 — Wieżyczka, Dron-haker i zagłuszenie, Skupienie (`focus.json`, `kind: 'focus'`, F2-06), PowerBase, ProbePower
 
-### Community 164 - "1.1. Jak dziś działają mapy runów (`rooms`) i poziomy misji (`levels`)"
-Cohesion: 0.06
-Nodes (19): 1.1. Jak dziś działają mapy runów (`rooms`) i poziomy misji (`levels`), 1.2. Decyzja architektoniczna: `run1` jako pokój (`rooms`) czy poziom (`levels`)?, 1.5. Reguły `src/world/mapAudit.ts` (`tools/levels/mapAudit.mjs`), 1. Analiza silnika, 4.1. Kryteria automatyczne (CLI i testy), 4.2. Kryteria wizualne i kompozycyjne (sprawdzalne na zrzutach PNG i w `?scene=map-walk&map=run1`), 4. Kryteria akceptacji (sprawdzalne w `mapAudit` i na zrzutach), 5.1. Etapy wdrożenia (+11 more)
+### Community 162 - "enemyView.ts"
+Cohesion: 0.09
+Nodes (19): aimAxis, BOSS_HALO, JointAngle, KipJoint, kipJoints(), add(), knockAxis, knockQuat (+11 more)
+
+### Community 164 - "overlap"
+Cohesion: 0.14
+Nodes (14): Areny, Kontrola próbki 20 zgłoszeń, Korekty misji, Kryjówka, Misje, Pliki zlecenia, Pokoje, Przykładowe odtworzenia klas A i B (+6 more)
 
 ### Community 165 - "ArenaBuilder"
 Cohesion: 0.08
-Nodes (12): Duże areny (ADR 0011), Materiały i generator Zajezdni Maglev, Etap D — generator mapy `run2`, BlockMaterial, ArenaBuilder, ArenaMetadata, Block, Material (+4 more)
+Nodes (13): Duże areny (ADR 0011), Materiały i generator Zajezdni Maglev, BlockMaterial, LazyRoomMap, RoomDefinition, ArenaBuilder, ArenaMetadata, Block (+5 more)
 
-### Community 166 - "gamepad.ts"
-Cohesion: 0.18
-Nodes (13): assistAim(), GamepadBinding, gamepadLayout(), GamepadSettings, GamepadTuning, radialStick(), SampledPad, Stick (+5 more)
+### Community 166 - "BossArenaFx"
+Cohesion: 0.20
+Nodes (5): Akord dr Lind, TTK bossa — `src/balance/simulator.ts`, BossArenaFx, clamp01(), easeOut()
 
-### Community 167 - "ceilingContact"
-Cohesion: 0.08
-Nodes (25): 4.1. Nowe modele 3D (`tools/blender/sets/kurogane_office.py` → `public/assets/models/city/off_*.glb`), 4.2. Lista nowych tekstur (szyldy korporacyjne, ekrany, notatki/decale, etykiety i powierzchnie), 4.3. Zasoby istniejące do ponownego użycia oraz zasoby zakazane na mapie `run4`, 4. Katalog zasobów: nowe modele `off_*`, nowe tekstury, zasoby istniejące i zakazane, A. Dozwolone istniejące modele i materiały (spójne z wieżowcem korporacyjnym Kurogane Arms), B. Zasoby ZAKAZANE w `run4` (ochrona spójności stylistycznej i eliminacja smug światła), Tabela 1: Modele fasad szklanych, ścianek działowych, działającej windy, komunikacji i oświetlenia — 12 modeli, Tabela 2: Modele wyposażenia openspace'u (`R2`, `R3`), sal konferencyjnych (`R4`, `R5`), kuchni (`R6`), serwerowni/drukarni (`R7`) i gabinetów (`R8`–`R10`) — 13 modeli (+17 more)
+### Community 167 - "Dokument projektowy mapy `run7` — REZYDENCJA PUŁKOWNIKA KUROGANE ARMS („WILLA KUROYAMA // ENKLAWA LEŚNA”)"
+Cohesion: 0.11
+Nodes (19): 1.2. Kluczowe nauczki z `run1`–`run4` zastosowane w `run7`, 1. Analiza silnika i nauczki z `run1`–`run4` oraz `bulwar1`, 4.1. Nowe modele 3D (`tools/blender/sets/kurogane_residence.py` → `public/assets/models/city/res_*.glb`), 4.2. Katalog 32 tekstur (`signs/`, `screens/`, `decals/`, `labels/`, `surfaces/`) oraz zestawienie Tablicy „Iskry” i 12 Easter Eggów, 4.3. Zasoby istniejące do ponownego użycia oraz zasoby zakazane na mapie `run7`, 4. Katalog zasobów: 38 nowych modeli `res_*`, 32 tekstury, tablica „Iskry” i 12 Easter Eggów, 5.1. Blok `arena`, dyrektor walki i 20 punktów spawnu wrogów (`spawnPoints` na 3 kondygnacjach), 5.2. Zestawienie zagrożeń środowiskowych (`hazards[]` — 5 hazardów na 3 kondygnacjach) (+11 more)
 
 ### Community 168 - "Backlog — pomysły „po premierze / poza bieżącą fazą”"
-Cohesion: 0.15
-Nodes (13): Audio, UI i dostępność, Backlog — pomysły „po premierze / poza bieżącą fazą”, Jakość i narzędzia, Moce i bronie, Playtest 2026-11-23, Roguelite i progresja, Technologia i platforma, Tryby (+5 more)
+Cohesion: 0.07
+Nodes (25): Audio, UI i dostępność, Backlog — pomysły „po premierze / poza bieżącą fazą”, Jakość i narzędzia, Moce i bronie, Playtest 2026-11-23, Roguelite i progresja, Technologia i platforma, Tryby (+17 more)
 
 ### Community 169 - "3. Projekt architektoniczny mapy `run4` — 10 pomieszczeń + Atrium na 3 kondygnacjach (`L0`, `L1`, `L2`)"
 Cohesion: 0.24
@@ -1164,49 +1181,49 @@ Nodes (12): Cel misji, Dialogi, Mapa, Misja 01 — Maszty, Nagrody i konsekwencj
 Cohesion: 0.12
 Nodes (14): ADR 0011: Duże, zróżnicowane areny, D1. Skala i obrys, D2. Zróżnicowanie (każda duża arena), D3. Horyzont i zasięg widzenia, D4. Tryby na dużych arenach, D5. Autorstwo, D6. Pogoda, D7. Modele i tekstury (+6 more)
 
-### Community 172 - "after"
-Cohesion: 0.04
-Nodes (49): 1. Misja = run z warunkiem celu, 2. Dane: `src/data/missions/<id>.json` + `src/world/missionSchema.ts` (zod), 2a. Uzupełnienie 17 XI 2026 (po eskalacji wykonawcy), 3. Interakcja: strefy z paskiem postępu, bez nowego klawisza, 4. Mapa misji, 6. Interfejs, 7. Poza zakresem pierwszej implementacji, ADR 0008 — Misje fabularne i postęp kampanii (+41 more)
+### Community 172 - "buildM01.mjs"
+Cohesion: 0.23
+Nodes (9): block(), definitions, dressing, encounters, encounterSpawns, level, ramp(), v() (+1 more)
 
 ### Community 173 - "main.ts"
-Cohesion: 0.03
-Nodes (52): Pad i urządzenie aktywne, Tuning — `src/core/tuning.ts`, Wejście — `src/core/input/`, Pauza i ustawienia, languageKey, GamepadInput, PadFrame, Input (+44 more)
-
-### Community 174 - "roomScene.ts"
 Cohesion: 0.02
-Nodes (226): Kontrakty F1 (zatwierdzone, do implementacji w zadaniach F1), Nowe typy, Zdarzenia dopisywane do `GameEvents`, @dimforge/rapier3d-compat, Hurtboxes, queryHurtboxes(), BLOCK_SOURCE, PIERCE_BLOCK_TAG (+218 more)
+Nodes (82): Pad i urządzenie aktywne, Tuning — `src/core/tuning.ts`, Wejście — `src/core/input/`, Ekran śmierci i wybór buildu, HUD — F1 #15, F2-15, nowy HUD, Integracja w scenie areny, Kontrola w 30 sekund, Kryjówka: przewodnik i objaśnienia — S10-01 (+74 more)
+
+### Community 174 - "initPhysics"
+Cohesion: 0.02
+Nodes (167): Wybór celów — `src/allies/targeting.ts`, Helixa Dynamics, Snajper i Dron — F2-13, Z16 — Wieżyczka i Dron-haker, @dimforge/rapier3d-compat, PIERCE_BLOCK_TAG, STUNNED, WeaponInput (+159 more)
 
 ### Community 175 - "uplink.ts"
-Cohesion: 0.22
-Nodes (7): distance(), Hooks, Uplink, UplinkObjective, o, run(), setup()
+Cohesion: 0.25
+Nodes (5): Nadajnik (M11), distance(), Uplink, run(), setup()
 
 ### Community 176 - "run13Shots.py"
-Cohesion: 0.06
-Nodes (39): Panel w kryjówce, available_port(), chromium_binary(), main(), node_eval(), Page, read_url(), stop() (+31 more)
+Cohesion: 0.07
+Nodes (38): Panel w kryjówce, available_port(), chromium_binary(), main(), node_eval(), read_url(), stop(), wait_for() (+30 more)
 
-### Community 177 - "Dokument projektowy mapy `run9` — Stacja maglevu „Bulwar Północny”"
-Cohesion: 0.10
-Nodes (20): 1. Idea miejsca, 2.1. Przejścia (światło ≥ 4,0 × 3,2 m, bez drzwi; rama i szyld strefy docelowej), 2.2. Poziom górny `y = 4.8`, 2.3. Tor i pociąg, 2.4. Winda, 2.5. Deszcz, świetlik, panorama, 2.6. Walka, 2. Układ (+12 more)
+### Community 177 - "wallDecalFitsBlock"
+Cohesion: 0.06
+Nodes (38): 3. Plan zmian gotowy dla programisty, Priorytet 1 — Motyw Neon Noir, materiały istniejących bloków i naprawa geometrii `blocks[0..15]`, Priorytet 2 — Rozbudowa geometrii `blocks` (bramownica ringu, zadaszenia doków, średnie podesty skokowe, wysokie osłony obwodowe i fasady tła), Priorytet 3 — Oświetlenie punktowe (`lights[0..7]`, dokładnie 8 źródeł w limicie ADR 0006 pkt 7), Priorytet 4 — Szyldy neonowe i hologramy (`signs[0..9]`), Priorytet 5 — Dekoracje bez kolizji (`decor[0..23]`) z dokładnymi współrzędnymi zaczepienia kabli i lampionów, Priorytet 6 — Kalkomanie (`decals[0..11]`) i efekty otoczenia (`ambientFx[0..5]`), 3. Plan zmian dla programisty (+30 more)
 
 ### Community 178 - "package.json"
 Cohesion: 0.06
-Nodes (43): dependencies, @dimforge/rapier3d-compat@^0.21.0, @fontsource/chakra-petch@^5.3.0, @fontsource/inter@^5.3.0, lil-gui@^0.21.0, stats.js@^0.17.0, three@^0.187.0, zod@^4.6.7 (+35 more)
+Nodes (42): dependencies, @dimforge/rapier3d-compat@^0.21.0, @fontsource/chakra-petch@^5.3.0, @fontsource/inter@^5.3.0, lil-gui@^0.21.0, stats.js@^0.17.0, three@^0.187.0, zod@^4.6.7 (+34 more)
 
-### Community 179 - "FusionReactor"
-Cohesion: 0.28
-Nodes (4): Kosmetyczne set pieces pokoju i kryjówki, Reaktor fuzyjny, fusionPulse(), FusionReactor
+### Community 179 - "CityDressing"
+Cohesion: 0.04
+Nodes (49): Otoczenie kryjówki i przejazd pociągu, Reaktor fuzyjny, Spadek napięcia w kryjówce, 1.3. Wnętrza, materiały, oświetlenie, pogoda i instancing — stan obecny w kodzie, 2.1. Priorytet P0 — MUSI BYĆ PRZED `run1`, 1.1. Co już działa w silniku po wdrożeniu `run1`, 1.4. Świetlik dachowy z deszczem, profil pogody wnętrza i budżet świateł, 1. Analiza silnika pod mapę galerii handlowej (+41 more)
 
 ### Community 180 - "LightningRenderer"
-Cohesion: 0.07
-Nodes (19): Viewmodel zawsze na wierzchu, ArcSlot, at(), clamp(), DEFAULT_VFX, isArc(), isSource(), LightningArc (+11 more)
+Cohesion: 0.09
+Nodes (18): Kontrola w 30 sekund, Scena `push-test`, ArcSlot, at(), clamp(), DEFAULT_VFX, isArc(), isSource() (+10 more)
 
 ### Community 181 - "Kryjówka Iskry od nowa — „Węzeł Kamienna” (projekt, XI 2026)"
 Cohesion: 0.14
 Nodes (13): 1. Dlaczego obecna wersja jest słaba (4–5/10), 2. Koncepcja, 3.1 Hala peronowa H (serce), 3.2 Skrzydło północne (za P1, z −14…−32), poziom 0, 3.3 Skrzydło południowe (za P2, z 14…34), poziom 0, 3.4 Zakamarki (min. 8, każdy z detalem nagradzającym eksplorację), 3. Układ (współrzędne świata, metry), 4. NPC (wszyscy 23 obecni, te same `id` i teksty) (+5 more)
 
-### Community 182 - "Misja 05 — Adiutant"
-Cohesion: 0.15
-Nodes (12): Cel misji, Dialogi, Mapa, Misja 05 — Adiutant, Nagrody i konsekwencje, Odprawa (kryjówka), Po misji (kryjówka), Przebieg (+4 more)
+### Community 182 - "Boss — F3-16"
+Cohesion: 0.11
+Nodes (16): Boss (F3-16) — `src/enemies/boss.ts`, Boss — F3-16, Boss: wezwanie i tarcza łamana — F3-17, Chimera, Dowódca oddziału uderzeniowego Orbis, Dr Agata Lind, Kontrola modeli CC0 w 30 sekund, Przewrócenie i kip-up (S0-08) (+8 more)
 
 ### Community 183 - "weaponModuleVisuals.ts"
 Cohesion: 0.17
@@ -1221,16 +1238,20 @@ Cohesion: 0.14
 Nodes (15): B(), block(), briefing, debrief, enemy, gate(), groups, level (+7 more)
 
 ### Community 186 - "Poziomy liniowe"
-Cohesion: 0.06
-Nodes (29): Drużyna — `src/allies/squad.ts`, Poziomy liniowe — `src/world/levelSchema.ts`, RoomScene, Sojusznicy, Wejście, Audyt misji 1 „Maszty” (2026-11-22), Czego nie sprawdzono, Wnioski (+21 more)
+Cohesion: 0.07
+Nodes (25): Audyt misji 1 „Maszty” (2026-11-22), Czego nie sprawdzono, Wnioski, Misje liniowe, M02 — Punkt kontrolny, M03 „List przewozowy”, M05 — Adiutant, M06 — Odlewnia (+17 more)
 
 ### Community 187 - "arenaRooftops.mjs"
+Cohesion: 0.11
+Nodes (23): BOUNDS, buildFireWalls(), buildParapets(), checkCoverage(), checkFinite(), createWorld(), FACE, heightAt() (+15 more)
+
+### Community 188 - "zod"
 Cohesion: 0.05
-Nodes (104): Areny, Audyt map i modeli, AUDYT-Z2 — wyniki historyczne, AUDYT-Z3 — ujęcia do przeglądu, AUDYT-Z4 — osiągalność torów, Instrukcja dla agentów zrzutów, Kalibracja liczby wywołań rysowania, Kontrola próbki 20 zgłoszeń (+96 more)
+Nodes (39): zod, assignBinding(), isBindingCode(), mouseBindings, resolveBindings(), Settings, settingsSchema, LITE_PIXEL_RATIO (+31 more)
 
 ### Community 189 - "hubStations.ts"
 Cohesion: 0.06
-Nodes (38): Bloki i trasy na galerii, Debug, Interfejs stacji (U2), Kontrola poprawek oprawy kryjówki (bug1–bug6), Kryjówka (hub) — F4-07, Menu główne, Miejsca mieszkańców i rezerwacje, Naszywki Iskry (zakładka terminalu) (+30 more)
+Nodes (41): 4. Skupienie: osobna skala czasu gracza, 5. Synergie na tagach (dane), 6. AI: tokeny ataku i sloty flankowania, 7. Balans: symulacja TTK z danych, ADR 0004 — Architektura arsenału (F2), Konsekwencje dla kontraktów (`docs/api.md`, dopisać przy starcie F2), Bloki i trasy na galerii, Debug (+33 more)
 
 ### Community 190 - "buildM17.mjs"
 Cohesion: 0.12
@@ -1249,20 +1270,20 @@ Cohesion: 0.22
 Nodes (9): container_corrugated_graphite — końcowy prompt (1 ponowienie), container_corrugated_navy — końcowy prompt (1 ponowienie), container_corrugated_ochre — końcowy prompt (1 ponowienie), crane_paint — końcowy prompt (1 ponowienie), Korekty po kontroli podglądów 2×2, quay_lines — końcowy prompt (1 ponowienie), rubber_fender — odrzucony pierwszy prompt, steel_grating — końcowy prompt (1 ponowienie) (+1 more)
 
 ### Community 194 - "Prototypy eskorty więźnia i wagonu (S4-03)"
-Cohesion: 0.14
-Nodes (13): Maszyna stanów — `src/allies/ally.ts`, Koszt, Liczby (`src/core/tuning.ts`, `prototypes`, widoczne w lil-gui), Obrażenia i wrogowie, Prototypy eskorty więźnia i wagonu (S4-03), Ryzyka dla wersji produkcyjnej, Testy, Widok i HUD (+5 more)
+Cohesion: 0.11
+Nodes (15): Cywile — naukowcy Kurogane Arms i pracownicy stacji TV, Dane i symulacja, Sprawdzenie ręczne (30 sekund), Komendy debug (konsola `` ` ``), Koszt, Liczby (`src/core/tuning.ts`, `prototypes`, widoczne w lil-gui), Obrażenia i wrogowie, Prototypy eskorty więźnia i wagonu (S4-03) (+7 more)
 
 ### Community 195 - "Misja 10 — Archiwum"
 Cohesion: 0.15
 Nodes (12): Cel misji, Dialogi, Mapa, Misja 10 — Archiwum, Nagrody i konsekwencje, Odprawa (kryjówka), Po misji (kryjówka), Przebieg (+4 more)
 
 ### Community 196 - "Dokument projektowy mapy `run8` — ELEKTROWNIA FUZYJNA KUROGANE ARMS („KOMPLEKS TOKAMAKA HELIOS-IV”)"
-Cohesion: 0.09
-Nodes (22): 4.1. Wpis `setPieces` w danych pokoju `src/data/rooms/run8.json`, 4.2. Wygląd, anatomia 3D i warstwy animacji Tokamaka w `src/render/fusionReactor.ts`, 4.3. Kolizja podstawy w generatorze `run8.mjs` (`blocks[]`), 4.4. Decyzja projektowa: Reaktor jako czysta dekoracja i twarda osłona (BEZ hazardu wokół podstawy) — uzasadnienie, 4. Reaktor Fuzyjny (Tokamak „Helios-IV”) — specyfikacja wizualna, animacja, audio i kolizja podstawy, 5.1. Kontrakt danych i zasady zachowania (`docs/systems/civilians.md`), 5.2. Tabela rozmieszczenia 8 naukowców (`civilians[]`) w Hali Reaktora i pomieszczeniach, 5.3. Tabela 20 kryjówek (`hideSpots[]` — po 4 kryjówki na każde z 5 pomieszczeń z naukowcami) (+14 more)
+Cohesion: 0.05
+Nodes (42): 1. `R1` — Szatnia i Śluza Dekontaminacyjna (`L0`, `X ∈ [-12, +12], Z ∈ [+22, +36], y = 0.00 m`), 2. `R2` — Główna Hala Reaktora Fuzyjnego „Komora Tokamaka Helios-IV” (`L0 + G1 + G2`, `X ∈ [-22, +22], Z ∈ [-22, +22], y = 0.00..19.20 m`), 3.1. Lore miejsca: Elektrownia Fuzyjna Kurogane Arms „Helios-IV” i projekt sztucznego zasilania Rezonansu, 3.2. Tabela wszystkich 8 pomieszczeń (`R1`..`R8`) oraz 2 poziomów galerii (`G1`, `G2`) — wymiary, współrzędne, wysokości i palety neonów, 3.3. Rzuty kondygnacji i przekrój pionowy (ASCII), 3.4. Portale przejściowe, rampy/schody na 2 poziomy galerii (`G1`, `G2`) i weryfikacja nawigacji 3D, 3.5. Szczegółowy opis wszystkich 8 pomieszczeń (`R1`..`R8`) — wyposażenie, osłony, linie strzału i rola w walce, 3. Projekt architektoniczny mapy `run8` — 1 Duża Hala Reaktora (`44 × 44 m`, `H = 19.2 m`, 2 poziomy galerii) + 7 średnich i małych pomieszczeń (+34 more)
 
-### Community 197 - "Wymagane zmiany kodu (analiza `RoomScene`, `GrabPuzzleView` i dokumentacji)"
-Cohesion: 0.17
-Nodes (11): 1. Ocena obecnego stanu, 2. Koncepcja przebudowy, 4. Kryteria odbioru na zrzutach, 5. Wdrożenie, Audyt level designu i plan przebudowy pokoju zagadki `puzzlePlate` (*Płyta sekcji załadunku*), Czym jest to miejsce w świecie gry: *Automatyczna Śluza Wagowa Kurogane Arms („Płyta sekcji załadunku”)*, Jak dekoracja, architektura i światło tłumaczą zagadkę bez tekstu, Klimat (1,5 / 5) (+3 more)
+### Community 197 - "GrabPuzzle"
+Cohesion: 0.09
+Nodes (13): RoomScene (F3-04), 1. Ocena obecnego stanu, Czytelność zagadki (2,0 / 5), Klimat (1,5 / 5), Priorytet 4 — Oświetlenie punktowe (`lights[0..5]`) i szyldy/hologramy (`signs[0..4]`), Sensowność miejsca w świecie gry (1,0 / 5), Skala i proporcje przestrzeni (3,5 / 5), GrabPuzzleView (+5 more)
 
 ### Community 198 - "Splasharty NEORYDER"
 Cohesion: 0.29
@@ -1300,13 +1321,9 @@ Nodes (19): joint(), point(), pose(), bone(), joint(), main(), spine(), atlas() 
 Cohesion: 0.50
 Nodes (5): font(), main(), silhouette(), text(), tile()
 
-### Community 207 - "Misja 11 — Nadajnik"
-Cohesion: 0.15
-Nodes (12): Cel misji, Dialogi, Mapa, Misja 11 — Nadajnik, Nagrody i konsekwencje, Odprawa (kryjówka), Po misji (kryjówka), Przebieg (+4 more)
-
-### Community 208 - "3.5. Szczegółowy opis wszystkich 8 pomieszczeń (`R1`..`R8`) — wyposażenie, osłony, linie strzału i rola w walce"
-Cohesion: 0.11
-Nodes (18): 1. `R1` — Szatnia i Śluza Dekontaminacyjna (`L0`, `X ∈ [-12, +12], Z ∈ [+22, +36], y = 0.00 m`), 2. `R2` — Główna Hala Reaktora Fuzyjnego „Komora Tokamaka Helios-IV” (`L0 + G1 + G2`, `X ∈ [-22, +22], Z ∈ [-22, +22], y = 0.00..19.20 m`), 3.1. Lore miejsca: Elektrownia Fuzyjna Kurogane Arms „Helios-IV” i projekt sztucznego zasilania Rezonansu, 3.2. Tabela wszystkich 8 pomieszczeń (`R1`..`R8`) oraz 2 poziomów galerii (`G1`, `G2`) — wymiary, współrzędne, wysokości i palety neonów, 3.3. Rzuty kondygnacji i przekrój pionowy (ASCII), 3.4. Portale przejściowe, rampy/schody na 2 poziomy galerii (`G1`, `G2`) i weryfikacja nawigacji 3D, 3.5. Szczegółowy opis wszystkich 8 pomieszczeń (`R1`..`R8`) — wyposażenie, osłony, linie strzału i rola w walce, 3. Projekt architektoniczny mapy `run8` — 1 Duża Hala Reaktora (`44 × 44 m`, `H = 19.2 m`, 2 poziomy galerii) + 7 średnich i małych pomieszczeń (+10 more)
+### Community 208 - "_run13Kit.mjs"
+Cohesion: 0.19
+Nodes (16): generate(), dress(), livingTanks(), shoal(), shots, ceiling, doorWall(), glass() (+8 more)
 
 ### Community 209 - "Dokument projektowy mapy `run6` — Nocny targ pod estakadą (Bulwar)"
 Cohesion: 0.12
@@ -1321,88 +1338,84 @@ Cohesion: 0.15
 Nodes (12): Cel misji, Dialogi, Mapa, Misja 20 — Cisza, Nagrody i konsekwencje, Odprawa (kryjówka), Po misji (kryjówka — epilog), Przebieg (+4 more)
 
 ### Community 212 - ".getState"
-Cohesion: 0.07
-Nodes (11): Dekoracyjni więźniowie — run14, Profile śniegu i popiołu (ADR 0011 D6), Sterowanie i zamiana, Kolejność kroku `step(dt, input)`, Tryby i dane F2-03, Widok przez przyrządy w ADS, withoutAction(), HeldItem (+3 more)
+Cohesion: 0.05
+Nodes (13): Windy pokojowe, Maszyna stanów i fizyka — `src/world/elevator.ts`, `src/world/elevatorCabin.ts`, Dane, zdarzenia i widok, Kontrola w 30 sekund, Przedmiot w ręku, Sterowanie i zamiana, withoutAction(), HeldItem (+5 more)
 
 ### Community 213 - "hubTrophies.ts"
-Cohesion: 0.09
-Nodes (31): Dane i odblokowanie, Ściana trofeów (stacja `trophies`), createTrophiesPanel(), refresh(), data, el(), fill(), icon() (+23 more)
+Cohesion: 0.07
+Nodes (36): R19 — kontrakt trybów, Dane i odblokowanie, Ściana trofeów (stacja `trophies`), createTrophiesPanel(), refresh(), data, el(), fill() (+28 more)
 
 ### Community 214 - "Kalibracja prób „Na czas”"
 Cohesion: 0.07
 Nodes (25): Kalibracja prób „Na czas”, Kontrola na żywo, m01-maszty, m02-punkt-kontrolny, m03-list-przewozowy, m04-ladunek-klasy-k, m05-adiutant, m06-odlewnia (+17 more)
 
 ### Community 215 - "Dokument projektowy mapy `run4` — WIEŻOWIEC KORPORACYJNY KUROGANE ARMS („SEKTOR WYSOKI // PIĘTRA 60–62”)"
-Cohesion: 0.11
-Nodes (19): 2.2. Priorytet P1 — Szlif po pierwszym odbiorze wizualnym, 2. Lista braków („fundamenty”) z priorytetem P0 / P1, 3.1. Idea, narracja miejsca i klimat wysokiego wieżowca Kurogane Arms, 3.2. Tabela wszystkich pomieszczeń — wymiary, współrzędne, rzędne wysokości i palety neonów, 3.3. Rzuty 3 kondygnacji i przekrój pionowy (ASCII), 3.4. Winda (`elevators[]`), reprezentacyjne schody i przejścia — weryfikacja nawigacji 3D, 3. Projekt architektoniczny mapy `run4` — 10 pomieszczeń + Atrium na 3 kondygnacjach (`L0`, `L1`, `L2`), 5.1. Blok `arena`, dyrektor walki i 18 punktów spawnu wrogów (`spawnPoints` na 3 piętrach) (+11 more)
-
-### Community 216 - ".disposeParts"
-Cohesion: 0.08
-Nodes (6): Iskry trafień, ShutdownMissionRoom, HitSparksRenderer, InstancedFx, HitSparks, loadView()
+Cohesion: 0.18
+Nodes (11): 3.1. Idea, narracja miejsca i klimat wysokiego wieżowca Kurogane Arms, 3.2. Tabela wszystkich pomieszczeń — wymiary, współrzędne, rzędne wysokości i palety neonów, 3.3. Rzuty 3 kondygnacji i przekrój pionowy (ASCII), 3.4. Winda (`elevators[]`), reprezentacyjne schody i przejścia — weryfikacja nawigacji 3D, 3. Projekt architektoniczny mapy `run4` — 10 pomieszczeń + Atrium na 3 kondygnacjach (`L0`, `L1`, `L2`), A. Przekrój podłużny Północ–Południe (`X = 0 .. -8 m`, widok na Zachód `-X`) — kaskada 3 pięter i Atrium, A. Specyfikacja działającej windy w szybie Atrium (`elevators[0]`), B. Rzut Kondygnacji 0 — PIĘTRO 60 (`L0`, `y = 0.00 m`, `X ∈ [-30, +30], Z ∈ [-16, +30]`) (+3 more)
 
 ### Community 217 - "AudioBackend"
-Cohesion: 0.14
-Nodes (7): Muzyka, MusicSystem, AudioBackend, createNoiseBuffer(), playLayers(), playSample(), sequence()
+Cohesion: 0.12
+Nodes (9): AmbienceKind, AmbienceSynth, FusionReactorHum, MusicSystemOptions, AudioBackend, createNoiseBuffer(), playLayers(), playSample() (+1 more)
 
 ### Community 219 - ".advance"
 Cohesion: 0.22
 Nodes (6): Cel, [F1][Architekt] Hitstop i spowolnienie przy ostatnim zabójstwie w fali, Kryteria akceptacji, Poza zakresem, Wymagania, LoopCallbacks
 
 ### Community 220 - "weaponModuleVisuals.test.ts"
-Cohesion: 0.17
+Cohesion: 0.16
 Nodes (7): compatiblePairs, expectAxialRecoil(), handTouchesBox(), meshesOf(), pairs, ADR-0006, frameModuleSide()
 
 ### Community 221 - "buildM11.mjs"
-Cohesion: 0.09
-Nodes (29): 5.1. Liczby, 5.2. Pomiary i audyt, 5.3. Odstępstwa od szkicu (świadome), 5.3a. Runda r6, 5.3b. Runda r7, 5.4. Znane braki, 5. Wdrożenie (2026-12-03), Poprawki po zgłoszeniach (+21 more)
+Cohesion: 0.13
+Nodes (20): b, block(), bounds, d, edge(), encounter(), level, light() (+12 more)
 
 ### Community 222 - "scenes/hubNpcs.ts"
 Cohesion: 0.06
-Nodes (28): `hub_cat.glb` (kot Węgielek), Kryjówka — cywil NPC i kot, `npc_civilian.glb` (mieszkańcy kryjówki), ShotSphere, ACCENT_COLORS, ALWAYS_PARTS, BODY_COLORS, createBobGeometry() (+20 more)
+Nodes (27): NPC, ShotSphere, ACCENT_COLORS, ALWAYS_PARTS, BODY_COLORS, createBobGeometry(), cullSphere, delta (+19 more)
 
 ### Community 223 - "scripts"
 Cohesion: 0.09
 Nodes (22): scripts, balance, balance:freeplay, balance:missions, balance:speedrun, bench:ai, bot:missions, build (+14 more)
 
 ### Community 224 - "runInventory.ts"
-Cohesion: 0.11
-Nodes (10): bladeDefinitions, BuildOption, buildOptions(), BuildSelect, BuildSelectOptions, buildSelectSchema, BuildSelectText, descriptions (+2 more)
+Cohesion: 0.12
+Nodes (5): Menu i mapa sektora — F3-13, BuildSelect, element(), MainMenu, SquadPicker
 
 ### Community 225 - "S1 — kontrakt misji i kampanii"
 Cohesion: 0.16
 Nodes (19): B(), block(), box(), cover(), crates(), decal(), decor(), floor() (+11 more)
 
-### Community 226 - "CityPropsTest"
-Cohesion: 0.33
-Nodes (3): CityPropsTest, portLight(), slotYaw()
+### Community 226 - "missionBalance.ts"
+Cohesion: 0.21
+Nodes (18): analyzeAct(), attackDps(), changes(), EncounterRules, fallbackTtk(), finalActNotes(), format(), lowReserve() (+10 more)
 
 ### Community 227 - "buildM20.mjs"
 Cohesion: 0.12
 Nodes (11): block(), desk, files, floor(), level, objectives, p, radio (+3 more)
 
-### Community 228 - "railPayload.ts"
-Cohesion: 0.18
-Nodes (9): PayloadInput, PayloadParams, PayloadSnapshot, PayloadStatus, PayloadStop, create(), Input, route (+1 more)
+### Community 228 - "RailPayload"
+Cohesion: 0.11
+Nodes (8): PayloadHooks, PayloadStop, RailPayload, create(), Input, route, run(), stops
 
-### Community 229 - "3.5. Szczegółowy opis 10 pomieszczeń i Atrium — wyposażenie, przeszklenia, osłony i walka"
-Cohesion: 0.18
-Nodes (11): 10. `R10` — Gabinet Zarządu Kurogane Arms „Penthouse Prezesa” (`L2` Północ, `X ∈ [-24, +24], Z ∈ [-42, -28], y = 9.60 m`), 1. `R1` — Recepcja i Lobby Główne Kurogane Arms (`L0`, `X ∈ [-10, +10], Z ∈ [+10, +30], y = 0.00 m`), 2. `R2` — Wielki Openspace Operacyjny „Dywizja Kontraktów” (`L0`, `X ∈ [-30, -10], Z ∈ [-2, +30], y = 0.00 m`), 3.5. Szczegółowy opis 10 pomieszczeń i Atrium — wyposażenie, przeszklenia, osłony i walka, 3. `R3` — Korytarz Panoramowy i Strefa Analityków Rynku (`L0`, `X ∈ [+10, +30], Z ∈ [-2, +30], y = 0.00 m`), 4. `A0` — Centralne Trzykondygnacyjne Atrium, Szyb Windy i Schody Główne (`L0/L1/L2`, `X ∈ [-10, +10], Z ∈ [-16, +10], y = 0.00..15.20 m`), 5. `R4` — Wielka Sala Konferencyjna „Aegis” (`L1` Zachód, `X ∈ [-30, -10], Z ∈ [-12, +8], y = 4.80 m`), 6. `R5` — Wielka Sala Konferencyjna „Vanguard” (`L1` Wschód, `X ∈ [+10, +30], Z ∈ [-12, +8], y = 4.80 m`) (+3 more)
+### Community 229 - "light"
+Cohesion: 0.28
+Nodes (21): alleyCourtDress(), around(), contains(), decor(), dressFacades(), isFree(), light(), mainStreetDress() (+13 more)
 
-### Community 230 - "S0 — domknięcie podstaw"
-Cohesion: 0.18
-Nodes (11): S0-01 Bezpieczne rozliczenie runu po błędzie zapisu, S0-02 Playtest F2 — trzy czyste ścieżki, S0-03 Playtest F4 — 5 runów od zera, S0-04 Decyzje zakresowe D1, D2 (wstępnie), D4, S0-05 Splasharty wg aktu fabuły, S0-06 Róż podłogi areny bossa, S0-07 Celowanie pod PPM z bronią palną, S0-08 Przewracanie i wstawanie wrogów („kip-up”) (+3 more)
+### Community 230 - "heldShield.ts"
+Cohesion: 0.12
+Nodes (13): bodyPoint, boneInRoot, bonePosition, boneRotation, boneScale, identity, offset, partial (+5 more)
 
 ### Community 231 - "textures/process.py"
-Cohesion: 0.27
-Nodes (12): black_key(), build(), corners(), destination(), dominant(), gallery_texture(), green_key(), manifest() (+4 more)
+Cohesion: 0.22
+Nodes (14): flood_green_key(), prepare(), black_key(), build(), corners(), destination(), dominant(), gallery_texture() (+6 more)
 
 ### Community 232 - "Misje z oknem procedur"
 Cohesion: 0.20
 Nodes (10): m12-sluza — Śluza, m13-kamerton — Kamerton, m14-palacz — Palacz, m15-kamienna — Kamienna, m16-sala-monitorow — Sala monitorów, m17-przerwa-w-dostawie — Przerwa w dostawie, m18-strojenie — Strojenie, m19-pion — Pion (+2 more)
 
-### Community 233 - "viewSweep.mjs"
-Cohesion: 0.18
-Nodes (8): def, ADR-0011, page, points, ROOT, rows, { values, positionals }, worst
+### Community 233 - "bloom.ts"
+Cohesion: 0.14
+Nodes (15): depthOffsets, isEmissiveOne(), isSeeThrough(), Renderable, Unlit, variantOwnProperties, Counter, COUNTERS (+7 more)
 
 ### Community 234 - "Pakiet grafik HUD"
 Cohesion: 0.50
@@ -1413,16 +1426,16 @@ Cohesion: 0.10
 Nodes (21): boardwalk_planks — surfaces, 1024×1024, canal_stone_wall — surfaces, 1024×1024, concrete_raw_cast — surfaces, 1024×1024, cooling_tower_concrete — surfaces, 1024×1024, excavation_dirt — surfaces, 1024×1024, flood_brick_algae — surfaces, 1024×1024, formwork_plywood — surfaces, 1024×1024, gas_station_tiles — surfaces, 1024×1024 (+13 more)
 
 ### Community 236 - "HazardView"
-Cohesion: 0.11
+Cohesion: 0.12
 Nodes (15): 1. Ocena obecnego stanu, 2. Koncepcja przebudowy, 4. Kryteria odbioru na zrzutach, 5. Wdrożenie, Audyt level designu i plan przebudowy pokoju zagadki `puzzleLaser` (*Blokada fotonowa*), Cztery problemy czytelności zagrożenia i mechaniki zagadki na obecnych zrzutach, Czym jest to miejsce w świecie gry: *Kanał Kalibracji Optoelektronicznej („Blokada fotonowa”)*, Czytelność zagadki i zagrożenia — analiza koloru wiązki lasera względem ADR 0006 (2,0 / 5) (+7 more)
 
 ### Community 237 - "pull_request_template.md"
 Cohesion: 0.50
 Nodes (3): Cel i zachowanie, Definicja ukończenia, Sprawdzenie ręczne
 
-### Community 238 - "roomReachability.test.ts"
-Cohesion: 0.25
-Nodes (8): actual(), Block, contains(), footprint(), Layout, Rect, reference(), supportedCell()
+### Community 238 - "roomSchema.ts"
+Cohesion: 0.05
+Nodes (56): 3.11. Pułapki na typowe bugi i jak ich uniknąć, 3.2. Wymiary główne i przekrój pionowy galerii, A. Zmiany w kodzie silnika (nie da się zrobić samymi danymi JSON), Etap A — fundamenty kodu (F-01–F-05), Przekrój poprzeczny Wschód–Zachód (`Z = 0`, widok na Północ `-Z`), 1.1. Co już działa w silniku i jak `run3` z tego korzysta, 1.1. Co już działa w silniku i jak `run4` z tego korzysta, 1.1. Co już działa w silniku i jak `run7` z tego korzysta (+48 more)
 
 ### Community 239 - "backlog.md"
 Cohesion: 0.50
@@ -1432,13 +1445,13 @@ Nodes (3): enterRoom(), query(), test
 Cohesion: 0.40
 Nodes (4): Kryjówka (U2), Run i tryby (U3), System komponentów (U1), ui
 
-### Community 262 - "prototypeViews.ts"
-Cohesion: 0.12
-Nodes (11): EscortTest, CLIP_BY_MOTION, EscortNpcView, PRISONER_PARTS, ADR-0006, ViewPose, ZoneMarker, EscortMotion (+3 more)
+### Community 262 - "EscortTest"
+Cohesion: 0.19
+Nodes (5): EscortTest, UplinkMissionRoom, ViewPose, PrototypeHud, escortScene()
 
 ### Community 263 - "HubSoundscape"
-Cohesion: 0.14
-Nodes (10): Otoczenie kryjówki i przejazd pociągu, Źródła kryjówki, Dźwięk otoczenia i pociąg, Pył pociągu w kryjówce, loadAmbience(), HubSoundscape, TrainDust, hubAmbienceSources() (+2 more)
+Cohesion: 0.18
+Nodes (6): Źródła kryjówki, Dźwięk otoczenia i pociąg, Pył pociągu w kryjówce, HubSoundscape, TrainDust, HubTrain
 
 ### Community 264 - "buildM04.mjs"
 Cohesion: 0.27
@@ -1448,21 +1461,21 @@ Nodes (9): B(), block(), decor(), encounters, level, light(), sections, v() (+1 
 Cohesion: 0.10
 Nodes (9): query(), waitPlaying(), command(), status(), command(), launch(), Meta, query() (+1 more)
 
-### Community 266 - "weather"
-Cohesion: 0.04
-Nodes (55): 3. Plan zmian dla programisty, Klimat (1,5 / 5), Priorytet 1 — Profil pogody, materiały bazowe, obudowy emiterów, most optyczny i zadaszenia (`weather`, `blocks[0..20]`, `rainShelters`), Priorytet 2 — Kolizyjne modele aparatury fotonowej (`blocks[21..25]`) i zabudowa wysokiego planu (`blocks[26..35]`), Priorytet 3 — Kalkomanie bezsłownej instrukcji zagadki na posadzce i detale ścian (`decals[0..13]`), Priorytet 4 — Kontrastowe oświetlenie punktowe (`lights[0..5]`) i szyldy/hologram (`signs[0..3]`), Priorytet 5 — Lampiony, kable i dekoracje (`decor[0..11]`) ze współrzędnymi zaczepienia obu końców oraz efekty `ambientFx[0..4]`, 2.1. Priorytet P0 — MUSI BYĆ PRZED `run8` (+47 more)
+### Community 266 - "Oprawa miasta — Neon Noir"
+Cohesion: 0.12
+Nodes (18): 5.1. Liczby, 5.2. Pomiary i audyt, 5.3. Odstępstwa od szkicu (świadome), 5.3a. Runda r6, 5.3b. Runda r7, 5.4. Znane braki, 5. Wdrożenie (2026-12-03), Poprawki po zgłoszeniach (+10 more)
 
 ### Community 267 - "ref_node_fs"
-Cohesion: 0.06
-Nodes (18): prettier, vite, withBalanceModule(), writeFormatted(), botTimes, data, runs, env (+10 more)
+Cohesion: 0.04
+Nodes (33): additionalSpecs, bounds, measured, originalHashes, report, specs, prettier@^3.10.1, prettier (+25 more)
 
 ### Community 268 - "buildM02.mjs"
 Cohesion: 0.21
 Nodes (14): B(), block(), container(), decal(), fight(), gate(), level, light() (+6 more)
 
 ### Community 269 - "rigidMerge.test.ts"
-Cohesion: 0.16
-Nodes (12): R27 — przebiegi sceny, R27 — scalanie sztywnych części wrogów (4 XII 2026), ArrayConstructor16, mergeKey(), mergeRigidParts(), mergeStaticSiblings(), padUvs(), RigidMergeResult (+4 more)
+Cohesion: 0.15
+Nodes (13): R27 — przebiegi sceny, R27 — scalanie sztywnych części wrogów (4 XII 2026), Wyniki R27 (4 XII 2026, RTX 3060 Laptop), ArrayConstructor16, mergeKey(), mergeRigidParts(), mergeStaticSiblings(), padUvs() (+5 more)
 
 ### Community 270 - "powerSchema.ts"
 Cohesion: 0.29
@@ -1473,16 +1486,16 @@ Cohesion: 0.38
 Nodes (4): assertPayloadLayout(), capture(), mission(), query()
 
 ### Community 272 - "RoomScene"
-Cohesion: 0.03
-Nodes (56): 4. Każdy pokój = nowy świat Rapier i nowa instancja sceny, Konsekwencje, 5. Łatki definicji (zmiana działania przez dane), Konsekwencje, Integracja runu z meta (F4-06) — `src/progression/metaSave.ts`, `src/ui/metaCommands.ts`, `src/scenes/run.ts`, Kontrakty F4 (zatwierdzone 2026-11-15, ADR 0007), Naszywki Iskry — osiągnięcia (S4b-01), Poziom zagrożenia (F4-05) — `src/world/threat.ts`, `src/enemies/manager.ts` (+48 more)
+Cohesion: 0.04
+Nodes (26): Kradzież rdzenia S2b-03, RoomScene, Dash (F1 #04), Statyczna geometria pokoju (Z19), Przebieg i drzwi, Dodanie kroku, Host sceny (`src/scenes/tutorial.ts`), Kontrakt rozszerzenia RoomScene (+18 more)
 
 ### Community 273 - "Tekstury uliczek NEORYDER — Neon Noir"
-Cohesion: 0.20
-Nodes (8): Atlasy (`atlas/`), Lista tekstur, Powierzchnie dużych aren — 2026-11-17, Powierzchnie dużych aren, pakiet 2 — 2026-11-18, Prompty i odtwarzanie, Tekstury uliczek NEORYDER — Neon Noir, Węzeł Kamienna, partia 2, Zasady użycia
+Cohesion: 0.22
+Nodes (7): Atlasy (`atlas/`), Lista tekstur, Powierzchnie dużych aren — 2026-11-17, Powierzchnie dużych aren, pakiet 2 — 2026-11-18, Prompty i odtwarzanie, Tekstury uliczek NEORYDER — Neon Noir, Węzeł Kamienna, partia 2
 
 ### Community 274 - "Dokument projektowy mapy `run10` — Opuszczona hala „Skład 7”"
-Cohesion: 0.13
-Nodes (15): 1. Idea miejsca, 2.1. Pion, 2.2. Walka, 2.4. Rdza, ząb czasu, plądrowanie, 2.5. Graffiti (mroczne, niepokojące; bez czerwieni i magenty), 2. Układ, 3.1. Silnik (`src/`), 3.2. Modele Blender — zestaw `tools/blender/sets/warehouse_abandoned.py` (prefiks `ab_`) (+7 more)
+Cohesion: 0.12
+Nodes (16): 1. Idea miejsca, 2.1. Pion, 2.2. Walka, 2.3. Światło (najważniejsze dla oceny), 2.4. Rdza, ząb czasu, plądrowanie, 2.5. Graffiti (mroczne, niepokojące; bez czerwieni i magenty), 2. Układ, 3.1. Silnik (`src/`) (+8 more)
 
 ### Community 276 - "numpy"
 Cohesion: 0.17
@@ -1496,21 +1509,29 @@ Nodes (12): Cel misji, Dialogi, Mapa, Misja 02 — Punkt kontrolny, Nagrody i ko
 Cohesion: 0.29
 Nodes (7): banner_iskra — posters, 512×512, mural_spark — posters, 1024×512, poster_iskra_recruit — posters, 512×512, poster_koalicja_defaced — posters, 512×512, Rozbudowa kryjówki Iskra — 2026-11-15, screen_comms — screens, 1024×512, sign_bar — signs, 512×256
 
+### Community 280 - "Ostrze plazmowe (F1 #07)"
+Cohesion: 0.14
+Nodes (12): Blok, Maszyna stanów, Ostrze plazmowe (F1 #07), Parowanie ciosów wręcz, Rdzenie, Rzut i dash-cięcie (F2-10), Scena `melee-test`, Sterowanie (+4 more)
+
 ### Community 281 - "lib.rs"
 Cohesion: 0.21
 Nodes (5): FIELD_LIMIT, NONE, ordered_ties_unreachable_and_neighbors(), out_of_range_cells_and_empty_graph_are_ignored(), SimGraph
 
+### Community 283 - "missionBot.ts"
+Cohesion: 0.14
+Nodes (11): blockingEncounter(), angle(), BotStop, BotView, campaignTactics, horizontal(), MissionBot, Tactics (+3 more)
+
 ### Community 284 - "syncMaterials"
-Cohesion: 0.13
-Nodes (15): Czytelność wrogów z daleka — poświata krawędzi (`src/render/enemyRim.ts`), Weryfikacja, addEnemyRim(), emission(), enemyRimAt(), EnemyRimParams, enemyRimParams(), heightFogPerM() (+7 more)
+Cohesion: 0.06
+Nodes (37): Czytelność wrogów z daleka — poświata krawędzi (`src/render/enemyRim.ts`), Diagnoza (Terminal kontenerowy, widok ze startu, jakość medium), Dodawanie obiektu, Grubość i zanik tuszu z odległością, Horyzont i zasięg widzenia, Integracja w main.ts, Kasetony emisyjne bez bloomu (run2, E3), Oprawa stacji metra (+29 more)
 
-### Community 285 - "Misja 03 — List przewozowy"
-Cohesion: 0.15
-Nodes (12): Cel misji, Dialogi, Mapa, Misja 03 — List przewozowy, Nagrody i konsekwencje, Odprawa (kryjówka), Po misji (kryjówka), Przebieg (+4 more)
+### Community 285 - "schema.ts"
+Cohesion: 0.14
+Nodes (13): BindingOverrides, markTutorialDone(), TutorialCondition, tutorialConditionSchema, tutorialDoneKey, tutorialEvents, tutorialEventSchema, tutorialStepSchema (+5 more)
 
-### Community 286 - "Misja 12 — Śluza"
-Cohesion: 0.15
-Nodes (12): Cel misji, Dialogi, Mapa, Misja 12 — Śluza, Nagrody i konsekwencje, Odprawa (kryjówka), Po misji (kryjówka), Przebieg (+4 more)
+### Community 286 - "prototypes.ts"
+Cohesion: 0.18
+Nodes (12): Prototypy eskorty więźnia i wagonu (S4-03), checkWaves(), escortTest, escortTestSchema, id, loadEscortTest(), loadPayloadTest(), payloadStopSchema (+4 more)
 
 ### Community 287 - "Przepisy SFX (`sfx.json`, 29 dźwięków)"
 Cohesion: 0.11
@@ -1521,12 +1542,12 @@ Cohesion: 0.12
 Nodes (17): 1. Idea miejsca, 2.1. Przejścia, 2.2. Atrium G8 — pion, szkło i miasto, 2.3. Walka, 2. Układ, 3.1. Kod i dane (mało), 3.2. Modele Blender — zestaw `tools/blender/sets/bulwar_clinic.py`, 3.3. Tekstury — zestaw `med` (Codex, potok jak `tools/textures/run3.py`) (+9 more)
 
 ### Community 289 - "Lekcje z historii NEORYDER"
-Cohesion: 0.15
-Nodes (11): Pętla gry — `src/core/loop.ts`, AI wrogów, Decyzje feel z playtestów, Determinizm, Fizyka i ruch, Lekcje z historii NEORYDER, Proces i testy, Render i styl (+3 more)
+Cohesion: 0.13
+Nodes (12): Pętla gry — `src/core/loop.ts`, AI wrogów, Decyzje feel z playtestów, Determinizm, Fizyka i ruch, Lekcje z historii NEORYDER, Proces i testy, Render i styl (+4 more)
 
-### Community 290 - "Misja 16 — Sala monitorów"
-Cohesion: 0.15
-Nodes (12): Cel misji, Dialogi, Mapa, Misja 16 — Sala monitorów, Nagrody i konsekwencje, Odprawa (kryjówka), Po misji (kryjówka), Przebieg (+4 more)
+### Community 290 - "Audyt map i modeli"
+Cohesion: 0.12
+Nodes (16): Audyt map i modeli, AUDYT-Z2 — wyniki historyczne, AUDYT-Z3 — ujęcia do przeglądu, AUDYT-Z4 — osiągalność torów, Instrukcja dla agentów zrzutów, Kalibracja liczby wywołań rysowania, Materiał archiwalny Z1, Metoda i ograniczenia (+8 more)
 
 ### Community 291 - "S10-02 — przejście dema na jednym zapisie"
 Cohesion: 0.20
@@ -1552,8 +1573,16 @@ Nodes (5): 1. Decyzja, 3. Segment, 4. Kolejność wdrożenia, 5. Konsekwencje, A
 Cohesion: 0.17
 Nodes (12): Akt III (M15–M20), Balans misji — fale i eskorta, Eskorty, Krzywa misji, m10-archiwum — Archiwum, m11-nadajnik — Nadajnik, Ograniczenia, Porównanie aren nadajników z poprzednimi misjami (+4 more)
 
+### Community 297 - "generate"
+Cohesion: 0.30
+Nodes (17): Dachy Starego Miasta, boundary(), buildLots(), cuts(), edgeLots(), generate(), lot(), marketLots() (+9 more)
+
+### Community 298 - "disposeCityGroup"
+Cohesion: 0.10
+Nodes (5): BroadcastView, LightShaft, disposeCityGroup(), Searchlight, dispose()
+
 ### Community 299 - "walk"
-Cohesion: 0.38
+Cohesion: 0.47
 Nodes (5): coverage(), walk(), files(), natural(), root
 
 ### Community 300 - "SimGraph"
@@ -1561,16 +1590,16 @@ Cohesion: 0.22
 Nodes (4): InitInput, InitOutput, SimGraph, SyncInitInput
 
 ### Community 301 - "Misja liniowa M01 (kontrakt D1–D8)"
-Cohesion: 0.06
-Nodes (33): Audyt map, Bot misji, Chimera, Ekwipunek warsztatu i strzelnicy, Fundamenty wnętrz runu, Lokalizacja R26, M14 — tablet dowódcy, M15 — obrona Kamiennej (+25 more)
+Cohesion: 0.07
+Nodes (30): Audyt map, Chimera, Kosmetyczne set pieces pokoju i kryjówki, Lokalizacja R26, M14 — tablet dowódcy, M15 — obrona Kamiennej, Misja liniowa M01 (kontrakt D1–D8), Okno procedur i niecki (+22 more)
 
 ### Community 302 - "Sterowanie, zapis i zgłaszanie problemów"
 Cohesion: 0.25
 Nodes (7): Co i gdzie jest zapisywane, Co kasuje wyczyszczenie danych witryny, Dodatkowe informacje o sterowaniu, Jak działa zapis, Jak zgłosić problem, Sterowanie domyślne, Sterowanie, zapis i zgłaszanie problemów
 
-### Community 303 - "defeatMessage"
-Cohesion: 0.33
-Nodes (5): Czytelność tekstów — S10-01, Kody przyczyn (`DamageSystem.deathCause`), Kontrakt informacji o porażce, Pierwsze minuty w kryjówce, Weryfikacja
+### Community 303 - "difficulty.ts"
+Cohesion: 0.15
+Nodes (14): Kontrakt integracji, Wybór i zamrożenie, chance, combatDifficulties, combatDifficulty(), difficultyProfileSchema, DifficultyRunState, difficultySchema (+6 more)
 
 ### Community 304 - "Decyzje koordynatora (2026-11-14)"
 Cohesion: 0.50
@@ -1584,9 +1613,9 @@ Nodes (10): Cela 19 — brak odczytu, Easter eggi, Kadry do odbioru i wydajnoś�
 Cohesion: 0.20
 Nodes (9): barrel(), board(), command(), finishMission(), ids, MissionId, poll(), Meta (+1 more)
 
-### Community 309 - "S4 — „Odlewnia” i prototypy"
-Cohesion: 0.40
-Nodes (5): S4-01 Zwycięstwo misji poza pokojem bossa, S4-02 „Odlewnia” — Brandt, S4-03 Prototypy ratowania NPC i wagonu, S4-04 Krótka narracja łącząca 3 misje, S4 — „Odlewnia” i prototypy
+### Community 309 - "balance/report.ts"
+Cohesion: 0.23
+Nodes (15): attackTable(), BalanceReport, bossAttackTable(), coreTable(), failing(), number(), pathTable(), progressionTable() (+7 more)
 
 ### Community 310 - "missionM08.spec.ts"
 Cohesion: 0.53
@@ -1596,33 +1625,33 @@ Nodes (5): command(), mission(), openBoard(), predecessors, query()
 Cohesion: 0.40
 Nodes (3): mission(), query(), State
 
-### Community 312 - "Conquest"
-Cohesion: 0.11
-Nodes (12): Dane i reguły, Dodanie trybu, Freeplay po kampanii, Nieskończona strefa, Prezentacja i sprawdzenie, Przejęcie, Szturm (S2b-02), Tryby areny (+4 more)
+### Community 312 - "Tryby areny"
+Cohesion: 0.13
+Nodes (10): Dane i reguły, Dodanie trybu, Freeplay po kampanii, Nieskończona strefa, Prezentacja i sprawdzenie, Przejęcie, Szturm (S2b-02), Tryby areny (+2 more)
 
 ### Community 313 - "Lista węzłów"
 Cohesion: 0.40
 Nodes (5): Hybrydy (`hybrid`, progi [0,0,0,0]), Lista węzłów, Ostrze (`blade`, progi [0,1,4,7]), Rezonans (`resonance`, progi [0,1,4,7]), Strzelec (`gunner`, progi [0,1,4,7])
 
 ### Community 314 - "os"
-Cohesion: 0.14
-Nodes (20): export_glb(), _pose(), _preview_camera(), _preview_scene(), render_cat_preview(), render_npc_previews(), render_preview(), reset_scene() (+12 more)
+Cohesion: 0.23
+Nodes (14): export_glb(), _pose(), _preview_camera(), _preview_scene(), render_cat_preview(), render_npc_previews(), render_preview(), _stitch() (+6 more)
 
 ### Community 316 - "NEORYDER"
 Cohesion: 0.50
 Nodes (3): Co cię czeka w demie, NEORYDER, Wymagania
 
-### Community 318 - "Decyzje wspólne"
-Cohesion: 0.50
-Nodes (3): Decyzje wspólne, Stan (2026-11-14), Zadania fazy F3 — Pętla runu
+### Community 318 - "FeelSystem"
+Cohesion: 0.23
+Nodes (6): Skupienie: czas gracza — F2-06, FeelSystem, FocusControl, setup(), render(), step()
 
 ### Community 320 - "windowAtlas.test.ts"
-Cohesion: 0.29
-Nodes (9): Naklejki i światła, Okna budynków (atlasy), WINDOW_ATLAS_GRID, windowCellUv(), WindowChoice, windowChoice(), windowHash(), WindowParams (+1 more)
+Cohesion: 0.33
+Nodes (8): Okna budynków (atlasy), WINDOW_ATLAS_GRID, windowCellUv(), WindowChoice, windowChoice(), windowHash(), WindowParams, params
 
 ### Community 321 - "PropPhysicsSystem"
 Cohesion: 0.05
-Nodes (19): Zagrożenia w pokojach, 2.2. Priorytet P1 — Szlif po pierwszym odbiorze wizualnym, 2. Lista braków („fundamenty”) z priorytetem P0 / P1, Beczki i kredyt zabójstw, Cykl i trafienia, Dane i walidacja, Debug i testy, Dodanie zagrożenia (+11 more)
+Nodes (17): 2.2. Priorytet P1 — Szlif po pierwszym odbiorze wizualnym, 2. Lista braków („fundamenty”) z priorytetem P0 / P1, Beczki i kredyt zabójstw, Cykl i trafienia, Dane i walidacja, Debug i testy, Strojenie i prezentacja, Wywracalne dekoracje (fizyka B-P3) (+9 more)
 
 ### Community 358 - "Misja 08 — Kwarantanna"
 Cohesion: 0.15
@@ -1632,9 +1661,9 @@ Nodes (12): Cel misji, Dialogi, Mapa, Misja 08 — Kwarantanna, Nagrody i konsek
 Cohesion: 0.25
 Nodes (7): AGENTS.md — zasady dla agentów NEORYDER, Definicja ukończenia (każdy PR), Gra w skrócie, Stack i komendy, Struktura i właściciele folderów, Styl kodu, Zasady pracy
 
-### Community 360 - "viewDiagnosis.mjs"
-Cohesion: 0.16
-Nodes (16): coverage(), traceEvidence(), comparisonTable(), cpuProfile(), label(), diagnose(), FEATURES, traceStart() (+8 more)
+### Community 360 - "ref_node_path"
+Cohesion: 0.04
+Nodes (34): GRIP, SOCKETS, dataDir, modelDir, document, folder, root, specs (+26 more)
 
 ### Community 361 - "Misja 17 — Przerwa w dostawie"
 Cohesion: 0.15
@@ -1644,77 +1673,117 @@ Nodes (12): Cel misji, Dialogi, Mapa, Misja 17 — Przerwa w dostawie, Nagrody i
 Cohesion: 0.15
 Nodes (12): Cel misji, Dialogi, Mapa, Misja 18 — Strojenie, Nagrody i konsekwencje, Odprawa (kryjówka), Po misji (kryjówka), Przebieg (+4 more)
 
-### Community 363 - "Dane"
-Cohesion: 0.50
-Nodes (4): Dane, Nagrody przedmiotowe, Pozostałe naszywki i ich nagrody walutowe, flag()
+### Community 363 - "enemyHeldBoss.test.ts"
+Cohesion: 0.19
+Nodes (8): Tarczownik i Egzekutor — F2-14, HeldShield, bossView(), chief, load(), shielder, snapshot(), views
+
+### Community 366 - "Pipeline stylu"
+Cohesion: 0.16
+Nodes (8): Atmosfera i głębia, Kolejność w shaderze kompozycji, Kompozycja końcowa i impulsy, Koszt, Parametry `tuning.render`, Pipeline stylu, clamp01(), PostFxState
 
 ### Community 367 - "labels"
 Cohesion: 0.05
-Nodes (37): 1. `P1` — Punkt Kontrolny i Śluza Bezpieczeństwa „Kordon Zero” (`X ∈ [-26, -10], Z ∈ [+14, +28], y = 0.00 m`), 2. `P2` — Czarne Archiwum i Sala Odpraw „Strefa 51” (`X ∈ [-26, -10], Z ∈ [0, +14], y = 0.00 m`), 3.1. Idea, narracja miejsca i klimat „Strefy 51” Kurogane Arms, 3.2. Tabela wszystkich 8 pomieszczeń — wymiary, współrzędne, wysokości i palety neonów, 3.3. Rzuty kondygnacji i przekrój pionowy (ASCII), 3.4. Drzwi, przejścia i zejście do piwnicy — weryfikacja ograniczeń nawigacji, 3.5. Szczegółowy opis 8 pomieszczeń — wyposażenie, osłony, linie strzału i klimat, 3. `P3` — Laboratorium Biochemii i Analiz Ksenobiologicznych (`X ∈ [+10, +26], Z ∈ [+14, +28], y = 0.00 m`) (+29 more)
+Nodes (37): 1. Analiza silnika i nauczki z `run1` oraz `run2`, 2.1. Priorytet P0 — MUSI BYĆ PRZED `run3`, 2.2. Priorytet P1 — Szlif po pierwszym odbiorze wizualnym, 2. Lista braków („fundamenty”) z priorytetem P0 / P1, 3.1. Idea, narracja miejsca i klimat „Strefy 51” Kurogane Arms, 3.2. Tabela wszystkich 8 pomieszczeń — wymiary, współrzędne, wysokości i palety neonów, 3.3. Rzuty kondygnacji i przekrój pionowy (ASCII), 3.4. Drzwi, przejścia i zejście do piwnicy — weryfikacja ograniczeń nawigacji (+29 more)
 
-### Community 370 - "validate.mjs"
-Cohesion: 0.18
-Nodes (6): additionalSpecs, bounds, measured, originalHashes, report, specs
+### Community 368 - "Misja 04 — Ładunek klasy K"
+Cohesion: 0.15
+Nodes (12): Cel misji, Dialogi, Mapa, Misja 04 — Ładunek klasy K, Nagrody i konsekwencje, Odprawa (kryjówka), Po misji (kryjówka), Przebieg (+4 more)
 
-### Community 372 - "S5–S6 — testy nowych graczy"
-Cohesion: 0.33
-Nodes (6): S5-01 Tura testów 1 (4–6 osób), S5-02 Poprawki po turze 1, S5–S6 — testy nowych graczy, S6-01 Tura testów 2 (4–6 osób), S6-02 (warunkowo) „Punkt kontrolny”, S6-03 Przebudowa 2–3 najsłabszych pokoi
+### Community 369 - "Misja 07 — Nocny dyżur"
+Cohesion: 0.15
+Nodes (12): Cel misji, Dialogi, Mapa, Misja 07 — Nocny dyżur, Nagrody i konsekwencje, Odprawa (kryjówka), Po misji (kryjówka), Przebieg (+4 more)
+
+### Community 370 - "Misja 13 — Kamerton"
+Cohesion: 0.15
+Nodes (12): Cel misji, Dialogi, Mapa, Misja 13 — Kamerton, Nagrody i konsekwencje, Odprawa (kryjówka), Po misji (kryjówka), Przebieg (+4 more)
+
+### Community 372 - "Misja 14 — Palacz"
+Cohesion: 0.15
+Nodes (12): Cel misji, Dialogi, Mapa, Misja 14 — Palacz, Nagrody i konsekwencje, Odprawa (kryjówka, na zamkniętym kanale przy wejściu na poligon), Po misji (kryjówka, przy beczce na peronie B), Przebieg (+4 more)
+
+### Community 373 - "Misja 19 — Pion"
+Cohesion: 0.15
+Nodes (12): Cel misji, Dialogi, Mapa, Misja 19 — Pion, Nagrody i konsekwencje, Odprawa (kryjówka), Po misji (kryjówka), Przebieg (+4 more)
 
 ### Community 374 - "voice.test.ts"
-Cohesion: 0.14
-Nodes (11): voice, voiceHash(), voiceKey(), voiceLine(), voiceSchema, voiceSpeaker(), voiceText(), Playing (+3 more)
-
-### Community 377 - "Ambience"
 Cohesion: 0.12
-Nodes (13): Otoczenie (ambient), Ambience, ambienceAttenuation(), POWERED_AMBIENCE, selectAmbience(), AmbienceKind, ambienceKindSchema, ambienceSchema (+5 more)
+Nodes (12): Listener, voice, voiceHash(), voiceKey(), voiceLine(), voiceSchema, voiceSpeaker(), voiceText() (+4 more)
+
+### Community 375 - "BossTest"
+Cohesion: 0.24
+Nodes (3): Dyrektor Systemów Orbis Grid, BossFieldView, BossTest
+
+### Community 376 - "run3Mounts.test.ts"
+Cohesion: 0.17
+Nodes (8): blocks, floorAt(), floors, gap(), Mark, masonry, Point, run3
 
 ### Community 378 - "viewMarkdown.mjs"
-Cohesion: 0.36
-Nodes (8): Napisy i hologramy, Wzory migotania, comparisons(), f(), names, pair(), table(), viewMarkdown()
+Cohesion: 0.24
+Nodes (11): Biurowiec Kurogane Arms (run4), Materiały i podglądy, Montaż windy, Napisy i hologramy, Wzory migotania, comparisons(), f(), names (+3 more)
 
 ### Community 379 - ".install"
-Cohesion: 0.15
-Nodes (4): RangeMeter, CameraPose, RangeRoom, RangeScene
+Cohesion: 0.17
+Nodes (3): RangeMeter, RangeRoom, RangeScene
 
 ### Community 381 - "hubScene.test.ts"
 Cohesion: 0.06
-Nodes (17): HubSetpieces, HubScreenActions, active, atSeat(), FakeMap, FakeScreens, handlerCount(), holdInteract (+9 more)
+Nodes (20): HubSetpieces, HubScreenActions, active, advanceArrival(), atSeat(), FakeMap, FakeScreens, handlerCount() (+12 more)
 
-### Community 382 - "roomSchema.ts"
-Cohesion: 0.02
-Nodes (154): Pogoda i areny Przejęcia, Strojenie i komendy debug runu (F3-01, zapowiedź F3-07/09/11), Walidacja i ograniczenia kontraktu, Silnik dużych map, Determinizm i kolejność kroku (wszystkie tryby), Szturm i Kradzież rdzenia na dużych arenach, Spawn na wyższej kondygnacji (`y`), themeDefinitions (+146 more)
+### Community 382 - "modeSchema.ts"
+Cohesion: 0.05
+Nodes (61): Pogoda i areny Przejęcia, Strojenie i komendy debug runu (F3-01, zapowiedź F3-07/09/11), 1.2. Nawigacja po 3 kondygnacjach, ruchome schody jako `walkable` i ograniczenie `spawnPoints` w `roomSchema`, Silnik dużych map, Determinizm i kolejność kroku (wszystkie tryby), Szturm i Kradzież rdzenia na dużych arenach, Spawn na wyższej kondygnacji (`y`), urbanLooks (+53 more)
 
 ### Community 383 - "_run12Crew.mjs"
 Cohesion: 0.20
 Nodes (5): chest, dir, face, head, materials
 
+### Community 384 - ".add"
+Cohesion: 0.23
+Nodes (6): allyLevel(), allyStats(), pose(), hostile(), point(), setup()
+
 ### Community 386 - "json"
 Cohesion: 0.23
-Nodes (8): Normalny trudniejszy niż dziś, Symulacja poziomów, baseline(), cleanup(), digest(), measurements(), protected(), review()
+Nodes (8): Metryki, rim(), baseline(), cleanup(), digest(), measurements(), protected(), review()
 
 ### Community 387 - "allySchema.ts"
 Cohesion: 0.04
-Nodes (45): abilitySchema, ALLY_BARKS, ALLY_ROLES, allySchema, AllyWeapon, allyWeaponSchema, BasicBark, color (+37 more)
+Nodes (59): abilitySchema, ALLY_BARKS, ALLY_ROLES, allySchema, AllyWeapon, allyWeaponSchema, BasicBark, color (+51 more)
+
+### Community 388 - "prototypeViews.ts"
+Cohesion: 0.24
+Nodes (7): CLIP_BY_MOTION, EscortNpcView, PRISONER_PARTS, ADR-0006, EscortMotion, EscortParams, EscortState
 
 ### Community 389 - "MusicDirector"
-Cohesion: 0.22
-Nodes (5): MusicDirector, MusicDirectorOptions, JUKEBOX_LOOPS, MusicState, setup()
+Cohesion: 0.18
+Nodes (7): Muzyka, MusicDirector, MusicDirectorOptions, JUKEBOX_LOOPS, MusicState, disconnect(), setup()
+
+### Community 390 - "box"
+Cohesion: 0.45
+Nodes (11): box(), catwalk(), connections(), fireEscape(), marketStairs(), occupy(), passage(), plankBridge() (+3 more)
 
 ### Community 391 - "[F1][Ruch i kamera] Kamera FPP: FOV i wstrząs"
 Cohesion: 0.33
 Nodes (5): Cel, [F1][Ruch i kamera] Kamera FPP: FOV i wstrząs, Kryteria akceptacji, Poza zakresem, Wymagania
 
 ### Community 392 - "hubStationMarkers.ts"
-Cohesion: 0.20
-Nodes (6): labelTexture(), Marker, smooth(), STATION_MARKER_COLORS, StationMarkerDef, ADR-0006
+Cohesion: 0.18
+Nodes (7): labelTexture(), Marker, smooth(), STATION_MARKER_COLORS, StationMarkerDef, ADR-0006, ADR-0006
 
 ### Community 393 - "ForestPanorama"
 Cohesion: 0.11
 Nodes (22): 6.1. Kryteria akceptacji (automatyczne CLI i wizualne na zrzutach audytu), 6.2. Etapy prac (A–E), 6. Kryteria akceptacji i etapy prac (A–E), A. Kryteria automatyczne (CLI i testy jednostkowe), B. Kryteria wizualne na zrzutach audytu (`node tools/screens/mapAudit.mjs run7`) i w spacerze `?scene=map-walk&map=run7`, buildForestLayout(), landmark(), point() (+14 more)
 
+### Community 394 - "_run7Dress.mjs"
+Cohesion: 0.27
+Nodes (10): decalsAndEasterEggs(), dress(), hazards(), lights(), mark(), signage(), SPAWNS, PI (+2 more)
+
 ### Community 395 - "run12.py"
 Cohesion: 0.50
 Nodes (7): font(), mark(), on_air(), patch_panel(), plaque(), save(), takeover()
+
+### Community 396 - "buildM09.mjs"
+Cohesion: 0.27
+Nodes (8): box(), level, light(), prop(), sections, sign(), v(), zone()
 
 ### Community 397 - "F1/README.md"
 Cohesion: 0.40
@@ -1732,9 +1801,9 @@ Nodes (7): Kadry do odbioru, Odtworzenie, Plan, Przejęcie anteny, Run12 — Wek
 Cohesion: 0.33
 Nodes (5): Cel, [F1][Bronie] Blaster z przegrzaniem i pociski z poolingiem, Kryteria akceptacji, Poza zakresem, Wymagania
 
-### Community 401 - "run14Inmates.test.ts"
-Cohesion: 0.15
-Nodes (13): inmatePhase(), inmatePose(), faceDetails(), InmateView, outfits, uniformNumber(), View, finite (+5 more)
+### Community 401 - "allyView.ts"
+Cohesion: 0.08
+Nodes (27): AllyDefinition, AllyPose, readCosmeticSelection(), AllyView, BASE_PARTS, CLIP, TORSO_PARTS, inmatePhase() (+19 more)
 
 ### Community 403 - "freeplay.spec.ts"
 Cohesion: 0.32
@@ -1751,6 +1820,10 @@ Nodes (5): Cel, [F1][AI wrogów] Archetyp Strzelec i wolne widoczne pociski, Kry
 ### Community 406 - "[F1][Walka wręcz] Parowanie pocisków ostrzem"
 Cohesion: 0.33
 Nodes (5): Cel, [F1][Walka wręcz] Parowanie pocisków ostrzem, Kryteria akceptacji, Poza zakresem, Wymagania
+
+### Community 407 - "run9Mounts.test.ts"
+Cohesion: 0.29
+Nodes (9): blocks, bounds(), floorSlabs, gap(), hitDistance(), local(), Point, Shot (+1 more)
 
 ### Community 408 - "[F1][Grafika, VFX i audio] Rozpad wrogów na odłamki z poolingiem"
 Cohesion: 0.33
@@ -1772,21 +1845,29 @@ Nodes (5): Cel, [F1][UI/UX] Minimalny HUD: zdrowie, energia, ciepło, Kryteria a
 Cohesion: 0.29
 Nodes (6): Easter eggi, Oprawa, Plan, Potok i kontrola, Run15 — Klub PULS, nocna dyskoteka, Strefy i walka
 
-### Community 414 - "S9–S10 — jakość wydania"
-Cohesion: 0.40
-Nodes (5): S10-01 Czytelność i pierwsze minuty, S10-02 Kandydat do wydania, S9-01 Wydajność na sprzęcie referencyjnym, S9-02 Niezawodność, S9–S10 — jakość wydania
+### Community 413 - "ADR 0008 — Misje fabularne i postęp kampanii"
+Cohesion: 0.22
+Nodes (8): 1. Misja = run z warunkiem celu, 2. Dane: `src/data/missions/<id>.json` + `src/world/missionSchema.ts` (zod), 2a. Uzupełnienie 17 XI 2026 (po eskalacji wykonawcy), 3. Interakcja: strefy z paskiem postępu, bez nowego klawisza, 4. Mapa misji, 6. Interfejs, 7. Poza zakresem pierwszej implementacji, ADR 0008 — Misje fabularne i postęp kampanii
+
+### Community 414 - "Kontrakty F2 (zatwierdzone 2026-11-14, ADR 0004)"
+Cohesion: 0.22
+Nodes (9): Bronie (F2-03, F2-04), Ekran wyboru buildu i fale F2 (F2-17), Kontrakty F2 (zatwierdzone 2026-11-14, ADR 0004), Przedmiot w ręku (arena), Skupienie — skala czasu gracza (F2-06), Statusy (F2-01, F2-02), Wejście (F2-01), Wrogowie (F2-02, F2-12, F2-14) (+1 more)
+
+### Community 415 - "Areny Przejęcia, Szturmu i Kradzieży rdzenia"
+Cohesion: 0.22
+Nodes (9): Areny Przejęcia, Szturmu i Kradzieży rdzenia, Elektrownia, Kradzież rdzenia, Sprawdzenie w 30 sekund, Szturm, Szturm i Kradzież rdzenia na dużych arenach, Terminal kontenerowy, Wydajność i pomiar (+1 more)
 
 ### Community 416 - "Playtest demo — testy nowych graczy (S5-01, S6-01)"
 Cohesion: 0.20
 Nodes (9): Obserwacje (cytaty i zdarzenia), Playtest demo — testy nowych graczy (S5-01, S6-01), Pomoc prowadzącego, Przygotowanie (prowadzący), Pytania końcowe (1–5 i jedno zdanie), Scenariusz (czego nie mówisz, a co obserwujesz), Tabela testerów, Wynik tury (+1 more)
 
 ### Community 417 - "WaveDirector"
-Cohesion: 0.07
-Nodes (22): 17 Boss: wezwanie, faza tarczy, pokój bossa, Etap A — fundamenty kodu (F-01–F-05), Arena wyzwań z mutatorem (F6), Arena z falami (F1 #16, F2-15), Endless i freeplay, Fale (`WaveDirector`), Klatka w Dolnym Mieście, Konsola debug (+14 more)
+Cohesion: 0.05
+Nodes (26): Konsekwencje, 17 Boss: wezwanie, faza tarczy, pokój bossa, Arena wyzwań z mutatorem (F6), Arena z falami (F1 #16, F2-15), Endless i freeplay, Fale (`WaveDirector`), Klatka w Dolnym Mieście, Konsola debug (+18 more)
 
 ### Community 418 - ".render"
-Cohesion: 0.08
-Nodes (11): Bariera (`barrier.json`, `kind: 'barrier'`, F2-08), GrabBeam, smoothNoise(), BarrierRenderer, ArcFlash, legDirection(), legPhaseDelta(), legWeights() (+3 more)
+Cohesion: 0.07
+Nodes (11): Z8: widoki i kamera debug, S10-01: zapowiedzi ataków, Bariera (`barrier.json`, `kind: 'barrier'`, F2-08), smoothNoise(), BarrierRenderer, ArcFlash, legWeights(), unit() (+3 more)
 
 ### Community 419 - "Prompty muzyki NEORYDER (do zewnętrznego generatora AI)"
 Cohesion: 0.20
@@ -1800,17 +1881,13 @@ Nodes (4): command(), complete(), openBoard(), query()
 Cohesion: 0.40
 Nodes (4): Cel, [F1][Walka wręcz] Ostrze plazmowe: combo, ciężki atak, blok, Kryteria akceptacji, Poza zakresem
 
-### Community 422 - "CoreEquipment"
-Cohesion: 0.25
-Nodes (3): CoreEquipment, CoreSlot, PowerCoreSlot
-
 ### Community 423 - "Zadania fazy F1 — Prototyp walki"
 Cohesion: 0.40
 Nodes (5): Bramka fazy, Proponowany podział na 3 równoległe sesje, Stan (2026-11-14), Tabela zadań, Zadania fazy F1 — Prototyp walki
 
-### Community 424 - "S7–S8 — zawartość i zamknięcie zakresu"
-Cohesion: 0.40
-Nodes (5): S7-01 Konsekwencje w kryjówce po misjach dema, S7-02 Audio walki i muzyka (spokój, walka, boss), S7–S8 — zawartość i zamknięcie zakresu, S8-01 (warunkowo) „Ładunek klasy K”, S8-02 Decyzja 3 vs 5 misji i zamrożenie zakresu
+### Community 424 - "viewProbe.ts"
+Cohesion: 0.42
+Nodes (6): debugDisableComicTextures(), ancestry(), category(), createViewProbe(), disable(), particles()
 
 ### Community 425 - "bakeCivilianPose.mjs"
 Cohesion: 0.25
@@ -1824,13 +1901,13 @@ Nodes (11): Easter eggi (rzeczy pozostawione przez uczniów), Oceny kadrów i wy
 Cohesion: 0.29
 Nodes (3): EscortState, PayloadState, Xz
 
-### Community 432 - "S1 — kontrakt misji i kampanii"
-Cohesion: 0.40
-Nodes (5): S1-01 ADR 0008: misje i kampania, S1-02 Schemat danych misji, S1-03 Stan kampanii w zapisie, S1-04 Pomiar referencyjny wydajności, S1 — kontrakt misji i kampanii
+### Community 432 - "weaponSkin.ts"
+Cohesion: 0.28
+Nodes (8): visit(), ensureUvs(), materials, PATTERNED, patterns, patternTexture(), Surface, tinted()
 
 ### Community 433 - "MissionObjectives"
-Cohesion: 0.06
-Nodes (30): Chór i przekaźnik (M18), Grupy celów i zasilanie poziomu, M16 — eskorta i alarm piętra, Pojmanie w misji liniowej (M09), echoChargeSchema, SubdueMissionRoom, MissionCheckpoint, missionCheckpointSchema (+22 more)
+Cohesion: 0.05
+Nodes (25): Pojmanie w misji liniowej (M09), protectCaptive(), SubdueMissionRoom, RoomSceneOptions, distance(), MissionObjectives, ObjectiveHooks, Shutdown (+17 more)
 
 ### Community 434 - "missionM07.spec.ts"
 Cohesion: 0.40
@@ -1849,44 +1926,68 @@ Cohesion: 0.33
 Nodes (4): Cel, [F1][Architekt] Model obrażeń i komponenty Health / Hitbox / Hurtbox, Kryteria akceptacji, Poza zakresem
 
 ### Community 439 - "Dodanie sceny debug"
-Cohesion: 0.11
-Nodes (10): Dodanie sceny debug, Menu ulepszeń (Tab w runie), Pauza i utrata fokusu, Mechanizm, Podział paczki (leniwe sceny), Clock, FrameScheduler, setRenderWarmUp() (+2 more)
+Cohesion: 0.20
+Nodes (4): Menu ulepszeń (Tab w runie), Pauza i utrata fokusu, Clock, FrameScheduler
 
-### Community 444 - ".emit"
-Cohesion: 0.05
-Nodes (41): Wręcz (F2-10, F2-11), 11 Warianty ostrzy, Walka i feel, Blok, Maszyna stanów, Ostrze plazmowe (F1 #07), Parowanie ciosów wręcz, Rdzenie (+33 more)
+### Community 443 - "SquadMemberState"
+Cohesion: 0.29
+Nodes (3): R13-Z3 — rozwój sojuszników, SquadMemberState, RoomExportState
+
+### Community 444 - "PlasmaBlade"
+Cohesion: 0.14
+Nodes (4): Wręcz (F2-10, F2-11), BladeDeps, normalizeVec(), PlasmaBlade
 
 ### Community 445 - "missionM20.spec.ts"
 Cohesion: 0.83
 Nodes (3): command(), launch(), query()
 
-### Community 450 - "DebrisRenderer"
-Cohesion: 0.11
-Nodes (14): 2.2. Priorytet P1 — Szlif wizualny i interaktywny (po pierwszym uruchomieniu `run2`), 2.3. Priorytet P2 — Rozszerzenia opcjonalne, 2. Lista braków („fundamenty”) z priorytetem P0 / P1 / P2, 6. Wdrożenie, Dokument projektowy mapy `run2` — GALERIA HANDLOWA „ATRIUM NOVA”, Etap C — domknięcie i runda E1 (25 XI 2026), Przegląd błędów (2026-12-03), Runda E3 — bloom kasetonów, stropy i sylwetki towaru (25 XI 2026) (+6 more)
+### Community 448 - "4.1. Nowe modele 3D (`tools/blender/sets/kurogane_office.py` → `public/assets/models/city/off_*.glb`)"
+Cohesion: 0.25
+Nodes (8): 4.1. Nowe modele 3D (`tools/blender/sets/kurogane_office.py` → `public/assets/models/city/off_*.glb`), 4.2. Lista nowych tekstur (szyldy korporacyjne, ekrany, notatki/decale, etykiety i powierzchnie), 4.3. Zasoby istniejące do ponownego użycia oraz zasoby zakazane na mapie `run4`, 4. Katalog zasobów: nowe modele `off_*`, nowe tekstury, zasoby istniejące i zakazane, A. Dozwolone istniejące modele i materiały (spójne z wieżowcem korporacyjnym Kurogane Arms), B. Zasoby ZAKAZANE w `run4` (ochrona spójności stylistycznej i eliminacja smug światła), Tabela 1: Modele fasad szklanych, ścianek działowych, działającej windy, komunikacji i oświetlenia — 12 modeli, Tabela 2: Modele wyposażenia openspace'u (`R2`, `R3`), sal konferencyjnych (`R4`, `R5`), kuchni (`R6`), serwerowni/drukarni (`R7`) i gabinetów (`R8`–`R10`) — 13 modeli
+
+### Community 449 - "6. Kryteria akceptacji i etapy prac (A–E)"
+Cohesion: 0.29
+Nodes (7): 6.1. Kryteria akceptacji (automatyczne CLI i wizualne), 6.2. Etapy prac (A–E), 6. Kryteria akceptacji i etapy prac (A–E), A. Kryteria automatyczne (CLI i testy jednostkowe), B. Kryteria wizualne (zrzuty `node tools/screens/mapAudit.mjs run3` i spacer `?scene=map-walk&map=run3`), Korekta kokonów i mocowań po teście (2026-11-26), Neutralni naukowcy Kurogane
+
+### Community 450 - "2.1. Priorytet P0 — MUSI BYĆ PRZED `run2`"
+Cohesion: 0.25
+Nodes (8): 2.1. Priorytet P0 — MUSI BYĆ PRZED `run2`, 2.2. Priorytet P1 — Szlif wizualny i interaktywny (po pierwszym uruchomieniu `run2`), 2.3. Priorytet P2 — Rozszerzenia opcjonalne, 2. Lista braków („fundamenty”) z priorytetem P0 / P1 / P2, B. Nowe materiały powierzchniowe, profil pogody i tekstury (dane + zasoby), C. Nowy zestaw modeli 3D galerii handlowej (`tools/blender/sets/mall_atrium.py` → `public/assets/models/city/mall_*.glb`), Tabela 1: Modele architektoniczne, komunikacji pionowej i wyposażenia pasażu (`P0`), Tabela 2: Modele ekspozycji sklepowych za przeziernymi kratami (`P0` — zestaw towaru widocznego w witrynach)
 
 ### Community 451 - "meta.ts"
-Cohesion: 0.02
-Nodes (180): Schematy zod i dane — `src/progression/`, `src/data/meta/`, Warsztat, Reguły, Podgląd 3D w warsztacie (runda B), weaponDefinitions, weaponSchema, LoadoutChoiceInput, common (+172 more)
+Cohesion: 0.03
+Nodes (110): Ekwipunek warsztatu i strzelnicy, Łup z elity i wydobycie (zapis v7), Reguły, Dane i montaż, Dodatki specjalistyczne, Kontrola i testy, Moduły startowe, Podgląd 3D w warsztacie (runda B) (+102 more)
 
-### Community 452 - "S2b — tryby areny (decyzja właściciela 17 XI 2026)"
-Cohesion: 0.50
-Nodes (4): S2b-01 Przejęcie, S2b-02 Szturm, S2b-03 Kradzież rdzenia, S2b — tryby areny (decyzja właściciela 17 XI 2026)
+### Community 452 - "hideoutAmbienceSchema.ts"
+Cohesion: 0.29
+Nodes (6): coordinate, extent, HideoutAmbienceDef, point, tint, flickerSchema
 
 ### Community 454 - "RunInventoryMenu"
-Cohesion: 0.26
+Cohesion: 0.24
 Nodes (4): element(), RunInventoryMenu, open(), make()
 
-### Community 455 - "3. Projekt mapy `run2` — GALERIA HANDLOWA „ATRIUM NOVA”"
-Cohesion: 0.15
-Nodes (13): 3.1. Idea, narracja miejsca i klimat „noc po zamknięciu”, 3.2. Wymiary główne i przekrój pionowy galerii, 3.3. Rzuty kondygnacji ze współrzędnymi (L0, L1, L2), 3.4. Lista 15 sklepów (każdy inny branżowo, z nazwą, neonem i ekspozycją widoczną za kratą), 3.5. Komunikacja pionowa i pozioma: ruchome schody, winda, klatki schodowe, mostki, start i wyjście, 3.6. Walka między piętrami, linie wzroku przez atrium, osłony i hazardy, 3.7. Rozmieszczenie 16 punktów spawnu wrogów (`spawnPoints`) na 3 kondygnacjach, 3.8. Oświetlenie nocne z oprawami, reklamy holograficzne, detale BHP i decale (+5 more)
+### Community 455 - "run6Mounts.test.ts"
+Cohesion: 0.38
+Nodes (6): blocks, bounds(), gap(), local(), Point, Shot
+
+### Community 456 - "render-sfx.mjs"
+Cohesion: 0.33
+Nodes (3): renderSound(), sampleRate, sweep()
 
 ### Community 457 - "panel"
-Cohesion: 0.06
-Nodes (70): bio_scanner_gate(), blast_door_frame(), briefing_holotable(), catwalk_rail(), ceiling_strip(), centrifuge_bench(), cocoon(), cocoon_breached() (+62 more)
+Cohesion: 0.09
+Nodes (41): anomaly_containment_pod(), bio_scanner_gate(), blast_door_frame(), briefing_holotable(), catwalk_rail(), ceiling_manifold(), ceiling_strip(), centrifuge_bench() (+33 more)
 
 ### Community 458 - "[F1][Architekt] Arena z falami wrogów i konsola debug (spawn)"
 Cohesion: 0.33
 Nodes (5): Cel, [F1][Architekt] Arena z falami wrogów i konsola debug (spawn), Kryteria akceptacji, Poza zakresem, Wymagania
+
+### Community 459 - "Sojusznicy"
+Cohesion: 0.33
+Nodes (6): Drużyna — `src/allies/squad.ts`, Poziomy liniowe — `src/world/levelSchema.ts`, Sojusznicy, Wejście, Zdarzenia (`GameEvents`), ally()
+
+### Community 460 - "arenaMutators.ts"
+Cohesion: 0.33
+Nodes (5): arenaMutators, arenaMutatorSchema, catalog, modules, multiplier
 
 ### Community 462 - "Bossowie — pojedyncze starcia (informacyjnie)"
 Cohesion: 0.67
@@ -1901,32 +2002,36 @@ Cohesion: 0.40
 Nodes (4): Cel, [F1][Moce] Pchnięcie Rezonansu i pasek energii, Kryteria akceptacji, Poza zakresem
 
 ### Community 465 - "Vec3"
-Cohesion: 0.02
-Nodes (116): Wrogowie widzą sojuszników, Dane i symulacja, Cel wroga: gracz albo sojusznik, AbilitySituation, AbilityTarget, abilityTarget(), center(), cluster() (+108 more)
+Cohesion: 0.01
+Nodes (181): Cywile w pokojach walki, Wrogowie widzą sojuszników, Cel wroga: gracz albo sojusznik, AbilitySituation, AbilityTarget, abilityTarget(), center(), cluster() (+173 more)
 
-### Community 466 - "Playtest F4 — bramka „meta-progres i kryjówka”"
-Cohesion: 0.29
-Nodes (6): Co mierzyć (wpisz do tabeli), Playtest F4 — bramka „meta-progres i kryjówka”, Pytania o feel (1–5 i jedno zdanie), Start, Tabela wyników, Wynik bramki
+### Community 466 - "bot/report.ts"
+Cohesion: 0.70
+Nodes (4): outcome(), renderReport(), seconds(), runSuite()
+
+### Community 469 - "Odtworzenie próby"
+Cohesion: 0.50
+Nodes (3): Odtworzenie próby, Plik i granica symulacji, Źródła różnic
 
 ## Knowledge Gaps
-- **85 isolated node(s):** `ADR-0011`, `ADR-0006`, `ADR-0006`, `ADR-0006`, `ADR-0006` (+80 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 4950 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **96 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **85 isolated node(s):** `ADR-0006`, `ADR-0007`, `ADR-0011`, `ADR-0006`, `ADR-0006` (+80 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 4953 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **95 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `RoomScene` connect `RoomScene` to `mission.ts`, `aquariumModels.ts`, `.registerCommands`, `EventBus`, `simulator.ts`, `PlayerController`, `weather`, `ImplantSystem`, `SceneAtmosphere`, `_city_box`, `ADR 0005 — Pętla runu (F3)`, `EntityId`, `run14Inmates.test.ts`, `simulator.ts`, `BossArenaFx`, `hud.ts`, `MissionScene`, `runTypes.ts`, `PrototypeScene`, `three`, `arenaConstructionSite.mjs`, `Kontrakty F3 (zatwierdzone 2026-11-14, ADR 0005)`, `WaveDirector`, `.render`, `elevatorCabin.ts`, `waves.ts`, `1.1. Jak dziś działają mapy runów (`rooms`) i poziomy misji (`levels`)`, `.dispose`, `scenes/run.ts`, `prims.mjs`, `after`, `roomScene.ts`, `MissionObjectives`, `Run14 — Panoptykon, korporacyjny blok penitencjarny`, `LightningRenderer`, `Conquest`, `Boss`, `Poziomy liniowe`, `MetaManager`, `.emit`, `PropPhysicsSystem`, `Arena`, `Prototypy eskorty więźnia i wagonu (S4-03)`, `meta.ts`, `Wymagane zmiany kodu (analiza `RoomScene`, `GrabPuzzleView` i dokumentacji)`, `AllySquad`, `DebrisRenderer`, `1. Ocena ogólna`, `powers/registry.ts`, `vitest`, `TalentSystem`, `Vec3`, `Stats`, `missionM17Level.test.ts`, `.getState`, `SynergySystem`, `.disposeParts`, `API między modułami (kontrakty)`, `Tuning`, `HazardView`, `fppViewModel.ts`, `loadSettings`, `ScatterProps`, `neonStreet`, `.install`, `CityDressing`, `roomSchema.ts`?**
-  _High betweenness centrality (0.080) - this node is a cross-community bridge._
+- **Why does `RoomScene` connect `RoomScene` to `aquariumModels.ts`, `_hall.mjs`, `EventBus`, `RunManager`, `Assault`, `PlayerController`, `SceneAtmosphere`, `_city_box`, `RunState`, `fppBlaster.ts`, `HitSparks`, `allyView.ts`, `runHud.ts`, `Hud`, `MissionScene`, `ArenaSurfaceNavigation`, `implants.ts`, `PrototypeScene`, `dressingSchema.ts`, `.chooseRoom`, `arenaConstructionSite.mjs`, `prototypes.ts`, `Areny Przejęcia, Szturmu i Kradzieży rdzenia`, `payloadTest.ts`, `WaveDirector`, `.render`, `ArenaNavigation`, `roomScene.test.ts`, `elevatorCabin.ts`, `BossArenaFx`, `Backlog — pomysły „po premierze / poza bieżącą fazą”`, `HazardSystem`, `disposeCityGroup`, `missionsPanel.ts`, `scenes/run.ts`, `RunScene`, `kurogane_residence.py`, `initPhysics`, `wallDecalFitsBlock`, `MissionObjectives`, `Run14 — Panoptykon, korporacyjny blok penitencjarny`, `CityDressing`, `LightningRenderer`, `Boss — F3-16`, `Tryby areny`, `Poziomy liniowe`, `Boss`, `MetaManager`, `PlasmaBlade`, `PropPhysicsSystem`, `Arena`, `seed`, `meta.ts`, `Prototypy eskorty więźnia i wagonu (S4-03)`, `AllySquad`, `meleeTest.ts`, `1. Ocena ogólna`, `GrabPuzzle`, `TalentSystem`, `Stats`, `Vec3`, `CameraPose`, `SynergySystem`, `.getState`, `.disposeParts`, `API między modułami (kontrakty)`, `roomScene.ts`, `HazardView`, `roomSchema.ts`, `runScene.test.ts`, `loadSettings`, `neonStreet`, `meta.ts`, `.install`, `batchStaticGeometry`, `modeSchema.ts`?**
+  _High betweenness centrality (0.099) - this node is a cross-community bridge._
 - **Are the 17 inferred relationships involving `EventBus` (e.g. with `Architektura (obowiązuje każdego agenta)` and `4. Każdy pokój = nowy świat Rapier i nowa instancja sceny`) actually correct?**
   _`EventBus` has 17 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `ADR-0011`, `ADR-0006`, `ADR-0006` to the rest of the system?**
+- **What connects `ADR-0006`, `ADR-0007`, `ADR-0011` to the rest of the system?**
   _85 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `arena.mjs` be split into smaller, more focused modules?**
-  _Cohesion score 0.06377551020408163 - nodes in this community are weakly interconnected._
-- **Why does `three` connect `EventBus` to `_run7Kit.mjs`, `mission.ts`, `aquariumModels.ts`, `allySchema.ts`, `hazardView.ts`, `prototypeViews.ts`, `HubSoundscape`, `hubStationMarkers.ts`, `ForestPanorama`, `handRig.test.ts`, `weather`, `SceneAtmosphere`, `rigidMerge.test.ts`, `cityPropsTest.ts`, `fppBlaster.ts`, `drone`, `run14Inmates.test.ts`, `ref_node_fs`, `materials.ts`, `RunState`, `hub.ts`, `MissionScene`, `ref_node_path`, `three`, `runTypes.ts`, `syncMaterials`, `outline.ts`, `_run15Models.mjs`, `elevatorCabin.ts`, `waves.ts`, `noOutline.ts`, `frameProfiler`, `_run10Zones.mjs`, `bakeCivilianPose.mjs`, `fusionReactor.test.ts`, `scenes/run.ts`, `main.ts`, `roomScene.ts`, `package.json`, `LightningRenderer`, `buildM10.mjs`, `weaponModuleVisuals.ts`, `Boss`, `fppBlade.ts`, `enemyView.ts`, `meta.ts`, `auditMap`, `powers/registry.ts`, `vitest`, `Vec3`, `Stats`, `missionM17Level.test.ts`, `fppMaterials.ts`, `fppBladeFx.ts`, `HtmlRunScreens`, `weaponModuleVisuals.test.ts`, `scenes/hubNpcs.ts`, `Tuning`, `fppViewModel.ts`, `validate.mjs`, `hubScene.test.ts`, `fppInspect.ts`, `CityDressing`, `roomSchema.ts`, `_run12Crew.mjs`?**
-  _High betweenness centrality (0.072) - this node is a cross-community bridge._
+  _Cohesion score 0.06560283687943262 - nodes in this community are weakly interconnected._
+- **Why does `three` connect `EventBus` to `Assault`, `handRig.test.ts`, `cityPropsTest.ts`, `Weather`, `SceneAtmosphere`, `materials.ts`, `RunState`, `hub.ts`, `dressingSchema.ts`, `outline.ts`, `ArenaNavigation`, `elevatorCabin.ts`, `roomScene.test.ts`, `_run10Zones.mjs`, `frameProfiler`, `missionsPanel.ts`, `RunScene`, `fusionReactor.test.ts`, `scenes/run.ts`, `prims.mjs`, `hubSchema.ts`, `MetaManager`, `fppBlade.ts`, `EnemyView`, `meleeTest.ts`, `rooms.ts`, `outline.ts`, `Stats`, `fppMaterials.ts`, `fppBladeFx.ts`, `textClarity.test.ts`, `mapAudit.ts`, `hub.ts`, `roomScene.ts`, `HubFaunaRuntime`, `runScene.test.ts`, `Tuning`, `fppInspect.ts`, `meta.ts`, `batchStaticGeometry`, `aquariumModels.ts`, `resonanceWaveFx.ts`, `drone`, `HitSparks`, `ref_node_path`, `hubDecor.ts`, `payloadTest.ts`, `_run15Models.mjs`, `enemyView.ts`, `main.ts`, `initPhysics`, `package.json`, `CityDressing`, `LightningRenderer`, `weaponModuleVisuals.ts`, `zod`, `weaponModuleVisuals.test.ts`, `scenes/hubNpcs.ts`, `heldShield.ts`, `bloom.ts`, `ref_node_fs`, `rigidMerge.test.ts`, `syncMaterials`, `noOutline.ts`, `disposeCityGroup`, `ref_node_path`, `enemyHeldBoss.test.ts`, `run3Mounts.test.ts`, `hubScene.test.ts`, `modeSchema.ts`, `_run12Crew.mjs`, `allySchema.ts`, `prototypeViews.ts`, `hubStationMarkers.ts`, `ForestPanorama`, `_run7Dress.mjs`, `allyView.ts`, `run9Mounts.test.ts`, `viewProbe.ts`, `bakeCivilianPose.mjs`, `weaponSkin.ts`, `meta.ts`, `run6Mounts.test.ts`, `Vec3`?**
+  _High betweenness centrality (0.074) - this node is a cross-community bridge._
 - **Should `_run7Kit.mjs` be split into smaller, more focused modules?**
-  _Cohesion score 0.07865168539325842 - nodes in this community are weakly interconnected._
-- **Why does `Vec3` connect `Vec3` to `mission.ts`, `EventBus`, `roomSchema.ts`, `perception.ts`, `prototypeViews.ts`, `simulator.ts`, `PlayerController`, `hubStationMarkers.ts`, `HubSoundscape`, `EntityId`, `SceneAtmosphere`, `.registerCommands`, `RoomScene`, `BossArenaFx`, `hub.ts`, `HubScene`, `MissionScene`, `hud.ts`, `three`, `Ally`, `PrototypeScene`, `runTypes.ts`, `ArenaSurfaceNavigation`, `AudioSystem`, `EnemyDependencies`, `elevatorCabin.ts`, `.step`, `1.1. Jak dziś działają mapy runów (`rooms`) i poziomy misji (`levels`)`, `.render`, `gamepad.ts`, `waves.ts`, `WaveDirector`, `scenes/run.ts`, `main.ts`, `roomScene.ts`, `uplink.ts`, `hubSchema.ts`, `MissionObjectives`, `LightningRenderer`, `hubCampaign.test.ts`, `Conquest`, `Boss`, `.emit`, `hubStations.ts`, `fppBlade.ts`, `enemyView.ts`, `Arena`, `Prototypy eskorty więźnia i wagonu (S4-03)`, `PropPhysicsSystem`, `AllySquad`, `powers/registry.ts`, `auditMap`, `Stats`, `missionM17Level.test.ts`, `SynergySystem`, `.getState`, `.disposeParts`, `AudioBackend`, `mapAudit.ts`, `scenes/hubNpcs.ts`, `EscortNpc`, `Tuning`, `railPayload.ts`, `EscortMissionRoom`, `RailPayload`, `RunState`, `HubFaunaRuntime`, `loadSettings`, `ScatterProps`, `voice.test.ts`, `Ambience`, `CityDressing`, `hideoutAmbience.ts`?**
-  _High betweenness centrality (0.067) - this node is a cross-community bridge._
+  _Cohesion score 0.08687943262411348 - nodes in this community are weakly interconnected._
+- **Why does `vitest` connect `EventBus` to `missionSchema.ts`, `perception.ts`, `handRig.test.ts`, `cityPropsTest.ts`, `Weather`, `SceneAtmosphere`, `materials.ts`, `RunState`, `hub.ts`, `dressingSchema.ts`, `save.ts`, `outline.ts`, `ArenaNavigation`, `elevatorCabin.ts`, `roomScene.test.ts`, `frameProfiler`, `missionsPanel.ts`, `RunScene`, `fusionReactor.test.ts`, `scenes/run.ts`, `prims.mjs`, `hubSchema.ts`, `world/hubMap.ts`, `talentsPanel.ts`, `HubArrival`, `hubLayout.test.ts`, `neoryder_sim.js`, `loadSettings`, `MetaManager`, `musicSchema.ts`, `meleeTest.ts`, `endless.ts`, `rooms.ts`, `outline.ts`, `Stats`, `fppMaterials.ts`, `fppBladeFx.ts`, `textClarity.test.ts`, `mapAudit.ts`, `hub.ts`, `EscortNpc`, `roomScene.ts`, `speedrunModel.ts`, `runScene.test.ts`, `Tuning`, `ReplaySession`, `splash.test.ts`, `meta.ts`, `batchStaticGeometry`, `aquariumModels.ts`, `_hall.mjs`, `roster.ts`, `RunState`, `HitSparks`, `runHud.ts`, `MissionRadio`, `implants.ts`, `hubDecor.ts`, `.chooseRoom`, `main.ts`, `initPhysics`, `package.json`, `CityDressing`, `LightningRenderer`, `zod`, `hubStations.ts`, `hubTrophies.ts`, `weaponModuleVisuals.test.ts`, `runInventory.ts`, `missionBalance.ts`, `RailPayload`, `heldShield.ts`, `roomSchema.ts`, `ref_node_fs`, `rigidMerge.test.ts`, `missionBot.ts`, `syncMaterials`, `schema.ts`, `prototypes.ts`, `noOutline.ts`, `windowAtlas.test.ts`, `ref_node_path`, `enemyHeldBoss.test.ts`, `voice.test.ts`, `run3Mounts.test.ts`, `hubScene.test.ts`, `modeSchema.ts`, `allySchema.ts`, `hubStationMarkers.ts`, `allyView.ts`, `run9Mounts.test.ts`, `viewProbe.ts`, `MissionObjectives`, `meta.ts`, `RunInventoryMenu`, `run6Mounts.test.ts`, `Vec3`?**
+  _High betweenness centrality (0.059) - this node is a cross-community bridge._
