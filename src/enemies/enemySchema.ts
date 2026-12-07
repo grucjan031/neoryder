@@ -275,6 +275,12 @@ export const enemySchema = z
     threatCost: positive.optional(),
     grabbable: z.boolean().optional(),
     elite: z.boolean().optional(),
+    /** Tropiciel: nie gubi gracza przy polowaniu (src/enemies/hunt.ts). */
+    tracker: z.boolean().optional(),
+    /** Szansa flankowania Szturmowca; bez pola — z profilu trudności. */
+    flankChance: nonnegative.max(1).optional(),
+    /** Skala modelu (render); boss ma własną w `boss.modelScale`. */
+    modelScale: positive.optional(),
     /** Wróg tylko do misji fabularnych — nie musi występować w falach areny. */
     missionOnly: z.boolean().optional(),
     chimera: z

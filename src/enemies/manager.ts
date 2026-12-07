@@ -13,6 +13,7 @@ import type { Enemy, EnemyDependencies } from './types';
 import { EnemyBatch } from '../world/enemyBatch';
 import { Perception, observerPose, type StealthSpawn } from './perception';
 import { StealthEncounter } from './stealthEncounter';
+import { HuntTracker } from './hunt';
 import type { ArenaNavigation } from '../world/arenaNavigation';
 import {
   difficulties,
@@ -37,6 +38,8 @@ export interface EnemyManagerOptions {
   director?: DirectorConfig;
   /** F3-17: punkty spawnu pokoju dla wezwań bossa (opcjonalne). */
   spawnPoints?: readonly Vec3[];
+  /** Polowanie: po utracie kontaktu wrogowie szukają gracza zamiast znać jego pozycję (wymaga `los`). */
+  hunt?: boolean;
 }
 
 export class EnemyManager {
@@ -52,6 +55,7 @@ export class EnemyManager {
   private spawnModifiers: readonly StatModifier[] = [];
   private readonly deps: EnemyDependencies;
   readonly director: EnemyDirector | null;
+  readonly hunt: HuntTracker | null;
   constructor(
     private readonly ctx: Pick<GameContext, 'bus' | 'rng' | 'tuning'>,
     deps: EnemyDependencies,
@@ -88,7 +92,13 @@ export class EnemyManager {
           ctx.bus,
           directorConfig,
           {
-            target: () => deps.getTarget(),
+            target: () => {
+              const target = deps.getTarget();
+              const anchor = this.hunt?.searchAnchor;
+              return target && anchor
+                ? { ...target, position: anchor }
+                : target;
+            },
             position: (id) => this.position(id),
             clear: (from, to) => {
               const dx = to.x - from.x,
@@ -118,6 +128,19 @@ export class EnemyManager {
           },
         )
       : null;
+    const los = deps.los;
+    this.hunt =
+      options.hunt && los
+        ? new HuntTracker(
+            ctx.tuning.enemies.hunt,
+            {
+              target: () => deps.getTarget(),
+              enemies: () => this.enemies,
+              clear: los,
+            },
+            ctx.bus,
+          )
+        : null;
     const baseModifiers = difficultyModifiers(profile);
     const readModifiers = () => [...baseModifiers, ...this.spawnModifiers];
     this.medicFog = new MedicFog(deps, ctx.tuning.enemies.medic);
@@ -170,7 +193,29 @@ export class EnemyManager {
             ),
         }
       : this.deps;
-    let localDeps = deps;
+    const hunt = this.hunt;
+    const hunted: EnemyDependencies =
+      hunt && !stealth
+        ? {
+            ...deps,
+            getTarget: () => {
+              const real = deps.getTarget();
+              const player = this.deps.getTarget();
+              if (!real || !self || !player || real.id !== player.id)
+                return real;
+              if (self.definition.kind === 'boss' || self.definition.tracker)
+                return real;
+              const goal = hunt.believed({
+                id: self.id,
+                position: self.current.position,
+              });
+              return goal
+                ? { ...real, position: goal, velocity: { x: 0, y: 0, z: 0 } }
+                : real;
+            },
+          }
+        : deps;
+    let localDeps = hunted;
     let perception: Perception | undefined;
     if (stealth) {
       if (!deps.los) throw new Error('Skradanie wymaga funkcji los.');
@@ -215,6 +260,7 @@ export class EnemyManager {
     this.medicFog.step(dt);
     if (this.frozen) return;
     this.stealth?.step(dt);
+    this.hunt?.step(dt);
     const count = this.enemies.length;
     const settings = this.ctx.tuning.enemies;
     let radius = settings.separationRadius;
@@ -278,11 +324,13 @@ export class EnemyManager {
     for (const enemy of this.enemies) enemy.dispose();
     this.enemies = [];
     this.sequence = 0;
+    this.hunt?.contact();
     this.director?.reset();
   }
   dispose(): void {
     this.batch.dispose();
     this.despawnAll();
     this.director?.dispose();
+    this.hunt?.dispose();
   }
 }

@@ -1461,6 +1461,40 @@ export const tuning = {
   },
   enemies: {
     medic: { maxZones: 4, arcSegments: 12, fogHeightM: 0.65 },
+    /**
+     * Polowanie (src/enemies/hunt.ts): oddział dzieli wiedzę o graczu. Po `loseS` bez kontaktu
+     * idzie w przewidziane miejsce ucieczki (`predictS`, `predictMaxM`), po `chaseS` przeszukuje
+     * okolicę rosnącymi kręgami, po `giveUpS` znów namierza gracza. Słyszy kroki do `hearM`
+     * i strzały do `hearShotM`.
+     */
+    hunt: {
+      enabled: true,
+      loseS: 1.2,
+      chaseS: 5,
+      giveUpS: 24,
+      checkIntervalS: 0.1,
+      raysPerCheck: 4,
+      visionM: 45,
+      hearM: 4,
+      hearShotM: 30,
+      predictS: 1.2,
+      predictMaxM: 6,
+      searchPointS: 4,
+      searchRadiusM: 4,
+      searchGrowth: 0.5,
+      searchMaxRadiusM: 12,
+      arriveM: 2.2,
+    },
+    /** Ruch modelu GLB w chodzie (render): wygładzenie skrętu i prędkości, przechył i bujanie. */
+    gaitMotion: {
+      yawSmoothS: 0.09,
+      speedSmoothS: 0.12,
+      forwardLeanRad: 0.09,
+      accelLeanRad: 0.06,
+      accelRefMps2: 12,
+      swayRad: 0.035,
+      bobM: 0.035,
+    },
     /** Pasek zdrowia i poziom nad wrogiem (render). Poziom = 1 + zagrożenie × levelPerThreat + (threatCost − 1). */
     overheadBar: {
       levelPerThreat: 2,

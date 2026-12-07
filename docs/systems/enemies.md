@@ -48,6 +48,24 @@ i pomostami, zwłaszcza mijanie się, obrót na narożniku i hamowanie przy celu
 
 Poziom liczy czysta funkcja `enemyLevel` (`src/enemies/enemyLevel.ts`): `1 + Poziom zagrożenia × levelPerThreat + (threatCost − 1)`. Poziom tylko informuje — statystyki rosną przez `threatModifiers` (`threat.json`: zdrowie i obrażenia wrogów). Sprawdzenie: `?scene=room-test&room=combatYard&threat=5&debug=1`, w konsoli `weaken 30`.
 
+## Polowanie — szukanie gracza
+
+`src/enemies/hunt.ts` (`HuntTracker`, włączany opcją `hunt: true` w `EnemyManager`; dziś w `RoomScene`, czyli w runach i misjach) daje oddziałowi wspólną wiedzę o graczu. Dopóki ktoś z oddziału widzi gracza (promień z głowy wroga, `raysPerCheck` promieni co `checkIntervalS`), słyszy jego kroki (`hearM`), strzał (`weapon_fired`, `hearShotM`) albo wymienia z nim trafienia (`damage_dealt`), wszyscy znają prawdziwą pozycję. Po `loseS` bez kontaktu wrogowie dostają w `getTarget` **przypuszczalną** pozycję:
+
+1. *pościg* — miejsce ucieczki: ostatnia pozycja plus ruch gracza z `predictS` (najwyżej `predictMaxM`, tylko jeśli droga jest wolna); dyrektor ustawia szyk wokół tego punktu,
+2. *przeszukanie* — gdy ktoś dotrze na miejsce (`arriveM`) albo minie `chaseS`, każdy wróg obchodzi własne punkty wokół miejsca ucieczki (kąt zależny od ID, promień rośnie od `searchRadiusM` o `searchGrowth` do `searchMaxRadiusM`, nowy punkt co `searchPointS`),
+3. po `giveUpS` oddział znów namierza gracza (pokój walki nie zamienia się w chowanego).
+
+Boss, wrogowie skradania (własna `Perception`) i tropiciele (`tracker: true`) zawsze dostają prawdziwy cel. Liczby: `tuning.enemies.hunt`. Sprawdzenie: `?scene=room-test&room=combatYard&debug=1`, schowaj się za kontenerem i obserwuj, jak wrogowie idą tam, gdzie zniknąłeś, i rozchodzą się wokół.
+
+## Łowca (`hunter`)
+
+Szybki tropiciel wręcz (dane `src/data/enemies/hunter.json`, archetyp `assaulter`, model Szturmowca w skali `modelScale` 0,92): mało zdrowia, krótka zapowiedź ciosu, zawsze próbuje zajść z flanki (`flankChance: 1`) i nie gubi tropu przy polowaniu (`tracker: true`). W pulach Kurogane i Bulwaru od warstwy 2. Sprawdzenie: `?scene=room-test&room=combatYard&debug=1`, w konsoli `spawn hunter`.
+
+## Płynny chód modeli
+
+Widok modelu GLB (`EnemyView.smoothGait`, `applyGaitMotion`) wygładza obrót korpusu wykładniczo (`yawSmoothS`) zamiast skręcać ze stałą prędkością, wygładza prędkość mieszania klipów chodu i biegu (`speedSmoothS`), pochyla sylwetkę w przód w biegu i przy przyspieszaniu (`forwardLeanRad`, `accelLeanRad`), a w rytmie kroku buja biodrami (`swayRad`, `bobM`). Liczby: `tuning.enemies.gaitMotion`; modele zastępcze bez miksera tego nie używają.
+
 ## Z16 — Wieżyczka i Dron-haker
 
 | Pole                  | Wieżyczka (`turret`)                                | Dron-haker (`hacker`)               |

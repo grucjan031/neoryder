@@ -10,6 +10,10 @@
       "label": "Chimera",
       "tips": ["Uskocz przed łapami. Gdy chimera zacznie się rozglądać, masz chwilę na kontratak."]
     },
+    "hunter": {
+      "label": "Łowca",
+      "tips": ["Łowca nie gubi tropu i zachodzi z boku. Obróć się do niego i sparuj szybki cios."]
+    },
     "assaulter": {
       "label": "Szturmowiec",
       "tips": ["Uskocz poza zasięg ciosu, potem odpowiedz ostrzem."]

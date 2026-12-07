@@ -648,6 +648,7 @@ export class RoomScene implements Scene {
       {
         ...(this.layout.director ? { director: this.layout.director } : {}),
         run: this.run,
+        hunt: true,
         spawnPoints: this.layout.spawnPoints.map((p) => ({
           x: p.x,
           y: p.y ?? 0,

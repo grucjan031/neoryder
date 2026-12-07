@@ -83,7 +83,8 @@
         "assaulter": 2,
         "drone": 2,
         "hacker": 1,
-        "rozstrojony": 2
+        "rozstrojony": 2,
+        "hunter": 1
       },
       "elite": {
         "helixGuard": 10,
@@ -92,10 +93,13 @@
         "drone": 1,
         "hacker": 1,
         "rozstrojony": 2,
-        "shielder": 1
+        "shielder": 1,
+        "hunter": 2
       }
     },
-    "unlockLayer": {},
+    "unlockLayer": {
+      "hunter": 2
+    },
     "waveWeights": [1, 1.3, 1.6],
     "pacing": {
       "combat": {

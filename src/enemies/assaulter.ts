@@ -795,7 +795,9 @@ export class Assaulter implements Enemy {
       length <= epsilon ||
       (ax * bx + az * bz) / length <=
         Math.cos((t.flankMinDeg * Math.PI) / 180) + epsilon ||
-      !this.rng.chance(this.deps.difficulty?.flankChance ?? 0)
+      !this.rng.chance(
+        this.definition.flankChance ?? this.deps.difficulty?.flankChance ?? 0,
+      )
     )
       return;
     const side = this.rng.chance(0.5) ? 1 : -1;

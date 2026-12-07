@@ -10,6 +10,10 @@
       "label": "Chimera",
       "tips": ["Dodge its claws. Strike back when it stops to look around."]
     },
+    "hunter": {
+      "label": "Hunter",
+      "tips": ["The Hunter never loses your trail and strikes from the flank. Turn to face it and parry the quick blow."]
+    },
     "assaulter": {
       "label": "Assault trooper",
       "tips": ["Dodge out of melee range, then counter with your blade."]

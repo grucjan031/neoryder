@@ -283,6 +283,11 @@ export class EnemyView {
   private flinchRad = 0;
   private foldHead = false;
   private torsoYaw = 0;
+  /** Wygładzony obrót korpusu i prędkość chodu (render): miękkie skręty i przejścia chodu. */
+  private visualYaw?: number;
+  private gaitSpeed = 0;
+  private gaitAccel = 0;
+  private gaitPhase = 0;
   private readonly spinePose = new Quaternion();
   private appliedAim = false;
   private readonly actions = new Map<string, AnimationAction>();
@@ -501,7 +506,9 @@ export class EnemyView {
         this.restoreHeavyMaterials();
         this.root.remove(this.model);
         this.model = new Group();
-        this.model.scale.setScalar(enemy.definition.boss?.modelScale ?? 1);
+        this.model.scale.setScalar(
+          enemy.definition.boss?.modelScale ?? enemy.definition.modelScale ?? 1,
+        );
         const instance = clone(source);
         this.articulated = false;
         this.joints = kipJoints(instance);
@@ -787,6 +794,7 @@ export class EnemyView {
     const oldBody = a.bodyYaw ?? a.yaw;
     const bodyYaw = oldBody + angleDelta(oldBody, b.bodyYaw ?? b.yaw) * t;
     this.root.rotation.y = this.spine || !this.mixer ? bodyYaw : aimYaw;
+    this.smoothGait(frameDt, t);
     this.torsoYaw = angleDelta(this.root.rotation.y, aimYaw);
     if (this.fallbackShield && this.shield === this.fallbackShield) {
       // Tarcza zastępcza blokuje zgodnie z kierunkiem celowania, nie korpusu.
@@ -846,9 +854,11 @@ export class EnemyView {
       this.flinch.restore();
     }
     this.applyKnockdown(t);
-    if (!b.knockdown && !b.controlled)
+    if (!b.knockdown && !b.controlled) {
       this.model.rotation.z +=
         (a.lean ?? 0) + ((b.lean ?? 0) - (a.lean ?? 0)) * t;
+      if (!death) this.applyGaitMotion();
+    }
     if (death) {
       const pose = deathPose(
         b.stateTimeS / death.durationS,
@@ -1071,7 +1081,7 @@ export class EnemyView {
         : b;
     const pose = knockdownFrame(definition, sample, k);
     this.knockPose = pose;
-    const baseScale = definition.boss?.modelScale ?? 1;
+    const baseScale = definition.boss?.modelScale ?? definition.modelScale ?? 1;
     if (!pose || !b.knockdown) {
       this.model.position.set(0, 0, 0);
       this.model.quaternion.identity();
@@ -1175,6 +1185,60 @@ export class EnemyView {
     this.sparks.visible = true;
   }
 
+  /**
+   * Model GLB: obrót korpusu dochodzi do celu wykładniczo (bez skrętów ze stałą prędkością),
+   * a prędkość i przyspieszenie chodu są wygładzone dla przechyłu i bujania.
+   */
+  private smoothGait(frameDt: number, alpha: number): void {
+    const { previous: a, current: b, definition } = this.enemy;
+    const g = tuning.enemies.gaitMotion;
+    const target = this.root.rotation.y;
+    const dt = Math.max(0, frameDt);
+    const speed = a.speed + (b.speed - a.speed) * alpha;
+    if (
+      !this.mixer ||
+      this.visualYaw === undefined ||
+      b.state === 'dead' ||
+      b.knockdown ||
+      b.controlled
+    ) {
+      this.visualYaw = target;
+      this.gaitSpeed = speed;
+      this.gaitAccel = 0;
+      return;
+    }
+    const yawK = 1 - Math.exp(-dt / Math.max(1e-3, g.yawSmoothS));
+    this.visualYaw += angleDelta(this.visualYaw, target) * yawK;
+    this.root.rotation.y = this.visualYaw;
+    const speedK = 1 - Math.exp(-dt / Math.max(1e-3, g.speedSmoothS));
+    const old = this.gaitSpeed;
+    this.gaitSpeed += (speed - old) * speedK;
+    const accel = dt > 0 ? (this.gaitSpeed - old) / dt : 0;
+    this.gaitAccel += (accel - this.gaitAccel) * speedK;
+    const stride = definition.animation?.strideM ?? definition.moveSpeed;
+    this.gaitPhase =
+      (this.gaitPhase + (this.gaitSpeed * dt * Math.PI * 2) / stride) %
+      (Math.PI * 2);
+  }
+
+  /** Przechył w przód zależny od prędkości i przyspieszenia, bujanie bioder w rytmie kroku. */
+  private applyGaitMotion(): void {
+    if (!this.mixer || this.visualYaw === undefined) return;
+    const g = tuning.enemies.gaitMotion;
+    const { definition, current: b } = this.enemy;
+    if (b.attack) return;
+    const run = Math.min(
+      1,
+      this.gaitSpeed /
+        Math.max(1e-3, definition.chimera?.sprintSpeed ?? definition.moveSpeed),
+    );
+    const accel = Math.max(-1, Math.min(1, this.gaitAccel / g.accelRefMps2));
+    this.model.rotation.x += g.forwardLeanRad * run + g.accelLeanRad * accel;
+    this.model.rotation.z += Math.sin(this.gaitPhase) * g.swayRad * run;
+    this.model.position.y -=
+      g.bobM * run * (1 - Math.abs(Math.cos(this.gaitPhase)));
+  }
+
   private strideFor(name: string): number {
     const anim = this.enemy.definition.animation;
     const perClip = anim?.clipStrideM?.[name as 'Walk_Loop' | 'Jog_Fwd_Loop'];
@@ -1224,9 +1288,10 @@ export class EnemyView {
       }
     }
     if (this.gait && locomotion) {
+      // Tempo klipów z bieżącej prędkości (stopy bez poślizgu), wagi z wygładzonej (bez przeskoków).
       const speed = a.speed + (b.speed - a.speed) * alpha;
       const weights = gaitWeights(
-        speed,
+        this.gaitSpeed,
         definition.chimera?.sprintSpeed ?? definition.moveSpeed,
         definition.animation?.jogFromSpeedFrac ?? 0.5,
       );

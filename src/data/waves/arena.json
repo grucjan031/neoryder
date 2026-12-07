@@ -82,6 +82,7 @@
       "spawnIntervalS": 0.7,
       "groups": [
         { "enemy": "chimera", "count": 1 },
+        { "enemy": "hunter", "count": 1 },
         {
           "enemy": "assaulter",
           "count": 3
