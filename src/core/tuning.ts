@@ -1461,6 +1461,18 @@ export const tuning = {
   },
   enemies: {
     medic: { maxZones: 4, arcSegments: 12, fogHeightM: 0.65 },
+    /** Pasek zdrowia i poziom nad wrogiem (render). Poziom = 1 + zagrożenie × levelPerThreat + (threatCost − 1). */
+    overheadBar: {
+      levelPerThreat: 2,
+      offsetM: 0.18,
+      widthM: 1,
+      showRangeM: 14,
+      fadeRangeM: 26,
+      ghostHoldS: 0.35,
+      ghostRatePerS: 0.9,
+      flashS: 0.12,
+      executeMarkerLiftM: 0.3,
+    },
     perception: {
       visionRangeM: 18,
       visionAngleDeg: 90,

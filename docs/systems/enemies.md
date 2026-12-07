@@ -42,6 +42,12 @@ Sprawdzenie w 30 sekund: `?scene=conquest&arena=arenaPowerPlant&seed=bench-ai&de
 Włącz `god` i użyj `tp 25 -25 180`. Obserwuj grupę między turbinami
 i pomostami, zwłaszcza mijanie się, obrót na narożniku i hamowanie przy celu.
 
+## Pasek zdrowia i poziom nad wrogiem
+
+`src/enemies/overheadBar.ts` dopina do widoku każdego zwykłego wroga (bez bossa — ten ma `BossBar` w HUD) billboard: romb z poziomem (`LV`) i czerwony pasek zdrowia z jasnym „duchem” straconego zdrowia (`ghostHoldS`, `ghostRatePerS`) i błyskiem po trafieniu (`flashS`). Pasek widać do `showRangeM` od kamery, a po pierwszym zranieniu do `fadeRangeM`; nieświadomy wróg w skradaniu i martwy wróg paska nie mają. Znacznik egzekucji siedzi nad paskiem (`executeMarkerLiftM`). Wszystkie liczby: `tuning.enemies.overheadBar`.
+
+Poziom liczy czysta funkcja `enemyLevel` (`src/enemies/enemyLevel.ts`): `1 + Poziom zagrożenia × levelPerThreat + (threatCost − 1)`. Poziom tylko informuje — statystyki rosną przez `threatModifiers` (`threat.json`: zdrowie i obrażenia wrogów). Sprawdzenie: `?scene=room-test&room=combatYard&threat=5&debug=1`, w konsoli `weaken 30`.
+
 ## Z16 — Wieżyczka i Dron-haker
 
 | Pole                  | Wieżyczka (`turret`)                                | Dron-haker (`hacker`)               |

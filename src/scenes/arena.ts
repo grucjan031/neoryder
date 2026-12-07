@@ -68,6 +68,7 @@ import { statusDefinitions, StatusSystem } from '../combat/status';
 import { directorConfigSchema } from '../enemies/director';
 import { EnemyManager } from '../enemies/manager';
 import { createEnemyView } from '../enemies/views';
+import { enemyLevel } from '../enemies/enemyLevel';
 import type { EnemyViewLike } from '../enemies/views';
 import { availableEnemyIds, enemyRegistry } from '../enemies/registry';
 import type { Enemy } from '../enemies/types';
@@ -1384,7 +1385,15 @@ export class Arena implements Scene {
       ids.add(enemy.id);
       let view = this.views.get(enemy.id);
       if (!view) {
-        view = createEnemyView(enemy, this.loadModels, this.ctx.bus);
+        view = createEnemyView(enemy, this.loadModels, this.ctx.bus, {
+          health: () => this.damage.health(enemy.id),
+          level: enemyLevel(
+            enemy.definition,
+            0,
+            this.ctx.tuning.enemies.overheadBar.levelPerThreat,
+          ),
+          tuning: this.ctx.tuning.enemies.overheadBar,
+        });
         this.views.set(enemy.id, view);
         this.root.add(view.root);
       }

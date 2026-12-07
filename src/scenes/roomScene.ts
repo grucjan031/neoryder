@@ -139,6 +139,7 @@ import { Boss } from '../enemies/boss';
 import { EnemyManager } from '../enemies/manager';
 import type { StealthSpawn } from '../enemies/perception';
 import { createEnemyView } from '../enemies/views';
+import { enemyLevel } from '../enemies/enemyLevel';
 import type { EnemyViewLike } from '../enemies/views';
 import { availableEnemyIds, enemyRegistry } from '../enemies/registry';
 import type { Enemy, EnemyDependencies } from '../enemies/types';
@@ -2364,7 +2365,15 @@ export class RoomScene implements Scene {
       ids.add(enemy.id);
       let view = this.views.get(enemy.id);
       if (!view) {
-        view = createEnemyView(enemy, this.loadModels, this.ctx.bus);
+        view = createEnemyView(enemy, this.loadModels, this.ctx.bus, {
+          health: () => this.damage.health(enemy.id),
+          level: enemyLevel(
+            enemy.definition,
+            this.run.threatLevel,
+            this.ctx.tuning.enemies.overheadBar.levelPerThreat,
+          ),
+          tuning: this.ctx.tuning.enemies.overheadBar,
+        });
         this.views.set(enemy.id, view);
         this.root.add(view.root);
       }

@@ -15,6 +15,8 @@ import { TurretView } from './turretView';
 import type { Enemy } from './types';
 import type { EventBus } from '../core/events';
 import { perceptionView } from './perceptionView';
+import { overheadBar } from './overheadBar';
+import type { OverheadBarOptions } from './overheadBar';
 
 export interface EnemyViewLike {
   readonly root: Object3D;
@@ -78,6 +80,7 @@ export function createEnemyView(
   enemy: Enemy,
   loadModels = true,
   bus?: EventBus,
+  overhead?: OverheadBarOptions,
 ): EnemyViewLike {
   if (loadModels && enemy.definition.model?.startsWith('enemy_helix_'))
     prepareHelixModel(enemy.definition.model, enemy.definition.telegraphS);
@@ -97,9 +100,18 @@ export function createEnemyView(
   });
   const marker = new Mesh(geometry, material);
   marker.name = 'executeMarker';
-  marker.position.y = enemy.definition.body
-    ? enemy.definition.body.centerY + enemy.definition.body.height / 2 + 0.3
-    : (enemy.definition.drone?.radiusM ?? 0) + 0.3;
+  const top = enemy.definition.body
+    ? enemy.definition.body.centerY + enemy.definition.body.height / 2
+    : (enemy.definition.drone?.radiusM ?? 0);
+  // Boss ma własny pasek w HUD; zwykły wróg dostaje pasek nad głową, a znacznik egzekucji nad nim.
+  const bar =
+    overhead &&
+    enemy.definition.kind !== 'boss' &&
+    typeof document !== 'undefined'
+      ? overheadBar(enemy, view.root, top + overhead.tuning.offsetM, overhead)
+      : undefined;
+  marker.position.y =
+    top + 0.3 + (bar ? overhead!.tuning.executeMarkerLiftM : 0);
   marker.visible = false;
   const parentRotation = new Quaternion();
   const cameraRotation = new Quaternion();
@@ -119,11 +131,12 @@ export function createEnemyView(
   const render = view.render.bind(view);
   // Znacznik dopinamy do tej samej instancji: wywołujący (i testy) widzą DroneView/EnemyView.
   return Object.assign(view, {
-    ...(perception
+    ...(perception || bar
       ? {
           render(alpha: number, frameDt?: number) {
             render(alpha, frameDt);
-            perception.render();
+            perception?.render();
+            bar?.render(frameDt ?? 0);
           },
         }
       : {}),
@@ -140,6 +153,7 @@ export function createEnemyView(
     },
     dispose: () => {
       perception?.dispose();
+      bar?.dispose();
       marker.removeFromParent();
       geometry.dispose();
       material.dispose();
