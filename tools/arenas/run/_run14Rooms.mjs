@@ -146,12 +146,12 @@ export function furnish(k) {
     box(k, 0, 4.2, s * 2.7, 5.4, 2.1, 0.12, 'glass_clear', { walkable: false });
     for (const z of [-2.8, 2.8])
       box(k, s * 2.8, 4.15, z, 0.18, 2.5, 0.18, 'trim', { walkable: false });
-    k.deco('pr_console', 0, 3.16, s * 1.88, s > 0 ? 0 : Math.PI);
+    k.deco('pr_console', 0, 3.16, s * 1.88, s > 0 ? Math.PI : 0);
     box(k, 0, 3.85, s * 1.6, 2.5, 1.4, 1.1, 'metal', {
       visible: false,
       walkable: false,
     });
-    k.deco('pr_console', s * 1.88, 3.16, 0, s * Math.PI / 2);
+    k.deco('pr_console', s * 1.88, 3.16, 0, -s * Math.PI / 2);
     box(k, s * 1.88, 3.85, 0, 1.1, 1.4, 2.5, 'metal', { visible:false, walkable:false });
     for (const x of [-2.4,2.4])
       box(k, x, 5.49, s * 3.1, 0.88, 0.08, 0.12, 'neon_amber', { walkable:false });

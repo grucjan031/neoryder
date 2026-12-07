@@ -8439,7 +8439,7 @@
     {
       "material": "res_nero_marble",
       "position": {
-        "x": -1.6,
+        "x": -1.35,
         "y": 0.64,
         "z": 2
       },
@@ -8452,7 +8452,7 @@
     {
       "material": "hivis",
       "position": {
-        "x": -1.6,
+        "x": -1.35,
         "y": 1.315,
         "z": 2
       },
@@ -8465,7 +8465,7 @@
     {
       "material": "machine",
       "position": {
-        "x": -1.6,
+        "x": -1.35,
         "y": 1.75,
         "z": 2
       },
@@ -8478,7 +8478,7 @@
     {
       "material": "machine",
       "position": {
-        "x": -1.6,
+        "x": -1.35,
         "y": 0.76,
         "z": 2.8
       },
@@ -8491,7 +8491,7 @@
     {
       "material": "neon_amber",
       "position": {
-        "x": -1.6,
+        "x": -1.35,
         "y": 1.12,
         "z": 2.8
       },
@@ -8504,7 +8504,7 @@
     {
       "material": "light_panel",
       "position": {
-        "x": -1.6,
+        "x": -1.35,
         "y": 0.76,
         "z": 1.2
       },

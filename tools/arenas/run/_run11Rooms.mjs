@@ -493,7 +493,7 @@ function furnishSala02(k, c) {
   panel(k, 'ak_wystawa', 1, 5, 11.2, 2.25, z + 5.68, 2.8, 1.96, 2);
 
   // Konsola nadzoru korekty wspomnień i wózek z kasetami archiwalnymi.
-  prop(k, 'res_recording_console', 11.4, z - 4.25, 0, 0);
+  prop(k, 'res_recording_console', 11.4, z - 4.25, 0, 2);
   studentChair(k, 11.4, z - 5.05, 0, 1);
   prop(k, 'res_instrument_trolley', 6.55, z - 2.6, 0, 1);
 
@@ -792,7 +792,7 @@ function furnishSala05(k, c) {
   for (const pz of [z - 5.75, z - 4.0, z - 2.25]) {
     box(k, 7.35, 1.95, pz, 0.24, 2.9, 0.12, 'metal');
   }
-  prop(k, 'res_security_console', 6.15, z - 4.0, 0, 1);
+  prop(k, 'res_security_console', 6.15, z - 4.0, 0, 3);
   prop(k, 'off_office_chair', 4.95, z - 4.0, 0, 1);
 
   // Wózek z aparaturą pomiarową z boku (osłona wschodniej flanki bez zasłaniania środka!).

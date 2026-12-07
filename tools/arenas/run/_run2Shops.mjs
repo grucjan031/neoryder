@@ -370,7 +370,9 @@ function shopKit(k, def) {
       );
       S.B(0.89, 0.95, v - 2.03, v + 2.03, 2.85, 2.91, 'light_panel');
     }
-    S.M('mall_checkout_counter', checkout[0], checkout[1], 0);
+    // Kasa: głęboko w sklepie, przy tylnej lub bocznej ścianie; trzeci element = obrót (±1 bokiem), null = brak (lada apteczna robi za kasę).
+    if (checkout)
+      S.M('mall_checkout_counter', checkout[0], checkout[1], checkout[2] ?? 0);
     S.B(BACK - 0.06, BACK, -5.8, 5.8, 3.3, 3.36, accent);
     S.B(BACK - 0.06, BACK, -5.8, 5.8, 0.1, 0.16, accent);
     S.neon(def.sign, BACK - 0.08, 0, 3.65, 4.4, 1.5, 0, C.warm, 0);
@@ -533,7 +535,7 @@ export const SHOPS = [
     tint: C.blue,
     noPoster: true,
     fill(S) {
-      S.common({ checkout: [2.9, -4.5], accent: 'neon_blue' });
+      S.common({ checkout: [4.85, -4.5], accent: 'neon_blue' });
       S.M('mall_electronics_shelf', BACK - 0.5, -3.6, 0);
       S.M('mall_electronics_shelf', BACK - 0.5, 3.6, 0);
       S.M('wh_server_rack', BACK - 0.55, -0.7, 0);
@@ -603,7 +605,7 @@ export const SHOPS = [
     sign: 'mall_kurogane',
     tint: C.amber,
     fill(S) {
-      S.common({ checkout: [2.6, 4.5], accent: 'neon_amber' });
+      S.common({ checkout: [3.6, 5.2, -1], accent: 'neon_amber' });
       S.M('mall_kurogane_display', BACK - 0.55, -3.6, 0);
       S.M('mall_kurogane_display', BACK - 0.55, 3.6, 0);
       S.M('wh_workbench_weapons', 5.0, 0, 0);
@@ -700,10 +702,10 @@ export const SHOPS = [
     sign: 'mall_pharmacy',
     tint: C.green,
     fill(S) {
-      S.common({ checkout: [2.6, 0], accent: 'neon_green' });
+      S.common({ checkout: null, accent: 'neon_green' });
       S.M('mall_pharmacy_counter', 4.5, -3.4, 0);
       S.M('mall_pharmacy_counter', 4.5, 3.4, 0);
-      S.M('city_vending', 5.6, 0, 2);
+      S.M('city_vending', 5.6, 0, 0);
       S.wallShelf(-5.6, -1.2, {
         rows: 5,
         base: 0.3,
@@ -813,7 +815,7 @@ export const SHOPS = [
     sign: 'mall_books',
     tint: C.warm,
     fill(S) {
-      S.common({ checkout: [2.2, 4.5], accent: 'neon_amber' });
+      S.common({ checkout: [4.4, 4.5], accent: 'neon_amber' });
       S.wallShelf(-5.8, 5.8, {
         rows: 5,
         base: 0.2,
@@ -862,7 +864,7 @@ export const SHOPS = [
     sign: 'mall_perfume',
     tint: C.violet,
     fill(S) {
-      S.common({ checkout: [2.6, 0], accent: 'neon_violet' });
+      S.common({ checkout: null, accent: 'neon_violet' });
       S.M('mall_pharmacy_counter', 4.5, -3.4, 0);
       S.M('mall_pharmacy_counter', 4.5, 3.4, 0);
       S.wallShelf(-5.6, -1.2, {
@@ -894,7 +896,7 @@ export const SHOPS = [
     sign: 'repair',
     tint: C.blue,
     fill(S) {
-      S.common({ checkout: [2.6, 4.5], accent: 'neon_green' });
+      S.common({ checkout: [3.9, 4.5], accent: 'neon_green' });
       S.M('wh_workbench_weapons', 5.2, 0, 0);
       S.M('city_holo_projector', 2.9, 0, 0, 0.9);
       S.B(2.6, 3.2, -0.6, 0.6, 0, 0.9, 'machine');

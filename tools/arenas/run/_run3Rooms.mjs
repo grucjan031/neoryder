@@ -633,8 +633,8 @@ function buildRoomB2(k, p) {
   p.prop('lab_locker_bench', -28.8, -22.0, Y_BASEMENT, 1);
   p.prop('lab_locker_bench', -23.0, -18.0, Y_BASEMENT, 1);
   // 2 stojaki z żółtymi kombinezonami ochronnymi HAZMAT przy ścianie południowej.
-  p.prop('lab_hazmat_suit_rack', -28.2, -10.8, Y_BASEMENT, 0);
-  p.prop('lab_hazmat_suit_rack', -23.8, -10.8, Y_BASEMENT, 0);
+  p.prop('lab_hazmat_suit_rack', -28.2, -10.8, Y_BASEMENT, 2);
+  p.prop('lab_hazmat_suit_rack', -23.8, -10.8, Y_BASEMENT, 2);
   // 2 przeszklone kabiny pryszniców dekontaminacyjnych przy ścianie północnej + para.
   deconShower(k, p, -28.5, Y_BASEMENT, -24.9, 0);
   deconShower(k, p, -23.5, Y_BASEMENT, -24.9, 0);

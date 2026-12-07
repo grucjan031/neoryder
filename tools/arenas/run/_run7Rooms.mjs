@@ -339,12 +339,12 @@ function buildRoomR6(k, p) {
 /** R7 — Pokój Ochrony Parteru i Zbrojownia Straży (L0 SE, X ∈ [10, 30], Z ∈ [4, 16], y = 0.0 m). */
 function buildRoomR7(k, p) {
   // Konsole monitoringu obwodowego. Spawn #10 (22, 0, 13) osłania południowe ościeże.
-  p.prop('res_recording_console', 18.0, 6.6, Y_L0, 0);
+  p.prop('res_recording_console', 18.0, 6.6, Y_L0, 2);
   p.prop('res_lounge_armchair', 18.0, 5.5, Y_L0, 0);
-  p.prop('res_security_console', 18.0, 13.4, Y_L0, 2);
+  p.prop('res_security_console', 18.0, 13.4, Y_L0, 0);
   p.prop('res_lounge_armchair', 18.0, 14.8, Y_L0, 2);
   p.prop('res_security_console', 13.6, 13.4, Y_L0, 2);
-  p.prop('res_coat_closet', 13.5, 4.8, Y_L0);
+  p.prop('res_coat_closet', 14.9, 4.8, Y_L0);
 
   // Pylony emitera bramki laserowej `guardroom-armory-laser` (X = 24.0, Z: 6.0 -> 14.0).
   for (const z of [5.75, 14.25]) {
@@ -388,7 +388,7 @@ function buildRoomR8(k, p) {
 
   // 2. Monumentalne Biurko Pułkownika Vane'a `res_colonel_desk` (3.0 × 1.15 × 1.35 m)
   // na X = 0.0, Z = -25.4 (poza spawnem #13 (0, 4.8, -22) i punktem B (0, 4.8, -24)) + fotel Pułkownika.
-  p.prop('res_colonel_desk', 0, -25.4, Y_L1, 0);
+  p.prop('res_colonel_desk', 0, -25.4, Y_L1, 2);
   p.prop('res_lounge_armchair', 0, -26.8, Y_L1, 0);
 
   // Bramka biometryczna przy wejściu z Antresoli Salonu (Z = -19.2, prześwit 2.5 m na osi X = 0).
@@ -437,7 +437,7 @@ function buildRoomR9(k, p) {
   deco(k, 'res_table_lamp', -28.2, Y_L1 + 0.57, -22.6);
   arcLamp(k, p, -28.2, -25.5, Y_L1, 1);
   p.prop('res_ottoman', -27.0, -22.7, Y_L1);
-  p.prop('res_colonel_desk', -16.0, -24.0, Y_L1, 1);
+  p.prop('res_colonel_desk', -16.0, -24.0, Y_L1, -1);
   p.prop('res_lounge_armchair', -17.6, -24.0, Y_L1, 1);
   p.prop('res_decor_shelf', -13.29, -28.8, Y_L1);
   p.prop('res_ficus_planter', -28.4, -19.6, Y_L1, 1);
@@ -489,7 +489,7 @@ function buildRoomR10(k, p) {
   p.prop('res_trophy_case_tall', 29.1, -21.8, Y_L1, -1);
   p.prop('res_trophy_case_tall', 29.1, -26.2, Y_L1, -1);
   p.prop('res_blade_display_pedestal', 17.8, -20.5, Y_L1, 2);
-  p.prop('res_tactical_gun_cabinet', 15.4, -29.2, Y_L1);
+  p.prop('res_tactical_gun_cabinet', 13.2, -29.2, Y_L1);
 
   chandelierLinear(k, 21.0, Y_L1_CEIL, -24.0, 0);
   for (const x of [16.0, 21.0, 26.0]) {
@@ -673,9 +673,9 @@ function buildRoomR15(k, p) {
 
   // 3. Konsole dowodzenia bunkrem tworzące szykanę przed śluzą ewakuacyjną `exit` (19, -3.3, 32.5),
   // z zachowaniem pełnego odstępu od spawnów #19 (16, -4.8, 21), #20 (19, -4.8, 29) oraz beczki (14, -4.8, 29.5).
-  p.prop('res_recording_console', 19.5, 21.0, Y_B, -1);
+  p.prop('res_recording_console', 19.5, 21.0, Y_B, 1);
   p.prop('res_lounge_armchair', 20.8, 21.0, Y_B, 1);
-  p.prop('res_security_console', 16.0, 25.2, Y_B, 0);
+  p.prop('res_security_console', 16.0, 25.2, Y_B, 2);
   p.prop('res_lounge_armchair', 16.0, 23.8, Y_B, 0);
   p.prop('res_tactical_gun_cabinet', 13.5, 16.8, Y_B, 0);
   p.prop('res_tactical_gun_cabinet', 11.2, 24.0, Y_B, 1);

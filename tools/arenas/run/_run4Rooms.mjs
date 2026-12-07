@@ -621,13 +621,13 @@ function buildRoomR7(k, p) {
 /** R8 — Szklane Gabinety Kierownictwa — Skrzydło Zachodnie (L2 W, X ∈ [-24, -10], Z ∈ [-28, -16], y = 9.60 m). */
 function buildRoomR8(k, p) {
   // Gabinet Południowy (Dyrektor Finansowy CFO) i Północny (Dyrektor B+R) wokół spawnu (-16, 9.6, -22).
-  p.prop('off_executive_desk', -19.5, -18.5, Y_L2, 0);
+  p.prop('off_executive_desk', -19.5, -18.5, Y_L2, 2);
   p.prop('off_office_chair', -19.5, -17.2, Y_L2, 2);
   p.prop('off_lounge_sofa', -13.8, -18.0, Y_L2, 0);
   coffeeTable(k, p, -13.8, Y_L2, -19.6, 1.6, 0.8);
   p.prop('off_filing_cabinet', -22.8, -18.5, Y_L2, 1);
 
-  p.prop('off_executive_desk', -20.5, -25.5, Y_L2, 2);
+  p.prop('off_executive_desk', -20.5, -25.5, Y_L2, 0);
   p.prop('off_office_chair', -20.5, -26.8, Y_L2, 0);
   p.prop('off_office_planter', -12.5, -26.2, Y_L2, 0);
   p.prop('off_office_planter', -22.2, -22.0, Y_L2, 1);
@@ -664,13 +664,13 @@ function buildRoomR9(k, p) {
   ceilingCovePanel(k, 0, Y_L2_CEIL, -27.0, 16.0, 0.45);
 
   // 2. Szklane Gabinety Kierownictwa — Wschód (X ∈ [10, 24], Z ∈ [-28, -16], wokół spawnu (16, 9.6, -22)):
-  p.prop('off_executive_desk', 19.5, -18.5, Y_L2, 0);
+  p.prop('off_executive_desk', 19.5, -18.5, Y_L2, 2);
   p.prop('off_office_chair', 19.5, -17.2, Y_L2, 2);
   p.prop('off_lounge_sofa', 13.8, -18.0, Y_L2, 0);
   coffeeTable(k, p, 13.8, Y_L2, -19.6, 1.6, 0.8);
   p.prop('off_filing_cabinet', 22.8, -18.5, Y_L2, -1);
 
-  p.prop('off_executive_desk', 20.5, -25.5, Y_L2, 2);
+  p.prop('off_executive_desk', 20.5, -25.5, Y_L2, 0);
   p.prop('off_office_chair', 20.5, -26.8, Y_L2, 0);
   p.prop('off_office_planter', 12.5, -26.2, Y_L2, 0);
   p.prop('off_office_planter', 22.2, -22.0, Y_L2, -1);
@@ -697,7 +697,7 @@ function buildRoomR10(k, p) {
   }
 
   // Skrzydło Zachodnie (Strefa Prezesa Zarządu, X ∈ [-24, -10], poza spawnem #17 (-12, 9.6, -35)):
-  p.prop('off_executive_desk', -18.5, -35.0, Y_L2, 0);
+  p.prop('off_executive_desk', -18.5, -35.0, Y_L2, 2);
   p.prop('off_office_chair', -18.5, -33.6, Y_L2, 2);
   coffeeTable(k, p, -15.0, Y_L2, -37.8, 1.8, 0.9);
   p.prop('off_lounge_sofa', -15.0, -39.5, Y_L2, 0);

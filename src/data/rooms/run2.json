@@ -41102,7 +41102,7 @@
     {
       "model": "mall_checkout_counter",
       "position": {
-        "x": -20.9,
+        "x": -22.85,
         "y": 0,
         "z": -16.5
       },
@@ -41327,11 +41327,11 @@
     {
       "model": "mall_checkout_counter",
       "position": {
-        "x": 20.6,
+        "x": 21.6,
         "y": 0,
-        "z": 16.5
+        "z": 17.2
       },
-      "yaw": -1.5707963267948966
+      "yaw": -3.141592653589793
     },
     {
       "model": "mall_kurogane_display",
@@ -41658,15 +41658,6 @@
       "yaw": 1.5707963267948966
     },
     {
-      "model": "mall_checkout_counter",
-      "position": {
-        "x": -6,
-        "y": 5.2,
-        "z": -27.6
-      },
-      "yaw": 0
-    },
-    {
       "model": "mall_pharmacy_counter",
       "position": {
         "x": -9.4,
@@ -41691,7 +41682,7 @@
         "y": 5.2,
         "z": -30.6
       },
-      "yaw": 3.141592653589793
+      "yaw": 0
     },
     {
       "model": "mall_storefront",
@@ -42092,7 +42083,7 @@
     {
       "model": "mall_checkout_counter",
       "position": {
-        "x": -20.2,
+        "x": -22.4,
         "y": 10.4,
         "z": -7.5
       },
@@ -42169,15 +42160,6 @@
         "z": -28.4
       },
       "yaw": 1.5707963267948966
-    },
-    {
-      "model": "mall_checkout_counter",
-      "position": {
-        "x": 6,
-        "y": 10.4,
-        "z": -27.6
-      },
-      "yaw": 0
     },
     {
       "model": "mall_pharmacy_counter",
@@ -42272,7 +42254,7 @@
     {
       "model": "mall_checkout_counter",
       "position": {
-        "x": 20.6,
+        "x": 21.9,
         "y": 10.4,
         "z": -7.5
       },

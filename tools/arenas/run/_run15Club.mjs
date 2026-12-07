@@ -40,7 +40,7 @@ export function shell(k) {
     [FLOOR.maxX, 1, 0.1, 16.2],
   ]) {
     box(k, x, 0.03, z, w, 0.06, d, 'trim', { walkable: true });
-    box(k, x, 0.0605, z, w * 0.98, 0.002, d * 0.6, 'neon_violet', {
+    box(k, x, 0.0625, z, w * 0.98, 0.002, d * 0.6, 'neon_violet', {
       walkable: true,
     });
   }
@@ -234,7 +234,7 @@ function danceFloor(k) {
 function stage(k) {
   const { minX, maxX, minZ, maxZ } = STAGE;
   deck(k, STAGE, STAGE_Y, 'dc_black_lacquer', STAGE_Y);
-  box(k, 0, STAGE_Y - 0.01, (minZ + maxZ) / 2, maxX - minX - 0.2, 0.02, maxZ - minZ - 0.2, 'steel_grating', {
+  box(k, 0, STAGE_Y + 0.005, (minZ + maxZ) / 2, maxX - minX - 0.2, 0.02, maxZ - minZ - 0.2, 'steel_grating', {
     walkable: true,
   });
   box(k, 0, 0.55, maxZ + 0.02, maxX - minX, 0.05, 0.04, 'neon_violet', { walkable: false });
@@ -456,21 +456,21 @@ function eggs(k) {
   const vip1 = (VIP_ROOMS[0].z0 + VIP_ROOMS[0].z1) / 2;
   k.decal('dc_ee_wristband', 15, VIP_Y + 0.005, vip1 - 2.4, 0.4, 0.4, 0.7, 'floor', 1);
   // Ślady imprezy.
-  for (const [x, z, yaw] of [
-    [-3, -2, 0.4],
-    [5.5, 6.2, 1.9],
-    [-12.4, 7.8, 0.2],
-    [8.8, 13.5, 2.6],
+  for (const [x, z, yaw, y] of [
+    [-3, -2, 0.4, 0.075],
+    [5.5, 6.2, 1.9, 0.075],
+    [-12.4, 7.8, 0.2, 0.015],
+    [8.8, 13.5, 2.6, 0.015],
   ])
-    k.decal('dc_floor_spill', x, 0.075, z, 0.9, 0.9, yaw, 'floor', 0.9);
-  for (const [x, z, yaw] of [
+    k.decal('dc_floor_spill', x, y, z, 0.9, 0.9, yaw, 'floor', 0.9);
+  for (const [x, z, yaw, y = 0.072] of [
     [-2, 4, 0],
     [3, -4.5, 1.2],
     [6.8, 1.5, 2.1],
     [-7, -5, 0.7],
-    [0.5, 10.5, 1.4],
+    [0.5, 10.5, 1.4, 0.015],
   ])
-    k.decal('dc_floor_confetti', x, 0.072, z, 1.6, 1.6, yaw, 'floor', 0.95);
+    k.decal('dc_floor_confetti', x, y, z, 1.6, 1.6, yaw, 'floor', 0.95);
 }
 
 /** Goście klubu (cywile): tańczą na parkiecie, rozmawiają przy barze i w lożach. */

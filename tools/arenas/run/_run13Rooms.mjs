@@ -91,7 +91,7 @@ export function furnish(k) {
 
   // Niskie szafy filtrów z podświetleniem rozbijają długą oś strzału tunelu, zostawiając szerokie obejścia.
   for (const [x, z] of [
-    [-1.6, 2],
+    [-1.35, 2],
     [1.6, -10],
     [-1.6, -24],
   ]) {

@@ -217,7 +217,7 @@ export function technical(k) {
   prop(k, 'res_security_console', 16.9, -2.1, 0, -1);
   plaque(k, 'control', 13.05, 2.5, -6.66, 4, 1);
   // Rząd wydawcy pod tylną ścianą i wygłuszenie, które oddziela salę od korytarza.
-  prop(k, 'off_executive_desk', 12.1, 2.85, 0, 2);
+  prop(k, 'off_executive_desk', 12.1, 2.85, 0, 0);
   prop(k, 'off_office_chair', 12.1, 1.75, 0, 2);
   for (const x of [9.4, 12.1])
     deco(k, 'off_acoustic_wall_panel', x, 0.75, 3.92, Math.PI);
@@ -233,7 +233,7 @@ export function technical(k) {
     [10.45, 11.25, 1],
   ])
     prop(k, 'wh_weapon_case_stack', x, z, 0, q);
-  for (const x of [14.2, 16.4]) prop(k, 'res_decor_shelf', x, 18.64);
+  for (const x of [14.2, 16.4]) prop(k, 'res_decor_shelf', x, 18.7, 0, 2);
   // Garderoba programu: wieszaki z kostiumami, szafki ekipy i wózek sprzętowy.
   prop(k, 'mall_clothes_rack', 8.58, 13.3, 0, 1);
   prop(k, 'mall_clothes_rack_amber', 8.58, 17.0, 0, 1);

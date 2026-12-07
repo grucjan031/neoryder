@@ -532,7 +532,7 @@ function buildRoomR8(k, p) {
   // na (14.0, 4.8, -29.5) wraz z fotelem `off_office_chair` — przed biurkiem stoi dr Haruto Mori C8 (14.0, 4.8, -28.0),
   // a bezpośrednio za nim znajduje się kryjówka HS-17 (14.0, 4.8, -31.2)!
   p.prop('fus_director_desk', 14.0, -29.5, Y_G1, 0);
-  p.prop('off_office_chair', 15.1, -30.7, Y_G1, 0);
+  p.prop('off_office_chair', 15.1, -28.3, Y_G1, 2); // po stronie użytkownika (+Z), przodem do biurka
 
   // 2. Komora Próżniowa z prototypem sztucznego implantu Rezonansu `fus_plasma_test_chamber` (2.4 × 2.3 × 1.4 m)
   // (Easter Egg #11) na (17.5, 4.8, -34.2) oraz pulpit diagnostyczny `fus_diagnostic_console` przy ścianie N.
