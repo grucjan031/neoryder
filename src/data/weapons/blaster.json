@@ -10,6 +10,7 @@
   "recoilScale": 1,
   "tags": ["#gun"],
   "name": "Blaster",
+  "category": "pistol",
   "fireMode": "projectile",
   "automatic": true,
   "model": "blaster",

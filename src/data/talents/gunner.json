@@ -131,6 +131,17 @@
       }
     },
     {
+      "id": "gunnerDualPrimary",
+      "name": "Podwójny arsenał",
+      "description": "Slot broni podręcznej może zamiast niej przyjąć drugą broń główną, np. karabin i snajperkę naraz.",
+      "tier": 2,
+      "cost": 2,
+      "requires": ["gunnerRoot"],
+      "effects": {
+        "perks": ["dualPrimary"]
+      }
+    },
+    {
       "id": "gunnerScatterChoke",
       "name": "Rozpraszacz: ciasny czok",
       "description": "Rozpraszacz wystrzeliwuje o 2 śruciny więcej i zawęża rozrzut o 2°.",

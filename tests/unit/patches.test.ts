@@ -33,7 +33,7 @@ const loadout = loadLoadout({
   id: 'custom',
   name: 'Test',
   blade: 'twinBlades',
-  weapons: ['blaster', 'pistol'],
+  weapons: ['rifle', 'blaster'],
   powers: ['chain', 'push'],
   tags: [],
 });
@@ -257,10 +257,10 @@ describe('resolveLoadout', () => {
     expect(resolved.loadout).toBe(loadout);
     expect(resolved.blade).toBe(twin);
     expect(resolved.weapons).toEqual([
+      weaponDefinitions.get('rifle'),
       weaponDefinitions.get('blaster'),
-      weaponDefinitions.get('pistol'),
     ]);
-    expect(resolved.weapons[0]).toBe(blaster);
+    expect(resolved.weapons[1]).toBe(blaster);
     expect(resolved.powers[0]).toBe(chain);
   });
 
@@ -273,12 +273,12 @@ describe('resolveLoadout', () => {
     ]);
     const patchedChain = chainOf(resolved);
     expect(patchedChain.kind === 'chain' && patchedChain.jumps).toBe(4);
-    expect(resolved.weapons[0]!.id).toBe('blaster');
-    expect('damage' in resolved.weapons[0]! && resolved.weapons[0].damage).toBe(
+    expect(resolved.weapons[1]!.id).toBe('blaster');
+    expect('damage' in resolved.weapons[1]! && resolved.weapons[1].damage).toBe(
       40,
     );
     expect(resolved.blade.combo[0]!.damage).toBe(twin.combo[0]!.damage + 4);
-    expect(resolved.weapons[1]).toBe(weaponDefinitions.get('pistol'));
+    expect(resolved.weapons[0]).toBe(weaponDefinitions.get('rifle'));
     expect(resolved.powers[1]).toBe(powerDefinitions.get('push'));
     expect([twin, blaster, chain]).toEqual(snapshot);
   });
@@ -307,7 +307,7 @@ describe('resolveLoadout', () => {
     const first = resolveLoadout(loadout, list);
     const second = resolveLoadout(loadout, list);
     expect(first).toEqual(second);
-    expect('damage' in first.weapons[0]! && first.weapons[0].damage).toBe(15);
+    expect('damage' in first.weapons[1]! && first.weapons[1].damage).toBe(15);
   });
 
   it('nieznany prefiks celu to błąd, także dla przedmiotu spoza ekwipunku', () => {

@@ -1,6 +1,7 @@
 {
   "id": "pistol",
   "name": "Pistolet",
+  "category": "pistol",
   "fireMode": "projectile",
   "automatic": false,
   "damage": 32,

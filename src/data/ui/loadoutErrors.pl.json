@@ -28,5 +28,12 @@
   "tier": "Wymagane {threshold} pkt w drzewku {tree} (próg {tier}).",
   "points": "Wymagane {points} pkt w drzewku {tree}.",
   "incompatible": "Wyposażenie niedostępne dla tego sojusznika.",
-  "worn": "Przedmiot nosi inny sojusznik."
+  "worn": "Przedmiot nosi inny sojusznik.",
+  "weaponSlots": {
+    "empty": "Ekwipunek wymaga co najmniej jednej broni palnej.",
+    "tooMany": "Bronie palne mają dwa sloty: główny (2) i podręczny (3).",
+    "duplicate": "Ta sama broń nie może zająć dwóch slotów.",
+    "twoSidearms": "Slot podręczny (3) mieści jedną broń podręczną.",
+    "twoPrimaries": "Druga broń główna w slocie 3 wymaga talentu Podwójny arsenał."
+  }
 }

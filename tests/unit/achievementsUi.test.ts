@@ -179,9 +179,13 @@ describe('warsztat: bramka naszywki', () => {
     expect(node.dataset.status).toBe('achievement');
     expect(node.querySelector('.achv-lock')).not.toBeNull();
     expect(node.textContent).toContain('Wymaga naszywki: Taniec ostrza');
+    // Ostrza są w Arsenale (sekcja 1): zakup z karty, zablokowany do zdobycia naszywki.
+    node.click();
     expect(
-      node
-        .querySelector<HTMLButtonElement>('button')!
+      panel.root
+        .querySelector<HTMLButtonElement>(
+          '[data-card="blade:staffBlade"] [data-action="card"]',
+        )!
         .getAttribute('aria-disabled'),
     ).toBe('true');
     meta.debugGrantAchievement('taniec-ostrza');

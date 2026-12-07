@@ -1,6 +1,7 @@
 {
   "id": "crossbow",
   "name": "Kusza magnetyczna",
+  "category": "sniper",
   "fireMode": "pierce",
   "automatic": false,
   "damage": 95,

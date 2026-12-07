@@ -1,6 +1,13 @@
 import { z } from 'zod';
 import { bladeDefinitions } from '../combat/melee/bladeSchema';
-import { weaponDefinitions } from '../combat/weapons/weaponSchema';
+import {
+  weaponCategoryOf,
+  weaponDefinitions,
+} from '../combat/weapons/weaponSchema';
+import {
+  normalizeWeaponOrder,
+  repairWeaponLoadout,
+} from '../combat/weapons/weaponSlots';
 import { powerDefinitions } from '../combat/powers/definitions';
 import { coreSlotsSchema } from './coreDefinitions';
 import { sanitizeModules } from './moduleSchema';
@@ -21,7 +28,15 @@ export const loadoutSchema = z
       )
       .min(1)
       .max(3)
-      .refine(uniqueIds, 'Powtórzone id broni'),
+      .refine(uniqueIds, 'Powtórzone id broni')
+      // Sloty 2 i 3: zapis runu sprzed slotów mógł mieć trzy bronie — zostaje główna i podręczna.
+      // Gotowe zestawy mogą mieć dwie bronie główne (jak z perkiem `dualPrimary`).
+      .transform((ids) =>
+        normalizeWeaponOrder(
+          repairWeaponLoadout(ids, weaponCategoryOf, true),
+          weaponCategoryOf,
+        ),
+      ),
     powers: z
       .array(
         z.string().refine((id) => powerDefinitions.has(id), 'Nieznana moc'),

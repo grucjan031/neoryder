@@ -1351,7 +1351,8 @@ Arena rozdziela wejście przed PlasmaBlade.step i Weapon.step. W zamianie blokuj
 atak, blok i rzut ostrzem oraz spust; PPM (w zamianie) i środkowy przycisk przerywają zamianę,
 przywracają ostrze i przekazują wejście w tym samym kroku. `bladeBusy` oznacza stan
 inny niż idle, z wyjątkiem throwing (lot nie blokuje zamiany). Bufor żądania
-ostrze → broń trwa najwyżej swapBufferS. Klawisze 1/2/3 wybierają istniejący slot
+ostrze → broń trwa najwyżej swapBufferS. Klawisz 1 żąda ostrza (`HeldItem.requestBlade()`),
+2/3 wybierają broń ze slotu głównego / podręcznego (`weaponKeyTarget` z `weaponSlots.ts`)
 przed żądaniem broni; zmiana broń → broń nie uruchamia zamiany. Nietrzymane bronie
 wyłącznie stygną. HUD słucha held_item_changed i przygasza blok broni przy ostrzu.
 
@@ -1959,7 +1960,7 @@ interface DefinitionPatch {
 | `patchSchema.ts` | `definitionPatchSchema`, `loadDefinitionPatch` | — |
 | `metaStateSchema.ts` | `metaStateSchema` (strukturalna walidacja zapisu) | — |
 
-- `unlockIdSchema` wymaga formatu `weapon:<id>`, `power:<id>`, `blade:<id>` (id istnieje w `weaponDefinitions` / `powerDefinitions` / `bladeDefinitions`) albo `slot:weapon2|weapon3|power2`; `unlocksSchema` odrzuca duplikaty, koszt bez Danych i Rdzeni oraz wartości ujemne.
+- `unlockIdSchema` wymaga formatu `weapon:<id>`, `power:<id>`, `blade:<id>` (id istnieje w `weaponDefinitions` / `powerDefinitions` / `bladeDefinitions`) albo `slot:power2` (dawne `slot:weapon2|weapon3` zostają tylko w starych zapisach, `LEGACY_SLOT_UNLOCKS`); `unlocksSchema` odrzuca duplikaty, koszt bez Danych i Rdzeni oraz wartości ujemne.
 - `threatSchema`: poziomy kolejne od 0 bez luk; poziom 0 jest neutralny (`enemyHealth` 0, `enemyDamage` 0, `budgetMult` 1, `rewardMult` 1). `enemyHealth` i `enemyDamage` to ułamki (0.1 = +10%).
 - `talentTreeSchema`: `tier` 1–4, `cost` 1–3, `tierThresholds` długości 4 i niemalejące, id węzłów unikalne; `effects.modifiers` i `effects.triggers` reużywają `implantModifierSchema` i `implantTriggerSchema`, `effects.patches` to `definitionPatchSchema`. `loadTalentTrees` sprawdza unikalność id w całym komplecie i istnienie węzłów z `requires`; działa na pustym zbiorze.
 - `definitionPatchSchema`: `op` ∈ `set | add | mul`, `target` z prefiksem `weapon:` / `power:` / `blade:`, `add` i `mul` tylko z liczbą skończoną.
@@ -3056,3 +3057,20 @@ zwykłymi blokami `glass_clear`, osłony i podłogi należą do układu pokoju.
 ### Reflektor obrotowy
 
 Opcjonalny wpis `setPieces[]` z rodzajem `searchlight` przyjmuje pozycję osi w metrach, bazowy azymut `yaw`, półzakres obrotu `sweepRad` (0…π), kąt skierowania w dół `tiltRad` (0…π/2) i okres pełnego cyklu `periodS` (>0). Lokalny kierunek zerowy to +Z. Soczewka, snop i plama światła śledzą ten sam zegar renderowania. Reflektor jest dekoracją bez kolizji.
+
+## Kontrakty: sloty broni 1/2/3 (2026-12-07)
+
+- `WeaponDefinition.category: string` — id z `src/data/weaponCategories.json` (walidowane).
+- `src/combat/weapons/weaponSlots.ts` (czyste funkcje, bez DOM): `weaponCategories`,
+  `slotClassOf(id, categoryOf)`, `weaponLoadoutIssue(weapons, categoryOf, dualPrimary)`
+  (`'empty' | 'tooMany' | 'duplicate' | 'twoSidearms' | 'twoPrimaries' | null`),
+  `normalizeWeaponOrder`, `repairWeaponLoadout`, `gunSlotsOf` (`{ primary, secondary }`),
+  `equipWeaponInSlot`, `unequipWeapon`, `slotsAccepting`, `weaponKeyTarget(action, weapons, categoryOf)`.
+- `weaponSchema.ts`: `weaponCategoryOf(id)`, `weaponSlotClass(id)`.
+- `HeldItem.requestBlade()`; `HeldItem` nie przełącza już ręki ponownym klawiszem slotu.
+- Talenty: `effects.perks?: TalentPerk[]` (`TALENT_PERKS = ['dualPrimary']`), `ResolvedTalents.perks`.
+- `MetaManager.hasPerk(perk)`, `MetaManager.dualPrimary` (zamiast usuniętego `weaponSlots`);
+  `setLoadout` sprawdza `weaponLoadoutIssue` i zapisuje znormalizowaną kolejność; konstruktor
+  i `resetTalents()` naprawiają zestaw (`repairWeaponLoadout`).
+- `loadoutSchema.weapons`: 1–3 wpisy na wejściu, po transformacji najwyżej 2 (główna + podręczna
+  albo dwie główne), kolejność znormalizowana.

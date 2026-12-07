@@ -14,7 +14,20 @@ import squadText from '../../data/ui/squad.pl.json';
 import type { MetaState } from '../../core/metaTypes';
 import { bladeDefinitions } from '../../combat/melee/bladeSchema';
 import { powerDefinitions } from '../../combat/powers/registry';
-import { weaponDefinitions } from '../../combat/weapons/weaponSchema';
+import {
+  weaponCategoryOf,
+  weaponDefinitions,
+  weaponSlotClass,
+} from '../../combat/weapons/weaponSchema';
+import {
+  GUN_SLOTS,
+  type GunSlot,
+  equipWeaponInSlot,
+  gunSlotsOf,
+  slotsAccepting,
+  unequipWeapon,
+  weaponCategories,
+} from '../../combat/weapons/weaponSlots';
 import { skinDefinitions } from '../../progression/skinSchema';
 import type { WeaponDefinition } from '../../combat/weapons/weaponSchema';
 import type { LoadoutChoice } from '../../core/metaTypes';
@@ -22,7 +35,10 @@ import { Stats } from '../../core/stats';
 import { tuning } from '../../core/tuning';
 import type { MetaManager } from '../../progression/meta';
 import { achievementDefinitions } from '../../progression/achievementsSchema';
-import { unlockDefinitions } from '../../progression/unlocksSchema';
+import {
+  LEGACY_SLOT_UNLOCKS,
+  unlockDefinitions,
+} from '../../progression/unlocksSchema';
 import type { UnlockDefinition } from '../../progression/unlocksSchema';
 import {
   MODULE_SLOTS,
@@ -200,7 +216,38 @@ export const workshopText = z
         full: z.string(),
         last: z.string(),
         noWeapon: z.string(),
+        melee: z.string(),
       }),
+    }),
+    arsenal: z.object({
+      slotKey: z.string(),
+      slots: z.object({
+        melee: z.string(),
+        primary: z.string(),
+        secondary: z.string(),
+        secondaryDual: z.string(),
+      }),
+      sections: z.object({
+        melee: z.string(),
+        primary: z.string(),
+        sidearm: z.string(),
+      }),
+      sectionHints: z.object({
+        melee: z.string(),
+        primary: z.string(),
+        sidearm: z.string(),
+        sidearmDual: z.string(),
+      }),
+      categories: z.record(z.string(), z.string()),
+      emptySlot: z.string(),
+      stripLabel: z.string(),
+      equipIn: z.string(),
+      inSlot: z.string(),
+      replaces: z.string(),
+      equippedBlade: z.string(),
+      chooseBlade: z.string(),
+      dualPerk: z.string(),
+      selectLabel: z.string(),
     }),
     stats: z.object({
       damage: z.string(),
@@ -239,6 +286,7 @@ export const workshopText = z
     }),
     weaponDescriptions: z.record(z.string(), z.string()),
     bladeNames: z.record(z.string(), z.string()),
+    bladeDescriptions: z.record(z.string(), z.string()),
     slotNames: z.record(z.string(), z.string()),
     errors: z.object({ generic: z.string(), skinUnavailable: z.string() }),
   })
@@ -259,7 +307,7 @@ export const ITEM_KINDS: readonly ItemKind[] = [
 export type MetaView = Pick<
   MetaManager,
   | 'level'
-  | 'weaponSlots'
+  | 'dualPrimary'
   | 'powerSlots'
   | 'moduleSlotsPerWeapon'
   | 'isUnlocked'
@@ -338,7 +386,8 @@ export function unlockRows(
 ): UnlockRow[] {
   const { data, cores, unlocks, achievements } = view.state;
   const ids = [...defs.keys()];
-  for (const id of unlocks) if (!defs.has(id)) ids.push(id);
+  for (const id of unlocks)
+    if (!defs.has(id) && !LEGACY_SLOT_UNLOCKS.includes(id)) ids.push(id);
   return ids.map((id) => {
     const def = defs.get(id);
     const { kind, key } = splitId(id);
@@ -422,10 +471,19 @@ export interface ChoiceOption {
   blocked: 'full' | 'last' | null;
 }
 
+/** Slot broni palnej w ekwipunku: klawisz, zawartość i bronie, które można do niego włożyć. */
+export interface GunSlotState {
+  slot: GunSlot;
+  key: 2 | 3;
+  label: string;
+  selected: string;
+  options: { id: string; name: string; category: string }[];
+}
+
 export interface EquipmentState {
   cores: { path: CorePath; selected: string; options: CoreDefinition[] }[];
   blades: { key: string; name: string; selected: boolean }[];
-  weapons: { options: ChoiceOption[]; used: number; slots: number };
+  guns: GunSlotState[];
   powers: { options: ChoiceOption[]; used: number; slots: number };
   modules: {
     weaponId: string;
@@ -442,7 +500,7 @@ export interface EquipmentState {
 
 function choiceOptions(
   view: MetaView,
-  kind: 'weapon' | 'power',
+  kind: 'power',
   selected: readonly string[],
   slots: number,
 ): ChoiceOption[] {
@@ -465,10 +523,130 @@ function choiceOptions(
     });
 }
 
+export const GUN_SLOT_KEY: Record<GunSlot, 2 | 3> = {
+  primary: 2,
+  secondary: 3,
+};
+
+export function gunSlotLabel(slot: GunSlot, dualPrimary: boolean): string {
+  const slots = workshopText.arsenal.slots;
+  if (slot === 'primary') return slots.primary;
+  return dualPrimary ? slots.secondaryDual : slots.secondary;
+}
+
+export function categoryName(category: string): string {
+  return workshopText.arsenal.categories[category] ?? category;
+}
+
+/** Posiadane bronie w kolejności kategorii z danych (potem kolejność zakupów). */
+function ownedWeaponIds(view: MetaView): string[] {
+  const owned = view.state.unlocks
+    .map(splitId)
+    .filter(
+      (entry) => entry.kind === 'weapon' && weaponDefinitions.has(entry.key),
+    )
+    .map((entry) => entry.key);
+  return sortByCategory(owned);
+}
+
+const categoryIndex = (weaponId: string): number =>
+  weaponCategories.findIndex(
+    (entry) => entry.id === weaponCategoryOf(weaponId),
+  );
+
+function sortByCategory(ids: readonly string[]): string[] {
+  return ids
+    .map((id, index) => ({ id, index }))
+    .sort(
+      (a, b) => categoryIndex(a.id) - categoryIndex(b.id) || a.index - b.index,
+    )
+    .map((entry) => entry.id);
+}
+
+/** Pasek slotów 1/2/3: co jest w każdym slocie ekwipunku. */
+export interface LoadoutSlotView {
+  key: 1 | 2 | 3;
+  slot: 'melee' | GunSlot;
+  label: string;
+  itemId: string | null;
+  name: string | null;
+  category: string | null;
+}
+
+export function loadoutSlots(view: MetaView): LoadoutSlotView[] {
+  const { loadout } = view.state;
+  const guns = gunSlotsOf(loadout.weapons, weaponCategoryOf);
+  return [
+    {
+      key: 1,
+      slot: 'melee',
+      label: workshopText.arsenal.slots.melee,
+      itemId: `blade:${loadout.blade}`,
+      name: itemName('blade', loadout.blade),
+      category: null,
+    },
+    ...GUN_SLOTS.map((slot): LoadoutSlotView => {
+      const id = guns[slot];
+      const category = id ? weaponCategoryOf(id) : undefined;
+      return {
+        key: GUN_SLOT_KEY[slot],
+        slot,
+        label: gunSlotLabel(slot, view.dualPrimary),
+        itemId: id ? `weapon:${id}` : null,
+        name: id ? itemName('weapon', id) : null,
+        category: category ? categoryName(category) : null,
+      };
+    }),
+  ];
+}
+
+/** Ekwipunek z nowym zestawem broni; dodatki broni spoza zestawu znikają. */
+function withWeapons(view: MetaView, weapons: string[]): LoadoutChoice {
+  const current = view.state.loadout;
+  return {
+    ...current,
+    weapons,
+    modules: Object.fromEntries(
+      Object.entries(current.modules).filter(([id]) => weapons.includes(id)),
+    ),
+  };
+}
+
+/** Ekwipunek po włożeniu broni do slotu 2 albo 3; `null`, gdy broń tam nie pasuje. */
+export function equipWeaponLoadout(
+  view: MetaView,
+  weaponId: string,
+  slot: GunSlot,
+): LoadoutChoice | null {
+  const weapons = equipWeaponInSlot(
+    view.state.loadout.weapons,
+    weaponId,
+    slot,
+    weaponCategoryOf,
+    view.dualPrimary,
+  );
+  return weapons ? withWeapons(view, weapons) : null;
+}
+
+/** Ekwipunek po opróżnieniu slotu; `null`, gdy to ostatnia broń palna. */
+export function unequipWeaponLoadout(
+  view: MetaView,
+  weaponId: string,
+): LoadoutChoice | null {
+  const weapons = unequipWeapon(view.state.loadout.weapons, weaponId);
+  return weapons ? withWeapons(view, weapons) : null;
+}
+
+/** Sloty, do których broń może trafić przy obecnych talentach. */
+export function weaponTargets(view: MetaView, weaponId: string): GunSlot[] {
+  return slotsAccepting(weaponSlotClass(weaponId), view.dualPrimary);
+}
+
 export function equipmentState(view: MetaView): EquipmentState {
   const { loadout, unlocks } = view.state;
-  const weaponSlots = view.weaponSlots;
   const powerSlots = view.powerSlots;
+  const guns = gunSlotsOf(loadout.weapons, weaponCategoryOf);
+  const owned = ownedWeaponIds(view);
   return {
     cores: (['blade', 'power'] as const).map((path) => ({
       path,
@@ -485,11 +663,19 @@ export function equipmentState(view: MetaView): EquipmentState {
         name: itemName('blade', key),
         selected: loadout.blade === key,
       })),
-    weapons: {
-      options: choiceOptions(view, 'weapon', loadout.weapons, weaponSlots),
-      used: loadout.weapons.length,
-      slots: weaponSlots,
-    },
+    guns: GUN_SLOTS.map((slot) => ({
+      slot,
+      key: GUN_SLOT_KEY[slot],
+      label: gunSlotLabel(slot, view.dualPrimary),
+      selected: guns[slot] ?? '',
+      options: owned
+        .filter((id) => weaponTargets(view, id).includes(slot))
+        .map((id) => ({
+          id,
+          name: itemName('weapon', id),
+          category: categoryName(weaponCategoryOf(id) ?? ''),
+        })),
+    })),
     powers: {
       options: choiceOptions(view, 'power', loadout.powers, powerSlots),
       used: loadout.powers.length,
@@ -545,7 +731,7 @@ export function previewTarget(
   };
 }
 
-export type LoadoutPart = 'weapons' | 'powers';
+export type LoadoutPart = 'powers';
 
 /** Nowy ekwipunek po przełączeniu pozycji albo `null`, gdy UI musi to zablokować. */
 export function nextLoadout(
@@ -554,16 +740,9 @@ export function nextLoadout(
   key: string,
 ): LoadoutChoice | null {
   const current = view.state.loadout;
-  const slots = part === 'weapons' ? view.weaponSlots : view.powerSlots;
-  const list = toggleSelection(current[part], key, slots);
+  const list = toggleSelection(current[part], key, view.powerSlots);
   if (!list) return null;
-  const modules =
-    part === 'weapons'
-      ? Object.fromEntries(
-          Object.entries(current.modules).filter(([id]) => list.includes(id)),
-        )
-      : current.modules;
-  return { ...current, [part]: list, modules };
+  return { ...current, [part]: list };
 }
 
 /** Indeks pola wskazuje stały slot, niezależnie od pustych miejsc w zapisie. */
@@ -897,12 +1076,74 @@ const installedOn = (view: MetaView, weaponId: string): string[] =>
     ? (sanitizeModules([weaponId], view.state.loadout.modules)[weaponId] ?? [])
     : [];
 
+export type ArsenalSection = 'melee' | 'primary' | 'sidearm';
+export const ARSENAL_SECTIONS: readonly ArsenalSection[] = [
+  'melee',
+  'primary',
+  'sidearm',
+];
+
 export interface ShopRow extends UnlockRow {
   key: string;
   /** Gniazdo dodatku (tylko zakładka Dodatki). */
   slot?: ModuleSlot;
-  /** Broń w ekwipunku albo dodatek założony w broni z podglądu. */
+  /** Sekcja arsenału (ostrza, bronie główne, podręczne) i kategoria broni. */
+  section?: ArsenalSection;
+  category?: string;
+  /** Klawisz slotu, w którym leży przedmiot (1 — ostrze, 2/3 — broń). */
+  inSlot?: 1 | 2 | 3;
+  /** Broń albo ostrze w ekwipunku, albo dodatek założony w broni z podglądu. */
   equipped: boolean;
+}
+
+/** Wiersze arsenału: ostrza, bronie główne i podręczne, w sekcji kolejność kategorii z danych. */
+function arsenalRows(view: MetaView): ShopRow[] {
+  const { loadout } = view.state;
+  const guns = gunSlotsOf(loadout.weapons, weaponCategoryOf);
+  const rows = unlockRows(view)
+    .filter(
+      (row) =>
+        (row.kind === 'blade' && bladeDefinitions.has(splitId(row.id).key)) ||
+        (row.kind === 'weapon' && weaponDefinitions.has(splitId(row.id).key)),
+    )
+    .map((row): ShopRow => {
+      const { key } = splitId(row.id);
+      if (row.kind === 'blade')
+        return {
+          ...row,
+          key,
+          section: 'melee',
+          equipped: loadout.blade === key,
+          ...(loadout.blade === key ? { inSlot: 1 as const } : {}),
+        };
+      const category = weaponCategoryOf(key) ?? '';
+      const inSlot =
+        guns.primary === key ? 2 : guns.secondary === key ? 3 : undefined;
+      return {
+        ...row,
+        key,
+        section: weaponSlotClass(key),
+        category,
+        equipped: inSlot !== undefined,
+        ...(inSlot ? { inSlot } : {}),
+      };
+    });
+  const order = new Map(rows.map((row, index) => [row.id, index]));
+  const rank = (row: ShopRow) => [
+    ARSENAL_SECTIONS.indexOf(row.section!),
+    row.category
+      ? weaponCategories.findIndex((entry) => entry.id === row.category)
+      : 0,
+    row.status === 'owned' ? 0 : 1,
+    order.get(row.id) ?? 0,
+  ];
+  return rows.sort((a, b) => {
+    const ra = rank(a);
+    const rb = rank(b);
+    for (let i = 0; i < ra.length; i++)
+      if (ra[i] !== rb[i]) return ra[i]! - rb[i]!;
+    return 0;
+  });
 }
 
 /** Wiersze zakładki sklepu; `weaponId` to broń z podglądu (stan „założone” dodatków). */
@@ -911,6 +1152,7 @@ export function shopRows(
   tab: ShopTab,
   weaponId?: string,
 ): ShopRow[] {
+  if (tab === 'weapon') return arsenalRows(view);
   const installed = weaponId ? installedOn(view, weaponId) : [];
   const rows = (
     groupRows(unlockRows(view)).find((group) => group.kind === tab)?.rows ?? []
@@ -922,13 +1164,9 @@ export function shopRows(
       ...row,
       key,
       ...(slot ? { slot } : {}),
-      equipped:
-        tab === 'weapon'
-          ? view.state.loadout.weapons.includes(key)
-          : installed.includes(key),
+      equipped: installed.includes(key),
     };
   });
-  if (tab === 'weapon') return rows;
   // Dodatki w kolejności gniazd; w gnieździe zostaje kolejność z listy zakupów.
   return rows.sort((a, b) => slotIndex(a.key) - slotIndex(b.key));
 }
@@ -943,7 +1181,8 @@ export type ShopBlock =
   | 'slots'
   | 'full'
   | 'last'
-  | 'noWeapon';
+  | 'noWeapon'
+  | 'melee';
 
 export interface ShopCard {
   row: ShopRow;
@@ -957,6 +1196,8 @@ export interface ShopCard {
   /** Nazwa broni odniesienia w porównaniu broni; `null` = same statystyki. */
   baseline: string | null;
   lines: StatLine[];
+  /** Sloty (2/3), do których można włożyć posiadaną, niezałożoną broń; pierwszy to akcja główna. */
+  targets: { slot: GunSlot; key: 2 | 3; replaces: string | null }[];
 }
 
 const sheetOf = (
@@ -1019,22 +1260,51 @@ export function shopCard(
   weaponId?: string,
 ): ShopCard | null {
   const { kind, key } = splitId(itemId);
-  if (kind !== 'weapon' && kind !== 'module') return null;
+  if (kind !== 'weapon' && kind !== 'module' && kind !== 'blade') return null;
   const target = kind === 'weapon' ? key : weaponId;
-  const row = shopRows(view, kind, target).find((entry) => entry.id === itemId);
+  const row = shopRows(
+    view,
+    kind === 'module' ? 'module' : 'weapon',
+    target,
+  ).find((entry) => entry.id === itemId);
   if (!row) return null;
   const { loadout } = view.state;
   const purchase: ShopBlock | null =
     row.status === 'owned' || row.status === 'buyable' ? null : row.status;
   const action: ShopAction =
     row.status !== 'owned' ? 'buy' : row.equipped ? 'unequip' : 'equip';
+  if (kind === 'blade')
+    return {
+      row,
+      description: workshopText.bladeDescriptions[key] ?? '',
+      weaponId: null,
+      fits: [],
+      action,
+      blocked: purchase ?? (row.equipped ? 'melee' : null),
+      baseline: null,
+      lines: [],
+      targets: [],
+    };
   if (kind === 'weapon') {
-    const first = loadout.weapons[0];
-    const baseline = first !== undefined && first !== key ? first : null;
+    const guns = gunSlotsOf(loadout.weapons, weaponCategoryOf);
+    const targets =
+      row.status === 'owned' && !row.equipped
+        ? weaponTargets(view, key).map((slot) => ({
+            slot,
+            key: GUN_SLOT_KEY[slot],
+            replaces: guns[slot] ? itemName('weapon', guns[slot]) : null,
+          }))
+        : [];
+    // Porównanie z bronią, którą ta wyprze (albo z bronią z jej naturalnego slotu).
+    const natural = weaponTargets(view, key)[0] ?? 'primary';
+    const occupant = guns[natural];
+    const baseline = occupant !== null && occupant !== key ? occupant : null;
     const sheet = sheetOf(key, installedOn(view, key));
     let blocked: ShopBlock | null = purchase;
-    if (row.status === 'owned' && !nextLoadout(view, 'weapons', key))
-      blocked = row.equipped ? 'last' : 'full';
+    if (row.status === 'owned') {
+      if (row.equipped && !unequipWeaponLoadout(view, key)) blocked = 'last';
+      else if (!row.equipped && targets.length === 0) blocked = 'full';
+    }
     return {
       row,
       description: workshopText.weaponDescriptions[key] ?? '',
@@ -1042,6 +1312,7 @@ export function shopCard(
       fits: [],
       action,
       blocked,
+      targets,
       baseline: baseline ? itemName('weapon', baseline) : null,
       lines: sheet
         ? statLines(
@@ -1079,6 +1350,7 @@ export function shopCard(
     blocked,
     baseline: null,
     lines: before && after ? statLines(after, before) : [],
+    targets: [],
   };
 }
 
@@ -1118,6 +1390,7 @@ export function shopPreview(
   wanted?: string,
 ): ShopPreview | null {
   const picked = selected ? splitId(selected) : null;
+  if (picked?.kind === 'blade') return null;
   const base =
     picked?.kind === 'weapon' && weaponDefinitions.has(picked.key)
       ? {

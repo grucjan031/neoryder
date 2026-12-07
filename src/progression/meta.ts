@@ -55,6 +55,16 @@ import {
   moduleFitsWeapon,
   sanitizeModules,
 } from './moduleSchema';
+import {
+  weaponCategoryOf,
+  weaponSlotClass,
+} from '../combat/weapons/weaponSchema';
+import {
+  normalizeWeaponOrder,
+  repairWeaponLoadout,
+  weaponLoadoutIssue,
+} from '../combat/weapons/weaponSlots';
+import type { TalentPerk } from './talentSchema';
 
 import {
   skinDefinitions,
@@ -224,6 +234,7 @@ export class MetaManager {
     this.rules = rules;
     for (const id of this.current.achievements.unlocked)
       this.grantItems(this.achievementRules.get(id));
+    this.repairWeapons();
     const skins = this.current.loadout.skins ?? {};
     this.current.loadout.skins = Object.fromEntries(
       Object.entries(skins).filter(([weapon, id]) =>
@@ -335,12 +346,56 @@ export class MetaManager {
       .reduce((sum, node) => sum + node.cost, 0);
   }
 
-  get weaponSlots(): number {
-    return (
-      1 +
-      ['slot:weapon2', 'slot:weapon3'].filter((id) => this.isUnlocked(id))
-        .length
+  /** Perk z kupionego węzła talentu (np. `dualPrimary` — druga broń główna w slocie 3). */
+  hasPerk(perk: TalentPerk): boolean {
+    for (const tree of talentTrees.values())
+      for (const node of tree.nodes)
+        if (
+          node.effects.perks?.includes(perk) &&
+          this.current.talents.includes(node.id)
+        )
+          return true;
+    return false;
+  }
+
+  get dualPrimary(): boolean {
+    return this.hasPerk('dualPrimary');
+  }
+
+  /**
+   * Doprowadza zestaw broni do reguł slotów (stary zapis z trzema broniami, utrata perka
+   * po resecie talentów). Pusty wynik dostaje pierwszą posiadaną broń podręczną.
+   */
+  private repairWeapons(): void {
+    const loadout = this.current.loadout;
+    const owned = loadout.weapons.filter(
+      (id) => weaponCategoryOf(id) !== undefined,
     );
+    let weapons = repairWeaponLoadout(
+      owned,
+      weaponCategoryOf,
+      this.dualPrimary,
+    );
+    if (weapons.length === 0) {
+      const fallback =
+        this.ownedWeapons().find((id) => weaponSlotClass(id) === 'sidearm') ??
+        this.ownedWeapons()[0];
+      if (fallback === undefined) return;
+      weapons = [fallback];
+    }
+    weapons = normalizeWeaponOrder(weapons, weaponCategoryOf);
+    if (weapons.join() === loadout.weapons.join()) return;
+    loadout.weapons = weapons;
+    loadout.modules = Object.fromEntries(
+      Object.entries(loadout.modules).filter(([id]) => weapons.includes(id)),
+    );
+  }
+
+  private ownedWeapons(): string[] {
+    return this.current.unlocks
+      .filter((id) => id.startsWith('weapon:'))
+      .map((id) => id.slice('weapon:'.length))
+      .filter((id) => weaponCategoryOf(id) !== undefined);
   }
 
   get powerSlots(): number {
@@ -718,12 +773,25 @@ export class MetaManager {
   applyBuild(slot: number): string[] {
     const saved = this.current.savedBuilds?.find((row) => row.id === slot);
     if (!saved) throw new Error(workshopLabels.builds.empty);
-    const choice = saved.loadout;
+    // Zestaw z dwiema broniami głównymi bez perka traci drugą (jak przy wczytaniu zapisu).
+    const weapons = repairWeaponLoadout(
+      saved.loadout.weapons,
+      weaponCategoryOf,
+      this.dualPrimary,
+    );
+    const choice = {
+      ...saved.loadout,
+      weapons,
+      modules: Object.fromEntries(
+        Object.entries(saved.loadout.modules).filter(([id]) =>
+          weapons.includes(id),
+        ),
+      ),
+    };
     const required = [
       `blade:${choice.blade}`,
       ...choice.weapons.map((id) => `weapon:${id}`),
       ...choice.powers.map((id) => `power:${id}`),
-      ...choice.weapons.slice(1).map((_, i) => `slot:weapon${i + 2}`),
       ...choice.powers.slice(1).map((_, i) => `slot:power${i + 2}`),
       ...Object.values(choice.cores ?? {}).map((id) => `core:${id}`),
       ...Object.values(choice.skins).map((id) => `skin:${id}`),
@@ -754,7 +822,13 @@ export class MetaManager {
   setLoadout(choice: LoadoutChoiceInput): void {
     if (!this.isUnlocked(`blade:${choice.blade}`))
       throw new Error(format(copy.lockedBlade, { id: choice.blade }));
-    this.checkList(choice.weapons, 'weapon', copy.weapon, this.weaponSlots);
+    this.checkList(choice.weapons, 'weapon', copy.weapon, 2);
+    const weaponIssue = weaponLoadoutIssue(
+      choice.weapons,
+      weaponCategoryOf,
+      this.dualPrimary,
+    );
+    if (weaponIssue) throw new Error(copy.weaponSlots[weaponIssue]);
     this.checkList(choice.powers, 'power', copy.power, this.powerSlots);
     const modules: LoadoutChoice['modules'] = {};
     for (const [weaponId, installed] of Object.entries(choice.modules)) {
@@ -808,7 +882,7 @@ export class MetaManager {
       cores,
       skins,
       blade: choice.blade,
-      weapons: [...choice.weapons],
+      weapons: normalizeWeaponOrder(choice.weapons, weaponCategoryOf),
       powers: [...choice.powers],
       modules,
     };
@@ -880,6 +954,7 @@ export class MetaManager {
   /** Darmowy reset: czyści wszystkie talenty, punkty wracają do puli. */
   resetTalents(): void {
     this.current.talents = [];
+    this.repairWeapons();
     this.events?.emit('talents_changed', { talents: [] });
   }
 

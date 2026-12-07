@@ -1,6 +1,7 @@
 {
   "id": "rifle",
   "name": "Karabin",
+  "category": "rifle",
   "fireMode": "projectile",
   "automatic": true,
   "damage": 12,

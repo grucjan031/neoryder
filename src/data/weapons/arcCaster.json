@@ -1,6 +1,7 @@
 {
   "id": "arcCaster",
   "name": "Łukomiot",
+  "category": "energy",
   "fireMode": "arc",
   "automatic": true,
   "damage": 25,

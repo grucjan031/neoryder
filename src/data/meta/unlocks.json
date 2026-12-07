@@ -295,26 +295,11 @@
     "requiresAchievement": "taniec-ostrza"
   },
   {
-    "id": "slot:weapon2",
-    "cost": {
-      "data": 100
-    },
-    "minLevel": 2
-  },
-  {
     "id": "slot:power2",
     "cost": {
       "cores": 8
     },
     "minLevel": 3
-  },
-  {
-    "id": "slot:weapon3",
-    "cost": {
-      "cores": 10
-    },
-    "minLevel": 4,
-    "requiresAchievement": "weteran-hut"
   },
   {
     "id": "skin:nocny-karbon",

@@ -3,7 +3,7 @@
   "name": "Strzelec",
   "startHeld": "gun",
   "blade": "plasmaBlade",
-  "weapons": ["rifle", "scatter", "sniper"],
+  "weapons": ["rifle", "scatter"],
   "powers": ["push"],
   "tags": ["#build_gunner"]
 }

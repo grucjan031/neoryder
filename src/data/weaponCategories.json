@@ -1,0 +1,12 @@
+{
+  "categories": [
+    { "id": "rifle", "slot": "primary" },
+    { "id": "smg", "slot": "primary" },
+    { "id": "shotgun", "slot": "primary" },
+    { "id": "sniper", "slot": "primary" },
+    { "id": "energy", "slot": "primary" },
+    { "id": "launcher", "slot": "primary" },
+    { "id": "pistol", "slot": "sidearm" },
+    { "id": "revolver", "slot": "sidearm" }
+  ]
+}

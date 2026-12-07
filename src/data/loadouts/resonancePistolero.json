@@ -3,7 +3,7 @@
   "name": "Pistolero Rezonansu",
   "startHeld": "gun",
   "blade": "plasmaBlade",
-  "weapons": ["pistol", "scatter"],
+  "weapons": ["scatter", "pistol"],
   "powers": ["shockwave", "push"],
   "tags": ["#build_resonance", "#build_gunner"]
 }

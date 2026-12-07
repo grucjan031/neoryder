@@ -24,7 +24,7 @@ Pula punktów: `talentPoints(level) = level - 1`, `freePoints = talentPoints - s
 
 ## Walidacja danych (`talentSchema.ts`)
 
-Węzeł (`.strict()`): `id`, `name`, `description` niepuste, `tier` ∈ {1,2,3,4}, `cost` całkowity 1–3, `requires` (węzeł nie może wymagać samego siebie), opcjonalne `requiresTreePoints` (drzewko → całkowita liczba ≥ 1), `effects` (`.strict()`: `modifiers` o schemacie `implantModifierSchema`, `triggers` o schemacie `implantTriggerSchema` – z jego regułami, w tym obowiązkowym `cooldownS` dla `heal`/`explode`/`apply_status_area`, `tags` zaczynające się od `#`, `patches`, `runStart.credits` całkowite ≥ 0). Drzewko: dokładnie 4 progi, niemalejące; id węzłów unikalne w drzewku i w całym komplecie; jedno drzewko na id; każde `requires` musi wskazywać istniejący węzeł (w dowolnym drzewku).
+Węzeł (`.strict()`): `id`, `name`, `description` niepuste, `tier` ∈ {1,2,3,4}, `cost` całkowity 1–3, `requires` (węzeł nie może wymagać samego siebie), opcjonalne `requiresTreePoints` (drzewko → całkowita liczba ≥ 1), `effects` (`.strict()`: `modifiers` o schemacie `implantModifierSchema`, `triggers` o schemacie `implantTriggerSchema` – z jego regułami, w tym obowiązkowym `cooldownS` dla `heal`/`explode`/`apply_status_area`, `tags` zaczynające się od `#`, `patches`, `runStart.credits` całkowite ≥ 0, `perks` — lista z `TALENT_PERKS`, dziś tylko `dualPrimary`: zasady ekwipunku w warsztacie, bez działania w runie). Drzewko: dokładnie 4 progi, niemalejące; id węzłów unikalne w drzewku i w całym komplecie; jedno drzewko na id; każde `requires` musi wskazywać istniejący węzeł (w dowolnym drzewku).
 
 ## Efekty węzła (`effects`)
 
@@ -40,7 +40,7 @@ Limity z ADR (testowane na danych): na drzewko suma `damage` (percent) ≤ 0.15,
 
 ## `resolveTalents` i `TalentSystem`
 
-`resolveTalents(ids, trees?)` → `{ modifiers, triggers, tags, patches, runStartCredits }`. Węzły są przetwarzane w kolejności posortowanych id (determinizm, duplikaty liczą się raz), łatki trafiają więc do `resolveLoadout` posortowane po id węzła, w węźle wg tablicy. Nieznany id to błąd `Nieznany talent: <id>`. `triggers` ma postać `{ talentId, trigger }`.
+`resolveTalents(ids, trees?)` → `{ modifiers, triggers, tags, patches, runStartCredits, perks }`. Węzły są przetwarzane w kolejności posortowanych id (determinizm, duplikaty liczą się raz), łatki trafiają więc do `resolveLoadout` posortowane po id węzła, w węźle wg tablicy. Nieznany id to błąd `Nieznany talent: <id>`. `triggers` ma postać `{ talentId, trigger }`.
 
 `TalentSystem` (analogiczny do `ImplantSystem`) nakłada i zdejmuje modyfikatory po źródle `talent:<id>` na podanych instancjach `Stats` (`add`, `set`, `clear`; brak pojedynczego `remove`), udostępnia `has()`, `ids()` (kolejność nabycia), `tags()`, `triggers()`, `patches()` (te trzy liczone przez `resolveTalents`, więc w kolejności posortowanych id, a `tags()` zachowuje powtórzenia, które liczą się do `requiresCount` synergii). `add` zwraca `false` dla duplikatu, nieznany id to błąd. Przy zmianie `maxHealth` (odczyt z pierwszej instancji `Stats` o wartości > 0) koryguje bieżące zdrowie tak jak `ImplantSystem`: wzrost dodaje różnicę (tylko żywemu graczowi), spadek przycina do nowego maksimum; opcja `adjustHealth: false` wyłącza korektę (pokój używa jej przy wstępnym `set` z `run.talents`, bo `run.hp` już zawiera premię).
 
@@ -91,6 +91,7 @@ W pokoju (`room-test`, `run`): `talent <id>` dodaje talent na żywo (modyfikator
 | id                       | Nazwa                                     | Próg | Koszt | Wymaga             | Efekt                                                                                                               |
 | ------------------------ | ----------------------------------------- | ---- | ----- | ------------------ | ------------------------------------------------------------------------------------------------------------------- |
 | `gunnerRoot`             | Rdzeń Strzelca                            | 1    | 1     | —                  | Odblokowuje styl Strzelca (#build_gunner) i zmniejsza nagrzewanie wszystkich broni palnych o 15%.                   |
+| `gunnerDualPrimary`      | Podwójny arsenał                          | 2    | 2     | gunnerRoot         | Slot broni podręcznej (3) może zamiast niej przyjąć drugą broń główną (perk `dualPrimary`).                         |
 | `gunnerScatterChoke`     | Rozpraszacz: ciasny czok                  | 2    | 2     | gunnerRoot         | Rozpraszacz wystrzeliwuje o 2 śruciny więcej i zawęża rozrzut o 2°.                                                 |
 | `gunnerRapidCaliber`     | Blaster, Pistolet i Karabin: szybki zamek | 2    | 2     | gunnerRoot         | Zwiększa szybkostrzelność Blastera, Pistoletu i Karabinu o 20% oraz obrażenia Blastera o 15%.                       |
 | `gunnerCryoChamber`      | Komora kriogeniczna                       | 2    | 1     | gunnerRoot         | Zwiększa pojemność cieplną broni o 25 pkt oraz tempo chłodzenia o 20%.                                              |

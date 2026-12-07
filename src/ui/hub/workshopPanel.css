@@ -564,3 +564,108 @@
     flex-wrap: wrap;
   }
 }
+
+/* Sloty ekwipunku 1/2/3 (klawisze): pasek nad arsenałem i ekwipunkiem. */
+.workshop__strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-4);
+}
+.workshop__strip-slot {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    'key label'
+    'key name'
+    'key category';
+  column-gap: var(--sp-3);
+  align-items: center;
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--c-line);
+  background: transparent;
+  color: var(--c-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.workshop__strip-slot:hover,
+.workshop__strip-slot:focus-visible {
+  border-color: var(--c-accent-strong);
+}
+.workshop__strip-slot:focus-visible {
+  outline: 2px solid var(--c-accent-strong);
+  outline-offset: 1px;
+}
+.workshop__strip-slot[data-empty='true'] {
+  border-style: dashed;
+}
+.workshop__strip-slot[data-empty='true'] .workshop__strip-name {
+  color: var(--c-text-muted);
+  font-style: italic;
+}
+.workshop__strip-slot > .workshop__strip-key {
+  grid-area: key;
+}
+.workshop__strip-key {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid var(--c-accent-strong);
+  color: var(--c-accent-strong);
+  font: 700 var(--fs-14) / 1 var(--font-display);
+}
+.workshop__strip-label {
+  grid-area: label;
+  color: var(--c-text-muted);
+  font: 500 var(--fs-12) / 1.2 var(--font-display);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.workshop__strip-name {
+  grid-area: name;
+  overflow: hidden;
+  font: 600 var(--fs-14) / 1.3 var(--font-display);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.workshop__strip-category {
+  grid-area: category;
+  color: var(--c-text-muted);
+  font-size: var(--fs-12);
+}
+
+/* Arsenał: sekcja na slot (1/2/3), w niej grupy kategorii broni. */
+.workshop__arsenal-section + .workshop__arsenal-section {
+  margin-top: var(--sp-5);
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--c-line);
+}
+.workshop__arsenal-head {
+  margin-bottom: var(--sp-2);
+}
+.workshop__arsenal-title,
+.workshop__slot-title {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.workshop__arsenal-title {
+  margin: 0;
+}
+.workshop__arsenal-hint {
+  margin: var(--sp-1) 0 0;
+  color: var(--c-text-muted);
+  font-size: var(--fs-12);
+}
+.workshop__category-title {
+  margin: var(--sp-3) 0 var(--sp-1);
+  color: var(--c-text-muted);
+  font: 500 var(--fs-12) / 1.2 var(--font-display);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.workshop__gun-slot + .workshop__gun-slot {
+  margin-top: var(--sp-2);
+}

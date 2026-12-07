@@ -79,12 +79,16 @@ describe('podgląd broni w warsztacie', () => {
       rifle: ['scope'],
     };
     const manager = new MetaManager(state);
+    // Zapis jest normalizowany: broń główna (slot 2) przed podręczną.
     expect(previewTarget(manager)).toEqual({
+      weaponId: 'rifle',
+      moduleIds: ['scope'],
+    });
+    expect(previewTarget(manager, 'blaster')).toEqual({
       weaponId: 'blaster',
       moduleIds: ['pierce'],
     });
-    expect(previewTarget(manager, 'rifle')?.weaponId).toBe('rifle');
-    expect(previewTarget(manager, 'scatter')?.weaponId).toBe('blaster');
+    expect(previewTarget(manager, 'scatter')?.weaponId).toBe('rifle');
   });
 
   it('kontener ma data-weapon i data-modules, a podgląd dostaje broń', () => {
@@ -125,7 +129,7 @@ describe('podgląd broni w warsztacie', () => {
     await flush();
     expect(box(panel.root).dataset.weapon).toBe('rifle');
     expect(fake.instances[0]!.show).toHaveBeenLastCalledWith('rifle', []);
-    expect(manager.state.loadout.weapons).toEqual(['blaster', 'rifle']);
+    expect(manager.state.loadout.weapons).toEqual(['rifle', 'blaster']);
   });
 
   it('canvas przeżywa odświeżenia, a dispose panelu zwalnia podgląd', () => {

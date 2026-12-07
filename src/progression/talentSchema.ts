@@ -5,6 +5,10 @@ import { definitionPatchSchema } from './patchSchema';
 
 const treeIdSchema = z.enum(TREE_IDS);
 
+/** Perki zmieniające zasady ekwipunku w warsztacie (nie działają w symulacji runu). */
+export const TALENT_PERKS = ['dualPrimary'] as const;
+export type TalentPerk = (typeof TALENT_PERKS)[number];
+
 export const talentEffectsSchema = z
   .object({
     /** StatModifier ze źródłem `talent:<id>`. */
@@ -13,6 +17,8 @@ export const talentEffectsSchema = z
     triggers: z.array(implantTriggerSchema).optional(),
     tags: z.array(z.string().startsWith('#')).optional(),
     patches: z.array(definitionPatchSchema).optional(),
+    /** `dualPrimary`: slot 3 przyjmuje drugą broń główną zamiast podręcznej. */
+    perks: z.array(z.enum(TALENT_PERKS)).optional(),
     runStart: z
       .object({ credits: z.number().int().min(0).optional() })
       .strict()

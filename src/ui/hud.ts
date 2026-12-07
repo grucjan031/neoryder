@@ -11,7 +11,11 @@ import {
 import text from '../data/ui/hud.pl.json';
 import { districtName } from './districtName';
 import { powerDefinitions } from '../combat/powers/registry';
-import { weaponDefinitions } from '../combat/weapons/weaponSchema';
+import {
+  weaponCategoryOf,
+  weaponDefinitions,
+} from '../combat/weapons/weaponSchema';
+import { gunSlotsOf } from '../combat/weapons/weaponSlots';
 import type { CoolingPhase } from '../combat/weapons/weapon';
 import { setInputGlyph, setInputHint } from './inputGlyphs';
 import { RunHud, defeatMessage, type RunHudSeed } from './runHud';
@@ -660,9 +664,14 @@ export class Hud {
     );
     this.slotCount = Math.min(loadout.weapons.length, MAX_WEAPON_SLOTS);
     this.slots.replaceChildren();
+    // Glif to klawisz slotu broni: 2 — główna, 3 — podręczna (1 to ostrze).
+    const guns = gunSlotsOf(loadout.weapons, weaponCategoryOf);
     for (let i = 0; i < this.slotCount; i++)
       this.slots.append(
-        setInputGlyph(element('kbd', 'hud__slot'), `weapon${i + 1}`),
+        setInputGlyph(
+          element('kbd', 'hud__slot'),
+          loadout.weapons[i] === guns.primary ? 'weapon2' : 'weapon3',
+        ),
       );
     this.slots.hidden = this.slotCount <= 1;
     this.activeSlot = -1;

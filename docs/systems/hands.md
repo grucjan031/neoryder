@@ -47,13 +47,13 @@ slotu (`gun`). Moce F/E pozostają niezależne od tego wyboru.
 - Środkowy przycisk (`bladeThrow`) analogicznie natychmiast przywraca ostrze
   i przekazuje rzut. Zasady dostępności rzutu i bloku w samym ostrzu pozostają
   takie jak w module walki wręcz.
-- 1/2/3 (`weapon1..3`): wybór istniejącego slotu (scena wywołuje `selectWeapon`
-  i `HeldItem.requestGun()`). Nieistniejący slot jest ignorowany.
-  Broń → inna broń zmienia model natychmiast, bez zamiany z ostrzem.
-  Wyjątek: gdy w ręku jest broń i naciśnięto klawisz **bieżącego** slotu (a w tym
-  kroku nie było `weapon_switched` z inną bronią/slotem), `HeldItem` traktuje to
-  jak przełącznik i rozpoczyna zamianę na ostrze. Zmiana broni w tym samym kroku
-  tłumi ten przełącznik (flaga `weaponChanged`).
+- 1 (`weapon1`): slot walki wręcz — `HeldItem.requestBlade()`, zamiana na ostrze
+  jak przy R; z ostrzem w ręce nic nie robi.
+- 2/3 (`weapon2`, `weapon3`): broń główna i podręczna (albo druga główna z perkiem),
+  rozkład slotów w [weapons.md](weapons.md#sloty-123-i-kategorie-broni). Scena wywołuje
+  `selectWeapon` i `HeldItem.requestGun()`; pusty slot jest ignorowany.
+  Broń → inna broń zmienia model natychmiast, bez zamiany z ostrzem. Ponowny
+  klawisz aktywnej broni jej nie chowa.
 
 `HeldItem.step` zwraca `bladeInput` i `triggerHeld`. Przy broni usuwa
 `attack/block/bladeThrow` z held, pressed i released kopii wejścia ostrza.

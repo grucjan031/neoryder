@@ -136,9 +136,9 @@ function configuredMeta(): MetaManager {
   meta.debugAddXp(400);
   meta.setLoadout({
     blade: 'plasmaBlade',
-    weapons: ['blaster', 'pistol'],
+    weapons: ['rifle', 'blaster'],
     powers: ['push'],
-    modules: { pistol: ['incendiary'] },
+    modules: { rifle: ['incendiary'] },
   });
   meta.debugGrantTalent('bladeRoot');
   meta.debugGrantTalent('bladeServoFrame');
@@ -248,12 +248,12 @@ it('loadout=meta startuje run z ekwipunkiem, talentami, zdrowiem i poziomem zagr
   const state = scene.query('runState') as RunState;
   expect(state.loadoutId).toBe('custom');
   expect(state.loadout).toEqual(meta.loadout());
-  expect(state.loadout.weapons).toEqual(['blaster', 'pistol']);
-  expect(state.loadout.modules).toEqual({ pistol: ['incendiary'] });
+  expect(state.loadout.weapons).toEqual(['rifle', 'blaster']);
+  expect(state.loadout.modules).toEqual({ rifle: ['incendiary'] });
   meta.setLoadout({ ...meta.state.loadout, modules: {} });
   await saveMetaManager(store, meta);
   expect((scene.query('runState') as RunState).loadout.modules).toEqual({
-    pistol: ['incendiary'],
+    rifle: ['incendiary'],
   });
   expect(state.talents).toEqual(['bladeRoot', 'bladeServoFrame']);
   expect(state.threatLevel).toBe(2);

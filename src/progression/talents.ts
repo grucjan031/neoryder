@@ -3,7 +3,7 @@ import type { Stats, StatModifier } from '../core/stats';
 import type { ImplantHealthTarget } from './implants';
 import type { ImplantTrigger } from './implantSchema';
 import { talentTrees } from './talentSchema';
-import type { TalentNode, TalentTree } from './talentSchema';
+import type { TalentNode, TalentPerk, TalentTree } from './talentSchema';
 
 export const TALENT_SOURCE_PREFIX = 'talent:';
 
@@ -25,6 +25,7 @@ export interface ResolvedTalents {
   /** Łatki posortowane po id węzła, w węźle wg tablicy. */
   patches: DefinitionPatch[];
   runStartCredits: number;
+  perks: TalentPerk[];
 }
 
 function nodeIndex(
@@ -51,6 +52,7 @@ export function resolveTalents(
     tags: [],
     patches: [],
     runStartCredits: 0,
+    perks: [],
   };
   for (const id of [...new Set(ids)].sort()) {
     const node = index.get(id);
@@ -63,6 +65,8 @@ export function resolveTalents(
     result.tags.push(...(effects.tags ?? []));
     result.patches.push(...(effects.patches ?? []));
     result.runStartCredits += effects.runStart?.credits ?? 0;
+    for (const perk of effects.perks ?? [])
+      if (!result.perks.includes(perk)) result.perks.push(perk);
   }
   return result;
 }

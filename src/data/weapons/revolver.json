@@ -1,6 +1,7 @@
 {
   "id": "revolver",
   "name": "Rewolwer",
+  "category": "revolver",
   "fireMode": "projectile",
   "automatic": false,
   "damage": 58,

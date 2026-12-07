@@ -23,14 +23,15 @@ test('arena: gunner switches weapon slots and swaps blade/gun with R', async ({
   await page
     .getByLabel('Scena NEORYDER')
     .click({ position: { x: 640, y: 360 } });
-  await page.keyboard.press('Digit2');
+  // Sloty: 1 — ostrze, 2 — broń główna, 3 — druga broń (preset ma dwie główne).
+  await page.keyboard.press('Digit3');
   await expect(weapon).toHaveText('Rozpraszacz', { timeout: SIM_TIMEOUT });
   await expect
     .poll(() => page.evaluate(() => window.__neoryder?.query('weapon')), {
       timeout: SIM_TIMEOUT,
     })
     .toBe('scatter');
-  await page.keyboard.press('Digit1');
+  await page.keyboard.press('Digit2');
   await expect(weapon).toHaveText('Karabin', { timeout: SIM_TIMEOUT });
   const weaponBlock = page.locator('.hud__weapon');
   await expect(weaponBlock).not.toHaveClass(/hud__weapon--inactive/);

@@ -32,8 +32,6 @@ export class HeldItem {
   private requested: HeldKind | null = null;
   private bufferS = 0;
   private weapon: string | null = null;
-  private weaponSlot = 0;
-  private weaponChanged = false;
   private readonly offWeapon: () => void;
   /** Postęp celowania 0–1 (liniowy; `aim` zwraca wygładzony). */
   private aimT = 0;
@@ -48,12 +46,8 @@ export class HeldItem {
     start: HeldKind,
   ) {
     this.current = this.target = start;
-    this.offWeapon = bus.on('weapon_switched', ({ owner, weapon, slot }) => {
+    this.offWeapon = bus.on('weapon_switched', ({ owner, weapon }) => {
       if (owner !== this.owner) return;
-      this.weaponChanged =
-        this.weapon !== null &&
-        (this.weapon !== weapon || this.weaponSlot !== slot);
-      this.weaponSlot = slot;
       this.weapon = weapon;
       // Przełączenie broni kończy celowanie (FOV wraca płynnie).
       if (this.aimingNow) this.aimLatch = true;
@@ -96,6 +90,11 @@ export class HeldItem {
 
   requestGun(): void {
     this.request('gun');
+  }
+
+  /** Klawisz 1 (slot walki wręcz): dobycie ostrza z zamianą jak przy R. */
+  requestBlade(): void {
+    this.request('blade');
   }
 
   requestToggle(): void {
@@ -157,14 +156,6 @@ export class HeldItem {
     input: InputSnapshot,
     ctx: { bladeBusy: boolean; canAim?: boolean; aimInScale?: number },
   ): { bladeInput: InputSnapshot; triggerHeld: boolean } {
-    const slotAction = (['weapon1', 'weapon2', 'weapon3'] as const)[
-      this.weaponSlot
-    ];
-    const toggleSlot =
-      slotAction !== undefined &&
-      input.pressed.has(slotAction) &&
-      !this.weaponChanged;
-    this.weaponChanged = false;
     const gunReady = this.current === 'gun' && !this.swapping;
     const aimHeld = input.held.has('aim') || input.held.has('block');
     if (!aimHeld) this.aimLatch = false;
@@ -178,7 +169,6 @@ export class HeldItem {
       return { bladeInput: input, triggerHeld: false };
     }
     if (input.pressed.has('swap')) this.requestToggle();
-    else if (toggleSlot && this.current === 'gun') this.requestToggle();
     if (dt > 0 && this.requested !== null) {
       if (this.current === 'gun' || (!ctx.bladeBusy && !needsBlade)) {
         this.target = this.requested;

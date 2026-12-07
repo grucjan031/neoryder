@@ -873,6 +873,16 @@ zdobyte świecą bursztynem. Odświeżenie przebudowuje DOM, zachowując fokus k
 `createWorkshopPanel` (`src/ui/hub/workshopPanel.ts`, kontrakt `HubPanel`) to samodzielny panel stacji `workshop` (tytuł „Warsztat”);
 podpięty w rejestrze paneli sceny kryjówki. Nagłówek pokazuje Dane, Rdzenie i poziom gracza.
 
+- **Arsenał (zakładka `weapon`, dawniej „Bronie”):** na górze pasek slotów 1/2/3 (`loadoutSlots`: numer klawisza, nazwa slotu,
+  przedmiot albo „Pusty slot” z przerywaną ramką, kategoria broni); kafelek wybiera przedmiot ze slotu, pusty — pierwszą broń
+  pasującej sekcji. Pod nim trzy sekcje z numerem klawisza i podpowiedzią: „Walka wręcz” (ostrza: kup / „Wybierz to ostrze”;
+  założone ma stan „Ostrze w slocie 1” bez przycisku), „Broń główna” i „Broń podręczna”, w sekcjach broni podgrupy kategorii
+  w kolejności `weaponCategories.json` (Karabiny, Pistolety maszynowe, Strzelby, Snajperki i kusze, Broń energetyczna,
+  Granatniki; Pistolety, Rewolwery). Założone pozycje mają plakietkę „Slot N”. Karta broni: „Broń główna · Karabiny”,
+  porównanie z bronią z jej slotu (pusty slot 2 = same wartości) i przycisk „Załóż w slot N” dla każdego pasującego slotu
+  (broń główna z perkiem Podwójny arsenał — dwa przyciski) z notką „Slot N — Zastąpi: <broń>”; posiadana założona — „Odłóż
+  z ekwipunku” (ostatniej broni palnej nie da się odłożyć). Ostrzy nie ma już w zakładce Odblokowania.
+
 - **Odblokowania:** lista pogrupowana (Bronie, Moce, Ostrza, Sloty, Moduły — grupa pojawia się, gdy ma wiersze) wg `unlocks.json`; w grupie
   posiadane (w tym startowe spoza listy zakupów) na początku. Wiersz: nazwa, cena („140 Dane”, „50 Dane + 1 Rdzenie” — liczba i nazwa waluty
   z `currency`) i stan: „Posiadane”, „Wymaga naszywki: <tytuł>” (z ikoną kłódki), „Wymagany poziom N”, „Za mało Danych” / „Za mało Rdzeni”
@@ -883,11 +893,14 @@ podpięty w rejestrze paneli sceny kryjówki. Nagłówek pokazuje Dane, Rdzenie 
     nachyleniem 0,12 rad; przeciąganie obraca (czułość 0,011 rad/px w poziomie, 0,006 w pionie, nachylenie ≤ 25° i wraca z prędkością 2,5/s); po 3 s
     bezczynności autoobrót 15°/s, przy `prefers-reduced-motion` bez autoobrotu). Bez WebGL2 zamiast płótna: „Podgląd 3D niedostępny w tej przeglądarce.”.
     Przy więcej niż jednej broni w ekwipunku nad podglądem są przyciski wyboru broni (grupa „Broń w podglądzie”); domyślnie pierwsza broń ekwipunku.
-  - „Ostrze”: przyciski (`aria-pressed`) dla odblokowanych ostrzy: „Ostrze plazmowe”, „Ostrza bliźniacze”, „Ostrze dwustronne” (wybór dokładnie jednego).
-  - „Bronie” i „Moce”: przełączniki z limitem `weaponSlots` / `powerSlots` (licznik „Bronie: 1/2”; kolejność wyboru = kolejność slotów, obok wybranych „Slot N”;
-    pierwsza broń to slot 1). UI blokuje ponad limit (podpowiedź „Limit slotów wyczerpany”) i odznaczenie ostatniej pozycji („Wymagana co najmniej jedna
-    pozycja”), zanim zmiana trafi do `setLoadout`. Odznaczenie broni usuwa jej moduły z ekwipunku.
-  - Pod grupą broni dla każdej wybranej broni sekcja modułów z trzema listami: „Wylot”, „Ogniwo”, „Optyka” (opcje „— brak —” oraz odblokowane i pasujące
+  - Pasek slotów 1/2/3 (jak w Arsenale).
+  - „1 · Walka wręcz”: przyciski (`aria-pressed`) dla odblokowanych ostrzy: „Ostrze plazmowe”, „Ostrza bliźniacze”, „Ostrze dwustronne” (wybór dokładnie jednego).
+  - „2 · Broń główna” i „3 · Broń podręczna” (z perkiem „Podręczna / druga główna”): listy `ui-select` (`data-gun-slot`) z „Pusty slot” i posiadanymi
+    broniami pasującymi do slotu (opis pozycji = kategoria). Wybór → `equipWeaponLoadout` (wypiera zawartość slotu), „Pusty slot” → `unequipWeaponLoadout`;
+    zdjęcie ostatniej broni palnej daje status „W ekwipunku musi zostać co najmniej jedna broń.”. Usunięta broń traci dodatki.
+  - „Moce”: przełączniki z limitem `powerSlots` (licznik „Moce: 1/2”; kolejność wyboru = kolejność slotów, obok wybranych „Slot N”). UI blokuje ponad limit
+    („Limit slotów wyczerpany”) i odznaczenie ostatniej pozycji („Wymagana co najmniej jedna pozycja”), zanim zmiana trafi do `setLoadout`.
+  - Pod grupą broni dla każdej wybranej broni sekcja modułów (nagłówek „Slot N · <broń>”) z trzema listami: „Wylot”, „Ogniwo”, „Optyka” (opcje „— brak —” oraz odblokowane i pasujące
     do broni moduły danego slotu; pod listą opis wybranego modułu). Zmiana → `nextModuleLoadout` (moduły sortowane wg kolejności slotów) → `setLoadout`.
     Każda zmiana → `setLoadout` → `save` → odświeżenie (z zachowaniem fokusu po `data-key`).
 - **Błędy:** `Error` z `MetaManager` (lub z zapisu) trafia do linii `role="status"` (bez wyjątku: „Operacja nie powiodła się.”); stan zostaje bez zmian.

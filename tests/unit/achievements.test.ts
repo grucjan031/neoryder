@@ -92,7 +92,6 @@ describe('dane osiągnięć (S4b-01)', () => {
       'module:superconductor': 'reka-strzelca',
       'module:overloadCell': 'rezonator',
       'module:stunCell': 'egzekutor',
-      'slot:weapon3': 'weteran-hut',
     });
   });
 

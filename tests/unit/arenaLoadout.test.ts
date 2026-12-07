@@ -84,7 +84,7 @@ it('gunner starts with a gun: LPM shoots, R swaps to blade and LPM cuts without 
   expect(document.querySelector('.hud__weapon--inactive')).toBeNull();
 });
 
-it.each(['weapon1', 'weapon2', 'weapon3'] as const)(
+it.each(['weapon2', 'weapon3'] as const)(
   '%s requests a gun from the blade, including the current slot',
   async (action) => {
     const { scene, commands } = await setup('gunner');
@@ -99,10 +99,28 @@ it.each(['weapon1', 'weapon2', 'weapon3'] as const)(
       scene.step(SIM_DT, idle);
     expect(scene.heldView().held).toBe('gun');
     expect(scene.query('weapon')).toBe(
-      { weapon1: 'rifle', weapon2: 'scatter', weapon3: 'sniper' }[action],
+      { weapon2: 'rifle', weapon3: 'scatter' }[action],
     );
   },
 );
+
+it('weapon1 (slot walki wręcz) chowa broń i dobywa ostrza, z ostrzem nic nie robi', async () => {
+  const { scene, commands } = await setup('gunner');
+  commands.execute('hold blade');
+  scene.step(SIM_DT, press('weapon1'));
+  expect(scene.heldView()).toMatchObject({ held: 'blade', swapping: false });
+  commands.execute('hold gun');
+  scene.step(SIM_DT, press('weapon1'));
+  expect(scene.heldView()).toMatchObject({
+    held: 'gun',
+    target: 'blade',
+    swapping: true,
+  });
+  for (let i = 0; i < Math.ceil(tuning.hands.swapS / SIM_DT); i++)
+    scene.step(SIM_DT, idle);
+  expect(scene.heldView().held).toBe('blade');
+  expect(scene.query('weapon')).toBe('rifle');
+});
 
 it('throwing the blade from a gun happens immediately and its flight allows swapping to a gun', async () => {
   const { scene, bus } = await setup('gunner');
@@ -263,9 +281,9 @@ it('switches only on presses, emits the new heat immediately and keeps heat per 
   scene.step(SIM_DT, firing);
   expect(scene.query('heat')).toBe(10);
   events.length = 0;
-  scene.step(SIM_DT, { ...idle, held: new Set(['weapon2']) });
+  scene.step(SIM_DT, { ...idle, held: new Set(['weapon3']) });
   expect(scene.query('weapon')).toBe('rifle');
-  scene.step(SIM_DT, press('weapon2'));
+  scene.step(SIM_DT, press('weapon3'));
   expect(events).toEqual([
     { owner: 1, weapon: 'scatter', slot: 1 },
     { id: 1, current: 0, max: 100, overheated: false },
@@ -278,25 +296,20 @@ it('switches only on presses, emits the new heat immediately and keeps heat per 
   expect(
     document.querySelector('.hud__meter--heat .hud__value')?.textContent,
   ).toBe('28 / 100');
-  scene.step(SIM_DT, press('weapon3'));
-  scene.step(SIM_DT, firing);
-  expect(scene.query('heat')).toBe(45);
-  scene.step(SIM_DT, press('weapon1'));
+  scene.step(SIM_DT, press('weapon2'));
   expect(scene.query('heat')).toBe(10);
   expect(scene.query('weaponHeat')).toEqual({
     rifle: 10,
     scatter: 28,
-    sniper: 45,
   });
-  scene.step(SIM_DT, press('weapon2'));
+  scene.step(SIM_DT, press('weapon3'));
   events.length = 0;
   for (let i = 0; i < 120; i++) scene.step(SIM_DT, idle);
   expect(scene.query('weaponHeat')).toEqual({
     rifle: 0,
     scatter: 0,
-    sniper: 0,
   });
-  // Tylko aktywny rozpraszacz może publikować ciepło; ukryta snajperka nie nadpisuje HUD.
+  // Tylko aktywny rozpraszacz może publikować ciepło; ukryty karabin nie nadpisuje HUD.
   const heatValues = events.map(
     (event) => (event as { current: number }).current,
   );
@@ -347,7 +360,6 @@ it('routes F/E to independent data powers, queues E in hitstop and resets equipm
   expect(scene.query('weaponHeat')).toEqual({
     rifle: 0,
     scatter: 0,
-    sniper: 0,
   });
   expect(scene.query('powerSlots')).toEqual(['push']);
   expect(scene.query('powerCooldowns')).toEqual([0]);
@@ -394,7 +406,7 @@ it('supports a data loadout with beam and EMP, renders effects and stops the bea
     camera.position,
   );
   expect(explosionRender).toHaveBeenLastCalledWith(SIM_DT);
-  scene.step(SIM_DT, press('weapon2'));
+  scene.step(SIM_DT, press('weapon3'));
   expect(beam).toMatchObject({ active: false });
   scene.step(SIM_DT, firing);
   for (let i = 0; i < 130; i++) scene.step(SIM_DT, idle);

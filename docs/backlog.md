@@ -130,3 +130,12 @@ Zasada: zadania spoza bieżącej fazy trafiają tutaj, nie do kodu. Przegląd na
 | Drzewko wyboru ścieżki w runie: punkty (węzły) za małe, trudno trafić i odczytać | Interfejs: uzgodnić z Gracjanem (audyt UI) |
 | Skok przy obiektach blokuje gracza „od góry” (dziwne zatrzymanie, jakby uderzenie w sufit) | Fizyka ruchu, sprawdzić z Gracjanem (jego obszar) |
 | Boss Helixy dla Bulwaru (R7) | Obecnego bossa określa pokój, a jego przywołania określają fazy bossa. |
+
+## Sloty broni 1/2/3 (2026-12-07)
+
+| Pomysł | Dlaczego odłożone |
+| --- | --- |
+| Strojenie balansu pod dwa sloty broni: symulator (`src/balance/simulator.ts`) liczy ścieżkę Strzelca na puli karabin + rozpraszacz + snajperka, choć gracz nosi dziś najwyżej dwie bronie; z samym karabinem i rozpraszaczem Tarczownik wypada z bramki | Osobne zadanie balansu, zmienia raport i medale na czas |
+| Preset `resonancePistolero` startuje z Rozpraszaczem (slot 2), nie z Pistoletem | Wymaga pola „broń startowa” w presecie; do decyzji przy przeglądzie buildów |
+| Dalsze perki broni (np. trzeci slot, szybsza zamiana, większy magazyn ciepła broni podręcznej) | Podwaliny są w `TALENT_PERKS`; projekt drzewka do uzgodnienia |
+| Nowe bronie w pustych kategoriach (druga strzelba, drugi karabin, pistolet maszynowy podręczny) | Wymaga modeli i danych; kategorie są gotowe w `weaponCategories.json` |

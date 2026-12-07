@@ -11,7 +11,7 @@ import type { Action, InputSnapshot } from '../../src/core/input';
 afterEach(() => window.history.replaceState(null, '', '/'));
 
 it.each(['classic', 'gunner'])(
-  'arena %s: numer aktywnej broni przełącza na ostrze, R nadal działa',
+  'arena %s: klawisz 1 dobywa ostrza, 2/3 broni, R nadal działa',
   async (loadout) => {
     window.history.replaceState(null, '', `/?scene=arena&loadout=${loadout}`);
     const scene = new Arena(false);
@@ -44,24 +44,33 @@ it.each(['classic', 'gunner'])(
         finish();
       }
       expect(scene.heldView().held).toBe('blade');
+      // Klawisz 1 to slot walki wręcz: z ostrzem w ręce nic nie zmienia.
       step('weapon1');
+      finish();
+      expect(scene.heldView().held).toBe('blade');
+      const gunKey = loadout === 'gunner' ? 'weapon2' : 'weapon3';
+      step(gunKey);
+      finish();
+      expect(scene.heldView().held).toBe('gun');
+      // Ponowny numer aktywnej broni jej nie chowa; chowa klawisz 1.
+      step(gunKey);
       finish();
       expect(scene.heldView().held).toBe('gun');
       step('weapon1');
       finish();
       expect(scene.heldView().held).toBe('blade');
-      step('weapon1');
+      step(gunKey);
       finish();
       expect(scene.heldView().held).toBe('gun');
       step('swap');
       finish();
       expect(scene.heldView().held).toBe('blade');
       if (loadout === 'gunner') {
-        step('weapon2');
+        step('weapon3');
         finish();
         expect(scene.heldView().held).toBe('gun');
         expect(scene.query('weapon')).toBe('scatter');
-        step('weapon1');
+        step('weapon2');
         finish();
         expect(scene.heldView().held).toBe('gun');
         expect(scene.query('weapon')).toBe('rifle');

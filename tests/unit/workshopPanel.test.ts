@@ -5,9 +5,11 @@ import { createStarterMetaState } from '../../src/progression/progressionSchema'
 import type { HubPanel } from '../../src/ui/hub/hubPanel';
 import { createWorkshopPanel } from '../../src/ui/hub/workshopPanel';
 import {
+  equipWeaponLoadout,
   equipmentState,
   groupRows,
-  nextLoadout,
+  loadoutSlots,
+  unequipWeaponLoadout,
   nextModuleLoadout,
   toggleSelection,
   unlockRows,
@@ -123,6 +125,28 @@ const choice = (root: HTMLElement, part: string, item: string) =>
   root.querySelector<HTMLButtonElement>(
     `button[data-part="${part}"][data-item="${item}"]`,
   );
+/** Pole slotu broni palnej (2 — główna, 3 — podręczna). */
+const gunTrigger = (root: HTMLElement, slot: 'primary' | 'secondary') =>
+  root.querySelector<HTMLButtonElement>(`button[data-gun-slot="${slot}"]`);
+const gunOptions = (root: HTMLElement, slot: 'primary' | 'secondary') => {
+  const trigger = gunTrigger(root, slot)!;
+  trigger.click();
+  const values = [
+    ...document.querySelectorAll<HTMLElement>('.ui-select__option'),
+  ].map((option) => option.dataset.value);
+  trigger.click();
+  return values;
+};
+const pickGun = (
+  root: HTMLElement,
+  slot: 'primary' | 'secondary',
+  value: string,
+): void => {
+  gunTrigger(root, slot)!.click();
+  document
+    .querySelector<HTMLElement>(`.ui-select__option[data-value="${value}"]`)!
+    .click();
+};
 const status = (root: HTMLElement) =>
   root.querySelector('[role="status"]')!.textContent;
 
@@ -175,7 +199,8 @@ describe('workshopState', () => {
       'core',
     ]);
     expect(groups[0]!.rows[0]!.status).toBe('owned');
-    expect(groups[3]!.rows.map((r) => r.name)).toContain('Drugi slot broni');
+    // Sloty broni 1/2/3 są stałe: w grupie Sloty został tylko drugi slot mocy.
+    expect(groups[3]!.rows.map((r) => r.name)).toEqual(['Drugi slot mocy']);
   });
 
   it('toggleSelection: limit slotów i ostatnia pozycja', () => {
@@ -185,20 +210,42 @@ describe('workshopState', () => {
     expect(toggleSelection(['a', 'b'], 'a', 2)).toEqual(['b']);
   });
 
-  it('equipmentState i nextLoadout respektują sloty', () => {
+  it('equipmentState: slot 2 pusty na starcie, slot 3 z podręczną; perk otwiera slot 3 dla głównej', () => {
     const manager = new MetaManager(createStarterMetaState());
-    const state = equipmentState(manager);
-    expect(state.weapons.slots).toBe(1);
-    expect(state.weapons.options.find((o) => o.key === 'pistol')!.blocked).toBe(
-      'full',
-    );
-    expect(nextLoadout(manager, 'weapons', 'pistol')).toBeNull();
-    expect(nextLoadout(manager, 'weapons', 'blaster')).toBeNull();
-    manager.debugUnlockAll();
-    expect(nextLoadout(manager, 'weapons', 'pistol')?.weapons).toEqual([
-      'blaster',
-      'pistol',
+    const [primary, secondary] = equipmentState(manager).guns;
+    expect(primary).toMatchObject({ slot: 'primary', key: 2, selected: '' });
+    expect(primary!.options).toEqual([]);
+    expect(secondary).toMatchObject({
+      slot: 'secondary',
+      key: 3,
+      selected: 'blaster',
+    });
+    expect(secondary!.options.map((o) => o.id)).toEqual(['blaster', 'pistol']);
+    expect(loadoutSlots(manager).map((s) => [s.key, s.name])).toEqual([
+      [1, 'Ostrze plazmowe'],
+      [2, null],
+      [3, 'Blaster'],
     ]);
+    // Podręczna zastępuje podręczną; ostatniej broni nie da się zdjąć.
+    expect(equipWeaponLoadout(manager, 'pistol', 'secondary')?.weapons).toEqual(
+      ['pistol'],
+    );
+    expect(equipWeaponLoadout(manager, 'pistol', 'primary')).toBeNull();
+    expect(unequipWeaponLoadout(manager, 'blaster')).toBeNull();
+    manager.debugUnlockAll();
+    expect(equipWeaponLoadout(manager, 'rifle', 'primary')?.weapons).toEqual([
+      'rifle',
+      'blaster',
+    ]);
+    expect(equipWeaponLoadout(manager, 'rifle', 'secondary')).toBeNull();
+    manager.debugGrantTalent('gunnerDualPrimary');
+    const guns = equipmentState(manager).guns;
+    expect(guns[1]!.options.map((o) => o.id)).toContain('sniper');
+    expect(guns[1]!.label).toBe('Podręczna / druga główna');
+    // Sama broń główna włożona do slotu 3 ląduje w slocie 2.
+    expect(equipWeaponLoadout(manager, 'sniper', 'secondary')?.weapons).toEqual(
+      ['sniper'],
+    );
   });
 });
 
@@ -299,7 +346,7 @@ describe('createWorkshopPanel', () => {
         .closest('.workshop__module-slot')
         ?.querySelector('.workshop__module-description')?.textContent,
     ).toContain('Trafienie podpala');
-    choice(panel.root, 'weapons', 'beam')!.click();
+    pickGun(panel.root, 'primary', 'beam');
     await flush();
     expect(slotOptions(panel.root, 'beam', 1)).toEqual([
       '',
@@ -307,7 +354,7 @@ describe('createWorkshopPanel', () => {
       'incendiary',
       'overloadCapacitor',
     ]);
-    choice(panel.root, 'weapons', 'blaster')!.click();
+    pickGun(panel.root, 'secondary', '');
     await flush();
     expect(manager.state.loadout.modules).toEqual({});
     expect(
@@ -415,7 +462,7 @@ describe('createWorkshopPanel', () => {
       m.debugAddData(100);
       m.debugGrantAchievement('pierwszy-zakup');
     });
-    expect(choice(panel.root, 'weapons', 'rifle')).toBeNull();
+    expect(gunOptions(panel.root, 'primary')).toEqual(['']);
     openCard(panel.root, 'weapon:rifle').click();
     // Zakup wymaga potwierdzenia: Anuluj nic nie zmienia, Kup kupuje.
     document
@@ -436,14 +483,14 @@ describe('createWorkshopPanel', () => {
     expect(save).toHaveBeenCalledTimes(1);
     expect(row(panel.root, 'weapon:rifle').textContent).toContain('Posiadane');
     expect(row(panel.root, 'weapon:rifle').querySelector('button')).toBeNull();
-    expect(choice(panel.root, 'weapons', 'rifle')).not.toBeNull();
+    expect(gunOptions(panel.root, 'primary')).toEqual(['', 'rifle']);
     expect(
       panel.root.querySelector('[data-stat="data"] strong')!.textContent,
     ).toBe('20');
     expect(status(panel.root)).toBe('Kupiono: Karabin.');
   });
 
-  it('nie da się wybrać ponad limit slotów ani odznaczyć ostatniej pozycji', async () => {
+  it('broń podręczna nie trafia do slotu 2, a ostatniej broni nie da się zdjąć', async () => {
     const { manager, save, panel } = setup((m) => {
       m.debugAddData(10_000);
       m.debugAddXp(1_000_000);
@@ -452,42 +499,50 @@ describe('createWorkshopPanel', () => {
     });
     panel.refresh();
     const spy = vi.spyOn(manager, 'setLoadout');
-    expect(isDisabled(choice(panel.root, 'weapons', 'rifle')!)).toBe(true);
-    expect(isDisabled(choice(panel.root, 'weapons', 'blaster')!)).toBe(true);
+    expect(gunOptions(panel.root, 'primary')).toEqual(['', 'rifle']);
+    expect(gunOptions(panel.root, 'secondary')).toEqual([
+      '',
+      'blaster',
+      'pistol',
+    ]);
     expect(isDisabled(choice(panel.root, 'powers', 'push')!)).toBe(true);
-    choice(panel.root, 'weapons', 'rifle')!.click();
+    pickGun(panel.root, 'secondary', '');
     await flush();
     expect(spy).not.toHaveBeenCalled();
     expect(save).not.toHaveBeenCalled();
+    expect(status(panel.root)).toBe(
+      'W ekwipunku musi zostać co najmniej jedna broń.',
+    );
     expect(
-      panel.root.querySelector('[data-counter="weapons"]')!.textContent,
-    ).toBe('Bronie: 1/1');
+      panel.root.querySelector('[data-slot="primary"] .workshop__strip-name')!
+        .textContent,
+    ).toBe('Pusty slot');
   });
 
   it('zmiana ekwipunku woła setLoadout i save, kolejność = kolejność wyboru', async () => {
     const { manager, save, panel } = setup((m) => {
       m.debugUnlockAll();
     });
-    // debugUnlockAll odblokowuje też sloty: weapon:2 = 3 sloty broni, 2 sloty mocy
+    // Slot 2 przyjmuje broń główną, slot 3 podręczną (bez perka).
     const spy = vi.spyOn(manager, 'setLoadout');
-    choice(panel.root, 'weapons', 'rifle')!.click();
+    pickGun(panel.root, 'primary', 'rifle');
     await flush();
-    choice(panel.root, 'weapons', 'pistol')!.click();
+    pickGun(panel.root, 'secondary', 'pistol');
     await flush();
     expect(spy).toHaveBeenCalledTimes(2);
     expect(save).toHaveBeenCalledTimes(2);
-    expect(manager.state.loadout.weapons).toEqual([
-      'blaster',
-      'rifle',
-      'pistol',
-    ]);
-    expect(
-      panel.root.querySelector('[data-counter="weapons"]')!.textContent,
-    ).toBe('Bronie: 3/3');
-    expect(isDisabled(choice(panel.root, 'weapons', 'beam')!)).toBe(true);
-    choice(panel.root, 'weapons', 'blaster')!.click();
-    await flush();
     expect(manager.state.loadout.weapons).toEqual(['rifle', 'pistol']);
+    expect(gunOptions(panel.root, 'secondary')).not.toContain('sniper');
+    expect(
+      [
+        ...panel.root.querySelectorAll(
+          '#workshop-pane-equipment .workshop__strip-name',
+        ),
+      ].map((node) => node.textContent),
+    ).toEqual(['Ostrze plazmowe', 'Karabin', 'Pistolet']);
+    pickGun(panel.root, 'primary', 'sniper');
+    await flush();
+    expect(manager.state.loadout.weapons).toEqual(['sniper', 'pistol']);
     choice(panel.root, 'powers', 'grab')!.click();
     await flush();
     expect(manager.state.loadout.powers).toEqual(['push', 'grab']);
@@ -516,7 +571,7 @@ describe('createWorkshopPanel', () => {
     vi.spyOn(manager, 'setLoadout').mockImplementation(() => {
       throw new Error('Nieodblokowane (broń): rifle.');
     });
-    choice(panel.root, 'weapons', 'rifle')!.click();
+    pickGun(panel.root, 'primary', 'rifle');
     await flush();
     expect(status(panel.root)).toBe('Nieodblokowane (broń): rifle.');
     expect(manager.state.loadout).toEqual(before);
@@ -591,8 +646,9 @@ describe('warsztat: nawigacja klawiaturą i padem, porównanie statystyk', () =>
 
   it('wiersz sklepu wybiera się Enterem, a karta pokazuje ▲ lepiej i ▼ gorzej', () => {
     const { panel } = setup((m) => m.debugAddData(500));
+    // Pistolet porównuje się z Blasterem, który wyparłby ze slotu 3.
     const rifle = panel.root.querySelector<HTMLElement>(
-      '[data-key="row:weapon:rifle"]',
+      '[data-key="row:weapon:pistol"]',
     )!;
     rifle.dispatchEvent(
       new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }),

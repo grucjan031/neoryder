@@ -93,7 +93,6 @@ Ikony (23 klucze): `spark`, `mirror`, `execute`, `chain`, `rings`, `dash`, `aegi
 | `blade:staffBlade`      | `taniec-ostrza` (150 zabójstw ostrzem) |
 | `power:focus`           | `glos-rezonansu` (120 zabójstw mocą)   |
 | `module:superconductor` | `reka-strzelca` (200 zabójstw bronią)  |
-| `slot:weapon3`          | `weteran-hut` (5 zwycięstw)            |
 | `weapon:crossbow`       | `droga-strzelca` (zwycięstwo z co najmniej 80% obrażeń z broni palnej) |
 
 Każdą z tych naszywek da się zdobyć z wyposażeniem startowym (ostrze plazmowe, Pchnięcie, Blaster), czyli bez przedmiotu, który odblokowuje; pilnuje tego test na danych.

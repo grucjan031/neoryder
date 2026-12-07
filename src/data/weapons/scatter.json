@@ -1,6 +1,7 @@
 {
   "id": "scatter",
   "name": "Rozpraszacz",
+  "category": "shotgun",
   "fireMode": "spread",
   "automatic": false,
   "damage": 10,

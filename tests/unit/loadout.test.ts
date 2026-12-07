@@ -42,7 +42,7 @@ describe('Loadout', () => {
     });
     expect(loadoutDefinitions.get('gunner')).toMatchObject({
       name: 'Strzelec',
-      weapons: ['rifle', 'scatter', 'sniper'],
+      weapons: ['rifle', 'scatter'],
       powers: ['push'],
       tags: ['#build_gunner'],
     });
@@ -59,6 +59,7 @@ describe('Loadout', () => {
     { weapons: [] },
     { powers: [] },
     { weapons: ['pistol', 'rifle', 'scatter', 'sniper'] },
+    { weapons: ['rifle', 'scatter', 'sniper', 'beam'] },
     { powers: ['push', 'shockwave', 'push'] },
     { id: '' },
     { name: '' },
@@ -72,10 +73,18 @@ describe('Loadout', () => {
     expect(
       loadLoadout({
         ...classic,
-        weapons: ['beam', 'emp', 'sniper'],
+        weapons: ['pistol', 'beam'],
         powers: ['push', 'shockwave'],
       }).weapons,
-    ).toEqual(['beam', 'emp', 'sniper']);
+    ).toEqual(['beam', 'pistol']);
+    // Zapis runu sprzed slotów 1/2/3: trzy bronie przycina do głównej i podręcznej.
+    expect(
+      loadLoadout({ ...classic, weapons: ['rifle', 'sniper', 'pistol'] })
+        .weapons,
+    ).toEqual(['rifle', 'pistol']);
+    expect(
+      loadLoadout({ ...classic, weapons: ['beam', 'emp', 'sniper'] }).weapons,
+    ).toEqual(['beam', 'emp']);
   });
 
   it('odczytuje zapis runu sprzed wprowadzenia rdzeni', () => {

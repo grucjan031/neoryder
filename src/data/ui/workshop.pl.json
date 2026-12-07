@@ -11,7 +11,10 @@
     "accuracy": "Celność",
     "base": "Baza",
     "current": "Obecnie",
-    "role": { "rifleman": "Zwiadowczyni", "support": "Wsparcie" }
+    "role": {
+      "rifleman": "Zwiadowczyni",
+      "support": "Wsparcie"
+    }
   },
   "builds": {
     "title": "Buildy",
@@ -25,7 +28,11 @@
     "invalid": "Wybierz slot od 1 do 3 i podaj nazwę.",
     "empty": "Pusty slot"
   },
-  "cosmetics": { "blade": "Skórka ostrza", "neon": "NEON", "outfit": "Strój" },
+  "cosmetics": {
+    "blade": "Skórka ostrza",
+    "neon": "NEON",
+    "outfit": "Strój"
+  },
   "skins": {
     "title": "Skiny",
     "factory": "Fabryczny",
@@ -85,14 +92,17 @@
   "equipment": {
     "title": "Ekwipunek",
     "blade": "Ostrze",
-    "weapons": "Bronie",
+    "weapons": "Bronie palne",
     "powers": "Moce",
     "counter": "{label}: {used}/{slots}",
     "slotOrder": "Slot {n}",
     "fullHint": "Limit slotów wyczerpany",
     "lastHint": "Wymagana co najmniej jedna pozycja",
     "moduleSlot": "Moduł {n}",
-    "coreSlots": { "blade": "Rdzeń ostrza", "power": "Rdzeń mocy" },
+    "coreSlots": {
+      "blade": "Rdzeń ostrza",
+      "power": "Rdzeń mocy"
+    },
     "moduleSlots": {
       "muzzle": "Wylot",
       "cell": "Ogniwo",
@@ -108,8 +118,6 @@
     "staffBlade": "Ostrze dwustronne"
   },
   "slotNames": {
-    "weapon2": "Drugi slot broni",
-    "weapon3": "Trzeci slot broni",
     "power2": "Drugi slot mocy"
   },
   "errors": {
@@ -120,7 +128,7 @@
     "title": "Sklep warsztatu",
     "tabsLabel": "Kategoria sklepu",
     "tabs": {
-      "weapon": "Bronie",
+      "weapon": "Arsenał",
       "module": "Dodatki",
       "equipment": "Wyposażenie",
       "unlocks": "Odblokowania",
@@ -136,7 +144,7 @@
       "cancel": "Anuluj"
     },
     "listLabel": {
-      "weapon": "Bronie w sklepie",
+      "weapon": "Arsenał: ostrza i bronie",
       "module": "Dodatki w sklepie"
     },
     "equip": "Załóż",
@@ -173,9 +181,10 @@
     "blocked": {
       "unfit": "Nie pasuje do broni {weapon}.",
       "slots": "Limit {n} dodatków na broń. Zdejmij inny.",
-      "full": "Brak wolnego slotu broni. Odłóż inną albo kup slot.",
+      "full": "Ta broń nie pasuje do żadnego wolnego slotu.",
       "last": "W ekwipunku musi zostać co najmniej jedna broń.",
-      "noWeapon": "Wybierz broń z ekwipunku, żeby założyć dodatek."
+      "noWeapon": "Wybierz broń z ekwipunku, żeby założyć dodatek.",
+      "melee": "Ostrze zawsze zajmuje slot 1. Wybierz inne, żeby je zamienić."
     }
   },
   "stats": {
@@ -214,7 +223,7 @@
     "none": ""
   },
   "weaponDescriptions": {
-    "blaster": "Automat ogólnego użytku. Pewne obrażenia na średni dystans.",
+    "blaster": "Automatyczny pistolet ogólnego użytku. Pewne obrażenia na średni dystans.",
     "pistol": "Półautomat: celny, mocny pojedynczy strzał i mało ciepła.",
     "rifle": "Szybki automat o dużym rozrzucie. Zalewa cel ogniem z bliska.",
     "scatter": "Wiązka pocisków naraz. Niszczy z bliska, słabnie z dystansem.",
@@ -226,5 +235,49 @@
     "emp": "Granat po łuku: wybuch obszarowy i przeciążenie elektroniki.",
     "sniper": "Jeden bardzo mocny strzał, który przebija kilka celów.",
     "beam": "Ciągła wiązka o krótkim zasięgu. Zadaje obrażenia bez przerwy."
+  },
+  "arsenal": {
+    "slotKey": "{n}",
+    "slots": {
+      "melee": "Walka wręcz",
+      "primary": "Broń główna",
+      "secondary": "Broń podręczna",
+      "secondaryDual": "Podręczna / druga główna"
+    },
+    "sections": {
+      "melee": "Walka wręcz",
+      "primary": "Broń główna",
+      "sidearm": "Broń podręczna"
+    },
+    "sectionHints": {
+      "melee": "Klawisz 1. Ostrze zawsze zajmuje ten slot.",
+      "primary": "Klawisz 2. Karabiny, snajperki, strzelby i ciężka broń. Na początku slot jest pusty — kup pierwszą broń główną.",
+      "sidearm": "Klawisz 3. Pistolety i rewolwery.",
+      "sidearmDual": "Klawisz 3. Pistolety i rewolwery — albo, dzięki talentowi Podwójny arsenał, druga broń główna."
+    },
+    "categories": {
+      "rifle": "Karabiny",
+      "smg": "Pistolety maszynowe",
+      "shotgun": "Strzelby",
+      "sniper": "Snajperki i kusze",
+      "energy": "Broń energetyczna",
+      "launcher": "Granatniki",
+      "pistol": "Pistolety",
+      "revolver": "Rewolwery"
+    },
+    "emptySlot": "Pusty slot",
+    "stripLabel": "Sloty ekwipunku (klawisze 1–3)",
+    "equipIn": "Załóż w slot {n}",
+    "inSlot": "Slot {n}",
+    "replaces": "Zastąpi: {name}",
+    "equippedBlade": "Ostrze w slocie 1",
+    "chooseBlade": "Wybierz to ostrze",
+    "dualPerk": "Talent Podwójny arsenał: slot 3 przyjmuje też broń główną.",
+    "selectLabel": "Broń w slocie {n}"
+  },
+  "bladeDescriptions": {
+    "plasmaBlade": "Zrównoważone ostrze plazmowe: szybkie combo, pewny rzut i parowanie.",
+    "twinBlades": "Dwa krótsze ostrza: szybsze ciosy o mniejszym zasięgu, mocny cios kończący.",
+    "staffBlade": "Ostrze dwustronne: szerokie zamachy i duży zasięg kosztem tempa."
   }
 }

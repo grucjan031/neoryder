@@ -1,6 +1,7 @@
 {
   "id": "clusterLauncher",
   "name": "Granatnik kasetowy",
+  "category": "launcher",
   "fireMode": "lob",
   "automatic": false,
   "damage": 15,

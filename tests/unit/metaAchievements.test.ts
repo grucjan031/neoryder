@@ -175,7 +175,6 @@ describe('MetaManager: naszywki Iskry', () => {
     for (const [item, achievement] of [
       ['power:focus', 'glos-rezonansu'],
       ['module:superconductor', 'reka-strzelca'],
-      ['slot:weapon3', 'weteran-hut'],
     ] as const) {
       expect(() => meta.buyUnlock(item)).toThrow('Wymagana naszywka');
       meta.debugGrantAchievement(achievement);

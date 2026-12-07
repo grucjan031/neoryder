@@ -1,5 +1,42 @@
 # Bronie i pociski — F1 #06, F2-03
 
+## Sloty 1/2/3 i kategorie broni
+
+Gracz ma trzy sloty pod klawiszami 1–3: **1 — walka wręcz** (ostrze, zawsze
+zajęty), **2 — broń główna**, **3 — broń podręczna**. Każda broń ma w danych pole
+`category`, a `src/data/weaponCategories.json` przypisuje kategorii klasę slotu
+(`primary` albo `sidearm`) i kolejność w warsztacie:
+
+| Kategoria | Klasa | Bronie |
+| --- | --- | --- |
+| `rifle` — Karabiny | główna | `rifle` |
+| `smg` — Pistolety maszynowe | główna | `smg` |
+| `shotgun` — Strzelby | główna | `scatter` |
+| `sniper` — Snajperki i kusze | główna | `sniper`, `crossbow` |
+| `energy` — Broń energetyczna | główna | `beam`, `arcCaster` |
+| `launcher` — Granatniki | główna | `emp`, `clusterLauncher` |
+| `pistol` — Pistolety | podręczna | `blaster`, `pistol` |
+| `revolver` — Rewolwery | podręczna | `revolver` |
+
+Reguły (`src/combat/weapons/weaponSlots.ts`, czyste funkcje): zestaw ma 1–2
+bronie, najwyżej jedną podręczną; drugą broń główną (w slocie 3, zamiast
+podręcznej) dopuszcza dopiero perk `dualPrimary` z talentu **Podwójny arsenał**
+(`gunnerDualPrimary`). Zapis jest normalizowany: bronie główne przed podręczną,
+więc `weapons[0]` to slot 2, gdy jest broń główna. Sama broń główna zawsze leży
+w slocie 2. Nowa gra zaczyna bez broni głównej (slot 2 pusty, w slocie 3 Blaster);
+pierwszą broń główną kupuje się w warsztacie (Karabin od poziomu 1, 80 Danych).
+Nowa broń = nowy plik danych z `category`; nowa kategoria = wpis w
+`weaponCategories.json` i nazwa w `workshop.pl.json` → `arsenal.categories`.
+
+W scenie `weaponKeyTarget(action, weapons, categoryOf)` zamienia klawisz na cel:
+`weapon1` → `HeldItem.requestBlade()`, `weapon2`/`weapon3` → indeks broni ze slotu
+2/3 (`selectWeapon` + `requestGun`); pusty slot nic nie robi. Ponowny klawisz
+aktywnej broni jej nie chowa (chowa ją klawisz 1 albo R). Gotowe zestawy
+(`src/data/loadouts/`) mogą mieć dwie bronie główne; zestaw z trzema broniami
+(zapis runu sprzed slotów) jest przycinany do broni głównej i podręcznej.
+Sprawdzenie w 30 s: `?scene=arena&debug=1&loadout=gunner` (2 — Karabin,
+3 — Rozpraszacz, 1 — ostrze) oraz kryjówka → Warsztat → Arsenał.
+
 ## Arsenał drugiej generacji
 
 Łukomiot (`arcCaster`) oddaje cztery strzały na sekundę. Pierwszy cel wyznacza promień kamery do 16 m. Każdy z maksymalnie trzech przeskoków wybiera najbliższego żywego wroga do 6 m, z wolną linią do celu. Przy równej odległości pierwszeństwo ma niższe ID encji. Kolejne trafienia zadają 75% obrażeń poprzedniego, a każdy cel może otrzymać tylko jedno trafienie na strzał.
@@ -27,7 +64,7 @@ ani DOM, używa stałego kroku i przekazanego `EventBus` oraz `Rng`.
 ## Dane blastera
 
 W arenie [HeldItem](hands.md) wybiera przedmiot w ręku: LPM — atak/strzał,
-R — zamiana ostrze/broń. 1/2/3 wybierają slot i żądają dobycia broni;
+R — zamiana ostrze/broń. 1 dobywa ostrza, 2/3 wybierają slot broni i żądają jej dobycia;
 zmiana między broniami jest natychmiastowa. Ostrze → broń trwa `hands.swapS`,
 czeka na koniec ciosu do `hands.swapBufferS`, a w trakcie zamiany strzał jest
 zablokowany. Nietrzymane bronie wyłącznie stygną (`Weapon.cool`). Z bronią w ręku

@@ -28,5 +28,12 @@
   "tier": "Requires {threshold} points in {tree} (tier {tier}).",
   "points": "Requires {points} points in {tree}.",
   "incompatible": "Gear unavailable for this ally.",
-  "worn": "Another ally is wearing this item."
+  "worn": "Another ally is wearing this item.",
+  "weaponSlots": {
+    "empty": "The loadout needs at least one firearm.",
+    "tooMany": "Firearms have two slots: primary (2) and sidearm (3).",
+    "duplicate": "The same weapon cannot fill two slots.",
+    "twoSidearms": "The sidearm slot (3) holds one sidearm.",
+    "twoPrimaries": "A second primary weapon in slot 3 requires the Double Arsenal talent."
+  }
 }

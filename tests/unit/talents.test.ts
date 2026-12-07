@@ -33,7 +33,7 @@ describe('dane drzewek talentów', () => {
   it('ma komplet węzłów w czterech drzewkach', () => {
     expect([...talentTrees.keys()].sort()).toEqual([...TREE_IDS].sort());
     expect(talentTrees.get('blade')?.nodes).toHaveLength(11);
-    expect(talentTrees.get('gunner')?.nodes).toHaveLength(11);
+    expect(talentTrees.get('gunner')?.nodes).toHaveLength(12);
     expect(talentTrees.get('resonance')?.nodes).toHaveLength(11);
     expect(talentTrees.get('hybrid')?.nodes).toHaveLength(9);
   });

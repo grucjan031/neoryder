@@ -20,11 +20,16 @@ import { uiButton } from '../components/button';
 import uiText from '../../data/ui/ui.pl.json';
 import type { HubPanel, HubPanelContext, HubPanelFactory } from './hubPanel';
 import {
+  ARSENAL_SECTIONS,
+  categoryName,
   equipmentState,
+  equipWeaponLoadout,
   compareBuilds,
   groupRows,
+  loadoutSlots,
   nextLoadout,
   itemName,
+  unequipWeaponLoadout,
   nextModuleLoadout,
   shopCard,
   shopPreview,
@@ -36,6 +41,7 @@ import {
   workshopText as text,
 } from './workshopState';
 import type {
+  ArsenalSection,
   ChoiceOption,
   LoadoutPart,
   ShopBlock,
@@ -369,11 +375,12 @@ export const createWorkshopPanel: HubPanelFactory = (
 
   const select = (id: string): void => {
     const { kind, key } = splitId(id);
-    if (kind !== 'weapon' && kind !== 'module') return;
-    selected[kind] = id;
+    if (kind !== 'weapon' && kind !== 'module' && kind !== 'blade') return;
+    const pane: ShopTab = kind === 'module' ? 'module' : 'weapon';
+    selected[pane] = id;
     if (kind === 'weapon' && ctx.manager.state.loadout.weapons.includes(key))
       wantedPreview = key;
-    if (tab !== kind) tabs.select(kind);
+    if (tab !== pane) tabs.select(pane);
     else refresh();
   };
 
@@ -394,11 +401,11 @@ export const createWorkshopPanel: HubPanelFactory = (
     if (row.status === 'owned')
       side.append(
         uiBadge(
-          row.equipped
-            ? row.kind === 'weapon'
-              ? text.shop.state.inLoadout
-              : text.shop.state.equipped
-            : text.unlocks.owned,
+          row.inSlot
+            ? fill(text.arsenal.inSlot, { n: row.inSlot })
+            : row.equipped
+              ? text.shop.state.equipped
+              : text.unlocks.owned,
           row.equipped ? 'accent' : 'success',
         ),
       );
@@ -426,6 +433,10 @@ export const createWorkshopPanel: HubPanelFactory = (
     pane.setAttribute('role', 'tabpanel');
     pane.setAttribute('aria-label', text.shop.listLabel[kind]);
     pane.hidden = kind !== tab;
+    if (kind === 'weapon') {
+      renderArsenal(pane, rows, current);
+      return pane;
+    }
     let list: HTMLUListElement | null = null;
     let slot: string | undefined;
     for (const row of rows) {
@@ -445,6 +456,106 @@ export const createWorkshopPanel: HubPanelFactory = (
       list.append(renderShopRow(row, kind === tab && row.id === current));
     }
     return pane;
+  };
+
+  /** Pasek slotów 1/2/3 nad arsenałem i ekwipunkiem; kafelek wybiera przedmiot ze slotu. */
+  const renderStrip = (): HTMLElement => {
+    const strip = el('div', 'workshop__strip');
+    strip.setAttribute('role', 'group');
+    strip.setAttribute('aria-label', text.arsenal.stripLabel);
+    for (const slot of loadoutSlots(ctx.manager)) {
+      const tile = el('button', 'workshop__strip-slot ui-interactive');
+      tile.type = 'button';
+      tile.dataset.slot = slot.slot;
+      tile.dataset.key = `strip:${slot.slot}`;
+      tile.dataset.empty = String(slot.itemId === null);
+      tile.append(
+        el('span', 'workshop__strip-key ui-num', String(slot.key)),
+        el('span', 'workshop__strip-label', slot.label),
+        el('span', 'workshop__strip-name', slot.name ?? text.arsenal.emptySlot),
+      );
+      if (slot.category)
+        tile.append(el('span', 'workshop__strip-category', slot.category));
+      tile.setAttribute(
+        'aria-label',
+        `${slot.key} · ${slot.label}: ${slot.name ?? text.arsenal.emptySlot}`,
+      );
+      tile.addEventListener('click', () => {
+        if (slot.itemId) {
+          select(slot.itemId);
+          return;
+        }
+        // Pusty slot: pierwsza broń z pasującej sekcji arsenału.
+        const section: ArsenalSection =
+          slot.slot === 'primary' ? 'primary' : 'sidearm';
+        const first = shopRows(ctx.manager, 'weapon').find(
+          (row) => row.section === section,
+        );
+        if (first) select(first.id);
+      });
+      bindUiFeedback(tile, 'tab');
+      strip.append(tile);
+    }
+    return strip;
+  };
+
+  /** Arsenał: sekcje slotów (1 ostrza, 2 główne, 3 podręczne), w sekcji grupy kategorii. */
+  const renderArsenal = (
+    pane: HTMLElement,
+    rows: readonly ShopRow[],
+    current: string | undefined,
+  ): void => {
+    pane.append(renderStrip());
+    const dual = ctx.manager.dualPrimary;
+    const keyOf: Record<ArsenalSection, number> = {
+      melee: 1,
+      primary: 2,
+      sidearm: 3,
+    };
+    for (const section of ARSENAL_SECTIONS) {
+      const sectionRows = rows.filter((row) => row.section === section);
+      if (sectionRows.length === 0) continue;
+      const block = el('section', 'workshop__arsenal-section');
+      block.dataset.section = section;
+      const head = el('header', 'workshop__arsenal-head');
+      const title = el('h3', 'ui-heading workshop__arsenal-title');
+      title.append(
+        el('span', 'workshop__strip-key ui-num', String(keyOf[section])),
+        el('span', undefined, text.arsenal.sections[section]),
+      );
+      head.append(
+        title,
+        el(
+          'p',
+          'workshop__arsenal-hint',
+          section === 'sidearm' && dual
+            ? text.arsenal.sectionHints.sidearmDual
+            : text.arsenal.sectionHints[section],
+        ),
+      );
+      block.append(head);
+      let list: HTMLUListElement | null = null;
+      let category: string | undefined;
+      for (const row of sectionRows) {
+        if (!list || row.category !== category) {
+          category = row.category;
+          if (row.category) {
+            const label = el(
+              'h4',
+              'workshop__category-title',
+              categoryName(row.category),
+            );
+            label.dataset.category = row.category;
+            block.append(label);
+          }
+          list = el('ul', 'workshop__list ui-list');
+          if (row.category) list.dataset.category = row.category;
+          block.append(list);
+        }
+        list.append(renderShopRow(row, row.id === current));
+      }
+      pane.append(block);
+    }
   };
 
   function cosmeticPicker(
@@ -607,11 +718,15 @@ export const createWorkshopPanel: HubPanelFactory = (
       const switcher = el('div', 'workshop__preview-switch');
       switcher.setAttribute('role', 'group');
       switcher.setAttribute('aria-label', text.preview.switchLabel);
+      const slotKeys = new Map(
+        loadoutSlots(ctx.manager).map((slot) => [slot.itemId, slot.key]),
+      );
       for (const id of weapons) {
+        const key = slotKeys.get(`weapon:${id}`);
         const button = el(
           'button',
           'workshop__choice workshop__chip ui-interactive',
-          itemName('weapon', id),
+          key ? `${key} · ${itemName('weapon', id)}` : itemName('weapon', id),
         );
         button.type = 'button';
         button.dataset.action = 'preview';
@@ -719,6 +834,8 @@ export const createWorkshopPanel: HubPanelFactory = (
         return fill(text.shop.blocked.slots, {
           n: ctx.manager.moduleSlotsPerWeapon,
         });
+      case 'melee':
+        return text.shop.blocked.melee;
       case 'unfit':
       case 'full':
       case 'last':
@@ -729,7 +846,7 @@ export const createWorkshopPanel: HubPanelFactory = (
     }
   };
 
-  const cardAction = (card: ShopCard): void => {
+  const cardAction = (card: ShopCard, slot = card.targets[0]?.slot): void => {
     const { row } = card;
     if (card.blocked) {
       status = blockedLabel(card, card.blocked);
@@ -741,8 +858,17 @@ export const createWorkshopPanel: HubPanelFactory = (
       void buy(row.id);
       return;
     }
+    if (row.kind === 'blade') {
+      void setChoice({ ...ctx.manager.state.loadout, blade: row.key });
+      return;
+    }
     if (row.kind === 'weapon') {
-      const choice = nextLoadout(ctx.manager, 'weapons', row.key);
+      const choice =
+        card.action === 'unequip'
+          ? unequipWeaponLoadout(ctx.manager, row.key)
+          : slot
+            ? equipWeaponLoadout(ctx.manager, row.key, slot)
+            : null;
       if (choice) void setChoice(choice);
       return;
     }
@@ -776,7 +902,14 @@ export const createWorkshopPanel: HubPanelFactory = (
         'workshop__card-kind',
         row.slot
           ? `${text.shop.slot}: ${text.equipment.moduleSlots[row.slot]}`
-          : text.shop.tabs.weapon,
+          : row.section
+            ? [
+                text.arsenal.sections[row.section],
+                row.category ? categoryName(row.category) : null,
+              ]
+                .filter(Boolean)
+                .join(' · ')
+            : text.shop.tabs.weapon,
       ),
     );
     node.append(head);
@@ -844,38 +977,80 @@ export const createWorkshopPanel: HubPanelFactory = (
     state.textContent =
       row.status !== 'owned'
         ? `${text.shop.price}: ${costLabel(row)}`
-        : row.equipped
-          ? row.kind === 'weapon'
-            ? text.shop.state.inLoadout
-            : text.shop.state.equipped
-          : text.shop.state.owned;
+        : row.inSlot
+          ? row.kind === 'blade'
+            ? text.arsenal.equippedBlade
+            : fill(text.arsenal.inSlot, { n: row.inSlot })
+          : row.equipped
+            ? text.shop.state.equipped
+            : text.shop.state.owned;
     foot.append(state);
     const labels = {
       buy: text.unlocks.buy,
-      equip: row.kind === 'weapon' ? text.shop.equipWeapon : text.shop.equip,
+      equip:
+        row.kind === 'blade'
+          ? text.arsenal.chooseBlade
+          : row.kind === 'weapon'
+            ? text.shop.equipWeapon
+            : text.shop.equip,
       unequip:
         row.kind === 'weapon' ? text.shop.unequipWeapon : text.shop.unequip,
     };
-    const button = uiButton({
-      label: labels[card.action],
-      variant: card.action === 'unequip' ? 'secondary' : 'primary',
-      sound: false,
-      onClick: () => cardAction(card),
-    });
-    button.classList.add('workshop__action');
-    button.dataset.action = 'card';
-    button.dataset.cardAction = card.action;
-    button.dataset.key = `card:${row.id}`;
-    // Zablokowana akcja zostaje klikalna: kliknięcie tłumaczy powód i gra dźwięk braku środków.
-    button.setAttribute('aria-disabled', String(card.blocked !== null));
-    button.disabled = busy;
-    bindUiFeedback(
-      button,
-      card.blocked ? 'error' : card.action === 'buy' ? false : 'confirm',
-    );
-    foot.append(button);
+    const actionButton = (
+      label: string,
+      variant: 'primary' | 'secondary',
+      onClick: () => void,
+      key: string,
+    ): HTMLButtonElement => {
+      const button = uiButton({ label, variant, sound: false, onClick });
+      button.classList.add('workshop__action');
+      button.dataset.action = 'card';
+      button.dataset.cardAction = card.action;
+      button.dataset.key = key;
+      // Zablokowana akcja zostaje klikalna: kliknięcie tłumaczy powód i gra dźwięk braku środków.
+      button.setAttribute('aria-disabled', String(card.blocked !== null));
+      button.disabled = busy;
+      bindUiFeedback(
+        button,
+        card.blocked ? 'error' : card.action === 'buy' ? false : 'confirm',
+      );
+      return button;
+    };
+    // Broń posiadana: osobny przycisk dla każdego slotu, do którego pasuje (slot 3 tylko z perkiem dla broni głównej).
+    if (card.action === 'equip' && card.targets.length > 0)
+      card.targets.forEach((target, index) => {
+        const button = actionButton(
+          fill(text.arsenal.equipIn, { n: target.key }),
+          index === 0 ? 'primary' : 'secondary',
+          () => cardAction(card, target.slot),
+          index === 0 ? `card:${row.id}` : `card:${row.id}:${target.slot}`,
+        );
+        button.dataset.slot = target.slot;
+        foot.append(button);
+      });
+    else if (!(row.kind === 'blade' && row.equipped))
+      foot.append(
+        actionButton(
+          labels[card.action],
+          card.action === 'unequip' ? 'secondary' : 'primary',
+          () => cardAction(card),
+          `card:${row.id}`,
+        ),
+      );
     node.append(foot);
-    if (card.blocked) {
+    for (const target of card.targets)
+      if (target.replaces)
+        node.append(
+          el(
+            'p',
+            'workshop__card-note',
+            `${fill(text.arsenal.inSlot, { n: target.key })} — ${fill(
+              text.arsenal.replaces,
+              { name: target.replaces },
+            )}`,
+          ),
+        );
+    if (card.blocked && card.blocked !== 'melee') {
       const reason = el(
         'p',
         'workshop__card-blocked',
@@ -897,7 +1072,10 @@ export const createWorkshopPanel: HubPanelFactory = (
 
   const renderUnlocks = (): HTMLElement => {
     const groups = groupRows(unlockRows(ctx.manager)).filter(
-      (group) => group.kind !== 'weapon' && group.kind !== 'module',
+      (group) =>
+        group.kind !== 'weapon' &&
+        group.kind !== 'module' &&
+        group.kind !== 'blade',
     );
     const section = el('section', 'workshop__section workshop__pane ui-scroll');
     section.dataset.section = 'unlocks';
@@ -999,11 +1177,21 @@ export const createWorkshopPanel: HubPanelFactory = (
     section.setAttribute('role', 'tabpanel');
     section.hidden = tab !== 'equipment';
 
+    const slotTitle = (key: number, label: string): HTMLElement => {
+      const title = el(
+        'h3',
+        'ui-heading workshop__group-title workshop__slot-title',
+      );
+      title.append(
+        el('span', 'workshop__strip-key ui-num', String(key)),
+        el('span', undefined, label),
+      );
+      return title;
+    };
+    section.append(renderStrip());
     const blades = el('div', 'workshop__group');
     blades.dataset.group = 'blade';
-    blades.append(
-      el('h3', 'ui-heading workshop__group-title', text.equipment.blade),
-    );
+    blades.append(slotTitle(1, text.arsenal.slots.melee));
     const bladeList = el('ul', 'workshop__list ui-list');
     for (const blade of equipment.blades) {
       const item = el('li', 'workshop__row workshop__row--choice');
@@ -1031,13 +1219,50 @@ export const createWorkshopPanel: HubPanelFactory = (
       ),
     );
 
-    const weapons = renderChoices(
-      'weapons',
-      text.equipment.weapons,
-      equipment.weapons.options,
-      equipment.weapons.used,
-      equipment.weapons.slots,
-    );
+    const weapons = el('div', 'workshop__group');
+    weapons.dataset.group = 'weapons';
+    for (const gun of equipment.guns) {
+      const group = el('div', 'workshop__gun-slot');
+      group.dataset.gunSlot = gun.slot;
+      const heading = slotTitle(gun.key, gun.label);
+      heading.id = `gun-slot-${gun.slot}`;
+      const current = ctx.manager.state.loadout.weapons;
+      const field = createSelect<string>({
+        label: fill(text.arsenal.selectLabel, { n: gun.key }),
+        labelledBy: heading.id,
+        value: gun.selected,
+        options: [
+          { value: '', label: text.arsenal.emptySlot },
+          ...gun.options.map((option) => ({
+            value: option.id,
+            label: option.name,
+            description: option.category,
+          })),
+        ],
+        onChange: (value) => {
+          const choice = value
+            ? equipWeaponLoadout(ctx.manager, value, gun.slot)
+            : gun.selected
+              ? unequipWeaponLoadout(ctx.manager, gun.selected)
+              : null;
+          if (choice) void setChoice(choice);
+          else {
+            status = text.shop.blocked.last;
+            playUiSound('error');
+            refresh();
+          }
+        },
+      });
+      field.trigger.dataset.gunSlot = gun.slot;
+      field.trigger.dataset.key = `gun:${gun.slot}`;
+      // Ostatniej broni palnej nie da się zdjąć (pusta pozycja zablokowana przez setLoadout).
+      if (current.length <= 1 && gun.selected)
+        field.trigger.title = text.shop.blocked.last;
+      group.append(heading, field.root);
+      weapons.append(group);
+    }
+    if (ctx.manager.dualPrimary)
+      weapons.append(el('p', 'workshop__card-note', text.arsenal.dualPerk));
     section.append(
       blades,
       weapons,
@@ -1079,11 +1304,21 @@ export const createWorkshopPanel: HubPanelFactory = (
       group.append(heading, uiBadge('GEN II'), field.root);
       section.append(group);
     }
+    const slotKeys = new Map(
+      loadoutSlots(ctx.manager).map((slot) => [slot.itemId, slot.key]),
+    );
     for (const weapon of equipment.modules) {
       const group = el('div', 'workshop__modules');
       group.dataset.moduleWeapon = weapon.weaponId;
+      const key = slotKeys.get(`weapon:${weapon.weaponId}`);
       group.append(
-        el('h3', 'ui-heading workshop__group-title', weapon.weaponName),
+        el(
+          'h3',
+          'ui-heading workshop__group-title',
+          key
+            ? `${fill(text.arsenal.inSlot, { n: key })} · ${weapon.weaponName}`
+            : weapon.weaponName,
+        ),
       );
       weapon.slots.forEach((slot, index) => {
         const label = el('div', 'workshop__module-slot');
@@ -1510,9 +1745,22 @@ export const createWorkshopPanel: HubPanelFactory = (
     if (tab === 'squad') main.append(renderSquad());
     if (tab === 'builds') main.append(renderBuilds());
     side.replaceChildren(
-      el('h2', 'ui-heading', text.preview.title),
+      // Ostrze nie ma podglądu 3D: nagłówek tylko nad bronią.
+      ...(shown ? [el('h2', 'ui-heading', text.preview.title)] : []),
       renderPreview(shown),
       ...(card ? [renderCard(card)] : []),
+      ...(card?.row.kind === 'blade'
+        ? [
+            cosmeticPicker(
+              text.cosmetics.blade,
+              'bladeSkin',
+              bladeSkins.values(),
+              ctx.manager.state.loadout.bladeSkin,
+              (bladeSkin) =>
+                void setChoice({ ...ctx.manager.state.loadout, bladeSkin }),
+            ),
+          ]
+        : []),
       ...(shown && tab === 'weapon'
         ? [
             renderSkins(shown.weaponId),

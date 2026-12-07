@@ -457,10 +457,16 @@ describe('stan sklepu', () => {
       action: 'equip',
       blocked: null,
     });
-    // Jeden slot broni: karabin kupiony, ale nie ma gdzie go wziąć.
+    // Slot 2 (broń główna) jest na starcie pusty: karabin trafia do niego bez wypierania.
     expect(shopCard(manager, 'weapon:rifle')).toMatchObject({
       action: 'equip',
-      blocked: 'full',
+      blocked: null,
+      targets: [{ slot: 'primary', key: 2, replaces: null }],
+    });
+    expect(shopCard(manager, 'weapon:pistol')).toMatchObject({
+      action: 'equip',
+      blocked: null,
+      targets: [{ slot: 'secondary', key: 3, replaces: 'Blaster' }],
     });
     expect(shopCard(manager, 'weapon:blaster')).toMatchObject({
       action: 'unequip',
@@ -561,19 +567,28 @@ describe('stan sklepu', () => {
     });
   });
 
-  it('broń porównuje się z pierwszą bronią ekwipunku; bez odniesienia same wartości', () => {
+  it('broń porównuje się z bronią ze swojego slotu; bez odniesienia same wartości', () => {
     const manager = new MetaManager(createStarterMetaState());
     const own = shopCard(manager, 'weapon:blaster')!;
     expect(own.baseline).toBeNull();
     expect(own.lines.every((entry) => entry.before === null)).toBe(true);
-    const rifle = shopCard(manager, 'weapon:rifle')!;
-    expect(rifle.baseline).toBe('Blaster');
-    expect(rifle.lines.find((entry) => entry.key === 'damage')).toMatchObject({
+    // Slot 2 pusty na starcie: broń główna pokazuje same wartości.
+    const empty = shopCard(manager, 'weapon:rifle')!;
+    expect(empty.baseline).toBeNull();
+    const pistol = shopCard(manager, 'weapon:pistol')!;
+    expect(pistol.baseline).toBe('Blaster');
+    expect(pistol.lines.find((entry) => entry.key === 'damage')).toMatchObject({
       before: '20',
-      after: '12',
-      trend: 'worse',
+      after: '32',
+      trend: 'better',
+    });
+    manager.debugUnlockAll();
+    manager.setLoadout({
+      ...manager.state.loadout,
+      weapons: ['rifle', 'blaster'],
     });
     const beam = shopCard(manager, 'weapon:beam')!;
+    expect(beam.baseline).toBe('Karabin');
     expect(beam.lines.find((entry) => entry.key === 'dps')).toMatchObject({
       before: '120/s',
       after: '40/s',
@@ -689,10 +704,10 @@ describe('panel sklepu', () => {
     action().click();
     await confirmModal();
     expect(manager.isUnlocked('weapon:rifle')).toBe(true);
-    // Jeden slot broni: karta mówi, dlaczego nie da się wziąć karabinu.
+    // Pusty slot 2: karabin można od razu założyć.
     expect(action().dataset.cardAction).toBe('equip');
-    expect(isDisabled(action())).toBe(true);
-    expect(q('[data-blocked]').dataset.blocked).toBe('full');
+    expect(isDisabled(action())).toBe(false);
+    expect(action().textContent).toBe('Załóż w slot 2');
 
     q<HTMLButtonElement>('[data-tab="module"]').click();
     q('[data-unlock="module:holo"]').click();

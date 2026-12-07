@@ -92,7 +92,7 @@
   "equipment": {
     "title": "Loadout",
     "blade": "Blade",
-    "weapons": "Weapons",
+    "weapons": "Firearms",
     "powers": "Powers",
     "counter": "{label}: {used}/{slots}",
     "slotOrder": "Slot {n}",
@@ -118,8 +118,6 @@
     "staffBlade": "Double-ended blade"
   },
   "slotNames": {
-    "weapon2": "Second weapon slot",
-    "weapon3": "Third weapon slot",
     "power2": "Second power slot"
   },
   "errors": {
@@ -130,7 +128,7 @@
     "title": "Workshop store",
     "tabsLabel": "Store category",
     "tabs": {
-      "weapon": "Weapons",
+      "weapon": "Arsenal",
       "module": "Attachments",
       "equipment": "Equipment",
       "unlocks": "Unlocks",
@@ -146,7 +144,7 @@
       "cancel": "Cancel"
     },
     "listLabel": {
-      "weapon": "Weapons for sale",
+      "weapon": "Arsenal: blades and weapons",
       "module": "Attachments for sale"
     },
     "equip": "Equip",
@@ -183,9 +181,10 @@
     "blocked": {
       "unfit": "Does not fit {weapon}.",
       "slots": "Limit: {n} attachments per weapon. Remove one first.",
-      "full": "No free weapon slot. Remove a weapon or buy a slot.",
+      "full": "This weapon does not fit any slot.",
       "last": "Keep at least one weapon in your loadout.",
-      "noWeapon": "Select a weapon from your loadout to install this attachment."
+      "noWeapon": "Select a weapon from your loadout to install this attachment.",
+      "melee": "A blade always fills slot 1. Pick another one to swap it."
     }
   },
   "stats": {
@@ -224,7 +223,7 @@
     "none": ""
   },
   "weaponDescriptions": {
-    "blaster": "All-purpose automatic. Reliable damage at medium range.",
+    "blaster": "Automatic general-purpose pistol. Reliable damage at medium range.",
     "pistol": "Accurate, hard-hitting semi-auto with low heat.",
     "rifle": "Fast automatic with wide spread. Overwhelms targets up close.",
     "scatter": "Fires a cluster of pellets. Devastating up close, weaker at range.",
@@ -236,5 +235,49 @@
     "emp": "Lobbed grenades deal area damage and overload electronics.",
     "sniper": "One powerful shot punches through multiple targets.",
     "beam": "Short-range beam deals continuous damage."
+  },
+  "arsenal": {
+    "slotKey": "{n}",
+    "slots": {
+      "melee": "Melee",
+      "primary": "Primary",
+      "secondary": "Sidearm",
+      "secondaryDual": "Sidearm / 2nd primary"
+    },
+    "sections": {
+      "melee": "Melee",
+      "primary": "Primary weapons",
+      "sidearm": "Sidearms"
+    },
+    "sectionHints": {
+      "melee": "Key 1. A blade always fills this slot.",
+      "primary": "Key 2. Rifles, sniper rifles, shotguns and heavy weapons. The slot starts empty — buy your first primary weapon.",
+      "sidearm": "Key 3. Pistols and revolvers.",
+      "sidearmDual": "Key 3. Pistols and revolvers — or, with the Double Arsenal talent, a second primary weapon."
+    },
+    "categories": {
+      "rifle": "Rifles",
+      "smg": "Submachine guns",
+      "shotgun": "Shotguns",
+      "sniper": "Sniper rifles and crossbows",
+      "energy": "Energy weapons",
+      "launcher": "Launchers",
+      "pistol": "Pistols",
+      "revolver": "Revolvers"
+    },
+    "emptySlot": "Empty slot",
+    "stripLabel": "Loadout slots (keys 1–3)",
+    "equipIn": "Equip in slot {n}",
+    "inSlot": "Slot {n}",
+    "replaces": "Replaces: {name}",
+    "equippedBlade": "Blade in slot 1",
+    "chooseBlade": "Use this blade",
+    "dualPerk": "Double Arsenal talent: slot 3 also accepts a primary weapon.",
+    "selectLabel": "Weapon in slot {n}"
+  },
+  "bladeDescriptions": {
+    "plasmaBlade": "Balanced plasma blade: fast combo, reliable throw and parry.",
+    "twinBlades": "Two shorter blades: faster strikes with less reach, strong finisher.",
+    "staffBlade": "Double-ended blade: wide sweeps and long reach at a slower pace."
   }
 }

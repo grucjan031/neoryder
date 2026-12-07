@@ -7,9 +7,14 @@ import unlocksData from '../data/meta/unlocks.json';
 import { coreDefinitions } from './coreDefinitions';
 import { moduleDefinitions } from './moduleSchema';
 
-export const SLOT_IDS = ['weapon2', 'weapon3', 'power2'] as const;
+export const SLOT_IDS = ['power2'] as const;
+/** Dawne sloty broni (przed slotami 1/2/3); zostają w starych zapisach, warsztat ich nie pokazuje. */
+export const LEGACY_SLOT_UNLOCKS: readonly string[] = [
+  'slot:weapon2',
+  'slot:weapon3',
+];
 
-/** Id odblokowania: `weapon:<id>` | `power:<id>` | `blade:<id>` | `slot:<weapon2|weapon3|power2>`; przedmiot musi istnieć w danych. */
+/** Id odblokowania: `weapon:<id>` | `power:<id>` | `blade:<id>` | `slot:power2`; przedmiot musi istnieć w danych. */
 export const unlockIdSchema = z.string().superRefine((id, ctx) => {
   const separator = id.indexOf(':');
   const kind = id.slice(0, separator);

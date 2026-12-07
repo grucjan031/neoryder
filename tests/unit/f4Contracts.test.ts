@@ -112,8 +112,6 @@ describe('dane meta F4 przechodzą schematy', () => {
       ...[...weaponDefinitions.keys()].map((id) => `weapon:${id}`),
       ...[...powerDefinitions.keys()].map((id) => `power:${id}`),
       ...[...bladeDefinitions.keys()].map((id) => `blade:${id}`),
-      'slot:weapon2',
-      'slot:weapon3',
       'slot:power2',
       ...[...moduleDefinitions.keys()].map((id) => `module:${id}`),
     ].filter((id) => !starter.has(id));
@@ -129,8 +127,9 @@ describe('dane meta F4 przechodzą schematy', () => {
       'skin:zielony-sygnal',
     ]);
     for (const id of starter) expect(loaded.has(id)).toBe(false);
-    expect(loaded.get('slot:weapon2')?.cost.data).toBeGreaterThan(0);
-    expect(loaded.get('slot:weapon3')?.cost.cores).toBeGreaterThan(0);
+    // Sloty broni 1/2/3 są stałe; dawnych slotów broni nie ma w sklepie.
+    expect(loaded.has('slot:weapon2')).toBe(false);
+    expect(loaded.has('slot:weapon3')).toBe(false);
     expect(loaded.get('slot:power2')?.cost.cores).toBeGreaterThan(0);
     expect(loaded.get('power:focus')?.cost.cores).toBeGreaterThan(0);
     expect(loaded.get('blade:staffBlade')?.cost.cores).toBeGreaterThan(0);

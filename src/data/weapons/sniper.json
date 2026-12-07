@@ -1,6 +1,7 @@
 {
   "id": "sniper",
   "name": "Snajperka",
+  "category": "sniper",
   "fireMode": "pierce",
   "automatic": false,
   "damage": 80,

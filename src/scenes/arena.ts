@@ -60,7 +60,14 @@ import type { HeldItemView } from '../combat/heldItem';
 import { PlayerEnergy } from '../combat/powers/energy';
 import { PowerSlots } from '../combat/powers/slots';
 import { Weapon } from '../combat/weapons/weapon';
-import { weaponModelOf } from '../combat/weapons/weaponSchema';
+import {
+  weaponCategoryOf,
+  weaponModelOf,
+} from '../combat/weapons/weaponSchema';
+import {
+  WEAPON_KEY_ACTIONS,
+  weaponKeyTarget,
+} from '../combat/weapons/weaponSlots';
 import { ProjectileSystem } from '../combat/weapons/projectiles';
 import sceneData from '../data/scenes/arena.json';
 import wavesData from '../data/waves/arena.json';
@@ -1303,13 +1310,20 @@ export class Arena implements Scene {
     const pdt = this.ctx.feel?.playerDt(dt) ?? dt;
     this.hud?.step(pdt);
     if (input.pressed.has('inspect')) this.fppView.inspect();
-    for (const [slot, action] of (
-      ['weapon1', 'weapon2', 'weapon3'] as const
-    ).entries())
-      if (input.pressed.has(action) && this.weapons[slot]) {
-        this.selectWeapon(slot);
+    // Sloty: 1 — ostrze, 2 — broń główna, 3 — broń podręczna (albo druga główna).
+    for (const action of WEAPON_KEY_ACTIONS) {
+      if (!input.pressed.has(action)) continue;
+      const target = weaponKeyTarget(
+        action,
+        this.weapons.map((weapon) => weapon.definition.id),
+        weaponCategoryOf,
+      );
+      if (target === 'blade') this.heldItem.requestBlade();
+      else if (target !== null) {
+        this.selectWeapon(target);
         this.heldItem.requestGun();
       }
+    }
     // Przedmiot w ręce przed graczem: PPM z bronią to celowanie, które zmienia ruch i czułość.
     const bladeState = this.blade.view().state;
     const { bladeInput, triggerHeld } = this.heldItem.step(pdt, input, {

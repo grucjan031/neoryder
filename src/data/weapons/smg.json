@@ -1,6 +1,7 @@
 {
   "id": "smg",
   "name": "Pistolet maszynowy",
+  "category": "smg",
   "fireMode": "projectile",
   "automatic": true,
   "damage": 8,

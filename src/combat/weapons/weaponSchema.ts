@@ -1,4 +1,6 @@
 import { z } from 'zod';
+import { isWeaponCategory, slotClassOf } from './weaponSlots';
+import type { WeaponSlotClass } from './weaponSlots';
 
 const vec3 = z.tuple([
   z.number().finite(),
@@ -45,6 +47,8 @@ export type IronSight = z.infer<typeof ironSightSchema>;
 const weaponFields = {
   id: z.string().min(1),
   name: z.string().min(1),
+  /** Kategoria z `src/data/weaponCategories.json`; wyznacza slot (główna / podręczna) i grupę w warsztacie. */
+  category: z.string().refine(isWeaponCategory, 'Nieznana kategoria broni'),
   tags: z.array(z.string().startsWith('#')),
   /** Nazwa modelu FPP: `public/assets/models/<model>.glb`. */
   model: z.string().min(1).optional(),
@@ -198,6 +202,15 @@ const loadedBlaster = weaponDefinitions.get('blaster')!;
 if (loadedBlaster.fireMode !== 'projectile')
   throw new Error('Nieprawidłowy tryb blastera');
 export const blasterDefinition = loadedBlaster;
+
+/** Kategoria broni z danych; `undefined` dla nieznanego id. */
+export function weaponCategoryOf(id: string): string | undefined {
+  return weaponDefinitions.get(id)?.category;
+}
+
+export function weaponSlotClass(id: string): WeaponSlotClass {
+  return slotClassOf(id, weaponCategoryOf);
+}
 
 export function weaponModelOf(id: string): string | undefined {
   return weaponDefinitions.get(id)?.model;

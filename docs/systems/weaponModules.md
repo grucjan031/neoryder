@@ -182,8 +182,9 @@ wybiera przedmiot, karta pokazuje cenę, opis, zgodność i porównanie statysty
 (`src/progression/moddedWeapon.ts`, definicja po łatkach modułów). Akcje: Kup / Załóż / Zdejmij;
 niedostępne pozycje pokazują powód (poziom, Dane, Rdzenie, naszywka, brak zgodnej broni,
 limit slotów, pełny ekwipunek). Kupno idzie przez `MetaManager.buyUnlock`; bronie mają wpisy
-`weapon:<id>` w `unlocks.json` (bez zmiany zapisu, stare odblokowania zostają). Dodanie broni
-do zestawu wymaga wolnego slotu (`slot:weapon2`, `slot:weapon3`).
+`weapon:<id>` w `unlocks.json` (bez zmiany zapisu, stare odblokowania zostają). Broń trafia do
+slotu 2 (główna) albo 3 (podręczna, z perkiem także druga główna) i wypiera jego
+zawartość razem z jej dodatkami ([weapons.md](weapons.md#sloty-123-i-kategorie-broni)).
 
 Nowy slot `grip` (podwieszenie pod lufą) obok `muzzle`, `cell`, `optic`; limit
 `moduleSlotsPerWeapon` bez zmian. Nowe pola broni (łatane przez moduły): `recoilScale`

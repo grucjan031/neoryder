@@ -1,6 +1,7 @@
 {
   "id": "emp",
   "name": "Granat EMP",
+  "category": "launcher",
   "fireMode": "lob",
   "automatic": false,
   "damage": 2,

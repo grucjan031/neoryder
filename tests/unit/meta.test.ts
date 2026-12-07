@@ -224,10 +224,10 @@ describe('MetaManager zakupy i ekwipunek', () => {
     }
     meta.setLoadout({
       ...base,
-      weapons: ['blaster', 'pistol'],
+      weapons: ['blaster', 'rifle'],
       modules: {
         blaster: ['ricochet', 'incendiary', 'collimator'],
-        pistol: ['ricochet'],
+        rifle: ['ricochet'],
       },
     });
     const resolved = meta.loadout();
@@ -375,17 +375,53 @@ describe('MetaManager zakupy i ekwipunek', () => {
     expect(() =>
       meta.setLoadout({ ...base, weapons: ['blaster', 'pistol'] }),
     ).toThrow();
-    expect(meta.weaponSlots).toBe(1);
     meta.debugUnlockAll();
-    expect(meta.weaponSlots).toBe(3);
+    expect(meta.dualPrimary).toBe(false);
     expect(meta.powerSlots).toBe(2);
     expect(() =>
       meta.setLoadout({ ...base, weapons: ['blaster', 'blaster'] }),
     ).toThrow();
-    meta.setLoadout({ ...base, weapons: ['blaster', 'pistol'] });
+    // Sloty: 2 — broń główna, 3 — podręczna; druga główna tylko z perkiem.
+    expect(() =>
+      meta.setLoadout({ ...base, weapons: ['blaster', 'pistol'] }),
+    ).toThrow('Slot podręczny');
+    expect(() =>
+      meta.setLoadout({ ...base, weapons: ['rifle', 'sniper'] }),
+    ).toThrow('Podwójny arsenał');
+    expect(() =>
+      meta.setLoadout({ ...base, weapons: ['rifle', 'sniper', 'pistol'] }),
+    ).toThrow();
+    meta.setLoadout({ ...base, weapons: ['blaster', 'rifle'] });
+    expect(meta.state.loadout.weapons).toEqual(['rifle', 'blaster']);
     expect(got).toHaveLength(1);
     expect(loadoutSchema.safeParse(meta.loadout()).success).toBe(true);
     expect(meta.loadout().id).toBe('custom');
+  });
+  it('perk Podwójny arsenał: druga broń główna w slocie 3, reset talentów ją zdejmuje', () => {
+    const meta = make();
+    meta.debugUnlockAll();
+    const base = meta.state.loadout;
+    meta.setLoadout({
+      ...base,
+      weapons: ['pistol', 'rifle'],
+      modules: { rifle: [], pistol: [] },
+    });
+    meta.debugGrantTalent('gunnerDualPrimary');
+    expect(meta.dualPrimary).toBe(true);
+    meta.setLoadout({ ...base, weapons: ['sniper', 'rifle'], modules: {} });
+    expect(meta.state.loadout.weapons).toEqual(['sniper', 'rifle']);
+    meta.resetTalents();
+    expect(meta.dualPrimary).toBe(false);
+    expect(meta.state.loadout.weapons).toEqual(['sniper']);
+  });
+  it('stary zapis z trzema broniami: zostaje broń główna i podręczna', () => {
+    const state = createStarterMetaState();
+    state.unlocks.push('weapon:rifle', 'weapon:sniper', 'slot:weapon2');
+    state.loadout.weapons = ['blaster', 'rifle', 'sniper'];
+    state.loadout.modules = { sniper: ['collimator'] };
+    const meta = MetaManager.restore(state);
+    expect(meta.state.loadout.weapons).toEqual(['rifle', 'blaster']);
+    expect(meta.state.loadout.modules).toEqual({});
   });
   it('selectThreat w zakresie 0..max', () => {
     const bus = new EventBus();

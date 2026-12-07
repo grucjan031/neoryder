@@ -22,6 +22,11 @@
       "description": "Unlock Gunner style. All guns generate 15% less heat."
     },
     {
+      "id": "gunnerDualPrimary",
+      "name": "Double Arsenal",
+      "description": "The sidearm slot can hold a second primary weapon instead, e.g. a rifle and a sniper rifle at once."
+    },
+    {
       "id": "gunnerScatterChoke",
       "name": "Scattergun: Tight Choke",
       "description": "Fire two extra pellets and reduce spread by 2°."

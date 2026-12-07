@@ -1,6 +1,7 @@
 {
   "id": "beam",
   "name": "Laser ciągły",
+  "category": "energy",
   "fireMode": "beam",
   "automatic": true,
   "dps": 40,
