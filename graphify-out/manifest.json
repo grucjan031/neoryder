@@ -366,9 +366,9 @@
     "semantic_hash": ""
   },
   "src/core/tuning.ts": {
-    "mtime": 1796670060.3030815,
-    "seen": 1796671131.5546055,
-    "ast_hash": "42868b4f33437e7784f145617d8b6ee7",
+    "mtime": 1796671527.1558049,
+    "seen": 1796673294.266319,
+    "ast_hash": "5a27bd72e30c9b853fb08b99c79565d9",
     "semantic_hash": ""
   },
   "src/data/audio/sfx.json": {
@@ -1164,9 +1164,9 @@
     "semantic_hash": ""
   },
   "src/data/sectors/kurogane.json": {
-    "mtime": 1796504999.9915752,
-    "seen": 1796505097.419222,
-    "ast_hash": "cb7ac9bbf16e3681d01c33bd81c0251a",
+    "mtime": 1796671594.3288076,
+    "seen": 1796673294.267378,
+    "ast_hash": "8dafbcccc824ce511f5dcea92b2ad8de",
     "semantic_hash": ""
   },
   "src/data/statuses/burning.json": {
@@ -1446,9 +1446,9 @@
     "semantic_hash": ""
   },
   "src/data/waves/arena.json": {
-    "mtime": 1795812936.5803916,
-    "seen": 1795990375.4691553,
-    "ast_hash": "eaaffa13fe548d8fb7a5d6767ae3e0f6",
+    "mtime": 1796671995.220968,
+    "seen": 1796673294.2675147,
+    "ast_hash": "1279f53d974c6766b20e745b244cc71a",
     "semantic_hash": ""
   },
   "src/data/waves/m01Approach.json": {
@@ -1590,9 +1590,9 @@
     "semantic_hash": ""
   },
   "src/enemies/assaulter.ts": {
-    "mtime": 1796061906.7243774,
-    "seen": 1796061937.2678518,
-    "ast_hash": "d525a327e5815c7dd4439fa50261106e",
+    "mtime": 1796671593.1924098,
+    "seen": 1796673294.2677782,
+    "ast_hash": "9036e93cc97481dc875a06d780d6e06b",
     "semantic_hash": ""
   },
   "src/enemies/boss.ts": {
@@ -1638,15 +1638,15 @@
     "semantic_hash": ""
   },
   "src/enemies/enemySchema.ts": {
-    "mtime": 1796515593.896554,
-    "seen": 1796515734.8328278,
-    "ast_hash": "94d0cf2aa2fd13141395f1b9fc3fee72",
+    "mtime": 1796671593.1924098,
+    "seen": 1796673294.2678003,
+    "ast_hash": "8489654850ecc7c765e171d1551dbdbf",
     "semantic_hash": ""
   },
   "src/enemies/enemyView.ts": {
-    "mtime": 1796412256.154288,
-    "seen": 1796413268.503301,
-    "ast_hash": "fb3def63a2a9b72c98ffa90c50c3ec89",
+    "mtime": 1796671988.4436772,
+    "seen": 1796673294.2678015,
+    "ast_hash": "b0f15e69dda256a970e637dbd588b008",
     "semantic_hash": ""
   },
   "src/enemies/gunner.ts": {
@@ -1662,15 +1662,15 @@
     "semantic_hash": ""
   },
   "src/enemies/heldShield.ts": {
-    "mtime": 1795611443.49809,
-    "seen": 1795990375.4692905,
+    "mtime": 1796672018.8679378,
+    "seen": 1796673294.2678068,
     "ast_hash": "3d8e954806e659567c76358b5f8150f1",
     "semantic_hash": ""
   },
   "src/enemies/manager.ts": {
-    "mtime": 1795611443.49809,
-    "seen": 1795990375.4692943,
-    "ast_hash": "50db2a537d1630dc3c6a65c049a63a59",
+    "mtime": 1796671593.1934073,
+    "seen": 1796673294.2678115,
+    "ast_hash": "0851ead812922f8d6a3cda48c7d5ca56",
     "semantic_hash": ""
   },
   "src/enemies/registry.ts": {
@@ -2346,9 +2346,9 @@
     "semantic_hash": ""
   },
   "src/scenes/roomScene.ts": {
-    "mtime": 1796669946.8255718,
-    "seen": 1796671131.5569448,
-    "ast_hash": "d475b0a3dfd95e067c646d55eff69e66",
+    "mtime": 1796671396.6665785,
+    "seen": 1796673294.268084,
+    "ast_hash": "9021f7fd395e4b86ede734fc4cce4dbc",
     "semantic_hash": ""
   },
   "src/scenes/roomTest.ts": {
@@ -4572,9 +4572,9 @@
     "semantic_hash": ""
   },
   "docs/balance.md": {
-    "mtime": 1796294039.1636832,
-    "seen": 1796294140.200896,
-    "ast_hash": "5ef8e453a7a3b2f0c9bb02174bdff88f",
+    "mtime": 1796672004.7930696,
+    "seen": 1796673294.269877,
+    "ast_hash": "ea2b221c5bb95ea375ce6e687fb3686a",
     "semantic_hash": ""
   },
   "docs/fabula/misje.md": {
@@ -4938,9 +4938,9 @@
     "semantic_hash": ""
   },
   "docs/systems/enemies.md": {
-    "mtime": 1796670641.9541562,
-    "seen": 1796671131.55959,
-    "ast_hash": "816d8a6a6fa23402f1fb7186408180b9",
+    "mtime": 1796671637.48616,
+    "seen": 1796673294.2700188,
+    "ast_hash": "c7a9654ee13d4182a8a17a8c93108dc8",
     "semantic_hash": ""
   },
   "docs/systems/hands.md": {
@@ -8094,9 +8094,9 @@
     "semantic_hash": ""
   },
   "src/data/ui/defeat.pl.json": {
-    "mtime": 1795812936.5793922,
-    "seen": 1795990375.469134,
-    "ast_hash": "89381ba370bcfa6849e878d6ba8201ce",
+    "mtime": 1796671593.1944077,
+    "seen": 1796673294.2674706,
+    "ast_hash": "7e7e88df41a93937ce915701006e93b6",
     "semantic_hash": ""
   },
   "src/data/ui/descriptions.pl.json": {
@@ -12762,9 +12762,9 @@
     "semantic_hash": ""
   },
   "src/data/sectors/bulwar.json": {
-    "mtime": 1796504999.9905763,
-    "seen": 1796505097.4192207,
-    "ast_hash": "6e482cd82aa56371ebed8519349cda17",
+    "mtime": 1796671594.3202932,
+    "seen": 1796673294.2673764,
+    "ast_hash": "7e46c98acf2e892880307419c23723f8",
     "semantic_hash": ""
   },
   "src/data/weather/bulwarNightMarket.json": {
@@ -26742,9 +26742,9 @@
     "semantic_hash": ""
   },
   "src/data/i18n/en/ui/defeat.pl.json": {
-    "mtime": 1796294039.2786949,
-    "seen": 1796294140.1988158,
-    "ast_hash": "7b748e6f86c2b13aed6f7a4731d8b7f5",
+    "mtime": 1796671593.1944077,
+    "seen": 1796673294.266887,
+    "ast_hash": "fe92694667549d171bfa61387428e445",
     "semantic_hash": ""
   },
   "src/data/i18n/en/ui/descriptions.pl.json": {
@@ -28674,9 +28674,9 @@
     "semantic_hash": ""
   },
   "src/enemies/rigidMerge.ts": {
-    "mtime": 1796412256.1051283,
-    "seen": 1796413268.5033154,
-    "ast_hash": "cfbe403de0d77391eaf37f24faaad20e",
+    "mtime": 1796672018.8699377,
+    "seen": 1796673294.2678192,
+    "ast_hash": "a1cf563174fd5272502e0bff7a897c26",
     "semantic_hash": ""
   },
   "tests/unit/rigidMerge.test.ts": {
@@ -37791,6 +37791,24 @@
     "mtime": 1796669971.9835937,
     "seen": 1796671131.5577226,
     "ast_hash": "70f1b1e98de6cc67e378d28b808e4b8a",
+    "semantic_hash": ""
+  },
+  "src/data/enemies/hunter.json": {
+    "mtime": 1796671593.1914074,
+    "seen": 1796673294.2664113,
+    "ast_hash": "d79d8e3f507ee502d44708156750f097",
+    "semantic_hash": ""
+  },
+  "src/enemies/hunt.ts": {
+    "mtime": 1796671432.6965845,
+    "seen": 1796673294.2678077,
+    "ast_hash": "3011187921432b1539e3162c412d78ac",
+    "semantic_hash": ""
+  },
+  "tests/unit/hunt.test.ts": {
+    "mtime": 1796671437.8722787,
+    "seen": 1796673294.268751,
+    "ast_hash": "f2ec9be6460ce0faee47ddf5cc950159",
     "semantic_hash": ""
   },
   "package-lock.json": {
