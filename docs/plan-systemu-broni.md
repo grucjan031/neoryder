@@ -31,8 +31,10 @@ nagrody po runie z wyborem 1 z 3 i legendarne bronie składane z fragmentów w K
   legendarnej broni podzielony na fragmenty (siatka 4×4 = 16). Na starcie widać tylko kontury fragmentów (bez
   spojlera obrazu); zdobyte wcześniej fragmenty są kolorowe, nowy fragment wlatuje i wpasowuje się w swoje miejsce
   z efektem. Komplet = odblokowanie legendarnej broni. Klaser dostępny też z kryjówki (podgląd postępu).
-  Na start 3 legendy (karabin, pistolet, gadżet) — nazwy i charakter do decyzji właścicieli; splash arty generuje
-  Codex (generator obrazów) wg kierunku architekta, w palecie Neon Noir.
+  Na start 3 legendy (decyzja 2026-12-08): **karabin**, **broń biała**, **broń przenośna (gadżet)**. Robocze:
+  Halny (karabin, co 5. strzał przebija), Cisza (ostrze plazmowe), Burza (paralizator, łańcuch do 8 celów) — nazwy
+  i efekty do potwierdzenia przez właścicieli. Splash arty generuje Codex (generator obrazów) wg kierunku architekta,
+  w palecie Neon Noir.
 
 ## Etapy i wykonawcy
 
