@@ -21,8 +21,8 @@
   "emp_pistol": {
     "model": "emp_pistol",
     "ironSight": {
-      "rear": [0, 0.11, 0.039],
-      "front": [0, 0.11, -0.215],
+      "rear": [0, 0.097, 0.039],
+      "front": [0, 0.097, -0.215],
       "eyeReliefM": 0.39
     },
     "previewPitch": 0,

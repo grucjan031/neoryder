@@ -25,22 +25,22 @@ const SURFACES: Record<
   { color: string; emissive: string; rim: string; rimStrength: number }
 > = {
   armor: {
-    color: '#272e3a',
-    emissive: '#0c1119',
-    rim: '#9ab8dd',
-    rimStrength: 0.4,
+    color: '#2e3644',
+    emissive: '#0d131b',
+    rim: '#a9c4e6',
+    rimStrength: 0.5,
   },
   trim: {
-    color: '#6f7a8e',
-    emissive: '#141a24',
-    rim: '#c8dcf5',
-    rimStrength: 0.32,
+    color: '#a3adbd',
+    emissive: '#1a212c',
+    rim: '#dbe8fa',
+    rimStrength: 0.3,
   },
   grip: {
-    color: '#181c24',
-    emissive: '#06080c',
-    rim: '#6f86a8',
-    rimStrength: 0.22,
+    color: '#4a4846',
+    emissive: '#100f0f',
+    rim: '#aeaaa4',
+    rimStrength: 0.12,
   },
   glove: {
     color: '#3a404b',

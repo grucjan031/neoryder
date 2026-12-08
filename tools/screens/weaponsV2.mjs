@@ -1,7 +1,7 @@
 import { chromium } from '@playwright/test';
 import { mkdir, readFile } from 'node:fs/promises';
 
-const output = 'artifacts/weapons-v2';
+const output = process.argv[2] ?? 'artifacts/weapons-v2';
 const ids = [
   'rifle',
   'ak94',

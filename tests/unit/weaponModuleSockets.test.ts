@@ -32,18 +32,6 @@ const SOCKET_TOLERANCE = 0.002;
 /** Strefa montażu: o tyle (m) kryjemy obrys dodatku przy sprawdzaniu przecięcia z korpusem. */
 const MOUNT_ZONE = 0.0015;
 
-/**
- * Znane odstępstwa gniazd w GLB (poprawia architekt w modelach Z2): para → sprawdzenie, które pomijamy.
- * - M260 / luneta: pod przednią stopą szyna jest o ok. 5 mm wyżej niż `socket_optic`.
- * - AUG-A9 / chwyty: `socket_under` leży ~20 mm od własnego chwytu pionowego modelu, obrys wchodzi w korpus.
- */
-const KNOWN_DEFECTS = new Map<string, 'rail' | 'body'>([
-  ['rifle_m260/scope', 'rail'],
-  ['rifle_auga9/foregrip', 'body'],
-  ['rifle_auga9/stabilizer', 'body'],
-  ['rifle_auga9/laser', 'body'],
-]);
-
 const load = async (model: string) =>
   (
     await new GLTFLoader().parseAsync(
@@ -129,15 +117,13 @@ describe('dodatki na gniazdach GLB (socket_optic / socket_under / muzzle)', () =
         expect(Math.abs(center.z - socket.z), 'Z').toBeLessThanOrEqual(
           SOCKET_TOLERANCE,
         );
-        const defect = KNOWN_DEFECTS.get(`${model}/${id}`);
-        if (defect !== 'rail')
-          expect(Math.abs(seat.rail - socket.y), 'Y').toBeLessThanOrEqual(
-            SOCKET_TOLERANCE,
-          );
+        expect(Math.abs(seat.rail - socket.y), 'Y').toBeLessThanOrEqual(
+          SOCKET_TOLERANCE,
+        );
         // Przejściówka do linii celowania jest ograniczona i tylko u optyki.
         expect(seat.riser).toBeLessThanOrEqual(slot === 'optic' ? 0.035 : 0);
         // Obrys dodatku (bez stóp i podkładek) nie wchodzi w korpus poza strefą montażu.
-        const body = defect === 'body' ? [] : triangles(scene, visual);
+        const body = triangles(scene, visual);
         for (const box of casing) {
           const inner = box.clone().expandByScalar(-MOUNT_ZONE);
           if (inner.isEmpty()) continue;

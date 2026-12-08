@@ -1432,6 +1432,8 @@ export const tuning = {
       noseDepthM: 0.004,
       /** Najmniejszy stosunek boków przekroju wylotu (bez płaskich wylotów). */
       minAspect: 0.6,
+      /** Broń krótka: największa średnica obudowy wylotu jako ułamek wysokości zamku. */
+      shortSlideRatio: 0.8,
       rearToleranceM: 0.002,
       collarDepth: 0.3,
       maxSleeveDepth: 0.55,

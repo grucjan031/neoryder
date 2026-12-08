@@ -971,13 +971,22 @@ export function attachModuleVisuals(
           shape === 'brake' || shape === 'rail' ? shape : 'compensator'
         ];
       const caliber = Math.min(width, height);
+      // Broń krótka: średnica obudowy nie przekracza ułamka wysokości zamku (≈ 2× odległość osi od góry ramy).
+      const bodyCap = nose
+        ? 2 * (frameBox.max.y - socket.y) * layout.muzzle.shortSlideRatio
+        : Infinity;
       const depth = Math.min(
         Math.max(caliber * profile.length, length * layout.muzzle.minLength),
         length * layout.muzzle.maxLength,
       );
       // Szeroki wylot może sięgać poza obrys broni na boki. Nad nim biegnie linia ADS.
       const availableHeight = Math.max(height, 2 * (modelBox.max.y - socket.y));
-      const muzzleHeight = Math.min(height * profile.height, availableHeight);
+      const muzzleHeight = Math.min(
+        height * profile.height,
+        availableHeight,
+        bodyCap,
+      );
+      const bodyWidth = Math.min(width * profile.width, bodyCap);
       let rear = front;
       const trim = gunRoot.getObjectByName('trim');
       if (trim) {
@@ -998,7 +1007,7 @@ export function attachModuleVisuals(
       }
       // Korpus nasuwa się na szyjkę do pierścienia GLB. Błysk pozostaje na wylocie.
       fit(
-        width * profile.width,
+        bodyWidth,
         muzzleHeight,
         (shape === 'suppressor' ? 2.2 : shape === 'choke' ? 0.8 : 1) * depth +
           Math.max(0, rear - front),
@@ -1024,7 +1033,8 @@ export function attachModuleVisuals(
         if (rimVertices.getZ(i) >= 0) continue;
         rimVertices.setXY(
           i,
-          (rimVertices.getX(i) * profile.width) / layout.muzzle.collarWidth,
+          (rimVertices.getX(i) * bodyWidth) /
+            (width * layout.muzzle.collarWidth),
           (rimVertices.getY(i) * muzzleHeight) /
             (height * layout.muzzle.collarWidth),
         );

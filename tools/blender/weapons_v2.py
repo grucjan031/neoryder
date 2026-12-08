@@ -30,6 +30,19 @@ MODELS = (*RIFLES, *PISTOLS)
 SUPPORT = {k: (0, v[-1] / 1000, 0.012) for k, v in RIFLES.items()}
 SUPPORT.update(stunner=(0, -0.02, -0.105), emp_pistol=(0, -0.02, -0.105))
 BULLPUPS = {"rifle_auga9", "rifle_famasf3", "rifle_qbz195"}
+# Promien plaszcza emitera przed lozem (srednica 22-30 mm), zebra chlodzenia siegaja o 2 mm wyzej.
+BARREL_R = {
+    "rifle": 13,
+    "rifle_ak94": 12.5,
+    "rifle_ar19": 11.5,
+    "rifle_scarx": 14,
+    "rifle_auga9": 12.5,
+    "rifle_famasf3": 12.5,
+    "rifle_svd30": 11,
+    "rifle_m260": 15,
+    "rifle_qbz195": 12.5,
+    "rifle_acrx": 13.5,
+}
 
 
 class Shell:
@@ -186,9 +199,11 @@ class Shell:
                     x,
                 )
 
-    def sights(self, rear, front, base):
+    def sights(self, rear, front, base, flush=False):
+        # flush: podstawy przyrzadow licuja z powierzchnia szyny (nie blokuja stop optyki).
+        foot = base - 5 if flush else base
         for y in (rear, front):
-            self.panel("trim", y - 6, y + 6, base, base + 5, 12, 0.8)
+            self.panel("trim", y - 6, y + 6, foot, foot + 5, 12, 0.8)
         for side in (-1, 1):
             self.panel(
                 "trim", rear - 4, rear + 4, base + 3, base + 17, 3.5, 0.7, side * 8
@@ -283,6 +298,48 @@ class Shell:
                 key, parent=root, location=tuple(t * 0.001 for t in p), size=0.009
             )
         return root
+
+
+def tube_stock(s, back):
+    """Kolba rurowa AR-19: teleskopowa tuleja i waska stopka zamiast bloku z policzkiem."""
+    s.spin(
+        "grip",
+        [(back + 12, 20), (back + 16, 22), (back + 86, 22), (back + 90, 19.5), (-82, 19.5)],
+        z=60,
+        n=16,
+    )
+    s.spin("trim", [(back + 88, 20.5), (back + 91, 20.5)], z=60, n=16)
+    s.profile(
+        "grip",
+        [(back, 24), (back + 6, 18), (back + 16, 22), (back + 16, 94), (back + 6, 98), (back, 90)],
+        19,
+        3,
+    )
+    s.profile(
+        "grip",
+        [(back + 14, 22), (back + 70, 40), (back + 70, 46), (back + 14, 36)],
+        6,
+        1.5,
+    )
+
+
+def ar_handguard(s, nose, fore):
+    """Okragle loze AR-19 z zebrowaniem; dolna szyna zostaje pod gniazdem dodatkow."""
+    rings = [(nose - 2, 21)]
+    y = nose + 6
+    while y < fore - 12:
+        rings += [(y, 21), (y + 2, 23.5), (y + 12, 23.5), (y + 14, 21)]
+        y += 20
+    rings += [(fore - 6, 21), (fore + 4, 22)]
+    s.spin("frame", rings, z=55, n=20)
+    s.panel("frame", nose, fore, 22, 36, 6, 1.5)
+    # Podstawa przedniego przyrzadu na lufie.
+    s.profile(
+        "trim",
+        [(fore + 2, 40), (fore + 26, 40), (fore + 26, 94), (fore + 18, 112), (fore + 8, 112), (fore + 2, 94)],
+        4,
+        1,
+    )
 
 
 def rifle(s, k):
@@ -416,6 +473,8 @@ def rifle(s, k):
             4,
         )
         s.wire("grip", [(0, -47, -94), (0, 15, -74), (0, 65, -40), (0, 74, 18)], 7)
+    elif k == "rifle_ar19":
+        tube_stock(s, back)
     else:
         s.spin("trim", [(back + 15, 15), (-85, 15)], z=64)
         skeleton = k in ("rifle_ak94", "rifle_svd30")
@@ -449,19 +508,37 @@ def rifle(s, k):
         )
         if k in ("rifle_scarx", "rifle_acrx", "rifle_svd30"):
             s.panel("grip", back + 19, cut - 6, 75, 92, 21, 3, 7)
+    bore = BARREL_R[k]
     s.spin(
-        "trim", [(nose - 3, 18), (fore - 12, 16), (fore + 12, 13), (end - 28, 10)], n=24
+        "trim",
+        [(nose - 3, 18), (fore - 12, 16), (fore + 12, bore), (end - 30, bore)],
+        n=24,
     )
-    s.slots(nose + 4, fore, w, 4 if bull else 6)
+    # Plaszcz emitera z zebrami chlodzenia i swiecacym pierscieniem u nasady.
+    fins = max(3, int((end - 72 - (fore + 30)) / 15))
+    s.radiator(fore + 30, end - 72, bore + 2, fins)
+    s.spin("trim", [(fore + 12, bore + 2.5), (fore + 24, bore + 2.5)], n=20)
+    s.spin("vents", [(fore + 25, bore + 2.2), (fore + 27, bore + 2.2)], n=20)
+    if k == "rifle_ar19":
+        ar_handguard(s, nose, fore)
+    else:
+        s.slots(nose + 4, fore, w, 4 if bull else 8 if k == "rifle" else 6)
     s.panel("frame", nose, fore + 8, 78, top, w - 3, 2)
     s.panel("grip", nose, fore, 18, 26, w - 3, 2)
     cell_y = -154 if bull else 93
     s.battery(
         cell_y,
-        42 if k == "rifle_m260" else 29,
-        77 if k == "rifle_svd30" else 105,
-        65 if k == "rifle_ak94" else -22 if bull else 7,
+        {"rifle_m260": 42, "rifle_ar19": 22}.get(k, 29),
+        {"rifle_svd30": 77, "rifle_ar19": 92, "rifle": 112}.get(k, 105),
+        {"rifle_ak94": 65, "rifle_ar19": 30, "rifle": 0}.get(k, -22 if bull else 7),
     )
+    if k == "rifle":
+        # Rozszerzone gniazdo magazynka (wzor HK) i prowadnice regulowanej kolby.
+        s.panel("frame", cell_y - 38, cell_y + 38, -7, 14, 33, 3)
+        s.panel("trim", cell_y - 38, cell_y + 38, -8, -5, 33.5, 1)
+        for side in (-1, 1):
+            for i in range(5):
+                s.panel("trim", back + 40 + i * 24, back + 43 + i * 24, 50, 78, 1, 0.5, side * 24.5)
     if k == "rifle_m260":
         s.panel("frame", 35, 150, -111, -8, 39, 5, -12, 12)
         s.panel("cell", 63, 123, -68, -53, 2, 1, -51)
@@ -509,7 +586,7 @@ def rifle(s, k):
             )
     if k == "rifle_auga9":
         s.profile(
-            "grip", [(155, 26), (183, 26), (206, -58), (199, -68), (178, -65)], 14, 3
+            "grip", [(125, 26), (153, 26), (176, -58), (169, -68), (148, -65)], 14, 3
         )
     if k == "rifle":
         s.panel("trim", -80, -67, 79, 92, 36, 2)
@@ -539,7 +616,7 @@ def rifle(s, k):
             2.4,
         )
     # Stopka z panelami antyposlizgowymi, wpuszczona w tylny profil kolby.
-    for i in range(6):
+    for i in range(0 if k == "rifle_ar19" else 6):
         z = (4 if bull else -17) + i * 12
         s.panel("grip", back, back + 3, z, z + 6, w - 5, 0.7)
     s.wire(
@@ -600,14 +677,14 @@ def rifle(s, k):
     )
     s.spin("vents", [(end - 1.3, 10), (end - 1.1, 10)], n=24)
     sy, fy = start + 10, stop - 10
-    s.sights(sy, fy, rail_top + 5)
+    s.sights(sy, fy, rail_top + 5, flush=k == "rifle_m260")
     return s.finish(
         k,
         end,
         55,
         (0, (sy + fy) / 2, rail_top + 5),
-        (0, fore - 15, 18),
-        (w, fore - 30, 68),
+        (0, fore - (3 if k == "rifle_auga9" else 15), 18),
+        (23, fore - 30, 55) if k == "rifle_ar19" else (w, fore - 30, 68),
     )
 
 
@@ -721,6 +798,9 @@ def sidearm(s, k):
             ],
             n=36,
         )
+        # Talerz owalny: nizszy od przyrzadow, wiec optyka nie potrzebuje wysokiej przejsciowki.
+        for v in s.parts["trim"][-1].verts:
+            v.co.z = 0.055 + (v.co.z - 0.055) * 0.74
         for x in (-1, 1):
             s.wire(
                 "trim",
@@ -739,10 +819,10 @@ def sidearm(s, k):
         s.spin(
             "trim",
             [
-                (nose - 5, 12),
-                (nose + 1, 17),
-                (end - 3, 17),
-                (end, 14),
+                (nose - 5, 11),
+                (nose + 1, 15),
+                (end - 3, 15),
+                (end, 12.5),
                 (end, 9),
                 (end - 0.9, 8),
             ],
@@ -772,7 +852,7 @@ def sidearm(s, k):
     sy, fy = back + 12, nose - 9
     sight_base = top
     if k == "emp_pistol":
-        sight_base += 19
+        sight_base += 6
         for y in (sy, fy):
             s.panel("trim", y - 5, y + 5, top - 1, sight_base + 1, 9, 1)
     s.sights(sy, fy, sight_base)
