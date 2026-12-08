@@ -249,7 +249,6 @@ go ponownie w oknie. Komenda `overheat` pozwala powtórzyć próbę bez serii st
 
 Pociski obu drużyn, rykoszety, laser i przeskoki Łukomiotu korzystają z maski `World | BulletBlocker`. Obrys dekoracji powstaje ze środka i rozmiaru lokalnej bryły modelu GLB, skali instancji i obrotu wokół osi Y. Statyczne obrysy mapy dzielą jedno ciało Rapiera. Minimalna grubość wynosi 3 cm. Pole `blocksBullets` pozwala zmienić zachowanie instancji. Zwykłe sensory świata przepuszczają strzały. Zarejestrowane hurtboxy celów misji przyjmują trafienia.
 
-
 Konstruktor przyjmuje `(world, entities, hurtboxes, damage, bus, tuning)`.
 System jest wspólny dla gracza, AI i parowania. `spawn(spec)` zwraca nowy
 `EntityId`, rejestruje encję `kind: 'projectile'` z drużyną ze specyfikacji
