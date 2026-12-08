@@ -35,37 +35,20 @@
   "headshotMultiplier": 2,
   "moveSpreadScale": 1.6,
   "recoilScale": 1,
-  "tags": [
-    "#gun",
-    "#laser"
-  ],
+  "tags": ["#gun", "#laser"],
   "model": "rifle",
+  "previewPitch": 0.24,
   "ironSight": {
-    "rear": [
-      0,
-      0.131,
-      -0.026
-    ],
-    "front": [
-      0,
-      0.1305,
-      -0.207
-    ]
+    "rear": [0, 0.119, 0.058],
+    "front": [0, 0.119, -0.415],
+    "eyeReliefM": 0.29
   },
   "grip": {
-    "offset": [
-      0.0003,
-      -0.014,
-      0.032
-    ],
+    "offset": [0.0003, -0.014, 0.032],
     "pose": "gripRifle",
     "firePose": "gripRifleFire",
     "support": {
-      "offset": [
-        0.0165,
-        0.0024,
-        0.0001
-      ],
+      "offset": [0.0165, 0.0024, 0.0001],
       "pose": "supportRifle"
     }
   }

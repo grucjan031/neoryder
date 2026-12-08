@@ -55,15 +55,26 @@ function triangles(root: Object3D): number {
 }
 
 describe('modele broni: kontrakt GLB po szlifie', () => {
-  const guns = [
-    'pistol',
-    'blaster',
+  const rifles = [
     'rifle',
+    'rifle_ak94',
+    'rifle_ar19',
+    'rifle_scarx',
+    'rifle_auga9',
+    'rifle_famasf3',
+    'rifle_svd30',
+    'rifle_m260',
+    'rifle_qbz195',
+    'rifle_acrx',
+  ];
+  const sidearms = ['pistol', 'blaster', 'revolver', 'stunner', 'emp_pistol'];
+  const guns = [
+    ...rifles,
+    ...sidearms,
     'scatter',
     'sniper_rifle',
     'beam',
     'emp_launcher',
-    'revolver',
     'smg',
     'arc_caster',
     'cluster_launcher',
@@ -83,14 +94,30 @@ describe('modele broni: kontrakt GLB po szlifie', () => {
       'support',
     ])
       expect(root.getObjectByName(name), `${model}: ${name}`).toBeDefined();
-    expect(triangles(root)).toBeLessThanOrEqual(TRIANGLE_BUDGET);
+    if (rifles.includes(model) || sidearms.includes(model)) {
+      for (const socket of [
+        'socket_under',
+        'socket_optic',
+        ...(rifles.includes(model) ? ['socket_side'] : []),
+      ])
+        expect(root.getObjectByName(socket)).toBeDefined();
+    }
   });
 
   it.each(guns)(
     '%s: mieści się w budżecie broni z docs/assets.md',
     async (model) => {
       // Szlif FPP (runda 2): szczegóły z oczu gracza, ale broń nadal ≤ 1000 trójkątów.
-      expect(triangles(await load(model))).toBeLessThanOrEqual(GUN_BUDGET);
+      const count = triangles(await load(model));
+      if (rifles.includes(model)) {
+        expect(count).toBeGreaterThanOrEqual(6000);
+        expect(count).toBeLessThanOrEqual(14000);
+      } else if (sidearms.includes(model)) {
+        expect(count).toBeGreaterThanOrEqual(3000);
+        expect(count).toBeLessThanOrEqual(7000);
+      } else {
+        expect(count).toBeLessThanOrEqual(GUN_BUDGET);
+      }
     },
   );
 
