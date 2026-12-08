@@ -377,6 +377,8 @@ export function simulate(
         kind === 'aim' ||
         kind === 'slam' ||
         kind === 'summon' ||
+        kind === 'swarm' ||
+        kind === 'malfunction' ||
         kind === 'shield' ||
         kind === 'laser' ||
         kind === 'push' ||
@@ -733,7 +735,7 @@ export function evaluateGate(ttkS: [number, number, number]) {
 export function runBalance(options: SimulationOptions = {}): BalanceResult {
   const definitions = [...enemyDefinitions.values()];
   const enemies = definitions.filter(
-    (definition) => definition.kind !== 'boss',
+    (definition) => definition.kind !== 'boss' && !definition.bossMinion,
   );
   const bosses = definitions.filter((definition) => definition.kind === 'boss');
   const warnings: string[] = [];

@@ -16,6 +16,7 @@ import { loadMetaManager } from './progression/metaSave';
 import { sceneCores } from './progression/coreEquipment';
 import { defaultCommands as commands } from './ui/debugCommands';
 import { createDebugConsole } from './ui/debugConsole';
+import { createBugShot, type BugShotHooks } from './ui/bugShot';
 import { createSceneMenu } from './ui/sceneMenu';
 import { MainMenu } from './ui/mainMenu';
 import { ChallengeHistoryScreen } from './ui/challengeHistory';
@@ -226,6 +227,7 @@ async function main(): Promise<void> {
               value.toString(16),
             ).join('-'))));
   const renderer = new WebGLRenderer({ antialias: !getLiteFx() });
+  let bugShot: BugShotHooks | undefined;
   renderer.setPixelRatio(
     getLiteFx() ? LITE_PIXEL_RATIO : window.devicePixelRatio,
   );
@@ -350,6 +352,7 @@ async function main(): Promise<void> {
         profiler?.begin('pipeline');
         try {
           pipeline.render(three, camera, frameDt);
+          bugShot?.afterRender();
         } finally {
           profiler?.end();
           renderInfo?.endFrame();
@@ -745,6 +748,22 @@ async function main(): Promise<void> {
     );
   }
   const disposeConsole = debug ? createDebugConsole(command) : undefined;
+  if (debug) {
+    const params = new URLSearchParams(location.search);
+    bugShot = createBugShot(
+      renderer.domElement,
+      camera,
+      () => {
+        const room = scene.query?.('room');
+        return (
+          params.get('map') ??
+          params.get('room') ??
+          (typeof room === 'string' ? room : scene.id)
+        );
+      },
+      () => scene.id,
+    );
+  }
   document.body.getBoundingClientRect();
   await warmed;
   if (preparedAudio)
@@ -812,6 +831,7 @@ async function main(): Promise<void> {
     hintOff();
     glyphsOff();
     disposeConsole?.();
+    bugShot?.dispose();
     gui?.destroy();
     stats?.dom.remove();
     renderer.domElement.removeEventListener('click', resume);

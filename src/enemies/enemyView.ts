@@ -52,6 +52,7 @@ import { applyStyle, getMaterial } from '../render/materials';
 import { mergeRigidParts, mergeStaticSiblings } from './rigidMerge';
 import type { Enemy } from './types';
 import { LindView } from '../render/lindView';
+import { ParagonView } from '../render/paragonView';
 import { Boss } from './boss';
 
 type JointAngle =
@@ -267,6 +268,7 @@ export class EnemyView {
   readonly root = new Group();
   private model = new Group();
   private readonly lind?: LindView;
+  private readonly paragon?: ParagonView;
   private disposed = false;
   private joints: KipJoint[];
   private articulated = false;
@@ -340,6 +342,14 @@ export class EnemyView {
     if (enemy.definition.id === 'lind' && enemy instanceof Boss) {
       this.lind = new LindView(enemy);
       this.root.add(this.lind.root);
+    }
+    if (enemy.definition.id === 'paragon' && enemy.definition.body) {
+      this.paragon = new ParagonView(
+        enemy.definition.body.height,
+        enemy.id,
+        bus,
+      );
+      this.root.add(this.paragon.root);
     }
     const body = enemy.definition.body;
     if (!body) throw new Error('Brak geometrii wroga.');
@@ -550,7 +560,8 @@ export class EnemyView {
                 plate.material = getMaterial('enemyGlow');
             }
             markGlowNoOutline(instance);
-          } else if (!this.lind) this.decorateBoss(instance);
+          } else if (this.paragon) this.paragon.apply(instance);
+          else if (!this.lind) this.decorateBoss(instance);
         }
         this.useModelShield();
         this.equipBlade();
@@ -819,6 +830,7 @@ export class EnemyView {
       (b.state !== 'dead' || death !== null || collapsed) &&
       !this.enemy.removed;
     this.lind?.update(this.model);
+    this.paragon?.update(frameDt, b.state);
     if (collapsed) {
       const k = Math.min(1, b.stateTimeS / (b.death?.durationS || 1));
       this.animationPending = false;
@@ -1418,6 +1430,7 @@ export class EnemyView {
 
   dispose(): void {
     this.lind?.dispose();
+    this.paragon?.dispose();
     this.disposed = true;
     this.flinch.dispose();
     this.restoreHeavyMaterials();

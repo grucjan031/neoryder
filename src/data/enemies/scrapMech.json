@@ -1,0 +1,307 @@
+{
+  "id": "scrapMech",
+  "kind": "boss",
+  "model": "enemy_executor",
+  "grabbable": false,
+  "maxHealth": 1300,
+  "moveSpeed": 1.5,
+  "turnRateDegS": 55,
+  "attackRange": 17,
+  "telegraphS": 1.1,
+  "swingActiveS": 0.15,
+  "recoveryS": 0.8,
+  "cooldownS": 1.0,
+  "damage": 28,
+  "knockbackResist": 0.95,
+  "stunOnHeavyS": 0.4,
+  "repathJitter": 0.1,
+  "body": {
+    "locomotionScale": 0.35,
+    "height": 4.4,
+    "halfHeight": 0.75,
+    "radius": 0.95,
+    "centerY": 2.55,
+    "headY": 3.75,
+    "headRadius": 0.5,
+    "headMultiplier": 1.5,
+    "controllerOffset": 0.02,
+    "knockbackDamping": 12,
+    "attackHalfWidth": 1.3,
+    "attackHalfHeight": 1.5
+  },
+  "attackTags": ["#melee", "#heavy"],
+  "boss": {
+    "name": "scrapMech",
+    "view": "scrapMech",
+    "modelScale": 1,
+    "counterOnReflect": true,
+    "alternateMuzzle": true,
+    "muzzle": {
+      "x": 1.35,
+      "y": 3.0,
+      "z": 1.9
+    },
+    "phases": [
+      {
+        "hpThreshold": 1,
+        "patterns": [
+          {
+            "kind": "fan",
+            "telegraphS": 1.15,
+            "recoveryS": 0.6,
+            "cooldownS": 0.6,
+            "damage": 28,
+            "projectileCount": 1,
+            "spreadDeg": 0,
+            "projectileSpeed": 9,
+            "projectileLifetimeS": 4.5,
+            "visualScale": 2.6,
+            "projectileTags": ["#gun", "#heavy"],
+            "explode": {
+              "radiusM": 2.2,
+              "damage": 14
+            }
+          },
+          {
+            "kind": "fan",
+            "telegraphS": 1.35,
+            "recoveryS": 0.6,
+            "cooldownS": 0.6,
+            "damage": 24,
+            "projectileCount": 2,
+            "spreadDeg": 14,
+            "projectileSpeed": 8.5,
+            "projectileLifetimeS": 4.5,
+            "visualScale": 2.6,
+            "projectileTags": ["#gun", "#heavy"],
+            "explode": {
+              "radiusM": 2.2,
+              "damage": 14
+            }
+          },
+          {
+            "kind": "slam",
+            "telegraphS": 1.3,
+            "recoveryS": 0.9,
+            "cooldownS": 0.7,
+            "damage": 30,
+            "radiusM": 4.5
+          },
+          {
+            "kind": "summon",
+            "telegraphS": 1.4,
+            "recoveryS": 0.8,
+            "cooldownS": 1.2,
+            "damage": 0,
+            "enemyId": "scrapBot",
+            "count": 2,
+            "maxMinions": 3,
+            "placement": "spawnPoints",
+            "radiusM": 4
+          },
+          {
+            "kind": "malfunction",
+            "telegraphS": 1.6,
+            "recoveryS": 0.5,
+            "cooldownS": 0.5,
+            "damage": 18,
+            "shotCount": 3,
+            "projectileSpeed": 11,
+            "projectileLifetimeS": 3.5,
+            "visualScale": 2.4,
+            "projectileTags": ["#gun", "#heavy"],
+            "explode": {
+              "radiusM": 2.4,
+              "damage": 16
+            },
+            "stallS": 3.2,
+            "vulnerableMult": 1.4
+          }
+        ]
+      },
+      {
+        "hpThreshold": 0.62,
+        "patterns": [
+          {
+            "kind": "fan",
+            "telegraphS": 1.05,
+            "recoveryS": 0.6,
+            "cooldownS": 0.6,
+            "damage": 24,
+            "projectileCount": 2,
+            "spreadDeg": 16,
+            "projectileSpeed": 9.5,
+            "projectileLifetimeS": 4.5,
+            "visualScale": 2.6,
+            "projectileTags": ["#gun", "#heavy"],
+            "explode": {
+              "radiusM": 2.2,
+              "damage": 14
+            }
+          },
+          {
+            "kind": "fan",
+            "telegraphS": 1.3,
+            "recoveryS": 0.6,
+            "cooldownS": 0.6,
+            "damage": 22,
+            "projectileCount": 3,
+            "spreadDeg": 30,
+            "projectileSpeed": 8.5,
+            "projectileLifetimeS": 4.5,
+            "visualScale": 2.6,
+            "projectileTags": ["#gun", "#heavy"],
+            "explode": {
+              "radiusM": 2.2,
+              "damage": 14
+            }
+          },
+          {
+            "kind": "slam",
+            "telegraphS": 1.15,
+            "recoveryS": 0.9,
+            "cooldownS": 0.7,
+            "damage": 32,
+            "radiusM": 5
+          },
+          {
+            "kind": "summon",
+            "telegraphS": 1.3,
+            "recoveryS": 0.8,
+            "cooldownS": 1.2,
+            "damage": 0,
+            "enemyId": "scrapBot",
+            "count": 2,
+            "maxMinions": 4,
+            "placement": "spawnPoints",
+            "radiusM": 4
+          },
+          {
+            "kind": "swarm",
+            "telegraphS": 1.3,
+            "recoveryS": 0.7,
+            "cooldownS": 1.0,
+            "damage": 0,
+            "enemyId": "kamikazeDrone",
+            "count": 6,
+            "maxMinions": 8,
+            "placement": "around",
+            "radiusM": 1.1,
+            "heightM": 3.4
+          },
+          {
+            "kind": "malfunction",
+            "telegraphS": 1.5,
+            "recoveryS": 0.5,
+            "cooldownS": 0.5,
+            "damage": 18,
+            "shotCount": 4,
+            "projectileSpeed": 11,
+            "projectileLifetimeS": 3.5,
+            "visualScale": 2.4,
+            "projectileTags": ["#gun", "#heavy"],
+            "explode": {
+              "radiusM": 2.4,
+              "damage": 16
+            },
+            "stallS": 2.8,
+            "vulnerableMult": 1.4
+          }
+        ]
+      },
+      {
+        "hpThreshold": 0.3,
+        "staggerAfterPatterns": 4,
+        "staggerS": [1.8, 2.6],
+        "staggerDamageMult": 1.3,
+        "patterns": [
+          {
+            "kind": "fan",
+            "telegraphS": 0.95,
+            "recoveryS": 0.6,
+            "cooldownS": 0.6,
+            "damage": 26,
+            "projectileCount": 2,
+            "spreadDeg": 12,
+            "projectileSpeed": 10.5,
+            "projectileLifetimeS": 4.5,
+            "visualScale": 2.6,
+            "projectileTags": ["#gun", "#heavy"],
+            "explode": {
+              "radiusM": 2.2,
+              "damage": 14
+            }
+          },
+          {
+            "kind": "fan",
+            "telegraphS": 1.2,
+            "recoveryS": 0.6,
+            "cooldownS": 0.6,
+            "damage": 22,
+            "projectileCount": 4,
+            "spreadDeg": 40,
+            "projectileSpeed": 9,
+            "projectileLifetimeS": 4.5,
+            "visualScale": 2.6,
+            "projectileTags": ["#gun", "#heavy"],
+            "explode": {
+              "radiusM": 2.2,
+              "damage": 14
+            }
+          },
+          {
+            "kind": "slam",
+            "telegraphS": 1.05,
+            "recoveryS": 0.9,
+            "cooldownS": 0.7,
+            "damage": 34,
+            "radiusM": 5.5
+          },
+          {
+            "kind": "swarm",
+            "telegraphS": 1.2,
+            "recoveryS": 0.7,
+            "cooldownS": 1.0,
+            "damage": 0,
+            "enemyId": "kamikazeDrone",
+            "count": 8,
+            "maxMinions": 10,
+            "placement": "around",
+            "radiusM": 1.1,
+            "heightM": 3.4
+          },
+          {
+            "kind": "summon",
+            "telegraphS": 1.25,
+            "recoveryS": 0.8,
+            "cooldownS": 1.2,
+            "damage": 0,
+            "enemyId": "scrapBot",
+            "count": 2,
+            "maxMinions": 4,
+            "placement": "spawnPoints",
+            "radiusM": 4
+          },
+          {
+            "kind": "malfunction",
+            "telegraphS": 1.3,
+            "recoveryS": 0.5,
+            "cooldownS": 0.5,
+            "damage": 18,
+            "shotCount": 5,
+            "projectileSpeed": 11,
+            "projectileLifetimeS": 3.5,
+            "visualScale": 2.4,
+            "projectileTags": ["#gun", "#heavy"],
+            "explode": {
+              "radiusM": 2.4,
+              "damage": 16
+            },
+            "stallS": 2.4,
+            "vulnerableMult": 1.35
+          }
+        ]
+      }
+    ]
+  }
+}

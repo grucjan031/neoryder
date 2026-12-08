@@ -829,6 +829,68 @@ Wrogowie o podobnym zachowaniu mają własne, wyraźnie różne sylwetki (rozpoz
 
 Skale z danych zostają (Łowca 0,92, Dyrektor 1,2, Dowódca 1,07, Szef ochrony 1,5), więc wysokość postaci i hitboxy są te same. Bossowie Orbis są rozpoznawani jako strzelcy także po nazwie modelu (`rifleman()` w `enemyAnimation.ts`). Akcenty frakcji: bursztyn (`mat_neon_amber`), biel (`mat_helix_shell`), zieleń (`mat_neon_green`); emisja wrogów zostaje czerwona. Hurtboxy: `npm run bake:hitboxes` (Haker pominięty jak Dron). Kontrola: `?scene=ai-test&debug=1`, `spawn hunter`, `spawn rozstrojony`, `spawn hacker`, `spawn orbisDirector`, `spawn orbisStrikeLead`, `spawn securityChief`; test `tests/unit/enemyModelsV2.test.ts`.
 
+## Wzorzec — strażnik symulacji (boss1)
+
+Boss runu na mapie `boss1` („Wnętrze symulacji”). Test: `?scene=room-test&room=boss1&debug=1`.
+Dane: `src/data/enemies/paragon.json` — 1100 HP, rig Egzekutora w skali 1,5,
+`counterOnReflect` jak u Dyrektora Orbis. Wygląd (`src/render/paragonView.ts`, strojenie
+`render.paragon`): ciemne szkło z czerwoną krawędzią Fresnela, siatką konstrukcyjną i pasem
+skanu, aureola i 14 orbitujących odłamków. Przy zapowiedzi odłamki przyspieszają i zbliżają
+się do ciała. Trafienie wywołuje glitch, czyli wycięte poziome plastry ciała.
+
+| Faza | Początkowe HP | Co zapowiada Wzorzec                                          | Odpowiedź gracza                                |
+| ---- | ------------- | ------------------------------------------------------------- | ----------------------------------------------- |
+| I    | 100%          | Salwa 5 pocisków, uderzenie (5,5 m), niska linia lasera       | Odbij salwę, wyjdź z kręgu, przeskocz linię     |
+| II   | 65%           | Salwa 7, wysoka linia, teleport (gridHack), dwóch Szturmowców | Ślizg pod linią, opuść krąg, czyść przywołanych |
+| III  | 30%           | Salwa 9, uderzenie 6,5 m, dłuższy laser, teleport, tarcza     | Złam tarczę mocą lub odbitym pociskiem          |
+
+Arena reaguje na walkę (`roomScene` → `SimulationVoid`): `boss_phase` zmienia paletę i
+szyk monolitów oraz puszcza falę skanu, `enemy_telegraph` rozjaśnia podłogę pod bossem
+(przy `slam` dochodzi fala w chwili uderzenia), teleport puszcza fale w obu punktach, a
+śmierć bossa wywołuje „derez”, czyli wyciszenie i wybielenie świata.
+
+## Złomiarz — mech bojowy Kurogane Arms MK-II (boss2)
+
+Boss runu na mapie `boss2` („Złomowisko Kurogane Arms”). Test:
+`?scene=room-test&room=boss2&debug=1`, potem `god`, `boss respawn`, `boss pattern <rodzaj>`
+(`fan`, `slam`, `summon`, `swarm`, `malfunction`), `boss phase 2|3`.
+Dane: `src/data/enemies/scrapMech.json` — 1300 HP, 1,5 m/s, obrót 55°/s, ciało 4,4 m
+(kapsuła r = 0,95 m). Własny widok zamiast GLB (`boss.view: "scrapMech"`,
+`src/render/scrapMechView.ts`, strojenie `render.scrapMech`): bryła z prymitywów z teksturą
+`mech_armor`, barwy Kurogane (grafit, ochra, bursztynowe oko i pasy świetlne, reflektor na głowie z addytywnym snopem omiatającym teren, płyty bioder,
+węże hydrauliczne, bębny amunicji, antena-talerz), **bez czerwieni
+wrogów** — czerwone zostają tylko zapowiedzi ataków i pociski. Animacja proceduralna: ciężki
+chód z osiadaniem, obrót „serwem” skokami, oddech hydrauliki, karabiny unoszone w zapowiedzi
+i odrzut przy strzale (lufy na zmianę, `alternateMuzzle`), tupnięcie uniesioną nogą, luk ula
+na plecach (`swarm`) i luk brzuszny (`summon`). Co 5–11 s kosmetyczne zacięcie: iskry
+i zamrożenie ruchu na `freezeS`; trafienie sypie iskrami; po śmierci kolana się uginają
+i kadłub pada do przodu.
+
+| Faza | Początkowe HP | Co robi Złomiarz                                                                        | Odpowiedź gracza                                        |
+| ---- | ------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| I    | 100%          | Ciężki pocisk (1–2, 8,5–9 m/s, 24–28 + wybuch 2,2 m), tupnięcie 4,5 m, 2 roboty, awaria | Unik w bok albo odbicie ostrzem (kontra), odejdź od nóg |
+| II   | 62%           | Salwy 2–3, rój 6 dronów kamikaze, roboty, awaria                                        | Zestrzel rój albo uciekaj, bij w czasie zacięcia        |
+| III  | 30%           | Salwy 2–4 szybsze, rój 8, rozstrojenie co 4 wzorce (1,8–2,6 s, ×1,3)                    | Okna zacięć to główne okazje do obrażeń                 |
+
+Nowe wzorce bossa (`enemySchema.ts`, `boss.ts`):
+
+- `fan` przyjmuje opcjonalnie `visualScale` (większa bryła pocisku w `ProjectileRenderer`),
+  `projectileTags` i `explode: { radiusM, damage }` — wybuch rani wszystko w promieniu poza
+  bossem, także jego sługi.
+- `swarm` — jak `summon` (osobna zapowiedź i animacja), z `heightM` nad stopami bossa.
+  Limit `maxMinions` liczy się teraz osobno dla każdego `enemyId`.
+- `malfunction` — awaria modułu sterującego: `shotCount` ciężkich pocisków drużyny
+  `neutral` w sługi bossa (bez sług: losowe kierunki), potem zacięcie `stallS` z oknem
+  `vulnerableMult` (ten sam mechanizm co kontra po złamaniu tarczy).
+
+Sługi (`bossMinion: true` — poza falami areny i bramką TTK):
+
+- **Robot złomiarz** (`scrapBot`, archetyp `drone`, `look: "scrapBot"`): 32 HP, unosi się
+  0,75 m nad ziemią, seria 2 × 5 obrażeń z 6 m. Bryła: skrzynka z ramieniem spawalniczym.
+- **Dron kamikaze** (`kamikazeDrone`, `drone.kamikaze`): 5 HP, 6,2 m/s, leci wprost na gracza
+  wężykiem (`weaveRadS`), wybucha w `triggerM` (6 obrażeń w 1,8 m, zdarzenie `explosion`)
+  albo po `fuseS` = 9 s. Da się go zestrzelić i chwycić mocą.
+
 ## Kontrola modeli CC0 w 30 sekund
 
 `?scene=ai-test&debug=1`, `god`, `kill all`; następnie

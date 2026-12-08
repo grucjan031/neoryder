@@ -67,6 +67,7 @@ export class DroneView {
       this.tilt.add(mesh);
     }
     this.root.add(this.tilt);
+    if (this.flight.look) this.buildLook(this.flight.look, r);
     if (this.flight.antenna) {
       // Haker: maszt z ciemnym talerzem, pierścieniem nadajnika i świecącym czubkiem (bez konturu).
       const mast = new CylinderGeometry(r * 0.06, r * 0.1, r * 1.4, 6);
@@ -96,7 +97,7 @@ export class DroneView {
       this.laser = new AimLaser(enemy, r * 0.04);
       this.root.add(this.laser.mesh);
     }
-    if (loadModels && enemy.definition.model)
+    if (loadModels && enemy.definition.model && !this.flight.look)
       void loadEnemyModel(enemy.definition.model).then((source) => {
         const eye = source?.getObjectByName('eye');
         if (!source || !eye || this.disposed) return;
@@ -112,6 +113,125 @@ export class DroneView {
         this.eye = model.getObjectByName('eye') ?? eye;
         this.rotors = rotors;
       });
+  }
+
+  /** Bryły sług boss2: robot złomiarz (skrzynka z ramieniem spawalniczym) i dron kamikaze. */
+  private buildLook(look: 'scrapBot' | 'kamikaze', r: number): void {
+    this.tilt.clear();
+    this.rotors = [];
+    const add = (
+      geometry: BufferGeometry,
+      material: 'enemy' | 'enemyDark' | 'enemyGlow',
+      x: number,
+      y: number,
+      z: number,
+      name = '',
+    ): Mesh => {
+      this.geometries.push(geometry);
+      const mesh = new Mesh(geometry, getMaterial(material));
+      mesh.position.set(x, y, z);
+      mesh.name = name;
+      if (material === 'enemyGlow') mesh.userData.noOutline = true;
+      this.tilt.add(mesh);
+      return mesh;
+    };
+    if (look === 'scrapBot') {
+      add(new BoxGeometry(r * 1.6, r * 1.1, r * 1.8), 'enemyDark', 0, 0, 0);
+      add(
+        new BoxGeometry(r * 1.2, r * 0.35, r * 1.2),
+        'enemy',
+        0,
+        r * 0.7,
+        -r * 0.1,
+      );
+      this.eye = add(
+        new BoxGeometry(r * 0.9, r * 0.22, r * 0.12),
+        'enemyGlow',
+        0,
+        r * 0.2,
+        r * 0.92,
+        'eye',
+      );
+      // Ramię spawalnicze i dysza.
+      const arm = add(
+        new BoxGeometry(r * 0.18, r * 0.18, r * 1.1),
+        'enemy',
+        r * 0.85,
+        -r * 0.2,
+        r * 0.6,
+      );
+      arm.rotation.x = 0.35;
+      add(
+        new CylinderGeometry(r * 0.12, r * 0.06, r * 0.3, 6),
+        'enemyDark',
+        r * 0.85,
+        -r * 0.45,
+        r * 1.15,
+      ).rotation.x = Math.PI / 2;
+      add(
+        new CylinderGeometry(r * 0.04, r * 0.04, r * 1.2, 4),
+        'enemyDark',
+        -r * 0.5,
+        r * 1.3,
+        -r * 0.6,
+      );
+      add(
+        new OctahedronGeometry(r * 0.1),
+        'enemyGlow',
+        -r * 0.5,
+        r * 1.95,
+        -r * 0.6,
+      );
+      // Dwie dysze nośne pod spodem (kręcą się jak wirniki).
+      for (const x of [-1, 1]) {
+        const ring = add(
+          new TorusGeometry(r * 0.42, r * 0.08, 4, 12),
+          'enemyDark',
+          x * r * 0.55,
+          -r * 0.62,
+          0,
+          'rotor',
+        );
+        ring.rotation.x = Math.PI / 2;
+        this.rotors.push(ring);
+      }
+    } else {
+      add(new SphereGeometry(r, 10, 8), 'enemyDark', 0, 0, 0);
+      for (const [x, y, z] of [
+        [1, 0, 0],
+        [-1, 0, 0],
+        [0, 1, 0],
+        [0, -1, 0],
+        [0, 0, -1],
+      ] as const) {
+        const spike = add(
+          new CylinderGeometry(0, r * 0.22, r * 0.7, 4),
+          'enemy',
+          x * r,
+          y * r,
+          z * r,
+        );
+        spike.lookAt(x * 4 * r, y * 4 * r, z * 4 * r);
+        spike.rotateX(Math.PI / 2);
+      }
+      this.eye = add(
+        new SphereGeometry(r * 0.38, 8, 6),
+        'enemyGlow',
+        0,
+        0,
+        r * 0.85,
+        'eye',
+      );
+      const blade = add(
+        new BoxGeometry(r * 2.6, r * 0.05, r * 0.3),
+        'enemy',
+        0,
+        r * 1.05,
+        0,
+        'rotor',
+      );
+      this.rotors.push(blade);
+    }
   }
 
   render(alpha: number, frameDt = 1 / 60): void {
@@ -166,7 +286,16 @@ export class DroneView {
           this.flight.pulseScale *
             (1 + Math.sin(b.stateTimeS * this.flight.pulseHz * Math.PI * 2))
         : 1;
-    this.eye.scale.setScalar(pulse);
+    this.eye.scale.setScalar(
+      this.flight.kamikaze
+        ? 1 +
+            this.flight.pulseScale *
+              Math.max(
+                0,
+                Math.sin(b.stateTimeS * this.flight.pulseHz * Math.PI * 2),
+              )
+        : pulse,
+    );
     this.laser?.render(this.root);
   }
 

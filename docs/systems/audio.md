@@ -325,6 +325,8 @@ od zera z buforów):
 3. Panorama = ta sama funkcja co SFX (`spatialize`: oś prawa kamery, poziomo, `maxPan` 0,8).
 4. Szyna ambience: `bus.gain = tuning.audio.ambienceGain` (0,32), podłączona do szyny `master` SFX, więc
    końcowo `masterGain × masterVolume × sfxVolume × ambienceGain × gain źródła`.
+   Źródła `rain` dostają dodatkowo `ambienceRainScale` (0,3 ≈ −10 dB): jeden suwak ściszający deszcz
+   we wszystkich pogodach i w kryjówce.
 
 **Profile** (`tuning.audio.ambienceProfiles`: zasięg `radiusM`, domyślny `gain`, `filterHz`, `toneHz`) i
 synteza (`ambienceSynth.ts`); każda „warstwa” to: źródło → filtr (Q = `ambienceFilterQ` 0,7, o ile nie

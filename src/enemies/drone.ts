@@ -76,6 +76,8 @@ export class Drone implements Enemy {
   private shots = 0;
   private nextShotS = 0;
   private token = false;
+  private fuseS = 0;
+  private readonly weavePhase: number;
 
   constructor(
     protected readonly ctx: Pick<GameContext, 'bus' | 'rng' | 'tuning'>,
@@ -90,6 +92,7 @@ export class Drone implements Enemy {
     this.id = deps.entities.create(definition.kind, 'enemy');
     this.rng = ctx.rng.fork('ai');
     this.orbit = this.rng.chance(0.5) ? 1 : -1;
+    this.weavePhase = this.rng.float(0, Math.PI * 2);
     this.stats = new Stats({
       maxHealth: definition.maxHealth,
       moveSpeed: definition.moveSpeed,
@@ -322,6 +325,8 @@ export class Drone implements Enemy {
     const dx = target ? target.position.x - s.position.x : 0;
     const dz = target ? target.position.z - s.position.z : 0;
     const distance = Math.hypot(dx, dz);
+    const kamikaze = this.flight.kamikaze;
+    if (kamikaze) return this.stepKamikaze(dt, target, kamikaze);
     const los = target !== null && this.hasLos(target.position);
     if (s.state === 'stunned') {
       if (s.stateTimeS + epsilon >= this.stunS)
@@ -463,6 +468,106 @@ export class Drone implements Enemy {
     s.speed = moved / dt;
     s.distance += moved;
     updateBodyPose(this.previous, s, d.turnRateDegS, dt, settings);
+  }
+
+  /** Dron kamikaze: lot wprost na cel (z lekkim wężykiem), wybuch przy celu albo po zapalniku. */
+  private stepKamikaze(
+    dt: number,
+    target: ReturnType<EnemyDependencies['getTarget']>,
+    k: NonNullable<typeof this.flight.kamikaze>,
+  ): void {
+    const s = this.current;
+    const settings = this.ctx.tuning.enemies;
+    const scale = this.flight.locomotionScale ?? 1;
+    this.fuseS += dt;
+    let vx = 0,
+      vy = 0,
+      vz = 0;
+    if (s.state === 'stunned' && s.stateTimeS + epsilon < this.stunS) {
+      vy = Math.max(-2, (this.altitude - s.position.y) / Math.max(dt, epsilon));
+    } else if (target) {
+      if (s.state !== 'chase') this.transition('chase');
+      const dx = target.position.x - s.position.x,
+        dy = target.position.y - s.position.y,
+        dz = target.position.z - s.position.z;
+      const distance = Math.hypot(dx, dy, dz);
+      if (distance <= k.triggerM) return this.detonate(k, target);
+      const speed = this.stats.get('moveSpeed');
+      const weave = Math.sin(this.fuseS * 5 + this.weavePhase) * k.weaveRadS;
+      const yaw = Math.atan2(dx, dz) + weave;
+      const flat = Math.hypot(dx, dz);
+      const pitch = Math.atan2(dy, flat);
+      vx = Math.sin(yaw) * Math.cos(pitch) * speed;
+      vz = Math.cos(yaw) * Math.cos(pitch) * speed;
+      vy = Math.sin(pitch) * speed;
+      const delta = Math.atan2(
+        Math.sin(Math.atan2(dx, dz) - s.yaw),
+        Math.cos(Math.atan2(dx, dz) - s.yaw),
+      );
+      const turn = ((this.definition.turnRateDegS * Math.PI) / 180) * dt;
+      s.yaw += Math.max(-turn, Math.min(turn, delta));
+    } else if (s.state !== 'idle') this.transition('idle');
+    if (this.fuseS >= k.fuseS) return this.detonate(k, target);
+    steerVelocity(
+      this.velocity,
+      vx,
+      vz,
+      settings.accelerationMps2 * scale,
+      settings.brakingMps2 * scale,
+      dt,
+    );
+    const moved = this.move({
+      x: (this.velocity.x + this.impulse.x) * dt,
+      y: (vy + this.impulse.y) * dt,
+      z: (this.velocity.z + this.impulse.z) * dt,
+    });
+    if (this.deps.damage.health(this.id)?.dead) return;
+    const damping = Math.exp(-this.flight.knockbackDamping * dt);
+    this.impulse.x *= damping;
+    this.impulse.y *= damping;
+    this.impulse.z *= damping;
+    s.speed = moved / dt;
+    s.distance += moved;
+    updateBodyPose(
+      this.previous,
+      s,
+      this.definition.turnRateDegS,
+      dt,
+      settings,
+    );
+  }
+
+  private detonate(
+    k: NonNullable<typeof this.flight.kamikaze>,
+    target: ReturnType<EnemyDependencies['getTarget']>,
+  ): void {
+    const point = { ...this.current.position };
+    const tags = ['#explosion', '#kamikaze'] as const;
+    if (
+      target &&
+      Math.hypot(
+        target.position.x - point.x,
+        target.position.y - point.y,
+        target.position.z - point.z,
+      ) <= k.blastRadiusM
+    )
+      this.deps.damage.deal(target.id, {
+        source: this.id,
+        amount: this.stats.get('damage'),
+        tags,
+        point,
+      });
+    this.ctx.bus.emit('explosion', {
+      point,
+      radiusM: k.blastRadiusM,
+      owner: this.id,
+      tags,
+    });
+    this.deps.damage.deal(this.id, {
+      source: null,
+      amount: Number.MAX_VALUE,
+      tags: ['#kamikaze'],
+    });
   }
 
   private updateOrbitProgress(target: Vec3, dt: number): void {

@@ -17,6 +17,8 @@ import type { LindArena, BarrierPattern, GrabPattern } from './lindPatterns';
 import type {
   BossPattern,
   EnemyDefinition,
+  FanPattern,
+  MalfunctionPattern,
   ShieldPattern,
   SummonPattern,
 } from './enemySchema';
@@ -40,7 +42,8 @@ const copy = (s: EnemySnapshot): EnemySnapshot => ({
 });
 
 type BossMinion = Pick<Enemy, 'id' | 'removed'> & {
-  current: Pick<EnemySnapshot, 'state'>;
+  current: Pick<EnemySnapshot, 'state'> &
+    Partial<Pick<EnemySnapshot, 'position'>>;
 };
 type BossDependencies =
   | EnemyDependencies
@@ -92,7 +95,7 @@ export class Boss implements Enemy {
   private phaseIndex = 0;
   private shiftS = 0;
   private pattern: BossPattern | null = null;
-  private minions: BossMinion[] = [];
+  private minions: { unit: BossMinion; enemyId: string }[] = [];
   /** Pociski wystrzelone przez bossa; po odbiciu zdejmują wytrzymałość tarczy. */
   private readonly ownShots = new Set<number>();
   private reflectedHit = false;
@@ -104,6 +107,7 @@ export class Boss implements Enemy {
   lindArena?: LindArena;
   private patternsDone = 0;
   private spread = 0;
+  private shotIndex = 0;
   get castYaw() {
     return this.current.yaw + this.spread;
   }
@@ -255,12 +259,18 @@ export class Boss implements Enemy {
     return this.shieldHp;
   }
 
-  /** Liczba żywych sług wezwanych przez bossa. */
+  /** Liczba żywych sług wezwanych przez bossa (opcjonalnie tylko danego `enemyId`). */
   get minionCount(): number {
+    return this.aliveMinions().length;
+  }
+
+  private aliveMinions(enemyId?: string): BossMinion[] {
     this.minions = this.minions.filter(
-      (m) => !m.removed && m.current.state !== 'dead',
+      (m) => !m.unit.removed && m.unit.current.state !== 'dead',
     );
-    return this.minions.length;
+    return this.minions
+      .filter((m) => enemyId === undefined || m.enemyId === enemyId)
+      .map((m) => m.unit);
   }
 
   private nextThreshold(): number {
@@ -326,8 +336,11 @@ export class Boss implements Enemy {
 
   private eligible(pattern: BossPattern): boolean {
     if (pattern.kind === 'gridHack') return this.teleportMarkers().length > 0;
-    if (pattern.kind === 'summon')
-      return !!this.deps.spawnEnemy && this.minionCount < pattern.maxMinions;
+    if (pattern.kind === 'summon' || pattern.kind === 'swarm')
+      return (
+        !!this.deps.spawnEnemy &&
+        this.aliveMinions(pattern.enemyId).length < pattern.maxMinions
+      );
     if (pattern.kind === 'shield' || pattern.kind === 'barrier')
       return this.shieldHp <= 0 && this.vulnerableS <= epsilon;
     return true;
@@ -433,10 +446,13 @@ export class Boss implements Enemy {
     if (!spawn) return;
     const count = Math.min(
       pattern.count,
-      pattern.maxMinions - this.minionCount,
+      pattern.maxMinions - this.aliveMinions(pattern.enemyId).length,
     );
     for (const point of this.summonPoints(pattern, count))
-      this.minions.push(spawn(pattern.enemyId, point));
+      this.minions.push({
+        unit: spawn(pattern.enemyId, point),
+        enemyId: pattern.enemyId,
+      });
   }
 
   private summonPoints(
@@ -450,7 +466,10 @@ export class Boss implements Enemy {
         .slice(0, Math.max(0, count))
         .map((point) => ({ ...point }));
     const origin = this.current.position;
-    const y = origin.y - this.definition.body!.controllerOffset;
+    const y =
+      origin.y -
+      this.definition.body!.controllerOffset +
+      (pattern.heightM ?? 0);
     const start = this.rng.float(0, Math.PI * 2);
     return Array.from({ length: Math.max(0, count) }, (_, i) => {
       const angle = start + (i * Math.PI * 2) / count;
@@ -463,7 +482,7 @@ export class Boss implements Enemy {
   }
 
   private killMinions(): void {
-    for (const minion of this.minions.splice(0))
+    for (const { unit: minion } of this.minions.splice(0))
       if (!minion.removed && minion.current.state !== 'dead')
         this.deps.damage.deal(minion.id, {
           source: null,
@@ -660,7 +679,9 @@ export class Boss implements Enemy {
     if (!pattern) return;
     if (this.data.phases[this.phaseIndex]!.staggerAfterPatterns)
       this.patternsDone++;
-    if (pattern.kind === 'summon') return this.summon(pattern);
+    if (pattern.kind === 'summon' || pattern.kind === 'swarm')
+      return this.summon(pattern);
+    if (pattern.kind === 'malfunction') return this.malfunction(pattern);
     if (pattern.kind === 'shield' || pattern.kind === 'barrier')
       return this.raiseShield(pattern);
     const target = this.deps.getTarget();
@@ -753,13 +774,7 @@ export class Boss implements Enemy {
         });
       return;
     }
-    const m = this.data.muzzle;
-    const yaw = this.current.yaw;
-    const origin = {
-      x: p.x + Math.cos(yaw) * m.x + Math.sin(yaw) * m.z,
-      y: p.y + m.y,
-      z: p.z - Math.sin(yaw) * m.x + Math.cos(yaw) * m.z,
-    };
+    const origin = this.muzzlePoint();
     const dx = target.position.x - origin.x,
       dz = target.position.z - origin.z;
     const center = Math.atan2(dx, dz);
@@ -770,23 +785,85 @@ export class Boss implements Enemy {
           ? 0
           : i / (pattern.projectileCount - 1) - 0.5;
       const angle = center + (offset * pattern.spreadDeg * Math.PI) / 180;
-      const shot = this.projectiles.spawn({
-        owner: this.id,
-        team: 'enemy',
-        origin,
-        dir: {
-          x: Math.sin(angle) * Math.cos(pitch),
-          y: Math.sin(pitch),
-          z: Math.cos(angle) * Math.cos(pitch),
-        },
-        speed: pattern.projectileSpeed,
-        damage: this.stats.get('damage'),
-        lifetimeS: pattern.projectileLifetimeS,
-        tags: ['#gun'],
-      });
-      this.ownShots.add(shot);
+      this.fireShot(pattern, 'enemy', origin, angle, pitch);
     }
     this.current.shotTimeS = 0;
+  }
+
+  /** Lufa z danych bossa; przy wielu lufach (`muzzles`) kolejne strzały idą na zmianę. */
+  private muzzlePoint(): Vec3 {
+    const p = this.current.position;
+    const m = this.data.muzzle;
+    const yaw = this.current.yaw;
+    const side = this.data.alternateMuzzle && this.shotIndex++ % 2 ? -1 : 1;
+    return {
+      x: p.x + Math.cos(yaw) * m.x * side + Math.sin(yaw) * m.z,
+      y: p.y + m.y,
+      z: p.z - Math.sin(yaw) * m.x * side + Math.cos(yaw) * m.z,
+    };
+  }
+
+  private fireShot(
+    pattern: FanPattern | MalfunctionPattern,
+    team: 'enemy' | 'neutral',
+    origin: Vec3,
+    yaw: number,
+    pitch: number,
+  ): void {
+    const shot = this.projectiles.spawn({
+      owner: this.id,
+      team,
+      origin: { ...origin },
+      dir: {
+        x: Math.sin(yaw) * Math.cos(pitch),
+        y: Math.sin(pitch),
+        z: Math.cos(yaw) * Math.cos(pitch),
+      },
+      speed: pattern.projectileSpeed,
+      damage: this.stats.get('damage'),
+      lifetimeS: pattern.projectileLifetimeS,
+      tags: pattern.projectileTags ?? ['#gun'],
+      ...(pattern.visualScale ? { visualScale: pattern.visualScale } : {}),
+      ...(pattern.explode
+        ? {
+            explode: {
+              radiusM: pattern.explode.radiusM,
+              damage: pattern.explode.damage,
+              tags: ['#explosion', ...(pattern.projectileTags ?? ['#gun'])],
+            },
+          }
+        : {}),
+    });
+    this.ownShots.add(shot);
+  }
+
+  /**
+   * Awaria modułu sterującego: salwa w sługi bossa (po jednej na sługę, potem losowo),
+   * bez sług w losowe kierunki; potem zacięcie z oknem zwiększonych obrażeń.
+   */
+  private malfunction(pattern: MalfunctionPattern): void {
+    const origin = this.muzzlePoint();
+    const victims = this.rng.shuffle(
+      this.aliveMinions().flatMap((m) =>
+        m.current.position ? [m.current.position] : [],
+      ),
+    );
+    for (let i = 0; i < pattern.shotCount; i++) {
+      const t = victims[i % Math.max(1, victims.length)];
+      let yaw: number, pitch: number;
+      if (t) {
+        const dx = t.x - origin.x,
+          dz = t.z - origin.z;
+        yaw = Math.atan2(dx, dz);
+        pitch = Math.atan2(t.y + 0.4 - origin.y, Math.hypot(dx, dz));
+      } else {
+        yaw = this.current.yaw + this.rng.float(-Math.PI, Math.PI);
+        pitch = this.rng.float(-0.25, 0.05);
+      }
+      this.fireShot(pattern, 'neutral', origin, yaw, pitch);
+    }
+    this.current.shotTimeS = 0;
+    this.openCounter(pattern.stallS, pattern.stallS, pattern.vulnerableMult);
   }
 
   private releaseHold() {

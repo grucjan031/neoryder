@@ -319,33 +319,33 @@ node tools/levels/mapModelBounds.mjs
 
 Opcja `-- --only lab_cocoon_tall lab_cocoon_breached` wybiera modele do ponownego eksportu. GLB trafiają do `public/assets/models/city/`, a podglądy do `artifacts/models/lab/`. Oś Y biegnie w górę, front w +Z. Początek leży pośrodku podstawy, z wyjątkiem tablicy śledczej, której tył leży na Z = 0. Wysokość modeli sufitowych obejmuje uchwyty.
 
-| Model i podgląd | X × Y × Z [m] | Trójkąty GLB | Budżet |
-| --- | --- | ---: | ---: |
-| [`lab_cocoon_tall`](../artifacts/models/lab/lab_cocoon_tall.png) | 2.20 × 4.40 × 2.20 | 10886 | 12000 |
-| [`lab_cocoon_tall_cryo`](../artifacts/models/lab/lab_cocoon_tall_cryo.png) | 2.20 × 4.40 × 2.20 | 10892 | 12000 |
-| [`lab_cocoon_breached`](../artifacts/models/lab/lab_cocoon_breached.png) | 2.40 × 4.40 × 2.40 | 1092 | 3000 |
-| [`lab_cocoon_incubator`](../artifacts/models/lab/lab_cocoon_incubator.png) | 1.10 × 2.10 × 1.10 | 6842 | 7000 |
-| [`lab_ceiling_manifold`](../artifacts/models/lab/lab_ceiling_manifold.png) | 6.00 × 5.20 × 5.50 | 1052 | 1120 |
-| [`lab_freight_elevator`](../artifacts/models/lab/lab_freight_elevator.png) | 4.80 × 11.60 × 4.00 | 1186 | 1460 |
-| [`lab_bio_scanner_gate`](../artifacts/models/lab/lab_bio_scanner_gate.png) | 3.20 × 2.60 × 1.40 | 330 | 780 |
-| [`lab_blast_door_frame`](../artifacts/models/lab/lab_blast_door_frame.png) | 4.80 × 3.80 × 0.60 | 440 | 580 |
-| [`lab_observation_window`](../artifacts/models/lab/lab_observation_window.png) | 8.00 × 2.60 × 0.45 | 436 | 440 |
-| [`lab_security_desk`](../artifacts/models/lab/lab_security_desk.png) | 3.40 × 1.25 × 1.40 | 464 | 680 |
-| [`lab_catwalk_rail`](../artifacts/models/lab/lab_catwalk_rail.png) | 4.00 × 1.10 × 0.14 | 188 | 260 |
-| [`lab_ceiling_strip`](../artifacts/models/lab/lab_ceiling_strip.png) | 2.40 × 0.35 × 0.60 | 188 | 220 |
-| [`lab_locker_bank`](../artifacts/models/lab/lab_locker_bank.png) | 2.40 × 2.10 × 0.65 | 370 | 640 |
-| [`lab_locker_bench`](../artifacts/models/lab/lab_locker_bench.png) | 2.20 × 0.50 × 0.80 | 204 | 240 |
-| [`lab_decon_shower`](../artifacts/models/lab/lab_decon_shower.png) | 1.80 × 2.40 × 1.60 | 426 | 620 |
-| [`lab_hazmat_suit_rack`](../artifacts/models/lab/lab_hazmat_suit_rack.png) | 2.20 × 2.10 × 0.75 | 4434 | 4500 |
-| [`lab_corkboard_evidence`](../artifacts/models/lab/lab_corkboard_evidence.png) | 2.80 × 1.60 × 0.18 | 504 | 580 |
-| [`lab_classified_cabinet`](../artifacts/models/lab/lab_classified_cabinet.png) | 1.60 × 2.20 × 0.85 | 448 | 560 |
-| [`lab_briefing_holotable`](../artifacts/models/lab/lab_briefing_holotable.png) | 3.20 × 1.10 × 2.00 | 404 | 720 |
-| [`lab_chem_fume_hood`](../artifacts/models/lab/lab_chem_fume_hood.png) | 2.40 × 2.40 × 1.10 | 852 | 860 |
-| [`lab_centrifuge_bench`](../artifacts/models/lab/lab_centrifuge_bench.png) | 3.20 × 1.45 × 1.10 | 862 | 940 |
-| [`lab_prototype_weapon_rack`](../artifacts/models/lab/lab_prototype_weapon_rack.png) | 2.40 × 2.20 × 0.80 | 826 | 880 |
-| [`lab_anomaly_containment_pod`](../artifacts/models/lab/lab_anomaly_containment_pod.png) | 2.80 × 3.20 × 2.80 | 1064 | 1160 |
-| [`lab_cryo_server_rack`](../artifacts/models/lab/lab_cryo_server_rack.png) | 1.40 × 2.40 × 1.00 | 784 | 820 |
-| [`lab_mainframe_console`](../artifacts/models/lab/lab_mainframe_console.png) | 3.00 × 1.35 × 1.40 | 654 | 840 |
+| Model i podgląd                                                                          | X × Y × Z [m]       | Trójkąty GLB | Budżet |
+| ---------------------------------------------------------------------------------------- | ------------------- | -----------: | -----: |
+| [`lab_cocoon_tall`](../artifacts/models/lab/lab_cocoon_tall.png)                         | 2.20 × 4.40 × 2.20  |        10886 |  12000 |
+| [`lab_cocoon_tall_cryo`](../artifacts/models/lab/lab_cocoon_tall_cryo.png)               | 2.20 × 4.40 × 2.20  |        10892 |  12000 |
+| [`lab_cocoon_breached`](../artifacts/models/lab/lab_cocoon_breached.png)                 | 2.40 × 4.40 × 2.40  |         1092 |   3000 |
+| [`lab_cocoon_incubator`](../artifacts/models/lab/lab_cocoon_incubator.png)               | 1.10 × 2.10 × 1.10  |         6842 |   7000 |
+| [`lab_ceiling_manifold`](../artifacts/models/lab/lab_ceiling_manifold.png)               | 6.00 × 5.20 × 5.50  |         1052 |   1120 |
+| [`lab_freight_elevator`](../artifacts/models/lab/lab_freight_elevator.png)               | 4.80 × 11.60 × 4.00 |         1186 |   1460 |
+| [`lab_bio_scanner_gate`](../artifacts/models/lab/lab_bio_scanner_gate.png)               | 3.20 × 2.60 × 1.40  |          330 |    780 |
+| [`lab_blast_door_frame`](../artifacts/models/lab/lab_blast_door_frame.png)               | 4.80 × 3.80 × 0.60  |          440 |    580 |
+| [`lab_observation_window`](../artifacts/models/lab/lab_observation_window.png)           | 8.00 × 2.60 × 0.45  |          436 |    440 |
+| [`lab_security_desk`](../artifacts/models/lab/lab_security_desk.png)                     | 3.40 × 1.25 × 1.40  |          464 |    680 |
+| [`lab_catwalk_rail`](../artifacts/models/lab/lab_catwalk_rail.png)                       | 4.00 × 1.10 × 0.14  |          188 |    260 |
+| [`lab_ceiling_strip`](../artifacts/models/lab/lab_ceiling_strip.png)                     | 2.40 × 0.35 × 0.60  |          188 |    220 |
+| [`lab_locker_bank`](../artifacts/models/lab/lab_locker_bank.png)                         | 2.40 × 2.10 × 0.65  |          370 |    640 |
+| [`lab_locker_bench`](../artifacts/models/lab/lab_locker_bench.png)                       | 2.20 × 0.50 × 0.80  |          204 |    240 |
+| [`lab_decon_shower`](../artifacts/models/lab/lab_decon_shower.png)                       | 1.80 × 2.40 × 1.60  |          426 |    620 |
+| [`lab_hazmat_suit_rack`](../artifacts/models/lab/lab_hazmat_suit_rack.png)               | 2.20 × 2.10 × 0.75  |         4434 |   4500 |
+| [`lab_corkboard_evidence`](../artifacts/models/lab/lab_corkboard_evidence.png)           | 2.80 × 1.60 × 0.18  |          504 |    580 |
+| [`lab_classified_cabinet`](../artifacts/models/lab/lab_classified_cabinet.png)           | 1.60 × 2.20 × 0.85  |          448 |    560 |
+| [`lab_briefing_holotable`](../artifacts/models/lab/lab_briefing_holotable.png)           | 3.20 × 1.10 × 2.00  |          404 |    720 |
+| [`lab_chem_fume_hood`](../artifacts/models/lab/lab_chem_fume_hood.png)                   | 2.40 × 2.40 × 1.10  |          852 |    860 |
+| [`lab_centrifuge_bench`](../artifacts/models/lab/lab_centrifuge_bench.png)               | 3.20 × 1.45 × 1.10  |          862 |    940 |
+| [`lab_prototype_weapon_rack`](../artifacts/models/lab/lab_prototype_weapon_rack.png)     | 2.40 × 2.20 × 0.80  |          826 |    880 |
+| [`lab_anomaly_containment_pod`](../artifacts/models/lab/lab_anomaly_containment_pod.png) | 2.80 × 3.20 × 2.80  |         1064 |   1160 |
+| [`lab_cryo_server_rack`](../artifacts/models/lab/lab_cryo_server_rack.png)               | 1.40 × 2.40 × 1.00  |          784 |    820 |
+| [`lab_mainframe_console`](../artifacts/models/lab/lab_mainframe_console.png)             | 3.00 × 1.35 × 1.40  |          654 |    840 |
 
 Kokony mają trzy deterministyczne pozy: `tall` dotyka szkła uniesioną dłonią, `tall_cryo` zwisa z pochyloną głową, a `incubator` jest zwinięty z kolanami podciągniętymi do klatki i zgiętym grzbietem. Ciągłą skórę tworzy voxel remesh organicznych przekrojów, wygładzanie i Decimate; normalne są gładkie. Podłużna czaszka ma oczodoły, zamknięte powieki, łuki policzkowe, szczątkowe uszy i maskę. Osobna geometria podkreśla obojczyki, sześć par żeber, mostek, dziewięć wyrostków kręgosłupa, ścięgna dłoni, pięć palców ze stawami i pięć palców każdej stopy. Gruba pępowina prowadzi do podstawy, trzy falujące przewody do portów grzbietowych, a wąż oddechowy jest dopasowany do pochylenia maski. Żyłki kończyn i skroni używają zieleni albo królewskiego błękitu cryo. Blada skóra `mat_snow` ma delikatną przezierność (alfa 0,97); podgląd Blendera stosuje dodatkowo subtelne SSS. Pozostają istniejące materiały `mat_*`, bez zmian materiałów współdzielonych w rendererze.
 
@@ -387,34 +387,33 @@ W każdym `off_elevator_shaft_door` są dwie grupy potomne, `door_left` po stron
 
 Szyby używają dwustronnego `mat_glass_clear` o kryciu 0,22. Białe dyfuzory i podświetlenia mają materiał `mat_light_panel`. Ekrany analityczne i nadruki na kubkach mają UV dla `mat_screen_office_analytics` i `mat_label_office_mug`. Pod ekranami analitycznymi jest warstwa `mat_screen_map`, widoczna do czasu wczytania grafiki biurowej. Generator scala siatki według materiału, osobno dla nieruchomej ramy i obu ruchomych skrzydeł.
 
-| Model i podgląd | X × Y × Z [m] | Trójkąty GLB | Budżet |
-| --- | --- | ---: | ---: |
-| [`off_facade_mullion`](../artifacts/models/office/off_facade_mullion.png) | 4.00 × 4.80 × 0.35 | 306 | 420 |
-| [`off_glass_partition_wall`](../artifacts/models/office/off_glass_partition_wall.png) | 4.00 × 3.60 × 0.18 | 184 | 320 |
-| [`off_glass_partition_door`](../artifacts/models/office/off_glass_partition_door.png) | 4.00 × 3.60 × 0.24 | 280 | 460 |
-| [`off_elevator_cab`](../artifacts/models/office/off_elevator_cab.png) | 3.20 × 3.20 × 3.20 | 712 | 920 |
-| [`off_elevator_shaft_door`](../artifacts/models/office/off_elevator_shaft_door.png) | 3.60 × 3.40 × 0.35 | 328 | 540 |
-| [`off_elevator_call_panel`](../artifacts/models/office/off_elevator_call_panel.png) | 0.45 × 1.45 × 0.22 | 204 | 340 |
-| [`off_atrium_glass_rail`](../artifacts/models/office/off_atrium_glass_rail.png) | 4.00 × 1.10 × 0.14 | 114 | 260 |
-| [`off_reception_desk`](../artifacts/models/office/off_reception_desk.png) | 4.80 × 1.20 × 1.60 | 722 | 880 |
-| [`off_security_turnstile`](../artifacts/models/office/off_security_turnstile.png) | 3.20 × 1.15 × 1.40 | 294 | 580 |
-| [`off_ceiling_light_panel`](../artifacts/models/office/off_ceiling_light_panel.png) | 2.40 × 0.30 × 1.20 | 152 | 240 |
-| [`off_linear_baffle_light`](../artifacts/models/office/off_linear_baffle_light.png) | 3.60 × 0.35 × 0.80 | 310 | 360 |
-| [`off_acoustic_wall_panel`](../artifacts/models/office/off_acoustic_wall_panel.png) | 2.40 × 2.40 × 0.14 | 358 | 420 |
-| [`off_desk_pod`](../artifacts/models/office/off_desk_pod.png) | 3.60 × 1.35 × 1.80 | 1164 | 1180 |
-| [`off_executive_desk`](../artifacts/models/office/off_executive_desk.png) | 2.60 × 1.15 × 1.20 | 390 | 760 |
-| [`off_office_chair`](../artifacts/models/office/off_office_chair.png) | 0.70 × 1.05 × 0.70 | 520 | 520 |
-| [`off_conference_table`](../artifacts/models/office/off_conference_table.png) | 5.60 × 1.05 × 2.00 | 886 | 960 |
-| [`off_conf_screen_wall`](../artifacts/models/office/off_conf_screen_wall.png) | 4.20 × 2.40 × 0.22 | 162 | 380 |
-| [`off_whiteboard_wall`](../artifacts/models/office/off_whiteboard_wall.png) | 2.40 × 1.50 × 0.14 | 222 | 440 |
-| [`off_filing_cabinet`](../artifacts/models/office/off_filing_cabinet.png) | 1.80 × 2.10 × 0.75 | 520 | 580 |
-| [`off_kitchenette_counter`](../artifacts/models/office/off_kitchenette_counter.png) | 3.60 × 2.20 × 0.90 | 720 | 860 |
-| [`off_coffee_machine`](../artifacts/models/office/off_coffee_machine.png) | 1.40 × 1.55 × 0.85 | 676 | 680 |
-| [`off_lounge_sofa`](../artifacts/models/office/off_lounge_sofa.png) | 2.60 × 0.95 × 1.05 | 532 | 540 |
-| [`off_office_planter`](../artifacts/models/office/off_office_planter.png) | 2.40 × 1.45 × 0.90 | 664 | 680 |
-| [`off_office_printer`](../artifacts/models/office/off_office_printer.png) | 1.60 × 1.30 × 0.85 | 378 | 640 |
-| [`off_office_server_rack`](../artifacts/models/office/off_office_server_rack.png) | 1.20 × 2.30 × 1.00 | 694 | 740 |
-
+| Model i podgląd                                                                       | X × Y × Z [m]      | Trójkąty GLB | Budżet |
+| ------------------------------------------------------------------------------------- | ------------------ | -----------: | -----: |
+| [`off_facade_mullion`](../artifacts/models/office/off_facade_mullion.png)             | 4.00 × 4.80 × 0.35 |          306 |    420 |
+| [`off_glass_partition_wall`](../artifacts/models/office/off_glass_partition_wall.png) | 4.00 × 3.60 × 0.18 |          184 |    320 |
+| [`off_glass_partition_door`](../artifacts/models/office/off_glass_partition_door.png) | 4.00 × 3.60 × 0.24 |          280 |    460 |
+| [`off_elevator_cab`](../artifacts/models/office/off_elevator_cab.png)                 | 3.20 × 3.20 × 3.20 |          712 |    920 |
+| [`off_elevator_shaft_door`](../artifacts/models/office/off_elevator_shaft_door.png)   | 3.60 × 3.40 × 0.35 |          328 |    540 |
+| [`off_elevator_call_panel`](../artifacts/models/office/off_elevator_call_panel.png)   | 0.45 × 1.45 × 0.22 |          204 |    340 |
+| [`off_atrium_glass_rail`](../artifacts/models/office/off_atrium_glass_rail.png)       | 4.00 × 1.10 × 0.14 |          114 |    260 |
+| [`off_reception_desk`](../artifacts/models/office/off_reception_desk.png)             | 4.80 × 1.20 × 1.60 |          722 |    880 |
+| [`off_security_turnstile`](../artifacts/models/office/off_security_turnstile.png)     | 3.20 × 1.15 × 1.40 |          294 |    580 |
+| [`off_ceiling_light_panel`](../artifacts/models/office/off_ceiling_light_panel.png)   | 2.40 × 0.30 × 1.20 |          152 |    240 |
+| [`off_linear_baffle_light`](../artifacts/models/office/off_linear_baffle_light.png)   | 3.60 × 0.35 × 0.80 |          310 |    360 |
+| [`off_acoustic_wall_panel`](../artifacts/models/office/off_acoustic_wall_panel.png)   | 2.40 × 2.40 × 0.14 |          358 |    420 |
+| [`off_desk_pod`](../artifacts/models/office/off_desk_pod.png)                         | 3.60 × 1.35 × 1.80 |         1164 |   1180 |
+| [`off_executive_desk`](../artifacts/models/office/off_executive_desk.png)             | 2.60 × 1.15 × 1.20 |          390 |    760 |
+| [`off_office_chair`](../artifacts/models/office/off_office_chair.png)                 | 0.70 × 1.05 × 0.70 |          520 |    520 |
+| [`off_conference_table`](../artifacts/models/office/off_conference_table.png)         | 5.60 × 1.05 × 2.00 |          886 |    960 |
+| [`off_conf_screen_wall`](../artifacts/models/office/off_conf_screen_wall.png)         | 4.20 × 2.40 × 0.22 |          162 |    380 |
+| [`off_whiteboard_wall`](../artifacts/models/office/off_whiteboard_wall.png)           | 2.40 × 1.50 × 0.14 |          222 |    440 |
+| [`off_filing_cabinet`](../artifacts/models/office/off_filing_cabinet.png)             | 1.80 × 2.10 × 0.75 |          520 |    580 |
+| [`off_kitchenette_counter`](../artifacts/models/office/off_kitchenette_counter.png)   | 3.60 × 2.20 × 0.90 |          720 |    860 |
+| [`off_coffee_machine`](../artifacts/models/office/off_coffee_machine.png)             | 1.40 × 1.55 × 0.85 |          676 |    680 |
+| [`off_lounge_sofa`](../artifacts/models/office/off_lounge_sofa.png)                   | 2.60 × 0.95 × 1.05 |          532 |    540 |
+| [`off_office_planter`](../artifacts/models/office/off_office_planter.png)             | 2.40 × 1.45 × 0.90 |          664 |    680 |
+| [`off_office_printer`](../artifacts/models/office/off_office_printer.png)             | 1.60 × 1.30 × 0.85 |          378 |    640 |
+| [`off_office_server_rack`](../artifacts/models/office/off_office_server_rack.png)     | 1.20 × 2.30 × 1.00 |          694 |    740 |
 
 ## Przychodnia Helixy na Bulwarze (run5)
 
@@ -429,26 +428,26 @@ Opcje po `--` to `--only bw_treatment_screen,bw_sample_fridge` (wybór modeli) i
 
 Wymiary poniżej pochodzą z obwiedni gotowych GLB, a liczby trójkątów z ich siatek po eksporcie.
 
-| Model | X × Y × Z [m] | Trójkąty | Opis |
-|---|---|---:|---|
-| `bw_door_portal` | 4,6 × 3,7 × 0,6 | 616 | Ościeża mieszczą mleczne skrzydła po bokach przejścia 4,0 × 3,4 m. |
-| `bw_curtain_wall_frame` | 4 × 5 × 0,3 | 528 | Moduł stalowej fasady łączy dwa słupki trzema ryglami. |
-| `bw_glass_balustrade` | 4 × 1,1 × 0,12 | 708 | Szklana tafla stoi w czterech stopkach pod okrągłym pochwytem. |
-| `bw_ceiling_panel` | 2,4 × 0,3 × 1,2 | 2208 | Cztery krótkie zawiesia podtrzymują oprawę z dwoma dyfuzorami. |
-| `bw_operating_table` | 0,9 × 0,9994 × 2,1974 | 1316 | Kolumna teleskopowa podpiera cztery segmenty blatu i boczne szyny. |
-| `bw_surgical_robot` | 2,4 × 2,8984 × 1,6108 | 4072 | Cztery ramiona narzędziowe i oddzielna lampa są skierowane do stołu po stronie +Z. |
-| `bw_resonance_scanner` | 2,8 × 2,5 × 3,4 | 2994 | Wysuwany stół wchodzi w otwór gantry o średnicy 1,1 m. |
-| `bw_regen_pod` | 1,3 × 2,5 × 1,3 | 4402 | Zielone obręcze oświetlają krawędzie szklanej kapsuły z pionowym leżem. |
-| `bw_regen_pod_open` | 1,3 × 2,5 × 1,6 | 4586 | Odsunięta szyba odsłania rozpięte pasy, a obręcze są wygaszone. |
-| `bw_calibration_chair` | 1,106 × 2,2 × 1,9828 | 2112 | Fotel ma otwarte obejmy nadgarstków i fioletową obręcz nad zagłówkiem. |
-| `bw_kamerton_cradle` | 2,6 × 3,3 × 2,6 | 5028 | Trzy pylony otaczają puste leże, z przodu stoi ramka tabliczki 0,5 × 0,25 m. |
-| `bw_pharmacy_dispenser` | 2,4 × 2,4 × 0,9 | 2542 | Za szybą widać podajnik i półki dawek, a pod nimi trzy szuflady. |
-| `bw_implant_showcase` | 1 × 2,1 × 1 | 2560 | Proteza dłoni i przedramienia stoi pod kloszem nad podświetlanym cokołem. |
-| `bw_lab_analyzer_bench` | 2,4 × 1,4996 × 0,8 | 2328 | Na blacie stoją karuzela próbek pod pokrywą, mikroskop i stojak fiolek. |
-| `bw_med_cart` | 0,6 × 0,9991 × 0,8992 | 1128 | Wózek ma trzy szuflady, uchwyt i statyw z workiem kroplówki. |
-| `bw_info_totem` | 0,8 × 2,2 × 0,3 | 352 | Płyta na stalowym cokole mieści ekran, czytnik i linię statusu. |
-| `bw_planter_bio` | 2,4 × 1,9049 × 2,4 | 4324 | Segmenty siedziska otaczają misę z paprociami i krzewem. |
-| `bw_helix_sculpture` | 3 × 8 × 3 | 11656 | Dwie stalowe wstęgi wykonują po dwa skręty wokół masztu, spięte szesnastoma szczeblami. |
+| Model                   | X × Y × Z [m]         | Trójkąty | Opis                                                                                    |
+| ----------------------- | --------------------- | -------: | --------------------------------------------------------------------------------------- |
+| `bw_door_portal`        | 4,6 × 3,7 × 0,6       |      616 | Ościeża mieszczą mleczne skrzydła po bokach przejścia 4,0 × 3,4 m.                      |
+| `bw_curtain_wall_frame` | 4 × 5 × 0,3           |      528 | Moduł stalowej fasady łączy dwa słupki trzema ryglami.                                  |
+| `bw_glass_balustrade`   | 4 × 1,1 × 0,12        |      708 | Szklana tafla stoi w czterech stopkach pod okrągłym pochwytem.                          |
+| `bw_ceiling_panel`      | 2,4 × 0,3 × 1,2       |     2208 | Cztery krótkie zawiesia podtrzymują oprawę z dwoma dyfuzorami.                          |
+| `bw_operating_table`    | 0,9 × 0,9994 × 2,1974 |     1316 | Kolumna teleskopowa podpiera cztery segmenty blatu i boczne szyny.                      |
+| `bw_surgical_robot`     | 2,4 × 2,8984 × 1,6108 |     4072 | Cztery ramiona narzędziowe i oddzielna lampa są skierowane do stołu po stronie +Z.      |
+| `bw_resonance_scanner`  | 2,8 × 2,5 × 3,4       |     2994 | Wysuwany stół wchodzi w otwór gantry o średnicy 1,1 m.                                  |
+| `bw_regen_pod`          | 1,3 × 2,5 × 1,3       |     4402 | Zielone obręcze oświetlają krawędzie szklanej kapsuły z pionowym leżem.                 |
+| `bw_regen_pod_open`     | 1,3 × 2,5 × 1,6       |     4586 | Odsunięta szyba odsłania rozpięte pasy, a obręcze są wygaszone.                         |
+| `bw_calibration_chair`  | 1,106 × 2,2 × 1,9828  |     2112 | Fotel ma otwarte obejmy nadgarstków i fioletową obręcz nad zagłówkiem.                  |
+| `bw_kamerton_cradle`    | 2,6 × 3,3 × 2,6       |     5028 | Trzy pylony otaczają puste leże, z przodu stoi ramka tabliczki 0,5 × 0,25 m.            |
+| `bw_pharmacy_dispenser` | 2,4 × 2,4 × 0,9       |     2542 | Za szybą widać podajnik i półki dawek, a pod nimi trzy szuflady.                        |
+| `bw_implant_showcase`   | 1 × 2,1 × 1           |     2560 | Proteza dłoni i przedramienia stoi pod kloszem nad podświetlanym cokołem.               |
+| `bw_lab_analyzer_bench` | 2,4 × 1,4996 × 0,8    |     2328 | Na blacie stoją karuzela próbek pod pokrywą, mikroskop i stojak fiolek.                 |
+| `bw_med_cart`           | 0,6 × 0,9991 × 0,8992 |     1128 | Wózek ma trzy szuflady, uchwyt i statyw z workiem kroplówki.                            |
+| `bw_info_totem`         | 0,8 × 2,2 × 0,3       |      352 | Płyta na stalowym cokole mieści ekran, czytnik i linię statusu.                         |
+| `bw_planter_bio`        | 2,4 × 1,9049 × 2,4    |     4324 | Segmenty siedziska otaczają misę z paprociami i krzewem.                                |
+| `bw_helix_sculpture`    | 3 × 8 × 3             |    11656 | Dwie stalowe wstęgi wykonują po dwa skręty wokół masztu, spięte szesnastoma szczeblami. |
 
 ## Port kontenerowy (arena Przejęcie)
 
@@ -1292,28 +1291,28 @@ oraz dłoń podpierającą: pomiar dla wszystkich broni jest w `docs/systems/han
 
 Zestaw `tools/blender/sets/bulwar_market.py` zapisuje GLB w `public/assets/models/city/` i trzy rzuty każdego modelu w `tools/blender/previews/bulwar/`. Wymiary poniżej zmierzono na wyeksportowanej geometrii. Środek podstawy wypada w początku układu, a front jest skierowany ku +Z.
 
-| ID | X × Y × Z [m] | Trójkąty | Opis |
-|---|---|---:|---|
-| `bw_targ_gate` | 8 × 6 × 1 | 4456 | Dwa obłożone deskami słupy kratowe niosą szyld, sześć lampionów i blaszany dach z podgiętymi końcami. |
-| `bw_targ_noodle_cart` | 2,6 × 2,5 × 1,5 | 3564 | Wózek ma dwa przykryte gary, jeden otwarty, chochlę i tablicę menu pod falistym daszkiem. |
-| `bw_targ_wok_station` | 1,8 × 2,1 × 0,9 | 1316 | Dwa woki stoją pod metalowym okapem, a wąż łączy palenisko z ochrową butlą. |
-| `bw_targ_stool_set` | 1,6 × 0,5 × 1,6 | 1196 | Cztery rozstawione stołki otaczają skrzynkę z miskami i pałeczkami. |
-| `bw_targ_tarp_canopy` | 4 × 3,6 × 3 | 4672 | Oliwkowe płótno o gładkich normalnych ugina się między czterema rurami z odciągami; dłuższe krawędzie mają postrzępione lambrekiny, pod spodem wisi pojedynczy lampion. |
-| `bw_targ_fish_table` | 2,4 × 1,1 × 1,2 | 3842 | Dziewięć wrzecionowatych ryb (gładkie tułowie, płetwy, skrzela) leży na jasnej pryzmie kruszonego lodu w pochylonej wannie, obok wagi i pojemnika. |
-| `bw_targ_hanging_rack` | 2,4 × 1,6 × 0,3 | 2036 | Na hakach pod szyną wiszą cztery spłaszczone, gładko cieniowane suszone ryby i dwie mechaniczne dłonie. |
-| `bw_targ_cold_door` | 2,4 × 2,6 × 0,3 | 624 | Izolowane drzwi na rolkach odsłaniają paski PCV, a nad dźwignią świeci błękitna dioda. |
-| `bw_targ_parts_stall` | 3 × 2,6 × 1,4 | 3784 | Przeszklona lada pokazuje protezy i moduły pod półkami z pojemnikami oraz trzema ekranami. |
-| `bw_targ_drawer_wall` | 3 × 2,8 × 0,5 | 3800 | W drewnianej ramie mieszczą się 42 opisane szufladki, z których kilka pozostawiono wysuniętych. |
-| `bw_targ_implant_chair` | 1,2 × 2,3 × 2,1 | 1772 | Połatany fotel ma trzy przegubowe narzędzia, klosz, tackę i wiadro. |
-| `bw_targ_curtain_screen` | 2,4 × 2,1 × 0,3 | 4540 | Oliwkowa zasłona o gładkich normalnych zwisa z rurowej ramy na kółkach; fałdy są ściągnięte przy kółkach, głębsze i nieregularne przy falującym rąbku. |
-| `bw_targ_tea_table` | 1,8 × 0,7 × 1,8 | 2072 | Cztery poduchy otaczają niski stół z tacą, czajnikiem i trzema czarkami. |
-| `bw_targ_tea_counter` | 3,6 × 2,4 × 1 | 4412 | Dwa samowary z kranikami stoją przed oświetlonym regałem z puszkami herbaty. |
-| `bw_targ_paper_lantern` | 0,5 × 0,9 × 0,5 | 396 | Ciepłobiały papierowy klosz ma cztery ciemne bambusowe żeberka, obręcze, zawiesie i chwost. |
-| `bw_targ_paper_lantern_amber` | 0,5 × 0,9 × 0,5 | 396 | Bursztynowy wariant ma te same żeberka i profil; ciemny szkielet dzieli świecący klosz, więc nie zlewa się w plamę. |
-| `bw_targ_crate_stack` | 1,2 × 1,5 × 0,9 | 1488 | Trzy przesunięte względem siebie ażurowe skrzynki; w górnej leży sześć żebrowanych, gładko cieniowanych dyń oliwkowych i ochrowych. |
-| `bw_targ_stage` | 8 × 5,2 × 5 | 3340 | Na podeście z desek stoi mównica między głośnikami i ekranami, pod kratownicą z czterema reflektorami. |
-| `bw_targ_neon_totem` | 1 × 6 × 0,6 | 912 | Pięć podświetlonych kasetonów wystaje na przemian po obu stronach masztu z antenami. |
-| `bw_targ_shrine` | 1 × 1,6 × 0,7 | 1928 | Drewniana kapliczka mieści kota z uniesioną łapą, miseczki i dwie bursztynowe świeczki. |
+| ID                            | X × Y × Z [m]   | Trójkąty | Opis                                                                                                                                                                    |
+| ----------------------------- | --------------- | -------: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `bw_targ_gate`                | 8 × 6 × 1       |     4456 | Dwa obłożone deskami słupy kratowe niosą szyld, sześć lampionów i blaszany dach z podgiętymi końcami.                                                                   |
+| `bw_targ_noodle_cart`         | 2,6 × 2,5 × 1,5 |     3564 | Wózek ma dwa przykryte gary, jeden otwarty, chochlę i tablicę menu pod falistym daszkiem.                                                                               |
+| `bw_targ_wok_station`         | 1,8 × 2,1 × 0,9 |     1316 | Dwa woki stoją pod metalowym okapem, a wąż łączy palenisko z ochrową butlą.                                                                                             |
+| `bw_targ_stool_set`           | 1,6 × 0,5 × 1,6 |     1196 | Cztery rozstawione stołki otaczają skrzynkę z miskami i pałeczkami.                                                                                                     |
+| `bw_targ_tarp_canopy`         | 4 × 3,6 × 3     |     4672 | Oliwkowe płótno o gładkich normalnych ugina się między czterema rurami z odciągami; dłuższe krawędzie mają postrzępione lambrekiny, pod spodem wisi pojedynczy lampion. |
+| `bw_targ_fish_table`          | 2,4 × 1,1 × 1,2 |     3842 | Dziewięć wrzecionowatych ryb (gładkie tułowie, płetwy, skrzela) leży na jasnej pryzmie kruszonego lodu w pochylonej wannie, obok wagi i pojemnika.                      |
+| `bw_targ_hanging_rack`        | 2,4 × 1,6 × 0,3 |     2036 | Na hakach pod szyną wiszą cztery spłaszczone, gładko cieniowane suszone ryby i dwie mechaniczne dłonie.                                                                 |
+| `bw_targ_cold_door`           | 2,4 × 2,6 × 0,3 |      624 | Izolowane drzwi na rolkach odsłaniają paski PCV, a nad dźwignią świeci błękitna dioda.                                                                                  |
+| `bw_targ_parts_stall`         | 3 × 2,6 × 1,4   |     3784 | Przeszklona lada pokazuje protezy i moduły pod półkami z pojemnikami oraz trzema ekranami.                                                                              |
+| `bw_targ_drawer_wall`         | 3 × 2,8 × 0,5   |     3800 | W drewnianej ramie mieszczą się 42 opisane szufladki, z których kilka pozostawiono wysuniętych.                                                                         |
+| `bw_targ_implant_chair`       | 1,2 × 2,3 × 2,1 |     1772 | Połatany fotel ma trzy przegubowe narzędzia, klosz, tackę i wiadro.                                                                                                     |
+| `bw_targ_curtain_screen`      | 2,4 × 2,1 × 0,3 |     4540 | Oliwkowa zasłona o gładkich normalnych zwisa z rurowej ramy na kółkach; fałdy są ściągnięte przy kółkach, głębsze i nieregularne przy falującym rąbku.                  |
+| `bw_targ_tea_table`           | 1,8 × 0,7 × 1,8 |     2072 | Cztery poduchy otaczają niski stół z tacą, czajnikiem i trzema czarkami.                                                                                                |
+| `bw_targ_tea_counter`         | 3,6 × 2,4 × 1   |     4412 | Dwa samowary z kranikami stoją przed oświetlonym regałem z puszkami herbaty.                                                                                            |
+| `bw_targ_paper_lantern`       | 0,5 × 0,9 × 0,5 |      396 | Ciepłobiały papierowy klosz ma cztery ciemne bambusowe żeberka, obręcze, zawiesie i chwost.                                                                             |
+| `bw_targ_paper_lantern_amber` | 0,5 × 0,9 × 0,5 |      396 | Bursztynowy wariant ma te same żeberka i profil; ciemny szkielet dzieli świecący klosz, więc nie zlewa się w plamę.                                                     |
+| `bw_targ_crate_stack`         | 1,2 × 1,5 × 0,9 |     1488 | Trzy przesunięte względem siebie ażurowe skrzynki; w górnej leży sześć żebrowanych, gładko cieniowanych dyń oliwkowych i ochrowych.                                     |
+| `bw_targ_stage`               | 8 × 5,2 × 5     |     3340 | Na podeście z desek stoi mównica między głośnikami i ekranami, pod kratownicą z czterema reflektorami.                                                                  |
+| `bw_targ_neon_totem`          | 1 × 6 × 0,6     |      912 | Pięć podświetlonych kasetonów wystaje na przemian po obu stronach masztu z antenami.                                                                                    |
+| `bw_targ_shrine`              | 1 × 1,6 × 0,7   |     1928 | Drewniana kapliczka mieści kota z uniesioną łapą, miseczki i dwie bursztynowe świeczki.                                                                                 |
 
 Po przeglądzie zrzutów run6 (XII 2026) poprawiono modele ocenione jako prymitywne: dynie w
 `bw_targ_crate_stack` (żebrowane lofty zamiast sześciościanów), ryby w `bw_targ_fish_table` i
@@ -1332,10 +1331,10 @@ rybnej to bloki `metal`/`plaster` z `_run6Dress.mjs`, nie modele.
 Zestaw `tools/blender/sets/kurogane_fusion.py` (katalog i budżety: `docs/maps/run8.md` §6.1,
 pomiary: `artifacts/models/fusion/manifest.json`). Po przeglądzie zrzutów run8 (XII 2026):
 
-| ID | X × Y × Z [m] | Trójkąty przed → po / budżet | Bajty GLB | Zmiana |
-|---|---|---:|---:|---|
-| `fus_junction_box` | 1,6 × 1,15 × 0,85 | 222 → 370 / 380 | 25700 | Szafa stoi na środku pomostów, więc ma detal z każdej strony: cokół, daszek, dwa peszle kablowe, żaluzje i żebra boczne, usztywnienia z tyłu. |
-| `fus_deuterium_cryo_tank` | 2,8 × 3,6 × 2,8 | 674 → 918 / 940 | 36680 | Kula z 18 ścianami i 11 przekrojami, gładko cieniowana (`SMOOTH` w eksporcie), właz z kołnierzem i stopy podpór. |
+| ID                        | X × Y × Z [m]     | Trójkąty przed → po / budżet | Bajty GLB | Zmiana                                                                                                                                        |
+| ------------------------- | ----------------- | ---------------------------: | --------: | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `fus_junction_box`        | 1,6 × 1,15 × 0,85 |              222 → 370 / 380 |     25700 | Szafa stoi na środku pomostów, więc ma detal z każdej strony: cokół, daszek, dwa peszle kablowe, żaluzje i żebra boczne, usztywnienia z tyłu. |
+| `fus_deuterium_cryo_tank` | 2,8 × 3,6 × 2,8   |              674 → 918 / 940 |     36680 | Kula z 18 ścianami i 11 przekrojami, gładko cieniowana (`SMOOTH` w eksporcie), właz z kołnierzem i stopy podpór.                              |
 
 AABB i wpisy `mapModelBounds.json` bez zmian. Beżowe, spękane filary (p029, p068, p069) to
 bloki `metal` 0,48 × 4,4 × 0,48 generatora (nie modele); „beżowe prostopadłościany ze skosem”
@@ -1415,46 +1414,46 @@ sylwetkę denek butelek, detale eksponatów, podpisy tablicy oraz zawiasy otwart
 Ręcznie sprawdź: sylwetki i detale z odległości FPP, przejścia przez portale,
 przezierność gablot i fasady oraz brak nakładania kabiny na proceduralne części windy.
 
-| Model i podgląd | X × Y × Z [m] | Trójkąty GLB | Budżet | Bajty GLB |
-| --- | --- | ---: | ---: | ---: |
-| [`res_forest_glass_facade`](../artifacts/models/residence/res_forest_glass_facade.png) | 4.00 × 4.80 × 0.36 | 224 | 380 | 19428 |
-| [`res_interior_door_frame`](../artifacts/models/residence/res_interior_door_frame.png) | 4.00 × 3.60 × 0.28 | 142 | 420 | 12776 |
-| [`res_glass_balustrade`](../artifacts/models/residence/res_glass_balustrade.png) | 4.00 × 1.10 × 0.16 | 130 | 260 | 11424 |
-| [`res_elevator_cab`](../artifacts/models/residence/res_elevator_cab.png) | 2.60 × 3.00 × 2.60 | 348 | 860 | 28924 |
-| [`res_elevator_shaft_door`](../artifacts/models/residence/res_elevator_shaft_door.png) | 3.20 × 3.20 × 0.34 | 240 | 480 | 21404 |
-| [`res_elevator_call_panel`](../artifacts/models/residence/res_elevator_call_panel.png) | 0.42 × 1.40 × 0.20 | 152 | 320 | 15900 |
-| [`res_fireplace_column`](../artifacts/models/residence/res_fireplace_column.png) | 2.80 × 9.60 × 1.80 | 494 | 940 | 32896 |
-| [`res_chandelier_linear`](../artifacts/models/residence/res_chandelier_linear.png) | 3.60 × 0.45 × 0.90 | 264 | 380 | 13436 |
-| [`res_recessed_led_strip`](../artifacts/models/residence/res_recessed_led_strip.png) | 3.00 × 0.25 × 0.40 | 66 | 180 | 7200 |
-| [`res_indoor_pool_basin`](../artifacts/models/residence/res_indoor_pool_basin.png) | 6.00 × 0.45 × 14.00 | 218 | 680 | 16840 |
-| [`res_pool_lounger`](../artifacts/models/residence/res_pool_lounger.png) | 0.95 × 0.85 × 2.10 | 398 | 420 | 25628 |
-| [`res_winter_garden_planter`](../artifacts/models/residence/res_winter_garden_planter.png) | 2.60 × 1.65 × 1.00 | 642 | 760 | 50624 |
-| [`res_biometric_arch`](../artifacts/models/residence/res_biometric_arch.png) | 3.40 × 2.70 × 1.20 | 178 | 520 | 15128 |
-| [`res_bonsai_pedestal`](../artifacts/models/residence/res_bonsai_pedestal.png) | 1.60 × 1.75 × 1.60 | 368 | 820 | 22932 |
-| [`res_luxury_sofa_l`](../artifacts/models/residence/res_luxury_sofa_l.png) | 3.80 × 0.95 × 2.40 | 718 | 780 | 42084 |
-| [`res_coffee_table_marble`](../artifacts/models/residence/res_coffee_table_marble.png) | 2.20 × 0.55 × 1.20 | 300 | 360 | 22376 |
-| [`res_grand_piano_holo`](../artifacts/models/residence/res_grand_piano_holo.png) | 2.20 × 1.45 × 2.60 | 844 | 980 | 49200 |
-| [`res_wall_art_triptych`](../artifacts/models/residence/res_wall_art_triptych.png) | 3.60 × 1.80 × 0.16 | 173 | 340 | 14196 |
-| [`res_dining_table_long`](../artifacts/models/residence/res_dining_table_long.png) | 2.00 × 1.05 × 5.20 | 752 | 1120 | 42744 |
-| [`res_kitchen_island`](../artifacts/models/residence/res_kitchen_island.png) | 3.80 × 1.15 × 1.60 | 498 | 860 | 30300 |
-| [`res_smart_fridge`](../artifacts/models/residence/res_smart_fridge.png) | 1.60 × 2.20 × 0.95 | 460 | 620 | 35720 |
-| [`res_armored_limo`](../artifacts/models/residence/res_armored_limo.png) | 5.40 × 1.65 × 2.30 | 1090 | 1240 | 62388 |
-| [`res_garage_tool_wall`](../artifacts/models/residence/res_garage_tool_wall.png) | 3.40 × 2.20 × 0.45 | 626 | 680 | 41944 |
-| [`res_investigation_board_iskra`](../artifacts/models/residence/res_investigation_board_iskra.png) | 3.20 × 1.80 × 0.22 | 587 | 740 | 37516 |
-| [`res_colonel_desk`](../artifacts/models/residence/res_colonel_desk.png) | 3.00 × 1.15 × 1.35 | 368 | 880 | 29544 |
-| [`res_bookshelf_wall`](../artifacts/models/residence/res_bookshelf_wall.png) | 3.20 × 2.80 × 0.75 | 576 | 760 | 36308 |
-| [`res_holo_globe_stand`](../artifacts/models/residence/res_holo_globe_stand.png) | 1.40 × 1.60 × 1.40 | 404 | 640 | 19680 |
-| [`res_trophy_case_tall`](../artifacts/models/residence/res_trophy_case_tall.png) | 2.40 × 2.40 × 0.85 | 485 | 840 | 32276 |
-| [`res_armor_display_stand`](../artifacts/models/residence/res_armor_display_stand.png) | 1.60 × 2.35 × 1.20 | 936 | 960 | 53660 |
-| [`res_master_bed_king`](../artifacts/models/residence/res_master_bed_king.png) | 2.80 × 1.25 × 2.60 | 620 | 680 | 40804 |
-| [`res_wardrobe_glass`](../artifacts/models/residence/res_wardrobe_glass.png) | 3.20 × 2.40 × 0.85 | 497 | 740 | 31480 |
-| [`res_sauna_cabin`](../artifacts/models/residence/res_sauna_cabin.png) | 2.80 × 2.40 × 2.20 | 528 | 820 | 34620 |
-| [`res_interrogation_chair`](../artifacts/models/residence/res_interrogation_chair.png) | 1.25 × 1.45 × 1.35 | 508 | 960 | 36008 |
-| [`res_instrument_trolley`](../artifacts/models/residence/res_instrument_trolley.png) | 1.40 × 1.05 × 0.75 | 450 | 720 | 31532 |
-| [`res_holding_cage_bars`](../artifacts/models/residence/res_holding_cage_bars.png) | 4.00 × 3.40 × 0.22 | 418 | 540 | 27152 |
-| [`res_recording_console`](../artifacts/models/residence/res_recording_console.png) | 2.40 × 1.25 × 0.90 | 426 | 780 | 29852 |
-| [`res_wine_rack_wall`](../artifacts/models/residence/res_wine_rack_wall.png) | 3.20 × 2.80 × 0.65 | 780 | 880 | 40928 |
-| [`res_cctv_monitor_wall`](../artifacts/models/residence/res_cctv_monitor_wall.png) | 4.00 × 2.40 × 0.25 | 372 | 440 | 25328 |
+| Model i podgląd                                                                                    | X × Y × Z [m]       | Trójkąty GLB | Budżet | Bajty GLB |
+| -------------------------------------------------------------------------------------------------- | ------------------- | -----------: | -----: | --------: |
+| [`res_forest_glass_facade`](../artifacts/models/residence/res_forest_glass_facade.png)             | 4.00 × 4.80 × 0.36  |          224 |    380 |     19428 |
+| [`res_interior_door_frame`](../artifacts/models/residence/res_interior_door_frame.png)             | 4.00 × 3.60 × 0.28  |          142 |    420 |     12776 |
+| [`res_glass_balustrade`](../artifacts/models/residence/res_glass_balustrade.png)                   | 4.00 × 1.10 × 0.16  |          130 |    260 |     11424 |
+| [`res_elevator_cab`](../artifacts/models/residence/res_elevator_cab.png)                           | 2.60 × 3.00 × 2.60  |          348 |    860 |     28924 |
+| [`res_elevator_shaft_door`](../artifacts/models/residence/res_elevator_shaft_door.png)             | 3.20 × 3.20 × 0.34  |          240 |    480 |     21404 |
+| [`res_elevator_call_panel`](../artifacts/models/residence/res_elevator_call_panel.png)             | 0.42 × 1.40 × 0.20  |          152 |    320 |     15900 |
+| [`res_fireplace_column`](../artifacts/models/residence/res_fireplace_column.png)                   | 2.80 × 9.60 × 1.80  |          494 |    940 |     32896 |
+| [`res_chandelier_linear`](../artifacts/models/residence/res_chandelier_linear.png)                 | 3.60 × 0.45 × 0.90  |          264 |    380 |     13436 |
+| [`res_recessed_led_strip`](../artifacts/models/residence/res_recessed_led_strip.png)               | 3.00 × 0.25 × 0.40  |           66 |    180 |      7200 |
+| [`res_indoor_pool_basin`](../artifacts/models/residence/res_indoor_pool_basin.png)                 | 6.00 × 0.45 × 14.00 |          218 |    680 |     16840 |
+| [`res_pool_lounger`](../artifacts/models/residence/res_pool_lounger.png)                           | 0.95 × 0.85 × 2.10  |          398 |    420 |     25628 |
+| [`res_winter_garden_planter`](../artifacts/models/residence/res_winter_garden_planter.png)         | 2.60 × 1.65 × 1.00  |          642 |    760 |     50624 |
+| [`res_biometric_arch`](../artifacts/models/residence/res_biometric_arch.png)                       | 3.40 × 2.70 × 1.20  |          178 |    520 |     15128 |
+| [`res_bonsai_pedestal`](../artifacts/models/residence/res_bonsai_pedestal.png)                     | 1.60 × 1.75 × 1.60  |          368 |    820 |     22932 |
+| [`res_luxury_sofa_l`](../artifacts/models/residence/res_luxury_sofa_l.png)                         | 3.80 × 0.95 × 2.40  |          718 |    780 |     42084 |
+| [`res_coffee_table_marble`](../artifacts/models/residence/res_coffee_table_marble.png)             | 2.20 × 0.55 × 1.20  |          300 |    360 |     22376 |
+| [`res_grand_piano_holo`](../artifacts/models/residence/res_grand_piano_holo.png)                   | 2.20 × 1.45 × 2.60  |          844 |    980 |     49200 |
+| [`res_wall_art_triptych`](../artifacts/models/residence/res_wall_art_triptych.png)                 | 3.60 × 1.80 × 0.16  |          173 |    340 |     14196 |
+| [`res_dining_table_long`](../artifacts/models/residence/res_dining_table_long.png)                 | 2.00 × 1.05 × 5.20  |          752 |   1120 |     42744 |
+| [`res_kitchen_island`](../artifacts/models/residence/res_kitchen_island.png)                       | 3.80 × 1.15 × 1.60  |          498 |    860 |     30300 |
+| [`res_smart_fridge`](../artifacts/models/residence/res_smart_fridge.png)                           | 1.60 × 2.20 × 0.95  |          460 |    620 |     35720 |
+| [`res_armored_limo`](../artifacts/models/residence/res_armored_limo.png)                           | 5.40 × 1.65 × 2.30  |         1090 |   1240 |     62388 |
+| [`res_garage_tool_wall`](../artifacts/models/residence/res_garage_tool_wall.png)                   | 3.40 × 2.20 × 0.45  |          626 |    680 |     41944 |
+| [`res_investigation_board_iskra`](../artifacts/models/residence/res_investigation_board_iskra.png) | 3.20 × 1.80 × 0.22  |          587 |    740 |     37516 |
+| [`res_colonel_desk`](../artifacts/models/residence/res_colonel_desk.png)                           | 3.00 × 1.15 × 1.35  |          368 |    880 |     29544 |
+| [`res_bookshelf_wall`](../artifacts/models/residence/res_bookshelf_wall.png)                       | 3.20 × 2.80 × 0.75  |          576 |    760 |     36308 |
+| [`res_holo_globe_stand`](../artifacts/models/residence/res_holo_globe_stand.png)                   | 1.40 × 1.60 × 1.40  |          404 |    640 |     19680 |
+| [`res_trophy_case_tall`](../artifacts/models/residence/res_trophy_case_tall.png)                   | 2.40 × 2.40 × 0.85  |          485 |    840 |     32276 |
+| [`res_armor_display_stand`](../artifacts/models/residence/res_armor_display_stand.png)             | 1.60 × 2.35 × 1.20  |          936 |    960 |     53660 |
+| [`res_master_bed_king`](../artifacts/models/residence/res_master_bed_king.png)                     | 2.80 × 1.25 × 2.60  |          620 |    680 |     40804 |
+| [`res_wardrobe_glass`](../artifacts/models/residence/res_wardrobe_glass.png)                       | 3.20 × 2.40 × 0.85  |          497 |    740 |     31480 |
+| [`res_sauna_cabin`](../artifacts/models/residence/res_sauna_cabin.png)                             | 2.80 × 2.40 × 2.20  |          528 |    820 |     34620 |
+| [`res_interrogation_chair`](../artifacts/models/residence/res_interrogation_chair.png)             | 1.25 × 1.45 × 1.35  |          508 |    960 |     36008 |
+| [`res_instrument_trolley`](../artifacts/models/residence/res_instrument_trolley.png)               | 1.40 × 1.05 × 0.75  |          450 |    720 |     31532 |
+| [`res_holding_cage_bars`](../artifacts/models/residence/res_holding_cage_bars.png)                 | 4.00 × 3.40 × 0.22  |          418 |    540 |     27152 |
+| [`res_recording_console`](../artifacts/models/residence/res_recording_console.png)                 | 2.40 × 1.25 × 0.90  |          426 |    780 |     29852 |
+| [`res_wine_rack_wall`](../artifacts/models/residence/res_wine_rack_wall.png)                       | 3.20 × 2.80 × 0.65  |          780 |    880 |     40928 |
+| [`res_cctv_monitor_wall`](../artifacts/models/residence/res_cctv_monitor_wall.png)                 | 4.00 × 2.40 × 0.25  |          372 |    440 |     25328 |
 
 ### Rezydencja — druga partia wyposażenia (31 modeli)
 
@@ -1496,40 +1495,40 @@ oraz czytelność drobnych przedmiotów z kamery FPP.
 
 Pełny raport drugiej partii: [batch2-report.md](../artifacts/models/residence/batch2-report.md).
 
-| Model / PNG | X x Y x Z (m) | Tri | Limit tri | Bajty |
-|---|---|---:|---:|---:|
-| [res_dining_chair](../artifacts/models/residence/res_dining_chair.png) | 0.62 x 0.96 x 0.66 | 286 | 520 | 18324 |
-| [res_lounge_armchair](../artifacts/models/residence/res_lounge_armchair.png) | 1.12 x 1.02 x 1.08 | 558 | 700 | 32556 |
-| [res_freestanding_tub](../artifacts/models/residence/res_freestanding_tub.png) | 2.20 x 0.85 x 1.20 | 558 | 980 | 32732 |
-| [res_whisky_bar_counter](../artifacts/models/residence/res_whisky_bar_counter.png) | 3.20 x 1.42 x 1.20 | 754 | 1100 | 47468 |
-| [res_tactical_gun_cabinet](../artifacts/models/residence/res_tactical_gun_cabinet.png) | 2.20 x 2.20 x 0.80 | 626 | 1120 | 43572 |
-| [res_interrogation_lamp](../artifacts/models/residence/res_interrogation_lamp.png) | 0.86 x 0.63 x 0.86 | 480 | 620 | 26764 |
-| [res_zen_water_wall](../artifacts/models/residence/res_zen_water_wall.png) | 2.60 x 2.80 x 0.85 | 428 | 760 | 27892 |
-| [res_blade_display_pedestal](../artifacts/models/residence/res_blade_display_pedestal.png) | 1.20 x 1.45 x 1.20 | 368 | 700 | 25244 |
-| [res_coat_closet](../artifacts/models/residence/res_coat_closet.png) | 1.80 x 2.40 x 0.72 | 370 | 760 | 25076 |
-| [res_dining_credenza](../artifacts/models/residence/res_dining_credenza.png) | 3.08 x 1.27 x 0.80 | 768 | 1120 | 45548 |
-| [res_drone_charging_dock](../artifacts/models/residence/res_drone_charging_dock.png) | 1.70 x 1.60 x 1.20 | 520 | 980 | 31312 |
-| [res_ev_charger_pillar](../artifacts/models/residence/res_ev_charger_pillar.png) | 0.90 x 1.60 x 0.57 | 256 | 760 | 20256 |
-| [res_floor_drain_grate](../artifacts/models/residence/res_floor_drain_grate.png) | 1.40 x 0.06 x 1.40 | 344 | 480 | 21256 |
-| [res_foyer_console](../artifacts/models/residence/res_foyer_console.png) | 2.10 x 1.77 x 0.55 | 463 | 760 | 30828 |
-| [res_kitchen_cabinet_bank](../artifacts/models/residence/res_kitchen_cabinet_bank.png) | 3.60 x 2.40 x 0.68 | 622 | 1000 | 39304 |
-| [res_luxury_watch_case](../artifacts/models/residence/res_luxury_watch_case.png) | 1.65 x 1.17 x 0.78 | 668 | 980 | 41352 |
-| [res_marble_vanity](../artifacts/models/residence/res_marble_vanity.png) | 2.80 x 2.10 x 0.75 | 632 | 1100 | 39756 |
-| [res_oneway_mirror](../artifacts/models/residence/res_oneway_mirror.png) | 3.20 x 2.00 x 0.18 | 72 | 240 | 9236 |
-| [res_security_console](../artifacts/models/residence/res_security_console.png) | 3.20 x 1.35 x 1.40 | 548 | 1120 | 36216 |
-| [res_tasting_island](../artifacts/models/residence/res_tasting_island.png) | 3.40 x 1.10 x 1.60 | 956 | 1240 | 54024 |
-| [res_wine_barrel_rack](../artifacts/models/residence/res_wine_barrel_rack.png) | 2.40 x 1.65 x 1.10 | 1058 | 1240 | 50576 |
-| [res_side_table](../artifacts/models/residence/res_side_table.png) | 0.76 x 0.57 x 0.76 | 370 | 700 | 21992 |
-| [res_arc_floor_lamp](../artifacts/models/residence/res_arc_floor_lamp.png) | 1.80 x 2.00 x 0.64 | 724 | 980 | 40252 |
-| [res_table_lamp](../artifacts/models/residence/res_table_lamp.png) | 0.50 x 0.63 x 0.50 | 500 | 760 | 28724 |
-| [res_nightstand](../artifacts/models/residence/res_nightstand.png) | 0.68 x 0.60 x 0.54 | 250 | 480 | 19696 |
-| [res_bar_stool](../artifacts/models/residence/res_bar_stool.png) | 0.56 x 1.04 x 0.58 | 244 | 560 | 16464 |
-| [res_tv_acoustic_wall](../artifacts/models/residence/res_tv_acoustic_wall.png) | 3.60 x 2.70 x 0.55 | 434 | 760 | 29436 |
-| [res_ficus_planter](../artifacts/models/residence/res_ficus_planter.png) | 1.25 x 1.90 x 1.25 | 928 | 1000 | 65212 |
-| [res_abstract_sculpture](../artifacts/models/residence/res_abstract_sculpture.png) | 0.90 x 1.82 x 0.80 | 534 | 1100 | 31604 |
-| [res_ottoman](../artifacts/models/residence/res_ottoman.png) | 0.88 x 0.44 x 0.86 | 308 | 420 | 18864 |
-| [res_decor_shelf](../artifacts/models/residence/res_decor_shelf.png) | 1.90 x 2.22 x 0.50 | 600 | 980 | 37680 |
-| **SUMA: 31** | | **16053** | | **989148** |
+| Model / PNG                                                                                | X x Y x Z (m)      |       Tri | Limit tri |      Bajty |
+| ------------------------------------------------------------------------------------------ | ------------------ | --------: | --------: | ---------: |
+| [res_dining_chair](../artifacts/models/residence/res_dining_chair.png)                     | 0.62 x 0.96 x 0.66 |       286 |       520 |      18324 |
+| [res_lounge_armchair](../artifacts/models/residence/res_lounge_armchair.png)               | 1.12 x 1.02 x 1.08 |       558 |       700 |      32556 |
+| [res_freestanding_tub](../artifacts/models/residence/res_freestanding_tub.png)             | 2.20 x 0.85 x 1.20 |       558 |       980 |      32732 |
+| [res_whisky_bar_counter](../artifacts/models/residence/res_whisky_bar_counter.png)         | 3.20 x 1.42 x 1.20 |       754 |      1100 |      47468 |
+| [res_tactical_gun_cabinet](../artifacts/models/residence/res_tactical_gun_cabinet.png)     | 2.20 x 2.20 x 0.80 |       626 |      1120 |      43572 |
+| [res_interrogation_lamp](../artifacts/models/residence/res_interrogation_lamp.png)         | 0.86 x 0.63 x 0.86 |       480 |       620 |      26764 |
+| [res_zen_water_wall](../artifacts/models/residence/res_zen_water_wall.png)                 | 2.60 x 2.80 x 0.85 |       428 |       760 |      27892 |
+| [res_blade_display_pedestal](../artifacts/models/residence/res_blade_display_pedestal.png) | 1.20 x 1.45 x 1.20 |       368 |       700 |      25244 |
+| [res_coat_closet](../artifacts/models/residence/res_coat_closet.png)                       | 1.80 x 2.40 x 0.72 |       370 |       760 |      25076 |
+| [res_dining_credenza](../artifacts/models/residence/res_dining_credenza.png)               | 3.08 x 1.27 x 0.80 |       768 |      1120 |      45548 |
+| [res_drone_charging_dock](../artifacts/models/residence/res_drone_charging_dock.png)       | 1.70 x 1.60 x 1.20 |       520 |       980 |      31312 |
+| [res_ev_charger_pillar](../artifacts/models/residence/res_ev_charger_pillar.png)           | 0.90 x 1.60 x 0.57 |       256 |       760 |      20256 |
+| [res_floor_drain_grate](../artifacts/models/residence/res_floor_drain_grate.png)           | 1.40 x 0.06 x 1.40 |       344 |       480 |      21256 |
+| [res_foyer_console](../artifacts/models/residence/res_foyer_console.png)                   | 2.10 x 1.77 x 0.55 |       463 |       760 |      30828 |
+| [res_kitchen_cabinet_bank](../artifacts/models/residence/res_kitchen_cabinet_bank.png)     | 3.60 x 2.40 x 0.68 |       622 |      1000 |      39304 |
+| [res_luxury_watch_case](../artifacts/models/residence/res_luxury_watch_case.png)           | 1.65 x 1.17 x 0.78 |       668 |       980 |      41352 |
+| [res_marble_vanity](../artifacts/models/residence/res_marble_vanity.png)                   | 2.80 x 2.10 x 0.75 |       632 |      1100 |      39756 |
+| [res_oneway_mirror](../artifacts/models/residence/res_oneway_mirror.png)                   | 3.20 x 2.00 x 0.18 |        72 |       240 |       9236 |
+| [res_security_console](../artifacts/models/residence/res_security_console.png)             | 3.20 x 1.35 x 1.40 |       548 |      1120 |      36216 |
+| [res_tasting_island](../artifacts/models/residence/res_tasting_island.png)                 | 3.40 x 1.10 x 1.60 |       956 |      1240 |      54024 |
+| [res_wine_barrel_rack](../artifacts/models/residence/res_wine_barrel_rack.png)             | 2.40 x 1.65 x 1.10 |      1058 |      1240 |      50576 |
+| [res_side_table](../artifacts/models/residence/res_side_table.png)                         | 0.76 x 0.57 x 0.76 |       370 |       700 |      21992 |
+| [res_arc_floor_lamp](../artifacts/models/residence/res_arc_floor_lamp.png)                 | 1.80 x 2.00 x 0.64 |       724 |       980 |      40252 |
+| [res_table_lamp](../artifacts/models/residence/res_table_lamp.png)                         | 0.50 x 0.63 x 0.50 |       500 |       760 |      28724 |
+| [res_nightstand](../artifacts/models/residence/res_nightstand.png)                         | 0.68 x 0.60 x 0.54 |       250 |       480 |      19696 |
+| [res_bar_stool](../artifacts/models/residence/res_bar_stool.png)                           | 0.56 x 1.04 x 0.58 |       244 |       560 |      16464 |
+| [res_tv_acoustic_wall](../artifacts/models/residence/res_tv_acoustic_wall.png)             | 3.60 x 2.70 x 0.55 |       434 |       760 |      29436 |
+| [res_ficus_planter](../artifacts/models/residence/res_ficus_planter.png)                   | 1.25 x 1.90 x 1.25 |       928 |      1000 |      65212 |
+| [res_abstract_sculpture](../artifacts/models/residence/res_abstract_sculpture.png)         | 0.90 x 1.82 x 0.80 |       534 |      1100 |      31604 |
+| [res_ottoman](../artifacts/models/residence/res_ottoman.png)                               | 0.88 x 0.44 x 0.86 |       308 |       420 |      18864 |
+| [res_decor_shelf](../artifacts/models/residence/res_decor_shelf.png)                       | 1.90 x 2.22 x 0.50 |       600 |       980 |      37680 |
+| **SUMA: 31**                                                                               |                    | **16053** |           | **989148** |
 
 Łącznie: **15342 trójkątów**, **1028172 bajtów GLB**. Wszystkie modele mieszczą się w indywidualnych budżetach.
 
@@ -1557,43 +1556,43 @@ je o 90°. Wagon otwarty ma drzwi otwarte po stronie −Z. `met_escalator` to bi
 0,9 m na obu końcach (dolny podest y 0,05, górny y 5,31). Modele sufitowe (`met_lamp_pendant`,
 `met_hanging_banner`, `met_pipe_run_ceiling`) sięgają górą AABB do stropu.
 
-| Model | AABB x × y × z (m) | Trójkąty |
-|---|---|---|
-| [met_bench_station](../artifacts/models/metro_kamienna/met_bench_station.png) | 2.35 × 0.88 × 0.68 | 952 |
-| [met_bunk_bed](../artifacts/models/metro_kamienna/met_bunk_bed.png) | 2.08 × 1.94 × 0.92 | 1272 |
-| [met_cable_bundle_wall](../artifacts/models/metro_kamienna/met_cable_bundle_wall.png) | 4.02 × 0.49 × 0.23 | 2332 |
-| [met_column_tiled](../artifacts/models/metro_kamienna/met_column_tiled.png) | 1.20 × 6.00 × 1.20 | 4432 |
-| [met_curtain_rail](../artifacts/models/metro_kamienna/met_curtain_rail.png) | 2.00 × 2.00 × 0.22 | 2084 |
-| [met_departure_board](../artifacts/models/metro_kamienna/met_departure_board.png) | 8.00 × 2.00 × 0.34 | 2603 |
-| [met_drafting_table](../artifacts/models/metro_kamienna/met_drafting_table.png) | 2.20 × 1.48 × 1.26 | 1574 |
-| [met_escalator](../artifacts/models/metro_kamienna/met_escalator.png) | 1.60 × 6.31 × 12.59 | 4528 |
-| [met_footbridge](../artifacts/models/metro_kamienna/met_footbridge.png) | 4.00 × 1.45 × 2.40 | 2148 |
-| [met_gallery_railing](../artifacts/models/metro_kamienna/met_gallery_railing.png) | 4.00 × 1.10 × 0.18 | 616 |
-| [met_grate_ceiling](../artifacts/models/metro_kamienna/met_grate_ceiling.png) | 3.60 × 0.26 × 2.40 | 1084 |
-| [met_hanging_banner](../artifacts/models/metro_kamienna/met_hanging_banner.png) | 2.40 × 2.91 × 0.10 | 1049 |
-| [met_kiosk_shutter](../artifacts/models/metro_kamienna/met_kiosk_shutter.png) | 3.10 × 2.60 × 1.50 | 553 |
-| [met_ladder_steel](../artifacts/models/metro_kamienna/met_ladder_steel.png) | 0.76 × 3.20 × 0.90 | 2164 |
-| [met_lamp_pendant](../artifacts/models/metro_kamienna/met_lamp_pendant.png) | 0.62 × 1.50 × 0.62 | 704 |
-| [met_pipe_run_ceiling](../artifacts/models/metro_kamienna/met_pipe_run_ceiling.png) | 4.00 × 0.68 × 0.95 | 1476 |
-| [met_platform_edge](../artifacts/models/metro_kamienna/met_platform_edge.png) | 4.00 × 0.30 × 1.00 | 2144 |
-| [met_rubble_pile](../artifacts/models/metro_kamienna/met_rubble_pile.png) | 2.25 × 0.56 × 1.43 | 552 |
-| [met_sandbag_wall](../artifacts/models/metro_kamienna/met_sandbag_wall.png) | 2.03 × 0.78 × 0.58 | 2268 |
-| [met_shrine_candles](../artifacts/models/metro_kamienna/met_shrine_candles.png) | 1.30 × 0.59 × 0.63 | 2444 |
-| [met_signal_lamp](../artifacts/models/metro_kamienna/met_signal_lamp.png) | 0.55 × 2.37 × 0.61 | 848 |
-| [met_stairs_steel](../artifacts/models/metro_kamienna/met_stairs_steel.png) | 1.80 × 6.53 × 9.00 | 2648 |
-| [met_station_clock](../artifacts/models/metro_kamienna/met_station_clock.png) | 1.47 × 1.13 × 0.36 | 2632 |
-| [met_ticket_booth](../artifacts/models/metro_kamienna/met_ticket_booth.png) | 2.80 × 2.62 × 2.10 | 780 |
-| [met_ticket_gate](../artifacts/models/metro_kamienna/met_ticket_gate.png) | 0.94 × 1.11 × 1.42 | 356 |
-| [met_track_buffer](../artifacts/models/metro_kamienna/met_track_buffer.png) | 2.90 × 1.54 × 1.80 | 1312 |
-| [met_track_segment](../artifacts/models/metro_kamienna/met_track_segment.png) | 4.00 × 0.30 × 2.50 | 1624 |
-| [met_train_cab](../artifacts/models/metro_kamienna/met_train_cab.png) | 2.80 × 3.60 × 1.98 | 2323 |
-| [met_train_car](../artifacts/models/metro_kamienna/met_train_car.png) | 13.50 × 3.60 × 2.80 | 6888 |
-| [met_train_car_open](../artifacts/models/metro_kamienna/met_train_car_open.png) | 13.50 × 3.60 × 2.80 | 8464 |
-| [met_tunnel_portal](../artifacts/models/metro_kamienna/met_tunnel_portal.png) | 8.00 × 6.00 × 1.77 | 2032 |
-| [met_vault_coffer_bay](../artifacts/models/metro_kamienna/met_vault_coffer_bay.png) | 8.00 × 6.12 × 26.00 | 3300 |
-| [met_vault_rib](../artifacts/models/metro_kamienna/met_vault_rib.png) | 0.80 × 12.00 × 26.00 | 1344 |
-| [met_wall_tile_arch](../artifacts/models/metro_kamienna/met_wall_tile_arch.png) | 5.40 × 4.40 × 0.61 | 3132 |
-| **SUMA: 34** | | **74662** |
+| Model                                                                                 | AABB x × y × z (m)   | Trójkąty  |
+| ------------------------------------------------------------------------------------- | -------------------- | --------- |
+| [met_bench_station](../artifacts/models/metro_kamienna/met_bench_station.png)         | 2.35 × 0.88 × 0.68   | 952       |
+| [met_bunk_bed](../artifacts/models/metro_kamienna/met_bunk_bed.png)                   | 2.08 × 1.94 × 0.92   | 1272      |
+| [met_cable_bundle_wall](../artifacts/models/metro_kamienna/met_cable_bundle_wall.png) | 4.02 × 0.49 × 0.23   | 2332      |
+| [met_column_tiled](../artifacts/models/metro_kamienna/met_column_tiled.png)           | 1.20 × 6.00 × 1.20   | 4432      |
+| [met_curtain_rail](../artifacts/models/metro_kamienna/met_curtain_rail.png)           | 2.00 × 2.00 × 0.22   | 2084      |
+| [met_departure_board](../artifacts/models/metro_kamienna/met_departure_board.png)     | 8.00 × 2.00 × 0.34   | 2603      |
+| [met_drafting_table](../artifacts/models/metro_kamienna/met_drafting_table.png)       | 2.20 × 1.48 × 1.26   | 1574      |
+| [met_escalator](../artifacts/models/metro_kamienna/met_escalator.png)                 | 1.60 × 6.31 × 12.59  | 4528      |
+| [met_footbridge](../artifacts/models/metro_kamienna/met_footbridge.png)               | 4.00 × 1.45 × 2.40   | 2148      |
+| [met_gallery_railing](../artifacts/models/metro_kamienna/met_gallery_railing.png)     | 4.00 × 1.10 × 0.18   | 616       |
+| [met_grate_ceiling](../artifacts/models/metro_kamienna/met_grate_ceiling.png)         | 3.60 × 0.26 × 2.40   | 1084      |
+| [met_hanging_banner](../artifacts/models/metro_kamienna/met_hanging_banner.png)       | 2.40 × 2.91 × 0.10   | 1049      |
+| [met_kiosk_shutter](../artifacts/models/metro_kamienna/met_kiosk_shutter.png)         | 3.10 × 2.60 × 1.50   | 553       |
+| [met_ladder_steel](../artifacts/models/metro_kamienna/met_ladder_steel.png)           | 0.76 × 3.20 × 0.90   | 2164      |
+| [met_lamp_pendant](../artifacts/models/metro_kamienna/met_lamp_pendant.png)           | 0.62 × 1.50 × 0.62   | 704       |
+| [met_pipe_run_ceiling](../artifacts/models/metro_kamienna/met_pipe_run_ceiling.png)   | 4.00 × 0.68 × 0.95   | 1476      |
+| [met_platform_edge](../artifacts/models/metro_kamienna/met_platform_edge.png)         | 4.00 × 0.30 × 1.00   | 2144      |
+| [met_rubble_pile](../artifacts/models/metro_kamienna/met_rubble_pile.png)             | 2.25 × 0.56 × 1.43   | 552       |
+| [met_sandbag_wall](../artifacts/models/metro_kamienna/met_sandbag_wall.png)           | 2.03 × 0.78 × 0.58   | 2268      |
+| [met_shrine_candles](../artifacts/models/metro_kamienna/met_shrine_candles.png)       | 1.30 × 0.59 × 0.63   | 2444      |
+| [met_signal_lamp](../artifacts/models/metro_kamienna/met_signal_lamp.png)             | 0.55 × 2.37 × 0.61   | 848       |
+| [met_stairs_steel](../artifacts/models/metro_kamienna/met_stairs_steel.png)           | 1.80 × 6.53 × 9.00   | 2648      |
+| [met_station_clock](../artifacts/models/metro_kamienna/met_station_clock.png)         | 1.47 × 1.13 × 0.36   | 2632      |
+| [met_ticket_booth](../artifacts/models/metro_kamienna/met_ticket_booth.png)           | 2.80 × 2.62 × 2.10   | 780       |
+| [met_ticket_gate](../artifacts/models/metro_kamienna/met_ticket_gate.png)             | 0.94 × 1.11 × 1.42   | 356       |
+| [met_track_buffer](../artifacts/models/metro_kamienna/met_track_buffer.png)           | 2.90 × 1.54 × 1.80   | 1312      |
+| [met_track_segment](../artifacts/models/metro_kamienna/met_track_segment.png)         | 4.00 × 0.30 × 2.50   | 1624      |
+| [met_train_cab](../artifacts/models/metro_kamienna/met_train_cab.png)                 | 2.80 × 3.60 × 1.98   | 2323      |
+| [met_train_car](../artifacts/models/metro_kamienna/met_train_car.png)                 | 13.50 × 3.60 × 2.80  | 6888      |
+| [met_train_car_open](../artifacts/models/metro_kamienna/met_train_car_open.png)       | 13.50 × 3.60 × 2.80  | 8464      |
+| [met_tunnel_portal](../artifacts/models/metro_kamienna/met_tunnel_portal.png)         | 8.00 × 6.00 × 1.77   | 2032      |
+| [met_vault_coffer_bay](../artifacts/models/metro_kamienna/met_vault_coffer_bay.png)   | 8.00 × 6.12 × 26.00  | 3300      |
+| [met_vault_rib](../artifacts/models/metro_kamienna/met_vault_rib.png)                 | 0.80 × 12.00 × 26.00 | 1344      |
+| [met_wall_tile_arch](../artifacts/models/metro_kamienna/met_wall_tile_arch.png)       | 5.40 × 4.40 × 0.61   | 3132      |
+| **SUMA: 34**                                                                          |                      | **74662** |
 
 ## Stacja maglevu (run9)
 
@@ -1605,35 +1604,89 @@ Zestaw obejmuje 29 pozycji z §3.1 i osobny bursztynowy wariant lampy. Blender z
 
 Wymiary pochodzą z pomiaru GLB przez `tools/levels/mapModelBounds.mjs`. Kabina ma wierzch posadzki na 0 m i spód na −0,08 m. Jej rzut frontowy pokazuje wejście od północy (−Z). W portalu węzły `door_left` i `door_right` mają początki lokalne przy x = −0,55 i +0,55 m.
 
-| ID | X × Y × Z [m] | Trójkąty | Opis podglądu |
-|---|---|---:|---|
-| `bw_stn_ticket_gate` | 1,3 × 1,1 × 1,6 | 596 | Dwa stalowe korpusy mają złote opaski, czytniki i zielone strzałki przy złożonych skrzydłach. |
-| `bw_stn_ticket_machine` | 0,9 × 1,9 × 0,7 | 350 | Pod daszkiem widać ekran w mosiężnej ramce, klawiaturę i wysuniętą tackę. |
-| `bw_stn_ticket_window` | 2,4 × 2,6 × 0,5 | 680 | Nad drewnianym cokołem biegnie lada, a pod żaluzją widać otwór mowny ze złotą obręczą. |
-| `bw_stn_departure_board` | 6 × 2,4 × 0,4 | 2376 | Dwa zawiesia podtrzymują osiem rzędów klapek i zegar segmentowy. |
-| `bw_stn_hall_clock` | 1,8 × 2,6 × 1,8 | 804 | Na czterech ścianach wiszącego zegara jasne tarcze odcinają się od bursztynowych wskazówek. |
-| `bw_stn_bench` | 2,4 × 0,95 × 0,7 | 376 | Drewniane listwy opierają się na wygiętych bokach z trzema podłokietnikami. |
-| `bw_stn_platform_bench` | 3 × 2,3 × 0,9 | 572 | Ławkę osłania przeszklony wiatrołap z daszkiem i ramką rozkładu. |
-| `bw_stn_kiosk` | 2,6 × 2,7 × 1,8 | 844 | Na ladzie stoją ukośne rzędy gazet, a w głębi widać napoje pod listwą chłodziarki. |
-| `bw_stn_milk_bar_counter` | 3,6 × 2,3 × 1,1 | 1004 | Prążkowana lada mieści witrynę z talerzami, dwa bemary i kasę pod tablicą menu. |
-| `bw_stn_bar_table` | 1,6 × 1,05 × 1,6 | 876 | Cztery stołki otaczają okrągły blat z pierogami, kubkami i serwetnikiem. |
-| `bw_stn_vending` | 1 × 1,95 × 0,8 | 848 | Za szybą widać rzędy puszek, z prawej przyciski, a u dołu klapę odbioru. |
-| `bw_stn_locker_wall` | 3 × 2,4 × 0,6 | 878 | Wśród dwudziestu skrytek trzy mają uchylone drzwi, a w dolnej stoi walizka. |
-| `bw_stn_luggage_cart` | 1,5 × 1,5 × 0,8 | 780 | Na wózku z wysokim uchwytem stoją trzy spięte walizki i fioletowa torba. |
-| `bw_stn_suitcase_pile` | 1,4 × 1 × 1 | 668 | Otwarta walizka pokazuje złożone ubrania, a obok stosu leży plecak z kieszenią. |
-| `bw_stn_lost_found_shelf` | 2,4 × 2,2 × 0,6 | 892 | Na regale widać parasole, kapelusze, dłoń w pudełku, pluszowego misia i czajnik. |
-| `bw_stn_scanner_arch` | 1,4 × 2,5 × 1 | 238 | Dwie kolumny z zielonymi listwami stoją na gumowej macie, obok przejścia widać ekran. |
-| `bw_stn_queue_post_set` | 2,4 × 1 × 0,5 | 700 | Oliwkowa taśma lekko ugina się między mosiężnymi słupkami na talerzowych podstawach. |
-| `bw_stn_screening_booth` | 2 × 2,4 × 2 | 596 | Za częściowo zsuniętą zasłoną widać fotel, monitor i przegubowe ramię skanera. |
-| `bw_stn_sleep_pods` | 2,4 × 2,6 × 2,2 | 2138 | Drabinka dzieli cztery obramowane kapsuły, a pod podniesioną roletą widać posłanie. |
-| `bw_stn_waiting_seats` | 2,6 × 0,95 × 0,7 | 808 | Cztery oliwkowe kubełki stoją na wspólnej belce, z gazetą na siedzeniu i torbą pod spodem. |
-| `bw_stn_platform_pylon` | 0,9 × 3,4 × 0,5 | 230 | Pylon ma kwadratowy kaseton, ekran odjazdów, kratkę głośnika i bursztynowy przycisk. |
-| `bw_stn_seat_row` | 2 × 1,25 × 0,6 | 792 | Trzy granatowe fotele mają osobne zagłówki i uchwyty, a pod belką biegnie żebrowany grzejnik. |
-| `bw_stn_handrail_set` | 0,5 × 2,3 × 2 | 724 | Na rurze między dwoma drążkami wiszą cztery trójkątne uchwyty. |
-| `bw_stn_pendant_lamp` | 0,9 × 1,4 × 0,9 | 720 | Mleczną kulę trzyma mosiężna korona z sześcioma łapkami i długim prętem. |
-| `bw_stn_pendant_lamp_amber` | 0,9 × 1,4 × 0,9 | 720 | Bursztynowy klosz ma tę samą koronę, łapki i podsufitkę. |
-| `bw_stn_wet_floor_set` | 1,6 × 0,7 × 1,2 | 796 | Przy ochrowym stojaku oparto mop, obok leżą szmata i przewrócone wiadro. |
-| `bw_stn_info_totem` | 0,8 × 2,4 × 0,4 | 208 | Smukły totem ma ramę mapy, podświetlone krawędzie, przycisk pomocy i szczeliny głośnika. |
-| `bw_elevator_cab` | 2,6 × 2,9 × 2,6 | 800 | Przez otwarte wejście widać boazerię, mosiężne poręcze, przeszklenia i panel z dwoma przyciskami. |
-| `bw_elevator_shaft_door` | 3 × 3,2 × 0,35 | 404 | Kamienne ościeża otaczają przeszklone skrzydła, nad nimi jest półokrągły wskaźnik ze wskazówką. |
-| `bw_elevator_call_panel` | 0,45 × 1,45 × 0,22 | 186 | Pochylony mosiężny pylon ma ekranik, bursztynowy przycisk i dwa pionowe intarsjowane paski. |
+| ID                          | X × Y × Z [m]      | Trójkąty | Opis podglądu                                                                                     |
+| --------------------------- | ------------------ | -------: | ------------------------------------------------------------------------------------------------- |
+| `bw_stn_ticket_gate`        | 1,3 × 1,1 × 1,6    |      596 | Dwa stalowe korpusy mają złote opaski, czytniki i zielone strzałki przy złożonych skrzydłach.     |
+| `bw_stn_ticket_machine`     | 0,9 × 1,9 × 0,7    |      350 | Pod daszkiem widać ekran w mosiężnej ramce, klawiaturę i wysuniętą tackę.                         |
+| `bw_stn_ticket_window`      | 2,4 × 2,6 × 0,5    |      680 | Nad drewnianym cokołem biegnie lada, a pod żaluzją widać otwór mowny ze złotą obręczą.            |
+| `bw_stn_departure_board`    | 6 × 2,4 × 0,4      |     2376 | Dwa zawiesia podtrzymują osiem rzędów klapek i zegar segmentowy.                                  |
+| `bw_stn_hall_clock`         | 1,8 × 2,6 × 1,8    |      804 | Na czterech ścianach wiszącego zegara jasne tarcze odcinają się od bursztynowych wskazówek.       |
+| `bw_stn_bench`              | 2,4 × 0,95 × 0,7   |      376 | Drewniane listwy opierają się na wygiętych bokach z trzema podłokietnikami.                       |
+| `bw_stn_platform_bench`     | 3 × 2,3 × 0,9      |      572 | Ławkę osłania przeszklony wiatrołap z daszkiem i ramką rozkładu.                                  |
+| `bw_stn_kiosk`              | 2,6 × 2,7 × 1,8    |      844 | Na ladzie stoją ukośne rzędy gazet, a w głębi widać napoje pod listwą chłodziarki.                |
+| `bw_stn_milk_bar_counter`   | 3,6 × 2,3 × 1,1    |     1004 | Prążkowana lada mieści witrynę z talerzami, dwa bemary i kasę pod tablicą menu.                   |
+| `bw_stn_bar_table`          | 1,6 × 1,05 × 1,6   |      876 | Cztery stołki otaczają okrągły blat z pierogami, kubkami i serwetnikiem.                          |
+| `bw_stn_vending`            | 1 × 1,95 × 0,8     |      848 | Za szybą widać rzędy puszek, z prawej przyciski, a u dołu klapę odbioru.                          |
+| `bw_stn_locker_wall`        | 3 × 2,4 × 0,6      |      878 | Wśród dwudziestu skrytek trzy mają uchylone drzwi, a w dolnej stoi walizka.                       |
+| `bw_stn_luggage_cart`       | 1,5 × 1,5 × 0,8    |      780 | Na wózku z wysokim uchwytem stoją trzy spięte walizki i fioletowa torba.                          |
+| `bw_stn_suitcase_pile`      | 1,4 × 1 × 1        |      668 | Otwarta walizka pokazuje złożone ubrania, a obok stosu leży plecak z kieszenią.                   |
+| `bw_stn_lost_found_shelf`   | 2,4 × 2,2 × 0,6    |      892 | Na regale widać parasole, kapelusze, dłoń w pudełku, pluszowego misia i czajnik.                  |
+| `bw_stn_scanner_arch`       | 1,4 × 2,5 × 1      |      238 | Dwie kolumny z zielonymi listwami stoją na gumowej macie, obok przejścia widać ekran.             |
+| `bw_stn_queue_post_set`     | 2,4 × 1 × 0,5      |      700 | Oliwkowa taśma lekko ugina się między mosiężnymi słupkami na talerzowych podstawach.              |
+| `bw_stn_screening_booth`    | 2 × 2,4 × 2        |      596 | Za częściowo zsuniętą zasłoną widać fotel, monitor i przegubowe ramię skanera.                    |
+| `bw_stn_sleep_pods`         | 2,4 × 2,6 × 2,2    |     2138 | Drabinka dzieli cztery obramowane kapsuły, a pod podniesioną roletą widać posłanie.               |
+| `bw_stn_waiting_seats`      | 2,6 × 0,95 × 0,7   |      808 | Cztery oliwkowe kubełki stoją na wspólnej belce, z gazetą na siedzeniu i torbą pod spodem.        |
+| `bw_stn_platform_pylon`     | 0,9 × 3,4 × 0,5    |      230 | Pylon ma kwadratowy kaseton, ekran odjazdów, kratkę głośnika i bursztynowy przycisk.              |
+| `bw_stn_seat_row`           | 2 × 1,25 × 0,6     |      792 | Trzy granatowe fotele mają osobne zagłówki i uchwyty, a pod belką biegnie żebrowany grzejnik.     |
+| `bw_stn_handrail_set`       | 0,5 × 2,3 × 2      |      724 | Na rurze między dwoma drążkami wiszą cztery trójkątne uchwyty.                                    |
+| `bw_stn_pendant_lamp`       | 0,9 × 1,4 × 0,9    |      720 | Mleczną kulę trzyma mosiężna korona z sześcioma łapkami i długim prętem.                          |
+| `bw_stn_pendant_lamp_amber` | 0,9 × 1,4 × 0,9    |      720 | Bursztynowy klosz ma tę samą koronę, łapki i podsufitkę.                                          |
+| `bw_stn_wet_floor_set`      | 1,6 × 0,7 × 1,2    |      796 | Przy ochrowym stojaku oparto mop, obok leżą szmata i przewrócone wiadro.                          |
+| `bw_stn_info_totem`         | 0,8 × 2,4 × 0,4    |      208 | Smukły totem ma ramę mapy, podświetlone krawędzie, przycisk pomocy i szczeliny głośnika.          |
+| `bw_elevator_cab`           | 2,6 × 2,9 × 2,6    |      800 | Przez otwarte wejście widać boazerię, mosiężne poręcze, przeszklenia i panel z dwoma przyciskami. |
+| `bw_elevator_shaft_door`    | 3 × 3,2 × 0,35     |      404 | Kamienne ościeża otaczają przeszklone skrzydła, nad nimi jest półokrągły wskaźnik ze wskazówką.   |
+| `bw_elevator_call_panel`    | 0,45 × 1,45 × 0,22 |      186 | Pochylony mosiężny pylon ma ekranik, bursztynowy przycisk i dwa pionowe intarsjowane paski.       |
+
+## Złomowisko Kurogane Arms (boss2, `junk_*`)
+
+Skrypt `tools/blender/sets/scrapyard.py` (opcje `--only`, `--no-preview`, `--views`):
+
+```bash
+"D:/Blender/blender.exe" -b --factory-startup --python tools/blender/sets/scrapyard.py
+```
+
+Wynik: `public/assets/models/city/junk_*.glb`, podglądy `tools/blender/previews/city/junk_*.png`, obrysy
+w `src/data/render/mapModelBounds.json`; prefiks `junk_` jest w `CITY_MODEL_PREFIXES`
+(`src/render/cityModels.ts`), więc modele działają też jako `model` bloku z kolizją pudełkiem.
+Origin w środku podstawy (y = 0), przód +Z; wyjątek: przeładowarka ma origin w osi obrotnicy.
+
+| Model                                       | X × Y × Z [m]                           | Trójkąty    |
+| ------------------------------------------- | --------------------------------------- | ----------- |
+| `junk_crushed_car_a/_b/_c` (pakiet z prasy) | ~4,0 × 0,66 × 2,2                       | 1432–1496   |
+| `junk_car_stack` (4 pakiety, płaska góra)   | 4,20 × 2,36 × 2,16                      | 5472        |
+| `junk_bale_a/_b/_c`                         | 2,15 × 1,34 × ~2,0                      | 1236        |
+| `junk_tire_pile`                            | 2,61 × 1,41 × 2,09                      | 2496        |
+| `junk_scrap_heap_small` / `_large`          | 2,9 × 1,6 × 2,8 / 7,6 × 4,7 × 7,2       | 1442 / 5518 |
+| `junk_car_crusher`                          | 7,07 × 5,64 × 3,82                      | 4140        |
+| `junk_magnet_crane` (wysięgnik do z = 11,1) | 4,27 × 9,37 × 14,58                     | 5356        |
+| `junk_mech_hulk_fallen` / `_kneel`          | 5,95 × 2,27 × 4,32 / 7,64 × 6,25 × 6,87 | 3372 / 3316 |
+
+Pojedyncze pakiety aut i stos opon przekraczają budżet 1500 trójkątów rekwizytu (limity skryptu 1800 i
+2800, build przerywa się po przekroczeniu). `modelAudit` zgłasza `inwardNormals` 0,48 dla przeładowarki —
+ten sam fałszywy alarm co przy `port_gantry_crane` i `build_tower_crane` (długie cienkie elementy).
+
+## Złomiarz — stary mech bojowy Kurogane Arms (boss2, `enemy_scrap_mech`)
+
+Skrypt `tools/blender/sets/scrapmech.py` (opcje `--no-preview`, `--views KATALOG` — przód, bok, tył, góra
+oraz pozy celowania z otwartymi lukami i chodu):
+
+```bash
+"D:/Blender/blender.exe" -b --factory-startup --python-exit-code 1 --python tools/blender/sets/scrapmech.py
+```
+
+Wynik: `public/assets/models/enemy_scrap_mech.glb` (16 020 trójkątów, limit skryptu 25 000;
+3,86 × 5,02 × 2,47 m z anteną i kominami), podgląd `tools/blender/previews/enemy_scrap_mech.png`.
+Pole `model` w `scrapMech.json` się nie zmienia — model ładuje sam `ScrapMechView`, a do czasu
+wczytania (i bez przeglądarki, w testach) pokazuje bryłę zastępczą z prymitywów.
+
+Węzły to puste przeguby o nazwach części i przesunięciach grup widoku: `hips` → `torso`
+(→ `head` → `head_lamp`, `hatch_belly`, `hatch_back`, `arm_{L,R}_upper` → `arm_{L,R}_gun`
+→ `arm_{L,R}_muzzle`) oraz `leg_{L,R}_thigh` → `_shin` → `_foot`. Strona L = +X. Dzieci przegubu to
+siatki `<część>__<materiał>` z tożsamościowym transformem; widok wpina je do swoich grup, więc
+animacje proceduralne działają bez zmian. Karabin leży wzdłuż -Y łokcia, pusty `arm_*_muzzle`
+(y = -2,27) wyznacza początek błysku. Klapa brzucha rośnie w górę od zawiasu (otwiera się jak rampa
+do przodu), klapa ula na plecach — w górę od zawiasu u dołu (odchyla się do tyłu).
+
+Materiały po nazwie: `armor` (tekstura `mech_armor`, UV z rzutu pudełkowego, 0,55 kafla na metr),
+`frame`, `accent` (ochra), `glow` (bursztyn, pulsuje z okiem), `hot` (żar luków, kominów i wylotów).
+`modelAudit` zgłasza tylko `emptyNode` dla dwóch pustych wylotów (zamierzone).

@@ -42,16 +42,28 @@ it('waliduje oba motywy, zachowuje white i odrzuca niepoprawne parametry', () =>
     'kuroganeFusion',
     'kuroganeResidence',
     'neonStreet',
+    'scrapyard',
+    'simulation',
     'white',
   ]);
   for (const theme of themeDefinitions.values())
     expect(themeSchema.safeParse(theme).success).toBe(true);
   const white = themeDefinitions.get('white')!;
-  // Pola niezależne od motywu: reaktor i stożki kamer M16.
-  const { fusionReactor, stealthCone, ...themeDefaults } = defaults;
+  // Pola niezależne od motywu: reaktor, stożki kamer M16 i oprawa areny symulacji.
+  const {
+    fusionReactor,
+    stealthCone,
+    simulation,
+    paragon,
+    scrapMech,
+    ...themeDefaults
+  } = defaults;
   expect(white.render).toEqual(themeDefaults);
   expect(tuning.render.fusionReactor).toBe(fusionReactor);
   expect(tuning.render.stealthCone).toBe(stealthCone);
+  expect(tuning.render.simulation).toBe(simulation);
+  expect(tuning.render.paragon).toBe(paragon);
+  expect(tuning.render.scrapMech).toBe(scrapMech);
   expect(() => loadThemeDefinitions([white, white])).toThrow('Powtórzony');
   expect(
     themeSchema.safeParse({ ...white, rain: { ...white.rain, density: 2 } })
