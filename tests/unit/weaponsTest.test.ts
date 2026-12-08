@@ -77,11 +77,11 @@ it('podłącza wybrane rdzenie do ciężkiego ciosu, parowania i mocy na strzeln
   advance(1, { ...firing, pressed: new Set(['attack']) });
   advance(40, firing);
   advance(45);
-  expect(scene.query('dummyHp')).toEqual([52, 52, 100, 100]);
+  expect(scene.query('dummyHp')).toEqual([52, 52, 100, 100, 100]);
   cores.command(['blade', 'homingMirror']);
   commands.execute('parry-shot');
   advance(15, { ...input, held: new Set(['block']) });
-  expect(scene.query('dummyHp')).toEqual([0, 52, 100, 100]);
+  expect(scene.query('dummyHp')).toEqual([0, 52, 100, 100, 100]);
   cores.command(['power', 'echo']);
   const charges: (number | null)[] = [];
   bus.on('power_echo_charge', (event) => charges.push(event.charge));
@@ -117,7 +117,7 @@ it('registers, loads scene data, switches on weapon1..3 pressed and retains heat
   expect(scene.query('slots')).toEqual(data.slots);
   expect(scene.query('weapon')).toBe('pistol');
   expect(scene.query('dummyHp')).toEqual(
-    data.dummyPositions.map(() => data.dummy.maxHealth),
+    Array(data.dummyPositions.length + 1).fill(data.dummy.maxHealth),
   );
   scene.step(0, firing);
   expect(scene.query('shots')).toBe(0);
@@ -202,14 +202,14 @@ it('fires a piercing round through the row, leaves the dummy behind the wall unh
   scene.step(SIM_DT, firing);
   for (let i = 0; i < 15; i++) scene.step(SIM_DT, firing);
   expect(scene.query('shots')).toBe(1);
-  expect(scene.query('dummyHp')).toEqual([20, 40, 55, 100]);
+  expect(scene.query('dummyHp')).toEqual([20, 40, 55, 100, 100]);
   expect(scene.query('activeProjectiles')).toBe(0);
   for (let i = 0; i < 60; i++) scene.step(SIM_DT, input);
   scene.step(SIM_DT, firing);
   for (let i = 0; i < 15; i++) scene.step(SIM_DT, input);
-  expect(scene.query('dummyHp')).toEqual([0, 0, 10, 100]);
+  expect(scene.query('dummyHp')).toEqual([0, 0, 10, 100, 100]);
   for (let i = 0; i < 120; i++) scene.step(SIM_DT, input);
-  expect(scene.query('dummyHp')).toEqual([100, 100, 10, 100]);
+  expect(scene.query('dummyHp')).toEqual([100, 100, 10, 100, 100]);
   expect(scene.query('missing')).toBeUndefined();
   scene.render(0.5);
   const sharedDispose = vi.spyOn(getMaterial('interactive'), 'dispose');
@@ -234,17 +234,17 @@ it('fires a piercing round through the row, leaves the dummy behind the wall unh
   expect(camera.children).toEqual([cameraChild]);
   expect(commands.help()).toBe('');
   expect(document.querySelector('[aria-label="Broń i ciepło"]')).toBeNull();
-  expect(despawn).toHaveBeenCalledTimes(6);
+  expect(despawn).toHaveBeenCalledTimes(7);
 });
 
 it('exposes beam and EMP through commands, ticks laser damage and shows overload from the grenade', async () => {
   const { scene, commands, bus } = await setup();
   expect(commands.execute('weapon beam')).toContain('Laser ciągły');
   for (let i = 0; i < 60; i++) scene.step(SIM_DT, firing);
-  expect(scene.query('dummyHp')).toEqual([60, 100, 100, 100]);
+  expect(scene.query('dummyHp')).toEqual([60, 100, 100, 100, 100]);
   expect(scene.query('beam')).toMatchObject({ active: true });
   scene.step(0, firing);
-  expect(scene.query('dummyHp')).toEqual([60, 100, 100, 100]);
+  expect(scene.query('dummyHp')).toEqual([60, 100, 100, 100, 100]);
   commands.execute('weapon emp');
   const explosion = vi.fn();
   bus.on('explosion', explosion);
@@ -295,6 +295,6 @@ it('beam range and the first wall collider protect the dummy behind the wall', a
   };
   expect(closeBeam.to.z).toBeCloseTo(-10.75);
   expect(closeBeam.from.z - closeBeam.to.z).toBeLessThan(12);
-  expect(scene.query('dummyHp')).toEqual([0, 0, 0, 100]);
+  expect(scene.query('dummyHp')).toEqual([0, 0, 0, 100, 100]);
   expect(dealt).not.toHaveBeenCalled();
 });

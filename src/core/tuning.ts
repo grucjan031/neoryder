@@ -1390,6 +1390,12 @@ export const tuning = {
       penaltyS: 0.35,
     },
     coolDelayS: 0.25,
+    headshotMultiplier: 2,
+    sprintSpreadScale: 1.5,
+    airSpreadScale: 2,
+    crosshairPxPerDeg: 3,
+    movingThresholdMps: 0.01,
+    headshotTone: { fromHz: 1480, toHz: 2050, durationS: 0.075, gain: 0.7 },
     /** Bufor spustu broni półautomatycznej: klik w ostatnich s odnowienia strzela po jego końcu. */
     triggerBufferS: 0.15,
     clusterDelayMinS: 0.3,

@@ -7,16 +7,16 @@ zajęty), **2 — broń główna**, **3 — broń podręczna**. Każda broń ma 
 `category`, a `src/data/weaponCategories.json` przypisuje kategorii klasę slotu
 (`primary` albo `sidearm`) i kolejność w warsztacie:
 
-| Kategoria | Klasa | Bronie |
-| --- | --- | --- |
-| `rifle` — Karabiny | główna | `rifle` |
-| `smg` — Pistolety maszynowe | główna | `smg` |
-| `shotgun` — Strzelby | główna | `scatter` |
-| `sniper` — Snajperki i kusze | główna | `sniper`, `crossbow` |
-| `energy` — Broń energetyczna | główna | `beam`, `arcCaster` |
-| `launcher` — Granatniki | główna | `emp`, `clusterLauncher` |
-| `pistol` — Pistolety | podręczna | `blaster`, `pistol` |
-| `revolver` — Rewolwery | podręczna | `revolver` |
+| Kategoria                    | Klasa     | Bronie                   |
+| ---------------------------- | --------- | ------------------------ |
+| `rifle` — Karabiny           | główna    | `rifle`                  |
+| `smg` — Pistolety maszynowe  | główna    | `smg`                    |
+| `shotgun` — Strzelby         | główna    | `scatter`                |
+| `sniper` — Snajperki i kusze | główna    | `sniper`, `crossbow`     |
+| `energy` — Broń energetyczna | główna    | `beam`, `arcCaster`      |
+| `launcher` — Granatniki      | główna    | `emp`, `clusterLauncher` |
+| `pistol` — Pistolety         | podręczna | `blaster`, `pistol`      |
+| `revolver` — Rewolwery       | podręczna | `revolver`               |
 
 Reguły (`src/combat/weapons/weaponSlots.ts`, czyste funkcje): zestaw ma 1–2
 bronie, najwyżej jedną podręczną; drugą broń główną (w slocie 3, zamiast
@@ -193,16 +193,16 @@ wypaść w środku krzyża kontrolnego.
 
 Wszystkie dane mają tag `#gun`. Wstępny balans względem blastera (F2-18 dopracuje TTK):
 
-| ID / nazwa              | Tryb / spust      | Obrażenia  | Strzały/s | Ciepło | Prędkość m/s | Życie s | Półkąt ° | Parametry                                                               |
-| ----------------------- | ----------------- | ---------- | --------- | ------ | ------------ | ------- | -------- | ----------------------------------------------------------------------- |
-| `blaster` / Blaster     | projectile / auto | 20         | 6         | 14     | 60           | 2       | 0,6      | Bez zmiany zachowania F1.                                               |
-| `pistol` / Pistolet     | projectile / semi | 32         | 4         | 9      | 70           | 2       | 0,35     | Mocniejszy i oszczędniejszy pojedynczy strzał.                          |
-| `rifle` / Karabin       | projectile / auto | 12         | 10        | 10     | 75           | 2       | 1,1      | Szybka seria, mniejsze obrażenia pocisku.                               |
-| `scatter` / Rozpraszacz | spread / semi     | 10 na śrut | 1,5       | 28     | 45           | 0,3     | 6        | 8 śrutów, maksymalny zasięg 13,5 m.                                     |
-| `sniper` / Snajperka    | pierce / semi     | 80         | 0,8       | 45     | 180          | 2       | 0        | 3 cele; spadek 0,25: obrażenia 80 → 60 → 45; odnowienie 1,25 s (F2-18). |
-| `revolver` / Rewolwer | projectile / semi | 58 | 1,9 | 20 | 95 | 2 | 0,2 | Do dwóch celów, drugi otrzymuje 70% obrażeń. |
-| `smg` / Pistolet maszynowy | projectile / auto | 8 | 15 | 5,5 | 65 | 1,2 | 2,4 | Szybka seria na bliski dystans. |
-| `crossbow` / Kusza magnetyczna | pierce / semi | 95 | 0,9 | 38 | 60 | 2,5 | 0 | Do czterech celów, spadek obrażeń o 15% na cel i ogłuszenie na 0,5 s. |
+| ID / nazwa                     | Tryb / spust      | Obrażenia  | Strzały/s | Ciepło | Prędkość m/s | Życie s | Półkąt ° | Parametry                                                               |
+| ------------------------------ | ----------------- | ---------- | --------- | ------ | ------------ | ------- | -------- | ----------------------------------------------------------------------- |
+| `blaster` / Blaster            | projectile / auto | 20         | 6         | 14     | 60           | 2       | 0,6      | Bez zmiany zachowania F1.                                               |
+| `pistol` / Pistolet            | projectile / semi | 32         | 4         | 9      | 70           | 2       | 0,35     | Mocniejszy i oszczędniejszy pojedynczy strzał.                          |
+| `rifle` / Karabin              | projectile / auto | 12         | 10        | 10     | 75           | 2       | 1,1      | Szybka seria, mniejsze obrażenia pocisku.                               |
+| `scatter` / Rozpraszacz        | spread / semi     | 10 na śrut | 1,5       | 28     | 45           | 0,3     | 6        | 8 śrutów, maksymalny zasięg 13,5 m.                                     |
+| `sniper` / Snajperka           | pierce / semi     | 80         | 0,8       | 45     | 180          | 2       | 0        | 3 cele; spadek 0,25: obrażenia 80 → 60 → 45; odnowienie 1,25 s (F2-18). |
+| `revolver` / Rewolwer          | projectile / semi | 58         | 1,9       | 20     | 95           | 2       | 0,2      | Do dwóch celów, drugi otrzymuje 70% obrażeń.                            |
+| `smg` / Pistolet maszynowy     | projectile / auto | 8          | 15        | 5,5    | 65           | 1,2     | 2,4      | Szybka seria na bliski dystans.                                         |
+| `crossbow` / Kusza magnetyczna | pierce / semi     | 95         | 0,9       | 38     | 60           | 2,5     | 0        | Do czterech celów, spadek obrażeń o 15% na cel i ogłuszenie na 0,5 s.   |
 
 ## Ciepło
 
@@ -526,3 +526,13 @@ W poligonie `?scene=weapons-test&debug=1` wybierz np. `weapon rifle`, następnie
 `recoilScale` (odrzut widoku FPP), `hipSpreadScale` (rozrzut bez celowania, mnożnik
 `spreadDeg`; w pełnym celowaniu działa `aimSpreadScale`) i `heatCapacityScale` (mnożnik
 pojemności cieplnej). Wszystkie opcjonalne, domyślnie 1.
+
+## System broni B — strzelanie
+
+Dystans pocisku jest sumą odcinków promienia Rapier aż do kontaktu. Między startM i endM obrażenia maleją liniowo do minScale, a następnie mnożone są przez współczynnik strefy. Granaty zachowują własne obrażenia kontaktowe i eksplozję.
+
+Półkąt = (spreadDeg + bloom × współczynnik ADS dla bloom) × współczynnik celowania × współczynnik ruchu. Chodzenie, sprint i lot mnożą rozrzut, a kara zanika liniowo przy dobyciu celownika. Każdy strzał dodaje perShotDeg do limitu maxDeg. Powrót zaczyna się po coolDelayS. M417N w spoczynku ma 2° z biodra i 0,064° w pełnym ADS.
+
+Pion pierwszego strzału mnoży firstShotScale, a poziom losuje strumień RNG broni. Po puszczeniu spustu wraca tylko nieskompensowany pion. W FAMAS jeden klik zleca całą serię, a przegrzanie ją kończy. coolingScale skaluje szybkość chłodzenia, overheatLockScale czas blokady.
+
+Sprawdzenie w 30 s. Na strzelnicy `?scene=range&debug=1` wpisz `weapon rifle`. Oddaj serię w tarczę na 10 m, potem wyceluj przez przyrządy w tarczę na 50 m. Porównaj `query('spread')` i `query('lastHit')`. Komenda `recoil reset` cofa nieskompensowany pion.

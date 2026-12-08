@@ -27,6 +27,11 @@ import type { WeaponDefinition } from './weaponSchema';
 import { blasterDefinition } from './weaponSchema';
 
 export interface ProjectileSpec {
+  damageFalloff?: Extract<
+    WeaponDefinition,
+    { fireMode: 'projectile' }
+  >['damageFalloff'];
+  headshotMultiplier?: number;
   powerId?: string;
   weaponId?: string;
   owner: EntityId;
@@ -72,6 +77,12 @@ export interface ProjectileHit {
 export type ProjectileInterceptor = (hit: ProjectileHit) => boolean;
 
 interface Projectile {
+  distanceM: number;
+  damageFalloff?: Extract<
+    WeaponDefinition,
+    { fireMode: 'projectile' }
+  >['damageFalloff'];
+  headshotMultiplier?: number;
   powerId?: string;
   weaponId?: string;
   id: EntityId | null;
@@ -133,6 +144,7 @@ export class ProjectileSystem {
         speed: 0,
         damage: 0,
         tags: [],
+        distanceM: 0,
         remainingS: 0,
         lifetimeS: 0,
         order: 0,
@@ -169,6 +181,9 @@ export class ProjectileSystem {
       firearmKnockback: spec.team === 'player' && spec.tags.includes('#gun'),
       speed: spec.speed,
       damage: spec.damage,
+      distanceM: 0,
+      damageFalloff: spec.damageFalloff,
+      headshotMultiplier: spec.headshotMultiplier,
       tags: [...spec.tags],
       remainingS: spec.lifetimeS ?? blasterDefinition.projectileLifetimeS,
       lifetimeS: spec.lifetimeS ?? blasterDefinition.projectileLifetimeS,
@@ -414,10 +429,24 @@ export class ProjectileSystem {
             y: p.pos.y + p.dir.y * hit.timeOfImpact,
             z: p.pos.z + p.dir.z * hit.timeOfImpact,
           };
-          const amount = p.damage * (box?.multiplier ?? 1);
+          p.distanceM += hit.timeOfImpact;
+          const curve = p.damageFalloff;
+          const progress =
+            curve && p.distanceM > curve.startM
+              ? Math.min(
+                  1,
+                  (p.distanceM - curve.startM) / (curve.endM - curve.startM),
+                )
+              : 0;
+          const zone = box?.headshot
+            ? (p.headshotMultiplier ?? box.multiplier)
+            : (box?.multiplier ?? 1);
+          const amount =
+            p.damage * (1 - progress * (1 - (curve?.minScale ?? 1))) * zone;
           const weapons = this.tuning.weapons;
           const info = {
             amount,
+            distanceM: p.distanceM,
             powerId: p.powerId,
             source: p.owner,
             weaponId: p.weaponId,
@@ -530,6 +559,8 @@ export class ProjectileSystem {
                   owner: p.owner,
                   powerId: p.powerId,
                   weaponId: p.weaponId,
+                  headshotMultiplier: p.headshotMultiplier,
+                  damageFalloff: p.damageFalloff,
                   team: p.team,
                   origin: point,
                   dir: { ...p.dir },
@@ -564,6 +595,7 @@ export class ProjectileSystem {
               });
           continue;
         }
+        p.distanceM += distance;
         p.pos.x += p.dir.x * distance;
         p.pos.y += p.dir.y * distance;
         p.pos.z += p.dir.z * distance;

@@ -117,3 +117,7 @@ subskrypcje i napis oraz zwalnia zasoby przy `dispose`.
 
 `tests/unit/damageTest.test.ts` sprawdza scenę z prawdziwym Rapierem w Node,
 a `tests/e2e/damageTest.spec.ts` weryfikuje ładowanie i trafienie w przeglądarce.
+
+## Trafienia broni palnej w głowę
+
+Pociski karabinów najpierw skalują obrażenia dystansem. Dla strefy głowy korzystają z headshotMultiplier broni lub wartości tuning.weapons.headshotMultiplier (2). Wiązka i pierwszy kontakt łuku korzystają z tuningu. Dalsze przeskoki łuku trafiają cel bez premii strefowej.

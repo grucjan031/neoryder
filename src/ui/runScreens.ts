@@ -1,3 +1,4 @@
+import { progression } from '../progression/progressionSchema';
 import copy from '../data/ui/gameplay.pl.json';
 import { implantDefinitions } from '../progression/implants';
 import { moduleDefinitions } from '../progression/moduleSchema';
@@ -73,6 +74,8 @@ const text = z
     credits: z.string(),
     layer: z.string(),
     kills: z.string(),
+    headshots: z.string(),
+    headshotData: z.string(),
     time: z.string(),
     heal: z.string(),
     upgrade: z.string(),
@@ -327,6 +330,15 @@ export class HtmlRunScreens implements RunScreens {
         for (const [label, value] of [
           [text.time, time],
           [text.kills, String(summary.kills)],
+          [
+            text.headshots,
+            fill(text.headshotData, {
+              n: summary.headshotKills ?? 0,
+              data:
+                (summary.headshotKills ?? 0) *
+                progression.rewards.dataPerHeadshotKill,
+            }),
+          ],
           [text.rooms, String(summary.roomsCleared)],
           [text.layer, String(summary.layerReached)],
         ] as const)

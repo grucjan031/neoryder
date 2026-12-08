@@ -94,6 +94,7 @@ export const runStateSchema: z.ZodType<CheckpointRunState> = z
       ),
     stats: z.object({
       kills: z.number().int().nonnegative(),
+      headshotKills: z.number().int().nonnegative().default(0),
       damage: runDamageStatsSchema,
     }),
     achievementProgress: runAchievementProgressSchema.optional(),

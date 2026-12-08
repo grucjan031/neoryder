@@ -88,6 +88,7 @@ interface Dummy {
   health: Health;
   model: Mesh;
   collider: Collider;
+  head: Collider;
   respawnS?: number;
 }
 
@@ -122,6 +123,7 @@ export class WeaponsTest implements Scene {
   private aimGuide?: HTMLDivElement;
   private adsGui?: GUI;
   private playerId!: EntityId;
+  private lastHit?: { amount: number; headshot: boolean; distanceM: number };
   private shownWeapon = '';
   private readonly weapons = new Map<string, Weapon>();
   private readonly slots = [...data.slots];
@@ -181,6 +183,8 @@ export class WeaponsTest implements Scene {
             projectiles: this.projectiles,
             damage: this.damage,
             ownerPosition: () => this.player.getState().position,
+            applyAimKick: (pitch, yaw) => this.player.applyAimKick(pitch, yaw),
+            recoverAimKick: (deg) => this.player.recoverAimKick(deg),
             castBeam: (origin, dir, rangeM) => {
               const hit = this.world.castRayAndGetNormal(
                 new Ray(origin, dir),
@@ -204,6 +208,9 @@ export class WeaponsTest implements Scene {
               );
               const distance = hit?.timeOfImpact ?? rangeM;
               return {
+                headshot: hit
+                  ? this.hurtboxes.get(hit.collider.handle)?.headshot
+                  : false,
                 target: hit
                   ? (this.hurtboxes.get(hit.collider.handle)?.entity ?? null)
                   : null,
@@ -350,7 +357,10 @@ export class WeaponsTest implements Scene {
     );
     if (ctx.camera) this.legs = new FppLegs(three, ctx.tuning);
     this.aimPreview = new HeldItem(ctx.bus, playerId, ctx.tuning, 'gun');
-    for (const position of data.dummyPositions) {
+    for (const position of [
+      ...data.dummyPositions,
+      [50, 1, data.playerSpawn.z] as [number, number, number],
+    ]) {
       const id = this.entities.create('dummy', 'enemy');
       const stats = new Stats({ maxHealth: data.dummy.maxHealth });
       const health = new Health(() => stats.get('maxHealth'));
@@ -377,7 +387,22 @@ export class WeaponsTest implements Scene {
       );
       this.entities.bindCollider(id, collider.handle);
       this.hurtboxes.add(id, collider);
-      this.dummies.push({ id, health, model, collider });
+      const radius = data.dummy.size[0] / 2;
+      const y = data.dummy.size[1] / 2 + radius;
+      const helmet = new Mesh(
+        new BoxGeometry(radius * 2, radius * 2, radius * 2),
+        model.material,
+      );
+      helmet.position.y = y;
+      model.add(helmet);
+      const head = this.world.createCollider(
+        rapier.ColliderDesc.cuboid(radius, radius, radius)
+          .setTranslation(position[0], position[1] + y, position[2])
+          .setCollisionGroups(collider.collisionGroups()),
+      );
+      this.entities.bindCollider(id, head.handle);
+      this.hurtboxes.add(id, head, ctx.tuning.weapons.headshotMultiplier, true);
+      this.dummies.push({ id, health, model, collider, head });
     }
     this.fppView = new FppViewModel(ctx.bus, playerId, {
       modelOf: weaponModelOf,
@@ -399,11 +424,20 @@ export class WeaponsTest implements Scene {
       this.root.add(ctx.camera);
     }
     this.off.push(
+      ctx.bus.on('damage_dealt', (e) => {
+        if (e.source === playerId)
+          this.lastHit = {
+            amount: e.amount,
+            headshot: !!e.headshot,
+            distanceM: e.distanceM ?? 0,
+          };
+      }),
       ctx.bus.on('enemy_killed', ({ id }) => {
         const dummy = this.dummies.find((dummy) => dummy.id === id);
         if (!dummy) return;
         dummy.model.visible = false;
         dummy.collider.setEnabled(false);
+        dummy.head.setEnabled(false);
         dummy.respawnS = ctx.tuning.damage.respawnS;
       }),
     );
@@ -415,6 +449,10 @@ export class WeaponsTest implements Scene {
       const off = ctx.commands?.register(name, help, run);
       if (off) this.off.push(off);
     };
+    register('recoil reset', 'recoil reset', () => {
+      this.player.recoverAimKick(Infinity);
+      return 'OK';
+    });
     register(
       'weapon',
       'weapon <id> — wstaw broń do bieżącego slotu',
@@ -614,6 +652,7 @@ export class WeaponsTest implements Scene {
       dummy.health.reset();
       dummy.model.visible = true;
       dummy.collider.setEnabled(true);
+      dummy.head.setEnabled(true);
       this.ctx.bus.emit('health_changed', {
         id: dummy.id,
         current: dummy.health.current,
@@ -635,9 +674,15 @@ export class WeaponsTest implements Scene {
     this.powers.step(dt, input);
     this.energy.step(dt);
     for (const weapon of this.weapons.values()) {
+      if (weapon !== this.weapon) {
+        weapon.cool(dt);
+        continue;
+      }
       weapon.step(dt, {
+        aim: this.aimPreview.aim,
         ...aim,
         triggerHeld: weapon === this.weapon && triggerHeld,
+        ...this.player.weaponMovement,
         coolingPressed:
           weapon === this.weapon && input.pressed.has('coolWeapon'),
       });
@@ -762,6 +807,8 @@ export class WeaponsTest implements Scene {
   }
 
   query(name: string): unknown {
+    if (name === 'spread') return this.weapon.halfAngleDeg;
+    if (name === 'lastHit') return this.lastHit;
     if (name === 'weapon') return this.weapon.definition.id;
     if (name === 'slot') return this.slot;
     if (name === 'slots') return [...this.slots];

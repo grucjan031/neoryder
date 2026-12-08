@@ -3074,3 +3074,12 @@ Opcjonalny wpis `setPieces[]` z rodzajem `searchlight` przyjmuje pozycję osi w 
   i `resetTalents()` naprawiają zestaw (`repairWeaponLoadout`).
 - `loadoutSchema.weapons`: 1–3 wpisy na wejściu, po transformacji najwyżej 2 (główna + podręczna
   albo dwie główne), kolejność znormalizowana.
+
+## Strzelanie B-Z1
+
+`PlayerController.applyAimKick(pitchDeg, yawDeg)` obraca kierunek symulacji w stopniach.
+`recoverAimKick(deg)` cofa do podanego kąta nieskompensowanego odrzutu pionowego.
+`PlayerController.weaponMovement` odczytuje stan ruchu, sprintu i lotu dla broni.
+`damage_dealt.distanceM?: number` przekazuje przebytą drogę pocisku lub dystans promienia przy trafieniu.
+`enemy_killed.headshot?: boolean` oznacza zabójcze trafienie w głowę. Licznik runu przyznaje premię właścicielowi zabójstwa z tagiem `#gun`.
+`weapon_spread` przekazuje HUD pola `owner` i `halfAngleDeg`.

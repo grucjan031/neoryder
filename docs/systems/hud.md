@@ -609,3 +609,7 @@ z aktem 1.
 Kontrola: `/`, `?scene=hub`, `?scene=arena`, `?scene=tutorial` i `?scene=run`.
 Przy spowolnionym ładowaniu sprawdź czytelność i zmianę porady po 7 s;
 test jsdom `splash.test.ts` sprawdza rotację zegarem pozorowanym.
+
+## Celownik broni
+
+HUD otrzymuje bieżący półkąt symulacji w stopniach. Odległość ramion skaluje weapons.crosshairPxPerDeg. Bursztynowy romb oznacza trafienie w głowę. Przy zabójstwie znacznik rośnie i odzywa się krótki ton.

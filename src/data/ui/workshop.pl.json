@@ -238,6 +238,15 @@
     "beam": "Ciągła wiązka o krótkim zasięgu. Zadaje obrażenia bez przerwy."
   },
   "arsenal": {
+    "drop": "Tylko z nagrody po runie",
+    "ratings": {
+      "damage": "Obrażenia",
+      "rate": "Szybkostrzelność",
+      "accuracy": "Celność (ADS)",
+      "control": "Kontrola",
+      "range": "Zasięg",
+      "cooling": "Chłodzenie"
+    },
     "slotKey": "{n}",
     "slots": {
       "melee": "Walka wręcz",

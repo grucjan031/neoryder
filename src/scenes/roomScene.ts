@@ -124,6 +124,8 @@ import { PowerSlots } from '../combat/powers/slots';
 import { Weapon } from '../combat/weapons/weapon';
 import {
   weaponCategoryOf,
+  type WeaponDefinition,
+  weaponDefinitions,
   weaponModelOf,
 } from '../combat/weapons/weaponSchema';
 import {
@@ -1805,23 +1807,36 @@ export class RoomScene implements Scene {
     });
     this.weaponSlot = 0;
     sceneCores(this.ctx).bind(this.blade, this.powers);
-    this.weapons = this.resolved.weapons.map(
-      (definition) =>
-        new Weapon(
-          this.player.id,
-          this.ctx,
-          this.playerStats,
-          {
-            projectiles: this.projectiles,
-            attackSpeed: () => this.playerStats.get('attackSpeed'),
-            damage: this.damage,
-            ownerPosition: () => this.player.getState().position,
-            castBeam: (origin, dir, rangeM) =>
-              this.castBeam(origin, dir, rangeM),
-          },
-          definition,
-        ),
+    this.weapons = this.resolved.weapons.map((definition) =>
+      this.createWeapon(definition),
     );
+  }
+
+  private createWeapon(definition: WeaponDefinition): Weapon {
+    return new Weapon(
+      this.player.id,
+      this.ctx,
+      this.playerStats,
+      {
+        projectiles: this.projectiles,
+        attackSpeed: () => this.playerStats.get('attackSpeed'),
+        damage: this.damage,
+        ownerPosition: () => this.player.getState().position,
+        applyAimKick: (pitch, yaw) => this.player.applyAimKick(pitch, yaw),
+        recoverAimKick: (deg) => this.player.recoverAimKick(deg),
+        castBeam: (origin, dir, rangeM) => this.castBeam(origin, dir, rangeM),
+      },
+      definition,
+    );
+  }
+
+  protected equipRangeWeapon(id: string): string {
+    const definition = weaponDefinitions.get(id);
+    if (!definition) return [...weaponDefinitions.keys()].join(', ');
+    this.weapons[this.weaponSlot] = this.createWeapon(definition);
+    this.heldItem.requestGun();
+    this.emitWeapon();
+    return definition.name;
   }
 
   private selectWeapon(slot: number): void {
@@ -2195,6 +2210,7 @@ export class RoomScene implements Scene {
         weapon.step(pdt, {
           ...this.aim(),
           triggerHeld: triggerHeld && !this.health.dead,
+          ...this.player.weaponMovement,
           coolingPressed:
             input.pressed.has('coolWeapon') &&
             !this.health.dead &&
@@ -3443,6 +3459,7 @@ export class RoomScene implements Scene {
   }
 
   query(name: string): unknown {
+    if (name === 'spread') return this.weapon.halfAngleDeg;
     if (name === 'replayChecksum') {
       let count = 0,
         enemyHp = 0;

@@ -1,8 +1,9 @@
+import { tuning } from '../core/tuning';
 import { loadSettings } from '../core/save';
 
 /** Dźwięki interfejsu: krótkie, proceduralne (WebAudio), bez plików. */
 export type UiSoundName =
-  'hover' | 'confirm' | 'back' | 'tab' | 'error' | 'purchase';
+  'hover' | 'confirm' | 'back' | 'tab' | 'error' | 'purchase' | 'headshot';
 
 interface Note {
   wave: OscillatorType;
@@ -14,6 +15,15 @@ interface Note {
 }
 
 const recipes: Record<UiSoundName, readonly Note[]> = {
+  headshot: [
+    {
+      wave: 'sine',
+      from: tuning.weapons.headshotTone.fromHz,
+      to: tuning.weapons.headshotTone.toHz,
+      durationS: tuning.weapons.headshotTone.durationS,
+      gain: tuning.weapons.headshotTone.gain,
+    },
+  ],
   hover: [
     { wave: 'square', from: 1900, to: 1500, durationS: 0.018, gain: 0.3 },
   ],
@@ -36,6 +46,7 @@ const recipes: Record<UiSoundName, readonly Note[]> = {
 
 /** Zbyt gęste tiki (np. przeciągnięcie myszy po liście) zlewają się w szum. */
 const MIN_REPEAT_S: Record<UiSoundName, number> = {
+  headshot: tuning.weapons.headshotTone.durationS,
   hover: 0.045,
   confirm: 0.06,
   back: 0.06,

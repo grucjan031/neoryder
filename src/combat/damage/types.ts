@@ -23,6 +23,7 @@ export interface DamageInfo {
   /** Impuls odrzutu w N·s. */
   knockback?: number;
   headshot?: boolean;
+  distanceM?: number;
   statuses?: readonly StatusApplication[];
 }
 

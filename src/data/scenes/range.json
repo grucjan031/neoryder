@@ -8,22 +8,22 @@
     "playerSpawn": { "x": 0, "y": 0, "z": 0 },
     "blocks": [
       {
-        "position": { "x": 0, "y": -0.5, "z": -17 },
-        "size": { "x": 24, "y": 1, "z": 44 },
+        "position": { "x": 0, "y": -0.5, "z": -24 },
+        "size": { "x": 24, "y": 1, "z": 58 },
         "material": "concrete"
       },
       {
-        "position": { "x": -12, "y": 3, "z": -17 },
-        "size": { "x": 1, "y": 6, "z": 44 },
+        "position": { "x": -12, "y": 3, "z": -24 },
+        "size": { "x": 1, "y": 6, "z": 58 },
         "material": "concrete"
       },
       {
-        "position": { "x": 12, "y": 3, "z": -17 },
-        "size": { "x": 1, "y": 6, "z": 44 },
+        "position": { "x": 12, "y": 3, "z": -24 },
+        "size": { "x": 1, "y": 6, "z": 58 },
         "material": "concrete"
       },
       {
-        "position": { "x": 0, "y": 3, "z": -39 },
+        "position": { "x": 0, "y": 3, "z": -53 },
         "size": { "x": 24, "y": 6, "z": 1 },
         "material": "concrete"
       },
@@ -33,8 +33,8 @@
         "material": "concrete"
       },
       {
-        "position": { "x": 0, "y": 6, "z": -17 },
-        "size": { "x": 24, "y": 0.4, "z": 44 },
+        "position": { "x": 0, "y": 6, "z": -24 },
+        "size": { "x": 24, "y": 0.4, "z": 58 },
         "material": "concrete"
       },
       {
@@ -520,6 +520,7 @@
     { "x": 0, "z": -10 },
     { "x": -3, "z": -20 },
     { "x": 2, "z": -35 },
+    { "x": -4, "z": -50 },
     { "x": -6, "z": -14 }
   ],
   "railSpeed": 2.5,

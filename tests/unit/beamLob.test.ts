@@ -101,6 +101,44 @@ it('beam data excludes shot fields, requires automatic and positive tick paramet
     expect(() => loadWeapon({ ...def, ...invalid })).toThrow();
 });
 
+it.each(['beam', 'arcCaster'])(
+  '%s stosuje globalny mnożnik głowy do pierwszego celu',
+  (id) => {
+    const { owner, bus, damage, projectiles, target } = setup();
+    const victim = target(0, 0, -2);
+    const def = weaponDefinitions.get(id)!;
+    if (def.fireMode !== 'beam' && def.fireMode !== 'arc') throw new Error(id);
+    const weapon = new Weapon(
+      owner,
+      { bus, rng: new Rng(id), tuning },
+      new Stats({ heatCapacity: 100, coolingRate: 0 }),
+      {
+        projectiles,
+        damage,
+        castBeam: () => ({
+          target: victim.id,
+          distance: 2,
+          point: { x: 0, y: 0, z: -2 },
+          headshot: true,
+        }),
+      },
+      def,
+    );
+    const dealt = vi.fn();
+    bus.on('damage_dealt', dealt);
+    for (let frame = 0; frame < 60 && !dealt.mock.calls.length; frame++)
+      weapon.step(SIM_DT, aim);
+    const base = def.fireMode === 'beam' ? def.dps / def.tickHz : def.damage;
+    expect(dealt).toHaveBeenCalledWith(
+      expect.objectContaining({
+        amount: base * tuning.weapons.headshotMultiplier,
+        headshot: true,
+        weaponId: id,
+      }),
+    );
+  },
+);
+
 it('beam casts every positive step, deals tickHz ticks of dps/tickHz, heats per second, emits once and freezes in hitstop', () => {
   const { owner, bus, damage, projectiles, target } = setup();
   const t = target(0, 0, -2);

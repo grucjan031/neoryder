@@ -112,6 +112,7 @@ describe('RunManager (F3-05)', () => {
       implants: [],
       stats: {
         kills: 0,
+        headshotKills: 0,
         damage: { melee: 0, power: 0, gun: 0, other: 0 },
       },
     });
@@ -429,8 +430,8 @@ describe('RunManager (F3-05)', () => {
     bus.emit('damage_dealt', {
       source: 1,
       target: 11,
-      amount: 60,
-      tags: ['#gun'],
+      amount: 12,
+      tags: ['#ogien', '#status'],
       point: null,
       dir: null,
       knockback: 0,
@@ -439,14 +440,20 @@ describe('RunManager (F3-05)', () => {
     bus.emit('damage_dealt', {
       source: 1,
       target: 11,
-      amount: 12,
-      tags: ['#ogien', '#status'],
+      amount: 60,
+      tags: ['#gun'],
+      headshot: true,
       point: null,
       dir: null,
       knockback: 0,
       killed: true,
     });
-    bus.emit('enemy_killed', { id: 11, killer: 1, tags: ['#status'] });
+    bus.emit('enemy_killed', {
+      id: 11,
+      killer: 1,
+      tags: ['#gun'],
+      headshot: true,
+    });
 
     // Obrażenia zadane graczowi przez wroga i zabójstwo bez udziału gracza (np. kill all) nie wchodzą do statystyk gracza
     bus.emit('damage_dealt', {
@@ -487,6 +494,7 @@ describe('RunManager (F3-05)', () => {
         loadoutId: 'stormGunner',
         elapsedS: 23.5,
         kills: 2,
+        headshotKills: 1,
         roomsCleared: 1,
         elitesCleared: 0,
         threatLevel: 0,

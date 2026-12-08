@@ -31,6 +31,7 @@ import {
   itemName,
   unequipWeaponLoadout,
   nextModuleLoadout,
+  rifleRatings,
   shopCard,
   shopPreview,
   shopRows,
@@ -212,6 +213,8 @@ export const createWorkshopPanel: HubPanelFactory = (
   /** Powód, dla którego przedmiotu nie da się kupić; `null` dla posiadanych i dostępnych. */
   const purchaseLabel = (row: UnlockRow): string | null => {
     switch (row.status) {
+      case 'drop':
+        return text.arsenal.drop;
       case 'achievement':
         return fill(achievementText.workshop.requires, {
           title: row.requires?.title ?? '',
@@ -825,6 +828,8 @@ export const createWorkshopPanel: HubPanelFactory = (
 
   const blockedLabel = (card: ShopCard, block: ShopBlock): string => {
     switch (block) {
+      case 'drop':
+        return text.arsenal.drop;
       case 'achievement':
       case 'level':
       case 'data':
@@ -913,6 +918,30 @@ export const createWorkshopPanel: HubPanelFactory = (
       ),
     );
     node.append(head);
+    const rifle = row.kind === 'weapon' ? rifleRatings(row.key) : undefined;
+    const dropOnly =
+      rifle?.definition.source === 'drop' && row.status !== 'owned';
+    if (rifle) {
+      if (rifle.definition.role)
+        node.append(el('p', 'workshop__card-text', rifle.definition.role));
+      const peers = shopRows(ctx.manager, 'weapon')
+        .map((entry) => rifleRatings(entry.key))
+        .filter((entry) => !!entry);
+      for (const key of Object.keys(
+        rifle.values,
+      ) as (keyof typeof rifle.values)[]) {
+        const label = el(
+          'label',
+          'workshop__rating',
+          text.arsenal.ratings[key],
+        );
+        const meter = el('meter');
+        meter.max = Math.max(...peers.map((entry) => entry.values[key]));
+        meter.value = rifle.values[key];
+        label.append(meter);
+        node.append(label);
+      }
+    }
     if (card.description)
       node.append(el('p', 'workshop__card-text', card.description));
     if (card.fits.length > 0)
@@ -984,6 +1013,12 @@ export const createWorkshopPanel: HubPanelFactory = (
           : row.equipped
             ? text.shop.state.equipped
             : text.shop.state.owned;
+    if (dropOnly) {
+      state.textContent = text.arsenal.drop;
+      foot.append(state);
+      node.append(foot);
+      return node;
+    }
     foot.append(state);
     const labels = {
       buy: text.unlocks.buy,

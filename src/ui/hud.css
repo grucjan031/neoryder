@@ -595,16 +595,16 @@
   top: -0.5px;
 }
 .hud__tick--up {
-  top: -12px;
+  top: calc(-12px - var(--spread, 0px));
 }
 .hud__tick--down {
-  top: 7px;
+  top: calc(7px + var(--spread, 0px));
 }
 .hud__tick--left {
-  left: -12px;
+  left: calc(-12px - var(--spread, 0px));
 }
 .hud__tick--right {
-  left: 7px;
+  left: calc(7px + var(--spread, 0px));
 }
 .hud__crosshair-ticks--fire {
   animation: hud-spread-a 0.16s ease-out;
@@ -661,6 +661,17 @@
 .hud__hitmarker--kill .hud__hit-bar {
   background: var(--hud-danger);
   box-shadow: 0 0 8px #e0262b;
+}
+.hud__hitmarker--head .hud__hit-bar {
+  background: #ffe3a2;
+  box-shadow: 0 0 5px #f6a536;
+}
+.hud__hitmarker--head::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border: 1px solid #ffe3a2;
+  transform: rotate(45deg);
 }
 @keyframes hud-hit-a {
   from {

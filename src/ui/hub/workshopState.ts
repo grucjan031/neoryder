@@ -225,6 +225,15 @@ export const workshopText = z
       }),
     }),
     arsenal: z.object({
+      drop: z.string(),
+      ratings: z.object({
+        damage: z.string(),
+        rate: z.string(),
+        accuracy: z.string(),
+        control: z.string(),
+        range: z.string(),
+        cooling: z.string(),
+      }),
       slotKey: z.string(),
       slots: z.object({
         melee: z.string(),
@@ -320,7 +329,7 @@ export type MetaView = Pick<
 >;
 
 export type RowStatus =
-  'owned' | 'buyable' | 'achievement' | 'level' | 'data' | 'cores';
+  'owned' | 'buyable' | 'drop' | 'achievement' | 'level' | 'data' | 'cores';
 
 export interface UnlockRow {
   gen?: 1 | 2;
@@ -856,6 +865,35 @@ const playerStats = new Stats({ heatCapacity: playerData.heatCapacity });
 const round = (value: number): number => Math.round(value * 100) / 100;
 
 /** Liczby karty broni wyliczone z definicji (po łatkach modułów) i `tuning.player.aim`. */
+export function rifleRatings(id: string) {
+  const definition = weaponDefinitions.get(id);
+  if (
+    !definition ||
+    definition.fireMode !== 'projectile' ||
+    !definition.recoil ||
+    !definition.damageFalloff
+  )
+    return;
+  const sheet = weaponSheet(definition);
+  return {
+    definition,
+    values: {
+      damage: definition.damage,
+      rate: definition.fireRateHz,
+      accuracy: 1 / (1 + (sheet.aimSpread ?? 0)),
+      control:
+        1 /
+        (1 +
+          Math.hypot(
+            definition.recoil.verticalDeg,
+            definition.recoil.horizontalDeg,
+          )),
+      range: definition.damageFalloff.endM,
+      cooling: sheet.shots ?? 0,
+    },
+  };
+}
+
 export function weaponSheet(def: WeaponDefinition): WeaponSheet {
   const aim = tuning.player.aim;
   const capacity =
@@ -1140,6 +1178,25 @@ function arsenalRows(view: MetaView): ShopRow[] {
         ...(inSlot ? { inSlot } : {}),
       };
     });
+  for (const def of weaponDefinitions.values()) {
+    if (
+      def.source !== 'drop' ||
+      rows.some((row) => row.id === 'weapon:' + def.id)
+    )
+      continue;
+    rows.push({
+      id: 'weapon:' + def.id,
+      key: def.id,
+      kind: 'weapon',
+      section: weaponSlotClass(def.id),
+      category: def.category,
+      name: def.name,
+      equipped: false,
+      status: 'drop',
+      cost: { data: 0, cores: 0 },
+      minLevel: undefined,
+    });
+  }
   const order = new Map(rows.map((row, index) => [row.id, index]));
   const rank = (row: ShopRow) => [
     ARSENAL_SECTIONS.indexOf(row.section!),
@@ -1185,6 +1242,7 @@ export function shopRows(
 
 export type ShopAction = 'buy' | 'equip' | 'unequip';
 export type ShopBlock =
+  | 'drop'
   | 'achievement'
   | 'level'
   | 'data'

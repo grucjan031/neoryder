@@ -1139,6 +1139,8 @@ export class Arena implements Scene {
             attackSpeed: () => this.playerStats.get('attackSpeed'),
             damage: this.damage,
             ownerPosition: () => this.player.getState().position,
+            applyAimKick: (pitch, yaw) => this.player.applyAimKick(pitch, yaw),
+            recoverAimKick: (deg) => this.player.recoverAimKick(deg),
             castBeam: (origin, dir, rangeM) =>
               this.castBeam(origin, dir, rangeM),
           },
@@ -1357,6 +1359,7 @@ export class Arena implements Scene {
         weapon.step(pdt, {
           ...this.aim(),
           triggerHeld: triggerHeld && !this.health.dead,
+          ...this.player.weaponMovement,
           coolingPressed:
             input.pressed.has('coolWeapon') &&
             !this.health.dead &&

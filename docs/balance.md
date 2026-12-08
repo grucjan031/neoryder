@@ -92,9 +92,9 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Narzędzie                                | Wróg        | TTK (s) | DPS (HP/s) | TTK paczki ×5 (s) | DPS paczki (HP/s) |
 | ---------------------------------------- | ----------- | ------: | ---------: | ----------------: | ----------------: |
 | ACR-X (acrX)                             | assaulter   |   0.317 |    189.474 |             1.917 |           156.522 |
-| ACR-X (acrX)                             | chimera     |   1.217 |    180.822 |             9.217 |           119.349 |
+| ACR-X (acrX)                             | chimera     |   1.217 |    180.822 |             8.317 |           132.265 |
 | ACR-X (acrX)                             | drone       |   0.117 |    154.286 |             0.917 |            98.182 |
-| ACR-X (acrX)                             | executor    |   1.217 |    180.822 |             9.217 |           119.349 |
+| ACR-X (acrX)                             | executor    |   1.217 |    180.822 |             8.317 |           132.265 |
 | ACR-X (acrX)                             | gunner      |   0.217 |    207.692 |             1.417 |           158.824 |
 | ACR-X (acrX)                             | hacker      |   0.117 |    205.714 |             0.917 |           130.909 |
 | ACR-X (acrX)                             | helixGuard  |   0.417 |    172.800 |             2.417 |           148.966 |
@@ -105,9 +105,9 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | ACR-X (acrX)                             | sniper      |   0.217 |    161.538 |             1.417 |           123.529 |
 | ACR-X (acrX)                             | turret      |   0.417 |    168.000 |             2.417 |           144.828 |
 | AK-94 (ak94)                             | assaulter   |   0.317 |    189.474 |             1.917 |           156.522 |
-| AK-94 (ak94)                             | chimera     |   1.117 |    197.015 |             8.717 |           126.195 |
+| AK-94 (ak94)                             | chimera     |   1.117 |    197.015 |            10.117 |           108.731 |
 | AK-94 (ak94)                             | drone       |   0.017 |   1080.000 |             0.417 |           216.000 |
-| AK-94 (ak94)                             | executor    |   1.117 |    197.015 |             8.717 |           126.195 |
+| AK-94 (ak94)                             | executor    |   1.117 |    197.015 |            10.117 |           108.731 |
 | AK-94 (ak94)                             | gunner      |   0.217 |    207.692 |             1.417 |           158.824 |
 | AK-94 (ak94)                             | hacker      |   0.117 |    205.714 |             0.917 |           130.909 |
 | AK-94 (ak94)                             | helixGuard  |   0.417 |    172.800 |             2.417 |           148.966 |
@@ -221,19 +221,19 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Granat EMP (emp)                         | shielder    |   9.767 |      9.215 |            57.767 |             7.790 |
 | Granat EMP (emp)                         | sniper      |   2.517 |     13.907 |            20.267 |             8.635 |
 | Granat EMP (emp)                         | turret      |   6.767 |     10.345 |            42.767 |             8.184 |
-| FAMAS-F3 (famasF3)                       | assaulter   |   0.967 |     62.069 |             6.033 |            49.724 |
-| FAMAS-F3 (famasF3)                       | chimera     |   4.133 |     53.226 |            21.867 |            50.305 |
-| FAMAS-F3 (famasF3)                       | drone       |   0.333 |     54.000 |             2.867 |            31.395 |
-| FAMAS-F3 (famasF3)                       | executor    |   4.133 |     53.226 |            21.867 |            50.305 |
-| FAMAS-F3 (famasF3)                       | gunner      |   0.650 |     69.231 |             4.450 |            50.562 |
-| FAMAS-F3 (famasF3)                       | hacker      |   0.333 |     72.000 |             2.867 |            41.860 |
-| FAMAS-F3 (famasF3)                       | helixGuard  |   1.600 |     45.000 |             9.200 |            39.130 |
-| FAMAS-F3 (famasF3)                       | helixMedic  |   0.333 |     96.000 |             2.867 |            55.814 |
-| FAMAS-F3 (famasF3)                       | hunter      |   0.650 |     73.846 |             4.450 |            53.933 |
-| FAMAS-F3 (famasF3)                       | rozstrojony |   0.650 |     69.231 |             4.450 |            50.562 |
-| FAMAS-F3 (famasF3)                       | shielder    |   1.600 |     56.250 |             9.200 |            48.913 |
-| FAMAS-F3 (famasF3)                       | sniper      |   0.650 |     53.846 |             4.450 |            39.326 |
-| FAMAS-F3 (famasF3)                       | turret      |   1.283 |     54.545 |             7.617 |            45.952 |
+| FAMAS-F3 (famasF3)                       | assaulter   |   0.217 |    276.923 |             1.283 |           233.766 |
+| FAMAS-F3 (famasF3)                       | chimera     |   0.883 |    249.057 |             7.483 |           146.993 |
+| FAMAS-F3 (famasF3)                       | drone       |   0.083 |    216.000 |             0.617 |           145.946 |
+| FAMAS-F3 (famasF3)                       | executor    |   0.883 |    249.057 |             7.483 |           146.993 |
+| FAMAS-F3 (famasF3)                       | gunner      |   0.150 |    300.000 |             0.950 |           236.842 |
+| FAMAS-F3 (famasF3)                       | hacker      |   0.083 |    288.000 |             0.617 |           194.595 |
+| FAMAS-F3 (famasF3)                       | helixGuard  |   0.350 |    205.714 |             1.950 |           184.615 |
+| FAMAS-F3 (famasF3)                       | helixMedic  |   0.083 |    384.000 |             0.617 |           259.459 |
+| FAMAS-F3 (famasF3)                       | hunter      |   0.150 |    320.000 |             0.950 |           252.632 |
+| FAMAS-F3 (famasF3)                       | rozstrojony |   0.150 |    300.000 |             0.950 |           236.842 |
+| FAMAS-F3 (famasF3)                       | shielder    |   0.350 |    257.143 |             1.950 |           230.769 |
+| FAMAS-F3 (famasF3)                       | sniper      |   0.150 |    233.333 |             0.950 |           184.211 |
+| FAMAS-F3 (famasF3)                       | turret      |   0.283 |    247.059 |             1.617 |           216.495 |
 | M260 (m260)                              | assaulter   |   0.267 |    225.000 |             1.600 |           187.500 |
 | M260 (m260)                              | chimera     |   1.100 |    200.000 |             5.767 |           190.751 |
 | M260 (m260)                              | drone       |   0.100 |    180.000 |             0.767 |           117.391 |
@@ -564,14 +564,14 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 
 | Narzędzie                                | Boss            | TTK (s) | DPS (HP/s) | Wejścia w fazy (s)                   |
 | ---------------------------------------- | --------------- | ------: | ---------: | ------------------------------------ |
-| ACR-X (acrX)                             | lind            |  28.317 |     91.819 | 1 (0.000) → 2 (9.717) → 3 (21.817)   |
-| ACR-X (acrX)                             | orbisDirector   |   6.517 |    110.486 | 1 (0.000) → 2 (1.417) → 3 (3.817)    |
-| ACR-X (acrX)                             | orbisStrikeLead |   5.417 |    126.462 | 1 (0.000)                            |
-| ACR-X (acrX)                             | securityChief   |   9.917 |     90.756 | 1 (0.000) → 2 (1.817) → 3 (6.017)    |
-| AK-94 (ak94)                             | lind            |  31.317 |     83.023 | 1 (0.000) → 2 (10.517) → 3 (23.417)  |
-| AK-94 (ak94)                             | orbisDirector   |   8.317 |     86.573 | 1 (0.000) → 2 (1.317) → 3 (5.017)    |
+| ACR-X (acrX)                             | lind            |  28.517 |     91.175 | 1 (0.000) → 2 (9.317) → 3 (21.717)   |
+| ACR-X (acrX)                             | orbisDirector   |   6.067 |    118.681 | 1 (0.000) → 2 (1.417) → 3 (3.817)    |
+| ACR-X (acrX)                             | orbisStrikeLead |   4.967 |    137.919 | 1 (0.000)                            |
+| ACR-X (acrX)                             | securityChief   |   9.017 |     99.815 | 1 (0.000) → 2 (1.817) → 3 (5.567)    |
+| AK-94 (ak94)                             | lind            |  31.517 |     82.496 | 1 (0.000) → 2 (10.417) → 3 (24.617)  |
+| AK-94 (ak94)                             | orbisDirector   |   8.217 |     87.627 | 1 (0.000) → 2 (1.317) → 3 (5.017)    |
 | AK-94 (ak94)                             | orbisStrikeLead |   5.017 |    136.545 | 1 (0.000)                            |
-| AK-94 (ak94)                             | securityChief   |   8.617 |    104.449 | 1 (0.000) → 2 (1.617) → 3 (5.617)    |
+| AK-94 (ak94)                             | securityChief   |   8.517 |    105.675 | 1 (0.000) → 2 (1.617) → 3 (5.617)    |
 | AR-19 (ar19)                             | lind            |  38.350 |     67.797 | 1 (0.000) → 2 (13.517) → 3 (29.433)  |
 | AR-19 (ar19)                             | orbisDirector   |  11.017 |     65.356 | 1 (0.000) → 2 (1.683) → 3 (7.183)    |
 | AR-19 (ar19)                             | orbisStrikeLead |   7.600 |     90.132 | 1 (0.000)                            |
@@ -604,11 +604,11 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Granat EMP (emp)                         | orbisDirector   |  87.767 |      8.204 | 1 (0.000) → 2 (29.267) → 3 (60.767)  |
 | Granat EMP (emp)                         | orbisStrikeLead |  80.267 |      8.534 | 1 (0.000)                            |
 | Granat EMP (emp)                         | securityChief   |       ∞ |      6.333 | 1 (0.000) → 2 (36.767) → 3 (75.767)  |
-| FAMAS-F3 (famasF3)                       | lind            |  58.917 |     44.130 | 1 (0.000) → 2 (26.300) → 3 (45.300)  |
-| FAMAS-F3 (famasF3)                       | orbisDirector   |  16.167 |     44.536 | 1 (0.000) → 2 (4.767) → 3 (10.783)   |
-| FAMAS-F3 (famasF3)                       | orbisStrikeLead |  13.317 |     51.439 | 1 (0.000)                            |
-| FAMAS-F3 (famasF3)                       | securityChief   |  19.650 |     45.802 | 1 (0.000) → 2 (6.033) → 3 (13.317)   |
-| M260 (m260)                              | lind            |  21.850 |    118.993 | 1 (0.000) → 2 (9.100) → 3 (16.183)   |
+| FAMAS-F3 (famasF3)                       | lind            |  22.050 |    117.914 | 1 (0.000) → 2 (8.017) → 3 (16.117)   |
+| FAMAS-F3 (famasF3)                       | orbisDirector   |   7.550 |     95.364 | 1 (0.000) → 2 (1.017) → 3 (4.450)    |
+| FAMAS-F3 (famasF3)                       | orbisStrikeLead |   4.250 |    161.176 | 1 (0.000)                            |
+| FAMAS-F3 (famasF3)                       | securityChief   |   7.750 |    116.129 | 1 (0.000) → 2 (1.283) → 3 (4.983)    |
+| M260 (m260)                              | lind            |  25.433 |    102.228 | 1 (0.000) → 2 (10.017) → 3 (19.017)  |
 | M260 (m260)                              | orbisDirector   |   5.600 |    128.571 | 1 (0.000) → 2 (1.267) → 3 (3.517)    |
 | M260 (m260)                              | orbisStrikeLead |   3.517 |    194.787 | 1 (0.000)                            |
 | M260 (m260)                              | securityChief   |   6.517 |    138.107 | 1 (0.000) → 2 (1.600) → 3 (4.183)    |
@@ -687,14 +687,14 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 
 | Narzędzie                                | Boss            | TTK (s) | DPS (HP/s) | Wejścia w fazy (s)                   |
 | ---------------------------------------- | --------------- | ------: | ---------: | ------------------------------------ |
-| ACR-X (acrX)                             | lind            |  28.317 |     91.819 | 1 (0.000) → 2 (9.717) → 3 (21.817)   |
-| ACR-X (acrX)                             | orbisDirector   |   6.517 |    110.486 | 1 (0.000) → 2 (1.417) → 3 (3.817)    |
-| ACR-X (acrX)                             | orbisStrikeLead |   5.417 |    126.462 | 1 (0.000)                            |
-| ACR-X (acrX)                             | securityChief   |   9.917 |     90.756 | 1 (0.000) → 2 (1.817) → 3 (6.017)    |
-| AK-94 (ak94)                             | lind            |  31.317 |     83.023 | 1 (0.000) → 2 (10.517) → 3 (23.417)  |
-| AK-94 (ak94)                             | orbisDirector   |   8.317 |     86.573 | 1 (0.000) → 2 (1.317) → 3 (5.017)    |
+| ACR-X (acrX)                             | lind            |  28.517 |     91.175 | 1 (0.000) → 2 (9.317) → 3 (21.717)   |
+| ACR-X (acrX)                             | orbisDirector   |   6.067 |    118.681 | 1 (0.000) → 2 (1.417) → 3 (3.817)    |
+| ACR-X (acrX)                             | orbisStrikeLead |   4.967 |    137.919 | 1 (0.000)                            |
+| ACR-X (acrX)                             | securityChief   |   9.017 |     99.815 | 1 (0.000) → 2 (1.817) → 3 (5.567)    |
+| AK-94 (ak94)                             | lind            |  31.517 |     82.496 | 1 (0.000) → 2 (10.417) → 3 (24.617)  |
+| AK-94 (ak94)                             | orbisDirector   |   8.217 |     87.627 | 1 (0.000) → 2 (1.317) → 3 (5.017)    |
 | AK-94 (ak94)                             | orbisStrikeLead |   5.017 |    136.545 | 1 (0.000)                            |
-| AK-94 (ak94)                             | securityChief   |   8.617 |    104.449 | 1 (0.000) → 2 (1.617) → 3 (5.617)    |
+| AK-94 (ak94)                             | securityChief   |   8.517 |    105.675 | 1 (0.000) → 2 (1.617) → 3 (5.617)    |
 | AR-19 (ar19)                             | lind            |  38.350 |     67.797 | 1 (0.000) → 2 (13.517) → 3 (29.433)  |
 | AR-19 (ar19)                             | orbisDirector   |  11.017 |     65.356 | 1 (0.000) → 2 (1.683) → 3 (7.183)    |
 | AR-19 (ar19)                             | orbisStrikeLead |   7.600 |     90.132 | 1 (0.000)                            |
@@ -727,11 +727,11 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Granat EMP (emp)                         | orbisDirector   |  87.767 |      8.204 | 1 (0.000) → 2 (29.267) → 3 (60.767)  |
 | Granat EMP (emp)                         | orbisStrikeLead |  80.267 |      8.534 | 1 (0.000)                            |
 | Granat EMP (emp)                         | securityChief   |       ∞ |      6.333 | 1 (0.000) → 2 (36.767) → 3 (75.767)  |
-| FAMAS-F3 (famasF3)                       | lind            |  58.917 |     44.130 | 1 (0.000) → 2 (26.300) → 3 (45.300)  |
-| FAMAS-F3 (famasF3)                       | orbisDirector   |  16.167 |     44.536 | 1 (0.000) → 2 (4.767) → 3 (10.783)   |
-| FAMAS-F3 (famasF3)                       | orbisStrikeLead |  13.317 |     51.439 | 1 (0.000)                            |
-| FAMAS-F3 (famasF3)                       | securityChief   |  19.650 |     45.802 | 1 (0.000) → 2 (6.033) → 3 (13.317)   |
-| M260 (m260)                              | lind            |  21.850 |    118.993 | 1 (0.000) → 2 (9.100) → 3 (16.183)   |
+| FAMAS-F3 (famasF3)                       | lind            |  22.050 |    117.914 | 1 (0.000) → 2 (8.017) → 3 (16.117)   |
+| FAMAS-F3 (famasF3)                       | orbisDirector   |   7.550 |     95.364 | 1 (0.000) → 2 (1.017) → 3 (4.450)    |
+| FAMAS-F3 (famasF3)                       | orbisStrikeLead |   4.250 |    161.176 | 1 (0.000)                            |
+| FAMAS-F3 (famasF3)                       | securityChief   |   7.750 |    116.129 | 1 (0.000) → 2 (1.283) → 3 (4.983)    |
+| M260 (m260)                              | lind            |  25.433 |    102.228 | 1 (0.000) → 2 (10.017) → 3 (19.017)  |
 | M260 (m260)                              | orbisDirector   |   5.600 |    128.571 | 1 (0.000) → 2 (1.267) → 3 (3.517)    |
 | M260 (m260)                              | orbisStrikeLead |   3.517 |    194.787 | 1 (0.000)                            |
 | M260 (m260)                              | securityChief   |   6.517 |    138.107 | 1 (0.000) → 2 (1.600) → 3 (4.183)    |

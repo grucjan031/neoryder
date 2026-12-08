@@ -109,7 +109,8 @@ it('pistolet z modułem incendiary nakłada burning w pokoju przez rzeczywiste t
   });
   const applied: { status: string; target: number }[] = [];
   bus.on('status_applied', (event) => applied.push(event));
-  commands.execute('spawn assaulter 1');
+  // Cel musi przeżyć trafienie pistoletu w głowę, aby otrzymać status.
+  commands.execute('spawn executor 1');
   scene.step(SIM_DT, {
     ...idle,
     held: new Set(['attack']),

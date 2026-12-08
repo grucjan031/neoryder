@@ -59,6 +59,7 @@ export interface GameEvents {
   entity_spawned: { id: EntityId; kind: string };
   entity_despawned: { id: EntityId };
   damage_dealt: {
+    distanceM?: number;
     powerId?: string;
     weaponId?: string;
     source: EntityId | null;
@@ -76,6 +77,7 @@ export interface GameEvents {
     statuses?: readonly StatusApplication[];
   };
   enemy_killed: {
+    headshot?: boolean;
     powerId?: string;
     id: EntityId;
     killer: EntityId | null;
@@ -119,6 +121,7 @@ export interface GameEvents {
   camera_shake: { intensity: number; durationS: number; dir: Vec3 | null };
   slowmo: { timeScale: number; durationS: number };
   // F1 — bronie i pociski (#06)
+  weapon_spread: { owner: EntityId; halfAngleDeg: number };
   weapon_fired: { weapon: string; owner: EntityId };
   heat_changed: {
     id: EntityId;

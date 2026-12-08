@@ -39,13 +39,18 @@ export function fireProjectile(
   aim: Pick<ProjectileSpec, 'owner' | 'team' | 'origin' | 'dir'>,
   /** Mnożnik rozrzutu (celowanie zawęża stożek). */
   spreadScale = 1,
+  halfAngleDeg = definition.spreadDeg * spreadScale,
+  headshotMultiplier = definition.headshotMultiplier,
 ): void {
   const count = definition.fireMode === 'spread' ? definition.pellets : 1;
   for (let i = 0; i < count; i++) {
     projectiles.spawn({
       ...aim,
       weaponId: definition.id,
-      dir: spreadDirection(aim.dir, definition.spreadDeg * spreadScale, rng),
+      dir: spreadDirection(aim.dir, halfAngleDeg, rng),
+      ...(definition.fireMode !== 'lob'
+        ? { damageFalloff: definition.damageFalloff, headshotMultiplier }
+        : {}),
       speed: definition.projectileSpeed,
       damage: definition.damage,
       tags: definition.tags,

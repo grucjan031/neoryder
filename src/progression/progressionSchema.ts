@@ -62,6 +62,8 @@ export const rewardRulesSchema = z
     xpVictory: count,
     dataPerRoom: count,
     dataPerKill: count,
+    dataPerHeadshotKill: count,
+    xpPerHeadshotKill: count,
     dataVictory: count,
     coresPerElite: count,
     coresVictory: count,

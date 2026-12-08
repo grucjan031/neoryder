@@ -21,12 +21,17 @@ export interface WeaponInput {
    * do `tuning.player.aim.spread` × `aimSpreadScale` przy pełnym celowaniu.
    */
   aim?: number;
+  moving?: boolean;
+  sprinting?: boolean;
+  airborne?: boolean;
 }
 
 export type CoolingPhase =
   'waiting' | 'window' | 'late' | 'penalty' | 'success';
 
 export interface WeaponDeps {
+  applyAimKick?(pitchDeg: number, yawDeg: number): void;
+  recoverAimKick?(deg: number): void;
   attackSpeed?(): number;
   ammo?: { available(): boolean; consume(): void };
   ownerPosition?(): Vec3;
@@ -49,6 +54,12 @@ export class Weapon {
   readonly heat: ResourcePool;
   private rng: Rng;
   private cooldownS = 0;
+  private burstLeft = 0;
+  private bloom = 0;
+  private bloomDelay = 0;
+  private firstShot = true;
+  halfAngleDeg = 0;
+  private publishedAngle?: number;
   private lockS = 0;
   private windowInS = 0;
   private coolingAttempt?: 'penalty' | 'success';
@@ -87,7 +98,8 @@ export class Weapon {
       start: 0,
       max: () =>
         stats.get('heatCapacity') * (definition.heatCapacityScale ?? 1),
-      regenPerS: () => -stats.get('coolingRate'),
+      regenPerS: () =>
+        -stats.get('coolingRate') * (definition.coolingScale ?? 1),
       regenDelayS: () => ctx.tuning.weapons.coolDelayS,
     });
   }
@@ -116,7 +128,9 @@ export class Weapon {
   private startOverheat(): void {
     const config = this.ctx.tuning.weapons;
     const entering = !this.overheated;
-    this.lockS = config.overheatLockS;
+    this.lockS =
+      config.overheatLockS * (this.definition.overheatLockScale ?? 1);
+    this.burstLeft = 0;
     this.windowInS =
       this.definition.activeCooling?.windowStartS ??
       config.activeCooling.windowStartS;
@@ -169,6 +183,9 @@ export class Weapon {
   /** Stan początkowy (nowy run): zimny, bez blokady przegrzania i odnowienia strzału. */
   reset(): void {
     this.heat.set(0);
+    this.publishedAngle = undefined;
+    this.burstLeft = this.bloom = this.bloomDelay = 0;
+    this.firstShot = true;
     this.rng = this.ctx.rng.fork(this.definition.id);
     this.lockS = 0;
     this.cooldownS = 0;
@@ -189,6 +206,9 @@ export class Weapon {
 
   /** Nieaktywna broń zachowuje ciepło i blokadę, bez emisji do HUD. */
   cool(dt: number): void {
+    this.publishedAngle = undefined;
+    this.burstLeft = 0;
+    this.firstShot = true;
     this.triggerHeld = false;
     this.bufferedShot = false;
     this.beamTickS = 0;
@@ -228,6 +248,16 @@ export class Weapon {
     const wasOverheated = this.overheated;
     if (coolingPressed) this.tryCooling();
     if (wasOverheated) this.windowInS -= dt;
+    const bloomDt = Math.max(0, dt - this.bloomDelay);
+    this.bloomDelay = Math.max(0, this.bloomDelay - dt);
+    this.bloom = Math.max(
+      0,
+      this.bloom -
+        bloomDt *
+          ('spreadBloom' in this.definition
+            ? (this.definition.spreadBloom?.recoverDegPerS ?? 0)
+            : 0),
+    );
     this.heat.step(dt);
     this.lockS = Math.max(0, this.lockS - dt);
     if (this.lockS < Number.EPSILON * 16) this.lockS = 0;
@@ -242,31 +272,24 @@ export class Weapon {
       this.emitHeat();
   }
 
+  private publishSpread(angle: number): void {
+    this.halfAngleDeg = angle;
+    if (angle === this.publishedAngle) return;
+    this.publishedAngle = angle;
+    this.ctx.bus.emit('weapon_spread', {
+      owner: this.owner,
+      halfAngleDeg: angle,
+    });
+  }
+
   step(dt: number, input: WeaponInput): void {
     if (!(dt > 0)) return;
     this.advanceCooling(dt, true, input.coolingPressed);
     if (this.definition.fireMode === 'beam') {
+      this.publishSpread(0);
       this.stepBeam(dt, input, this.definition);
       return;
     }
-    const pressed = input.triggerHeld && !this.triggerHeld;
-    this.triggerHeld = input.triggerHeld;
-    if (this.overheated) this.bufferedShot = false;
-    else if (
-      pressed &&
-      !this.definition.automatic &&
-      this.cooldownS > 0 &&
-      this.cooldownS <= this.ctx.tuning.weapons.triggerBufferS
-    )
-      this.bufferedShot = true;
-    const wantsShot =
-      (input.triggerHeld && (this.definition.automatic || pressed)) ||
-      this.bufferedShot;
-    if (!wantsShot || this.overheated || this.cooldownS > 0) return;
-    this.bufferedShot = false;
-    const ammo = this.deps.ammo;
-    if (ammo && !ammo.available()) return;
-    ammo?.consume();
     const aim = Math.min(1, Math.max(0, input.aim ?? 0));
     const hipSpread = this.definition.hipSpreadScale ?? 1;
     const spreadScale =
@@ -275,8 +298,59 @@ export class Weapon {
         (this.definition.aimSpreadScale ?? 1) -
         hipSpread) *
         aim;
+    const def = this.definition;
+    const projectile = def.fireMode === 'arc' ? undefined : def;
+    const recoil = projectile?.recoil;
+    const bloom = projectile?.spreadBloom;
+    const burst = !def.automatic ? def.burst : undefined;
+    if (!input.triggerHeld && !this.burstLeft) {
+      this.firstShot = true;
+      if (recoil) this.deps.recoverAimKick?.(recoil.recoverDegPerS * dt);
+    }
+    const movement =
+      (input.moving || input.sprinting
+        ? (projectile?.moveSpreadScale ?? 1)
+        : 1) *
+      (input.sprinting ? this.ctx.tuning.weapons.sprintSpreadScale : 1) *
+      (input.airborne ? this.ctx.tuning.weapons.airSpreadScale : 1);
+    const bloomScale = 1 + ((bloom?.adsScale ?? 1) - 1) * aim;
+    this.publishSpread(
+      ('spreadDeg' in def ? def.spreadDeg + this.bloom * bloomScale : 0) *
+        spreadScale *
+        (1 + (movement - 1) * (1 - aim)),
+    );
+    const pressed = input.triggerHeld && !this.triggerHeld;
+    this.triggerHeld = input.triggerHeld;
+    if (this.overheated) this.bufferedShot = false;
+    else if (
+      pressed &&
+      !this.definition.automatic &&
+      this.burstLeft === 0 &&
+      this.cooldownS > 0 &&
+      this.cooldownS <= this.ctx.tuning.weapons.triggerBufferS
+    )
+      this.bufferedShot = true;
+    const wantsShot =
+      (input.triggerHeld && (this.definition.automatic || pressed)) ||
+      this.bufferedShot ||
+      this.burstLeft > 0;
+    if (!wantsShot || this.overheated || this.cooldownS > 0) return;
+    if (!this.burstLeft) this.bufferedShot = false;
+    const ammo = this.deps.ammo;
+    if (ammo && !ammo.available()) {
+      this.burstLeft = 0;
+      return;
+    }
+    if (burst) this.burstLeft = (this.burstLeft || burst.count) - 1;
+    ammo?.consume();
     if (this.definition.fireMode === 'arc') {
-      const points = fireArc(this.definition, input, this.owner, this.deps);
+      const points = fireArc(
+        this.definition,
+        input,
+        this.owner,
+        this.deps,
+        this.ctx.tuning.weapons.headshotMultiplier,
+      );
       this.ctx.bus.emit('weapon_arc', { points });
     } else
       fireProjectile(
@@ -290,13 +364,30 @@ export class Weapon {
           dir: input.dir,
         },
         spreadScale,
+        this.halfAngleDeg,
+        def.headshotMultiplier ?? this.ctx.tuning.weapons.headshotMultiplier,
       );
     const m = this.ctx.tuning.melee;
     const speed = Math.max(
       m.attackSpeedMin,
       Math.min(m.attackSpeedMax, this.deps.attackSpeed?.() ?? 1),
     );
-    this.cooldownS = 1 / this.definition.fireRateHz / speed;
+    if (recoil) {
+      const ads = 1 + (recoil.adsScale - 1) * aim;
+      this.deps.applyAimKick?.(
+        recoil.verticalDeg * (this.firstShot ? recoil.firstShotScale : 1) * ads,
+        (this.rng.float(-1, 1) + recoil.horizontalBias) *
+          recoil.horizontalDeg *
+          ads,
+      );
+    }
+    this.firstShot = false;
+    if (bloom) {
+      this.bloom = Math.min(bloom.maxDeg, this.bloom + bloom.perShotDeg);
+      this.bloomDelay = this.ctx.tuning.weapons.coolDelayS;
+    }
+    this.cooldownS =
+      1 / (this.burstLeft && burst ? burst.rateHz : def.fireRateHz) / speed;
     this.shotCount++;
     this.heat.add(this.definition.heatPerShot, { resetDelay: true });
     if (this.heat.current >= this.heat.max) this.startOverheat();
@@ -338,7 +429,9 @@ export class Weapon {
       if (hit.target !== null && hit.distance <= def.rangeM)
         this.deps.damage!.deal(hit.target, {
           source: this.owner,
-          amount,
+          amount: amount * (hit.headshot ? weapons.headshotMultiplier : 1),
+          weaponId: def.id,
+          distanceM: hit.distance,
           tags: def.tags,
           point: hit.point,
           dir: input.dir,

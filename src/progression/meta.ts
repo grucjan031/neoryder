@@ -145,7 +145,7 @@ export function runIdOf(state: { seed: string; startedAtMs: number }): string {
 export function computeRunRewards(
   summary: Pick<
     RunSummary,
-    'outcome' | 'roomsCleared' | 'elitesCleared' | 'kills'
+    'outcome' | 'roomsCleared' | 'elitesCleared' | 'kills' | 'headshotKills'
   >,
   threatLevel: ThreatLevel,
   rules: RewardRules,
@@ -153,18 +153,22 @@ export function computeRunRewards(
   const victory = summary.outcome === 'victory';
   const mult = threatLevel.rewardMult;
   return {
-    xp: Math.round(
-      (summary.roomsCleared * rules.xpPerRoom +
-        summary.elitesCleared * rules.xpPerElite +
-        (victory ? rules.xpVictory : 0)) *
-        mult,
-    ),
-    data: Math.round(
-      (summary.roomsCleared * rules.dataPerRoom +
-        summary.kills * rules.dataPerKill +
-        (victory ? rules.dataVictory : 0)) *
-        mult,
-    ),
+    xp:
+      (summary.headshotKills ?? 0) * rules.xpPerHeadshotKill +
+      Math.round(
+        (summary.roomsCleared * rules.xpPerRoom +
+          summary.elitesCleared * rules.xpPerElite +
+          (victory ? rules.xpVictory : 0)) *
+          mult,
+      ),
+    data:
+      (summary.headshotKills ?? 0) * rules.dataPerHeadshotKill +
+      Math.round(
+        (summary.roomsCleared * rules.dataPerRoom +
+          summary.kills * rules.dataPerKill +
+          (victory ? rules.dataVictory : 0)) *
+          mult,
+      ),
     cores:
       summary.elitesCleared * rules.coresPerElite +
       (victory ? rules.coresVictory + threatLevel.victoryCores : 0),

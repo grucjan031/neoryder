@@ -209,6 +209,7 @@ export class DamageSystem {
       killed,
       ...(info.weaponId ? { weaponId: info.weaponId } : {}),
       ...(info.powerId ? { powerId: info.powerId } : {}),
+      ...(info.distanceM !== undefined ? { distanceM: info.distanceM } : {}),
       ...(info.headshot ? { headshot: true } : {}),
       ...(blocked > 0 ? { blocked } : {}),
       ...(info.statuses !== undefined ? { statuses: info.statuses } : {}),
@@ -228,6 +229,7 @@ export class DamageSystem {
         this.bus.emit('enemy_killed', {
           id: target,
           killer: info.source,
+          ...(info.headshot ? { headshot: true } : {}),
           ...(info.powerId ? { powerId: info.powerId } : {}),
           tags: info.tags,
           ...(info.dir ? { dir: info.dir } : {}),

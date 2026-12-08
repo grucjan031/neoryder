@@ -72,6 +72,7 @@ export interface RunState {
   foundModules?: string[];
   stats: {
     kills: number;
+    headshotKills?: number;
     damage: RunDamageStats;
   };
   /** Przyrosty osiągnięć z pokoi tego runu (zapis i `continue=1`); brak pola = nic nie zebrano. */
@@ -95,6 +96,7 @@ export interface RunSummary {
   loadoutId: string;
   elapsedS: number;
   kills: number;
+  headshotKills?: number;
   roomsCleared: number;
   /** Ukończone pokoje typu elite. */
   elitesCleared: number;

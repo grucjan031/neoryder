@@ -441,7 +441,12 @@ it('casts arena beams against the first world collider or enemy hurtbox, excludi
   for (let i = 0; i < 6; i++) scene.step(SIM_DT, firing);
   const hits = damage.mock.calls.map(([event]) => event);
   expect(hits).toContainEqual(
-    expect.objectContaining({ source: 1, amount: 4, tags: ['#gun', '#laser'] }),
+    expect.objectContaining({
+      source: 1,
+      amount: 4 * tuning.weapons.headshotMultiplier,
+      tags: ['#gun', '#laser'],
+      headshot: true,
+    }),
   );
   expect(hits.every((hit) => hit.target !== 1)).toBe(true);
   expect((scene.query('beam') as Weapon['beam'])!.to.z).toBeGreaterThan(-5);

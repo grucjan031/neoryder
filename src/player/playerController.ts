@@ -67,6 +67,37 @@ export class PlayerController {
   get gravity(): number {
     return this.ctx.tuning.physics.gravity * this.stats.get('gravityScale');
   }
+  get weaponMovement() {
+    const { velocity, grounded, sprinting } = this.state;
+    return {
+      moving:
+        Math.hypot(velocity.x, velocity.z) >
+        this.ctx.tuning.weapons.movingThresholdMps,
+      airborne: !grounded,
+      sprinting,
+    };
+  }
+
+  private kickRad = 0;
+
+  applyAimKick(pitchDeg: number, yawDeg: number): void {
+    const rad = Math.PI / 180;
+    const limit = this.ctx.tuning.player.maxPitchDeg * rad;
+    const before = this.state.pitch;
+    this.state.pitch = Math.min(
+      limit,
+      Math.max(-limit, before + pitchDeg * rad),
+    );
+    this.kickRad += this.state.pitch - before;
+    this.state.yaw += yawDeg * rad;
+  }
+
+  recoverAimKick(deg: number): void {
+    const amount = Math.min(this.kickRad, (deg * Math.PI) / 180);
+    this.state.pitch -= amount;
+    this.kickRad -= amount;
+  }
+
   private sprintExhausted = false;
   private jumpDenialNotified = false;
   private readonly body: RigidBody;
@@ -159,6 +190,7 @@ export class PlayerController {
   }
 
   teleport(position: Vec3): void {
+    this.kickRad = 0;
     this.body.setTranslation(position, true);
     this.body.setNextKinematicTranslation(position);
     this.world.propagateModifiedBodyPositionsToColliders();
@@ -449,6 +481,7 @@ export class PlayerController {
       dx += result.x * aimScale * SIM_DT;
       dy += result.y * aimScale * SIM_DT;
     }
+    this.kickRad = Math.max(0, this.kickRad - Math.max(0, dy));
     s.yaw -= dx;
     const pitchLimit = (t.maxPitchDeg * Math.PI) / 180;
     s.pitch = Math.max(-pitchLimit, Math.min(pitchLimit, s.pitch - dy));

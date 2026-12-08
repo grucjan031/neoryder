@@ -238,6 +238,15 @@
     "beam": "Short-range beam deals continuous damage."
   },
   "arsenal": {
+    "drop": "Run reward only",
+    "ratings": {
+      "damage": "Damage",
+      "rate": "Rate of fire",
+      "accuracy": "Accuracy (ADS)",
+      "control": "Control",
+      "range": "Range",
+      "cooling": "Cooling"
+    },
     "slotKey": "{n}",
     "slots": {
       "melee": "Melee",

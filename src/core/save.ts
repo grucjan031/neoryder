@@ -191,6 +191,7 @@ const runEndedSchema: z.ZodType<RunEnded> = z.object({
     loadoutId: z.string().min(1),
     elapsedS: z.number().finite().nonnegative(),
     kills: count,
+    headshotKills: count.default(0),
     roomsCleared: count,
     elitesCleared: count,
     threatLevel: count,

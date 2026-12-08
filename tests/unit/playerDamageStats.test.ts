@@ -241,7 +241,8 @@ async function roomDamage(kind: 'blade' | 'gun' | 'push', boosted: boolean) {
   scenes.add(scene);
   // Publiczne komendy spawnu umieszczają cel poza zasięgiem ostrza; test wybiera bliski cel.
   const manager = Reflect.get(scene, 'manager') as EnemyManager;
-  const enemy = manager.spawn('gunner', {
+  // Trafienie za 46 po premii musi mieścić się w pozostałym zdrowiu celu.
+  const enemy = manager.spawn(kind === 'gun' ? 'assaulter' : 'gunner', {
     x: room.playerSpawn.x,
     y: 0,
     z: room.playerSpawn.z - 1.5,

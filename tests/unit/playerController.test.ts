@@ -91,6 +91,18 @@ async function setup(ledge = false, mouseSensitivity = 1) {
 }
 
 describe('kontroler FPP — prawdziwy Rapier', () => {
+  it('powrót odrzutu nie przeciąga pitch po ręcznej kompensacji', async () => {
+    const { player, tick } = await setup();
+    player.applyAimKick(4, 1);
+    const rad = Math.PI / 180;
+    expect(player.getState().pitch).toBeCloseTo(4 * rad);
+    const look = input();
+    look.lookDelta.y = (5 * rad) / tuning.player.lookSensitivity;
+    tick(look, 0);
+    player.recoverAimKick(8);
+    expect(player.getState().pitch).toBeCloseTo(-rad);
+    expect(player.getState().yaw).toBeCloseTo(rad);
+  });
   it('stosuje mnożnik czułości użytkownika oraz oba limity pitch', async () => {
     const s = await setup(false, 2);
     const snapshot = input();

@@ -47,6 +47,8 @@
   "hp": "Health",
   "credits": "Credits",
   "layer": "Layer",
+  "headshots": "Headshots",
+  "headshotData": "{n} (+{data} Data)",
   "kills": "Kills",
   "time": "Time",
   "heal": "Healing",

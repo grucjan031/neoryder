@@ -1,5 +1,6 @@
 import type { EntityId, EventBus } from '../core/events';
 import { loadSettings } from '../core/save';
+import { playUiSound } from '../audio/uiSounds';
 import { tuning } from '../core/tuning';
 import type { Vec3 } from '../core/math';
 import {
@@ -511,6 +512,13 @@ export class Hud {
         this.setWeaponName(weaponDefinitions.get(weapon)?.name ?? text.empty);
         this.setActiveSlot(slot);
       }),
+      bus.on('weapon_spread', ({ owner, halfAngleDeg }) => {
+        if (owner === opts.playerId)
+          this.crosshairTicks.style.setProperty(
+            '--spread',
+            halfAngleDeg * tuning.weapons.crosshairPxPerDeg + 'px',
+          );
+      }),
       bus.on('weapon_fired', ({ owner }) => {
         if (owner !== opts.playerId) return;
         this.fireAlternate = !this.fireAlternate;
@@ -569,20 +577,29 @@ export class Hud {
         if (target === opts.playerId && status === 'jammed')
           this.setJammed(false);
       }),
-      bus.on('damage_dealt', ({ source, target, amount, dir, killed }) => {
-        if (!(amount > 0)) return;
-        if (target === opts.playerId) {
-          if (loadSettings().flashes) this.damage.show();
-          if (dir && source !== opts.playerId) {
-            this.damageDirection = { x: dir.x, z: dir.z };
-            this.placeDamageDir(true);
-            this.damageDir.show();
+      bus.on(
+        'damage_dealt',
+        ({ source, target, amount, dir, killed, headshot, tags }) => {
+          if (!(amount > 0)) return;
+          if (target === opts.playerId) {
+            if (loadSettings().flashes) this.damage.show();
+            if (dir && source !== opts.playerId) {
+              this.damageDirection = { x: dir.x, z: dir.z };
+              this.placeDamageDir(true);
+              this.damageDir.show();
+            }
+          } else if (source === opts.playerId) {
+            this.hitMarker.node.classList.toggle(
+              'hud__hitmarker--kill',
+              killed,
+            );
+            const head = headshot === true && tags.includes('#gun');
+            this.hitMarker.node.classList.toggle('hud__hitmarker--head', head);
+            if (head && killed) playUiSound('headshot');
+            this.hitMarker.show();
           }
-        } else if (source === opts.playerId) {
-          this.hitMarker.node.classList.toggle('hud__hitmarker--kill', killed);
-          this.hitMarker.show();
-        }
-      }),
+        },
+      ),
       bus.on('enemy_killed', () => {
         if (this.remaining > 0) this.setRemaining(this.remaining - 1);
       }),
