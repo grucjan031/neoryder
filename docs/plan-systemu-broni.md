@@ -32,8 +32,10 @@ nagrody po runie z wyborem 1 z 3 i legendarne bronie składane z fragmentów w K
   spojlera obrazu); zdobyte wcześniej fragmenty są kolorowe, nowy fragment wlatuje i wpasowuje się w swoje miejsce
   z efektem. Komplet = odblokowanie legendarnej broni. Klaser dostępny też z kryjówki (podgląd postępu).
   Na start 3 legendy (decyzja 2026-12-08): **karabin**, **broń biała**, **broń przenośna (gadżet)**. Robocze:
-  Halny (karabin, co 5. strzał przebija), Cisza (legendarne ostrze: dopóki je trzymasz — dashe bez limitu i bez odnowienia, plus jednocześnie efekty
-  wszystkich ostrzy w grze: plazmowego, podwójnych i kosturowego), Burza (paralizator, łańcuch do 8 celów) — nazwy
+  Halny (legendarny karabin: każdy strzał przebija wszystkich wrogów na linii i cienkie osłony, nigdy się nie
+  przegrzewa, zero odrzutu w celowaniu, zabójstwo w głowę wysyła wiązkę w głowy 3 najbliższych wrogów), Cisza (legendarne ostrze: dopóki je trzymasz — dashe bez limitu i bez odnowienia, plus jednocześnie efekty
+  wszystkich ostrzy w grze: plazmowego, podwójnych i kosturowego), Burza (legendarny paralizator: ładunek co 2 s, łańcuch bez limitu celów w promieniu 15 m, paraliż 5 s,
+  sparaliżowani dostają +50% obrażeń, a śmierć sparaliżowanego przenosi paraliż na sąsiadów) — nazwy
   i efekty do potwierdzenia przez właścicieli. Splash arty generuje Codex (generator obrazów) wg kierunku architekta,
   w palecie Neon Noir.
 
