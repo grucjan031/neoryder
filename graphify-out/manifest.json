@@ -36,9 +36,9 @@
     "semantic_hash": ""
   },
   "src/audio/ambience.ts": {
-    "mtime": 1796397244.411176,
-    "seen": 1796397351.814343,
-    "ast_hash": "134bd2418c5d578cf44e356b40d70329",
+    "mtime": 1796749794.7307887,
+    "seen": 1796753925.7495196,
+    "ast_hash": "3e2538e37ce3cf32402e89ed90a8eb4e",
     "semantic_hash": ""
   },
   "src/audio/ambienceSchema.ts": {
@@ -90,9 +90,9 @@
     "semantic_hash": ""
   },
   "src/balance/simulator.ts": {
-    "mtime": 1796682614.9938302,
-    "seen": 1796684359.1191473,
-    "ast_hash": "ac0b3ad1030edc1809bc7ce8cd29303c",
+    "mtime": 1796747821.6306088,
+    "seen": 1796753925.7495685,
+    "ast_hash": "a988a547749d59ec6c37bb8e5067dff8",
     "semantic_hash": ""
   },
   "src/combat/damage/damageSystem.ts": {
@@ -270,9 +270,9 @@
     "semantic_hash": ""
   },
   "src/combat/weapons/projectiles.ts": {
-    "mtime": 1796294039.1926825,
-    "seen": 1796294140.1984468,
-    "ast_hash": "852ba97bbdfef4e60641030836a932e2",
+    "mtime": 1796746845.715649,
+    "seen": 1796753925.7496605,
+    "ast_hash": "0f5211e291ce30b0041a72d465a49dc3",
     "semantic_hash": ""
   },
   "src/combat/weapons/weapon.ts": {
@@ -366,9 +366,9 @@
     "semantic_hash": ""
   },
   "src/core/tuning.ts": {
-    "mtime": 1796743820.5741076,
-    "seen": 1796745526.893626,
-    "ast_hash": "5d1431a304d76d778d8f32b67da1cb29",
+    "mtime": 1796750417.9037502,
+    "seen": 1796753925.7497115,
+    "ast_hash": "17e2a452c30538e6818afdfe88c310bf",
     "semantic_hash": ""
   },
   "src/data/audio/sfx.json": {
@@ -924,9 +924,9 @@
     "semantic_hash": ""
   },
   "src/data/render/arenaMaterials.json": {
-    "mtime": 1796560397.5252123,
-    "seen": 1796560502.1024141,
-    "ast_hash": "44b535962d8bdc754b6f008da7d27045",
+    "mtime": 1796761519.063183,
+    "seen": 1796763200.1409948,
+    "ast_hash": "96e1b4ee4890245bfbdecfb84300e5c3",
     "semantic_hash": ""
   },
   "src/data/render/portMaterials.json": {
@@ -1164,9 +1164,9 @@
     "semantic_hash": ""
   },
   "src/data/sectors/kurogane.json": {
-    "mtime": 1796743418.4494672,
-    "seen": 1796745526.8948724,
-    "ast_hash": "b353cbc5325fa9daad4fbfe9d427c62b",
+    "mtime": 1796747348.7828171,
+    "seen": 1796753925.7510188,
+    "ast_hash": "e272f9bc18b1b5afd18d02b29429028f",
     "semantic_hash": ""
   },
   "src/data/statuses/burning.json": {
@@ -1596,9 +1596,9 @@
     "semantic_hash": ""
   },
   "src/enemies/boss.ts": {
-    "mtime": 1795990285.3416471,
-    "seen": 1795990375.4692755,
-    "ast_hash": "06b430b0772732c329c9748dbfda8ada",
+    "mtime": 1796747498.9246254,
+    "seen": 1796753925.751528,
+    "ast_hash": "192e3a0943e24b16bb7b9d03e23eb85a",
     "semantic_hash": ""
   },
   "src/enemies/director.ts": {
@@ -1608,15 +1608,15 @@
     "semantic_hash": ""
   },
   "src/enemies/drone.ts": {
-    "mtime": 1795434565.476889,
-    "seen": 1795990375.469278,
-    "ast_hash": "189dd0d2968ff016a7ef30f9e52bd7ba",
+    "mtime": 1796747498.9851615,
+    "seen": 1796753925.7515337,
+    "ast_hash": "500ebd46e7cfb3bdd8a2a16bd23de0e4",
     "semantic_hash": ""
   },
   "src/enemies/droneView.ts": {
-    "mtime": 1795426091.5616114,
-    "seen": 1795990375.469279,
-    "ast_hash": "0dc6ff641183551732fed751bb7b922c",
+    "mtime": 1796747034.0562034,
+    "seen": 1796753925.7515354,
+    "ast_hash": "283a600e83238e8046863f88111d0f47",
     "semantic_hash": ""
   },
   "src/enemies/enemyAnimation.ts": {
@@ -1638,9 +1638,9 @@
     "semantic_hash": ""
   },
   "src/enemies/enemySchema.ts": {
-    "mtime": 1796671593.1924098,
-    "seen": 1796673294.2678003,
-    "ast_hash": "8489654850ecc7c765e171d1551dbdbf",
+    "mtime": 1796747821.6306088,
+    "seen": 1796753925.751549,
+    "ast_hash": "f3303c126709776cba9b156b926c99ca",
     "semantic_hash": ""
   },
   "src/enemies/enemyView.ts": {
@@ -1698,9 +1698,9 @@
     "semantic_hash": ""
   },
   "src/enemies/views.ts": {
-    "mtime": 1796669946.5009763,
-    "seen": 1796671131.5565693,
-    "ast_hash": "26f73de8444a839fc7b840f2a2b9ced4",
+    "mtime": 1796747176.8182783,
+    "seen": 1796753925.751589,
+    "ast_hash": "b890dd5f1de2d476de755f763d356cfc",
     "semantic_hash": ""
   },
   "src/main.ts": {
@@ -1896,9 +1896,9 @@
     "semantic_hash": ""
   },
   "src/render/cityModels.ts": {
-    "mtime": 1796560397.5282109,
-    "seen": 1796560502.1031725,
-    "ast_hash": "18b8a6e566b43c2f3d44155eacea0812",
+    "mtime": 1796752460.34949,
+    "seen": 1796753925.7516816,
+    "ast_hash": "a3b95853119ec99adf124a6b983f5220",
     "semantic_hash": ""
   },
   "src/render/city/decals.ts": {
@@ -2118,9 +2118,9 @@
     "semantic_hash": ""
   },
   "src/render/projectileRenderer.ts": {
-    "mtime": 1794898485.550932,
-    "seen": 1795990375.4694016,
-    "ast_hash": "d272413360b6dc6f3bed7e61de9bfc48",
+    "mtime": 1796746850.421356,
+    "seen": 1796753925.751796,
+    "ast_hash": "d55c40f22cfed62fd01d9753902878fc",
     "semantic_hash": ""
   },
   "src/render/propPrints.ts": {
@@ -2178,9 +2178,9 @@
     "semantic_hash": ""
   },
   "src/render/surfaceTextures.ts": {
-    "mtime": 1796560397.5292094,
-    "seen": 1796560502.1032724,
-    "ast_hash": "1c3e10bdb5ffce238fbd562b22055304",
+    "mtime": 1796747206.604253,
+    "seen": 1796753925.751829,
+    "ast_hash": "de3f9881e590cc7f91969231d1ebc0a3",
     "semantic_hash": ""
   },
   "src/render/themeSchema.ts": {
@@ -2196,9 +2196,9 @@
     "semantic_hash": ""
   },
   "src/render/urbanMaterials.ts": {
-    "mtime": 1796560397.5302107,
-    "seen": 1796560502.1032777,
-    "ast_hash": "fcbe2906abcf876701bae5d46fd888b9",
+    "mtime": 1796747499.3141456,
+    "seen": 1796753925.7518358,
+    "ast_hash": "7ae675ea86d3490021af1a683380415c",
     "semantic_hash": ""
   },
   "src/render/viewmodelLayer.ts": {
@@ -2346,9 +2346,9 @@
     "semantic_hash": ""
   },
   "src/scenes/roomScene.ts": {
-    "mtime": 1796743730.8533893,
-    "seen": 1796745526.8955138,
-    "ast_hash": "1b2d631a39a45d0d3dd0fdb1630919c8",
+    "mtime": 1796747781.2163126,
+    "seen": 1796753925.7519288,
+    "ast_hash": "06b9c6e7c11fe142da7e01557b74b6cf",
     "semantic_hash": ""
   },
   "src/scenes/roomTest.ts": {
@@ -2730,9 +2730,9 @@
     "semantic_hash": ""
   },
   "src/world/dressingSchema.ts": {
-    "mtime": 1796560397.5302107,
-    "seen": 1796560502.1035,
-    "ast_hash": "d8ae11fe3e306955935810918ace1b4a",
+    "mtime": 1796747206.604253,
+    "seen": 1796753925.7521422,
+    "ast_hash": "bf998aea71b5b5a1b182f6e70df2f82f",
     "semantic_hash": ""
   },
   "src/world/hazards.ts": {
@@ -3096,9 +3096,9 @@
     "semantic_hash": ""
   },
   "tests/e2e/runScene.spec.ts": {
-    "mtime": 1796744811.7511814,
-    "seen": 1796745526.8959088,
-    "ast_hash": "6f780f670b46aaf483076808110933ae",
+    "mtime": 1796748127.6405458,
+    "seen": 1796753925.7525165,
+    "ast_hash": "c5e0a2e1ff3661789bd81b945e978acd",
     "semantic_hash": ""
   },
   "tests/e2e/sandbox.spec.ts": {
@@ -3468,9 +3468,9 @@
     "semantic_hash": ""
   },
   "tests/unit/enemyModels.test.ts": {
-    "mtime": 1795167504.0027282,
-    "seen": 1795990375.4698367,
-    "ast_hash": "50e545b853ccfb020c9673cb1149b231",
+    "mtime": 1796747013.9196107,
+    "seen": 1796753925.7527921,
+    "ast_hash": "53204df83945fb42cdd676ac6203ea47",
     "semantic_hash": ""
   },
   "tests/unit/enemySkeleton.test.ts": {
@@ -4290,9 +4290,9 @@
     "semantic_hash": ""
   },
   "tests/unit/themes.test.ts": {
-    "mtime": 1796744724.33258,
-    "seen": 1796745526.8964417,
-    "ast_hash": "8fca48936ffbdf712bfbd36b6a55de5d",
+    "mtime": 1796752978.9080834,
+    "seen": 1796753925.7533388,
+    "ast_hash": "e0260a0682b6cb817dc577da9a09103d",
     "semantic_hash": ""
   },
   "tests/unit/threat.test.ts": {
@@ -4350,9 +4350,9 @@
     "semantic_hash": ""
   },
   "tests/unit/waves.test.ts": {
-    "mtime": 1795467848.2929585,
-    "seen": 1795990375.4701147,
-    "ast_hash": "dfaf9b09f3a1185fa716307fb2ec3720",
+    "mtime": 1796747822.9689617,
+    "seen": 1796753925.7533703,
+    "ast_hash": "67cbe8c9d811b5316cf6f3400925bafb",
     "semantic_hash": ""
   },
   "tests/unit/weaponCooling.test.ts": {
@@ -4548,15 +4548,15 @@
     "semantic_hash": ""
   },
   "docs/api.md": {
-    "mtime": 1796683376.9383683,
-    "seen": 1796684359.1224117,
-    "ast_hash": "2a6bc090f1f8952e6b79867feb1dfb6b",
+    "mtime": 1796748126.290057,
+    "seen": 1796753925.754075,
+    "ast_hash": "1328cebaec5085cd091d1635c2387c89",
     "semantic_hash": ""
   },
   "docs/assets.md": {
-    "mtime": 1796294039.159685,
-    "seen": 1796294140.200878,
-    "ast_hash": "d800445f3eb3f947d49dc974fd857d05",
+    "mtime": 1796762556.142422,
+    "seen": 1796763200.1433465,
+    "ast_hash": "27c79d2d9d016fb0bfb59460da3a3e20",
     "semantic_hash": ""
   },
   "docs/backlog-rozwoju-2026-2027.md": {
@@ -4572,9 +4572,9 @@
     "semantic_hash": ""
   },
   "docs/balance.md": {
-    "mtime": 1796744736.3967795,
-    "seen": 1796745526.897213,
-    "ast_hash": "02757b2c7852ea7b17d344331bbc0f34",
+    "mtime": 1796747831.5460474,
+    "seen": 1796753925.7540975,
+    "ast_hash": "1d471538383395ebabc8d2dc752bc1ce",
     "semantic_hash": ""
   },
   "docs/fabula/misje.md": {
@@ -4908,9 +4908,9 @@
     "semantic_hash": ""
   },
   "docs/systems/audio.md": {
-    "mtime": 1796513170.4208305,
-    "seen": 1796513305.599686,
-    "ast_hash": "64bb870427bf3978b89f1805a7d7dc2a",
+    "mtime": 1796750482.5834458,
+    "seen": 1796753925.7542675,
+    "ast_hash": "8183b505e0dd2eab4298d254d35dd4d7",
     "semantic_hash": ""
   },
   "docs/systems/balance.md": {
@@ -4938,9 +4938,9 @@
     "semantic_hash": ""
   },
   "docs/systems/enemies.md": {
-    "mtime": 1796745481.4082594,
-    "seen": 1796745526.8973272,
-    "ast_hash": "3db46c19cdc4f6e637097f1ed4266579",
+    "mtime": 1796750482.4784577,
+    "seen": 1796753925.7542837,
+    "ast_hash": "743f6bca924989954ed1ac6ec9fa9429",
     "semantic_hash": ""
   },
   "docs/systems/hands.md": {
@@ -8640,9 +8640,9 @@
     "semantic_hash": ""
   },
   "src/data/ui/bossTest.pl.json": {
-    "mtime": 1796743384.855864,
-    "seen": 1796745526.894977,
-    "ast_hash": "3b4e83dce8f47e167888e4ef15a99521",
+    "mtime": 1796761689.4399512,
+    "seen": 1796763200.141196,
+    "ast_hash": "3a176e0e619a8e98990e162d78b6ef2a",
     "semantic_hash": ""
   },
   "src/data/ui/challenge.pl.json": {
@@ -8844,9 +8844,9 @@
     "semantic_hash": ""
   },
   "src/render/bossFieldView.ts": {
-    "mtime": 1795365686.3492882,
-    "seen": 1795990375.4693403,
-    "ast_hash": "6e25832320b503e8d4a84288ca771f69",
+    "mtime": 1796747499.031474,
+    "seen": 1796753925.7516742,
+    "ast_hash": "5fdd017f99ddbaeb2817ddbf96ee35e7",
     "semantic_hash": ""
   },
   "src/render/grabPuzzleView.ts": {
@@ -11664,9 +11664,9 @@
     "semantic_hash": ""
   },
   "src/data/render/mapModelBounds.json": {
-    "mtime": 1796560397.5262117,
-    "seen": 1796560502.1024227,
-    "ast_hash": "7e6de01a736920c509b0e2f40913af45",
+    "mtime": 1796756722.2343266,
+    "seen": 1796757738.1207614,
+    "ast_hash": "2b83755a7da9c6735defbe710a7ae0ee",
     "semantic_hash": ""
   },
   "src/data/rooms/run1.json": {
@@ -11754,9 +11754,9 @@
     "semantic_hash": ""
   },
   "tests/unit/mapAudit.baseline.json": {
-    "mtime": 1796744682.2986624,
-    "seen": 1796745526.8961813,
-    "ast_hash": "e92af85caf4b561e7f85ccd6e4cb3bf9",
+    "mtime": 1796747348.7848172,
+    "seen": 1796753925.7529707,
+    "ast_hash": "72d54d941cadcafdbf9d2c16b1652b1c",
     "semantic_hash": ""
   },
   "tests/unit/mapAudit.test.ts": {
@@ -12762,9 +12762,9 @@
     "semantic_hash": ""
   },
   "src/data/sectors/bulwar.json": {
-    "mtime": 1796743418.4564655,
-    "seen": 1796745526.8948696,
-    "ast_hash": "6c9b28cc368c335c439f4f6dcf101a5a",
+    "mtime": 1796747348.7828171,
+    "seen": 1796753925.7510164,
+    "ast_hash": "0de64f9f5792de9e15279ca64cf1829a",
     "semantic_hash": ""
   },
   "src/data/weather/bulwarNightMarket.json": {
@@ -26724,9 +26724,9 @@
     "semantic_hash": ""
   },
   "src/data/i18n/en/ui/bossTest.pl.json": {
-    "mtime": 1796743384.8768644,
-    "seen": 1796745526.894389,
-    "ast_hash": "225876435143171a6a3374a0a2cd957b",
+    "mtime": 1796761689.4843585,
+    "seen": 1796763200.1407049,
+    "ast_hash": "c26d0c83360e5afd4188790baaf6bb6e",
     "semantic_hash": ""
   },
   "src/data/i18n/en/ui/buildSelect.pl.json": {
@@ -37965,6 +37965,432 @@
     "mtime": 1796744098.1560366,
     "seen": 1796745526.9009385,
     "ast_hash": "80d5b7f35e05e7410db2b09c48bac84d",
+    "semantic_hash": ""
+  },
+  "src/data/enemies/kamikazeDrone.json": {
+    "mtime": 1796747822.840999,
+    "seen": 1796753925.7498097,
+    "ast_hash": "a5706b0e5fd2f16b0fd7978b991323f7",
+    "semantic_hash": ""
+  },
+  "src/data/enemies/scrapBot.json": {
+    "mtime": 1796747822.8725252,
+    "seen": 1796753925.7498236,
+    "ast_hash": "e96f3ae7f73f24ae6903e18fd8dee136",
+    "semantic_hash": ""
+  },
+  "src/data/enemies/scrapMech.json": {
+    "mtime": 1796762617.873772,
+    "seen": 1796763200.1403177,
+    "ast_hash": "a3bcd710a26169509416a10eba4738e3",
+    "semantic_hash": ""
+  },
+  "src/data/i18n/en/rooms/boss2.json": {
+    "mtime": 1796747348.783817,
+    "seen": 1796753925.750229,
+    "ast_hash": "62c23b4586aef49ba2f3e8e8215263f4",
+    "semantic_hash": ""
+  },
+  "src/data/rooms/boss2.json": {
+    "mtime": 1796762846.2366836,
+    "seen": 1796763200.1410208,
+    "ast_hash": "4ee8206a1425c2dd4c236ea6907b392f",
+    "semantic_hash": ""
+  },
+  "src/data/themes/scrapyard.json": {
+    "mtime": 1796761201.5143228,
+    "seen": 1796763200.1411803,
+    "ast_hash": "1dfac45a2045f129063230cc276c60d8",
+    "semantic_hash": ""
+  },
+  "src/render/scrapMechView.ts": {
+    "mtime": 1796762367.0959594,
+    "seen": 1796763200.1416755,
+    "ast_hash": "5f2ce02ba05b759893cdc793c49cfb89",
+    "semantic_hash": ""
+  },
+  "tests/unit/boss2.test.ts": {
+    "mtime": 1796747498.8016016,
+    "seen": 1796753925.7526815,
+    "ast_hash": "9c2894689604a9dd916c8ca593163bcb",
+    "semantic_hash": ""
+  },
+  "tools/arenas/run/boss2.mjs": {
+    "mtime": 1796762846.123035,
+    "seen": 1796763200.1431296,
+    "ast_hash": "cf640636cfb197fa005c72b462c38e2e",
+    "semantic_hash": ""
+  },
+  "tools/blender/sets/scrapyard.py": {
+    "mtime": 1796756706.5256276,
+    "seen": 1796757738.122712,
+    "ast_hash": "4af65d0145348d686ac08d0e1ad6d350",
+    "semantic_hash": ""
+  },
+  "tools/screens/boss2Shots.mjs": {
+    "mtime": 1796761406.2616599,
+    "seen": 1796763200.1432602,
+    "ast_hash": "e84c5b516d3d23a88febd8d6d92c725e",
+    "semantic_hash": ""
+  },
+  "tools/textures/boss2.py": {
+    "mtime": 1796746833.2475462,
+    "seen": 1796753925.75399,
+    "ast_hash": "b9b03d5f50ed6c3d6ef55087936e85c5",
+    "semantic_hash": ""
+  },
+  "docs/maps/boss2.md": {
+    "mtime": 1796750482.3334343,
+    "seen": 1796753925.754194,
+    "ast_hash": "e4f6f7f497fcb06773cb371ef6b9f72f",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss2/01-spawn.png": {
+    "mtime": 1796762941.3435264,
+    "seen": 1796763200.1437016,
+    "ast_hash": "2009b866957e1866cc7bf0c001e1e3c4",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss2/02-boss-front.png": {
+    "mtime": 1796747881.3946507,
+    "seen": 1796753925.7547033,
+    "ast_hash": "585173e148226486c45205b411fb1eba",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss2/02-mech-front.png": {
+    "mtime": 1796762911.890642,
+    "seen": 1796763200.1437037,
+    "ast_hash": "3dd49f840e0d65ebd179857b7385629a",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss2/03-boss-side.png": {
+    "mtime": 1796747884.5810814,
+    "seen": 1796753925.7547061,
+    "ast_hash": "8cde46f6f5dbd05c1446bbb5a999f021",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss2/03-mech-side.png": {
+    "mtime": 1796762912.442873,
+    "seen": 1796763200.1437056,
+    "ast_hash": "1c3c878676505e1313b88f29ddf27468",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss2/04-fire.png": {
+    "mtime": 1796747886.1758177,
+    "seen": 1796753925.754709,
+    "ast_hash": "f8534fd15f92548629748bb3318869b1",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss2/04-mech-back.png": {
+    "mtime": 1796762913.0099812,
+    "seen": 1796763200.1437078,
+    "ast_hash": "ee3f0d9df1634006caf30ee45ea2737d",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss2/05-fire.png": {
+    "mtime": 1796762914.5589716,
+    "seen": 1796763200.1437087,
+    "ast_hash": "450b110a32c157e37abbb242aa84bbda",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss2/05-stomp.png": {
+    "mtime": 1796747887.2537096,
+    "seen": 1796753925.754713,
+    "ast_hash": "cbf543fc8fb36b0a280b2cc5fc811e3f",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss2/06-shell.png": {
+    "mtime": 1796762915.2630863,
+    "seen": 1796763200.1437104,
+    "ast_hash": "77d4dd3c92312f180645fc59a5c9e749",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss2/06-swarm.png": {
+    "mtime": 1796747890.0357459,
+    "seen": 1796753925.754716,
+    "ast_hash": "e233ab90b808f54d06593b4aed49c55e",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss2/07-bots.png": {
+    "mtime": 1796747892.819955,
+    "seen": 1796753925.754717,
+    "ast_hash": "db503a37d770c3533b931e0797016c98",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss2/07-stomp.png": {
+    "mtime": 1796762916.4260595,
+    "seen": 1796763200.1437135,
+    "ast_hash": "70ba7e59e39a16d1e3f8f2bfb81c492c",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss2/08-malfunction.png": {
+    "mtime": 1796747893.9054072,
+    "seen": 1796753925.7547202,
+    "ast_hash": "daa0aadd57e1d6c097ee88a697ee7d40",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss2/08-swarm.png": {
+    "mtime": 1796762918.195635,
+    "seen": 1796763200.1437163,
+    "ast_hash": "5e948baeb69fea89afb7e4b408958c21",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss2/09-stalled.png": {
+    "mtime": 1796747895.8869722,
+    "seen": 1796753925.754723,
+    "ast_hash": "b9529f0fd220b0ec8e2127b13d196fa6",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss2/09-swarm-out.png": {
+    "mtime": 1796762919.6105957,
+    "seen": 1796763200.1437182,
+    "ast_hash": "1df68ba2a87145f0779745d7975f0a65",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss2/10-bots.png": {
+    "mtime": 1796762944.2901826,
+    "seen": 1796763200.1437194,
+    "ast_hash": "0d16d9d97ade5821ac56f53ffba3aa8c",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss2/10-wide-north.png": {
+    "mtime": 1796747899.0702765,
+    "seen": 1796753925.7547274,
+    "ast_hash": "17e37f0ade61f81e8125f2c24c2117b6",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss2/11-east.png": {
+    "mtime": 1796747902.2412481,
+    "seen": 1796753925.7547288,
+    "ast_hash": "5a3be46f0ab772cce0ce02253ebb400e",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss2/11-malfunction.png": {
+    "mtime": 1796762945.508859,
+    "seen": 1796763200.143723,
+    "ast_hash": "6a03946b10d631a8d34183bc5baa5085",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss2/12-stalled.png": {
+    "mtime": 1796762947.5077486,
+    "seen": 1796763200.143724,
+    "ast_hash": "07aa9264a70868ebcee4152634430231",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss2/12-west.png": {
+    "mtime": 1796747905.4083781,
+    "seen": 1796753925.7547338,
+    "ast_hash": "3d1c91908d5f667eaa71ce831945dbd1",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss2/13-crusher.png": {
+    "mtime": 1796747908.6175866,
+    "seen": 1796753925.7547357,
+    "ast_hash": "8fe60c75ca6d2a58c282754d5194010e",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss2/13-wide-north.png": {
+    "mtime": 1796762948.1597188,
+    "seen": 1796763200.1437278,
+    "ast_hash": "1e5e9d93d516b562b3d90cbcf45e889b",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss2/14-east.png": {
+    "mtime": 1796762948.7791393,
+    "seen": 1796763200.1437287,
+    "ast_hash": "036c72e26aef513542514455d1ce9877",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss2/14-south.png": {
+    "mtime": 1796747911.8188462,
+    "seen": 1796753925.7547395,
+    "ast_hash": "7eb156e5e950017f2a3d828b473add41",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss2/15-west.png": {
+    "mtime": 1796762949.427173,
+    "seen": 1796763200.1437314,
+    "ast_hash": "ad1f0c952782766f75383dd9336481c0",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss2/16-crusher.png": {
+    "mtime": 1796762950.0234234,
+    "seen": 1796763200.1437323,
+    "ast_hash": "79b54398f48578f1974a5e6e40271b52",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss2/17-death.png": {
+    "mtime": 1796762953.7246733,
+    "seen": 1796763200.1437333,
+    "ast_hash": "3840a010747d7e8cdce393fe88ea7ac4",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss2/18-hulk.png": {
+    "mtime": 1796762950.6550875,
+    "seen": 1796763200.143734,
+    "ast_hash": "884ff392e7db9ce14c715216d8caabec",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss2/19-giant.png": {
+    "mtime": 1796762951.293895,
+    "seen": 1796763200.143735,
+    "ast_hash": "2326b0fa577522325c0c25b271918c9f",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss2/20-wall-west.png": {
+    "mtime": 1796762923.1421602,
+    "seen": 1796763200.143736,
+    "ast_hash": "494bd7e4ad1eef9e48a71b9ea63a121a",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss2/21-wall-north.png": {
+    "mtime": 1796762951.9235075,
+    "seen": 1796763200.1437368,
+    "ast_hash": "be647c08302ae521248c7eae5e51d443",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss2/22-wall-east.png": {
+    "mtime": 1796762661.598027,
+    "seen": 1796763200.143738,
+    "ast_hash": "3671999820cf1ce11c0a614bea2130e5",
+    "semantic_hash": ""
+  },
+  "public/assets/textures/surfaces/junk_crushed_bale.webp": {
+    "mtime": 1796746821.8291955,
+    "seen": 1796753925.759802,
+    "ast_hash": "024a7206df7dd533309d570242187236",
+    "semantic_hash": ""
+  },
+  "public/assets/textures/surfaces/junk_ground.webp": {
+    "mtime": 1796746907.230267,
+    "seen": 1796753925.7598033,
+    "ast_hash": "95d40608feb8db9d003245f76252d217",
+    "semantic_hash": ""
+  },
+  "public/assets/textures/surfaces/junk_rust_plate.webp": {
+    "mtime": 1796746822.3186798,
+    "seen": 1796753925.759805,
+    "ast_hash": "5fde4c30c52fbae851b5a76585369bb8",
+    "semantic_hash": ""
+  },
+  "public/assets/textures/surfaces/junk_tire_wall.webp": {
+    "mtime": 1796746822.7756803,
+    "seen": 1796753925.7598062,
+    "ast_hash": "6a4ffb031d352a6dab0898ad418cf765",
+    "semantic_hash": ""
+  },
+  "public/assets/textures/surfaces/mech_armor.webp": {
+    "mtime": 1796746907.6380837,
+    "seen": 1796753925.759823,
+    "ast_hash": "9ffce6bea287c25b01941adf75037810",
+    "semantic_hash": ""
+  },
+  "tools/blender/previews/city/junk_bale_a.png": {
+    "mtime": 1796752415.745605,
+    "seen": 1796753925.7605271,
+    "ast_hash": "fdc34102f2af200f2d6b3674e1e05006",
+    "semantic_hash": ""
+  },
+  "tools/blender/previews/city/junk_bale_b.png": {
+    "mtime": 1796752415.88287,
+    "seen": 1796753925.7605295,
+    "ast_hash": "7fef9ef881b075c7e719fde47cb811c1",
+    "semantic_hash": ""
+  },
+  "tools/blender/previews/city/junk_bale_c.png": {
+    "mtime": 1796752415.9958682,
+    "seen": 1796753925.7605312,
+    "ast_hash": "bcd0d93d058be942bc8c02e79ba74428",
+    "semantic_hash": ""
+  },
+  "tools/blender/previews/city/junk_car_crusher.png": {
+    "mtime": 1796752400.5143867,
+    "seen": 1796753925.760533,
+    "ast_hash": "6d0bb2eed5559a58475786f5cd24bb8d",
+    "semantic_hash": ""
+  },
+  "tools/blender/previews/city/junk_car_stack.png": {
+    "mtime": 1796756708.2183163,
+    "seen": 1796757738.126459,
+    "ast_hash": "9670ea132c725186b6dc2d551249e65f",
+    "semantic_hash": ""
+  },
+  "tools/blender/previews/city/junk_crushed_car_a.png": {
+    "mtime": 1796752399.2120993,
+    "seen": 1796753925.7605357,
+    "ast_hash": "f41e26e913dc2d2a15e21d30bbc5ec1b",
+    "semantic_hash": ""
+  },
+  "tools/blender/previews/city/junk_crushed_car_b.png": {
+    "mtime": 1796752399.3540988,
+    "seen": 1796753925.760537,
+    "ast_hash": "4a9123110514003a24aa5886626699a2",
+    "semantic_hash": ""
+  },
+  "tools/blender/previews/city/junk_crushed_car_c.png": {
+    "mtime": 1796752399.467856,
+    "seen": 1796753925.7605376,
+    "ast_hash": "22a93f6775982dbbf525c9e076515442",
+    "semantic_hash": ""
+  },
+  "tools/blender/previews/city/junk_magnet_crane.png": {
+    "mtime": 1796752400.6676717,
+    "seen": 1796753925.7605388,
+    "ast_hash": "434820b1c7ac0c5669611494681ac646",
+    "semantic_hash": ""
+  },
+  "tools/blender/previews/city/junk_mech_hulk_fallen.png": {
+    "mtime": 1796752400.7976246,
+    "seen": 1796753925.7605395,
+    "ast_hash": "f99fa597478734dfb90b02f3d0f2356e",
+    "semantic_hash": ""
+  },
+  "tools/blender/previews/city/junk_mech_hulk_kneel.png": {
+    "mtime": 1796752400.9282565,
+    "seen": 1796753925.7605412,
+    "ast_hash": "54e3850d92856bb0aa341e7b2d8110d0",
+    "semantic_hash": ""
+  },
+  "tools/blender/previews/city/junk_scrap_heap_large.png": {
+    "mtime": 1796752399.7974,
+    "seen": 1796753925.7605424,
+    "ast_hash": "0948e67db856803ed73e9c881d3491af",
+    "semantic_hash": ""
+  },
+  "tools/blender/previews/city/junk_scrap_heap_small.png": {
+    "mtime": 1796752399.910915,
+    "seen": 1796753925.7605445,
+    "ast_hash": "b58f503ef316c638caa03a3657719631",
+    "semantic_hash": ""
+  },
+  "tools/blender/previews/city/junk_tire_pile.png": {
+    "mtime": 1796752400.0109167,
+    "seen": 1796753925.760546,
+    "ast_hash": "840846fddb375ffde07d15fef1c5eb41",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss2/23-cars.png": {
+    "mtime": 1796762662.200145,
+    "seen": 1796763200.1437392,
+    "ast_hash": "e87fe0e9d76640ad583c966ec0b0fb18",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss2/24-stack.png": {
+    "mtime": 1796762662.80583,
+    "seen": 1796763200.14374,
+    "ast_hash": "6d0ad10f4400cfc0214d51bef1a53798",
+    "semantic_hash": ""
+  },
+  "tools/blender/sets/scrapmech.py": {
+    "mtime": 1796762281.3406053,
+    "seen": 1796763200.1431947,
+    "ast_hash": "1c76accd2ad32341903d0b81c84086ff",
+    "semantic_hash": ""
+  },
+  "tools/blender/previews/enemy_scrap_mech.png": {
+    "mtime": 1796762283.3598692,
+    "seen": 1796763200.1482885,
+    "ast_hash": "224e30c0f711b3834df55ca6c7a1717c",
     "semantic_hash": ""
   },
   "package-lock.json": {
