@@ -16,3 +16,5 @@ debug.log
 
 bot-replays/
 __pycache__/
+# zrzuty błędów map (klawisz N w trybie debug)
+bugs/
