@@ -102,6 +102,8 @@ import { staminaStatsSchema } from '../player/stamina';
 import type { PlayerState } from '../player/playerController';
 import { BeamRenderer } from '../render/beamRenderer';
 import { EmpWaveRenderer } from '../render/empWaveRenderer';
+import { LegendaryFxRenderer } from '../render/legendaryFxRenderer';
+import { SingularitySystem } from '../combat/weapons/singularity';
 import { StunArcRenderer } from '../render/stunArcRenderer';
 import { BarrierRenderer } from '../render/barrierRenderer';
 import { LightningRenderer } from '../render/lightningRenderer';
@@ -262,6 +264,8 @@ export class Arena implements Scene {
   private beamView!: BeamRenderer;
   private stunView!: StunArcRenderer;
   private empView!: EmpWaveRenderer;
+  private legendaryView!: LegendaryFxRenderer;
+  private singularities!: SingularitySystem;
   private barrierView!: BarrierRenderer;
   private lightningView!: LightningRenderer;
   private explosionView!: ExplosionRenderer;
@@ -518,6 +522,11 @@ export class Arena implements Scene {
       ctx.bus,
       ctx.tuning,
     );
+    this.singularities = new SingularitySystem({
+      bus: ctx.bus,
+      projectiles: this.projectiles,
+      damage: this.damage,
+    });
     this.projectileView = new ProjectileRenderer(
       this.projectiles,
       ctx.tuning.weapons.maxProjectiles,
@@ -526,6 +535,7 @@ export class Arena implements Scene {
     this.beamView = new BeamRenderer(ctx.bus);
     this.stunView = new StunArcRenderer(ctx.bus);
     this.empView = new EmpWaveRenderer(ctx.bus);
+    this.legendaryView = new LegendaryFxRenderer(ctx.bus);
     this.explosionView = new ExplosionRenderer(ctx.bus, {
       floorY: layout.playerSpawn.y,
       playerPosition: () => this.player.getState().position,
@@ -536,6 +546,7 @@ export class Arena implements Scene {
       this.beamView.root,
       this.stunView.root,
       this.empView.root,
+      this.legendaryView.root,
       this.explosionView.root,
     );
     this.barrierView = new BarrierRenderer(ctx.tuning);
@@ -1199,10 +1210,26 @@ export class Arena implements Scene {
               kindOf: (id) => this.entities.kind(id),
               tagsOf: (id) => this.entities.tags(id),
             },
+            singularity: {
+              launch: (def, aim) =>
+                this.singularities.launch(
+                  def,
+                  this.player.id,
+                  'player',
+                  aim.origin,
+                  aim.dir,
+                ),
+              rechargeOverTime: () => this.rechargesGadgetsOverTime(),
+            },
           },
           definition,
         ),
     );
+  }
+
+  /** Grawiton: ładunek wraca z czasem tylko w misjach fabularnych (tu: nigdy). */
+  protected rechargesGadgetsOverTime(): boolean {
+    return false;
   }
 
   private selectWeapon(slot: number): void {
@@ -1440,6 +1467,7 @@ export class Arena implements Scene {
     this.world.step();
     this.props?.step(dt);
     this.projectiles.step(dt);
+    this.singularities.step(dt);
     this.shatter.step(dt);
     this.executeTarget = this.execute.targetId();
     if (this.attempt && this.offers.length > 0) this.openEndlessIntermission();
@@ -1523,6 +1551,7 @@ export class Arena implements Scene {
       this.beamView.advance(frameDt);
       this.stunView.advance(frameDt);
       this.empView.advance(frameDt);
+      this.legendaryView.advance(frameDt);
       this.beamView.render(this.weapon.beam);
       this.lightningView.render(powers);
       return;
@@ -1589,6 +1618,7 @@ export class Arena implements Scene {
     this.beamView.advance(frameDt);
     this.stunView.advance(frameDt);
     this.empView.advance(frameDt);
+    this.legendaryView.advance(frameDt);
     this.beamView.render(
       this.weapon.beam,
       this.fppView.beamOriginFor(camera),
@@ -1787,6 +1817,7 @@ export class Arena implements Scene {
     else this.applyMutator();
     this.createExecute();
     this.statuses.reset();
+    this.singularities?.dispose();
     this.projectiles.dispose();
     this.projectileView.capturePrevious();
     this.debris.clear();
@@ -2425,6 +2456,7 @@ export class Arena implements Scene {
     this.beamView?.dispose();
     this.stunView?.dispose();
     this.empView?.dispose();
+    this.legendaryView?.dispose();
     this.lightningView?.dispose();
     this.explosionView?.dispose();
     this.shatter?.dispose();

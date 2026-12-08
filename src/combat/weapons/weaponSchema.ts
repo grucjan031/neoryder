@@ -90,8 +90,11 @@ const weaponFields = {
    * (zamiast ciepła i tempa strzałów). HUD pokazuje pierścień odnowienia.
    */
   chargeCooldownS: z.number().finite().positive().optional(),
-  /** System broni B: skąd broń pochodzi — sklep warsztatu albo wyłącznie nagroda po runie. */
-  source: z.enum(['shop', 'drop']).optional(),
+  /**
+   * System broni B: skąd broń pochodzi — sklep warsztatu, nagroda po runie albo legenda
+   * z Klasera (komplet 16 fragmentów).
+   */
+  source: z.enum(['shop', 'drop', 'legendary']).optional(),
   overheatNova: z
     .strictObject({
       radiusM: z.number().positive(),
@@ -189,6 +192,20 @@ const projectileFields = {
     .optional(),
   pierceCount: z.number().int().min(1).default(1),
   pierceFalloff: z.number().finite().min(0).max(1).default(0),
+  /** Legenda: broń się nie przegrzewa (ciepło nie rośnie, `heatPerShot` jest ignorowane). */
+  noOverheat: z.literal(true).optional(),
+  /** Legenda: pocisk przechodzi przez cienkie osłony (`BulletBlocker`); ściany nadal go zatrzymują. */
+  piercesBlockers: z.literal(true).optional(),
+  /**
+   * Legenda: zabójstwo strzałem w głowę wysyła natychmiastową wiązkę do głów `count` najbliższych
+   * wrogów w zasięgu `rangeM` z widocznością; obrażenia jak strzał w głowę tym pociskiem.
+   */
+  headKillBeam: z
+    .strictObject({
+      count: z.number().int().positive(),
+      rangeM: z.number().finite().positive(),
+    })
+    .optional(),
 };
 
 const gadgetFields = {
@@ -282,6 +299,23 @@ export const weaponSchema = z.discriminatedUnion('fireMode', [
     gravity: z.number().finite().positive(),
     radiusM: z.number().finite().positive(),
     explosionDamage: z.number().finite().positive(),
+    /**
+     * Legenda Grawiton (gadżet): kula nie wybucha przy uderzeniu, tylko zatrzymuje się i przez
+     * `pull.durationS` wciąga wrogów w promieniu `pull.radiusM` (odrzut `pull.knockback` ku środkowi
+     * `pull.tickHz` razy na sekundę) i zadaje im `pull.crushDps`; na koniec wybucha jak `lob`.
+     * Ładunek jest jeden na mapę; `chargeCooldownS` odnawia go tylko w misjach fabularnych.
+     */
+    singularity: z
+      .strictObject({
+        pull: z.strictObject({
+          radiusM: z.number().finite().positive(),
+          durationS: z.number().finite().positive(),
+          tickHz: z.number().finite().positive(),
+          knockback: z.number().finite().positive(),
+          crushDps: z.number().finite().nonnegative(),
+        }),
+      })
+      .optional(),
   }),
   z.object({
     ...projectileFields,

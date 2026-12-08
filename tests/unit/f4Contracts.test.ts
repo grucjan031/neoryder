@@ -111,7 +111,9 @@ describe('dane meta F4 przechodzą schematy', () => {
     const starter = new Set(progression.starter.unlocks);
     const expected = [
       ...[...weaponDefinitions.values()]
-        .filter((weapon) => weapon.source !== 'drop')
+        .filter(
+          (weapon) => weapon.source !== 'drop' && weapon.source !== 'legendary',
+        )
         .map((weapon) => `weapon:${weapon.id}`),
       ...[...powerDefinitions.keys()].map((id) => `power:${id}`),
       ...[...bladeDefinitions.keys()].map((id) => `blade:${id}`),

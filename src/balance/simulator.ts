@@ -738,9 +738,12 @@ export function runBalance(options: SimulationOptions = {}): BalanceResult {
   const bosses = definitions.filter((definition) => definition.kind === 'boss');
   const warnings: string[] = [];
   const candidates: { id: string; name: string; attack: Attack }[] = [
-    // Gadżety (slot 4) nie mają ciągłego tempa strzału — poza tabelą TTK.
+    // Gadżety (slot 4) nie mają ciągłego tempa strzału, a legendy przebijają całą linię — poza tabelą TTK.
     ...[...weaponDefinitions.values()]
-      .filter((definition) => definition.category !== 'gadget')
+      .filter(
+        (definition) =>
+          definition.category !== 'gadget' && definition.source !== 'legendary',
+      )
       .map((definition) => ({
         id: definition.id,
         name: definition.name,

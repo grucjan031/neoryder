@@ -1,0 +1,11 @@
+{
+  "id": "grawiton",
+  "name": "Grawiton",
+  "kind": "gadget",
+  "unlock": "weapon:grawiton",
+  "fragments": 16,
+  "grid": [4, 4],
+  "splash": "assets/legendary/grawiton.webp",
+  "pieceSeed": 9071,
+  "blurb": "Ręczny generator osobliwości: czarna kula wciąga wszystkich wrogów w promieniu 12 metrów, a potem eksploduje."
+}

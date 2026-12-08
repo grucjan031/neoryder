@@ -65,7 +65,8 @@ export type RewardCard =
   | { id: string; kind: 'weapon'; weaponId: string }
   | { id: string; kind: 'module'; moduleId: string; fits: string[] }
   | { id: string; kind: 'xp'; amount: number }
-  | { id: string; kind: 'data'; amount: number };
+  | { id: string; kind: 'data'; amount: number }
+  | { id: string; kind: 'legendFragment'; legendId: string; index: number };
 export type RewardCardKind = RewardCard['kind'];
 
 export interface PendingRewardChoice {
@@ -102,6 +103,10 @@ export interface MetaState {
   pendingExtractions: { runId: string; moduleIds: string[] }[];
   /** Nagroda po runie (wybór 1 z 3 kart) czekająca na odebranie; brak pola = nic nie czeka. */
   pendingRewardChoice?: PendingRewardChoice | null;
+  /** Klaser legend: indeksy (0–15) zebranych fragmentów każdej legendy; brak pola = nic nie zebrano. */
+  legendFragments?: Record<string, number[]>;
+  /** Wybory nagrody odebrane od ostatniego fragmentu legendy (litość: gwarantowany fragment). */
+  legendPity?: number;
   /** Ekwipunek wybrany w warsztacie. */
   loadout: LoadoutChoice;
   threat: { max: number; selected: number };

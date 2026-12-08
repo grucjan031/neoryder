@@ -55,8 +55,8 @@ function legacyMeta() {
 }
 
 describe('zapis v5: osiągnięcia', () => {
-  it('SAVE_VERSION to 9 (v5 naszywki, v6 checkpoint misji, v7 wydobycie modułu, v8 dron, v9 nagroda po runie)', () => {
-    expect(SAVE_VERSION).toBe(9);
+  it('SAVE_VERSION to 10 (v5 naszywki, v6 checkpoint misji, v7 wydobycie modułu, v8 dron, v9 nagroda po runie, v10 Klaser legend)', () => {
+    expect(SAVE_VERSION).toBe(10);
   });
 
   it('migruje meta v4 -> v5: puste osiągnięcia, reszta nietknięta', async () => {

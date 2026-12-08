@@ -216,6 +216,18 @@ export interface GameEvents {
     remainingS: number;
     totalS: number;
   };
+  /** Halny: natychmiastowe wiązki z miejsca zabójstwa w głowę do głów kolejnych wrogów. */
+  head_beam: { owner: EntityId; from: Vec3; to: Vec3[] };
+  /** Grawiton: kula osobliwości zatrzymała się i zaczęła wciągać wrogów. */
+  singularity_opened: {
+    id: EntityId;
+    owner: EntityId;
+    point: Vec3;
+    radiusM: number;
+    durationS: number;
+  };
+  /** Grawiton: osobliwość zakończyła działanie (wybuch lub koniec sceny). */
+  singularity_closed: { id: EntityId; point: Vec3 };
   explosion: {
     point: Vec3;
     radiusM: number;
@@ -267,6 +279,8 @@ export interface GameEvents {
   unlock_purchased: { id: string };
   /** Odebrana karta nagrody po runie (wybór 1 z 3). */
   reward_card_claimed: { runId: string; card: RewardCard };
+  /** Komplet 16 fragmentów legendy: odblokowano legendarną broń (`unlock`). */
+  legend_completed: { legendId: string; unlock: string };
   loadout_changed: { loadout: LoadoutChoiceInput };
   threat_selected: { level: number };
   /** Tracker w trakcie runu: próg osiągnięcia przekroczony (nagroda dopiero przy rozliczeniu). */

@@ -63,6 +63,7 @@ import {
   runRewardsConfig,
 } from './runRewardCards';
 import { isAvailableUnlock, unlockDefinitions } from './unlocksSchema';
+import { legendaryDefinitions } from './legendarySchema';
 import type { UnlockDefinition } from './unlocksSchema';
 import {
   moduleDefinitions,
@@ -471,6 +472,12 @@ export class MetaManager {
     const grant = claimRewardCard(card);
     if (grant.unlock && !this.isUnlocked(grant.unlock))
       this.current.unlocks.push(grant.unlock);
+    // Litość Klasera: fragment zeruje licznik, każdy inny odebrany wybór go zwiększa.
+    this.current.legendPity = grant.fragment
+      ? 0
+      : (this.current.legendPity ?? 0) + 1;
+    if (grant.fragment)
+      this.addLegendFragment(grant.fragment.legendId, grant.fragment.index);
     this.current.xp += grant.xp ?? 0;
     this.current.data += grant.data ?? 0;
     this.current.pendingRewardChoice = null;
@@ -481,8 +488,71 @@ export class MetaManager {
     return structuredClone(card);
   }
 
+  /** Zebrane fragmenty legendy (indeksy rosnąco). */
+  legendFragmentsOf(legendId: string): number[] {
+    return [...(this.current.legendFragments?.[legendId] ?? [])].sort(
+      (a, b) => a - b,
+    );
+  }
+
+  /** Dopisuje fragment; komplet 16/16 odblokowuje broń legendy. Zwraca true, gdy fragment był nowy. */
+  private addLegendFragment(legendId: string, index: number): boolean {
+    const legend = legendaryDefinitions.get(legendId);
+    if (!legend) throw new Error(`Nieznana legenda: ${legendId}`);
+    const all = (this.current.legendFragments ??= {});
+    const owned = (all[legendId] ??= []);
+    if (owned.includes(index)) return false;
+    owned.push(index);
+    if (owned.length >= legend.fragments && legend.available) {
+      for (const id of [legend.unlock, ...legend.extraUnlocks])
+        if (!this.isUnlocked(id)) this.current.unlocks.push(id);
+      const skin = legend.extraUnlocks
+        .find((id) => id.startsWith('skin:'))
+        ?.slice('skin:'.length);
+      const weapon = legend.unlock.startsWith('weapon:')
+        ? legend.unlock.slice('weapon:'.length)
+        : null;
+      if (skin && weapon && !this.current.loadout.skins[weapon])
+        this.current.loadout.skins[weapon] = skin;
+      this.events?.emit('legend_completed', {
+        legendId,
+        unlock: legend.unlock,
+      });
+    }
+    return true;
+  }
+
+  /** Debug: dopisuje `count` brakujących fragmentów legendy (od najniższego indeksu). */
+  debugGiveLegendFragments(legendId: string, count: number): number {
+    const legend = legendaryDefinitions.get(legendId);
+    if (!legend) throw new Error(`Nieznana legenda: ${legendId}`);
+    let added = 0;
+    for (let index = 0; index < legend.fragments && added < count; index += 1)
+      if (this.addLegendFragment(legendId, index)) added += 1;
+    return added;
+  }
+
+  /** Debug: kasuje fragmenty, litość i odblokowania legend (broń znika też z ekwipunku). */
+  debugResetLegends(): void {
+    const s = this.current;
+    s.legendFragments = {};
+    s.legendPity = 0;
+    for (const legend of legendaryDefinitions.values()) {
+      const ids = new Set([legend.unlock, ...legend.extraUnlocks]);
+      s.unlocks = s.unlocks.filter((id) => !ids.has(id));
+      const weapon = legend.unlock.startsWith('weapon:')
+        ? legend.unlock.slice('weapon:'.length)
+        : null;
+      if (weapon) {
+        const kept = s.loadout.weapons.filter((id) => id !== weapon);
+        if (kept.length > 0) s.loadout.weapons = kept;
+        delete s.loadout.skins[weapon];
+      }
+    }
+  }
+
   /** Debug: losuje nowy wybór nagrody (zastępuje czekający) z bieżącego stanu meta. */
-  debugRollRewardChoice(): PendingRewardChoice {
+  debugRollRewardChoice(force = false): PendingRewardChoice {
     this.debugRewardRolls += 1;
     const s = this.current;
     const runId = `debug-reward:${s.stats.runs}:${this.debugRewardRolls}`;
@@ -492,6 +562,11 @@ export class MetaManager {
         unlocks: s.unlocks,
         outcome: 'victory',
         rewardMult: level?.rewardMult ?? 1,
+        legend: {
+          fragments: s.legendFragments ?? {},
+          pity: s.legendPity ?? 0,
+          force,
+        },
       },
       new Rng(runId),
       runRewardsConfig,
@@ -648,6 +723,10 @@ export class MetaManager {
           unlocks: s.unlocks,
           outcome: summary.outcome,
           rewardMult: entry.rewardMult,
+          legend: {
+            fragments: s.legendFragments ?? {},
+            pity: s.legendPity ?? 0,
+          },
         },
         new Rng(summary.seed).fork(`rewardCards:${runId}`),
         runRewardsConfig,

@@ -82,6 +82,10 @@ export function fireProjectile(
       ...(definition.fireMode !== 'lob' && definition.statuses
         ? { statuses: definition.statuses }
         : {}),
+      ...(definition.piercesBlockers ? { piercesBlockers: true } : {}),
+      ...(definition.headKillBeam
+        ? { headKillBeam: definition.headKillBeam }
+        : {}),
       ...(definition.fireMode === 'pierce' || definition.pierceCount > 1
         ? {
             pierce: {

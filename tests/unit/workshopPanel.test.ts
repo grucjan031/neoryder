@@ -646,8 +646,13 @@ describe('warsztat: nawigacja klawiaturą i padem, porównanie statystyk', () =>
     expect(selectedTab(panel.root)).toBe('drone');
     expect(panel.root.querySelector('#workshop-pane-drone')).not.toBeNull();
     panel.cycleTab!(1);
+    expect(selectedTab(panel.root)).toBe('klaser');
+    expect(panel.root.querySelector('#workshop-pane-klaser')).not.toBeNull();
+    panel.cycleTab!(1);
     // Zapętlenie pomija ukrytą zakładkę Wydobycie.
     expect(selectedTab(panel.root)).toBe('weapon');
+    panel.cycleTab!(-1);
+    expect(selectedTab(panel.root)).toBe('klaser');
     panel.cycleTab!(-1);
     expect(selectedTab(panel.root)).toBe('drone');
     panel.cycleTab!(-1);

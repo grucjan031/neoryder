@@ -556,3 +556,7 @@ Gadżet ma jeden ładunek i odnowienie zamiast ciepła: pole `chargeCooldownS`. 
 Dodatki (patrz `weaponModules.md`): Szybki kondensator (10 → 6 s), Cewka łańcuchowa (do 5 celów w 6 m, −15% czasu na kolejnego, nie przez ściany), Przeciążenie cewki (4,5 s, +20 obr.; to samo gniazdo co kondensator), Dalekosiężne elektrody (28 m); Wzmacniacz pola (13 m), Szybkie ładowanie (5 s; to samo gniazdo), Zakłócacz elektroniki (turret i haker `jammed` 6 s, drony do 1,3× promienia poza strefą obrażeń `slowed`), Soczewka kierunkowa (30°, 20 m).
 
 Reakcje wrogów: `stunned` respektują wszyscy (strzelec, dron, medyk, boss); `jammed` na wieżyczce i hakerze przerywa celowanie i serię, a wejście w `aim` jest zablokowane do końca statusu (`gunner.ts`, `drone.ts`). Wizualizacja: `StunArcRenderer` (`gadget_stun_bolt`) i `EmpWaveRenderer` (`gadget_emp_wave`); wartości w `tuning.gadgets`. Scena `weapons-test`: klawisz 4 / `weapon <id>`.
+
+## Legendarne bronie (Klaser)
+
+`source: "legendary"` — broń poza sklepem i dropem, zdobywana kompletem 16 fragmentów w Klaserze. Nowe pola: `noOverheat`, `piercesBlockers`, `headKillBeam` (pociski) i `singularity` (`lob`, Grawiton). Szczegóły: `docs/systems/klaser.md`.

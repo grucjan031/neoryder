@@ -12,7 +12,9 @@
     },
     "hunter": {
       "label": "Hunter",
-      "tips": ["The Hunter never loses your trail and strikes from the flank. Turn to face it and parry the quick blow."]
+      "tips": [
+        "The Hunter never loses your trail and strikes from the flank. Turn to face it and parry the quick blow."
+      ]
     },
     "assaulter": {
       "label": "Assault trooper",

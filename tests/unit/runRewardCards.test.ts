@@ -354,7 +354,7 @@ describe('nagroda po runie w MetaManager', () => {
 });
 
 describe('wersja zapisu', () => {
-  it('SAVE_VERSION to 9 (migracja v8 -> v9 jest w reliability.test.ts)', () => {
-    expect(SAVE_VERSION).toBe(9);
+  it('SAVE_VERSION to 10 (migracje v8 -> v9 i v9 -> v10 są w reliability.test.ts)', () => {
+    expect(SAVE_VERSION).toBe(10);
   });
 });

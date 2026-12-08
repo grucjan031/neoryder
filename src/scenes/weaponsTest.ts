@@ -3,6 +3,8 @@ import { Ray } from '@dimforge/rapier3d-compat';
 import { StatusSystem } from '../combat/status/statusSystem';
 import { BeamRenderer } from '../render/beamRenderer';
 import { EmpWaveRenderer } from '../render/empWaveRenderer';
+import { LegendaryFxRenderer } from '../render/legendaryFxRenderer';
+import { SingularitySystem } from '../combat/weapons/singularity';
 import { StunArcRenderer } from '../render/stunArcRenderer';
 import { ExplosionRenderer } from '../render/explosionRenderer';
 import {
@@ -108,6 +110,8 @@ export class WeaponsTest implements Scene {
   private beamRenderer!: BeamRenderer;
   private stunRenderer!: StunArcRenderer;
   private empRenderer!: EmpWaveRenderer;
+  private legendaryRenderer!: LegendaryFxRenderer;
+  private singularities!: SingularitySystem;
   private explosionRenderer!: ExplosionRenderer;
   private player!: PlayerController;
   private legs?: FppLegs;
@@ -177,6 +181,11 @@ export class WeaponsTest implements Scene {
       ctx.bus,
       ctx.tuning,
     );
+    this.singularities = new SingularitySystem({
+      bus: ctx.bus,
+      projectiles: this.projectiles,
+      damage: this.damage,
+    });
     const stats = new Stats({
       ...playerData,
       heatCapacity: data.heatCapacity,
@@ -196,6 +205,16 @@ export class WeaponsTest implements Scene {
               statuses: this.statuses,
               kindOf: (id) => this.entities.kind(id),
               tagsOf: (id) => this.entities.tags(id),
+            },
+            singularity: {
+              launch: (def, aim) =>
+                this.singularities.launch(
+                  def,
+                  playerId,
+                  'player',
+                  aim.origin,
+                  aim.dir,
+                ),
             },
             ownerPosition: () => this.player.getState().position,
             applyAimKick: (pitch, yaw) => this.player.applyAimKick(pitch, yaw),
@@ -255,11 +274,13 @@ export class WeaponsTest implements Scene {
     this.beamRenderer = new BeamRenderer(ctx.bus);
     this.stunRenderer = new StunArcRenderer(ctx.bus);
     this.empRenderer = new EmpWaveRenderer(ctx.bus);
+    this.legendaryRenderer = new LegendaryFxRenderer(ctx.bus);
     this.explosionRenderer = new ExplosionRenderer(ctx.bus);
     this.root.add(
       this.beamRenderer.root,
       this.stunRenderer.root,
       this.empRenderer.root,
+      this.legendaryRenderer.root,
       this.explosionRenderer.root,
     );
     three.background = new Color(ctx.tuning.render.world);
@@ -721,6 +742,7 @@ export class WeaponsTest implements Scene {
       });
     }
     this.projectiles.step(dt);
+    this.singularities.step(dt);
   }
 
   /** Widok FPP dostaje bieżącą broń i jej ciepło przez zdarzenia (jak w arenie). */
@@ -819,6 +841,7 @@ export class WeaponsTest implements Scene {
       });
     }
     this.beamRenderer.advance(frameDt);
+    this.legendaryRenderer.advance(frameDt);
     if (!this.holdGadgetVfx) {
       this.stunRenderer.advance(frameDt);
       this.empRenderer.advance(frameDt);
@@ -897,9 +920,11 @@ export class WeaponsTest implements Scene {
     this.beamRenderer.dispose();
     this.stunRenderer.dispose();
     this.empRenderer.dispose();
+    this.legendaryRenderer.dispose();
     this.explosionRenderer.dispose();
     this.statuses.dispose();
     this.projectileRenderer.dispose();
+    this.singularities.dispose();
     this.projectiles.dispose();
     this.legs?.dispose();
     this.player.dispose();

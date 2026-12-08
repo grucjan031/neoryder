@@ -14,6 +14,8 @@ import { equipSkin, skinSource } from '../../progression/meta';
 import { achievementDefinitions } from '../../progression/achievementsSchema';
 import { skinDefinitions, skinFitsWeapon } from '../../progression/skinSchema';
 import { playUiSound } from '../../audio/uiSounds';
+import klaserText from '../../data/ui/klaser.pl.json';
+import { klaserLegends, openKlaser } from '../klaser/klaser';
 import { bindUiFeedback } from '../components/feedback';
 import { uiConfirm } from '../components/modal';
 import { createTabs } from '../components/tabs';
@@ -64,7 +66,8 @@ type Category =
   | 'extraction'
   | 'builds'
   | 'squad'
-  | 'drone';
+  | 'drone'
+  | 'klaser';
 import squadText from '../../data/ui/squad.pl.json';
 import { achievementText } from '../achievementText';
 import { createLockIcon } from '../achievementIcons';
@@ -1715,6 +1718,43 @@ export const createWorkshopPanel: HubPanelFactory = (
     return pane;
   };
 
+  /** Zakładka Klaser: postęp każdej legendy i przycisk otwierający księgę. */
+  function renderKlaser(): HTMLElement {
+    const pane = el('section', 'workshop__pane workshop__klaser ui-scroll');
+    pane.id = 'workshop-pane-klaser';
+    pane.setAttribute('role', 'tabpanel');
+    const hub = klaserText.hub;
+    pane.append(
+      el('h3', 'ui-heading', klaserText.title),
+      el('p', undefined, hub.intro),
+    );
+    const fragments = ctx.manager.state.legendFragments ?? {};
+    const list = el('ul', 'workshop__klaser-list');
+    for (const legend of klaserLegends()) {
+      const have = fragments[legend.id]?.length ?? 0;
+      const line = !legend.available
+        ? format(hub.soon, { name: legend.name })
+        : have >= legend.fragments
+          ? format(hub.done, { name: legend.name })
+          : format(hub.progress, {
+              name: legend.name,
+              n: have,
+              total: legend.fragments,
+            });
+      list.append(el('li', undefined, line));
+    }
+    const open = uiButton({
+      label: hub.open,
+      onClick: () =>
+        openKlaser({
+          state: () => ({ fragments: ctx.manager.state.legendFragments ?? {} }),
+        }),
+    });
+    open.dataset.testid = 'open-klaser';
+    pane.append(list, open);
+    return pane;
+  }
+
   function renderDrone(): HTMLElement {
     const pane = el('section', 'workshop__pane workshop__drone ui-scroll');
     pane.id = 'workshop-pane-drone';
@@ -1795,6 +1835,7 @@ export const createWorkshopPanel: HubPanelFactory = (
     { id: 'builds', label: text.builds.title },
     { id: 'squad', label: squadText.title },
     { id: 'drone', label: workshopCopy.drone.title },
+    { id: 'klaser', label: klaserText.title },
   ];
   const tabs: UiTabs = createTabs({
     prefix: 'workshop',
@@ -1873,10 +1914,11 @@ export const createWorkshopPanel: HubPanelFactory = (
     }
     main.replaceChildren(...panes);
     root.dataset.tab = tab;
-    side.hidden = tab === 'squad' || tab === 'drone';
+    side.hidden = tab === 'squad' || tab === 'drone' || tab === 'klaser';
     if (tab === 'drone') main.append(renderDrone());
     if (tab === 'squad') main.append(renderSquad());
     if (tab === 'builds') main.append(renderBuilds());
+    if (tab === 'klaser') main.append(renderKlaser());
     side.replaceChildren(
       // Ostrze nie ma podglądu 3D: nagłówek tylko nad bronią.
       ...(shown ? [el('h2', 'ui-heading', text.preview.title)] : []),

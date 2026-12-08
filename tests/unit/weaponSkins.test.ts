@@ -28,7 +28,7 @@ import { achievementDefinitions } from '../../src/progression/achievementsSchema
 const carbon = skinDefinitions.get('nocny-karbon')!;
 describe('skiny broni', () => {
   it('ładuje katalog, sprawdza nazwę pliku, broń i identyfikatory odblokowań', () => {
-    expect(skinDefinitions.size).toBe(21);
+    expect(skinDefinitions.size).toBe(22);
     const sources = [...skinDefinitions.values()].map((s) => {
       expect(skinSchema.safeParse(s).success).toBe(true);
       expect(unlockIdSchema.safeParse('skin:' + s.id).success).toBe(true);
@@ -36,6 +36,8 @@ describe('skiny broni', () => {
     });
     expect(sources.filter((s) => s === 'shop')).toHaveLength(5);
     expect(sources.filter((s) => s === 'achievement')).toHaveLength(16);
+    // Legendarne wykończenie (legenda-halny) przychodzi z Klasera, nie ze sklepu ani z naszywki.
+    expect(sources.filter((s) => s === 'none')).toHaveLength(1);
     expect(loadSkinDefinitions.bind(null, { 'inny.json': carbon })).toThrow();
     expect(
       skinSchema.safeParse({ ...carbon, weapons: ['nieznana'] }).success,

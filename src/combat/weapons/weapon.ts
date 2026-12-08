@@ -4,6 +4,8 @@ import { normalize, sub } from '../../core/math';
 import { fireArc } from './fireModes/arc';
 import { fireEmp, fireStun } from './fireModes/gadget';
 import type { StunMemory } from './fireModes/gadget';
+import { isSingularityWeapon } from './singularity';
+import type { SingularityWeapon } from './singularity';
 import type { StatusSystem } from '../status/statusSystem';
 import type { Vec3 } from '../../core/math';
 import { ResourcePool } from '../../core/resource';
@@ -51,6 +53,15 @@ export interface WeaponDeps {
     headshot?: boolean;
   };
   damage?: DamageSystem;
+  /**
+   * Grawiton (osobliwość): rzuca kulę z wylotu. Brak = broń nie strzela. `rechargeOverTime`
+   * (misje fabularne) włącza odnowienie ładunku po `chargeCooldownS`; bez niego ładunek wraca
+   * dopiero na nowej mapie (nowy `Weapon` albo `reset`).
+   */
+  singularity?: {
+    launch(def: SingularityWeapon, aim: { origin: Vec3; dir: Vec3 }): void;
+    rechargeOverTime?(): boolean;
+  };
   /** Gadżety (slot 4): nakładanie statusów i klasyfikacja celów (rodzaj, tagi). */
   gadget?: {
     statuses: Pick<StatusSystem, 'apply'>;
@@ -80,6 +91,8 @@ export class Weapon {
   private bufferedShot = false;
   private beamTickS = 0;
   private lastCharge = 0;
+  /** Osobliwość: ładunek wykorzystany na tej mapie (wraca po `reset` albo, w misjach, po odnowieniu). */
+  private chargeSpent = false;
   private readonly stunMemory: StunMemory = {
     timeS: 0,
     bossStunnedAtS: new Map(),
@@ -110,6 +123,8 @@ export class Weapon {
       throw new Error(
         'Gadżet wymaga damage, gadget, nearbyTargets i wallBetween',
       );
+    if (isSingularityWeapon(definition) && !deps.singularity)
+      throw new Error('Osobliwość wymaga deps.singularity');
     this.beam =
       definition.fireMode === 'beam'
         ? {
@@ -214,6 +229,7 @@ export class Weapon {
     this.rng = this.ctx.rng.fork(this.definition.id);
     this.lockS = 0;
     this.cooldownS = 0;
+    this.chargeSpent = false;
     this.coolingEventS = 0;
     this.lastHeat = 0;
     this.triggerHeld = false;
@@ -313,8 +329,16 @@ export class Weapon {
     this.heat.step(dt);
     this.lockS = Math.max(0, this.lockS - dt);
     if (this.lockS < Number.EPSILON * 16) this.lockS = 0;
-    this.cooldownS = Math.max(0, this.cooldownS - dt);
-    if (this.cooldownS < Number.EPSILON * 16) this.cooldownS = 0;
+    // Osobliwość poza misjami fabularnymi nie odnawia ładunku w czasie (jeden na mapę).
+    if (
+      !this.chargeSpent ||
+      (this.deps.singularity?.rechargeOverTime?.() ?? false)
+    )
+      this.cooldownS = Math.max(0, this.cooldownS - dt);
+    if (this.cooldownS < Number.EPSILON * 16) {
+      this.cooldownS = 0;
+      this.chargeSpent = false;
+    }
     this.coolingEventS += dt;
     this.stunMemory.timeS += dt;
     if (this.definition.chargeCooldownS !== undefined) this.publishCharge();
@@ -342,6 +366,11 @@ export class Weapon {
     if (this.definition.fireMode === 'beam') {
       this.publishSpread(0);
       this.stepBeam(dt, input, this.definition);
+      return;
+    }
+    if (isSingularityWeapon(this.definition)) {
+      this.publishSpread(0);
+      this.stepSingularity(input, this.definition);
       return;
     }
     if (
@@ -451,8 +480,10 @@ export class Weapon {
     this.cooldownS =
       1 / (this.burstLeft && burst ? burst.rateHz : def.fireRateHz) / speed;
     this.shotCount++;
-    this.heat.add(this.definition.heatPerShot, { resetDelay: true });
-    if (this.heat.current >= this.heat.max) this.startOverheat();
+    if (!('noOverheat' in def && def.noOverheat)) {
+      this.heat.add(this.definition.heatPerShot, { resetDelay: true });
+      if (this.heat.current >= this.heat.max) this.startOverheat();
+    }
     this.ctx.bus.emit('weapon_fired', {
       weapon: this.definition.id,
       owner: this.owner,
@@ -502,6 +533,34 @@ export class Weapon {
     this.shotCount++;
     this.ctx.bus.emit('weapon_fired', { weapon: def.id, owner: this.owner });
     this.publishCharge(true);
+  }
+
+  /** Grawiton: jeden rzut na mapę (klik); w misjach fabularnych ładunek wraca po `chargeCooldownS`. */
+  private stepSingularity(input: WeaponInput, def: SingularityWeapon): void {
+    const pressed = input.triggerHeld && !this.triggerHeld;
+    this.triggerHeld = input.triggerHeld;
+    if (!pressed || this.cooldownS > 0 || this.chargeSpent) return;
+    this.deps.singularity!.launch(def, {
+      origin: { ...input.origin },
+      dir: { ...input.dir },
+    });
+    this.chargeSpent = true;
+    this.cooldownS = def.chargeCooldownS ?? 1;
+    this.shotCount++;
+    this.ctx.bus.emit('weapon_fired', { weapon: def.id, owner: this.owner });
+    this.publishCharge(true);
+  }
+
+  /** Przywraca ładunek osobliwości (wejście na nową mapę bez przebudowy ekwipunku). */
+  restoreCharge(): void {
+    this.chargeSpent = false;
+    this.cooldownS = 0;
+    this.publishCharge(true);
+  }
+
+  /** Czy ładunek osobliwości jest wykorzystany na tej mapie (dla testów i HUD). */
+  get chargeIsSpent(): boolean {
+    return this.chargeSpent;
   }
 
   private stepBeam(

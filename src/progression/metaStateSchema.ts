@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { coreSlotsSchema } from './coreDefinitions';
 import { moduleDefinitions, moduleLootSchema } from './moduleSchema';
 import { weaponDefinitions } from '../combat/weapons/weaponSchema';
+import { LEGEND_FRAGMENTS, legendaryDefinitions } from './legendarySchema';
 import {
   MAX_APPLIED_RUN_IDS,
   MAX_LAST_RUNS,
@@ -55,6 +56,16 @@ export const rewardCardSchema = z.discriminatedUnion('kind', [
   }),
   z.object({ id: cardId, kind: z.literal('xp'), amount: count }),
   z.object({ id: cardId, kind: z.literal('data'), amount: count }),
+  z.object({
+    id: cardId,
+    kind: z.literal('legendFragment'),
+    legendId: z.string().refine((id) => legendaryDefinitions.has(id)),
+    index: z
+      .number()
+      .int()
+      .min(0)
+      .max(LEGEND_FRAGMENTS - 1),
+  }),
 ]);
 
 export const pendingRewardChoiceSchema = z
@@ -126,6 +137,22 @@ export const metaStateSchema: z.ZodType<MetaState> = z
       .default([]),
     // Uszkodzona nagroda po runie nie unieważnia reszty zapisu meta.
     pendingRewardChoice: pendingRewardChoiceSchema.nullable().catch(null),
+    // Klaser: uszkodzone fragmenty nie unieważniają reszty zapisu meta.
+    legendFragments: z
+      .record(
+        z.string().min(1),
+        z
+          .array(
+            z
+              .number()
+              .int()
+              .min(0)
+              .max(LEGEND_FRAGMENTS - 1),
+          )
+          .max(LEGEND_FRAGMENTS),
+      )
+      .catch({}),
+    legendPity: count.catch(0),
     loadout: loadoutChoiceSchema,
     savedBuilds: z
       .array(

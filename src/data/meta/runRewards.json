@@ -6,5 +6,7 @@
     { "kind": "data", "amount": 90 },
     { "kind": "xp", "amount": 180 }
   ],
-  "deathStockMult": 0.5
+  "deathStockMult": 0.5,
+  "legendChance": 0.04,
+  "legendPityRuns": 20
 }

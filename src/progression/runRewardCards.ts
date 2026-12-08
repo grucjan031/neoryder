@@ -3,6 +3,11 @@ import type { Rng } from '../core/rng';
 import type { RewardCard, RewardCardKind } from '../core/metaTypes';
 import { weaponDefinitions } from '../combat/weapons/weaponSchema';
 import { moduleDefinitions, moduleFitsWeapon } from './moduleSchema';
+import {
+  LEGEND_FRAGMENTS,
+  availableLegends,
+  legendaryDefinitions,
+} from './legendarySchema';
 import runRewardsData from '../data/meta/runRewards.json';
 
 const amount = z.number().int().min(0);
@@ -20,6 +25,10 @@ export const runRewardsConfigSchema = z
       .min(1),
     /** Mnożnik kwot zapasu po śmierci. */
     deathStockMult: z.number().finite().min(0).max(1),
+    /** Szansa, że jedna z kart wyboru zamieni się w fragment legendy (Klaser). */
+    legendChance: z.number().finite().min(0).max(1),
+    /** Litość: po tylu odebranych wyborach bez fragmentu następny go zawiera na pewno. */
+    legendPityRuns: z.number().int().min(1),
   })
   .strict();
 export type RunRewardsConfig = z.infer<typeof runRewardsConfigSchema>;
@@ -33,10 +42,35 @@ export interface RewardRollState {
   outcome: 'victory' | 'death';
   /** `rewardMult` poziomu zagrożenia runu (jak w `computeRunRewards`). */
   rewardMult: number;
+  /**
+   * Stan Klasera: zebrane fragmenty i licznik litości. Brak pola = bez fragmentów w losowaniu.
+   * `force` (debug) wymusza kartę fragmentu.
+   */
+  legend?: {
+    fragments: Readonly<Record<string, readonly number[]>>;
+    pity: number;
+    force?: boolean;
+  };
+}
+
+/** Brakujące fragmenty legend dostępnych w losowaniu (posortowane po id legendy i indeksie). */
+export function missingLegendFragments(
+  fragments: Readonly<Record<string, readonly number[]>>,
+): { legendId: string; index: number }[] {
+  const missing: { legendId: string; index: number }[] = [];
+  for (const legend of availableLegends().sort((a, b) =>
+    a.id.localeCompare(b.id),
+  )) {
+    const owned = new Set(fragments[legend.id] ?? []);
+    for (let index = 0; index < LEGEND_FRAGMENTS; index += 1)
+      if (!owned.has(index)) missing.push({ legendId: legend.id, index });
+  }
+  return missing;
 }
 
 /** Kolejność ważności kart w wyborze (rosnąco). */
 const KIND_RANK: Record<RewardCardKind, number> = {
+  legendFragment: -1,
   weapon: 0,
   module: 1,
   xp: 2,
@@ -137,6 +171,7 @@ export function rollRunRewardCards(
       amount: Math.round(entry.amount * state.rewardMult * mult),
     });
   }
+  rollLegendFragmentCard(state, rng, config, cards);
   return cards
     .map((card, index) => ({ card, index }))
     .sort(
@@ -146,11 +181,40 @@ export function rollRunRewardCards(
     .map(({ card }) => card);
 }
 
+/**
+ * Klaser: z szansą `legendChance` (albo na pewno po litości / z `force`) zamienia jedną kartę
+ * w fragment losowej brakującej legendy. Osobny `Rng` (fork), więc reszta losowania się nie zmienia.
+ */
+function rollLegendFragmentCard(
+  state: RewardRollState,
+  rng: Rng,
+  config: RunRewardsConfig,
+  cards: RewardCard[],
+): void {
+  const legend = state.legend;
+  if (!legend || cards.length === 0) return;
+  const missing = missingLegendFragments(legend.fragments);
+  if (missing.length === 0) return;
+  const legendRng = rng.fork('legendFragment');
+  const forced = legend.force === true || legend.pity >= config.legendPityRuns;
+  const lucky = legendRng.chance(config.legendChance);
+  if (!forced && !lucky) return;
+  const pick = legendRng.pick(missing);
+  const slot = legendRng.int(0, cards.length - 1);
+  cards[slot] = {
+    id: `legend:${pick.legendId}:${pick.index}`,
+    kind: 'legendFragment',
+    legendId: pick.legendId,
+    index: pick.index,
+  };
+}
+
 /** Skutek odebrania karty: lista nowych odblokowań i przyrost walut (stosuje `MetaManager`). */
 export interface RewardCardGrant {
   unlock?: string;
   xp?: number;
   data?: number;
+  fragment?: { legendId: string; index: number };
 }
 
 /** Co daje karta. Nowy rodzaj karty dopisuje tu gałąź (kompilator pilnuje kompletności). */
@@ -164,6 +228,10 @@ export function claimRewardCard(card: RewardCard): RewardCardGrant {
       return { xp: card.amount };
     case 'data':
       return { data: card.amount };
+    case 'legendFragment':
+      if (!legendaryDefinitions.has(card.legendId))
+        throw new Error(`Nieznana legenda: ${card.legendId}`);
+      return { fragment: { legendId: card.legendId, index: card.index } };
     default: {
       const unknown: never = card;
       throw new Error(`Nieznana karta nagrody: ${JSON.stringify(unknown)}`);

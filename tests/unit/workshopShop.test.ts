@@ -504,6 +504,7 @@ describe('stan sklepu', () => {
       'AR-19',
       'AUG-A9',
       'FAMAS-F3',
+      'Halny',
       'M260',
       'QBZ-195',
       'M417N',

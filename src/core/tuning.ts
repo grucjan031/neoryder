@@ -1445,6 +1445,39 @@ export const tuning = {
       sphereSegments: 40,
     },
   },
+  /**
+   * Legendarne bronie z Klasera (kosmetyka; liczby rozgrywki są w src/data/weapons/*.json):
+   * wiązki Halnego (ciepła biel + bursztyn) i osobliwość Grawitona (czarna kula, ciepło-biały
+   * pierścień akrecji, bursztynowy pierścień pomocniczy). Bez czerwieni i magenty.
+   */
+  legendary: {
+    headBeam: {
+      lifeS: 0.22,
+      widthM: 0.05,
+      coreColor: '#fff1d6',
+      glowColor: '#ffb547',
+      glowScale: 3,
+      maxBeams: 12,
+    },
+    singularity: {
+      sphereRadiusM: 0.5,
+      lensRadiusScale: 2.6,
+      lensOpacity: 0.22,
+      ringRadiusScale: 2.1,
+      ringTubeM: 0.07,
+      ringTiltRad: 1.25,
+      ringSpinRadPerS: 2.4,
+      ringColor: '#fff1d6',
+      outerRingColor: '#ffb547',
+      particleCount: 90,
+      particleSizeM: 0.16,
+      particleColor: '#ffe2a0',
+      particleSwirlRadPerS: 1.6,
+      particleCycleS: 1.4,
+      closeS: 0.35,
+      maxActive: 3,
+    },
+  },
   weaponModuleVisuals: {
     mount: {
       seatDepthM: 0.001,

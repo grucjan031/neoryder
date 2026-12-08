@@ -1,0 +1,18 @@
+{
+  "id": "legenda-halny",
+  "name": "Legenda: Halny",
+  "description": "Ciemny grafit ze złocisto-bursztynowymi liniami i rdzeniem, który świeci po całej długości komory.",
+  "rarity": "elitarny",
+  "weapons": ["halny"],
+  "colors": {
+    "armor": "#1b1d23",
+    "trim": "#d9a441",
+    "grip": "#14161a",
+    "accent": "#3fd9ff"
+  },
+  "pattern": "brushed",
+  "patternColor": "#3a3320",
+  "patternScale": 2,
+  "metalness": 0.8,
+  "roughness": 0.3
+}

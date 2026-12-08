@@ -365,7 +365,7 @@ Kod: `src/progression/runRewardCards.ts`, dane `src/data/meta/runRewards.json` (
 - `rollRunRewardCards(state: { unlocks, outcome, rewardMult }, rng, config): RewardCard[]` — czysta, deterministyczna.
 - `MetaState.pendingRewardChoice?: { runId, cards } | null` (zapis v9). `applyRun` losuje karty (`Rng(seed).fork('rewardCards:<runId>')`) poza misjami fabularnymi; nieodebrany wybór nie jest nadpisywany.
 - `MetaManager.claimRunRewardCard(runId, cardId): RewardCard | null` (idempotentne: brak wyboru tego runu = `null`), `debugRollRewardChoice()`.
-- Zdarzenie `reward_card_claimed { runId, card }`. Komendy debug: `reward roll`, `reward claim <n>`, `reward legendary` (stub).
+- Zdarzenie `reward_card_claimed { runId, card }`. Komendy debug: `reward roll`, `reward claim <n>`, `reward legendary`, `legend give|reset`, `klaser`. Zdarzenia Klasera: `legend_completed { legendId, unlock }`, `head_beam { owner, from, to[] }`, `singularity_opened/closed` (zob. `docs/systems/klaser.md`).
 - Bronie `source: "drop"` odrzuca `buyUnlock` („Ta broń wypada tylko z nagrody po runie.”).
 
 ## Chwyt i rzut (F2-09)

@@ -4,11 +4,15 @@ import { format } from '../core/i18n';
 import type { RewardCard, RewardCardKind } from '../core/metaTypes';
 import { weaponDefinitions } from '../combat/weapons/weaponSchema';
 import { moduleDefinitions } from '../progression/moduleSchema';
+import { legendaryDefinitions } from '../progression/legendarySchema';
+import { createFragmentGlyph } from './klaser/fragmentGlyph';
+import { loadKlaserStateFromSave, openKlaser } from './klaser/klaser';
 import { WeaponPreview, canCreateWeaponPreview } from '../render/weaponPreview';
 import { createActionBar } from './components/actionBar';
 import { el } from './components/dom';
 import { playUiSound } from '../audio/uiSounds';
 import './runRewardChoice.css';
+import './klaser/klaser.css';
 
 const text = z
   .object({
@@ -20,7 +24,10 @@ const text = z
       module: z.string(),
       xp: z.string(),
       data: z.string(),
+      legendFragment: z.string(),
     }),
+    legendFragmentName: z.string(),
+    legendFragmentDescription: z.string(),
     weaponFallback: z.string(),
     fits: z.string(),
     fitsMore: z.string(),
@@ -59,6 +66,8 @@ export interface RewardCardView {
   detail?: string;
   /** Duża liczba na karcie (XP, Dane). */
   amount?: string;
+  /** Fragment legendy: pozycja w siatce (rysowany kontur puzzla zamiast podglądu). */
+  fragment?: { legendId: string; index: number };
   /** Broń do podglądu 3D i dodatki założone na niej. */
   preview?: { weaponId: string; moduleIds: string[] };
 }
@@ -113,6 +122,20 @@ export function rewardCardView(card: RewardCard): RewardCardView {
         description: text.dataDescription,
         amount: format(text.amount, { n: card.amount }),
       };
+    case 'legendFragment': {
+      const legend = legendaryDefinitions.get(card.legendId);
+      return {
+        kind: card.kind,
+        rarity: text.rarity.legendFragment,
+        name: format(text.legendFragmentName, {
+          name: legend?.name ?? card.legendId,
+        }),
+        description: format(text.legendFragmentDescription, {
+          n: card.index + 1,
+        }),
+        fragment: { legendId: card.legendId, index: card.index },
+      };
+    }
     default: {
       const unknown: never = card;
       throw new Error(`Nieznana karta nagrody: ${JSON.stringify(unknown)}`);
@@ -198,6 +221,12 @@ export function showRunRewardChoice(
     }
     status.textContent = format(text.claimed, { name: view.name });
     handle.dispose();
+    // Fragment legendy otwiera Klaser: stan z potwierdzonego zapisu, nowy fragment wlatuje na miejsce.
+    if (card.kind === 'legendFragment')
+      openKlaser({
+        state: () => loadKlaserStateFromSave(),
+        focus: { legendId: card.legendId, newIndex: card.index },
+      });
   };
 
   options.cards.forEach((card, index) => {
@@ -213,7 +242,8 @@ export function showRunRewardChoice(
       `${format(text.choose, { n: index + 1 })}: ${view.name}`,
     );
     const art = el('div', 'reward-card__art');
-    if (view.preview && canCreateWeaponPreview()) {
+    if (view.fragment) art.append(createFragmentGlyph(view.fragment));
+    else if (view.preview && canCreateWeaponPreview()) {
       try {
         const canvas = el('canvas', 'reward-card__canvas');
         art.append(canvas);

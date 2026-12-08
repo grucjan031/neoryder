@@ -1,0 +1,55 @@
+{
+  "id": "halny",
+  "name": "Halny",
+  "category": "rifle",
+  "role": "Legendarny karabin: pocisk przebija całą linię wrogów i cienkie osłony, lufa się nie przegrzewa, a trafienie w głowę rozsyła wiązki do kolejnych głów.",
+  "source": "legendary",
+  "fireMode": "projectile",
+  "damage": 16,
+  "fireRateHz": 10,
+  "automatic": true,
+  "heatPerShot": 1,
+  "noOverheat": true,
+  "piercesBlockers": true,
+  "pierceCount": 99,
+  "pierceFalloff": 0,
+  "headKillBeam": { "count": 3, "rangeM": 25 },
+  "projectileSpeed": 380,
+  "projectileLifetimeS": 0.8,
+  "spreadDeg": 1.6,
+  "aimSpreadScale": 0.06,
+  "recoil": {
+    "verticalDeg": 0.5,
+    "horizontalDeg": 0.2,
+    "horizontalBias": 0.1,
+    "firstShotScale": 1.2,
+    "recoverDegPerS": 14,
+    "adsScale": 0.04
+  },
+  "spreadBloom": {
+    "perShotDeg": 0.1,
+    "maxDeg": 1.2,
+    "recoverDegPerS": 6,
+    "adsScale": 0.25
+  },
+  "headshotMultiplier": 2,
+  "moveSpreadScale": 1.6,
+  "recoilScale": 1,
+  "tags": ["#gun", "#laser", "#halny"],
+  "model": "rifle",
+  "previewPitch": 0.24,
+  "ironSight": {
+    "rear": [0, 0.119, 0.058],
+    "front": [0, 0.119, -0.415],
+    "eyeReliefM": 0.29
+  },
+  "grip": {
+    "offset": [0.0003, -0.014, 0.032],
+    "pose": "gripRifle",
+    "firePose": "gripRifleFire",
+    "support": {
+      "offset": [0.0165, 0.0024, 0.0001],
+      "pose": "supportRifle"
+    }
+  }
+}

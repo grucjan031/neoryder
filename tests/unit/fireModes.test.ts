@@ -79,6 +79,8 @@ describe('fire mode data', () => {
       'emp',
       'empPistol',
       'famasF3',
+      'grawiton',
+      'halny',
       'm260',
       'pistol',
       'qbz195',

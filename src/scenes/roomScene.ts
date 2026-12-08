@@ -178,6 +178,8 @@ import { staminaStatsSchema } from '../player/stamina';
 import type { PlayerState, PlayerWind } from '../player/playerController';
 import { BeamRenderer } from '../render/beamRenderer';
 import { EmpWaveRenderer } from '../render/empWaveRenderer';
+import { LegendaryFxRenderer } from '../render/legendaryFxRenderer';
+import { SingularitySystem } from '../combat/weapons/singularity';
 import { StunArcRenderer } from '../render/stunArcRenderer';
 import { BossArenaFx } from '../render/bossArenaFx';
 import { BarrierRenderer } from '../render/barrierRenderer';
@@ -312,6 +314,8 @@ export class RoomScene implements Scene {
   private beamView!: BeamRenderer;
   private stunView!: StunArcRenderer;
   private empView!: EmpWaveRenderer;
+  private legendaryView!: LegendaryFxRenderer;
+  private singularities!: SingularitySystem;
   private barrierView!: BarrierRenderer;
   private lightningView!: LightningRenderer;
   private explosionView!: ExplosionRenderer;
@@ -625,6 +629,11 @@ export class RoomScene implements Scene {
       ctx.bus,
       ctx.tuning,
     );
+    this.singularities = new SingularitySystem({
+      bus: ctx.bus,
+      projectiles: this.projectiles,
+      damage: this.damage,
+    });
     this.projectileView = new ProjectileRenderer(
       this.projectiles,
       ctx.tuning.weapons.maxProjectiles,
@@ -633,6 +642,7 @@ export class RoomScene implements Scene {
     this.beamView = new BeamRenderer(ctx.bus);
     this.stunView = new StunArcRenderer(ctx.bus);
     this.empView = new EmpWaveRenderer(ctx.bus);
+    this.legendaryView = new LegendaryFxRenderer(ctx.bus);
     this.explosionView = new ExplosionRenderer(ctx.bus, {
       floorY: this.layout.playerSpawn.y,
       playerPosition: () => this.player.getState().position,
@@ -643,6 +653,7 @@ export class RoomScene implements Scene {
       this.beamView.root,
       this.stunView.root,
       this.empView.root,
+      this.legendaryView.root,
       this.explosionView.root,
     );
     this.barrierView = new BarrierRenderer(ctx.tuning);
@@ -1888,6 +1899,17 @@ export class RoomScene implements Scene {
           kindOf: (id) => this.entities.kind(id),
           tagsOf: (id) => this.entities.tags(id),
         },
+        singularity: {
+          launch: (def, aim) =>
+            this.singularities.launch(
+              def,
+              this.player.id,
+              'player',
+              aim.origin,
+              aim.dir,
+            ),
+          rechargeOverTime: () => this.rechargesGadgetsOverTime(),
+        },
       },
       definition,
     );
@@ -1900,6 +1922,11 @@ export class RoomScene implements Scene {
     this.heldItem.requestGun();
     this.emitWeapon();
     return definition.name;
+  }
+
+  /** Grawiton: ładunek wraca z czasem (90 s) tylko w misjach fabularnych; w runach — na nowej mapie. */
+  protected rechargesGadgetsOverTime(): boolean {
+    return false;
   }
 
   private selectWeapon(slot: number): void {
@@ -2352,6 +2379,7 @@ export class RoomScene implements Scene {
     }
     if (this.puzzle?.step(dt)) this.completeRoom();
     this.projectiles.step(dt);
+    this.singularities.step(dt);
     this.executeTarget = this.execute.targetId();
   }
 
@@ -2515,6 +2543,7 @@ export class RoomScene implements Scene {
       this.beamView.advance(frameDt);
       this.stunView.advance(frameDt);
       this.empView.advance(frameDt);
+      this.legendaryView.advance(frameDt);
       this.beamView.render(this.weapon.beam);
       this.lightningView.render(powers);
       this.puzzleBeam?.render(grab?.beam ?? null, alpha);
@@ -2582,6 +2611,7 @@ export class RoomScene implements Scene {
     this.beamView.advance(frameDt);
     this.stunView.advance(frameDt);
     this.empView.advance(frameDt);
+    this.legendaryView.advance(frameDt);
     this.beamView.render(
       this.weapon.beam,
       this.fppView.beamOriginFor(camera),
@@ -2598,6 +2628,7 @@ export class RoomScene implements Scene {
     this.victoryHold = true;
     this.director.stop();
     for (const director of this.reinforcements) director.stop();
+    this.singularities?.dispose();
     this.projectiles.dispose();
     this.statuses.reset();
     // Gracz jest nietykalny, zanim cokolwiek zacznie się rozpadać.
@@ -2652,6 +2683,7 @@ export class RoomScene implements Scene {
     const arena = this.assault ?? this.heist;
     if (!arena || arena.outcome) return;
     this.statuses.reset();
+    this.singularities?.dispose();
     this.projectiles.dispose();
     this.powers.reset();
     this.blade.reset();
@@ -2976,6 +3008,7 @@ export class RoomScene implements Scene {
     this.director.stop();
     this.manager.despawnAll();
     this.statuses.reset();
+    this.singularities?.dispose();
     this.projectiles.dispose();
     this.powers.reset();
     this.blade.reset();
@@ -3065,6 +3098,7 @@ export class RoomScene implements Scene {
     this.director.stop();
     this.manager.despawnAll();
     this.statuses.reset();
+    this.singularities?.dispose();
     this.projectiles.dispose();
     this.puzzle?.finish('solved');
     this.completeRoom();
@@ -3829,6 +3863,7 @@ export class RoomScene implements Scene {
     this.beamView?.dispose();
     this.stunView?.dispose();
     this.empView?.dispose();
+    this.legendaryView?.dispose();
     this.lightningView?.dispose();
     this.explosionView?.dispose();
     this.bossFx?.dispose();

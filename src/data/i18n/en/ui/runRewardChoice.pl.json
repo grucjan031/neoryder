@@ -6,8 +6,11 @@
     "weapon": "Dropped weapon",
     "module": "Attachment",
     "xp": "Stock",
-    "data": "Stock"
+    "data": "Stock",
+    "legendFragment": "Legend"
   },
+  "legendFragmentName": "Fragment: {name}",
+  "legendFragmentDescription": "Fragment {n} of 16. Claiming it opens the Binder; a full set unlocks the legendary weapon.",
   "weaponFallback": "A new weapon for the armory.",
   "fits": "Fits: {weapons}",
   "fitsMore": "{weapons} and {n} more",

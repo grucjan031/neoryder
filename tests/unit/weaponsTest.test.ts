@@ -148,6 +148,8 @@ it('registers, loads scene data, switches on weapon1..3 pressed and retains heat
     ar19: 0,
     augA9: 0,
     famasF3: 0,
+    grawiton: 0,
+    halny: 0,
     m260: 0,
     qbz195: 0,
     scarX: 0,

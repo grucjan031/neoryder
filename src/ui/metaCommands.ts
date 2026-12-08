@@ -2,6 +2,7 @@ import type { SaveStore } from '../core/save';
 import { registerAllyProgressCommands } from '../allies/sceneProgress';
 import type { MetaManager } from '../progression/meta';
 import { saveMetaManager } from '../progression/metaSave';
+import { openKlaser } from './klaser/klaser';
 import rewardChoiceText from '../data/ui/runRewardChoice.pl.json';
 
 export interface CommandHost {
@@ -148,9 +149,46 @@ export function registerMetaCommands(
   );
   register(
     'reward legendary',
-    'reward legendary — fragment legendy (jeszcze niedostępny)',
-    () => rewardChoiceText.debugNone,
+    'reward legendary — wymuś kartę fragmentu legendy w wyborze nagrody',
+    () => {
+      manager.debugRollRewardChoice(true);
+      persist();
+      options.onRewardChoice?.();
+      return describeChoice();
+    },
   );
+  register(
+    'legend give',
+    'legend give <id> <n> — dopisz n brakujących fragmentów legendy',
+    (args) => {
+      const n = Number(args[1]);
+      if (args.length !== 2 || !Number.isInteger(n) || n < 0)
+        return 'Użycie: legend give <id> <liczba>';
+      try {
+        const added = manager.debugGiveLegendFragments(args[0]!, n);
+        persist();
+        return `Dopisano ${added}. Zebrano: ${manager.legendFragmentsOf(args[0]!).length}/16`;
+      } catch (error) {
+        return error instanceof Error ? error.message : String(error);
+      }
+    },
+  );
+  register(
+    'legend reset',
+    'legend reset — skasuj fragmenty, litość i odblokowania legend',
+    () => {
+      manager.debugResetLegends();
+      persist();
+      return 'Legendy zresetowane.';
+    },
+  );
+  register('klaser', 'klaser [id] — otwórz Klaser', (args) => {
+    openKlaser({
+      state: () => ({ fragments: manager.state.legendFragments ?? {} }),
+      ...(args[0] ? { focus: { legendId: args[0] } } : {}),
+    });
+    return 'Klaser otwarty.';
+  });
   register('meta reset', 'meta reset — stan startowy meta', () => {
     manager.debugReset();
     persist();

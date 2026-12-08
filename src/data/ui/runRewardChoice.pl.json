@@ -6,8 +6,11 @@
     "weapon": "Broń z dropu",
     "module": "Dodatek",
     "xp": "Zapas",
-    "data": "Zapas"
+    "data": "Zapas",
+    "legendFragment": "Legenda"
   },
+  "legendFragmentName": "Fragment: {name}",
+  "legendFragmentDescription": "Fragment {n} z 16. Wybranie karty otwiera Klaser; komplet odblokowuje legendarną broń.",
   "weaponFallback": "Nowa broń do arsenału.",
   "fits": "Pasuje do: {weapons}",
   "fitsMore": "{weapons} i {n} więcej",
