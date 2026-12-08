@@ -177,10 +177,11 @@ describe('dane sojuszników', () => {
 
   it('symulacja sojuszników nie używa Math.random', () => {
     const dir = join(process.cwd(), 'src', 'allies');
-    for (const file of readdirSync(dir))
-      expect(readFileSync(join(dir, file), 'utf8'), file).not.toMatch(
-        /Math\.random/,
-      );
+    for (const file of readdirSync(dir, { recursive: true }) as string[])
+      if (file.endsWith('.ts'))
+        expect(readFileSync(join(dir, file), 'utf8'), file).not.toMatch(
+          /Math\.random/,
+        );
   });
 });
 

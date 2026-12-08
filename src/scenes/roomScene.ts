@@ -28,6 +28,9 @@ import {
 } from '../world/modeSchema';
 import { ArenaNavigation } from '../world/arenaNavigation';
 import { AllySquad } from '../allies/squad';
+import type { SquadHost } from '../allies/squad';
+import { DroneCompanion } from '../allies/drone/allyDrone';
+import { AllyDroneView } from '../render/allyDroneView';
 import { SceneAllyProgress } from '../allies/sceneProgress';
 import type { MetaState } from '../core/metaTypes';
 import type { Ally, AllyNavigation, AllySnapshot } from '../allies/ally';
@@ -151,7 +154,11 @@ import type { StealthSpawn } from '../enemies/perception';
 import { createEnemyView } from '../enemies/views';
 import { enemyLevel } from '../enemies/enemyLevel';
 import type { EnemyViewLike } from '../enemies/views';
-import { availableEnemyIds, enemyRegistry } from '../enemies/registry';
+import {
+  availableEnemyIds,
+  enemyDefinitions,
+  enemyRegistry,
+} from '../enemies/registry';
 import type { Enemy, EnemyDependencies } from '../enemies/types';
 import {
   CollisionGroup,
@@ -394,6 +401,8 @@ export class RoomScene implements Scene {
   private inmateTimeS = 0;
   private inmateReviewTimeS?: number;
   private presenter?: SquadPresenter;
+  private drone!: DroneCompanion;
+  private droneView?: AllyDroneView;
   /** Siatka dla sojuszników w pokojach bez nawigacji trybu; null, gdy nie da się jej zbudować. */
   private allyNav: AllyNavigation | null | undefined;
   /** Sojusznicy czekający na `joinAfter`. */
@@ -444,6 +453,8 @@ export class RoomScene implements Scene {
       z: 0,
     });
     this.entities = new EntityRegistry(ctx.bus);
+    for (const { kind, tags } of enemyDefinitions.values())
+      if (tags) this.entities.setKindTags(kind, tags);
     this.damage = new DamageSystem(ctx.bus, this.entities);
     this.statuses = new StatusSystem(ctx.bus, this.damage, {
       position: (id) => this.enemyPosition(id),
@@ -685,7 +696,7 @@ export class RoomScene implements Scene {
     );
     this.player.setAimTargets(() => padAimTargets(this.manager));
     this.manager.setSpawnModifiers(this.baseSpawnModifiers());
-    this.squad = new AllySquad({
+    const squadHost: SquadHost = {
       ctx,
       rapier: this.rapier,
       world: this.world,
@@ -736,7 +747,9 @@ export class RoomScene implements Scene {
         });
         return list;
       },
-    });
+    };
+    this.squad = new AllySquad(squadHost);
+    this.drone = new DroneCompanion(squadHost, this.loadout.drone);
     if (!this.options.chorus && this.layout.civilians?.length)
       this.civilians = new CivilianPopulation(
         {
@@ -1723,7 +1736,14 @@ export class RoomScene implements Scene {
     enemy: { id: EntityId | null; position: Vec3 },
     player: ReturnType<EnemyDependencies['getTarget']>,
   ): ReturnType<EnemyDependencies['getTarget']> {
-    return this.squad?.size ? this.squad.targetFor(enemy, player) : player;
+    const drone = this.drone?.active;
+    return this.squad?.size || drone
+      ? this.squad.targetFor(
+          enemy,
+          player,
+          drone?.health.dead ? undefined : drone,
+        )
+      : player;
   }
 
   protected spawnEnemy(
@@ -2242,6 +2262,7 @@ export class RoomScene implements Scene {
     }
     this.director.step(dt);
     this.squad.step(dt, reviving && input.held.has('power2'));
+    this.drone.active?.step(dt);
     if (this.passengers && !this.passiveEncounter) {
       const player = this.player.getState();
       const feet = {
@@ -2859,6 +2880,12 @@ export class RoomScene implements Scene {
   }
 
   private renderAllies(alpha: number, frameDt: number): void {
+    const drone = this.drone.active;
+    if (drone && this.loadModels) {
+      this.droneView ??= new AllyDroneView(this.root);
+      this.droneView.render(drone, alpha);
+    } else if (this.droneView) this.droneView.root.visible = false;
+    this.presenter?.setDrone(drone);
     this.presenter?.render(
       alpha,
       frameDt,
@@ -3184,6 +3211,7 @@ export class RoomScene implements Scene {
       );
     }
     this.squad.registerCommands(register);
+    this.drone.register(register);
     this.allyProgress.register(register, (id) =>
       this.squad.refreshProgress(id),
     );
@@ -3778,6 +3806,8 @@ export class RoomScene implements Scene {
     this.civilians?.dispose();
     this.presenter?.dispose();
     this.squad?.dispose();
+    this.drone?.active?.dispose();
+    this.droneView?.dispose();
     this.director?.dispose();
     this.manager?.dispose();
     this.statuses?.dispose();

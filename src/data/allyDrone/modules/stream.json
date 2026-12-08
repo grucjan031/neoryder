@@ -1,0 +1,8 @@
+{
+  "id": "stream",
+  "name": "Wiązka ciągła",
+  "description": "Przywraca 2 HP co 0,3 s.",
+  "slot": "weapon",
+  "role": "medic",
+  "stats": { "heal": 2, "intervalS": 0.3 }
+}

@@ -105,7 +105,12 @@ export interface GameEvents {
   hitstop: { ms: number };
 
   // F1 — zdrowie (#01)
-  health_changed: { id: EntityId; current: number; max: number };
+  health_changed: {
+    id: EntityId;
+    current: number;
+    max: number;
+    tags?: readonly string[];
+  };
   player_died: { id: EntityId; cause?: string };
   // F1 — ruch (#02, #04)
   player_jumped: { id: EntityId; double: boolean };

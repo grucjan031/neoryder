@@ -1,0 +1,25 @@
+{
+  "roomId": "combatYard",
+  "waves": {
+    "id": "droneTest",
+    "firstBreakS": 2,
+    "breakS": 4,
+    "maxAlive": 4,
+    "minSpawnDistance": 6,
+    "spawnPoints": [
+      { "x": -26, "z": 29 },
+      { "x": -23, "z": 29 },
+      { "x": -27, "z": 28 }
+    ],
+    "waves": [
+      {
+        "spawnIntervalS": 0.8,
+        "groups": [
+          { "enemy": "drone", "count": 1 },
+          { "enemy": "gunner", "count": 2 },
+          { "enemy": "hacker", "count": 1 }
+        ]
+      }
+    ]
+  }
+}

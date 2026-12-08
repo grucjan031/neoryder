@@ -1,3 +1,4 @@
+import { droneSelectionSchema } from '../allies/drone/droneSchema';
 import { z } from 'zod';
 import {
   bladeDefinitions,
@@ -39,6 +40,7 @@ export const loadoutSchema = z
       .string()
       .refine((id) => bladeDefinitions.has(id), 'Nieznane ostrze'),
     startHeld: z.enum(['blade', 'gun']).default('blade'),
+    drone: droneSelectionSchema.optional(),
     weapons: z
       .array(
         z.string().refine((id) => weaponDefinitions.has(id), 'Nieznana broń'),

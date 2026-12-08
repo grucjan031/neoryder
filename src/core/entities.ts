@@ -16,6 +16,16 @@ export class EntityRegistry {
   private nextId = 1;
   private readonly entities = new Map<EntityId, EntityRecord>();
   private readonly colliders = new Map<number, EntityId>();
+  private readonly tagsByKind = new Map<string, ReadonlySet<string>>();
+
+  setKindTags(kind: string, tags: readonly string[]): void {
+    this.tagsByKind.set(kind, new Set(tags));
+  }
+
+  tags(id: EntityId): ReadonlySet<string> | undefined {
+    const record = this.entities.get(id);
+    return record && this.tagsByKind.get(record.kind);
+  }
 
   constructor(private readonly bus?: EventBus) {}
 

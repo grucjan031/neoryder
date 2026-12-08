@@ -105,6 +105,7 @@ export function createStarterMetaState(
 ): MetaState {
   return {
     xp: starter.xp,
+    drone: null,
     speedrun: {},
     weekly: { lastClaimedWeek: null },
     allies: {},

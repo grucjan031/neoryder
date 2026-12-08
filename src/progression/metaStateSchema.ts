@@ -1,3 +1,4 @@
+import { droneSelectionSchema } from '../allies/drone/droneSchema';
 import { z } from 'zod';
 import { coreSlotsSchema } from './coreDefinitions';
 import { moduleLootSchema } from './moduleSchema';
@@ -83,6 +84,7 @@ export const metaStateSchema: z.ZodType<MetaState> = z
     data: count,
     cores: count,
     talents: ids,
+    drone: droneSelectionSchema.nullable().default(null),
     unlocks: ids,
     pendingExtractions: z
       .array(

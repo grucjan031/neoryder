@@ -41,6 +41,12 @@ import {
 import type { AchievementDefinition } from './achievementsSchema';
 import { repairBladeLoadout, type Loadout } from './loadout';
 import { isAvailableBlade } from '../combat/melee/bladeSchema';
+import {
+  droneBase,
+  droneModules,
+  roleSchema,
+  type DroneSelection,
+} from '../allies/drone/droneSchema';
 import { createStarterMetaState, progression } from './progressionSchema';
 import type { ProgressionData, RewardRules } from './progressionSchema';
 import { metaStateSchema } from './metaStateSchema';
@@ -454,6 +460,13 @@ export class MetaManager {
     return {
       id: 'custom',
       name: CUSTOM_LOADOUT_NAME,
+      ...(this.isUnlocked('drone:base')
+        ? {
+            drone: {
+              ...(this.current.drone ?? { core: droneBase.defaultCore }),
+            },
+          }
+        : {}),
       blade,
       startHeld: 'blade',
       weapons: [...weapons],
@@ -741,7 +754,35 @@ export class MetaManager {
     });
   }
 
+  equipDroneModule(id: string): void {
+    const module = droneModules.get(id);
+    if (
+      !module ||
+      !this.isUnlocked('drone:base') ||
+      !this.isUnlocked(`droneModule:${id}`)
+    )
+      throw new Error(copy.purchase);
+    const selection: DroneSelection = {
+      ...(this.current.drone ?? { core: droneBase.defaultCore }),
+    };
+    if (module.slot === 'core') {
+      selection.core = roleSchema.parse(id);
+      if (
+        selection.weapon &&
+        droneModules.get(selection.weapon)?.role !== selection.core
+      )
+        delete selection.weapon;
+    } else {
+      if (module.role && module.role !== selection.core)
+        throw new Error(copy.purchase);
+      selection[module.slot] = id;
+    }
+    this.current.drone = selection;
+  }
+
   buyUnlock(id: string): void {
+    if (id.startsWith('droneModule:') && !this.isUnlocked('drone:base'))
+      throw new Error(copy.purchase);
     const def = this.rules.unlocks.get(id);
     if (!def || !isAvailableUnlock(id))
       throw new Error(format(copy.unknownUnlock, { id }));
@@ -767,6 +808,11 @@ export class MetaManager {
     this.current.cores -= cores;
     this.current.unlocks.push(id);
     if (id.startsWith('module:')) this.removeUnlockedModulesFromOffers();
+    if (id === 'drone:base') {
+      this.current.drone = { core: droneBase.defaultCore };
+      const starter = `droneModule:${droneBase.defaultCore}`;
+      if (!this.isUnlocked(starter)) this.current.unlocks.push(starter);
+    }
     this.events?.emit('unlock_purchased', { id });
     this.grantFlag(ACHIEVEMENT_IDS.firstPurchase);
   }

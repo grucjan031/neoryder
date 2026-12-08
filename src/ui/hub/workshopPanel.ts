@@ -1,4 +1,7 @@
 import { format } from '../../core/i18n';
+import workshopCopy from '../../data/ui/workshop.pl.json';
+import { droneModules, droneBase } from '../../allies/drone/droneSchema';
+import { dronePreview } from '../../render/allyDroneView';
 import copy from '../../data/ui/workshopComparison.pl.json';
 import type { Cosmetic } from '../../progression/cosmetics';
 import type { LoadoutChoice } from '../../core/metaTypes';
@@ -55,7 +58,13 @@ import type {
 } from './workshopState';
 
 type Category =
-  ShopTab | 'equipment' | 'unlocks' | 'extraction' | 'builds' | 'squad';
+  | ShopTab
+  | 'equipment'
+  | 'unlocks'
+  | 'extraction'
+  | 'builds'
+  | 'squad'
+  | 'drone';
 import squadText from '../../data/ui/squad.pl.json';
 import { achievementText } from '../achievementText';
 import { createLockIcon } from '../achievementIcons';
@@ -136,6 +145,12 @@ export const createWorkshopPanel: HubPanelFactory = (
   const root = el('div', 'workshop');
   root.dataset.panel = 'workshop';
   let status = '';
+  let releaseDronePreview: (() => void) | undefined;
+  const droneCanvas = el('canvas', 'workshop__preview-canvas');
+  droneCanvas.width = PREVIEW_WIDTH;
+  droneCanvas.height = PREVIEW_HEIGHT;
+  droneCanvas.setAttribute('role', 'img');
+  droneCanvas.setAttribute('aria-label', workshopCopy.drone.title);
   let buildSlot = 1;
   let disposed = false;
   let busy = false;
@@ -1695,6 +1710,77 @@ export const createWorkshopPanel: HubPanelFactory = (
     return pane;
   };
 
+  function renderDrone(): HTMLElement {
+    const pane = el('section', 'workshop__pane workshop__drone ui-scroll');
+    pane.id = 'workshop-pane-drone';
+    pane.setAttribute('role', 'tabpanel');
+    pane.append(droneCanvas);
+    if (!releaseDronePreview && canCreateWeaponPreview()) {
+      try {
+        releaseDronePreview = dronePreview(droneCanvas);
+      } catch {
+        droneCanvas.hidden = true;
+      }
+    }
+    const rows = unlockRows(ctx.manager);
+    const owned = ctx.manager.isUnlocked('drone:base');
+    const chosen = ctx.manager.state.drone ?? { core: droneBase.defaultCore };
+    for (const slot of ['base', 'core', 'weapon', 'utility'] as const) {
+      const group = el('section', 'workshop__section');
+      group.dataset.slot = slot;
+      const title =
+        slot === 'base' ? workshopCopy.drone.title : workshopCopy.drone[slot];
+      group.append(el('h3', 'ui-heading', title));
+      const items =
+        slot === 'base'
+          ? [{ id: 'base', name: title, description: workshopCopy.drone.buy }]
+          : [...droneModules.values()].filter(
+              (m) =>
+                m.slot === slot &&
+                (slot === 'core' || !m.role || m.role === chosen.core),
+            );
+      for (const item of items) {
+        const key = slot === 'base' ? 'drone:base' : 'droneModule:' + item.id;
+        const row = rows.find((r) => r.id === key)!;
+        const installed =
+          slot === 'base' ? owned : owned && chosen[slot] === item.id;
+        const label = installed
+          ? '✓ ' + item.name
+          : row.status === 'owned'
+            ? text.shop.equip
+            : text.unlocks.buy + ' · ' + costLabel(row);
+        const button = uiButton({
+          label,
+          onClick: () => {
+            if (row.status === 'owned')
+              void run(() => ctx.manager.equipDroneModule(item.id));
+            else
+              void purchase({ ...row, name: item.name }, () =>
+                ctx.manager.buyUnlock(key),
+              );
+          },
+        });
+        button.dataset.key = key;
+        button.setAttribute('aria-label', item.name + ' · ' + label);
+        button.disabled =
+          busy ||
+          installed ||
+          (slot !== 'base' && !owned) ||
+          !['owned', 'buyable'].includes(row.status);
+        const entry = el('div', 'workshop__gear');
+        const details = el('div');
+        details.append(
+          el('strong', undefined, item.name),
+          el('p', undefined, item.description),
+        );
+        entry.append(details, button);
+        group.append(entry);
+      }
+      pane.append(group);
+    }
+    return pane;
+  }
+
   const tabDefs: { id: Category; label: string }[] = [
     { id: 'extraction', label: text.shop.tabs.extraction },
     { id: 'weapon', label: text.shop.tabs.weapon },
@@ -1703,6 +1789,7 @@ export const createWorkshopPanel: HubPanelFactory = (
     { id: 'unlocks', label: text.shop.tabs.unlocks },
     { id: 'builds', label: text.builds.title },
     { id: 'squad', label: squadText.title },
+    { id: 'drone', label: workshopCopy.drone.title },
   ];
   const tabs: UiTabs = createTabs({
     prefix: 'workshop',
@@ -1781,7 +1868,8 @@ export const createWorkshopPanel: HubPanelFactory = (
     }
     main.replaceChildren(...panes);
     root.dataset.tab = tab;
-    side.hidden = tab === 'squad';
+    side.hidden = tab === 'squad' || tab === 'drone';
+    if (tab === 'drone') main.append(renderDrone());
     if (tab === 'squad') main.append(renderSquad());
     if (tab === 'builds') main.append(renderBuilds());
     side.replaceChildren(
@@ -1835,6 +1923,7 @@ export const createWorkshopPanel: HubPanelFactory = (
     dispose() {
       disposed = true;
       preview?.dispose();
+      releaseDronePreview?.();
       preview = null;
       root.replaceChildren();
     },

@@ -78,7 +78,11 @@ import { EnemyManager } from '../enemies/manager';
 import { createEnemyView } from '../enemies/views';
 import { enemyLevel } from '../enemies/enemyLevel';
 import type { EnemyViewLike } from '../enemies/views';
-import { availableEnemyIds, enemyRegistry } from '../enemies/registry';
+import {
+  availableEnemyIds,
+  enemyDefinitions,
+  enemyRegistry,
+} from '../enemies/registry';
 import type { Enemy } from '../enemies/types';
 import {
   CollisionGroup,
@@ -131,6 +135,9 @@ import { StatusVfx } from '../vfx/statusVfx';
 import { loadWaves, WaveDirector } from '../world/waves';
 import type { WavesDefinition } from '../world/waves';
 import { AllySquad } from '../allies/squad';
+import type { SquadHost } from '../allies/squad';
+import { DroneCompanion } from '../allies/drone/allyDrone';
+import { AllyDroneView } from '../render/allyDroneView';
 import { SceneAllyProgress } from '../allies/sceneProgress';
 import {
   buildFloorNavigation,
@@ -304,6 +311,9 @@ export class Arena implements Scene {
   private buildSelect?: BuildSelect;
   private squad!: AllySquad;
   private presenter?: SquadPresenter;
+  private drone!: DroneCompanion;
+  private droneView?: AllyDroneView;
+  private droneSelection?: import('../allies/drone/droneSchema').DroneSelection;
   /** Drużyna wybrana w kryjówce, na ekranie buildu albo `?squad=`; wraca przy każdym resecie. */
   private squadPicks: string[] = [];
   private completedMissions: string[] = [];
@@ -417,6 +427,8 @@ export class Arena implements Scene {
       z: 0,
     });
     this.entities = new EntityRegistry(ctx.bus);
+    for (const { kind, tags } of enemyDefinitions.values())
+      if (tags) this.entities.setKindTags(kind, tags);
     this.damage = new DamageSystem(ctx.bus, this.entities);
     this.statuses = new StatusSystem(ctx.bus, this.damage, {
       position: (id) => this.enemyPosition(id),
@@ -529,8 +541,13 @@ export class Arena implements Scene {
           const player = this.health.dead
             ? null
             : { id: playerId, ...this.player.getState() };
-          return this.squad.size > 0
-            ? this.squad.targetFor(enemy, player)
+          const drone = this.drone?.active;
+          return this.squad.size > 0 || drone
+            ? this.squad.targetFor(
+                enemy,
+                player,
+                drone?.health.dead ? undefined : drone,
+              )
             : player;
         },
       },
@@ -538,7 +555,7 @@ export class Arena implements Scene {
     );
     this.player.setAimTargets(() => padAimTargets(this.manager));
 
-    this.squad = new AllySquad({
+    const squadHost: SquadHost = {
       ctx,
       rapier: this.rapier,
       world: this.world,
@@ -582,7 +599,9 @@ export class Arena implements Scene {
         });
         return list;
       },
-    });
+    };
+    this.squad = new AllySquad(squadHost);
+    this.drone = new DroneCompanion(squadHost, this.droneSelection);
     this.presenter = new SquadPresenter(
       this.squad,
       this.root,
@@ -1385,6 +1404,7 @@ export class Arena implements Scene {
     }
     if (this.offers.length === 0) this.director.step(dt);
     this.squad.step(dt, reviving && input.held.has('power2'));
+    this.drone.active?.step(dt);
     this.manager.step(dt);
     this.world.gravity.y = this.player.gravity;
     this.world.timestep = dt;
@@ -1441,6 +1461,12 @@ export class Arena implements Scene {
         view.dispose();
         this.views.delete(id);
       }
+    const drone = this.drone.active;
+    if (drone && this.loadModels) {
+      this.droneView ??= new AllyDroneView(this.root);
+      this.droneView.render(drone, alpha);
+    } else if (this.droneView) this.droneView.root.visible = false;
+    this.presenter?.setDrone(drone);
     this.presenter?.render(
       alpha,
       frameDt,
@@ -1704,6 +1730,7 @@ export class Arena implements Scene {
     this.startArenaRound();
     this.manager.despawnAll();
     this.squad.dismiss();
+    this.drone.reset();
     if (this.attempt) {
       this.newEndlessAttempt();
       this.offers = [];
@@ -1787,6 +1814,9 @@ export class Arena implements Scene {
   private async loadSquadMeta(): Promise<void> {
     try {
       const save = await this.metaStore.loadMeta();
+      this.droneSelection = save?.meta.unlocks.includes('drone:base')
+        ? (save.meta.drone ?? { core: 'hunter' })
+        : undefined;
       this.completedMissions = save?.meta.campaign.completed ?? [];
       this.allyProgress.replace(save?.meta.allies ?? {});
     } catch {
@@ -1997,6 +2027,7 @@ export class Arena implements Scene {
         },
       );
     this.squad.registerCommands(register);
+    this.drone.register(register);
     this.allyProgress.register(register, (id) =>
       this.squad.refreshProgress(id),
     );
@@ -2367,6 +2398,8 @@ export class Arena implements Scene {
     this.director?.dispose();
     this.presenter?.dispose();
     this.squad?.dispose();
+    this.drone?.active?.dispose();
+    this.droneView?.dispose();
     this.manager?.dispose();
     this.statuses?.dispose();
     this.blade?.dispose();

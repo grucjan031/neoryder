@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { droneModules } from '../allies/drone/droneSchema';
 import {
   bladeDefinitions,
   isAvailableBlade,
@@ -30,6 +31,8 @@ export const unlockIdSchema = z.string().superRefine((id, ctx) => {
       (kind === 'blade' && bladeDefinitions.has(name)) ||
       (kind === 'core' && coreDefinitions.has(name)) ||
       (kind === 'module' && moduleDefinitions.has(name)) ||
+      (kind === 'drone' && name === 'base') ||
+      (kind === 'droneModule' && droneModules.has(name)) ||
       (kind === 'slot' && (SLOT_IDS as readonly string[]).includes(name)));
   if (!known)
     ctx.addIssue({ code: 'custom', message: `Nieznane odblokowanie: ${id}` });

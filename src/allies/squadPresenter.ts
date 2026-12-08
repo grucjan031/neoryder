@@ -123,6 +123,9 @@ function focusMarkerGeometry(): ShapeGeometry {
 export class SquadPresenter {
   private readonly views = new Map<string, AllyView>();
   private readonly hud?: SquadHud;
+  setDrone(drone?: import('./drone/allyDrone').AllyDrone): void {
+    this.hud?.setDrone(drone);
+  }
   private readonly moveMarker = new Mesh(
     moveMarkerGeometry(),
     new MeshBasicMaterial({

@@ -1,6 +1,7 @@
 import GUI from 'lil-gui';
 
 export const tuning = {
+  allyDrone: { shotFlashS: 0.12 },
   speedrunModel: {
     routeFactor: 1.25,
     // Kontrola M12: automat 39,6 s wobec 30,4 s modelu (+30%); człowiek ścina zakręty lepiej, bierzemy połowę.

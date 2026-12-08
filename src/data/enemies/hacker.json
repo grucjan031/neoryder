@@ -1,6 +1,7 @@
 {
   "id": "hacker",
   "kind": "hacker",
+  "tags": ["#drone"],
   "model": "enemy_drone",
   "threatCost": 2.5,
   "grabbable": true,

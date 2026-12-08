@@ -1,4 +1,12 @@
 {
+  "drone": {
+    "title": "Drone",
+    "repair": "Repair",
+    "buy": "Buy drone",
+    "core": "Core",
+    "weapon": "Weapon",
+    "utility": "Utility"
+  },
   "squad": {
     "level": "Level {level}",
     "xp": "{xp} / {next} XP",

@@ -1,4 +1,12 @@
 {
+  "drone": {
+    "title": "Dron",
+    "repair": "Naprawa",
+    "buy": "Kup drona",
+    "core": "Rdzeń",
+    "weapon": "Uzbrojenie",
+    "utility": "Wyposażenie"
+  },
   "squad": {
     "level": "Poziom {level}",
     "xp": "{xp} / {next} XP",

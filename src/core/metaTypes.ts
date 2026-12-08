@@ -58,6 +58,7 @@ export interface AllyProgress {
 }
 
 export interface MetaState {
+  drone?: import('../allies/drone/droneSchema').DroneSelection | null;
   speedrun: Record<
     string,
     {

@@ -125,3 +125,12 @@ Pociski karabinów najpierw skalują obrażenia dystansem. Dla strefy głowy kor
 ## Strefy humanoida
 
 Każdy humanoid ma kulę głowy, kapsuły klatki piersiowej i miednicy oraz cztery kapsuły kończyn. Rejestr hurtboxów przechowuje nazwę strefy. Głowa zachowuje flagę `headshot`, tułów i miednica mają mnożnik 1, kończyny korzystają z `damage.limbMultiplier` (0,8). Zapytanie obszarowe wybiera największy mnożnik spośród przeciętych stref jednej encji.
+
+### Mnożniki według tagów celu
+
+Dla trafienia z `tagMultipliers: { '#drone': 3 }` cel oznaczony jako `#drone` otrzymuje potrójne obrażenia bazowe. O klasyfikacji decyduje rodzaj trafionej encji. Tagi pocisku opisują atak i pozostają osobnym polem.
+
+### Zestrzelenie sojuszniczego drona
+
+Cel w drużynie `player` może przy rejestracji podać `deathEvent: 'none'`. Śmiertelne trafienie nadal wysyła `damage_dealt` z flagą `killed` oraz `health_changed` z zerowym HP. Mechanika naprawy może na tej podstawie rozpocząć odliczanie. Dla gracza obowiązuje domyślny tryb rejestracji, w którym śmierć wysyła także `player_died`. Piesi sojusznicy korzystają z drużyny `neutral`.
+Profil źródła w `DamageTargetOptions.tagMultipliers` obejmuje jego pociski. Jawna mapa w `DamageInfo.tagMultipliers` ma pierwszeństwo. Łowca korzysta z profilu źródła także przy trafieniu w inny cel niż pierwotnie namierzony.

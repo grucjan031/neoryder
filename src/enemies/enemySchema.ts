@@ -271,6 +271,7 @@ export const enemySchema = z
     ...gunnerFields.partial().shape,
     id: z.string().min(1),
     kind: z.string().min(1),
+    tags: z.array(z.string().startsWith('#')).optional(),
     /** F3: koszt wroga w budżecie zagrożenia pokoju (dodatni). */
     threatCost: positive.optional(),
     grabbable: z.boolean().optional(),

@@ -107,4 +107,8 @@ export const scenes: Record<string, SceneLoader> = {
   'payload-test': () =>
     import('./payloadTest').then((m) => () => m.createPayloadTest()),
   'ally-test': () => import('./allyTest').then((m) => () => m.createAllyTest()),
+  'drone-test': async () => {
+    const scene = await (await import('./droneTest')).createDroneTest();
+    return () => scene;
+  },
 };

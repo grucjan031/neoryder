@@ -10,6 +10,7 @@ export interface StatusApplication {
 
 /** Opis pojedynczego trafienia. Liczby (obrażenia, odrzut) pochodzą z danych lub tuning.ts. */
 export interface DamageInfo {
+  tagMultipliers?: Readonly<Record<string, number>>;
   amount: number;
   source: EntityId | null;
   weaponId?: string;

@@ -3094,3 +3094,15 @@ Opcjonalny wpis `setPieces[]` z rodzajem `searchlight` przyjmuje pozycję osi w 
 `damage_dealt.distanceM?: number` przekazuje przebytą drogę pocisku lub dystans promienia przy trafieniu.
 `enemy_killed.headshot?: boolean` oznacza zabójcze trafienie w głowę. Licznik runu przyznaje premię właścicielowi zabójstwa z tagiem `#gun`.
 `weapon_spread` przekazuje HUD pola `owner` i `halfAngleDeg`.
+
+### Obrażenia jednostek latających
+
+`EntityRegistry.setKindTags(kind, tags)` rejestruje klasyfikację rodzaju encji na podstawie definicji wroga. `DamageInfo.tagMultipliers` mnoży bazowe obrażenia po zastosowaniu `outgoing`, po jednym razie dla każdego pasującego tagu celu. Dron przeciwnika i haker mają tag `#drone`.
+
+### Zestrzelenie jednostki drużyny gracza
+
+`DamageSystem.register(id, health, { deathEvent: 'none' })` zachowuje drużynę encji i reguły trafień sojuszniczych. Przy śmiertelnym trafieniu emituje kolejno `damage_dealt` z `killed: true` i `health_changed` z zerowym HP. Zdarzenie kończące życie gracza lub wroga wymaga domyślnego trybu `deathEvent: 'default'`.
+## Dron sojusznika (B-Z5)
+
+`MetaManager.equipDroneModule(id)` sprawdza odblokowanie oraz zgodność slotu i rdzenia. `loadout().drone` zawiera samodzielną kopię wyboru. `DamageTargetOptions.tagMultipliers` ustawia mapę źródła używaną przy braku mapy w trafieniu. Medyk emituje `health_changed` z opcjonalnym polem `tags: ['#drone_heal']` po wywołaniu `Health.heal`.
+

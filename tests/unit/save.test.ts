@@ -246,6 +246,17 @@ describe.each([
 });
 
 describe('IndexedDB i migracje v1 -> v2 -> v3', () => {
+  it('migruje meta v7 bez przyznawania drona', async () => {
+    const name = databaseName();
+    const old = structuredClone(meta);
+    delete old.meta.drone;
+    await rawSave(name, 'meta', { ...old, saveVersion: 7 });
+    expect(await createIndexedDbSaveStore(name).loadMeta()).toEqual({
+      ...meta,
+      saveVersion: SAVE_VERSION,
+      meta: { ...old.meta, drone: null },
+    });
+  });
   it('odczytuje dane przez inną instancję i migruje meta z wersji 0 oraz 1 bez zmian', async () => {
     const warning = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const name0 = databaseName();

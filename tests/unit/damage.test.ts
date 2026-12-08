@@ -53,6 +53,42 @@ function setup() {
   };
 }
 
+it('zestrzelenie drona drużyny gracza nie kończy runu, śmierć gracza nadal emituje player_died', () => {
+  const { registry, damage, events, player, enemy } = setup();
+  const drone = registry.create('allyDrone', 'player');
+  damage.register(drone, new Health(() => 60), { deathEvent: 'none' });
+  const hit = { source: enemy, amount: 100, tags: ['#gun'] };
+  damage.deal(drone, hit);
+  expect(events).toEqual([
+    {
+      type: 'damage_dealt',
+      payload: expect.objectContaining({ target: drone, killed: true }),
+    },
+    { type: 'health_changed', payload: { id: drone, current: 0, max: 60 } },
+  ]);
+  damage.deal(player, hit);
+  expect(events.filter((event) => event.type === 'player_died')).toEqual([
+    { type: 'player_died', payload: expect.objectContaining({ id: player }) },
+  ]);
+});
+
+it('mnożnik trafienia uwzględnia tag faktycznie trafionego celu', () => {
+  const { registry, damage, player, enemy } = setup();
+  const hit = {
+    source: player,
+    amount: 4,
+    tags: ['#gun'],
+    tagMultipliers: { '#drone': 3 },
+  };
+  for (const kind of ['drone', 'hacker']) {
+    registry.setKindTags(kind, ['#drone']);
+    const target = registry.create(kind, 'enemy');
+    damage.register(target, new Health(() => 60));
+    expect(damage.deal(target, hit)).toBe(12);
+  }
+  expect(damage.deal(enemy, hit)).toBe(4);
+});
+
 it('isInvulnerable odczytuje callback i okno po trafieniu bez skutków ubocznych', () => {
   const f = setup();
   let active = true;

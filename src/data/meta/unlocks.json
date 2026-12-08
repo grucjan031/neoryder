@@ -1,4 +1,29 @@
 [
+  { "id": "drone:base", "cost": { "data": 300 }, "minLevel": 3 },
+  { "id": "droneModule:hunter", "cost": { "data": 120 }, "minLevel": 3 },
+  { "id": "droneModule:gunship", "cost": { "data": 180 }, "minLevel": 3 },
+  { "id": "droneModule:medic", "cost": { "data": 180 }, "minLevel": 3 },
+  { "id": "droneModule:arc", "cost": { "data": 140 }, "minLevel": 3 },
+  { "id": "droneModule:surge", "cost": { "data": 200 }, "minLevel": 3 },
+  { "id": "droneModule:burst", "cost": { "data": 140 }, "minLevel": 3 },
+  {
+    "id": "droneModule:designator",
+    "cost": { "data": 220, "cores": 1 },
+    "minLevel": 3
+  },
+  { "id": "droneModule:pulse", "cost": { "data": 120 }, "minLevel": 3 },
+  {
+    "id": "droneModule:stream",
+    "cost": { "data": 200, "cores": 1 },
+    "minLevel": 3
+  },
+  {
+    "id": "droneModule:armor",
+    "cost": { "data": 260, "cores": 1 },
+    "minLevel": 3
+  },
+  { "id": "droneModule:repair", "cost": { "data": 220 }, "minLevel": 3 },
+  { "id": "droneModule:sensor", "cost": { "data": 160 }, "minLevel": 3 },
   {
     "id": "module:collimator",
     "cost": {

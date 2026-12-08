@@ -469,10 +469,12 @@ export class AllySquad {
   targetFor(
     enemy: { id: EntityId | null; position: Vec3 },
     player: Omit<HostileCandidate, 'kind'> | null,
+    companion?: Omit<HostileCandidate, 'kind'>,
   ): { id: EntityId; position: Vec3; yaw?: number } | null {
     const candidates: HostileCandidate[] = player
       ? [{ ...player, kind: 'player' }]
       : [];
+    if (companion) candidates.push({ ...companion, kind: 'ally' });
     for (const { ally } of this.members)
       if (!ally.down)
         candidates.push({
