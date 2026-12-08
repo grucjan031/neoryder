@@ -158,6 +158,7 @@ import { staminaStatsSchema } from '../player/stamina';
 import type { PlayerState, PlayerWind } from '../player/playerController';
 import { BeamRenderer } from '../render/beamRenderer';
 import { BossArenaFx } from '../render/bossArenaFx';
+import { SimulationVoid } from '../render/simulationVoid';
 import { BarrierRenderer } from '../render/barrierRenderer';
 import { LightningRenderer } from '../render/lightningRenderer';
 import { BarrierPower } from '../combat/powers/barrier';
@@ -300,6 +301,8 @@ export class RoomScene implements Scene {
   private readonly lights = createStyleLights();
   private atmosphere?: SceneAtmosphere;
   private dressing?: CityDressing;
+  private simulationVoid?: SimulationVoid;
+  private simulationBossHp = NaN;
   private readonly geometries = new Set<BufferGeometry>();
   private readonly off: (() => void)[] = [];
   private readonly tmpEuler = new Euler(0, 0, 0, 'YXZ');
@@ -526,6 +529,16 @@ export class RoomScene implements Scene {
         : this.layout.id,
       ctx.audio,
     );
+
+    if (this.layout.simulation) {
+      const entry = this.layout.doors.find((door) => door.role === 'entry');
+      this.simulationVoid = new SimulationVoid({
+        ...this.layout.simulation,
+        floorY: this.layout.playerSpawn.y,
+        ...(entry ? { portal: entry.position } : {}),
+      });
+      this.root.add(this.simulationVoid.root);
+    }
 
     this.atmosphere.sync(0);
     if (this.layout.elevators?.length) {
@@ -1019,6 +1032,32 @@ export class RoomScene implements Scene {
       ctx.bus.on('boss_phase', ({ id, phase }) => {
         if (this.boss?.id === id && (phase === 2 || phase === 3))
           this.missionSignal?.(`boss:phase:${phase}`);
+        if (this.boss?.id === id) {
+          const p = this.boss.current.position;
+          this.simulationVoid?.setPhase(phase - 1, p.x, p.z);
+        }
+      }),
+      ctx.bus.on('boss_spawned', ({ id }) => {
+        const p = this.enemy(id)?.current.position;
+        if (p) this.simulationVoid?.setPhase(0, p.x, p.z);
+      }),
+      ctx.bus.on('enemy_telegraph', ({ id, kind, durationS }) => {
+        if (!this.simulationVoid || this.boss?.id !== id) return;
+        const p = this.boss.current.position;
+        this.simulationVoid.setCharge(1);
+        this.simulationVoid.ripple(p.x, p.z, 0.5);
+        if (kind === 'slam') this.simulationVoid.ripple(p.x, p.z, 2, durationS);
+      }),
+      ctx.bus.on('health_changed', ({ id, current }) => {
+        if (!this.simulationVoid || this.boss?.id !== id) return;
+        if (current < this.simulationBossHp)
+          this.simulationVoid.addGlitch(0.12);
+        this.simulationBossHp = current;
+      }),
+      ctx.bus.on('enemy_killed', ({ id }) => {
+        if (!this.simulationVoid || this.boss?.id !== id) return;
+        const p = this.boss.current.position;
+        this.simulationVoid.derez(p.x, p.z);
       }),
     );
     if (this.run.modeId === 'conquest') {
@@ -1475,6 +1514,8 @@ export class RoomScene implements Scene {
       const mesh = new Mesh(geometry, getMaterial('paint'));
       mesh.name = `door:${door.id}`;
       mesh.position.copy(position);
+      // W pustce symulacji drzwi zastępuje portal (SimulationVoid); collider zostaje.
+      if (this.layout.simulation) mesh.layers.disableAll();
       this.root.add(mesh);
       const collider = this.world.createCollider(
         this.rapier.ColliderDesc.cuboid(size.x / 2, size.y / 2, size.z / 2)
@@ -2411,6 +2452,12 @@ export class RoomScene implements Scene {
     this.statusView.render(alpha, frameDt);
     this.hitSparksView.render(frameDt);
     this.bossFx?.render(alpha, frameDt);
+    if (this.simulationVoid) {
+      const boss =
+        this.boss && !this.boss.removed ? this.boss.current.position : null;
+      this.simulationVoid.setBoss(boss);
+      this.simulationVoid.update(frameDt, this.ctx.camera);
+    }
     this.lights.sync();
     this.bossFx?.applyLights(this.lights);
     this.atmosphere?.sync(frameDt);
@@ -3682,6 +3729,7 @@ export class RoomScene implements Scene {
   dispose(): void {
     this.broadcastView?.dispose();
     this.aquariumView?.dispose();
+    this.simulationVoid?.dispose();
     this.inmateView?.dispose();
     if (this.disposed) return;
     this.disposed = true;

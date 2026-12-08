@@ -52,8 +52,8 @@ Poziom liczy czysta funkcja `enemyLevel` (`src/enemies/enemyLevel.ts`): `1 + Poz
 
 `src/enemies/hunt.ts` (`HuntTracker`, włączany opcją `hunt: true` w `EnemyManager`; dziś w `RoomScene`, czyli w runach i misjach) daje oddziałowi wspólną wiedzę o graczu. Dopóki ktoś z oddziału widzi gracza (promień z głowy wroga, `raysPerCheck` promieni co `checkIntervalS`), słyszy jego kroki (`hearM`), strzał (`weapon_fired`, `hearShotM`) albo wymienia z nim trafienia (`damage_dealt`), wszyscy znają prawdziwą pozycję. Po `loseS` bez kontaktu wrogowie dostają w `getTarget` **przypuszczalną** pozycję:
 
-1. *pościg* — miejsce ucieczki: ostatnia pozycja plus ruch gracza z `predictS` (najwyżej `predictMaxM`, tylko jeśli droga jest wolna); dyrektor ustawia szyk wokół tego punktu,
-2. *przeszukanie* — gdy ktoś dotrze na miejsce (`arriveM`) albo minie `chaseS`, każdy wróg obchodzi własne punkty wokół miejsca ucieczki (kąt zależny od ID, promień rośnie od `searchRadiusM` o `searchGrowth` do `searchMaxRadiusM`, nowy punkt co `searchPointS`),
+1. _pościg_ — miejsce ucieczki: ostatnia pozycja plus ruch gracza z `predictS` (najwyżej `predictMaxM`, tylko jeśli droga jest wolna); dyrektor ustawia szyk wokół tego punktu,
+2. _przeszukanie_ — gdy ktoś dotrze na miejsce (`arriveM`) albo minie `chaseS`, każdy wróg obchodzi własne punkty wokół miejsca ucieczki (kąt zależny od ID, promień rośnie od `searchRadiusM` o `searchGrowth` do `searchMaxRadiusM`, nowy punkt co `searchPointS`),
 3. po `giveUpS` oddział znów namierza gracza (pokój walki nie zamienia się w chowanego).
 
 Boss, wrogowie skradania (własna `Perception`) i tropiciele (`tracker: true`) zawsze dostają prawdziwy cel. Liczby: `tuning.enemies.hunt`. Sprawdzenie: `?scene=room-test&room=combatYard&debug=1`, schowaj się za kontenerem i obserwuj, jak wrogowie idą tam, gdzie zniknąłeś, i rozchodzą się wokół.
@@ -813,6 +813,26 @@ Porównaj skok z fazy II ze ślizgiem z fazy III. Przy impulsie spróbuj użyć
 Bariery (E) przed wygaśnięciem zagłuszenia i po nim. Przy salwie rozpocznij
 blok PPM tuż przed kontaktem, a po odbiciu sprawdź, ile czasu zostaje na
 podejście i cięcie LPM. `boss ttk` pokazuje pomiar dla wybranego bossa.
+
+## Wzorzec — strażnik symulacji (boss1)
+
+Boss runu na mapie `boss1` („Wnętrze symulacji”). Test: `?scene=room-test&room=boss1&debug=1`.
+Dane: `src/data/enemies/paragon.json` — 1100 HP, rig Egzekutora w skali 1,5,
+`counterOnReflect` jak u Dyrektora Orbis. Wygląd (`src/render/paragonView.ts`, strojenie
+`render.paragon`): ciemne szkło z czerwoną krawędzią Fresnela, siatką konstrukcyjną i pasem
+skanu, aureola i 14 orbitujących odłamków. Przy zapowiedzi odłamki przyspieszają i zbliżają
+się do ciała. Trafienie wywołuje glitch, czyli wycięte poziome plastry ciała.
+
+| Faza | Początkowe HP | Co zapowiada Wzorzec                                          | Odpowiedź gracza                                |
+| ---- | ------------- | ------------------------------------------------------------- | ----------------------------------------------- |
+| I    | 100%          | Salwa 5 pocisków, uderzenie (5,5 m), niska linia lasera       | Odbij salwę, wyjdź z kręgu, przeskocz linię     |
+| II   | 65%           | Salwa 7, wysoka linia, teleport (gridHack), dwóch Szturmowców | Ślizg pod linią, opuść krąg, czyść przywołanych |
+| III  | 30%           | Salwa 9, uderzenie 6,5 m, dłuższy laser, teleport, tarcza     | Złam tarczę mocą lub odbitym pociskiem          |
+
+Arena reaguje na walkę (`roomScene` → `SimulationVoid`): `boss_phase` zmienia paletę i
+szyk monolitów oraz puszcza falę skanu, `enemy_telegraph` rozjaśnia podłogę pod bossem
+(przy `slam` dochodzi fala w chwili uderzenia), teleport puszcza fale w obu punktach, a
+śmierć bossa wywołuje „derez”, czyli wyciszenie i wybielenie świata.
 
 ## Kontrola modeli CC0 w 30 sekund
 

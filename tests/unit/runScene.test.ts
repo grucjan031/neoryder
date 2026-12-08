@@ -777,10 +777,10 @@ it('węzeł boss: pokój bossa bez fal, boss pojawia się po wejściu, śmierć 
   screens.actions.selectNode('B');
   await scene.whenReady();
   expect(scene.query('runError')).toBeNull();
-  expect(scene.query('room')).toBe('bossRoom');
+  expect(scene.query('room')).toBe('boss1');
   expect(scene.query('screen')).toBe('room');
   expect(scene.query('phase')).toBe('stopped');
-  expect(scene.query('boss')).toMatchObject({ phase: 1, hp: 900 });
+  expect(scene.query('boss')).toMatchObject({ phase: 1, hp: 1100 });
   commands.execute('god');
   for (let i = 0; i < 120; i++) scene.step(SIM_DT, idle);
   expect(scene.query('screen')).toBe('room');
@@ -859,7 +859,7 @@ it('cisza po zwycięstwie: pokój zostaje na ekranie, podsumowanie dopiero po ci
   await scene.whenReady();
   expect(scene.query('victoryHold')).toBeGreaterThan(0);
   expect(scene.query('screen')).toBe('room');
-  expect(scene.query('room')).toBe('bossRoom');
+  expect(scene.query('room')).toBe('boss1');
   expect(screens.view.summary ?? null).toBeNull();
   advanceVictoryHold(scene);
   await scene.whenReady();

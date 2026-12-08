@@ -131,7 +131,7 @@ test('run: dojście do bossa, kill all po progach faz i ekran zwycięstwa', asyn
     await expect
       .poll(() => query('screen'), { timeout: LOAD_TIMEOUT })
       .toMatch(/^(room|shop|rest)$/);
-    if ((await query('room')) === 'bossRoom') break;
+    if (/^boss\d+$/.test(String(await query('room')))) break;
     if ((await query('screen')) === 'room') {
       await command('run clear');
       await expect
@@ -140,9 +140,9 @@ test('run: dojście do bossa, kill all po progach faz i ekran zwycięstwa', asyn
     }
     await page.keyboard.press('Enter');
   }
-  expect(await query('room')).toBe('bossRoom');
+  expect(await query('room')).toMatch(/^boss\d+$/);
   expect(await query('phase')).toBe('stopped');
-  expect(await query('boss')).toMatchObject({ phase: 1, hp: 900 });
+  expect(await query('boss')).toMatchObject({ phase: 1, hp: 1100 });
   // Każde „kill all” przechodzi najwyżej jeden próg fazy (nietykalność przejścia).
   for (let i = 0; i < 3; i++) {
     await waitSimSteps(page, 75);

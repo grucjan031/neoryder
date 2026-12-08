@@ -1,0 +1,550 @@
+{
+  "id": "boss1",
+  "name": "Wnętrze symulacji",
+  "type": "boss",
+  "theme": "simulation",
+  "bossEnemy": "paragon",
+  "playerSpawn": {
+    "x": 0,
+    "y": 0,
+    "z": 15
+  },
+  "simulation": {
+    "arenaRadiusM": 20,
+    "hexRadiusM": 1.25
+  },
+  "blocks": [
+    {
+      "size": {
+        "x": 46,
+        "y": 1,
+        "z": 46
+      },
+      "position": {
+        "x": 0,
+        "y": -0.5,
+        "z": 0
+      },
+      "material": "glass",
+      "visible": false
+    },
+    {
+      "size": {
+        "x": 6.024,
+        "y": 12,
+        "z": 1
+      },
+      "position": {
+        "x": 0.0,
+        "y": 6,
+        "z": 21.1
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.0,
+        "z": 0
+      },
+      "visible": false
+    },
+    {
+      "size": {
+        "x": 6.024,
+        "y": 12,
+        "z": 1
+      },
+      "position": {
+        "x": 5.461,
+        "y": 6,
+        "z": 20.381
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.2618,
+        "z": 0
+      },
+      "visible": false
+    },
+    {
+      "size": {
+        "x": 6.024,
+        "y": 12,
+        "z": 1
+      },
+      "position": {
+        "x": 10.55,
+        "y": 6,
+        "z": 18.273
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.5236,
+        "z": 0
+      },
+      "visible": false
+    },
+    {
+      "size": {
+        "x": 6.024,
+        "y": 12,
+        "z": 1
+      },
+      "position": {
+        "x": 14.92,
+        "y": 6,
+        "z": 14.92
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.7854,
+        "z": 0
+      },
+      "visible": false
+    },
+    {
+      "size": {
+        "x": 6.024,
+        "y": 12,
+        "z": 1
+      },
+      "position": {
+        "x": 18.273,
+        "y": 6,
+        "z": 10.55
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.0472,
+        "z": 0
+      },
+      "visible": false
+    },
+    {
+      "size": {
+        "x": 6.024,
+        "y": 12,
+        "z": 1
+      },
+      "position": {
+        "x": 20.381,
+        "y": 6,
+        "z": 5.461
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.309,
+        "z": 0
+      },
+      "visible": false
+    },
+    {
+      "size": {
+        "x": 6.024,
+        "y": 12,
+        "z": 1
+      },
+      "position": {
+        "x": 21.1,
+        "y": 6,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.5708,
+        "z": 0
+      },
+      "visible": false
+    },
+    {
+      "size": {
+        "x": 6.024,
+        "y": 12,
+        "z": 1
+      },
+      "position": {
+        "x": 20.381,
+        "y": 6,
+        "z": -5.461
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.8326,
+        "z": 0
+      },
+      "visible": false
+    },
+    {
+      "size": {
+        "x": 6.024,
+        "y": 12,
+        "z": 1
+      },
+      "position": {
+        "x": 18.273,
+        "y": 6,
+        "z": -10.55
+      },
+      "rotation": {
+        "x": 0,
+        "y": 2.0944,
+        "z": 0
+      },
+      "visible": false
+    },
+    {
+      "size": {
+        "x": 6.024,
+        "y": 12,
+        "z": 1
+      },
+      "position": {
+        "x": 14.92,
+        "y": 6,
+        "z": -14.92
+      },
+      "rotation": {
+        "x": 0,
+        "y": 2.35619,
+        "z": 0
+      },
+      "visible": false
+    },
+    {
+      "size": {
+        "x": 6.024,
+        "y": 12,
+        "z": 1
+      },
+      "position": {
+        "x": 10.55,
+        "y": 6,
+        "z": -18.273
+      },
+      "rotation": {
+        "x": 0,
+        "y": 2.61799,
+        "z": 0
+      },
+      "visible": false
+    },
+    {
+      "size": {
+        "x": 6.024,
+        "y": 12,
+        "z": 1
+      },
+      "position": {
+        "x": 5.461,
+        "y": 6,
+        "z": -20.381
+      },
+      "rotation": {
+        "x": 0,
+        "y": 2.87979,
+        "z": 0
+      },
+      "visible": false
+    },
+    {
+      "size": {
+        "x": 6.024,
+        "y": 12,
+        "z": 1
+      },
+      "position": {
+        "x": 0.0,
+        "y": 6,
+        "z": -21.1
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.14159,
+        "z": 0
+      },
+      "visible": false
+    },
+    {
+      "size": {
+        "x": 6.024,
+        "y": 12,
+        "z": 1
+      },
+      "position": {
+        "x": -5.461,
+        "y": 6,
+        "z": -20.381
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.40339,
+        "z": 0
+      },
+      "visible": false
+    },
+    {
+      "size": {
+        "x": 6.024,
+        "y": 12,
+        "z": 1
+      },
+      "position": {
+        "x": -10.55,
+        "y": 6,
+        "z": -18.273
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.66519,
+        "z": 0
+      },
+      "visible": false
+    },
+    {
+      "size": {
+        "x": 6.024,
+        "y": 12,
+        "z": 1
+      },
+      "position": {
+        "x": -14.92,
+        "y": 6,
+        "z": -14.92
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.92699,
+        "z": 0
+      },
+      "visible": false
+    },
+    {
+      "size": {
+        "x": 6.024,
+        "y": 12,
+        "z": 1
+      },
+      "position": {
+        "x": -18.273,
+        "y": 6,
+        "z": -10.55
+      },
+      "rotation": {
+        "x": 0,
+        "y": 4.18879,
+        "z": 0
+      },
+      "visible": false
+    },
+    {
+      "size": {
+        "x": 6.024,
+        "y": 12,
+        "z": 1
+      },
+      "position": {
+        "x": -20.381,
+        "y": 6,
+        "z": -5.461
+      },
+      "rotation": {
+        "x": 0,
+        "y": 4.45059,
+        "z": 0
+      },
+      "visible": false
+    },
+    {
+      "size": {
+        "x": 6.024,
+        "y": 12,
+        "z": 1
+      },
+      "position": {
+        "x": -21.1,
+        "y": 6,
+        "z": -0.0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 4.71239,
+        "z": 0
+      },
+      "visible": false
+    },
+    {
+      "size": {
+        "x": 6.024,
+        "y": 12,
+        "z": 1
+      },
+      "position": {
+        "x": -20.381,
+        "y": 6,
+        "z": 5.461
+      },
+      "rotation": {
+        "x": 0,
+        "y": 4.97419,
+        "z": 0
+      },
+      "visible": false
+    },
+    {
+      "size": {
+        "x": 6.024,
+        "y": 12,
+        "z": 1
+      },
+      "position": {
+        "x": -18.273,
+        "y": 6,
+        "z": 10.55
+      },
+      "rotation": {
+        "x": 0,
+        "y": 5.23599,
+        "z": 0
+      },
+      "visible": false
+    },
+    {
+      "size": {
+        "x": 6.024,
+        "y": 12,
+        "z": 1
+      },
+      "position": {
+        "x": -14.92,
+        "y": 6,
+        "z": 14.92
+      },
+      "rotation": {
+        "x": 0,
+        "y": 5.49779,
+        "z": 0
+      },
+      "visible": false
+    },
+    {
+      "size": {
+        "x": 6.024,
+        "y": 12,
+        "z": 1
+      },
+      "position": {
+        "x": -10.55,
+        "y": 6,
+        "z": 18.273
+      },
+      "rotation": {
+        "x": 0,
+        "y": 5.75959,
+        "z": 0
+      },
+      "visible": false
+    },
+    {
+      "size": {
+        "x": 6.024,
+        "y": 12,
+        "z": 1
+      },
+      "position": {
+        "x": -5.461,
+        "y": 6,
+        "z": 20.381
+      },
+      "rotation": {
+        "x": 0,
+        "y": 6.02139,
+        "z": 0
+      },
+      "visible": false
+    }
+  ],
+  "lights": [
+    {
+      "position": {
+        "x": 0,
+        "y": 9,
+        "z": 0
+      },
+      "color": "#8a5cff",
+      "intensity": 30,
+      "range": 30
+    },
+    {
+      "position": {
+        "x": -12,
+        "y": 6,
+        "z": -8
+      },
+      "color": "#3d7bff",
+      "intensity": 18,
+      "range": 22
+    },
+    {
+      "position": {
+        "x": 12,
+        "y": 6,
+        "z": 8
+      },
+      "color": "#fff1d6",
+      "intensity": 14,
+      "range": 22
+    }
+  ],
+  "props": [
+    {
+      "kind": "bossSpawn",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": -8
+      }
+    }
+  ],
+  "spawnPoints": [
+    {
+      "x": 6.0,
+      "z": 10.39
+    },
+    {
+      "x": 12.0,
+      "z": 0.0
+    },
+    {
+      "x": 6.0,
+      "z": -10.39
+    },
+    {
+      "x": -6.0,
+      "z": -10.39
+    },
+    {
+      "x": -12.0,
+      "z": -0.0
+    },
+    {
+      "x": -6.0,
+      "z": 10.39
+    }
+  ],
+  "doors": [
+    {
+      "id": "entry",
+      "role": "entry",
+      "position": {
+        "x": 0,
+        "y": 1.5,
+        "z": 20.4
+      },
+      "size": {
+        "x": 2,
+        "y": 3,
+        "z": 1
+      }
+    }
+  ],
+  "maxAlive": 8,
+  "minSpawnDistance": 6
+}

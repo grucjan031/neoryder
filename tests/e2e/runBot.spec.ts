@@ -42,7 +42,7 @@ test('bot: cała mapa z cheatami do zwycięstwa nad bossem', async ({ page }) =>
             const screen = String(game.query('screen'));
             if (!/^(room|shop|rest)$/.test(screen)) return null;
             const room = game.query('room');
-            if (screen === 'room' && room !== 'bossRoom')
+            if (screen === 'room' && !/^boss\d+$/.test(String(room)))
               game.command('run clear');
             return { screen, room };
           })),
@@ -50,7 +50,7 @@ test('bot: cała mapa z cheatami do zwycięstwa nad bossem', async ({ page }) =>
       )
       .not.toBeNull();
     const { screen, room } = entered!;
-    if (room === 'bossRoom') break;
+    if (/^boss\d+$/.test(String(room))) break;
     if (screen === 'room') {
       await expect
         .poll(() => query('screen'), { timeout: SIM_TIMEOUT })
@@ -60,7 +60,7 @@ test('bot: cała mapa z cheatami do zwycięstwa nad bossem', async ({ page }) =>
       await page.keyboard.press('Enter');
     }
   }
-  expect(await query('room')).toBe('bossRoom');
+  expect(await query('room')).toMatch(/^boss\d+$/);
   await command('god');
   for (let i = 0; i < 3; i++) {
     await waitSimSteps(page, 75);

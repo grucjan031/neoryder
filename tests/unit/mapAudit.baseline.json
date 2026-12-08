@@ -39,6 +39,7 @@
   "arenaRooftops": {
     "noCollisionLargeProp": 9
   },
+  "boss1": {},
   "bossRoom": {},
   "combatCorridor": {
     "noCollisionLargeProp": 15

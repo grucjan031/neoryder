@@ -222,6 +222,11 @@ export const roomSchema = z
     playerSpawn: vec3Schema,
     panoramaDropM: nonnegative.optional(),
     aquariums: aquariumsSchema.optional(),
+    /** Arena bossa „Wnętrze symulacji”: render pustki, heksów i granicy (bez kolizji). */
+    simulation: z
+      .object({ arenaRadiusM: positive, hexRadiusM: positive })
+      .strict()
+      .optional(),
     inmates: inmatesSchema.optional(),
     broadcast: z
       .object({

@@ -1,6 +1,7 @@
 {
   "names": {
     "orbisDirector": "Orbis Grid Systems Director",
+    "paragon": "Paragon — Warden of the Simulation",
     "lind": "Dr Agata Lind"
   },
   "patternHelp": "boss pattern <type> — trigger a boss attack warning",

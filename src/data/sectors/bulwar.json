@@ -150,7 +150,7 @@
     "shop": ["noodleShop", "shopRoom"],
     "rest": ["restRoom", "rooftopRest"],
     "puzzle": ["puzzlePlate", "puzzleLaser"],
-    "boss": ["bossRoom"]
+    "boss": ["boss1"]
   },
   "rewardWeights": {
     "combat": {

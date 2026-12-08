@@ -1,0 +1,238 @@
+{
+  "id": "paragon",
+  "kind": "boss",
+  "model": "enemy_executor",
+  "grabbable": false,
+  "maxHealth": 1100,
+  "moveSpeed": 4,
+  "turnRateDegS": 360,
+  "attackRange": 14,
+  "telegraphS": 0.7,
+  "swingActiveS": 0.12,
+  "recoveryS": 0.6,
+  "cooldownS": 0.9,
+  "damage": 26,
+  "knockbackResist": 0.7,
+  "stunOnHeavyS": 0.6,
+  "repathJitter": 0.15,
+  "body": {
+    "locomotionScale": 0.7,
+    "height": 2.7,
+    "halfHeight": 0.525,
+    "radius": 0.45,
+    "centerY": 1.575,
+    "headY": 2.475,
+    "headRadius": 0.33,
+    "headMultiplier": 1.5,
+    "controllerOffset": 0.02,
+    "knockbackDamping": 8,
+    "attackHalfWidth": 0.825,
+    "attackHalfHeight": 0.975
+  },
+  "animation": {
+    "strideM": 2.54,
+    "clipStrideM": {
+      "Walk_Loop": 2.54,
+      "Jog_Fwd_Loop": 8.31
+    },
+    "jogFromSpeedFrac": 2,
+    "walkAngle": 0.5,
+    "telegraphAngle": -2.4,
+    "swingAngle": 1.2,
+    "elbowAngle": -1,
+    "stunAngle": 0.3,
+    "pulseHz": 6,
+    "pulseScale": 0.4,
+    "bladeSizeM": {
+      "x": 0.07,
+      "y": 0.07,
+      "z": 1.2
+    },
+    "shieldSizeM": {
+      "x": 2,
+      "y": 2.4,
+      "z": 0.2
+    }
+  },
+  "attackTags": ["#melee", "#heavy"],
+  "boss": {
+    "name": "paragon",
+    "modelScale": 1.5,
+    "counterOnReflect": true,
+    "muzzle": {
+      "x": 0,
+      "y": 1.6,
+      "z": 1.4
+    },
+    "attackAnimations": {
+      "slam": {
+        "clip": "Sword_Attack",
+        "impact": 0.36,
+        "end": 1
+      },
+      "fan": {
+        "clip": "Sword_Attack",
+        "impact": 0.3,
+        "end": 1
+      },
+      "laser": {
+        "clip": "Sword_Attack",
+        "impact": 0.3,
+        "end": 1
+      },
+      "gridHack": {
+        "clip": "Sword_Attack",
+        "impact": 0.15,
+        "end": 0.15
+      },
+      "summon": {
+        "clip": "Sword_Attack",
+        "impact": 0.15,
+        "end": 0.15
+      },
+      "shield": {
+        "clip": "Sword_Attack",
+        "impact": 0.15,
+        "end": 0.15
+      }
+    },
+    "phases": [
+      {
+        "hpThreshold": 1,
+        "patterns": [
+          {
+            "kind": "fan",
+            "telegraphS": 0.85,
+            "recoveryS": 0.6,
+            "cooldownS": 0.8,
+            "damage": 12,
+            "projectileCount": 5,
+            "spreadDeg": 50,
+            "projectileSpeed": 15,
+            "projectileLifetimeS": 4
+          },
+          {
+            "kind": "slam",
+            "telegraphS": 0.95,
+            "recoveryS": 0.7,
+            "cooldownS": 0.8,
+            "damage": 28,
+            "radiusM": 5.5
+          },
+          {
+            "kind": "laser",
+            "telegraphS": 1.1,
+            "recoveryS": 0.7,
+            "cooldownS": 0.9,
+            "damage": 18,
+            "heightM": 0.35,
+            "halfLengthM": 9,
+            "radiusM": 0.08
+          }
+        ]
+      },
+      {
+        "hpThreshold": 0.65,
+        "patterns": [
+          {
+            "kind": "fan",
+            "telegraphS": 0.8,
+            "recoveryS": 0.55,
+            "cooldownS": 0.8,
+            "damage": 12,
+            "projectileCount": 7,
+            "spreadDeg": 70,
+            "projectileSpeed": 16,
+            "projectileLifetimeS": 4
+          },
+          {
+            "kind": "laser",
+            "telegraphS": 1.05,
+            "recoveryS": 0.7,
+            "cooldownS": 0.85,
+            "damage": 18,
+            "heightM": 1.48,
+            "halfLengthM": 9,
+            "radiusM": 0.08
+          },
+          {
+            "kind": "gridHack",
+            "telegraphS": 1.3,
+            "recoveryS": 0.9,
+            "cooldownS": 1,
+            "damage": 6,
+            "radiusM": 3,
+            "jamS": 2
+          },
+          {
+            "kind": "summon",
+            "telegraphS": 1.3,
+            "recoveryS": 0.9,
+            "cooldownS": 1.4,
+            "damage": 0,
+            "enemyId": "assaulter",
+            "count": 2,
+            "maxMinions": 3,
+            "placement": "spawnPoints",
+            "radiusM": 4
+          }
+        ]
+      },
+      {
+        "hpThreshold": 0.3,
+        "patterns": [
+          {
+            "kind": "fan",
+            "telegraphS": 0.75,
+            "recoveryS": 0.5,
+            "cooldownS": 0.7,
+            "damage": 12,
+            "projectileCount": 9,
+            "spreadDeg": 90,
+            "projectileSpeed": 17,
+            "projectileLifetimeS": 4
+          },
+          {
+            "kind": "slam",
+            "telegraphS": 0.8,
+            "recoveryS": 0.7,
+            "cooldownS": 0.8,
+            "damage": 34,
+            "radiusM": 6.5
+          },
+          {
+            "kind": "laser",
+            "telegraphS": 0.95,
+            "recoveryS": 0.6,
+            "cooldownS": 0.8,
+            "damage": 20,
+            "heightM": 0.35,
+            "halfLengthM": 11,
+            "radiusM": 0.08
+          },
+          {
+            "kind": "gridHack",
+            "telegraphS": 1.2,
+            "recoveryS": 0.8,
+            "cooldownS": 1,
+            "damage": 6,
+            "radiusM": 3.4,
+            "jamS": 2
+          },
+          {
+            "kind": "shield",
+            "telegraphS": 1,
+            "recoveryS": 0.6,
+            "cooldownS": 1,
+            "damage": 0,
+            "durability": 140,
+            "durationS": 8,
+            "stunS": 2.5,
+            "vulnerableS": 5,
+            "vulnerableMult": 1.5
+          }
+        ]
+      }
+    ]
+  }
+}
