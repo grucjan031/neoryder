@@ -87,7 +87,10 @@ describe('dane fal areny', () => {
     for (const id of used) expect(enemyRegistry.has(id)).toBe(true);
     const regularIds = [...enemyDefinitions.values()]
       .filter(
-        (definition) => definition.kind !== 'boss' && !definition.missionOnly,
+        (definition) =>
+          definition.kind !== 'boss' &&
+          !definition.missionOnly &&
+          !definition.bossMinion,
       )
       .map((definition) => definition.id);
     expect([...used].sort()).toEqual(regularIds.sort());

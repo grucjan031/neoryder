@@ -100,7 +100,7 @@ export class ProjectileRenderer {
   render(alpha: number): void {
     this.player.count = 0;
     this.enemy.count = 0;
-    this.system.forEachActive((id, pos, dir, team) => {
+    this.system.forEachActive((id, pos, dir, team, visualScale) => {
       const mesh = team === 'player' ? this.player : this.enemy;
       const previous = this.previous.get(id) ?? pos;
       this.transform.position.set(
@@ -110,7 +110,9 @@ export class ProjectileRenderer {
       );
       this.direction.set(dir.x, dir.y, dir.z);
       this.transform.quaternion.setFromUnitVectors(this.axis, this.direction);
-      this.transform.scale.setScalar(team === 'enemy' ? 1.6 : 1);
+      this.transform.scale.setScalar(
+        (team === 'player' ? 1 : 1.6) * visualScale,
+      );
       this.transform.updateMatrix();
       mesh.setMatrixAt(mesh.count++, this.transform.matrix);
     });

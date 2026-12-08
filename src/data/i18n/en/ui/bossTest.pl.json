@@ -2,7 +2,8 @@
   "names": {
     "orbisDirector": "Orbis Grid Systems Director",
     "paragon": "Paragon — Warden of the Simulation",
-    "lind": "Dr Agata Lind"
+    "lind": "Dr Agata Lind",
+    "scrapMech": "Scrapper — Kurogane Arms MK-II war mech"
   },
   "patternHelp": "boss pattern <type> — trigger a boss attack warning",
   "patternInvalid": "Choose an available pattern and wait for the phase transition or stun to end.",
@@ -11,5 +12,7 @@
   "summon": "Drones incoming",
   "laserLow": "Low beam — jump",
   "laserHigh": "High beam — slide",
-  "gridHack": "Network disruption — leave the circle"
+  "gridHack": "Network disruption — leave the circle",
+  "swarm": "Kamikaze drone swarm — shoot or run",
+  "malfunction": "Control failure — firing blind"
 }

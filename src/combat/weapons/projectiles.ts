@@ -47,6 +47,8 @@ export interface ProjectileSpec {
   sticky?: boolean;
   timed?: boolean;
   gravity?: number;
+  /** Render: mnożnik wielkości bryły pocisku (np. ciężkie pociski bossa). */
+  visualScale?: number;
   explode?: {
     enemiesOnly?: boolean;
     cluster?: Extract<WeaponDefinition, { fireMode: 'lob' }>['cluster'];
@@ -106,6 +108,7 @@ interface Projectile {
     multiplier: number;
   };
   explode: ProjectileSpec['explode'];
+  visualScale: number;
 }
 
 export class ProjectileSystem {
@@ -146,6 +149,7 @@ export class ProjectileSystem {
         velocityX: 0,
         velocityZ: 0,
         explode: undefined,
+        visualScale: 1,
       }),
     );
   }
@@ -186,6 +190,7 @@ export class ProjectileSystem {
       velocityY: dir.y * spec.speed,
       velocityX: dir.x * spec.speed,
       velocityZ: dir.z * spec.speed,
+      visualScale: spec.visualScale ?? 1,
       explode: spec.explode
         ? {
             ...spec.explode,
@@ -594,10 +599,16 @@ export class ProjectileSystem {
   }
 
   forEachActive(
-    cb: (id: EntityId, pos: Vec3, dir: Vec3, team: Team) => void,
+    cb: (
+      id: EntityId,
+      pos: Vec3,
+      dir: Vec3,
+      team: Team,
+      visualScale: number,
+    ) => void,
   ): void {
     for (const p of this.pool)
-      if (p.id !== null) cb(p.id, p.pos, p.dir, p.team);
+      if (p.id !== null) cb(p.id, p.pos, p.dir, p.team, p.visualScale);
   }
 
   get activeCount(): number {

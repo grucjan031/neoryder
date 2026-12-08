@@ -69,7 +69,12 @@ export class BossFieldView {
     }
     if (state?.state === 'stunned') return text.counter;
     const kind = warning && state.attack?.kind;
-    return kind === 'fan' || kind === 'summon' ? text[kind] : '';
+    return kind === 'fan' ||
+      kind === 'summon' ||
+      kind === 'swarm' ||
+      kind === 'malfunction'
+      ? text[kind]
+      : '';
   }
 
   dispose(): void {

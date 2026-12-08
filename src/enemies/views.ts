@@ -12,6 +12,7 @@ import {
 import { DroneView } from './droneView';
 import { EnemyView, loadEnemyModel } from './enemyView';
 import { TurretView } from './turretView';
+import { ScrapMechView } from '../render/scrapMechView';
 import type { Enemy } from './types';
 import type { EventBus } from '../core/events';
 import { perceptionView } from './perceptionView';
@@ -85,11 +86,14 @@ export function createEnemyView(
   if (loadModels && enemy.definition.model?.startsWith('enemy_helix_'))
     prepareHelixModel(enemy.definition.model, enemy.definition.telegraphS);
   const view =
-    enemy.definition.kind === 'turret'
-      ? new TurretView(enemy, loadModels)
-      : enemy.definition.kind === 'drone' || enemy.definition.kind === 'hacker'
-        ? new DroneView(enemy, loadModels, bus)
-        : new EnemyView(enemy, loadModels, bus);
+    enemy.definition.boss?.view === 'scrapMech'
+      ? new ScrapMechView(enemy, bus)
+      : enemy.definition.kind === 'turret'
+        ? new TurretView(enemy, loadModels)
+        : enemy.definition.kind === 'drone' ||
+            enemy.definition.kind === 'hacker'
+          ? new DroneView(enemy, loadModels, bus)
+          : new EnemyView(enemy, loadModels, bus);
   const geometry = new RingGeometry(0.16, 0.21, 4);
   const red = new Color(0xff3028);
   const white = new Color(0xffd8bd);

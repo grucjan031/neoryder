@@ -2,7 +2,8 @@
   "names": {
     "orbisDirector": "Dyrektor Systemów Orbis Grid",
     "paragon": "Wzorzec — strażnik symulacji",
-    "lind": "dr Agata Lind"
+    "lind": "dr Agata Lind",
+    "scrapMech": "Złomiarz — mech bojowy Kurogane Arms MK-II"
   },
   "patternHelp": "boss pattern <rodzaj> — wymuś zapowiedź ataku wybranego bossa",
   "patternInvalid": "Podaj dostępny wzorzec i poczekaj na koniec przejścia fazy lub ogłuszenia.",
@@ -11,5 +12,7 @@
   "summon": "Nadlatują drony",
   "laserLow": "Niska linia — skocz",
   "laserHigh": "Wysoka linia — wykonaj ślizg",
-  "gridHack": "Zakłócenie sieci — opuść krąg"
+  "gridHack": "Zakłócenie sieci — opuść krąg",
+  "swarm": "Rój dronów kamikaze — strzelaj lub uciekaj",
+  "malfunction": "Awaria sterowania — strzela na oślep"
 }

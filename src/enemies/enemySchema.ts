@@ -12,6 +12,23 @@ const patternFields = {
   cooldownS: nonnegative,
   damage: nonnegative,
 };
+/** Ciężki pocisk: większa bryła, własne tagi i wybuch obszarowy (rani też sługi bossa). */
+const heavyShotFields = {
+  visualScale: positive.optional(),
+  projectileTags: z.array(z.string().startsWith('#')).min(1).optional(),
+  explode: z.object({ radiusM: positive, damage: nonnegative }).optional(),
+};
+const summonFields = {
+  ...patternFields,
+  enemyId: z.string().min(1),
+  count: z.number().int().positive(),
+  maxMinions: z.number().int().positive(),
+  /** `spawnPoints` — punkty spawnu pokoju (bez nich: pierścień); `around` — pierścień wokół bossa. */
+  placement: z.enum(['spawnPoints', 'around']),
+  radiusM: positive,
+  /** Wysokość pojawienia się nad stopami bossa (np. drony z luku na plecach). */
+  heightM: nonnegative.optional(),
+};
 export const bossPatternSchema = z.discriminatedUnion('kind', [
   z.object({
     ...patternFields,
@@ -69,17 +86,25 @@ export const bossPatternSchema = z.discriminatedUnion('kind', [
     spreadDeg: nonnegative.max(180),
     projectileSpeed: positive,
     projectileLifetimeS: positive,
+    ...heavyShotFields,
   }),
-  /** F3-17: wezwanie sług; `maxMinions` to limit żywych sług bossa naraz. */
+  /** F3-17: wezwanie sług; `maxMinions` to limit żywych sług bossa danego `enemyId` naraz. */
+  z.object({ ...summonFields, kind: z.literal('summon') }),
+  /** Boss2: wypuszczenie roju dronów kamikaze (jak `summon`, osobna zapowiedź i animacja). */
+  z.object({ ...summonFields, kind: z.literal('swarm') }),
+  /**
+   * Boss2: awaria modułu sterującego — boss strzela ciężkimi pociskami w swoich sług
+   * (bez sług: w losowych kierunkach), potem zacina się na `stallS` z mnożnikiem obrażeń.
+   */
   z.object({
     ...patternFields,
-    kind: z.literal('summon'),
-    enemyId: z.string().min(1),
-    count: z.number().int().positive(),
-    maxMinions: z.number().int().positive(),
-    /** `spawnPoints` — punkty spawnu pokoju (bez nich: pierścień); `around` — pierścień wokół bossa. */
-    placement: z.enum(['spawnPoints', 'around']),
-    radiusM: positive,
+    kind: z.literal('malfunction'),
+    shotCount: z.number().int().positive(),
+    projectileSpeed: positive,
+    projectileLifetimeS: positive,
+    ...heavyShotFields,
+    stallS: positive,
+    vulnerableMult: z.number().finite().min(1),
   }),
   /** F3-17: tarcza łamana; obrażenia bez #power i odbitych pocisków są zerowane. */
   z.object({
@@ -95,7 +120,9 @@ export const bossPatternSchema = z.discriminatedUnion('kind', [
   }),
 ]);
 export type BossPattern = z.infer<typeof bossPatternSchema>;
-export type SummonPattern = Extract<BossPattern, { kind: 'summon' }>;
+export type SummonPattern = Extract<BossPattern, { kind: 'summon' | 'swarm' }>;
+export type MalfunctionPattern = Extract<BossPattern, { kind: 'malfunction' }>;
+export type FanPattern = Extract<BossPattern, { kind: 'fan' }>;
 export type ShieldPattern = Extract<BossPattern, { kind: 'shield' }>;
 const clipNames = [
   'Idle_Loop',
@@ -127,6 +154,8 @@ export const bossSchema = z
       .transform((name) => bossNames.get(name) ?? name),
     counterOnReflect: z.boolean().optional(),
     deathStyle: z.literal('collapse').optional(),
+    /** Własny widok bossa zamiast modelu GLB (`scrapMech` — mech ze złomowiska, boss2). */
+    view: z.enum(['scrapMech']).optional(),
     modelScale: positive,
     /** Animacja ataku wg rodzaju wzorca; bez wpisu obowiązuje klip domyślny. */
     attackAnimations: z
@@ -137,9 +166,13 @@ export const bossSchema = z
         shield: bossAttackAnimationSchema.optional(),
         laser: bossAttackAnimationSchema.optional(),
         gridHack: bossAttackAnimationSchema.optional(),
+        swarm: bossAttackAnimationSchema.optional(),
+        malfunction: bossAttackAnimationSchema.optional(),
       })
       .optional(),
     muzzle: z.object({ x: z.number().finite(), y: positive, z: positive }),
+    /** Dwie lufy (prawa i lewa ręka): kolejne strzały na zmianę z `muzzle.x` i `-muzzle.x`. */
+    alternateMuzzle: z.boolean().optional(),
     phases: z
       .array(
         z.object({
@@ -174,7 +207,9 @@ export const bossSchema = z
         });
       if (
         !phase.patterns.some((p) =>
-          ['slam', 'fan', 'laser', 'push', 'grab'].includes(p.kind),
+          ['slam', 'fan', 'laser', 'push', 'grab', 'malfunction'].includes(
+            p.kind,
+          ),
         )
       )
         ctx.addIssue({
@@ -257,6 +292,21 @@ export const droneFields = z.object({
   stunTiltRad: z.number().finite(),
   pulseHz: positive,
   pulseScale: z.number().finite().nonnegative(),
+  /** Wygląd bryły zastępczej (bez modelu GLB): domyślny dron, robot złomiarz, dron kamikaze. */
+  look: z.enum(['scrapBot', 'kamikaze']).optional(),
+  /**
+   * Dron kamikaze: leci prosto na cel i wybucha w odległości `triggerM` (obrażenia
+   * `projectileDamage` w `blastRadiusM`), po `fuseS` od pojawienia się wybucha sam. Nie strzela.
+   */
+  kamikaze: z
+    .object({
+      triggerM: positive,
+      blastRadiusM: positive,
+      fuseS: positive,
+      /** Odchylenie toru (rad/s amplitudy) — rój nie leci jedną linią. */
+      weaveRadS: nonnegative,
+    })
+    .optional(),
 });
 /** Archetypy strzelające jak Strzelec (pola gunnerFields wymagane). */
 export const RANGED_KINDS: readonly string[] = [
@@ -283,6 +333,8 @@ export const enemySchema = z
     modelScale: positive.optional(),
     /** Wróg tylko do misji fabularnych — nie musi występować w falach areny. */
     missionOnly: z.boolean().optional(),
+    /** Sługa bossa (pojawia się tylko z jego wzorca): poza falami areny i bramką TTK. */
+    bossMinion: z.boolean().optional(),
     chimera: z
       .object({
         stalkMinS: positive,

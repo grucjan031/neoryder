@@ -142,7 +142,9 @@ test('run: dojście do bossa, kill all po progach faz i ekran zwycięstwa', asyn
   }
   expect(await query('room')).toMatch(/^boss\d+$/);
   expect(await query('phase')).toBe('stopped');
-  expect(await query('boss')).toMatchObject({ phase: 1, hp: 1100 });
+  // Pula bossów runu (boss1…bossX): HP zależy od wylosowanej mapy.
+  expect(await query('boss')).toMatchObject({ phase: 1 });
+  expect((await query('boss')) as { hp: number }).toHaveProperty('hp');
   // Każde „kill all” przechodzi najwyżej jeden próg fazy (nietykalność przejścia).
   for (let i = 0; i < 3; i++) {
     await waitSimSteps(page, 75);

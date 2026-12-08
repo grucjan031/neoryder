@@ -859,7 +859,30 @@ export const tuning = {
       hitGlitch: 0.35,
       glitchDecay: 2.5,
     },
-    /** Arena bossa „Wnętrze symulacji” (`src/render/simulationVoid.ts`), tylko render. */
+    /** Wygląd Złomiarza, mecha bossa „Złomowiska” (`src/render/scrapMechView.ts`). */
+    scrapMech: {
+      armorColor: '#dfe3ea',
+      frameColor: '#4a4f59',
+      accentColor: '#b8862a',
+      eyeColor: '#ffb347',
+      hotColor: '#ff9a2e',
+      sparkColor: '#ffd89a',
+      hipHeightM: 2.05,
+      strideM: 2.4,
+      /** Serwo obrotu: częstotliwość szarpnięć i prędkość obrotu bryły. */
+      servoHz: 2.2,
+      servoTurnRadS: 1.4,
+      recoilS: 0.35,
+      sparkCount: 160,
+      /** Losowe zacięcia (iskry + zamrożenie ruchu) co [min, max] s. */
+      glitchEveryS: [5, 11] as [number, number],
+      freezeS: 0.45,
+      /** Snop reflektora na głowie (addytywny stożek). */
+      beamOpacity: 0.035,
+      hitGlitch: 0.25,
+      glitchDecay: 1.6,
+    },
+
     simulation: {
       voidColor: '#03030a',
       glassColor: '#070a18',
@@ -1328,6 +1351,8 @@ export const tuning = {
     ambienceBeepJitterS: 0.06,
     ambienceBeepDurationS: 0.08,
     ambienceResonanceCents: 14,
+    /** Globalny mnożnik głośności deszczu (wszystkie pogody i kryjówka); 0,3 ≈ −10 dB. */
+    ambienceRainScale: 0.3,
     ambienceProfiles: {
       hum: { radiusM: 15, gain: 0.21, filterHz: 220, toneHz: 100 },
       beep: { radiusM: 14, gain: 0.45, filterHz: 2200, toneHz: 960 },

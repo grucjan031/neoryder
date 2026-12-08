@@ -1394,6 +1394,15 @@ Trafienie pola przechodzi przez `DamageSystem` ze statusem `jammed`.
 Boss z `counterOnReflect` po trafieniu własnym odbitym pociskiem emituje
 `enemy_stunned` i otwiera okno zwiększonych obrażeń przez modyfikator `damageTaken`.
 
+**Boss2.** Wzorce `swarm` (pola `summon` + `heightM`) i `malfunction` (`shotCount`,
+`projectileSpeed`, `projectileLifetimeS`, `stallS`, `vulnerableMult`, pola ciężkiego pocisku);
+`fan` i `malfunction` mają opcjonalne `visualScale`, `projectileTags`, `explode`.
+`bossSchema`: `view: 'scrapMech'` (widok bez GLB, `createEnemyView`), `alternateMuzzle`.
+`droneFields`: `look` (`scrapBot` | `kamikaze`) i `kamikaze` (`triggerM`, `blastRadiusM`, `fuseS`,
+`weaveRadS`). `enemySchema.bossMinion`. `ProjectileSpec.visualScale`; `forEachActive` podaje ją
+jako piąty argument. Telegrafy `enemy_telegraph.kind` = `'swarm'` / `'malfunction'`. Debug:
+`boss respawn [id]` w `RoomScene`.
+
 **F3-17.** Wzorce `summon` (`enemyId`, `count`, `maxMinions`, `placement`, `radiusM`) i `shield`
 (`durability`, `durationS`, `stunS`, `vulnerableS`, `vulnerableMult`); telegrafy
 `enemy_telegraph.kind` = `'summon'` / `'shield'`. Nowe opcjonalne pola

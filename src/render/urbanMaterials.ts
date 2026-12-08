@@ -89,6 +89,14 @@ const clubKinds = [
   'dc_mirror_tiles',
 ] as const;
 
+/** Złomowisko boss2: tekstury z lokalnego SDXL (tools/textures/boss2.py). */
+const junkKinds = [
+  'junk_ground',
+  'junk_crushed_bale',
+  'junk_rust_plate',
+  'junk_tire_wall',
+] as const;
+
 const residenceKinds = [
   'res_arch_concrete',
   'res_dark_walnut',
@@ -180,6 +188,7 @@ const portLooks = z
       ...offKinds,
       ...residenceKinds,
       ...clubKinds,
+      ...junkKinds,
       ...fusionKinds,
       ...metroKinds,
       ...medKinds,
@@ -211,7 +220,7 @@ const portLooks = z
         ...offKinds,
         ...residenceKinds,
         ...clubKinds,
-      ...clubKinds,
+        ...junkKinds,
         ...fusionKinds,
         ...metroKinds,
         ...medKinds,
@@ -256,6 +265,7 @@ export const urbanKinds = [
   ...offKinds,
   ...residenceKinds,
   ...clubKinds,
+  ...junkKinds,
   ...fusionKinds,
   ...metroKinds,
   ...medKinds,

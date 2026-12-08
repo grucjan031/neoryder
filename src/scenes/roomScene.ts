@@ -148,7 +148,11 @@ import type { StealthSpawn } from '../enemies/perception';
 import { createEnemyView } from '../enemies/views';
 import { enemyLevel } from '../enemies/enemyLevel';
 import type { EnemyViewLike } from '../enemies/views';
-import { availableEnemyIds, enemyRegistry } from '../enemies/registry';
+import {
+  availableEnemyIds,
+  enemyDefinitions,
+  enemyRegistry,
+} from '../enemies/registry';
 import type { Enemy, EnemyDependencies } from '../enemies/types';
 import { CollisionGroup, initPhysics, interactionGroups } from '../physics';
 import { FpsCamera } from '../player/fpsCamera';
@@ -3406,6 +3410,21 @@ export class RoomScene implements Scene {
         : 'Podaj obrażenia.';
     });
     register('kill all', 'kill all', () => hitAll(Number.MAX_VALUE));
+    register(
+      'boss respawn',
+      'boss respawn [id] — usuń bossa i jego sługi, przywołaj od nowa (domyślnie boss pokoju)',
+      (args) => {
+        const id = args[0] ?? this.layout.bossEnemy;
+        if (!id || !enemyDefinitions.get(id)?.boss)
+          return 'Podaj id bossa (np. scrapMech) albo wejdź do pokoju bossa.';
+        if (this.boss && !this.boss.removed) this.boss.dispose();
+        this.manager.forEach((e) => {
+          if (!e.removed && e.current.state !== 'dead') e.dispose();
+        });
+        this.spawnBoss(id);
+        return `Boss: ${id}`;
+      },
+    );
     register('boss phase', 'boss phase <n> — faza bossa od 1', (args) => {
       const phase = Number(args[0]);
       return args.length === 1 && this.boss?.setPhase(phase)
@@ -3414,14 +3433,19 @@ export class RoomScene implements Scene {
     });
     register(
       'boss pattern',
-      'boss pattern summon|shield — wymuś wzorzec bossa',
+      'boss pattern summon|shield|swarm|malfunction|fan|slam — wymuś wzorzec bossa',
       (args) => {
         const kind = args[0];
         return args.length === 1 &&
-          (kind === 'summon' || kind === 'shield') &&
+          (kind === 'summon' ||
+            kind === 'shield' ||
+            kind === 'swarm' ||
+            kind === 'malfunction' ||
+            kind === 'fan' ||
+            kind === 'slam') &&
           this.boss?.forcePattern(kind)
           ? `Wzorzec bossa: ${kind}`
-          : 'Podaj summon lub shield i żywego bossa gotowego do wzorca.';
+          : 'Podaj summon, shield, swarm, malfunction, fan lub slam i żywego bossa gotowego do wzorca.';
       },
     );
     register('wave', 'wave <n> — skok do fali', (args) => {

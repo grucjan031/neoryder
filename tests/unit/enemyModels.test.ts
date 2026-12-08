@@ -16,7 +16,9 @@ describe('Modele wrogów w danych', () => {
         JSON.parse(readFileSync(join(dataDir, file), 'utf8')),
       );
       if (definition.model === undefined) {
-        procedural.push(definition.id);
+        // Drony z własnym wyglądem (`drone.look`) są bryłą proceduralną z założenia.
+        if (!definition.drone?.look) procedural.push(definition.id);
+        else withModel++;
         continue;
       }
       withModel++;

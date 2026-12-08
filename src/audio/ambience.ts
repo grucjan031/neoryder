@@ -136,7 +136,8 @@ export class Ambience {
           listener.position,
           source.radiusM,
         ) *
-        (POWERED_AMBIENCE.has(source.kind) ? power : 1);
+        (POWERED_AMBIENCE.has(source.kind) ? power : 1) *
+        (source.kind === 'rain' ? this.t.ambienceRainScale : 1);
       graph.gain.gain.setValueAtTime(gain, now);
       graph.pan.pan.setValueAtTime(
         spatialize(source.position, listener, this.t.refDistance, this.t.maxPan)
