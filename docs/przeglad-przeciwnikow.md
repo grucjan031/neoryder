@@ -55,3 +55,12 @@ i Dowódca oddziału Orbis (wachlarz pocisków + hakowanie).
 
 Zasada przy dokładaniu: każdy nowy wróg albo wariant musi wymagać **innej reakcji gracza** (inna kontra, inne
 ustawienie), nie tylko innych liczb.
+
+## Decyzje właściciela (2026-12-08)
+
+- Podział na rodziny z tabeli wyżej — **zaakceptowany**.
+- Wrogowie w rodzinie **mogą mieć podobne zachowanie, ale modele muszą się znacząco różnić** (rozpoznanie po
+  sylwetce z 20 m). Pierwszy krok: osobne modele dla wrogów, którzy dziś dzielą model — Łowca, Rozstrojony
+  (dziś `enemy_trooper`), Haker (`enemy_drone`), bossowie Orbis (`enemy_sniper`) i Szef ochrony (`enemy_executor`).
+- Nowi wrogowie (Kamikadze, Taran, Granatnik, Ciężki karabin, Osłaniacz, Rój mini-dronów) oraz zmiana Sanitariusza
+  na leczącego — kolejny etap, po modelach.
