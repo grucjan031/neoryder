@@ -84,6 +84,8 @@ export const moduleSchema = z
       .object({
         shape: z.enum(MODULE_SHAPES),
         color: z.enum(['amber', 'white', 'green']),
+        /** Luneta: powiększenie wyznacza proporcje tuby i obiektywu w wizualu. */
+        magnification: z.number().finite().min(1).max(20).optional(),
         sight: z
           .strictObject({
             target: z.tuple([z.number(), z.number(), z.number()]),
@@ -98,6 +100,10 @@ export const moduleSchema = z
       .strict(),
     tags: z.array(z.string()),
     weaponKinds: z.array(z.string().min(1)).optional(),
+    /** Dozwolone kategorie broni (`weaponCategories.json`); brak = wszystkie pasujące `weaponKinds`. */
+    weaponCategories: z.array(z.string().min(1)).optional(),
+    /** Dozwolone konkretne bronie; brak = wszystkie pasujące `weaponKinds` i kategorie. */
+    weaponIds: z.array(z.string().min(1)).optional(),
     patches: z.array(modulePatchSchema).min(1),
   })
   .strict()
@@ -151,7 +157,10 @@ export function moduleFitsWeapon(
   return (
     weapon !== undefined &&
     (module.weaponKinds === undefined ||
-      module.weaponKinds.includes(weapon.fireMode))
+      module.weaponKinds.includes(weapon.fireMode)) &&
+    (module.weaponCategories === undefined ||
+      module.weaponCategories.includes(weapon.category)) &&
+    (module.weaponIds === undefined || module.weaponIds.includes(weaponId))
   );
 }
 

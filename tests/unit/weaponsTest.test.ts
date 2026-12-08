@@ -100,14 +100,18 @@ it('test ADS optyki używa czasu wejścia, FOV lunety i płynnego wyjścia', asy
   scene.step(SIM_DT, aiming);
   scene.render(1);
   expect(camera.fov).toBeLessThan(settings.camera.fov);
-  expect(camera.fov).toBeGreaterThan(settings.camera.fov * 0.5);
+  // Luneta 4× (B-Z6): FOV = 2·atan(tan(bazowy/2) / 4) zamiast ułamka bazowego.
+  const scoped =
+    (2 * Math.atan(Math.tan((settings.camera.fov * Math.PI) / 360) / 4) * 180) /
+    Math.PI;
+  expect(camera.fov).toBeGreaterThan(scoped);
   for (let t = SIM_DT; t < settings.player.aim.inS * 1.6; t += SIM_DT)
     scene.step(SIM_DT, aiming);
   scene.render(1);
-  expect(camera.fov).toBeCloseTo(settings.camera.fov * 0.5, 6);
+  expect(camera.fov).toBeCloseTo(scoped, 6);
   scene.step(SIM_DT, input);
   scene.render(1);
-  expect(camera.fov).toBeGreaterThan(settings.camera.fov * 0.5);
+  expect(camera.fov).toBeGreaterThan(scoped);
   expect(camera.fov).toBeLessThan(settings.camera.fov);
 });
 

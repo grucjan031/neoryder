@@ -1074,6 +1074,16 @@ export const tuning = {
       inS: 0.18,
       outS: 0.15,
       fovScale: 0.72,
+      /** Czułość myszy w ADS z `aimMagnification`: 1 / powiększenie^wykładnik (gdy moduł nie ustawia własnej). */
+      magnificationSensitivityExp: 0.8,
+      /** Winieta wokół okularu lunety: od tego powiększenia, siła (0–1) i próg wejścia (`aim`). */
+      scopeVignette: {
+        minMagnification: 4,
+        opacity: 0.94,
+        innerRadius: 0.62,
+        softness: 0.3,
+        fadeFrom: 0.45,
+      },
       sensitivity: 0.7,
       moveSpeed: 0.6,
       spread: 0.4,
@@ -1417,6 +1427,11 @@ export const tuning = {
     },
     muzzle: {
       rimToleranceM: 0.0001,
+      /** Nos lufy broni krótkiej: o ile (m) gniazdo wystaje przed ramę i jak głęboko mierzymy przekrój. */
+      noseMinM: 0.004,
+      noseDepthM: 0.004,
+      /** Najmniejszy stosunek boków przekroju wylotu (bez płaskich wylotów). */
+      minAspect: 0.6,
       rearToleranceM: 0.002,
       collarDepth: 0.3,
       maxSleeveDepth: 0.55,
@@ -1432,8 +1447,12 @@ export const tuning = {
     optic: {
       fromFront: 0.52,
       sightClearanceM: 0.004,
-      railHeightM: 0.002,
+      railHeightM: 0.0005,
       reticleIntensity: 1.6,
+      /** Luneta: rozszerzenie obiektywu na oktawę powiększenia, udział w szerokości całości i wydłużenie na oktawę ponad 4×. */
+      objectiveFlarePerOctave: 0.15,
+      objectiveWidthGain: 0.5,
+      lengthPerOctave: 0.18,
       scopeReticleRadius: 0.09,
       scopeReticleStroke: 0.018,
       reddot: { width: 0.75, height: 0.38, length: 0.1 },

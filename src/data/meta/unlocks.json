@@ -39,6 +39,13 @@
     "minLevel": 5
   },
   {
+    "id": "module:scope8",
+    "cost": {
+      "data": 240
+    },
+    "minLevel": 6
+  },
+  {
     "id": "module:ricochet",
     "cost": {
       "data": 160

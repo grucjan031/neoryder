@@ -1,7 +1,7 @@
 {
   "id": "foregrip",
   "name": "Chwyt przedni",
-  "description": "Szybkostrzelność +8%, odrzut broni −30%. Broń grzeje się szybciej.",
+  "description": "Pionowy chwyt pod łożem karabinu. Szybkostrzelność +8%, odrzut broni −30%. Broń grzeje się szybciej.",
   "slot": "grip",
   "visual": {
     "shape": "foregrip",
@@ -20,5 +20,6 @@
       "path": "recoilScale",
       "value": 0.7
     }
-  ]
+  ],
+  "weaponCategories": ["rifle", "smg", "shotgun"]
 }

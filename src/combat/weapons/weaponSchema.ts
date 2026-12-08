@@ -56,6 +56,11 @@ const weaponFields = {
   previewPitch: z.number().finite().min(0).max(1.2).optional(),
   /** FOV w celowaniu jako ułamek bazowego (domyślnie `tuning.player.aim.fovScale`). */
   aimFovScale: z.number().finite().min(0.2).max(1).optional(),
+  /**
+   * Realne powiększenie w celowaniu (≥ 1): FOV = 2·atan(tan(fovBazowy/2) / powiększenie).
+   * Gdy ustawione, zastępuje `aimFovScale`; czułość myszy skaluje się z nim automatycznie.
+   */
+  aimMagnification: z.number().finite().min(1).max(20).optional(),
   /** Chwyt prawej i podpierającej dłoni dla modelu FPP; brak = chwyt domyślny. */
   grip: weaponGripSchema.optional(),
   /** Przyrządy mechaniczne w metrach w układzie modelu FPP. */

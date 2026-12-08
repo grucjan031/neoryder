@@ -76,9 +76,9 @@ describe('sloty modułów S4c', () => {
     expect(canonical.map((p) => p.path)).toEqual([
       'pierceCount',
       'statuses',
-      'aimFovScale',
+      'aimMagnification',
       'aimInScale',
-      'aimSensitivityScale',
+      'aimSpreadScale',
     ]);
   });
 

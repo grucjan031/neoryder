@@ -294,7 +294,7 @@ describe('elementy modułów na modelach GLB', () => {
           extended: 4,
           pulse: 4,
           reddot: 5,
-          scope: 9,
+          scope: 10, // 9 + kreski siatki (B-Z6)
           holo: 6,
           laser: 7,
           foregrip: 4,
@@ -533,8 +533,21 @@ describe('styk z GLB i drożność lufy zgodnych par', () => {
       const muzzle = scene
         .getObjectByName('muzzle')!
         .getWorldPosition(new Vector3());
-      const frameMesh = scene.getObjectByName('frame')!;
-      const frame = new Box3().setFromObject(frameMesh, true);
+      const frameBox = new Box3().setFromObject(
+        scene.getObjectByName('frame')!,
+        true,
+      );
+      // Broń krótka: nos lufy (okładzina) wystaje przed zamek; wylot nasuwa się na nos (B-Z6).
+      const nose =
+        scene.getObjectByName('socket_optic') !== undefined &&
+        muzzle.z < frameBox.min.z - tuning.weaponModuleVisuals.muzzle.noseMinM;
+      const frameMesh = scene.getObjectByName(nose ? 'trim' : 'frame')!;
+      const frame = nose
+        ? new Box3(
+            new Vector3(frameBox.min.x, frameBox.min.y, muzzle.z),
+            new Vector3(frameBox.max.x, frameBox.max.y, frameBox.max.z),
+          )
+        : frameBox;
       const detach = attachModuleVisuals(scene, [id]);
       try {
         scene.updateMatrixWorld(true);
@@ -551,7 +564,19 @@ describe('styk z GLB i drożność lufy zgodnych par', () => {
           expect(collar.max.z).toBeGreaterThan(frame.min.z);
           expect(collar.max.z - frame.min.z).toBeLessThan(0.002);
           expect(collar.min.z).toBeLessThan(frame.min.z);
-          const contactX = weapon === 'scatter' ? [-0.03, 0.03] : [muzzle.x];
+          // Nos lufy broni krótkiej (okładzina) jest zaokrąglony: zamiast promieni sprawdzamy,
+          // że obejma obejmuje przekrój nosa na jego wysokości i szerokości.
+          const noseSize = nose
+            ? new Box3().setFromObject(frameMesh, true).getSize(new Vector3())
+            : null;
+          if (noseSize) {
+            expect(collar.max.x - collar.min.x).toBeGreaterThanOrEqual(
+              Math.min(noseSize.x, 0.03),
+            );
+            expect(collar.max.y - collar.min.y).toBeGreaterThanOrEqual(0.02);
+          }
+          const contactX =
+            weapon === 'scatter' ? [-0.03, 0.03] : noseSize ? [] : [muzzle.x];
           for (const x of contactX) {
             const joined = [-1, 1].some((side) =>
               [0.25, 0.3, 0.35, 0.4, 0.45].some((height) => {
@@ -622,10 +647,19 @@ describe('styk z GLB i drożność lufy zgodnych par', () => {
       const muzzle = scene
         .getObjectByName('muzzle')!
         .getWorldPosition(new Vector3());
-      const frame = new Box3().setFromObject(
+      const frameBox = new Box3().setFromObject(
         scene.getObjectByName('frame')!,
         true,
       );
+      const nose =
+        scene.getObjectByName('socket_optic') !== undefined &&
+        muzzle.z < frameBox.min.z - tuning.weaponModuleVisuals.muzzle.noseMinM;
+      const frame = nose
+        ? new Box3(
+            new Vector3(frameBox.min.x, frameBox.min.y, muzzle.z),
+            frameBox.max,
+          )
+        : frameBox;
       const trim = scene.getObjectByName('trim');
       const faceRay = new Raycaster(
         muzzle.clone().setZ(frame.min.z - 1),

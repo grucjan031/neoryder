@@ -1,18 +1,35 @@
 {
   "id": "scope",
   "name": "Luneta",
-  "description": "Celowanie: pole widzenia 50% zwykłego, czas wejścia ×1,6, czułość myszy ×0,6 względem bazowego celowania.",
+  "description": "Luneta 4×. Celowanie: czas wejścia ×1,4, rozrzut w celowaniu ×0,25, winieta wokół okularu.",
   "slot": "optic",
   "visual": {
     "shape": "scope",
-    "color": "white",
-    "sight": { "target": [0, 0.7, 0], "rearZ": 1.065, "eyeReliefM": 0.13 }
+    "color": "amber",
+    "sight": {
+      "target": [0, 0.7, 0],
+      "rearZ": 1.065,
+      "eyeReliefM": 0.13
+    },
+    "magnification": 4
   },
   "tags": ["#optic"],
   "weaponKinds": ["projectile", "beam"],
   "patches": [
-    { "op": "set", "path": "aimFovScale", "value": 0.5 },
-    { "op": "set", "path": "aimInScale", "value": 1.6 },
-    { "op": "set", "path": "aimSensitivityScale", "value": 0.6 }
+    {
+      "op": "set",
+      "path": "aimMagnification",
+      "value": 4
+    },
+    {
+      "op": "set",
+      "path": "aimInScale",
+      "value": 1.4
+    },
+    {
+      "op": "set",
+      "path": "aimSpreadScale",
+      "value": 0.25
+    }
   ]
 }

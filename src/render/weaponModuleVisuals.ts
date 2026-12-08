@@ -73,12 +73,23 @@ function batchDetails(root: Group): void {
 }
 
 /** Własne materiały PBR; geometrie współdzielone do odpięcia ostatniej instancji. */
+const DEFAULT_SCOPE_ZOOM = 4;
+
+/** Rozszerzenie obiektywu lunety względem tuby: rośnie z powiększeniem (na oktawę). */
+function scopeFlare(magnification: number): number {
+  return (
+    1 +
+    layout.optic.objectiveFlarePerOctave * Math.log2(Math.max(1, magnification))
+  );
+}
+
 export function createModuleVisual({
   shape,
   color,
   sight,
+  magnification,
 }: ModuleVisual): Object3D {
-  const key = JSON.stringify([shape, color, sight]);
+  const key = JSON.stringify([shape, color, sight, magnification]);
   const cached = templates.get(key);
   if (cached) {
     cached.users++;
@@ -354,6 +365,15 @@ export function createModuleVisual({
         );
         body.rotation.x = Math.PI / 2;
         body.name = 'scope_tube';
+        // Obiektyw: stożek rozszerzony proporcjonalnie do powiększenia, z jasną obrączką.
+        const flare = scopeFlare(magnification ?? DEFAULT_SCOPE_ZOOM);
+        add(
+          new CylinderGeometry(0.43, 0.43 * flare, 0.5, 20, 1, true),
+          0,
+          0.7,
+          -0.78,
+        ).rotation.x = Math.PI / 2;
+        ring(0.43 * flare, 0.7, -1.03, true);
       }
       post(0.17, 0.19, 0.18, 1.18);
       for (const z of [-0.8, -0.7, 0.7, 0.8]) ring(0.44, 0.7, z);
@@ -361,7 +381,21 @@ export function createModuleVisual({
         box(0.65, 0.3, 0.18, 0, 0.15, z).name = 'module_foot';
         ring(0.44, 0.7, z).name = 'scope_mount';
       }
-      for (const z of [-1, 1]) ring(0.44, 0.7, z);
+      ring(0.44, 0.7, 1);
+      // Siatka: pierścień z czterema kreskami na zewnątrz, środek zostaje wolny.
+      for (const [x, y] of [
+        [0, 0.16],
+        [0, -0.16],
+        [0.16, 0],
+        [-0.16, 0],
+      ] as const)
+        add(
+          new BoxGeometry(x === 0 ? 0.014 : 0.06, x === 0 ? 0.06 : 0.014, 0.01),
+          sight!.target[0] + x,
+          sight!.target[1] + y,
+          sight!.target[2],
+          true,
+        );
       add(
         new TorusGeometry(
           layout.optic.scopeReticleRadius,
@@ -420,6 +454,8 @@ export function createModuleVisual({
       box(0.7, 0.14, 0.9, 0, -0.07).name = 'module_foot';
       tube(0.3, 1, -0.42);
       ring(0.3, -0.42, 0.28, true);
+      // Świecące listwy na bokach korpusu: widać je z biodra spoza łoża.
+      for (const x of [-0.3, 0.3]) box(0.06, 0.26, 0.62, x, -0.42, 0, true);
       box(0.16, 0.12, 0.3, 0, -0.76, 0.1, true);
       tube(0.2, 0.06, -0.42, -0.52, true).name = 'laser_lens';
       break;
@@ -429,7 +465,7 @@ export function createModuleVisual({
       post(0.3, 0.36, 1.5, -0.9);
       post(0.34, 0.35, 0.1, -0.5, true);
       for (const y of [-0.85, -1.1, -1.35]) post(0.37, 0.37, 0.05, y);
-      post(0.42, 0.42, 0.12, -1.7);
+      post(0.42, 0.42, 0.12, -1.7, true);
       break;
   }
   if (sight) {
@@ -626,6 +662,10 @@ function verticalSeat(
   x: number,
   preferredZ: number,
   side: -1 | 1,
+  /** Wysokość gniazda z GLB: podstawa siada dokładnie na niej, bez wyszukiwania po powierzchni. */
+  pinY?: number,
+  /** Połowa wysokości pola widzenia przez optykę (m) nad i pod linią celowania. */
+  fan = 0,
 ): boolean {
   visual.updateWorldMatrix(true, true);
   const feet = visual.children
@@ -633,45 +673,84 @@ function verticalSeat(
     .map((part) => new Box3().setFromObject(part, true));
   const envelope = new Box3().setFromObject(visual, true);
   const marker = visual.getObjectByName('module_ads_sight');
-  const seat = findSeat(
-    preferredZ,
-    frame,
-    envelope.max.z - envelope.min.z,
-    (z) => {
-      const contacts = feet.map((foot) => {
-        const point = foot.getCenter(new Vector3()).add(new Vector3(x, 0, z));
-        const y = surface('y', side, point);
-        if (y === undefined) return;
-        return point.setY(y);
-      });
-      if (contacts.some((point) => !point)) return;
-      let edge = Math.max(...contacts.map((point) => side * point!.y));
-      const extent = envelope.getSize(new Vector3());
-      for (const dx of [-extent.x / 2, 0, extent.x / 2]) {
-        for (const dz of [
-          -extent.z / 2,
-          -extent.z / 4,
-          0,
-          extent.z / 4,
-          extent.z / 2,
-        ]) {
-          const y = surface('y', side, new Vector3(x + dx, 0, z + dz));
-          if (y !== undefined) edge = Math.max(edge, side * y);
-        }
+  // Gniazdo wskazuje środek podstawy (stóp), nie środek bryły całego dodatku.
+  const footShift =
+    pinY !== undefined && feet.length
+      ? feet.reduce((sum, foot) => sum + foot.getCenter(new Vector3()).z, 0) /
+        feet.length
+      : 0;
+  const depth = envelope.max.z - envelope.min.z;
+  // Gniazdo może leżeć przy czole ramy (pistolety): dodatek wolno wysunąć przed obrys ramy.
+  const range =
+    pinY === undefined
+      ? frame
+      : frame.clone().expandByVector(new Vector3(0, 0, depth / 2));
+  const seat = findSeat(preferredZ - footShift, range, depth, (z) => {
+    const contacts = feet.map((foot) => {
+      const point = foot.getCenter(new Vector3()).add(new Vector3(x, 0, z));
+      const y = surface('y', side, point);
+      if (y === undefined) return;
+      return point.setY(y);
+    });
+    if (contacts.some((point) => !point)) return;
+    // Wysokość podstawy, przy której linia celowania (z wachlarzem widoku) mija model.
+    const clearBase = () => {
+      if (!marker) return -Infinity;
+      const rear = visual.getObjectByName('module_ads_rear');
+      const toEye =
+        ((rear?.userData.eyeReliefM as number) ?? 0) +
+        (rear ? (rear.position.z - marker.position.z) * visual.scale.z : 0);
+      // Promień widoku przez okular rozchodzi się od oka: im dalej do przodu, tym niżej.
+      const spread =
+        1 +
+        Math.max(0, z + marker.position.z * visual.scale.z - model.min.z) /
+          Math.max(toEye, 1e-3);
+      return (
+        model.max.y +
+        layout.optic.sightClearanceM +
+        fan * spread -
+        marker.position.y * visual.scale.y
+      );
+    };
+    if (pinY !== undefined) {
+      // Podstawa stoi na gnieździe; gdy linia celowania nie mija modelu, optykę unosi
+      // przejściówka (blok od szyny do stopki), nie szczelina.
+      const rail = Math.max(
+        side * pinY,
+        ...contacts.map((point) => side * point!.y),
+      );
+      return {
+        z,
+        base: side * Math.max(rail, clearBase()),
+        rail: side * rail,
+        contacts,
+      };
+    }
+    let edge = Math.max(...contacts.map((point) => side * point!.y));
+    const extent = envelope.getSize(new Vector3());
+    for (const dx of [-extent.x / 2, 0, extent.x / 2]) {
+      for (const dz of [
+        -extent.z / 2,
+        -extent.z / 4,
+        0,
+        extent.z / 4,
+        extent.z / 2,
+      ]) {
+        const y = surface('y', side, new Vector3(x + dx, 0, z + dz));
+        if (y !== undefined) edge = Math.max(edge, side * y);
       }
-      let base = side * (edge + layout.optic.railHeightM);
-      if (marker)
-        base = Math.max(
-          base,
-          model.max.y +
-            layout.optic.sightClearanceM -
-            marker.position.y * visual.scale.y,
-        );
-      return { z, base, contacts };
-    },
-  );
+    }
+    let base = side * (edge + layout.optic.railHeightM);
+    base = Math.max(base, clearBase());
+    return { z, base, rail: base, contacts };
+  });
   if (!seat) return false;
   visual.position.set(x, seat.base, seat.z);
+  // Podstawa na szynie (wg gniazda) i wysokość przejściówki do linii celowania.
+  visual.userData.seat = {
+    rail: seat.rail,
+    riser: Math.abs(seat.base - seat.rail),
+  };
   feet.forEach((foot, i) => {
     const size = foot.getSize(new Vector3());
     size.x *= layout.mount.padWidth;
@@ -828,6 +907,13 @@ export function attachModuleVisuals(
   const socket = muzzle
     ? gunRoot.worldToLocal(muzzle.getWorldPosition(new Vector3()))
     : frameBox.getCenter(new Vector3());
+  const socketAt = (name: string) => {
+    const node = gunRoot.getObjectByName(name);
+    return node && gunRoot.worldToLocal(node.getWorldPosition(new Vector3()));
+  };
+  /** Gniazda z GLB (weapons_v2): optyka na szynie, dodatki pod łożem. Brak = heurystyka. */
+  const opticSocket = socketAt('socket_optic');
+  const underSocket = socketAt('socket_under');
   const added: Object3D[] = [];
   const moved = new Map<Object3D, Vector3>();
   const slots = new Set<ModuleSlot>();
@@ -853,16 +939,33 @@ export function attachModuleVisuals(
     if (muzzle && module.slot === 'muzzle') {
       // Przekrój rzeczywistego czoła lufy, z osią z zaczepu GLB. Wspólna
       // obejma obejmuje też dwa wyloty rozpraszacza.
-      const front = frameBox.min.z;
-      const rim = zoneBox(
-        frame,
-        gunRoot,
-        front - layout.muzzle.rimToleranceM,
-        front + layout.muzzle.rimToleranceM,
-      );
+      // Broń krótka: gniazdo `muzzle` leży przed ramą (nos lufy w okładzinie), więc przekrój
+      // bierzemy z nosa lufy, a nie z czoła zamka.
+      const nose =
+        opticSocket !== undefined &&
+        socket.z < frameBox.min.z - layout.muzzle.noseMinM;
+      const front = nose ? socket.z : frameBox.min.z;
+      const rim = new Box3();
+      for (const name of nose ? ['frame', 'trim', 'heat_vents'] : ['frame']) {
+        const part = gunRoot.getObjectByName(name);
+        if (part)
+          rim.union(
+            zoneBox(
+              part,
+              gunRoot,
+              front - layout.muzzle.rimToleranceM,
+              front +
+                (nose ? layout.muzzle.noseDepthM : layout.muzzle.rimToleranceM),
+            ),
+          );
+      }
       if (rim.isEmpty()) continue;
-      const width = 2 * Math.max(socket.x - rim.min.x, rim.max.x - socket.x);
-      const height = 2 * Math.max(socket.y - rim.min.y, rim.max.y - socket.y);
+      // Wąski przekrój (szczelina paralizatora) nie może dać płaskiego wylotu.
+      const spanX = 2 * Math.max(socket.x - rim.min.x, rim.max.x - socket.x);
+      const spanY = 2 * Math.max(socket.y - rim.min.y, rim.max.y - socket.y);
+      const aspect = nose ? layout.muzzle.minAspect : 0;
+      const width = Math.max(spanX, spanY * aspect);
+      const height = Math.max(spanY, spanX * aspect);
       const profile =
         layout.muzzle[
           shape === 'brake' || shape === 'rail' ? shape : 'compensator'
@@ -998,8 +1101,18 @@ export function attachModuleVisuals(
       const supportZ =
         support &&
         gunRoot.worldToLocal(support.getWorldPosition(new Vector3())).z;
-      const seated =
-        supportZ !== undefined && supportZ < 0
+      const seated = underSocket
+        ? verticalSeat(
+            visual,
+            frameBox,
+            modelBox,
+            surface,
+            underSocket.x,
+            underSocket.z,
+            -1,
+            underSocket.y,
+          )
+        : supportZ !== undefined && supportZ < 0
           ? forwardGripSeat(visual, frameBox, surface, socket, supportZ, depth)
           : verticalSeat(
               visual,
@@ -1037,11 +1150,18 @@ export function attachModuleVisuals(
       const profile =
         layout.optic[shape === 'scope' || shape === 'reddot' ? shape : 'holo'];
       if (shape === 'scope') {
-        const diameter = Math.min(
-          size.x * profile.width,
-          size.y * profile.height,
+        const magnification = module.visual.magnification ?? DEFAULT_SCOPE_ZOOM;
+        const diameter =
+          Math.min(size.x * profile.width, size.y * profile.height) *
+          (1 +
+            (scopeFlare(magnification) - 1) * layout.optic.objectiveWidthGain);
+        fit(
+          diameter,
+          (diameter * raw.y) / raw.x,
+          size.z *
+            profile.length *
+            (1 + layout.optic.lengthPerOctave * Math.log2(magnification / 4)),
         );
-        fit(diameter, (diameter * raw.y) / raw.x, size.z * profile.length);
       } else
         fit(
           size.x * profile.width,
@@ -1054,9 +1174,16 @@ export function attachModuleVisuals(
           frameBox,
           modelBox,
           surface,
-          socket.x,
-          frameBox.min.z + size.z * layout.optic.fromFront,
+          opticSocket?.x ?? socket.x,
+          opticSocket?.z ?? frameBox.min.z + size.z * layout.optic.fromFront,
           1,
+          opticSocket?.y,
+          shape === 'scope'
+            ? 2 *
+                (layout.optic.scopeReticleRadius +
+                  layout.optic.scopeReticleStroke) *
+                visual.scale.y
+            : 0,
         )
       )
         continue;

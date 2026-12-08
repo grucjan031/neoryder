@@ -166,7 +166,12 @@ import {
   interactionGroups,
   shotObstacles,
 } from '../physics';
-import { FpsCamera } from '../player/fpsCamera';
+import {
+  FpsCamera,
+  adsFovScale,
+  adsSensitivityScale,
+} from '../player/fpsCamera';
+import { ScopeVignette } from '../render/scopeVignette';
 import { FppLegs } from '../render/fppLegs';
 import { PlayerController } from '../player/playerController';
 import { staminaStatsSchema } from '../player/stamina';
@@ -288,6 +293,7 @@ export class RoomScene implements Scene {
   private legs?: FppLegs;
   private previous!: PlayerState;
   private fpsCamera!: FpsCamera;
+  private scopeVignette!: ScopeVignette;
   private energy!: PlayerEnergy;
   private blade!: PlasmaBlade;
   private execute!: ExecuteSystem;
@@ -603,6 +609,7 @@ export class RoomScene implements Scene {
     this.entities.bindCollider(playerId, this.player.colliderHandle);
     this.previous = this.player.getState();
     this.fpsCamera = new FpsCamera(ctx.tuning, playerId, ctx.bus);
+    this.scopeVignette = new ScopeVignette(ctx.tuning.player.aim.scopeVignette);
     if (ctx.camera && this.loadModels)
       this.legs = new FppLegs(three, ctx.tuning);
 
@@ -2077,7 +2084,10 @@ export class RoomScene implements Scene {
     });
     this.player.setAim(
       this.heldItem.aim,
-      this.weapon.definition.aimSensitivityScale,
+      adsSensitivityScale(
+        this.weapon.definition,
+        this.ctx.tuning.player.aim.magnificationSensitivityExp,
+      ),
     );
     this.syncHeistCarry();
     if (this.platformFloors && dt > 0) {
@@ -2506,7 +2516,15 @@ export class RoomScene implements Scene {
       playerState,
       alpha,
       this.heldItem.aim,
-      this.weapon.definition.aimFovScale,
+      adsFovScale(
+        this.weapon.definition,
+        this.ctx.tuning.camera.fov,
+        this.ctx.tuning.player.aim.fovScale,
+      ),
+    );
+    this.scopeVignette.update(
+      this.heldItem.aim,
+      this.weapon.definition.aimMagnification,
     );
     this.hud?.setAim(this.heldItem.aim);
     camera.position.set(pose.position.x, pose.position.y, pose.position.z);
@@ -3822,6 +3840,7 @@ export class RoomScene implements Scene {
     this.projectiles?.dispose();
     this.legs?.dispose();
     this.fpsCamera?.dispose();
+    this.scopeVignette?.dispose();
     this.player?.dispose();
     this.world?.free();
     this.doors.clear();

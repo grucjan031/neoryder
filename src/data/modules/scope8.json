@@ -1,0 +1,36 @@
+{
+  "id": "scope8",
+  "name": "Luneta snajperska 8×",
+  "description": "Luneta 8×. Celowanie: czas wejścia ×1,8, rozrzut w celowaniu ×0,15, winieta. Tylko karabiny wyborowe.",
+  "slot": "optic",
+  "visual": {
+    "shape": "scope",
+    "color": "amber",
+    "sight": {
+      "target": [0, 0.7, 0],
+      "rearZ": 1.065,
+      "eyeReliefM": 0.13
+    },
+    "magnification": 8
+  },
+  "tags": ["#optic"],
+  "weaponKinds": ["projectile", "pierce"],
+  "patches": [
+    {
+      "op": "set",
+      "path": "aimMagnification",
+      "value": 8
+    },
+    {
+      "op": "set",
+      "path": "aimInScale",
+      "value": 1.8
+    },
+    {
+      "op": "set",
+      "path": "aimSpreadScale",
+      "value": 0.15
+    }
+  ],
+  "weaponIds": ["svd30", "sniper"]
+}

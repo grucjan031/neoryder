@@ -44,6 +44,7 @@ describe('moduły broni', () => {
         'pulseCell',
         'ricochet',
         'scope',
+        'scope8',
         'superconductor',
         'suppressor',
         'choke',

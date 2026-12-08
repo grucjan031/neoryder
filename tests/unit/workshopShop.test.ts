@@ -84,14 +84,18 @@ describe('nowe dodatki: dane i zgodność', () => {
       NEW_MODULES.filter((id) =>
         moduleFitsWeapon(moduleDefinitions.get(id)!, weaponId),
       );
-    expect(fits('blaster')).toEqual([...NEW_MODULES]);
+    // Chwyt przedni pasuje do karabinów, nie do pistoletu (B-Z6).
+    expect(fits('blaster')).toEqual(
+      NEW_MODULES.filter((id) => id !== 'foregrip'),
+    );
+    expect(fits('rifle')).toEqual([...NEW_MODULES]);
     expect(fits('sniper')).toEqual([
       'compensator',
       'extendedCell',
       'pulseCell',
     ]);
     expect(fits('beam')).toEqual(['extendedCell']);
-    expect(fits('emp')).toEqual(['compensator', 'extendedCell']);
+    expect(fits('emp')).toEqual(['extendedCell']);
   });
 
   it('każdy dodatek daje poprawną definicję każdej zgodnej broni, także w komplecie', () => {
@@ -129,8 +133,8 @@ describe('nowe dodatki: efekty', () => {
   it('każdy dodatek zmienia właściwą statystykę broni', () => {
     const base = shot('blaster');
     const holo = shot('blaster', ['holo']);
-    expect(holo.aimInScale).toBe(0.7);
-    expect(holo.aimSpreadScale).toBe(0.35);
+    expect(holo.aimInScale).toBe(0.75);
+    expect(holo.aimSpreadScale).toBe(0.45);
     expect(holo.aimFovScale).toBeUndefined();
 
     expect(shot('blaster', ['laser']).hipSpreadScale).toBe(0.4);
@@ -139,12 +143,14 @@ describe('nowe dodatki: efekty', () => {
     expect(compensator.recoilScale).toBeCloseTo(0.5);
     expect(compensator.spreadDeg).toBeCloseTo(base.spreadDeg * 0.8);
 
-    const foregrip = shot('blaster', ['foregrip']);
-    expect(foregrip.fireRateHz).toBeCloseTo(base.fireRateHz * 1.08);
+    // Chwyt przedni tylko na karabinie (B-Z6).
+    const rifle = shot('rifle');
+    const foregrip = shot('rifle', ['foregrip']);
+    expect(foregrip.fireRateHz).toBeCloseTo(rifle.fireRateHz * 1.08);
     expect(foregrip.recoilScale).toBeCloseTo(0.7);
-    expect(
-      shot('blaster', ['foregrip', 'compensator']).recoilScale,
-    ).toBeCloseTo(0.35);
+    expect(shot('rifle', ['foregrip', 'compensator']).recoilScale).toBeCloseTo(
+      0.35,
+    );
 
     expect(shot('blaster', ['extendedCell']).heatCapacityScale).toBe(1.3);
 
@@ -191,7 +197,7 @@ describe('nowe dodatki: efekty', () => {
     const plain = fire(shot('scatter'), 1).dirs;
     const holo = fire(shot('scatter', ['holo']), 1).dirs;
     plain.forEach((dir, i) =>
-      expect(angle(holo[i]!)).toBeCloseTo(angle(dir) * 0.35, 3),
+      expect(angle(holo[i]!)).toBeCloseTo(angle(dir) * 0.45, 3),
     );
     expect(fire(shot('scatter', ['holo']), 0).dirs).toEqual(
       fire(shot('scatter'), 0).dirs,
@@ -210,7 +216,7 @@ describe('nowe dodatki: efekty', () => {
     const kick = (modules: string[]) => {
       const bus = new EventBus();
       const gun = new FppBlaster(bus, 1, { modulesOf: () => modules });
-      bus.emit('weapon_switched', { owner: 1, weapon: 'blaster', slot: 0 });
+      bus.emit('weapon_switched', { owner: 1, weapon: 'rifle', slot: 0 });
       const scale = (gun as unknown as { recoilScale: number }).recoilScale;
       gun.dispose();
       return scale;
@@ -369,7 +375,8 @@ describe('zakupy w warsztacie', () => {
     expect(() =>
       manager.setLoadout({
         ...base,
-        modules: { blaster: ['laser', 'foregrip'] },
+        weapons: ['blaster', 'rifle'],
+        modules: { rifle: ['laser', 'foregrip'] },
       }),
     ).toThrow('Slot grip');
     manager.setLoadout({ ...base, modules: { blaster: three } });
@@ -493,12 +500,9 @@ describe('stan sklepu', () => {
       'AK-94',
       'AR-19',
       'AUG-A9',
-      'Blaster',
       'FAMAS-F3',
       'M260',
-      'Pistolet',
       'QBZ-195',
-      'Rewolwer',
       'M417N',
       'SCAR-X',
       'Rozpraszacz',
@@ -516,7 +520,7 @@ describe('stan sklepu', () => {
       );
     expect(line('holo', 'aimSpread')).toMatchObject({
       before: '0,24°',
-      after: '0,08°',
+      after: '0,11°',
       trend: 'better',
     });
     expect(line('holo', 'aimIn')).toMatchObject({ trend: 'better' });
@@ -530,7 +534,12 @@ describe('stan sklepu', () => {
       after: '50%',
       trend: 'better',
     });
-    expect(line('foregrip', 'fireRate')).toMatchObject({ trend: 'better' });
+    // Chwyt przedni tylko na karabinie (B-Z6).
+    expect(
+      shopCard(manager, 'module:foregrip', 'rifle')!.lines.find(
+        (entry) => entry.key === 'fireRate',
+      ),
+    ).toMatchObject({ trend: 'better' });
     expect(line('pulseCell', 'damage')).toMatchObject({
       before: '20',
       after: '28',
@@ -561,17 +570,18 @@ describe('stan sklepu', () => {
     manager.debugUnlockAll();
     manager.setLoadout({
       ...manager.state.loadout,
-      modules: { blaster: ['compensator', 'laser'] },
+      weapons: ['rifle'],
+      modules: { rifle: ['compensator', 'laser'] },
     });
-    const lines = shopCard(manager, 'module:foregrip', 'blaster')!.lines;
+    const lines = shopCard(manager, 'module:foregrip', 'rifle')!.lines;
     // Chwyt zastępuje laser w gnieździe, kompensator zostaje po obu stronach.
     expect(lines.find((entry) => entry.key === 'recoil')).toMatchObject({
       before: '50%',
       after: '35%',
     });
     expect(lines.find((entry) => entry.key === 'hipSpread')).toMatchObject({
-      before: '0,48°',
-      after: '0,48°',
+      before: '1,6°',
+      after: '1,6°',
       trend: 'same',
     });
   });

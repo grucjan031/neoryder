@@ -36,6 +36,7 @@ import type { WeaponDefinition } from '../../combat/weapons/weaponSchema';
 import type { LoadoutChoice } from '../../core/metaTypes';
 import { Stats } from '../../core/stats';
 import { tuning } from '../../core/tuning';
+import { adsMagnification } from '../../player/fpsCamera';
 import type { MetaManager } from '../../progression/meta';
 import { achievementDefinitions } from '../../progression/achievementsSchema';
 import {
@@ -909,7 +910,7 @@ export function weaponSheet(def: WeaponDefinition): WeaponSheet {
     clusterCount: lob?.cluster?.count ?? null,
     clusterDamage: lob?.cluster?.damage ?? null,
     aimIn: round(aim.inS * (def.aimInScale ?? 1)),
-    zoom: round(1 / (def.aimFovScale ?? aim.fovScale)),
+    zoom: round(adsMagnification(def, tuning.camera.fov)),
     heatCapacity: round(capacity),
   };
   if (def.fireMode === 'beam')

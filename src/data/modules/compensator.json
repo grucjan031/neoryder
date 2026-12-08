@@ -20,5 +20,13 @@
       "path": "spreadDeg",
       "value": 0.8
     }
+  ],
+  "weaponCategories": [
+    "rifle",
+    "smg",
+    "shotgun",
+    "sniper",
+    "pistol",
+    "revolver"
   ]
 }

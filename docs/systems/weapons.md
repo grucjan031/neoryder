@@ -147,7 +147,10 @@ rozrzutu: `spreadScale = 1 + (tuning.player.aim.spread × aimSpreadScale − 1) 
 (`aimSpreadScale` z definicji, domyślnie 1; `tuning.player.aim.spread` = 0,4).
 Laser nie używa `aim` ani `attackSpeed`. Pozostałe opcjonalne pola definicji,
 wszystkie dodatnie: `aimFovScale` (0,2–1; domyślnie `tuning.player.aim.fovScale`),
-`aimInScale` (mnożnik `aim.inS`), `aimSensitivityScale` (mnożnik `aim.sensitivity`);
+`aimInScale` (mnożnik `aim.inS`), `aimSensitivityScale` (mnożnik `aim.sensitivity`) oraz
+`aimMagnification` (≥ 1, realne powiększenie: FOV w ADS = `2·atan(tan(FOVbazowy/2) / powiększenie)`,
+zastępuje `aimFovScale`; czułość skaluje się o `powiększenie^−0,8`, gdy brak własnej
+`aimSensitivityScale`, patrz `adsFovScale` i `adsSensitivityScale` w `fpsCamera.ts`);
 ustawiają je moduły optyki ([weaponModules.md](weaponModules.md)). Pole `model`
 (nazwa GLB) i `grip` (chwyt dłoni, [hands.md](hands.md)) są tylko widokiem FPP;
 `previewPitch` (rad, 0–1,2) pochyla kamerę podglądu w warsztacie dla broni z
@@ -176,7 +179,7 @@ są nad fabryczną obudową lunety. Ich podstawy definiują `rearBaseY` i
 `tuning.player.aim.ironGeometry`.
 
 Zamontowana optyka przejmuje linię celowania. Znak i punkt odniesienia okularu
-pochodzą z `visual.sight` modułu, a luneta używa swojego `aimFovScale`.
+pochodzą z `visual.sight` modułu, a luneta (4×, 8×) używa `aimMagnification` i od 4× przyciemnia obraz wokół okularu.
 `swayScale` i `bobScale` w `tuning.player.aim` wygaszają kołysanie oraz
 opóźnienie obrotu do zera w pełnym ADS. Celownik HUD gaśnie podczas
 podnoszenia broni. W pełnym ADS odrzut cofa model wzdłuż osi kamery,

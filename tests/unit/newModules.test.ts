@@ -44,9 +44,12 @@ describe('nowe moduły warsztatu', () => {
       expect(unlock.cost).toEqual(cost);
       expect(unlock.minLevel).toBe(minLevel);
       expect(unlock.requiresAchievement).toBe(badge);
+      // Chwyt przedni-stabilizator nie pasuje do broni krótkiej (B-Z6: weaponCategories).
+      const pistols = ['pistol', 'revolver'];
       for (const weapon of weaponDefinitions.values()) {
         expect(moduleFitsWeapon(mod, weapon.id), weapon.id).toBe(
-          (kinds as readonly string[]).includes(weapon.fireMode),
+          (kinds as readonly string[]).includes(weapon.fireMode) &&
+            !(id === 'stabilizer' && pistols.includes(weapon.category)),
         );
       }
       const visual = createModuleVisual(mod.visual);

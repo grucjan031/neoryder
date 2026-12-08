@@ -51,6 +51,7 @@ import {
 import { initPhysics, CollisionGroup, interactionGroups } from '../physics';
 import { skinDefinitions, skinFitsWeapon } from '../progression/skinSchema';
 import { FppLegs } from '../render/fppLegs';
+import { adsFovScale } from '../player/fpsCamera';
 import { PlayerController } from '../player/playerController';
 import type { PlayerState } from '../player/playerController';
 import { getMaterial } from '../render/materials';
@@ -761,8 +762,11 @@ export class WeaponsTest implements Scene {
       const aimFov = MathUtils.lerp(
         fov,
         fov *
-          (this.aimDefinition?.aimFovScale ??
-            this.ctx.tuning.player.aim.fovScale),
+          adsFovScale(
+            this.aimDefinition ?? {},
+            fov,
+            this.ctx.tuning.player.aim.fovScale,
+          ),
         this.aimPreview.aim,
       );
       if (camera.fov !== aimFov) {
