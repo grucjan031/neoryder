@@ -59,7 +59,8 @@ nagrody po runie z wyborem 1 z 3 i legendarne bronie składane z fragmentów w K
 
 - Ostrza w grze: **podstawowe** + **Miecz Inferno** (podpala wrogów) + **Miecz elektryczny** (cios przeskakuje
   łańcuchem na pobliskich wrogów, którzy dostają mniejsze obrażenia). Nowe miecze dodaje **Gracjan**.
-- Ostrze plazmowe, podwójne i kosturowe: na razie ukryte i nieużywane.
+- Ostrze **plazmowe zostaje jako podstawowe, bez ulepszeń** (bez rdzeni ostrza i łatek talentów na to ostrze);
+  podwójne i kosturowe — ukryte i nieużywane (robimy my, zlecenie Z8). Nowe miecze Gracjana ulepsza się normalnie.
 - Cisza (Z7) łączy efekty podstawowego, Inferno i elektrycznego — implementacja dopiero po mieczach Gracjana.
 
 ## Dalej, poza systemem broni (pomysł 2026-12-09, do uzgodnienia z Gracjanem)
