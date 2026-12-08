@@ -35,7 +35,8 @@ nagrody po runie z wyborem 1 z 3 i legendarne bronie składane z fragmentów w K
   Halny (legendarny karabin: każdy strzał przebija wszystkich wrogów na linii i cienkie osłony, nigdy się nie
   przegrzewa, zero odrzutu w celowaniu, zabójstwo w głowę wysyła wiązkę w głowy 3 najbliższych wrogów), Cisza (legendarne ostrze: dopóki je trzymasz — dashe bez limitu i bez odnowienia, plus jednocześnie efekty
   wszystkich ostrzy w grze: plazmowego, podwójnych i kosturowego), Grawiton (legendarna broń przenośna: ręczny generator osobliwości — rzucona kula wciąga wszystkich wrogów
-  w promieniu 12 m na 4 s, zgniata ich i na końcu wybucha; odnowienie 6 s) — nazwy
+  w promieniu 12 m na 4 s, zgniata ich i na końcu wybucha; najsłabsza z trzech legend przez ograniczenie: 1 ładunek
+  na mapę (wraca na każdej nowej mapie/pokoju runu), w długich misjach dodatkowo odnowienie 90 s; liczby w danych) — nazwy
   i efekty do potwierdzenia przez właścicieli. Splash arty generuje Codex (generator obrazów) wg kierunku architekta,
   w palecie Neon Noir.
 
