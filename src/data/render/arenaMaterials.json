@@ -553,10 +553,10 @@
   },
   "junk_ground": {
     "tint": "#26282d",
-    "scale": 0.25,
+    "scale": 0.45,
     "roughness": 0.92,
     "metalness": 0.05,
-    "bump": 0.8,
+    "bump": 1.4,
     "wetness": 0.95,
     "texture": "junk_ground"
   },

@@ -214,7 +214,7 @@ export default function generate() {
     block(0.1, len, 0.1, x, 6.8 - len / 2, -12.5, 'junk_rust_plate');
   decals.push({
     texture: 'floor_hazard',
-    position: v(0, 0.02, -10),
+    position: v(0, 0.065, -10),
     size: { w: 7, h: 7 },
     yaw: 0,
     surface: 'floor',
@@ -431,6 +431,40 @@ export default function generate() {
   );
   scatter(4, 0.5, (x, z) => prop('ab_burn_barrel', x, z, rand(0, 3)));
 
+  // --- Stalowa rama trzymająca mur z bel: słupy co ~6 m, belka ściągająca, lampka na co drugim słupie.
+  const face = HALF - 0.05;
+  const frame = (axis, sign, from, to) => {
+    const posts = [];
+    for (
+      let t = from;
+      t <= to + 0.01;
+      t += (to - from) / Math.max(1, Math.round((to - from) / 6))
+    )
+      posts.push(t);
+    posts.forEach((t, k) => {
+      const [x, z] = axis === 'x' ? [t, sign * face] : [sign * face, t];
+      block(0.3, 5.2, 0.3, x, 2.6, z, 'junk_rust_plate');
+      if (k % 2 === 0) {
+        block(0.4, 0.14, 0.4, x, 5.27, z, 'neon_amber');
+      }
+    });
+    const len = to - from;
+    const mid = (from + to) / 2;
+    for (const y of [1.5, 3.6]) {
+      const [x, z] =
+        axis === 'x'
+          ? [mid, sign * (face - 0.05)]
+          : [sign * (face - 0.05), mid];
+      const [sx, sz] = axis === 'x' ? [len, 0.12] : [0.12, len];
+      block(sx, 0.16, sz, x, y, z, 'junk_rust_plate');
+    }
+  };
+  frame('x', -1, -HALF + 1, HALF - 1);
+  frame('z', -1, -HALF + 1, HALF - 1);
+  frame('z', 1, -HALF + 1, HALF - 1);
+  frame('x', 1, -HALF + 1, -3);
+  frame('x', 1, 3, HALF - 1);
+
   // --- Pas przy murze: rzadki szereg złomu u stóp bel, żeby brzeg areny nie był pusty.
   const edge = HALF - 2.4;
   for (let t = -HALF + 4; t <= HALF - 4; t += rand(3.2, 4.6))
@@ -537,7 +571,23 @@ export default function generate() {
   ])
     light(x, 9, z, '#3d7bff', 18, 22);
   light(0, 5, -15, '#3d7bff', 16, 12);
-  light(-11, 2.2, 7.5, '#ffae1a', 10, 8);
+  light(-11, 2.2, 7.5, '#ffae1a', 5, 7);
+  // Punktowe światło na dużych stosach i wrakach (czytelne bryły zamiast czarnych plam).
+  light(-12.5, 4, -6.5, '#cfdcff', 12, 9);
+  light(-17.2, 5, -9, '#ffae1a', 12, 9);
+  light(-11, 3.5, 3, '#cfdcff', 6, 8);
+  // Chłodny zalew muru od środka areny, na wysokości bel.
+  for (const [x, z] of [
+    [-8, -18],
+    [8, -18],
+    [-18, -2],
+    [-18, 12],
+    [18, -2],
+    [18, 12],
+    [-8, 18.5],
+    [8, 18.5],
+  ])
+    light(x, 4.5, z, '#9fb4ff', 14, 10);
 
   // Podświetlenie muru z bel od dołu (sodowe kinkiety na palach), żeby ściana nie ginęła w mroku.
   for (const [x, z] of [
@@ -574,7 +624,7 @@ export default function generate() {
       surface: 'floor',
       opacity,
     });
-  for (let i = 0; i < 16; i++)
+  for (let i = 0; i < 24; i++)
     floorDecal(
       'oil_stain',
       rand(-17, 17),
@@ -583,7 +633,7 @@ export default function generate() {
       rand(2, 4),
       0.8,
     );
-  for (let i = 0; i < 20; i++)
+  for (let i = 0; i < 30; i++)
     floorDecal(
       i % 2 ? 'puddle1' : 'puddle2',
       rand(-19, 19),
@@ -604,6 +654,62 @@ export default function generate() {
   floorDecal('ab_soot_scorch', -7.5, -5, 3, 3, 0.7);
   floorDecal('ab_soot_scorch', 8, 6, 3, 3, 0.7);
   floorDecal('crack_floor', 0, -6, 5, 5, 0.5);
+  for (let i = 0; i < 12; i++)
+    floorDecal(
+      'ab_glass_shards',
+      rand(-18, 18),
+      rand(-18, 18),
+      rand(1, 2),
+      rand(1, 2),
+      0.8,
+    );
+  for (let i = 0; i < 6; i++)
+    floorDecal(
+      'ab_ash_circle',
+      rand(-18, 18),
+      rand(-18, 18),
+      rand(2, 3),
+      rand(2, 3),
+      0.6,
+    );
+  // Koleiny po przeładowarce i wózkach: długie ślady opon przez arenę.
+  for (const [x, z, yaw, len] of [
+    [-6, 4, 0.15, 16],
+    [6, 2, -0.2, 18],
+    [0, 14, 1.5, 20],
+    [-12, -2, 0.9, 12],
+    [12, 9, 2.3, 12],
+  ])
+    decals.push({
+      texture: 'tire_marks',
+      position: v(x, 0.016, z),
+      size: { w: 2.2, h: len },
+      yaw: r2(yaw),
+      surface: 'floor',
+      opacity: 0.85,
+    });
+  // Stalowe płyty drogowe i resztki betonu wyłożone w błocie (różnicują podłoże, płasko pod stopami).
+  for (const [x, z, yaw, w, d, mat] of [
+    [-3, 13, 0.1, 3, 6, 'junk_rust_plate'],
+    [3.4, 12.5, -0.06, 3, 6, 'junk_rust_plate'],
+    [-14, -3, 0.5, 4, 5, 'concrete_raw_cast'],
+    [14, -3, -0.3, 3.5, 5, 'concrete_raw_cast'],
+    [-9, 16, 1.2, 3, 4, 'junk_rust_plate'],
+    [11, 16, 0.3, 4, 3, 'concrete_raw_cast'],
+    [-2, 1, 0.8, 3, 3, 'junk_rust_plate'],
+  ])
+    block(w, 0.05, d, x, 0.025, z, mat, { rotation: v(0, yaw, 0) });
+  // Betonowa płyta przed dokiem z żółtymi liniami: przejście z błota do stanowiska mecha.
+  block(9, 0.06, 9, 0, 0.03, -8.5, 'concrete_raw_cast');
+  for (const x of [-3.6, 3.6])
+    decals.push({
+      texture: 'floor_lane_line',
+      position: v(x, 0.065, -8.5),
+      size: { w: 0.5, h: 8.4 },
+      yaw: 0,
+      surface: 'floor',
+      opacity: 0.8,
+    });
   ambientFx.push({ kind: 'steam', position: v(-3, 0.05, 12), rate: 3 });
   ambientFx.push({ kind: 'drip', position: v(13, 4.4, -12.5), rate: 2 });
 

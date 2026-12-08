@@ -1664,3 +1664,29 @@ Origin w środku podstawy (y = 0), przód +Z; wyjątek: przeładowarka ma origin
 Pojedyncze pakiety aut i stos opon przekraczają budżet 1500 trójkątów rekwizytu (limity skryptu 1800 i
 2800, build przerywa się po przekroczeniu). `modelAudit` zgłasza `inwardNormals` 0,48 dla przeładowarki —
 ten sam fałszywy alarm co przy `port_gantry_crane` i `build_tower_crane` (długie cienkie elementy).
+
+## Złomiarz — stary mech bojowy Kurogane Arms (boss2, `enemy_scrap_mech`)
+
+Skrypt `tools/blender/sets/scrapmech.py` (opcje `--no-preview`, `--views KATALOG` — przód, bok, tył, góra
+oraz pozy celowania z otwartymi lukami i chodu):
+
+```bash
+"D:/Blender/blender.exe" -b --factory-startup --python-exit-code 1 --python tools/blender/sets/scrapmech.py
+```
+
+Wynik: `public/assets/models/enemy_scrap_mech.glb` (16 020 trójkątów, limit skryptu 25 000;
+3,86 × 5,02 × 2,47 m z anteną i kominami), podgląd `tools/blender/previews/enemy_scrap_mech.png`.
+Pole `model` w `scrapMech.json` się nie zmienia — model ładuje sam `ScrapMechView`, a do czasu
+wczytania (i bez przeglądarki, w testach) pokazuje bryłę zastępczą z prymitywów.
+
+Węzły to puste przeguby o nazwach części i przesunięciach grup widoku: `hips` → `torso`
+(→ `head` → `head_lamp`, `hatch_belly`, `hatch_back`, `arm_{L,R}_upper` → `arm_{L,R}_gun`
+→ `arm_{L,R}_muzzle`) oraz `leg_{L,R}_thigh` → `_shin` → `_foot`. Strona L = +X. Dzieci przegubu to
+siatki `<część>__<materiał>` z tożsamościowym transformem; widok wpina je do swoich grup, więc
+animacje proceduralne działają bez zmian. Karabin leży wzdłuż -Y łokcia, pusty `arm_*_muzzle`
+(y = -2,27) wyznacza początek błysku. Klapa brzucha rośnie w górę od zawiasu (otwiera się jak rampa
+do przodu), klapa ula na plecach — w górę od zawiasu u dołu (odchyla się do tyłu).
+
+Materiały po nazwie: `armor` (tekstura `mech_armor`, UV z rzutu pudełkowego, 0,55 kafla na metr),
+`frame`, `accent` (ochra), `glow` (bursztyn, pulsuje z okiem), `hot` (żar luków, kominów i wylotów).
+`modelAudit` zgłasza tylko `emptyNode` dla dwóch pustych wylotów (zamierzone).

@@ -13,6 +13,7 @@ import {
   PointsMaterial,
 } from 'three';
 import type { Material, Object3D } from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import type { EntityId, EventBus } from '../core/events';
 import { tuning } from '../core/tuning';
 import type { Enemy } from '../enemies/types';
@@ -29,6 +30,31 @@ const smooth = (v: number) => {
 const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
 
 type Part = 'armor' | 'frame' | 'accent' | 'glow' | 'hot';
+const PARTS: readonly Part[] = ['armor', 'frame', 'accent', 'glow', 'hot'];
+
+/**
+ * Model z Blendera (`tools/blender/sets/scrapmech.py`): węzły części z początkiem w przegubie, dzieci
+ * `<część>__<materiał>` w układzie przegubu. Szablon jest wspólny; widoki biorą z niego tylko geometrię.
+ */
+const MODEL_URL = '/assets/models/enemy_scrap_mech.glb';
+let modelTemplate: Promise<Object3D | null> | undefined;
+function loadScrapMechModel(): Promise<Object3D | null> {
+  modelTemplate ??= new GLTFLoader()
+    .loadAsync(MODEL_URL)
+    .then(({ scene }) => {
+      scene.traverse((node) => {
+        if (node instanceof Mesh) (node.material as Material).dispose();
+      });
+      return scene;
+    })
+    .catch(() => {
+      console.warn(
+        `Brak modelu ${MODEL_URL}; Złomiarz zostaje bryłą zastępczą.`,
+      );
+      return null;
+    });
+  return modelTemplate;
+}
 
 /**
  * Złomiarz — stary mech bojowy Kurogane Arms (boss2). Bryła z prymitywów z teksturą
@@ -51,10 +77,14 @@ export class ScrapMechView {
   private readonly arms: {
     shoulder: Group;
     elbow: Group;
+    /** Uchwyt błysku i bryły zastępczej karabinu: lokalne +Z = kierunek lufy (-Y łokcia). */
+    gun: Group;
     flash: Mesh;
   }[] = [];
   private readonly materials: Material[] = [];
   private readonly geometries: BufferGeometry[] = [];
+  /** Bryła zastępcza z prymitywów: widoczna do wczytania modelu GLB (i bez przeglądarki). */
+  private readonly fallback: Mesh[] = [];
   private readonly mats: Record<Part, Material>;
   private readonly eyeMaterial: MeshBasicMaterial;
   private readonly glowColor = new Color();
@@ -115,6 +145,10 @@ export class ScrapMechView {
     };
     this.materials.push(...Object.values(this.mats));
     this.build();
+    if (typeof window !== 'undefined')
+      void loadScrapMechModel().then((model) => {
+        if (model && !this.disposed) this.attachModel(model);
+      });
     this.nextGlitchS = this.randomGap();
 
     const count = t.sparkCount;
@@ -162,6 +196,7 @@ export class ScrapMechView {
     const geometry = new BoxGeometry(...size);
     this.geometries.push(geometry);
     const mesh = new Mesh(geometry, this.mats[part]);
+    this.fallback.push(mesh);
     mesh.position.set(...at);
     mesh.rotation.set(...rot);
     if (part === 'glow' || part === 'hot') mesh.userData.noOutline = true;
@@ -187,6 +222,7 @@ export class ScrapMechView {
     );
     this.geometries.push(geometry);
     const mesh = new Mesh(geometry, this.mats[part]);
+    this.fallback.push(mesh);
     mesh.position.set(...at);
     mesh.rotation.set(...rot);
     if (part === 'glow' || part === 'hot') mesh.userData.noOutline = true;
@@ -432,11 +468,15 @@ export class ScrapMechView {
         [0, 0, 0],
         [0, 0, Math.PI / 2],
       );
-      // Przedramię = karabin: komora, magazyn, lufa z hamulcem wylotowym.
-      this.box(elbow, 'armor', [0.42, 0.46, 1.0], [0, -0.05, 0.4]);
-      this.box(elbow, 'frame', [0.26, 0.4, 0.3], [0, -0.38, 0.35]);
+      // Przedramię = karabin wzdłuż -Y łokcia (w spoczynku lufy w dół, przy celowaniu w przód);
+      // `gun` obraca bryłę zastępczą zbudowaną wzdłuż +Z.
+      const gun = new Group();
+      gun.rotation.x = Math.PI / 2;
+      elbow.add(gun);
+      this.box(gun, 'armor', [0.42, 0.46, 1.0], [0, -0.05, 0.4]);
+      this.box(gun, 'frame', [0.26, 0.4, 0.3], [0, -0.38, 0.35]);
       this.cylinder(
-        elbow,
+        gun,
         'frame',
         0.11,
         0.11,
@@ -444,10 +484,10 @@ export class ScrapMechView {
         [0, 0, 1.4],
         [Math.PI / 2, 0, 0],
       );
-      this.box(elbow, 'accent', [0.32, 0.32, 0.26], [0, 0, 1.95]);
-      this.box(elbow, 'glow', [0.05, 0.06, 0.7], [side * 0.22, 0.1, 0.4]);
+      this.box(gun, 'accent', [0.32, 0.32, 0.26], [0, 0, 1.95]);
+      this.box(gun, 'glow', [0.05, 0.06, 0.7], [side * 0.22, 0.1, 0.4]);
       this.cylinder(
-        elbow,
+        gun,
         'hot',
         0.16,
         0.16,
@@ -455,12 +495,12 @@ export class ScrapMechView {
         [0, 0, 2.1],
         [Math.PI / 2, 0, 0],
       );
-      const flash = this.box(elbow, 'hot', [0.5, 0.5, 0.9], [0, 0, 2.5]);
+      const flash = this.box(gun, 'hot', [0.5, 0.5, 0.9], [0, 0, 2.5]);
       flash.material = this.mats.hot;
       flash.visible = false;
       // Bęben amunicji z boku karabinu i pas łusek.
       this.cylinder(
-        elbow,
+        gun,
         'frame',
         0.28,
         0.28,
@@ -470,7 +510,7 @@ export class ScrapMechView {
         14,
       );
       this.cylinder(
-        elbow,
+        gun,
         'accent',
         0.12,
         0.12,
@@ -479,9 +519,73 @@ export class ScrapMechView {
         [0, 0, Math.PI / 2],
         8,
       );
-      this.box(elbow, 'armor', [0.48, 0.1, 0.8], [0, 0.27, 1.1]);
-      this.arms.push({ shoulder, elbow, flash });
+      this.box(gun, 'armor', [0.48, 0.1, 0.8], [0, 0.27, 1.1]);
+      this.arms.push({ shoulder, elbow, gun, flash });
     }
+  }
+
+  /**
+   * Podmienia bryłę zastępczą na geometrię modelu: siatki części trafiają do tych samych grup
+   * (przeguby z animacji), materiały — na materiały widoku po nazwie. Błysk wylotu przesuwa się
+   * na koniec lufy modelu. Brak którejś części = zostaje bryła zastępcza.
+   */
+  private attachModel(model: Object3D): void {
+    const groups = new Map<string, Object3D>([
+      ['hips', this.hips],
+      ['torso', this.torso],
+      ['head', this.head],
+      ['head_lamp', this.lamp],
+      ['hatch_belly', this.bellyHatch],
+      ['hatch_back', this.hatch],
+    ]);
+    // Strona L modelu = +X = arms[1]/legs[1] (pętle budowy idą od side -1).
+    (['R', 'L'] as const).forEach((side, i) => {
+      const leg = this.legs[i]!;
+      const arm = this.arms[i]!;
+      groups.set(`leg_${side}_thigh`, leg.hip);
+      groups.set(`leg_${side}_shin`, leg.knee);
+      groups.set(`leg_${side}_foot`, leg.foot);
+      groups.set(`arm_${side}_upper`, arm.shoulder);
+      groups.set(`arm_${side}_gun`, arm.elbow);
+    });
+    const parts = [...groups.keys()].map((name) => model.getObjectByName(name));
+    const muzzles = (['R', 'L'] as const).map((side) =>
+      model.getObjectByName(`arm_${side}_muzzle`),
+    );
+    if (parts.some((p) => !p) || muzzles.some((m) => !m)) {
+      console.warn(
+        'Model Złomiarza bez wszystkich części; zostaje bryła zastępcza.',
+      );
+      return;
+    }
+    const flashes = new Set<Mesh>(this.arms.map((arm) => arm.flash));
+    for (const mesh of this.fallback) {
+      if (flashes.has(mesh)) continue;
+      mesh.removeFromParent();
+      mesh.geometry.dispose();
+      const at = this.geometries.indexOf(mesh.geometry);
+      if (at >= 0) this.geometries.splice(at, 1);
+    }
+    this.fallback.length = 0;
+    [...groups.entries()].forEach(([name, group], i) => {
+      for (const child of parts[i]!.children) {
+        if (!(child instanceof Mesh) || !child.name.startsWith(`${name}__`))
+          continue;
+        const source = child.material as Material;
+        const part = PARTS.find((p) => p === source.name) ?? 'frame';
+        const mesh = new Mesh(child.geometry, this.mats[part]);
+        mesh.name = child.name;
+        mesh.position.copy(child.position);
+        mesh.quaternion.copy(child.quaternion);
+        mesh.scale.copy(child.scale);
+        if (part === 'glow' || part === 'hot') mesh.userData.noOutline = true;
+        group.add(mesh);
+      }
+    });
+    // Błysk (0,5 × 0,5 × 0,9 wzdłuż +Z uchwytu `gun`) zaczyna się na wylocie lufy.
+    this.arms.forEach((arm, i) => {
+      arm.flash.position.set(0, 0, -muzzles[i]!.position.y + 0.45);
+    });
   }
 
   private randomGap(): number {
@@ -620,10 +724,12 @@ export class ScrapMechView {
         b.state === 'recovery');
     const raise = aiming ? (b.state === 'telegraph' ? telegraphK : 1) : 0;
     if (b.shotTimeS !== undefined && b.shotTimeS < this.lastShot) {
-      this.recoil[this.shotSide % 2] = 1;
-      if (attack === 'malfunction') this.recoil[(this.shotSide + 1) % 2] = 1;
+      // Jak `muzzlePoint` w boss.ts: strzały parzyste z lufy +x (arms[1]), nieparzyste z -x (arms[0]).
+      const side = (this.shotSide + 1) % 2;
+      this.recoil[side] = 1;
+      if (attack === 'malfunction') this.recoil[1 - side] = 1;
       this.shotSide++;
-      const arm = this.arms[(this.shotSide + 1) % 2]!;
+      const arm = this.arms[side]!;
       arm.flash.visible = true;
       this.burst(this.randomPointOnHull(), 4);
     }

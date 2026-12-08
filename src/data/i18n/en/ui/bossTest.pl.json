@@ -3,7 +3,7 @@
     "orbisDirector": "Orbis Grid Systems Director",
     "paragon": "Paragon — Warden of the Simulation",
     "lind": "Dr Agata Lind",
-    "scrapMech": "Scrapper — Kurogane Arms MK-II war mech"
+    "scrapMech": "Old Kurogane Arms war mech"
   },
   "patternHelp": "boss pattern <type> — trigger a boss attack warning",
   "patternInvalid": "Choose an available pattern and wait for the phase transition or stun to end.",
