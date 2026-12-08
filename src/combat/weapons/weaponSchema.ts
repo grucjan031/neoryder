@@ -69,6 +69,19 @@ const weaponFields = {
   hipSpreadScale: z.number().finite().positive().optional(),
   /** Pojemność cieplna tej broni jako mnożnik statystyki `heatCapacity`. */
   heatCapacityScale: z.number().finite().positive().optional(),
+  /** System broni B: tempo chłodzenia tej broni jako mnożnik statystyki `coolingRate`. */
+  coolingScale: z.number().finite().positive().optional(),
+  /** System broni B: czas blokady po przegrzaniu jako mnożnik `tuning.weapons.overheatLockS`. */
+  overheatLockScale: z.number().finite().positive().optional(),
+  /**
+   * System broni B: mnożnik obrażeń trafienia w głowę dla tej broni (zastępuje mnożnik
+   * hurtboxa głowy). Brak = `tuning.weapons.headshotMultiplier`.
+   */
+  headshotMultiplier: z.number().finite().min(1).max(5).optional(),
+  /** System broni B: krótki opis charakteru broni w warsztacie (PL, jedno zdanie). */
+  role: z.string().min(1).optional(),
+  /** System broni B: skąd broń pochodzi — sklep warsztatu albo wyłącznie nagroda po runie. */
+  source: z.enum(['shop', 'drop']).optional(),
   overheatNova: z
     .strictObject({
       radiusM: z.number().positive(),
@@ -112,6 +125,58 @@ const projectileFields = {
     })
     .optional(),
   ricochets: z.number().int().nonnegative().optional(),
+  /**
+   * System broni B: spadek obrażeń z przebytym dystansem pocisku — pełne do `startM`,
+   * liniowo do `minScale` przy `endM`, dalej `minScale`.
+   */
+  damageFalloff: z
+    .strictObject({
+      startM: z.number().finite().nonnegative(),
+      endM: z.number().finite().positive(),
+      minScale: z.number().finite().min(0).max(1),
+    })
+    .refine((f) => f.endM > f.startM, 'endM musi być większe niż startM')
+    .optional(),
+  /**
+   * System broni B: odrzut w symulacji — podbicie kierunku celowania na strzał (stopnie).
+   * `horizontalBias` −1..1 przesuwa losowy odrzut poziomy w lewo/prawo; `firstShotScale`
+   * mnoży pierwszy strzał serii; `recoverDegPerS` — powrót celownika po puszczeniu spustu;
+   * `adsScale` — mnożnik odrzutu w pełnym celowaniu.
+   */
+  recoil: z
+    .strictObject({
+      verticalDeg: z.number().finite().nonnegative(),
+      horizontalDeg: z.number().finite().nonnegative(),
+      horizontalBias: z.number().finite().min(-1).max(1).default(0),
+      firstShotScale: z.number().finite().positive().default(1),
+      recoverDegPerS: z.number().finite().nonnegative(),
+      adsScale: z.number().finite().positive().default(1),
+    })
+    .optional(),
+  /**
+   * System broni B: rozrzut rosnący w serii — każdy strzał dodaje `perShotDeg` do półkąta
+   * (do `maxDeg`), spadek `recoverDegPerS` po `coolDelay`. W pełnym celowaniu skalowany `adsScale`.
+   */
+  spreadBloom: z
+    .strictObject({
+      perShotDeg: z.number().finite().nonnegative(),
+      maxDeg: z.number().finite().nonnegative(),
+      recoverDegPerS: z.number().finite().positive(),
+      adsScale: z.number().finite().min(0).max(1).default(0.25),
+    })
+    .optional(),
+  /** System broni B: mnożnik rozrzutu z biodra w ruchu (bieg/skok mnożą dalej wg tuningu). */
+  moveSpreadScale: z.number().finite().min(1).optional(),
+  /**
+   * System broni B: tryb serii — jedno wciśnięcie spustu (przy `automatic: false`) oddaje
+   * `count` strzałów z tempem `rateHz`; `fireRateHz` to wtedy tempo między seriami.
+   */
+  burst: z
+    .strictObject({
+      count: z.number().int().min(2),
+      rateHz: z.number().finite().positive(),
+    })
+    .optional(),
   pierceCount: z.number().int().min(1).default(1),
   pierceFalloff: z.number().finite().min(0).max(1).default(0),
 };

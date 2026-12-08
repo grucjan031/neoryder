@@ -1,0 +1,74 @@
+{
+  "id": "acrX",
+  "name": "ACR-X",
+  "category": "rifle",
+  "role": "Modułowy karabin z radiatorem: stygnie najszybciej i krótko się blokuje, można strzelać bez przerwy.",
+  "source": "drop",
+  "fireMode": "projectile",
+  "damage": 17,
+  "fireRateHz": 10.5,
+  "automatic": true,
+  "heatPerShot": 2.6,
+  "projectileSpeed": 330,
+  "projectileLifetimeS": 0.75,
+  "spreadDeg": 2.1,
+  "aimSpreadScale": 0.08,
+  "recoil": {
+    "verticalDeg": 0.75,
+    "horizontalDeg": 0.3,
+    "horizontalBias": 0.1,
+    "firstShotScale": 1.3,
+    "recoverDegPerS": 13,
+    "adsScale": 0.6
+  },
+  "spreadBloom": {
+    "perShotDeg": 0.14,
+    "maxDeg": 1.4,
+    "recoverDegPerS": 6,
+    "adsScale": 0.25
+  },
+  "damageFalloff": {
+    "startM": 28,
+    "endM": 65,
+    "minScale": 0.72
+  },
+  "headshotMultiplier": 2,
+  "moveSpreadScale": 1.6,
+  "coolingScale": 1.6,
+  "overheatLockScale": 0.7,
+  "recoilScale": 1,
+  "tags": [
+    "#gun",
+    "#laser"
+  ],
+  "model": "rifle",
+  "ironSight": {
+    "rear": [
+      0,
+      0.131,
+      -0.026
+    ],
+    "front": [
+      0,
+      0.1305,
+      -0.207
+    ]
+  },
+  "grip": {
+    "offset": [
+      0.0003,
+      -0.014,
+      0.032
+    ],
+    "pose": "gripRifle",
+    "firePose": "gripRifleFire",
+    "support": {
+      "offset": [
+        0.0165,
+        0.0024,
+        0.0001
+      ],
+      "pose": "supportRifle"
+    }
+  }
+}

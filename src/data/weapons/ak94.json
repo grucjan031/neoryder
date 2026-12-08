@@ -1,0 +1,74 @@
+{
+  "id": "ak94",
+  "name": "AK-94",
+  "category": "rifle",
+  "role": "Ciężki karabin szturmowy: mocne trafienie, silny odrzut w górę i w prawo.",
+  "source": "shop",
+  "fireMode": "projectile",
+  "damage": 19,
+  "fireRateHz": 10,
+  "automatic": true,
+  "heatPerShot": 3.6,
+  "projectileSpeed": 310,
+  "projectileLifetimeS": 0.75,
+  "spreadDeg": 2.4,
+  "aimSpreadScale": 0.1,
+  "recoil": {
+    "verticalDeg": 0.95,
+    "horizontalDeg": 0.45,
+    "horizontalBias": 0.25,
+    "firstShotScale": 1.5,
+    "recoverDegPerS": 12,
+    "adsScale": 0.65
+  },
+  "spreadBloom": {
+    "perShotDeg": 0.18,
+    "maxDeg": 1.8,
+    "recoverDegPerS": 5,
+    "adsScale": 0.25
+  },
+  "damageFalloff": {
+    "startM": 30,
+    "endM": 70,
+    "minScale": 0.75
+  },
+  "headshotMultiplier": 2,
+  "moveSpreadScale": 1.8,
+  "coolingScale": 0.9,
+  "aimInScale": 1.1,
+  "recoilScale": 1,
+  "tags": [
+    "#gun",
+    "#laser"
+  ],
+  "model": "rifle",
+  "ironSight": {
+    "rear": [
+      0,
+      0.131,
+      -0.026
+    ],
+    "front": [
+      0,
+      0.1305,
+      -0.207
+    ]
+  },
+  "grip": {
+    "offset": [
+      0.0003,
+      -0.014,
+      0.032
+    ],
+    "pose": "gripRifle",
+    "firePose": "gripRifleFire",
+    "support": {
+      "offset": [
+        0.0165,
+        0.0024,
+        0.0001
+      ],
+      "pose": "supportRifle"
+    }
+  }
+}

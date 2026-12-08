@@ -489,12 +489,21 @@ describe('stan sklepu', () => {
     expect(card.blocked).toBe('unfit');
     expect(card.lines).toEqual([]);
     expect(card.fits).toEqual([
+      'ACR-X',
+      'AK-94',
+      'AR-19',
+      'AUG-A9',
       'Blaster',
+      'FAMAS-F3',
+      'M260',
       'Pistolet',
+      'QBZ-195',
       'Rewolwer',
-      'Karabin',
+      'M417N',
+      'SCAR-X',
       'Rozpraszacz',
       'Pistolet maszynowy',
+      'SVD-30',
     ]);
   });
 
@@ -588,9 +597,9 @@ describe('stan sklepu', () => {
       weapons: ['rifle', 'blaster'],
     });
     const beam = shopCard(manager, 'weapon:beam')!;
-    expect(beam.baseline).toBe('Karabin');
+    expect(beam.baseline).toBe('M417N');
     expect(beam.lines.find((entry) => entry.key === 'dps')).toMatchObject({
-      before: '120/s',
+      before: '161/s',
       after: '40/s',
     });
     expect(

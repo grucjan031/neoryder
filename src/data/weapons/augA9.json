@@ -1,0 +1,73 @@
+{
+  "id": "augA9",
+  "name": "AUG-A9",
+  "category": "rifle",
+  "role": "Bullpup: najstabilniejszy w serii, precyzyjny na średnim dystansie.",
+  "source": "shop",
+  "fireMode": "projectile",
+  "damage": 15,
+  "fireRateHz": 11,
+  "automatic": true,
+  "heatPerShot": 3.3,
+  "projectileSpeed": 350,
+  "projectileLifetimeS": 0.75,
+  "spreadDeg": 1.9,
+  "aimSpreadScale": 0.06,
+  "recoil": {
+    "verticalDeg": 0.5,
+    "horizontalDeg": 0.15,
+    "horizontalBias": 0,
+    "firstShotScale": 1.1,
+    "recoverDegPerS": 15,
+    "adsScale": 0.55
+  },
+  "spreadBloom": {
+    "perShotDeg": 0.1,
+    "maxDeg": 1.1,
+    "recoverDegPerS": 7,
+    "adsScale": 0.25
+  },
+  "damageFalloff": {
+    "startM": 30,
+    "endM": 70,
+    "minScale": 0.72
+  },
+  "headshotMultiplier": 2,
+  "moveSpreadScale": 1.5,
+  "aimInScale": 1.05,
+  "recoilScale": 1,
+  "tags": [
+    "#gun",
+    "#laser"
+  ],
+  "model": "rifle",
+  "ironSight": {
+    "rear": [
+      0,
+      0.131,
+      -0.026
+    ],
+    "front": [
+      0,
+      0.1305,
+      -0.207
+    ]
+  },
+  "grip": {
+    "offset": [
+      0.0003,
+      -0.014,
+      0.032
+    ],
+    "pose": "gripRifle",
+    "firePose": "gripRifleFire",
+    "support": {
+      "offset": [
+        0.0165,
+        0.0024,
+        0.0001
+      ],
+      "pose": "supportRifle"
+    }
+  }
+}

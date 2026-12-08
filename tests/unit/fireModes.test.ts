@@ -67,18 +67,27 @@ function setupWeapon(
 describe('fire mode data', () => {
   it('loads all firearm JSON definitions and excludes the blade', () => {
     expect([...weaponDefinitions.keys()].sort()).toEqual([
+      'acrX',
+      'ak94',
+      'ar19',
       'arcCaster',
+      'augA9',
       'beam',
       'blaster',
       'clusterLauncher',
       'crossbow',
       'emp',
+      'famasF3',
+      'm260',
       'pistol',
+      'qbz195',
       'revolver',
       'rifle',
+      'scarX',
       'scatter',
       'smg',
       'sniper',
+      'svd30',
     ]);
     for (const def of weaponDefinitions.values()) {
       expect(loadWeapon(def)).toEqual(def);

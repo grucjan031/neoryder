@@ -1,0 +1,73 @@
+{
+  "id": "qbz195",
+  "name": "QBZ-195",
+  "category": "rifle",
+  "role": "Bullpup szybkostrzelny: najwyższe tempo, najmniejsze obrażenia — do walki z bliska.",
+  "source": "drop",
+  "fireMode": "projectile",
+  "damage": 11,
+  "fireRateHz": 15,
+  "automatic": true,
+  "heatPerShot": 2.9,
+  "projectileSpeed": 300,
+  "projectileLifetimeS": 0.6,
+  "spreadDeg": 2,
+  "aimSpreadScale": 0.1,
+  "recoil": {
+    "verticalDeg": 0.6,
+    "horizontalDeg": 0.4,
+    "horizontalBias": -0.2,
+    "firstShotScale": 1.2,
+    "recoverDegPerS": 14,
+    "adsScale": 0.65
+  },
+  "spreadBloom": {
+    "perShotDeg": 0.1,
+    "maxDeg": 1.6,
+    "recoverDegPerS": 6,
+    "adsScale": 0.25
+  },
+  "damageFalloff": {
+    "startM": 15,
+    "endM": 40,
+    "minScale": 0.6
+  },
+  "headshotMultiplier": 2,
+  "moveSpreadScale": 1.5,
+  "aimInScale": 0.95,
+  "recoilScale": 1,
+  "tags": [
+    "#gun",
+    "#laser"
+  ],
+  "model": "rifle",
+  "ironSight": {
+    "rear": [
+      0,
+      0.131,
+      -0.026
+    ],
+    "front": [
+      0,
+      0.1305,
+      -0.207
+    ]
+  },
+  "grip": {
+    "offset": [
+      0.0003,
+      -0.014,
+      0.032
+    ],
+    "pose": "gripRifle",
+    "firePose": "gripRifleFire",
+    "support": {
+      "offset": [
+        0.0165,
+        0.0024,
+        0.0001
+      ],
+      "pose": "supportRifle"
+    }
+  }
+}
