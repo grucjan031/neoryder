@@ -1704,9 +1704,9 @@
     "semantic_hash": ""
   },
   "src/main.ts": {
-    "mtime": 1796513170.5738876,
-    "seen": 1796513305.5969367,
-    "ast_hash": "c49aa54a6a8f34fb0cd9a0c388d7a2f2",
+    "mtime": 1796763978.8899255,
+    "seen": 1796764366.409824,
+    "ast_hash": "d2be71dafb55bd6566ad514514803e81",
     "semantic_hash": ""
   },
   "src/physics/grabPhysics.ts": {
@@ -4464,9 +4464,9 @@
     "semantic_hash": ""
   },
   "vite.config.ts": {
-    "mtime": 1796294039.4192424,
-    "seen": 1796294140.2008533,
-    "ast_hash": "db4279d76145e04b1ecf54c3d8d93a95",
+    "mtime": 1796763978.9003015,
+    "seen": 1796764366.4114392,
+    "ast_hash": "4ac3093fa00304d84224a32dd8fc2d66",
     "semantic_hash": ""
   },
   "vitest.config.ts": {
@@ -38391,6 +38391,24 @@
     "mtime": 1796762283.3598692,
     "seen": 1796763200.1482885,
     "ast_hash": "224e30c0f711b3834df55ca6c7a1717c",
+    "semantic_hash": ""
+  },
+  "src/ui/bugShot.ts": {
+    "mtime": 1796763978.7564123,
+    "seen": 1796764366.41007,
+    "ast_hash": "df938e6dc08dc6a5d0483356ea9e975b",
+    "semantic_hash": ""
+  },
+  "tools/bugshot/vitePlugin.ts": {
+    "mtime": 1796763978.7844126,
+    "seen": 1796764366.4113123,
+    "ast_hash": "16e0784b4d83d4150809c97b2bd30263",
+    "semantic_hash": ""
+  },
+  "docs/maps/bugshots.md": {
+    "mtime": 1796764046.6506958,
+    "seen": 1796764366.4115505,
+    "ast_hash": "b7a575fa365ba221c4842c1e0d5e55ce",
     "semantic_hash": ""
   },
   "package-lock.json": {
