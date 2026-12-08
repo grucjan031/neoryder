@@ -2,11 +2,12 @@ import { z } from 'zod';
 import categoryData from '../../data/weaponCategories.json';
 
 /**
- * Sloty broni gracza (klawisze 1/2/3): 1 — walka wręcz (ostrze), 2 — broń główna,
- * 3 — broń podręczna. Perk `dualPrimary` z drzewka pozwala zająć slot 3 drugą bronią główną.
- * Klasa slotu wynika z kategorii broni (`src/data/weaponCategories.json`).
+ * Sloty broni gracza (klawisze 1/2/3/4): 1 — walka wręcz (ostrze), 2 — broń główna,
+ * 3 — broń podręczna, 4 — gadżet (jeden ładunek z odnowieniem). Perk `dualPrimary` z drzewka
+ * pozwala zająć slot 3 drugą bronią główną. Klasa slotu wynika z kategorii broni
+ * (`src/data/weaponCategories.json`).
  */
-export const WEAPON_SLOT_CLASSES = ['primary', 'sidearm'] as const;
+export const WEAPON_SLOT_CLASSES = ['primary', 'sidearm', 'gadget'] as const;
 export type WeaponSlotClass = (typeof WEAPON_SLOT_CLASSES)[number];
 
 /** Slot ekwipunku broni palnej: `primary` = klawisz 2, `secondary` = klawisz 3. */
@@ -54,29 +55,41 @@ export function slotClassOf(
 }
 
 export type WeaponLoadoutIssue =
-  'empty' | 'tooMany' | 'duplicate' | 'twoSidearms' | 'twoPrimaries';
+  | 'empty'
+  | 'tooMany'
+  | 'duplicate'
+  | 'twoSidearms'
+  | 'twoPrimaries'
+  | 'twoGadgets';
+
+const isGadget = (id: string, categoryOf: CategoryOf): boolean =>
+  slotClassOf(id, categoryOf) === 'gadget';
 
 /**
- * Reguły zestawu broni: 1–2 bronie, najwyżej jedna podręczna, druga broń główna
- * tylko z perkiem `dualPrimary`. `null` = zestaw poprawny.
+ * Reguły zestawu broni: 1–2 bronie palne, najwyżej jedna podręczna, druga broń główna
+ * tylko z perkiem `dualPrimary`, do tego najwyżej jeden gadżet (slot 4; sam nie wystarcza).
+ * `null` = zestaw poprawny.
  */
 export function weaponLoadoutIssue(
   weapons: readonly string[],
   categoryOf: CategoryOf,
   dualPrimary: boolean,
 ): WeaponLoadoutIssue | null {
-  if (weapons.length === 0) return 'empty';
-  if (weapons.length > 2) return 'tooMany';
+  const gadgets = weapons.filter((id) => isGadget(id, categoryOf)).length;
+  const guns = weapons.length - gadgets;
+  if (guns === 0) return 'empty';
+  if (guns > 2) return 'tooMany';
   if (new Set(weapons).size !== weapons.length) return 'duplicate';
+  if (gadgets > 1) return 'twoGadgets';
   const sidearms = weapons.filter(
     (id) => slotClassOf(id, categoryOf) === 'sidearm',
   ).length;
   if (sidearms > 1) return 'twoSidearms';
-  if (weapons.length - sidearms > 1 && !dualPrimary) return 'twoPrimaries';
+  if (guns - sidearms > 1 && !dualPrimary) return 'twoPrimaries';
   return null;
 }
 
-/** Kolejność zapisu: bronie główne przed podręczną (stabilnie). */
+/** Kolejność zapisu: bronie główne, podręczna, na końcu gadżet (stabilnie). */
 export function normalizeWeaponOrder(
   weapons: readonly string[],
   categoryOf: CategoryOf,
@@ -87,13 +100,14 @@ export function normalizeWeaponOrder(
   const sidearms = weapons.filter(
     (id) => slotClassOf(id, categoryOf) === 'sidearm',
   );
-  return [...primaries, ...sidearms];
+  const gadgets = weapons.filter((id) => isGadget(id, categoryOf));
+  return [...primaries, ...sidearms, ...gadgets];
 }
 
 /**
  * Naprawa zestawu ze starszego zapisu albo po utracie perka: zostaje pierwsza broń główna
- * (druga tylko z perkiem, gdy nie ma podręcznej) i pierwsza podręczna. Pusty wynik oznacza,
- * że wywołujący musi podać broń zapasową.
+ * (druga tylko z perkiem, gdy nie ma podręcznej), pierwsza podręczna i pierwszy gadżet
+ * (tylko razem z bronią palną). Pusty wynik oznacza, że wywołujący musi podać broń zapasową.
  */
 export function repairWeaponLoadout(
   weapons: readonly string[],
@@ -110,7 +124,17 @@ export function repairWeaponLoadout(
   const kept = primaries.slice(0, 1);
   if (sidearm !== undefined) kept.push(sidearm);
   else if (dualPrimary && primaries[1] !== undefined) kept.push(primaries[1]);
+  const gadget = unique.find((id) => isGadget(id, categoryOf));
+  if (gadget !== undefined && kept.length > 0) kept.push(gadget);
   return kept;
+}
+
+/** Gadżet (slot 4) z zestawu broni albo `null`. */
+export function gadgetOf(
+  weapons: readonly string[],
+  categoryOf: CategoryOf,
+): string | null {
+  return weapons.find((id) => isGadget(id, categoryOf)) ?? null;
 }
 
 export interface GunSlots {
@@ -125,7 +149,9 @@ export function gunSlotsOf(
   weapons: readonly string[],
   categoryOf: CategoryOf,
 ): GunSlots {
-  const ordered = normalizeWeaponOrder(weapons, categoryOf);
+  const ordered = normalizeWeaponOrder(weapons, categoryOf).filter(
+    (id) => !isGadget(id, categoryOf),
+  );
   const first = ordered[0];
   if (first === undefined) return { primary: null, secondary: null };
   if (slotClassOf(first, categoryOf) === 'sidearm')
@@ -145,6 +171,7 @@ export function slotsAccepting(
   slotClass: WeaponSlotClass,
   dualPrimary: boolean,
 ): GunSlot[] {
+  if (slotClass === 'gadget') return [];
   if (slotClass === 'sidearm') return ['secondary'];
   return dualPrimary ? ['primary', 'secondary'] : ['primary'];
 }
@@ -162,6 +189,7 @@ export function equipWeaponInSlot(
 ): string[] | null {
   const slotClass = slotClassOf(weaponId, categoryOf);
   if (!slotsAccepting(slotClass, dualPrimary).includes(slot)) return null;
+  const gadget = gadgetOf(weapons, categoryOf);
   const current = gunSlotsOf(weapons, categoryOf);
   const next: GunSlots = {
     primary: current.primary === weaponId ? null : current.primary,
@@ -175,27 +203,46 @@ export function equipWeaponInSlot(
       next.secondary = null;
     }
   }
-  const list = weaponsFromSlots(next);
+  const list = [
+    ...weaponsFromSlots(next),
+    ...(gadget !== null ? [gadget] : []),
+  ];
   return weaponLoadoutIssue(list, categoryOf, dualPrimary) === null
     ? normalizeWeaponOrder(list, categoryOf)
     : null;
 }
 
-/** Zestaw po zdjęciu broni; `null`, gdy to ostatnia broń palna. */
+/**
+ * Zestaw po włożeniu gadżetu do slotu 4 (wypiera dotychczasowy); `null`, gdy to nie gadżet
+ * albo zestaw nie ma broni palnej.
+ */
+export function equipGadget(
+  weapons: readonly string[],
+  gadgetId: string,
+  categoryOf: CategoryOf,
+): string[] | null {
+  if (!isGadget(gadgetId, categoryOf)) return null;
+  const guns = weapons.filter((id) => !isGadget(id, categoryOf));
+  return guns.length > 0 ? [...guns, gadgetId] : null;
+}
+
+/** Zestaw po zdjęciu broni; `null`, gdy to ostatnia broń palna (gadżet nie liczy się jako broń palna). */
 export function unequipWeapon(
   weapons: readonly string[],
   weaponId: string,
+  categoryOf: CategoryOf = () => undefined,
 ): string[] | null {
   if (!weapons.includes(weaponId)) return [...weapons];
   const list = weapons.filter((id) => id !== weaponId);
-  return list.length > 0 ? list : null;
+  return list.some((id) => !isGadget(id, categoryOf)) ? list : null;
 }
 
-export type WeaponKeyAction = 'weapon1' | 'weapon2' | 'weapon3';
+export type WeaponKeyAction = 'weapon1' | 'weapon2' | 'weapon3' | 'weapon4';
 export const WEAPON_KEY_ACTIONS: readonly WeaponKeyAction[] = [
   'weapon1',
   'weapon2',
   'weapon3',
+  'weapon4',
 ];
 
 /**
@@ -209,7 +256,12 @@ export function weaponKeyTarget(
 ): 'blade' | number | null {
   if (action === 'weapon1') return 'blade';
   const slots = gunSlotsOf(weapons, categoryOf);
-  const id = action === 'weapon2' ? slots.primary : slots.secondary;
+  const id =
+    action === 'weapon4'
+      ? gadgetOf(weapons, categoryOf)
+      : action === 'weapon2'
+        ? slots.primary
+        : slots.secondary;
   if (id === null) return null;
   const index = weapons.indexOf(id);
   return index >= 0 ? index : null;

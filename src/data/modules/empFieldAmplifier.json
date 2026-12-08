@@ -1,0 +1,19 @@
+{
+  "id": "empFieldAmplifier",
+  "name": "Wzmacniacz pola",
+  "description": "Promień impulsu EMP +4 m.",
+  "slot": "cell",
+  "visual": {
+    "shape": "pulse",
+    "color": "white"
+  },
+  "tags": ["#empFieldAmplifier"],
+  "weaponKinds": ["emp"],
+  "patches": [
+    {
+      "op": "add",
+      "path": "radiusM",
+      "value": 4
+    }
+  ]
+}

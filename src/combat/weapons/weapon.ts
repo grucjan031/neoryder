@@ -2,6 +2,9 @@ import type { GameContext } from '../../core/context';
 import type { EntityId, Team } from '../../core/events';
 import { normalize, sub } from '../../core/math';
 import { fireArc } from './fireModes/arc';
+import { fireEmp, fireStun } from './fireModes/gadget';
+import type { StunMemory } from './fireModes/gadget';
+import type { StatusSystem } from '../status/statusSystem';
 import type { Vec3 } from '../../core/math';
 import { ResourcePool } from '../../core/resource';
 import type { Rng } from '../../core/rng';
@@ -48,6 +51,12 @@ export interface WeaponDeps {
     headshot?: boolean;
   };
   damage?: DamageSystem;
+  /** Gadżety (slot 4): nakładanie statusów i klasyfikacja celów (rodzaj, tagi). */
+  gadget?: {
+    statuses: Pick<StatusSystem, 'apply'>;
+    kindOf(id: EntityId): string | undefined;
+    tagsOf(id: EntityId): ReadonlySet<string> | undefined;
+  };
 }
 
 export class Weapon {
@@ -70,6 +79,11 @@ export class Weapon {
   /** Zapamiętany klik broni półautomatycznej wciśnięty tuż przed końcem odnowienia. */
   private bufferedShot = false;
   private beamTickS = 0;
+  private lastCharge = 0;
+  private readonly stunMemory: StunMemory = {
+    timeS: 0,
+    bossStunnedAtS: new Map(),
+  };
   readonly beam: { active: boolean; from: Vec3; to: Vec3 } | null;
 
   constructor(
@@ -85,6 +99,17 @@ export class Weapon {
       (!deps.castBeam || !deps.damage)
     )
       throw new Error('Broń natychmiastowa wymaga castBeam i damage');
+    if (
+      (definition.fireMode === 'stun' || definition.fireMode === 'emp') &&
+      (!deps.damage ||
+        !deps.gadget ||
+        !deps.projectiles.nearbyTargets ||
+        !deps.projectiles.wallBetween ||
+        (definition.fireMode === 'stun' && !deps.castBeam))
+    )
+      throw new Error(
+        'Gadżet wymaga damage, gadget, nearbyTargets i wallBetween',
+      );
     this.beam =
       definition.fireMode === 'beam'
         ? {
@@ -194,7 +219,34 @@ export class Weapon {
     this.triggerHeld = false;
     this.bufferedShot = false;
     this.beamTickS = 0;
+    this.stunMemory.timeS = 0;
+    this.stunMemory.bossStunnedAtS.clear();
     if (this.beam) this.beam.active = false;
+    if (this.definition.chargeCooldownS !== undefined) this.publishCharge(true);
+  }
+
+  /** Pozostałe odnowienie ładunku gadżetu (s); 0 = gotowy. */
+  get chargeRemainingS(): number {
+    return this.definition.chargeCooldownS === undefined ? 0 : this.cooldownS;
+  }
+
+  private publishCharge(force = false): void {
+    const total = this.definition.chargeCooldownS;
+    if (total === undefined) return;
+    const remaining = this.cooldownS;
+    if (
+      !force &&
+      Math.abs(remaining - this.lastCharge) < 0.1 &&
+      !(remaining === 0 && this.lastCharge !== 0)
+    )
+      return;
+    this.lastCharge = remaining;
+    this.ctx.bus.emit('gadget_charge', {
+      owner: this.owner,
+      weapon: this.definition.id,
+      remainingS: remaining,
+      totalS: total,
+    });
   }
 
   overheat(): void {
@@ -264,6 +316,8 @@ export class Weapon {
     this.cooldownS = Math.max(0, this.cooldownS - dt);
     if (this.cooldownS < Number.EPSILON * 16) this.cooldownS = 0;
     this.coolingEventS += dt;
+    this.stunMemory.timeS += dt;
+    if (this.definition.chargeCooldownS !== undefined) this.publishCharge();
     if (
       publish &&
       (wasOverheated !== this.overheated ||
@@ -288,6 +342,14 @@ export class Weapon {
     if (this.definition.fireMode === 'beam') {
       this.publishSpread(0);
       this.stepBeam(dt, input, this.definition);
+      return;
+    }
+    if (
+      this.definition.fireMode === 'stun' ||
+      this.definition.fireMode === 'emp'
+    ) {
+      this.publishSpread(0);
+      this.stepGadget(input, this.definition);
       return;
     }
     const aim = Math.min(1, Math.max(0, input.aim ?? 0));
@@ -396,6 +458,50 @@ export class Weapon {
       owner: this.owner,
     });
     this.emitHeat();
+  }
+
+  /** Gadżet: jeden ładunek, strzał na kliknięcie, odnowienie `chargeCooldownS` zamiast ciepła. */
+  private stepGadget(
+    input: WeaponInput,
+    def: Extract<WeaponDefinition, { fireMode: 'stun' | 'emp' }>,
+  ): void {
+    const pressed = input.triggerHeld && !this.triggerHeld;
+    this.triggerHeld = input.triggerHeld;
+    if (
+      pressed &&
+      this.cooldownS > 0 &&
+      this.cooldownS <= this.ctx.tuning.weapons.triggerBufferS
+    )
+      this.bufferedShot = true;
+    if (!pressed && !this.bufferedShot) return;
+    if (this.cooldownS > 0) return;
+    this.bufferedShot = false;
+    if (def.fireMode === 'stun') {
+      const result = fireStun(
+        def,
+        input,
+        this.owner,
+        this.deps,
+        this.stunMemory,
+      );
+      this.ctx.bus.emit('gadget_stun_bolt', {
+        owner: this.owner,
+        segments: result.segments,
+      });
+    } else {
+      fireEmp(def, input, this.owner, this.deps);
+      this.ctx.bus.emit('gadget_emp_wave', {
+        owner: this.owner,
+        origin: { ...input.origin },
+        dir: { ...input.dir },
+        radiusM: def.radiusM,
+        coneDeg: def.coneDeg,
+      });
+    }
+    this.cooldownS = def.chargeCooldownS;
+    this.shotCount++;
+    this.ctx.bus.emit('weapon_fired', { weapon: def.id, owner: this.owner });
+    this.publishCharge(true);
   }
 
   private stepBeam(

@@ -1,0 +1,19 @@
+{
+  "id": "stunnerChainCoil",
+  "name": "Cewka łańcuchowa",
+  "description": "Łuk przeskakuje na do 5 pobliskich wrogów, nie przez ściany; kolejni dostają krótszy paraliż.",
+  "slot": "muzzle",
+  "visual": {
+    "shape": "compensator",
+    "color": "white"
+  },
+  "tags": ["#stunnerChainCoil"],
+  "weaponKinds": ["stun"],
+  "patches": [
+    {
+      "op": "add",
+      "path": "chain.count",
+      "value": 5
+    }
+  ]
+}

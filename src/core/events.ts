@@ -196,6 +196,26 @@ export interface GameEvents {
   blade_thrown: { owner: EntityId };
   blade_returned: { owner: EntityId };
   weapon_arc: { points: Vec3[] };
+  /** Paralizator: odcinki łuku (od wylotu do celu i łańcuch do kolejnych celów). */
+  gadget_stun_bolt: {
+    owner: EntityId;
+    segments: { from: Vec3; to: Vec3 }[];
+  };
+  /** Pistolet EMP: fala od wylotu, kierunek, promień i kąt stożka (stopnie, pełny kąt). */
+  gadget_emp_wave: {
+    owner: EntityId;
+    origin: Vec3;
+    dir: Vec3;
+    radiusM: number;
+    coneDeg: number;
+  };
+  /** Odnowienie ładunku gadżetu (HUD): pozostały i pełny czas; `remainingS` 0 = gotowy. */
+  gadget_charge: {
+    owner: EntityId;
+    weapon: string;
+    remainingS: number;
+    totalS: number;
+  };
   explosion: {
     point: Vec3;
     radiusM: number;

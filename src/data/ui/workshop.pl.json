@@ -219,7 +219,12 @@
     "shots": "Strzały do przegrzania",
     "projectileSpeed": "Prędkość pocisku",
     "pierce": "Przebijane cele",
-    "ricochets": "Rykoszety"
+    "ricochets": "Rykoszety",
+    "cooldownS": "Odnowienie ładunku",
+    "stunS": "Czas paraliżu",
+    "pulseRadiusM": "Promień impulsu",
+    "coneDeg": "Kąt stożka",
+    "jamS": "Zagłuszenie wieżyczek"
   },
   "units": {
     "perS": "/s",
@@ -243,7 +248,9 @@
     "crossbow": "Bełt przebija do czterech celów i na krótko je ogłusza.",
     "emp": "Granat po łuku: wybuch obszarowy i przeciążenie elektroniki.",
     "sniper": "Jeden bardzo mocny strzał, który przebija kilka celów.",
-    "beam": "Ciągła wiązka o krótkim zasięgu. Zadaje obrażenia bez przerwy."
+    "beam": "Ciągła wiązka o krótkim zasięgu. Zadaje obrażenia bez przerwy.",
+    "stunner": "Jeden strzał co 10 s: błyskawica paraliżuje trafionego wroga na 3 s.",
+    "empPistol": "Impuls EMP w stożku: zestrzeliwuje drony, zagłusza wieżyczki, piechocie nie szkodzi."
   },
   "arsenal": {
     "drop": "Tylko z nagrody po runie",
@@ -260,18 +267,21 @@
       "melee": "Walka wręcz",
       "primary": "Broń główna",
       "secondary": "Broń podręczna",
-      "secondaryDual": "Podręczna / druga główna"
+      "secondaryDual": "Podręczna / druga główna",
+      "gadget": "Gadżet"
     },
     "sections": {
       "melee": "Walka wręcz",
       "primary": "Broń główna",
-      "sidearm": "Broń podręczna"
+      "sidearm": "Broń podręczna",
+      "gadget": "Gadżet"
     },
     "sectionHints": {
       "melee": "Klawisz 1. Ostrze zawsze zajmuje ten slot.",
       "primary": "Klawisz 2. Karabiny, snajperki, strzelby i ciężka broń. Na początku slot jest pusty — kup pierwszą broń główną.",
       "sidearm": "Klawisz 3. Pistolety i rewolwery.",
-      "sidearmDual": "Klawisz 3. Pistolety i rewolwery — albo, dzięki talentowi Podwójny arsenał, druga broń główna."
+      "sidearmDual": "Klawisz 3. Pistolety i rewolwery — albo, dzięki talentowi Podwójny arsenał, druga broń główna.",
+      "gadget": "Klawisz 4. Gadżety: jeden ładunek, który odnawia się po kilku sekundach."
     },
     "categories": {
       "rifle": "Karabiny",
@@ -281,10 +291,11 @@
       "energy": "Broń energetyczna",
       "launcher": "Granatniki",
       "pistol": "Pistolety",
-      "revolver": "Rewolwery"
+      "revolver": "Rewolwery",
+      "gadget": "Gadżety"
     },
     "emptySlot": "Pusty slot",
-    "stripLabel": "Sloty ekwipunku (klawisze 1–3)",
+    "stripLabel": "Sloty ekwipunku (klawisze 1–4)",
     "equipIn": "Załóż w slot {n}",
     "inSlot": "Slot {n}",
     "replaces": "Zastąpi: {name}",

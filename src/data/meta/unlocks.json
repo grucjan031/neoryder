@@ -402,5 +402,23 @@
       "cores": 3
     },
     "minLevel": 5
-  }
+  },
+  { "id": "weapon:stunner", "cost": { "data": 220 }, "minLevel": 3 },
+  { "id": "weapon:empPistol", "cost": { "data": 260 }, "minLevel": 4 },
+  { "id": "module:stunnerCapacitor", "cost": { "data": 140 }, "minLevel": 3 },
+  { "id": "module:stunnerChainCoil", "cost": { "data": 240 }, "minLevel": 4 },
+  {
+    "id": "module:stunnerOverloadCoil",
+    "cost": { "data": 200 },
+    "minLevel": 4
+  },
+  {
+    "id": "module:stunnerLongElectrodes",
+    "cost": { "data": 160 },
+    "minLevel": 3
+  },
+  { "id": "module:empFieldAmplifier", "cost": { "data": 180 }, "minLevel": 4 },
+  { "id": "module:empFastCharge", "cost": { "data": 200 }, "minLevel": 4 },
+  { "id": "module:empJammer", "cost": { "data": 240 }, "minLevel": 5 },
+  { "id": "module:empLens", "cost": { "data": 160 }, "minLevel": 4 }
 ]

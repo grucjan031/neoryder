@@ -2,6 +2,8 @@ import { FppViewModel } from '../render/fppViewModel';
 import { Ray } from '@dimforge/rapier3d-compat';
 import { StatusSystem } from '../combat/status/statusSystem';
 import { BeamRenderer } from '../render/beamRenderer';
+import { EmpWaveRenderer } from '../render/empWaveRenderer';
+import { StunArcRenderer } from '../render/stunArcRenderer';
 import { ExplosionRenderer } from '../render/explosionRenderer';
 import {
   BoxGeometry,
@@ -71,6 +73,8 @@ const box = z.object({
 const data = z
   .object({
     slots: z.tuple([z.string(), z.string(), z.string()]),
+    /** Slot 4 sceny: gadżet (klawisz 4). */
+    gadget: z.string().default('stunner'),
     powers: z.tuple([z.string(), z.string()]),
     heatCapacity: z.number().positive(),
     coolingRate: z.number().nonnegative(),
@@ -102,6 +106,8 @@ export class WeaponsTest implements Scene {
   private damage!: DamageSystem;
   private statuses!: StatusSystem;
   private beamRenderer!: BeamRenderer;
+  private stunRenderer!: StunArcRenderer;
+  private empRenderer!: EmpWaveRenderer;
   private explosionRenderer!: ExplosionRenderer;
   private player!: PlayerController;
   private legs?: FppLegs;
@@ -127,8 +133,11 @@ export class WeaponsTest implements Scene {
   private lastHit?: { amount: number; headshot: boolean; distanceM: number };
   private shownWeapon = '';
   private readonly weapons = new Map<string, Weapon>();
-  private readonly slots = [...data.slots];
+  /** Sloty 1–3 z danych i slot 4 (gadżet). */
+  private readonly slots = [...data.slots, data.gadget];
   private slot = 0;
+  /** Debug: zatrzymuje życie łuku i fali gadżetu (zrzuty ekranu). */
+  private holdGadgetVfx = false;
   private readonly dummies: Dummy[] = [];
   private readonly off: (() => void)[] = [];
   private lights!: ReturnType<typeof createStyleLights>;
@@ -183,6 +192,11 @@ export class WeaponsTest implements Scene {
           {
             projectiles: this.projectiles,
             damage: this.damage,
+            gadget: {
+              statuses: this.statuses,
+              kindOf: (id) => this.entities.kind(id),
+              tagsOf: (id) => this.entities.tags(id),
+            },
             ownerPosition: () => this.player.getState().position,
             applyAimKick: (pitch, yaw) => this.player.applyAimKick(pitch, yaw),
             recoverAimKick: (deg) => this.player.recoverAimKick(deg),
@@ -239,8 +253,15 @@ export class WeaponsTest implements Scene {
       false,
     );
     this.beamRenderer = new BeamRenderer(ctx.bus);
+    this.stunRenderer = new StunArcRenderer(ctx.bus);
+    this.empRenderer = new EmpWaveRenderer(ctx.bus);
     this.explosionRenderer = new ExplosionRenderer(ctx.bus);
-    this.root.add(this.beamRenderer.root, this.explosionRenderer.root);
+    this.root.add(
+      this.beamRenderer.root,
+      this.stunRenderer.root,
+      this.empRenderer.root,
+      this.explosionRenderer.root,
+    );
     three.background = new Color(ctx.tuning.render.world);
     three.add(this.root);
     this.lights = createStyleLights();
@@ -464,6 +485,17 @@ export class WeaponsTest implements Scene {
         return `Broń: ${this.weapon.definition.name}`;
       },
     );
+    if (ctx.debug)
+      register(
+        'vfx hold',
+        'vfx hold <0|1> — zatrzymaj łuk i falę gadżetu',
+        ([v]) => {
+          this.holdGadgetVfx = v === '1';
+          return this.holdGadgetVfx
+            ? 'Efekty gadżetów wstrzymane.'
+            : 'Efekty gadżetów działają.';
+        },
+      );
     register(
       'heat',
       'heat — poziom ciepła bieżącej broni',
@@ -636,7 +668,7 @@ export class WeaponsTest implements Scene {
     if (!(dt > 0)) return;
     if (input.pressed.has('inspect')) this.fppView.inspect();
     for (const [index, action] of (
-      ['weapon1', 'weapon2', 'weapon3'] as const
+      ['weapon1', 'weapon2', 'weapon3', 'weapon4'] as const
     ).entries()) {
       if (input.pressed.has(action)) {
         this.slot = index;
@@ -787,6 +819,10 @@ export class WeaponsTest implements Scene {
       });
     }
     this.beamRenderer.advance(frameDt);
+    if (!this.holdGadgetVfx) {
+      this.stunRenderer.advance(frameDt);
+      this.empRenderer.advance(frameDt);
+    }
     this.beamRenderer.render(
       this.weapon.beam,
       camera ? this.fppView.beamOriginFor(camera) : this.fppView.beamOrigin,
@@ -815,7 +851,17 @@ export class WeaponsTest implements Scene {
     if (name === 'lastHit') return this.lastHit;
     if (name === 'weapon') return this.weapon.definition.id;
     if (name === 'slot') return this.slot;
-    if (name === 'slots') return [...this.slots];
+    if (name === 'slots') return this.slots.slice(0, data.slots.length);
+    if (name === 'gadget')
+      return {
+        id: this.slots[3],
+        remainingS: this.weapons.get(this.slots[3]!)?.chargeRemainingS ?? 0,
+      };
+    if (name === 'gadgetVfx')
+      return {
+        stun: this.stunRenderer.visible,
+        emp: this.empRenderer.visible,
+      };
     if (name === 'heat') return this.weapon.heat.current;
     if (name === 'overheated') return this.weapon.overheated;
     if (name === 'weaponHeat')
@@ -849,6 +895,8 @@ export class WeaponsTest implements Scene {
     this.powers.reset();
     this.energy.dispose();
     this.beamRenderer.dispose();
+    this.stunRenderer.dispose();
+    this.empRenderer.dispose();
     this.explosionRenderer.dispose();
     this.statuses.dispose();
     this.projectileRenderer.dispose();

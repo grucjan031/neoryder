@@ -1417,6 +1417,34 @@ export const tuning = {
     muzzleFlashS: 0.06,
     muzzleFlashSize: 0.14,
   },
+  /**
+   * Gadżety (slot 4): efekty kosmetyczne paralizatora PZ-10 i pistoletu ER-7 oraz HUD odnowienia.
+   * Liczby rozgrywki (zasięg, paraliż, odnowienie, promień) są w src/data/weapons/*.json.
+   * Kolory: błyskawica cyan + biel, fala EMP ciepła biel + cyan (nigdy czerwień ani magenta).
+   */
+  gadgets: {
+    stunArc: {
+      lifeS: 0.28,
+      segments: 14,
+      jitterM: 0.22,
+      coreWidthM: 0.05,
+      glowWidthM: 0.16,
+      impactSizeM: 0.9,
+      coreColor: '#f2feff',
+      glowColor: '#00e5ff',
+      maxSegments: 8,
+    },
+    empWave: {
+      lifeS: 0.55,
+      startRadiusScale: 0.12,
+      domeColor: '#fff1d6',
+      domeOpacity: 0.28,
+      ringColor: '#00e5ff',
+      ringOpacity: 0.9,
+      ringThicknessM: 0.14,
+      sphereSegments: 40,
+    },
+  },
   weaponModuleVisuals: {
     mount: {
       seatDepthM: 0.001,

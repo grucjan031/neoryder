@@ -85,6 +85,11 @@ const weaponFields = {
   headshotMultiplier: z.number().finite().min(1).max(5).optional(),
   /** System broni B: krótki opis charakteru broni w warsztacie (PL, jedno zdanie). */
   role: z.string().min(1).optional(),
+  /**
+   * Gadżet (slot 4): broń ma jeden ładunek, który odnawia się po tylu sekundach od strzału
+   * (zamiast ciepła i tempa strzałów). HUD pokazuje pierścień odnowienia.
+   */
+  chargeCooldownS: z.number().finite().positive().optional(),
   /** System broni B: skąd broń pochodzi — sklep warsztatu albo wyłącznie nagroda po runie. */
   source: z.enum(['shop', 'drop']).optional(),
   overheatNova: z
@@ -186,7 +191,58 @@ const projectileFields = {
   pierceFalloff: z.number().finite().min(0).max(1).default(0),
 };
 
+const gadgetFields = {
+  ...weaponFields,
+  automatic: z.literal(false),
+  damage: z.number().finite().nonnegative(),
+  chargeCooldownS: z.number().finite().positive(),
+};
+
 export const weaponSchema = z.discriminatedUnion('fireMode', [
+  /**
+   * Paralizator (slot 4): błyskawica do `rangeM`, trafiony wróg dostaje `stunned`. Bossowie —
+   * krócej (`bossDurationS`) i najwyżej raz na `bossCooldownS`. `chain`: łańcuch do `count`
+   * pobliskich wrogów w promieniu `radiusM` od celu głównego; każdy kolejny paraliżowany krócej
+   * o `durationFalloff`; łuk nie przechodzi przez ściany.
+   */
+  z.strictObject({
+    ...gadgetFields,
+    fireMode: z.literal('stun'),
+    rangeM: z.number().finite().positive(),
+    stun: z.strictObject({
+      durationS: z.number().finite().positive(),
+      bossDurationS: z.number().finite().positive(),
+      bossCooldownS: z.number().finite().nonnegative(),
+    }),
+    chain: z.strictObject({
+      count: z.number().int().nonnegative(),
+      radiusM: z.number().finite().positive(),
+      durationFalloff: z.number().finite().min(0).max(1),
+    }),
+  }),
+  /**
+   * Impuls EMP (slot 4): stożek o pełnym kącie `coneDeg` i promieniu `radiusM` od wylotu, bez
+   * przechodzenia przez ściany. `tagDamage` — obrażenia wobec celów z danym tagiem (najwyższe
+   * z pasujących), pozostałe dostają `damage` (0 = brak obrażeń). `jam`: wrogowie z rodzajów
+   * `kinds` w stożku dostają `jammed` na `durationS`; `slowS` > 0 — drony poza strefą obrażeń,
+   * ale w promieniu `radiusM × slowRadiusScale`, dostają `slowed`.
+   */
+  z.strictObject({
+    ...gadgetFields,
+    fireMode: z.literal('emp'),
+    radiusM: z.number().finite().positive(),
+    coneDeg: z.number().finite().positive().max(360),
+    tagDamage: z.record(
+      z.string().startsWith('#'),
+      z.number().finite().positive(),
+    ),
+    jam: z.strictObject({
+      durationS: z.number().finite().positive(),
+      kinds: z.array(z.string().min(1)),
+      slowS: z.number().finite().nonnegative(),
+      slowRadiusScale: z.number().finite().min(1),
+    }),
+  }),
   z.strictObject({
     ...weaponFields,
     fireMode: z.literal('arc'),

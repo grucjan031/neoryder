@@ -177,6 +177,8 @@ import { PlayerController } from '../player/playerController';
 import { staminaStatsSchema } from '../player/stamina';
 import type { PlayerState, PlayerWind } from '../player/playerController';
 import { BeamRenderer } from '../render/beamRenderer';
+import { EmpWaveRenderer } from '../render/empWaveRenderer';
+import { StunArcRenderer } from '../render/stunArcRenderer';
 import { BossArenaFx } from '../render/bossArenaFx';
 import { BarrierRenderer } from '../render/barrierRenderer';
 import { LightningRenderer } from '../render/lightningRenderer';
@@ -308,6 +310,8 @@ export class RoomScene implements Scene {
   private weapons: Weapon[] = [];
   private weaponSlot = 0;
   private beamView!: BeamRenderer;
+  private stunView!: StunArcRenderer;
+  private empView!: EmpWaveRenderer;
   private barrierView!: BarrierRenderer;
   private lightningView!: LightningRenderer;
   private explosionView!: ExplosionRenderer;
@@ -627,13 +631,20 @@ export class RoomScene implements Scene {
     );
     this.root.add(this.projectileView.root);
     this.beamView = new BeamRenderer(ctx.bus);
+    this.stunView = new StunArcRenderer(ctx.bus);
+    this.empView = new EmpWaveRenderer(ctx.bus);
     this.explosionView = new ExplosionRenderer(ctx.bus, {
       floorY: this.layout.playerSpawn.y,
       playerPosition: () => this.player.getState().position,
       burstSparks: (point, count, color) =>
         this.hitSparks.burst(point, null, color, count),
     });
-    this.root.add(this.beamView.root, this.explosionView.root);
+    this.root.add(
+      this.beamView.root,
+      this.stunView.root,
+      this.empView.root,
+      this.explosionView.root,
+    );
     this.barrierView = new BarrierRenderer(ctx.tuning);
     this.root.add(this.barrierView.root);
     this.lightningView = new LightningRenderer(ctx.tuning, ctx.bus, playerId);
@@ -1872,6 +1883,11 @@ export class RoomScene implements Scene {
         applyAimKick: (pitch, yaw) => this.player.applyAimKick(pitch, yaw),
         recoverAimKick: (deg) => this.player.recoverAimKick(deg),
         castBeam: (origin, dir, rangeM) => this.castBeam(origin, dir, rangeM),
+        gadget: {
+          statuses: this.statuses,
+          kindOf: (id) => this.entities.kind(id),
+          tagsOf: (id) => this.entities.tags(id),
+        },
       },
       definition,
     );
@@ -2497,6 +2513,8 @@ export class RoomScene implements Scene {
     if (!camera) {
       this.dressing?.render(frameDt, undefined);
       this.beamView.advance(frameDt);
+      this.stunView.advance(frameDt);
+      this.empView.advance(frameDt);
       this.beamView.render(this.weapon.beam);
       this.lightningView.render(powers);
       this.puzzleBeam?.render(grab?.beam ?? null, alpha);
@@ -2562,6 +2580,8 @@ export class RoomScene implements Scene {
       aim: this.heldItem.aim,
     });
     this.beamView.advance(frameDt);
+    this.stunView.advance(frameDt);
+    this.empView.advance(frameDt);
     this.beamView.render(
       this.weapon.beam,
       this.fppView.beamOriginFor(camera),
@@ -3807,6 +3827,8 @@ export class RoomScene implements Scene {
     this.puzzleBeam?.dispose();
     this.puzzleHud?.dispose();
     this.beamView?.dispose();
+    this.stunView?.dispose();
+    this.empView?.dispose();
     this.lightningView?.dispose();
     this.explosionView?.dispose();
     this.bossFx?.dispose();

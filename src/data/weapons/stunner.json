@@ -1,0 +1,32 @@
+{
+  "id": "stunner",
+  "name": "Paralizator PZ-10",
+  "category": "gadget",
+  "fireMode": "stun",
+  "automatic": false,
+  "damage": 5,
+  "rangeM": 18,
+  "chargeCooldownS": 10,
+  "stun": { "durationS": 3, "bossDurationS": 0.8, "bossCooldownS": 12 },
+  "chain": { "count": 0, "radiusM": 6, "durationFalloff": 0.15 },
+  "recoilScale": 0.4,
+  "tags": ["#gun", "#elektrycznosc"],
+  "role": "Jeden strzał na 10 s: błyskawica paraliżuje wroga na 3 s.",
+  "model": "stunner",
+  "previewPitch": 0,
+  "ironSight": {
+    "rear": [0, 0.091, 0.039],
+    "front": [0, 0.091, -0.115],
+    "eyeReliefM": 0.39
+  },
+  "grip": {
+    "offset": [-0.0038, -0.006, 0.004],
+    "pose": "gripPistol",
+    "firePose": "gripPistolFire",
+    "support": {
+      "offset": [-0.03, 0.065, 0],
+      "rotation": [0.9, 0.2, -1.1],
+      "pose": "supportPistol"
+    }
+  }
+}

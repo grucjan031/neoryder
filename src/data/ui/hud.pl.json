@@ -35,6 +35,8 @@
   "enemiesLeft": "Wrogowie",
   "bladeInFlight": "Ostrze w locie",
   "weapon": "Broń",
+  "gadget": "Gadżet",
+  "gadgetReady": "GOTOWY",
   "powers": "Moce Rezonansu",
   "ready": "Gotowa",
   "empty": "—",

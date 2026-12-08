@@ -33,7 +33,10 @@ export function sampleClusterCharge(
 }
 
 export function fireProjectile(
-  definition: Exclude<WeaponDefinition, { fireMode: 'beam' | 'arc' }>,
+  definition: Exclude<
+    WeaponDefinition,
+    { fireMode: 'beam' | 'arc' | 'stun' | 'emp' }
+  >,
   projectiles: Pick<ProjectileSystem, 'spawn'>,
   rng: Rng,
   aim: Pick<ProjectileSpec, 'owner' | 'team' | 'origin' | 'dir'>,

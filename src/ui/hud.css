@@ -353,6 +353,68 @@
   background: var(--hud-health);
   box-shadow: 0 0 7px #00e5ff65;
 }
+/* Gadżet (slot 4): pierścień odnowienia przy ikonie, czas i klawisz. */
+.hud__gadget {
+  --cd: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34px;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 0;
+  text-align: right;
+  opacity: 0.85;
+  transition: opacity 0.18s;
+}
+.hud__gadget--active,
+.hud__gadget[data-ready='true'] {
+  opacity: 1;
+}
+.hud__gadget-ring {
+  grid-area: 1 / 2 / 3 / 3;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: conic-gradient(
+    #0b2330 calc(var(--cd, 0) * 360deg),
+    var(--hud-health) 0
+  );
+  mask: radial-gradient(circle, transparent 11px, #000 12px);
+  box-shadow: 0 0 8px #00e5ff40;
+}
+.hud__gadget--active .hud__gadget-ring {
+  box-shadow: 0 0 10px #00e5ffa0;
+}
+.hud__gadget-key {
+  grid-area: 1 / 2 / 3 / 3;
+  justify-self: center;
+  color: #f2feff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  text-shadow: 0 1px 3px #000;
+}
+.hud__gadget-name {
+  grid-column: 1;
+  grid-row: 1;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hud__gadget-time {
+  grid-column: 1;
+  grid-row: 2;
+  color: var(--hud-warm);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+.hud__gadget[data-ready='true'] .hud__gadget-time {
+  color: var(--hud-health);
+}
 .hud__meter--heat {
   grid-template-columns: 1fr 70px;
 }

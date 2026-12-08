@@ -158,6 +158,8 @@ it('registers, loads scene data, switches on weapon1..3 pressed and retains heat
     clusterLauncher: 0,
     crossbow: 0,
     emp: 0,
+    stunner: 0,
+    empPistol: 0,
     revolver: 0,
     smg: 0,
     pistol: 9,

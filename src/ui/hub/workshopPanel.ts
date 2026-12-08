@@ -505,7 +505,11 @@ export const createWorkshopPanel: HubPanelFactory = (
         }
         // Pusty slot: pierwsza broń z pasującej sekcji arsenału.
         const section: ArsenalSection =
-          slot.slot === 'primary' ? 'primary' : 'sidearm';
+          slot.slot === 'primary'
+            ? 'primary'
+            : slot.slot === 'gadget'
+              ? 'gadget'
+              : 'sidearm';
         const first = shopRows(ctx.manager, 'weapon').find(
           (row) => row.section === section,
         );
@@ -529,6 +533,7 @@ export const createWorkshopPanel: HubPanelFactory = (
       melee: 1,
       primary: 2,
       sidearm: 3,
+      gadget: 4,
     };
     for (const section of ARSENAL_SECTIONS) {
       const sectionRows = rows.filter((row) => row.section === section);

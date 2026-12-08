@@ -225,6 +225,7 @@ describe('workshopState', () => {
       [1, 'Ostrze plazmowe'],
       [2, null],
       [3, 'Blaster'],
+      [4, null],
     ]);
     // Podręczna zastępuje podręczną; ostatniej broni nie da się zdjąć.
     expect(equipWeaponLoadout(manager, 'pistol', 'secondary')?.weapons).toEqual(
@@ -534,7 +535,7 @@ describe('createWorkshopPanel', () => {
           '#workshop-pane-equipment .workshop__strip-name',
         ),
       ].map((node) => node.textContent),
-    ).toEqual(['Ostrze plazmowe', 'M417N', 'Pistolet']);
+    ).toEqual(['Ostrze plazmowe', 'M417N', 'Pistolet', 'Pusty slot']);
     pickGun(panel.root, 'primary', 'sniper');
     await flush();
     expect(manager.state.loadout.weapons).toEqual(['sniper', 'pistol']);

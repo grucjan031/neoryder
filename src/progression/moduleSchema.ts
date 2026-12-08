@@ -156,8 +156,10 @@ export function moduleFitsWeapon(
   const weapon = weaponDefinitions.get(weaponId);
   return (
     weapon !== undefined &&
-    (module.weaponKinds === undefined ||
-      module.weaponKinds.includes(weapon.fireMode)) &&
+    (module.weaponKinds === undefined
+      ? // Dodatki bez `weaponKinds` dotyczą broni palnych; gadżety mają własne.
+        weapon.category !== 'gadget'
+      : module.weaponKinds.includes(weapon.fireMode)) &&
     (module.weaponCategories === undefined ||
       module.weaponCategories.includes(weapon.category)) &&
     (module.weaponIds === undefined || module.weaponIds.includes(weaponId))

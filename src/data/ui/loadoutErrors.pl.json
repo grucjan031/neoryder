@@ -36,6 +36,7 @@
     "tooMany": "Bronie palne mają dwa sloty: główny (2) i podręczny (3).",
     "duplicate": "Ta sama broń nie może zająć dwóch slotów.",
     "twoSidearms": "Slot podręczny (3) mieści jedną broń podręczną.",
-    "twoPrimaries": "Druga broń główna w slocie 3 wymaga talentu Podwójny arsenał."
+    "twoPrimaries": "Druga broń główna w slocie 3 wymaga talentu Podwójny arsenał.",
+    "twoGadgets": "Slot gadżetu (4) mieści jeden gadżet."
   }
 }

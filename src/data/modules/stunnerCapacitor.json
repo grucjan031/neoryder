@@ -1,0 +1,19 @@
+{
+  "id": "stunnerCapacitor",
+  "name": "Szybki kondensator",
+  "description": "Odnowienie paralizatora skrócone do 6 s.",
+  "slot": "cell",
+  "visual": {
+    "shape": "coil",
+    "color": "green"
+  },
+  "tags": ["#stunnerCapacitor"],
+  "weaponKinds": ["stun"],
+  "patches": [
+    {
+      "op": "set",
+      "path": "chargeCooldownS",
+      "value": 6
+    }
+  ]
+}

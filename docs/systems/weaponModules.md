@@ -271,3 +271,7 @@ energia = energy (arc, beam), granatnik = launcher, pistolet = pistol, rewolwer 
 | chwyt przedni           | tak     | tak | tak      | —         | —       | —         | — (absurd) | — (absurd) |
 | stabilizator (`angled`) | tak     | tak | tak      | tak       | —       | —         | — (absurd) | — (absurd) |
 | laser                   | tak     | tak | tak      | —         | —       | —         | tak        | tak        |
+
+## Dodatki gadżetów (B-Z4)
+
+Moduły z `weaponKinds: ["stun"]` (Paralizator) i `["emp"]` (ER-7) pasują tylko do gadżetów; moduły bez `weaponKinds` nie pasują do kategorii `gadget` (`moduleFitsWeapon`). Łatki używają pól `chargeCooldownS`, `damage`, `stun.durationS`, `rangeM`, `chain.*`, `radiusM`, `coneDeg`, `jam.*` (`set`/`add`/`append`). Sloty: kondensator i Przeciążenie cewki dzielą `cell`, Wzmacniacz pola i Szybkie ładowanie dzielą `cell`. Ceny 140–240 Danych w `unlocks.json`; broń: `stunner` 220 Danych (poziom 3), `empPistol` 260 Danych (poziom 4).

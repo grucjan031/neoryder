@@ -1,0 +1,24 @@
+{
+  "id": "empLens",
+  "name": "Soczewka kierunkowa",
+  "description": "Stożek impulsu 30°, zasięg +11 m.",
+  "slot": "muzzle",
+  "visual": {
+    "shape": "suppressor",
+    "color": "amber"
+  },
+  "tags": ["#empLens"],
+  "weaponKinds": ["emp"],
+  "patches": [
+    {
+      "op": "set",
+      "path": "coneDeg",
+      "value": 30
+    },
+    {
+      "op": "add",
+      "path": "radiusM",
+      "value": 11
+    }
+  ]
+}

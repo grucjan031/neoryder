@@ -959,7 +959,7 @@ export class MetaManager {
       !this.isUnlocked(`blade:${choice.blade}`)
     )
       throw new Error(format(copy.lockedBlade, { id: choice.blade }));
-    this.checkList(choice.weapons, 'weapon', copy.weapon, 2);
+    this.checkList(choice.weapons, 'weapon', copy.weapon, 3);
     const weaponIssue = weaponLoadoutIssue(
       choice.weapons,
       weaponCategoryOf,

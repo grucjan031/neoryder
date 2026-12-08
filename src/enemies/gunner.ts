@@ -594,6 +594,8 @@ export class Gunner implements Enemy {
     const dz = target ? target.position.z - s.position.z : 0;
     const distance = Math.hypot(dx, dz);
     const los = target !== null && this.hasLos(target.position);
+    // Zagłuszony (EMP, haker) nie celuje ani nie strzela, dopóki trwa status.
+    const jammed = this.deps.statuses?.has(this.id, 'jammed') ?? false;
     // Widzi cel w zasięgu strzału: walczy z miejsca, zamiast iść trasą do gracza. Za blisko
     // najpierw odchodzi; strzela z bliska dopiero, gdy odwrót trwa `closeShotAfterS` (np. przyparty do ściany).
     const engage =
@@ -696,13 +698,17 @@ export class Gunner implements Enemy {
       const turn = ((d.turnRateDegS * Math.PI) / 180) * dt;
       s.yaw += Math.max(-turn, Math.min(turn, delta));
       if (s.state === 'idle') this.transition('reposition');
-      if ((s.state === 'aim' || s.state === 'burst') && !los && !locked)
+      if (
+        (s.state === 'aim' || s.state === 'burst') &&
+        ((!los && !locked) || jammed)
+      )
         this.transition('reposition');
       if (
         s.state === 'reposition' &&
         los &&
         (d.stationary ? distance <= d.attackRange : engage) &&
         Math.abs(delta) <= turn + epsilon &&
+        !jammed &&
         this.deps.attackGate?.(this.id, r.aimTelegraphS) !== false &&
         this.engage()
       )

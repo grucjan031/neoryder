@@ -3117,3 +3117,17 @@ Opcjonalny wpis `setPieces[]` z rodzajem `searchlight` przyjmuje pozycję osi w 
 
 `MetaManager.equipDroneModule(id)` sprawdza odblokowanie oraz zgodność slotu i rdzenia. `loadout().drone` zawiera samodzielną kopię wyboru. `DamageTargetOptions.tagMultipliers` ustawia mapę źródła używaną przy braku mapy w trafieniu. Medyk emituje `health_changed` z opcjonalnym polem `tags: ['#drone_heal']` po wywołaniu `Health.heal`.
 
+
+## Gadżety (slot 4, B-Z4)
+
+```ts
+// Zdarzenia (src/core/events.ts)
+gadget_stun_bolt: { owner: EntityId; segments: { from: Vec3; to: Vec3 }[] }; // segment 0: wylot -> trafienie, dalej łańcuch
+gadget_emp_wave: { owner: EntityId; origin: Vec3; dir: Vec3; radiusM: number; coneDeg: number };
+gadget_charge: { owner: EntityId; weapon: string; remainingS: number; totalS: number }; // co >=0,1 s i przy 0
+
+// Definicja broni: opcjonalne chargeCooldownS (odnowienie zamiast ciepła), fireMode 'stun' | 'emp'.
+// WeaponDeps.gadget?: { statuses: Pick<StatusSystem,'apply'>; kindOf(id): string | undefined; tagsOf(id): ReadonlySet<string> | undefined }
+// Weapon.chargeRemainingS: number; akcja wejścia 'weapon4'.
+// weaponSlots: gadgetOf, equipGadget, unequipWeapon(weapons, id, categoryOf), klasa slotu 'gadget'.
+```

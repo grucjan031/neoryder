@@ -54,7 +54,7 @@ function setupWeapon(
     weapon: weapon as Weapon & {
       readonly definition: Exclude<
         WeaponDefinition,
-        { fireMode: 'beam' | 'arc' }
+        { fireMode: 'beam' | 'arc' | 'stun' | 'emp' }
       >;
     },
     bus,
@@ -77,6 +77,7 @@ describe('fire mode data', () => {
       'clusterLauncher',
       'crossbow',
       'emp',
+      'empPistol',
       'famasF3',
       'm260',
       'pistol',
@@ -87,6 +88,7 @@ describe('fire mode data', () => {
       'scatter',
       'smg',
       'sniper',
+      'stunner',
       'svd30',
     ]);
     for (const def of weaponDefinitions.values()) {

@@ -35,6 +35,8 @@
   "enemiesLeft": "Enemies",
   "bladeInFlight": "Blade in flight",
   "weapon": "Weapon",
+  "gadget": "Gadget",
+  "gadgetReady": "READY",
   "powers": "Resonance powers",
   "ready": "Ready",
   "empty": "—",

@@ -25,7 +25,9 @@ import {
 import {
   GUN_SLOTS,
   type GunSlot,
+  equipGadget,
   equipWeaponInSlot,
+  gadgetOf,
   gunSlotsOf,
   slotsAccepting,
   unequipWeapon,
@@ -241,17 +243,20 @@ export const workshopText = z
         primary: z.string(),
         secondary: z.string(),
         secondaryDual: z.string(),
+        gadget: z.string(),
       }),
       sections: z.object({
         melee: z.string(),
         primary: z.string(),
         sidearm: z.string(),
+        gadget: z.string(),
       }),
       sectionHints: z.object({
         melee: z.string(),
         primary: z.string(),
         sidearm: z.string(),
         sidearmDual: z.string(),
+        gadget: z.string(),
       }),
       categories: z.record(z.string(), z.string()),
       emptySlot: z.string(),
@@ -288,6 +293,11 @@ export const workshopText = z
       projectileSpeed: z.string(),
       pierce: z.string(),
       ricochets: z.string(),
+      cooldownS: z.string(),
+      stunS: z.string(),
+      pulseRadiusM: z.string(),
+      coneDeg: z.string(),
+      jamS: z.string(),
     }),
     units: z.object({
       perS: z.string(),
@@ -488,8 +498,8 @@ export interface ChoiceOption {
 
 /** Slot broni palnej w ekwipunku: klawisz, zawartość i bronie, które można do niego włożyć. */
 export interface GunSlotState {
-  slot: GunSlot;
-  key: 2 | 3;
+  slot: UiSlot;
+  key: 2 | 3 | 4;
   label: string;
   selected: string;
   options: { id: string; name: string; category: string }[];
@@ -543,13 +553,19 @@ function choiceOptions(
     });
 }
 
-export const GUN_SLOT_KEY: Record<GunSlot, 2 | 3> = {
+/** Slot ekwipunku z bronią: 2 i 3 to broń palna, 4 to gadżet. */
+export type UiSlot = GunSlot | 'gadget';
+export const UI_SLOTS: readonly UiSlot[] = [...GUN_SLOTS, 'gadget'];
+
+export const GUN_SLOT_KEY: Record<UiSlot, 2 | 3 | 4> = {
   primary: 2,
   secondary: 3,
+  gadget: 4,
 };
 
-export function gunSlotLabel(slot: GunSlot, dualPrimary: boolean): string {
+export function gunSlotLabel(slot: UiSlot, dualPrimary: boolean): string {
   const slots = workshopText.arsenal.slots;
+  if (slot === 'gadget') return slots.gadget;
   if (slot === 'primary') return slots.primary;
   return dualPrimary ? slots.secondaryDual : slots.secondary;
 }
@@ -585,8 +601,8 @@ function sortByCategory(ids: readonly string[]): string[] {
 
 /** Pasek slotów 1/2/3: co jest w każdym slocie ekwipunku. */
 export interface LoadoutSlotView {
-  key: 1 | 2 | 3;
-  slot: 'melee' | GunSlot;
+  key: 1 | 2 | 3 | 4;
+  slot: 'melee' | UiSlot;
   label: string;
   itemId: string | null;
   name: string | null;
@@ -605,8 +621,11 @@ export function loadoutSlots(view: MetaView): LoadoutSlotView[] {
       name: itemName('blade', loadout.blade),
       category: null,
     },
-    ...GUN_SLOTS.map((slot): LoadoutSlotView => {
-      const id = guns[slot];
+    ...UI_SLOTS.map((slot): LoadoutSlotView => {
+      const id =
+        slot === 'gadget'
+          ? gadgetOf(loadout.weapons, weaponCategoryOf)
+          : guns[slot];
       const category = id ? weaponCategoryOf(id) : undefined;
       return {
         key: GUN_SLOT_KEY[slot],
@@ -636,15 +655,18 @@ function withWeapons(view: MetaView, weapons: string[]): LoadoutChoice {
 export function equipWeaponLoadout(
   view: MetaView,
   weaponId: string,
-  slot: GunSlot,
+  slot: UiSlot,
 ): LoadoutChoice | null {
-  const weapons = equipWeaponInSlot(
-    view.state.loadout.weapons,
-    weaponId,
-    slot,
-    weaponCategoryOf,
-    view.dualPrimary,
-  );
+  const weapons =
+    slot === 'gadget'
+      ? equipGadget(view.state.loadout.weapons, weaponId, weaponCategoryOf)
+      : equipWeaponInSlot(
+          view.state.loadout.weapons,
+          weaponId,
+          slot,
+          weaponCategoryOf,
+          view.dualPrimary,
+        );
   return weapons ? withWeapons(view, weapons) : null;
 }
 
@@ -653,13 +675,19 @@ export function unequipWeaponLoadout(
   view: MetaView,
   weaponId: string,
 ): LoadoutChoice | null {
-  const weapons = unequipWeapon(view.state.loadout.weapons, weaponId);
+  const weapons = unequipWeapon(
+    view.state.loadout.weapons,
+    weaponId,
+    weaponCategoryOf,
+  );
   return weapons ? withWeapons(view, weapons) : null;
 }
 
 /** Sloty, do których broń może trafić przy obecnych talentach. */
-export function weaponTargets(view: MetaView, weaponId: string): GunSlot[] {
-  return slotsAccepting(weaponSlotClass(weaponId), view.dualPrimary);
+export function weaponTargets(view: MetaView, weaponId: string): UiSlot[] {
+  const slotClass = weaponSlotClass(weaponId);
+  if (slotClass === 'gadget') return ['gadget'];
+  return slotsAccepting(slotClass, view.dualPrimary);
 }
 
 export function equipmentState(view: MetaView): EquipmentState {
@@ -685,11 +713,14 @@ export function equipmentState(view: MetaView): EquipmentState {
         name: itemName('blade', key),
         selected: loadout.blade === key,
       })),
-    guns: GUN_SLOTS.map((slot) => ({
+    guns: UI_SLOTS.map((slot) => ({
       slot,
       key: GUN_SLOT_KEY[slot],
       label: gunSlotLabel(slot, view.dualPrimary),
-      selected: guns[slot] ?? '',
+      selected:
+        (slot === 'gadget'
+          ? gadgetOf(loadout.weapons, weaponCategoryOf)
+          : guns[slot]) ?? '',
       options: owned
         .filter((id) => weaponTargets(view, id).includes(slot))
         .map((id) => ({
@@ -825,6 +856,11 @@ export const STAT_KEYS = [
   'projectileSpeed',
   'pierce',
   'ricochets',
+  'cooldownS',
+  'stunS',
+  'pulseRadiusM',
+  'coneDeg',
+  'jamS',
 ] as const;
 export type StatKey = (typeof STAT_KEYS)[number];
 export type WeaponSheet = Record<StatKey, number | null> & {
@@ -858,6 +894,11 @@ const STAT_RULES: Record<
   projectileSpeed: { better: 'higher', core: false, unit: 'mPerS' },
   pierce: { better: 'higher', core: false, unit: 'none' },
   ricochets: { better: 'higher', core: false, unit: 'none' },
+  cooldownS: { better: 'lower', core: true, unit: 's' },
+  stunS: { better: 'higher', core: true, unit: 's' },
+  pulseRadiusM: { better: 'higher', core: true, unit: 'm' },
+  coneDeg: { better: 'neutral', core: true, unit: 'deg' },
+  jamS: { better: 'higher', core: true, unit: 's' },
 };
 
 /** Bazowa pojemność cieplna gracza: ta sama statystyka `Stats`, z której korzysta broń. */
@@ -901,10 +942,22 @@ export function weaponSheet(def: WeaponDefinition): WeaponSheet {
     playerStats.get('heatCapacity') * (def.heatCapacityScale ?? 1);
   const arc = def.fireMode === 'arc' ? def : null;
   const lob = def.fireMode === 'lob' ? def : null;
+  const stun = def.fireMode === 'stun' ? def : null;
+  const emp = def.fireMode === 'emp' ? def : null;
+  const gadget = stun ?? emp;
   const shared = {
-    rangeM: arc?.rangeM ?? null,
-    chainCount: arc?.chainCount ?? null,
-    chainFalloff: arc ? round(arc.chainFalloff * 100) : null,
+    rangeM: arc?.rangeM ?? stun?.rangeM ?? null,
+    chainCount: arc?.chainCount ?? stun?.chain.count ?? null,
+    chainFalloff: arc
+      ? round(arc.chainFalloff * 100)
+      : stun
+        ? round(stun.chain.durationFalloff * 100)
+        : null,
+    cooldownS: gadget ? round(gadget.chargeCooldownS) : null,
+    stunS: stun ? round(stun.stun.durationS) : null,
+    pulseRadiusM: emp ? round(emp.radiusM) : null,
+    coneDeg: emp ? round(emp.coneDeg) : null,
+    jamS: emp ? round(emp.jam.durationS) : null,
     explosionDamage: lob?.explosionDamage ?? null,
     radiusM: lob?.radiusM ?? null,
     clusterCount: lob?.cluster?.count ?? null,
@@ -913,6 +966,26 @@ export function weaponSheet(def: WeaponDefinition): WeaponSheet {
     zoom: round(adsMagnification(def, tuning.camera.fov)),
     heatCapacity: round(capacity),
   };
+  if (def.fireMode === 'stun' || def.fireMode === 'emp')
+    return {
+      ...shared,
+      damage: round(
+        emp
+          ? Math.max(emp.damage, ...Object.values(emp.tagDamage))
+          : def.damage,
+      ),
+      fireRate: null,
+      dps: null,
+      hipSpread: null,
+      aimSpread: null,
+      recoil: null,
+      heatPerShot: null,
+      heatPerS: null,
+      shots: null,
+      projectileSpeed: null,
+      pierce: null,
+      ricochets: null,
+    };
   if (def.fireMode === 'beam')
     return {
       ...shared,
@@ -1127,11 +1200,12 @@ const installedOn = (view: MetaView, weaponId: string): string[] =>
     ? (sanitizeModules([weaponId], view.state.loadout.modules)[weaponId] ?? [])
     : [];
 
-export type ArsenalSection = 'melee' | 'primary' | 'sidearm';
+export type ArsenalSection = 'melee' | 'primary' | 'sidearm' | 'gadget';
 export const ARSENAL_SECTIONS: readonly ArsenalSection[] = [
   'melee',
   'primary',
   'sidearm',
+  'gadget',
 ];
 
 export interface ShopRow extends UnlockRow {
@@ -1142,7 +1216,7 @@ export interface ShopRow extends UnlockRow {
   section?: ArsenalSection;
   category?: string;
   /** Klawisz slotu, w którym leży przedmiot (1 — ostrze, 2/3 — broń). */
-  inSlot?: 1 | 2 | 3;
+  inSlot?: 1 | 2 | 3 | 4;
   /** Broń albo ostrze w ekwipunku, albo dodatek założony w broni z podglądu. */
   equipped: boolean;
 }
@@ -1169,7 +1243,13 @@ function arsenalRows(view: MetaView): ShopRow[] {
         };
       const category = weaponCategoryOf(key) ?? '';
       const inSlot =
-        guns.primary === key ? 2 : guns.secondary === key ? 3 : undefined;
+        guns.primary === key
+          ? 2
+          : guns.secondary === key
+            ? 3
+            : gadgetOf(loadout.weapons, weaponCategoryOf) === key
+              ? 4
+              : undefined;
       return {
         ...row,
         key,
@@ -1268,7 +1348,7 @@ export interface ShopCard {
   baseline: string | null;
   lines: StatLine[];
   /** Sloty (2/3), do których można włożyć posiadaną, niezałożoną broń; pierwszy to akcja główna. */
-  targets: { slot: GunSlot; key: 2 | 3; replaces: string | null }[];
+  targets: { slot: UiSlot; key: 2 | 3 | 4; replaces: string | null }[];
 }
 
 const sheetOf = (
@@ -1357,7 +1437,11 @@ export function shopCard(
       targets: [],
     };
   if (kind === 'weapon') {
-    const guns = gunSlotsOf(loadout.weapons, weaponCategoryOf);
+    const gunSlots = gunSlotsOf(loadout.weapons, weaponCategoryOf);
+    const guns: Record<UiSlot, string | null> = {
+      ...gunSlots,
+      gadget: gadgetOf(loadout.weapons, weaponCategoryOf),
+    };
     const targets =
       row.status === 'owned' && !row.equipped
         ? weaponTargets(view, key).map((slot) => ({

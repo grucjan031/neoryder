@@ -679,9 +679,12 @@ describe('styk z GLB i drożność lufy zgodnych par', () => {
         const maxSleeve =
           Math.min(collarSize.x, collarSize.y) *
           tuning.weaponModuleVisuals.muzzle.maxSleeveDepth;
+        // Wklęsły emiter (ER-7): pierścień wylotu leży przed wnęką na osi, więc liczy się bliższe czoło.
         const barrelFaceZ =
           trimHit && trimHit.point.z - frame.min.z <= maxSleeve
-            ? trimHit.point.z
+            ? nose
+              ? Math.min(trimHit.point.z, frame.min.z)
+              : trimHit.point.z
             : frame.min.z;
         const casing = new Box3();
         for (const mesh of accessory) {

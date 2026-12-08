@@ -334,11 +334,14 @@ export class Drone implements Enemy {
       const turn = ((d.turnRateDegS * Math.PI) / 180) * dt;
       s.yaw += Math.max(-turn, Math.min(turn, delta));
       if (s.state === 'idle') this.transition('reposition');
-      if ((s.state === 'aim' || s.state === 'burst') && !los)
+      // Zagłuszony (EMP) dron i haker nie celuje ani nie strzela, dopóki trwa status.
+      const jammed = this.deps.statuses?.has(this.id, 'jammed') ?? false;
+      if ((s.state === 'aim' || s.state === 'burst') && (!los || jammed))
         this.transition('reposition');
       if (
         s.state === 'reposition' &&
         los &&
+        !jammed &&
         Math.abs(distance - r.preferredRange) <= r.rangeTolerance + epsilon &&
         Math.abs(delta) <= turn + epsilon &&
         this.engage()

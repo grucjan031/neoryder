@@ -541,3 +541,18 @@ Półkąt = (spreadDeg + bloom × współczynnik ADS dla bloom) × współczynni
 Pion pierwszego strzału mnoży firstShotScale, a poziom losuje strumień RNG broni. Po puszczeniu spustu wraca tylko nieskompensowany pion. W FAMAS jeden klik zleca całą serię, a przegrzanie ją kończy. coolingScale skaluje szybkość chłodzenia, overheatLockScale czas blokady.
 
 Sprawdzenie w 30 s. Na strzelnicy `?scene=range&debug=1` wpisz `weapon rifle`. Oddaj serię w tarczę na 10 m, potem wyceluj przez przyrządy w tarczę na 50 m. Porównaj `query('spread')` i `query('lastHit')`. Komenda `recoil reset` cofa nieskompensowany pion.
+
+## Slot 4 — gadżet (B-Z4)
+
+Klawisz 4 (akcja `weapon4`, `Digit4`; bez mapowania na padzie) wybiera **gadżet**: broń kategorii `gadget` (klasa slotu `gadget` w `weaponSlots.ts`). Gadżet jest zawsze ostatni w `loadout.weapons`, nie wystarcza jako jedyna broń (min. jedna palna) i może być tylko jeden (`twoGadgets`). Nowa gra: slot 4 pusty. Starsze zapisy bez gadżetu działają bez zmian; `repairWeaponLoadout` ustawia gadżet na końcu, usuwa nadmiarowe i gadżet bez broni palnej, więc `SAVE_VERSION` nie rośnie.
+
+Gadżet ma jeden ładunek i odnowienie zamiast ciepła: pole `chargeCooldownS`. Po strzale broń publikuje `gadget_charge` (pozostały czas co ok. 0,1 s i przy gotowości); HUD rysuje przy ikonie gadżetu pierścień odnowienia (`--cd`), nazwę i pozostałe sekundy. Strzał w trakcie odnowienia nic nie robi. Bot i `runBalance` pomijają gadżety (nie mają tempa strzału).
+
+| Broń                        | `fireMode` | Odnowienie | Efekt                                                                                                                         |
+| --------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Paralizator PZ-10 `stunner` | `stun`     | 10 s       | łuk do 18 m (cyan + biel), 5 obr., `stunned` 3 s; bossy 0,8 s i raz na 12 s                                                   |
+| ER-7 `empPistol`            | `emp`      | 8 s        | stożek 70° do 9 m od wylotu; `tagDamage.#drone` 200 (dron i haker giną), piechota 0, wieżyczki `jammed` 4 s; nie przez ściany |
+
+Dodatki (patrz `weaponModules.md`): Szybki kondensator (10 → 6 s), Cewka łańcuchowa (do 5 celów w 6 m, −15% czasu na kolejnego, nie przez ściany), Przeciążenie cewki (4,5 s, +20 obr.; to samo gniazdo co kondensator), Dalekosiężne elektrody (28 m); Wzmacniacz pola (13 m), Szybkie ładowanie (5 s; to samo gniazdo), Zakłócacz elektroniki (turret i haker `jammed` 6 s, drony do 1,3× promienia poza strefą obrażeń `slowed`), Soczewka kierunkowa (30°, 20 m).
+
+Reakcje wrogów: `stunned` respektują wszyscy (strzelec, dron, medyk, boss); `jammed` na wieżyczce i hakerze przerywa celowanie i serię, a wejście w `aim` jest zablokowane do końca statusu (`gunner.ts`, `drone.ts`). Wizualizacja: `StunArcRenderer` (`gadget_stun_bolt`) i `EmpWaveRenderer` (`gadget_emp_wave`); wartości w `tuning.gadgets`. Scena `weapons-test`: klawisz 4 / `weapon <id>`.

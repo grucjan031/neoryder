@@ -23,7 +23,11 @@ const loadout = (weaponId: string, ids: string[]) =>
     id: 'custom',
     name: 'Test',
     blade: 'plasmaBlade',
-    weapons: [weaponId],
+    // Gadżet (slot 4) wymaga broni palnej w zestawie.
+    weapons:
+      weaponDefinitions.get(weaponId)?.category === 'gadget'
+        ? ['blaster', weaponId]
+        : [weaponId],
     powers: ['push'],
     tags: [],
     modules: { [weaponId]: ids },
@@ -57,6 +61,14 @@ describe('moduły broni', () => {
         'splitter',
         'stickyCharge',
         'overloadCapacitor',
+        'stunnerCapacitor',
+        'stunnerChainCoil',
+        'stunnerOverloadCoil',
+        'stunnerLongElectrodes',
+        'empFieldAmplifier',
+        'empFastCharge',
+        'empJammer',
+        'empLens',
       ].sort(),
     );
     const sample = moduleDefinitions.get('incendiary')!;
@@ -93,8 +105,10 @@ describe('moduły broni', () => {
       for (const module of moduleDefinitions.values()) {
         if (!moduleFitsWeapon(module, weaponId)) continue;
         const choice = loadout(weaponId, [module.id]);
-        const result = resolveLoadout(choice, modulePatches(choice))
-          .weapons[0]!;
+        const result = resolveLoadout(
+          choice,
+          modulePatches(choice),
+        ).weapons.find((weapon) => weapon.id === weaponId)!;
         expect(result).not.toBe(definition);
         expect(weaponSchema.safeParse(result).success).toBe(true);
         expect(definition).toEqual(snapshot);

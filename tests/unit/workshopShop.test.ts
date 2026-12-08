@@ -46,7 +46,10 @@ const NEW_MODULES = [
   'pulseCell',
 ] as const;
 
-type Shot = Exclude<WeaponDefinition, { fireMode: 'beam' | 'arc' }>;
+type Shot = Exclude<
+  WeaponDefinition,
+  { fireMode: 'beam' | 'arc' | 'stun' | 'emp' }
+>;
 const shot = (weaponId: string, modules: string[] = []): Shot => {
   const def = moddedWeapon(weaponId, modules);
   if (!def || !('spreadDeg' in def)) throw new Error('Test wymaga pocisków');
