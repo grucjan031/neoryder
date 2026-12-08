@@ -487,7 +487,7 @@ describe('createWorkshopPanel', () => {
     expect(
       panel.root.querySelector('[data-stat="data"] strong')!.textContent,
     ).toBe('20');
-    expect(status(panel.root)).toBe('Kupiono: Karabin.');
+    expect(status(panel.root)).toBe('Kupiono: M417N.');
   });
 
   it('broń podręczna nie trafia do slotu 2, a ostatniej broni nie da się zdjąć', async () => {
@@ -539,7 +539,7 @@ describe('createWorkshopPanel', () => {
           '#workshop-pane-equipment .workshop__strip-name',
         ),
       ].map((node) => node.textContent),
-    ).toEqual(['Ostrze plazmowe', 'Karabin', 'Pistolet']);
+    ).toEqual(['Ostrze plazmowe', 'M417N', 'Pistolet']);
     pickGun(panel.root, 'primary', 'sniper');
     await flush();
     expect(manager.state.loadout.weapons).toEqual(['sniper', 'pistol']);

@@ -1,6 +1,6 @@
 # Balans F2 — symulacja TTK
 
-Data wygenerowania (UTC): 2026-12-07. Generator: `npm run balance`.
+Data wygenerowania (UTC): 2026-12-08. Generator: `npm run balance`.
 
 **Bramka: ZALICZONA** (TTK paczki 5 wrogów, otwarta przestrzeń). Poza przedziałem: brak. Wariant przy ścianie jest informacyjny i nie wpływa na bramkę (w przedziale: NIE).
 Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2, mediana × 2]. Nieskończony TTK nie zalicza bramki. Ocena używa pełnej precyzji, tabele zaokrąglają do 0,001 s.
@@ -23,35 +23,35 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 
 | Wróg        | Ostrze paczki (s) | Moc paczki (s) | Strzelec paczki (s) | Mediana (s) | Ostrze / mediana | Moc / mediana | Strzelec / mediana | W przedziale |
 | ----------- | ----------------: | -------------: | ------------------: | ----------: | ---------------: | ------------: | -----------------: | ------------ |
-| assaulter   |             3.083 |          1.683 |               2.683 |       2.683 |            1.149 |         0.627 |              1.000 | TAK          |
+| assaulter   |             3.083 |          1.683 |               2.417 |       2.417 |            1.276 |         0.697 |              1.000 | TAK          |
 | chimera     |             8.250 |         21.317 |              11.017 |      11.017 |            0.749 |         1.935 |              1.000 | TAK          |
 | drone       |             0.917 |          0.850 |               0.917 |       0.917 |            1.000 |         0.927 |              1.000 | TAK          |
 | executor    |             8.250 |         21.317 |              11.017 |      11.017 |            0.749 |         1.935 |              1.000 | TAK          |
-| gunner      |             2.083 |          1.683 |               2.683 |       2.083 |            1.000 |         0.808 |              1.288 | TAK          |
+| gunner      |             2.083 |          1.683 |               1.917 |       1.917 |            1.087 |         0.878 |              1.000 | TAK          |
 | hacker      |             0.917 |          0.850 |               0.917 |       0.917 |            1.000 |         0.927 |              1.000 | TAK          |
 | helixGuard  |             2.083 |          2.100 |               2.683 |       2.100 |            0.992 |         1.000 |              1.278 | TAK          |
-| helixMedic  |             1.583 |          0.850 |               2.683 |       1.583 |            1.000 |         0.537 |              1.695 | TAK          |
-| hunter      |             2.083 |          1.683 |               2.683 |       2.083 |            1.000 |         0.808 |              1.288 | TAK          |
-| rozstrojony |             2.083 |          1.683 |               2.683 |       2.083 |            1.000 |         0.808 |              1.288 | TAK          |
-| shielder    |             3.083 |          2.100 |               5.017 |       3.083 |            1.000 |         0.681 |              1.627 | TAK          |
-| sniper      |             1.583 |          0.850 |               2.683 |       1.583 |            1.000 |         0.537 |              1.695 | TAK          |
-| turret      |             3.083 |          2.100 |               2.683 |       2.683 |            1.149 |         0.783 |              1.000 | TAK          |
+| helixMedic  |             1.583 |          0.850 |               1.417 |       1.417 |            1.118 |         0.600 |              1.000 | TAK          |
+| hunter      |             2.083 |          1.683 |               1.917 |       1.917 |            1.087 |         0.878 |              1.000 | TAK          |
+| rozstrojony |             2.083 |          1.683 |               1.917 |       1.917 |            1.087 |         0.878 |              1.000 | TAK          |
+| shielder    |             3.083 |          2.100 |               4.817 |       3.083 |            1.000 |         0.681 |              1.562 | TAK          |
+| sniper      |             1.583 |          0.850 |               1.417 |       1.417 |            1.118 |         0.600 |              1.000 | TAK          |
+| turret      |             3.083 |          2.100 |               2.417 |       2.417 |            1.276 |         0.869 |              1.000 | TAK          |
 
 | Wróg        | Wybrane ostrze    | Priorytet mocy (oba sloty) | Wybrana broń |
 | ----------- | ----------------- | -------------------------- | ------------ |
-| assaulter   | plasmaBlade:combo | chain → push               | scatter      |
+| assaulter   | plasmaBlade:combo | chain → push               | rifle        |
 | chimera     | plasmaBlade:combo | chain → push               | scatter      |
 | drone       | plasmaBlade:combo | chain → push               | rifle        |
 | executor    | plasmaBlade:combo | chain → push               | scatter      |
-| gunner      | plasmaBlade:combo | chain → push               | scatter      |
+| gunner      | plasmaBlade:combo | chain → push               | rifle        |
 | hacker      | plasmaBlade:combo | chain → push               | rifle        |
 | helixGuard  | plasmaBlade:combo | chain → push               | scatter      |
-| helixMedic  | plasmaBlade:combo | chain → push               | scatter      |
-| hunter      | plasmaBlade:combo | chain → push               | scatter      |
-| rozstrojony | plasmaBlade:combo | chain → push               | scatter      |
-| shielder    | plasmaBlade:combo | chain → push               | sniper       |
-| sniper      | plasmaBlade:combo | chain → push               | scatter      |
-| turret      | plasmaBlade:combo | chain → push               | scatter      |
+| helixMedic  | plasmaBlade:combo | chain → push               | rifle        |
+| hunter      | plasmaBlade:combo | chain → push               | rifle        |
+| rozstrojony | plasmaBlade:combo | chain → push               | rifle        |
+| shielder    | plasmaBlade:combo | chain → push               | rifle        |
+| sniper      | plasmaBlade:combo | chain → push               | rifle        |
+| turret      | plasmaBlade:combo | chain → push               | rifle        |
 
 ## Ścieżki — pojedyncze TTK, otwarta przestrzeń (informacyjnie)
 
@@ -91,6 +91,45 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 
 | Narzędzie                                | Wróg        | TTK (s) | DPS (HP/s) | TTK paczki ×5 (s) | DPS paczki (HP/s) |
 | ---------------------------------------- | ----------- | ------: | ---------: | ----------------: | ----------------: |
+| ACR-X (acrX)                             | assaulter   |   0.317 |    189.474 |             1.917 |           156.522 |
+| ACR-X (acrX)                             | chimera     |   1.217 |    180.822 |             9.217 |           119.349 |
+| ACR-X (acrX)                             | drone       |   0.117 |    154.286 |             0.917 |            98.182 |
+| ACR-X (acrX)                             | executor    |   1.217 |    180.822 |             9.217 |           119.349 |
+| ACR-X (acrX)                             | gunner      |   0.217 |    207.692 |             1.417 |           158.824 |
+| ACR-X (acrX)                             | hacker      |   0.117 |    205.714 |             0.917 |           130.909 |
+| ACR-X (acrX)                             | helixGuard  |   0.417 |    172.800 |             2.417 |           148.966 |
+| ACR-X (acrX)                             | helixMedic  |   0.117 |    274.286 |             0.917 |           174.545 |
+| ACR-X (acrX)                             | hunter      |   0.217 |    221.538 |             1.417 |           169.412 |
+| ACR-X (acrX)                             | rozstrojony |   0.217 |    207.692 |             1.417 |           158.824 |
+| ACR-X (acrX)                             | shielder    |   0.517 |    174.194 |             2.917 |           154.286 |
+| ACR-X (acrX)                             | sniper      |   0.217 |    161.538 |             1.417 |           123.529 |
+| ACR-X (acrX)                             | turret      |   0.417 |    168.000 |             2.417 |           144.828 |
+| AK-94 (ak94)                             | assaulter   |   0.317 |    189.474 |             1.917 |           156.522 |
+| AK-94 (ak94)                             | chimera     |   1.117 |    197.015 |             8.717 |           126.195 |
+| AK-94 (ak94)                             | drone       |   0.017 |   1080.000 |             0.417 |           216.000 |
+| AK-94 (ak94)                             | executor    |   1.117 |    197.015 |             8.717 |           126.195 |
+| AK-94 (ak94)                             | gunner      |   0.217 |    207.692 |             1.417 |           158.824 |
+| AK-94 (ak94)                             | hacker      |   0.117 |    205.714 |             0.917 |           130.909 |
+| AK-94 (ak94)                             | helixGuard  |   0.417 |    172.800 |             2.417 |           148.966 |
+| AK-94 (ak94)                             | helixMedic  |   0.117 |    274.286 |             0.917 |           174.545 |
+| AK-94 (ak94)                             | hunter      |   0.217 |    221.538 |             1.417 |           169.412 |
+| AK-94 (ak94)                             | rozstrojony |   0.217 |    207.692 |             1.417 |           158.824 |
+| AK-94 (ak94)                             | shielder    |   0.417 |    216.000 |             2.417 |           186.207 |
+| AK-94 (ak94)                             | sniper      |   0.117 |    300.000 |             0.917 |           190.909 |
+| AK-94 (ak94)                             | turret      |   0.317 |    221.053 |             1.917 |           182.609 |
+| AR-19 (ar19)                             | assaulter   |   0.350 |    171.429 |             2.017 |           148.760 |
+| AR-19 (ar19)                             | chimera     |   1.517 |    145.055 |            13.517 |            81.381 |
+| AR-19 (ar19)                             | drone       |   0.100 |    180.000 |             0.767 |           117.391 |
+| AR-19 (ar19)                             | executor    |   1.517 |    145.055 |            13.517 |            81.381 |
+| AR-19 (ar19)                             | gunner      |   0.267 |    168.750 |             1.600 |           140.625 |
+| AR-19 (ar19)                             | hacker      |   0.100 |    240.000 |             0.767 |           156.522 |
+| AR-19 (ar19)                             | helixGuard  |   0.517 |    139.355 |             4.267 |            84.375 |
+| AR-19 (ar19)                             | helixMedic  |   0.183 |    174.545 |             1.183 |           135.211 |
+| AR-19 (ar19)                             | hunter      |   0.267 |    180.000 |             1.600 |           150.000 |
+| AR-19 (ar19)                             | rozstrojony |   0.267 |    168.750 |             1.600 |           140.625 |
+| AR-19 (ar19)                             | shielder    |   0.600 |    150.000 |             4.683 |            96.085 |
+| AR-19 (ar19)                             | sniper      |   0.183 |    190.909 |             1.183 |           147.887 |
+| AR-19 (ar19)                             | turret      |   0.433 |    161.538 |             2.433 |           143.836 |
 | Łukomiot (arcCaster)                     | assaulter   |   0.517 |    116.129 |            11.017 |            27.231 |
 | Łukomiot (arcCaster)                     | chimera     |   5.767 |     38.150 |            37.267 |            29.517 |
 | Łukomiot (arcCaster)                     | drone       |   0.017 |   1080.000 |             2.267 |            39.706 |
@@ -104,6 +143,19 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Łukomiot (arcCaster)                     | shielder    |   0.767 |    117.391 |            14.767 |            30.474 |
 | Łukomiot (arcCaster)                     | sniper      |   0.267 |    131.250 |             6.017 |            29.086 |
 | Łukomiot (arcCaster)                     | turret      |   0.517 |    135.484 |            11.017 |            31.770 |
+| AUG-A9 (augA9)                           | assaulter   |   0.317 |    189.474 |             1.917 |           156.522 |
+| AUG-A9 (augA9)                           | chimera     |   1.417 |    155.294 |            11.617 |            94.692 |
+| AUG-A9 (augA9)                           | drone       |   0.117 |    154.286 |             0.917 |            98.182 |
+| AUG-A9 (augA9)                           | executor    |   1.417 |    155.294 |            11.617 |            94.692 |
+| AUG-A9 (augA9)                           | gunner      |   0.217 |    207.692 |             1.417 |           158.824 |
+| AUG-A9 (augA9)                           | hacker      |   0.117 |    205.714 |             0.917 |           130.909 |
+| AUG-A9 (augA9)                           | helixGuard  |   0.517 |    139.355 |             2.917 |           123.429 |
+| AUG-A9 (augA9)                           | helixMedic  |   0.217 |    147.692 |             1.417 |           112.941 |
+| AUG-A9 (augA9)                           | hunter      |   0.317 |    151.579 |             1.917 |           125.217 |
+| AUG-A9 (augA9)                           | rozstrojony |   0.217 |    207.692 |             1.417 |           158.824 |
+| AUG-A9 (augA9)                           | shielder    |   0.517 |    174.194 |             2.917 |           154.286 |
+| AUG-A9 (augA9)                           | sniper      |   0.217 |    161.538 |             1.417 |           123.529 |
+| AUG-A9 (augA9)                           | turret      |   0.417 |    168.000 |             2.417 |           144.828 |
 | Laser ciągły (beam)                      | assaulter   |   1.500 |     40.000 |            19.883 |            15.088 |
 | Laser ciągły (beam)                      | chimera     |  13.233 |     16.625 |            78.633 |            13.989 |
 | Laser ciągły (beam)                      | drone       |   0.500 |     36.000 |             5.583 |            16.119 |
@@ -169,6 +221,32 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Granat EMP (emp)                         | shielder    |   9.767 |      9.215 |            57.767 |             7.790 |
 | Granat EMP (emp)                         | sniper      |   2.517 |     13.907 |            20.267 |             8.635 |
 | Granat EMP (emp)                         | turret      |   6.767 |     10.345 |            42.767 |             8.184 |
+| FAMAS-F3 (famasF3)                       | assaulter   |   0.967 |     62.069 |             6.033 |            49.724 |
+| FAMAS-F3 (famasF3)                       | chimera     |   4.133 |     53.226 |            21.867 |            50.305 |
+| FAMAS-F3 (famasF3)                       | drone       |   0.333 |     54.000 |             2.867 |            31.395 |
+| FAMAS-F3 (famasF3)                       | executor    |   4.133 |     53.226 |            21.867 |            50.305 |
+| FAMAS-F3 (famasF3)                       | gunner      |   0.650 |     69.231 |             4.450 |            50.562 |
+| FAMAS-F3 (famasF3)                       | hacker      |   0.333 |     72.000 |             2.867 |            41.860 |
+| FAMAS-F3 (famasF3)                       | helixGuard  |   1.600 |     45.000 |             9.200 |            39.130 |
+| FAMAS-F3 (famasF3)                       | helixMedic  |   0.333 |     96.000 |             2.867 |            55.814 |
+| FAMAS-F3 (famasF3)                       | hunter      |   0.650 |     73.846 |             4.450 |            53.933 |
+| FAMAS-F3 (famasF3)                       | rozstrojony |   0.650 |     69.231 |             4.450 |            50.562 |
+| FAMAS-F3 (famasF3)                       | shielder    |   1.600 |     56.250 |             9.200 |            48.913 |
+| FAMAS-F3 (famasF3)                       | sniper      |   0.650 |     53.846 |             4.450 |            39.326 |
+| FAMAS-F3 (famasF3)                       | turret      |   1.283 |     54.545 |             7.617 |            45.952 |
+| M260 (m260)                              | assaulter   |   0.267 |    225.000 |             1.600 |           187.500 |
+| M260 (m260)                              | chimera     |   1.100 |    200.000 |             5.767 |           190.751 |
+| M260 (m260)                              | drone       |   0.100 |    180.000 |             0.767 |           117.391 |
+| M260 (m260)                              | executor    |   1.100 |    200.000 |             5.767 |           190.751 |
+| M260 (m260)                              | gunner      |   0.183 |    245.455 |             1.183 |           190.141 |
+| M260 (m260)                              | hacker      |   0.100 |    240.000 |             0.767 |           156.522 |
+| M260 (m260)                              | helixGuard  |   0.433 |    166.154 |             2.433 |           147.945 |
+| M260 (m260)                              | helixMedic  |   0.100 |    320.000 |             0.767 |           208.696 |
+| M260 (m260)                              | hunter      |   0.183 |    261.818 |             1.183 |           202.817 |
+| M260 (m260)                              | rozstrojony |   0.183 |    245.455 |             1.183 |           190.141 |
+| M260 (m260)                              | shielder    |   0.433 |    207.692 |             2.433 |           184.932 |
+| M260 (m260)                              | sniper      |   0.183 |    190.909 |             1.183 |           147.887 |
+| M260 (m260)                              | turret      |   0.350 |    200.000 |             2.017 |           173.554 |
 | Pistolet (pistol)                        | assaulter   |   0.267 |    225.000 |             2.267 |           132.353 |
 | Pistolet (pistol)                        | chimera     |   1.517 |    145.055 |            13.517 |            81.381 |
 | Pistolet (pistol)                        | drone       |   0.017 |   1080.000 |             1.017 |            88.525 |
@@ -182,6 +260,19 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Pistolet (pistol)                        | shielder    |   0.517 |    174.194 |             4.767 |            94.406 |
 | Pistolet (pistol)                        | sniper      |   0.267 |    131.250 |             2.267 |            77.206 |
 | Pistolet (pistol)                        | turret      |   0.517 |    135.484 |             4.767 |            73.427 |
+| QBZ-195 (qbz195)                         | assaulter   |   0.350 |    171.429 |             1.950 |           153.846 |
+| QBZ-195 (qbz195)                         | chimera     |   1.283 |    171.429 |            12.350 |            89.069 |
+| QBZ-195 (qbz195)                         | drone       |   0.083 |    216.000 |             0.617 |           145.946 |
+| QBZ-195 (qbz195)                         | executor    |   1.283 |    171.429 |            12.350 |            89.069 |
+| QBZ-195 (qbz195)                         | gunner      |   0.283 |    158.824 |             1.617 |           139.175 |
+| QBZ-195 (qbz195)                         | hacker      |   0.150 |    160.000 |             0.950 |           126.316 |
+| QBZ-195 (qbz195)                         | helixGuard  |   0.483 |    148.966 |             4.050 |            88.889 |
+| QBZ-195 (qbz195)                         | helixMedic  |   0.150 |    213.333 |             0.950 |           168.421 |
+| QBZ-195 (qbz195)                         | hunter      |   0.283 |    169.412 |             1.617 |           148.454 |
+| QBZ-195 (qbz195)                         | rozstrojony |   0.283 |    158.824 |             1.617 |           139.175 |
+| QBZ-195 (qbz195)                         | shielder    |   0.550 |    163.636 |             4.383 |           102.662 |
+| QBZ-195 (qbz195)                         | sniper      |   0.217 |    161.538 |             1.283 |           136.364 |
+| QBZ-195 (qbz195)                         | turret      |   0.417 |    168.000 |             2.283 |           153.285 |
 | Rewolwer (revolver)                      | assaulter   |   0.017 |   3600.000 |             2.150 |           139.535 |
 | Rewolwer (revolver)                      | chimera     |   1.083 |    203.077 |             8.450 |           130.178 |
 | Rewolwer (revolver)                      | drone       |   0.017 |   1080.000 |             2.150 |            41.860 |
@@ -195,19 +286,32 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Rewolwer (revolver)                      | shielder    |   0.017 |   5400.000 |             2.150 |           209.302 |
 | Rewolwer (revolver)                      | sniper      |   0.017 |   2100.000 |             2.150 |            81.395 |
 | Rewolwer (revolver)                      | turret      |   0.017 |   4200.000 |             2.150 |           162.791 |
-| Karabin (rifle)                          | assaulter   |   0.417 |    144.000 |             6.617 |            45.340 |
-| Karabin (rifle)                          | chimera     |   4.617 |     47.653 |            30.417 |            36.164 |
-| Karabin (rifle)                          | drone       |   0.117 |    154.286 |             0.917 |            98.182 |
-| Karabin (rifle)                          | executor    |   4.617 |     47.653 |            30.417 |            36.164 |
-| Karabin (rifle)                          | gunner      |   0.317 |    142.105 |             4.717 |            47.703 |
-| Karabin (rifle)                          | hacker      |   0.117 |    205.714 |             0.917 |           130.909 |
-| Karabin (rifle)                          | helixGuard  |   0.617 |    116.757 |            10.417 |            34.560 |
-| Karabin (rifle)                          | helixMedic  |   0.217 |    147.692 |             2.817 |            56.805 |
-| Karabin (rifle)                          | hunter      |   0.317 |    151.579 |             4.717 |            50.883 |
-| Karabin (rifle)                          | rozstrojony |   0.317 |    142.105 |             4.717 |            47.703 |
-| Karabin (rifle)                          | shielder    |   0.717 |    125.581 |            10.917 |            41.221 |
-| Karabin (rifle)                          | sniper      |   0.217 |    161.538 |             2.817 |            62.130 |
-| Karabin (rifle)                          | turret      |   0.517 |    135.484 |             8.517 |            41.096 |
+| M417N (rifle)                            | assaulter   |   0.417 |    144.000 |             2.417 |           124.138 |
+| M417N (rifle)                            | chimera     |   1.517 |    145.055 |            12.117 |            90.784 |
+| M417N (rifle)                            | drone       |   0.117 |    154.286 |             0.917 |            98.182 |
+| M417N (rifle)                            | executor    |   1.517 |    145.055 |            12.117 |            90.784 |
+| M417N (rifle)                            | gunner      |   0.317 |    142.105 |             1.917 |           117.391 |
+| M417N (rifle)                            | hacker      |   0.117 |    205.714 |             0.917 |           130.909 |
+| M417N (rifle)                            | helixGuard  |   0.517 |    139.355 |             2.917 |           123.429 |
+| M417N (rifle)                            | helixMedic  |   0.217 |    147.692 |             1.417 |           112.941 |
+| M417N (rifle)                            | hunter      |   0.317 |    151.579 |             1.917 |           125.217 |
+| M417N (rifle)                            | rozstrojony |   0.317 |    142.105 |             1.917 |           117.391 |
+| M417N (rifle)                            | shielder    |   0.617 |    145.946 |             4.817 |            93.426 |
+| M417N (rifle)                            | sniper      |   0.217 |    161.538 |             1.417 |           123.529 |
+| M417N (rifle)                            | turret      |   0.417 |    168.000 |             2.417 |           144.828 |
+| SCAR-X (scarX)                           | assaulter   |   0.283 |    211.765 |             1.883 |           159.292 |
+| SCAR-X (scarX)                           | chimera     |   1.083 |    203.077 |             9.983 |           110.184 |
+| SCAR-X (scarX)                           | drone       |   0.017 |   1080.000 |             0.550 |           163.636 |
+| SCAR-X (scarX)                           | executor    |   1.083 |    203.077 |             9.983 |           110.184 |
+| SCAR-X (scarX)                           | gunner      |   0.150 |    300.000 |             1.217 |           184.932 |
+| SCAR-X (scarX)                           | hacker      |   0.017 |   1440.000 |             0.550 |           218.182 |
+| SCAR-X (scarX)                           | helixGuard  |   0.417 |    172.800 |             2.550 |           141.176 |
+| SCAR-X (scarX)                           | helixMedic  |   0.150 |    213.333 |             1.217 |           131.507 |
+| SCAR-X (scarX)                           | hunter      |   0.150 |    320.000 |             1.217 |           197.260 |
+| SCAR-X (scarX)                           | rozstrojony |   0.150 |    300.000 |             1.217 |           184.932 |
+| SCAR-X (scarX)                           | shielder    |   0.417 |    216.000 |             2.550 |           176.471 |
+| SCAR-X (scarX)                           | sniper      |   0.150 |    233.333 |             1.217 |           143.836 |
+| SCAR-X (scarX)                           | turret      |   0.283 |    247.059 |             1.883 |           185.841 |
 | Rozpraszacz (scatter)                    | assaulter   |   0.017 |   3600.000 |             2.683 |           111.801 |
 | Rozpraszacz (scatter)                    | chimera     |   1.350 |    162.963 |            11.017 |            99.849 |
 | Rozpraszacz (scatter)                    | drone       |   0.017 |   1080.000 |             2.683 |            33.540 |
@@ -247,6 +351,19 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Snajperka (sniper)                       | shielder    |   0.017 |   5400.000 |             5.017 |            89.701 |
 | Snajperka (sniper)                       | sniper      |   0.017 |   2100.000 |             5.017 |            34.884 |
 | Snajperka (sniper)                       | turret      |   0.017 |   4200.000 |             5.017 |            69.767 |
+| SVD-30 (svd30)                           | assaulter   |   0.250 |    240.000 |             2.117 |           141.732 |
+| SVD-30 (svd30)                           | chimera     |   0.717 |    306.977 |             6.983 |           157.518 |
+| SVD-30 (svd30)                           | drone       |   0.017 |   1080.000 |             0.950 |            94.737 |
+| SVD-30 (svd30)                           | executor    |   0.717 |    306.977 |             6.983 |           157.518 |
+| SVD-30 (svd30)                           | gunner      |   0.017 |   2700.000 |             0.950 |           236.842 |
+| SVD-30 (svd30)                           | hacker      |   0.017 |   1440.000 |             0.950 |           126.316 |
+| SVD-30 (svd30)                           | helixGuard  |   0.250 |    288.000 |             2.117 |           170.079 |
+| SVD-30 (svd30)                           | helixMedic  |   0.017 |   1920.000 |             0.950 |           168.421 |
+| SVD-30 (svd30)                           | hunter      |   0.017 |   2880.000 |             0.950 |           252.632 |
+| SVD-30 (svd30)                           | rozstrojony |   0.017 |   2700.000 |             0.950 |           236.842 |
+| SVD-30 (svd30)                           | shielder    |   0.250 |    360.000 |             2.117 |           212.598 |
+| SVD-30 (svd30)                           | sniper      |   0.017 |   2100.000 |             0.950 |           184.211 |
+| SVD-30 (svd30)                           | turret      |   0.250 |    280.000 |             2.117 |           165.354 |
 | Błyskawica (chain)                       | assaulter   |   0.017 |   3600.000 |             1.683 |           178.218 |
 | Błyskawica (chain)                       | chimera     |   0.850 |    258.824 |            15.783 |            69.694 |
 | Błyskawica (chain)                       | drone       |   0.017 |   1080.000 |             1.683 |            53.465 |
@@ -317,35 +434,35 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 
 | Wróg        | Ostrze paczki (s) | Moc paczki (s) | Strzelec paczki (s) | Mediana (s) | Ostrze / mediana | Moc / mediana | Strzelec / mediana | W przedziale |
 | ----------- | ----------------: | -------------: | ------------------: | ----------: | ---------------: | ------------: | -----------------: | ------------ |
-| assaulter   |             3.083 |          2.433 |               2.683 |       2.683 |            1.149 |         0.907 |              1.000 | TAK          |
+| assaulter   |             3.083 |          2.433 |               2.417 |       2.433 |            1.267 |         1.000 |              0.993 | TAK          |
 | chimera     |             8.250 |         29.433 |              11.017 |      11.017 |            0.749 |         2.672 |              1.000 | NIE          |
 | drone       |             0.917 |          2.417 |               0.917 |       0.917 |            1.000 |         2.636 |              1.000 | NIE          |
 | executor    |             8.250 |         29.433 |              11.017 |      11.017 |            0.749 |         2.672 |              1.000 | NIE          |
-| gunner      |             2.083 |          2.433 |               2.683 |       2.433 |            0.856 |         1.000 |              1.103 | TAK          |
+| gunner      |             2.083 |          2.433 |               1.917 |       2.083 |            1.000 |         1.168 |              0.920 | TAK          |
 | hacker      |             0.917 |          2.417 |               0.917 |       0.917 |            1.000 |         2.636 |              1.000 | NIE          |
 | helixGuard  |             2.083 |          5.417 |               2.683 |       2.683 |            0.776 |         2.019 |              1.000 | NIE          |
-| helixMedic  |             1.583 |          2.417 |               2.683 |       2.417 |            0.655 |         1.000 |              1.110 | TAK          |
-| hunter      |             2.083 |          2.433 |               2.683 |       2.433 |            0.856 |         1.000 |              1.103 | TAK          |
-| rozstrojony |             2.083 |          2.433 |               2.683 |       2.433 |            0.856 |         1.000 |              1.103 | TAK          |
-| shielder    |             3.083 |          5.417 |               5.017 |       5.017 |            0.615 |         1.080 |              1.000 | TAK          |
-| sniper      |             1.583 |          2.417 |               2.683 |       2.417 |            0.655 |         1.000 |              1.110 | TAK          |
-| turret      |             3.083 |          5.417 |               2.683 |       3.083 |            1.000 |         1.757 |              0.870 | TAK          |
+| helixMedic  |             1.583 |          2.417 |               1.417 |       1.583 |            1.000 |         1.526 |              0.895 | TAK          |
+| hunter      |             2.083 |          2.433 |               1.917 |       2.083 |            1.000 |         1.168 |              0.920 | TAK          |
+| rozstrojony |             2.083 |          2.433 |               1.917 |       2.083 |            1.000 |         1.168 |              0.920 | TAK          |
+| shielder    |             3.083 |          5.417 |               4.817 |       4.817 |            0.640 |         1.125 |              1.000 | TAK          |
+| sniper      |             1.583 |          2.417 |               1.417 |       1.583 |            1.000 |         1.526 |              0.895 | TAK          |
+| turret      |             3.083 |          5.417 |               2.417 |       3.083 |            1.000 |         1.757 |              0.784 | TAK          |
 
 | Wróg        | Wybrane ostrze    | Priorytet mocy (oba sloty) | Wybrana broń |
 | ----------- | ----------------- | -------------------------- | ------------ |
-| assaulter   | plasmaBlade:combo | chain → push               | scatter      |
+| assaulter   | plasmaBlade:combo | chain → push               | rifle        |
 | chimera     | plasmaBlade:combo | chain → push               | scatter      |
 | drone       | plasmaBlade:combo | chain → push               | rifle        |
 | executor    | plasmaBlade:combo | chain → push               | scatter      |
-| gunner      | plasmaBlade:combo | chain → push               | scatter      |
+| gunner      | plasmaBlade:combo | chain → push               | rifle        |
 | hacker      | plasmaBlade:combo | chain → push               | rifle        |
 | helixGuard  | plasmaBlade:combo | chain → push               | scatter      |
-| helixMedic  | plasmaBlade:combo | chain → push               | scatter      |
-| hunter      | plasmaBlade:combo | chain → push               | scatter      |
-| rozstrojony | plasmaBlade:combo | chain → push               | scatter      |
-| shielder    | plasmaBlade:combo | chain → push               | sniper       |
-| sniper      | plasmaBlade:combo | chain → push               | scatter      |
-| turret      | plasmaBlade:combo | chain → push               | scatter      |
+| helixMedic  | plasmaBlade:combo | chain → push               | rifle        |
+| hunter      | plasmaBlade:combo | chain → push               | rifle        |
+| rozstrojony | plasmaBlade:combo | chain → push               | rifle        |
+| shielder    | plasmaBlade:combo | chain → push               | rifle        |
+| sniper      | plasmaBlade:combo | chain → push               | rifle        |
+| turret      | plasmaBlade:combo | chain → push               | rifle        |
 
 ### Wariant przy ścianie — pojedyncze TTK
 
@@ -447,10 +564,26 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 
 | Narzędzie                                | Boss            | TTK (s) | DPS (HP/s) | Wejścia w fazy (s)                   |
 | ---------------------------------------- | --------------- | ------: | ---------: | ------------------------------------ |
+| ACR-X (acrX)                             | lind            |  28.317 |     91.819 | 1 (0.000) → 2 (9.717) → 3 (21.817)   |
+| ACR-X (acrX)                             | orbisDirector   |   6.517 |    110.486 | 1 (0.000) → 2 (1.417) → 3 (3.817)    |
+| ACR-X (acrX)                             | orbisStrikeLead |   5.417 |    126.462 | 1 (0.000)                            |
+| ACR-X (acrX)                             | securityChief   |   9.917 |     90.756 | 1 (0.000) → 2 (1.817) → 3 (6.017)    |
+| AK-94 (ak94)                             | lind            |  31.317 |     83.023 | 1 (0.000) → 2 (10.517) → 3 (23.417)  |
+| AK-94 (ak94)                             | orbisDirector   |   8.317 |     86.573 | 1 (0.000) → 2 (1.317) → 3 (5.017)    |
+| AK-94 (ak94)                             | orbisStrikeLead |   5.017 |    136.545 | 1 (0.000)                            |
+| AK-94 (ak94)                             | securityChief   |   8.617 |    104.449 | 1 (0.000) → 2 (1.617) → 3 (5.617)    |
+| AR-19 (ar19)                             | lind            |  38.350 |     67.797 | 1 (0.000) → 2 (13.517) → 3 (29.433)  |
+| AR-19 (ar19)                             | orbisDirector   |  11.017 |     65.356 | 1 (0.000) → 2 (1.683) → 3 (7.183)    |
+| AR-19 (ar19)                             | orbisStrikeLead |   7.600 |     90.132 | 1 (0.000)                            |
+| AR-19 (ar19)                             | securityChief   |  13.433 |     66.998 | 1 (0.000) → 2 (2.183) → 3 (7.767)    |
 | Łukomiot (arcCaster)                     | lind            | 154.767 |     16.799 | 1 (0.000) → 2 (72.267) → 3 (126.517) |
 | Łukomiot (arcCaster)                     | orbisDirector   |  26.767 |     26.899 | 1 (0.000) → 2 (7.517) → 3 (18.017)   |
 | Łukomiot (arcCaster)                     | orbisStrikeLead |  21.767 |     31.470 | 1 (0.000)                            |
 | Łukomiot (arcCaster)                     | securityChief   |  58.267 |     15.446 | 1 (0.000) → 2 (9.267) → 3 (21.517)   |
+| AUG-A9 (augA9)                           | lind            |  36.917 |     70.429 | 1 (0.000) → 2 (11.917) → 3 (27.517)  |
+| AUG-A9 (augA9)                           | orbisDirector   |   9.117 |     78.976 | 1 (0.000) → 2 (1.617) → 3 (5.617)    |
+| AUG-A9 (augA9)                           | orbisStrikeLead |   5.917 |    115.775 | 1 (0.000)                            |
+| AUG-A9 (augA9)                           | securityChief   |  11.917 |     75.524 | 1 (0.000) → 2 (2.017) → 3 (7.817)    |
 | Laser ciągły (beam)                      | lind            |       ∞ |      8.500 | 1 (0.000) → 2 (120.833)              |
 | Laser ciągły (beam)                      | orbisDirector   |  50.633 |     14.220 | 1 (0.000) → 2 (15.583) → 3 (34.283)  |
 | Laser ciągły (beam)                      | orbisStrikeLead |  48.183 |     14.217 | 1 (0.000)                            |
@@ -471,18 +604,34 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Granat EMP (emp)                         | orbisDirector   |  87.767 |      8.204 | 1 (0.000) → 2 (29.267) → 3 (60.767)  |
 | Granat EMP (emp)                         | orbisStrikeLead |  80.267 |      8.534 | 1 (0.000)                            |
 | Granat EMP (emp)                         | securityChief   |       ∞ |      6.333 | 1 (0.000) → 2 (36.767) → 3 (75.767)  |
+| FAMAS-F3 (famasF3)                       | lind            |  58.917 |     44.130 | 1 (0.000) → 2 (26.300) → 3 (45.300)  |
+| FAMAS-F3 (famasF3)                       | orbisDirector   |  16.167 |     44.536 | 1 (0.000) → 2 (4.767) → 3 (10.783)   |
+| FAMAS-F3 (famasF3)                       | orbisStrikeLead |  13.317 |     51.439 | 1 (0.000)                            |
+| FAMAS-F3 (famasF3)                       | securityChief   |  19.650 |     45.802 | 1 (0.000) → 2 (6.033) → 3 (13.317)   |
+| M260 (m260)                              | lind            |  21.850 |    118.993 | 1 (0.000) → 2 (9.100) → 3 (16.183)   |
+| M260 (m260)                              | orbisDirector   |   5.600 |    128.571 | 1 (0.000) → 2 (1.267) → 3 (3.517)    |
+| M260 (m260)                              | orbisStrikeLead |   3.517 |    194.787 | 1 (0.000)                            |
+| M260 (m260)                              | securityChief   |   6.517 |    138.107 | 1 (0.000) → 2 (1.600) → 3 (4.183)    |
 | Pistolet (pistol)                        | lind            |  43.517 |     59.747 | 1 (0.000) → 2 (16.767) → 3 (32.767)  |
 | Pistolet (pistol)                        | orbisDirector   |   8.767 |     82.129 | 1 (0.000) → 2 (1.767) → 3 (5.767)    |
 | Pistolet (pistol)                        | orbisStrikeLead |   7.767 |     88.197 | 1 (0.000)                            |
 | Pistolet (pistol)                        | securityChief   |  13.267 |     67.839 | 1 (0.000) → 2 (2.267) → 3 (7.767)    |
+| QBZ-195 (qbz195)                         | lind            |  38.050 |     68.331 | 1 (0.000) → 2 (12.550) → 3 (28.950)  |
+| QBZ-195 (qbz195)                         | orbisDirector   |  10.383 |     69.342 | 1 (0.000) → 2 (1.483) → 3 (6.683)    |
+| QBZ-195 (qbz195)                         | orbisStrikeLead |   7.017 |     97.625 | 1 (0.000)                            |
+| QBZ-195 (qbz195)                         | securityChief   |  12.350 |     72.874 | 1 (0.000) → 2 (1.883) → 3 (7.083)    |
 | Rewolwer (revolver)                      | lind            |  26.183 |     99.300 | 1 (0.000) → 2 (8.983) → 3 (20.417)   |
 | Rewolwer (revolver)                      | orbisDirector   |   5.350 |    134.579 | 1 (0.000) → 2 (1.083) → 3 (3.217)    |
 | Rewolwer (revolver)                      | orbisStrikeLead |   3.217 |    212.953 | 1 (0.000)                            |
 | Rewolwer (revolver)                      | securityChief   |   6.417 |    140.260 | 1 (0.000) → 2 (1.617) → 3 (4.283)    |
-| Karabin (rifle)                          | lind            |  76.917 |     33.803 | 1 (0.000) → 2 (30.717) → 3 (58.817)  |
-| Karabin (rifle)                          | orbisDirector   |  18.917 |     38.062 | 1 (0.000) → 2 (4.817) → 3 (12.617)   |
-| Karabin (rifle)                          | orbisStrikeLead |  16.917 |     40.493 | 1 (0.000)                            |
-| Karabin (rifle)                          | securityChief   |  24.817 |     36.266 | 1 (0.000) → 2 (6.817) → 3 (16.617)   |
+| M417N (rifle)                            | lind            |  42.217 |     61.587 | 1 (0.000) → 2 (16.817) → 3 (32.817)  |
+| M417N (rifle)                            | orbisDirector   |   9.017 |     79.852 | 1 (0.000) → 2 (1.717) → 3 (5.817)    |
+| M417N (rifle)                            | orbisStrikeLead |   7.617 |     89.934 | 1 (0.000)                            |
+| M417N (rifle)                            | securityChief   |  13.717 |     65.614 | 1 (0.000) → 2 (2.217) → 3 (8.017)    |
+| SCAR-X (scarX)                           | lind            |  32.083 |     81.039 | 1 (0.000) → 2 (10.517) → 3 (24.817)  |
+| SCAR-X (scarX)                           | orbisDirector   |   8.083 |     89.072 | 1 (0.000) → 2 (1.350) → 3 (5.117)    |
+| SCAR-X (scarX)                           | orbisStrikeLead |   4.983 |    137.458 | 1 (0.000)                            |
+| SCAR-X (scarX)                           | securityChief   |  10.783 |     83.462 | 1 (0.000) → 2 (1.617) → 3 (7.017)    |
 | Rozpraszacz (scatter)                    | lind            |  33.183 |     78.353 | 1 (0.000) → 2 (11.683) → 3 (24.850)  |
 | Rozpraszacz (scatter)                    | orbisDirector   |   8.183 |     87.984 | 1 (0.000) → 2 (2.017) → 3 (5.350)    |
 | Rozpraszacz (scatter)                    | orbisStrikeLead |   5.350 |    128.037 | 1 (0.000)                            |
@@ -495,6 +644,10 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Snajperka (sniper)                       | orbisDirector   |   6.267 |    114.894 | 1 (0.000) → 2 (1.267) → 3 (3.767)    |
 | Snajperka (sniper)                       | orbisStrikeLead |   3.767 |    181.858 | 1 (0.000)                            |
 | Snajperka (sniper)                       | securityChief   |   6.267 |    143.617 | 1 (0.000) → 2 (1.267) → 3 (3.767)    |
+| SVD-30 (svd30)                           | lind            |  25.317 |    102.699 | 1 (0.000) → 2 (7.917) → 3 (19.050)   |
+| SVD-30 (svd30)                           | orbisDirector   |   7.450 |     96.644 | 1 (0.000) → 2 (0.950) → 3 (4.317)    |
+| SVD-30 (svd30)                           | orbisStrikeLead |   4.083 |    167.755 | 1 (0.000)                            |
+| SVD-30 (svd30)                           | securityChief   |   7.917 |    113.684 | 1 (0.000) → 2 (1.183) → 3 (4.783)    |
 | Błyskawica (chain)                       | lind            |  66.183 |     39.285 | 1 (0.000) → 2 (10.983) → 3 (42.183)  |
 | Błyskawica (chain)                       | orbisDirector   |   9.150 |     78.689 | 1 (0.000) → 2 (1.267) → 3 (3.767)    |
 | Błyskawica (chain)                       | orbisStrikeLead |   3.767 |    181.858 | 1 (0.000)                            |
@@ -534,10 +687,26 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 
 | Narzędzie                                | Boss            | TTK (s) | DPS (HP/s) | Wejścia w fazy (s)                   |
 | ---------------------------------------- | --------------- | ------: | ---------: | ------------------------------------ |
+| ACR-X (acrX)                             | lind            |  28.317 |     91.819 | 1 (0.000) → 2 (9.717) → 3 (21.817)   |
+| ACR-X (acrX)                             | orbisDirector   |   6.517 |    110.486 | 1 (0.000) → 2 (1.417) → 3 (3.817)    |
+| ACR-X (acrX)                             | orbisStrikeLead |   5.417 |    126.462 | 1 (0.000)                            |
+| ACR-X (acrX)                             | securityChief   |   9.917 |     90.756 | 1 (0.000) → 2 (1.817) → 3 (6.017)    |
+| AK-94 (ak94)                             | lind            |  31.317 |     83.023 | 1 (0.000) → 2 (10.517) → 3 (23.417)  |
+| AK-94 (ak94)                             | orbisDirector   |   8.317 |     86.573 | 1 (0.000) → 2 (1.317) → 3 (5.017)    |
+| AK-94 (ak94)                             | orbisStrikeLead |   5.017 |    136.545 | 1 (0.000)                            |
+| AK-94 (ak94)                             | securityChief   |   8.617 |    104.449 | 1 (0.000) → 2 (1.617) → 3 (5.617)    |
+| AR-19 (ar19)                             | lind            |  38.350 |     67.797 | 1 (0.000) → 2 (13.517) → 3 (29.433)  |
+| AR-19 (ar19)                             | orbisDirector   |  11.017 |     65.356 | 1 (0.000) → 2 (1.683) → 3 (7.183)    |
+| AR-19 (ar19)                             | orbisStrikeLead |   7.600 |     90.132 | 1 (0.000)                            |
+| AR-19 (ar19)                             | securityChief   |  13.433 |     66.998 | 1 (0.000) → 2 (2.183) → 3 (7.767)    |
 | Łukomiot (arcCaster)                     | lind            | 154.767 |     16.799 | 1 (0.000) → 2 (72.267) → 3 (126.517) |
 | Łukomiot (arcCaster)                     | orbisDirector   |  26.767 |     26.899 | 1 (0.000) → 2 (7.517) → 3 (18.017)   |
 | Łukomiot (arcCaster)                     | orbisStrikeLead |  21.767 |     31.470 | 1 (0.000)                            |
 | Łukomiot (arcCaster)                     | securityChief   |  58.267 |     15.446 | 1 (0.000) → 2 (9.267) → 3 (21.517)   |
+| AUG-A9 (augA9)                           | lind            |  36.917 |     70.429 | 1 (0.000) → 2 (11.917) → 3 (27.517)  |
+| AUG-A9 (augA9)                           | orbisDirector   |   9.117 |     78.976 | 1 (0.000) → 2 (1.617) → 3 (5.617)    |
+| AUG-A9 (augA9)                           | orbisStrikeLead |   5.917 |    115.775 | 1 (0.000)                            |
+| AUG-A9 (augA9)                           | securityChief   |  11.917 |     75.524 | 1 (0.000) → 2 (2.017) → 3 (7.817)    |
 | Laser ciągły (beam)                      | lind            |       ∞ |      8.500 | 1 (0.000) → 2 (120.833)              |
 | Laser ciągły (beam)                      | orbisDirector   |  50.633 |     14.220 | 1 (0.000) → 2 (15.583) → 3 (34.283)  |
 | Laser ciągły (beam)                      | orbisStrikeLead |  48.183 |     14.217 | 1 (0.000)                            |
@@ -558,18 +727,34 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Granat EMP (emp)                         | orbisDirector   |  87.767 |      8.204 | 1 (0.000) → 2 (29.267) → 3 (60.767)  |
 | Granat EMP (emp)                         | orbisStrikeLead |  80.267 |      8.534 | 1 (0.000)                            |
 | Granat EMP (emp)                         | securityChief   |       ∞ |      6.333 | 1 (0.000) → 2 (36.767) → 3 (75.767)  |
+| FAMAS-F3 (famasF3)                       | lind            |  58.917 |     44.130 | 1 (0.000) → 2 (26.300) → 3 (45.300)  |
+| FAMAS-F3 (famasF3)                       | orbisDirector   |  16.167 |     44.536 | 1 (0.000) → 2 (4.767) → 3 (10.783)   |
+| FAMAS-F3 (famasF3)                       | orbisStrikeLead |  13.317 |     51.439 | 1 (0.000)                            |
+| FAMAS-F3 (famasF3)                       | securityChief   |  19.650 |     45.802 | 1 (0.000) → 2 (6.033) → 3 (13.317)   |
+| M260 (m260)                              | lind            |  21.850 |    118.993 | 1 (0.000) → 2 (9.100) → 3 (16.183)   |
+| M260 (m260)                              | orbisDirector   |   5.600 |    128.571 | 1 (0.000) → 2 (1.267) → 3 (3.517)    |
+| M260 (m260)                              | orbisStrikeLead |   3.517 |    194.787 | 1 (0.000)                            |
+| M260 (m260)                              | securityChief   |   6.517 |    138.107 | 1 (0.000) → 2 (1.600) → 3 (4.183)    |
 | Pistolet (pistol)                        | lind            |  43.517 |     59.747 | 1 (0.000) → 2 (16.767) → 3 (32.767)  |
 | Pistolet (pistol)                        | orbisDirector   |   8.767 |     82.129 | 1 (0.000) → 2 (1.767) → 3 (5.767)    |
 | Pistolet (pistol)                        | orbisStrikeLead |   7.767 |     88.197 | 1 (0.000)                            |
 | Pistolet (pistol)                        | securityChief   |  13.267 |     67.839 | 1 (0.000) → 2 (2.267) → 3 (7.767)    |
+| QBZ-195 (qbz195)                         | lind            |  38.050 |     68.331 | 1 (0.000) → 2 (12.550) → 3 (28.950)  |
+| QBZ-195 (qbz195)                         | orbisDirector   |  10.383 |     69.342 | 1 (0.000) → 2 (1.483) → 3 (6.683)    |
+| QBZ-195 (qbz195)                         | orbisStrikeLead |   7.017 |     97.625 | 1 (0.000)                            |
+| QBZ-195 (qbz195)                         | securityChief   |  12.350 |     72.874 | 1 (0.000) → 2 (1.883) → 3 (7.083)    |
 | Rewolwer (revolver)                      | lind            |  26.183 |     99.300 | 1 (0.000) → 2 (8.983) → 3 (20.417)   |
 | Rewolwer (revolver)                      | orbisDirector   |   5.350 |    134.579 | 1 (0.000) → 2 (1.083) → 3 (3.217)    |
 | Rewolwer (revolver)                      | orbisStrikeLead |   3.217 |    212.953 | 1 (0.000)                            |
 | Rewolwer (revolver)                      | securityChief   |   6.417 |    140.260 | 1 (0.000) → 2 (1.617) → 3 (4.283)    |
-| Karabin (rifle)                          | lind            |  76.917 |     33.803 | 1 (0.000) → 2 (30.717) → 3 (58.817)  |
-| Karabin (rifle)                          | orbisDirector   |  18.917 |     38.062 | 1 (0.000) → 2 (4.817) → 3 (12.617)   |
-| Karabin (rifle)                          | orbisStrikeLead |  16.917 |     40.493 | 1 (0.000)                            |
-| Karabin (rifle)                          | securityChief   |  24.817 |     36.266 | 1 (0.000) → 2 (6.817) → 3 (16.617)   |
+| M417N (rifle)                            | lind            |  42.217 |     61.587 | 1 (0.000) → 2 (16.817) → 3 (32.817)  |
+| M417N (rifle)                            | orbisDirector   |   9.017 |     79.852 | 1 (0.000) → 2 (1.717) → 3 (5.817)    |
+| M417N (rifle)                            | orbisStrikeLead |   7.617 |     89.934 | 1 (0.000)                            |
+| M417N (rifle)                            | securityChief   |  13.717 |     65.614 | 1 (0.000) → 2 (2.217) → 3 (8.017)    |
+| SCAR-X (scarX)                           | lind            |  32.083 |     81.039 | 1 (0.000) → 2 (10.517) → 3 (24.817)  |
+| SCAR-X (scarX)                           | orbisDirector   |   8.083 |     89.072 | 1 (0.000) → 2 (1.350) → 3 (5.117)    |
+| SCAR-X (scarX)                           | orbisStrikeLead |   4.983 |    137.458 | 1 (0.000)                            |
+| SCAR-X (scarX)                           | securityChief   |  10.783 |     83.462 | 1 (0.000) → 2 (1.617) → 3 (7.017)    |
 | Rozpraszacz (scatter)                    | lind            |  33.183 |     78.353 | 1 (0.000) → 2 (11.683) → 3 (24.850)  |
 | Rozpraszacz (scatter)                    | orbisDirector   |   8.183 |     87.984 | 1 (0.000) → 2 (2.017) → 3 (5.350)    |
 | Rozpraszacz (scatter)                    | orbisStrikeLead |   5.350 |    128.037 | 1 (0.000)                            |
@@ -582,6 +767,10 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Snajperka (sniper)                       | orbisDirector   |   6.267 |    114.894 | 1 (0.000) → 2 (1.267) → 3 (3.767)    |
 | Snajperka (sniper)                       | orbisStrikeLead |   3.767 |    181.858 | 1 (0.000)                            |
 | Snajperka (sniper)                       | securityChief   |   6.267 |    143.617 | 1 (0.000) → 2 (1.267) → 3 (3.767)    |
+| SVD-30 (svd30)                           | lind            |  25.317 |    102.699 | 1 (0.000) → 2 (7.917) → 3 (19.050)   |
+| SVD-30 (svd30)                           | orbisDirector   |   7.450 |     96.644 | 1 (0.000) → 2 (0.950) → 3 (4.317)    |
+| SVD-30 (svd30)                           | orbisStrikeLead |   4.083 |    167.755 | 1 (0.000)                            |
+| SVD-30 (svd30)                           | securityChief   |   7.917 |    113.684 | 1 (0.000) → 2 (1.183) → 3 (4.783)    |
 | Błyskawica (chain)                       | lind            |       ∞ |      0.000 | 1 (0.000)                            |
 | Błyskawica (chain)                       | orbisDirector   |       ∞ |      0.000 | 1 (0.000)                            |
 | Błyskawica (chain)                       | orbisStrikeLead |       ∞ |      0.000 | 1 (0.000)                            |

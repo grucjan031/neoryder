@@ -109,7 +109,9 @@ describe('dane meta F4 przechodzą schematy', () => {
     ).toEqual([...loaded.keys()]);
     const starter = new Set(progression.starter.unlocks);
     const expected = [
-      ...[...weaponDefinitions.keys()].map((id) => `weapon:${id}`),
+      ...[...weaponDefinitions.values()]
+        .filter((weapon) => weapon.source !== 'drop')
+        .map((weapon) => `weapon:${weapon.id}`),
       ...[...powerDefinitions.keys()].map((id) => `power:${id}`),
       ...[...bladeDefinitions.keys()].map((id) => `blade:${id}`),
       'slot:power2',
@@ -139,7 +141,11 @@ describe('dane meta F4 przechodzą schematy', () => {
       if (unlock.cost.data !== undefined && !unlock.id.startsWith('slot:')) {
         expect(unlock.cost.data).toBeGreaterThanOrEqual(80);
         expect(unlock.cost.data).toBeLessThanOrEqual(
-          unlock.id.startsWith('module:') ? 240 : 200,
+          unlock.id.startsWith('module:')
+            ? 240
+            : unlock.id.startsWith('weapon:')
+              ? 450
+              : 200,
         );
       }
     }

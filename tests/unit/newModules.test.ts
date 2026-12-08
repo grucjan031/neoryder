@@ -64,14 +64,14 @@ describe('nowe moduły warsztatu', () => {
     const weapon = moddedWeapon('rifle', ['drumCell', 'suppressor']);
     expect(weapon).toMatchObject({
       recoilScale: 0.8,
-      heatPerShot: 9,
-      projectileSpeed: 67.5,
+      heatPerShot: 3.06,
+      projectileSpeed: 297,
       heatCapacityScale: 1.6,
     });
     if (weapon?.fireMode !== 'projectile')
       throw new Error('Test wymaga karabinu');
-    expect(weapon.spreadDeg).toBeCloseTo(0.935);
-    expect(weapon.fireRateHz).toBeCloseTo(9.2);
+    expect(weapon.spreadDeg).toBeCloseTo(1.7);
+    expect(weapon.fireRateHz).toBeCloseTo(10.58);
   });
 
   it.each([

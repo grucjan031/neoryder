@@ -130,7 +130,7 @@ it('registers, loads scene data, switches on weapon1..3 pressed and retains heat
   expect(scene.query('weapon')).toBe('rifle');
   expect(scene.query('heat')).toBe(0);
   scene.step(SIM_DT, firing);
-  expect(scene.query('heat')).toBe(10);
+  expect(scene.query('heat')).toBe(3.4);
   scene.step(SIM_DT, { ...input, pressed: new Set(['weapon3']) });
   expect(scene.query('weapon')).toBe('scatter');
   scene.step(SIM_DT, firing);
@@ -139,6 +139,15 @@ it('registers, loads scene data, switches on weapon1..3 pressed and retains heat
   scene.step(SIM_DT, { ...input, pressed: new Set(['weapon1']) });
   expect(scene.query('heat')).toBe(9);
   expect(scene.query('weaponHeat')).toEqual({
+    acrX: 0,
+    ak94: 0,
+    ar19: 0,
+    augA9: 0,
+    famasF3: 0,
+    m260: 0,
+    qbz195: 0,
+    scarX: 0,
+    svd30: 0,
     beam: 0,
     blaster: 0,
     arcCaster: 0,
@@ -148,7 +157,7 @@ it('registers, loads scene data, switches on weapon1..3 pressed and retains heat
     revolver: 0,
     smg: 0,
     pistol: 9,
-    rifle: 10,
+    rifle: 3.4,
     scatter: 28,
     sniper: 0,
   });

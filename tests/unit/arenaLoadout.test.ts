@@ -279,7 +279,7 @@ it('switches only on presses, emits the new heat immediately and keeps heat per 
   bus.on('weapon_switched', (event) => events.push(event));
   bus.on('heat_changed', (event) => events.push(event));
   scene.step(SIM_DT, firing);
-  expect(scene.query('heat')).toBe(10);
+  expect(scene.query('heat')).toBe(3.4);
   events.length = 0;
   scene.step(SIM_DT, { ...idle, held: new Set(['weapon3']) });
   expect(scene.query('weapon')).toBe('rifle');
@@ -297,9 +297,9 @@ it('switches only on presses, emits the new heat immediately and keeps heat per 
     document.querySelector('.hud__meter--heat .hud__value')?.textContent,
   ).toBe('28 / 100');
   scene.step(SIM_DT, press('weapon2'));
-  expect(scene.query('heat')).toBe(10);
+  expect(scene.query('heat')).toBe(3.4);
   expect(scene.query('weaponHeat')).toEqual({
-    rifle: 10,
+    rifle: 3.4,
     scatter: 28,
   });
   scene.step(SIM_DT, press('weapon3'));
