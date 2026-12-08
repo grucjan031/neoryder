@@ -1,0 +1,35 @@
+{
+  "kicker": "Post-run reward",
+  "title": "Pick one card",
+  "hint": "The reward waits until you claim it. Pick a card with the mouse or keys 1, 2, 3 and Enter.",
+  "rarity": {
+    "weapon": "Dropped weapon",
+    "module": "Attachment",
+    "xp": "Stock",
+    "data": "Stock"
+  },
+  "weaponFallback": "A new weapon for the armory.",
+  "fits": "Fits: {weapons}",
+  "fitsMore": "{weapons} and {n} more",
+  "slots": {
+    "muzzle": "Muzzle",
+    "cell": "Cell",
+    "optic": "Optic",
+    "grip": "Underbarrel"
+  },
+  "xpName": "Experience",
+  "xpDescription": "Counts toward your character level.",
+  "dataName": "Data",
+  "dataDescription": "Currency for workshop purchases.",
+  "amount": "+{n}",
+  "choose": "Claim card {n}",
+  "claiming": "Saving your choice…",
+  "claimed": "Claimed: {name}.",
+  "saveError": "Could not save your choice. Try again.",
+  "keys": "{choice1} {choice2} {choice3}",
+  "select": "Select",
+  "confirm": "Claim",
+  "debugNone": "none",
+  "debugEmpty": "No reward waiting. Use: reward roll",
+  "debugUsage": "Usage: reward claim <card number>"
+}

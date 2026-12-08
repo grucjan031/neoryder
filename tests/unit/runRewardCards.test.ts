@@ -1,0 +1,360 @@
+import { describe, expect, it } from 'vitest';
+import { EventBus } from '../../src/core/events';
+import { Rng } from '../../src/core/rng';
+import { createMemorySaveStore, SAVE_VERSION } from '../../src/core/save';
+import type { RunSummary } from '../../src/core/runTypes';
+import type { RewardCard } from '../../src/core/metaTypes';
+import { weaponDefinitions } from '../../src/combat/weapons/weaponSchema';
+import { MetaManager } from '../../src/progression/meta';
+import {
+  loadMetaManagerStrict,
+  saveMetaManager,
+} from '../../src/progression/metaSave';
+import { metaStateSchema } from '../../src/progression/metaStateSchema';
+import { moduleDefinitions } from '../../src/progression/moduleSchema';
+import { createStarterMetaState } from '../../src/progression/progressionSchema';
+import {
+  claimRewardCard,
+  dropWeaponPool,
+  modulePool,
+  rollRunRewardCards,
+  runRewardsConfig,
+  runRewardsConfigSchema,
+  type RewardRollState,
+} from '../../src/progression/runRewardCards';
+
+const DROPS = ['acrX', 'm260', 'qbz195', 'svd30'];
+
+const state = (
+  unlocks: readonly string[],
+  extra: Partial<RewardRollState> = {},
+): RewardRollState => ({
+  unlocks,
+  outcome: 'victory',
+  rewardMult: 1,
+  ...extra,
+});
+
+const starterUnlocks = createStarterMetaState().unlocks;
+const everything = [
+  ...starterUnlocks,
+  ...[...weaponDefinitions.keys()].map((id) => `weapon:${id}`),
+  ...[...moduleDefinitions.keys()].map((id) => `module:${id}`),
+];
+
+function summary(seed: string, over: Partial<RunSummary> = {}): RunSummary {
+  return {
+    outcome: 'victory',
+    seed,
+    loadoutId: 'custom',
+    elapsedS: 120,
+    kills: 10,
+    roomsCleared: 3,
+    elitesCleared: 0,
+    threatLevel: 0,
+    layerReached: 2,
+    implants: [],
+    damage: { melee: 0, power: 0, gun: 0, other: 0 },
+    ...over,
+  };
+}
+
+describe('losowanie kart nagrody po runie', () => {
+  it('jest deterministyczne dla tego samego seeda i stanu', () => {
+    const a = rollRunRewardCards(
+      state(starterUnlocks),
+      new Rng('seed').fork('x'),
+    );
+    const b = rollRunRewardCards(
+      state(starterUnlocks),
+      new Rng('seed').fork('x'),
+    );
+    expect(a).toEqual(b);
+    expect(a).toHaveLength(3);
+  });
+
+  it('nie powtarza kart w jednym wyborze i bierze najwyżej jedną broń', () => {
+    for (let i = 0; i < 200; i += 1) {
+      const cards = rollRunRewardCards(
+        state(starterUnlocks),
+        new Rng(`seed-${i}`),
+      );
+      expect(new Set(cards.map((card) => card.id)).size).toBe(cards.length);
+      expect(
+        cards.filter((card) => card.kind === 'weapon').length,
+      ).toBeLessThanOrEqual(1);
+    }
+  });
+
+  it('układa karty wg ważności: broń, dodatek, zapas', () => {
+    const order = ['weapon', 'module', 'xp', 'xp'];
+    const rank = (kind: string) => order.indexOf(kind === 'data' ? 'xp' : kind);
+    for (let i = 0; i < 100; i += 1) {
+      const kinds = rollRunRewardCards(
+        state(starterUnlocks),
+        new Rng(`order-${i}`),
+      ).map((card) => rank(card.kind));
+      expect(kinds).toEqual([...kinds].sort((x, y) => x - y));
+    }
+  });
+
+  it('broń pochodzi tylko z dropu i tylko nieposiadana', () => {
+    expect(dropWeaponPool(starterUnlocks)).toEqual(DROPS);
+    expect(dropWeaponPool([...starterUnlocks, 'weapon:svd30'])).toEqual(
+      DROPS.filter((id) => id !== 'svd30'),
+    );
+    const seen = new Set<string>();
+    for (let i = 0; i < 200; i += 1)
+      for (const card of rollRunRewardCards(
+        state([...starterUnlocks, 'weapon:svd30']),
+        new Rng(`w-${i}`),
+      ))
+        if (card.kind === 'weapon') seen.add(card.weaponId);
+    expect(seen.size).toBeGreaterThan(0);
+    expect(seen.has('svd30')).toBe(false);
+    for (const id of seen) expect(DROPS).toContain(id);
+  });
+
+  it('dodatek tylko zgodny z posiadaną bronią i nieodblokowany', () => {
+    const pool = modulePool(starterUnlocks);
+    expect(pool.size).toBeGreaterThan(0);
+    for (const [moduleId, fits] of pool) {
+      const module = moduleDefinitions.get(moduleId)!;
+      expect(fits.length).toBeGreaterThan(0);
+      for (const weaponId of fits) {
+        expect(starterUnlocks).toContain(`weapon:${weaponId}`);
+        const kind = weaponDefinitions.get(weaponId)!.fireMode;
+        expect(
+          module.weaponKinds === undefined || module.weaponKinds.includes(kind),
+        ).toBe(true);
+      }
+    }
+    const unlocked = [...pool.keys()][0]!;
+    expect(
+      modulePool([...starterUnlocks, `module:${unlocked}`]).has(unlocked),
+    ).toBe(false);
+    expect(modulePool([]).size).toBe(0);
+  });
+
+  it('karta dodatku wskazuje broń, do której pasuje', () => {
+    for (let i = 0; i < 50; i += 1)
+      for (const card of rollRunRewardCards(
+        state(starterUnlocks),
+        new Rng(`m-${i}`),
+      ))
+        if (card.kind === 'module') {
+          expect(card.fits.length).toBeGreaterThan(0);
+          expect(modulePool(starterUnlocks).get(card.moduleId)).toEqual(
+            card.fits,
+          );
+        }
+  });
+
+  it('przy pustej puli daje trzy karty zapasu z kwotami z danych i mnożnikiem zagrożenia', () => {
+    const cards = rollRunRewardCards(
+      state(everything, { rewardMult: 1.3 }),
+      new Rng('empty'),
+    );
+    expect(cards.map((card) => card.kind)).toEqual(['xp', 'data', 'xp']);
+    expect(new Set(cards.map((card) => card.id)).size).toBe(3);
+    const [xp, data] = cards as [
+      Extract<RewardCard, { kind: 'xp' }>,
+      Extract<RewardCard, { kind: 'data' }>,
+    ];
+    expect(xp.amount).toBe(Math.round(runRewardsConfig.stock[0]!.amount * 1.3));
+    expect(data.amount).toBe(
+      Math.round(runRewardsConfig.stock[1]!.amount * 1.3),
+    );
+    expect(runRewardsConfig.stock[0]).toMatchObject({
+      kind: 'xp',
+      amount: 120,
+    });
+    expect(runRewardsConfig.stock[1]).toMatchObject({
+      kind: 'data',
+      amount: 90,
+    });
+  });
+
+  it('po śmierci kwoty zapasu są mnożone przez deathStockMult', () => {
+    const win = rollRunRewardCards(state(everything), new Rng('d'));
+    const death = rollRunRewardCards(
+      state(everything, { outcome: 'death' }),
+      new Rng('d'),
+    );
+    expect(runRewardsConfig.deathStockMult).toBe(0.5);
+    win.forEach((card, i) => {
+      const other = death[i]!;
+      if (card.kind === 'xp' || card.kind === 'data')
+        expect(other).toMatchObject({ amount: Math.round(card.amount * 0.5) });
+    });
+  });
+
+  it('uzupełnia zapasem, gdy pula ma mniej niż trzy elementy', () => {
+    // Brak dodatków pasujących do broni: tylko 4 bronie z dropu (najwyżej jedna na wybór).
+    const noModules = state([`weapon:blaster`], {});
+    const cards = rollRunRewardCards(noModules, new Rng('few'), {
+      ...runRewardsConfig,
+      weights: { weapon: 1, module: 0 },
+    });
+    expect(cards.map((c) => c.kind)).toEqual(['weapon', 'xp', 'data']);
+  });
+
+  it('konfiguracja przechodzi walidację zod i odrzuca śmieci', () => {
+    expect(runRewardsConfig.cardCount).toBe(3);
+    expect(runRewardsConfig.weights).toEqual({ weapon: 1, module: 2 });
+    expect(() =>
+      runRewardsConfigSchema.parse({ ...runRewardsConfig, stock: [] }),
+    ).toThrow();
+    expect(() =>
+      runRewardsConfigSchema.parse({ ...runRewardsConfig, extra: 1 }),
+    ).toThrow();
+  });
+
+  it('claimRewardCard opisuje skutek każdego rodzaju karty', () => {
+    expect(
+      claimRewardCard({ id: 'a', kind: 'weapon', weaponId: 'svd30' }),
+    ).toEqual({ unlock: 'weapon:svd30' });
+    expect(
+      claimRewardCard({ id: 'b', kind: 'module', moduleId: 'holo', fits: [] }),
+    ).toEqual({ unlock: 'module:holo' });
+    expect(claimRewardCard({ id: 'c', kind: 'xp', amount: 5 })).toEqual({
+      xp: 5,
+    });
+    expect(claimRewardCard({ id: 'd', kind: 'data', amount: 7 })).toEqual({
+      data: 7,
+    });
+  });
+});
+
+describe('nagroda po runie w MetaManager', () => {
+  it('applyRun losuje karty i zapisuje je w pendingRewardChoice', () => {
+    const meta = new MetaManager(createStarterMetaState());
+    const runId = 'seed-a:1';
+    meta.applyRun(summary('seed-a'), runId);
+    const pending = meta.pendingRewardChoice!;
+    expect(pending.runId).toBe(runId);
+    expect(pending.cards).toHaveLength(3);
+    // ten sam run (seed + runId) i ten sam stan: te same karty
+    const again = new MetaManager(createStarterMetaState());
+    again.applyRun(summary('seed-a'), runId);
+    expect(again.pendingRewardChoice).toEqual(pending);
+  });
+
+  it('daje wybór po śmierci, a po misji fabularnej nie', () => {
+    const death = new MetaManager(createStarterMetaState());
+    death.applyRun(summary('s', { outcome: 'death' }), 's:1');
+    expect(death.pendingRewardChoice?.cards).toHaveLength(3);
+    const mission = new MetaManager(createStarterMetaState());
+    mission.applyRun(summary('s', { missionId: 'm1-podwojny-pasek' }), 's:2');
+    expect(mission.pendingRewardChoice).toBeNull();
+  });
+
+  it('nie nadpisuje nieodebranego wyboru kolejnym runem', () => {
+    const meta = new MetaManager(createStarterMetaState());
+    meta.applyRun(summary('one'), 'one:1');
+    const first = meta.pendingRewardChoice;
+    meta.applyRun(summary('two'), 'two:2');
+    expect(meta.pendingRewardChoice).toEqual(first);
+  });
+
+  it('claim dodaje broń/dodatek do odblokowań, XP i Dane do walut; jest idempotentny', () => {
+    const events = new EventBus();
+    const claimed: string[] = [];
+    events.on('reward_card_claimed', ({ card }) => claimed.push(card.id));
+    for (const kind of ['weapon', 'module', 'xp', 'data'] as const) {
+      const meta = new MetaManager(createStarterMetaState(), events);
+      meta.applyRun(summary('k'), 'k:1');
+      const pending = {
+        runId: 'k:1',
+        cards: [
+          { id: 'weapon:svd30', kind: 'weapon', weaponId: 'svd30' },
+          {
+            id: 'module:holo',
+            kind: 'module',
+            moduleId: 'holo',
+            fits: ['blaster'],
+          },
+          { id: 'xp:stock0', kind: 'xp', amount: 50 },
+          { id: 'data:stock1', kind: 'data', amount: 40 },
+        ] satisfies RewardCard[],
+      };
+      const raw = meta.serialize();
+      raw.pendingRewardChoice = pending;
+      const loaded = MetaManager.restore(raw, events);
+      const before = loaded.state;
+      const card = pending.cards.find((c) => c.kind === kind)!;
+      expect(loaded.claimRunRewardCard('k:1', card.id)).toMatchObject({ kind });
+      const after = loaded.state;
+      expect(after.pendingRewardChoice).toBeNull();
+      if (kind === 'weapon') expect(after.unlocks).toContain('weapon:svd30');
+      if (kind === 'module') expect(after.unlocks).toContain('module:holo');
+      expect(after.xp - before.xp).toBe(kind === 'xp' ? 50 : 0);
+      expect(after.data - before.data).toBe(kind === 'data' ? 40 : 0);
+      // drugie odebranie nic nie zmienia
+      expect(loaded.claimRunRewardCard('k:1', card.id)).toBeNull();
+      expect(loaded.state).toEqual(after);
+    }
+    expect(claimed).toEqual([
+      'weapon:svd30',
+      'module:holo',
+      'xp:stock0',
+      'data:stock1',
+    ]);
+  });
+
+  it('odrzuca nieznaną kartę i obcy runId', () => {
+    const meta = new MetaManager(createStarterMetaState());
+    meta.applyRun(summary('x'), 'x:1');
+    expect(() => meta.claimRunRewardCard('x:1', 'nie-ma')).toThrow();
+    expect(
+      meta.claimRunRewardCard('inny:2', meta.pendingRewardChoice!.cards[0]!.id),
+    ).toBeNull();
+    expect(meta.pendingRewardChoice).not.toBeNull();
+  });
+
+  it('broń z dropu nie jest do kupienia', () => {
+    const meta = new MetaManager(createStarterMetaState());
+    meta.debugAddData(100000);
+    meta.debugAddCores(100000);
+    meta.debugAddXp(100000);
+    for (const id of DROPS)
+      expect(() => meta.buyUnlock(`weapon:${id}`)).toThrow(/nagrody po runie/);
+    expect(meta.state.unlocks).not.toContain('weapon:svd30');
+  });
+
+  it('wybór przetrwa zapis i odczyt', async () => {
+    const store = createMemorySaveStore();
+    const meta = new MetaManager(createStarterMetaState());
+    meta.applyRun(summary('p'), 'p:1');
+    await saveMetaManager(store, meta);
+    const restored = await loadMetaManagerStrict(store);
+    expect(restored.pendingRewardChoice).toEqual(meta.pendingRewardChoice);
+  });
+
+  it('uszkodzona nagroda w zapisie nie unieważnia reszty meta', () => {
+    const raw = {
+      ...createStarterMetaState(),
+      xp: 77,
+      pendingRewardChoice: {
+        runId: 'a',
+        cards: [{ id: 'z', kind: 'weapon', weaponId: 'nie-ma' }],
+      },
+    };
+    const parsed = metaStateSchema.parse(raw);
+    expect(parsed.xp).toBe(77);
+    expect(parsed.pendingRewardChoice).toBeNull();
+  });
+
+  it('debugRollRewardChoice zastępuje czekający wybór', () => {
+    const meta = new MetaManager(createStarterMetaState());
+    const roll = meta.debugRollRewardChoice();
+    expect(roll.cards).toHaveLength(3);
+    expect(meta.pendingRewardChoice).toEqual(roll);
+  });
+});
+
+describe('wersja zapisu', () => {
+  it('SAVE_VERSION to 9 (migracja v8 -> v9 jest w reliability.test.ts)', () => {
+    expect(SAVE_VERSION).toBe(9);
+  });
+});

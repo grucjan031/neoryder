@@ -1,0 +1,286 @@
+import { z } from 'zod';
+import textData from '../data/ui/runRewardChoice.pl.json';
+import { format } from '../core/i18n';
+import type { RewardCard, RewardCardKind } from '../core/metaTypes';
+import { weaponDefinitions } from '../combat/weapons/weaponSchema';
+import { moduleDefinitions } from '../progression/moduleSchema';
+import { WeaponPreview, canCreateWeaponPreview } from '../render/weaponPreview';
+import { createActionBar } from './components/actionBar';
+import { el } from './components/dom';
+import { playUiSound } from '../audio/uiSounds';
+import './runRewardChoice.css';
+
+const text = z
+  .object({
+    kicker: z.string(),
+    title: z.string(),
+    hint: z.string(),
+    rarity: z.object({
+      weapon: z.string(),
+      module: z.string(),
+      xp: z.string(),
+      data: z.string(),
+    }),
+    weaponFallback: z.string(),
+    fits: z.string(),
+    fitsMore: z.string(),
+    slots: z.object({
+      muzzle: z.string(),
+      cell: z.string(),
+      optic: z.string(),
+      grip: z.string(),
+    }),
+    xpName: z.string(),
+    xpDescription: z.string(),
+    dataName: z.string(),
+    dataDescription: z.string(),
+    amount: z.string(),
+    choose: z.string(),
+    claiming: z.string(),
+    claimed: z.string(),
+    saveError: z.string(),
+    keys: z.string(),
+    select: z.string(),
+    confirm: z.string(),
+    debugNone: z.string(),
+    debugEmpty: z.string(),
+    debugUsage: z.string(),
+  })
+  .parse(textData);
+
+export const rewardChoiceText = text;
+
+/** Teksty karty: nazwa, opis, dodatkowa linia i duża liczba. Nowy rodzaj karty = nowa gałąź. */
+export interface RewardCardView {
+  kind: RewardCardKind;
+  rarity: string;
+  name: string;
+  description: string;
+  detail?: string;
+  /** Duża liczba na karcie (XP, Dane). */
+  amount?: string;
+  /** Broń do podglądu 3D i dodatki założone na niej. */
+  preview?: { weaponId: string; moduleIds: string[] };
+}
+
+function weaponNames(ids: readonly string[]): string {
+  const names = ids.map((id) => weaponDefinitions.get(id)?.name ?? id);
+  const shown = names.slice(0, 2).join(', ');
+  return names.length > 2
+    ? format(text.fitsMore, { weapons: shown, n: names.length - 2 })
+    : shown;
+}
+
+export function rewardCardView(card: RewardCard): RewardCardView {
+  switch (card.kind) {
+    case 'weapon': {
+      const weapon = weaponDefinitions.get(card.weaponId);
+      return {
+        kind: card.kind,
+        rarity: text.rarity.weapon,
+        name: weapon?.name ?? card.weaponId,
+        description: weapon?.role ?? text.weaponFallback,
+        preview: { weaponId: card.weaponId, moduleIds: [] },
+      };
+    }
+    case 'module': {
+      const module = moduleDefinitions.get(card.moduleId);
+      const fit = card.fits[0];
+      return {
+        kind: card.kind,
+        rarity: text.rarity.module,
+        name: module?.name ?? card.moduleId,
+        description: module?.description ?? '',
+        detail: `${module ? text.slots[module.slot] + ' · ' : ''}${format(text.fits, { weapons: weaponNames(card.fits) })}`,
+        preview: fit
+          ? { weaponId: fit, moduleIds: [card.moduleId] }
+          : undefined,
+      };
+    }
+    case 'xp':
+      return {
+        kind: card.kind,
+        rarity: text.rarity.xp,
+        name: text.xpName,
+        description: text.xpDescription,
+        amount: format(text.amount, { n: card.amount }),
+      };
+    case 'data':
+      return {
+        kind: card.kind,
+        rarity: text.rarity.data,
+        name: text.dataName,
+        description: text.dataDescription,
+        amount: format(text.amount, { n: card.amount }),
+      };
+    default: {
+      const unknown: never = card;
+      throw new Error(`Nieznana karta nagrody: ${JSON.stringify(unknown)}`);
+    }
+  }
+}
+
+export interface RewardChoiceOptions {
+  cards: readonly RewardCard[];
+  /** Odbiera kartę (zapis meta); odrzucenie pokazuje błąd i pozwala wybrać ponownie. */
+  claim(card: RewardCard): Promise<void>;
+  parent?: HTMLElement;
+}
+
+export interface RewardChoiceHandle {
+  readonly root: HTMLElement;
+  dispose(): void;
+}
+
+/**
+ * Nakładka wyboru nagrody po runie: karty obok siebie, mysz, klawisze 1/2/3 + Enter i pad
+ * (przez nawigację ekranów). Nie ma przycisku zamknięcia: wybór jest zawsze do odebrania.
+ */
+export function showRunRewardChoice(
+  options: RewardChoiceOptions,
+): RewardChoiceHandle {
+  const root = el('div', 'reward-choice ui-scope');
+  root.setAttribute('role', 'dialog');
+  root.setAttribute('aria-modal', 'true');
+  root.dataset.testid = 'reward-choice';
+  const panel = el('div', 'reward-choice__panel ui-panel');
+  const head = el('div', 'reward-choice__head');
+  const title = el('h2', 'ui-title reward-choice__title', text.title);
+  title.id = 'reward-choice-title';
+  root.setAttribute('aria-labelledby', title.id);
+  head.append(el('p', 'ui-kicker', text.kicker), title);
+  const hint = el('p', 'reward-choice__hint', text.hint);
+  const grid = el('div', 'reward-choice__grid');
+  const status = el('p', 'reward-choice__status');
+  status.setAttribute('role', 'status');
+  panel.append(head, hint, grid, status);
+  const bar = createActionBar([
+    {
+      keys: text.keys,
+      padKeys: '{navigate}',
+      label: text.select,
+      decorative: true,
+    },
+    { keys: '{confirm}', label: text.confirm, decorative: true },
+  ]);
+  const barWrap = el('div', 'reward-choice__bar');
+  barWrap.append(bar.root);
+  panel.append(barWrap);
+  root.append(panel);
+
+  const previews: WeaponPreview[] = [];
+  const buttons: HTMLButtonElement[] = [];
+  let busy = false;
+  let disposed = false;
+  let selected = 0;
+
+  const lock = (value: boolean): void => {
+    busy = value;
+    for (const button of buttons) button.disabled = value;
+  };
+
+  const claim = async (
+    card: RewardCard,
+    view: RewardCardView,
+  ): Promise<void> => {
+    if (busy || disposed) return;
+    lock(true);
+    status.textContent = text.claiming;
+    try {
+      await options.claim(card);
+    } catch (error) {
+      console.warn('Nie można odebrać nagrody po runie.', error);
+      if (disposed) return;
+      lock(false);
+      status.textContent = text.saveError;
+      buttons[selected]?.focus();
+      return;
+    }
+    status.textContent = format(text.claimed, { name: view.name });
+    handle.dispose();
+  };
+
+  options.cards.forEach((card, index) => {
+    const view = rewardCardView(card);
+    const button = el('button', `reward-card reward-card--${view.kind}`);
+    button.type = 'button';
+    button.dataset.testid = 'reward-card';
+    button.dataset.cardId = card.id;
+    button.dataset.kind = card.kind;
+    button.style.setProperty('--reveal-index', String(index));
+    button.setAttribute(
+      'aria-label',
+      `${format(text.choose, { n: index + 1 })}: ${view.name}`,
+    );
+    const art = el('div', 'reward-card__art');
+    if (view.preview && canCreateWeaponPreview()) {
+      try {
+        const canvas = el('canvas', 'reward-card__canvas');
+        art.append(canvas);
+        const preview = new WeaponPreview(canvas);
+        previews.push(preview);
+        void preview.show(view.preview.weaponId, view.preview.moduleIds);
+      } catch {
+        art.replaceChildren(
+          el('span', 'reward-card__glyph', view.name.slice(0, 3)),
+        );
+      }
+    } else if (view.amount)
+      art.append(el('span', 'reward-card__amount', view.amount));
+    else art.append(el('span', 'reward-card__glyph', view.name.slice(0, 3)));
+    const body = el('div', 'reward-card__body');
+    body.append(
+      el('span', 'reward-card__rarity', view.rarity),
+      el('span', 'reward-card__name', view.name),
+      el('span', 'reward-card__desc', view.description),
+    );
+    if (view.detail)
+      body.append(el('span', 'reward-card__detail', view.detail));
+    button.append(el('span', 'reward-card__key', String(index + 1)), art, body);
+    button.addEventListener('click', () => {
+      selected = index;
+      playUiSound('confirm');
+      void claim(card, view);
+    });
+    button.addEventListener('focus', () => {
+      selected = index;
+    });
+    buttons.push(button);
+    grid.append(button);
+  });
+
+  const onKey = (event: KeyboardEvent): void => {
+    if (event.repeat || event.ctrlKey || event.altKey || event.metaKey) return;
+    const index = ['Digit1', 'Digit2', 'Digit3'].indexOf(event.code);
+    if (index >= 0 && buttons[index]) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      buttons[index]!.focus();
+      return;
+    }
+    if (event.code === 'Enter' || event.code === 'NumpadEnter') {
+      event.stopImmediatePropagation();
+      // Fokus na karcie: Enter robi natywny klik; bez fokusu potwierdza ostatnio wybraną.
+      if (!buttons.includes(document.activeElement as HTMLButtonElement)) {
+        event.preventDefault();
+        buttons[selected]?.click();
+      }
+    }
+  };
+  window.addEventListener('keydown', onKey, true);
+
+  const handle: RewardChoiceHandle = {
+    root,
+    dispose() {
+      if (disposed) return;
+      disposed = true;
+      window.removeEventListener('keydown', onKey, true);
+      for (const preview of previews) preview.dispose();
+      root.remove();
+    },
+  };
+  (options.parent ?? document.body).append(root);
+  document.exitPointerLock?.();
+  buttons[0]?.focus();
+  return handle;
+}

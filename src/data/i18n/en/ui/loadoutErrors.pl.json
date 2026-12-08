@@ -1,5 +1,7 @@
 {
   "unavailableModule": "This module is unavailable for extraction.",
+  "dropOnly": "This weapon only drops as a post-run reward.",
+  "unknownRewardCard": "Unknown reward card.",
   "ally": "Ally unavailable.",
   "unlocked": "Already unlocked.",
   "data": "Not enough Data.",

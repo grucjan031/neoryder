@@ -2,6 +2,7 @@ import type { SaveStore } from '../core/save';
 import { registerAllyProgressCommands } from '../allies/sceneProgress';
 import type { MetaManager } from '../progression/meta';
 import { saveMetaManager } from '../progression/metaSave';
+import rewardChoiceText from '../data/ui/runRewardChoice.pl.json';
 
 export interface CommandHost {
   register(
@@ -34,7 +35,11 @@ export function registerMetaCommands(
   host: CommandHost | undefined,
   manager: MetaManager,
   store: SaveStore,
-  options: { allies?: boolean } = {},
+  options: {
+    allies?: boolean;
+    /** Wołane po `reward roll` i `reward claim` (odświeżenie nakładki wyboru). */
+    onRewardChoice?: () => void;
+  } = {},
 ): MetaCommandsHandle {
   const offs: (() => void)[] = [];
   let pending: Promise<void> = Promise.resolve();
@@ -107,6 +112,44 @@ export function registerMetaCommands(
       persist();
       return `Naszywki: ${manager.state.achievements.unlocked.length}`;
     },
+  );
+  const describeChoice = (): string => {
+    const pending = manager.pendingRewardChoice;
+    if (!pending) return rewardChoiceText.debugEmpty;
+    return pending.cards
+      .map((card, index) => `${index + 1}. ${card.id}`)
+      .join(' | ');
+  };
+  register(
+    'reward roll',
+    'reward roll — wylosuj wybór nagrody po runie',
+    () => {
+      manager.debugRollRewardChoice();
+      persist();
+      options.onRewardChoice?.();
+      return describeChoice();
+    },
+  );
+  register(
+    'reward claim',
+    'reward claim <numer> — odbierz kartę z czekającego wyboru',
+    (args) => {
+      const pending = manager.pendingRewardChoice;
+      const card = pending?.cards[Number(args[0]) - 1];
+      if (!pending || !card || args.length !== 1)
+        return pending
+          ? rewardChoiceText.debugUsage
+          : rewardChoiceText.debugEmpty;
+      manager.claimRunRewardCard(pending.runId, card.id);
+      persist();
+      options.onRewardChoice?.();
+      return `Odebrano: ${card.id}`;
+    },
+  );
+  register(
+    'reward legendary',
+    'reward legendary — fragment legendy (jeszcze niedostępny)',
+    () => rewardChoiceText.debugNone,
   );
   register('meta reset', 'meta reset — stan startowy meta', () => {
     manager.debugReset();

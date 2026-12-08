@@ -114,6 +114,7 @@ export function createStarterMetaState(
     talents: [...starter.talents],
     unlocks: [...starter.unlocks],
     pendingExtractions: [],
+    pendingRewardChoice: null,
     savedBuilds: [],
     loadout: {
       cores: { ...starter.loadout.cores },

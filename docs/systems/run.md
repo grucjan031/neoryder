@@ -113,6 +113,10 @@ Sprawdzenie ręczne: `?scene=run&debug=1&seed=economy`, `run clear`, wybór nagr
 
 Podsumowanie runu pokazuje wynik, czas symulacji, zabójstwa, pokoje, warstwę, implanty, seed i obrażenia według czterech ścieżek. „Nowy run" zachowuje build i losuje nowy seed (cztery losowe liczby 32-bitowe zapisane szesnastkowo i połączone `-`, z `crypto.getRandomValues`); w trybie areny zachowuje też `mode`, a ekwipunek z kryjówki wraca jako `loadout=meta`. Menu prowadzi pod `/`. Do kontroli służą `?scene=run` i komendy `run end win|lose`.
 
+## Nagroda po runie (wybór 1 z 3)
+
+Po potwierdzonym zapisie meta podsumowanie runu (nie misji i nie wyzwania dnia) pokazuje nakładkę `src/ui/runRewardChoice.ts`: trzy karty (broń z dropu bursztyn, dodatek zieleń, zapas szara biel), wybór myszą, klawiszami 1/2/3 + Enter i padem; bez przycisku zamknięcia. Odebranie zapisuje meta na kopii (błąd zapisu zostawia nakładkę). Gdy gracz opuści podsumowanie bez wyboru (zamknięcie gry), wybór czeka w meta i nakładka pojawia się w kryjówce przed odprawą. Animacja odsłonięcia ≤ 0,8 s, wyłączana przez `prefers-reduced-motion` i ustawienie ograniczenia ruchu. Szczegóły: `docs/systems/meta.md`.
+
 ## F4-06: start z kryjówki i nagrody meta
 
 `?scene=run&loadout=meta` startuje run z `MetaState` (ekwipunek, talenty, Poziom zagrożenia, `loadoutId: 'custom'`); presety `?loadout=<id>` działają jak w F3. Przy `run_ended` `RunScene` zapisuje ślad `ended` w zapisie runu, a następnie `applyRun` → zapis meta → `clearRun` (każdy run; `applyRun` jest idempotentne po `runId`), a podsumowanie pokazuje nagrody i przycisk „Wróć do kryjówki”. Tagi i nazwę ekwipunku w ekranach bierze z `RunState.loadout`, nie z presetu. Rozliczenie, które nie skończy się w `tuning.run.rewardSaveTimeoutS` (10 s), pokazuje błąd i pozwala ponowić; błąd walidacji (`apply`) pozwala tylko „Porzucić nagrodę”. Szczegóły: `docs/systems/meta.md` („Zapis i integracja z runem”).

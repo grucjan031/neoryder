@@ -20,3 +20,20 @@ export async function waitSimSteps(page: Page, steps: number): Promise<void> {
     { timeout: SIM_TIMEOUT },
   );
 }
+
+/**
+ * Odbiera nagrodę po runie, jeśli nakładka wyboru kart jest widoczna (karta 1 + Enter);
+ * bez nakładki nic nie robi. Wołać przed kliknięciem przycisków podsumowania runu.
+ */
+export async function claimRunReward(page: Page): Promise<void> {
+  const choice = page.locator('.reward-choice');
+  // Nakładka pojawia się razem z nagrodami meta; krótkie oczekiwanie łapie jej opóźnienie.
+  const shown = await choice
+    .waitFor({ state: 'visible', timeout: 5000 })
+    .then(() => true)
+    .catch(() => false);
+  if (!shown) return;
+  await page.keyboard.press('1');
+  await page.keyboard.press('Enter');
+  await choice.waitFor({ state: 'detached', timeout: 15_000 });
+}

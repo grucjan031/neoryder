@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { LOAD_TIMEOUT, waitSimSteps } from './helpers';
+import { LOAD_TIMEOUT, waitSimSteps, claimRunReward } from './helpers';
 
 // Panel debug lil-gui (dev) zasłania prawy dolny róg; ekrany stacji mają tam przyciski.
 test.beforeEach(async ({ page }) => {
@@ -65,6 +65,7 @@ test('naszywki: zwycięstwo daje Pierwsze zwycięstwo w podsumowaniu, panelu kry
   expect(state.unlocked).toContain('pierwsze-zwyciestwo');
   expect(state.counters).toMatchObject({ runs_ended: 1, victories: 1 });
 
+  await claimRunReward(page);
   await page.getByRole('button', { name: 'Wróć do kryjówki' }).click();
   await expect(page).toHaveURL(/scene=hub/);
   await expect

@@ -57,6 +57,7 @@ function fixtures(version: number) {
   meta.data = 45;
   meta.cores = 2;
   const historicalMeta: Record<string, unknown> = { ...meta };
+  if (version < 9) delete historicalMeta.pendingRewardChoice;
   if (version < 7) delete historicalMeta.pendingExtractions;
   if (version < 5) delete historicalMeta.achievements;
   if (version < 4) delete historicalMeta.campaign;
@@ -101,7 +102,7 @@ describe('Niezawodność zapisu', () => {
         saveVersion: SAVE_VERSION,
         createdAt: 100,
         updatedAt: 200,
-        meta: { pendingExtractions: [] },
+        meta: { pendingExtractions: [], pendingRewardChoice: null },
       });
       expect(meta?.meta).toMatchObject(
         version >= 3
@@ -115,6 +116,25 @@ describe('Niezawodność zapisu', () => {
       db.close();
     },
   );
+
+  it('migracja meta v7 -> v9 dopisuje pendingRewardChoice: null i zachowuje wydobycie modułów', async () => {
+    const db = await database();
+    const meta: Record<string, unknown> = {
+      ...createStarterMetaState(),
+      xp: 321,
+      pendingExtractions: [{ runId: 'a:1', moduleIds: ['holo'] }],
+    };
+    delete meta.pendingRewardChoice;
+    await db.put('meta', { saveVersion: 7, createdAt: 5, updatedAt: 6, meta });
+    const loaded = await db.store.loadMeta();
+    expect(loaded?.saveVersion).toBe(9);
+    expect(loaded?.meta.pendingRewardChoice).toBeNull();
+    expect(loaded?.meta.xp).toBe(321);
+    expect(loaded?.meta.pendingExtractions).toEqual([
+      { runId: 'a:1', moduleIds: ['holo'] },
+    ]);
+    db.close();
+  });
 
   it.each(['meta', 'run', 'mission'] as const)(
     'chroni przyszły %s przed zapisem i kasowaniem',

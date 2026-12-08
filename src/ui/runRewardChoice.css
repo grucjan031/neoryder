@@ -1,0 +1,179 @@
+/* Wybór nagrody po runie: trzy karty obok siebie. Bursztyn = broń z dropu, zieleń = dodatek,
+   szara biel = zapas. Bez czerwieni, cyanu i magenty (zarezerwowane dla wrogów, gracza i Rezonansu). */
+.reward-choice {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-run-screen) + 5);
+  display: grid;
+  place-items: center;
+  padding: var(--sp-4);
+  box-sizing: border-box;
+  overflow: auto;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgb(255 181 71 / 10%), transparent 60%),
+    rgb(5 7 11 / 92%);
+  color: var(--c-text);
+  font: 400 var(--fs-14) / 1.5 var(--font-body);
+  color-scheme: dark;
+}
+.reward-choice__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  width: min(66rem, 100%);
+  padding: var(--sp-5) var(--sp-6);
+  box-sizing: border-box;
+}
+.reward-choice__title {
+  margin: 0;
+  font-size: var(--fs-26);
+}
+.reward-choice__hint {
+  margin: 0;
+  color: var(--c-text-muted);
+}
+.reward-choice__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-4);
+}
+.reward-choice__status {
+  min-height: 1.5em;
+  margin: 0;
+  color: var(--c-accent-strong);
+  text-align: center;
+}
+.reward-choice__bar {
+  display: flex;
+  justify-content: center;
+}
+
+.reward-card {
+  --card-accent: var(--c-text-muted);
+  --card-line: var(--c-line-strong);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  min-height: 19rem;
+  padding: var(--sp-4);
+  box-sizing: border-box;
+  border: 1px solid var(--card-line);
+  border-top: 3px solid var(--card-accent);
+  background: var(--c-panel-raise);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background var(--t-fast) var(--ease),
+    border-color var(--t-fast) var(--ease),
+    transform var(--t-fast) var(--ease);
+}
+.reward-card--weapon {
+  --card-accent: var(--c-accent);
+  --card-line: var(--c-accent-line);
+}
+.reward-card--module {
+  --card-accent: var(--c-success);
+  --card-line: var(--c-success-line);
+}
+.reward-card:hover:not(:disabled),
+.reward-card:focus-visible {
+  outline: none;
+  background: var(--c-panel-hover);
+  border-color: var(--card-accent);
+  transform: translateY(-0.2rem);
+  box-shadow: 0 0 1.5rem -0.4rem var(--card-accent);
+}
+.reward-card:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+.reward-card__key {
+  position: absolute;
+  top: var(--sp-2);
+  left: var(--sp-3);
+  color: var(--c-text-faint);
+  font-size: var(--fs-12);
+  letter-spacing: 0.08em;
+}
+.reward-card__art {
+  display: grid;
+  place-items: center;
+  height: 8.5rem;
+  background: rgb(5 7 11 / 55%);
+  border: 1px solid var(--c-line);
+  overflow: hidden;
+}
+.reward-card__canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.reward-card__amount {
+  color: var(--c-warm);
+  font: 700 var(--fs-48) / 1 var(--font-display, var(--font-body));
+  font-variant-numeric: tabular-nums;
+}
+.reward-card__glyph {
+  color: var(--card-accent);
+  font: 700 var(--fs-34) / 1 var(--font-display, var(--font-body));
+  letter-spacing: 0.06em;
+}
+.reward-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+.reward-card__rarity {
+  color: var(--card-accent);
+  font-size: var(--fs-12);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.reward-card__name {
+  color: var(--c-warm);
+  font-size: var(--fs-20);
+  font-weight: 700;
+}
+.reward-card__desc {
+  color: var(--c-text-muted);
+}
+.reward-card__detail {
+  margin-top: auto;
+  color: var(--c-text-faint);
+  font-size: var(--fs-12);
+}
+
+/* Odsłonięcie: karty wchodzą jedna po drugiej, całość ≤ 0,8 s (0,35 s + 2 × 0,15 s). */
+.reward-choice .reward-card {
+  animation: reward-card-reveal 0.35s var(--ease) backwards;
+  animation-delay: calc(var(--reveal-index, 0) * 0.15s);
+}
+@keyframes reward-card-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(1.2rem) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reward-choice .reward-card {
+    animation: none;
+  }
+}
+:root[data-reduce-motion='true'] .reward-choice .reward-card {
+  animation: none;
+}
+@media (max-width: 900px) {
+  .reward-choice__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .reward-card {
+    min-height: 0;
+  }
+}

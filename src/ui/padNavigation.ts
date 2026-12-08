@@ -8,7 +8,7 @@ export const isNavigationButton = (button: number): boolean =>
 const focusable =
   'button, a[href], input:not([type="hidden"]), select, textarea, summary, [tabindex]:not([tabindex="-1"]), [role="tab"]';
 const overlays =
-  '.run-screen, .hub-screen, .hub-map, .sector-map, .build-select, .hud__death, .mission-dialogue-player';
+  '.run-screen, .hub-screen, .hub-map, .sector-map, .build-select, .hud__death, .mission-dialogue-player, .reward-choice';
 
 function visible(node: HTMLElement): boolean {
   for (

@@ -1,0 +1,10 @@
+{
+  "cardCount": 3,
+  "weights": { "weapon": 1, "module": 2 },
+  "stock": [
+    { "kind": "xp", "amount": 120 },
+    { "kind": "data", "amount": 90 },
+    { "kind": "xp", "amount": 180 }
+  ],
+  "deathStockMult": 0.5
+}

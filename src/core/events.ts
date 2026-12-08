@@ -2,7 +2,12 @@ import type { AllyBark } from '../allies/allySchema';
 import type { SquadOrder } from '../allies/orders';
 import type { Vec3 } from './math';
 import type { HeldKind } from '../combat/heldItem';
-import type { HubStationId, LoadoutChoiceInput, RunRewards } from './metaTypes';
+import type {
+  HubStationId,
+  LoadoutChoiceInput,
+  RewardCard,
+  RunRewards,
+} from './metaTypes';
 import type { NodeType, Rarity, RunSummary } from './runTypes';
 import type { StatusApplication } from '../combat/damage/types';
 
@@ -240,6 +245,8 @@ export interface GameEvents {
   level_up: { level: number };
   talents_changed: { talents: readonly string[] };
   unlock_purchased: { id: string };
+  /** Odebrana karta nagrody po runie (wybór 1 z 3). */
+  reward_card_claimed: { runId: string; card: RewardCard };
   loadout_changed: { loadout: LoadoutChoiceInput };
   threat_selected: { level: number };
   /** Tracker w trakcie runu: próg osiągnięcia przekroczony (nagroda dopiero przy rozliczeniu). */

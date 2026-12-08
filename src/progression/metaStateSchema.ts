@@ -1,7 +1,8 @@
 import { droneSelectionSchema } from '../allies/drone/droneSchema';
 import { z } from 'zod';
 import { coreSlotsSchema } from './coreDefinitions';
-import { moduleLootSchema } from './moduleSchema';
+import { moduleDefinitions, moduleLootSchema } from './moduleSchema';
+import { weaponDefinitions } from '../combat/weapons/weaponSchema';
 import {
   MAX_APPLIED_RUN_IDS,
   MAX_LAST_RUNS,
@@ -37,6 +38,35 @@ export const metaRunRecordSchema = z.object({
   rewards: runRewardsSchema,
   achievements: ids.optional(),
 });
+
+const cardId = z.string().min(1);
+/** Karty nagrody po runie; nowy rodzaj karty = nowy wariant unii (i `RewardCard` w `metaTypes`). */
+export const rewardCardSchema = z.discriminatedUnion('kind', [
+  z.object({
+    id: cardId,
+    kind: z.literal('weapon'),
+    weaponId: z.string().refine((id) => weaponDefinitions.has(id)),
+  }),
+  z.object({
+    id: cardId,
+    kind: z.literal('module'),
+    moduleId: z.string().refine((id) => moduleDefinitions.has(id)),
+    fits: ids,
+  }),
+  z.object({ id: cardId, kind: z.literal('xp'), amount: count }),
+  z.object({ id: cardId, kind: z.literal('data'), amount: count }),
+]);
+
+export const pendingRewardChoiceSchema = z
+  .object({
+    runId: z.string().min(1),
+    cards: z.array(rewardCardSchema).min(1).max(6),
+  })
+  .refine(
+    (choice) =>
+      new Set(choice.cards.map((card) => card.id)).size === choice.cards.length,
+    'Powtórzone karty nagrody.',
+  );
 
 /** Strukturalna walidacja stanu meta do zapisu; zawartość (id odblokowań) sprawdza MetaManager i dane. */
 export const metaStateSchema: z.ZodType<MetaState> = z
@@ -94,6 +124,8 @@ export const metaStateSchema: z.ZodType<MetaState> = z
         }),
       )
       .default([]),
+    // Uszkodzona nagroda po runie nie unieważnia reszty zapisu meta.
+    pendingRewardChoice: pendingRewardChoiceSchema.nullable().catch(null),
     loadout: loadoutChoiceSchema,
     savedBuilds: z
       .array(

@@ -357,6 +357,17 @@ istniejące efekty synergii nie dają bonusu do obrażeń tego samego celu z `ov
 Warsztat pokazuje grupę Moduły i selektory slotów przy wybranych broniach;
 zmiana wywołuje `setLoadout` i zapis meta. Usunięcie broni usuwa jej przypisania.
 
+## Nagroda po runie — wybór 1 z 3 kart
+
+Kod: `src/progression/runRewardCards.ts`, dane `src/data/meta/runRewards.json` (zod), UI `src/ui/runRewardChoice.ts`.
+
+- `RewardCard` (`src/core/metaTypes.ts`) to unia po `kind`: `weapon { weaponId }`, `module { moduleId, fits }`, `xp { amount }`, `data { amount }`; każda ma unikalne `id` w wyborze. Nowy rodzaj (np. `legendFragment`) = nowy wariant + schemat w `rewardCardSchema` + gałąź w `rollRunRewardCards`, `claimRewardCard` i `rewardCardView` (kompilator pilnuje kompletności).
+- `rollRunRewardCards(state: { unlocks, outcome, rewardMult }, rng, config): RewardCard[]` — czysta, deterministyczna.
+- `MetaState.pendingRewardChoice?: { runId, cards } | null` (zapis v9). `applyRun` losuje karty (`Rng(seed).fork('rewardCards:<runId>')`) poza misjami fabularnymi; nieodebrany wybór nie jest nadpisywany.
+- `MetaManager.claimRunRewardCard(runId, cardId): RewardCard | null` (idempotentne: brak wyboru tego runu = `null`), `debugRollRewardChoice()`.
+- Zdarzenie `reward_card_claimed { runId, card }`. Komendy debug: `reward roll`, `reward claim <n>`, `reward legendary` (stub).
+- Bronie `source: "drop"` odrzuca `buyUnlock` („Ta broń wypada tylko z nagrody po runie.”).
+
 ## Chwyt i rzut (F2-09)
 
 Uzupełnienia po przeglądzie F2-09:

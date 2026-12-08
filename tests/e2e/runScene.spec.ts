@@ -1,5 +1,10 @@
 import { expect, test } from '@playwright/test';
-import { LOAD_TIMEOUT, SIM_TIMEOUT, waitSimSteps } from './helpers';
+import {
+  LOAD_TIMEOUT,
+  SIM_TIMEOUT,
+  waitSimSteps,
+  claimRunReward,
+} from './helpers';
 
 test('run: kontynuacja po zapisie odtwarza stan mapy', async ({ page }) => {
   test.setTimeout(4 * LOAD_TIMEOUT + 4 * SIM_TIMEOUT);
@@ -254,6 +259,7 @@ test('run: śmierć w pokoju prowadzi do podsumowania i menu', async ({
   await page.evaluate(() => window.__neoryder?.command('hurt 9999'));
   await expect.poll(() => query('screen')).toBe('summary');
   await expect(page.getByText('Porażka', { exact: true })).toBeVisible();
+  await claimRunReward(page);
   await page.getByRole('button', { name: 'Menu', exact: true }).click();
   await expect(page).toHaveURL('/');
   await expect(page.getByRole('button', { name: 'Kontynuuj' })).toBeDisabled();

@@ -20,6 +20,8 @@ import {
   type LoadoutChoiceInput,
   type MetaRunRecord,
   type MetaState,
+  type PendingRewardChoice,
+  type RewardCard,
   type RunRewards,
   type TreeId,
 } from '../core/metaTypes';
@@ -55,6 +57,11 @@ import type { TalentNode, TalentTree } from './talentSchema';
 import { threatLevels } from './threatSchema';
 import type { ThreatLevel } from './threatSchema';
 import { coreDefinitions, coreSlotsSchema } from './coreDefinitions';
+import {
+  claimRewardCard,
+  rollRunRewardCards,
+  runRewardsConfig,
+} from './runRewardCards';
 import { isAvailableUnlock, unlockDefinitions } from './unlocksSchema';
 import type { UnlockDefinition } from './unlocksSchema';
 import {
@@ -64,6 +71,7 @@ import {
 } from './moduleSchema';
 import {
   weaponCategoryOf,
+  weaponDefinitions,
   weaponSlotClass,
 } from '../combat/weapons/weaponSchema';
 import {
@@ -225,6 +233,7 @@ export class MetaManager {
   private current: MetaState;
   private readonly events: EventBus | undefined;
   private readonly rules: MetaRules;
+  private debugRewardRolls = 0;
 
   constructor(
     state: MetaState,
@@ -444,6 +453,53 @@ export class MetaManager {
     this.removeUnlockedModulesFromOffers();
   }
 
+  /** Nagroda po runie czekająca na odebranie (kopia) albo `null`. */
+  get pendingRewardChoice(): PendingRewardChoice | null {
+    return structuredClone(this.current.pendingRewardChoice ?? null);
+  }
+
+  /**
+   * Odbiera kartę z wyboru po runie: broń i dodatek trafiają do odblokowań, XP i Dane do walut.
+   * Idempotentne: brak czekającego wyboru tego runu zwraca `null` bez zmian; nieznana karta to błąd.
+   */
+  claimRunRewardCard(runId: string, cardId: string): RewardCard | null {
+    const pending = this.current.pendingRewardChoice;
+    if (!pending || pending.runId !== runId) return null;
+    const card = pending.cards.find((entry) => entry.id === cardId);
+    if (!card) throw new Error(copy.unknownRewardCard);
+    const levelBefore = this.level;
+    const grant = claimRewardCard(card);
+    if (grant.unlock && !this.isUnlocked(grant.unlock))
+      this.current.unlocks.push(grant.unlock);
+    this.current.xp += grant.xp ?? 0;
+    this.current.data += grant.data ?? 0;
+    this.current.pendingRewardChoice = null;
+    if (card.kind === 'module') this.removeUnlockedModulesFromOffers();
+    for (let level = levelBefore + 1; level <= this.level; level += 1)
+      this.events?.emit('level_up', { level });
+    this.events?.emit('reward_card_claimed', { runId, card });
+    return structuredClone(card);
+  }
+
+  /** Debug: losuje nowy wybór nagrody (zastępuje czekający) z bieżącego stanu meta. */
+  debugRollRewardChoice(): PendingRewardChoice {
+    this.debugRewardRolls += 1;
+    const s = this.current;
+    const runId = `debug-reward:${s.stats.runs}:${this.debugRewardRolls}`;
+    const level = this.rules.threat[s.threat.selected];
+    const cards = rollRunRewardCards(
+      {
+        unlocks: s.unlocks,
+        outcome: 'victory',
+        rewardMult: level?.rewardMult ?? 1,
+      },
+      new Rng(runId),
+      runRewardsConfig,
+    );
+    s.pendingRewardChoice = { runId, cards };
+    return structuredClone(s.pendingRewardChoice);
+  }
+
   private removeUnlockedModulesFromOffers(): void {
     this.current.pendingExtractions = this.current.pendingExtractions.filter(
       (offer) => {
@@ -585,6 +641,19 @@ export class MetaManager {
     );
     if (achievements.length > 0)
       record.achievements = achievements.map((unlock) => unlock.id);
+    // Misje fabularne nie dają wyboru; nieodebrany wybór z poprzedniego runu czeka pierwszy.
+    if (!summary.missionId && !s.pendingRewardChoice) {
+      const cards = rollRunRewardCards(
+        {
+          unlocks: s.unlocks,
+          outcome: summary.outcome,
+          rewardMult: entry.rewardMult,
+        },
+        new Rng(summary.seed).fork(`rewardCards:${runId}`),
+        runRewardsConfig,
+      );
+      if (cards.length > 0) s.pendingRewardChoice = { runId, cards };
+    }
     const levelAfter = this.level;
     this.events?.emit('meta_rewards', {
       runId,
@@ -784,6 +853,12 @@ export class MetaManager {
     if (id.startsWith('droneModule:') && !this.isUnlocked('drone:base'))
       throw new Error(copy.purchase);
     const def = this.rules.unlocks.get(id);
+    if (
+      !def &&
+      id.startsWith('weapon:') &&
+      weaponDefinitions.get(id.slice('weapon:'.length))?.source === 'drop'
+    )
+      throw new Error(copy.dropOnly);
     if (!def || !isAvailableUnlock(id))
       throw new Error(format(copy.unknownUnlock, { id }));
     if (this.isUnlocked(id)) throw new Error(copy.unlocked);
@@ -1088,6 +1163,15 @@ export class MetaManager {
     for (const id of this.rules.unlocks.keys())
       if (isAvailableUnlock(id) && !this.isUnlocked(id))
         this.current.unlocks.push(id);
+    // Bronie z dropu i dodatki bez ceny są poza `unlocks.json`; „wszystko” obejmuje i je.
+    const unpriced = [
+      ...[...weaponDefinitions.values()]
+        .filter((weapon) => weapon.source === 'drop')
+        .map((weapon) => `weapon:${weapon.id}`),
+      ...[...moduleDefinitions.keys()].map((id) => `module:${id}`),
+    ];
+    for (const id of unpriced)
+      if (!this.isUnlocked(id)) this.current.unlocks.push(id);
     this.removeUnlockedModulesFromOffers();
   }
 

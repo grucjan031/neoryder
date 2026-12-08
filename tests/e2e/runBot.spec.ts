@@ -1,5 +1,10 @@
 import { expect, test } from '@playwright/test';
-import { LOAD_TIMEOUT, SIM_TIMEOUT, waitSimSteps } from './helpers';
+import {
+  LOAD_TIMEOUT,
+  SIM_TIMEOUT,
+  waitSimSteps,
+  claimRunReward,
+} from './helpers';
 
 const URL = '/?scene=run&seed=bot-1&loadout=classic&debug=1&fx=lite';
 
@@ -100,6 +105,7 @@ test('bot: śmierć -> podsumowanie porażki -> Menu', async ({ page }) => {
   await page.evaluate(() => window.__neoryder?.command('hurt 9999'));
   await expect.poll(() => query('screen')).toBe('summary');
   await expect(page.getByText('Porażka', { exact: true })).toBeVisible();
+  await claimRunReward(page);
   await page.getByRole('button', { name: 'Menu', exact: true }).click();
   await expect(page).toHaveURL('/');
   await expect(page.getByRole('button', { name: 'Kryjówka' })).toBeVisible();

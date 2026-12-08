@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { LOAD_TIMEOUT } from './helpers';
+import { LOAD_TIMEOUT, claimRunReward } from './helpers';
 
 // Panel debug lil-gui (dev) zasłania prawy górny róg; karty tablicy misji bywają pod nim.
 test.beforeEach(async ({ page }) => {
@@ -78,6 +78,7 @@ for (const outcome of ['victory', 'death'] as const) {
     expect(
       await page.evaluate(() => window.__neoryder?.query('runState')),
     ).toMatchObject({ modeId: 'heist' });
+    await claimRunReward(page);
     await page
       .getByRole('button', { name: 'Wróć do kryjówki', exact: true })
       .click();

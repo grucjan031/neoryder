@@ -1,0 +1,92 @@
+import { LOAD_TIMEOUT } from './helpers';
+import { expect, test } from '@playwright/test';
+import type { Page } from '@playwright/test';
+
+const shots = process.env.REWARD_SHOTS;
+
+/** Zrzut po zakończeniu animacji odsłonięcia, bez panelu debug. */
+async function shot(page: Page, name: string): Promise<void> {
+  await page.addStyleTag({
+    content: '.lil-gui, .stats { display: none !important; }',
+  });
+  await page.waitForTimeout(2500);
+  await page.screenshot({ path: `${shots}/${name}.png` });
+}
+
+const query = (page: Page, name: string) =>
+  page.evaluate((key) => window.__neoryder?.query(key), name);
+const command = (page: Page, line: string) =>
+  page.evaluate((value) => window.__neoryder?.command(value), line);
+
+test('po runie wybierasz 1 z 3 kart, a odblokowanie trafia do zapisu', async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto('/?scene=run&loadout=meta&seed=reward-e2e&debug=1&fx=lite');
+  await expect
+    .poll(() => query(page, 'screen'), { timeout: LOAD_TIMEOUT })
+    .toBe('map');
+  await command(page, 'run end win');
+  await expect.poll(() => query(page, 'screen')).toBe('summary');
+  const cards = page.getByTestId('reward-card');
+  await expect(cards).toHaveCount(3);
+  const pending = (await query(page, 'meta')) as {
+    pendingRewardChoice: {
+      runId: string;
+      cards: { id: string; kind: string }[];
+    };
+    unlocks: string[];
+    xp: number;
+    data: number;
+  };
+  expect(pending.pendingRewardChoice.cards).toHaveLength(3);
+  if (shots) await shot(page, 'wybor-nagrody-run');
+
+  const chosen = pending.pendingRewardChoice.cards[1]!;
+  await page.keyboard.press('2');
+  await page.keyboard.press('Enter');
+  await expect(page.getByTestId('reward-choice')).toHaveCount(0);
+  await expect
+    .poll(
+      async () =>
+        ((await query(page, 'meta')) as { pendingRewardChoice: unknown })
+          .pendingRewardChoice,
+    )
+    .toBeNull();
+  const after = (await query(page, 'meta')) as typeof pending;
+  if (chosen.kind === 'weapon' || chosen.kind === 'module')
+    expect(after.unlocks).toContain(chosen.id);
+  else expect(after.xp + after.data).toBeGreaterThan(pending.xp + pending.data);
+  expect(errors).toEqual([]);
+});
+
+test('nieodebrany wybór czeka w kryjówce, a komenda reward roll go odnawia', async ({
+  page,
+}) => {
+  await page.goto('/?scene=run&loadout=meta&seed=reward-e2e-2&debug=1&fx=lite');
+  await expect
+    .poll(() => query(page, 'screen'), { timeout: LOAD_TIMEOUT })
+    .toBe('map');
+  await command(page, 'run end lose');
+  await expect.poll(() => query(page, 'screen')).toBe('summary');
+  await expect(page.getByTestId('reward-card')).toHaveCount(3);
+  await expect.poll(() => query(page, 'savePending')).toBe(false);
+
+  await page.goto('/?scene=hub&debug=1&fx=lite');
+  await expect(page.getByTestId('reward-card')).toHaveCount(3, {
+    timeout: LOAD_TIMEOUT,
+  });
+  if (shots) await shot(page, 'wybor-nagrody-hub');
+  await page.getByTestId('reward-card').first().click();
+  await expect(page.getByTestId('reward-choice')).toHaveCount(0);
+
+  await command(page, 'meta unlock all');
+  await command(page, 'reward roll');
+  const cards = page.getByTestId('reward-card');
+  await expect(cards).toHaveCount(3);
+  await expect(cards.first()).toHaveAttribute('data-kind', 'xp');
+  if (shots) await shot(page, 'wybor-nagrody-wszystko');
+  await command(page, 'reward claim 1');
+  await expect(page.getByTestId('reward-choice')).toHaveCount(0);
+});
