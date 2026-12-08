@@ -1,0 +1,57 @@
+# Przegląd przeciwników — co robią, co się pokrywa, czego brakuje
+
+Stan na 2026-12-08 (gałąź `bronie`). Źródła: `src/data/enemies/*.json`, `docs/systems/enemies.md`.
+Cel: sprawdzić, czy każdy wróg ma sens i różni się od innych, zanim zaczniemy dokładać warianty (pomysł z planu
+`docs/plan-systemu-broni.md`, sekcja o urozmaiceniu przeciwników — do uzgodnienia z Gracjanem).
+
+## Zwykli wrogowie (13)
+
+| Wróg                                     | Archetyp           | HP  | Co robi                                                                                    | Jak się z nim walczy                           |
+| ---------------------------------------- | ------------------ | --- | ------------------------------------------------------------------------------------------ | ---------------------------------------------- |
+| Szturmowiec (`assaulter`)                | wręcz              | 60  | Biegnie i bije (15), czasem zachodzi z boku                                                | strzał, parowanie                              |
+| Łowca (`hunter`)                         | wręcz              | 48  | Szybszy Szturmowiec: zawsze z flanki, nie gubi tropu                                       | jak wyżej, szybciej                            |
+| Rozstrojony (`rozstrojony`, misje)       | wręcz              | 45  | Szybszy Szturmowiec, krótsze odnowienie ciosu                                              | jak wyżej                                      |
+| Tarczownik (`shielder`)                  | wręcz + tarcza     | 90  | Tarcza z przodu (120°) blokuje kule i ostrze                                               | flanka, ciężki cios zbija tarczę na 3 s        |
+| Egzekutor (`executor`, elita)            | wręcz ciężki       | 220 | Ciężki cios 28, paruje lekkie cięcia i kontruje                                            | strzały, ciężkie ciosy, przeczekanie parowania |
+| Chimera (`chimera`)                      | potwór wręcz       | 220 | Skrada się wolno, nagły sprint 6,9 m/s; bywa zdezorientowana, czasem atakuje innych wrogów | czytanie zamachu, wykorzystanie dezorientacji  |
+| Strzelec (`gunner`)                      | dystans            | 45  | Serie 3×12 z 7–11 m, wychyla się zza osłon                                                 | osłona, flanka, parowanie pocisku              |
+| Ochroniarz Helixy (`helixGuard`, misje)  | dystans            | 72  | Wolniejszy, twardszy Strzelec; kule ×0,9, ostrze ×1,6                                      | dobiec i ciąć                                  |
+| Snajper (`sniper`)                       | daleki dystans     | 35  | Laser 1,6 s, zamrożenie celu, jeden strzał 30 `#heavy` (ostrze nie blokuje)                | zejść z linii po zamrożeniu                    |
+| Wieżyczka (`turret`)                     | nieruchoma         | 70  | Obrót 45°/s, seria 3×10 z 20 m                                                             | flanka                                         |
+| Dron (`drone`)                           | latający           | 18  | Krąży na 2,6 m, serie 3×6                                                                  | zestrzelić; EMP i dron sojusznika (nowe)       |
+| Haker (`hacker`)                         | latający, wsparcie | 24  | Wiązka zagłusza gracza (`jammed` 3 s)                                                      | przerwać celowanie strzałem                    |
+| Sanitariusz Helixy (`helixMedic`, misje) | wsparcie           | 32  | Rzuca strzykawki z trującą mgłą (spowolnienie + obrażenia), ucieka z bliska                | dopaść go                                      |
+
+Bossowie: Dr Lind (pchnięcie, bariera, chwyt, przyzywanie), Szef ochrony (ciężkie ciosy), Dyrektor Orbis
+i Dowódca oddziału Orbis (wachlarz pocisków + hakowanie).
+
+## Co się pokrywa
+
+1. **Szturmowiec, Łowca i Rozstrojony** — ten sam model i zachowanie „dobiec i uderzyć”, różnią się tylko liczbami
+   (prędkość, HP, flanka). Dla gracza to jeden wróg.
+2. **Strzelec i Ochroniarz Helixy** — to samo zachowanie; słabość na ostrze nie jest widoczna, dopóki się jej nie
+   sprawdzi.
+3. **Dron i Haker** — ten sam kadłub, ale inne zachowanie (to jest w porządku). Rodzina latająca ma tylko te dwa.
+4. **Sanitariusz nie leczy** — mimo nazwy rzuca truciznę. Żaden wróg nie wspiera innych wrogów.
+
+## Czego brakuje
+
+- **Wypłaszania z osłony** — brak granatnika; schowany gracz jest bezpieczny (poza flanką Łowcy).
+- **Wsparcia wrogów** — nikt nie leczy, nie daje tarczy, nie wzmacnia.
+- **Ognia przygważdżającego** — brak ciężkiego karabinu z długim ogniem.
+- **Zagrożenia „zabij, zanim dobiegnie”** — brak kamikadze.
+- **Presji „rozglądaj się”** — brak wroga niewidzialnego lub teleportującego się.
+- **Przyzywania poza bossami.**
+
+## Propozycja rodzin (do rozmowy z Gracjanem)
+
+| Rodzina            | Rdzeń       | Warianty                                                                                                                                                                           |
+| ------------------ | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Napastnicy (wręcz) | Szturmowiec | Łowca — inny RUCH, nie liczby (zryw i doskok przy flance); Rozstrojony — połączyć z Łowcą albo dać chaotyczny, nieprzewidywalny ruch; nowy **Kamikadze**                           |
+| Ciężcy             | Egzekutor   | Tarczownik, Chimera; nowy **Taran** (szarża w linii prostej, unik doskokiem)                                                                                                       |
+| Strzelcy           | Strzelec    | Snajper; Ochroniarz z widoczną płytą pancerza z przodu (żeby słabość na ostrze było widać); nowi **Granatnik** (wypłasza z osłony) i **Ciężki karabin** (długi ogień, wolny obrót) |
+| Wsparcie           | Sanitariusz | Sanitariusz — prawdziwe leczenie wrogów (mgłę przenieść do nowego wroga); nowy **Osłaniacz** (tarcza dla najbliższego wroga)                                                       |
+| Maszyny            | Wieżyczka   | Dron, Haker; nowy **Rój mini-dronów** (dużo, słabe — idealne pod EMP ER-7)                                                                                                         |
+
+Zasada przy dokładaniu: każdy nowy wróg albo wariant musi wymagać **innej reakcji gracza** (inna kontra, inne
+ustawienie), nie tylko innych liczb.
