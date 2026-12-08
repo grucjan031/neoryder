@@ -81,8 +81,14 @@
     {
       "spawnIntervalS": 0.7,
       "groups": [
-        { "enemy": "chimera", "count": 1 },
-        { "enemy": "hunter", "count": 1 },
+        {
+          "enemy": "chimera",
+          "count": 1
+        },
+        {
+          "enemy": "hunter",
+          "count": 1
+        },
         {
           "enemy": "assaulter",
           "count": 3
@@ -157,6 +163,10 @@
         {
           "enemy": "sniper",
           "count": 1
+        },
+        {
+          "enemy": "bladeDancer",
+          "count": 1
         }
       ]
     },
@@ -177,6 +187,10 @@
         },
         {
           "enemy": "hacker",
+          "count": 1
+        },
+        {
+          "enemy": "heavyGunner",
           "count": 1
         }
       ]
@@ -203,6 +217,14 @@
         {
           "enemy": "turret",
           "count": 1
+        },
+        {
+          "enemy": "shotgunner",
+          "count": 1
+        },
+        {
+          "enemy": "crawler",
+          "count": 2
         }
       ]
     },
@@ -232,6 +254,10 @@
         {
           "enemy": "hacker",
           "count": 1
+        },
+        {
+          "enemy": "pistolero",
+          "count": 1
         }
       ]
     },
@@ -260,6 +286,14 @@
         },
         {
           "enemy": "turret",
+          "count": 1
+        },
+        {
+          "enemy": "poisoner",
+          "count": 1
+        },
+        {
+          "enemy": "carapace",
           "count": 1
         }
       ]

@@ -42,7 +42,8 @@ function prepareHelixModel(name: string, telegraphS: number): void {
           depthWrite: false,
         });
     });
-    if (name === 'enemy_helix_medic') {
+    // Truciciel (B-Z10) rzuca jak Sanitariusz: ten sam zamach rozbity na zapowiedź i wyrzut.
+    if (name === 'enemy_helix_medic' || name === 'enemy_poisoner') {
       const swing = template.animations.find(
         (clip) => clip.name === 'Sword_Attack',
       );
@@ -82,7 +83,11 @@ export function createEnemyView(
   bus?: EventBus,
   overhead?: OverheadBarOptions,
 ): EnemyViewLike {
-  if (loadModels && enemy.definition.model?.startsWith('enemy_helix_'))
+  if (
+    loadModels &&
+    (enemy.definition.model?.startsWith('enemy_helix_') ||
+      enemy.definition.model === 'enemy_poisoner')
+  )
     prepareHelixModel(enemy.definition.model, enemy.definition.telegraphS);
   const view =
     enemy.definition.kind === 'turret'

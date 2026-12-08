@@ -21,8 +21,15 @@ ROLE = {
     "orbis_director": "sniper",
     "orbis_lead": "sniper",
     "security_chief": "executor",
+    # B-Z10: warianty danych na istniejacych archetypach, kazdy z wlasna sylwetka
+    "blade_dancer": "trooper",
+    "carapace": "shielder",
+    "heavy_gunner": "gunner",
+    "shotgunner": "gunner",
+    "pistolero": "gunner",
+    "poisoner": "helix_medic",
 }
-MODELS = tuple(f"enemy_{name}" for name in (*ROLE, "hacker"))
+MODELS = tuple(f"enemy_{name}" for name in (*ROLE, "hacker", "crawler"))
 SHELL = "mat_helix_shell"  # biel (motyw `helixShell`), tu jako biel korporacyjna / ochrony
 AMBER = "mat_neon_amber"
 GREEN = "mat_neon_green"
@@ -32,6 +39,7 @@ HEAD, CHEST, BELLY, HIPS = "DEF-head", "DEF-spine.003", "DEF-spine.001", "DEF-hi
 def builders(api):
     out = {f"enemy_{name}": partial(api.build_enemy_cc0, name) for name in ROLE}
     out["enemy_hacker"] = partial(build_hacker, api)
+    out["enemy_crawler"] = partial(build_crawler, api)
     return out
 
 
@@ -74,6 +82,12 @@ def dress(api, archetype, plate, piece, at):
         "orbis_director": _orbis_director,
         "orbis_lead": _orbis_lead,
         "security_chief": _security_chief,
+        "blade_dancer": _blade_dancer,
+        "carapace": _carapace,
+        "heavy_gunner": _heavy_gunner,
+        "shotgunner": _shotgunner,
+        "pistolero": _pistolero,
+        "poisoner": _poisoner,
     }[archetype](api, plate, piece, at)
 
 
@@ -324,10 +338,421 @@ def _security_chief(api, plate, piece, at):
         plate("foot_plate_" + side, foot, (.2, .36, .08), (0, -.08, -.02), bevel=.02)
 
 
+# --------------------------------------------------------------------------- B-Z10: warianty danych
+
+def _along(api, p0, p1, r0, r1, sides=5):
+    """Stozek sciety od punktu p0 (promien r0) do p1 (promien r1); wspolrzedne w ukladzie czesci."""
+    a, b = Vector(p0), Vector(p1)
+    axis = b - a
+    bm = api.bm_prism(axis.length, r1, r0, sides=sides, top_at_origin=False, offset=(0, 0, axis.length / 2))
+    rot = Vector((0, 0, 1)).rotation_difference(axis.normalized()).to_matrix()
+    bmesh.ops.rotate(bm, verts=bm.verts, cent=(0, 0, 0), matrix=rot)
+    for v in bm.verts:
+        v.co += a
+    return bm
+
+
+def _hose(api, piece, bone, at, frames, points, mat, radius=.016, name="hose"):
+    """Waz z odcinkow; `points` [(bone_ref, (x, y, z))] liczone w ukladzie kosci `bone_ref`, czesci na `bone`."""
+    origin = at(bone)
+    pts = [Vector(at(ref, p)) - Vector(origin) for ref, p in points]
+    for i in range(len(pts) - 1):
+        piece(f"{name}_{i}", bone, _along(api, pts[i], pts[i + 1], radius, radius, 5), mat)
+
+
+def _blade_dancer(api, plate, piece, at):
+    RED, GLOW, DARK = api.RED, api.GLOW, api.DARK
+    # Waska glowa z dlugim, odgietym do tylu grzebieniem w bursztynie (kitka).
+    piece("helmet", HEAD, api.bm_ico(1, subdiv=2, scale=(.105, .135, .15)), RED, (0, .005, .10))
+    plate("visor", HEAD, (.15, .03, .018), (0, -.128, .115), True, .004)
+    plate("jaw_guard", HEAD, (.1, .04, .05), (0, -.09, .04), mat=DARK, bevel=.008)
+    crest = [(.04, .15), (.14, .2), (.36, .1), (.5, -.1), (.14, .03)]
+    piece("crest", HEAD, api._enemy_fin(crest, .03), AMBER, (0, .04, 0))
+    for sign, label in ((-1, "R"), (1, "L")):
+        horn = [(0, 0), (sign * .17, .2), (sign * .24, .3), (sign * .09, .14), (sign * .04, .02)]
+        if sign < 0:
+            horn = horn[::-1]
+        piece("crest_horn_" + label, HEAD, _panel(.03, horn), AMBER, (0, -.02, .2))
+    _common_core(api, plate, piece, .22)
+    plate("chest_plate", CHEST, (.25, .07, .25), (0, -.1, -.03), bevel=.012, taper=(1.15, 1.0))
+    plate("chest_light", CHEST, (.1, .012, .018), (0, -.142, .04), True, 0)
+    plate("back_plate", CHEST, (.22, .05, .24), (0, .11, -.03), bevel=.01)
+    # Szeroki pas obi w bursztynie i rozszerzajaca sie ku dolowi spodnica hakama: sylwetka stozka.
+    plate("obi", HIPS, (.33, .21, .08), (0, 0, .045), mat=AMBER, bevel=0)
+    plate("skirt_front", HIPS, (.8, .03, .66), (0, -.15, -.37), mat=DARK, bevel=0, taper=(.4, 1.0))
+    plate("skirt_back", HIPS, (.8, .03, .66), (0, .15, -.37), mat=DARK, bevel=0, taper=(.4, 1.0))
+    for sign, label in ((-1, "R"), (1, "L")):
+        plate("skirt_side_" + label, HIPS, (.03, .3, .66), (sign * .22, 0, -.37), mat=DARK, bevel=0, taper=(1.0, .55))
+    plate("skirt_hem_front", HIPS, (.81, .036, .035), (0, -.152, -.7), mat=AMBER, bevel=0)
+    plate("skirt_hem_back", HIPS, (.81, .036, .035), (0, .152, -.7), mat=AMBER, bevel=0)
+    for side, sign in (("L", 1), ("R", -1)):
+        upper, fore = f"DEF-upper_arm.{side}", f"DEF-forearm.{side}"
+        shin = f"DEF-shin.{side}"
+        piece("shoulder_pad_" + side, upper, api.bm_ico(1, subdiv=1, scale=(.09, .1, .06)), RED, (sign * .06, 0, .06))
+        plate("shoulder_ring_" + side, upper, (.016, .17, .02), (sign * .1, 0, .075), mat=AMBER, bevel=0)
+        plate("bracer_" + side, fore, (.14, .09, .09), (sign * .13, 0, 0), bevel=.008)
+        # Dwa dlugie, plaskie ostrza wzdluz przedramion, wychodza daleko za dlon.
+        plate("blade_" + side, fore, (.66, .014, .14), (sign * .5, 0, 0), mat=AMBER, bevel=0, taper=(1.0, 1.0))
+        plate("blade_edge_" + side, fore, (.64, .02, .02), (sign * .5, 0, .07), True, 0)
+        plate("blade_guard_" + side, fore, (.03, .12, .14), (sign * .2, 0, 0), bevel=0)
+        plate("shin_plate_" + side, shin, (.08, .05, .2), (0, -.055, -.16), bevel=0)
+
+
+def _carapace(api, plate, piece, at):
+    RED, GLOW, DARK = api.RED, api.GLOW, api.DARK
+    piece("helmet", HEAD, api.bm_ico(1, subdiv=2, scale=(.15, .155, .13)), RED, (0, .01, .09))
+    plate("visor", HEAD, (.2, .03, .022), (0, -.15, .1), True, .005)
+    plate("face_shield", HEAD, (.22, .05, .1), (0, -.135, .06), mat=DARK, bevel=0, taper=(1.1, 1.0))
+    piece("collar", "DEF-neck", api.bm_prism(.09, .13, .15, sides=8), DARK, (0, .01, .06))
+    plate("abdomen_plate", BELLY, (.3, .09, .16), (0, -.125, .04), mat=DARK, bevel=0)
+    piece("belt", HIPS, api.bm_prism(.07, .18, .18, sides=8), DARK, (0, -.03, .12))
+    plate("chest_plate", CHEST, (.42, .1, .32), (0, -.103, -.035), bevel=.012, taper=(1.06, 1.0))
+    for sign in (-1, 1):
+        plate("chest_light_" + str(sign), CHEST, (.026, .012, .17), (sign * .12, -.158, -.02), True, 0)
+    # Skorupa jak u zolwia: polkopula na plecach, zebra, barki-kopuly i zwisajaca spodnica.
+    dome = _cut(api.bm_ico(1, subdiv=2, scale=(.33, .27, .46)), lambda c: c.y < .0)
+    piece("shell_dome", CHEST, dome, SHELL, (0, .1, .1))
+    for i, dz in enumerate((.3, .12, -.06, -.24)):
+        k = dz / .46
+        r = math.sqrt(max(0, 1 - k * k))
+        for j, w in enumerate((-.8, -.4, 0, .4, .8)):
+            surface = math.sqrt(max(0, 1 - w * w))
+            plate(f"shell_rib_{i}_{j}", CHEST, (.16 * r, .04, .03),
+                  (w * .33 * r, .1 + .27 * r * surface + .005, .1 + dz), mat=DARK, bevel=0)
+    plate("shell_spine", CHEST, (.03, .03, .8), (0, .38, .1), mat=DARK, bevel=0)
+    plate("shell_skirt", HIPS, (.46, .05, .3), (0, .2, -.1), mat=SHELL, bevel=0, taper=(.8, 1.0))
+    # Slaby punkt: swiecacy plecak pod skorupa.
+    plate("weak_frame", CHEST, (.26, .1, .34), (0, .24, -.42), mat=DARK, bevel=0)
+    plate("weak_core", CHEST, (.19, .04, .27), (0, .295, -.42), True, 0)
+    plate("hunch", CHEST, (.4, .16, .14), (0, .06, .2), mat=SHELL, bevel=.01, taper=(.8, .8))
+    for side, sign in (("L", 1), ("R", -1)):
+        upper, fore, thigh, shin = (f"DEF-upper_arm.{side}", f"DEF-forearm.{side}", f"DEF-thigh.{side}",
+                                    f"DEF-shin.{side}")
+        piece("pauldron_" + side, upper, api.bm_ico(1, subdiv=2, scale=(.18, .17, .11)), SHELL, (sign * .08, 0, .06))
+        plate("shoulder_skirt_" + side, upper, (.2, .27, .13), (sign * .17, 0, -.02), bevel=0)
+        plate("forearm_plate_" + side, fore, (.24, .15, .14), (sign * .13, -.025, 0), bevel=.012)
+        plate("thigh_plate_" + side, thigh, (.2, .11, .3), (0, -.09, -.17), bevel=.012)
+        plate("shin_plate_" + side, shin, (.17, .1, .31), (0, -.065, -.17), bevel=.012)
+        plate("knee_light_" + side, shin, (.06, .012, .022), (0, -.127, -.01), True, 0)
+    # Szeroka, wygieta tarcza (3 plyty): stoi jak skorupa z przodu, luk 180 stopni.
+    rig = api.bpy.data.objects["Rig"]
+    rig.animation_data_create()
+    idle = api.bpy.data.actions["Idle_Loop"]
+    rig.animation_data.action = idle
+    rig.animation_data.action_slot = idle.slots[0]
+    api.bpy.context.scene.frame_set(0)
+    api.bpy.context.view_layer.update()
+    shield = plate("shield", CHEST, (.74, .12, 1.22), position=(.16, -.62, .97), bevel=.03, mat=SHELL)
+    shield.matrix_basis = shield.matrix_basis @ api.Matrix.Rotation(math.radians(8), 4, "Z")
+    api._enemy_local("shield_face", api.bm_box(.56, .02, 1.04), DARK, shield, (0, -.06, 0))
+    api._enemy_local("shield_slit", api.bm_box(.5, .02, .05), GLOW, shield, (0, -.072, .38))
+    for sign in (-1, 1):
+        angle = math.radians(35)
+        cx, cy = sign * (.37 + .13 * math.cos(angle)), .13 * math.sin(angle)
+        api._enemy_local("shield_wing_" + str(sign), api.bm_box(.26, .1, 1.1), SHELL, shield,
+                         (cx, cy, 0), (0, 0, sign * 35))
+        # Pas swiatla na zewnetrznej krawedzi skrzydla (front = -Y po obrocie).
+        api._enemy_local("shield_wing_light_" + str(sign), api.bm_box(.03, .02, .8), GLOW, shield,
+                         (cx - sign * .0 + sign * .02, cy - .06, 0), (0, 0, sign * 35))
+        api._enemy_local("shield_chevron_" + str(sign), api.bm_box(.22, .02, .055), GLOW, shield,
+                         (sign * .1, -.072, -.05), (0, sign * 32, 0))
+
+
+def _heavy_gunner(api, plate, piece, at):
+    RED, GLOW, DARK = api.RED, api.GLOW, api.DARK
+    # Ciezki, kanciasty helm z nausznikami i kratka oddechowa.
+    piece("helmet", HEAD, api.bm_box(.32, .33, .26, bevel=.03, taper_top=(.95, .9)), RED, (0, .01, .125))
+    plate("visor", HEAD, (.24, .03, .035), (0, -.155, .12), True, .006)
+    plate("jaw_guard", HEAD, (.2, .08, .1), (0, -.1, .03), mat=DARK, bevel=.01, taper=(1.15, 1.0))
+    for sign in (-1, 1):
+        plate("ear_" + str(sign), HEAD, (.07, .16, .15), (sign * .185, .0, .12), mat=DARK, bevel=.01)
+    piece("collar", "DEF-neck", api.bm_prism(.09, .13, .15, sides=8), DARK, (0, .01, .06))
+    plate("chest_plate", CHEST, (.46, .13, .34), (0, -.108, -.035), bevel=.02, taper=(1.06, 1.0))
+    for sign in (-1, 1):
+        plate("chest_light_" + str(sign), CHEST, (.026, .012, .17), (sign * .13, -.178, -.02), True, 0)
+    plate("back_plate", CHEST, (.42, .09, .32), (0, .12, -.035), bevel=.02)
+    plate("abdomen_plate", BELLY, (.3, .09, .16), (0, -.125, .04), mat=DARK, bevel=.01)
+    piece("belt", HIPS, api.bm_prism(.08, .19, .19, sides=8), DARK, (0, -.03, .12))
+    plate("belt_buckle", HIPS, (.09, .02, .05), (0, -.21, .09), True, 0)
+    # Prostopadloscienny plecak-magazyn szerszy niz barki z bursztynowymi pasami; taśma amunicji do broni.
+    piece("ammo_box", CHEST, api.bm_box(.84, .3, .6, bevel=.01), DARK, (0, .34, -.12))
+    piece("ammo_lid", CHEST, api.bm_box(.88, .34, .08), RED, (0, .34, .2))
+    for i, x in enumerate((-.27, 0, .27)):
+        piece(f"ammo_strap_{i}", CHEST, api.bm_box(.07, .32, .62), AMBER, (x, .345, -.12))
+    for i in range(10):
+        t = i / 9
+        x = -(.3 + .1 * t + .08 * math.sin(math.pi * t))
+        y = .3 - .5 * t
+        z = -.3 - .1 * t
+        piece(f"belt_link_{i}", CHEST, api.bm_box(.06, .06, .06), AMBER, (x, y, z), (0, 0, -25 * t))
+    for side, sign in (("L", 1), ("R", -1)):
+        upper, fore, thigh, shin = (f"DEF-upper_arm.{side}", f"DEF-forearm.{side}", f"DEF-thigh.{side}",
+                                    f"DEF-shin.{side}")
+        plate("shoulder_pad_" + side, upper, (.48, .42, .2), (sign * .15, 0, .09), bevel=.012, taper=(.85, .9))
+        plate("shoulder_skirt_" + side, upper, (.26, .36, .14), (sign * .3, 0, -.02), bevel=.01)
+        plate("forearm_plate_" + side, fore, (.26, .17, .16), (sign * .13, -.025, 0), bevel=.012)
+        plate("thigh_plate_" + side, thigh, (.24, .13, .32), (0, -.095, -.17), bevel=.012)
+        plate("knee_pad_" + side, shin, (.2, .15, .15), (0, -.1, -.01), bevel=.012)
+        plate("shin_plate_" + side, shin, (.2, .13, .34), (0, -.075, -.18), bevel=.012)
+
+
+def _shotgunner(api, plate, piece, at):
+    RED, GLOW, DARK = api.RED, api.GLOW, api.DARK
+    # Kaptur: wysoki, opadajacy na plecy, z ciemna twarza i zielonym swiatlem portowym.
+    piece("helmet", HEAD, api.bm_ico(1, subdiv=2, scale=(.16, .17, .19)), RED, (0, .03, .1))
+    piece("hood_tail", HEAD, api._enemy_spike(.2, .11), RED, (0, .14, .07), (-95, 0, 0))
+    plate("face_dark", HEAD, (.15, .04, .15), (0, -.125, .09), mat=DARK, bevel=0)
+    plate("visor", HEAD, (.13, .03, .024), (0, -.148, .11), True, .004)
+    plate("port_light", HEAD, (.025, .03, .03), (.09, -.12, .2), mat=GREEN, bevel=0)
+    piece("collar", "DEF-neck", api.bm_prism(.1, .1, .14, sides=8), DARK, (0, .01, .06))
+    plate("collar_up", CHEST, (.4, .12, .16), (0, .03, .18), mat=DARK, bevel=0, taper=(1.2, 1.0))
+    plate("chest_plate", CHEST, (.3, .09, .28), (0, -.1, -.03), bevel=.012)
+    plate("back_plate", CHEST, (.3, .07, .3), (0, .12, -.035), bevel=.012)
+    plate("abdomen_plate", BELLY, (.26, .07, .15), (0, -.12, .04), mat=DARK, bevel=0)
+    piece("belt", HIPS, api.bm_prism(.07, .17, .17, sides=8), DARK, (0, -.03, .12))
+    plate("belt_buckle", HIPS, (.07, .02, .045), (0, -.2, .085), True, 0)
+    # Dlugi plaszcz portowy do kostek z zielona lamowka.
+    plate("coat_back", HIPS, (.5, .045, 1.06), (0, .17, -.55), mat=DARK, bevel=0, taper=(.6, 1.0))
+    plate("coat_front_L", HIPS, (.17, .03, .98), (.1, -.155, -.53), mat=DARK, bevel=0, taper=(.8, 1.0))
+    plate("coat_front_R", HIPS, (.17, .03, .98), (-.1, -.155, -.53), mat=DARK, bevel=0, taper=(.8, 1.0))
+    for side, sign in (("L", 1), ("R", -1)):
+        plate("coat_side_" + side, HIPS, (.035, .34, .95), (sign * .21, 0, -.52), mat=DARK, bevel=0, taper=(1.0, .7))
+        plate("coat_edge_" + side, HIPS, (.022, .035, .9), (sign * .18, -.158, -.55), mat=GREEN,
+              bevel=0)
+    plate("coat_hem", HIPS, (.55, .05, .04), (0, .17, -1.05), mat=GREEN, bevel=0)
+    # Pas z nabojami na skos przez piers.
+    piece("bandolier", CHEST, api.bm_box(.07, .02, .62), DARK, (0, -.165, -.04), (0, -38, 0))
+    for i in range(6):
+        t = (i - 2.5) * .085
+        piece(f"shell_{i}", CHEST, api.bm_prism(.075, .02, .02, sides=6, top_at_origin=False),
+              AMBER, (-math.sin(math.radians(38)) * t, -.185, -.04 + math.cos(math.radians(38)) * t))
+    for side, sign in (("L", 1), ("R", -1)):
+        upper, fore, shin = f"DEF-upper_arm.{side}", f"DEF-forearm.{side}", f"DEF-shin.{side}"
+        piece("shoulder_pad_" + side, upper, api.bm_ico(1, subdiv=1, scale=(.12, .14, .08)), DARK, (sign * .06, 0, .06))
+        plate("bracer_" + side, fore, (.18, .1, .1), (sign * .14, 0, 0), bevel=.01)
+        plate("shin_plate_" + side, shin, (.11, .07, .2), (0, -.06, -.17), bevel=.008)
+
+
+def _pistolero(api, plate, piece, at):
+    RED, GLOW, DARK = api.RED, api.GLOW, api.DARK
+    # Kapelusz z szerokim rondem i biala opaska; twarz zakryta bandana.
+    piece("helmet", HEAD, api.bm_ico(1, subdiv=2, scale=(.1, .12, .13)), RED, (0, .01, .09))
+    piece("hat_brim", HEAD, api.bm_prism(.02, .3, .3, sides=14, top_at_origin=False), RED, (0, .0, .19))
+    piece("hat_crown", HEAD, api.bm_prism(.16, .09, .12, sides=10, top_at_origin=False, offset=(0, 0, .08)), RED,
+          (0, .0, .2))
+    piece("hat_band", HEAD, api.bm_prism(.035, .125, .125, sides=10, top_at_origin=False), SHELL, (0, .0, .205))
+    plate("visor", HEAD, (.13, .03, .016), (0, -.118, .115), True, .004)
+    plate("bandana", HEAD, (.12, .04, .07), (0, -.1, .035), mat=SHELL, bevel=0)
+    piece("collar", "DEF-neck", api.bm_prism(.09, .07, .085, sides=8), DARK, (0, .01, .06))
+    plate("chest_plate", CHEST, (.22, .07, .24), (0, -.1, -.03), bevel=.008, taper=(1.1, 1.0))
+    plate("back_plate", CHEST, (.2, .05, .24), (0, .11, -.03), bevel=.008)
+    plate("abdomen_plate", BELLY, (.2, .06, .13), (0, -.12, .04), mat=DARK, bevel=0)
+    piece("belt", HIPS, api.bm_prism(.07, .15, .15, sides=8), DARK, (0, -.03, .12))
+    plate("belt_buckle", HIPS, (.08, .02, .05), (0, -.2, .085), mat=SHELL, bevel=0)
+    # Poncho na barkach.
+    plate("poncho", CHEST, (.62, .4, .06), (0, 0, .13), mat=DARK, bevel=0, taper=(.8, .85))
+    plate("poncho_trim", CHEST, (.64, .42, .02), (0, 0, .09), mat=SHELL, bevel=0)
+    # Dlugi, rozpiety plaszcz: plecy, boki i dwa osobne przody z przerwa na srodku.
+    plate("coat_back", HIPS, (.42, .035, 1.0), (0, .16, -.53), mat=DARK, bevel=0, taper=(.7, 1.0))
+    for side, sign in (("L", 1), ("R", -1)):
+        plate("coat_front_" + side, HIPS, (.13, .03, .95), (sign * .15, -.15, -.5), mat=DARK, bevel=0, taper=(.8, 1.0))
+        plate("coat_trim_" + side, HIPS, (.022, .035, .9), (sign * .08, -.152, -.5), mat=SHELL, bevel=0)
+        plate("coat_side_" + side, HIPS, (.03, .3, .9), (sign * .18, 0, -.5), mat=DARK, bevel=0, taper=(1.0, .8))
+        plate("holster_" + side, HIPS, (.06, .06, .2), (sign * .21, -.04, -.12), mat=DARK, bevel=0)
+    # Dlugi szal z tylu.
+    piece("scarf", CHEST, _panel(.02, [(-.05, 0), (.05, 0), (.04, -.6), (-.04, -.6)]), SHELL, (0, .17, .12))
+    for side, sign in (("L", 1), ("R", -1)):
+        upper, fore, shin = f"DEF-upper_arm.{side}", f"DEF-forearm.{side}", f"DEF-shin.{side}"
+        plate("bracer_" + side, fore, (.14, .08, .08), (sign * .14, 0, 0), bevel=.008)
+        plate("shin_plate_" + side, shin, (.09, .05, .22), (0, -.055, -.17), bevel=.008)
+        plate("boot_cuff_" + side, shin, (.12, .12, .05), (0, 0, -.3), mat=SHELL, bevel=0)
+
+
+def _poisoner(api, plate, piece, at):
+    RED, GLOW, DARK = api.RED, api.GLOW, api.DARK
+    # Maska gazowa: bialy kaptur, wielki filtr z przodu, dwa zielone gogle.
+    piece("hood", HEAD, api.bm_ico(1, subdiv=2, scale=(.135, .15, .155)), SHELL, (0, .015, .105))
+    piece("mask_filter", HEAD, api.bm_prism(.12, .075, .085, sides=10, axis="Y", top_at_origin=False), DARK,
+          (0, -.185, .03))
+    piece("filter_cap", HEAD, api.bm_prism(.035, .055, .075, sides=10, axis="Y", top_at_origin=False), GREEN,
+          (0, -.265, .03))
+    for sign, label in ((-1, "R"), (1, "L")):
+        piece("goggle_" + label, HEAD, api.bm_prism(.04, .05, .05, sides=8, axis="Y", top_at_origin=False), GREEN,
+              (sign * .062, -.14, .14))
+    plate("visor", HEAD, (.15, .03, .018), (0, -.14, .085), True, .004)
+    piece("collar", "DEF-neck", api.bm_prism(.09, .09, .11, sides=8), DARK, (0, .01, .06))
+    plate("chest_plate", CHEST, (.3, .09, .27), (0, -.1, -.03), mat=SHELL, bevel=.02)
+    plate("abdomen_plate", BELLY, (.24, .07, .14), (0, -.12, .04), mat=DARK, bevel=0)
+    piece("belt", HIPS, api.bm_prism(.07, .16, .16, sides=8), DARK, (0, -.03, .12))
+    plate("belt_buckle", HIPS, (.07, .02, .045), (0, -.2, .085), True, 0)
+    # Fartuch ochronny do kolan z zielona lamowka.
+    plate("apron", HIPS, (.3, .03, .62), (0, -.15, -.33), mat=SHELL, bevel=0, taper=(.8, 1.0))
+    plate("apron_hem", HIPS, (.31, .035, .03), (0, -.152, -.62), mat=GREEN, bevel=0)
+    # Dwa wysokie kanistry z trucizna na plecach, trzeci maly, zielone zakrywki i opaski.
+    for sign, label, height in ((-1, "R", .62), (1, "L", .62)):
+        piece("tank_" + label, CHEST, api.bm_prism(height, .095, .095, sides=10, top_at_origin=False,
+                                                  offset=(0, 0, height / 2)), SHELL, (sign * .11, .27, -.3))
+        piece("tank_cap_" + label, CHEST, api.bm_ico(.1, subdiv=1, scale=(1, 1, .7)), GREEN,
+              (sign * .11, .27, -.3 + height))
+        piece("tank_band_" + label, CHEST, api.bm_prism(.05, .1, .1, sides=10, top_at_origin=False), GREEN,
+              (sign * .11, .27, -.3 + height * .55))
+    piece("tank_mid", CHEST, api.bm_prism(.4, .07, .07, sides=8, top_at_origin=False, offset=(0, 0, .2)), DARK,
+          (0, .32, -.3))
+    plate("tank_rack", CHEST, (.34, .06, .3), (0, .2, -.1), mat=DARK, bevel=0)
+    # Waz z filtra przez ramie do kanistrow.
+    _hose(api, piece, CHEST, at, None, [
+        ("DEF-head", (.0, -.2, -.06)), ("DEF-head", (.12, -.16, -.1)), ("DEF-head", (.19, -.05, -.12)),
+        ("DEF-head", (.19, .1, -.07)), ("DEF-head", (.12, .2, -.1))], DARK, .02, "hose")
+    for side, sign in (("L", 1), ("R", -1)):
+        upper, fore, shin = f"DEF-upper_arm.{side}", f"DEF-forearm.{side}", f"DEF-shin.{side}"
+        piece("shoulder_pad_" + side, upper, api.bm_ico(1, subdiv=1, scale=(.11, .13, .07)), SHELL, (sign * .06, 0, .06))
+        plate("glove_" + side, fore, (.2, .13, .13), (sign * .14, 0, 0), mat=GREEN, bevel=.01)
+        plate("shin_plate_" + side, shin, (.12, .07, .26), (0, -.06, -.17), mat=SHELL, bevel=.01)
+        plate("boot_" + side, shin, (.14, .12, .1), (0, -.01, -.33), mat=DARK, bevel=0)
+
+
+
+# --------------------------------------------------------------------------- bron w rece (po `_finish_enemy`)
+
+def _swap_rifle(api, parts, muzzle_y):
+    """Podmienia bryle karabinu Strzelca na wlasna; `parts` [(nazwa, bm, mat)] w ukladzie wezla rifle (lufa na -Y)."""
+    import bpy
+
+    objects = bpy.data.objects
+    rifle = objects["rifle"]
+    for name in ("rifle_body", "rifle_light_-1", "rifle_light_1"):
+        bpy.data.objects.remove(objects[name], do_unlink=True)
+    for name, bm, mat in parts:
+        api._enemy_local(name, bm, mat, rifle)
+    objects["muzzle"].location = (0, muzzle_y, .05)
+
+
+def _minigun(api):
+    """Duzy minigun: wiazka 6 lufor dl. 0,7 m, srednica wiazki 0,16 m, noszony nisko przed tulowiem."""
+    box, prism, merge = api.bm_box, api.bm_prism, api.bm_merge
+    low = -.07
+    barrels = []
+    for i in range(6):
+        a = math.pi * 2 * i / 6
+        barrels.append(prism(.7, .022, .022, sides=6, axis="Y", top_at_origin=False,
+                             offset=(math.cos(a) * .058, -.55, low + .05 + math.sin(a) * .058)))
+    body = merge(
+        box(.2, .4, .22, center=(0, -.02, low + .03), bevel=.008),
+        box(.2, .2, .2, center=(0, .02, low - .17)),
+        box(.04, .05, .12, center=(0, .1, low - .08)),
+        box(.04, .26, .05, center=(0, -.06, low + .17)),
+        prism(.06, .09, .09, sides=10, axis="Y", top_at_origin=False, offset=(0, -.3, low + .05)),
+        prism(.06, .09, .09, sides=10, axis="Y", top_at_origin=False, offset=(0, -.62, low + .05)),
+        prism(.06, .09, .09, sides=10, axis="Y", top_at_origin=False, offset=(0, -.88, low + .05)),
+        *barrels,
+    )
+    return [("rifle_body", body, api.RED),
+            ("rifle_hot", prism(.05, .095, .095, sides=10, axis="Y", top_at_origin=False,
+                                offset=(0, -.93, low + .05)), api.GLOW)]
+
+
+def _shotgun(api):
+    box, prism, merge = api.bm_box, api.bm_prism, api.bm_merge
+    body = merge(
+        box(.075, .3, .11, center=(0, 0, .03), bevel=.008),
+        box(.06, .26, .09, center=(0, .26, .0), taper_top=(1.0, .8)),
+        prism(.4, .04, .04, sides=8, axis="Y", top_at_origin=False, offset=(0, -.32, .06)),
+        prism(.4, .03, .03, sides=6, axis="Y", top_at_origin=False, offset=(0, -.32, .0)),
+        box(.085, .17, .1, center=(0, -.2, -.01), bevel=.006),
+        prism(.07, .06, .045, sides=8, axis="Y", top_at_origin=False, offset=(0, -.55, .06)),
+        box(.04, .05, .12, center=(0, .06, -.08)),
+    )
+    return [("rifle_body", body, api.RED)]
+
+
+def _pistol(api):
+    box, prism, merge = api.bm_box, api.bm_prism, api.bm_merge
+    return merge(
+        box(.045, .24, .06, center=(0, -.07, .04), bevel=.004),
+        box(.04, .05, .11, center=(0, .03, -.03), taper_top=(1.0, 1.2)),
+        prism(.07, .014, .016, sides=6, axis="Y", top_at_origin=False, offset=(0, -.215, .04)),
+        box(.02, .04, .02, center=(0, -.2, .08)),
+    )
+
+
+def _short_blade(api):
+    """Krotkie ostrze Ostrzarza zamiast paleczki: dwa ostrza na przedramionach to glowna sylwetka."""
+    import bpy
+
+    objects = bpy.data.objects
+    baton = objects["baton"]
+    for name in ("baton_shaft", "baton_coil", "baton_tip"):
+        bpy.data.objects.remove(objects[name], do_unlink=True)
+    shaft = api.mesh_object("baton_shaft", api.bm_merge(
+        api.bm_box(.035, .14, .035, center=(0, 0, 0)),
+        api.bm_box(.08, .025, .045, center=(0, -.08, 0)),
+        api.bm_box(.016, .34, .05, center=(0, -.26, 0)),
+    ), api.DARK)
+    shaft.parent = baton
+    edge = api.mesh_object("baton_tip", api.bm_box(.024, .32, .014, center=(0, -.26, 0)), api.GLOW)
+    edge.parent = baton
+    objects["baton_hit"].location.y = -.46
+
+
+def _left_pistol(api, archetype):
+    """Drugi pistolet w lewej dloni (pozycja z klipu Pistol_Aim_Neutral)."""
+    import bpy
+
+    objects = bpy.data.objects
+    rig = objects["Rig"]
+    scale = objects["enemy_" + archetype].scale.x
+    aim = bpy.data.actions["Pistol_Aim_Neutral"]
+    rig.animation_data.action = aim
+    rig.animation_data.action_slot = aim.slots[0]
+    bpy.context.scene.frame_set(0)
+    bpy.context.view_layer.update()
+    grip = rig.matrix_world @ rig.pose.bones["DEF-hand.L"].matrix @ Vector((0, .075, 0))
+    hand = api.empty("hand_L")
+    api._enemy_bone_child(hand, rig, "DEF-hand.L", api.Matrix.Translation(grip) @ api.Matrix.Scale(scale, 4))
+    api._enemy_local("pistol_L", _pistol(api), api.RED, hand)
+    idle = bpy.data.actions["Pistol_Idle_Loop"]
+    rig.animation_data.action = idle
+    rig.animation_data.action_slot = idle.slots[0]
+    bpy.context.scene.frame_set(0)
+    bpy.context.view_layer.update()
+
+
+def _nozzle(api):
+    """Truciciel zamiast strzykawki: dysza z uchwytem i zielona koncowka."""
+    import bpy
+
+    objects = bpy.data.objects
+    hand = objects["hand_R"]
+    for name in ("syringe", "syringe_plunger"):
+        bpy.data.objects.remove(objects[name], do_unlink=True)
+    api._enemy_local("nozzle", api.bm_merge(
+        api.bm_box(.05, .06, .13, center=(0, 0, -.05)),
+        api.bm_prism(.16, .05, .018, sides=8, top_at_origin=False, offset=(0, 0, -.2)),
+        api.bm_box(.03, .03, .1, center=(0, .05, .0)),
+    ), api.DARK, hand)
+    api._enemy_local("nozzle_tip", api.bm_prism(.05, .022, .02, sides=8, top_at_origin=False, offset=(0, 0, -.3)),
+                     GREEN, hand)
+
+
 def finish(api, archetype):
-    """Poprawki po `_finish_enemy`: Lowca zamiast pałki dostaje dlugie, waskie ostrze."""
-    if archetype != "hunter":
-        return
+    """Poprawki po `_finish_enemy`: bron i dodatki w rece."""
+    if archetype == "hunter":
+        _hunter_blade(api)
+    elif archetype == "blade_dancer":
+        _short_blade(api)
+    elif archetype == "heavy_gunner":
+        _swap_rifle(api, _minigun(api), -.94)
+    elif archetype == "shotgunner":
+        _swap_rifle(api, _shotgun(api), -.6)
+    elif archetype == "pistolero":
+        _swap_rifle(api, [("rifle_body", _pistol(api), api.RED)], -.26)
+        _left_pistol(api, archetype)
+    elif archetype == "poisoner":
+        _nozzle(api)
+
+
+def _hunter_blade(api):
+    """Lowca zamiast palki dostaje dlugie, waskie ostrze."""
     import bpy
 
     objects = bpy.data.objects
@@ -398,4 +823,56 @@ def build_hacker(api):
     part("rotor_ring", dark, DARK, root)
     part("rotor_ring_glow", glow, GLOW, root)
     api.node("muzzle", root, (0, FWD * .48, .0))
+    return root
+
+
+# --------------------------------------------------------------------------- Pelzacz
+
+def build_crawler(api):
+    """Pelzacz: niski czworonog bez szkieletu (animacja proceduralna widoku, jak u drona).
+
+    Przod = +Z glTF. Wezly ruszane przez widok: arm_upper_L/R i leg_upper_L/R (przednie i tylne nogi,
+    os obrotu X w biodrze), arm_lower_* / leg_lower_* (kolana), torso, visor i baton_tip (puls zapowiedzi).
+    """
+    _palette(api)
+    RED, GLOW, DARK, FWD = api.RED, api.GLOW, api.DARK, api.FWD
+    box, prism, ico, merge = api.bm_box, api.bm_prism, api.bm_ico, api.bm_merge
+    root = api.empty("enemy_crawler", size=.3)
+    torso = api.node("torso", root, (0, 0, .33), size=.2)
+    # Korpus: splaszczona, wydluzona skorupa, brzuch, zebra i rzad kolcow grzbietowych z zielonymi gruczolami.
+    api.part("carapace", ico(1, subdiv=2, scale=(.24, .5, .15)), RED, torso, loc=(0, 0, .02))
+    api.part("belly", ico(1, subdiv=1, scale=(.2, .46, .1)), DARK, torso, loc=(0, 0, -.06))
+    for i in range(5):
+        y = FWD * (.3 - i * .15)
+        api.part(f"rib_{i}", box(.5, .035, .03), DARK, torso, loc=(0, y, .0))
+    for i, (y, h) in enumerate(((.3, .15), (.12, .2), (-.06, .22), (-.24, .17), (-.4, .12))):
+        api.part(f"spine_{i}", api._enemy_spike(h, .07), RED, torso, loc=(0, FWD * y, .12), rot=(-14, 0, 0))
+    for i, y in enumerate((.2, -.05, -.3)):
+        api.part(f"gland_{i}", ico(.06, subdiv=1), GREEN, torso,
+                 loc=(.1 if i % 2 else -.1, FWD * y, .14))
+    # Ogon z kolcem.
+    api.part("tail", api._enemy_spike(.5, .09), RED, torso, loc=(0, -FWD * .45, .0), rot=(FWD * 100, 0, 0))
+    api.part("tail_stinger", ico(.04, subdiv=1), GLOW, torso, loc=(0, -FWD * .95, -.03))
+    # Glowa: klin czaszki, szczeki i swiecace oczy (visor), zar w paszczy (baton_tip).
+    head = api.node("head", torso, (0, FWD * .5, -.02), size=.1)
+    api.part("skull", box(.26, .3, .16, taper_top=(.8, .7), center=(0, FWD * .08, .03)), RED, head)
+    for sign, label in ((-1, "R"), (1, "L")):
+        api.part("mandible_" + label, api._enemy_spike(.3, .06), DARK, head, loc=(sign * .09, FWD * .22, -.04),
+                 rot=(-FWD * 80, 0, sign * -12))
+        api.part("eye_" + label, box(.05, .03, .04), GLOW, head, loc=(sign * .08, FWD * .24, .06))
+    api.part("visor", box(.22, .03, .03), GLOW, head, loc=(0, FWD * .235, .1))
+    api.part("baton_tip", ico(.04, subdiv=1), GLOW, head, loc=(0, FWD * .28, -.02))
+    # Nogi: przednie (arm_*) i tylne (leg_*), biodro wyzej niz kolano; kazda z dwoma odcinkami.
+    for pair, y in (("arm", .26), ("leg", -.28)):
+        for sign, label in ((-1, "R"), (1, "L")):
+            hip = api.node(f"{pair}_upper_{label}", torso, (sign * .2, FWD * y, -.02), size=.08)
+            knee = (sign * .32, 0, .08)
+            foot = (sign * .3, FWD * (.1 if pair == "arm" else -.1), -.33)
+            api.part(f"{pair}_thigh_{label}", _along(api, (0, 0, 0), knee, .045, .035, 4), RED, hip)
+            joint = api.node(f"{pair}_lower_{label}", hip, knee, size=.06)
+            local_foot = tuple(f - k for f, k in zip(foot, knee))
+            api.part(f"{pair}_shin_{label}", _along(api, (0, 0, 0), local_foot, .035, .018, 4), DARK, joint)
+            api.part(f"{pair}_claw_{label}", api._enemy_spike(.14, .04), RED, joint,
+                     loc=local_foot, rot=(160, 0, 0))
+    api.node("muzzle", root, (0, FWD * .8, .4))
     return root
