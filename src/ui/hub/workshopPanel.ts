@@ -1279,6 +1279,12 @@ export const createWorkshopPanel: HubPanelFactory = (
       const title = text.equipment.coreSlots[slot.path];
       const heading = el('h3', 'ui-heading workshop__group-title', title);
       heading.id = `core-label-${slot.path}`;
+      group.append(heading, uiBadge('GEN II'));
+      section.append(group);
+      if (slot.blocked) {
+        group.append(el('p', 'ui-muted', text.equipment.bladeCoreUnavailable));
+        continue;
+      }
       const field = createSelect<string>({
         label: title,
         labelledBy: heading.id,
@@ -1301,8 +1307,7 @@ export const createWorkshopPanel: HubPanelFactory = (
       });
       field.trigger.dataset.corePath = slot.path;
       field.trigger.dataset.key = `core:${slot.path}`;
-      group.append(heading, uiBadge('GEN II'), field.root);
-      section.append(group);
+      group.append(field.root);
     }
     const slotKeys = new Map(
       loadoutSlots(ctx.manager).map((slot) => [slot.itemId, slot.key]),

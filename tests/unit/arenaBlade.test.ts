@@ -44,21 +44,24 @@ it('domyślnie ostrze ekwipunku (plazmowe)', async () => {
   expect(scene.query('blade')).toBe('plasmaBlade');
 });
 
-it('wybór wariantu na ekranie buildu nadpisuje ostrze ekwipunku na run', async () => {
+it('ekran buildu pozwala wybrać plazmowe, a ukryte ostrza pomija', async () => {
   const { scene, click } = await setup();
-  click('[data-blade="twinBlades"]');
+  expect(document.querySelector('[data-blade="twinBlades"]')).toBeNull();
+  expect(document.querySelector('[data-blade="staffBlade"]')).toBeNull();
+  click('[data-blade="plasmaBlade"]');
   click('.build-select__card[data-loadout="gunner"]');
   expect(scene.query('loadout')).toBe('gunner');
-  expect(scene.query('blade')).toBe('twinBlades');
-  expect(scene.chooseLoadout('resonance', 'staffBlade')).toBe(true);
-  expect(scene.query('blade')).toBe('staffBlade');
+  expect(scene.query('blade')).toBe('plasmaBlade');
 });
 
-it('?blade= nadpisuje ostrze ekwipunku jak ?loadout=', async () => {
-  const { scene } = await setup('&loadout=blade&blade=staffBlade');
-  expect(scene.query('loadout')).toBe('blade');
-  expect(scene.query('blade')).toBe('staffBlade');
-});
+it.each(['twinBlades', 'staffBlade'])(
+  'arena pomija ukryte ostrze ?blade=%s',
+  async (id) => {
+    const { scene } = await setup(`&loadout=blade&blade=${id}`);
+    expect(scene.query('loadout')).toBe('blade');
+    expect(scene.query('blade')).toBe('plasmaBlade');
+  },
+);
 
 it('?blade= z nieznanym id jest ignorowane', async () => {
   const { scene } = await setup('&loadout=blade&blade=nieMa');

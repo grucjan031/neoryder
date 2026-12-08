@@ -1,5 +1,6 @@
 import type { z } from 'zod';
 import { bladeDefinitions, bladeSchema } from '../combat/melee/bladeSchema';
+import { repairBladeLoadout } from './loadout';
 import type { BladeDefinition } from '../combat/melee/bladeSchema';
 import { powerDefinitions, powerSchema } from '../combat/powers/registry';
 import type { PowerDefinition } from '../combat/powers/registry';
@@ -188,10 +189,11 @@ function resolveOne<T extends object>(
  * Łatki na przedmioty spoza ekwipunku są pomijane; nieznany prefiks celu to błąd.
  */
 export function resolveLoadout(
-  loadout: Loadout,
+  input: Loadout,
   patches: readonly DefinitionPatch[],
 ): ResolvedLoadout {
   for (const patch of patches) splitTarget(patch);
+  const loadout = repairBladeLoadout(input);
   return {
     loadout,
     blade: resolveOne(
@@ -199,7 +201,7 @@ export function resolveLoadout(
       loadout.blade,
       bladeDefinitions,
       bladeSchema,
-      patches,
+      bladeDefinitions.get(loadout.blade)?.upgradeable ? patches : [],
     ),
     weapons: loadout.weapons.map((id) =>
       resolveOne('weapon', id, weaponDefinitions, weaponSchema, patches),

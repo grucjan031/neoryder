@@ -1,5 +1,8 @@
 import { z } from 'zod';
-import { bladeDefinitions } from '../combat/melee/bladeSchema';
+import {
+  bladeDefinitions,
+  isAvailableBlade,
+} from '../combat/melee/bladeSchema';
 import { powerDefinitions } from '../combat/powers/definitions';
 import { weaponDefinitions } from '../combat/weapons/weaponSchema';
 import { skinDefinitions } from './skinSchema';
@@ -66,6 +69,12 @@ export function loadUnlockDefinitions(
   data: unknown,
 ): ReadonlyMap<string, UnlockDefinition> {
   return new Map(loadUnlocks(data).map((unlock) => [unlock.id, unlock]));
+}
+
+export function isAvailableUnlock(id: string): boolean {
+  return (
+    !id.startsWith('blade:') || isAvailableBlade(id.slice('blade:'.length))
+  );
 }
 
 export const unlockDefinitions = loadUnlockDefinitions([

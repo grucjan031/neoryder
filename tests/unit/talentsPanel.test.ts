@@ -179,6 +179,16 @@ describe('createTalentsPanel', () => {
     expect(visibleTree()).toBe('blade');
   });
 
+  it('oznacza opisy talentów dotyczących wyłącznie niedostępnych ulepszeń ostrza', () => {
+    mount(managerWithPoints(1));
+    card('bladeDashCut').click();
+    expect(details()).toContain('Nie działa z obecnym ostrzem');
+    for (const id of ['bladeRiposte', 'bladeThrowEdge', 'bladeRoot']) {
+      card(id).click();
+      expect(details()).not.toContain('Nie działa z obecnym ostrzem');
+    }
+  });
+
   it('powód blokady widać w panelu szczegółów po wyborze węzła', () => {
     mount(managerWithPoints(1));
     card('bladeRiposte').click();

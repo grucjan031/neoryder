@@ -39,7 +39,8 @@ import {
   achievementDefinitions,
 } from './achievementsSchema';
 import type { AchievementDefinition } from './achievementsSchema';
-import type { Loadout } from './loadout';
+import { repairBladeLoadout, type Loadout } from './loadout';
+import { isAvailableBlade } from '../combat/melee/bladeSchema';
 import { createStarterMetaState, progression } from './progressionSchema';
 import type { ProgressionData, RewardRules } from './progressionSchema';
 import { metaStateSchema } from './metaStateSchema';
@@ -48,7 +49,7 @@ import type { TalentNode, TalentTree } from './talentSchema';
 import { threatLevels } from './threatSchema';
 import type { ThreatLevel } from './threatSchema';
 import { coreDefinitions, coreSlotsSchema } from './coreDefinitions';
-import { unlockDefinitions } from './unlocksSchema';
+import { isAvailableUnlock, unlockDefinitions } from './unlocksSchema';
 import type { UnlockDefinition } from './unlocksSchema';
 import {
   moduleDefinitions,
@@ -222,6 +223,7 @@ export class MetaManager {
   ) {
     this.current = structuredClone(state);
     this.current.allies ??= {};
+    this.current.loadout = repairBladeLoadout(this.current.loadout);
     this.current.loadout.cores = Object.fromEntries(
       Object.entries(this.current.loadout.cores ?? {}).filter(
         ([path, id]) =>
@@ -229,7 +231,12 @@ export class MetaManager {
           this.isUnlocked(`core:${id}`),
       ),
     );
-    this.current.savedBuilds ??= [];
+    this.current.savedBuilds = (this.current.savedBuilds ?? []).map(
+      (build) => ({
+        ...build,
+        loadout: repairBladeLoadout(build.loadout),
+      }),
+    );
     this.events = events;
     this.rules = rules;
     for (const id of this.current.achievements.unlocked)
@@ -245,7 +252,8 @@ export class MetaManager {
 
   private grantItems(def: AchievementDefinition | undefined): void {
     for (const id of def?.reward.unlocks ?? [])
-      if (!this.current.unlocks.includes(id)) this.current.unlocks.push(id);
+      if (isAvailableUnlock(id) && !this.isUnlocked(id))
+        this.current.unlocks.push(id);
   }
 
   static restore(
@@ -731,7 +739,8 @@ export class MetaManager {
 
   buyUnlock(id: string): void {
     const def = this.rules.unlocks.get(id);
-    if (!def) throw new Error(format(copy.unknownUnlock, { id }));
+    if (!def || !isAvailableUnlock(id))
+      throw new Error(format(copy.unknownUnlock, { id }));
     if (this.isUnlocked(id)) throw new Error(copy.unlocked);
     if (
       def.requiresAchievement &&
@@ -820,7 +829,10 @@ export class MetaManager {
   }
 
   setLoadout(choice: LoadoutChoiceInput): void {
-    if (!this.isUnlocked(`blade:${choice.blade}`))
+    if (
+      !isAvailableBlade(choice.blade) ||
+      !this.isUnlocked(`blade:${choice.blade}`)
+    )
       throw new Error(format(copy.lockedBlade, { id: choice.blade }));
     this.checkList(choice.weapons, 'weapon', copy.weapon, 2);
     const weaponIssue = weaponLoadoutIssue(
@@ -857,9 +869,10 @@ export class MetaManager {
       }
       modules[weaponId] = ids;
     }
-    const cores = coreSlotsSchema.parse(
-      choice.cores ?? this.current.loadout.cores,
-    );
+    const { cores } = repairBladeLoadout({
+      blade: choice.blade,
+      cores: coreSlotsSchema.parse(choice.cores ?? this.current.loadout.cores),
+    });
     for (const id of Object.values(cores))
       if (id && !this.isUnlocked(`core:${id}`))
         throw new Error(format(copy.lockedCore, { id }));
@@ -1023,7 +1036,8 @@ export class MetaManager {
       if (item.achievement && this.achievementRules.has(item.achievement))
         this.debugGrantAchievement(item.achievement);
     for (const id of this.rules.unlocks.keys())
-      if (!this.isUnlocked(id)) this.current.unlocks.push(id);
+      if (isAvailableUnlock(id) && !this.isUnlocked(id))
+        this.current.unlocks.push(id);
     this.removeUnlockedModulesFromOffers();
   }
 

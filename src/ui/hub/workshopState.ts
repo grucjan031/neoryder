@@ -12,7 +12,10 @@ import {
 import { missionCatalog } from '../../world/missionCatalog';
 import squadText from '../../data/ui/squad.pl.json';
 import type { MetaState } from '../../core/metaTypes';
-import { bladeDefinitions } from '../../combat/melee/bladeSchema';
+import {
+  bladeDefinitions,
+  isAvailableBlade,
+} from '../../combat/melee/bladeSchema';
 import { powerDefinitions } from '../../combat/powers/registry';
 import {
   weaponCategoryOf,
@@ -36,6 +39,7 @@ import { tuning } from '../../core/tuning';
 import type { MetaManager } from '../../progression/meta';
 import { achievementDefinitions } from '../../progression/achievementsSchema';
 import {
+  isAvailableUnlock,
   LEGACY_SLOT_UNLOCKS,
   unlockDefinitions,
 } from '../../progression/unlocksSchema';
@@ -149,6 +153,7 @@ export const workshopText = z
       fullHint: z.string(),
       lastHint: z.string(),
       coreSlots: z.object({ blade: z.string(), power: z.string() }),
+      bladeCoreUnavailable: z.string(),
       moduleSlot: z.string(),
       moduleSlots: z.object({
         muzzle: z.string(),
@@ -388,7 +393,7 @@ export function unlockRows(
   const ids = [...defs.keys()];
   for (const id of unlocks)
     if (!defs.has(id) && !LEGACY_SLOT_UNLOCKS.includes(id)) ids.push(id);
-  return ids.map((id) => {
+  return ids.filter(isAvailableUnlock).map((id) => {
     const def = defs.get(id);
     const { kind, key } = splitId(id);
     const required = def?.requiresAchievement;
@@ -481,7 +486,12 @@ export interface GunSlotState {
 }
 
 export interface EquipmentState {
-  cores: { path: CorePath; selected: string; options: CoreDefinition[] }[];
+  cores: {
+    path: CorePath;
+    blocked: boolean;
+    selected: string;
+    options: CoreDefinition[];
+  }[];
   blades: { key: string; name: string; selected: boolean }[];
   guns: GunSlotState[];
   powers: { options: ChoiceOption[]; used: number; slots: number };
@@ -650,6 +660,8 @@ export function equipmentState(view: MetaView): EquipmentState {
   return {
     cores: (['blade', 'power'] as const).map((path) => ({
       path,
+      blocked:
+        path === 'blade' && !bladeDefinitions.get(loadout.blade)?.upgradeable,
       selected: loadout.cores?.[path] ?? '',
       options: [...coreDefinitions.values()].filter(
         (core) => core.path === path && view.isUnlocked(`core:${core.id}`),
@@ -657,7 +669,7 @@ export function equipmentState(view: MetaView): EquipmentState {
     })),
     blades: unlocks
       .map(splitId)
-      .filter((entry) => entry.kind === 'blade')
+      .filter((entry) => entry.kind === 'blade' && isAvailableBlade(entry.key))
       .map(({ key }) => ({
         key,
         name: itemName('blade', key),
@@ -1103,7 +1115,7 @@ function arsenalRows(view: MetaView): ShopRow[] {
   const rows = unlockRows(view)
     .filter(
       (row) =>
-        (row.kind === 'blade' && bladeDefinitions.has(splitId(row.id).key)) ||
+        row.kind === 'blade' ||
         (row.kind === 'weapon' && weaponDefinitions.has(splitId(row.id).key)),
     )
     .map((row): ShopRow => {

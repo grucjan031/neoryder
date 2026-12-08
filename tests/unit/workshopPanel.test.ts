@@ -376,43 +376,38 @@ describe('createWorkshopPanel', () => {
       ),
     ).toEqual(['']);
   });
-  it('kupuje rdzeń, zakłada go w odpowiednim slocie i pozwala go zdjąć', async () => {
+  it('kupuje rdzeń mocy, zakłada go i pozwala go zdjąć', async () => {
     const { manager, panel, save } = setup((m) => {
       m.debugAddData(240);
       m.debugAddCores(6);
       m.debugGrantAchievement('pierwszy-zakup');
     });
-    const trigger = (path: string) =>
-      panel.root.querySelector<HTMLButtonElement>(
-        `[data-core-path="${path}"]`,
-      )!;
+    const trigger = () =>
+      panel.root.querySelector<HTMLButtonElement>('[data-core-path="power"]')!;
     const select = (value: string) =>
       document.querySelector<HTMLElement>(
         `.ui-select__option[data-value="${value}"]`,
       );
-    trigger('blade').click();
-    expect(select('slashWave')).toBeNull();
-    trigger('blade').click();
+    trigger().click();
+    expect(select('echo')).toBeNull();
+    trigger().click();
     expect(row(panel.root, 'core:homingMirror').dataset.status).toBe(
       'achievement',
     );
     expect(row(panel.root, 'core:feedbackLoop').dataset.status).toBe(
       'achievement',
     );
-    const offer = row(panel.root, 'core:slashWave');
+    const offer = row(panel.root, 'core:echo');
     expect(offer.textContent).toContain('GEN II');
     offer.querySelector('button')!.click();
     await confirmModal();
     expect(manager.state).toMatchObject({ data: 0, cores: 0 });
-    trigger('power').click();
-    expect(select('slashWave')).toBeNull();
-    trigger('power').click();
-    trigger('blade').click();
-    select('slashWave')!.click();
+    trigger().click();
+    select('echo')!.click();
     await flush();
-    expect(manager.loadout().cores).toEqual({ blade: 'slashWave' });
+    expect(manager.loadout().cores).toEqual({ power: 'echo' });
     expect(save).toHaveBeenCalledTimes(2);
-    trigger('blade').click();
+    trigger().click();
     select('')!.click();
     await flush();
     expect(manager.loadout().cores).toEqual({});
@@ -546,13 +541,7 @@ describe('createWorkshopPanel', () => {
     choice(panel.root, 'powers', 'grab')!.click();
     await flush();
     expect(manager.state.loadout.powers).toEqual(['push', 'grab']);
-    panel.root
-      .querySelector<HTMLButtonElement>(
-        'button[data-action="blade"][data-item="twinBlades"]',
-      )!
-      .click();
-    await flush();
-    expect(manager.state.loadout.blade).toBe('twinBlades');
+    expect(manager.state.loadout.blade).toBe('plasmaBlade');
   });
 
   it('błąd zakupu i błąd setLoadout trafiają do linii statusu bez zmiany stanu', async () => {
@@ -578,10 +567,27 @@ describe('createWorkshopPanel', () => {
     expect(save).not.toHaveBeenCalled();
   });
 
+  it('ukrywa wycofane ostrza i blokuje tylko gniazdo rdzenia ostrza plazmowego', () => {
+    const { panel } = setup((m) => m.debugUnlockAll());
+    for (const id of ['twinBlades', 'staffBlade']) {
+      expect(
+        panel.root.querySelector(`[data-unlock="blade:${id}"]`),
+      ).toBeNull();
+      expect(
+        panel.root.querySelector(`[data-action="blade"][data-item="${id}"]`),
+      ).toBeNull();
+    }
+    expect(panel.root.querySelector('[data-core-path="blade"]')).toBeNull();
+    expect(panel.root.querySelector('[data-core-path="power"]')).not.toBeNull();
+    expect(
+      panel.root.querySelector('#workshop-pane-equipment')?.textContent,
+    ).toContain('Ostrze podstawowe nie przyjmuje ulepszeń');
+  });
+
   it('nazwy ostrzy i slotów pochodzą z tekstów', () => {
     const { panel } = setup();
-    expect(row(panel.root, 'blade:twinBlades').textContent).toContain(
-      'Ostrza bliźniacze',
+    expect(row(panel.root, 'blade:plasmaBlade').textContent).toContain(
+      'Ostrze plazmowe',
     );
     expect(row(panel.root, 'slot:power2').textContent).toContain(
       'Drugi slot mocy',

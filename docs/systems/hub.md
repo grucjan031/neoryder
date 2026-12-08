@@ -894,7 +894,7 @@ podpięty w rejestrze paneli sceny kryjówki. Nagłówek pokazuje Dane, Rdzenie 
     bezczynności autoobrót 15°/s, przy `prefers-reduced-motion` bez autoobrotu). Bez WebGL2 zamiast płótna: „Podgląd 3D niedostępny w tej przeglądarce.”.
     Przy więcej niż jednej broni w ekwipunku nad podglądem są przyciski wyboru broni (grupa „Broń w podglądzie”); domyślnie pierwsza broń ekwipunku.
   - Pasek slotów 1/2/3 (jak w Arsenale).
-  - „1 · Walka wręcz”: przyciski (`aria-pressed`) dla odblokowanych ostrzy: „Ostrze plazmowe”, „Ostrza bliźniacze”, „Ostrze dwustronne” (wybór dokładnie jednego).
+  - „1 · Walka wręcz”: przyciski (`aria-pressed`) dla odblokowanych ostrzy widocznych w danych (wybór dokładnie jednego). Domyślne ostrze to „Ostrze plazmowe”. Bliźniacze i dwustronne są ukryte również w Arsenale i Odblokowaniach. Zapis zachowuje ich wcześniejsze odblokowania, a przy wczytaniu zamienia założone ukryte ostrze na plazmowe.
   - „2 · Broń główna” i „3 · Broń podręczna” (z perkiem „Podręczna / druga główna”): listy `ui-select` (`data-gun-slot`) z „Pusty slot” i posiadanymi
     broniami pasującymi do slotu (opis pozycji = kategoria). Wybór → `equipWeaponLoadout` (wypiera zawartość slotu), „Pusty slot” → `unequipWeaponLoadout`;
     zdjęcie ostatniej broni palnej daje status „W ekwipunku musi zostać co najmniej jedna broń.”. Usunięta broń traci dodatki.
@@ -1184,7 +1184,7 @@ Kamera sprawdza kolejno kąty +70°, −70°, +50°, −50°, +100° i −100° 
 
 ### Rdzenie
 
-W warsztacie w zakładce „Odblokowania” są cztery rdzenie GEN II po 240 Danych i 6 Rdzeni. Lustro naprowadzające wymaga naszywki „Odbicie mistrza”, a Pętla zwrotna „Droga Rezonansu”. W zakładce „Wyposażenie” gracz wybiera jeden kupiony rdzeń ostrza i jeden kupiony rdzeń mocy. Pusty slot wyłącza efekt. Wybór trafia do zapisu wyposażenia, zapisanych buildów i wyposażenia startowego misji oraz runu. Punkt kontrolny misji i zapis pomiędzy pokojami runu zachowują liczbę użyć naliczonych do następnego Echa.
+W warsztacie w zakładce „Odblokowania” są cztery rdzenie GEN II po 240 Danych i 6 Rdzeni. Lustro naprowadzające wymaga naszywki „Odbicie mistrza”, a Pętla zwrotna „Droga Rezonansu”. W zakładce „Wyposażenie” gracz wybiera jeden kupiony rdzeń mocy oraz jeden kupiony rdzeń ostrza, gdy założone ostrze ma w danych włączone ulepszenia. Przy ostrzu plazmowym gniazdo pokazuje „Ostrze podstawowe nie przyjmuje ulepszeń”. Pusty slot wyłącza efekt. Wybór trafia do zapisu wyposażenia, zapisanych buildów i wyposażenia startowego misji oraz runu. Przy odczycie tych zapisów niezgodny rdzeń ostrza jest zdejmowany. Punkt kontrolny misji i zapis pomiędzy pokojami runu zachowują liczbę użyć naliczonych do następnego Echa.
 
 ### Bloki i trasy na galerii
 

@@ -99,6 +99,7 @@
     "fullHint": "Slot limit reached",
     "lastHint": "At least one item required",
     "moduleSlot": "Module {n}",
+    "bladeCoreUnavailable": "The starter blade cannot be upgraded",
     "coreSlots": {
       "blade": "Blade core",
       "power": "Power core"

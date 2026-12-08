@@ -48,7 +48,8 @@ Limity z ADR (testowane na danych): na drzewko suma `damage` (percent) ≤ 0.15,
 
 - `RunManager.newRun(seed, loadoutId, { talents, baseMaxHealth? })` zamraża talenty w `RunState.talents` (bez duplikatów, nieznany id to błąd), ustawia startowe Kredyty na `runStartCredits` (suma `runStart.credits` talentów) i startowe `hp` na `initialHp` menedżera (100) plus przyrost `maxHealth` z talentów liczony na `Stats` z bazą `baseMaxHealth` (domyślnie `initialHp`; uwzględnia tylko modyfikatory `maxHealth`, flat i percent). Dzięki temu run z talentem `maxHealth +15` startuje z pełnym zdrowiem 115, a `RoomScene` jak dotąd startuje z `run.hp`.
 - `RoomScene` czyta talenty z `run.talents`: modyfikatory na `playerStats` i `player.stats`, tagi talentów obok tagów ekwipunku i implantów w `SynergySystem.setTags`, wyzwalacze talentów razem z wyzwalaczami implantów w `setImplantTriggers` (id synergii `implant:talent:<id>:<n>`, zachowanie implantów bez zmian). Dzięki temu `#build_blade` + `#build_resonance` z korzeni włącza synergię `bladeDancer` (`query('synergies')`).
-- Łatki: `resolveLoadout(run.loadout, [...łatki talentów (po id węzła), ...options.patches])`.
+- Łatki: `resolveLoadout(run.loadout, [...łatki talentów (po id węzła), ...options.patches])`. Łatka `blade:<id>` działa wyłącznie na aktualne ostrze, które przyjmuje ulepszenia. Ostrze plazmowe pomija te łatki. Modyfikatory statystyk, wyzwalacze, tagi i premie startowe z tego samego talentu działają zgodnie ze swoimi warunkami.
+- Szczegóły talentu z samymi łatkami ostrzy pokazują „Nie działa z obecnym ostrzem”, gdy żadna łatka nie może zadziałać na założone ostrze. Taki węzeł można kupić po spełnieniu standardowych warunków.
 
 ### Odnowienia wyzwalaczy talentów (`cooldownS`, s)
 

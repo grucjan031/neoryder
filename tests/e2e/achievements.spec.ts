@@ -123,19 +123,19 @@ test('naszywki: komenda debug achievement grant odblokowuje kłódkę w warsztac
   });
   const unlocksTab = page.locator('[data-action=tab][data-tab=unlocks]');
   await unlocksTab.click();
-  const row = page.locator('[data-unlock="blade:staffBlade"]');
+  const row = page.locator('[data-unlock="power:focus"]');
+  await expect(page.locator('[data-unlock="blade:staffBlade"]')).toHaveCount(0);
+  await expect(page.locator('[data-unlock="blade:twinBlades"]')).toHaveCount(0);
   await expect(row).toHaveAttribute('data-status', 'achievement');
-  await expect(row).toContainText('Wymaga naszywki: Taniec ostrza');
+  await expect(row).toContainText('Wymaga naszywki: Głos Rezonansu');
   await expect(row.locator('.achv-lock')).toBeVisible();
   await page.evaluate(() => {
     const game = window.__neoryder;
     game?.command('hub close');
-    game?.command('achievement grant taniec-ostrza');
+    game?.command('achievement grant glos-rezonansu');
     game?.command('hub open workshop');
   });
   await unlocksTab.click();
-  await expect(
-    page.locator('[data-unlock="blade:staffBlade"]'),
-  ).toHaveAttribute('data-status', 'buyable');
+  await expect(row).toHaveAttribute('data-status', 'buyable');
   expect(errors).toEqual([]);
 });

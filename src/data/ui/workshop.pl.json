@@ -99,6 +99,7 @@
     "fullHint": "Limit slotów wyczerpany",
     "lastHint": "Wymagana co najmniej jedna pozycja",
     "moduleSlot": "Moduł {n}",
+    "bladeCoreUnavailable": "Ostrze podstawowe nie przyjmuje ulepszeń",
     "coreSlots": {
       "blade": "Rdzeń ostrza",
       "power": "Rdzeń mocy"

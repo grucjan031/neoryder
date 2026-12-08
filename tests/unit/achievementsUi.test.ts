@@ -159,11 +159,11 @@ describe('warsztat: bramka naszywki', () => {
     const meta = manager();
     meta.debugAddCores(100);
     meta.debugAddXp(5000);
-    const row = unlockRows(meta).find((r) => r.id === 'blade:staffBlade')!;
+    const row = unlockRows(meta).find((r) => r.id === 'power:focus')!;
     expect(row.status).toBe('achievement');
     expect(row.requires).toEqual({
-      id: 'taniec-ostrza',
-      title: 'Taniec ostrza',
+      id: 'glos-rezonansu',
+      title: 'Głos Rezonansu',
     });
     const panel = mount(
       createWorkshopPanel({
@@ -174,24 +174,15 @@ describe('warsztat: bramka naszywki', () => {
       }),
     );
     const node = panel.root.querySelector<HTMLElement>(
-      '[data-unlock="blade:staffBlade"]',
+      '[data-unlock="power:focus"]',
     )!;
     expect(node.dataset.status).toBe('achievement');
     expect(node.querySelector('.achv-lock')).not.toBeNull();
-    expect(node.textContent).toContain('Wymaga naszywki: Taniec ostrza');
-    // Ostrza są w Arsenale (sekcja 1): zakup z karty, zablokowany do zdobycia naszywki.
-    node.click();
-    expect(
-      panel.root
-        .querySelector<HTMLButtonElement>(
-          '[data-card="blade:staffBlade"] [data-action="card"]',
-        )!
-        .getAttribute('aria-disabled'),
-    ).toBe('true');
-    meta.debugGrantAchievement('taniec-ostrza');
+    expect(node.textContent).toContain('Wymaga naszywki: Głos Rezonansu');
+    meta.debugGrantAchievement('glos-rezonansu');
     panel.refresh();
     const unlocked = panel.root.querySelector<HTMLElement>(
-      '[data-unlock="blade:staffBlade"]',
+      '[data-unlock="power:focus"]',
     )!;
     expect(unlocked.dataset.status).toBe('buyable');
     expect(unlocked.querySelector('.achv-lock')).toBeNull();

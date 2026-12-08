@@ -4,6 +4,7 @@ import text from '../data/ui/buildSelect.pl.json';
 import {
   bladeDefinitions,
   DEFAULT_BLADE_ID,
+  isAvailableBlade,
 } from '../combat/melee/bladeSchema';
 import { powerDefinitions } from '../combat/powers/definitions';
 import { weaponDefinitions } from '../combat/weapons/weaponSchema';
@@ -54,7 +55,8 @@ const buildSelectSchema = z.object({
           description: z.string().min(1),
         }),
       )
-      .min(1),
+      .min(1)
+      .transform((options) => options.filter(({ id }) => isAvailableBlade(id))),
   }),
   builds: z
     .array(
@@ -183,7 +185,8 @@ export class BuildSelect {
       (option.hybrid ? hybrids : builds).append(button);
     }
     this.squadPicker = createSquadPicker({ completed: () => this.completed });
-    panel.append(this.bladeRow(t), builds);
+    if (t.blade.options.length > 0) panel.append(this.bladeRow(t));
+    panel.append(builds);
     if (hybrids.childElementCount > 0)
       panel.append(
         element('h3', 'build-select__section', t.hybridsTitle),
