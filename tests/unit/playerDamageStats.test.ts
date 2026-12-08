@@ -247,6 +247,8 @@ async function roomDamage(kind: 'blade' | 'gun' | 'push', boosted: boolean) {
     y: 0,
     z: room.playerSpawn.z - 1.5,
   });
+  // Hurtboxy podążają za pozą wroga; nieruchomy cel w pozie spoczynkowej daje deterministyczne trafienie.
+  enemy.step = () => {};
   scene.step(SIM_DT, input());
   let amount = 0;
   bus.on('damage_dealt', (event) => {

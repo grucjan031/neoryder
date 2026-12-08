@@ -1,3 +1,4 @@
+import { gaitClipTime, usesGait } from './enemyAnimation';
 import {
   AdditiveBlending,
   AnimationMixer,
@@ -1261,11 +1262,7 @@ export class EnemyView {
     this.pendingAnimationS = dt;
     this.animationPending = this.root.visible;
     const selection = selectEnemyAnimation(definition, b);
-    const locomotion =
-      b.chimeraMode !== 'lost' &&
-      !b.attack &&
-      !b.controlled &&
-      (b.state === 'idle' || b.state === 'chase' || b.state === 'reposition');
+    const locomotion = usesGait(b);
     if (locomotion && !this.gait) {
       const clips = [
         rifleman(definition) ? 'Pistol_Idle_Loop' : 'Idle_Loop',
@@ -1291,7 +1288,7 @@ export class EnemyView {
       // Tempo klipów z bieżącej prędkości (stopy bez poślizgu), wagi z wygładzonej (bez przeskoków).
       const speed = a.speed + (b.speed - a.speed) * alpha;
       const weights = gaitWeights(
-        this.gaitSpeed,
+        speed,
         definition.chimera?.sprintSpeed ?? definition.moveSpeed,
         definition.animation?.jogFromSpeedFrac ?? 0.5,
       );
@@ -1302,9 +1299,14 @@ export class EnemyView {
       this.gait.forEach((action, i) => {
         const clip = action.getClip();
         action.setEffectiveWeight(weights[i]! * this.gaitFade);
-        action.setEffectiveTimeScale(
-          i === 0 ? 1 : (clip.duration * speed) / this.strideFor(clip.name),
+        action.time = gaitClipTime(
+          definition,
+          clip.name,
+          clip.duration,
+          a.distance + (b.distance - a.distance) * alpha,
+          time,
         );
+        action.setEffectiveTimeScale(0);
       });
       return;
     }

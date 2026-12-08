@@ -184,7 +184,13 @@ export class Medic implements Enemy {
       new Health(() => this.stats.get('maxHealth')),
       { stats: this.stats },
     );
-    this.body = new EnemyBody(deps, this.id, definition.body!, position);
+    this.body = new EnemyBody(
+      deps,
+      this.id,
+      definition.body!,
+      position,
+      definition,
+    );
     this.current = {
       position: { ...position },
       state: 'idle',
@@ -337,6 +343,7 @@ export class Medic implements Enemy {
     s.position = move.position;
     s.speed = move.distance / dt;
     s.distance += move.distance;
+    this.body.updatePose(s);
     updateBodyPose(
       this.previous,
       s,

@@ -1,5 +1,16 @@
 # API między modułami (kontrakty)
 
+## Strefy trafienia wroga
+
+Pole `zone` w hurtboksie określa głowę, klatkę piersiową, miednicę lub kończynę humanoida.
+
+## Kolizja oprawy ze strzałami
+
+`addBulletBlockers(world, decor, minThickness)` tworzy statyczne obrysy materiałów
+z danych modelu i transformacji instancji. Grupa `BulletBlocker` przyjmuje
+zapytania obu drużyn pocisków. Promienie linii strzału AI używają grupy pocisku.
+Instancja może nadpisać klasyfikację modelu polem `blocksBullets`.
+
 ## Dekoracyjni więźniowie — run14
 
 `RoomDefinition.inmates?: InmateDefinition[]` (`world/inmateSchema.ts`) opisuje

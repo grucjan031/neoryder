@@ -5,7 +5,6 @@ import {
   Ball,
   ColliderDesc,
   QueryFilterFlags,
-  Ray,
   RigidBodyDesc,
 } from '@dimforge/rapier3d-compat';
 import type { Collider, RigidBody } from '@dimforge/rapier3d-compat';
@@ -14,6 +13,7 @@ import { STUNNED } from '../combat/status/statusSystem';
 import type { GameContext } from '../core/context';
 import type { Vec3 } from '../core/math';
 import { Stats } from '../core/stats';
+import { clearWorld } from './tactics';
 import { CollisionGroup, interactionGroups } from '../physics';
 import { droneFields, gunnerFields } from './enemySchema';
 import type { EnemyDefinition } from './enemySchema';
@@ -214,25 +214,12 @@ export class Drone implements Enemy {
 
   private hasLos(target: Vec3): boolean {
     if (!this.ranged.losRequired) return true;
-    const blocked = (a: Vec3, b: Vec3): boolean => {
-      const dx = b.x - a.x,
-        dy = b.y - a.y,
-        dz = b.z - a.z;
-      const distance = Math.hypot(dx, dy, dz);
-      if (distance <= epsilon) return false;
-      return (
-        this.deps.world.castRay(
-          new Ray(a, { x: dx / distance, y: dy / distance, z: dz / distance }),
-          distance,
-          true,
-          undefined,
-          interactionGroups(CollisionGroup.Enemy, CollisionGroup.World),
-        ) !== null
-      );
-    };
     // Odcinek środek → lufa też: przy narożniku lufa może wystawać za przeszkodę.
     const origin = this.muzzle();
-    return !blocked(this.current.position, origin) && !blocked(origin, target);
+    return (
+      clearWorld(this.deps, this.current.position, origin) &&
+      clearWorld(this.deps, origin, target)
+    );
   }
 
   protected fire(target: Vec3): void {

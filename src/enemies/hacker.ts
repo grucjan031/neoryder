@@ -1,6 +1,6 @@
 import { Ray } from '@dimforge/rapier3d-compat';
 import type { Vec3 } from '../core/math';
-import { CollisionGroup, interactionGroups } from '../physics';
+import { CollisionGroup, interactionGroups, shotObstacles } from '../physics';
 import { Drone } from './drone';
 
 /** Lot i tokeny Drona, pojedyncza wiązka zamiast pocisków. */
@@ -50,8 +50,8 @@ export class Hacker extends Drone {
       true,
       undefined,
       interactionGroups(
-        CollisionGroup.Enemy,
-        CollisionGroup.World | CollisionGroup.Player,
+        CollisionGroup.Enemy | CollisionGroup.EnemyProjectile,
+        shotObstacles | CollisionGroup.Player,
       ),
       undefined,
       undefined,

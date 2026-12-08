@@ -342,14 +342,14 @@ it('ponawia klip każdego strzału i skaluje tempo biegu prędkością ze snapsh
   expect(reset).toHaveBeenCalledTimes(2);
   enemy.current.state = 'reposition';
   enemy.current.speed = gunner.moveSpeed;
+  enemy.current.distance = gunner.animation.clipStrideM.Jog_Fwd_Loop / 2;
   view.render(1);
   const jog = actions.mock.results
     .map((r) => r.value as AnimationAction)
     .find((a) => a.getClip().name === 'Jog_Fwd_Loop')!;
-  expect(jog.getEffectiveTimeScale()).toBeCloseTo(
-    (jog.getClip().duration * gunner.moveSpeed) /
-      gunner.animation.clipStrideM.Jog_Fwd_Loop,
-  );
+  // Czas klipu wynika z przebytego dystansu (te same wzory co hitboxy), nie z tempa miksera.
+  expect(jog.getEffectiveTimeScale()).toBe(0);
+  expect(jog.time).toBeCloseTo(jog.getClip().duration / 2);
 });
 
 it('tarcza Tarczownika podąża za klatką piersiową i osłania lewą stronę bez przenikania ręki', async () => {

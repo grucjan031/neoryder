@@ -1,3 +1,4 @@
+import { addBulletBlockers } from '../world/bulletBlockers';
 import copy from '../data/ui/gameplay.pl.json';
 import { format } from '../core/i18n';
 import { padAimTargets } from './padAimTargets';
@@ -79,7 +80,12 @@ import { enemyLevel } from '../enemies/enemyLevel';
 import type { EnemyViewLike } from '../enemies/views';
 import { availableEnemyIds, enemyRegistry } from '../enemies/registry';
 import type { Enemy } from '../enemies/types';
-import { CollisionGroup, initPhysics, interactionGroups } from '../physics';
+import {
+  CollisionGroup,
+  initPhysics,
+  interactionGroups,
+  shotObstacles,
+} from '../physics';
 import { FpsCamera } from '../player/fpsCamera';
 import { FppLegs } from '../render/fppLegs';
 import { PlayerController } from '../player/playerController';
@@ -441,6 +447,14 @@ export class Arena implements Scene {
     const decor = new Group();
     decor.name = 'static-decor';
     this.root.add(decor);
+    addBulletBlockers(
+      this.world,
+      layout.decor,
+      ctx.tuning.physics.bulletBlockerMinThicknessM,
+      layout.setPieces,
+      layout.blocks,
+      layout.signs,
+    );
     await loadDecor(decor, layout.decor, this.loadModels);
     if (this.disposed) return;
     batchStaticGeometry(decor, this.geometries);
@@ -1178,7 +1192,7 @@ export class Arena implements Scene {
       undefined,
       interactionGroups(
         CollisionGroup.PlayerProjectile,
-        CollisionGroup.Enemy | CollisionGroup.World,
+        CollisionGroup.Enemy | shotObstacles,
       ),
       undefined,
       undefined,
@@ -1186,7 +1200,8 @@ export class Arena implements Scene {
         const box = this.hurtboxes.get(collider.handle);
         return box
           ? box.entity !== this.player.id
-          : ((collider.collisionGroups() >>> 16) & CollisionGroup.World) !== 0;
+          : !collider.isSensor() &&
+              ((collider.collisionGroups() >>> 16) & shotObstacles) !== 0;
       },
     );
     const distance = hit?.timeOfImpact ?? rangeM;

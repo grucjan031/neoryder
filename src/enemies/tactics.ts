@@ -1,6 +1,6 @@
 import { QueryFilterFlags, Ray } from '@dimforge/rapier3d-compat';
 import type { Vec3 } from '../core/math';
-import { CollisionGroup, interactionGroups } from '../physics';
+import { CollisionGroup, interactionGroups, shotObstacles } from '../physics';
 import type { EnemyDependencies } from './types';
 
 /** Promienie taktyczne ignorują wrogów i sensory; osłoną jest wyłącznie geometria świata. */
@@ -21,7 +21,7 @@ export function clearWorld(
       length,
       true,
       QueryFilterFlags.EXCLUDE_SENSORS,
-      interactionGroups(CollisionGroup.Enemy, CollisionGroup.World),
+      interactionGroups(CollisionGroup.EnemyProjectile, shotObstacles),
     ) === null
   );
 }

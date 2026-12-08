@@ -1,9 +1,8 @@
-import { Ray } from '@dimforge/rapier3d-compat';
+import { clearWorld } from './tactics';
 import type { GameContext } from '../core/context';
 import type { EntityId } from '../core/events';
 import type { Vec3 } from '../core/math';
 import type { GrabTarget } from '../combat/powers/grabTypes';
-import { CollisionGroup, interactionGroups } from '../physics';
 import { MedicFog } from './medic';
 import { EnemyDirector } from './director';
 import type { DirectorConfig } from './director';
@@ -100,26 +99,7 @@ export class EnemyManager {
                 : target;
             },
             position: (id) => this.position(id),
-            clear: (from, to) => {
-              const dx = to.x - from.x,
-                dy = to.y - from.y,
-                dz = to.z - from.z;
-              const length = Math.hypot(dx, dy, dz);
-              if (length <= 1e-6) return true;
-              return (
-                deps.world.castRay(
-                  new Ray(from, {
-                    x: dx / length,
-                    y: dy / length,
-                    z: dz / length,
-                  }),
-                  length,
-                  true,
-                  undefined,
-                  interactionGroups(CollisionGroup.Enemy, CollisionGroup.World),
-                ) === null
-              );
-            },
+            clear: (from, to) => clearWorld(deps, from, to),
           },
           {
             profile,

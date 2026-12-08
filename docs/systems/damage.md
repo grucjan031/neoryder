@@ -121,3 +121,7 @@ a `tests/e2e/damageTest.spec.ts` weryfikuje ładowanie i trafienie w przeglądar
 ## Trafienia broni palnej w głowę
 
 Pociski karabinów najpierw skalują obrażenia dystansem. Dla strefy głowy korzystają z headshotMultiplier broni lub wartości tuning.weapons.headshotMultiplier (2). Wiązka i pierwszy kontakt łuku korzystają z tuningu. Dalsze przeskoki łuku trafiają cel bez premii strefowej.
+
+## Strefy humanoida
+
+Każdy humanoid ma kulę głowy, kapsuły klatki piersiowej i miednicy oraz cztery kapsuły kończyn. Rejestr hurtboxów przechowuje nazwę strefy. Głowa zachowuje flagę `headshot`, tułów i miednica mają mnożnik 1, kończyny korzystają z `damage.limbMultiplier` (0,8). Zapytanie obszarowe wybiera największy mnożnik spośród przeciętych stref jednej encji.

@@ -13,6 +13,7 @@ export interface Hurtbox {
   colliderHandle: number;
   multiplier: number;
   headshot?: boolean;
+  zone?: 'head' | 'chest' | 'pelvis' | 'armL' | 'armR' | 'legL' | 'legR';
 }
 
 /** Indeks hurtboxów po uchwycie collidera Rapier. */

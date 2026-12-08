@@ -201,7 +201,9 @@ describe('Dyrektor Systemów Orbis Grid', () => {
       .getAll()
       .filter((c) => f.entities.byCollider(c.handle) === f.boss.id);
     expect(colliders.length).toBeGreaterThan(0);
-    for (const c of colliders) expect(c.translation().z).toBeCloseTo(marker.z);
+    // Strefy trafień podążają za pozą modelu, więc leżą w obrysie bossa wokół punktu teleportu.
+    for (const c of colliders)
+      expect(Math.abs(c.translation().z - marker.z)).toBeLessThan(0.5);
     expect(f.boss.forcePattern('laser')).toBe(true);
     f.hit();
     expect(f.boss.phase).toBe(2);

@@ -1,13 +1,11 @@
 import { deathDirection, deathDuration } from './enemyDeath';
 import { arrivalSpeed, turnToward, updateBodyPose } from './locomotion';
 import type { GrabTarget } from '../combat/powers/grabTypes';
-import { Ray } from '@dimforge/rapier3d-compat';
 import { Health, PIERCE_BLOCK_TAG } from '../combat/damage';
 import { STUNNED } from '../combat/status/statusSystem';
 import type { GameContext } from '../core/context';
 import type { Vec3 } from '../core/math';
 import { Stats } from '../core/stats';
-import { CollisionGroup, interactionGroups } from '../physics';
 import { gunnerFields } from './enemySchema';
 import type { EnemyDefinition } from './enemySchema';
 import { EnemyBody } from './enemyBody';
@@ -99,7 +97,13 @@ export class Gunner implements Enemy {
       new Health(() => this.stats.get('maxHealth')),
       { stats: this.stats },
     );
-    this.body = new EnemyBody(deps, this.id, definition.body, position);
+    this.body = new EnemyBody(
+      deps,
+      this.id,
+      definition.body,
+      position,
+      definition,
+    );
     this.current = {
       position: { ...position },
       yaw: 0,
@@ -276,24 +280,26 @@ export class Gunner implements Enemy {
     const origin = this.muzzle();
     // Sprawdź też odcinek od ciała do wylotu, aby karabin nie strzelał przez osłonę.
     const bodyOrigin = { ...this.current.position, y: origin.y };
-    const blocked = (a: Vec3, b: Vec3): boolean => {
-      const distance = Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z);
-      if (distance <= epsilon) return false;
-      return (
-        this.deps.world.castRay(
-          new Ray(a, {
-            x: (b.x - a.x) / distance,
-            y: (b.y - a.y) / distance,
-            z: (b.z - a.z) / distance,
-          }),
-          distance,
-          true,
-          undefined,
-          interactionGroups(CollisionGroup.Enemy, CollisionGroup.World),
-        ) !== null
-      );
-    };
-    return !blocked(bodyOrigin, origin) && !blocked(origin, target);
+    return (
+      clearWorld(this.deps, bodyOrigin, origin) &&
+      clearWorld(this.deps, origin, target)
+    );
+  }
+
+  syncHurtboxes(): void {
+    const s = this.current,
+      d = this.definition;
+    const knockdownTuning = this.ctx.tuning.vfx.enemyKnockdown;
+    this.body.updateKnockdown(
+      s,
+      knockdownFrame(
+        d,
+        s,
+        knockdownTuning,
+        this.ctx.tuning.enemies.knockdownStunS,
+      ),
+      knockdownTuning,
+    );
   }
 
   private fire(target: Vec3): void {
@@ -804,17 +810,6 @@ export class Gunner implements Enemy {
     s.position = movement.position;
     s.speed = movement.distance / dt;
     s.distance += movement.distance;
-    const knockdownTuning = this.ctx.tuning.vfx.enemyKnockdown;
-    this.body.updateKnockdown(
-      s,
-      knockdownFrame(
-        d,
-        s,
-        knockdownTuning,
-        this.ctx.tuning.enemies.knockdownStunS,
-      ),
-      knockdownTuning,
-    );
     if (movement.wallSlam) {
       const extra = this.ctx.tuning.enemies.wallSlamExtraStunS;
       if (extra > 0) {
@@ -838,6 +833,7 @@ export class Gunner implements Enemy {
       dt,
       this.ctx.tuning.enemies,
     );
+    this.syncHurtboxes();
   }
 
   /**

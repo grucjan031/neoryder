@@ -1,3 +1,4 @@
+import { addBulletBlockers } from '../world/bulletBlockers';
 import {
   CylinderGeometry,
   Group,
@@ -418,6 +419,14 @@ export class HubScene implements Scene {
     const staticDecor = new Group();
     staticDecor.name = 'static-decor';
     staticWorld.add(staticDecor);
+    addBulletBlockers(
+      this.world,
+      this.layout.decor,
+      ctx.tuning.physics.bulletBlockerMinThicknessM,
+      this.layout.setPieces,
+      this.layout.blocks,
+      this.layout.signs,
+    );
     await loadDecor(staticDecor, this.layout.decor, this.loadModels);
     if (this.disposed) return;
     batchStaticGeometry(staticWorld, this.geometries, {

@@ -1,4 +1,4 @@
-import { Ball, Cuboid, Ray } from '@dimforge/rapier3d-compat';
+import { Ball, Cuboid, QueryFilterFlags, Ray } from '@dimforge/rapier3d-compat';
 import type { Collider, World } from '@dimforge/rapier3d-compat';
 import type { EntityRegistry } from '../../core/entities';
 import type { EntityId, EventBus, Team } from '../../core/events';
@@ -14,7 +14,11 @@ import type { Vec3 } from '../../core/math';
 import type { Tuning } from '../../core/tuning';
 import type { DamageSystem, Hurtboxes } from '../damage';
 import type { StatusApplication } from '../damage/types';
-import { CollisionGroup, interactionGroups } from '../../physics';
+import {
+  CollisionGroup,
+  interactionGroups,
+  shotObstacles,
+} from '../../physics';
 import { queryHurtboxes } from '../damage/hurtbox';
 import type { Rng } from '../../core/rng';
 import {
@@ -249,11 +253,8 @@ export class ProjectileSystem {
         new Ray(from, normalize(sub(to, from))),
         length,
         true,
-        undefined,
-        interactionGroups(
-          CollisionGroup.PlayerProjectile,
-          CollisionGroup.World,
-        ),
+        QueryFilterFlags.EXCLUDE_SENSORS,
+        interactionGroups(CollisionGroup.PlayerProjectile, shotObstacles),
       )
     );
   }
@@ -313,8 +314,8 @@ export class ProjectileSystem {
       0,
       travel,
       true,
-      undefined,
-      interactionGroups(CollisionGroup.PlayerProjectile, CollisionGroup.World),
+      QueryFilterFlags.EXCLUDE_SENSORS,
+      interactionGroups(CollisionGroup.PlayerProjectile, shotObstacles),
     );
     const advance = wall?.time_of_impact ?? travel;
     const end = add(from, scale(dir, advance));
@@ -406,7 +407,7 @@ export class ProjectileSystem {
               : CollisionGroup.PlayerProjectile |
                 CollisionGroup.EnemyProjectile;
         const targets =
-          CollisionGroup.World |
+          shotObstacles |
           (p.team === 'player'
             ? CollisionGroup.Enemy
             : p.team === 'enemy'
@@ -622,7 +623,7 @@ export class ProjectileSystem {
         !p.timed && box.entity !== p.owner && !p.hitTargets.includes(box.entity)
       );
     const membership = collider.collisionGroups() >>> 16;
-    return (membership & CollisionGroup.World) !== 0;
+    return !collider.isSensor() && (membership & shotObstacles) !== 0;
   }
 
   forEachActive(

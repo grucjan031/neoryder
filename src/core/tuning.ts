@@ -1301,6 +1301,7 @@ export const tuning = {
     },
   },
   physics: {
+    bulletBlockerMinThicknessM: 0.03,
     gravity: -20,
     maxDynamicBodies: 300,
     /** Twardy limit jednoczesnych ciał dynamicznych rekwizytów (poza maxDynamicBodies, który liczy wszystkie ciała świata). */
@@ -1355,7 +1356,7 @@ export const tuning = {
     scatterRestitution: 0.2,
     scatterTouchSpeedMult: 0.5,
   },
-  damage: { playerInvulnMs: 250, respawnS: 1.5 },
+  damage: { limbMultiplier: 0.8, playerInvulnMs: 250, respawnS: 1.5 },
   hazards: {
     flood: { warnS: 3, riseS: 0.6, damagePerS: 12 },
     electricTickS: 0.5,

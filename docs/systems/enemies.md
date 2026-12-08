@@ -915,3 +915,8 @@ W spotkaniach M18 przeciwnicy ustawiają się przed atakiem. Bramkę `attackGate
 ## Dowódca oddziału uderzeniowego Orbis
 
 `orbisStrikeLead` ma 685 HP i prędkość ruchu 4,6 m/s. Używa modelu `enemy_sniper` w skali 1,07. W jednej fazie przeplata wachlarz trzech pocisków z zakłóceniem `gridHack`. W „Palaczu” towarzyszy mu dwóch tarczowników i dwóch hakerów. Miejsce jego śmierci wyznacza pozycję tabletu.
+
+
+## Poza a trafienie
+
+Humanoidy korzystają z próbek co 1/30 s w `src/data/hitboxes/`. Krok symulacji interpoluje końce odcinków kości, obraca je o kierunek ciała i uwzględnia wychylenie. Czas klipów chodu i biegu wynika z przebytej drogi i długości kroku modelu. Po zmianie GLB należy uruchomić `npm run bake:hitboxes`. W scenie `?scene=hitbox-test&debug=1` komenda `hitbox show` pokazuje geometrię Rapiera.

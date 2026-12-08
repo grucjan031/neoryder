@@ -99,7 +99,13 @@ export class Assaulter implements Enemy {
           : {}),
       },
     );
-    this.body = new EnemyBody(deps, this.id, this.geometry, position);
+    this.body = new EnemyBody(
+      deps,
+      this.id,
+      this.geometry,
+      position,
+      definition,
+    );
     this.current = {
       position: { ...position },
       yaw: 0,

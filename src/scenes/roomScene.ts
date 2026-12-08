@@ -1,3 +1,4 @@
+import { addBulletBlockers } from '../world/bulletBlockers';
 import {
   addBlockVisual,
   blockCollider,
@@ -152,7 +153,12 @@ import { enemyLevel } from '../enemies/enemyLevel';
 import type { EnemyViewLike } from '../enemies/views';
 import { availableEnemyIds, enemyRegistry } from '../enemies/registry';
 import type { Enemy, EnemyDependencies } from '../enemies/types';
-import { CollisionGroup, initPhysics, interactionGroups } from '../physics';
+import {
+  CollisionGroup,
+  initPhysics,
+  interactionGroups,
+  shotObstacles,
+} from '../physics';
 import { FpsCamera } from '../player/fpsCamera';
 import { FppLegs } from '../render/fppLegs';
 import { PlayerController } from '../player/playerController';
@@ -505,6 +511,18 @@ export class RoomScene implements Scene {
           !isElevatorPortalDecor(def, this.layout.elevators),
       ),
       this.loadModels,
+    );
+    addBulletBlockers(
+      this.world,
+      this.layout.decor?.filter(
+        (def) =>
+          !scatterDecor.includes(def) &&
+          !isElevatorPortalDecor(def, this.layout.elevators),
+      ),
+      ctx.tuning.physics.bulletBlockerMinThicknessM,
+      this.layout.setPieces,
+      this.layout.blocks,
+      this.layout.signs,
     );
     this.pendingScatter = scatterDecor;
     if (this.disposed) return;
@@ -1518,6 +1536,8 @@ export class RoomScene implements Scene {
         model: def.model,
         position: def.position,
         yaw: def.yaw ?? 0,
+        scale: def.scale,
+        blocksBullets: def.blocksBullets,
       });
       const model = (await cloneCityModel(def.model)) ?? new Group();
       if (this.disposed) return;
@@ -1868,7 +1888,7 @@ export class RoomScene implements Scene {
       undefined,
       interactionGroups(
         CollisionGroup.PlayerProjectile,
-        CollisionGroup.Enemy | CollisionGroup.World,
+        CollisionGroup.Enemy | shotObstacles,
       ),
       undefined,
       undefined,
@@ -1876,7 +1896,8 @@ export class RoomScene implements Scene {
         const box = this.hurtboxes.get(collider.handle);
         return box
           ? box.entity !== this.player.id
-          : ((collider.collisionGroups() >>> 16) & CollisionGroup.World) !== 0;
+          : !collider.isSensor() &&
+              ((collider.collisionGroups() >>> 16) & shotObstacles) !== 0;
       },
     );
     const distance = hit?.timeOfImpact ?? rangeM;

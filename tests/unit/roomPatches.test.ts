@@ -2,6 +2,7 @@ import { afterEach, expect, it } from 'vitest';
 import { Scene as ThreeScene } from 'three';
 import { EventBus } from '../../src/core/events';
 import type { EntityId } from '../../src/core/events';
+import type { Enemy } from '../../src/enemies/types';
 import type { InputSnapshot } from '../../src/core/input';
 import { GameLoop, SIM_DT } from '../../src/core/loop';
 import type { DefinitionPatch } from '../../src/core/metaTypes';
@@ -111,6 +112,10 @@ it('pistolet z modułem incendiary nakłada burning w pokoju przez rzeczywiste t
   bus.on('status_applied', (event) => applied.push(event));
   // Cel musi przeżyć trafienie pistoletu w głowę, aby otrzymać status.
   commands.execute('spawn executor 1');
+  // Hurtboxy podążają za pozą wroga; nieruchomy cel w pozie spoczynkowej daje deterministyczne trafienie.
+  Reflect.get(scene, 'manager').forEach((e: Enemy) => {
+    e.step = () => {};
+  });
   scene.step(SIM_DT, {
     ...idle,
     held: new Set(['attack']),
