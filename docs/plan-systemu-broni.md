@@ -34,7 +34,7 @@ nagrody po runie z wyborem 1 z 3 i legendarne bronie składane z fragmentów w K
   Na start 3 legendy (decyzja 2026-12-08): **karabin**, **broń biała**, **broń przenośna (gadżet)**. Robocze:
   Halny (legendarny karabin: każdy strzał przebija wszystkich wrogów na linii i cienkie osłony, nigdy się nie
   przegrzewa, zero odrzutu w celowaniu, zabójstwo w głowę wysyła wiązkę w głowy 3 najbliższych wrogów), Cisza (legendarne ostrze: dopóki je trzymasz — dashe bez limitu i bez odnowienia, plus jednocześnie efekty
-  wszystkich ostrzy w grze: plazmowego, podwójnych i kosturowego), Grawiton (legendarna broń przenośna: ręczny generator osobliwości — rzucona kula wciąga wszystkich wrogów
+  wszystkich ostrzy w grze: podstawowego, Miecza Inferno i Miecza elektrycznego), Grawiton (legendarna broń przenośna: ręczny generator osobliwości — rzucona kula wciąga wszystkich wrogów
   w promieniu 12 m na 4 s, zgniata ich i na końcu wybucha; najsłabsza z trzech legend przez ograniczenie: 1 ładunek
   na mapę (wraca na każdej nowej mapie/pokoju runu), w długich misjach dodatkowo odnowienie 90 s; liczby w danych) — nazwy
   i efekty do potwierdzenia przez właścicieli. Splash arty generuje Codex (generator obrazów) wg kierunku architekta,
@@ -54,3 +54,10 @@ nagrody po runie z wyborem 1 z 3 i legendarne bronie składane z fragmentów w K
 | Z6 | dodatki dopasowane do nowych modeli, optyka z powiększeniem | Codex | Z2 |
 | Z7 | Klaser: fragmenty legend, księga z animacją, splash arty | Codex (+ wygląd: Claude) | Z3 |
 | Odbiór | zrzuty, strojenie, e2e, PR | Claude | wszystko |
+
+## Broń biała (decyzja 2026-12-09)
+
+- Ostrza w grze: **podstawowe** + **Miecz Inferno** (podpala wrogów) + **Miecz elektryczny** (cios przeskakuje
+  łańcuchem na pobliskich wrogów, którzy dostają mniejsze obrażenia). Nowe miecze dodaje **Gracjan**.
+- Ostrze plazmowe, podwójne i kosturowe: na razie ukryte i nieużywane.
+- Cisza (Z7) łączy efekty podstawowego, Inferno i elektrycznego — implementacja dopiero po mieczach Gracjana.
