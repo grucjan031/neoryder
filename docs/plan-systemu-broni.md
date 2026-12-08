@@ -61,3 +61,10 @@ nagrody po runie z wyborem 1 z 3 i legendarne bronie składane z fragmentów w K
   łańcuchem na pobliskich wrogów, którzy dostają mniejsze obrażenia). Nowe miecze dodaje **Gracjan**.
 - Ostrze plazmowe, podwójne i kosturowe: na razie ukryte i nieużywane.
 - Cisza (Z7) łączy efekty podstawowego, Inferno i elektrycznego — implementacja dopiero po mieczach Gracjana.
+
+## Dalej, poza systemem broni (pomysł 2026-12-09, do uzgodnienia z Gracjanem)
+
+- **Urozmaicenie przeciwników:** pogrupować wrogów w frakcje/rodziny (np. ochrona Helixy, gangi, drony i maszyny,
+  elita), w każdej rodzinie dużo więcej wariantów (uzbrojenie, pancerz, zachowanie, wygląd), tak żeby runy były
+  różnorodne i żeby nowe bronie (EMP na drony, przebicie na pancerz, głowa na elitę) miały na kim się wykazać.
+  Wrogowie i ich AI to obecnie obszar Gracjana — najpierw ustalić podział.
