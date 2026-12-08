@@ -109,7 +109,7 @@ export default function generate() {
             ? [t + 2.1, fixed + outward * 0.85]
             : [fixed + outward * 0.85, t + 2.1];
         let top = heights.reduce((a, b) => a + b, 0);
-        for (let n = rng() < 0.4 ? 2 : 1; n > 0; n--, top += 0.62)
+        for (let n = rng() < 0.4 ? 2 : 1; n > 0; n--, top += 0.56)
           decor.push({
             model: pick(crushedCars),
             position: v(x, r2(top), z),
@@ -129,6 +129,14 @@ export default function generate() {
           h,
         );
         y += h;
+      }
+      // Bursztynowy sygnalizator na co trzeciej kolumnie: korona muru czytelna z daleka.
+      if (rng() < 0.33) {
+        const [x, z] =
+          axis === 'x'
+            ? [t + 1.05, fixed + outward * 0.95]
+            : [fixed + outward * 0.95, t + 1.05];
+        block(0.24, 0.18, 0.24, x, y + 0.09, z, 'neon_amber');
       }
     }
   };
@@ -187,7 +195,9 @@ export default function generate() {
   }
   // Przeładowarka z elektromagnesem trzymającym auto nad północną hałdą.
   prop('junk_magnet_crane', -15, -30, Math.PI / 2, 1.25);
-  light(-2, 7, -30, '#ffae1a', 10, 12);
+  light(-2, 7, -30, '#ffae1a', 18, 16);
+  light(-1, 2, -27, '#8a5cff', 10, 10);
+  ambientFx.push({ kind: 'sparks', position: v(-1, 3.5, -30), rate: 0.6 });
 
   // --- Dok serwisowy mecha (północ, środek): rama bramownicy, łańcuchy, oznakowanie.
   for (const x of [-4.2, 4.2]) {
@@ -228,7 +238,7 @@ export default function generate() {
   prop('junk_car_stack', -12.5, -9, 0.4);
   decor.push({
     model: 'junk_crushed_car_b',
-    position: v(-12.4, 2.36, -9),
+    position: v(-12.4, 2.17, -9),
     yaw: r2(0.7),
   });
   prop('dock_half_sunken_car', -16.5, -14, -0.7);
@@ -244,7 +254,11 @@ export default function generate() {
   });
   ambientFx.push({ kind: 'smoke', position: v(13, 6, -11), rate: 2 });
   ambientFx.push({ kind: 'sparks', position: v(10.3, 4.6, -9.6), rate: 0.8 });
-  light(13, 3.4, -8.6, '#fff1d6', 12, 9);
+  light(13, 3.4, -8.6, '#fff1d6', 16, 10);
+  light(13, 6.2, -9, '#ffae1a', 14, 10);
+  light(10, 1.2, -8.2, '#ff9a2e', 8, 6);
+  ambientFx.push({ kind: 'sparks', position: v(15.6, 2.2, -9.3), rate: 0.9 });
+  ambientFx.push({ kind: 'steam', position: v(16.2, 0.2, -9.5), rate: 2 });
   // W: stosy opon.
   prop('junk_tire_pile', -15, 1.5, 0.4);
   prop('junk_tire_pile', -15.2, 4.4, 2.1, 0.85);
@@ -261,14 +275,25 @@ export default function generate() {
   prop('hw_camp_shack', -15, 15.5, 0.5);
   prop('build_pipe_stack', 15.5, 15, 0.3);
   rainShelters.push({ position: v(-15, 1.2, 15.5), size: v(3.4, 2.4, 3) });
-  // Środek: niskie zasłony z blach (przerwy na ostrzał ciężkimi pociskami).
+  // Środek: niskie osłony z dwóch sprasowanych aut (przerwy na ostrzał ciężkimi pociskami).
   for (const [x, z, yaw] of [
     [-4.5, 1.5, 0.4],
     [5, -1.5, -0.5],
     [0, 6.5, 0.1],
   ]) {
-    block(3.2, 1.2, 0.3, x, 0.6, z, 'junk_rust_plate', {
-      rotation: v(rand(-0.08, 0.08), yaw, 0),
+    decor.push({
+      model: pick(crushedCars),
+      position: v(x, 0, z),
+      yaw: r2(yaw),
+    });
+    decor.push({
+      model: pick(crushedCars),
+      position: v(x, 0.56, z),
+      yaw: r2(yaw + rand(-0.15, 0.15)),
+    });
+    block(3.8, 1.3, 1.9, x, 0.65, z, undefined, {
+      rotation: v(0, yaw, 0),
+      visible: false,
     });
   }
 
@@ -308,8 +333,11 @@ export default function generate() {
   prop('junk_mech_hulk_fallen', -11, 5.5, 0.7);
   ambientFx.push({ kind: 'sparks', position: v(-11, 1.4, 5.5), rate: 0.4 });
   // Klęczący olbrzym za północno-wschodnim murem, przodem do areny (sylwetka nad belami).
-  prop('junk_mech_hulk_kneel', 25, -27, -Math.PI * 0.78, 1.45);
-  light(23, 9, -24, '#ffae1a', 9, 12);
+  prop('junk_mech_hulk_kneel', 26, -28, -Math.PI * 0.78, 2.1);
+  light(22, 12, -24, '#ffae1a', 22, 18);
+  light(24, 5, -22, '#8a5cff', 14, 12);
+  ambientFx.push({ kind: 'sparks', position: v(26, 9, -27), rate: 0.5 });
+  ambientFx.push({ kind: 'smoke', position: v(26, 7, -28), rate: 1 });
 
   // --- Skupiska w polu walki (osłony + punkty światła), pasy ruchu zostają wolne.
   for (const [x, z, yaw] of [
@@ -403,14 +431,45 @@ export default function generate() {
   );
   scatter(4, 0.5, (x, z) => prop('ab_burn_barrel', x, z, rand(0, 3)));
 
+  // --- Pas przy murze: rzadki szereg złomu u stóp bel, żeby brzeg areny nie był pusty.
+  const edge = HALF - 2.4;
+  for (let t = -HALF + 4; t <= HALF - 4; t += rand(3.2, 4.6))
+    for (const [x, z] of [
+      [t, -edge],
+      [-edge, t],
+      [edge, t],
+      [t, edge],
+    ]) {
+      if (!free(x, z, 1.1) || rng() < 0.25) continue;
+      const roll = rng();
+      if (roll < 0.35)
+        prop('junk_tire_pile', x, z, rand(0, 6.28), r2(rand(0.5, 0.7)));
+      else if (roll < 0.65)
+        prop('junk_scrap_heap_small', x, z, rand(0, 6.28), r2(rand(0.6, 0.8)));
+      else prop(pick(baleModels), x, z, rand(0, 6.28), r2(rand(0.75, 0.95)));
+    }
+  // Światła robocze na koronie muru: wydobywają bele z mroku od góry.
+  for (const [x, z] of [
+    [-16, -21.5],
+    [0, -21.8],
+    [16, -21.5],
+    [-21.5, -8],
+    [-21.5, 10],
+    [21.5, -6],
+    [21.5, 10],
+    [-14, 21.5],
+    [14, 21.5],
+  ])
+    light(x, 6.2, z, '#ffd2a0', 12, 11);
+
   // --- Wieża z wraków przy zachodnim murze (punkt orientacyjny).
   prop('junk_car_stack', -19.6, -9, Math.PI / 2);
   decor.push({
     model: 'junk_car_stack',
-    position: v(-19.6, 2.36, -9.1),
+    position: v(-19.6, 2.17, -9.1),
     yaw: r2(Math.PI / 2 + 0.12),
   });
-  block(2.3, 4.7, 4.3, -19.6, 2.35, -9, undefined, { visible: false });
+  block(2.3, 4.4, 4.3, -19.6, 2.2, -9, undefined, { visible: false });
 
   // --- Kolorowe stosy kontenerów za murem (barwa i sylwetka tła).
   const containerMats = [
@@ -451,41 +510,34 @@ export default function generate() {
   block(3.2, 30, 3.2, 31, 15, -33, undefined, { visible: false });
   light(31, 31, -33, '#ffae1a', 14, 30);
 
-  // --- Maszty z reflektorami roboczymi (główne światło pola walki).
+  // --- Wieże oświetleniowe w narożnikach (główne światło pola walki).
   for (const [x, z] of [
     [-19, -19],
     [19, -19],
     [-19, 19],
     [19, 19],
   ]) {
-    block(0.35, 9, 0.35, x, 4.5, z, 'junk_rust_plate');
-    block(0.9, 0.4, 0.9, x, 0.2, z, 'concrete_raw_cast');
-    const yaw = Math.atan2(-x, -z);
-    block(
-      1.6,
-      0.5,
-      0.25,
-      x + Math.sin(yaw) * 0.3,
-      9,
-      z + Math.cos(yaw) * 0.3,
-      'light_white',
-      {
-        rotation: v(-0.5, yaw, 0),
-      },
-    );
-    light(x * 0.8, 8, z * 0.8, '#cfdcff', 26, 32);
+    prop('port_light_tower', x, z, Math.atan2(-x, -z), 0.6);
+    light(x * 0.85, 11, z * 0.85, '#cfdcff', 30, 34);
   }
-
-  // Lampy robocze na linach nad środkiem pola walki.
+  // Rozproszone ciepłe światło nad środkiem (bez widocznych opraw).
   for (const [x, z] of [
     [-6, 2],
     [7, -3],
     [0, 11],
-  ]) {
-    block(0.05, 3, 0.05, x, 10.5, z, 'junk_rust_plate');
-    block(0.7, 0.25, 0.7, x, 8.9, z, 'light_white');
-    light(x, 8.4, z, '#ffd9a0', 22, 13);
-  }
+  ])
+    light(x, 8.4, z, '#ffd9a0', 16, 13);
+  // Chłodny kontur muru i bossa od tyłu: bryły odcinają się od nieba.
+  for (const [x, z] of [
+    [0, -27],
+    [-27, -4],
+    [27, -4],
+    [-27, 14],
+    [27, 14],
+  ])
+    light(x, 9, z, '#3d7bff', 18, 22);
+  light(0, 5, -15, '#3d7bff', 16, 12);
+  light(-11, 2.2, 7.5, '#ffae1a', 10, 8);
 
   // Podświetlenie muru z bel od dołu (sodowe kinkiety na palach), żeby ściana nie ginęła w mroku.
   for (const [x, z] of [

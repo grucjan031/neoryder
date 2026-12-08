@@ -870,12 +870,13 @@ def build_car_stack():
              ("hatch", OCHRE, 33, -.08, .05, 1.5, NAVY), ("sedan", NAVY, 34, .06, -.04, -1, OCHRE)]
     y = 0.0
     for k, (prof, paint, seed, dx, dz, yaw, door) in enumerate(specs):
-        c = crushed_car(prof, paint, seed, .6, 0.0, 0, door)
+        # Płaska góra (flat ≈ 0) i warstwy wciśnięte o 6 cm: pakiety przylegają bez prześwitu.
+        c = crushed_car(prof, paint, seed, .6, 0.0, 0, door, flat=.005)
         if k % 2:
             c.xf(ry(180))
         c.xf(tr(dx, y, dz) @ ry(yaw) @ sc(1, 1, .84))
         g.add(c)
-        y += .6
+        y += .54
     return g
 
 

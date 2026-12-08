@@ -33,6 +33,8 @@ const SHOTS = [
   ['20-wall-west', 'tp -6 6 80 8', [R], 400],
   ['21-wall-north', 'tp 4 -6 0 -6', [R], 400],
   ['22-wall-east', 'tp 8 6 -90 -4', [R], 400],
+  ['23-cars', 'tp 5 2 0 -8', [R], 400],
+  ['24-stack', 'tp -12.5 -4.5 0 -5', [R], 400],
   ['17-death', 'tp 0 -1 0 16', [R, 'kill all', 'kill all', 'kill all', 'kill all'], 1500],
 ];
 const server = await createServer({
