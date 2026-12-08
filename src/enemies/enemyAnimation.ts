@@ -80,7 +80,9 @@ export function rifleman(
   return (
     definition.kind === 'gunner' ||
     definition.kind === 'sniper' ||
-    definition.model === 'enemy_sniper'
+    definition.model === 'enemy_sniper' ||
+    definition.model === 'enemy_orbis_director' ||
+    definition.model === 'enemy_orbis_lead'
   );
 }
 

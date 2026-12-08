@@ -2,7 +2,7 @@
   "id": "rozstrojony",
   "threatCost": 1,
   "kind": "assaulter",
-  "model": "enemy_trooper",
+  "model": "enemy_rozstrojony",
   "grabbable": true,
   "missionOnly": true,
   "maxHealth": 45,

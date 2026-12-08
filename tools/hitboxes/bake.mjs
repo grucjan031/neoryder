@@ -22,6 +22,7 @@ try {
   const excluded = new Set([
     'enemy_projectile.glb',
     'enemy_drone.glb',
+    'enemy_hacker.glb',
     'enemy_turret.glb',
   ]);
   const round = (v) => Math.round(v * 10000) / 10000;

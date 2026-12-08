@@ -52,15 +52,15 @@ Poziom liczy czysta funkcja `enemyLevel` (`src/enemies/enemyLevel.ts`): `1 + Poz
 
 `src/enemies/hunt.ts` (`HuntTracker`, włączany opcją `hunt: true` w `EnemyManager`; dziś w `RoomScene`, czyli w runach i misjach) daje oddziałowi wspólną wiedzę o graczu. Dopóki ktoś z oddziału widzi gracza (promień z głowy wroga, `raysPerCheck` promieni co `checkIntervalS`), słyszy jego kroki (`hearM`), strzał (`weapon_fired`, `hearShotM`) albo wymienia z nim trafienia (`damage_dealt`), wszyscy znają prawdziwą pozycję. Po `loseS` bez kontaktu wrogowie dostają w `getTarget` **przypuszczalną** pozycję:
 
-1. *pościg* — miejsce ucieczki: ostatnia pozycja plus ruch gracza z `predictS` (najwyżej `predictMaxM`, tylko jeśli droga jest wolna); dyrektor ustawia szyk wokół tego punktu,
-2. *przeszukanie* — gdy ktoś dotrze na miejsce (`arriveM`) albo minie `chaseS`, każdy wróg obchodzi własne punkty wokół miejsca ucieczki (kąt zależny od ID, promień rośnie od `searchRadiusM` o `searchGrowth` do `searchMaxRadiusM`, nowy punkt co `searchPointS`),
+1. _pościg_ — miejsce ucieczki: ostatnia pozycja plus ruch gracza z `predictS` (najwyżej `predictMaxM`, tylko jeśli droga jest wolna); dyrektor ustawia szyk wokół tego punktu,
+2. _przeszukanie_ — gdy ktoś dotrze na miejsce (`arriveM`) albo minie `chaseS`, każdy wróg obchodzi własne punkty wokół miejsca ucieczki (kąt zależny od ID, promień rośnie od `searchRadiusM` o `searchGrowth` do `searchMaxRadiusM`, nowy punkt co `searchPointS`),
 3. po `giveUpS` oddział znów namierza gracza (pokój walki nie zamienia się w chowanego).
 
 Boss, wrogowie skradania (własna `Perception`) i tropiciele (`tracker: true`) zawsze dostają prawdziwy cel. Liczby: `tuning.enemies.hunt`. Sprawdzenie: `?scene=room-test&room=combatYard&debug=1`, schowaj się za kontenerem i obserwuj, jak wrogowie idą tam, gdzie zniknąłeś, i rozchodzą się wokół.
 
 ## Łowca (`hunter`)
 
-Szybki tropiciel wręcz (dane `src/data/enemies/hunter.json`, archetyp `assaulter`, model Szturmowca w skali `modelScale` 0,92): mało zdrowia, krótka zapowiedź ciosu, zawsze próbuje zajść z flanki (`flankChance: 1`) i nie gubi tropu przy polowaniu (`tracker: true`). W pulach Kurogane i Bulwaru od warstwy 2. Sprawdzenie: `?scene=room-test&room=combatYard&debug=1`, w konsoli `spawn hunter`.
+Szybki tropiciel wręcz (dane `src/data/enemies/hunter.json`, archetyp `assaulter`, osobny model `enemy_hunter` w skali `modelScale` 0,92: smukły, bez grzebienia, antenka-tracker, pazury na przedramionach, peleryna): mało zdrowia, krótka zapowiedź ciosu, zawsze próbuje zajść z flanki (`flankChance: 1`) i nie gubi tropu przy polowaniu (`tracker: true`). W pulach Kurogane i Bulwaru od warstwy 2. Sprawdzenie: `?scene=room-test&room=combatYard&debug=1`, w konsoli `spawn hunter`.
 
 ## Płynny chód modeli
 
@@ -100,7 +100,7 @@ i status `jammed` (`hack.durationS` 3 s) idą przez `DamageSystem`, zatem nietyk
 od strzału. Każde obrażenie otrzymane w stanie `aim` przerywa telegraf (przejście w `cooldown`)
 i rozpoczyna pełne 5 s odnowienia (także przy ogłuszeniu); w pozostałych stanach nie ma wpływu.
 Kontry: strzał przerywający zapowiedź, broń dystansowa, Błyskawica.
-Widok używa istniejącego `enemy_drone` i proceduralnej anteny (`drone.antenna`:
+Widok używa modelu `enemy_hacker` (spodek z talerzem nadajnika, trzy anteny, obrotowy `rotor_ring`; model ma własny węzeł `antenna`, więc proceduralna antena jest dokładana tylko przy braku modelu). Wariant zastępczy to proceduralna antena (`drone.antenna`:
 ciemny maszt z poprzeczką, czerwony talerz, świecący pierścień nadajnika i czubek),
 również w wariancie zastępczym. Wieżyczka (`TurretView`) jest proceduralna: ośmiokątny
 cokół na trzech wspornikach, kolumna z pierścieniem światła, obrotowa głowica
@@ -814,6 +814,21 @@ Bariery (E) przed wygaśnięciem zagłuszenia i po nim. Przy salwie rozpocznij
 blok PPM tuż przed kontaktem, a po odbiciu sprawdź, ile czasu zostaje na
 podejście i cięcie LPM. `boss ttk` pokazuje pomiar dla wybranego bossa.
 
+## Osobne modele wrogów (B-Z9)
+
+Wrogowie o podobnym zachowaniu mają własne, wyraźnie różne sylwetki (rozpoznanie z 20 m). Humanoidy to ten sam manekin CC0, szkielet i klipy co baza (`tools/blender/enemies_v2.py`, wołane z `build_enemy_cc0`); Haker to kadłub bez szkieletu.
+
+| Wróg           | Model                  | Baza        | Sylwetka                                                                                                                      |
+| -------------- | ---------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Łowca          | `enemy_hunter`         | Szturmowiec | smukły, dziób i wąski wizjer, antenka-tracker, kolce barków, pazury na przedramionach, peleryna z trzema ogonami              |
+| Rozstrojony    | `enemy_rozstrojony`    | Szturmowiec | asymetria: pęknięty hełm z białą półmaską, pęk kabli nad głową, jeden duży naramiennik, zerwany drugi bark, krzywy akumulator |
+| Haker          | `enemy_hacker`         | Dron        | płaski spodek, talerz nadajnika pod spodem, trzy anteny, obrotowy pierścień z karbami, bez luf                                |
+| Dyrektor Orbis | `enemy_orbis_director` | Snajper     | płaszcz do kostek z białą lamówką i zielonymi pasami, wysoki kołnierz, szerokie płaskie barki, zielony emiter na ramieniu     |
+| Dowódca Orbis  | `enemy_orbis_lead`     | Snajper     | ciężki pancerz, szerokie naramienniki, biała szarfa, plecak z antenami w kształcie V                                          |
+| Szef ochrony   | `enemy_security_chief` | Egzekutor   | skrzynkowy hełm z kratą, kwadratowe naramienniki z pasami bursztyn/biel, egzoszkielet nóg i rąk, zasilacz z tubami            |
+
+Skale z danych zostają (Łowca 0,92, Dyrektor 1,2, Dowódca 1,07, Szef ochrony 1,5), więc wysokość postaci i hitboxy są te same. Bossowie Orbis są rozpoznawani jako strzelcy także po nazwie modelu (`rifleman()` w `enemyAnimation.ts`). Akcenty frakcji: bursztyn (`mat_neon_amber`), biel (`mat_helix_shell`), zieleń (`mat_neon_green`); emisja wrogów zostaje czerwona. Hurtboxy: `npm run bake:hitboxes` (Haker pominięty jak Dron). Kontrola: `?scene=ai-test&debug=1`, `spawn hunter`, `spawn rozstrojony`, `spawn hacker`, `spawn orbisDirector`, `spawn orbisStrikeLead`, `spawn securityChief`; test `tests/unit/enemyModelsV2.test.ts`.
+
 ## Kontrola modeli CC0 w 30 sekund
 
 `?scene=ai-test&debug=1`, `god`, `kill all`; następnie
@@ -915,7 +930,6 @@ W spotkaniach M18 przeciwnicy ustawiają się przed atakiem. Bramkę `attackGate
 ## Dowódca oddziału uderzeniowego Orbis
 
 `orbisStrikeLead` ma 685 HP i prędkość ruchu 4,6 m/s. Używa modelu `enemy_sniper` w skali 1,07. W jednej fazie przeplata wachlarz trzech pocisków z zakłóceniem `gridHack`. W „Palaczu” towarzyszy mu dwóch tarczowników i dwóch hakerów. Miejsce jego śmierci wyznacza pozycję tabletu.
-
 
 ## Poza a trafienie
 

@@ -2,7 +2,7 @@
   "id": "hacker",
   "kind": "hacker",
   "tags": ["#drone"],
-  "model": "enemy_drone",
+  "model": "enemy_hacker",
   "threatCost": 2.5,
   "grabbable": true,
   "maxHealth": 24,

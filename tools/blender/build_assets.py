@@ -27,6 +27,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT_DIR = os.path.join(ROOT, "public", "assets", "models")
 PREVIEW_DIR = os.path.join(ROOT, "tools", "blender", "previews")
 sys.path.insert(0, os.path.dirname(__file__))
+import enemies_v2
 import weapons_v2
 
 HAND_POSES = os.path.join(ROOT, "src", "data", "hands", "handPoses.json")
@@ -460,7 +461,8 @@ def build_enemy_cc0(archetype):
     for obj in list(bpy.context.scene.objects):
         if obj not in (rig, body):
             bpy.data.objects.remove(obj, do_unlink=True)
-    keep = {*ENEMY_CLIPS[archetype], "Walk_Loop", "Jog_Fwd_Loop", "Hit_Chest", "Hit_Head"}
+    role = enemies_v2.ROLE.get(archetype, archetype)
+    keep = {*ENEMY_CLIPS[role], "Walk_Loop", "Jog_Fwd_Loop", "Hit_Chest", "Hit_Head"}
     body.name = "armored_body"
     body.data.materials.clear()
     # Ciemny kombinezon: czerwone płyty i świecące akcenty odcinają się od niego.
@@ -484,7 +486,7 @@ def build_enemy_cc0(archetype):
     rig.parent = root
     body.parent = rig
     # 1.84 m including helmet; executor geometry is 1.2 times this base size.
-    scale = (1.84 / (hi - lo)) * (1.2 if archetype == "executor" else 1)
+    scale = (1.84 / (hi - lo)) * (1.2 if role == "executor" else 1)
     root.scale = (scale,) * 3
     rig.location.z = -lo
     bpy.context.view_layer.update()
@@ -510,6 +512,12 @@ def build_enemy_cc0(archetype):
                   bm_prism(length, r0 * .7, r0, sides=4, top_at_origin=False, offset=(0, 0, length / 2)))
             piece(f"{name}_{i}", bone, bm, RED, tuple(pos), (rx, ry, 0))
             pos = pos + _enemy_rot(rx, ry).to_3x3() @ Vector((0, 0, length * .92))
+
+    if archetype in enemies_v2.ROLE:
+        enemies_v2.dress(sys.modules[__name__], archetype, plate, piece, at)
+        root = _finish_enemy(role, rig, root, scale, keep, before, after)
+        enemies_v2.finish(sys.modules[__name__], archetype)
+        return root
 
     if archetype.startswith("helix_") or archetype == "lind":
         _helix_plates(archetype, plate, piece)
@@ -5699,6 +5707,7 @@ def main() -> None:
         "enemy_drone": build_enemy_drone,
         "enemy_turret": build_enemy_turret,
         "plasma_blade": build_plasma_blade,
+        **enemies_v2.builders(sys.modules[__name__]),
         **weapons_v2.builders(sys.modules[__name__]),
         "scatter": build_scatter,
         "sniper_rifle": build_sniper_rifle,

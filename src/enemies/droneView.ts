@@ -107,7 +107,8 @@ export class DroneView {
         });
         this.tilt.clear();
         this.tilt.add(model);
-        if (this.flight.antenna) this.tilt.add(this.antenna);
+        if (this.flight.antenna && !model.getObjectByName('antenna'))
+          this.tilt.add(this.antenna);
         this.eye = model.getObjectByName('eye') ?? eye;
         this.rotors = rotors;
       });

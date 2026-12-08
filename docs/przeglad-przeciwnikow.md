@@ -6,21 +6,23 @@ Cel: sprawdzić, czy każdy wróg ma sens i różni się od innych, zanim zaczni
 
 ## Zwykli wrogowie (13)
 
-| Wróg                                     | Archetyp           | HP  | Co robi                                                                                    | Jak się z nim walczy                           |
-| ---------------------------------------- | ------------------ | --- | ------------------------------------------------------------------------------------------ | ---------------------------------------------- |
-| Szturmowiec (`assaulter`)                | wręcz              | 60  | Biegnie i bije (15), czasem zachodzi z boku                                                | strzał, parowanie                              |
-| Łowca (`hunter`)                         | wręcz              | 48  | Szybszy Szturmowiec: zawsze z flanki, nie gubi tropu                                       | jak wyżej, szybciej                            |
-| Rozstrojony (`rozstrojony`, misje)       | wręcz              | 45  | Szybszy Szturmowiec, krótsze odnowienie ciosu                                              | jak wyżej                                      |
-| Tarczownik (`shielder`)                  | wręcz + tarcza     | 90  | Tarcza z przodu (120°) blokuje kule i ostrze                                               | flanka, ciężki cios zbija tarczę na 3 s        |
-| Egzekutor (`executor`, elita)            | wręcz ciężki       | 220 | Ciężki cios 28, paruje lekkie cięcia i kontruje                                            | strzały, ciężkie ciosy, przeczekanie parowania |
-| Chimera (`chimera`)                      | potwór wręcz       | 220 | Skrada się wolno, nagły sprint 6,9 m/s; bywa zdezorientowana, czasem atakuje innych wrogów | czytanie zamachu, wykorzystanie dezorientacji  |
-| Strzelec (`gunner`)                      | dystans            | 45  | Serie 3×12 z 7–11 m, wychyla się zza osłon                                                 | osłona, flanka, parowanie pocisku              |
-| Ochroniarz Helixy (`helixGuard`, misje)  | dystans            | 72  | Wolniejszy, twardszy Strzelec; kule ×0,9, ostrze ×1,6                                      | dobiec i ciąć                                  |
-| Snajper (`sniper`)                       | daleki dystans     | 35  | Laser 1,6 s, zamrożenie celu, jeden strzał 30 `#heavy` (ostrze nie blokuje)                | zejść z linii po zamrożeniu                    |
-| Wieżyczka (`turret`)                     | nieruchoma         | 70  | Obrót 45°/s, seria 3×10 z 20 m                                                             | flanka                                         |
-| Dron (`drone`)                           | latający           | 18  | Krąży na 2,6 m, serie 3×6                                                                  | zestrzelić; EMP i dron sojusznika (nowe)       |
-| Haker (`hacker`)                         | latający, wsparcie | 24  | Wiązka zagłusza gracza (`jammed` 3 s)                                                      | przerwać celowanie strzałem                    |
-| Sanitariusz Helixy (`helixMedic`, misje) | wsparcie           | 32  | Rzuca strzykawki z trującą mgłą (spowolnienie + obrażenia), ucieka z bliska                | dopaść go                                      |
+| Wróg                                     | Archetyp           | HP  | Co robi                                                                                    | Jak się z nim walczy                           | Model               |
+| ---------------------------------------- | ------------------ | --- | ------------------------------------------------------------------------------------------ | ---------------------------------------------- | ------------------- |
+| Szturmowiec (`assaulter`)                | wręcz              | 60  | Biegnie i bije (15), czasem zachodzi z boku                                                | strzał, parowanie                              | `enemy_trooper`     |
+| Łowca (`hunter`)                         | wręcz              | 48  | Szybszy Szturmowiec: zawsze z flanki, nie gubi tropu                                       | jak wyżej, szybciej                            | `enemy_hunter`      |
+| Rozstrojony (`rozstrojony`, misje)       | wręcz              | 45  | Szybszy Szturmowiec, krótsze odnowienie ciosu                                              | jak wyżej                                      | `enemy_rozstrojony` |
+| Tarczownik (`shielder`)                  | wręcz + tarcza     | 90  | Tarcza z przodu (120°) blokuje kule i ostrze                                               | flanka, ciężki cios zbija tarczę na 3 s        | `enemy_shielder`    |
+| Egzekutor (`executor`, elita)            | wręcz ciężki       | 220 | Ciężki cios 28, paruje lekkie cięcia i kontruje                                            | strzały, ciężkie ciosy, przeczekanie parowania | `enemy_executor`    |
+| Chimera (`chimera`)                      | potwór wręcz       | 220 | Skrada się wolno, nagły sprint 6,9 m/s; bywa zdezorientowana, czasem atakuje innych wrogów | czytanie zamachu, wykorzystanie dezorientacji  | `enemy_chimera`     |
+| Strzelec (`gunner`)                      | dystans            | 45  | Serie 3×12 z 7–11 m, wychyla się zza osłon                                                 | osłona, flanka, parowanie pocisku              | `enemy_gunner`      |
+| Ochroniarz Helixy (`helixGuard`, misje)  | dystans            | 72  | Wolniejszy, twardszy Strzelec; kule ×0,9, ostrze ×1,6                                      | dobiec i ciąć                                  | `enemy_helix_guard` |
+| Snajper (`sniper`)                       | daleki dystans     | 35  | Laser 1,6 s, zamrożenie celu, jeden strzał 30 `#heavy` (ostrze nie blokuje)                | zejść z linii po zamrożeniu                    | `enemy_sniper`      |
+| Wieżyczka (`turret`)                     | nieruchoma         | 70  | Obrót 45°/s, seria 3×10 z 20 m                                                             | flanka                                         | `enemy_turret`      |
+| Dron (`drone`)                           | latający           | 18  | Krąży na 2,6 m, serie 3×6                                                                  | zestrzelić; EMP i dron sojusznika (nowe)       | `enemy_drone`       |
+| Haker (`hacker`)                         | latający, wsparcie | 24  | Wiązka zagłusza gracza (`jammed` 3 s)                                                      | przerwać celowanie strzałem                    | `enemy_hacker`      |
+| Sanitariusz Helixy (`helixMedic`, misje) | wsparcie           | 32  | Rzuca strzykawki z trującą mgłą (spowolnienie + obrażenia), ucieka z bliska                | dopaść go                                      | `enemy_helix_medic` |
+
+Modele bossów: Szef ochrony `enemy_security_chief`, Dyrektor Orbis `enemy_orbis_director`, Dowódca Orbis `enemy_orbis_lead`.
 
 Bossowie: Dr Lind (pchnięcie, bariera, chwyt, przyzywanie), Szef ochrony (ciężkie ciosy), Dyrektor Orbis
 i Dowódca oddziału Orbis (wachlarz pocisków + hakowanie).
@@ -59,6 +61,7 @@ ustawienie), nie tylko innych liczb.
 ## Decyzje właściciela (2026-12-08)
 
 - Podział na rodziny z tabeli wyżej — **zaakceptowany**.
+- **Zrobione (B-Z9):** osobne modele `enemy_hunter`, `enemy_rozstrojony`, `enemy_hacker`, `enemy_orbis_director`, `enemy_orbis_lead`, `enemy_security_chief` (kolumna „Model” w tabeli, opis w `docs/systems/enemies.md`).
 - Wrogowie w rodzinie **mogą mieć podobne zachowanie, ale modele muszą się znacząco różnić** (rozpoznanie po
   sylwetce z 20 m). Pierwszy krok: osobne modele dla wrogów, którzy dziś dzielą model — Łowca, Rozstrojony
   (dziś `enemy_trooper`), Haker (`enemy_drone`), bossowie Orbis (`enemy_sniper`) i Szef ochrony (`enemy_executor`).
