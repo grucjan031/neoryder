@@ -1636,6 +1636,20 @@ export const tuning = {
   enemies: {
     medic: { maxZones: 4, arcSegments: 12, fogHeightM: 0.65 },
     /**
+     * Pociski wrogów z kontrolą gracza (B-Z14: granat, moździerz, rakieta, mina; src/enemies/ordnance.ts).
+     * `maxActive` limituje naraz żyjące ładunki (pula ciał fizycznych), `arcSegments` to liczba odcinków
+     * sprawdzanych promieniem na torze rzutu, `minFlightS` najkrótszy lot granatu, `groundProbeM` zasięg
+     * szukania podłoża pod punktem lądowania, `muzzleClearM` wolna przestrzeń przed wylotem rakiety.
+     */
+    ordnance: {
+      maxActive: 24,
+      arcSegments: 10,
+      minFlightS: 0.35,
+      groundProbeM: 40,
+      groundLiftM: 0.05,
+      muzzleClearM: 0.8,
+    },
+    /**
      * Polowanie (src/enemies/hunt.ts): oddział dzieli wiedzę o graczu. Po `loseS` bez kontaktu
      * idzie w przewidziane miejsce ucieczki (`predictS`, `predictMaxM`), po `chaseS` przeszukuje
      * okolicę rosnącymi kręgami, po `giveUpS` znów namierza gracza. Słyszy kroki do `hearM`

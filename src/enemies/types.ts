@@ -145,6 +145,8 @@ export interface EnemyDependencies {
       Pick<import('../combat/status/statusSystem').StatusSystem, 'apply'>
     >;
   medicFog?: import('./medic').MedicFog;
+  /** B-Z14: ładunki strzelców (granat, moździerz, rakieta, mina); dostarcza EnemyManager. */
+  ordnance?: import('./ordnance').OrdnanceSystem;
   /** F4-05: modyfikatory Poziomu zagrożenia nakładane na Stats przy konstrukcji wroga (przed utworzeniem Health). */
   spawnModifiers?: readonly StatModifier[];
 }

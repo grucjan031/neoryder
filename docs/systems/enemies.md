@@ -1043,3 +1043,28 @@ Reguły:
 Kontrola: `?scene=ai-test&debug=1`, `spawn bomber`, `spawn leaper`, `spawn ram`, `spawn bombDrone`; `window.__neoryder.query('enemyMoves')` zwraca trwające mechaniki. Testy: `tests/unit/enemyMovesZ11.test.ts`, `tests/unit/enemyModelsZ11.test.ts`.
 
 Ograniczenie: odepchnięcie przesuwa kinematyczne ciało gracza bezpośrednio (jak `push` Linda) i nie przechodzi przez `PlayerController`, więc nie ma animacji ani blokady sterowania.
+
+### Ładunki strzelców (B-Z14): granat, moździerz, rakieta, mina
+
+Cztery nowe wrogi na `kind: 'gunner'` z opcjonalnym blokiem ładunku w JSON (`grenadeFields`, `mortarFields`, `rocketFields`, `minesFields` w `enemySchema.ts`; najwyżej jeden). Zamiast pocisku Strzelec woła `OrdnanceSystem` (`ordnance.ts`, `Gunner.launchOrdnance`), więc cała maszyna stanów strzelca (celowanie → seria → przerwa, osłony, żetony strzału) działa bez zmian: telegraf to `aimTelegraphS`, jeden „strzał” serii to jeden ładunek, przerwa to `cooldownS` (Minerka: `mines.intervalS`).
+
+| Wróg                         | Model             | Blok      | Liczby                                                                                                                                                                                   |
+| ---------------------------- | ----------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Granatnik (`grenadier`)      | `enemy_grenadier` | `grenade` | HP 55; rzut 4–22 m, 10 m/s, łuk 3,5 m, rozrzut 1,2 m, wyprzedzenie 50% lotu, zapalnik 1,4 s na ziemi, wybuch 30 / promień 3,2 m (spadek 50%), granat ma HP 5; za osłoną przerwa ×0,6     |
+| Moździerzowiec (`mortarman`) | `enemy_mortarman` | `mortar`  | HP 50; strzela z 12–40 m bez linii widzenia (pasmo 12–28 m, wycofuje się z bliska), znacznik narasta 1,6 s, pocisk z łuku 18 m, wybuch 45 / promień 3,5 m; pocisku nie da się zestrzelić |
+| Rakietnik (`rocketeer`)      | `enemy_rocketeer` | `rocket`  | HP 70; laser 0,8 s (`laserSight`), rakieta 7 m/s, skręt 60°/s, HP 10, żywotność 7 s, detonuje w 0,9 m od gracza, na ścianie albo po zestrzeleniu; wybuch 40 / promień 3 m                |
+| Minerka (`minelayer`)        | `enemy_minelayer` | `mines`   | HP 42; co 3,2 s stawia minę 3 m w stronę gracza (maks. 4 na wroga), uzbraja 0,8 s, piknięcie 0,25 s po wejściu gracza w 1,2 m, wybuch 35 / promień 2,6 m; mina ma HP 3                   |
+
+Reguły wspólne:
+
+- **Zestrzeliwanie.** Granat, rakieta i mina to encje drużyny `enemy` (rodzaj `ordnance`) z sensorem w grupie `Enemy` i hurtboxem, więc każda broń gracza (hitscan i pociski) wybiera je jak drona. `OrdnanceSystem` słucha `damage_dealt` z `killed` (rejestruje je z `deathEvent: 'none'`, więc nie liczą się jako zabici wrogowie) i detonuje w miejscu trafienia. Pociski bez ciała (moździerz) mają `shootable: false`.
+- **Wybuch.** `detonateBlast` z `explosion.ts`, tagi `#explosion` + `#grenade|#shell|#rocket|#mine`. Rani gracza oraz (z `hurtsEnemies`) wrogów w promieniu. Wybuchy ładunków nie wywołują się łańcuchowo. Zdarzenie `explosion` ma `owner` = id ładunku (przyczyna porażki `ordnance`).
+- **Zapowiedzi.** Zawsze czerwone: krąg o promieniu wybuchu na ziemi (granat: od rzutu, wypełnia się przez zapalnik; moździerz: znacznik narasta przez cały lot; mina: krąg dopiero w piknięciu i słaby pierścień zasięgu, gdy uzbrojona), dioda granatu i miny, smuga rakiety. Rysuje je `OrdnanceView` (`src/vfx/ordnanceView.ts`).
+- **Rzut zasłonięty.** Tor granatu, wylot rakiety i punkt lądowania są sprawdzane raycastem (`arcClear`, `muzzleClearM`); przy zasłoniętym torze rzut się nie udaje i wróg ponawia po 35% normalnej przerwy.
+- **Miny po śmierci Minerki.** Decyzja: miny zostają jeszcze `despawnS` = 10 s (ostrzeżenie dla gracza), potem znikają bez wybuchu; koniec fali/pokoju (`despawnAll`) zdejmuje wszystkie od razu.
+- **Moździerz poza Orbis.** W danych nie ma puli sektora Orbis, więc Moździerzowiec trafia do puli Bulwaru (biel i zieleń modelu = frakcja Orbis); gdy pojawi się pula Orbis, wystarczy ją tam dopisać.
+- **Pule.** Bulwar: Granatnik (warstwa 2), Minerka (2), Rakietnik (3), Moździerzowiec (3); waga 1; do misji fabularnych nie wchodzą.
+- **Pooling.** Ciała fizyczne ładunków pochodzą z puli (`setEnabled`), limit naraz `tuning.enemies.ordnance.maxActive`.
+- **Trudność.** `definitionFor` skaluje `grenade.fuseS`, `mortar.markS`, `mines.armS` przez `difficulty.telegraph`, `mines.intervalS` przez `difficulty.burstBreak`; obrażenia ładunków skaluje poziom wroga jak pocisk.
+
+Kontrola: `?scene=ai-test&debug=1`, `spawn grenadier|mortarman|rocketeer|minelayer`; `window.__neoryder.query('enemyMoves')` zwraca także ładunki. Testy: `tests/unit/enemyMovesZ14.test.ts`, `tests/unit/enemyModelsZ14.test.ts`.

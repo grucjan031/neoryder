@@ -107,6 +107,7 @@ import { SingularitySystem } from '../combat/weapons/singularity';
 import { StunArcRenderer } from '../render/stunArcRenderer';
 import { BarrierRenderer } from '../render/barrierRenderer';
 import { LightningRenderer } from '../render/lightningRenderer';
+import { OrdnanceView } from '../vfx/ordnanceView';
 import { BarrierPower } from '../combat/powers/barrier';
 import { ExplosionRenderer } from '../render/explosionRenderer';
 import { loadoutDefinitions } from '../progression/loadout';
@@ -268,6 +269,7 @@ export class Arena implements Scene {
   private singularities!: SingularitySystem;
   private barrierView!: BarrierRenderer;
   private lightningView!: LightningRenderer;
+  private ordnanceView?: OrdnanceView;
   private explosionView!: ExplosionRenderer;
   private readonly playerStats = new Stats({
     damage: 1,
@@ -1513,6 +1515,15 @@ export class Arena implements Scene {
         this.ctx.tuning.melee.executeMarkerPulseHz,
       );
     });
+    // B-Z14: ładunki wrogów (granat, moździerz, rakieta, mina) rysowane z symulacji managera.
+    if (!this.ordnanceView) {
+      this.ordnanceView = new OrdnanceView(
+        this.manager.ordnance,
+        this.ctx.tuning.enemies.ordnance.maxActive,
+      );
+      this.root.add(this.ordnanceView.root);
+    }
+    this.ordnanceView.render(alpha);
     for (const [id, view] of this.views)
       if (!ids.has(id)) {
         view.dispose();
@@ -2371,6 +2382,28 @@ export class Arena implements Scene {
               t: move.t,
             });
         });
+        // B-Z14: celowanie strzelców z ładunkiem (zapowiedź rzutu/rakiety) jako `kind: 'aim'`.
+        this.manager.forEach((enemy) => {
+          const d = enemy.definition;
+          if (
+            enemy.current.state === 'aim' &&
+            (d.grenade || d.mortar || d.rocket || d.mines)
+          )
+            moves.push({
+              id: enemy.id,
+              kind: 'aim',
+              phase: d.id,
+              t: enemy.current.stateTimeS,
+            });
+        });
+        // B-Z14: ładunki wrogów (granat, moździerz, rakieta, mina) z fazą i czasem w fazie.
+        for (const item of this.manager.ordnance.items)
+          moves.push({
+            id: item.id,
+            kind: item.kind,
+            phase: item.phase,
+            t: item.ageS,
+          });
         return moves;
       }
       case 'playerLook': {
@@ -2483,6 +2516,7 @@ export class Arena implements Scene {
     this.statusView?.dispose();
     this.hitSparks?.dispose();
     this.hitSparksView?.dispose();
+    this.ordnanceView?.dispose();
     for (const view of this.views.values()) view.dispose();
     this.views.clear();
     this.director?.dispose();

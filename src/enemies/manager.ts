@@ -4,6 +4,7 @@ import type { EntityId } from '../core/events';
 import type { Vec3 } from '../core/math';
 import type { GrabTarget } from '../combat/powers/grabTypes';
 import { MedicFog } from './medic';
+import { OrdnanceSystem } from './ordnance';
 import { EnemyDirector } from './director';
 import type { DirectorConfig } from './director';
 import type { StatModifier } from '../core/stats';
@@ -44,6 +45,7 @@ export interface EnemyManagerOptions {
 
 export class EnemyManager {
   readonly medicFog: MedicFog;
+  readonly ordnance: OrdnanceSystem;
   frozen = false;
   readonly difficulty: DifficultyId;
   private enemies: Enemy[] = [];
@@ -125,10 +127,12 @@ export class EnemyManager {
     const baseModifiers = difficultyModifiers(profile);
     const readModifiers = () => [...baseModifiers, ...this.spawnModifiers];
     this.medicFog = new MedicFog(deps, ctx.tuning.enemies.medic);
+    this.ordnance = new OrdnanceSystem(ctx, deps, () => this.enemies);
     this.deps = {
       ...deps,
       medicFog: this.medicFog,
       allies: () => this.allyViews(),
+      ordnance: this.ordnance,
       difficulty: profile,
       targetForward: () => {
         if (deps.targetForward) return deps.targetForward();
@@ -265,6 +269,7 @@ export class EnemyManager {
   step(dt: number, navigation?: ArenaNavigation): void {
     this.medicFog.step(dt);
     if (this.frozen) return;
+    this.ordnance.step(dt);
     this.stealth?.step(dt);
     this.hunt?.step(dt);
     const count = this.enemies.length;
@@ -325,6 +330,7 @@ export class EnemyManager {
   }
   despawnAll(): void {
     this.medicFog.clear();
+    this.ordnance.clear();
     this.stealth?.dispose();
     this.stealth = undefined;
     for (const enemy of this.enemies) enemy.dispose();
@@ -336,6 +342,7 @@ export class EnemyManager {
   dispose(): void {
     this.batch.dispose();
     this.despawnAll();
+    this.ordnance.dispose();
     this.director?.dispose();
     this.hunt?.dispose();
   }

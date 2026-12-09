@@ -51,15 +51,15 @@ Frakcje: **Kurogane** (uliczny korpo-gang), **Bulwar** (najemnicy portowi), **He
 | 19  | Strzelec (`gunner`) ✓              | Kurogane | serie z 7–11 m, osłony                               | osłona, flanka                     | istn.                        | istn.                             |
 | 20  | Ochroniarz Helixy (`helixGuard`) ✓ | Helixa   | twardy strzelec, słaby na ostrze                     | dobiec i ciąć                      | + widoczna płyta z przodu    | istn.                             |
 | 21  | Snajper (`sniper`) ✓               | Orbis    | laser, jeden mocny strzał                            | zejść z linii                      | istn.                        | istn.                             |
-| 22  | Granatnik                          | Bulwar   | rzuca granat za osłonę (łuk)                         | uciec ze strefy, zestrzelić granat | pas granatów, ciężki plecak  | M (granat — z rzutu Sanitariusza) |
+| 22  | Granatnik (`grenadier`) ✓          | Bulwar   | rzuca granat za osłonę (łuk)                         | uciec ze strefy, zestrzelić granat | pas granatów, ciężki plecak  | M (granat — z rzutu Sanitariusza) |
 | 23  | Ciężki karabin (`heavyGunner`) ✓   | Kurogane | długi ogień przygważdżający, wolny obrót             | flanka, przerwa po serii           | minigun, taśma amunicyjna    | D (długa seria)                   |
 | 24  | Strzelba (`shotgunner`) ✓          | Bulwar   | z bliska rozrzut + odrzut gracza                     | trzymać dystans                    | krótka strzelba, płaszcz     | D                                 |
 | 25  | Miotacz                            | Kurogane | stożek ognia, podpala                                | dystans                            | butle na plecach, maska      | M (stożek)                        |
-| 26  | Moździerzowiec                     | Orbis    | pocisk po wysokim łuku nad osłoną, znacznik na ziemi | wyjść ze znacznika                 | moździerz na plecach, antena | M (granat + znacznik)             |
+| 26  | Moździerzowiec (`mortarman`) ✓     | Orbis    | pocisk po wysokim łuku nad osłoną, znacznik na ziemi | wyjść ze znacznika                 | moździerz na plecach, antena | M (granat + znacznik)             |
 | 27  | Znacznik                           | Orbis    | oznacza gracza laserem: sojusznicy +30% obrażeń      | zabić pierwszy                     | lornetka-wizor, peleryna     | M (oznaczenie)                    |
-| 28  | Rakietnik                          | Bulwar   | wolna rakieta namierzana                             | zestrzelić rakietę, osłona         | wyrzutnia na ramieniu        | M (rakieta jako cel)              |
+| 28  | Rakietnik (`rocketeer`) ✓          | Bulwar   | wolna rakieta namierzana                             | zestrzelić rakietę, osłona         | wyrzutnia na ramieniu        | M (rakieta jako cel)              |
 | 29  | Pistolero (`pistolero`) ✓          | Chór     | dwa pistolety, strzela w biegu bokiem                | przewidzieć tor                    | długi płaszcz, kapelusz      | D                                 |
-| 30  | Minerka                            | Bulwar   | stawia miny na trasie gracza                         | patrzeć pod nogi, zestrzelić minę  | skrzynki min na pasie        | M (miny)                          |
+| 30  | Minerka (`minelayer`) ✓            | Bulwar   | stawia miny na trasie gracza                         | patrzeć pod nogi, zestrzelić minę  | skrzynki min na pasie        | M (miny)                          |
 
 ## 4. Wsparcie
 

@@ -347,6 +347,70 @@ export const chargeFields = z.object({
   wallStunS: positive,
   cooldownS: nonnegative,
 });
+/**
+ * Ładunki strzelców (B-Z14): granat, moździerz, rakieta, mina. Wspólny wybuch obszarowy
+ * (promień = krąg zapowiedzi na ziemi) i punkty wytrzymałości ładunków, które gracz może zestrzelić.
+ */
+const blastFields = {
+  radiusM: positive,
+  damage: nonnegative,
+  /** 0 = pełne obrażenia na całym promieniu, 1 = zero na brzegu. */
+  falloff: z.number().finite().min(0).max(1),
+  hurtsEnemies: z.boolean(),
+};
+/** Granat: rzut po łuku w pobliże gracza, leży `fuseS` na ziemi z kręgiem, potem wybuch. */
+export const grenadeFields = z.object({
+  ...blastFields,
+  minRangeM: nonnegative,
+  maxRangeM: positive,
+  /** Prędkość pozioma lotu, m/s (czas lotu = dystans / prędkość). */
+  speedMS: positive,
+  apexM: nonnegative,
+  fuseS: positive,
+  /** Promień rozrzutu punktu lądowania (losowanie przez Rng wroga). */
+  scatterM: nonnegative,
+  /** Jaką część czasu lotu wyprzedza ruch gracza (0 = bez wyprzedzenia). */
+  leadFactor: z.number().finite().min(0).max(1),
+  hp: positive,
+  hitRadiusM: positive,
+  /** Mnożnik przerwy między rzutami, gdy gracz jest za osłoną (celuje częściej). */
+  noLosCooldownScale: z.number().finite().positive().max(1),
+});
+/** Moździerz: znacznik na ziemi narasta `markS`, pocisk spada z wysokiego łuku; tylko z dystansu. */
+export const mortarFields = z.object({
+  ...blastFields,
+  minRangeM: positive,
+  maxRangeM: positive,
+  markS: positive,
+  apexM: positive,
+});
+/** Rakieta: wolna, lekko skręca za graczem, ma punkty wytrzymałości i hurtbox. */
+export const rocketFields = z.object({
+  ...blastFields,
+  speedMS: positive,
+  turnRateDegS: positive,
+  lifetimeS: positive,
+  hp: positive,
+  hitRadiusM: positive,
+  /** Odległość od celu, przy której rakieta detonuje. */
+  triggerM: positive,
+  minRangeM: nonnegative,
+});
+/** Miny: co `intervalS` stawia minę przed sobą (max `maxMines`), uzbraja po `armS`, odpala w `triggerM`. */
+export const minesFields = z.object({
+  ...blastFields,
+  intervalS: positive,
+  maxMines: z.number().int().positive(),
+  armS: positive,
+  triggerM: positive,
+  /** Piknięcie między wejściem gracza w `triggerM` a wybuchem. */
+  beepS: positive,
+  /** Po śmierci Minerki miny znikają po tylu sekundach (bez wybuchu). */
+  despawnS: positive,
+  placeAheadM: nonnegative,
+  hp: positive,
+  hitRadiusM: positive,
+});
 /** Archetypy strzelające jak Strzelec (pola gunnerFields wymagane). */
 export const RANGED_KINDS: readonly string[] = [
   'gunner',
@@ -474,6 +538,10 @@ export const enemySchema = z
     explode: explodeFields.optional(),
     leap: leapFields.optional(),
     charge: chargeFields.optional(),
+    grenade: grenadeFields.optional(),
+    mortar: mortarFields.optional(),
+    rocket: rocketFields.optional(),
+    mines: minesFields.optional(),
     drone: droneFields.optional(),
     boss: bossSchema.optional(),
     body: z
@@ -628,6 +696,34 @@ export const enemySchema = z
         path: ['explode'],
         message: 'Wróg ma najwyżej jedną mechanikę specjalną.',
       });
+    const ordnance = [
+      definition.grenade,
+      definition.mortar,
+      definition.rocket,
+      definition.mines,
+    ].filter(Boolean).length;
+    if (
+      ordnance > 0 &&
+      (definition.kind !== 'gunner' ||
+        !definition.body ||
+        ordnance > 1 ||
+        definition.explode ||
+        definition.leap ||
+        definition.charge)
+    )
+      ctx.addIssue({
+        code: 'custom',
+        path: ['grenade'],
+        message:
+          'Granat, moździerz, rakieta i miny wymagają archetypu gunner z body i wykluczają się wzajemnie.',
+      });
+    for (const block of [definition.grenade, definition.mortar])
+      if (block && block.minRangeM >= block.maxRangeM)
+        ctx.addIssue({
+          code: 'custom',
+          path: ['grenade'],
+          message: 'Zasięg minimalny musi być mniejszy od maksymalnego.',
+        });
     for (const block of [definition.leap, definition.charge])
       if (block && block.minRangeM >= block.maxRangeM)
         ctx.addIssue({

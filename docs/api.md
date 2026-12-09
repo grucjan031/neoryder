@@ -1437,6 +1437,23 @@ Wspólny wybuch wrogów: `detonateBlast(bus, damage, spec, targets)` w `src/enem
 (emituje `explosion`; tagi `#explosion` + `#kamikaze` dla drona, `#bomber` dla Kamikadze).
 `droneFields.look` ma wartość `bomb`.
 
+**B-Z14.** Ładunki strzelców (`kind: 'gunner'`, najwyżej jeden blok na wroga): opcjonalne bloki
+`grenade { minRangeM, maxRangeM, speedMS, apexM, fuseS, scatterM, leadFactor, hp, hitRadiusM, noLosCooldownScale, radiusM, damage, falloff, hurtsEnemies }`,
+`mortar { minRangeM, maxRangeM, markS, apexM, radiusM, damage, falloff, hurtsEnemies }`,
+`rocket { speedMS, turnRateDegS, lifetimeS, hp, hitRadiusM, triggerM, minRangeM, radiusM, damage, falloff, hurtsEnemies }`,
+`mines { intervalS, maxMines, armS, triggerM, beepS, despawnS, placeAheadM, hp, hitRadiusM, radiusM, damage, falloff, hurtsEnemies }`.
+`EnemyDependencies.ordnance?: OrdnanceSystem` (`src/enemies/ordnance.ts`; tworzy go `EnemyManager`, pole
+`manager.ordnance`): `throwGrenade`, `fireMortar`, `fireRocket`, `placeMine`, `items: OrdnanceItem[]`
+(stan serializowalny: `kind` `grenade|shell|rocket|mine`, `phase` `flight|fuse|arming|armed|beep`, `ageS`, `durationS`,
+`position`, `to`, `dir`, `blast`), `minesOf(owner)`, `clear()`. Ładunek z `hp` jest encją drużyny `enemy`
+(rodzaj `ordnance`) z sensorem w grupie `Enemy` i hurtboxem, więc trafia go każda broń gracza; zestrzelony
+(`damage_dealt.killed`, bez `enemy_killed`) wybucha w miejscu. Pocisk moździerza nie ma ciała (nie do zestrzelenia).
+Wybuch przez `detonateBlast` z tagami `#explosion` + `#grenade|#shell|#rocket|#mine`. Telegrafy
+`enemy_telegraph` (`id` = id ładunku): `grenade`, `mortar`, `rocket`, `mineArm`, `mineBeep` (dźwięki
+`telegraphGrenade|Mortar|Rocket|MineBeep`). `tuning.enemies.ordnance` (limit naraz, odcinki toru, minimalny lot).
+Widok: `OrdnanceView` (`src/vfx/ordnanceView.ts`), tworzony w scenach z `manager.ordnance`. Zapytanie
+`enemyMoves` zwraca też ładunki. Przyczyna porażki `ordnance` (`src/data/ui/defeat.pl.json`).
+
 **F3-17.** Wzorce `summon` (`enemyId`, `count`, `maxMinions`, `placement`, `radiusM`) i `shield`
 (`durability`, `durationS`, `stunS`, `vulnerableS`, `vulnerableMult`); telegrafy
 `enemy_telegraph.kind` = `'summon'` / `'shield'`. Nowe opcjonalne pola

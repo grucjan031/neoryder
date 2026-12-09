@@ -12,6 +12,7 @@ import { EnemyBody } from './enemyBody';
 import { resolveWallSlam } from './enemyWallImpact';
 import { canKnockDown, knockdownFrame, stunDuration } from './enemyKnockdown';
 import { clearWorld } from './tactics';
+import type { OrdnanceTarget } from './ordnance';
 import type {
   Enemy,
   EnemyCarry,
@@ -68,6 +69,8 @@ export class Gunner implements Enemy {
   private token = false;
   /** Punkt, w który pójdzie strzał; zamrożony na `aimLockS` przed końcem telegrafu. */
   private aimPoint: Vec3 | null = null;
+  /** B-Z14: mnożnik przerwy po rzucie ładunku (Granatnik za osłoną rzuca częściej, nieudany rzut ponawia szybciej). */
+  private cooldownMul = 1;
 
   constructor(
     private readonly ctx: Pick<GameContext, 'bus' | 'rng' | 'tuning'>,
@@ -82,6 +85,10 @@ export class Gunner implements Enemy {
     if (!definition.body) throw new Error('Strzelec wymaga danych body.');
     if (!deps.projectiles)
       throw new Error('Strzelec wymaga ProjectileSystem sceny.');
+    if (this.hasOrdnance() && !deps.ordnance)
+      throw new Error(
+        'Granat, moździerz, rakieta i miny wymagają OrdnanceSystem.',
+      );
     this.projectiles = deps.projectiles;
     this.id = deps.entities.create(definition.kind, 'enemy');
     // ctx.rng to strumień konkretnego spawnu (EnemyManager) — bez ID encji w etykiecie.
@@ -302,7 +309,93 @@ export class Gunner implements Enemy {
     );
   }
 
+  private hasOrdnance(): boolean {
+    const d = this.definition;
+    return !!(d.grenade || d.mortar || d.rocket || d.mines);
+  }
+
+  /** Przerwa po serii; Minerka stawia miny co `intervalS`. */
+  private cooldownS(): number {
+    return this.definition.mines?.intervalS ?? this.definition.cooldownS;
+  }
+
+  /** Obrażenia ładunku przeskalowane jak pocisk (poziom zagrożenia, trudność). */
+  private scaledBlast(value: number): number {
+    const base = this.ranged.projectileDamage;
+    return base > 0 ? (value * this.stats.get('damage')) / base : value;
+  }
+
+  /** B-Z14: zamiast pocisku Strzelec rzuca granat, znakuje moździerz, wystrzeliwuje rakietę albo stawia minę. */
+  private launchOrdnance(aim: Vec3): void {
+    const d = this.definition;
+    const ordnance = this.deps.ordnance;
+    if (!ordnance) return;
+    const origin = this.muzzle();
+    const live = this.deps.getTarget();
+    const target: OrdnanceTarget = {
+      position: { ...aim },
+      ...(live?.velocity ? { velocity: live.velocity } : {}),
+      ...(live?.height !== undefined ? { height: live.height } : {}),
+    };
+    let launched = false;
+    this.cooldownMul = 1;
+    if (d.grenade) {
+      launched = ordnance.throwGrenade(
+        this.id,
+        this.rng,
+        origin,
+        target,
+        d.grenade,
+        this.scaledBlast(d.grenade.damage),
+      );
+      if (launched && !clearWorld(this.deps, origin, aim))
+        this.cooldownMul = d.grenade.noLosCooldownScale;
+    } else if (d.mortar) {
+      launched = ordnance.fireMortar(
+        this.id,
+        origin,
+        target,
+        d.mortar,
+        this.scaledBlast(d.mortar.damage),
+      );
+    } else if (d.rocket) {
+      const dx = aim.x - origin.x,
+        dy = aim.y - origin.y,
+        dz = aim.z - origin.z;
+      launched = ordnance.fireRocket(
+        this.id,
+        origin,
+        { x: dx, y: dy, z: dz },
+        Math.hypot(dx, dz),
+        d.rocket,
+        this.scaledBlast(d.rocket.damage),
+      );
+    } else if (d.mines) {
+      const p = this.current.position;
+      const dx = aim.x - p.x,
+        dz = aim.z - p.z;
+      const length = Math.hypot(dx, dz) || 1;
+      launched = ordnance.placeMine(
+        this.id,
+        {
+          x: p.x + (dx / length) * d.mines.placeAheadM,
+          y: p.y,
+          z: p.z + (dz / length) * d.mines.placeAheadM,
+        },
+        d.mines,
+        this.scaledBlast(d.mines.damage),
+      );
+    }
+    // Nieudany rzut (zasłonięty tor, poza zasięgiem, limit min) ponawia po krótkiej przerwie.
+    if (!launched) this.cooldownMul = 0.35;
+    else this.current.shotTimeS = 0;
+  }
+
   private fire(target: Vec3): void {
+    if (this.hasOrdnance()) {
+      this.launchOrdnance(target);
+      return;
+    }
     const origin = this.muzzle();
     const dx = target.x - origin.x,
       dy = target.y - origin.y,
@@ -715,7 +808,10 @@ export class Gunner implements Enemy {
         this.transition('aim');
       else if (s.state === 'aim' && s.stateTimeS + epsilon >= r.aimTelegraphS)
         this.transition('burst');
-      else if (s.state === 'cooldown' && s.stateTimeS + epsilon >= d.cooldownS)
+      else if (
+        s.state === 'cooldown' &&
+        s.stateTimeS + epsilon >= this.cooldownS() * this.cooldownMul
+      )
         this.transition('reposition');
       if (s.state === 'aim' || s.state === 'burst') this.track(target.position);
       if (s.state === 'burst' && s.stateTimeS + epsilon >= this.nextShotS) {

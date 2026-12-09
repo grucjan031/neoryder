@@ -42,6 +42,13 @@ function definitionFor(
     move.windupS *= profile.telegraph;
     move.cooldownS *= profile.burstBreak;
   }
+  // B-Z14: zapalniki i znaczniki ładunków skalują się jak zapowiedzi, przerwy jak przerwa między seriami.
+  if (definition.grenade) definition.grenade.fuseS *= profile.telegraph;
+  if (definition.mortar) definition.mortar.markS *= profile.telegraph;
+  if (definition.mines) {
+    definition.mines.armS *= profile.telegraph;
+    definition.mines.intervalS *= profile.burstBreak;
+  }
   for (const phase of definition.boss?.phases ?? [])
     for (const pattern of phase.patterns) {
       pattern.telegraphS *= profile.telegraph;

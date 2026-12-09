@@ -1702,6 +1702,176 @@
         ]
       ],
       "samples": ["execute_1.mp3"]
+    },
+    "telegraphGrenade": {
+      "volume": 0.5,
+      "pitch": [0.97, 1.03],
+      "cooldownS": 0.15,
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "noise",
+            "durationS": 0.12,
+            "gain": 0.35,
+            "attackS": 0.004,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1800,
+              "freqEnd": 600,
+              "q": 1.5
+            }
+          },
+          {
+            "wave": "square",
+            "freq": 720,
+            "durationS": 0.05,
+            "gain": 0.3,
+            "delayS": 0.1,
+            "attackS": 0.002
+          },
+          {
+            "wave": "square",
+            "freq": 720,
+            "durationS": 0.05,
+            "gain": 0.3,
+            "delayS": 0.5,
+            "attackS": 0.002
+          },
+          {
+            "wave": "square",
+            "freq": 960,
+            "durationS": 0.05,
+            "gain": 0.32,
+            "delayS": 0.9,
+            "attackS": 0.002
+          }
+        ]
+      ]
+    },
+    "telegraphMortar": {
+      "volume": 0.55,
+      "pitch": [0.98, 1.02],
+      "cooldownS": 0.3,
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "noise",
+            "durationS": 0.18,
+            "gain": 0.5,
+            "attackS": 0.004,
+            "filter": {
+              "type": "lowpass",
+              "freq": 900,
+              "freqEnd": 200,
+              "q": 1
+            }
+          },
+          {
+            "wave": "sine",
+            "freq": 1900,
+            "freqEnd": 380,
+            "durationS": 1.5,
+            "gain": 0.2,
+            "delayS": 0.15,
+            "attackS": 0.2
+          },
+          {
+            "wave": "square",
+            "freq": 1100,
+            "durationS": 0.06,
+            "gain": 0.25,
+            "delayS": 0.0,
+            "attackS": 0.002
+          },
+          {
+            "wave": "square",
+            "freq": 1100,
+            "durationS": 0.06,
+            "gain": 0.25,
+            "delayS": 0.5,
+            "attackS": 0.002
+          },
+          {
+            "wave": "square",
+            "freq": 1100,
+            "durationS": 0.06,
+            "gain": 0.3,
+            "delayS": 1.0,
+            "attackS": 0.002
+          }
+        ]
+      ]
+    },
+    "telegraphRocket": {
+      "volume": 0.7,
+      "pitch": [0.97, 1.03],
+      "cooldownS": 0.2,
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "noise",
+            "durationS": 0.9,
+            "gain": 0.5,
+            "attackS": 0.03,
+            "filter": {
+              "type": "lowpass",
+              "freq": 1400,
+              "freqEnd": 400,
+              "q": 1.2
+            }
+          },
+          {
+            "wave": "sawtooth",
+            "freq": 90,
+            "freqEnd": 210,
+            "durationS": 0.8,
+            "gain": 0.35,
+            "attackS": 0.05,
+            "filter": {
+              "type": "lowpass",
+              "freq": 500,
+              "freqEnd": 1800,
+              "q": 2
+            }
+          },
+          {
+            "wave": "square",
+            "freq": 1500,
+            "durationS": 0.08,
+            "gain": 0.28,
+            "delayS": 0.0,
+            "attackS": 0.002
+          }
+        ]
+      ]
+    },
+    "telegraphMineBeep": {
+      "volume": 0.6,
+      "pitch": [1, 1],
+      "cooldownS": 0.08,
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "square",
+            "freq": 2100,
+            "durationS": 0.07,
+            "gain": 0.4,
+            "attackS": 0.002
+          },
+          {
+            "wave": "square",
+            "freq": 2100,
+            "durationS": 0.07,
+            "gain": 0.4,
+            "delayS": 0.12,
+            "attackS": 0.002
+          }
+        ]
+      ]
     }
   },
   "rules": [
@@ -1733,6 +1903,34 @@
         "telegraphKind": "fuse"
       },
       "sound": "telegraphFuse"
+    },
+    {
+      "event": "enemy_telegraph",
+      "when": {
+        "telegraphKind": "grenade"
+      },
+      "sound": "telegraphGrenade"
+    },
+    {
+      "event": "enemy_telegraph",
+      "when": {
+        "telegraphKind": "mortar"
+      },
+      "sound": "telegraphMortar"
+    },
+    {
+      "event": "enemy_telegraph",
+      "when": {
+        "telegraphKind": "rocket"
+      },
+      "sound": "telegraphRocket"
+    },
+    {
+      "event": "enemy_telegraph",
+      "when": {
+        "telegraphKind": "mineBeep"
+      },
+      "sound": "telegraphMineBeep"
     },
     {
       "event": "health_changed",

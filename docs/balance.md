@@ -32,6 +32,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | crawler     |             0.917 |          0.850 |               0.917 |       0.917 |            1.000 |         0.927 |              1.000 | TAK          |
 | drone       |             0.917 |          0.850 |               0.917 |       0.917 |            1.000 |         0.927 |              1.000 | TAK          |
 | executor    |             8.250 |         21.317 |              11.017 |      11.017 |            0.749 |         1.935 |              1.000 | TAK          |
+| grenadier   |             3.083 |          1.683 |               1.917 |       1.917 |            1.609 |         0.878 |              1.000 | TAK          |
 | gunner      |             2.083 |          1.683 |               1.917 |       1.917 |            1.087 |         0.878 |              1.000 | TAK          |
 | hacker      |             0.917 |          0.850 |               0.917 |       0.917 |            1.000 |         0.927 |              1.000 | TAK          |
 | heavyGunner |             3.083 |          2.100 |               2.683 |       2.683 |            1.149 |         0.783 |              1.000 | TAK          |
@@ -39,9 +40,12 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | helixMedic  |             1.583 |          0.850 |               1.417 |       1.417 |            1.118 |         0.600 |              1.000 | TAK          |
 | hunter      |             2.083 |          1.683 |               1.917 |       1.917 |            1.087 |         0.878 |              1.000 | TAK          |
 | leaper      |             2.083 |          1.683 |               1.917 |       1.917 |            1.087 |         0.878 |              1.000 | TAK          |
+| minelayer   |             2.083 |          1.683 |               1.417 |       1.683 |            1.238 |         1.000 |              0.842 | TAK          |
+| mortarman   |             2.083 |          1.683 |               1.917 |       1.917 |            1.087 |         0.878 |              1.000 | TAK          |
 | pistolero   |             1.583 |          0.850 |               1.417 |       1.417 |            1.118 |         0.600 |              1.000 | TAK          |
 | poisoner    |             1.583 |          0.850 |               1.417 |       1.417 |            1.118 |         0.600 |              1.000 | TAK          |
 | ram         |             4.250 |          4.517 |               5.017 |       4.517 |            0.941 |         1.000 |              1.111 | TAK          |
+| rocketeer   |             3.083 |          2.100 |               2.417 |       2.417 |            1.276 |         0.869 |              1.000 | TAK          |
 | rozstrojony |             2.083 |          1.683 |               1.917 |       1.917 |            1.087 |         0.878 |              1.000 | TAK          |
 | shielder    |             3.083 |          2.100 |               4.817 |       3.083 |            1.000 |         0.681 |              1.562 | TAK          |
 | shotgunner  |             3.083 |          1.683 |               1.917 |       1.917 |            1.609 |         0.878 |              1.000 | TAK          |
@@ -59,6 +63,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | crawler     | plasmaBlade:combo | chain → push               | rifle        |
 | drone       | plasmaBlade:combo | chain → push               | rifle        |
 | executor    | plasmaBlade:combo | chain → push               | scatter      |
+| grenadier   | plasmaBlade:combo | chain → push               | rifle        |
 | gunner      | plasmaBlade:combo | chain → push               | rifle        |
 | hacker      | plasmaBlade:combo | chain → push               | rifle        |
 | heavyGunner | plasmaBlade:combo | chain → push               | scatter      |
@@ -66,9 +71,12 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | helixMedic  | plasmaBlade:combo | chain → push               | rifle        |
 | hunter      | plasmaBlade:combo | chain → push               | rifle        |
 | leaper      | plasmaBlade:combo | chain → push               | rifle        |
+| minelayer   | plasmaBlade:combo | chain → push               | rifle        |
+| mortarman   | plasmaBlade:combo | chain → push               | rifle        |
 | pistolero   | plasmaBlade:combo | chain → push               | rifle        |
 | poisoner    | plasmaBlade:combo | chain → push               | rifle        |
 | ram         | plasmaBlade:combo | chain → push               | sniper       |
+| rocketeer   | plasmaBlade:combo | chain → push               | rifle        |
 | rozstrojony | plasmaBlade:combo | chain → push               | rifle        |
 | shielder    | plasmaBlade:combo | chain → push               | rifle        |
 | shotgunner  | plasmaBlade:combo | chain → push               | rifle        |
@@ -88,6 +96,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | crawler     |          0.083 |       0.017 |            0.017 |       0.017 |            5.000 |         1.000 |              1.000 | NIE          |
 | drone       |          0.083 |       0.017 |            0.017 |       0.017 |            5.000 |         1.000 |              1.000 | NIE          |
 | executor    |          1.583 |       0.617 |            1.267 |       1.267 |            1.250 |         0.487 |              1.000 | NIE          |
+| grenadier   |          0.417 |       0.017 |            0.017 |       0.017 |           25.000 |         1.000 |              1.000 | NIE          |
 | gunner      |          0.250 |       0.017 |            0.017 |       0.017 |           15.000 |         1.000 |              1.000 | NIE          |
 | hacker      |          0.083 |       0.017 |            0.017 |       0.017 |            5.000 |         1.000 |              1.000 | NIE          |
 | heavyGunner |          0.417 |       0.017 |            0.017 |       0.017 |           25.000 |         1.000 |              1.000 | NIE          |
@@ -95,9 +104,12 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | helixMedic  |          0.250 |       0.017 |            0.017 |       0.017 |           15.000 |         1.000 |              1.000 | NIE          |
 | hunter      |          0.250 |       0.017 |            0.017 |       0.017 |           15.000 |         1.000 |              1.000 | NIE          |
 | leaper      |          0.250 |       0.017 |            0.017 |       0.017 |           15.000 |         1.000 |              1.000 | NIE          |
+| minelayer   |          0.250 |       0.017 |            0.017 |       0.017 |           15.000 |         1.000 |              1.000 | NIE          |
+| mortarman   |          0.250 |       0.017 |            0.017 |       0.017 |           15.000 |         1.000 |              1.000 | NIE          |
 | pistolero   |          0.250 |       0.017 |            0.017 |       0.017 |           15.000 |         1.000 |              1.000 | NIE          |
 | poisoner    |          0.250 |       0.017 |            0.017 |       0.017 |           15.000 |         1.000 |              1.000 | NIE          |
 | ram         |          0.667 |       0.017 |            0.017 |       0.017 |           40.000 |         1.000 |              1.000 | NIE          |
+| rocketeer   |          0.417 |       0.017 |            0.017 |       0.017 |           25.000 |         1.000 |              1.000 | NIE          |
 | rozstrojony |          0.250 |       0.017 |            0.017 |       0.017 |           15.000 |         1.000 |              1.000 | NIE          |
 | shielder    |          0.417 |       0.017 |            0.017 |       0.017 |           25.000 |         1.000 |              1.000 | NIE          |
 | shotgunner  |          0.417 |       0.017 |            0.017 |       0.017 |           25.000 |         1.000 |              1.000 | NIE          |
@@ -115,6 +127,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | crawler     | plasmaBlade:combo | chain → push               | scatter      |
 | drone       | plasmaBlade:combo | chain → push               | scatter      |
 | executor    | plasmaBlade:combo | chain → push               | sniper       |
+| grenadier   | plasmaBlade:combo | chain → push               | scatter      |
 | gunner      | plasmaBlade:combo | chain → push               | scatter      |
 | hacker      | plasmaBlade:combo | chain → push               | scatter      |
 | heavyGunner | plasmaBlade:combo | chain → push               | scatter      |
@@ -122,9 +135,12 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | helixMedic  | plasmaBlade:combo | chain → push               | scatter      |
 | hunter      | plasmaBlade:combo | chain → push               | scatter      |
 | leaper      | plasmaBlade:combo | chain → push               | scatter      |
+| minelayer   | plasmaBlade:combo | chain → push               | scatter      |
+| mortarman   | plasmaBlade:combo | chain → push               | scatter      |
 | pistolero   | plasmaBlade:combo | chain → push               | scatter      |
 | poisoner    | plasmaBlade:combo | chain → push               | scatter      |
 | ram         | plasmaBlade:heavy | chain → push               | sniper       |
+| rocketeer   | plasmaBlade:combo | chain → push               | scatter      |
 | rozstrojony | plasmaBlade:combo | chain → push               | scatter      |
 | shielder    | plasmaBlade:combo | chain → push               | sniper       |
 | shotgunner  | plasmaBlade:combo | chain → push               | scatter      |
@@ -144,6 +160,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | ACR-X (acrX)                             | crawler     |   0.117 |    154.286 |             0.917 |            98.182 |
 | ACR-X (acrX)                             | drone       |   0.117 |    154.286 |             0.917 |            98.182 |
 | ACR-X (acrX)                             | executor    |   1.217 |    180.822 |             8.317 |           132.265 |
+| ACR-X (acrX)                             | grenadier   |   0.317 |    173.684 |             1.917 |           143.478 |
 | ACR-X (acrX)                             | gunner      |   0.217 |    207.692 |             1.417 |           158.824 |
 | ACR-X (acrX)                             | hacker      |   0.117 |    205.714 |             0.917 |           130.909 |
 | ACR-X (acrX)                             | heavyGunner |   0.417 |    192.000 |             2.417 |           165.517 |
@@ -151,9 +168,12 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | ACR-X (acrX)                             | helixMedic  |   0.117 |    274.286 |             0.917 |           174.545 |
 | ACR-X (acrX)                             | hunter      |   0.217 |    221.538 |             1.417 |           169.412 |
 | ACR-X (acrX)                             | leaper      |   0.217 |    203.077 |             1.417 |           155.294 |
+| ACR-X (acrX)                             | minelayer   |   0.217 |    193.846 |             1.417 |           148.235 |
+| ACR-X (acrX)                             | mortarman   |   0.217 |    230.769 |             1.417 |           176.471 |
 | ACR-X (acrX)                             | pistolero   |   0.117 |    257.143 |             0.917 |           163.636 |
 | ACR-X (acrX)                             | poisoner    |   0.117 |    274.286 |             0.917 |           174.545 |
 | ACR-X (acrX)                             | ram         |   0.517 |    193.548 |             2.917 |           171.429 |
+| ACR-X (acrX)                             | rocketeer   |   0.417 |    168.000 |             2.417 |           144.828 |
 | ACR-X (acrX)                             | rozstrojony |   0.217 |    207.692 |             1.417 |           158.824 |
 | ACR-X (acrX)                             | shielder    |   0.517 |    174.194 |             2.917 |           154.286 |
 | ACR-X (acrX)                             | shotgunner  |   0.317 |    164.211 |             1.917 |           135.652 |
@@ -168,6 +188,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | AK-94 (ak94)                             | crawler     |   0.017 |   1080.000 |             0.417 |           216.000 |
 | AK-94 (ak94)                             | drone       |   0.017 |   1080.000 |             0.417 |           216.000 |
 | AK-94 (ak94)                             | executor    |   1.117 |    197.015 |            10.117 |           108.731 |
+| AK-94 (ak94)                             | grenadier   |   0.217 |    253.846 |             1.417 |           194.118 |
 | AK-94 (ak94)                             | gunner      |   0.217 |    207.692 |             1.417 |           158.824 |
 | AK-94 (ak94)                             | hacker      |   0.117 |    205.714 |             0.917 |           130.909 |
 | AK-94 (ak94)                             | heavyGunner |   0.417 |    192.000 |             2.417 |           165.517 |
@@ -175,9 +196,12 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | AK-94 (ak94)                             | helixMedic  |   0.117 |    274.286 |             0.917 |           174.545 |
 | AK-94 (ak94)                             | hunter      |   0.217 |    221.538 |             1.417 |           169.412 |
 | AK-94 (ak94)                             | leaper      |   0.217 |    203.077 |             1.417 |           155.294 |
+| AK-94 (ak94)                             | minelayer   |   0.217 |    193.846 |             1.417 |           148.235 |
+| AK-94 (ak94)                             | mortarman   |   0.217 |    230.769 |             1.417 |           176.471 |
 | AK-94 (ak94)                             | pistolero   |   0.117 |    257.143 |             0.917 |           163.636 |
 | AK-94 (ak94)                             | poisoner    |   0.117 |    274.286 |             0.917 |           174.545 |
 | AK-94 (ak94)                             | ram         |   0.517 |    193.548 |             4.317 |           115.830 |
+| AK-94 (ak94)                             | rocketeer   |   0.317 |    221.053 |             1.917 |           182.609 |
 | AK-94 (ak94)                             | rozstrojony |   0.217 |    207.692 |             1.417 |           158.824 |
 | AK-94 (ak94)                             | shielder    |   0.417 |    216.000 |             2.417 |           186.207 |
 | AK-94 (ak94)                             | shotgunner  |   0.217 |    240.000 |             1.417 |           183.529 |
@@ -192,6 +216,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | AR-19 (ar19)                             | crawler     |   0.100 |    180.000 |             0.767 |           117.391 |
 | AR-19 (ar19)                             | drone       |   0.100 |    180.000 |             0.767 |           117.391 |
 | AR-19 (ar19)                             | executor    |   1.517 |    145.055 |            13.517 |            81.381 |
+| AR-19 (ar19)                             | grenadier   |   0.350 |    157.143 |             2.017 |           136.364 |
 | AR-19 (ar19)                             | gunner      |   0.267 |    168.750 |             1.600 |           140.625 |
 | AR-19 (ar19)                             | hacker      |   0.100 |    240.000 |             0.767 |           156.522 |
 | AR-19 (ar19)                             | heavyGunner |   0.517 |    154.839 |             4.267 |            93.750 |
@@ -199,9 +224,12 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | AR-19 (ar19)                             | helixMedic  |   0.183 |    174.545 |             1.183 |           135.211 |
 | AR-19 (ar19)                             | hunter      |   0.267 |    180.000 |             1.600 |           150.000 |
 | AR-19 (ar19)                             | leaper      |   0.267 |    165.000 |             1.600 |           137.500 |
+| AR-19 (ar19)                             | minelayer   |   0.267 |    157.500 |             1.600 |           131.250 |
+| AR-19 (ar19)                             | mortarman   |   0.350 |    142.857 |             2.017 |           123.967 |
 | AR-19 (ar19)                             | pistolero   |   0.183 |    163.636 |             1.183 |           126.761 |
 | AR-19 (ar19)                             | poisoner    |   0.183 |    174.545 |             1.183 |           135.211 |
 | AR-19 (ar19)                             | ram         |   0.683 |    146.341 |             5.100 |            98.039 |
+| AR-19 (ar19)                             | rocketeer   |   0.433 |    161.538 |             2.433 |           143.836 |
 | AR-19 (ar19)                             | rozstrojony |   0.267 |    168.750 |             1.600 |           140.625 |
 | AR-19 (ar19)                             | shielder    |   0.600 |    150.000 |             4.683 |            96.085 |
 | AR-19 (ar19)                             | shotgunner  |   0.350 |    148.571 |             2.017 |           128.926 |
@@ -216,6 +244,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Łukomiot (arcCaster)                     | crawler     |   0.017 |   1080.000 |             2.267 |            39.706 |
 | Łukomiot (arcCaster)                     | drone       |   0.017 |   1080.000 |             2.267 |            39.706 |
 | Łukomiot (arcCaster)                     | executor    |   5.767 |     38.150 |            37.267 |            29.517 |
+| Łukomiot (arcCaster)                     | grenadier   |   0.517 |    106.452 |            11.017 |            24.962 |
 | Łukomiot (arcCaster)                     | gunner      |   0.267 |    168.750 |             6.017 |            37.396 |
 | Łukomiot (arcCaster)                     | hacker      |   0.017 |   1440.000 |             2.267 |            52.941 |
 | Łukomiot (arcCaster)                     | heavyGunner |   0.767 |    104.348 |            14.767 |            27.088 |
@@ -223,9 +252,12 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Łukomiot (arcCaster)                     | helixMedic  |   0.267 |    120.000 |             6.017 |            26.593 |
 | Łukomiot (arcCaster)                     | hunter      |   0.267 |    180.000 |             6.017 |            39.889 |
 | Łukomiot (arcCaster)                     | leaper      |   0.267 |    165.000 |             6.017 |            36.565 |
+| Łukomiot (arcCaster)                     | minelayer   |   0.267 |    157.500 |             6.017 |            34.903 |
+| Łukomiot (arcCaster)                     | mortarman   |   0.267 |    187.500 |             6.017 |            41.551 |
 | Łukomiot (arcCaster)                     | pistolero   |   0.267 |    112.500 |             6.017 |            24.931 |
 | Łukomiot (arcCaster)                     | poisoner    |   0.267 |    120.000 |             6.017 |            26.593 |
 | Łukomiot (arcCaster)                     | ram         |   0.767 |    130.435 |            14.767 |            33.860 |
+| Łukomiot (arcCaster)                     | rocketeer   |   0.517 |    135.484 |            11.017 |            31.770 |
 | Łukomiot (arcCaster)                     | rozstrojony |   0.267 |    168.750 |             6.017 |            37.396 |
 | Łukomiot (arcCaster)                     | shielder    |   0.767 |    117.391 |            14.767 |            30.474 |
 | Łukomiot (arcCaster)                     | shotgunner  |   0.517 |    100.645 |            11.017 |            23.601 |
@@ -240,6 +272,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | AUG-A9 (augA9)                           | crawler     |   0.117 |    154.286 |             0.917 |            98.182 |
 | AUG-A9 (augA9)                           | drone       |   0.117 |    154.286 |             0.917 |            98.182 |
 | AUG-A9 (augA9)                           | executor    |   1.417 |    155.294 |            11.617 |            94.692 |
+| AUG-A9 (augA9)                           | grenadier   |   0.317 |    173.684 |             1.917 |           143.478 |
 | AUG-A9 (augA9)                           | gunner      |   0.217 |    207.692 |             1.417 |           158.824 |
 | AUG-A9 (augA9)                           | hacker      |   0.117 |    205.714 |             0.917 |           130.909 |
 | AUG-A9 (augA9)                           | heavyGunner |   0.517 |    154.839 |             2.917 |           137.143 |
@@ -247,9 +280,12 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | AUG-A9 (augA9)                           | helixMedic  |   0.217 |    147.692 |             1.417 |           112.941 |
 | AUG-A9 (augA9)                           | hunter      |   0.317 |    151.579 |             1.917 |           125.217 |
 | AUG-A9 (augA9)                           | leaper      |   0.217 |    203.077 |             1.417 |           155.294 |
+| AUG-A9 (augA9)                           | minelayer   |   0.217 |    193.846 |             1.417 |           148.235 |
+| AUG-A9 (augA9)                           | mortarman   |   0.317 |    157.895 |             1.917 |           130.435 |
 | AUG-A9 (augA9)                           | pistolero   |   0.117 |    257.143 |             0.917 |           163.636 |
 | AUG-A9 (augA9)                           | poisoner    |   0.217 |    147.692 |             1.417 |           112.941 |
 | AUG-A9 (augA9)                           | ram         |   0.617 |    162.162 |             4.817 |           103.806 |
+| AUG-A9 (augA9)                           | rocketeer   |   0.417 |    168.000 |             2.417 |           144.828 |
 | AUG-A9 (augA9)                           | rozstrojony |   0.217 |    207.692 |             1.417 |           158.824 |
 | AUG-A9 (augA9)                           | shielder    |   0.517 |    174.194 |             2.917 |           154.286 |
 | AUG-A9 (augA9)                           | shotgunner  |   0.317 |    164.211 |             1.917 |           135.652 |
@@ -264,6 +300,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Laser ciągły (beam)                      | crawler     |   0.500 |     36.000 |             5.583 |            16.119 |
 | Laser ciągły (beam)                      | drone       |   0.500 |     36.000 |             5.583 |            16.119 |
 | Laser ciągły (beam)                      | executor    |  13.233 |     16.625 |            78.633 |            13.989 |
+| Laser ciągły (beam)                      | grenadier   |   1.400 |     39.286 |            17.833 |            15.421 |
 | Laser ciągły (beam)                      | gunner      |   1.200 |     37.500 |            15.283 |            14.722 |
 | Laser ciągły (beam)                      | hacker      |   0.600 |     40.000 |             6.083 |            19.726 |
 | Laser ciągły (beam)                      | heavyGunner |   3.533 |     22.642 |            27.033 |            14.797 |
@@ -271,9 +308,12 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Laser ciągły (beam)                      | helixMedic  |   0.800 |     40.000 |            10.183 |            15.712 |
 | Laser ciągły (beam)                      | hunter      |   1.200 |     40.000 |            15.283 |            15.703 |
 | Laser ciągły (beam)                      | leaper      |   1.100 |     40.000 |            13.233 |            16.625 |
+| Laser ciągły (beam)                      | minelayer   |   1.100 |     38.182 |            13.233 |            15.869 |
+| Laser ciągły (beam)                      | mortarman   |   1.300 |     38.462 |            17.333 |            14.423 |
 | Laser ciągły (beam)                      | pistolero   |   0.800 |     37.500 |            10.183 |            14.730 |
 | Laser ciągły (beam)                      | poisoner    |   0.800 |     40.000 |            10.183 |            15.712 |
 | Laser ciągły (beam)                      | ram         |   5.583 |     17.910 |            34.183 |            14.627 |
+| Laser ciągły (beam)                      | rocketeer   |   3.333 |     21.000 |            24.483 |            14.295 |
 | Laser ciągły (beam)                      | rozstrojony |   1.200 |     37.500 |            15.283 |            14.722 |
 | Laser ciągły (beam)                      | shielder    |   3.833 |     23.478 |            31.633 |            14.226 |
 | Laser ciągły (beam)                      | shotgunner  |   1.300 |     40.000 |            17.333 |            15.000 |
@@ -288,6 +328,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Blaster (blaster)                        | crawler     |   0.017 |   1080.000 |             0.683 |           131.707 |
 | Blaster (blaster)                        | drone       |   0.017 |   1080.000 |             0.683 |           131.707 |
 | Blaster (blaster)                        | executor    |   3.017 |     72.928 |            22.350 |            49.217 |
+| Blaster (blaster)                        | grenadier   |   0.350 |    157.143 |             5.017 |            54.817 |
 | Blaster (blaster)                        | gunner      |   0.350 |    128.571 |             5.017 |            44.850 |
 | Blaster (blaster)                        | hacker      |   0.183 |    130.909 |             2.850 |            42.105 |
 | Blaster (blaster)                        | heavyGunner |   0.517 |    154.839 |             7.183 |            55.684 |
@@ -295,9 +336,12 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Blaster (blaster)                        | helixMedic  |   0.183 |    174.545 |             2.850 |            56.140 |
 | Blaster (blaster)                        | hunter      |   0.350 |    137.143 |             5.017 |            47.841 |
 | Blaster (blaster)                        | leaper      |   0.350 |    125.714 |             5.017 |            43.854 |
+| Blaster (blaster)                        | minelayer   |   0.350 |    120.000 |             5.017 |            41.860 |
+| Blaster (blaster)                        | mortarman   |   0.350 |    142.857 |             5.017 |            49.834 |
 | Blaster (blaster)                        | pistolero   |   0.183 |    163.636 |             2.850 |            52.632 |
 | Blaster (blaster)                        | poisoner    |   0.183 |    174.545 |             2.850 |            56.140 |
 | Blaster (blaster)                        | ram         |   0.683 |    146.341 |             9.350 |            53.476 |
+| Blaster (blaster)                        | rocketeer   |   0.517 |    135.484 |             7.183 |            48.724 |
 | Blaster (blaster)                        | rozstrojony |   0.350 |    128.571 |             5.017 |            44.850 |
 | Blaster (blaster)                        | shielder    |   0.683 |    131.707 |             9.350 |            48.128 |
 | Blaster (blaster)                        | shotgunner  |   0.350 |    148.571 |             5.017 |            51.827 |
@@ -312,6 +356,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Granatnik kasetowy (clusterLauncher)     | crawler     |   0.017 |   1080.000 |             1.767 |            50.943 |
 | Granatnik kasetowy (clusterLauncher)     | drone       |   0.017 |   1080.000 |             1.767 |            50.943 |
 | Granatnik kasetowy (clusterLauncher)     | executor    |   2.867 |     76.744 |            17.550 |            62.678 |
+| Granatnik kasetowy (clusterLauncher)     | grenadier   |   0.400 |    137.500 |             5.033 |            54.636 |
 | Granatnik kasetowy (clusterLauncher)     | gunner      |   0.017 |   2700.000 |             5.017 |            44.850 |
 | Granatnik kasetowy (clusterLauncher)     | hacker      |   0.017 |   1440.000 |             2.550 |            47.059 |
 | Granatnik kasetowy (clusterLauncher)     | heavyGunner |   0.517 |    154.839 |             6.767 |            59.113 |
@@ -319,9 +364,12 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Granatnik kasetowy (clusterLauncher)     | helixMedic  |   0.017 |   1920.000 |             3.783 |            42.291 |
 | Granatnik kasetowy (clusterLauncher)     | hunter      |   0.400 |    120.000 |             5.033 |            47.682 |
 | Granatnik kasetowy (clusterLauncher)     | leaper      |   0.017 |   2640.000 |             5.017 |            43.854 |
+| Granatnik kasetowy (clusterLauncher)     | minelayer   |   0.017 |   2520.000 |             5.017 |            41.860 |
+| Granatnik kasetowy (clusterLauncher)     | mortarman   |   0.400 |    125.000 |             5.033 |            49.669 |
 | Granatnik kasetowy (clusterLauncher)     | pistolero   |   0.017 |   1800.000 |             2.550 |            58.824 |
 | Granatnik kasetowy (clusterLauncher)     | poisoner    |   0.017 |   1920.000 |             3.783 |            42.291 |
 | Granatnik kasetowy (clusterLauncher)     | ram         |   1.267 |     78.947 |             8.800 |            56.818 |
+| Granatnik kasetowy (clusterLauncher)     | rocketeer   |   0.517 |    135.484 |             5.650 |            61.947 |
 | Granatnik kasetowy (clusterLauncher)     | rozstrojony |   0.017 |   2700.000 |             5.017 |            44.850 |
 | Granatnik kasetowy (clusterLauncher)     | shielder    |   1.267 |     71.053 |             8.000 |            56.250 |
 | Granatnik kasetowy (clusterLauncher)     | shotgunner  |   0.400 |    130.000 |             5.033 |            51.656 |
@@ -336,6 +384,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Kusza magnetyczna (crossbow)             | crawler     |   0.017 |   1080.000 |             4.483 |            20.074 |
 | Kusza magnetyczna (crossbow)             | drone       |   0.017 |   1080.000 |             4.483 |            20.074 |
 | Kusza magnetyczna (crossbow)             | executor    |   0.017 |  13200.000 |             4.483 |           245.353 |
+| Kusza magnetyczna (crossbow)             | grenadier   |   0.017 |   3300.000 |             4.483 |            61.338 |
 | Kusza magnetyczna (crossbow)             | gunner      |   0.017 |   2700.000 |             4.483 |            50.186 |
 | Kusza magnetyczna (crossbow)             | hacker      |   0.017 |   1440.000 |             4.483 |            26.766 |
 | Kusza magnetyczna (crossbow)             | heavyGunner |   0.017 |   4800.000 |             4.483 |            89.219 |
@@ -343,9 +392,12 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Kusza magnetyczna (crossbow)             | helixMedic  |   0.017 |   1920.000 |             4.483 |            35.688 |
 | Kusza magnetyczna (crossbow)             | hunter      |   0.017 |   2880.000 |             4.483 |            53.532 |
 | Kusza magnetyczna (crossbow)             | leaper      |   0.017 |   2640.000 |             4.483 |            49.071 |
+| Kusza magnetyczna (crossbow)             | minelayer   |   0.017 |   2520.000 |             4.483 |            46.840 |
+| Kusza magnetyczna (crossbow)             | mortarman   |   0.017 |   3000.000 |             4.483 |            55.762 |
 | Kusza magnetyczna (crossbow)             | pistolero   |   0.017 |   1800.000 |             4.483 |            33.457 |
 | Kusza magnetyczna (crossbow)             | poisoner    |   0.017 |   1920.000 |             4.483 |            35.688 |
 | Kusza magnetyczna (crossbow)             | ram         |   0.017 |   6000.000 |             4.483 |           111.524 |
+| Kusza magnetyczna (crossbow)             | rocketeer   |   0.017 |   4200.000 |             4.483 |            78.067 |
 | Kusza magnetyczna (crossbow)             | rozstrojony |   0.017 |   2700.000 |             4.483 |            50.186 |
 | Kusza magnetyczna (crossbow)             | shielder    |   0.017 |   5400.000 |             4.483 |           100.372 |
 | Kusza magnetyczna (crossbow)             | shotgunner  |   0.017 |   3120.000 |             4.483 |            57.993 |
@@ -360,6 +412,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Granat EMP (emp)                         | crawler     |   1.267 |     14.211 |            12.767 |             7.050 |
 | Granat EMP (emp)                         | drone       |   1.267 |     14.211 |            12.767 |             7.050 |
 | Granat EMP (emp)                         | executor    |  24.767 |      8.883 |                 ∞ |             8.250 |
+| Granat EMP (emp)                         | grenadier   |   5.267 |     10.443 |            35.267 |             7.798 |
 | Granat EMP (emp)                         | gunner      |   3.767 |     11.947 |            27.767 |             8.103 |
 | Granat EMP (emp)                         | hacker      |   1.267 |     18.947 |            12.767 |             9.399 |
 | Granat EMP (emp)                         | heavyGunner |   8.267 |      9.677 |            50.267 |             7.958 |
@@ -367,9 +420,12 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Granat EMP (emp)                         | helixMedic  |   2.517 |     12.715 |            20.267 |             7.895 |
 | Granat EMP (emp)                         | hunter      |   3.767 |     12.743 |            27.767 |             8.643 |
 | Granat EMP (emp)                         | leaper      |   3.767 |     11.681 |            27.767 |             7.923 |
+| Granat EMP (emp)                         | minelayer   |   3.767 |     11.150 |            27.767 |             7.563 |
+| Granat EMP (emp)                         | mortarman   |   3.767 |     13.274 |            27.767 |             9.004 |
 | Granat EMP (emp)                         | pistolero   |   2.517 |     11.921 |            20.267 |             7.401 |
 | Granat EMP (emp)                         | poisoner    |   2.517 |     12.715 |            20.267 |             7.895 |
 | Granat EMP (emp)                         | ram         |   9.767 |     10.239 |            57.767 |             8.656 |
+| Granat EMP (emp)                         | rocketeer   |   6.767 |     10.345 |            42.767 |             8.184 |
 | Granat EMP (emp)                         | rozstrojony |   3.767 |     11.947 |            27.767 |             8.103 |
 | Granat EMP (emp)                         | shielder    |   9.767 |      9.215 |            57.767 |             7.790 |
 | Granat EMP (emp)                         | shotgunner  |   5.267 |      9.873 |            35.267 |             7.372 |
@@ -384,6 +440,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | FAMAS-F3 (famasF3)                       | crawler     |   0.083 |    216.000 |             0.617 |           145.946 |
 | FAMAS-F3 (famasF3)                       | drone       |   0.083 |    216.000 |             0.617 |           145.946 |
 | FAMAS-F3 (famasF3)                       | executor    |   0.883 |    249.057 |             7.483 |           146.993 |
+| FAMAS-F3 (famasF3)                       | grenadier   |   0.217 |    253.846 |             1.283 |           214.286 |
 | FAMAS-F3 (famasF3)                       | gunner      |   0.150 |    300.000 |             0.950 |           236.842 |
 | FAMAS-F3 (famasF3)                       | hacker      |   0.083 |    288.000 |             0.617 |           194.595 |
 | FAMAS-F3 (famasF3)                       | heavyGunner |   0.283 |    282.353 |             1.617 |           247.423 |
@@ -391,9 +448,12 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | FAMAS-F3 (famasF3)                       | helixMedic  |   0.083 |    384.000 |             0.617 |           259.459 |
 | FAMAS-F3 (famasF3)                       | hunter      |   0.150 |    320.000 |             0.950 |           252.632 |
 | FAMAS-F3 (famasF3)                       | leaper      |   0.150 |    293.333 |             0.950 |           231.579 |
+| FAMAS-F3 (famasF3)                       | minelayer   |   0.150 |    280.000 |             0.950 |           221.053 |
+| FAMAS-F3 (famasF3)                       | mortarman   |   0.217 |    230.769 |             1.283 |           194.805 |
 | FAMAS-F3 (famasF3)                       | pistolero   |   0.083 |    360.000 |             0.617 |           243.243 |
 | FAMAS-F3 (famasF3)                       | poisoner    |   0.083 |    384.000 |             0.617 |           259.459 |
 | FAMAS-F3 (famasF3)                       | ram         |   0.417 |    240.000 |             2.283 |           218.978 |
+| FAMAS-F3 (famasF3)                       | rocketeer   |   0.283 |    247.059 |             1.617 |           216.495 |
 | FAMAS-F3 (famasF3)                       | rozstrojony |   0.150 |    300.000 |             0.950 |           236.842 |
 | FAMAS-F3 (famasF3)                       | shielder    |   0.350 |    257.143 |             1.950 |           230.769 |
 | FAMAS-F3 (famasF3)                       | shotgunner  |   0.217 |    240.000 |             1.283 |           202.597 |
@@ -408,6 +468,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | M260 (m260)                              | crawler     |   0.100 |    180.000 |             0.767 |           117.391 |
 | M260 (m260)                              | drone       |   0.100 |    180.000 |             0.767 |           117.391 |
 | M260 (m260)                              | executor    |   1.100 |    200.000 |             5.767 |           190.751 |
+| M260 (m260)                              | grenadier   |   0.267 |    206.250 |             1.600 |           171.875 |
 | M260 (m260)                              | gunner      |   0.183 |    245.455 |             1.183 |           190.141 |
 | M260 (m260)                              | hacker      |   0.100 |    240.000 |             0.767 |           156.522 |
 | M260 (m260)                              | heavyGunner |   0.350 |    228.571 |             2.017 |           198.347 |
@@ -415,9 +476,12 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | M260 (m260)                              | helixMedic  |   0.100 |    320.000 |             0.767 |           208.696 |
 | M260 (m260)                              | hunter      |   0.183 |    261.818 |             1.183 |           202.817 |
 | M260 (m260)                              | leaper      |   0.183 |    240.000 |             1.183 |           185.915 |
+| M260 (m260)                              | minelayer   |   0.183 |    229.091 |             1.183 |           177.465 |
+| M260 (m260)                              | mortarman   |   0.267 |    187.500 |             1.600 |           156.250 |
 | M260 (m260)                              | pistolero   |   0.100 |    300.000 |             0.767 |           195.652 |
 | M260 (m260)                              | poisoner    |   0.100 |    320.000 |             0.767 |           208.696 |
 | M260 (m260)                              | ram         |   0.517 |    193.548 |             2.850 |           175.439 |
+| M260 (m260)                              | rocketeer   |   0.350 |    200.000 |             2.017 |           173.554 |
 | M260 (m260)                              | rozstrojony |   0.183 |    245.455 |             1.183 |           190.141 |
 | M260 (m260)                              | shielder    |   0.433 |    207.692 |             2.433 |           184.932 |
 | M260 (m260)                              | shotgunner  |   0.267 |    195.000 |             1.600 |           162.500 |
@@ -432,6 +496,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Pistolet (pistol)                        | crawler     |   0.017 |   1080.000 |             1.017 |            88.525 |
 | Pistolet (pistol)                        | drone       |   0.017 |   1080.000 |             1.017 |            88.525 |
 | Pistolet (pistol)                        | executor    |   1.517 |    145.055 |            13.517 |            81.381 |
+| Pistolet (pistol)                        | grenadier   |   0.267 |    206.250 |             2.267 |           121.324 |
 | Pistolet (pistol)                        | gunner      |   0.267 |    168.750 |             2.267 |            99.265 |
 | Pistolet (pistol)                        | hacker      |   0.017 |   1440.000 |             1.017 |           118.033 |
 | Pistolet (pistol)                        | heavyGunner |   0.517 |    154.839 |             4.767 |            83.916 |
@@ -439,9 +504,12 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Pistolet (pistol)                        | helixMedic  |   0.017 |   1920.000 |             1.017 |           157.377 |
 | Pistolet (pistol)                        | hunter      |   0.267 |    180.000 |             2.267 |           105.882 |
 | Pistolet (pistol)                        | leaper      |   0.267 |    165.000 |             2.267 |            97.059 |
+| Pistolet (pistol)                        | minelayer   |   0.267 |    157.500 |             2.267 |            92.647 |
+| Pistolet (pistol)                        | mortarman   |   0.267 |    187.500 |             2.267 |           110.294 |
 | Pistolet (pistol)                        | pistolero   |   0.017 |   1800.000 |             1.017 |           147.541 |
 | Pistolet (pistol)                        | poisoner    |   0.017 |   1920.000 |             1.017 |           157.377 |
 | Pistolet (pistol)                        | ram         |   0.767 |    130.435 |             7.267 |            68.807 |
+| Pistolet (pistol)                        | rocketeer   |   0.517 |    135.484 |             4.767 |            73.427 |
 | Pistolet (pistol)                        | rozstrojony |   0.267 |    168.750 |             2.267 |            99.265 |
 | Pistolet (pistol)                        | shielder    |   0.517 |    174.194 |             4.767 |            94.406 |
 | Pistolet (pistol)                        | shotgunner  |   0.267 |    195.000 |             2.267 |           114.706 |
@@ -456,6 +524,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | QBZ-195 (qbz195)                         | crawler     |   0.083 |    216.000 |             0.617 |           145.946 |
 | QBZ-195 (qbz195)                         | drone       |   0.083 |    216.000 |             0.617 |           145.946 |
 | QBZ-195 (qbz195)                         | executor    |   1.283 |    171.429 |            12.350 |            89.069 |
+| QBZ-195 (qbz195)                         | grenadier   |   0.283 |    194.118 |             1.617 |           170.103 |
 | QBZ-195 (qbz195)                         | gunner      |   0.283 |    158.824 |             1.617 |           139.175 |
 | QBZ-195 (qbz195)                         | hacker      |   0.150 |    160.000 |             0.950 |           126.316 |
 | QBZ-195 (qbz195)                         | heavyGunner |   0.483 |    165.517 |             4.050 |            98.765 |
@@ -463,9 +532,12 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | QBZ-195 (qbz195)                         | helixMedic  |   0.150 |    213.333 |             0.950 |           168.421 |
 | QBZ-195 (qbz195)                         | hunter      |   0.283 |    169.412 |             1.617 |           148.454 |
 | QBZ-195 (qbz195)                         | leaper      |   0.217 |    203.077 |             1.283 |           171.429 |
+| QBZ-195 (qbz195)                         | minelayer   |   0.217 |    193.846 |             1.283 |           163.636 |
+| QBZ-195 (qbz195)                         | mortarman   |   0.283 |    176.471 |             1.617 |           154.639 |
 | QBZ-195 (qbz195)                         | pistolero   |   0.150 |    200.000 |             0.950 |           157.895 |
 | QBZ-195 (qbz195)                         | poisoner    |   0.150 |    213.333 |             0.950 |           168.421 |
 | QBZ-195 (qbz195)                         | ram         |   0.617 |    162.162 |             4.717 |           106.007 |
+| QBZ-195 (qbz195)                         | rocketeer   |   0.417 |    168.000 |             2.283 |           153.285 |
 | QBZ-195 (qbz195)                         | rozstrojony |   0.283 |    158.824 |             1.617 |           139.175 |
 | QBZ-195 (qbz195)                         | shielder    |   0.550 |    163.636 |             4.383 |           102.662 |
 | QBZ-195 (qbz195)                         | shotgunner  |   0.283 |    183.529 |             1.617 |           160.825 |
@@ -480,6 +552,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Rewolwer (revolver)                      | crawler     |   0.017 |   1080.000 |             2.150 |            41.860 |
 | Rewolwer (revolver)                      | drone       |   0.017 |   1080.000 |             2.150 |            41.860 |
 | Rewolwer (revolver)                      | executor    |   1.083 |    203.077 |             8.450 |           130.178 |
+| Rewolwer (revolver)                      | grenadier   |   0.017 |   3300.000 |             2.150 |           127.907 |
 | Rewolwer (revolver)                      | gunner      |   0.017 |   2700.000 |             2.150 |           104.651 |
 | Rewolwer (revolver)                      | hacker      |   0.017 |   1440.000 |             2.150 |            55.814 |
 | Rewolwer (revolver)                      | heavyGunner |   0.017 |   4800.000 |             2.150 |           186.047 |
@@ -487,9 +560,12 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Rewolwer (revolver)                      | helixMedic  |   0.017 |   1920.000 |             2.150 |            74.419 |
 | Rewolwer (revolver)                      | hunter      |   0.017 |   2880.000 |             2.150 |           111.628 |
 | Rewolwer (revolver)                      | leaper      |   0.017 |   2640.000 |             2.150 |           102.326 |
+| Rewolwer (revolver)                      | minelayer   |   0.017 |   2520.000 |             2.150 |            97.674 |
+| Rewolwer (revolver)                      | mortarman   |   0.017 |   3000.000 |             2.150 |           116.279 |
 | Rewolwer (revolver)                      | pistolero   |   0.017 |   1800.000 |             2.150 |            69.767 |
 | Rewolwer (revolver)                      | poisoner    |   0.017 |   1920.000 |             2.150 |            74.419 |
 | Rewolwer (revolver)                      | ram         |   0.550 |    181.818 |             4.817 |           103.806 |
+| Rewolwer (revolver)                      | rocketeer   |   0.017 |   4200.000 |             2.150 |           162.791 |
 | Rewolwer (revolver)                      | rozstrojony |   0.017 |   2700.000 |             2.150 |           104.651 |
 | Rewolwer (revolver)                      | shielder    |   0.017 |   5400.000 |             2.150 |           209.302 |
 | Rewolwer (revolver)                      | shotgunner  |   0.017 |   3120.000 |             2.150 |           120.930 |
@@ -504,6 +580,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | M417N (rifle)                            | crawler     |   0.117 |    154.286 |             0.917 |            98.182 |
 | M417N (rifle)                            | drone       |   0.117 |    154.286 |             0.917 |            98.182 |
 | M417N (rifle)                            | executor    |   1.517 |    145.055 |            12.117 |            90.784 |
+| M417N (rifle)                            | grenadier   |   0.317 |    173.684 |             1.917 |           143.478 |
 | M417N (rifle)                            | gunner      |   0.317 |    142.105 |             1.917 |           117.391 |
 | M417N (rifle)                            | hacker      |   0.117 |    205.714 |             0.917 |           130.909 |
 | M417N (rifle)                            | heavyGunner |   0.517 |    154.839 |             2.917 |           137.143 |
@@ -511,9 +588,12 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | M417N (rifle)                            | helixMedic  |   0.217 |    147.692 |             1.417 |           112.941 |
 | M417N (rifle)                            | hunter      |   0.317 |    151.579 |             1.917 |           125.217 |
 | M417N (rifle)                            | leaper      |   0.317 |    138.947 |             1.917 |           114.783 |
+| M417N (rifle)                            | minelayer   |   0.217 |    193.846 |             1.417 |           148.235 |
+| M417N (rifle)                            | mortarman   |   0.317 |    157.895 |             1.917 |           130.435 |
 | M417N (rifle)                            | pistolero   |   0.217 |    138.462 |             1.417 |           105.882 |
 | M417N (rifle)                            | poisoner    |   0.217 |    147.692 |             1.417 |           112.941 |
 | M417N (rifle)                            | ram         |   0.717 |    139.535 |             5.317 |            94.044 |
+| M417N (rifle)                            | rocketeer   |   0.417 |    168.000 |             2.417 |           144.828 |
 | M417N (rifle)                            | rozstrojony |   0.317 |    142.105 |             1.917 |           117.391 |
 | M417N (rifle)                            | shielder    |   0.617 |    145.946 |             4.817 |            93.426 |
 | M417N (rifle)                            | shotgunner  |   0.317 |    164.211 |             1.917 |           135.652 |
@@ -528,6 +608,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | SCAR-X (scarX)                           | crawler     |   0.017 |   1080.000 |             0.550 |           163.636 |
 | SCAR-X (scarX)                           | drone       |   0.017 |   1080.000 |             0.550 |           163.636 |
 | SCAR-X (scarX)                           | executor    |   1.083 |    203.077 |             9.983 |           110.184 |
+| SCAR-X (scarX)                           | grenadier   |   0.283 |    194.118 |             1.883 |           146.018 |
 | SCAR-X (scarX)                           | gunner      |   0.150 |    300.000 |             1.217 |           184.932 |
 | SCAR-X (scarX)                           | hacker      |   0.017 |   1440.000 |             0.550 |           218.182 |
 | SCAR-X (scarX)                           | heavyGunner |   0.417 |    192.000 |             2.550 |           156.863 |
@@ -535,9 +616,12 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | SCAR-X (scarX)                           | helixMedic  |   0.150 |    213.333 |             1.217 |           131.507 |
 | SCAR-X (scarX)                           | hunter      |   0.150 |    320.000 |             1.217 |           197.260 |
 | SCAR-X (scarX)                           | leaper      |   0.150 |    293.333 |             1.217 |           180.822 |
+| SCAR-X (scarX)                           | minelayer   |   0.150 |    280.000 |             1.217 |           172.603 |
+| SCAR-X (scarX)                           | mortarman   |   0.150 |    333.333 |             1.217 |           205.479 |
 | SCAR-X (scarX)                           | pistolero   |   0.150 |    200.000 |             1.217 |           123.288 |
 | SCAR-X (scarX)                           | poisoner    |   0.150 |    213.333 |             1.217 |           131.507 |
 | SCAR-X (scarX)                           | ram         |   0.417 |    240.000 |             2.550 |           196.078 |
+| SCAR-X (scarX)                           | rocketeer   |   0.283 |    247.059 |             1.883 |           185.841 |
 | SCAR-X (scarX)                           | rozstrojony |   0.150 |    300.000 |             1.217 |           184.932 |
 | SCAR-X (scarX)                           | shielder    |   0.417 |    216.000 |             2.550 |           176.471 |
 | SCAR-X (scarX)                           | shotgunner  |   0.283 |    183.529 |             1.883 |           138.053 |
@@ -552,6 +636,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Rozpraszacz (scatter)                    | crawler     |   0.017 |   1080.000 |             2.683 |            33.540 |
 | Rozpraszacz (scatter)                    | drone       |   0.017 |   1080.000 |             2.683 |            33.540 |
 | Rozpraszacz (scatter)                    | executor    |   1.350 |    162.963 |            11.017 |            99.849 |
+| Rozpraszacz (scatter)                    | grenadier   |   0.017 |   3300.000 |             2.683 |           102.484 |
 | Rozpraszacz (scatter)                    | gunner      |   0.017 |   2700.000 |             2.683 |            83.851 |
 | Rozpraszacz (scatter)                    | hacker      |   0.017 |   1440.000 |             2.683 |            44.720 |
 | Rozpraszacz (scatter)                    | heavyGunner |   0.017 |   4800.000 |             2.683 |           149.068 |
@@ -559,9 +644,12 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Rozpraszacz (scatter)                    | helixMedic  |   0.017 |   1920.000 |             2.683 |            59.627 |
 | Rozpraszacz (scatter)                    | hunter      |   0.017 |   2880.000 |             2.683 |            89.441 |
 | Rozpraszacz (scatter)                    | leaper      |   0.017 |   2640.000 |             2.683 |            81.988 |
+| Rozpraszacz (scatter)                    | minelayer   |   0.017 |   2520.000 |             2.683 |            78.261 |
+| Rozpraszacz (scatter)                    | mortarman   |   0.017 |   3000.000 |             2.683 |            93.168 |
 | Rozpraszacz (scatter)                    | pistolero   |   0.017 |   1800.000 |             2.683 |            55.901 |
 | Rozpraszacz (scatter)                    | poisoner    |   0.017 |   1920.000 |             2.683 |            59.627 |
 | Rozpraszacz (scatter)                    | ram         |   0.683 |    146.341 |             6.850 |            72.993 |
+| Rozpraszacz (scatter)                    | rocketeer   |   0.017 |   4200.000 |             2.683 |           130.435 |
 | Rozpraszacz (scatter)                    | rozstrojony |   0.017 |   2700.000 |             2.683 |            83.851 |
 | Rozpraszacz (scatter)                    | shielder    |   0.683 |    131.707 |             6.850 |            65.693 |
 | Rozpraszacz (scatter)                    | shotgunner  |   0.017 |   3120.000 |             2.683 |            96.894 |
@@ -576,6 +664,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Pistolet maszynowy (smg)                 | crawler     |   0.150 |    120.000 |             0.950 |            94.737 |
 | Pistolet maszynowy (smg)                 | drone       |   0.150 |    120.000 |             0.950 |            94.737 |
 | Pistolet maszynowy (smg)                 | executor    |   3.250 |     67.692 |            25.050 |            43.912 |
+| Pistolet maszynowy (smg)                 | grenadier   |   0.417 |    132.000 |             5.150 |            53.398 |
 | Pistolet maszynowy (smg)                 | gunner      |   0.350 |    128.571 |             3.383 |            66.502 |
 | Pistolet maszynowy (smg)                 | hacker      |   0.150 |    160.000 |             0.950 |           126.316 |
 | Pistolet maszynowy (smg)                 | heavyGunner |   0.617 |    129.730 |             7.583 |            52.747 |
@@ -583,9 +672,12 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Pistolet maszynowy (smg)                 | helixMedic  |   0.217 |    147.692 |             2.717 |            58.896 |
 | Pistolet maszynowy (smg)                 | hunter      |   0.350 |    137.143 |             3.383 |            70.936 |
 | Pistolet maszynowy (smg)                 | leaper      |   0.350 |    125.714 |             3.383 |            65.025 |
+| Pistolet maszynowy (smg)                 | minelayer   |   0.350 |    120.000 |             3.383 |            62.069 |
+| Pistolet maszynowy (smg)                 | mortarman   |   0.417 |    120.000 |             5.150 |            48.544 |
 | Pistolet maszynowy (smg)                 | pistolero   |   0.217 |    138.462 |             2.717 |            55.215 |
 | Pistolet maszynowy (smg)                 | poisoner    |   0.217 |    147.692 |             2.717 |            58.896 |
 | Pistolet maszynowy (smg)                 | ram         |   0.817 |    122.449 |            11.450 |            43.668 |
+| Pistolet maszynowy (smg)                 | rocketeer   |   0.550 |    127.273 |             7.250 |            48.276 |
 | Pistolet maszynowy (smg)                 | rozstrojony |   0.350 |    128.571 |             3.383 |            66.502 |
 | Pistolet maszynowy (smg)                 | shielder    |   0.750 |    120.000 |             9.683 |            46.472 |
 | Pistolet maszynowy (smg)                 | shotgunner  |   0.417 |    124.800 |             5.150 |            50.485 |
@@ -600,6 +692,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Snajperka (sniper)                       | crawler     |   0.017 |   1080.000 |             5.017 |            17.940 |
 | Snajperka (sniper)                       | drone       |   0.017 |   1080.000 |             5.017 |            17.940 |
 | Snajperka (sniper)                       | executor    |   1.267 |    173.684 |            11.267 |            97.633 |
+| Snajperka (sniper)                       | grenadier   |   0.017 |   3300.000 |             5.017 |            54.817 |
 | Snajperka (sniper)                       | gunner      |   0.017 |   2700.000 |             5.017 |            44.850 |
 | Snajperka (sniper)                       | hacker      |   0.017 |   1440.000 |             5.017 |            23.920 |
 | Snajperka (sniper)                       | heavyGunner |   0.017 |   4800.000 |             5.017 |            79.734 |
@@ -607,9 +700,12 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Snajperka (sniper)                       | helixMedic  |   0.017 |   1920.000 |             5.017 |            31.894 |
 | Snajperka (sniper)                       | hunter      |   0.017 |   2880.000 |             5.017 |            47.841 |
 | Snajperka (sniper)                       | leaper      |   0.017 |   2640.000 |             5.017 |            43.854 |
+| Snajperka (sniper)                       | minelayer   |   0.017 |   2520.000 |             5.017 |            41.860 |
+| Snajperka (sniper)                       | mortarman   |   0.017 |   3000.000 |             5.017 |            49.834 |
 | Snajperka (sniper)                       | pistolero   |   0.017 |   1800.000 |             5.017 |            29.900 |
 | Snajperka (sniper)                       | poisoner    |   0.017 |   1920.000 |             5.017 |            31.894 |
 | Snajperka (sniper)                       | ram         |   0.017 |   6000.000 |             5.017 |            99.668 |
+| Snajperka (sniper)                       | rocketeer   |   0.017 |   4200.000 |             5.017 |            69.767 |
 | Snajperka (sniper)                       | rozstrojony |   0.017 |   2700.000 |             5.017 |            44.850 |
 | Snajperka (sniper)                       | shielder    |   0.017 |   5400.000 |             5.017 |            89.701 |
 | Snajperka (sniper)                       | shotgunner  |   0.017 |   3120.000 |             5.017 |            51.827 |
@@ -624,6 +720,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | SVD-30 (svd30)                           | crawler     |   0.017 |   1080.000 |             0.950 |            94.737 |
 | SVD-30 (svd30)                           | drone       |   0.017 |   1080.000 |             0.950 |            94.737 |
 | SVD-30 (svd30)                           | executor    |   0.717 |    306.977 |             6.983 |           157.518 |
+| SVD-30 (svd30)                           | grenadier   |   0.017 |   3300.000 |             0.950 |           289.474 |
 | SVD-30 (svd30)                           | gunner      |   0.017 |   2700.000 |             0.950 |           236.842 |
 | SVD-30 (svd30)                           | hacker      |   0.017 |   1440.000 |             0.950 |           126.316 |
 | SVD-30 (svd30)                           | heavyGunner |   0.250 |    320.000 |             2.117 |           188.976 |
@@ -631,9 +728,12 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | SVD-30 (svd30)                           | helixMedic  |   0.017 |   1920.000 |             0.950 |           168.421 |
 | SVD-30 (svd30)                           | hunter      |   0.017 |   2880.000 |             0.950 |           252.632 |
 | SVD-30 (svd30)                           | leaper      |   0.017 |   2640.000 |             0.950 |           231.579 |
+| SVD-30 (svd30)                           | minelayer   |   0.017 |   2520.000 |             0.950 |           221.053 |
+| SVD-30 (svd30)                           | mortarman   |   0.017 |   3000.000 |             0.950 |           263.158 |
 | SVD-30 (svd30)                           | pistolero   |   0.017 |   1800.000 |             0.950 |           157.895 |
 | SVD-30 (svd30)                           | poisoner    |   0.017 |   1920.000 |             0.950 |           168.421 |
 | SVD-30 (svd30)                           | ram         |   0.250 |    400.000 |             2.117 |           236.220 |
+| SVD-30 (svd30)                           | rocketeer   |   0.250 |    280.000 |             2.117 |           165.354 |
 | SVD-30 (svd30)                           | rozstrojony |   0.017 |   2700.000 |             0.950 |           236.842 |
 | SVD-30 (svd30)                           | shielder    |   0.250 |    360.000 |             2.117 |           212.598 |
 | SVD-30 (svd30)                           | shotgunner  |   0.017 |   3120.000 |             0.950 |           273.684 |
@@ -648,6 +748,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Błyskawica (chain)                       | crawler     |   0.017 |   1080.000 |             1.683 |            53.465 |
 | Błyskawica (chain)                       | drone       |   0.017 |   1080.000 |             1.683 |            53.465 |
 | Błyskawica (chain)                       | executor    |   0.850 |    258.824 |            15.783 |            69.694 |
+| Błyskawica (chain)                       | grenadier   |   0.017 |   3300.000 |             1.683 |           163.366 |
 | Błyskawica (chain)                       | gunner      |   0.017 |   2700.000 |             1.683 |           133.663 |
 | Błyskawica (chain)                       | hacker      |   0.017 |   1440.000 |             1.683 |            71.287 |
 | Błyskawica (chain)                       | heavyGunner |   0.433 |    184.615 |             3.767 |           106.195 |
@@ -655,9 +756,12 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Błyskawica (chain)                       | helixMedic  |   0.017 |   1920.000 |             1.683 |            95.050 |
 | Błyskawica (chain)                       | hunter      |   0.017 |   2880.000 |             1.683 |           142.574 |
 | Błyskawica (chain)                       | leaper      |   0.017 |   2640.000 |             1.683 |           130.693 |
+| Błyskawica (chain)                       | minelayer   |   0.017 |   2520.000 |             1.683 |           124.752 |
+| Błyskawica (chain)                       | mortarman   |   0.017 |   3000.000 |             1.683 |           148.515 |
 | Błyskawica (chain)                       | pistolero   |   0.017 |   1800.000 |             1.683 |            89.109 |
 | Błyskawica (chain)                       | poisoner    |   0.017 |   1920.000 |             1.683 |            95.050 |
 | Błyskawica (chain)                       | ram         |   0.433 |    230.769 |             3.767 |           132.743 |
+| Błyskawica (chain)                       | rocketeer   |   0.433 |    161.538 |             3.767 |            92.920 |
 | Błyskawica (chain)                       | rozstrojony |   0.017 |   2700.000 |             1.683 |           133.663 |
 | Błyskawica (chain)                       | shielder    |   0.433 |    207.692 |             3.767 |           119.469 |
 | Błyskawica (chain)                       | shotgunner  |   0.017 |   3120.000 |             1.683 |           154.455 |
@@ -672,6 +776,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Pchnięcie Rezonansu (push)               | crawler     |   0.017 |   1080.000 |             2.417 |            37.241 |
 | Pchnięcie Rezonansu (push)               | drone       |   0.017 |   1080.000 |             2.417 |            37.241 |
 | Pchnięcie Rezonansu (push)               | executor    |   3.617 |     60.829 |            65.433 |            16.811 |
+| Pchnięcie Rezonansu (push)               | grenadier   |   0.617 |     89.189 |             5.417 |            50.769 |
 | Pchnięcie Rezonansu (push)               | gunner      |   0.617 |     72.973 |             5.417 |            41.538 |
 | Pchnięcie Rezonansu (push)               | hacker      |   0.017 |   1440.000 |             2.417 |            49.655 |
 | Pchnięcie Rezonansu (push)               | heavyGunner |   1.217 |     65.753 |            17.433 |            22.945 |
@@ -679,9 +784,12 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Pchnięcie Rezonansu (push)               | helixMedic  |   0.017 |   1920.000 |             2.417 |            66.207 |
 | Pchnięcie Rezonansu (push)               | hunter      |   0.617 |     77.838 |             5.417 |            44.308 |
 | Pchnięcie Rezonansu (push)               | leaper      |   0.617 |     71.351 |             5.417 |            40.615 |
+| Pchnięcie Rezonansu (push)               | minelayer   |   0.617 |     68.108 |             5.417 |            38.769 |
+| Pchnięcie Rezonansu (push)               | mortarman   |   0.617 |     81.081 |             5.417 |            46.154 |
 | Pchnięcie Rezonansu (push)               | pistolero   |   0.017 |   1800.000 |             2.417 |            62.069 |
 | Pchnięcie Rezonansu (push)               | poisoner    |   0.017 |   1920.000 |             2.417 |            66.207 |
 | Pchnięcie Rezonansu (push)               | ram         |   1.217 |     82.192 |            17.433 |            28.681 |
+| Pchnięcie Rezonansu (push)               | rocketeer   |   0.617 |    113.514 |             5.417 |            64.615 |
 | Pchnięcie Rezonansu (push)               | rozstrojony |   0.617 |     72.973 |             5.417 |            41.538 |
 | Pchnięcie Rezonansu (push)               | shielder    |   1.217 |     73.973 |            17.433 |            25.813 |
 | Pchnięcie Rezonansu (push)               | shotgunner  |   0.617 |     84.324 |             5.417 |            48.000 |
@@ -696,6 +804,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Fala uderzeniowa (shockwave)             | crawler     |   1.533 |     11.739 |            29.550 |             3.046 |
 | Fala uderzeniowa (shockwave)             | drone       |   1.533 |     11.739 |            29.550 |             3.046 |
 | Fala uderzeniowa (shockwave)             | executor    |  72.750 |      3.024 |                 ∞ |             2.917 |
+| Fala uderzeniowa (shockwave)             | grenadier   |  15.150 |      3.630 |           101.550 |             2.708 |
 | Fala uderzeniowa (shockwave)             | gunner      |  11.550 |      3.896 |            83.550 |             2.693 |
 | Fala uderzeniowa (shockwave)             | hacker      |   4.350 |      5.517 |            47.550 |             2.524 |
 | Fala uderzeniowa (shockwave)             | heavyGunner |  22.350 |      3.579 |                 ∞ |             2.917 |
@@ -703,9 +812,12 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Fala uderzeniowa (shockwave)             | helixMedic  |   7.950 |      4.025 |            65.550 |             2.441 |
 | Fala uderzeniowa (shockwave)             | hunter      |  11.550 |      4.156 |            83.550 |             2.873 |
 | Fala uderzeniowa (shockwave)             | leaper      |  11.550 |      3.810 |            83.550 |             2.633 |
+| Fala uderzeniowa (shockwave)             | minelayer   |  11.550 |      3.636 |            83.550 |             2.513 |
+| Fala uderzeniowa (shockwave)             | mortarman   |  11.550 |      4.329 |            83.550 |             2.992 |
 | Fala uderzeniowa (shockwave)             | pistolero   |   4.350 |      6.897 |            47.550 |             3.155 |
 | Fala uderzeniowa (shockwave)             | poisoner    |   7.950 |      4.025 |            65.550 |             2.441 |
 | Fala uderzeniowa (shockwave)             | ram         |  29.550 |      3.384 |                 ∞ |             2.917 |
+| Fala uderzeniowa (shockwave)             | rocketeer   |  18.750 |      3.733 |           119.550 |             2.928 |
 | Fala uderzeniowa (shockwave)             | rozstrojony |  11.550 |      3.896 |            83.550 |             2.693 |
 | Fala uderzeniowa (shockwave)             | shielder    |  25.950 |      3.468 |                 ∞ |             2.917 |
 | Fala uderzeniowa (shockwave)             | shotgunner  |  15.150 |      3.432 |           101.550 |             2.560 |
@@ -720,6 +832,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Ostrze: combo lekkie (plasmaBlade:combo) | crawler     |   0.083 |    216.000 |             0.917 |            98.182 |
 | Ostrze: combo lekkie (plasmaBlade:combo) | drone       |   0.083 |    216.000 |             0.917 |            98.182 |
 | Ostrze: combo lekkie (plasmaBlade:combo) | executor    |   1.583 |    138.947 |             8.250 |           133.333 |
+| Ostrze: combo lekkie (plasmaBlade:combo) | grenadier   |   0.417 |    132.000 |             3.083 |            89.189 |
 | Ostrze: combo lekkie (plasmaBlade:combo) | gunner      |   0.250 |    180.000 |             2.083 |           108.000 |
 | Ostrze: combo lekkie (plasmaBlade:combo) | hacker      |   0.083 |    288.000 |             0.917 |           130.909 |
 | Ostrze: combo lekkie (plasmaBlade:combo) | heavyGunner |   0.417 |    192.000 |             3.083 |           129.730 |
@@ -727,9 +840,12 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Ostrze: combo lekkie (plasmaBlade:combo) | helixMedic  |   0.250 |    128.000 |             1.583 |           101.053 |
 | Ostrze: combo lekkie (plasmaBlade:combo) | hunter      |   0.250 |    192.000 |             2.083 |           115.200 |
 | Ostrze: combo lekkie (plasmaBlade:combo) | leaper      |   0.250 |    176.000 |             2.083 |           105.600 |
+| Ostrze: combo lekkie (plasmaBlade:combo) | minelayer   |   0.250 |    168.000 |             2.083 |           100.800 |
+| Ostrze: combo lekkie (plasmaBlade:combo) | mortarman   |   0.250 |    200.000 |             2.083 |           120.000 |
 | Ostrze: combo lekkie (plasmaBlade:combo) | pistolero   |   0.250 |    120.000 |             1.583 |            94.737 |
 | Ostrze: combo lekkie (plasmaBlade:combo) | poisoner    |   0.250 |    128.000 |             1.583 |           101.053 |
 | Ostrze: combo lekkie (plasmaBlade:combo) | ram         |   0.750 |    133.333 |             4.250 |           117.647 |
+| Ostrze: combo lekkie (plasmaBlade:combo) | rocketeer   |   0.417 |    168.000 |             3.083 |           113.514 |
 | Ostrze: combo lekkie (plasmaBlade:combo) | rozstrojony |   0.250 |    180.000 |             2.083 |           108.000 |
 | Ostrze: combo lekkie (plasmaBlade:combo) | shielder    |   0.417 |    216.000 |             3.083 |           145.946 |
 | Ostrze: combo lekkie (plasmaBlade:combo) | shotgunner  |   0.417 |    124.800 |             3.083 |            84.324 |
@@ -744,6 +860,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Ostrze: ciężki atak (plasmaBlade:heavy)  | crawler     |   0.083 |    216.000 |             2.417 |            37.241 |
 | Ostrze: ciężki atak (plasmaBlade:heavy)  | drone       |   0.083 |    216.000 |             2.417 |            37.241 |
 | Ostrze: ciężki atak (plasmaBlade:heavy)  | executor    |   2.417 |     91.034 |            14.083 |            78.107 |
+| Ostrze: ciężki atak (plasmaBlade:heavy)  | grenadier   |   0.667 |     82.500 |             5.333 |            51.563 |
 | Ostrze: ciężki atak (plasmaBlade:heavy)  | gunner      |   0.667 |     67.500 |             5.333 |            42.188 |
 | Ostrze: ciężki atak (plasmaBlade:heavy)  | hacker      |   0.083 |    288.000 |             2.417 |            49.655 |
 | Ostrze: ciężki atak (plasmaBlade:heavy)  | heavyGunner |   0.667 |    120.000 |             5.333 |            75.000 |
@@ -751,9 +868,12 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Ostrze: ciężki atak (plasmaBlade:heavy)  | helixMedic  |   0.667 |     48.000 |             5.333 |            30.000 |
 | Ostrze: ciężki atak (plasmaBlade:heavy)  | hunter      |   0.667 |     72.000 |             5.333 |            45.000 |
 | Ostrze: ciężki atak (plasmaBlade:heavy)  | leaper      |   0.667 |     66.000 |             5.333 |            41.250 |
+| Ostrze: ciężki atak (plasmaBlade:heavy)  | minelayer   |   0.667 |     63.000 |             5.333 |            39.375 |
+| Ostrze: ciężki atak (plasmaBlade:heavy)  | mortarman   |   0.667 |     75.000 |             5.333 |            46.875 |
 | Ostrze: ciężki atak (plasmaBlade:heavy)  | pistolero   |   0.667 |     45.000 |             5.333 |            28.125 |
 | Ostrze: ciężki atak (plasmaBlade:heavy)  | poisoner    |   0.667 |     48.000 |             5.333 |            30.000 |
 | Ostrze: ciężki atak (plasmaBlade:heavy)  | ram         |   0.667 |    150.000 |             5.333 |            93.750 |
+| Ostrze: ciężki atak (plasmaBlade:heavy)  | rocketeer   |   0.667 |    105.000 |             5.333 |            65.625 |
 | Ostrze: ciężki atak (plasmaBlade:heavy)  | rozstrojony |   0.667 |     67.500 |             5.333 |            42.188 |
 | Ostrze: ciężki atak (plasmaBlade:heavy)  | shielder    |   0.667 |    135.000 |             5.333 |            84.375 |
 | Ostrze: ciężki atak (plasmaBlade:heavy)  | shotgunner  |   0.667 |     78.000 |             5.333 |            48.750 |
@@ -773,6 +893,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | crawler     |             0.917 |          2.417 |               0.917 |       0.917 |            1.000 |         2.636 |              1.000 | NIE          |
 | drone       |             0.917 |          2.417 |               0.917 |       0.917 |            1.000 |         2.636 |              1.000 | NIE          |
 | executor    |             8.250 |         29.433 |              11.017 |      11.017 |            0.749 |         2.672 |              1.000 | NIE          |
+| grenadier   |             3.083 |          2.433 |               1.917 |       2.433 |            1.267 |         1.000 |              0.788 | TAK          |
 | gunner      |             2.083 |          2.433 |               1.917 |       2.083 |            1.000 |         1.168 |              0.920 | TAK          |
 | hacker      |             0.917 |          2.417 |               0.917 |       0.917 |            1.000 |         2.636 |              1.000 | NIE          |
 | heavyGunner |             3.083 |          5.417 |               2.683 |       3.083 |            1.000 |         1.757 |              0.870 | TAK          |
@@ -780,9 +901,12 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | helixMedic  |             1.583 |          2.417 |               1.417 |       1.583 |            1.000 |         1.526 |              0.895 | TAK          |
 | hunter      |             2.083 |          2.433 |               1.917 |       2.083 |            1.000 |         1.168 |              0.920 | TAK          |
 | leaper      |             2.083 |          2.433 |               1.917 |       2.083 |            1.000 |         1.168 |              0.920 | TAK          |
+| minelayer   |             2.083 |          2.433 |               1.417 |       2.083 |            1.000 |         1.168 |              0.680 | TAK          |
+| mortarman   |             2.083 |          2.433 |               1.917 |       2.083 |            1.000 |         1.168 |              0.920 | TAK          |
 | pistolero   |             1.583 |          2.417 |               1.417 |       1.583 |            1.000 |         1.526 |              0.895 | TAK          |
 | poisoner    |             1.583 |          2.417 |               1.417 |       1.583 |            1.000 |         1.526 |              0.895 | TAK          |
 | ram         |             4.250 |          5.417 |               5.017 |       5.017 |            0.847 |         1.080 |              1.000 | TAK          |
+| rocketeer   |             3.083 |          5.417 |               2.417 |       3.083 |            1.000 |         1.757 |              0.784 | TAK          |
 | rozstrojony |             2.083 |          2.433 |               1.917 |       2.083 |            1.000 |         1.168 |              0.920 | TAK          |
 | shielder    |             3.083 |          5.417 |               4.817 |       4.817 |            0.640 |         1.125 |              1.000 | TAK          |
 | shotgunner  |             3.083 |          2.433 |               1.917 |       2.433 |            1.267 |         1.000 |              0.788 | TAK          |
@@ -800,6 +924,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | crawler     | plasmaBlade:combo | chain → push               | rifle        |
 | drone       | plasmaBlade:combo | chain → push               | rifle        |
 | executor    | plasmaBlade:combo | chain → push               | scatter      |
+| grenadier   | plasmaBlade:combo | chain → push               | rifle        |
 | gunner      | plasmaBlade:combo | chain → push               | rifle        |
 | hacker      | plasmaBlade:combo | chain → push               | rifle        |
 | heavyGunner | plasmaBlade:combo | chain → push               | scatter      |
@@ -807,9 +932,12 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | helixMedic  | plasmaBlade:combo | chain → push               | rifle        |
 | hunter      | plasmaBlade:combo | chain → push               | rifle        |
 | leaper      | plasmaBlade:combo | chain → push               | rifle        |
+| minelayer   | plasmaBlade:combo | chain → push               | rifle        |
+| mortarman   | plasmaBlade:combo | chain → push               | rifle        |
 | pistolero   | plasmaBlade:combo | chain → push               | rifle        |
 | poisoner    | plasmaBlade:combo | chain → push               | rifle        |
 | ram         | plasmaBlade:combo | chain → push               | sniper       |
+| rocketeer   | plasmaBlade:combo | chain → push               | rifle        |
 | rozstrojony | plasmaBlade:combo | chain → push               | rifle        |
 | shielder    | plasmaBlade:combo | chain → push               | rifle        |
 | shotgunner  | plasmaBlade:combo | chain → push               | rifle        |
@@ -829,6 +957,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | crawler     |          0.083 |       0.017 |            0.017 |       0.017 |            5.000 |         1.000 |              1.000 | NIE          |
 | drone       |          0.083 |       0.017 |            0.017 |       0.017 |            5.000 |         1.000 |              1.000 | NIE          |
 | executor    |          1.583 |       1.817 |            1.267 |       1.583 |            1.000 |         1.147 |              0.800 | TAK          |
+| grenadier   |          0.417 |       0.033 |            0.017 |       0.033 |           12.500 |         1.000 |              0.500 | NIE          |
 | gunner      |          0.250 |       0.033 |            0.017 |       0.033 |            7.500 |         1.000 |              0.500 | NIE          |
 | hacker      |          0.083 |       0.017 |            0.017 |       0.017 |            5.000 |         1.000 |              1.000 | NIE          |
 | heavyGunner |          0.417 |       0.617 |            0.017 |       0.417 |            1.000 |         1.480 |              0.040 | NIE          |
@@ -836,9 +965,12 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | helixMedic  |          0.250 |       0.017 |            0.017 |       0.017 |           15.000 |         1.000 |              1.000 | NIE          |
 | hunter      |          0.250 |       0.033 |            0.017 |       0.033 |            7.500 |         1.000 |              0.500 | NIE          |
 | leaper      |          0.250 |       0.033 |            0.017 |       0.033 |            7.500 |         1.000 |              0.500 | NIE          |
+| minelayer   |          0.250 |       0.033 |            0.017 |       0.033 |            7.500 |         1.000 |              0.500 | NIE          |
+| mortarman   |          0.250 |       0.033 |            0.017 |       0.033 |            7.500 |         1.000 |              0.500 | NIE          |
 | pistolero   |          0.250 |       0.017 |            0.017 |       0.017 |           15.000 |         1.000 |              1.000 | NIE          |
 | poisoner    |          0.250 |       0.017 |            0.017 |       0.017 |           15.000 |         1.000 |              1.000 | NIE          |
 | ram         |          0.667 |       0.617 |            0.017 |       0.617 |            1.081 |         1.000 |              0.027 | NIE          |
+| rocketeer   |          0.417 |       0.617 |            0.017 |       0.417 |            1.000 |         1.480 |              0.040 | NIE          |
 | rozstrojony |          0.250 |       0.033 |            0.017 |       0.033 |            7.500 |         1.000 |              0.500 | NIE          |
 | shielder    |          0.417 |       0.617 |            0.017 |       0.417 |            1.000 |         1.480 |              0.040 | NIE          |
 | shotgunner  |          0.417 |       0.033 |            0.017 |       0.033 |           12.500 |         1.000 |              0.500 | NIE          |
@@ -856,6 +988,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | crawler     | plasmaBlade:combo | chain → push               | scatter      |
 | drone       | plasmaBlade:combo | chain → push               | scatter      |
 | executor    | plasmaBlade:combo | chain → push               | sniper       |
+| grenadier   | plasmaBlade:combo | chain → push               | scatter      |
 | gunner      | plasmaBlade:combo | chain → push               | scatter      |
 | hacker      | plasmaBlade:combo | chain → push               | scatter      |
 | heavyGunner | plasmaBlade:combo | chain → push               | scatter      |
@@ -863,9 +996,12 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | helixMedic  | plasmaBlade:combo | chain → push               | scatter      |
 | hunter      | plasmaBlade:combo | chain → push               | scatter      |
 | leaper      | plasmaBlade:combo | chain → push               | scatter      |
+| minelayer   | plasmaBlade:combo | chain → push               | scatter      |
+| mortarman   | plasmaBlade:combo | chain → push               | scatter      |
 | pistolero   | plasmaBlade:combo | chain → push               | scatter      |
 | poisoner    | plasmaBlade:combo | chain → push               | scatter      |
 | ram         | plasmaBlade:heavy | chain → push               | sniper       |
+| rocketeer   | plasmaBlade:combo | chain → push               | scatter      |
 | rozstrojony | plasmaBlade:combo | chain → push               | scatter      |
 | shielder    | plasmaBlade:combo | chain → push               | sniper       |
 | shotgunner  | plasmaBlade:combo | chain → push               | scatter      |
@@ -885,6 +1021,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Błyskawica (chain)           | crawler     |       ∞ |      0.000 |                 ∞ |             0.000 |
 | Błyskawica (chain)           | drone       |       ∞ |      0.000 |                 ∞ |             0.000 |
 | Błyskawica (chain)           | executor    |       ∞ |      0.000 |                 ∞ |             0.000 |
+| Błyskawica (chain)           | grenadier   |       ∞ |      0.000 |                 ∞ |             0.000 |
 | Błyskawica (chain)           | gunner      |       ∞ |      0.000 |                 ∞ |             0.000 |
 | Błyskawica (chain)           | hacker      |       ∞ |      0.000 |                 ∞ |             0.000 |
 | Błyskawica (chain)           | heavyGunner |       ∞ |      0.000 |                 ∞ |             0.000 |
@@ -892,9 +1029,12 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Błyskawica (chain)           | helixMedic  |       ∞ |      0.000 |                 ∞ |             0.000 |
 | Błyskawica (chain)           | hunter      |       ∞ |      0.000 |                 ∞ |             0.000 |
 | Błyskawica (chain)           | leaper      |       ∞ |      0.000 |                 ∞ |             0.000 |
+| Błyskawica (chain)           | minelayer   |       ∞ |      0.000 |                 ∞ |             0.000 |
+| Błyskawica (chain)           | mortarman   |       ∞ |      0.000 |                 ∞ |             0.000 |
 | Błyskawica (chain)           | pistolero   |       ∞ |      0.000 |                 ∞ |             0.000 |
 | Błyskawica (chain)           | poisoner    |       ∞ |      0.000 |                 ∞ |             0.000 |
 | Błyskawica (chain)           | ram         |       ∞ |      0.000 |                 ∞ |             0.000 |
+| Błyskawica (chain)           | rocketeer   |       ∞ |      0.000 |                 ∞ |             0.000 |
 | Błyskawica (chain)           | rozstrojony |       ∞ |      0.000 |                 ∞ |             0.000 |
 | Błyskawica (chain)           | shielder    |       ∞ |      0.000 |                 ∞ |             0.000 |
 | Błyskawica (chain)           | shotgunner  |       ∞ |      0.000 |                 ∞ |             0.000 |
@@ -909,6 +1049,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Pchnięcie Rezonansu (push)   | crawler     |   0.017 |   1080.000 |             2.417 |            37.241 |
 | Pchnięcie Rezonansu (push)   | drone       |   0.017 |   1080.000 |             2.417 |            37.241 |
 | Pchnięcie Rezonansu (push)   | executor    |   1.817 |    121.101 |            29.433 |            37.373 |
+| Pchnięcie Rezonansu (push)   | grenadier   |   0.033 |   1650.000 |             2.433 |           113.014 |
 | Pchnięcie Rezonansu (push)   | gunner      |   0.033 |   1350.000 |             2.433 |            92.466 |
 | Pchnięcie Rezonansu (push)   | hacker      |   0.017 |   1440.000 |             2.417 |            49.655 |
 | Pchnięcie Rezonansu (push)   | heavyGunner |   0.617 |    129.730 |             5.417 |            73.846 |
@@ -916,9 +1057,12 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Pchnięcie Rezonansu (push)   | helixMedic  |   0.017 |   1920.000 |             2.417 |            66.207 |
 | Pchnięcie Rezonansu (push)   | hunter      |   0.033 |   1440.000 |             2.433 |            98.630 |
 | Pchnięcie Rezonansu (push)   | leaper      |   0.033 |   1320.000 |             2.433 |            90.411 |
+| Pchnięcie Rezonansu (push)   | minelayer   |   0.033 |   1260.000 |             2.433 |            86.301 |
+| Pchnięcie Rezonansu (push)   | mortarman   |   0.033 |   1500.000 |             2.433 |           102.740 |
 | Pchnięcie Rezonansu (push)   | pistolero   |   0.017 |   1800.000 |             2.417 |            62.069 |
 | Pchnięcie Rezonansu (push)   | poisoner    |   0.017 |   1920.000 |             2.417 |            66.207 |
 | Pchnięcie Rezonansu (push)   | ram         |   0.617 |    162.162 |             5.417 |            92.308 |
+| Pchnięcie Rezonansu (push)   | rocketeer   |   0.617 |    113.514 |             5.417 |            64.615 |
 | Pchnięcie Rezonansu (push)   | rozstrojony |   0.033 |   1350.000 |             2.433 |            92.466 |
 | Pchnięcie Rezonansu (push)   | shielder    |   0.617 |    145.946 |             5.417 |            83.077 |
 | Pchnięcie Rezonansu (push)   | shotgunner  |   0.033 |   1560.000 |             2.433 |           106.849 |
@@ -933,6 +1077,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Fala uderzeniowa (shockwave) | crawler     |   0.033 |    540.000 |            11.567 |             7.781 |
 | Fala uderzeniowa (shockwave) | drone       |   0.033 |    540.000 |            11.567 |             7.781 |
 | Fala uderzeniowa (shockwave) | executor    |  22.350 |      9.843 |                 ∞ |             8.083 |
+| Fala uderzeniowa (shockwave) | grenadier   |   1.550 |     35.484 |            29.567 |             9.301 |
 | Fala uderzeniowa (shockwave) | gunner      |   1.550 |     29.032 |            29.567 |             7.610 |
 | Fala uderzeniowa (shockwave) | hacker      |   0.033 |    720.000 |            11.567 |            10.375 |
 | Fala uderzeniowa (shockwave) | heavyGunner |   4.367 |     18.321 |            47.567 |             8.409 |
@@ -940,9 +1085,12 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Fala uderzeniowa (shockwave) | helixMedic  |   1.533 |     20.870 |            29.550 |             5.415 |
 | Fala uderzeniowa (shockwave) | hunter      |   1.550 |     30.968 |            29.567 |             8.117 |
 | Fala uderzeniowa (shockwave) | leaper      |   1.550 |     28.387 |            29.567 |             7.441 |
+| Fala uderzeniowa (shockwave) | minelayer   |   1.550 |     27.097 |            29.567 |             7.103 |
+| Fala uderzeniowa (shockwave) | mortarman   |   1.550 |     32.258 |            29.567 |             8.455 |
 | Fala uderzeniowa (shockwave) | pistolero   |   0.033 |    900.000 |            11.567 |            12.968 |
 | Fala uderzeniowa (shockwave) | poisoner    |   1.533 |     20.870 |            29.550 |             5.415 |
 | Fala uderzeniowa (shockwave) | ram         |   7.950 |     12.579 |            65.550 |             7.628 |
+| Fala uderzeniowa (shockwave) | rocketeer   |   4.350 |     16.092 |            47.550 |             7.361 |
 | Fala uderzeniowa (shockwave) | rozstrojony |   1.550 |     29.032 |            29.567 |             7.610 |
 | Fala uderzeniowa (shockwave) | shielder    |   4.367 |     20.611 |            47.567 |             9.460 |
 | Fala uderzeniowa (shockwave) | shotgunner  |   1.550 |     33.548 |            29.567 |             8.794 |
@@ -1313,7 +1461,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 
 ## Wnioski
 
-- Bramka (paczka ×5, otwarta przestrzeń): 1/24 wrogów poza przedziałem (bombDrone). Pojedyncze TTK (informacyjnie): 24/24. Przy ścianie (informacyjnie, paczka): 7/24.
+- Bramka (paczka ×5, otwarta przestrzeń): 1/28 wrogów poza przedziałem (bombDrone). Pojedyncze TTK (informacyjnie): 28/28. Przy ścianie (informacyjnie, paczka): 7/28.
 - Pojedyncze TTK jest bardzo wrażliwe na obrażenia jednego trafienia (zabójstwo w 1/60 s wobec 0,4 s ostrza); dlatego bramkę liczy paczka.
 - Wynik jest liczbową podstawą decyzji o danych. Nie zastępuje playtestu 12 fal ani oceny feel.
 
@@ -1347,7 +1495,7 @@ Typowa trasa ma osiem warstw. Czas to suma projektowych czasów pokoi. Presja to
 | Dzielnica                | Czas modelowy (s) | Presja | Kredyty / zagrożenie |
 | ------------------------ | ----------------: | -----: | -------------------: |
 | Kurogane Arms            |              1275 |  47.49 |                    5 |
-| Bulwar · Helixa Dynamics |              1275 |  56.14 |                    6 |
+| Bulwar · Helixa Dynamics |              1275 |  56.15 |                    6 |
 
 Wzrost presji na Bulwarze wynosi 18.2%.
 

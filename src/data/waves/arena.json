@@ -142,6 +142,10 @@
         {
           "enemy": "turret",
           "count": 1
+        },
+        {
+          "enemy": "grenadier",
+          "count": 1
         }
       ]
     },
@@ -199,6 +203,10 @@
         },
         {
           "enemy": "leaper",
+          "count": 1
+        },
+        {
+          "enemy": "minelayer",
           "count": 1
         }
       ]
@@ -311,6 +319,10 @@
         {
           "enemy": "carapace",
           "count": 1
+        },
+        {
+          "enemy": "rocketeer",
+          "count": 1
         }
       ]
     },
@@ -344,6 +356,10 @@
         {
           "enemy": "turret",
           "count": 2
+        },
+        {
+          "enemy": "mortarman",
+          "count": 1
         }
       ]
     }

@@ -24,6 +24,7 @@ import type { InputSnapshot } from '../core/input';
 import { loadSettings } from '../core/save';
 import { Stats } from '../core/stats';
 import { MedicFogView } from '../vfx/medicFogView';
+import { OrdnanceView } from '../vfx/ordnanceView';
 import helixData from '../data/scenes/helixTest.json';
 import { enemyDefinitions } from '../enemies/registry';
 import sceneData from '../data/scenes/aiTest.json';
@@ -114,6 +115,7 @@ export class AiTest implements Scene {
   private respawnS: number | null = null;
   private god = false;
   private fogView?: MedicFogView;
+  private ordnanceView?: OrdnanceView;
   private freezeThrow = false;
   private stats: Stats;
   private energy?: PlayerEnergy;
@@ -833,6 +835,15 @@ export class AiTest implements Scene {
         this.manager.frozen ? 0 : frameDt,
       );
     });
+    // B-Z14: ładunki wrogów (granat, moździerz, rakieta, mina) rysowane z symulacji managera.
+    if (!this.ordnanceView) {
+      this.ordnanceView = new OrdnanceView(
+        this.manager.ordnance,
+        this.ctx.tuning.enemies.ordnance.maxActive,
+      );
+      this.root.add(this.ordnanceView.root);
+    }
+    this.ordnanceView.render(alpha);
     for (const [id, view] of this.views)
       if (!ids.has(id)) {
         view.dispose();
@@ -904,6 +915,28 @@ export class AiTest implements Scene {
             t: move.t,
           });
       });
+      // B-Z14: celowanie strzelców z ładunkiem (zapowiedź rzutu/rakiety) jako `kind: 'aim'`.
+      this.manager.forEach((enemy) => {
+        const d = enemy.definition;
+        if (
+          enemy.current.state === 'aim' &&
+          (d.grenade || d.mortar || d.rocket || d.mines)
+        )
+          moves.push({
+            id: enemy.id,
+            kind: 'aim',
+            phase: d.id,
+            t: enemy.current.stateTimeS,
+          });
+      });
+      // B-Z14: ładunki wrogów (granat, moździerz, rakieta, mina) z fazą i czasem w fazie.
+      for (const item of this.manager.ordnance.items)
+        moves.push({
+          id: item.id,
+          kind: item.kind,
+          phase: item.phase,
+          t: item.ageS,
+        });
       return moves;
     }
     if (name === 'playerHp') return this.health.current;
@@ -927,6 +960,7 @@ export class AiTest implements Scene {
     this.energy?.dispose();
     this.barrierRenderer?.dispose();
     for (const off of this.off.splice(0)) off();
+    this.ordnanceView?.dispose();
     for (const view of this.views.values()) view.dispose();
     this.views.clear();
     this.manager?.dispose();

@@ -6,6 +6,10 @@
       "label": "Unknown last hit",
       "tips": ["Keep moving and use cover when health is low."]
     },
+    "ordnance": {
+      "label": "Explosive charge",
+      "tips": ["The red ring on the ground is the blast zone: get out of it. You can shoot a grenade, rocket or mine before it goes off."]
+    },
     "chimera": {
       "label": "Chimera",
       "tips": ["Dodge its claws. Strike back when it stops to look around."]

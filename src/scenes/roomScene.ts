@@ -185,6 +185,7 @@ import { BossArenaFx } from '../render/bossArenaFx';
 import { SimulationVoid } from '../render/simulationVoid';
 import { BarrierRenderer } from '../render/barrierRenderer';
 import { LightningRenderer } from '../render/lightningRenderer';
+import { OrdnanceView } from '../vfx/ordnanceView';
 import { BarrierPower } from '../combat/powers/barrier';
 import { ExplosionRenderer } from '../render/explosionRenderer';
 import type { Loadout } from '../progression/loadout';
@@ -319,6 +320,7 @@ export class RoomScene implements Scene {
   private singularities!: SingularitySystem;
   private barrierView!: BarrierRenderer;
   private lightningView!: LightningRenderer;
+  private ordnanceView?: OrdnanceView;
   private explosionView!: ExplosionRenderer;
   private readonly playerStats = new Stats(playerDefaults);
   private readonly health = new Health(() => this.playerStats.get('maxHealth'));
@@ -2552,6 +2554,15 @@ export class RoomScene implements Scene {
         this.ctx.tuning.melee.executeMarkerPulseHz,
       );
     });
+    // B-Z14: ładunki wrogów (granat, moździerz, rakieta, mina) rysowane z symulacji managera.
+    if (!this.ordnanceView) {
+      this.ordnanceView = new OrdnanceView(
+        this.manager.ordnance,
+        this.ctx.tuning.enemies.ordnance.maxActive,
+      );
+      this.root.add(this.ordnanceView.root);
+    }
+    this.ordnanceView.render(alpha);
     for (const [id, view] of this.views)
       if (!ids.has(id)) {
         view.dispose();
@@ -3942,6 +3953,7 @@ export class RoomScene implements Scene {
     this.statusView?.dispose();
     this.hitSparks?.dispose();
     this.hitSparksView?.dispose();
+    this.ordnanceView?.dispose();
     for (const view of this.views.values()) view.dispose();
     this.views.clear();
     for (const view of this.civilianViews.values()) view.dispose();

@@ -6,6 +6,10 @@
       "label": "Nieustalone źródło ostatniego trafienia",
       "tips": ["Zmieniaj pozycję i wykorzystuj osłony, gdy zdrowie spada."]
     },
+    "ordnance": {
+      "label": "Ładunek wybuchowy",
+      "tips": ["Czerwony krąg na ziemi to strefa wybuchu: wyjdź z niej. Granat, rakietę i minę możesz zestrzelić, zanim wybuchną."]
+    },
     "chimera": {
       "label": "Chimera",
       "tips": ["Uskocz przed łapami. Gdy chimera zacznie się rozglądać, masz chwilę na kontratak."]
