@@ -62,6 +62,8 @@ export const rewardRulesSchema = z
     xpVictory: count,
     dataPerRoom: count,
     dataPerKill: count,
+    dataPerHeadshotKill: count,
+    xpPerHeadshotKill: count,
     dataVictory: count,
     coresPerElite: count,
     coresVictory: count,
@@ -103,6 +105,7 @@ export function createStarterMetaState(
 ): MetaState {
   return {
     xp: starter.xp,
+    drone: null,
     speedrun: {},
     weekly: { lastClaimedWeek: null },
     allies: {},
@@ -111,6 +114,9 @@ export function createStarterMetaState(
     talents: [...starter.talents],
     unlocks: [...starter.unlocks],
     pendingExtractions: [],
+    pendingRewardChoice: null,
+    legendFragments: {},
+    legendPity: 0,
     savedBuilds: [],
     loadout: {
       cores: { ...starter.loadout.cores },

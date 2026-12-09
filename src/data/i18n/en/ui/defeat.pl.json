@@ -6,13 +6,21 @@
       "label": "Unknown last hit",
       "tips": ["Keep moving and use cover when health is low."]
     },
+    "ordnance": {
+      "label": "Explosive charge",
+      "tips": [
+        "The red ring on the ground is the blast zone: get out of it. You can shoot a grenade, rocket or mine before it goes off."
+      ]
+    },
     "chimera": {
       "label": "Chimera",
       "tips": ["Dodge its claws. Strike back when it stops to look around."]
     },
     "hunter": {
       "label": "Hunter",
-      "tips": ["The Hunter never loses your trail and strikes from the flank. Turn to face it and parry the quick blow."]
+      "tips": [
+        "The Hunter never loses your trail and strikes from the flank. Turn to face it and parry the quick blow."
+      ]
     },
     "assaulter": {
       "label": "Assault trooper",
@@ -43,6 +51,24 @@
     "turret": {
       "label": "Turret",
       "tips": ["Break line of sight and attack from cover."]
+    },
+    "beamTurret": {
+      "label": "Laser turret",
+      "tips": [
+        "The beam runs about a metre high: crouch or slide under it, or destroy the lens."
+      ]
+    },
+    "swarmNest": {
+      "label": "Mini-drone swarm",
+      "tips": [
+        "The swarm chips away from all sides: use EMP or a spread weapon."
+      ]
+    },
+    "support": {
+      "label": "Enemy support",
+      "tips": [
+        "Kill the support unit first: its shield, aura, drones and turrets go down with it."
+      ]
     },
     "medic": {
       "label": "Helixa medic",

@@ -343,6 +343,8 @@ na `.hud__seg-fill`). Pod każdym segmentem leży biały „duch” (`.hud__seg-
 przy utracie HP wypełnienie spada od razu, a duch dochodzi do tej wartości z
 opóźnieniem 0,4 s (CSS `transition`). Przy HP ≤ 30% (i powyżej 0) panel zdrowia i winieta `.hud__lowhp` pulsują.
 
+Przy gadżecie (kategoria `gadget`, np. paralizator) pasek ciepła jest ukryty (`heatBarVisible`): gadżet ma pierścień odnowienia zamiast ciepła. Trafienie w słaby punkt wroga dodaje do znacznika trafienia klasę `hud__hitmarker--weak` (zielony okrąg; głowa ma bursztynowy romb, i ma pierwszeństwo).
+
 Ciepło: `data-level` na `.hud__meter--heat` to `cool` (< 50%), `warm` (< 80%), `hot` (≥ 80%).
 Przy `overheated` pojawia się `.hud__overheat` i klasa `hud__meter--overheated`.
 
@@ -609,3 +611,7 @@ z aktem 1.
 Kontrola: `/`, `?scene=hub`, `?scene=arena`, `?scene=tutorial` i `?scene=run`.
 Przy spowolnionym ładowaniu sprawdź czytelność i zmianę porady po 7 s;
 test jsdom `splash.test.ts` sprawdza rotację zegarem pozorowanym.
+
+## Celownik broni
+
+HUD otrzymuje bieżący półkąt symulacji w stopniach. Odległość ramion skaluje weapons.crosshairPxPerDeg. Bursztynowy romb oznacza trafienie w głowę. Przy zabójstwie znacznik rośnie i odzywa się krótki ton.

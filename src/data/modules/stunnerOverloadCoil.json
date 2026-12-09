@@ -1,0 +1,24 @@
+{
+  "id": "stunnerOverloadCoil",
+  "name": "Przeciążenie cewki",
+  "description": "Paraliż wydłużony do 4,5 s i +20 obrażeń. To samo gniazdo co Szybki kondensator.",
+  "slot": "cell",
+  "visual": {
+    "shape": "overload",
+    "color": "amber"
+  },
+  "tags": ["#stunnerOverloadCoil"],
+  "weaponKinds": ["stun"],
+  "patches": [
+    {
+      "op": "set",
+      "path": "stun.durationS",
+      "value": 4.5
+    },
+    {
+      "op": "add",
+      "path": "damage",
+      "value": 20
+    }
+  ]
+}

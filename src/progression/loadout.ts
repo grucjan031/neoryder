@@ -1,5 +1,9 @@
+import { droneSelectionSchema } from '../allies/drone/droneSchema';
 import { z } from 'zod';
-import { bladeDefinitions } from '../combat/melee/bladeSchema';
+import {
+  bladeDefinitions,
+  DEFAULT_BLADE_ID,
+} from '../combat/melee/bladeSchema';
 import {
   weaponCategoryOf,
   weaponDefinitions,
@@ -12,6 +16,20 @@ import { powerDefinitions } from '../combat/powers/definitions';
 import { coreSlotsSchema } from './coreDefinitions';
 import { sanitizeModules } from './moduleSchema';
 
+export function repairBladeLoadout<
+  T extends { blade: string; cores?: z.infer<typeof coreSlotsSchema> },
+>(loadout: T): T {
+  const blade = bladeDefinitions.get(loadout.blade)?.hidden
+    ? DEFAULT_BLADE_ID
+    : loadout.blade;
+  if (loadout.cores?.blade && !bladeDefinitions.get(blade)?.upgradeable) {
+    const cores = { ...loadout.cores };
+    delete cores.blade;
+    return { ...loadout, blade, cores };
+  }
+  return blade === loadout.blade ? loadout : { ...loadout, blade };
+}
+
 const uniqueIds = (ids: string[]): boolean => new Set(ids).size === ids.length;
 
 export const loadoutSchema = z
@@ -22,6 +40,7 @@ export const loadoutSchema = z
       .string()
       .refine((id) => bladeDefinitions.has(id), 'Nieznane ostrze'),
     startHeld: z.enum(['blade', 'gun']).default('blade'),
+    drone: droneSelectionSchema.optional(),
     weapons: z
       .array(
         z.string().refine((id) => weaponDefinitions.has(id), 'Nieznana broń'),
@@ -52,12 +71,14 @@ export const loadoutSchema = z
     modules: z.record(z.string().min(1), z.array(z.string())).optional(),
   })
   .transform((loadout) =>
-    loadout.modules === undefined
-      ? loadout
-      : {
-          ...loadout,
-          modules: sanitizeModules(loadout.weapons, loadout.modules),
-        },
+    repairBladeLoadout(
+      loadout.modules === undefined
+        ? loadout
+        : {
+            ...loadout,
+            modules: sanitizeModules(loadout.weapons, loadout.modules),
+          },
+    ),
   );
 
 type NormalizedLoadout = z.infer<typeof loadoutSchema>;

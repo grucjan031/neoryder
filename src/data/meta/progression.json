@@ -33,6 +33,8 @@
     "xpVictory": 50,
     "dataPerRoom": 5,
     "dataPerKill": 1,
+    "dataPerHeadshotKill": 2,
+    "xpPerHeadshotKill": 3,
     "dataVictory": 30,
     "coresPerElite": 1,
     "coresVictory": 3

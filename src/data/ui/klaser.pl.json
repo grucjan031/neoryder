@@ -1,0 +1,33 @@
+{
+  "title": "Klaser",
+  "series": "SERIA 01",
+  "kinds": {
+    "rifle": "Legendarny karabin",
+    "blade": "Legendarne ostrze",
+    "gadget": "Legendarny gadżet"
+  },
+  "counter": "{n} / {total}",
+  "fragments": "fragmentów",
+  "soon": "Wkrótce",
+  "soonHint": "Ta legenda czeka jeszcze na swoją broń. Fragmentów nie da się jeszcze zbierać.",
+  "stamp": "ODBLOKOWANO",
+  "unlockedLine": "Legendarna broń jest już w arsenale.",
+  "missingLine": "Brakuje fragmentów: {n}. Pojawiają się rzadko jako karta po runie.",
+  "toArsenal": "Do arsenału",
+  "close": "Zamknij",
+  "prev": "Poprzednia legenda",
+  "next": "Następna legenda",
+  "pageOf": "Legenda {n} z {total}",
+  "progressLabel": "Postęp: {name}",
+  "boardLabel": "Plansza puzzli: {name}",
+  "placed": "Fragment {n} wpasowany. Zebrano {have} z {total}.",
+  "completed": "Komplet. Odblokowano: {name}.",
+  "keys": "← → legenda · Esc zamknij",
+  "hub": {
+    "intro": "Legendarne bronie składają się z 16 fragmentów. Fragment to rzadka karta w wyborze nagrody po runie.",
+    "open": "Otwórz Klaser",
+    "progress": "{name}: {n} / {total}",
+    "done": "{name}: odblokowano",
+    "soon": "{name}: wkrótce"
+  }
+}

@@ -1,5 +1,6 @@
 {
   "slots": ["pistol", "rifle", "scatter"],
+  "gadget": "stunner",
   "powers": ["push", "chain"],
   "heatCapacity": 100,
   "coolingRate": 45,
@@ -14,5 +15,5 @@
     [0, 1, -14]
   ],
   "hudLabel": "Broń i ciepło",
-  "controls": "1/2/3 — wybór broni | R — ostrze/broń | LPM — atak | PPM — celowanie/blok | F/E — moce | parry-shot — strzał manekina"
+  "controls": "1/2/3 — wybór broni | 4 — gadżet (komenda weapon <id> zmienia gadżet w slocie 4) | R — ostrze/broń | LPM — atak | PPM — celowanie/blok | F/E — moce | parry-shot — strzał manekina"
 }

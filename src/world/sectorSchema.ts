@@ -9,6 +9,25 @@ const enemies = Object.values(
   }),
 ).map((raw) => enemySchema.parse(raw));
 const costs = new Map(enemies.map((enemy) => [enemy.id, enemy.threatCost]));
+const lonely = new Set(
+  enemies.filter((enemy) => enemy.requiresCompany).map((enemy) => enemy.id),
+);
+
+const caps = new Map(
+  enemies.flatMap((enemy) =>
+    enemy.maxPerWave === undefined ? [] : [[enemy.id, enemy.maxPerWave]],
+  ),
+);
+
+/** Limit sztuk wroga w jednej fali z budżetu (elita: 1); undefined = bez limitu. */
+export function enemyMaxPerWave(id: string): number | undefined {
+  return caps.get(id);
+}
+
+/** Wróg wsparcia (leczy innych): bez towarzystwa w fali nie ma sensu. */
+export function enemyRequiresCompany(id: string): boolean {
+  return lonely.has(id);
+}
 
 export function enemyThreatCost(id: string): number {
   const cost = costs.get(id);

@@ -1,0 +1,52 @@
+{
+  "id": "svd30",
+  "name": "SVD-30",
+  "category": "rifle",
+  "role": "Karabin wyborowy: półautomat, z biodra bezużyteczny, przez celownik zabójczo celny.",
+  "source": "drop",
+  "fireMode": "projectile",
+  "damage": 55,
+  "fireRateHz": 4.5,
+  "automatic": false,
+  "heatPerShot": 9,
+  "projectileSpeed": 520,
+  "projectileLifetimeS": 1,
+  "spreadDeg": 3,
+  "aimSpreadScale": 0.02,
+  "recoil": {
+    "verticalDeg": 2.2,
+    "horizontalDeg": 0.3,
+    "horizontalBias": 0.2,
+    "firstShotScale": 1,
+    "recoverDegPerS": 9,
+    "adsScale": 0.6
+  },
+  "spreadBloom": {
+    "perShotDeg": 0.6,
+    "maxDeg": 3,
+    "recoverDegPerS": 4,
+    "adsScale": 0.1
+  },
+  "damageFalloff": {
+    "startM": 60,
+    "endM": 140,
+    "minScale": 0.85
+  },
+  "headshotMultiplier": 2.4,
+  "moveSpreadScale": 2.2,
+  "aimInScale": 1.25,
+  "recoilScale": 1,
+  "tags": ["#gun", "#laser"],
+  "model": "rifle_svd30",
+  "previewPitch": 0.24,
+  "ironSight": { "rear": [0, 0.111, 0.058], "front": [0, 0.111, -0.445] },
+  "grip": {
+    "offset": [0.0003, -0.014, 0.032],
+    "pose": "gripRifle",
+    "firePose": "gripRifleFire",
+    "support": {
+      "offset": [0.0165, 0.0024, 0.0001],
+      "pose": "supportRifle"
+    }
+  }
+}

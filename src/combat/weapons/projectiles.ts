@@ -1,4 +1,4 @@
-import { Ball, Cuboid, Ray } from '@dimforge/rapier3d-compat';
+import { Ball, Cuboid, QueryFilterFlags, Ray } from '@dimforge/rapier3d-compat';
 import type { Collider, World } from '@dimforge/rapier3d-compat';
 import type { EntityRegistry } from '../../core/entities';
 import type { EntityId, EventBus, Team } from '../../core/events';
@@ -14,7 +14,11 @@ import type { Vec3 } from '../../core/math';
 import type { Tuning } from '../../core/tuning';
 import type { DamageSystem, Hurtboxes } from '../damage';
 import type { StatusApplication } from '../damage/types';
-import { CollisionGroup, interactionGroups } from '../../physics';
+import {
+  CollisionGroup,
+  interactionGroups,
+  shotObstacles,
+} from '../../physics';
 import { queryHurtboxes } from '../damage/hurtbox';
 import type { Rng } from '../../core/rng';
 import {
@@ -27,6 +31,11 @@ import type { WeaponDefinition } from './weaponSchema';
 import { blasterDefinition } from './weaponSchema';
 
 export interface ProjectileSpec {
+  damageFalloff?: Extract<
+    WeaponDefinition,
+    { fireMode: 'projectile' }
+  >['damageFalloff'];
+  headshotMultiplier?: number;
   powerId?: string;
   weaponId?: string;
   owner: EntityId;
@@ -40,6 +49,10 @@ export interface ProjectileSpec {
   lifetimeS?: number;
   statuses?: readonly StatusApplication[];
   pierce?: { count: number; falloff: number };
+  /** Legenda: pocisk przechodzi przez cienkie osłony (`BulletBlocker`); ściany go zatrzymują. */
+  piercesBlockers?: boolean;
+  /** Legenda: zabójstwo w głowę rozsyła wiązki do głów `count` najbliższych wrogów w `rangeM`. */
+  headKillBeam?: { count: number; rangeM: number };
   ricochets?: number;
   split?: Extract<WeaponDefinition, { fireMode: 'projectile' }>['onKillSplit'];
   effectRng?: Rng;
@@ -74,6 +87,12 @@ export interface ProjectileHit {
 export type ProjectileInterceptor = (hit: ProjectileHit) => boolean;
 
 interface Projectile {
+  distanceM: number;
+  damageFalloff?: Extract<
+    WeaponDefinition,
+    { fireMode: 'projectile' }
+  >['damageFalloff'];
+  headshotMultiplier?: number;
   powerId?: string;
   weaponId?: string;
   id: EntityId | null;
@@ -90,6 +109,8 @@ interface Projectile {
   order: number;
   statuses: readonly StatusApplication[] | undefined;
   hitsRemaining: number;
+  piercesBlockers?: boolean;
+  headKillBeam?: { count: number; rangeM: number };
   ricochetsRemaining: number;
   falloff: number;
   hitTargets: EntityId[];
@@ -136,6 +157,7 @@ export class ProjectileSystem {
         speed: 0,
         damage: 0,
         tags: [],
+        distanceM: 0,
         remainingS: 0,
         lifetimeS: 0,
         order: 0,
@@ -152,6 +174,18 @@ export class ProjectileSystem {
         visualScale: 1,
       }),
     );
+  }
+
+  /** Położenie i prędkość aktywnego pocisku (kule osobliwości); `null`, gdy pocisk już nie istnieje. */
+  inspect(id: EntityId): { pos: Vec3; speed: number } | null {
+    const p = this.pool.find((entry) => entry.id === id);
+    return p ? { pos: { ...p.pos }, speed: p.speed } : null;
+  }
+
+  /** Skraca albo wydłuża pozostały czas życia pocisku (wybuch następuje po jego upływie). */
+  setRemainingS(id: EntityId, remainingS: number): void {
+    const p = this.pool.find((entry) => entry.id === id);
+    if (p) p.remainingS = remainingS;
   }
 
   spawn(spec: ProjectileSpec): EntityId {
@@ -173,6 +207,9 @@ export class ProjectileSystem {
       firearmKnockback: spec.team === 'player' && spec.tags.includes('#gun'),
       speed: spec.speed,
       damage: spec.damage,
+      distanceM: 0,
+      damageFalloff: spec.damageFalloff,
+      headshotMultiplier: spec.headshotMultiplier,
       tags: [...spec.tags],
       remainingS: spec.lifetimeS ?? blasterDefinition.projectileLifetimeS,
       lifetimeS: spec.lifetimeS ?? blasterDefinition.projectileLifetimeS,
@@ -184,6 +221,8 @@ export class ProjectileSystem {
       attachment: undefined,
       statuses: spec.statuses?.map((status) => ({ ...status })),
       hitsRemaining: spec.pierce?.count ?? 1,
+      piercesBlockers: spec.piercesBlockers,
+      headKillBeam: spec.headKillBeam,
       ricochetsRemaining: spec.ricochets ?? 0,
       falloff: spec.pierce?.falloff ?? 0,
       gravity: spec.gravity ?? 0,
@@ -239,11 +278,8 @@ export class ProjectileSystem {
         new Ray(from, normalize(sub(to, from))),
         length,
         true,
-        undefined,
-        interactionGroups(
-          CollisionGroup.PlayerProjectile,
-          CollisionGroup.World,
-        ),
+        QueryFilterFlags.EXCLUDE_SENSORS,
+        interactionGroups(CollisionGroup.PlayerProjectile, shotObstacles),
       )
     );
   }
@@ -303,8 +339,8 @@ export class ProjectileSystem {
       0,
       travel,
       true,
-      undefined,
-      interactionGroups(CollisionGroup.PlayerProjectile, CollisionGroup.World),
+      QueryFilterFlags.EXCLUDE_SENSORS,
+      interactionGroups(CollisionGroup.PlayerProjectile, shotObstacles),
     );
     const advance = wall?.time_of_impact ?? travel;
     const end = add(from, scale(dir, advance));
@@ -396,7 +432,7 @@ export class ProjectileSystem {
               : CollisionGroup.PlayerProjectile |
                 CollisionGroup.EnemyProjectile;
         const targets =
-          CollisionGroup.World |
+          shotObstacles |
           (p.team === 'player'
             ? CollisionGroup.Enemy
             : p.team === 'enemy'
@@ -419,10 +455,24 @@ export class ProjectileSystem {
             y: p.pos.y + p.dir.y * hit.timeOfImpact,
             z: p.pos.z + p.dir.z * hit.timeOfImpact,
           };
-          const amount = p.damage * (box?.multiplier ?? 1);
+          p.distanceM += hit.timeOfImpact;
+          const curve = p.damageFalloff;
+          const progress =
+            curve && p.distanceM > curve.startM
+              ? Math.min(
+                  1,
+                  (p.distanceM - curve.startM) / (curve.endM - curve.startM),
+                )
+              : 0;
+          const zone = box?.headshot
+            ? (p.headshotMultiplier ?? box.multiplier)
+            : (box?.multiplier ?? 1);
+          const amount =
+            p.damage * (1 - progress * (1 - (curve?.minScale ?? 1))) * zone;
           const weapons = this.tuning.weapons;
           const info = {
             amount,
+            distanceM: p.distanceM,
             powerId: p.powerId,
             source: p.owner,
             weaponId: p.weaponId,
@@ -535,6 +585,8 @@ export class ProjectileSystem {
                   owner: p.owner,
                   powerId: p.powerId,
                   weaponId: p.weaponId,
+                  headshotMultiplier: p.headshotMultiplier,
+                  damageFalloff: p.damageFalloff,
                   team: p.team,
                   origin: point,
                   dir: { ...p.dir },
@@ -546,6 +598,18 @@ export class ProjectileSystem {
                 }
               : undefined;
           const health = box && this.damage.health(box.entity);
+          const headBeam =
+            box?.headshot && p.headKillBeam
+              ? {
+                  beam: p.headKillBeam,
+                  from: { ...point },
+                  damage: p.damage,
+                  owner: p.owner,
+                  weaponId: p.weaponId,
+                  tags: p.tags,
+                  headshotMultiplier: p.headshotMultiplier,
+                }
+              : undefined;
           if (box) {
             p.hitTargets.push(box.entity);
             p.hitsRemaining--;
@@ -567,8 +631,17 @@ export class ProjectileSystem {
                 ...fragment,
                 dir: spreadDirection(fragment.dir, split.coneDeg / 2, rng),
               });
+          if (box && headBeam && health?.dead)
+            this.fireHeadBeams(
+              headBeam.from,
+              box.entity,
+              headBeam,
+              headBeam.beam,
+              weapons.headshotMultiplier,
+            );
           continue;
         }
+        p.distanceM += distance;
         p.pos.x += p.dir.x * distance;
         p.pos.y += p.dir.y * distance;
         p.pos.z += p.dir.z * distance;
@@ -595,7 +668,91 @@ export class ProjectileSystem {
         !p.timed && box.entity !== p.owner && !p.hitTargets.includes(box.entity)
       );
     const membership = collider.collisionGroups() >>> 16;
-    return (membership & CollisionGroup.World) !== 0;
+    if (
+      p.piercesBlockers &&
+      (membership & CollisionGroup.World) === 0 &&
+      (membership & CollisionGroup.BulletBlocker) !== 0
+    )
+      return false;
+    return !collider.isSensor() && (membership & shotObstacles) !== 0;
+  }
+
+  /**
+   * Wiązka legendy po zabójstwie w głowę: do głów `count` najbliższych żywych wrogów w zasięgu
+   * `rangeM` od `from`, widocznych (ściany świata zasłaniają, cienkie osłony nie). Zadaje
+   * obrażenia jak strzał w głowę; wiązki nie wywołują kolejnych wiązek.
+   */
+  private fireHeadBeams(
+    from: Vec3,
+    killed: EntityId,
+    p: {
+      owner: EntityId;
+      weaponId?: string;
+      tags: readonly string[];
+      damage: number;
+      headshotMultiplier?: number;
+    },
+    beam: { count: number; rangeM: number },
+    multiplierFallback: number,
+  ): void {
+    const heads: { id: EntityId; position: Vec3; distance: number }[] = [];
+    for (const box of this.hurtboxes.values()) {
+      if (
+        !box.headshot ||
+        box.entity === killed ||
+        this.entities.team(box.entity) !== 'enemy' ||
+        !this.damage.canDamage(p.owner, box.entity) ||
+        this.damage.health(box.entity)?.dead !== false
+      )
+        continue;
+      const collider = this.world.getCollider(box.colliderHandle);
+      if (!collider?.isEnabled()) continue;
+      const position = { ...collider.translation() };
+      const d = distance(from, position);
+      if (d > beam.rangeM || this.worldBetween(from, position)) continue;
+      heads.push({ id: box.entity, position, distance: d });
+    }
+    heads.sort((a, b) => a.distance - b.distance || a.id - b.id);
+    const targets = heads.filter(
+      (head, index) => heads.findIndex((h) => h.id === head.id) === index,
+    );
+    const hits = targets.slice(0, beam.count);
+    if (hits.length === 0) return;
+    this.bus.emit('head_beam', {
+      owner: p.owner,
+      from: { ...from },
+      to: hits.map((hit) => ({ ...hit.position })),
+    });
+    const amount = p.damage * (p.headshotMultiplier ?? multiplierFallback);
+    for (const hit of hits)
+      this.damage.deal(hit.id, {
+        source: p.owner,
+        weaponId: p.weaponId,
+        amount,
+        tags: p.tags,
+        point: { ...hit.position },
+        dir: normalize(sub(hit.position, from)),
+        distanceM: hit.distance,
+        headshot: true,
+      });
+  }
+
+  /** Czy ściana świata (bez cienkich osłon) leży na odcinku. */
+  private worldBetween(from: Vec3, to: Vec3): boolean {
+    const length = distance(from, to);
+    return (
+      length > 0 &&
+      !!this.world.castRay(
+        new Ray(from, normalize(sub(to, from))),
+        length,
+        true,
+        QueryFilterFlags.EXCLUDE_SENSORS,
+        interactionGroups(
+          CollisionGroup.PlayerProjectile,
+          CollisionGroup.World,
+        ),
+      )
+    );
   }
 
   forEachActive(

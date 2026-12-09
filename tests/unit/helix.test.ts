@@ -91,7 +91,7 @@ describe('Helixa Dynamics', () => {
   it('utrzymuje pasmo, rzuca po zamachu i odnowieniu, ucieka z bliska', async () => {
     const a = await difficultyArena('normal', 'rzut', false, baselineProfile);
     try {
-      const e = a.spawn('helixMedic', { x: 0, y: 0, z: -13 });
+      const e = a.spawn('poisoner', { x: 0, y: 0, z: -13 });
       a.step(30);
       expect(e.current.state).toBe('telegraph');
       expect(e.current.position.z).toBeCloseTo(-13, 1);

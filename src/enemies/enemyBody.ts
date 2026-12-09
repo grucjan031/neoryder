@@ -6,7 +6,8 @@ import {
   Ray,
   RigidBodyDesc,
 } from '@dimforge/rapier3d-compat';
-import type { Tuning } from '../core/tuning';
+import { hitboxPoint, hitZones, sampleHitboxPose } from './hitboxRig';
+import { tuning as defaults, type Tuning } from '../core/tuning';
 import type { Vec3 } from '../core/math';
 import { CollisionGroup, interactionGroups } from '../physics';
 import type { EnemyDefinition } from './enemySchema';
@@ -28,6 +29,7 @@ export class EnemyBody {
   private readonly collider;
   private readonly torso;
   private readonly head;
+  private readonly extra: import('@dimforge/rapier3d-compat').Collider[] = [];
   private readonly controller;
   private readonly groups = interactionGroups(CollisionGroup.Enemy, 0xffff);
   private readonly impulse = { x: 0, z: 0 };
@@ -42,6 +44,7 @@ export class EnemyBody {
     private readonly id: number,
     private readonly geometry: NonNullable<EnemyDefinition['body']>,
     position: Vec3,
+    private readonly definition?: EnemyDefinition,
   ) {
     const g = geometry;
     const centerY = g.height / 2;
@@ -74,13 +77,136 @@ export class EnemyBody {
     this.torso = torso;
     this.head = head;
     for (const [collider, multiplier] of [
-      [torso, 1],
+      [torso, g.torsoMultiplier ?? 1],
       [head, g.headMultiplier],
     ] as const) {
       deps.entities.bindCollider(id, collider.handle);
-      deps.hurtboxes.add(id, collider, multiplier, collider === head);
+      deps.hurtboxes.add(id, collider, multiplier, collider === head).zone =
+        collider === head ? 'head' : 'chest';
     }
+    // Własny widok z prymitywów (B-Z18) nie ma szkieletu: strefy kończyn z rigu humanoida odpadają.
+    if (definition && definition.kind !== 'turret' && !definition.view) {
+      for (const zone of hitZones.slice(2)) {
+        const pelvis = zone === 'pelvis';
+        const collider = deps.world.createCollider(
+          ColliderDesc.capsule(
+            g.halfHeight / 2,
+            g.radius * (pelvis ? 0.7 : 0.3),
+          )
+            .setSensor(true)
+            .setCollisionGroups(this.groups),
+          this.body,
+        );
+        this.extra.push(collider);
+        deps.entities.bindCollider(id, collider.handle);
+        deps.hurtboxes.add(
+          id,
+          collider,
+          pelvis ? 1 : defaults.damage.limbMultiplier,
+        ).zone = zone;
+      }
+    }
+    this.updatePose({
+      position,
+      yaw: 0,
+      speed: 0,
+      distance: 0,
+      state: 'idle',
+      stateTimeS: 0,
+    });
     this.controller = deps.world.createCharacterController(g.controllerOffset);
+  }
+
+  updatePose(
+    snapshot: EnemySnapshot,
+    pose: KnockdownPose | null = null,
+    restM = 0,
+  ): void {
+    if (!this.definition || !this.extra.length) return;
+    const frame = sampleHitboxPose(this.definition, snapshot);
+    if (!frame) return;
+    const scale =
+      this.definition.boss?.modelScale ?? this.definition.modelScale ?? 1;
+    let yaw = snapshot.bodyYaw ?? snapshot.yaw;
+    if (pose && snapshot.knockdown) {
+      const delta =
+        Math.atan2(-snapshot.knockdown.x, -snapshot.knockdown.z) - yaw;
+      yaw += Math.atan2(Math.sin(delta), Math.cos(delta)) * pose.neutralWeight;
+    }
+    const knock =
+      pose && snapshot.knockdown
+        ? knockdownOffset(pose, this.geometry.centerY, restM)
+        : null;
+    const pitch =
+      knock || snapshot.attack || snapshot.controlled
+        ? 0
+        : defaults.enemies.gaitMotion.forwardLeanRad *
+          Math.min(
+            1,
+            snapshot.speed /
+              Math.max(
+                0.001,
+                this.definition.chimera?.sprintSpeed ??
+                  this.definition.moveSpeed,
+              ),
+          );
+    const point = (index: number) => {
+      const p = hitboxPoint(
+        frame,
+        index,
+        scale,
+        yaw,
+        knock || snapshot.controlled ? 0 : (snapshot.lean ?? 0),
+        pitch,
+      );
+      if (knock && pose && snapshot.knockdown) {
+        const { x, z, retreatM } = snapshot.knockdown;
+        const widen = 1 + (1 - pose.squash) * 0.5;
+        p.x *= widen;
+        p.z *= widen;
+        const along = p.x * x + p.z * z;
+        const height = p.y * pose.squash;
+        const shift =
+          knock.forward -
+          (retreatM ?? 0) +
+          height * knock.sin +
+          along * (knock.cos - 1);
+        p.x += x * shift;
+        p.z += z * shift;
+        p.y = knock.up + height * knock.cos - along * knock.sin;
+      }
+      p.y -= this.geometry.height / 2;
+      return p;
+    };
+    [this.head, this.torso, ...this.extra].forEach((collider, i) => {
+      const a = point(i * 6),
+        b = point(i * 6 + 3);
+      let y = (a.y + b.y) / 2;
+      if (knock)
+        y = Math.max(
+          y,
+          collider.radius() +
+            Math.abs(b.y - a.y) / 2 -
+            this.geometry.height / 2,
+        );
+      collider.setTranslationWrtParent({
+        x: (a.x + b.x) / 2,
+        y,
+        z: (a.z + b.z) / 2,
+      });
+      if (i === 0) return;
+      const dx = b.x - a.x,
+        dy = b.y - a.y,
+        dz = b.z - a.z;
+      const length = Math.hypot(dx, dy, dz);
+      collider.setHalfHeight(length / 2);
+      const norm = Math.hypot(dz, length + dy, dx);
+      collider.setRotationWrtParent(
+        norm > 1e-8
+          ? { x: dz / norm, y: 0, z: -dx / norm, w: (length + dy) / norm }
+          : { x: 1, y: 0, z: 0, w: 0 },
+      );
+    });
   }
 
   updateKnockdown(
@@ -93,6 +219,7 @@ export class EnemyBody {
     const dir = snapshot.knockdown;
     if (!pose || !dir) {
       this.resetHurtboxes();
+      this.updatePose(snapshot);
       return;
     }
     const { tilt, sin, cos, up, forward } = knockdownOffset(
@@ -143,6 +270,7 @@ export class EnemyBody {
     });
     this.head.setTranslationWrtParent(local(headY, g.headRadius));
     this.knockdownHurtboxes = true;
+    this.updatePose(snapshot, pose, tuning.lieRestM);
   }
 
   resetHurtboxes(): void {
@@ -167,7 +295,12 @@ export class EnemyBody {
     this.knockdownHurtboxes = false;
     this.deps.hurtboxes.removeEntity(this.id);
     // Samo setEnabled zostawia collider w wynikach zapytań do następnego world.step().
-    for (const collider of [this.collider, this.torso, this.head]) {
+    for (const collider of [
+      this.collider,
+      this.torso,
+      this.head,
+      ...this.extra,
+    ]) {
       this.deps.entities.unbindCollider(collider.handle);
       this.deps.world.removeCollider(collider, false);
     }

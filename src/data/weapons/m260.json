@@ -1,0 +1,54 @@
+{
+  "id": "m260",
+  "name": "M260",
+  "category": "rifle",
+  "role": "Lekki karabin maszynowy: prawie się nie przegrzewa, ale wolno celuje i długo stygnie.",
+  "source": "drop",
+  "fireMode": "projectile",
+  "damage": 16,
+  "fireRateHz": 12,
+  "automatic": true,
+  "heatPerShot": 1.15,
+  "projectileSpeed": 300,
+  "projectileLifetimeS": 0.8,
+  "spreadDeg": 3.2,
+  "aimSpreadScale": 0.12,
+  "recoil": {
+    "verticalDeg": 0.8,
+    "horizontalDeg": 0.55,
+    "horizontalBias": 0.2,
+    "firstShotScale": 1.4,
+    "recoverDegPerS": 10,
+    "adsScale": 0.75
+  },
+  "spreadBloom": {
+    "perShotDeg": 0.08,
+    "maxDeg": 2.2,
+    "recoverDegPerS": 3,
+    "adsScale": 0.25
+  },
+  "damageFalloff": {
+    "startM": 30,
+    "endM": 70,
+    "minScale": 0.75
+  },
+  "headshotMultiplier": 1.8,
+  "moveSpreadScale": 2,
+  "coolingScale": 0.7,
+  "overheatLockScale": 1.6,
+  "aimInScale": 1.6,
+  "recoilScale": 1,
+  "tags": ["#gun", "#laser"],
+  "model": "rifle_m260",
+  "previewPitch": 0.24,
+  "ironSight": { "rear": [0, 0.177, -0.127], "front": [0, 0.177, -0.248] },
+  "grip": {
+    "offset": [0.0003, -0.014, 0.032],
+    "pose": "gripRifle",
+    "firePose": "gripRifleFire",
+    "support": {
+      "offset": [0.0165, 0.0024, 0.0001],
+      "pose": "supportRifle"
+    }
+  }
+}

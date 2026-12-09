@@ -17,7 +17,13 @@ describe('Modele wrogów w danych', () => {
       );
       if (definition.model === undefined) {
         // Drony z własnym wyglądem (`drone.look`) są bryłą proceduralną z założenia.
-        if (!definition.drone?.look) procedural.push(definition.id);
+        // Maszyny B-Z18 (`view`, wieżyczka laserowa, gniazdo roju) mają widok z prymitywów.
+        const own =
+          definition.drone?.look ||
+          definition.view ||
+          definition.kind === 'beamTurret' ||
+          definition.kind === 'swarmNest';
+        if (!own) procedural.push(definition.id);
         else withModel++;
         continue;
       }

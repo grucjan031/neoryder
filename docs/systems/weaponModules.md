@@ -8,8 +8,12 @@ zużywalnym przedmiotem: jeden moduł może działać równocześnie w kilku bro
 
 Definicje: `src/data/modules/*.json`, schemat zod i rejestr:
 `src/progression/moduleSchema.ts`. Pola: `id`, polskie `name` i `description`,
-`tags: string[]`, wymagane `slot` i `visual`, opcjonalne `weaponKinds: string[]` oraz `patches`.
-`weaponKinds` odnosi się do `fireMode` broni; jego brak dopuszcza wszystkie tryby.
+`tags: string[]`, wymagane `slot` i `visual`, opcjonalne `weaponKinds: string[]`,
+`weaponCategories: string[]`, `weaponIds: string[]` oraz `patches`.
+`weaponKinds` odnosi się do `fireMode` broni, `weaponCategories` do jej kategorii
+(`weaponCategories.json`), `weaponIds` do konkretnych broni; pola łączą się koniunkcją
+(`moduleFitsWeapon`), a brak pola dopuszcza wszystko. `visual.magnification` (opcjonalne,
+tylko luneta) wyznacza proporcje obiektywu i długość tuby.
 Łatka modułu zawiera wyłącznie `op`, `path`, `value`; cel wynika z montażu.
 
 `progression.json.moduleSlotsPerWeapon` ustala limit (3). W
@@ -88,17 +92,18 @@ starszy konflikt (np. Przebicie + Rykoszet) zachowuje pierwszy wpis slotu.
 | Optyka | Kolimator     | reddot / green   |
 | Optyka | Luneta        | scope / white    |
 
-Kolimator: 140 Danych, poziom 2, wszystkie tryby poza `pierce`; czas wejścia ADS
-×0,5, FOV ×0,85 względem bazowego, rozrzut ADS ×0,6 względem tuningu.
-Luneta: 220 Danych, poziom 5, `projectile` i `beam`; czas wejścia ×1,6,
-FOV ×0,5, czułość ADS ×0,6. Bez optyki nowe mnożniki wynoszą 1.
+Optyka (B-Z6, zestaw 1×, 1×, 2,5×, 4×, 8×; szczegóły w sekcji „Optyka z realnym powiększeniem”):
+Kolimator 1× (wejście ×0,6, rozrzut ×0,6), Holo 1× (×0,75 / ×0,45), Pryzmat 2,5× (×1,15 / ×0,35),
+Luneta 4× (×1,4 / ×0,25), Luneta snajperska 8× (×1,8 / ×0,15). Bez optyki mnożniki wynoszą 1.
 Wzory (patrz też [weapons.md](weapons.md), [hands.md](hands.md)): czas wejścia
-`tuning.player.aim.inS × aimInScale`; FOV = bazowy × `aimFovScale` (zastępuje domyślne
-0,72, więc Kolimator 0,85 przybliża słabiej niż brak optyki); rozrzut
+`tuning.player.aim.inS × aimInScale`; FOV: z `aimMagnification` realne powiększenie
+(`2·atan(tan(FOVbazowy/2) / powiększenie)`), bez niego bazowy × `aimFovScale` albo domyślne
+0,72 (`adsFovScale` w `fpsCamera.ts`); rozrzut
 `1 + (aim.spread × aimSpreadScale − 1) × aim`; czułość
-`1 + (aim.sensitivity × aimSensitivityScale − 1) × aim` (Luneta: 0,7 × 0,6 = 0,42).
-`aimInScale` i `aimSensitivityScale` są podawane do `HeldItem`/`PlayerController`
-tylko w `RoomScene`; Arena przekazuje wyłącznie `aimFovScale` (nie obsługuje modułów).
+`1 + (aim.sensitivity × aimSensitivityScale − 1) × aim`, gdzie `aimSensitivityScale` broni
+albo `powiększenie^−0,8` (`adsSensitivityScale`, `tuning.player.aim.magnificationSensitivityExp`).
+`aimInScale` jest podawane do `HeldItem` tylko w `RoomScene`; czułość i FOV z powiększeniem
+obsługują `RoomScene` i Arena.
 `beam` ignoruje `aimSpreadScale`. Wyjście z celowania i ruch pozostają bez zmian. Panel pokazuje tylko odblokowane,
 zgodne moduły danego slotu, nazwę slotu, „— brak —” i opis efektu pod wyborem.
 
@@ -107,13 +112,22 @@ FPP. Parametry dopasowania są w `tuning.weaponModuleVisuals`.
 
 ### Dopasowanie do modelu broni
 
+- Gniazda z GLB (modele weapons_v2): `socket_optic` (szyna), `socket_under` (podwieszenie
+  pod łożem), `muzzle` (wylot); `socket_side` jest zarezerwowane dla dodatku bocznego (brak
+  takiego modułu). Podstawa dodatku siada na gnieździe (środek stóp w X/Z ≤ 2 mm, wysokość
+  szyny ≤ 2 mm), wylot jest współosiowy z `muzzle`. Modele bez gniazd (ostrza, stare GLB:
+  rozpraszacz, EMP, snajperka, kusza…) używają dawnej heurystyki ułamka długości ramy
+  `fromFront`. Gdy linia celowania nie mija modelu, optykę unosi przejściówka (blok od
+  szyny do stopki, `visual.userData.seat.riser`), nie szczelina. U broni krótkiej `muzzle`
+  leży przed zamkiem (nos lufy w okładzinie): przekrój wylotu mierzymy na nosie, nie na
+  czole zamka. Bryła wyjścia z lunety (pierścienie, obiektyw) nie wchodzi w korpus.
 - Optyka opiera się na powierzchni siatki GLB w miejscu każdej stopy.
   Podkładki łączą stopę z korpusem także na nierównej powierzchni. W pełnym
   ADS `visual.sight.target` i `rearZ` ustawiają znak i okular na osi kamery.
   `eyeReliefM` określa odległość oka od okularu, a `opticMinEyeZ` ogranicza
   zbliżenie korpusu do kamery przy dalekim mocowaniu optyki. Holo ma znak
   bursztynowy, kolimator zielony. Luneta ma otwarty okular i cienki pierścień
-  celowniczy, a przybliżenie bierze z `aimFovScale`.
+  celowniczy (bursztyn, nie czerwień ani magenta), a przybliżenie bierze z `aimMagnification`.
 - W karabinie i rozpraszaczu chwyt przedni oraz laser wiszą centralnie pod osią
   wylotu (`socket.x`), przed dłonią podporową i bez jej przenikania; między
   dwoma lufami rozpraszacza stopa opiera się na parze symetrycznych podpór, a
@@ -195,7 +209,7 @@ Nowy slot `grip` (podwieszenie pod lufą) obok `muzzle`, `cell`, `optic`; limit
 | Chwyt przedni          | grip   | odrzut ×0,7, szybkostrzelność ×1,08                 | 150 Dane, poz. 2             |
 | Celownik laserowy      | grip   | rozrzut bez celowania ×0,4, zielona kropka          | 170 Dane, poz. 3             |
 | Kompensator            | muzzle | odrzut ×0,5, rozrzut ×0,8                           | 170 Dane, poz. 3             |
-| Celownik holograficzny | optic  | czas wejścia ×0,7, rozrzut w celowaniu ×0,35        | 190 Dane, poz. 4             |
+| Celownik holograficzny | optic  | 1×, czas wejścia ×0,75, rozrzut w celowaniu ×0,45   | 190 Dane, poz. 4             |
 | Rozszerzone ogniwo     | cell   | pojemność cieplna ×1,3                              | 200 Dane, poz. 4             |
 | Ogniwo impulsowe       | cell   | obrażenia ×1,4, szybkostrzelność ×0,7, ciepło ×1,25 | 230 Dane + 2 Rdzenie, poz. 5 |
 
@@ -212,10 +226,52 @@ laser z kropką, kompensator, chwyt, ogniwa). Testy: `workshopShop.test.ts`, e2e
 | Radiator (`radiator`)                  | Ciepło na strzał −20%, obrażenia bezpośrednie −8%.                                                                                   | projectile, spread, pierce, lob | poz. 3, 170 Danych                      |
 | Chwyt stabilizujący (`stabilizer`)     | Odrzut −45%, rozrzut −10%, szybkostrzelność −5%.                                                                                     | projectile, spread, pierce      | poz. 3, 180 Danych                      |
 | Ogniwo bębnowe (`drumCell`)            | Pojemność cieplna ×1,6, szybkostrzelność −8%.                                                                                        | projectile, spread, pierce, lob | poz. 4, 210 Danych                      |
-| Celownik pryzmatyczny (`prism`)        | Pole widzenia ×0,7, czas wejścia w celowanie ×0,85, rozrzut podczas celowania ×0,45.                                                 | projectile, pierce, beam        | poz. 4, 200 Danych                      |
+| Celownik pryzmatyczny (`prism`)        | Powiększenie 2,5×, czas wejścia w celowanie ×1,15, rozrzut podczas celowania ×0,35.                                                  | projectile, pierce, beam        | poz. 4, 200 Danych                      |
 | Ogniwo przeciążeniowe (`overloadCell`) | Przeciążenie na 4 s, do 3 ładunków: cel otrzymuje +25% obrażeń za ładunek, przy 3 — ogłuszenie i wyładowanie. Ciepło na strzał +15%. | projectile, spread, pierce      | poz. 4, 3 Rdzenie, naszywka `rezonator` |
 | Ogniwo paraliżujące (`stunCell`)       | Ogłuszenie na 0,4 s, szybkostrzelność −15%.                                                                                          | pierce, lob                     | poz. 5, 4 Rdzenie, naszywka `egzekutor` |
 
 Na EMP ogłuszenie trafia do listy statusów wybuchu obok bazowego przeciążenia. Radiator skaluje obrażenia kontaktowe pocisku EMP. Wiązka ciągła korzysta z pola widzenia i czasu wejścia pryzmatu, a jej tryb strzału pomija rozrzut.
 
 Testy `newModules.test.ts` sprawdzają zakup, zgodność, bryły, transport statusów oraz połączenie ogniwa bębnowego z tłumikiem na karabinie.
+
+## Optyka z realnym powiększeniem i dopasowanie dodatków (B-Z6)
+
+Nowe pole broni `aimMagnification` (≥ 1, łatane przez moduły optyki). FOV w pełnym ADS =
+`2·atan(tan(FOVbazowy/2) / aimMagnification)`; bez pola działa jak dotąd (`aimFovScale`
+albo `tuning.player.aim.fovScale`). Jedna funkcja `adsFovScale` (`src/player/fpsCamera.ts`)
+obsługuje `arena.ts`, `roomScene.ts` i `weaponsTest.ts`. Czułość myszy w ADS skaluje się
+o `powiększenie^−0,8` (`tuning.player.aim.magnificationSensitivityExp`), jeśli moduł lub broń nie
+ustawia własnej `aimSensitivityScale`. Luneta od 4× (`tuning.player.aim.scopeVignette`)
+przyciemnia obraz wokół okularu (`src/render/scopeVignette.ts`, nakładka DOM pod HUD-em).
+
+| Moduł (`id`)                 | Powiększenie | Wejście w ADS | Rozrzut w ADS | Tryby / kategorie                     | Odblokowanie       |
+| ---------------------------- | ------------ | ------------- | ------------- | ------------------------------------- | ------------------ |
+| Kolimator (`collimator`)     | 1×           | ×0,6          | ×0,6          | wszystkie poza pierce                 | 140 Danych, poz. 2 |
+| Holo (`holo`)                | 1×           | ×0,75         | ×0,45         | projectile, spread                    | 190 Danych, poz. 4 |
+| Pryzmat (`prism`)            | 2,5×         | ×1,15         | ×0,35         | projectile, pierce, beam              | 200 Danych, poz. 4 |
+| Luneta 4× (`scope`)          | 4×           | ×1,4          | ×0,25         | projectile, beam                      | 220 Danych, poz. 5 |
+| Luneta snajperska (`scope8`) | 8×           | ×1,8          | ×0,15         | tylko `weaponIds`: SVD-30 i snajperka | 240 Danych, poz. 6 |
+
+Luneta ma tubę z obiektywem rosnącym z powiększeniem (`visual.magnification`), pierścienie
+montażowe na szynie i siatkę (pierścień z kreskami) w bursztynie. Statystyka „Przybliżenie w celowaniu”
+w warsztacie pokazuje realne powiększenie (`adsMagnification`): 1×, 2,5×, 4×, 8×; broń z własnym
+`aimFovScale` (snajperka) pokazuje stosunek tangensów (≈ 2,7×).
+
+Zgodność wylotów i chwytów (moduł × kategoria broni; „—” = wykluczony `weaponKinds` lub
+`weaponCategories`): karabin = rifle, SMG = smg, strzelba = shotgun, snajperka = sniper,
+energia = energy (arc, beam), granatnik = launcher, pistolet = pistol, rewolwer = revolver.
+
+| Moduł                   | karabin | SMG | strzelba | snajperka | energia | granatnik | pistolet   | rewolwer   |
+| ----------------------- | ------- | --- | -------- | --------- | ------- | --------- | ---------- | ---------- |
+| tłumik                  | tak     | tak | tak      | tak       | —       | —         | tak        | tak        |
+| kompensator             | tak     | tak | tak      | tak       | —       | — (kat.)  | tak        | tak        |
+| dławik                  | —       | —   | tak      | —         | —       | —         | —          | —          |
+| przebicie (rail)        | tak     | tak | tak      | tak       | —       | —         | tak        | tak        |
+| rykoszet (brake)        | tak     | tak | tak      | tak       | —       | tak       | tak        | tak        |
+| chwyt przedni           | tak     | tak | tak      | —         | —       | —         | — (absurd) | — (absurd) |
+| stabilizator (`angled`) | tak     | tak | tak      | tak       | —       | —         | — (absurd) | — (absurd) |
+| laser                   | tak     | tak | tak      | —         | —       | —         | tak        | tak        |
+
+## Dodatki gadżetów (B-Z4)
+
+Moduły z `weaponKinds: ["stun"]` (Paralizator) i `["emp"]` (ER-7) pasują tylko do gadżetów; moduły bez `weaponKinds` nie pasują do kategorii `gadget` (`moduleFitsWeapon`). Łatki używają pól `chargeCooldownS`, `damage`, `stun.durationS`, `rangeM`, `chain.*`, `radiusM`, `coneDeg`, `jam.*` (`set`/`add`/`append`). Sloty: kondensator i Przeciążenie cewki dzielą `cell`, Wzmacniacz pola i Szybkie ładowanie dzielą `cell`. Ceny 140–240 Danych w `unlocks.json`; broń: `stunner` 220 Danych (poziom 3), `empPistol` 260 Danych (poziom 4).

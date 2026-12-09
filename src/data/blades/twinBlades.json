@@ -1,5 +1,6 @@
 {
   "id": "twinBlades",
+  "hidden": true,
   "model": "blade_twin",
   "timeScale": 0.7,
   "offhand": true,

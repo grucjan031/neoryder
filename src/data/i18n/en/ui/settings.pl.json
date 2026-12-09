@@ -81,6 +81,7 @@
     "weapon1": "Melee (slot 1)",
     "weapon2": "Primary weapon (slot 2)",
     "weapon3": "Sidearm (slot 3)",
+    "weapon4": "Gadget (slot 4)",
     "bladeThrow": "Throw blade",
     "map": "Station map",
     "inventory": "Upgrades (run)",

@@ -12,6 +12,10 @@ import {
 import type { DamageInfo } from './types';
 
 export interface DamageTargetOptions {
+  /** Profil pocisków źródła, gdy samo trafienie nie nadpisuje mnożników. */
+  tagMultipliers?: DamageInfo['tagMultipliers'];
+  /** Wybiera zdarzenie śmierci niezależnie od drużyny, np. przy zestrzeleniu sojusznika. */
+  deathEvent?: 'default' | 'none';
   /** Mnożnik obrażeń zadawanych; pomijany dla #hazard, #status i #derived. */
   outgoing?: () => number;
   damageTakenScale?: { ranged?: number; melee?: number; power?: number };
@@ -55,6 +59,22 @@ export class DamageSystem {
       if (!modifiers.size) this.outgoingModifiers.delete(source);
     };
   }
+  private readonly weakPoints = new Map<
+    EntityId,
+    (info: DamageInfo) => number | undefined
+  >();
+
+  /**
+   * Słaby punkt celu: resolver zwraca mnożnik obrażeń (>1) dla trafienia w ten punkt albo undefined.
+   * Mnożnik działa po obronie (zablokowane trafienie nie dochodzi tu) i oznacza damage_dealt flagą weakPoint.
+   */
+  setWeakPoint(
+    target: EntityId,
+    resolve: (info: DamageInfo) => number | undefined,
+  ): void {
+    this.weakPoints.set(target, resolve);
+  }
+
   private readonly extraGuards = new Map<
     EntityId,
     ((info: DamageInfo) => number)[]
@@ -83,6 +103,7 @@ export class DamageSystem {
 
   unregister(id: EntityId): void {
     this.targets.delete(id);
+    this.weakPoints.delete(id);
   }
 
   health(id: EntityId): Health | undefined {
@@ -177,7 +198,19 @@ export class DamageSystem {
       else if (info.tags.includes('#power')) scale = scales.power ?? 1;
       else if (info.tags.includes('#gun')) scale = scales.ranged ?? 1;
     }
-    let base = info.amount * outgoing * guard * scale;
+    const weakMultiplier = this.weakPoints.get(target)?.(info);
+    const weak = weakMultiplier !== undefined && weakMultiplier > 0;
+    let base =
+      info.amount * outgoing * guard * scale * (weak ? weakMultiplier : 1);
+    const tagMultipliers =
+      info.tagMultipliers ??
+      (info.source === null
+        ? undefined
+        : this.targets.get(info.source)?.opts.tagMultipliers);
+    if (tagMultipliers) {
+      for (const tag of this.registry.tags(target) ?? [])
+        base *= tagMultipliers[tag] ?? 1;
+    }
     if (
       base * taken > 0 &&
       info.source !== null &&
@@ -209,7 +242,9 @@ export class DamageSystem {
       killed,
       ...(info.weaponId ? { weaponId: info.weaponId } : {}),
       ...(info.powerId ? { powerId: info.powerId } : {}),
+      ...(info.distanceM !== undefined ? { distanceM: info.distanceM } : {}),
       ...(info.headshot ? { headshot: true } : {}),
+      ...(weak ? { weakPoint: true } : {}),
       ...(blocked > 0 ? { blocked } : {}),
       ...(info.statuses !== undefined ? { statuses: info.statuses } : {}),
     });
@@ -218,7 +253,7 @@ export class DamageSystem {
       current: entry.health.current,
       max: entry.health.max,
     });
-    if (killed) {
+    if (killed && entry.opts.deathEvent !== 'none') {
       if (this.registry.team(target) === 'player')
         this.bus.emit('player_died', {
           id: target,
@@ -228,6 +263,7 @@ export class DamageSystem {
         this.bus.emit('enemy_killed', {
           id: target,
           killer: info.source,
+          ...(info.headshot ? { headshot: true } : {}),
           ...(info.powerId ? { powerId: info.powerId } : {}),
           tags: info.tags,
           ...(info.dir ? { dir: info.dir } : {}),

@@ -179,7 +179,7 @@ export class Boss implements Enemy {
       guard: (info) => this.guard(info),
     });
     this.body = deps.world
-      ? new EnemyBody(deps, this.id, definition.body, spawn)
+      ? new EnemyBody(deps, this.id, definition.body, spawn, definition)
       : null;
     this.off.push(
       ctx.bus.on('dash_used', ({ user, dir }) => {
@@ -1050,6 +1050,7 @@ export class Boss implements Enemy {
       s.position = movement.position;
       s.speed = movement.distance / dt;
       s.distance += movement.distance;
+      this.body.updatePose(s);
       updateBodyPose(
         this.previous,
         s,

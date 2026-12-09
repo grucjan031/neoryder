@@ -337,3 +337,7 @@ pokazuje dwa chwyty bez wolnej lewej dłoni, `blade staffBlade` ukrywa dłoń
 podczas ciężkiego obrotu. Ruch myszy i chodzenie powinny dawać lekkie opóźnienie
 i kołysanie bez utrudniania celowania. Szybkie sceny kontrolne:
 `?scene=melee-test&debug=1` i `?scene=weapons-test&debug=1`.
+
+## Gadżety (slot 4)
+
+Gadżety (`stunner`, `empPistol`) trzymane są jak pistolet (chwyt jednoręczny), kalibracja z `tools/blender/weapons_v2_calibration.json`. Klawisz 4 wyciąga gadżet jak broń palną (`weapon_switched` ze `slot` = indeks gadżetu w `loadout.weapons`); HUD oznacza go klasą `hud__gadget--active`.

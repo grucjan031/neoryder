@@ -1,0 +1,12 @@
+{
+  "id": "gunship",
+  "name": "Wsparcie ogniowe",
+  "description": "Ostrzeliwuje piechotę i oznacza trafione cele.",
+  "slot": "core",
+  "role": "gunship",
+  "stats": {
+    "damage": 7,
+    "intervalS": 0.5,
+    "markS": 2
+  }
+}

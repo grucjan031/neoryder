@@ -1,0 +1,29 @@
+{
+  "id": "empJammer",
+  "name": "Zakłócacz elektroniki",
+  "description": "Wieżyczki i hakerzy zagłuszeni na 6 s; drony wroga tuż poza strefą obrażeń spowolnione na 4 s.",
+  "slot": "grip",
+  "visual": {
+    "shape": "angled",
+    "color": "amber"
+  },
+  "tags": ["#empJammer"],
+  "weaponKinds": ["emp"],
+  "patches": [
+    {
+      "op": "set",
+      "path": "jam.durationS",
+      "value": 6
+    },
+    {
+      "op": "append",
+      "path": "jam.kinds",
+      "value": ["hacker"]
+    },
+    {
+      "op": "set",
+      "path": "jam.slowS",
+      "value": 4
+    }
+  ]
+}

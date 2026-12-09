@@ -1,0 +1,38 @@
+{
+  "kicker": "Nagroda po runie",
+  "title": "Wybierz jedną kartę",
+  "hint": "Nagroda czeka, aż ją odbierzesz. Wybierz kartę myszą albo klawiszami 1, 2, 3 i Enter.",
+  "rarity": {
+    "weapon": "Broń z dropu",
+    "module": "Dodatek",
+    "xp": "Zapas",
+    "data": "Zapas",
+    "legendFragment": "Legenda"
+  },
+  "legendFragmentName": "Fragment: {name}",
+  "legendFragmentDescription": "Fragment {n} z 16. Wybranie karty otwiera Klaser; komplet odblokowuje legendarną broń.",
+  "weaponFallback": "Nowa broń do arsenału.",
+  "fits": "Pasuje do: {weapons}",
+  "fitsMore": "{weapons} i {n} więcej",
+  "slots": {
+    "muzzle": "Wylot",
+    "cell": "Ogniwo",
+    "optic": "Optyka",
+    "grip": "Podwieszenie"
+  },
+  "xpName": "Doświadczenie",
+  "xpDescription": "Dolicza się do poziomu postaci.",
+  "dataName": "Dane",
+  "dataDescription": "Waluta do zakupów w warsztacie.",
+  "amount": "+{n}",
+  "choose": "Odbierz kartę {n}",
+  "claiming": "Zapisuję wybór…",
+  "claimed": "Odebrano: {name}.",
+  "saveError": "Nie udało się zapisać wyboru. Spróbuj jeszcze raz.",
+  "keys": "{choice1} {choice2} {choice3}",
+  "select": "Wybierz",
+  "confirm": "Odbierz",
+  "debugNone": "brak",
+  "debugEmpty": "Brak czekającej nagrody. Użyj: reward roll",
+  "debugUsage": "Użycie: reward claim <numer karty>"
+}

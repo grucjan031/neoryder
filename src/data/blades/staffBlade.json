@@ -1,5 +1,6 @@
 {
   "id": "staffBlade",
+  "hidden": true,
   "model": "blade_staff",
   "timeScale": 1.2,
   "doubleEnded": true,

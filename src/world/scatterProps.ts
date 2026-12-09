@@ -3,7 +3,8 @@ import type { Collider, RigidBody, World } from '@dimforge/rapier3d-compat';
 import type { EntityId, EventBus } from '../core/events';
 import type { Vec3 } from '../core/math';
 import { directionInCone } from '../core/math';
-import type { Tuning } from '../core/tuning';
+import { decorBulletBox } from './bulletBlockers';
+import { tuning as defaults, type Tuning } from '../core/tuning';
 import { CollisionGroup, interactionGroups } from '../physics';
 import type { PropQuat } from './propPhysics';
 
@@ -19,6 +20,8 @@ export interface ScatterSpec {
   model: ScatterModel;
   position: Vec3;
   yaw: number;
+  scale?: number;
+  blocksBullets?: boolean;
 }
 
 /** Stan wywracalnej dekoracji do rysowania: pozycja podstawy modelu i obrót. */
@@ -41,6 +44,8 @@ interface Item {
   previousQuat: PropQuat;
   body: RigidBody | null;
   collider: Collider | null;
+  blocker?: Collider;
+  blockerOffset?: Vec3;
   slowS: number;
   /** Jedna klatka rysowania po zwolnieniu ciała (pozycja końcowa). */
   settle: boolean;
@@ -154,7 +159,21 @@ export class ScatterProps {
       z: spec.position.z,
     };
     const base = { ...spec.position };
+    const box = decorBulletBox(
+      { ...spec, position: { x: 0, y: 0, z: 0 }, yaw: 0 },
+      defaults.physics.bulletBlockerMinThicknessM,
+    );
+    const blockerOffset = box
+      ? { ...box.translation, y: box.translation.y - shape.heightM / 2 }
+      : undefined;
+    const desc = decorBulletBox(
+      spec,
+      defaults.physics.bulletBlockerMinThicknessM,
+    );
+    const blocker = desc ? this.options.world.createCollider(desc) : undefined;
     this.items.push({
+      blocker,
+      blockerOffset,
       model: spec.model,
       center,
       quat,
@@ -301,6 +320,15 @@ export class ScatterProps {
       item.quat.y = q.y;
       item.quat.z = q.z;
       item.quat.w = q.w;
+      if (item.blocker && item.blockerOffset) {
+        const offset = rotate(q, item.blockerOffset);
+        item.blocker.setTranslation({
+          x: p.x + offset.x,
+          y: p.y + offset.y,
+          z: p.z + offset.z,
+        });
+        item.blocker.setRotation(q);
+      }
       const v = body.linvel();
       const w = body.angvel();
       const slow =
@@ -346,7 +374,10 @@ export class ScatterProps {
 
   dispose(): void {
     if (this.disposed) return;
-    for (const item of this.items) this.release(item);
+    for (const item of this.items) {
+      this.release(item);
+      if (item.blocker) this.options.world.removeCollider(item.blocker, false);
+    }
     this.disposed = true;
     for (const off of this.off) off();
     this.off.length = 0;

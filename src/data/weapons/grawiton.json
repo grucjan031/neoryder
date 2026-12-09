@@ -1,0 +1,48 @@
+{
+  "id": "grawiton",
+  "name": "Grawiton",
+  "category": "gadget",
+  "source": "legendary",
+  "fireMode": "lob",
+  "automatic": false,
+  "damage": 0,
+  "fireRateHz": 1,
+  "heatPerShot": 1,
+  "noOverheat": true,
+  "projectileSpeed": 22,
+  "projectileLifetimeS": 2,
+  "spreadDeg": 0,
+  "gravity": 14,
+  "radiusM": 9,
+  "explosionDamage": 220,
+  "chargeCooldownS": 90,
+  "singularity": {
+    "pull": {
+      "radiusM": 12,
+      "durationS": 4,
+      "tickHz": 10,
+      "knockback": 4.5,
+      "crushDps": 22
+    }
+  },
+  "recoilScale": 0.5,
+  "tags": ["#gun", "#grawitacja"],
+  "role": "Jeden ładunek na mapę: czarna kula wciąga wszystkich wrogów w promieniu 12 m na 4 s, miażdży ich i wybucha. W misjach fabularnych ładuje się 90 s.",
+  "model": "emp_pistol",
+  "previewPitch": 0,
+  "ironSight": {
+    "rear": [0, 0.11, 0.039],
+    "front": [0, 0.11, -0.215],
+    "eyeReliefM": 0.39
+  },
+  "grip": {
+    "offset": [-0.0038, -0.006, 0.004],
+    "pose": "gripPistol",
+    "firePose": "gripPistolFire",
+    "support": {
+      "offset": [-0.03, 0.065, 0],
+      "rotation": [0.9, 0.2, -1.1],
+      "pose": "supportPistol"
+    }
+  }
+}

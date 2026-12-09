@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { LOAD_TIMEOUT, waitSimSteps } from './helpers';
+import { LOAD_TIMEOUT, waitSimSteps, claimRunReward } from './helpers';
 
 // Panel debug lil-gui (dev) zasłania prawy dolny róg; ekrany stacji mają tam przyciski.
 test.beforeEach(async ({ page }) => {
@@ -65,6 +65,7 @@ test('naszywki: zwycięstwo daje Pierwsze zwycięstwo w podsumowaniu, panelu kry
   expect(state.unlocked).toContain('pierwsze-zwyciestwo');
   expect(state.counters).toMatchObject({ runs_ended: 1, victories: 1 });
 
+  await claimRunReward(page);
   await page.getByRole('button', { name: 'Wróć do kryjówki' }).click();
   await expect(page).toHaveURL(/scene=hub/);
   await expect
@@ -123,19 +124,19 @@ test('naszywki: komenda debug achievement grant odblokowuje kłódkę w warsztac
   });
   const unlocksTab = page.locator('[data-action=tab][data-tab=unlocks]');
   await unlocksTab.click();
-  const row = page.locator('[data-unlock="blade:staffBlade"]');
+  const row = page.locator('[data-unlock="power:focus"]');
+  await expect(page.locator('[data-unlock="blade:staffBlade"]')).toHaveCount(0);
+  await expect(page.locator('[data-unlock="blade:twinBlades"]')).toHaveCount(0);
   await expect(row).toHaveAttribute('data-status', 'achievement');
-  await expect(row).toContainText('Wymaga naszywki: Taniec ostrza');
+  await expect(row).toContainText('Wymaga naszywki: Głos Rezonansu');
   await expect(row.locator('.achv-lock')).toBeVisible();
   await page.evaluate(() => {
     const game = window.__neoryder;
     game?.command('hub close');
-    game?.command('achievement grant taniec-ostrza');
+    game?.command('achievement grant glos-rezonansu');
     game?.command('hub open workshop');
   });
   await unlocksTab.click();
-  await expect(
-    page.locator('[data-unlock="blade:staffBlade"]'),
-  ).toHaveAttribute('data-status', 'buyable');
+  await expect(row).toHaveAttribute('data-status', 'buyable');
   expect(errors).toEqual([]);
 });

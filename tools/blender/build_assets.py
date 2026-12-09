@@ -26,6 +26,10 @@ from mathutils import Matrix, Vector
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT_DIR = os.path.join(ROOT, "public", "assets", "models")
 PREVIEW_DIR = os.path.join(ROOT, "tools", "blender", "previews")
+sys.path.insert(0, os.path.dirname(__file__))
+import enemies_v2
+import weapons_v2
+
 HAND_POSES = os.path.join(ROOT, "src", "data", "hands", "handPoses.json")
 with open(os.path.join(ROOT, "src", "data", "hands", "bladeGrip.json"), encoding="utf-8") as source:
     BLADE_GRIP = json.load(source)
@@ -457,7 +461,8 @@ def build_enemy_cc0(archetype):
     for obj in list(bpy.context.scene.objects):
         if obj not in (rig, body):
             bpy.data.objects.remove(obj, do_unlink=True)
-    keep = {*ENEMY_CLIPS[archetype], "Walk_Loop", "Jog_Fwd_Loop", "Hit_Chest", "Hit_Head"}
+    role = enemies_v2.ROLE.get(archetype, archetype)
+    keep = {*ENEMY_CLIPS[role], "Walk_Loop", "Jog_Fwd_Loop", "Hit_Chest", "Hit_Head"}
     body.name = "armored_body"
     body.data.materials.clear()
     # Ciemny kombinezon: czerwone płyty i świecące akcenty odcinają się od niego.
@@ -481,7 +486,7 @@ def build_enemy_cc0(archetype):
     rig.parent = root
     body.parent = rig
     # 1.84 m including helmet; executor geometry is 1.2 times this base size.
-    scale = (1.84 / (hi - lo)) * (1.2 if archetype == "executor" else 1)
+    scale = (1.84 / (hi - lo)) * (1.2 if role == "executor" else 1)
     root.scale = (scale,) * 3
     rig.location.z = -lo
     bpy.context.view_layer.update()
@@ -507,6 +512,12 @@ def build_enemy_cc0(archetype):
                   bm_prism(length, r0 * .7, r0, sides=4, top_at_origin=False, offset=(0, 0, length / 2)))
             piece(f"{name}_{i}", bone, bm, RED, tuple(pos), (rx, ry, 0))
             pos = pos + _enemy_rot(rx, ry).to_3x3() @ Vector((0, 0, length * .92))
+
+    if archetype in enemies_v2.ROLE:
+        enemies_v2.dress(sys.modules[__name__], archetype, plate, piece, at)
+        root = _finish_enemy(role, rig, root, scale, keep, before, after)
+        enemies_v2.finish(sys.modules[__name__], archetype)
+        return root
 
     if archetype.startswith("helix_") or archetype == "lind":
         _helix_plates(archetype, plate, piece)
@@ -1258,6 +1269,7 @@ def weapon_root(name, frame, vents, cell, muzzle_pos, extra=(), trim=None, grip=
         "revolver": (0, -0.032, -0.100), "smg": (0, 0.18, 0.012),
         "arc_caster": (0, .18, .012), "cluster_launcher": (0, .20, .012),
         "mag_crossbow": (0, 0.24, 0.012),
+        **weapons_v2.SUPPORT,
     }
     empty("support", parent=root, location=support_positions[name], size=0.025)
     return root
@@ -1323,129 +1335,15 @@ def _chevron(y0, y1, zb, half, h, t):
 
 
 def build_blaster():
-    """Blaster gracza z przegrzaniem: masywny zamek z garbem, tylny radiator V, żebrowana szyna."""
-    frame = bm_merge(
-        # zamek z garbem nad chwytem i ściętym nosem
-        slab([(-0.068, 0.03), (0.17, 0.03), (0.19, 0.046), (0.19, 0.09), (0.172, 0.1), (0.022, 0.1),
-              (0.004, 0.108), (-0.056, 0.108), (-0.068, 0.096)], -0.025, 0.025, ch=0.006),
-        # osłona pod lufą: cięższy przód, klin w dół
-        slab([(0.07, 0.016), (0.196, 0.016), (0.214, 0.03), (0.214, 0.044), (0.07, 0.044)], -0.017, 0.017,
-             ch=0.004),
-        # kabłąk z oknem na spust i przednim hakiem
-        slab([(0.006, 0.03), (0.006, 0.0), (0.06, 0.0), (0.06, -0.03), (0.072, -0.03), (0.072, 0.03),
-              (0.064, 0.03), (0.064, 0.008), (0.056, 0.006), (0.012, 0.006), (0.012, 0.03)], -0.012, 0.012,
-             ch=0.003),
-        lathe([(0.185, 0.021), (0.29, 0.017)], z=0.07),  # lufa
-        lathe([(0.28, 0.021), (0.289, 0.027), (0.318, 0.027), (0.326, 0.021)], z=0.07),  # kołpak lufy
-        _u_sight(-0.046, -0.034, 0.015, 0.104, 0.122, 0.0045, 0.111),  # szczerbinka U na garbie
-        block(-0.004, 0.004, 0.158, 0.178, 0.098, 0.118, taper_top=(1, 0.5)),  # muszka
-        _side_plaque(-0.0285, -0.05, -0.022, 0.058, 0.076),  # plakietka na stalowym panelu
-        *_side_bolts(-0.0285, [(-0.058, 0.053), (-0.058, 0.083), (-0.012, 0.053)]),
-        # żebra tylnego radiatora V na stalowej tarczy (grafit na stali: kontrast z oczu gracza)
-        _chevron(-0.0765, -0.072, 0.04, 0.02, 0.024, 0.005),
-        _chevron(-0.0765, -0.072, 0.074, 0.031, 0.034, 0.005),
-    )
-    grip = block(-0.021, 0.021, -0.05, 0.01, -0.1, 0.03, taper_top=(1.0, 1.15), bevel=0.006)
-    trim = bm_merge(
-        _ribbed_rail(0.03, 0.15, 5, 0.098, 0.103, 0.111, 0.009),  # szyna z poprzecznymi żebrami
-        slab([(-0.066, 0.097), (0.024, 0.097), (0.005, 0.1088), (-0.0555, 0.1088)], -0.0205, 0.0205,
-             ch=0.003),  # stalowa płyta garbu
-        # tylna tarcza radiatora w kształcie V: szersza niż zamek, czytelna sylwetka od tyłu
-        slab_xz([(0.0, 0.03), (0.033, 0.07), (0.033, 0.112), (-0.033, 0.112), (-0.033, 0.07)], -0.0725, -0.067),
-        # duży stalowy panel lewego boku (od strony kamery) i płytka prawa
-        slab([(-0.066, 0.044), (-0.004, 0.044), (-0.004, 0.08), (-0.018, 0.094), (-0.056, 0.094),
-              (-0.066, 0.084)], -0.0285, -0.0245),
-        block(0.0245, 0.0275, -0.062, -0.012, 0.045, 0.088),
-        band(0.298, 0.312, 0.029, 0.003, z=0.07),  # pierścień kołpaka
-        lathe([(0.17, 0.024), (0.19, 0.021)], z=0.07),  # nasada lufy
-        _fpp_trigger(0.035, 0.03),
-        block(-0.023, 0.023, -0.047, 0.007, -0.088, -0.082),  # obejma ogniwa
-        slab([(0.07, 0.044), (0.2, 0.044), (0.2, 0.05), (0.07, 0.05)], -0.012, 0.012),  # listwa osłony
-    )
-    vents = bm_merge(
-        *_vent_bars(4, 0.0, 0.035, 0.018, 0.045, 0.085, 0.027),
-        # kanały rdzenia po obu stronach szyny: energia widoczna z góry
-        block(-0.017, -0.011, 0.032, 0.148, 0.098, 0.1025),
-        block(0.011, 0.017, 0.032, 0.148, 0.098, 0.1025),
-        _chevron(-0.0755, -0.072, 0.056, 0.026, 0.028, 0.005),  # świecące V między żebrami radiatora
-    )
-    cell = block(-0.023, 0.023, -0.045, 0.005, -0.12, -0.092, bevel=0.003)
-    return weapon_root("blaster", frame, vents, cell, (0, 0.33, 0.07), trim=trim, grip=grip)
+    return weapons_v2.build(sys.modules[__name__], "blaster")
 
 
 def build_pistol():
-    """Pistolet: wysoka szczerbinka U z kropkami, świecąca szczelina na zamku, ryflowanie, kurek."""
-    frame = bm_merge(
-        # zamek: ścięty nos i pochylony tył
-        slab([(-0.042, 0.022), (0.118, 0.022), (0.128, 0.03), (0.128, 0.058), (0.112, 0.075),
-              (-0.03, 0.075), (-0.044, 0.06)], -0.02, 0.02, ch=0.004),
-        # szkielet pod zamkiem (osłona z fazą z przodu)
-        slab([(0.0, 0.01), (0.108, 0.01), (0.12, 0.018), (0.12, 0.024), (0.0, 0.024)], -0.015, 0.015, ch=0.003),
-        # kabłąk z oknem na spust
-        slab([(0.002, 0.012), (0.002, 0.0), (0.044, 0.0), (0.052, 0.006), (0.052, 0.012), (0.046, 0.012),
-              (0.046, 0.0065), (0.042, 0.0045), (0.008, 0.0045), (0.008, 0.012)], -0.006, 0.006, ch=0.0015),
-        lathe([(0.12, 0.012), (0.142, 0.012), (0.15, 0.0095)], z=0.052),  # wylot lufy
-        _u_sight(-0.038, -0.024, 0.016, 0.074, 0.1, 0.005, 0.087),  # wysoka szczerbinka U
-        _side_plaque(-0.021, -0.003, 0.015, 0.036, 0.062),  # plakietka na stalowym panelu
-    )
-    grip = block(-0.018, 0.018, -0.04, 0.0, -0.09, 0.02, taper_top=(1.0, 1.2), bevel=0.005)
-    trim = bm_merge(
-        # stalowa wierzchnia zamka: dwie szyny nad świecącą szczeliną
-        slab([(-0.042, 0.06), (0.126, 0.06), (0.11, 0.08), (-0.03, 0.08)], -0.0205, -0.0075, ch=0.003),
-        slab([(-0.042, 0.06), (0.126, 0.06), (0.11, 0.08), (-0.03, 0.08)], 0.0075, 0.0205, ch=0.003),
-        block(-0.003, 0.003, 0.094, 0.106, 0.076, 0.091, taper_top=(1, 0.5)),  # muszka w szczelinie
-        # ryflowanie tyłu zamka: dwa grube skośne żebra
-        *[slab([(y, 0.03), (y + 0.007, 0.03), (y + 0.011, 0.068), (y + 0.004, 0.068)], -0.0235, 0.0235)
-          for y in (-0.036, -0.021)],
-        block(-0.0215, -0.0195, -0.006, 0.018, 0.031, 0.067),  # stalowy panel pod plakietką
-        band(0.136, 0.146, 0.0155, 0.002, z=0.052),  # pierścień wylotu
-        _fpp_trigger(0.025, 0.02, depth=0.018),
-        # tylna płyta zamka: dwie stalowe połówki wokół pionowej świecącej szczeliny
-        block(-0.019, -0.0045, -0.048, -0.042, 0.025, 0.06),
-        block(0.0045, 0.019, -0.048, -0.042, 0.025, 0.06),
-        # kurek z ostrogą nad tyłem zamka
-        slab([(-0.052, 0.046), (-0.041, 0.046), (-0.041, 0.072), (-0.046, 0.081), (-0.053, 0.081),
-              (-0.053, 0.075), (-0.049, 0.069)], -0.007, 0.007, ch=0.002),
-    )
-    vents = bm_merge(
-        *_vent_bars(3, 0.02, 0.03, 0.016, 0.035, 0.065, 0.0215),
-        block(-0.0075, 0.0075, -0.022, 0.108, 0.07, 0.077),  # świecąca szczelina na wierzchu zamka
-        block(-0.0045, 0.0045, -0.047, -0.042, 0.028, 0.046),  # szczelina w tylnej płycie (pod kurkiem)
-        # kropki szczerbinki i muszki (od strony oka)
-        block(-0.0125, -0.0065, -0.0395, -0.0375, 0.089, 0.095),
-        block(0.0065, 0.0125, -0.0395, -0.0375, 0.089, 0.095),
-        block(-0.002, 0.002, 0.0925, 0.0942, 0.081, 0.087),
-    )
-    cell = block(-0.02, 0.02, -0.04, 0.0, -0.1, -0.09, bevel=0.002)
-    return weapon_root("pistol", frame, vents, cell, (0, 0.155, 0.052), trim=trim, grip=grip)
+    return weapons_v2.build(sys.modules[__name__], "pistol")
 
 
 def build_revolver():
-    frame = bm_merge(
-        slab([(-.039, .018), (.064, .018), (.068, .037), (.050, .041),
-              (-.009, .036), (-.014, .064), (-.038, .065)], -.014, .014, ch=.002),
-        lathe([(.064, .015), (.22, .013), (.224, .011)], 6, z=.056),
-        block(-.006, .006, -.026, .217, .068, .075),
-        _u_sight(-.026, -.014, .012, .074, .091, .004, .081),
-        block(-.002, .002, .206, .214, .074, .0845),
-    )
-    # Sześć zagłębień na czole bębna: obrzeże i cofnięte dno każdego gniazda.
-    chambers = []
-    for i in range(6):
-        angle = math.tau * i / 6
-        chambers.append(lathe([(.058, .005), (.061, .005), (.061, .0037), (.0585, .0037)],
-                              8, x=.013 * math.cos(angle), z=.048 + .013 * math.sin(angle)))
-    trim = bm_merge(
-        tube(-.008, .058, .021, .021, 16, z=.048), *chambers,
-        slab([(-.045, .050), (-.033, .052), (-.033, .068), (-.047, .077),
-              (-.052, .073), (-.044, .064)], -.005, .005),
-        _fpp_trigger(.020, .021),
-    )
-    grip = slab([(-.041, -.101), (-.020, -.098), (-.014, -.090), (.003, .019),
-                 (-.026, .029), (-.053, -.080), (-.051, -.094)], -.018, .018, ch=.004)
-    vents = tube(.001, .007, .022, .022, 16, z=.048)
-    cell = block(-.002, .002, .011, .201, .074, .076)
-    return weapon_root("revolver", frame, vents, cell, (0, .225, .056), trim=trim, grip=grip)
+    return weapons_v2.build(sys.modules[__name__], "revolver")
 
 
 def build_smg():
@@ -1633,54 +1531,7 @@ def build_mag_crossbow():
 
 
 def build_rifle():
-    """Karabin: klinowa kolba, żebrowana szyna z uszami celowników, świecące kanały łoża, dźwignia."""
-    frame = bm_merge(
-        slab([(-0.08, 0.0), (0.2, 0.0), (0.2, 0.1), (-0.052, 0.1), (-0.082, 0.072)], -0.025, 0.025,
-             ch=0.006),  # komora
-        slab([(0.06, -0.012), (0.152, -0.012), (0.156, 0.0), (0.056, 0.0)], -0.023, 0.023, ch=0.003),  # gniazdo
-        slab([(0.2, 0.015), (0.4, 0.015), (0.425, 0.03), (0.425, 0.072), (0.41, 0.085), (0.2, 0.085)],
-             -0.022, 0.022, ch=0.005),  # łoże
-        lathe([(0.42, 0.014), (0.575, 0.012)], z=0.05),  # lufa
-        lathe([(0.565, 0.017), (0.574, 0.021), (0.612, 0.021), (0.62, 0.016)], z=0.05),  # tłumik
-        _side_plaque(-0.0285, -0.034, 0.02, 0.042, 0.064),
-        *_side_bolts(-0.0285, [(-0.058, 0.03), (-0.058, 0.074), (0.046, 0.03)]),
-    )
-    grip = bm_merge(
-        # kolba klinowa: górna linia przedłuża komorę, spód ścięty ku chwytowi
-        _taper_x(slab([(-0.222, -0.045), (-0.198, -0.045), (-0.12, 0.012), (-0.078, 0.02), (-0.078, 0.085),
-                       (-0.222, 0.088)], -0.02, 0.02, ch=0.005), -0.1, -0.222, 0.8),
-        block(-0.018, 0.018, -0.07, -0.02, -0.11, 0.0, taper_top=(1.0, 1.2)),  # chwyt
-        block(-0.0175, 0.0175, -0.228, -0.214, -0.042, 0.09, bevel=0.004),  # gumowa stopka
-    )
-    trim = bm_merge(
-        slab([(-0.07, 0.084), (0.2, 0.084), (0.2, 0.1008), (-0.052, 0.1008)], -0.0255, 0.0255,
-             ch=0.004),  # stalowa górna komora
-        _ribbed_rail(0.0, 0.24, 8, 0.1, 0.105, 0.113, 0.0085),  # szyna z poprzecznymi żebrami
-        _u_sight(0.018, 0.034, 0.015, 0.11, 0.138, 0.0045, 0.122),  # tylny celownik: uszy i wycięcie
-        # muszka w uszach ochronnych
-        slab_xz([(-0.013, 0.11), (0.013, 0.11), (0.013, 0.136), (0.007, 0.136), (0.007, 0.118),
-                 (0.002, 0.118), (0.002, 0.13), (-0.002, 0.13), (-0.002, 0.118), (-0.007, 0.118),
-                 (-0.007, 0.136), (-0.013, 0.136)], 0.2, 0.214),
-        *_fpp_plate(0.0255, -0.07, 0.06, 0.02, 0.085),  # płyty komory
-        block(-0.0055, 0.0055, 0.214, 0.398, 0.084, 0.091),  # grzbiet łoża między kanałami
-        band(0.598, 0.612, 0.0235, 0.003, z=0.05),  # czoło tłumika
-        block(-0.018, 0.018, -0.17, -0.1, 0.07, 0.09, taper_top=(0.8, 0.9)),  # poduszka policzkowa
-        block(-0.034, 0.034, -0.074, -0.062, 0.093, 0.1, bevel=0.002),  # dźwignia przeładowania (T)
-        block(-0.018, -0.0105, -0.058, -0.004, 0.099, 0.108),  # grzbiety okna rdzenia na komorze
-        block(0.0105, 0.018, -0.058, -0.004, 0.099, 0.108),
-        _fpp_trigger(-0.005, 0.0),
-    )
-    vents = bm_merge(
-        *_vent_bars(4, 0.24, 0.045, 0.022, 0.03, 0.07, 0.0235),
-        block(-0.0155, -0.0085, 0.216, 0.396, 0.082, 0.0875),  # kanały rdzenia na wierzchu łoża
-        block(0.0085, 0.0155, 0.216, 0.396, 0.082, 0.0875),
-        block(-0.0015, 0.0015, 0.1995, 0.201, 0.124, 0.13),  # kropka muszki
-        block(-0.0105, 0.0105, -0.056, -0.006, 0.099, 0.104),  # okno rdzenia na wierzchu komory
-    )
-    # ogniwo jak magazynek: pochylony do przodu, lekko wygięty
-    cell = slab([(0.07, 0.0), (0.14, 0.0), (0.145, -0.05), (0.148, -0.096), (0.088, -0.1), (0.077, -0.05)],
-                -0.019, 0.019, ch=0.003)
-    return weapon_root("rifle", frame, vents, cell, (0, 0.625, 0.05), trim=trim, grip=grip)
+    return weapons_v2.build(sys.modules[__name__], "rifle")
 
 
 def build_scatter():
@@ -5688,7 +5539,8 @@ def attach_hand_item(hand, item, socket_name):
 def _weapon_grips():
     """Pole `grip` z danych broni, według nazwy modelu (jak weaponGripOfModel w grze)."""
     folder = os.path.join(ROOT, "src", "data", "weapons")
-    grips = {}
+    with open(os.path.join(os.path.dirname(__file__), "weapons_v2_calibration.json"), encoding="utf-8") as source:
+        grips = {model: entry["grip"] for model, entry in json.load(source).items()}
     for name in sorted(os.listdir(folder)):
         with open(os.path.join(folder, name), encoding="utf-8") as source:
             data = json.load(source)
@@ -5772,10 +5624,10 @@ def render_hand_previews():
     hand_preview("hand_grip_blade_inner.png", target=(0, 0.03, -0.1), direction=(-0.4, 1, -0.35), span=0.32)
 
     # Broń palna: chwyt dopasowany do modelu (pole `grip` w src/data/weapons/*.json), jak FppBlaster.
-    for model, builder in (("pistol", build_pistol), ("blaster", build_blaster), ("rifle", build_rifle),
+    for model, builder in (*weapons_v2.builders(sys.modules[__name__]).items(),
                            ("scatter", build_scatter), ("sniper_rifle", build_sniper_rifle),
                            ("beam", build_beam), ("emp_launcher", build_emp_launcher),
-                           ("revolver", build_revolver), ("smg", build_smg), ("mag_crossbow", build_mag_crossbow)):
+                           ("smg", build_smg), ("mag_crossbow", build_mag_crossbow)):
         reset_scene()
         item = builder()
         right, left, two = _hold_weapon(item, model)
@@ -5855,14 +5707,12 @@ def main() -> None:
         "enemy_drone": build_enemy_drone,
         "enemy_turret": build_enemy_turret,
         "plasma_blade": build_plasma_blade,
-        "blaster": build_blaster,
-        "pistol": build_pistol,
-        "rifle": build_rifle,
+        **enemies_v2.builders(sys.modules[__name__]),
+        **weapons_v2.builders(sys.modules[__name__]),
         "scatter": build_scatter,
         "sniper_rifle": build_sniper_rifle,
         "beam": build_beam,
         "emp_launcher": build_emp_launcher,
-        "revolver": build_revolver,
         "smg": build_smg,
         "arc_caster": build_arc_caster,
         "cluster_launcher": build_cluster_launcher,
@@ -5901,6 +5751,8 @@ def main() -> None:
                 hand_preview(f"{name}.png", target=(0, 0, 0.065), span=0.61)
             else:
                 render_preview(root, os.path.join(preview_dir, f"{name}.png"))
+                if name in weapons_v2.MODELS:
+                    weapons_v2.render_profiles(sys.modules[__name__], root)
         tris = sum(len(p.vertices) - 2 for o in [root, *root.children_recursive] if o.type == "MESH"
                    for p in o.data.polygons)
         print(f"[neoryder] built {name} tris={tris}")

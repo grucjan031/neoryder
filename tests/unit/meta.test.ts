@@ -258,8 +258,7 @@ describe('MetaManager zakupy i ekwipunek', () => {
     });
     expect(meta.serialize()).toEqual(state);
     meta.debugUnlockAll();
-    meta.setLoadout({ ...meta.state.loadout, blade: 'twinBlades' });
-    expect(meta.state.loadout.blade).toBe('twinBlades');
+    meta.setLoadout(meta.state.loadout);
     expect(meta.serialize().loadout.modules.beam).toEqual([
       'collimator',
       'incendiary',

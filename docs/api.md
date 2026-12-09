@@ -1,5 +1,16 @@
 # API między modułami (kontrakty)
 
+## Strefy trafienia wroga
+
+Pole `zone` w hurtboksie określa głowę, klatkę piersiową, miednicę lub kończynę humanoida.
+
+## Kolizja oprawy ze strzałami
+
+`addBulletBlockers(world, decor, minThickness)` tworzy statyczne obrysy materiałów
+z danych modelu i transformacji instancji. Grupa `BulletBlocker` przyjmuje
+zapytania obu drużyn pocisków. Promienie linii strzału AI używają grupy pocisku.
+Instancja może nadpisać klasyfikację modelu polem `blocksBullets`.
+
 ## Dekoracyjni więźniowie — run14
 
 `RoomDefinition.inmates?: InmateDefinition[]` (`world/inmateSchema.ts`) opisuje
@@ -345,6 +356,17 @@ Nadprzewodnik używa wariantu +20% `projectileSpeed`, −15% `heatPerShot`:
 istniejące efekty synergii nie dają bonusu do obrażeń tego samego celu z `overload`.
 Warsztat pokazuje grupę Moduły i selektory slotów przy wybranych broniach;
 zmiana wywołuje `setLoadout` i zapis meta. Usunięcie broni usuwa jej przypisania.
+
+## Nagroda po runie — wybór 1 z 3 kart
+
+Kod: `src/progression/runRewardCards.ts`, dane `src/data/meta/runRewards.json` (zod), UI `src/ui/runRewardChoice.ts`.
+
+- `RewardCard` (`src/core/metaTypes.ts`) to unia po `kind`: `weapon { weaponId }`, `module { moduleId, fits }`, `xp { amount }`, `data { amount }`; każda ma unikalne `id` w wyborze. Nowy rodzaj (np. `legendFragment`) = nowy wariant + schemat w `rewardCardSchema` + gałąź w `rollRunRewardCards`, `claimRewardCard` i `rewardCardView` (kompilator pilnuje kompletności).
+- `rollRunRewardCards(state: { unlocks, outcome, rewardMult }, rng, config): RewardCard[]` — czysta, deterministyczna.
+- `MetaState.pendingRewardChoice?: { runId, cards } | null` (zapis v9). `applyRun` losuje karty (`Rng(seed).fork('rewardCards:<runId>')`) poza misjami fabularnymi; nieodebrany wybór nie jest nadpisywany.
+- `MetaManager.claimRunRewardCard(runId, cardId): RewardCard | null` (idempotentne: brak wyboru tego runu = `null`), `debugRollRewardChoice()`.
+- Zdarzenie `reward_card_claimed { runId, card }`. Komendy debug: `reward roll`, `reward claim <n>`, `reward legendary`, `legend give|reset`, `klaser`. Zdarzenia Klasera: `legend_completed { legendId, unlock }`, `head_beam { owner, from, to[] }`, `singularity_opened/closed` (zob. `docs/systems/klaser.md`).
+- Bronie `source: "drop"` odrzuca `buyUnlock` („Ta broń wypada tylko z nagrody po runie.”).
 
 ## Chwyt i rzut (F2-09)
 
@@ -912,8 +934,13 @@ power_denied: { power: string; user: EntityId; reason: 'no_energy' | 'cooldown' 
 power_released: { power: string; user: EntityId }; // F2-09: odnowienie od puszczenia
 
 // wrogowie (#08)
-enemy_telegraph: { id: EntityId; kind: string; durationS: number };
+enemy_telegraph: { id: EntityId; kind: string; durationS: number; point?: Vec3 }; // B-Z17: point = źródło dźwięku przestrzennego (kind 'blink', 'blinkArrive' i 'hatch' z B-Z19)
+enemy_footstep: { id: EntityId; point: Vec3 }; // B-Z17: krok ukrytego Cienia co `cloak.stepM` drogi, słyszalny i w napisach
 enemy_stunned: { id: EntityId; durationS: number };
+enemy_healed: { id: EntityId; sourceId: EntityId; amount: number }; // B-Z13: wiązka Sanitariusza, co krok symulacji; amount = faktycznie odnowione HP
+enemy_shielded: { id: EntityId; sourceId: EntityId; amount: number }; // B-Z15: Osłaniacz nałożył tarczę o wytrzymałości amount na wroga id
+enemy_shield_down: { id: EntityId; sourceId: EntityId; reason: 'broken' | 'sourceDied' | 'targetDied' | 'outOfRange' }; // B-Z15: tarcza wroga id zniknęła
+enemy_summoned: { id: EntityId; sourceId: EntityId; enemyId: string }; // B-Z15: Wzywacz sourceId przyzwał wroga id (nie wchodzi do licznika fali)
 
 // arena (#16)
 wave_started: { wave: number; count: number };
@@ -1398,10 +1425,38 @@ Boss z `counterOnReflect` po trafieniu własnym odbitym pociskiem emituje
 `projectileSpeed`, `projectileLifetimeS`, `stallS`, `vulnerableMult`, pola ciężkiego pocisku);
 `fan` i `malfunction` mają opcjonalne `visualScale`, `projectileTags`, `explode`.
 `bossSchema`: `view: 'scrapMech'` (widok bez GLB, `createEnemyView`), `alternateMuzzle`.
-`droneFields`: `look` (`scrapBot` | `kamikaze`) i `kamikaze` (`triggerM`, `blastRadiusM`, `fuseS`,
+`droneFields`: `look` (`scrapBot` | `kamikaze` | `bomb`) i `kamikaze` (`triggerM`, `blastRadiusM`, `fuseS`,
 `weaveRadS`). `enemySchema.bossMinion`. `ProjectileSpec.visualScale`; `forEachActive` podaje ją
 jako piąty argument. Telegrafy `enemy_telegraph.kind` = `'swarm'` / `'malfunction'`. Debug:
 `boss respawn [id]` w `RoomScene`.
+
+**B-Z11.** Mechaniki specjalne Szturmowca (`kind: 'assaulter'`, najwyżej jedna na wroga): opcjonalne bloki
+`explode { armRangeM, fuseS, radiusM, damage, falloff, hurtsEnemies }`,
+`leap { minRangeM, maxRangeM, windupS, airS, apexM, hitRadiusM, damage, landRecoverS, cooldownS }`,
+`charge { minRangeM, maxRangeM, windupS, speedMS, maxDistanceM, damage, knockback, wallStunS, cooldownS }`.
+`EnemySnapshot.move?: EnemyMoveState` (`kind` `fuse|leap|charge`, `phase` `windup|air|run|recover`, `t`,
+`durationS`, `from`/`to`, `dir`, `travelledM`, `radiusM`, `lengthM`) — widok rysuje z niego zapowiedzi.
+`enemy_telegraph.kind: 'fuse'` (Kamikadze; dźwięk `telegraphFuse`) i `'heavy'` (doskok, szarża).
+Wspólny wybuch wrogów: `detonateBlast(bus, damage, spec, targets)` w `src/enemies/explosion.ts`
+(emituje `explosion`; tagi `#explosion` + `#kamikaze` dla drona, `#bomber` dla Kamikadze).
+`droneFields.look` ma wartość `bomb`.
+
+**B-Z14.** Ładunki strzelców (`kind: 'gunner'`, najwyżej jeden blok na wroga): opcjonalne bloki
+`grenade { minRangeM, maxRangeM, speedMS, apexM, fuseS, scatterM, leadFactor, hp, hitRadiusM, noLosCooldownScale, radiusM, damage, falloff, hurtsEnemies }`,
+`mortar { minRangeM, maxRangeM, markS, apexM, radiusM, damage, falloff, hurtsEnemies }`,
+`rocket { speedMS, turnRateDegS, lifetimeS, hp, hitRadiusM, triggerM, minRangeM, radiusM, damage, falloff, hurtsEnemies }`,
+`mines { intervalS, maxMines, armS, triggerM, beepS, despawnS, placeAheadM, hp, hitRadiusM, radiusM, damage, falloff, hurtsEnemies }`.
+`EnemyDependencies.ordnance?: OrdnanceSystem` (`src/enemies/ordnance.ts`; tworzy go `EnemyManager`, pole
+`manager.ordnance`): `throwGrenade`, `fireMortar`, `fireRocket`, `placeMine`, `items: OrdnanceItem[]`
+(stan serializowalny: `kind` `grenade|shell|rocket|mine`, `phase` `flight|fuse|arming|armed|beep`, `ageS`, `durationS`,
+`position`, `to`, `dir`, `blast`), `minesOf(owner)`, `clear()`. Ładunek z `hp` jest encją drużyny `enemy`
+(rodzaj `ordnance`) z sensorem w grupie `Enemy` i hurtboxem, więc trafia go każda broń gracza; zestrzelony
+(`damage_dealt.killed`, bez `enemy_killed`) wybucha w miejscu. Pocisk moździerza nie ma ciała (nie do zestrzelenia).
+Wybuch przez `detonateBlast` z tagami `#explosion` + `#grenade|#shell|#rocket|#mine`. Telegrafy
+`enemy_telegraph` (`id` = id ładunku): `grenade`, `mortar`, `rocket`, `mineArm`, `mineBeep` (dźwięki
+`telegraphGrenade|Mortar|Rocket|MineBeep`). `tuning.enemies.ordnance` (limit naraz, odcinki toru, minimalny lot).
+Widok: `OrdnanceView` (`src/vfx/ordnanceView.ts`), tworzony w scenach z `manager.ordnance`. Zapytanie
+`enemyMoves` zwraca też ładunki. Przyczyna porażki `ordnance` (`src/data/ui/defeat.pl.json`).
 
 **F3-17.** Wzorce `summon` (`enemyId`, `count`, `maxMinions`, `placement`, `radiusM`) i `shield`
 (`durability`, `durationS`, `stunS`, `vulnerableS`, `vulnerableMult`); telegrafy
@@ -3083,3 +3138,79 @@ Opcjonalny wpis `setPieces[]` z rodzajem `searchlight` przyjmuje pozycję osi w 
   i `resetTalents()` naprawiają zestaw (`repairWeaponLoadout`).
 - `loadoutSchema.weapons`: 1–3 wpisy na wejściu, po transformacji najwyżej 2 (główna + podręczna
   albo dwie główne), kolejność znormalizowana.
+
+## Strzelanie B-Z1
+
+`PlayerController.applyAimKick(pitchDeg, yawDeg)` obraca kierunek symulacji w stopniach.
+`recoverAimKick(deg)` cofa do podanego kąta nieskompensowanego odrzutu pionowego.
+`PlayerController.weaponMovement` odczytuje stan ruchu, sprintu i lotu dla broni.
+`damage_dealt.distanceM?: number` przekazuje przebytą drogę pocisku lub dystans promienia przy trafieniu.
+`enemy_killed.headshot?: boolean` oznacza zabójcze trafienie w głowę. Licznik runu przyznaje premię właścicielowi zabójstwa z tagiem `#gun`.
+`weapon_spread` przekazuje HUD pola `owner` i `halfAngleDeg`.
+
+### Obrażenia jednostek latających
+
+`EntityRegistry.setKindTags(kind, tags)` rejestruje klasyfikację rodzaju encji na podstawie definicji wroga. `DamageInfo.tagMultipliers` mnoży bazowe obrażenia po zastosowaniu `outgoing`, po jednym razie dla każdego pasującego tagu celu. Dron przeciwnika i haker mają tag `#drone`.
+
+### Zestrzelenie jednostki drużyny gracza
+
+`DamageSystem.register(id, health, { deathEvent: 'none' })` zachowuje drużynę encji i reguły trafień sojuszniczych. Przy śmiertelnym trafieniu emituje kolejno `damage_dealt` z `killed: true` i `health_changed` z zerowym HP. Zdarzenie kończące życie gracza lub wroga wymaga domyślnego trybu `deathEvent: 'default'`.
+## Dron sojusznika (B-Z5)
+
+`MetaManager.equipDroneModule(id)` sprawdza odblokowanie oraz zgodność slotu i rdzenia. `loadout().drone` zawiera samodzielną kopię wyboru. `DamageTargetOptions.tagMultipliers` ustawia mapę źródła używaną przy braku mapy w trafieniu. Medyk emituje `health_changed` z opcjonalnym polem `tags: ['#drone_heal']` po wywołaniu `Health.heal`.
+
+
+## Gadżety (slot 4, B-Z4)
+
+```ts
+// Zdarzenia (src/core/events.ts)
+gadget_stun_bolt: { owner: EntityId; segments: { from: Vec3; to: Vec3 }[] }; // segment 0: wylot -> trafienie, dalej łańcuch
+gadget_emp_wave: { owner: EntityId; origin: Vec3; dir: Vec3; radiusM: number; coneDeg: number };
+gadget_charge: { owner: EntityId; weapon: string; remainingS: number; totalS: number }; // co >=0,1 s i przy 0
+
+// Definicja broni: opcjonalne chargeCooldownS (odnowienie zamiast ciepła), fireMode 'stun' | 'emp'.
+// WeaponDeps.gadget?: { statuses: Pick<StatusSystem,'apply'>; kindOf(id): string | undefined; tagsOf(id): ReadonlySet<string> | undefined }
+// Weapon.chargeRemainingS: number; akcja wejścia 'weapon4'.
+// weaponSlots: gadgetOf, equipGadget, unequipWeapon(weapons, id, categoryOf), klasa slotu 'gadget'.
+```
+
+## Leczenie wiązką Sanitariusza (B-Z13)
+
+```ts
+// src/enemies/types.ts
+interface AllyView { id: EntityId; position: Vec3; health: number; maxHealth: number; boss: boolean; chestY: number }
+EnemyDependencies.allies?(): readonly AllyView[]; // żywi wrogowie ze zdrowiem; dostarcza EnemyManager
+EnemySnapshot.healBeam?: { target: EntityId; to: Vec3; feet: Vec3 }; // tylko widok; brak = nie leczy
+
+// Zdarzenie (src/core/events.ts): co krok wiązki, amount = faktycznie odnowione HP
+enemy_healed: { id: EntityId; sourceId: EntityId; amount: number };
+
+// Dane archetypu `medic` (enemySchema): opcjonalny blok `heal`
+// { rangeM, hpPerS, minMissingFrac, maxChannelS, cooldownS, requiresLos, selfHeal, interruptDamageFrac = 0.15, seekRangeM? }
+```
+
+Leczenie idzie przez `Health.heal` celu i towarzyszy mu `health_changed` z `tags: ['#heal']`. Bossów wiązka nie leczy. Dane wroga mają opcjonalne `requiresCompany: boolean`; `enemyRequiresCompany(id)` (`sectorSchema.ts`) czyta je dla `planWaves`, który nie losuje takiego wroga do pustej fali. Bez bloku `heal` archetyp `medic` rzuca truciznę jak dotąd.
+
+## Wsparcie wrogów (B-Z15)
+
+```ts
+// src/enemies/enemySchema.ts: opcjonalne bloki
+// support: { panicRangeM, followM }                  // wymagany dla kind: 'support'
+// shieldAlly: { variant: 'bubble', rangeM, shieldHp, cooldownS, target }
+//           | { variant: 'screen', rangeM, standoffM, reassignS, offHeightM }   // screen tylko dla drone
+// aura: { radiusM, moveSpeedMult, cooldownMult, exitMarginM }
+// summonAllies: { intervalS, firstDelayS, telegraphS, count, maxAlive, enemyId, radiusM, heightM }
+// deployTurret: { minRangeM, maxRangeM, deployS, interruptDamageFrac, interruptStunS, maxTurrets, turretId, placeAheadM, cooldownS, coverTimeoutS }
+
+// src/enemies/types.ts
+interface AllyView { /* jak w B-Z13 oraz: */ defId: string; kind: string; stats?: Stats }
+EnemyDependencies.support?: SupportHub; // tarcze (addGuard), aury (Stats), kotwice dronów-tarcz
+EnemySnapshot.support?: SupportSnapshot; // tylko widok i debug
+
+// Zdarzenia (src/core/events.ts)
+enemy_shielded: { id; sourceId; amount };
+enemy_shield_down: { id; sourceId; reason: 'broken' | 'sourceDied' | 'targetDied' | 'outOfRange' };
+enemy_summoned: { id; sourceId; enemyId: string };
+```
+
+Tarcze idą przez `DamageSystem.addGuard` (pochłaniają obrażenia gracza, nie `#status` ani `#hazard`). Aura dodaje `StatModifier` ze źródłem `aura:<id>` (`moveSpeed` mult, `attackSpeed` mult 1/cooldownMult); `attackRate(stats)` (`supportAura.ts`) skraca odnowienia. Wrogowie przyzwani przez `deps.spawnEnemy` nie wchodzą do licznika fali. Zapowiedzi: `enemy_telegraph` `kind` `shield|summon|deploy`.

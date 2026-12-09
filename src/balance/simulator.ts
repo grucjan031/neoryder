@@ -234,8 +234,10 @@ export function simulate(
       ? [
           'rangeM' in attack.definition
             ? attack.definition.rangeM
-            : attack.definition.projectileSpeed *
-              attack.definition.projectileLifetimeS,
+            : 'projectileSpeed' in attack.definition
+              ? attack.definition.projectileSpeed *
+                attack.definition.projectileLifetimeS
+              : attack.definition.radiusM,
         ]
       : attack.kind === 'blade'
         ? [...attack.definition.combo, attack.definition.heavy].map(
@@ -738,11 +740,17 @@ export function runBalance(options: SimulationOptions = {}): BalanceResult {
   const bosses = definitions.filter((definition) => definition.kind === 'boss');
   const warnings: string[] = [];
   const candidates: { id: string; name: string; attack: Attack }[] = [
-    ...[...weaponDefinitions.values()].map((definition) => ({
-      id: definition.id,
-      name: definition.name,
-      attack: { kind: 'weapon' as const, definition },
-    })),
+    // Gadżety (slot 4) nie mają ciągłego tempa strzału, a legendy przebijają całą linię — poza tabelą TTK.
+    ...[...weaponDefinitions.values()]
+      .filter(
+        (definition) =>
+          definition.category !== 'gadget' && definition.source !== 'legendary',
+      )
+      .map((definition) => ({
+        id: definition.id,
+        name: definition.name,
+        attack: { kind: 'weapon' as const, definition },
+      })),
     ...damagingPowerIds([...powerDefinitions.keys()], warnings).map((id) => ({
       id,
       name: powerDefinitions.get(id)!.name,

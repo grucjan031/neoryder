@@ -1,0 +1,59 @@
+{
+  "id": "ram",
+  "threatCost": 4,
+  "kind": "assaulter",
+  "model": "enemy_ram",
+  "grabbable": true,
+  "maxHealth": 100,
+  "moveSpeed": 3.6,
+  "turnRateDegS": 240,
+  "attackRange": 2,
+  "telegraphS": 0.7,
+  "swingActiveS": 0.14,
+  "recoveryS": 0.8,
+  "cooldownS": 1.4,
+  "damage": 20,
+  "knockbackResist": 0.8,
+  "stunOnHeavyS": 0.8,
+  "repathJitter": 0.15,
+  "flankDistanceM": 4.5,
+  "body": {
+    "height": 1.8,
+    "halfHeight": 0.42,
+    "radius": 0.42,
+    "centerY": 1.05,
+    "headY": 1.65,
+    "headRadius": 0.22,
+    "headMultiplier": 1.5,
+    "controllerOffset": 0.02,
+    "knockbackDamping": 8,
+    "attackHalfWidth": 0.7,
+    "attackHalfHeight": 0.65
+  },
+  "animation": {
+    "strideM": 1.8,
+    "clipStrideM": {
+      "Walk_Loop": 1.41,
+      "Jog_Fwd_Loop": 4.61
+    },
+    "walkAngle": 0.5,
+    "telegraphAngle": -1.2,
+    "swingAngle": 1.0,
+    "elbowAngle": -1,
+    "stunAngle": 0.3,
+    "pulseHz": 6,
+    "pulseScale": 0.4
+  },
+  "charge": {
+    "minRangeM": 5,
+    "maxRangeM": 14,
+    "windupS": 0.7,
+    "speedMS": 11,
+    "maxDistanceM": 16,
+    "damage": 30,
+    "knockback": 9,
+    "knockbackS": 0.25,
+    "wallStunS": 2,
+    "cooldownS": 5
+  }
+}

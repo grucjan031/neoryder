@@ -501,6 +501,7 @@
   text-align: left;
   color: var(--c-accent);
 }
+.workshop[data-tab='drone'],
 .workshop[data-tab='squad'] {
   grid-template-columns: minmax(9rem, 14rem) minmax(0, 1fr);
 }
@@ -550,6 +551,7 @@
   min-height: 44px;
 }
 @media (max-width: 700px) {
+  .workshop[data-tab='drone'],
   .workshop[data-tab='squad'] {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr);
@@ -668,4 +670,44 @@
 }
 .workshop__gun-slot + .workshop__gun-slot {
   margin-top: var(--sp-2);
+}
+
+.workshop__rating {
+  display: grid;
+  grid-template-columns: minmax(7em, 1fr) 2fr;
+  align-items: center;
+  gap: 0.75rem;
+}
+.workshop__rating meter {
+  width: 100%;
+  accent-color: #efbf70;
+}
+
+.workshop__drone {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  align-items: start;
+  gap: var(--sp-3);
+}
+.workshop__drone canvas {
+  grid-column: 1;
+  width: 100%;
+}
+.workshop__drone [data-slot='core'] {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+.workshop__drone [data-slot='base'] {
+  grid-column: 1;
+  grid-row: 2;
+}
+@media (max-width: 700px) {
+  .workshop__drone {
+    display: flex;
+    flex-direction: column;
+  }
+  .workshop__drone > * {
+    width: 100%;
+  }
 }

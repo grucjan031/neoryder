@@ -81,8 +81,14 @@
     {
       "spawnIntervalS": 0.7,
       "groups": [
-        { "enemy": "chimera", "count": 1 },
-        { "enemy": "hunter", "count": 1 },
+        {
+          "enemy": "chimera",
+          "count": 1
+        },
+        {
+          "enemy": "hunter",
+          "count": 1
+        },
         {
           "enemy": "assaulter",
           "count": 3
@@ -136,6 +142,10 @@
         {
           "enemy": "turret",
           "count": 1
+        },
+        {
+          "enemy": "grenadier",
+          "count": 1
         }
       ]
     },
@@ -157,6 +167,26 @@
         {
           "enemy": "sniper",
           "count": 1
+        },
+        {
+          "enemy": "bladeDancer",
+          "count": 1
+        },
+        {
+          "enemy": "bomber",
+          "count": 2
+        },
+        {
+          "enemy": "warden",
+          "count": 1
+        },
+        {
+          "enemy": "monk",
+          "count": 1
+        },
+        {
+          "enemy": "spotter",
+          "count": 1
         }
       ]
     },
@@ -177,6 +207,42 @@
         },
         {
           "enemy": "hacker",
+          "count": 1
+        },
+        {
+          "enemy": "heavyGunner",
+          "count": 1
+        },
+        {
+          "enemy": "leaper",
+          "count": 1
+        },
+        {
+          "enemy": "minelayer",
+          "count": 1
+        },
+        {
+          "enemy": "signaler",
+          "count": 1
+        },
+        {
+          "enemy": "shade",
+          "count": 1
+        },
+        {
+          "enemy": "swarmNest",
+          "count": 1
+        },
+        {
+          "enemy": "tunnelRat",
+          "count": 2
+        },
+        {
+          "enemy": "bastion",
+          "count": 1
+        },
+        {
+          "enemy": "broodMother",
           "count": 1
         }
       ]
@@ -202,6 +268,30 @@
         },
         {
           "enemy": "turret",
+          "count": 1
+        },
+        {
+          "enemy": "shotgunner",
+          "count": 1
+        },
+        {
+          "enemy": "crawler",
+          "count": 2
+        },
+        {
+          "enemy": "bombDrone",
+          "count": 1
+        },
+        {
+          "enemy": "caller",
+          "count": 1
+        },
+        {
+          "enemy": "chainer",
+          "count": 1
+        },
+        {
+          "enemy": "jammer",
           "count": 1
         }
       ]
@@ -232,6 +322,38 @@
         {
           "enemy": "hacker",
           "count": 1
+        },
+        {
+          "enemy": "pistolero",
+          "count": 1
+        },
+        {
+          "enemy": "ram",
+          "count": 1
+        },
+        {
+          "enemy": "engineer",
+          "count": 1
+        },
+        {
+          "enemy": "blinker",
+          "count": 1
+        },
+        {
+          "enemy": "spider",
+          "count": 1
+        },
+        {
+          "enemy": "flamer",
+          "count": 1
+        },
+        {
+          "enemy": "absorber",
+          "count": 1
+        },
+        {
+          "enemy": "broodMother",
+          "count": 1
         }
       ]
     },
@@ -260,6 +382,46 @@
         },
         {
           "enemy": "turret",
+          "count": 1
+        },
+        {
+          "enemy": "poisoner",
+          "count": 1
+        },
+        {
+          "enemy": "carapace",
+          "count": 1
+        },
+        {
+          "enemy": "rocketeer",
+          "count": 1
+        },
+        {
+          "enemy": "shieldDrone",
+          "count": 1
+        },
+        {
+          "enemy": "illusionist",
+          "count": 1
+        },
+        {
+          "enemy": "laserTurret",
+          "count": 1
+        },
+        {
+          "enemy": "crusher",
+          "count": 1
+        },
+        {
+          "enemy": "bastion",
+          "count": 1
+        },
+        {
+          "enemy": "spotter",
+          "count": 1
+        },
+        {
+          "enemy": "colossus",
           "count": 1
         }
       ]
@@ -294,6 +456,54 @@
         {
           "enemy": "turret",
           "count": 2
+        },
+        {
+          "enemy": "mortarman",
+          "count": 1
+        },
+        {
+          "enemy": "warden",
+          "count": 1
+        },
+        {
+          "enemy": "engineer",
+          "count": 1
+        },
+        {
+          "enemy": "shade",
+          "count": 1
+        },
+        {
+          "enemy": "blinker",
+          "count": 1
+        },
+        {
+          "enemy": "sentinelMech",
+          "count": 1
+        },
+        {
+          "enemy": "swarmNest",
+          "count": 1
+        },
+        {
+          "enemy": "netter",
+          "count": 1
+        },
+        {
+          "enemy": "colossus",
+          "count": 1
+        },
+        {
+          "enemy": "jammer",
+          "count": 1
+        },
+        {
+          "enemy": "absorber",
+          "count": 1
+        },
+        {
+          "enemy": "bastion",
+          "count": 1
         }
       ]
     }

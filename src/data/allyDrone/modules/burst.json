@@ -1,0 +1,11 @@
+{
+  "id": "burst",
+  "name": "Emiter szybkostrzelny",
+  "description": "4 obrażenia co 0,2 s.",
+  "slot": "weapon",
+  "role": "gunship",
+  "stats": {
+    "damage": 4,
+    "intervalS": 0.2
+  }
+}

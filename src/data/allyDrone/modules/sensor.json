@@ -1,0 +1,7 @@
+{
+  "id": "sensor",
+  "name": "Czujnik dalekiego zasięgu",
+  "description": "Zwiększa zasięg o 25%.",
+  "slot": "utility",
+  "stats": { "rangeScale": 1.25 }
+}

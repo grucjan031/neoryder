@@ -5,7 +5,8 @@
     "src/ui/sceneMenu.ts",
     "src/ui/mapTestScreen.ts",
     "src/ui/metaCommands.ts",
-    "src/ui/replaySession.ts"
+    "src/ui/replaySession.ts",
+    "src/ui/bugShot.ts"
   ],
   "literals": [
     {

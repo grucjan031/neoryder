@@ -189,23 +189,22 @@ describe('animacja bossa', () => {
     return { enemy, view, find };
   }
 
-  it('tempo chodu zależy od prędkości, w bezruchu gra klip Idle', async () => {
+  it('faza chodu wynika z przebytego dystansu, w bezruchu dominuje klip Idle', async () => {
     const { enemy, view, find } = await bossView();
     enemy.current.state = 'chase';
     enemy.current.speed = chief.moveSpeed;
+    const stride =
+      chief.animation!.clipStrideM?.Walk_Loop ?? chief.animation!.strideM!;
+    enemy.current.distance = stride / 2;
     view.render(1);
     const walk = find('Walk_Loop');
-    const full =
-      (walk.getClip().duration * chief.moveSpeed) / chief.animation!.strideM;
-    expect(walk.getEffectiveTimeScale()).toBeCloseTo(full);
-    expect(full).toBeGreaterThan(0);
-    enemy.current.speed = chief.moveSpeed / 2;
-    view.render(1);
-    expect(walk.getEffectiveTimeScale()).toBeCloseTo(full / 2);
+    // Czas klipu liczony z dystansu (te same wzory co strefy trafień), nie z tempa miksera.
+    expect(walk.getEffectiveTimeScale()).toBe(0);
+    expect(walk.time).toBeCloseTo(walk.getClip().duration / 2);
     enemy.current.state = 'idle';
     enemy.current.speed = 0;
     view.render(1);
-    expect(find('Idle_Loop').getEffectiveTimeScale()).toBe(1);
+    expect(find('Idle_Loop').getEffectiveWeight()).toBeGreaterThan(0.5);
   });
 
   it('akcja ataku nie jest resetowana między zapowiedzią a wymachem, tempo wynika z danych', async () => {

@@ -6,6 +6,7 @@ import {
   Hud,
   HEALTH_SEGMENTS,
   damageIndicatorAngle,
+  heatBarVisible,
   heatLevel,
   segmentFill,
 } from '../../src/ui/hud';
@@ -369,13 +370,13 @@ describe('Hud', () => {
       root,
       loadout: loadoutDefinitions.get('gunner')!,
     });
-    expect(query('.hud__weapon-name').textContent).toBe('Karabin');
+    expect(query('.hud__weapon-name').textContent).toBe('M417N');
     expect(root.querySelectorAll('.hud__power-name')[0]?.textContent).toBe(
       'Pchnięcie Rezonansu',
     );
     expect(root.querySelectorAll('.hud__power-name')[1]?.textContent).toBe('—');
     bus.emit('weapon_switched', { owner: 2, weapon: 'sniper', slot: 2 });
-    expect(query('.hud__weapon-name').textContent).toBe('Karabin');
+    expect(query('.hud__weapon-name').textContent).toBe('M417N');
     bus.emit('weapon_switched', { owner: 1, weapon: 'scatter', slot: 1 });
     bus.emit('heat_changed', {
       id: 1,
@@ -761,5 +762,14 @@ describe('Hud', () => {
     expect(observer.takeRecords()).toHaveLength(0);
     expect(onRetry).not.toHaveBeenCalled();
     observer.disconnect();
+  });
+});
+
+describe('pasek ciepła przy gadżecie', () => {
+  it('jest ukryty tylko dla kategorii gadget', () => {
+    expect(heatBarVisible('gadget')).toBe(false);
+    expect(heatBarVisible('rifle')).toBe(true);
+    expect(heatBarVisible('pistol')).toBe(true);
+    expect(heatBarVisible(undefined)).toBe(true);
   });
 });

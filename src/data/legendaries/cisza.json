@@ -1,0 +1,12 @@
+{
+  "id": "cisza",
+  "name": "Cisza",
+  "kind": "blade",
+  "unlock": "blade:cisza",
+  "fragments": 16,
+  "grid": [4, 4],
+  "splash": "assets/legendary/cisza.webp",
+  "pieceSeed": 2603,
+  "blurb": "Ostrze, które tnie bez echa. Dash bez odnowienia i trzy żywioły w jednym cięciu.",
+  "available": false
+}

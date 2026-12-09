@@ -19,7 +19,10 @@ export const CollisionGroup = {
   EnemyProjectile: 16,
   Debris: 32,
   Corpse: 64,
+  BulletBlocker: 128,
 } as const;
+export const shotObstacles =
+  CollisionGroup.World | CollisionGroup.BulletBlocker;
 export function interactionGroups(member: number, filter: number): number {
   return (member << 16) | filter;
 }

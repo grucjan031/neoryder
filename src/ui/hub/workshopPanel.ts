@@ -1,4 +1,7 @@
 import { format } from '../../core/i18n';
+import workshopCopy from '../../data/ui/workshop.pl.json';
+import { droneModules, droneBase } from '../../allies/drone/droneSchema';
+import { dronePreview } from '../../render/allyDroneView';
 import copy from '../../data/ui/workshopComparison.pl.json';
 import type { Cosmetic } from '../../progression/cosmetics';
 import type { LoadoutChoice } from '../../core/metaTypes';
@@ -11,6 +14,8 @@ import { equipSkin, skinSource } from '../../progression/meta';
 import { achievementDefinitions } from '../../progression/achievementsSchema';
 import { skinDefinitions, skinFitsWeapon } from '../../progression/skinSchema';
 import { playUiSound } from '../../audio/uiSounds';
+import klaserText from '../../data/ui/klaser.pl.json';
+import { klaserLegends, openKlaser } from '../klaser/klaser';
 import { bindUiFeedback } from '../components/feedback';
 import { uiConfirm } from '../components/modal';
 import { createTabs } from '../components/tabs';
@@ -21,6 +26,7 @@ import uiText from '../../data/ui/ui.pl.json';
 import type { HubPanel, HubPanelContext, HubPanelFactory } from './hubPanel';
 import {
   ARSENAL_SECTIONS,
+  categoryLabelInSection,
   categoryName,
   equipmentState,
   equipWeaponLoadout,
@@ -31,6 +37,7 @@ import {
   itemName,
   unequipWeaponLoadout,
   nextModuleLoadout,
+  rifleRatings,
   shopCard,
   shopPreview,
   shopRows,
@@ -54,7 +61,14 @@ import type {
 } from './workshopState';
 
 type Category =
-  ShopTab | 'equipment' | 'unlocks' | 'extraction' | 'builds' | 'squad';
+  | ShopTab
+  | 'equipment'
+  | 'unlocks'
+  | 'extraction'
+  | 'builds'
+  | 'squad'
+  | 'drone'
+  | 'klaser';
 import squadText from '../../data/ui/squad.pl.json';
 import { achievementText } from '../achievementText';
 import { createLockIcon } from '../achievementIcons';
@@ -135,6 +149,12 @@ export const createWorkshopPanel: HubPanelFactory = (
   const root = el('div', 'workshop');
   root.dataset.panel = 'workshop';
   let status = '';
+  let releaseDronePreview: (() => void) | undefined;
+  const droneCanvas = el('canvas', 'workshop__preview-canvas');
+  droneCanvas.width = PREVIEW_WIDTH;
+  droneCanvas.height = PREVIEW_HEIGHT;
+  droneCanvas.setAttribute('role', 'img');
+  droneCanvas.setAttribute('aria-label', workshopCopy.drone.title);
   let buildSlot = 1;
   let disposed = false;
   let busy = false;
@@ -212,6 +232,8 @@ export const createWorkshopPanel: HubPanelFactory = (
   /** Powód, dla którego przedmiotu nie da się kupić; `null` dla posiadanych i dostępnych. */
   const purchaseLabel = (row: UnlockRow): string | null => {
     switch (row.status) {
+      case 'drop':
+        return text.arsenal.drop;
       case 'achievement':
         return fill(achievementText.workshop.requires, {
           title: row.requires?.title ?? '',
@@ -487,7 +509,11 @@ export const createWorkshopPanel: HubPanelFactory = (
         }
         // Pusty slot: pierwsza broń z pasującej sekcji arsenału.
         const section: ArsenalSection =
-          slot.slot === 'primary' ? 'primary' : 'sidearm';
+          slot.slot === 'primary'
+            ? 'primary'
+            : slot.slot === 'gadget'
+              ? 'gadget'
+              : 'sidearm';
         const first = shopRows(ctx.manager, 'weapon').find(
           (row) => row.section === section,
         );
@@ -511,6 +537,7 @@ export const createWorkshopPanel: HubPanelFactory = (
       melee: 1,
       primary: 2,
       sidearm: 3,
+      gadget: 4,
     };
     for (const section of ARSENAL_SECTIONS) {
       const sectionRows = rows.filter((row) => row.section === section);
@@ -825,6 +852,8 @@ export const createWorkshopPanel: HubPanelFactory = (
 
   const blockedLabel = (card: ShopCard, block: ShopBlock): string => {
     switch (block) {
+      case 'drop':
+        return text.arsenal.drop;
       case 'achievement':
       case 'level':
       case 'data':
@@ -905,7 +934,7 @@ export const createWorkshopPanel: HubPanelFactory = (
           : row.section
             ? [
                 text.arsenal.sections[row.section],
-                row.category ? categoryName(row.category) : null,
+                row.category ? categoryLabelInSection(row.category) : null,
               ]
                 .filter(Boolean)
                 .join(' · ')
@@ -913,6 +942,30 @@ export const createWorkshopPanel: HubPanelFactory = (
       ),
     );
     node.append(head);
+    const rifle = row.kind === 'weapon' ? rifleRatings(row.key) : undefined;
+    const dropOnly =
+      rifle?.definition.source === 'drop' && row.status !== 'owned';
+    if (rifle) {
+      if (rifle.definition.role)
+        node.append(el('p', 'workshop__card-text', rifle.definition.role));
+      const peers = shopRows(ctx.manager, 'weapon')
+        .map((entry) => rifleRatings(entry.key))
+        .filter((entry) => !!entry);
+      for (const key of Object.keys(
+        rifle.values,
+      ) as (keyof typeof rifle.values)[]) {
+        const label = el(
+          'label',
+          'workshop__rating',
+          text.arsenal.ratings[key],
+        );
+        const meter = el('meter');
+        meter.max = Math.max(...peers.map((entry) => entry.values[key]));
+        meter.value = rifle.values[key];
+        label.append(meter);
+        node.append(label);
+      }
+    }
     if (card.description)
       node.append(el('p', 'workshop__card-text', card.description));
     if (card.fits.length > 0)
@@ -984,6 +1037,12 @@ export const createWorkshopPanel: HubPanelFactory = (
           : row.equipped
             ? text.shop.state.equipped
             : text.shop.state.owned;
+    if (dropOnly) {
+      state.textContent = text.arsenal.drop;
+      foot.append(state);
+      node.append(foot);
+      return node;
+    }
     foot.append(state);
     const labels = {
       buy: text.unlocks.buy,
@@ -1279,6 +1338,12 @@ export const createWorkshopPanel: HubPanelFactory = (
       const title = text.equipment.coreSlots[slot.path];
       const heading = el('h3', 'ui-heading workshop__group-title', title);
       heading.id = `core-label-${slot.path}`;
+      group.append(heading, uiBadge('GEN II'));
+      section.append(group);
+      if (slot.blocked) {
+        group.append(el('p', 'ui-muted', text.equipment.bladeCoreUnavailable));
+        continue;
+      }
       const field = createSelect<string>({
         label: title,
         labelledBy: heading.id,
@@ -1301,8 +1366,7 @@ export const createWorkshopPanel: HubPanelFactory = (
       });
       field.trigger.dataset.corePath = slot.path;
       field.trigger.dataset.key = `core:${slot.path}`;
-      group.append(heading, uiBadge('GEN II'), field.root);
-      section.append(group);
+      group.append(field.root);
     }
     const slotKeys = new Map(
       loadoutSlots(ctx.manager).map((slot) => [slot.itemId, slot.key]),
@@ -1655,6 +1719,114 @@ export const createWorkshopPanel: HubPanelFactory = (
     return pane;
   };
 
+  /** Zakładka Klaser: postęp każdej legendy i przycisk otwierający księgę. */
+  function renderKlaser(): HTMLElement {
+    const pane = el('section', 'workshop__pane workshop__klaser ui-scroll');
+    pane.id = 'workshop-pane-klaser';
+    pane.setAttribute('role', 'tabpanel');
+    const hub = klaserText.hub;
+    pane.append(
+      el('h3', 'ui-heading', klaserText.title),
+      el('p', undefined, hub.intro),
+    );
+    const fragments = ctx.manager.state.legendFragments ?? {};
+    const list = el('ul', 'workshop__klaser-list');
+    for (const legend of klaserLegends()) {
+      const have = fragments[legend.id]?.length ?? 0;
+      const line = !legend.available
+        ? format(hub.soon, { name: legend.name })
+        : have >= legend.fragments
+          ? format(hub.done, { name: legend.name })
+          : format(hub.progress, {
+              name: legend.name,
+              n: have,
+              total: legend.fragments,
+            });
+      list.append(el('li', undefined, line));
+    }
+    const open = uiButton({
+      label: hub.open,
+      onClick: () =>
+        openKlaser({
+          state: () => ({ fragments: ctx.manager.state.legendFragments ?? {} }),
+        }),
+    });
+    open.dataset.testid = 'open-klaser';
+    pane.append(list, open);
+    return pane;
+  }
+
+  function renderDrone(): HTMLElement {
+    const pane = el('section', 'workshop__pane workshop__drone ui-scroll');
+    pane.id = 'workshop-pane-drone';
+    pane.setAttribute('role', 'tabpanel');
+    pane.append(droneCanvas);
+    if (!releaseDronePreview && canCreateWeaponPreview()) {
+      try {
+        releaseDronePreview = dronePreview(droneCanvas);
+      } catch {
+        droneCanvas.hidden = true;
+      }
+    }
+    const rows = unlockRows(ctx.manager);
+    const owned = ctx.manager.isUnlocked('drone:base');
+    const chosen = ctx.manager.state.drone ?? { core: droneBase.defaultCore };
+    for (const slot of ['base', 'core', 'weapon', 'utility'] as const) {
+      const group = el('section', 'workshop__section');
+      group.dataset.slot = slot;
+      const title =
+        slot === 'base' ? workshopCopy.drone.title : workshopCopy.drone[slot];
+      group.append(el('h3', 'ui-heading', title));
+      const items =
+        slot === 'base'
+          ? [{ id: 'base', name: title, description: workshopCopy.drone.buy }]
+          : [...droneModules.values()].filter(
+              (m) =>
+                m.slot === slot &&
+                (slot === 'core' || !m.role || m.role === chosen.core),
+            );
+      for (const item of items) {
+        const key = slot === 'base' ? 'drone:base' : 'droneModule:' + item.id;
+        const row = rows.find((r) => r.id === key)!;
+        const installed =
+          slot === 'base' ? owned : owned && chosen[slot] === item.id;
+        const label = installed
+          ? '✓ ' + item.name
+          : row.status === 'owned'
+            ? text.shop.equip
+            : text.unlocks.buy + ' · ' + costLabel(row);
+        const button = uiButton({
+          label,
+          onClick: () => {
+            if (row.status === 'owned')
+              void run(() => ctx.manager.equipDroneModule(item.id));
+            else
+              void purchase({ ...row, name: item.name }, () =>
+                ctx.manager.buyUnlock(key),
+              );
+          },
+        });
+        button.dataset.key = key;
+        button.setAttribute('aria-label', item.name + ' · ' + label);
+        button.disabled =
+          busy ||
+          installed ||
+          (slot !== 'base' && !owned) ||
+          !['owned', 'buyable'].includes(row.status);
+        const entry = el('div', 'workshop__gear');
+        const details = el('div');
+        details.append(
+          el('strong', undefined, item.name),
+          el('p', undefined, item.description),
+        );
+        entry.append(details, button);
+        group.append(entry);
+      }
+      pane.append(group);
+    }
+    return pane;
+  }
+
   const tabDefs: { id: Category; label: string }[] = [
     { id: 'extraction', label: text.shop.tabs.extraction },
     { id: 'weapon', label: text.shop.tabs.weapon },
@@ -1663,6 +1835,8 @@ export const createWorkshopPanel: HubPanelFactory = (
     { id: 'unlocks', label: text.shop.tabs.unlocks },
     { id: 'builds', label: text.builds.title },
     { id: 'squad', label: squadText.title },
+    { id: 'drone', label: workshopCopy.drone.title },
+    { id: 'klaser', label: klaserText.title },
   ];
   const tabs: UiTabs = createTabs({
     prefix: 'workshop',
@@ -1741,9 +1915,11 @@ export const createWorkshopPanel: HubPanelFactory = (
     }
     main.replaceChildren(...panes);
     root.dataset.tab = tab;
-    side.hidden = tab === 'squad';
+    side.hidden = tab === 'squad' || tab === 'drone' || tab === 'klaser';
+    if (tab === 'drone') main.append(renderDrone());
     if (tab === 'squad') main.append(renderSquad());
     if (tab === 'builds') main.append(renderBuilds());
+    if (tab === 'klaser') main.append(renderKlaser());
     side.replaceChildren(
       // Ostrze nie ma podglądu 3D: nagłówek tylko nad bronią.
       ...(shown ? [el('h2', 'ui-heading', text.preview.title)] : []),
@@ -1795,6 +1971,7 @@ export const createWorkshopPanel: HubPanelFactory = (
     dispose() {
       disposed = true;
       preview?.dispose();
+      releaseDronePreview?.();
       preview = null;
       root.replaceChildren();
     },

@@ -39,7 +39,7 @@ const position = z.object({ x: z.number(), z: z.number() });
 const config = z
   .object({
     room: roomSchema,
-    targets: z.array(position).length(4),
+    targets: z.array(position).min(2),
     railSpeed: z.number().positive(),
     railTravel: z.number().positive(),
     terminal: roomBlockSchema,
@@ -77,6 +77,11 @@ class TargetHealth extends Health {
 class RangeRoom extends RoomScene {
   readonly meter = new RangeMeter();
   private clock = 0;
+  private lastHit?: { amount: number; headshot: boolean; distanceM: number };
+
+  override query(name: string): unknown {
+    return name === 'lastHit' ? this.lastHit : super.query(name);
+  }
   private nextEnemy = 0;
   private opponent: EntityId | null = null;
   private readonly targets = new Map<
@@ -216,6 +221,11 @@ class RangeRoom extends RoomScene {
           (!target && e.target !== this.opponent)
         )
           return;
+        this.lastHit = {
+          amount: e.amount,
+          headshot: !!e.headshot,
+          distanceM: e.distanceM ?? 0,
+        };
         if (target) target.lastHit = this.clock;
         this.meter.record(this.clock, e.amount, {
           weakpoint: e.headshot === true,
@@ -232,6 +242,15 @@ class RangeRoom extends RoomScene {
       return t.title;
     });
     if (off) this.cleanup.push(off);
+    const equip = ctx.commands?.register('weapon', 'weapon <id>', ([id]) =>
+      this.equipRangeWeapon(id ?? ''),
+    );
+    const reset = ctx.commands?.register('recoil reset', 'recoil reset', () => {
+      this.player.recoverAimKick(Infinity);
+      return 'OK';
+    });
+    if (equip) this.cleanup.push(equip);
+    if (reset) this.cleanup.push(reset);
   }
 
   private clearOpponent() {

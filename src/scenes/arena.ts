@@ -1,3 +1,4 @@
+import { addBulletBlockers } from '../world/bulletBlockers';
 import copy from '../data/ui/gameplay.pl.json';
 import { format } from '../core/i18n';
 import { padAimTargets } from './padAimTargets';
@@ -73,21 +74,46 @@ import sceneData from '../data/scenes/arena.json';
 import wavesData from '../data/waves/arena.json';
 import { statusDefinitions, StatusSystem } from '../combat/status';
 import { directorConfigSchema } from '../enemies/director';
+import { supportMoves } from '../enemies/supportMoves';
+import { cloakMoves } from '../enemies/cloakMoves';
+import { machineMoves } from '../enemies/machineMoves';
+import { reachMoves } from '../enemies/reachQuery';
+import { zoneMoves } from '../enemies/zoneQuery';
 import { EnemyManager } from '../enemies/manager';
 import { createEnemyView } from '../enemies/views';
 import { enemyLevel } from '../enemies/enemyLevel';
 import type { EnemyViewLike } from '../enemies/views';
-import { availableEnemyIds, enemyRegistry } from '../enemies/registry';
+import {
+  availableEnemyIds,
+  enemyAlias,
+  enemyDefinitions,
+  enemyRegistry,
+} from '../enemies/registry';
 import type { Enemy } from '../enemies/types';
-import { CollisionGroup, initPhysics, interactionGroups } from '../physics';
-import { FpsCamera } from '../player/fpsCamera';
+import {
+  CollisionGroup,
+  initPhysics,
+  interactionGroups,
+  shotObstacles,
+} from '../physics';
+import {
+  FpsCamera,
+  adsFovScale,
+  adsSensitivityScale,
+} from '../player/fpsCamera';
+import { ScopeVignette } from '../render/scopeVignette';
 import { FppLegs } from '../render/fppLegs';
 import { PlayerController } from '../player/playerController';
 import { staminaStatsSchema } from '../player/stamina';
 import type { PlayerState } from '../player/playerController';
 import { BeamRenderer } from '../render/beamRenderer';
+import { EmpWaveRenderer } from '../render/empWaveRenderer';
+import { LegendaryFxRenderer } from '../render/legendaryFxRenderer';
+import { SingularitySystem } from '../combat/weapons/singularity';
+import { StunArcRenderer } from '../render/stunArcRenderer';
 import { BarrierRenderer } from '../render/barrierRenderer';
 import { LightningRenderer } from '../render/lightningRenderer';
+import { OrdnanceView } from '../vfx/ordnanceView';
 import { BarrierPower } from '../combat/powers/barrier';
 import { ExplosionRenderer } from '../render/explosionRenderer';
 import { loadoutDefinitions } from '../progression/loadout';
@@ -125,6 +151,9 @@ import { StatusVfx } from '../vfx/statusVfx';
 import { loadWaves, WaveDirector } from '../world/waves';
 import type { WavesDefinition } from '../world/waves';
 import { AllySquad } from '../allies/squad';
+import type { SquadHost } from '../allies/squad';
+import { DroneCompanion } from '../allies/drone/allyDrone';
+import { AllyDroneView } from '../render/allyDroneView';
 import { SceneAllyProgress } from '../allies/sceneProgress';
 import {
   buildFloorNavigation,
@@ -224,6 +253,7 @@ export class Arena implements Scene {
   private legs?: FppLegs;
   private previous!: PlayerState;
   private fpsCamera!: FpsCamera;
+  private scopeVignette!: ScopeVignette;
   private energy!: PlayerEnergy;
   private blade!: PlasmaBlade;
   private execute!: ExecuteSystem;
@@ -239,8 +269,13 @@ export class Arena implements Scene {
   private weapons: Weapon[] = [];
   private weaponSlot = 0;
   private beamView!: BeamRenderer;
+  private stunView!: StunArcRenderer;
+  private empView!: EmpWaveRenderer;
+  private legendaryView!: LegendaryFxRenderer;
+  private singularities!: SingularitySystem;
   private barrierView!: BarrierRenderer;
   private lightningView!: LightningRenderer;
+  private ordnanceView?: OrdnanceView;
   private explosionView!: ExplosionRenderer;
   private readonly playerStats = new Stats({
     damage: 1,
@@ -298,6 +333,9 @@ export class Arena implements Scene {
   private buildSelect?: BuildSelect;
   private squad!: AllySquad;
   private presenter?: SquadPresenter;
+  private drone!: DroneCompanion;
+  private droneView?: AllyDroneView;
+  private droneSelection?: import('../allies/drone/droneSchema').DroneSelection;
   /** Drużyna wybrana w kryjówce, na ekranie buildu albo `?squad=`; wraca przy każdym resecie. */
   private squadPicks: string[] = [];
   private completedMissions: string[] = [];
@@ -411,6 +449,8 @@ export class Arena implements Scene {
       z: 0,
     });
     this.entities = new EntityRegistry(ctx.bus);
+    for (const { kind, tags } of enemyDefinitions.values())
+      if (tags) this.entities.setKindTags(kind, tags);
     this.damage = new DamageSystem(ctx.bus, this.entities);
     this.statuses = new StatusSystem(ctx.bus, this.damage, {
       position: (id) => this.enemyPosition(id),
@@ -441,6 +481,14 @@ export class Arena implements Scene {
     const decor = new Group();
     decor.name = 'static-decor';
     this.root.add(decor);
+    addBulletBlockers(
+      this.world,
+      layout.decor,
+      ctx.tuning.physics.bulletBlockerMinThicknessM,
+      layout.setPieces,
+      layout.blocks,
+      layout.signs,
+    );
     await loadDecor(decor, layout.decor, this.loadModels);
     if (this.disposed) return;
     batchStaticGeometry(decor, this.geometries);
@@ -470,6 +518,7 @@ export class Arena implements Scene {
     this.entities.bindCollider(playerId, this.player.colliderHandle);
     this.previous = this.player.getState();
     this.fpsCamera = new FpsCamera(ctx.tuning, playerId, ctx.bus);
+    this.scopeVignette = new ScopeVignette(ctx.tuning.player.aim.scopeVignette);
     if (ctx.camera && this.loadModels)
       this.legs = new FppLegs(three, ctx.tuning);
 
@@ -481,19 +530,33 @@ export class Arena implements Scene {
       ctx.bus,
       ctx.tuning,
     );
+    this.singularities = new SingularitySystem({
+      bus: ctx.bus,
+      projectiles: this.projectiles,
+      damage: this.damage,
+    });
     this.projectileView = new ProjectileRenderer(
       this.projectiles,
       ctx.tuning.weapons.maxProjectiles,
     );
     this.root.add(this.projectileView.root);
     this.beamView = new BeamRenderer(ctx.bus);
+    this.stunView = new StunArcRenderer(ctx.bus);
+    this.empView = new EmpWaveRenderer(ctx.bus);
+    this.legendaryView = new LegendaryFxRenderer(ctx.bus);
     this.explosionView = new ExplosionRenderer(ctx.bus, {
       floorY: layout.playerSpawn.y,
       playerPosition: () => this.player.getState().position,
       burstSparks: (point, count, color) =>
         this.hitSparks.burst(point, null, color, count),
     });
-    this.root.add(this.beamView.root, this.explosionView.root);
+    this.root.add(
+      this.beamView.root,
+      this.stunView.root,
+      this.empView.root,
+      this.legendaryView.root,
+      this.explosionView.root,
+    );
     this.barrierView = new BarrierRenderer(ctx.tuning);
     this.root.add(this.barrierView.root);
     this.lightningView = new LightningRenderer(ctx.tuning, ctx.bus, playerId);
@@ -515,8 +578,13 @@ export class Arena implements Scene {
           const player = this.health.dead
             ? null
             : { id: playerId, ...this.player.getState() };
-          return this.squad.size > 0
-            ? this.squad.targetFor(enemy, player)
+          const drone = this.drone?.active;
+          return this.squad.size > 0 || drone
+            ? this.squad.targetFor(
+                enemy,
+                player,
+                drone?.health.dead ? undefined : drone,
+              )
             : player;
         },
       },
@@ -524,7 +592,7 @@ export class Arena implements Scene {
     );
     this.player.setAimTargets(() => padAimTargets(this.manager));
 
-    this.squad = new AllySquad({
+    const squadHost: SquadHost = {
       ctx,
       rapier: this.rapier,
       world: this.world,
@@ -568,7 +636,9 @@ export class Arena implements Scene {
         });
         return list;
       },
-    });
+    };
+    this.squad = new AllySquad(squadHost);
+    this.drone = new DroneCompanion(squadHost, this.droneSelection);
     this.presenter = new SquadPresenter(
       this.squad,
       this.root,
@@ -1139,12 +1209,35 @@ export class Arena implements Scene {
             attackSpeed: () => this.playerStats.get('attackSpeed'),
             damage: this.damage,
             ownerPosition: () => this.player.getState().position,
+            applyAimKick: (pitch, yaw) => this.player.applyAimKick(pitch, yaw),
+            recoverAimKick: (deg) => this.player.recoverAimKick(deg),
             castBeam: (origin, dir, rangeM) =>
               this.castBeam(origin, dir, rangeM),
+            gadget: {
+              statuses: this.statuses,
+              kindOf: (id) => this.entities.kind(id),
+              tagsOf: (id) => this.entities.tags(id),
+            },
+            singularity: {
+              launch: (def, aim) =>
+                this.singularities.launch(
+                  def,
+                  this.player.id,
+                  'player',
+                  aim.origin,
+                  aim.dir,
+                ),
+              rechargeOverTime: () => this.rechargesGadgetsOverTime(),
+            },
           },
           definition,
         ),
     );
+  }
+
+  /** Grawiton: ładunek wraca z czasem tylko w misjach fabularnych (tu: nigdy). */
+  protected rechargesGadgetsOverTime(): boolean {
+    return false;
   }
 
   private selectWeapon(slot: number): void {
@@ -1176,7 +1269,7 @@ export class Arena implements Scene {
       undefined,
       interactionGroups(
         CollisionGroup.PlayerProjectile,
-        CollisionGroup.Enemy | CollisionGroup.World,
+        CollisionGroup.Enemy | shotObstacles,
       ),
       undefined,
       undefined,
@@ -1184,7 +1277,8 @@ export class Arena implements Scene {
         const box = this.hurtboxes.get(collider.handle);
         return box
           ? box.entity !== this.player.id
-          : ((collider.collisionGroups() >>> 16) & CollisionGroup.World) !== 0;
+          : !collider.isSensor() &&
+              ((collider.collisionGroups() >>> 16) & shotObstacles) !== 0;
       },
     );
     const distance = hit?.timeOfImpact ?? rangeM;
@@ -1333,7 +1427,13 @@ export class Arena implements Scene {
         !this.weapon.overheated &&
         this.player.getState().dashS <= 0,
     });
-    this.player.setAim(this.heldItem.aim);
+    this.player.setAim(
+      this.heldItem.aim,
+      adsSensitivityScale(
+        this.weapon.definition,
+        this.ctx.tuning.player.aim.magnificationSensitivityExp,
+      ),
+    );
     this.player.step(pdt, input);
     this.blade.step(pdt, bladeInput);
     // Powalony sojusznik w zasięgu: klawisz interakcji (Moc 2) podnosi go zamiast rzucać moc.
@@ -1357,6 +1457,7 @@ export class Arena implements Scene {
         weapon.step(pdt, {
           ...this.aim(),
           triggerHeld: triggerHeld && !this.health.dead,
+          ...this.player.weaponMovement,
           coolingPressed:
             input.pressed.has('coolWeapon') &&
             !this.health.dead &&
@@ -1367,12 +1468,14 @@ export class Arena implements Scene {
     }
     if (this.offers.length === 0) this.director.step(dt);
     this.squad.step(dt, reviving && input.held.has('power2'));
+    this.drone.active?.step(dt);
     this.manager.step(dt);
     this.world.gravity.y = this.player.gravity;
     this.world.timestep = dt;
     this.world.step();
     this.props?.step(dt);
     this.projectiles.step(dt);
+    this.singularities.step(dt);
     this.shatter.step(dt);
     this.executeTarget = this.execute.targetId();
     if (this.attempt && this.offers.length > 0) this.openEndlessIntermission();
@@ -1418,11 +1521,26 @@ export class Arena implements Scene {
         this.ctx.tuning.melee.executeMarkerPulseHz,
       );
     });
+    // B-Z14: ładunki wrogów (granat, moździerz, rakieta, mina) rysowane z symulacji managera.
+    if (!this.ordnanceView) {
+      this.ordnanceView = new OrdnanceView(
+        this.manager.ordnance,
+        this.ctx.tuning.enemies.ordnance.maxActive,
+      );
+      this.root.add(this.ordnanceView.root);
+    }
+    this.ordnanceView.render(alpha);
     for (const [id, view] of this.views)
       if (!ids.has(id)) {
         view.dispose();
         this.views.delete(id);
       }
+    const drone = this.drone.active;
+    if (drone && this.loadModels) {
+      this.droneView ??= new AllyDroneView(this.root);
+      this.droneView.render(drone, alpha);
+    } else if (this.droneView) this.droneView.root.visible = false;
+    this.presenter?.setDrone(drone);
     this.presenter?.render(
       alpha,
       frameDt,
@@ -1448,6 +1566,9 @@ export class Arena implements Scene {
     if (!camera) {
       this.dressing?.render(frameDt, undefined);
       this.beamView.advance(frameDt);
+      this.stunView.advance(frameDt);
+      this.empView.advance(frameDt);
+      this.legendaryView.advance(frameDt);
       this.beamView.render(this.weapon.beam);
       this.lightningView.render(powers);
       return;
@@ -1466,7 +1587,15 @@ export class Arena implements Scene {
       playerState,
       alpha,
       this.heldItem.aim,
-      this.weapon.definition.aimFovScale,
+      adsFovScale(
+        this.weapon.definition,
+        this.ctx.tuning.camera.fov,
+        this.ctx.tuning.player.aim.fovScale,
+      ),
+    );
+    this.scopeVignette.update(
+      this.heldItem.aim,
+      this.weapon.definition.aimMagnification,
     );
     this.hud?.setAim(this.heldItem.aim);
     camera.position.set(pose.position.x, pose.position.y, pose.position.z);
@@ -1504,6 +1633,9 @@ export class Arena implements Scene {
       aim: this.heldItem.aim,
     });
     this.beamView.advance(frameDt);
+    this.stunView.advance(frameDt);
+    this.empView.advance(frameDt);
+    this.legendaryView.advance(frameDt);
     this.beamView.render(
       this.weapon.beam,
       this.fppView.beamOriginFor(camera),
@@ -1686,6 +1818,7 @@ export class Arena implements Scene {
     this.startArenaRound();
     this.manager.despawnAll();
     this.squad.dismiss();
+    this.drone.reset();
     if (this.attempt) {
       this.newEndlessAttempt();
       this.offers = [];
@@ -1701,6 +1834,7 @@ export class Arena implements Scene {
     else this.applyMutator();
     this.createExecute();
     this.statuses.reset();
+    this.singularities?.dispose();
     this.projectiles.dispose();
     this.projectileView.capturePrevious();
     this.debris.clear();
@@ -1769,6 +1903,9 @@ export class Arena implements Scene {
   private async loadSquadMeta(): Promise<void> {
     try {
       const save = await this.metaStore.loadMeta();
+      this.droneSelection = save?.meta.unlocks.includes('drone:base')
+        ? (save.meta.drone ?? { core: 'hunter' })
+        : undefined;
       this.completedMissions = save?.meta.campaign.completed ?? [];
       this.allyProgress.replace(save?.meta.allies ?? {});
     } catch {
@@ -1979,6 +2116,7 @@ export class Arena implements Scene {
         },
       );
     this.squad.registerCommands(register);
+    this.drone.register(register);
     this.allyProgress.register(register, (id) =>
       this.squad.refreshProgress(id),
     );
@@ -2090,7 +2228,7 @@ export class Arena implements Scene {
       'spawn',
       `spawn <id> [n] — ${availableEnemyIds().join(', ')}`,
       (args) => {
-        const kind = args[0] ?? '';
+        const kind = enemyAlias(args[0] ?? '');
         const n = args[1] === undefined ? 1 : Number(args[1]);
         if (
           !enemyRegistry.has(kind) ||
@@ -2126,6 +2264,10 @@ export class Arena implements Scene {
         : 'Podaj obrażenia.';
     });
     register('kill all', 'kill all', () => hitAll(Number.MAX_VALUE));
+    register('freeze', 'freeze — zatrzymuje / wznawia AI wrogów', () => {
+      this.manager.frozen = !this.manager.frozen;
+      return this.manager.frozen ? 'AI zatrzymane' : 'AI aktywne';
+    });
     const jumpToWave = (args: string[]): string => {
       const n = Number(args[0]);
       if (!Number.isSafeInteger(n) || n < 1 || n > this.director.totalWaves)
@@ -2237,6 +2379,63 @@ export class Arena implements Scene {
         return this.aliveEnemies();
       case 'enemyDirector':
         return this.manager.director?.snapshot() ?? null;
+      case 'enemyMoves': {
+        const moves: {
+          id: number;
+          kind: string;
+          phase: string;
+          t: number;
+          x?: number;
+          z?: number;
+        }[] = [];
+        this.manager.forEach((enemy) => {
+          const move = enemy.current.move;
+          if (move && enemy.current.state !== 'dead')
+            moves.push({
+              id: enemy.id,
+              kind: move.kind,
+              phase: move.phase,
+              t: move.t,
+              x: enemy.current.position.x,
+              z: enemy.current.position.z,
+            });
+        });
+        // B-Z14: celowanie strzelców z ładunkiem (zapowiedź rzutu/rakiety) jako `kind: 'aim'`.
+        this.manager.forEach((enemy) => {
+          const d = enemy.definition;
+          if (
+            enemy.current.state === 'aim' &&
+            (d.grenade || d.mortar || d.rocket || d.mines)
+          )
+            moves.push({
+              id: enemy.id,
+              kind: 'aim',
+              phase: d.id,
+              t: enemy.current.stateTimeS,
+            });
+        });
+        // B-Z14: ładunki wrogów (granat, moździerz, rakieta, mina) z fazą i czasem w fazie.
+        for (const item of this.manager.ordnance.items)
+          moves.push({
+            id: item.id,
+            kind: item.kind,
+            phase: item.phase,
+            t: item.ageS,
+            x: item.position.x,
+            z: item.position.z,
+          });
+        // B-Z15: wsparcie (tarcza, aura, przyzwanie, stawianie wieżyczki, dron-tarcza).
+        moves.push(...supportMoves((cb) => this.manager.forEach(cb)));
+        // B-Z17: ukrycie (Cień, kopie Iluzjonisty); teleport Mignięcia idzie jako zwykły `move`.
+        moves.push(...cloakMoves((cb) => this.manager.forEach(cb)));
+        // B-Z18: maszyny (wiązka wieżyczki, salwa i chłodnice Mecha, kule roju po EMP).
+        moves.push(...machineMoves((cb) => this.manager.forEach(cb)));
+        // B-Z19: stożek ognia Miotacza i sieć Łapacza; hak, unik, właz i fala idą jako zwykły `move`.
+        moves.push(...reachMoves((cb) => this.manager.forEach(cb)));
+        // B-Z20: bariera, laser, strefa bez mocy i zbiornik; rzut Kolosa i wybuch Pochłaniacza idą jako `move`.
+        moves.push(...zoneMoves((cb) => this.manager.forEach(cb)));
+        return moves;
+      }
       case 'playerLook': {
         const { yaw, pitch } = this.player.getState();
         return {
@@ -2333,6 +2532,9 @@ export class Arena implements Scene {
     this.synergies?.dispose();
     this.powers?.reset();
     this.beamView?.dispose();
+    this.stunView?.dispose();
+    this.empView?.dispose();
+    this.legendaryView?.dispose();
     this.lightningView?.dispose();
     this.explosionView?.dispose();
     this.shatter?.dispose();
@@ -2344,11 +2546,14 @@ export class Arena implements Scene {
     this.statusView?.dispose();
     this.hitSparks?.dispose();
     this.hitSparksView?.dispose();
+    this.ordnanceView?.dispose();
     for (const view of this.views.values()) view.dispose();
     this.views.clear();
     this.director?.dispose();
     this.presenter?.dispose();
     this.squad?.dispose();
+    this.drone?.active?.dispose();
+    this.droneView?.dispose();
     this.manager?.dispose();
     this.statuses?.dispose();
     this.blade?.dispose();
@@ -2362,6 +2567,7 @@ export class Arena implements Scene {
     this.projectiles?.dispose();
     this.legs?.dispose();
     this.fpsCamera?.dispose();
+    this.scopeVignette?.dispose();
     this.player?.dispose();
     this.world?.free();
     for (const g of this.geometries) g.dispose();

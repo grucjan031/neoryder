@@ -1,7 +1,9 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
   bladeDefinitions,
   bladeSchema,
+  loadBlade,
+  plasmaBladeDefinition,
 } from '../../src/combat/melee/bladeSchema';
 import {
   powerDefinitions,
@@ -32,7 +34,7 @@ const twin = bladeDefinitions.get('twinBlades')!;
 const loadout = loadLoadout({
   id: 'custom',
   name: 'Test',
-  blade: 'twinBlades',
+  blade: 'plasmaBlade',
   weapons: ['rifle', 'blaster'],
   powers: ['chain', 'push'],
   tags: [],
@@ -255,7 +257,7 @@ describe('resolveLoadout', () => {
   it('bez łatek zwraca definicje z globalnych map', () => {
     const resolved = resolveLoadout(loadout, []);
     expect(resolved.loadout).toBe(loadout);
-    expect(resolved.blade).toBe(twin);
+    expect(resolved.blade).toBe(plasmaBladeDefinition);
     expect(resolved.weapons).toEqual([
       weaponDefinitions.get('rifle'),
       weaponDefinitions.get('blaster'),
@@ -264,39 +266,78 @@ describe('resolveLoadout', () => {
     expect(resolved.powers[0]).toBe(chain);
   });
 
-  it('stosuje łatki do ostrza, broni i mocy bez zmiany map globalnych', () => {
-    const snapshot = structuredClone([twin, blaster, chain]);
-    const resolved = resolveLoadout(loadout, [
-      patch('power:chain', 'add', 'jumps', 1),
-      patch('weapon:blaster', 'mul', 'damage', 2),
-      patch('blade:twinBlades', 'add', 'combo.0.damage', 4),
-    ]);
+  it('stosuje łatki i zachowuje rdzeń nowego ostrza z domyślnymi flagami', () => {
+    const blade = loadBlade({
+      ...twin,
+      id: 'testBlade',
+      hidden: undefined,
+      upgradeable: undefined,
+    });
+    const catalog = new Map(bladeDefinitions).set(blade.id, blade);
+    const get = vi
+      .spyOn(bladeDefinitions, 'get')
+      .mockImplementation((id) => catalog.get(id));
+    const snapshot = structuredClone([blade, blaster, chain]);
+    const cores = { blade: 'slashWave' };
+    let resolved: ReturnType<typeof resolveLoadout>;
+    try {
+      resolved = resolveLoadout({ ...loadout, blade: blade.id, cores }, [
+        patch('power:chain', 'add', 'jumps', 1),
+        patch('weapon:blaster', 'mul', 'damage', 2),
+        patch('blade:testBlade', 'add', 'combo.0.damage', 4),
+      ]);
+    } finally {
+      get.mockRestore();
+    }
     const patchedChain = chainOf(resolved);
     expect(patchedChain.kind === 'chain' && patchedChain.jumps).toBe(4);
     expect(resolved.weapons[1]!.id).toBe('blaster');
     expect('damage' in resolved.weapons[1]! && resolved.weapons[1].damage).toBe(
       40,
     );
-    expect(resolved.blade.combo[0]!.damage).toBe(twin.combo[0]!.damage + 4);
+    expect(resolved.blade.combo[0]!.damage).toBe(blade.combo[0]!.damage + 4);
+    expect(resolved.loadout.cores).toEqual(cores);
     expect(resolved.weapons[0]).toBe(weaponDefinitions.get('rifle'));
     expect(resolved.powers[1]).toBe(powerDefinitions.get('push'));
-    expect([twin, blaster, chain]).toEqual(snapshot);
+    expect([blade, blaster, chain]).toEqual(snapshot);
   });
 
   it('pomija łatki na przedmioty spoza ekwipunku', () => {
     const resolved = resolveLoadout(loadout, [
       patch('power:grab', 'add', 'rangeM', 100),
       patch('weapon:sniper', 'set', 'nope', 1),
-      patch('blade:plasmaBlade', 'add', 'nope', 1),
+      patch('blade:twinBlades', 'add', 'nope', 1),
       patch('power:chain', 'add', 'jumps', 1),
     ]);
     expect(resolved.powers[1]).toBe(powerDefinitions.get('push'));
-    expect(resolved.blade).toBe(twin);
+    expect(resolved.blade).toBe(plasmaBladeDefinition);
     expect(
       chainOf(resolved).kind === 'chain' &&
         (chainOf(resolved) as { jumps: number }).jumps,
     ).toBe(4);
   });
+
+  it.each(['plasmaBlade', 'twinBlades', 'staffBlade'])(
+    'pomija rdzeń i łatki ostrza w wyposażeniu (%s)',
+    (blade) => {
+      const input = {
+        ...loadout,
+        blade,
+        cores: { blade: 'slashWave', power: 'echo' },
+      };
+      const resolved = resolveLoadout(input, [
+        patch('blade:plasmaBlade', 'add', 'combo.0.damage', 4),
+        patch('blade:twinBlades', 'add', 'combo.0.damage', 5),
+        patch('blade:staffBlade', 'add', 'combo.0.damage', 6),
+        patch('power:chain', 'add', 'jumps', 1),
+      ]);
+      expect(resolved.blade).toBe(plasmaBladeDefinition);
+      expect(resolved.loadout.blade).toBe(plasmaBladeDefinition.id);
+      expect(resolved.loadout.cores).toEqual({ power: 'echo' });
+      expect(chainOf(resolved)).toMatchObject({ jumps: 4 });
+      expect(input.cores.blade).toBe('slashWave');
+    },
+  );
 
   it('łatki stosuje w kolejności tablicy, deterministycznie', () => {
     const list = [

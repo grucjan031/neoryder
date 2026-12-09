@@ -279,7 +279,7 @@ it('switches only on presses, emits the new heat immediately and keeps heat per 
   bus.on('weapon_switched', (event) => events.push(event));
   bus.on('heat_changed', (event) => events.push(event));
   scene.step(SIM_DT, firing);
-  expect(scene.query('heat')).toBe(10);
+  expect(scene.query('heat')).toBe(3.4);
   events.length = 0;
   scene.step(SIM_DT, { ...idle, held: new Set(['weapon3']) });
   expect(scene.query('weapon')).toBe('rifle');
@@ -297,9 +297,9 @@ it('switches only on presses, emits the new heat immediately and keeps heat per 
     document.querySelector('.hud__meter--heat .hud__value')?.textContent,
   ).toBe('28 / 100');
   scene.step(SIM_DT, press('weapon2'));
-  expect(scene.query('heat')).toBe(10);
+  expect(scene.query('heat')).toBe(3.4);
   expect(scene.query('weaponHeat')).toEqual({
-    rifle: 10,
+    rifle: 3.4,
     scatter: 28,
   });
   scene.step(SIM_DT, press('weapon3'));
@@ -433,7 +433,7 @@ it('casts arena beams against the first world collider or enemy hurtbox, excludi
   );
   const { scene, commands, bus } = await setup();
   scene.step(SIM_DT, firing);
-  expect((scene.query('beam') as Weapon['beam'])?.to.z).toBeCloseTo(-19);
+  expect((scene.query('beam') as Weapon['beam'])?.to.z).toBeCloseTo(-18.75, 2); // wiązka staje na dekoracji przy ścianie (BulletBlocker)
   commands.execute('spawn assaulter 1');
   scene.step(SIM_DT, idle);
   const damage = vi.fn();
@@ -441,7 +441,12 @@ it('casts arena beams against the first world collider or enemy hurtbox, excludi
   for (let i = 0; i < 6; i++) scene.step(SIM_DT, firing);
   const hits = damage.mock.calls.map(([event]) => event);
   expect(hits).toContainEqual(
-    expect.objectContaining({ source: 1, amount: 4, tags: ['#gun', '#laser'] }),
+    expect.objectContaining({
+      source: 1,
+      amount: 4 * tuning.weapons.headshotMultiplier,
+      tags: ['#gun', '#laser'],
+      headshot: true,
+    }),
   );
   expect(hits.every((hit) => hit.target !== 1)).toBe(true);
   expect((scene.query('beam') as Weapon['beam'])!.to.z).toBeGreaterThan(-5);

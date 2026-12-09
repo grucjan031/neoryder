@@ -71,40 +71,22 @@ it('ekran: pokazanie ustawia fokus na pierwszej karcie, wybór chowa ekran raz',
   expect(document.querySelector('.build-select')).toBeNull();
 });
 
-it('rząd „Ostrze:” z trzema wariantami; wybór wariantu trafia do onSelect', () => {
+it('rząd „Ostrze:” pokazuje tylko dostępne ostrze i przekazuje jawny wybór', () => {
   const onSelect = vi.fn();
   const screen = new BuildSelect({ onSelect });
   const buttons = [
     ...document.querySelectorAll<HTMLButtonElement>('[data-blade]'),
   ];
-  expect(buttons.map((b) => b.dataset.blade)).toEqual([
-    'plasmaBlade',
-    'twinBlades',
-    'staffBlade',
-  ]);
-  expect(buttons.map((b) => b.querySelector('span')?.textContent)).toEqual([
-    'Plazmowe',
-    'Bliźniacze',
-    'Dwustronne',
-  ]);
+  expect(buttons.map((b) => b.dataset.blade)).toEqual(['plasmaBlade']);
+  expect(buttons[0]?.querySelector('span')?.textContent).toBe('Plazmowe');
   expect(
     document.querySelector('.build-select__blades-label')?.textContent,
   ).toBe('Ostrze:');
-  // Domyślnie zaznaczone plazmowe, a wybór karty nie nadpisuje ostrza ekwipunku.
-  expect(buttons.map((b) => b.getAttribute('aria-pressed'))).toEqual([
-    'true',
-    'false',
-    'false',
-  ]);
+  expect(buttons[0]?.getAttribute('aria-pressed')).toBe('true');
   screen.show();
-  buttons[2]!.click();
-  expect(buttons.map((b) => b.getAttribute('aria-pressed'))).toEqual([
-    'false',
-    'false',
-    'true',
-  ]);
+  buttons[0]!.click();
   document.querySelector<HTMLButtonElement>('[data-loadout="blade"]')!.click();
-  expect(onSelect).toHaveBeenCalledExactlyOnceWith('blade', 'staffBlade');
+  expect(onSelect).toHaveBeenCalledExactlyOnceWith('blade', 'plasmaBlade');
   screen.dispose();
 });
 

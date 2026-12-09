@@ -1,5 +1,7 @@
 # Sojusznicy
 
+Dron kupowany w warsztacie ma osobny [opis ról, wyposażenia i naprawy](allyDrone.md).
+
 Sojuszniczy NPC z własną inteligencją: idą za graczem, walczą z wrogami, ściągają na siebie ogień,
 padają i dają się podnieść. Pierwsze użycie to misje liniowe (autor dodaje sojusznika w danych
 poziomu); drużyna w runie, trybach i na arenie opisana niżej („Drużyna w innych trybach”).

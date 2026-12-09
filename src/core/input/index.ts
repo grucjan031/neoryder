@@ -28,6 +28,7 @@ export const actionSchema = z.enum([
   'weapon1',
   'weapon2',
   'weapon3',
+  'weapon4',
   'bladeThrow',
   'map',
   /** Menu ulepszeń w runie (Tab): lista implantów, synergii, mocy i modułów w pauzie. */

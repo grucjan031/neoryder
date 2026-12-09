@@ -1,0 +1,7 @@
+{
+  "id": "armor",
+  "name": "Pancerz kompozytowy",
+  "description": "Zwiększa zdrowie drona o 40%.",
+  "slot": "utility",
+  "stats": { "hpScale": 1.4 }
+}

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { EventBus } from '../../src/core/events';
 import { moduleDefinitions } from '../../src/progression/moduleSchema';
+import { droneModules } from '../../src/allies/drone/droneSchema';
 import type { MetaState } from '../../src/core/metaTypes';
 import { createStarterMetaState } from '../../src/progression/progressionSchema';
 import { loadoutDefinitions } from '../../src/progression/loadout';
@@ -109,10 +110,16 @@ describe('dane meta F4 przechodzą schematy', () => {
     ).toEqual([...loaded.keys()]);
     const starter = new Set(progression.starter.unlocks);
     const expected = [
-      ...[...weaponDefinitions.keys()].map((id) => `weapon:${id}`),
+      ...[...weaponDefinitions.values()]
+        .filter(
+          (weapon) => weapon.source !== 'drop' && weapon.source !== 'legendary',
+        )
+        .map((weapon) => `weapon:${weapon.id}`),
       ...[...powerDefinitions.keys()].map((id) => `power:${id}`),
       ...[...bladeDefinitions.keys()].map((id) => `blade:${id}`),
       'slot:power2',
+      'drone:base',
+      ...[...droneModules.keys()].map((id) => 'droneModule:' + id),
       ...[...moduleDefinitions.keys()].map((id) => `module:${id}`),
     ].filter((id) => !starter.has(id));
     const nonSkins = [...loaded.keys()].filter((id) => !id.startsWith('skin:'));
@@ -139,7 +146,15 @@ describe('dane meta F4 przechodzą schematy', () => {
       if (unlock.cost.data !== undefined && !unlock.id.startsWith('slot:')) {
         expect(unlock.cost.data).toBeGreaterThanOrEqual(80);
         expect(unlock.cost.data).toBeLessThanOrEqual(
-          unlock.id.startsWith('module:') ? 240 : 200,
+          unlock.id.startsWith('module:')
+            ? 240
+            : unlock.id.startsWith('weapon:')
+              ? 450
+              : unlock.id === 'drone:base'
+                ? 300
+                : unlock.id.startsWith('droneModule:')
+                  ? 260
+                  : 200,
         );
       }
     }

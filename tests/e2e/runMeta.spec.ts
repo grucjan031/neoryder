@@ -1,4 +1,4 @@
-import { LOAD_TIMEOUT } from './helpers';
+import { LOAD_TIMEOUT, claimRunReward } from './helpers';
 import { expect, test } from '@playwright/test';
 
 test('run z kryjówki: ekwipunek z meta, zwycięstwo zapisuje nagrody i pokazuje je w podsumowaniu', async ({
@@ -52,6 +52,7 @@ test('run z kryjówki: ekwipunek z meta, zwycięstwo zapisuje nagrody i pokazuje
 
   await command('run end lose');
   await expect.poll(() => query('screen')).toBe('summary');
+  await claimRunReward(page);
   await page.getByRole('button', { name: 'Wróć do kryjówki' }).click();
   await expect(page).toHaveURL(/scene=hub/);
   expect(errors).toEqual([]);

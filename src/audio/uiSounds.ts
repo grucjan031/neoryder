@@ -1,8 +1,18 @@
+import { tuning } from '../core/tuning';
 import { loadSettings } from '../core/save';
 
 /** Dźwięki interfejsu: krótkie, proceduralne (WebAudio), bez plików. */
 export type UiSoundName =
-  'hover' | 'confirm' | 'back' | 'tab' | 'error' | 'purchase';
+  | 'hover'
+  | 'confirm'
+  | 'back'
+  | 'tab'
+  | 'error'
+  | 'purchase'
+  | 'headshot'
+  | 'bookOpen'
+  | 'pageFlip'
+  | 'fragmentClick';
 
 interface Note {
   wave: OscillatorType;
@@ -14,6 +24,15 @@ interface Note {
 }
 
 const recipes: Record<UiSoundName, readonly Note[]> = {
+  headshot: [
+    {
+      wave: 'sine',
+      from: tuning.weapons.headshotTone.fromHz,
+      to: tuning.weapons.headshotTone.toHz,
+      durationS: tuning.weapons.headshotTone.durationS,
+      gain: tuning.weapons.headshotTone.gain,
+    },
+  ],
   hover: [
     { wave: 'square', from: 1900, to: 1500, durationS: 0.018, gain: 0.3 },
   ],
@@ -32,10 +51,49 @@ const recipes: Record<UiSoundName, readonly Note[]> = {
     { wave: 'triangle', from: 1175, durationS: 0.06, gain: 0.7, delayS: 0.06 },
     { wave: 'triangle', from: 1760, durationS: 0.16, gain: 0.7, delayS: 0.12 },
   ],
+  // Klaser: miękkie skrzypnięcie okładki (dwa niskie, opadające tony) i szelest kartek.
+  bookOpen: [
+    { wave: 'sawtooth', from: 150, to: 92, durationS: 0.55, gain: 0.22 },
+    {
+      wave: 'triangle',
+      from: 230,
+      to: 140,
+      durationS: 0.45,
+      gain: 0.3,
+      delayS: 0.1,
+    },
+  ],
+  pageFlip: [
+    { wave: 'triangle', from: 520, to: 260, durationS: 0.05, gain: 0.25 },
+    {
+      wave: 'triangle',
+      from: 480,
+      to: 240,
+      durationS: 0.05,
+      gain: 0.25,
+      delayS: 0.08,
+    },
+    {
+      wave: 'triangle',
+      from: 440,
+      to: 220,
+      durationS: 0.05,
+      gain: 0.25,
+      delayS: 0.16,
+    },
+  ],
+  fragmentClick: [
+    { wave: 'square', from: 1500, to: 900, durationS: 0.03, gain: 0.5 },
+    { wave: 'triangle', from: 2200, durationS: 0.08, gain: 0.45, delayS: 0.02 },
+  ],
 };
 
 /** Zbyt gęste tiki (np. przeciągnięcie myszy po liście) zlewają się w szum. */
 const MIN_REPEAT_S: Record<UiSoundName, number> = {
+  headshot: tuning.weapons.headshotTone.durationS,
+  bookOpen: 0.5,
+  pageFlip: 0.1,
+  fragmentClick: 0.08,
   hover: 0.045,
   confirm: 0.06,
   back: 0.06,

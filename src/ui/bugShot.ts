@@ -1,4 +1,3 @@
-import { Vector3 } from 'three';
 import type { Camera } from 'three';
 
 /**
@@ -56,8 +55,9 @@ export function createBugShot(
   };
   window.addEventListener('keydown', onKey);
 
-  const direction = new Vector3();
-  const position = new Vector3();
+  // Wektory z klonu pozycji kamery: bez statycznego importu `three` (menu ładuje się bez niego).
+  const direction = camera.position.clone();
+  const position = camera.position.clone();
   const capture = (): void => {
     camera.getWorldPosition(position);
     camera.getWorldDirection(direction);

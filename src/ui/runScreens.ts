@@ -1,3 +1,4 @@
+import { progression } from '../progression/progressionSchema';
 import copy from '../data/ui/gameplay.pl.json';
 import { implantDefinitions } from '../progression/implants';
 import { moduleDefinitions } from '../progression/moduleSchema';
@@ -25,6 +26,9 @@ import { achievementText, fill, rewardLabel } from './achievementText';
 import { achievementDefinitions } from '../progression/achievementsSchema';
 import { defeatMessage } from './runHud';
 import { challengeText } from './challengeText';
+import { showRunRewardChoice } from './runRewardChoice';
+import type { RewardChoiceHandle } from './runRewardChoice';
+import type { RewardCard } from '../core/metaTypes';
 
 const text = z
   .object({
@@ -73,6 +77,8 @@ const text = z
     credits: z.string(),
     layer: z.string(),
     kills: z.string(),
+    headshots: z.string(),
+    headshotData: z.string(),
     time: z.string(),
     heal: z.string(),
     upgrade: z.string(),
@@ -146,6 +152,8 @@ export interface RunScreenView {
   /** Rozliczenie nagrody trwa (nagrody pokazujemy dopiero po potwierdzonym zapisie). */
   rewardPending?: boolean;
   moduleOffers?: readonly string[];
+  /** Czekający wybór nagrody po runie (podsumowanie pokazuje nakładkę z kartami). */
+  rewardChoice?: { runId: string; cards: readonly RewardCard[] };
   extractionAvailable?: boolean;
   /** Nagroda była już zapisana wcześniej, a jej kwot nie da się odtworzyć. */
   rewardAlreadySaved?: boolean;
@@ -178,6 +186,8 @@ export interface RunScreenActions {
   menu(): void;
   newRun?(): void;
   history?(): void;
+  /** Odbiór karty nagrody po runie; odrzucenie (np. błąd zapisu) pozwala wybrać ponownie. */
+  claimRewardCard?(runId: string, cardId: string): Promise<void>;
   /** Powrót do kryjówki (`?scene=hub`); przycisk pokazywany tylko, gdy akcja jest podana. */
   hub?(): void;
   /** Ponowienie zapisu nagrody po błędzie; przycisk tylko, gdy akcja jest podana. */
@@ -203,6 +213,8 @@ export class HtmlRunScreens implements RunScreens {
   private splashFile: string | null = null;
   private tipKey: string | null = null;
   private tip: ReturnType<typeof createLoadingTip> | undefined;
+  private rewardChoice: { runId: string; handle: RewardChoiceHandle } | null =
+    null;
   private readonly map: MapScreen;
   private readonly onKey = (event: KeyboardEvent): void => {
     if (
@@ -223,7 +235,11 @@ export class HtmlRunScreens implements RunScreens {
     )
       return;
     // Okno potwierdzenia (zakup) i otwarta lista przechwytują klawisze same.
-    if (document.querySelector('dialog[open], .ui-select__list:not([hidden])'))
+    if (
+      document.querySelector(
+        'dialog[open], .ui-select__list:not([hidden]), .reward-choice',
+      )
+    )
       return;
     const index = ['Digit1', 'Digit2', 'Digit3'].indexOf(event.code);
     const focused = document.activeElement;
@@ -251,7 +267,33 @@ export class HtmlRunScreens implements RunScreens {
     window.addEventListener('keydown', this.onKey);
   }
 
+  /** Nakładka wyboru nagrody: jedna na run, znika razem z danymi widoku (odebranie, zmiana ekranu). */
+  private syncRewardChoice(
+    view: RunScreenView,
+    actions: RunScreenActions,
+  ): void {
+    const choice =
+      view.screen === 'summary' && actions.claimRewardCard
+        ? view.rewardChoice
+        : undefined;
+    if (this.rewardChoice && this.rewardChoice.runId !== choice?.runId) {
+      this.rewardChoice.handle.dispose();
+      this.rewardChoice = null;
+    }
+    if (!choice || this.rewardChoice) return;
+    const claim = actions.claimRewardCard!;
+    const handle = showRunRewardChoice({
+      cards: choice.cards,
+      claim: async (card: RewardCard) => {
+        await claim(choice.runId, card.id);
+        this.rewardChoice = null;
+      },
+    });
+    this.rewardChoice = { runId: choice.runId, handle };
+  }
+
   show(view: RunScreenView, actions: RunScreenActions): void {
+    this.syncRewardChoice(view, actions);
     // Animacja wejścia tylko przy zmianie ekranu — odświeżenia (np. Kredyty) nie migają.
     const entering =
       this.root.hidden !== false || this.root.dataset.screen !== view.screen;
@@ -327,6 +369,15 @@ export class HtmlRunScreens implements RunScreens {
         for (const [label, value] of [
           [text.time, time],
           [text.kills, String(summary.kills)],
+          [
+            text.headshots,
+            fill(text.headshotData, {
+              n: summary.headshotKills ?? 0,
+              data:
+                (summary.headshotKills ?? 0) *
+                progression.rewards.dataPerHeadshotKill,
+            }),
+          ],
           [text.rooms, String(summary.roomsCleared)],
           [text.layer, String(summary.layerReached)],
         ] as const)
@@ -845,6 +896,8 @@ export class HtmlRunScreens implements RunScreens {
   }
 
   hide(): void {
+    this.rewardChoice?.handle.dispose();
+    this.rewardChoice = null;
     this.map.hide();
     this.clearSplash();
     this.root.hidden = true;
@@ -852,6 +905,8 @@ export class HtmlRunScreens implements RunScreens {
   }
 
   dispose(): void {
+    this.rewardChoice?.handle.dispose();
+    this.rewardChoice = null;
     this.clearSplash();
     window.removeEventListener('keydown', this.onKey);
     this.map.dispose();

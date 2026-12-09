@@ -25,6 +25,7 @@
     "treePart": "{n} pts in {tree}",
     "treeJoin": " and "
   },
+  "bladeInactive": "Does not work with the current blade",
   "detailsHint": "Select a node to see its effect, cost and requirements.",
   "detailsCost": "Cost: {n} talent pts",
   "buy": "Buy · {n} pts",

@@ -47,13 +47,42 @@ export function gaitWeights(
   return [idle, 1 - idle - jog, jog];
 }
 
+export function gaitClipTime(
+  def: EnemyDefinition,
+  clip: string,
+  duration: number,
+  distance: number,
+  elapsed: number,
+): number {
+  if (clip !== 'Walk_Loop' && clip !== 'Jog_Fwd_Loop')
+    return elapsed % duration;
+  const stride =
+    def.animation?.clipStrideM?.[clip] ??
+    def.animation?.strideM ??
+    def.moveSpeed;
+  return duration * ((distance / stride) % 1);
+}
+
+export function usesGait(state: EnemySnapshot): boolean {
+  return (
+    state.chimeraMode !== 'lost' &&
+    !state.attack &&
+    !state.controlled &&
+    (state.state === 'idle' ||
+      state.state === 'chase' ||
+      state.state === 'reposition')
+  );
+}
+
 export function rifleman(
   definition: Pick<EnemyDefinition, 'kind' | 'model'>,
 ): boolean {
   return (
     definition.kind === 'gunner' ||
     definition.kind === 'sniper' ||
-    definition.model === 'enemy_sniper'
+    definition.model === 'enemy_sniper' ||
+    definition.model === 'enemy_orbis_director' ||
+    definition.model === 'enemy_orbis_lead'
   );
 }
 

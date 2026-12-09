@@ -3,7 +3,10 @@ import type { Vec3 } from '../core/math';
 import { Drone } from './drone';
 import { Turret } from './turret';
 import { Medic } from './medic';
+import { Supporter } from './support';
 import { Hacker } from './hacker';
+import { BeamTurret } from './beamTurret';
+import { SwarmNest } from './swarm';
 import { Gunner } from './gunner';
 import { Assaulter } from './assaulter';
 import { Boss } from './boss';
@@ -35,6 +38,48 @@ function definitionFor(
     definition.hack.hackTelegraphS *= profile.telegraph;
     definition.hack.hackCooldownS *= profile.burstBreak;
   }
+  // B-Z11: mechaniki specjalne Szturmowca skalują się z trudnością tak jak zwykły cios.
+  if (definition.explode) definition.explode.fuseS *= profile.telegraph;
+  for (const move of [definition.leap, definition.charge]) {
+    if (!move) continue;
+    move.windupS *= profile.telegraph;
+    move.cooldownS *= profile.burstBreak;
+  }
+  // B-Z14: zapalniki i znaczniki ładunków skalują się jak zapowiedzi, przerwy jak przerwa między seriami.
+  if (definition.grenade) definition.grenade.fuseS *= profile.telegraph;
+  if (definition.mortar) definition.mortar.markS *= profile.telegraph;
+  if (definition.mines) {
+    definition.mines.armS *= profile.telegraph;
+    definition.mines.intervalS *= profile.burstBreak;
+  }
+  // B-Z15: zapowiedzi i odnowienia wsparcia skalują się z trudnością jak zwykłe ataki.
+  if (definition.shieldAlly?.variant === 'bubble')
+    definition.shieldAlly.cooldownS *= profile.burstBreak;
+  if (definition.summonAllies) {
+    definition.summonAllies.telegraphS *= profile.telegraph;
+    definition.summonAllies.intervalS *= profile.burstBreak;
+  }
+  if (definition.deployTurret) {
+    definition.deployTurret.deployS *= profile.telegraph;
+    definition.deployTurret.cooldownS *= profile.burstBreak;
+  }
+  // B-Z18: skok Pająka i salwa Mecha skalują się z trudnością jak zwykłe zapowiedzi i przerwy.
+  if (definition.hop) {
+    definition.hop.windupS *= profile.telegraph;
+    definition.hop.intervalS *= profile.burstBreak;
+  }
+  if (definition.salvo) {
+    definition.salvo.telegraphS *= profile.telegraph;
+    definition.salvo.everyS *= profile.burstBreak;
+  }
+  // B-Z19: zapowiedzi haka, fali i włazu skalują się jak zwykłe zapowiedzi, odnowienia jak przerwa między seriami.
+  for (const move of [definition.pull, definition.shockwave]) {
+    if (!move) continue;
+    move.windupS *= profile.telegraph;
+    move.cooldownS *= profile.burstBreak;
+  }
+  if (definition.burrow) definition.burrow.warnS *= profile.telegraph;
+  if (definition.dodge) definition.dodge.cooldownS *= profile.burstBreak;
   for (const phase of definition.boss?.phases ?? [])
     for (const pattern of phase.patterns) {
       pattern.telegraphS *= profile.telegraph;
@@ -96,7 +141,10 @@ const factories = new Map<string, EnemyFactory>([
 ]);
 for (const [kind, EnemyClass] of [
   ['medic', Medic],
+  ['support', Supporter],
   ['turret', Turret],
+  ['beamTurret', BeamTurret],
+  ['swarmNest', SwarmNest],
   ['hacker', Hacker],
 ] as const)
   factories.set(kind, (ctx, deps, id, position) => {
@@ -122,6 +170,11 @@ for (const raw of Object.values(files)) {
     throw new Error(`Powtórzony wróg: ${definition.id}`);
   enemyDefinitions.set(definition.id, definition);
   enemyRegistry.set(definition.id, factory);
+}
+/** Krótkie nazwy komend debug: `spawn swarm` tworzy gniazdo roju. */
+const aliases: Readonly<Record<string, string>> = { swarm: 'swarmNest' };
+export function enemyAlias(id: string): string {
+  return Object.hasOwn(aliases, id) ? aliases[id]! : id;
 }
 export function availableEnemyIds(): string[] {
   return [...enemyRegistry.keys()];

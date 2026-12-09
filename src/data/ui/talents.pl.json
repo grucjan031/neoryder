@@ -25,6 +25,7 @@
     "treePart": "{n} pkt w {tree}",
     "treeJoin": " i "
   },
+  "bladeInactive": "Nie działa z obecnym ostrzem",
   "detailsHint": "Wybierz węzeł, by zobaczyć opis, koszt i wymagania.",
   "detailsCost": "Koszt: {n} pkt talentów",
   "buy": "Kup · {n} pkt",

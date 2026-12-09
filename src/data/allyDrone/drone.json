@@ -1,0 +1,13 @@
+{
+  "hp": 60,
+  "speed": 5,
+  "heightM": 2.4,
+  "orbitM": 2,
+  "orbitRadS": 0.45,
+  "radiusM": 0.32,
+  "rangeM": 16,
+  "respawnS": 12,
+  "healThreshold": 0.7,
+  "projectileSpeed": 32,
+  "defaultCore": "hunter"
+}

@@ -207,8 +207,13 @@ it('lifts the enemy, moves its head hurtbox into the prone pose and restores it 
   expect(f.enemy.current.state).toBe('stunned');
   f.step();
   expect(f.enemy.current.state).toBe('idle');
-  expect(head.translation().y).toBeCloseTo(f.enemy.definition.body!.headY, 1);
-  expect(head.translation().x).toBeCloseTo(f.enemy.current.position.x, 3);
+  // Głowa leży w widocznej głowie z klipu spoczynkowego, nie w stałym punkcie bryły.
+  expect(
+    Math.abs(head.translation().y - f.enemy.definition.body!.headY),
+  ).toBeLessThan(0.15);
+  expect(
+    Math.abs(head.translation().x - f.enemy.current.position.x),
+  ).toBeLessThan(0.15);
 });
 
 it.each(['assaulter', 'gunner'])(

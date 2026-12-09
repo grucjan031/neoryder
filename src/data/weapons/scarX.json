@@ -1,0 +1,52 @@
+{
+  "id": "scarX",
+  "name": "SCAR-X",
+  "category": "rifle",
+  "role": "Karabin bojowy: dwa trafienia mniej do zabicia, wolne tempo i ciężki odrzut.",
+  "source": "shop",
+  "fireMode": "projectile",
+  "damage": 25,
+  "fireRateHz": 8.5,
+  "automatic": true,
+  "heatPerShot": 5,
+  "projectileSpeed": 360,
+  "projectileLifetimeS": 0.8,
+  "spreadDeg": 2.6,
+  "aimSpreadScale": 0.08,
+  "recoil": {
+    "verticalDeg": 1.25,
+    "horizontalDeg": 0.35,
+    "horizontalBias": 0.15,
+    "firstShotScale": 1.6,
+    "recoverDegPerS": 11,
+    "adsScale": 0.7
+  },
+  "spreadBloom": {
+    "perShotDeg": 0.25,
+    "maxDeg": 2,
+    "recoverDegPerS": 5,
+    "adsScale": 0.25
+  },
+  "damageFalloff": {
+    "startM": 40,
+    "endM": 90,
+    "minScale": 0.8
+  },
+  "headshotMultiplier": 2,
+  "moveSpreadScale": 1.8,
+  "aimInScale": 1.15,
+  "recoilScale": 1,
+  "tags": ["#gun", "#laser"],
+  "model": "rifle_scarx",
+  "previewPitch": 0.24,
+  "ironSight": { "rear": [0, 0.129, 0.058], "front": [0, 0.129, -0.47] },
+  "grip": {
+    "offset": [0.0003, -0.014, 0.032],
+    "pose": "gripRifle",
+    "firePose": "gripRifleFire",
+    "support": {
+      "offset": [0.0165, 0.0024, 0.0001],
+      "pose": "supportRifle"
+    }
+  }
+}

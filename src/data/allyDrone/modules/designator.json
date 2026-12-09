@@ -1,0 +1,12 @@
+{
+  "id": "designator",
+  "name": "Znacznik laserowy",
+  "description": "8 obrażeń co 0,7 s. Oznaczenie trwa 4 s.",
+  "slot": "weapon",
+  "role": "gunship",
+  "stats": {
+    "damage": 8,
+    "intervalS": 0.7,
+    "markS": 4
+  }
+}

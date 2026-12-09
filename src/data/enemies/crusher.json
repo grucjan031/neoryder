@@ -1,0 +1,62 @@
+{
+  "id": "crusher",
+  "threatCost": 4,
+  "kind": "assaulter",
+  "model": "enemy_crusher",
+  "grabbable": true,
+  "maxHealth": 85,
+  "moveSpeed": 2.9,
+  "turnRateDegS": 420,
+  "attackRange": 2.3,
+  "telegraphS": 0.7,
+  "swingActiveS": 0.14,
+  "recoveryS": 1,
+  "cooldownS": 1.6,
+  "damage": 26,
+  "knockbackResist": 0.6,
+  "stunOnHeavyS": 0.6,
+  "repathJitter": 0.15,
+  "flankDistanceM": 4.5,
+  "body": {
+    "locomotionScale": 1,
+    "height": 2.07,
+    "halfHeight": 0.402,
+    "radius": 0.345,
+    "centerY": 1.208,
+    "headY": 1.897,
+    "headRadius": 0.253,
+    "headMultiplier": 1.5,
+    "controllerOffset": 0.02,
+    "knockbackDamping": 8,
+    "attackHalfWidth": 0.632,
+    "attackHalfHeight": 0.747
+  },
+  "animation": {
+    "strideM": 1.8,
+    "clipStrideM": {
+      "Walk_Loop": 1.41,
+      "Jog_Fwd_Loop": 4.61
+    },
+    "walkAngle": 0.5,
+    "telegraphAngle": -2.4,
+    "swingAngle": 1.2,
+    "elbowAngle": -1,
+    "stunAngle": 0.3,
+    "pulseHz": 6,
+    "pulseScale": 0.4
+  },
+  "modelScale": 1.15,
+  "shockwave": {
+    "minRangeM": 0.5,
+    "maxRangeM": 5,
+    "windupS": 0.9,
+    "waveSpeedMS": 8,
+    "radiusM": 5,
+    "bandM": 0.7,
+    "heightM": 0.4,
+    "damage": 20,
+    "slowS": 1.2,
+    "slowScale": 0.5,
+    "cooldownS": 4.5
+  }
+}

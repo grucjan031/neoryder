@@ -1,0 +1,11 @@
+{
+  "id": "surge",
+  "name": "Impuls skupiony",
+  "description": "9 obrażeń co 0,6 s.",
+  "slot": "weapon",
+  "role": "hunter",
+  "stats": {
+    "damage": 9,
+    "intervalS": 0.6
+  }
+}

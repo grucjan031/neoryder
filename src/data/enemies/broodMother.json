@@ -1,0 +1,54 @@
+{
+  "id": "broodMother",
+  "threatCost": 3,
+  "kind": "assaulter",
+  "model": "enemy_broodMother",
+  "grabbable": true,
+  "maxHealth": 80,
+  "moveSpeed": 2.0,
+  "turnRateDegS": 200,
+  "attackRange": 1.9,
+  "telegraphS": 0.6,
+  "swingActiveS": 0.14,
+  "recoveryS": 0.8,
+  "cooldownS": 1.5,
+  "damage": 14,
+  "knockbackResist": 0.4,
+  "stunOnHeavyS": 0.6,
+  "repathJitter": 0.15,
+  "flankDistanceM": 3.5,
+  "body": {
+    "locomotionScale": 0.6,
+    "height": 1.8,
+    "halfHeight": 0.3,
+    "radius": 0.5,
+    "centerY": 1.0,
+    "headY": 1.55,
+    "headRadius": 0.22,
+    "headMultiplier": 1.5,
+    "controllerOffset": 0.02,
+    "knockbackDamping": 8,
+    "attackHalfWidth": 0.8,
+    "attackHalfHeight": 0.7
+  },
+  "animation": {
+    "strideM": 1.8,
+    "clipStrideM": {
+      "Walk_Loop": 1.41,
+      "Jog_Fwd_Loop": 4.61
+    },
+    "walkAngle": 0.5,
+    "telegraphAngle": -2.4,
+    "swingAngle": 1.2,
+    "elbowAngle": -1,
+    "stunAngle": 0.3,
+    "pulseHz": 6,
+    "pulseScale": 0.4
+  },
+  "splitOnDeath": {
+    "enemyId": "crawler",
+    "count": 3,
+    "arcDeg": 80,
+    "radiusM": 1.3
+  }
+}

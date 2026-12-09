@@ -12,6 +12,8 @@ const strikeSchema = z.object({
 
 export const bladeSchema = z.object({
   id: z.string().min(1),
+  hidden: z.boolean().default(false),
+  upgradeable: z.boolean().default(true),
   /** Nazwa modelu FPP (`/assets/models/<model>.glb`); brak = `plasma_blade`. */
   model: z.string().min(1).optional(),
   combo: z.array(strikeSchema).min(1).max(5),
@@ -81,6 +83,10 @@ const modules = import.meta.glob('../../data/blades/*.json', {
 });
 export const bladeDefinitions = loadBladeDefinitions(Object.values(modules));
 
+export function isAvailableBlade(id: string): boolean {
+  return bladeDefinitions.get(id)?.hidden === false;
+}
+
 function requireBlade(id: string): BladeDefinition {
   const definition = bladeDefinitions.get(id);
   if (!definition) throw new Error(`Brak danych ostrza: ${id}`);
@@ -93,8 +99,8 @@ export const twinBladesDefinition = requireBlade('twinBlades');
 export const staffBladeDefinition = requireBlade('staffBlade');
 
 /**
- * Wariant ostrza na run: nadpisanie (`?blade=`, ekran buildu) wygrywa z ostrzem ekwipunku;
- * nieznane id nadpisania jest ignorowane, nieznane id ekwipunku daje ostrze plazmowe.
+ * Wariant sceny testowej może wskazać także ukryte ostrze.
+ * Nieznane nadpisanie jest ignorowane, nieznane id ekwipunku daje ostrze plazmowe.
  */
 export function resolveBlade(
   loadoutBlade: string,
@@ -107,10 +113,11 @@ export function resolveBlade(
   );
 }
 
-/** Jak `resolveBlade`, ale dla ostrza ekwipunku już rozwiązanego (np. z łatkami): ważne nadpisanie je zastępuje. */
+/** Widoczne nadpisanie w arenie zastępuje już rozwiązaną definicję ekwipunku. */
 export function withBladeOverride(
   base: BladeDefinition,
   override?: string | null,
 ): BladeDefinition {
-  return (override ? bladeDefinitions.get(override) : undefined) ?? base;
+  const definition = override ? bladeDefinitions.get(override) : undefined;
+  return definition && !definition.hidden ? definition : base;
 }

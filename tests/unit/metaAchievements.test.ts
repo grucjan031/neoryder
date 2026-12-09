@@ -165,20 +165,34 @@ describe('MetaManager: naszywki Iskry', () => {
     const meta = make();
     meta.debugAddCores(100);
     meta.debugAddXp(5000);
-    expect(() => meta.buyUnlock('blade:staffBlade')).toThrow(
-      'Wymagana naszywka: Taniec ostrza.',
+    expect(() => meta.buyUnlock('power:focus')).toThrow(
+      'Wymagana naszywka: Głos Rezonansu.',
     );
     expect(meta.state.cores).toBe(102);
-    meta.debugGrantAchievement('taniec-ostrza');
-    meta.buyUnlock('blade:staffBlade');
-    expect(meta.isUnlocked('blade:staffBlade')).toBe(true);
+    meta.debugGrantAchievement('glos-rezonansu');
+    meta.buyUnlock('power:focus');
+    expect(meta.isUnlocked('power:focus')).toBe(true);
     for (const [item, achievement] of [
-      ['power:focus', 'glos-rezonansu'],
       ['module:superconductor', 'reka-strzelca'],
     ] as const) {
       expect(() => meta.buyUnlock(item)).toThrow('Wymagana naszywka');
       meta.debugGrantAchievement(achievement);
     }
+  });
+
+  it('ukryte ostrza są pomijane przez zakup i masowe odblokowanie', () => {
+    const meta = make();
+    meta.debugAddData(5000);
+    meta.debugAddCores(100);
+    meta.debugAddXp(5000);
+    meta.debugUnlockAll();
+    meta.debugGrantAchievement('taniec-ostrza');
+    const before = meta.state;
+    for (const blade of ['twinBlades', 'staffBlade']) {
+      expect(meta.isUnlocked(`blade:${blade}`)).toBe(false);
+      expect(() => meta.buyUnlock(`blade:${blade}`)).toThrow('Nieznane');
+    }
+    expect(meta.state).toEqual(before);
   });
 
   it('naszywka nie daje przedmiotu za darmo: zdobycie nie zmienia odblokowań', () => {

@@ -15,9 +15,13 @@ import { uiConfirm } from '../components/modal';
 import { createTabs } from '../components/tabs';
 import { createAchievementsPanel } from './achievementsPanel';
 import type { HubPanel, HubPanelFactory } from './hubPanel';
-import { GRAPH_METRICS, layoutTree, neighbourInDirection } from './talentLayout';
+import {
+  GRAPH_METRICS,
+  layoutTree,
+  neighbourInDirection,
+} from './talentLayout';
 import type { GraphLayout } from './talentLayout';
-import { talentNodeState } from './talentState';
+import { bladeTalentInactive, talentNodeState } from './talentState';
 import type { TalentNodeState, TalentReason, TalentView } from './talentState';
 import './talentsPanel.css';
 
@@ -45,6 +49,7 @@ const text = z
       treeJoin: z.string(),
     }),
     detailsHint: z.string(),
+    bladeInactive: z.string(),
     detailsCost: z.string(),
     buy: z.string(),
     treesLabel: z.string(),
@@ -228,6 +233,8 @@ export const createTalentsPanel: HubPanelFactory = (ctx) => {
     );
     const description = el('p', 'talents-details__text', card.node.description);
     details.append(header, meta, description);
+    if (bladeTalentInactive(card.node, manager.state.loadout.blade))
+      details.append(el('p', 'talents-details__reason', text.bladeInactive));
     if (state.status === 'locked') {
       const reason = el('p', 'talents-details__reason');
       reason.append(createLockIcon(), reasonText(state.reason));

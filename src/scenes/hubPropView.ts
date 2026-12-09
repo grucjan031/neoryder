@@ -1,6 +1,12 @@
 import {
+  AdditiveBlending,
   BoxGeometry,
+  CanvasTexture,
+  Color,
   CylinderGeometry,
+  ExtrudeGeometry,
+  MeshBasicMaterial,
+  Shape,
   Group,
   LatheGeometry,
   Mesh,
@@ -11,6 +17,7 @@ import {
   CatmullRomCurve3,
   TubeGeometry,
   SphereGeometry,
+  PlaneGeometry,
   TorusGeometry,
   type Object3D,
 } from 'three';
@@ -24,6 +31,16 @@ import type { Tuning } from '../core/tuning';
 import { ease, type noodlesState } from './hubCutaway';
 const { soup } = hubInteractions;
 
+/** Blat stołu z księgą Klasera (`hideout.json`, `tools/hub/hideout/_life.mjs`: stół ma górę na 0,82 m). */
+const KLASER_TABLE_TOP_M = 0.82;
+const KLASER_AMBER = '#ffae1a';
+const KLASER_TILT = (18 * Math.PI) / 180;
+/** Okładka 0,45 × 0,32 m, grubość 6 cm. */
+const KLASER_W = 0.45;
+const KLASER_D = 0.32;
+const KLASER_T = 0.06;
+const KLASER_PULSE_HZ = 0.28;
+
 /** Widoki rekwizytów bez własnych colliderów. */
 export class HubPropView {
   readonly root = new Group();
@@ -31,7 +48,14 @@ export class HubPropView {
   private readonly geometries: BufferGeometry[] = [];
   private readonly bowls: { root: Group; contents: Group; rest: Vector3 }[] =
     [];
-  private readonly bowlMaterials: MeshToonMaterial[] = [];
+  private readonly bowlMaterials: (MeshToonMaterial | MeshBasicMaterial)[] = [];
+  /** Świecące elementy księgi Klasera: `base` to barwa spoczynkowa, mnożona w `update` przez puls. */
+  private readonly klaserGlow: {
+    material: MeshBasicMaterial;
+    base: Color;
+  }[] = [];
+  private klaserTexture: CanvasTexture | null = null;
+  private time = 0;
 
   constructor(
     private readonly props: HubProps,
@@ -39,6 +63,7 @@ export class HubPropView {
   ) {
     for (const def of props.defs) {
       if (def.kind === 'noodles') this.addBowl(def.id, def.focus.position);
+      if (def.kind === 'klaser') this.addKlaser(def.id, def.focus.position);
       if (def.kind !== 'bag') continue;
       const pivot = new Group();
       pivot.name = `hub:bag:${def.id}`;
@@ -83,6 +108,233 @@ export class HubPropView {
       this.pivots.set(def.id, pivot);
       this.root.add(pivot);
     }
+  }
+
+  /** Księga Klasera: ciemna okładka z bursztynowym rombem i okręgiem, na podstawce pod kątem, z poświatą na blat. */
+  private addKlaser(id: string, position: Vec3): void {
+    const group = new Group();
+    group.name = `hub:klaser:${id}`;
+    group.position.set(position.x, KLASER_TABLE_TOP_M, position.z);
+    // Księga przechylona frontem do wejścia do sali (−Z).
+    const rise = KLASER_D * Math.sin(KLASER_TILT);
+    const lift = 0.02;
+    const geo = <G extends BufferGeometry>(g: G): G => {
+      this.geometries.push(g);
+      return g;
+    };
+    const dark = new MeshToonMaterial({ color: '#15171d', gradientMap });
+    const paper = new MeshToonMaterial({ color: '#a89a78', gradientMap });
+    const stand = new MeshToonMaterial({ color: '#2a2d36', gradientMap });
+    this.bowlMaterials.push(dark, paper, stand);
+    const glowMaterial = (
+      color: string,
+      factor: number,
+      additive = false,
+    ): MeshBasicMaterial => {
+      const base = new Color(color).multiplyScalar(factor);
+      const material = new MeshBasicMaterial({
+        color: base.clone(),
+        toneMapped: false,
+        ...(additive
+          ? {
+              blending: AdditiveBlending,
+              transparent: true,
+              depthWrite: false,
+              map: this.glowTextureOnce(),
+            }
+          : {}),
+      });
+      this.bowlMaterials.push(material);
+      this.klaserGlow.push({ material, base });
+      return material;
+    };
+    const part = (
+      parent: Group,
+      g: BufferGeometry,
+      m: MeshToonMaterial | MeshBasicMaterial,
+      x: number,
+      y: number,
+      z: number,
+    ): Mesh => {
+      const mesh = new Mesh(geo(g), m);
+      mesh.position.set(x, y, z);
+      parent.add(mesh);
+      return mesh;
+    };
+
+    // Podstawka: płyta i dwa trójkątne policzki dające kąt.
+    part(
+      group,
+      new BoxGeometry(KLASER_W + 0.08, 0.02, KLASER_D + 0.1),
+      stand,
+      0,
+      0.01,
+      0,
+    );
+    const wedge = new Shape();
+    const frontZ = -KLASER_D / 2;
+    const backZ = frontZ + KLASER_D * Math.cos(KLASER_TILT);
+    const frontY = 0.02 + lift - 0.002;
+    wedge.moveTo(frontZ, 0.02);
+    wedge.lineTo(backZ, 0.02);
+    wedge.lineTo(backZ, frontY + rise);
+    wedge.lineTo(frontZ, frontY);
+    for (const x of [-KLASER_W / 2 + 0.04, KLASER_W / 2 - 0.02]) {
+      const cheek = part(
+        group,
+        new ExtrudeGeometry(wedge, { depth: 0.02, bevelEnabled: false }),
+        stand,
+        x,
+        0,
+        0,
+      );
+      // Kształt leży w (z księgi, y); wytłoczenie idzie wzdłuż −x.
+      cheek.rotation.y = -Math.PI / 2;
+    }
+
+    // Księga obrócona wokół dolnej (przedniej) krawędzi.
+    const pivot = new Group();
+    pivot.position.set(0, 0.02 + lift, -KLASER_D / 2);
+    pivot.rotation.x = -KLASER_TILT;
+    group.add(pivot);
+    const book = new Group();
+    book.position.set(0, KLASER_T / 2, KLASER_D / 2);
+    pivot.add(book);
+    const cover = 0.014;
+    part(
+      book,
+      new BoxGeometry(KLASER_W, cover, KLASER_D),
+      dark,
+      0,
+      KLASER_T / 2 - cover / 2,
+      0,
+    );
+    part(
+      book,
+      new BoxGeometry(KLASER_W, cover, KLASER_D),
+      dark,
+      0,
+      -KLASER_T / 2 + cover / 2,
+      0,
+    );
+    part(
+      book,
+      new BoxGeometry(KLASER_W - 0.03, KLASER_T - cover * 2, KLASER_D - 0.02),
+      paper,
+      0.012,
+      0,
+      0,
+    );
+    // Grzbiet z przetłoczeniami.
+    part(
+      book,
+      new BoxGeometry(0.03, KLASER_T, KLASER_D),
+      dark,
+      -KLASER_W / 2 + 0.015,
+      0,
+      0,
+    );
+    const ridge = glowMaterial(KLASER_AMBER, 0.55);
+    for (const z of [-0.09, 0, 0.09])
+      part(
+        book,
+        new BoxGeometry(0.034, KLASER_T * 0.5, 0.008),
+        ridge,
+        -KLASER_W / 2 + 0.015,
+        0,
+        z,
+      );
+
+    // Znak na okładce: romb z wpisanym okręgiem i ramka.
+    const top = KLASER_T / 2 + 0.002;
+    const line = glowMaterial(KLASER_AMBER, 1.5);
+    const centerX = 0.02;
+    const half = 0.115;
+    const edge = half * Math.SQRT2;
+    for (const [dx, dz, ry] of [
+      [half / 2, half / 2, Math.PI / 4],
+      [-half / 2, half / 2, -Math.PI / 4],
+      [half / 2, -half / 2, -Math.PI / 4],
+      [-half / 2, -half / 2, Math.PI / 4],
+    ] as const) {
+      const bar = part(
+        book,
+        new BoxGeometry(edge + 0.012, 0.004, 0.016),
+        line,
+        centerX + dx,
+        top,
+        dz,
+      );
+      bar.rotation.y = ry;
+    }
+    part(
+      book,
+      new TorusGeometry(half * 0.61, 0.0075, 6, 40),
+      line,
+      centerX,
+      top,
+      0,
+    ).rotation.x = Math.PI / 2;
+    const frame = glowMaterial(KLASER_AMBER, 0.45);
+    const fw = KLASER_W - 0.09;
+    const fd = KLASER_D - 0.05;
+    const fx = 0.02;
+    part(book, new BoxGeometry(fw, 0.002, 0.005), frame, fx, top, fd / 2);
+    part(book, new BoxGeometry(fw, 0.002, 0.005), frame, fx, top, -fd / 2);
+    part(book, new BoxGeometry(0.005, 0.002, fd), frame, fx + fw / 2, top, 0);
+    part(book, new BoxGeometry(0.005, 0.002, fd), frame, fx - fw / 2, top, 0);
+
+    // Poświata nad okładką i na blacie.
+    const coverGlow = part(
+      book,
+      new PlaneGeometry(0.5, 0.42),
+      glowMaterial(KLASER_AMBER, 0.1, true),
+      centerX,
+      top + 0.004,
+      0,
+    );
+    coverGlow.rotation.x = -Math.PI / 2;
+    const tableGlow = part(
+      group,
+      new PlaneGeometry(1.9, 1.4),
+      glowMaterial(KLASER_AMBER, 0.55, true),
+      0,
+      0.004,
+      0,
+    );
+    tableGlow.rotation.x = -Math.PI / 2;
+    for (const mesh of [coverGlow, tableGlow]) {
+      mesh.userData.noOutline = true;
+      mesh.userData.glow = true;
+      mesh.renderOrder = 5;
+    }
+    this.root.add(group);
+  }
+
+  private glowTextureOnce(): CanvasTexture | undefined {
+    if (this.klaserTexture) return this.klaserTexture;
+    if (typeof document === 'undefined') return undefined;
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 64;
+    const context = canvas.getContext('2d');
+    if (!context) return undefined;
+    const gradient = context.createRadialGradient(32, 32, 0, 32, 32, 32);
+    gradient.addColorStop(0, 'rgba(255,255,255,1)');
+    gradient.addColorStop(0.45, 'rgba(255,255,255,0.35)');
+    gradient.addColorStop(1, 'rgba(255,255,255,0)');
+    context.fillStyle = gradient;
+    context.fillRect(0, 0, 64, 64);
+    this.klaserTexture = new CanvasTexture(canvas);
+    return this.klaserTexture;
+  }
+
+  /** Delikatne pulsowanie poświaty księgi (stały puls: stan nie wie o nieobejrzanych fragmentach). */
+  update(dt: number): void {
+    if (this.klaserGlow.length === 0) return;
+    this.time += dt;
+    const k = 0.88 + 0.12 * Math.sin(this.time * Math.PI * 2 * KLASER_PULSE_HZ);
+    for (const { material, base } of this.klaserGlow)
+      material.color.copy(base).multiplyScalar(k);
   }
 
   private addBowl(id: string, position: Vec3): void {
@@ -290,5 +542,6 @@ export class HubPropView {
     this.root.removeFromParent();
     for (const geometry of this.geometries) geometry.dispose();
     for (const material of this.bowlMaterials) material.dispose();
+    this.klaserTexture?.dispose();
   }
 }

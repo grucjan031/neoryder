@@ -13,9 +13,10 @@
   "recoilScale": 1,
   "tags": ["#gun"],
   "model": "pistol",
+  "previewPitch": 0.16,
   "ironSight": {
-    "rear": [0, 0.0915, 0.031],
-    "front": [0, 0.0915, -0.1],
+    "rear": [0, 0.091, 0.039],
+    "front": [0, 0.091, -0.117],
     "eyeReliefM": 0.39
   },
   "grip": {

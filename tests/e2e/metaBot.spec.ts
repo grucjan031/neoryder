@@ -1,7 +1,12 @@
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, test } from '@playwright/test';
-import { LOAD_TIMEOUT, SIM_TIMEOUT, waitSimSteps } from './helpers';
+import {
+  LOAD_TIMEOUT,
+  SIM_TIMEOUT,
+  waitSimSteps,
+  claimRunReward,
+} from './helpers';
 
 /** Zrzuty do oceny wizualnej: tylko gdy ustawiono NEORYDER_SHOTS (katalog); domyślnie nic nie jest zapisywane. */
 const SHOTS_DIR = process.env.NEORYDER_SHOTS;
@@ -113,6 +118,7 @@ test('bot meta: menu → kryjówka → run → nagrody → warsztat i talenty �
   await shot('04-podsumowanie');
   await expect.poll(() => query('savePending')).toBe(false);
 
+  await claimRunReward(page);
   await page.getByRole('button', { name: 'Wróć do kryjówki' }).click();
   await expect(page).toHaveURL(/scene=hub/);
   await waitHub();

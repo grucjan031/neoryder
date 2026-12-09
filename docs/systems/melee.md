@@ -2,9 +2,9 @@
 
 ## Rdzenie
 
-Slot „Rdzeń ostrza” w Wyposażeniu przyjmuje jeden rdzeń GEN II. W scenie
-`melee-test` komenda `core blade slashWave` zakłada Falę cięcia, a
-`core blade homingMirror` zakłada Lustro naprowadzające.
+Slot „Rdzeń ostrza” w Wyposażeniu przyjmuje jeden rdzeń GEN II, jeśli definicja założonego ostrza pozwala na ulepszenia (`upgradeable`, domyślnie `true`). Podstawowe ostrze plazmowe ma `upgradeable: false`. Przy wczytywaniu wyposażenia, zapisanych buildów, runów i punktów kontrolnych jego slot jest czyszczony, a kupione rdzenie pozostają odblokowane.
+
+W scenie `?scene=melee-test&debug=1` polecenie `blade staffBlade` przełącza na wariant testowy. Potem `core blade slashWave` zakłada Falę cięcia, a `core blade homingMirror` zakłada Lustro naprowadzające.
 
 - **Fala cięcia** startuje z początkiem fazy aktywnej ciężkiego ciosu. Łuk o szerokości 1,6 m przebywa do 9 m z prędkością 22 m/s. Ściana zatrzymuje falę. Każdy napotkany przeciwnik otrzymuje jedno trafienie za 60% bazowych obrażeń ciężkiego ciosu danego ostrza. Odnowienie wynosi 1,2 s.
   W FPP cyjanowy półksiężyc z jasną krawędzią i trzema słabnącymi odbiciami
@@ -260,7 +260,7 @@ oraz tolerancję późnego kliknięcia.
 
 ## Warianty ostrzy (F2-11)
 
-Jedna klasa `PlasmaBlade`, różnice w danych `src/data/blades/<id>.json` (zod, `bladeDefinitions`) i w kształcie trafienia ciężkiego ataku (`heavyShape`: `arc` | `spin`). Wariant wybiera `resolveBlade(loadout.blade, nadpisanie)`: ekran buildu (rząd „Ostrze:”) i `?blade=<id>` nadpisują ostrze ekwipunku na cały run. Zmiana wariantu w trakcie sceny: `PlasmaBlade.setDefinition` (reset stanu ostrza).
+Jedna klasa `PlasmaBlade`, różnice w danych `src/data/blades/<id>.json` (zod, `bladeDefinitions`) i w kształcie trafienia ciężkiego ataku (`heavyShape`: `arc` | `spin`). W arenie ekran buildu i parametr `?blade=<id>` mogą nadpisać wariant na cały run, jeśli dane ostrza pozwalają pokazać je graczowi. Pole `hidden` domyślnie jest `false`. Bliźniacze i dwustronne mają `hidden: true`. Wyposażenie lub zestaw z ukrytym ostrzem po odczycie wskazuje ostrze plazmowe. Do testów w scenie `melee-test` nadal służy komenda `blade <id>`, która przez `PlasmaBlade.setDefinition` zmienia wariant i resetuje stan ostrza.
 
 | Pole danych                                      | Znaczenie                                                                                                                                    |
 | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -284,7 +284,7 @@ Rzut i dash-cięcie zachowują wszystkie warianty (obrażenia skalowane jak lekk
 
 **Widok FPP** (`src/render/fppBlade.ts`): model `/assets/models/<model>.glb`, a gdy pliku nie ma — `plasma_blade.glb` (z `lengthScale` na węźle `blade`), a potem bryła zastępcza. Bliźniacze: druga instancja ostrza, lustrzana, po lewej i niżej (między bronią palną a środkiem ekranu); etapy combo prowadzą naprzemiennie prawym (1, 3) i lewym (2, 4), ciężki i blok używają obu. Dwustronne: węzły `blade_back*` z modelu, a gdy ich brak — kopia przedniego ostrza obrócona o 180° od tyłu rękojeści; obrót 360° w ciężkim ataku to obrót modelu wokół pionowej osi kamery.
 
-Scena `melee-test`: `?blade=<id>` i komenda debug `blade <id>` (przełączenie wariantu w locie), query `bladeId`. Arena: `?blade=<id>`, query `blade`.
+Scena `melee-test`: `?blade=<id>` i komenda debug `blade <id>` (przełączenie wariantu w locie), query `bladeId`. Arena: `?blade=<id>` przyjmuje widoczny wariant, query `blade` zwraca założone ostrze.
 
 Testy: `tests/unit/bladeVariants.test.ts` (dane i walidacja, wybór wariantu, kolejność i czasy combo 1→4, obrót 360° na prawdziwym Rapierze, szerszy łuk, kąt odbijania, słabszy blok), `tests/unit/buildSelect.test.ts` (rząd „Ostrze:”), `tests/unit/arenaBlade.test.ts` (ekran buildu i `?blade=` w arenie).
 

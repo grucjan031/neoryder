@@ -1,0 +1,57 @@
+{
+  "id": "shade",
+  "threatCost": 2,
+  "kind": "assaulter",
+  "model": "enemy_shade",
+  "grabbable": true,
+  "maxHealth": 50,
+  "moveSpeed": 4.0,
+  "turnRateDegS": 420,
+  "attackRange": 1.7,
+  "telegraphS": 0.6,
+  "swingActiveS": 0.12,
+  "recoveryS": 0.6,
+  "cooldownS": 1.2,
+  "damage": 20,
+  "knockbackResist": 0,
+  "stunOnHeavyS": 0.6,
+  "repathJitter": 0.15,
+  "flankDistanceM": 4,
+  "body": {
+    "locomotionScale": 1,
+    "height": 1.98,
+    "halfHeight": 0.385,
+    "radius": 0.3,
+    "centerY": 1.155,
+    "headY": 1.815,
+    "headRadius": 0.22,
+    "headMultiplier": 1.5,
+    "controllerOffset": 0.02,
+    "knockbackDamping": 8,
+    "attackHalfWidth": 0.55,
+    "attackHalfHeight": 0.7
+  },
+  "animation": {
+    "strideM": 1.8,
+    "clipStrideM": {
+      "Walk_Loop": 1.41,
+      "Jog_Fwd_Loop": 4.61
+    },
+    "walkAngle": 0.5,
+    "telegraphAngle": -2.4,
+    "swingAngle": 1.2,
+    "elbowAngle": -1,
+    "stunAngle": 0.3,
+    "pulseHz": 6,
+    "pulseScale": 0.4
+  },
+  "modelScale": 1.1,
+  "cloak": {
+    "hiddenAlpha": 0.1,
+    "revealS": 0.6,
+    "hitRevealS": 1.5,
+    "fadeInS": 0.12,
+    "fadeOutS": 0.5,
+    "stepM": 1.7
+  }
+}

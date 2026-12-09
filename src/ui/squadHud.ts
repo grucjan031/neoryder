@@ -4,6 +4,8 @@ import type { EventBus } from '../core/events';
 import text from '../data/ui/allies.pl.json';
 import { setInputGlyph, setInputHint } from './inputGlyphs';
 import './squadHud.css';
+import { droneModules } from '../allies/drone/droneSchema';
+import workshop from '../data/ui/workshop.pl.json';
 
 interface Row {
   root: HTMLLIElement;
@@ -24,6 +26,17 @@ export interface SquadRevivePrompt {
  */
 export class SquadHud {
   private readonly root = document.createElement('section');
+  private readonly droneRow = document.createElement('p');
+  setDrone(drone?: import('../allies/drone/allyDrone').AllyDrone): void {
+    this.droneRow.hidden = !drone;
+    if (!drone) return;
+    const label = droneModules.get(drone.role)!.name;
+    const value = drone.health.dead
+      ? `${workshop.drone.repair} ${Math.ceil(drone.remainingS)} s`
+      : `${Math.ceil(drone.health.current)}/${drone.health.max} HP`;
+    const line = `${label} · ${value}`;
+    if (this.droneRow.textContent !== line) this.droneRow.textContent = line;
+  }
   private readonly orderName = document.createElement('span');
   private readonly orderAction = document.createElement('span');
   private readonly list = document.createElement('ul');
@@ -61,7 +74,9 @@ export class SquadHud {
     track.className = 'squad-hud__revive-track';
     track.append(this.reviveFill);
     this.revive.append(this.reviveLabel, track);
-    this.root.append(order, this.list, this.revive);
+    this.droneRow.hidden = true;
+    this.droneRow.className = 'squad-hud__drone';
+    this.root.append(order, this.list, this.droneRow, this.revive);
     document.body.append(this.root);
     this.offOrder = bus.on('ally_order', () => playUiSound('confirm'));
     this.off = bus.on('ally_bark', ({ ally, text: line }) => {
@@ -79,7 +94,8 @@ export class SquadHud {
     next: AllyOrder,
     revive: SquadRevivePrompt | null,
   ): void {
-    this.root.hidden = allies.length === 0;
+    this.root.hidden = allies.length === 0 && this.droneRow.hidden;
+    this.orderName.parentElement!.parentElement!.hidden = allies.length === 0;
     if (this.root.hidden) return;
     const orderName = text.orders[order];
     const orderAction = text.hints[next];

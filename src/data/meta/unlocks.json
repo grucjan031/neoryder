@@ -1,4 +1,29 @@
 [
+  { "id": "drone:base", "cost": { "data": 300 }, "minLevel": 3 },
+  { "id": "droneModule:hunter", "cost": { "data": 120 }, "minLevel": 3 },
+  { "id": "droneModule:gunship", "cost": { "data": 180 }, "minLevel": 3 },
+  { "id": "droneModule:medic", "cost": { "data": 180 }, "minLevel": 3 },
+  { "id": "droneModule:arc", "cost": { "data": 140 }, "minLevel": 3 },
+  { "id": "droneModule:surge", "cost": { "data": 200 }, "minLevel": 3 },
+  { "id": "droneModule:burst", "cost": { "data": 140 }, "minLevel": 3 },
+  {
+    "id": "droneModule:designator",
+    "cost": { "data": 220, "cores": 1 },
+    "minLevel": 3
+  },
+  { "id": "droneModule:pulse", "cost": { "data": 120 }, "minLevel": 3 },
+  {
+    "id": "droneModule:stream",
+    "cost": { "data": 200, "cores": 1 },
+    "minLevel": 3
+  },
+  {
+    "id": "droneModule:armor",
+    "cost": { "data": 260, "cores": 1 },
+    "minLevel": 3
+  },
+  { "id": "droneModule:repair", "cost": { "data": 220 }, "minLevel": 3 },
+  { "id": "droneModule:sensor", "cost": { "data": 160 }, "minLevel": 3 },
   {
     "id": "module:collimator",
     "cost": {
@@ -12,6 +37,13 @@
       "data": 220
     },
     "minLevel": 5
+  },
+  {
+    "id": "module:scope8",
+    "cost": {
+      "data": 240
+    },
+    "minLevel": 6
   },
   {
     "id": "module:ricochet",
@@ -149,6 +181,41 @@
       "data": 80
     },
     "minLevel": 1
+  },
+  {
+    "id": "weapon:ar19",
+    "cost": {
+      "data": 160
+    },
+    "minLevel": 2
+  },
+  {
+    "id": "weapon:ak94",
+    "cost": {
+      "data": 240
+    },
+    "minLevel": 3
+  },
+  {
+    "id": "weapon:augA9",
+    "cost": {
+      "data": 300
+    },
+    "minLevel": 4
+  },
+  {
+    "id": "weapon:scarX",
+    "cost": {
+      "data": 360
+    },
+    "minLevel": 5
+  },
+  {
+    "id": "weapon:famasF3",
+    "cost": {
+      "data": 420
+    },
+    "minLevel": 6
   },
   {
     "id": "weapon:scatter",
@@ -335,5 +402,23 @@
       "cores": 3
     },
     "minLevel": 5
-  }
+  },
+  { "id": "weapon:stunner", "cost": { "data": 220 }, "minLevel": 3 },
+  { "id": "weapon:empPistol", "cost": { "data": 260 }, "minLevel": 4 },
+  { "id": "module:stunnerCapacitor", "cost": { "data": 140 }, "minLevel": 3 },
+  { "id": "module:stunnerChainCoil", "cost": { "data": 240 }, "minLevel": 4 },
+  {
+    "id": "module:stunnerOverloadCoil",
+    "cost": { "data": 200 },
+    "minLevel": 4
+  },
+  {
+    "id": "module:stunnerLongElectrodes",
+    "cost": { "data": 160 },
+    "minLevel": 3
+  },
+  { "id": "module:empFieldAmplifier", "cost": { "data": 180 }, "minLevel": 4 },
+  { "id": "module:empFastCharge", "cost": { "data": 200 }, "minLevel": 4 },
+  { "id": "module:empJammer", "cost": { "data": 240 }, "minLevel": 5 },
+  { "id": "module:empLens", "cost": { "data": 160 }, "minLevel": 4 }
 ]

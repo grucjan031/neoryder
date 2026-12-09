@@ -1,0 +1,11 @@
+{
+  "id": "arc",
+  "name": "Szybki impuls",
+  "description": "3 obrażenia co 0,18 s.",
+  "slot": "weapon",
+  "role": "hunter",
+  "stats": {
+    "damage": 3,
+    "intervalS": 0.18
+  }
+}

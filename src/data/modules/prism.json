@@ -1,7 +1,7 @@
 {
   "id": "prism",
   "name": "Celownik pryzmatyczny",
-  "description": "Pole widzenia ×0,7, czas wejścia w celowanie ×0,85, rozrzut podczas celowania ×0,45.",
+  "description": "Optyka 2,5×. Celowanie: czas wejścia ×1,15, rozrzut w celowaniu ×0,35. Do karabinów.",
   "slot": "optic",
   "visual": {
     "shape": "prism",
@@ -17,18 +17,18 @@
   "patches": [
     {
       "op": "set",
-      "path": "aimFovScale",
-      "value": 0.7
+      "path": "aimMagnification",
+      "value": 2.5
     },
     {
       "op": "set",
       "path": "aimInScale",
-      "value": 0.85
+      "value": 1.15
     },
     {
       "op": "set",
       "path": "aimSpreadScale",
-      "value": 0.45
+      "value": 0.35
     }
   ]
 }

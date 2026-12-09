@@ -1,0 +1,12 @@
+{
+  "id": "halny",
+  "name": "Halny",
+  "kind": "rifle",
+  "unlock": "weapon:halny",
+  "fragments": 16,
+  "grid": [4, 4],
+  "splash": "assets/legendary/halny.webp",
+  "pieceSeed": 4117,
+  "extraUnlocks": ["skin:legenda-halny"],
+  "blurb": "Karabin, który nie zna osłon: każdy strzał przebija całą linię wrogów, a lufa nigdy się nie przegrzewa."
+}

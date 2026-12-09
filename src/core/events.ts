@@ -2,7 +2,12 @@ import type { AllyBark } from '../allies/allySchema';
 import type { SquadOrder } from '../allies/orders';
 import type { Vec3 } from './math';
 import type { HeldKind } from '../combat/heldItem';
-import type { HubStationId, LoadoutChoiceInput, RunRewards } from './metaTypes';
+import type {
+  HubStationId,
+  LoadoutChoiceInput,
+  RewardCard,
+  RunRewards,
+} from './metaTypes';
 import type { NodeType, Rarity, RunSummary } from './runTypes';
 import type { StatusApplication } from '../combat/damage/types';
 
@@ -59,6 +64,7 @@ export interface GameEvents {
   entity_spawned: { id: EntityId; kind: string };
   entity_despawned: { id: EntityId };
   damage_dealt: {
+    distanceM?: number;
     powerId?: string;
     weaponId?: string;
     source: EntityId | null;
@@ -71,11 +77,14 @@ export interface GameEvents {
     knockback: number;
     killed: boolean;
     headshot?: boolean;
+    /** Trafienie w słaby punkt wroga (plecak Pancernika) z mnożnikiem z danych wroga. */
+    weakPoint?: boolean;
     /** Obrażenia zatrzymane przez blok (modyfikatory BLOCK_SOURCE); brak, gdy blok nie działał. */
     blocked?: number;
     statuses?: readonly StatusApplication[];
   };
   enemy_killed: {
+    headshot?: boolean;
     powerId?: string;
     id: EntityId;
     killer: EntityId | null;
@@ -103,7 +112,12 @@ export interface GameEvents {
   hitstop: { ms: number };
 
   // F1 — zdrowie (#01)
-  health_changed: { id: EntityId; current: number; max: number };
+  health_changed: {
+    id: EntityId;
+    current: number;
+    max: number;
+    tags?: readonly string[];
+  };
   player_died: { id: EntityId; cause?: string };
   // F1 — ruch (#02, #04)
   player_jumped: { id: EntityId; double: boolean };
@@ -119,6 +133,7 @@ export interface GameEvents {
   camera_shake: { intensity: number; durationS: number; dir: Vec3 | null };
   slowmo: { timeScale: number; durationS: number };
   // F1 — bronie i pociski (#06)
+  weapon_spread: { owner: EntityId; halfAngleDeg: number };
   weapon_fired: { weapon: string; owner: EntityId };
   heat_changed: {
     id: EntityId;
@@ -162,8 +177,28 @@ export interface GameEvents {
     reason: 'no_energy' | 'cooldown' | 'too_heavy' | 'out_of_range' | 'jammed';
   };
   // F1 — wrogowie (#08)
-  enemy_telegraph: { id: EntityId; kind: string; durationS: number };
+  enemy_telegraph: {
+    id: EntityId;
+    kind: string;
+    durationS: number;
+    /** B-Z17: miejsce zapowiedzi, gdy dźwięk ma być przestrzenny (teleport Mignięcia). */
+    point?: Vec3;
+  };
+  /** B-Z17: krok wroga (Cień) w `point`; słyszalny i widoczny w napisach, także gdy model jest ukryty. */
+  enemy_footstep: { id: EntityId; point: Vec3 };
   enemy_stunned: { id: EntityId; durationS: number };
+  /** Sanitariusz (`sourceId`) odnowił `amount` HP wrogowi `id` (co krok symulacji wiązki). */
+  enemy_healed: { id: EntityId; sourceId: EntityId; amount: number };
+  /** Osłaniacz (`sourceId`) nałożył na wroga `id` tarczę o wytrzymałości `amount`. */
+  enemy_shielded: { id: EntityId; sourceId: EntityId; amount: number };
+  /** Tarcza wroga `id` zniknęła: wyczerpana, zginął Osłaniacz albo chroniony wróg. */
+  enemy_shield_down: {
+    id: EntityId;
+    sourceId: EntityId;
+    reason: 'broken' | 'sourceDied' | 'targetDied' | 'outOfRange';
+  };
+  /** Wzywacz (`sourceId`) przyzwał wroga `id` danych `enemyId`. */
+  enemy_summoned: { id: EntityId; sourceId: EntityId; enemyId: string };
   // F1 — arena (#16)
   wave_started: { wave: number; count: number };
   wave_cleared: { wave: number };
@@ -183,6 +218,38 @@ export interface GameEvents {
   blade_thrown: { owner: EntityId };
   blade_returned: { owner: EntityId };
   weapon_arc: { points: Vec3[] };
+  /** Paralizator: odcinki łuku (od wylotu do celu i łańcuch do kolejnych celów). */
+  gadget_stun_bolt: {
+    owner: EntityId;
+    segments: { from: Vec3; to: Vec3 }[];
+  };
+  /** Pistolet EMP: fala od wylotu, kierunek, promień i kąt stożka (stopnie, pełny kąt). */
+  gadget_emp_wave: {
+    owner: EntityId;
+    origin: Vec3;
+    dir: Vec3;
+    radiusM: number;
+    coneDeg: number;
+  };
+  /** Odnowienie ładunku gadżetu (HUD): pozostały i pełny czas; `remainingS` 0 = gotowy. */
+  gadget_charge: {
+    owner: EntityId;
+    weapon: string;
+    remainingS: number;
+    totalS: number;
+  };
+  /** Halny: natychmiastowe wiązki z miejsca zabójstwa w głowę do głów kolejnych wrogów. */
+  head_beam: { owner: EntityId; from: Vec3; to: Vec3[] };
+  /** Grawiton: kula osobliwości zatrzymała się i zaczęła wciągać wrogów. */
+  singularity_opened: {
+    id: EntityId;
+    owner: EntityId;
+    point: Vec3;
+    radiusM: number;
+    durationS: number;
+  };
+  /** Grawiton: osobliwość zakończyła działanie (wybuch lub koniec sceny). */
+  singularity_closed: { id: EntityId; point: Vec3 };
   explosion: {
     point: Vec3;
     radiusM: number;
@@ -232,6 +299,10 @@ export interface GameEvents {
   level_up: { level: number };
   talents_changed: { talents: readonly string[] };
   unlock_purchased: { id: string };
+  /** Odebrana karta nagrody po runie (wybór 1 z 3). */
+  reward_card_claimed: { runId: string; card: RewardCard };
+  /** Komplet 16 fragmentów legendy: odblokowano legendarną broń (`unlock`). */
+  legend_completed: { legendId: string; unlock: string };
   loadout_changed: { loadout: LoadoutChoiceInput };
   threat_selected: { level: number };
   /** Tracker w trakcie runu: próg osiągnięcia przekroczony (nagroda dopiero przy rozliczeniu). */

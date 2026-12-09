@@ -1,0 +1,62 @@
+{
+  "id": "swarmling",
+  "threatCost": 0.5,
+  "kind": "drone",
+  "tags": ["#drone"],
+  "bossMinion": true,
+  "grabbable": true,
+  "maxHealth": 6,
+  "moveSpeed": 6.5,
+  "turnRateDegS": 540,
+  "attackRange": 1,
+  "telegraphS": 0.3,
+  "swingActiveS": 0.1,
+  "recoveryS": 0,
+  "cooldownS": 1.1,
+  "damage": 0,
+  "knockbackResist": 0,
+  "stunOnHeavyS": 0.5,
+  "repathJitter": 0,
+  "drone": {
+    "look": "swarm",
+    "locomotionScale": 1.25,
+    "massKg": 0.4,
+    "hoverHeightM": 1.5,
+    "orbitSpeedDegS": 80,
+    "radiusM": 0.16,
+    "hurtboxMultiplier": 1,
+    "knockbackDamping": 6,
+    "skinM": 0.04,
+    "cornerEscape": {
+      "stuckWindowS": 0.4,
+      "stuckDistanceM": 0.2,
+      "maxOrbitReversals": 1,
+      "orbitReverseLockS": 0.25,
+      "sampleCount": 24
+    },
+    "rotorSpinHz": 18,
+    "stunTiltRad": 0.5,
+    "pulseHz": 8,
+    "pulseScale": 0.5
+  },
+  "swarmMember": {
+    "fallToM": 0.14,
+    "fallSpeedMS": 7
+  },
+  "preferredRange": 3.4,
+  "rangeTolerance": 1.4,
+  "aimTelegraphS": 0.3,
+  "burstCount": 1,
+  "burstIntervalS": 0.1,
+  "projectileSpeed": 14,
+  "projectileDamage": 4,
+  "projectileLifetimeS": 2,
+  "spreadDeg": 4,
+  "losRequired": true,
+  "strafeScale": 0,
+  "muzzle": {
+    "x": 0,
+    "y": 0.01,
+    "z": 0.2
+  }
+}

@@ -1,7 +1,7 @@
 {
   "id": "securityChief",
   "kind": "boss",
-  "model": "enemy_executor",
+  "model": "enemy_security_chief",
   "grabbable": false,
   "maxHealth": 900,
   "moveSpeed": 3.8,

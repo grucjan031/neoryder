@@ -1,0 +1,33 @@
+{
+  "title": "Binder",
+  "series": "SERIES 01",
+  "kinds": {
+    "rifle": "Legendary rifle",
+    "blade": "Legendary blade",
+    "gadget": "Legendary gadget"
+  },
+  "counter": "{n} / {total}",
+  "fragments": "fragments",
+  "soon": "Coming soon",
+  "soonHint": "This legend is still waiting for its weapon. Fragments cannot be collected yet.",
+  "stamp": "UNLOCKED",
+  "unlockedLine": "The legendary weapon is already in your armory.",
+  "missingLine": "Fragments missing: {n}. They rarely show up as a card after a run.",
+  "toArsenal": "To the armory",
+  "close": "Close",
+  "prev": "Previous legend",
+  "next": "Next legend",
+  "pageOf": "Legend {n} of {total}",
+  "progressLabel": "Progress: {name}",
+  "boardLabel": "Puzzle board: {name}",
+  "placed": "Fragment {n} placed. Collected {have} of {total}.",
+  "completed": "Set complete. Unlocked: {name}.",
+  "keys": "← → legend · Esc close",
+  "hub": {
+    "intro": "Legendary weapons are made of 16 fragments. A fragment is a rare card in the post-run reward choice.",
+    "open": "Open the Binder",
+    "progress": "{name}: {n} / {total}",
+    "done": "{name}: unlocked",
+    "soon": "{name}: coming soon"
+  }
+}

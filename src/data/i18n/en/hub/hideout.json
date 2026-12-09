@@ -203,6 +203,10 @@
     {
       "id": "seat_bunk_edge",
       "label": "Sit"
+    },
+    {
+      "id": "klaser_table",
+      "label": "Legend binder"
     }
   ],
   "zones": [

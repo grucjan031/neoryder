@@ -50,7 +50,7 @@ export type {
   ChallengeSavePort,
 } from './challengeSave';
 
-export const SAVE_VERSION = 7;
+export const SAVE_VERSION = 10;
 export interface MissionSave extends MissionCheckpoint {
   saveVersion: number;
 }
@@ -191,6 +191,7 @@ const runEndedSchema: z.ZodType<RunEnded> = z.object({
     loadoutId: z.string().min(1),
     elapsedS: z.number().finite().nonnegative(),
     kills: count,
+    headshotKills: count.default(0),
     roomsCleared: count,
     elitesCleared: count,
     threatLevel: count,
@@ -262,6 +263,25 @@ const metaMigrations: readonly Migration[] = [
     ...data,
     meta: { ...recordSchema.parse(data.meta), pendingExtractions: [] },
   }),
+  // Meta 7→8: wyposażenie drona sojusznika (starsze zapisy: brak drona).
+  (data) => ({
+    ...data,
+    meta: { ...recordSchema.parse(data.meta), drone: null },
+  }),
+  // Meta 8→9: nagroda po runie czeka w `pendingRewardChoice` (starsze zapisy: nic nie czeka).
+  (data) => ({
+    ...data,
+    meta: { ...recordSchema.parse(data.meta), pendingRewardChoice: null },
+  }),
+  // Meta 9→10: Klaser legend (starsze zapisy: żaden fragment nie zebrany, litość od zera).
+  (data) => ({
+    ...data,
+    meta: {
+      ...recordSchema.parse(data.meta),
+      legendFragments: {},
+      legendPity: 0,
+    },
+  }),
 ];
 
 /** Run 2→3: dopisuje ekwipunek z presetu `loadoutId`, talenty i Poziom zagrożenia; nieznany preset = zapis nieczytelny. */
@@ -293,11 +313,17 @@ const runMigrations: readonly Migration[] = [
   identity,
   identity,
   identity,
+  identity,
+  identity,
+  identity,
 ];
 
-// Rekord punktu kontrolnego istnieje od v6, jego zawartość w v7 jest taka sama.
+// Rekord punktu kontrolnego istnieje od v6, jego zawartość w v7 i v8 jest taka sama.
 const missionMigrations: Migration[] = [];
 missionMigrations[6] = identity;
+missionMigrations[7] = identity;
+missionMigrations[8] = identity;
+missionMigrations[9] = identity;
 
 function isFuture(data: unknown): boolean {
   const record = recordSchema.safeParse(data);

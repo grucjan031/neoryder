@@ -1,0 +1,52 @@
+{
+  "id": "ar19",
+  "name": "AR-19",
+  "category": "rifle",
+  "role": "Karabinek: najszybsze celowanie i niski odrzut, słabnie na dystansie.",
+  "source": "shop",
+  "fireMode": "projectile",
+  "damage": 12,
+  "fireRateHz": 13,
+  "automatic": true,
+  "heatPerShot": 3.1,
+  "projectileSpeed": 290,
+  "projectileLifetimeS": 0.6,
+  "spreadDeg": 1.7,
+  "aimSpreadScale": 0.09,
+  "recoil": {
+    "verticalDeg": 0.45,
+    "horizontalDeg": 0.22,
+    "horizontalBias": -0.1,
+    "firstShotScale": 1.2,
+    "recoverDegPerS": 16,
+    "adsScale": 0.6
+  },
+  "spreadBloom": {
+    "perShotDeg": 0.1,
+    "maxDeg": 1.2,
+    "recoverDegPerS": 7,
+    "adsScale": 0.25
+  },
+  "damageFalloff": {
+    "startM": 18,
+    "endM": 45,
+    "minScale": 0.65
+  },
+  "headshotMultiplier": 1.9,
+  "moveSpreadScale": 1.4,
+  "aimInScale": 0.8,
+  "recoilScale": 1,
+  "tags": ["#gun", "#laser"],
+  "model": "rifle_ar19",
+  "previewPitch": 0.24,
+  "ironSight": { "rear": [0, 0.113, 0.058], "front": [0, 0.113, -0.315] },
+  "grip": {
+    "offset": [0.0003, -0.014, 0.032],
+    "pose": "gripRifle",
+    "firePose": "gripRifleFire",
+    "support": {
+      "offset": [0.0165, 0.0024, 0.0001],
+      "pose": "supportRifle"
+    }
+  }
+}

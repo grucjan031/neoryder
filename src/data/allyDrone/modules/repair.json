@@ -1,0 +1,7 @@
+{
+  "id": "repair",
+  "name": "Autonaprawa",
+  "description": "Skraca naprawę o 40%.",
+  "slot": "utility",
+  "stats": { "repairScale": 0.6 }
+}

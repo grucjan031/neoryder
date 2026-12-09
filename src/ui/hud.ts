@@ -1,5 +1,6 @@
 import type { EntityId, EventBus } from '../core/events';
 import { loadSettings } from '../core/save';
+import { playUiSound } from '../audio/uiSounds';
 import { tuning } from '../core/tuning';
 import type { Vec3 } from '../core/math';
 import {
@@ -15,7 +16,7 @@ import {
   weaponCategoryOf,
   weaponDefinitions,
 } from '../combat/weapons/weaponSchema';
-import { gunSlotsOf } from '../combat/weapons/weaponSlots';
+import { gadgetOf, gunSlotsOf } from '../combat/weapons/weaponSlots';
 import type { CoolingPhase } from '../combat/weapons/weapon';
 import { setInputGlyph, setInputHint } from './inputGlyphs';
 import { RunHud, defeatMessage, type RunHudSeed } from './runHud';
@@ -73,6 +74,11 @@ const WEAPON_NAME_LONG_WORD = 8;
 
 export function heatLevel(ratio: number): 'cool' | 'warm' | 'hot' {
   return ratio >= HEAT_HOT ? 'hot' : ratio >= HEAT_WARM ? 'warm' : 'cool';
+}
+
+/** Gadżet (paralizator, EMP) nie ma przegrzewania — zamiast paska ciepła ma pierścień odnowienia. */
+export function heatBarVisible(category: string | undefined): boolean {
+  return category !== 'gadget';
 }
 
 /** Wypełnienie i-tego segmentu (0–1) dla stosunku zdrowia 0–1. */
@@ -246,6 +252,8 @@ export class Hud {
   private readonly deathCause = element('p', 'hud__death-cause');
   private readonly deathTip = element('p', 'hud__death-tip');
   private readonly denial = createFlash('hud__denial');
+  /** B-Z20: wskaźnik oznaczenia laserem Znacznika (obrażenia ×1,3), widoczny do końca statusu. */
+  private readonly spottedTag = element('div', 'hud__spotted', text.spotted);
   private readonly damage = createFlash('hud__damage');
   private readonly lowHealth = element('div', 'hud__lowhp');
   private readonly damageDir = createFlash('hud__dmgdir');
@@ -294,6 +302,12 @@ export class Hud {
   private readonly weaponName = element('span', 'hud__weapon-name');
   private readonly weapon = element('div', 'hud__weapon');
   private readonly slots = element('div', 'hud__slots');
+  /** Gadżet (slot 4): ikona z pierścieniem odnowienia, klawisz i pozostały czas. */
+  private readonly gadget = element('div', 'hud__gadget');
+  private readonly gadgetName = element('span', 'hud__gadget-name');
+  private readonly gadgetTime = element('span', 'hud__gadget-time');
+  private gadgetId = '';
+  private gadgetCd = '';
   private readonly powers = element('div', 'hud__power-list');
   private readonly echoCharge = element('span', 'hud__echo-charge');
   private simulatedCharge?: number | null;
@@ -360,8 +374,10 @@ export class Hud {
       this.overheat,
       weaponHead,
       this.heat.node,
+      this.gadget,
       this.arenaMutator,
     );
+    this.gadget.hidden = true;
     const arsenal = element('div', 'hud__arsenal');
     this.powers.setAttribute('aria-label', text.powers);
     this.powers.dataset.micro = text.microPowers;
@@ -445,6 +461,7 @@ export class Hud {
       this.executeHint,
       this.hitMarker.node,
       this.denial.node,
+      this.spottedTag,
       this.blade,
       this.wave,
       this.banner.node,
@@ -509,7 +526,23 @@ export class Hud {
       bus.on('weapon_switched', ({ owner, weapon, slot }) => {
         if (owner !== opts.playerId) return;
         this.setWeaponName(weaponDefinitions.get(weapon)?.name ?? text.empty);
+        this.heat.node.hidden = !heatBarVisible(weaponCategoryOf(weapon));
         this.setActiveSlot(slot);
+        this.gadget.classList.toggle(
+          'hud__gadget--active',
+          weapon === this.gadgetId,
+        );
+      }),
+      bus.on('gadget_charge', ({ owner, weapon, remainingS, totalS }) => {
+        if (owner !== opts.playerId || weapon !== this.gadgetId) return;
+        this.showGadgetCharge(remainingS, totalS);
+      }),
+      bus.on('weapon_spread', ({ owner, halfAngleDeg }) => {
+        if (owner === opts.playerId)
+          this.crosshairTicks.style.setProperty(
+            '--spread',
+            halfAngleDeg * tuning.weapons.crosshairPxPerDeg + 'px',
+          );
       }),
       bus.on('weapon_fired', ({ owner }) => {
         if (owner !== opts.playerId) return;
@@ -564,25 +597,51 @@ export class Hud {
       bus.on('status_applied', ({ target, status }) => {
         if (target === opts.playerId && status === 'jammed')
           this.setJammed(true);
+        if (target === opts.playerId && status === 'spotted')
+          this.spottedTag.hidden = false;
       }),
       bus.on('status_expired', ({ target, status }) => {
         if (target === opts.playerId && status === 'jammed')
           this.setJammed(false);
+        if (target === opts.playerId && status === 'spotted')
+          this.spottedTag.hidden = true;
       }),
-      bus.on('damage_dealt', ({ source, target, amount, dir, killed }) => {
-        if (!(amount > 0)) return;
-        if (target === opts.playerId) {
-          if (loadSettings().flashes) this.damage.show();
-          if (dir && source !== opts.playerId) {
-            this.damageDirection = { x: dir.x, z: dir.z };
-            this.placeDamageDir(true);
-            this.damageDir.show();
+      bus.on(
+        'damage_dealt',
+        ({
+          source,
+          target,
+          amount,
+          dir,
+          killed,
+          headshot,
+          weakPoint,
+          tags,
+        }) => {
+          if (!(amount > 0)) return;
+          if (target === opts.playerId) {
+            if (loadSettings().flashes) this.damage.show();
+            if (dir && source !== opts.playerId) {
+              this.damageDirection = { x: dir.x, z: dir.z };
+              this.placeDamageDir(true);
+              this.damageDir.show();
+            }
+          } else if (source === opts.playerId) {
+            this.hitMarker.node.classList.toggle(
+              'hud__hitmarker--kill',
+              killed,
+            );
+            const head = headshot === true && tags.includes('#gun');
+            this.hitMarker.node.classList.toggle('hud__hitmarker--head', head);
+            this.hitMarker.node.classList.toggle(
+              'hud__hitmarker--weak',
+              weakPoint === true && !head,
+            );
+            if (head && killed) playUiSound('headshot');
+            this.hitMarker.show();
           }
-        } else if (source === opts.playerId) {
-          this.hitMarker.node.classList.toggle('hud__hitmarker--kill', killed);
-          this.hitMarker.show();
-        }
-      }),
+        },
+      ),
       bus.on('enemy_killed', () => {
         if (this.remaining > 0) this.setRemaining(this.remaining - 1);
       }),
@@ -648,6 +707,7 @@ export class Hud {
     this.telegraphs.clear();
     for (const node of this.threatNodes) node.hidden = true;
     this.jammed = false;
+    this.spottedTag.hidden = true;
     for (const slot of this.powerSlots) slot.denial.dispose();
     this.powerSlots = [];
     this.powers.replaceChildren(this.echoCharge);
@@ -662,17 +722,23 @@ export class Hud {
     this.setWeaponName(
       weaponDefinitions.get(loadout.weapons[0] ?? '')?.name ?? text.empty,
     );
-    this.slotCount = Math.min(loadout.weapons.length, MAX_WEAPON_SLOTS);
+    this.heat.node.hidden = !heatBarVisible(
+      weaponCategoryOf(loadout.weapons[0] ?? ''),
+    );
+    const gadgetId = gadgetOf(loadout.weapons, weaponCategoryOf);
+    const gunIds = loadout.weapons.filter((id) => id !== gadgetId);
+    this.slotCount = Math.min(gunIds.length, MAX_WEAPON_SLOTS);
     this.slots.replaceChildren();
-    // Glif to klawisz slotu broni: 2 — główna, 3 — podręczna (1 to ostrze).
+    // Glif to klawisz slotu broni: 2 — główna, 3 — podręczna (1 to ostrze, 4 — gadżet).
     const guns = gunSlotsOf(loadout.weapons, weaponCategoryOf);
     for (let i = 0; i < this.slotCount; i++)
       this.slots.append(
         setInputGlyph(
           element('kbd', 'hud__slot'),
-          loadout.weapons[i] === guns.primary ? 'weapon2' : 'weapon3',
+          gunIds[i] === guns.primary ? 'weapon2' : 'weapon3',
         ),
       );
+    this.setGadget(gadgetId);
     this.slots.hidden = this.slotCount <= 1;
     this.activeSlot = -1;
     this.setActiveSlot(0);
@@ -843,6 +909,41 @@ export class Hud {
     this.activeSlot = slot;
     [...this.slots.children].forEach((child, index) =>
       child.classList.toggle('hud__slot--active', index === slot),
+    );
+  }
+
+  /** Ikona gadżetu (slot 4) z pierścieniem odnowienia; ukryta, gdy slot jest pusty. */
+  private setGadget(id: string | null): void {
+    this.gadgetId = id ?? '';
+    this.gadgetCd = '';
+    this.gadget.hidden = id === null;
+    this.gadget.replaceChildren();
+    if (id === null) return;
+    setText(this.gadgetName, weaponDefinitions.get(id)?.name ?? text.empty);
+    this.gadget.append(
+      element('span', 'hud__gadget-ring'),
+      setInputGlyph(element('kbd', 'hud__gadget-key'), 'weapon4'),
+      this.gadgetName,
+      this.gadgetTime,
+    );
+    this.gadget.setAttribute('aria-label', text.gadget);
+    this.showGadgetCharge(0, 1);
+  }
+
+  private showGadgetCharge(remainingS: number, totalS: number): void {
+    const fraction =
+      remainingS > 0 && totalS > 0 ? Math.min(1, remainingS / totalS) : 0;
+    const cd = fraction.toFixed(2);
+    if (cd !== this.gadgetCd) {
+      this.gadgetCd = cd;
+      this.gadget.style.setProperty('--cd', cd);
+    }
+    this.gadget.dataset.ready = String(remainingS <= 0);
+    setText(
+      this.gadgetTime,
+      remainingS > 0
+        ? `${remainingS.toFixed(1)} ${text.seconds}`
+        : text.gadgetReady,
     );
   }
 

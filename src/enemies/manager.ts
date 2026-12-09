@@ -1,19 +1,23 @@
-import { Ray } from '@dimforge/rapier3d-compat';
+import { clearWorld } from './tactics';
 import type { GameContext } from '../core/context';
 import type { EntityId } from '../core/events';
 import type { Vec3 } from '../core/math';
 import type { GrabTarget } from '../combat/powers/grabTypes';
-import { CollisionGroup, interactionGroups } from '../physics';
 import { MedicFog } from './medic';
+import { OrdnanceSystem } from './ordnance';
+import { PlayerControl } from './playerControl';
+import { SupportHub } from './supportHub';
+import { SwarmCoordinator } from './swarm';
 import { EnemyDirector } from './director';
 import type { DirectorConfig } from './director';
 import type { StatModifier } from '../core/stats';
 import { createEnemy } from './registry';
-import type { Enemy, EnemyDependencies } from './types';
+import type { AllyView, Enemy, EnemyDependencies } from './types';
 import { EnemyBatch } from '../world/enemyBatch';
 import { Perception, observerPose, type StealthSpawn } from './perception';
 import { StealthEncounter } from './stealthEncounter';
 import { HuntTracker } from './hunt';
+import { weakPointMultiplier } from './weakPoint';
 import type { ArenaNavigation } from '../world/arenaNavigation';
 import {
   difficulties,
@@ -44,6 +48,10 @@ export interface EnemyManagerOptions {
 
 export class EnemyManager {
   readonly medicFog: MedicFog;
+  readonly ordnance: OrdnanceSystem;
+  readonly support: SupportHub;
+  readonly control: PlayerControl;
+  readonly swarm = new SwarmCoordinator();
   frozen = false;
   readonly difficulty: DifficultyId;
   private enemies: Enemy[] = [];
@@ -100,26 +108,7 @@ export class EnemyManager {
                 : target;
             },
             position: (id) => this.position(id),
-            clear: (from, to) => {
-              const dx = to.x - from.x,
-                dy = to.y - from.y,
-                dz = to.z - from.z;
-              const length = Math.hypot(dx, dy, dz);
-              if (length <= 1e-6) return true;
-              return (
-                deps.world.castRay(
-                  new Ray(from, {
-                    x: dx / length,
-                    y: dy / length,
-                    z: dz / length,
-                  }),
-                  length,
-                  true,
-                  undefined,
-                  interactionGroups(CollisionGroup.Enemy, CollisionGroup.World),
-                ) === null
-              );
-            },
+            clear: (from, to) => clearWorld(deps, from, to),
           },
           {
             profile,
@@ -144,9 +133,17 @@ export class EnemyManager {
     const baseModifiers = difficultyModifiers(profile);
     const readModifiers = () => [...baseModifiers, ...this.spawnModifiers];
     this.medicFog = new MedicFog(deps, ctx.tuning.enemies.medic);
+    this.ordnance = new OrdnanceSystem(ctx, deps, () => this.enemies);
+    this.support = new SupportHub(ctx.bus, deps.damage, deps.entities);
+    this.control = new PlayerControl(ctx.bus, deps.damage);
     this.deps = {
       ...deps,
       medicFog: this.medicFog,
+      allies: () => this.allyViews(),
+      ordnance: this.ordnance,
+      support: this.support,
+      control: this.control,
+      swarm: this.swarm,
       difficulty: profile,
       targetForward: () => {
         if (deps.targetForward) return deps.targetForward();
@@ -164,6 +161,28 @@ export class EnemyManager {
       ...(options.spawnPoints ? { spawnPoints: options.spawnPoints } : {}),
       ...(this.director ? { director: this.director } : {}),
     };
+  }
+  /** Widok żywych wrogów dla Sanitariusza (leczenie wiązką). */
+  private allyViews(): AllyView[] {
+    const views: AllyView[] = [];
+    for (const enemy of this.enemies) {
+      if (enemy.removed || enemy.current.state === 'dead') continue;
+      const health = this.deps.damage.health(enemy.id);
+      if (!health || health.dead) continue;
+      const body = enemy.definition.body;
+      views.push({
+        id: enemy.id,
+        position: enemy.current.position,
+        health: health.current,
+        maxHealth: health.max,
+        boss: enemy.definition.kind === 'boss',
+        chestY: body ? body.centerY : (enemy.definition.drone?.radiusM ?? 0.5),
+        defId: enemy.definition.id,
+        kind: enemy.definition.kind,
+        ...(enemy.stats ? { stats: enemy.stats } : {}),
+      });
+    }
+    return views;
   }
   private position(id: EntityId): Vec3 | null {
     for (const enemy of this.enemies)
@@ -252,6 +271,11 @@ export class EnemyManager {
       this.stealth.add(enemy, perception);
     }
     self = enemy;
+    const weakPoint = enemy.definition.weakPoint;
+    if (weakPoint)
+      this.deps.damage.setWeakPoint(enemy.id, (info) =>
+        weakPointMultiplier(weakPoint, enemy.current, info),
+      );
     this.nearby = undefined;
     this.enemies.push(enemy);
     return enemy;
@@ -259,6 +283,8 @@ export class EnemyManager {
   step(dt: number, navigation?: ArenaNavigation): void {
     this.medicFog.step(dt);
     if (this.frozen) return;
+    this.ordnance.step(dt);
+    this.control.step(dt);
     this.stealth?.step(dt);
     this.hunt?.step(dt);
     const count = this.enemies.length;
@@ -319,6 +345,10 @@ export class EnemyManager {
   }
   despawnAll(): void {
     this.medicFog.clear();
+    this.ordnance.clear();
+    this.support.clear();
+    this.control.clear();
+    this.swarm.clear();
     this.stealth?.dispose();
     this.stealth = undefined;
     for (const enemy of this.enemies) enemy.dispose();
@@ -330,6 +360,9 @@ export class EnemyManager {
   dispose(): void {
     this.batch.dispose();
     this.despawnAll();
+    this.ordnance.dispose();
+    this.support.dispose();
+    this.control.dispose();
     this.director?.dispose();
     this.hunt?.dispose();
   }

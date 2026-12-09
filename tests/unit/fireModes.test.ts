@@ -54,7 +54,7 @@ function setupWeapon(
     weapon: weapon as Weapon & {
       readonly definition: Exclude<
         WeaponDefinition,
-        { fireMode: 'beam' | 'arc' }
+        { fireMode: 'beam' | 'arc' | 'stun' | 'emp' }
       >;
     },
     bus,
@@ -67,18 +67,31 @@ function setupWeapon(
 describe('fire mode data', () => {
   it('loads all firearm JSON definitions and excludes the blade', () => {
     expect([...weaponDefinitions.keys()].sort()).toEqual([
+      'acrX',
+      'ak94',
+      'ar19',
       'arcCaster',
+      'augA9',
       'beam',
       'blaster',
       'clusterLauncher',
       'crossbow',
       'emp',
+      'empPistol',
+      'famasF3',
+      'grawiton',
+      'halny',
+      'm260',
       'pistol',
+      'qbz195',
       'revolver',
       'rifle',
+      'scarX',
       'scatter',
       'smg',
       'sniper',
+      'stunner',
+      'svd30',
     ]);
     for (const def of weaponDefinitions.values()) {
       expect(loadWeapon(def)).toEqual(def);

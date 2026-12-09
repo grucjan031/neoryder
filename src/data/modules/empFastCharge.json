@@ -1,0 +1,19 @@
+{
+  "id": "empFastCharge",
+  "name": "Szybkie ładowanie",
+  "description": "Odnowienie impulsu EMP skrócone do 5 s. To samo gniazdo co Wzmacniacz pola.",
+  "slot": "cell",
+  "visual": {
+    "shape": "coil",
+    "color": "green"
+  },
+  "tags": ["#empFastCharge"],
+  "weaponKinds": ["emp"],
+  "patches": [
+    {
+      "op": "set",
+      "path": "chargeCooldownS",
+      "value": 5
+    }
+  ]
+}

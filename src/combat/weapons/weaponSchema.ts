@@ -56,6 +56,11 @@ const weaponFields = {
   previewPitch: z.number().finite().min(0).max(1.2).optional(),
   /** FOV w celowaniu jako ułamek bazowego (domyślnie `tuning.player.aim.fovScale`). */
   aimFovScale: z.number().finite().min(0.2).max(1).optional(),
+  /**
+   * Realne powiększenie w celowaniu (≥ 1): FOV = 2·atan(tan(fovBazowy/2) / powiększenie).
+   * Gdy ustawione, zastępuje `aimFovScale`; czułość myszy skaluje się z nim automatycznie.
+   */
+  aimMagnification: z.number().finite().min(1).max(20).optional(),
   /** Chwyt prawej i podpierającej dłoni dla modelu FPP; brak = chwyt domyślny. */
   grip: weaponGripSchema.optional(),
   /** Przyrządy mechaniczne w metrach w układzie modelu FPP. */
@@ -69,6 +74,27 @@ const weaponFields = {
   hipSpreadScale: z.number().finite().positive().optional(),
   /** Pojemność cieplna tej broni jako mnożnik statystyki `heatCapacity`. */
   heatCapacityScale: z.number().finite().positive().optional(),
+  /** System broni B: tempo chłodzenia tej broni jako mnożnik statystyki `coolingRate`. */
+  coolingScale: z.number().finite().positive().optional(),
+  /** System broni B: czas blokady po przegrzaniu jako mnożnik `tuning.weapons.overheatLockS`. */
+  overheatLockScale: z.number().finite().positive().optional(),
+  /**
+   * System broni B: mnożnik obrażeń trafienia w głowę dla tej broni (zastępuje mnożnik
+   * hurtboxa głowy). Brak = `tuning.weapons.headshotMultiplier`.
+   */
+  headshotMultiplier: z.number().finite().min(1).max(5).optional(),
+  /** System broni B: krótki opis charakteru broni w warsztacie (PL, jedno zdanie). */
+  role: z.string().min(1).optional(),
+  /**
+   * Gadżet (slot 4): broń ma jeden ładunek, który odnawia się po tylu sekundach od strzału
+   * (zamiast ciepła i tempa strzałów). HUD pokazuje pierścień odnowienia.
+   */
+  chargeCooldownS: z.number().finite().positive().optional(),
+  /**
+   * System broni B: skąd broń pochodzi — sklep warsztatu, nagroda po runie albo legenda
+   * z Klasera (komplet 16 fragmentów).
+   */
+  source: z.enum(['shop', 'drop', 'legendary']).optional(),
   overheatNova: z
     .strictObject({
       radiusM: z.number().positive(),
@@ -112,11 +138,128 @@ const projectileFields = {
     })
     .optional(),
   ricochets: z.number().int().nonnegative().optional(),
+  /**
+   * System broni B: spadek obrażeń z przebytym dystansem pocisku — pełne do `startM`,
+   * liniowo do `minScale` przy `endM`, dalej `minScale`.
+   */
+  damageFalloff: z
+    .strictObject({
+      startM: z.number().finite().nonnegative(),
+      endM: z.number().finite().positive(),
+      minScale: z.number().finite().min(0).max(1),
+    })
+    .refine((f) => f.endM > f.startM, 'endM musi być większe niż startM')
+    .optional(),
+  /**
+   * System broni B: odrzut w symulacji — podbicie kierunku celowania na strzał (stopnie).
+   * `horizontalBias` −1..1 przesuwa losowy odrzut poziomy w lewo/prawo; `firstShotScale`
+   * mnoży pierwszy strzał serii; `recoverDegPerS` — powrót celownika po puszczeniu spustu;
+   * `adsScale` — mnożnik odrzutu w pełnym celowaniu.
+   */
+  recoil: z
+    .strictObject({
+      verticalDeg: z.number().finite().nonnegative(),
+      horizontalDeg: z.number().finite().nonnegative(),
+      horizontalBias: z.number().finite().min(-1).max(1).default(0),
+      firstShotScale: z.number().finite().positive().default(1),
+      recoverDegPerS: z.number().finite().nonnegative(),
+      adsScale: z.number().finite().positive().default(1),
+    })
+    .optional(),
+  /**
+   * System broni B: rozrzut rosnący w serii — każdy strzał dodaje `perShotDeg` do półkąta
+   * (do `maxDeg`), spadek `recoverDegPerS` po `coolDelay`. W pełnym celowaniu skalowany `adsScale`.
+   */
+  spreadBloom: z
+    .strictObject({
+      perShotDeg: z.number().finite().nonnegative(),
+      maxDeg: z.number().finite().nonnegative(),
+      recoverDegPerS: z.number().finite().positive(),
+      adsScale: z.number().finite().min(0).max(1).default(0.25),
+    })
+    .optional(),
+  /** System broni B: mnożnik rozrzutu z biodra w ruchu (bieg/skok mnożą dalej wg tuningu). */
+  moveSpreadScale: z.number().finite().min(1).optional(),
+  /**
+   * System broni B: tryb serii — jedno wciśnięcie spustu (przy `automatic: false`) oddaje
+   * `count` strzałów z tempem `rateHz`; `fireRateHz` to wtedy tempo między seriami.
+   */
+  burst: z
+    .strictObject({
+      count: z.number().int().min(2),
+      rateHz: z.number().finite().positive(),
+    })
+    .optional(),
   pierceCount: z.number().int().min(1).default(1),
   pierceFalloff: z.number().finite().min(0).max(1).default(0),
+  /** Legenda: broń się nie przegrzewa (ciepło nie rośnie, `heatPerShot` jest ignorowane). */
+  noOverheat: z.literal(true).optional(),
+  /** Legenda: pocisk przechodzi przez cienkie osłony (`BulletBlocker`); ściany nadal go zatrzymują. */
+  piercesBlockers: z.literal(true).optional(),
+  /**
+   * Legenda: zabójstwo strzałem w głowę wysyła natychmiastową wiązkę do głów `count` najbliższych
+   * wrogów w zasięgu `rangeM` z widocznością; obrażenia jak strzał w głowę tym pociskiem.
+   */
+  headKillBeam: z
+    .strictObject({
+      count: z.number().int().positive(),
+      rangeM: z.number().finite().positive(),
+    })
+    .optional(),
+};
+
+const gadgetFields = {
+  ...weaponFields,
+  automatic: z.literal(false),
+  damage: z.number().finite().nonnegative(),
+  chargeCooldownS: z.number().finite().positive(),
 };
 
 export const weaponSchema = z.discriminatedUnion('fireMode', [
+  /**
+   * Paralizator (slot 4): błyskawica do `rangeM`, trafiony wróg dostaje `stunned`. Bossowie —
+   * krócej (`bossDurationS`) i najwyżej raz na `bossCooldownS`. `chain`: łańcuch do `count`
+   * pobliskich wrogów w promieniu `radiusM` od celu głównego; każdy kolejny paraliżowany krócej
+   * o `durationFalloff`; łuk nie przechodzi przez ściany.
+   */
+  z.strictObject({
+    ...gadgetFields,
+    fireMode: z.literal('stun'),
+    rangeM: z.number().finite().positive(),
+    stun: z.strictObject({
+      durationS: z.number().finite().positive(),
+      bossDurationS: z.number().finite().positive(),
+      bossCooldownS: z.number().finite().nonnegative(),
+    }),
+    chain: z.strictObject({
+      count: z.number().int().nonnegative(),
+      radiusM: z.number().finite().positive(),
+      durationFalloff: z.number().finite().min(0).max(1),
+    }),
+  }),
+  /**
+   * Impuls EMP (slot 4): stożek o pełnym kącie `coneDeg` i promieniu `radiusM` od wylotu, bez
+   * przechodzenia przez ściany. `tagDamage` — obrażenia wobec celów z danym tagiem (najwyższe
+   * z pasujących), pozostałe dostają `damage` (0 = brak obrażeń). `jam`: wrogowie z rodzajów
+   * `kinds` w stożku dostają `jammed` na `durationS`; `slowS` > 0 — drony poza strefą obrażeń,
+   * ale w promieniu `radiusM × slowRadiusScale`, dostają `slowed`.
+   */
+  z.strictObject({
+    ...gadgetFields,
+    fireMode: z.literal('emp'),
+    radiusM: z.number().finite().positive(),
+    coneDeg: z.number().finite().positive().max(360),
+    tagDamage: z.record(
+      z.string().startsWith('#'),
+      z.number().finite().positive(),
+    ),
+    jam: z.strictObject({
+      durationS: z.number().finite().positive(),
+      kinds: z.array(z.string().min(1)),
+      slowS: z.number().finite().nonnegative(),
+      slowRadiusScale: z.number().finite().min(1),
+    }),
+  }),
   z.strictObject({
     ...weaponFields,
     fireMode: z.literal('arc'),
@@ -156,6 +299,23 @@ export const weaponSchema = z.discriminatedUnion('fireMode', [
     gravity: z.number().finite().positive(),
     radiusM: z.number().finite().positive(),
     explosionDamage: z.number().finite().positive(),
+    /**
+     * Legenda Grawiton (gadżet): kula nie wybucha przy uderzeniu, tylko zatrzymuje się i przez
+     * `pull.durationS` wciąga wrogów w promieniu `pull.radiusM` (odrzut `pull.knockback` ku środkowi
+     * `pull.tickHz` razy na sekundę) i zadaje im `pull.crushDps`; na koniec wybucha jak `lob`.
+     * Ładunek jest jeden na mapę; `chargeCooldownS` odnawia go tylko w misjach fabularnych.
+     */
+    singularity: z
+      .strictObject({
+        pull: z.strictObject({
+          radiusM: z.number().finite().positive(),
+          durationS: z.number().finite().positive(),
+          tickHz: z.number().finite().positive(),
+          knockback: z.number().finite().positive(),
+          crushDps: z.number().finite().nonnegative(),
+        }),
+      })
+      .optional(),
   }),
   z.object({
     ...projectileFields,

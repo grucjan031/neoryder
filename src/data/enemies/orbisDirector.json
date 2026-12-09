@@ -4,7 +4,7 @@
   "grabbable": false,
   "maxHealth": 720,
   "attackRange": 20,
-  "model": "enemy_sniper",
+  "model": "enemy_orbis_director",
   "moveSpeed": 3.8,
   "turnRateDegS": 360,
   "telegraphS": 0.4,

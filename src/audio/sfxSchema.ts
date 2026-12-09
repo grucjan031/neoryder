@@ -26,6 +26,7 @@ export const SFX_EVENTS = [
   'player_landed',
   'dash_used',
   'enemy_telegraph',
+  'enemy_footstep',
   'wave_started',
   'wave_cleared',
 ] as const;

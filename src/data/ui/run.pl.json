@@ -47,6 +47,8 @@
   "hp": "Zdrowie",
   "credits": "Kredyty",
   "layer": "Warstwa",
+  "headshots": "Trafienia w głowę",
+  "headshotData": "{n} (+{data} Danych)",
   "kills": "Zabójstwa",
   "time": "Czas",
   "heal": "Leczenie",

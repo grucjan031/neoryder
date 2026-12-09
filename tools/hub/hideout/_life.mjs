@@ -264,6 +264,27 @@ export function buildProps(L) {
   box(L, -16.8, -15.2, 0, 0.48, -29.6, -28.8, 'wood');
   // Radio na pulpicie dyspozytora.
   box(L, 4.92, 5.78, 1.0, 1.35, -27.74, -27.16, 'rust');
+  buildKlaserTable(L);
+}
+
+/**
+ * Stół z księgą Klasera w sali baru przy łuku. Sama księga (okładka, romb z okręgiem, podstawka,
+ * poświata, puls) jest rysowana w `src/scenes/hubPropView.ts` na blacie 0,82 m; tu: stół i rekwizyt.
+ * Bez światła punktowego: kryjówka jest przy limicie świateł (test hubProps).
+ */
+export function buildKlaserTable(L) {
+  box(L, -6.35, -4.65, 0.75, 0.82, 16.1, 16.9, 'wood');
+  box(L, -6.24, -6.16, 0, 0.75, 16.15, 16.85, 'wood');
+  box(L, -4.84, -4.76, 0, 0.75, 16.15, 16.85, 'wood');
+  L.props.push({
+    id: 'klaser_table',
+    kind: 'klaser',
+    label: 'Klaser legend',
+    focus: {
+      position: { x: -5.5, y: 0.9, z: 16.5 },
+      size: { x: 1.7, y: 0.5, z: 0.8 },
+    },
+  });
 }
 
 /** Kryjówka dzieci pod schodami G1-S (zakamarek 4): koc, skrzynka, rysunki kredą, lampka. */

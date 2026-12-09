@@ -57,13 +57,14 @@ describe('chwyt broni (pole grip)', () => {
   });
 
   it('każda broń ma chwyt z istniejącymi pozami dłoni', () => {
-    expect(weaponDefinitions.size).toBe(12);
+    expect(weaponDefinitions.size).toBe(25);
     for (const definition of weaponDefinitions.values()) {
       const g = definition.grip;
       expect(g, definition.id).toBeDefined();
       for (const name of [g!.pose, g!.firePose, g!.support?.pose ?? 'support'])
         expect(isHandPose(name), `${definition.id}: ${name}`).toBe(true);
-      expect(weaponGripOfModel(definition.model!)).toBe(g);
+      // Kilka broni może dzielić model (np. karabiny przed własnymi modelami) — chwyt modelu jest wtedy wspólny.
+      expect(weaponGripOfModel(definition.model!)).toEqual(g);
     }
     expect(weaponGripOfModel('brak_modelu')).toBeUndefined();
   });

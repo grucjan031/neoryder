@@ -15,9 +15,21 @@ import { TurretView } from './turretView';
 import { ScrapMechView } from '../render/scrapMechView';
 import type { Enemy } from './types';
 import type { EventBus } from '../core/events';
+import { MoveTelegraphView } from './moveTelegraphView';
 import { perceptionView } from './perceptionView';
 import { overheadBar } from './overheadBar';
 import type { OverheadBarOptions } from './overheadBar';
+import { HealBeamView } from './healBeamView';
+import { SupportView } from './supportView';
+import { CloakView } from './cloakView';
+import { ReachView } from './reachView';
+import { ZoneView } from './zoneView';
+import {
+  LaserTurretView,
+  NullView,
+  SentinelMechView,
+  SpiderView,
+} from './machineViews';
 
 export interface EnemyViewLike {
   readonly root: Object3D;
@@ -43,7 +55,8 @@ function prepareHelixModel(name: string, telegraphS: number): void {
           depthWrite: false,
         });
     });
-    if (name === 'enemy_helix_medic') {
+    // Truciciel (B-Z10) rzuca jak Sanitariusz: ten sam zamach rozbity na zapowiedź i wyrzut.
+    if (name === 'enemy_helix_medic' || name === 'enemy_poisoner') {
       const swing = template.animations.find(
         (clip) => clip.name === 'Sword_Attack',
       );
@@ -83,17 +96,46 @@ export function createEnemyView(
   bus?: EventBus,
   overhead?: OverheadBarOptions,
 ): EnemyViewLike {
-  if (loadModels && enemy.definition.model?.startsWith('enemy_helix_'))
+  if (
+    loadModels &&
+    (enemy.definition.model?.startsWith('enemy_helix_') ||
+      enemy.definition.model === 'enemy_poisoner')
+  )
     prepareHelixModel(enemy.definition.model, enemy.definition.telegraphS);
   const view =
     enemy.definition.boss?.view === 'scrapMech'
       ? new ScrapMechView(enemy, bus)
-      : enemy.definition.kind === 'turret'
-        ? new TurretView(enemy, loadModels)
-        : enemy.definition.kind === 'drone' ||
-            enemy.definition.kind === 'hacker'
-          ? new DroneView(enemy, loadModels, bus)
-          : new EnemyView(enemy, loadModels, bus);
+      : enemy.definition.kind === 'swarmNest'
+        ? new NullView()
+        : enemy.definition.kind === 'beamTurret'
+          ? new LaserTurretView(enemy)
+          : enemy.definition.view === 'spider'
+            ? new SpiderView(enemy)
+            : enemy.definition.view === 'sentinelMech'
+              ? new SentinelMechView(enemy)
+              : enemy.definition.kind === 'turret'
+                ? new TurretView(enemy, loadModels)
+                : enemy.definition.kind === 'drone' ||
+                    enemy.definition.kind === 'hacker'
+                  ? new DroneView(enemy, loadModels, bus)
+                  : new EnemyView(enemy, loadModels, bus);
+  const heal = enemy.definition.heal
+    ? new HealBeamView(enemy, view.root)
+    : undefined;
+  const d = enemy.definition;
+  const supportTop = d.body ? d.body.centerY + d.body.height / 2 : 1.8;
+  const support =
+    d.shieldAlly?.variant === 'bubble' ||
+    d.aura ||
+    d.summonAllies ||
+    d.deployTurret
+      ? new SupportView(enemy, view.root, supportTop)
+      : undefined;
+  // B-Z17: ukrycie (przezroczystość, zakłócenie) i plama cienia prawdziwego Iluzjonisty.
+  const cloak =
+    d.cloak || d.blink || d.burrow || d.decoys || d.decoy
+      ? new CloakView(enemy, view.root, d.decoys !== undefined)
+      : undefined;
   const geometry = new RingGeometry(0.16, 0.21, 4);
   const red = new Color(0xff3028);
   const white = new Color(0xffd8bd);
@@ -132,20 +174,42 @@ export function createEnemyView(
     enemy.perception && typeof document !== 'undefined'
       ? perceptionView(enemy, view.root, marker.position.y + 0.35)
       : undefined;
+  // B-Z11: zapowiedzi wybuchu, doskoku i szarży (krąg, linia, diody) rysowane przy wrogu.
+  const moves =
+    enemy.definition.explode || enemy.definition.leap || enemy.definition.charge
+      ? new MoveTelegraphView(enemy, view.root)
+      : undefined;
+  // B-Z19: hak, fala, właz, stożek ognia i sieć.
+  const reach =
+    d.pull || d.shockwave || d.burrow || d.cone || d.net
+      ? new ReachView(enemy, view.root)
+      : undefined;
+  // B-Z20: bariera, laser, strefa bez mocy, zbiornik i rzucana bryła.
+  const zone =
+    d.barrier || d.mark || d.nullZone || d.absorb || d.throw
+      ? new ZoneView(enemy, view.root)
+      : undefined;
   const render = view.render.bind(view);
   // Znacznik dopinamy do tej samej instancji: wywołujący (i testy) widzą DroneView/EnemyView.
   return Object.assign(view, {
-    ...(perception || bar
+    ...(perception || bar || moves || heal || support || cloak || reach || zone
       ? {
           render(alpha: number, frameDt?: number) {
             render(alpha, frameDt);
+            moves?.render(alpha);
+            heal?.render(alpha, frameDt ?? 0);
+            support?.render(alpha, frameDt ?? 0);
+            cloak?.render(alpha, frameDt ?? 0);
+            reach?.render(alpha, frameDt ?? 0);
+            zone?.render(alpha, frameDt ?? 0);
             perception?.render();
             bar?.render(frameDt ?? 0);
           },
         }
       : {}),
     setExecutable: (ready: boolean, frameDt: number, pulseHz: number) => {
-      marker.visible = ready && enemy.current.state !== 'dead';
+      marker.visible =
+        ready && enemy.current.state !== 'dead' && !enemy.current.cloak?.hidden;
       if (!marker.visible) {
         ageS = 0;
         return;
@@ -156,8 +220,14 @@ export function createEnemyView(
       marker.scale.setScalar(1 + pulse * 0.15);
     },
     dispose: () => {
+      moves?.dispose();
       perception?.dispose();
       bar?.dispose();
+      heal?.dispose();
+      support?.dispose();
+      cloak?.dispose();
+      reach?.dispose();
+      zone?.dispose();
       marker.removeFromParent();
       geometry.dispose();
       material.dispose();

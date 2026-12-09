@@ -1,5 +1,7 @@
 {
   "unavailableModule": "This module is unavailable for extraction.",
+  "dropOnly": "This weapon only drops as a post-run reward.",
+  "unknownRewardCard": "Unknown reward card.",
   "ally": "Ally unavailable.",
   "unlocked": "Already unlocked.",
   "data": "Not enough Data.",
@@ -34,6 +36,7 @@
     "tooMany": "Firearms have two slots: primary (2) and sidearm (3).",
     "duplicate": "The same weapon cannot fill two slots.",
     "twoSidearms": "The sidearm slot (3) holds one sidearm.",
-    "twoPrimaries": "A second primary weapon in slot 3 requires the Double Arsenal talent."
+    "twoPrimaries": "A second primary weapon in slot 3 requires the Double Arsenal talent.",
+    "twoGadgets": "The gadget slot (4) holds one gadget."
   }
 }

@@ -1,0 +1,57 @@
+{
+  "id": "monk",
+  "threatCost": 2,
+  "kind": "assaulter",
+  "model": "enemy_monk",
+  "grabbable": true,
+  "maxHealth": 46,
+  "moveSpeed": 4.4,
+  "turnRateDegS": 420,
+  "attackRange": 1.8,
+  "telegraphS": 0.4,
+  "swingActiveS": 0.14,
+  "recoveryS": 0.7,
+  "cooldownS": 1,
+  "damage": 16,
+  "knockbackResist": 0,
+  "stunOnHeavyS": 0.6,
+  "repathJitter": 0.15,
+  "flankDistanceM": 4,
+  "body": {
+    "height": 1.8,
+    "halfHeight": 0.35,
+    "radius": 0.3,
+    "centerY": 1.05,
+    "headY": 1.65,
+    "headRadius": 0.22,
+    "headMultiplier": 1.5,
+    "controllerOffset": 0.02,
+    "knockbackDamping": 8,
+    "attackHalfWidth": 0.55,
+    "attackHalfHeight": 0.65
+  },
+  "animation": {
+    "strideM": 1.8,
+    "clipStrideM": {
+      "Walk_Loop": 1.41,
+      "Jog_Fwd_Loop": 4.61
+    },
+    "walkAngle": 0.5,
+    "telegraphAngle": -2.4,
+    "swingAngle": 1.2,
+    "elbowAngle": -1,
+    "stunAngle": 0.3,
+    "pulseHz": 6,
+    "pulseScale": 0.4
+  },
+  "dodge": {
+    "minRangeM": 3,
+    "maxRangeM": 25,
+    "aimConeDeg": 6,
+    "aimHoldS": 0.15,
+    "shotConeDeg": 18,
+    "distanceM": 2.5,
+    "dodgeS": 0.22,
+    "cooldownS": 3
+  }
+}

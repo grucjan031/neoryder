@@ -136,6 +136,9 @@ class MissionRuntime extends LevelRuntime {
 
 class MissionRoom extends RoomScene {
   private readonly merged = new Set<BufferGeometry>();
+  protected override rechargesGadgetsOverTime(): boolean {
+    return true;
+  }
   private blackout?: BlackoutView;
   configureBlackout(level: LevelDefinition, restored: boolean) {
     this.blackout = new BlackoutView(level, this.root, restored);

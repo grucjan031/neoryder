@@ -18,7 +18,7 @@ wskazówkę bez przeładowania. Testy: `hubGuide.test.ts`, `hub.spec.ts`.
 
 ## Rekwizyty
 
-`hideout.json.props` definiuje `id`, `kind` (`jukebox`, `noodles`, `radio`, `bag`, `seat`),
+`hideout.json.props` definiuje `id`, `kind` (`jukebox`, `noodles`, `radio`, `bag`, `seat`, `klaser`),
 `label` i `focus` o dodatnich wymiarach, takim jak dla stacji. Id są unikalne (`^[a-z0-9_]+$`).
 E używa najbliższego trafienia promieniem z oka spośród stacji, NPC, rekwizytów i kota
 w `interactRangeM`, pomijając cele zasłonięte wysoką geometrią (kolider bloku z górną krawędzią wyżej niż `losOccluderMinTopM` = 1,4 m nad podłogą;
@@ -894,7 +894,7 @@ podpięty w rejestrze paneli sceny kryjówki. Nagłówek pokazuje Dane, Rdzenie 
     bezczynności autoobrót 15°/s, przy `prefers-reduced-motion` bez autoobrotu). Bez WebGL2 zamiast płótna: „Podgląd 3D niedostępny w tej przeglądarce.”.
     Przy więcej niż jednej broni w ekwipunku nad podglądem są przyciski wyboru broni (grupa „Broń w podglądzie”); domyślnie pierwsza broń ekwipunku.
   - Pasek slotów 1/2/3 (jak w Arsenale).
-  - „1 · Walka wręcz”: przyciski (`aria-pressed`) dla odblokowanych ostrzy: „Ostrze plazmowe”, „Ostrza bliźniacze”, „Ostrze dwustronne” (wybór dokładnie jednego).
+  - „1 · Walka wręcz”: przyciski (`aria-pressed`) dla odblokowanych ostrzy widocznych w danych (wybór dokładnie jednego). Domyślne ostrze to „Ostrze plazmowe”. Bliźniacze i dwustronne są ukryte również w Arsenale i Odblokowaniach. Zapis zachowuje ich wcześniejsze odblokowania, a przy wczytaniu zamienia założone ukryte ostrze na plazmowe.
   - „2 · Broń główna” i „3 · Broń podręczna” (z perkiem „Podręczna / druga główna”): listy `ui-select` (`data-gun-slot`) z „Pusty slot” i posiadanymi
     broniami pasującymi do slotu (opis pozycji = kategoria). Wybór → `equipWeaponLoadout` (wypiera zawartość slotu), „Pusty slot” → `unequipWeaponLoadout`;
     zdjęcie ostatniej broni palnej daje status „W ekwipunku musi zostać co najmniej jedna broń.”. Usunięta broń traci dodatki.
@@ -1184,7 +1184,7 @@ Kamera sprawdza kolejno kąty +70°, −70°, +50°, −50°, +100° i −100° 
 
 ### Rdzenie
 
-W warsztacie w zakładce „Odblokowania” są cztery rdzenie GEN II po 240 Danych i 6 Rdzeni. Lustro naprowadzające wymaga naszywki „Odbicie mistrza”, a Pętla zwrotna „Droga Rezonansu”. W zakładce „Wyposażenie” gracz wybiera jeden kupiony rdzeń ostrza i jeden kupiony rdzeń mocy. Pusty slot wyłącza efekt. Wybór trafia do zapisu wyposażenia, zapisanych buildów i wyposażenia startowego misji oraz runu. Punkt kontrolny misji i zapis pomiędzy pokojami runu zachowują liczbę użyć naliczonych do następnego Echa.
+W warsztacie w zakładce „Odblokowania” są cztery rdzenie GEN II po 240 Danych i 6 Rdzeni. Lustro naprowadzające wymaga naszywki „Odbicie mistrza”, a Pętla zwrotna „Droga Rezonansu”. W zakładce „Wyposażenie” gracz wybiera jeden kupiony rdzeń mocy oraz jeden kupiony rdzeń ostrza, gdy założone ostrze ma w danych włączone ulepszenia. Przy ostrzu plazmowym gniazdo pokazuje „Ostrze podstawowe nie przyjmuje ulepszeń”. Pusty slot wyłącza efekt. Wybór trafia do zapisu wyposażenia, zapisanych buildów i wyposażenia startowego misji oraz runu. Przy odczycie tych zapisów niezgodny rdzeń ostrza jest zdejmowany. Punkt kontrolny misji i zapis pomiędzy pokojami runu zachowują liczbę użyć naliczonych do następnego Echa.
 
 ### Bloki i trasy na galerii
 
@@ -1193,3 +1193,7 @@ Wymiary `size` są lokalne względem `rotation` (XYZ, radiany). Rampa ma pochylo
 Stojący NPC może mieć stopy na poziomej płycie `walkable: true`, np. na galerii o rzędnej 5,5 m. Punkty trasy dziedziczą Y postaci. Jawne Y musi być identyczne na całej trasie. Również między punktami podłoga musi podpierać całą szerokość przejścia. Stacje i kot korzystają z poziomu `playerSpawn.y`.
 
 W scenie `?scene=hub-setpieces` idź prosto po rampie na podest. Na wprost widać tablicę odjazdów, po prawej przeciek nad wodą. Pola `setPieces` opisuje dokument systemu renderu.
+
+## Klaser na stole (B-Z12)
+
+Rekwizyt `klaser_table` (`kind: "klaser"`, etykieta „Klaser legend”) to stół z księgą w sali baru przy łuku (−5,5; 16,5). Stół (blat 0,82 m i dwie nogi) to bloki w `hideout.json`, odtwarzane przez generator (`buildKlaserTable` w `tools/hub/hideout/_life.mjs`; poziom M15 kopiuje bryły hubu, więc po zmianie: `node tools/levels/buildM15.mjs`). Sama księga to widok w `src/scenes/hubPropView.ts` (B-Z16): ciemna okładka 0,45 × 0,32 m, grubość 6 cm, bursztynowy świecący romb z okręgiem (jak w UI Klasera), ramka i grzbiet z przetłoczeniami, podstawka z dwoma klinami (kąt 18° do wejścia do sali), addytywna poświata na okładce i na blacie oraz łagodny puls (`update(dt)`, 0,28 Hz). Stan meta nie przechowuje informacji o nieobejrzanych fragmentach, więc puls jest stały. Bez światła punktowego: kryjówka stoi przy limicie 36 świateł (test `hubProps`). Uwaga: generator nadal nie odtwarza śladów kampanii (pola `after`/`until`, `campaignFurniture`, `campaignPositions`) — te są tylko w `hideout.json`; różni się wyłącznie tym. E otwiera ten sam dialog co zakładka Klaser w warsztacie (`openKlaser`, stan z `meta.state.legendFragments`); `HubProps` go nie obsługuje, bo to nakładka, nie akcja z odnowieniem. Podczas otwartej księgi scena stoi jak przy odprawie (`isDebriefOpen`), a podpowiedź jest ukryta; Esc zamyka dialog i oddaje sterowanie. Test: `tests/e2e/klaserHub.spec.ts`.

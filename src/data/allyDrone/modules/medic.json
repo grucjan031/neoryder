@@ -1,0 +1,11 @@
+{
+  "id": "medic",
+  "name": "Medyk",
+  "description": "Leczy gracza poniżej 70% zdrowia.",
+  "slot": "core",
+  "role": "medic",
+  "stats": {
+    "heal": 5,
+    "intervalS": 1
+  }
+}

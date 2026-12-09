@@ -242,7 +242,7 @@ describe('wybór wariantu', () => {
     expect(resolveBlade('twinBlades', 'staffBlade').id).toBe('staffBlade');
   });
 
-  it('Loadout przyjmuje dowolne znane ostrze i odrzuca nieznane', () => {
+  it('Loadout zamienia ukryte ostrza na plazmowe i odrzuca nieznane id', () => {
     const base = {
       id: 'x',
       name: 'X',
@@ -250,9 +250,15 @@ describe('wybór wariantu', () => {
       powers: ['push'],
       tags: [],
     };
-    expect(loadLoadout({ ...base, blade: 'twinBlades' }).blade).toBe(
-      'twinBlades',
-    );
+    for (const blade of ['twinBlades', 'staffBlade']) {
+      const repaired = loadLoadout({
+        ...base,
+        blade,
+        cores: { blade: 'slashWave', power: 'echo' },
+      });
+      expect(repaired.blade).toBe('plasmaBlade');
+      expect(repaired.cores).toEqual({ power: 'echo' });
+    }
     expect(() => loadLoadout({ ...base, blade: 'nieMa' })).toThrow();
   });
 });

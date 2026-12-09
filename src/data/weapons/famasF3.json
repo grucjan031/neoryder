@@ -1,0 +1,56 @@
+{
+  "id": "famasF3",
+  "name": "FAMAS-F3",
+  "category": "rifle",
+  "role": "Seria trzech strzałów: zabójczy rytm przy trafieniu w głowę, mało ciepła na strzał.",
+  "source": "shop",
+  "fireMode": "projectile",
+  "damage": 16,
+  "fireRateHz": 3.2,
+  "automatic": false,
+  "burst": {
+    "count": 3,
+    "rateHz": 18
+  },
+  "heatPerShot": 2.8,
+  "projectileSpeed": 320,
+  "projectileLifetimeS": 0.7,
+  "spreadDeg": 2,
+  "aimSpreadScale": 0.07,
+  "recoil": {
+    "verticalDeg": 0.6,
+    "horizontalDeg": 0.2,
+    "horizontalBias": 0.05,
+    "firstShotScale": 1,
+    "recoverDegPerS": 16,
+    "adsScale": 0.6
+  },
+  "spreadBloom": {
+    "perShotDeg": 0.12,
+    "maxDeg": 1,
+    "recoverDegPerS": 8,
+    "adsScale": 0.25
+  },
+  "damageFalloff": {
+    "startM": 28,
+    "endM": 65,
+    "minScale": 0.72
+  },
+  "headshotMultiplier": 2.1,
+  "moveSpreadScale": 1.5,
+  "aimInScale": 0.95,
+  "recoilScale": 1,
+  "tags": ["#gun", "#laser"],
+  "model": "rifle_famasf3",
+  "previewPitch": 0.24,
+  "ironSight": { "rear": [0, 0.152, 0.165], "front": [0, 0.152, -0.23] },
+  "grip": {
+    "offset": [0.0003, -0.014, 0.032],
+    "pose": "gripRifle",
+    "firePose": "gripRifleFire",
+    "support": {
+      "offset": [0.0165, 0.0024, 0.0001],
+      "pose": "supportRifle"
+    }
+  }
+}

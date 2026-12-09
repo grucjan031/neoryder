@@ -13,9 +13,10 @@
   "recoilScale": 1.6,
   "tags": ["#gun"],
   "model": "revolver",
+  "previewPitch": 0.16,
   "ironSight": {
-    "rear": [0, 0.085, 0.02],
-    "front": [0, 0.085, -0.21],
+    "rear": [0, 0.091, 0.039],
+    "front": [0, 0.091, -0.185],
     "eyeReliefM": 0.39
   },
   "grip": {

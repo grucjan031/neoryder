@@ -1,5 +1,27 @@
 import type { TreeId } from '../../core/metaTypes';
 import type { TalentNode, TalentTree } from '../../progression/talentSchema';
+import { bladeDefinitions } from '../../combat/melee/bladeSchema';
+
+export function bladeTalentInactive(node: TalentNode, blade: string): boolean {
+  const { patches, modifiers, triggers, tags, perks, runStart } = node.effects;
+  if (
+    !patches?.length ||
+    modifiers?.length ||
+    triggers?.length ||
+    tags?.length ||
+    perks?.length ||
+    runStart?.credits ||
+    !patches.every(({ target }) => target.startsWith('blade:'))
+  )
+    return false;
+
+  const definition = bladeDefinitions.get(blade);
+  return (
+    !definition?.upgradeable ||
+    definition.hidden ||
+    !patches.some(({ target }) => target === `blade:${blade}`)
+  );
+}
 
 /** Minimalny widok `MetaManager` potrzebny do wyliczenia stanu węzłów. */
 export interface TalentView {

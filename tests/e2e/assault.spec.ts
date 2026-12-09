@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { LOAD_TIMEOUT } from './helpers';
+import { LOAD_TIMEOUT, claimRunReward } from './helpers';
 
 // Panel debug lil-gui (dev) zasłania prawy górny róg; karty tablicy misji bywają pod nim.
 test.beforeEach(async ({ page }) => {
@@ -106,6 +106,7 @@ for (const outcome of ['victory', 'death'] as const) {
     expect(meta.lastRuns.length).toBeGreaterThan(0);
     if (outcome === 'victory')
       expect(meta.lastRuns[0]!.rewards.data).toBeGreaterThan(0);
+    await claimRunReward(page);
     await page
       .getByRole('button', { name: 'Wróć do kryjówki', exact: true })
       .click();

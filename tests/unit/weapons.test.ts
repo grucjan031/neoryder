@@ -17,6 +17,7 @@ import type { ProjectileSpec } from '../../src/combat/weapons/projectiles';
 import { Blaster } from '../../src/combat/weapons/blaster';
 import {
   blasterDefinition,
+  weaponDefinitions,
   loadWeapon,
 } from '../../src/combat/weapons/weaponSchema';
 
@@ -29,7 +30,7 @@ afterEach(() => {
   for (const world of worlds.splice(0)) world.free();
 });
 
-function setup(capacity = tuning.weapons.maxProjectiles) {
+function setup(capacity = tuning.weapons.maxProjectiles, enemyHp = 100) {
   const world = new rapier.World({ x: 0, y: 0, z: 0 });
   worlds.push(world);
   const bus = new EventBus();
@@ -49,7 +50,7 @@ function setup(capacity = tuning.weapons.maxProjectiles) {
   const player = entities.create('player', 'player');
   const enemy = entities.create('trooper', 'enemy');
   const playerHealth = new Health(() => 100);
-  const enemyHealth = new Health(() => 100);
+  const enemyHealth = new Health(() => enemyHp);
   damage.register(player, playerHealth);
   damage.register(enemy, enemyHealth);
   const target = (id: number, z: number, group: number, filter: number) => {
@@ -89,6 +90,32 @@ function setup(capacity = tuning.weapons.maxProjectiles) {
     enemyHealth,
   };
 }
+
+describe('B-Z1: dystans od spawnu i strefa trafienia', () => {
+  it.each([
+    ['rifle', 10, false, 1],
+    ['rifle', 65, false, 0.7],
+    ['rifle', 10, true, 2],
+    ['svd30', 10, true, 2.4],
+  ] as const)('%s, %i m, głowa %s', (id, distance, head, scale) => {
+    const { system, spec, enemy, hurtboxes, enemyHealth } = setup(1, 200);
+    const def = weaponDefinitions.get(id)!;
+    if (def.fireMode !== 'projectile') throw new Error(id);
+    const collider = [...hurtboxes.values()].find(
+      (box) => box.entity === enemy,
+    )!;
+    hurtboxes.add(enemy, collider.colliderHandle, head ? 1.4 : 1, head);
+    system.spawn({
+      ...spec,
+      origin: { x: 0, y: 0, z: distance - 2.6 },
+      damage: def.damage,
+      damageFalloff: def.damageFalloff,
+      headshotMultiplier: def.headshotMultiplier,
+    });
+    for (let frame = 0; frame < 100; frame++) system.step(SIM_DT);
+    expect(200 - enemyHealth.current).toBeCloseTo(def.damage * scale);
+  });
+});
 
 describe('weapon data', () => {
   it('loads valid JSON and reports readable validation errors', () => {

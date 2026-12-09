@@ -1,5 +1,9 @@
 import { z } from 'zod';
-import { bladeDefinitions } from '../combat/melee/bladeSchema';
+import { droneModules } from '../allies/drone/droneSchema';
+import {
+  bladeDefinitions,
+  isAvailableBlade,
+} from '../combat/melee/bladeSchema';
 import { powerDefinitions } from '../combat/powers/definitions';
 import { weaponDefinitions } from '../combat/weapons/weaponSchema';
 import { skinDefinitions } from './skinSchema';
@@ -27,6 +31,8 @@ export const unlockIdSchema = z.string().superRefine((id, ctx) => {
       (kind === 'blade' && bladeDefinitions.has(name)) ||
       (kind === 'core' && coreDefinitions.has(name)) ||
       (kind === 'module' && moduleDefinitions.has(name)) ||
+      (kind === 'drone' && name === 'base') ||
+      (kind === 'droneModule' && droneModules.has(name)) ||
       (kind === 'slot' && (SLOT_IDS as readonly string[]).includes(name)));
   if (!known)
     ctx.addIssue({ code: 'custom', message: `Nieznane odblokowanie: ${id}` });
@@ -66,6 +72,12 @@ export function loadUnlockDefinitions(
   data: unknown,
 ): ReadonlyMap<string, UnlockDefinition> {
   return new Map(loadUnlocks(data).map((unlock) => [unlock.id, unlock]));
+}
+
+export function isAvailableUnlock(id: string): boolean {
+  return (
+    !id.startsWith('blade:') || isAvailableBlade(id.slice('blade:'.length))
+  );
 }
 
 export const unlockDefinitions = loadUnlockDefinitions([

@@ -1,6 +1,7 @@
 import GUI from 'lil-gui';
 
 export const tuning = {
+  allyDrone: { shotFlashS: 0.12 },
   speedrunModel: {
     routeFactor: 1.25,
     // Kontrola M12: automat 39,6 s wobec 30,4 s modelu (+30%); człowiek ścina zakręty lepiej, bierzemy połowę.
@@ -1155,6 +1156,16 @@ export const tuning = {
       inS: 0.18,
       outS: 0.15,
       fovScale: 0.72,
+      /** Czułość myszy w ADS z `aimMagnification`: 1 / powiększenie^wykładnik (gdy moduł nie ustawia własnej). */
+      magnificationSensitivityExp: 0.8,
+      /** Winieta wokół okularu lunety: od tego powiększenia, siła (0–1) i próg wejścia (`aim`). */
+      scopeVignette: {
+        minMagnification: 4,
+        opacity: 0.94,
+        innerRadius: 0.62,
+        softness: 0.3,
+        fadeFrom: 0.45,
+      },
       sensitivity: 0.7,
       moveSpeed: 0.6,
       spread: 0.4,
@@ -1385,6 +1396,7 @@ export const tuning = {
     },
   },
   physics: {
+    bulletBlockerMinThicknessM: 0.03,
     gravity: -20,
     maxDynamicBodies: 300,
     /** Twardy limit jednoczesnych ciał dynamicznych rekwizytów (poza maxDynamicBodies, który liczy wszystkie ciała świata). */
@@ -1439,7 +1451,7 @@ export const tuning = {
     scatterRestitution: 0.2,
     scatterTouchSpeedMult: 0.5,
   },
-  damage: { playerInvulnMs: 250, respawnS: 1.5 },
+  damage: { limbMultiplier: 0.8, playerInvulnMs: 250, respawnS: 1.5 },
   hazards: {
     flood: { warnS: 3, riseS: 0.6, damagePerS: 12 },
     electricTickS: 0.5,
@@ -1474,6 +1486,12 @@ export const tuning = {
       penaltyS: 0.35,
     },
     coolDelayS: 0.25,
+    headshotMultiplier: 2,
+    sprintSpreadScale: 1.5,
+    airSpreadScale: 2,
+    crosshairPxPerDeg: 3,
+    movingThresholdMps: 0.01,
+    headshotTone: { fromHz: 1480, toHz: 2050, durationS: 0.075, gain: 0.7 },
     /** Bufor spustu broni półautomatycznej: klik w ostatnich s odnowienia strzela po jego końcu. */
     triggerBufferS: 0.15,
     clusterDelayMinS: 0.3,
@@ -1482,6 +1500,67 @@ export const tuning = {
     /** Błysk wylotu w widoku FPP (render, czas rzeczywisty): czas trwania w s i promień w m. */
     muzzleFlashS: 0.06,
     muzzleFlashSize: 0.14,
+  },
+  /**
+   * Gadżety (slot 4): efekty kosmetyczne paralizatora PZ-10 i pistoletu ER-7 oraz HUD odnowienia.
+   * Liczby rozgrywki (zasięg, paraliż, odnowienie, promień) są w src/data/weapons/*.json.
+   * Kolory: błyskawica cyan + biel, fala EMP ciepła biel + cyan (nigdy czerwień ani magenta).
+   */
+  gadgets: {
+    stunArc: {
+      lifeS: 0.28,
+      segments: 14,
+      jitterM: 0.22,
+      coreWidthM: 0.05,
+      glowWidthM: 0.16,
+      impactSizeM: 0.9,
+      coreColor: '#f2feff',
+      glowColor: '#00e5ff',
+      maxSegments: 8,
+    },
+    empWave: {
+      lifeS: 0.55,
+      startRadiusScale: 0.12,
+      domeColor: '#fff1d6',
+      domeOpacity: 0.28,
+      ringColor: '#00e5ff',
+      ringOpacity: 0.9,
+      ringThicknessM: 0.14,
+      sphereSegments: 40,
+    },
+  },
+  /**
+   * Legendarne bronie z Klasera (kosmetyka; liczby rozgrywki są w src/data/weapons/*.json):
+   * wiązki Halnego (ciepła biel + bursztyn) i osobliwość Grawitona (czarna kula, ciepło-biały
+   * pierścień akrecji, bursztynowy pierścień pomocniczy). Bez czerwieni i magenty.
+   */
+  legendary: {
+    headBeam: {
+      lifeS: 0.22,
+      widthM: 0.05,
+      coreColor: '#fff1d6',
+      glowColor: '#ffb547',
+      glowScale: 3,
+      maxBeams: 12,
+    },
+    singularity: {
+      sphereRadiusM: 0.5,
+      lensRadiusScale: 2.6,
+      lensOpacity: 0.22,
+      ringRadiusScale: 2.1,
+      ringTubeM: 0.07,
+      ringTiltRad: 1.25,
+      ringSpinRadPerS: 2.4,
+      ringColor: '#fff1d6',
+      outerRingColor: '#ffb547',
+      particleCount: 90,
+      particleSizeM: 0.16,
+      particleColor: '#ffe2a0',
+      particleSwirlRadPerS: 1.6,
+      particleCycleS: 1.4,
+      closeS: 0.35,
+      maxActive: 3,
+    },
   },
   weaponModuleVisuals: {
     mount: {
@@ -1493,6 +1572,13 @@ export const tuning = {
     },
     muzzle: {
       rimToleranceM: 0.0001,
+      /** Nos lufy broni krótkiej: o ile (m) gniazdo wystaje przed ramę i jak głęboko mierzymy przekrój. */
+      noseMinM: 0.004,
+      noseDepthM: 0.004,
+      /** Najmniejszy stosunek boków przekroju wylotu (bez płaskich wylotów). */
+      minAspect: 0.6,
+      /** Broń krótka: największa średnica obudowy wylotu jako ułamek wysokości zamku. */
+      shortSlideRatio: 0.8,
       rearToleranceM: 0.002,
       collarDepth: 0.3,
       maxSleeveDepth: 0.55,
@@ -1508,8 +1594,12 @@ export const tuning = {
     optic: {
       fromFront: 0.52,
       sightClearanceM: 0.004,
-      railHeightM: 0.002,
+      railHeightM: 0.0005,
       reticleIntensity: 1.6,
+      /** Luneta: rozszerzenie obiektywu na oktawę powiększenia, udział w szerokości całości i wydłużenie na oktawę ponad 4×. */
+      objectiveFlarePerOctave: 0.15,
+      objectiveWidthGain: 0.5,
+      lengthPerOctave: 0.18,
       scopeReticleRadius: 0.09,
       scopeReticleStroke: 0.018,
       reddot: { width: 0.75, height: 0.38, length: 0.1 },
@@ -1545,6 +1635,77 @@ export const tuning = {
   },
   enemies: {
     medic: { maxZones: 4, arcSegments: 12, fogHeightM: 0.65 },
+    /**
+     * Pociski wrogów z kontrolą gracza (B-Z14: granat, moździerz, rakieta, mina; src/enemies/ordnance.ts).
+     * `maxActive` limituje naraz żyjące ładunki (pula ciał fizycznych), `arcSegments` to liczba odcinków
+     * sprawdzanych promieniem na torze rzutu, `minFlightS` najkrótszy lot granatu, `groundProbeM` zasięg
+     * szukania podłoża pod punktem lądowania, `muzzleClearM` wolna przestrzeń przed wylotem rakiety.
+     */
+    ordnance: {
+      maxActive: 24,
+      arcSegments: 10,
+      minFlightS: 0.35,
+      groundProbeM: 40,
+      groundLiftM: 0.05,
+      muzzleClearM: 0.8,
+    },
+    /**
+     * Ukrycie wrogów (B-Z17: Cień, Mignięcie, Iluzjonista; src/enemies/cloak.ts, blink.ts, decoys.ts).
+     * `decoyDissolveS` czas rozpadu kopii w szum, `spawnGlitchS` zakłócenie przy rozstawieniu formacji, `blinkFadeInS` pojawianie się Mignięcia po teleporcie, `blinkWindupFade` o ile gaśnie w zapowiedzi, `blinkRetryS` przerwa po nieudanej próbie wyboru punktu, `glitchHz` i `flickerHz` częstotliwość migotania modelu
+     * (render), `flickerDepth` głębokość migotania ukrytego Cienia (ułamek jego widoczności),
+     * `landingAnglesDeg` kolejne kąty od kierunku „za plecami” próbowane przy teleporcie (`landingShrink`
+     * skraca promień w drugim przebiegu), `landingProbeM` zasięg szukania podłoża pod punktem lądowania,
+     * `blobRadiusM` i `blobOpacity` plama cienia pod prawdziwym Iluzjonistą.
+     */
+    concealment: {
+      decoyDissolveS: 0.4,
+      spawnGlitchS: 0.35,
+      blinkFadeInS: 0.15,
+      blinkWindupFade: 0.4,
+      blinkRetryS: 0.6,
+      glitchHz: 16,
+      flickerHz: 9,
+      flickerDepth: 0.4,
+      landingAnglesDeg: [0, 35, -35, 70, -70, 110, -110],
+      landingShrink: 0.7,
+      landingProbeM: 0.7,
+      blobRadiusM: 0.62,
+      blobOpacity: 0.75,
+    },
+    /**
+     * Mechaniki partii 6 (B-Z19). `hatchSamples` kierunków i `hatchRings` pierścieni do wyboru włazu Szczura;
+     * `hookOriginM` wysokość wylotu haka nad stopami; `dodgeProbeM` zapas przed ścianą przy uniku Mnicha;
+     * `pullArriveM` tolerancja końca przyciągania; `sparkCount` i `sparkRiseM` iskry nad włazem;
+     * `flameParticles` pula cząstek stożka ognia;
+     */
+    reach: {
+      hatchSamples: 16,
+      hatchRings: 3,
+      hookOriginM: 1.35,
+      dodgeProbeM: 0.6,
+      pullArriveM: 0.05,
+      sparkCount: 8,
+      sparkRiseM: 0.7,
+      flameParticles: 36,
+    },
+    /**
+     * Mechaniki partii 7 (B-Z20), tylko wygląd: `barrierSegments` podział łuku bariery Bastionu; `laserCoreM` i
+     * `laserLockM` grubość lasera Znacznika na początku i przy zablokowanym celu; `domeSegments` podział kopuły
+     * Zagłuszacza; `haloBaseM` i `haloGrowM` promień poświaty zbiornika Pochłaniacza pustego i pełnego;
+     * `haloY` wysokość poświaty nad stopami; `propLowM` i `propHighM` wysokość bryły Kolosa na początku i na końcu
+     * zapowiedzi rzutu (nad stopami).
+     */
+    zone: {
+      barrierSegments: 32,
+      laserCoreM: 0.02,
+      laserLockM: 0.06,
+      domeSegments: 28,
+      haloBaseM: 0.16,
+      haloGrowM: 0.3,
+      haloY: 1.3,
+      propLowM: 1.6,
+      propHighM: 3.1,
+    },
     /**
      * Polowanie (src/enemies/hunt.ts): oddział dzieli wiedzę o graczu. Po `loseS` bez kontaktu
      * idzie w przewidziane miejsce ucieczki (`predictS`, `predictMaxM`), po `chaseS` przeszukuje

@@ -57,7 +57,25 @@ export interface AllyProgress {
   outfit?: string;
 }
 
+/**
+ * Karta nagrody po runie. Unia dyskryminowana po `kind`; nowy rodzaj (np. fragment legendy)
+ * to nowy wariant, gałąź w `rollRunRewardCards`, `claimRewardCard` i komponent karty w UI.
+ */
+export type RewardCard =
+  | { id: string; kind: 'weapon'; weaponId: string }
+  | { id: string; kind: 'module'; moduleId: string; fits: string[] }
+  | { id: string; kind: 'xp'; amount: number }
+  | { id: string; kind: 'data'; amount: number }
+  | { id: string; kind: 'legendFragment'; legendId: string; index: number };
+export type RewardCardKind = RewardCard['kind'];
+
+export interface PendingRewardChoice {
+  runId: string;
+  cards: RewardCard[];
+}
+
 export interface MetaState {
+  drone?: import('../allies/drone/droneSchema').DroneSelection | null;
   speedrun: Record<
     string,
     {
@@ -83,6 +101,12 @@ export interface MetaState {
   /** `weapon:<id>` | `power:<id>` | `blade:<id>` | `slot:<id>` | `module:<id>` | `core:<id>`. */
   unlocks: string[];
   pendingExtractions: { runId: string; moduleIds: string[] }[];
+  /** Nagroda po runie (wybór 1 z 3 kart) czekająca na odebranie; brak pola = nic nie czeka. */
+  pendingRewardChoice?: PendingRewardChoice | null;
+  /** Klaser legend: indeksy (0–15) zebranych fragmentów każdej legendy; brak pola = nic nie zebrano. */
+  legendFragments?: Record<string, number[]>;
+  /** Wybory nagrody odebrane od ostatniego fragmentu legendy (litość: gwarantowany fragment). */
+  legendPity?: number;
   /** Ekwipunek wybrany w warsztacie. */
   loadout: LoadoutChoice;
   threat: { max: number; selected: number };

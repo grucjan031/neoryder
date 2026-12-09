@@ -1,0 +1,53 @@
+{
+  "id": "jammer",
+  "threatCost": 2.5,
+  "kind": "assaulter",
+  "model": "enemy_jammer",
+  "grabbable": true,
+  "maxHealth": 55,
+  "moveSpeed": 3.5,
+  "turnRateDegS": 420,
+  "attackRange": 1.9,
+  "telegraphS": 0.45,
+  "swingActiveS": 0.14,
+  "recoveryS": 0.7,
+  "cooldownS": 1.2,
+  "damage": 9,
+  "knockbackResist": 0.1,
+  "stunOnHeavyS": 0.6,
+  "repathJitter": 0.15,
+  "flankDistanceM": 4,
+  "body": {
+    "locomotionScale": 1,
+    "height": 1.8,
+    "halfHeight": 0.35,
+    "radius": 0.3,
+    "centerY": 1.05,
+    "headY": 1.65,
+    "headRadius": 0.22,
+    "headMultiplier": 1.5,
+    "controllerOffset": 0.02,
+    "knockbackDamping": 8,
+    "attackHalfWidth": 0.55,
+    "attackHalfHeight": 0.65
+  },
+  "animation": {
+    "strideM": 1.8,
+    "clipStrideM": {
+      "Walk_Loop": 1.41,
+      "Jog_Fwd_Loop": 4.61
+    },
+    "walkAngle": 0.5,
+    "telegraphAngle": -2.4,
+    "swingAngle": 1.2,
+    "elbowAngle": -1,
+    "stunAngle": 0.3,
+    "pulseHz": 6,
+    "pulseScale": 0.4
+  },
+  "nullZone": {
+    "radiusM": 6,
+    "refreshS": 0.25,
+    "heightM": 3
+  }
+}

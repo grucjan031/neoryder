@@ -218,7 +218,8 @@ describe('przewrócenie i kip-up wroga (symulacja i widok)', () => {
         expect(bottom).toBeGreaterThanOrEqual(-1e-5);
         sensors++;
       });
-      expect(sensors).toBe(2);
+      // Tułów i głowa oraz miednica i cztery kończyny.
+      expect(sensors).toBe(7);
       samples++;
     }
     f.steps(2);

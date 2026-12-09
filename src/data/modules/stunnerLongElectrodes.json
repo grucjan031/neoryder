@@ -1,0 +1,19 @@
+{
+  "id": "stunnerLongElectrodes",
+  "name": "Dalekosiężne elektrody",
+  "description": "Zasięg paralizatora 28 m.",
+  "slot": "grip",
+  "visual": {
+    "shape": "angled",
+    "color": "white"
+  },
+  "tags": ["#stunnerLongElectrodes"],
+  "weaponKinds": ["stun"],
+  "patches": [
+    {
+      "op": "set",
+      "path": "rangeM",
+      "value": 28
+    }
+  ]
+}

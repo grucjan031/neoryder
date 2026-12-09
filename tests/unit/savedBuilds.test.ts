@@ -39,7 +39,7 @@ it('otwiera starszy zapis i zachowuje numery niezależnych slotów po usunięciu
   expect(() => restored.saveBuild(4, 'Poza zakresem')).toThrow();
 });
 
-it('uzupełnia rdzenie w starym zapisie i zachowuje oba sloty w zapisie gracza i buildu', () => {
+it('uzupełnia rdzenie w starym zapisie i pozwala użyć rdzenia mocy', () => {
   const legacy = createStarterMetaState();
   delete legacy.loadout.cores;
   const manager = MetaManager.restore(legacy);
@@ -48,9 +48,12 @@ it('uzupełnia rdzenie w starym zapisie i zachowuje oba sloty w zapisie gracza i
     manager.setLoadout({ ...manager.state.loadout, cores: { power: 'echo' } }),
   ).toThrow('nieodblokowany');
   manager.debugUnlockAll();
-  const cores = { blade: 'slashWave', power: 'echo' };
-  manager.setLoadout({ ...manager.state.loadout, cores });
-  manager.saveBuild(2, 'Fala i echo');
+  const cores = { power: 'echo' };
+  manager.setLoadout({
+    ...manager.state.loadout,
+    cores: { ...cores, blade: 'slashWave' },
+  });
+  manager.saveBuild(2, 'Echo');
   const restored = MetaManager.restore(manager.serialize());
   expect(restored.missionEquipment().loadout.cores).toEqual(cores);
   expect(() =>
@@ -66,12 +69,40 @@ it('uzupełnia rdzenie w starym zapisie i zachowuje oba sloty w zapisie gracza i
       restored.state.savedBuilds![0]!.loadout,
     ).cores,
   ).toEqual([
-    { path: 'blade', before: undefined, after: cores.blade },
+    { path: 'blade', before: undefined, after: undefined },
     { path: 'power', before: undefined, after: cores.power },
   ]);
   expect(restored.applyBuild(2)).toEqual([]);
   expect(restored.loadout().cores).toEqual(cores);
 });
+
+it.each(['twinBlades', 'staffBlade', 'plasmaBlade'])(
+  'naprawia ostrze i rdzeń w zapisie meta oraz w zapisanym buildzie (%s)',
+  (blade) => {
+    const legacy = createStarterMetaState();
+    legacy.unlocks.push(
+      'blade:twinBlades',
+      'blade:staffBlade',
+      'core:homingMirror',
+      'core:echo',
+    );
+    legacy.loadout.blade = blade;
+    legacy.loadout.cores = { blade: 'homingMirror', power: 'echo' };
+    legacy.savedBuilds = [
+      { id: 1, name: 'Stary build', loadout: structuredClone(legacy.loadout) },
+    ];
+    const restored = MetaManager.restore(legacy);
+    const expected = { blade: 'plasmaBlade', cores: { power: 'echo' } };
+    expect(restored.state.loadout).toMatchObject(expected);
+    expect(restored.state.loadout.cores).toEqual(expected.cores);
+    expect(restored.state.savedBuilds?.[0]?.loadout.cores).toEqual(
+      expected.cores,
+    );
+    expect(restored.applyBuild(1)).toEqual([]);
+    expect(restored.state.loadout).toMatchObject(expected);
+    expect(restored.state.unlocks).toEqual(legacy.unlocks);
+  },
+);
 
 it('wymienia wszystkie brakujące odblokowania i zachowuje aktualny ekwipunek', () => {
   const manager = new MetaManager(createStarterMetaState());

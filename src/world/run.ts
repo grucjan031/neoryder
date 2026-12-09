@@ -185,10 +185,13 @@ export class RunManager {
         if (!this.isRunActive()) return;
         this.addImplant(id);
       }),
-      bus.on('enemy_killed', ({ id, killer }) => {
+      bus.on('enemy_killed', ({ id, killer, tags, headshot }) => {
         if (!this.isRunActive() || !this.currentState) return;
         if (!this.isPlayerActor(killer, id)) return;
         this.currentState.stats.kills++;
+        if (headshot && tags.includes('#gun'))
+          this.currentState.stats.headshotKills =
+            (this.currentState.stats.headshotKills ?? 0) + 1;
       }),
       bus.on('damage_dealt', ({ source, target, amount, tags }) => {
         if (!this.isRunActive() || !this.currentState) return;
@@ -339,6 +342,7 @@ export class RunManager {
       implants: [],
       stats: {
         kills: 0,
+        headshotKills: 0,
         damage: { melee: 0, power: 0, gun: 0, other: 0 },
       },
     };
@@ -747,6 +751,7 @@ export class RunManager {
       loadoutId: this.currentState.loadoutId,
       elapsedS: this.currentState.elapsedS,
       kills: this.currentState.stats.kills,
+      headshotKills: this.currentState.stats.headshotKills ?? 0,
       roomsCleared: this.currentState.modeId
         ? outcome === 'victory'
           ? modeDefinitions[this.currentState.modeId].rewardRooms

@@ -1,12 +1,16 @@
 {
   "id": "holo",
   "name": "Celownik holograficzny",
-  "description": "Celowanie: czas wejścia ×0,7, rozrzut ×0,35 względem bazowego celowania. Bez przybliżenia.",
+  "description": "Optyka bez przybliżenia. Celowanie: czas wejścia ×0,75, rozrzut w celowaniu ×0,45. Do karabinów.",
   "slot": "optic",
   "visual": {
     "shape": "holo",
     "color": "amber",
-    "sight": { "target": [0, 0.53, -0.225], "rearZ": 0.57, "eyeReliefM": 0.24 }
+    "sight": {
+      "target": [0, 0.53, -0.225],
+      "rearZ": 0.57,
+      "eyeReliefM": 0.24
+    }
   },
   "tags": ["#optic"],
   "weaponKinds": ["projectile", "spread"],
@@ -14,12 +18,12 @@
     {
       "op": "set",
       "path": "aimInScale",
-      "value": 0.7
+      "value": 0.75
     },
     {
       "op": "set",
       "path": "aimSpreadScale",
-      "value": 0.35
+      "value": 0.45
     }
   ]
 }

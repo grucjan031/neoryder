@@ -57,6 +57,11 @@ function fixtures(version: number) {
   meta.data = 45;
   meta.cores = 2;
   const historicalMeta: Record<string, unknown> = { ...meta };
+  if (version < 10) {
+    delete historicalMeta.legendFragments;
+    delete historicalMeta.legendPity;
+  }
+  if (version < 9) delete historicalMeta.pendingRewardChoice;
   if (version < 7) delete historicalMeta.pendingExtractions;
   if (version < 5) delete historicalMeta.achievements;
   if (version < 4) delete historicalMeta.campaign;
@@ -101,7 +106,12 @@ describe('Niezawodność zapisu', () => {
         saveVersion: SAVE_VERSION,
         createdAt: 100,
         updatedAt: 200,
-        meta: { pendingExtractions: [] },
+        meta: {
+          pendingExtractions: [],
+          pendingRewardChoice: null,
+          legendFragments: {},
+          legendPity: 0,
+        },
       });
       expect(meta?.meta).toMatchObject(
         version >= 3
@@ -115,6 +125,49 @@ describe('Niezawodność zapisu', () => {
       db.close();
     },
   );
+
+  it('migracja meta v7 -> v10 dopisuje pendingRewardChoice: null i zachowuje wydobycie modułów', async () => {
+    const db = await database();
+    const meta: Record<string, unknown> = {
+      ...createStarterMetaState(),
+      xp: 321,
+      pendingExtractions: [{ runId: 'a:1', moduleIds: ['holo'] }],
+    };
+    delete meta.pendingRewardChoice;
+    await db.put('meta', { saveVersion: 7, createdAt: 5, updatedAt: 6, meta });
+    const loaded = await db.store.loadMeta();
+    expect(loaded?.saveVersion).toBe(10);
+    expect(loaded?.meta.pendingRewardChoice).toBeNull();
+    expect(loaded?.meta.legendFragments).toEqual({});
+    expect(loaded?.meta.legendPity).toBe(0);
+    expect(loaded?.meta.xp).toBe(321);
+    expect(loaded?.meta.pendingExtractions).toEqual([
+      { runId: 'a:1', moduleIds: ['holo'] },
+    ]);
+    db.close();
+  });
+
+  it('migracja meta v9 -> v10 dopisuje Klaser (puste fragmenty) i zachowuje czekającą nagrodę', async () => {
+    const db = await database();
+    const meta: Record<string, unknown> = {
+      ...createStarterMetaState(),
+      xp: 77,
+      pendingRewardChoice: {
+        runId: 'r:1',
+        cards: [{ id: 'xp:stock0', kind: 'xp', amount: 10 }],
+      },
+    };
+    delete meta.legendFragments;
+    delete meta.legendPity;
+    await db.put('meta', { saveVersion: 9, createdAt: 5, updatedAt: 6, meta });
+    const loaded = await db.store.loadMeta();
+    expect(loaded?.saveVersion).toBe(10);
+    expect(loaded?.meta.legendFragments).toEqual({});
+    expect(loaded?.meta.legendPity).toBe(0);
+    expect(loaded?.meta.xp).toBe(77);
+    expect(loaded?.meta.pendingRewardChoice?.cards).toHaveLength(1);
+    db.close();
+  });
 
   it.each(['meta', 'run', 'mission'] as const)(
     'chroni przyszły %s przed zapisem i kasowaniem',

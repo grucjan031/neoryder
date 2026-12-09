@@ -29,6 +29,7 @@
     "stormGunner": "Style Strzelca i Rezonansu. Trafienie bronią palną przeciążonego celu: łuk do 6 m za 50% obrażeń trafienia."
   },
   "statuses": {
+    "spotted": "Znacznik namierzył cię laserem: otrzymujesz o 30% więcej obrażeń. Zerwij linię wzroku, zanim laser się zablokuje.",
     "marked": "Oznaczony wróg otrzymuje o 20% więcej obrażeń.",
     "exposed": "Odsłonięty cel otrzymuje o 15% więcej obrażeń.",
     "burning": "Zadaje 4 obrażenia co 0,5 s. Maks. 1 ładunek; ponowne podpalenie może wydłużyć czas.",

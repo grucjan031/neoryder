@@ -20,6 +20,7 @@ const size2 = z.object({ w: positive, h: positive });
 export const setPieceSchema = z.discriminatedUnion('kind', [
   z.object({
     kind: z.literal('searchlight'),
+    blocksBullets: z.boolean().optional(),
     position: vec3,
     yaw: finite,
     sweepRad: nonnegative.max(Math.PI),
@@ -28,6 +29,7 @@ export const setPieceSchema = z.discriminatedUnion('kind', [
   }).strict(),
   z.object({
     kind: z.literal('fusionReactor'),
+    blocksBullets: z.boolean().optional(),
     position: vec3,
     yaw: finite.optional(),
     scale: positive.optional(),
@@ -35,6 +37,7 @@ export const setPieceSchema = z.discriminatedUnion('kind', [
   z
     .object({
       kind: z.literal('departureBoard'),
+      blocksBullets: z.boolean().optional(),
       position: vec3,
       size: size2,
       yaw: finite.optional(),
@@ -44,6 +47,7 @@ export const setPieceSchema = z.discriminatedUnion('kind', [
   z
     .object({
       kind: z.literal('lightShaft'),
+      blocksBullets: z.boolean().optional(),
       position: vec3,
       size: z.object({ x: positive, y: positive, z: positive }),
       color: z.enum(['#fff1d6', '#3d7bff']),
@@ -53,6 +57,7 @@ export const setPieceSchema = z.discriminatedUnion('kind', [
   z
     .object({
       kind: z.literal('waterSurface'),
+      blocksBullets: z.boolean().optional(),
       position: vec3,
       size: z.object({ x: positive, z: positive }),
       drips: z.array(vec3).optional(),
@@ -60,6 +65,14 @@ export const setPieceSchema = z.discriminatedUnion('kind', [
     .strict(),
 ]);
 export type SetPieceDefinition = z.infer<typeof setPieceSchema>;
+
+export const pieceDefaults: Record<SetPieceDefinition['kind'], boolean> = {
+  searchlight: true,
+  departureBoard: true,
+  fusionReactor: true,
+  lightShaft: false,
+  waterSurface: false,
+};
 
 /** Materiał bloku układu; `world` = dotychczasowy materiał świata. */
 export const BLOCK_MATERIALS = [
@@ -198,6 +211,7 @@ export type FlickerDef = z.infer<typeof flickerSchema>;
  */
 export const signSchema = z.object({
   kind: z.enum(['neon', 'holo']),
+  blocksBullets: z.boolean().optional(),
   texture: textureId,
   position: vec3,
   size: size2,
@@ -207,6 +221,10 @@ export const signSchema = z.object({
   flicker: z.union([flickerSchema, unit]).optional(),
 });
 export type SignDef = z.infer<typeof signSchema>;
+export const signDefaults: Record<SignDef['kind'], boolean> = {
+  neon: true,
+  holo: false,
+};
 
 /** Kolorowe światło punktowe; renderer ogranicza liczbę aktywnych świateł i dorysowuje plamę światła na podłodze. */
 export const cityLightSchema = z.object({
@@ -294,6 +312,7 @@ export type RainShelterDef = z.infer<typeof rainShelterSchema>;
 /** Model dekoracyjny bez kolizji: `/assets/models/city/<model>.glb`. */
 export const decorSchema = z.object({
   model: textureId,
+  blocksBullets: z.boolean().optional(),
   position: vec3,
   yaw: finite.optional(),
   scale: positive.optional(),

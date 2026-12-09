@@ -36,14 +36,14 @@ atak (melee / pocisk / moc)
 
 ## Elementy
 
-| Element                        | Rola                                                                                                                                                                                                                                                                                                                                                 |
-| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `EntityRegistry`               | id encji, rodzaj (`kind`), drużyna (`Team`), mapa collider → encja. Emituje `entity_spawned/despawned`. `setTeam` przy odbiciu pocisku.                                                                                                                                                                                                              |
-| `Health`                       | `current` (obcięte do bieżącego `max`), `max` (funkcja — zwykle `stats.get('maxHealth')`, czytana na żywo), `dead` (`current ≤ 0`), `apply` (zwraca faktycznie odjęte, ≤ pozostałe HP; martwy lub `amount ≤ 0` = 0), `heal` (ignoruje martwego i `n ≤ 0`), `set` (obcina do [0, max]), `reset`.                                                      |
-| `DamageSystem`                 | `register(id, health, { outgoing?, stats?, invulnMs?, invulnerable?, guard? })`, `unregister`, `deal`, `canDamage`, `addGuard(target, fn)` (zwraca funkcję zdejmującą), `isInvulnerable`, `stats(id)`, `health(id)`, `step(dt)` (czas dla nietykalności; `dt ≤ 0` ignorowane).                                                                       |
-| `Hitbox`                       | aktywny obszar ciosu: właściciel, drużyna, obrażenia, tagi, `lifetimeS`, `hitsPerTarget` (domyślnie 1). Geometrię dostarcza wołający. `strike` mnoży `damage × multiplier` hurtboxa; po `lifetimeS` (liczonym przez `step(dt)`, `dt > 0`) nie trafia. Licznik trafień celu rośnie **przed** `deal`, więc cel w oknie nietykalności zużywa trafienie. |
-| `Hurtboxes` + `queryHurtboxes` | collidery przyjmujące obrażenia z mnożnikiem (np. głowa 1,5). Zapytanie kształtem Rapier zwraca jeden hurtbox na encję — z największym mnożnikiem.                                                                                                                                                                                                   |
-| `ResourcePool`                 | energia (spend + regeneracja po opóźnieniu) i ciepło (`add(n, { resetDelay: true })` + ujemna regeneracja = chłodzenie).                                                                                                                                                                                                                             |
+| Element                        | Rola                                                                                                                                                                                                                                                                                                                                                                                               |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `EntityRegistry`               | id encji, rodzaj (`kind`), drużyna (`Team`), mapa collider → encja. Emituje `entity_spawned/despawned`. `setTeam` przy odbiciu pocisku.                                                                                                                                                                                                                                                            |
+| `Health`                       | `current` (obcięte do bieżącego `max`), `max` (funkcja — zwykle `stats.get('maxHealth')`, czytana na żywo), `dead` (`current ≤ 0`), `apply` (zwraca faktycznie odjęte, ≤ pozostałe HP; martwy lub `amount ≤ 0` = 0), `heal` (ignoruje martwego i `n ≤ 0`), `set` (obcina do [0, max]), `reset`.                                                                                                    |
+| `DamageSystem`                 | `register(id, health, { outgoing?, stats?, invulnMs?, invulnerable?, guard? })`, `unregister`, `deal`, `canDamage`, `addGuard(target, fn)` (zwraca funkcję zdejmującą), `setWeakPoint(target, resolve)` (resolver zwraca mnożnik >1 dla trafienia w słaby punkt; `damage_dealt.weakPoint`), `isInvulnerable`, `stats(id)`, `health(id)`, `step(dt)` (czas dla nietykalności; `dt ≤ 0` ignorowane). |
+| `Hitbox`                       | aktywny obszar ciosu: właściciel, drużyna, obrażenia, tagi, `lifetimeS`, `hitsPerTarget` (domyślnie 1). Geometrię dostarcza wołający. `strike` mnoży `damage × multiplier` hurtboxa; po `lifetimeS` (liczonym przez `step(dt)`, `dt > 0`) nie trafia. Licznik trafień celu rośnie **przed** `deal`, więc cel w oknie nietykalności zużywa trafienie.                                               |
+| `Hurtboxes` + `queryHurtboxes` | collidery przyjmujące obrażenia z mnożnikiem (np. głowa 1,5). Zapytanie kształtem Rapier zwraca jeden hurtbox na encję — z największym mnożnikiem.                                                                                                                                                                                                                                                 |
+| `ResourcePool`                 | energia (spend + regeneracja po opóźnieniu) i ciepło (`add(n, { resetDelay: true })` + ujemna regeneracja = chłodzenie).                                                                                                                                                                                                                                                                           |
 
 ## Reguły
 
@@ -117,3 +117,20 @@ subskrypcje i napis oraz zwalnia zasoby przy `dispose`.
 
 `tests/unit/damageTest.test.ts` sprawdza scenę z prawdziwym Rapierem w Node,
 a `tests/e2e/damageTest.spec.ts` weryfikuje ładowanie i trafienie w przeglądarce.
+
+## Trafienia broni palnej w głowę
+
+Pociski karabinów najpierw skalują obrażenia dystansem. Dla strefy głowy korzystają z headshotMultiplier broni lub wartości tuning.weapons.headshotMultiplier (2). Wiązka i pierwszy kontakt łuku korzystają z tuningu. Dalsze przeskoki łuku trafiają cel bez premii strefowej.
+
+## Strefy humanoida
+
+Każdy humanoid ma kulę głowy, kapsuły klatki piersiowej i miednicy oraz cztery kapsuły kończyn. Rejestr hurtboxów przechowuje nazwę strefy. Głowa zachowuje flagę `headshot`, tułów i miednica mają mnożnik 1, kończyny korzystają z `damage.limbMultiplier` (0,8). Zapytanie obszarowe wybiera największy mnożnik spośród przeciętych stref jednej encji.
+
+### Mnożniki według tagów celu
+
+Dla trafienia z `tagMultipliers: { '#drone': 3 }` cel oznaczony jako `#drone` otrzymuje potrójne obrażenia bazowe. O klasyfikacji decyduje rodzaj trafionej encji. Tagi pocisku opisują atak i pozostają osobnym polem.
+
+### Zestrzelenie sojuszniczego drona
+
+Cel w drużynie `player` może przy rejestracji podać `deathEvent: 'none'`. Śmiertelne trafienie nadal wysyła `damage_dealt` z flagą `killed` oraz `health_changed` z zerowym HP. Mechanika naprawy może na tej podstawie rozpocząć odliczanie. Dla gracza obowiązuje domyślny tryb rejestracji, w którym śmierć wysyła także `player_died`. Piesi sojusznicy korzystają z drużyny `neutral`.
+Profil źródła w `DamageTargetOptions.tagMultipliers` obejmuje jego pociski. Jawna mapa w `DamageInfo.tagMultipliers` ma pierwszeństwo. Łowca korzysta z profilu źródła także przy trafieniu w inny cel niż pierwotnie namierzony.

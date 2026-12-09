@@ -20,6 +20,8 @@ import {
   type LoadoutChoiceInput,
   type MetaRunRecord,
   type MetaState,
+  type PendingRewardChoice,
+  type RewardCard,
   type RunRewards,
   type TreeId,
 } from '../core/metaTypes';
@@ -39,7 +41,14 @@ import {
   achievementDefinitions,
 } from './achievementsSchema';
 import type { AchievementDefinition } from './achievementsSchema';
-import type { Loadout } from './loadout';
+import { repairBladeLoadout, type Loadout } from './loadout';
+import { isAvailableBlade } from '../combat/melee/bladeSchema';
+import {
+  droneBase,
+  droneModules,
+  roleSchema,
+  type DroneSelection,
+} from '../allies/drone/droneSchema';
 import { createStarterMetaState, progression } from './progressionSchema';
 import type { ProgressionData, RewardRules } from './progressionSchema';
 import { metaStateSchema } from './metaStateSchema';
@@ -48,7 +57,13 @@ import type { TalentNode, TalentTree } from './talentSchema';
 import { threatLevels } from './threatSchema';
 import type { ThreatLevel } from './threatSchema';
 import { coreDefinitions, coreSlotsSchema } from './coreDefinitions';
-import { unlockDefinitions } from './unlocksSchema';
+import {
+  claimRewardCard,
+  rollRunRewardCards,
+  runRewardsConfig,
+} from './runRewardCards';
+import { isAvailableUnlock, unlockDefinitions } from './unlocksSchema';
+import { legendaryDefinitions } from './legendarySchema';
 import type { UnlockDefinition } from './unlocksSchema';
 import {
   moduleDefinitions,
@@ -57,6 +72,7 @@ import {
 } from './moduleSchema';
 import {
   weaponCategoryOf,
+  weaponDefinitions,
   weaponSlotClass,
 } from '../combat/weapons/weaponSchema';
 import {
@@ -144,7 +160,7 @@ export function runIdOf(state: { seed: string; startedAtMs: number }): string {
 export function computeRunRewards(
   summary: Pick<
     RunSummary,
-    'outcome' | 'roomsCleared' | 'elitesCleared' | 'kills'
+    'outcome' | 'roomsCleared' | 'elitesCleared' | 'kills' | 'headshotKills'
   >,
   threatLevel: ThreatLevel,
   rules: RewardRules,
@@ -152,18 +168,22 @@ export function computeRunRewards(
   const victory = summary.outcome === 'victory';
   const mult = threatLevel.rewardMult;
   return {
-    xp: Math.round(
-      (summary.roomsCleared * rules.xpPerRoom +
-        summary.elitesCleared * rules.xpPerElite +
-        (victory ? rules.xpVictory : 0)) *
-        mult,
-    ),
-    data: Math.round(
-      (summary.roomsCleared * rules.dataPerRoom +
-        summary.kills * rules.dataPerKill +
-        (victory ? rules.dataVictory : 0)) *
-        mult,
-    ),
+    xp:
+      (summary.headshotKills ?? 0) * rules.xpPerHeadshotKill +
+      Math.round(
+        (summary.roomsCleared * rules.xpPerRoom +
+          summary.elitesCleared * rules.xpPerElite +
+          (victory ? rules.xpVictory : 0)) *
+          mult,
+      ),
+    data:
+      (summary.headshotKills ?? 0) * rules.dataPerHeadshotKill +
+      Math.round(
+        (summary.roomsCleared * rules.dataPerRoom +
+          summary.kills * rules.dataPerKill +
+          (victory ? rules.dataVictory : 0)) *
+          mult,
+      ),
     cores:
       summary.elitesCleared * rules.coresPerElite +
       (victory ? rules.coresVictory + threatLevel.victoryCores : 0),
@@ -214,6 +234,7 @@ export class MetaManager {
   private current: MetaState;
   private readonly events: EventBus | undefined;
   private readonly rules: MetaRules;
+  private debugRewardRolls = 0;
 
   constructor(
     state: MetaState,
@@ -222,6 +243,7 @@ export class MetaManager {
   ) {
     this.current = structuredClone(state);
     this.current.allies ??= {};
+    this.current.loadout = repairBladeLoadout(this.current.loadout);
     this.current.loadout.cores = Object.fromEntries(
       Object.entries(this.current.loadout.cores ?? {}).filter(
         ([path, id]) =>
@@ -229,7 +251,12 @@ export class MetaManager {
           this.isUnlocked(`core:${id}`),
       ),
     );
-    this.current.savedBuilds ??= [];
+    this.current.savedBuilds = (this.current.savedBuilds ?? []).map(
+      (build) => ({
+        ...build,
+        loadout: repairBladeLoadout(build.loadout),
+      }),
+    );
     this.events = events;
     this.rules = rules;
     for (const id of this.current.achievements.unlocked)
@@ -245,7 +272,8 @@ export class MetaManager {
 
   private grantItems(def: AchievementDefinition | undefined): void {
     for (const id of def?.reward.unlocks ?? [])
-      if (!this.current.unlocks.includes(id)) this.current.unlocks.push(id);
+      if (isAvailableUnlock(id) && !this.isUnlocked(id))
+        this.current.unlocks.push(id);
   }
 
   static restore(
@@ -426,6 +454,127 @@ export class MetaManager {
     this.removeUnlockedModulesFromOffers();
   }
 
+  /** Nagroda po runie czekająca na odebranie (kopia) albo `null`. */
+  get pendingRewardChoice(): PendingRewardChoice | null {
+    return structuredClone(this.current.pendingRewardChoice ?? null);
+  }
+
+  /**
+   * Odbiera kartę z wyboru po runie: broń i dodatek trafiają do odblokowań, XP i Dane do walut.
+   * Idempotentne: brak czekającego wyboru tego runu zwraca `null` bez zmian; nieznana karta to błąd.
+   */
+  claimRunRewardCard(runId: string, cardId: string): RewardCard | null {
+    const pending = this.current.pendingRewardChoice;
+    if (!pending || pending.runId !== runId) return null;
+    const card = pending.cards.find((entry) => entry.id === cardId);
+    if (!card) throw new Error(copy.unknownRewardCard);
+    const levelBefore = this.level;
+    const grant = claimRewardCard(card);
+    if (grant.unlock && !this.isUnlocked(grant.unlock))
+      this.current.unlocks.push(grant.unlock);
+    // Litość Klasera: fragment zeruje licznik, każdy inny odebrany wybór go zwiększa.
+    this.current.legendPity = grant.fragment
+      ? 0
+      : (this.current.legendPity ?? 0) + 1;
+    if (grant.fragment)
+      this.addLegendFragment(grant.fragment.legendId, grant.fragment.index);
+    this.current.xp += grant.xp ?? 0;
+    this.current.data += grant.data ?? 0;
+    this.current.pendingRewardChoice = null;
+    if (card.kind === 'module') this.removeUnlockedModulesFromOffers();
+    for (let level = levelBefore + 1; level <= this.level; level += 1)
+      this.events?.emit('level_up', { level });
+    this.events?.emit('reward_card_claimed', { runId, card });
+    return structuredClone(card);
+  }
+
+  /** Zebrane fragmenty legendy (indeksy rosnąco). */
+  legendFragmentsOf(legendId: string): number[] {
+    return [...(this.current.legendFragments?.[legendId] ?? [])].sort(
+      (a, b) => a - b,
+    );
+  }
+
+  /** Dopisuje fragment; komplet 16/16 odblokowuje broń legendy. Zwraca true, gdy fragment był nowy. */
+  private addLegendFragment(legendId: string, index: number): boolean {
+    const legend = legendaryDefinitions.get(legendId);
+    if (!legend) throw new Error(`Nieznana legenda: ${legendId}`);
+    const all = (this.current.legendFragments ??= {});
+    const owned = (all[legendId] ??= []);
+    if (owned.includes(index)) return false;
+    owned.push(index);
+    if (owned.length >= legend.fragments && legend.available) {
+      for (const id of [legend.unlock, ...legend.extraUnlocks])
+        if (!this.isUnlocked(id)) this.current.unlocks.push(id);
+      const skin = legend.extraUnlocks
+        .find((id) => id.startsWith('skin:'))
+        ?.slice('skin:'.length);
+      const weapon = legend.unlock.startsWith('weapon:')
+        ? legend.unlock.slice('weapon:'.length)
+        : null;
+      if (skin && weapon && !this.current.loadout.skins[weapon])
+        this.current.loadout.skins[weapon] = skin;
+      this.events?.emit('legend_completed', {
+        legendId,
+        unlock: legend.unlock,
+      });
+    }
+    return true;
+  }
+
+  /** Debug: dopisuje `count` brakujących fragmentów legendy (od najniższego indeksu). */
+  debugGiveLegendFragments(legendId: string, count: number): number {
+    const legend = legendaryDefinitions.get(legendId);
+    if (!legend) throw new Error(`Nieznana legenda: ${legendId}`);
+    let added = 0;
+    for (let index = 0; index < legend.fragments && added < count; index += 1)
+      if (this.addLegendFragment(legendId, index)) added += 1;
+    return added;
+  }
+
+  /** Debug: kasuje fragmenty, litość i odblokowania legend (broń znika też z ekwipunku). */
+  debugResetLegends(): void {
+    const s = this.current;
+    s.legendFragments = {};
+    s.legendPity = 0;
+    for (const legend of legendaryDefinitions.values()) {
+      const ids = new Set([legend.unlock, ...legend.extraUnlocks]);
+      s.unlocks = s.unlocks.filter((id) => !ids.has(id));
+      const weapon = legend.unlock.startsWith('weapon:')
+        ? legend.unlock.slice('weapon:'.length)
+        : null;
+      if (weapon) {
+        const kept = s.loadout.weapons.filter((id) => id !== weapon);
+        if (kept.length > 0) s.loadout.weapons = kept;
+        delete s.loadout.skins[weapon];
+      }
+    }
+  }
+
+  /** Debug: losuje nowy wybór nagrody (zastępuje czekający) z bieżącego stanu meta. */
+  debugRollRewardChoice(force = false): PendingRewardChoice {
+    this.debugRewardRolls += 1;
+    const s = this.current;
+    const runId = `debug-reward:${s.stats.runs}:${this.debugRewardRolls}`;
+    const level = this.rules.threat[s.threat.selected];
+    const cards = rollRunRewardCards(
+      {
+        unlocks: s.unlocks,
+        outcome: 'victory',
+        rewardMult: level?.rewardMult ?? 1,
+        legend: {
+          fragments: s.legendFragments ?? {},
+          pity: s.legendPity ?? 0,
+          force,
+        },
+      },
+      new Rng(runId),
+      runRewardsConfig,
+    );
+    s.pendingRewardChoice = { runId, cards };
+    return structuredClone(s.pendingRewardChoice);
+  }
+
   private removeUnlockedModulesFromOffers(): void {
     this.current.pendingExtractions = this.current.pendingExtractions.filter(
       (offer) => {
@@ -442,6 +591,13 @@ export class MetaManager {
     return {
       id: 'custom',
       name: CUSTOM_LOADOUT_NAME,
+      ...(this.isUnlocked('drone:base')
+        ? {
+            drone: {
+              ...(this.current.drone ?? { core: droneBase.defaultCore }),
+            },
+          }
+        : {}),
       blade,
       startHeld: 'blade',
       weapons: [...weapons],
@@ -560,6 +716,23 @@ export class MetaManager {
     );
     if (achievements.length > 0)
       record.achievements = achievements.map((unlock) => unlock.id);
+    // Misje fabularne nie dają wyboru; nieodebrany wybór z poprzedniego runu czeka pierwszy.
+    if (!summary.missionId && !s.pendingRewardChoice) {
+      const cards = rollRunRewardCards(
+        {
+          unlocks: s.unlocks,
+          outcome: summary.outcome,
+          rewardMult: entry.rewardMult,
+          legend: {
+            fragments: s.legendFragments ?? {},
+            pity: s.legendPity ?? 0,
+          },
+        },
+        new Rng(summary.seed).fork(`rewardCards:${runId}`),
+        runRewardsConfig,
+      );
+      if (cards.length > 0) s.pendingRewardChoice = { runId, cards };
+    }
     const levelAfter = this.level;
     this.events?.emit('meta_rewards', {
       runId,
@@ -729,9 +902,44 @@ export class MetaManager {
     });
   }
 
+  equipDroneModule(id: string): void {
+    const module = droneModules.get(id);
+    if (
+      !module ||
+      !this.isUnlocked('drone:base') ||
+      !this.isUnlocked(`droneModule:${id}`)
+    )
+      throw new Error(copy.purchase);
+    const selection: DroneSelection = {
+      ...(this.current.drone ?? { core: droneBase.defaultCore }),
+    };
+    if (module.slot === 'core') {
+      selection.core = roleSchema.parse(id);
+      if (
+        selection.weapon &&
+        droneModules.get(selection.weapon)?.role !== selection.core
+      )
+        delete selection.weapon;
+    } else {
+      if (module.role && module.role !== selection.core)
+        throw new Error(copy.purchase);
+      selection[module.slot] = id;
+    }
+    this.current.drone = selection;
+  }
+
   buyUnlock(id: string): void {
+    if (id.startsWith('droneModule:') && !this.isUnlocked('drone:base'))
+      throw new Error(copy.purchase);
     const def = this.rules.unlocks.get(id);
-    if (!def) throw new Error(format(copy.unknownUnlock, { id }));
+    if (
+      !def &&
+      id.startsWith('weapon:') &&
+      weaponDefinitions.get(id.slice('weapon:'.length))?.source === 'drop'
+    )
+      throw new Error(copy.dropOnly);
+    if (!def || !isAvailableUnlock(id))
+      throw new Error(format(copy.unknownUnlock, { id }));
     if (this.isUnlocked(id)) throw new Error(copy.unlocked);
     if (
       def.requiresAchievement &&
@@ -754,6 +962,11 @@ export class MetaManager {
     this.current.cores -= cores;
     this.current.unlocks.push(id);
     if (id.startsWith('module:')) this.removeUnlockedModulesFromOffers();
+    if (id === 'drone:base') {
+      this.current.drone = { core: droneBase.defaultCore };
+      const starter = `droneModule:${droneBase.defaultCore}`;
+      if (!this.isUnlocked(starter)) this.current.unlocks.push(starter);
+    }
     this.events?.emit('unlock_purchased', { id });
     this.grantFlag(ACHIEVEMENT_IDS.firstPurchase);
   }
@@ -820,9 +1033,12 @@ export class MetaManager {
   }
 
   setLoadout(choice: LoadoutChoiceInput): void {
-    if (!this.isUnlocked(`blade:${choice.blade}`))
+    if (
+      !isAvailableBlade(choice.blade) ||
+      !this.isUnlocked(`blade:${choice.blade}`)
+    )
       throw new Error(format(copy.lockedBlade, { id: choice.blade }));
-    this.checkList(choice.weapons, 'weapon', copy.weapon, 2);
+    this.checkList(choice.weapons, 'weapon', copy.weapon, 3);
     const weaponIssue = weaponLoadoutIssue(
       choice.weapons,
       weaponCategoryOf,
@@ -857,9 +1073,10 @@ export class MetaManager {
       }
       modules[weaponId] = ids;
     }
-    const cores = coreSlotsSchema.parse(
-      choice.cores ?? this.current.loadout.cores,
-    );
+    const { cores } = repairBladeLoadout({
+      blade: choice.blade,
+      cores: coreSlotsSchema.parse(choice.cores ?? this.current.loadout.cores),
+    });
     for (const id of Object.values(cores))
       if (id && !this.isUnlocked(`core:${id}`))
         throw new Error(format(copy.lockedCore, { id }));
@@ -1023,6 +1240,16 @@ export class MetaManager {
       if (item.achievement && this.achievementRules.has(item.achievement))
         this.debugGrantAchievement(item.achievement);
     for (const id of this.rules.unlocks.keys())
+      if (isAvailableUnlock(id) && !this.isUnlocked(id))
+        this.current.unlocks.push(id);
+    // Bronie z dropu i dodatki bez ceny są poza `unlocks.json`; „wszystko” obejmuje i je.
+    const unpriced = [
+      ...[...weaponDefinitions.values()]
+        .filter((weapon) => weapon.source === 'drop')
+        .map((weapon) => `weapon:${weapon.id}`),
+      ...[...moduleDefinitions.keys()].map((id) => `module:${id}`),
+    ];
+    for (const id of unpriced)
       if (!this.isUnlocked(id)) this.current.unlocks.push(id);
     this.removeUnlockedModulesFromOffers();
   }

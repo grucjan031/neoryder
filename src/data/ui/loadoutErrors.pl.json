@@ -1,5 +1,7 @@
 {
   "unavailableModule": "Ten moduł nie jest dostępny do wydobycia.",
+  "dropOnly": "Ta broń wypada tylko z nagrody po runie.",
+  "unknownRewardCard": "Nieznana karta nagrody.",
   "ally": "Sojusznik jest niedostępny.",
   "unlocked": "Już odblokowane.",
   "data": "Za mało Danych.",
@@ -34,6 +36,7 @@
     "tooMany": "Bronie palne mają dwa sloty: główny (2) i podręczny (3).",
     "duplicate": "Ta sama broń nie może zająć dwóch slotów.",
     "twoSidearms": "Slot podręczny (3) mieści jedną broń podręczną.",
-    "twoPrimaries": "Druga broń główna w slocie 3 wymaga talentu Podwójny arsenał."
+    "twoPrimaries": "Druga broń główna w slocie 3 wymaga talentu Podwójny arsenał.",
+    "twoGadgets": "Slot gadżetu (4) mieści jeden gadżet."
   }
 }

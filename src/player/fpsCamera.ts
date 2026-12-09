@@ -19,6 +19,53 @@ export function shakeAmplitude(trauma: number, shakeMax: number): number {
   return t * t * Math.max(0, shakeMax);
 }
 
+/** Pola broni wpływające na widok w celowaniu (ADS). */
+export interface AdsViewSource {
+  aimMagnification?: number;
+  aimFovScale?: number;
+  aimSensitivityScale?: number;
+}
+
+/**
+ * Ułamek bazowego FOV w pełnym ADS. Z `aimMagnification` realne powiększenie:
+ * FOV = 2·atan(tan(fovBazowy/2) / powiększenie); inaczej `aimFovScale` albo wartość domyślna.
+ */
+export function adsFovScale(
+  source: AdsViewSource,
+  baseFovDeg: number,
+  defaultScale: number,
+): number {
+  const magnification = source.aimMagnification;
+  if (magnification === undefined || !(magnification >= 1))
+    return source.aimFovScale ?? defaultScale;
+  const base = baseFovDeg * DEG;
+  return (2 * Math.atan(Math.tan(base / 2) / magnification)) / base;
+}
+
+/** Realne powiększenie w ADS (×): z `aimMagnification`, z `aimFovScale` (stosunek tangensów) albo 1×. */
+export function adsMagnification(
+  source: AdsViewSource,
+  baseFovDeg: number,
+): number {
+  if (source.aimMagnification !== undefined) return source.aimMagnification;
+  if (source.aimFovScale === undefined) return 1;
+  const half = (baseFovDeg * DEG) / 2;
+  return Math.tan(half) / Math.tan(half * source.aimFovScale);
+}
+
+/** Czułość myszy w ADS: własna broni albo 1 / powiększenie^wykładnik; brak = bez zmiany. */
+export function adsSensitivityScale(
+  source: AdsViewSource,
+  exponent: number,
+): number | undefined {
+  if (source.aimSensitivityScale !== undefined)
+    return source.aimSensitivityScale;
+  const magnification = source.aimMagnification;
+  return magnification !== undefined && magnification > 1
+    ? magnification ** -exponent
+    : undefined;
+}
+
 /** Gładki pseudo-szum w [-1, 1] (suma sinusów o niewspółmiernych częstotliwościach). */
 function smoothNoise(t: number, seed: number): number {
   return (

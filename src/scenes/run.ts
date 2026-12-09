@@ -673,6 +673,7 @@ export class RunScene implements Scene {
       this.ctx.commands,
       this.meta,
       this.getMetaStore(),
+      { onRewardChoice: () => this.refresh() },
     );
   }
 
@@ -765,6 +766,7 @@ export class RunScene implements Scene {
         rewardError: this.rewardError,
         rewardPending: this.settling,
         rewardAlreadySaved: this.rewardAlreadySaved,
+        rewardChoice: this.pendingRewardChoiceView(),
         extractionAvailable:
           this.manager.screen === 'summary' &&
           !!this.metaResult &&
@@ -903,6 +905,7 @@ export class RunScene implements Scene {
         menu: () => {
           this.leave(() => this.navigate('/'));
         },
+        claimRewardCard: (runId, cardId) => this.claimRewardCard(runId, cardId),
         ...(this.rewardError === 'save' && !this.settling
           ? { retrySave: () => this.settle() }
           : {}),
@@ -911,6 +914,35 @@ export class RunScene implements Scene {
           : {}),
       },
     );
+  }
+
+  /** Wybór nagrody tego runu, dopiero po potwierdzonym zapisie meta (nie dla wyzwania dnia). */
+  private pendingRewardChoiceView() {
+    if (
+      this.challengeDay ||
+      this.manager.screen !== 'summary' ||
+      !this.metaResult ||
+      this.rewardError ||
+      this.settling
+    )
+      return undefined;
+    const pending = this.meta.pendingRewardChoice;
+    return pending && pending.runId === runIdOf(this.manager.state)
+      ? pending
+      : undefined;
+  }
+
+  /**
+   * Odbiór karty na kopii meta: stan sceny zmienia się dopiero po zapisie (błąd zapisu zostawia
+   * nakładkę i pozwala wybrać ponownie). Odrzucenie przekazuje błąd do nakładki.
+   */
+  private async claimRewardCard(runId: string, cardId: string): Promise<void> {
+    const store = this.getMetaStore();
+    const draft = MetaManager.restore(this.meta.serialize(), this.ctx.bus);
+    draft.claimRunRewardCard(runId, cardId);
+    await saveMetaManager(store, draft);
+    this.adoptMeta(draft);
+    this.refresh();
   }
 
   private showMap(): void {
@@ -1401,6 +1433,7 @@ export class RunScene implements Scene {
         this.ctx.commands,
         this.meta,
         this.getMetaStore(),
+        { onRewardChoice: () => this.refresh() },
       );
       this.off.push(() => this.metaCommands?.dispose());
     }

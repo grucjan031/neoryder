@@ -1,3 +1,4 @@
+import { addBulletBlockers } from '../world/bulletBlockers';
 import {
   CylinderGeometry,
   Group,
@@ -73,6 +74,10 @@ import { createMissionsPanel } from '../ui/hub/missionsPanel';
 import { freeplayUnlocked } from '../core/endlessSave';
 import { missionDefinitions } from '../world/missions';
 import { showDebrief } from '../ui/missionUi';
+import { showRunRewardChoice } from '../ui/runRewardChoice';
+import { openKlaser } from '../ui/klaser/klaser';
+import type { KlaserHandle } from '../ui/klaser/klaser';
+import type { RewardChoiceHandle } from '../ui/runRewardChoice';
 import { createTalentsPanel } from '../ui/hub/talentsPanel';
 import { createWorkshopPanel } from '../ui/hub/workshopPanel';
 import { createTrophiesPanel } from '../ui/hub/trophiesPanel';
@@ -201,6 +206,7 @@ export class HubScene implements Scene {
   private metaStore: SaveStore | null = null;
   private meta!: MetaManager;
   private metaBar: MetaBar | null = null;
+  private rewardChoice: RewardChoiceHandle | null = null;
   private guide: HubGuide | null = null;
   private guideTarget: HubGuideTarget | null | undefined;
   private guideBusy = false;
@@ -272,6 +278,8 @@ export class HubScene implements Scene {
   private lookScale = 1;
   /** Siedzisko, na którym gracz siedzi; `seatPose` zostaje do końca powrotu kamery. */
   private seat: HubPropDef | null = null;
+  /** Księga Klasera otwarta ze stołu w kryjówce (ten sam dialog co zakładka w warsztacie). */
+  private klaser: KlaserHandle | null = null;
   private seatPose: HubPropDef | null = null;
   private seatBlend = 0;
   private previousSeatBlend = 0;
@@ -418,6 +426,14 @@ export class HubScene implements Scene {
     const staticDecor = new Group();
     staticDecor.name = 'static-decor';
     staticWorld.add(staticDecor);
+    addBulletBlockers(
+      this.world,
+      this.layout.decor,
+      ctx.tuning.physics.bulletBlockerMinThicknessM,
+      this.layout.setPieces,
+      this.layout.blocks,
+      this.layout.signs,
+    );
     await loadDecor(staticDecor, this.layout.decor, this.loadModels);
     if (this.disposed) return;
     batchStaticGeometry(staticWorld, this.geometries, {
@@ -553,20 +569,52 @@ export class HubScene implements Scene {
     if (this.disposed) return;
     this.world.step();
     this.render(1);
-    const debriefId = this.meta.state.campaign.pendingDebrief;
-    const mission = debriefId ? missionDefinitions.get(debriefId) : undefined;
+    const openDebrief = (): void => {
+      const debriefId = this.meta.state.campaign.pendingDebrief;
+      const mission = debriefId ? missionDefinitions.get(debriefId) : undefined;
+      if (
+        mission &&
+        !this.disposed &&
+        typeof document !== 'undefined' &&
+        this.screensOption === undefined
+      ) {
+        this.off.push(
+          showDebrief(mission, async () => {
+            this.meta.clearDebrief();
+            await saveMetaManager(store, this.meta);
+          }),
+        );
+      }
+    };
+    // Nieodebrana nagroda po runie czeka przed wszystkim innym (odprawa po niej).
+    if (this.openRewardChoice(openDebrief)) return;
+    openDebrief();
+  }
+
+  /** Nakładka wyboru nagrody po runie, gdy w meta czeka niewybrany wybór. */
+  private openRewardChoice(after?: () => void): boolean {
+    this.rewardChoice?.dispose();
+    this.rewardChoice = null;
+    const pending = this.meta.pendingRewardChoice;
     if (
-      mission &&
-      typeof document !== 'undefined' &&
-      this.screensOption === undefined
-    ) {
-      this.off.push(
-        showDebrief(mission, async () => {
-          this.meta.clearDebrief();
-          await saveMetaManager(store, this.meta);
-        }),
-      );
-    }
+      !pending ||
+      this.disposed ||
+      typeof document === 'undefined' ||
+      this.screensOption !== undefined
+    )
+      return false;
+    this.rewardChoice = showRunRewardChoice({
+      cards: pending.cards,
+      claim: async (card) => {
+        this.meta.claimRunRewardCard(pending.runId, card.id);
+        await saveMetaManager(this.metaStore!, this.meta);
+        this.metaBar?.refresh();
+        this.screens.refresh?.();
+        this.rewardChoice = null;
+        after?.();
+      },
+    });
+    return true;
   }
 
   // ----------------------------------------------------------------- budowa
@@ -920,11 +968,35 @@ export class HubScene implements Scene {
     if (this.stations.opened || this.cutaway.active) return false;
     const def = this.layout.props?.find((p) => p.id === id);
     if (def?.kind === 'seat') return this.toggleSeat(id);
+    if (def?.kind === 'klaser') return this.openKlaserBook();
     return this.props.use(
       id,
       this.player.getState().yaw,
       this.chatter.activeId === 'lena_radio_broadcast',
     );
+  }
+
+  private openKlaserBook(): boolean {
+    if (
+      this.klaser ||
+      this.seat ||
+      this.talk !== null ||
+      this.hubMap?.isOpen === true ||
+      typeof document === 'undefined'
+    )
+      return false;
+    this.endTalk();
+    this.chatter.interrupt();
+    const handle = openKlaser({
+      state: () => ({ fragments: this.meta.state.legendFragments ?? {} }),
+      onClose: () => {
+        if (this.klaser === handle) this.klaser = null;
+        // Zamknięcie Esc nie może od razu wywołać kolejnego E z tej samej klatki.
+        this.discardInteractAfterClose = true;
+      },
+    });
+    this.klaser = handle;
+    return true;
   }
 
   private toggleSeat(id: string): boolean {
@@ -1096,7 +1168,9 @@ export class HubScene implements Scene {
     this.arrivalPending = context !== null;
   }
 
+  /** Odprawa misji albo nakładka wyboru nagrody: ruch, powitanie i ujęcia czekają jak przy stacji. */
   private isDebriefOpen(): boolean {
+    if (this.rewardChoice !== null || this.klaser !== null) return true;
     if (this.options.debriefOpen) return this.options.debriefOpen();
     return (
       typeof document !== 'undefined' &&
@@ -1370,7 +1444,7 @@ export class HubScene implements Scene {
     if (this.seat) {
       this.prompt?.update(
         this.props.texts.labels.stand,
-        this.stations.opened !== null || mapOpen,
+        this.stations.opened !== null || mapOpen || this.klaser !== null,
       );
     } else if (target?.kind === 'npc') {
       const name =
@@ -1379,7 +1453,10 @@ export class HubScene implements Scene {
       // Podczas rozmowy dymek zajmuje miejsce podpowiedzi (E dalej daje następną kwestię).
       this.prompt?.update(
         this.npcTexts.talkPrompt,
-        this.stations.opened !== null || this.talk !== null || mapOpen,
+        this.stations.opened !== null ||
+          this.talk !== null ||
+          mapOpen ||
+          this.klaser !== null,
         name,
       );
     } else if (target?.kind === 'prop' || target?.kind === 'cat') {
@@ -1387,14 +1464,14 @@ export class HubScene implements Scene {
         target.kind === 'cat'
           ? this.props.texts.labels.petCat
           : (this.layout.props?.find((p) => p.id === target.id)?.label ?? null),
-        this.stations.opened !== null || mapOpen,
+        this.stations.opened !== null || mapOpen || this.klaser !== null,
       );
     } else
       this.prompt?.update(
         this.layout.stations.find(
           ({ id }) => target?.kind === 'station' && id === target.id,
         )?.label ?? null,
-        this.stations.opened !== null || mapOpen,
+        this.stations.opened !== null || mapOpen || this.klaser !== null,
       );
     this.warmth?.update(
       this.props.warmthLeft,
@@ -1404,6 +1481,7 @@ export class HubScene implements Scene {
     setPowerLevel(power);
     this.ctx.audio?.setPowerLevel(power);
     this.decor?.update(frameDt);
+    this.propView?.update(frameDt);
     this.chatterUi?.update(this.chatter.line);
     this.npcs?.render(
       alpha,
@@ -1683,7 +1761,13 @@ export class HubScene implements Scene {
       host,
       this.meta,
       this.metaStore!,
-      { allies: true },
+      {
+        allies: true,
+        onRewardChoice: () => {
+          this.openRewardChoice();
+          this.metaBar?.refresh();
+        },
+      },
     );
     this.off.push(() => metaCommands.dispose());
     register('cutaway', 'cutaway noodles|cat|skip', ([kind]) => {
@@ -1938,6 +2022,10 @@ export class HubScene implements Scene {
     trophyDebug.unlockAll = false;
     if (this.disposed) return;
     this.disposed = true;
+    this.rewardChoice?.dispose();
+    this.rewardChoice = null;
+    this.klaser?.close();
+    this.klaser = null;
     try {
       for (const off of this.off.splice(0)) off();
       this.stations?.dispose();

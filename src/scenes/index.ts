@@ -30,6 +30,8 @@ export const scenes: Record<string, SceneLoader> = {
     import('./mapAuditScene').then((m) => () => new m.MapAuditScene()),
   'map-walk': () => import('./mapWalk').then((m) => () => new m.MapWalkScene()),
   tutorial: () => import('./tutorial').then((m) => () => new m.Tutorial()),
+  'hitbox-test': () =>
+    import('./hitboxTest').then((m) => () => new m.HitboxTest()),
   'pad-test': () => import('./padTest').then((m) => () => new m.PadTest()),
   'city-fx-test': () =>
     import('./cityFxTest').then((m) => () => new m.CityFxTest()),
@@ -105,4 +107,8 @@ export const scenes: Record<string, SceneLoader> = {
   'payload-test': () =>
     import('./payloadTest').then((m) => () => m.createPayloadTest()),
   'ally-test': () => import('./allyTest').then((m) => () => m.createAllyTest()),
+  'drone-test': async () => {
+    const scene = await (await import('./droneTest')).createDroneTest();
+    return () => scene;
+  },
 };

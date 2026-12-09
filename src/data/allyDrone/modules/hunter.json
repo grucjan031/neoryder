@@ -1,0 +1,14 @@
+{
+  "id": "hunter",
+  "name": "Łowca dronów",
+  "description": "Pierwszeństwo mają drony i hakerzy. Impulsy zadają im potrójne obrażenia.",
+  "slot": "core",
+  "role": "hunter",
+  "stats": {
+    "damage": 4,
+    "intervalS": 0.3,
+    "tagMultipliers": {
+      "#drone": 3
+    }
+  }
+}

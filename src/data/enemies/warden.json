@@ -1,0 +1,69 @@
+{
+  "id": "warden",
+  "threatCost": 2,
+  "kind": "support",
+  "model": "enemy_warden",
+  "grabbable": false,
+  "maxHealth": 45,
+  "moveSpeed": 3.2,
+  "turnRateDegS": 360,
+  "attackRange": 16,
+  "telegraphS": 0.8,
+  "swingActiveS": 0.3,
+  "recoveryS": 0.5,
+  "cooldownS": 1.6,
+  "damage": 0,
+  "knockbackResist": 0,
+  "stunOnHeavyS": 0.6,
+  "repathJitter": 0.15,
+  "body": {
+    "locomotionScale": 1,
+    "height": 1.8,
+    "halfHeight": 0.35,
+    "radius": 0.3,
+    "centerY": 1.05,
+    "headY": 1.65,
+    "headRadius": 0.22,
+    "headMultiplier": 1.5,
+    "controllerOffset": 0.02,
+    "knockbackDamping": 8,
+    "attackHalfWidth": 0.55,
+    "attackHalfHeight": 0.65
+  },
+  "animation": {
+    "strideM": 1.8,
+    "clipStrideM": {
+      "Walk_Loop": 1.41,
+      "Jog_Fwd_Loop": 4.61
+    },
+    "walkAngle": 0.5,
+    "telegraphAngle": -2.4,
+    "swingAngle": 1.2,
+    "elbowAngle": -1,
+    "stunAngle": 0.3,
+    "pulseHz": 6,
+    "pulseScale": 0.4,
+    "aimAngle": -1.5707963267948966,
+    "recoilM": 0.08,
+    "recoilS": 0.1
+  },
+  "preferredRange": 14,
+  "rangeTolerance": 3,
+  "muzzle": {
+    "x": -0.22,
+    "y": 1.55,
+    "z": 0.32
+  },
+  "requiresCompany": true,
+  "support": {
+    "panicRangeM": 8,
+    "followM": 3.5
+  },
+  "shieldAlly": {
+    "variant": "bubble",
+    "rangeM": 10,
+    "shieldHp": 60,
+    "cooldownS": 6,
+    "target": "nearest"
+  }
+}
