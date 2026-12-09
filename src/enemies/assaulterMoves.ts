@@ -5,12 +5,33 @@ import type { Vec3 } from '../core/math';
  * do rysowania zapowiedzi (krąg, linia, diody), symulacja do prowadzenia ruchu.
  */
 export interface EnemyMoveState {
-  kind: 'fuse' | 'leap' | 'charge' | 'blink' | 'hop';
+  kind:
+    | 'fuse'
+    | 'leap'
+    | 'charge'
+    | 'blink'
+    | 'hop'
+    | 'pull'
+    | 'dodge'
+    | 'burrow'
+    | 'shockwave';
   /**
    * `windup`: zapowiedź; `air`: lot doskoku; `run`: bieg szarży; `recover`: bezbronność po lądowaniu;
    * `gone`: Mignięcie po teleporcie, jeszcze niewidoczne. Pająk (`hop`): `windup`, `air`, `recover`.
+   * B-Z19: Łańcuchowiec `windup` → `hook` (hak w locie) → `pull` (przyciąganie); Mnich `run` (zryw);
+   * Szczur `dive` → `gone` (pod ziemią, znacznik włazu) → `emerge`; Miażdżyciel `windup` → `wave`.
    */
-  phase: 'windup' | 'air' | 'run' | 'recover' | 'gone';
+  phase:
+    | 'windup'
+    | 'air'
+    | 'run'
+    | 'recover'
+    | 'gone'
+    | 'hook'
+    | 'pull'
+    | 'dive'
+    | 'emerge'
+    | 'wave';
   /** Czas w bieżącej fazie, s. */
   t: number;
   durationS: number;
@@ -24,6 +45,10 @@ export interface EnemyMoveState {
   radiusM?: number;
   /** Szarża: długość linii zapowiedzi. */
   lengthM?: number;
+  /** Łańcuchowiec: bieżące położenie haka (koniec łańcucha) w świecie. */
+  hook?: Vec3;
+  /** Miażdżyciel: promień czoła fali w bieżącej chwili; `radiusM` to promień końcowy (zapowiedź). */
+  waveM?: number;
 }
 
 export function cloneMove(
@@ -35,6 +60,7 @@ export function cloneMove(
     ...(move.from ? { from: { ...move.from } } : {}),
     ...(move.to ? { to: { ...move.to } } : {}),
     ...(move.dir ? { dir: { ...move.dir } } : {}),
+    ...(move.hook ? { hook: { ...move.hook } } : {}),
   };
 }
 

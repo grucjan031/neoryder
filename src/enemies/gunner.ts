@@ -1,7 +1,9 @@
 import { deathDirection, deathDuration } from './enemyDeath';
 import { arrivalSpeed, turnToward, updateBodyPose } from './locomotion';
 import { cloneMove, leapPosition } from './assaulterMoves';
+import { Flight } from './flight';
 import { pickHopPoint } from './hop';
+import { inCone } from './reachMoves';
 import { RadiatorSet } from './radiators';
 import type { GrabTarget } from '../combat/powers/grabTypes';
 import { Health, PIERCE_BLOCK_TAG } from '../combat/damage';
@@ -89,6 +91,8 @@ export class Gunner implements Enemy {
   private salvoActive = false;
   /** B-Z18: Pająk — odliczanie do następnego skoku między osłonami. */
   private hopTimerS = 0;
+  /** B-Z19: sieć Łapacza w locie. */
+  private net: Flight | null = null;
 
   constructor(
     private readonly ctx: Pick<GameContext, 'bus' | 'rng' | 'tuning'>,
@@ -305,6 +309,7 @@ export class Gunner implements Enemy {
   }
 
   private die(dir: Vec3 | null | undefined, tags: readonly string[]): void {
+    this.net = null;
     this.body.disableCollision();
     delete this.current.move;
     if (this.definition.kind !== 'turret')
@@ -698,7 +703,112 @@ export class Gunner implements Enemy {
     else this.current.shotTimeS = 0;
   }
 
+  /** B-Z19: snapshot dla widoku — stożek ognia Miotacza i sieć Łapacza (zapowiedź, lot). */
+  private publishReach(): void {
+    const d = this.definition;
+    const s = this.current;
+    if (d.cone)
+      s.reach = {
+        flame: {
+          on: s.state === 'burst',
+          origin: this.muzzle(),
+          yaw: s.yaw,
+          rangeM: d.cone.rangeM,
+          halfAngleDeg: d.cone.angleDeg / 2,
+        },
+      };
+    else if (d.net)
+      s.reach = {
+        net: {
+          windup: s.state === 'aim',
+          ...(this.net ? { flight: { ...this.net.position } } : {}),
+        },
+      };
+  }
+
+  /** Tik stożka ognia: obrażenia i podpalenie, gdy gracz jest w kącie, zasięgu i linii ognia. */
+  private fireCone(): void {
+    const c = this.definition.cone!;
+    const target = this.deps.getTarget();
+    this.current.shotTimeS = 0;
+    if (!target) return;
+    const origin = this.muzzle();
+    const point = { ...target.position };
+    if (
+      !inCone(origin, this.current.yaw, point, c.rangeM, c.angleDeg) ||
+      !clearWorld(this.deps, origin, point)
+    )
+      return;
+    const dx = point.x - origin.x;
+    const dz = point.z - origin.z;
+    const length = Math.hypot(dx, dz) || 1;
+    this.deps.damage.deal(target.id, {
+      source: this.id,
+      amount: this.scaledBlast(c.damagePerTick),
+      tags: ['#fire'],
+      point,
+      dir: { x: dx / length, y: 0, z: dz / length },
+      statuses: [{ id: 'burning', durationS: c.burnS }],
+    });
+  }
+
+  /** Rzut sieci: pocisk po łuku w zamrożony punkt celowania; poza zasięgiem rzut przepada. */
+  private throwNet(aim: Vec3): void {
+    const n = this.definition.net!;
+    const p = this.current.position;
+    const distance = Math.hypot(aim.x - p.x, aim.z - p.z);
+    this.cooldownMul = 1;
+    if (distance < n.minRangeM || distance > n.maxRangeM) {
+      this.cooldownMul = 0.35;
+      return;
+    }
+    this.current.shotTimeS = 0;
+    this.net = new Flight({
+      from: this.muzzle(),
+      to: { ...aim },
+      speedMS: n.speedMS,
+      apexM: n.apexM,
+      overshootM: n.overshootM,
+      hitRadiusM: n.hitRadiusM,
+    });
+  }
+
+  private stepNet(dt: number): void {
+    const net = this.net;
+    if (!net) return;
+    const n = this.definition.net!;
+    const target = this.deps.getTarget();
+    const result = net.step(
+      dt,
+      target
+        ? {
+            center: target.position,
+            radiusM: 0.35,
+            halfHeightM: (target.height ?? 1.8) / 2,
+          }
+        : null,
+      (a, b) => !clearWorld(this.deps, a, b),
+    );
+    if (result === 'flying') return;
+    this.net = null;
+    if (result !== 'hit' || !target) return;
+    this.deps.control?.apply(target.id, 'net', 0, n.rootS, this.id);
+    this.ctx.bus.emit('camera_shake', {
+      intensity: 0.2,
+      durationS: 0.2,
+      dir: { x: 0, y: 0, z: 1 },
+    });
+  }
+
   private fire(target: Vec3): void {
+    if (this.definition.cone) {
+      this.fireCone();
+      return;
+    }
+    if (this.definition.net) {
+      this.throwNet(target);
+      return;
+    }
     if (this.salvoActive) {
       this.fireSalvoRocket(target);
       return;
@@ -976,6 +1086,7 @@ export class Gunner implements Enemy {
     s.speed = 0;
     this.salvoTimerS = Math.max(0, this.salvoTimerS - dt);
     this.radiators?.tick(dt);
+    this.stepNet(dt);
     if (s.state === 'dead') {
       // Kopia rozpada się w szum: model gaśnie i migocze do końca animacji śmierci.
       if (this.isDecoy && s.death)
@@ -1014,6 +1125,7 @@ export class Gunner implements Enemy {
         distance,
       );
     this.publishMachine();
+    this.publishReach();
     if (d.hop && this.stepHop(dt, target)) return;
     // Zagłuszony (EMP, haker) nie celuje ani nie strzela, dopóki trwa status.
     const jammed = this.deps.statuses?.has(this.id, 'jammed') ?? false;

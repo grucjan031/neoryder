@@ -184,5 +184,11 @@
     "priority": 5,
     "durationMs": 2400,
     "direction": true
+  },
+  "telegraphHatch": {
+    "text": "Szczur tunelowy wychodzi z włazu",
+    "priority": 3,
+    "durationMs": 1800,
+    "direction": true
   }
 }

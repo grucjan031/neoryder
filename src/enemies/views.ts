@@ -22,6 +22,7 @@ import type { OverheadBarOptions } from './overheadBar';
 import { HealBeamView } from './healBeamView';
 import { SupportView } from './supportView';
 import { CloakView } from './cloakView';
+import { ReachView } from './reachView';
 import {
   LaserTurretView,
   NullView,
@@ -131,7 +132,7 @@ export function createEnemyView(
       : undefined;
   // B-Z17: ukrycie (przezroczystość, zakłócenie) i plama cienia prawdziwego Iluzjonisty.
   const cloak =
-    d.cloak || d.blink || d.decoys || d.decoy
+    d.cloak || d.blink || d.burrow || d.decoys || d.decoy
       ? new CloakView(enemy, view.root, d.decoys !== undefined)
       : undefined;
   const geometry = new RingGeometry(0.16, 0.21, 4);
@@ -177,10 +178,15 @@ export function createEnemyView(
     enemy.definition.explode || enemy.definition.leap || enemy.definition.charge
       ? new MoveTelegraphView(enemy, view.root)
       : undefined;
+  // B-Z19: hak, fala, właz, stożek ognia i sieć.
+  const reach =
+    d.pull || d.shockwave || d.burrow || d.cone || d.net
+      ? new ReachView(enemy, view.root)
+      : undefined;
   const render = view.render.bind(view);
   // Znacznik dopinamy do tej samej instancji: wywołujący (i testy) widzą DroneView/EnemyView.
   return Object.assign(view, {
-    ...(perception || bar || moves || heal || support || cloak
+    ...(perception || bar || moves || heal || support || cloak || reach
       ? {
           render(alpha: number, frameDt?: number) {
             render(alpha, frameDt);
@@ -188,6 +194,7 @@ export function createEnemyView(
             heal?.render(alpha, frameDt ?? 0);
             support?.render(alpha, frameDt ?? 0);
             cloak?.render(alpha, frameDt ?? 0);
+            reach?.render(alpha, frameDt ?? 0);
             perception?.render();
             bar?.render(frameDt ?? 0);
           },
@@ -212,6 +219,7 @@ export function createEnemyView(
       heal?.dispose();
       support?.dispose();
       cloak?.dispose();
+      reach?.dispose();
       marker.removeFromParent();
       geometry.dispose();
       material.dispose();

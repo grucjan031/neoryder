@@ -67,6 +67,23 @@ export interface EnemySnapshot {
   cloak?: CloakSnapshot;
   /** B-Z18: stan maszyn (wiązka wieżyczki laserowej, chłodnice Mecha, kule roju); brak u pozostałych. */
   machine?: MachineSnapshot;
+  /** B-Z19: stożek ognia Miotacza i sieć Łapacza (zapowiedź, lot); brak u pozostałych. */
+  reach?: ReachSnapshot;
+}
+/**
+ * B-Z19: dane dla widoków strzelców zasięgowych. `flame`: stożek ognia aktywny (`on`), z wylotem
+ * `origin`, kierunkiem `yaw`, zasięgiem i połową kąta. `net`: zapowiedź rzutu (`windup`) albo sieć w locie
+ * (`flight` = położenie).
+ */
+export interface ReachSnapshot {
+  flame?: {
+    on: boolean;
+    origin: Vec3;
+    yaw: number;
+    rangeM: number;
+    halfAngleDeg: number;
+  };
+  net?: { windup: boolean; flight?: Vec3 };
 }
 /**
  * B-Z18: dane dla widoków maszyn, liczone w symulacji. `beam`: kierunek `yaw`, długość do przeszkody i
@@ -204,6 +221,8 @@ export interface EnemyDependencies {
   medicFog?: import('./medic').MedicFog;
   /** B-Z15: tarcze, aury i przypisania dronów-tarcz; dostarcza EnemyManager. */
   support?: import('./supportHub').SupportHub;
+  /** B-Z19: spowolnienie i unieruchomienie gracza (sieć, fala); dostarcza EnemyManager. */
+  control?: import('./playerControl').PlayerControl;
   /** B-Z18: limit jednoczesnych atakujących w grupie roju; dostarcza EnemyManager. */
   swarm?: import('./swarm').SwarmCoordinator;
   /** B-Z14: ładunki strzelców (granat, moździerz, rakieta, mina); dostarcza EnemyManager. */

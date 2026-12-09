@@ -1673,6 +1673,22 @@ export const tuning = {
       blobOpacity: 0.75,
     },
     /**
+     * Mechaniki partii 6 (B-Z19). `hatchSamples` kierunków i `hatchRings` pierścieni do wyboru włazu Szczura;
+     * `hookOriginM` wysokość wylotu haka nad stopami; `dodgeProbeM` zapas przed ścianą przy uniku Mnicha;
+     * `pullArriveM` tolerancja końca przyciągania; `sparkCount` i `sparkRiseM` iskry nad włazem;
+     * `flameParticles` pula cząstek stożka ognia;
+     */
+    reach: {
+      hatchSamples: 16,
+      hatchRings: 3,
+      hookOriginM: 1.35,
+      dodgeProbeM: 0.6,
+      pullArriveM: 0.05,
+      sparkCount: 8,
+      sparkRiseM: 0.7,
+      flameParticles: 36,
+    },
+    /**
      * Polowanie (src/enemies/hunt.ts): oddział dzieli wiedzę o graczu. Po `loseS` bez kontaktu
      * idzie w przewidziane miejsce ucieczki (`predictS`, `predictMaxM`), po `chaseS` przeszukuje
      * okolicę rosnącymi kręgami, po `giveUpS` znów namierza gracza. Słyszy kroki do `hearM`

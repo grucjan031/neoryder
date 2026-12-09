@@ -179,6 +179,10 @@
         {
           "enemy": "warden",
           "count": 1
+        },
+        {
+          "enemy": "monk",
+          "count": 1
         }
       ]
     },
@@ -224,6 +228,10 @@
         {
           "enemy": "swarmNest",
           "count": 1
+        },
+        {
+          "enemy": "tunnelRat",
+          "count": 2
         }
       ]
     },
@@ -264,6 +272,10 @@
         },
         {
           "enemy": "caller",
+          "count": 1
+        },
+        {
+          "enemy": "chainer",
           "count": 1
         }
       ]
@@ -313,6 +325,10 @@
         },
         {
           "enemy": "spider",
+          "count": 1
+        },
+        {
+          "enemy": "flamer",
           "count": 1
         }
       ]
@@ -366,6 +382,10 @@
         },
         {
           "enemy": "laserTurret",
+          "count": 1
+        },
+        {
+          "enemy": "crusher",
           "count": 1
         }
       ]
@@ -427,6 +447,10 @@
         },
         {
           "enemy": "swarmNest",
+          "count": 1
+        },
+        {
+          "enemy": "netter",
           "count": 1
         }
       ]

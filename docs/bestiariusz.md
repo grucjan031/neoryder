@@ -26,10 +26,10 @@ Frakcje: **Kurogane** (uliczny korpo-gang), **Bulwar** (najemnicy portowi), **He
 | 4   | Kamikadze (`bomber`) ✓        | Bulwar   | biegnie, wybucha przy graczu (zapowiedź 0,6 s)    | zabić z dystansu, doskok w bok     | gruby, beczki ładunków na plecach, migające diody | M (wybuch)            |
 | 5   | Skoczek (`leaper`) ✓          | Kurogane | z 6 m doskok z ciosem                             | doskok w bok w chwili wybicia      | długie nogi, sprężyny w łydkach                   | M (doskok)            |
 | 6   | Ostrzarz (`bladeDancer`) ✓    | Kurogane | szybkie kombo 3 cięć                              | parowanie (łatwe okno)             | dwa krótkie ostrza, lekka zbroja                  | D                     |
-| 7   | Łańcuchowiec                  | Bulwar   | z 10 m przyciąga gracza linką                     | zejść z linii, przerwać strzałem   | hak na łańcuchu, kamizelka portowa                | M (przyciąganie)      |
+| 7   | Łańcuchowiec ✓                | Bulwar   | z 10 m przyciąga gracza linką                     | zejść z linii, przerwać strzałem   | hak na łańcuchu, kamizelka portowa                | M (przyciąganie)      |
 | 8   | Cień (`shade`) ✓              | Chór     | niewidzialny w ruchu, widać tylko w ataku         | słuchać kroków, strzał w zapowiedź | wysoki, chudy, migotanie                          | M (kamuflaż)          |
-| 9   | Mnich Chóru                   | Chór     | robi unik w bok przed pierwszym strzałem          | zmylić strzałem, potem seria       | szata, maska-dzwon                                | M (unik)              |
-| 10  | Szczur tunelowy               | Bulwar   | wyskakuje z włazów, niski                         | patrzeć pod nogi, wręcz            | niski, maska gazowa, latarka czołowa              | M (wyłażenie z włazu) |
+| 9   | Mnich Chóru ✓                 | Chór     | robi unik w bok przed pierwszym strzałem          | zmylić strzałem, potem seria       | szata, maska-dzwon                                | M (unik)              |
+| 10  | Szczur tunelowy ✓             | Bulwar   | wyskakuje z włazów, niski                         | patrzeć pod nogi, wręcz            | niski, maska gazowa, latarka czołowa              | M (wyłażenie z włazu) |
 
 ## 2. Ciężcy
 
@@ -39,7 +39,7 @@ Frakcje: **Kurogane** (uliczny korpo-gang), **Bulwar** (najemnicy portowi), **He
 | 12  | Tarczownik (`shielder`) ✓ | Kurogane | tarcza z przodu 120°                                    | flanka, ciężki cios              | istn.                                 | istn.       |
 | 13  | Chimera (`chimera`) ✓     | Okazy    | skrada się, sprint, dezorientacja                       | czytać zamach                    | istn.                                 | istn.       |
 | 14  | Taran (`ram`) ✓           | Bulwar   | szarża w linii prostej, ogłuszony po uderzeniu w ścianę | doskok w bok, wciągnąć na ścianę | pochylony, hełm-klin, pancerz barkowy | M (szarża)  |
-| 15  | Miażdżyciel               | Kurogane | uderzenie w ziemię, fala na 5 m                         | skok nad falą                    | młot dwuręczny, masywny               | M (fala)    |
+| 15  | Miażdżyciel ✓             | Kurogane | uderzenie w ziemię, fala na 5 m                         | skok nad falą                    | młot dwuręczny, masywny               | M (fala)    |
 | 16  | Pancernik (`carapace`) ✓  | Helixa   | odporny z przodu na wszystko, słaby plecak z tyłu       | zajść od tyłu                    | skorupa jak żółw, świecący plecak     | D (strefy)  |
 | 17  | Kolos                     | Orbis    | duży, rzuca przedmiotami z otoczenia                    | osłona, strzał w głowę           | 2,6 m, egzoszkielet                   | M (rzut)    |
 | 18  | Bastion                   | Orbis    | rozstawia barierę dla strzelców za nim                  | zniszczyć emiter bariery         | plecak z masztem-emiterem             | M (bariera) |
@@ -54,7 +54,7 @@ Frakcje: **Kurogane** (uliczny korpo-gang), **Bulwar** (najemnicy portowi), **He
 | 22  | Granatnik (`grenadier`) ✓          | Bulwar   | rzuca granat za osłonę (łuk)                         | uciec ze strefy, zestrzelić granat | pas granatów, ciężki plecak  | M (granat — z rzutu Sanitariusza) |
 | 23  | Ciężki karabin (`heavyGunner`) ✓   | Kurogane | długi ogień przygważdżający, wolny obrót             | flanka, przerwa po serii           | minigun, taśma amunicyjna    | D (długa seria)                   |
 | 24  | Strzelba (`shotgunner`) ✓          | Bulwar   | z bliska rozrzut + odrzut gracza                     | trzymać dystans                    | krótka strzelba, płaszcz     | D                                 |
-| 25  | Miotacz                            | Kurogane | stożek ognia, podpala                                | dystans                            | butle na plecach, maska      | M (stożek)                        |
+| 25  | Miotacz ✓                          | Kurogane | stożek ognia, podpala                                | dystans                            | butle na plecach, maska      | M (stożek)                        |
 | 26  | Moździerzowiec (`mortarman`) ✓     | Orbis    | pocisk po wysokim łuku nad osłoną, znacznik na ziemi | wyjść ze znacznika                 | moździerz na plecach, antena | M (granat + znacznik)             |
 | 27  | Znacznik                           | Orbis    | oznacza gracza laserem: sojusznicy +30% obrażeń      | zabić pierwszy                     | lornetka-wizor, peleryna     | M (oznaczenie)                    |
 | 28  | Rakietnik (`rocketeer`) ✓          | Bulwar   | wolna rakieta namierzana                             | zestrzelić rakietę, osłona         | wyrzutnia na ramieniu        | M (rakieta jako cel)              |
@@ -93,7 +93,7 @@ Frakcje: **Kurogane** (uliczny korpo-gang), **Bulwar** (najemnicy portowi), **He
 | --- | ----------------------------- | ------- | ------------------------------------ | ------------------------------------ | -------------------------------- | ---------------- |
 | 47  | Mignięcie (`blinker`) ✓       | Chór    | teleportuje się za plecy gracza      | obrót, słuchać sygnału               | szata z rozciętym światłem       | M (teleport)     |
 | 48  | Iluzjonista (`illusionist`) ✓ | Chór    | tworzy 2 kopie-hologramy             | znaleźć prawdziwego (cień na ziemi)  | maska z trzema twarzami          | M (kopie)        |
-| 49  | Łapacz                        | Bulwar  | rzuca sieć, unieruchamia na 1,5 s    | doskok przy rzucie, przeciąć ostrzem | wyrzutnia sieci, płaszcz         | M (sieć)         |
+| 49  | Łapacz ✓                      | Bulwar  | rzuca sieć, unieruchamia na 1,5 s    | doskok przy rzucie, przeciąć ostrzem | wyrzutnia sieci, płaszcz         | M (sieć)         |
 | 50  | Pochłaniacz                   | Helixa  | pochłania strzały i oddaje wybuchem  | ostrze albo przerwa w strzelaniu     | przezroczysty zbiornik na piersi | M (pochłanianie) |
 | 51  | Matka roju                    | Okazy   | po śmierci rozpada się na 3 Pełzacze | rozrzut/obszar                       | pękata, z kokonami               | M (rozpad)       |
 | 52  | Pełzacz (`crawler`) ✓         | Okazy   | mały, szybki, nisko                  | strzał w dół, wręcz                  | czworonożny, mały                | D (+model)       |
@@ -108,6 +108,7 @@ strefa bez mocy (#37), rój (#41), słaby punkt (#16, #44), wiązka ciągła (#4
 sieć (#49), pochłanianie (#50), rozpad po śmierci (#51).
 
 Wdrożone: leczenie wiązką (#31, B-Z13: blok `heal` archetypu `medic`, opis w `docs/systems/enemies.md`); ukrycie (#8, #47, #48, B-Z17: bloki `cloak`, `blink`, `decoys`, opis w `docs/systems/enemies.md`). Pula Chóru nie istnieje, więc trafili do Kurogane.
+Partia 6 (#7, #9, #10, #15, #25, #49, B-Z19): bloki `pull`, `dodge`, `burrow`, `shockwave` (Szturmowiec) i `cone`, `net` (Strzelec); opis w `docs/systems/enemies.md`. Mnich trafił do Kurogane (brak puli Chóru).
 
 ## Kolejność wdrożenia
 

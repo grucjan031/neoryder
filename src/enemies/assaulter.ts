@@ -15,6 +15,13 @@ import {
 } from './cloak';
 import type { CloakState } from './cloak';
 import { pickLanding, playerForward, playerLooksAt } from './blink';
+import { Flight } from './flight';
+import {
+  aimOffsetDeg,
+  inWaveBand,
+  pickDodgeDir,
+  pickHatch,
+} from './reachMoves';
 import { deathDirection, deathDuration } from './enemyDeath';
 import { detonateBlast } from './explosion';
 import type { BlastTarget } from './explosion';
@@ -31,6 +38,7 @@ import {
 import type { DamageInfo } from '../combat/damage';
 import { STUNNED } from '../combat/status/statusSystem';
 import type { GameContext } from '../core/context';
+import type { GameEvents } from '../core/events';
 import type { Vec3 } from '../core/math';
 import { Stats } from '../core/stats';
 import { CollisionGroup, interactionGroups } from '../physics';
@@ -103,6 +111,17 @@ export class Assaulter implements Enemy {
     remaining: number;
   } | null = null;
   private pushArena?: LindArena;
+  /** B-Z19: hak Łańcuchowca i obrażenia zebrane w zapowiedzi rzutu. */
+  private hook: Flight | null = null;
+  private hookTaken = 0;
+  /** B-Z19: Mnich — jak długo celownik gracza leży na wrogu i czy padł strzał w jego stronę. */
+  private dodgeAimS = 0;
+  private dodgeShot = false;
+  /** B-Z19: Szczur — czas bez kontaktu, czy już wyszedł z włazu i pauza po nieudanym wyborze punktu. */
+  private contactS = 0;
+  private burrowSeen = false;
+  private burrowRetryS = 0;
+  private waveHit = false;
 
   constructor(
     private readonly ctx: Pick<GameContext, 'bus' | 'rng' | 'tuning'>,
@@ -135,6 +154,14 @@ export class Assaulter implements Enemy {
         ...(definition.shield || definition.parry
           ? { guard: (info: DamageInfo) => this.guard(info) }
           : {}),
+        // Pod ziemią (zapowiedź włazu) Szczur nie przyjmuje obrażeń.
+        ...(definition.burrow
+          ? {
+              invulnerable: () =>
+                this.current.move?.kind === 'burrow' &&
+                this.current.move.phase === 'gone',
+            }
+          : {}),
       },
     );
     this.body = new EnemyBody(
@@ -163,6 +190,10 @@ export class Assaulter implements Enemy {
         }),
       );
     }
+    this.off.push(
+      ctx.bus.on('damage_dealt', (event) => this.onReachDamage(event)),
+      ctx.bus.on('weapon_fired', ({ owner }) => this.onShotFired(owner)),
+    );
     this.off.push(
       ctx.bus.on('melee_swing', ({ attacker, stage }) => {
         const t = ctx.tuning.enemies;
@@ -388,10 +419,8 @@ export class Assaulter implements Enemy {
       if (interrupted.kind === 'blink')
         this.blinkCooldownS = this.definition.blink?.cooldownS ?? 0;
       if (interrupted.kind !== 'fuse' && interrupted.kind !== 'blink')
-        this.moveCooldownS =
-          this.definition.leap?.cooldownS ??
-          this.definition.charge?.cooldownS ??
-          0;
+        this.moveCooldownS = this.specialCooldownS();
+      this.hook = null;
     }
     this.current.state = state;
     this.chimera?.transition(this.current, this.deps);
@@ -539,6 +568,7 @@ export class Assaulter implements Enemy {
     if (s.state === 'dead') {
       if (this.cloakState && d.cloak)
         s.cloak = snapshotOf(1, 0, d.cloak.hiddenAlpha);
+      if (d.burrow) s.cloak = snapshotOf(1, 0, 0.1);
       if (
         s.stateTimeS + epsilon >=
         Math.max(
@@ -553,6 +583,7 @@ export class Assaulter implements Enemy {
       s.position = this.body.position();
       if (this.cloakState && d.cloak)
         s.cloak = snapshotOf(1, 0, d.cloak.hiddenAlpha);
+      if (d.burrow) s.cloak = snapshotOf(1, 0, 0.1);
       return;
     }
     this.cooldown = Math.max(0, this.cooldown - dt);
@@ -615,6 +646,7 @@ export class Assaulter implements Enemy {
       ['idle', 'chase'].includes(s.state)
     )
       this.tryFlank(target.position, flank);
+    if (target && !this.chimera) this.watchReach(dt, target, distance);
     let engaged = true;
     if (s.state === 'stunned') {
       if (s.stateTimeS + epsilon >= this.stunS)
@@ -644,7 +676,7 @@ export class Assaulter implements Enemy {
       const turn = ((d.turnRateDegS * Math.PI) / 180) * dt;
       s.yaw += Math.max(-turn, Math.min(turn, delta));
       const special =
-        d.explode || d.leap || d.charge || d.blink
+        d.explode || d.leap || d.charge || d.blink || d.pull || d.shockwave
           ? this.tryStartMove(distance, Math.abs(delta) <= turn + epsilon)
           : 'no';
       if (special === 'no')
@@ -871,7 +903,9 @@ export class Assaulter implements Enemy {
             ? 'fuse'
             : move.kind === 'blink'
               ? 'blink'
-              : 'heavy',
+              : move.kind === 'pull'
+                ? 'aim'
+                : 'heavy',
         durationS: move.durationS,
         ...(move.kind === 'blink' ? { point: { ...s.position } } : {}),
       });
@@ -918,6 +952,8 @@ export class Assaulter implements Enemy {
       return 'started';
     }
     if (d.blink) return this.tryStartBlink(distance, target);
+    if (d.pull) return this.tryStartPull(distance, aimed, target);
+    if (d.shockwave) return this.tryStartWave(distance, target);
     const block = d.leap ?? d.charge;
     if (
       !block ||
@@ -1128,6 +1164,22 @@ export class Assaulter implements Enemy {
         });
       return;
     }
+    if (d.burrow) {
+      const move = s.move?.kind === 'burrow' ? s.move : undefined;
+      const progress = move
+        ? Math.min(1, move.t / Math.max(move.durationS, epsilon))
+        : 1;
+      const alpha =
+        !move || move.phase === 'emerge'
+          ? move
+            ? progress
+            : 1
+          : move.phase === 'dive'
+            ? 1 - progress
+            : 0;
+      s.cloak = snapshotOf(alpha, 0, 0.1);
+      return;
+    }
     if (!d.blink) return;
     const k = this.ctx.tuning.enemies.concealment;
     const move = s.move?.kind === 'blink' ? s.move : undefined;
@@ -1140,6 +1192,450 @@ export class Assaulter implements Enemy {
       this.blinkAlpha = 0;
     } else this.blinkAlpha = Math.min(1, this.blinkAlpha + dt / k.blinkFadeInS);
     s.cloak = snapshotOf(this.blinkAlpha, glitch, 0.1);
+  }
+
+  // ------------------------------------------------------------------ B-Z19
+
+  /** Przerwanie rzutu haka (obrażenia ≥ `interruptFrac` maxHP w zapowiedzi) i kontakt Szczura. */
+  private onReachDamage(event: GameEvents['damage_dealt']): void {
+    const d = this.definition;
+    if (this.current.state === 'dead') return;
+    if (d.burrow && (event.target === this.id || event.source === this.id))
+      this.contactS = 0;
+    const move = this.current.move;
+    if (
+      !d.pull ||
+      event.target !== this.id ||
+      event.killed ||
+      move?.kind !== 'pull' ||
+      move.phase !== 'windup'
+    )
+      return;
+    this.hookTaken += event.amount;
+    if (
+      this.hookTaken + epsilon >=
+      d.pull.interruptFrac * this.stats.get('maxHealth')
+    ) {
+      this.releaseToken();
+      this.transition('recovery');
+    }
+  }
+
+  /** Strzał gracza w stronę Mnicha liczy się jako zapowiedź uniku (`shotConeDeg`). */
+  private onShotFired(owner: number): void {
+    const d = this.definition;
+    const target = this.deps.getTarget();
+    if (!d.dodge || !target || owner !== target.id) return;
+    const off = aimOffsetDeg(
+      playerForward(this.deps, target),
+      target.position,
+      this.current.position,
+    );
+    if (off <= d.dodge.shotConeDeg) this.dodgeShot = true;
+  }
+
+  /** Obserwacja gracza przez Mnicha (unik) i Szczura (właz); może rozpocząć mechanikę w tym kroku. */
+  private watchReach(
+    dt: number,
+    target: NonNullable<ReturnType<EnemyDependencies['getTarget']>>,
+    distance: number,
+  ): void {
+    const d = this.definition;
+    const s = this.current;
+    this.burrowRetryS = Math.max(0, this.burrowRetryS - dt);
+    if (s.move || s.controlled || this.isStunned() || s.state === 'dead')
+      return;
+    if (d.dodge) this.watchDodge(dt, target, distance);
+    if (d.burrow && !s.move) this.watchBurrow(dt, target, distance);
+  }
+
+  private watchDodge(
+    dt: number,
+    target: NonNullable<ReturnType<EnemyDependencies['getTarget']>>,
+    distance: number,
+  ): void {
+    const dg = this.definition.dodge!;
+    const s = this.current;
+    const shot = this.dodgeShot;
+    this.dodgeShot = false;
+    if (
+      this.moveCooldownS > epsilon ||
+      distance < dg.minRangeM ||
+      distance > dg.maxRangeM ||
+      s.state === 'swing'
+    ) {
+      this.dodgeAimS = 0;
+      return;
+    }
+    const off = aimOffsetDeg(
+      playerForward(this.deps, target),
+      target.position,
+      s.position,
+    );
+    const sees = clearWorld(
+      this.deps,
+      {
+        x: target.position.x,
+        y: target.position.y + (target.height ?? 1.8) * 0.35,
+        z: target.position.z,
+      },
+      { ...s.position, y: s.position.y + this.geometry.centerY },
+    );
+    this.dodgeAimS = off <= dg.aimConeDeg && sees ? this.dodgeAimS + dt : 0;
+    if (!sees || (!shot && this.dodgeAimS + epsilon < dg.aimHoldS)) return;
+    const dir = pickDodgeDir(
+      this.deps,
+      this.rng,
+      s.position,
+      target.position,
+      dg.distanceM,
+      this.ctx.tuning.enemies.reach.dodgeProbeM,
+      this.geometry.centerY,
+    );
+    if (!dir) return;
+    this.dodgeAimS = 0;
+    this.releaseToken();
+    this.startMove(
+      { kind: 'dodge', phase: 'run', t: 0, durationS: dg.dodgeS, dir },
+      'chase',
+    );
+  }
+
+  /** Zryw w bok z `dodge.distanceM` w `dodgeS`; po nim odnowienie i powrót do pościgu. */
+  private stepDodge(
+    move: EnemyMoveState,
+    target: ReturnType<EnemyDependencies['getTarget']>,
+    dx: number,
+    dz: number,
+    turnTo: (yaw: number) => void,
+  ): void {
+    const dg = this.definition.dodge!;
+    if (target) turnTo(Math.atan2(dx, dz));
+    if (move.t + epsilon >= move.durationS) {
+      this.transition('chase');
+      return;
+    }
+    const speed = dg.distanceM / dg.dodgeS;
+    this.moveVelocity = { x: move.dir!.x * speed, z: move.dir!.z * speed };
+  }
+
+  private watchBurrow(
+    dt: number,
+    target: NonNullable<ReturnType<EnemyDependencies['getTarget']>>,
+    distance: number,
+  ): void {
+    const b = this.definition.burrow!;
+    const s = this.current;
+    if (this.burrowRetryS > epsilon || !['idle', 'chase'].includes(s.state))
+      return;
+    if (distance <= b.contactRangeM) this.contactS = 0;
+    else this.contactS += dt;
+    if (this.burrowSeen && this.contactS + epsilon < b.hideAfterS) return;
+    const first = !this.burrowSeen;
+    if (first) {
+      const hatch = this.hatchFor(target);
+      if (!hatch) {
+        this.burrowRetryS = b.retryS;
+        return;
+      }
+      this.burrowSeen = true;
+      this.enterHatch(hatch, 'start');
+      return;
+    }
+    this.startMove(
+      { kind: 'burrow', phase: 'dive', t: 0, durationS: b.diveS },
+      'idle',
+    );
+  }
+
+  private hatchFor(
+    target: NonNullable<ReturnType<EnemyDependencies['getTarget']>>,
+  ): Vec3 | null {
+    const k = this.ctx.tuning.enemies;
+    return pickHatch(
+      this.deps,
+      this.rng,
+      this.definition.burrow!,
+      {
+        x: target.position.x,
+        y: target.position.y - (target.height ?? 1.8) / 2,
+        z: target.position.z,
+      },
+      k.reach.hatchSamples,
+      k.reach.hatchRings,
+      {
+        groundProbeM: k.concealment.landingProbeM,
+        centerY: this.geometry.centerY,
+        heightM: this.geometry.height,
+      },
+    );
+  }
+
+  /** Przenosi Szczura pod ziemię do włazu: znacznik, iskry i dźwięk metalu na `warnS` przed wyjściem. */
+  private enterHatch(hatch: Vec3, from: 'start' | 'dive'): void {
+    const b = this.definition.burrow!;
+    const s = this.current;
+    this.body.teleport(hatch);
+    s.position = { ...hatch };
+    const gone: EnemyMoveState = {
+      kind: 'burrow',
+      phase: 'gone',
+      t: 0,
+      durationS: b.warnS,
+      to: { ...hatch },
+      radiusM: 0.9,
+    };
+    if (from === 'dive') {
+      s.move = gone;
+      s.state = 'idle';
+      s.stateTimeS = 0;
+    } else this.startMove(gone, 'idle');
+    this.ctx.bus.emit('enemy_telegraph', {
+      id: this.id,
+      kind: 'hatch',
+      durationS: b.warnS,
+      point: { ...hatch },
+    });
+  }
+
+  private stepBurrow(
+    move: EnemyMoveState,
+    target: ReturnType<EnemyDependencies['getTarget']>,
+    dx: number,
+    dz: number,
+    turnTo: (yaw: number) => void,
+  ): void {
+    const b = this.definition.burrow!;
+    if (target) turnTo(Math.atan2(dx, dz));
+    if (move.t + epsilon < move.durationS) return;
+    if (move.phase === 'dive') {
+      const hatch = target ? this.hatchFor(target) : null;
+      if (!hatch) {
+        this.burrowRetryS = b.retryS;
+        this.contactS = 0;
+        this.transition('chase');
+        return;
+      }
+      this.enterHatch(hatch, 'dive');
+      return;
+    }
+    if (move.phase === 'gone') {
+      this.setPhase('emerge', b.emergeS, 'idle');
+      return;
+    }
+    this.contactS = 0;
+    this.transition('chase');
+  }
+
+  private tryStartPull(
+    distance: number,
+    aimed: boolean,
+    target: NonNullable<ReturnType<EnemyDependencies['getTarget']>>,
+  ): 'started' | 'waiting' | 'no' {
+    const p = this.definition.pull!;
+    const s = this.current;
+    if (
+      this.moveCooldownS > epsilon ||
+      distance < p.minRangeM ||
+      distance > p.maxRangeM ||
+      !aimed ||
+      Math.abs(target.position.y - s.position.y) >
+        1.5 + (target.height ?? 1.8) / 2
+    )
+      return 'no';
+    if (!clearWorld(this.deps, this.hookOrigin(), target.position)) return 'no';
+    if (!this.requestMoveToken()) return 'waiting';
+    this.hookTaken = 0;
+    this.startMove(
+      {
+        kind: 'pull',
+        phase: 'windup',
+        t: 0,
+        durationS: p.windupS,
+        from: { ...s.position },
+        hook: this.hookOrigin(),
+      },
+      'telegraph',
+    );
+    return 'started';
+  }
+
+  private hookOrigin(): Vec3 {
+    const { position: p, yaw } = this.current;
+    return {
+      x: p.x + Math.sin(yaw) * 0.5,
+      y: p.y + this.ctx.tuning.enemies.reach.hookOriginM,
+      z: p.z + Math.cos(yaw) * 0.5,
+    };
+  }
+
+  /** Zapowiedź (kręcenie haka), lot haka, przyciąganie gracza do `pullToM` i zaraz cios. */
+  private stepPull(
+    dt: number,
+    move: EnemyMoveState,
+    target: ReturnType<EnemyDependencies['getTarget']>,
+    dx: number,
+    dz: number,
+    turnTo: (yaw: number) => void,
+  ): void {
+    const p = this.definition.pull!;
+    const s = this.current;
+    if (!target) {
+      this.finishMove();
+      return;
+    }
+    if (move.phase === 'windup') {
+      turnTo(Math.atan2(dx, dz));
+      move.hook = this.hookOrigin();
+      if (move.t + epsilon < move.durationS) return;
+      this.hook = new Flight({
+        from: this.hookOrigin(),
+        to: { ...target.position },
+        speedMS: p.hookSpeedMS,
+        apexM: 0,
+        overshootM: 1.5,
+        hitRadiusM: p.hookRadiusM,
+      });
+      this.setPhase('hook', (p.maxRangeM + 3) / p.hookSpeedMS, 'swing');
+      move.hook = { ...this.hook.position };
+      return;
+    }
+    if (move.phase === 'hook') {
+      const hook = this.hook;
+      if (!hook) {
+        this.finishMove();
+        return;
+      }
+      const height = target.height ?? 1.8;
+      const result = hook.step(
+        dt,
+        {
+          center: target.position,
+          radiusM: 0.35,
+          halfHeightM: height / 2,
+        },
+        (a, b) => !clearWorld(this.deps, a, b),
+      );
+      move.hook = { ...hook.position };
+      if (result === 'flying') return;
+      this.hook = null;
+      if (result !== 'hit') {
+        this.finishMove();
+        return;
+      }
+      if (p.hookDamage > 0)
+        this.deps.damage.deal(target.id, {
+          source: this.id,
+          amount: this.scaled(p.hookDamage),
+          tags: this.definition.attackTags ?? ['#melee'],
+          point: { ...hook.position },
+          dir: { x: Math.sin(s.yaw), y: 0, z: Math.cos(s.yaw) },
+        });
+      this.setPhase('pull', p.pullS, 'swing');
+      return;
+    }
+    // Przyciąganie: gracz jedzie po prostej do wroga, aż stanie `pullToM` od niego.
+    move.hook = { ...target.position };
+    const gap = Math.hypot(dx, dz);
+    const want = gap - p.pullToM;
+    const left = Math.max(move.durationS - move.t + dt, dt);
+    if (want > this.ctx.tuning.enemies.reach.pullArriveM) {
+      const step = want * Math.min(1, dt / left);
+      this.pushArena ??= physicsArena(
+        this.deps.world,
+        this.deps.entities,
+        this.ctx.tuning.player.controllerOffset,
+      );
+      const blocked = this.pushArena.moveTarget(target.id, {
+        x: (-dx / gap) * step,
+        y: 0,
+        z: (-dz / gap) * step,
+      });
+      if (!blocked && move.t + epsilon < move.durationS) return;
+    }
+    // Koniec przyciągania: od razu cios z normalną zapowiedzią.
+    this.cooldown = 0;
+    this.transition('telegraph');
+  }
+
+  private tryStartWave(
+    distance: number,
+    target: NonNullable<ReturnType<EnemyDependencies['getTarget']>>,
+  ): 'started' | 'waiting' | 'no' {
+    const w = this.definition.shockwave!;
+    const s = this.current;
+    if (
+      this.moveCooldownS > epsilon ||
+      distance < w.minRangeM ||
+      distance > w.maxRangeM ||
+      Math.abs(target.position.y - s.position.y) > 3
+    )
+      return 'no';
+    if (!this.requestMoveToken()) return 'waiting';
+    this.startMove(
+      {
+        kind: 'shockwave',
+        phase: 'windup',
+        t: 0,
+        durationS: w.windupS,
+        radiusM: w.radiusM,
+        waveM: 0,
+      },
+      'telegraph',
+    );
+    return 'started';
+  }
+
+  /** Zapowiedź (młot w górze), pierścień fali rosnący `waveSpeedMS`; gracz w powietrzu go przeskakuje. */
+  private stepWave(
+    move: EnemyMoveState,
+    target: ReturnType<EnemyDependencies['getTarget']>,
+    dx: number,
+    dz: number,
+    turnTo: (yaw: number) => void,
+  ): void {
+    const w = this.definition.shockwave!;
+    const s = this.current;
+    if (move.phase === 'windup') {
+      if (target) turnTo(Math.atan2(dx, dz));
+      if (move.t + epsilon < move.durationS) return;
+      this.waveHit = false;
+      this.ctx.bus.emit('camera_shake', {
+        intensity: 0.25,
+        durationS: 0.2,
+        dir: { x: 0, y: 1, z: 0 },
+      });
+      this.setPhase('wave', w.radiusM / w.waveSpeedMS, 'swing');
+      move.waveM = 0;
+      return;
+    }
+    move.waveM = Math.min(w.radiusM, w.waveSpeedMS * move.t);
+    if (target && !this.waveHit) {
+      const feet = target.position.y - (target.height ?? 1.8) / 2;
+      const grounded = feet - s.position.y <= w.heightM;
+      if (
+        grounded &&
+        inWaveBand(s.position, target.position, move.waveM, w.bandM)
+      ) {
+        this.waveHit = true;
+        const length = Math.hypot(dx, dz) || 1;
+        this.deps.damage.deal(target.id, {
+          source: this.id,
+          amount: this.scaled(w.damage),
+          tags: this.definition.attackTags ?? ['#melee'],
+          point: { ...target.position },
+          dir: { x: dx / length, y: 0, z: dz / length },
+        });
+        this.deps.control?.apply(
+          target.id,
+          'slow',
+          w.slowScale,
+          w.slowS,
+          this.id,
+        );
+      }
+    }
+    if (move.t + epsilon >= move.durationS) this.finishMove();
   }
 
   private requestMoveToken(): boolean {
@@ -1217,6 +1713,22 @@ export class Assaulter implements Enemy {
     }
     if (move.kind === 'blink') {
       this.stepBlink(move, target, dx, dz, turnTo);
+      return;
+    }
+    if (move.kind === 'pull') {
+      this.stepPull(dt, move, target, dx, dz, turnTo);
+      return;
+    }
+    if (move.kind === 'dodge') {
+      this.stepDodge(move, target, dx, dz, turnTo);
+      return;
+    }
+    if (move.kind === 'burrow') {
+      this.stepBurrow(move, target, dx, dz, turnTo);
+      return;
+    }
+    if (move.kind === 'shockwave') {
+      this.stepWave(move, target, dx, dz, turnTo);
       return;
     }
     const c = d.charge!;
@@ -1328,12 +1840,22 @@ export class Assaulter implements Enemy {
 
   /** Koniec mechaniki bez ogłuszenia: krótka regeneracja i powrót do pościgu. */
   private finishMove(): void {
-    this.moveCooldownS =
-      this.definition.leap?.cooldownS ?? this.definition.charge?.cooldownS ?? 0;
     this.releaseToken();
     this.transition('recovery');
-    this.moveCooldownS =
-      this.definition.leap?.cooldownS ?? this.definition.charge?.cooldownS ?? 0;
+    this.moveCooldownS = this.specialCooldownS();
+  }
+
+  /** Odnowienie mechaniki specjalnej z danych (doskok, szarża, hak, fala, unik). */
+  private specialCooldownS(): number {
+    const d = this.definition;
+    return (
+      d.leap?.cooldownS ??
+      d.charge?.cooldownS ??
+      d.pull?.cooldownS ??
+      d.shockwave?.cooldownS ??
+      d.dodge?.cooldownS ??
+      0
+    );
   }
 
   private land(): void {

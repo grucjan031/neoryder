@@ -374,6 +374,83 @@ export const blinkFields = z.object({
   gazeDot: z.number().finite().min(-1).max(1),
 });
 /**
+ * Mechaniki partii 6 (B-Z19). Hak (Łańcuchowiec): zapowiedź `windupS`, hak leci `hookSpeedMS`, trafiony
+ * gracz jest przyciągany do `pullToM` od wroga w `pullS`; obrażenia ≥ `interruptFrac` maxHP w zapowiedzi
+ * przerywają rzut.
+ */
+export const pullFields = z.object({
+  minRangeM: positive,
+  maxRangeM: positive,
+  windupS: positive,
+  hookSpeedMS: positive,
+  hookRadiusM: positive,
+  hookDamage: nonnegative,
+  pullToM: positive,
+  pullS: positive,
+  interruptFrac: z.number().finite().positive().max(1),
+  cooldownS: nonnegative,
+});
+/**
+ * Unik (Mnich): gdy celownik gracza leży w stożku `aimConeDeg` przez `aimHoldS` (albo przy pierwszym
+ * strzale w stożku `shotConeDeg`), zryw w bok o `distanceM` w `dodgeS`, potem `cooldownS` bez uników.
+ */
+export const dodgeFields = z.object({
+  minRangeM: nonnegative,
+  maxRangeM: positive,
+  aimConeDeg: positive.max(90),
+  aimHoldS: nonnegative,
+  shotConeDeg: positive.max(90),
+  distanceM: positive,
+  dodgeS: positive,
+  cooldownS: nonnegative,
+});
+/**
+ * Właz (Szczur tunelowy): wychodzi w punkcie `minRangeM`–`maxRangeM` od gracza po zapowiedzi `warnS`
+ * (krąg, iskry, dźwięk); po `hideAfterS` bez kontaktu (gracz dalej niż `contactRangeM`, brak trafień) nurkuje
+ * w `diveS` i wychodzi gdzie indziej (`emergeS` wynurzania; `retryS` przy braku poprawnego punktu).
+ */
+export const burrowFields = z.object({
+  minRangeM: positive,
+  maxRangeM: positive,
+  warnS: positive,
+  diveS: positive,
+  emergeS: positive,
+  hideAfterS: positive,
+  contactRangeM: positive,
+  retryS: positive,
+});
+/** Fala uderzeniowa (Miażdżyciel): pierścień rośnie `waveSpeedMS` do `radiusM`; gracz w powietrzu (> `heightM`) ją przeskakuje. */
+export const shockwaveFields = z.object({
+  minRangeM: nonnegative,
+  maxRangeM: positive,
+  windupS: positive,
+  waveSpeedMS: positive,
+  radiusM: positive,
+  bandM: positive,
+  heightM: positive,
+  damage: nonnegative,
+  slowS: positive,
+  slowScale: z.number().finite().positive().max(1),
+  cooldownS: nonnegative,
+});
+/** Stożek ognia (Miotacz): tik z serii strzelca (burstCount × burstIntervalS) rani w stożku i podpala na `burnS`. */
+export const coneFields = z.object({
+  rangeM: positive,
+  angleDeg: positive.max(180),
+  damagePerTick: nonnegative,
+  burnS: positive,
+});
+/** Sieć (Łapacz): pocisk po łuku (`apexM`), trafiony gracz traci ruch na `rootS`; cios wręcz przecina sieć. */
+export const netFields = z.object({
+  minRangeM: positive,
+  maxRangeM: positive,
+  speedMS: positive,
+  apexM: nonnegative,
+  hitRadiusM: positive,
+  overshootM: nonnegative,
+  rootS: positive,
+});
+/**
  * Kopie-hologramy (Iluzjonista): przy pierwszym kontakcie i co `intervalS` do `maxCopies` kopii
  * (`decoyId`, po `count` naraz) na okręgu `radiusM`; trzy miejsca (prawdziwy + kopie) tasuje `Rng`.
  */
@@ -738,6 +815,13 @@ export const enemySchema = z
     /** B-Z17: ukrycie (kamuflaż, teleport za plecy, kopie-hologramy). */
     cloak: cloakFields.optional(),
     blink: blinkFields.optional(),
+    /** B-Z19: przyciąganie, unik, właz, fala, stożek ognia, sieć. */
+    pull: pullFields.optional(),
+    dodge: dodgeFields.optional(),
+    burrow: burrowFields.optional(),
+    shockwave: shockwaveFields.optional(),
+    cone: coneFields.optional(),
+    net: netFields.optional(),
     decoys: decoysFields.optional(),
     /** Kopia-hologram Iluzjonisty: 1 HP, pociski bez obrażeń, bez zdarzenia zabójstwa. */
     decoy: z.boolean().optional(),
@@ -1039,6 +1123,70 @@ export const enemySchema = z
           path: ['leap'],
           message: 'Zasięg minimalny musi być mniejszy od maksymalnego.',
         });
+    const melee19 = [
+      definition.pull,
+      definition.dodge,
+      definition.burrow,
+      definition.shockwave,
+    ].filter(Boolean).length;
+    if (
+      melee19 > 0 &&
+      (definition.kind !== 'assaulter' ||
+        !definition.body ||
+        melee19 > 1 ||
+        definition.explode ||
+        definition.leap ||
+        definition.charge ||
+        definition.blink)
+    )
+      ctx.addIssue({
+        code: 'custom',
+        path: ['pull'],
+        message:
+          'Hak, unik, właz i fala wymagają archetypu assaulter z body i wykluczają się wzajemnie oraz z wybuchem, doskokiem, szarżą i teleportem.',
+      });
+    for (const block of [definition.pull, definition.dodge, definition.burrow])
+      if (block && block.minRangeM >= block.maxRangeM)
+        ctx.addIssue({
+          code: 'custom',
+          path: ['pull'],
+          message: 'Zasięg minimalny musi być mniejszy od maksymalnego.',
+        });
+    if (
+      definition.shockwave &&
+      definition.shockwave.minRangeM >= definition.shockwave.maxRangeM
+    )
+      ctx.addIssue({
+        code: 'custom',
+        path: ['shockwave'],
+        message: 'Zasięg minimalny musi być mniejszy od maksymalnego.',
+      });
+    if (
+      (definition.cone || definition.net) &&
+      (definition.kind !== 'gunner' ||
+        !definition.body ||
+        (definition.cone && definition.net) ||
+        definition.grenade ||
+        definition.mortar ||
+        definition.rocket ||
+        definition.mines ||
+        definition.decoys ||
+        definition.hop ||
+        definition.salvo ||
+        definition.radiators)
+    )
+      ctx.addIssue({
+        code: 'custom',
+        path: ['cone'],
+        message:
+          'Stożek ognia i sieć wymagają archetypu gunner z body, bez ładunków, skoku i salwy, i wykluczają się wzajemnie.',
+      });
+    if (definition.net && definition.net.minRangeM >= definition.net.maxRangeM)
+      ctx.addIssue({
+        code: 'custom',
+        path: ['net'],
+        message: 'Zasięg minimalny musi być mniejszy od maksymalnego.',
+      });
     if (definition.kind === 'swarmNest' && !definition.swarm)
       ctx.addIssue({
         code: 'custom',

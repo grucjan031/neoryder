@@ -77,6 +77,7 @@ import { directorConfigSchema } from '../enemies/director';
 import { supportMoves } from '../enemies/supportMoves';
 import { cloakMoves } from '../enemies/cloakMoves';
 import { machineMoves } from '../enemies/machineMoves';
+import { reachMoves } from '../enemies/reachQuery';
 import { EnemyManager } from '../enemies/manager';
 import { createEnemyView } from '../enemies/views';
 import { enemyLevel } from '../enemies/enemyLevel';
@@ -2394,6 +2395,8 @@ export class Arena implements Scene {
               kind: move.kind,
               phase: move.phase,
               t: move.t,
+              x: enemy.current.position.x,
+              z: enemy.current.position.z,
             });
         });
         // B-Z14: celowanie strzelców z ładunkiem (zapowiedź rzutu/rakiety) jako `kind: 'aim'`.
@@ -2426,6 +2429,8 @@ export class Arena implements Scene {
         moves.push(...cloakMoves((cb) => this.manager.forEach(cb)));
         // B-Z18: maszyny (wiązka wieżyczki, salwa i chłodnice Mecha, kule roju po EMP).
         moves.push(...machineMoves((cb) => this.manager.forEach(cb)));
+        // B-Z19: stożek ognia Miotacza i sieć Łapacza; hak, unik, właz i fala idą jako zwykły `move`.
+        moves.push(...reachMoves((cb) => this.manager.forEach(cb)));
         return moves;
       }
       case 'playerLook': {

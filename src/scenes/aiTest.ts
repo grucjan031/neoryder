@@ -39,6 +39,7 @@ import { directorConfigSchema } from '../enemies/director';
 import { supportMoves } from '../enemies/supportMoves';
 import { cloakMoves } from '../enemies/cloakMoves';
 import { machineMoves } from '../enemies/machineMoves';
+import { reachMoves } from '../enemies/reachQuery';
 import { EnemyManager } from '../enemies/manager';
 import { Boss } from '../enemies/boss';
 import { createEnemyView } from '../enemies/views';
@@ -950,6 +951,8 @@ export class AiTest implements Scene {
       moves.push(...cloakMoves((cb) => this.manager.forEach(cb)));
       // B-Z18: maszyny (wiązka wieżyczki, salwa i chłodnice Mecha, kule roju po EMP).
       moves.push(...machineMoves((cb) => this.manager.forEach(cb)));
+      // B-Z19: stożek ognia Miotacza i sieć Łapacza; hak, unik, właz i fala idą jako zwykły `move`.
+      moves.push(...reachMoves((cb) => this.manager.forEach(cb)));
       return moves;
     }
     if (name === 'playerHp') return this.health.current;

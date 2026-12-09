@@ -91,5 +91,8 @@
   },
   "blinkArrive": {
     "text": "Enemy appeared behind you!"
+  },
+  "telegraphHatch": {
+    "text": "Tunnel rat coming out of a hatch"
   }
 }

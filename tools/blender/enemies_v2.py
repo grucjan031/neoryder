@@ -46,6 +46,13 @@ ROLE = {
     "shade": "trooper",
     "blinker": "trooper",
     "illusionist": "gunner",
+    # B-Z19: przyciaganie, unik, wlaz, fala, stozek ognia, siec
+    "chainer": "trooper",
+    "monk": "trooper",
+    "tunnelRat": "trooper",
+    "crusher": "trooper",
+    "flamer": "gunner",
+    "netter": "gunner",
 }
 MODELS = tuple(f"enemy_{name}" for name in (*ROLE, "hacker", "crawler"))
 SHELL = "mat_helix_shell"  # biel (motyw `helixShell`), tu jako biel korporacyjna / ochrony
@@ -120,6 +127,12 @@ def dress(api, archetype, plate, piece, at):
         "shade": _shade,
         "blinker": _blinker,
         "illusionist": _illusionist,
+        "chainer": _chainer,
+        "monk": _monk,
+        "tunnelRat": _tunnel_rat,
+        "crusher": _crusher,
+        "flamer": _flamer,
+        "netter": _netter,
     }[archetype](api, plate, piece, at)
 
 
@@ -1200,6 +1213,322 @@ def _illusionist(api, plate, piece, at):
         plate("shin_plate_" + side, shin, (.1, .06, .24), (0, -.06, -.17), mat=DARK, bevel=.008)
 
 
+# --------------------------------------------------------------------------- B-Z19: przyciaganie, unik, wlaz, fala, stozek ognia, siec
+
+def _chainer(api, plate, piece, at):
+    """Lancuchowiec (Bulwar): kamizelka portowa z bursztynowymi pasami, gruby kark, zwiniety lancuch na biodrze."""
+    RED, GLOW, DARK = api.RED, api.GLOW, api.DARK
+    piece("helmet", HEAD, api.bm_ico(1, subdiv=2, scale=(.15, .165, .12)), DARK, (0, .01, .08))
+    plate("helmet_brim", HEAD, (.26, .08, .03), (0, -.15, .12), mat=RED, bevel=0)
+    plate("visor", HEAD, (.17, .03, .02), (0, -.158, .075), True, .004)
+    # Masywny kark: gruby kolnierz i dwa garby miesni.
+    piece("collar", "DEF-neck", api.bm_prism(.1, .15, .17, sides=8), DARK, (0, .01, .06))
+    for sign, label in ((-1, "R"), (1, "L")):
+        piece("neck_muscle_" + label, CHEST, api.bm_ico(1, subdiv=1, scale=(.11, .1, .1)), DARK, (sign * .15, 0, .17))
+    plate("chest_plate", CHEST, (.46, .13, .34), (0, -.105, -.035), mat=DARK, bevel=.02, taper=(1.1, 1.0))
+    for sign, label in ((-1, "R"), (1, "L")):
+        plate("vest_stripe_" + label, CHEST, (.06, .02, .34), (sign * .13, -.178, -.035), mat=AMBER, bevel=0)
+    plate("vest_belt_stripe", BELLY, (.34, .02, .05), (0, -.17, .04), mat=AMBER, bevel=0)
+    plate("abdomen_plate", BELLY, (.3, .09, .15), (0, -.12, .04), mat=DARK, bevel=.01)
+    piece("belt", HIPS, api.bm_prism(.08, .17, .17, sides=8), DARK, (0, -.03, .12))
+    # Zwiniety lancuch: stos plaskich obreczy na lewym biodrze i przez piers.
+    for i in range(5):
+        piece(f"chain_coil_{i}", HIPS, api.bm_prism(.03, .13, .13, sides=10, axis="Y", top_at_origin=False),
+              RED if i % 2 else DARK, (.2, -.06 + i * .035, .0))
+    piece("chain_sling", CHEST, api.bm_box(.05, .03, .66), DARK, (0, -.2, -.03), (0, 34, 0))
+    for i in range(7):
+        t = (i - 3) * .09
+        piece(f"sling_link_{i}", CHEST, api.bm_box(.05, .05, .05), RED if i % 2 else DARK,
+              (t * 1.35, -.222, -.03 + t * 1.0), (0, 34, 0))
+    for side, sign in (("L", 1), ("R", -1)):
+        upper, fore, thigh, shin = (f"DEF-upper_arm.{side}", f"DEF-forearm.{side}", f"DEF-thigh.{side}",
+                                    f"DEF-shin.{side}")
+        piece("pauldron_" + side, upper, api.bm_ico(1, subdiv=1, scale=(.15 if side == "L" else .12, .15, .1)), DARK,
+              (sign * .07, 0, .07))
+        plate("bracer_" + side, fore, (.2, .13, .13), (sign * .14, 0, 0), mat=RED, bevel=.01)
+        plate("thigh_plate_" + side, thigh, (.18, .1, .26), (0, -.085, -.17), mat=DARK, bevel=.01)
+        plate("shin_plate_" + side, shin, (.13, .08, .26), (0, -.065, -.17), mat=RED, bevel=.01)
+
+
+def _monk(api, plate, piece, at):
+    """Mnich Choru: dlugie biale szaty z czerwonymi szwami, ogromna maska-dzwon na glowie, szerokie rekawy."""
+    RED, GLOW, DARK = api.RED, api.GLOW, api.DARK
+    # Dzwon: stozek scielty szerszy u dolu, z ciemnym obrzezem, czerwona szczelina i serce dzwonu.
+    piece("bell", HEAD, api.bm_prism(.4, .045, .21, sides=12, top_at_origin=False), SHELL, (0, -.01, .17))
+    piece("bell_rim", HEAD, api.bm_prism(.05, .225, .225, sides=12, top_at_origin=False), DARK, (0, -.01, -.02))
+    piece("bell_top", HEAD, api.bm_ico(.06, subdiv=1), DARK, (0, -.01, .4))
+    plate("bell_slit", HEAD, (.02, .03, .17), (0, -.165, .09), True, 0)
+    plate("bell_eye", HEAD, (.14, .03, .018), (0, -.145, .19), True, 0)
+    piece("collar", "DEF-neck", api.bm_prism(.1, .11, .13, sides=8), DARK, (0, .01, .02))
+    plate("chest_plate", CHEST, (.34, .08, .32), (0, -.1, -.03), mat=SHELL, bevel=.012)
+    plate("chest_seam", CHEST, (.014, .03, .34), (0, -.146, -.03), True, 0)
+    plate("sash", BELLY, (.32, .09, .07), (0, -.12, .04), mat=DARK, bevel=0)
+    piece("belt", HIPS, api.bm_prism(.06, .15, .15, sides=8), DARK, (0, -.03, .12))
+    # Szata do kostek, szeroka i rozszerzona ku dolowi, z czerwonym szwem srodkowym.
+    plate("robe_back", HIPS, (.5, .035, 1.04), (0, .16, -.55), mat=SHELL, bevel=0, taper=(.65, 1.0))
+    plate("robe_front", HIPS, (.5, .04, 1.02), (0, -.16, -.54), mat=SHELL, bevel=0, taper=(.65, 1.0))
+    plate("robe_seam", HIPS, (.014, .045, .95), (0, -.185, -.54), True, 0)
+    plate("robe_hem", HIPS, (.52, .06, .035), (0, -.162, -1.04), mat=DARK, bevel=0)
+    plate("robe_side_L", HIPS, (.035, .34, .98), (.24, 0, -.52), mat=SHELL, bevel=0, taper=(1.0, .7))
+    plate("robe_side_R", HIPS, (.035, .34, .98), (-.24, 0, -.52), mat=SHELL, bevel=0, taper=(1.0, .7))
+    for side, sign in (("L", 1), ("R", -1)):
+        upper, fore, shin = f"DEF-upper_arm.{side}", f"DEF-forearm.{side}", f"DEF-shin.{side}"
+        piece("shoulder_pad_" + side, upper, api.bm_ico(1, subdiv=1, scale=(.11, .13, .07)), SHELL, (sign * .06, 0, .06))
+        plate("sleeve_" + side, fore, (.42, .2, .2), (sign * .2, 0, 0), mat=SHELL, bevel=.012, taper=(1.0, 1.0))
+        plate("sleeve_flare_" + side, fore, (.12, .3, .26), (sign * .44, 0, 0), mat=SHELL, bevel=.01)
+        plate("sleeve_seam_" + side, fore, (.3, .012, .012), (sign * .2, -.105, 0), True, 0)
+        plate("shin_plate_" + side, shin, (.1, .06, .22), (0, -.06, -.17), mat=DARK, bevel=.008)
+
+
+def _tunnel_rat(api, plate, piece, at):
+    """Szczur tunelowy (Bulwar): zgarbiony, ogromna maska gazowa z filtrem, czerwona latarka czolowa, worek i ogon."""
+    RED, GLOW, DARK = api.RED, api.GLOW, api.DARK
+    piece("hood", HEAD, api.bm_ico(1, subdiv=2, scale=(.15, .165, .14)), DARK, (0, .02, .1))
+    # Maska gazowa wysunieta przed twarz, wielki okragly filtr, dwa swiecace soczewki.
+    piece("mask", HEAD, api.bm_ico(1, subdiv=2, scale=(.13, .13, .13)), RED, (0, -.12, .06))
+    piece("mask_filter", HEAD, api.bm_prism(.16, .1, .1, sides=10, axis="Y", top_at_origin=False), DARK, (0, -.27, .03))
+    piece("filter_cap", HEAD, api.bm_prism(.03, .07, .1, sides=10, axis="Y", top_at_origin=False), AMBER,
+          (0, -.365, .03))
+    for sign, label in ((-1, "R"), (1, "L")):
+        piece("lens_" + label, HEAD, api.bm_prism(.035, .045, .045, sides=8, axis="Y", top_at_origin=False), GLOW,
+              (sign * .06, -.225, .12))
+        # Uszy-klapy kaptura nadaja sylwetce szczurzy zarys.
+        piece("ear_" + label, HEAD, api.bm_ico(1, subdiv=1, scale=(.03, .09, .1)), DARK, (sign * .13, .0, .22))
+    # Latarka czolowa: obudowa i duza czerwona soczewka z lampa nad czolem.
+    piece("lamp_housing", HEAD, api.bm_prism(.1, .06, .045, sides=8, axis="Y", top_at_origin=False), DARK,
+          (0, -.17, .26))
+    piece("lamp_lens", HEAD, api.bm_prism(.025, .07, .07, sides=10, axis="Y", top_at_origin=False), GLOW,
+          (0, -.235, .26))
+    piece("lamp_strap", HEAD, api.bm_prism(.03, .165, .165, sides=12, top_at_origin=False), AMBER, (0, .015, .22))
+    piece("collar", "DEF-neck", api.bm_prism(.09, .1, .12, sides=8), DARK, (0, -.02, .06))
+    plate("chest_plate", CHEST, (.26, .08, .24), (0, -.1, -.02), mat=DARK, bevel=.01)
+    plate("abdomen_plate", BELLY, (.22, .06, .12), (0, -.12, .04), mat=RED, bevel=0)
+    piece("belt", HIPS, api.bm_prism(.06, .14, .14, sides=8), DARK, (0, -.03, .12))
+    # Garb i worek na plecach.
+    piece("hump", CHEST, api.bm_ico(1, subdiv=1, scale=(.2, .17, .15)), DARK, (0, .12, .14))
+    piece("sack", CHEST, api.bm_ico(1, subdiv=2, scale=(.27, .21, .29)), RED, (0, .26, -.08))
+    piece("sack_tie", CHEST, api.bm_prism(.04, .1, .1, sides=8, top_at_origin=False), AMBER, (0, .26, .17))
+    piece("sack_strap", CHEST, api.bm_box(.04, .34, .06), AMBER, (.12, .12, .1))
+    # Ogon: trzy odcinki opadajace i unoszace sie ku koncowi.
+    pts = [(0, .16, -.02), (0, .3, -.2), (0, .5, -.28), (0, .72, -.2)]
+    for i in range(3):
+        piece(f"tail_{i}", HIPS, _along(api, pts[i], pts[i + 1], .035 - i * .008, .027 - i * .008, 5), DARK)
+    for side, sign in (("L", 1), ("R", -1)):
+        upper, fore, thigh, shin = (f"DEF-upper_arm.{side}", f"DEF-forearm.{side}", f"DEF-thigh.{side}",
+                                    f"DEF-shin.{side}")
+        piece("shoulder_pad_" + side, upper, api.bm_ico(1, subdiv=1, scale=(.12, .13, .08)), DARK, (sign * .06, 0, .06))
+        plate("glove_" + side, fore, (.18, .12, .12), (sign * .13, 0, 0), mat=RED, bevel=.01)
+        plate("thigh_plate_" + side, thigh, (.15, .1, .24), (0, -.08, -.16), mat=DARK, bevel=.008)
+        plate("knee_pad_" + side, shin, (.14, .1, .1), (0, -.07, -.01), mat=RED, bevel=.01)
+
+
+def _crusher(api, plate, piece, at):
+    """Miazdzyciel (Kurogane): masywny, ogromne barki, pancerz piersi i plyty na nogach, ciezkie piesci."""
+    RED, GLOW, DARK = api.RED, api.GLOW, api.DARK
+    piece("helmet", HEAD, api.bm_box(.3, .3, .24, bevel=.04, taper_top=(.9, .9)), RED, (0, .01, .1))
+    plate("visor", HEAD, (.2, .03, .028), (0, -.155, .1), True, .004)
+    plate("helmet_crest", HEAD, (.06, .3, .06), (0, 0, .24), mat=DARK, bevel=0)
+    piece("collar", "DEF-neck", api.bm_prism(.1, .17, .2, sides=8), DARK, (0, .01, .05))
+    plate("yoke", CHEST, (.88, .36, .15), (0, -.01, .15), bevel=.03, taper=(.88, .9))
+    plate("chest_plate", CHEST, (.56, .2, .38), (0, -.115, -.04), bevel=.025, taper=(1.12, 1.0))
+    plate("chest_vent", CHEST, (.3, .02, .05), (0, -.22, -.1), mat=DARK, bevel=0)
+    plate("chest_light", CHEST, (.03, .012, .18), (0, -.226, .02), True, 0)
+    plate("back_plate", CHEST, (.46, .12, .38), (0, .13, -.04), mat=DARK, bevel=.02)
+    plate("abdomen_plate", BELLY, (.4, .12, .18), (0, -.13, .04), mat=DARK, bevel=.012)
+    piece("belt", HIPS, api.bm_prism(.09, .22, .22, sides=8), DARK, (0, -.03, .12))
+    plate("belt_buckle", HIPS, (.12, .02, .07), (0, -.24, .08), mat=AMBER, bevel=0)
+    plate("skirt", HIPS, (.46, .05, .2), (0, -.2, -.06), mat=DARK, bevel=.01)
+    for side, sign in (("L", 1), ("R", -1)):
+        upper, fore, thigh, shin = (f"DEF-upper_arm.{side}", f"DEF-forearm.{side}", f"DEF-thigh.{side}",
+                                    f"DEF-shin.{side}")
+        piece("pauldron_" + side, upper, api.bm_ico(1, subdiv=2, scale=(.24, .24, .17)), RED, (sign * .09, 0, .09))
+        plate("pauldron_band_" + side, upper, (.025, .38, .3), (sign * .2, 0, .09), mat=AMBER, bevel=0)
+        plate("gauntlet_" + side, fore, (.3, .22, .22), (sign * .15, 0, 0), bevel=.02)
+        plate("thigh_plate_" + side, thigh, (.26, .17, .32), (0, -.11, -.17), mat=DARK, bevel=.015)
+        plate("knee_pad_" + side, shin, (.22, .15, .16), (0, -.1, -.01), bevel=.015)
+        plate("shin_plate_" + side, shin, (.2, .12, .3), (0, -.08, -.17), mat=DARK, bevel=.012)
+
+
+def _flamer(api, plate, piece, at):
+    """Miotacz (Kurogane): maska z szerokim wizjerem, dwie grube butle na plecach z weze, ognioodporny fartuch."""
+    RED, GLOW, DARK = api.RED, api.GLOW, api.DARK
+    piece("hood", HEAD, api.bm_ico(1, subdiv=2, scale=(.145, .16, .15)), DARK, (0, .015, .1))
+    piece("respirator", HEAD, api.bm_prism(.1, .09, .11, sides=10, axis="Y", top_at_origin=False), RED, (0, -.17, .02))
+    plate("visor", HEAD, (.2, .03, .06), (0, -.15, .105), True, .008)
+    plate("visor_frame", HEAD, (.24, .025, .09), (0, -.14, .105), mat=AMBER, bevel=0)
+    piece("collar", "DEF-neck", api.bm_prism(.09, .11, .14, sides=8), DARK, (0, .01, .06))
+    plate("chest_plate", CHEST, (.34, .1, .3), (0, -.105, -.03), mat=DARK, bevel=.015)
+    plate("abdomen_plate", BELLY, (.28, .08, .15), (0, -.12, .04), mat=RED, bevel=0)
+    piece("belt", HIPS, api.bm_prism(.07, .17, .17, sides=8), DARK, (0, -.03, .12))
+    # Ognioodporny fartuch z ciemnej skory do kolan, bursztynowa lamowka.
+    plate("apron", HIPS, (.34, .035, .7), (0, -.155, -.36), mat=DARK, bevel=0, taper=(.85, 1.0))
+    plate("apron_hem", HIPS, (.35, .04, .035), (0, -.157, -.7), mat=AMBER, bevel=0)
+    # Dwie gerste butle (r .13), kopuly w bursztynie i opaski, ustawione obok siebie, plus waz do dyszy.
+    for sign, label in ((-1, "R"), (1, "L")):
+        piece("tank_" + label, CHEST, api.bm_prism(.62, .13, .13, sides=12, top_at_origin=False,
+                                                  offset=(0, 0, .31)), RED, (sign * .15, .28, -.32))
+        piece("tank_dome_" + label, CHEST, api.bm_ico(.135, subdiv=1, scale=(1, 1, .7)), AMBER, (sign * .15, .28, .3))
+        for k, z in enumerate((-.1, .12)):
+            piece(f"tank_band_{label}{k}", CHEST, api.bm_prism(.05, .14, .14, sides=12, top_at_origin=False), DARK,
+                  (sign * .15, .28, z))
+    plate("tank_rack", CHEST, (.4, .06, .26), (0, .18, -.06), mat=DARK, bevel=0)
+    _hose(api, piece, CHEST, at, None, [
+        ("DEF-head", (.12, .25, -.28)), ("DEF-head", (.24, .15, -.2)), ("DEF-head", (.26, -.02, -.22)),
+        ("DEF-head", (.22, -.14, -.3))], DARK, .022, "hose")
+    piece("pilot_flame", CHEST, api.bm_ico(.045, subdiv=1, scale=(1, 1, 1.5)), AMBER, (.15, .28, .38))
+    for side, sign in (("L", 1), ("R", -1)):
+        upper, fore, shin = f"DEF-upper_arm.{side}", f"DEF-forearm.{side}", f"DEF-shin.{side}"
+        piece("shoulder_pad_" + side, upper, api.bm_ico(1, subdiv=1, scale=(.12, .14, .08)), RED, (sign * .06, 0, .06))
+        plate("glove_" + side, fore, (.2, .13, .13), (sign * .14, 0, 0), mat=DARK, bevel=.01)
+        plate("shin_plate_" + side, shin, (.14, .08, .26), (0, -.065, -.17), mat=RED, bevel=.01)
+        plate("boot_" + side, shin, (.15, .13, .1), (0, -.01, -.33), mat=DARK, bevel=0)
+
+
+def _netter(api, plate, piece, at):
+    """Lapacz (Bulwar): peleryna na ramionach, siec zwinieta u pasa, kaptur; wyrzutnia sieci w rekach."""
+    RED, GLOW, DARK = api.RED, api.GLOW, api.DARK
+    piece("hood", HEAD, api.bm_ico(1, subdiv=2, scale=(.145, .165, .16)), DARK, (0, .02, .1))
+    piece("hood_peak", HEAD, api._enemy_spike(.2, .1), DARK, (0, .1, .24), (-30, 0, 0))
+    plate("hood_face", HEAD, (.14, .03, .12), (0, -.148, .1), mat=RED, bevel=.004)
+    plate("visor", HEAD, (.12, .03, .018), (0, -.165, .11), True, .004)
+    piece("collar", "DEF-neck", api.bm_prism(.1, .1, .14, sides=8), DARK, (0, .01, .06))
+    plate("chest_plate", CHEST, (.32, .09, .28), (0, -.1, -.03), mat=RED, bevel=.012)
+    plate("abdomen_plate", BELLY, (.26, .07, .14), (0, -.12, .04), mat=DARK, bevel=0)
+    # Peleryna: plaszcz sciete na ramionach i za plecami, bursztynowa lamowka.
+    plate("cape_shoulders", CHEST, (.62, .3, .06), (0, .02, .14), mat=DARK, bevel=.01, taper=(.85, .9))
+    plate("cape_back", HIPS, (.5, .035, .86), (0, .17, -.4), mat=DARK, bevel=0, taper=(.7, 1.0))
+    plate("cape_hem", HIPS, (.5, .04, .03), (0, .172, -.82), mat=AMBER, bevel=0)
+    piece("belt", HIPS, api.bm_prism(.07, .17, .17, sides=8), DARK, (0, -.03, .12))
+    # Zwinieta siec u pasa: zwoj z kratka (obrecze) i bursztynowe wiazanie.
+    piece("net_roll", HIPS, api.bm_prism(.3, .09, .09, sides=10, axis="X", top_at_origin=False), AMBER, (.17, -.12, .0))
+    for k in range(3):
+        piece(f"net_hoop_{k}", HIPS, api.bm_prism(.025, .1, .1, sides=10, axis="X", top_at_origin=False), DARK,
+              (.1 + k * .07, -.12, .0))
+    piece("net_weight", HIPS, api.bm_ico(.05, subdiv=1), RED, (.34, -.12, -.05))
+    for side, sign in (("L", 1), ("R", -1)):
+        upper, fore, shin = f"DEF-upper_arm.{side}", f"DEF-forearm.{side}", f"DEF-shin.{side}"
+        piece("shoulder_pad_" + side, upper, api.bm_ico(1, subdiv=1, scale=(.12, .14, .08)), DARK, (sign * .06, 0, .06))
+        plate("bracer_" + side, fore, (.19, .12, .12), (sign * .13, 0, 0), mat=RED, bevel=.01)
+        plate("shin_plate_" + side, shin, (.12, .07, .26), (0, -.06, -.17), mat=DARK, bevel=.01)
+
+
+def _chain_hook(api):
+    """Lancuchowiec zamiast palki: lancuch z ogniw i duzy hak (ostrze haka na -Y)."""
+    import bpy
+
+    objects = bpy.data.objects
+    baton = objects["baton"]
+    for name in ("baton_shaft", "baton_coil", "baton_tip"):
+        bpy.data.objects.remove(objects[name], do_unlink=True)
+    box = api.bm_box
+    parts = [box(.05, .1, .05, center=(0, 0, 0))]
+    for i in range(6):
+        y = -.1 - i * .07
+        parts.append(box(.07, .09, .03, center=(0, y, 0)) if i % 2 else box(.03, .09, .07, center=(0, y, 0)))
+    chain = api.mesh_object("baton_shaft", api.bm_merge(*parts), api.DARK)
+    chain.parent = baton
+    hook = api.mesh_object("baton_coil", api.bm_merge(
+        box(.07, .08, .07, center=(0, -.56, 0)),
+        box(.06, .06, .3, center=(0, -.64, -.1)),
+        box(.06, .26, .06, center=(0, -.74, -.27)),
+        box(.06, .06, .2, center=(0, -.86, -.19)),
+    ), api.RED)
+    hook.parent = baton
+    tip = api.mesh_object("baton_tip", api.bm_box(.05, .05, .09, center=(0, -.86, -.06)), api.GLOW)
+    tip.parent = baton
+    objects["baton_hit"].location.y = -.8
+
+
+def _monk_bell_staff(api):
+    """Mnich zamiast palki: krotki kij z malym dzwonkiem."""
+    import bpy
+
+    objects = bpy.data.objects
+    baton = objects["baton"]
+    for name in ("baton_shaft", "baton_coil", "baton_tip"):
+        bpy.data.objects.remove(objects[name], do_unlink=True)
+    shaft = api.mesh_object("baton_shaft", api.bm_box(.03, .34, .03, center=(0, -.12, 0)), api.DARK)
+    shaft.parent = baton
+    bell = api.mesh_object("baton_tip", api.bm_prism(.09, .02, .06, sides=8, axis="Y", top_at_origin=False,
+                                                     offset=(0, -.33, 0)), SHELL)
+    bell.parent = baton
+    objects["baton_hit"].location.y = -.4
+
+
+def _rat_spike(api):
+    """Szczur zamiast palki: krotki szpikulec z zardzewialym grotem."""
+    import bpy
+
+    objects = bpy.data.objects
+    baton = objects["baton"]
+    for name in ("baton_shaft", "baton_coil", "baton_tip"):
+        bpy.data.objects.remove(objects[name], do_unlink=True)
+    shaft = api.mesh_object("baton_shaft", api.bm_merge(
+        api.bm_box(.045, .14, .045, center=(0, 0, 0)),
+        api.bm_prism(.3, .008, .026, sides=5, axis="Y", top_at_origin=False, offset=(0, -.22, 0)),
+    ), api.DARK)
+    shaft.parent = baton
+    edge = api.mesh_object("baton_tip", api.bm_prism(.06, .006, .014, sides=5, axis="Y", top_at_origin=False,
+                                                     offset=(0, -.41, 0)), api.GLOW)
+    edge.parent = baton
+    objects["baton_hit"].location.y = -.45
+
+
+def _crusher_hammer(api):
+    """Miazdzyciel zamiast palki: dwureczny mlot z dlugim trzonkiem i ciezkim lbem z czerwonymi szwami."""
+    import bpy
+
+    objects = bpy.data.objects
+    baton = objects["baton"]
+    for name in ("baton_shaft", "baton_coil", "baton_tip"):
+        bpy.data.objects.remove(objects[name], do_unlink=True)
+    shaft = api.mesh_object("baton_shaft", api.bm_merge(
+        api.bm_box(.075, 1.25, .075, center=(0, -.3, 0)),
+        api.bm_box(.1, .12, .1, center=(0, .3, 0), bevel=.01),
+        api.bm_box(.1, .08, .1, center=(0, -.05, 0), bevel=.008),
+        api.bm_box(.46, .46, .36, center=(0, -.92, 0), bevel=.02),
+    ), api.DARK)
+    shaft.parent = baton
+    seams = api.mesh_object("baton_coil", api.bm_merge(
+        api.bm_box(.47, .03, .37, center=(0, -.7, 0)),
+        api.bm_box(.47, .03, .37, center=(0, -1.14, 0)),
+    ), api.GLOW)
+    seams.parent = baton
+    face = api.mesh_object("baton_tip", api.bm_box(.5, .07, .32, center=(0, -1.17, 0)), api.RED)
+    face.parent = baton
+    objects["baton_hit"].location.y = -1.15
+
+
+def _flame_nozzle(api):
+    """Miotacz zamiast karabinu: dluga dysza z chwytem, kolnierz, bursztynowy plomyk pilotowy (lufa na -Y)."""
+    box, prism, merge = api.bm_box, api.bm_prism, api.bm_merge
+    body = merge(
+        box(.09, .3, .12, center=(0, -.02, .03), bevel=.008),
+        box(.05, .06, .13, center=(0, .06, -.08)),
+        prism(.5, .04, .055, sides=8, axis="Y", top_at_origin=False, offset=(0, -.45, .05)),
+        prism(.06, .085, .085, sides=10, axis="Y", top_at_origin=False, offset=(0, -.3, .05)),
+        prism(.08, .07, .09, sides=10, axis="Y", top_at_origin=False, offset=(0, -.74, .05)),
+    )
+    return [("rifle_body", body, api.RED),
+            ("rifle_hot", api.bm_ico(.05, center=(0, -.8, .09), subdiv=1, scale=(.8, 1.6, 1.0)), AMBER)]
+
+
+def _net_launcher(api):
+    """Lapacz zamiast karabinu: szeroka lufa z kolnierzem na wylocie i zwinieta siatka (lufa na -Y)."""
+    box, prism, merge = api.bm_box, api.bm_prism, api.bm_merge
+    body = merge(
+        box(.1, .34, .13, center=(0, .0, .02), bevel=.008),
+        box(.05, .06, .12, center=(0, .07, -.08)),
+        prism(.52, .085, .09, sides=12, axis="Y", top_at_origin=False, offset=(0, -.4, .06)),
+        prism(.05, .14, .14, sides=12, axis="Y", top_at_origin=False, offset=(0, -.68, .06)),
+        prism(.04, .12, .12, sides=12, axis="Y", top_at_origin=False, offset=(0, -.32, .06)),
+    )
+    return [("rifle_body", body, api.RED),
+            ("rifle_net", prism(.14, .1, .1, sides=10, axis="Y", top_at_origin=False, offset=(0, -.66, .06)), AMBER),
+            ("rifle_net_hoop", prism(.03, .15, .15, sides=12, axis="Y", top_at_origin=False, offset=(0, -.62, .06)),
+             api.DARK)]
+
+
 def _swap_hand_item(api, remove, parts):
     """Zamienia strzykawke Sanitariusza w rece na element wspierajacego (prosta w osi -Z dloni)."""
     import bpy
@@ -1481,6 +1810,18 @@ def finish(api, archetype):
         _light_cut(api)
     elif archetype == "illusionist":
         _swap_rifle(api, [("rifle_body", _pistol(api), SHELL)], -.26)
+    elif archetype == "chainer":
+        _chain_hook(api)
+    elif archetype == "monk":
+        _monk_bell_staff(api)
+    elif archetype == "tunnelRat":
+        _rat_spike(api)
+    elif archetype == "crusher":
+        _crusher_hammer(api)
+    elif archetype == "flamer":
+        _swap_rifle(api, _flame_nozzle(api), -.8)
+    elif archetype == "netter":
+        _swap_rifle(api, _net_launcher(api), -.72)
 
 
 def _light_cut(api):

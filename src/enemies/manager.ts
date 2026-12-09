@@ -5,6 +5,7 @@ import type { Vec3 } from '../core/math';
 import type { GrabTarget } from '../combat/powers/grabTypes';
 import { MedicFog } from './medic';
 import { OrdnanceSystem } from './ordnance';
+import { PlayerControl } from './playerControl';
 import { SupportHub } from './supportHub';
 import { SwarmCoordinator } from './swarm';
 import { EnemyDirector } from './director';
@@ -49,6 +50,7 @@ export class EnemyManager {
   readonly medicFog: MedicFog;
   readonly ordnance: OrdnanceSystem;
   readonly support: SupportHub;
+  readonly control: PlayerControl;
   readonly swarm = new SwarmCoordinator();
   frozen = false;
   readonly difficulty: DifficultyId;
@@ -133,12 +135,14 @@ export class EnemyManager {
     this.medicFog = new MedicFog(deps, ctx.tuning.enemies.medic);
     this.ordnance = new OrdnanceSystem(ctx, deps, () => this.enemies);
     this.support = new SupportHub(ctx.bus, deps.damage, deps.entities);
+    this.control = new PlayerControl(ctx.bus, deps.damage);
     this.deps = {
       ...deps,
       medicFog: this.medicFog,
       allies: () => this.allyViews(),
       ordnance: this.ordnance,
       support: this.support,
+      control: this.control,
       swarm: this.swarm,
       difficulty: profile,
       targetForward: () => {
@@ -280,6 +284,7 @@ export class EnemyManager {
     this.medicFog.step(dt);
     if (this.frozen) return;
     this.ordnance.step(dt);
+    this.control.step(dt);
     this.stealth?.step(dt);
     this.hunt?.step(dt);
     const count = this.enemies.length;
@@ -342,6 +347,7 @@ export class EnemyManager {
     this.medicFog.clear();
     this.ordnance.clear();
     this.support.clear();
+    this.control.clear();
     this.swarm.clear();
     this.stealth?.dispose();
     this.stealth = undefined;
@@ -356,6 +362,7 @@ export class EnemyManager {
     this.despawnAll();
     this.ordnance.dispose();
     this.support.dispose();
+    this.control.dispose();
     this.director?.dispose();
     this.hunt?.dispose();
   }

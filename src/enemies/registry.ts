@@ -72,6 +72,14 @@ function definitionFor(
     definition.salvo.telegraphS *= profile.telegraph;
     definition.salvo.everyS *= profile.burstBreak;
   }
+  // B-Z19: zapowiedzi haka, fali i włazu skalują się jak zwykłe zapowiedzi, odnowienia jak przerwa między seriami.
+  for (const move of [definition.pull, definition.shockwave]) {
+    if (!move) continue;
+    move.windupS *= profile.telegraph;
+    move.cooldownS *= profile.burstBreak;
+  }
+  if (definition.burrow) definition.burrow.warnS *= profile.telegraph;
+  if (definition.dodge) definition.dodge.cooldownS *= profile.burstBreak;
   for (const phase of definition.boss?.phases ?? [])
     for (const pattern of phase.patterns) {
       pattern.telegraphS *= profile.telegraph;
