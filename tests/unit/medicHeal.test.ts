@@ -17,6 +17,8 @@ function ally(id: number, x: number, health: number, extra = {}): AllyView {
     maxHealth: 100,
     boss: false,
     chestY: 1,
+    defId: 'helixGuard',
+    kind: 'gunner',
     ...extra,
   };
 }

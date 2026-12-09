@@ -175,6 +175,10 @@
         {
           "enemy": "bomber",
           "count": 2
+        },
+        {
+          "enemy": "warden",
+          "count": 1
         }
       ]
     },
@@ -207,6 +211,10 @@
         },
         {
           "enemy": "minelayer",
+          "count": 1
+        },
+        {
+          "enemy": "signaler",
           "count": 1
         }
       ]
@@ -245,6 +253,10 @@
         {
           "enemy": "bombDrone",
           "count": 1
+        },
+        {
+          "enemy": "caller",
+          "count": 1
         }
       ]
     },
@@ -281,6 +293,10 @@
         },
         {
           "enemy": "ram",
+          "count": 1
+        },
+        {
+          "enemy": "engineer",
           "count": 1
         }
       ]
@@ -323,6 +339,10 @@
         {
           "enemy": "rocketeer",
           "count": 1
+        },
+        {
+          "enemy": "shieldDrone",
+          "count": 1
         }
       ]
     },
@@ -359,6 +379,14 @@
         },
         {
           "enemy": "mortarman",
+          "count": 1
+        },
+        {
+          "enemy": "warden",
+          "count": 1
+        },
+        {
+          "enemy": "engineer",
           "count": 1
         }
       ]

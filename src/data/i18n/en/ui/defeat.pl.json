@@ -50,6 +50,12 @@
       "label": "Turret",
       "tips": ["Break line of sight and attack from cover."]
     },
+    "support": {
+      "label": "Enemy support",
+      "tips": [
+        "Kill the support unit first: its shield, aura, drones and turrets go down with it."
+      ]
+    },
     "medic": {
       "label": "Helixa medic",
       "tips": [

@@ -37,6 +37,11 @@ ROLE = {
     "mortarman": "gunner",
     "rocketeer": "gunner",
     "minelayer": "gunner",
+    # B-Z15: wsparcie (tarcza, aura, przyzwanie, wiezyczka), humanoidy z klipami Sanitariusza
+    "warden": "helix_medic",
+    "signaler": "helix_medic",
+    "caller": "helix_medic",
+    "engineer": "helix_medic",
 }
 MODELS = tuple(f"enemy_{name}" for name in (*ROLE, "hacker", "crawler"))
 SHELL = "mat_helix_shell"  # biel (motyw `helixShell`), tu jako biel korporacyjna / ochrony
@@ -104,6 +109,10 @@ def dress(api, archetype, plate, piece, at):
         "mortarman": _mortarman,
         "rocketeer": _rocketeer,
         "minelayer": _minelayer,
+        "warden": _warden,
+        "signaler": _signaler,
+        "caller": _caller,
+        "engineer": _engineer,
     }[archetype](api, plate, piece, at)
 
 
@@ -940,6 +949,194 @@ def _minelayer(api, plate, piece, at):
         plate("shin_plate_" + side, shin, (.11, .07, .2), (0, -.06, -.17), bevel=.008)
 
 
+# --------------------------------------------------------------------------- B-Z15: wsparcie
+
+def _support_limbs(api, plate, mat, glove, shin_mat=None):
+    """Wspolne plyty rak i nog wspierajacych: naramienniki z pancerza, przedramiona, golenie."""
+    for side, sign in (("L", 1), ("R", -1)):
+        upper, fore, thigh, shin = (f"DEF-upper_arm.{side}", f"DEF-forearm.{side}", f"DEF-thigh.{side}",
+                                    f"DEF-shin.{side}")
+        plate("bracer_" + side, fore, (.17, .11, .11), (sign * .13, 0, 0), mat=glove, bevel=.01)
+        plate("thigh_plate_" + side, thigh, (.17, .11, .26), (0, -.09, -.17), mat=mat, bevel=.01)
+        plate("shin_plate_" + side, shin, (.13, .08, .26), (0, -.065, -.17), mat=shin_mat or mat, bevel=.01)
+
+
+def _warden(api, plate, piece, at):
+    """Oslaniacz (Orbis: biel i zielen): smukly, wielki pionowy dysk-emiter na plecach tworzy aureole nad barkami."""
+    RED, GLOW, DARK = api.RED, api.GLOW, api.DARK
+    piece("helmet", HEAD, api.bm_ico(1, subdiv=2, scale=(.125, .145, .155)), SHELL, (0, .01, .105))
+    plate("visor", HEAD, (.15, .03, .028), (0, -.145, .115), mat=GREEN, bevel=.005)
+    plate("helmet_crest", HEAD, (.025, .2, .06), (0, 0, .255), mat=GREEN, bevel=0)
+    piece("collar", "DEF-neck", api.bm_prism(.09, .08, .1, sides=8), DARK, (0, .01, .06))
+    plate("chest_plate", CHEST, (.32, .1, .3), (0, -.105, -.03), mat=SHELL, bevel=.018)
+    plate("chest_stripe", CHEST, (.045, .02, .3), (0, -.165, -.03), mat=GREEN, bevel=0)
+    plate("chest_emitter", CHEST, (.1, .03, .1), (0, -.175, .05), mat=GREEN, bevel=.005)
+    plate("abdomen_plate", BELLY, (.24, .08, .15), (0, -.12, .04), mat=DARK, bevel=.01)
+    piece("belt", HIPS, api.bm_prism(.07, .16, .16, sides=8), DARK, (0, -.03, .12))
+    # Dysk-emiter: pionowy bialy talerz z zielona obrecza i jasnym rdzeniem; wystaje ponad barki.
+    piece("emitter_mount", CHEST, api.bm_box(.12, .22, .34, bevel=.01), DARK, (0, .17, .04))
+    piece("emitter_rim", CHEST, api.bm_prism(.03, .46, .46, sides=20, axis="Y", top_at_origin=False), GREEN,
+          (0, .32, .34))
+    piece("emitter_disc", CHEST, api.bm_prism(.06, .42, .42, sides=20, axis="Y", top_at_origin=False), SHELL,
+          (0, .29, .34))
+    piece("emitter_dish", CHEST, api.bm_prism(.05, .26, .26, sides=16, axis="Y", top_at_origin=False), DARK,
+          (0, .325, .34))
+    piece("emitter_core", CHEST, api.bm_ico(.12, subdiv=1), GREEN, (0, .35, .34))
+    for k, angle in enumerate((0, 90, 180, 270)):
+        a = math.radians(angle)
+        piece(f"emitter_node_{k}", CHEST, api.bm_ico(.038, subdiv=1), GREEN,
+              (math.sin(a) * .46, .29, .34 + math.cos(a) * .46))
+    for side, sign in (("L", 1), ("R", -1)):
+        upper = f"DEF-upper_arm.{side}"
+        plate("shoulder_pad_" + side, upper, (.17, .17, .09), (sign * .09, 0, .08), mat=SHELL, bevel=.012)
+        plate("shoulder_line_" + side, upper, (.172, .172, .02), (sign * .09, 0, .135), mat=GREEN, bevel=0)
+    _support_limbs(api, plate, SHELL, GREEN)
+
+
+def _signaler(api, plate, piece, at):
+    """Sygnalista (Kurogane: bursztyn): wysoki drag ze sztandarem na plecach, megafon w rece, szewrony na piersi."""
+    RED, GLOW, DARK = api.RED, api.GLOW, api.DARK
+    piece("helmet", HEAD, api.bm_ico(1, subdiv=2, scale=(.14, .15, .14)), DARK, (0, .01, .1))
+    plate("visor", HEAD, (.2, .03, .04), (0, -.15, .105), mat=AMBER, bevel=.006)
+    plate("helmet_crest", HEAD, (.035, .22, .07), (0, 0, .255), mat=AMBER, bevel=0)
+    piece("collar", "DEF-neck", api.bm_prism(.09, .1, .12, sides=8), DARK, (0, .01, .06))
+    plate("chest_plate", CHEST, (.42, .12, .32), (0, -.11, -.03), mat=DARK, bevel=.015)
+    for k in range(3):
+        plate(f"chest_chevron_{k}", CHEST, (.26, .025, .045), (0, -.178, .05 - k * .085), mat=AMBER, bevel=0)
+    plate("abdomen_plate", BELLY, (.28, .08, .16), (0, -.125, .04), mat=DARK, bevel=.01)
+    piece("belt", HIPS, api.bm_prism(.07, .17, .17, sides=8), DARK, (0, -.03, .12))
+    plate("sash", HIPS, (.08, .03, .5), (.1, -.17, -.12), mat=AMBER, bevel=0)
+    # Sztandar: dluga zerdz na plecach z szerokim, bursztynowym proporcem po lewej stronie, widocznym z frontu.
+    height = 1.7
+    piece("flag_pole", CHEST, api.bm_prism(height, .016, .02, sides=6, top_at_origin=False, offset=(0, 0, height / 2)),
+          DARK, (.14, .2, -.42))
+    piece("flag_finial", CHEST, api.bm_ico(.045, subdiv=1), AMBER, (.14, .2, -.42 + height + .03))
+    piece("flag_cloth", CHEST, _panel(.025, [(0, 0), (.62, .035), (.55, .2), (.62, .36), (0, .4)]), AMBER,
+          (.15, .2, -.42 + height - .45), (0, 0, 0))
+    piece("flag_emblem", CHEST, _panel(.03, [(0, 0), (.16, 0), (.16, .16), (0, .16)]), DARK,
+          (.22, .2, -.42 + height - .35))
+    piece("flag_mount", CHEST, api.bm_box(.12, .1, .24, bevel=.01), DARK, (.14, .16, -.28))
+    for side, sign in (("L", 1), ("R", -1)):
+        upper = f"DEF-upper_arm.{side}"
+        piece("shoulder_pad_" + side, upper, api.bm_ico(1, subdiv=1, scale=(.12, .14, .08)), DARK, (sign * .07, 0, .07))
+        plate("epaulette_" + side, upper, (.2, .2, .03), (sign * .08, 0, .14), mat=AMBER, bevel=0)
+    _support_limbs(api, plate, DARK, AMBER)
+
+
+def _caller(api, plate, piece, at):
+    """Wzywacz (Orbis): stacja dokujaca na plecach z dwoma wyraznymi dronami po bokach i wysoka antena."""
+    RED, GLOW, DARK = api.RED, api.GLOW, api.DARK
+    piece("helmet", HEAD, api.bm_ico(1, subdiv=2, scale=(.13, .145, .145)), SHELL, (0, .01, .1))
+    plate("visor", HEAD, (.17, .03, .03), (0, -.145, .105), mat=GREEN, bevel=.005)
+    piece("headset_arm", HEAD, api.bm_box(.03, .03, .26, bevel=.005), DARK, (.15, -.02, .0))
+    piece("headset_mic", HEAD, api.bm_prism(.09, .012, .012, sides=6, axis="Y", top_at_origin=False), DARK,
+          (.13, -.1, -.065))
+    piece("headset_tip", HEAD, api.bm_ico(.025, subdiv=1), GREEN, (.13, -.155, -.065))
+    piece("collar", "DEF-neck", api.bm_prism(.09, .08, .1, sides=8), DARK, (0, .01, .06))
+    plate("chest_plate", CHEST, (.34, .1, .3), (0, -.105, -.03), mat=SHELL, bevel=.018)
+    plate("chest_stripe", CHEST, (.2, .02, .04), (0, -.165, .03), mat=GREEN, bevel=0)
+    plate("chest_stripe_low", CHEST, (.2, .02, .04), (0, -.165, -.06), mat=GREEN, bevel=0)
+    plate("abdomen_plate", BELLY, (.24, .08, .15), (0, -.12, .04), mat=DARK, bevel=.01)
+    piece("belt", HIPS, api.bm_prism(.07, .16, .16, sides=8), DARK, (0, -.03, .12))
+    # Stacja dokujaca: skrzynia na plecach, szeroka belka na wysokosci barkow i dwa drony widoczne z boku.
+    piece("dock", CHEST, api.bm_box(.34, .2, .4, bevel=.012), DARK, (0, .2, -.06))
+    piece("dock_beam", CHEST, api.bm_box(1.1, .07, .07, bevel=.008), SHELL, (0, .22, .22))
+    piece("dock_lamp", CHEST, api.bm_box(.2, .03, .05), GREEN, (0, .3, .02))
+    for sign, label in ((-1, "R"), (1, "L")):
+        x = sign * .52
+        piece("dock_cradle_" + label, CHEST, api.bm_box(.3, .26, .05, bevel=.006), DARK, (x, .22, .205))
+        piece("dock_drone_" + label, CHEST, api.bm_ico(.15, subdiv=1, scale=(1, 1, .6)), SHELL, (x, .22, .3))
+        piece("dock_drone_eye_" + label, CHEST, api.bm_ico(.055, subdiv=1), GLOW, (x, .09, .3))
+        piece("dock_clamp_" + label, CHEST, api.bm_box(.22, .05, .05, bevel=.005), DARK, (x, .22, .42))
+    # Antena z jarzacym czubkiem (zapowiedz przyzwania); widok dodaje swiatlo w jej czubku.
+    piece("antenna", CHEST, api.bm_prism(.78, .012, .02, sides=6, top_at_origin=False, offset=(0, 0, .39)), DARK,
+          (.12, .27, .1))
+    piece("antenna_tip", CHEST, api.bm_ico(.04, subdiv=1), GLOW, (.12, .27, .9))
+    piece("antenna_ring", CHEST, api.bm_prism(.02, .06, .06, sides=8, top_at_origin=False), GREEN, (.12, .27, .62))
+    for side, sign in (("L", 1), ("R", -1)):
+        upper = f"DEF-upper_arm.{side}"
+        plate("shoulder_pad_" + side, upper, (.16, .16, .08), (sign * .09, 0, .08), mat=SHELL, bevel=.012)
+    _support_limbs(api, plate, SHELL, GREEN)
+
+
+def _engineer(api, plate, piece, at):
+    """Inzynier (Bulwar): spawalniczy helm z podniesiona szyba, skrzynia narzedzi z wystajacymi kluczami, pas z kieszeniami."""
+    RED, GLOW, DARK = api.RED, api.GLOW, api.DARK
+    piece("helmet", HEAD, api.bm_ico(1, subdiv=2, scale=(.16, .17, .15)), RED, (0, .01, .1))
+    plate("welding_visor", HEAD, (.27, .1, .02), (0, -.145, .22), mat=DARK, bevel=.006, taper=(1.0, 1.0))
+    plate("visor_slit", HEAD, (.24, .04, .06), (0, -.168, .115), mat=AMBER, bevel=.004)
+    plate("visor_hinge", HEAD, (.28, .1, .03), (0, -.1, .27), mat=AMBER, bevel=0)
+    plate("jaw_guard", HEAD, (.17, .06, .08), (0, -.105, .035), mat=DARK, bevel=.01, taper=(1.2, 1.0))
+    piece("collar", "DEF-neck", api.bm_prism(.09, .11, .13, sides=8), DARK, (0, .01, .06))
+    plate("chest_plate", CHEST, (.46, .13, .34), (0, -.11, -.035), bevel=.02, taper=(1.05, 1.0))
+    for k in range(4):
+        plate(f"chest_hazard_{k}", CHEST, (.07, .03, .05), (-.15 + k * .1, -.18, -.16), mat=AMBER, bevel=0)
+    plate("abdomen_plate", BELLY, (.32, .09, .16), (0, -.13, .04), mat=DARK, bevel=.01)
+    piece("belt", HIPS, api.bm_prism(.08, .18, .18, sides=8), DARK, (0, -.03, .12))
+    for sign, label in ((-1, "R"), (1, "L")):
+        piece("belt_pouch_" + label, HIPS, api.bm_box(.12, .1, .13, bevel=.008), AMBER, (sign * .2, -.12, .02))
+    # Skrzynia narzedzi na plecach: duza, ciemna, z bursztynowym uchwytem; z gory sterczy klucz, mlotek i butla.
+    piece("toolbox", CHEST, api.bm_box(.72, .3, .66, bevel=.015), DARK, (0, .28, .06))
+    piece("toolbox_lid", CHEST, api.bm_box(.74, .32, .06, bevel=.01), RED, (0, .28, .4))
+    piece("toolbox_handle", CHEST, api.bm_box(.36, .05, .05), AMBER, (0, .28, .48))
+    piece("toolbox_clasp", CHEST, api.bm_box(.09, .03, .1), AMBER, (0, .12, .1))
+    piece("wrench_shaft", CHEST, api.bm_prism(.6, .018, .02, sides=6, top_at_origin=False, offset=(0, 0, .3)), DARK,
+          (-.24, .28, .4), (0, -8, 0))
+    piece("wrench_head", CHEST, api.bm_box(.14, .05, .09, bevel=.008), AMBER, (-.285, .28, 1.0), (0, -8, 0))
+    piece("hammer_shaft", CHEST, api.bm_prism(.5, .016, .018, sides=6, top_at_origin=False, offset=(0, 0, .25)), DARK,
+          (.26, .28, .4), (0, 10, 0))
+    piece("hammer_head", CHEST, api.bm_box(.16, .07, .07, bevel=.008), RED, (.31, .28, .9), (0, 10, 0))
+    piece("gas_bottle", CHEST, api.bm_prism(.55, .06, .065, sides=10, top_at_origin=False, offset=(0, 0, .275)),
+          AMBER, (.0, .48, .0))
+    piece("gas_valve", CHEST, api.bm_ico(.05, subdiv=1), DARK, (0, .48, .58))
+    for side, sign in (("L", 1), ("R", -1)):
+        upper = f"DEF-upper_arm.{side}"
+        piece("shoulder_pad_" + side, upper, api.bm_ico(1, subdiv=2, scale=(.14, .15, .1)), RED, (sign * .07, 0, .07))
+        plate("shoulder_band_" + side, upper, (.16, .16, .03), (sign * .08, 0, .13), mat=AMBER, bevel=0)
+    _support_limbs(api, plate, RED, DARK)
+
+
+def _swap_hand_item(api, remove, parts):
+    """Zamienia strzykawke Sanitariusza w rece na element wspierajacego (prosta w osi -Z dloni)."""
+    import bpy
+
+    objects = bpy.data.objects
+    hand = objects["hand_R"]
+    for name in remove:
+        if name in objects:
+            bpy.data.objects.remove(objects[name], do_unlink=True)
+    for name, bm, mat, loc in parts:
+        api._enemy_local(name, bm, mat, hand, loc)
+
+
+def _support_hand(api, archetype):
+    prism = api.bm_prism
+    if archetype == "warden":
+        _swap_hand_item(api, ("syringe", "syringe_plunger"), [
+            ("wand", prism(.36, .014, .016, sides=6, top_at_origin=False, offset=(0, 0, -.16)), api.DARK, (0, 0, 0)),
+            ("wand_tip", api.bm_ico(.05, subdiv=1), GREEN, (0, 0, -.36)),
+        ])
+    elif archetype == "signaler":
+        _swap_hand_item(api, ("syringe", "syringe_plunger"), [
+            ("megaphone_grip", api.bm_box(.04, .05, .1), api.DARK, (0, 0, -.02)),
+            ("megaphone", prism(.26, .035, .125, sides=10, top_at_origin=False, offset=(0, 0, -.2)), AMBER, (0, 0, 0)),
+            ("megaphone_mouth", prism(.02, .11, .11, sides=10, top_at_origin=False, offset=(0, 0, -.335)), api.DARK,
+             (0, 0, 0)),
+        ])
+    elif archetype == "caller":
+        _swap_hand_item(api, ("syringe", "syringe_plunger"), [
+            ("pad", api.bm_box(.16, .02, .12, bevel=.004), api.DARK, (0, 0, -.1)),
+            ("pad_screen", api.bm_box(.13, .01, .09), GREEN, (0, -.012, -.1)),
+        ])
+    elif archetype == "engineer":
+        _swap_hand_item(api, ("syringe", "syringe_plunger"), [
+            ("torch_grip", api.bm_box(.045, .06, .12), api.DARK, (0, 0, -.03)),
+            ("torch_barrel", prism(.28, .016, .022, sides=6, top_at_origin=False, offset=(0, 0, -.2)), api.DARK,
+             (0, 0, 0)),
+            ("torch_tip", api.bm_ico(.045, subdiv=1), AMBER, (0, 0, -.36)),
+        ])
+
+
 def _held_grenade(api):
     """Granat w rece zamiast karabinu: kula z bursztynowa obrecza, zawleczka i lyzka (lufa na -Y)."""
     return [("rifle_body", api.bm_merge(
@@ -1172,6 +1369,8 @@ def finish(api, archetype):
         bpy.data.objects["muzzle"].location = (0, -.86, .13)
     elif archetype == "minelayer":
         _swap_rifle(api, _held_mine(api), -.14)
+    elif archetype in ("warden", "signaler", "caller", "engineer"):
+        _support_hand(api, archetype)
 
 
 def _hunter_blade(api):

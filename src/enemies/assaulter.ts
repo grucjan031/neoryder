@@ -30,6 +30,7 @@ import { EnemyBody } from './enemyBody';
 import { resolveWallSlam } from './enemyWallImpact';
 import { canKnockDown, knockdownFrame, stunDuration } from './enemyKnockdown';
 import { clearWorld, playerThreatens } from './tactics';
+import { attackRate } from './supportAura';
 import { physicsArena } from './lindPatterns';
 import type { LindArena } from './lindPatterns';
 import type {
@@ -396,7 +397,8 @@ export class Assaulter implements Enemy {
           : (this.definition.attackTags ?? ['#melee']),
         lifetimeS: this.definition.swingActiveS,
       });
-    if (state === 'recovery') this.cooldown = this.definition.cooldownS;
+    if (state === 'recovery')
+      this.cooldown = this.definition.cooldownS / attackRate(this.stats);
   }
 
   private releaseToken(): void {

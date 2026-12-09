@@ -20,6 +20,7 @@ import { perceptionView } from './perceptionView';
 import { overheadBar } from './overheadBar';
 import type { OverheadBarOptions } from './overheadBar';
 import { HealBeamView } from './healBeamView';
+import { SupportView } from './supportView';
 
 export interface EnemyViewLike {
   readonly root: Object3D;
@@ -104,6 +105,15 @@ export function createEnemyView(
   const heal = enemy.definition.heal
     ? new HealBeamView(enemy, view.root)
     : undefined;
+  const d = enemy.definition;
+  const supportTop = d.body ? d.body.centerY + d.body.height / 2 : 1.8;
+  const support =
+    d.shieldAlly?.variant === 'bubble' ||
+    d.aura ||
+    d.summonAllies ||
+    d.deployTurret
+      ? new SupportView(enemy, view.root, supportTop)
+      : undefined;
   const geometry = new RingGeometry(0.16, 0.21, 4);
   const red = new Color(0xff3028);
   const white = new Color(0xffd8bd);
@@ -150,12 +160,13 @@ export function createEnemyView(
   const render = view.render.bind(view);
   // Znacznik dopinamy do tej samej instancji: wywołujący (i testy) widzą DroneView/EnemyView.
   return Object.assign(view, {
-    ...(perception || bar || moves || heal
+    ...(perception || bar || moves || heal || support
       ? {
           render(alpha: number, frameDt?: number) {
             render(alpha, frameDt);
             moves?.render(alpha);
             heal?.render(alpha, frameDt ?? 0);
+            support?.render(alpha, frameDt ?? 0);
             perception?.render();
             bar?.render(frameDt ?? 0);
           },
@@ -177,6 +188,7 @@ export function createEnemyView(
       perception?.dispose();
       bar?.dispose();
       heal?.dispose();
+      support?.dispose();
       marker.removeFromParent();
       geometry.dispose();
       material.dispose();

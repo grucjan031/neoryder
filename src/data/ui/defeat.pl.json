@@ -48,6 +48,12 @@
         "Przerwij linię ostrzału. Atakuj z osłony zamiast stać przed lufą."
       ]
     },
+    "support": {
+      "label": "Wsparcie wroga",
+      "tips": [
+        "Zabij najpierw wspierającego: tarcza, aura, drony i wieżyczki znikają razem z nim."
+      ]
+    },
     "medic": {
       "label": "Sanitariusz Helixy",
       "tips": [

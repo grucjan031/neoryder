@@ -15,6 +15,9 @@ import type { Vec3 } from '../core/math';
 import { Stats } from '../core/stats';
 import { detonateBlast } from './explosion';
 import { clearWorld } from './tactics';
+import { attackRate } from './supportAura';
+import { pickScreenAnchor, screenPoint } from './supportPick';
+import type { EntityId } from '../core/events';
 import { CollisionGroup, interactionGroups } from '../physics';
 import { droneFields, gunnerFields } from './enemySchema';
 import type { EnemyDefinition } from './enemySchema';
@@ -79,6 +82,11 @@ export class Drone implements Enemy {
   private token = false;
   private fuseS = 0;
   private readonly weavePhase: number;
+  /** B-Z15: dron-tarcza — przypisany sojusznik (`anchorId`) i odliczanie do zmiany przypisania. */
+  private readonly screen;
+  private anchorId: EntityId | null = null;
+  private reassignS = 0;
+  private screenScale = 1;
 
   constructor(
     protected readonly ctx: Pick<GameContext, 'bus' | 'rng' | 'tuning'>,
@@ -87,6 +95,10 @@ export class Drone implements Enemy {
     position: Vec3,
   ) {
     this.ranged = gunnerFields.parse(definition);
+    this.screen =
+      definition.shieldAlly?.variant === 'screen'
+        ? definition.shieldAlly
+        : undefined;
     this.flight = droneFields.parse(definition.drone);
     if (!deps.projectiles) throw new Error('Dron wymaga ProjectileSystem.');
     this.projectiles = deps.projectiles;
@@ -180,7 +192,7 @@ export class Drone implements Enemy {
   }
 
   protected get cooldownS(): number {
-    return this.definition.cooldownS;
+    return this.definition.cooldownS / attackRate(this.stats);
   }
 
   protected transition(state: EnemyState): void {
@@ -328,6 +340,7 @@ export class Drone implements Enemy {
     const distance = Math.hypot(dx, dz);
     const kamikaze = this.flight.kamikaze;
     if (kamikaze) return this.stepKamikaze(dt, target, kamikaze);
+    if (this.screen) return this.stepScreen(dt, target, this.screen);
     const los = target !== null && this.hasLos(target.position);
     if (s.state === 'stunned') {
       if (s.stateTimeS + epsilon >= this.stunS)
@@ -469,6 +482,142 @@ export class Drone implements Enemy {
     s.speed = moved / dt;
     s.distance += moved;
     updateBodyPose(this.previous, s, d.turnRateDegS, dt, settings);
+  }
+
+  /**
+   * Dron-tarcza (B-Z15): wisi `standoffM` przed przypisanym sojusznikiem, na linii sojusznik → gracz,
+   * na wysokości jego piersi. Nie strzela; jego hurtbox i HP zasłaniają linię strzału. Zagłuszony (EMP)
+   * traci kontakt z sojusznikiem i opada na `offHeightM` nad podłoże, czyli schodzi z linii strzału.
+   */
+  private stepScreen(
+    dt: number,
+    target: ReturnType<EnemyDependencies['getTarget']>,
+    cfg: Extract<
+      NonNullable<EnemyDefinition['shieldAlly']>,
+      { variant: 'screen' }
+    >,
+  ): void {
+    const s = this.current;
+    const settings = this.ctx.tuning.enemies;
+    const scale = this.flight.locomotionScale ?? 1;
+    const hub = this.deps.support;
+    const allies = this.deps.allies?.() ?? [];
+    const jammed = this.deps.statuses?.has(this.id, 'jammed') ?? false;
+    const floor = this.altitude - this.flight.hoverHeightM;
+    // Wyłączony panel leży przy ziemi: jego hurtbox maleje i nie zasłania już piersi sojusznika.
+    const panel = jammed ? 0.4 : 1;
+    if (panel !== this.screenScale) {
+      this.hurtbox.setRadius(this.flight.radiusM * panel);
+      this.screenScale = panel;
+    }
+    this.reassignS = Math.max(0, this.reassignS - dt);
+    if (this.anchorId !== null) {
+      const ally = allies.find((a) => a.id === this.anchorId);
+      const lost =
+        !ally ||
+        Math.hypot(
+          ally.position.x - s.position.x,
+          ally.position.z - s.position.z,
+        ) >
+          cfg.rangeM * 2;
+      if (lost) {
+        hub?.releaseScreen(this.id);
+        this.anchorId = null;
+        this.reassignS = 0;
+      }
+    }
+    if (this.anchorId === null && this.reassignS <= 0 && !jammed) {
+      const pick = pickScreenAnchor(
+        { id: this.id, defId: this.definition.id },
+        s.position,
+        allies,
+        cfg.rangeM,
+        (id) => hub?.isScreened(id) ?? false,
+      );
+      if (pick && hub?.claimScreen(this.id, pick.id)) this.anchorId = pick.id;
+      else this.reassignS = cfg.reassignS;
+    }
+    const anchor = allies.find((a) => a.id === this.anchorId);
+    let goal: Vec3 | null = null;
+    if (jammed)
+      goal = { x: s.position.x, y: floor + cfg.offHeightM, z: s.position.z };
+    else if (anchor) {
+      const point = screenPoint(
+        anchor.position,
+        target?.position ?? null,
+        cfg.standoffM,
+      );
+      goal = {
+        x: point.x,
+        y: Math.max(
+          floor + this.flight.radiusM,
+          anchor.position.y + anchor.chestY,
+        ),
+        z: point.z,
+      };
+    }
+    if (s.state === 'stunned') {
+      if (s.stateTimeS + epsilon >= this.stunS) this.transition('reposition');
+    } else if (s.state === 'idle') this.transition('reposition');
+    let vx = 0,
+      vy = 0,
+      vz = 0;
+    if (goal && s.state !== 'stunned') {
+      const x = goal.x - s.position.x,
+        y = goal.y - s.position.y,
+        z = goal.z - s.position.z;
+      const distance = Math.hypot(x, y, z);
+      const speed = Math.min(
+        this.stats.get('moveSpeed'),
+        arrivalSpeed(distance, settings.brakingMps2 * scale, dt),
+      );
+      const ratio = speed / Math.max(distance, epsilon);
+      vx = x * ratio;
+      vy = y * ratio;
+      vz = z * ratio;
+    } else if (!jammed && s.state !== 'stunned') {
+      vy = Math.max(
+        -1,
+        Math.min(1, (this.altitude - s.position.y) / Math.max(dt, epsilon)),
+      );
+    }
+    if (target && !jammed) {
+      const yaw = Math.atan2(
+        target.position.x - s.position.x,
+        target.position.z - s.position.z,
+      );
+      const delta = Math.atan2(Math.sin(yaw - s.yaw), Math.cos(yaw - s.yaw));
+      const turn = ((this.definition.turnRateDegS * Math.PI) / 180) * dt;
+      s.yaw += Math.max(-turn, Math.min(turn, delta));
+    }
+    steerVelocity(
+      this.velocity,
+      vx,
+      vz,
+      settings.accelerationMps2 * scale,
+      settings.brakingMps2 * scale,
+      dt,
+    );
+    const moved = this.move({
+      x: (this.velocity.x + this.impulse.x) * dt,
+      y: (vy + this.impulse.y) * dt,
+      z: (this.velocity.z + this.impulse.z) * dt,
+    });
+    if (this.deps.damage.health(this.id)?.dead) return;
+    const damping = Math.exp(-this.flight.knockbackDamping * dt);
+    this.impulse.x *= damping;
+    this.impulse.y *= damping;
+    this.impulse.z *= damping;
+    s.speed = moved / dt;
+    s.distance += moved;
+    s.support = { screen: { anchor: this.anchorId, off: jammed } };
+    updateBodyPose(
+      this.previous,
+      s,
+      this.definition.turnRateDegS,
+      dt,
+      settings,
+    );
   }
 
   /** Dron kamikaze: lot wprost na cel (z lekkim wężykiem), wybuch przy celu albo po zapalniku. */
@@ -761,6 +910,7 @@ export class Drone implements Enemy {
     if (this.token) this.deps.director?.releaseToken(this.id);
     this.token = false;
     for (const off of this.off.splice(0)) off();
+    this.deps.support?.releaseScreen(this.id);
     this.deps.hurtboxes.removeEntity(this.id);
     this.deps.damage.unregister(this.id);
     this.deps.entities.destroy(this.id);

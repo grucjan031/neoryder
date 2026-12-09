@@ -12,6 +12,7 @@ import { EnemyBody } from './enemyBody';
 import { resolveWallSlam } from './enemyWallImpact';
 import { canKnockDown, knockdownFrame, stunDuration } from './enemyKnockdown';
 import { clearWorld } from './tactics';
+import { attackRate } from './supportAura';
 import type { OrdnanceTarget } from './ordnance';
 import type {
   Enemy,
@@ -316,7 +317,10 @@ export class Gunner implements Enemy {
 
   /** Przerwa po serii; Minerka stawia miny co `intervalS`. */
   private cooldownS(): number {
-    return this.definition.mines?.intervalS ?? this.definition.cooldownS;
+    return (
+      (this.definition.mines?.intervalS ?? this.definition.cooldownS) /
+      attackRate(this.stats)
+    );
   }
 
   /** Obrażenia ładunku przeskalowane jak pocisk (poziom zagrożenia, trudność). */

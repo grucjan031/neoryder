@@ -3,6 +3,7 @@ import type { Vec3 } from '../core/math';
 import { Drone } from './drone';
 import { Turret } from './turret';
 import { Medic } from './medic';
+import { Supporter } from './support';
 import { Hacker } from './hacker';
 import { Gunner } from './gunner';
 import { Assaulter } from './assaulter';
@@ -48,6 +49,17 @@ function definitionFor(
   if (definition.mines) {
     definition.mines.armS *= profile.telegraph;
     definition.mines.intervalS *= profile.burstBreak;
+  }
+  // B-Z15: zapowiedzi i odnowienia wsparcia skalują się z trudnością jak zwykłe ataki.
+  if (definition.shieldAlly?.variant === 'bubble')
+    definition.shieldAlly.cooldownS *= profile.burstBreak;
+  if (definition.summonAllies) {
+    definition.summonAllies.telegraphS *= profile.telegraph;
+    definition.summonAllies.intervalS *= profile.burstBreak;
+  }
+  if (definition.deployTurret) {
+    definition.deployTurret.deployS *= profile.telegraph;
+    definition.deployTurret.cooldownS *= profile.burstBreak;
   }
   for (const phase of definition.boss?.phases ?? [])
     for (const pattern of phase.patterns) {
@@ -110,6 +122,7 @@ const factories = new Map<string, EnemyFactory>([
 ]);
 for (const [kind, EnemyClass] of [
   ['medic', Medic],
+  ['support', Supporter],
   ['turret', Turret],
   ['hacker', Hacker],
 ] as const)

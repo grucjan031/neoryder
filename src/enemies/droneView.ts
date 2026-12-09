@@ -118,8 +118,12 @@ export class DroneView {
   /**
    * Bryły sług boss2: robot złomiarz (skrzynka z ramieniem spawalniczym) i dron kamikaze.
    * `bomb` (B-Z11): płaska rama z czterema wirnikami i beczką ładunku wiszącą pod spodem.
+   * `screen` (B-Z15): szeroki płaski panel w czerwonej ramie z czterema wirnikami w rogach, przodem do gracza.
    */
-  private buildLook(look: 'scrapBot' | 'kamikaze' | 'bomb', r: number): void {
+  private buildLook(
+    look: 'scrapBot' | 'kamikaze' | 'bomb' | 'screen',
+    r: number,
+  ): void {
     this.tilt.clear();
     this.rotors = [];
     const add = (
@@ -257,6 +261,63 @@ export class DroneView {
         r * 0.74,
         'eye',
       );
+    } else if (look === 'screen') {
+      // Panel tarczy (płaszczyzna XY, przód +Z) w czerwonej ramie z paskiem świecącym pośrodku.
+      add(
+        new BoxGeometry(r * 2.2, r * 1.7, r * 0.12),
+        'enemyDark',
+        0,
+        0,
+        r * 0.3,
+      );
+      for (const y of [-1, 1])
+        add(
+          new BoxGeometry(r * 2.4, r * 0.14, r * 0.26),
+          'enemy',
+          0,
+          y * r * 0.9,
+          r * 0.3,
+        );
+      for (const x of [-1, 1])
+        add(
+          new BoxGeometry(r * 0.14, r * 1.7, r * 0.26),
+          'enemy',
+          x * r * 1.15,
+          0,
+          r * 0.3,
+        );
+      this.eye = add(
+        new BoxGeometry(r * 1.3, r * 0.16, r * 0.06),
+        'enemyGlow',
+        0,
+        0,
+        r * 0.4,
+        'eye',
+      );
+      // Wirniki w czterech rogach na krótkich wysięgnikach.
+      for (const [x, y] of [
+        [1, 1],
+        [1, -1],
+        [-1, 1],
+        [-1, -1],
+      ] as const) {
+        add(
+          new BoxGeometry(r * 0.5, r * 0.1, r * 0.1),
+          'enemyDark',
+          x * r * 1.45,
+          y * r * 0.9,
+          r * 0.1,
+        );
+        const blade = add(
+          new BoxGeometry(r * 0.95, r * 0.04, r * 0.14),
+          'enemy',
+          x * r * 1.75,
+          y * r * 0.9,
+          r * 0.1,
+          'rotor',
+        );
+        this.rotors.push(blade);
+      }
     } else {
       add(new SphereGeometry(r, 10, 8), 'enemyDark', 0, 0, 0);
       for (const [x, y, z] of [
@@ -358,6 +419,9 @@ export class DroneView {
               )
         : pulse,
     );
+    // Dron-tarcza zagłuszony (EMP): pasek gaśnie i wirniki zwalniają.
+    if (this.flight.look === 'screen')
+      this.eye.visible = !b.support?.screen?.off;
     this.laser?.render(this.root);
   }
 

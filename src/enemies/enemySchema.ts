@@ -293,7 +293,7 @@ export const droneFields = z.object({
   pulseHz: positive,
   pulseScale: z.number().finite().nonnegative(),
   /** Wygląd bryły zastępczej (bez modelu GLB): domyślny dron, robot złomiarz, dron kamikaze. */
-  look: z.enum(['scrapBot', 'kamikaze', 'bomb']).optional(),
+  look: z.enum(['scrapBot', 'kamikaze', 'bomb', 'screen']).optional(),
   /**
    * Dron kamikaze: leci prosto na cel i wybucha w odległości `triggerM` (obrażenia
    * `projectileDamage` w `blastRadiusM`), po `fuseS` od pojawienia się wybucha sam. Nie strzela.
@@ -410,6 +410,67 @@ export const minesFields = z.object({
   placeAheadM: nonnegative,
   hp: positive,
   hitRadiusM: positive,
+});
+/**
+ * Wsparcie (B-Z15). `bubble` (Osłaniacz): tarcza energetyczna na sojuszniku w `rangeM`, pochłania `shieldHp`
+ * obrażeń od gracza, znika ze śmiercią źródła. `screen` (Dron-tarcza): dron wisi `standoffM` przed
+ * przypisanym sojusznikiem między nim a graczem; jego własne HP i hurtbox zasłaniają linię strzału.
+ */
+export const shieldAllyFields = z.discriminatedUnion('variant', [
+  z.object({
+    variant: z.literal('bubble'),
+    rangeM: positive,
+    shieldHp: positive,
+    cooldownS: nonnegative,
+    /** `nearest` — najbliższy sojusznik, `strongest` — o największym maxHP. */
+    target: z.enum(['nearest', 'strongest']),
+  }),
+  z.object({
+    variant: z.literal('screen'),
+    /** Do jakiej odległości od drona szuka sojusznika do osłony. */
+    rangeM: positive,
+    standoffM: positive,
+    /** Co ile sekund może zmienić przypisanego sojusznika, gdy ten zginie albo oddali się. */
+    reassignS: positive,
+    /** Wysokość, na którą opada wyłączony (EMP) dron nad podłożem. */
+    offHeightM: positive,
+  }),
+]);
+/** Aura Sygnalisty: wrogowie w `radiusM` dostają przez `Stats` mnożnik ruchu i skrócone odnowienie. */
+export const auraFields = z.object({
+  radiusM: positive,
+  moveSpeedMult: z.number().finite().positive(),
+  /** Mnożnik odnowienia (0,85 = o 15% krótsze); realizowany jako `attackSpeed` = 1 / wartość. */
+  cooldownMult: z.number().finite().positive().max(1),
+  /** Histereza wyjścia z aury, żeby wróg na granicy nie migał. */
+  exitMarginM: nonnegative,
+});
+/** Wzywacz: co `intervalS` zapowiedź `telegraphS`, potem `count` wrogów `enemyId`, najwyżej `maxAlive` żywych. */
+export const summonAlliesFields = z.object({
+  intervalS: positive,
+  firstDelayS: nonnegative,
+  telegraphS: positive,
+  count: z.number().int().positive(),
+  maxAlive: z.number().int().positive(),
+  enemyId: z.string().min(1),
+  radiusM: positive,
+  heightM: nonnegative,
+});
+/** Inżynier: z `minRangeM`–`maxRangeM` od gracza rozkłada wieżyczkę `deployS`; obrażenia ≥ `interruptDamageFrac` HP zerują postęp. */
+export const deployTurretFields = z.object({
+  minRangeM: positive,
+  maxRangeM: positive,
+  deployS: positive,
+  interruptDamageFrac: z.number().finite().positive().max(1),
+  /** Pauza po przerwaniu (ogłuszenie z uderzenia), potem próba od zera. */
+  interruptStunS: positive,
+  maxTurrets: z.number().int().positive(),
+  turretId: z.string().min(1),
+  placeAheadM: nonnegative,
+  /** Po ilu sekundach od zniszczenia wieżyczki może postawić następną. */
+  cooldownS: nonnegative,
+  /** Ile sekund szuka drogi do osłony, zanim rozłoży wieżyczkę tam, gdzie stoi. */
+  coverTimeoutS: positive,
 });
 /** Archetypy strzelające jak Strzelec (pola gunnerFields wymagane). */
 export const RANGED_KINDS: readonly string[] = [
@@ -542,6 +603,12 @@ export const enemySchema = z
     mortar: mortarFields.optional(),
     rocket: rocketFields.optional(),
     mines: minesFields.optional(),
+    /** B-Z15: wrogowie wsparcia (archetyp `support`) i dron-tarcza. */
+    support: z.object({ panicRangeM: positive, followM: positive }).optional(),
+    shieldAlly: shieldAllyFields.optional(),
+    aura: auraFields.optional(),
+    summonAllies: summonAlliesFields.optional(),
+    deployTurret: deployTurretFields.optional(),
     drone: droneFields.optional(),
     boss: bossSchema.optional(),
     body: z
@@ -647,6 +714,67 @@ export const enemySchema = z
         code: 'custom',
         path: ['heal'],
         message: 'Leczenie wiązką jest dostępne tylko dla archetypu medic.',
+      });
+    if (
+      definition.kind === 'support' &&
+      (!definition.support ||
+        !definition.body ||
+        !definition.muzzle ||
+        !definition.preferredRange ||
+        !definition.rangeTolerance ||
+        definition.preferredRange <= definition.rangeTolerance ||
+        definition.support.panicRangeM >
+          definition.preferredRange - definition.rangeTolerance ||
+        ![
+          definition.shieldAlly,
+          definition.aura,
+          definition.summonAllies,
+          definition.deployTurret,
+        ].some(Boolean) ||
+        definition.shieldAlly?.variant === 'screen')
+    )
+      ctx.addIssue({
+        code: 'custom',
+        path: ['support'],
+        message:
+          'Wsparcie wymaga support, body, pasma dystansu i jednej z umiejętności (tarcza bubble, aura, przyzwanie, wieżyczka).',
+      });
+    if (
+      (definition.aura || definition.summonAllies || definition.deployTurret) &&
+      definition.kind !== 'support'
+    )
+      ctx.addIssue({
+        code: 'custom',
+        path: ['aura'],
+        message:
+          'Aura, przyzwanie i wieżyczka są dostępne tylko dla archetypu support.',
+      });
+    if (
+      definition.shieldAlly?.variant === 'bubble' &&
+      definition.kind !== 'support'
+    )
+      ctx.addIssue({
+        code: 'custom',
+        path: ['shieldAlly'],
+        message: 'Wariant bubble jest dostępny tylko dla archetypu support.',
+      });
+    if (
+      definition.shieldAlly?.variant === 'screen' &&
+      (definition.kind !== 'drone' || !definition.drone)
+    )
+      ctx.addIssue({
+        code: 'custom',
+        path: ['shieldAlly'],
+        message: 'Wariant screen jest dostępny tylko dla archetypu drone.',
+      });
+    if (
+      definition.deployTurret &&
+      definition.deployTurret.minRangeM >= definition.deployTurret.maxRangeM
+    )
+      ctx.addIssue({
+        code: 'custom',
+        path: ['deployTurret'],
+        message: 'Zasięg minimalny musi być mniejszy od maksymalnego.',
       });
     if (definition.kind === 'hacker' && !definition.hack)
       ctx.addIssue({

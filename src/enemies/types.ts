@@ -5,7 +5,7 @@ import type { StatusQuery } from '../combat/status/statusSystem';
 import type { EntityRegistry } from '../core/entities';
 import type { EntityId } from '../core/events';
 import type { Vec3 } from '../core/math';
-import type { StatModifier } from '../core/stats';
+import type { StatModifier, Stats } from '../core/stats';
 import type { EnemyDirectorApi } from './director';
 import type { EnemyDefinition } from './enemySchema';
 import type { GrabTarget } from '../combat/powers/grabTypes';
@@ -61,12 +61,34 @@ export interface EnemySnapshot {
   death?: { dir: Vec3; durationS: number };
   /** Sanitariusz w trakcie wiązki leczącej: punkt na piersi i na ziemi pod leczonym. */
   healBeam?: { target: EntityId; to: Vec3; feet: Vec3 };
+  /** B-Z15: stan wsparcia (tarcza, aura, przyzwanie, stawianie wieżyczki, dron-tarcza); brak poza nim. */
+  support?: SupportSnapshot;
+}
+/** Dane dla widoków wsparcia; wszystko w układzie świata. */
+export interface SupportSnapshot {
+  /** Osłaniacz: aktywna tarcza na sojuszniku (punkt na piersi, stopy, pozostała i pełna wytrzymałość). */
+  shield?: {
+    target: EntityId;
+    to: Vec3;
+    feet: Vec3;
+    hp: number;
+    maxHp: number;
+  };
+  /** Sygnalista: promień aury i stopy wzmocnionych wrogów. */
+  aura?: { radiusM: number; targets: Vec3[] };
+  /** Wzywacz: postęp zapowiedzi 0..1. */
+  summon?: { progress: number };
+  /** Inżynier: postęp stawiania 0..1 i miejsce wieżyczki. */
+  deploy?: { progress: number; at: Vec3 };
+  /** Dron-tarcza: przypisany sojusznik (albo null) i czy jest wyłączony przez EMP. */
+  screen?: { anchor: EntityId | null; off: boolean };
 }
 export interface EnemyCarry {
   speedMultiplier: number;
   defendRangeM: number;
 }
 export interface Enemy {
+  readonly stats?: Stats;
   perception?: import('./perception').Perception;
   /** Bieżący cel taktyczny (debug i testy symulacji). */
   tacticalGoal?: Vec3;
@@ -94,6 +116,11 @@ export interface AllyView {
   boss: boolean;
   /** Wysokość piersi nad stopami: punkt, w który celuje wiązka. */
   chestY: number;
+  /** B-Z15: id danych (np. drone) i archetyp, by wsparcie omijało własnych i bossów. */
+  defId: string;
+  kind: string;
+  /** B-Z15: statystyki wroga — aura Sygnalisty nakłada tu modyfikatory ze źródłem aura:<id>. */
+  stats?: Stats;
 }
 export interface EnemyDependencies {
   /** Żywi wrogowie wraz ze zdrowiem (wszyscy, także leczący). */
@@ -145,6 +172,8 @@ export interface EnemyDependencies {
       Pick<import('../combat/status/statusSystem').StatusSystem, 'apply'>
     >;
   medicFog?: import('./medic').MedicFog;
+  /** B-Z15: tarcze, aury i przypisania dronów-tarcz; dostarcza EnemyManager. */
+  support?: import('./supportHub').SupportHub;
   /** B-Z14: ładunki strzelców (granat, moździerz, rakieta, mina); dostarcza EnemyManager. */
   ordnance?: import('./ordnance').OrdnanceSystem;
   /** F4-05: modyfikatory Poziomu zagrożenia nakładane na Stats przy konstrukcji wroga (przed utworzeniem Health). */

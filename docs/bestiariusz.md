@@ -67,10 +67,10 @@ Frakcje: **Kurogane** (uliczny korpo-gang), **Bulwar** (najemnicy portowi), **He
 | --- | ---------------------------- | -------- | ----------------------------------------- | -------------------------------------------- | ----------------------------------- | ------------------- |
 | 31  | Sanitariusz (`helixMedic`) ✓ | Helixa   | **leczy wrogów** (wiązka)                 | zabić pierwszy                               | istn. + zbiornik z wiązką           | M (leczenie)        |
 | 32  | Truciciel (`poisoner`) ✓     | Helixa   | rzuca truciznę (mgła z Sanitariusza)      | wyjść z mgły                                 | kanistry, wąż                       | D (przeniesienie)   |
-| 33  | Osłaniacz                    | Orbis    | tarcza energetyczna na najbliższego wroga | zabić osłaniacza, tarcza znika               | dysk-emiter na plecach              | M (tarcza na innym) |
-| 34  | Sygnalista                   | Kurogane | aura: wrogowie w 8 m szybsi o 25%         | zabić pierwszy                               | flaga/bęben, megafon                | M (aura)            |
-| 35  | Wzywacz                      | Orbis    | przyzywa 2 drony co 12 s                  | zabić, zanim wezwie                          | stacja dokująca na plecach          | M (przyzwanie)      |
-| 36  | Inżynier                     | Bulwar   | stawia wieżyczkę                          | zniszczyć wieżyczkę albo inżyniera w trakcie | skrzynia narzędzi, hełm spawalniczy | M (stawianie)       |
+| 33  | Osłaniacz (`warden`) ✓       | Orbis    | tarcza energetyczna na najbliższego wroga | zabić osłaniacza, tarcza znika               | dysk-emiter na plecach              | M (tarcza na innym) |
+| 34  | Sygnalista (`signaler`) ✓    | Kurogane | aura: wrogowie w 8 m szybsi o 25%         | zabić pierwszy                               | flaga/bęben, megafon                | M (aura)            |
+| 35  | Wzywacz (`caller`) ✓         | Orbis    | przyzywa 2 drony co 12 s                  | zabić, zanim wezwie                          | stacja dokująca na plecach          | M (przyzwanie)      |
+| 36  | Inżynier (`engineer`) ✓      | Bulwar   | stawia wieżyczkę                          | zniszczyć wieżyczkę albo inżyniera w trakcie | skrzynia narzędzi, hełm spawalniczy | M (stawianie)       |
 | 37  | Zagłuszacz                   | Orbis    | strefa 6 m wyłącza moce gracza            | walczyć bronią, zabić z dystansu             | maszt zagłuszający                  | M (strefa)          |
 
 ## 5. Maszyny
@@ -84,7 +84,7 @@ Frakcje: **Kurogane** (uliczny korpo-gang), **Bulwar** (najemnicy portowi), **He
 | 42  | Dron kamikadze (`bombDrone`) ✓ | Bulwar  | nurkuje na gracza i wybucha             | zestrzelić w locie      | dron z ładunkiem pod spodem    | M (wybuch — wspólne z #4)           |
 | 43  | Pająk                          | Orbis   | 4 nogi, skacze między osłonami, strzela | strzał w nogi/odwłok    | czworonożny robot              | M (skok)                            |
 | 44  | Mech-strażnik (elita)          | Orbis   | dwunożny, rakiety + karabin             | słaby punkt — chłodnice | 3 m, kokpit                    | M (słaby punkt)                     |
-| 45  | Dron-tarcza                    | Orbis   | wisi przed wrogiem i łapie pociski      | zestrzelić/EMP, flanka  | płaski panel z rotorami        | M (tarcza na innym — wspólne z #33) |
+| 45  | Dron-tarcza (`shieldDrone`) ✓  | Orbis   | wisi przed wrogiem i łapie pociski      | zestrzelić/EMP, flanka  | płaski panel z rotorami        | M (tarcza na innym — wspólne z #33) |
 | 46  | Wieżyczka laserowa             | Helixa  | wiązka ciągła, obraca się wolno         | przebiec pod wiązką     | kopuła z soczewką              | M (wiązka ciągła)                   |
 
 ## 6. Specjalni i Okazy

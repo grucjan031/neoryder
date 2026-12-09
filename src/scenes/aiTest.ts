@@ -36,6 +36,7 @@ import { createPower } from '../combat/powers/registry';
 import { PowerSlots } from '../combat/powers/slots';
 import { BarrierRenderer } from '../render/barrierRenderer';
 import { directorConfigSchema } from '../enemies/director';
+import { supportMoves } from '../enemies/supportMoves';
 import { EnemyManager } from '../enemies/manager';
 import { Boss } from '../enemies/boss';
 import { createEnemyView } from '../enemies/views';
@@ -937,6 +938,8 @@ export class AiTest implements Scene {
           phase: item.phase,
           t: item.ageS,
         });
+      // B-Z15: wsparcie (tarcza, aura, przyzwanie, stawianie wieżyczki, dron-tarcza).
+      moves.push(...supportMoves((cb) => this.manager.forEach(cb)));
       return moves;
     }
     if (name === 'playerHp') return this.health.current;

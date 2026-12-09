@@ -937,6 +937,9 @@ power_released: { power: string; user: EntityId }; // F2-09: odnowienie od puszc
 enemy_telegraph: { id: EntityId; kind: string; durationS: number };
 enemy_stunned: { id: EntityId; durationS: number };
 enemy_healed: { id: EntityId; sourceId: EntityId; amount: number }; // B-Z13: wiązka Sanitariusza, co krok symulacji; amount = faktycznie odnowione HP
+enemy_shielded: { id: EntityId; sourceId: EntityId; amount: number }; // B-Z15: Osłaniacz nałożył tarczę o wytrzymałości amount na wroga id
+enemy_shield_down: { id: EntityId; sourceId: EntityId; reason: 'broken' | 'sourceDied' | 'targetDied' | 'outOfRange' }; // B-Z15: tarcza wroga id zniknęła
+enemy_summoned: { id: EntityId; sourceId: EntityId; enemyId: string }; // B-Z15: Wzywacz sourceId przyzwał wroga id (nie wchodzi do licznika fali)
 
 // arena (#16)
 wave_started: { wave: number; count: number };
@@ -3186,3 +3189,27 @@ enemy_healed: { id: EntityId; sourceId: EntityId; amount: number };
 ```
 
 Leczenie idzie przez `Health.heal` celu i towarzyszy mu `health_changed` z `tags: ['#heal']`. Bossów wiązka nie leczy. Dane wroga mają opcjonalne `requiresCompany: boolean`; `enemyRequiresCompany(id)` (`sectorSchema.ts`) czyta je dla `planWaves`, który nie losuje takiego wroga do pustej fali. Bez bloku `heal` archetyp `medic` rzuca truciznę jak dotąd.
+
+## Wsparcie wrogów (B-Z15)
+
+```ts
+// src/enemies/enemySchema.ts: opcjonalne bloki
+// support: { panicRangeM, followM }                  // wymagany dla kind: 'support'
+// shieldAlly: { variant: 'bubble', rangeM, shieldHp, cooldownS, target }
+//           | { variant: 'screen', rangeM, standoffM, reassignS, offHeightM }   // screen tylko dla drone
+// aura: { radiusM, moveSpeedMult, cooldownMult, exitMarginM }
+// summonAllies: { intervalS, firstDelayS, telegraphS, count, maxAlive, enemyId, radiusM, heightM }
+// deployTurret: { minRangeM, maxRangeM, deployS, interruptDamageFrac, interruptStunS, maxTurrets, turretId, placeAheadM, cooldownS, coverTimeoutS }
+
+// src/enemies/types.ts
+interface AllyView { /* jak w B-Z13 oraz: */ defId: string; kind: string; stats?: Stats }
+EnemyDependencies.support?: SupportHub; // tarcze (addGuard), aury (Stats), kotwice dronów-tarcz
+EnemySnapshot.support?: SupportSnapshot; // tylko widok i debug
+
+// Zdarzenia (src/core/events.ts)
+enemy_shielded: { id; sourceId; amount };
+enemy_shield_down: { id; sourceId; reason: 'broken' | 'sourceDied' | 'targetDied' | 'outOfRange' };
+enemy_summoned: { id; sourceId; enemyId: string };
+```
+
+Tarcze idą przez `DamageSystem.addGuard` (pochłaniają obrażenia gracza, nie `#status` ani `#hazard`). Aura dodaje `StatModifier` ze źródłem `aura:<id>` (`moveSpeed` mult, `attackSpeed` mult 1/cooldownMult); `attackRate(stats)` (`supportAura.ts`) skraca odnowienia. Wrogowie przyzwani przez `deps.spawnEnemy` nie wchodzą do licznika fali. Zapowiedzi: `enemy_telegraph` `kind` `shield|summon|deploy`.

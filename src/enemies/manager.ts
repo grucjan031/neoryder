@@ -5,6 +5,7 @@ import type { Vec3 } from '../core/math';
 import type { GrabTarget } from '../combat/powers/grabTypes';
 import { MedicFog } from './medic';
 import { OrdnanceSystem } from './ordnance';
+import { SupportHub } from './supportHub';
 import { EnemyDirector } from './director';
 import type { DirectorConfig } from './director';
 import type { StatModifier } from '../core/stats';
@@ -46,6 +47,7 @@ export interface EnemyManagerOptions {
 export class EnemyManager {
   readonly medicFog: MedicFog;
   readonly ordnance: OrdnanceSystem;
+  readonly support: SupportHub;
   frozen = false;
   readonly difficulty: DifficultyId;
   private enemies: Enemy[] = [];
@@ -128,11 +130,13 @@ export class EnemyManager {
     const readModifiers = () => [...baseModifiers, ...this.spawnModifiers];
     this.medicFog = new MedicFog(deps, ctx.tuning.enemies.medic);
     this.ordnance = new OrdnanceSystem(ctx, deps, () => this.enemies);
+    this.support = new SupportHub(ctx.bus, deps.damage, deps.entities);
     this.deps = {
       ...deps,
       medicFog: this.medicFog,
       allies: () => this.allyViews(),
       ordnance: this.ordnance,
+      support: this.support,
       difficulty: profile,
       targetForward: () => {
         if (deps.targetForward) return deps.targetForward();
@@ -166,6 +170,9 @@ export class EnemyManager {
         maxHealth: health.max,
         boss: enemy.definition.kind === 'boss',
         chestY: body ? body.centerY : (enemy.definition.drone?.radiusM ?? 0.5),
+        defId: enemy.definition.id,
+        kind: enemy.definition.kind,
+        ...(enemy.stats ? { stats: enemy.stats } : {}),
       });
     }
     return views;
@@ -331,6 +338,7 @@ export class EnemyManager {
   despawnAll(): void {
     this.medicFog.clear();
     this.ordnance.clear();
+    this.support.clear();
     this.stealth?.dispose();
     this.stealth = undefined;
     for (const enemy of this.enemies) enemy.dispose();
@@ -343,6 +351,7 @@ export class EnemyManager {
     this.batch.dispose();
     this.despawnAll();
     this.ordnance.dispose();
+    this.support.dispose();
     this.director?.dispose();
     this.hunt?.dispose();
   }

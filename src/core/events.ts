@@ -181,6 +181,16 @@ export interface GameEvents {
   enemy_stunned: { id: EntityId; durationS: number };
   /** Sanitariusz (`sourceId`) odnowił `amount` HP wrogowi `id` (co krok symulacji wiązki). */
   enemy_healed: { id: EntityId; sourceId: EntityId; amount: number };
+  /** Osłaniacz (`sourceId`) nałożył na wroga `id` tarczę o wytrzymałości `amount`. */
+  enemy_shielded: { id: EntityId; sourceId: EntityId; amount: number };
+  /** Tarcza wroga `id` zniknęła: wyczerpana, zginął Osłaniacz albo chroniony wróg. */
+  enemy_shield_down: {
+    id: EntityId;
+    sourceId: EntityId;
+    reason: 'broken' | 'sourceDied' | 'targetDied' | 'outOfRange';
+  };
+  /** Wzywacz (`sourceId`) przyzwał wroga `id` danych `enemyId`. */
+  enemy_summoned: { id: EntityId; sourceId: EntityId; enemyId: string };
   // F1 — arena (#16)
   wave_started: { wave: number; count: number };
   wave_cleared: { wave: number };
