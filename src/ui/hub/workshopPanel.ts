@@ -26,6 +26,7 @@ import uiText from '../../data/ui/ui.pl.json';
 import type { HubPanel, HubPanelContext, HubPanelFactory } from './hubPanel';
 import {
   ARSENAL_SECTIONS,
+  categoryLabelInSection,
   categoryName,
   equipmentState,
   equipWeaponLoadout,
@@ -933,7 +934,7 @@ export const createWorkshopPanel: HubPanelFactory = (
           : row.section
             ? [
                 text.arsenal.sections[row.section],
-                row.category ? categoryName(row.category) : null,
+                row.category ? categoryLabelInSection(row.category) : null,
               ]
                 .filter(Boolean)
                 .join(' · ')

@@ -137,6 +137,7 @@ describe('hubMapModel', () => {
     expect(model.props.map((p) => p.id).sort()).toEqual([
       'bag',
       'jukebox',
+      'klaser_table',
       'noodles',
       'radio',
     ]);

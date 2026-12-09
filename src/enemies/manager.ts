@@ -13,6 +13,7 @@ import { EnemyBatch } from '../world/enemyBatch';
 import { Perception, observerPose, type StealthSpawn } from './perception';
 import { StealthEncounter } from './stealthEncounter';
 import { HuntTracker } from './hunt';
+import { weakPointMultiplier } from './weakPoint';
 import type { ArenaNavigation } from '../world/arenaNavigation';
 import {
   difficulties,
@@ -232,6 +233,11 @@ export class EnemyManager {
       this.stealth.add(enemy, perception);
     }
     self = enemy;
+    const weakPoint = enemy.definition.weakPoint;
+    if (weakPoint)
+      this.deps.damage.setWeakPoint(enemy.id, (info) =>
+        weakPointMultiplier(weakPoint, enemy.current, info),
+      );
     this.nearby = undefined;
     this.enemies.push(enemy);
     return enemy;

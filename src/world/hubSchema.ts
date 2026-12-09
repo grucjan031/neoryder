@@ -87,7 +87,7 @@ export const hubFocusSchema = z.object({
 export const hubPropSchema = z
   .object({
     id: z.string().regex(/^[a-z0-9_]+$/),
-    kind: z.enum(['jukebox', 'noodles', 'radio', 'bag', 'seat']),
+    kind: z.enum(['jukebox', 'noodles', 'radio', 'bag', 'seat', 'klaser']),
     label: z.string().trim().min(1),
     focus: hubFocusSchema,
     /** Punkt oka i kierunek patrzenia po usiądnięciu (tylko `seat`). */

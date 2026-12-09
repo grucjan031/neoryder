@@ -735,6 +735,18 @@
   border: 1px solid #ffe3a2;
   transform: rotate(45deg);
 }
+/* Słaby punkt (plecak Pancernika): zielony okrąg, odróżnialny od głowy (bursztyn, romb) i od kolorów zarezerwowanych. */
+.hud__hitmarker--weak .hud__hit-bar {
+  background: #b6ff5c;
+  box-shadow: 0 0 5px #6fd11f;
+}
+.hud__hitmarker--weak::after {
+  content: '';
+  position: absolute;
+  inset: -9px;
+  border: 2px solid #b6ff5c;
+  border-radius: 50%;
+}
 @keyframes hud-hit-a {
   from {
     opacity: 1;

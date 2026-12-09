@@ -399,6 +399,16 @@ export const enemySchema = z
       })
       .optional(),
     parry: z.object({ cooldownS: positive }).optional(),
+    /** Słaby punkt (np. plecak Pancernika): trafienie od tyłu w pasmie wysokości mnoży obrażenia. */
+    weakPoint: z
+      .object({
+        region: z.literal('back'),
+        multiplier: z.number().finite().min(1).max(10),
+        arcDeg: positive.max(360),
+        minHeightM: nonnegative,
+        maxHeightM: positive,
+      })
+      .optional(),
     drone: droneFields.optional(),
     boss: bossSchema.optional(),
     body: z

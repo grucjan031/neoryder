@@ -76,6 +76,11 @@ export function heatLevel(ratio: number): 'cool' | 'warm' | 'hot' {
   return ratio >= HEAT_HOT ? 'hot' : ratio >= HEAT_WARM ? 'warm' : 'cool';
 }
 
+/** Gadżet (paralizator, EMP) nie ma przegrzewania — zamiast paska ciepła ma pierścień odnowienia. */
+export function heatBarVisible(category: string | undefined): boolean {
+  return category !== 'gadget';
+}
+
 /** Wypełnienie i-tego segmentu (0–1) dla stosunku zdrowia 0–1. */
 export function segmentFill(ratio: number, index: number): number {
   return Math.min(1, Math.max(0, ratio * HEALTH_SEGMENTS - index));
@@ -518,6 +523,7 @@ export class Hud {
       bus.on('weapon_switched', ({ owner, weapon, slot }) => {
         if (owner !== opts.playerId) return;
         this.setWeaponName(weaponDefinitions.get(weapon)?.name ?? text.empty);
+        this.heat.node.hidden = !heatBarVisible(weaponCategoryOf(weapon));
         this.setActiveSlot(slot);
         this.gadget.classList.toggle(
           'hud__gadget--active',
@@ -595,7 +601,16 @@ export class Hud {
       }),
       bus.on(
         'damage_dealt',
-        ({ source, target, amount, dir, killed, headshot, tags }) => {
+        ({
+          source,
+          target,
+          amount,
+          dir,
+          killed,
+          headshot,
+          weakPoint,
+          tags,
+        }) => {
           if (!(amount > 0)) return;
           if (target === opts.playerId) {
             if (loadSettings().flashes) this.damage.show();
@@ -611,6 +626,10 @@ export class Hud {
             );
             const head = headshot === true && tags.includes('#gun');
             this.hitMarker.node.classList.toggle('hud__hitmarker--head', head);
+            this.hitMarker.node.classList.toggle(
+              'hud__hitmarker--weak',
+              weakPoint === true && !head,
+            );
             if (head && killed) playUiSound('headshot');
             this.hitMarker.show();
           }
@@ -694,6 +713,9 @@ export class Hud {
     );
     this.setWeaponName(
       weaponDefinitions.get(loadout.weapons[0] ?? '')?.name ?? text.empty,
+    );
+    this.heat.node.hidden = !heatBarVisible(
+      weaponCategoryOf(loadout.weapons[0] ?? ''),
     );
     const gadgetId = gadgetOf(loadout.weapons, weaponCategoryOf);
     const gunIds = loadout.weapons.filter((id) => id !== gadgetId);

@@ -13,6 +13,7 @@ export const hubPropTextsSchema = z.object({
     bag: text,
     petCat: text,
     seat: text,
+    klaser: text,
     stand: text,
   }),
   jukebox: z.object({ speaker: text, tracks: z.tuple([text, text, text]) }),
@@ -65,6 +66,7 @@ export class HubProps {
     if (
       !prop ||
       prop.kind === 'seat' ||
+      prop.kind === 'klaser' ||
       ((this.cooldowns.get(id) ?? 0) > 0 &&
         !(prop.kind === 'radio' && interruptRadio))
     )

@@ -6,6 +6,7 @@ import {
   Hud,
   HEALTH_SEGMENTS,
   damageIndicatorAngle,
+  heatBarVisible,
   heatLevel,
   segmentFill,
 } from '../../src/ui/hud';
@@ -761,5 +762,14 @@ describe('Hud', () => {
     expect(observer.takeRecords()).toHaveLength(0);
     expect(onRetry).not.toHaveBeenCalled();
     observer.disconnect();
+  });
+});
+
+describe('pasek ciepła przy gadżecie', () => {
+  it('jest ukryty tylko dla kategorii gadget', () => {
+    expect(heatBarVisible('gadget')).toBe(false);
+    expect(heatBarVisible('rifle')).toBe(true);
+    expect(heatBarVisible('pistol')).toBe(true);
+    expect(heatBarVisible(undefined)).toBe(true);
   });
 });

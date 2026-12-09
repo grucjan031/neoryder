@@ -31,6 +31,7 @@ import {
   gunSlotsOf,
   slotsAccepting,
   unequipWeapon,
+  categorySlotClass,
   weaponCategories,
 } from '../../combat/weapons/weaponSlots';
 import { skinDefinitions } from '../../progression/skinSchema';
@@ -574,6 +575,16 @@ export function categoryName(category: string): string {
   return workshopText.arsenal.categories[category] ?? category;
 }
 
+/**
+ * Nazwa kategorii do pokazania obok nazwy slotu/sekcji. Gdy slot ma tylko jedną kategorię
+ * (gadżet), kategoria powtarzałaby slot („Gadżet · Gadżety”), więc zwraca null.
+ */
+export function categoryLabelInSection(category: string): string | null {
+  const slotClass = categorySlotClass(category);
+  const siblings = weaponCategories.filter((entry) => entry.slot === slotClass);
+  return siblings.length > 1 ? categoryName(category) : null;
+}
+
 /** Posiadane bronie w kolejności kategorii z danych (potem kolejność zakupów). */
 function ownedWeaponIds(view: MetaView): string[] {
   const owned = view.state.unlocks
@@ -633,7 +644,7 @@ export function loadoutSlots(view: MetaView): LoadoutSlotView[] {
         label: gunSlotLabel(slot, view.dualPrimary),
         itemId: id ? `weapon:${id}` : null,
         name: id ? itemName('weapon', id) : null,
-        category: category ? categoryName(category) : null,
+        category: category ? categoryLabelInSection(category) : null,
       };
     }),
   ];

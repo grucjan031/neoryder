@@ -343,6 +343,8 @@ na `.hud__seg-fill`). Pod każdym segmentem leży biały „duch” (`.hud__seg-
 przy utracie HP wypełnienie spada od razu, a duch dochodzi do tej wartości z
 opóźnieniem 0,4 s (CSS `transition`). Przy HP ≤ 30% (i powyżej 0) panel zdrowia i winieta `.hud__lowhp` pulsują.
 
+Przy gadżecie (kategoria `gadget`, np. paralizator) pasek ciepła jest ukryty (`heatBarVisible`): gadżet ma pierścień odnowienia zamiast ciepła. Trafienie w słaby punkt wroga dodaje do znacznika trafienia klasę `hud__hitmarker--weak` (zielony okrąg; głowa ma bursztynowy romb, i ma pierwszeństwo).
+
 Ciepło: `data-level` na `.hud__meter--heat` to `cool` (< 50%), `warm` (< 80%), `hot` (≥ 80%).
 Przy `overheated` pojawia się `.hud__overheat` i klasa `hud__meter--overheated`.
 

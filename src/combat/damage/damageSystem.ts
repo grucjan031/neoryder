@@ -59,6 +59,22 @@ export class DamageSystem {
       if (!modifiers.size) this.outgoingModifiers.delete(source);
     };
   }
+  private readonly weakPoints = new Map<
+    EntityId,
+    (info: DamageInfo) => number | undefined
+  >();
+
+  /**
+   * Słaby punkt celu: resolver zwraca mnożnik obrażeń (>1) dla trafienia w ten punkt albo undefined.
+   * Mnożnik działa po obronie (zablokowane trafienie nie dochodzi tu) i oznacza damage_dealt flagą weakPoint.
+   */
+  setWeakPoint(
+    target: EntityId,
+    resolve: (info: DamageInfo) => number | undefined,
+  ): void {
+    this.weakPoints.set(target, resolve);
+  }
+
   private readonly extraGuards = new Map<
     EntityId,
     ((info: DamageInfo) => number)[]
@@ -87,6 +103,7 @@ export class DamageSystem {
 
   unregister(id: EntityId): void {
     this.targets.delete(id);
+    this.weakPoints.delete(id);
   }
 
   health(id: EntityId): Health | undefined {
@@ -181,7 +198,10 @@ export class DamageSystem {
       else if (info.tags.includes('#power')) scale = scales.power ?? 1;
       else if (info.tags.includes('#gun')) scale = scales.ranged ?? 1;
     }
-    let base = info.amount * outgoing * guard * scale;
+    const weakMultiplier = this.weakPoints.get(target)?.(info);
+    const weak = weakMultiplier !== undefined && weakMultiplier > 0;
+    let base =
+      info.amount * outgoing * guard * scale * (weak ? weakMultiplier : 1);
     const tagMultipliers =
       info.tagMultipliers ??
       (info.source === null
@@ -224,6 +244,7 @@ export class DamageSystem {
       ...(info.powerId ? { powerId: info.powerId } : {}),
       ...(info.distanceM !== undefined ? { distanceM: info.distanceM } : {}),
       ...(info.headshot ? { headshot: true } : {}),
+      ...(weak ? { weakPoint: true } : {}),
       ...(blocked > 0 ? { blocked } : {}),
       ...(info.statuses !== undefined ? { statuses: info.statuses } : {}),
     });

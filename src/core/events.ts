@@ -77,6 +77,8 @@ export interface GameEvents {
     knockback: number;
     killed: boolean;
     headshot?: boolean;
+    /** Trafienie w słaby punkt wroga (plecak Pancernika) z mnożnikiem z danych wroga. */
+    weakPoint?: boolean;
     /** Obrażenia zatrzymane przez blok (modyfikatory BLOCK_SOURCE); brak, gdy blok nie działał. */
     blocked?: number;
     statuses?: readonly StatusApplication[];

@@ -18,7 +18,7 @@ wskazówkę bez przeładowania. Testy: `hubGuide.test.ts`, `hub.spec.ts`.
 
 ## Rekwizyty
 
-`hideout.json.props` definiuje `id`, `kind` (`jukebox`, `noodles`, `radio`, `bag`, `seat`),
+`hideout.json.props` definiuje `id`, `kind` (`jukebox`, `noodles`, `radio`, `bag`, `seat`, `klaser`),
 `label` i `focus` o dodatnich wymiarach, takim jak dla stacji. Id są unikalne (`^[a-z0-9_]+$`).
 E używa najbliższego trafienia promieniem z oka spośród stacji, NPC, rekwizytów i kota
 w `interactRangeM`, pomijając cele zasłonięte wysoką geometrią (kolider bloku z górną krawędzią wyżej niż `losOccluderMinTopM` = 1,4 m nad podłogą;
@@ -1193,3 +1193,7 @@ Wymiary `size` są lokalne względem `rotation` (XYZ, radiany). Rampa ma pochylo
 Stojący NPC może mieć stopy na poziomej płycie `walkable: true`, np. na galerii o rzędnej 5,5 m. Punkty trasy dziedziczą Y postaci. Jawne Y musi być identyczne na całej trasie. Również między punktami podłoga musi podpierać całą szerokość przejścia. Stacje i kot korzystają z poziomu `playerSpawn.y`.
 
 W scenie `?scene=hub-setpieces` idź prosto po rampie na podest. Na wprost widać tablicę odjazdów, po prawej przeciek nad wodą. Pola `setPieces` opisuje dokument systemu renderu.
+
+## Klaser na stole (B-Z12)
+
+Rekwizyt `klaser_table` (`kind: "klaser"`, etykieta „Klaser legend”) to stół z księgą w sali baru przy łuku (−5,5; 16,5), z jasnym blokiem `interactive` jako księgą (4 bryły dopisane na końcu `blocks` w `hideout.json`; poziom M15 kopiuje bryły hubu, więc po zmianie uruchomiono `node tools/levels/buildM15.mjs`; generator `tools/hub/hideout/build.mjs` nie odtwarza już obecnego pliku, więc nie był używany). E otwiera ten sam dialog co zakładka Klaser w warsztacie (`openKlaser`, stan z `meta.state.legendFragments`); `HubProps` go nie obsługuje, bo to nakładka, nie akcja z odnowieniem. Podczas otwartej księgi scena stoi jak przy odprawie (`isDebriefOpen`), a podpowiedź jest ukryta; Esc zamyka dialog i oddaje sterowanie. Test: `tests/e2e/klaserHub.spec.ts`.

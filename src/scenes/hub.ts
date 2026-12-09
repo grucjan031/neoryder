@@ -75,6 +75,8 @@ import { freeplayUnlocked } from '../core/endlessSave';
 import { missionDefinitions } from '../world/missions';
 import { showDebrief } from '../ui/missionUi';
 import { showRunRewardChoice } from '../ui/runRewardChoice';
+import { openKlaser } from '../ui/klaser/klaser';
+import type { KlaserHandle } from '../ui/klaser/klaser';
 import type { RewardChoiceHandle } from '../ui/runRewardChoice';
 import { createTalentsPanel } from '../ui/hub/talentsPanel';
 import { createWorkshopPanel } from '../ui/hub/workshopPanel';
@@ -276,6 +278,8 @@ export class HubScene implements Scene {
   private lookScale = 1;
   /** Siedzisko, na którym gracz siedzi; `seatPose` zostaje do końca powrotu kamery. */
   private seat: HubPropDef | null = null;
+  /** Księga Klasera otwarta ze stołu w kryjówce (ten sam dialog co zakładka w warsztacie). */
+  private klaser: KlaserHandle | null = null;
   private seatPose: HubPropDef | null = null;
   private seatBlend = 0;
   private previousSeatBlend = 0;
@@ -964,11 +968,35 @@ export class HubScene implements Scene {
     if (this.stations.opened || this.cutaway.active) return false;
     const def = this.layout.props?.find((p) => p.id === id);
     if (def?.kind === 'seat') return this.toggleSeat(id);
+    if (def?.kind === 'klaser') return this.openKlaserBook();
     return this.props.use(
       id,
       this.player.getState().yaw,
       this.chatter.activeId === 'lena_radio_broadcast',
     );
+  }
+
+  private openKlaserBook(): boolean {
+    if (
+      this.klaser ||
+      this.seat ||
+      this.talk !== null ||
+      this.hubMap?.isOpen === true ||
+      typeof document === 'undefined'
+    )
+      return false;
+    this.endTalk();
+    this.chatter.interrupt();
+    const handle = openKlaser({
+      state: () => ({ fragments: this.meta.state.legendFragments ?? {} }),
+      onClose: () => {
+        if (this.klaser === handle) this.klaser = null;
+        // Zamknięcie Esc nie może od razu wywołać kolejnego E z tej samej klatki.
+        this.discardInteractAfterClose = true;
+      },
+    });
+    this.klaser = handle;
+    return true;
   }
 
   private toggleSeat(id: string): boolean {
@@ -1142,7 +1170,7 @@ export class HubScene implements Scene {
 
   /** Odprawa misji albo nakładka wyboru nagrody: ruch, powitanie i ujęcia czekają jak przy stacji. */
   private isDebriefOpen(): boolean {
-    if (this.rewardChoice !== null) return true;
+    if (this.rewardChoice !== null || this.klaser !== null) return true;
     if (this.options.debriefOpen) return this.options.debriefOpen();
     return (
       typeof document !== 'undefined' &&
@@ -1416,7 +1444,7 @@ export class HubScene implements Scene {
     if (this.seat) {
       this.prompt?.update(
         this.props.texts.labels.stand,
-        this.stations.opened !== null || mapOpen,
+        this.stations.opened !== null || mapOpen || this.klaser !== null,
       );
     } else if (target?.kind === 'npc') {
       const name =
@@ -1425,7 +1453,10 @@ export class HubScene implements Scene {
       // Podczas rozmowy dymek zajmuje miejsce podpowiedzi (E dalej daje następną kwestię).
       this.prompt?.update(
         this.npcTexts.talkPrompt,
-        this.stations.opened !== null || this.talk !== null || mapOpen,
+        this.stations.opened !== null ||
+          this.talk !== null ||
+          mapOpen ||
+          this.klaser !== null,
         name,
       );
     } else if (target?.kind === 'prop' || target?.kind === 'cat') {
@@ -1433,14 +1464,14 @@ export class HubScene implements Scene {
         target.kind === 'cat'
           ? this.props.texts.labels.petCat
           : (this.layout.props?.find((p) => p.id === target.id)?.label ?? null),
-        this.stations.opened !== null || mapOpen,
+        this.stations.opened !== null || mapOpen || this.klaser !== null,
       );
     } else
       this.prompt?.update(
         this.layout.stations.find(
           ({ id }) => target?.kind === 'station' && id === target.id,
         )?.label ?? null,
-        this.stations.opened !== null || mapOpen,
+        this.stations.opened !== null || mapOpen || this.klaser !== null,
       );
     this.warmth?.update(
       this.props.warmthLeft,
@@ -1992,6 +2023,8 @@ export class HubScene implements Scene {
     this.disposed = true;
     this.rewardChoice?.dispose();
     this.rewardChoice = null;
+    this.klaser?.close();
+    this.klaser = null;
     try {
       for (const off of this.off.splice(0)) off();
       this.stations?.dispose();
