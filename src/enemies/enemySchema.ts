@@ -675,6 +675,83 @@ export const beamFields = z.object({
   /** Z jakiej wysokości soczewki (nad stopami) wychodzi wiązka (render). */
   lensY: positive,
 });
+/**
+ * Mechaniki partii 7 (B-Z20). Rzut (Kolos): zapowiedź `windupS` (unosi bryłę), potem ładunek `ordnance`
+ * (granat bez zwłoki: wybucha po `fuseS` od lądowania) o boku `crateM`; przerwa `cooldownS`.
+ */
+export const throwFields = grenadeFields.extend({
+  windupS: positive,
+  cooldownS: nonnegative,
+  crateM: positive,
+});
+/**
+ * Bariera (Bastion): łukowa ściana `widthM` × `heightM` w odległości `standoffM` przed wrogiem (końce cofnięte
+ * o `sagM`), z `segments` kolidera. Blokuje pociski gracza z wycinka `frontDeg` (pozostałe kąty i wrogie
+ * pociski przechodzą). Emiter na plecach (kula w układzie wroga) ma własne HP; zniszczony wyłącza barierę
+ * na `downS`. `guardAllyM`: Bastion staje tyle metrów przed najbliższym strzelcem (w zasięgu `allyRangeM`).
+ */
+export const barrierFields = z.object({
+  widthM: positive,
+  heightM: positive,
+  standoffM: positive,
+  sagM: nonnegative,
+  segments: z.number().int().min(2),
+  thicknessM: positive,
+  frontDeg: positive.max(360),
+  downS: positive,
+  guardAllyM: positive,
+  allyRangeM: positive,
+  emitter: z.object({
+    hp: positive,
+    radiusM: positive,
+    x: z.number().finite(),
+    y: z.number().finite(),
+    z: z.number().finite(),
+  }),
+});
+/**
+ * Oznaczenie (Znacznik): z `minRangeM`–`maxRangeM`, w linii wzroku, świeci laserem; po `lockS` ciągłego kontaktu
+ * gracz dostaje status `statusId` na `markS` (obrażenia otrzymywane ×(1 + `damageTakenPerStack`) ze statusu).
+ */
+export const markFields = z.object({
+  minRangeM: nonnegative,
+  maxRangeM: positive,
+  lockS: positive,
+  markS: positive,
+  statusId: z.string().min(1),
+  /** Wysokość lasera nad stopami (render, przy lufie desygnatora). */
+  originY: positive,
+});
+/** Strefa bez mocy (Zagłuszacz): w promieniu `radiusM` gracz dostaje `jammed` (odświeżane co `refreshS`). */
+export const nullZoneFields = z.object({
+  radiusM: positive,
+  refreshS: positive,
+  /** Wysokość kopuły i punktu odniesienia (render). */
+  heightM: positive,
+});
+/**
+ * Pochłanianie (Pochłaniacz): trafienia pocisków gracza (`absorbTags`) ładują zbiornik o `chargeCap`; po pełnym
+ * naładowaniu albo `idleReleaseS` bez trafień zapowiedź `releaseWindupS` i wybuch w `radiusM` (obrażenia
+ * `damagePerCharge` × ładunek, nie więcej niż `maxDamage`). Trafienie ostrzem rozładowuje zbiornik bez wybuchu.
+ */
+export const absorbFields = z.object({
+  chargeCap: positive,
+  idleReleaseS: positive,
+  releaseWindupS: positive,
+  radiusM: positive,
+  damagePerCharge: nonnegative,
+  maxDamage: nonnegative,
+  falloff: z.number().finite().min(0).max(1),
+  absorbTags: z.array(z.string().startsWith('#')).min(1),
+  bladeTags: z.array(z.string().startsWith('#')).min(1),
+});
+/** Rozpad po śmierci (Matka roju): `count` jednostek `enemyId` w łuku `arcDeg` na promieniu `radiusM` (tyłem do zabójcy). */
+export const splitOnDeathFields = z.object({
+  enemyId: z.string().min(1),
+  count: z.number().int().positive(),
+  arcDeg: positive.max(360),
+  radiusM: nonnegative,
+});
 /** Archetypy strzelające jak Strzelec (pola gunnerFields wymagane). */
 export const RANGED_KINDS: readonly string[] = [
   'gunner',
@@ -822,6 +899,13 @@ export const enemySchema = z
     shockwave: shockwaveFields.optional(),
     cone: coneFields.optional(),
     net: netFields.optional(),
+    /** B-Z20: rzut, bariera, oznaczenie, strefa bez mocy, pochłanianie, rozpad. */
+    throw: throwFields.optional(),
+    barrier: barrierFields.optional(),
+    mark: markFields.optional(),
+    nullZone: nullZoneFields.optional(),
+    absorb: absorbFields.optional(),
+    splitOnDeath: splitOnDeathFields.optional(),
     decoys: decoysFields.optional(),
     /** Kopia-hologram Iluzjonisty: 1 HP, pociski bez obrażeń, bez zdarzenia zabójstwa. */
     decoy: z.boolean().optional(),
@@ -1128,6 +1212,7 @@ export const enemySchema = z
       definition.dodge,
       definition.burrow,
       definition.shockwave,
+      definition.throw,
     ].filter(Boolean).length;
     if (
       melee19 > 0 &&
@@ -1145,7 +1230,12 @@ export const enemySchema = z
         message:
           'Hak, unik, właz i fala wymagają archetypu assaulter z body i wykluczają się wzajemnie oraz z wybuchem, doskokiem, szarżą i teleportem.',
       });
-    for (const block of [definition.pull, definition.dodge, definition.burrow])
+    for (const block of [
+      definition.pull,
+      definition.dodge,
+      definition.burrow,
+      definition.throw,
+    ])
       if (block && block.minRangeM >= block.maxRangeM)
         ctx.addIssue({
           code: 'custom',
@@ -1185,6 +1275,47 @@ export const enemySchema = z
       ctx.addIssue({
         code: 'custom',
         path: ['net'],
+        message: 'Zasięg minimalny musi być mniejszy od maksymalnego.',
+      });
+    if (
+      (definition.nullZone || definition.absorb || definition.splitOnDeath) &&
+      (definition.kind !== 'assaulter' || !definition.body)
+    )
+      ctx.addIssue({
+        code: 'custom',
+        path: ['nullZone'],
+        message:
+          'Strefa bez mocy, pochłanianie i rozpad wymagają archetypu assaulter z body.',
+      });
+    if (
+      (definition.barrier || definition.mark) &&
+      (definition.kind !== 'gunner' ||
+        !definition.body ||
+        (definition.barrier && definition.mark) ||
+        definition.cone ||
+        definition.net ||
+        definition.grenade ||
+        definition.mortar ||
+        definition.rocket ||
+        definition.mines ||
+        definition.decoys ||
+        definition.hop ||
+        definition.salvo ||
+        definition.radiators)
+    )
+      ctx.addIssue({
+        code: 'custom',
+        path: ['barrier'],
+        message:
+          'Bariera i oznaczenie wymagają archetypu gunner z body, bez ładunków, stożka, sieci, skoku i salwy, i wykluczają się wzajemnie.',
+      });
+    if (
+      definition.mark &&
+      definition.mark.minRangeM >= definition.mark.maxRangeM
+    )
+      ctx.addIssue({
+        code: 'custom',
+        path: ['mark'],
         message: 'Zasięg minimalny musi być mniejszy od maksymalnego.',
       });
     if (definition.kind === 'swarmNest' && !definition.swarm)

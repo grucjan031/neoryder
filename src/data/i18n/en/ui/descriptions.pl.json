@@ -29,6 +29,7 @@
     "stormGunner": "Gunner and Resonance styles. Shooting overloaded targets arcs up to 6 m for 50% hit damage."
   },
   "statuses": {
+    "spotted": "A Spotter locked its laser on you: you take 30% more damage. Break line of sight before the lock completes.",
     "marked": "Marked enemies take 20% more damage.",
     "exposed": "Exposed targets take 15% more damage.",
     "burning": "Deals 4 damage every 0.5 s. Limited to one stack. Reapplying can extend the burn.",

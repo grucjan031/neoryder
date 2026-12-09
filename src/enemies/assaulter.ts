@@ -23,7 +23,9 @@ import {
   pickHatch,
 } from './reachMoves';
 import { deathDirection, deathDuration } from './enemyDeath';
+import { AbsorbTank } from './absorb';
 import { detonateBlast } from './explosion';
+import { inNullZone } from './nullZone';
 import type { BlastTarget } from './explosion';
 import { arrivalSpeed, turnToward, updateBodyPose } from './locomotion';
 import type { GrabTarget } from '../combat/powers/grabTypes';
@@ -122,6 +124,10 @@ export class Assaulter implements Enemy {
   private burrowSeen = false;
   private burrowRetryS = 0;
   private waveHit = false;
+  /** B-Z20: zbiornik Pochłaniacza (guard w DamageSystem) i rozpad Matki roju po śmierci. */
+  private absorbTank?: AbsorbTank;
+  private absorbOff?: () => void;
+  private splitPending = false;
 
   constructor(
     private readonly ctx: Pick<GameContext, 'bus' | 'rng' | 'tuning'>,
@@ -164,6 +170,18 @@ export class Assaulter implements Enemy {
           : {}),
       },
     );
+    if (definition.absorb) {
+      const tank = new AbsorbTank(definition.absorb);
+      this.absorbTank = tank;
+      this.absorbOff = deps.damage.addGuard(this.id, (info) => {
+        if (this.current.state === 'dead') return 1;
+        const from = info.source;
+        return tank.guard(
+          info,
+          from !== null && deps.entities.team(from) === 'player',
+        );
+      });
+    }
     this.body = new EnemyBody(
       deps,
       this.id,
@@ -308,6 +326,12 @@ export class Assaulter implements Enemy {
         // Kamikadze zabity w trakcie zapowiedzi wybucha w miejscu; zabity wcześniej pada bez wybuchu.
         if (this.current.move?.kind === 'fuse' && !this.detonated)
           this.explode();
+        // Pochłaniacz zabity w trakcie oddawania ładunku wybucha; Matka roju rozpadnie się w pierwszym kroku po śmierci.
+        if (this.current.move?.kind === 'release') this.releaseBlast();
+        if (this.definition.splitOnDeath) this.splitPending = true;
+        this.absorbOff?.();
+        this.absorbOff = undefined;
+        delete this.current.zone;
         this.body.disableCollision();
         this.current.death = {
           dir: deathDirection(dir),
@@ -566,6 +590,7 @@ export class Assaulter implements Enemy {
     s.stateTimeS += dt;
     s.speed = 0;
     if (s.state === 'dead') {
+      if (this.splitPending) this.split();
       if (this.cloakState && d.cloak)
         s.cloak = snapshotOf(1, 0, d.cloak.hiddenAlpha);
       if (d.burrow) s.cloak = snapshotOf(1, 0, 0.1);
@@ -606,6 +631,7 @@ export class Assaulter implements Enemy {
     this.parryCooldownS = Math.max(0, this.parryCooldownS - dt);
     this.holdStun();
     this.updateShield();
+    this.stepZones(dt);
     const previousMode = s.chimeraMode;
     this.chimera?.tick(dt, s, this.deps);
     if (d.chimera && previousMode !== s.chimeraMode)
@@ -676,7 +702,13 @@ export class Assaulter implements Enemy {
       const turn = ((d.turnRateDegS * Math.PI) / 180) * dt;
       s.yaw += Math.max(-turn, Math.min(turn, delta));
       const special =
-        d.explode || d.leap || d.charge || d.blink || d.pull || d.shockwave
+        d.explode ||
+        d.leap ||
+        d.charge ||
+        d.blink ||
+        d.pull ||
+        d.shockwave ||
+        d.throw
           ? this.tryStartMove(distance, Math.abs(delta) <= turn + epsilon)
           : 'no';
       if (special === 'no')
@@ -954,6 +986,7 @@ export class Assaulter implements Enemy {
     if (d.blink) return this.tryStartBlink(distance, target);
     if (d.pull) return this.tryStartPull(distance, aimed, target);
     if (d.shockwave) return this.tryStartWave(distance, target);
+    if (d.throw) return this.tryStartThrow(distance, target);
     const block = d.leap ?? d.charge;
     if (
       !block ||
@@ -1192,6 +1225,212 @@ export class Assaulter implements Enemy {
       this.blinkAlpha = 0;
     } else this.blinkAlpha = Math.min(1, this.blinkAlpha + dt / k.blinkFadeInS);
     s.cloak = snapshotOf(this.blinkAlpha, glitch, 0.1);
+  }
+
+  // ------------------------------------------------------------------ B-Z20
+
+  private tryStartThrow(
+    distance: number,
+    target: NonNullable<ReturnType<EnemyDependencies['getTarget']>>,
+  ): 'started' | 'waiting' | 'no' {
+    const t = this.definition.throw!;
+    const s = this.current;
+    if (
+      this.moveCooldownS > epsilon ||
+      !this.deps.ordnance ||
+      distance < t.minRangeM ||
+      distance > t.maxRangeM ||
+      Math.abs(target.position.y - s.position.y) > 3
+    )
+      return 'no';
+    if (!this.requestMoveToken()) return 'waiting';
+    this.startMove(
+      {
+        kind: 'throw',
+        phase: 'windup',
+        t: 0,
+        durationS: t.windupS,
+        from: { ...s.position },
+      },
+      'telegraph',
+    );
+    return 'started';
+  }
+
+  /** Zapowiedź (Kolos unosi bryłę nad głowę), potem rzut po łuku jako ładunek `ordnance`. */
+  private stepThrow(
+    move: EnemyMoveState,
+    target: ReturnType<EnemyDependencies['getTarget']>,
+    dx: number,
+    dz: number,
+    turnTo: (yaw: number) => void,
+  ): void {
+    const t = this.definition.throw!;
+    if (target) turnTo(Math.atan2(dx, dz));
+    if (move.t + epsilon < move.durationS) return;
+    const s = this.current;
+    const origin = {
+      x: s.position.x + Math.sin(s.yaw) * 0.5,
+      y: s.position.y + this.geometry.headY + 0.4,
+      z: s.position.z + Math.cos(s.yaw) * 0.5,
+    };
+    const launched =
+      !!target &&
+      !!this.deps.ordnance?.throwGrenade(
+        this.id,
+        this.rng,
+        origin,
+        {
+          position: { ...target.position },
+          ...(target.velocity ? { velocity: target.velocity } : {}),
+          ...(target.height !== undefined ? { height: target.height } : {}),
+        },
+        t,
+        this.scaled(t.damage),
+      );
+    this.finishMove();
+    // Nieudany rzut (zasłonięty tor, poza zasięgiem) ponawia po krótkiej przerwie.
+    this.moveCooldownS = launched ? t.cooldownS : Math.min(t.cooldownS, 1);
+  }
+
+  /** Strefy i zbiornik: odświeżanie `jammed` w strefie Zagłuszacza, pochłanianie i oddawanie ładunku Pochłaniacza. */
+  private stepZones(dt: number): void {
+    const d = this.definition;
+    const s = this.current;
+    const z = d.nullZone;
+    const tank = this.absorbTank;
+    if (!z && !tank) return;
+    if (z) {
+      const target = this.deps.getTarget();
+      const active =
+        !this.isStunned() &&
+        !(this.deps.statuses?.has(this.id, 'jammed') ?? false);
+      const inside =
+        active &&
+        !!target &&
+        inNullZone(z, s.position, target.position, target.height);
+      if (
+        inside &&
+        target &&
+        (this.deps.statuses?.remaining(target.id, 'jammed') ?? 0) < z.refreshS
+      )
+        this.deps.statuses?.apply?.(
+          target.id,
+          { id: 'jammed', durationS: z.refreshS * 2 },
+          this.id,
+        );
+      s.zone = {
+        nullZone: {
+          radiusM: z.radiusM,
+          heightM: z.heightM,
+          inside,
+          active,
+        },
+      };
+    }
+    if (tank && d.absorb) {
+      tank.step(dt);
+      const move = s.move?.kind === 'release' ? s.move : undefined;
+      s.zone = {
+        absorb: {
+          charge: tank.level,
+          releasing: move ? Math.min(1, move.t / move.durationS) : 0,
+        },
+      };
+      if (
+        tank.due &&
+        tank.charge > 0 &&
+        !s.move &&
+        !s.controlled &&
+        !this.isStunned() &&
+        ['idle', 'chase', 'recovery'].includes(s.state)
+      )
+        this.startMove(
+          {
+            kind: 'release',
+            phase: 'windup',
+            t: 0,
+            durationS: d.absorb.releaseWindupS,
+            radiusM: d.absorb.radiusM,
+          },
+          'telegraph',
+        );
+    }
+  }
+
+  /** Wybuch zbiornika Pochłaniacza: obrażenia zależne od ładunku w `radiusM`, potem zbiornik pusty. */
+  private releaseBlast(): void {
+    const a = this.definition.absorb;
+    const tank = this.absorbTank;
+    if (!a || !tank) return;
+    const s = this.current;
+    const damage = this.scaled(tank.blastDamage());
+    const target = this.deps.getTarget();
+    tank.discharge();
+    if (!(damage > 0)) return;
+    detonateBlast(
+      this.ctx.bus,
+      this.deps.damage,
+      {
+        point: {
+          x: s.position.x,
+          y: s.position.y + this.geometry.centerY,
+          z: s.position.z,
+        },
+        radiusM: a.radiusM,
+        damage,
+        falloff: a.falloff,
+        owner: this.id,
+        tags: ['#explosion', '#absorber'],
+      },
+      target
+        ? [
+            {
+              id: target.id,
+              point: {
+                x: target.position.x,
+                y: target.position.y + (target.height ?? 1.7) / 2,
+                z: target.position.z,
+              },
+            },
+          ]
+        : [],
+    );
+  }
+
+  /** Rozpad Matki roju: `count` jednostek w łuku przed nią; powstają poza pulą fali (bez nagrody za falę). */
+  private split(): void {
+    this.splitPending = false;
+    const sp = this.definition.splitOnDeath;
+    const spawn = this.deps.spawnEnemy;
+    if (!sp || !spawn) return;
+    const s = this.current;
+    const arc = (sp.arcDeg * Math.PI) / 180;
+    const centerY = s.position.y + this.geometry.centerY;
+    for (let i = 0; i < sp.count; i++) {
+      const k = sp.count > 1 ? i / (sp.count - 1) - 0.5 : 0;
+      const angle = s.yaw + k * arc;
+      let r = sp.radiusM;
+      const at = (radius: number) => ({
+        x: s.position.x + Math.sin(angle) * radius,
+        y: s.position.y,
+        z: s.position.z + Math.cos(angle) * radius,
+      });
+      if (
+        !clearWorld(
+          this.deps,
+          { x: s.position.x, y: centerY, z: s.position.z },
+          { ...at(r), y: centerY },
+        )
+      )
+        r = 0;
+      const unit = spawn(sp.enemyId, at(r));
+      this.ctx.bus.emit('enemy_summoned', {
+        id: unit.id,
+        sourceId: this.id,
+        enemyId: sp.enemyId,
+      });
+    }
   }
 
   // ------------------------------------------------------------------ B-Z19
@@ -1731,6 +1970,17 @@ export class Assaulter implements Enemy {
       this.stepWave(move, target, dx, dz, turnTo);
       return;
     }
+    if (move.kind === 'throw') {
+      this.stepThrow(move, target, dx, dz, turnTo);
+      return;
+    }
+    if (move.kind === 'release') {
+      if (move.t + epsilon >= move.durationS) {
+        this.releaseBlast();
+        this.finishMove();
+      }
+      return;
+    }
     const c = d.charge!;
     const dir = move.dir!;
     if (move.phase === 'windup') {
@@ -1853,6 +2103,7 @@ export class Assaulter implements Enemy {
       d.charge?.cooldownS ??
       d.pull?.cooldownS ??
       d.shockwave?.cooldownS ??
+      d.throw?.cooldownS ??
       d.dodge?.cooldownS ??
       0
     );
@@ -2059,6 +2310,7 @@ export class Assaulter implements Enemy {
     if (this.removed) return;
     this.removed = true;
     this.releaseToken();
+    this.absorbOff?.();
     for (const off of this.off.splice(0)) off();
     this.deps.hurtboxes.removeEntity(this.id);
     this.deps.damage.unregister(this.id);

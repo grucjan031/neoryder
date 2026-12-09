@@ -69,6 +69,37 @@ export interface EnemySnapshot {
   machine?: MachineSnapshot;
   /** B-Z19: stożek ognia Miotacza i sieć Łapacza (zapowiedź, lot); brak u pozostałych. */
   reach?: ReachSnapshot;
+  /** B-Z20: bariera Bastionu, laser Znacznika, strefa Zagłuszacza, zbiornik Pochłaniacza; brak u pozostałych. */
+  zone?: ZoneSnapshot;
+}
+/**
+ * B-Z20: dane dla widoku strefowego. `barrier`: łuk bariery (`active` gdy blokuje, `downS` czas do odbudowy),
+ * `emitter` — kula emitera (świat) i jego zdrowie 0..1. `laser`: wiązka Znacznika do gracza, `progress` 0..1 blokady.
+ * `nullZone`: kopuła o promieniu `radiusM` wokół wroga, `inside` — gracz w środku, `active` — strefa działa. `absorb`: ładunek 0..1 zbiornika
+ * i `releasing` (zapowiedź wybuchu, 0..1 postępu).
+ */
+export interface ZoneSnapshot {
+  barrier?: {
+    active: boolean;
+    downS: number;
+    center: Vec3;
+    yaw: number;
+    widthM: number;
+    heightM: number;
+    standoffM: number;
+    sagM: number;
+    emitter: { at: Vec3; radiusM: number; health: number };
+    /** Świeże trafienia pocisków gracza w barierę (rozbłysk): punkt świata i wiek w sekundach. */
+    hits: { at: Vec3; ageS: number }[];
+  };
+  laser?: { on: boolean; from: Vec3; to: Vec3; progress: number };
+  nullZone?: {
+    radiusM: number;
+    heightM: number;
+    inside: boolean;
+    active: boolean;
+  };
+  absorb?: { charge: number; releasing: number };
 }
 /**
  * B-Z19: dane dla widoków strzelców zasięgowych. `flame`: stożek ognia aktywny (`on`), z wylotem

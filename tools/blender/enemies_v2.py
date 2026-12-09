@@ -53,6 +53,13 @@ ROLE = {
     "crusher": "trooper",
     "flamer": "gunner",
     "netter": "gunner",
+    # B-Z20: rzut, bariera, oznaczenie, strefa bez mocy, pochlanianie, rozpad
+    "colossus": "executor",
+    "bastion": "gunner",
+    "spotter": "gunner",
+    "jammer": "trooper",
+    "absorber": "trooper",
+    "broodMother": "trooper",
 }
 MODELS = tuple(f"enemy_{name}" for name in (*ROLE, "hacker", "crawler"))
 SHELL = "mat_helix_shell"  # biel (motyw `helixShell`), tu jako biel korporacyjna / ochrony
@@ -133,6 +140,12 @@ def dress(api, archetype, plate, piece, at):
         "crusher": _crusher,
         "flamer": _flamer,
         "netter": _netter,
+        "colossus": _colossus,
+        "bastion": _bastion,
+        "spotter": _spotter,
+        "jammer": _jammer,
+        "absorber": _absorber,
+        "broodMother": _brood_mother,
     }[archetype](api, plate, piece, at)
 
 
@@ -1412,6 +1425,217 @@ def _netter(api, plate, piece, at):
         plate("shin_plate_" + side, shin, (.12, .07, .26), (0, -.06, -.17), mat=DARK, bevel=.01)
 
 
+# --------------------------------------------------------------------------- B-Z20: rzut, bariera, oznaczenie, strefa, pochlanianie, rozpad
+
+def _colossus(api, plate, piece, at):
+    """Kolos (Orbis): egzoszkielet. Mala glowa na ogromnym, szerokim korpusie, tloki i rury na plecach."""
+    RED, GLOW, DARK = api.RED, api.GLOW, api.DARK
+    piece("helmet", HEAD, api.bm_ico(1, subdiv=2, scale=(.1, .11, .1)), SHELL, (0, .0, .06))
+    plate("visor", HEAD, (.1, .03, .022), (0, -.095, .075), mat=GREEN, bevel=.003)
+    piece("collar", "DEF-neck", api.bm_prism(.14, .2, .26, sides=8), DARK, (0, .0, .0))
+    plate("yoke", CHEST, (1.0, .42, .2), (0, 0, .12), mat=SHELL, bevel=.04, taper=(.85, .9))
+    plate("chest_plate", CHEST, (.68, .26, .46), (0, -.14, -.06), mat=SHELL, bevel=.03, taper=(1.15, 1.0))
+    plate("chest_stripe", CHEST, (.06, .03, .46), (0, -.285, -.06), mat=GREEN, bevel=0)
+    plate("chest_core", CHEST, (.14, .03, .14), (0, -.29, .0), True, .01)
+    plate("back_plate", CHEST, (.6, .16, .5), (0, .17, -.06), mat=DARK, bevel=.03)
+    plate("abdomen_plate", BELLY, (.5, .16, .22), (0, -.14, .04), mat=DARK, bevel=.015)
+    piece("belt", HIPS, api.bm_prism(.12, .27, .27, sides=8), SHELL, (0, -.03, .12))
+    # Tloki hydrauliczne i rury na plecach.
+    for sign, label in ((-1, "R"), (1, "L")):
+        piece("piston_" + label, CHEST, api.bm_prism(.7, .035, .045, sides=8, top_at_origin=False, offset=(0, 0, .35)),
+              GREEN, (sign * .2, .3, -.3))
+        piece("piston_sleeve_" + label, CHEST, api.bm_prism(.4, .06, .06, sides=8, top_at_origin=False,
+                                                           offset=(0, 0, .2)), DARK, (sign * .2, .3, -.3))
+        piece("exhaust_" + label, CHEST, api.bm_prism(.5, .055, .07, sides=8, top_at_origin=False, offset=(0, 0, .25)),
+              SHELL, (sign * .32, .28, .1), (0, sign * -10, 0))
+    for side, sign in (("L", 1), ("R", -1)):
+        upper, fore, thigh, shin = (f"DEF-upper_arm.{side}", f"DEF-forearm.{side}", f"DEF-thigh.{side}",
+                                    f"DEF-shin.{side}")
+        piece("pauldron_" + side, upper, api.bm_ico(1, subdiv=2, scale=(.3, .28, .2)), SHELL, (sign * .12, 0, .1))
+        plate("pauldron_band_" + side, upper, (.03, .45, .36), (sign * .27, 0, .1), mat=GREEN, bevel=0)
+        piece("arm_hydraulic_" + side, upper, api.bm_prism(.3, .05, .05, sides=8, top_at_origin=False,
+                                                         offset=(0, 0, -.15)), GREEN, (sign * .14, -.06, -.05))
+        plate("gauntlet_" + side, fore, (.36, .28, .3), (sign * .17, 0, 0), mat=SHELL, bevel=.025)
+        plate("gauntlet_core_" + side, fore, (.03, .1, .1), (sign * .36, 0, 0), True, 0)
+        plate("thigh_plate_" + side, thigh, (.3, .22, .38), (0, -.14, -.17), mat=SHELL, bevel=.02)
+        plate("knee_pad_" + side, shin, (.26, .2, .2), (0, -.12, -.01), mat=DARK, bevel=.02)
+        plate("shin_plate_" + side, shin, (.24, .16, .34), (0, -.1, -.17), mat=SHELL, bevel=.015)
+        plate("foot_" + side, shin, (.22, .3, .1), (0, -.1, -.38), mat=DARK, bevel=.01)
+
+
+def _bastion(api, plate, piece, at):
+    """Bastion (Orbis): ciezka plyta z przodu, na plecach plecak z wysokim masztem-emiterem w ksztalcie lyry."""
+    RED, GLOW, DARK = api.RED, api.GLOW, api.DARK
+    piece("helmet", HEAD, api.bm_ico(1, subdiv=2, scale=(.14, .15, .14)), SHELL, (0, .01, .1))
+    plate("visor", HEAD, (.17, .03, .03), (0, -.15, .105), mat=GREEN, bevel=.005)
+    piece("collar", "DEF-neck", api.bm_prism(.09, .11, .13, sides=8), DARK, (0, .01, .06))
+    plate("front_plate", CHEST, (.58, .12, .6), (0, -.13, -.1), mat=SHELL, bevel=.025, taper=(1.1, 1.0))
+    plate("front_plate_lower", BELLY, (.5, .1, .3), (0, -.14, .0), mat=DARK, bevel=.02)
+    plate("plate_stripe", CHEST, (.05, .02, .6), (0, -.2, -.1), mat=GREEN, bevel=0)
+    plate("plate_stripe_h", CHEST, (.58, .02, .04), (0, -.2, .12), mat=GREEN, bevel=0)
+    piece("belt", HIPS, api.bm_prism(.08, .18, .18, sides=8), DARK, (0, -.03, .12))
+    # Plecak i maszt-emiter: wysoki maszt wyrasta z gornej czesci plecow.
+    piece("backpack", CHEST, api.bm_box(.46, .24, .44, bevel=.02), DARK, (0, .22, -.04))
+    piece("backpack_lid", CHEST, api.bm_box(.4, .2, .06, bevel=.01), SHELL, (0, .22, .2))
+    piece("emitter_mast", CHEST, api.bm_prism(.7, .035, .045, sides=8, top_at_origin=False, offset=(0, 0, .35)),
+          SHELL, (0, .22, .2))
+    for k, z in enumerate((.4, .6, .8)):
+        piece(f"emitter_ring_{k}", CHEST, api.bm_prism(.03, .06, .06, sides=8, top_at_origin=False), GREEN,
+              (0, .22, z))
+    piece("emitter_base", CHEST, api.bm_box(.12, .12, .1, bevel=.01), DARK, (0, .22, .9))
+    for sign, label in ((-1, "R"), (1, "L")):
+        piece("emitter_arm_" + label, CHEST, api.bm_box(.045, .045, .3, center=(0, 0, .15), bevel=.004), SHELL,
+              (sign * .07, .22, .92), (0, sign * -24, 0))
+        piece("emitter_tip_" + label, CHEST, api.bm_ico(.04, subdiv=1), GREEN, (sign * .21, .22, 1.2))
+    piece("emitter_head", CHEST, api.bm_ico(.09, subdiv=1), GLOW, (0, .22, 1.0))
+    for side, sign in (("L", 1), ("R", -1)):
+        upper = f"DEF-upper_arm.{side}"
+        piece("shoulder_pad_" + side, upper, api.bm_ico(1, subdiv=2, scale=(.17, .17, .12)), SHELL, (sign * .09, 0, .08))
+        plate("thigh_plate_" + side, f"DEF-thigh.{side}", (.2, .13, .3), (0, -.1, -.17), mat=SHELL, bevel=.012)
+        plate("shin_plate_" + side, f"DEF-shin.{side}", (.16, .1, .3), (0, -.075, -.17), mat=DARK, bevel=.01)
+
+
+def _spotter(api, plate, piece, at):
+    """Znacznik (Orbis): podwojny wizor-lornetka z czerwonymi soczewkami, dluga peleryna, desygnator w rekach."""
+    RED, GLOW, DARK = api.RED, api.GLOW, api.DARK
+    piece("hood", HEAD, api.bm_ico(1, subdiv=2, scale=(.145, .16, .15)), SHELL, (0, .02, .1))
+    for sign, label in ((-1, "R"), (1, "L")):
+        piece("binocular_" + label, HEAD, api.bm_prism(.2, .05, .06, sides=10, axis="Y", top_at_origin=False),
+              DARK, (sign * .06, -.2, .105))
+        piece("binocular_lens_" + label, HEAD, api.bm_prism(.03, .062, .062, sides=10, axis="Y",
+                                                          top_at_origin=False), GLOW, (sign * .06, -.31, .105))
+        piece("binocular_ring_" + label, HEAD, api.bm_prism(.03, .075, .075, sides=10, axis="Y",
+                                                          top_at_origin=False), GREEN, (sign * .06, -.2, .105))
+    plate("visor_bridge", HEAD, (.07, .05, .04), (0, -.19, .105), mat=DARK, bevel=.004)
+    piece("collar", "DEF-neck", api.bm_prism(.09, .1, .13, sides=8), DARK, (0, .01, .06))
+    plate("chest_plate", CHEST, (.3, .09, .26), (0, -.1, -.03), mat=SHELL, bevel=.012)
+    plate("chest_stripe", CHEST, (.04, .02, .26), (0, -.15, -.03), mat=GREEN, bevel=0)
+    plate("abdomen_plate", BELLY, (.24, .07, .14), (0, -.12, .04), mat=DARK, bevel=0)
+    plate("cape_shoulders", CHEST, (.66, .3, .06), (0, .03, .14), mat=SHELL, bevel=.01, taper=(.85, .9))
+    plate("cape_back", HIPS, (.58, .035, .8), (0, .18, -.33), mat=SHELL, bevel=0, taper=(.75, 1.0))
+    plate("cape_hem", HIPS, (.58, .04, .035), (0, .182, -.73), mat=GREEN, bevel=0)
+    piece("belt", HIPS, api.bm_prism(.07, .16, .16, sides=8), DARK, (0, -.03, .12))
+    for side, sign in (("L", 1), ("R", -1)):
+        upper = f"DEF-upper_arm.{side}"
+        piece("shoulder_pad_" + side, upper, api.bm_ico(1, subdiv=1, scale=(.11, .13, .08)), DARK, (sign * .06, 0, .06))
+        plate("bracer_" + side, f"DEF-forearm.{side}", (.17, .11, .11), (sign * .13, 0, 0), mat=SHELL, bevel=.01)
+        plate("shin_plate_" + side, f"DEF-shin.{side}", (.12, .07, .26), (0, -.06, -.17), mat=SHELL, bevel=.01)
+
+
+def _designator(api):
+    """Laserowy desygnator: smukla lufa z czerwona soczewka i celownikiem (lufa na -Y)."""
+    box, prism, merge = api.bm_box, api.bm_prism, api.bm_merge
+    body = merge(
+        box(.07, .3, .1, center=(0, -.02, .03), bevel=.008),
+        box(.045, .06, .12, center=(0, .05, -.07)),
+        prism(.6, .018, .024, sides=8, axis="Y", top_at_origin=False, offset=(0, -.55, .05)),
+        prism(.1, .04, .04, sides=10, axis="Y", top_at_origin=False, offset=(0, -.3, .05)),
+        box(.03, .2, .04, center=(0, -.1, .1)),
+    )
+    return [("designator", body, api.DARK),
+            ("designator_lens", prism(.05, .045, .045, sides=12, axis="Y", top_at_origin=False, offset=(0, -.9, .05)),
+             api.GLOW),
+            ("designator_ring", prism(.03, .05, .05, sides=12, axis="Y", top_at_origin=False, offset=(0, -.86, .05)),
+             GREEN)]
+
+
+def _jammer(api, plate, piece, at):
+    """Zagluszacz (Orbis): antenowy helm, na plecach wielki maszt z dwoma talerzami i antenami."""
+    RED, GLOW, DARK = api.RED, api.GLOW, api.DARK
+    piece("helmet", HEAD, api.bm_ico(1, subdiv=2, scale=(.14, .15, .14)), SHELL, (0, .01, .1))
+    plate("visor", HEAD, (.17, .03, .03), (0, -.15, .105), mat=GREEN, bevel=.005)
+    for sign, label in ((-1, "R"), (1, "L")):
+        piece("helmet_antenna_" + label, HEAD, api.bm_prism(.36, .008, .014, sides=6, top_at_origin=False,
+                                                          offset=(0, 0, .18)), DARK, (sign * .1, .04, .22),
+              (0, sign * 18, 0))
+        piece("helmet_antenna_tip_" + label, HEAD, api.bm_ico(.025, subdiv=1), GREEN, (sign * .17, .04, .6))
+    piece("collar", "DEF-neck", api.bm_prism(.09, .1, .13, sides=8), DARK, (0, .01, .06))
+    plate("chest_plate", CHEST, (.34, .1, .3), (0, -.105, -.03), mat=SHELL, bevel=.015)
+    plate("chest_stripe", CHEST, (.2, .02, .04), (0, -.165, .03), mat=GREEN, bevel=0)
+    plate("chest_stripe_low", CHEST, (.2, .02, .04), (0, -.165, -.06), mat=GREEN, bevel=0)
+    plate("abdomen_plate", BELLY, (.26, .08, .15), (0, -.12, .04), mat=DARK, bevel=.01)
+    piece("belt", HIPS, api.bm_prism(.07, .16, .16, sides=8), DARK, (0, -.03, .12))
+    # Maszt: rama na plecach, wysoki pret, dwa talerze i trzy anteny.
+    piece("jam_frame", CHEST, api.bm_box(.36, .16, .42, bevel=.012), DARK, (0, .2, -.04))
+    piece("jam_mast", CHEST, api.bm_prism(1.0, .03, .04, sides=8, top_at_origin=False, offset=(0, 0, .5)), SHELL,
+          (0, .22, .15))
+    for k, (z, r, x) in enumerate(((.65, .28, 0.0), (1.0, .2, 0.0))):
+        piece(f"jam_dish_{k}", CHEST, api.bm_prism(.04, r, r * .35, sides=14, axis="Y", top_at_origin=False),
+              SHELL, (x, .22 + .08 * k, z))
+        piece(f"jam_dish_rim_{k}", CHEST, api.bm_prism(.025, r * 1.04, r * 1.04, sides=14, axis="Y",
+                                                       top_at_origin=False), GREEN, (x, .205 + .08 * k, z))
+        piece(f"jam_node_{k}", CHEST, api.bm_ico(.045, subdiv=1), GLOW, (x, .31 + .08 * k, z))
+    for k, (x, tilt) in enumerate(((-.2, 14), (.2, -14), (0, 0))):
+        piece(f"jam_antenna_{k}", CHEST, api.bm_prism(.7 + .1 * k, .008, .014, sides=6, top_at_origin=False,
+                                                    offset=(0, 0, .35 + .05 * k)), DARK, (x, .24, .22), (0, tilt, 0))
+    piece("jam_top", CHEST, api.bm_ico(.05, subdiv=1), GREEN, (0, .22, 1.17))
+    for side, sign in (("L", 1), ("R", -1)):
+        upper = f"DEF-upper_arm.{side}"
+        piece("shoulder_pad_" + side, upper, api.bm_ico(1, subdiv=1, scale=(.11, .13, .08)), SHELL, (sign * .07, 0, .07))
+    _support_limbs(api, plate, SHELL, GREEN)
+
+
+def _absorber(api, plate, piece, at):
+    """Pochlaniacz (Helixa, biel): duzy swiecacy czerwony zbiornik w bialej ramie na piersi, przewody na plecy."""
+    RED, GLOW, DARK = api.RED, api.GLOW, api.DARK
+    piece("helmet", HEAD, api.bm_ico(1, subdiv=2, scale=(.125, .14, .14)), SHELL, (0, .01, .1))
+    plate("visor", HEAD, (.14, .03, .028), (0, -.14, .105), mat=DARK, bevel=.005)
+    piece("collar", "DEF-neck", api.bm_prism(.09, .09, .12, sides=8), DARK, (0, .01, .06))
+    plate("chest_plate", CHEST, (.46, .09, .34), (0, -.085, -.03), mat=SHELL, bevel=.02)
+    # Zbiornik: pionowy cylinder, czapy i trzy obejmy ramy; przed piersia, wyraznie widoczny z przodu.
+    piece("tank_core", CHEST, api.bm_prism(.4, .1, .1, sides=14, top_at_origin=False, offset=(0, 0, .2)), GLOW,
+          (0, -.2, -.22))
+    piece("tank_glass", CHEST, api.bm_prism(.42, .125, .125, sides=14, top_at_origin=False, offset=(0, 0, .21)), RED,
+          (0, -.2, -.23))
+    piece("tank_cap_top", CHEST, api.bm_prism(.05, .14, .14, sides=14, top_at_origin=False), SHELL, (0, -.2, .19))
+    piece("tank_cap_bottom", CHEST, api.bm_prism(.05, .14, .14, sides=14, top_at_origin=False), SHELL, (0, -.2, -.28))
+    for k, z in enumerate((-.12, .0, .1)):
+        piece(f"tank_frame_{k}" if k else "tank_frame", CHEST, api.bm_prism(.03, .135, .135, sides=14,
+                                                                          top_at_origin=False), SHELL,
+              (0, -.2, z - .03))
+    for sign, label in ((-1, "R"), (1, "L")):
+        piece("tank_strut_" + label, CHEST, api.bm_box(.025, .03, .5, center=(0, 0, .25), bevel=.004), SHELL,
+              (sign * .135, -.2, -.28))
+    plate("abdomen_plate", BELLY, (.26, .07, .15), (0, -.12, .04), mat=SHELL, bevel=.01)
+    piece("belt", HIPS, api.bm_prism(.07, .17, .17, sides=8), DARK, (0, -.03, .12))
+    plate("coat_front", HIPS, (.4, .03, .6), (0, -.17, -.34), mat=SHELL, bevel=0, taper=(1.15, 1.0))
+    plate("coat_back", HIPS, (.44, .03, .64), (0, .17, -.36), mat=SHELL, bevel=0, taper=(1.15, 1.0))
+    piece("pack", CHEST, api.bm_box(.3, .16, .36, bevel=.012), DARK, (0, .19, -.04))
+    _hose(api, piece, CHEST, at, None, [
+        (CHEST, (.12, -.2, .15)), (CHEST, (.26, -.1, .22)), (CHEST, (.28, .1, .2)), (CHEST, (.12, .2, .1))],
+        DARK, .022, "hose")
+    for side, sign in (("L", 1), ("R", -1)):
+        upper = f"DEF-upper_arm.{side}"
+        piece("shoulder_pad_" + side, upper, api.bm_ico(1, subdiv=1, scale=(.13, .14, .09)), SHELL, (sign * .08, 0, .07))
+    _support_limbs(api, plate, SHELL, DARK)
+
+
+def _brood_mother(api, plate, piece, at):
+    """Matka roju (Okazy): pekata, wielki brzuch, grzbiet pelen swiecacych kokonow, mala glowa, zgrubienia."""
+    RED, GLOW, DARK = api.RED, api.GLOW, api.DARK
+    piece("head_lump", HEAD, api.bm_ico(1, subdiv=2, scale=(.12, .13, .12)), DARK, (0, .0, .08))
+    for sign, label in ((-1, "R"), (1, "L")):
+        piece("eye_" + label, HEAD, api.bm_ico(.025, subdiv=1), AMBER, (sign * .055, -.12, .09))
+    piece("collar", "DEF-neck", api.bm_prism(.1, .14, .2, sides=8), DARK, (0, .01, .02))
+    piece("hump", CHEST, api.bm_ico(1, subdiv=2, scale=(.34, .26, .26)), DARK, (0, .16, .05))
+    piece("chest_mass", CHEST, api.bm_ico(1, subdiv=2, scale=(.3, .18, .26)), RED, (0, -.08, -.04))
+    piece("belly", HIPS, api.bm_ico(1, subdiv=2, scale=(.42, .38, .36)), RED, (0, -.1, .06))
+    piece("belly_ridge", HIPS, api.bm_ico(1, subdiv=1, scale=(.14, .06, .12)), AMBER, (0, -.46, .12))
+    for k, (x, y, z, r) in enumerate(((-.2, .3, .12, .1), (.2, .3, .18, .11), (0, .34, .3, .13),
+                                      (-.22, .26, -.05, .09), (.22, .26, -.02, .09), (0, .3, -.12, .1))):
+        piece(f"cocoon_{k}", CHEST, api.bm_ico(1, subdiv=2, scale=(r, r * .9, r * 1.35)), AMBER if k % 2 else GREEN,
+              (x, y, z))
+        piece(f"cocoon_stalk_{k}", CHEST, api.bm_ico(1, subdiv=1, scale=(r * .5, r * .5, r * .5)), DARK,
+              (x * .8, y - .1, z - .02))
+    for side, sign in (("L", 1), ("R", -1)):
+        upper, fore, thigh, shin = (f"DEF-upper_arm.{side}", f"DEF-forearm.{side}", f"DEF-thigh.{side}",
+                                    f"DEF-shin.{side}")
+        piece("shoulder_lump_" + side, upper, api.bm_ico(1, subdiv=2, scale=(.2, .2, .17)), DARK, (sign * .1, 0, .08))
+        piece("arm_swell_" + side, fore, api.bm_ico(1, subdiv=1, scale=(.12, .12, .17)), RED, (sign * .09, 0, 0))
+        piece("thigh_swell_" + side, thigh, api.bm_ico(1, subdiv=1, scale=(.17, .17, .22)), DARK, (0, -.04, -.15))
+        piece("shin_swell_" + side, shin, api.bm_ico(1, subdiv=1, scale=(.12, .12, .18)), RED, (0, -.03, -.15))
+
+
 def _chain_hook(api):
     """Lancuchowiec zamiast palki: lancuch z ogniw i duzy hak (ostrze haka na -Y)."""
     import bpy
@@ -1822,6 +2046,8 @@ def finish(api, archetype):
         _swap_rifle(api, _flame_nozzle(api), -.8)
     elif archetype == "netter":
         _swap_rifle(api, _net_launcher(api), -.72)
+    elif archetype == "spotter":
+        _swap_rifle(api, _designator(api), -.9)
 
 
 def _light_cut(api):

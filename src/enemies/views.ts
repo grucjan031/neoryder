@@ -23,6 +23,7 @@ import { HealBeamView } from './healBeamView';
 import { SupportView } from './supportView';
 import { CloakView } from './cloakView';
 import { ReachView } from './reachView';
+import { ZoneView } from './zoneView';
 import {
   LaserTurretView,
   NullView,
@@ -183,10 +184,15 @@ export function createEnemyView(
     d.pull || d.shockwave || d.burrow || d.cone || d.net
       ? new ReachView(enemy, view.root)
       : undefined;
+  // B-Z20: bariera, laser, strefa bez mocy, zbiornik i rzucana bryła.
+  const zone =
+    d.barrier || d.mark || d.nullZone || d.absorb || d.throw
+      ? new ZoneView(enemy, view.root)
+      : undefined;
   const render = view.render.bind(view);
   // Znacznik dopinamy do tej samej instancji: wywołujący (i testy) widzą DroneView/EnemyView.
   return Object.assign(view, {
-    ...(perception || bar || moves || heal || support || cloak || reach
+    ...(perception || bar || moves || heal || support || cloak || reach || zone
       ? {
           render(alpha: number, frameDt?: number) {
             render(alpha, frameDt);
@@ -195,6 +201,7 @@ export function createEnemyView(
             support?.render(alpha, frameDt ?? 0);
             cloak?.render(alpha, frameDt ?? 0);
             reach?.render(alpha, frameDt ?? 0);
+            zone?.render(alpha, frameDt ?? 0);
             perception?.render();
             bar?.render(frameDt ?? 0);
           },
@@ -220,6 +227,7 @@ export function createEnemyView(
       support?.dispose();
       cloak?.dispose();
       reach?.dispose();
+      zone?.dispose();
       marker.removeFromParent();
       geometry.dispose();
       material.dispose();

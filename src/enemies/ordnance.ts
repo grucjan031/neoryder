@@ -68,6 +68,8 @@ export interface OrdnanceItem {
   blast: Blast;
   /** Czy gracz może go zestrzelić (ma ciało fizyczne i hurtbox). */
   shootable: boolean;
+  /** B-Z20: bok rzucanej bryły (skrzynia Kolosa), 0 = zwykły granat (kula). */
+  crateM: number;
   hitRadiusM: number;
   /** Rakieta. */
   speedMS: number;
@@ -274,6 +276,7 @@ export class OrdnanceSystem {
       dir: { ...UP },
       groundY: init.position.y,
       shootable,
+      crateM: 0,
       speedMS: 0,
       turnRateDegS: 0,
       lifetimeS: 0,
@@ -308,7 +311,7 @@ export class OrdnanceSystem {
     rng: Rng,
     from: Vec3,
     target: OrdnanceTarget,
-    p: GrenadeParams,
+    p: GrenadeParams & { crateM?: number },
     damage: number,
   ): boolean {
     if (!this.room()) return false;
@@ -353,6 +356,7 @@ export class OrdnanceSystem {
       },
       hitRadiusM: p.hitRadiusM,
       hp: p.hp,
+      crateM: p.crateM ?? 0,
       // Czas zapalnika po lądowaniu trzymamy w `beepS`, dopóki granat leci.
       beepS: p.fuseS,
     });

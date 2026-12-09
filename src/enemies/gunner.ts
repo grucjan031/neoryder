@@ -4,6 +4,8 @@ import { cloneMove, leapPosition } from './assaulterMoves';
 import { Flight } from './flight';
 import { pickHopPoint } from './hop';
 import { inCone } from './reachMoves';
+import { Bastion, barrierCenter, emitterPoint, guardGoal } from './bastion';
+import { MarkTracker, chestOf, inMarkBand } from './marking';
 import { RadiatorSet } from './radiators';
 import type { GrabTarget } from '../combat/powers/grabTypes';
 import { Health, PIERCE_BLOCK_TAG } from '../combat/damage';
@@ -93,6 +95,9 @@ export class Gunner implements Enemy {
   private hopTimerS = 0;
   /** B-Z19: sieć Łapacza w locie. */
   private net: Flight | null = null;
+  /** B-Z20: bariera Bastionu (z emiterem) i laser oznaczający Znacznika. */
+  private readonly bastion?: Bastion;
+  private readonly marker?: MarkTracker;
 
   constructor(
     private readonly ctx: Pick<GameContext, 'bus' | 'rng' | 'tuning'>,
@@ -141,6 +146,9 @@ export class Gunner implements Enemy {
         radiators.multiplier(this.current, info),
       );
     }
+    if (definition.barrier)
+      this.bastion = new Bastion(deps.world, definition.barrier);
+    if (definition.mark) this.marker = new MarkTracker(definition.mark);
     this.salvoTimerS = definition.salvo?.firstDelayS ?? 0;
     this.hopTimerS = definition.hop
       ? definition.hop.firstDelayS + this.rng.float(0, 1)
@@ -194,7 +202,26 @@ export class Gunner implements Enemy {
         };
         this.evadeS = t.evadeS;
       }),
+      ctx.bus.on('world_hit', (event) => {
+        if (this.bastion && this.current.state !== 'dead')
+          this.bastion.flash(
+            { position: this.current.position, yaw: this.current.yaw },
+            event.point,
+          );
+      }),
       ctx.bus.on('damage_dealt', (event) => {
+        if (
+          this.bastion &&
+          event.target === this.id &&
+          event.point &&
+          !event.killed &&
+          this.current.state !== 'dead'
+        )
+          this.bastion.hit(
+            { position: this.current.position, yaw: this.current.yaw },
+            event.point,
+            event.amount,
+          );
         if (
           this.radiators &&
           event.target === this.id &&
@@ -310,6 +337,9 @@ export class Gunner implements Enemy {
 
   private die(dir: Vec3 | null | undefined, tags: readonly string[]): void {
     this.net = null;
+    this.bastion?.dispose();
+    this.marker?.reset();
+    delete this.current.zone;
     this.body.disableCollision();
     delete this.current.move;
     if (this.definition.kind !== 'turret')
@@ -726,6 +756,88 @@ export class Gunner implements Enemy {
       };
   }
 
+  /**
+   * B-Z20: bariera Bastionu (łuk z kolidera, emiter) i laser Znacznika. Laser świeci, gdy gracz jest w pasmie
+   * i w linii wzroku; po `lockS` ciągłego kontaktu nakłada status oznaczenia (obrażenia ×1,3 z statusu).
+   */
+  private stepZone(
+    dt: number,
+    target: ReturnType<EnemyDependencies['getTarget']>,
+    los: boolean,
+    distance: number,
+  ): void {
+    const s = this.current;
+    const d = this.definition;
+    if (this.bastion && d.barrier) {
+      const pose = { position: s.position, yaw: s.yaw };
+      this.bastion.step(dt, pose, target?.position ?? null);
+      s.zone = {
+        barrier: {
+          active: this.bastion.active,
+          downS: this.bastion.downS,
+          center: barrierCenter(pose, d.barrier.standoffM),
+          yaw: s.yaw,
+          widthM: d.barrier.widthM,
+          heightM: d.barrier.heightM,
+          standoffM: d.barrier.standoffM,
+          sagM: d.barrier.sagM,
+          emitter: {
+            at: emitterPoint(pose, d.barrier),
+            radiusM: d.barrier.emitter.radiusM,
+            health: this.bastion.emitterHealth,
+          },
+          hits: this.bastion.hits.map((h) => ({
+            at: { ...h.at },
+            ageS: h.ageS,
+          })),
+        },
+      };
+    }
+    if (this.marker && d.mark) {
+      const m = d.mark;
+      const contact =
+        !!target &&
+        los &&
+        !this.isStunned() &&
+        !(this.deps.statuses?.has(this.id, 'jammed') ?? false) &&
+        inMarkBand(m, distance);
+      if (this.marker.step(dt, contact) && target)
+        this.deps.statuses?.apply?.(
+          target.id,
+          { id: m.statusId, durationS: m.markS },
+          this.id,
+        );
+      s.zone = target
+        ? {
+            laser: {
+              on: contact,
+              from: this.muzzle(),
+              to: chestOf(target.position, target.height),
+              progress: this.marker.progress,
+            },
+          }
+        : {};
+    }
+  }
+
+  /** Bastion staje przed najbliższym strzelcem, na linii strzelec–gracz; bez strzelców walczy jak Strzelec. */
+  private guardPost(player: Vec3): void {
+    const b = this.definition.barrier;
+    if (!b) return;
+    const s = this.current;
+    const goal = guardGoal(
+      { position: s.position, yaw: s.yaw },
+      this.id,
+      this.definition.id,
+      this.deps.allies?.() ?? [],
+      player,
+      b,
+    );
+    if (!goal || Math.hypot(goal.x - s.position.x, goal.z - s.position.z) < 0.6)
+      return;
+    this.tacticalGoal = goal;
+  }
+
   /** Tik stożka ognia: obrażenia i podpalenie, gdy gracz jest w kącie, zasięgu i linii ognia. */
   private fireCone(): void {
     const c = this.definition.cone!;
@@ -919,6 +1031,7 @@ export class Gunner implements Enemy {
     if (
       this.definition.kind !== 'gunner' ||
       this.definition.stationary ||
+      this.definition.barrier ||
       this.coverPhase ||
       this.evadeS > 0 ||
       this.tacticRetryS > 0
@@ -1126,6 +1239,7 @@ export class Gunner implements Enemy {
       );
     this.publishMachine();
     this.publishReach();
+    this.stepZone(dt, target, los, distance);
     if (d.hop && this.stepHop(dt, target)) return;
     // Zagłuszony (EMP, haker) nie celuje ani nie strzela, dopóki trwa status.
     const jammed = this.deps.statuses?.has(this.id, 'jammed') ?? false;
@@ -1154,6 +1268,16 @@ export class Gunner implements Enemy {
     }
     if (this.evadeS <= epsilon && !this.coverPhase && this.peekS <= epsilon)
       this.tacticalGoal = undefined;
+    if (
+      d.barrier &&
+      target &&
+      !this.moveGoal &&
+      s.state !== 'stunned' &&
+      this.evadeS <= epsilon &&
+      !this.coverPhase &&
+      this.peekS <= epsilon
+    )
+      this.guardPost(target.position);
     if (
       target &&
       !los &&
@@ -1242,6 +1366,7 @@ export class Gunner implements Enemy {
         (d.stationary ? distance <= d.attackRange : engage) &&
         Math.abs(delta) <= turn + epsilon &&
         !jammed &&
+        !d.mark &&
         this.deps.attackGate?.(
           this.id,
           this.salvoReady(distance) ? d.salvo!.telegraphS : r.aimTelegraphS,
@@ -1409,6 +1534,7 @@ export class Gunner implements Enemy {
     if (this.removed) return;
     this.removed = true;
     this.releaseToken();
+    this.bastion?.dispose();
     for (const off of this.off.splice(0)) off();
     this.deps.hurtboxes.removeEntity(this.id);
     this.deps.damage.unregister(this.id);

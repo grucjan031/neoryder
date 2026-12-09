@@ -1,5 +1,9 @@
 import {
   AdditiveBlending,
+  BoxGeometry,
+  EdgesGeometry,
+  LineBasicMaterial,
+  LineSegments,
   CanvasTexture,
   CircleGeometry,
   ConeGeometry,
@@ -36,6 +40,7 @@ interface Slot {
   fill: Mesh;
   trigger: Mesh;
   ball: Mesh;
+  crate: Mesh;
   disc: Mesh;
   rocket: Group;
   trail: Mesh;
@@ -84,6 +89,14 @@ export class OrdnanceView {
   private readonly ringGeo = new RingGeometry(0.93, 1, 56);
   private readonly fillGeo = new CircleGeometry(1, 40);
   private readonly ballGeo = new SphereGeometry(0.11, 10, 8);
+  private readonly crateGeo = new BoxGeometry(1, 1, 1);
+  private readonly crateEdgeGeo = new EdgesGeometry(this.crateGeo);
+  /** Skrzynia Kolosa: szary beton z czerwoną krawędzią zapowiedzi. */
+  private readonly crateMat = new MeshBasicMaterial({ color: 0x8a8f96 });
+  private readonly crateEdgeMat = new LineBasicMaterial({
+    color: RED,
+    toneMapped: false,
+  });
   private readonly rocketGeo = new CylinderGeometry(0.075, 0.075, 0.6, 8);
   private readonly noseGeo = new ConeGeometry(0.075, 0.22, 8);
   private readonly trailGeo = new CylinderGeometry(0.02, 0.1, 1, 8, 1, true);
@@ -116,6 +129,8 @@ export class OrdnanceView {
       this.ringGeo,
       this.fillGeo,
       this.ballGeo,
+      this.crateGeo,
+      this.crateEdgeGeo,
       this.rocketGeo,
       this.noseGeo,
       this.trailGeo,
@@ -146,6 +161,8 @@ export class OrdnanceView {
     const fill = flat(new Mesh(this.fillGeo, fillMat));
     const trigger = flat(new Mesh(this.ringGeo, triggerMat));
     const ball = new Mesh(this.ballGeo, this.darkMat);
+    const crate = new Mesh(this.crateGeo, this.crateMat);
+    crate.add(new LineSegments(this.crateEdgeGeo, this.crateEdgeMat));
     const disc = new Mesh(this.mineBodyGeo, this.darkMat);
     const rocket = new Group();
     const nose = new Mesh(this.noseGeo, this.redMat);
@@ -166,7 +183,17 @@ export class OrdnanceView {
     const beam = new Mesh(this.mineBeamGeo, beamMat);
     beam.userData.noOutline = true;
     beam.renderOrder = 2;
-    for (const part of [ball, disc, rocket, trail, shell, diode, rim, beam])
+    for (const part of [
+      ball,
+      crate,
+      disc,
+      rocket,
+      trail,
+      shell,
+      diode,
+      rim,
+      beam,
+    ])
       part.visible = false;
     const root = new Group();
     root.add(
@@ -175,6 +202,7 @@ export class OrdnanceView {
       trigger,
       glow,
       ball,
+      crate,
       disc,
       rocket,
       trail,
@@ -191,6 +219,7 @@ export class OrdnanceView {
       fill,
       trigger,
       ball,
+      crate,
       disc,
       rocket,
       trail,
@@ -278,6 +307,7 @@ export class OrdnanceView {
       slot.fill,
       slot.trigger,
       slot.ball,
+      slot.crate,
       slot.disc,
       slot.rocket,
       slot.trail,
@@ -298,15 +328,24 @@ export class OrdnanceView {
     const blast = item.blast.radiusM;
     if (item.kind === 'grenade') {
       zone(item.to.x, item.groundY, item.to.z, blast);
-      slot.ball.position.set(x, y, z);
-      slot.ball.visible = true;
+      const crate = item.crateM > 0;
+      if (crate) {
+        // Rzucona bryła Kolosa: skrzynia obracająca się w locie.
+        slot.crate.position.set(x, y, z);
+        slot.crate.scale.setScalar(item.crateM);
+        slot.crate.rotation.set(item.ageS * 3.1, item.ageS * 2.3, 0);
+        slot.crate.visible = true;
+      } else {
+        slot.ball.position.set(x, y, z);
+        slot.ball.visible = true;
+      }
       const fuse = item.phase === 'fuse' ? progress : 0;
       slot.fill.scale.setScalar(blast * (0.12 + 0.88 * fuse));
       slot.ringMat.opacity = item.phase === 'fuse' ? 0.55 + 0.45 * fuse : 0.35;
       slot.fillMat.opacity = 0.08 + 0.32 * fuse;
       const hz =
         grenadeBlinkHz[0] + (grenadeBlinkHz[1] - grenadeBlinkHz[0]) * fuse;
-      slot.diode.position.set(x, y + 0.12, z);
+      slot.diode.position.set(x, y + 0.12 + (crate ? item.crateM / 2 : 0), z);
       slot.diode.visible =
         item.phase === 'flight' ||
         Math.sin(item.ageS * hz * Math.PI * 2) > -0.2;
@@ -399,6 +438,8 @@ export class OrdnanceView {
     this.rimMat.dispose();
     this.darkMat.dispose();
     this.redMat.dispose();
+    this.crateMat.dispose();
+    this.crateEdgeMat.dispose();
     this.diodeMat.dispose();
     this.slots.length = 0;
   }

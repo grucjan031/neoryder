@@ -14,12 +14,15 @@ export interface EnemyMoveState {
     | 'pull'
     | 'dodge'
     | 'burrow'
-    | 'shockwave';
+    | 'shockwave'
+    | 'throw'
+    | 'release';
   /**
    * `windup`: zapowiedź; `air`: lot doskoku; `run`: bieg szarży; `recover`: bezbronność po lądowaniu;
    * `gone`: Mignięcie po teleporcie, jeszcze niewidoczne. Pająk (`hop`): `windup`, `air`, `recover`.
    * B-Z19: Łańcuchowiec `windup` → `hook` (hak w locie) → `pull` (przyciąganie); Mnich `run` (zryw);
    * Szczur `dive` → `gone` (pod ziemią, znacznik włazu) → `emerge`; Miażdżyciel `windup` → `wave`.
+   * B-Z20: Kolos `throw` (`windup`: unosi bryłę); Pochłaniacz `release` (`windup`: zbiornik oddaje wybuch).
    */
   phase:
     | 'windup'

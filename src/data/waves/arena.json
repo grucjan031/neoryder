@@ -183,6 +183,10 @@
         {
           "enemy": "monk",
           "count": 1
+        },
+        {
+          "enemy": "spotter",
+          "count": 1
         }
       ]
     },
@@ -232,6 +236,14 @@
         {
           "enemy": "tunnelRat",
           "count": 2
+        },
+        {
+          "enemy": "bastion",
+          "count": 1
+        },
+        {
+          "enemy": "broodMother",
+          "count": 1
         }
       ]
     },
@@ -276,6 +288,10 @@
         },
         {
           "enemy": "chainer",
+          "count": 1
+        },
+        {
+          "enemy": "jammer",
           "count": 1
         }
       ]
@@ -329,6 +345,14 @@
         },
         {
           "enemy": "flamer",
+          "count": 1
+        },
+        {
+          "enemy": "absorber",
+          "count": 1
+        },
+        {
+          "enemy": "broodMother",
           "count": 1
         }
       ]
@@ -386,6 +410,18 @@
         },
         {
           "enemy": "crusher",
+          "count": 1
+        },
+        {
+          "enemy": "bastion",
+          "count": 1
+        },
+        {
+          "enemy": "spotter",
+          "count": 1
+        },
+        {
+          "enemy": "colossus",
           "count": 1
         }
       ]
@@ -451,6 +487,22 @@
         },
         {
           "enemy": "netter",
+          "count": 1
+        },
+        {
+          "enemy": "colossus",
+          "count": 1
+        },
+        {
+          "enemy": "jammer",
+          "count": 1
+        },
+        {
+          "enemy": "absorber",
+          "count": 1
+        },
+        {
+          "enemy": "bastion",
           "count": 1
         }
       ]

@@ -257,6 +257,7 @@ describe('StatusSystem — efekty', () => {
       'marked',
       'overload',
       'slowed',
+      'spotted',
       'stunned',
     ]);
     expect(() => loadStatusDefinitions([stunnedRaw, stunnedRaw])).toThrow(

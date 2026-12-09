@@ -798,6 +798,21 @@
   color: #ff6266;
   animation: hud-flash var(--hud-denial-duration) ease-out forwards;
 }
+.hud__spotted {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 64px);
+  transform: translateX(-50%);
+  color: #ff6266;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 12px;
+  border: 1px solid #ff6266;
+  padding: 2px 8px;
+}
+.hud__spotted[hidden] {
+  display: none;
+}
 .hud__blade {
   bottom: calc(var(--hud-inset) + 140px);
   display: flex;

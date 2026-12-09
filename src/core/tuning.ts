@@ -1689,6 +1689,24 @@ export const tuning = {
       flameParticles: 36,
     },
     /**
+     * Mechaniki partii 7 (B-Z20), tylko wygląd: `barrierSegments` podział łuku bariery Bastionu; `laserCoreM` i
+     * `laserLockM` grubość lasera Znacznika na początku i przy zablokowanym celu; `domeSegments` podział kopuły
+     * Zagłuszacza; `haloBaseM` i `haloGrowM` promień poświaty zbiornika Pochłaniacza pustego i pełnego;
+     * `haloY` wysokość poświaty nad stopami; `propLowM` i `propHighM` wysokość bryły Kolosa na początku i na końcu
+     * zapowiedzi rzutu (nad stopami).
+     */
+    zone: {
+      barrierSegments: 32,
+      laserCoreM: 0.02,
+      laserLockM: 0.06,
+      domeSegments: 28,
+      haloBaseM: 0.16,
+      haloGrowM: 0.3,
+      haloY: 1.3,
+      propLowM: 1.6,
+      propHighM: 3.1,
+    },
+    /**
      * Polowanie (src/enemies/hunt.ts): oddział dzieli wiedzę o graczu. Po `loseS` bez kontaktu
      * idzie w przewidziane miejsce ucieczki (`predictS`, `predictMaxM`), po `chaseS` przeszukuje
      * okolicę rosnącymi kręgami, po `giveUpS` znów namierza gracza. Słyszy kroki do `hearM`

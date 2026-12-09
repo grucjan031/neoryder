@@ -41,8 +41,8 @@ Frakcje: **Kurogane** (uliczny korpo-gang), **Bulwar** (najemnicy portowi), **He
 | 14  | Taran (`ram`) ✓           | Bulwar   | szarża w linii prostej, ogłuszony po uderzeniu w ścianę | doskok w bok, wciągnąć na ścianę | pochylony, hełm-klin, pancerz barkowy | M (szarża)  |
 | 15  | Miażdżyciel ✓             | Kurogane | uderzenie w ziemię, fala na 5 m                         | skok nad falą                    | młot dwuręczny, masywny               | M (fala)    |
 | 16  | Pancernik (`carapace`) ✓  | Helixa   | odporny z przodu na wszystko, słaby plecak z tyłu       | zajść od tyłu                    | skorupa jak żółw, świecący plecak     | D (strefy)  |
-| 17  | Kolos                     | Orbis    | duży, rzuca przedmiotami z otoczenia                    | osłona, strzał w głowę           | 2,6 m, egzoszkielet                   | M (rzut)    |
-| 18  | Bastion                   | Orbis    | rozstawia barierę dla strzelców za nim                  | zniszczyć emiter bariery         | plecak z masztem-emiterem             | M (bariera) |
+| 17  | Kolos ✓                   | Orbis    | duży, rzuca przedmiotami z otoczenia                    | osłona, strzał w głowę           | 2,6 m, egzoszkielet                   | M (rzut)    |
+| 18  | Bastion ✓                 | Orbis    | rozstawia barierę dla strzelców za nim                  | zniszczyć emiter bariery         | plecak z masztem-emiterem             | M (bariera) |
 
 ## 3. Strzelcy
 
@@ -56,7 +56,7 @@ Frakcje: **Kurogane** (uliczny korpo-gang), **Bulwar** (najemnicy portowi), **He
 | 24  | Strzelba (`shotgunner`) ✓          | Bulwar   | z bliska rozrzut + odrzut gracza                     | trzymać dystans                    | krótka strzelba, płaszcz     | D                                 |
 | 25  | Miotacz ✓                          | Kurogane | stożek ognia, podpala                                | dystans                            | butle na plecach, maska      | M (stożek)                        |
 | 26  | Moździerzowiec (`mortarman`) ✓     | Orbis    | pocisk po wysokim łuku nad osłoną, znacznik na ziemi | wyjść ze znacznika                 | moździerz na plecach, antena | M (granat + znacznik)             |
-| 27  | Znacznik                           | Orbis    | oznacza gracza laserem: sojusznicy +30% obrażeń      | zabić pierwszy                     | lornetka-wizor, peleryna     | M (oznaczenie)                    |
+| 27  | Znacznik ✓                         | Orbis    | oznacza gracza laserem: sojusznicy +30% obrażeń      | zabić pierwszy                     | lornetka-wizor, peleryna     | M (oznaczenie)                    |
 | 28  | Rakietnik (`rocketeer`) ✓          | Bulwar   | wolna rakieta namierzana                             | zestrzelić rakietę, osłona         | wyrzutnia na ramieniu        | M (rakieta jako cel)              |
 | 29  | Pistolero (`pistolero`) ✓          | Chór     | dwa pistolety, strzela w biegu bokiem                | przewidzieć tor                    | długi płaszcz, kapelusz      | D                                 |
 | 30  | Minerka (`minelayer`) ✓            | Bulwar   | stawia miny na trasie gracza                         | patrzeć pod nogi, zestrzelić minę  | skrzynki min na pasie        | M (miny)                          |
@@ -71,7 +71,7 @@ Frakcje: **Kurogane** (uliczny korpo-gang), **Bulwar** (najemnicy portowi), **He
 | 34  | Sygnalista (`signaler`) ✓    | Kurogane | aura: wrogowie w 8 m szybsi o 25%         | zabić pierwszy                               | flaga/bęben, megafon                | M (aura)            |
 | 35  | Wzywacz (`caller`) ✓         | Orbis    | przyzywa 2 drony co 12 s                  | zabić, zanim wezwie                          | stacja dokująca na plecach          | M (przyzwanie)      |
 | 36  | Inżynier (`engineer`) ✓      | Bulwar   | stawia wieżyczkę                          | zniszczyć wieżyczkę albo inżyniera w trakcie | skrzynia narzędzi, hełm spawalniczy | M (stawianie)       |
-| 37  | Zagłuszacz                   | Orbis    | strefa 6 m wyłącza moce gracza            | walczyć bronią, zabić z dystansu             | maszt zagłuszający                  | M (strefa)          |
+| 37  | Zagłuszacz ✓                 | Orbis    | strefa 6 m wyłącza moce gracza            | walczyć bronią, zabić z dystansu             | maszt zagłuszający                  | M (strefa)          |
 
 ## 5. Maszyny
 
@@ -94,8 +94,8 @@ Frakcje: **Kurogane** (uliczny korpo-gang), **Bulwar** (najemnicy portowi), **He
 | 47  | Mignięcie (`blinker`) ✓       | Chór    | teleportuje się za plecy gracza      | obrót, słuchać sygnału               | szata z rozciętym światłem       | M (teleport)     |
 | 48  | Iluzjonista (`illusionist`) ✓ | Chór    | tworzy 2 kopie-hologramy             | znaleźć prawdziwego (cień na ziemi)  | maska z trzema twarzami          | M (kopie)        |
 | 49  | Łapacz ✓                      | Bulwar  | rzuca sieć, unieruchamia na 1,5 s    | doskok przy rzucie, przeciąć ostrzem | wyrzutnia sieci, płaszcz         | M (sieć)         |
-| 50  | Pochłaniacz                   | Helixa  | pochłania strzały i oddaje wybuchem  | ostrze albo przerwa w strzelaniu     | przezroczysty zbiornik na piersi | M (pochłanianie) |
-| 51  | Matka roju                    | Okazy   | po śmierci rozpada się na 3 Pełzacze | rozrzut/obszar                       | pękata, z kokonami               | M (rozpad)       |
+| 50  | Pochłaniacz ✓                 | Helixa  | pochłania strzały i oddaje wybuchem  | ostrze albo przerwa w strzelaniu     | przezroczysty zbiornik na piersi | M (pochłanianie) |
+| 51  | Matka roju ✓                  | Okazy   | po śmierci rozpada się na 3 Pełzacze | rozrzut/obszar                       | pękata, z kokonami               | M (rozpad)       |
 | 52  | Pełzacz (`crawler`) ✓         | Okazy   | mały, szybki, nisko                  | strzał w dół, wręcz                  | czworonożny, mały                | D (+model)       |
 
 ## Nowe mechaniki (wspólne)
@@ -109,6 +109,15 @@ sieć (#49), pochłanianie (#50), rozpad po śmierci (#51).
 
 Wdrożone: leczenie wiązką (#31, B-Z13: blok `heal` archetypu `medic`, opis w `docs/systems/enemies.md`); ukrycie (#8, #47, #48, B-Z17: bloki `cloak`, `blink`, `decoys`, opis w `docs/systems/enemies.md`). Pula Chóru nie istnieje, więc trafili do Kurogane.
 Partia 6 (#7, #9, #10, #15, #25, #49, B-Z19): bloki `pull`, `dodge`, `burrow`, `shockwave` (Szturmowiec) i `cone`, `net` (Strzelec); opis w `docs/systems/enemies.md`. Mnich trafił do Kurogane (brak puli Chóru).
+Partia 7 (#17, #18, #27, #37, #50, #51, B-Z20): bloki `throw` (Szturmowiec, rzut skrzynią po łuku), `nullZone`, `absorb`, `splitOnDeath` (Szturmowiec) i `barrier`, `mark` (Strzelec); opis w `docs/systems/enemies.md`. Orbis, Helixa i Okazy nie mają własnych pul, więc wszyscy sześciu trafili do Bulwaru.
+
+## Podsumowanie wdrożenia
+
+**Wdrożone: 52 z 52 rodzajów** (każdy ma własny model, wpis w danych i mechanikę z kolumny „Zakres”). Czego brakuje do pełnej ekspozycji frakcji:
+
+- pul sektorowych dla Orbis, Helixa, Chóru i Okazów (wrogowie tych frakcji siedzą w Kurogane i Bulwarze),
+- dźwięków własnych dla mechanik partii 5–7 (używane są istniejące `enemy_telegraph`; napisy dla niesłyszących tylko tam, gdzie je dodano),
+- ręcznej oceny „feel” w grze (liczby z danych, strojone tylko testami i zrzutami).
 
 ## Kolejność wdrożenia
 

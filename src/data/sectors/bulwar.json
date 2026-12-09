@@ -105,7 +105,12 @@
         "laserTurret": 1,
         "chainer": 1,
         "tunnelRat": 1,
-        "netter": 1
+        "netter": 1,
+        "bastion": 1,
+        "spotter": 1,
+        "jammer": 1,
+        "absorber": 1,
+        "broodMother": 1
       },
       "elite": {
         "helixGuard": 10,
@@ -133,7 +138,13 @@
         "sentinelMech": 1,
         "chainer": 1,
         "tunnelRat": 1,
-        "netter": 1
+        "netter": 1,
+        "colossus": 1,
+        "bastion": 1,
+        "spotter": 1,
+        "jammer": 1,
+        "absorber": 1,
+        "broodMother": 1
       }
     },
     "unlockLayer": {
@@ -160,7 +171,13 @@
       "sentinelMech": 5,
       "tunnelRat": 2,
       "chainer": 3,
-      "netter": 4
+      "netter": 4,
+      "bastion": 3,
+      "broodMother": 3,
+      "spotter": 4,
+      "jammer": 4,
+      "absorber": 4,
+      "colossus": 5
     },
     "waveWeights": [1, 1.3, 1.6],
     "pacing": {

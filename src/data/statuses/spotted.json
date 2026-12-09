@@ -1,0 +1,7 @@
+{
+  "id": "spotted",
+  "name": "Oznaczony",
+  "tags": [],
+  "maxStacks": 1,
+  "damageTakenPerStack": 0.3
+}

@@ -78,6 +78,7 @@ import { supportMoves } from '../enemies/supportMoves';
 import { cloakMoves } from '../enemies/cloakMoves';
 import { machineMoves } from '../enemies/machineMoves';
 import { reachMoves } from '../enemies/reachQuery';
+import { zoneMoves } from '../enemies/zoneQuery';
 import { EnemyManager } from '../enemies/manager';
 import { createEnemyView } from '../enemies/views';
 import { enemyLevel } from '../enemies/enemyLevel';
@@ -2431,6 +2432,8 @@ export class Arena implements Scene {
         moves.push(...machineMoves((cb) => this.manager.forEach(cb)));
         // B-Z19: stożek ognia Miotacza i sieć Łapacza; hak, unik, właz i fala idą jako zwykły `move`.
         moves.push(...reachMoves((cb) => this.manager.forEach(cb)));
+        // B-Z20: bariera, laser, strefa bez mocy i zbiornik; rzut Kolosa i wybuch Pochłaniacza idą jako `move`.
+        moves.push(...zoneMoves((cb) => this.manager.forEach(cb)));
         return moves;
       }
       case 'playerLook': {

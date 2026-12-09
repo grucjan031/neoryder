@@ -252,6 +252,8 @@ export class Hud {
   private readonly deathCause = element('p', 'hud__death-cause');
   private readonly deathTip = element('p', 'hud__death-tip');
   private readonly denial = createFlash('hud__denial');
+  /** B-Z20: wskaźnik oznaczenia laserem Znacznika (obrażenia ×1,3), widoczny do końca statusu. */
+  private readonly spottedTag = element('div', 'hud__spotted', text.spotted);
   private readonly damage = createFlash('hud__damage');
   private readonly lowHealth = element('div', 'hud__lowhp');
   private readonly damageDir = createFlash('hud__dmgdir');
@@ -459,6 +461,7 @@ export class Hud {
       this.executeHint,
       this.hitMarker.node,
       this.denial.node,
+      this.spottedTag,
       this.blade,
       this.wave,
       this.banner.node,
@@ -594,10 +597,14 @@ export class Hud {
       bus.on('status_applied', ({ target, status }) => {
         if (target === opts.playerId && status === 'jammed')
           this.setJammed(true);
+        if (target === opts.playerId && status === 'spotted')
+          this.spottedTag.hidden = false;
       }),
       bus.on('status_expired', ({ target, status }) => {
         if (target === opts.playerId && status === 'jammed')
           this.setJammed(false);
+        if (target === opts.playerId && status === 'spotted')
+          this.spottedTag.hidden = true;
       }),
       bus.on(
         'damage_dealt',
@@ -700,6 +707,7 @@ export class Hud {
     this.telegraphs.clear();
     for (const node of this.threatNodes) node.hidden = true;
     this.jammed = false;
+    this.spottedTag.hidden = true;
     for (const slot of this.powerSlots) slot.denial.dispose();
     this.powerSlots = [];
     this.powers.replaceChildren(this.echoCharge);
