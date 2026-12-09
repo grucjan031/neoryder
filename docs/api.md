@@ -936,6 +936,7 @@ power_released: { power: string; user: EntityId }; // F2-09: odnowienie od puszc
 // wrogowie (#08)
 enemy_telegraph: { id: EntityId; kind: string; durationS: number };
 enemy_stunned: { id: EntityId; durationS: number };
+enemy_healed: { id: EntityId; sourceId: EntityId; amount: number }; // B-Z13: wiązka Sanitariusza, co krok symulacji; amount = faktycznie odnowione HP
 
 // arena (#16)
 wave_started: { wave: number; count: number };
@@ -3151,3 +3152,20 @@ gadget_charge: { owner: EntityId; weapon: string; remainingS: number; totalS: nu
 // Weapon.chargeRemainingS: number; akcja wejścia 'weapon4'.
 // weaponSlots: gadgetOf, equipGadget, unequipWeapon(weapons, id, categoryOf), klasa slotu 'gadget'.
 ```
+
+## Leczenie wiązką Sanitariusza (B-Z13)
+
+```ts
+// src/enemies/types.ts
+interface AllyView { id: EntityId; position: Vec3; health: number; maxHealth: number; boss: boolean; chestY: number }
+EnemyDependencies.allies?(): readonly AllyView[]; // żywi wrogowie ze zdrowiem; dostarcza EnemyManager
+EnemySnapshot.healBeam?: { target: EntityId; to: Vec3; feet: Vec3 }; // tylko widok; brak = nie leczy
+
+// Zdarzenie (src/core/events.ts): co krok wiązki, amount = faktycznie odnowione HP
+enemy_healed: { id: EntityId; sourceId: EntityId; amount: number };
+
+// Dane archetypu `medic` (enemySchema): opcjonalny blok `heal`
+// { rangeM, hpPerS, minMissingFrac, maxChannelS, cooldownS, requiresLos, selfHeal, interruptDamageFrac = 0.15, seekRangeM? }
+```
+
+Leczenie idzie przez `Health.heal` celu i towarzyszy mu `health_changed` z `tags: ['#heal']`. Bossów wiązka nie leczy. Dane wroga mają opcjonalne `requiresCompany: boolean`; `enemyRequiresCompany(id)` (`sectorSchema.ts`) czyta je dla `planWaves`, który nie losuje takiego wroga do pustej fali. Bez bloku `heal` archetyp `medic` rzuca truciznę jak dotąd.

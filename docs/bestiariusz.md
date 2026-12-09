@@ -107,6 +107,8 @@ miny (#30), leczenie (#31), tarcza na sojuszniku (#33, #45), aura (#34), przyzwa
 strefa bez mocy (#37), rój (#41), słaby punkt (#16, #44), wiązka ciągła (#46), teleport (#47), kopie (#48),
 sieć (#49), pochłanianie (#50), rozpad po śmierci (#51).
 
+Wdrożone: leczenie wiązką (#31, B-Z13: blok `heal` archetypu `medic`, opis w `docs/systems/enemies.md`).
+
 ## Kolejność wdrożenia
 
 1. **Modele** dla wrogów, którzy dziś dzielą model (Łowca, Rozstrojony, Haker, bossowie) — zlecenie B-Z9.

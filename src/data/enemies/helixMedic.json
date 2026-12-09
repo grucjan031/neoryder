@@ -56,6 +56,17 @@
     "z": 0.32
   },
   "missionOnly": true,
+  "requiresCompany": true,
+  "heal": {
+    "rangeM": 9,
+    "hpPerS": 14,
+    "minMissingFrac": 0.15,
+    "maxChannelS": 4,
+    "cooldownS": 2.5,
+    "requiresLos": true,
+    "selfHeal": false,
+    "interruptDamageFrac": 0.15
+  },
   "medic": {
     "throwCooldownS": 5,
     "fogRadiusM": 2.6,

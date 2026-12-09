@@ -4,6 +4,7 @@ import { threatLevels } from '../progression/threatSchema';
 import type { ThreatLevel } from '../progression/threatSchema';
 import { tuning } from '../core/tuning';
 import {
+  enemyRequiresCompany,
   enemyThreatCost,
   sectorThreatSchema,
   threatPacingSchema,
@@ -107,7 +108,10 @@ export const planWaves: RoomPlanner['planWaves'] = (
             carry + (distributable * weights[i]!) / totalWeight,
           );
     while (sizes[i]! < tuning.arena.maxEnemies) {
-      const affordable = eligible.filter(({ cost }) => cost <= allowance);
+      const affordable = eligible.filter(
+        ({ id, cost }) =>
+          cost <= allowance && (sizes[i]! > 0 || !enemyRequiresCompany(id)),
+      );
       if (affordable.length === 0) break;
       let roll =
         random.next() *
@@ -126,7 +130,11 @@ export const planWaves: RoomPlanner['planWaves'] = (
     }
     carry = allowance;
   }
-  const minimum = Math.min(...eligible.map(({ cost }) => cost));
+  const minimum = Math.min(
+    ...eligible
+      .filter(({ id }) => !enemyRequiresCompany(id))
+      .map(({ cost }) => cost),
+  );
   if (remaining > 0 && remaining >= minimum)
     throw new Error(
       'Budżet przekracza pojemność fal; zwiększ waveCount lub koszty wrogów.',

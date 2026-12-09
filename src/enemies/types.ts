@@ -59,6 +59,8 @@ export interface EnemySnapshot {
    */
   knockdown?: { x: number; z: number; retreatM?: number };
   death?: { dir: Vec3; durationS: number };
+  /** Sanitariusz w trakcie wiązki leczącej: punkt na piersi i na ziemi pod leczonym. */
+  healBeam?: { target: EntityId; to: Vec3; feet: Vec3 };
 }
 export interface EnemyCarry {
   speedMultiplier: number;
@@ -83,7 +85,19 @@ export interface Enemy {
   step(dt: number): void;
   dispose(): void;
 }
+/** Widok sojusznika dla wroga wspierającego (leczenie): bez dostępu do samego obiektu wroga. */
+export interface AllyView {
+  id: EntityId;
+  position: Vec3;
+  health: number;
+  maxHealth: number;
+  boss: boolean;
+  /** Wysokość piersi nad stopami: punkt, w który celuje wiązka. */
+  chestY: number;
+}
 export interface EnemyDependencies {
+  /** Żywi wrogowie wraz ze zdrowiem (wszyscy, także leczący). */
+  allies?(): readonly AllyView[];
   attackGate?(id: EntityId, leadS: number): boolean;
   onAttackStart?(id: EntityId): void;
   los?(from: Vec3, to: Vec3): boolean;

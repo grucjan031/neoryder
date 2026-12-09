@@ -373,6 +373,8 @@ export const enemySchema = z
     modelScale: positive.optional(),
     /** Wróg tylko do misji fabularnych — nie musi występować w falach areny. */
     missionOnly: z.boolean().optional(),
+    /** Losowany do fali dopiero, gdy jest w niej już inny wróg (np. Sanitariusz). */
+    requiresCompany: z.boolean().optional(),
     /** Sługa bossa (pojawia się tylko z jego wzorca): poza falami areny i bramką TTK. */
     bossMinion: z.boolean().optional(),
     chimera: z
@@ -404,6 +406,27 @@ export const enemySchema = z
         lingerS: positive,
         panicRangeM: positive,
         arcHeightM: positive,
+      })
+      .optional(),
+    /** Sanitariusz leczy wiązką innych wrogów; bez bloku `medic` rzuca truciznę. */
+    heal: z
+      .object({
+        rangeM: positive,
+        hpPerS: positive,
+        minMissingFrac: z.number().finite().min(0).max(1),
+        maxChannelS: positive,
+        cooldownS: z.number().finite().min(0),
+        requiresLos: z.boolean(),
+        selfHeal: z.boolean(),
+        /** Próg przerwania: obrażenia zebrane w trakcie wiązki jako ułamek maxHP leczącego. */
+        interruptDamageFrac: z
+          .number()
+          .finite()
+          .positive()
+          .max(1)
+          .default(0.15),
+        /** Do jakiej odległości szuka rannych sojuszników (domyślnie 2 × rangeM). */
+        seekRangeM: positive.optional(),
       })
       .optional(),
     hack: z
@@ -550,6 +573,12 @@ export const enemySchema = z
         code: 'custom',
         path: ['medic'],
         message: 'Sanitariusz wymaga parametrów rzutu.',
+      });
+    if (definition.heal && definition.kind !== 'medic')
+      ctx.addIssue({
+        code: 'custom',
+        path: ['heal'],
+        message: 'Leczenie wiązką jest dostępne tylko dla archetypu medic.',
       });
     if (definition.kind === 'hacker' && !definition.hack)
       ctx.addIssue({

@@ -19,6 +19,7 @@ import { MoveTelegraphView } from './moveTelegraphView';
 import { perceptionView } from './perceptionView';
 import { overheadBar } from './overheadBar';
 import type { OverheadBarOptions } from './overheadBar';
+import { HealBeamView } from './healBeamView';
 
 export interface EnemyViewLike {
   readonly root: Object3D;
@@ -100,6 +101,9 @@ export function createEnemyView(
             enemy.definition.kind === 'hacker'
           ? new DroneView(enemy, loadModels, bus)
           : new EnemyView(enemy, loadModels, bus);
+  const heal = enemy.definition.heal
+    ? new HealBeamView(enemy, view.root)
+    : undefined;
   const geometry = new RingGeometry(0.16, 0.21, 4);
   const red = new Color(0xff3028);
   const white = new Color(0xffd8bd);
@@ -146,11 +150,12 @@ export function createEnemyView(
   const render = view.render.bind(view);
   // Znacznik dopinamy do tej samej instancji: wywołujący (i testy) widzą DroneView/EnemyView.
   return Object.assign(view, {
-    ...(perception || bar || moves
+    ...(perception || bar || moves || heal
       ? {
           render(alpha: number, frameDt?: number) {
             render(alpha, frameDt);
             moves?.render(alpha);
+            heal?.render(alpha, frameDt ?? 0);
             perception?.render();
             bar?.render(frameDt ?? 0);
           },
@@ -171,6 +176,7 @@ export function createEnemyView(
       moves?.dispose();
       perception?.dispose();
       bar?.dispose();
+      heal?.dispose();
       marker.removeFromParent();
       geometry.dispose();
       material.dispose();

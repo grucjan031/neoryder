@@ -179,6 +179,8 @@ export interface GameEvents {
   // F1 — wrogowie (#08)
   enemy_telegraph: { id: EntityId; kind: string; durationS: number };
   enemy_stunned: { id: EntityId; durationS: number };
+  /** Sanitariusz (`sourceId`) odnowił `amount` HP wrogowi `id` (co krok symulacji wiązki). */
+  enemy_healed: { id: EntityId; sourceId: EntityId; amount: number };
   // F1 — arena (#16)
   wave_started: { wave: number; count: number };
   wave_cleared: { wave: number };

@@ -9,6 +9,14 @@ const enemies = Object.values(
   }),
 ).map((raw) => enemySchema.parse(raw));
 const costs = new Map(enemies.map((enemy) => [enemy.id, enemy.threatCost]));
+const lonely = new Set(
+  enemies.filter((enemy) => enemy.requiresCompany).map((enemy) => enemy.id),
+);
+
+/** Wróg wsparcia (leczy innych): bez towarzystwa w fali nie ma sensu. */
+export function enemyRequiresCompany(id: string): boolean {
+  return lonely.has(id);
+}
 
 export function enemyThreatCost(id: string): number {
   const cost = costs.get(id);

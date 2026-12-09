@@ -8,7 +8,7 @@ import { EnemyDirector } from './director';
 import type { DirectorConfig } from './director';
 import type { StatModifier } from '../core/stats';
 import { createEnemy } from './registry';
-import type { Enemy, EnemyDependencies } from './types';
+import type { AllyView, Enemy, EnemyDependencies } from './types';
 import { EnemyBatch } from '../world/enemyBatch';
 import { Perception, observerPose, type StealthSpawn } from './perception';
 import { StealthEncounter } from './stealthEncounter';
@@ -128,6 +128,7 @@ export class EnemyManager {
     this.deps = {
       ...deps,
       medicFog: this.medicFog,
+      allies: () => this.allyViews(),
       difficulty: profile,
       targetForward: () => {
         if (deps.targetForward) return deps.targetForward();
@@ -145,6 +146,25 @@ export class EnemyManager {
       ...(options.spawnPoints ? { spawnPoints: options.spawnPoints } : {}),
       ...(this.director ? { director: this.director } : {}),
     };
+  }
+  /** Widok żywych wrogów dla Sanitariusza (leczenie wiązką). */
+  private allyViews(): AllyView[] {
+    const views: AllyView[] = [];
+    for (const enemy of this.enemies) {
+      if (enemy.removed || enemy.current.state === 'dead') continue;
+      const health = this.deps.damage.health(enemy.id);
+      if (!health || health.dead) continue;
+      const body = enemy.definition.body;
+      views.push({
+        id: enemy.id,
+        position: enemy.current.position,
+        health: health.current,
+        maxHealth: health.max,
+        boss: enemy.definition.kind === 'boss',
+        chestY: body ? body.centerY : (enemy.definition.drone?.radiusM ?? 0.5),
+      });
+    }
+    return views;
   }
   private position(id: EntityId): Vec3 | null {
     for (const enemy of this.enemies)

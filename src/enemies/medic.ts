@@ -8,7 +8,10 @@ import { Stats } from '../core/stats';
 import { EnemyBody } from './enemyBody';
 import { turnToward, updateBodyPose } from './locomotion';
 import type { Enemy, EnemySnapshot, EnemyState } from './types';
+import type { EntityId } from '../core/events';
 import { clearWorld } from './tactics';
+import { chestOf, pickHealTarget } from './medicHeal';
+import type { HealParams } from './medicHeal';
 import type { EnemyDefinition } from './enemySchema';
 import type { EnemyDependencies } from './types';
 
@@ -165,6 +168,12 @@ export class Medic implements Enemy {
   private wait = 0;
   private cover?: Vec3;
   private exit?: Vec3;
+  private healTarget: EntityId | null = null;
+  private healChannelS = 0;
+  private healTaken = 0;
+  private healCooldownS = 0;
+  private healSpot?: Vec3;
+  private healSpotFor: EntityId | null = null;
 
   constructor(
     private readonly ctx: Pick<GameContext, 'bus' | 'tuning' | 'rng'>,
@@ -204,10 +213,14 @@ export class Medic implements Enemy {
       ctx.bus.on('enemy_killed', ({ id }) => {
         if (id === this.id) {
           this.body.disableCollision();
+          this.healTarget = null;
+          delete this.current.healBeam;
           this.change('dead');
         }
       }),
       ctx.bus.on('damage_dealt', (e) => {
+        if (e.target === this.id && this.healTarget !== null)
+          this.healTaken += e.amount;
         if (e.target !== this.id || e.killed || !e.dir || e.knockback <= 0)
           return;
         this.body.knockback(
@@ -226,6 +239,147 @@ export class Medic implements Enemy {
       this.current.state = state;
       this.current.stateTimeS = 0;
     }
+  }
+  private endHeal(params: HealParams): void {
+    this.healTarget = null;
+    this.healChannelS = 0;
+    this.healTaken = 0;
+    this.healSpot = undefined;
+    this.healSpotFor = null;
+    this.healCooldownS = params.cooldownS;
+    delete this.current.healBeam;
+  }
+  /** Punkt za osłoną przed graczem, z którego sięga wiązka do rannego. */
+  private findHealSpot(
+    params: HealParams,
+    chest: Vec3,
+    player: Vec3,
+  ): Vec3 | undefined {
+    const here = this.current.position,
+      t = this.ctx.tuning.enemies,
+      eye = { ...here, y: here.y + this.definition.muzzle!.y };
+    const offset = this.ctx.rng.float(0, Math.PI * 2);
+    for (let i = 0; i < t.coverSamples; i++) {
+      const angle = offset + (2 * Math.PI * i) / t.coverSamples;
+      const point = {
+        x: eye.x + t.coverRadiusM * Math.sin(angle),
+        y: eye.y,
+        z: eye.z + t.coverRadiusM * Math.cos(angle),
+      };
+      if (
+        Math.hypot(point.x - chest.x, point.y - chest.y, point.z - chest.z) <=
+          params.rangeM &&
+        clearWorld(this.deps, eye, point) &&
+        !clearWorld(this.deps, point, player) &&
+        clearWorld(this.deps, point, chest) &&
+        !clearWorld(this.deps, point, {
+          ...point,
+          y: here.y - t.coverGroundProbeM,
+        })
+      )
+        return { x: point.x, y: here.y, z: point.z };
+    }
+    return undefined;
+  }
+  /**
+   * Leczenie wiązką: kontynuuje trwającą wiązkę albo wybiera nowy cel.
+   * `channel` — stoi i leczy, `approach` — idzie do `goal`, `none` — brak rannych/odnowienie.
+   */
+  private planHeal(
+    dt: number,
+    params: HealParams,
+    origin: Vec3,
+    player: Vec3,
+    playerSees: boolean,
+  ): { mode: 'channel' | 'approach' | 'none'; goal?: Vec3; look?: Vec3 } {
+    const s = this.current;
+    const allies = this.deps.allies?.() ?? [];
+    const sees = (chest: Vec3) => clearWorld(this.deps, origin, chest);
+    if (this.healTarget !== null) {
+      const ally = allies.find((a) => a.id === this.healTarget);
+      const health = ally ? this.deps.damage.health(ally.id) : undefined;
+      const chest = ally ? chestOf(ally) : undefined;
+      const self = ally?.id === this.id;
+      const reach =
+        chest &&
+        Math.hypot(
+          chest.x - origin.x,
+          chest.y - origin.y,
+          chest.z - origin.z,
+        ) <=
+          params.rangeM * 1.15;
+      if (
+        !ally ||
+        !health ||
+        health.dead ||
+        health.current >= health.max ||
+        !chest ||
+        !reach ||
+        this.healChannelS >= params.maxChannelS ||
+        this.healTaken >=
+          params.interruptDamageFrac * this.stats.get('maxHealth') ||
+        (params.requiresLos && !self && !sees(chest))
+      ) {
+        this.endHeal(params);
+      } else {
+        const before = health.current;
+        health.heal(params.hpPerS * dt);
+        const amount = health.current - before;
+        this.healChannelS += dt;
+        if (amount > 0) {
+          this.ctx.bus.emit('health_changed', {
+            id: ally.id,
+            current: health.current,
+            max: health.max,
+            tags: ['#heal'],
+          });
+          this.ctx.bus.emit('enemy_healed', {
+            id: ally.id,
+            sourceId: this.id,
+            amount,
+          });
+        }
+        if (self) delete s.healBeam;
+        else
+          s.healBeam = {
+            target: ally.id,
+            to: chest,
+            feet: { ...ally.position },
+          };
+        return { mode: 'channel', look: chest };
+      }
+    }
+    delete s.healBeam;
+    if (this.healCooldownS > 0) return { mode: 'none' };
+    const pick = pickHealTarget(this.id, origin, allies, params, sees);
+    if (!pick) {
+      this.healSpot = undefined;
+      this.healSpotFor = null;
+      return { mode: 'none' };
+    }
+    const { ally } = pick;
+    if (this.healSpotFor !== ally.id) {
+      this.healSpotFor = ally.id;
+      this.healSpot =
+        playerSees && ally.id !== this.id
+          ? this.findHealSpot(params, chestOf(ally), player)
+          : undefined;
+    }
+    if (this.healSpot) {
+      if (
+        Math.hypot(
+          this.healSpot.x - s.position.x,
+          this.healSpot.z - s.position.z,
+        ) < this.ctx.tuning.enemies.tacticArrivalM
+      )
+        this.healSpot = undefined;
+      else return { mode: 'approach', goal: this.healSpot };
+    }
+    if (!pick.ready) return { mode: 'approach', goal: { ...ally.position } };
+    this.healTarget = ally.id;
+    this.healChannelS = 0;
+    this.healTaken = 0;
+    return { mode: 'channel', look: chestOf(ally) };
   }
   private seekCover(target: Vec3): void {
     const here = this.current.position,
@@ -266,22 +420,42 @@ export class Medic implements Enemy {
       return;
     }
     this.wait = Math.max(0, this.wait - dt);
+    this.healCooldownS = Math.max(0, this.healCooldownS - dt);
     const target = this.deps.getTarget();
     let vx = 0,
       vz = 0;
     if (
       this.deps.statuses?.has(this.id, 'stunned') ||
       (s.state === 'stunned' && s.stateTimeS < d.stunOnHeavyS)
-    )
+    ) {
+      if (d.heal && this.healTarget !== null) this.endHeal(d.heal);
       this.change('stunned');
-    else if (!target) this.change('idle');
-    else {
+    } else if (!target) {
+      if (d.heal && this.healTarget !== null) this.endHeal(d.heal);
+      this.change('idle');
+    } else {
       const dx = target.position.x - s.position.x,
         dz = target.position.z - s.position.z;
       const range = Math.hypot(dx, dz);
-      s.yaw = turnToward(s.yaw, Math.atan2(dx, dz), d.turnRateDegS, dt);
       const origin = { ...s.position, y: s.position.y + d.muzzle!.y };
       const sight = clearWorld(this.deps, origin, target.position);
+      const heal = d.heal;
+      // Gracz tuż obok: Sanitariusz porzuca leczenie i ucieka jak zwykle.
+      if (heal && range < m.panicRangeM && this.healTarget !== null)
+        this.endHeal(heal);
+      const plan =
+        heal && range >= m.panicRangeM
+          ? this.planHeal(dt, heal, origin, target.position, sight)
+          : undefined;
+      if (heal && range < m.panicRangeM) delete s.healBeam;
+      s.yaw = turnToward(
+        s.yaw,
+        plan?.look
+          ? Math.atan2(plan.look.x - s.position.x, plan.look.z - s.position.z)
+          : Math.atan2(dx, dz),
+        d.turnRateDegS,
+        dt,
+      );
       let goal: Vec3 | undefined;
       const near = d.preferredRange! - d.rangeTolerance!,
         far = d.preferredRange! + d.rangeTolerance!;
@@ -289,7 +463,11 @@ export class Medic implements Enemy {
         this.cover = undefined;
         this.exit = undefined;
       }
-      if (range < near) {
+      if (plan?.mode === 'channel') {
+        this.change('telegraph');
+      } else if (plan?.mode === 'approach' && plan.goal) {
+        goal = plan.goal;
+      } else if (range < near) {
         const length = range || 1;
         goal = {
           x: s.position.x - (range ? dx / length : Math.sin(s.yaw)) * near,
@@ -318,7 +496,7 @@ export class Medic implements Enemy {
         }
       } else if (s.state === 'swing' && s.stateTimeS < d.swingActiveS) {
         // Końcówka zamachu po wypuszczeniu strzykawki.
-      } else if (this.wait > 0) this.change('cooldown');
+      } else if (this.wait > 0 || heal) this.change('cooldown');
       else if (s.state !== 'telegraph') {
         this.change('telegraph');
         this.ctx.bus.emit('enemy_telegraph', {
