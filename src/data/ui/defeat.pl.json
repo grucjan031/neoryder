@@ -8,15 +8,21 @@
     },
     "ordnance": {
       "label": "Ładunek wybuchowy",
-      "tips": ["Czerwony krąg na ziemi to strefa wybuchu: wyjdź z niej. Granat, rakietę i minę możesz zestrzelić, zanim wybuchną."]
+      "tips": [
+        "Czerwony krąg na ziemi to strefa wybuchu: wyjdź z niej. Granat, rakietę i minę możesz zestrzelić, zanim wybuchną."
+      ]
     },
     "chimera": {
       "label": "Chimera",
-      "tips": ["Uskocz przed łapami. Gdy chimera zacznie się rozglądać, masz chwilę na kontratak."]
+      "tips": [
+        "Uskocz przed łapami. Gdy chimera zacznie się rozglądać, masz chwilę na kontratak."
+      ]
     },
     "hunter": {
       "label": "Łowca",
-      "tips": ["Łowca nie gubi tropu i zachodzi z boku. Obróć się do niego i sparuj szybki cios."]
+      "tips": [
+        "Łowca nie gubi tropu i zachodzi z boku. Obróć się do niego i sparuj szybki cios."
+      ]
     },
     "assaulter": {
       "label": "Szturmowiec",
@@ -46,6 +52,18 @@
       "label": "Wieżyczka",
       "tips": [
         "Przerwij linię ostrzału. Atakuj z osłony zamiast stać przed lufą."
+      ]
+    },
+    "beamTurret": {
+      "label": "Wieżyczka laserowa",
+      "tips": [
+        "Wiązka biegnie na wysokości ok. metra: kucnij albo ślizgnij się pod nią, zniszcz soczewkę."
+      ]
+    },
+    "swarmNest": {
+      "label": "Rój mini-dronów",
+      "tips": [
+        "Rój rani po trochu ze wszystkich stron: użyj EMP albo broni z rozrzutem."
       ]
     },
     "support": {

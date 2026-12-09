@@ -8,7 +8,9 @@
     },
     "ordnance": {
       "label": "Explosive charge",
-      "tips": ["The red ring on the ground is the blast zone: get out of it. You can shoot a grenade, rocket or mine before it goes off."]
+      "tips": [
+        "The red ring on the ground is the blast zone: get out of it. You can shoot a grenade, rocket or mine before it goes off."
+      ]
     },
     "chimera": {
       "label": "Chimera",
@@ -49,6 +51,18 @@
     "turret": {
       "label": "Turret",
       "tips": ["Break line of sight and attack from cover."]
+    },
+    "beamTurret": {
+      "label": "Laser turret",
+      "tips": [
+        "The beam runs about a metre high: crouch or slide under it, or destroy the lens."
+      ]
+    },
+    "swarmNest": {
+      "label": "Mini-drone swarm",
+      "tips": [
+        "The swarm chips away from all sides: use EMP or a spread weapon."
+      ]
     },
     "support": {
       "label": "Enemy support",

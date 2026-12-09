@@ -1,0 +1,25 @@
+{
+  "id": "swarmNest",
+  "threatCost": 3,
+  "kind": "swarmNest",
+  "grabbable": false,
+  "maxHealth": 42,
+  "moveSpeed": 1,
+  "turnRateDegS": 90,
+  "attackRange": 1,
+  "telegraphS": 0.3,
+  "swingActiveS": 0.1,
+  "recoveryS": 0,
+  "cooldownS": 1.1,
+  "damage": 4,
+  "knockbackResist": 1,
+  "stunOnHeavyS": 0.5,
+  "repathJitter": 0,
+  "swarm": {
+    "memberId": "swarmling",
+    "count": 6,
+    "countMax": 8,
+    "radiusM": 1.4,
+    "maxAttackers": 2
+  }
+}

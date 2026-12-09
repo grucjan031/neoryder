@@ -99,7 +99,10 @@
         "warden": 1,
         "shieldDrone": 1,
         "caller": 1,
-        "engineer": 1
+        "engineer": 1,
+        "swarmNest": 1,
+        "spider": 1,
+        "laserTurret": 1
       },
       "elite": {
         "helixGuard": 10,
@@ -120,7 +123,11 @@
         "mortarman": 1,
         "warden": 1,
         "shieldDrone": 1,
-        "engineer": 1
+        "engineer": 1,
+        "swarmNest": 1,
+        "spider": 1,
+        "laserTurret": 1,
+        "sentinelMech": 1
       }
     },
     "unlockLayer": {
@@ -140,7 +147,11 @@
       "warden": 3,
       "shieldDrone": 3,
       "caller": 4,
-      "engineer": 3
+      "engineer": 3,
+      "swarmNest": 3,
+      "spider": 4,
+      "laserTurret": 4,
+      "sentinelMech": 5
     },
     "waveWeights": [1, 1.3, 1.6],
     "pacing": {

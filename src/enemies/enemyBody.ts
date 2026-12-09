@@ -77,14 +77,15 @@ export class EnemyBody {
     this.torso = torso;
     this.head = head;
     for (const [collider, multiplier] of [
-      [torso, 1],
+      [torso, g.torsoMultiplier ?? 1],
       [head, g.headMultiplier],
     ] as const) {
       deps.entities.bindCollider(id, collider.handle);
       deps.hurtboxes.add(id, collider, multiplier, collider === head).zone =
         collider === head ? 'head' : 'chest';
     }
-    if (definition && definition.kind !== 'turret') {
+    // Własny widok z prymitywów (B-Z18) nie ma szkieletu: strefy kończyn z rigu humanoida odpadają.
+    if (definition && definition.kind !== 'turret' && !definition.view) {
       for (const zone of hitZones.slice(2)) {
         const pelvis = zone === 'pelvis';
         const collider = deps.world.createCollider(

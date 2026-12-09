@@ -4,6 +4,7 @@ import { threatLevels } from '../progression/threatSchema';
 import type { ThreatLevel } from '../progression/threatSchema';
 import { tuning } from '../core/tuning';
 import {
+  enemyMaxPerWave,
   enemyRequiresCompany,
   enemyThreatCost,
   sectorThreatSchema,
@@ -110,7 +111,9 @@ export const planWaves: RoomPlanner['planWaves'] = (
     while (sizes[i]! < tuning.arena.maxEnemies) {
       const affordable = eligible.filter(
         ({ id, cost }) =>
-          cost <= allowance && (sizes[i]! > 0 || !enemyRequiresCompany(id)),
+          cost <= allowance &&
+          (sizes[i]! > 0 || !enemyRequiresCompany(id)) &&
+          (groups[i]!.get(id) ?? 0) < (enemyMaxPerWave(id) ?? Infinity),
       );
       if (affordable.length === 0) break;
       let roll =

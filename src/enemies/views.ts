@@ -22,6 +22,12 @@ import type { OverheadBarOptions } from './overheadBar';
 import { HealBeamView } from './healBeamView';
 import { SupportView } from './supportView';
 import { CloakView } from './cloakView';
+import {
+  LaserTurretView,
+  NullView,
+  SentinelMechView,
+  SpiderView,
+} from './machineViews';
 
 export interface EnemyViewLike {
   readonly root: Object3D;
@@ -97,12 +103,20 @@ export function createEnemyView(
   const view =
     enemy.definition.boss?.view === 'scrapMech'
       ? new ScrapMechView(enemy, bus)
-      : enemy.definition.kind === 'turret'
-        ? new TurretView(enemy, loadModels)
-        : enemy.definition.kind === 'drone' ||
-            enemy.definition.kind === 'hacker'
-          ? new DroneView(enemy, loadModels, bus)
-          : new EnemyView(enemy, loadModels, bus);
+      : enemy.definition.kind === 'swarmNest'
+        ? new NullView()
+        : enemy.definition.kind === 'beamTurret'
+          ? new LaserTurretView(enemy)
+          : enemy.definition.view === 'spider'
+            ? new SpiderView(enemy)
+            : enemy.definition.view === 'sentinelMech'
+              ? new SentinelMechView(enemy)
+              : enemy.definition.kind === 'turret'
+                ? new TurretView(enemy, loadModels)
+                : enemy.definition.kind === 'drone' ||
+                    enemy.definition.kind === 'hacker'
+                  ? new DroneView(enemy, loadModels, bus)
+                  : new EnemyView(enemy, loadModels, bus);
   const heal = enemy.definition.heal
     ? new HealBeamView(enemy, view.root)
     : undefined;

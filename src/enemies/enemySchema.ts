@@ -293,7 +293,7 @@ export const droneFields = z.object({
   pulseHz: positive,
   pulseScale: z.number().finite().nonnegative(),
   /** Wygląd bryły zastępczej (bez modelu GLB): domyślny dron, robot złomiarz, dron kamikaze. */
-  look: z.enum(['scrapBot', 'kamikaze', 'bomb', 'screen']).optional(),
+  look: z.enum(['scrapBot', 'kamikaze', 'bomb', 'screen', 'swarm']).optional(),
   /**
    * Dron kamikaze: leci prosto na cel i wybucha w odległości `triggerM` (obrażenia
    * `projectileDamage` w `blastRadiusM`), po `fuseS` od pojawienia się wybucha sam. Nie strzela.
@@ -511,6 +511,93 @@ export const deployTurretFields = z.object({
   /** Ile sekund szuka drogi do osłony, zanim rozłoży wieżyczkę tam, gdzie stoi. */
   coverTimeoutS: positive,
 });
+/**
+ * Maszyny (B-Z18). Rój: `swarmNest` to jeden wpis w puli i fali, który po pojawieniu się tworzy `count`
+ * wrogów `memberId` (każdy osobny w symulacji); naraz atakuje najwyżej `maxAttackers` z grupy.
+ */
+export const swarmFields = z.object({
+  memberId: z.string().min(1),
+  count: z.number().int().positive(),
+  /** Górna granica losowania liczby kul (przez Rng); bez niej grupa ma zawsze `count`. */
+  countMax: z.number().int().positive().optional(),
+  /** Promień pierścienia, na którym kule pojawiają się wokół punktu spawnu. */
+  radiusM: positive,
+  maxAttackers: z.number().int().positive(),
+});
+/** Kula roju: po zakłóceniu (EMP, status `jammed`) opada na `fallToM` nad podłoże i nie atakuje. */
+export const swarmMemberFields = z.object({
+  fallToM: positive,
+  fallSpeedMS: positive,
+});
+/**
+ * Skok między osłonami (Pająk): co `intervalS` (pierwszy po `firstDelayS`) z `minRangeM`–`maxRangeM`
+ * wybija się po `windupS`, leci łukiem `airS` o szczycie `apexM` i po lądowaniu `recoverS` jest bezbronny.
+ */
+export const hopFields = z.object({
+  minRangeM: positive,
+  maxRangeM: positive,
+  windupS: positive,
+  airS: positive,
+  apexM: nonnegative,
+  recoverS: nonnegative,
+  intervalS: positive,
+  firstDelayS: nonnegative,
+});
+/** Salwa wielu rakiet naprowadzanych (Mech-strażnik): zapowiedź `telegraphS`, `count` rakiet co `spacingS`, salwa co `everyS`. */
+export const salvoFields = rocketFields.extend({
+  count: z.number().int().min(2),
+  spacingS: positive,
+  everyS: positive,
+  firstDelayS: nonnegative,
+  telegraphS: positive,
+  /** Boczne rozstawienie wylotów i rozejście początkowych kierunków (stopnie). */
+  spreadM: nonnegative,
+  fanDeg: nonnegative,
+  /** Wylot wyrzutni w układzie wroga (x w prawo, y w górę, z do przodu); osobny od lufy karabinu. */
+  muzzle: z.object({
+    x: z.number().finite(),
+    y: z.number().finite(),
+    z: z.number().finite(),
+  }),
+});
+/**
+ * Chłodnice na plecach (Mech-strażnik): dwie kule trafień w układzie wroga (x w prawo, y w górę, z do
+ * przodu; z ujemne = plecy). Trafienie w żywą chłodnicę mnoży obrażenia przez `multiplier` i odejmuje
+ * jej `hp`. Po zniszczeniu obu wróg przegrzewa się: `overheatS` ogłuszenia i `overheatDamageMult` obrażeń.
+ */
+export const radiatorsFields = z.object({
+  hp: positive,
+  multiplier: z.number().finite().min(1).max(10),
+  radiusM: positive,
+  points: z
+    .array(
+      z.object({
+        x: z.number().finite(),
+        y: z.number().finite(),
+        z: z.number().finite(),
+      }),
+    )
+    .min(1),
+  overheatS: positive,
+  overheatDamageMult: z.number().finite().min(1).max(10),
+});
+/**
+ * Wiązka ciągła (Wieżyczka laserowa): kopuła obraca się najwyżej `sweepDegS` w stronę punktu celowania
+ * spóźnionego o `aimLagS`; zapowiedź `telegraphS` (cienka linia), potem wiązka na wysokości `heightM`
+ * i grubości `radiusM` rani gracza `damage` na tik co `tickS`, najdłużej `onS`; potem `cooldownS`
+ * przegrzania (z danych wroga). Kucnięcie albo ślizg pod wiązką (kapsuła niższa niż `heightM`) omija obrażenia.
+ */
+export const beamFields = z.object({
+  sweepDegS: positive,
+  aimLagS: nonnegative,
+  heightM: positive,
+  radiusM: positive,
+  rangeM: positive,
+  onS: positive,
+  tickS: positive,
+  /** Z jakiej wysokości soczewki (nad stopami) wychodzi wiązka (render). */
+  lensY: positive,
+});
 /** Archetypy strzelające jak Strzelec (pola gunnerFields wymagane). */
 export const RANGED_KINDS: readonly string[] = [
   'gunner',
@@ -537,6 +624,8 @@ export const enemySchema = z
     modelScale: positive.optional(),
     /** Wróg tylko do misji fabularnych — nie musi występować w falach areny. */
     missionOnly: z.boolean().optional(),
+    /** Najwyżej tylu takich wrogów w jednej fali planowanej z budżetu zagrożenia (elita: 1). */
+    maxPerWave: z.number().int().positive().optional(),
     /** Losowany do fali dopiero, gdy jest w niej już inny wróg (np. Sanitariusz). */
     requiresCompany: z.boolean().optional(),
     /** Sługa bossa (pojawia się tylko z jego wzorca): poza falami areny i bramką TTK. */
@@ -635,6 +724,14 @@ export const enemySchema = z
         maxHeightM: positive,
       })
       .optional(),
+    /** B-Z18: własny widok z prymitywów (bez modelu GLB i bez hurtboxów z szkieletu). */
+    view: z.enum(['spider', 'sentinelMech', 'laserTurret']).optional(),
+    swarm: swarmFields.optional(),
+    swarmMember: swarmMemberFields.optional(),
+    hop: hopFields.optional(),
+    salvo: salvoFields.optional(),
+    radiators: radiatorsFields.optional(),
+    beam: beamFields.optional(),
     explode: explodeFields.optional(),
     leap: leapFields.optional(),
     charge: chargeFields.optional(),
@@ -665,6 +762,8 @@ export const enemySchema = z
         headY: positive,
         headRadius: positive,
         headMultiplier: positive,
+        /** B-Z18: mnożnik obrażeń korpusu (Pająk: nogi ×0,6); domyślnie 1. */
+        torsoMultiplier: positive.optional(),
         controllerOffset: positive,
         locomotionScale: positive.optional(),
         knockbackDamping: positive,
@@ -940,6 +1039,72 @@ export const enemySchema = z
           path: ['leap'],
           message: 'Zasięg minimalny musi być mniejszy od maksymalnego.',
         });
+    if (definition.kind === 'swarmNest' && !definition.swarm)
+      ctx.addIssue({
+        code: 'custom',
+        path: ['swarm'],
+        message: 'Gniazdo roju wymaga bloku swarm.',
+      });
+    if (definition.swarm && definition.kind !== 'swarmNest')
+      ctx.addIssue({
+        code: 'custom',
+        path: ['swarm'],
+        message: 'Blok swarm jest dostępny tylko dla archetypu swarmNest.',
+      });
+    if (definition.swarmMember && definition.kind !== 'drone')
+      ctx.addIssue({
+        code: 'custom',
+        path: ['swarmMember'],
+        message: 'Blok swarmMember jest dostępny tylko dla archetypu drone.',
+      });
+    if (
+      (definition.hop || definition.salvo || definition.radiators) &&
+      (definition.kind !== 'gunner' ||
+        !definition.body ||
+        definition.grenade ||
+        definition.mortar ||
+        definition.rocket ||
+        definition.mines ||
+        definition.decoys)
+    )
+      ctx.addIssue({
+        code: 'custom',
+        path: ['hop'],
+        message:
+          'Skok, salwa i chłodnice wymagają archetypu gunner z body i bez ładunków.',
+      });
+    if (definition.hop && definition.hop.minRangeM >= definition.hop.maxRangeM)
+      ctx.addIssue({
+        code: 'custom',
+        path: ['hop'],
+        message: 'Zasięg minimalny musi być mniejszy od maksymalnego.',
+      });
+    if (definition.radiators && !definition.salvo)
+      ctx.addIssue({
+        code: 'custom',
+        path: ['radiators'],
+        message: 'Chłodnice są opisane razem z salwą (Mech-strażnik).',
+      });
+    if (
+      definition.kind === 'beamTurret' &&
+      (!definition.beam ||
+        !definition.body ||
+        !definition.stationary ||
+        definition.grabbable !== false ||
+        definition.knockbackResist !== 1)
+    )
+      ctx.addIssue({
+        code: 'custom',
+        path: ['beam'],
+        message:
+          'Wieżyczka laserowa wymaga beam, body, stationary, grabbable false i knockbackResist 1.',
+      });
+    if (definition.beam && definition.kind !== 'beamTurret')
+      ctx.addIssue({
+        code: 'custom',
+        path: ['beam'],
+        message: 'Blok beam jest dostępny tylko dla archetypu beamTurret.',
+      });
     if (!RANGED_KINDS.includes(definition.kind)) return;
     const result = gunnerFields.safeParse(definition);
     if (!result.success)

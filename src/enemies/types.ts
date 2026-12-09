@@ -65,6 +65,24 @@ export interface EnemySnapshot {
   support?: SupportSnapshot;
   /** B-Z17: ukrycie modelu (Cień, Mignięcie, kopie Iluzjonisty); brak u pozostałych wrogów. */
   cloak?: CloakSnapshot;
+  /** B-Z18: stan maszyn (wiązka wieżyczki laserowej, chłodnice Mecha, kule roju); brak u pozostałych. */
+  machine?: MachineSnapshot;
+}
+/**
+ * B-Z18: dane dla widoków maszyn, liczone w symulacji. `beam`: kierunek `yaw`, długość do przeszkody i
+ * `heat` 0..1 (nagrzanie soczewki); `radiators`: które chłodnice żyją, nagrzanie 0..1 i pozostały czas
+ * przegrzania; `downed`: kula roju zagłuszona (EMP) leży przy ziemi.
+ */
+export interface MachineSnapshot {
+  beam?: { on: boolean; warning: boolean; lengthM: number; heat: number };
+  radiators?: {
+    alive: boolean[];
+    heat: number;
+    overheatS: number;
+    /** Trwa zapowiedź albo ogień salwy rakiet (wyrzutnia uniesiona). */
+    salvo: boolean;
+  };
+  downed?: boolean;
 }
 /**
  * B-Z17: stan widoczności modelu liczony w symulacji. `alpha` 1 = pełna widoczność, `glitch` 0..1 to
@@ -186,6 +204,8 @@ export interface EnemyDependencies {
   medicFog?: import('./medic').MedicFog;
   /** B-Z15: tarcze, aury i przypisania dronów-tarcz; dostarcza EnemyManager. */
   support?: import('./supportHub').SupportHub;
+  /** B-Z18: limit jednoczesnych atakujących w grupie roju; dostarcza EnemyManager. */
+  swarm?: import('./swarm').SwarmCoordinator;
   /** B-Z14: ładunki strzelców (granat, moździerz, rakieta, mina); dostarcza EnemyManager. */
   ordnance?: import('./ordnance').OrdnanceSystem;
   /** F4-05: modyfikatory Poziomu zagrożenia nakładane na Stats przy konstrukcji wroga (przed utworzeniem Health). */

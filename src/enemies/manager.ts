@@ -6,6 +6,7 @@ import type { GrabTarget } from '../combat/powers/grabTypes';
 import { MedicFog } from './medic';
 import { OrdnanceSystem } from './ordnance';
 import { SupportHub } from './supportHub';
+import { SwarmCoordinator } from './swarm';
 import { EnemyDirector } from './director';
 import type { DirectorConfig } from './director';
 import type { StatModifier } from '../core/stats';
@@ -48,6 +49,7 @@ export class EnemyManager {
   readonly medicFog: MedicFog;
   readonly ordnance: OrdnanceSystem;
   readonly support: SupportHub;
+  readonly swarm = new SwarmCoordinator();
   frozen = false;
   readonly difficulty: DifficultyId;
   private enemies: Enemy[] = [];
@@ -137,6 +139,7 @@ export class EnemyManager {
       allies: () => this.allyViews(),
       ordnance: this.ordnance,
       support: this.support,
+      swarm: this.swarm,
       difficulty: profile,
       targetForward: () => {
         if (deps.targetForward) return deps.targetForward();
@@ -339,6 +342,7 @@ export class EnemyManager {
     this.medicFog.clear();
     this.ordnance.clear();
     this.support.clear();
+    this.swarm.clear();
     this.stealth?.dispose();
     this.stealth = undefined;
     for (const enemy of this.enemies) enemy.dispose();

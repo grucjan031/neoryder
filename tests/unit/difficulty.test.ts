@@ -184,6 +184,8 @@ it.each(ids)(
       for (const [kind, base] of enemyDefinitions) {
         // Kopia Iluzjonisty ma stałe 1 HP i 0 obrażeń: z założenia nie skaluje się trudnością.
         if (base.decoy) continue;
+        // Gniazdo roju (B-Z18) nie ma ciała ani HP: skalowanie dotyczy jego kul (osobnych wrogów).
+        if (base.swarm) continue;
         const enemy = arena.spawn(kind, { x: 15, y: 0, z: 15 });
         expect(arena.damage.health(enemy.id)?.max).toBeCloseTo(
           base.maxHealth * difficulties[id].health,

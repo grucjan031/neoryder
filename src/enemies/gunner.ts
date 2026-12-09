@@ -1,5 +1,8 @@
 import { deathDirection, deathDuration } from './enemyDeath';
 import { arrivalSpeed, turnToward, updateBodyPose } from './locomotion';
+import { cloneMove, leapPosition } from './assaulterMoves';
+import { pickHopPoint } from './hop';
+import { RadiatorSet } from './radiators';
 import type { GrabTarget } from '../combat/powers/grabTypes';
 import { Health, PIERCE_BLOCK_TAG } from '../combat/damage';
 import { STUNNED } from '../combat/status/statusSystem';
@@ -29,6 +32,7 @@ const epsilon = 1e-6;
 const copy = (s: EnemySnapshot): EnemySnapshot => ({
   ...s,
   position: { ...s.position },
+  ...(s.move ? { move: cloneMove(s.move) } : {}),
 });
 
 export class Gunner implements Enemy {
@@ -79,6 +83,12 @@ export class Gunner implements Enemy {
   private readonly decoys?: DecoyMaster;
   private readonly isDecoy: boolean;
   private glitchS = 0;
+  /** B-Z18: Mech-strażnik — chłodnice (słaby punkt z HP, przegrzanie) i salwa rakiet. */
+  private readonly radiators?: RadiatorSet;
+  private salvoTimerS = 0;
+  private salvoActive = false;
+  /** B-Z18: Pająk — odliczanie do następnego skoku między osłonami. */
+  private hopTimerS = 0;
 
   constructor(
     private readonly ctx: Pick<GameContext, 'bus' | 'rng' | 'tuning'>,
@@ -93,7 +103,7 @@ export class Gunner implements Enemy {
     if (!definition.body) throw new Error('Strzelec wymaga danych body.');
     if (!deps.projectiles)
       throw new Error('Strzelec wymaga ProjectileSystem sceny.');
-    if (this.hasOrdnance() && !deps.ordnance)
+    if ((this.hasOrdnance() || definition.salvo) && !deps.ordnance)
       throw new Error(
         'Granat, moździerz, rakieta i miny wymagają OrdnanceSystem.',
       );
@@ -120,6 +130,17 @@ export class Gunner implements Enemy {
     );
     if (this.isDecoy)
       this.glitchS = ctx.tuning.enemies.concealment.spawnGlitchS;
+    if (definition.radiators) {
+      const radiators = new RadiatorSet(definition.radiators);
+      this.radiators = radiators;
+      deps.damage.setWeakPoint(this.id, (info) =>
+        radiators.multiplier(this.current, info),
+      );
+    }
+    this.salvoTimerS = definition.salvo?.firstDelayS ?? 0;
+    this.hopTimerS = definition.hop
+      ? definition.hop.firstDelayS + this.rng.float(0, 1)
+      : 0;
     this.body = new EnemyBody(
       deps,
       this.id,
@@ -170,6 +191,14 @@ export class Gunner implements Enemy {
         this.evadeS = t.evadeS;
       }),
       ctx.bus.on('damage_dealt', (event) => {
+        if (
+          this.radiators &&
+          event.target === this.id &&
+          event.point &&
+          !event.killed &&
+          this.current.state !== 'dead'
+        )
+          this.hitRadiators(event.point, event.amount, !!event.weakPoint);
         if (
           this.isDecoy &&
           event.target === this.id &&
@@ -260,8 +289,24 @@ export class Gunner implements Enemy {
     return this.current.state === 'stunned';
   }
 
+  /** Trafienie w chłodnicę: odejmuje jej HP; po zniszczeniu ostatniej Mech przegrzewa się i jest ogłuszony. */
+  private hitRadiators(point: Vec3, amount: number, weak: boolean): void {
+    const radiators = this.radiators;
+    if (!radiators) return;
+    const index = radiators.hit(this.current, point);
+    if (index < 0) return;
+    const base = weak
+      ? amount / (radiators.cfg.multiplier * radiators.heatMultiplier)
+      : amount;
+    if (!radiators.damage(index, base)) return;
+    this.transition('stunned');
+    this.stunS = radiators.cfg.overheatS;
+    this.ctx.bus.emit('enemy_stunned', { id: this.id, durationS: this.stunS });
+  }
+
   private die(dir: Vec3 | null | undefined, tags: readonly string[]): void {
     this.body.disableCollision();
+    delete this.current.move;
     if (this.definition.kind !== 'turret')
       this.current.death = {
         dir: deathDirection(dir ?? undefined),
@@ -274,6 +319,7 @@ export class Gunner implements Enemy {
 
   private transition(state: EnemyState): void {
     if (state === 'stunned' || state === 'dead' || state === 'idle') {
+      delete this.current.move;
       this.coverPhase = null;
       this.tacticalGoal = undefined;
       this.evadeS = 0;
@@ -288,6 +334,7 @@ export class Gunner implements Enemy {
       this.releaseToken();
       this.aimPoint = null;
       this.current.aim = undefined;
+      this.salvoActive = false;
     }
     if (state === 'reposition') {
       this.strafe = this.rng.chance(0.5) ? 1 : -1;
@@ -298,7 +345,7 @@ export class Gunner implements Enemy {
       this.ctx.bus.emit('enemy_telegraph', {
         id: this.id,
         kind: 'aim',
-        durationS: this.ranged.aimTelegraphS,
+        durationS: this.aimDuration(),
       });
     if (state === 'burst') {
       this.deps.onAttackStart?.(this.id);
@@ -360,6 +407,141 @@ export class Gunner implements Enemy {
     );
   }
 
+  /** Snapshot dla widoku Mecha: żywe chłodnice i nagrzanie (rośnie przy ogniu, pełne w przegrzaniu). */
+  private publishMachine(): void {
+    const radiators = this.radiators;
+    if (!radiators) return;
+    const s = this.current;
+    const firing = s.state === 'aim' || s.state === 'burst';
+    s.machine = {
+      radiators: {
+        alive: radiators.alive(),
+        heat:
+          radiators.overheatS > 0
+            ? 1
+            : radiators.allDown
+              ? 0.2
+              : firing
+                ? 0.7
+                : 0.3,
+        overheatS: radiators.overheatS,
+        salvo: this.salvoActive,
+      },
+    };
+  }
+
+  /**
+   * Skok Pająka (B-Z18) z osłony do osłony: zapowiedź (przysiad), lot łukiem do punktu wybranego w chwili
+   * wybicia, krótka bezbronność po lądowaniu. Zwraca true, gdy skok trwa i zwykła logika jest pomijana.
+   */
+  private stepHop(
+    dt: number,
+    target: ReturnType<EnemyDependencies['getTarget']>,
+  ): boolean {
+    const s = this.current;
+    const d = this.definition;
+    const cfg = d.hop!;
+    this.hopTimerS = Math.max(0, this.hopTimerS - dt);
+    if (!s.move || s.move.kind !== 'hop') {
+      if (
+        !target ||
+        this.hopTimerS > 0 ||
+        (s.state !== 'reposition' && s.state !== 'cooldown') ||
+        (this.deps.statuses?.has(this.id, 'jammed') ?? false)
+      )
+        return false;
+      const choice = pickHopPoint(
+        this.deps,
+        this.rng,
+        cfg,
+        s.position,
+        target.position,
+        this.maxRange,
+        this.ranged.muzzle.y,
+      );
+      if (!choice) {
+        this.hopTimerS = 1;
+        return false;
+      }
+      this.releaseToken();
+      this.coverPhase = null;
+      this.tacticalGoal = undefined;
+      this.peekS = 0;
+      this.evadeS = 0;
+      s.state = 'telegraph';
+      s.stateTimeS = 0;
+      s.move = {
+        kind: 'hop',
+        phase: 'windup',
+        t: 0,
+        durationS: cfg.windupS,
+        from: { ...s.position },
+        to: choice.point,
+      };
+      this.ctx.bus.emit('enemy_telegraph', {
+        id: this.id,
+        kind: 'heavy',
+        durationS: cfg.windupS,
+      });
+      return true;
+    }
+    const move = s.move;
+    move.t += dt;
+    const from = move.from!;
+    const to = move.to!;
+    let air: Vec3 | null = null;
+    if (move.phase === 'windup') {
+      s.yaw = turnToward(
+        s.yaw,
+        Math.atan2(to.x - from.x, to.z - from.z),
+        d.turnRateDegS,
+        dt,
+      );
+      if (move.t + epsilon >= move.durationS) {
+        move.from = { ...s.position };
+        move.phase = 'air';
+        move.t = 0;
+        move.durationS = cfg.airS;
+        s.state = 'swing';
+        s.stateTimeS = 0;
+      }
+    } else if (move.phase === 'air') {
+      air = leapPosition(move.from!, to, move.t, cfg.airS, cfg.apexM);
+      if (move.t + epsilon >= cfg.airS) {
+        air = { ...to };
+        move.phase = 'recover';
+        move.t = 0;
+        move.durationS = cfg.recoverS;
+        s.state = 'recovery';
+        s.stateTimeS = 0;
+      }
+    } else if (move.t + epsilon >= move.durationS) {
+      delete s.move;
+      this.hopTimerS = cfg.intervalS;
+      this.transition('reposition');
+    }
+    let walked = 0;
+    if (air) {
+      walked = Math.hypot(air.x - s.position.x, air.z - s.position.z);
+      this.body.teleport(air);
+      s.position = air;
+    } else {
+      const movement = this.body.move(dt, 0, 0, this.ctx.tuning);
+      s.position = movement.position;
+    }
+    s.speed = walked / dt;
+    s.distance += walked;
+    updateBodyPose(
+      this.previous,
+      s,
+      d.turnRateDegS,
+      dt,
+      this.ctx.tuning.enemies,
+    );
+    this.syncHurtboxes();
+    return true;
+  }
+
   syncHurtboxes(): void {
     const s = this.current,
       d = this.definition;
@@ -374,6 +556,61 @@ export class Gunner implements Enemy {
       ),
       knockdownTuning,
     );
+  }
+
+  /** Zapowiedź celowania: dłuższa przed salwą rakiet Mecha. */
+  private aimDuration(): number {
+    return this.salvoActive
+      ? this.definition.salvo!.telegraphS
+      : this.ranged.aimTelegraphS;
+  }
+
+  private burstCount(): number {
+    return this.salvoActive
+      ? this.definition.salvo!.count
+      : this.ranged.burstCount;
+  }
+
+  private burstInterval(): number {
+    return this.salvoActive
+      ? this.definition.salvo!.spacingS
+      : this.ranged.burstIntervalS;
+  }
+
+  /** Salwa gotowa: odnowienie minęło, cel w zasięgu rakiet. */
+  private salvoReady(distance: number): boolean {
+    const salvo = this.definition.salvo;
+    return !!salvo && this.salvoTimerS <= 0 && distance >= salvo.minRangeM;
+  }
+
+  /** Rakieta nr `shots` salwy: wyloty rozstawione bokiem, kierunki rozchodzą się wachlarzem. */
+  private fireSalvoRocket(aim: Vec3): void {
+    const salvo = this.definition.salvo!;
+    const ordnance = this.deps.ordnance;
+    if (!ordnance) return;
+    const k = this.shots - (salvo.count - 1) / 2;
+    const { position: p, yaw } = this.current;
+    const m = salvo.muzzle;
+    const origin = {
+      x: p.x + Math.cos(yaw) * (m.x + k * salvo.spreadM) + Math.sin(yaw) * m.z,
+      y: p.y + m.y,
+      z: p.z - Math.sin(yaw) * (m.x + k * salvo.spreadM) + Math.cos(yaw) * m.z,
+    };
+    const dx = aim.x - origin.x,
+      dz = aim.z - origin.z;
+    const fan = (k * salvo.fanDeg * Math.PI) / 180;
+    const cos = Math.cos(fan),
+      sin = Math.sin(fan);
+    ordnance.fireRocket(
+      this.id,
+      origin,
+      { x: dx * cos + dz * sin, y: aim.y - origin.y, z: dz * cos - dx * sin },
+      Math.hypot(dx, dz),
+      salvo,
+      this.scaledBlast(salvo.damage),
+    );
+    if (this.shots === 0) this.salvoTimerS = salvo.everyS;
+    this.current.shotTimeS = 0;
   }
 
   private hasOrdnance(): boolean {
@@ -462,6 +699,10 @@ export class Gunner implements Enemy {
   }
 
   private fire(target: Vec3): void {
+    if (this.salvoActive) {
+      this.fireSalvoRocket(target);
+      return;
+    }
     if (this.hasOrdnance()) {
       this.launchOrdnance(target);
       return;
@@ -733,6 +974,8 @@ export class Gunner implements Enemy {
     s.stateTimeS += dt;
     if (s.shotTimeS !== undefined) s.shotTimeS += dt;
     s.speed = 0;
+    this.salvoTimerS = Math.max(0, this.salvoTimerS - dt);
+    this.radiators?.tick(dt);
     if (s.state === 'dead') {
       // Kopia rozpada się w szum: model gaśnie i migocze do końca animacji śmierci.
       if (this.isDecoy && s.death)
@@ -770,6 +1013,8 @@ export class Gunner implements Enemy {
         target !== null && los && !this.isStunned(),
         distance,
       );
+    this.publishMachine();
+    if (d.hop && this.stepHop(dt, target)) return;
     // Zagłuszony (EMP, haker) nie celuje ani nie strzela, dopóki trwa status.
     const jammed = this.deps.statuses?.has(this.id, 'jammed') ?? false;
     // Widzi cel w zasięgu strzału: walczy z miejsca, zamiast iść trasą do gracza. Za blisko
@@ -885,11 +1130,18 @@ export class Gunner implements Enemy {
         (d.stationary ? distance <= d.attackRange : engage) &&
         Math.abs(delta) <= turn + epsilon &&
         !jammed &&
-        this.deps.attackGate?.(this.id, r.aimTelegraphS) !== false &&
+        this.deps.attackGate?.(
+          this.id,
+          this.salvoReady(distance) ? d.salvo!.telegraphS : r.aimTelegraphS,
+        ) !== false &&
         this.engage()
-      )
+      ) {
+        this.salvoActive = this.salvoReady(distance);
         this.transition('aim');
-      else if (s.state === 'aim' && s.stateTimeS + epsilon >= r.aimTelegraphS)
+      } else if (
+        s.state === 'aim' &&
+        s.stateTimeS + epsilon >= this.aimDuration()
+      )
         this.transition('burst');
       else if (
         s.state === 'cooldown' &&
@@ -900,8 +1152,8 @@ export class Gunner implements Enemy {
       if (s.state === 'burst' && s.stateTimeS + epsilon >= this.nextShotS) {
         this.fire(this.aimPoint ?? target.position);
         this.shots++;
-        this.nextShotS += r.burstIntervalS;
-        if (this.shots >= r.burstCount) {
+        this.nextShotS += this.burstInterval();
+        if (this.shots >= this.burstCount()) {
           this.transition('cooldown');
           this.seekCover(target.position);
         }

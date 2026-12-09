@@ -220,6 +220,10 @@
         {
           "enemy": "shade",
           "count": 1
+        },
+        {
+          "enemy": "swarmNest",
+          "count": 1
         }
       ]
     },
@@ -306,6 +310,10 @@
         {
           "enemy": "blinker",
           "count": 1
+        },
+        {
+          "enemy": "spider",
+          "count": 1
         }
       ]
     },
@@ -354,6 +362,10 @@
         },
         {
           "enemy": "illusionist",
+          "count": 1
+        },
+        {
+          "enemy": "laserTurret",
           "count": 1
         }
       ]
@@ -407,6 +419,14 @@
         },
         {
           "enemy": "blinker",
+          "count": 1
+        },
+        {
+          "enemy": "sentinelMech",
+          "count": 1
+        },
+        {
+          "enemy": "swarmNest",
           "count": 1
         }
       ]

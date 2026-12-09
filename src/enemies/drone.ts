@@ -87,6 +87,8 @@ export class Drone implements Enemy {
   private anchorId: EntityId | null = null;
   private reassignS = 0;
   private screenScale = 1;
+  /** B-Z18: kula roju — zagłuszona opada przy ziemi, atakuje tylko ze slotem grupy. */
+  private readonly swarmMember;
 
   constructor(
     protected readonly ctx: Pick<GameContext, 'bus' | 'rng' | 'tuning'>,
@@ -100,6 +102,7 @@ export class Drone implements Enemy {
         ? definition.shieldAlly
         : undefined;
     this.flight = droneFields.parse(definition.drone);
+    this.swarmMember = definition.swarmMember;
     if (!deps.projectiles) throw new Error('Dron wymaga ProjectileSystem.');
     this.projectiles = deps.projectiles;
     this.id = deps.entities.create(definition.kind, 'enemy');
@@ -205,6 +208,7 @@ export class Drone implements Enemy {
       this.current.aim = undefined;
       if (this.token) this.deps.director?.releaseToken(this.id);
       this.token = false;
+      this.deps.swarm?.end(this.id);
     }
     if (state === 'aim')
       this.ctx.bus.emit('enemy_telegraph', {
@@ -340,6 +344,13 @@ export class Drone implements Enemy {
     const distance = Math.hypot(dx, dz);
     const kamikaze = this.flight.kamikaze;
     if (kamikaze) return this.stepKamikaze(dt, target, kamikaze);
+    if (this.swarmMember) {
+      const downed = this.deps.statuses?.has(this.id, 'jammed') ?? false;
+      if (downed || this.current.machine?.downed) {
+        this.stepDowned(dt, downed, this.swarmMember);
+        if (downed) return;
+      }
+    }
     if (this.screen) return this.stepScreen(dt, target, this.screen);
     const los = target !== null && this.hasLos(target.position);
     if (s.state === 'stunned') {
@@ -897,10 +908,45 @@ export class Drone implements Enemy {
     return moved;
   }
 
+  /**
+   * Kula roju po EMP (B-Z18): traci ciąg, opada na `fallToM` nad podłoże i leży do końca zakłócenia
+   * (stan `stunned`, bez celowania i strzałów). Po zakłóceniu wraca na wysokość lotu zwykłą ścieżką.
+   */
+  private stepDowned(
+    dt: number,
+    downed: boolean,
+    cfg: NonNullable<EnemyDefinition['swarmMember']>,
+  ): void {
+    const s = this.current;
+    if (downed) {
+      if (s.state !== 'stunned') {
+        this.transition('stunned');
+        this.ctx.bus.emit('enemy_stunned', {
+          id: this.id,
+          durationS: this.deps.statuses?.remaining(this.id, 'jammed') ?? 0,
+        });
+      }
+      this.stunS = s.stateTimeS + 0.5;
+      s.machine = { ...s.machine, downed: true };
+      const floor = this.altitude - this.flight.hoverHeightM + cfg.fallToM;
+      const fall = Math.max(
+        -cfg.fallSpeedMS * dt,
+        Math.min(0, floor - s.position.y),
+      );
+      this.velocity.x = this.velocity.z = 0;
+      this.move({ x: this.impulse.x * dt, y: fall, z: this.impulse.z * dt });
+      s.speed = 0;
+      return;
+    }
+    s.machine = { ...s.machine, downed: false };
+  }
+
   protected engage(): boolean {
+    if (this.deps.swarm && !this.deps.swarm.begin(this.id)) return false;
     const director = this.deps.director;
     if (!director) return true;
     this.token = director.requestToken(this.id, 'shot');
+    if (!this.token) this.deps.swarm?.end(this.id);
     return this.token;
   }
 
@@ -911,6 +957,7 @@ export class Drone implements Enemy {
     this.token = false;
     for (const off of this.off.splice(0)) off();
     this.deps.support?.releaseScreen(this.id);
+    this.deps.swarm?.forget(this.id);
     this.deps.hurtboxes.removeEntity(this.id);
     this.deps.damage.unregister(this.id);
     this.deps.entities.destroy(this.id);

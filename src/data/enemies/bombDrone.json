@@ -3,7 +3,7 @@
   "threatCost": 1.2,
   "kind": "drone",
   "grabbable": true,
-  "maxHealth": 14,
+  "maxHealth": 20,
   "moveSpeed": 5.4,
   "turnRateDegS": 720,
   "attackRange": 1,

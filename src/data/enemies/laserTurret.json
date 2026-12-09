@@ -1,0 +1,43 @@
+{
+  "id": "laserTurret",
+  "threatCost": 3.5,
+  "kind": "beamTurret",
+  "view": "laserTurret",
+  "stationary": true,
+  "grabbable": false,
+  "maxHealth": 80,
+  "moveSpeed": 1,
+  "turnRateDegS": 35,
+  "attackRange": 22,
+  "telegraphS": 0.8,
+  "swingActiveS": 0.1,
+  "recoveryS": 0,
+  "cooldownS": 2,
+  "damage": 8,
+  "knockbackResist": 1,
+  "stunOnHeavyS": 0.6,
+  "repathJitter": 0,
+  "body": {
+    "height": 1.5,
+    "halfHeight": 0.3,
+    "radius": 0.42,
+    "centerY": 0.65,
+    "headY": 1.15,
+    "headRadius": 0.34,
+    "headMultiplier": 2,
+    "controllerOffset": 0.02,
+    "knockbackDamping": 8,
+    "attackHalfWidth": 0.5,
+    "attackHalfHeight": 0.5
+  },
+  "beam": {
+    "sweepDegS": 35,
+    "aimLagS": 0.4,
+    "heightM": 1.15,
+    "radiusM": 0.05,
+    "rangeM": 22,
+    "onS": 4,
+    "tickS": 0.3,
+    "lensY": 1.15
+  }
+}

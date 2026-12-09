@@ -38,11 +38,16 @@ import { BarrierRenderer } from '../render/barrierRenderer';
 import { directorConfigSchema } from '../enemies/director';
 import { supportMoves } from '../enemies/supportMoves';
 import { cloakMoves } from '../enemies/cloakMoves';
+import { machineMoves } from '../enemies/machineMoves';
 import { EnemyManager } from '../enemies/manager';
 import { Boss } from '../enemies/boss';
 import { createEnemyView } from '../enemies/views';
 import type { EnemyViewLike } from '../enemies/views';
-import { availableEnemyIds, enemyRegistry } from '../enemies/registry';
+import {
+  availableEnemyIds,
+  enemyAlias,
+  enemyRegistry,
+} from '../enemies/registry';
 import { CollisionGroup, initPhysics, interactionGroups } from '../physics';
 import { FpsCamera } from '../player/fpsCamera';
 import { FppLegs } from '../render/fppLegs';
@@ -517,7 +522,7 @@ export class AiTest implements Scene {
       'spawn',
       `spawn <id> [n] — ${availableEnemyIds().join(', ')}`,
       (args) => {
-        const kind = args[0] ?? '';
+        const kind = enemyAlias(args[0] ?? '');
         const n = args[1] === undefined ? 1 : Number(args[1]);
         if (
           !enemyRegistry.has(kind) ||
@@ -943,6 +948,8 @@ export class AiTest implements Scene {
       moves.push(...supportMoves((cb) => this.manager.forEach(cb)));
       // B-Z17: ukrycie (Cień, kopie Iluzjonisty); teleport Mignięcia idzie jako zwykły `move`.
       moves.push(...cloakMoves((cb) => this.manager.forEach(cb)));
+      // B-Z18: maszyny (wiązka wieżyczki, salwa i chłodnice Mecha, kule roju po EMP).
+      moves.push(...machineMoves((cb) => this.manager.forEach(cb)));
       return moves;
     }
     if (name === 'playerHp') return this.health.current;

@@ -5,6 +5,8 @@ import { Turret } from './turret';
 import { Medic } from './medic';
 import { Supporter } from './support';
 import { Hacker } from './hacker';
+import { BeamTurret } from './beamTurret';
+import { SwarmNest } from './swarm';
 import { Gunner } from './gunner';
 import { Assaulter } from './assaulter';
 import { Boss } from './boss';
@@ -60,6 +62,15 @@ function definitionFor(
   if (definition.deployTurret) {
     definition.deployTurret.deployS *= profile.telegraph;
     definition.deployTurret.cooldownS *= profile.burstBreak;
+  }
+  // B-Z18: skok Pająka i salwa Mecha skalują się z trudnością jak zwykłe zapowiedzi i przerwy.
+  if (definition.hop) {
+    definition.hop.windupS *= profile.telegraph;
+    definition.hop.intervalS *= profile.burstBreak;
+  }
+  if (definition.salvo) {
+    definition.salvo.telegraphS *= profile.telegraph;
+    definition.salvo.everyS *= profile.burstBreak;
   }
   for (const phase of definition.boss?.phases ?? [])
     for (const pattern of phase.patterns) {
@@ -124,6 +135,8 @@ for (const [kind, EnemyClass] of [
   ['medic', Medic],
   ['support', Supporter],
   ['turret', Turret],
+  ['beamTurret', BeamTurret],
+  ['swarmNest', SwarmNest],
   ['hacker', Hacker],
 ] as const)
   factories.set(kind, (ctx, deps, id, position) => {
@@ -149,6 +162,11 @@ for (const raw of Object.values(files)) {
     throw new Error(`Powtórzony wróg: ${definition.id}`);
   enemyDefinitions.set(definition.id, definition);
   enemyRegistry.set(definition.id, factory);
+}
+/** Krótkie nazwy komend debug: `spawn swarm` tworzy gniazdo roju. */
+const aliases: Readonly<Record<string, string>> = { swarm: 'swarmNest' };
+export function enemyAlias(id: string): string {
+  return Object.hasOwn(aliases, id) ? aliases[id]! : id;
 }
 export function availableEnemyIds(): string[] {
   return [...enemyRegistry.keys()];

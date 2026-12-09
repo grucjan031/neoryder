@@ -119,9 +119,10 @@ export class DroneView {
    * Bryły sług boss2: robot złomiarz (skrzynka z ramieniem spawalniczym) i dron kamikaze.
    * `bomb` (B-Z11): płaska rama z czterema wirnikami i beczką ładunku wiszącą pod spodem.
    * `screen` (B-Z15): szeroki płaski panel w czerwonej ramie z czterema wirnikami w rogach, przodem do gracza.
+   * `swarm` (B-Z18): mała ciemna kula z trzema wirnikami na ramionach i dużym czerwonym okiem z przodu.
    */
   private buildLook(
-    look: 'scrapBot' | 'kamikaze' | 'bomb' | 'screen',
+    look: 'scrapBot' | 'kamikaze' | 'bomb' | 'screen' | 'swarm',
     r: number,
   ): void {
     this.tilt.clear();
@@ -259,6 +260,36 @@ export class DroneView {
         0,
         -r * 0.95,
         r * 0.74,
+        'eye',
+      );
+    } else if (look === 'swarm') {
+      add(new SphereGeometry(r, 8, 6), 'enemyDark', 0, 0, 0);
+      for (let i = 0; i < 3; i++) {
+        const angle = (i / 3) * Math.PI * 2;
+        const arm = add(
+          new BoxGeometry(r * 1.4, r * 0.14, r * 0.16),
+          'enemy',
+          Math.sin(angle) * r * 0.9,
+          r * 0.45,
+          Math.cos(angle) * r * 0.9,
+        );
+        arm.rotation.y = angle + Math.PI / 2;
+        const blade = add(
+          new BoxGeometry(r * 1.9, r * 0.05, r * 0.24),
+          'enemy',
+          Math.sin(angle) * r * 1.6,
+          r * 0.55,
+          Math.cos(angle) * r * 1.6,
+          'rotor',
+        );
+        this.rotors.push(blade);
+      }
+      this.eye = add(
+        new SphereGeometry(r * 0.55, 8, 6),
+        'enemyGlow',
+        0,
+        0,
+        r * 0.7,
         'eye',
       );
     } else if (look === 'screen') {
