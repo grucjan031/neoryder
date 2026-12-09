@@ -182,6 +182,8 @@ it.each(ids)(
     const arena = await difficultyArena(id);
     try {
       for (const [kind, base] of enemyDefinitions) {
+        // Kopia Iluzjonisty ma stałe 1 HP i 0 obrażeń: z założenia nie skaluje się trudnością.
+        if (base.decoy) continue;
         const enemy = arena.spawn(kind, { x: 15, y: 0, z: 15 });
         expect(arena.damage.health(enemy.id)?.max).toBeCloseTo(
           base.maxHealth * difficulties[id].health,

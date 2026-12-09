@@ -216,6 +216,10 @@
         {
           "enemy": "signaler",
           "count": 1
+        },
+        {
+          "enemy": "shade",
+          "count": 1
         }
       ]
     },
@@ -298,6 +302,10 @@
         {
           "enemy": "engineer",
           "count": 1
+        },
+        {
+          "enemy": "blinker",
+          "count": 1
         }
       ]
     },
@@ -343,6 +351,10 @@
         {
           "enemy": "shieldDrone",
           "count": 1
+        },
+        {
+          "enemy": "illusionist",
+          "count": 1
         }
       ]
     },
@@ -387,6 +399,14 @@
         },
         {
           "enemy": "engineer",
+          "count": 1
+        },
+        {
+          "enemy": "shade",
+          "count": 1
+        },
+        {
+          "enemy": "blinker",
           "count": 1
         }
       ]

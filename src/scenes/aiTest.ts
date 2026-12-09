@@ -37,6 +37,7 @@ import { PowerSlots } from '../combat/powers/slots';
 import { BarrierRenderer } from '../render/barrierRenderer';
 import { directorConfigSchema } from '../enemies/director';
 import { supportMoves } from '../enemies/supportMoves';
+import { cloakMoves } from '../enemies/cloakMoves';
 import { EnemyManager } from '../enemies/manager';
 import { Boss } from '../enemies/boss';
 import { createEnemyView } from '../enemies/views';
@@ -940,6 +941,8 @@ export class AiTest implements Scene {
         });
       // B-Z15: wsparcie (tarcza, aura, przyzwanie, stawianie wieżyczki, dron-tarcza).
       moves.push(...supportMoves((cb) => this.manager.forEach(cb)));
+      // B-Z17: ukrycie (Cień, kopie Iluzjonisty); teleport Mignięcia idzie jako zwykły `move`.
+      moves.push(...cloakMoves((cb) => this.manager.forEach(cb)));
       return moves;
     }
     if (name === 'playerHp') return this.health.current;

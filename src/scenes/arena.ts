@@ -75,6 +75,7 @@ import wavesData from '../data/waves/arena.json';
 import { statusDefinitions, StatusSystem } from '../combat/status';
 import { directorConfigSchema } from '../enemies/director';
 import { supportMoves } from '../enemies/supportMoves';
+import { cloakMoves } from '../enemies/cloakMoves';
 import { EnemyManager } from '../enemies/manager';
 import { createEnemyView } from '../enemies/views';
 import { enemyLevel } from '../enemies/enemyLevel';
@@ -2419,6 +2420,8 @@ export class Arena implements Scene {
           });
         // B-Z15: wsparcie (tarcza, aura, przyzwanie, stawianie wieżyczki, dron-tarcza).
         moves.push(...supportMoves((cb) => this.manager.forEach(cb)));
+        // B-Z17: ukrycie (Cień, kopie Iluzjonisty); teleport Mignięcia idzie jako zwykły `move`.
+        moves.push(...cloakMoves((cb) => this.manager.forEach(cb)));
         return moves;
       }
       case 'playerLook': {

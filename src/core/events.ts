@@ -177,7 +177,15 @@ export interface GameEvents {
     reason: 'no_energy' | 'cooldown' | 'too_heavy' | 'out_of_range' | 'jammed';
   };
   // F1 — wrogowie (#08)
-  enemy_telegraph: { id: EntityId; kind: string; durationS: number };
+  enemy_telegraph: {
+    id: EntityId;
+    kind: string;
+    durationS: number;
+    /** B-Z17: miejsce zapowiedzi, gdy dźwięk ma być przestrzenny (teleport Mignięcia). */
+    point?: Vec3;
+  };
+  /** B-Z17: krok wroga (Cień) w `point`; słyszalny i widoczny w napisach, także gdy model jest ukryty. */
+  enemy_footstep: { id: EntityId; point: Vec3 };
   enemy_stunned: { id: EntityId; durationS: number };
   /** Sanitariusz (`sourceId`) odnowił `amount` HP wrogowi `id` (co krok symulacji wiązki). */
   enemy_healed: { id: EntityId; sourceId: EntityId; amount: number };

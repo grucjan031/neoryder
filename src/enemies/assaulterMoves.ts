@@ -5,9 +5,12 @@ import type { Vec3 } from '../core/math';
  * do rysowania zapowiedzi (krąg, linia, diody), symulacja do prowadzenia ruchu.
  */
 export interface EnemyMoveState {
-  kind: 'fuse' | 'leap' | 'charge';
-  /** `windup`: zapowiedź; `air`: lot doskoku; `run`: bieg szarży; `recover`: bezbronność po lądowaniu. */
-  phase: 'windup' | 'air' | 'run' | 'recover';
+  kind: 'fuse' | 'leap' | 'charge' | 'blink';
+  /**
+   * `windup`: zapowiedź; `air`: lot doskoku; `run`: bieg szarży; `recover`: bezbronność po lądowaniu;
+   * `gone`: Mignięcie po teleporcie, jeszcze niewidoczne.
+   */
+  phase: 'windup' | 'air' | 'run' | 'recover' | 'gone';
   /** Czas w bieżącej fazie, s. */
   t: number;
   durationS: number;

@@ -169,7 +169,8 @@ export function overheadBar(
         !damaged &&
         enemy.perception !== undefined &&
         enemy.perception.state !== 'alerted';
-      sprite.visible = alive && !unaware;
+      // Ukryty Cień nie zdradza się paskiem zdrowia.
+      sprite.visible = alive && !unaware && !enemy.current.cloak?.hidden;
       if (!sprite.visible || !ctx) return;
       const next = `${options.level}|${Math.round(fill * 300)}|${Math.round(ghost * 300)}|${flashS > 0 ? 1 : 0}`;
       if (next === key) return;

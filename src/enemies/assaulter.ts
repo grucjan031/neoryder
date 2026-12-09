@@ -6,6 +6,15 @@ import {
 } from './assaulterMoves';
 import type { EnemyMoveState } from './assaulterMoves';
 import { ChimeraBehavior } from './chimera';
+import {
+  footsteps,
+  newCloakState,
+  shadeVisible,
+  snapshotOf,
+  tickCloak,
+} from './cloak';
+import type { CloakState } from './cloak';
+import { pickLanding, playerForward, playerLooksAt } from './blink';
 import { deathDirection, deathDuration } from './enemyDeath';
 import { detonateBlast } from './explosion';
 import type { BlastTarget } from './explosion';
@@ -82,6 +91,10 @@ export class Assaulter implements Enemy {
   private moveCooldownS = 0;
   private detonated = false;
   private moveVelocity: { x: number; z: number } | null = null;
+  /** B-Z17: kamuflaż Cienia, odnowienie teleportu Mignięcia i jego przezroczystość. */
+  private cloakState?: CloakState;
+  private blinkCooldownS = 0;
+  private blinkAlpha = 1;
   private airPosition: Vec3 | null = null;
   /** Odrzut gracza po trafieniu szarżą: ten sam mechanizm przesuwania co `push` bossa Linda. */
   private push: {
@@ -141,6 +154,15 @@ export class Assaulter implements Enemy {
     };
     this.updateShield();
     this.previous = copy(this.current);
+    if (definition.cloak) {
+      this.cloakState = newCloakState();
+      this.off.push(
+        ctx.bus.on('damage_dealt', ({ target }) => {
+          if (target === this.id && this.cloakState)
+            this.cloakState.hitRevealS = definition.cloak!.hitRevealS;
+        }),
+      );
+    }
     this.off.push(
       ctx.bus.on('melee_swing', ({ attacker, stage }) => {
         const t = ctx.tuning.enemies;
@@ -363,7 +385,9 @@ export class Assaulter implements Enemy {
     if (interrupted) {
       this.current.move = undefined;
       this.airPosition = null;
-      if (interrupted.kind !== 'fuse')
+      if (interrupted.kind === 'blink')
+        this.blinkCooldownS = this.definition.blink?.cooldownS ?? 0;
+      if (interrupted.kind !== 'fuse' && interrupted.kind !== 'blink')
         this.moveCooldownS =
           this.definition.leap?.cooldownS ??
           this.definition.charge?.cooldownS ??
@@ -513,6 +537,8 @@ export class Assaulter implements Enemy {
     s.stateTimeS += dt;
     s.speed = 0;
     if (s.state === 'dead') {
+      if (this.cloakState && d.cloak)
+        s.cloak = snapshotOf(1, 0, d.cloak.hiddenAlpha);
       if (
         s.stateTimeS + epsilon >=
         Math.max(
@@ -525,10 +551,13 @@ export class Assaulter implements Enemy {
     }
     if (s.controlled) {
       s.position = this.body.position();
+      if (this.cloakState && d.cloak)
+        s.cloak = snapshotOf(1, 0, d.cloak.hiddenAlpha);
       return;
     }
     this.cooldown = Math.max(0, this.cooldown - dt);
     this.moveCooldownS = Math.max(0, this.moveCooldownS - dt);
+    this.blinkCooldownS = Math.max(0, this.blinkCooldownS - dt);
     this.resetStepMotion();
     this.tickPush(dt);
     this.tacticS = Math.max(0, this.tacticS - dt);
@@ -615,7 +644,7 @@ export class Assaulter implements Enemy {
       const turn = ((d.turnRateDegS * Math.PI) / 180) * dt;
       s.yaw += Math.max(-turn, Math.min(turn, delta));
       const special =
-        d.explode || d.leap || d.charge
+        d.explode || d.leap || d.charge || d.blink
           ? this.tryStartMove(distance, Math.abs(delta) <= turn + epsilon)
           : 'no';
       if (special === 'no')
@@ -770,6 +799,7 @@ export class Assaulter implements Enemy {
     s.position = movement.position;
     s.speed = movement.distance / dt;
     s.distance += movement.distance;
+    this.publishCloak(dt, movement.distance);
     if (s.move?.kind === 'charge' && s.move.phase === 'run') {
       this.afterChargeStep(movement.distance, dt);
       if (this.deps.damage.health(this.id)?.dead) return;
@@ -836,8 +866,14 @@ export class Assaulter implements Enemy {
     if (move.phase === 'windup')
       this.ctx.bus.emit('enemy_telegraph', {
         id: this.id,
-        kind: move.kind === 'fuse' ? 'fuse' : 'heavy',
+        kind:
+          move.kind === 'fuse'
+            ? 'fuse'
+            : move.kind === 'blink'
+              ? 'blink'
+              : 'heavy',
         durationS: move.durationS,
+        ...(move.kind === 'blink' ? { point: { ...s.position } } : {}),
       });
   }
 
@@ -881,6 +917,7 @@ export class Assaulter implements Enemy {
       );
       return 'started';
     }
+    if (d.blink) return this.tryStartBlink(distance, target);
     const block = d.leap ?? d.charge;
     if (
       !block ||
@@ -950,6 +987,159 @@ export class Assaulter implements Enemy {
       'telegraph',
     );
     return 'started';
+  }
+
+  /** Mignięcie: zaczyna zapowiedź, gdy gracz patrzy (albo jest daleko) i za jego plecami jest wolne miejsce. */
+  private tryStartBlink(
+    distance: number,
+    target: NonNullable<ReturnType<EnemyDependencies['getTarget']>>,
+  ): 'started' | 'waiting' | 'no' {
+    const d = this.definition;
+    const b = d.blink!;
+    const s = this.current;
+    const k = this.ctx.tuning.enemies.concealment;
+    if (this.blinkCooldownS > epsilon || distance > b.maxRangeM) return 'no';
+    const forward = playerForward(this.deps, target);
+    if (!forward) return 'no';
+    const lift = this.geometry.centerY;
+    const looking =
+      playerLooksAt(forward, target.position, s.position, b.gazeDot) &&
+      clearWorld(
+        this.deps,
+        {
+          // Pozycja celu to środek kapsuły; oko leży w jej górnej części.
+          x: target.position.x,
+          y: target.position.y + (target.height ?? 1.8) * 0.35,
+          z: target.position.z,
+        },
+        { ...s.position, y: s.position.y + lift },
+      );
+    if (!looking && distance <= b.minRangeM) return 'no';
+    if (!this.landingFor(target, forward)) {
+      this.blinkCooldownS = k.blinkRetryS;
+      return 'no';
+    }
+    if (!this.requestMoveToken()) return 'waiting';
+    this.startMove(
+      {
+        kind: 'blink',
+        phase: 'windup',
+        t: 0,
+        durationS: b.windupS,
+        from: { ...s.position },
+      },
+      'telegraph',
+    );
+    return 'started';
+  }
+
+  private landingFor(
+    target: NonNullable<ReturnType<EnemyDependencies['getTarget']>>,
+    forward: { x: number; z: number },
+  ): Vec3 | null {
+    const k = this.ctx.tuning.enemies.concealment;
+    // Pozycja celu to środek kapsuły; punkt lądowania liczymy od jego stóp.
+    const feet = {
+      x: target.position.x,
+      y: target.position.y - (target.height ?? 1.8) / 2,
+      z: target.position.z,
+    };
+    return pickLanding(
+      this.deps,
+      feet,
+      forward,
+      this.definition.blink!.behindM,
+      {
+        anglesDeg: k.landingAnglesDeg,
+        shrink: k.landingShrink,
+        groundProbeM: k.landingProbeM,
+        centerY: this.geometry.centerY,
+        heightM: this.geometry.height,
+      },
+    );
+  }
+
+  /** Zapowiedź (ładowanie), teleport za plecy gracza, krótkie ukrycie i cios ze zwykłą zapowiedzią. */
+  private stepBlink(
+    move: EnemyMoveState,
+    target: ReturnType<EnemyDependencies['getTarget']>,
+    dx: number,
+    dz: number,
+    turnTo: (yaw: number) => void,
+  ): void {
+    const s = this.current;
+    const b = this.definition.blink!;
+    if (move.phase === 'windup') {
+      if (target) turnTo(Math.atan2(dx, dz));
+      if (move.t + epsilon < move.durationS) return;
+      const forward = target ? playerForward(this.deps, target) : null;
+      const landing =
+        target && forward ? this.landingFor(target, forward) : null;
+      if (!target || !landing) {
+        // Brak miejsca za plecami (gracz przy ścianie, wąskie przejście): zapowiedź przepada.
+        this.transition(target ? 'chase' : 'idle');
+        this.blinkCooldownS = this.ctx.tuning.enemies.concealment.blinkRetryS;
+        return;
+      }
+      this.body.teleport(landing);
+      s.position = { ...landing };
+      s.yaw = Math.atan2(
+        target.position.x - landing.x,
+        target.position.z - landing.z,
+      );
+      move.to = { ...landing };
+      this.ctx.bus.emit('enemy_telegraph', {
+        id: this.id,
+        kind: 'blinkArrive',
+        durationS: b.goneS,
+        point: { ...landing },
+      });
+      this.setPhase('gone', Math.max(b.goneS, epsilon), 'telegraph');
+      return;
+    }
+    if (target)
+      s.yaw = Math.atan2(
+        target.position.x - s.position.x,
+        target.position.z - s.position.z,
+      );
+    if (move.t + epsilon >= move.durationS) this.transition('telegraph');
+  }
+
+  /** B-Z17: widoczność modelu i kroki Cienia; przezroczystość Mignięcia w zapowiedzi i po teleporcie. */
+  private publishCloak(dt: number, movedM: number): void {
+    const s = this.current;
+    const d = this.definition;
+    if (d.cloak && this.cloakState) {
+      const visible =
+        shadeVisible(
+          d.cloak,
+          s.state,
+          s.stateTimeS,
+          d.telegraphS,
+          this.cloakState.hitRevealS,
+        ) ||
+        (s.controlled ?? false);
+      s.cloak = tickCloak(this.cloakState, d.cloak, dt, visible);
+      const steps = footsteps(this.cloakState, movedM, d.cloak.stepM);
+      for (let i = 0; i < steps; i++)
+        this.ctx.bus.emit('enemy_footstep', {
+          id: this.id,
+          point: { ...s.position },
+        });
+      return;
+    }
+    if (!d.blink) return;
+    const k = this.ctx.tuning.enemies.concealment;
+    const move = s.move?.kind === 'blink' ? s.move : undefined;
+    let glitch = 0;
+    if (move?.phase === 'windup') {
+      glitch = Math.min(1, move.t / Math.max(move.durationS, epsilon));
+      this.blinkAlpha = 1 - k.blinkWindupFade * glitch;
+    } else if (move?.phase === 'gone') {
+      glitch = 1;
+      this.blinkAlpha = 0;
+    } else this.blinkAlpha = Math.min(1, this.blinkAlpha + dt / k.blinkFadeInS);
+    s.cloak = snapshotOf(this.blinkAlpha, glitch, 0.1);
   }
 
   private requestMoveToken(): boolean {
@@ -1023,6 +1213,10 @@ export class Assaulter implements Enemy {
         return;
       }
       if (move.t + epsilon >= move.durationS) this.finishMove();
+      return;
+    }
+    if (move.kind === 'blink') {
+      this.stepBlink(move, target, dx, dz, turnTo);
       return;
     }
     const c = d.charge!;

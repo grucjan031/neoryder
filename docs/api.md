@@ -934,7 +934,8 @@ power_denied: { power: string; user: EntityId; reason: 'no_energy' | 'cooldown' 
 power_released: { power: string; user: EntityId }; // F2-09: odnowienie od puszczenia
 
 // wrogowie (#08)
-enemy_telegraph: { id: EntityId; kind: string; durationS: number };
+enemy_telegraph: { id: EntityId; kind: string; durationS: number; point?: Vec3 }; // B-Z17: point = źródło dźwięku przestrzennego (kind 'blink' i 'blinkArrive')
+enemy_footstep: { id: EntityId; point: Vec3 }; // B-Z17: krok ukrytego Cienia co `cloak.stepM` drogi, słyszalny i w napisach
 enemy_stunned: { id: EntityId; durationS: number };
 enemy_healed: { id: EntityId; sourceId: EntityId; amount: number }; // B-Z13: wiązka Sanitariusza, co krok symulacji; amount = faktycznie odnowione HP
 enemy_shielded: { id: EntityId; sourceId: EntityId; amount: number }; // B-Z15: Osłaniacz nałożył tarczę o wytrzymałości amount na wroga id

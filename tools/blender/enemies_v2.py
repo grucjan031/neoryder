@@ -42,6 +42,10 @@ ROLE = {
     "signaler": "helix_medic",
     "caller": "helix_medic",
     "engineer": "helix_medic",
+    # B-Z17: ukrycie (kamuflaz, teleport za plecy, kopie-hologramy)
+    "shade": "trooper",
+    "blinker": "trooper",
+    "illusionist": "gunner",
 }
 MODELS = tuple(f"enemy_{name}" for name in (*ROLE, "hacker", "crawler"))
 SHELL = "mat_helix_shell"  # biel (motyw `helixShell`), tu jako biel korporacyjna / ochrony
@@ -113,6 +117,9 @@ def dress(api, archetype, plate, piece, at):
         "signaler": _signaler,
         "caller": _caller,
         "engineer": _engineer,
+        "shade": _shade,
+        "blinker": _blinker,
+        "illusionist": _illusionist,
     }[archetype](api, plate, piece, at)
 
 
@@ -1096,6 +1103,103 @@ def _engineer(api, plate, piece, at):
     _support_limbs(api, plate, RED, DARK)
 
 
+# --------------------------------------------------------------------------- B-Z17: ukrycie
+
+def _shade(api, plate, piece, at):
+    """Cien (Chor): wysoki, chudy, w spiczastym kapturze, z dlugimi rekami i strzepami plaszcza; czerwone szwy swiatla."""
+    RED, GLOW, DARK = api.RED, api.GLOW, api.DARK
+    # Wysoki kaptur z pustka zamiast twarzy i waska czerwona szczelina oczu.
+    piece("hood", HEAD, api.bm_ico(1, subdiv=2, scale=(.135, .17, .2)), DARK, (0, .02, .12))
+    piece("hood_peak", HEAD, api._enemy_spike(.34, .1), DARK, (0, .07, .3), (-14, 0, 0))
+    plate("hood_void", HEAD, (.11, .03, .16), (0, -.152, .115), mat=DARK, bevel=.004)
+    plate("eye_slit", HEAD, (.1, .03, .014), (0, -.166, .13), True, 0)
+    for sign, label in ((-1, "R"), (1, "L")):
+        plate("hood_seam_" + label, HEAD, (.012, .03, .22), (sign * .105, -.1, .13), True, 0)
+    piece("collar", "DEF-neck", api.bm_prism(.09, .07, .09, sides=8), DARK, (0, .01, .06))
+    # Waski tulow i pas swiatla w poprzek barkow i wzdluz piersi.
+    plate("chest_plate", CHEST, (.24, .07, .32), (0, -.1, -.03), mat=DARK, bevel=.012)
+    plate("seam_chest", CHEST, (.014, .03, .34), (0, -.142, -.03), True, 0)
+    plate("seam_shoulders", CHEST, (.44, .03, .014), (0, -.1, .12), True, 0)
+    plate("abdomen_plate", BELLY, (.18, .06, .12), (0, -.12, .04), mat=DARK, bevel=0)
+    piece("belt", HIPS, api.bm_prism(.06, .13, .13, sides=8), DARK, (0, -.03, .12))
+    # Plecy i strzepy plaszcza o roznej dlugosci.
+    piece("mantle", CHEST, api.bm_ico(1, subdiv=1, scale=(.27, .2, .1)), DARK, (0, .04, .14))
+    for k, (x, length) in enumerate(((-.2, .8), (-.1, .98), (0, .72), (.1, 1.0), (.2, .84))):
+        plate(f"rag_{k}", HIPS, (.085, .025, length), (x, .15, -.1 - length / 2), mat=DARK, bevel=0, taper=(.55, 1.0))
+    plate("seam_cloak", HIPS, (.014, .03, .7), (0, .172, -.45), True, 0)
+    for side, sign in (("L", 1), ("R", -1)):
+        upper, fore, thigh, shin = (f"DEF-upper_arm.{side}", f"DEF-forearm.{side}", f"DEF-thigh.{side}",
+                                    f"DEF-shin.{side}")
+        piece("shoulder_pad_" + side, upper, api.bm_ico(1, subdiv=1, scale=(.1, .11, .06)), DARK, (sign * .06, 0, .06))
+        # Dlugie rece: wydluzone przedramie i trzy szpony.
+        plate("arm_ext_" + side, fore, (.34, .05, .05), (sign * .32, 0, 0), mat=DARK, bevel=.004)
+        plate("arm_seam_" + side, fore, (.3, .016, .016), (sign * .3, -.03, 0), True, 0)
+        for k, dz in enumerate((-.02, 0, .02)):
+            plate(f"claw_{side}_{k}", fore, (.16, .012, .014), (sign * .56, 0, dz * 1.6), True if k == 1 else False,
+                  0, mat=None if k == 1 else DARK)
+        plate("thigh_plate_" + side, thigh, (.12, .08, .26), (0, -.08, -.17), mat=DARK, bevel=.008)
+        plate("shin_plate_" + side, shin, (.1, .06, .26), (0, -.06, -.17), mat=DARK, bevel=.008)
+
+
+def _blinker(api, plate, piece, at):
+    """Mignienie (Chor): waska szata z rozcietym swiatlem (czerwone pionowe szczeliny), rece schowane w rekawach."""
+    RED, GLOW, DARK = api.RED, api.GLOW, api.DARK
+    piece("hood", HEAD, api.bm_ico(1, subdiv=2, scale=(.115, .135, .17)), SHELL, (0, .02, .115))
+    plate("mask", HEAD, (.1, .03, .2), (0, -.135, .115), mat=DARK, bevel=.004)
+    plate("mask_slit", HEAD, (.016, .03, .17), (0, -.15, .115), True, 0)
+    piece("collar", "DEF-neck", api.bm_prism(.1, .075, .095, sides=8), DARK, (0, .01, .06))
+    plate("chest_plate", CHEST, (.26, .08, .32), (0, -.1, -.03), mat=SHELL, bevel=.012)
+    plate("abdomen_plate", BELLY, (.2, .06, .12), (0, -.12, .04), mat=SHELL, bevel=0)
+    piece("belt", HIPS, api.bm_prism(.06, .14, .14, sides=8), DARK, (0, -.03, .12))
+    # Dluga waska szata do kostek; w niej cztery pionowe szczeliny swiatla na ciemnym tle.
+    plate("robe_back", HIPS, (.3, .03, 1.02), (0, .15, -.55), mat=SHELL, bevel=0, taper=(.75, 1.0))
+    plate("robe_front", HIPS, (.3, .035, 1.0), (0, -.15, -.54), mat=SHELL, bevel=0, taper=(.75, 1.0))
+    for k, (x, height) in enumerate(((-.075, .6), (-.025, .86), (.025, .72), (.075, .5))):
+        plate(f"robe_cut_dark_{k}", HIPS, (.034, .04, height + .02), (x, -.152, -.17 - height / 2), mat=DARK, bevel=0)
+        plate(f"robe_cut_{k}", HIPS, (.014, .045, height), (x, -.158, -.17 - height / 2), True, 0)
+    plate("chest_cut", CHEST, (.014, .04, .26), (0, -.146, -.03), True, 0)
+    for side, sign in (("L", 1), ("R", -1)):
+        upper, fore, shin = f"DEF-upper_arm.{side}", f"DEF-forearm.{side}", f"DEF-shin.{side}"
+        piece("shoulder_pad_" + side, upper, api.bm_ico(1, subdiv=1, scale=(.1, .12, .06)), SHELL, (sign * .06, 0, .06))
+        # Szerokie rekawy zakrywaja przedramiona i dlonie.
+        plate("sleeve_" + side, fore, (.4, .17, .17), (sign * .22, 0, 0), mat=SHELL, bevel=.012)
+        plate("sleeve_cuff_" + side, fore, (.07, .19, .19), (sign * .42, 0, 0), mat=DARK, bevel=.006)
+        plate("sleeve_cut_" + side, fore, (.016, .175, .12), (sign * .3, 0, 0), True, 0)
+        plate("shin_plate_" + side, shin, (.1, .06, .24), (0, -.06, -.17), mat=DARK, bevel=.008)
+
+
+def _illusionist(api, plate, piece, at):
+    """Iluzjonista (Chor): maska z trzema twarzami, dlugi bialy plaszcz z czerwonymi szwami."""
+    RED, GLOW, DARK = api.RED, api.GLOW, api.DARK
+    piece("hood", HEAD, api.bm_ico(1, subdiv=2, scale=(.125, .14, .15)), SHELL, (0, .02, .1))
+    # Trzy twarze: duza na wprost i dwie ukosne po bokach, kazda z czerwonymi oczami i kreska ust.
+    plate("face_front", HEAD, (.13, .03, .19), (0, -.135, .1), mat=SHELL, bevel=.006)
+    plate("face_front_eyes", HEAD, (.1, .03, .014), (0, -.152, .14), True, 0)
+    plate("face_front_mouth", HEAD, (.05, .03, .01), (0, -.152, .05), True, 0)
+    for sign, label in ((-1, "R"), (1, "L")):
+        piece("face_side_" + label, HEAD, api.bm_box(.015, .13, .17, bevel=.004), SHELL, (sign * .115, -.08, .1),
+              (0, 0, sign * 32))
+        piece("face_side_eyes_" + label, HEAD, api.bm_box(.016, .1, .012), GLOW, (sign * .125, -.085, .14),
+              (0, 0, sign * 32))
+    piece("collar", "DEF-neck", api.bm_prism(.1, .08, .11, sides=8), DARK, (0, .01, .06))
+    plate("chest_plate", CHEST, (.28, .08, .28), (0, -.1, -.03), mat=SHELL, bevel=.012)
+    plate("chest_seam", CHEST, (.014, .03, .3), (0, -.145, -.03), True, 0)
+    plate("abdomen_plate", BELLY, (.2, .06, .12), (0, -.12, .04), mat=DARK, bevel=0)
+    piece("belt", HIPS, api.bm_prism(.06, .15, .15, sides=8), DARK, (0, -.03, .12))
+    # Dlugi plaszcz: plecy, dwa przody z przerwa na srodku i boki; czerwone szwy wzdluz brzegow.
+    plate("coat_back", HIPS, (.4, .035, 1.0), (0, .16, -.53), mat=SHELL, bevel=0, taper=(.8, 1.0))
+    plate("coat_seam_back", HIPS, (.014, .04, .95), (0, .182, -.53), True, 0)
+    for side, sign in (("L", 1), ("R", -1)):
+        plate("coat_front_" + side, HIPS, (.14, .03, .95), (sign * .15, -.15, -.5), mat=SHELL, bevel=0, taper=(.85, 1.0))
+        plate("coat_seam_" + side, HIPS, (.012, .035, .92), (sign * .08, -.152, -.5), True, 0)
+        plate("coat_side_" + side, HIPS, (.03, .3, .9), (sign * .18, 0, -.5), mat=SHELL, bevel=0, taper=(1.0, .8))
+        upper, fore, shin = f"DEF-upper_arm.{side}", f"DEF-forearm.{side}", f"DEF-shin.{side}"
+        piece("shoulder_pad_" + side, upper, api.bm_ico(1, subdiv=1, scale=(.1, .12, .06)), SHELL, (sign * .06, 0, .06))
+        plate("sleeve_seam_" + side, fore, (.2, .012, .012), (sign * .13, -.07, 0), True, 0)
+        plate("bracer_" + side, fore, (.17, .1, .1), (sign * .13, 0, 0), mat=DARK, bevel=.008)
+        plate("shin_plate_" + side, shin, (.1, .06, .24), (0, -.06, -.17), mat=DARK, bevel=.008)
+
+
 def _swap_hand_item(api, remove, parts):
     """Zamienia strzykawke Sanitariusza w rece na element wspierajacego (prosta w osi -Z dloni)."""
     import bpy
@@ -1371,6 +1475,27 @@ def finish(api, archetype):
         _swap_rifle(api, _held_mine(api), -.14)
     elif archetype in ("warden", "signaler", "caller", "engineer"):
         _support_hand(api, archetype)
+    elif archetype == "shade":
+        _short_blade(api)
+    elif archetype == "blinker":
+        _light_cut(api)
+    elif archetype == "illusionist":
+        _swap_rifle(api, [("rifle_body", _pistol(api), SHELL)], -.26)
+
+
+def _light_cut(api):
+    """Mignienie zamiast palki: waska, swiecaca kreska swiatla w dloni schowanej w rekawie."""
+    import bpy
+
+    objects = bpy.data.objects
+    baton = objects["baton"]
+    for name in ("baton_shaft", "baton_coil", "baton_tip"):
+        bpy.data.objects.remove(objects[name], do_unlink=True)
+    handle = api.mesh_object("baton_shaft", api.bm_box(.045, .12, .045, center=(0, 0, 0)), api.DARK)
+    handle.parent = baton
+    line = api.mesh_object("baton_tip", api.bm_box(.014, .62, .03, center=(0, -.36, 0), bevel=.003), api.GLOW)
+    line.parent = baton
+    objects["baton_hit"].location.y = -.7
 
 
 def _hunter_blade(api):

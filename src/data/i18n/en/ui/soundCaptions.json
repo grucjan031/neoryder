@@ -85,5 +85,11 @@
   },
   "emptyReload": {
     "text": "Reloading empty weapon"
+  },
+  "telegraphBlink": {
+    "text": "Enemy charging a teleport"
+  },
+  "blinkArrive": {
+    "text": "Enemy appeared behind you!"
   }
 }

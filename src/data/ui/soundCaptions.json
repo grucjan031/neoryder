@@ -172,5 +172,17 @@
     "priority": 3,
     "durationMs": 2200,
     "direction": false
+  },
+  "telegraphBlink": {
+    "text": "Wróg ładuje teleport",
+    "priority": 4,
+    "durationMs": 1800,
+    "direction": true
+  },
+  "blinkArrive": {
+    "text": "Wróg pojawił się za plecami!",
+    "priority": 5,
+    "durationMs": 2400,
+    "direction": true
   }
 }

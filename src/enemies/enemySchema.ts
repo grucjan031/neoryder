@@ -348,6 +348,45 @@ export const chargeFields = z.object({
   cooldownS: nonnegative,
 });
 /**
+ * Ukrycie (B-Z17). Kamuflaż (Cień): w ruchu widoczność spada do `hiddenAlpha`; wróg odsłania się
+ * `revealS` przed ciosem, a po trafieniu na `hitRevealS`. Kroki (`enemy_footstep`) co `stepM` drogi.
+ */
+export const cloakFields = z.object({
+  hiddenAlpha: z.number().finite().min(0).max(1),
+  revealS: positive,
+  hitRevealS: positive,
+  fadeInS: positive,
+  fadeOutS: positive,
+  stepM: positive,
+});
+/**
+ * Teleport za plecy (Mignięcie): co `cooldownS`, gdy gracz patrzy na wroga (stożek `gazeDot` = cos
+ * połowy kąta) albo jest dalej niż `minRangeM`, zapowiedź `windupS`, zniknięcie na `goneS` i pojawienie
+ * się `behindM` za plecami gracza; zaraz potem cios ze zwykłą zapowiedzią `telegraphS`.
+ */
+export const blinkFields = z.object({
+  cooldownS: positive,
+  windupS: positive,
+  goneS: nonnegative,
+  behindM: positive,
+  minRangeM: positive,
+  maxRangeM: positive,
+  gazeDot: z.number().finite().min(-1).max(1),
+});
+/**
+ * Kopie-hologramy (Iluzjonista): przy pierwszym kontakcie i co `intervalS` do `maxCopies` kopii
+ * (`decoyId`, po `count` naraz) na okręgu `radiusM`; trzy miejsca (prawdziwy + kopie) tasuje `Rng`.
+ */
+export const decoysFields = z.object({
+  decoyId: z.string().min(1),
+  count: z.number().int().positive(),
+  maxCopies: z.number().int().positive(),
+  intervalS: positive,
+  radiusM: positive,
+  /** Pierwszy kontakt: cel w tym zasięgu i w linii wzroku. */
+  contactRangeM: positive,
+});
+/**
  * Ładunki strzelców (B-Z14): granat, moździerz, rakieta, mina. Wspólny wybuch obszarowy
  * (promień = krąg zapowiedzi na ziemi) i punkty wytrzymałości ładunków, które gracz może zestrzelić.
  */
@@ -599,6 +638,12 @@ export const enemySchema = z
     explode: explodeFields.optional(),
     leap: leapFields.optional(),
     charge: chargeFields.optional(),
+    /** B-Z17: ukrycie (kamuflaż, teleport za plecy, kopie-hologramy). */
+    cloak: cloakFields.optional(),
+    blink: blinkFields.optional(),
+    decoys: decoysFields.optional(),
+    /** Kopia-hologram Iluzjonisty: 1 HP, pociski bez obrażeń, bez zdarzenia zabójstwa. */
+    decoy: z.boolean().optional(),
     grenade: grenadeFields.optional(),
     mortar: mortarFields.optional(),
     rocket: rocketFields.optional(),
@@ -823,6 +868,42 @@ export const enemySchema = z
         code: 'custom',
         path: ['explode'],
         message: 'Wróg ma najwyżej jedną mechanikę specjalną.',
+      });
+    if (
+      (definition.cloak || definition.blink) &&
+      (definition.kind !== 'assaulter' || !definition.body)
+    )
+      ctx.addIssue({
+        code: 'custom',
+        path: ['cloak'],
+        message: 'Kamuflaż i teleport wymagają archetypu assaulter z body.',
+      });
+    if (
+      definition.blink &&
+      (definition.explode ||
+        definition.leap ||
+        definition.charge ||
+        definition.blink.minRangeM >= definition.blink.maxRangeM)
+    )
+      ctx.addIssue({
+        code: 'custom',
+        path: ['blink'],
+        message:
+          'Teleport wyklucza wybuch, doskok i szarżę, a zasięg minimalny musi być mniejszy od maksymalnego.',
+      });
+    if (
+      (definition.decoys || definition.decoy) &&
+      (definition.kind !== 'gunner' ||
+        !definition.body ||
+        definition.grenade ||
+        definition.mortar ||
+        definition.rocket ||
+        definition.mines)
+    )
+      ctx.addIssue({
+        code: 'custom',
+        path: ['decoys'],
+        message: 'Kopie wymagają archetypu gunner z body i bez ładunków.',
       });
     const ordnance = [
       definition.grenade,

@@ -13,6 +13,9 @@ import { resolveWallSlam } from './enemyWallImpact';
 import { canKnockDown, knockdownFrame, stunDuration } from './enemyKnockdown';
 import { clearWorld } from './tactics';
 import { attackRate } from './supportAura';
+import { DecoyMaster } from './decoys';
+import { snapshotOf } from './cloak';
+import { validLanding } from './blink';
 import type { OrdnanceTarget } from './ordnance';
 import type {
   Enemy,
@@ -72,6 +75,10 @@ export class Gunner implements Enemy {
   private aimPoint: Vec3 | null = null;
   /** B-Z14: mnożnik przerwy po rzucie ładunku (Granatnik za osłoną rzuca częściej, nieudany rzut ponawia szybciej). */
   private cooldownMul = 1;
+  /** B-Z17: kopie-hologramy prawdziwego Iluzjonisty; kopia jest sama kopią (1 HP, pociski bez obrażeń). */
+  private readonly decoys?: DecoyMaster;
+  private readonly isDecoy: boolean;
+  private glitchS = 0;
 
   constructor(
     private readonly ctx: Pick<GameContext, 'bus' | 'rng' | 'tuning'>,
@@ -94,17 +101,25 @@ export class Gunner implements Enemy {
     this.id = deps.entities.create(definition.kind, 'enemy');
     // ctx.rng to strumień konkretnego spawnu (EnemyManager) — bez ID encji w etykiecie.
     this.rng = ctx.rng.fork('ai');
+    this.isDecoy = definition.decoy === true;
+    if (definition.decoys)
+      this.decoys = new DecoyMaster(definition.decoys, ctx.rng.fork('decoys'));
     this.stats = new Stats({
       maxHealth: definition.maxHealth,
       moveSpeed: definition.moveSpeed,
-      damage: this.ranged.projectileDamage,
+      damage: this.isDecoy ? 0 : this.ranged.projectileDamage,
     });
     for (const mod of deps.spawnModifiers ?? []) this.stats.add(mod);
+    // Kopia ginie od jednego trafienia i nie wysyła `enemy_killed` (bez XP, combo i nagród).
     deps.damage.register(
       this.id,
-      new Health(() => this.stats.get('maxHealth')),
-      { stats: this.stats },
+      new Health(() => (this.isDecoy ? 1 : this.stats.get('maxHealth'))),
+      this.isDecoy
+        ? { stats: this.stats, deathEvent: 'none' }
+        : { stats: this.stats },
     );
+    if (this.isDecoy)
+      this.glitchS = ctx.tuning.enemies.concealment.spawnGlitchS;
     this.body = new EnemyBody(
       deps,
       this.id,
@@ -156,6 +171,15 @@ export class Gunner implements Enemy {
       }),
       ctx.bus.on('damage_dealt', (event) => {
         if (
+          this.isDecoy &&
+          event.target === this.id &&
+          event.killed &&
+          this.current.state !== 'dead'
+        ) {
+          this.die(event.dir, event.tags);
+          return;
+        }
+        if (
           event.target !== this.id ||
           this.current.state === 'dead' ||
           this.current.controlled ||
@@ -196,15 +220,56 @@ export class Gunner implements Enemy {
       }),
       ctx.bus.on('enemy_killed', ({ id, dir, tags }) => {
         if (id !== this.id || this.current.state === 'dead') return;
-        this.body.disableCollision();
-        if (definition.kind !== 'turret')
-          this.current.death = {
-            dir: deathDirection(dir),
-            durationS: deathDuration(tags, ctx.tuning.enemies),
-          };
-        this.transition('dead');
+        this.die(dir, tags);
       }),
     );
+  }
+
+  /** B-Z17: formacja z kopiami (prawdziwy Iluzjonista) i zakłócenie obrazu po jej rozstawieniu. */
+  private stepDecoys(dt: number, seen: boolean, distance: number): void {
+    const s = this.current;
+    const k = this.ctx.tuning.enemies.concealment;
+    this.glitchS = Math.max(0, this.glitchS - dt);
+    const cfg = this.definition.decoys;
+    if (this.decoys && cfg) {
+      const body = this.definition.body!;
+      const here = { ...s.position };
+      const placed = this.decoys.step(dt, {
+        contact: seen && distance <= cfg.contactRangeM,
+        here,
+        canStand: (point) =>
+          validLanding(this.deps, here, point, {
+            groundProbeM: k.landingProbeM,
+            centerY: body.centerY,
+            heightM: body.height,
+          }),
+        spawn: (id, position) => this.deps.spawnEnemy?.(id, position),
+        moveTo: (point) => {
+          this.body.teleport(point);
+          s.position = this.body.position();
+          this.tacticalGoal = undefined;
+          this.coverPhase = null;
+        },
+      });
+      if (placed) this.glitchS = k.spawnGlitchS;
+    }
+    s.cloak = snapshotOf(1, this.glitchS / k.spawnGlitchS, 1);
+  }
+
+  private isStunned(): boolean {
+    return this.current.state === 'stunned';
+  }
+
+  private die(dir: Vec3 | null | undefined, tags: readonly string[]): void {
+    this.body.disableCollision();
+    if (this.definition.kind !== 'turret')
+      this.current.death = {
+        dir: deathDirection(dir ?? undefined),
+        durationS: this.isDecoy
+          ? this.ctx.tuning.enemies.concealment.decoyDissolveS
+          : deathDuration(tags, this.ctx.tuning.enemies),
+      };
+    this.transition('dead');
   }
 
   private transition(state: EnemyState): void {
@@ -268,7 +333,8 @@ export class Gunner implements Enemy {
   /** Bez dyrektora zawsze true; z dyrektorem prosi o token strzału. */
   private engage(): boolean {
     const director = this.deps.director;
-    if (!director) return true;
+    // Kopia nie zabiera tokenów strzału prawdziwym wrogom.
+    if (!director || this.isDecoy) return true;
     this.token = director.requestToken(this.id, 'shot');
     return this.token;
   }
@@ -668,6 +734,13 @@ export class Gunner implements Enemy {
     if (s.shotTimeS !== undefined) s.shotTimeS += dt;
     s.speed = 0;
     if (s.state === 'dead') {
+      // Kopia rozpada się w szum: model gaśnie i migocze do końca animacji śmierci.
+      if (this.isDecoy && s.death)
+        s.cloak = snapshotOf(
+          Math.max(0, 1 - s.stateTimeS / s.death.durationS),
+          1,
+          1,
+        );
       if (
         s.stateTimeS + epsilon >=
         Math.max(
@@ -691,6 +764,12 @@ export class Gunner implements Enemy {
     const dz = target ? target.position.z - s.position.z : 0;
     const distance = Math.hypot(dx, dz);
     const los = target !== null && this.hasLos(target.position);
+    if (this.decoys || this.isDecoy)
+      this.stepDecoys(
+        dt,
+        target !== null && los && !this.isStunned(),
+        distance,
+      );
     // Zagłuszony (EMP, haker) nie celuje ani nie strzela, dopóki trwa status.
     const jammed = this.deps.statuses?.has(this.id, 'jammed') ?? false;
     // Widzi cel w zasięgu strzału: walczy z miejsca, zamiast iść trasą do gracza. Za blisko

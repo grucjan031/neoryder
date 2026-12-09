@@ -395,11 +395,18 @@ export class AudioSystem {
 
   private facts(event: SfxEvent, p: GameEvents[SfxEvent]): EventFacts {
     switch (event) {
-      case 'enemy_telegraph':
+      case 'enemy_telegraph': {
+        const e = p as GameEvents['enemy_telegraph'];
         return {
-          telegraphKind: (p as GameEvents['enemy_telegraph']).kind,
-          actor: (p as GameEvents['enemy_telegraph']).id,
+          telegraphKind: e.kind,
+          actor: e.id,
+          ...(e.point ? { point: e.point } : {}),
         };
+      }
+      case 'enemy_footstep': {
+        const e = p as GameEvents['enemy_footstep'];
+        return { actor: e.id, point: e.point };
+      }
       case 'currency_changed':
         return {
           positiveDelta: (p as GameEvents['currency_changed']).delta > 0,

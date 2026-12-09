@@ -27,7 +27,7 @@ Frakcje: **Kurogane** (uliczny korpo-gang), **Bulwar** (najemnicy portowi), **He
 | 5   | Skoczek (`leaper`) ✓          | Kurogane | z 6 m doskok z ciosem                             | doskok w bok w chwili wybicia      | długie nogi, sprężyny w łydkach                   | M (doskok)            |
 | 6   | Ostrzarz (`bladeDancer`) ✓    | Kurogane | szybkie kombo 3 cięć                              | parowanie (łatwe okno)             | dwa krótkie ostrza, lekka zbroja                  | D                     |
 | 7   | Łańcuchowiec                  | Bulwar   | z 10 m przyciąga gracza linką                     | zejść z linii, przerwać strzałem   | hak na łańcuchu, kamizelka portowa                | M (przyciąganie)      |
-| 8   | Cień                          | Chór     | niewidzialny w ruchu, widać tylko w ataku         | słuchać kroków, strzał w zapowiedź | wysoki, chudy, migotanie                          | M (kamuflaż)          |
+| 8   | Cień (`shade`) ✓              | Chór     | niewidzialny w ruchu, widać tylko w ataku         | słuchać kroków, strzał w zapowiedź | wysoki, chudy, migotanie                          | M (kamuflaż)          |
 | 9   | Mnich Chóru                   | Chór     | robi unik w bok przed pierwszym strzałem          | zmylić strzałem, potem seria       | szata, maska-dzwon                                | M (unik)              |
 | 10  | Szczur tunelowy               | Bulwar   | wyskakuje z włazów, niski                         | patrzeć pod nogi, wręcz            | niski, maska gazowa, latarka czołowa              | M (wyłażenie z włazu) |
 
@@ -89,14 +89,14 @@ Frakcje: **Kurogane** (uliczny korpo-gang), **Bulwar** (najemnicy portowi), **He
 
 ## 6. Specjalni i Okazy
 
-| #   | Wróg                  | Frakcja | Zachowanie                           | Kontra                               | Sylwetka                         | Zakres           |
-| --- | --------------------- | ------- | ------------------------------------ | ------------------------------------ | -------------------------------- | ---------------- |
-| 47  | Mignięcie             | Chór    | teleportuje się za plecy gracza      | obrót, słuchać sygnału               | szata z rozciętym światłem       | M (teleport)     |
-| 48  | Iluzjonista           | Chór    | tworzy 2 kopie-hologramy             | znaleźć prawdziwego (cień na ziemi)  | maska z trzema twarzami          | M (kopie)        |
-| 49  | Łapacz                | Bulwar  | rzuca sieć, unieruchamia na 1,5 s    | doskok przy rzucie, przeciąć ostrzem | wyrzutnia sieci, płaszcz         | M (sieć)         |
-| 50  | Pochłaniacz           | Helixa  | pochłania strzały i oddaje wybuchem  | ostrze albo przerwa w strzelaniu     | przezroczysty zbiornik na piersi | M (pochłanianie) |
-| 51  | Matka roju            | Okazy   | po śmierci rozpada się na 3 Pełzacze | rozrzut/obszar                       | pękata, z kokonami               | M (rozpad)       |
-| 52  | Pełzacz (`crawler`) ✓ | Okazy   | mały, szybki, nisko                  | strzał w dół, wręcz                  | czworonożny, mały                | D (+model)       |
+| #   | Wróg                          | Frakcja | Zachowanie                           | Kontra                               | Sylwetka                         | Zakres           |
+| --- | ----------------------------- | ------- | ------------------------------------ | ------------------------------------ | -------------------------------- | ---------------- |
+| 47  | Mignięcie (`blinker`) ✓       | Chór    | teleportuje się za plecy gracza      | obrót, słuchać sygnału               | szata z rozciętym światłem       | M (teleport)     |
+| 48  | Iluzjonista (`illusionist`) ✓ | Chór    | tworzy 2 kopie-hologramy             | znaleźć prawdziwego (cień na ziemi)  | maska z trzema twarzami          | M (kopie)        |
+| 49  | Łapacz                        | Bulwar  | rzuca sieć, unieruchamia na 1,5 s    | doskok przy rzucie, przeciąć ostrzem | wyrzutnia sieci, płaszcz         | M (sieć)         |
+| 50  | Pochłaniacz                   | Helixa  | pochłania strzały i oddaje wybuchem  | ostrze albo przerwa w strzelaniu     | przezroczysty zbiornik na piersi | M (pochłanianie) |
+| 51  | Matka roju                    | Okazy   | po śmierci rozpada się na 3 Pełzacze | rozrzut/obszar                       | pękata, z kokonami               | M (rozpad)       |
+| 52  | Pełzacz (`crawler`) ✓         | Okazy   | mały, szybki, nisko                  | strzał w dół, wręcz                  | czworonożny, mały                | D (+model)       |
 
 ## Nowe mechaniki (wspólne)
 
@@ -107,7 +107,7 @@ miny (#30), leczenie (#31), tarcza na sojuszniku (#33, #45), aura (#34), przyzwa
 strefa bez mocy (#37), rój (#41), słaby punkt (#16, #44), wiązka ciągła (#46), teleport (#47), kopie (#48),
 sieć (#49), pochłanianie (#50), rozpad po śmierci (#51).
 
-Wdrożone: leczenie wiązką (#31, B-Z13: blok `heal` archetypu `medic`, opis w `docs/systems/enemies.md`).
+Wdrożone: leczenie wiązką (#31, B-Z13: blok `heal` archetypu `medic`, opis w `docs/systems/enemies.md`); ukrycie (#8, #47, #48, B-Z17: bloki `cloak`, `blink`, `decoys`, opis w `docs/systems/enemies.md`). Pula Chóru nie istnieje, więc trafili do Kurogane.
 
 ## Kolejność wdrożenia
 

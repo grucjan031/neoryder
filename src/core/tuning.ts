@@ -1650,6 +1650,29 @@ export const tuning = {
       muzzleClearM: 0.8,
     },
     /**
+     * Ukrycie wrogów (B-Z17: Cień, Mignięcie, Iluzjonista; src/enemies/cloak.ts, blink.ts, decoys.ts).
+     * `decoyDissolveS` czas rozpadu kopii w szum, `spawnGlitchS` zakłócenie przy rozstawieniu formacji, `blinkFadeInS` pojawianie się Mignięcia po teleporcie, `blinkWindupFade` o ile gaśnie w zapowiedzi, `blinkRetryS` przerwa po nieudanej próbie wyboru punktu, `glitchHz` i `flickerHz` częstotliwość migotania modelu
+     * (render), `flickerDepth` głębokość migotania ukrytego Cienia (ułamek jego widoczności),
+     * `landingAnglesDeg` kolejne kąty od kierunku „za plecami” próbowane przy teleporcie (`landingShrink`
+     * skraca promień w drugim przebiegu), `landingProbeM` zasięg szukania podłoża pod punktem lądowania,
+     * `blobRadiusM` i `blobOpacity` plama cienia pod prawdziwym Iluzjonistą.
+     */
+    concealment: {
+      decoyDissolveS: 0.4,
+      spawnGlitchS: 0.35,
+      blinkFadeInS: 0.15,
+      blinkWindupFade: 0.4,
+      blinkRetryS: 0.6,
+      glitchHz: 16,
+      flickerHz: 9,
+      flickerDepth: 0.4,
+      landingAnglesDeg: [0, 35, -35, 70, -70, 110, -110],
+      landingShrink: 0.7,
+      landingProbeM: 0.7,
+      blobRadiusM: 0.62,
+      blobOpacity: 0.75,
+    },
+    /**
      * Polowanie (src/enemies/hunt.ts): oddział dzieli wiedzę o graczu. Po `loseS` bez kontaktu
      * idzie w przewidziane miejsce ucieczki (`predictS`, `predictMaxM`), po `chaseS` przeszukuje
      * okolicę rosnącymi kręgami, po `giveUpS` znów namierza gracza. Słyszy kroki do `hearM`

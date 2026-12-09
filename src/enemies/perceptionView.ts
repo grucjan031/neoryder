@@ -48,7 +48,9 @@ export function perceptionView(enemy: Enemy, root: Object3D, height: number) {
       cone.position.y = 0.035 - (p.spawn.sentry ? enemy.current.position.y : 0);
       cone.rotation.z = enemy.current.yaw - root.rotation.y;
       marker.visible =
-        alive && (p.state === 'suspicious' || p.state === 'alerted');
+        alive &&
+        !enemy.current.cloak?.hidden &&
+        (p.state === 'suspicious' || p.state === 'alerted');
       const fill = Math.round(80 * p.awareness);
       const key = p.state + fill;
       if (!marker.visible || key === previous) return;

@@ -63,6 +63,18 @@ export interface EnemySnapshot {
   healBeam?: { target: EntityId; to: Vec3; feet: Vec3 };
   /** B-Z15: stan wsparcia (tarcza, aura, przyzwanie, stawianie wieżyczki, dron-tarcza); brak poza nim. */
   support?: SupportSnapshot;
+  /** B-Z17: ukrycie modelu (Cień, Mignięcie, kopie Iluzjonisty); brak u pozostałych wrogów. */
+  cloak?: CloakSnapshot;
+}
+/**
+ * B-Z17: stan widoczności modelu liczony w symulacji. `alpha` 1 = pełna widoczność, `glitch` 0..1 to
+ * zakłócenie obrazu (zapowiedź teleportu, pojawienie się i rozpad kopii), `hidden` — pasek HP i
+ * znaczniki nad wrogiem są wtedy ukryte, a celowanie wspomagane go pomija.
+ */
+export interface CloakSnapshot {
+  alpha: number;
+  glitch: number;
+  hidden: boolean;
 }
 /** Dane dla widoków wsparcia; wszystko w układzie świata. */
 export interface SupportSnapshot {

@@ -21,6 +21,7 @@ import { overheadBar } from './overheadBar';
 import type { OverheadBarOptions } from './overheadBar';
 import { HealBeamView } from './healBeamView';
 import { SupportView } from './supportView';
+import { CloakView } from './cloakView';
 
 export interface EnemyViewLike {
   readonly root: Object3D;
@@ -114,6 +115,11 @@ export function createEnemyView(
     d.deployTurret
       ? new SupportView(enemy, view.root, supportTop)
       : undefined;
+  // B-Z17: ukrycie (przezroczystość, zakłócenie) i plama cienia prawdziwego Iluzjonisty.
+  const cloak =
+    d.cloak || d.blink || d.decoys || d.decoy
+      ? new CloakView(enemy, view.root, d.decoys !== undefined)
+      : undefined;
   const geometry = new RingGeometry(0.16, 0.21, 4);
   const red = new Color(0xff3028);
   const white = new Color(0xffd8bd);
@@ -160,20 +166,22 @@ export function createEnemyView(
   const render = view.render.bind(view);
   // Znacznik dopinamy do tej samej instancji: wywołujący (i testy) widzą DroneView/EnemyView.
   return Object.assign(view, {
-    ...(perception || bar || moves || heal || support
+    ...(perception || bar || moves || heal || support || cloak
       ? {
           render(alpha: number, frameDt?: number) {
             render(alpha, frameDt);
             moves?.render(alpha);
             heal?.render(alpha, frameDt ?? 0);
             support?.render(alpha, frameDt ?? 0);
+            cloak?.render(alpha, frameDt ?? 0);
             perception?.render();
             bar?.render(frameDt ?? 0);
           },
         }
       : {}),
     setExecutable: (ready: boolean, frameDt: number, pulseHz: number) => {
-      marker.visible = ready && enemy.current.state !== 'dead';
+      marker.visible =
+        ready && enemy.current.state !== 'dead' && !enemy.current.cloak?.hidden;
       if (!marker.visible) {
         ageS = 0;
         return;
@@ -189,6 +197,7 @@ export function createEnemyView(
       bar?.dispose();
       heal?.dispose();
       support?.dispose();
+      cloak?.dispose();
       marker.removeFromParent();
       geometry.dispose();
       material.dispose();
