@@ -13,6 +13,7 @@ import { STUNNED } from '../combat/status/statusSystem';
 import type { GameContext } from '../core/context';
 import type { Vec3 } from '../core/math';
 import { Stats } from '../core/stats';
+import { detonateBlast } from './explosion';
 import { clearWorld } from './tactics';
 import { CollisionGroup, interactionGroups } from '../physics';
 import { droneFields, gunnerFields } from './enemySchema';
@@ -541,28 +542,19 @@ export class Drone implements Enemy {
     k: NonNullable<typeof this.flight.kamikaze>,
     target: ReturnType<EnemyDependencies['getTarget']>,
   ): void {
-    const point = { ...this.current.position };
-    const tags = ['#explosion', '#kamikaze'] as const;
-    if (
-      target &&
-      Math.hypot(
-        target.position.x - point.x,
-        target.position.y - point.y,
-        target.position.z - point.z,
-      ) <= k.blastRadiusM
-    )
-      this.deps.damage.deal(target.id, {
-        source: this.id,
-        amount: this.stats.get('damage'),
-        tags,
-        point,
-      });
-    this.ctx.bus.emit('explosion', {
-      point,
-      radiusM: k.blastRadiusM,
-      owner: this.id,
-      tags,
-    });
+    detonateBlast(
+      this.ctx.bus,
+      this.deps.damage,
+      {
+        point: { ...this.current.position },
+        radiusM: k.blastRadiusM,
+        damage: this.stats.get('damage'),
+        falloff: 0,
+        owner: this.id,
+        tags: ['#explosion', '#kamikaze'],
+      },
+      target ? [{ id: target.id, point: target.position }] : [],
+    );
     this.deps.damage.deal(this.id, {
       source: null,
       amount: Number.MAX_VALUE,

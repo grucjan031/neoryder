@@ -293,7 +293,7 @@ export const droneFields = z.object({
   pulseHz: positive,
   pulseScale: z.number().finite().nonnegative(),
   /** Wygląd bryły zastępczej (bez modelu GLB): domyślny dron, robot złomiarz, dron kamikaze. */
-  look: z.enum(['scrapBot', 'kamikaze']).optional(),
+  look: z.enum(['scrapBot', 'kamikaze', 'bomb']).optional(),
   /**
    * Dron kamikaze: leci prosto na cel i wybucha w odległości `triggerM` (obrażenia
    * `projectileDamage` w `blastRadiusM`), po `fuseS` od pojawienia się wybucha sam. Nie strzela.
@@ -307,6 +307,45 @@ export const droneFields = z.object({
       weaveRadS: nonnegative,
     })
     .optional(),
+});
+/**
+ * Mechaniki specjalne Szturmowca (B-Z11): każda to opcjonalny blok danych, wspólny dla wariantów.
+ * Wybuch: od `armRangeM` zapowiedź `fuseS`, potem obrażenia obszarowe (z malejącym `falloff`).
+ */
+export const explodeFields = z.object({
+  armRangeM: positive,
+  fuseS: positive,
+  radiusM: positive,
+  damage: nonnegative,
+  /** 0 = pełne obrażenia na całym promieniu, 1 = zero na brzegu. */
+  falloff: z.number().finite().min(0).max(1),
+  hurtsEnemies: z.boolean(),
+});
+/** Doskok: kucnięcie, skok łukiem w punkt z chwili wybicia, cios przy lądowaniu i bezbronność. */
+export const leapFields = z.object({
+  minRangeM: positive,
+  maxRangeM: positive,
+  windupS: positive,
+  airS: positive,
+  apexM: nonnegative,
+  hitRadiusM: positive,
+  damage: nonnegative,
+  landRecoverS: nonnegative,
+  cooldownS: nonnegative,
+});
+/** Szarża: zapowiedź z linią na ziemi, bieg w linii prostej bez skręcania, ogłuszenie na ścianie. */
+export const chargeFields = z.object({
+  minRangeM: positive,
+  maxRangeM: positive,
+  windupS: positive,
+  speedMS: positive,
+  maxDistanceM: positive,
+  damage: nonnegative,
+  knockback: nonnegative,
+  /** Czas (s), przez który trafiony gracz jest odpychany z prędkością `knockback`. */
+  knockbackS: positive.default(0.25),
+  wallStunS: positive,
+  cooldownS: nonnegative,
 });
 /** Archetypy strzelające jak Strzelec (pola gunnerFields wymagane). */
 export const RANGED_KINDS: readonly string[] = [
@@ -409,6 +448,9 @@ export const enemySchema = z
         maxHeightM: positive,
       })
       .optional(),
+    explode: explodeFields.optional(),
+    leap: leapFields.optional(),
+    charge: chargeFields.optional(),
     drone: droneFields.optional(),
     boss: bossSchema.optional(),
     body: z
@@ -539,6 +581,31 @@ export const enemySchema = z
         path: ['chimera'],
         message: 'Chimera wymaga danych zachowania i ciała.',
       });
+    if (
+      (definition.explode || definition.leap || definition.charge) &&
+      (definition.kind !== 'assaulter' || !definition.body)
+    )
+      ctx.addIssue({
+        code: 'custom',
+        path: ['explode'],
+        message: 'Wybuch, doskok i szarża wymagają archetypu assaulter z body.',
+      });
+    if (
+      [definition.explode, definition.leap, definition.charge].filter(Boolean)
+        .length > 1
+    )
+      ctx.addIssue({
+        code: 'custom',
+        path: ['explode'],
+        message: 'Wróg ma najwyżej jedną mechanikę specjalną.',
+      });
+    for (const block of [definition.leap, definition.charge])
+      if (block && block.minRangeM >= block.maxRangeM)
+        ctx.addIssue({
+          code: 'custom',
+          path: ['leap'],
+          message: 'Zasięg minimalny musi być mniejszy od maksymalnego.',
+        });
     if (!RANGED_KINDS.includes(definition.kind)) return;
     const result = gunnerFields.safeParse(definition);
     if (!result.success)

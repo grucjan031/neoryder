@@ -1,0 +1,59 @@
+{
+  "id": "leaper",
+  "threatCost": 2,
+  "kind": "assaulter",
+  "model": "enemy_leaper",
+  "grabbable": true,
+  "maxHealth": 44,
+  "moveSpeed": 5,
+  "turnRateDegS": 420,
+  "attackRange": 1.7,
+  "telegraphS": 0.45,
+  "swingActiveS": 0.55,
+  "recoveryS": 0.6,
+  "cooldownS": 1.1,
+  "damage": 12,
+  "knockbackResist": 0,
+  "stunOnHeavyS": 0.6,
+  "repathJitter": 0.15,
+  "flankDistanceM": 4.5,
+  "body": {
+    "locomotionScale": 1.2,
+    "height": 1.9,
+    "halfHeight": 0.35,
+    "radius": 0.3,
+    "centerY": 1.1,
+    "headY": 1.75,
+    "headRadius": 0.22,
+    "headMultiplier": 1.5,
+    "controllerOffset": 0.02,
+    "knockbackDamping": 8,
+    "attackHalfWidth": 0.55,
+    "attackHalfHeight": 0.65
+  },
+  "animation": {
+    "strideM": 1.8,
+    "clipStrideM": {
+      "Walk_Loop": 1.41,
+      "Jog_Fwd_Loop": 4.61
+    },
+    "walkAngle": 0.5,
+    "telegraphAngle": -2.8,
+    "swingAngle": 0.6,
+    "elbowAngle": -1,
+    "stunAngle": 0.3,
+    "pulseHz": 6,
+    "pulseScale": 0.4
+  },
+  "leap": {
+    "minRangeM": 4,
+    "maxRangeM": 8,
+    "windupS": 0.45,
+    "airS": 0.55,
+    "apexM": 1.6,
+    "hitRadiusM": 1.2,
+    "damage": 22,
+    "landRecoverS": 0.6,
+    "cooldownS": 3.5
+  }
+}

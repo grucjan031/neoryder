@@ -890,6 +890,22 @@ export class AiTest implements Scene {
       return bosses;
     }
     if (name === 'enemyStates') return enemies;
+    // B-Z11: mechaniki specjalne (wybuch, doskok, szarża) w toku — do sprawdzania zapowiedzi.
+    if (name === 'enemyMoves') {
+      const moves: { id: number; kind: string; phase: string; t: number }[] =
+        [];
+      this.manager.forEach((enemy) => {
+        const move = enemy.current.move;
+        if (move && enemy.current.state !== 'dead')
+          moves.push({
+            id: enemy.id,
+            kind: move.kind,
+            phase: move.phase,
+            t: move.t,
+          });
+      });
+      return moves;
+    }
     if (name === 'playerHp') return this.health.current;
     if (name === 'director') return this.manager.director?.snapshot() ?? null;
     if (name === 'playerPos') return this.player.getState().position;

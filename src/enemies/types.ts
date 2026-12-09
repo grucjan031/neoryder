@@ -10,6 +10,7 @@ import type { EnemyDirectorApi } from './director';
 import type { EnemyDefinition } from './enemySchema';
 import type { GrabTarget } from '../combat/powers/grabTypes';
 import type { DifficultyProfile } from '../world/difficulty';
+import type { EnemyMoveState } from './assaulterMoves';
 
 export type EnemyState =
   | 'idle'
@@ -39,6 +40,8 @@ export interface EnemySnapshot {
   controlled?: boolean;
   /** Punkt celowania podczas aim/burst (linia lasera Snajpera). */
   aim?: Vec3;
+  /** Mechanika specjalna Szturmowca (wybuch, doskok, szarża); brak poza nią. */
+  move?: EnemyMoveState;
   /** Boss: bieżący wzorzec ataku (czasy dla animacji); brak poza atakiem. */
   attack?: { kind: string; telegraphS: number; recoveryS: number };
   field?:

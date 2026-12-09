@@ -1,5 +1,14 @@
+import {
+  cloneMove,
+  inChargePath,
+  leapLanding,
+  leapPosition,
+} from './assaulterMoves';
+import type { EnemyMoveState } from './assaulterMoves';
 import { ChimeraBehavior } from './chimera';
 import { deathDirection, deathDuration } from './enemyDeath';
+import { detonateBlast } from './explosion';
+import type { BlastTarget } from './explosion';
 import { arrivalSpeed, turnToward, updateBodyPose } from './locomotion';
 import type { GrabTarget } from '../combat/powers/grabTypes';
 import { Cuboid } from '@dimforge/rapier3d-compat';
@@ -21,6 +30,8 @@ import { EnemyBody } from './enemyBody';
 import { resolveWallSlam } from './enemyWallImpact';
 import { canKnockDown, knockdownFrame, stunDuration } from './enemyKnockdown';
 import { clearWorld, playerThreatens } from './tactics';
+import { physicsArena } from './lindPatterns';
+import type { LindArena } from './lindPatterns';
 import type {
   Enemy,
   EnemyCarry,
@@ -32,6 +43,7 @@ import type {
 const copy = (s: EnemySnapshot): EnemySnapshot => ({
   ...s,
   position: { ...s.position },
+  ...(s.move ? { move: cloneMove(s.move)! } : {}),
 });
 // Rapier przechowuje pozycje w float32.
 const epsilon = 1e-6;
@@ -65,6 +77,18 @@ export class Assaulter implements Enemy {
   private hitbox?: Hitbox;
   /** Token ataku wręcz od dyrektora (F2-12). */
   private token = false;
+  /** B-Z11: odnowienie mechaniki specjalnej (doskok, szarża) i flagi pomocnicze kroku. */
+  private moveCooldownS = 0;
+  private detonated = false;
+  private moveVelocity: { x: number; z: number } | null = null;
+  private airPosition: Vec3 | null = null;
+  /** Odrzut gracza po trafieniu szarżą: ten sam mechanizm przesuwania co `push` bossa Linda. */
+  private push: {
+    id: number;
+    velocity: { x: number; z: number };
+    remaining: number;
+  } | null = null;
+  private pushArena?: LindArena;
 
   constructor(
     private readonly ctx: Pick<GameContext, 'bus' | 'rng' | 'tuning'>,
@@ -124,6 +148,7 @@ export class Assaulter implements Enemy {
           stage !== 'heavy' ||
           attacker !== deps.getTarget()?.id ||
           !['idle', 'chase', 'telegraph'].includes(this.current.state) ||
+          this.current.move ||
           this.current.controlled ||
           this.isStunned() ||
           !playerThreatens(
@@ -180,7 +205,14 @@ export class Assaulter implements Enemy {
             event,
           );
         const heavy = event.knockback >= ctx.tuning.enemies.stunKnockback;
-        if (event.tags.includes(PIERCE_BLOCK_TAG) || heavy) {
+        // Doskok w locie jest nie do przerwania; mocny cios przerywa zapowiedź i szarżę.
+        if (
+          (event.tags.includes(PIERCE_BLOCK_TAG) || heavy) &&
+          !(
+            this.current.move?.kind === 'leap' &&
+            this.current.move.phase === 'air'
+          )
+        ) {
           this.transition('stunned');
           const length = dir ? Math.hypot(dir.x, dir.z) : 0;
           if (heavy && dir && length > 1e-6 && canKnockDown(definition))
@@ -219,6 +251,9 @@ export class Assaulter implements Enemy {
       }),
       ctx.bus.on('enemy_killed', ({ id, dir, tags }) => {
         if (id !== this.id || this.current.state === 'dead') return;
+        // Kamikadze zabity w trakcie zapowiedzi wybucha w miejscu; zabity wcześniej pada bez wybuchu.
+        if (this.current.move?.kind === 'fuse' && !this.detonated)
+          this.explode();
         this.body.disableCollision();
         this.current.death = {
           dir: deathDirection(dir),
@@ -323,6 +358,16 @@ export class Assaulter implements Enemy {
   }
 
   private transition(state: EnemyState): void {
+    const interrupted = this.current.move;
+    if (interrupted) {
+      this.current.move = undefined;
+      this.airPosition = null;
+      if (interrupted.kind !== 'fuse')
+        this.moveCooldownS =
+          this.definition.leap?.cooldownS ??
+          this.definition.charge?.cooldownS ??
+          0;
+    }
     this.current.state = state;
     this.chimera?.transition(this.current, this.deps);
     this.current.stateTimeS = 0;
@@ -481,6 +526,9 @@ export class Assaulter implements Enemy {
       return;
     }
     this.cooldown = Math.max(0, this.cooldown - dt);
+    this.moveCooldownS = Math.max(0, this.moveCooldownS - dt);
+    this.resetStepMotion();
+    this.tickPush(dt);
     this.tacticS = Math.max(0, this.tacticS - dt);
     this.tacticRetryS = Math.max(0, this.tacticRetryS - dt);
     if (
@@ -540,6 +588,9 @@ export class Assaulter implements Enemy {
     if (s.state === 'stunned') {
       if (s.stateTimeS + epsilon >= this.stunS)
         this.transition(target ? 'chase' : 'idle');
+    } else if (s.move) {
+      this.stepMove(dt, target, distance, dx, dz);
+      if ((s.state as EnemyState) === 'dead') return;
     } else if (march && this.carry) {
       this.releaseToken();
       if (s.state !== 'chase') this.transition('chase');
@@ -561,8 +612,19 @@ export class Assaulter implements Enemy {
       const delta = Math.atan2(Math.sin(yaw - s.yaw), Math.cos(yaw - s.yaw));
       const turn = ((d.turnRateDegS * Math.PI) / 180) * dt;
       s.yaw += Math.max(-turn, Math.min(turn, delta));
-      engaged = this.engage(distance, flank, Math.abs(delta) <= turn + epsilon);
+      const special =
+        d.explode || d.leap || d.charge
+          ? this.tryStartMove(distance, Math.abs(delta) <= turn + epsilon)
+          : 'no';
+      if (special === 'no')
+        engaged = this.engage(
+          distance,
+          flank,
+          Math.abs(delta) <= turn + epsilon,
+        );
+      else engaged = special === 'started';
       if (
+        !s.move &&
         engaged &&
         distance <= d.attackRange + epsilon &&
         this.cooldown <= epsilon &&
@@ -577,7 +639,12 @@ export class Assaulter implements Enemy {
     let vz = 0;
     let heading: number | null = null;
     let speed = 0;
-    if (march && s.state === 'chase') {
+    if (s.move) {
+      if (this.moveVelocity) {
+        vx = this.moveVelocity.x;
+        vz = this.moveVelocity.z;
+      }
+    } else if (march && s.state === 'chase') {
       const gx = march.x - s.position.x,
         gz = march.z - s.position.z;
       const gap = Math.hypot(gx, gz);
@@ -687,10 +754,24 @@ export class Assaulter implements Enemy {
       vx += x * strength;
       vz += z * strength;
     }
-    const movement = this.body.move(dt, vx, vz, this.ctx.tuning);
+    const air = this.airPosition;
+    let movement: ReturnType<EnemyBody['move']>;
+    if (air) {
+      // Lot doskoku: położenie z paraboli, bez kontrolera postaci (kolizje sprawdzono przy wybiciu).
+      movement = {
+        position: air,
+        distance: Math.hypot(air.x - s.position.x, air.z - s.position.z),
+        wallSlam: null,
+      };
+      this.body.teleport(air);
+    } else movement = this.body.move(dt, vx, vz, this.ctx.tuning);
     s.position = movement.position;
     s.speed = movement.distance / dt;
     s.distance += movement.distance;
+    if (s.move?.kind === 'charge' && s.move.phase === 'run') {
+      this.afterChargeStep(movement.distance, dt);
+      if (this.deps.damage.health(this.id)?.dead) return;
+    }
     const knockdownTuning = this.ctx.tuning.vfx.enemyKnockdown;
     this.body.updateKnockdown(
       s,
@@ -730,6 +811,433 @@ export class Assaulter implements Enemy {
       // strike() może przerwać cios (sparowanie → stunned zeruje hitbox).
       this.hitbox?.step(dt);
     }
+  }
+
+  /** Obrażenia z danych mechaniki przeskalowane jak obrażenia zwykłego ciosu (poziom, trudność). */
+  private scaled(value: number): number {
+    const base = this.definition.damage;
+    return base > 0 ? (value * this.stats.get('damage')) / base : value;
+  }
+
+  private resetStepMotion(): void {
+    this.moveVelocity = null;
+    this.airPosition = null;
+  }
+
+  private startMove(move: EnemyMoveState, state: EnemyState): void {
+    const s = this.current;
+    // Stan ustawiamy bez transition(): ten czyści mechanikę, a tu ona dopiero się zaczyna.
+    s.state = state;
+    s.stateTimeS = 0;
+    s.move = move;
+    this.hitbox = undefined;
+    if (move.phase === 'windup')
+      this.ctx.bus.emit('enemy_telegraph', {
+        id: this.id,
+        kind: move.kind === 'fuse' ? 'fuse' : 'heavy',
+        durationS: move.durationS,
+      });
+  }
+
+  private setPhase(
+    phase: EnemyMoveState['phase'],
+    durationS: number,
+    state: EnemyState,
+  ): void {
+    const s = this.current;
+    s.move!.phase = phase;
+    s.move!.t = 0;
+    s.move!.durationS = durationS;
+    s.state = state;
+    s.stateTimeS = 0;
+  }
+
+  /**
+   * Rozpoczyna wybuch, doskok albo szarżę, gdy cel jest w zasięgu mechaniki. `waiting`: spełnione
+   * warunki, brak tokenu ataku — wróg czeka w kolejce zamiast wracać do zwykłego ciosu.
+   */
+  private tryStartMove(
+    distance: number,
+    aimed: boolean,
+  ): 'started' | 'waiting' | 'no' {
+    const d = this.definition;
+    const s = this.current;
+    const target = this.deps.getTarget();
+    if (!target || this.chimera) return 'no';
+    const lift = this.geometry.centerY;
+    if (d.explode) {
+      if (distance > d.explode.armRangeM + epsilon) return 'no';
+      this.startMove(
+        {
+          kind: 'fuse',
+          phase: 'windup',
+          t: 0,
+          durationS: d.explode.fuseS,
+          radiusM: d.explode.radiusM,
+        },
+        'telegraph',
+      );
+      return 'started';
+    }
+    const block = d.leap ?? d.charge;
+    if (
+      !block ||
+      this.moveCooldownS > epsilon ||
+      distance < block.minRangeM ||
+      distance > block.maxRangeM ||
+      !aimed ||
+      Math.abs(target.position.y - s.position.y) > 1.5
+    )
+      return 'no';
+    if (d.leap) {
+      const from = { ...s.position };
+      const to = leapLanding(from, target.position, d.leap.maxRangeM);
+      if (
+        !clearWorld(
+          this.deps,
+          { ...from, y: from.y + lift },
+          { ...to, y: to.y + lift },
+        )
+      )
+        return 'no';
+      if (!this.requestMoveToken()) return 'waiting';
+      this.startMove(
+        {
+          kind: 'leap',
+          phase: 'windup',
+          t: 0,
+          durationS: d.leap.windupS,
+          from,
+          to,
+          radiusM: d.leap.hitRadiusM,
+        },
+        'telegraph',
+      );
+      return 'started';
+    }
+    const c = d.charge!;
+    const dx = target.position.x - s.position.x;
+    const dz = target.position.z - s.position.z;
+    const length = Math.hypot(dx, dz);
+    const dir = { x: dx / length, z: dz / length };
+    const end = {
+      x: s.position.x + dir.x * c.maxDistanceM,
+      y: s.position.y + lift,
+      z: s.position.z + dir.z * c.maxDistanceM,
+    };
+    // Szarża zaczyna się tylko, gdy jest gdzie biec (min. połowa drogi wolna od ścian).
+    const half = {
+      x: s.position.x + dir.x * (c.maxDistanceM / 2),
+      y: s.position.y + lift,
+      z: s.position.z + dir.z * (c.maxDistanceM / 2),
+    };
+    if (!clearWorld(this.deps, { ...s.position, y: s.position.y + lift }, half))
+      return 'no';
+    void end;
+    if (!this.requestMoveToken()) return 'waiting';
+    this.startMove(
+      {
+        kind: 'charge',
+        phase: 'windup',
+        t: 0,
+        durationS: c.windupS,
+        dir,
+        travelledM: 0,
+        lengthM: c.maxDistanceM,
+      },
+      'telegraph',
+    );
+    return 'started';
+  }
+
+  private requestMoveToken(): boolean {
+    const director = this.deps.director;
+    if (!director) return true;
+    this.token = director.requestToken(this.id, 'melee');
+    return this.token;
+  }
+
+  private stepMove(
+    dt: number,
+    target: ReturnType<EnemyDependencies['getTarget']>,
+    distance: number,
+    dx: number,
+    dz: number,
+  ): void {
+    const s = this.current;
+    const d = this.definition;
+    const move = s.move!;
+    move.t += dt;
+    const turnTo = (yaw: number) => {
+      s.yaw = turnToward(s.yaw, yaw, d.turnRateDegS, dt);
+    };
+    if (move.kind === 'fuse') {
+      // Zapalnik pali się w biegu: Kamikadze dalej dopada gracza, więc trzeba uciec albo zrobić unik.
+      if (target) {
+        const yaw = Math.atan2(dx, dz);
+        turnTo(yaw);
+        if (distance > 0.9)
+          this.moveVelocity = {
+            x: Math.sin(s.yaw) * this.stats.get('moveSpeed'),
+            z: Math.cos(s.yaw) * this.stats.get('moveSpeed'),
+          };
+      }
+      if (move.t + epsilon >= move.durationS) this.explode();
+      return;
+    }
+    if (move.kind === 'leap') {
+      const l = d.leap!;
+      if (move.phase === 'windup') {
+        if (target) {
+          turnTo(Math.atan2(dx, dz));
+          move.to = leapLanding(move.from!, target.position, l.maxRangeM);
+        }
+        if (move.t + epsilon >= move.durationS) {
+          // Lądowanie zablokowane w chwili wybicia: gracz może jeszcze zejść z kręgu.
+          move.from = { ...s.position };
+          s.yaw = Math.atan2(
+            move.to!.x - move.from.x,
+            move.to!.z - move.from.z,
+          );
+          this.setPhase('air', l.airS, 'swing');
+        }
+        return;
+      }
+      if (move.phase === 'air') {
+        this.airPosition = leapPosition(
+          move.from!,
+          move.to!,
+          move.t,
+          l.airS,
+          l.apexM,
+        );
+        if (move.t + epsilon >= l.airS) {
+          this.airPosition = { ...move.to! };
+          this.land();
+          if (l.landRecoverS > epsilon)
+            this.setPhase('recover', l.landRecoverS, 'recovery');
+          else this.finishMove();
+        }
+        return;
+      }
+      if (move.t + epsilon >= move.durationS) this.finishMove();
+      return;
+    }
+    const c = d.charge!;
+    const dir = move.dir!;
+    if (move.phase === 'windup') {
+      turnTo(Math.atan2(dir.x, dir.z));
+      if (move.t + epsilon >= move.durationS) {
+        s.yaw = Math.atan2(dir.x, dir.z);
+        this.setPhase('run', c.maxDistanceM / c.speedMS, 'swing');
+      }
+      return;
+    }
+    // Bieg w linii prostej, bez skręcania; gracz na drodze przyjmuje cios i odrzut.
+    if (target) {
+      const half = this.geometry.radius + 0.55;
+      if (
+        inChargePath(
+          s.position,
+          dir,
+          target.position,
+          this.geometry.radius + 0.85,
+          half,
+        )
+      ) {
+        this.deps.damage.deal(target.id, {
+          source: this.id,
+          amount: this.scaled(c.damage),
+          tags: d.attackTags ?? ['#melee'],
+          point: {
+            x: target.position.x,
+            y: s.position.y + this.geometry.centerY,
+            z: target.position.z,
+          },
+          dir: { x: dir.x, y: 0, z: dir.z },
+          knockback: c.knockback,
+        });
+        this.startPush(target.id, dir, c.knockback, c.knockbackS);
+        this.finishMove();
+        return;
+      }
+    }
+    this.moveVelocity = { x: dir.x * c.speedMS, z: dir.z * c.speedMS };
+  }
+
+  private startPush(
+    id: number,
+    dir: { x: number; z: number },
+    speed: number,
+    durationS: number,
+  ): void {
+    if (speed <= 0) return;
+    this.push = {
+      id,
+      velocity: { x: dir.x * speed, z: dir.z * speed },
+      remaining: durationS,
+    };
+  }
+
+  private tickPush(dt: number): void {
+    const push = this.push;
+    if (!push) return;
+    this.pushArena ??= physicsArena(
+      this.deps.world,
+      this.deps.entities,
+      this.ctx.tuning.player.controllerOffset,
+    );
+    const t = Math.min(push.remaining, dt);
+    const blocked = this.pushArena.moveTarget(push.id, {
+      x: push.velocity.x * t,
+      y: 0,
+      z: push.velocity.z * t,
+    });
+    push.remaining -= t;
+    if (blocked || push.remaining <= epsilon) this.push = null;
+  }
+
+  /** Po kroku ruchu szarży: koniec drogi albo ściana (ogłuszenie i uderzenie o ścianę). */
+  private afterChargeStep(movedM: number, dt: number): void {
+    const move = this.current.move!;
+    const c = this.definition.charge!;
+    const expected = c.speedMS * dt;
+    move.travelledM = (move.travelledM ?? 0) + movedM;
+    if (movedM < expected * 0.4 && (move.travelledM ?? 0) > 0.2) {
+      const dir = move.dir!;
+      const s = this.current;
+      const point = {
+        x: s.position.x + dir.x * this.geometry.radius,
+        y: s.position.y + this.geometry.centerY,
+        z: s.position.z + dir.z * this.geometry.radius,
+      };
+      this.moveCooldownS = c.cooldownS;
+      this.stunS = 0;
+      this.transition('stunned');
+      this.stunS = c.wallStunS;
+      this.ctx.bus.emit('enemy_stunned', {
+        id: this.id,
+        durationS: this.stunS,
+      });
+      resolveWallSlam(this.ctx, this.deps.damage, this.id, {
+        point,
+        normal: { x: -dir.x, y: 0, z: -dir.z },
+        speed: c.speedMS,
+        cause: null,
+      });
+      return;
+    }
+    if (move.travelledM >= c.maxDistanceM - epsilon) this.finishMove();
+  }
+
+  /** Koniec mechaniki bez ogłuszenia: krótka regeneracja i powrót do pościgu. */
+  private finishMove(): void {
+    this.moveCooldownS =
+      this.definition.leap?.cooldownS ?? this.definition.charge?.cooldownS ?? 0;
+    this.releaseToken();
+    this.transition('recovery');
+    this.moveCooldownS =
+      this.definition.leap?.cooldownS ?? this.definition.charge?.cooldownS ?? 0;
+  }
+
+  private land(): void {
+    const l = this.definition.leap!;
+    const move = this.current.move!;
+    const to = move.to!;
+    const target = this.deps.getTarget();
+    this.ctx.bus.emit('camera_shake', {
+      intensity: 0.15,
+      durationS: 0.15,
+      dir: { x: 0, y: 1, z: 0 },
+    });
+    if (
+      !target ||
+      Math.hypot(target.position.x - to.x, target.position.z - to.z) >
+        l.hitRadiusM + epsilon ||
+      Math.abs(target.position.y - to.y) > 1.5
+    )
+      return;
+    const dir = {
+      x: target.position.x - to.x,
+      y: 0,
+      z: target.position.z - to.z,
+    };
+    const length = Math.hypot(dir.x, dir.z);
+    this.deps.damage.deal(target.id, {
+      source: this.id,
+      amount: this.scaled(l.damage),
+      tags: this.definition.attackTags ?? ['#melee'],
+      point: { x: to.x, y: to.y + this.geometry.centerY, z: to.z },
+      dir:
+        length > epsilon
+          ? { x: dir.x / length, y: 0, z: dir.z / length }
+          : {
+              x: Math.sin(this.current.yaw),
+              y: 0,
+              z: Math.cos(this.current.yaw),
+            },
+    });
+  }
+
+  /** Wybuch Kamikadze: rani gracza i (z danych) wrogów obok, potem wróg ginie. */
+  private explode(): void {
+    const e = this.definition.explode!;
+    const s = this.current;
+    this.detonated = true;
+    const point = {
+      x: s.position.x,
+      y: s.position.y + this.geometry.centerY,
+      z: s.position.z,
+    };
+    const targets: BlastTarget[] = [];
+    const target = this.deps.getTarget();
+    if (target)
+      targets.push({
+        id: target.id,
+        point: {
+          x: target.position.x,
+          y: target.position.y + (target.height ?? 1.7) / 2,
+          z: target.position.z,
+        },
+      });
+    if (e.hurtsEnemies)
+      for (const other of this.deps.getNeighbors?.() ?? []) {
+        if (
+          other.id === this.id ||
+          other.removed ||
+          other.current.state === 'dead' ||
+          other.id === target?.id
+        )
+          continue;
+        targets.push({
+          id: other.id,
+          point: {
+            x: other.current.position.x,
+            y: other.current.position.y + (other.definition.body?.centerY ?? 0),
+            z: other.current.position.z,
+          },
+          friendly: true,
+        });
+      }
+    detonateBlast(
+      this.ctx.bus,
+      this.deps.damage,
+      {
+        point,
+        radiusM: e.radiusM,
+        damage: this.scaled(e.damage),
+        falloff: e.falloff,
+        owner: this.id,
+        tags: ['#explosion', '#bomber'],
+      },
+      targets,
+    );
+    if (!this.deps.damage.health(this.id)?.dead)
+      this.deps.damage.deal(this.id, {
+        source: null,
+        amount: Number.MAX_VALUE,
+        tags: ['#bomber'],
+      });
   }
 
   private strike(): void {

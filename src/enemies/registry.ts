@@ -35,6 +35,13 @@ function definitionFor(
     definition.hack.hackTelegraphS *= profile.telegraph;
     definition.hack.hackCooldownS *= profile.burstBreak;
   }
+  // B-Z11: mechaniki specjalne Szturmowca skalują się z trudnością tak jak zwykły cios.
+  if (definition.explode) definition.explode.fuseS *= profile.telegraph;
+  for (const move of [definition.leap, definition.charge]) {
+    if (!move) continue;
+    move.windupS *= profile.telegraph;
+    move.cooldownS *= profile.burstBreak;
+  }
   for (const phase of definition.boss?.phases ?? [])
     for (const pattern of phase.patterns) {
       pattern.telegraphS *= profile.telegraph;

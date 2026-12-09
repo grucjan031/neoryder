@@ -24,6 +24,7 @@ try {
     'enemy_drone.glb',
     'enemy_hacker.glb',
     'enemy_crawler.glb',
+    'enemy_scrap_mech.glb',
     'enemy_turret.glb',
   ]);
   const round = (v) => Math.round(v * 10000) / 10000;

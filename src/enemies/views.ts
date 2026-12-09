@@ -15,6 +15,7 @@ import { TurretView } from './turretView';
 import { ScrapMechView } from '../render/scrapMechView';
 import type { Enemy } from './types';
 import type { EventBus } from '../core/events';
+import { MoveTelegraphView } from './moveTelegraphView';
 import { perceptionView } from './perceptionView';
 import { overheadBar } from './overheadBar';
 import type { OverheadBarOptions } from './overheadBar';
@@ -137,13 +138,19 @@ export function createEnemyView(
     enemy.perception && typeof document !== 'undefined'
       ? perceptionView(enemy, view.root, marker.position.y + 0.35)
       : undefined;
+  // B-Z11: zapowiedzi wybuchu, doskoku i szarży (krąg, linia, diody) rysowane przy wrogu.
+  const moves =
+    enemy.definition.explode || enemy.definition.leap || enemy.definition.charge
+      ? new MoveTelegraphView(enemy, view.root)
+      : undefined;
   const render = view.render.bind(view);
   // Znacznik dopinamy do tej samej instancji: wywołujący (i testy) widzą DroneView/EnemyView.
   return Object.assign(view, {
-    ...(perception || bar
+    ...(perception || bar || moves
       ? {
           render(alpha: number, frameDt?: number) {
             render(alpha, frameDt);
+            moves?.render(alpha);
             perception?.render();
             bar?.render(frameDt ?? 0);
           },
@@ -161,6 +168,7 @@ export function createEnemyView(
       marker.scale.setScalar(1 + pulse * 0.15);
     },
     dispose: () => {
+      moves?.dispose();
       perception?.dispose();
       bar?.dispose();
       marker.removeFromParent();

@@ -87,7 +87,8 @@
         "hacker": 1,
         "hunter": 1,
         "bladeDancer": 1,
-        "heavyGunner": 1
+        "heavyGunner": 1,
+        "leaper": 1
       },
       "elite": {
         "assaulter": 3,
@@ -101,7 +102,8 @@
         "hacker": 1,
         "hunter": 2,
         "bladeDancer": 1,
-        "heavyGunner": 1
+        "heavyGunner": 1,
+        "leaper": 1
       }
     },
     "unlockLayer": {
@@ -110,7 +112,8 @@
       "turret": 4,
       "hunter": 2,
       "bladeDancer": 2,
-      "heavyGunner": 3
+      "heavyGunner": 3,
+      "leaper": 2
     },
     "waveWeights": [1, 1.3, 1.6],
     "pacing": {

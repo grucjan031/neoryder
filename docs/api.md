@@ -1420,10 +1420,21 @@ Boss z `counterOnReflect` po trafieniu własnym odbitym pociskiem emituje
 `projectileSpeed`, `projectileLifetimeS`, `stallS`, `vulnerableMult`, pola ciężkiego pocisku);
 `fan` i `malfunction` mają opcjonalne `visualScale`, `projectileTags`, `explode`.
 `bossSchema`: `view: 'scrapMech'` (widok bez GLB, `createEnemyView`), `alternateMuzzle`.
-`droneFields`: `look` (`scrapBot` | `kamikaze`) i `kamikaze` (`triggerM`, `blastRadiusM`, `fuseS`,
+`droneFields`: `look` (`scrapBot` | `kamikaze` | `bomb`) i `kamikaze` (`triggerM`, `blastRadiusM`, `fuseS`,
 `weaveRadS`). `enemySchema.bossMinion`. `ProjectileSpec.visualScale`; `forEachActive` podaje ją
 jako piąty argument. Telegrafy `enemy_telegraph.kind` = `'swarm'` / `'malfunction'`. Debug:
 `boss respawn [id]` w `RoomScene`.
+
+**B-Z11.** Mechaniki specjalne Szturmowca (`kind: 'assaulter'`, najwyżej jedna na wroga): opcjonalne bloki
+`explode { armRangeM, fuseS, radiusM, damage, falloff, hurtsEnemies }`,
+`leap { minRangeM, maxRangeM, windupS, airS, apexM, hitRadiusM, damage, landRecoverS, cooldownS }`,
+`charge { minRangeM, maxRangeM, windupS, speedMS, maxDistanceM, damage, knockback, wallStunS, cooldownS }`.
+`EnemySnapshot.move?: EnemyMoveState` (`kind` `fuse|leap|charge`, `phase` `windup|air|run|recover`, `t`,
+`durationS`, `from`/`to`, `dir`, `travelledM`, `radiusM`, `lengthM`) — widok rysuje z niego zapowiedzi.
+`enemy_telegraph.kind: 'fuse'` (Kamikadze; dźwięk `telegraphFuse`) i `'heavy'` (doskok, szarża).
+Wspólny wybuch wrogów: `detonateBlast(bus, damage, spec, targets)` w `src/enemies/explosion.ts`
+(emituje `explosion`; tagi `#explosion` + `#kamikaze` dla drona, `#bomber` dla Kamikadze).
+`droneFields.look` ma wartość `bomb`.
 
 **F3-17.** Wzorce `summon` (`enemyId`, `count`, `maxMinions`, `placement`, `radiusM`) i `shield`
 (`durability`, `durationS`, `stunS`, `vulnerableS`, `vulnerableMult`); telegrafy

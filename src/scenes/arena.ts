@@ -2358,6 +2358,21 @@ export class Arena implements Scene {
         return this.aliveEnemies();
       case 'enemyDirector':
         return this.manager.director?.snapshot() ?? null;
+      case 'enemyMoves': {
+        const moves: { id: number; kind: string; phase: string; t: number }[] =
+          [];
+        this.manager.forEach((enemy) => {
+          const move = enemy.current.move;
+          if (move && enemy.current.state !== 'dead')
+            moves.push({
+              id: enemy.id,
+              kind: move.kind,
+              phase: move.phase,
+              t: move.t,
+            });
+        });
+        return moves;
+      }
       case 'playerLook': {
         const { yaw, pitch } = this.player.getState();
         return {

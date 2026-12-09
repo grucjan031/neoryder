@@ -901,6 +901,78 @@
       ],
       "samples": ["telegraphAim_1.mp3"]
     },
+    "telegraphFuse": {
+      "volume": 0.6,
+      "pitch": [0.98, 1.02],
+      "cooldownS": 0.1,
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "sawtooth",
+            "freq": 140,
+            "freqEnd": 520,
+            "durationS": 0.6,
+            "gain": 0.3,
+            "attackS": 0.05,
+            "filter": {
+              "type": "lowpass",
+              "freq": 600,
+              "freqEnd": 2400,
+              "q": 3
+            }
+          },
+          {
+            "wave": "square",
+            "freq": 1500,
+            "durationS": 0.05,
+            "gain": 0.28,
+            "delayS": 0.0,
+            "attackS": 0.002
+          },
+          {
+            "wave": "square",
+            "freq": 1650,
+            "durationS": 0.05,
+            "gain": 0.3,
+            "delayS": 0.18,
+            "attackS": 0.002
+          },
+          {
+            "wave": "square",
+            "freq": 1800,
+            "durationS": 0.05,
+            "gain": 0.32,
+            "delayS": 0.32,
+            "attackS": 0.002
+          },
+          {
+            "wave": "square",
+            "freq": 1950,
+            "durationS": 0.05,
+            "gain": 0.34,
+            "delayS": 0.43,
+            "attackS": 0.002
+          },
+          {
+            "wave": "square",
+            "freq": 2100,
+            "durationS": 0.05,
+            "gain": 0.36,
+            "delayS": 0.51,
+            "attackS": 0.002
+          },
+          {
+            "wave": "square",
+            "freq": 2250,
+            "durationS": 0.05,
+            "gain": 0.38,
+            "delayS": 0.57,
+            "attackS": 0.002
+          }
+        ]
+      ]
+    },
     "pickup": {
       "volume": 0.6,
       "pitch": [1, 1],
@@ -1654,6 +1726,13 @@
         "telegraphKind": "aim"
       },
       "sound": "telegraphAim"
+    },
+    {
+      "event": "enemy_telegraph",
+      "when": {
+        "telegraphKind": "fuse"
+      },
+      "sound": "telegraphFuse"
     },
     {
       "event": "health_changed",

@@ -28,6 +28,10 @@ ROLE = {
     "shotgunner": "gunner",
     "pistolero": "gunner",
     "poisoner": "helix_medic",
+    # B-Z11: mechaniki wrogow (wybuch, doskok, szarza), kazdy z wlasna sylwetka
+    "bomber": "trooper",
+    "leaper": "trooper",
+    "ram": "trooper",
 }
 MODELS = tuple(f"enemy_{name}" for name in (*ROLE, "hacker", "crawler"))
 SHELL = "mat_helix_shell"  # biel (motyw `helixShell`), tu jako biel korporacyjna / ochrony
@@ -88,6 +92,9 @@ def dress(api, archetype, plate, piece, at):
         "shotgunner": _shotgunner,
         "pistolero": _pistolero,
         "poisoner": _poisoner,
+        "bomber": _bomber,
+        "leaper": _leaper,
+        "ram": _ram,
     }[archetype](api, plate, piece, at)
 
 
@@ -612,6 +619,189 @@ def _poisoner(api, plate, piece, at):
 
 
 
+# --------------------------------------------------------------------------- B-Z11: mechaniki wrogow
+
+def _bomber(api, plate, piece, at):
+    """Kamikadze (Bulwar): gruby saper z beczkami ladunkow na plecach, pasami ladunkow i migajacymi diodami."""
+    RED, GLOW, DARK = api.RED, api.GLOW, api.DARK
+    # Garnkowaty hełm z szeroką szybą i diodą ostrzegawczą na szczycie.
+    piece("helmet", HEAD, api.bm_ico(1, subdiv=2, scale=(.155, .165, .14)), RED, (0, .01, .09))
+    plate("visor", HEAD, (.22, .03, .045), (0, -.16, .1), True, .006)
+    plate("jaw_guard", HEAD, (.17, .06, .08), (0, -.105, .035), mat=DARK, bevel=.01, taper=(1.2, 1.0))
+    piece("beacon_base", HEAD, api.bm_prism(.05, .04, .05, sides=6, top_at_origin=False), DARK, (0, .0, .245))
+    piece("beacon", HEAD, api.bm_ico(.045, subdiv=1), GLOW, (0, .0, .3))
+    piece("collar", "DEF-neck", api.bm_prism(.09, .12, .14, sides=8), DARK, (0, .01, .06))
+    # Gruby tulow: szeroki kamizelkowy pancerz (~x1,3) i wydatny brzuch, zeby z frontu nie przypominal Szturmowca.
+    plate("chest_plate", CHEST, (.64, .2, .36), (0, -.12, -.035), bevel=.025, taper=(1.05, 1.0))
+    plate("abdomen_plate", BELLY, (.46, .13, .19), (0, -.15, .04), mat=DARK, bevel=.012)
+    plate("vest_flank_L", CHEST, (.1, .26, .34), (.34, -.04, -.035), mat=DARK, bevel=.015)
+    plate("vest_flank_R", CHEST, (.1, .26, .34), (-.34, -.04, -.035), mat=DARK, bevel=.015)
+    # Bandolier na piersi: trzy poziome, grube ladunki z duzymi diodami (migaja w zapowiedzi).
+    for i, x in enumerate((-.17, 0, .17)):
+        piece(f"chest_charge_{i}", CHEST, api.bm_prism(.15, .06, .06, sides=8, top_at_origin=False), RED,
+              (x, -.27, .06), (0, 0, 0))
+        piece(f"chest_diode_{i}", CHEST, api.bm_box(.07, .04, .07), GLOW, (x, -.31, .06))
+    # Dwie boczne beczki wystajace ponad barki i na boki, widoczne z frontu.
+    for sign, label in ((-1, "R"), (1, "L")):
+        height = .9
+        piece("side_barrel_" + label, CHEST, api.bm_prism(height, .12, .12, sides=10, top_at_origin=False,
+                                                        offset=(0, 0, height / 2)), RED, (sign * .43, -.02, -.3))
+        piece("side_barrel_cap_" + label, CHEST, api.bm_ico(.12, subdiv=1, scale=(1, 1, .5)), DARK,
+              (sign * .43, -.02, -.3 + height))
+        for k, f in enumerate((.2, .55, .9)):
+            piece(f"side_barrel_ring_{label}{k}", CHEST, api.bm_prism(.035, .128, .128, sides=10, top_at_origin=False),
+                  GLOW if k == 1 else DARK, (sign * .43, -.02, -.3 + height * f))
+    # Dwa skrzyzowane pasy z walcami ladunkow; kazdy walec ma swiecacy koniec (dioda).
+    for sign, label in ((-1, "R"), (1, "L")):
+        piece("strap_" + label, CHEST, api.bm_box(.07, .025, .6), DARK, (0, -.19, -.03), (0, sign * 33, 0))
+        for i, t in enumerate((-.2, 0, .2)):
+            x, z = sign * t * .62 * math.sin(math.radians(33)) * 1.7, -.03 + t * .6 * math.cos(math.radians(33)) * .9
+            piece(f"charge_{label}{i}", CHEST, api.bm_prism(.15, .034, .034, sides=6, top_at_origin=False), RED,
+                  (x, -.215, z), (0, 90, 0))
+            piece(f"charge_diode_{label}{i}", CHEST, api.bm_box(.03, .03, .03), GLOW, (x, -.255, z))
+    # Beczki ladunkow na plecach: dwie grube, wystaja ponad barki; pas i swiecace obreczki.
+    for sign, label in ((-1, "R"), (1, "L")):
+        height = .8
+        piece("barrel_" + label, CHEST, api.bm_prism(height, .135, .135, sides=10, top_at_origin=False,
+                                                    offset=(0, 0, height / 2)), RED, (sign * .15, .24, -.34))
+        piece("barrel_cap_" + label, CHEST, api.bm_ico(.135, subdiv=1, scale=(1, 1, .5)), DARK,
+              (sign * .15, .24, -.34 + height))
+        for k, f in enumerate((.18, .5, .82)):
+            piece(f"barrel_ring_{label}{k}", CHEST, api.bm_prism(.035, .142, .142, sides=10, top_at_origin=False),
+                  GLOW if k == 1 else DARK, (sign * .15, .24, -.34 + height * f))
+    plate("barrel_rack", CHEST, (.46, .07, .5), (0, .16, -.2), mat=DARK, bevel=0)
+    plate("back_plate", CHEST, (.4, .06, .3), (0, .11, -.03), bevel=.015)
+    # Pas z ladunkami wokol bioder: krotkie walce stojace pionowo, co jeden z diodą.
+    piece("belt", HIPS, api.bm_prism(.08, .2, .2, sides=10), DARK, (0, -.03, .12))
+    for i in range(8):
+        a = math.radians(i * 45 + 22.5)
+        x, y = math.sin(a) * .235, -math.cos(a) * .235
+        piece(f"belt_charge_{i}", HIPS, api.bm_prism(.14, .035, .035, sides=6, top_at_origin=False), RED,
+              (x, y, .03))
+        if i % 2 == 0:
+            piece(f"belt_diode_{i}", HIPS, api.bm_box(.028, .028, .028), GLOW, (x, y, .115))
+    for side, sign in (("L", 1), ("R", -1)):
+        upper, fore, thigh, shin = (f"DEF-upper_arm.{side}", f"DEF-forearm.{side}", f"DEF-thigh.{side}",
+                                    f"DEF-shin.{side}")
+        piece("shoulder_pad_" + side, upper, api.bm_ico(1, subdiv=2, scale=(.14, .14, .1)), RED, (sign * .07, 0, .07))
+        plate("bracer_" + side, fore, (.2, .13, .13), (sign * .13, 0, 0), bevel=.012)
+        plate("bracer_stripe_" + side, fore, (.03, .14, .14), (sign * .21, 0, 0), True, 0)
+        plate("thigh_plate_" + side, thigh, (.2, .13, .3), (0, -.095, -.17), bevel=.012)
+        plate("knee_pad_" + side, shin, (.17, .13, .13), (0, -.09, -.01), bevel=.012)
+        plate("shin_plate_" + side, shin, (.17, .1, .3), (0, -.07, -.17), bevel=.012)
+
+
+def _leaper(api, plate, piece, at):
+    """Skoczek (Kurogane): smukly, dlugie nogi ze sprezynami i tlokami w lydkach, ogon-przeciwwaga, bursztynowe akcenty."""
+    RED, GLOW, DARK = api.RED, api.GLOW, api.DARK
+    # Waska glowa z dziobem pochylona do przodu i bursztynowym grzebieniem.
+    piece("helmet", HEAD, api.bm_ico(1, subdiv=2, scale=(.1, .15, .13)), RED, (0, -.005, .1))
+    plate("visor", HEAD, (.13, .03, .018), (0, -.145, .115), True, .004)
+    piece("beak", HEAD, api._enemy_spike(.2, .07), RED, (0, -.1, .07), (102, 0, 0))
+    piece("crest", HEAD, api._enemy_fin([(.06, .12), (.15, .2), (.34, .16), (.5, -.04), (.2, .02)], .03), AMBER,
+          (0, .03, 0))
+    piece("collar", "DEF-neck", api.bm_prism(.09, .07, .09, sides=8), DARK, (0, .01, .06))
+    plate("abdomen_plate", BELLY, (.2, .06, .14), (0, -.11, .04), mat=DARK, bevel=.01)
+    plate("chest_plate", CHEST, (.2, .08, .26), (0, -.1, -.03), bevel=.015, taper=(1.15, 1.0))
+    plate("chest_light", CHEST, (.02, .012, .18), (0, -.145, -.02), True, 0)
+    plate("back_plate", CHEST, (.19, .05, .25), (0, .11, -.03), bevel=.012)
+    piece("belt", HIPS, api.bm_prism(.06, .14, .14, sides=8), DARK, (0, -.03, .12))
+    # Ogon-przeciwwaga: plaska plyta od krzyza w tyl i w gore, z bursztynowa krawedzia.
+    tail = [(0, 0), (.16, .02), (.5, .16), (.78, .34), (.5, .12), (.18, -.04)]
+    piece("tail", HIPS, api._enemy_fin(tail, .05), DARK, (0, .12, .05), (0, 0, 0))
+    plate("tail_edge", HIPS, (.016, .6, .02), (0, .46, .17), mat=AMBER, bevel=0)
+    for side, sign in (("L", 1), ("R", -1)):
+        upper, fore, thigh, shin = (f"DEF-upper_arm.{side}", f"DEF-forearm.{side}", f"DEF-thigh.{side}",
+                                    f"DEF-shin.{side}")
+        foot, toe = f"DEF-foot.{side}", f"DEF-toe.{side}"
+        plate("shoulder_pad_" + side, upper, (.08, .13, .035), (sign * .06, 0, .06), bevel=.008, taper=(.8, .9))
+        plate("bracer_" + side, fore, (.13, .07, .07), (sign * .13, 0, 0), bevel=.01)
+        plate("bracer_stripe_" + side, fore, (.02, .075, .075), (sign * .2, 0, 0), mat=AMBER, bevel=0)
+        # Waskie uda, wielkie tloki: pret z przodu lydki, cylinder pod kolanem, sprezyna z tylu.
+        plate("thigh_plate_" + side, thigh, (.11, .08, .26), (0, -.07, -.17), bevel=.01)
+        piece("piston_rod_" + side, shin, api.bm_prism(.46, .016, .016, sides=6, top_at_origin=False,
+                                                       offset=(0, 0, 0)), DARK, (0, -.085, -.2))
+        piece("piston_cyl_" + side, shin, api.bm_prism(.26, .035, .04, sides=8, top_at_origin=False), RED,
+              (0, -.085, -.08))
+        for k in range(7):
+            piece(f"spring_{side}{k}", shin, api.bm_prism(.03, .1, .1, sides=8, top_at_origin=False),
+                  AMBER if k % 2 else DARK, (0, .09, -.04 - k * .052))
+        plate("knee_pad_" + side, shin, (.1, .07, .09), (0, -.08, .01), bevel=.012)
+        # Dlugie stopy-sprezyny: plaskie palce wysuniete do przodu i piety w tyl.
+        plate("foot_blade_" + side, toe, (.1, .38, .035), (0, -.08, .01), bevel=.008, taper=(.8, .6))
+        plate("heel_spur_" + side, foot, (.07, .14, .04), (0, .12, -.06), mat=AMBER, bevel=0)
+
+
+def _ram(api, plate, piece, at):
+    """Taran (Bulwar): pochylony byk — klinowy helm, ogromny pancerz barkowy, wąskie nogi, bursztynowe pasy ostrzegawcze."""
+    RED, GLOW, DARK = api.RED, api.GLOW, api.DARK
+    # Helm-klin: nisko osadzony, z masywnym zebem taranu wysunietym przed twarz.
+    piece("helmet", HEAD, api.bm_ico(1, subdiv=2, scale=(.14, .15, .11)), RED, (0, .0, .07))
+    piece("wedge", HEAD, api._enemy_spike(.4, .15), RED, (0, -.08, .08), (92, 0, 45))
+    piece("wedge_edge", HEAD, api._enemy_spike(.42, .03, sides=4), AMBER, (0, -.09, .11), (92, 0, 45))
+    plate("visor", HEAD, (.17, .03, .02), (0, -.145, .1), True, .005)
+    piece("collar", "DEF-neck", api.bm_prism(.08, .15, .17, sides=8), DARK, (0, .01, .05))
+    # Ogromny jarzmo-pancerz barkowy: plyta ponad barkami, kopuly barkow i garb karku.
+    plate("yoke", CHEST, (.86, .34, .17), (0, -.02, .14), bevel=.03, taper=(.9, .9))
+    plate("yoke_stripe", CHEST, (.84, .02, .05), (0, -.2, .14), mat=AMBER, bevel=0)
+    plate("hunch", CHEST, (.44, .22, .16), (0, .1, .22), bevel=.02, taper=(.8, .8))
+    plate("chest_plate", CHEST, (.4, .14, .3), (0, -.1, -.06), bevel=.02, taper=(1.15, 1.0))
+    # Zderzak na piersi: dwie poprzeczki z bursztynowym znakiem ostrzegawczym.
+    plate("bumper", CHEST, (.44, .05, .06), (0, -.19, -.1), mat=DARK, bevel=0)
+    for i, x in enumerate((-.14, 0, .14)):
+        plate(f"hazard_{i}", CHEST, (.05, .012, .05), (x, -.222, -.1), mat=AMBER, bevel=0)
+    plate("chest_light", CHEST, (.03, .012, .15), (0, -.175, .0), True, 0)
+    plate("back_plate", CHEST, (.34, .08, .3), (0, .12, -.06), bevel=.015)
+    plate("abdomen_plate", BELLY, (.22, .08, .15), (0, -.12, .04), mat=DARK, bevel=.01)
+    piece("belt", HIPS, api.bm_prism(.07, .15, .15, sides=8), DARK, (0, -.03, .12))
+    for side, sign in (("L", 1), ("R", -1)):
+        upper, fore, thigh, shin = (f"DEF-upper_arm.{side}", f"DEF-forearm.{side}", f"DEF-thigh.{side}",
+                                    f"DEF-shin.{side}")
+        piece("pauldron_" + side, upper, api.bm_ico(1, subdiv=2, scale=(.2, .2, .15)), RED, (sign * .08, 0, .08))
+        plate("pauldron_ring_" + side, upper, (.022, .34, .26), (sign * .17, 0, .08), mat=AMBER, bevel=0)
+        plate("gauntlet_" + side, fore, (.28, .19, .19), (sign * .15, 0, 0), bevel=.015)
+        # Waskie nogi: tylko goly kolan i waska golen.
+        plate("knee_pad_" + side, shin, (.1, .08, .1), (0, -.065, -.01), bevel=.01)
+        plate("shin_plate_" + side, shin, (.08, .05, .26), (0, -.055, -.17), bevel=.01)
+
+
+def _detonator(api):
+    """Kamikadze zamiast palki: krotki detonator z czerwonym przyciskiem."""
+    import bpy
+
+    objects = bpy.data.objects
+    baton = objects["baton"]
+    for name in ("baton_shaft", "baton_coil", "baton_tip"):
+        bpy.data.objects.remove(objects[name], do_unlink=True)
+    shaft = api.mesh_object("baton_shaft", api.bm_merge(
+        api.bm_box(.045, .2, .045, center=(0, -.04, 0)),
+        api.bm_box(.1, .06, .07, center=(0, -.16, 0)),
+    ), api.DARK)
+    shaft.parent = baton
+    button = api.mesh_object("baton_tip", api.bm_box(.07, .05, .07, center=(0, -.215, 0)), api.GLOW)
+    button.parent = baton
+    objects["baton_hit"].location.y = -.3
+
+
+def _ram_club(api):
+    """Taran zamiast palki: krotki, ciezki lom z bursztynowym czubkiem."""
+    import bpy
+
+    objects = bpy.data.objects
+    baton = objects["baton"]
+    for name in ("baton_shaft", "baton_coil", "baton_tip"):
+        bpy.data.objects.remove(objects[name], do_unlink=True)
+    shaft = api.mesh_object("baton_shaft", api.bm_merge(
+        api.bm_box(.07, .3, .07, center=(0, -.1, 0)),
+        api.bm_box(.15, .16, .15, center=(0, -.3, 0), bevel=.01),
+    ), api.DARK)
+    shaft.parent = baton
+    tip = api.mesh_object("baton_tip", api.bm_box(.1, .05, .1, center=(0, -.4, 0)), api.GLOW)
+    tip.parent = baton
+    objects["baton_hit"].location.y = -.45
+
+
+
 # --------------------------------------------------------------------------- bron w rece (po `_finish_enemy`)
 
 def _swap_rifle(api, parts, muzzle_y):
@@ -749,6 +939,10 @@ def finish(api, archetype):
         _left_pistol(api, archetype)
     elif archetype == "poisoner":
         _nozzle(api)
+    elif archetype == "bomber":
+        _detonator(api)
+    elif archetype == "ram":
+        _ram_club(api)
 
 
 def _hunter_blade(api):

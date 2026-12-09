@@ -167,6 +167,10 @@
         {
           "enemy": "bladeDancer",
           "count": 1
+        },
+        {
+          "enemy": "bomber",
+          "count": 2
         }
       ]
     },
@@ -191,6 +195,10 @@
         },
         {
           "enemy": "heavyGunner",
+          "count": 1
+        },
+        {
+          "enemy": "leaper",
           "count": 1
         }
       ]
@@ -225,6 +233,10 @@
         {
           "enemy": "crawler",
           "count": 2
+        },
+        {
+          "enemy": "bombDrone",
+          "count": 1
         }
       ]
     },
@@ -257,6 +269,10 @@
         },
         {
           "enemy": "pistolero",
+          "count": 1
+        },
+        {
+          "enemy": "ram",
           "count": 1
         }
       ]

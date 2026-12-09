@@ -1,0 +1,56 @@
+{
+  "id": "bomber",
+  "threatCost": 1.5,
+  "kind": "assaulter",
+  "model": "enemy_bomber",
+  "grabbable": true,
+  "maxHealth": 40,
+  "moveSpeed": 5.4,
+  "turnRateDegS": 420,
+  "attackRange": 1.4,
+  "telegraphS": 0.6,
+  "swingActiveS": 0.12,
+  "recoveryS": 0.6,
+  "cooldownS": 1,
+  "damage": 38,
+  "knockbackResist": 0,
+  "stunOnHeavyS": 0.5,
+  "repathJitter": 0.15,
+  "flankDistanceM": 3.2,
+  "body": {
+    "locomotionScale": 1.3,
+    "height": 1.8,
+    "halfHeight": 0.4,
+    "radius": 0.38,
+    "centerY": 1.05,
+    "headY": 1.65,
+    "headRadius": 0.22,
+    "headMultiplier": 1.5,
+    "controllerOffset": 0.02,
+    "knockbackDamping": 8,
+    "attackHalfWidth": 0.6,
+    "attackHalfHeight": 0.65
+  },
+  "animation": {
+    "strideM": 1.8,
+    "clipStrideM": {
+      "Walk_Loop": 1.41,
+      "Jog_Fwd_Loop": 4.61
+    },
+    "walkAngle": 0.5,
+    "telegraphAngle": -1.6,
+    "swingAngle": 1.2,
+    "elbowAngle": -1,
+    "stunAngle": 0.3,
+    "pulseHz": 9,
+    "pulseScale": 0.6
+  },
+  "explode": {
+    "armRangeM": 2.5,
+    "fuseS": 0.6,
+    "radiusM": 3,
+    "damage": 38,
+    "falloff": 0.5,
+    "hurtsEnemies": true
+  }
+}

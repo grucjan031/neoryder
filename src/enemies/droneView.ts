@@ -115,8 +115,11 @@ export class DroneView {
       });
   }
 
-  /** Bryły sług boss2: robot złomiarz (skrzynka z ramieniem spawalniczym) i dron kamikaze. */
-  private buildLook(look: 'scrapBot' | 'kamikaze', r: number): void {
+  /**
+   * Bryły sług boss2: robot złomiarz (skrzynka z ramieniem spawalniczym) i dron kamikaze.
+   * `bomb` (B-Z11): płaska rama z czterema wirnikami i beczką ładunku wiszącą pod spodem.
+   */
+  private buildLook(look: 'scrapBot' | 'kamikaze' | 'bomb', r: number): void {
     this.tilt.clear();
     this.rotors = [];
     const add = (
@@ -195,6 +198,65 @@ export class DroneView {
         ring.rotation.x = Math.PI / 2;
         this.rotors.push(ring);
       }
+    } else if (look === 'bomb') {
+      add(
+        new BoxGeometry(r * 1.1, r * 0.35, r * 1.1),
+        'enemyDark',
+        0,
+        0.2 * r,
+        0,
+      );
+      for (const [x, z] of [
+        [1, 1],
+        [1, -1],
+        [-1, 1],
+        [-1, -1],
+      ] as const) {
+        const arm = add(
+          new BoxGeometry(r * 1.5, r * 0.12, r * 0.14),
+          'enemyDark',
+          x * r * 0.75,
+          r * 0.25,
+          z * r * 0.75,
+        );
+        arm.rotation.y = Math.atan2(-z, x);
+        const blade = add(
+          new BoxGeometry(r * 1.7, r * 0.04, r * 0.22),
+          'enemy',
+          x * r * 1.45,
+          r * 0.42,
+          z * r * 1.45,
+          'rotor',
+        );
+        this.rotors.push(blade);
+      }
+      // Beczka ładunku pod spodem, z pasami i świecącym zapalnikiem od przodu.
+      add(
+        new CylinderGeometry(r * 0.78, r * 0.78, r * 1.7, 10),
+        'enemy',
+        0,
+        -r * 1.0,
+        0,
+      );
+      add(new SphereGeometry(r * 0.78, 10, 6), 'enemy', 0, -r * 1.85, 0);
+      for (const y of [-0.55, -1.45]) {
+        const band = add(
+          new CylinderGeometry(r * 0.83, r * 0.83, r * 0.14, 10),
+          'enemyDark',
+          0,
+          y * r,
+          0,
+        );
+        band.userData.noOutline = true;
+      }
+      this.eye = add(
+        new SphereGeometry(r * 0.3, 8, 6),
+        'enemyGlow',
+        0,
+        -r * 0.95,
+        r * 0.74,
+        'eye',
+      );
     } else {
       add(new SphereGeometry(r, 10, 8), 'enemyDark', 0, 0, 0);
       for (const [x, y, z] of [

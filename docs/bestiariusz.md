@@ -23,8 +23,8 @@ Frakcje: **Kurogane** (uliczny korpo-gang), **Bulwar** (najemnicy portowi), **He
 | 1   | Szturmowiec (`assaulter`) ✓   | Kurogane | dobiega i bije                                    | strzał, parowanie                  | bazowy żołnierz w hełmie                          | istn.                 |
 | 2   | Łowca (`hunter`) ✓            | Kurogane | zawsze z flanki, nie gubi tropu, zryw przy flance | obrót, odejście od ścian           | smukły, płaszcz, pazur na przedramieniu           | M (zryw)              |
 | 3   | Rozstrojony (`rozstrojony`) ✓ | Chór     | chaotyczny zygzak, nagłe zatrzymania              | strzał w chwili zatrzymania        | zepsuty, kable, pęknięty hełm                     | M (zygzak)            |
-| 4   | Kamikadze                     | Bulwar   | biegnie, wybucha przy graczu (zapowiedź 0,6 s)    | zabić z dystansu, doskok w bok     | gruby, beczki ładunków na plecach, migające diody | M (wybuch)            |
-| 5   | Skoczek                       | Kurogane | z 6 m doskok z ciosem                             | doskok w bok w chwili wybicia      | długie nogi, sprężyny w łydkach                   | M (doskok)            |
+| 4   | Kamikadze (`bomber`) ✓        | Bulwar   | biegnie, wybucha przy graczu (zapowiedź 0,6 s)    | zabić z dystansu, doskok w bok     | gruby, beczki ładunków na plecach, migające diody | M (wybuch)            |
+| 5   | Skoczek (`leaper`) ✓          | Kurogane | z 6 m doskok z ciosem                             | doskok w bok w chwili wybicia      | długie nogi, sprężyny w łydkach                   | M (doskok)            |
 | 6   | Ostrzarz (`bladeDancer`) ✓    | Kurogane | szybkie kombo 3 cięć                              | parowanie (łatwe okno)             | dwa krótkie ostrza, lekka zbroja                  | D                     |
 | 7   | Łańcuchowiec                  | Bulwar   | z 10 m przyciąga gracza linką                     | zejść z linii, przerwać strzałem   | hak na łańcuchu, kamizelka portowa                | M (przyciąganie)      |
 | 8   | Cień                          | Chór     | niewidzialny w ruchu, widać tylko w ataku         | słuchać kroków, strzał w zapowiedź | wysoki, chudy, migotanie                          | M (kamuflaż)          |
@@ -38,7 +38,7 @@ Frakcje: **Kurogane** (uliczny korpo-gang), **Bulwar** (najemnicy portowi), **He
 | 11  | Egzekutor (`executor`) ✓  | Kurogane | ciężki cios, paruje lekkie                              | ciężkie ciosy, strzały           | istn.                                 | istn.       |
 | 12  | Tarczownik (`shielder`) ✓ | Kurogane | tarcza z przodu 120°                                    | flanka, ciężki cios              | istn.                                 | istn.       |
 | 13  | Chimera (`chimera`) ✓     | Okazy    | skrada się, sprint, dezorientacja                       | czytać zamach                    | istn.                                 | istn.       |
-| 14  | Taran                     | Bulwar   | szarża w linii prostej, ogłuszony po uderzeniu w ścianę | doskok w bok, wciągnąć na ścianę | pochylony, hełm-klin, pancerz barkowy | M (szarża)  |
+| 14  | Taran (`ram`) ✓           | Bulwar   | szarża w linii prostej, ogłuszony po uderzeniu w ścianę | doskok w bok, wciągnąć na ścianę | pochylony, hełm-klin, pancerz barkowy | M (szarża)  |
 | 15  | Miażdżyciel               | Kurogane | uderzenie w ziemię, fala na 5 m                         | skok nad falą                    | młot dwuręczny, masywny               | M (fala)    |
 | 16  | Pancernik (`carapace`) ✓  | Helixa   | odporny z przodu na wszystko, słaby plecak z tyłu       | zajść od tyłu                    | skorupa jak żółw, świecący plecak     | D (strefy)  |
 | 17  | Kolos                     | Orbis    | duży, rzuca przedmiotami z otoczenia                    | osłona, strzał w głowę           | 2,6 m, egzoszkielet                   | M (rzut)    |
@@ -75,17 +75,17 @@ Frakcje: **Kurogane** (uliczny korpo-gang), **Bulwar** (najemnicy portowi), **He
 
 ## 5. Maszyny
 
-| #   | Wróg                   | Frakcja | Zachowanie                              | Kontra                  | Sylwetka                       | Zakres                              |
-| --- | ---------------------- | ------- | --------------------------------------- | ----------------------- | ------------------------------ | ----------------------------------- |
-| 38  | Wieżyczka (`turret`) ✓ | Orbis   | stała, seria                            | flanka                  | istn.                          | istn.                               |
-| 39  | Dron (`drone`) ✓       | Orbis   | krąży, serie                            | zestrzelić, EMP         | istn.                          | istn.                               |
-| 40  | Haker (`hacker`) ✓     | Orbis   | zagłusza gracza                         | przerwać celowanie      | nowy kadłub: spodek z talerzem | istn. (nowy model)                  |
-| 41  | Rój mini-dronów        | Orbis   | 6–8 słabych, otaczają                   | EMP, broń z rozrzutem   | małe kule z rotorami           | M (rój)                             |
-| 42  | Dron kamikadze         | Bulwar  | nurkuje na gracza i wybucha             | zestrzelić w locie      | dron z ładunkiem pod spodem    | M (wybuch — wspólne z #4)           |
-| 43  | Pająk                  | Orbis   | 4 nogi, skacze między osłonami, strzela | strzał w nogi/odwłok    | czworonożny robot              | M (skok)                            |
-| 44  | Mech-strażnik (elita)  | Orbis   | dwunożny, rakiety + karabin             | słaby punkt — chłodnice | 3 m, kokpit                    | M (słaby punkt)                     |
-| 45  | Dron-tarcza            | Orbis   | wisi przed wrogiem i łapie pociski      | zestrzelić/EMP, flanka  | płaski panel z rotorami        | M (tarcza na innym — wspólne z #33) |
-| 46  | Wieżyczka laserowa     | Helixa  | wiązka ciągła, obraca się wolno         | przebiec pod wiązką     | kopuła z soczewką              | M (wiązka ciągła)                   |
+| #   | Wróg                           | Frakcja | Zachowanie                              | Kontra                  | Sylwetka                       | Zakres                              |
+| --- | ------------------------------ | ------- | --------------------------------------- | ----------------------- | ------------------------------ | ----------------------------------- |
+| 38  | Wieżyczka (`turret`) ✓         | Orbis   | stała, seria                            | flanka                  | istn.                          | istn.                               |
+| 39  | Dron (`drone`) ✓               | Orbis   | krąży, serie                            | zestrzelić, EMP         | istn.                          | istn.                               |
+| 40  | Haker (`hacker`) ✓             | Orbis   | zagłusza gracza                         | przerwać celowanie      | nowy kadłub: spodek z talerzem | istn. (nowy model)                  |
+| 41  | Rój mini-dronów                | Orbis   | 6–8 słabych, otaczają                   | EMP, broń z rozrzutem   | małe kule z rotorami           | M (rój)                             |
+| 42  | Dron kamikadze (`bombDrone`) ✓ | Bulwar  | nurkuje na gracza i wybucha             | zestrzelić w locie      | dron z ładunkiem pod spodem    | M (wybuch — wspólne z #4)           |
+| 43  | Pająk                          | Orbis   | 4 nogi, skacze między osłonami, strzela | strzał w nogi/odwłok    | czworonożny robot              | M (skok)                            |
+| 44  | Mech-strażnik (elita)          | Orbis   | dwunożny, rakiety + karabin             | słaby punkt — chłodnice | 3 m, kokpit                    | M (słaby punkt)                     |
+| 45  | Dron-tarcza                    | Orbis   | wisi przed wrogiem i łapie pociski      | zestrzelić/EMP, flanka  | płaski panel z rotorami        | M (tarcza na innym — wspólne z #33) |
+| 46  | Wieżyczka laserowa             | Helixa  | wiązka ciągła, obraca się wolno         | przebiec pod wiązką     | kopuła z soczewką              | M (wiązka ciągła)                   |
 
 ## 6. Specjalni i Okazy
 
