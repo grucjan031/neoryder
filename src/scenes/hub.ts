@@ -1481,6 +1481,7 @@ export class HubScene implements Scene {
     setPowerLevel(power);
     this.ctx.audio?.setPowerLevel(power);
     this.decor?.update(frameDt);
+    this.propView?.update(frameDt);
     this.chatterUi?.update(this.chatter.line);
     this.npcs?.render(
       alpha,

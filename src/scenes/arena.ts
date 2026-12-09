@@ -2258,6 +2258,10 @@ export class Arena implements Scene {
         : 'Podaj obrażenia.';
     });
     register('kill all', 'kill all', () => hitAll(Number.MAX_VALUE));
+    register('freeze', 'freeze — zatrzymuje / wznawia AI wrogów', () => {
+      this.manager.frozen = !this.manager.frozen;
+      return this.manager.frozen ? 'AI zatrzymane' : 'AI aktywne';
+    });
     const jumpToWave = (args: string[]): string => {
       const n = Number(args[0]);
       if (!Number.isSafeInteger(n) || n < 1 || n > this.director.totalWaves)
@@ -2370,8 +2374,14 @@ export class Arena implements Scene {
       case 'enemyDirector':
         return this.manager.director?.snapshot() ?? null;
       case 'enemyMoves': {
-        const moves: { id: number; kind: string; phase: string; t: number }[] =
-          [];
+        const moves: {
+          id: number;
+          kind: string;
+          phase: string;
+          t: number;
+          x?: number;
+          z?: number;
+        }[] = [];
         this.manager.forEach((enemy) => {
           const move = enemy.current.move;
           if (move && enemy.current.state !== 'dead')
@@ -2403,6 +2413,8 @@ export class Arena implements Scene {
             kind: item.kind,
             phase: item.phase,
             t: item.ageS,
+            x: item.position.x,
+            z: item.position.z,
           });
         return moves;
       }

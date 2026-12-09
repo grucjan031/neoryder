@@ -1,4 +1,6 @@
 import {
+  AdditiveBlending,
+  CanvasTexture,
   CircleGeometry,
   ConeGeometry,
   CylinderGeometry,
@@ -21,6 +23,12 @@ const grenadeBlinkHz = [3, 16] as const;
 const armedBlinkHz = 1.6;
 const beepBlinkHz = 18;
 const up = new Vector3(0, 1, 0);
+/** Mina: korpus ~0,28 m, dioda i czerwona poświata na ziemi czytelne z 6 m. */
+const MINE_RADIUS_M = 0.14;
+const MINE_GLOW_RADIUS_M = 0.95;
+const MINE_RIM = 0x6b5a5e;
+const MINE_DIODE_SCALE = 1.7;
+const MINE_ARMING_HZ = 8;
 
 interface Slot {
   root: Group;
@@ -33,10 +41,15 @@ interface Slot {
   trail: Mesh;
   shell: Group;
   diode: Mesh;
+  rim: Mesh;
+  glow: Mesh;
+  beam: Mesh;
   ringMat: MeshBasicMaterial;
   fillMat: MeshBasicMaterial;
   triggerMat: MeshBasicMaterial;
   trailMat: MeshBasicMaterial;
+  glowMat: MeshBasicMaterial;
+  beamMat: MeshBasicMaterial;
 }
 
 function basic(color: number, opacity: number): MeshBasicMaterial {
@@ -71,12 +84,26 @@ export class OrdnanceView {
   private readonly ringGeo = new RingGeometry(0.93, 1, 56);
   private readonly fillGeo = new CircleGeometry(1, 40);
   private readonly ballGeo = new SphereGeometry(0.11, 10, 8);
-  private readonly discGeo = new CylinderGeometry(0.3, 0.32, 0.08, 14);
   private readonly rocketGeo = new CylinderGeometry(0.075, 0.075, 0.6, 8);
   private readonly noseGeo = new ConeGeometry(0.075, 0.22, 8);
   private readonly trailGeo = new CylinderGeometry(0.02, 0.1, 1, 8, 1, true);
   private readonly shellGeo = new ConeGeometry(0.09, 0.45, 8);
   private readonly diodeGeo = new SphereGeometry(0.055, 8, 6);
+  private readonly mineBodyGeo = new CylinderGeometry(
+    MINE_RADIUS_M * 0.92,
+    MINE_RADIUS_M,
+    0.07,
+    18,
+  );
+  private readonly mineRimGeo = new CylinderGeometry(
+    MINE_RADIUS_M * 1.04,
+    MINE_RADIUS_M * 1.04,
+    0.018,
+    18,
+  );
+  private readonly mineBeamGeo = new ConeGeometry(0.2, 0.55, 14, 1, true);
+  private readonly rimMat = new MeshBasicMaterial({ color: MINE_RIM });
+  private glowTexture: CanvasTexture | null = null;
   private readonly scratch = new Vector3();
   private readonly heading = new Vector3();
   private readonly quat = new Quaternion();
@@ -89,12 +116,14 @@ export class OrdnanceView {
       this.ringGeo,
       this.fillGeo,
       this.ballGeo,
-      this.discGeo,
       this.rocketGeo,
       this.noseGeo,
       this.trailGeo,
       this.shellGeo,
       this.diodeGeo,
+      this.mineBodyGeo,
+      this.mineRimGeo,
+      this.mineBeamGeo,
     );
     this.root.name = 'ordnance';
   }
@@ -117,7 +146,7 @@ export class OrdnanceView {
     const fill = flat(new Mesh(this.fillGeo, fillMat));
     const trigger = flat(new Mesh(this.ringGeo, triggerMat));
     const ball = new Mesh(this.ballGeo, this.darkMat);
-    const disc = new Mesh(this.discGeo, this.darkMat);
+    const disc = new Mesh(this.mineBodyGeo, this.darkMat);
     const rocket = new Group();
     const nose = new Mesh(this.noseGeo, this.redMat);
     nose.position.set(0, 0.41, 0);
@@ -130,10 +159,30 @@ export class OrdnanceView {
     shell.add(new Mesh(this.shellGeo, this.darkMat), tip);
     const diode = new Mesh(this.diodeGeo, this.diodeMat);
     diode.userData.noOutline = true;
-    for (const part of [ball, disc, rocket, trail, shell, diode])
+    const rim = new Mesh(this.mineRimGeo, this.rimMat);
+    const glowMat = this.additive(RED, 0.55, true);
+    const glow = flat(new Mesh(this.fillGeo, glowMat));
+    const beamMat = this.additive(RED, 0.22, false);
+    const beam = new Mesh(this.mineBeamGeo, beamMat);
+    beam.userData.noOutline = true;
+    beam.renderOrder = 2;
+    for (const part of [ball, disc, rocket, trail, shell, diode, rim, beam])
       part.visible = false;
     const root = new Group();
-    root.add(ring, fill, trigger, ball, disc, rocket, trail, shell, diode);
+    root.add(
+      ring,
+      fill,
+      trigger,
+      glow,
+      ball,
+      disc,
+      rocket,
+      trail,
+      shell,
+      diode,
+      rim,
+      beam,
+    );
     root.visible = false;
     this.root.add(root);
     slot = {
@@ -147,13 +196,57 @@ export class OrdnanceView {
       trail,
       shell,
       diode,
+      rim,
+      glow,
+      beam,
       ringMat,
       fillMat,
       triggerMat,
       trailMat,
+      glowMat,
+      beamMat,
     };
     this.slots[index] = slot;
     return slot;
+  }
+
+  private additive(
+    color: number,
+    opacity: number,
+    textured: boolean,
+  ): MeshBasicMaterial {
+    const material = new MeshBasicMaterial({
+      color,
+      transparent: true,
+      opacity,
+      blending: AdditiveBlending,
+      side: DoubleSide,
+      depthWrite: false,
+      toneMapped: false,
+    });
+    if (textured) {
+      const map = this.radialTexture();
+      if (map) material.map = map;
+    }
+    return material;
+  }
+
+  /** Miękki gradient poświaty (biały, barwę daje materiał); bez DOM (testy w Node) zostaje jednolity krąg. */
+  private radialTexture(): CanvasTexture | null {
+    if (this.glowTexture) return this.glowTexture;
+    if (typeof document === 'undefined') return null;
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 64;
+    const context = canvas.getContext('2d');
+    if (!context) return null;
+    const gradient = context.createRadialGradient(32, 32, 0, 32, 32, 32);
+    gradient.addColorStop(0, 'rgba(255,255,255,1)');
+    gradient.addColorStop(0.5, 'rgba(255,255,255,0.4)');
+    gradient.addColorStop(1, 'rgba(255,255,255,0)');
+    context.fillStyle = gradient;
+    context.fillRect(0, 0, 64, 64);
+    this.glowTexture = new CanvasTexture(canvas);
+    return this.glowTexture;
   }
 
   private lerp(item: OrdnanceItem, alpha: number): Vector3 {
@@ -190,8 +283,12 @@ export class OrdnanceView {
       slot.trail,
       slot.shell,
       slot.diode,
+      slot.rim,
+      slot.glow,
+      slot.beam,
     ])
       part.visible = false;
+    slot.diode.scale.setScalar(1);
     const zone = (cx: number, cy: number, cz: number, radius: number) => {
       slot.ring.position.set(cx, cy, cz);
       slot.fill.position.set(cx, cy, cz);
@@ -251,12 +348,17 @@ export class OrdnanceView {
       slot.diode.position.set(x, y, z);
       slot.diode.visible = true;
     } else {
-      slot.disc.position.set(x, item.groundY + 0.04, z);
+      slot.disc.position.set(x, item.groundY + 0.035, z);
       slot.disc.visible = true;
-      slot.diode.position.set(x, item.groundY + 0.12, z);
+      slot.rim.position.set(x, item.groundY + 0.075, z);
+      slot.rim.visible = true;
+      slot.diode.position.set(x, item.groundY + 0.1, z);
+      slot.diode.scale.setScalar(MINE_DIODE_SCALE);
       let on = true;
       if (item.phase === 'arming')
-        on = Math.sin(item.ageS * 8 * Math.PI * 2) > 0.2 && progress > 0.05;
+        on =
+          Math.sin(item.ageS * MINE_ARMING_HZ * Math.PI * 2) > 0.2 &&
+          progress > 0.05;
       else if (item.phase === 'armed') {
         on = Math.sin(item.ageS * armedBlinkHz * Math.PI * 2) > -0.6;
         slot.trigger.position.set(x, item.groundY, z);
@@ -270,6 +372,14 @@ export class OrdnanceView {
         slot.ringMat.opacity = 1;
         slot.fillMat.opacity = 0.2 + 0.3 * progress;
       }
+      // Czerwona poświata na ziemi i krótki stożek światła nad diodą migają razem z nią.
+      slot.glow.position.set(x, item.groundY + 0.02, z);
+      slot.glow.scale.setScalar(MINE_GLOW_RADIUS_M);
+      slot.glowMat.opacity = on ? 0.7 : 0.18;
+      slot.glow.visible = true;
+      slot.beam.position.set(x, item.groundY + 0.1 + 0.275, z);
+      slot.beamMat.opacity = on ? 0.3 : 0;
+      slot.beam.visible = on;
       slot.diode.visible = on;
     }
   }
@@ -282,7 +392,11 @@ export class OrdnanceView {
       slot.fillMat.dispose();
       slot.triggerMat.dispose();
       slot.trailMat.dispose();
+      slot.glowMat.dispose();
+      slot.beamMat.dispose();
     }
+    this.glowTexture?.dispose();
+    this.rimMat.dispose();
     this.darkMat.dispose();
     this.redMat.dispose();
     this.diodeMat.dispose();
