@@ -3,8 +3,13 @@ import type { Vec3 } from '../core/math';
 import type { Tuning } from '../core/tuning';
 import type { Health } from '../combat/damage';
 import type { Stats } from '../core/stats';
-import type { CivilianDefinition } from './civilianSchema';
-import { advanceMotion, type Motion } from './rigPose';
+import type { CivilianDefinition, CivilianTemper } from './civilianSchema';
+import {
+  advanceMotion,
+  motionFade,
+  type CivilianClip,
+  type Motion,
+} from './rigPose';
 import type { RagdollPose } from './ragdoll';
 
 export interface CivilianSnapshot {
@@ -14,7 +19,22 @@ export interface CivilianSnapshot {
   position: Vec3;
   yaw: number;
   hp: number;
-  state: 'idle' | 'fleeing' | 'crouching' | 'dead';
+  state:
+    | 'idle'
+    | 'startled'
+    | 'fleeing'
+    | 'crouching'
+    | 'surrendering'
+    | 'prone'
+    | 'dead';
+  temper: CivilianTemper;
+  /** Ostatnie znane miejsce zagrożenia (strzał, wybuch, gracz). */
+  threat: Vec3 | null;
+  /** Strzał padł tuż obok. */
+  close: boolean;
+  /** Czas od ostatniego zagrożenia w stanach, które na nie czekają. */
+  calmS: number;
+  stuckS: number;
   reactionS: number;
   hideSpot: Vec3 | null;
   deathS: number;
@@ -24,11 +44,23 @@ export interface CivilianSnapshot {
 
 export interface CivilianEnvironment {
   visible(from: Vec3, to: Vec3): boolean;
-  reserve(from: Vec3, player: Vec3): Vec3 | null;
+  /** `undefined`: w tym kroku wybierał już ktoś inny, ponów w następnym. */
+  reserve(from: Vec3, threat: Vec3): Vec3 | null | undefined;
+  /** Yaw najbliższy `yaw`, przy którym leżące ciało mieści się na podłodze; `null`, gdy brak miejsca. */
+  proneYaw?(position: Vec3, yaw: number): number | null;
   next(from: Vec3, to: Vec3): Vec3;
   move(from: Vec3, delta: Vec3): Vec3;
   panicked(id: EntityId): void;
 }
+
+const CLIPS: Partial<Record<CivilianSnapshot['state'], CivilianClip>> = {
+  crouching: 'Cower_Loop',
+  fleeing: 'Jog_Fwd_Loop',
+  surrendering: 'Hands_Up_Loop',
+  prone: 'Prone_Loop',
+  startled: 'Idle_Loop',
+};
+const flat = (a: Vec3, b: Vec3) => Math.hypot(a.x - b.x, a.z - b.z);
 
 /** Wyłącznie symulacja. Snapshot zawiera cały stan zachowania, bez obiektów renderu. */
 export class Civilian {
@@ -38,6 +70,8 @@ export class Civilian {
   velocity: Vec3 = { x: 0, y: 0, z: 0 };
   lastDt = 0;
   ragdoll?: RagdollPose;
+  /** Stała cecha osoby 0–1: rozrzuca zwłoki, by tłum nie reagował jednocześnie. */
+  private readonly nerve: number;
 
   constructor(
     id: EntityId,
@@ -49,7 +83,9 @@ export class Civilian {
     private readonly stats: Stats,
     private readonly params: Tuning['civilians'],
     private readonly env: CivilianEnvironment,
+    temper: CivilianTemper = 'flee',
   ) {
+    this.nerve = (Math.imul(id, 1597334677) >>> 0) / 2 ** 32;
     // Deterministyczne przesunięcie fazy, by goście nie poruszali się synchronicznie.
     this.motion = {
       clip: definition.idleClip,
@@ -63,6 +99,11 @@ export class Civilian {
       yaw,
       hp: health.current,
       state: 'idle',
+      temper,
+      threat: null,
+      close: false,
+      calmS: 0,
+      stuckS: 0,
       reactionS: 0,
       hideSpot: null,
       deathS: 0,
@@ -78,7 +119,9 @@ export class Civilian {
     s.fallHeightM =
       s.state === 'crouching'
         ? this.params.crouchHeightM
-        : this.params.bodyHeightM;
+        : s.state === 'prone'
+          ? this.params.proneRadiusM * 2
+          : this.params.bodyHeightM;
     s.state = 'dead';
     s.hp = 0;
     const x = dir?.x ?? Math.sin(s.yaw),
@@ -107,33 +150,139 @@ export class Civilian {
       y: (s.position.y - this.previous.position.y) / dt,
       z: (s.position.z - this.previous.position.z) / dt,
     };
+    const standing =
+      s.state === 'fleeing' && !this.moved() ? 'Idle_Loop' : CLIPS[s.state];
     advanceMotion(
       this.motion,
-      s.state === 'crouching'
-        ? 'Crouch_Idle_Loop'
-        : s.state === 'fleeing'
-          ? 'Jog_Fwd_Loop'
-          : this.definition.idleClip,
+      standing ?? this.definition.idleClip,
       dt,
-      this.params.animFadeS,
+      motionFade(this.motion, this.params),
     );
+  }
+
+  /** Hałas, trafienie obok albo świadectwo śmierci. `close` znaczy: kule latają tuż obok. */
+  alarm(point: Vec3, close: boolean): void {
+    const s = this.current;
+    if (s.state === 'dead' || s.state === 'crouching') return;
+    s.threat = { ...point };
+    s.close ||= close;
+    s.calmS = 0;
+    if (s.state === 'idle') {
+      s.state = 'startled';
+      s.reactionS = 0;
+      this.env.panicked(s.id);
+    } else if (close && s.state === 'surrendering') this.drop();
+    else if (close && s.state === 'fleeing' && s.temper === 'prone')
+      this.drop();
+  }
+
+  private moved(): boolean {
+    return flat(this.current.position, this.previous.position) > 1e-4;
   }
 
   private moveAlive(dt: number, player: Vec3 | null) {
     const s = this.current;
-    if (s.state === 'crouching') return;
-    if (s.state === 'idle') {
-      if (!player || !this.sees(player)) {
-        s.reactionS = 0;
+    switch (s.state) {
+      case 'idle':
+        if (!player || !this.sees(player)) {
+          s.reactionS = 0;
+          return;
+        }
+        s.reactionS += dt;
+        if (s.reactionS < this.definition.reactionS) return;
+        s.threat = { ...player };
+        this.env.panicked(s.id);
+        this.react(player);
+        break;
+      case 'startled':
+        if (s.threat) this.face(s.threat, dt);
+        s.reactionS += dt;
+        if (s.reactionS < this.params.startleS * (0.5 + this.nerve)) return;
+        this.react(player);
+        break;
+      case 'surrendering':
+        this.surrender(dt, player);
+        return;
+      case 'prone':
+        this.lie(dt, player);
+        return;
+    }
+    if (this.current.state === 'fleeing') this.flee(dt, player);
+  }
+
+  /** Wybór zachowania: usposobienie, ale tylko wtedy, gdy ma sens w tej sytuacji. */
+  private react(player: Vec3 | null): void {
+    const s = this.current;
+    if (
+      s.temper === 'surrender' &&
+      !s.close &&
+      player &&
+      this.faced(player, this.params.surrenderRangeM)
+    ) {
+      s.state = 'surrendering';
+      s.calmS = 0;
+    } else if (s.temper === 'prone' || (s.temper === 'surrender' && s.close))
+      this.drop();
+    else s.state = 'fleeing';
+  }
+
+  private surrender(dt: number, player: Vec3 | null): void {
+    const s = this.current;
+    if (player && this.faced(player, this.params.surrenderRangeM * 1.4)) {
+      s.calmS = 0;
+      s.threat = { ...player };
+      this.face(player, dt);
+      return;
+    }
+    s.calmS += dt;
+    if (s.calmS >= this.params.surrenderCalmS * (0.7 + 0.6 * this.nerve))
+      s.state = 'fleeing';
+  }
+
+  private lie(dt: number, player: Vec3 | null): void {
+    const s = this.current;
+    if (player && this.faced(player, this.params.proneThreatM)) {
+      s.calmS = 0;
+      s.threat = { ...player };
+      return;
+    }
+    s.calmS += dt;
+    if (s.calmS < this.params.proneCalmS * (0.7 + 0.6 * this.nerve)) return;
+    s.close = false;
+    // Wstaje i próbuje dobiec do kryjówki; bez wolnej kryjówki kuca na miejscu.
+    s.temper = 'flee';
+    s.state = 'fleeing';
+  }
+
+  /** Pada głową od zagrożenia; gdzie ciało się nie mieści, kuca. */
+  private drop(): void {
+    const s = this.current;
+    const away = s.threat
+      ? Math.atan2(s.position.x - s.threat.x, s.position.z - s.threat.z)
+      : s.yaw;
+    const yaw = this.env.proneYaw ? this.env.proneYaw(s.position, away) : away;
+    s.calmS = 0;
+    if (yaw === null) {
+      s.state = 'crouching';
+      return;
+    }
+    s.yaw = yaw;
+    s.state = 'prone';
+  }
+
+  private flee(dt: number, player: Vec3 | null): void {
+    const s = this.current;
+    const threat = player ?? s.threat;
+    if (!s.hideSpot && threat) {
+      const spot = this.env.reserve(s.position, s.threat ?? threat);
+      if (spot === undefined) return;
+      if (!spot) {
+        if (s.temper === 'flee') s.state = 'crouching';
+        else this.drop();
         return;
       }
-      s.reactionS += dt;
-      if (s.reactionS < this.definition.reactionS) return;
-      s.state = 'fleeing';
-      this.env.panicked(s.id);
+      s.hideSpot = spot;
     }
-    if (!s.hideSpot && player)
-      s.hideSpot = this.env.reserve(s.position, player);
     if (!s.hideSpot) return;
     if (
       Math.hypot(
@@ -149,14 +298,31 @@ export class Civilian {
     const dx = goal.x - s.position.x,
       dz = goal.z - s.position.z;
     const distance = Math.hypot(dx, dz);
-    if (distance === 0) return;
     const step = Math.min(distance, this.stats.get('moveSpeed') * dt);
-    s.yaw = Math.atan2(dx, dz);
-    s.position = this.env.move(s.position, {
-      x: (dx / distance) * step,
-      y: goal.y - s.position.y,
-      z: (dz / distance) * step,
-    });
+    if (distance > 0) {
+      const before = s.position;
+      s.yaw = Math.atan2(dx, dz);
+      s.position = this.env.move(s.position, {
+        x: (dx / distance) * step,
+        y: goal.y - s.position.y,
+        z: (dz / distance) * step,
+      });
+      if (flat(before, s.position) > step / 4) {
+        s.stuckS = 0;
+        return;
+      }
+    }
+    s.stuckS += dt;
+    if (s.stuckS >= this.params.fleeStuckS) s.state = 'crouching';
+  }
+
+  private face(point: Vec3, dt: number): void {
+    const s = this.current;
+    let delta =
+      Math.atan2(point.x - s.position.x, point.z - s.position.z) - s.yaw;
+    delta -= Math.PI * 2 * Math.round(delta / (Math.PI * 2));
+    const limit = this.params.turnRadS * dt;
+    s.yaw += Math.max(-limit, Math.min(limit, delta));
   }
 
   snapshot(): CivilianSnapshot {
@@ -165,6 +331,7 @@ export class Civilian {
       ...s,
       position: { ...s.position },
       hideSpot: s.hideSpot ? { ...s.hideSpot } : null,
+      threat: s.threat ? { ...s.threat } : null,
       fallDirection: { ...s.fallDirection },
     };
   }
@@ -183,9 +350,30 @@ export class Civilian {
         Math.cos((this.definition.visionAngleDeg * Math.PI) / 360)
     )
       return false;
+    return this.clear(player);
+  }
+
+  /** Gracz w zasięgu i bez ściany po drodze, bez względu na kierunek patrzenia. */
+  private faced(player: Vec3, range: number): boolean {
+    const s = this.current;
+    return (
+      Math.hypot(
+        player.x - s.position.x,
+        player.y - s.position.y,
+        player.z - s.position.z,
+      ) <= range && this.clear(player)
+    );
+  }
+
+  private clear(player: Vec3): boolean {
+    const { position, state } = this.current;
+    const t = this.params;
     return this.env.visible(
-      { ...s.position, y: s.position.y + this.params.eyeHeightM },
-      { ...player, y: player.y + this.params.eyeHeightM },
+      {
+        ...position,
+        y: position.y + (state === 'prone' ? t.proneRadiusM * 2 : t.eyeHeightM),
+      },
+      { ...player, y: player.y + t.eyeHeightM },
     );
   }
 }

@@ -95,6 +95,30 @@ export const tuning = {
       solverIterations: 8,
     },
     animFadeS: 0.18,
+    /** Padanie na ziemię i wstawanie. */
+    proneFadeS: 0.45,
+    proneLengthM: 1.75,
+    proneRadiusM: 0.2,
+    /** Słyszalność: pełny zasięg przy wolnej linii, mnożnik za ścianą, „blisko” = od razu na ziemię. */
+    hearShotM: 38,
+    hearExplosionM: 60,
+    hearMuffle: 0.55,
+    closeShotM: 9,
+    /** Zasięg, w którym świadek reaguje na trafienie innej osoby. */
+    witnessM: 16,
+    /** Zwłoka po hałasie: osoba odwraca się do źródła; mnożnik osobisty 0,5–1,5. */
+    startleS: 0.45,
+    turnRadS: 9,
+    /** Ręce w górze, gdy gracz jest widoczny bliżej niż tyle; po zniknięciu gracza ucieczka. */
+    surrenderRangeM: 13,
+    surrenderCalmS: 2.5,
+    /** Cisza potrzebna, by wstać, i odległość gracza, przy której osoba nadal leży. */
+    proneCalmS: 6,
+    proneThreatM: 7,
+    /** Brak postępu ucieczki przez tyle sekund kończy ją na miejscu. */
+    fleeStuckS: 1,
+    /** Kara kryjówki, do której droga mija zagrożenie bliżej niż tyle. */
+    fleePassM: 5,
     debugSpawnDistanceM: 3,
   },
   gamepad: {

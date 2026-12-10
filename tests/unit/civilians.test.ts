@@ -343,6 +343,7 @@ describe('cywile — integracja fizyki i pokoju', () => {
     try {
       const panicked = vi.fn();
       p.bus.on('civilianPanicked', panicked);
+      p.civilians.forEachPose((c) => (c.current.temper = 'flee'));
       for (let i = 0; i < 900; i++) {
         p.civilians.step(SIM_DT, v(0, 8));
         p.world.step();

@@ -18,18 +18,44 @@ Pokój przyjmuje opcjonalne `civilians: [{ id, position, yaw? }]` i `hideSpots`.
 Pozycja oznacza stopy, yaw jest w radianach, przód modelu to +Z. Powtórzenie
 id definicji tworzy odrębne encje. Pokoje bez `civilians` działają jak wcześniej.
 
-Maszyna `idle → fleeing → crouching`; `dead` jest końcowy. Gracz musi być
-w zasięgu, kącie i linii wzroku przez cały czas reakcji. Utrata widoczności
-przed reakcją zeruje licznik; po panice postać kontynuuje ucieczkę bez
-ponownego wykrywania. Kucanie trwa do końca pokoju, nawet gdy gracz podejdzie.
+### Reakcje
+
+Każda osoba losuje z `Rng.fork` usposobienie według wag `reactions` definicji
+(domyślnie ucieczka 4, ręce w górze 3, padnięcie 3). Stany:
+
+| Stan | Zachowanie | Wyjście |
+|---|---|---|
+| `idle` | Klip `idleClip`; patrzy i słucha | Widoczny gracz przez `reactionS` albo hałas |
+| `startled` | Odwraca się do źródła hałasu; zwłoka `startleS` × cecha osobista | Reakcja według usposobienia |
+| `surrendering` | Stoi z rękami w górze, obraca się za graczem bliżej niż `surrenderRangeM` | Strzał tuż obok: `prone`; gracz zniknął na `surrenderCalmS`: ucieczka |
+| `prone` | Leży z dłońmi na głowie, głową od zagrożenia | `proneCalmS` ciszy i brak gracza w `proneThreatM`: ucieczka |
+| `fleeing` | Bieg do zarezerwowanej kryjówki | Na miejscu, bez kryjówki lub drogi: `crouching` |
+| `crouching` | Kuca, osłaniając głowę, do końca pokoju | — |
+| `dead` | Ragdoll | — |
+
+Słuch: strzały gracza i wrogów (`weapon_fired`, `projectile_spawned`) do `hearShotM`,
+wybuchy do `hearExplosionM`; za ścianą zasięg maleje o `hearMuffle`. Strzał bliżej niż
+`closeShotM` przy wolnej linii, własna rana i widok trafienia innej osoby (`witnessM`)
+liczą się jako zagrożenie tuż obok. Hałasy jednego strzelca z tego samego kroku to jedno
+zdarzenie. Ciało kładzie się tylko tam, gdzie mieści się na równej podłodze (bez ścian,
+schodów, krawędzi i innych leżących); inaczej osoba kuca. Utrata widoczności gracza przed
+reakcją zeruje licznik wzroku.
+
+Więźniowie w celach (run14) są dekoracją, ale na hałas też reagują: siedzący kulą się
+na pryczy, pozostali kucają albo unoszą ręce, po czym wracają do zajęć.
+
+Klipy `Hands_Up_Loop`, `Cower_Loop`, `Sitting_Cower_Loop` i `Prone_Loop` składa
+`tools/bakeCivilianReactions.mjs` do `npc_reactions.glb`; potem uruchom `tools/bakeCivilianPose.mjs`.
+Debug: `civilian alarm [close]`, `inmates alarm`. Testy: `civilianReactions.test.ts`.
 
 Bez `hideSpots` kandydaci powstają z rogów i środków krawędzi podłogi oraz
 okolic bloków. Odwrócone bloki uwzględniają yaw. Kandydat musi mieć podparcie,
 wolną przestrzeń i trasę nawigacji. Preferencja: brak linii wzroku z wysokości
-kucającej postaci, następnie większa odległość od gracza. Remisy rozstrzyga
+kucającej postaci, droga niemijająca zagrożenia bliżej niż `fleePassM`, następnie większa
+odległość od zagrożenia pomniejszona o połowę drogi. W jednym kroku wybiera jedna osoba. Remisy rozstrzyga
 osobny `Rng.fork`, deterministycznie dla seeda. Rezerwacje wykluczają sąsiednie
 miejsca i pozostają do końca pokoju. Gdy brakuje osiągalnych kryjówek, cywil
-pozostaje w stanie ucieczki i ponawia wybór; nie przenika przez ścianę.
+kuca na miejscu; nie przenika przez ścianę.
 
 `CivilianPopulation.step` działa w stałym kroku sceny. Ruch używa istniejącej
 nawigacji oraz kontrolera postaci Rapiera z kolizją świata. Stan do odczytu
@@ -56,7 +82,7 @@ emituje `civilianKilled { id, by }`; panika emituje `civilianPanicked { id }`.
 Widok współdzieli cache modeli, klipy i wybór części stroju z postaciami hubu
 (`render/npcAssets.ts`, kompatybilne eksporty w `scenes/hubNpcs.ts`). Fartuch
 `top_coat` ma sterylną biel/szarość, spodnie są ciemne; akcenty zgodne z ADR 0006.
-Bezczynność: `idleClip` definicji (domyślnie `Idle_Loop`), bieg: `Jog_Fwd_Loop`, schowanie: `Crouch_Idle_Loop`.
+Bezczynność: `idleClip` definicji (domyślnie `Idle_Loop`), bieg: `Jog_Fwd_Loop`, schowanie: `Cower_Loop`.
 W chwili śmierci dziesięć ciał Rapiera przejmuje ruch tułowia z miednicą,
 głowy i po dwóch segmentów każdej kończyny. Pozycje początkowe odpowiadają fazie
 klipu oraz przejścia między animacjami. Próbki przegubów z oryginalnego GLB
@@ -84,8 +110,8 @@ pokoju spawn przeciwnika może odzyskać najstarszy zestaw brył cywila.
 Uruchom `?scene=scientist-test&seed=scientists`. W pokoju są trzej naukowcy,
 osłony i fala dwóch wrogów po 8 sekundach. Sprawdź:
 
-- Naukowcy widzą start gracza, biegną do różnych kryjówek, omijają osłony
-  i pozostają w kuckach po podejściu gracza. Powtórzenie seeda daje ten sam wybór.
+- Naukowcy widzą start gracza: jedni biegną do różnych kryjówek i tam kucają, inni unoszą
+  ręce albo kładą się. Strzał obok kładzie osobę z rękami w górze. Powtórzenie seeda daje ten sam wybór.
 - Biały fartuch i ciemne spodnie, brak czerwonej poświaty i broni.
 - Strzał, ostrze i moc zadają obrażenia; wrogowie ignorują naukowców.
 - Śmiertelne trafienie przewraca ciało od uderzenia, również z kucek;

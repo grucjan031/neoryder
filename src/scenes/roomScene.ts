@@ -521,6 +521,25 @@ export class RoomScene implements Scene {
         `${'seed' in this.run ? this.run.seed : 'level'}:${this.layout.id}`,
       );
       await this.inmateView.load();
+      const t = ctx.tuning.civilians;
+      const heard = (point: Vec3 | undefined, rangeM: number) => {
+        if (point) this.inmateView?.alarm(point, rangeM, t.proneCalmS);
+      };
+      const shot = (owner: EntityId) =>
+        heard(
+          this.enemy(owner)?.current.position ??
+            this.player?.getState().position,
+          t.hearShotM * t.hearMuffle,
+        );
+      this.off.push(
+        ctx.bus.on('weapon_fired', ({ owner }) => shot(owner)),
+        ctx.bus.on('projectile_spawned', ({ owner, team }) => {
+          if (team !== 'player') shot(owner);
+        }),
+        ctx.bus.on('explosion', ({ point }) =>
+          heard(point, t.hearExplosionM * t.hearMuffle),
+        ),
+      );
     }
     if (this.layout.arena?.exclusive || this.layout.arena?.spawnRing) {
       this.staticWorld = new Group();
@@ -815,6 +834,7 @@ export class RoomScene implements Scene {
           hurtboxes: this.hurtboxes,
           playerId,
           navigation: () => this.allyNavigation(),
+          positionOf: (id) => this.enemy(id)?.current.position ?? null,
         },
         this.layout,
       );
@@ -3293,6 +3313,12 @@ export class RoomScene implements Scene {
           this.hackBroadcast() ? 'Przejęto sygnał.' : 'Sygnał już przejęty.',
       );
     if (this.layout.inmates?.length)
+      register('inmates alarm', 'inmates alarm — hałas w miejscu gracza', () => {
+        const t = this.ctx.tuning.civilians;
+        const { position } = this.player.getState();
+        this.inmateView?.alarm(position, t.hearShotM, t.proneCalmS);
+        return 'Więźniowie usłyszeli strzał.';
+      });
       register('inmates time', 'inmates time <sekundy|live>', (args) => {
         if (args.length === 1 && args[0] === 'live') {
           this.inmateReviewTimeS = undefined;
@@ -3371,6 +3397,18 @@ export class RoomScene implements Scene {
         return 'Dodano cywila.';
       });
     if (this.civilians) {
+      register(
+        'civilian alarm',
+        'civilian alarm [close] — hałas w miejscu gracza dla wszystkich cywilów',
+        (args) => {
+          const { position, height } = this.player.getState();
+          const point = { ...position, y: position.y - height / 2 };
+          this.civilians!.forEachPose((c) =>
+            c.alarm(point, args[0] === 'close'),
+          );
+          return 'Cywile usłyszeli strzał.';
+        },
+      );
       register('civilian status', 'civilian status', () =>
         this.civilians!.snapshots()
           .map(

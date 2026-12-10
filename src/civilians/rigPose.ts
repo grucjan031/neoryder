@@ -8,6 +8,15 @@ export interface Motion {
   outgoing?: { clip: CivilianClip; time: number };
 }
 
+/** Przejście do leżenia i z leżenia trwa dłużej niż zwykła zmiana klipu. */
+export const motionFade = (
+  motion: Motion,
+  t: { animFadeS: number; proneFadeS: number },
+): number =>
+  motion.clip === 'Prone_Loop' || motion.outgoing?.clip === 'Prone_Loop'
+    ? t.proneFadeS
+    : t.animFadeS;
+
 export function advanceMotion(
   motion: Motion,
   clip: CivilianClip,

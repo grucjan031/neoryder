@@ -1,4 +1,4 @@
-﻿import fs from 'node:fs/promises';
+import fs from 'node:fs/promises';
 import { AnimationMixer, Vector3 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
@@ -14,7 +14,10 @@ async function readModel(name) {
   );
 }
 const { scene } = await readModel('npc_civilian');
-const { animations } = await readModel('npc_anims');
+const animations = [
+  ...(await readModel('npc_anims')).animations,
+  ...(await readModel('npc_reactions')).animations,
+];
 const bones = [
   'hips',
   'head',
@@ -32,7 +35,16 @@ const joints = bones.map((name) => {
 const mixer = new AnimationMixer(scene);
 const point = new Vector3();
 const clips = {};
-for (const name of ['Idle_Loop', 'Idle_Talking_Loop', 'Dance_Loop', 'Jog_Fwd_Loop', 'Crouch_Idle_Loop']) {
+for (const name of [
+  'Idle_Loop',
+  'Idle_Talking_Loop',
+  'Dance_Loop',
+  'Jog_Fwd_Loop',
+  'Crouch_Idle_Loop',
+  'Hands_Up_Loop',
+  'Cower_Loop',
+  'Prone_Loop',
+]) {
   const clip = animations.find((a) => a.name === name);
   const count = Math.round(clip.duration * 30); // źródłowy klatkaż GLB
   const action = mixer.clipAction(clip).play();

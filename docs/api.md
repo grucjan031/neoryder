@@ -91,8 +91,11 @@ Poziom może wybrać profil `exitRadioTiming`. Profil wskazuje `tuning.missions[
   wyłącznie dla zgodności z zapytaniami broni/ostrza; rejestr ma team neutral.
   Obrażenia przez `DamageSystem`; strażnik przyjmuje tylko źródło gracza
   (także jego odbite pociski/statusy). Śmierć nie emituje `enemy_killed`.
+- `CivilianHost.positionOf?(id)` podaje stopy strzelającego wroga; populacja sama słucha
+  `weapon_fired`, `projectile_spawned` i `explosion`. `Civilian.alarm(point, close)` zgłasza zagrożenie.
+  `InmateView.alarm(point, rangeM, calmS)` uruchamia reakcję więźniów.
 - `GameEvents.civilianPanicked: { id: EntityId }` — jednokrotnie po reakcji
-  na widocznego gracza; `civilianKilled: { id: EntityId; by: EntityId | null }`
+  na widocznego gracza lub hałas; `civilianKilled: { id: EntityId; by: EntityId | null }`
   — jednokrotnie po śmiertelnym trafieniu. Brak nagród i kar.
 - Przy śmierci `CivilianPopulation` przekazuje aktualną pozę, prędkość ruchu
   oraz `damage_dealt.dir/knockback/point` do fizyki cywili. Po kroku świata

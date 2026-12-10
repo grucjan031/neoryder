@@ -19,7 +19,11 @@ import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import type { InmateDefinition } from '../world/inmateSchema';
 import { gradientMap } from './materials';
 import { inOutfit, loadBody, loadClips } from './npcAssets';
-import { inmatePose } from './inmateMotion';
+import type { Vec3 } from '../core/math';
+import { inmatePose, inmateReaction } from './inmateMotion';
+
+const REACTION_FADE_S = 0.35;
+const REACTION_SPREAD_S = 0.7;
 
 const outfits = {
   slate: ['#a3afbf', '#8190a3', '#f1e2bd'],
@@ -67,6 +71,13 @@ interface View {
   body: Object3D;
   mixer: AnimationMixer;
   action: AnimationAction;
+  reaction?: AnimationAction;
+  phase: number;
+  /** Okno reakcji na hałas w czasie widoku; `pausedS` zatrzymuje na ten czas zwykły ruch. */
+  alarmFrom: number;
+  alarmUntil: number;
+  weight: number;
+  pausedS: number;
   skins: SkinnedMesh[];
   adjustedBones: { bone: Object3D; sampled: Quaternion }[];
 }
@@ -78,6 +89,7 @@ export class InmateView {
   private readonly materials = new Set<Material>();
   private readonly details = new Set<BufferGeometry>();
   private disposed = false;
+  private lastS = 0;
 
   constructor(
     parent: Group,
@@ -182,15 +194,58 @@ export class InmateView {
         const bone = body.getObjectByName(name);
         return bone ? [{ bone, sampled: bone.quaternion.clone() }] : [];
       });
-      this.views.push({ def, root, body, mixer, action, skins, adjustedBones });
+      const name = inmateReaction(def, phase);
+      const scared = clips.find((c) => c.name === name);
+      this.views.push({
+        def,
+        root,
+        body,
+        mixer,
+        action,
+        ...(scared ? { reaction: mixer.clipAction(scared) } : {}),
+        phase,
+        alarmFrom: 0,
+        alarmUntil: 0,
+        weight: 0,
+        pausedS: 0,
+        skins,
+        adjustedBones,
+      });
     }
     this.render(0);
   }
 
-  render(timeS: number): void {
+  /** Hałas w `point`: więźniowie w zasięgu kulą się lub unoszą ręce na `calmS` sekund. */
+  alarm(point: Vec3, rangeM: number, calmS: number): void {
     for (const view of this.views) {
-      const { def, root, body, mixer, action } = view;
-      const pose = inmatePose(def, timeS, this.seed);
+      const p = view.def.position;
+      if (Math.hypot(p.x - point.x, p.y - point.y, p.z - point.z) > rangeM)
+        continue;
+      if (this.lastS >= view.alarmUntil)
+        view.alarmFrom = this.lastS + view.phase * REACTION_SPREAD_S;
+      view.alarmUntil = this.lastS + calmS * (0.7 + 0.6 * view.phase);
+    }
+  }
+
+  render(timeS: number): void {
+    const dt = Math.max(0, timeS - this.lastS);
+    this.lastS = timeS;
+    for (const view of this.views) {
+      const { def, root, body, mixer, action, reaction } = view;
+      if (reaction) {
+        const scared = timeS >= view.alarmFrom && timeS < view.alarmUntil;
+        view.weight = Math.min(
+          1,
+          Math.max(0, view.weight + ((scared ? 1 : -1) * dt) / REACTION_FADE_S),
+        );
+        if (view.weight > 0) {
+          view.pausedS += dt;
+          reaction.play().setEffectiveWeight(view.weight);
+          reaction.time = (timeS + view.phase) % reaction.getClip().duration;
+        } else reaction.stop();
+        action.setEffectiveWeight(1 - view.weight);
+      }
+      const pose = inmatePose(def, timeS - view.pausedS, this.seed);
       root.position.copy(pose.position);
       root.rotation.set(0, pose.yaw, 0);
       body.rotation.set(0, 0, 0);
@@ -214,9 +269,9 @@ export class InmateView {
         }
       }
       if (def.pose === 'lean') {
-        body.rotation.z = 0.16;
+        body.rotation.z = 0.16 * (1 - view.weight);
         const head = body.getObjectByName('DEF-head');
-        if (head) head.rotation.x += 0.28;
+        if (head) head.rotation.x += 0.28 * (1 - view.weight);
       }
       root.updateMatrixWorld(true);
       for (const skin of view.skins) skin.skeleton.update();

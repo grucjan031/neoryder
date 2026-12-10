@@ -24,7 +24,17 @@ export const civilianSchema = z.object({
   idleClip: z
     .enum(['Idle_Loop', 'Idle_Talking_Loop', 'Dance_Loop'])
     .default('Idle_Loop'),
+  /** Wagi usposobienia losowanego dla osoby: ucieczka, ręce w górze, padnięcie na ziemię. */
+  reactions: z
+    .object({
+      flee: z.number().finite().nonnegative(),
+      surrender: z.number().finite().nonnegative(),
+      prone: z.number().finite().nonnegative(),
+    })
+    .refine((w) => w.flee + w.surrender + w.prone > 0)
+    .default({ flee: 4, surrender: 3, prone: 3 }),
 });
+export type CivilianTemper = 'flee' | 'surrender' | 'prone';
 export type CivilianDefinition = z.output<typeof civilianSchema>;
 const modules = import.meta.glob('../data/civilians/*.json', {
   eager: true,

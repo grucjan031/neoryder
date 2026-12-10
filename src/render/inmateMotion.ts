@@ -8,6 +8,18 @@ export function inmatePhase(seed: string): number {
   return (hash >>> 0) / 4294967296;
 }
 
+/** Klip po strzale: siedzący kulą się na pryczy, stojący kucają albo unoszą ręce; leżący nie reagują. */
+export function inmateReaction(
+  def: InmateDefinition,
+  phase: number,
+): 'Sitting_Cower_Loop' | 'Cower_Loop' | 'Hands_Up_Loop' | null {
+  if (def.pose === 'dead' || def.pose === 'rest') return null;
+  if (def.pose === 'sit') return 'Sitting_Cower_Loop';
+  return phase * 7 - Math.floor(phase * 7) < 0.5
+    ? 'Cower_Loop'
+    : 'Hands_Up_Loop';
+}
+
 export function inmatePose(
   def: InmateDefinition,
   timeS: number,

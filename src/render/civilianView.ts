@@ -15,7 +15,7 @@ import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import type { Civilian } from '../civilians/civilian';
 import type { CivilianDefinition } from '../civilians/civilianSchema';
 import type { Tuning } from '../core/tuning';
-import { incomingWeight, segments } from '../civilians/rigPose';
+import { incomingWeight, motionFade, segments } from '../civilians/rigPose';
 import type { Motion } from '../civilians/rigPose';
 import type { RagdollPose } from '../civilians/ragdoll';
 import { gradientMap } from './materials';
@@ -111,6 +111,9 @@ export class CivilianView {
           'Dance_Loop',
           'Jog_Fwd_Loop',
           'Crouch_Idle_Loop',
+          'Hands_Up_Loop',
+          'Cower_Loop',
+          'Prone_Loop',
         ].includes(clip.name)
       )
         this.actions.set(clip.name, this.mixer.clipAction(clip));
@@ -119,7 +122,7 @@ export class CivilianView {
   private animate(motion: Motion, offset: number): void {
     const weight = incomingWeight(
       motion,
-      this.tuning.civilians.animFadeS,
+      motionFade(motion, this.tuning.civilians),
       offset,
     );
     for (const [clip, action] of this.actions) {

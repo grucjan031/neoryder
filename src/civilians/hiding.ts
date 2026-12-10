@@ -46,6 +46,18 @@ export function automaticHideSpots(
   return points;
 }
 
+/** Najmniejsza odległość zagrożenia od prostej drogi; start obok zagrożenia się nie liczy. */
+function passes(from: Vec3, to: Vec3, threat: Vec3): number {
+  const dx = to.x - from.x,
+    dz = to.z - from.z;
+  const t =
+    ((threat.x - from.x) * dx + (threat.z - from.z) * dz) /
+    (dx * dx + dz * dz || 1);
+  if (t <= 0) return Infinity;
+  const k = Math.min(1, t);
+  return Math.hypot(threat.x - from.x - dx * k, threat.z - from.z - dz * k);
+}
+
 /** Rezerwacje trwają do końca pokoju, również po śmierci właściciela. */
 export class CivilianHiding {
   private readonly reserved: Vec3[] = [];
@@ -59,13 +71,12 @@ export class CivilianHiding {
 
   reserve(from: Vec3, player: Vec3): Vec3 | null {
     const candidates = this.spots
-      .filter(
-        (p) =>
-          this.reserved.every(
-            (other) =>
-              Math.hypot(p.x - other.x, p.y - other.y, p.z - other.z) >=
-              this.params.hideSeparationM,
-          ) && this.reachable(from, p),
+      .filter((p) =>
+        this.reserved.every(
+          (other) =>
+            Math.hypot(p.x - other.x, p.y - other.y, p.z - other.z) >=
+            this.params.hideSeparationM,
+        ),
       )
       .map((point) => ({
         point,
@@ -74,15 +85,20 @@ export class CivilianHiding {
           { ...point, y: point.y + this.params.crouchEyeHeightM },
           { ...player, y: player.y + this.params.eyeHeightM },
         ),
-        distance: Math.hypot(point.x - player.x, point.z - player.z),
+        risky: passes(from, point, player) < this.params.fleePassM,
+        distance:
+          Math.hypot(point.x - player.x, point.z - player.z) -
+          Math.hypot(point.x - from.x, point.z - from.z) / 2,
       }));
     candidates.sort(
       (a, b) =>
         Number(b.covered) - Number(a.covered) ||
+        Number(a.risky) - Number(b.risky) ||
         b.distance - a.distance ||
         a.tie - b.tie,
     );
-    const chosen = candidates[0]?.point;
+    // Trasa jest najdroższa, więc liczona dopiero dla kolejnych najlepszych miejsc.
+    const chosen = candidates.find((c) => this.reachable(from, c.point))?.point;
     if (!chosen) return null;
     this.reserved.push({ ...chosen });
     return { ...chosen };

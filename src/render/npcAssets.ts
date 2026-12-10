@@ -18,11 +18,16 @@ export function loadBody(
   }
   return template;
 }
+/** Klipy podstawowe i reakcje cywilów (`tools/bakeCivilianReactions.mjs`). */
 export const loadClips = (): Promise<AnimationClip[]> =>
-  (clipLibrary ??= loader
-    .loadAsync('/assets/models/npc_anims.glb')
-    .then(({ animations }) => animations)
-    .catch(() => []));
+  (clipLibrary ??= Promise.all(
+    ['npc_anims', 'npc_reactions'].map((name) =>
+      loader
+        .loadAsync(`/assets/models/${name}.glb`)
+        .then(({ animations }) => animations)
+        .catch((): AnimationClip[] => []),
+    ),
+  ).then((lists) => lists.flat()));
 
 export const inOutfit = (name: string, parts: readonly string[]): boolean =>
   parts.some((part) => name === part || name.startsWith(`${part}_`));

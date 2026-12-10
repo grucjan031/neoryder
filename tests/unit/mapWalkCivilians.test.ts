@@ -65,14 +65,12 @@ it('spacer po klinice wyświetla personel i symuluje cywili przy zatrzymanych fa
     expect(walk.query('phase')).toBe('stopped');
     commands.execute('tp 15.5 10.25');
     for (let i = 0; i < 60; i++) walk.step(SIM_DT, idle);
-    expect(people().some((c) => c.state === 'fleeing')).toBe(true);
-    for (
-      let i = 0;
-      i < 1200 && !people().some((c) => c.state === 'crouching');
-      i++
-    )
+    expect(people().some((c) => c.state !== 'idle')).toBe(true);
+    const settled = (c: CivilianSnapshot) =>
+      ['crouching', 'prone', 'surrendering'].includes(c.state);
+    for (let i = 0; i < 1200 && !people().some(settled); i++)
       walk.step(SIM_DT, idle);
-    expect(people().some((c) => c.state === 'crouching')).toBe(true);
+    expect(people().some(settled)).toBe(true);
     commands.execute('civilian kill');
     walk.step(SIM_DT, idle);
     expect(people().some((c) => c.state === 'dead' && c.deathS > 0)).toBe(true);
