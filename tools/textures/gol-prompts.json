@@ -1,0 +1,160 @@
+{
+  "set": "gol",
+  "tool": "built-in imagegen (Codex)",
+  "textures": [
+    {
+      "id": "gol_floor",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Posadzka hali GOLIAT: płyty żywiczne z odpływami i rysami.",
+      "subject": "seamless top-down texture of a heavy duty secret medical laboratory floor: large square pale blue-grey resin panels (#7f8a99 to #a3acb8) with thin dark steel joints, small round drain holes, scuffs, scratches and faint dried greenish fluid stains. Bold readable stylised shapes, even density without focal element, strictly tileable edge to edge.",
+      "prompt": "seamless top-down texture of a heavy duty secret medical laboratory floor: large square pale blue-grey resin panels (#7f8a99 to #a3acb8) with thin dark steel joints, small round drain holes, scuffs, scratches and faint dried greenish fluid stains. Bold readable stylised shapes, even density without focal element, strictly tileable edge to edge. Stylized Neon Noir game texture, even flat orthographic lighting, no perspective, no vignette, no watermark. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta."
+    },
+    {
+      "id": "gol_skin",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Skóra mutanta GOLIAT.",
+      "subject": "seamless macro texture of a giant mutant's skin: thick hide stretched over muscle fibres, desaturated grey-olive (#6d7560 to #98a07f), swollen darker veins, stitched surgical scars with small metal staples, rough pores and calluses. Bold readable stylised shapes, even density without focal element, strictly tileable edge to edge.",
+      "prompt": "seamless macro texture of a giant mutant's skin: thick hide stretched over muscle fibres, desaturated grey-olive (#6d7560 to #98a07f), swollen darker veins, stitched surgical scars with small metal staples, rough pores and calluses. Bold readable stylised shapes, even density without focal element, strictly tileable edge to edge. Stylized Neon Noir game texture, even flat orthographic lighting, no perspective, no vignette, no watermark. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta."
+    },
+    {
+      "id": "gol_wall",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Ściana hali: panele kompozytowe ze szwami.",
+      "subject": "seamless front-on texture of secret laboratory wall: tall off-white ceramic composite panels (#aeb4ba to #cfd3d4) with recessed dark joints, small bolts, ventilation slits, subtle grime running down. Bold readable stylised shapes, even density without focal element, strictly tileable edge to edge.",
+      "prompt": "seamless front-on texture of secret laboratory wall: tall off-white ceramic composite panels (#aeb4ba to #cfd3d4) with recessed dark joints, small bolts, ventilation slits, subtle grime running down. Bold readable stylised shapes, even density without focal element, strictly tileable edge to edge. Stylized Neon Noir game texture, even flat orthographic lighting, no perspective, no vignette, no watermark. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta."
+    },
+    {
+      "id": "gol_concrete",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Żelbet filarów oporowych z pęknięciami.",
+      "subject": "seamless front-on texture of reinforced bunker concrete, blue-grey (#59616f to #7a8290), formwork seams, tie holes, deep cracks and chipped impact craters showing steel rebar. Bold readable stylised shapes, even density without focal element, strictly tileable edge to edge.",
+      "prompt": "seamless front-on texture of reinforced bunker concrete, blue-grey (#59616f to #7a8290), formwork seams, tie holes, deep cracks and chipped impact craters showing steel rebar. Bold readable stylised shapes, even density without focal element, strictly tileable edge to edge. Stylized Neon Noir game texture, even flat orthographic lighting, no perspective, no vignette, no watermark. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta."
+    },
+    {
+      "id": "gol_xray",
+      "category": "posters",
+      "width": 1024,
+      "height": 1024,
+      "description": "Ekran: prześwietlenie mutanta.",
+      "subject": "medical holographic screen showing a full-body front X-ray of a hulking giant mutant humanoid with huge arms and tiny head, pale blue-white bones (#9fb4ff) on near black navy background, amber measurement ticks and callout lines without any readable text.",
+      "prompt": "medical holographic screen showing a full-body front X-ray of a hulking giant mutant humanoid with huge arms and tiny head, pale blue-white bones (#9fb4ff) on near black navy background, amber measurement ticks and callout lines without any readable text. Stylized Neon Noir game texture, even flat orthographic lighting, no perspective, no vignette, no watermark. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta."
+    },
+    {
+      "id": "gol_vitals",
+      "category": "posters",
+      "width": 1024,
+      "height": 512,
+      "description": "Ekran: parametry życiowe.",
+      "subject": "wide medical monitoring display, dark navy background, several green and amber heartbeat and brain wave graphs, bar meters, small organ scan of an oversized heart, clean futuristic interface without any readable text.",
+      "prompt": "wide medical monitoring display, dark navy background, several green and amber heartbeat and brain wave graphs, bar meters, small organ scan of an oversized heart, clean futuristic interface without any readable text. Stylized Neon Noir game texture, even flat orthographic lighting, no perspective, no vignette, no watermark. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta."
+    },
+    {
+      "id": "gol_anatomy",
+      "category": "posters",
+      "width": 512,
+      "height": 1024,
+      "description": "Plakat: anatomia mutanta.",
+      "subject": "vintage style anatomical poster of a hulking muscular mutant figure seen from the front, muscles drawn in ochre and grey-olive ink on aged cream paper, thin callout lines with no readable text.",
+      "prompt": "vintage style anatomical poster of a hulking muscular mutant figure seen from the front, muscles drawn in ochre and grey-olive ink on aged cream paper, thin callout lines with no readable text. Stylized Neon Noir game texture, even flat orthographic lighting, no perspective, no vignette, no watermark. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta."
+    },
+    {
+      "id": "gol_hide_burnt",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Zwęglona skóra przedramion z żarem.",
+      "subject": "seamless macro texture of charred volcanic mutant skin, black-brown cracked crust plates (#2c2622 to #4a3d33) with glowing amber orange (#ff9a1e) molten cracks between plates. Bold readable stylised shapes, even density without focal element, strictly tileable edge to edge.",
+      "prompt": "seamless macro texture of charred volcanic mutant skin, black-brown cracked crust plates (#2c2622 to #4a3d33) with glowing amber orange (#ff9a1e) molten cracks between plates. Bold readable stylised shapes, even density without focal element, strictly tileable edge to edge. Stylized Neon Noir game texture, even flat orthographic lighting, no perspective, no vignette, no watermark. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta."
+    },
+    {
+      "id": "gol_sign_goliat",
+      "category": "posters",
+      "width": 1024,
+      "height": 256,
+      "description": "Szyld: PROJEKT GOLIAT.",
+      "subject": "Szyld: PROJEKT GOLIAT.",
+      "prompt": "Proceduralnie: tools/textures/gol.py"
+    },
+    {
+      "id": "gol_sign_chamber",
+      "category": "posters",
+      "width": 1024,
+      "height": 256,
+      "description": "Szyld: KOMORA ZERO.",
+      "subject": "Szyld: KOMORA ZERO.",
+      "prompt": "Proceduralnie: tools/textures/gol.py"
+    },
+    {
+      "id": "gol_sign_surgery",
+      "category": "posters",
+      "width": 1024,
+      "height": 256,
+      "description": "Szyld: SALA ZABIEGOWA.",
+      "subject": "Szyld: SALA ZABIEGOWA.",
+      "prompt": "Proceduralnie: tools/textures/gol.py"
+    },
+    {
+      "id": "gol_sign_nursery",
+      "category": "posters",
+      "width": 1024,
+      "height": 256,
+      "description": "Szyld: ZBIORNIKI 1–8.",
+      "subject": "Szyld: ZBIORNIKI 1–8.",
+      "prompt": "Proceduralnie: tools/textures/gol.py"
+    },
+    {
+      "id": "gol_sign_control",
+      "category": "posters",
+      "width": 1024,
+      "height": 256,
+      "description": "Szyld: STEROWNIA.",
+      "subject": "Szyld: STEROWNIA.",
+      "prompt": "Proceduralnie: tools/textures/gol.py"
+    },
+    {
+      "id": "gol_note_feed",
+      "category": "posters",
+      "width": 512,
+      "height": 512,
+      "description": "Kartka: KARMIENIE.",
+      "subject": "Kartka: KARMIENIE.",
+      "prompt": "Proceduralnie: tools/textures/gol.py"
+    },
+    {
+      "id": "gol_note_safety",
+      "category": "posters",
+      "width": 512,
+      "height": 512,
+      "description": "Kartka: DNI BEZ WYPADKU.",
+      "subject": "Kartka: DNI BEZ WYPADKU.",
+      "prompt": "Proceduralnie: tools/textures/gol.py"
+    },
+    {
+      "id": "gol_note_order",
+      "category": "posters",
+      "width": 512,
+      "height": 512,
+      "description": "Kartka: ZAMÓWIENIE.",
+      "subject": "Kartka: ZAMÓWIENIE.",
+      "prompt": "Proceduralnie: tools/textures/gol.py"
+    },
+    {
+      "id": "gol_emblem",
+      "category": "decals",
+      "width": 1024,
+      "height": 1024,
+      "description": "Krąg pola prób na posadzkę hali.",
+      "subject": "Krąg pola prób na posadzkę hali.",
+      "prompt": "Proceduralnie: tools/textures/gol.py",
+      "floodKey": true
+    }
+  ]
+}

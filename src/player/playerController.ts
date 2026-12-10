@@ -57,6 +57,8 @@ export interface PlayerState {
   sprinting: boolean;
   /** Pionowe przesunięcie w ostatnim kroku wynikające z jazdy na platformie (m). */
   platformDy?: number;
+  /** Przewrócenie (`player_knocked`): pozostały czas leżenia i pełny czas; brak, gdy gracz stoi. */
+  knocked?: { remainingS: number; totalS: number };
 }
 
 /** Pozycja oznacza środek kapsuły. Właściciel świata wykonuje world.step po step. */
@@ -79,6 +81,50 @@ export class PlayerController {
   }
 
   private kickRad = 0;
+  private readonly offKnock: () => void;
+  private knockImmuneS = 0;
+
+  /** Przewrócenie: odrzut i krótka utrata ruchu. Po wstaniu chwila odporności, bez serii ogłuszeń. */
+  private knock(e: {
+    dir: Vec3;
+    speed: number;
+    lift: number;
+    downS: number;
+  }): void {
+    const s = this.state;
+    if (s.knocked || this.knockImmuneS > 0 || !(e.downS > 0)) return;
+    const length = Math.hypot(e.dir.x, e.dir.z) || 1;
+    if (s.sliding) this.endSlide();
+    s.dashS = 0;
+    s.velocity = {
+      x: (e.dir.x / length) * e.speed,
+      y: e.lift,
+      z: (e.dir.z / length) * e.speed,
+    };
+    s.grounded = false;
+    s.coyoteMs = 0;
+    s.sprinting = false;
+    s.knocked = { remainingS: e.downS, totalS: e.downS };
+  }
+
+  /** Leżąc, gracz hamuje tarciem i nie steruje; zryw po `knockedDashAfterS` podnosi wcześniej. */
+  private stepKnocked(dt: number): void {
+    const s = this.state;
+    const t = this.ctx.tuning.player;
+    const keep = Math.exp(
+      -(s.grounded ? t.knockedDrag : t.knockedAirDrag) * dt,
+    );
+    s.velocity.x *= keep;
+    s.velocity.z *= keep;
+    const remainingS = s.knocked!.remainingS - dt;
+    if (remainingS > 0) s.knocked = { ...s.knocked!, remainingS };
+    else this.endKnocked();
+  }
+
+  private endKnocked(): void {
+    this.state.knocked = undefined;
+    this.knockImmuneS = this.ctx.tuning.player.knockedImmuneS;
+  }
 
   applyAimKick(pitchDeg: number, yawDeg: number): void {
     const rad = Math.PI / 180;
@@ -145,6 +191,9 @@ export class PlayerController {
       this.body,
     );
     this.controller = world.createCharacterController(t.controllerOffset);
+    this.offKnock = ctx.bus.on('player_knocked', (e) => {
+      if (e.id === this.id) this.knock(e);
+    });
     this.state = {
       position: { ...position },
       velocity: { x: 0, y: 0, z: 0 },
@@ -242,7 +291,23 @@ export class PlayerController {
 
     const move = this.moveInput(input);
     this.stats.setBase('dashCooldown', t.dashCooldownS);
-    if (this.dashBufferMs > 0 && s.dashCooldownS <= 0 && s.dashS <= 0) {
+    this.knockImmuneS = Math.max(0, this.knockImmuneS - dt);
+    if (s.knocked) {
+      s.jumpBufferMs = 0;
+      this.crouchQueued = false;
+      if (
+        this.dashBufferMs > 0 &&
+        s.dashCooldownS <= 0 &&
+        s.knocked.totalS - s.knocked.remainingS >= t.knockedDashAfterS
+      )
+        this.endKnocked();
+    }
+    if (
+      !s.knocked &&
+      this.dashBufferMs > 0 &&
+      s.dashCooldownS <= 0 &&
+      s.dashS <= 0
+    ) {
       this.dashBufferMs = 0;
       this.startDash(move);
     }
@@ -271,6 +336,7 @@ export class PlayerController {
     s.sprinting =
       this.carrySpeed === null &&
       this.aim <= 0 &&
+      !s.knocked &&
       input.held.has('sprint') &&
       move.forward > 0 &&
       !s.crouched &&
@@ -280,7 +346,8 @@ export class PlayerController {
       this.stamina.current > 0;
     const sprintStep = s.sprinting;
     const dashing = s.dashS > 0;
-    if (dashing) this.stepDash(dt);
+    if (s.knocked) this.stepKnocked(dt);
+    else if (dashing) this.stepDash(dt);
     else if (s.sliding) this.stepSlide(dt, move, input);
     else this.stepRun(dt, move);
 
@@ -860,6 +927,7 @@ export class PlayerController {
   }
 
   dispose(): void {
+    this.offKnock();
     this.world.removeCharacterController(this.controller);
     this.world.removeRigidBody(this.body);
   }

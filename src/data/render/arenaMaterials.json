@@ -1018,5 +1018,102 @@
     "metalness": 0,
     "bump": 0,
     "wetness": 0
+  },
+  "gol_floor": {
+    "texture": "gol_floor",
+    "scale": 0.17,
+    "tint": "#8794ac",
+    "roughness": 0.8,
+    "metalness": 0,
+    "bump": 0.3,
+    "wetness": 0
+  },
+  "gol_wall": {
+    "texture": "gol_wall",
+    "scale": 0.25,
+    "tint": "#b9c4d6",
+    "roughness": 0.8,
+    "metalness": 0,
+    "bump": 0.4,
+    "wetness": 0
+  },
+  "gol_concrete": {
+    "texture": "gol_concrete",
+    "scale": 0.25,
+    "tint": "#c2cad8",
+    "roughness": 0.8,
+    "metalness": 0,
+    "bump": 0.6,
+    "wetness": 0
+  },
+  "gol_shell": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#dfe6ec",
+    "roughness": 0.6,
+    "metalness": 0,
+    "bump": 0,
+    "wetness": 0
+  },
+  "gol_steel": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#7c8aa2",
+    "roughness": 0.5,
+    "metalness": 0,
+    "bump": 0,
+    "wetness": 0
+  },
+  "gol_dark": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#3c475a",
+    "roughness": 0.7,
+    "metalness": 0,
+    "bump": 0,
+    "wetness": 0
+  },
+  "gol_amber": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#d6942a",
+    "roughness": 0.7,
+    "metalness": 0,
+    "bump": 0,
+    "wetness": 0
+  },
+  "gol_clone": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#a5cf72",
+    "roughness": 0.8,
+    "metalness": 0,
+    "bump": 0,
+    "wetness": 0
+  },
+  "gol_fluid": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#4fae3f",
+    "roughness": 0.4,
+    "metalness": 0,
+    "bump": 0,
+    "wetness": 0
+  },
+  "gol_pad": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#8fa2bc",
+    "roughness": 0.9,
+    "metalness": 0,
+    "bump": 0,
+    "wetness": 0
   }
 }

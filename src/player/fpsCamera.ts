@@ -101,6 +101,8 @@ export class FpsCamera {
   private lastFeet = 0;
   private tiltRoll = 0;
   private eye: number;
+  /** Waga przewrócenia 0–1: kamera przy ziemi, przechylona na bok. */
+  private knocked = 0;
   private readonly off: (() => void)[] = [];
 
   constructor(
@@ -196,6 +198,10 @@ export class FpsCamera {
     this.dip +=
       (this.dipTarget - this.dip) * (1 - Math.exp(-c.landingAttackRate * dt));
     this.updateSteps(dt, prev, cur);
+    const down = cur.knocked && cur.knocked.remainingS > c.knockedRiseS ? 1 : 0;
+    this.knocked +=
+      (down - this.knocked) *
+      (1 - Math.exp(-(down ? c.knockedFallRate : c.knockedRiseRate) * dt));
 
     // Kołysanie: faza z przebytej drogi, waga płynnie wygasa po zatrzymaniu.
     const speed = Math.hypot(cur.velocity.x, cur.velocity.z);
@@ -246,7 +252,7 @@ export class FpsCamera {
         y:
           lerp(feetPrev, feetCur) +
           feetOffset +
-          this.eye -
+          this.eye * (1 - this.knocked * (1 - c.knockedEyeScale)) -
           bobY -
           this.dip +
           offY,
@@ -254,7 +260,10 @@ export class FpsCamera {
       },
       pitch: pitch + shakePitch,
       yaw: yaw + shakeYaw,
-      roll: roll + this.tiltRoll,
+      roll:
+        roll +
+        this.tiltRoll +
+        (tilt ? this.knocked * c.knockedRollDeg * DEG : 0),
       fov: this.fov * (1 + (aimFovScale - 1) * Math.min(1, Math.max(0, aim))),
     };
   }

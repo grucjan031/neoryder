@@ -129,6 +129,14 @@ export interface GameEvents {
   // F1 — ruch (#02, #04)
   player_jumped: { id: EntityId; double: boolean };
   player_landed: { id: EntityId; speed: number };
+  /** Cios przewraca gracza: odrzut w `dir` z prędkością `speed`, wybicie `lift` (m/s), leżenie `downS`. */
+  player_knocked: {
+    id: EntityId;
+    dir: Vec3;
+    speed: number;
+    lift: number;
+    downS: number;
+  };
   stamina_changed: { id: EntityId; current: number; max: number };
   stamina_denied: { user: EntityId; action: 'dash' | 'doubleJump' };
   dash_used: { user: EntityId; dir: Vec3 };
@@ -193,6 +201,10 @@ export interface GameEvents {
   };
   /** B-Z17: krok wroga (Cień) w `point`; słyszalny i widoczny w napisach, także gdy model jest ukryty. */
   enemy_footstep: { id: EntityId; point: Vec3 };
+  /** Boss3: szarża zakończona na ścianie lub filarze (pył, dźwięk). */
+  boss_wall_impact: { id: EntityId; point: Vec3 };
+  /** Boss3: lądowanie po skoku. */
+  boss_landed: { id: EntityId; point: Vec3; radiusM: number };
   enemy_stunned: { id: EntityId; durationS: number };
   /** Sanitariusz (`sourceId`) odnowił `amount` HP wrogowi `id` (co krok symulacji wiązki). */
   enemy_healed: { id: EntityId; sourceId: EntityId; amount: number };

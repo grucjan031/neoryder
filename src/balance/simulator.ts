@@ -376,6 +376,10 @@ export function simulate(
       if (
         kind === 'aim' ||
         kind === 'slam' ||
+        kind === 'swipe' ||
+        kind === 'charge' ||
+        kind === 'leap' ||
+        kind === 'wave' ||
         kind === 'summon' ||
         kind === 'swarm' ||
         kind === 'malfunction' ||

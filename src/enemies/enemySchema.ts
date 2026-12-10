@@ -11,12 +11,27 @@ const patternFields = {
   recoveryS: nonnegative,
   cooldownS: nonnegative,
   damage: nonnegative,
+  /** Odległość celu, przy której wzorzec wchodzi do losowania. */
+  minRangeM: nonnegative.optional(),
+  maxRangeM: positive.optional(),
 };
 /** Ciężki pocisk: większa bryła, własne tagi i wybuch obszarowy (rani też sługi bossa). */
 const heavyShotFields = {
   visualScale: positive.optional(),
   projectileTags: z.array(z.string().startsWith('#')).min(1).optional(),
   explode: z.object({ radiusM: positive, damage: nonnegative }).optional(),
+  /** Pocisk niczyj: trafia i podpala także żołnierzy po stronie bossa. */
+  friendlyFire: z.boolean().optional(),
+  statuses: z
+    .array(z.object({ id: z.string().min(1), durationS: positive }))
+    .min(1)
+    .optional(),
+};
+/** Przewrócenie trafionego gracza (`player_knocked`); trafieni sojusznicy bossa dostają sam odrzut. */
+const knockFields = {
+  knockback: positive,
+  liftMps: nonnegative,
+  downS: nonnegative,
 };
 const summonFields = {
   ...patternFields,
@@ -79,6 +94,46 @@ export const bossPatternSchema = z.discriminatedUnion('kind', [
     jamS: positive,
   }),
   z.object({ ...patternFields, kind: z.literal('slam'), radiusM: positive }),
+  /** Boss3: zamaszysty cios w stożku przed sobą. */
+  z.object({
+    ...patternFields,
+    ...knockFields,
+    kind: z.literal('swipe'),
+    reachM: positive,
+    arcDeg: positive.max(360),
+  }),
+  /** Boss3: szarża po prostej; uderzenie w ścianę lub filar ogłusza bossa i otwiera okno obrażeń. */
+  z.object({
+    ...patternFields,
+    ...knockFields,
+    kind: z.literal('charge'),
+    speedMps: positive,
+    distanceM: positive,
+    reachM: positive,
+    /** Ostatnia część zapowiedzi, w której kierunek jest już zablokowany. */
+    lockS: nonnegative,
+    wallStunS: positive,
+    vulnerableMult: positive.min(1),
+  }),
+  /** Boss3: skok w miejsce, gdzie stał cel; fala uderzeniowa przy lądowaniu. */
+  z.object({
+    ...patternFields,
+    ...knockFields,
+    kind: z.literal('leap'),
+    airS: positive,
+    heightM: positive,
+    radiusM: positive,
+  }),
+  /** Boss3: pierścień Rezonansu biegnący po podłodze; kto jest w powietrzu, unika. */
+  z.object({
+    ...patternFields,
+    ...knockFields,
+    kind: z.literal('wave'),
+    radiusM: positive,
+    speedMps: positive,
+    /** Stopy wyżej nad podłogą bossa = unik. */
+    clearM: positive,
+  }),
   z.object({
     ...patternFields,
     kind: z.literal('fan'),
@@ -123,6 +178,10 @@ export type BossPattern = z.infer<typeof bossPatternSchema>;
 export type SummonPattern = Extract<BossPattern, { kind: 'summon' | 'swarm' }>;
 export type MalfunctionPattern = Extract<BossPattern, { kind: 'malfunction' }>;
 export type FanPattern = Extract<BossPattern, { kind: 'fan' }>;
+export type KnockPattern = Extract<
+  BossPattern,
+  { kind: 'swipe' | 'charge' | 'leap' | 'wave' }
+>;
 export type ShieldPattern = Extract<BossPattern, { kind: 'shield' }>;
 const clipNames = [
   'Idle_Loop',
@@ -154,8 +213,24 @@ export const bossSchema = z
       .transform((name) => bossNames.get(name) ?? name),
     counterOnReflect: z.boolean().optional(),
     deathStyle: z.literal('collapse').optional(),
-    /** Własny widok bossa zamiast modelu GLB (`scrapMech` — mech ze złomowiska, boss2). */
-    view: z.enum(['scrapMech']).optional(),
+    /** Własny widok bossa zamiast modelu GLB (`scrapMech` — boss2, `mutant` — boss3). */
+    view: z.enum(['scrapMech', 'mutant']).optional(),
+    /**
+     * Między wzorcami boss biegnie do celu: do `rangeM` albo najwyżej `maxS`. Cel ponad `highM`
+     * jest poza zasięgiem ciosów: boss odchodzi na `retreatM` i tylko strzela albo wzywa wsparcie.
+     */
+    approach: z
+      .object({
+        rangeM: positive,
+        maxS: positive,
+        highM: positive,
+        retreatM: positive,
+      })
+      .optional(),
+    /** Obstawa obecna od początku walki (punkty spawnu pokoju). */
+    escort: z
+      .object({ enemyId: z.string().min(1), count: positive.int() })
+      .optional(),
     modelScale: positive,
     /** Animacja ataku wg rodzaju wzorca; bez wpisu obowiązuje klip domyślny. */
     attackAnimations: z
@@ -207,9 +282,18 @@ export const bossSchema = z
         });
       if (
         !phase.patterns.some((p) =>
-          ['slam', 'fan', 'laser', 'push', 'grab', 'malfunction'].includes(
-            p.kind,
-          ),
+          [
+            'slam',
+            'fan',
+            'laser',
+            'push',
+            'grab',
+            'malfunction',
+            'swipe',
+            'charge',
+            'leap',
+            'wave',
+          ].includes(p.kind),
         )
       )
         ctx.addIssue({

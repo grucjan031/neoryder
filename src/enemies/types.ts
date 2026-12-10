@@ -43,7 +43,13 @@ export interface EnemySnapshot {
   /** Mechanika specjalna Szturmowca (wybuch, doskok, szarża); brak poza nią. */
   move?: EnemyMoveState;
   /** Boss: bieżący wzorzec ataku (czasy dla animacji); brak poza atakiem. */
-  attack?: { kind: string; telegraphS: number; recoveryS: number };
+  attack?: {
+    kind: string;
+    telegraphS: number;
+    recoveryS: number;
+    /** Boss3: cios przewracający (osobna animacja). */
+    heavy?: boolean;
+  };
   field?:
     | {
         kind: 'laser';
@@ -52,7 +58,21 @@ export interface EnemySnapshot {
         halfLengthM: number;
         radiusM: number;
       }
-    | { kind: 'gridHack'; center: Vec3; radiusM: number; destination: Vec3 };
+    | { kind: 'gridHack'; center: Vec3; radiusM: number; destination: Vec3 }
+    /** Boss3: tor szarży od `center` w kierunku `yaw`. */
+    | {
+        kind: 'charge';
+        center: Vec3;
+        yaw: number;
+        lengthM: number;
+        halfWidthM: number;
+      }
+    /** Boss3: krąg lądowania albo zasięg ciosu. */
+    | { kind: 'leap' | 'swipe'; center: Vec3; yaw: number; radiusM: number };
+  /** Boss3: biegnący pierścień Rezonansu. */
+  ring?: { center: Vec3; radiusM: number; maxM: number };
+  /** Boss3: wysokość nad podłogą w trakcie skoku. */
+  airM?: number;
   /**
    * Ogłuszenie z mocnego odrzutu (`knockback >= stunKnockback`): kierunek przewrócenia w świecie
    * (poziomy, jednostkowy) i odsunięcie modelu oraz hurtboxów od ściany.

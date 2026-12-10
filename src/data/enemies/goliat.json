@@ -1,0 +1,394 @@
+{
+  "id": "goliat",
+  "kind": "boss",
+  "model": "enemy_executor",
+  "grabbable": false,
+  "maxHealth": 1450,
+  "moveSpeed": 7.6,
+  "turnRateDegS": 210,
+  "attackRange": 60,
+  "telegraphS": 0.9,
+  "swingActiveS": 0.16,
+  "recoveryS": 0.6,
+  "cooldownS": 0.4,
+  "damage": 26,
+  "knockbackResist": 0.97,
+  "stunOnHeavyS": 0.3,
+  "repathJitter": 0.1,
+  "body": {
+    "locomotionScale": 1.1,
+    "height": 3.7,
+    "halfHeight": 0.62,
+    "radius": 1.0,
+    "centerY": 2.0,
+    "headY": 3.3,
+    "headRadius": 0.38,
+    "headMultiplier": 1.6,
+    "controllerOffset": 0.02,
+    "knockbackDamping": 12,
+    "attackHalfWidth": 1.4,
+    "attackHalfHeight": 1.5
+  },
+  "attackTags": ["#melee", "#heavy"],
+  "boss": {
+    "name": "goliat",
+    "view": "mutant",
+    "modelScale": 1,
+    "counterOnReflect": true,
+    "muzzle": {
+      "x": 0.9,
+      "y": 3.1,
+      "z": 1.3
+    },
+    "approach": {
+      "rangeM": 3.6,
+      "maxS": 1.5,
+      "highM": 3.4,
+      "retreatM": 12
+    },
+    "escort": {
+      "enemyId": "gunner",
+      "count": 3
+    },
+    "phases": [
+      {
+        "hpThreshold": 1,
+        "patterns": [
+          {
+            "kind": "swipe",
+            "telegraphS": 0.62,
+            "recoveryS": 0.45,
+            "cooldownS": 0.25,
+            "damage": 20,
+            "maxRangeM": 5.2,
+            "reachM": 4.4,
+            "arcDeg": 130,
+            "knockback": 11,
+            "liftMps": 3,
+            "downS": 0
+          },
+          {
+            "kind": "swipe",
+            "telegraphS": 0.95,
+            "recoveryS": 0.7,
+            "cooldownS": 0.3,
+            "damage": 28,
+            "maxRangeM": 5.2,
+            "reachM": 4.8,
+            "arcDeg": 70,
+            "knockback": 15,
+            "liftMps": 5,
+            "downS": 1.1
+          },
+          {
+            "kind": "charge",
+            "telegraphS": 1.05,
+            "recoveryS": 0.6,
+            "cooldownS": 0.3,
+            "damage": 26,
+            "minRangeM": 6,
+            "speedMps": 15,
+            "distanceM": 30,
+            "reachM": 1.7,
+            "lockS": 0.3,
+            "knockback": 17,
+            "liftMps": 5.5,
+            "downS": 1.3,
+            "wallStunS": 2.6,
+            "vulnerableMult": 1.5
+          },
+          {
+            "kind": "fan",
+            "telegraphS": 1.0,
+            "recoveryS": 0.5,
+            "cooldownS": 0.3,
+            "damage": 20,
+            "minRangeM": 5,
+            "projectileCount": 1,
+            "spreadDeg": 0,
+            "projectileSpeed": 17,
+            "projectileLifetimeS": 4,
+            "visualScale": 3.4,
+            "projectileTags": ["#fire", "#heavy"],
+            "friendlyFire": true,
+            "statuses": [
+              {
+                "id": "burning",
+                "durationS": 3
+              }
+            ],
+            "explode": {
+              "radiusM": 2.8,
+              "damage": 14
+            }
+          },
+          {
+            "kind": "summon",
+            "telegraphS": 1.2,
+            "recoveryS": 0.4,
+            "cooldownS": 0.4,
+            "damage": 0,
+            "enemyId": "gunner",
+            "count": 2,
+            "maxMinions": 3,
+            "placement": "spawnPoints",
+            "radiusM": 5
+          }
+        ]
+      },
+      {
+        "hpThreshold": 0.66,
+        "patterns": [
+          {
+            "kind": "swipe",
+            "telegraphS": 0.55,
+            "recoveryS": 0.45,
+            "cooldownS": 0.25,
+            "damage": 22,
+            "maxRangeM": 5.2,
+            "reachM": 4.4,
+            "arcDeg": 130,
+            "knockback": 11,
+            "liftMps": 3,
+            "downS": 0
+          },
+          {
+            "kind": "swipe",
+            "telegraphS": 0.85,
+            "recoveryS": 0.7,
+            "cooldownS": 0.3,
+            "damage": 30,
+            "maxRangeM": 5.2,
+            "reachM": 4.8,
+            "arcDeg": 70,
+            "knockback": 15,
+            "liftMps": 5,
+            "downS": 1.1
+          },
+          {
+            "kind": "charge",
+            "telegraphS": 0.95,
+            "recoveryS": 0.6,
+            "cooldownS": 0.3,
+            "damage": 28,
+            "minRangeM": 6,
+            "speedMps": 16.5,
+            "distanceM": 30,
+            "reachM": 1.7,
+            "lockS": 0.3,
+            "knockback": 17,
+            "liftMps": 5.5,
+            "downS": 1.3,
+            "wallStunS": 2.6,
+            "vulnerableMult": 1.5
+          },
+          {
+            "kind": "fan",
+            "telegraphS": 1.0,
+            "recoveryS": 0.5,
+            "cooldownS": 0.3,
+            "damage": 18,
+            "minRangeM": 5,
+            "projectileCount": 2,
+            "spreadDeg": 13,
+            "projectileSpeed": 16,
+            "projectileLifetimeS": 4,
+            "visualScale": 3.4,
+            "projectileTags": ["#fire", "#heavy"],
+            "friendlyFire": true,
+            "statuses": [
+              {
+                "id": "burning",
+                "durationS": 3
+              }
+            ],
+            "explode": {
+              "radiusM": 2.8,
+              "damage": 14
+            }
+          },
+          {
+            "kind": "leap",
+            "telegraphS": 0.8,
+            "recoveryS": 0.8,
+            "cooldownS": 0.3,
+            "damage": 28,
+            "minRangeM": 6,
+            "maxRangeM": 26,
+            "airS": 0.95,
+            "heightM": 4.6,
+            "radiusM": 4.2,
+            "knockback": 13,
+            "liftMps": 5,
+            "downS": 1
+          },
+          {
+            "kind": "wave",
+            "telegraphS": 1.1,
+            "recoveryS": 0.8,
+            "cooldownS": 0.4,
+            "damage": 18,
+            "radiusM": 24,
+            "speedMps": 13,
+            "clearM": 0.55,
+            "knockback": 12,
+            "liftMps": 4.5,
+            "downS": 1.5
+          },
+          {
+            "kind": "summon",
+            "telegraphS": 1.2,
+            "recoveryS": 0.4,
+            "cooldownS": 0.4,
+            "damage": 0,
+            "enemyId": "assaulter",
+            "count": 2,
+            "maxMinions": 3,
+            "placement": "spawnPoints",
+            "radiusM": 5
+          },
+          {
+            "kind": "summon",
+            "telegraphS": 1.2,
+            "recoveryS": 0.4,
+            "cooldownS": 0.4,
+            "damage": 0,
+            "enemyId": "gunner",
+            "count": 2,
+            "maxMinions": 2,
+            "placement": "spawnPoints",
+            "radiusM": 5
+          }
+        ]
+      },
+      {
+        "hpThreshold": 0.33,
+        "staggerAfterPatterns": 7,
+        "staggerS": [1.8, 2.4],
+        "staggerDamageMult": 1.3,
+        "patterns": [
+          {
+            "kind": "swipe",
+            "telegraphS": 0.48,
+            "recoveryS": 0.45,
+            "cooldownS": 0.25,
+            "damage": 22,
+            "maxRangeM": 5.2,
+            "reachM": 4.4,
+            "arcDeg": 130,
+            "knockback": 11,
+            "liftMps": 3,
+            "downS": 0
+          },
+          {
+            "kind": "swipe",
+            "telegraphS": 0.75,
+            "recoveryS": 0.7,
+            "cooldownS": 0.3,
+            "damage": 30,
+            "maxRangeM": 5.2,
+            "reachM": 4.8,
+            "arcDeg": 70,
+            "knockback": 15,
+            "liftMps": 5,
+            "downS": 1.1
+          },
+          {
+            "kind": "charge",
+            "telegraphS": 0.85,
+            "recoveryS": 0.6,
+            "cooldownS": 0.3,
+            "damage": 30,
+            "minRangeM": 6,
+            "speedMps": 18,
+            "distanceM": 30,
+            "reachM": 1.7,
+            "lockS": 0.3,
+            "knockback": 17,
+            "liftMps": 5.5,
+            "downS": 1.3,
+            "wallStunS": 2.6,
+            "vulnerableMult": 1.5
+          },
+          {
+            "kind": "fan",
+            "telegraphS": 0.95,
+            "recoveryS": 0.5,
+            "cooldownS": 0.3,
+            "damage": 18,
+            "minRangeM": 5,
+            "projectileCount": 3,
+            "spreadDeg": 26,
+            "projectileSpeed": 17,
+            "projectileLifetimeS": 4,
+            "visualScale": 3.4,
+            "projectileTags": ["#fire", "#heavy"],
+            "friendlyFire": true,
+            "statuses": [
+              {
+                "id": "burning",
+                "durationS": 3
+              }
+            ],
+            "explode": {
+              "radiusM": 2.8,
+              "damage": 14
+            }
+          },
+          {
+            "kind": "leap",
+            "telegraphS": 0.7,
+            "recoveryS": 0.8,
+            "cooldownS": 0.3,
+            "damage": 30,
+            "minRangeM": 6,
+            "maxRangeM": 26,
+            "airS": 0.95,
+            "heightM": 4.6,
+            "radiusM": 4.2,
+            "knockback": 13,
+            "liftMps": 5,
+            "downS": 1
+          },
+          {
+            "kind": "wave",
+            "telegraphS": 0.95,
+            "recoveryS": 0.8,
+            "cooldownS": 0.4,
+            "damage": 20,
+            "radiusM": 24,
+            "speedMps": 15,
+            "clearM": 0.55,
+            "knockback": 12,
+            "liftMps": 4.5,
+            "downS": 1.5
+          },
+          {
+            "kind": "summon",
+            "telegraphS": 1.2,
+            "recoveryS": 0.4,
+            "cooldownS": 0.4,
+            "damage": 0,
+            "enemyId": "flamer",
+            "count": 1,
+            "maxMinions": 1,
+            "placement": "spawnPoints",
+            "radiusM": 5
+          },
+          {
+            "kind": "summon",
+            "telegraphS": 1.2,
+            "recoveryS": 0.4,
+            "cooldownS": 0.4,
+            "damage": 0,
+            "enemyId": "gunner",
+            "count": 2,
+            "maxMinions": 2,
+            "placement": "spawnPoints",
+            "radiusM": 5
+          }
+        ]
+      }
+    ]
+  }
+}

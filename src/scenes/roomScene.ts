@@ -280,6 +280,20 @@ export interface RoomSceneOptions {
 /** Tag obrażeń, którymi cisza po zwycięstwie rozpada pozostałych wrogów pokoju. */
 const VICTORY_HOLD_TAG = '#victory_hold';
 
+/** Wzorce wymuszane komendą `boss pattern`. */
+const BOSS_PATTERNS = [
+  'summon',
+  'shield',
+  'swarm',
+  'malfunction',
+  'fan',
+  'slam',
+  'swipe',
+  'charge',
+  'leap',
+  'wave',
+] as const;
+
 /** Jeden pokój runu: osobny świat i skład walki zgodny z Areną. */
 export class RoomScene implements Scene {
   readonly id: string = 'room';
@@ -3313,23 +3327,27 @@ export class RoomScene implements Scene {
           this.hackBroadcast() ? 'Przejęto sygnał.' : 'Sygnał już przejęty.',
       );
     if (this.layout.inmates?.length)
-      register('inmates alarm', 'inmates alarm — hałas w miejscu gracza', () => {
-        const t = this.ctx.tuning.civilians;
-        const { position } = this.player.getState();
-        this.inmateView?.alarm(position, t.hearShotM, t.proneCalmS);
-        return 'Więźniowie usłyszeli strzał.';
-      });
-      register('inmates time', 'inmates time <sekundy|live>', (args) => {
-        if (args.length === 1 && args[0] === 'live') {
-          this.inmateReviewTimeS = undefined;
-          return 'Animacja więźniów: czas sceny.';
-        }
-        const time = Number(args[0]);
-        if (args.length !== 1 || !Number.isFinite(time) || time < 0)
-          return 'inmates time <sekundy|live>';
-        this.inmateReviewTimeS = time;
-        return `Czas więźniów: ${time} s`;
-      });
+      register(
+        'inmates alarm',
+        'inmates alarm — hałas w miejscu gracza',
+        () => {
+          const t = this.ctx.tuning.civilians;
+          const { position } = this.player.getState();
+          this.inmateView?.alarm(position, t.hearShotM, t.proneCalmS);
+          return 'Więźniowie usłyszeli strzał.';
+        },
+      );
+    register('inmates time', 'inmates time <sekundy|live>', (args) => {
+      if (args.length === 1 && args[0] === 'live') {
+        this.inmateReviewTimeS = undefined;
+        return 'Animacja więźniów: czas sceny.';
+      }
+      const time = Number(args[0]);
+      if (args.length !== 1 || !Number.isFinite(time) || time < 0)
+        return 'inmates time <sekundy|live>';
+      this.inmateReviewTimeS = time;
+      return `Czas więźniów: ${time} s`;
+    });
     if (this.layout.aquariums?.length)
       register('aquarium time', 'aquarium time <sekundy|live>', (args) => {
         if (args[0] === 'live') {
@@ -3687,19 +3705,12 @@ export class RoomScene implements Scene {
     });
     register(
       'boss pattern',
-      'boss pattern summon|shield|swarm|malfunction|fan|slam — wymuś wzorzec bossa',
+      `boss pattern ${BOSS_PATTERNS.join('|')} — wymuś wzorzec bossa`,
       (args) => {
-        const kind = args[0];
-        return args.length === 1 &&
-          (kind === 'summon' ||
-            kind === 'shield' ||
-            kind === 'swarm' ||
-            kind === 'malfunction' ||
-            kind === 'fan' ||
-            kind === 'slam') &&
-          this.boss?.forcePattern(kind)
+        const kind = BOSS_PATTERNS.find((name) => name === args[0]);
+        return args.length === 1 && kind && this.boss?.forcePattern(kind)
           ? `Wzorzec bossa: ${kind}`
-          : 'Podaj summon, shield, swarm, malfunction, fan lub slam i żywego bossa gotowego do wzorca.';
+          : `Podaj ${BOSS_PATTERNS.join(', ')} i żywego bossa gotowego do wzorca.`;
       },
     );
     register('wave', 'wave <n> — skok do fali', (args) => {

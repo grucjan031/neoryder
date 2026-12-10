@@ -891,6 +891,27 @@ Sługi (`bossMinion: true` — poza falami areny i bramką TTK):
   wężykiem (`weaveRadS`), wybucha w `triggerM` (6 obrażeń w 1,8 m, zdarzenie `explosion`)
   albo po `fuseS` = 9 s. Da się go zestrzelić i chwycić mocą.
 
+## GOLIAT — mutant z laboratorium (boss3)
+
+Boss runu na mapie `boss3`. Dane: `src/data/enemies/goliat.json` (1450 HP, 7,6 m/s, trzy fazy).
+Widok: `src/render/mutantView.ts`, pozy w czystej funkcji `mutantPose`, strojenie `render.mutant`,
+model `enemy_goliat.glb` z `tools/models/goliat.py`.
+
+| Wzorzec                  | Działanie                                                            | Odpowiedź gracza                     |
+| ------------------------ | -------------------------------------------------------------------- | ------------------------------------ |
+| `swipe`                  | sierpowy w łuku; wariant z `downS > 0` (oburącz) przewraca           | wyjście poza czerwone pole, unik     |
+| `charge`                 | taran po torze; ściana lub filar kończy go ogłuszeniem (`wallStunS`) | ustawić się przed filarem i uskoczyć |
+| `leap`                   | skok w miejsce gracza, fala przy lądowaniu                           | wyjść z pola                         |
+| `wave`                   | pierścień Rezonansu po podłodze, przewraca                           | przeskoczyć                          |
+| `fan` z `#fire` `#heavy` | kula ognia: wybuch i podpalenie                                      | osłona; zwabić kulę w żołnierzy      |
+| `summon`                 | wezwanie żołnierzy Kurogane                                          | zabić albo wystawić na ciosy GOLIATA |
+
+- Ciosy i kule (`friendlyFire`) ranią też żołnierzy, a ogień ich podpala.
+- `boss.escort`: obstawa od początku walki. `boss.approach`: bieg do celu między wzorcami, omija
+  przeszkody. Gdy cel stoi wyżej niż `highM` (pomost), boss odchodzi na `retreatM` i tylko rzuca
+  ogniem albo wzywa wsparcie.
+- `minRangeM`/`maxRangeM` ograniczają odległość, z której wzorzec może się zacząć.
+
 ## Kontrola modeli CC0 w 30 sekund
 
 `?scene=ai-test&debug=1`, `god`, `kill all`; następnie

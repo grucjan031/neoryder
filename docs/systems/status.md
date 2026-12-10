@@ -47,6 +47,9 @@ i `clear`. Śmierć (`enemy_killed`, `player_died`) i `entity_despawned` czyszcz
 statusy celu. `reset()` (nowy run) usuwa wszystko bez zdarzeń i zdejmuje
 modyfikatory. Zapytania: `has`, `stacks`, `remaining`, `list` (HUD, debug).
 
+Status nałożony ogniem sojuszniczym (`FRIENDLY_FIRE_TAG`, np. kula ognia GOLIATA w żołnierza) nie ma
+źródła, dlatego jego obrażenia w czasie działają na wroga mimo wspólnej drużyny.
+
 ## Zagłuszenie — Z16
 
 `jammed` (Zagłuszenie): jeden stos, bez tików i modyfikatorów statystyk.

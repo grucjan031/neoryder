@@ -800,6 +800,12 @@ export const tuning = {
     bobStride: 2.4,
     landingDipPerSpeed: 0.012,
     landingDipMax: 0.16,
+    /** Przewrócenie gracza: wysokość oczu, przechył i tempo upadku oraz wstawania. */
+    knockedEyeScale: 0.24,
+    knockedRollDeg: 24,
+    knockedFallRate: 11,
+    knockedRiseRate: 6,
+    knockedRiseS: 0.35,
     landingRecoverRate: 9,
     /** Szybkość uginania kamery przy lądowaniu (1/s): dip goni cel zamiast skoku w jednej klatce. */
     landingAttackRate: 45,
@@ -906,6 +912,31 @@ export const tuning = {
       beamOpacity: 0.035,
       hitGlitch: 0.25,
       glitchDecay: 1.6,
+    },
+
+    /** Wygląd GOLIATA, mutanta z laboratorium (`src/render/mutantView.ts`). */
+    mutant: {
+      skinColor: '#b9c79a',
+      burntColor: '#8d8078',
+      clothColor: '#39405a',
+      metalColor: '#78849a',
+      rubberColor: '#262b36',
+      plateColor: '#9aa4b4',
+      toothColor: '#e6dfc4',
+      emberColor: '#ff8a1c',
+      fireCoreColor: '#ffe2a0',
+      serumColor: '#6dff4a',
+      dustColor: '#9aa0aa',
+      strideM: 4.4,
+      /** Tempo dochodzenia do pozy (1/s): cios, bieg, zapowiedź i powrót. */
+      strikeRate: 26,
+      runRate: 18,
+      easeRate: 9,
+      heatBase: 0.45,
+      heatPerPhase: 0.45,
+      emberCount: 90,
+      emberPerS: 9,
+      dustCount: 120,
     },
 
     simulation: {
@@ -1128,6 +1159,11 @@ export const tuning = {
     capsuleHeight: 1.8,
     capsuleRadius: 0.35,
     eyeHeight: 1.65,
+    /** Przewrócenie: tarcie na ziemi i w locie (1/s), najwcześniejszy zryw, odporność po wstaniu. */
+    knockedDrag: 4.5,
+    knockedAirDrag: 0.6,
+    knockedDashAfterS: 0.55,
+    knockedImmuneS: 1.2,
     stepHeight: 0.35,
     maxSlopeDeg: 45,
     lookSensitivity: 0.0022,
@@ -1870,6 +1906,10 @@ export const tuning = {
     shieldBreakShakeS: 0.3,
     stunKnockback: 6,
     knockdownStunS: 1.1,
+    /** Boss3: wstrząs przy uderzeniu w ścianę, lądowaniu i fali; zasięg omijania przeszkód w biegu. */
+    bossImpactShake: 0.65,
+    bossImpactShakeS: 0.5,
+    bossLookAheadM: 3.2,
     knockbackLiftRatio: 0.22,
     knockbackMaxLiftSpeed: 4.5,
     wallSlamMinSpeed: 4,

@@ -12,6 +12,7 @@ import {
 import { DroneView } from './droneView';
 import { EnemyView, loadEnemyModel } from './enemyView';
 import { TurretView } from './turretView';
+import { MutantView } from '../render/mutantView';
 import { ScrapMechView } from '../render/scrapMechView';
 import type { Enemy } from './types';
 import type { EventBus } from '../core/events';
@@ -105,20 +106,22 @@ export function createEnemyView(
   const view =
     enemy.definition.boss?.view === 'scrapMech'
       ? new ScrapMechView(enemy, bus)
-      : enemy.definition.kind === 'swarmNest'
-        ? new NullView()
-        : enemy.definition.kind === 'beamTurret'
-          ? new LaserTurretView(enemy)
-          : enemy.definition.view === 'spider'
-            ? new SpiderView(enemy)
-            : enemy.definition.view === 'sentinelMech'
-              ? new SentinelMechView(enemy)
-              : enemy.definition.kind === 'turret'
-                ? new TurretView(enemy, loadModels)
-                : enemy.definition.kind === 'drone' ||
-                    enemy.definition.kind === 'hacker'
-                  ? new DroneView(enemy, loadModels, bus)
-                  : new EnemyView(enemy, loadModels, bus);
+      : enemy.definition.boss?.view === 'mutant'
+        ? new MutantView(enemy, bus)
+        : enemy.definition.kind === 'swarmNest'
+          ? new NullView()
+          : enemy.definition.kind === 'beamTurret'
+            ? new LaserTurretView(enemy)
+            : enemy.definition.view === 'spider'
+              ? new SpiderView(enemy)
+              : enemy.definition.view === 'sentinelMech'
+                ? new SentinelMechView(enemy)
+                : enemy.definition.kind === 'turret'
+                  ? new TurretView(enemy, loadModels)
+                  : enemy.definition.kind === 'drone' ||
+                      enemy.definition.kind === 'hacker'
+                    ? new DroneView(enemy, loadModels, bus)
+                    : new EnemyView(enemy, loadModels, bus);
   const heal = enemy.definition.heal
     ? new HealBeamView(enemy, view.root)
     : undefined;

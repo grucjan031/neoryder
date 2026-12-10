@@ -847,7 +847,7 @@ export interface ProjectileSystem {
   /** Przechwytywanie trafień przed obrażeniami (parowanie #10). true = przejęte. */
   addInterceptor(fn: (hit: ProjectileHit) => boolean): () => void;
   step(dt: number): void;                              // sweep, trafienia przez DamageSystem.deal
-  forEachActive(cb: (id: EntityId, pos: Vec3, dir: Vec3, team: Team) => void): void; // dla renderu (InstancedMesh)
+  forEachActive(cb: (id: EntityId, pos: Vec3, dir: Vec3, team: Team, visualScale: number, fireball: boolean) => void): void; // dla renderu (InstancedMesh)
 }
 
 // src/render/materials.ts
@@ -1597,6 +1597,10 @@ currency_changed: { currency: 'credits'; amount: number; delta: number };
 shop_purchase: { item: string; kind: 'implant' | 'heal'; price: number };
 rest_used: { choice: 'heal' | 'upgrade'; implant: string | null };
 boss_spawned: { id: EntityId; name: string; maxHealth: number; phaseThresholds: number[] };
+// boss3: przewrócenie gracza, uderzenie szarży w przeszkodę i lądowanie po skoku
+player_knocked: { id: EntityId; dir: Vec3; speed: number; lift: number; downS: number };
+boss_wall_impact: { id: EntityId; point: Vec3 };
+boss_landed: { id: EntityId; point: Vec3; radiusM: number };
 boss_phase: { id: EntityId; phase: number; phases: number };
 boss_shield: { id: EntityId; current: number; max: number };
 run_ended: { outcome: 'victory' | 'death'; summary: RunSummary };

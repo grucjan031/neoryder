@@ -1,6 +1,6 @@
 import { deathDirection, deathDuration } from './enemyDeath';
 import { arrivalSpeed, updateBodyPose } from './locomotion';
-import { Health } from '../combat/damage';
+import { FRIENDLY_FIRE_TAG, Health } from '../combat/damage';
 import type { DamageInfo } from '../combat/damage';
 import { STUNNED } from '../combat/status/statusSystem';
 import type { GameContext } from '../core/context';
@@ -18,6 +18,7 @@ import type {
   BossPattern,
   EnemyDefinition,
   FanPattern,
+  KnockPattern,
   MalfunctionPattern,
   ShieldPattern,
   SummonPattern,
@@ -132,6 +133,22 @@ export class Boss implements Enemy {
   }
   private stunS = 0;
   private vulnerableS = 0;
+  private escorted = false;
+  /** Szarża lub skok w toku: kierunek, przebyta droga, trafieni. */
+  private rush?: {
+    yaw: number;
+    doneM: number;
+    from: Vec3;
+    to: Vec3;
+    hit: Set<number>;
+  };
+  private ring?: {
+    pattern: Extract<BossPattern, { kind: 'wave' }>;
+    center: Vec3;
+    radiusM: number;
+    damage: number;
+    hit: Set<number>;
+  };
 
   constructor(
     private readonly ctx: Pick<GameContext, 'bus' | 'rng' | 'tuning'>,
@@ -219,6 +236,7 @@ export class Boss implements Enemy {
       ctx.bus.on('enemy_killed', ({ id, dir, tags }) => {
         if (id === this.id) {
           this.releaseHold();
+          this.ring = this.current.ring = undefined;
           this.pushMotion = undefined;
           this.setPattern(null);
           this.resetShield();
@@ -283,12 +301,17 @@ export class Boss implements Enemy {
   /** Wzorzec trafia też do snapshotu, żeby widok dopasował animację do czasów ataku. */
   private setPattern(pattern: BossPattern | null): void {
     this.pattern = pattern;
+    this.rush = undefined;
+    this.current.airM = undefined;
     this.current.field = undefined;
     this.current.attack = pattern
       ? {
           kind: pattern.kind,
           telegraphS: pattern.telegraphS,
           recoveryS: pattern.recoveryS,
+          ...(pattern.kind === 'swipe' && pattern.downS > 0
+            ? { heavy: true }
+            : {}),
         }
       : undefined;
   }
@@ -334,7 +357,36 @@ export class Boss implements Enemy {
     return true;
   }
 
-  private eligible(pattern: BossPattern): boolean {
+  /** Cel na pomoście: ciosy, szarża i fala go nie sięgną. */
+  private targetHigh(): boolean {
+    const highM = this.data.approach?.highM;
+    const target = this.deps.getTarget();
+    return (
+      highM !== undefined &&
+      !!target &&
+      target.position.y - this.current.position.y > highM
+    );
+  }
+
+  private eligible(pattern: BossPattern, ranged = true): boolean {
+    const target = this.deps.getTarget();
+    if (ranged && target) {
+      const distance = Math.hypot(
+        target.position.x - this.current.position.x,
+        target.position.z - this.current.position.z,
+      );
+      if (
+        distance < (pattern.minRangeM ?? 0) ||
+        distance > (pattern.maxRangeM ?? Infinity)
+      )
+        return false;
+      if (
+        this.targetHigh() &&
+        pattern.kind !== 'fan' &&
+        pattern.kind !== 'summon'
+      )
+        return false;
+    }
     if (pattern.kind === 'gridHack') return this.teleportMarkers().length > 0;
     if (pattern.kind === 'summon' || pattern.kind === 'swarm')
       return (
@@ -372,7 +424,37 @@ export class Boss implements Enemy {
     });
   }
 
+  /** Odległość do ściany lub filaru przed bossem, najwyżej `length`. */
+  private clearPath(yaw: number, length: number): number {
+    return this.body?.clearAhead(yaw, length) ?? length;
+  }
+
   private prepareField(pattern: BossPattern): EnemySnapshot['field'] {
+    if (
+      pattern.kind === 'charge' ||
+      pattern.kind === 'leap' ||
+      pattern.kind === 'swipe'
+    ) {
+      const s = this.current;
+      const floor = s.position.y - this.definition.body!.controllerOffset;
+      const center = { ...s.position, y: floor };
+      if (pattern.kind === 'charge')
+        return {
+          kind: 'charge',
+          center,
+          yaw: s.yaw,
+          lengthM: this.clearPath(s.yaw, pattern.distanceM),
+          halfWidthM: pattern.reachM,
+        };
+      if (pattern.kind === 'swipe')
+        return { kind: 'swipe', center, yaw: s.yaw, radiusM: pattern.reachM };
+      return {
+        kind: 'leap',
+        center: this.landing(),
+        yaw: s.yaw,
+        radiusM: pattern.radiusM,
+      };
+    }
     if (pattern.kind !== 'laser' && pattern.kind !== 'gridHack') return;
     const target = this.deps.getTarget();
     if (!target) return;
@@ -436,7 +518,7 @@ export class Boss implements Enemy {
       this.data.phases
         .flatMap((phase) => phase.patterns)
         .find((p) => p.kind === kind);
-    if (!pattern || !this.eligible(pattern)) return false;
+    if (!pattern || !this.eligible(pattern, false)) return false;
     this.startPattern(pattern);
     return true;
   }
@@ -479,6 +561,20 @@ export class Boss implements Enemy {
         z: origin.z + Math.cos(angle) * pattern.radiusM,
       };
     });
+  }
+
+  private spawnEscort(): void {
+    const escort = this.data.escort;
+    const spawn = this.deps.spawnEnemy;
+    if (this.escorted || !escort || !spawn) return;
+    this.escorted = true;
+    for (const point of this.rng
+      .shuffle([...(this.deps.spawnPoints ?? [])])
+      .slice(0, escort.count))
+      this.minions.push({
+        unit: spawn(escort.enemyId, { ...point }),
+        enemyId: escort.enemyId,
+      });
   }
 
   private killMinions(): void {
@@ -656,7 +752,7 @@ export class Boss implements Enemy {
           amount: this.stats.get('damage'),
           tags: ['#laser', '#heavy'],
         });
-    } else if (pattern.kind === 'gridHack') {
+    } else if (pattern.kind === 'gridHack' && field.kind === 'gridHack') {
       if (Math.hypot(dx, dz) <= field.radiusM)
         this.deps.damage.deal(target.id, {
           source: this.id,
@@ -674,6 +770,217 @@ export class Boss implements Enemy {
     }
   }
 
+  /** Miejsce lądowania: podłoga bossa przy celu, nie za ścianą ani w filarze. */
+  private landing(): Vec3 {
+    const p = this.current.position;
+    const target = this.deps.getTarget()?.position ?? p;
+    const dx = target.x - p.x,
+      dz = target.z - p.z;
+    const distance = Math.hypot(dx, dz);
+    const yaw = Math.atan2(dx, dz);
+    const length = Math.min(distance, this.clearPath(yaw, distance));
+    return {
+      x: p.x + Math.sin(yaw) * length,
+      y: p.y - this.definition.body!.controllerOffset,
+      z: p.z + Math.cos(yaw) * length,
+    };
+  }
+
+  /** Cios bossa: gracz dostaje obrażenia i przewrócenie, żołnierze po drodze obrażenia i odrzut. */
+  private strike(
+    pattern: KnockPattern,
+    tags: readonly string[],
+    hit: Set<number>,
+    reaches: (feet: Vec3, radiusM: number) => boolean,
+    from: Vec3 = this.current.position,
+    amount = this.stats.get('damage'),
+  ): void {
+    const away = (p: Vec3): Vec3 => {
+      const x = p.x - from.x,
+        z = p.z - from.z;
+      const length = Math.hypot(x, z);
+      return length > epsilon
+        ? { x: x / length, y: 0, z: z / length }
+        : {
+            x: Math.sin(this.current.yaw),
+            y: 0,
+            z: Math.cos(this.current.yaw),
+          };
+    };
+    const target = this.deps.getTarget();
+    if (target && !hit.has(target.id)) {
+      const player = this.ctx.tuning.player;
+      const feet = {
+        ...target.position,
+        y: target.position.y - (target.height ?? player.capsuleHeight) / 2,
+      };
+      if (reaches(feet, player.capsuleRadius)) {
+        hit.add(target.id);
+        const dir = away(target.position);
+        if (
+          this.deps.damage.deal(target.id, {
+            source: this.id,
+            amount,
+            tags,
+            dir,
+            point: { ...target.position },
+          }) > 0 &&
+          pattern.downS > 0
+        )
+          this.ctx.bus.emit('player_knocked', {
+            id: target.id,
+            dir,
+            speed: pattern.knockback,
+            lift: pattern.liftMps,
+            downS: pattern.downS,
+          });
+      }
+    }
+    if (!('getNeighbors' in this.deps)) return;
+    for (const other of this.deps.getNeighbors?.() ?? []) {
+      if (
+        other.id === this.id ||
+        hit.has(other.id) ||
+        other.removed ||
+        other.current.state === 'dead' ||
+        !reaches(other.current.position, other.definition.body?.radius ?? 0.4)
+      )
+        continue;
+      hit.add(other.id);
+      this.deps.damage.deal(other.id, {
+        source: this.id,
+        amount,
+        tags: [...tags, FRIENDLY_FIRE_TAG],
+        dir: away(other.current.position),
+        knockback: pattern.knockback,
+        point: { ...other.current.position, y: other.current.position.y + 1 },
+      });
+    }
+  }
+
+  private shake(intensity: number, durationS: number): void {
+    this.ctx.bus.emit('camera_shake', { intensity, durationS, dir: null });
+  }
+
+  /** Szarża i skok trwają dłużej niż `swingActiveS`: zwraca prędkość, dopóki ruch trwa. */
+  private stepRush(dt: number): { vx: number; vz: number } | null {
+    const rush = this.rush;
+    const pattern = this.pattern;
+    const s = this.current;
+    if (!rush || this.current.state !== 'swing') return null;
+    const feel = this.ctx.tuning.enemies;
+    const floor = this.definition.body!.controllerOffset;
+    if (pattern?.kind === 'charge') {
+      this.strike(
+        pattern,
+        ['#melee', '#heavy'],
+        rush.hit,
+        (p, r) =>
+          Math.hypot(p.x - s.position.x, p.z - s.position.z) <=
+            pattern.reachM + r &&
+          Math.abs(p.y - s.position.y) < this.definition.body!.height,
+      );
+      const reach = pattern.speedMps * dt * 2;
+      if (this.clearPath(rush.yaw, reach) < reach) {
+        const ahead = this.definition.body!.radius + reach;
+        this.shake(feel.bossImpactShake, feel.bossImpactShakeS);
+        this.ctx.bus.emit('boss_wall_impact', {
+          id: this.id,
+          point: {
+            x: s.position.x + Math.sin(rush.yaw) * ahead,
+            y: s.position.y + this.definition.body!.centerY,
+            z: s.position.z + Math.cos(rush.yaw) * ahead,
+          },
+        });
+        this.openCounter(
+          pattern.wallStunS,
+          pattern.wallStunS,
+          pattern.vulnerableMult,
+        );
+        return { vx: 0, vz: 0 };
+      }
+      rush.doneM += pattern.speedMps * dt;
+      if (rush.doneM >= pattern.distanceM) {
+        this.transition('recovery');
+        return null;
+      }
+      return {
+        vx: Math.sin(rush.yaw) * pattern.speedMps,
+        vz: Math.cos(rush.yaw) * pattern.speedMps,
+      };
+    }
+    if (pattern?.kind === 'leap') {
+      const k = Math.min(1, s.stateTimeS / pattern.airS);
+      s.airM = 4 * pattern.heightM * k * (1 - k);
+      const feet = {
+        x: rush.from.x + (rush.to.x - rush.from.x) * k,
+        y: rush.to.y + floor,
+        z: rush.from.z + (rush.to.z - rush.from.z) * k,
+      };
+      this.body?.teleport(feet);
+      s.position = { ...feet };
+      if (k < 1) return { vx: 0, vz: 0 };
+      s.airM = undefined;
+      this.shake(feel.bossImpactShake, feel.bossImpactShakeS);
+      this.strike(
+        pattern,
+        ['#melee', '#heavy'],
+        rush.hit,
+        (p, r) =>
+          Math.hypot(p.x - s.position.x, p.z - s.position.z) <=
+            pattern.radiusM + r && p.y - s.position.y < pattern.radiusM / 2,
+      );
+      this.ctx.bus.emit('boss_landed', {
+        id: this.id,
+        point: { ...feet, y: rush.to.y },
+        radiusM: pattern.radiusM,
+      });
+      this.transition('recovery');
+      return null;
+    }
+    return null;
+  }
+
+  private stepRing(dt: number): void {
+    const ring = this.ring;
+    if (!ring) return;
+    const before = ring.radiusM;
+    ring.radiusM += ring.pattern.speedMps * dt;
+    this.strike(
+      ring.pattern,
+      ['#power'],
+      ring.hit,
+      (p, r) => {
+        const d = Math.hypot(p.x - ring.center.x, p.z - ring.center.z);
+        const y = p.y - ring.center.y;
+        return (
+          d >= before - r &&
+          d <= ring.radiusM + r &&
+          y > -ring.pattern.clearM &&
+          y < ring.pattern.clearM
+        );
+      },
+      ring.center,
+      ring.damage,
+    );
+    if (ring.radiusM >= ring.pattern.radiusM) this.ring = undefined;
+    this.current.ring = this.ring
+      ? {
+          center: ring.center,
+          radiusM: ring.radiusM,
+          maxM: ring.pattern.radiusM,
+        }
+      : undefined;
+  }
+
+  /** Kurs omijający ściany: najmniejsze odchylenie, przy którym droga jest wolna. */
+  private heading(yaw: number): number {
+    const look = this.ctx.tuning.enemies.bossLookAheadM;
+    for (const offset of [0, 0.4, -0.4, 0.8, -0.8, 1.2, -1.2, 1.6, -1.6])
+      if (this.clearPath(yaw + offset, look) >= look) return yaw + offset;
+    return yaw;
+  }
+
   private attack(): void {
     const pattern = this.pattern;
     if (!pattern) return;
@@ -687,6 +994,43 @@ export class Boss implements Enemy {
     const target = this.deps.getTarget();
     if (!target) return;
     const p = this.current.position;
+    if (pattern.kind === 'charge' || pattern.kind === 'leap') {
+      const field = this.current.field;
+      this.rush = {
+        yaw: field && 'yaw' in field ? field.yaw : this.current.yaw,
+        doneM: 0,
+        from: { ...p },
+        to: field ? { ...field.center } : this.landing(),
+        hit: new Set(),
+      };
+      return;
+    }
+    if (pattern.kind === 'swipe')
+      return this.strike(pattern, ['#melee', '#heavy'], new Set(), (q, r) => {
+        const x = q.x - p.x,
+          z = q.z - p.z;
+        const d = Math.hypot(x, z);
+        return (
+          d <= pattern.reachM + r &&
+          Math.abs(q.y - p.y) < this.definition.body!.height &&
+          (d < this.definition.body!.radius + r ||
+            (x * Math.sin(this.current.yaw) + z * Math.cos(this.current.yaw)) /
+              d >=
+              Math.cos((pattern.arcDeg * Math.PI) / 360))
+        );
+      });
+    if (pattern.kind === 'wave') {
+      this.ring = {
+        pattern,
+        center: { ...p, y: p.y - this.definition.body!.controllerOffset },
+        radiusM: this.definition.body!.radius,
+        damage: this.stats.get('damage'),
+        hit: new Set(),
+      };
+      const feel = this.ctx.tuning.enemies;
+      this.shake(feel.bossImpactShake, feel.bossImpactShakeS);
+      return;
+    }
     if (pattern.kind === 'push' || pattern.kind === 'grab') {
       const origin = { ...p, y: p.y + this.data.muzzle.y };
       const point = target.position;
@@ -785,7 +1129,13 @@ export class Boss implements Enemy {
           ? 0
           : i / (pattern.projectileCount - 1) - 0.5;
       const angle = center + (offset * pattern.spreadDeg * Math.PI) / 180;
-      this.fireShot(pattern, 'enemy', origin, angle, pitch);
+      this.fireShot(
+        pattern,
+        pattern.friendlyFire ? 'neutral' : 'enemy',
+        origin,
+        angle,
+        pitch,
+      );
     }
     this.current.shotTimeS = 0;
   }
@@ -822,14 +1172,23 @@ export class Boss implements Enemy {
       speed: pattern.projectileSpeed,
       damage: this.stats.get('damage'),
       lifetimeS: pattern.projectileLifetimeS,
-      tags: pattern.projectileTags ?? ['#gun'],
+      tags: [
+        ...(pattern.projectileTags ?? ['#gun']),
+        ...(pattern.friendlyFire ? [FRIENDLY_FIRE_TAG] : []),
+      ],
+      ...(pattern.statuses ? { statuses: pattern.statuses } : {}),
       ...(pattern.visualScale ? { visualScale: pattern.visualScale } : {}),
       ...(pattern.explode
         ? {
             explode: {
               radiusM: pattern.explode.radiusM,
               damage: pattern.explode.damage,
-              tags: ['#explosion', ...(pattern.projectileTags ?? ['#gun'])],
+              tags: [
+                '#explosion',
+                ...(pattern.projectileTags ?? ['#gun']),
+                ...(pattern.friendlyFire ? [FRIENDLY_FIRE_TAG] : []),
+              ],
+              ...(pattern.statuses ? { statuses: pattern.statuses } : {}),
             },
           }
         : {}),
@@ -975,6 +1334,8 @@ export class Boss implements Enemy {
     this.counterPending = false;
     this.tickShield(dt);
     this.tickMotion(dt);
+    this.stepRing(dt);
+    this.spawnEscort();
     let vx = 0,
       vz = 0;
     if (this.shiftS > epsilon) {
@@ -1002,9 +1363,36 @@ export class Boss implements Enemy {
           s.aim = aimedPoint(s.position, target.position, this.spread);
         const delta = Math.atan2(Math.sin(yaw - s.yaw), Math.cos(yaw - s.yaw));
         const turn = ((this.definition.turnRateDegS * Math.PI) / 180) * dt;
-        s.yaw += Math.max(-turn, Math.min(turn, delta));
+        const locked =
+          !!this.rush ||
+          (this.pattern?.kind === 'charge' &&
+            s.state === 'telegraph' &&
+            s.stateTimeS >= this.pattern.telegraphS - this.pattern.lockS);
+        if (!locked) {
+          s.yaw += Math.max(-turn, Math.min(turn, delta));
+          if (
+            s.state === 'telegraph' &&
+            (this.pattern?.kind === 'charge' || this.pattern?.kind === 'swipe')
+          )
+            s.field = this.prepareField(this.pattern);
+        }
         if (s.state === 'stunned') this.transition('idle');
-        if (s.state === 'idle' || s.state === 'chase') {
+        const rush = this.stepRush(dt);
+        const approach = this.data.approach;
+        const high = this.targetHigh();
+        if (rush) ({ vx, vz } = rush);
+        else if (
+          approach &&
+          (s.state === 'idle' || s.state === 'chase') &&
+          (high ? distance < approach.retreatM : distance > approach.rangeM) &&
+          !(s.state === 'chase' && s.stateTimeS >= approach.maxS)
+        ) {
+          if (s.state !== 'chase') this.transition('chase');
+          const course = this.heading(high ? yaw + Math.PI : yaw);
+          const speed = this.stats.get('moveSpeed');
+          vx = Math.sin(course) * speed;
+          vz = Math.cos(course) * speed;
+        } else if (s.state === 'idle' || s.state === 'chase') {
           if (distance <= this.definition.attackRange) this.begin();
           else {
             if (s.state !== 'chase') this.transition('chase');
@@ -1027,6 +1415,7 @@ export class Boss implements Enemy {
           this.attack();
         } else if (
           s.state === 'swing' &&
+          !this.rush &&
           s.stateTimeS + epsilon >= this.definition.swingActiveS
         )
           this.transition('recovery');

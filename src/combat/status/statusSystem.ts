@@ -1,5 +1,6 @@
 import type { EntityId, EventBus } from '../../core/events';
 import type { Vec3 } from '../../core/math';
+import { FRIENDLY_FIRE_TAG } from '../damage/types';
 import type { DamageSystem } from '../damage';
 import type { StatusApplication } from '../damage/types';
 import { statusDefinitions } from './statusSchema';
@@ -58,7 +59,16 @@ export class StatusSystem implements StatusQuery {
       bus.on('damage_dealt', (event) => {
         if (!event.statuses || !(event.amount > 0) || event.killed) return;
         for (const app of event.statuses)
-          this.apply(event.target, app, event.source, event.powerId);
+          this.apply(
+            event.target,
+            app,
+            // Ogień przyjacielski: bez źródła, inaczej drużyny zablokują obrażenia w czasie.
+            event.tags.includes(FRIENDLY_FIRE_TAG) &&
+              !this.damage.canDamage(event.source, event.target)
+              ? null
+              : event.source,
+            event.powerId,
+          );
       }),
       bus.on('enemy_killed', ({ id }) => this.clear(id)),
       bus.on('player_died', ({ id }) => this.clear(id)),

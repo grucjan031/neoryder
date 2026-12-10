@@ -762,10 +762,20 @@ export class ProjectileSystem {
       dir: Vec3,
       team: Team,
       visualScale: number,
+      /** Ciężki wybuchowy pocisk `#fire` rysowany jako kula ognia. */
+      fireball: boolean,
     ) => void,
   ): void {
     for (const p of this.pool)
-      if (p.id !== null) cb(p.id, p.pos, p.dir, p.team, p.visualScale);
+      if (p.id !== null)
+        cb(
+          p.id,
+          p.pos,
+          p.dir,
+          p.team,
+          p.visualScale,
+          !!p.explode && p.tags.includes('#fire') && p.tags.includes('#heavy'),
+        );
   }
 
   get activeCount(): number {

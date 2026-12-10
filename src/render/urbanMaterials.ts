@@ -80,6 +80,19 @@ const metroKinds = [
   'met_rubber_floor',
 ] as const;
 
+const goliatKinds = [
+  'gol_floor',
+  'gol_wall',
+  'gol_concrete',
+  'gol_shell',
+  'gol_steel',
+  'gol_dark',
+  'gol_amber',
+  'gol_clone',
+  'gol_fluid',
+  'gol_pad',
+] as const;
+
 const biosphereKinds = [
   'bio_moss',
   'bio_path',
@@ -247,6 +260,7 @@ const portLooks = z
       ...vaultKinds,
       ...barracksKinds,
       ...biosphereKinds,
+      ...goliatKinds,
       ...clubKinds,
       ...junkKinds,
       ...fusionKinds,
@@ -279,6 +293,9 @@ const portLooks = z
         ...labKinds,
         ...offKinds,
         ...residenceKinds,
+        'gol_floor',
+        'gol_wall',
+        'gol_concrete',
         'bio_moss',
         'bio_path',
         'bio_bark',
@@ -342,6 +359,7 @@ export const urbanKinds = [
   ...vaultKinds,
   ...barracksKinds,
   ...biosphereKinds,
+  ...goliatKinds,
   ...clubKinds,
   ...junkKinds,
   ...fusionKinds,

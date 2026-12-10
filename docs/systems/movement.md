@@ -139,46 +139,46 @@ włączenia zeruje dash, slide i prędkość poziomą.
 
 Wszystkie są dostępne w lil-gui i odczytywane na bieżąco, także geometria kapsuły.
 
-| Parametr              | Domyślnie | Znaczenie                                              |
-| --------------------- | --------- | ------------------------------------------------------ |
-| walkSpeed             | 7         | Docelowa prędkość chodu, m/s                           |
-| sprintSpeed           | 11        | Docelowa prędkość sprintu, m/s                         |
-| groundAccel           | 90        | Przyspieszenie i zmiana kierunku na ziemi, m/s²        |
-| airAccel              | 30        | Przyspieszenie i zmiana kierunku w locie, m/s²         |
-| groundFriction        | 12        | Współczynnik hamowania wykładniczego, 1/s              |
-| jumpVelocity          | 8         | Prędkość zwykłego skoku, m/s                           |
-| doubleJumpVelocity    | 7.5       | Prędkość podwójnego skoku, m/s                         |
-| coyoteTimeMs          | 100       | Okno zwykłego skoku po krawędzi, ms                    |
-| jumpBufferMs          | 120       | Czas ważności naciśnięcia skoku, ms                    |
-| slideBufferMs         | 140       | Bufor `crouch` wciśniętego w powietrzu przed lądowaniem, ms |
-| dashBufferMs          | 100       | Bufor `dash` wciśniętego tuż przed końcem odnowienia, ms |
-| airPreserveMomentum   | 1         | 1 = pęd ponad prędkość docelową nie jest hamowany w locie (0 = stare zachowanie) |
-| airDrag               | 0.4       | Łagodne tłumienie nadmiaru pędu w locie, 1/s           |
-| slideSlopeAccelScale  | 0.85      | Napęd ślizgu stokiem: `|g|·skala·(poziomy składnik normalnej)`, 0 = wyłączony |
-| slideDownhillMinSlope | 0.12      | Minimalne nachylenie (sin), od którego zjazd wydłuża ślizg |
-| slideDownhillMaxS     | 3         | Maksymalny czas ślizgu przy zjeździe po stoku, s       |
-| groundProbeUpM        | 0.2       | Wysokość startu promienia sondującego podłoże, m       |
-| wallVelocityProjection| 1         | 1 = prędkość skierowana w ścianę jest obcinana po zderzeniu |
-| apexSpeedThreshold    | 1.8       | Pasmo `|vy|` (m/s) wokół szczytu skoku                 |
-| apexGravityMult       | 0.8       | Mnożnik grawitacji w szczycie skoku (zawis), 1 = wyłączony |
-| fallGravityMult       | 1         | Mnożnik grawitacji w opadaniu (audyt zaleca 1,18)      |
-| jumpCutGravityMult    | 1         | Mnożnik grawitacji po puszczeniu skoku w górę (audyt zaleca 1,5) |
-| capsuleHeight         | 1.8       | Całkowita wysokość kapsuły, m                          |
-| capsuleRadius         | 0.35      | Promień kapsuły, m                                     |
-| eyeHeight             | 1.65      | Wysokość kamery nad spodem kapsuły, m                  |
-| stepHeight            | 0.35      | Maksymalna wysokość automatycznego stopnia, m          |
-| maxSlopeDeg           | 45        | Granica wspinania i początek zsuwania, stopnie         |
-| lookSensitivity       | 0.0022    | Bazowy obrót, rad/piksel                               |
-| maxPitchDeg           | 89        | Symetryczny limit pitch, stopnie                       |
-| controllerOffset      | 0.02      | Odstęp kapsuły od przeszkód, m                         |
-| stepMinWidth          | 0.2       | Minimalna szerokość miejsca za stopniem, m             |
-| snapToGroundDistance  | 0.3       | Zasięg przyciągania do podłoża, m                      |
-| groundStickSpeed      | 2         | Minimalna prędkość próby kontaktu w dół na ziemi, m/s  |
-| staminaRegenDelayS    | 0.8       | Opóźnienie regeneracji od ostatniego zużycia, s        |
-| sprintStaminaPerS     | 20        | Koszt faktycznego sprintu na sekundę                   |
-| dashStaminaCost       | 30        | Pełny koszt dashu                                      |
-| doubleJumpStaminaCost | 25        | Pełny koszt każdego skoku w powietrzu                  |
-| sprintMinStamina      | 15        | Po wyczerpaniu sprint wraca dopiero powyżej tego progu |
+| Parametr               | Domyślnie | Znaczenie                                                                        |
+| ---------------------- | --------- | -------------------------------------------------------------------------------- |
+| walkSpeed              | 7         | Docelowa prędkość chodu, m/s                                                     |
+| sprintSpeed            | 11        | Docelowa prędkość sprintu, m/s                                                   |
+| groundAccel            | 90        | Przyspieszenie i zmiana kierunku na ziemi, m/s²                                  |
+| airAccel               | 30        | Przyspieszenie i zmiana kierunku w locie, m/s²                                   |
+| groundFriction         | 12        | Współczynnik hamowania wykładniczego, 1/s                                        |
+| jumpVelocity           | 8         | Prędkość zwykłego skoku, m/s                                                     |
+| doubleJumpVelocity     | 7.5       | Prędkość podwójnego skoku, m/s                                                   |
+| coyoteTimeMs           | 100       | Okno zwykłego skoku po krawędzi, ms                                              |
+| jumpBufferMs           | 120       | Czas ważności naciśnięcia skoku, ms                                              |
+| slideBufferMs          | 140       | Bufor `crouch` wciśniętego w powietrzu przed lądowaniem, ms                      |
+| dashBufferMs           | 100       | Bufor `dash` wciśniętego tuż przed końcem odnowienia, ms                         |
+| airPreserveMomentum    | 1         | 1 = pęd ponad prędkość docelową nie jest hamowany w locie (0 = stare zachowanie) |
+| airDrag                | 0.4       | Łagodne tłumienie nadmiaru pędu w locie, 1/s                                     |
+| slideSlopeAccelScale   | 0.85      | Napęd ślizgu stokiem: `                                                          | g   | ·skala·(poziomy składnik normalnej)`, 0 = wyłączony |
+| slideDownhillMinSlope  | 0.12      | Minimalne nachylenie (sin), od którego zjazd wydłuża ślizg                       |
+| slideDownhillMaxS      | 3         | Maksymalny czas ślizgu przy zjeździe po stoku, s                                 |
+| groundProbeUpM         | 0.2       | Wysokość startu promienia sondującego podłoże, m                                 |
+| wallVelocityProjection | 1         | 1 = prędkość skierowana w ścianę jest obcinana po zderzeniu                      |
+| apexSpeedThreshold     | 1.8       | Pasmo `                                                                          | vy  | ` (m/s) wokół szczytu skoku                         |
+| apexGravityMult        | 0.8       | Mnożnik grawitacji w szczycie skoku (zawis), 1 = wyłączony                       |
+| fallGravityMult        | 1         | Mnożnik grawitacji w opadaniu (audyt zaleca 1,18)                                |
+| jumpCutGravityMult     | 1         | Mnożnik grawitacji po puszczeniu skoku w górę (audyt zaleca 1,5)                 |
+| capsuleHeight          | 1.8       | Całkowita wysokość kapsuły, m                                                    |
+| capsuleRadius          | 0.35      | Promień kapsuły, m                                                               |
+| eyeHeight              | 1.65      | Wysokość kamery nad spodem kapsuły, m                                            |
+| stepHeight             | 0.35      | Maksymalna wysokość automatycznego stopnia, m                                    |
+| maxSlopeDeg            | 45        | Granica wspinania i początek zsuwania, stopnie                                   |
+| lookSensitivity        | 0.0022    | Bazowy obrót, rad/piksel                                                         |
+| maxPitchDeg            | 89        | Symetryczny limit pitch, stopnie                                                 |
+| controllerOffset       | 0.02      | Odstęp kapsuły od przeszkód, m                                                   |
+| stepMinWidth           | 0.2       | Minimalna szerokość miejsca za stopniem, m                                       |
+| snapToGroundDistance   | 0.3       | Zasięg przyciągania do podłoża, m                                                |
+| groundStickSpeed       | 2         | Minimalna prędkość próby kontaktu w dół na ziemi, m/s                            |
+| staminaRegenDelayS     | 0.8       | Opóźnienie regeneracji od ostatniego zużycia, s                                  |
+| sprintStaminaPerS      | 20        | Koszt faktycznego sprintu na sekundę                                             |
+| dashStaminaCost        | 30        | Pełny koszt dashu                                                                |
+| doubleJumpStaminaCost  | 25        | Pełny koszt każdego skoku w powietrzu                                            |
+| sprintMinStamina       | 15        | Po wyczerpaniu sprint wraca dopiero powyżej tego progu                           |
 
 Geometria wymaga dodatniego promienia i wysokości co najmniej dwukrotności
 promienia, a offset dodatniej wartości. Zmiana rozmiaru nie usuwa istniejących
@@ -283,6 +283,12 @@ Wciśnięcie `dash` (Q) uruchamia poziomy doskok w kierunku wejścia WASD, a bez
 - Wyjście z dashu: w kroku, w którym kończy się `dashS`, prędkość pozioma := `dashDir * dashExitSpeed` (9 m/s, ≥ `slideMinSpeed`, więc po dashu można od razu wejść w slide).
 - Podczas noszenia ładunku (`setCarry`) dash jest zablokowany.
 
+## Przewrócenie gracza (boss3)
+
+Zdarzenie `player_knocked` nadaje prędkość i kładzie gracza na `downS` s (`PlayerState.knocked`).
+Leżący nie steruje ruchem; dash po `knockedDashAfterS` podnosi wcześniej. Po wstaniu działa
+odporność `knockedImmuneS`. Kamera opada i przechyla się według `camera.knocked*`.
+
 ## Slide i przysiad (F1 #04)
 
 - Start: wciśnięcie `crouch` (Ctrl) na ziemi przy prędkości poziomej ≥ `slideMinSpeed` (9 m/s, czyli w praktyce sprint). Prędkość rośnie o `slideBoost` (do `slideMaxSpeed`).
@@ -303,14 +309,14 @@ Wciśnięcie `dash` (Q) uruchamia poziomy doskok w kierunku wejścia WASD, a bez
 
 `src/player/fpsCamera.ts` — czysta logika zwracająca `CameraPose` (pozycja, pitch, yaw, roll, FOV); scena przepisuje ją na kamerę Three.js. Działa na **czasie rzeczywistym klatki** (`Scene.render(alpha, frameDt)`), więc wstrząs trwa też w hitstopie.
 
-| Efekt           | Model                                                                                                                                                                                                                                      | Parametry `tuning.camera`                                          |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------ |
-| Wstrząs         | trauma 0..1 (sumowana, max 1), amplituda = trauma² × `shakeMax`, wygasa liniowo w `durationS`; gładki szum na pitch/yaw/roll i przesunięcie                                                                                                | `shakeMax`, `shakeMaxAngleDeg`, `shakeMaxOffset`, `shakeFrequency` |
-| Źródła wstrząsu | `camera_shake`; `damage_dealt` gdy cel = gracz (trauma = obrażenia / `shakeDamageRef`) lub gdy gracz zadaje cios (× `shakeOnHitScale`)                                                                                                     | `shakeDamageRef`, `shakeOnHitScale`                                |
-| FOV             | cel = `fov` + `sprintFovKick` (gdy `sprinting`) + `slideFovKick` (gdy `sliding`) + `dashFovKick` (gdy `dashS > 0`); kicki znikają przy `Settings.cameraTilt = false`, `fov += (cel − fov)·(1 − e^(−fovLerpRate·dt))`; wynik × `(1 + (aimFovScale − 1)·aim)`, `aimFovScale` domyślnie `player.aim.fovScale`                    | `fov`, `sprintFovKick`, `slideFovKick`, `dashFovKick`, `fovLerpRate`            |
-| Kołysanie       | faza += `v·dt / bobStride · 2π`; aktywne gdy `grounded`, nie slide, `v > 0,5 m/s`; waga → `min(1, v/walkSpeed)` wygładzana `1 − e^(−10·dt)`; `bobY = abs(sin)·bobAmount·waga`, `bobX = cos·bobAmount·0,5·waga`; wyłączane `bobEnabled = 0` | `bobEnabled`, `bobAmount`, `bobStride`                             |
-| Lądowanie       | na `player_landed` z `speed ≥ 3`: `dipTarget = max(dipTarget, min(landingDipMax, speed·landingDipPerSpeed))`; `dipTarget *= e^(−landingRecoverRate·dt)`, a `dip` goni cel z tempem `landingAttackRate` (sprężyna bez przeregulowania, brak skoku w jednej klatce); odejmowane od wysokości oczu. Dla `speed ≥ landingShakeMinSpeed` dodatkowo trauma `landingShakeScale·speed/landingShakeMinSpeed` na `landingShakeS`                                                                 | `landingDipPerSpeed`, `landingDipMax`, `landingRecoverRate`, `landingAttackRate`, `landingShakeMinSpeed`, `landingShakeScale`, `landingShakeS` |
-| Wysokość oczu   | liczona od stóp (`height − (capsuleHeight − eyeHeight)`), wygładzana przy slide i przysiadzie                                                                                                                                              | `eyeLerpRate`                                                      |
+| Efekt           | Model                                                                                                                                                                                                                                                                                                                                                                                                                  | Parametry `tuning.camera`                                                                                                                      |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Wstrząs         | trauma 0..1 (sumowana, max 1), amplituda = trauma² × `shakeMax`, wygasa liniowo w `durationS`; gładki szum na pitch/yaw/roll i przesunięcie                                                                                                                                                                                                                                                                            | `shakeMax`, `shakeMaxAngleDeg`, `shakeMaxOffset`, `shakeFrequency`                                                                             |
+| Źródła wstrząsu | `camera_shake`; `damage_dealt` gdy cel = gracz (trauma = obrażenia / `shakeDamageRef`) lub gdy gracz zadaje cios (× `shakeOnHitScale`)                                                                                                                                                                                                                                                                                 | `shakeDamageRef`, `shakeOnHitScale`                                                                                                            |
+| FOV             | cel = `fov` + `sprintFovKick` (gdy `sprinting`) + `slideFovKick` (gdy `sliding`) + `dashFovKick` (gdy `dashS > 0`); kicki znikają przy `Settings.cameraTilt = false`, `fov += (cel − fov)·(1 − e^(−fovLerpRate·dt))`; wynik × `(1 + (aimFovScale − 1)·aim)`, `aimFovScale` domyślnie `player.aim.fovScale`                                                                                                             | `fov`, `sprintFovKick`, `slideFovKick`, `dashFovKick`, `fovLerpRate`                                                                           |
+| Kołysanie       | faza += `v·dt / bobStride · 2π`; aktywne gdy `grounded`, nie slide, `v > 0,5 m/s`; waga → `min(1, v/walkSpeed)` wygładzana `1 − e^(−10·dt)`; `bobY = abs(sin)·bobAmount·waga`, `bobX = cos·bobAmount·0,5·waga`; wyłączane `bobEnabled = 0`                                                                                                                                                                             | `bobEnabled`, `bobAmount`, `bobStride`                                                                                                         |
+| Lądowanie       | na `player_landed` z `speed ≥ 3`: `dipTarget = max(dipTarget, min(landingDipMax, speed·landingDipPerSpeed))`; `dipTarget *= e^(−landingRecoverRate·dt)`, a `dip` goni cel z tempem `landingAttackRate` (sprężyna bez przeregulowania, brak skoku w jednej klatce); odejmowane od wysokości oczu. Dla `speed ≥ landingShakeMinSpeed` dodatkowo trauma `landingShakeScale·speed/landingShakeMinSpeed` na `landingShakeS` | `landingDipPerSpeed`, `landingDipMax`, `landingRecoverRate`, `landingAttackRate`, `landingShakeMinSpeed`, `landingShakeScale`, `landingShakeS` |
+| Wysokość oczu   | liczona od stóp (`height − (capsuleHeight − eyeHeight)`), wygładzana przy slide i przysiadzie                                                                                                                                                                                                                                                                                                                          | `eyeLerpRate`                                                                                                                                  |
 
 Komenda debug w `player-test`: `shake <0..1> [s]`. Query: `trauma`, `fov`, `sliding`, `crouched`, `height`, `dashCooldown`.
 

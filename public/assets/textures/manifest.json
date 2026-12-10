@@ -4898,5 +4898,175 @@
     "dominantColor": "#e2e4d6",
     "description": "Tablica: ŚCIEŻKI.",
     "bytes": 18004
+  },
+  {
+    "id": "gol_floor",
+    "category": "surfaces",
+    "path": "surfaces/gol_floor.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#879aaa",
+    "description": "Posadzka hali GOLIAT: płyty żywiczne z odpływami i rysami.",
+    "bytes": 45966
+  },
+  {
+    "id": "gol_skin",
+    "category": "surfaces",
+    "path": "surfaces/gol_skin.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#86856b",
+    "description": "Skóra mutanta GOLIAT.",
+    "bytes": 182712
+  },
+  {
+    "id": "gol_wall",
+    "category": "surfaces",
+    "path": "surfaces/gol_wall.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#b7bbbd",
+    "description": "Ściana hali: panele kompozytowe ze szwami.",
+    "bytes": 50754
+  },
+  {
+    "id": "gol_concrete",
+    "category": "surfaces",
+    "path": "surfaces/gol_concrete.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#5e6572",
+    "description": "Żelbet filarów oporowych z pęknięciami.",
+    "bytes": 102160
+  },
+  {
+    "id": "gol_xray",
+    "category": "posters",
+    "path": "posters/gol_xray.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#576689",
+    "description": "Ekran: prześwietlenie mutanta.",
+    "bytes": 95850
+  },
+  {
+    "id": "gol_vitals",
+    "category": "posters",
+    "path": "posters/gol_vitals.webp",
+    "width": 1024,
+    "height": 512,
+    "dominantColor": "#181c26",
+    "description": "Ekran: parametry życiowe.",
+    "bytes": 31804
+  },
+  {
+    "id": "gol_anatomy",
+    "category": "posters",
+    "path": "posters/gol_anatomy.webp",
+    "width": 512,
+    "height": 1024,
+    "dominantColor": "#ebdaa7",
+    "description": "Plakat: anatomia mutanta.",
+    "bytes": 118116
+  },
+  {
+    "id": "gol_hide_burnt",
+    "category": "surfaces",
+    "path": "surfaces/gol_hide_burnt.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#393737",
+    "description": "Zwęglona skóra przedramion z żarem.",
+    "bytes": 199612
+  },
+  {
+    "id": "gol_sign_goliat",
+    "category": "posters",
+    "path": "posters/gol_sign_goliat.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#1b202c",
+    "description": "Szyld: PROJEKT GOLIAT.",
+    "bytes": 20536
+  },
+  {
+    "id": "gol_sign_chamber",
+    "category": "posters",
+    "path": "posters/gol_sign_chamber.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#1b202c",
+    "description": "Szyld: KOMORA ZERO.",
+    "bytes": 20086
+  },
+  {
+    "id": "gol_sign_surgery",
+    "category": "posters",
+    "path": "posters/gol_sign_surgery.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#1b202c",
+    "description": "Szyld: SALA ZABIEGOWA.",
+    "bytes": 17860
+  },
+  {
+    "id": "gol_sign_nursery",
+    "category": "posters",
+    "path": "posters/gol_sign_nursery.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#1b202c",
+    "description": "Szyld: ZBIORNIKI 1–8.",
+    "bytes": 14942
+  },
+  {
+    "id": "gol_sign_control",
+    "category": "posters",
+    "path": "posters/gol_sign_control.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#1b202c",
+    "description": "Szyld: STEROWNIA.",
+    "bytes": 20720
+  },
+  {
+    "id": "gol_note_feed",
+    "category": "posters",
+    "path": "posters/gol_note_feed.webp",
+    "width": 512,
+    "height": 512,
+    "dominantColor": "#dde0da",
+    "description": "Kartka: KARMIENIE.",
+    "bytes": 15214
+  },
+  {
+    "id": "gol_note_safety",
+    "category": "posters",
+    "path": "posters/gol_note_safety.webp",
+    "width": 512,
+    "height": 512,
+    "dominantColor": "#dde0da",
+    "description": "Kartka: DNI BEZ WYPADKU.",
+    "bytes": 11554
+  },
+  {
+    "id": "gol_note_order",
+    "category": "posters",
+    "path": "posters/gol_note_order.webp",
+    "width": 512,
+    "height": 512,
+    "dominantColor": "#dde0da",
+    "description": "Kartka: ZAMÓWIENIE.",
+    "bytes": 17686
+  },
+  {
+    "id": "gol_emblem",
+    "category": "decals",
+    "path": "decals/gol_emblem.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#465161",
+    "description": "Krąg pola prób na posadzkę hali.",
+    "bytes": 67904
   }
 ]

@@ -1,6 +1,6 @@
 # Balans F2 — symulacja TTK
 
-Data wygenerowania (UTC): 2026-12-09. Generator: `npm run balance`.
+Data wygenerowania (UTC): 2026-12-10. Generator: `npm run balance`.
 
 **Bramka: ZALICZONA** (TTK paczki 5 wrogów, otwarta przestrzeń). Poza przedziałem: brak. Wariant przy ścianie jest informacyjny i nie wpływa na bramkę (w przedziale: NIE).
 Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2, mediana × 2]. Nieskończony TTK nie zalicza bramki. Ocena używa pełnej precyzji, tabele zaokrąglają do 0,001 s.
@@ -2030,6 +2030,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 
 | Wróg            | Ostrze TTK (s) | Moc TTK (s) | Strzelec TTK (s) | Mediana (s) | Ostrze / mediana | Moc / mediana | Strzelec / mediana | W przedziale |
 | --------------- | -------------: | ----------: | ---------------: | ----------: | ---------------: | ------------: | -----------------: | ------------ |
+| goliat          |         12.917 |      35.717 |           10.017 |      12.917 |            1.000 |         2.765 |              0.775 | NIE          |
 | lind            |         20.417 |      66.917 |           18.767 |      20.417 |            1.000 |         3.278 |              0.919 | NIE          |
 | orbisDirector   |          6.917 |      15.917 |            6.267 |       6.917 |            1.000 |         2.301 |              0.906 | NIE          |
 | orbisStrikeLead |          5.083 |       4.517 |            3.767 |       4.517 |            1.125 |         1.000 |              0.834 | TAK          |
@@ -2039,6 +2040,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 
 | Wróg            | Wybrane ostrze    | Priorytet mocy (oba sloty) | Wybrana broń |
 | --------------- | ----------------- | -------------------------- | ------------ |
+| goliat          | plasmaBlade:combo | chain → push               | sniper       |
 | lind            | plasmaBlade:combo | chain → push               | sniper       |
 | orbisDirector   | plasmaBlade:combo | chain → push               | sniper       |
 | orbisStrikeLead | plasmaBlade:combo | chain → push               | sniper       |
@@ -2048,156 +2050,182 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 
 | Narzędzie                                | Boss            | TTK (s) | DPS (HP/s) | Wejścia w fazy (s)                   |
 | ---------------------------------------- | --------------- | ------: | ---------: | ------------------------------------ |
+| ACR-X (acrX)                             | goliat          |  13.267 |    109.296 | 1 (0.000) → 2 (2.817) → 3 (8.517)    |
 | ACR-X (acrX)                             | lind            |  25.267 |    102.902 | 1 (0.000) → 2 (9.317) → 3 (18.467)   |
 | ACR-X (acrX)                             | orbisDirector   |   6.067 |    118.681 | 1 (0.000) → 2 (1.417) → 3 (3.817)    |
 | ACR-X (acrX)                             | orbisStrikeLead |   4.967 |    137.919 | 1 (0.000)                            |
 | ACR-X (acrX)                             | paragon         |  10.017 |    109.817 | 1 (0.000) → 2 (2.217) → 3 (6.367)    |
 | ACR-X (acrX)                             | scrapMech       |  10.317 |    126.010 | 1 (0.000) → 2 (2.517) → 3 (6.867)    |
 | ACR-X (acrX)                             | securityChief   |   9.017 |     99.815 | 1 (0.000) → 2 (1.817) → 3 (5.567)    |
+| AK-94 (ak94)                             | goliat          |  13.917 |    104.192 | 1 (0.000) → 2 (2.517) → 3 (8.117)    |
 | AK-94 (ak94)                             | lind            |  28.617 |     90.856 | 1 (0.000) → 2 (10.417) → 3 (21.717)  |
 | AK-94 (ak94)                             | orbisDirector   |   8.217 |     87.627 | 1 (0.000) → 2 (1.317) → 3 (5.017)    |
 | AK-94 (ak94)                             | orbisStrikeLead |   5.017 |    136.545 | 1 (0.000)                            |
 | AK-94 (ak94)                             | paragon         |  13.117 |     83.863 | 1 (0.000) → 2 (2.017) → 3 (7.617)    |
 | AK-94 (ak94)                             | scrapMech       |  13.417 |     96.894 | 1 (0.000) → 2 (2.317) → 3 (7.717)    |
 | AK-94 (ak94)                             | securityChief   |   8.517 |    105.675 | 1 (0.000) → 2 (1.617) → 3 (5.617)    |
+| AR-19 (ar19)                             | goliat          |  20.350 |     71.253 | 1 (0.000) → 2 (4.850) → 3 (13.267)   |
 | AR-19 (ar19)                             | lind            |  35.683 |     72.863 | 1 (0.000) → 2 (13.517) → 3 (26.433)  |
 | AR-19 (ar19)                             | orbisDirector   |  11.017 |     65.356 | 1 (0.000) → 2 (1.683) → 3 (7.183)    |
 | AR-19 (ar19)                             | orbisStrikeLead |   7.600 |     90.132 | 1 (0.000)                            |
 | AR-19 (ar19)                             | paragon         |  13.850 |     79.422 | 1 (0.000) → 2 (2.683) → 3 (8.267)    |
 | AR-19 (ar19)                             | scrapMech       |  16.933 |     76.772 | 1 (0.000) → 2 (4.350) → 3 (11.017)   |
 | AR-19 (ar19)                             | securityChief   |  13.433 |     66.998 | 1 (0.000) → 2 (2.183) → 3 (7.767)    |
+| Łukomiot (arcCaster)                     | goliat          |  49.767 |     29.136 | 1 (0.000) → 2 (14.767) → 3 (32.267)  |
 | Łukomiot (arcCaster)                     | lind            | 147.767 |     17.595 | 1 (0.000) → 2 (72.267) → 3 (119.517) |
 | Łukomiot (arcCaster)                     | orbisDirector   |  26.767 |     26.899 | 1 (0.000) → 2 (7.517) → 3 (18.017)   |
 | Łukomiot (arcCaster)                     | orbisStrikeLead |  21.767 |     31.470 | 1 (0.000)                            |
 | Łukomiot (arcCaster)                     | paragon         |  37.517 |     29.320 | 1 (0.000) → 2 (11.267) → 3 (25.267)  |
 | Łukomiot (arcCaster)                     | scrapMech       |  44.267 |     29.367 | 1 (0.000) → 2 (14.767) → 3 (30.267)  |
 | Łukomiot (arcCaster)                     | securityChief   |  58.267 |     15.446 | 1 (0.000) → 2 (9.267) → 3 (21.517)   |
+| AUG-A9 (augA9)                           | goliat          |  18.417 |     78.733 | 1 (0.000) → 2 (4.617) → 3 (11.517)   |
 | AUG-A9 (augA9)                           | lind            |  33.717 |     77.113 | 1 (0.000) → 2 (11.917) → 3 (24.317)  |
 | AUG-A9 (augA9)                           | orbisDirector   |   9.117 |     78.976 | 1 (0.000) → 2 (1.617) → 3 (5.617)    |
 | AUG-A9 (augA9)                           | orbisStrikeLead |   5.917 |    115.775 | 1 (0.000)                            |
 | AUG-A9 (augA9)                           | paragon         |  14.317 |     76.834 | 1 (0.000) → 2 (2.517) → 3 (8.417)    |
 | AUG-A9 (augA9)                           | scrapMech       |  14.817 |     87.739 | 1 (0.000) → 2 (2.817) → 3 (8.617)    |
 | AUG-A9 (augA9)                           | securityChief   |  11.917 |     75.524 | 1 (0.000) → 2 (2.017) → 3 (7.817)    |
+| Laser ciągły (beam)                      | goliat          | 104.383 |     13.891 | 1 (0.000) → 2 (34.083) → 3 (69.633)  |
 | Laser ciągły (beam)                      | lind            |       ∞ |      8.456 | 1 (0.000) → 2 (120.833)              |
 | Laser ciągły (beam)                      | orbisDirector   |  50.633 |     14.220 | 1 (0.000) → 2 (15.583) → 3 (34.283)  |
 | Laser ciągły (beam)                      | orbisStrikeLead |  48.183 |     14.217 | 1 (0.000)                            |
 | Laser ciągły (beam)                      | paragon         |  83.233 |     13.216 | 1 (0.000) → 2 (26.733) → 3 (57.183)  |
 | Laser ciągły (beam)                      | scrapMech       |  87.833 |     14.801 | 1 (0.000) → 2 (31.633) → 3 (59.833)  |
 | Laser ciągły (beam)                      | securityChief   |  95.183 |      9.455 | 1 (0.000) → 2 (20.283) → 3 (43.683)  |
+| Blaster (blaster)                        | goliat          |  31.350 |     46.252 | 1 (0.000) → 2 (9.350) → 3 (20.517)   |
 | Blaster (blaster)                        | lind            |  63.350 |     41.042 | 1 (0.000) → 2 (27.183) → 3 (48.183)  |
 | Blaster (blaster)                        | orbisDirector   |  15.683 |     45.909 | 1 (0.000) → 2 (3.350) → 3 (9.517)    |
 | Blaster (blaster)                        | orbisStrikeLead |  13.683 |     50.061 | 1 (0.000)                            |
 | Blaster (blaster)                        | paragon         |  24.517 |     44.867 | 1 (0.000) → 2 (7.183) → 3 (16.350)   |
 | Blaster (blaster)                        | scrapMech       |  25.017 |     51.965 | 1 (0.000) → 2 (7.683) → 3 (16.350)   |
 | Blaster (blaster)                        | securityChief   |  20.517 |     43.867 | 1 (0.000) → 2 (5.183) → 3 (13.517)   |
+| Granatnik kasetowy (clusterLauncher)     | goliat          |  24.167 |     60.000 | 1 (0.000) → 2 (7.517) → 3 (15.533)   |
 | Granatnik kasetowy (clusterLauncher)     | lind            |  51.267 |     50.715 | 1 (0.000) → 2 (23.767) → 3 (38.767)  |
 | Granatnik kasetowy (clusterLauncher)     | orbisDirector   |  12.933 |     55.670 | 1 (0.000) → 2 (3.767) → 3 (8.767)    |
 | Granatnik kasetowy (clusterLauncher)     | orbisStrikeLead |  10.017 |     68.386 | 1 (0.000)                            |
 | Granatnik kasetowy (clusterLauncher)     | paragon         |  18.100 |     60.773 | 1 (0.000) → 2 (5.583) → 3 (12.517)   |
 | Granatnik kasetowy (clusterLauncher)     | scrapMech       |  20.017 |     64.946 | 1 (0.000) → 2 (6.267) → 3 (13.767)   |
 | Granatnik kasetowy (clusterLauncher)     | securityChief   |  23.767 |     37.868 | 1 (0.000) → 2 (5.017) → 3 (10.567)   |
+| Kusza magnetyczna (crossbow)             | goliat          |   5.600 |    258.929 | 1 (0.000) → 2 (1.133) → 3 (3.367)    |
 | Kusza magnetyczna (crossbow)             | lind            |  11.183 |    232.489 | 1 (0.000) → 2 (3.367) → 3 (7.833)    |
 | Kusza magnetyczna (crossbow)             | orbisDirector   |   2.250 |    320.000 | 1 (0.000) → 2 (0.017) → 3 (1.133)    |
 | Kusza magnetyczna (crossbow)             | orbisStrikeLead |   2.250 |    304.444 | 1 (0.000)                            |
 | Kusza magnetyczna (crossbow)             | paragon         |   5.600 |    196.429 | 1 (0.000) → 2 (1.133) → 3 (3.367)    |
 | Kusza magnetyczna (crossbow)             | scrapMech       |   5.600 |    232.143 | 1 (0.000) → 2 (1.133) → 3 (3.367)    |
 | Kusza magnetyczna (crossbow)             | securityChief   |   4.483 |    200.743 | 1 (0.000) → 2 (1.133) → 3 (3.367)    |
+| Granat EMP (emp)                         | goliat          |       ∞ |      8.304 | 1 (0.000) → 2 (57.767) → 3 (116.267) |
 | Granat EMP (emp)                         | lind            |       ∞ |      7.722 | 1 (0.000) → 2 (117.767)              |
 | Granat EMP (emp)                         | orbisDirector   |  87.767 |      8.204 | 1 (0.000) → 2 (29.267) → 3 (60.767)  |
 | Granat EMP (emp)                         | orbisStrikeLead |  80.267 |      8.534 | 1 (0.000)                            |
 | Granat EMP (emp)                         | paragon         |       ∞ |      8.375 | 1 (0.000) → 2 (44.267) → 3 (90.767)  |
 | Granat EMP (emp)                         | scrapMech       |       ∞ |      8.365 | 1 (0.000) → 2 (57.767) → 3 (108.767) |
 | Granat EMP (emp)                         | securityChief   |       ∞ |      6.333 | 1 (0.000) → 2 (36.767) → 3 (75.767)  |
+| FAMAS-F3 (famasF3)                       | goliat          |  12.883 |    112.549 | 1 (0.000) → 2 (2.017) → 3 (7.217)    |
 | FAMAS-F3 (famasF3)                       | lind            |  22.050 |    117.914 | 1 (0.000) → 2 (8.017) → 3 (16.117)   |
 | FAMAS-F3 (famasF3)                       | orbisDirector   |   7.550 |     95.364 | 1 (0.000) → 2 (1.017) → 3 (4.450)    |
 | FAMAS-F3 (famasF3)                       | orbisStrikeLead |   4.250 |    161.176 | 1 (0.000)                            |
 | FAMAS-F3 (famasF3)                       | paragon         |  10.650 |    103.286 | 1 (0.000) → 2 (1.617) → 3 (6.883)    |
 | FAMAS-F3 (famasF3)                       | scrapMech       |  12.417 |    104.698 | 1 (0.000) → 2 (1.883) → 3 (6.950)    |
 | FAMAS-F3 (famasF3)                       | securityChief   |   7.750 |    116.129 | 1 (0.000) → 2 (1.283) → 3 (4.983)    |
+| M260 (m260)                              | goliat          |  11.683 |    124.108 | 1 (0.000) → 2 (2.517) → 3 (5.933)    |
 | M260 (m260)                              | lind            |  24.850 |    104.628 | 1 (0.000) → 2 (10.017) → 3 (18.017)  |
 | M260 (m260)                              | orbisDirector   |   5.600 |    128.571 | 1 (0.000) → 2 (1.267) → 3 (3.517)    |
 | M260 (m260)                              | orbisStrikeLead |   3.517 |    194.787 | 1 (0.000)                            |
 | M260 (m260)                              | paragon         |  10.017 |    109.817 | 1 (0.000) → 2 (2.017) → 3 (5.017)    |
 | M260 (m260)                              | scrapMech       |  10.683 |    121.685 | 1 (0.000) → 2 (2.267) → 3 (5.350)    |
 | M260 (m260)                              | securityChief   |   6.517 |    138.107 | 1 (0.000) → 2 (1.600) → 3 (4.183)    |
+| Pistolet (pistol)                        | goliat          |  20.267 |     71.546 | 1 (0.000) → 2 (5.017) → 3 (13.267)   |
 | Pistolet (pistol)                        | lind            |  40.517 |     64.171 | 1 (0.000) → 2 (16.767) → 3 (29.767)  |
 | Pistolet (pistol)                        | orbisDirector   |   8.767 |     82.129 | 1 (0.000) → 2 (1.767) → 3 (5.767)    |
 | Pistolet (pistol)                        | orbisStrikeLead |   7.767 |     88.197 | 1 (0.000)                            |
 | Pistolet (pistol)                        | paragon         |  16.767 |     65.606 | 1 (0.000) → 2 (4.267) → 3 (10.767)   |
 | Pistolet (pistol)                        | scrapMech       |  17.017 |     76.396 | 1 (0.000) → 2 (4.517) → 3 (11.017)   |
 | Pistolet (pistol)                        | securityChief   |  13.267 |     67.839 | 1 (0.000) → 2 (2.267) → 3 (7.767)    |
+| QBZ-195 (qbz195)                         | goliat          |  20.450 |     70.905 | 1 (0.000) → 2 (4.383) → 3 (12.283)   |
 | QBZ-195 (qbz195)                         | lind            |  35.017 |     74.250 | 1 (0.000) → 2 (12.550) → 3 (26.050)  |
 | QBZ-195 (qbz195)                         | orbisDirector   |  10.383 |     69.342 | 1 (0.000) → 2 (1.483) → 3 (6.683)    |
 | QBZ-195 (qbz195)                         | orbisStrikeLead |   7.017 |     97.625 | 1 (0.000)                            |
 | QBZ-195 (qbz195)                         | paragon         |  12.683 |     86.728 | 1 (0.000) → 2 (2.283) → 3 (7.483)    |
 | QBZ-195 (qbz195)                         | scrapMech       |  15.717 |     82.715 | 1 (0.000) → 2 (3.983) → 3 (10.317)   |
 | QBZ-195 (qbz195)                         | securityChief   |  12.350 |     72.874 | 1 (0.000) → 2 (1.883) → 3 (7.083)    |
+| Rewolwer (revolver)                      | goliat          |  10.050 |    144.279 | 1 (0.000) → 2 (2.683) → 3 (5.883)    |
 | Rewolwer (revolver)                      | lind            |  22.550 |    115.299 | 1 (0.000) → 2 (8.983) → 3 (16.783)   |
 | Rewolwer (revolver)                      | orbisDirector   |   5.350 |    134.579 | 1 (0.000) → 2 (1.083) → 3 (3.217)    |
 | Rewolwer (revolver)                      | orbisStrikeLead |   3.217 |    212.953 | 1 (0.000)                            |
 | Rewolwer (revolver)                      | paragon         |   7.917 |    138.947 | 1 (0.000) → 2 (1.617) → 3 (4.283)    |
 | Rewolwer (revolver)                      | scrapMech       |   8.983 |    144.712 | 1 (0.000) → 2 (2.150) → 3 (5.350)    |
 | Rewolwer (revolver)                      | securityChief   |   6.417 |    140.260 | 1 (0.000) → 2 (1.617) → 3 (4.283)    |
+| M417N (rifle)                            | goliat          |  19.917 |     72.803 | 1 (0.000) → 2 (4.917) → 3 (12.117)   |
 | M417N (rifle)                            | lind            |  39.517 |     65.795 | 1 (0.000) → 2 (16.817) → 3 (29.817)  |
 | M417N (rifle)                            | orbisDirector   |   9.017 |     79.852 | 1 (0.000) → 2 (1.717) → 3 (5.817)    |
 | M417N (rifle)                            | orbisStrikeLead |   7.617 |     89.934 | 1 (0.000)                            |
 | M417N (rifle)                            | paragon         |  14.317 |     76.834 | 1 (0.000) → 2 (2.717) → 3 (8.517)    |
 | M417N (rifle)                            | scrapMech       |  14.717 |     88.335 | 1 (0.000) → 2 (2.917) → 3 (8.717)    |
 | M417N (rifle)                            | securityChief   |  13.717 |     65.614 | 1 (0.000) → 2 (2.217) → 3 (8.017)    |
+| SCAR-X (scarX)                           | goliat          |  13.883 |    104.442 | 1 (0.000) → 2 (2.550) → 3 (7.950)    |
 | SCAR-X (scarX)                           | lind            |  29.117 |     89.296 | 1 (0.000) → 2 (10.517) → 3 (21.850)  |
 | SCAR-X (scarX)                           | orbisDirector   |   8.083 |     89.072 | 1 (0.000) → 2 (1.350) → 3 (5.117)    |
 | SCAR-X (scarX)                           | orbisStrikeLead |   4.983 |    137.458 | 1 (0.000)                            |
 | SCAR-X (scarX)                           | paragon         |  12.950 |     84.942 | 1 (0.000) → 2 (2.017) → 3 (7.417)    |
 | SCAR-X (scarX)                           | scrapMech       |  13.350 |     97.378 | 1 (0.000) → 2 (2.283) → 3 (7.550)    |
 | SCAR-X (scarX)                           | securityChief   |  10.783 |     83.462 | 1 (0.000) → 2 (1.617) → 3 (7.017)    |
+| Rozpraszacz (scatter)                    | goliat          |  15.183 |     95.499 | 1 (0.000) → 2 (4.017) → 3 (9.517)    |
 | Rozpraszacz (scatter)                    | lind            |  29.683 |     87.591 | 1 (0.000) → 2 (11.683) → 3 (22.017)  |
 | Rozpraszacz (scatter)                    | orbisDirector   |   8.183 |     87.984 | 1 (0.000) → 2 (2.017) → 3 (5.350)    |
 | Rozpraszacz (scatter)                    | orbisStrikeLead |   5.350 |    128.037 | 1 (0.000)                            |
 | Rozpraszacz (scatter)                    | paragon         |  12.350 |     89.069 | 1 (0.000) → 2 (2.683) → 3 (7.517)    |
 | Rozpraszacz (scatter)                    | scrapMech       |  13.683 |     95.006 | 1 (0.000) → 2 (3.350) → 3 (8.850)    |
 | Rozpraszacz (scatter)                    | securityChief   |   8.850 |    101.695 | 1 (0.000) → 2 (2.017) → 3 (5.350)    |
+| Pistolet maszynowy (smg)                 | goliat          |  35.483 |     40.864 | 1 (0.000) → 2 (9.817) → 3 (22.483)   |
 | Pistolet maszynowy (smg)                 | lind            |  74.417 |     34.938 | 1 (0.000) → 2 (31.017) → 3 (57.483)  |
 | Pistolet maszynowy (smg)                 | orbisDirector   |  18.150 |     39.669 | 1 (0.000) → 2 (4.950) → 3 (11.983)   |
 | Pistolet maszynowy (smg)                 | orbisStrikeLead |  15.717 |     43.584 | 1 (0.000)                            |
 | Pistolet maszynowy (smg)                 | paragon         |  27.083 |     40.615 | 1 (0.000) → 2 (7.517) → 3 (18.150)   |
 | Pistolet maszynowy (smg)                 | scrapMech       |  31.083 |     41.823 | 1 (0.000) → 2 (9.550) → 3 (20.183)   |
 | Pistolet maszynowy (smg)                 | securityChief   |  22.217 |     40.510 | 1 (0.000) → 2 (5.483) → 3 (13.950)   |
+| Snajperka (sniper)                       | goliat          |  10.017 |    144.759 | 1 (0.000) → 2 (2.517) → 3 (6.267)    |
 | Snajperka (sniper)                       | lind            |  18.767 |    138.544 | 1 (0.000) → 2 (7.517) → 3 (13.767)   |
 | Snajperka (sniper)                       | orbisDirector   |   6.267 |    114.894 | 1 (0.000) → 2 (1.267) → 3 (3.767)    |
 | Snajperka (sniper)                       | orbisStrikeLead |   3.767 |    181.858 | 1 (0.000)                            |
 | Snajperka (sniper)                       | paragon         |   8.767 |    125.475 | 1 (0.000) → 2 (2.517) → 3 (6.267)    |
 | Snajperka (sniper)                       | scrapMech       |  10.017 |    129.784 | 1 (0.000) → 2 (2.517) → 3 (6.267)    |
 | Snajperka (sniper)                       | securityChief   |   6.267 |    143.617 | 1 (0.000) → 2 (1.267) → 3 (3.767)    |
+| SVD-30 (svd30)                           | goliat          |  12.783 |    113.429 | 1 (0.000) → 2 (1.883) → 3 (7.217)    |
 | SVD-30 (svd30)                           | lind            |  22.417 |    115.985 | 1 (0.000) → 2 (7.917) → 3 (16.150)   |
 | SVD-30 (svd30)                           | orbisDirector   |   7.450 |     96.644 | 1 (0.000) → 2 (0.950) → 3 (4.317)    |
 | SVD-30 (svd30)                           | orbisStrikeLead |   4.083 |    167.755 | 1 (0.000)                            |
 | SVD-30 (svd30)                           | paragon         |   8.150 |    134.969 | 1 (0.000) → 2 (1.417) → 3 (5.250)    |
 | SVD-30 (svd30)                           | scrapMech       |  11.050 |    117.647 | 1 (0.000) → 2 (1.883) → 3 (6.983)    |
 | SVD-30 (svd30)                           | securityChief   |   7.917 |    113.684 | 1 (0.000) → 2 (1.183) → 3 (4.783)    |
+| Błyskawica (chain)                       | goliat          |  34.983 |     41.448 | 1 (0.000) → 2 (2.517) → 3 (18.183)   |
 | Błyskawica (chain)                       | lind            |  66.183 |     39.285 | 1 (0.000) → 2 (10.983) → 3 (42.183)  |
 | Błyskawica (chain)                       | orbisDirector   |   9.150 |     78.689 | 1 (0.000) → 2 (1.267) → 3 (3.767)    |
 | Błyskawica (chain)                       | orbisStrikeLead |   3.767 |    181.858 | 1 (0.000)                            |
 | Błyskawica (chain)                       | paragon         |  25.383 |     43.336 | 1 (0.000) → 2 (2.100) → 3 (13.383)   |
 | Błyskawica (chain)                       | scrapMech       |  27.783 |     46.791 | 1 (0.000) → 2 (2.517) → 3 (15.783)   |
 | Błyskawica (chain)                       | securityChief   |  15.783 |     57.022 | 1 (0.000) → 2 (1.683) → 3 (6.183)    |
+| Pchnięcie Rezonansu (push)               | goliat          |  84.633 |     17.133 | 1 (0.000) → 2 (17.433) → 3 (51.033)  |
 | Pchnięcie Rezonansu (push)               | lind            |       ∞ |     14.389 | 1 (0.000) → 2 (53.433) → 3 (127.833) |
 | Pchnięcie Rezonansu (push)               | orbisDirector   |  32.033 |     22.477 | 1 (0.000) → 2 (4.217) → 3 (22.233)   |
 | Pchnięcie Rezonansu (push)               | orbisStrikeLead |  30.833 |     22.216 | 1 (0.000)                            |
 | Pchnięcie Rezonansu (push)               | paragon         |  55.433 |     19.844 | 1 (0.000) → 2 (7.833) → 3 (31.433)   |
 | Pchnięcie Rezonansu (push)               | scrapMech       |  65.433 |     19.868 | 1 (0.000) → 2 (12.633) → 3 (39.033)  |
 | Pchnięcie Rezonansu (push)               | securityChief   |  60.633 |     14.843 | 1 (0.000) → 2 (4.817) → 3 (27.033)   |
+| Fala uderzeniowa (shockwave)             | goliat          |       ∞ |      2.917 | 1 (0.000)                            |
 | Fala uderzeniowa (shockwave)             | lind            |       ∞ |      1.833 | 1 (0.000)                            |
 | Fala uderzeniowa (shockwave)             | orbisDirector   |       ∞ |      2.850 | 1 (0.000) → 2 (87.150)               |
 | Fala uderzeniowa (shockwave)             | orbisStrikeLead |       ∞ |      2.917 | 1 (0.000)                            |
 | Fala uderzeniowa (shockwave)             | paragon         |       ∞ |      2.917 | 1 (0.000)                            |
 | Fala uderzeniowa (shockwave)             | scrapMech       |       ∞ |      3.250 | 1 (0.000)                            |
 | Fala uderzeniowa (shockwave)             | securityChief   |       ∞ |      2.875 | 1 (0.000) → 2 (108.750)              |
+| Ostrze: combo lekkie (plasmaBlade:combo) | goliat          |  12.917 |    112.258 | 1 (0.000) → 2 (3.583) → 3 (8.250)    |
 | Ostrze: combo lekkie (plasmaBlade:combo) | lind            |  20.417 |    127.347 | 1 (0.000) → 2 (6.750) → 3 (14.417)   |
 | Ostrze: combo lekkie (plasmaBlade:combo) | orbisDirector   |   6.917 |    104.096 | 1 (0.000) → 2 (1.750) → 3 (4.417)    |
 | Ostrze: combo lekkie (plasmaBlade:combo) | orbisStrikeLead |   5.083 |    134.754 | 1 (0.000)                            |
 | Ostrze: combo lekkie (plasmaBlade:combo) | paragon         |   9.750 |    112.821 | 1 (0.000) → 2 (2.750) → 3 (6.417)    |
 | Ostrze: combo lekkie (plasmaBlade:combo) | scrapMech       |  10.917 |    119.084 | 1 (0.000) → 2 (3.083) → 3 (7.083)    |
 | Ostrze: combo lekkie (plasmaBlade:combo) | securityChief   |   8.417 |    106.931 | 1 (0.000) → 2 (2.250) → 3 (5.583)    |
+| Ostrze: ciężki atak (plasmaBlade:heavy)  | goliat          |  17.000 |     85.294 | 1 (0.000) → 2 (5.333) → 3 (11.167)   |
 | Ostrze: ciężki atak (plasmaBlade:heavy)  | lind            |  28.667 |     90.698 | 1 (0.000) → 2 (10.000) → 3 (20.500)  |
 | Ostrze: ciężki atak (plasmaBlade:heavy)  | orbisDirector   |  10.000 |     72.000 | 1 (0.000) → 2 (3.000) → 3 (6.500)    |
 | Ostrze: ciężki atak (plasmaBlade:heavy)  | orbisStrikeLead |   7.667 |     89.348 | 1 (0.000)                            |
@@ -2209,6 +2237,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 
 | Wróg            | Ostrze TTK (s) | Moc TTK (s) | Strzelec TTK (s) | Mediana (s) | Ostrze / mediana | Moc / mediana | Strzelec / mediana | W przedziale |
 | --------------- | -------------: | ----------: | ---------------: | ----------: | ---------------: | ------------: | -----------------: | ------------ |
+| goliat          |         12.917 |      41.433 |           10.017 |      12.917 |            1.000 |         3.208 |              0.775 | NIE          |
 | lind            |         20.417 |      79.850 |           18.767 |      20.417 |            1.000 |         3.911 |              0.919 | NIE          |
 | orbisDirector   |          6.917 |      15.033 |            6.267 |       6.917 |            1.000 |         2.173 |              0.906 | NIE          |
 | orbisStrikeLead |          5.083 |       9.233 |            3.767 |       5.083 |            1.000 |         1.816 |              0.741 | TAK          |
@@ -2218,6 +2247,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 
 | Wróg            | Wybrane ostrze    | Priorytet mocy (oba sloty) | Wybrana broń |
 | --------------- | ----------------- | -------------------------- | ------------ |
+| goliat          | plasmaBlade:combo | chain → push               | sniper       |
 | lind            | plasmaBlade:combo | chain → push               | sniper       |
 | orbisDirector   | plasmaBlade:combo | chain → push               | sniper       |
 | orbisStrikeLead | plasmaBlade:combo | chain → push               | sniper       |
@@ -2227,156 +2257,182 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 
 | Narzędzie                                | Boss            | TTK (s) | DPS (HP/s) | Wejścia w fazy (s)                   |
 | ---------------------------------------- | --------------- | ------: | ---------: | ------------------------------------ |
+| ACR-X (acrX)                             | goliat          |  13.267 |    109.296 | 1 (0.000) → 2 (2.817) → 3 (8.517)    |
 | ACR-X (acrX)                             | lind            |  25.267 |    102.902 | 1 (0.000) → 2 (9.317) → 3 (18.467)   |
 | ACR-X (acrX)                             | orbisDirector   |   6.067 |    118.681 | 1 (0.000) → 2 (1.417) → 3 (3.817)    |
 | ACR-X (acrX)                             | orbisStrikeLead |   4.967 |    137.919 | 1 (0.000)                            |
 | ACR-X (acrX)                             | paragon         |  10.017 |    109.817 | 1 (0.000) → 2 (2.217) → 3 (6.367)    |
 | ACR-X (acrX)                             | scrapMech       |  10.317 |    126.010 | 1 (0.000) → 2 (2.517) → 3 (6.867)    |
 | ACR-X (acrX)                             | securityChief   |   9.017 |     99.815 | 1 (0.000) → 2 (1.817) → 3 (5.567)    |
+| AK-94 (ak94)                             | goliat          |  13.917 |    104.192 | 1 (0.000) → 2 (2.517) → 3 (8.117)    |
 | AK-94 (ak94)                             | lind            |  28.617 |     90.856 | 1 (0.000) → 2 (10.417) → 3 (21.717)  |
 | AK-94 (ak94)                             | orbisDirector   |   8.217 |     87.627 | 1 (0.000) → 2 (1.317) → 3 (5.017)    |
 | AK-94 (ak94)                             | orbisStrikeLead |   5.017 |    136.545 | 1 (0.000)                            |
 | AK-94 (ak94)                             | paragon         |  13.117 |     83.863 | 1 (0.000) → 2 (2.017) → 3 (7.617)    |
 | AK-94 (ak94)                             | scrapMech       |  13.417 |     96.894 | 1 (0.000) → 2 (2.317) → 3 (7.717)    |
 | AK-94 (ak94)                             | securityChief   |   8.517 |    105.675 | 1 (0.000) → 2 (1.617) → 3 (5.617)    |
+| AR-19 (ar19)                             | goliat          |  20.350 |     71.253 | 1 (0.000) → 2 (4.850) → 3 (13.267)   |
 | AR-19 (ar19)                             | lind            |  35.683 |     72.863 | 1 (0.000) → 2 (13.517) → 3 (26.433)  |
 | AR-19 (ar19)                             | orbisDirector   |  11.017 |     65.356 | 1 (0.000) → 2 (1.683) → 3 (7.183)    |
 | AR-19 (ar19)                             | orbisStrikeLead |   7.600 |     90.132 | 1 (0.000)                            |
 | AR-19 (ar19)                             | paragon         |  13.850 |     79.422 | 1 (0.000) → 2 (2.683) → 3 (8.267)    |
 | AR-19 (ar19)                             | scrapMech       |  16.933 |     76.772 | 1 (0.000) → 2 (4.350) → 3 (11.017)   |
 | AR-19 (ar19)                             | securityChief   |  13.433 |     66.998 | 1 (0.000) → 2 (2.183) → 3 (7.767)    |
+| Łukomiot (arcCaster)                     | goliat          |  49.767 |     29.136 | 1 (0.000) → 2 (14.767) → 3 (32.267)  |
 | Łukomiot (arcCaster)                     | lind            | 147.767 |     17.595 | 1 (0.000) → 2 (72.267) → 3 (119.517) |
 | Łukomiot (arcCaster)                     | orbisDirector   |  26.767 |     26.899 | 1 (0.000) → 2 (7.517) → 3 (18.017)   |
 | Łukomiot (arcCaster)                     | orbisStrikeLead |  21.767 |     31.470 | 1 (0.000)                            |
 | Łukomiot (arcCaster)                     | paragon         |  37.517 |     29.320 | 1 (0.000) → 2 (11.267) → 3 (25.267)  |
 | Łukomiot (arcCaster)                     | scrapMech       |  44.267 |     29.367 | 1 (0.000) → 2 (14.767) → 3 (30.267)  |
 | Łukomiot (arcCaster)                     | securityChief   |  58.267 |     15.446 | 1 (0.000) → 2 (9.267) → 3 (21.517)   |
+| AUG-A9 (augA9)                           | goliat          |  18.417 |     78.733 | 1 (0.000) → 2 (4.617) → 3 (11.517)   |
 | AUG-A9 (augA9)                           | lind            |  33.717 |     77.113 | 1 (0.000) → 2 (11.917) → 3 (24.317)  |
 | AUG-A9 (augA9)                           | orbisDirector   |   9.117 |     78.976 | 1 (0.000) → 2 (1.617) → 3 (5.617)    |
 | AUG-A9 (augA9)                           | orbisStrikeLead |   5.917 |    115.775 | 1 (0.000)                            |
 | AUG-A9 (augA9)                           | paragon         |  14.317 |     76.834 | 1 (0.000) → 2 (2.517) → 3 (8.417)    |
 | AUG-A9 (augA9)                           | scrapMech       |  14.817 |     87.739 | 1 (0.000) → 2 (2.817) → 3 (8.617)    |
 | AUG-A9 (augA9)                           | securityChief   |  11.917 |     75.524 | 1 (0.000) → 2 (2.017) → 3 (7.817)    |
+| Laser ciągły (beam)                      | goliat          | 104.383 |     13.891 | 1 (0.000) → 2 (34.083) → 3 (69.633)  |
 | Laser ciągły (beam)                      | lind            |       ∞ |      8.456 | 1 (0.000) → 2 (120.833)              |
 | Laser ciągły (beam)                      | orbisDirector   |  50.633 |     14.220 | 1 (0.000) → 2 (15.583) → 3 (34.283)  |
 | Laser ciągły (beam)                      | orbisStrikeLead |  48.183 |     14.217 | 1 (0.000)                            |
 | Laser ciągły (beam)                      | paragon         |  83.233 |     13.216 | 1 (0.000) → 2 (26.733) → 3 (57.183)  |
 | Laser ciągły (beam)                      | scrapMech       |  87.833 |     14.801 | 1 (0.000) → 2 (31.633) → 3 (59.833)  |
 | Laser ciągły (beam)                      | securityChief   |  95.183 |      9.455 | 1 (0.000) → 2 (20.283) → 3 (43.683)  |
+| Blaster (blaster)                        | goliat          |  31.350 |     46.252 | 1 (0.000) → 2 (9.350) → 3 (20.517)   |
 | Blaster (blaster)                        | lind            |  63.350 |     41.042 | 1 (0.000) → 2 (27.183) → 3 (48.183)  |
 | Blaster (blaster)                        | orbisDirector   |  15.683 |     45.909 | 1 (0.000) → 2 (3.350) → 3 (9.517)    |
 | Blaster (blaster)                        | orbisStrikeLead |  13.683 |     50.061 | 1 (0.000)                            |
 | Blaster (blaster)                        | paragon         |  24.517 |     44.867 | 1 (0.000) → 2 (7.183) → 3 (16.350)   |
 | Blaster (blaster)                        | scrapMech       |  25.017 |     51.965 | 1 (0.000) → 2 (7.683) → 3 (16.350)   |
 | Blaster (blaster)                        | securityChief   |  20.517 |     43.867 | 1 (0.000) → 2 (5.183) → 3 (13.517)   |
+| Granatnik kasetowy (clusterLauncher)     | goliat          |  24.167 |     60.000 | 1 (0.000) → 2 (7.517) → 3 (15.533)   |
 | Granatnik kasetowy (clusterLauncher)     | lind            |  51.267 |     50.715 | 1 (0.000) → 2 (23.767) → 3 (38.767)  |
 | Granatnik kasetowy (clusterLauncher)     | orbisDirector   |  12.933 |     55.670 | 1 (0.000) → 2 (3.767) → 3 (8.767)    |
 | Granatnik kasetowy (clusterLauncher)     | orbisStrikeLead |  10.017 |     68.386 | 1 (0.000)                            |
 | Granatnik kasetowy (clusterLauncher)     | paragon         |  18.100 |     60.773 | 1 (0.000) → 2 (5.583) → 3 (12.517)   |
 | Granatnik kasetowy (clusterLauncher)     | scrapMech       |  20.017 |     64.946 | 1 (0.000) → 2 (6.267) → 3 (13.767)   |
 | Granatnik kasetowy (clusterLauncher)     | securityChief   |  23.767 |     37.868 | 1 (0.000) → 2 (5.017) → 3 (10.567)   |
+| Kusza magnetyczna (crossbow)             | goliat          |   5.600 |    258.929 | 1 (0.000) → 2 (1.133) → 3 (3.367)    |
 | Kusza magnetyczna (crossbow)             | lind            |  11.183 |    232.489 | 1 (0.000) → 2 (3.367) → 3 (7.833)    |
 | Kusza magnetyczna (crossbow)             | orbisDirector   |   2.250 |    320.000 | 1 (0.000) → 2 (0.017) → 3 (1.133)    |
 | Kusza magnetyczna (crossbow)             | orbisStrikeLead |   2.250 |    304.444 | 1 (0.000)                            |
 | Kusza magnetyczna (crossbow)             | paragon         |   5.600 |    196.429 | 1 (0.000) → 2 (1.133) → 3 (3.367)    |
 | Kusza magnetyczna (crossbow)             | scrapMech       |   5.600 |    232.143 | 1 (0.000) → 2 (1.133) → 3 (3.367)    |
 | Kusza magnetyczna (crossbow)             | securityChief   |   4.483 |    200.743 | 1 (0.000) → 2 (1.133) → 3 (3.367)    |
+| Granat EMP (emp)                         | goliat          |       ∞ |      8.304 | 1 (0.000) → 2 (57.767) → 3 (116.267) |
 | Granat EMP (emp)                         | lind            |       ∞ |      7.722 | 1 (0.000) → 2 (117.767)              |
 | Granat EMP (emp)                         | orbisDirector   |  87.767 |      8.204 | 1 (0.000) → 2 (29.267) → 3 (60.767)  |
 | Granat EMP (emp)                         | orbisStrikeLead |  80.267 |      8.534 | 1 (0.000)                            |
 | Granat EMP (emp)                         | paragon         |       ∞ |      8.375 | 1 (0.000) → 2 (44.267) → 3 (90.767)  |
 | Granat EMP (emp)                         | scrapMech       |       ∞ |      8.365 | 1 (0.000) → 2 (57.767) → 3 (108.767) |
 | Granat EMP (emp)                         | securityChief   |       ∞ |      6.333 | 1 (0.000) → 2 (36.767) → 3 (75.767)  |
+| FAMAS-F3 (famasF3)                       | goliat          |  12.883 |    112.549 | 1 (0.000) → 2 (2.017) → 3 (7.217)    |
 | FAMAS-F3 (famasF3)                       | lind            |  22.050 |    117.914 | 1 (0.000) → 2 (8.017) → 3 (16.117)   |
 | FAMAS-F3 (famasF3)                       | orbisDirector   |   7.550 |     95.364 | 1 (0.000) → 2 (1.017) → 3 (4.450)    |
 | FAMAS-F3 (famasF3)                       | orbisStrikeLead |   4.250 |    161.176 | 1 (0.000)                            |
 | FAMAS-F3 (famasF3)                       | paragon         |  10.650 |    103.286 | 1 (0.000) → 2 (1.617) → 3 (6.883)    |
 | FAMAS-F3 (famasF3)                       | scrapMech       |  12.417 |    104.698 | 1 (0.000) → 2 (1.883) → 3 (6.950)    |
 | FAMAS-F3 (famasF3)                       | securityChief   |   7.750 |    116.129 | 1 (0.000) → 2 (1.283) → 3 (4.983)    |
+| M260 (m260)                              | goliat          |  11.683 |    124.108 | 1 (0.000) → 2 (2.517) → 3 (5.933)    |
 | M260 (m260)                              | lind            |  24.850 |    104.628 | 1 (0.000) → 2 (10.017) → 3 (18.017)  |
 | M260 (m260)                              | orbisDirector   |   5.600 |    128.571 | 1 (0.000) → 2 (1.267) → 3 (3.517)    |
 | M260 (m260)                              | orbisStrikeLead |   3.517 |    194.787 | 1 (0.000)                            |
 | M260 (m260)                              | paragon         |  10.017 |    109.817 | 1 (0.000) → 2 (2.017) → 3 (5.017)    |
 | M260 (m260)                              | scrapMech       |  10.683 |    121.685 | 1 (0.000) → 2 (2.267) → 3 (5.350)    |
 | M260 (m260)                              | securityChief   |   6.517 |    138.107 | 1 (0.000) → 2 (1.600) → 3 (4.183)    |
+| Pistolet (pistol)                        | goliat          |  20.267 |     71.546 | 1 (0.000) → 2 (5.017) → 3 (13.267)   |
 | Pistolet (pistol)                        | lind            |  40.517 |     64.171 | 1 (0.000) → 2 (16.767) → 3 (29.767)  |
 | Pistolet (pistol)                        | orbisDirector   |   8.767 |     82.129 | 1 (0.000) → 2 (1.767) → 3 (5.767)    |
 | Pistolet (pistol)                        | orbisStrikeLead |   7.767 |     88.197 | 1 (0.000)                            |
 | Pistolet (pistol)                        | paragon         |  16.767 |     65.606 | 1 (0.000) → 2 (4.267) → 3 (10.767)   |
 | Pistolet (pistol)                        | scrapMech       |  17.017 |     76.396 | 1 (0.000) → 2 (4.517) → 3 (11.017)   |
 | Pistolet (pistol)                        | securityChief   |  13.267 |     67.839 | 1 (0.000) → 2 (2.267) → 3 (7.767)    |
+| QBZ-195 (qbz195)                         | goliat          |  20.450 |     70.905 | 1 (0.000) → 2 (4.383) → 3 (12.283)   |
 | QBZ-195 (qbz195)                         | lind            |  35.017 |     74.250 | 1 (0.000) → 2 (12.550) → 3 (26.050)  |
 | QBZ-195 (qbz195)                         | orbisDirector   |  10.383 |     69.342 | 1 (0.000) → 2 (1.483) → 3 (6.683)    |
 | QBZ-195 (qbz195)                         | orbisStrikeLead |   7.017 |     97.625 | 1 (0.000)                            |
 | QBZ-195 (qbz195)                         | paragon         |  12.683 |     86.728 | 1 (0.000) → 2 (2.283) → 3 (7.483)    |
 | QBZ-195 (qbz195)                         | scrapMech       |  15.717 |     82.715 | 1 (0.000) → 2 (3.983) → 3 (10.317)   |
 | QBZ-195 (qbz195)                         | securityChief   |  12.350 |     72.874 | 1 (0.000) → 2 (1.883) → 3 (7.083)    |
+| Rewolwer (revolver)                      | goliat          |  10.050 |    144.279 | 1 (0.000) → 2 (2.683) → 3 (5.883)    |
 | Rewolwer (revolver)                      | lind            |  22.550 |    115.299 | 1 (0.000) → 2 (8.983) → 3 (16.783)   |
 | Rewolwer (revolver)                      | orbisDirector   |   5.350 |    134.579 | 1 (0.000) → 2 (1.083) → 3 (3.217)    |
 | Rewolwer (revolver)                      | orbisStrikeLead |   3.217 |    212.953 | 1 (0.000)                            |
 | Rewolwer (revolver)                      | paragon         |   7.917 |    138.947 | 1 (0.000) → 2 (1.617) → 3 (4.283)    |
 | Rewolwer (revolver)                      | scrapMech       |   8.983 |    144.712 | 1 (0.000) → 2 (2.150) → 3 (5.350)    |
 | Rewolwer (revolver)                      | securityChief   |   6.417 |    140.260 | 1 (0.000) → 2 (1.617) → 3 (4.283)    |
+| M417N (rifle)                            | goliat          |  19.917 |     72.803 | 1 (0.000) → 2 (4.917) → 3 (12.117)   |
 | M417N (rifle)                            | lind            |  39.517 |     65.795 | 1 (0.000) → 2 (16.817) → 3 (29.817)  |
 | M417N (rifle)                            | orbisDirector   |   9.017 |     79.852 | 1 (0.000) → 2 (1.717) → 3 (5.817)    |
 | M417N (rifle)                            | orbisStrikeLead |   7.617 |     89.934 | 1 (0.000)                            |
 | M417N (rifle)                            | paragon         |  14.317 |     76.834 | 1 (0.000) → 2 (2.717) → 3 (8.517)    |
 | M417N (rifle)                            | scrapMech       |  14.717 |     88.335 | 1 (0.000) → 2 (2.917) → 3 (8.717)    |
 | M417N (rifle)                            | securityChief   |  13.717 |     65.614 | 1 (0.000) → 2 (2.217) → 3 (8.017)    |
+| SCAR-X (scarX)                           | goliat          |  13.883 |    104.442 | 1 (0.000) → 2 (2.550) → 3 (7.950)    |
 | SCAR-X (scarX)                           | lind            |  29.117 |     89.296 | 1 (0.000) → 2 (10.517) → 3 (21.850)  |
 | SCAR-X (scarX)                           | orbisDirector   |   8.083 |     89.072 | 1 (0.000) → 2 (1.350) → 3 (5.117)    |
 | SCAR-X (scarX)                           | orbisStrikeLead |   4.983 |    137.458 | 1 (0.000)                            |
 | SCAR-X (scarX)                           | paragon         |  12.950 |     84.942 | 1 (0.000) → 2 (2.017) → 3 (7.417)    |
 | SCAR-X (scarX)                           | scrapMech       |  13.350 |     97.378 | 1 (0.000) → 2 (2.283) → 3 (7.550)    |
 | SCAR-X (scarX)                           | securityChief   |  10.783 |     83.462 | 1 (0.000) → 2 (1.617) → 3 (7.017)    |
+| Rozpraszacz (scatter)                    | goliat          |  15.183 |     95.499 | 1 (0.000) → 2 (4.017) → 3 (9.517)    |
 | Rozpraszacz (scatter)                    | lind            |  29.683 |     87.591 | 1 (0.000) → 2 (11.683) → 3 (22.017)  |
 | Rozpraszacz (scatter)                    | orbisDirector   |   8.183 |     87.984 | 1 (0.000) → 2 (2.017) → 3 (5.350)    |
 | Rozpraszacz (scatter)                    | orbisStrikeLead |   5.350 |    128.037 | 1 (0.000)                            |
 | Rozpraszacz (scatter)                    | paragon         |  12.350 |     89.069 | 1 (0.000) → 2 (2.683) → 3 (7.517)    |
 | Rozpraszacz (scatter)                    | scrapMech       |  13.683 |     95.006 | 1 (0.000) → 2 (3.350) → 3 (8.850)    |
 | Rozpraszacz (scatter)                    | securityChief   |   8.850 |    101.695 | 1 (0.000) → 2 (2.017) → 3 (5.350)    |
+| Pistolet maszynowy (smg)                 | goliat          |  35.483 |     40.864 | 1 (0.000) → 2 (9.817) → 3 (22.483)   |
 | Pistolet maszynowy (smg)                 | lind            |  74.417 |     34.938 | 1 (0.000) → 2 (31.017) → 3 (57.483)  |
 | Pistolet maszynowy (smg)                 | orbisDirector   |  18.150 |     39.669 | 1 (0.000) → 2 (4.950) → 3 (11.983)   |
 | Pistolet maszynowy (smg)                 | orbisStrikeLead |  15.717 |     43.584 | 1 (0.000)                            |
 | Pistolet maszynowy (smg)                 | paragon         |  27.083 |     40.615 | 1 (0.000) → 2 (7.517) → 3 (18.150)   |
 | Pistolet maszynowy (smg)                 | scrapMech       |  31.083 |     41.823 | 1 (0.000) → 2 (9.550) → 3 (20.183)   |
 | Pistolet maszynowy (smg)                 | securityChief   |  22.217 |     40.510 | 1 (0.000) → 2 (5.483) → 3 (13.950)   |
+| Snajperka (sniper)                       | goliat          |  10.017 |    144.759 | 1 (0.000) → 2 (2.517) → 3 (6.267)    |
 | Snajperka (sniper)                       | lind            |  18.767 |    138.544 | 1 (0.000) → 2 (7.517) → 3 (13.767)   |
 | Snajperka (sniper)                       | orbisDirector   |   6.267 |    114.894 | 1 (0.000) → 2 (1.267) → 3 (3.767)    |
 | Snajperka (sniper)                       | orbisStrikeLead |   3.767 |    181.858 | 1 (0.000)                            |
 | Snajperka (sniper)                       | paragon         |   8.767 |    125.475 | 1 (0.000) → 2 (2.517) → 3 (6.267)    |
 | Snajperka (sniper)                       | scrapMech       |  10.017 |    129.784 | 1 (0.000) → 2 (2.517) → 3 (6.267)    |
 | Snajperka (sniper)                       | securityChief   |   6.267 |    143.617 | 1 (0.000) → 2 (1.267) → 3 (3.767)    |
+| SVD-30 (svd30)                           | goliat          |  12.783 |    113.429 | 1 (0.000) → 2 (1.883) → 3 (7.217)    |
 | SVD-30 (svd30)                           | lind            |  22.417 |    115.985 | 1 (0.000) → 2 (7.917) → 3 (16.150)   |
 | SVD-30 (svd30)                           | orbisDirector   |   7.450 |     96.644 | 1 (0.000) → 2 (0.950) → 3 (4.317)    |
 | SVD-30 (svd30)                           | orbisStrikeLead |   4.083 |    167.755 | 1 (0.000)                            |
 | SVD-30 (svd30)                           | paragon         |   8.150 |    134.969 | 1 (0.000) → 2 (1.417) → 3 (5.250)    |
 | SVD-30 (svd30)                           | scrapMech       |  11.050 |    117.647 | 1 (0.000) → 2 (1.883) → 3 (6.983)    |
 | SVD-30 (svd30)                           | securityChief   |   7.917 |    113.684 | 1 (0.000) → 2 (1.183) → 3 (4.783)    |
+| Błyskawica (chain)                       | goliat          |       ∞ |      0.000 | 1 (0.000)                            |
 | Błyskawica (chain)                       | lind            |       ∞ |      0.000 | 1 (0.000)                            |
 | Błyskawica (chain)                       | orbisDirector   |       ∞ |      0.000 | 1 (0.000)                            |
 | Błyskawica (chain)                       | orbisStrikeLead |       ∞ |      0.000 | 1 (0.000)                            |
 | Błyskawica (chain)                       | paragon         |       ∞ |      0.000 | 1 (0.000)                            |
 | Błyskawica (chain)                       | scrapMech       |       ∞ |      0.000 | 1 (0.000)                            |
 | Błyskawica (chain)                       | securityChief   |       ∞ |      0.000 | 1 (0.000)                            |
+| Pchnięcie Rezonansu (push)               | goliat          |  41.433 |     34.996 | 1 (0.000) → 2 (4.233) → 3 (22.233)   |
 | Pchnięcie Rezonansu (push)               | lind            |  79.850 |     32.561 | 1 (0.000) → 2 (15.033) → 3 (51.033)  |
 | Pchnięcie Rezonansu (push)               | orbisDirector   |  15.033 |     47.894 | 1 (0.000) → 2 (1.833) → 3 (7.000)    |
 | Pchnięcie Rezonansu (push)               | orbisStrikeLead |   9.233 |     74.188 | 1 (0.000)                            |
 | Pchnięcie Rezonansu (push)               | paragon         |  27.033 |     40.691 | 1 (0.000) → 2 (3.033) → 3 (12.650)   |
 | Pchnięcie Rezonansu (push)               | scrapMech       |  31.833 |     40.838 | 1 (0.000) → 2 (3.617) → 3 (17.433)   |
 | Pchnięcie Rezonansu (push)               | securityChief   |  22.233 |     40.480 | 1 (0.000) → 2 (2.433) → 3 (7.850)    |
+| Fala uderzeniowa (shockwave)             | goliat          |       ∞ |      8.596 | 1 (0.000) → 2 (54.767) → 3 (112.367) |
 | Fala uderzeniowa (shockwave)             | lind            |       ∞ |      8.389 | 1 (0.000) → 2 (105.150)              |
 | Fala uderzeniowa (shockwave)             | orbisDirector   |  87.150 |      8.262 | 1 (0.000) → 2 (25.967) → 3 (58.367)  |
 | Fala uderzeniowa (shockwave)             | orbisStrikeLead |  76.367 |      8.970 | 1 (0.000)                            |
 | Fala uderzeniowa (shockwave)             | paragon         |       ∞ |      8.667 | 1 (0.000) → 2 (40.367) → 3 (87.167)  |
 | Fala uderzeniowa (shockwave)             | scrapMech       |       ∞ |      9.333 | 1 (0.000) → 2 (51.150) → 3 (97.950)  |
 | Fala uderzeniowa (shockwave)             | securityChief   |       ∞ |      6.500 | 1 (0.000) → 2 (33.167) → 3 (72.767)  |
+| Ostrze: combo lekkie (plasmaBlade:combo) | goliat          |  12.917 |    112.258 | 1 (0.000) → 2 (3.583) → 3 (8.250)    |
 | Ostrze: combo lekkie (plasmaBlade:combo) | lind            |  20.417 |    127.347 | 1 (0.000) → 2 (6.750) → 3 (14.417)   |
 | Ostrze: combo lekkie (plasmaBlade:combo) | orbisDirector   |   6.917 |    104.096 | 1 (0.000) → 2 (1.750) → 3 (4.417)    |
 | Ostrze: combo lekkie (plasmaBlade:combo) | orbisStrikeLead |   5.083 |    134.754 | 1 (0.000)                            |
 | Ostrze: combo lekkie (plasmaBlade:combo) | paragon         |   9.750 |    112.821 | 1 (0.000) → 2 (2.750) → 3 (6.417)    |
 | Ostrze: combo lekkie (plasmaBlade:combo) | scrapMech       |  10.917 |    119.084 | 1 (0.000) → 2 (3.083) → 3 (7.083)    |
 | Ostrze: combo lekkie (plasmaBlade:combo) | securityChief   |   8.417 |    106.931 | 1 (0.000) → 2 (2.250) → 3 (5.583)    |
+| Ostrze: ciężki atak (plasmaBlade:heavy)  | goliat          |  17.000 |     85.294 | 1 (0.000) → 2 (5.333) → 3 (11.167)   |
 | Ostrze: ciężki atak (plasmaBlade:heavy)  | lind            |  28.667 |     90.698 | 1 (0.000) → 2 (10.000) → 3 (20.500)  |
 | Ostrze: ciężki atak (plasmaBlade:heavy)  | orbisDirector   |  10.000 |     72.000 | 1 (0.000) → 2 (3.000) → 3 (6.500)    |
 | Ostrze: ciężki atak (plasmaBlade:heavy)  | orbisStrikeLead |   7.667 |     89.348 | 1 (0.000)                            |

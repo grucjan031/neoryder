@@ -1690,3 +1690,8 @@ do przodu), klapa ula na plecach — w górę od zawiasu u dołu (odchyla się d
 Materiały po nazwie: `armor` (tekstura `mech_armor`, UV z rzutu pudełkowego, 0,55 kafla na metr),
 `frame`, `accent` (ochra), `glow` (bursztyn, pulsuje z okiem), `hot` (żar luków, kominów i wylotów).
 `modelAudit` zgłasza tylko `emptyNode` dla dwóch pustych wylotów (zamierzone).
+
+## Laboratorium GOLIAT (boss3, `gol_*`, `enemy_goliat`)
+
+Prace własne. Mutant: `tools/models/goliat.py`; wyposażenie: `tools/arenas/run/_boss3Models.mjs`;
+tekstury: `tools/textures/gol.py` i `gol-prompts.json`. Szczegóły: `docs/maps/boss3.md`.

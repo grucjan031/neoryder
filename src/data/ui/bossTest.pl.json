@@ -3,7 +3,8 @@
     "orbisDirector": "Dyrektor Systemów Orbis Grid",
     "paragon": "Wzorzec — strażnik symulacji",
     "lind": "dr Agata Lind",
-    "scrapMech": "Stary mech bojowy Kurogane Arms"
+    "scrapMech": "Stary mech bojowy Kurogane Arms",
+    "goliat": "GOLIAT — obiekt zero"
   },
   "patternHelp": "boss pattern <rodzaj> — wymuś zapowiedź ataku wybranego bossa",
   "patternInvalid": "Podaj dostępny wzorzec i poczekaj na koniec przejścia fazy lub ogłuszenia.",
@@ -14,5 +15,9 @@
   "laserHigh": "Wysoka linia — wykonaj ślizg",
   "gridHack": "Zakłócenie sieci — opuść krąg",
   "swarm": "Rój dronów kamikaze — strzelaj lub uciekaj",
-  "malfunction": "Awaria sterowania — strzela na oślep"
+  "malfunction": "Awaria sterowania — strzela na oślep",
+  "charge": "Szarża — uskocz, niech trafi w filar",
+  "leap": "Skok — wyjdź z kręgu",
+  "wave": "Fala Rezonansu — skacz",
+  "swipe": "Cios — odskocz"
 }

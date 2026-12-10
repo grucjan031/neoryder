@@ -1,6 +1,7 @@
 import { platformSkinM, supportingPlatform } from '../physics/platformMotion';
 import { steerVelocity } from './locomotion';
 import {
+  Capsule,
   ColliderDesc,
   QueryFilterFlags,
   Ray,
@@ -363,6 +364,28 @@ export class EnemyBody {
         this.body,
       ) !== null
     );
+  }
+
+  /** Wolna droga całej sylwetki w kierunku `yaw` (m), najwyżej `length`; widzi też niskie przeszkody. */
+  clearAhead(yaw: number, length: number): number {
+    const { height, radius } = this.geometry;
+    const r = radius * 0.9;
+    const lift = 0.25;
+    const center = this.body.translation();
+    const hit = this.deps.world.castShape(
+      { ...center, y: center.y + lift },
+      { x: 0, y: 0, z: 0, w: 1 },
+      { x: Math.sin(yaw), y: 0, z: Math.cos(yaw) },
+      new Capsule(Math.max(0.01, height / 2 - r - lift / 2), r),
+      0,
+      length,
+      true,
+      QueryFilterFlags.EXCLUDE_SENSORS,
+      interactionGroups(CollisionGroup.Enemy, CollisionGroup.World),
+      this.collider,
+      this.body,
+    );
+    return hit ? hit.time_of_impact : length;
   }
 
   move(
