@@ -27,11 +27,21 @@ const heavyShotFields = {
     .min(1)
     .optional(),
 };
+/** Boss4: ogień na podłodze; podpala stojących w nim, skok go omija. */
+const poolSchema = z.object({
+  radiusM: positive,
+  durationS: positive,
+  damage: positive,
+});
 /** Przewrócenie trafionego gracza (`player_knocked`); trafieni sojusznicy bossa dostają sam odrzut. */
 const knockFields = {
   knockback: positive,
   liftMps: nonnegative,
   downS: nonnegative,
+  /** Boss4: cios ognisty (`#fire`) podpala na tyle sekund. */
+  burnS: positive.optional(),
+  /** Boss4: ślad ognia po szarży albo kałuża w miejscu lądowania. */
+  pool: poolSchema.optional(),
 };
 const summonFields = {
   ...patternFields,
@@ -134,6 +144,17 @@ export const bossPatternSchema = z.discriminatedUnion('kind', [
     /** Stopy wyżej nad podłogą bossa = unik. */
     clearM: positive,
   }),
+  /** Boss4: strumień ognia obracany przez `arcDeg` wokół bossa; osłona zatrzymuje płomień. */
+  z.object({
+    ...patternFields,
+    kind: z.literal('sweep'),
+    rangeM: positive,
+    arcDeg: positive.max(360),
+    durationS: positive,
+    halfWidthM: positive,
+    tickS: positive,
+    burnS: positive,
+  }),
   z.object({
     ...patternFields,
     kind: z.literal('fan'),
@@ -213,8 +234,8 @@ export const bossSchema = z
       .transform((name) => bossNames.get(name) ?? name),
     counterOnReflect: z.boolean().optional(),
     deathStyle: z.literal('collapse').optional(),
-    /** Własny widok bossa zamiast modelu GLB (`scrapMech` — boss2, `mutant` — boss3). */
-    view: z.enum(['scrapMech', 'mutant']).optional(),
+    /** Własny widok bossa zamiast modelu GLB (`scrapMech` — boss2, `mutant` — boss3, `infernex` — boss4). */
+    view: z.enum(['scrapMech', 'mutant', 'infernex']).optional(),
     /**
      * Między wzorcami boss biegnie do celu: do `rangeM` albo najwyżej `maxS`. Cel ponad `highM`
      * jest poza zasięgiem ciosów: boss odchodzi na `retreatM` i tylko strzela albo wzywa wsparcie.
@@ -293,6 +314,7 @@ export const bossSchema = z
             'charge',
             'leap',
             'wave',
+            'sweep',
           ].includes(p.kind),
         )
       )
@@ -377,7 +399,9 @@ export const droneFields = z.object({
   pulseHz: positive,
   pulseScale: z.number().finite().nonnegative(),
   /** Wygląd bryły zastępczej (bez modelu GLB): domyślny dron, robot złomiarz, dron kamikaze. */
-  look: z.enum(['scrapBot', 'kamikaze', 'bomb', 'screen', 'swarm']).optional(),
+  look: z
+    .enum(['scrapBot', 'kamikaze', 'bomb', 'screen', 'swarm', 'spore'])
+    .optional(),
   /**
    * Dron kamikaze: leci prosto na cel i wybucha w odległości `triggerM` (obrażenia
    * `projectileDamage` w `blastRadiusM`), po `fuseS` od pojawienia się wybucha sam. Nie strzela.
@@ -389,6 +413,8 @@ export const droneFields = z.object({
       fuseS: positive,
       /** Odchylenie toru (rad/s amplitudy) — rój nie leci jedną linią. */
       weaveRadS: nonnegative,
+      /** Boss4: wybuch zarodnika podpala na tyle sekund. */
+      burnS: positive.optional(),
     })
     .optional(),
 });

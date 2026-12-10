@@ -1,20 +1,13 @@
 import {
-  AdditiveBlending,
   Bone,
-  BufferAttribute,
   BufferGeometry,
-  CircleGeometry,
   Color,
   CylinderGeometry,
-  DoubleSide,
   Group,
   IcosahedronGeometry,
   Mesh,
   MeshBasicMaterial,
   MeshToonMaterial,
-  PlaneGeometry,
-  Points,
-  PointsMaterial,
   RingGeometry,
   SkinnedMesh,
   Vector3,
@@ -22,10 +15,16 @@ import {
 import type { Material } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import type { EntityId, EventBus } from '../core/events';
-import type { Vec3 } from '../core/math';
 import { tuning } from '../core/tuning';
 import { EnemyFlinch } from '../enemies/enemyFlinch';
 import type { Enemy, EnemySnapshot } from '../enemies/types';
+import {
+  BossMarks,
+  BossParticles,
+  fxMesh,
+  glowSurface,
+  MARK_Y,
+} from './bossMarks';
 import { getMaterial, gradientMap } from './materials';
 import { clamp01, mutantPose, type Euler3 } from './mutantPose';
 import { assetTexture } from './surfaceTextures';
@@ -33,18 +32,7 @@ import { assetTexture } from './surfaceTextures';
 const TAU = Math.PI * 2;
 const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
 const MODEL_URL = '/assets/models/enemy_goliat.glb';
-/** Znaczniki nad podłogą, nad kałużami i kalkomaniami. */
-const MARK_Y = 0.06;
 const GLOWING = ['hot', 'serum', 'eye'];
-
-interface Cloud {
-  points: Points<BufferGeometry, PointsMaterial>;
-  pos: Float32Array;
-  vel: Float32Array;
-  life: Float32Array;
-  next: number;
-  gravity: number;
-}
 
 /**
  * GOLIAT — mutant z laboratorium Kurogane (boss3). Model ze szkieletem z `tools/models/goliat.py`;
@@ -62,20 +50,16 @@ export class MutantView {
   private readonly mats: Record<string, Material>;
   private readonly burnt: MeshToonMaterial;
   private readonly eye: MeshBasicMaterial;
-  private readonly laneMaterial: MeshBasicMaterial;
-  private readonly markMaterial: MeshBasicMaterial;
   private readonly ringMaterial: MeshBasicMaterial;
   private readonly orbMaterial: MeshBasicMaterial;
-  private readonly lane: Mesh;
-  private readonly disc: Mesh;
-  private readonly rim: Mesh;
+  private readonly marks = new BossMarks();
   private readonly ringWall: Mesh;
   private readonly ringFloor: Mesh;
   private readonly ball: Mesh;
   private readonly ballCore: Mesh;
   private readonly orb: Mesh;
-  private readonly embers: Cloud;
-  private readonly dust: Cloud;
+  private readonly embers: BossParticles;
+  private readonly dust: BossParticles;
   private readonly flinch: EnemyFlinch;
   private readonly off: (() => void)[] = [];
   private readonly hand = new Vector3();
@@ -133,44 +117,17 @@ export class MutantView {
     this.root.add(this.body);
 
     const flat = (color: string | Color, opacity = 0) =>
-      keep(
-        new MeshBasicMaterial({
-          color,
-          opacity,
-          transparent: true,
-          depthWrite: false,
-          side: DoubleSide,
-          toneMapped: false,
-          blending: AdditiveBlending,
-        }),
-      );
+      keep(glowSurface(color, opacity));
     const add = (geometry: BufferGeometry, material: Material) => {
       this.geometries.push(geometry);
-      const mesh = new Mesh(geometry, material);
-      mesh.visible = false;
-      mesh.frustumCulled = false;
-      mesh.userData.noOutline = true;
-      mesh.renderOrder = 6;
+      const mesh = fxMesh(geometry, material);
       this.world.add(mesh);
       return mesh;
     };
-    const red = getMaterial('enemyGlow').color;
     const power = getMaterial('power').color;
-    this.markMaterial = flat(red.clone());
-    this.laneMaterial = flat(red.clone());
     this.ringMaterial = flat(power.clone());
     this.orbMaterial = flat(power.clone());
     const down = -Math.PI / 2;
-    // Tor szarży wzdłuż +Z od początku układu.
-    this.lane = add(
-      new PlaneGeometry(1, 1).rotateX(down).translate(0, 0, 0.5),
-      this.laneMaterial,
-    );
-    this.disc = add(new CircleGeometry(1, 48).rotateX(down), this.laneMaterial);
-    this.rim = add(
-      new RingGeometry(0.93, 1, 56).rotateX(down),
-      this.markMaterial,
-    );
     this.ringWall = add(
       new CylinderGeometry(1, 1, 1, 72, 1, true).translate(0, 0.5, 0),
       this.ringMaterial,
@@ -185,8 +142,15 @@ export class MutantView {
       flat(t.fireCoreColor, 1),
     );
     this.orb = add(new IcosahedronGeometry(1, 2), this.orbMaterial);
-    this.embers = this.cloud(t.emberCount, t.emberColor, 0.05, true);
-    this.dust = this.cloud(t.dustCount, t.dustColor, 0.16, false);
+    this.embers = new BossParticles(
+      t.emberCount,
+      t.emberColor,
+      0.05,
+      1.5,
+      true,
+    );
+    this.dust = new BossParticles(t.dustCount, t.dustColor, 0.16, -5, false);
+    this.world.add(this.marks.root, this.embers.points, this.dust.points);
 
     if (typeof window !== 'undefined') void this.load();
     if (!bus) return;
@@ -202,76 +166,19 @@ export class MutantView {
           const a = (i / 40) * TAU;
           const vel: Euler3 = [Math.sin(a) * 6, 1.2 + Math.random(), 0];
           vel[2] = Math.cos(a) * 6;
-          this.spray(this.dust, at, vel, 0.8);
+          this.dust.spray(at, vel, 0.8);
         }
       }),
       bus.on('boss_wall_impact', (e) => {
         if (e.id !== id) return;
         for (let i = 0; i < 46; i++)
-          this.spray(
-            this.dust,
+          this.dust.spray(
             e.point,
             [spread(7), Math.random() * 4.5, spread(7)],
             0.6 + Math.random() * 0.6,
           );
       }),
     );
-  }
-
-  private cloud(
-    count: number,
-    color: string,
-    size: number,
-    fire: boolean,
-  ): Cloud {
-    const pos = new Float32Array(count * 3).fill(-999);
-    const geometry = new BufferGeometry();
-    geometry.setAttribute('position', new BufferAttribute(pos, 3));
-    this.geometries.push(geometry);
-    const material = new PointsMaterial({
-      color,
-      size,
-      transparent: true,
-      opacity: fire ? 1 : 0.55,
-      depthWrite: false,
-      toneMapped: !fire,
-      ...(fire ? { blending: AdditiveBlending } : {}),
-    });
-    this.materials.push(material);
-    const points = new Points(geometry, material);
-    points.frustumCulled = false;
-    points.userData.noOutline = true;
-    this.world.add(points);
-    return {
-      points,
-      pos,
-      vel: new Float32Array(count * 3),
-      life: new Float32Array(count),
-      next: 0,
-      gravity: fire ? 1.5 : -5,
-    };
-  }
-
-  private spray(c: Cloud, at: Vec3, vel: Euler3, life: number): void {
-    const k = c.next;
-    c.next = (k + 1) % c.life.length;
-    c.pos.set([at.x, at.y, at.z], k * 3);
-    c.vel.set(vel, k * 3);
-    c.life[k] = life;
-  }
-
-  private tickCloud(c: Cloud, dt: number): void {
-    for (let k = 0; k < c.life.length; k++) {
-      if (c.life[k]! <= 0) continue;
-      c.life[k]! -= dt;
-      if (c.life[k]! <= 0) {
-        c.pos[k * 3 + 1] = -999;
-        continue;
-      }
-      c.vel[k * 3 + 1]! += c.gravity * dt;
-      for (let i = k * 3; i < k * 3 + 3; i++) c.pos[i]! += c.vel[i]! * dt;
-    }
-    c.points.geometry.attributes.position!.needsUpdate = true;
   }
 
   private async load(): Promise<void> {
@@ -320,8 +227,8 @@ export class MutantView {
       this.root.parent.add(this.world);
     this.timeS += dt;
     this.gait += (b.speed * dt * TAU) / t.strideM;
-    this.tickCloud(this.embers, dt);
-    this.tickCloud(this.dust, dt);
+    this.embers.step(dt);
+    this.dust.step(dt);
 
     const pose = mutantPose(b, this.timeS, this.gait);
     // Cios trafia w pozę od razu, zapowiedzi i powroty płyną.
@@ -365,37 +272,9 @@ export class MutantView {
       .multiplyScalar(dead ? 0.1 : 1 + 0.5 * lead);
 
     this.root.updateMatrixWorld(true);
-    this.renderMarks(b, lead, floor);
+    this.marks.render(b, lead, floor);
     this.renderPower(b, lead);
     if (!dead) this.renderFire(dt, throwing, lead);
-  }
-
-  private renderMarks(s: EnemySnapshot, lead: number, floor: number): void {
-    const warning = s.state === 'telegraph';
-    const field =
-      warning || (s.state === 'swing' && s.field?.kind === 'leap')
-        ? s.field
-        : undefined;
-    const lane = field?.kind === 'charge' ? field : undefined;
-    const area =
-      field?.kind === 'leap' || field?.kind === 'swipe' ? field : undefined;
-    const strength = warning ? lead : 1;
-    this.lane.visible = !!lane;
-    this.disc.visible = this.rim.visible = !!area;
-    this.laneMaterial.opacity = 0.1 + 0.2 * strength;
-    this.markMaterial.opacity = 0.35 + 0.6 * strength;
-    if (lane) {
-      this.lane.position.set(lane.center.x, floor + MARK_Y, lane.center.z);
-      this.lane.rotation.y = lane.yaw;
-      const grow = 0.25 + 0.75 * Math.min(1, strength * 1.6);
-      this.lane.scale.set(lane.halfWidthM * 2, 1, lane.lengthM * grow);
-    }
-    if (area) {
-      for (const mesh of [this.disc, this.rim])
-        mesh.position.set(area.center.x, floor + MARK_Y, area.center.z);
-      this.rim.scale.setScalar(area.radiusM);
-      this.disc.scale.setScalar(area.radiusM * Math.max(0.05, strength));
-    }
   }
 
   private renderPower(s: EnemySnapshot, lead: number): void {
@@ -439,8 +318,7 @@ export class MutantView {
       const p = this.handPoint(
         throwing || Math.random() < 0.5 ? 'handL' : 'handR',
       );
-      this.spray(
-        this.embers,
+      this.embers.spray(
         { x: p.x + r(), y: p.y + r(), z: p.z + r() },
         [r(), 0.7 + Math.random(), r()],
         0.4 + Math.random() * 0.5,
@@ -452,6 +330,9 @@ export class MutantView {
     this.disposed = true;
     for (const off of this.off.splice(0)) off();
     this.flinch.dispose();
+    this.marks.dispose();
+    this.embers.dispose();
+    this.dust.dispose();
     this.world.removeFromParent();
     this.root.removeFromParent();
     for (const g of this.geometries) g.dispose();

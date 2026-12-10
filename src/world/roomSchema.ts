@@ -228,7 +228,20 @@ export const roomSchema = z
     fauna: faunaSchema.optional(),
     /** Arena bossa „Wnętrze symulacji”: render pustki, heksów i granicy (bez kolizji). */
     simulation: z
-      .object({ arenaRadiusM: positive, hexRadiusM: positive })
+      .object({
+        arenaRadiusM: positive,
+        hexRadiusM: positive,
+        /** Boss4: symulacja zajęta przez wirusa (ogień, lawa w otchłani). */
+        variant: z.enum(['infected']).optional(),
+        /** Boss4: wysunięte heksy (osłony); kolizję dają osobne ukryte bloki. */
+        columns: z
+          .array(
+            z
+              .object({ x: z.number(), z: z.number(), heightM: positive })
+              .strict(),
+          )
+          .optional(),
+      })
       .strict()
       .optional(),
     inmates: inmatesSchema.optional(),

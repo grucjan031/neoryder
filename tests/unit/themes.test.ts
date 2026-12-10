@@ -43,6 +43,7 @@ it('waliduje oba motywy, zachowuje white i odrzuca niepoprawne parametry', () =>
     'dataVault',
     'goliatLab',
     'hideout',
+    'infected',
     'kuroganeFusion',
     'kuroganeResidence',
     'metroStation',
@@ -62,6 +63,7 @@ it('waliduje oba motywy, zachowuje white i odrzuca niepoprawne parametry', () =>
     paragon,
     scrapMech,
     mutant,
+    infernex,
     ...themeDefaults
   } = defaults;
   expect(white.render).toEqual(themeDefaults);
@@ -71,6 +73,7 @@ it('waliduje oba motywy, zachowuje white i odrzuca niepoprawne parametry', () =>
   expect(tuning.render.paragon).toBe(paragon);
   expect(tuning.render.scrapMech).toBe(scrapMech);
   expect(tuning.render.mutant).toBe(mutant);
+  expect(tuning.render.infernex).toBe(infernex);
   expect(() => loadThemeDefinitions([white, white])).toThrow('Powtórzony');
   expect(
     themeSchema.safeParse({ ...white, rain: { ...white.rain, density: 2 } })

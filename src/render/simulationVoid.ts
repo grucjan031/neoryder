@@ -40,6 +40,10 @@ export interface SimulationVoidOptions {
   floorY: number;
   /** Drzwi wejściowe: w pustce zamiast drzwi rysujemy portal. */
   portal?: { x: number; y: number; z: number };
+  /** Boss4: zainfekowana symulacja — paleta ognia, własne tekstury i lawa zamiast siatki w otchłani. */
+  variant?: 'infected';
+  /** Boss4: wysunięte heksy podłogi (osłony), środek musi trafiać w środek heksa. */
+  columns?: readonly { x: number; z: number; heightM: number }[];
 }
 
 type SimTuning = typeof tuning.render.simulation;
@@ -182,6 +186,13 @@ const floorFragment = /* glsl */ `
     } else {
       float top = smoothstep(-0.12, 0.0, vLocal.y - 0.0);
       col = uGlass * 0.5 + acc * top * 0.35 * uEdgeGlow;
+      // Boki wysuniętych heksów: ta sama faktura i żar u podstawy, żeby nie były czarnymi klockami.
+      vec2 suv = vec2(atan(vLocal.x, vLocal.z) * 0.477 + seed, (vWorld.y - uFloorY) * 0.42);
+      vec3 side = texture2D(uFloorTex, suv).rgb;
+      float height = vWorld.y - uFloorY;
+      float heat = smoothstep(1.2, 0.0, height) + 0.35 * smoothstep(0.25, 0.0, abs(fract(height * 0.7 - uTime * 0.15) - 0.5));
+      col += side * (0.55 + 0.25 * heat) * uTexReady.x * step(0.0, height);
+      col += acc * heat * 0.25 * step(0.0, height) * (1.0 + ripples(vWorld.xz) + scanBand(vWorld.xz));
     }
     float drop = clamp((uFloorY - vWorld.y) / 18.0, 0.0, 1.0);
     col = mix(col, uVoid, drop * 0.85 + rim * 0.15);
@@ -459,6 +470,33 @@ const portalFragment = /* glsl */ `
   }
 `;
 
+const lavaFragment = /* glsl */ `
+  ${commonGlsl}
+  uniform sampler2D uLavaTex;
+  uniform float uLavaReady;
+  varying vec3 vWorld;
+  float lHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+  float lNoise(vec2 p) {
+    vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(lHash(i), lHash(i + vec2(1, 0)), f.x), mix(lHash(i + vec2(0, 1)), lHash(i + vec2(1, 1)), f.x), f.y);
+  }
+  void main() {
+    vec2 xz = vWorld.xz;
+    float dist = length(xz - cameraPosition.xz);
+    vec2 flow = vec2(uTime * 0.012, uTime * 0.007);
+    vec3 tex = texture2D(uLavaTex, xz * 0.035 + flow).rgb;
+    vec3 tex2 = texture2D(uLavaTex, xz * 0.013 - flow * 0.6 + 0.37).rgb;
+    float n = lNoise(xz * 0.08 + uTime * 0.05) * 0.6 + lNoise(xz * 0.31 - uTime * 0.11) * 0.4;
+    vec3 proc = mix(vec3(0.05, 0.012, 0.01), vec3(1.0, 0.38, 0.04), smoothstep(0.45, 0.8, n));
+    vec3 col = mix(proc, tex * 0.65 + tex2 * 0.45, uLavaReady);
+    float heat = 0.75 + 0.35 * sin(uTime * 0.9 + n * 6.0);
+    col *= heat * (1.0 + ripples(xz) * 0.6 + scanBand(xz) * 0.8);
+    col = mix(col, uVoid, smoothstep(60.0, 260.0, dist));
+    gl_FragColor = vec4(col, 1.0);
+    #include <colorspace_fragment>
+  }
+`;
+
 /**
  * Pustka symulacji: heksowa podłoga, bezkresna siatka nad i pod areną, niebo, megastruktury,
  * strumienie danych, monolity, rdzeń i granica areny. Tylko render, bez kolizji i DOM.
@@ -498,6 +536,8 @@ export class SimulationVoid {
   private readonly monolithMaterial: ShaderMaterial;
   private readonly sky: Mesh;
   private readonly abyss: Mesh;
+  private readonly lava?: Mesh;
+  private readonly columns?: InstancedMesh;
   private readonly ceiling: Mesh;
   private readonly megastructures: { obj: Object3D; spin: Vector3 }[] = [];
   private readonly rings: { mesh: Mesh; speed: number }[] = [];
@@ -523,7 +563,9 @@ export class SimulationVoid {
   private disposed = false;
 
   constructor(private readonly opts: SimulationVoidOptions) {
-    const t = (this.t = tuning.render.simulation);
+    const base = tuning.render.simulation;
+    const t = (this.t =
+      opts.variant === 'infected' ? { ...base, ...base.infected } : base);
     const lite = getLiteFx();
     this.root.name = 'simulationVoid';
     this.ripples = Array.from(
@@ -554,6 +596,8 @@ export class SimulationVoid {
       uNoiseTex: { value: null },
       uTexReady: { value: new Vector4() },
       uNoiseReady: { value: 0 },
+      uLavaTex: { value: null },
+      uLavaReady: { value: 0 },
     };
     this.loadTextures();
     const rand = cosmeticRandom(0x51a1);
@@ -605,6 +649,20 @@ export class SimulationVoid {
       grid.frustumCulled = false;
       grid.userData.noOutline = true;
       this.root.add(grid);
+    }
+    if (opts.variant === 'infected') {
+      // Otchłań zalana lawą; siatki zostają tylko jako słaby ślad pod sufitem.
+      this.abyss.visible = false;
+      this.lava = new Mesh(
+        gridGeometry,
+        this.shader(gridVertex, lavaFragment, {}, { side: DoubleSide }),
+      );
+      this.lava.scale.set(700, 1, 700);
+      this.lava.position.y = opts.floorY - t.abyssDepthM;
+      this.lava.frustumCulled = false;
+      this.lava.userData.noOutline = true;
+      (this.lava.material as Material).userData.bloom = true;
+      this.root.add(this.lava);
     }
 
     // --- heksowa podłoga + rozpadające się obrzeże
@@ -669,6 +727,35 @@ export class SimulationVoid {
     );
     this.floor.frustumCulled = false;
     this.root.add(this.floor);
+
+    // --- wysunięte heksy (osłony): ten sam materiał, wierzch na wysokości kolumny
+    if (opts.columns?.length) {
+      const columnGeometry = this.geometry(
+        new CylinderGeometry(r - t.tileGapM, r - t.tileGapM, 1, 6, 1),
+      );
+      columnGeometry.translate(0, -0.5, 0);
+      const data = new Float32Array(opts.columns.length * 2);
+      this.columns = new InstancedMesh(
+        columnGeometry,
+        this.floorMaterial,
+        opts.columns.length,
+      );
+      opts.columns.forEach((c, i) => {
+        data[i * 2] = rand() * 100;
+        this.matrix.compose(
+          this.tmpPos.set(c.x, opts.floorY + c.heightM, c.z),
+          new Quaternion(),
+          new Vector3(1, c.heightM + t.tileHeightM, 1),
+        );
+        this.columns!.setMatrixAt(i, this.matrix);
+      });
+      columnGeometry.setAttribute(
+        'aTile',
+        new InstancedBufferAttribute(data, 2),
+      );
+      this.columns.frustumCulled = false;
+      this.root.add(this.columns);
+    }
 
     // --- granica areny (widoczna z bliska)
     this.boundaryMaterial = this.shader(
@@ -1002,7 +1089,11 @@ export class SimulationVoid {
       this.root.add(portal);
     }
     for (const child of this.root.children)
-      if (child !== this.floor && child !== this.monoliths)
+      if (
+        child !== this.floor &&
+        child !== this.monoliths &&
+        child !== this.columns
+      )
         child.userData.noOutline = true;
   }
 
@@ -1248,17 +1339,24 @@ export class SimulationVoid {
   private loadTextures(): void {
     if (typeof window === 'undefined' || typeof fetch === 'undefined') return;
     const ready = this.uniforms.uTexReady!.value as Vector4;
+    const own = this.opts.variant === 'infected' ? 'inf' : 'sim';
     const slots: [string, string, (v: number) => void][] = [
-      ['sim_floor_tile', 'uFloorTex', (v) => (ready.x = v)],
-      ['sim_void_sky', 'uSkyTex', (v) => (ready.y = v)],
+      [`${own}_floor_tile`, 'uFloorTex', (v) => (ready.x = v)],
+      [`${own}_void_sky`, 'uSkyTex', (v) => (ready.y = v)],
       ['sim_glyphs', 'uGlyphTex', (v) => (ready.z = v)],
-      ['sim_monolith_panel', 'uMonoTex', (v) => (ready.w = v)],
+      [`${own}_monolith_panel`, 'uMonoTex', (v) => (ready.w = v)],
       [
         'sim_dissolve_noise',
         'uNoiseTex',
         (v) => (this.uniforms.uNoiseReady!.value = v),
       ],
     ];
+    if (own === 'inf')
+      slots.push([
+        'inf_lava',
+        'uLavaTex',
+        (v) => (this.uniforms.uLavaReady!.value = v),
+      ]);
     for (const [id, uniform, setReady] of slots) {
       const path = `/assets/textures/sim/${id}.webp`;
       void fetch(path)
@@ -1292,6 +1390,7 @@ export class SimulationVoid {
     for (const m of this.materials) m.dispose();
     this.floor.dispose();
     this.monoliths.dispose();
+    this.columns?.dispose();
     this.voxels?.dispose();
     this.streams?.dispose();
   }

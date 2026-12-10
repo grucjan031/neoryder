@@ -4,7 +4,8 @@
     "paragon": "Paragon — Warden of the Simulation",
     "lind": "Dr Agata Lind",
     "scrapMech": "Old Kurogane Arms war mech",
-    "goliat": "GOLIATH — Subject Zero"
+    "goliat": "GOLIATH — Subject Zero",
+    "infernex": "INFERNEX — Fire Virus"
   },
   "patternHelp": "boss pattern <type> — trigger a boss attack warning",
   "patternInvalid": "Choose an available pattern and wait for the phase transition or stun to end.",
@@ -19,5 +20,6 @@
   "charge": "Charge — dodge and let him hit a pillar",
   "leap": "Leap — leave the circle",
   "wave": "Resonance wave — jump",
-  "swipe": "Swing — back off"
+  "swipe": "Swing — back off",
+  "sweep": "Fire stream — hide behind a column"
 }

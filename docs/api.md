@@ -3238,3 +3238,12 @@ enemy_summoned: { id; sourceId; enemyId: string };
 ```
 
 Tarcze idą przez `DamageSystem.addGuard` (pochłaniają obrażenia gracza, nie `#status` ani `#hazard`). Aura dodaje `StatModifier` ze źródłem `aura:<id>` (`moveSpeed` mult, `attackSpeed` mult 1/cooldownMult); `attackRate(stats)` (`supportAura.ts`) skraca odnowienia. Wrogowie przyzwani przez `deps.spawnEnemy` nie wchodzą do licznika fali. Zapowiedzi: `enemy_telegraph` `kind` `shield|summon|deploy`.
+
+```ts
+// boss4: ogień Infernexa
+// KnockPattern.burnS — cios ognisty podpala (status `burning`, tag `#fire`); KnockPattern.pool — ślad/kałuża ognia.
+// BossPattern { kind: 'sweep', rangeM, arcDeg, durationS, halfWidthM, tickS, burnS } — obracany strumień ognia.
+// drone.kamikaze.burnS — wybuch zarodnika podpala; BlastSpec.burnS przekazuje status trafionym.
+// EnemySnapshot.jet — stan strumienia (łuk, bieżący kierunek, długość do osłony); EnemySnapshot.pools — ogień na podłodze.
+// roomSchema simulation.variant: 'infected', simulation.columns: { x, z, heightM }[] (sam render; kolizja z bloków).
+```

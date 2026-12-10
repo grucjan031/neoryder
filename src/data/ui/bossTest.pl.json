@@ -4,7 +4,8 @@
     "paragon": "Wzorzec — strażnik symulacji",
     "lind": "dr Agata Lind",
     "scrapMech": "Stary mech bojowy Kurogane Arms",
-    "goliat": "GOLIAT — obiekt zero"
+    "goliat": "GOLIAT — obiekt zero",
+    "infernex": "INFERNEX — ognisty wirus"
   },
   "patternHelp": "boss pattern <rodzaj> — wymuś zapowiedź ataku wybranego bossa",
   "patternInvalid": "Podaj dostępny wzorzec i poczekaj na koniec przejścia fazy lub ogłuszenia.",
@@ -19,5 +20,6 @@
   "charge": "Szarża — uskocz, niech trafi w filar",
   "leap": "Skok — wyjdź z kręgu",
   "wave": "Fala Rezonansu — skacz",
-  "swipe": "Cios — odskocz"
+  "swipe": "Cios — odskocz",
+  "sweep": "Strumień ognia — schowaj się za kolumną"
 }

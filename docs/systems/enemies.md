@@ -1144,3 +1144,22 @@ Bloki Szturmowca: `throw` (`throwFields` = `grenadeFields` + `windupS`, `cooldow
 - **Matka roju** (`broodMother`, #51): `splitOnDeath` — w pierwszym kroku po śmierci `deps.spawnEnemy` tworzy 3 Pełzacze w łuku 80° przed nią w promieniu 1,3 m (raycast przeciw ścianom; przy ścianie startują w jej miejscu). Powstają poza `WaveDirector`, więc nie liczą się do puli fali (jak drony Wzywacza); emitują `enemy_summoned`.
 - Widoki: `zoneView.ts` (łukowa tarcza bariery: półprzezroczysty wycinek walca z shaderem — jaśniejsza krawędź Fresnela, heksy, linie skanu, rozbłysk w punkcie trafienia pocisku gracza (`world_hit` → `Bastion.flash` → `zone.barrier.hits`); emiter jako czerwone światło; laser, kopuła i krąg strefy, poświata zbiornika, krąg wybuchu, bryła Kolosa); wspólne strojenie wyglądu w `tuning.enemies.zone`. Liczby w JSON; trudność skaluje zapowiedzi i odnowienia (`registry.ts`).
 - Pule: Bulwar (`bastion` 3, `broodMother` 3, `spotter` 4, `jammer` 4, `absorber` 4, elita `colossus` 5; Orbis, Helixa i Okazy nie mają własnych pul), areny: fale 7–12. Debug: `spawn colossus|bastion|spotter|jammer|absorber|broodMother`, `enemyMoves` (`zoneQuery.ts`: `barrier`, `barrierDown`, `emitter`, `laser`, `lock`, `nullZone`, `absorb`; rzut i wybuch jako `move`), `freeze`. Testy: `tests/unit/reachZ20.test.ts`, `tests/unit/enemyModelsZ20.test.ts`. Zrzuty: `tools/screens/z20Shots.mjs`.
+
+## INFERNEX — ognisty wirus (boss4)
+
+Boss runu na mapie `boss4`. Dane: `src/data/enemies/infernex.json` (1500 HP, 5,6 m/s, trzy fazy: 100/66/33%).
+Bryła bakteriofaga (`src/render/infernexView.ts`, pozy w `infernexPose.ts`): kapsyd z płyt wokół płonącego rdzenia
+z okiem, kurczliwy trzon z zębatych pierścieni, płyta podstawy z igłą i sześć nóg z IK, które stawiają kroki trójkami.
+Główny motyw: **każde trafienie podpala** (status `burning`).
+
+| Wzorzec | Co robi | Kontra |
+|---|---|---|
+| `fan` | kule ognia krążą wokół głowy w zapowiedzi, potem salwa 3/5/7 wybuchających kul | boczny unik, osłona |
+| `charge` | zwija się w płonącą kulę, toczy i zostawia ślad ognia (`pool`); uderzenie w kolumnę ogłusza | uskocz za wysoki heks |
+| `leap` | skok z wbiciem igły, kałuża ognia w miejscu lądowania | wyjdź z kręgu |
+| `wave` | wstrzyknięcie igły w podłogę, pierścień ognia | przeskocz |
+| `sweep` | strumień ognia obracany łukiem 150–230° (sektor pokazany w zapowiedzi); osłona zatrzymuje płomień | schowaj się za wysokim heksem |
+| `swarm` | zarodniki `infernexSpore` (kamikadze, wybuch podpala) | zestrzel, zanim dolecą |
+
+Ogień na podłodze (`pool`) liczy boss (`stepPools`): podpala co `bossPoolTickS`, gdy stopy gracza są niżej niż
+`bossPoolClearM` nad kałużą, więc skok go omija. Liczby w `tuning.enemies.bossPool*` i `bossJetHeightM`.

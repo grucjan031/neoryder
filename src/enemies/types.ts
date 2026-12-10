@@ -71,6 +71,23 @@ export interface EnemySnapshot {
     | { kind: 'leap' | 'swipe'; center: Vec3; yaw: number; radiusM: number };
   /** Boss3: biegnący pierścień Rezonansu. */
   ring?: { center: Vec3; radiusM: number; maxM: number };
+  /** Boss4: strumień ognia; `yaw` bieżący kierunek, `lengthM` do osłony, `fromYaw`/`toYaw` cały łuk. */
+  jet?: {
+    active: boolean;
+    yaw: number;
+    fromYaw: number;
+    toYaw: number;
+    lengthM: number;
+    rangeM: number;
+    halfWidthM: number;
+  };
+  /** Boss4: ogień na podłodze. */
+  pools?: {
+    center: Vec3;
+    radiusM: number;
+    ageS: number;
+    durationS: number;
+  }[];
   /** Boss3: wysokość nad podłogą w trakcie skoku. */
   airM?: number;
   /**

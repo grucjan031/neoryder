@@ -292,6 +292,7 @@ const BOSS_PATTERNS = [
   'charge',
   'leap',
   'wave',
+  'sweep',
 ] as const;
 
 /** Jeden pokój runu: osobny świat i skład walki zgodny z Areną. */
@@ -624,6 +625,9 @@ export class RoomScene implements Scene {
       const entry = this.layout.doors.find((door) => door.role === 'entry');
       this.simulationVoid = new SimulationVoid({
         ...this.layout.simulation,
+        ...(this.layout.simulation.columns
+          ? { columns: this.layout.simulation.columns }
+          : {}),
         floorY: this.layout.playerSpawn.y,
         ...(entry ? { portal: entry.position } : {}),
       });

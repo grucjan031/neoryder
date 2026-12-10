@@ -4,6 +4,8 @@ import type { EntityId, EventBus } from '../core/events';
 import type { Vec3 } from '../core/math';
 
 export interface BlastSpec {
+  /** Podpalenie trafionych (s). */
+  burnS?: number;
   point: Vec3;
   radiusM: number;
   /** Obrażenia w środku wybuchu. */
@@ -60,6 +62,9 @@ export function detonateBlast(
       amount,
       tags: target.friendly ? [...spec.tags, FRIENDLY_FIRE_TAG] : spec.tags,
       point,
+      ...(spec.burnS
+        ? { statuses: [{ id: 'burning', durationS: spec.burnS }] }
+        : {}),
     });
     if (dealt > 0 || amount <= 0) hit.push(target.id);
   }

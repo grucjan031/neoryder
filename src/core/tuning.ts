@@ -939,6 +939,25 @@ export const tuning = {
       dustCount: 120,
     },
 
+    /** Wygląd Infernexa, ognistego wirusa (`src/render/infernexView.ts`). */
+    infernex: {
+      shellColor: '#b9aed6',
+      limbColor: '#3a3050',
+      veinColor: '#ff7a1a',
+      emberColor: '#ffae1a',
+      strikeRate: 24,
+      easeRate: 9,
+      heatBase: 0.8,
+      heatPerPhase: 0.45,
+      /** Kroki: próg odsunięcia stopy, czas i wysokość przestawienia. */
+      stepM: 1.15,
+      stepS: 0.17,
+      stepLiftM: 0.7,
+      /** Najszybszy obrót kuli w miejscu przed szarżą. */
+      revRadS: 26,
+      emberCount: 220,
+      emberPerS: 40,
+    },
     simulation: {
       voidColor: '#03030a',
       glassColor: '#070a18',
@@ -985,6 +1004,22 @@ export const tuning = {
       glitchDecayS: 0.5,
       phaseBlendS: 2.2,
       derezS: 4,
+      /** Boss4: zainfekowana symulacja (wariant `infected`) nadpisuje paletę i otchłań. */
+      infected: {
+        voidColor: '#0a0306',
+        glassColor: '#120709',
+        lineColor: '#fff1d6',
+        violetColor: '#ff7a1a',
+        blueColor: '#8a5cff',
+        amberColor: '#ffae1a',
+        greenColor: '#fff1d6',
+        edgeGlow: 1.25,
+        abyssDepthM: 11,
+        gridBrightness: 0.25,
+        streamCount: 40,
+        voxelCount: 420,
+        voxelRiseMS: 1.6,
+      },
     },
     concrete: '#ffffff',
     asphalt: '#ffffff',
@@ -1910,6 +1945,13 @@ export const tuning = {
     bossImpactShake: 0.65,
     bossImpactShakeS: 0.5,
     bossLookAheadM: 3.2,
+    /** Boss4: ogień na podłodze (limit, uzbrojenie, wysokość skoku nad nim, takt) i wysokość strumienia. */
+    bossPoolLimit: 26,
+    bossPoolArmS: 0.35,
+    bossPoolClearM: 0.5,
+    bossPoolTickS: 0.6,
+    bossPoolBurnS: 2,
+    bossJetHeightM: 1.1,
     knockbackLiftRatio: 0.22,
     knockbackMaxLiftSpeed: 4.5,
     wallSlamMinSpeed: 4,

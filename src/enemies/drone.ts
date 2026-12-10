@@ -711,7 +711,10 @@ export class Drone implements Enemy {
         damage: this.stats.get('damage'),
         falloff: 0,
         owner: this.id,
-        tags: ['#explosion', '#kamikaze'],
+        tags: k.burnS
+          ? ['#explosion', '#kamikaze', '#fire']
+          : ['#explosion', '#kamikaze'],
+        ...(k.burnS ? { burnS: k.burnS } : {}),
       },
       target ? [{ id: target.id, point: target.position }] : [],
     );

@@ -380,6 +380,7 @@ export function simulate(
         kind === 'charge' ||
         kind === 'leap' ||
         kind === 'wave' ||
+        kind === 'sweep' ||
         kind === 'summon' ||
         kind === 'swarm' ||
         kind === 'malfunction' ||

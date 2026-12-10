@@ -1,3 +1,5 @@
+import { QueryFilterFlags, Ray } from '@dimforge/rapier3d-compat';
+import { CollisionGroup, interactionGroups } from '../physics';
 import { deathDirection, deathDuration } from './enemyDeath';
 import { arrivalSpeed, updateBodyPose } from './locomotion';
 import { FRIENDLY_FIRE_TAG, Health } from '../combat/damage';
@@ -134,10 +136,20 @@ export class Boss implements Enemy {
   private stunS = 0;
   private vulnerableS = 0;
   private escorted = false;
+  private pools: {
+    center: Vec3;
+    radiusM: number;
+    ageS: number;
+    durationS: number;
+    damage: number;
+  }[] = [];
+  private poolTickS = 0;
+  private jetTickS = 0;
   /** Szarża lub skok w toku: kierunek, przebyta droga, trafieni. */
   private rush?: {
     yaw: number;
     doneM: number;
+    poolM: number;
     from: Vec3;
     to: Vec3;
     hit: Set<number>;
@@ -303,6 +315,7 @@ export class Boss implements Enemy {
     this.pattern = pattern;
     this.rush = undefined;
     this.current.airM = undefined;
+    this.current.jet = undefined;
     this.current.field = undefined;
     this.current.attack = pattern
       ? {
@@ -415,6 +428,7 @@ export class Boss implements Enemy {
         : 0;
     this.setPattern(pattern);
     this.current.field = this.prepareField(pattern);
+    if (pattern.kind === 'sweep') this.current.jet = this.aimJet(pattern);
     this.stats.setBase('damage', pattern.damage);
     this.transition('telegraph');
     this.ctx.bus.emit('enemy_telegraph', {
@@ -795,6 +809,10 @@ export class Boss implements Enemy {
     from: Vec3 = this.current.position,
     amount = this.stats.get('damage'),
   ): void {
+    const hot = pattern.burnS ? [...tags, '#fire'] : tags;
+    const statuses = pattern.burnS
+      ? [{ id: 'burning', durationS: pattern.burnS }]
+      : undefined;
     const away = (p: Vec3): Vec3 => {
       const x = p.x - from.x,
         z = p.z - from.z;
@@ -821,9 +839,10 @@ export class Boss implements Enemy {
           this.deps.damage.deal(target.id, {
             source: this.id,
             amount,
-            tags,
+            tags: hot,
             dir,
             point: { ...target.position },
+            ...(statuses ? { statuses } : {}),
           }) > 0 &&
           pattern.downS > 0
         )
@@ -850,7 +869,8 @@ export class Boss implements Enemy {
       this.deps.damage.deal(other.id, {
         source: this.id,
         amount,
-        tags: [...tags, FRIENDLY_FIRE_TAG],
+        tags: [...hot, FRIENDLY_FIRE_TAG],
+        ...(statuses ? { statuses } : {}),
         dir: away(other.current.position),
         knockback: pattern.knockback,
         point: { ...other.current.position, y: other.current.position.y + 1 },
@@ -900,6 +920,10 @@ export class Boss implements Enemy {
         return { vx: 0, vz: 0 };
       }
       rush.doneM += pattern.speedMps * dt;
+      if (pattern.pool && rush.doneM >= rush.poolM) {
+        rush.poolM += pattern.pool.radiusM * 1.3;
+        this.ignite(pattern.pool, s.position);
+      }
       if (rush.doneM >= pattern.distanceM) {
         this.transition('recovery');
         return null;
@@ -930,6 +954,7 @@ export class Boss implements Enemy {
           Math.hypot(p.x - s.position.x, p.z - s.position.z) <=
             pattern.radiusM + r && p.y - s.position.y < pattern.radiusM / 2,
       );
+      if (pattern.pool) this.ignite(pattern.pool, s.position);
       this.ctx.bus.emit('boss_landed', {
         id: this.id,
         point: { ...feet, y: rush.to.y },
@@ -941,6 +966,160 @@ export class Boss implements Enemy {
     return null;
   }
 
+  private ignite(pool: NonNullable<KnockPattern['pool']>, at: Vec3): void {
+    const limit = this.ctx.tuning.enemies.bossPoolLimit;
+    if (this.pools.length >= limit) this.pools.shift();
+    this.pools.push({
+      center: { ...at, y: at.y - this.definition.body!.controllerOffset },
+      radiusM: pool.radiusM,
+      ageS: 0,
+      durationS: pool.durationS,
+      damage: pool.damage,
+    });
+  }
+
+  /** Ogień na podłodze: parzy i podpala co `bossPoolTickS`, dopóki cel stoi w nim nogami. */
+  private stepPools(dt: number): void {
+    if (!this.pools.length) {
+      this.current.pools = undefined;
+      return;
+    }
+    const feel = this.ctx.tuning.enemies;
+    for (const pool of this.pools) pool.ageS += dt;
+    this.pools = this.pools.filter((pool) => pool.ageS < pool.durationS);
+    this.poolTickS = Math.max(0, this.poolTickS - dt);
+    const target = this.deps.getTarget();
+    if (target && this.poolTickS <= epsilon) {
+      const player = this.ctx.tuning.player;
+      const feet =
+        target.position.y - (target.height ?? player.capsuleHeight) / 2;
+      const pool = this.pools.find(
+        (q) =>
+          q.ageS >= feel.bossPoolArmS &&
+          Math.abs(feet - q.center.y) < feel.bossPoolClearM &&
+          Math.hypot(
+            target.position.x - q.center.x,
+            target.position.z - q.center.z,
+          ) <= q.radiusM,
+      );
+      if (pool) {
+        this.poolTickS = feel.bossPoolTickS;
+        this.deps.damage.deal(target.id, {
+          source: this.id,
+          amount: pool.damage,
+          tags: ['#fire'],
+          statuses: [{ id: 'burning', durationS: feel.bossPoolBurnS }],
+        });
+      }
+    }
+    this.current.pools = this.pools.map(
+      ({ center, radiusM, ageS, durationS }) => ({
+        center,
+        radiusM,
+        ageS,
+        durationS,
+      }),
+    );
+  }
+
+  /** Długość płomienia w kierunku `yaw` do najbliższej osłony. */
+  private jetLength(yaw: number, rangeM: number): number {
+    const p = this.current.position;
+    const hit = this.deps.world?.castRay(
+      new Ray(
+        { ...p, y: p.y + this.ctx.tuning.enemies.bossJetHeightM },
+        { x: Math.sin(yaw), y: 0, z: Math.cos(yaw) },
+      ),
+      rangeM,
+      true,
+      QueryFilterFlags.EXCLUDE_SENSORS,
+      interactionGroups(CollisionGroup.Enemy, CollisionGroup.World),
+    );
+    return hit ? hit.timeOfImpact : rangeM;
+  }
+
+  /** Zwraca true, dopóki strumień ognia trwa. */
+  private stepJet(dt: number): boolean {
+    const s = this.current;
+    const pattern = this.pattern;
+    if (pattern?.kind !== 'sweep' || !s.jet) {
+      s.jet = undefined;
+      return false;
+    }
+    if (s.state === 'telegraph') {
+      s.jet = this.aimJet(pattern, s.jet);
+      return false;
+    }
+    if (s.state !== 'swing') {
+      s.jet = undefined;
+      return false;
+    }
+    const k = Math.min(1, s.stateTimeS / pattern.durationS);
+    const yaw = s.jet.fromYaw + (s.jet.toYaw - s.jet.fromYaw) * k;
+    s.yaw = Math.atan2(Math.sin(yaw), Math.cos(yaw));
+    s.jet = {
+      ...s.jet,
+      active: true,
+      yaw,
+      lengthM: this.jetLength(yaw, pattern.rangeM),
+    };
+    this.jetTickS = Math.max(0, this.jetTickS - dt);
+    const target = this.deps.getTarget();
+    if (target && this.jetTickS <= epsilon) {
+      const x = target.position.x - s.position.x,
+        z = target.position.z - s.position.z;
+      const along = x * Math.sin(yaw) + z * Math.cos(yaw),
+        across = Math.abs(x * Math.cos(yaw) - z * Math.sin(yaw));
+      const dy = target.position.y - s.position.y;
+      const reach = this.ctx.tuning.player.capsuleRadius;
+      if (
+        along > 0 &&
+        along <= s.jet.lengthM + reach &&
+        across <= pattern.halfWidthM + reach &&
+        dy < this.definition.body!.height &&
+        // Skraj płomienia mija osłonę, ale gracz schowany za nią jest bezpieczny.
+        this.jetLength(Math.atan2(x, z), along) >= along - reach
+      ) {
+        this.jetTickS = pattern.tickS;
+        this.deps.damage.deal(target.id, {
+          source: this.id,
+          amount: this.stats.get('damage'),
+          tags: ['#fire'],
+          dir: { x: Math.sin(yaw), y: 0, z: Math.cos(yaw) },
+          statuses: [{ id: 'burning', durationS: pattern.burnS }],
+        });
+      }
+    }
+    if (k >= 1) {
+      s.jet = undefined;
+      this.transition('recovery');
+      return false;
+    }
+    return true;
+  }
+
+  /** Zapowiedź: łuk zaczyna się przed celem i kończy za nim; strona stała do końca wzorca. */
+  private aimJet(
+    pattern: Extract<BossPattern, { kind: 'sweep' }>,
+    jet?: EnemySnapshot['jet'],
+  ): NonNullable<EnemySnapshot['jet']> {
+    if (jet) return jet;
+    const p = this.current.position;
+    const target = this.deps.getTarget()?.position ?? p;
+    const side = this.ctx.rng.next() < 0.5 ? -1 : 1;
+    const half = (pattern.arcDeg * Math.PI) / 360;
+    const yaw = Math.atan2(target.x - p.x, target.z - p.z);
+    return {
+      active: false,
+      yaw: yaw - side * half,
+      fromYaw: yaw - side * half,
+      toYaw: yaw + side * half,
+      lengthM: this.jetLength(yaw - side * half, pattern.rangeM),
+      rangeM: pattern.rangeM,
+      halfWidthM: pattern.halfWidthM,
+    };
+  }
+
   private stepRing(dt: number): void {
     const ring = this.ring;
     if (!ring) return;
@@ -948,7 +1127,7 @@ export class Boss implements Enemy {
     ring.radiusM += ring.pattern.speedMps * dt;
     this.strike(
       ring.pattern,
-      ['#power'],
+      [ring.pattern.burnS ? '#heavy' : '#power'],
       ring.hit,
       (p, r) => {
         const d = Math.hypot(p.x - ring.center.x, p.z - ring.center.z);
@@ -999,12 +1178,14 @@ export class Boss implements Enemy {
       this.rush = {
         yaw: field && 'yaw' in field ? field.yaw : this.current.yaw,
         doneM: 0,
+        poolM: 0,
         from: { ...p },
         to: field ? { ...field.center } : this.landing(),
         hit: new Set(),
       };
       return;
     }
+    if (pattern.kind === 'sweep') return;
     if (pattern.kind === 'swipe')
       return this.strike(pattern, ['#melee', '#heavy'], new Set(), (q, r) => {
         const x = q.x - p.x,
@@ -1335,6 +1516,7 @@ export class Boss implements Enemy {
     this.tickShield(dt);
     this.tickMotion(dt);
     this.stepRing(dt);
+    this.stepPools(dt);
     this.spawnEscort();
     let vx = 0,
       vz = 0;
@@ -1363,8 +1545,10 @@ export class Boss implements Enemy {
           s.aim = aimedPoint(s.position, target.position, this.spread);
         const delta = Math.atan2(Math.sin(yaw - s.yaw), Math.cos(yaw - s.yaw));
         const turn = ((this.definition.turnRateDegS * Math.PI) / 180) * dt;
+        const sweeping = this.stepJet(dt);
         const locked =
           !!this.rush ||
+          !!s.jet ||
           (this.pattern?.kind === 'charge' &&
             s.state === 'telegraph' &&
             s.stateTimeS >= this.pattern.telegraphS - this.pattern.lockS);
@@ -1416,6 +1600,7 @@ export class Boss implements Enemy {
         } else if (
           s.state === 'swing' &&
           !this.rush &&
+          !sweeping &&
           s.stateTimeS + epsilon >= this.definition.swingActiveS
         )
           this.transition('recovery');

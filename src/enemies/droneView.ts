@@ -1,4 +1,7 @@
 import {
+  Vector3,
+  IcosahedronGeometry,
+  ConeGeometry,
   BoxGeometry,
   CylinderGeometry,
   Group,
@@ -122,7 +125,7 @@ export class DroneView {
    * `swarm` (B-Z18): mała ciemna kula z trzema wirnikami na ramionach i dużym czerwonym okiem z przodu.
    */
   private buildLook(
-    look: 'scrapBot' | 'kamikaze' | 'bomb' | 'screen' | 'swarm',
+    look: 'scrapBot' | 'kamikaze' | 'bomb' | 'screen' | 'swarm' | 'spore',
     r: number,
   ): void {
     this.tilt.clear();
@@ -260,6 +263,36 @@ export class DroneView {
         0,
         -r * 0.95,
         r * 0.74,
+        'eye',
+      );
+    } else if (look === 'spore') {
+      // Boss4: zarodnik Infernexa, czyli mały kapsyd z kolcami i jednym okiem.
+      add(new IcosahedronGeometry(r, 0), 'enemyDark', 0, 0, 0);
+      const spikes = new IcosahedronGeometry(1, 0).getAttribute('position');
+      const seen = new Set<string>();
+      for (let i = 0; i < spikes.count; i++) {
+        const n = new Vector3().fromBufferAttribute(spikes, i);
+        const key = n
+          .toArray()
+          .map((v) => v.toFixed(2))
+          .join();
+        if (seen.has(key)) continue;
+        seen.add(key);
+        const spike = add(
+          new ConeGeometry(r * 0.16, r * 0.9, 5),
+          'enemy',
+          n.x * r * 1.3,
+          n.y * r * 1.3,
+          n.z * r * 1.3,
+        );
+        spike.quaternion.setFromUnitVectors(new Vector3(0, 1, 0), n);
+      }
+      this.eye = add(
+        new SphereGeometry(r * 0.5, 10, 8),
+        'enemyGlow',
+        0,
+        0,
+        r * 0.62,
         'eye',
       );
     } else if (look === 'swarm') {
