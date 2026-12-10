@@ -38,6 +38,7 @@ afterEach(() => {
 
 it('waliduje oba motywy, zachowuje white i odrzuca niepoprawne parametry', () => {
   expect([...themeDefinitions.keys()].sort()).toEqual([
+    'dataVault',
     'hideout',
     'kuroganeFusion',
     'kuroganeResidence',

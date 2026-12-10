@@ -691,5 +691,72 @@
     "metalness": 0,
     "bump": 0,
     "wetness": 0
+  },
+  "vlt_floor_stone": {
+    "texture": "vlt_floor_stone",
+    "scale": 0.33,
+    "tint": "#8b8f9a",
+    "roughness": 0.5,
+    "metalness": 0,
+    "bump": 0.15,
+    "wetness": 0.12
+  },
+  "vlt_wall_stone": {
+    "texture": "vlt_wall_stone",
+    "scale": 0.28,
+    "tint": "#a8a5a3",
+    "roughness": 1,
+    "metalness": 0,
+    "bump": 0.6,
+    "wetness": 0
+  },
+  "vlt_steel_vault": {
+    "texture": "vlt_steel_vault",
+    "scale": 0.6,
+    "tint": "#b0b6c2",
+    "roughness": 0.75,
+    "metalness": 0.1,
+    "bump": 0.6,
+    "wetness": 0
+  },
+  "vlt_dark": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#272c37",
+    "roughness": 0.5,
+    "metalness": 0.15,
+    "bump": 0,
+    "wetness": 0
+  },
+  "vlt_brass": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#c4933a",
+    "roughness": 0.4,
+    "metalness": 0.35,
+    "bump": 0,
+    "wetness": 0
+  },
+  "vlt_paper": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#c9c0a6",
+    "roughness": 0.9,
+    "metalness": 0,
+    "bump": 0,
+    "wetness": 0
+  },
+  "vlt_leather": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#35503d",
+    "roughness": 0.7,
+    "metalness": 0,
+    "bump": 0,
+    "wetness": 0
   }
 }

@@ -1,0 +1,205 @@
+{
+  "set": "vlt",
+  "tool": "built-in imagegen (Codex)",
+  "textures": [
+    {
+      "id": "vlt_floor_stone",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Posadzka krypty: polerowany czarny kamień 2×2 z mosiężną fugą.",
+      "subject": "seamless top-down texture of a secret vault floor, exact 2x2 grid of large square polished charcoal stone slabs (#4a505c to #5d6472) with very subtle pale veining, thin brass inlay lines as joints aligned so half a joint lies on each image border, clean, strictly tileable edge to edge.",
+      "prompt": "seamless top-down texture of a secret vault floor, exact 2x2 grid of large square polished charcoal stone slabs (#4a505c to #5d6472) with very subtle pale veining, thin brass inlay lines as joints aligned so half a joint lies on each image border, clean, strictly tileable edge to edge. Stylized Neon Noir game texture, even flat orthographic lighting, no perspective, no vignette, no watermark. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta."
+    },
+    {
+      "id": "vlt_wall_stone",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Ściany krypty: ciosy grafitowego kamienia.",
+      "subject": "seamless front-on texture of a monumental crypt wall made of large precisely cut graphite stone blocks in running bond, 3 courses high, medium cool grey (#565d6b to #6a7282), chamfered dark joints, faint chisel marks, dry and clean, strictly tileable edge to edge.",
+      "prompt": "seamless front-on texture of a monumental crypt wall made of large precisely cut graphite stone blocks in running bond, 3 courses high, medium cool grey (#565d6b to #6a7282), chamfered dark joints, faint chisel marks, dry and clean, strictly tileable edge to edge. Stylized Neon Noir game texture, even flat orthographic lighting, no perspective, no vignette, no watermark. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta."
+    },
+    {
+      "id": "vlt_steel_vault",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Pancerne płyty skarbca z nitami.",
+      "subject": "seamless front-on texture of armoured bank vault steel cladding, exact 2x2 grid of square plates with bevelled edges and a row of round rivets along each plate border, brushed gunmetal (#59606e to #737b8a), subtle wear, half a joint on each image border, strictly tileable edge to edge.",
+      "prompt": "seamless front-on texture of armoured bank vault steel cladding, exact 2x2 grid of square plates with bevelled edges and a row of round rivets along each plate border, brushed gunmetal (#59606e to #737b8a), subtle wear, half a joint on each image border, strictly tileable edge to edge. Stylized Neon Noir game texture, even flat orthographic lighting, no perspective, no vignette, no watermark. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta."
+    },
+    {
+      "id": "vlt_mosaic",
+      "category": "posters",
+      "width": 1024,
+      "height": 1024,
+      "description": "Mozaika na posadzce krypty: oko archiwum.",
+      "subject": "top-down circular floor mosaic for a secret data crypt: a stylised all-seeing eye whose iris is a magnetic storage disc, surrounded by concentric rings of tiny binary-like dashes and eight keys pointing outwards, made of brass, warm white and royal blue stone tiles on near-black stone, perfectly centred and symmetrical, no text.",
+      "prompt": "top-down circular floor mosaic for a secret data crypt: a stylised all-seeing eye whose iris is a magnetic storage disc, surrounded by concentric rings of tiny binary-like dashes and eight keys pointing outwards, made of brass, warm white and royal blue stone tiles on near-black stone, perfectly centred and symmetrical, no text. Flat full-bleed artwork filling the entire image edge to edge, no frame, no mockup, no wall. Any text must be spelled exactly as given and nothing else. No watermark. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta; accents only amber #ffae1a, brass gold, violet #8a5cff, royal blue #3d7bff, warm white #fff1d6."
+    },
+    {
+      "id": "vlt_portrait_founder",
+      "category": "posters",
+      "width": 512,
+      "height": 768,
+      "description": "Portret założycielki archiwum.",
+      "subject": "vertical formal oil portrait in stylised bold cel-shaded illustration of a fictional stern elderly woman archivist with white hair in a tight bun, dark navy high-collar uniform with a brass key brooch, holding a glowing amber data cartridge, dark background, no text.",
+      "prompt": "vertical formal oil portrait in stylised bold cel-shaded illustration of a fictional stern elderly woman archivist with white hair in a tight bun, dark navy high-collar uniform with a brass key brooch, holding a glowing amber data cartridge, dark background, no text. Flat full-bleed artwork filling the entire image edge to edge, no frame, no mockup, no wall. Any text must be spelled exactly as given and nothing else. No watermark. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta; accents only amber #ffae1a, brass gold, violet #8a5cff, royal blue #3d7bff, warm white #fff1d6."
+    },
+    {
+      "id": "vlt_portrait_colonel",
+      "category": "posters",
+      "width": 512,
+      "height": 768,
+      "description": "Portret pułkownika z zasłoniętą twarzą.",
+      "subject": "vertical formal oil portrait in stylised bold cel-shaded illustration of a fictional military officer in dark navy uniform with brass buttons, the face completely covered by a painted solid black censorship rectangle, dark background, no text.",
+      "prompt": "vertical formal oil portrait in stylised bold cel-shaded illustration of a fictional military officer in dark navy uniform with brass buttons, the face completely covered by a painted solid black censorship rectangle, dark background, no text. Flat full-bleed artwork filling the entire image edge to edge, no frame, no mockup, no wall. Any text must be spelled exactly as given and nothing else. No watermark. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta; accents only amber #ffae1a, brass gold, violet #8a5cff, royal blue #3d7bff, warm white #fff1d6."
+    },
+    {
+      "id": "vlt_blueprint_orbital",
+      "category": "posters",
+      "width": 1024,
+      "height": 512,
+      "description": "Tajny plan w archiwum.",
+      "subject": "horizontal classified technical blueprint on dark navy paper, warm white thin lines: cross-section of a deep underground crypt with two levels and a tall central data core, dimension lines and small abstract symbols. Title text at top: 'PROJEKT KRYPTA'.",
+      "prompt": "horizontal classified technical blueprint on dark navy paper, warm white thin lines: cross-section of a deep underground crypt with two levels and a tall central data core, dimension lines and small abstract symbols. Title text at top: 'PROJEKT KRYPTA'. Flat full-bleed artwork filling the entire image edge to edge, no frame, no mockup, no wall. Any text must be spelled exactly as given and nothing else. No watermark. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta; accents only amber #ffae1a, brass gold, violet #8a5cff, royal blue #3d7bff, warm white #fff1d6."
+    },
+    {
+      "id": "vlt_sign_archive",
+      "category": "posters",
+      "width": 1024,
+      "height": 256,
+      "description": "Szyld archiwum.",
+      "subject": "Szyld archiwum.",
+      "prompt": "Proceduralnie: tools/textures/vlt.py"
+    },
+    {
+      "id": "vlt_sign_crypt",
+      "category": "posters",
+      "width": 1024,
+      "height": 256,
+      "description": "Szyld krypty.",
+      "subject": "Szyld krypty.",
+      "prompt": "Proceduralnie: tools/textures/vlt.py"
+    },
+    {
+      "id": "vlt_sign_exit",
+      "category": "posters",
+      "width": 1024,
+      "height": 256,
+      "description": "Szyld wyjścia.",
+      "subject": "Szyld wyjścia.",
+      "prompt": "Proceduralnie: tools/textures/vlt.py"
+    },
+    {
+      "id": "vlt_sign_cold",
+      "category": "posters",
+      "width": 1024,
+      "height": 256,
+      "description": "Szyld zimnej serwerowni.",
+      "subject": "Szyld zimnej serwerowni.",
+      "prompt": "Proceduralnie: tools/textures/vlt.py"
+    },
+    {
+      "id": "vlt_sign_zero",
+      "category": "posters",
+      "width": 1024,
+      "height": 256,
+      "description": "Szyld Depozytu 0.",
+      "subject": "Szyld Depozytu 0.",
+      "prompt": "Proceduralnie: tools/textures/vlt.py"
+    },
+    {
+      "id": "vlt_sign_office",
+      "category": "posters",
+      "width": 1024,
+      "height": 256,
+      "description": "Szyld gabinetu.",
+      "subject": "Szyld gabinetu.",
+      "prompt": "Proceduralnie: tools/textures/vlt.py"
+    },
+    {
+      "id": "vlt_sign_scan",
+      "category": "posters",
+      "width": 1024,
+      "height": 256,
+      "description": "Szyld sali skanów.",
+      "subject": "Szyld sali skanów.",
+      "prompt": "Proceduralnie: tools/textures/vlt.py"
+    },
+    {
+      "id": "vlt_sign_lobby",
+      "category": "posters",
+      "width": 1024,
+      "height": 256,
+      "description": "Szyld śluzy.",
+      "subject": "Szyld śluzy.",
+      "prompt": "Proceduralnie: tools/textures/vlt.py"
+    },
+    {
+      "id": "vlt_rules",
+      "category": "posters",
+      "width": 512,
+      "height": 512,
+      "description": "Regulamin archiwum.",
+      "subject": "Regulamin archiwum.",
+      "prompt": "Proceduralnie: tools/textures/vlt.py"
+    },
+    {
+      "id": "vlt_ee_19",
+      "category": "posters",
+      "width": 512,
+      "height": 512,
+      "description": "Easter egg: skrytka 19.",
+      "subject": "Easter egg: skrytka 19.",
+      "prompt": "Proceduralnie: tools/textures/vlt.py"
+    },
+    {
+      "id": "vlt_ee_witness",
+      "category": "posters",
+      "width": 512,
+      "height": 512,
+      "description": "Easter egg: ekran gabinetu.",
+      "subject": "Easter egg: ekran gabinetu.",
+      "prompt": "Proceduralnie: tools/textures/vlt.py"
+    },
+    {
+      "id": "vlt_ee_disk",
+      "category": "posters",
+      "width": 512,
+      "height": 512,
+      "description": "Easter egg: stan dysku.",
+      "subject": "Easter egg: stan dysku.",
+      "prompt": "Proceduralnie: tools/textures/vlt.py"
+    },
+    {
+      "id": "vlt_ee_run0",
+      "category": "posters",
+      "width": 512,
+      "height": 512,
+      "description": "Easter egg: opis kasety.",
+      "subject": "Easter egg: opis kasety.",
+      "prompt": "Proceduralnie: tools/textures/vlt.py"
+    },
+    {
+      "id": "vlt_ee_file",
+      "category": "posters",
+      "width": 512,
+      "height": 512,
+      "description": "Easter egg: akta Vane'a.",
+      "subject": "Easter egg: akta Vane'a.",
+      "prompt": "Proceduralnie: tools/textures/vlt.py"
+    },
+    {
+      "id": "vlt_mosaic_round",
+      "category": "decals",
+      "width": 1024,
+      "height": 1024,
+      "floodKey": true,
+      "description": "Okrągła mozaika krypty: oko archiwum.",
+      "subject": "vlt_mosaic",
+      "prompt": "Koło z vlt_mosaic: tools/textures/vlt.py"
+    }
+  ]
+}

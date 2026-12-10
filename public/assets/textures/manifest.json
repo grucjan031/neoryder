@@ -4228,5 +4228,225 @@
     "dominantColor": "#12131c",
     "description": "Wyświetlacz nad szybą maszynisty.",
     "bytes": 4294
+  },
+  {
+    "id": "vlt_floor_stone",
+    "category": "surfaces",
+    "path": "surfaces/vlt_floor_stone.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#686d77",
+    "description": "Posadzka krypty: polerowany czarny kamień 2×2 z mosiężną fugą.",
+    "bytes": 82300
+  },
+  {
+    "id": "vlt_wall_stone",
+    "category": "surfaces",
+    "path": "surfaces/vlt_wall_stone.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#7a849c",
+    "description": "Ściany krypty: ciosy grafitowego kamienia.",
+    "bytes": 341794
+  },
+  {
+    "id": "vlt_steel_vault",
+    "category": "surfaces",
+    "path": "surfaces/vlt_steel_vault.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#767b84",
+    "description": "Pancerne płyty skarbca z nitami.",
+    "bytes": 187136
+  },
+  {
+    "id": "vlt_mosaic",
+    "category": "posters",
+    "path": "posters/vlt_mosaic.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#262526",
+    "description": "Mozaika na posadzce krypty: oko archiwum.",
+    "bytes": 420232
+  },
+  {
+    "id": "vlt_portrait_founder",
+    "category": "posters",
+    "path": "posters/vlt_portrait_founder.webp",
+    "width": 512,
+    "height": 768,
+    "dominantColor": "#12162a",
+    "description": "Portret założycielki archiwum.",
+    "bytes": 49124
+  },
+  {
+    "id": "vlt_sign_archive",
+    "category": "posters",
+    "path": "posters/vlt_sign_archive.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#15151e",
+    "description": "Szyld archiwum.",
+    "bytes": 17648
+  },
+  {
+    "id": "vlt_sign_crypt",
+    "category": "posters",
+    "path": "posters/vlt_sign_crypt.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#15151e",
+    "description": "Szyld krypty.",
+    "bytes": 14154
+  },
+  {
+    "id": "vlt_sign_exit",
+    "category": "posters",
+    "path": "posters/vlt_sign_exit.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#15151e",
+    "description": "Szyld wyjścia.",
+    "bytes": 12478
+  },
+  {
+    "id": "vlt_sign_cold",
+    "category": "posters",
+    "path": "posters/vlt_sign_cold.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#15151e",
+    "description": "Szyld zimnej serwerowni.",
+    "bytes": 14758
+  },
+  {
+    "id": "vlt_sign_zero",
+    "category": "posters",
+    "path": "posters/vlt_sign_zero.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#15151e",
+    "description": "Szyld Depozytu 0.",
+    "bytes": 12166
+  },
+  {
+    "id": "vlt_sign_office",
+    "category": "posters",
+    "path": "posters/vlt_sign_office.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#15151e",
+    "description": "Szyld gabinetu.",
+    "bytes": 16482
+  },
+  {
+    "id": "vlt_sign_scan",
+    "category": "posters",
+    "path": "posters/vlt_sign_scan.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#15151e",
+    "description": "Szyld sali skanów.",
+    "bytes": 17474
+  },
+  {
+    "id": "vlt_sign_lobby",
+    "category": "posters",
+    "path": "posters/vlt_sign_lobby.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#15151e",
+    "description": "Szyld śluzy.",
+    "bytes": 15052
+  },
+  {
+    "id": "vlt_rules",
+    "category": "posters",
+    "path": "posters/vlt_rules.webp",
+    "width": 512,
+    "height": 512,
+    "dominantColor": "#e2dac6",
+    "description": "Regulamin archiwum.",
+    "bytes": 13042
+  },
+  {
+    "id": "vlt_ee_19",
+    "category": "posters",
+    "path": "posters/vlt_ee_19.webp",
+    "width": 512,
+    "height": 512,
+    "dominantColor": "#e2dac6",
+    "description": "Easter egg: skrytka 19.",
+    "bytes": 14576
+  },
+  {
+    "id": "vlt_ee_witness",
+    "category": "posters",
+    "path": "posters/vlt_ee_witness.webp",
+    "width": 512,
+    "height": 512,
+    "dominantColor": "#a8d598",
+    "description": "Easter egg: ekran gabinetu.",
+    "bytes": 14458
+  },
+  {
+    "id": "vlt_ee_disk",
+    "category": "posters",
+    "path": "posters/vlt_ee_disk.webp",
+    "width": 512,
+    "height": 512,
+    "dominantColor": "#080d22",
+    "description": "Easter egg: stan dysku.",
+    "bytes": 14572
+  },
+  {
+    "id": "vlt_ee_run0",
+    "category": "posters",
+    "path": "posters/vlt_ee_run0.webp",
+    "width": 512,
+    "height": 512,
+    "dominantColor": "#e2dac6",
+    "description": "Easter egg: opis kasety.",
+    "bytes": 17862
+  },
+  {
+    "id": "vlt_ee_file",
+    "category": "posters",
+    "path": "posters/vlt_ee_file.webp",
+    "width": 512,
+    "height": 512,
+    "dominantColor": "#e2dac6",
+    "description": "Easter egg: akta Vane'a.",
+    "bytes": 20046
+  },
+  {
+    "id": "vlt_portrait_colonel",
+    "category": "posters",
+    "path": "posters/vlt_portrait_colonel.webp",
+    "width": 512,
+    "height": 768,
+    "dominantColor": "#131538",
+    "description": "Portret pułkownika z zasłoniętą twarzą.",
+    "bytes": 42326
+  },
+  {
+    "id": "vlt_mosaic_round",
+    "category": "decals",
+    "path": "decals/vlt_mosaic_round.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#262526",
+    "description": "Okrągła mozaika krypty: oko archiwum.",
+    "bytes": 362532
+  },
+  {
+    "id": "vlt_blueprint_orbital",
+    "category": "posters",
+    "path": "posters/vlt_blueprint_orbital.webp",
+    "width": 1024,
+    "height": 512,
+    "dominantColor": "#091934",
+    "description": "Tajny plan w archiwum.",
+    "bytes": 196856
   }
 ]
