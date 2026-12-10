@@ -1115,5 +1115,108 @@
     "metalness": 0,
     "bump": 0,
     "wetness": 0
+  },
+  "pst_floor_concrete": {
+    "texture": "pst_floor_concrete",
+    "scale": 0.25,
+    "tint": "#b0b0aa",
+    "roughness": 0.96,
+    "metalness": 0,
+    "bump": 0.28,
+    "wetness": 0
+  },
+  "pst_floor_tile": {
+    "texture": "pst_floor_tile",
+    "scale": 0.83,
+    "tint": "#b9ad91",
+    "roughness": 0.87,
+    "metalness": 0,
+    "bump": 0.22,
+    "wetness": 0
+  },
+  "pst_floor_wood": {
+    "texture": "pst_floor_wood",
+    "scale": 0.5,
+    "tint": "#b8a184",
+    "roughness": 0.92,
+    "metalness": 0,
+    "bump": 0.34,
+    "wetness": 0
+  },
+  "pst_wall_plaster": {
+    "texture": "pst_wall_plaster",
+    "scale": 0.3,
+    "tint": "#c1c2ac",
+    "roughness": 0.96,
+    "metalness": 0,
+    "bump": 0.38,
+    "wetness": 0
+  },
+  "pst_wall_brick": {
+    "texture": "pst_wall_brick",
+    "scale": 0.65,
+    "tint": "#ada28e",
+    "roughness": 0.98,
+    "metalness": 0,
+    "bump": 0.5,
+    "wetness": 0
+  },
+  "pst_ceiling": {
+    "texture": "pst_ceiling",
+    "scale": 0.3,
+    "tint": "#c7c7b9",
+    "roughness": 0.98,
+    "metalness": 0,
+    "bump": 0.3,
+    "wetness": 0
+  },
+  "pst_wallpaper": {
+    "texture": "pst_wallpaper",
+    "scale": 0.5,
+    "tint": "#b8aa87",
+    "roughness": 0.97,
+    "metalness": 0,
+    "bump": 0.2,
+    "wetness": 0
+  },
+  "pst_glass_green": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#3f6b3a",
+    "roughness": 0.2,
+    "metalness": 0,
+    "bump": 0,
+    "wetness": 0
+  },
+  "pst_glass_brown": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#6b4a26",
+    "roughness": 0.2,
+    "metalness": 0,
+    "bump": 0,
+    "wetness": 0
+  },
+  "pst_mattress": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#8a7f66",
+    "roughness": 0.95,
+    "metalness": 0,
+    "bump": 0,
+    "wetness": 0
+  },
+  "pst_cardboard": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#8c7150",
+    "roughness": 0.95,
+    "metalness": 0,
+    "bump": 0,
+    "wetness": 0
   }
 }

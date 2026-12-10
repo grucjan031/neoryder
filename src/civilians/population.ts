@@ -289,8 +289,7 @@ export class CivilianPopulation {
   private fit(member: Member): void {
     const s = member.civilian.current;
     if (s.state === 'dead') return;
-    const shape: Posture =
-      s.state === 'crouching' || s.state === 'prone' ? s.state : 'standing';
+    const shape: Posture = member.civilian.posture();
     if (shape === member.shape) return;
     member.shape = shape;
     const t = this.host.ctx.tuning.civilians;
@@ -342,8 +341,10 @@ export class CivilianPopulation {
       if (!ground) return false;
       const floor = y - ground.timeOfImpact;
       if (Math.abs(floor - from.y) > t.proneRadiusM / 2) return false;
-      return this.members.every(({ civilian: { current: s } }) => {
-        if (s.id === id || s.state !== 'prone') return true;
+      return this.members.every(({ civilian }) => {
+        const s = civilian.current;
+        if (s.id === id || civilian.posture() !== 'prone' || s.state === 'dead')
+          return true;
         return (
           Math.hypot(end.x - s.position.x, end.z - s.position.z) >
           t.proneRadiusM * 3
@@ -387,9 +388,9 @@ export class CivilianPopulation {
           ...civilian.current.position,
           y:
             civilian.current.position.y +
-            (civilian.current.state === 'crouching'
+            (civilian.posture() === 'crouching'
               ? t.crouchHeightM
-              : civilian.current.state === 'prone'
+              : civilian.posture() === 'prone'
                 ? t.proneRadiusM * 2
                 : t.bodyHeightM) /
               2,

@@ -33,6 +33,16 @@ export const civilianSchema = z.object({
     })
     .refine((w) => w.flee + w.surrender + w.prone > 0)
     .default({ flee: 4, surrender: 3, prone: 3 }),
+  /**
+   * Run20: pijany bezdomny śpi (`Prone_Loop` leżąc, `Cower_Loop` skulony pod ścianą). Hałas lub bliski
+   * gracz budzi go z szansą `wakeChance`; obudzony chwiejnie łazi i gapi się, nie rozumiejąc, co się dzieje.
+   */
+  sleeper: z
+    .object({
+      clip: z.enum(['Prone_Loop', 'Cower_Loop']),
+      wakeChance: z.number().min(0).max(1),
+    })
+    .optional(),
 });
 export type CivilianTemper = 'flee' | 'surrender' | 'prone';
 export type CivilianDefinition = z.output<typeof civilianSchema>;

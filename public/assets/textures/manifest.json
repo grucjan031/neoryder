@@ -5068,5 +5068,115 @@
     "dominantColor": "#465161",
     "description": "Krąg pola prób na posadzkę hali.",
     "bytes": 67904
+  },
+  {
+    "id": "pst_floor_concrete",
+    "category": "surfaces",
+    "path": "surfaces/pst_floor_concrete.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#76726c",
+    "description": "Brudna wylewka betonowa z kurzem, zaciekami, gruzem i pęknięciami.",
+    "bytes": 201572
+  },
+  {
+    "id": "pst_floor_tile",
+    "category": "surfaces",
+    "path": "surfaces/pst_floor_tile.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#897446",
+    "description": "Stare beżowo-brązowe płytki PCV/lastryko, brakujące płytki, klej i beton.",
+    "bytes": 1358178
+  },
+  {
+    "id": "pst_floor_wood",
+    "category": "surfaces",
+    "path": "surfaces/pst_floor_wood.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#4b331c",
+    "description": "Zniszczony parkiet w jodełkę z ubytkami i wilgocią.",
+    "bytes": 1484358
+  },
+  {
+    "id": "pst_wall_plaster",
+    "category": "surfaces",
+    "path": "surfaces/pst_wall_plaster.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#676528",
+    "description": "Łuszczący się tynk i zielona lamperia, zacieki i odsłonięta cegła.",
+    "bytes": 1462678
+  },
+  {
+    "id": "pst_wall_brick",
+    "category": "surfaces",
+    "path": "surfaces/pst_wall_brick.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#55493a",
+    "description": "Brudna goła cegła, zaprawa i resztki tynku.",
+    "bytes": 1356002
+  },
+  {
+    "id": "pst_ceiling",
+    "category": "surfaces",
+    "path": "surfaces/pst_ceiling.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#b6a789",
+    "description": "Sufit z zaciekami, grzybem i odpadającym tynkiem.",
+    "bytes": 1524882
+  },
+  {
+    "id": "pst_wallpaper",
+    "category": "surfaces",
+    "path": "surfaces/pst_wallpaper.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#673c13",
+    "description": "Zbutwiała tapeta PRL w brązy i musztardę, porwana pasami.",
+    "bytes": 1333738
+  },
+  {
+    "id": "pst_graffiti_a",
+    "category": "posters",
+    "path": "posters/pst_graffiti_a.webp",
+    "width": 1024,
+    "height": 512,
+    "dominantColor": "#e48b01",
+    "description": "Bursztynowy abstrakcyjny tag sprayem.",
+    "bytes": 516164
+  },
+  {
+    "id": "pst_graffiti_b",
+    "category": "posters",
+    "path": "posters/pst_graffiti_b.webp",
+    "width": 1024,
+    "height": 512,
+    "dominantColor": "#6536bd",
+    "description": "Fioletowa abstrakcyjna wrzutka sprayem.",
+    "bytes": 524730
+  },
+  {
+    "id": "pst_graffiti_c",
+    "category": "posters",
+    "path": "posters/pst_graffiti_c.webp",
+    "width": 1024,
+    "height": 512,
+    "dominantColor": "#759423",
+    "description": "Zielony abstrakcyjny tag sprayem.",
+    "bytes": 492356
+  },
+  {
+    "id": "pst_poster_torn",
+    "category": "posters",
+    "path": "posters/pst_poster_torn.webp",
+    "width": 768,
+    "height": 1024,
+    "dominantColor": "#dba666",
+    "description": "Poszarpany wyblakły plakat koncertowy bez czytelnego tekstu.",
+    "bytes": 1214078
   }
 ]

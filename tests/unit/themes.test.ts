@@ -50,6 +50,7 @@ it('waliduje oba motywy, zachowuje white i odrzuca niepoprawne parametry', () =>
     'neonStreet',
     'scrapyard',
     'simulation',
+    'squat',
     'white',
   ]);
   for (const theme of themeDefinitions.values())

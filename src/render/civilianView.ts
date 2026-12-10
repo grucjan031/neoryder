@@ -1,3 +1,4 @@
+import { tuning } from '../core/tuning';
 import {
   AnimationMixer,
   CapsuleGeometry,
@@ -37,6 +38,7 @@ export class CivilianView {
   private readonly nextRotation = new Quaternion();
   private disposed = false;
   private readonly rotation = new Quaternion();
+  private swayS = 0;
 
   constructor(
     private readonly def: CivilianDefinition,
@@ -151,6 +153,12 @@ export class CivilianView {
     let yawDelta = b.yaw - a.yaw;
     yawDelta -= Math.PI * 2 * Math.round(yawDelta / (Math.PI * 2));
     this.body.rotation.y = a.yaw + yawDelta * fraction;
+    // Run20: obudzony pijak chwieje się na nogach.
+    const sway =
+      b.state === 'groggy' && !doll ? tuning.civilians.drunkSwayRad : 0;
+    this.swayS += civilian.lastDt;
+    this.body.rotation.z = Math.sin(this.swayS * 1.9) * sway;
+    this.body.rotation.x = Math.sin(this.swayS * 1.3 + 1) * sway * 0.6;
     if (!doll) {
       this.animate(civilian.motion, (fraction - 1) * civilian.lastDt);
     } else {

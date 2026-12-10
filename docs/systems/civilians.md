@@ -131,3 +131,19 @@ cywila od lewej. Porównaj z `civilian kill -1 0 0 6`. Sprawdź kontakt biodra
 ze stopniem, zgięcie kolan i łokci po spadnięciu oraz przejście gracza przez
 leżące ciało. Komendą `civilian spawn scientist` dodasz kolejne postacie.
 Testy opisują `civilians.test.ts`, `civilianRagdoll.test.ts` i `mapWalkCivilians.test.ts`.
+
+## Śpiący pijani (run20)
+
+Pole `sleeper: { clip: 'Prone_Loop' | 'Cower_Loop', wakeChance }` w definicji. Osoba z tym polem zaczyna w stanie `asleep`.
+
+**Budzenie.** Obudzić może alarm (`alarm`) albo gracz bliżej niż `tuning.civilians.drunkWakeNearM`. Los rzucany jest raz na drzemkę, a strzał tuż obok podwaja szansę.
+
+**Po przebudzeniu: stan `groggy`.**
+- Najpierw przez `drunkStandS` wstaje.
+- Potem gapi się na gracza, jeśli ten stoi bliżej niż `drunkStareM`.
+- W pozostałym czasie przez `drunkCycleS` na przemian patrzy w stronę hałasu i robi chwiejne kroki: `drunkWalkMps`, zakosy `drunkWeaveRad`, klip biegu zwolniony do `drunkStrideRate`.
+- Widok kołysze ciałem o `drunkSwayRad`.
+- Kule tuż obok kładą go na ziemi (`prone`).
+- Po `drunkCalmS` spokoju znowu zasypia.
+
+Postawę kapsuły (stojąca, kucająca, leżąca) zwraca `Civilian.posture()`. Definicje: `squatterSleeper`, `squatterSlumped`, `squatterTalker`. Test: `tests/unit/squatters.test.ts`.

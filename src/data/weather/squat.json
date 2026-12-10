@@ -1,0 +1,67 @@
+{
+  "id": "squat",
+  "title": "Pustostan",
+  "precipitation": {
+    "kind": "none",
+    "density": 0,
+    "speed": 18,
+    "color": "#8294b0",
+    "opacity": 0,
+    "exposureS": 0.025,
+    "widthM": 0.013
+  },
+  "wind": {
+    "direction": {
+      "x": 1,
+      "z": 0.45
+    },
+    "strength": 0.55,
+    "gustStrength": 0.3,
+    "gustPeriodS": 11
+  },
+  "fog": {
+    "color": "#0e1118",
+    "density": 0.035,
+    "heightM": 3.6,
+    "strength": 0.5,
+    "nearM": 4,
+    "farM": 60
+  },
+  "surface": {
+    "gloss": 0.08,
+    "reflections": 0,
+    "puddles": 0
+  },
+  "lightning": {
+    "enabled": false,
+    "minIntervalS": 25,
+    "maxIntervalS": 55,
+    "brightness": 0,
+    "color": "#fff1d6",
+    "decayS": 0.18
+  },
+  "dust": {
+    "density": 0.68,
+    "sizeM": 0.11,
+    "opacity": 0.2,
+    "color": "#0e1118",
+    "lifeS": 9
+  },
+  "ambience": [
+    {
+      "kind": "wind",
+      "gain": 0.2,
+      "radiusM": 65
+    },
+    {
+      "kind": "fire",
+      "gain": 0.15,
+      "radiusM": 40
+    }
+  ],
+  "lighting": {
+    "hemiIntensity": 1.0,
+    "keyIntensity": 0.34,
+    "panoramaEnabled": false
+  }
+}

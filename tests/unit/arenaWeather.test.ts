@@ -117,6 +117,7 @@ describe('pogoda z danych', () => {
       'rain',
       'smog',
       'snow',
+      'squat',
       'storm',
       'vektorium',
     ]);

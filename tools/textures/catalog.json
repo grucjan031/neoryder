@@ -4970,5 +4970,115 @@
     "subject": "Krąg pola prób na posadzkę hali.",
     "prompt": "Proceduralnie: tools/textures/gol.py",
     "set": "gol"
+  },
+  {
+    "id": "pst_floor_concrete",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Brudna wylewka betonowa z kurzem, zaciekami, gruzem i pęknięciami.",
+    "subject": "dirty medium-grey concrete screed floor of a demolished abandoned Polish communist-era residential-office building: dust, damp stains, small rubble chips and fine cracks, evenly distributed readable stylised shapes",
+    "prompt": "Use case: stylized-concept. Asset type: seamless 1024x1024 game surface texture, pst_floor_concrete. Primary request: dirty medium-grey concrete screed floor of a demolished abandoned Polish communist-era residential-office building: dust, damp stains, small rubble chips and fine cracks, evenly distributed readable stylised shapes. Orthographic top-down, strictly tileable edge to edge, flat even lighting. Stylized Neon Noir game texture. No perspective, vignette, text, watermark, objects or border. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta; neutral medium greys and muted beige only.",
+    "set": "pst"
+  },
+  {
+    "id": "pst_floor_tile",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Stare beżowo-brązowe płytki PCV/lastryko, brakujące płytki, klej i beton.",
+    "subject": "old beige-brown square 30 cm PVC terrazzo-pattern floor tiles in an abandoned Polish communist-era building, 4 by 4 tile grid, some tiles peeling up slightly or missing, exposed dark glue and grey concrete patches, dirt and scuffs",
+    "prompt": "Use case: stylized-concept. Asset type: pst_floor_tile, 1024x1024 game texture. Primary request: old beige-brown square 30 cm PVC terrazzo-pattern floor tiles in an abandoned Polish communist-era building, 4 by 4 tile grid, some tiles peeling up slightly or missing, exposed dark glue and grey concrete patches, dirt and scuffs. Seamless square albedo texture filling the entire image, orthographic top-down for floors or front-on for walls, strictly tileable edge to edge in both axes. Stylized Neon Noir game texture, readable painted shapes, flat even lighting. No perspective, vignette, readable words, watermark, logo, or frame. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta.",
+    "set": "pst"
+  },
+  {
+    "id": "pst_floor_wood",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Zniszczony parkiet w jodełkę z ubytkami i wilgocią.",
+    "subject": "damaged herringbone parquet flooring in an abandoned Polish communist-era building, muted walnut and ochre-brown wood, warped worn strips, several missing slats revealing dark substrate, damp stains and dusty joints",
+    "prompt": "Use case: stylized-concept. Asset type: pst_floor_wood, 1024x1024 game texture. Primary request: damaged herringbone parquet flooring in an abandoned Polish communist-era building, muted walnut and ochre-brown wood, warped worn strips, several missing slats revealing dark substrate, damp stains and dusty joints. Seamless square albedo texture filling the entire image, orthographic top-down for floors or front-on for walls, strictly tileable edge to edge in both axes. Stylized Neon Noir game texture, readable painted shapes, flat even lighting. No perspective, vignette, readable words, watermark, logo, or frame. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta.",
+    "set": "pst"
+  },
+  {
+    "id": "pst_wall_plaster",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Łuszczący się tynk i zielona lamperia, zacieki i odsłonięta cegła.",
+    "subject": "abandoned Polish communist-era interior wall, flaking plaster with faded olive green oil-paint dado in lower half and dirty warm white paint above, damp vertical streaks, missing flakes exposing grey-brown brick, broken irregular paint boundary; tileable in both axes with similarly distressed neutral plaster near the top and bottom outer edges",
+    "prompt": "Use case: stylized-concept. Asset type: pst_wall_plaster, 1024x1024 game texture. Primary request: abandoned Polish communist-era interior wall, flaking plaster with faded olive green oil-paint dado in lower half and dirty warm white paint above, damp vertical streaks, missing flakes exposing grey-brown brick, broken irregular paint boundary; tileable in both axes with similarly distressed neutral plaster near the top and bottom outer edges. Seamless square albedo texture filling the entire image, orthographic top-down for floors or front-on for walls, strictly tileable edge to edge in both axes. Stylized Neon Noir game texture, readable painted shapes, flat even lighting. No perspective, vignette, readable words, watermark, logo, or frame. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta.",
+    "set": "pst"
+  },
+  {
+    "id": "pst_wall_brick",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Brudna goła cegła, zaprawa i resztki tynku.",
+    "subject": "exposed dirty grey-brown brick wall in an abandoned Polish communist-era building, staggered bond, dusty mortar smears, traces of crumbling beige plaster and damp grime, strictly grey-brown bricks with no reddish hue",
+    "prompt": "Use case: stylized-concept. Asset type: pst_wall_brick, 1024x1024 game texture. Primary request: exposed dirty grey-brown brick wall in an abandoned Polish communist-era building, staggered bond, dusty mortar smears, traces of crumbling beige plaster and damp grime, strictly grey-brown bricks with no reddish hue. Seamless square albedo texture filling the entire image, orthographic top-down for floors or front-on for walls, strictly tileable edge to edge in both axes. Stylized Neon Noir game texture, readable painted shapes, flat even lighting. No perspective, vignette, readable words, watermark, logo, or frame. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta.",
+    "set": "pst"
+  },
+  {
+    "id": "pst_ceiling",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Sufit z zaciekami, grzybem i odpadającym tynkiem.",
+    "subject": "abandoned Polish communist-era ceiling surface, dirty off-white plaster with large irregular damp stains, dark olive mould speckles, peeling plaster revealing grey concrete, uneven crumbling patches distributed across the surface",
+    "prompt": "Use case: stylized-concept. Asset type: pst_ceiling, 1024x1024 game texture. Primary request: abandoned Polish communist-era ceiling surface, dirty off-white plaster with large irregular damp stains, dark olive mould speckles, peeling plaster revealing grey concrete, uneven crumbling patches distributed across the surface. Seamless square albedo texture filling the entire image, orthographic top-down for floors or front-on for walls, strictly tileable edge to edge in both axes. Stylized Neon Noir game texture, readable painted shapes, flat even lighting. No perspective, vignette, readable words, watermark, logo, or frame. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta.",
+    "set": "pst"
+  },
+  {
+    "id": "pst_wallpaper",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Zbutwiała tapeta PRL w brązy i musztardę, porwana pasami.",
+    "subject": "rotting Polish communist-era wallpaper, tiny repeating geometric floral pattern in muted brown and mustard, paper torn away in vertical strips exposing dirty beige plaster and old glue, water stains and ragged peeling edges",
+    "prompt": "Use case: stylized-concept. Asset type: pst_wallpaper, 1024x1024 game texture. Primary request: rotting Polish communist-era wallpaper, tiny repeating geometric floral pattern in muted brown and mustard, paper torn away in vertical strips exposing dirty beige plaster and old glue, water stains and ragged peeling edges. Seamless square albedo texture filling the entire image, orthographic top-down for floors or front-on for walls, strictly tileable edge to edge in both axes. Stylized Neon Noir game texture, readable painted shapes, flat even lighting. No perspective, vignette, readable words, watermark, logo, or frame. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta.",
+    "set": "pst"
+  },
+  {
+    "id": "pst_graffiti_a",
+    "category": "posters",
+    "width": 1024,
+    "height": 512,
+    "description": "Bursztynowy abstrakcyjny tag sprayem.",
+    "subject": "one wide angular spray-painted graffiti tag made of unreadable abstract interlocking letter-like shapes, amber ochre paint with charcoal outlines and warm white highlights, a few paint drips and overspray, no readable words",
+    "prompt": "Use case: stylized-concept. Asset type: pst_graffiti_a, 1024x512 game texture. Primary request: one wide angular spray-painted graffiti tag made of unreadable abstract interlocking letter-like shapes, amber ochre paint with charcoal outlines and warm white highlights, a few paint drips and overspray, no readable words. Isolated artwork on a genuinely transparent background with all spray marks contained inside the canvas and clear transparent margins, landscape 2:1. Stylized Neon Noir game texture, readable painted shapes, flat even lighting. No perspective, vignette, readable words, watermark, logo, or frame. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta.",
+    "set": "pst"
+  },
+  {
+    "id": "pst_graffiti_b",
+    "category": "posters",
+    "width": 1024,
+    "height": 512,
+    "description": "Fioletowa abstrakcyjna wrzutka sprayem.",
+    "subject": "one wide rounded bubble-style spray-painted graffiti piece made of unreadable abstract letter-like loops, royal violet paint biased toward blue (#6845b5), charcoal contours and warm white highlights, paint drips and overspray, no readable words",
+    "prompt": "Use case: stylized-concept. Asset type: pst_graffiti_b, 1024x512 game texture. Primary request: one wide rounded bubble-style spray-painted graffiti piece made of unreadable abstract letter-like loops, royal violet paint biased toward blue (#6845b5), charcoal contours and warm white highlights, paint drips and overspray, no readable words. Isolated artwork on a genuinely transparent background with all spray marks contained inside the canvas and clear transparent margins, landscape 2:1. Stylized Neon Noir game texture, readable painted shapes, flat even lighting. No perspective, vignette, readable words, watermark, logo, or frame. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta.",
+    "set": "pst"
+  },
+  {
+    "id": "pst_graffiti_c",
+    "category": "posters",
+    "width": 1024,
+    "height": 512,
+    "description": "Zielony abstrakcyjny tag sprayem.",
+    "subject": "one wide dynamic calligraphic spray-painted graffiti tag made of unreadable abstract letter-like strokes, leaf green paint (#648e36), charcoal contours and muted amber accents, paint drips and overspray, no readable words",
+    "prompt": "Use case: stylized-concept. Asset type: pst_graffiti_c, 1024x512 game texture. Primary request: one wide dynamic calligraphic spray-painted graffiti tag made of unreadable abstract letter-like strokes, leaf green paint (#648e36), charcoal contours and muted amber accents, paint drips and overspray, no readable words. Isolated artwork on a genuinely transparent background with all spray marks contained inside the canvas and clear transparent margins, landscape 2:1. Stylized Neon Noir game texture, readable painted shapes, flat even lighting. No perspective, vignette, readable words, watermark, logo, or frame. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta.",
+    "set": "pst"
+  },
+  {
+    "id": "pst_poster_torn",
+    "category": "posters",
+    "width": 768,
+    "height": 1024,
+    "description": "Poszarpany wyblakły plakat koncertowy bez czytelnego tekstu.",
+    "subject": "a single old torn faded Polish communist-era concert advertising poster, aged beige paper, mustard and brown abstract geometric sound-wave artwork with royal blue accents, heavily abraded illegible typographic fragments, missing corners and ragged paper strips, no readable text, no wall or surrounding objects",
+    "prompt": "Use case: stylized-concept. Asset type: pst_poster_torn, 768x1024 game texture. Primary request: a single old torn faded Polish communist-era concert advertising poster, aged beige paper, mustard and brown abstract geometric sound-wave artwork with royal blue accents, heavily abraded illegible typographic fragments, missing corners and ragged paper strips, no readable text, no wall or surrounding objects. Flat front-on full-bleed portrait printed artwork, 3:4 aspect ratio. Stylized Neon Noir game texture, readable painted shapes, flat even lighting. No perspective, vignette, readable words, watermark, logo, or frame. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta.",
+    "set": "pst"
   }
 ]

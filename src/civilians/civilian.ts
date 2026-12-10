@@ -26,6 +26,10 @@ export interface CivilianSnapshot {
     | 'crouching'
     | 'surrendering'
     | 'prone'
+    /** Run20: śpi pijany. */
+    | 'asleep'
+    /** Run20: obudzony, zdezorientowany, chwiejnie łazi. */
+    | 'groggy'
     | 'dead';
   temper: CivilianTemper;
   /** Ostatnie znane miejsce zagrożenia (strzał, wybuch, gracz). */
@@ -72,6 +76,10 @@ export class Civilian {
   ragdoll?: RagdollPose;
   /** Stała cecha osoby 0–1: rozrzuca zwłoki, by tłum nie reagował jednocześnie. */
   private readonly nerve: number;
+  /** Run20: los przebudzenia tej osoby (0–1); raz na drzemkę. */
+  private readonly wakeRoll: number;
+  private wakeTried = false;
+  private groggyS = 0;
 
   constructor(
     id: EntityId,
@@ -86,9 +94,10 @@ export class Civilian {
     temper: CivilianTemper = 'flee',
   ) {
     this.nerve = (Math.imul(id, 1597334677) >>> 0) / 2 ** 32;
+    this.wakeRoll = (Math.imul(id ^ 0x5bd1e995, 2246822519) >>> 0) / 2 ** 32;
     // Deterministyczne przesunięcie fazy, by goście nie poruszali się synchronicznie.
     this.motion = {
-      clip: definition.idleClip,
+      clip: definition.sleeper?.clip ?? definition.idleClip,
       time: ((Math.imul(id, 2654435761) >>> 0) / 2 ** 32) * 7,
     };
     this.current = {
@@ -98,7 +107,7 @@ export class Civilian {
       position: { ...position },
       yaw,
       hp: health.current,
-      state: 'idle',
+      state: definition.sleeper ? 'asleep' : 'idle',
       temper,
       threat: null,
       close: false,
@@ -116,10 +125,11 @@ export class Civilian {
   kill(dir: Vec3 | null): boolean {
     const s = this.current;
     if (s.state === 'dead') return false;
+    const posture = this.posture();
     s.fallHeightM =
-      s.state === 'crouching'
+      posture === 'crouching'
         ? this.params.crouchHeightM
-        : s.state === 'prone'
+        : posture === 'prone'
           ? this.params.proneRadiusM * 2
           : this.params.bodyHeightM;
     s.state = 'dead';
@@ -150,12 +160,22 @@ export class Civilian {
       y: (s.position.y - this.previous.position.y) / dt,
       z: (s.position.z - this.previous.position.z) / dt,
     };
+    const walking = this.moved();
     const standing =
-      s.state === 'fleeing' && !this.moved() ? 'Idle_Loop' : CLIPS[s.state];
+      s.state === 'asleep'
+        ? this.definition.sleeper!.clip
+        : s.state === 'groggy'
+          ? walking
+            ? 'Jog_Fwd_Loop'
+            : 'Idle_Loop'
+          : s.state === 'fleeing' && !walking
+            ? 'Idle_Loop'
+            : CLIPS[s.state];
     advanceMotion(
       this.motion,
       standing ?? this.definition.idleClip,
-      dt,
+      // Pijany powłóczy nogami: klip biegu w zwolnionym tempie.
+      s.state === 'groggy' && walking ? dt * this.params.drunkStrideRate : dt,
       motionFade(this.motion, this.params),
     );
   }
@@ -164,6 +184,18 @@ export class Civilian {
   alarm(point: Vec3, close: boolean): void {
     const s = this.current;
     if (s.state === 'dead' || s.state === 'crouching') return;
+    if (s.state === 'asleep') return this.rouse(point, close);
+    if (s.state === 'groggy') {
+      s.threat = { ...point };
+      s.calmS = 0;
+      // Dopiero kule tuż obok trzeźwią: pada na ziemię jak inni.
+      if (close) {
+        s.close = true;
+        this.drop();
+        this.env.panicked(s.id);
+      }
+      return;
+    }
     s.threat = { ...point };
     s.close ||= close;
     s.calmS = 0;
@@ -176,6 +208,79 @@ export class Civilian {
       this.drop();
   }
 
+  /** Postawa ciała dla kapsuły, celów i miejsca na leżenie. */
+  posture(): 'standing' | 'crouching' | 'prone' {
+    const s = this.current.state;
+    if (s === 'asleep')
+      return this.definition.sleeper!.clip === 'Prone_Loop'
+        ? 'prone'
+        : 'crouching';
+    return s === 'crouching' || s === 'prone' ? s : 'standing';
+  }
+
+  /** Śpiący: budzi się albo śpi dalej; los raz na drzemkę, kule tuż obok podwajają szansę. */
+  private rouse(point: Vec3, close: boolean): void {
+    const s = this.current;
+    const chance = this.definition.sleeper!.wakeChance * (close ? 2 : 1);
+    if (this.wakeTried && !close) return;
+    this.wakeTried = true;
+    if (this.wakeRoll >= chance) return;
+    s.state = 'groggy';
+    s.threat = { ...point };
+    s.calmS = 0;
+    s.reactionS = 0;
+    this.groggyS = 0;
+  }
+
+  /** Obudzony pijak: wstaje, gapi się na źródło hałasu lub gracza i chwiejnie łazi; potem znowu zasypia. */
+  private stagger(dt: number, player: Vec3 | null): void {
+    const s = this.current;
+    const t = this.params;
+    this.groggyS += dt;
+    s.calmS += dt;
+    if (this.groggyS < t.drunkStandS) return;
+    const near = player && this.faced(player, t.drunkStareM);
+    if (near) {
+      s.calmS = 0;
+      this.face(player, dt * 0.6);
+      return;
+    }
+    if (s.calmS >= t.drunkCalmS * (0.7 + 0.6 * this.nerve)) return this.doze();
+    // Cykl: gapi się w stronę hałasu, potem robi kilka chwiejnych kroków.
+    const cycle = (this.groggyS + this.nerve * 7) % t.drunkCycleS;
+    if (cycle < t.drunkCycleS * 0.45) {
+      if (s.threat) this.face(s.threat, dt * 0.5);
+      return;
+    }
+    s.yaw +=
+      Math.sin(this.groggyS * 1.7 + this.nerve * 11) * t.drunkWeaveRad * dt;
+    const step = t.drunkWalkMps * dt;
+    const before = s.position;
+    s.position = this.env.move(s.position, {
+      x: Math.sin(s.yaw) * step,
+      y: 0,
+      z: Math.cos(s.yaw) * step,
+    });
+    // Ściana albo mebel: odwraca się w bok.
+    if (flat(before, s.position) < step / 3) s.yaw += Math.PI * 0.6;
+  }
+
+  /** Znowu zasypia tam, gdzie stoi; leżący potrzebuje miejsca, inaczej skula się. */
+  private doze(): void {
+    const s = this.current;
+    if (this.definition.sleeper!.clip === 'Prone_Loop' && this.env.proneYaw) {
+      const yaw = this.env.proneYaw(s.position, s.yaw);
+      if (yaw === null) {
+        s.state = 'crouching';
+        return;
+      }
+      s.yaw = yaw;
+    }
+    s.state = 'asleep';
+    s.threat = null;
+    this.wakeTried = false;
+  }
+
   private moved(): boolean {
     return flat(this.current.position, this.previous.position) > 1e-4;
   }
@@ -183,6 +288,13 @@ export class Civilian {
   private moveAlive(dt: number, player: Vec3 | null) {
     const s = this.current;
     switch (s.state) {
+      case 'asleep':
+        if (player && this.faced(player, this.params.drunkWakeNearM))
+          this.rouse(player, false);
+        return;
+      case 'groggy':
+        this.stagger(dt, player);
+        return;
       case 'idle':
         if (!player || !this.sees(player)) {
           s.reactionS = 0;
