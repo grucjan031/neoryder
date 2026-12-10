@@ -42341,6 +42341,12 @@
     "ast_hash": "044914f0d42a941e68e18325b9dcfe0a",
     "semantic_hash": ""
   },
+  "tests/unit/risers.test.ts": {
+    "mtime": 1796942884.8532262,
+    "seen": 1796942992.974346,
+    "ast_hash": "409c7ace41a675c29148c815ccfb4e95",
+    "semantic_hash": ""
+  },
   "package-lock.json": {
     "mtime": 1795436662.7278497,
     "seen": 1795990375.472835,
