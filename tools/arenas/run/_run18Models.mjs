@@ -706,7 +706,12 @@ function apc() {
     ring(2.7, 0.95, 0.6, 1.28, 1.3, 0.95, 1.62),
     ring(3.55, 0.8, 0.95, 1.05, 1.2, 0.85, 1.36),
   ];
-  k.loft(OLIVE, hull);
+  // Obwód przekrojów idzie zgodnie z ruchem wskazówek patrząc od dziobu, a `loft` oczekuje odwrotnie:
+  // bez odwrócenia ściany kadłuba patrzyły do środka i z bliska był przezroczysty.
+  k.loft(
+    OLIVE,
+    hull.map((r) => [...r].reverse()),
+  );
   for (const [r, front] of [
     [hull[0], false],
     [hull.at(-1), true],
