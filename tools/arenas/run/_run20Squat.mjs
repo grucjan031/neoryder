@@ -787,7 +787,7 @@ function halina(k) {
   put(k, 'pst_crt', -20.4, y, -4.6, PI);
   put(k, 'off_lounge_sofa', -23.2, y, -7.6, Q);
   put(k, 'res_coffee_table_marble', -21.6, y, -7.6, Q);
-  k.deco('res_dining_chair', -21.6, y, -5.6, PI);
+  put(k, 'res_dining_chair', -21.6, y, -5.6, PI);
   light(k, -18.2, y + 1.2, -10.4, LIGHT.warm, 9, 7, y);
   decal(k, 'pst_poster_torn', -23.95, y + 1.7, -8, 0.75, 1, Q);
 }

@@ -76,10 +76,16 @@ Poziom może wybrać profil `exitRadioTiming`. Profil wskazuje `tuning.missions[
 - Identyfikator spawnu wybiera również wygląd. W run12 definicje `tvAnchor`, `tvCamera`, `tvDirector`, `tvTechnician` i `tvAssistant` wybierają części tego samego animowanego modelu przez `clothingVariants[].parts`. Obsługuje je wspólna symulacja cywilów.
 - Opcjonalne `clothingVariants[].materialColors` przypisuje nazwom materiałów modelu kolory RGB w zapisie `#rrggbb`. Widok stosuje je przed standardową paletą stroju. Dodatki przypięte do kości podążają za animacją i ragdollem.
 
-- `RoomDefinition.civilians?: { id: string; position: Vec3; yaw?: number }[]`
+- `RoomDefinition.civilians?: { id: string; position: Vec3; yaw?: number; state?: 'dead' | 'cowering' }[]`
   wskazuje definicje `src/data/civilians/*.json`; pozycja to stopy, yaw w radianach
   (model patrzy w +Z). `hideSpots?: Vec3[]` podaje kryjówki; brak uruchamia
   wybór z geometrii bloków. Każda instancja ma osobny `EntityId`.
+  `state` pominięte zachowuje dotychczasowe zachowanie. `dead` tworzy ciało
+  z zerowym HP, bez hurtboxa i zdarzenia zabójstwa, od pierwszej klatki w zamrożonej
+  pozie ragdolla podpartej na `position.y` (pozycja to środek rzutu ciała).
+  `cowering` zaczyna w `crouching` z `Cower_Loop`; bliski gracz i hałas zerują
+  czas spokoju, po `tuning.civilians.residentCalmS` cywil szuka kryjówki jak zwykle.
+  Początkowa panika dotyczy tylko tego spawnu; zwykli cywile zachowują swoje reakcje.
 - Definicja cywila ma opcjonalne `idleClip` (`Idle_Loop` | `Idle_Talking_Loop` | `Dance_Loop`, domyślnie `Idle_Loop`) — klip bezczynności; goście klubu: `clubDancer`, `clubPatron`.
 - `CivilianPopulation` (`src/civilians/population.ts`) tworzy neutralne encje,
   `Stats`, `Health` i hurtboxy. `step(dt, playerFeet | null)` działa w stałym

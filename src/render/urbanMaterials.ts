@@ -93,6 +93,16 @@ const goliatKinds = [
   'gol_pad',
 ] as const;
 
+const blockKinds = [
+  'blk_floor_terrazzo',
+  'blk_wall_corridor',
+  'blk_floor_wood',
+  'blk_bath_tile',
+  'blk_wallpaper',
+  'blk_smart_wall',
+  'blk_rug',
+] as const;
+
 const pustostanKinds = [
   'pst_floor_concrete',
   'pst_floor_tile',
@@ -128,6 +138,12 @@ const barracksKinds = [
   'brk_olive',
   'brk_sand',
   'brk_dark',
+  'blk_white',
+  'blk_fabric',
+  'blk_green',
+  'blk_violet',
+  'blk_city',
+
   'pst_glass_green',
   'pst_glass_brown',
   'pst_mattress',
@@ -275,6 +291,7 @@ const portLooks = z
       ...barracksKinds,
       ...biosphereKinds,
       ...pustostanKinds,
+      ...blockKinds,
       ...goliatKinds,
       ...clubKinds,
       ...junkKinds,
@@ -315,6 +332,7 @@ const portLooks = z
         'bio_path',
         'bio_bark',
         ...pustostanKinds,
+      ...blockKinds,
         'brk_floor_epoxy',
         'brk_wall_block',
         'brk_tile',
@@ -376,6 +394,7 @@ export const urbanKinds = [
   ...barracksKinds,
   ...biosphereKinds,
   ...pustostanKinds,
+      ...blockKinds,
   ...goliatKinds,
   ...clubKinds,
   ...junkKinds,

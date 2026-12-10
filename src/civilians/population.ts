@@ -145,10 +145,10 @@ export class CivilianPopulation {
       ),
     ];
     for (const spawn of room.civilians ?? [])
-      this.add(spawn.id, spawn.position, spawn.yaw);
+      this.add(spawn.id, spawn.position, spawn.yaw, spawn.state);
   }
 
-  add(id: string, feet: Vec3, yaw = 0): Civilian {
+  add(id: string, feet: Vec3, yaw = 0, state?: 'dead' | 'cowering'): Civilian {
     const definition = civilianDefinitions.get(id);
     if (!definition) throw new Error(`Nieznany cywil: ${id}`);
     const { ctx, rapier, world, entities, damage, hurtboxes } = this.host;
@@ -217,12 +217,20 @@ export class CivilianPopulation {
         panicked: (id) => ctx.bus.emit('civilianPanicked', { id }),
       },
       pickTemper(definition, ctx.rng.fork(`civilian-temper:${index}`).next()),
+      state,
     );
     damage.register(entity, health, {
       stats,
       guard: (info) => (info.source === this.host.playerId ? 1 : 0),
     });
-    hurtboxes.add(entity, collider);
+    if (state !== 'dead') hurtboxes.add(entity, collider);
+    else {
+      collider.setEnabled(false);
+      civilian.ragdoll = this.ragdolls.resting(
+        sampleRig(civilian.motion, motionFade(civilian.motion, t), feet, yaw),
+        feet, yaw, index % 3, t.residentBodyClearanceM,
+      );
+    }
     entities.bindCollider(entity, collider.handle);
     this.members.push({ civilian, collider, controller, shape: 'standing' });
     return civilian;
@@ -244,7 +252,7 @@ export class CivilianPopulation {
     const t = this.host.ctx.tuning.civilians;
     for (const { civilian } of this.members) {
       const { position, state } = civilian.current;
-      if (state === 'dead' || state === 'crouching') continue;
+      if (state === 'dead') continue;
       const distance = Math.hypot(
         point.x - position.x,
         point.y - position.y,
@@ -271,7 +279,7 @@ export class CivilianPopulation {
     const at = victim.civilian.current.position;
     for (const other of this.members) {
       const s = other.civilian.current;
-      if (other === victim || s.state === 'dead' || s.state === 'crouching')
+      if (other === victim || s.state === 'dead')
         continue;
       if (
         Math.hypot(

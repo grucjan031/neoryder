@@ -96,6 +96,7 @@ describe('pogoda z danych', () => {
       'ashfall',
       'barracks',
       'biosphere',
+    'block',
       'bulwarNightMarket',
       'bulwarStationNight',
       'clearNight',

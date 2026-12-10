@@ -5891,6 +5891,21 @@
     {
       "material": "metal",
       "position": {
+        "x": -21.6,
+        "y": 7.68,
+        "z": -5.6
+      },
+      "size": {
+        "x": 0.62,
+        "y": 0.96,
+        "z": 0.66
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
         "x": -12.067936565726995,
         "y": 7.5395,
         "z": -9.398296171147376

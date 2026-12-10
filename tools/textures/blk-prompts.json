@@ -1,0 +1,106 @@
+{
+  "set": "blk",
+  "tool": "built-in imagegen (Codex), sequential single-image calls",
+  "textures": [
+    {
+      "id": "blk_floor_terrazzo",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Lastryko korytarza",
+      "subject": "worn but intact terrazzo corridor floor of a modest near-future Polish apartment block, fine ivory grey and charcoal aggregate in warm grey cement, subtle foot scuffs, evenly distributed readable painted shapes",
+      "prompt": "Use case: stylized-concept. Asset type: blk_floor_terrazzo. Primary request: worn but intact terrazzo corridor floor of a modest near-future Polish apartment block, fine ivory grey and charcoal aggregate in warm grey cement, subtle foot scuffs, evenly distributed readable painted shapes. Orthographic top-down for floors or front-on for walls, seamless 1024x1024 full bleed, tileable both axes, flat even light. Stylized Neon Noir readable painted shapes. No perspective, objects, text, frame or watermark. Strictly NO red, cyan, turquoise, pink or magenta."
+    },
+    {
+      "id": "blk_wall_corridor",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Lamperia i tynk",
+      "subject": "Modest inhabited near-future Polish apartment block corridor: muted olive-grey painted dado lower half and warm off-white fine plaster upper half, scuffed boundary and small wear around lower paint",
+      "prompt": "Use case: stylized-concept. Asset type: blk_wall_corridor. Primary request: Modest inhabited near-future Polish apartment block corridor: muted olive-grey painted dado lower half and warm off-white fine plaster upper half, scuffed boundary and small wear around lower paint. Orthographic top-down for floors or front-on for walls, seamless 1024x1024 full bleed, tileable both axes, flat even light. Stylized Neon Noir readable painted shapes. No perspective, objects, text, frame or watermark. Strictly NO red, cyan, turquoise, pink or magenta."
+    },
+    {
+      "id": "blk_floor_wood",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Panele podlogowe",
+      "subject": "Modest near-future inhabited Polish apartment, affordable pale oak laminate planks with staggered joints, subtle grain, light wear and scuffs, intact even surface. Neutral beige ochre brown palette",
+      "prompt": "Use case: stylized-concept. Asset type: blk_floor_wood. Primary request: Modest near-future inhabited Polish apartment, affordable pale oak laminate planks with staggered joints, subtle grain, light wear and scuffs, intact even surface. Neutral beige ochre brown palette. Orthographic top-down for floors or front-on for walls, seamless 1024x1024 full bleed, tileable both axes, flat even light. Stylized Neon Noir readable painted shapes. No perspective, objects, text, frame or watermark. Strictly NO red, cyan, turquoise, pink or magenta."
+    },
+    {
+      "id": "blk_bath_tile",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Plytki lazienkowe",
+      "subject": "Affordable ceramic bathroom tiles in a modest near-future Polish apartment, ivory square tiles alternating occasional subdued sage-green squares, fine dark grey grout, tiny glaze cracks and cleaning marks, regular 6 by 6 grid",
+      "prompt": "Use case: stylized-concept. Asset type: blk_bath_tile. Primary request: Affordable ceramic bathroom tiles in a modest near-future Polish apartment, ivory square tiles alternating occasional subdued sage-green squares, fine dark grey grout, tiny glaze cracks and cleaning marks, regular 6 by 6 grid. Orthographic top-down for floors or front-on for walls, seamless 1024x1024 full bleed, tileable both axes, flat even light. Stylized Neon Noir readable painted shapes. No perspective, objects, text, frame or watermark. Strictly NO red, cyan, turquoise, pink or magenta."
+    },
+    {
+      "id": "blk_wallpaper",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Tapeta retro-futurystyczna",
+      "subject": "Retro-futuristic wallpaper in an elderly Polish couple's modest apartment: small repeating geometric botanical fans and rounded atomic-age diamonds, mustard amber, muted olive and beige on warm cream, lightly faded paper fibres and tiny scuffs",
+      "prompt": "Use case: stylized-concept. Asset type: blk_wallpaper. Primary request: Retro-futuristic wallpaper in an elderly Polish couple's modest apartment: small repeating geometric botanical fans and rounded atomic-age diamonds, mustard amber, muted olive and beige on warm cream, lightly faded paper fibres and tiny scuffs. Orthographic top-down for floors or front-on for walls, seamless 1024x1024 full bleed, tileable both axes, flat even light. Stylized Neon Noir readable painted shapes. No perspective, objects, text, frame or watermark. Strictly NO red, cyan, turquoise, pink or magenta."
+    },
+    {
+      "id": "blk_smart_wall",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Biale panele smart",
+      "subject": "Smooth warm-white inexpensive smart apartment wall panels in a near-future worker's home, very fine porcelain polymer finish, sparse precise shallow grey panel seams and tiny maintenance fasteners, clean but subtle fingerprints. Neutral warm white and light grey only",
+      "prompt": "Use case: stylized-concept. Asset type: blk_smart_wall. Primary request: Smooth warm-white inexpensive smart apartment wall panels in a near-future worker's home, very fine porcelain polymer finish, sparse precise shallow grey panel seams and tiny maintenance fasteners, clean but subtle fingerprints. Neutral warm white and light grey only. Orthographic top-down for floors or front-on for walls, seamless 1024x1024 full bleed, tileable both axes, flat even light. Stylized Neon Noir readable painted shapes. No perspective, objects, text, frame or watermark. Strictly NO red, cyan, turquoise, pink or magenta."
+    },
+    {
+      "id": "blk_rug",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Tkany dywan",
+      "subject": "Woven rug in an elderly Polish couple's modest near-future apartment, muted amber olive cream and charcoal geometric diamonds and stepped small bands, visible wool weave, gently worn and cosy",
+      "prompt": "Use case: stylized-concept. Asset type: blk_rug. Primary request: Woven rug in an elderly Polish couple's modest near-future apartment, muted amber olive cream and charcoal geometric diamonds and stepped small bands, visible wool weave, gently worn and cosy. Orthographic top-down for floors or front-on for walls, seamless 1024x1024 full bleed, tileable both axes, flat even light. Stylized Neon Noir readable painted shapes. No perspective, objects, text, frame or watermark. Strictly NO red, cyan, turquoise, pink or magenta."
+    },
+    {
+      "id": "blk_child_drawing",
+      "category": "posters",
+      "width": 768,
+      "height": 1024,
+      "description": "Rysunek dziecka: plasmaBlade",
+      "subject": "A child's charming crayon drawing on warm white paper: friendly original futuristic helmeted person in ordinary grey jacket holding a glowing amber plasma blade, simple green apartment building and royal-blue night sky stars. Childlike uneven outlines, full page flat front-on scan. Character completely original, no existing franchise likeness. No violence. Palette amber, leaf green, royal blue #3d7bff, cream and charcoal",
+      "prompt": "Use case: stylized-concept. Asset type: blk_child_drawing. Primary request: A child's charming crayon drawing on warm white paper: friendly original futuristic helmeted person in ordinary grey jacket holding a glowing amber plasma blade, simple green apartment building and royal-blue night sky stars. Childlike uneven outlines, full page flat front-on scan. Character completely original, no existing franchise likeness. No violence. Palette amber, leaf green, royal blue #3d7bff, cream and charcoal. Portrait 3:4 printed artwork, flat front-on full bleed scan, no surrounding wall, perspective, frame or watermark. Strictly NO red, cyan, turquoise, pink or magenta.",
+      "motif": "plasmaBlade"
+    },
+    {
+      "id": "blk_calendar",
+      "category": "posters",
+      "width": 768,
+      "height": 1024,
+      "description": "Kalendarz z dniem 21",
+      "subject": "A modest Polish apartment wall calendar on aged ivory paper, flat front-on full page scan, small geometric green potted plant illustration at top, large clean title GRUDZIEŃ, orderly month grid with days 1 to 31, day 21 circled by hand in amber pencil, small handwritten note KWIATOWA beneath. Retro-futuristic restrained design, charcoal typography and muted olive lines",
+      "prompt": "Use case: stylized-concept. Asset type: blk_calendar. Primary request: A modest Polish apartment wall calendar on aged ivory paper, flat front-on full page scan, small geometric green potted plant illustration at top, large clean title GRUDZIEŃ, orderly month grid with days 1 to 31, day 21 circled by hand in amber pencil, small handwritten note KWIATOWA beneath. Retro-futuristic restrained design, charcoal typography and muted olive lines. Portrait 3:4 printed artwork, flat front-on full bleed scan, no surrounding wall, perspective, frame or watermark. Strictly NO red, cyan, turquoise, pink or magenta."
+    },
+    {
+      "id": "blk_game_cover",
+      "category": "posters",
+      "width": 768,
+      "height": 1024,
+      "description": "Okladka NEORYDER",
+      "subject": "Original fictional cyberpunk game cover with the exact large readable title NEORYDER, spelled N E O R Y D E R. An original anonymous motorbike courier silhouette in grey helmet on rain-dark apartment rooftops, amber and leaf-green city lights and royal-blue night sky, subtle near-future circuit border. High quality restrained Neon Noir illustration with bold graphic silhouette",
+      "prompt": "Use case: stylized-concept. Asset type: blk_game_cover. Primary request: Original fictional cyberpunk game cover with the exact large readable title NEORYDER, spelled N E O R Y D E R. An original anonymous motorbike courier silhouette in grey helmet on rain-dark apartment rooftops, amber and leaf-green city lights and royal-blue night sky, subtle near-future circuit border. High quality restrained Neon Noir illustration with bold graphic silhouette. Portrait 3:4 printed artwork, flat front-on full bleed scan, no surrounding wall, perspective, frame or watermark. Strictly NO red, cyan, turquoise, pink or magenta."
+    },
+    {
+      "id": "blk_band_poster",
+      "category": "posters",
+      "width": 768,
+      "height": 1024,
+      "description": "Plakat Ciche Pietro",
+      "subject": "Original small local electronic music band poster in a young technician's modest apartment. Exact title CICHE PIĘTRO, subtitle LIVE 21:00. Abstract angular synthesizer waves and four anonymous charcoal musician silhouettes, amber leaf-green royal blue #3d7bff and blue-biased violet on warm off-white paper, slightly creased corners. Stylish inexpensive screenprint, readable bold condensed typography",
+      "prompt": "Use case: stylized-concept. Asset type: blk_band_poster. Primary request: Original small local electronic music band poster in a young technician's modest apartment. Exact title CICHE PIĘTRO, subtitle LIVE 21:00. Abstract angular synthesizer waves and four anonymous charcoal musician silhouettes, amber leaf-green royal blue #3d7bff and blue-biased violet on warm off-white paper, slightly creased corners. Stylish inexpensive screenprint, readable bold condensed typography. Portrait 3:4 printed artwork, flat front-on full bleed scan, no surrounding wall, perspective, frame or watermark. Strictly NO red, cyan, turquoise, pink or magenta."
+    }
+  ]
+}

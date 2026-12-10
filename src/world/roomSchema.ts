@@ -293,6 +293,7 @@ export const roomSchema = z
           id: z.string().min(1),
           position: vec3Schema,
           yaw: finite.optional(),
+          state: z.enum(['dead', 'cowering']).optional(),
         }),
       )
       .optional(),

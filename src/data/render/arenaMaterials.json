@@ -1218,5 +1218,118 @@
     "metalness": 0,
     "bump": 0,
     "wetness": 0
+  },
+  "blk_floor_terrazzo": {
+    "texture": "blk_floor_terrazzo",
+    "scale": 0.5,
+    "tint": "#d0cec6",
+    "roughness": 0.8,
+    "metalness": 0,
+    "bump": 0.12,
+    "wetness": 0
+  },
+  "blk_wall_corridor": {
+    "texture": "blk_wall_corridor",
+    "scale": 0.34,
+    "tint": "#d0cec6",
+    "roughness": 0.8,
+    "metalness": 0,
+    "bump": 0.12,
+    "wetness": 0
+  },
+  "blk_floor_wood": {
+    "texture": "blk_floor_wood",
+    "scale": 0.5,
+    "tint": "#d0cec6",
+    "roughness": 0.8,
+    "metalness": 0,
+    "bump": 0.12,
+    "wetness": 0
+  },
+  "blk_bath_tile": {
+    "texture": "blk_bath_tile",
+    "scale": 0.5,
+    "tint": "#d0cec6",
+    "roughness": 0.8,
+    "metalness": 0,
+    "bump": 0.12,
+    "wetness": 0
+  },
+  "blk_wallpaper": {
+    "texture": "blk_wallpaper",
+    "scale": 0.5,
+    "tint": "#d0cec6",
+    "roughness": 0.8,
+    "metalness": 0,
+    "bump": 0.12,
+    "wetness": 0
+  },
+  "blk_smart_wall": {
+    "texture": "blk_smart_wall",
+    "scale": 0.5,
+    "tint": "#d0cec6",
+    "roughness": 0.8,
+    "metalness": 0,
+    "bump": 0.12,
+    "wetness": 0
+  },
+  "blk_rug": {
+    "texture": "blk_rug",
+    "scale": 0.5,
+    "tint": "#d0cec6",
+    "roughness": 0.8,
+    "metalness": 0,
+    "bump": 0.12,
+    "wetness": 0
+  },
+  "blk_white": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#e0ded4",
+    "roughness": 0.7,
+    "metalness": 0,
+    "bump": 0,
+    "wetness": 0
+  },
+  "blk_fabric": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#606879",
+    "roughness": 0.7,
+    "metalness": 0,
+    "bump": 0,
+    "wetness": 0
+  },
+  "blk_green": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#648e36",
+    "roughness": 0.7,
+    "metalness": 0,
+    "bump": 0,
+    "wetness": 0
+  },
+  "blk_violet": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#6845b5",
+    "roughness": 0.7,
+    "metalness": 0,
+    "bump": 0,
+    "wetness": 0
+  },
+  "blk_city": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#263756",
+    "roughness": 0.7,
+    "metalness": 0,
+    "bump": 0,
+    "wetness": 0
   }
 }

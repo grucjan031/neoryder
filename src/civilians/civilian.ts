@@ -80,6 +80,7 @@ export class Civilian {
   private readonly wakeRoll: number;
   private wakeTried = false;
   private groggyS = 0;
+  private initialCower = false;
 
   constructor(
     id: EntityId,
@@ -92,6 +93,7 @@ export class Civilian {
     private readonly params: Tuning['civilians'],
     private readonly env: CivilianEnvironment,
     temper: CivilianTemper = 'flee',
+    initialState?: 'dead' | 'cowering',
   ) {
     this.nerve = (Math.imul(id, 1597334677) >>> 0) / 2 ** 32;
     this.wakeRoll = (Math.imul(id ^ 0x5bd1e995, 2246822519) >>> 0) / 2 ** 32;
@@ -119,6 +121,17 @@ export class Civilian {
       fallDirection: { x: 0, y: 0, z: -1 },
       fallHeightM: params.bodyHeightM,
     };
+    if (initialState === 'dead') {
+      health.set(0);
+      this.kill(null);
+      this.current.deathS = params.fallDurationS;
+      this.motion.clip = 'Idle_Loop';
+    } else if (initialState === 'cowering') {
+      this.initialCower = true;
+      this.current.state = 'crouching';
+      this.current.threat = { ...position };
+      this.motion.clip = 'Cower_Loop';
+    }
     this.previous = this.snapshot();
   }
 
@@ -183,7 +196,14 @@ export class Civilian {
   /** Hałas, trafienie obok albo świadectwo śmierci. `close` znaczy: kule latają tuż obok. */
   alarm(point: Vec3, close: boolean): void {
     const s = this.current;
-    if (s.state === 'dead' || s.state === 'crouching') return;
+    if (s.state === 'dead') return;
+    if (s.state === 'crouching') {
+      if (this.initialCower) {
+        s.calmS = 0;
+        s.threat = { ...point };
+      }
+      return;
+    }
     if (s.state === 'asleep') return this.rouse(point, close);
     if (s.state === 'groggy') {
       s.threat = { ...point };
@@ -288,6 +308,19 @@ export class Civilian {
   private moveAlive(dt: number, player: Vec3 | null) {
     const s = this.current;
     switch (s.state) {
+      case 'crouching':
+        if (!this.initialCower) return;
+        if (player && this.faced(player, this.params.residentThreatM)) {
+          s.calmS = 0;
+          s.threat = { ...player };
+          return;
+        }
+        s.calmS += dt;
+        if (s.calmS < this.params.residentCalmS) return;
+        this.initialCower = false;
+        s.temper = 'flee';
+        s.state = 'fleeing';
+        break;
       case 'asleep':
         if (player && this.faced(player, this.params.drunkWakeNearM))
           this.rouse(player, false);

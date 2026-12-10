@@ -147,3 +147,11 @@ Pole `sleeper: { clip: 'Prone_Loop' | 'Cower_Loop', wakeChance }` w definicji. O
 - Po `drunkCalmS` spokoju znowu zasypia.
 
 Postawę kapsuły (stojąca, kucająca, leżąca) zwraca `Civilian.posture()`. Definicje: `squatterSleeper`, `squatterSlumped`, `squatterTalker`. Test: `tests/unit/squatters.test.ts`.
+
+## Lokatorzy bloku (run21)
+
+Wpis `civilians[]` pokoju może mieć `state`:
+- `dead`: ciało z zerowym HP, bez hurtboxa i bez zdarzenia zabójstwa, od pierwszej klatki w zamrożonej pozie ragdolla;
+- `cowering`: zaczyna w `crouching` (`Cower_Loop`); bliski gracz i hałas zerują czas spokoju, a po `tuning.civilians.residentCalmS` lokator szuka kryjówki jak zwykły cywil.
+
+Definicja: `blockResident`. Test: `tests/unit/blockResidents.test.ts`.

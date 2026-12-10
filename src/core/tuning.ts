@@ -67,6 +67,10 @@ export const tuning = {
     drunkWeaveRad: 1.6,
     drunkStrideRate: 0.45,
     drunkSwayRad: 0.09,
+    /** Run21: panika mieszkancow i podparcie nieruchomych cial. */
+    residentThreatM: 7,
+    residentCalmS: 18,
+    residentBodyClearanceM: 0.025,
     crouchEyeHeightM: 0.8,
     arrivalM: 0.15,
     hideInsetM: 1.2,
