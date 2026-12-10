@@ -215,8 +215,8 @@ def update_index(path, rows):
         write(path, result)
 
 
-def build(partial=False):
-    spec = read(PROMPTS)
+def build(partial=False, prompts=PROMPTS):
+    spec = read(prompts)
     items = spec["textures"]
     if partial:
         items = [item for item in items if (RAW / f"{item['id']}.png").is_file()]
@@ -269,7 +269,7 @@ def build(partial=False):
                 "description": item["description"],
                 "subject": item["subject"],
                 "prompt": item["prompt"],
-                "set": "dc",
+                "set": spec["set"],
             }
             catalog_rows.append(catalog_entry)
             manifest_rows.append(manifest_entry(item, path, decoded))
@@ -300,11 +300,11 @@ def build(partial=False):
     update_index(process.HERE / "catalog.json", catalog_rows)
     update_index(process.OUT / "manifest.json", manifest_rows)
 
-    sheet_path = PREVIEWS / "dc-contact-sheet.png"
+    sheet_path = PREVIEWS / f"{spec['set']}-contact-sheet.png"
     sheet.save(sheet_path)
-    report_path = PREVIEWS / "dc-validation.json"
+    report_path = PREVIEWS / f"{spec['set']}-validation.json"
     write(report_path, {"count": len(reports), "totalBytes": total_bytes, "files": reports})
-    print(f"dc ({'partial' if partial else 'full'}): {len(reports)} WebP, {total_bytes} B, 0 błędów")
+    print(f"{spec['set']} ({'partial' if partial else 'full'}): {len(reports)} WebP, {total_bytes} B, 0 błędów")
     print(f"Contact sheet: {sheet_path}")
 
 

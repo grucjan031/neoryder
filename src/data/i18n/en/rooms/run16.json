@@ -1,0 +1,15 @@
+{
+  "name": "Rondo Zenit Metro Station",
+  "metro": {
+    "tracks": [
+      {
+        "id": "peron1",
+        "destination": "KUROYAMA"
+      },
+      {
+        "id": "peron2",
+        "destination": "NORTH PORT"
+      }
+    ]
+  }
+}

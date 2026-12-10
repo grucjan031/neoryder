@@ -3918,5 +3918,315 @@
     "dominantColor": "#cd9516",
     "description": "Rozsypane metaliczne konfetti i patyczki glow-stick w bursztynie, fiolecie i zieleni.",
     "bytes": 81466
+  },
+  {
+    "id": "mtr_platform_slab",
+    "category": "surfaces",
+    "path": "surfaces/mtr_platform_slab.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#686c73",
+    "description": "Posadzka peronów stacji Zenit: duże płyty ciemnego granitu 2×2 z cienką fugą.",
+    "bytes": 287016
+  },
+  {
+    "id": "mtr_wall_panel",
+    "category": "surfaces",
+    "path": "surfaces/mtr_wall_panel.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#576277",
+    "description": "Ściany stacji Zenit: emaliowane panele stalowe w układzie 4 pionowych pasów.",
+    "bytes": 9262
+  },
+  {
+    "id": "mtr_tunnel_lining",
+    "category": "surfaces",
+    "path": "surfaces/mtr_tunnel_lining.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#393d43",
+    "description": "Obudowa tunelu: prefabrykowane tubingi betonowe z sadzą.",
+    "bytes": 90696
+  },
+  {
+    "id": "mtr_ad_nereida",
+    "category": "posters",
+    "path": "posters/mtr_ad_nereida.webp",
+    "width": 512,
+    "height": 768,
+    "dominantColor": "#051339",
+    "description": "Reklama oceanarium Nereida (run13).",
+    "bytes": 55306
+  },
+  {
+    "id": "mtr_ad_puls",
+    "category": "posters",
+    "path": "posters/mtr_ad_puls.webp",
+    "width": 512,
+    "height": 768,
+    "dominantColor": "#0a0c37",
+    "description": "Reklama klubu PULS (run15).",
+    "bytes": 57056
+  },
+  {
+    "id": "mtr_ad_helixa",
+    "category": "posters",
+    "path": "posters/mtr_ad_helixa.webp",
+    "width": 512,
+    "height": 768,
+    "dominantColor": "#020f33",
+    "description": "Reklama kliniki Helixa.",
+    "bytes": 42018
+  },
+  {
+    "id": "mtr_wall_warm",
+    "category": "posters",
+    "path": "posters/mtr_wall_warm.webp",
+    "width": 1024,
+    "height": 512,
+    "dominantColor": "#483796",
+    "description": "Podświetlany panel ściany peronu 1, barwy bursztyn i fiolet.",
+    "bytes": 25452
+  },
+  {
+    "id": "mtr_wall_warm_name",
+    "category": "posters",
+    "path": "posters/mtr_wall_warm_name.webp",
+    "width": 1024,
+    "height": 512,
+    "dominantColor": "#f0f1ea",
+    "description": "Panel ściany peronu 1 z nazwą stacji.",
+    "bytes": 28732
+  },
+  {
+    "id": "mtr_wall_cool",
+    "category": "posters",
+    "path": "posters/mtr_wall_cool.webp",
+    "width": 1024,
+    "height": 512,
+    "dominantColor": "#4668d7",
+    "description": "Podświetlany panel ściany peronu 2, barwy błękit i fiolet.",
+    "bytes": 16924
+  },
+  {
+    "id": "mtr_wall_cool_name",
+    "category": "posters",
+    "path": "posters/mtr_wall_cool_name.webp",
+    "width": 1024,
+    "height": 512,
+    "dominantColor": "#182967",
+    "description": "Panel ściany peronu 2 z nazwą stacji.",
+    "bytes": 20262
+  },
+  {
+    "id": "mtr_sign_name",
+    "category": "posters",
+    "path": "posters/mtr_sign_name.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#182555",
+    "description": "Tablica z nazwą stacji.",
+    "bytes": 8312
+  },
+  {
+    "id": "mtr_sign_exit",
+    "category": "posters",
+    "path": "posters/mtr_sign_exit.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#182555",
+    "description": "Kierunek wyjścia.",
+    "bytes": 13288
+  },
+  {
+    "id": "mtr_sign_platforms",
+    "category": "posters",
+    "path": "posters/mtr_sign_platforms.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#182555",
+    "description": "Kierunek na perony.",
+    "bytes": 12854
+  },
+  {
+    "id": "mtr_sign_track1",
+    "category": "posters",
+    "path": "posters/mtr_sign_track1.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#182555",
+    "description": "Peron 1.",
+    "bytes": 9122
+  },
+  {
+    "id": "mtr_sign_track2",
+    "category": "posters",
+    "path": "posters/mtr_sign_track2.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#182555",
+    "description": "Peron 2.",
+    "bytes": 11126
+  },
+  {
+    "id": "mtr_sign_tickets",
+    "category": "posters",
+    "path": "posters/mtr_sign_tickets.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#ffbc28",
+    "description": "Bilety.",
+    "bytes": 4024
+  },
+  {
+    "id": "mtr_sign_service",
+    "category": "posters",
+    "path": "posters/mtr_sign_service.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#182555",
+    "description": "Punkt obsługi pasażera.",
+    "bytes": 8004
+  },
+  {
+    "id": "mtr_sign_zapiekanki",
+    "category": "posters",
+    "path": "posters/mtr_sign_zapiekanki.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#281a0f",
+    "description": "Szyld baru z zapiekankami.",
+    "bytes": 16266
+  },
+  {
+    "id": "mtr_sign_kwiaty",
+    "category": "posters",
+    "path": "posters/mtr_sign_kwiaty.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#27392c",
+    "description": "Szyld kwiaciarni.",
+    "bytes": 10054
+  },
+  {
+    "id": "mtr_sign_control",
+    "category": "posters",
+    "path": "posters/mtr_sign_control.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#182555",
+    "description": "Dyspozytura.",
+    "bytes": 14700
+  },
+  {
+    "id": "mtr_sign_power",
+    "category": "posters",
+    "path": "posters/mtr_sign_power.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#182555",
+    "description": "Rozdzielnia.",
+    "bytes": 14338
+  },
+  {
+    "id": "mtr_sign_tunnel",
+    "category": "posters",
+    "path": "posters/mtr_sign_tunnel.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#ffbc28",
+    "description": "Zakaz wstępu do tunelu.",
+    "bytes": 11206
+  },
+  {
+    "id": "mtr_map",
+    "category": "posters",
+    "path": "posters/mtr_map.webp",
+    "width": 1024,
+    "height": 512,
+    "dominantColor": "#e9e4d8",
+    "description": "Schemat linii metra z miejscami z gry.",
+    "bytes": 27002
+  },
+  {
+    "id": "mtr_ticket_screen",
+    "category": "posters",
+    "path": "posters/mtr_ticket_screen.webp",
+    "width": 512,
+    "height": 512,
+    "dominantColor": "#0b1028",
+    "description": "Ekran biletomatu.",
+    "bytes": 13680
+  },
+  {
+    "id": "mtr_menu",
+    "category": "posters",
+    "path": "posters/mtr_menu.webp",
+    "width": 512,
+    "height": 512,
+    "dominantColor": "#e9e4d8",
+    "description": "Menu baru z zapiekankami.",
+    "bytes": 16166
+  },
+  {
+    "id": "mtr_ee_cat",
+    "category": "posters",
+    "path": "posters/mtr_ee_cat.webp",
+    "width": 512,
+    "height": 512,
+    "dominantColor": "#e9e4d8",
+    "description": "Easter egg: ogłoszenie o kocie i szafka 19.",
+    "bytes": 17448
+  },
+  {
+    "id": "mtr_ee_ksero",
+    "category": "posters",
+    "path": "posters/mtr_ee_ksero.webp",
+    "width": 512,
+    "height": 512,
+    "dominantColor": "#fadc70",
+    "description": "Easter egg: ksero w przejściu podziemnym.",
+    "bytes": 16818
+  },
+  {
+    "id": "mtr_ad_ramen",
+    "category": "posters",
+    "path": "posters/mtr_ad_ramen.webp",
+    "width": 512,
+    "height": 768,
+    "dominantColor": "#081030",
+    "description": "Reklama baru z ramenem.",
+    "bytes": 60946
+  },
+  {
+    "id": "mtr_ad_kurogane",
+    "category": "posters",
+    "path": "posters/mtr_ad_kurogane.webp",
+    "width": 1024,
+    "height": 512,
+    "dominantColor": "#0d1638",
+    "description": "Billboard Kurogane Arms.",
+    "bytes": 72698
+  },
+  {
+    "id": "mtr_ad_atrium",
+    "category": "posters",
+    "path": "posters/mtr_ad_atrium.webp",
+    "width": 1024,
+    "height": 512,
+    "dominantColor": "#080938",
+    "description": "Billboard galerii Atrium Nova (run2).",
+    "bytes": 86110
+  },
+  {
+    "id": "screen_mtr_front",
+    "category": "screens",
+    "path": "screens/screen_mtr_front.webp",
+    "width": 512,
+    "height": 256,
+    "dominantColor": "#12131c",
+    "description": "Wyświetlacz nad szybą maszynisty.",
+    "bytes": 4294
   }
 ]

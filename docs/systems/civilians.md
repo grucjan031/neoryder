@@ -38,7 +38,8 @@ jest serializowalny; nie zawiera Three.js ani DOM. Nie zmienia formatu zapisu ru
 Opcjonalne pole `idleClip` (`Idle_Loop` | `Idle_Talking_Loop` | `Dance_Loop`)
 wybiera klip bezczynności; panika, kucanie i ragdoll działają bez zmian. Faza
 klipu startuje z deterministycznym przesunięciem z id encji, więc goście nie
-poruszają się synchronicznie. Goście klubu „PULS” (run15): `clubDancer` (taniec)
+poruszają się synchronicznie. Pasażerowie metra (run16): `metroCommuter`
+(czeka) i `metroTalker` (rozmawia), garnitury na modelu `npc_tv_crew`. Goście klubu „PULS” (run15): `clubDancer` (taniec)
 i `clubPatron` (rozmowa przy barze), stroje w ciemnych tkaninach z akcentami
 z palety ADR 0006, zdrowie i prędkość jak naukowiec, ale `visionRangeM` 11
 i `reactionS` 0,6 (głośna muzyka). Klipy bezczynności są wypiekane w `poses.json`.

@@ -586,5 +586,110 @@
     "bump": 0.9,
     "wetness": 0.3,
     "texture": "junk_tire_wall"
+  },
+  "mtr_platform_slab": {
+    "texture": "mtr_platform_slab",
+    "scale": 0.5,
+    "tint": "#a3abb8",
+    "roughness": 0.34,
+    "metalness": 0.05,
+    "bump": 0.18,
+    "wetness": 0.4
+  },
+  "mtr_wall_panel": {
+    "texture": "mtr_wall_panel",
+    "scale": 0.25,
+    "tint": "#a7b0c0",
+    "roughness": 0.8,
+    "metalness": 0.15,
+    "bump": 0.25,
+    "wetness": 0.15
+  },
+  "mtr_tunnel_lining": {
+    "texture": "mtr_tunnel_lining",
+    "scale": 0.3,
+    "tint": "#4c5361",
+    "roughness": 0.9,
+    "metalness": 0.02,
+    "bump": 0.6,
+    "wetness": 0.05
+  },
+  "mtr_ceiling": {
+    "texture": "mall_acoustic_ceiling",
+    "scale": 0.5,
+    "tint": "#8791a3",
+    "roughness": 0.8,
+    "metalness": 0.1,
+    "bump": 0.4,
+    "wetness": 0
+  },
+  "mtr_concrete": {
+    "texture": "res_arch_concrete",
+    "scale": 0.3,
+    "tint": "#b2b4b6",
+    "roughness": 0.75,
+    "metalness": 0,
+    "bump": 0.4,
+    "wetness": 0.05
+  },
+  "mtr_white": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#d3d6da",
+    "roughness": 0.45,
+    "metalness": 0.05,
+    "bump": 0,
+    "wetness": 0
+  },
+  "mtr_yellow": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#f0a818",
+    "roughness": 0.45,
+    "metalness": 0.05,
+    "bump": 0,
+    "wetness": 0
+  },
+  "mtr_black": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#191c24",
+    "roughness": 0.35,
+    "metalness": 0.1,
+    "bump": 0,
+    "wetness": 0
+  },
+  "mtr_navy": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#26376f",
+    "roughness": 0.5,
+    "metalness": 0.05,
+    "bump": 0,
+    "wetness": 0
+  },
+  "mtr_steel": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#8f99a9",
+    "roughness": 0.35,
+    "metalness": 0.45,
+    "bump": 0,
+    "wetness": 0
+  },
+  "mtr_rubber": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#3c434f",
+    "roughness": 0.85,
+    "metalness": 0,
+    "bump": 0,
+    "wetness": 0
   }
 }

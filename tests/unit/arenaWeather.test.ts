@@ -107,6 +107,7 @@ describe('pogoda z danych', () => {
       'kuroganeSecretLab',
       'kuroganeWarehouse',
       'mallAfterHours',
+      'metroStation',
       'oceanarium',
       'prison',
       'rain',

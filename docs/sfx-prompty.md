@@ -90,6 +90,10 @@ Ustawienia: WAV/OGG 44,1 kHz, mono (ambient stereo), bez ciszy na początku, bez
 | `radioClose` | 0,4 s | Walkie-talkie radio release click with a tiny static tail |
 | `elevatorBell` | 1,0 s | Old industrial elevator arrival bell, single ding with metallic reverb |
 | `elevatorMotor` | 3,0 s, pętla | Industrial elevator motor hum and cable rattle, seamless loop |
+| `metroApproach` | 6,0 s | Subway train approaching through a tunnel, rising rumble, wind push and rail squeal |
+| `metroArrive` | 2,0 s | Subway train final brake release, air hiss, doors sliding open with a soft two-tone chime |
+| `metroDoors` | 2,5 s | Subway doors closing warning, repeated electronic beeps then rubber doors thud |
+| `metroDepart` | 6,0 s | Electric subway train accelerating away, rising inverter whine fading into a tunnel |
 | `hub_meow` | 0,8 s | A cat meowing softly in a quiet room |
 | `hub_rat` | 0,8 s | Small rat squeaking and scurrying on concrete |
 

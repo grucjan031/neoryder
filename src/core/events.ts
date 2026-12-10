@@ -44,6 +44,13 @@ export interface GameEvents {
   elevatorArrived: { id: string; stop: number };
   elevatorDeparted: { id: string; from: number; to: number };
   elevatorDoors: { id: string; stop: number; opening: boolean };
+  /** Metro (run16): wjazd do tunelu stacji, zatrzymanie, sygnał zamykania drzwi, odjazd. */
+  metroApproaching: { id: string; point: Vec3 };
+  metroArrived: { id: string; point: Vec3 };
+  metroDoorsClosing: { id: string; point: Vec3 };
+  metroDeparted: { id: string; point: Vec3 };
+  /** Gracz został w wagonie przy zamykaniu drzwi i wrócił na peron. */
+  metroEjected: { id: string };
   'input:deviceChanged': InputDevice;
   /** Zmiana właściciela punktu (także na neutralnego); `owners` to migawka wszystkich punktów po zmianie. */
   conquest_captured: {

@@ -3034,6 +3034,12 @@ EventBus publikuje `chorus:warning` pół okresu przed uderzeniem i `chorus:puls
 
 Premia `allObjectives` wymaga wykonania wszystkich celów z `objectives` przed pierwszym wejściem do sekcji `beforeSection`. Stan punktu kontrolnego obejmuje fazę i okres zegara, liczbę parowań, ostrzeżenie dla gracza i wynik premii. Odtworzenie punktu przed placem rozpoczyna walkę z Tymonem od początku. Punkt zapisany po zniszczeniu rdzenia wznawia eskortę z wyłączonym Chórem.
 
+## Metro
+
+`RoomDefinition.metro?` (`src/world/metroSchema.ts`): `model`, `floorY`, `stopX`, `approachM`, `tracks[] { id, destination, accent, z, direction, firstStopS }`, `boards[] { track, position, yaw, size }`. Stan składu to czysta funkcja `metroState(def, track, timeS, tuning.metro)`.
+
+EventBus: `metroApproaching`, `metroArrived`, `metroDoorsClosing`, `metroDeparted` `{ id, point }` oraz `metroEjected { id }`, gdy zamykane drzwi odstawiają gracza na peron. `query('metro')` zwraca `{ timeS, trains }` albo `null`.
+
 ## Otwarte windy Masztu
 
 Windę z `open` prowadzi misja, a `rails` wskazuje boki z barierką. `speedMS` oznacza metry na sekundę. Podłoga pozostaje kinematycznym ciałem kabiny. Sterownik `MissionLift` przyjmuje czas symulacji i oddaje wysokość stóp pasażerów. Zatrzymanie napędu zachowuje postęp. `lift:progress { id, percent }` zgłasza osiągnięcie progu desantu jeden raz, także gdy kabina po zerwaniu ponownie mija tę wysokość. `lift:snap { id }` i odpowiadający mu sygnał radiowy `lift:w3:snap` oznaczają początek opadania platformy.

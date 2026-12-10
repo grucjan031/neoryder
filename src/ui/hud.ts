@@ -671,6 +671,10 @@ export class Hud {
         );
         this.toast.show();
       }),
+      bus.on('metroEjected', () => {
+        setText(this.toast.node, text.metroEjected);
+        this.toast.show();
+      }),
       bus.on('blade_thrown', ({ owner }) => {
         if (owner === opts.playerId) this.blade.hidden = false;
       }),

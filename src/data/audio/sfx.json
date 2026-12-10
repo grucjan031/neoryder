@@ -1,5 +1,252 @@
 {
   "sounds": {
+    "metroApproach": {
+      "volume": 0.75,
+      "pitch": [
+        1,
+        1
+      ],
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "noise",
+            "durationS": 3,
+            "attackS": 1,
+            "gain": 0.8,
+            "filter": {
+              "type": "lowpass",
+              "freq": 110,
+              "freqEnd": 520
+            }
+          },
+          {
+            "wave": "sawtooth",
+            "freq": 44,
+            "freqEnd": 70,
+            "durationS": 3,
+            "attackS": 0.9,
+            "gain": 0.22,
+            "filter": {
+              "type": "lowpass",
+              "freq": 220
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 3,
+            "attackS": 1,
+            "delayS": 2,
+            "gain": 0.7,
+            "filter": {
+              "type": "lowpass",
+              "freq": 620,
+              "freqEnd": 240
+            }
+          },
+          {
+            "wave": "sine",
+            "freq": 1480,
+            "freqEnd": 1020,
+            "durationS": 2.4,
+            "attackS": 0.8,
+            "delayS": 2,
+            "gain": 0.05
+          }
+        ]
+      ]
+    },
+    "metroArrive": {
+      "volume": 0.6,
+      "pitch": [
+        1,
+        1
+      ],
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "noise",
+            "durationS": 0.7,
+            "attackS": 0.01,
+            "gain": 0.5,
+            "filter": {
+              "type": "highpass",
+              "freq": 1800
+            }
+          },
+          {
+            "wave": "sine",
+            "freq": 659,
+            "delayS": 0.45,
+            "durationS": 0.5,
+            "gain": 0.3
+          },
+          {
+            "wave": "sine",
+            "freq": 880,
+            "delayS": 0.7,
+            "durationS": 0.8,
+            "gain": 0.28
+          },
+          {
+            "wave": "noise",
+            "delayS": 0.5,
+            "durationS": 1.1,
+            "attackS": 0.1,
+            "gain": 0.22,
+            "filter": {
+              "type": "bandpass",
+              "freq": 900,
+              "q": 1.2
+            }
+          }
+        ]
+      ]
+    },
+    "metroDoors": {
+      "volume": 0.6,
+      "pitch": [
+        1,
+        1
+      ],
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "square",
+            "freq": 988,
+            "delayS": 0.0,
+            "durationS": 0.14,
+            "attackS": 0.005,
+            "gain": 0.13,
+            "filter": {
+              "type": "lowpass",
+              "freq": 2600
+            }
+          },
+          {
+            "wave": "square",
+            "freq": 988,
+            "delayS": 0.28,
+            "durationS": 0.14,
+            "attackS": 0.005,
+            "gain": 0.13,
+            "filter": {
+              "type": "lowpass",
+              "freq": 2600
+            }
+          },
+          {
+            "wave": "square",
+            "freq": 988,
+            "delayS": 0.56,
+            "durationS": 0.14,
+            "attackS": 0.005,
+            "gain": 0.13,
+            "filter": {
+              "type": "lowpass",
+              "freq": 2600
+            }
+          },
+          {
+            "wave": "square",
+            "freq": 988,
+            "delayS": 0.84,
+            "durationS": 0.14,
+            "attackS": 0.005,
+            "gain": 0.13,
+            "filter": {
+              "type": "lowpass",
+              "freq": 2600
+            }
+          },
+          {
+            "wave": "square",
+            "freq": 988,
+            "delayS": 1.12,
+            "durationS": 0.14,
+            "attackS": 0.005,
+            "gain": 0.13,
+            "filter": {
+              "type": "lowpass",
+              "freq": 2600
+            }
+          },
+          {
+            "wave": "square",
+            "freq": 988,
+            "delayS": 1.4,
+            "durationS": 0.14,
+            "attackS": 0.005,
+            "gain": 0.13,
+            "filter": {
+              "type": "lowpass",
+              "freq": 2600
+            }
+          },
+          {
+            "wave": "noise",
+            "delayS": 2,
+            "durationS": 1.1,
+            "attackS": 0.1,
+            "gain": 0.3,
+            "filter": {
+              "type": "bandpass",
+              "freq": 800,
+              "q": 1.2
+            }
+          }
+        ]
+      ]
+    },
+    "metroDepart": {
+      "volume": 0.7,
+      "pitch": [
+        1,
+        1
+      ],
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "sawtooth",
+            "freq": 92,
+            "freqEnd": 330,
+            "durationS": 3,
+            "attackS": 0.4,
+            "gain": 0.16,
+            "filter": {
+              "type": "lowpass",
+              "freq": 900
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 3,
+            "attackS": 0.9,
+            "gain": 0.6,
+            "filter": {
+              "type": "lowpass",
+              "freq": 180,
+              "freqEnd": 560
+            }
+          },
+          {
+            "wave": "noise",
+            "delayS": 2,
+            "durationS": 3,
+            "attackS": 0.8,
+            "gain": 0.55,
+            "filter": {
+              "type": "lowpass",
+              "freq": 560,
+              "freqEnd": 90
+            }
+          }
+        ]
+      ]
+    },
     "elevatorBell": {
       "volume": 0.38,
       "pitch": [1, 1],
@@ -2215,6 +2462,22 @@
     }
   },
   "rules": [
+    {
+      "event": "metroApproaching",
+      "sound": "metroApproach"
+    },
+    {
+      "event": "metroArrived",
+      "sound": "metroArrive"
+    },
+    {
+      "event": "metroDoorsClosing",
+      "sound": "metroDoors"
+    },
+    {
+      "event": "metroDeparted",
+      "sound": "metroDepart"
+    },
     {
       "event": "elevatorArrived",
       "sound": "elevatorBell"

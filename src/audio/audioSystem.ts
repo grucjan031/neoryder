@@ -424,6 +424,11 @@ export class AudioSystem {
           lowHealthRising: e.current > 0 && !was && this.lowHealth,
         };
       }
+      case 'metroApproaching':
+      case 'metroArrived':
+      case 'metroDoorsClosing':
+      case 'metroDeparted':
+        return { point: (p as GameEvents['metroArrived']).point };
       case 'radio_line':
         return p as GameEvents['radio_line'];
       case 'hub_prop_used':

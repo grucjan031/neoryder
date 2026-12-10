@@ -11,6 +11,18 @@
   "hub_rat": {
     "text": "Rat squeaking"
   },
+  "metroApproach": {
+    "text": "Train approaching"
+  },
+  "metroArrive": {
+    "text": "Train at platform"
+  },
+  "metroDoors": {
+    "text": "Doors closing"
+  },
+  "metroDepart": {
+    "text": "Train departing"
+  },
   "elevatorBell": {
     "text": "Lift arrived"
   },

@@ -23,6 +23,30 @@
     "durationMs": 1500,
     "direction": true
   },
+  "metroApproach": {
+    "text": "Pociąg wjeżdża na stację",
+    "priority": 2,
+    "durationMs": 2600,
+    "direction": true
+  },
+  "metroArrive": {
+    "text": "Pociąg na peronie",
+    "priority": 2,
+    "durationMs": 2600,
+    "direction": true
+  },
+  "metroDoors": {
+    "text": "Drzwi się zamykają",
+    "priority": 2,
+    "durationMs": 2600,
+    "direction": true
+  },
+  "metroDepart": {
+    "text": "Pociąg odjeżdża",
+    "priority": 1,
+    "durationMs": 2600,
+    "direction": true
+  },
   "elevatorBell": {
     "text": "Winda na przystanku",
     "priority": 2,

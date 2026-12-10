@@ -1,0 +1,13 @@
+{
+  "cars": 3,
+  "carLengthM": 16,
+  "gangwayM": 0.5,
+  "widthM": 3,
+  "wallM": 0.12,
+  "innerHeightM": 2.3,
+  "roofTopM": 2.7,
+  "chassisDepthM": 0.8,
+  "doorX": [-5, 0, 5],
+  "doorWidthM": 1.6,
+  "doorHeightM": 2.1
+}

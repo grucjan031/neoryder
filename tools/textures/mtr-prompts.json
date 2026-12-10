@@ -1,0 +1,285 @@
+{
+  "set": "mtr",
+  "tool": "built-in imagegen (Codex)",
+  "textures": [
+    {
+      "id": "mtr_platform_slab",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Posadzka peronów stacji Zenit: duże płyty ciemnego granitu 2×2 z cienką fugą.",
+      "subject": "seamless top-down texture of a clean modern metro platform floor, exact 2x2 grid of large square honed granite slabs in medium cool grey (#59616f to #6b7484) with fine light and dark mineral speckle, thin dark joints aligned so half a joint lies on each image border, very light scuffs, no stains, strictly tileable edge to edge",
+      "prompt": "seamless top-down texture of a clean modern metro platform floor, exact 2x2 grid of large square honed granite slabs in medium cool grey (#59616f to #6b7484) with fine light and dark mineral speckle, thin dark joints aligned so half a joint lies on each image border, very light scuffs, no stains, strictly tileable edge to edge. Stylized Neon Noir game texture, even flat orthographic lighting, no perspective, no vignette, no watermark. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta."
+    },
+    {
+      "id": "mtr_wall_panel",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Ściany stacji Zenit: emaliowane panele stalowe w układzie 4 pionowych pasów.",
+      "subject": "seamless front-on texture of modern metro station wall cladding, vitreous enamel steel panels, exact grid of 4 columns by 2 rows of tall rectangular panels, cool blue-grey (#46536b to #56647e), thin dark recessed joints aligned so half a joint lies on each image border, subtle satin sheen and tiny corner fixings, clean, strictly tileable edge to edge",
+      "prompt": "seamless front-on texture of modern metro station wall cladding, vitreous enamel steel panels, exact grid of 4 columns by 2 rows of tall rectangular panels, cool blue-grey (#46536b to #56647e), thin dark recessed joints aligned so half a joint lies on each image border, subtle satin sheen and tiny corner fixings, clean, strictly tileable edge to edge. Stylized Neon Noir game texture, even flat orthographic lighting, no perspective, no vignette, no watermark. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta."
+    },
+    {
+      "id": "mtr_tunnel_lining",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Obudowa tunelu: prefabrykowane tubingi betonowe z sadzą.",
+      "subject": "seamless front-on texture of metro tunnel precast concrete lining segments, large rectangular segments in running bond with bolt pockets, dark grey sooty concrete (#2b313b to #3d4450), faint water streaks and cable dust, strictly tileable edge to edge",
+      "prompt": "seamless front-on texture of metro tunnel precast concrete lining segments, large rectangular segments in running bond with bolt pockets, dark grey sooty concrete (#2b313b to #3d4450), faint water streaks and cable dust, strictly tileable edge to edge. Stylized Neon Noir game texture, even flat orthographic lighting, no perspective, no vignette, no watermark. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta."
+    },
+    {
+      "id": "mtr_ad_nereida",
+      "category": "posters",
+      "width": 512,
+      "height": 768,
+      "description": "Reklama oceanarium Nereida (run13).",
+      "subject": "vertical poster: huge friendly manta ray silhouette gliding over tiny family silhouettes inside a glass tunnel, royal blue and violet light",
+      "prompt": "vertical poster: huge friendly manta ray silhouette gliding over tiny family silhouettes inside a glass tunnel, royal blue and violet light. Large title text at top: 'NEREIDA', smaller line at bottom: 'OCEANARIUM'. Flat full-bleed printed advertising poster artwork filling the entire image edge to edge, no frame, no mockup, no wall. Near-future cyberpunk corporate advertising, stylized clean illustration with bold shapes, readable from 10 meters, dark navy background. Text must be spelled exactly as given and nothing else. No watermark. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta; accents only amber #ffae1a, violet #8a5cff, royal blue #3d7bff, green #6dff4a, warm white #fff1d6."
+    },
+    {
+      "id": "mtr_ad_puls",
+      "category": "posters",
+      "width": 512,
+      "height": 768,
+      "description": "Reklama klubu PULS (run15).",
+      "subject": "vertical poster: mirror ball over a glowing LED dance floor with dancing silhouettes, violet and amber beams",
+      "prompt": "vertical poster: mirror ball over a glowing LED dance floor with dancing silhouettes, violet and amber beams. Large title text at top: 'PULS', smaller line at bottom: 'KLUB NOCNY'. Flat full-bleed printed advertising poster artwork filling the entire image edge to edge, no frame, no mockup, no wall. Near-future cyberpunk corporate advertising, stylized clean illustration with bold shapes, readable from 10 meters, dark navy background. Text must be spelled exactly as given and nothing else. No watermark. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta; accents only amber #ffae1a, violet #8a5cff, royal blue #3d7bff, green #6dff4a, warm white #fff1d6."
+    },
+    {
+      "id": "mtr_ad_helixa",
+      "category": "posters",
+      "width": 512,
+      "height": 768,
+      "description": "Reklama kliniki Helixa.",
+      "subject": "vertical poster: elegant profile of a person with a subtle glowing amber implant behind the ear, double helix motif, warm white and green accents",
+      "prompt": "vertical poster: elegant profile of a person with a subtle glowing amber implant behind the ear, double helix motif, warm white and green accents. Large title text at top: 'HELIXA', smaller line at bottom: 'NOWY TY'. Flat full-bleed printed advertising poster artwork filling the entire image edge to edge, no frame, no mockup, no wall. Near-future cyberpunk corporate advertising, stylized clean illustration with bold shapes, readable from 10 meters, dark navy background. Text must be spelled exactly as given and nothing else. No watermark. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta; accents only amber #ffae1a, violet #8a5cff, royal blue #3d7bff, green #6dff4a, warm white #fff1d6."
+    },
+    {
+      "id": "mtr_ad_ramen",
+      "category": "posters",
+      "width": 512,
+      "height": 768,
+      "description": "Reklama baru z ramenem.",
+      "subject": "vertical poster: steaming bowl of ramen seen from above at an angle with chopsticks and neon city reflections, amber and warm white",
+      "prompt": "vertical poster: steaming bowl of ramen seen from above at an angle with chopsticks and neon city reflections, amber and warm white. Large title text at top: 'RAMEN', smaller line at bottom: '24 H'. Flat full-bleed printed advertising poster artwork filling the entire image edge to edge, no frame, no mockup, no wall. Near-future cyberpunk corporate advertising, stylized clean illustration with bold shapes, readable from 10 meters, dark navy background. Text must be spelled exactly as given and nothing else. No watermark. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta; accents only amber #ffae1a, violet #8a5cff, royal blue #3d7bff, green #6dff4a, warm white #fff1d6."
+    },
+    {
+      "id": "mtr_ad_kurogane",
+      "category": "posters",
+      "width": 1024,
+      "height": 512,
+      "description": "Billboard Kurogane Arms.",
+      "subject": "wide horizontal billboard 2:1: proud office workers in suits looking up at a monumental tower with a warm amber sunrise behind it, propaganda style composition, empty dark area on left for the title",
+      "prompt": "wide horizontal billboard 2:1: proud office workers in suits looking up at a monumental tower with a warm amber sunrise behind it, propaganda style composition, empty dark area on left for the title. Large title text at left: 'KUROGANE', below smaller: 'PRACA. PORZĄDEK. SPOKÓJ.' Flat full-bleed printed advertising poster artwork filling the entire image edge to edge, no frame, no mockup, no wall. Near-future cyberpunk corporate advertising, stylized clean illustration with bold shapes, readable from 10 meters, dark navy background. Text must be spelled exactly as given and nothing else. No watermark. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta; accents only amber #ffae1a, violet #8a5cff, royal blue #3d7bff, green #6dff4a, warm white #fff1d6."
+    },
+    {
+      "id": "mtr_ad_atrium",
+      "category": "posters",
+      "width": 1024,
+      "height": 512,
+      "description": "Billboard galerii Atrium Nova (run2).",
+      "subject": "wide horizontal billboard 2:1: glamorous multi-storey shopping atrium with escalators and silhouettes carrying bags, violet and warm white lights",
+      "prompt": "wide horizontal billboard 2:1: glamorous multi-storey shopping atrium with escalators and silhouettes carrying bags, violet and warm white lights. Large title text at left: 'ATRIUM NOVA', below smaller: 'GALERIA HANDLOWA'. Flat full-bleed printed advertising poster artwork filling the entire image edge to edge, no frame, no mockup, no wall. Near-future cyberpunk corporate advertising, stylized clean illustration with bold shapes, readable from 10 meters, dark navy background. Text must be spelled exactly as given and nothing else. No watermark. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta; accents only amber #ffae1a, violet #8a5cff, royal blue #3d7bff, green #6dff4a, warm white #fff1d6."
+    },
+    {
+      "id": "mtr_wall_warm",
+      "category": "posters",
+      "width": 1024,
+      "height": 512,
+      "description": "Podświetlany panel ściany peronu 1, barwy bursztyn i fiolet.",
+      "subject": "Podświetlany panel ściany peronu 1, barwy bursztyn i fiolet.",
+      "prompt": "Proceduralnie: tools/textures/mtrProcedural.py"
+    },
+    {
+      "id": "mtr_wall_warm_name",
+      "category": "posters",
+      "width": 1024,
+      "height": 512,
+      "description": "Panel ściany peronu 1 z nazwą stacji.",
+      "subject": "Panel ściany peronu 1 z nazwą stacji.",
+      "prompt": "Proceduralnie: tools/textures/mtrProcedural.py"
+    },
+    {
+      "id": "mtr_wall_cool",
+      "category": "posters",
+      "width": 1024,
+      "height": 512,
+      "description": "Podświetlany panel ściany peronu 2, barwy błękit i fiolet.",
+      "subject": "Podświetlany panel ściany peronu 2, barwy błękit i fiolet.",
+      "prompt": "Proceduralnie: tools/textures/mtrProcedural.py"
+    },
+    {
+      "id": "mtr_wall_cool_name",
+      "category": "posters",
+      "width": 1024,
+      "height": 512,
+      "description": "Panel ściany peronu 2 z nazwą stacji.",
+      "subject": "Panel ściany peronu 2 z nazwą stacji.",
+      "prompt": "Proceduralnie: tools/textures/mtrProcedural.py"
+    },
+    {
+      "id": "mtr_sign_name",
+      "category": "posters",
+      "width": 1024,
+      "height": 256,
+      "description": "Tablica z nazwą stacji.",
+      "subject": "Tablica z nazwą stacji.",
+      "prompt": "Proceduralnie: tools/textures/mtrProcedural.py"
+    },
+    {
+      "id": "mtr_sign_exit",
+      "category": "posters",
+      "width": 1024,
+      "height": 256,
+      "description": "Kierunek wyjścia.",
+      "subject": "Kierunek wyjścia.",
+      "prompt": "Proceduralnie: tools/textures/mtrProcedural.py"
+    },
+    {
+      "id": "mtr_sign_platforms",
+      "category": "posters",
+      "width": 1024,
+      "height": 256,
+      "description": "Kierunek na perony.",
+      "subject": "Kierunek na perony.",
+      "prompt": "Proceduralnie: tools/textures/mtrProcedural.py"
+    },
+    {
+      "id": "mtr_sign_track1",
+      "category": "posters",
+      "width": 1024,
+      "height": 256,
+      "description": "Peron 1.",
+      "subject": "Peron 1.",
+      "prompt": "Proceduralnie: tools/textures/mtrProcedural.py"
+    },
+    {
+      "id": "mtr_sign_track2",
+      "category": "posters",
+      "width": 1024,
+      "height": 256,
+      "description": "Peron 2.",
+      "subject": "Peron 2.",
+      "prompt": "Proceduralnie: tools/textures/mtrProcedural.py"
+    },
+    {
+      "id": "mtr_sign_tickets",
+      "category": "posters",
+      "width": 1024,
+      "height": 256,
+      "description": "Bilety.",
+      "subject": "Bilety.",
+      "prompt": "Proceduralnie: tools/textures/mtrProcedural.py"
+    },
+    {
+      "id": "mtr_sign_service",
+      "category": "posters",
+      "width": 1024,
+      "height": 256,
+      "description": "Punkt obsługi pasażera.",
+      "subject": "Punkt obsługi pasażera.",
+      "prompt": "Proceduralnie: tools/textures/mtrProcedural.py"
+    },
+    {
+      "id": "mtr_sign_zapiekanki",
+      "category": "posters",
+      "width": 1024,
+      "height": 256,
+      "description": "Szyld baru z zapiekankami.",
+      "subject": "Szyld baru z zapiekankami.",
+      "prompt": "Proceduralnie: tools/textures/mtrProcedural.py"
+    },
+    {
+      "id": "mtr_sign_kwiaty",
+      "category": "posters",
+      "width": 1024,
+      "height": 256,
+      "description": "Szyld kwiaciarni.",
+      "subject": "Szyld kwiaciarni.",
+      "prompt": "Proceduralnie: tools/textures/mtrProcedural.py"
+    },
+    {
+      "id": "mtr_sign_control",
+      "category": "posters",
+      "width": 1024,
+      "height": 256,
+      "description": "Dyspozytura.",
+      "subject": "Dyspozytura.",
+      "prompt": "Proceduralnie: tools/textures/mtrProcedural.py"
+    },
+    {
+      "id": "mtr_sign_power",
+      "category": "posters",
+      "width": 1024,
+      "height": 256,
+      "description": "Rozdzielnia.",
+      "subject": "Rozdzielnia.",
+      "prompt": "Proceduralnie: tools/textures/mtrProcedural.py"
+    },
+    {
+      "id": "mtr_sign_tunnel",
+      "category": "posters",
+      "width": 1024,
+      "height": 256,
+      "description": "Zakaz wstępu do tunelu.",
+      "subject": "Zakaz wstępu do tunelu.",
+      "prompt": "Proceduralnie: tools/textures/mtrProcedural.py"
+    },
+    {
+      "id": "mtr_map",
+      "category": "posters",
+      "width": 1024,
+      "height": 512,
+      "description": "Schemat linii metra z miejscami z gry.",
+      "subject": "Schemat linii metra z miejscami z gry.",
+      "prompt": "Proceduralnie: tools/textures/mtrProcedural.py"
+    },
+    {
+      "id": "mtr_ticket_screen",
+      "category": "posters",
+      "width": 512,
+      "height": 512,
+      "description": "Ekran biletomatu.",
+      "subject": "Ekran biletomatu.",
+      "prompt": "Proceduralnie: tools/textures/mtrProcedural.py"
+    },
+    {
+      "id": "mtr_menu",
+      "category": "posters",
+      "width": 512,
+      "height": 512,
+      "description": "Menu baru z zapiekankami.",
+      "subject": "Menu baru z zapiekankami.",
+      "prompt": "Proceduralnie: tools/textures/mtrProcedural.py"
+    },
+    {
+      "id": "mtr_ee_cat",
+      "category": "posters",
+      "width": 512,
+      "height": 512,
+      "description": "Easter egg: ogłoszenie o kocie i szafka 19.",
+      "subject": "Easter egg: ogłoszenie o kocie i szafka 19.",
+      "prompt": "Proceduralnie: tools/textures/mtrProcedural.py"
+    },
+    {
+      "id": "mtr_ee_ksero",
+      "category": "posters",
+      "width": 512,
+      "height": 512,
+      "description": "Easter egg: ksero w przejściu podziemnym.",
+      "subject": "Easter egg: ksero w przejściu podziemnym.",
+      "prompt": "Proceduralnie: tools/textures/mtrProcedural.py"
+    },
+    {
+      "id": "screen_mtr_front",
+      "category": "screens",
+      "width": 512,
+      "height": 256,
+      "description": "Wyświetlacz nad szybą maszynisty.",
+      "subject": "Wyświetlacz nad szybą maszynisty.",
+      "prompt": "Proceduralnie: tools/textures/mtrProcedural.py"
+    }
+  ]
+}

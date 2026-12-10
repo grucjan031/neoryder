@@ -72,6 +72,8 @@ import type { HazardTarget } from '../world/hazards';
 import { ElevatorCabin, type ElevatorButton } from '../world/elevatorCabin';
 import { ElevatorPassengers } from '../world/elevatorPassengers';
 import { ElevatorView } from '../render/elevatorView';
+import { MetroSystem } from '../world/metro';
+import { MetroView } from '../render/metroView';
 import { isElevatorPortalDecor } from '../world/elevatorSchema';
 import { HazardView } from '../render/hazardView';
 import { GrabPuzzle } from '../world/grabPuzzle';
@@ -384,6 +386,8 @@ export class RoomScene implements Scene {
   protected navigation?: ArenaNavigation;
   protected readonly cabins = new Map<string, ElevatorCabin>();
   private readonly elevatorViews: ElevatorView[] = [];
+  private metro?: MetroSystem;
+  private metroView?: MetroView;
   private platformFloors?: ElevatorCabin[];
   private passengers?: ElevatorPassengers;
   private focusedButton?: ElevatorButton;
@@ -854,6 +858,61 @@ export class RoomScene implements Scene {
       );
     };
     if (this.layout.puzzle) this.initPuzzle(this.layout.puzzle);
+    const collectHazardTargets = (): readonly HazardTarget[] => {
+      const state = this.player.getState();
+      const radius = ctx.tuning.player.capsuleRadius;
+      hazardTargets.length = 0;
+      // Cisza po zwycięstwie: hazardy nie mają kogo ranić (ani gracza, ani wrogów).
+      if (this.victoryHold) return hazardTargets;
+      if (!this.health.dead)
+        addHazardTarget(
+          playerId,
+          state.position,
+          radius,
+          Math.max(0, state.height / 2 - radius),
+        );
+      this.manager.forEach(collectHazardEnemy);
+      for (const target of this.props?.targets() ?? [])
+        hazardTargets.push(target);
+      return hazardTargets;
+    };
+    if (this.layout.metro) {
+      this.metro = new MetroSystem(this.layout.metro, {
+        world: this.world,
+        bus: ctx.bus,
+        damage: this.damage,
+        tuning: ctx.tuning.metro,
+        playerId,
+        targets: collectHazardTargets,
+        movePlayer: (feet) => {
+          if (!this.health.dead)
+            this.player.teleport({
+              ...feet,
+              y:
+                feet.y +
+                ctx.tuning.player.capsuleHeight / 2 +
+                ctx.tuning.player.controllerOffset,
+            });
+        },
+      });
+      this.metroView = new MetroView(this.root, this.metro);
+      if (this.loadModels) await this.metroView.load();
+      if (this.disposed) return;
+      const shake = ({ point }: { point: Vec3 }) => {
+        const p = this.player.getState().position;
+        const t = ctx.tuning.metro;
+        if (Math.hypot(p.y - point.y, p.z - point.z) < t.shakeRangeM)
+          ctx.bus.emit('camera_shake', {
+            intensity: t.shakeIntensity,
+            durationS: t.shakeS,
+            dir: null,
+          });
+      };
+      this.off.push(
+        ctx.bus.on('metroApproaching', shake),
+        ctx.bus.on('metroDeparted', shake),
+      );
+    }
     this.hazards = new HazardSystem({
       bus: ctx.bus,
       damage: this.damage,
@@ -864,24 +923,7 @@ export class RoomScene implements Scene {
       hazards: this.layout.hazards ?? [],
       tuning: ctx.tuning.hazards,
       laserBlocked: (id) => this.puzzle?.blocksLaser(id) ?? false,
-      targets: () => {
-        const state = this.player.getState();
-        const radius = ctx.tuning.player.capsuleRadius;
-        hazardTargets.length = 0;
-        // Cisza po zwycięstwie: hazardy nie mają kogo ranić (ani gracza, ani wrogów).
-        if (this.victoryHold) return hazardTargets;
-        if (!this.health.dead)
-          addHazardTarget(
-            playerId,
-            state.position,
-            radius,
-            Math.max(0, state.height / 2 - radius),
-          );
-        this.manager.forEach(collectHazardEnemy);
-        for (const target of this.props?.targets() ?? [])
-          hazardTargets.push(target);
-        return hazardTargets;
-      },
+      targets: collectHazardTargets,
     });
     this.hazardView = new HazardView(this.layout.hazards ?? []);
     this.root.add(this.hazardView.root);
@@ -2202,6 +2244,7 @@ export class RoomScene implements Scene {
       }
     } else if (this.platformFloors)
       for (const cabin of this.cabins.values()) cabin.hold();
+    this.metro?.step(dt);
     this.player.step(pdt, input, wind);
     this.blade.step(pdt, bladeInput);
     // Powalony sojusznik w zasięgu: klawisz interakcji (Moc 2) podnosi go zamiast rzucać moc.
@@ -2494,6 +2537,7 @@ export class RoomScene implements Scene {
     });
     for (const view of this.elevatorViews)
       view.render(alpha, this.focusedButton);
+    this.metroView?.render(alpha);
     const executable = this.execute.readyIds();
     this.hud?.setCoolingHint(
       this.state === 'playing' &&
@@ -3281,6 +3325,14 @@ export class RoomScene implements Scene {
         cabin.request(stop);
         return `Wezwanie na piętro ${stop}.`;
       });
+    if (this.metro)
+      register('metro time', 'metro time <s> — przewiń rozkład', (args) => {
+        const time = Number(args[0]);
+        if (args.length !== 1 || !Number.isFinite(time) || time < 0)
+          return 'Użycie: metro time <s>';
+        this.metro!.setTime(time);
+        return JSON.stringify(this.metro!.snapshot());
+      });
     if (this.civilians)
       register('civilian spawn', 'civilian spawn scientist', (args) => {
         if (args.length !== 1 || args[0] !== 'scientist')
@@ -3727,6 +3779,10 @@ export class RoomScene implements Scene {
           id: c.def.id,
           ...structuredClone(c.state),
         }));
+      case 'metro':
+        return this.metro
+          ? { timeS: this.metro.timeS, trains: this.metro.snapshot() }
+          : null;
       case 'hazards':
         return this.hazards.state();
       case 'props':
@@ -3918,6 +3974,8 @@ export class RoomScene implements Scene {
   /** Sprząta również zasoby utworzone przed przerwaniem asynchronicznego init(). */
   private disposeParts(): void {
     for (const view of this.elevatorViews) view.dispose();
+    this.metroView?.dispose();
+    this.metro?.dispose();
     this.navigation?.dispose();
     this.hazardView?.dispose();
     this.conquestView?.dispose();

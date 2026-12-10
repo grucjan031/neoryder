@@ -1,0 +1,70 @@
+{
+  "id": "metroStation",
+  "title": "Stacja metra Rondo Zenit",
+  "precipitation": {
+    "kind": "rain",
+    "density": 0,
+    "speed": 1,
+    "color": "#658cac",
+    "opacity": 0,
+    "exposureS": 0.025,
+    "widthM": 0.013
+  },
+  "wind": {
+    "direction": {
+      "x": 1,
+      "z": 0
+    },
+    "strength": 0,
+    "gustStrength": 0,
+    "gustPeriodS": 7
+  },
+  "fog": {
+    "color": "#10141f",
+    "density": 0.004,
+    "heightM": 9,
+    "strength": 0.2,
+    "nearM": 30,
+    "farM": 110
+  },
+  "surface": {
+    "gloss": 0,
+    "reflections": 0.5,
+    "puddles": 0
+  },
+  "lighting": {
+    "hemiIntensity": 3.9,
+    "keyIntensity": 1.4,
+    "panoramaEnabled": false
+  },
+  "sky": {
+    "horizonColor": "#10141f"
+  },
+  "lightning": {
+    "enabled": false,
+    "minIntervalS": 25,
+    "maxIntervalS": 55,
+    "brightness": 0,
+    "color": "#fff1d6",
+    "decayS": 0.18
+  },
+  "dust": {
+    "density": 0.12,
+    "sizeM": 0.05,
+    "opacity": 0.1,
+    "color": "#b7bfcc",
+    "lifeS": 12
+  },
+  "ambience": [
+    {
+      "kind": "crowd",
+      "gain": 0.08,
+      "radiusM": 40
+    },
+    {
+      "kind": "generator",
+      "gain": 0.06,
+      "radiusM": 60
+    }
+  ]
+}

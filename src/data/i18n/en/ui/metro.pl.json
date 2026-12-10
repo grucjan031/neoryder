@@ -1,0 +1,6 @@
+{
+  "direction": "DIRECTION",
+  "nextTrain": "TRAIN",
+  "atPlatform": "BOARD",
+  "arriving": "ARRIVING"
+}

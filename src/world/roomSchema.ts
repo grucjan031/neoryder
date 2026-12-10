@@ -6,6 +6,7 @@ import {
 import { z } from 'zod';
 import { aquariumsSchema } from './aquariumSchema';
 import { inmatesSchema } from './inmateSchema';
+import { metroSchema } from './metroSchema';
 import { length, scale, sub } from '../core/math';
 import { tuning } from '../core/tuning';
 import {
@@ -228,6 +229,8 @@ export const roomSchema = z
       .strict()
       .optional(),
     inmates: inmatesSchema.optional(),
+    /** Kursujące składy metra (kolizja, drzwi, potrącenia); docs/systems/metro.md. */
+    metro: metroSchema.optional(),
     broadcast: z
       .object({
         terminal: z.object({ position: vec3Schema, size: positiveVec3Schema }),

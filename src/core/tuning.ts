@@ -1254,6 +1254,33 @@ export const tuning = {
     breakS: 3,
     spawnIntervalS: 0.7,
   },
+  /** Metro (run16): rozkład wspólny dla torów, drzwi i potrącenia. */
+  metro: {
+    /** Odstęp między zatrzymaniami na jednym torze. */
+    cycleS: 60,
+    /** Postój od zatrzymania do ruszenia, razem z ruchem drzwi. */
+    dwellS: 15,
+    /** Czas hamowania od wyjazdu z ukrycia oraz rozpędzania do ukrycia. */
+    travelS: 8,
+    doorDelayS: 0.5,
+    doorMoveS: 1.1,
+    doorPassFraction: 0.7,
+    /** Sygnał zamykania drzwi przed odjazdem. */
+    closeWarnS: 3.5,
+    /** Wolniejszy skład nie rani. */
+    hitSpeedMps: 1.2,
+    playerDamage: 60,
+    enemyDamage: 9999,
+    enemyMarginM: 1.75,
+    playerGrazeFraction: 0.3,
+    /** Stopy niżej o tyle od peronu oznaczają torowisko. */
+    trackLevelM: 0.4,
+    /** Odsunięcie od boku wagonu po wyrzuceniu na peron. */
+    platformReturnM: 1.1,
+    shakeRangeM: 16,
+    shakeIntensity: 0.1,
+    shakeS: 1.6,
+  },
   /** Arena z falami (#16). Skład fal w src/data/waves/arena.json. */
   elevator: {
     elevatorSpeedMps: 2.5,

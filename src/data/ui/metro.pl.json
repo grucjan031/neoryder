@@ -1,0 +1,6 @@
+{
+  "direction": "KIERUNEK",
+  "nextTrain": "POCIĄG",
+  "atPlatform": "PERON",
+  "arriving": "WJAZD"
+}

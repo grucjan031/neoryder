@@ -41,6 +41,7 @@ it('waliduje oba motywy, zachowuje white i odrzuca niepoprawne parametry', () =>
     'hideout',
     'kuroganeFusion',
     'kuroganeResidence',
+    'metroStation',
     'neonStreet',
     'scrapyard',
     'simulation',

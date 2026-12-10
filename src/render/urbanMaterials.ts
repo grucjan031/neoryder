@@ -80,6 +80,20 @@ const metroKinds = [
   'met_rubber_floor',
 ] as const;
 
+const metroStationKinds = [
+  'mtr_platform_slab',
+  'mtr_wall_panel',
+  'mtr_tunnel_lining',
+  'mtr_ceiling',
+  'mtr_concrete',
+  'mtr_white',
+  'mtr_yellow',
+  'mtr_black',
+  'mtr_navy',
+  'mtr_steel',
+  'mtr_rubber',
+] as const;
+
 const clubKinds = [
   'dc_dancefloor_tile',
   'dc_acoustic_wall',
@@ -187,6 +201,7 @@ const portLooks = z
       ...labKinds,
       ...offKinds,
       ...residenceKinds,
+      ...metroStationKinds,
       ...clubKinds,
       ...junkKinds,
       ...fusionKinds,
@@ -219,6 +234,9 @@ const portLooks = z
         ...labKinds,
         ...offKinds,
         ...residenceKinds,
+        'mtr_platform_slab',
+        'mtr_wall_panel',
+        'mtr_tunnel_lining',
         ...clubKinds,
         ...junkKinds,
         ...fusionKinds,
@@ -264,6 +282,7 @@ export const urbanKinds = [
   ...labKinds,
   ...offKinds,
   ...residenceKinds,
+  ...metroStationKinds,
   ...clubKinds,
   ...junkKinds,
   ...fusionKinds,
