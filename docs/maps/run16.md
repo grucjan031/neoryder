@@ -3,8 +3,8 @@
 Czynna stacja linii 2 w stylu warszawskiego metra: jasny granit, surowy beton, wielkie panele
 z kolorowego szkła z nazwą stacji, biało-żółty skład. Dwa perony boczne, dwa tory, ruch w obie strony.
 
-**Stan odbioru:** ocena własna autora mapy 8/10 na podstawie zrzutów z gry. Mapa jest poza pulami
-`roomPools` do akceptacji człowieka.
+**Stan odbioru:** ocena własna autora mapy 8/10 na podstawie zrzutów z gry. Mapa jest w pulach
+`roomPools` obu sektorów (użytkownik zgodził się na automatyczną akceptację map powyżej 7,5/10).
 
 ## Plan
 

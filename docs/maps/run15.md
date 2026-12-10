@@ -6,7 +6,7 @@ uciekają i chowają się za ladą, w lożach i w szatni. Ochrona Kurogane „ma
 rację”, a na liście VIP ktoś zakreślił nazwisko pułkownika.
 
 **Stan odbioru:** ocena wizualna 7,5/10 (Opus, arkusze `mapInspector --shots-only`,
-`artifacts/maps/run15/`). Mapa jest poza pulami `roomPools` do akceptacji człowieka.
+`artifacts/maps/run15/`). Mapa jest w pulach `roomPools` obu sektorów (akceptacja użytkownika 10 XII).
 
 ## Plan
 
