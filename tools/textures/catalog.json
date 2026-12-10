@@ -4690,5 +4690,115 @@
     "subject": "Kartka: DO PODPISU.",
     "prompt": "Proceduralnie: tools/textures/brk.py",
     "set": "brk"
+  },
+  {
+    "id": "bio_moss",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Runo palmiarni: mech, ściółka i drobne liście.",
+    "subject": "seamless top-down texture of a lush tropical greenhouse forest floor, soft moss cushions in mid greens (#4f6f3c to #6f9150) with patches of dark humus, small fallen leaves and tiny clover, bold readable stylised shapes, even density without any focal element, strictly tileable edge to edge.",
+    "prompt": "seamless top-down texture of a lush tropical greenhouse forest floor, soft moss cushions in mid greens (#4f6f3c to #6f9150) with patches of dark humus, small fallen leaves and tiny clover, bold readable stylised shapes, even density without any focal element, strictly tileable edge to edge. Stylized Neon Noir game texture, even flat orthographic lighting, no perspective, no vignette, no watermark. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta.",
+    "set": "bio"
+  },
+  {
+    "id": "bio_path",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Ścieżki palmiarni: jasne płyty o organicznym podziale.",
+    "subject": "seamless top-down texture of a futuristic botanical garden walkway, large smooth pale sand-grey stone flags in an organic voronoi pattern (#8f9088 to #aeb0a4), thin dark joints with a hint of green moss, clean, bold readable shapes, strictly tileable edge to edge.",
+    "prompt": "seamless top-down texture of a futuristic botanical garden walkway, large smooth pale sand-grey stone flags in an organic voronoi pattern (#8f9088 to #aeb0a4), thin dark joints with a hint of green moss, clean, bold readable shapes, strictly tileable edge to edge. Stylized Neon Noir game texture, even flat orthographic lighting, no perspective, no vignette, no watermark. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta.",
+    "set": "bio"
+  },
+  {
+    "id": "bio_bark",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Kora olbrzymiego drzewa.",
+    "subject": "seamless front-on texture of giant tropical tree bark, vertical flowing ridges and grooves, warm grey-brown (#6b5a48 to #8d7a62) with small green moss patches in grooves, bold stylised shapes, strictly tileable edge to edge.",
+    "prompt": "seamless front-on texture of giant tropical tree bark, vertical flowing ridges and grooves, warm grey-brown (#6b5a48 to #8d7a62) with small green moss patches in grooves, bold stylised shapes, strictly tileable edge to edge. Stylized Neon Noir game texture, even flat orthographic lighting, no perspective, no vignette, no watermark. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta.",
+    "set": "bio"
+  },
+  {
+    "id": "bio_sign_eden",
+    "category": "posters",
+    "width": 1024,
+    "height": 256,
+    "description": "Szyld: BIOSFERA EDEN-7.",
+    "subject": "Szyld: BIOSFERA EDEN-7.",
+    "prompt": "Proceduralnie: tools/textures/bio.py",
+    "set": "bio"
+  },
+  {
+    "id": "bio_sign_exit",
+    "category": "posters",
+    "width": 1024,
+    "height": 256,
+    "description": "Szyld: WYJŚCIE.",
+    "subject": "Szyld: WYJŚCIE.",
+    "prompt": "Proceduralnie: tools/textures/bio.py",
+    "set": "bio"
+  },
+  {
+    "id": "bio_board_rules",
+    "category": "posters",
+    "width": 512,
+    "height": 512,
+    "description": "Tablica: REGULAMIN.",
+    "subject": "Tablica: REGULAMIN.",
+    "prompt": "Proceduralnie: tools/textures/bio.py",
+    "set": "bio"
+  },
+  {
+    "id": "bio_board_snake",
+    "category": "posters",
+    "width": 512,
+    "height": 512,
+    "description": "Tablica: WĄŻ ZIELONY.",
+    "subject": "Tablica: WĄŻ ZIELONY.",
+    "prompt": "Proceduralnie: tools/textures/bio.py",
+    "set": "bio"
+  },
+  {
+    "id": "bio_board_spider",
+    "category": "posters",
+    "width": 512,
+    "height": 512,
+    "description": "Tablica: PAJĄK OGRODOWY.",
+    "subject": "Tablica: PAJĄK OGRODOWY.",
+    "prompt": "Proceduralnie: tools/textures/bio.py",
+    "set": "bio"
+  },
+  {
+    "id": "bio_board_tree",
+    "category": "posters",
+    "width": 512,
+    "height": 512,
+    "description": "Tablica: DRZEWO ZERO.",
+    "subject": "Tablica: DRZEWO ZERO.",
+    "prompt": "Proceduralnie: tools/textures/bio.py",
+    "set": "bio"
+  },
+  {
+    "id": "bio_board_butterfly",
+    "category": "posters",
+    "width": 512,
+    "height": 512,
+    "description": "Tablica: MOTYLE.",
+    "subject": "Tablica: MOTYLE.",
+    "prompt": "Proceduralnie: tools/textures/bio.py",
+    "set": "bio"
+  },
+  {
+    "id": "bio_board_map",
+    "category": "posters",
+    "width": 512,
+    "height": 512,
+    "description": "Tablica: ŚCIEŻKI.",
+    "subject": "Tablica: ŚCIEŻKI.",
+    "prompt": "Proceduralnie: tools/textures/bio.py",
+    "set": "bio"
   }
 ]

@@ -6,7 +6,11 @@ import {
   MeshBasicMaterial,
   Scene,
 } from 'three';
-import { hideNoOutline, skipsOutline } from '../../src/render/noOutline';
+import {
+  foliageHidden,
+  hideNoOutline,
+  skipsOutline,
+} from '../../src/render/noOutline';
 
 const mesh = (options: ConstructorParameters<typeof MeshBasicMaterial>[0]) =>
   new Mesh(new BoxGeometry(), new MeshBasicMaterial(options));
@@ -40,5 +44,18 @@ describe('noOutline', () => {
     expect(glow.visible).toBe(false);
     restore();
     expect(glow.visible).toBe(true);
+  });
+
+  it('ukrywa listowie i zgłasza je do zasłonięcia tuszu', () => {
+    const leaf = mesh({});
+    (leaf.material as MeshBasicMaterial).userData.foliage = true;
+    const scene = new Scene();
+    scene.add(leaf, mesh({}));
+    const restore = hideNoOutline(scene);
+    expect(leaf.visible).toBe(false);
+    expect(foliageHidden()).toBe(true);
+    restore();
+    expect(leaf.visible).toBe(true);
+    expect(foliageHidden()).toBe(false);
   });
 });

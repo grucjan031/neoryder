@@ -33,7 +33,7 @@ import { ReflectionPass, WetNormals } from './reflections';
 import { surfaceTexture } from './surfaceTextures';
 import { FullscreenPass, fullscreenVertex } from './fullscreen';
 import { syncMaterials } from './materials';
-import { hideNoOutline } from './noOutline';
+import { foliageHidden, hideNoOutline } from './noOutline';
 import { PostFxPass, PostFxState } from './postFx';
 import {
   hasViewmodel,
@@ -152,6 +152,8 @@ const layerDepthShader = /* glsl */ `
   uniform sampler2D viewmodelNormalDepthMap;
   uniform sampler2D viewmodelColorDepthMap;
   uniform bool viewmodelActive;
+  uniform sampler2D colorDepthMap;
+  uniform bool foliageActive;
   uniform float cameraNear;
   uniform float cameraFar;
   uniform float viewmodelNear;
@@ -177,6 +179,11 @@ const layerDepthShader = /* glsl */ `
     if (!viewmodelColorAt(uv)) return false;
     return texture2D(viewmodelColorDepthMap, uv).x <
       texture2D(viewmodelNormalDepthMap, uv).x - 5e-4;
+  }
+
+  // Listowie nie trafia do bufora normalnych: gdzie zasłania bryłę, tam jej tusz znika.
+  bool foliageCovers(vec2 uv, float depth) {
+    return foliageActive && depth >= 0.0 && texture2D(colorDepthMap, uv).x < depth - 2e-6;
   }
 
   float metricDepth(float depth) {
@@ -233,7 +240,6 @@ const fragmentShader = /* glsl */ `
   ${inkShader}
   ${layerDepthShader}
   uniform sampler2D colorMap;
-  uniform sampler2D colorDepthMap;
   uniform sampler2D normalMap;
   uniform vec2 texelSize;
   uniform float thickness;
@@ -411,6 +417,11 @@ const fragmentShader = /* glsl */ `
       }
     }
     if (viewmodelColor && inkSuppressedAt(vUv)) edge = 0.0;
+    if (!viewmodelColor && foliageCovers(vUv, rawDepth)) {
+      edge = 0.0;
+      rawDepth = texture2D(colorDepthMap, vUv).x;
+      centerDepth = max(metricDepth(rawDepth), 1e-4);
+    }
     vec4 color = texture2D(colorMap, vUv);
     vec3 rgb = color.rgb;
     vec3 line = outlineColor;
@@ -563,7 +574,7 @@ const edgeFragmentShader = /* glsl */ `
     vec3 centerNormal = planar ? normalAt(vUv) : vec3(0.0);
     vec3 centerRay = viewRayAt(vUv);
     bool layerEdge = false;
-    bool suppressed = inkSuppressedAt(vUv);
+    bool suppressed = inkSuppressedAt(vUv) || foliageCovers(vUv, rawDepth);
     for (int y = -1; y <= 1; y++) {
       for (int x = -1; x <= 1; x++) {
         vec2 uv = vUv + vec2(float(x), float(y)) * texelSize;
@@ -700,6 +711,7 @@ export class StylePipeline {
     viewmodelColorDepthMap: { value: this.colorTarget.depthTexture },
     viewmodelNormalDepthMap: { value: this.normalTarget.depthTexture },
     viewmodelActive: { value: false },
+    foliageActive: { value: false },
     texelSize: { value: new Vector2(1, 1) },
     thickness: { value: 1 },
     depthThreshold: { value: 0 },
@@ -1011,6 +1023,7 @@ export class StylePipeline {
         renderer.setClearColor(0x000000, 0);
         renderer.setRenderTarget(this.normalTarget);
         restoreHidden = hideNoOutline(scene);
+        uniforms.foliageActive.value = foliageHidden();
         if (
           uniforms.reflectionStrength.value > 0 ||
           scene.getObjectByName('living-aquariums')

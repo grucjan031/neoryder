@@ -11,6 +11,7 @@ export { placeBlockModel } from './staticBlocks';
 import { CivilianPopulation } from '../civilians/population';
 import { CivilianView } from '../render/civilianView';
 import { AquariumView } from '../render/aquariumView';
+import { FaunaView } from '../render/faunaView';
 import { InmateView } from '../render/inmateView';
 import { BroadcastView } from '../render/broadcastView';
 import { rayAabbDistance } from '../world/hubStations';
@@ -419,6 +420,9 @@ export class RoomScene implements Scene {
   private terminalFocused = false;
   private terminalKeyDown = false;
   private aquariumTimeS = 0;
+  private faunaView?: FaunaView;
+  private faunaTimeS = 0;
+  private faunaReviewTimeS?: number;
   private aquariumReviewTimeS?: number;
   private inmateView?: InmateView;
   private inmateTimeS = 0;
@@ -508,6 +512,8 @@ export class RoomScene implements Scene {
     }
     if (this.loadModels && this.layout.aquariums?.length)
       this.aquariumView = new AquariumView(this.root, this.layout.aquariums);
+    if (this.loadModels && this.layout.fauna?.length)
+      this.faunaView = new FaunaView(this.root, this.layout.fauna);
     if (this.loadModels && this.layout.inmates?.length) {
       this.inmateView = new InmateView(
         this.root,
@@ -2519,6 +2525,8 @@ export class RoomScene implements Scene {
     if (this.broadcastHacked && this.broadcastView && this.layout.broadcast)
       this.broadcastView.show(this.layout.broadcast.hackedTexture);
     this.aquariumView?.render(this.aquariumReviewTimeS ?? this.aquariumTimeS);
+    this.faunaTimeS += frameDt;
+    this.faunaView?.render(this.faunaReviewTimeS ?? this.faunaTimeS);
     this.inmateTimeS += frameDt;
     this.inmateView?.render(this.inmateReviewTimeS ?? this.inmateTimeS);
     this.civilians?.forEachPose((civilian) => {
@@ -3308,6 +3316,18 @@ export class RoomScene implements Scene {
         this.aquariumReviewTimeS = time;
         return `Czas zbiorników: ${time} s`;
       });
+    if (this.layout.fauna?.length)
+      register('fauna time', 'fauna time <sekundy|live>', (args) => {
+        if (args[0] === 'live') {
+          this.faunaReviewTimeS = undefined;
+          return 'Animacja fauny: czas sceny.';
+        }
+        const time = Number(args[0]);
+        if (args.length !== 1 || !Number.isFinite(time) || time < 0)
+          return 'fauna time <sekundy|live>';
+        this.faunaReviewTimeS = time;
+        return `Czas fauny: ${time} s`;
+      });
     if (this.puzzle)
       register('puzzle status', puzzleText.debugStatus, () =>
         JSON.stringify(this.query('puzzle')),
@@ -3954,6 +3974,7 @@ export class RoomScene implements Scene {
   dispose(): void {
     this.broadcastView?.dispose();
     this.aquariumView?.dispose();
+    this.faunaView?.dispose();
     this.simulationVoid?.dispose();
     this.inmateView?.dispose();
     if (this.disposed) return;

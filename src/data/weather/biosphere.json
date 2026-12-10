@@ -1,0 +1,65 @@
+{
+  "id": "biosphere",
+  "title": "Biosfera Eden-7",
+  "precipitation": {
+    "kind": "rain",
+    "density": 0,
+    "speed": 1,
+    "color": "#658cac",
+    "opacity": 0,
+    "exposureS": 0.025,
+    "widthM": 0.013
+  },
+  "wind": {
+    "direction": {
+      "x": 1,
+      "z": 0
+    },
+    "strength": 0,
+    "gustStrength": 0,
+    "gustPeriodS": 7
+  },
+  "fog": {
+    "color": "#16262c",
+    "density": 0.006,
+    "heightM": 9,
+    "strength": 0.25,
+    "nearM": 26,
+    "farM": 110
+  },
+  "surface": {
+    "gloss": 0,
+    "reflections": 0.5,
+    "puddles": 0
+  },
+  "lighting": {
+    "hemiIntensity": 3.6,
+    "keyIntensity": 1.6,
+    "panoramaEnabled": true
+  },
+  "sky": {
+    "horizonColor": "#182a3a"
+  },
+  "lightning": {
+    "enabled": false,
+    "minIntervalS": 25,
+    "maxIntervalS": 55,
+    "brightness": 0,
+    "color": "#fff1d6",
+    "decayS": 0.18
+  },
+  "dust": {
+    "density": 0.5,
+    "sizeM": 0.05,
+    "opacity": 0.4,
+    "color": "#ffe6a0",
+    "lifeS": 12
+  },
+  "ambience": [
+    {
+      "kind": "generator",
+      "gain": 0.04,
+      "radiusM": 60
+    }
+  ]
+}

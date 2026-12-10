@@ -3124,6 +3124,17 @@ wywołuje widok tylko z renderu; `loadModels=false` pomija go jak dekoracje.
 Zbiorniki nie tworzą colliderów, encji, zdarzeń ani stanu zapisu. Szyby są
 zwykłymi blokami `glass_clear`, osłony i podłogi należą do układu pokoju.
 
+### Fauna pokoju
+
+Opcjonalne `RoomDefinition.fauna: FaunaDefinition[]` (`world/faunaSchema.ts`, do 48 wpisów) opisuje
+żywe dekoracje bez kolizji, celowania i stanu zapisu; szczegóły: `docs/systems/fauna.md`.
+`FaunaView(parent, definitions)` rysuje instancje, `render(timeS)` przyjmuje czas prezentacji,
+`dispose()` zwalnia zasoby. Ruch liczą czyste funkcje z `render/faunaMotion.ts`. Komenda debug
+`fauna time <sekundy|live>` ustawia czas ujęcia. `loadModels=false` pomija widok.
+
+Materiał z `foliage: true` (`arenaMaterials.json`) trafia do `material.userData.foliage`: nie dostaje
+tuszu konturu i zasłania tusz brył stojących za nim (`render/noOutline.ts`, `render/outline.ts`).
+
 ### Reflektor obrotowy
 
 Opcjonalny wpis `setPieces[]` z rodzajem `searchlight` przyjmuje pozycję osi w metrach, bazowy azymut `yaw`, półzakres obrotu `sweepRad` (0…π), kąt skierowania w dół `tiltRad` (0…π/2) i okres pełnego cyklu `periodS` (>0). Lokalny kierunek zerowy to +Z. Soczewka, snop i plama światła śledzą ten sam zegar renderowania. Reflektor jest dekoracją bez kolizji.

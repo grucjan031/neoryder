@@ -4788,5 +4788,115 @@
     "dominantColor": "#ded8c5",
     "description": "Kartka: DO PODPISU.",
     "bytes": 16682
+  },
+  {
+    "id": "bio_moss",
+    "category": "surfaces",
+    "path": "surfaces/bio_moss.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#578804",
+    "description": "Runo palmiarni: mech, ściółka i drobne liście.",
+    "bytes": 266836
+  },
+  {
+    "id": "bio_path",
+    "category": "surfaces",
+    "path": "surfaces/bio_path.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#989888",
+    "description": "Ścieżki palmiarni: jasne płyty o organicznym podziale.",
+    "bytes": 30062
+  },
+  {
+    "id": "bio_bark",
+    "category": "surfaces",
+    "path": "surfaces/bio_bark.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#765c43",
+    "description": "Kora olbrzymiego drzewa.",
+    "bytes": 59514
+  },
+  {
+    "id": "bio_sign_eden",
+    "category": "posters",
+    "path": "posters/bio_sign_eden.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#263247",
+    "description": "Szyld: BIOSFERA EDEN-7.",
+    "bytes": 11798
+  },
+  {
+    "id": "bio_sign_exit",
+    "category": "posters",
+    "path": "posters/bio_sign_exit.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#263247",
+    "description": "Szyld: WYJŚCIE.",
+    "bytes": 10558
+  },
+  {
+    "id": "bio_board_rules",
+    "category": "posters",
+    "path": "posters/bio_board_rules.webp",
+    "width": 512,
+    "height": 512,
+    "dominantColor": "#e2e4d6",
+    "description": "Tablica: REGULAMIN.",
+    "bytes": 19484
+  },
+  {
+    "id": "bio_board_snake",
+    "category": "posters",
+    "path": "posters/bio_board_snake.webp",
+    "width": 512,
+    "height": 512,
+    "dominantColor": "#e2e4d6",
+    "description": "Tablica: WĄŻ ZIELONY.",
+    "bytes": 16410
+  },
+  {
+    "id": "bio_board_spider",
+    "category": "posters",
+    "path": "posters/bio_board_spider.webp",
+    "width": 512,
+    "height": 512,
+    "dominantColor": "#e2e4d6",
+    "description": "Tablica: PAJĄK OGRODOWY.",
+    "bytes": 16940
+  },
+  {
+    "id": "bio_board_tree",
+    "category": "posters",
+    "path": "posters/bio_board_tree.webp",
+    "width": 512,
+    "height": 512,
+    "dominantColor": "#e2e4d6",
+    "description": "Tablica: DRZEWO ZERO.",
+    "bytes": 17112
+  },
+  {
+    "id": "bio_board_butterfly",
+    "category": "posters",
+    "path": "posters/bio_board_butterfly.webp",
+    "width": 512,
+    "height": 512,
+    "dominantColor": "#e2e4d6",
+    "description": "Tablica: MOTYLE.",
+    "bytes": 16548
+  },
+  {
+    "id": "bio_board_map",
+    "category": "posters",
+    "path": "posters/bio_board_map.webp",
+    "width": 512,
+    "height": 512,
+    "dominantColor": "#e2e4d6",
+    "description": "Tablica: ŚCIEŻKI.",
+    "bytes": 18004
   }
 ]

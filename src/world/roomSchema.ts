@@ -5,6 +5,7 @@ import {
 } from './elevatorSchema';
 import { z } from 'zod';
 import { aquariumsSchema } from './aquariumSchema';
+import { faunaSchema } from './faunaSchema';
 import { inmatesSchema } from './inmateSchema';
 import { metroSchema } from './metroSchema';
 import { length, scale, sub } from '../core/math';
@@ -223,6 +224,8 @@ export const roomSchema = z
     playerSpawn: vec3Schema,
     panoramaDropM: nonnegative.optional(),
     aquariums: aquariumsSchema.optional(),
+    /** Żywe dekoracje bez kolizji (węże, pająki, motyle, wodospad); docs/systems/fauna.md. */
+    fauna: faunaSchema.optional(),
     /** Arena bossa „Wnętrze symulacji”: render pustki, heksów i granicy (bez kolizji). */
     simulation: z
       .object({ arenaRadiusM: positive, hexRadiusM: positive })

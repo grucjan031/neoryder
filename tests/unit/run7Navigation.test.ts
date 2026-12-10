@@ -216,9 +216,9 @@ it('run7: osłony w salonie nie zostawiają pustego kwadratu większego niż 8 m
   expect(largest * step).toBeLessThanOrEqual(8);
 });
 
-it('pule walk i elit sektora Kurogane zawierają run1–run18', () => {
+it('pule walk i elit sektora Kurogane zawierają run1–run19', () => {
   expect(sector.roomPools.combat).toEqual(
-    Array.from({ length: 18 }, (_, i) => `run${i + 1}`),
+    Array.from({ length: 19 }, (_, i) => `run${i + 1}`),
   );
   expect(sector.roomPools.elite).toEqual(sector.roomPools.combat);
 });

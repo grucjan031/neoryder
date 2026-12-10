@@ -80,6 +80,24 @@ const metroKinds = [
   'met_rubber_floor',
 ] as const;
 
+const biosphereKinds = [
+  'bio_moss',
+  'bio_path',
+  'bio_bark',
+  'bio_leaf',
+  'bio_leaf_dark',
+  'bio_leaf_lime',
+  'bio_leaf_blue',
+  'bio_trunk',
+  'bio_stone',
+  'bio_white',
+  'bio_frame',
+  'bio_water',
+  'bio_foam',
+  'bio_petal',
+  'bio_petal_gold',
+] as const;
+
 const barracksKinds = [
   'brk_floor_epoxy',
   'brk_wall_block',
@@ -228,6 +246,7 @@ const portLooks = z
       ...metroStationKinds,
       ...vaultKinds,
       ...barracksKinds,
+      ...biosphereKinds,
       ...clubKinds,
       ...junkKinds,
       ...fusionKinds,
@@ -260,6 +279,9 @@ const portLooks = z
         ...labKinds,
         ...offKinds,
         ...residenceKinds,
+        'bio_moss',
+        'bio_path',
+        'bio_bark',
         'brk_floor_epoxy',
         'brk_wall_block',
         'brk_tile',
@@ -294,6 +316,8 @@ const portLooks = z
       wetness: z.number().min(0).max(1),
       /** Płaska barwa `tint` bez tekstury i shadera miasta (dla materiałów bez pliku tekstury). */
       flat: z.literal(true).optional(),
+      /** Listowie: bez tuszu konturu. */
+      foliage: z.literal(true).optional(),
       /** Poniżej 1: materiał przezroczysty (`transparent`, bez zapisu głębi), np. `glass_clear`. */
       opacity: z.number().min(0).max(1).optional(),
     }),
@@ -317,6 +341,7 @@ export const urbanKinds = [
   ...metroStationKinds,
   ...vaultKinds,
   ...barracksKinds,
+  ...biosphereKinds,
   ...clubKinds,
   ...junkKinds,
   ...fusionKinds,
@@ -591,6 +616,7 @@ export function createUrbanMaterial(
     });
   }
   material.userData.wetness = config.wetness;
+  if ('foliage' in config && config.foliage) material.userData.foliage = true;
   if (kind === 'light_panel') {
     material.color.set(0x000000);
     material.emissive.set(urbanColor(kind)).multiplyScalar(getPowerLevel());

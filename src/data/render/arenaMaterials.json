@@ -865,5 +865,158 @@
     "metalness": 0,
     "bump": 0,
     "wetness": 0
+  },
+  "bio_moss": {
+    "texture": "bio_moss",
+    "scale": 0.22,
+    "tint": "#8fae68",
+    "roughness": 0.95,
+    "metalness": 0,
+    "bump": 0.4,
+    "wetness": 0
+  },
+  "bio_path": {
+    "texture": "bio_path",
+    "scale": 0.24,
+    "tint": "#a5a79f",
+    "roughness": 0.95,
+    "metalness": 0,
+    "bump": 0.3,
+    "wetness": 0
+  },
+  "bio_bark": {
+    "texture": "bio_bark",
+    "scale": 0.3,
+    "tint": "#b0a08c",
+    "roughness": 0.95,
+    "metalness": 0,
+    "bump": 0.7,
+    "wetness": 0
+  },
+  "bio_leaf": {
+    "foliage": true,
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#5a9e40",
+    "roughness": 0.85,
+    "metalness": 0,
+    "bump": 0,
+    "wetness": 0
+  },
+  "bio_leaf_dark": {
+    "foliage": true,
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#38783f",
+    "roughness": 0.9,
+    "metalness": 0,
+    "bump": 0,
+    "wetness": 0
+  },
+  "bio_leaf_lime": {
+    "foliage": true,
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#8fb544",
+    "roughness": 0.85,
+    "metalness": 0,
+    "bump": 0,
+    "wetness": 0
+  },
+  "bio_leaf_blue": {
+    "foliage": true,
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#3f7a68",
+    "roughness": 0.85,
+    "metalness": 0,
+    "bump": 0,
+    "wetness": 0
+  },
+  "bio_trunk": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#8a7355",
+    "roughness": 0.95,
+    "metalness": 0,
+    "bump": 0,
+    "wetness": 0
+  },
+  "bio_stone": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#7d8288",
+    "roughness": 0.95,
+    "metalness": 0,
+    "bump": 0,
+    "wetness": 0
+  },
+  "bio_white": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#d9dcd6",
+    "roughness": 0.6,
+    "metalness": 0,
+    "bump": 0,
+    "wetness": 0
+  },
+  "bio_frame": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#3a444f",
+    "roughness": 0.5,
+    "metalness": 0,
+    "bump": 0,
+    "wetness": 0
+  },
+  "bio_water": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#2c5486",
+    "roughness": 0.2,
+    "metalness": 0,
+    "bump": 0,
+    "wetness": 0
+  },
+  "bio_foam": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#b7cbe6",
+    "roughness": 0.5,
+    "metalness": 0,
+    "bump": 0,
+    "wetness": 0
+  },
+  "bio_petal": {
+    "foliage": true,
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#9a78e8",
+    "roughness": 0.8,
+    "metalness": 0,
+    "bump": 0,
+    "wetness": 0
+  },
+  "bio_petal_gold": {
+    "foliage": true,
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#f0b548",
+    "roughness": 0.8,
+    "metalness": 0,
+    "bump": 0,
+    "wetness": 0
   }
 }
