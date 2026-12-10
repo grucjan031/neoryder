@@ -758,5 +758,112 @@
     "metalness": 0,
     "bump": 0,
     "wetness": 0
+  },
+  "brk_floor_epoxy": {
+    "texture": "brk_floor_epoxy",
+    "scale": 0.25,
+    "tint": "#8f918f",
+    "roughness": 0.6,
+    "metalness": 0,
+    "bump": 0.15,
+    "wetness": 0
+  },
+  "brk_wall_block": {
+    "texture": "brk_wall_block",
+    "scale": 0.5,
+    "tint": "#a4a7a6",
+    "roughness": 0.95,
+    "metalness": 0,
+    "bump": 0.5,
+    "wetness": 0
+  },
+  "brk_tile": {
+    "texture": "brk_tile",
+    "scale": 0.8,
+    "tint": "#a9aeaa",
+    "roughness": 0.55,
+    "metalness": 0,
+    "bump": 0.3,
+    "wetness": 0
+  },
+  "brk_olive": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#596a4a",
+    "roughness": 0.75,
+    "metalness": 0,
+    "bump": 0,
+    "wetness": 0
+  },
+  "brk_sand": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#9c8f6c",
+    "roughness": 0.85,
+    "metalness": 0,
+    "bump": 0,
+    "wetness": 0
+  },
+  "brk_dark": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#2b2f31",
+    "roughness": 0.6,
+    "metalness": 0.1,
+    "bump": 0,
+    "wetness": 0
+  },
+  "brk_blanket": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#4d6046",
+    "roughness": 0.95,
+    "metalness": 0,
+    "bump": 0,
+    "wetness": 0
+  },
+  "brk_yellow": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#d99a1e",
+    "roughness": 0.6,
+    "metalness": 0,
+    "bump": 0,
+    "wetness": 0
+  },
+  "brk_mint": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#7fa48c",
+    "roughness": 0.9,
+    "metalness": 0,
+    "bump": 0,
+    "wetness": 0
+  },
+  "brk_mirror": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#9fb0c4",
+    "roughness": 0.15,
+    "metalness": 0.5,
+    "bump": 0,
+    "wetness": 0
+  },
+  "brk_tread": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#555a5c",
+    "roughness": 0.8,
+    "metalness": 0,
+    "bump": 0,
+    "wetness": 0
   }
 }

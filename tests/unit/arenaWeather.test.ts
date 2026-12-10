@@ -94,6 +94,7 @@ describe('pogoda z danych', () => {
     expect([...weatherDefinitions.keys()].sort()).toEqual([
       'abandonedHall',
       'ashfall',
+      'barracks',
       'bulwarNightMarket',
       'bulwarStationNight',
       'clearNight',

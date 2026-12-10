@@ -80,6 +80,20 @@ const metroKinds = [
   'met_rubber_floor',
 ] as const;
 
+const barracksKinds = [
+  'brk_floor_epoxy',
+  'brk_wall_block',
+  'brk_tile',
+  'brk_olive',
+  'brk_sand',
+  'brk_dark',
+  'brk_blanket',
+  'brk_yellow',
+  'brk_mint',
+  'brk_mirror',
+  'brk_tread',
+] as const;
+
 const vaultKinds = [
   'vlt_floor_stone',
   'vlt_wall_stone',
@@ -213,6 +227,7 @@ const portLooks = z
       ...residenceKinds,
       ...metroStationKinds,
       ...vaultKinds,
+      ...barracksKinds,
       ...clubKinds,
       ...junkKinds,
       ...fusionKinds,
@@ -245,6 +260,9 @@ const portLooks = z
         ...labKinds,
         ...offKinds,
         ...residenceKinds,
+        'brk_floor_epoxy',
+        'brk_wall_block',
+        'brk_tile',
         'vlt_floor_stone',
         'vlt_wall_stone',
         'vlt_steel_vault',
@@ -298,6 +316,7 @@ export const urbanKinds = [
   ...residenceKinds,
   ...metroStationKinds,
   ...vaultKinds,
+  ...barracksKinds,
   ...clubKinds,
   ...junkKinds,
   ...fusionKinds,

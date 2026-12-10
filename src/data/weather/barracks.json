@@ -1,0 +1,65 @@
+{
+  "id": "barracks",
+  "title": "Koszary",
+  "precipitation": {
+    "kind": "rain",
+    "density": 0,
+    "speed": 1,
+    "color": "#658cac",
+    "opacity": 0,
+    "exposureS": 0.025,
+    "widthM": 0.013
+  },
+  "wind": {
+    "direction": {
+      "x": 1,
+      "z": 0
+    },
+    "strength": 0,
+    "gustStrength": 0,
+    "gustPeriodS": 7
+  },
+  "fog": {
+    "color": "#14171a",
+    "density": 0.006,
+    "heightM": 9,
+    "strength": 0.2,
+    "nearM": 24,
+    "farM": 100
+  },
+  "surface": {
+    "gloss": 0,
+    "reflections": 0.5,
+    "puddles": 0
+  },
+  "lighting": {
+    "hemiIntensity": 3.9,
+    "keyIntensity": 0.8,
+    "panoramaEnabled": false
+  },
+  "sky": {
+    "horizonColor": "#14171a"
+  },
+  "lightning": {
+    "enabled": false,
+    "minIntervalS": 25,
+    "maxIntervalS": 55,
+    "brightness": 0,
+    "color": "#fff1d6",
+    "decayS": 0.18
+  },
+  "dust": {
+    "density": 0.25,
+    "sizeM": 0.05,
+    "opacity": 0.14,
+    "color": "#d8ceb0",
+    "lifeS": 12
+  },
+  "ambience": [
+    {
+      "kind": "generator",
+      "gain": 0.06,
+      "radiusM": 60
+    }
+  ]
+}

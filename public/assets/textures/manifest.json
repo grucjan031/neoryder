@@ -4448,5 +4448,345 @@
     "dominantColor": "#091934",
     "description": "Tajny plan w archiwum.",
     "bytes": 196856
+  },
+  {
+    "id": "brk_floor_epoxy",
+    "category": "surfaces",
+    "path": "surfaces/brk_floor_epoxy.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#797976",
+    "description": "Posadzka koszar: szara żywica w kwadratowych polach.",
+    "bytes": 275034
+  },
+  {
+    "id": "brk_wall_block",
+    "category": "surfaces",
+    "path": "surfaces/brk_wall_block.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#9b9577",
+    "description": "Ściany koszar: malowane pustaki.",
+    "bytes": 359374
+  },
+  {
+    "id": "brk_tile",
+    "category": "surfaces",
+    "path": "surfaces/brk_tile.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#b9bdb3",
+    "description": "Glazura łaźni i kuchni.",
+    "bytes": 25248
+  },
+  {
+    "id": "brk_emblem",
+    "category": "posters",
+    "path": "posters/brk_emblem.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#222222",
+    "description": "Godło garnizonu na posadzce hali.",
+    "bytes": 137464
+  },
+  {
+    "id": "brk_poster_serve",
+    "category": "posters",
+    "path": "posters/brk_poster_serve.webp",
+    "width": 512,
+    "height": 768,
+    "dominantColor": "#252524",
+    "description": "Plakat werbunkowy.",
+    "bytes": 40754
+  },
+  {
+    "id": "brk_poster_boots",
+    "category": "posters",
+    "path": "posters/brk_poster_boots.webp",
+    "width": 512,
+    "height": 768,
+    "dominantColor": "#252525",
+    "description": "Plakat porządkowy.",
+    "bytes": 48680
+  },
+  {
+    "id": "brk_banner",
+    "category": "posters",
+    "path": "posters/brk_banner.webp",
+    "width": 512,
+    "height": 1024,
+    "dominantColor": "#404833",
+    "description": "Sztandar garnizonu.",
+    "bytes": 30350
+  },
+  {
+    "id": "brk_tactical_map",
+    "category": "posters",
+    "path": "posters/brk_tactical_map.webp",
+    "width": 1024,
+    "height": 512,
+    "dominantColor": "#282824",
+    "description": "Mapa operacyjna w sali odpraw.",
+    "bytes": 243820
+  },
+  {
+    "id": "brk_emblem_round",
+    "category": "decals",
+    "path": "decals/brk_emblem_round.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#222222",
+    "description": "Okrągłe godło garnizonu na posadzkę.",
+    "bytes": 165694
+  },
+  {
+    "id": "brk_sign_garrison",
+    "category": "posters",
+    "path": "posters/brk_sign_garrison.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#333d2c",
+    "description": "Szyld: GARNIZON 7.",
+    "bytes": 14822
+  },
+  {
+    "id": "brk_sign_guard",
+    "category": "posters",
+    "path": "posters/brk_sign_guard.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#333d2c",
+    "description": "Szyld: WARTOWNIA.",
+    "bytes": 9986
+  },
+  {
+    "id": "brk_sign_hall",
+    "category": "posters",
+    "path": "posters/brk_sign_hall.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#333d2c",
+    "description": "Szyld: HALA APELOWA.",
+    "bytes": 13042
+  },
+  {
+    "id": "brk_sign_dorm_a",
+    "category": "posters",
+    "path": "posters/brk_sign_dorm_a.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#333d2c",
+    "description": "Szyld: SALA SYPIALNA A.",
+    "bytes": 10938
+  },
+  {
+    "id": "brk_sign_dorm_b",
+    "category": "posters",
+    "path": "posters/brk_sign_dorm_b.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#333d2c",
+    "description": "Szyld: SALA SYPIALNA B.",
+    "bytes": 12856
+  },
+  {
+    "id": "brk_sign_showers",
+    "category": "posters",
+    "path": "posters/brk_sign_showers.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#333d2c",
+    "description": "Szyld: ŁAŹNIA.",
+    "bytes": 8476
+  },
+  {
+    "id": "brk_sign_medical",
+    "category": "posters",
+    "path": "posters/brk_sign_medical.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#333d2c",
+    "description": "Szyld: AMBULATORIUM.",
+    "bytes": 9394
+  },
+  {
+    "id": "brk_sign_laundry",
+    "category": "posters",
+    "path": "posters/brk_sign_laundry.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#333d2c",
+    "description": "Szyld: PRALNIA.",
+    "bytes": 9862
+  },
+  {
+    "id": "brk_sign_mess",
+    "category": "posters",
+    "path": "posters/brk_sign_mess.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#333d2c",
+    "description": "Szyld: STOŁÓWKA.",
+    "bytes": 10426
+  },
+  {
+    "id": "brk_sign_kitchen",
+    "category": "posters",
+    "path": "posters/brk_sign_kitchen.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#333d2c",
+    "description": "Szyld: KUCHNIA.",
+    "bytes": 8284
+  },
+  {
+    "id": "brk_sign_servery",
+    "category": "posters",
+    "path": "posters/brk_sign_servery.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#333d2c",
+    "description": "Szyld: WYDAWANIE POSIŁKÓW.",
+    "bytes": 12678
+  },
+  {
+    "id": "brk_sign_gym",
+    "category": "posters",
+    "path": "posters/brk_sign_gym.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#333d2c",
+    "description": "Szyld: SIŁOWNIA.",
+    "bytes": 11082
+  },
+  {
+    "id": "brk_sign_range",
+    "category": "posters",
+    "path": "posters/brk_sign_range.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#333d2c",
+    "description": "Szyld: STRZELNICA.",
+    "bytes": 9096
+  },
+  {
+    "id": "brk_sign_armory",
+    "category": "posters",
+    "path": "posters/brk_sign_armory.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#333d2c",
+    "description": "Szyld: ZBROJOWNIA.",
+    "bytes": 12322
+  },
+  {
+    "id": "brk_sign_briefing",
+    "category": "posters",
+    "path": "posters/brk_sign_briefing.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#333d2c",
+    "description": "Szyld: SALA ODPRAW.",
+    "bytes": 11466
+  },
+  {
+    "id": "brk_sign_office",
+    "category": "posters",
+    "path": "posters/brk_sign_office.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#333d2c",
+    "description": "Szyld: DOWÓDCA.",
+    "bytes": 10926
+  },
+  {
+    "id": "brk_sign_exit",
+    "category": "posters",
+    "path": "posters/brk_sign_exit.webp",
+    "width": 1024,
+    "height": 256,
+    "dominantColor": "#333d2c",
+    "description": "Szyld: WYJŚCIE.",
+    "bytes": 11170
+  },
+  {
+    "id": "brk_menu",
+    "category": "posters",
+    "path": "posters/brk_menu.webp",
+    "width": 512,
+    "height": 512,
+    "dominantColor": "#ded8c5",
+    "description": "Kartka: JADŁOSPIS.",
+    "bytes": 21460
+  },
+  {
+    "id": "brk_roster",
+    "category": "posters",
+    "path": "posters/brk_roster.webp",
+    "width": 512,
+    "height": 512,
+    "dominantColor": "#ded8c5",
+    "description": "Kartka: SŁUŻBA.",
+    "bytes": 17840
+  },
+  {
+    "id": "brk_rules",
+    "category": "posters",
+    "path": "posters/brk_rules.webp",
+    "width": 512,
+    "height": 512,
+    "dominantColor": "#ded8c5",
+    "description": "Kartka: REGULAMIN.",
+    "bytes": 18184
+  },
+  {
+    "id": "brk_range_note",
+    "category": "posters",
+    "path": "posters/brk_range_note.webp",
+    "width": 512,
+    "height": 512,
+    "dominantColor": "#ded8c5",
+    "description": "Kartka: STRZELNICA.",
+    "bytes": 14242
+  },
+  {
+    "id": "brk_gym_note",
+    "category": "posters",
+    "path": "posters/brk_gym_note.webp",
+    "width": 512,
+    "height": 512,
+    "dominantColor": "#ded8c5",
+    "description": "Kartka: REKORDY.",
+    "bytes": 17068
+  },
+  {
+    "id": "brk_med_note",
+    "category": "posters",
+    "path": "posters/brk_med_note.webp",
+    "width": 512,
+    "height": 512,
+    "dominantColor": "#ded8c5",
+    "description": "Kartka: PRZYCHODZISZ Z:.",
+    "bytes": 17500
+  },
+  {
+    "id": "brk_laundry_note",
+    "category": "posters",
+    "path": "posters/brk_laundry_note.webp",
+    "width": 512,
+    "height": 512,
+    "dominantColor": "#ded8c5",
+    "description": "Kartka: ZGUBIONO.",
+    "bytes": 14578
+  },
+  {
+    "id": "brk_office_note",
+    "category": "posters",
+    "path": "posters/brk_office_note.webp",
+    "width": 512,
+    "height": 512,
+    "dominantColor": "#ded8c5",
+    "description": "Kartka: DO PODPISU.",
+    "bytes": 16682
   }
 ]

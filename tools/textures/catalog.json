@@ -4350,5 +4350,345 @@
     "subject": "horizontal classified technical blueprint on dark navy paper, warm white thin lines: cross-section of a deep underground crypt with two levels and a tall central data core, dimension lines and small abstract symbols. Title text at top: 'PROJEKT KRYPTA'.",
     "prompt": "horizontal classified technical blueprint on dark navy paper, warm white thin lines: cross-section of a deep underground crypt with two levels and a tall central data core, dimension lines and small abstract symbols. Title text at top: 'PROJEKT KRYPTA'. Flat full-bleed artwork filling the entire image edge to edge, no frame, no mockup, no wall. Any text must be spelled exactly as given and nothing else. No watermark. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta; accents only amber #ffae1a, brass gold, violet #8a5cff, royal blue #3d7bff, warm white #fff1d6.",
     "set": "vlt"
+  },
+  {
+    "id": "brk_floor_epoxy",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Posadzka koszar: szara żywica w kwadratowych polach.",
+    "subject": "seamless top-down texture of a military barracks poured concrete floor, exact 2x2 grid of large square fields with thin dark saw-cut joints aligned so half a joint lies on each image border, medium warm grey (#6d7070 to #868988), visible boot scuffs, faint tyre marks and polish swirls, strictly tileable edge to edge.",
+    "prompt": "seamless top-down texture of a military barracks poured concrete floor, exact 2x2 grid of large square fields with thin dark saw-cut joints aligned so half a joint lies on each image border, medium warm grey (#6d7070 to #868988), visible boot scuffs, faint tyre marks and polish swirls, strictly tileable edge to edge. Stylized Neon Noir game texture, even flat orthographic lighting, no perspective, no vignette, no watermark. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta.",
+    "set": "brk"
+  },
+  {
+    "id": "brk_wall_block",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Ściany koszar: malowane pustaki.",
+    "subject": "seamless front-on texture of a painted concrete cinder block wall in running bond, 6 courses high and 3 blocks wide, thick semi-gloss military paint in light greyish sand (#8f8f84 to #a5a497), clear darker mortar joints, small chips showing grey concrete, strictly tileable edge to edge.",
+    "prompt": "seamless front-on texture of a painted concrete cinder block wall in running bond, 6 courses high and 3 blocks wide, thick semi-gloss military paint in light greyish sand (#8f8f84 to #a5a497), clear darker mortar joints, small chips showing grey concrete, strictly tileable edge to edge. Stylized Neon Noir game texture, even flat orthographic lighting, no perspective, no vignette, no watermark. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta.",
+    "set": "brk"
+  },
+  {
+    "id": "brk_tile",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Glazura łaźni i kuchni.",
+    "subject": "seamless front-on texture of an institutional ceramic tile wall, exact 8x8 grid of square glazed off-white tiles (#b4b8b4 to #cdd0ca) with dark grey grout, a few hairline cracks and slightly varied tiles, half a joint on each image border, strictly tileable edge to edge.",
+    "prompt": "seamless front-on texture of an institutional ceramic tile wall, exact 8x8 grid of square glazed off-white tiles (#b4b8b4 to #cdd0ca) with dark grey grout, a few hairline cracks and slightly varied tiles, half a joint on each image border, strictly tileable edge to edge. Stylized Neon Noir game texture, even flat orthographic lighting, no perspective, no vignette, no watermark. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta.",
+    "set": "brk"
+  },
+  {
+    "id": "brk_emblem",
+    "category": "posters",
+    "width": 1024,
+    "height": 1024,
+    "description": "Godło garnizonu na posadzce hali.",
+    "subject": "perfectly centred circular military garrison emblem of a fictional arms corporation: a stylised black armoured fist holding a lightning bolt, inside a ring of twelve bullets and two olive laurel branches, amber and warm white linework on charcoal, flat painted floor stencil look, no text.",
+    "prompt": "perfectly centred circular military garrison emblem of a fictional arms corporation: a stylised black armoured fist holding a lightning bolt, inside a ring of twelve bullets and two olive laurel branches, amber and warm white linework on charcoal, flat painted floor stencil look, no text. Flat full-bleed printed artwork filling the entire image edge to edge, no frame, no mockup, no wall. Bold stylised cel-shaded illustration. Any text must be spelled exactly as given and nothing else. No watermark. No real-world insignia, flags or national symbols. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta; colours only olive green, sand, charcoal, amber #ffae1a, warm white #fff1d6, royal blue #3d7bff.",
+    "set": "brk"
+  },
+  {
+    "id": "brk_poster_serve",
+    "category": "posters",
+    "width": 512,
+    "height": 768,
+    "description": "Plakat werbunkowy.",
+    "subject": "vertical recruitment poster: heroic low-angle row of three armoured corporate soldiers with opaque helmets against a huge amber sun. Large title text at top: 'SŁUŻ'. Smaller line at bottom: 'NIE PYTAJ'.",
+    "prompt": "vertical recruitment poster: heroic low-angle row of three armoured corporate soldiers with opaque helmets against a huge amber sun. Large title text at top: 'SŁUŻ'. Smaller line at bottom: 'NIE PYTAJ'. Flat full-bleed printed artwork filling the entire image edge to edge, no frame, no mockup, no wall. Bold stylised cel-shaded illustration. Any text must be spelled exactly as given and nothing else. No watermark. No real-world insignia, flags or national symbols. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta; colours only olive green, sand, charcoal, amber #ffae1a, warm white #fff1d6, royal blue #3d7bff.",
+    "set": "brk"
+  },
+  {
+    "id": "brk_poster_boots",
+    "category": "posters",
+    "width": 512,
+    "height": 768,
+    "description": "Plakat porządkowy.",
+    "subject": "vertical humorous barracks hygiene poster: a giant shiny pair of combat boots towering over a tiny saluting soldier. Large title text at top: 'CZYSTE BUTY'. Smaller line at bottom: 'CZYSTE SUMIENIE'.",
+    "prompt": "vertical humorous barracks hygiene poster: a giant shiny pair of combat boots towering over a tiny saluting soldier. Large title text at top: 'CZYSTE BUTY'. Smaller line at bottom: 'CZYSTE SUMIENIE'. Flat full-bleed printed artwork filling the entire image edge to edge, no frame, no mockup, no wall. Bold stylised cel-shaded illustration. Any text must be spelled exactly as given and nothing else. No watermark. No real-world insignia, flags or national symbols. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta; colours only olive green, sand, charcoal, amber #ffae1a, warm white #fff1d6, royal blue #3d7bff.",
+    "set": "brk"
+  },
+  {
+    "id": "brk_banner",
+    "category": "posters",
+    "width": 512,
+    "height": 1024,
+    "description": "Sztandar garnizonu.",
+    "subject": "tall vertical ceremonial banner, deep olive cloth with sand-coloured border stripes, centred stylised black armoured fist holding an amber lightning bolt, three sand chevrons below, flat front view, no text.",
+    "prompt": "tall vertical ceremonial banner, deep olive cloth with sand-coloured border stripes, centred stylised black armoured fist holding an amber lightning bolt, three sand chevrons below, flat front view, no text. Flat full-bleed printed artwork filling the entire image edge to edge, no frame, no mockup, no wall. Bold stylised cel-shaded illustration. Any text must be spelled exactly as given and nothing else. No watermark. No real-world insignia, flags or national symbols. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta; colours only olive green, sand, charcoal, amber #ffae1a, warm white #fff1d6, royal blue #3d7bff.",
+    "set": "brk"
+  },
+  {
+    "id": "brk_tactical_map",
+    "category": "posters",
+    "width": 1024,
+    "height": 512,
+    "description": "Mapa operacyjna w sali odpraw.",
+    "subject": "horizontal tactical operations map of a fictional coastal megacity at night, charcoal background, sand-coloured street grid and contour lines, amber arrows and unit symbols, royal blue river and harbour, range circles. Title text at top left: 'SEKTOR 7'.",
+    "prompt": "horizontal tactical operations map of a fictional coastal megacity at night, charcoal background, sand-coloured street grid and contour lines, amber arrows and unit symbols, royal blue river and harbour, range circles. Title text at top left: 'SEKTOR 7'. Flat full-bleed printed artwork filling the entire image edge to edge, no frame, no mockup, no wall. Bold stylised cel-shaded illustration. Any text must be spelled exactly as given and nothing else. No watermark. No real-world insignia, flags or national symbols. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta; colours only olive green, sand, charcoal, amber #ffae1a, warm white #fff1d6, royal blue #3d7bff.",
+    "set": "brk"
+  },
+  {
+    "id": "brk_emblem_round",
+    "category": "decals",
+    "width": 1024,
+    "height": 1024,
+    "description": "Okrągłe godło garnizonu na posadzkę.",
+    "subject": "Okrągłe godło garnizonu na posadzkę.",
+    "prompt": "Proceduralnie: tools/textures/brk.py",
+    "set": "brk"
+  },
+  {
+    "id": "brk_sign_garrison",
+    "category": "posters",
+    "width": 1024,
+    "height": 256,
+    "description": "Szyld: GARNIZON 7.",
+    "subject": "Szyld: GARNIZON 7.",
+    "prompt": "Proceduralnie: tools/textures/brk.py",
+    "set": "brk"
+  },
+  {
+    "id": "brk_sign_guard",
+    "category": "posters",
+    "width": 1024,
+    "height": 256,
+    "description": "Szyld: WARTOWNIA.",
+    "subject": "Szyld: WARTOWNIA.",
+    "prompt": "Proceduralnie: tools/textures/brk.py",
+    "set": "brk"
+  },
+  {
+    "id": "brk_sign_hall",
+    "category": "posters",
+    "width": 1024,
+    "height": 256,
+    "description": "Szyld: HALA APELOWA.",
+    "subject": "Szyld: HALA APELOWA.",
+    "prompt": "Proceduralnie: tools/textures/brk.py",
+    "set": "brk"
+  },
+  {
+    "id": "brk_sign_dorm_a",
+    "category": "posters",
+    "width": 1024,
+    "height": 256,
+    "description": "Szyld: SALA SYPIALNA A.",
+    "subject": "Szyld: SALA SYPIALNA A.",
+    "prompt": "Proceduralnie: tools/textures/brk.py",
+    "set": "brk"
+  },
+  {
+    "id": "brk_sign_dorm_b",
+    "category": "posters",
+    "width": 1024,
+    "height": 256,
+    "description": "Szyld: SALA SYPIALNA B.",
+    "subject": "Szyld: SALA SYPIALNA B.",
+    "prompt": "Proceduralnie: tools/textures/brk.py",
+    "set": "brk"
+  },
+  {
+    "id": "brk_sign_showers",
+    "category": "posters",
+    "width": 1024,
+    "height": 256,
+    "description": "Szyld: ŁAŹNIA.",
+    "subject": "Szyld: ŁAŹNIA.",
+    "prompt": "Proceduralnie: tools/textures/brk.py",
+    "set": "brk"
+  },
+  {
+    "id": "brk_sign_medical",
+    "category": "posters",
+    "width": 1024,
+    "height": 256,
+    "description": "Szyld: AMBULATORIUM.",
+    "subject": "Szyld: AMBULATORIUM.",
+    "prompt": "Proceduralnie: tools/textures/brk.py",
+    "set": "brk"
+  },
+  {
+    "id": "brk_sign_laundry",
+    "category": "posters",
+    "width": 1024,
+    "height": 256,
+    "description": "Szyld: PRALNIA.",
+    "subject": "Szyld: PRALNIA.",
+    "prompt": "Proceduralnie: tools/textures/brk.py",
+    "set": "brk"
+  },
+  {
+    "id": "brk_sign_mess",
+    "category": "posters",
+    "width": 1024,
+    "height": 256,
+    "description": "Szyld: STOŁÓWKA.",
+    "subject": "Szyld: STOŁÓWKA.",
+    "prompt": "Proceduralnie: tools/textures/brk.py",
+    "set": "brk"
+  },
+  {
+    "id": "brk_sign_kitchen",
+    "category": "posters",
+    "width": 1024,
+    "height": 256,
+    "description": "Szyld: KUCHNIA.",
+    "subject": "Szyld: KUCHNIA.",
+    "prompt": "Proceduralnie: tools/textures/brk.py",
+    "set": "brk"
+  },
+  {
+    "id": "brk_sign_servery",
+    "category": "posters",
+    "width": 1024,
+    "height": 256,
+    "description": "Szyld: WYDAWANIE POSIŁKÓW.",
+    "subject": "Szyld: WYDAWANIE POSIŁKÓW.",
+    "prompt": "Proceduralnie: tools/textures/brk.py",
+    "set": "brk"
+  },
+  {
+    "id": "brk_sign_gym",
+    "category": "posters",
+    "width": 1024,
+    "height": 256,
+    "description": "Szyld: SIŁOWNIA.",
+    "subject": "Szyld: SIŁOWNIA.",
+    "prompt": "Proceduralnie: tools/textures/brk.py",
+    "set": "brk"
+  },
+  {
+    "id": "brk_sign_range",
+    "category": "posters",
+    "width": 1024,
+    "height": 256,
+    "description": "Szyld: STRZELNICA.",
+    "subject": "Szyld: STRZELNICA.",
+    "prompt": "Proceduralnie: tools/textures/brk.py",
+    "set": "brk"
+  },
+  {
+    "id": "brk_sign_armory",
+    "category": "posters",
+    "width": 1024,
+    "height": 256,
+    "description": "Szyld: ZBROJOWNIA.",
+    "subject": "Szyld: ZBROJOWNIA.",
+    "prompt": "Proceduralnie: tools/textures/brk.py",
+    "set": "brk"
+  },
+  {
+    "id": "brk_sign_briefing",
+    "category": "posters",
+    "width": 1024,
+    "height": 256,
+    "description": "Szyld: SALA ODPRAW.",
+    "subject": "Szyld: SALA ODPRAW.",
+    "prompt": "Proceduralnie: tools/textures/brk.py",
+    "set": "brk"
+  },
+  {
+    "id": "brk_sign_office",
+    "category": "posters",
+    "width": 1024,
+    "height": 256,
+    "description": "Szyld: DOWÓDCA.",
+    "subject": "Szyld: DOWÓDCA.",
+    "prompt": "Proceduralnie: tools/textures/brk.py",
+    "set": "brk"
+  },
+  {
+    "id": "brk_sign_exit",
+    "category": "posters",
+    "width": 1024,
+    "height": 256,
+    "description": "Szyld: WYJŚCIE.",
+    "subject": "Szyld: WYJŚCIE.",
+    "prompt": "Proceduralnie: tools/textures/brk.py",
+    "set": "brk"
+  },
+  {
+    "id": "brk_menu",
+    "category": "posters",
+    "width": 512,
+    "height": 512,
+    "description": "Kartka: JADŁOSPIS.",
+    "subject": "Kartka: JADŁOSPIS.",
+    "prompt": "Proceduralnie: tools/textures/brk.py",
+    "set": "brk"
+  },
+  {
+    "id": "brk_roster",
+    "category": "posters",
+    "width": 512,
+    "height": 512,
+    "description": "Kartka: SŁUŻBA.",
+    "subject": "Kartka: SŁUŻBA.",
+    "prompt": "Proceduralnie: tools/textures/brk.py",
+    "set": "brk"
+  },
+  {
+    "id": "brk_rules",
+    "category": "posters",
+    "width": 512,
+    "height": 512,
+    "description": "Kartka: REGULAMIN.",
+    "subject": "Kartka: REGULAMIN.",
+    "prompt": "Proceduralnie: tools/textures/brk.py",
+    "set": "brk"
+  },
+  {
+    "id": "brk_range_note",
+    "category": "posters",
+    "width": 512,
+    "height": 512,
+    "description": "Kartka: STRZELNICA.",
+    "subject": "Kartka: STRZELNICA.",
+    "prompt": "Proceduralnie: tools/textures/brk.py",
+    "set": "brk"
+  },
+  {
+    "id": "brk_gym_note",
+    "category": "posters",
+    "width": 512,
+    "height": 512,
+    "description": "Kartka: REKORDY.",
+    "subject": "Kartka: REKORDY.",
+    "prompt": "Proceduralnie: tools/textures/brk.py",
+    "set": "brk"
+  },
+  {
+    "id": "brk_med_note",
+    "category": "posters",
+    "width": 512,
+    "height": 512,
+    "description": "Kartka: PRZYCHODZISZ Z:.",
+    "subject": "Kartka: PRZYCHODZISZ Z:.",
+    "prompt": "Proceduralnie: tools/textures/brk.py",
+    "set": "brk"
+  },
+  {
+    "id": "brk_laundry_note",
+    "category": "posters",
+    "width": 512,
+    "height": 512,
+    "description": "Kartka: ZGUBIONO.",
+    "subject": "Kartka: ZGUBIONO.",
+    "prompt": "Proceduralnie: tools/textures/brk.py",
+    "set": "brk"
+  },
+  {
+    "id": "brk_office_note",
+    "category": "posters",
+    "width": 512,
+    "height": 512,
+    "description": "Kartka: DO PODPISU.",
+    "subject": "Kartka: DO PODPISU.",
+    "prompt": "Proceduralnie: tools/textures/brk.py",
+    "set": "brk"
   }
 ]
