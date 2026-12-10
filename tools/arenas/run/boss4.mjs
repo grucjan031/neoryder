@@ -1,7 +1,7 @@
 // Generator areny boss4 „Zainfekowana symulacja” (Infernex).
 // Użycie: node tools/arenas/run/boss4.mjs  → src/data/rooms/boss4.json
-// Heksowa pustka jak w boss1, większa (22 m), z wysuniętymi heksami jako osłonami:
-// wysokie (3,2 m) zatrzymują toczącego się bossa i strumień ognia, niskie (0,9 m) da się przeskoczyć.
+// Sześciokątna pustka (apotema 22 m). Osłony to heksy, które co jakiś czas wysuwają się z podłogi
+// w losowych miejscach: wysokie (3,2 m) zatrzymują toczącego się bossa i strumień ognia, niskie da się przeskoczyć.
 import { writeFileSync } from 'node:fs';
 
 const R = 22;
@@ -20,42 +20,62 @@ const polar = (deg, dist) => {
   return snap(Math.sin(a) * dist, Math.cos(a) * dist);
 };
 
+/** Odległość w metryce sześciokątnego zarysu (apotema na krawędzi), jak `outlineDistance`. */
+const hexDist = (x, z) =>
+  Math.max(Math.abs(z), Math.abs(x) * 0.8660254 + Math.abs(z) * 0.5);
+
+// Stałe są tylko trzy niskie stopnie przy środku; resztę osłon dają heksy wysuwane z podłogi.
 const columns = [];
-const add = (p, heightM) => {
-  if (!columns.some((c) => c.x === p.x && c.z === p.z))
-    columns.push({ ...p, heightM });
-};
-// Sześć wysokich osłon w pierścieniu, każda z niskim stopniem od strony środka.
-for (const deg of [30, 90, 150, 210, 270, 330]) {
-  add(polar(deg, 11), 3.2);
-  add(polar(deg + 7, 12.6), 3.2);
-  add(polar(deg - 4, 9.2), 0.9);
-}
-// Niskie heksy dalej od środka: przeskoki i ucieczka przed kałużami.
-for (const deg of [0, 60, 120, 180, 240, 300]) add(polar(deg + 18, 17), 0.9);
-add(polar(180, 4.5), 0.9);
+for (const deg of [60, 180, 300])
+  columns.push({ ...polar(deg, 4.6), heightM: 0.9 });
+
+// Pola, z których mogą wyrastać filary: pierścień 5–18 m, z dala od startu gracza i spawnu bossa.
+const cells = [];
+const rows = Math.ceil(R / (1.5 * HEX)) + 1;
+for (let row = -rows; row <= rows; row++)
+  for (let q = -rows * 2; q <= rows * 2; q++) {
+    const x = r3(Math.sqrt(3) * HEX * (q + row / 2));
+    const z = r3(1.5 * HEX * row);
+    const d = hexDist(x, z);
+    if (d < 5.5 || d > R - 3.5) continue;
+    if (Math.hypot(x, z - 17) < 4.5 || Math.hypot(x, z + 8) < 3.5) continue;
+    if (columns.some((c) => Math.hypot(c.x - x, c.z - z) < 2.6)) continue;
+    // Co trzeci niski (do przeskoczenia), reszta wysokie osłony.
+    cells.push({ x, z, heightM: (q + 2 * row + 300) % 3 === 0 ? 1 : 3.2 });
+  }
 
 const blocks = [
   {
-    size: { x: 50, y: 1, z: 50 },
+    size: { x: 56, y: 1, z: 56 },
     position: { x: 0, y: -0.5, z: 0 },
     material: 'glass',
     visible: false,
   },
 ];
-// Ściana granicy: 24 niewidoczne segmenty tuż za krawędzią areny.
-const SEG = 24;
+// Ściana granicy: sześć boków tuż za krawędzią sześciokąta, każdy z krótkich segmentów
+// (obrócone długie bloki psują siatkę osiągalności, która patrzy na ich prostopadłościany).
 const wallR = R + 1.1;
-for (let i = 0; i < SEG; i++) {
-  const a = (i / SEG) * Math.PI * 2;
-  blocks.push({
-    size: { x: r3(2 * wallR * Math.tan(Math.PI / SEG) + 0.4), y: 12, z: 1 },
-    position: { x: r3(Math.sin(a) * wallR), y: 6, z: r3(Math.cos(a) * wallR) },
-    rotation: { x: 0, y: r3(a), z: 0 },
-    visible: false,
-  });
+const PARTS = 6;
+const side = 2 * wallR * Math.tan(Math.PI / 6);
+for (let i = 0; i < 6; i++) {
+  const a = (i / 6) * Math.PI * 2;
+  const tx = Math.cos(a),
+    tz = -Math.sin(a);
+  for (let k = 0; k < PARTS; k++) {
+    const u = ((k + 0.5) / PARTS - 0.5) * side;
+    blocks.push({
+      size: { x: r3(side / PARTS + 0.6), y: 12, z: 1 },
+      position: {
+        x: r3(Math.sin(a) * wallR + tx * u),
+        y: 6,
+        z: r3(Math.cos(a) * wallR + tz * u),
+      },
+      rotation: { x: 0, y: r3(a), z: 0 },
+      visible: false,
+    });
+  }
 }
-// Kolizja kolumny: heks jako trzy prostokąty obrócone co 60°.
+// Kolizja stałej kolumny: heks jako trzy prostokąty obrócone co 60°.
 const apothem = (HEX - GAP) * Math.cos(Math.PI / 6);
 for (const c of columns)
   for (const k of [0, 1, 2])
@@ -82,7 +102,16 @@ const room = {
     arenaRadiusM: R,
     hexRadiusM: HEX,
     variant: 'infected',
+    outline: 'hex',
     columns,
+    risers: {
+      cells,
+      count: 10,
+      warnS: 1.6,
+      moveS: 0.7,
+      holdMinS: 6,
+      holdMaxS: 11,
+    },
   },
   blocks,
   lights: [
@@ -128,4 +157,6 @@ writeFileSync(
   'src/data/rooms/boss4.json',
   JSON.stringify(room, null, 2) + '\n',
 );
-console.log(`boss4: ${columns.length} kolumn, ${blocks.length} bloków`);
+console.log(
+  `boss4: ${columns.length} kolumn, ${cells.length} pól filarów, ${blocks.length} bloków`,
+);

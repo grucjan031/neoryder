@@ -3245,5 +3245,7 @@ Tarcze idą przez `DamageSystem.addGuard` (pochłaniają obrażenia gracza, nie 
 // BossPattern { kind: 'sweep', rangeM, arcDeg, durationS, halfWidthM, tickS, burnS } — obracany strumień ognia.
 // drone.kamikaze.burnS — wybuch zarodnika podpala; BlastSpec.burnS przekazuje status trafionym.
 // EnemySnapshot.jet — stan strumienia (łuk, bieżący kierunek, długość do osłony); EnemySnapshot.pools — ogień na podłodze.
-// roomSchema simulation.variant: 'infected', simulation.columns: { x, z, heightM }[] (sam render; kolizja z bloków).
+// roomSchema simulation.variant: 'infected', simulation.columns: { x, z, heightM }[] (sam render; kolizja z bloków),
+// simulation.outline: 'circle' | 'hex', simulation.risers { cells, count, warnS, moveS, holdMinS, holdMaxS }.
+// RiserField (src/world/risers.ts): step(dt, occupants), states → SimulationVoid.setRisers(states).
 ```

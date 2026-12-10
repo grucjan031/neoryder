@@ -233,6 +233,26 @@ export const roomSchema = z
         hexRadiusM: positive,
         /** Boss4: symulacja zajęta przez wirusa (ogień, lawa w otchłani). */
         variant: z.enum(['infected']).optional(),
+        /** Boss4: zarys areny; `hex` to sześciokąt o apotemie `arenaRadiusM`. */
+        outline: z.enum(['circle', 'hex']).optional(),
+        /** Boss4: heksy, które co jakiś czas wysuwają się z podłogi (`src/world/risers.ts`). */
+        risers: z
+          .object({
+            cells: z
+              .array(
+                z
+                  .object({ x: z.number(), z: z.number(), heightM: positive })
+                  .strict(),
+              )
+              .min(1),
+            count: z.number().int().positive(),
+            warnS: positive,
+            moveS: positive,
+            holdMinS: positive,
+            holdMaxS: positive,
+          })
+          .strict()
+          .optional(),
         /** Boss4: wysunięte heksy (osłony); kolizję dają osobne ukryte bloki. */
         columns: z
           .array(

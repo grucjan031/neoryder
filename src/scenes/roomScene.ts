@@ -186,6 +186,7 @@ import { SingularitySystem } from '../combat/weapons/singularity';
 import { StunArcRenderer } from '../render/stunArcRenderer';
 import { BossArenaFx } from '../render/bossArenaFx';
 import { SimulationVoid } from '../render/simulationVoid';
+import { RiserField } from '../world/risers';
 import { BarrierRenderer } from '../render/barrierRenderer';
 import { LightningRenderer } from '../render/lightningRenderer';
 import { OrdnanceView } from '../vfx/ordnanceView';
@@ -351,6 +352,7 @@ export class RoomScene implements Scene {
   private atmosphere?: SceneAtmosphere;
   private dressing?: CityDressing;
   private simulationVoid?: SimulationVoid;
+  private risers?: RiserField;
   private simulationBossHp = NaN;
   private readonly geometries = new Set<BufferGeometry>();
   private readonly off: (() => void)[] = [];
@@ -627,6 +629,9 @@ export class RoomScene implements Scene {
         ...this.layout.simulation,
         ...(this.layout.simulation.columns
           ? { columns: this.layout.simulation.columns }
+          : {}),
+        ...(this.layout.simulation.risers
+          ? { riserCount: this.layout.simulation.risers.count }
           : {}),
         floorY: this.layout.playerSpawn.y,
         ...(entry ? { portal: entry.position } : {}),
@@ -957,6 +962,14 @@ export class RoomScene implements Scene {
         ctx.bus.on('metroDeparted', shake),
       );
     }
+    if (this.layout.simulation?.risers)
+      this.risers = new RiserField(
+        this.world,
+        this.layout.simulation.risers,
+        ctx.rng.fork('risers'),
+        this.layout.playerSpawn.y,
+        this.layout.simulation.hexRadiusM,
+      );
     this.hazards = new HazardSystem({
       bus: ctx.bus,
       damage: this.damage,
@@ -2323,6 +2336,13 @@ export class RoomScene implements Scene {
     this.synergies.step(pdt);
     this.damage.step(dt);
     this.hazards.step(dt);
+    if (this.risers) {
+      const occupants = [this.player.getState().position];
+      this.manager.forEach((e) => {
+        if (!e.removed) occupants.push(e.current.position);
+      });
+      this.risers.step(dt, occupants);
+    }
     if (!this.health.dead && !this.cleared) {
       const arena = this.conquest ?? this.assault ?? this.heist;
       if (arena) {
@@ -2669,6 +2689,7 @@ export class RoomScene implements Scene {
       const boss =
         this.boss && !this.boss.removed ? this.boss.current.position : null;
       this.simulationVoid.setBoss(boss);
+      if (this.risers) this.simulationVoid.setRisers(this.risers.states);
       this.simulationVoid.update(frameDt, this.ctx.camera);
     }
     this.lights.sync();
@@ -4029,6 +4050,7 @@ export class RoomScene implements Scene {
     this.aquariumView?.dispose();
     this.faunaView?.dispose();
     this.simulationVoid?.dispose();
+    this.risers?.dispose();
     this.inmateView?.dispose();
     if (this.disposed) return;
     this.disposed = true;

@@ -1732,21 +1732,6 @@
       "walkable": false
     },
     {
-      "material": "metal",
-      "position": {
-        "x": 18.5,
-        "y": 0.9,
-        "z": -24.2
-      },
-      "size": {
-        "x": 2.2,
-        "y": 1.8,
-        "z": 1.8
-      },
-      "visible": false,
-      "walkable": false
-    },
-    {
       "material": "neon_amber",
       "position": {
         "x": 18.5,
@@ -1776,21 +1761,6 @@
       "walkable": false
     },
     {
-      "material": "metal",
-      "position": {
-        "x": 22.8,
-        "y": 0.9,
-        "z": -24.2
-      },
-      "size": {
-        "x": 2.2,
-        "y": 1.8,
-        "z": 1.8
-      },
-      "visible": false,
-      "walkable": false
-    },
-    {
       "material": "neon_green",
       "position": {
         "x": 22.8,
@@ -1815,21 +1785,6 @@
         "x": 4,
         "y": 4.3,
         "z": 0.3
-      },
-      "visible": false,
-      "walkable": false
-    },
-    {
-      "material": "metal",
-      "position": {
-        "x": 27.1,
-        "y": 0.9,
-        "z": -24.2
-      },
-      "size": {
-        "x": 2.2,
-        "y": 1.8,
-        "z": 1.8
       },
       "visible": false,
       "walkable": false
@@ -4148,15 +4103,6 @@
       "yaw": 0
     },
     {
-      "model": "gol_captive",
-      "position": {
-        "x": 19,
-        "y": 0,
-        "z": -24.4
-      },
-      "yaw": -0.3
-    },
-    {
       "model": "gol_cage",
       "position": {
         "x": 22.8,
@@ -4166,15 +4112,6 @@
       "yaw": 0
     },
     {
-      "model": "gol_captive",
-      "position": {
-        "x": 22.400000000000002,
-        "y": 0,
-        "z": -24.4
-      },
-      "yaw": 0.2
-    },
-    {
       "model": "gol_cage",
       "position": {
         "x": 27.1,
@@ -4182,15 +4119,6 @@
         "z": -21.4
       },
       "yaw": 0
-    },
-    {
-      "model": "gol_captive",
-      "position": {
-        "x": 27.400000000000002,
-        "y": 0,
-        "z": -24.4
-      },
-      "yaw": 0.4
     },
     {
       "model": "gol_rail",

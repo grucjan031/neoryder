@@ -282,14 +282,6 @@ function north(k, placer) {
     const x = 18.5 + i * 4.3;
     k.deco('gol_cage', x, 0, front);
     box(k, x, 2.15, front, 4, 4.3, 0.3, 'metal', hidden);
-    k.deco(
-      'gol_captive',
-      x + [0.5, -0.4, 0.3][i],
-      0,
-      -24.4,
-      [-0.3, 0.2, 0.4][i],
-    );
-    box(k, x, 0.9, -24.2, 2.2, 1.8, 1.8, 'metal', hidden);
     box(
       k,
       x,

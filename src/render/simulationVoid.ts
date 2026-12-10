@@ -2,6 +2,7 @@ import {
   AdditiveBlending,
   BackSide,
   BoxGeometry,
+  BufferAttribute,
   BufferGeometry,
   Color,
   CylinderGeometry,
@@ -13,6 +14,8 @@ import {
   InstancedMesh,
   LineBasicMaterial,
   LineSegments,
+  MeshBasicMaterial,
+  RingGeometry,
   Matrix4,
   Mesh,
   Object3D,
@@ -31,6 +34,7 @@ import {
   Vector4,
 } from 'three';
 import type { Camera, Material } from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { tuning } from '../core/tuning';
 import { getLiteFx } from './fxMode';
 
@@ -42,6 +46,10 @@ export interface SimulationVoidOptions {
   portal?: { x: number; y: number; z: number };
   /** Boss4: zainfekowana symulacja — paleta ognia, własne tekstury i lawa zamiast siatki w otchłani. */
   variant?: 'infected';
+  /** Boss4: zarys areny (domyślnie koło). */
+  outline?: 'circle' | 'hex';
+  /** Boss4: ile wysuwanych heksów rysować naraz (`setRisers`). */
+  riserCount?: number;
   /** Boss4: wysunięte heksy podłogi (osłony), środek musi trafiać w środek heksa. */
   columns?: readonly { x: number; z: number; heightM: number }[];
 }
@@ -60,6 +68,16 @@ function cosmeticRandom(seed: number): () => number {
     t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
+}
+
+/** Odległość od środka w metryce zarysu areny (dla `hex` równa apotemie na krawędzi). */
+export function outlineDistance(
+  x: number,
+  z: number,
+  outline: 'circle' | 'hex' = 'circle',
+): number {
+  if (outline === 'circle') return Math.hypot(x, z);
+  return Math.max(Math.abs(z), Math.abs(x) * 0.8660254 + Math.abs(z) * 0.5);
 }
 
 const smooth = (x: number): number => {
@@ -538,6 +556,9 @@ export class SimulationVoid {
   private readonly abyss: Mesh;
   private readonly lava?: Mesh;
   private readonly columns?: InstancedMesh;
+  private readonly risers?: InstancedMesh;
+  private readonly riserWarn?: InstancedMesh;
+  private readonly capsids: { mesh: Mesh; spin: Vector3 }[] = [];
   private readonly ceiling: Mesh;
   private readonly megastructures: { obj: Object3D; spin: Vector3 }[] = [];
   private readonly rings: { mesh: Mesh; speed: number }[] = [];
@@ -678,7 +699,7 @@ export class SimulationVoid {
       for (let row = -rings; row <= rings; row++) {
         const x = Math.sqrt(3) * r * (q + row / 2);
         const z = 1.5 * r * row;
-        const d = Math.hypot(x, z);
+        const d = outlineDistance(x, z, opts.outline);
         if (d <= opts.arenaRadiusM + r * 0.3) placements.push({ x, z, rim: 0 });
         else {
           const rim = (d - opts.arenaRadiusM) / (r * 1.8);
@@ -729,6 +750,48 @@ export class SimulationVoid {
     this.root.add(this.floor);
 
     // --- wysunięte heksy (osłony): ten sam materiał, wierzch na wysokości kolumny
+    if (opts.riserCount) {
+      const riserGeometry = this.geometry(
+        new CylinderGeometry(r - t.tileGapM, r - t.tileGapM, 1, 6, 1),
+      );
+      riserGeometry.translate(0, -0.5, 0);
+      const data = new Float32Array(opts.riserCount * 2);
+      for (let i = 0; i < opts.riserCount; i++) data[i * 2] = rand() * 100;
+      riserGeometry.setAttribute(
+        'aTile',
+        new InstancedBufferAttribute(data, 2),
+      );
+      this.risers = new InstancedMesh(
+        riserGeometry,
+        this.floorMaterial,
+        opts.riserCount,
+      );
+      // Zapowiedź: pulsujący obrys heksa nad podłogą (wierzchołki w osi Z jak u płytek).
+      const warnGeometry = this.geometry(
+        new RingGeometry(r * 0.62, r - t.tileGapM, 6, 1),
+      );
+      warnGeometry.rotateX(-Math.PI / 2).rotateY(Math.PI / 2);
+      this.riserWarn = new InstancedMesh(
+        warnGeometry,
+        this.track(
+          new MeshBasicMaterial({
+            color: '#ffffff',
+            transparent: true,
+            depthWrite: false,
+            blending: AdditiveBlending,
+            toneMapped: false,
+            side: DoubleSide,
+          }),
+        ),
+        opts.riserCount,
+      );
+      for (const mesh of [this.risers, this.riserWarn]) {
+        mesh.count = 0;
+        mesh.frustumCulled = false;
+        this.root.add(mesh);
+      }
+      this.riserWarn.userData.noOutline = true;
+    }
     if (opts.columns?.length) {
       const columnGeometry = this.geometry(
         new CylinderGeometry(r - t.tileGapM, r - t.tileGapM, 1, 6, 1),
@@ -774,7 +837,7 @@ export class SimulationVoid {
         opts.arenaRadiusM + 0.3,
         opts.arenaRadiusM + 0.3,
         t.boundaryHeightM,
-        128,
+        opts.outline === 'hex' ? 6 : 128,
         1,
         true,
       ),
@@ -782,6 +845,10 @@ export class SimulationVoid {
     boundaryGeometry.translate(0, t.boundaryHeightM / 2, 0);
     const boundary = new Mesh(boundaryGeometry, this.boundaryMaterial);
     boundary.position.y = opts.floorY;
+    if (opts.outline === 'hex') {
+      boundary.scale.set(1 / 0.8660254, 1, 1 / 0.8660254);
+      boundary.rotation.y = Math.PI / 6;
+    }
     boundary.userData.noOutline = true;
     this.root.add(boundary);
 
@@ -948,6 +1015,8 @@ export class SimulationVoid {
     this.core.userData.noOutline = true;
     this.root.add(this.core);
 
+    if (opts.variant === 'infected') this.buildInfection(rand);
+
     // --- monolity
     const monolithCount = t.monolithCount;
     const monolithGeometry = this.geometry(new BoxGeometry(2.2, 1, 0.7));
@@ -1092,9 +1161,165 @@ export class SimulationVoid {
       if (
         child !== this.floor &&
         child !== this.monoliths &&
-        child !== this.columns
+        child !== this.columns &&
+        child !== this.risers
       )
         child.userData.noOutline = true;
+  }
+
+  /**
+   * Zainfekowana symulacja: zamiast rdzenia i pierścieni z boss1 wisi nad areną wielki płonący kapsyd
+   * wirusa, a w oddali dryfują mniejsze. Linie megastruktur gasną do ledwie widocznych.
+   */
+  private buildInfection(rand: () => number): void {
+    const t = this.t;
+    this.core.visible = false;
+    for (const ring of this.rings) ring.mesh.visible = false;
+    for (const m of this.megastructures)
+      ((m.obj as LineSegments).material as LineBasicMaterial).opacity = 0.12;
+    const material = this.shader(
+      /* glsl */ `
+        attribute vec3 aBary;
+        varying vec3 vBary;
+        varying vec3 vNormalW;
+        varying vec3 vWorld;
+        void main() {
+          vBary = aBary;
+          vNormalW = normalize(mat3(modelMatrix) * normal);
+          vec4 world = modelMatrix * vec4(position, 1.0);
+          vWorld = world.xyz;
+          gl_Position = projectionMatrix * viewMatrix * world;
+        }
+      `,
+      /* glsl */ `
+        ${commonGlsl}
+        uniform float uCapsidHeat;
+        uniform vec3 uGlass;
+        varying vec3 vBary;
+        varying vec3 vNormalW;
+        varying vec3 vWorld;
+        void main() {
+          float e = min(min(vBary.x, vBary.y), vBary.z);
+          float w = fwidth(e);
+          float seam = 1.0 - smoothstep(0.0, w * 1.5 + 0.004, e);
+          float pulse = 0.65 + 0.35 * sin(uTime * 1.7 + vWorld.y * 0.15);
+          float under = smoothstep(0.3, -0.9, vNormalW.y);
+          float facet = 0.6 + 0.4 * hash21(floor(vWorld.xz * 0.05) + floor(vNormalW.xy * 4.0));
+          vec3 col = vec3(0.035, 0.018, 0.03) * facet;
+          col += uViolet * under * 0.12;
+          col += uViolet * seam * pulse * 1.3 * uCapsidHeat;
+          col = mix(col, uLine * 0.4, uDerez * 0.5);
+          gl_FragColor = vec4(col, 1.0);
+          #include <colorspace_fragment>
+        }
+      `,
+      { uCapsidHeat: { value: 1 } },
+    );
+    material.userData.bloom = true;
+    const build = (radius: number) => {
+      const parts: BufferGeometry[] = [new IcosahedronGeometry(radius, 0)];
+      const ico = new IcosahedronGeometry(1, 0).getAttribute('position');
+      const seen = new Set<string>();
+      for (let i = 0; i < ico.count; i++) {
+        const v = new Vector3().fromBufferAttribute(ico, i);
+        const key = v
+          .toArray()
+          .map((n) => n.toFixed(2))
+          .join();
+        if (seen.has(key)) continue;
+        seen.add(key);
+        const spike = new CylinderGeometry(
+          radius * 0.03,
+          radius * 0.09,
+          radius * 0.55,
+          5,
+        ).translate(0, radius * 1.15, 0);
+        spike.applyQuaternion(
+          new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), v),
+        );
+        parts.push(spike);
+      }
+      const merged = mergeGeometries(
+        parts.map((g) => (g.index ? g.toNonIndexed() : g)),
+      );
+      const bary = new Float32Array(merged.getAttribute('position').count * 3);
+      for (let i = 0; i < bary.length / 3; i++) bary[i * 3 + (i % 3)] = 1;
+      merged.setAttribute('aBary', new BufferAttribute(bary, 3));
+      return this.geometry(merged);
+    };
+    const add = (radius: number, x: number, y: number, z: number) => {
+      const mesh = new Mesh(build(radius), material);
+      mesh.position.set(x, y, z);
+      mesh.rotation.set(rand() * 3, rand() * 3, rand() * 3);
+      mesh.frustumCulled = false;
+      mesh.userData.noOutline = true;
+      this.capsids.push({
+        mesh,
+        spin: new Vector3(rand() - 0.5, rand() - 0.5, rand() - 0.5)
+          .multiplyScalar(0.08)
+          .addScalar(0.02),
+      });
+      this.root.add(mesh);
+    };
+    add(t.coreRadiusM * 2.4, 0, this.opts.floorY + t.coreHeightM + 6, 0);
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * Math.PI * 2 + rand() * 0.5;
+      const d = 95 + rand() * 70;
+      add(
+        9 + rand() * 14,
+        Math.sin(a) * d,
+        this.opts.floorY + 15 + rand() * 45,
+        Math.cos(a) * d,
+      );
+    }
+  }
+
+  /** Boss4: wysuwane heksy (stan z `RiserField`). */
+  setRisers(
+    list: readonly {
+      x: number;
+      z: number;
+      heightM: number;
+      level: number;
+      warn: number;
+    }[],
+  ): void {
+    if (!this.risers || !this.riserWarn) return;
+    const q = new Quaternion();
+    let up = 0,
+      warn = 0;
+    const color = new Color();
+    for (const r of list) {
+      if (r.level > 0.001 && up < this.risers.instanceMatrix.count) {
+        const h = r.level * r.heightM;
+        this.matrix.compose(
+          this.tmpPos.set(r.x, this.opts.floorY + h, r.z),
+          q,
+          new Vector3(1, h + this.t.tileHeightM, 1),
+        );
+        this.risers.setMatrixAt(up++, this.matrix);
+      }
+      if (r.warn > 0 && warn < this.riserWarn.instanceMatrix.count) {
+        const pulse = 0.5 + 0.5 * Math.sin(this.timeS * (8 + r.warn * 18));
+        this.matrix.compose(
+          this.tmpPos.set(r.x, this.opts.floorY + 0.04, r.z),
+          q,
+          this.unitScale,
+        );
+        this.riserWarn.setMatrixAt(warn, this.matrix);
+        color
+          .set(this.t.amberColor)
+          .lerp(new Color(this.t.lineColor), r.warn)
+          .multiplyScalar(0.4 + 1.4 * r.warn * pulse);
+        this.riserWarn.setColorAt(warn++, color);
+      }
+    }
+    this.risers.count = up;
+    this.riserWarn.count = warn;
+    this.risers.instanceMatrix.needsUpdate = true;
+    this.riserWarn.instanceMatrix.needsUpdate = true;
+    if (this.riserWarn.instanceColor)
+      this.riserWarn.instanceColor.needsUpdate = true;
   }
 
   /** Fala skanu od punktu (start walki, zmiana fazy, porażka bossa). */
@@ -1232,6 +1457,11 @@ export class SimulationVoid {
     }
     for (const ring of this.rings)
       ring.mesh.rotation.z += ring.speed * dt * (1 + this.glitch * 3);
+    for (const c of this.capsids) {
+      c.mesh.rotation.x += c.spin.x * dt;
+      c.mesh.rotation.y += c.spin.y * dt;
+      c.mesh.rotation.z += c.spin.z * dt;
+    }
 
     const corePulse =
       1 + (this.scanAgeS >= 0 ? Math.max(0, 1 - this.scanAgeS) * 0.6 : 0);
@@ -1391,6 +1621,8 @@ export class SimulationVoid {
     this.floor.dispose();
     this.monoliths.dispose();
     this.columns?.dispose();
+    this.risers?.dispose();
+    this.riserWarn?.dispose();
     this.voxels?.dispose();
     this.streams?.dispose();
   }

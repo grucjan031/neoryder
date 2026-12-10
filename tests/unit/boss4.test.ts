@@ -2,7 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { enemyDefinitions } from '../../src/enemies/registry';
 import { roomDefinitions } from '../../src/world/rooms';
 import { bulwarSector, kuroganeSector } from '../../src/world/sectors';
-import { SimulationVoid } from '../../src/render/simulationVoid';
+import {
+  SimulationVoid,
+  outlineDistance,
+} from '../../src/render/simulationVoid';
 import { infernexPose } from '../../src/render/infernexPose';
 import type { EnemySnapshot } from '../../src/enemies/types';
 
@@ -33,12 +36,13 @@ describe('boss4 — Zainfekowana symulacja', () => {
     );
   });
 
-  it('kolumny leżą na arenie, z dala od startu gracza i spawnu bossa', () => {
+  it('pola wysuwanych filarów leżą na arenie, z dala od startu gracza i spawnu bossa', () => {
     const room = roomDefinitions.get('boss4')!;
-    const columns = room.simulation!.columns!;
-    expect(columns.length).toBeGreaterThan(10);
-    for (const c of columns) {
-      expect(Math.hypot(c.x, c.z)).toBeLessThan(room.simulation!.arenaRadiusM);
+    const sim = room.simulation!;
+    expect(sim.outline).toBe('hex');
+    expect(sim.risers!.cells.length).toBeGreaterThan(50);
+    for (const c of [...sim.risers!.cells, ...(sim.columns ?? [])]) {
+      expect(outlineDistance(c.x, c.z, 'hex')).toBeLessThan(sim.arenaRadiusM);
       expect(
         Math.hypot(c.x - room.playerSpawn.x, c.z - room.playerSpawn.z),
       ).toBeGreaterThan(2);
@@ -52,8 +56,11 @@ describe('boss4 — Zainfekowana symulacja', () => {
       hexRadiusM: 1.25,
       floorY: 0,
       variant: 'infected',
+      outline: 'hex',
+      riserCount: 2,
       columns: [{ x: 0, z: 3.75, heightM: 3.2 }],
     });
+    view.setRisers([{ x: 2, z: 0, heightM: 3.2, level: 0.5, warn: 0.3 }]);
     view.update(1 / 60);
     view.dispose();
     const base = {
