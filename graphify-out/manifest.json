@@ -2346,9 +2346,9 @@
     "semantic_hash": ""
   },
   "src/scenes/roomScene.ts": {
-    "mtime": 1796936897.3950183,
-    "seen": 1796937018.8212106,
-    "ast_hash": "1439ad819020d320c05053cc2ddda0cd",
+    "mtime": 1796941801.6063104,
+    "seen": 1796941925.0800447,
+    "ast_hash": "7526b21479520f401fddbf7e78b2405f",
     "semantic_hash": ""
   },
   "src/scenes/roomTest.ts": {
@@ -2874,9 +2874,9 @@
     "semantic_hash": ""
   },
   "src/world/roomSchema.ts": {
-    "mtime": 1796936897.3960176,
-    "seen": 1796937018.8214352,
-    "ast_hash": "1367bab9a3c707bbfea3306b76f88ba0",
+    "mtime": 1796941801.607311,
+    "seen": 1796941925.0803192,
+    "ast_hash": "d7c4d55f9faea23293b4551d694ea86c",
     "semantic_hash": ""
   },
   "src/world/rooms.ts": {
@@ -4548,9 +4548,9 @@
     "semantic_hash": ""
   },
   "docs/api.md": {
-    "mtime": 1796936897.3780184,
-    "seen": 1796937018.8229935,
-    "ast_hash": "4887f563ee3e1e54375b936699bf2b13",
+    "mtime": 1796941801.6013114,
+    "seen": 1796941925.0821562,
+    "ast_hash": "8da221730be48e9898065a9a66c6d1aa",
     "semantic_hash": ""
   },
   "docs/assets.md": {
@@ -37860,9 +37860,9 @@
     "semantic_hash": ""
   },
   "src/render/simulationVoid.ts": {
-    "mtime": 1796936897.3940194,
-    "seen": 1796937018.8211288,
-    "ast_hash": "2d7f078d54119433cb3ff321f72cb7fc",
+    "mtime": 1796941801.605312,
+    "seen": 1796941925.0798929,
+    "ast_hash": "3327a429d59e138c5255ced5c197d5e3",
     "semantic_hash": ""
   },
   "tests/unit/boss1.test.ts": {
@@ -42036,9 +42036,9 @@
     "semantic_hash": ""
   },
   "src/data/rooms/boss3.json": {
-    "mtime": 1796931086.494087,
-    "seen": 1796931207.1614282,
-    "ast_hash": "60c30db49927c6e63cb16a30590ba2d5",
+    "mtime": 1796941801.603314,
+    "seen": 1796941925.0788763,
+    "ast_hash": "30aa5e65aa947acece56929f0a428cb2",
     "semantic_hash": ""
   },
   "src/data/themes/goliatLab.json": {
@@ -42078,9 +42078,9 @@
     "semantic_hash": ""
   },
   "tools/arenas/run/boss3.mjs": {
-    "mtime": 1796931086.508087,
-    "seen": 1796931207.16359,
-    "ast_hash": "c6ff4b84bb4832d0efca039a57e80f8d",
+    "mtime": 1796941801.6103127,
+    "seen": 1796941925.081727,
+    "ast_hash": "2af90fa8f03ab28c9fd4626d04aea1b5",
     "semantic_hash": ""
   },
   "tools/models/goliat.py": {
@@ -42240,9 +42240,9 @@
     "semantic_hash": ""
   },
   "src/data/rooms/boss4.json": {
-    "mtime": 1796936897.3860168,
-    "seen": 1796937018.8204012,
-    "ast_hash": "2ee81e7f24b2978f3f9000a43de52734",
+    "mtime": 1796941801.6043108,
+    "seen": 1796941925.0788782,
+    "ast_hash": "66e10611b7d8d5128ef2ed7bd6fc38bc",
     "semantic_hash": ""
   },
   "src/data/themes/infected.json": {
@@ -42276,21 +42276,21 @@
     "semantic_hash": ""
   },
   "tests/unit/boss4.test.ts": {
-    "mtime": 1796936897.3960176,
-    "seen": 1796937018.8216474,
-    "ast_hash": "62535ca171416cb09adb668c868c9ff3",
+    "mtime": 1796941801.6093128,
+    "seen": 1796941925.0805206,
+    "ast_hash": "b5018baf8fd7b1f8c0b2ef7b1d80936b",
     "semantic_hash": ""
   },
   "tools/arenas/run/boss4.mjs": {
-    "mtime": 1796936897.397018,
-    "seen": 1796937018.822721,
-    "ast_hash": "51e7360f1a095ae4d98458a89fb388c6",
+    "mtime": 1796941801.6103127,
+    "seen": 1796941925.081729,
+    "ast_hash": "3651fda9d5c7b7a2c371cd5fa2b6c609",
     "semantic_hash": ""
   },
   "tools/screens/boss4Shots.mjs": {
-    "mtime": 1796936897.398018,
-    "seen": 1796937018.8228655,
-    "ast_hash": "d5c52b1ffdda845bb51ae9660b0cc206",
+    "mtime": 1796941801.6113112,
+    "seen": 1796941925.0819716,
+    "ast_hash": "8e22734be0ee2ff734cc6e3d19911806",
     "semantic_hash": ""
   },
   "tools/textures/comfyInf.py": {
@@ -42300,9 +42300,9 @@
     "semantic_hash": ""
   },
   "docs/maps/boss4.md": {
-    "mtime": 1796936897.380018,
-    "seen": 1796937018.8230793,
-    "ast_hash": "0028e48e7d19d51a7dc73b7ad32ed4de",
+    "mtime": 1796941801.6023104,
+    "seen": 1796941925.0823019,
+    "ast_hash": "217c8c4510fa028bc7cb4fd2878647a9",
     "semantic_hash": ""
   },
   "public/assets/textures/sim/inf_floor_tile.webp": {
@@ -42330,9 +42330,15 @@
     "semantic_hash": ""
   },
   "public/assets/textures/sim/inf_void_sky.webp": {
-    "mtime": 1796936897.383018,
-    "seen": 1796937018.8274164,
-    "ast_hash": "c3d51bf9f676e889cc82d6438bb2e17a",
+    "mtime": 1796941801.6023104,
+    "seen": 1796941925.0873718,
+    "ast_hash": "1cc9ee665f05dcdfaa281361c03a8bd7",
+    "semantic_hash": ""
+  },
+  "src/world/risers.ts": {
+    "mtime": 1796941801.607311,
+    "seen": 1796941925.0803156,
+    "ast_hash": "044914f0d42a941e68e18325b9dcfe0a",
     "semantic_hash": ""
   },
   "package-lock.json": {
