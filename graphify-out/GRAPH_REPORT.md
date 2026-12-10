@@ -1,7 +1,7 @@
 # Graph Report - neoryder  (2026-12-10)
 
 ## Corpus Check
-- 2893 files · ~5,378,635 words
+- 2893 files · ~5,378,667 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 787 file(s) not represented in the graph (top: .glb 716, .css 42, (none) 9)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `36ba476b`
+- Built from commit: `9fff53b7`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -2184,7 +2184,7 @@ Nodes (5): S1-01 ADR 0008: misje i kampania, S1-02 Schemat danych misji, S1-03 S
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Vec3` connect `Vec3` to `HitSparks`, `MissionObjectives`, `scenes/run.ts`, `main.ts`, `Weapon`, `hubSchema.ts`, `SquadPresenter`, `SceneAtmosphere`, `RunState`, `LegendaryFxRenderer`, `HubScene`, `EnemyDependencies`, `dressingSchema.ts`, `EventBus`, `ambience.test.ts`, `elevatorCabin.ts`, `EscortTest`, `PropPhysicsSystem`, `.render`, `Boss`, `AudioBackend`, `bulletBlockers.ts`, `.step`, `ArenaSurfaceNavigation`, `rooms.ts`, `SynergySystem`, `mapAudit.ts`, `sub`, `ordnance.ts`, `PrototypeScene`, `simulator.ts`, `faunaView.ts`, `schema.ts`, `metro.ts`, `LevelDefinition`, `HideoutAmbience`, `mapAuditLayout.ts`, `enemyBatch.ts`, `batchStaticGeometry`, `hubArrival.ts`, `threatIndicator.ts`, `audioSystem.ts`, `scenes/hubNpcs.ts`, `BossArenaFx`, `LightningRenderer`, `roomScene.ts`, `GrabPower`, `RoomScene`, `Conquest`, `infernexView.ts`, `save.ts`, `railPayload.ts`, `Ally`, `events.ts`, `bulletBlockers.ts`, `.float`, `voice.test.ts`, `Arena`, `ambience.ts`, `ragdoll.ts`, `FppBladeFx`, `perception.ts`, `reachView.ts`, `PayloadTest`, `VoicePlayer`, `three`, `EscortMissionRoom`, `WaveDirector`, `ChorusMissionRoom`, `hub.ts`, `.getState`, `.dispose`, `Stats`, `bot/report.ts`, `PowerBase`, `Uplink`, `.sample`, `hubScene.test.ts`, `inmateView.ts`, `hubStationMarkers.ts`, `AudioSystem`?**
-  _High betweenness centrality (0.098) - this node is a cross-community bridge._
+  _High betweenness centrality (0.097) - this node is a cross-community bridge._
 - **Are the 17 inferred relationships involving `EventBus` (e.g. with `Architektura (obowiązuje każdego agenta)` and `4. Każdy pokój = nowy świat Rapier i nowa instancja sceny`) actually correct?**
   _`EventBus` has 17 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `neoryder-sim`, `ADR-0006`, `ADR-0003` to the rest of the system?**
