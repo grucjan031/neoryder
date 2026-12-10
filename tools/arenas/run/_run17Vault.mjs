@@ -71,16 +71,18 @@ function parapet(k, axis, at, a, b, y) {
       : box(k, at, y + yy, c, t, h, l + e, m, still);
   bar(0.47, 0.94, 0.26, STONE, 0);
   bar(0.99, 0.1, 0.36, BRASS, 0.06);
+  // Cokół zachodzi na krawędź płyty i kryje styk z parapetem.
+  bar(0, 0.2, 0.4, DARK, 0);
 }
 
 /** Ościeże z ciemnego kamienia i mosiężną listwą; ściana o grubości 0,4 m. */
-function portal(k, axis, at, c, w, y, h) {
+function portal(k, axis, at, c, w, y, h, top = y + h) {
   const b = (along, yy, sAlong, sy, depth, m) =>
     axis === 'x'
       ? box(k, along, yy, at, sAlong, sy, depth, m, still)
       : box(k, at, yy, along, depth, sy, sAlong, m, still);
   for (const s of [-1, 1]) {
-    b(c + s * (w / 2 + 0.13), y + h / 2, 0.3, h, 0.84, DARK);
+    b(c + s * (w / 2 + 0.13), (y + top) / 2, 0.3, top - y, 0.84, DARK);
     b(c + s * (w / 2 - 0.03), y + h / 2, 0.1, h - 0.04, 0.12, BRASS);
   }
   b(c, y + h + 0.13, w + 0.56, 0.3, 0.84, DARK);
@@ -189,12 +191,12 @@ function shell(k) {
   segmentedWall(k, 'z', 0, 2.4, 16, L, CELLAR, STEEL, [[10, 12.5, L, L + 2.6]]);
 
   // Ościeża i styki posadzek.
-  portal(k, 'x', 20.2, 0, 4, 0, 3.2);
-  portal(k, 'x', 2.2, 0, 6, 0, 4.2);
-  portal(k, 'x', -24.2, 0, 4, 0, 3.2);
+  portal(k, 'x', 20.2, 0, 4, 0, 3.2, LOW);
+  portal(k, 'x', 2.2, 0, 6, 0, 4.2, HIGH);
+  portal(k, 'x', -24.2, 0, 4, 0, 3.2, LOW);
   for (const s of [-1, 1]) {
-    portal(k, 'x', 2.2, s * 17.25, 2.5, 0, 2.8);
-    portal(k, 'z', s * 20.2, 12, 2.4, 0, 2.8);
+    portal(k, 'x', 2.2, s * 17.25, 2.5, 0, 2.8, HIGH);
+    portal(k, 'z', s * 20.2, 12, 2.4, 0, 2.8, LOW);
     joint(k, 2.5, s * 17.25, 0, 2.2);
     joint(k, 2.5, s * 20.2, 0, 12, Q);
     joint(k, 3.5, s * 16, 0, 0.18, Q);
@@ -207,8 +209,8 @@ function shell(k) {
       0.4,
     );
   }
-  portal(k, 'x', 2.2, -10.5, 3, L, 2.8);
-  portal(k, 'z', 0, 11.25, 2.5, L, 2.6);
+  portal(k, 'x', 2.2, -10.5, 3, L, 2.8, CELLAR);
+  portal(k, 'z', 0, 11.25, 2.5, L, 2.6, CELLAR);
   joint(k, 6, 0, 0, 2.2);
   joint(k, 4, 0, 0, 20.2);
   joint(k, 4, 0, 0, -24.2);
@@ -231,7 +233,48 @@ function shell(k) {
   k.rainShelters.push({ position: vec(0, 1, -2), size: vec(64, 18, 70) });
 }
 
+/** Listwy na licach wysokich ścian nad ościeżami: kryją styki nadproży do stropu. */
+function seams(k) {
+  const strip = (axis, face, n, along, y0, y1) =>
+    axis === 'x'
+      ? box(
+          k,
+          along,
+          (y0 + y1) / 2,
+          face + n * 0.11,
+          0.3,
+          y1 - y0,
+          0.22,
+          DARK,
+          still,
+        )
+      : box(
+          k,
+          face + n * 0.11,
+          (y0 + y1) / 2,
+          along,
+          0.22,
+          y1 - y0,
+          0.3,
+          DARK,
+          still,
+        );
+  for (const s of [-1, 1]) {
+    strip('x', 20, -1, s * 2.13, LOW, HIGH);
+    strip('x', -24, 1, s * 2.13, LOW, HIGH);
+    strip('x', 30, -1, s * 2.28, 0, LOW);
+    strip('x', -34, 1, s * 2.28, 0, LOW);
+    for (const z of [10.67, 13.33]) strip('z', s * 20, -s, z, LOW, HIGH);
+  }
+  // Styki otworów dolnego poziomu biegną przez całą wysokość ściany.
+  for (const x of [-12, 12.1]) strip('x', 2, -1, x, 0, HIGH);
+  for (const x of [-12, -9, 8.9, 12.1]) strip('x', 2.4, 1, x, 0, HIGH);
+  for (const x of [-12.13, -8.87]) strip('x', 2, -1, x, CELLAR, -0.4);
+  for (const x of [8.87, 12.13]) strip('x', 2, -1, x, L + 3.5, -0.4);
+}
+
 function crypt(k) {
+  seams(k);
   // Schody południowe w dół na północ, północne z balkonu na boki.
   const run = 12;
   for (const s of [-1, 1]) {
@@ -323,6 +366,19 @@ function crypt(k) {
       k.light(s * 7.8, L + 1.9, z, COLOR.blue, 7, 5, { floorY: L });
     }
   }
+  // Słupki w narożach balustrad.
+  for (const s of [-1, 1])
+    for (const [x, z] of [
+      [3, -17.13],
+      [3, -19.87],
+      [12, -1.37],
+      [15, -1.37],
+      [16.13, -1.37],
+      [16.13, -19.87],
+    ]) {
+      box(k, s * x, 0.5, z, 0.46, 1.24, 0.46, DARK, still);
+      box(k, s * x, 1.16, z, 0.54, 0.1, 0.54, BRASS, still);
+    }
   box(k, 0, -0.4 + (L + 0.4) / 2, -17.6, 5.9, -0.4 - L, 1, STONE, still);
   parapet(k, 'x', -17.13, -3, 3, 0);
   // Ołtarz pod balkonem: plan krypty w mosiężnej ramie między kinkietami.
@@ -361,7 +417,7 @@ function crypt(k) {
   framed(k, 'vlt_portrait_founder', -8, 3, -24, 2, 3, 0);
   framed(k, 'vlt_portrait_colonel', 8, 3, -24, 2, 3, 0);
   for (const x of [-11, -5, 5, 11]) k.deco('vlt_sconce', x, 2.6, -24, 0);
-  for (const x of [-12, -6, 6, 12]) k.deco('vlt_sconce', x, 2.6, 2, PI);
+  for (const x of [-10.8, -6, 6, 10.8]) k.deco('vlt_sconce', x, 2.6, 2, PI);
   for (const s of [-1, 1])
     k.light(s * 8, 2.6, -22.4, COLOR.warm, 14, 8, { floorY: 0 });
   for (const s of [-1, 1])
