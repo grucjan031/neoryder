@@ -1116,6 +1116,51 @@
     "bump": 0,
     "wetness": 0
   },
+  "bio_floor_white": {
+    "texture": "bio_floor_white",
+    "scale": 0.3,
+    "tint": "#c8ccd0",
+    "roughness": 0.35,
+    "metalness": 0,
+    "bump": 0.15,
+    "wetness": 0.2
+  },
+  "bio_floor_overgrown": {
+    "texture": "bio_floor_overgrown",
+    "scale": 0.3,
+    "tint": "#a8b0a4",
+    "roughness": 0.8,
+    "metalness": 0,
+    "bump": 0.35,
+    "wetness": 0.3
+  },
+  "bio_wall_panel": {
+    "texture": "bio_wall_panel",
+    "scale": 0.3,
+    "tint": "#c4c8cc",
+    "roughness": 0.4,
+    "metalness": 0.1,
+    "bump": 0.2,
+    "wetness": 0
+  },
+  "bio_wall_overgrown": {
+    "texture": "bio_wall_overgrown",
+    "scale": 0.3,
+    "tint": "#a0a89c",
+    "roughness": 0.85,
+    "metalness": 0,
+    "bump": 0.4,
+    "wetness": 0.2
+  },
+  "bio_resin": {
+    "texture": "bio_resin",
+    "scale": 0.4,
+    "tint": "#a0a088",
+    "roughness": 0.3,
+    "metalness": 0,
+    "bump": 0.4,
+    "wetness": 0.6
+  },
   "lux_gym_rubber": {
     "texture": "lux_gym_rubber",
     "scale": 0.3,

@@ -5500,5 +5500,125 @@
     "subject": "modern abstract framed painting in amber, violet and deep blue tones with gold frame, luxury interior art",
     "prompt": "Use case: stylized-concept. Asset type: lux_resident_art, 768x1024 game texture. Primary request: modern abstract framed painting in amber, violet and deep blue tones with gold frame, luxury interior art, with no text, letters, logos, or signage. Isolated artwork on a genuinely transparent background, contained inside the canvas with clear transparent margins. Stylized Neon Noir game texture, readable painted shapes, crisp legible text exactly as quoted. Strictly NO red, cyan, turquoise, pink or magenta. Format portrait 3:4.",
     "set": "lux"
+  },
+  {
+    "id": "bio_floor_white",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Biała podłoga laboratorium",
+    "subject": "clean white and pale grey epoxy lab floor tiles with thin dark seams and subtle scuffs, sterile",
+    "prompt": "Use case: stylized-concept. Asset type: bio_floor_white. Primary request: clean white and pale grey epoxy lab floor tiles with thin dark seams and subtle scuffs, sterile. Orthographic front-on, seamless 1024x1024 full bleed, tileable both axes, flat even light. Stylized Neon Noir readable painted shapes. No perspective, objects, text, frame or watermark. Strictly NO red, cyan, turquoise, pink or magenta.",
+    "set": "bio"
+  },
+  {
+    "id": "bio_floor_overgrown",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Podłoga przerośnięta",
+    "subject": "white lab floor tiles cracked and overgrown with dark green moss, thin roots and fungus patches spreading through the seams",
+    "prompt": "Use case: stylized-concept. Asset type: bio_floor_overgrown. Primary request: white lab floor tiles cracked and overgrown with dark green moss, thin roots and fungus patches spreading through the seams. Orthographic front-on, seamless 1024x1024 full bleed, tileable both axes, flat even light. Stylized Neon Noir readable painted shapes. No perspective, objects, text, frame or watermark. Strictly NO red, cyan, turquoise, pink or magenta.",
+    "set": "bio"
+  },
+  {
+    "id": "bio_wall_panel",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Panele ścienne laboratorium",
+    "subject": "white and dark grey modular lab wall panels with recessed seams, small vents and label strips, sterile futuristic",
+    "prompt": "Use case: stylized-concept. Asset type: bio_wall_panel. Primary request: white and dark grey modular lab wall panels with recessed seams, small vents and label strips, sterile futuristic. Orthographic front-on, seamless 1024x1024 full bleed, tileable both axes, flat even light. Stylized Neon Noir readable painted shapes. No perspective, objects, text, frame or watermark. Strictly NO red, cyan, turquoise, pink or magenta.",
+    "set": "bio"
+  },
+  {
+    "id": "bio_wall_overgrown",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Ściana zarośnięta",
+    "subject": "dark grey lab wall panels overrun by organic growth: veiny roots, moss, glossy fungal nodules in muted olive and deep green, a few pale bioluminescent spots in soft amber",
+    "prompt": "Use case: stylized-concept. Asset type: bio_wall_overgrown. Primary request: dark grey lab wall panels overrun by organic growth: veiny roots, moss, glossy fungal nodules in muted olive and deep green, a few pale bioluminescent spots in soft amber. Orthographic front-on, seamless 1024x1024 full bleed, tileable both axes, flat even light. Stylized Neon Noir readable painted shapes. No perspective, objects, text, frame or watermark. Strictly NO red, cyan, turquoise, pink or magenta.",
+    "set": "bio"
+  },
+  {
+    "id": "bio_resin",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Żywica biologiczna",
+    "subject": "glossy organic resin membrane surface with vein patterns in deep olive and dark amber, wet sheen, alien biological tissue",
+    "prompt": "Use case: stylized-concept. Asset type: bio_resin. Primary request: glossy organic resin membrane surface with vein patterns in deep olive and dark amber, wet sheen, alien biological tissue. Orthographic front-on, seamless 1024x1024 full bleed, tileable both axes, flat even light. Stylized Neon Noir readable painted shapes. No perspective, objects, text, frame or watermark. Strictly NO red, cyan, turquoise, pink or magenta.",
+    "set": "bio"
+  },
+  {
+    "id": "bio_iskra_terminal",
+    "category": "screens",
+    "width": 1024,
+    "height": 576,
+    "description": "Terminal: SUBJECT ISKRA",
+    "subject": "lab terminal screen: header 'KUROGANE ARMS — GENOM', large warm white text 'SUBJECT ISKRA – CLASSIFICATION UNKNOWN', DNA helix outline in amber, line 'DOPASOWANIE: 0.00% — BRAK WZORCA', violet glitch",
+    "prompt": "Use case: stylized-concept. Asset type: bio_iskra_terminal, 1024x576 screen texture. Primary request: lab terminal screen: header 'KUROGANE ARMS — GENOM', large warm white text 'SUBJECT ISKRA – CLASSIFICATION UNKNOWN', DNA helix outline in amber, line 'DOPASOWANIE: 0.00% — BRAK WZORCA', violet glitch. Full-bleed screen content filling the whole canvas edge to edge, no device bezel, no perspective. Stylized Neon Noir UI, crisp legible text exactly as quoted. Strictly NO red, cyan, turquoise, pink or magenta. Format 16:9.",
+    "set": "bio"
+  },
+  {
+    "id": "bio_growth_monitor",
+    "category": "screens",
+    "width": 1024,
+    "height": 576,
+    "description": "Monitor hodowli",
+    "subject": "bioreactor monitoring screen: rows of green waveforms and amber percentages, labels 'ZBIORNIK 04 — AKTYWNOŚĆ', 'TEMP 37,2', 'TĘTNO WYKRYTO', small organism silhouette",
+    "prompt": "Use case: stylized-concept. Asset type: bio_growth_monitor, 1024x576 screen texture. Primary request: bioreactor monitoring screen: rows of green waveforms and amber percentages, labels 'ZBIORNIK 04 — AKTYWNOŚĆ', 'TEMP 37,2', 'TĘTNO WYKRYTO', small organism silhouette. Full-bleed screen content filling the whole canvas edge to edge, no device bezel, no perspective. Stylized Neon Noir UI, crisp legible text exactly as quoted. Strictly NO red, cyan, turquoise, pink or magenta. Format 16:9.",
+    "set": "bio"
+  },
+  {
+    "id": "bio_project_eden",
+    "category": "posters",
+    "width": 768,
+    "height": 1024,
+    "description": "Dokument PROJECT EDEN",
+    "subject": "classified lab document page: header 'KUROGANE ARMS — ŚCIŚLE TAJNE', big title 'PROJECT EDEN', lines of text, a leaf-and-helix logo, amber 'ZATWIERDZONO' stamp, off-white paper",
+    "prompt": "Use case: stylized-concept. Asset type: bio_project_eden, 768x1024 game texture. Primary request: classified lab document page: header 'KUROGANE ARMS — ŚCIŚLE TAJNE', big title 'PROJECT EDEN', lines of text, a leaf-and-helix logo, amber 'ZATWIERDZONO' stamp, off-white paper. Isolated artwork on a genuinely transparent background, contained inside the canvas with clear transparent margins. Stylized Neon Noir game texture, readable painted shapes, crisp legible text exactly as quoted. Strictly NO red, cyan, turquoise, pink or magenta. Format portrait 3:4.",
+    "set": "bio"
+  },
+  {
+    "id": "bio_never_life",
+    "category": "posters",
+    "width": 768,
+    "height": 768,
+    "description": "Notatka: WE WERE NEVER SUPPOSED TO CREATE LIFE",
+    "subject": "handwritten note on a torn lab notebook page: 'WE WERE NEVER SUPPOSED TO CREATE LIFE' in shaky blue ink, coffee ring stain, pale paper",
+    "prompt": "Use case: stylized-concept. Asset type: bio_never_life, 768x768 game texture. Primary request: handwritten note on a torn lab notebook page: 'WE WERE NEVER SUPPOSED TO CREATE LIFE' in shaky blue ink, coffee ring stain, pale paper. Isolated artwork on a genuinely transparent background, contained inside the canvas with clear transparent margins. Stylized Neon Noir game texture, readable painted shapes, crisp legible text exactly as quoted. Strictly NO red, cyan, turquoise, pink or magenta. Format square 1:1.",
+    "set": "bio"
+  },
+  {
+    "id": "bio_nature_way",
+    "category": "posters",
+    "width": 1024,
+    "height": 512,
+    "description": "Napis: NATURE ALWAYS FINDS A WAY",
+    "subject": "words 'NATURE ALWAYS FINDS A WAY' grown out of living moss and thin roots shaped as letters on a wall, deep green with soft amber glowing spores",
+    "prompt": "Use case: stylized-concept. Asset type: bio_nature_way, 1024x512 game texture. Primary request: words 'NATURE ALWAYS FINDS A WAY' grown out of living moss and thin roots shaped as letters on a wall, deep green with soft amber glowing spores. Isolated artwork on a genuinely transparent background, contained inside the canvas with clear transparent margins. Stylized Neon Noir game texture, readable painted shapes, crisp legible text exactly as quoted. Strictly NO red, cyan, turquoise, pink or magenta. Format landscape 2:1.",
+    "set": "bio"
+  },
+  {
+    "id": "bio_run3_memo",
+    "category": "posters",
+    "width": 768,
+    "height": 768,
+    "description": "Notatka o wcześniejszych testach",
+    "subject": "printed lab memo: header 'RAPORT PORÓWNAWCZY', text 'Wyniki zgodne z próbami z MAGAZYNU KUROGANE (run 3). Obiekty z pierwszej serii nie przeżyły.', small barcode, off-white paper with paper clip",
+    "prompt": "Use case: stylized-concept. Asset type: bio_run3_memo, 768x768 game texture. Primary request: printed lab memo: header 'RAPORT PORÓWNAWCZY', text 'Wyniki zgodne z próbami z MAGAZYNU KUROGANE (run 3). Obiekty z pierwszej serii nie przeżyły.', small barcode, off-white paper with paper clip. Isolated artwork on a genuinely transparent background, contained inside the canvas with clear transparent margins. Stylized Neon Noir game texture, readable painted shapes, crisp legible text exactly as quoted. Strictly NO red, cyan, turquoise, pink or magenta. Format square 1:1.",
+    "set": "bio"
+  },
+  {
+    "id": "bio_hazard_sign",
+    "category": "posters",
+    "width": 768,
+    "height": 512,
+    "description": "Znak zagrożenia biologicznego",
+    "subject": "industrial warning sign plate: biohazard symbol in black on amber background, text 'ZAGROŻENIE BIOLOGICZNE — STREFA B4', bolts in corners, slightly worn",
+    "prompt": "Use case: stylized-concept. Asset type: bio_hazard_sign, 768x512 game texture. Primary request: industrial warning sign plate: biohazard symbol in black on amber background, text 'ZAGROŻENIE BIOLOGICZNE — STREFA B4', bolts in corners, slightly worn. Isolated artwork on a genuinely transparent background, contained inside the canvas with clear transparent margins. Stylized Neon Noir game texture, readable painted shapes, crisp legible text exactly as quoted. Strictly NO red, cyan, turquoise, pink or magenta. Format 3:2.",
+    "set": "bio"
   }
 ]

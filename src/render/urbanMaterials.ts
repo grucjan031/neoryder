@@ -103,6 +103,14 @@ const blockKinds = [
   'blk_rug',
 ] as const;
 
+const bioLabKinds = [
+  'bio_floor_white',
+  'bio_floor_overgrown',
+  'bio_wall_panel',
+  'bio_wall_overgrown',
+  'bio_resin',
+] as const;
+
 const luxuryKinds = [
   'lux_gym_rubber',
   'lux_drywall',
@@ -320,6 +328,7 @@ const portLooks = z
       ...terminalKinds,
       ...marketKinds,
       ...luxuryKinds,
+      ...bioLabKinds,
       ...blockKinds,
       ...goliatKinds,
       ...clubKinds,
@@ -364,6 +373,7 @@ const portLooks = z
         ...terminalKinds,
         ...marketKinds,
         ...luxuryKinds,
+        ...bioLabKinds,
       ...blockKinds,
         'brk_floor_epoxy',
         'brk_wall_block',
@@ -429,6 +439,7 @@ export const urbanKinds = [
   ...terminalKinds,
   ...marketKinds,
   ...luxuryKinds,
+  ...bioLabKinds,
       ...blockKinds,
   ...goliatKinds,
   ...clubKinds,

@@ -5598,5 +5598,125 @@
     "dominantColor": "#071338",
     "description": "Obraz mieszkańców",
     "bytes": 983726
+  },
+  {
+    "id": "bio_floor_white",
+    "category": "surfaces",
+    "path": "surfaces/bio_floor_white.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#e5e8ed",
+    "description": "Biała podłoga laboratorium",
+    "bytes": 944224
+  },
+  {
+    "id": "bio_floor_overgrown",
+    "category": "surfaces",
+    "path": "surfaces/bio_floor_overgrown.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#d4d2dd",
+    "description": "Podłoga przerośnięta",
+    "bytes": 1531922
+  },
+  {
+    "id": "bio_wall_panel",
+    "category": "surfaces",
+    "path": "surfaces/bio_wall_panel.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#e2e5eb",
+    "description": "Panele ścienne laboratorium",
+    "bytes": 798958
+  },
+  {
+    "id": "bio_wall_overgrown",
+    "category": "surfaces",
+    "path": "surfaces/bio_wall_overgrown.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#373837",
+    "description": "Ściana zarośnięta",
+    "bytes": 1270796
+  },
+  {
+    "id": "bio_resin",
+    "category": "surfaces",
+    "path": "surfaces/bio_resin.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#463701",
+    "description": "Żywica biologiczna",
+    "bytes": 1110364
+  },
+  {
+    "id": "bio_iskra_terminal",
+    "category": "screens",
+    "path": "screens/bio_iskra_terminal.webp",
+    "width": 1024,
+    "height": 576,
+    "dominantColor": "#140125",
+    "description": "Terminal: SUBJECT ISKRA",
+    "bytes": 358810
+  },
+  {
+    "id": "bio_growth_monitor",
+    "category": "screens",
+    "path": "screens/bio_growth_monitor.webp",
+    "width": 1024,
+    "height": 576,
+    "dominantColor": "#032601",
+    "description": "Monitor hodowli",
+    "bytes": 250840
+  },
+  {
+    "id": "bio_project_eden",
+    "category": "posters",
+    "path": "posters/bio_project_eden.webp",
+    "width": 768,
+    "height": 1024,
+    "dominantColor": "#e1ceba",
+    "description": "Dokument PROJECT EDEN",
+    "bytes": 907172
+  },
+  {
+    "id": "bio_never_life",
+    "category": "posters",
+    "path": "posters/bio_never_life.webp",
+    "width": 768,
+    "height": 768,
+    "dominantColor": "#d8c5bc",
+    "description": "Notatka: WE WERE NEVER SUPPOSED TO CREATE LIFE",
+    "bytes": 663680
+  },
+  {
+    "id": "bio_nature_way",
+    "category": "posters",
+    "path": "posters/bio_nature_way.webp",
+    "width": 1024,
+    "height": 512,
+    "dominantColor": "#293602",
+    "description": "Napis: NATURE ALWAYS FINDS A WAY",
+    "bytes": 615150
+  },
+  {
+    "id": "bio_run3_memo",
+    "category": "posters",
+    "path": "posters/bio_run3_memo.webp",
+    "width": 768,
+    "height": 768,
+    "dominantColor": "#e7d6c6",
+    "description": "Notatka o wcześniejszych testach",
+    "bytes": 521242
+  },
+  {
+    "id": "bio_hazard_sign",
+    "category": "posters",
+    "path": "posters/bio_hazard_sign.webp",
+    "width": 768,
+    "height": 512,
+    "dominantColor": "#f99900",
+    "description": "Znak zagrożenia biologicznego",
+    "bytes": 379574
   }
 ]
