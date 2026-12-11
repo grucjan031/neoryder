@@ -82,8 +82,8 @@ export const tuning = {
     /** Plama krwi pod ciałem: ciemny, zgaszony bordo (czerwień jaskrawa należy do wrogów). */
     blood: {
       maxPools: 32,
-      sizeMinM: 1,
-      sizeMaxM: 1.8,
+      sizeMinM: 1.7,
+      sizeMaxM: 2.5,
       stretchMin: 0.8,
       stretchMax: 1.2,
       /** Opóźnienie po śmierci (ciało musi upaść) i czas wzrostu do pełnego rozmiaru. */
