@@ -123,6 +123,10 @@ const luxuryKinds = [
   'lux_drywall',
   'lux_wood_floor',
   'lux_wall_fabric',
+  'lux_marble_light',
+  'lux_plaster_warm',
+  'lux_oak_light',
+  'lux_carpet_warm',
 ] as const;
 
 const marketKinds = [

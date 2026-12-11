@@ -5760,5 +5760,45 @@
     "subject": "secret note tucked under a desk: handwritten 'Nie wszyscy tutaj są po ich stronie. Kod do archiwum: 0-ISKRA. — Iskra' in violet ink with a small spark symbol, pale paper",
     "prompt": "Use case: stylized-concept. Asset type: cmd_iskra_message, 768x768 game texture. Primary request: secret note tucked under a desk: handwritten 'Nie wszyscy tutaj są po ich stronie. Kod do archiwum: 0-ISKRA. — Iskra' in violet ink with a small spark symbol, pale paper. Isolated artwork on a genuinely transparent background, contained inside the canvas with clear transparent margins. Stylized Neon Noir game texture, readable painted shapes, crisp legible text exactly as quoted. Strictly NO red, cyan, turquoise, pink or magenta. Format square 1:1.",
     "set": "cmd"
+  },
+  {
+    "id": "lux_marble_light",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Jasny marmur",
+    "subject": "large polished warm white marble floor slabs with soft grey veining and thin brass seams, luxury penthouse",
+    "prompt": "Use case: stylized-concept. Asset type: lux_marble_light. Primary request: large polished warm white marble floor slabs with soft grey veining and thin brass seams, luxury penthouse. Orthographic front-on, seamless 1024x1024 full bleed, tileable both axes, flat even light. Stylized Neon Noir readable painted shapes. No perspective, objects, text, frame or watermark. Strictly NO red, cyan, turquoise, pink or magenta.",
+    "set": "lux2"
+  },
+  {
+    "id": "lux_plaster_warm",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Ciepły tynk",
+    "subject": "smooth warm ivory venetian plaster wall, very subtle tonal variation, elegant and clean, luxury apartment",
+    "prompt": "Use case: stylized-concept. Asset type: lux_plaster_warm. Primary request: smooth warm ivory venetian plaster wall, very subtle tonal variation, elegant and clean, luxury apartment. Orthographic front-on, seamless 1024x1024 full bleed, tileable both axes, flat even light. Stylized Neon Noir readable painted shapes. No perspective, objects, text, frame or watermark. Strictly NO red, cyan, turquoise, pink or magenta.",
+    "set": "lux2"
+  },
+  {
+    "id": "lux_oak_light",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Jasny dąb",
+    "subject": "light natural oak herringbone parquet floor, satin finish, warm beige tones, luxury apartment",
+    "prompt": "Use case: stylized-concept. Asset type: lux_oak_light. Primary request: light natural oak herringbone parquet floor, satin finish, warm beige tones, luxury apartment. Orthographic front-on, seamless 1024x1024 full bleed, tileable both axes, flat even light. Stylized Neon Noir readable painted shapes. No perspective, objects, text, frame or watermark. Strictly NO red, cyan, turquoise, pink or magenta.",
+    "set": "lux2"
+  },
+  {
+    "id": "lux_carpet_warm",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Ciepły dywan",
+    "subject": "plush warm grey-beige wall-to-wall carpet with subtle geometric weave, luxury lounge",
+    "prompt": "Use case: stylized-concept. Asset type: lux_carpet_warm. Primary request: plush warm grey-beige wall-to-wall carpet with subtle geometric weave, luxury lounge. Orthographic front-on, seamless 1024x1024 full bleed, tileable both axes, flat even light. Stylized Neon Noir readable painted shapes. No perspective, objects, text, frame or watermark. Strictly NO red, cyan, turquoise, pink or magenta.",
+    "set": "lux2"
   }
 ]

@@ -5858,5 +5858,45 @@
     "dominantColor": "#e4c7bb",
     "description": "Wiadomość od Iskry",
     "bytes": 554168
+  },
+  {
+    "id": "lux_marble_light",
+    "category": "surfaces",
+    "path": "surfaces/lux_marble_light.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#f9ecda",
+    "description": "Jasny marmur",
+    "bytes": 44296
+  },
+  {
+    "id": "lux_plaster_warm",
+    "category": "surfaces",
+    "path": "surfaces/lux_plaster_warm.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#f2deb9",
+    "description": "Ciepły tynk",
+    "bytes": 19400
+  },
+  {
+    "id": "lux_oak_light",
+    "category": "surfaces",
+    "path": "surfaces/lux_oak_light.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#e3ac68",
+    "description": "Jasny dąb",
+    "bytes": 180662
+  },
+  {
+    "id": "lux_carpet_warm",
+    "category": "surfaces",
+    "path": "surfaces/lux_carpet_warm.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#988767",
+    "description": "Ciepły dywan",
+    "bytes": 1905062
   }
 ]

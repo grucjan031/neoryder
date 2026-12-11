@@ -15,24 +15,23 @@ export const START_X = 0, EXIT_X = -3;
 const H = 3.6, HALL_H = 7.2, LOBBY_H = 4.8;
 const CONC = 'res_arch_concrete',
   OAK = 'lux_wood_floor', FABRIC = 'lux_wall_fabric', RUB = 'lux_gym_rubber',
-  TERRAZZO = 'mall_terrazzo_inlay', WHITE = 'blk_smart_wall',
-  PANEL = 'bio_wall_panel', STONE = 'blk_floor_terrazzo', HALLSTONE = 'bio_floor_white', LUXCARPET = 'cmd_carpet';
+  PANEL = 'bio_wall_panel', PLASTER = 'lux_plaster_warm', MARBLE_L = 'lux_marble_light', OAK_L = 'lux_oak_light', CARPET_W = 'lux_carpet_warm';
 const WARM = '#ffd9a8';
 const CEIL = 'blk_white';
 
 export const ROOMS = {
-  lux: { r: [-30, -8, -20, -6], h: H, floor: OAK, name: 'Apartament penthouse' },
-  small: { r: [-8, 8, -20, -6], h: H, floor: 'blk_floor_wood', name: 'Kawalerka' },
-  family: { r: [8, 30, -20, -6], h: H, floor: TERRAZZO, name: 'Mieszkanie rodzinne' },
+  lux: { r: [-30, -8, -20, -6], h: H, floor: OAK_L, name: 'Apartament penthouse' },
+  small: { r: [-8, 8, -20, -6], h: H, floor: OAK_L, name: 'Kawalerka' },
+  family: { r: [8, 30, -20, -6], h: H, floor: OAK_L, name: 'Mieszkanie rodzinne' },
   gym: { r: [-30, -18, -6, 8], h: H, floor: RUB, name: 'Siłownia mieszkańców' },
-  commons: { r: [-18, -8, -6, 8], h: H, floor: LUXCARPET, name: 'Strefa wspólna' },
-  hall: { r: [-8, 8, -6, 8], h: HALL_H, floor: HALLSTONE, name: 'Hol' },
-  corridor: { r: [8, 18, -6, 8], h: H, floor: OAK, name: 'Korytarz apartamentów' },
+  commons: { r: [-18, -8, -6, 8], h: H, floor: CARPET_W, name: 'Strefa wspólna' },
+  hall: { r: [-8, 8, -6, 8], h: HALL_H, floor: MARBLE_L, name: 'Hol' },
+  corridor: { r: [8, 18, -6, 8], h: H, floor: OAK_L, name: 'Korytarz apartamentów' },
   reno: { r: [18, 30, -6, 8], h: H, floor: 'pst_floor_concrete', name: 'Apartament w remoncie' },
   rec: { r: [-30, -18, 8, 20], h: H, floor: OAK, name: 'Strefa rekreacyjna' },
   tech: { r: [-18, -8, 8, 20], h: H, floor: 'blm_floor_plate', name: 'Pomieszczenie techniczne' },
-  lobby: { r: [-8, 18, 8, 20], h: LOBBY_H, floor: STONE, name: 'Recepcja' },
-  admin: { r: [18, 30, 8, 20], h: H, floor: LUXCARPET, name: 'Administracja budynku' },
+  lobby: { r: [-8, 18, 8, 20], h: LOBBY_H, floor: MARBLE_L, name: 'Recepcja' },
+  admin: { r: [18, 30, 8, 20], h: H, floor: CARPET_W, name: 'Administracja budynku' },
 };
 
 const O = (axis, at, c, w, y1 = 2.9, y0 = 0) => ({ axis, at, c, w, y0, y1 });
@@ -44,12 +43,12 @@ const OPENINGS = [
   O('z', -8, 5.6, 2, 2.4, 0.9), O('z', 8, 4.5, 1.6, 2.4, 0.9),
 ];
 const WALLS = [
-  ['x', 8, -30, -8, H, PANEL], ['x', 8, -8, 8, HALL_H, WHITE], ['x', 8, 8, 18, H, WHITE], ['x', 8, 18, 30, H, WHITE],
-  ['x', -6, -30, -18, H, WHITE], ['x', -6, -18, -8, H, WHITE], ['x', -6, -8, 8, HALL_H, WHITE], ['x', -6, 8, 18, H, PANEL], ['x', -6, 18, 30, H, WHITE],
-  ['z', -18, -6, 8, H, PANEL], ['z', -18, 8, 20, H, PANEL],
-  ['z', -8, -20, -6, H, PANEL], ['z', -8, -6, 8, HALL_H, FABRIC], ['z', -8, 8, 20, LOBBY_H, PANEL],
-  ['z', 8, -20, -6, H, WHITE], ['z', 8, -6, 8, HALL_H, WHITE],
-  ['z', 18, -6, 8, H, WHITE], ['z', 18, 8, 20, LOBBY_H, PANEL],
+  ['x', 8, -30, -8, H, PANEL], ['x', 8, -8, 8, HALL_H, PLASTER], ['x', 8, 8, 18, H, PLASTER], ['x', 8, 18, 30, H, PLASTER],
+  ['x', -6, -30, -18, H, PLASTER], ['x', -6, -18, -8, H, PLASTER], ['x', -6, -8, 8, HALL_H, PLASTER], ['x', -6, 8, 18, H, PLASTER], ['x', -6, 18, 30, H, PLASTER],
+  ['z', -18, -6, 8, H, PLASTER], ['z', -18, 8, 20, H, PANEL],
+  ['z', -8, -20, -6, H, PLASTER], ['z', -8, -6, 8, HALL_H, FABRIC], ['z', -8, 8, 20, LOBBY_H, PLASTER],
+  ['z', 8, -20, -6, H, PLASTER], ['z', 8, -6, 8, HALL_H, PLASTER],
+  ['z', 18, -6, 8, H, PLASTER], ['z', 18, 8, 20, LOBBY_H, PLASTER],
 ];
 
 function wall(k, [axis, at, a, b, h, material]) {
@@ -249,6 +248,11 @@ function luxApartment(k) {
   k.deco('lux_suitcase', -20, 0, -9.4, 0.4);
   k.deco('blk_papers', -16, 0, -15, 2);
   decal(k, 'lux_resident_art', -14.6, 1.9, -6.17, 1.1, 1.5, PI);
+  against(k, 'lux', 'e', -7.9, 'res_wine_rack_wall');
+  against(k, 'lux', 's', -16.6, 'res_decor_shelf');
+  put(k, 'res_ottoman', -23.4, 0, -10.8, 0.4);
+  put(k, 'res_ottoman', -23.4, 0, -12.2, -0.3);
+  k.deco('res_table_lamp', -28.8, 0.6, -11.6, 0);
   ceilingLight(k, -22, -13, H, WARM, 5, 8);
   ceilingLight(k, -18.6, -17, H, WARM, 3.5, 6);
   ceilingLight(k, -14, -12, H, WARM, 4, 7);
@@ -380,8 +384,8 @@ function gym(k) {
   k.deco('blm_neon_tube_green', -18.17, 0, 6.2, -Q);
   decal(k, 'lux_monitoring', -18.17, 2.4, 1, 1.6, 0.9, -Q);
   ceilingLight(k, -24, -1, H, '#e8f0ff', 5, 8);
-  box(k, -28, 1.5, -5.83, 3, 2.2, 0.03, 'dc_mirror_tiles', still);
-  box(k, -21, 1.5, -5.83, 3.2, 2.2, 0.03, 'dc_mirror_tiles', still);
+  box(k, -28, 1.5, -5.83, 3, 2.2, 0.03, 'mtr_white', still);
+  box(k, -21, 1.5, -5.83, 3.2, 2.2, 0.03, 'mtr_white', still);
   put(k, 'lux_rower', -21.4, 0, 6, Q);
   put(k, 'lux_weight_bench', -22.6, 0, 5.0, 0);
   against(k, 'gym', 's', -27, 'lux_dumbbell_rack');
@@ -430,6 +434,12 @@ function recreation(k) {
   put(k, 'res_winter_garden_planter', -29.2, 0, 13.6, Q);
   ceilingLight(k, -24, 14, H, WARM, 5, 8);
   light(k, -27.6, 1.4, 18, COLOR.amber, 3, 4);
+  put(k, 'res_wine_barrel_rack', -28.9, 0, 16.4, Q);
+  put(k, 'dc_cocktail_table', -20.0, 0, 12.6, 0);
+  put(k, 'res_ottoman', -22.4, 0, 12.6, 0.3);
+  put(k, 'blk_floor_lamp', -19.0, 0, 9.2, 0);
+  put(k, 'res_arc_floor_lamp', -23.0, 0, 19.3, 0);
+  k.deco('res_wall_art_triptych', -28, 1.5, 8.25, 0);
   fixtureGrid(k, ROOMS.rec, 3, 2, 3);
   npc(k, 'luxResident', -23, 15.4, 0, 'dead');
 }

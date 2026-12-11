@@ -1224,6 +1224,42 @@
     "bump": 0.2,
     "wetness": 0.1
   },
+  "lux_marble_light": {
+    "texture": "lux_marble_light",
+    "scale": 0.38,
+    "tint": "#e4e0d8",
+    "roughness": 0.3,
+    "metalness": 0,
+    "bump": 0.1,
+    "wetness": 0
+  },
+  "lux_plaster_warm": {
+    "texture": "lux_plaster_warm",
+    "scale": 0.4,
+    "tint": "#e8e0d2",
+    "roughness": 0.9,
+    "metalness": 0,
+    "bump": 0.1,
+    "wetness": 0
+  },
+  "lux_oak_light": {
+    "texture": "lux_oak_light",
+    "scale": 0.3,
+    "tint": "#e0d0b8",
+    "roughness": 0.45,
+    "metalness": 0,
+    "bump": 0.2,
+    "wetness": 0
+  },
+  "lux_carpet_warm": {
+    "texture": "lux_carpet_warm",
+    "scale": 0.35,
+    "tint": "#c8bcae",
+    "roughness": 0.95,
+    "metalness": 0,
+    "bump": 0.2,
+    "wetness": 0
+  },
   "lux_wall_fabric": {
     "texture": "lux_wall_fabric",
     "scale": 0.35,
