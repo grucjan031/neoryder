@@ -1,0 +1,119 @@
+{
+  "set": "lux",
+  "tool": "built-in imagegen (Codex), sequential single-image calls",
+  "textures": [
+    {
+      "id": "lux_gym_rubber",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Gumowa podłoga siłowni",
+      "subject": "black rubber gym floor tiles with fine speckle, subtle seams between square tiles, faint scuffs",
+      "prompt": "Use case: stylized-concept. Asset type: lux_gym_rubber. Primary request: black rubber gym floor tiles with fine speckle, subtle seams between square tiles, faint scuffs. Orthographic front-on, seamless 1024x1024 full bleed, tileable both axes, flat even light. Stylized Neon Noir readable painted shapes. No perspective, objects, text, frame or watermark. Strictly NO red, cyan, turquoise, pink or magenta."
+    },
+    {
+      "id": "lux_drywall",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Płyty g-k w remoncie",
+      "subject": "unfinished drywall plasterboard wall under renovation, taped and plastered seams, pencil marks, patches of grey primer, dust",
+      "prompt": "Use case: stylized-concept. Asset type: lux_drywall. Primary request: unfinished drywall plasterboard wall under renovation, taped and plastered seams, pencil marks, patches of grey primer, dust. Orthographic front-on, seamless 1024x1024 full bleed, tileable both axes, flat even light. Stylized Neon Noir readable painted shapes. No perspective, objects, text, frame or watermark. Strictly NO red, cyan, turquoise, pink or magenta."
+    },
+    {
+      "id": "lux_wood_floor",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Ciemny parkiet",
+      "subject": "dark smoked oak wide-plank luxury floor, satin finish, subtle grain, tight seams",
+      "prompt": "Use case: stylized-concept. Asset type: lux_wood_floor. Primary request: dark smoked oak wide-plank luxury floor, satin finish, subtle grain, tight seams. Orthographic front-on, seamless 1024x1024 full bleed, tileable both axes, flat even light. Stylized Neon Noir readable painted shapes. No perspective, objects, text, frame or watermark. Strictly NO red, cyan, turquoise, pink or magenta."
+    },
+    {
+      "id": "lux_wall_fabric",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Tkanina ścienna",
+      "subject": "luxury upholstered wall panels in deep slate blue fabric with fine weave and thin brass seams",
+      "prompt": "Use case: stylized-concept. Asset type: lux_wall_fabric. Primary request: luxury upholstered wall panels in deep slate blue fabric with fine weave and thin brass seams. Orthographic front-on, seamless 1024x1024 full bleed, tileable both axes, flat even light. Stylized Neon Noir readable painted shapes. No perspective, objects, text, frame or watermark. Strictly NO red, cyan, turquoise, pink or magenta."
+    },
+    {
+      "id": "lux_tv_prison",
+      "category": "screens",
+      "width": 1024,
+      "height": 576,
+      "description": "TV: YOUR HOME IS YOUR PRISON",
+      "subject": "smart TV screen showing a calm luxury apartment advert glitching, large centered warm white text 'YOUR HOME IS YOUR PRISON', small amber subtitle 'KUROGANE LIVING — BEZPIECZNIE. ZAWSZE.', scan lines",
+      "prompt": "Use case: stylized-concept. Asset type: lux_tv_prison, 1024x576 screen texture. Primary request: smart TV screen showing a calm luxury apartment advert glitching, large centered warm white text 'YOUR HOME IS YOUR PRISON', small amber subtitle 'KUROGANE LIVING — BEZPIECZNIE. ZAWSZE.', scan lines. Full-bleed screen content filling the whole canvas edge to edge, no device bezel, no perspective. Stylized Neon Noir UI, crisp legible text exactly as quoted. Strictly NO red, cyan, turquoise, pink or magenta. Format 16:9."
+    },
+    {
+      "id": "lux_evac_alert",
+      "category": "screens",
+      "width": 1024,
+      "height": 576,
+      "description": "Terminal: alarm ewakuacyjny",
+      "subject": "home terminal UI with amber warning header 'ALARM EWAKUACYJNY — SEKTOR B', text lines 'Opuść mieszkanie natychmiast', 'Windy wyłączone', 'Drzwi zablokowane przez administratora', blinking amber triangle icon",
+      "prompt": "Use case: stylized-concept. Asset type: lux_evac_alert, 1024x576 screen texture. Primary request: home terminal UI with amber warning header 'ALARM EWAKUACYJNY — SEKTOR B', text lines 'Opuść mieszkanie natychmiast', 'Windy wyłączone', 'Drzwi zablokowane przez administratora', blinking amber triangle icon. Full-bleed screen content filling the whole canvas edge to edge, no device bezel, no perspective. Stylized Neon Noir UI, crisp legible text exactly as quoted. Strictly NO red, cyan, turquoise, pink or magenta. Format 16:9."
+    },
+    {
+      "id": "lux_monitoring",
+      "category": "screens",
+      "width": 1024,
+      "height": 576,
+      "description": "Ekran monitoringu mieszkańców",
+      "subject": "surveillance dashboard grid of 6 dim camera views of bedrooms and living rooms with sleeping residents silhouettes, header 'KUROGANE ARMS — MONITORING LOKATORÓW', small labels 'LOKAL 12A — SEN: 02:14', amber and violet UI",
+      "prompt": "Use case: stylized-concept. Asset type: lux_monitoring, 1024x576 screen texture. Primary request: surveillance dashboard grid of 6 dim camera views of bedrooms and living rooms with sleeping residents silhouettes, header 'KUROGANE ARMS — MONITORING LOKATORÓW', small labels 'LOKAL 12A — SEN: 02:14', amber and violet UI. Full-bleed screen content filling the whole canvas edge to edge, no device bezel, no perspective. Stylized Neon Noir UI, crisp legible text exactly as quoted. Strictly NO red, cyan, turquoise, pink or magenta. Format 16:9."
+    },
+    {
+      "id": "lux_watch_sleep",
+      "category": "posters",
+      "width": 1024,
+      "height": 512,
+      "description": "Napis: THEY WATCH YOU SLEEP",
+      "subject": "hastily scrawled marker and spray text on a wall 'THEY WATCH YOU SLEEP' with an eye symbol, warm white paint with violet shadow, drips",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: lux_watch_sleep, 1024x512 game texture. Primary request: hastily scrawled marker and spray text on a wall 'THEY WATCH YOU SLEEP' with an eye symbol, warm white paint with violet shadow, drips. Isolated artwork on a genuinely transparent background, contained inside the canvas with clear transparent margins. Stylized Neon Noir game texture, readable painted shapes, crisp legible text exactly as quoted. Strictly NO red, cyan, turquoise, pink or magenta. Format landscape 2:1."
+    },
+    {
+      "id": "lux_surveillance_doc",
+      "category": "posters",
+      "width": 768,
+      "height": 1024,
+      "description": "Dokument o monitoringu",
+      "subject": "printed confidential document page: header 'KUROGANE ARMS — POUFNE', title 'Program OKO DOMOWE: monitoring lokatorów', bullet text lines, an approval stamp in amber, off-white paper",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: lux_surveillance_doc, 768x1024 game texture. Primary request: printed confidential document page: header 'KUROGANE ARMS — POUFNE', title 'Program OKO DOMOWE: monitoring lokatorów', bullet text lines, an approval stamp in amber, off-white paper. Isolated artwork on a genuinely transparent background, contained inside the canvas with clear transparent margins. Stylized Neon Noir game texture, readable painted shapes, crisp legible text exactly as quoted. Strictly NO red, cyan, turquoise, pink or magenta. Format portrait 3:4."
+    },
+    {
+      "id": "lux_resistance_note",
+      "category": "posters",
+      "width": 768,
+      "height": 768,
+      "description": "Notatka ruchu oporu",
+      "subject": "small handwritten note on a torn sticky paper in Polish: 'Przekazałam plany szybów. Spotkanie w tunelu, 3:00. — R.' with a small spark doodle, blue ink on pale yellow paper",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: lux_resistance_note, 768x768 game texture. Primary request: small handwritten note on a torn sticky paper in Polish: 'Przekazałam plany szybów. Spotkanie w tunelu, 3:00. — R.' with a small spark doodle, blue ink on pale yellow paper. Isolated artwork on a genuinely transparent background, contained inside the canvas with clear transparent margins. Stylized Neon Noir game texture, readable painted shapes, crisp legible text exactly as quoted. Strictly NO red, cyan, turquoise, pink or magenta. Format square 1:1."
+    },
+    {
+      "id": "lux_iskra_collage",
+      "category": "posters",
+      "width": 1024,
+      "height": 512,
+      "description": "Kolekcja Iskry",
+      "subject": "wall collage of newspaper clippings, photos and printouts about a mysterious figure called ISKRA: headlines 'ISKRA ZNÓW WIDZIANA', 'KIM JEST ISKRA?', grainy silhouette photos, string lines and pins, a violet spark symbol drawn in marker",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: lux_iskra_collage, 1024x512 game texture. Primary request: wall collage of newspaper clippings, photos and printouts about a mysterious figure called ISKRA: headlines 'ISKRA ZNÓW WIDZIANA', 'KIM JEST ISKRA?', grainy silhouette photos, string lines and pins, a violet spark symbol drawn in marker. Isolated artwork on a genuinely transparent background, contained inside the canvas with clear transparent margins. Stylized Neon Noir game texture, readable painted shapes, crisp legible text exactly as quoted. Strictly NO red, cyan, turquoise, pink or magenta. Format landscape 2:1."
+    },
+    {
+      "id": "lux_resident_art",
+      "category": "posters",
+      "width": 768,
+      "height": 1024,
+      "description": "Obraz mieszkańców",
+      "subject": "modern abstract framed painting in amber, violet and deep blue tones with gold frame, luxury interior art",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: lux_resident_art, 768x1024 game texture. Primary request: modern abstract framed painting in amber, violet and deep blue tones with gold frame, luxury interior art, with no text, letters, logos, or signage. Isolated artwork on a genuinely transparent background, contained inside the canvas with clear transparent margins. Stylized Neon Noir game texture, readable painted shapes, crisp legible text exactly as quoted. Strictly NO red, cyan, turquoise, pink or magenta. Format portrait 3:4."
+    }
+  ]
+}

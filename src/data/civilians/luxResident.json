@@ -1,0 +1,141 @@
+{
+  "id": "luxResident",
+  "model": "/assets/models/npc_tv_crew.glb",
+  "clothingVariants": [
+    {
+      "parts": [
+        "civ_skin",
+        "civ_pants",
+        "civ_boots",
+        "top_coat",
+        "tv_face",
+        "tv_bun"
+      ],
+      "materialColors": {
+        "mat_npc_skin": "#a27c63",
+        "tv_hair": "#2a211d",
+        "tv_features": "#3d3433",
+        "mat_npc_shirt": "#e6e0d4",
+        "tv_silk": "#8a6a2e",
+        "tv_equipment": "#2b3038"
+      },
+      "coatColor": "#2c2a36",
+      "pantsColor": "#1c1b22",
+      "accent": "#ffae1a"
+    },
+    {
+      "parts": [
+        "civ_skin",
+        "civ_pants",
+        "civ_boots",
+        "top_jacket",
+        "tv_face",
+        "tv_lapel",
+        "tv_crop",
+        "tv_tie"
+      ],
+      "materialColors": {
+        "mat_npc_skin": "#c49a7c",
+        "tv_hair": "#8a8278",
+        "tv_features": "#3d3433",
+        "mat_npc_shirt": "#dfdcd0",
+        "tv_silk": "#8a6a2e",
+        "tv_equipment": "#2b3038"
+      },
+      "coatColor": "#3a4456",
+      "pantsColor": "#202934",
+      "accent": "#fff1d6"
+    },
+    {
+      "parts": [
+        "civ_skin",
+        "civ_pants",
+        "civ_boots",
+        "top_shirt",
+        "tv_face",
+        "tv_crop"
+      ],
+      "materialColors": {
+        "mat_npc_skin": "#6e4f3c",
+        "tv_hair": "#1c1715",
+        "tv_features": "#3d3433",
+        "mat_npc_shirt": "#b8b0a2",
+        "tv_silk": "#8a6a2e",
+        "tv_equipment": "#2b3038"
+      },
+      "coatColor": "#4a4038",
+      "pantsColor": "#2a2622",
+      "accent": "#8a5cff"
+    },
+    {
+      "parts": [
+        "civ_skin",
+        "civ_pants",
+        "civ_boots",
+        "top_hoodie",
+        "tv_face",
+        "tv_bun"
+      ],
+      "materialColors": {
+        "mat_npc_skin": "#b48a6a",
+        "tv_hair": "#6b5440",
+        "tv_features": "#3d3433",
+        "mat_npc_shirt": "#5a6470",
+        "tv_silk": "#8a6a2e",
+        "tv_equipment": "#2b3038"
+      },
+      "coatColor": "#3e4650",
+      "pantsColor": "#22262c",
+      "accent": "#3d7bff"
+    },
+    {
+      "parts": [
+        "civ_skin",
+        "civ_pants",
+        "civ_boots",
+        "top_coat",
+        "tv_face",
+        "tv_crop"
+      ],
+      "materialColors": {
+        "mat_npc_skin": "#94705a",
+        "tv_hair": "#c9b48e",
+        "tv_features": "#3d3433",
+        "mat_npc_shirt": "#f0ead8",
+        "tv_silk": "#8a6a2e",
+        "tv_equipment": "#2b3038"
+      },
+      "coatColor": "#6a5236",
+      "pantsColor": "#2c2620",
+      "accent": "#ffae1a"
+    },
+    {
+      "parts": [
+        "civ_skin",
+        "civ_pants",
+        "civ_boots",
+        "top_jacket",
+        "tv_face",
+        "tv_bun",
+        "tv_lapel"
+      ],
+      "materialColors": {
+        "mat_npc_skin": "#d1a98a",
+        "tv_hair": "#3a2f2a",
+        "tv_features": "#3d3433",
+        "mat_npc_shirt": "#d6cfc0",
+        "tv_silk": "#8a6a2e",
+        "tv_equipment": "#2b3038"
+      },
+      "coatColor": "#2a3a32",
+      "pantsColor": "#1e2420",
+      "accent": "#6dff4a"
+    }
+  ],
+  "maxHealth": 40,
+  "fleeSpeedMps": 5.5,
+  "visionRangeM": 18,
+  "visionAngleDeg": 160,
+  "reactionS": 0.35,
+  "idleClip": "Idle_Loop"
+}

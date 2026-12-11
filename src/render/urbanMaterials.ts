@@ -103,6 +103,13 @@ const blockKinds = [
   'blk_rug',
 ] as const;
 
+const luxuryKinds = [
+  'lux_gym_rubber',
+  'lux_drywall',
+  'lux_wood_floor',
+  'lux_wall_fabric',
+] as const;
+
 const marketKinds = [
   'blm_floor_wet',
   'blm_floor_plate',
@@ -312,6 +319,7 @@ const portLooks = z
       ...pustostanKinds,
       ...terminalKinds,
       ...marketKinds,
+      ...luxuryKinds,
       ...blockKinds,
       ...goliatKinds,
       ...clubKinds,
@@ -355,6 +363,7 @@ const portLooks = z
         ...pustostanKinds,
         ...terminalKinds,
         ...marketKinds,
+        ...luxuryKinds,
       ...blockKinds,
         'brk_floor_epoxy',
         'brk_wall_block',
@@ -419,6 +428,7 @@ export const urbanKinds = [
   ...pustostanKinds,
   ...terminalKinds,
   ...marketKinds,
+  ...luxuryKinds,
       ...blockKinds,
   ...goliatKinds,
   ...clubKinds,

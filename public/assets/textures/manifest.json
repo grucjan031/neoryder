@@ -5478,5 +5478,125 @@
     "dominantColor": "#fba801",
     "description": "Tagi graffiti",
     "bytes": 521390
+  },
+  {
+    "id": "lux_gym_rubber",
+    "category": "surfaces",
+    "path": "surfaces/lux_gym_rubber.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#191a1c",
+    "description": "Gumowa podłoga siłowni",
+    "bytes": 1470360
+  },
+  {
+    "id": "lux_drywall",
+    "category": "surfaces",
+    "path": "surfaces/lux_drywall.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#665973",
+    "description": "Płyty g-k w remoncie",
+    "bytes": 1411598
+  },
+  {
+    "id": "lux_wood_floor",
+    "category": "surfaces",
+    "path": "surfaces/lux_wood_floor.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#1d1826",
+    "description": "Ciemny parkiet",
+    "bytes": 1103312
+  },
+  {
+    "id": "lux_wall_fabric",
+    "category": "surfaces",
+    "path": "surfaces/lux_wall_fabric.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#192839",
+    "description": "Tkanina ścienna",
+    "bytes": 1550918
+  },
+  {
+    "id": "lux_tv_prison",
+    "category": "screens",
+    "path": "screens/lux_tv_prison.webp",
+    "width": 1024,
+    "height": 576,
+    "dominantColor": "#1b1726",
+    "description": "TV: YOUR HOME IS YOUR PRISON",
+    "bytes": 524020
+  },
+  {
+    "id": "lux_evac_alert",
+    "category": "screens",
+    "path": "screens/lux_evac_alert.webp",
+    "width": 1024,
+    "height": 576,
+    "dominantColor": "#241b0a",
+    "description": "Terminal: alarm ewakuacyjny",
+    "bytes": 281400
+  },
+  {
+    "id": "lux_monitoring",
+    "category": "screens",
+    "path": "screens/lux_monitoring.webp",
+    "width": 1024,
+    "height": 576,
+    "dominantColor": "#160b25",
+    "description": "Ekran monitoringu mieszkańców",
+    "bytes": 333298
+  },
+  {
+    "id": "lux_watch_sleep",
+    "category": "posters",
+    "path": "posters/lux_watch_sleep.webp",
+    "width": 1024,
+    "height": 512,
+    "dominantColor": "#fbebbd",
+    "description": "Napis: THEY WATCH YOU SLEEP",
+    "bytes": 524482
+  },
+  {
+    "id": "lux_surveillance_doc",
+    "category": "posters",
+    "path": "posters/lux_surveillance_doc.webp",
+    "width": 768,
+    "height": 1024,
+    "dominantColor": "#e5d3bd",
+    "description": "Dokument o monitoringu",
+    "bytes": 910812
+  },
+  {
+    "id": "lux_resistance_note",
+    "category": "posters",
+    "path": "posters/lux_resistance_note.webp",
+    "width": 768,
+    "height": 768,
+    "dominantColor": "#f9e579",
+    "description": "Notatka ruchu oporu",
+    "bytes": 433094
+  },
+  {
+    "id": "lux_iskra_collage",
+    "category": "posters",
+    "path": "posters/lux_iskra_collage.webp",
+    "width": 1024,
+    "height": 512,
+    "dominantColor": "#1b1726",
+    "description": "Kolekcja Iskry",
+    "bytes": 696250
+  },
+  {
+    "id": "lux_resident_art",
+    "category": "posters",
+    "path": "posters/lux_resident_art.webp",
+    "width": 768,
+    "height": 1024,
+    "dominantColor": "#071338",
+    "description": "Obraz mieszkańców",
+    "bytes": 983726
   }
 ]

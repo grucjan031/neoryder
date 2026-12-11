@@ -24,9 +24,9 @@
     "semantic_hash": ""
   },
   "public/assets/textures/manifest.json": {
-    "mtime": 1797003659.3093607,
-    "seen": 1797003971.6833608,
-    "ast_hash": "1870911188ba0c6dcb5a24dcf7c8cb47",
+    "mtime": 1797005315.3934572,
+    "seen": 1797005596.3918548,
+    "ast_hash": "c6f2ee0439b3ecc98c571075ce99488e",
     "semantic_hash": ""
   },
   "public/assets/ui/hud/manifest.json": {
@@ -924,9 +924,9 @@
     "semantic_hash": ""
   },
   "src/data/render/arenaMaterials.json": {
-    "mtime": 1797003968.1268175,
-    "seen": 1797003971.6845143,
-    "ast_hash": "7961c78acab8a5e4bbe2cb3cc6ae9e6b",
+    "mtime": 1797005449.3840787,
+    "seen": 1797005596.393004,
+    "ast_hash": "a5959eb814668d22a8c596d170be4dc5",
     "semantic_hash": ""
   },
   "src/data/render/portMaterials.json": {
@@ -1164,9 +1164,9 @@
     "semantic_hash": ""
   },
   "src/data/sectors/kurogane.json": {
-    "mtime": 1796947020.881969,
-    "seen": 1796947135.948764,
-    "ast_hash": "8ba8790aeeb00b4ea70f569bf2ab72c9",
+    "mtime": 1797005141.3414297,
+    "seen": 1797005596.3931305,
+    "ast_hash": "a1cb557122bbb8c5be4aa459930362b7",
     "semantic_hash": ""
   },
   "src/data/statuses/burning.json": {
@@ -2178,9 +2178,9 @@
     "semantic_hash": ""
   },
   "src/render/surfaceTextures.ts": {
-    "mtime": 1797003968.1228178,
-    "seen": 1797003971.6852417,
-    "ast_hash": "fb8f87d19958b7109d38327e8358e7ff",
+    "mtime": 1797004819.7974164,
+    "seen": 1797005596.3937736,
+    "ast_hash": "50a81bd09ebfe692495322427e654d12",
     "semantic_hash": ""
   },
   "src/render/themeSchema.ts": {
@@ -2196,9 +2196,9 @@
     "semantic_hash": ""
   },
   "src/render/urbanMaterials.ts": {
-    "mtime": 1797003968.1228178,
-    "seen": 1797003971.685246,
-    "ast_hash": "b6269f7ed82bf5cee779599be8d4a1fb",
+    "mtime": 1797004819.7964168,
+    "seen": 1797005596.3937788,
+    "ast_hash": "4c4ad1606a6107b4564cbd9b268832cc",
     "semantic_hash": ""
   },
   "src/render/viewmodelLayer.ts": {
@@ -2730,9 +2730,9 @@
     "semantic_hash": ""
   },
   "src/world/dressingSchema.ts": {
-    "mtime": 1797003968.123818,
-    "seen": 1797003971.6854544,
-    "ast_hash": "f36e4013a5bf26831c1b8f8b23016c7d",
+    "mtime": 1797004819.7974164,
+    "seen": 1797005596.39399,
+    "ast_hash": "d1c920b0bf836213017ba4e415ffd434",
     "semantic_hash": ""
   },
   "src/world/hazards.ts": {
@@ -3240,9 +3240,9 @@
     "semantic_hash": ""
   },
   "tests/unit/arenaWeather.test.ts": {
-    "mtime": 1797003838.1089456,
-    "seen": 1797003971.6857102,
-    "ast_hash": "badf9adf640a33783fb82de52d15fc13",
+    "mtime": 1797004829.0067756,
+    "seen": 1797005596.3942575,
+    "ast_hash": "6ce2fa723243955a04f1f57445bf36fa",
     "semantic_hash": ""
   },
   "tests/unit/assault.test.ts": {
@@ -4290,9 +4290,9 @@
     "semantic_hash": ""
   },
   "tests/unit/themes.test.ts": {
-    "mtime": 1797003838.1089456,
-    "seen": 1797003971.6866362,
-    "ast_hash": "06892ea25a4b7604b4b1d85587a7893b",
+    "mtime": 1797004828.983775,
+    "seen": 1797005596.3951077,
+    "ast_hash": "d45ce17667edd004136274d1e657c766",
     "semantic_hash": ""
   },
   "tests/unit/threat.test.ts": {
@@ -4440,9 +4440,9 @@
     "semantic_hash": ""
   },
   "tools/textures/catalog.json": {
-    "mtime": 1797003511.9414785,
-    "seen": 1797003971.6869853,
-    "ast_hash": "db499ff70a48441df9a927923399fcef",
+    "mtime": 1797005315.3904562,
+    "seen": 1797005596.3954694,
+    "ast_hash": "4dffd4aa1ce7afb1de9d5ed0e51a7853",
     "semantic_hash": ""
   },
   "tools/textures/process.py": {
@@ -11664,9 +11664,9 @@
     "semantic_hash": ""
   },
   "src/data/render/mapModelBounds.json": {
-    "mtime": 1797003744.1335297,
-    "seen": 1797003971.6845186,
-    "ast_hash": "a6384062ebb528b613092d40400d9b1b",
+    "mtime": 1797004637.1494596,
+    "seen": 1797005596.3930087,
+    "ast_hash": "854afe12d1a195028cfb96edadee91bc",
     "semantic_hash": ""
   },
   "src/data/rooms/run1.json": {
@@ -11754,9 +11754,9 @@
     "semantic_hash": ""
   },
   "tests/unit/mapAudit.baseline.json": {
-    "mtime": 1797003842.01277,
-    "seen": 1797003971.6863925,
-    "ast_hash": "6b25c017472c515e51729887e160b232",
+    "mtime": 1797004829.031777,
+    "seen": 1797005596.3948376,
+    "ast_hash": "1cb9754a66a9517d76bcafa1eee7609c",
     "semantic_hash": ""
   },
   "tests/unit/mapAudit.test.ts": {
@@ -12762,9 +12762,9 @@
     "semantic_hash": ""
   },
   "src/data/sectors/bulwar.json": {
-    "mtime": 1796947020.881969,
-    "seen": 1796947135.948763,
-    "ast_hash": "5a4a111a819fabb9339a9d6aedfd2bbc",
+    "mtime": 1797005141.3424318,
+    "seen": 1797005596.393129,
+    "ast_hash": "25cc6c9d31ae76f9db1a41894171f86f",
     "semantic_hash": ""
   },
   "src/data/weather/bulwarNightMarket.json": {
@@ -12786,9 +12786,9 @@
     "semantic_hash": ""
   },
   "tests/unit/bulwar.test.ts": {
-    "mtime": 1796947020.888967,
-    "seen": 1796947135.9499059,
-    "ast_hash": "16adc4069cba4d1678a502ddcf64512f",
+    "mtime": 1797005141.3627489,
+    "seen": 1797005596.3942914,
+    "ast_hash": "0d8a2f540aeb7d5f43e5606cfd4e92d0",
     "semantic_hash": ""
   },
   "tests/unit/bulwarModels.test.ts": {
@@ -13512,9 +13512,9 @@
     "semantic_hash": ""
   },
   "tests/unit/run7Navigation.test.ts": {
-    "mtime": 1796947020.890966,
-    "seen": 1796947135.9505181,
-    "ast_hash": "c794805c9157401724b0a53fe87e575d",
+    "mtime": 1797005141.3857496,
+    "seen": 1797005596.3950336,
+    "ast_hash": "5c63fb63014b6c64eb806a894ff6df0d",
     "semantic_hash": ""
   },
   "tests/unit/run7TextureCatalog.test.ts": {
@@ -42666,15 +42666,15 @@
     "semantic_hash": ""
   },
   "src/data/themes/terminal.json": {
-    "mtime": 1797002847.381129,
-    "seen": 1797003971.6847086,
-    "ast_hash": "ae1e3d98e47a8ad5fad16811692210c2",
+    "mtime": 1797004246.1548166,
+    "seen": 1797004509.142813,
+    "ast_hash": "9f4ac4d6d43eb9a0823450f38e646029",
     "semantic_hash": ""
   },
   "src/data/weather/terminal.json": {
-    "mtime": 1797002847.3851292,
-    "seen": 1797003971.6849828,
-    "ast_hash": "c4ee79928810618733bb9def4edd1a42",
+    "mtime": 1797004324.5000467,
+    "seen": 1797004509.1431246,
+    "ast_hash": "460dd02a7144933c3209d76b29a468be",
     "semantic_hash": ""
   },
   "tools/arenas/run/_run22Models.mjs": {
@@ -42684,15 +42684,15 @@
     "semantic_hash": ""
   },
   "tools/arenas/run/_run22Terminal.mjs": {
-    "mtime": 1797003968.1468208,
-    "seen": 1797003971.6867518,
-    "ast_hash": "e2f5f09ed87d3ad70e45af7362c56b5d",
+    "mtime": 1797004246.1518164,
+    "seen": 1797004509.1450005,
+    "ast_hash": "8f75c50719d600aaa66d289d57b79c51",
     "semantic_hash": ""
   },
   "tools/arenas/run/run22.mjs": {
-    "mtime": 1797002813.3277698,
-    "seen": 1797003971.6868458,
-    "ast_hash": "09653c59ebb650b24dee6780464bef33",
+    "mtime": 1797004261.699602,
+    "seen": 1797004509.145085,
+    "ast_hash": "1f84319db3cf82e244549c8d5dbf721e",
     "semantic_hash": ""
   },
   "tools/screens/run22Shots.mjs": {
@@ -42819,6 +42819,204 @@
     "mtime": 1797003645.4705899,
     "seen": 1797003971.6906688,
     "ast_hash": "f31caec1dd089d7d449662aa89d468f1",
+    "semantic_hash": ""
+  },
+  "src/data/rooms/run22.json": {
+    "mtime": 1797004261.9036689,
+    "seen": 1797004509.1426733,
+    "ast_hash": "9338de66e132eb546b8e0d25481ea1cb",
+    "semantic_hash": ""
+  },
+  "tests/unit/run22Navigation.test.ts": {
+    "mtime": 1797003993.998628,
+    "seen": 1797004509.1448002,
+    "ast_hash": "0b56739b448632daee0f8673c6e6a70c",
+    "semantic_hash": ""
+  },
+  "src/data/civilians/blmClient.json": {
+    "mtime": 1797004819.7904181,
+    "seen": 1797005596.3920538,
+    "ast_hash": "6e7bed8633a1a8d20744ba919416f846",
+    "semantic_hash": ""
+  },
+  "src/data/civilians/blmHacker.json": {
+    "mtime": 1797004819.7914171,
+    "seen": 1797005596.392055,
+    "ast_hash": "40da28fb0ebfc452f8d5cd1b376b02d1",
+    "semantic_hash": ""
+  },
+  "src/data/civilians/blmMechanic.json": {
+    "mtime": 1797004819.7914171,
+    "seen": 1797005596.3920565,
+    "ast_hash": "53fcb4a979c13eafef494b2c3c79e447",
+    "semantic_hash": ""
+  },
+  "src/data/civilians/blmSmuggler.json": {
+    "mtime": 1797004819.7914171,
+    "seen": 1797005596.3920577,
+    "ast_hash": "57ecfeb9a03f9d0f1d93912f84f4d463",
+    "semantic_hash": ""
+  },
+  "src/data/civilians/blmTrader.json": {
+    "mtime": 1797004819.7894168,
+    "seen": 1797005596.3920586,
+    "ast_hash": "4684637fd19c95bc4d18db504e923850",
+    "semantic_hash": ""
+  },
+  "src/data/i18n/en/rooms/run23.json": {
+    "mtime": 1797004819.7964168,
+    "seen": 1797005596.3925786,
+    "ast_hash": "a6a4afb3ef0e9d857dc2ffbe2b3ce4c6",
+    "semantic_hash": ""
+  },
+  "src/data/i18n/en/weather/blackmarket.json": {
+    "mtime": 1797004819.7964168,
+    "seen": 1797005596.3927581,
+    "ast_hash": "ac41efa3390d4d78cd24b339cc1c2312",
+    "semantic_hash": ""
+  },
+  "src/data/rooms/run23.json": {
+    "mtime": 1797005493.8671548,
+    "seen": 1797005596.393085,
+    "ast_hash": "537156f0e84ffd8c1d0258894f9d6e81",
+    "semantic_hash": ""
+  },
+  "src/data/themes/blackmarket.json": {
+    "mtime": 1797005449.3850782,
+    "seen": 1797005596.3932056,
+    "ast_hash": "c748a82ca12df72dac5d034f5264bb9e",
+    "semantic_hash": ""
+  },
+  "src/data/weather/blackmarket.json": {
+    "mtime": 1797005378.2845998,
+    "seen": 1797005596.3934703,
+    "ast_hash": "6ecf81f7fe0b3e61925cfe088132b34f",
+    "semantic_hash": ""
+  },
+  "tests/unit/run23Navigation.test.ts": {
+    "mtime": 1797005095.9605234,
+    "seen": 1797005596.3950143,
+    "ast_hash": "9efdd159ffa480e451fecff26f148be5",
+    "semantic_hash": ""
+  },
+  "tools/arenas/run/_run23Market.mjs": {
+    "mtime": 1797005493.6861567,
+    "seen": 1797005596.3952317,
+    "ast_hash": "9909d834c0be750bffa4f30a9e5ec6a6",
+    "semantic_hash": ""
+  },
+  "tools/arenas/run/_run23Models.mjs": {
+    "mtime": 1797004633.2148252,
+    "seen": 1797005596.3952334,
+    "ast_hash": "bda0dbd36a173c8d9e0041523e105284",
+    "semantic_hash": ""
+  },
+  "tools/arenas/run/run23.mjs": {
+    "mtime": 1797004819.734417,
+    "seen": 1797005596.3953233,
+    "ast_hash": "d1c6b22571b8b0e0bd7942c9b0dd3510",
+    "semantic_hash": ""
+  },
+  "tools/screens/run23Shots.mjs": {
+    "mtime": 1797004924.060533,
+    "seen": 1797005596.3954473,
+    "ast_hash": "362495fe2732b4002ea79d700a40b4cc",
+    "semantic_hash": ""
+  },
+  "tools/textures/blm-prompts.json": {
+    "mtime": 1797005297.5651383,
+    "seen": 1797005596.395463,
+    "ast_hash": "b1a6fd5f4bbf4cfd1e48032fcc2aff86",
+    "semantic_hash": ""
+  },
+  "tools/textures/blm.py": {
+    "mtime": 1797004528.4388835,
+    "seen": 1797005596.3954642,
+    "ast_hash": "ca8acb190892d38bfa6155446c63d471",
+    "semantic_hash": ""
+  },
+  "docs/maps/run23.md": {
+    "mtime": 1797005135.26239,
+    "seen": 1797005596.3956652,
+    "ast_hash": "001b0c416c9977aed1fe839998510a5a",
+    "semantic_hash": ""
+  },
+  "public/assets/textures/posters/blm_iskra_lives.webp": {
+    "mtime": 1797005311.1448033,
+    "seen": 1797005596.3988533,
+    "ast_hash": "7c6f361185f583a6f08f452de0e46fdd",
+    "semantic_hash": ""
+  },
+  "public/assets/textures/posters/blm_no_gods.webp": {
+    "mtime": 1797005311.7417223,
+    "seen": 1797005596.398855,
+    "ast_hash": "0705ac1c2e4aa054c9dfdf91d250fed8",
+    "semantic_hash": ""
+  },
+  "public/assets/textures/posters/blm_price_board.webp": {
+    "mtime": 1797005314.4539044,
+    "seen": 1797005596.398856,
+    "ast_hash": "2ddf781d17235adf75c94f4b566c1c76",
+    "semantic_hash": ""
+  },
+  "public/assets/textures/posters/blm_system_lying.webp": {
+    "mtime": 1797005310.6737306,
+    "seen": 1797005596.3988569,
+    "ast_hash": "9cd1037bac71168788c6e03c5b4444cb",
+    "semantic_hash": ""
+  },
+  "public/assets/textures/posters/blm_tag_a.webp": {
+    "mtime": 1797005315.280456,
+    "seen": 1797005596.398858,
+    "ast_hash": "3328580698f51ab5e3cf09c4c6df78a4",
+    "semantic_hash": ""
+  },
+  "public/assets/textures/posters/blm_wanted.webp": {
+    "mtime": 1797005312.6766565,
+    "seen": 1797005596.398859,
+    "ast_hash": "03229c9c548152b22a31f993732ec8e9",
+    "semantic_hash": ""
+  },
+  "public/assets/textures/screens/blm_hero_file.webp": {
+    "mtime": 1797005313.7502747,
+    "seen": 1797005596.399005,
+    "ast_hash": "7715b5069c6cd2f840c416c0f08fa49d",
+    "semantic_hash": ""
+  },
+  "public/assets/textures/surfaces/blm_ceiling.webp": {
+    "mtime": 1797005309.29528,
+    "seen": 1797005596.39921,
+    "ast_hash": "da1d8ad3bb3ec8712d34a33e9597c789",
+    "semantic_hash": ""
+  },
+  "public/assets/textures/surfaces/blm_floor_plate.webp": {
+    "mtime": 1797005301.5298672,
+    "seen": 1797005596.3992112,
+    "ast_hash": "d733f2e3842237e4b1160f4e2308ff0b",
+    "semantic_hash": ""
+  },
+  "public/assets/textures/surfaces/blm_floor_wet.webp": {
+    "mtime": 1797005299.2281277,
+    "seen": 1797005596.3992121,
+    "ast_hash": "3e7014f35e77db12205cd25fd12fc275",
+    "semantic_hash": ""
+  },
+  "public/assets/textures/surfaces/blm_wall_brick.webp": {
+    "mtime": 1797005304.8676975,
+    "seen": 1797005596.399213,
+    "ast_hash": "8fd043cfaf405ae4cbfb54a51582893c",
+    "semantic_hash": ""
+  },
+  "public/assets/textures/surfaces/blm_wall_scrap.webp": {
+    "mtime": 1797005307.0785613,
+    "seen": 1797005596.3992138,
+    "ast_hash": "9cc259063f271a069b7a5af360b6777d",
+    "semantic_hash": ""
+  },
+  "public/assets/textures/surfaces/blm_wall_tile.webp": {
+    "mtime": 1797005302.7130811,
+    "seen": 1797005596.3992145,
+    "ast_hash": "9a755fd431e95385a9a126adb8d09d5d",
     "semantic_hash": ""
   },
   "package-lock.json": {

@@ -1116,6 +1116,42 @@
     "bump": 0,
     "wetness": 0
   },
+  "lux_gym_rubber": {
+    "texture": "lux_gym_rubber",
+    "scale": 0.3,
+    "tint": "#8a8c90",
+    "roughness": 0.9,
+    "metalness": 0,
+    "bump": 0.2,
+    "wetness": 0
+  },
+  "lux_drywall": {
+    "texture": "lux_drywall",
+    "scale": 0.3,
+    "tint": "#b8b4ac",
+    "roughness": 0.95,
+    "metalness": 0,
+    "bump": 0.25,
+    "wetness": 0
+  },
+  "lux_wood_floor": {
+    "texture": "lux_wood_floor",
+    "scale": 0.3,
+    "tint": "#a89888",
+    "roughness": 0.45,
+    "metalness": 0,
+    "bump": 0.2,
+    "wetness": 0.1
+  },
+  "lux_wall_fabric": {
+    "texture": "lux_wall_fabric",
+    "scale": 0.35,
+    "tint": "#9aa0b0",
+    "roughness": 0.9,
+    "metalness": 0,
+    "bump": 0.3,
+    "wetness": 0
+  },
   "blm_floor_wet": {
     "texture": "blm_floor_wet",
     "scale": 0.25,
