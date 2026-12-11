@@ -150,7 +150,7 @@ function rubbleRamp() {
     const x = (r() - 0.5) * (width - 0.6);
     const y = at(z);
     const s = 0.15 + r() * 0.35;
-    k.box(r() < 0.6 ? CONC : BRICK, x, y + s * 0.15, z, s * 1.6, s * 0.35, s, {
+    k.box(r() < 0.6 ? RUBBLE : BRICK, x, y + s * 0.15, z, s * 1.6, s * 0.35, s, {
       ry: r() * 3,
       rx: -Math.atan2(rise, run) + (r() - 0.5) * 0.4,
       rz: (r() - 0.5) * 0.4,
@@ -199,7 +199,7 @@ function breach(w, h, seed) {
     for (const s of [-1, 1])
       for (let i = 0; i < 6; i++)
         k.box(
-          r() < 0.5 ? BRICK : CONC,
+          r() < 0.5 ? BRICK : RUBBLE,
           (r() - 0.5) * (w + 0.8),
           0.05,
           s * (0.35 + r() * 0.5),
@@ -227,9 +227,9 @@ function holeRim(w, d, seed) {
     edge(w, (a, s) => {
       for (const zs of [-1, 1]) {
         k.box(
-          CONC,
+          Math.round(a * 10) % 2 ? RUBBLE : BRICK,
           a,
-          -0.2 - r() * 0.1,
+          -0.1 - r() * 0.1,
           zs * (d / 2 - s / 3),
           0.3,
           0.3 + r() * 0.15,
@@ -252,9 +252,9 @@ function holeRim(w, d, seed) {
     edge(d, (a, s) => {
       for (const xs of [-1, 1]) {
         k.box(
-          CONC,
+          Math.round(a * 10) % 2 ? RUBBLE : BRICK,
           xs * (w / 2 - s / 3),
-          -0.2 - r() * 0.1,
+          -0.1 - r() * 0.1,
           a,
           s,
           0.3 + r() * 0.15,
@@ -327,7 +327,7 @@ function rubbleHeap(seed) {
       const s = 0.12 + r() * 0.3;
       const y = Math.max(0, 0.5 - d * 0.35);
       k.box(
-        r() < 0.6 ? CONC : BRICK,
+        r() < 0.6 ? RUBBLE : BRICK,
         Math.cos(a) * d,
         y + s * 0.2,
         Math.sin(a) * d,
@@ -340,7 +340,7 @@ function rubbleHeap(seed) {
         },
       );
     }
-    k.box(CONC, 0.2, 0.25, -0.1, 1.6, 0.16, 1.2, { rz: 0.3, rx: 0.2 });
+    k.box(RUBBLE, 0.2, 0.25, -0.1, 1.6, 0.16, 1.2, { rz: 0.3, rx: 0.2 });
     for (let i = 0; i < 5; i++)
       k.cyl(
         RUST,
@@ -352,6 +352,51 @@ function rubbleHeap(seed) {
         { rz: r() * 2, rx: r() },
         4,
       );
+    return k.finish();
+  };
+}
+
+/** Rozsypany gruz do pokoi (zamiast ciemnego `ab_debris_pile`): 2,3 × 1,6 × 0,7 m, jasne płyty betonu i cegły. */
+function debrisPile(seed) {
+  return () => {
+    const k = kit();
+    const r = rng(seed);
+    const seg = 12;
+    const lobes = Array.from({ length: seg }, () => 0.85 + r() * 0.3);
+    const rings = [
+      [1, 0],
+      [0.82, 0.16],
+      [0.55, 0.3],
+      [0.25, 0.38],
+      [0.05, 0.4],
+    ].map(([rad, y]) =>
+      lobes.map((l, i) => {
+        const a = (-i / seg) * Math.PI * 2;
+        return [Math.cos(a) * rad * l * 1.1, y * (0.85 + l * 0.15), Math.sin(a) * rad * l * 0.7];
+      }),
+    );
+    k.loft(RUBBLE, rings, true);
+    k.loft(RUBBLE, rings.map((ring) => [...ring].reverse()), true);
+    for (let i = 0; i < 26; i++) {
+      const a = r() * Math.PI * 2,
+        d = Math.sqrt(r());
+      const s = 0.14 + r() * 0.26;
+      const y = Math.max(0, 0.34 - d * 0.28);
+      const m = r();
+      k.box(
+        m < 0.45 ? RUBBLE : m < 0.8 ? BRICK : RUBBLE,
+        Math.cos(a) * d * 1.05,
+        y + s * 0.5,
+        Math.sin(a) * d * 0.65,
+        s * 1.5,
+        s * 0.5,
+        s,
+        { ry: r() * 3, rx: (r() - 0.5) * 0.5 },
+      );
+    }
+    k.box(RUBBLE, 0.15, 0.3, -0.05, 1.1, 0.1, 0.8, { rz: 0.25, rx: 0.15 });
+    for (let i = 0; i < 4; i++)
+      k.cyl(RUST, (r() - 0.5) * 1.6, 0.3, (r() - 0.5) * 0.9, 0.01, 0.9, { rz: (0.9 + r() * 0.5) * (i % 2 ? -1 : 1), rx: r() - 0.5 }, 4);
     return k.finish();
   };
 }
@@ -543,8 +588,8 @@ function tableFlipped() {
 function doorLeaf() {
   const k = kit();
   k.span(WOOD, -0.42, 0.42, 0, 0.04, -1.0, 1.0);
-  k.span(DARK, -0.38, 0.38, 0.04, 0.05, -0.95, -0.1);
-  k.span(DARK, -0.38, 0.38, 0.04, 0.05, 0.05, 0.95);
+  k.span('pst_cardboard', -0.38, 0.38, 0.04, 0.05, -0.95, -0.1);
+  k.span('pst_cardboard', -0.38, 0.38, 0.04, 0.05, 0.05, 0.95);
   k.cyl(METAL, 0.35, 0.07, 0.05, 0.015, 0.06, {}, 6);
   return k.finish();
 }
@@ -723,6 +768,7 @@ export const MODELS = {
   pst_rubble_ramp: rubbleRamp,
   pst_rubble_heap: rubbleHeap(3),
   pst_rubble_heap_b: rubbleHeap(9),
+  pst_debris_pile: debrisPile(5),
   pst_mattress: mattress('pst_mattress', 1),
   pst_mattress_b: mattress('pst_mattress', 2),
   pst_bottles: bottles(11),

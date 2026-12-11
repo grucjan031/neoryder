@@ -20,6 +20,7 @@ const hidden = { visible: false, walkable: false };
 export const Y = [0, 3.6, 7.2];
 const TOP = 10.8;
 const DOOR_H = 2.3;
+const SILL_DROP = 0.02;
 const CONC = 'pst_floor_concrete',
   TILE = 'pst_floor_tile',
   WOOD = 'pst_floor_wood',
@@ -265,7 +266,13 @@ function shell(k) {
           Math.sign(at) * Math.min(Math.abs(at), axis === 'x' ? 12 : 24) &&
         d.c > a &&
         d.c < b,
-    ).map((d) => [d.c - d.w / 2, d.c + d.w / 2, Y[d.lv], Y[d.lv] + d.h]);
+    ).map((d) => [
+      d.c - d.w / 2,
+      d.c + d.w / 2,
+      // Próg 2 cm pod posadzką: współpłaszczyznowa góra progu walczyła z płytą (z-fighting).
+      Y[d.lv] - SILL_DROP,
+      Y[d.lv] + d.h,
+    ]);
     segmentedWall(k, axis, at, a, b, 0, TOP, m, [...cuts, ...extra], t);
   };
   for (const s of [-1, 1]) {
@@ -277,8 +284,10 @@ function shell(k) {
   for (const x of [-12, -2, 8, 16]) wall('z', x, 2.4, 12);
   wall('x', 8, -24, -12, BRICK);
   // Ściana między biegami; przy podeście pierwszego piętra przerwa łącząca biegi.
-  wall('x', 5.2, -21.6, -14.4, BRICK);
-  wall('x', 5.2, -24, -21.6, BRICK, 0.4, [[-24, -21.6, Y[1], Y[2] - 0.4]]);
+  wall('x', 5.2, -21.6, -14.39, BRICK);
+  wall('x', 5.2, -24, -21.6, BRICK, 0.4, [
+    [-24, -21.6, Y[1] - SILL_DROP, Y[2] - 0.4],
+  ]);
   // Pustka pod podestem parteru i pod biegami.
   box(k, -22.8, 1.6, 6.6, 2.4, 3.2, 2.4, 'metal', hidden);
   fill(k, 'x', -14.4, -21.6, 6.6, 0);
@@ -302,9 +311,11 @@ function shell(k) {
       );
       continue;
     }
+    // Ościeża i nadproże 1 cm w głąb muru: lica nie leżą w płaszczyźnie licy muru (z-fighting),
+    // a światło otworu zostaje pełne (siatka dojść 1 m).
     for (const s of [-1, 1])
-      b(d.c + s * (d.w / 2 + 0.06), y + d.h / 2, 0.12, d.h, depth, 'wood');
-    b(d.c, y + d.h + 0.06, d.w + 0.24, 0.12, depth, 'wood');
+      b(d.c + s * (d.w / 2 + 0.07), y + d.h / 2, 0.12, d.h, depth, 'wood');
+    b(d.c, y + d.h + 0.07, d.w + 0.28, 0.12, depth, 'wood');
   }
 
   // Bieg A: parter → 1 (dół na wschodzie), bieg B: 1 → 2 (dół na zachodzie).
@@ -379,6 +390,7 @@ const LIGHT = {
   violet: '#8a5cff',
   blue: '#3d7bff',
 };
+const ACCENTS = [LIGHT.violet, LIGHT.green, LIGHT.fire];
 const light = (k, x, y, z, color, power, range, floorY, flicker) =>
   k.light(x, y, z, color, power, range, {
     floorY,
@@ -441,6 +453,7 @@ function scatter(
     return null;
   };
   // Okna zabite deskami na ścianach zewnętrznych, kaloryfer pod jednym z nich.
+  let accent = !windows;
   if (windows)
     for (const side of sides) {
       const [axis, at] = sideLine(room, side);
@@ -454,10 +467,10 @@ function scatter(
         if (hits(keepOut(room, lv), x, z, 1, 1)) continue;
         k.deco(r() < 0.5 ? 'pst_window' : 'pst_window_b', x, y + 1, z, yaw);
         if (i === 0) k.deco('pst_radiator', x, y, z, yaw);
-        // Neon z ulicy sączy się przez deski.
-        const tone = [LIGHT.violet, LIGHT.blue, LIGHT.green, LIGHT.warm][
-          (seed + i) % 4
-        ];
+        // Neon z ulicy sączy się przez deski: jeden akcent na pokój, barwy na przemian.
+        if (accent) continue;
+        accent = true;
+        const tone = ACCENTS[(Object.keys(ROOMS).indexOf(room) + lv) % 3];
         light(
           k,
           x + Math.sin(yaw) * 0.8,
@@ -465,7 +478,7 @@ function scatter(
           z + Math.cos(yaw) * 0.8,
           tone,
           6,
-          7,
+          5,
           y,
         );
       }
@@ -497,7 +510,7 @@ function scatter(
     'city_trash_bags',
     'pst_door_leaf',
     'gol_debris_b',
-    'ab_debris_pile',
+    'pst_debris_pile',
     'pr_tipped_stool',
     'blk_chair_fallen',
     'pst_bottles',
@@ -607,22 +620,28 @@ function shrine(k, x, y, z, yaw) {
   return [x - 1, x + 1, z - 1, z + 1];
 }
 
+/** Spód stropu nad kondygnacją `lv`: płyta wyższego piętra (−0,43 m) albo dach. */
+const ceilingY = (lv) => (lv === 2 ? TOP : Y[lv + 1] - 0.43);
+/** Żarówka na kablu zawieszona pod realnym stropem wraz ze światłem w oprawie. */
+function hangBulb(k, x, lv, z, color, power, range, flicker) {
+  const top = ceilingY(lv);
+  k.deco('pst_bulb', x, top, z, 0);
+  light(k, x, top - 1.27, z, color, power, range, Y[lv], flicker);
+}
+
 function corridors(k) {
   for (let lv = 0; lv < 3; lv++) {
-    const y = Y[lv];
     for (const x of [-18, -6, 8, 20]) {
       if (lv === 0 && x === 8) continue;
-      k.deco('pst_bulb', x, y + 3.17, 0, 0);
       const broken = (lv + x) % 3 === 0;
-      light(
+      hangBulb(
         k,
         x,
-        y + 1.9,
+        lv,
         0,
         LIGHT.bulb,
         broken ? 3 : 4.5,
         7,
-        y,
         broken
           ? { pattern: 'fail', strength: 0.7 }
           : { pattern: 'buzz', strength: 0.15 },
@@ -719,7 +738,7 @@ function rooms(k) {
     taken: [squatter(k, 'sleep', 14.6, Y[1], 10.4, 0)],
   });
   scatter(k, 's4', 1, 20, { big: 0, small: 1, taken: [[16, 24, 2.4, 12]] });
-  squatter(k, 'slump', 14, Y[1], -1.6, PI, null);
+  squatter(k, 'slump', 14, Y[1], -1.6, 0, null);
   wc(k, 1, false);
 
   // ── Drugie piętro ──
@@ -767,23 +786,18 @@ function rooms(k) {
       pattern: 'buzz',
       strength: 0.6,
     });
-    light(k, -21.5, y + 2.4, 6.6, LIGHT.warm, 4, 5, y);
+    hangBulb(k, -21.5, 2, 6.6, LIGHT.warm, 4, 5);
     decal(k, 'pst_graffiti_c', -19, y + 1.9, 5.43, 2.6, 1.3, 0);
   }
   // Krasnal na niedostępnym występie: patrzy z góry na klatkę.
   k.deco('pst_gnome', -23, Y[2], 3.8, Q);
-  // Klatka: żarówki na podestach.
-  for (const [x, y, z] of [
-    [-13.2, Y[0], 5],
-    [-22.8, Y[1], 5],
-    [-13.2, Y[2], 5],
-  ]) {
-    k.deco('pst_bulb', x, y + 3.17, z, 0);
-    light(k, x, y + 1.9, z, LIGHT.bulb, 6, 8, y, {
-      pattern: 'buzz',
-      strength: 0.2,
-    });
-  }
+  // Klatka: żarówki pod stropami podestów (parter: pod płytą pierwszego piętra, nad niszą).
+  for (const [x, lv, z] of [
+    [-17, 0, 3.6],
+    [-22.8, 1, 5],
+    [-13.2, 2, 5],
+  ])
+    hangBulb(k, x, lv, z, LIGHT.bulb, 5, 6, { pattern: 'buzz', strength: 0.2 });
   void W;
 }
 
@@ -797,7 +811,7 @@ function wc(k, lv, duck) {
   }
   for (const x of [-22.4, -20.6, -18.8]) k.deco('pst_sink', x, y, 8.22, 0);
   box(k, -20.6, y + 0.8, 8.45, 4.4, 0.25, 0.45, 'metal', hidden);
-  light(k, -18, y + 2.2, 10, LIGHT.green, 3, 6, y, {
+  hangBulb(k, -18, lv, 10, LIGHT.green, 3.5, 6, {
     pattern: 'fail',
     strength: 0.5,
   });
@@ -824,12 +838,50 @@ function halina(k) {
   decal(k, 'pst_poster_torn', -23.95, y + 1.7, -8, 0.75, 1, Q);
 }
 
+/** Słaba ciepła lampa pod stropem w każdym pokoju (poza otworami zawalisk w stropie). */
+function roomLamps(k) {
+  const tones = [LIGHT.warm, LIGHT.fire, LIGHT.warm];
+  const rooms = Object.keys(ROOMS).filter((r) => /^[ns]\d$/.test(r));
+  const offsets = [
+    [0, 0],
+    [2, 0],
+    [-2, 0],
+    [0, 2],
+    [0, -2],
+    [2, 2],
+    [-2, -2],
+    [2, -2],
+    [-2, 2],
+  ];
+  for (let lv = 0; lv < 3; lv++) {
+    const gaps = HOLES.filter((h) => h.lv === lv + 1).map((h) => h.r);
+    rooms.forEach((room, i) => {
+      const [x0, x1, z0, z1] = face(room);
+      const cx = (x0 + x1) / 2,
+        cz = (z0 + z1) / 2;
+      const spot = offsets
+        .map(([dx, dz]) => [cx + dx, cz + dz])
+        .find(
+          ([x, z]) =>
+            x > x0 + 1 &&
+            x < x1 - 1 &&
+            z > z0 + 1 &&
+            z < z1 - 1 &&
+            !hits(gaps, x, z, 0.7, 0.7),
+        );
+      if (!spot) return;
+      hangBulb(k, spot[0], lv, spot[1], tones[(i + lv) % 3], 3.2, 5.5);
+    });
+  }
+}
+
 /* ───────────── całość ───────────── */
 
 export function build(k) {
   shell(k);
   corridors(k);
   rooms(k);
+  roomLamps(k);
   // Kryjówki dla przytomnych: kąty pomieszczeń bez przejść.
   for (const [x, lv, z] of [
     [-23, 0, -11],

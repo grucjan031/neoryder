@@ -36,6 +36,15 @@ const SHOTS = [
   ['23-nisza', 'tp -15 3.8 90 -15 0', [], 500],
   ['24-pobudka', 'tp -21 -6 0 -20 3.6', ['civilian alarm'], 6000],
   ['25-pobudka-2', 'tp -16 -5 40 -15 3.6', [], 3000],
+  // Zbliżenia do oceny wypełnienia obiektów, żarówek i sufitów.
+  ['c1-gruz-blokada', 'tp 7 -0.8 90 -12 0', [], 500],
+  ['c2-zarowki-pietro2', 'tp -12 0 90 22 7.2', [], 500],
+  ['c3-materac', 'tp -19 -8 53 -30 0', [], 500],
+  ['c4-sufit-parter', 'tp 14 0 -90 30 0', [], 500],
+  ['c5-sofa', 'tp -5 -2 120 -20 3.6', [], 500],
+  ['c6-klatka-gora', 'tp -16 2.8 90 30 7.2', [], 500],
+  ['c7-npc-korytarz', 'tp 19 0 90 -8 3.6', [], 500],
+  ['c8-gruz-pietro', 'tp -9 0 -90 -12 3.6', [], 500],
 ];
 const server = await createServer({
   server: {
