@@ -1,0 +1,157 @@
+{
+  "id": "terminalWorker",
+  "clothingVariants": [
+    {
+      "parts": [
+        "civ_skin",
+        "civ_pants",
+        "civ_boots",
+        "top_shirt",
+        "over_vest",
+        "prop_toolbelt",
+        "tv_face",
+        "tv_crop"
+      ],
+      "materialColors": {
+        "mat_npc_skin": "#a27c63",
+        "tv_hair": "#2a211d",
+        "tv_features": "#3d3433",
+        "mat_npc_shirt": "#4e585c",
+        "mat_npc_gear": "#53443c",
+        "mat_npc_metal": "#93999a",
+        "tv_equipment": "#2b3038"
+      },
+      "coatColor": "#d08a1c",
+      "pantsColor": "#2f3540",
+      "accent": "#ffae1a"
+    },
+    {
+      "parts": [
+        "civ_skin",
+        "civ_pants",
+        "civ_boots",
+        "top_shirt",
+        "over_vest",
+        "tv_face",
+        "tv_bun",
+        "tv_intercom"
+      ],
+      "materialColors": {
+        "mat_npc_skin": "#8d6a52",
+        "tv_hair": "#4a4848",
+        "tv_features": "#3d3433",
+        "mat_npc_shirt": "#3c4654",
+        "mat_npc_gear": "#53443c",
+        "mat_npc_metal": "#93999a",
+        "tv_equipment": "#2b3038"
+      },
+      "coatColor": "#c9b21e",
+      "pantsColor": "#25292f",
+      "accent": "#6dff4a"
+    },
+    {
+      "parts": [
+        "civ_skin",
+        "civ_pants",
+        "civ_boots",
+        "top_hoodie",
+        "over_vest",
+        "prop_pouches",
+        "tv_face",
+        "tv_crop"
+      ],
+      "materialColors": {
+        "mat_npc_skin": "#c49a7c",
+        "tv_hair": "#1c1715",
+        "tv_features": "#3d3433",
+        "mat_npc_shirt": "#2c3340",
+        "mat_npc_gear": "#53443c",
+        "mat_npc_metal": "#93999a",
+        "tv_equipment": "#2b3038"
+      },
+      "coatColor": "#d08a1c",
+      "pantsColor": "#3a3f49",
+      "accent": "#ffae1a"
+    },
+    {
+      "parts": [
+        "civ_skin",
+        "civ_pants",
+        "civ_boots",
+        "top_shirt",
+        "prop_toolbelt",
+        "tv_face",
+        "tv_crop",
+        "tv_pass"
+      ],
+      "materialColors": {
+        "mat_npc_skin": "#6e4f3c",
+        "tv_hair": "#6b5440",
+        "tv_features": "#3d3433",
+        "mat_npc_shirt": "#5a6470",
+        "mat_npc_gear": "#53443c",
+        "mat_npc_metal": "#93999a",
+        "tv_equipment": "#2b3038"
+      },
+      "coatColor": "#46505e",
+      "pantsColor": "#2b2f36",
+      "accent": "#fff1d6"
+    },
+    {
+      "parts": [
+        "civ_skin",
+        "civ_pants",
+        "civ_boots",
+        "top_jacket",
+        "over_vest",
+        "tv_face",
+        "tv_bun",
+        "prop_satchel",
+        "prop_satchel_strap"
+      ],
+      "materialColors": {
+        "mat_npc_skin": "#b48a6a",
+        "tv_hair": "#3a2f2a",
+        "tv_features": "#3d3433",
+        "mat_npc_shirt": "#d6d2c6",
+        "mat_npc_gear": "#53443c",
+        "mat_npc_metal": "#93999a",
+        "tv_equipment": "#2b3038"
+      },
+      "coatColor": "#c9b21e",
+      "pantsColor": "#33373f",
+      "accent": "#3d7bff"
+    },
+    {
+      "parts": [
+        "civ_skin",
+        "civ_pants",
+        "civ_boots",
+        "top_shirt",
+        "over_apron",
+        "tv_face",
+        "tv_crop",
+        "tv_pass"
+      ],
+      "materialColors": {
+        "mat_npc_skin": "#94705a",
+        "tv_hair": "#8a8278",
+        "tv_features": "#3d3433",
+        "mat_npc_shirt": "#3e4a3e",
+        "mat_npc_gear": "#53443c",
+        "mat_npc_metal": "#93999a",
+        "tv_equipment": "#2b3038"
+      },
+      "coatColor": "#55606a",
+      "pantsColor": "#2a2e2a",
+      "accent": "#6dff4a"
+    }
+  ],
+  "model": "/assets/models/npc_tv_crew.glb",
+  "maxHealth": 40,
+  "fleeSpeedMps": 5,
+  "visionRangeM": 18,
+  "visionAngleDeg": 160,
+  "reactionS": 0.35,
+  "idleClip": "Idle_Loop"
+}

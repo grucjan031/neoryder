@@ -52,6 +52,7 @@ it('waliduje oba motywy, zachowuje white i odrzuca niepoprawne parametry', () =>
     'scrapyard',
     'simulation',
     'squat',
+    'terminal',
     'white',
   ]);
   for (const theme of themeDefinitions.values())

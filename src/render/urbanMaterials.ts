@@ -103,6 +103,15 @@ const blockKinds = [
   'blk_rug',
 ] as const;
 
+const terminalKinds = [
+  'trm_floor_epoxy',
+  'trm_floor_lane',
+  'trm_wall_panel',
+  'trm_wall_concrete',
+  'trm_office_wall',
+  'trm_ceiling',
+] as const;
+
 const pustostanKinds = [
   'pst_floor_concrete',
   'pst_floor_tile',
@@ -292,6 +301,7 @@ const portLooks = z
       ...barracksKinds,
       ...biosphereKinds,
       ...pustostanKinds,
+      ...terminalKinds,
       ...blockKinds,
       ...goliatKinds,
       ...clubKinds,
@@ -333,6 +343,7 @@ const portLooks = z
         'bio_path',
         'bio_bark',
         ...pustostanKinds,
+        ...terminalKinds,
       ...blockKinds,
         'brk_floor_epoxy',
         'brk_wall_block',
@@ -395,6 +406,7 @@ export const urbanKinds = [
   ...barracksKinds,
   ...biosphereKinds,
   ...pustostanKinds,
+  ...terminalKinds,
       ...blockKinds,
   ...goliatKinds,
   ...clubKinds,

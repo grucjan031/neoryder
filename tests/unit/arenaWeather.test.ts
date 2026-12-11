@@ -120,6 +120,7 @@ describe('pogoda z danych', () => {
       'snow',
       'squat',
       'storm',
+      'terminal',
       'vektorium',
     ]);
     for (const profile of weatherDefinitions.values())

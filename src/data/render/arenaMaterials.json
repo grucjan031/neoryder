@@ -1116,6 +1116,60 @@
     "bump": 0,
     "wetness": 0
   },
+  "trm_floor_epoxy": {
+    "texture": "trm_floor_epoxy",
+    "scale": 0.2,
+    "tint": "#8a8f96",
+    "roughness": 0.85,
+    "metalness": 0.1,
+    "bump": 0.2,
+    "wetness": 0.15
+  },
+  "trm_floor_lane": {
+    "texture": "trm_floor_lane",
+    "scale": 0.25,
+    "tint": "#9a9690",
+    "roughness": 0.85,
+    "metalness": 0.1,
+    "bump": 0.2,
+    "wetness": 0.1
+  },
+  "trm_wall_panel": {
+    "texture": "trm_wall_panel",
+    "scale": 0.25,
+    "tint": "#7d8590",
+    "roughness": 0.6,
+    "metalness": 0.45,
+    "bump": 0.3,
+    "wetness": 0
+  },
+  "trm_wall_concrete": {
+    "texture": "trm_wall_concrete",
+    "scale": 0.2,
+    "tint": "#8e9298",
+    "roughness": 0.92,
+    "metalness": 0,
+    "bump": 0.25,
+    "wetness": 0
+  },
+  "trm_office_wall": {
+    "texture": "trm_office_wall",
+    "scale": 0.3,
+    "tint": "#8a93a0",
+    "roughness": 0.8,
+    "metalness": 0.05,
+    "bump": 0.12,
+    "wetness": 0
+  },
+  "trm_ceiling": {
+    "texture": "trm_ceiling",
+    "scale": 0.2,
+    "tint": "#5f6670",
+    "roughness": 0.7,
+    "metalness": 0.4,
+    "bump": 0.3,
+    "wetness": 0
+  },
   "pst_floor_concrete": {
     "texture": "pst_floor_concrete",
     "scale": 0.25,

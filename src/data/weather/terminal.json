@@ -1,0 +1,62 @@
+{
+  "id": "terminal",
+  "title": "Terminal",
+  "precipitation": {
+    "kind": "none",
+    "density": 0,
+    "speed": 18,
+    "color": "#8294b0",
+    "opacity": 0,
+    "exposureS": 0.025,
+    "widthM": 0.013
+  },
+  "wind": {
+    "direction": {
+      "x": 1,
+      "z": 0.45
+    },
+    "strength": 0.55,
+    "gustStrength": 0.3,
+    "gustPeriodS": 11
+  },
+  "fog": {
+    "color": "#10141c",
+    "density": 0.022,
+    "heightM": 9,
+    "strength": 0.45,
+    "nearM": 8,
+    "farM": 80
+  },
+  "surface": {
+    "gloss": 0.08,
+    "reflections": 0,
+    "puddles": 0
+  },
+  "lightning": {
+    "enabled": false,
+    "minIntervalS": 25,
+    "maxIntervalS": 55,
+    "brightness": 0,
+    "color": "#fff1d6",
+    "decayS": 0.18
+  },
+  "dust": {
+    "density": 0.5,
+    "sizeM": 0.11,
+    "opacity": 0.2,
+    "color": "#1a1e26",
+    "lifeS": 9
+  },
+  "ambience": [
+    {
+      "kind": "wind",
+      "gain": 0.12,
+      "radiusM": 65
+    }
+  ],
+  "lighting": {
+    "hemiIntensity": 1.5,
+    "keyIntensity": 0.55,
+    "panoramaEnabled": false
+  }
+}

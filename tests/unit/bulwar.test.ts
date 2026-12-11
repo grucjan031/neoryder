@@ -72,6 +72,7 @@ it('rozwiązuje pule i mierzy większą presję przy tym samym czasie trasy', ()
     'run19',
     'run20',
     'run21',
+    'run22',
   ]);
   expect(bulwarSector.roomPools?.elite).toEqual([
     'run1',
@@ -95,6 +96,7 @@ it('rozwiązuje pule i mierzy większą presję przy tym samym czasie trasy', ()
     'run19',
     'run20',
     'run21',
+    'run22',
   ]);
   for (const [type, ids] of Object.entries(bulwarSector.roomPools!))
     for (const id of ids!)
