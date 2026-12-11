@@ -148,6 +148,7 @@ const barracksKinds = [
   'pst_glass_brown',
   'pst_mattress',
   'pst_cardboard',
+  'pst_rubble',
   'brk_blanket',
   'brk_yellow',
   'brk_mint',

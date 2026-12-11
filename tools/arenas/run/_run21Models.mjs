@@ -41,7 +41,249 @@ function kitchen(k, smart = false) {
   k.box(W, -0.97, 0.99, 0.1, 0.19, 0.18, 0.18);
 }
 
+function shower(k, smart = false) {
+  const c = smart ? W : 'blk_bath_tile';
+  k.box(c, 0, .065, 0, 1.08, .13, 1.04);
+  k.box(W, 0, .14, 0, .88, .025, .84);
+  k.cyl(M, 0, .158, 0, .065, .012);
+  k.box(c, 0, 1.25, -.49, 1.08, 2.24, .06);
+  // Bateria, szyna i słuchawka są przytwierdzone do pełnego panelu tylnego.
+  k.box(M, .13, 1.5, -.442, .035, 1.25, .035);
+  k.box(M, .13, 1.95, -.395, .11, .2, .08, { rx: -.25 });
+  k.box(M, .13, 1.02, -.4, .34, .075, .12);
+  for (const x of [-.51, .51]) {
+    k.box(M, x, 1.23, .48, .035, 2.2, .035);
+    k.box('glass_clear', x, 1.23, 0, .018, 2.16, .95);
+  }
+  k.box(M, 0, 2.32, .48, 1.05, .035, .035);
+  k.box('glass_clear', -.24, 1.23, .48, .49, 2.16, .018);
+  k.box(M, -.06, 1.18, .51, .025, .3, .035);
+  if (smart) k.box('neon_violet', .33, 1.42, -.449, .15, .22, .015);
+}
+function bath(k, toys = false) {
+  legs(k, 1.4, .55, .16);
+  k.box(W, 0, .2, 0, 1.65, .15, .75);
+  for (const z of [-.39, .39]) k.box(toys ? W : 'met_wall_tile_cream', 0, .4, z, 1.76, .4, .1);
+  for (const x of [-.84, .84]) k.box(W, x, .4, 0, .1, .4, .85);
+  k.box('glass_clear', 0, .3, 0, 1.53, .018, .63);
+  for (const x of [-.35, -.15]) k.cyl(M, x, .65, -.37, .035, .18);
+  k.box(M, -.25, .72, -.28, .23, .045, .22);
+  if (toys) for (const x of [-.45, .35]) {
+    k.cyl('brk_sand', x, .38, .08, .085, .09, {}, 10);
+    k.box('brk_sand', x + .05, .45, .08, .09, .09, .08);
+    k.box(O, x + .11, .45, .08, .06, .025, .045);
+  }
+}
+
 export const models = {
+  blk_shower_dark: () => make('blk_shower_dark', k => shower(k)),
+  blk_shower_smart: () => make('blk_shower_smart', k => shower(k, true)),
+  blk_bath_retro: () => make('blk_bath_retro', k => bath(k)),
+  blk_bath_family: () => make('blk_bath_family', k => bath(k, true)),
+  blk_pendant: () => make('blk_pendant', k => {
+    k.cyl(M, 0, -.025, 0, .12, .05);
+    k.cyl(D, 0, -.22, 0, .012, .4);
+    k.cyl('brk_sand', 0, -.48, 0, .16, .22, {}, 20, .32);
+    k.cyl('light_white', 0, -.585, 0, .28, .012, {}, 20);
+  }),
+  blk_floor_lamp: () => make('blk_floor_lamp', k => {
+    k.cyl(D, 0, .025, 0, .22, .05); k.cyl(M, 0, .71, 0, .018, 1.4);
+    k.cyl(F, 0, 1.48, 0, .19, .32, {}, 16, .29);
+    k.cyl('light_white', 0, 1.325, 0, .24, .012);
+  }),
+  blk_table_lamp: () => make('blk_table_lamp', k => {
+    k.cyl(M, 0, .02, 0, .1, .04); k.cyl(M, 0, .18, 0, .012, .32);
+    k.cyl('brk_sand', 0, .36, 0, .13, .2, {}, 16, .17);
+    k.cyl('light_white', 0, .265, 0, .14, .012);
+  }),
+  blk_curtains: () => make('blk_curtains', k => {
+    k.box(M, 0, 1.62, 0, 2.85, .035, .035);
+    for (const side of [-1, 1]) for (let i = 0; i < 6; i++)
+      k.box(F, side * (1.04 + i * .06), .76, .04 + (i % 2) * .045, .085, 1.68, .065);
+    for (const x of [-1.22, 1.22]) k.box('brk_sand', x, .6, .1, .36, .05, .03);
+  }),
+  blk_blind: () => make('blk_blind', k => {
+    k.box(W, 0, 1.51, 0, 2.5, .12, .15);
+    for (let i = 0; i < 7; i++) k.box(F, 0, 1.39 - i * .07, .03, 2.3, .055, .045, { rx: .3 });
+    for (const x of [-1.02, 1.02]) k.box(M, x, .8, .045, .009, 1.35, .009);
+  }),
+  blk_bookshelf: () => make('blk_bookshelf', k => {
+    k.box(O, 0, .78, -.13, .92, 1.56, .055);
+    for (const x of [-.46, .46]) k.box(O, x, .78, 0, .055, 1.56, .34);
+    for (const y of [.08, .54, 1.02, 1.55]) {
+      k.box(O, 0, y, 0, .94, .055, .34);
+      if (y < 1.5) for (let i = 0; i < 7; i++)
+        k.box([F, G, 'brk_sand', V][i % 4], -.34 + i * .1, y + .17, .01, .065, .28 - (i % 3) * .04, .23);
+    }
+  }),
+  blk_wall_shelf: () => make('blk_wall_shelf', k => {
+    for (const y of [0, .4]) {
+      k.box(O, 0, y, 0, 1.18, .05, .25);
+      for (const x of [-.42, .42]) k.box(M, x, y - .11, -.08, .025, .2, .12);
+      for (let i = 0; i < 6; i++) k.box(i % 2 ? F : G, -.46 + i * .12, y + .16, 0, .07, .27, .16);
+    }
+  }),
+  blk_dining_table: () => make('blk_dining_table', k => {
+    legs(k, .85, .58, .72, O); k.box(O, 0, .75, 0, 1.04, .06, .78);
+  }),
+  blk_dining_chair: () => make('blk_dining_chair', k => {
+    legs(k, .36, .36, .44, O); k.box(F, 0, .46, 0, .46, .07, .46);
+    k.box(O, 0, .73, -.2, .46, .52, .06);
+    k.box(F, 0, .78, -.16, .37, .28, .025);
+  }),
+  blk_tv: () => make('blk_tv', k => {
+    screen(k, 0, .4, 0, 1.18, .7, true); k.box(M, 0, .02, 0, .55, .04, .22);
+    k.box(M, 0, .1, 0, .06, .2, .06);
+  }),
+  blk_tv_wall: () => make('blk_tv_wall', k => {
+    k.box(M, 0, .35, -.07, .3, .3, .08);
+    screen(k, 0, .35, 0, 1.18, .7, true);
+  }),
+  blk_coat_rack: () => make('blk_coat_rack', k => {
+    k.box(O, 0, .15, 0, .78, .3, .33); k.box(O, 0, 1.17, -.12, .82, 1.74, .05);
+    for (const x of [-.25, .25]) {
+      k.box(M, x, 1.86, 0, .05, .05, .2);
+      k.box(F, x, 1.3, .065, .32, .88, .13);
+      for (const s of [-1, 1]) k.box(F, x + s * .18, 1.48, .065, .1, .48, .12, { rz: s * .18 });
+    }
+  }),
+  blk_shoes: () => make('blk_shoes', k => {
+    for (const x of [-.09, .09]) { k.box(D, x, .05, 0, .13, .1, .31); k.box(F, x, .13, -.09, .12, .12, .12); }
+  }),
+  blk_laundry: () => make('blk_laundry', k => {
+    for (let i = 0; i < 6; i++) k.box(i % 2 ? F : W, Math.sin(i * 3) * .16, .025 + i * .009, Math.cos(i * 4) * .13, .36, .035, .26, { ry: i * .8 });
+  }),
+  blk_wastebasket: () => make('blk_wastebasket', k => {
+    k.cyl(M, 0, .18, 0, .15, .36, {}, 12, .12);
+    k.cyl(D, 0, .365, 0, .13, .012);
+    for (let i = 0; i < 3; i++) k.box(W, Math.sin(i * 2) * .07, .38, Math.cos(i * 2) * .06, .1, .06, .1, { ry: i });
+  }),
+  blk_mug: () => make('blk_mug', k => {
+    k.cyl(W, 0, .055, 0, .047, .11); k.cyl(D, 0, .112, 0, .037, .005);
+    k.box(W, .06, .06, 0, .06, .065, .018);
+  }),
+  blk_pot: () => make('blk_pot', k => {
+    k.cyl(M, 0, .08, 0, .14, .16); k.cyl(D, 0, .165, 0, .125, .012);
+    for (const x of [-.17, .17]) k.box(M, x, .11, 0, .12, .035, .04);
+  }),
+  blk_papers: () => make('blk_papers', k => {
+    for (let i = 0; i < 8; i++) {
+      const x = Math.sin(i * 4) * .43, z = Math.cos(i * 3) * .35;
+      k.box(W, x, .006 + i * .002, z, .21, .003, .29, { ry: i * .6 });
+      k.box(F, x, .009 + i * .002, z, .12, .002, .018, { ry: i * .6 });
+    }
+  }),
+  blk_shards: () => make('blk_shards', k => {
+    for (let i = 0; i < 9; i++) k.cyl(i % 2 ? 'glass_clear' : W, Math.sin(i * 4) * .32, .008, Math.cos(i * 4) * .25, .035 + (i % 3) * .015, .015, { ry: i }, 3);
+  }),
+  blk_mat: () => make('blk_mat', k => {
+    k.box(D, 0, .008, 0, 1.1, .016, .57);
+    for (let i = 0; i < 9; i++) k.box(F, -.45 + i * .11, .018, 0, .065, .006, .46);
+  }),
+  blk_bags: () => make('blk_bags', k => {
+    for (const x of [-.16, .17]) {
+      k.cyl(D, x, .19, 0, .18, .36, {}, 7, .14);
+      k.cyl(D, x, .39, 0, .07, .09, {}, 7, .14);
+      k.box(F, x, .45, 0, .045, .04, .07);
+    }
+  }),
+  blk_groceries: () => make('blk_groceries', k => {
+    k.box('brk_sand', 0, .17, 0, .3, .34, .23);
+    for (const x of [-.09, .09]) k.box(O, x, .38, 0, .018, .15, .018);
+    k.box(O, 0, .45, 0, .2, .018, .018);
+    k.cyl(G, .07, .37, -.03, .04, .17);
+    k.box(W, -.07, .34, .03, .09, .16, .09);
+  }),
+  blk_casings: () => make('blk_casings', k => {
+    for (let i = 0; i < 9; i++) k.cyl('brk_sand', Math.sin(i * 7) * .48, .014, Math.cos(i * 3) * .3, .012, .045, { rz: Math.PI / 2, ry: i }, 8);
+  }),
+  blk_stain: () => make('blk_stain', k => {
+    for (let i = 0; i < 5; i++) k.cyl('brk_dark', Math.sin(i * 4) * .16, .002, Math.cos(i * 3) * .1, .12 + i * .025, .003, {}, 9);
+  }),
+  blk_meter: () => make('blk_meter', k => {
+    k.box(M, 0, .4, 0, 1.05, .8, .14);
+    for (const x of [-.33, 0, .33]) {
+      k.box(D, x, .47, .08, .27, .49, .025);
+      k.box(W, x, .58, .098, .18, .12, .014);
+      for (let i = 0; i < 4; i++) k.box(D, x - .06 + i * .04, .58, .108, .018, .06, .008);
+      k.box(G, x, .32, .1, .04, .025, .015);
+    }
+  }),
+  blk_doorbell: () => make('blk_doorbell', k => {
+    k.box(M, 0, .12, 0, .1, .24, .055);
+    k.box(W, 0, .18, .032, .065, .045, .012);
+    k.cyl('brk_sand', 0, .07, .034, .024, .012, { rx: Math.PI / 2 }, 12);
+  }),
+  blk_fire_cabinet: () => make('blk_fire_cabinet', k => {
+    k.box(M, 0, .45, -.12, .5, .9, .06);
+    for (const x of [-.25, .25]) k.box(M, x, .45, 0, .04, .9, .3);
+    for (const y of [.02, .88]) k.box(M, 0, y, 0, .5, .04, .3);
+    k.cyl('brk_sand', 0, .35, 0, .105, .52); k.box(D, 0, .66, 0, .21, .06, .08);
+    k.box(D, .12, .49, .03, .025, .3, .035);
+    k.box('glass_clear', 0, .45, .16, .46, .84, .015);
+    k.box('light_white', 0, .77, .18, .2, .04, .015);
+  }),
+  blk_radiator: () => make('blk_radiator', k => {
+    for (let i = 0; i < 11; i++) k.box(F, -.5 + i * .1, .4, 0, .065, .65, .14);
+    for (const y of [.1, .68]) k.box(M, 0, y, -.04, 1.2, .04, .04);
+    k.cyl(M, .61, .65, 0, .045, .1);
+  }),
+  blk_noticeboard: () => make('blk_noticeboard', k => {
+    k.box(O, 0, .4, 0, 1.3, .8, .06);
+    k.box('brk_sand', 0, .4, .035, 1.2, .7, .025);
+    for (let i = 0; i < 5; i++) {
+      const x = -.45 + i * .22, y = .4 + (i % 2) * .12;
+      k.box(W, x, y, .056, .18, .26, .008, { rz: (i - 2) * .04 });
+      for (let j = 0; j < 4; j++) k.box(F, x, y + .06 - j * .035, .063, .12, .012, .003);
+    }
+  }),
+  blk_closed_door: () => make('blk_closed_door', k => {
+    for (const x of [-.48, .48]) k.box(M, x, 1.16, 0, .08, 2.32, .08);
+    k.box(M, 0, 2.3, 0, 1.04, .08, .08);
+    k.box(O, 0, 1.13, -.01, .88, 2.26, .045);
+    for (const y of [.53, 1.57]) k.box(D, 0, y, .02, .68, .7, .012);
+    k.box(M, .3, 1.03, .07, .18, .04, .06);
+    k.cyl(M, 0, 1.64, .035, .015, .014, { rx: Math.PI / 2 }, 10);
+  }),
+  blk_cable_tray: () => make('blk_cable_tray', k => {
+    for (const z of [-.16, .16]) k.box(M, 0, -.05, z, 3.8, .1, .03);
+    for (let i = 0; i < 12; i++) k.box(M, -1.78 + i * .32, -.1, 0, .025, .025, .35);
+    for (const z of [-.1, 0, .1]) k.box(D, 0, -.045, z, 3.8, .04, .045);
+    for (const x of [-1.5, 1.5]) k.box(M, x, .06, 0, .03, .22, .35);
+  }),
+  blk_detector: () => make('blk_detector', k => {
+    k.cyl(W, 0, -.04, 0, .095, .08); k.cyl(D, 0, -.083, 0, .065, .01);
+    k.box(G, .055, -.085, 0, .015, .008, .015);
+  }),
+  blk_bicycle: () => make('blk_bicycle', k => {
+    for (const x of [-.55, .55]) {
+      // Szprychy i obręcz z otwartym środkiem.
+      for (let i = 0; i < 20; i++) {
+        const a = i * Math.PI / 10;
+        k.box(D, x + Math.sin(a) * .3, .32 + Math.cos(a) * .3, 0, .035, .105, .04, { rz: -a });
+      }
+      for (let i = 0; i < 8; i++) k.box(M, x, .32, 0, .012, .59, .014, { rz: i * Math.PI / 4 });
+    }
+    k.box(G, 0, .43, 0, 1.1, .035, .05, { rz: .2 });
+    k.box(G, -.16, .53, 0, .035, .58, .05, { rz: -.4 });
+    k.box(G, .17, .58, 0, .67, .035, .05, { rz: .5 });
+    k.box(M, .5, .65, 0, .035, .68, .04, { rz: .2 });
+    k.box(M, .43, .97, .04, .06, .035, .4);
+    k.box(D, -.22, .83, 0, .3, .055, .17);
+  }),
+  blk_frame: () => make('blk_frame', k => {
+    k.box(O, 0, .33, 0, .65, .66, .045); k.box('blk_city', 0, .33, .026, .56, .57, .012);
+    k.cyl('brk_sand', .1, .46, .037, .09, .006, { rx: Math.PI / 2 }, 20);
+    for (let i = 0; i < 5; i++) k.box(F, -.22 + i * .1, .2, .037, .065, .18 + (i % 3) * .05, .008);
+  }),
+  blk_towel_rail: () => make('blk_towel_rail', k => {
+    k.box(M, 0, .36, .08, .6, .025, .025);
+    for (const x of [-.29, .29]) k.box(M, x, .36, 0, .025, .025, .18);
+    k.box(F, 0, .17, .08, .4, .36, .035);
+  }),
+  blk_led_dead: () => make('blk_led_dead', k => {
+    k.box(M, 0, .04, 0, 1.25, .08, .2); k.box(F, 0, .008, 0, 1.13, .016, .14);
+  }),
   blk_side_table: () => make('blk_side_table', k => { legs(k, .72, .52, .48); k.box(O, 0, .515, 0, .9, .07, .7); }),
   blk_rug_mat: () => make('blk_rug_mat', k => k.box('blk_rug', 0, .006, 0, 2.4, .012, 1.9)),
   blk_door_torn: () => make('blk_door_torn', k => {

@@ -5080,5 +5080,175 @@
     "subject": "a single old torn faded Polish communist-era concert advertising poster, aged beige paper, mustard and brown abstract geometric sound-wave artwork with royal blue accents, heavily abraded illegible typographic fragments, missing corners and ragged paper strips, no readable text, no wall or surrounding objects",
     "prompt": "Use case: stylized-concept. Asset type: pst_poster_torn, 768x1024 game texture. Primary request: a single old torn faded Polish communist-era concert advertising poster, aged beige paper, mustard and brown abstract geometric sound-wave artwork with royal blue accents, heavily abraded illegible typographic fragments, missing corners and ragged paper strips, no readable text, no wall or surrounding objects. Flat front-on full-bleed portrait printed artwork, 3:4 aspect ratio. Stylized Neon Noir game texture, readable painted shapes, flat even lighting. No perspective, vignette, readable words, watermark, logo, or frame. Strictly NO red, NO cyan, NO turquoise, NO pink, NO magenta.",
     "set": "pst"
+  },
+  {
+    "id": "trm_floor_epoxy",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Posadzka hali przeładunkowej",
+    "subject": "heavily used dark graphite epoxy industrial floor of a futuristic logistics terminal, faint tyre marks, oil stains, scuffs and fine concrete pores, worn but clean",
+    "prompt": "Use case: stylized-concept. Asset type: trm_floor_epoxy. Primary request: heavily used dark graphite epoxy industrial floor of a futuristic logistics terminal, faint tyre marks, oil stains, scuffs and fine concrete pores, worn but clean. Orthographic top-down for floors or front-on for walls, seamless 1024x1024 full bleed, tileable both axes, flat even light. Stylized Neon Noir readable painted shapes. No perspective, objects, text, frame or watermark. Strictly NO red, cyan, turquoise, pink or magenta.",
+    "set": "trm"
+  },
+  {
+    "id": "trm_floor_lane",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Pas ruchu wózków",
+    "subject": "dark industrial epoxy floor with one worn painted amber-and-black diagonal hazard band running across the middle, chipped paint, tyre marks",
+    "prompt": "Use case: stylized-concept. Asset type: trm_floor_lane. Primary request: dark industrial epoxy floor with one worn painted amber-and-black diagonal hazard band running across the middle, chipped paint, tyre marks. Orthographic top-down for floors or front-on for walls, seamless 1024x1024 full bleed, tileable both axes, flat even light. Stylized Neon Noir readable painted shapes. No perspective, objects, text, frame or watermark. Strictly NO red, cyan, turquoise, pink or magenta.",
+    "set": "trm"
+  },
+  {
+    "id": "trm_wall_panel",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Panele ścian hali",
+    "subject": "vertical corrugated dark gunmetal steel cladding panels of a huge futuristic freight hall, rivet rows, light grime streaks and scratches",
+    "prompt": "Use case: stylized-concept. Asset type: trm_wall_panel. Primary request: vertical corrugated dark gunmetal steel cladding panels of a huge futuristic freight hall, rivet rows, light grime streaks and scratches. Orthographic top-down for floors or front-on for walls, seamless 1024x1024 full bleed, tileable both axes, flat even light. Stylized Neon Noir readable painted shapes. No perspective, objects, text, frame or watermark. Strictly NO red, cyan, turquoise, pink or magenta.",
+    "set": "trm"
+  },
+  {
+    "id": "trm_wall_concrete",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Beton architektoniczny",
+    "subject": "cold grey precast concrete wall panels with form-tie holes in a grid and subtle rust bleed, futuristic industrial terminal",
+    "prompt": "Use case: stylized-concept. Asset type: trm_wall_concrete. Primary request: cold grey precast concrete wall panels with form-tie holes in a grid and subtle rust bleed, futuristic industrial terminal. Orthographic top-down for floors or front-on for walls, seamless 1024x1024 full bleed, tileable both axes, flat even light. Stylized Neon Noir readable painted shapes. No perspective, objects, text, frame or watermark. Strictly NO red, cyan, turquoise, pink or magenta.",
+    "set": "trm"
+  },
+  {
+    "id": "trm_office_wall",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Ściany biur terminalu",
+    "subject": "matte slate-blue painted metal wall panels with thin seams and a darker lower kick band, clean corporate logistics office",
+    "prompt": "Use case: stylized-concept. Asset type: trm_office_wall. Primary request: matte slate-blue painted metal wall panels with thin seams and a darker lower kick band, clean corporate logistics office. Orthographic top-down for floors or front-on for walls, seamless 1024x1024 full bleed, tileable both axes, flat even light. Stylized Neon Noir readable painted shapes. No perspective, objects, text, frame or watermark. Strictly NO red, cyan, turquoise, pink or magenta.",
+    "set": "trm"
+  },
+  {
+    "id": "trm_ceiling",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Strop hali",
+    "subject": "dark steel roof deck of an industrial hall seen from below, deep trapezoidal ribs, faint soot, small bolts",
+    "prompt": "Use case: stylized-concept. Asset type: trm_ceiling. Primary request: dark steel roof deck of an industrial hall seen from below, deep trapezoidal ribs, faint soot, small bolts. Orthographic top-down for floors or front-on for walls, seamless 1024x1024 full bleed, tileable both axes, flat even light. Stylized Neon Noir readable painted shapes. No perspective, objects, text, frame or watermark. Strictly NO red, cyan, turquoise, pink or magenta.",
+    "set": "trm"
+  },
+  {
+    "id": "trm_kurogane_stencil",
+    "category": "posters",
+    "width": 1024,
+    "height": 512,
+    "description": "Szablon logo Kurogane",
+    "subject": "large spray-stencilled corporate logo: a sharp angular stylized black-iron mountain peak emblem above bold block letters 'KUROGANE ARMS', worn off-white stencil paint with overspray and chips",
+    "prompt": "Use case: stylized-concept. Asset type: trm_kurogane_stencil, 1024x512 game texture. Primary request: large spray-stencilled corporate logo: a sharp angular stylized black-iron mountain peak emblem above bold block letters 'KUROGANE ARMS', worn off-white stencil paint with overspray and chips. Isolated artwork on a genuinely transparent background, contained inside the canvas with clear transparent margins. Stylized Neon Noir game texture, readable painted shapes, crisp legible text exactly as quoted. Strictly NO red, cyan, turquoise, pink or magenta. Format landscape 2:1.",
+    "set": "trm"
+  },
+  {
+    "id": "trm_we_deliver",
+    "category": "posters",
+    "width": 1024,
+    "height": 512,
+    "description": "Napis na kontenerze",
+    "subject": "stencilled cargo container slogan in bold industrial block letters 'WE DELIVER WHAT THEY HIDE', worn warm-white paint with drips and chipped edges, small angular mountain emblem at the left",
+    "prompt": "Use case: stylized-concept. Asset type: trm_we_deliver, 1024x512 game texture. Primary request: stencilled cargo container slogan in bold industrial block letters 'WE DELIVER WHAT THEY HIDE', worn warm-white paint with drips and chipped edges, small angular mountain emblem at the left. Isolated artwork on a genuinely transparent background, contained inside the canvas with clear transparent margins. Stylized Neon Noir game texture, readable painted shapes, crisp legible text exactly as quoted. Strictly NO red, cyan, turquoise, pink or magenta. Format landscape 2:1.",
+    "set": "trm"
+  },
+  {
+    "id": "trm_top_secret",
+    "category": "posters",
+    "width": 768,
+    "height": 384,
+    "description": "Oznaczenie TOP SECRET",
+    "subject": "rubber-stamp style crate marking in a rectangular frame: 'TOP SECRET' large, below small text 'KUROGANE ARMS // CLEARANCE 5', amber ink, worn stamp texture",
+    "prompt": "Use case: stylized-concept. Asset type: trm_top_secret, 768x384 game texture. Primary request: rubber-stamp style crate marking in a rectangular frame: 'TOP SECRET' large, below small text 'KUROGANE ARMS // CLEARANCE 5', amber ink, worn stamp texture. Isolated artwork on a genuinely transparent background, contained inside the canvas with clear transparent margins. Stylized Neon Noir game texture, readable painted shapes, crisp legible text exactly as quoted. Strictly NO red, cyan, turquoise, pink or magenta. Format landscape 2:1.",
+    "set": "trm"
+  },
+  {
+    "id": "trm_biological",
+    "category": "posters",
+    "width": 768,
+    "height": 384,
+    "description": "DO NOT OPEN – BIOLOGICAL",
+    "subject": "hazard crate label: a bold biohazard trefoil symbol in acid green on black, beside text 'DO NOT OPEN – BIOLOGICAL', yellow and black chevron border, scuffed",
+    "prompt": "Use case: stylized-concept. Asset type: trm_biological, 768x384 game texture. Primary request: hazard crate label: a bold biohazard trefoil symbol in acid green on black, beside text 'DO NOT OPEN – BIOLOGICAL', yellow and black chevron border, scuffed. Isolated artwork on a genuinely transparent background, contained inside the canvas with clear transparent margins. Stylized Neon Noir game texture, readable painted shapes, crisp legible text exactly as quoted. Strictly NO red, cyan, turquoise, pink or magenta. Format landscape 2:1.",
+    "set": "trm"
+  },
+  {
+    "id": "trm_iskra_label",
+    "category": "posters",
+    "width": 768,
+    "height": 512,
+    "description": "Przesyłka projektu ISKRA",
+    "subject": "mysterious shipping label with a stylized spark/lightning glyph and text 'PROJEKT ISKRA', below 'ŁADUNEK NIEZAREJESTROWANY // NIE SKANOWAĆ', violet ink on off-white paper label with barcode, worn",
+    "prompt": "Use case: stylized-concept. Asset type: trm_iskra_label, 768x512 game texture. Primary request: mysterious shipping label with a stylized spark/lightning glyph and text 'PROJEKT ISKRA', below 'ŁADUNEK NIEZAREJESTROWANY // NIE SKANOWAĆ', violet ink on off-white paper label with barcode, worn. Isolated artwork on a genuinely transparent background, contained inside the canvas with clear transparent margins. Stylized Neon Noir game texture, readable painted shapes, crisp legible text exactly as quoted. Strictly NO red, cyan, turquoise, pink or magenta. Format 3:2.",
+    "set": "trm"
+  },
+  {
+    "id": "trm_manifest",
+    "category": "posters",
+    "width": 768,
+    "height": 1024,
+    "description": "List przewozowy",
+    "subject": "printed transport manifest sheet on a clipboard-sized paper, Polish header 'LIST PRZEWOZOWY KA-7731', table of rows, one row with hand-circled note 'POZYCJA 13: BRAK W SYSTEMIE', stamp 'ODPRAWIONO', off-white paper, ink",
+    "prompt": "Use case: stylized-concept. Asset type: trm_manifest, 768x1024 game texture. Primary request: printed transport manifest sheet on a clipboard-sized paper, Polish header 'LIST PRZEWOZOWY KA-7731', table of rows, one row with hand-circled note 'POZYCJA 13: BRAK W SYSTEMIE', stamp 'ODPRAWIONO', off-white paper, ink. Isolated artwork on a genuinely transparent background, contained inside the canvas with clear transparent margins. Stylized Neon Noir game texture, readable painted shapes, crisp legible text exactly as quoted. Strictly NO red, cyan, turquoise, pink or magenta. Format portrait 3:4. Palette correction after validation rejection: absolutely no green, lime, cyan, turquoise, red, pink, or magenta pixels or glows anywhere. Use only black, charcoal, warm off-white, amber, and violet ink; avoid green entirely, including tiny accents.",
+    "set": "trm"
+  },
+  {
+    "id": "trm_screen_manifest",
+    "category": "screens",
+    "width": 1024,
+    "height": 640,
+    "description": "Ekran listy przesyłek",
+    "subject": "logistics terminal screen UI: header 'TERMINAL 4 // MANIFEST', scrolling list of container IDs, destinations and statuses in amber and warm-white monospace text, one line highlighted green 'KA-40-0613 ISKRA — WSTRZYMANY'",
+    "prompt": "Use case: stylized-concept. Asset type: trm_screen_manifest, 1024x640 game texture. Primary request: logistics terminal screen UI: header 'TERMINAL 4 // MANIFEST', scrolling list of container IDs, destinations and statuses in amber and warm-white monospace text, one line highlighted green 'KA-40-0613 ISKRA — WSTRZYMANY'. Full-bleed screen content filling the whole canvas edge to edge, dark near-black background, glowing UI, crisp legible text exactly as quoted, no device bezel, no perspective. Stylized Neon Noir. Strictly NO red, cyan, turquoise, pink or magenta. Format 16:10.",
+    "set": "trm"
+  },
+  {
+    "id": "trm_screen_alert",
+    "category": "screens",
+    "width": 1024,
+    "height": 640,
+    "description": "Ekran: nieautoryzowany ładunek",
+    "subject": "security terminal alert screen: big amber warning triangle and text 'NIEAUTORYZOWANY ŁADUNEK', below 'KONTENER KA-40-0666 // WAGA NIEZGODNA Z DEKLARACJĄ +412 KG', small line 'POWIADOMIONO: KIEROWNIK ZMIANY'",
+    "prompt": "Use case: stylized-concept. Asset type: trm_screen_alert, 1024x640 game texture. Primary request: security terminal alert screen: big amber warning triangle and text 'NIEAUTORYZOWANY ŁADUNEK', below 'KONTENER KA-40-0666 // WAGA NIEZGODNA Z DEKLARACJĄ +412 KG', small line 'POWIADOMIONO: KIEROWNIK ZMIANY'. Full-bleed screen content filling the whole canvas edge to edge, dark near-black background, glowing UI, crisp legible text exactly as quoted, no device bezel, no perspective. Stylized Neon Noir. Strictly NO red, cyan, turquoise, pink or magenta. Format 16:10.",
+    "set": "trm"
+  },
+  {
+    "id": "trm_evil_corp",
+    "category": "posters",
+    "width": 1024,
+    "height": 384,
+    "description": "Ukryta wiadomość",
+    "subject": "small hastily scratched graffiti text on a wall in thin marker: 'HEADQUARTERS OF EVIL CORP' with an arrow pointing up and a tiny doodled spark, pale violet marker",
+    "prompt": "Use case: stylized-concept. Asset type: trm_evil_corp, 1024x384 game texture. Primary request: small hastily scratched graffiti text on a wall in thin marker: 'HEADQUARTERS OF EVIL CORP' with an arrow pointing up and a tiny doodled spark, pale violet marker. Isolated artwork on a genuinely transparent background, contained inside the canvas with clear transparent margins. Stylized Neon Noir game texture, readable painted shapes, crisp legible text exactly as quoted. Strictly NO red, cyan, turquoise, pink or magenta. Format landscape 2:1.",
+    "set": "trm"
+  },
+  {
+    "id": "trm_hazard_sign",
+    "category": "posters",
+    "width": 1024,
+    "height": 512,
+    "description": "Tablica ostrzegawcza",
+    "subject": "industrial safety sign panel: yellow-black chevron border, pictogram of an overhead crane hook and text 'STREFA PRACY SUWNICY — NIE PRZEBYWAĆ POD ŁADUNKIEM', worn enamel",
+    "prompt": "Use case: stylized-concept. Asset type: trm_hazard_sign, 1024x512 game texture. Primary request: industrial safety sign panel: yellow-black chevron border, pictogram of an overhead crane hook and text 'STREFA PRACY SUWNICY — NIE PRZEBYWAĆ POD ŁADUNKIEM', worn enamel. Isolated artwork on a genuinely transparent background, contained inside the canvas with clear transparent margins. Stylized Neon Noir game texture, readable painted shapes, crisp legible text exactly as quoted. Strictly NO red, cyan, turquoise, pink or magenta. Format landscape 2:1.",
+    "set": "trm"
+  },
+  {
+    "id": "trm_bay_numbers",
+    "category": "posters",
+    "width": 768,
+    "height": 384,
+    "description": "Numery stanowisk",
+    "subject": "large stencilled bay marking 'DOK 03' in bold block numerals, worn amber paint with black outline, overspray",
+    "prompt": "Use case: stylized-concept. Asset type: trm_bay_numbers, 768x384 game texture. Primary request: large stencilled bay marking 'DOK 03' in bold block numerals, worn amber paint with black outline, overspray. Isolated artwork on a genuinely transparent background, contained inside the canvas with clear transparent margins. Stylized Neon Noir game texture, readable painted shapes, crisp legible text exactly as quoted. Strictly NO red, cyan, turquoise, pink or magenta. Format landscape 2:1.",
+    "set": "trm"
   }
 ]

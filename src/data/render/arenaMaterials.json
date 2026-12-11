@@ -1125,6 +1125,15 @@
     "bump": 0.28,
     "wetness": 0
   },
+  "pst_rubble": {
+    "texture": "pst_wall_plaster",
+    "scale": 0.6,
+    "tint": "#6f665c",
+    "roughness": 0.98,
+    "metalness": 0,
+    "bump": 0.45,
+    "wetness": 0
+  },
   "pst_floor_tile": {
     "texture": "pst_floor_tile",
     "scale": 0.83,
@@ -1231,7 +1240,7 @@
   "blk_wall_corridor": {
     "texture": "blk_wall_corridor",
     "scale": 0.34,
-    "tint": "#d0cec6",
+    "tint": "#68766f",
     "roughness": 0.8,
     "metalness": 0,
     "bump": 0.12,
@@ -1249,7 +1258,7 @@
   "blk_bath_tile": {
     "texture": "blk_bath_tile",
     "scale": 0.5,
-    "tint": "#d0cec6",
+    "tint": "#344250",
     "roughness": 0.8,
     "metalness": 0,
     "bump": 0.12,
@@ -1326,7 +1335,7 @@
     "texture": "grime",
     "scale": 1,
     "flat": true,
-    "tint": "#263756",
+    "tint": "#303e3c",
     "roughness": 0.7,
     "metalness": 0,
     "bump": 0,

@@ -347,7 +347,7 @@ function shell(k) {
   }
 
   // Zawalony korytarz parteru: gruz i graty zostawiają przejście przy południowej ścianie.
-  box(k, 2, 0.7, -1.2, 3, 1.4, 2.0, 'metal', hidden);
+  box(k, 2, 0.4, -1.2, 2.4, 0.8, 1.6, 'metal', hidden);
   k.deco('pst_rubble_heap_b', 1.6, 0, -1.3, 1);
   k.deco('pst_rubble_heap', 2.8, 0, -1.1, 2);
   k.deco('pst_door_leaf', 2.2, 0.75, -1.2, 0.4);
@@ -417,6 +417,9 @@ function scatter(
   { big = 2, small = 5, windows = true, graffiti = 2, taken = [] } = {},
 ) {
   const r = rng(seed);
+  // Gęściej niż w pierwszej wersji: pokoje wyglądały na puste.
+  big += 1;
+  small += 3;
   const y = Y[lv];
   const [x0, x1, z0, z1] = face(room);
   const blocked = [...keepOut(room, lv), ...taken];
@@ -476,6 +479,9 @@ function scatter(
     'brk_fridge',
     'res_lounge_armchair',
     'mall_trash_bin',
+    'ab_shopping_cart',
+    'junk_tire_pile',
+    'brk_chair',
   ];
   for (let i = 0; i < big; i++) {
     const model = BIG[Math.floor(r() * BIG.length)];
@@ -492,6 +498,10 @@ function scatter(
     'pst_door_leaf',
     'gol_debris_b',
     'ab_debris_pile',
+    'pr_tipped_stool',
+    'blk_chair_fallen',
+    'pst_bottles',
+    'ab_cardboard_scatter',
   ];
   for (let i = 0; i < small; i++) {
     const model = SMALL[Math.floor(r() * SMALL.length)];
@@ -500,9 +510,9 @@ function scatter(
         z = z0 + 0.8 + r() * (z1 - z0 - 1.6);
       if (hits(blocked, x, z, 0.8, 0.8)) continue;
       blocked.push([x - 0.8, x + 0.8, z - 0.8, z + 0.8]);
-      if (model === 'city_trash_bags' || model === 'ab_debris_pile')
-        put(k, model, x, y, z, r() * 6);
-      else k.deco(model, x, y, z, r() * 6);
+      // Niski gruz i worki bez kolizji: pudło z obwiedni było niewidzialną ścianą.
+      // Kupy gruzu w pokojach pomniejszone do ~0,4 m, by przejście przez nie nie raziło.
+      k.deco(model, x, y, z, r() * 6, model.startsWith('pst_rubble') ? 0.55 : undefined);
       break;
     }
   }
@@ -587,6 +597,16 @@ function camp(k, x, y, z, seed) {
   return [x - 1, x + 1, z - 1, z + 1];
 }
 
+/** Kapliczka ze świeczkami pod ścianą: ciepły punkt światła w ciemnym pokoju. */
+function shrine(k, x, y, z, yaw) {
+  put(k, 'ab_candle_shrine', x, y, z, yaw);
+  light(k, x, y + 0.9, z, LIGHT.fire, 3.5, 4.5, y, {
+    pattern: 'fire',
+    strength: 0.25,
+  });
+  return [x - 1, x + 1, z - 1, z + 1];
+}
+
 function corridors(k) {
   for (let lv = 0; lv < 3; lv++) {
     const y = Y[lv];
@@ -600,8 +620,8 @@ function corridors(k) {
         y + 1.9,
         0,
         LIGHT.bulb,
-        broken ? 5 : 7,
-        8,
+        broken ? 3 : 4.5,
+        7,
         y,
         broken
           ? { pattern: 'fail', strength: 0.7 }
@@ -638,7 +658,11 @@ function rooms(k) {
     small: 3,
     taken: [squatter(k, 'sleep', -14.6, 0, -10.6, Q)],
   });
-  scatter(k, 'n3', 0, 7, { big: 2, small: 4 });
+  scatter(k, 'n3', 0, 7, {
+    big: 2,
+    small: 4,
+    taken: [shrine(k, -1.6, 0, -11, 0)],
+  });
   scatter(k, 'n4', 0, 8, {
     big: 1,
     small: 3,
@@ -684,7 +708,11 @@ function rooms(k) {
     t.push(squatter(k, 'sleep', -10.6, Y[1], 10.6, 0));
     scatter(k, 's1', 1, 17, { big: 1, small: 2, taken: t });
   }
-  scatter(k, 's2', 1, 18, { big: 2, small: 4 });
+  scatter(k, 's2', 1, 18, {
+    big: 2,
+    small: 4,
+    taken: [shrine(k, -0.8, Y[1], 11, PI)],
+  });
   scatter(k, 's3', 1, 19, {
     big: 1,
     small: 3,
@@ -706,7 +734,11 @@ function rooms(k) {
     ],
   });
   scatter(k, 'n3', 2, 22, { big: 1, small: 2 });
-  scatter(k, 'n4', 2, 23, { big: 2, small: 4 });
+  scatter(k, 'n4', 2, 23, {
+    big: 2,
+    small: 4,
+    taken: [shrine(k, 1.6, Y[2], -11, 0)],
+  });
   scatter(k, 'n5', 2, 24, {
     big: 1,
     small: 3,

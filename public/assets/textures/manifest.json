@@ -5178,5 +5178,175 @@
     "dominantColor": "#dba666",
     "description": "Poszarpany wyblakły plakat koncertowy bez czytelnego tekstu.",
     "bytes": 1214078
+  },
+  {
+    "id": "trm_floor_epoxy",
+    "category": "surfaces",
+    "path": "surfaces/trm_floor_epoxy.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#353535",
+    "description": "Posadzka hali przeładunkowej",
+    "bytes": 1420404
+  },
+  {
+    "id": "trm_floor_lane",
+    "category": "surfaces",
+    "path": "surfaces/trm_floor_lane.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#27282b",
+    "description": "Pas ruchu wózków",
+    "bytes": 1210516
+  },
+  {
+    "id": "trm_wall_panel",
+    "category": "surfaces",
+    "path": "surfaces/trm_wall_panel.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#34363c",
+    "description": "Panele ścian hali",
+    "bytes": 1161230
+  },
+  {
+    "id": "trm_wall_concrete",
+    "category": "surfaces",
+    "path": "surfaces/trm_wall_concrete.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#84878b",
+    "description": "Beton architektoniczny",
+    "bytes": 1343736
+  },
+  {
+    "id": "trm_office_wall",
+    "category": "surfaces",
+    "path": "surfaces/trm_office_wall.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#344d7a",
+    "description": "Ściany biur terminalu",
+    "bytes": 793960
+  },
+  {
+    "id": "trm_ceiling",
+    "category": "surfaces",
+    "path": "surfaces/trm_ceiling.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#262b36",
+    "description": "Strop hali",
+    "bytes": 1082856
+  },
+  {
+    "id": "trm_kurogane_stencil",
+    "category": "posters",
+    "path": "posters/trm_kurogane_stencil.webp",
+    "width": 1024,
+    "height": 512,
+    "dominantColor": "#faf7ed",
+    "description": "Szablon logo Kurogane",
+    "bytes": 363894
+  },
+  {
+    "id": "trm_we_deliver",
+    "category": "posters",
+    "path": "posters/trm_we_deliver.webp",
+    "width": 1024,
+    "height": 512,
+    "dominantColor": "#fceabd",
+    "description": "Napis na kontenerze",
+    "bytes": 360116
+  },
+  {
+    "id": "trm_top_secret",
+    "category": "posters",
+    "path": "posters/trm_top_secret.webp",
+    "width": 768,
+    "height": 384,
+    "dominantColor": "#d47901",
+    "description": "Oznaczenie TOP SECRET",
+    "bytes": 196786
+  },
+  {
+    "id": "trm_biological",
+    "category": "posters",
+    "path": "posters/trm_biological.webp",
+    "width": 768,
+    "height": 384,
+    "dominantColor": "#b7f500",
+    "description": "DO NOT OPEN – BIOLOGICAL",
+    "bytes": 303874
+  },
+  {
+    "id": "trm_iskra_label",
+    "category": "posters",
+    "path": "posters/trm_iskra_label.webp",
+    "width": 768,
+    "height": 512,
+    "dominantColor": "#dac7ba",
+    "description": "Przesyłka projektu ISKRA",
+    "bytes": 410832
+  },
+  {
+    "id": "trm_manifest",
+    "category": "posters",
+    "path": "posters/trm_manifest.webp",
+    "width": 768,
+    "height": 1024,
+    "dominantColor": "#ebd9c4",
+    "description": "List przewozowy",
+    "bytes": 1042390
+  },
+  {
+    "id": "trm_screen_manifest",
+    "category": "screens",
+    "path": "screens/trm_screen_manifest.webp",
+    "width": 1024,
+    "height": 640,
+    "dominantColor": "#261701",
+    "description": "Ekran listy przesyłek",
+    "bytes": 308844
+  },
+  {
+    "id": "trm_screen_alert",
+    "category": "screens",
+    "path": "screens/trm_screen_alert.webp",
+    "width": 1024,
+    "height": 640,
+    "dominantColor": "#281400",
+    "description": "Ekran: nieautoryzowany ładunek",
+    "bytes": 315432
+  },
+  {
+    "id": "trm_evil_corp",
+    "category": "posters",
+    "path": "posters/trm_evil_corp.webp",
+    "width": 1024,
+    "height": 384,
+    "dominantColor": "#9c79c9",
+    "description": "Ukryta wiadomość",
+    "bytes": 116374
+  },
+  {
+    "id": "trm_hazard_sign",
+    "category": "posters",
+    "path": "posters/trm_hazard_sign.webp",
+    "width": 1024,
+    "height": 512,
+    "dominantColor": "#f3ba01",
+    "description": "Tablica ostrzegawcza",
+    "bytes": 665630
+  },
+  {
+    "id": "trm_bay_numbers",
+    "category": "posters",
+    "path": "posters/trm_bay_numbers.webp",
+    "width": 768,
+    "height": 384,
+    "dominantColor": "#f79901",
+    "description": "Numery stanowisk",
+    "bytes": 298624
   }
 ]

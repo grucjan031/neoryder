@@ -31,6 +31,10 @@ const SHOTS = [
   ['18-smart-3', 'tp 10 5.9 200 -10', [], 500],
   ['19-wyjscie', 'tp 14 -2 0 -3', [], 500],
   ['20-przerazeni', 'tp -8 -3 0 -12', ['civilian alarm'], 3000],
+  ['21-noir-korytarz', 'tp -12.8 0 -90 -4', [], 800],
+  ['22-kabina-71', 'tp -6.4 -6.3 -35 -12', [], 800],
+  ['23-herbata-72', 'tp 8 -2.4 -35 -10', [], 800],
+  ['24-dom-73', 'tp -8.3 2.4 -155 -10', [], 800],
 ];
 const server = await createServer({
   server: {

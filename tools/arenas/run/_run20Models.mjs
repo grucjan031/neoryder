@@ -4,6 +4,7 @@
 import { pathToFileURL } from 'node:url';
 import { kit, writeModels } from './_run16ModelKit.mjs';
 
+const RUBBLE = 'pst_rubble';
 const CONC = 'pst_floor_concrete',
   PLASTER = 'pst_wall_plaster',
   BRICK = 'pst_wall_brick',
@@ -131,11 +132,9 @@ function rubbleRamp() {
       [w + spread, 0, z],
     ]);
   }
-  k.loft(
-    CONC,
-    rings.map((ring) => [...ring].reverse()),
-    false,
-  );
+  // Kolejność punktów od −x do +x: normalne grzbietu w górę (odwrócone znikały w odcinaniu tylnych ścian).
+  k.loft(RUBBLE, rings, false);
+  k.loft(RUBBLE, rings.map((ring) => [...ring].reverse()), false);
   // Czoło u góry: urwana płyta stropu.
   const tz = -run / 2;
   k.quad(
@@ -305,6 +304,23 @@ function rubbleHeap(seed) {
   return () => {
     const k = kit();
     const r = rng(seed);
+    // Pełny kopiec pod gruzem: nierówna kopuła, punkty pierścieni zgodnie z ruchem wskazówek (normalne na zewnątrz).
+    const seg = 14;
+    const lobes = Array.from({ length: seg }, () => 0.8 + r() * 0.35);
+    const rings = [
+      [1.5, 0],
+      [1.25, 0.2],
+      [0.9, 0.42],
+      [0.45, 0.58],
+      [0.08, 0.64],
+    ].map(([rad, y]) =>
+      lobes.map((l, i) => {
+        const a = (-i / seg) * Math.PI * 2;
+        return [Math.cos(a) * rad * l, y * (0.85 + l * 0.15), Math.sin(a) * rad * l];
+      }),
+    );
+    k.loft(RUBBLE, rings, true);
+    k.loft(RUBBLE, rings.map((ring) => [...ring].reverse()), true);
     for (let i = 0; i < 40; i++) {
       const a = r() * Math.PI * 2,
         d = Math.sqrt(r()) * 1.4;

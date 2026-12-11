@@ -150,6 +150,7 @@ export const BLOCK_MATERIALS = [
   'pst_glass_brown',
   'pst_mattress',
   'pst_cardboard',
+  'pst_rubble',
   'vlt_floor_stone',
   'vlt_wall_stone',
   'vlt_steel_vault',
