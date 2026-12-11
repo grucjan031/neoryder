@@ -103,6 +103,7 @@ describe('pogoda z danych', () => {
       'bulwarStationNight',
       'clearNight',
       'club',
+      'commandCenter',
       'dataVault',
       'drizzleWind',
       'goliatLab',

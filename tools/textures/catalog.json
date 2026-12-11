@@ -5620,5 +5620,145 @@
     "subject": "industrial warning sign plate: biohazard symbol in black on amber background, text 'ZAGROŻENIE BIOLOGICZNE — STREFA B4', bolts in corners, slightly worn",
     "prompt": "Use case: stylized-concept. Asset type: bio_hazard_sign, 768x512 game texture. Primary request: industrial warning sign plate: biohazard symbol in black on amber background, text 'ZAGROŻENIE BIOLOGICZNE — STREFA B4', bolts in corners, slightly worn. Isolated artwork on a genuinely transparent background, contained inside the canvas with clear transparent margins. Stylized Neon Noir game texture, readable painted shapes, crisp legible text exactly as quoted. Strictly NO red, cyan, turquoise, pink or magenta. Format 3:2.",
     "set": "bio"
+  },
+  {
+    "id": "cmd_floor_graphite",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Grafitowa posadzka",
+    "subject": "polished dark graphite floor panels with thin brushed-steel seams and faint blue reflections, high-tech command center",
+    "prompt": "Use case: stylized-concept. Asset type: cmd_floor_graphite. Primary request: polished dark graphite floor panels with thin brushed-steel seams and faint blue reflections, high-tech command center. Orthographic front-on, seamless 1024x1024 full bleed, tileable both axes, flat even light. Stylized Neon Noir readable painted shapes. No perspective, objects, text, frame or watermark. Strictly NO red, cyan, turquoise, pink or magenta.",
+    "set": "cmd"
+  },
+  {
+    "id": "cmd_wall_black",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Czarne panele ścian",
+    "subject": "matte black and graphite acoustic wall panels with thin recessed blue light seams and small hex vent details, elegant military command center",
+    "prompt": "Use case: stylized-concept. Asset type: cmd_wall_black. Primary request: matte black and graphite acoustic wall panels with thin recessed blue light seams and small hex vent details, elegant military command center. Orthographic front-on, seamless 1024x1024 full bleed, tileable both axes, flat even light. Stylized Neon Noir readable painted shapes. No perspective, objects, text, frame or watermark. Strictly NO red, cyan, turquoise, pink or magenta.",
+    "set": "cmd"
+  },
+  {
+    "id": "cmd_wall_bunker",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Beton bunkra",
+    "subject": "dark grey reinforced bunker concrete wall with formwork lines, bolt plates and subtle stains",
+    "prompt": "Use case: stylized-concept. Asset type: cmd_wall_bunker. Primary request: dark grey reinforced bunker concrete wall with formwork lines, bolt plates and subtle stains. Orthographic front-on, seamless 1024x1024 full bleed, tileable both axes, flat even light. Stylized Neon Noir readable painted shapes. No perspective, objects, text, frame or watermark. Strictly NO red, cyan, turquoise, pink or magenta.",
+    "set": "cmd"
+  },
+  {
+    "id": "cmd_carpet",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Wykładzina dowództwa",
+    "subject": "dark navy low-pile carpet tiles with a subtle angular pattern in charcoal, executive",
+    "prompt": "Use case: stylized-concept. Asset type: cmd_carpet. Primary request: dark navy low-pile carpet tiles with a subtle angular pattern in charcoal, executive. Orthographic front-on, seamless 1024x1024 full bleed, tileable both axes, flat even light. Stylized Neon Noir readable painted shapes. No perspective, objects, text, frame or watermark. Strictly NO red, cyan, turquoise, pink or magenta.",
+    "set": "cmd"
+  },
+  {
+    "id": "cmd_city_map",
+    "category": "screens",
+    "width": 1024,
+    "height": 576,
+    "description": "Mapa miasta na żywo",
+    "subject": "tactical city map display: dark street grid seen from above, glowing blue district outlines, amber unit markers and arrows, labels 'SEKTOR KUROGANE', 'BULWAR', 'DOKI', header 'KUROGANE ARMS — OPERACJE NA ŻYWO'",
+    "prompt": "Use case: stylized-concept. Asset type: cmd_city_map, 1024x576 screen texture. Primary request: tactical city map display: dark street grid seen from above, glowing blue district outlines, amber unit markers and arrows, labels 'SEKTOR KUROGANE', 'BULWAR', 'DOKI', header 'KUROGANE ARMS — OPERACJE NA ŻYWO'. Full-bleed screen content filling the whole canvas edge to edge, no device bezel, no perspective. Stylized Neon Noir UI on near-black background, crisp legible text exactly as quoted. Strictly NO red, cyan, turquoise, pink or magenta. Format 16:9.",
+    "set": "cmd"
+  },
+  {
+    "id": "cmd_facilities",
+    "category": "screens",
+    "width": 1024,
+    "height": 576,
+    "description": "Placówki korporacji",
+    "subject": "grid of 6 facility status panels with small thumbnails and titles 'MAGAZYN KUROGANE', 'TERMINAL TRANSPORTOWY', 'LABORATORIUM B4', 'WIEŻOWIEC 60–62', 'REZYDENCJA KUROYAMA', 'CZARNY RYNEK — OBSERWACJA', each with amber or blue status bars",
+    "prompt": "Use case: stylized-concept. Asset type: cmd_facilities, 1024x576 screen texture. Primary request: grid of 6 facility status panels with small thumbnails and titles 'MAGAZYN KUROGANE', 'TERMINAL TRANSPORTOWY', 'LABORATORIUM B4', 'WIEŻOWIEC 60–62', 'REZYDENCJA KUROYAMA', 'CZARNY RYNEK — OBSERWACJA', each with amber or blue status bars. Full-bleed screen content filling the whole canvas edge to edge, no device bezel, no perspective. Stylized Neon Noir UI on near-black background, crisp legible text exactly as quoted. Strictly NO red, cyan, turquoise, pink or magenta. Format 16:9.",
+    "set": "cmd"
+  },
+  {
+    "id": "cmd_ops_graphs",
+    "category": "screens",
+    "width": 1024,
+    "height": 576,
+    "description": "Wykresy operacji",
+    "subject": "command center analytics screen: animated-looking line charts, bar charts and a radar sweep, amber and blue on black, labels 'AKTYWNOŚĆ ISKRY', 'PATROLE', 'ZAKŁÓCENIA SIECI'",
+    "prompt": "Use case: stylized-concept. Asset type: cmd_ops_graphs, 1024x576 screen texture. Primary request: command center analytics screen: animated-looking line charts, bar charts and a radar sweep, amber and blue on black, labels 'AKTYWNOŚĆ ISKRY', 'PATROLE', 'ZAKŁÓCENIA SIECI'. Full-bleed screen content filling the whole canvas edge to edge, no device bezel, no perspective. Stylized Neon Noir UI on near-black background, crisp legible text exactly as quoted. Strictly NO red, cyan, turquoise, pink or magenta. Format 16:9.",
+    "set": "cmd"
+  },
+  {
+    "id": "cmd_map_list",
+    "category": "screens",
+    "width": 1024,
+    "height": 576,
+    "description": "Terminal z listą placówek",
+    "subject": "terminal listing in amber monospace: 'REJESTR PLACÓWEK KUROGANE ARMS', numbered list 'RUN 1 MAGAZYN', 'RUN 3 MAGAZYN PORTOWY', 'RUN 4 WIEŻOWIEC', 'RUN 7 REZYDENCJA', 'RUN 22 TERMINAL', 'RUN 23 CZARNY RYNEK', 'RUN 24 KOMPLEKS MIESZKALNY', 'RUN 25 CENTRUM BADAŃ', 'RUN 26 — TU JESTEŚ'",
+    "prompt": "Use case: stylized-concept. Asset type: cmd_map_list, 1024x576 screen texture. Primary request: terminal listing in amber monospace: 'REJESTR PLACÓWEK KUROGANE ARMS', numbered list 'RUN 1 MAGAZYN', 'RUN 3 MAGAZYN PORTOWY', 'RUN 4 WIEŻOWIEC', 'RUN 7 REZYDENCJA', 'RUN 22 TERMINAL', 'RUN 23 CZARNY RYNEK', 'RUN 24 KOMPLEKS MIESZKALNY', 'RUN 25 CENTRUM BADAŃ', 'RUN 26 — TU JESTEŚ'. Full-bleed screen content filling the whole canvas edge to edge, no device bezel, no perspective. Stylized Neon Noir UI on near-black background, crisp legible text exactly as quoted. Strictly NO red, cyan, turquoise, pink or magenta. Format 16:9.",
+    "set": "cmd"
+  },
+  {
+    "id": "cmd_iskra_board",
+    "category": "posters",
+    "width": 1024,
+    "height": 512,
+    "description": "Tablica operacyjna ISKRA",
+    "subject": "corkboard-style digital operations board: header 'RUCH OPORU ISKRA — ANALIZA', photos of masked figures, map pins, connection lines, cell names, a violet spark logo crossed with amber tape",
+    "prompt": "Use case: stylized-concept. Asset type: cmd_iskra_board, 1024x512 game texture. Primary request: corkboard-style digital operations board: header 'RUCH OPORU ISKRA — ANALIZA', photos of masked figures, map pins, connection lines, cell names, a violet spark logo crossed with amber tape. Isolated artwork on a genuinely transparent background, contained inside the canvas with clear transparent margins. Stylized Neon Noir game texture, readable painted shapes, crisp legible text exactly as quoted. Strictly NO red, cyan, turquoise, pink or magenta. Format landscape 2:1.",
+    "set": "cmd"
+  },
+  {
+    "id": "cmd_wanted_hero",
+    "category": "posters",
+    "width": 768,
+    "height": 1024,
+    "description": "Poszukiwany: bohater",
+    "subject": "Kurogane Arms wanted ID card: header 'POSZUKIWANY — PRIORYTET ALFA', silhouette of a hooded figure with a glowing visor, text 'OBIEKT 0 // ROZBIEGANY', 'NAGRODA: 50 000 000', barcode, amber band",
+    "prompt": "Use case: stylized-concept. Asset type: cmd_wanted_hero, 768x1024 game texture. Primary request: Kurogane Arms wanted ID card: header 'POSZUKIWANY — PRIORYTET ALFA', silhouette of a hooded figure with a glowing visor, text 'OBIEKT 0 // ROZBIEGANY', 'NAGRODA: 50 000 000', barcode, amber band. Isolated artwork on a genuinely transparent background, contained inside the canvas with clear transparent margins. Stylized Neon Noir game texture, readable painted shapes, crisp legible text exactly as quoted. Strictly NO red, cyan, turquoise, pink or magenta. Format portrait 3:4.",
+    "set": "cmd"
+  },
+  {
+    "id": "cmd_broken_chains",
+    "category": "posters",
+    "width": 768,
+    "height": 1024,
+    "description": "Dokument OPERATION BROKEN CHAINS",
+    "subject": "classified military document page: header 'KUROGANE ARMS — ŚCIŚLE TAJNE', big title 'OPERATION BROKEN CHAINS', redaction bars, amber stamp 'AUTORYZOWANO', off-white paper",
+    "prompt": "Use case: stylized-concept. Asset type: cmd_broken_chains, 768x1024 game texture. Primary request: classified military document page: header 'KUROGANE ARMS — ŚCIŚLE TAJNE', big title 'OPERATION BROKEN CHAINS', redaction bars, amber stamp 'AUTORYZOWANO', off-white paper. Isolated artwork on a genuinely transparent background, contained inside the canvas with clear transparent margins. Stylized Neon Noir game texture, readable painted shapes, crisp legible text exactly as quoted. Strictly NO red, cyan, turquoise, pink or magenta. Format portrait 3:4.",
+    "set": "cmd"
+  },
+  {
+    "id": "cmd_they_know",
+    "category": "posters",
+    "width": 768,
+    "height": 384,
+    "description": "Napis: THEY KNOW WE ARE WATCHING",
+    "subject": "small hidden scratched writing on a dark panel: 'THEY KNOW WE ARE WATCHING' in warm white marker with an eye symbol",
+    "prompt": "Use case: stylized-concept. Asset type: cmd_they_know, 768x384 game texture. Primary request: small hidden scratched writing on a dark panel: 'THEY KNOW WE ARE WATCHING' in warm white marker with an eye symbol. Isolated artwork on a genuinely transparent background, contained inside the canvas with clear transparent margins. Stylized Neon Noir game texture, readable painted shapes, crisp legible text exactly as quoted. Strictly NO red, cyan, turquoise, pink or magenta. Format landscape 2:1.",
+    "set": "cmd"
+  },
+  {
+    "id": "cmd_evil_hq",
+    "category": "posters",
+    "width": 768,
+    "height": 384,
+    "description": "Napis: HEADQUARTERS OF EVIL CORP",
+    "subject": "tiny ironic sticker or scribble 'HEADQUARTERS OF EVIL CORP' with a cartoon devil horn doodle, warm white marker on dark",
+    "prompt": "Use case: stylized-concept. Asset type: cmd_evil_hq, 768x384 game texture. Primary request: tiny ironic sticker or scribble 'HEADQUARTERS OF EVIL CORP' with a cartoon devil horn doodle, warm white marker on dark. Isolated artwork on a genuinely transparent background, contained inside the canvas with clear transparent margins. Stylized Neon Noir game texture, readable painted shapes, crisp legible text exactly as quoted. Strictly NO red, cyan, turquoise, pink or magenta. Format landscape 2:1.",
+    "set": "cmd"
+  },
+  {
+    "id": "cmd_iskra_message",
+    "category": "posters",
+    "width": 768,
+    "height": 768,
+    "description": "Wiadomość od Iskry",
+    "subject": "secret note tucked under a desk: handwritten 'Nie wszyscy tutaj są po ich stronie. Kod do archiwum: 0-ISKRA. — Iskra' in violet ink with a small spark symbol, pale paper",
+    "prompt": "Use case: stylized-concept. Asset type: cmd_iskra_message, 768x768 game texture. Primary request: secret note tucked under a desk: handwritten 'Nie wszyscy tutaj są po ich stronie. Kod do archiwum: 0-ISKRA. — Iskra' in violet ink with a small spark symbol, pale paper. Isolated artwork on a genuinely transparent background, contained inside the canvas with clear transparent margins. Stylized Neon Noir game texture, readable painted shapes, crisp legible text exactly as quoted. Strictly NO red, cyan, turquoise, pink or magenta. Format square 1:1.",
+    "set": "cmd"
   }
 ]

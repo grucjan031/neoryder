@@ -5718,5 +5718,145 @@
     "dominantColor": "#f99900",
     "description": "Znak zagrożenia biologicznego",
     "bytes": 379574
+  },
+  {
+    "id": "cmd_floor_graphite",
+    "category": "surfaces",
+    "path": "surfaces/cmd_floor_graphite.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#222c3a",
+    "description": "Grafitowa posadzka",
+    "bytes": 885498
+  },
+  {
+    "id": "cmd_wall_black",
+    "category": "surfaces",
+    "path": "surfaces/cmd_wall_black.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#222327",
+    "description": "Czarne panele ścian",
+    "bytes": 899548
+  },
+  {
+    "id": "cmd_wall_bunker",
+    "category": "surfaces",
+    "path": "surfaces/cmd_wall_bunker.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#39393a",
+    "description": "Beton bunkra",
+    "bytes": 1366042
+  },
+  {
+    "id": "cmd_carpet",
+    "category": "surfaces",
+    "path": "surfaces/cmd_carpet.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#0b1328",
+    "description": "Wykładzina dowództwa",
+    "bytes": 229304
+  },
+  {
+    "id": "cmd_city_map",
+    "category": "screens",
+    "path": "screens/cmd_city_map.webp",
+    "width": 1024,
+    "height": 576,
+    "dominantColor": "#011637",
+    "description": "Mapa miasta na żywo",
+    "bytes": 428350
+  },
+  {
+    "id": "cmd_facilities",
+    "category": "screens",
+    "path": "screens/cmd_facilities.webp",
+    "width": 1024,
+    "height": 576,
+    "dominantColor": "#021428",
+    "description": "Placówki korporacji",
+    "bytes": 279116
+  },
+  {
+    "id": "cmd_ops_graphs",
+    "category": "screens",
+    "path": "screens/cmd_ops_graphs.webp",
+    "width": 1024,
+    "height": 576,
+    "dominantColor": "#261601",
+    "description": "Wykresy operacji",
+    "bytes": 248112
+  },
+  {
+    "id": "cmd_map_list",
+    "category": "screens",
+    "path": "screens/cmd_map_list.webp",
+    "width": 1024,
+    "height": 576,
+    "dominantColor": "#391e01",
+    "description": "Terminal z listą placówek",
+    "bytes": 187934
+  },
+  {
+    "id": "cmd_iskra_board",
+    "category": "posters",
+    "path": "posters/cmd_iskra_board.webp",
+    "width": 1024,
+    "height": 512,
+    "dominantColor": "#1a0c27",
+    "description": "Tablica operacyjna ISKRA",
+    "bytes": 694490
+  },
+  {
+    "id": "cmd_wanted_hero",
+    "category": "posters",
+    "path": "posters/cmd_wanted_hero.webp",
+    "width": 768,
+    "height": 1024,
+    "dominantColor": "#19151b",
+    "description": "Poszukiwany: bohater",
+    "bytes": 860988
+  },
+  {
+    "id": "cmd_broken_chains",
+    "category": "posters",
+    "path": "posters/cmd_broken_chains.webp",
+    "width": 768,
+    "height": 1024,
+    "dominantColor": "#dbc6b6",
+    "description": "Dokument OPERATION BROKEN CHAINS",
+    "bytes": 900050
+  },
+  {
+    "id": "cmd_they_know",
+    "category": "posters",
+    "path": "posters/cmd_they_know.webp",
+    "width": 768,
+    "height": 384,
+    "dominantColor": "#1b1925",
+    "description": "Napis: THEY KNOW WE ARE WATCHING",
+    "bytes": 191868
+  },
+  {
+    "id": "cmd_evil_hq",
+    "category": "posters",
+    "path": "posters/cmd_evil_hq.webp",
+    "width": 768,
+    "height": 384,
+    "dominantColor": "#1c0d1c",
+    "description": "Napis: HEADQUARTERS OF EVIL CORP",
+    "bytes": 167828
+  },
+  {
+    "id": "cmd_iskra_message",
+    "category": "posters",
+    "path": "posters/cmd_iskra_message.webp",
+    "width": 768,
+    "height": 768,
+    "dominantColor": "#e4c7bb",
+    "description": "Wiadomość od Iskry",
+    "bytes": 554168
   }
 ]

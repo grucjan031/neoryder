@@ -1,0 +1,79 @@
+{
+  "id": "cmdOfficer",
+  "model": "/assets/models/npc_tv_crew.glb",
+  "clothingVariants": [
+    {
+      "parts": [
+        "civ_skin",
+        "civ_pants",
+        "civ_boots",
+        "top_jacket",
+        "tv_face",
+        "tv_crop",
+        "tv_lapel"
+      ],
+      "materialColors": {
+        "mat_npc_skin": "#d1a98a",
+        "tv_hair": "#3a2f2a",
+        "tv_features": "#3d3433",
+        "mat_npc_shirt": "#d6cfc0",
+        "tv_silk": "#8a6a2e",
+        "tv_equipment": "#2b3038"
+      },
+      "coatColor": "#262a33",
+      "pantsColor": "#15171c",
+      "accent": "#ffae1a"
+    },
+    {
+      "parts": [
+        "civ_skin",
+        "civ_pants",
+        "civ_boots",
+        "top_coat",
+        "tv_face",
+        "tv_crop",
+        "tv_lapel"
+      ],
+      "materialColors": {
+        "mat_npc_skin": "#94705a",
+        "tv_hair": "#8a8278",
+        "tv_features": "#3d3433",
+        "mat_npc_shirt": "#cfcabc",
+        "tv_silk": "#8a6a2e",
+        "tv_equipment": "#2b3038"
+      },
+      "coatColor": "#1c2028",
+      "pantsColor": "#13151a",
+      "accent": "#ffae1a"
+    },
+    {
+      "parts": [
+        "civ_skin",
+        "civ_pants",
+        "civ_boots",
+        "top_jacket",
+        "over_vest",
+        "tv_face",
+        "tv_bun",
+        "tv_lapel"
+      ],
+      "materialColors": {
+        "mat_npc_skin": "#a27c63",
+        "tv_hair": "#2a211d",
+        "tv_features": "#3d3433",
+        "mat_npc_shirt": "#dcd7c8",
+        "tv_silk": "#8a6a2e",
+        "tv_equipment": "#2b3038"
+      },
+      "coatColor": "#2a2d34",
+      "pantsColor": "#17191e",
+      "accent": "#3d7bff"
+    }
+  ],
+  "maxHealth": 40,
+  "fleeSpeedMps": 5.5,
+  "visionRangeM": 18,
+  "visionAngleDeg": 160,
+  "reactionS": 0.3,
+  "idleClip": "Idle_Talking_Loop"
+}

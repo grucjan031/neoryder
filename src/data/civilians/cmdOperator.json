@@ -1,0 +1,100 @@
+{
+  "id": "cmdOperator",
+  "model": "/assets/models/npc_tv_crew.glb",
+  "clothingVariants": [
+    {
+      "parts": [
+        "civ_skin",
+        "civ_pants",
+        "civ_boots",
+        "top_jacket",
+        "tv_face",
+        "tv_crop",
+        "tv_intercom"
+      ],
+      "materialColors": {
+        "mat_npc_skin": "#a27c63",
+        "tv_hair": "#2a211d",
+        "tv_features": "#3d3433",
+        "mat_npc_shirt": "#1d2129",
+        "tv_silk": "#8a6a2e",
+        "tv_equipment": "#2b3038"
+      },
+      "coatColor": "#1f2630",
+      "pantsColor": "#14171c",
+      "accent": "#3d7bff"
+    },
+    {
+      "parts": [
+        "civ_skin",
+        "civ_pants",
+        "civ_boots",
+        "top_hoodie",
+        "tv_face",
+        "tv_bun",
+        "tv_intercom"
+      ],
+      "materialColors": {
+        "mat_npc_skin": "#8d6a52",
+        "tv_hair": "#3a2f2a",
+        "tv_features": "#3d3433",
+        "mat_npc_shirt": "#262c36",
+        "tv_silk": "#8a6a2e",
+        "tv_equipment": "#2b3038"
+      },
+      "coatColor": "#232a36",
+      "pantsColor": "#171a20",
+      "accent": "#3d7bff"
+    },
+    {
+      "parts": [
+        "civ_skin",
+        "civ_pants",
+        "civ_boots",
+        "top_jacket",
+        "tv_face",
+        "tv_crop",
+        "prop_satchel"
+      ],
+      "materialColors": {
+        "mat_npc_skin": "#c49a7c",
+        "tv_hair": "#6b5440",
+        "tv_features": "#3d3433",
+        "mat_npc_shirt": "#20242c",
+        "tv_silk": "#8a6a2e",
+        "tv_equipment": "#2b3038"
+      },
+      "coatColor": "#2a303c",
+      "pantsColor": "#15171c",
+      "accent": "#ffae1a"
+    },
+    {
+      "parts": [
+        "civ_skin",
+        "civ_pants",
+        "civ_boots",
+        "top_shirt",
+        "tv_face",
+        "tv_bun",
+        "tv_intercom"
+      ],
+      "materialColors": {
+        "mat_npc_skin": "#6e4f3c",
+        "tv_hair": "#1c1715",
+        "tv_features": "#3d3433",
+        "mat_npc_shirt": "#2b323e",
+        "tv_silk": "#8a6a2e",
+        "tv_equipment": "#2b3038"
+      },
+      "coatColor": "#222833",
+      "pantsColor": "#181b21",
+      "accent": "#3d7bff"
+    }
+  ],
+  "maxHealth": 40,
+  "fleeSpeedMps": 5,
+  "visionRangeM": 18,
+  "visionAngleDeg": 160,
+  "reactionS": 0.3,
+  "idleClip": "Idle_Loop"
+}

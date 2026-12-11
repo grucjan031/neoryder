@@ -1161,6 +1161,42 @@
     "bump": 0.4,
     "wetness": 0.6
   },
+  "cmd_floor_graphite": {
+    "texture": "cmd_floor_graphite",
+    "scale": 0.3,
+    "tint": "#b4bac4",
+    "roughness": 0.3,
+    "metalness": 0.15,
+    "bump": 0.12,
+    "wetness": 0.25
+  },
+  "cmd_wall_black": {
+    "texture": "cmd_wall_black",
+    "scale": 0.3,
+    "tint": "#c0c6d0",
+    "roughness": 0.45,
+    "metalness": 0.2,
+    "bump": 0.2,
+    "wetness": 0
+  },
+  "cmd_wall_bunker": {
+    "texture": "cmd_wall_bunker",
+    "scale": 0.3,
+    "tint": "#aab0b8",
+    "roughness": 0.85,
+    "metalness": 0,
+    "bump": 0.4,
+    "wetness": 0.05
+  },
+  "cmd_carpet": {
+    "texture": "cmd_carpet",
+    "scale": 0.3,
+    "tint": "#b8bcc8",
+    "roughness": 0.95,
+    "metalness": 0,
+    "bump": 0.2,
+    "wetness": 0
+  },
   "lux_gym_rubber": {
     "texture": "lux_gym_rubber",
     "scale": 0.3,

@@ -1,0 +1,42 @@
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { createRunRoom, R, vec } from './_runKit.mjs';
+import { build, EXIT_X, START_X, ROOMS, YB } from './_run26Command.mjs';
+
+export default function generate() {
+  const k = createRunRoom({
+    id: 'run26',
+    name: 'Tajne centrum dowodzenia Kurogane Arms',
+    weather: 'commandCenter',
+    bounds: R(-30, 30, -22, 22),
+    startX: START_X,
+    exitX: EXIT_X,
+    doorWidth: 2.2,
+  });
+  build(k);
+  for (const [x, y, z] of [
+    [-6, 0, 14.5], [6, 0, 16], [-14, 0, 16], [-14, 0, -1], [-23, 0, -9.5], [20, 0, 2], [14, 0, 20], [14, 0, -12], [20, 0, -8],
+    [-7, YB, -19], [8.6, YB, -18], [-25, YB, -13], [-23, YB, -1], [20, YB, -13], [14, YB, -2], [-7.5, YB, -20.5],
+  ])
+    k.arena.floorSpawn(vec(x, y, z));
+  k.finish({
+    zones: Object.values(ROOMS).map(({ r, name }) => [name, R(...r), 'interior']),
+    points: [
+      ['A', 0, YB, -12],
+      ['B', -20, 0, 2],
+      ['C', 20, 0, 2],
+    ],
+    maxAlive: 8,
+    minSpawnDistance: 8,
+    spawnRing: { minM: 8, maxM: 60 },
+  });
+  k.arena.arenaMeta({
+    batchCellM: 12,
+    navigationCellM: 0.5,
+    navigationClearanceM: 0.4,
+    navigationMaxRiseM: 0.55,
+    navigationHeadroomM: 2.2,
+  });
+  return k.arena;
+}
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
+  generate().write(fileURLToPath(new URL('../../../src/data/rooms/run26.json', import.meta.url)));
