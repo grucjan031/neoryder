@@ -20,7 +20,7 @@
     "gustPeriodS": 11
   },
   "fog": {
-    "color": "#120e1a",
+    "color": "#2a2430",
     "density": 0.022,
     "heightM": 5,
     "strength": 0.5,
@@ -43,8 +43,8 @@
   "dust": {
     "density": 0.68,
     "sizeM": 0.11,
-    "opacity": 0.2,
-    "color": "#0e1118",
+    "opacity": 0.12,
+    "color": "#b8aa90",
     "lifeS": 9
   },
   "ambience": [
@@ -55,8 +55,8 @@
     }
   ],
   "lighting": {
-    "hemiIntensity": 1.75,
-    "keyIntensity": 0.45,
+    "hemiIntensity": 2.8,
+    "keyIntensity": 0.9,
     "panoramaEnabled": false
   }
 }
