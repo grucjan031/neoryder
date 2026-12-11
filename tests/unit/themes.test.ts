@@ -40,6 +40,7 @@ it('waliduje oba motywy, zachowuje white i odrzuca niepoprawne parametry', () =>
   expect([...themeDefinitions.keys()].sort()).toEqual([
     'barracks',
     'biosphere',
+    'blackmarket',
     'block',
     'dataVault',
     'goliatLab',

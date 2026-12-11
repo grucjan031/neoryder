@@ -1,0 +1,43 @@
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { createRunRoom, R, vec } from './_runKit.mjs';
+import { build, EXIT_X, START_X, ROOMS } from './_run23Market.mjs';
+
+export default function generate() {
+  const k = createRunRoom({
+    id: 'run23',
+    name: 'Podziemny czarny rynek',
+    weather: 'blackmarket',
+    theme: 'blackmarket',
+    bounds: R(-28, 28, -22, 22),
+    startX: START_X,
+    exitX: EXIT_X,
+    doorWidth: 2.2,
+  });
+  build(k);
+  for (const [x, z] of [
+    [-8, -1], [8, 1.5], [-2, 5], [2, -3.4], [-12, 4], [12, -2],
+    [-20, -8], [-20, 2.4], [-18, -16], [-6, -18], [9, -11], [20, -15],
+    [20, -9], [20, 1.6], [21, 16], [9, 16], [-4, 16], [-20, 16],
+  ])
+    k.arena.floorSpawn(vec(x, 0, z));
+  k.finish({
+    zones: Object.values(ROOMS).map(({ r, name }) => [name, R(...r), 'interior']),
+    points: [
+      ['A', -8, 0, 1],
+      ['B', 20, 0, -6],
+      ['C', -20, 0, -6],
+    ],
+    maxAlive: 8,
+    minSpawnDistance: 8,
+    spawnRing: { minM: 8, maxM: 55 },
+  });
+  k.arena.arenaMeta({
+    batchCellM: 12,
+    navigationCellM: 0.5,
+    navigationClearanceM: 0.4,
+    navigationHeadroomM: 2.2,
+  });
+  return k.arena;
+}
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
+  generate().write(fileURLToPath(new URL('../../../src/data/rooms/run23.json', import.meta.url)));

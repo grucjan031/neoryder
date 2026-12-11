@@ -1,0 +1,103 @@
+{
+  "id": "blmClient",
+  "model": "/assets/models/npc_tv_crew.glb",
+  "clothingVariants": [
+    {
+      "parts": [
+        "civ_skin",
+        "civ_pants",
+        "civ_boots",
+        "top_hoodie",
+        "tv_face",
+        "tv_crop"
+      ],
+      "materialColors": {
+        "mat_npc_skin": "#6e4f3c",
+        "tv_hair": "#6b5440",
+        "tv_features": "#3d3433",
+        "mat_npc_shirt": "#26303e",
+        "mat_npc_gear": "#3c3a36",
+        "mat_npc_metal": "#93999a",
+        "tv_equipment": "#2b3038"
+      },
+      "coatColor": "#2a3446",
+      "pantsColor": "#1f232b",
+      "accent": "#3d7bff"
+    },
+    {
+      "parts": [
+        "civ_skin",
+        "civ_pants",
+        "civ_boots",
+        "top_jacket",
+        "tv_face",
+        "tv_bun",
+        "prop_satchel",
+        "prop_satchel_strap"
+      ],
+      "materialColors": {
+        "mat_npc_skin": "#b48a6a",
+        "tv_hair": "#3a2f2a",
+        "tv_features": "#3d3433",
+        "mat_npc_shirt": "#5a5048",
+        "mat_npc_gear": "#3c3a36",
+        "mat_npc_metal": "#93999a",
+        "tv_equipment": "#2b3038"
+      },
+      "coatColor": "#463c34",
+      "pantsColor": "#2a2622",
+      "accent": "#fff1d6"
+    },
+    {
+      "parts": [
+        "civ_skin",
+        "civ_pants",
+        "civ_boots",
+        "top_coat",
+        "tv_face",
+        "tv_crop"
+      ],
+      "materialColors": {
+        "mat_npc_skin": "#7a5a46",
+        "tv_hair": "#2f2a40",
+        "tv_features": "#3d3433",
+        "mat_npc_shirt": "#30283a",
+        "mat_npc_gear": "#3c3a36",
+        "mat_npc_metal": "#93999a",
+        "tv_equipment": "#2b3038"
+      },
+      "coatColor": "#3c2c4a",
+      "pantsColor": "#1c1820",
+      "accent": "#8a5cff"
+    },
+    {
+      "parts": [
+        "civ_skin",
+        "civ_pants",
+        "civ_boots",
+        "top_shirt",
+        "tv_face",
+        "tv_crop",
+        "prop_pouches"
+      ],
+      "materialColors": {
+        "mat_npc_skin": "#8d6a52",
+        "tv_hair": "#4a4848",
+        "tv_features": "#3d3433",
+        "mat_npc_shirt": "#46505a",
+        "mat_npc_gear": "#3c3a36",
+        "mat_npc_metal": "#93999a",
+        "tv_equipment": "#2b3038"
+      },
+      "coatColor": "#3a4048",
+      "pantsColor": "#272b30",
+      "accent": "#6dff4a"
+    }
+  ],
+  "maxHealth": 40,
+  "fleeSpeedMps": 5,
+  "visionRangeM": 16,
+  "visionAngleDeg": 160,
+  "reactionS": 0.4,
+  "idleClip": "Idle_Loop"
+}

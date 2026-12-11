@@ -1,0 +1,62 @@
+{
+  "id": "blackmarket",
+  "title": "Czarny rynek",
+  "precipitation": {
+    "kind": "none",
+    "density": 0,
+    "speed": 18,
+    "color": "#8294b0",
+    "opacity": 0,
+    "exposureS": 0.025,
+    "widthM": 0.013
+  },
+  "wind": {
+    "direction": {
+      "x": 1,
+      "z": 0.45
+    },
+    "strength": 0.55,
+    "gustStrength": 0.3,
+    "gustPeriodS": 11
+  },
+  "fog": {
+    "color": "#120e1a",
+    "density": 0.022,
+    "heightM": 5,
+    "strength": 0.5,
+    "nearM": 5,
+    "farM": 50
+  },
+  "surface": {
+    "gloss": 0.35,
+    "reflections": 0.4,
+    "puddles": 0.5
+  },
+  "lightning": {
+    "enabled": false,
+    "minIntervalS": 25,
+    "maxIntervalS": 55,
+    "brightness": 0,
+    "color": "#fff1d6",
+    "decayS": 0.18
+  },
+  "dust": {
+    "density": 0.68,
+    "sizeM": 0.11,
+    "opacity": 0.2,
+    "color": "#0e1118",
+    "lifeS": 9
+  },
+  "ambience": [
+    {
+      "kind": "wind",
+      "gain": 0.08,
+      "radiusM": 40
+    }
+  ],
+  "lighting": {
+    "hemiIntensity": 1.75,
+    "keyIntensity": 0.45,
+    "panoramaEnabled": false
+  }
+}

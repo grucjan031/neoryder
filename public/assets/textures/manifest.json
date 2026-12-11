@@ -5348,5 +5348,135 @@
     "dominantColor": "#f79901",
     "description": "Numery stanowisk",
     "bytes": 298624
+  },
+  {
+    "id": "blm_floor_wet",
+    "category": "surfaces",
+    "path": "surfaces/blm_floor_wet.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#2b2428",
+    "description": "Mokry beton podziemi",
+    "bytes": 1593788
+  },
+  {
+    "id": "blm_floor_plate",
+    "category": "surfaces",
+    "path": "surfaces/blm_floor_plate.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#393436",
+    "description": "Blachy i kratki",
+    "bytes": 1678882
+  },
+  {
+    "id": "blm_wall_tile",
+    "category": "surfaces",
+    "path": "surfaces/blm_wall_tile.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#27341d",
+    "description": "Brudne kafle",
+    "bytes": 144232
+  },
+  {
+    "id": "blm_wall_brick",
+    "category": "surfaces",
+    "path": "surfaces/blm_wall_brick.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#1a1827",
+    "description": "Wilgotna cegła",
+    "bytes": 1428410
+  },
+  {
+    "id": "blm_wall_scrap",
+    "category": "surfaces",
+    "path": "surfaces/blm_wall_scrap.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#494854",
+    "description": "Ściany z blachy",
+    "bytes": 1559120
+  },
+  {
+    "id": "blm_ceiling",
+    "category": "surfaces",
+    "path": "surfaces/blm_ceiling.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#383636",
+    "description": "Strop tunelu",
+    "bytes": 1212904
+  },
+  {
+    "id": "blm_system_lying",
+    "category": "posters",
+    "path": "posters/blm_system_lying.webp",
+    "width": 1024,
+    "height": 512,
+    "dominantColor": "#faedd5",
+    "description": "Napis: THE SYSTEM IS LYING",
+    "bytes": 781238
+  },
+  {
+    "id": "blm_iskra_lives",
+    "category": "posters",
+    "path": "posters/blm_iskra_lives.webp",
+    "width": 768,
+    "height": 384,
+    "dominantColor": "#4d2c88",
+    "description": "Napis: ISKRA LIVES",
+    "bytes": 191124
+  },
+  {
+    "id": "blm_no_gods",
+    "category": "posters",
+    "path": "posters/blm_no_gods.webp",
+    "width": 1024,
+    "height": 512,
+    "dominantColor": "#b3f801",
+    "description": "Napis: NO GODS, NO MASTERS, NO KUROGANE",
+    "bytes": 530986
+  },
+  {
+    "id": "blm_wanted",
+    "category": "posters",
+    "path": "posters/blm_wanted.webp",
+    "width": 768,
+    "height": 1024,
+    "dominantColor": "#ecdbc4",
+    "description": "Lista poszukiwanych",
+    "bytes": 946234
+  },
+  {
+    "id": "blm_hero_file",
+    "category": "screens",
+    "path": "screens/blm_hero_file.webp",
+    "width": 1024,
+    "height": 640,
+    "dominantColor": "#261300",
+    "description": "Terminal: akta bohatera",
+    "bytes": 261122
+  },
+  {
+    "id": "blm_price_board",
+    "category": "posters",
+    "path": "posters/blm_price_board.webp",
+    "width": 768,
+    "height": 768,
+    "dominantColor": "#171923",
+    "description": "Cennik handlarza",
+    "bytes": 636372
+  },
+  {
+    "id": "blm_tag_a",
+    "category": "posters",
+    "path": "posters/blm_tag_a.webp",
+    "width": 1024,
+    "height": 512,
+    "dominantColor": "#fba801",
+    "description": "Tagi graffiti",
+    "bytes": 521390
   }
 ]
