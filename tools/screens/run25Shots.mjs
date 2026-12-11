@@ -25,6 +25,12 @@ const SHOTS = [
   ['12-szklarnia-srodek', 'tp -24 -7 -120 8', [], 800],
   ['13-hodowla', 'tp 0 -16 -90 6', [], 800],
   ['14-hodowla-zbiornik', 'tp 17 -12.6 -90 2', [], 800],
+  ['15-szklarnia-polnoc', 'tp -17 -9 0 8', [], 800],
+  ['16-hodowla-poludnie', 'tp 12 -16 180 6', [], 800],
+  ['17-probki-polnoc', 'tp -12 5 0 4', [], 600],
+  ['18-zaplecze-polnoc', 'tp -22 5 0 4', [], 600],
+  ['19-kapsuly', 'tp 12 -9 0 4', [], 800],
+  ['20-hol-wschod', 'tp -5 8 -90 4', [], 800],
 ];
 const server = await createServer({
   server: {

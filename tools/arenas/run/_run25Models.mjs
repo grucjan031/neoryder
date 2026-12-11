@@ -2,7 +2,7 @@
 import { pathToFileURL } from 'node:url';
 import { kit, writeModels } from './_run16ModelKit.mjs';
 
-const M = 'metal', D = 'brk_dark', WH = 'bio_white', T = 'trim', P = 'plastic', GL = 'glass_clear', WA = 'bio_water',
+const M = 'metal', D = 'brk_dark', WH = 'bio_white', T = 'trim', GL = 'glass_clear', WA = 'bio_water',
   MOSS = 'bio_moss', BARK = 'bio_bark', LEAF = 'bio_leaf_dark', LIME = 'bio_leaf_lime', BLUE = 'bio_leaf_blue',
   GR = 'neon_green', A = 'neon_amber', BL = 'neon_blue', V = 'neon_violet', LW = 'light_white';
 const make = (name, fn) => () => { const k = kit(); fn(k); return k.finish(name); };
@@ -29,17 +29,61 @@ function tube(k, m, pts, r0, r1 = r0) {
     k.cyl(m, (x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2, r, len + r, { rx, ry }, 7);
   }
 }
-/** Korzenie pełzające po podłodze (i podnoszące się na ścianę na końcu, przy z = −0,1). */
+/** Korzenie pełzające po podłodze (i podnoszące się na ścianę na końcu, przy z = −0,1): grube, z naroślami. */
 function roots(k, seed, climb) {
   const r = rng(seed);
   for (let n = 0; n < 5; n++) {
     const pts = [];
     let x = -2 + r() * 0.6, z = (r() - 0.5) * 1.2;
-    for (let i = 0; i < 7; i++) { pts.push([x, 0.06 + r() * 0.06, z]); x += 0.55 + r() * 0.3; z += (r() - 0.5) * 0.6; }
+    for (let i = 0; i < 7; i++) { pts.push([x, 0.1 + r() * 0.08, z]); x += 0.55 + r() * 0.3; z += (r() - 0.5) * 0.6; }
     if (climb) for (let i = 0; i < 4; i++) pts.push([x + (r() - 0.5) * 0.3, 0.5 + i * 0.6, -0.1]);
-    tube(k, n % 2 ? BARK : MOSS, pts, 0.09 - n * 0.01, 0.03);
+    tube(k, n % 3 === 1 ? MOSS : BARK, pts, 0.17 - n * 0.016, 0.05);
+    const [bx, by, bz] = pts[1];
+    k.cyl(BARK, bx, by - 0.02, bz, 0.2 - n * 0.015, 0.16, {}, 8, 0.28 - n * 0.02);
   }
-  for (let i = 0; i < 6; i++) k.cyl(GR, -1.5 + r() * 3.5, 0.12, (r() - 0.5) * 1.2, 0.04, 0.04, {}, 6);
+  for (let i = 0; i < 3; i++) k.cyl(GR, -1.2 + r() * 3, 0.17, (r() - 0.5) * 1.2, 0.07, 0.09, {}, 7);
+}
+/** Pnącza i mech wspinające się po ścianie (tył na z = 0); `tall` sięga ok. 6 m (hole i szklarnie), inaczej ok. 3,4 m. */
+function vineWall(k, seed, wide, tall = false) {
+  const r = rng(seed);
+  const span = wide ? 3.6 : 2.4, steps = tall ? 15 : 8;
+  for (let n = 0; n < (wide ? 7 : 5); n++) {
+    const x0 = (r() - 0.5) * span, ph = r() * 6;
+    const pts = [];
+    for (let i = 0; i <= steps; i++) pts.push([x0 + Math.sin(i * 0.9 + ph) * 0.22, 0.05 + i * 0.4, 0.08 + r() * 0.07]);
+    tube(k, n % 3 === 1 ? MOSS : BARK, pts, 0.12 - n * 0.006, 0.04);
+    for (let i = 1; i <= steps; i += 1) {
+      const [px, py, pz] = pts[i];
+      const side = i % 2 ? 1 : -1;
+      k.box(i % 3 ? LEAF : LIME, px + side * 0.22, py, pz + 0.07, 0.48, 0.03, 0.3, { rz: side * 0.5, ry: side * 0.4 });
+      if (i % 4 === 0) k.cyl(i % 8 ? GR : BL, px - side * 0.1, py + 0.08, pz + 0.08, 0.06, 0.1, {}, 7);
+    }
+  }
+  const top = steps * 0.4;
+  for (let i = 0; i < (wide ? 6 : 4) * (tall ? 2 : 1); i++)
+    k.cyl(MOSS, (r() - 0.5) * span, 0.4 + r() * (top - 0.4), 0.02, 0.45 + r() * 0.5, 0.05, { rx: PI / 2 }, 12);
+}
+/** Półki grzybów i narośle na ścianie (tył na z = 0). */
+function wallFungus(k, seed) {
+  const r = rng(seed);
+  k.cyl(MOSS, 0, 1.2, 0.02, 0.9, 0.04, { rx: PI / 2 }, 14);
+  for (let i = 0; i < 7; i++) {
+    const x = (r() - 0.5) * 1.8, y = 0.4 + r() * 2.1, w = 0.16 + r() * 0.2;
+    k.cyl(i % 3 ? LIME : BLUE, x, y, 0.05 + w * 0.5, w, 0.07, {}, 10);
+    k.cyl(MOSS, x, y - 0.04, 0.03, w * 0.4, 0.1, { rx: PI / 2 }, 8);
+  }
+}
+/** Korzenie zwisające ze stropu (początek na y = 0, wiszą w dół do −1,6): jeden splątany pęk, bez pojedynczych "palców". */
+function hangingRoots(k, seed) {
+  const r = rng(seed);
+  for (let n = 0; n < 4; n++) {
+    const len = 0.9 + r() * 0.7, a = n * 1.7 + r();
+    const pts = [];
+    for (let i = 0; i <= 5; i++) pts.push([Math.cos(a) * 0.12 * i / 5 + Math.sin(i * 1.3 + n) * 0.06, -(i / 5) * len, Math.sin(a) * 0.12 * i / 5 + Math.cos(i * 1.1 + n) * 0.06]);
+    tube(k, n % 2 ? BARK : MOSS, pts, 0.14 - n * 0.015, 0.035);
+  }
+  k.cyl(BARK, 0, -0.08, 0, 0.3, 0.2, {}, 10, 0.18);
+  k.cyl(MOSS, 0, -0.02, 0, 0.45, 0.05, {}, 12);
 }
 /** Korzenie oplatające pion rur (instalacja na ścianie, tył na z = 0). */
 function rootPipes(k, seed) {
@@ -160,6 +204,11 @@ export const models = {
   brc_roots: make('brc_roots', (k) => roots(k, 3, false)),
   brc_roots_b: make('brc_roots_b', (k) => roots(k, 9, false)),
   brc_roots_climb: make('brc_roots_climb', (k) => roots(k, 14, true)),
+  brc_vine_wall: make('brc_vine_wall', (k) => vineWall(k, 5, false)),
+  brc_vine_wall_b: make('brc_vine_wall_b', (k) => vineWall(k, 12, true)),
+  brc_vine_wall_tall: make('brc_vine_wall_tall', (k) => vineWall(k, 21, true, true)),
+  brc_fungus_wall: make('brc_fungus_wall', (k) => wallFungus(k, 7)),
+  brc_roots_hang: make('brc_roots_hang', (k) => hangingRoots(k, 4)),
   brc_root_pipes: make('brc_root_pipes', (k) => rootPipes(k, 2)),
   brc_tank: make('brc_tank', (k) => tank(k, 'org', GR)),
   brc_tank_blue: make('brc_tank_blue', (k) => tank(k, 'org', BL)),

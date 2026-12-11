@@ -7,6 +7,7 @@ export default function generate() {
     id: 'run25',
     name: 'Centrum badań biologicznych',
     weather: 'bioLab',
+    theme: 'bioLab',
     bounds: R(-28, 28, -20, 20),
     startX: START_X,
     exitX: EXIT_X,
@@ -14,7 +15,7 @@ export default function generate() {
   });
   build(k);
   for (const [x, z] of [
-    [-3, 10], [3, 2], [-22, 12], [-10, 11], [12, 13], [22, 13], [-21, 2], [-12, 0],
+    [-3, 8], [3, 2], [-22, 12], [-10, 11], [12, 13], [22, 13], [-21, 2], [-12, 0],
     [12, 1], [22, -3], [-18, -15], [-10, -10], [4, -12], [16, -15], [24, -12], [-2, -14],
   ])
     k.arena.floorSpawn(vec(x, 0, z));
