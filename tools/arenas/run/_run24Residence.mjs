@@ -13,24 +13,26 @@ const still = { walkable: false }, hidden = { visible: false, walkable: false };
 
 export const START_X = 0, EXIT_X = -3;
 const H = 3.6, HALL_H = 7.2, LOBBY_H = 4.8;
-const CONC = 'res_arch_concrete', WALNUT = 'res_dark_walnut', MARBLE = 'res_nero_marble', CARPET = 'res_plush_carpet',
-  OAK = 'lux_wood_floor', FABRIC = 'lux_wall_fabric', DRY = 'lux_drywall', RUB = 'lux_gym_rubber',
-  SLAT = 'off_wood_slat_wall', GRANITE = 'off_polished_granite', TERRAZZO = 'mall_terrazzo_inlay', WHITE = 'blk_smart_wall';
+const CONC = 'res_arch_concrete',
+  OAK = 'lux_wood_floor', FABRIC = 'lux_wall_fabric', RUB = 'lux_gym_rubber',
+  TERRAZZO = 'mall_terrazzo_inlay', WHITE = 'blk_smart_wall',
+  PANEL = 'bio_wall_panel', STONE = 'blk_floor_terrazzo', HALLSTONE = 'bio_floor_white', LUXCARPET = 'cmd_carpet';
 const WARM = '#ffd9a8';
+const CEIL = 'blk_white';
 
 export const ROOMS = {
   lux: { r: [-30, -8, -20, -6], h: H, floor: OAK, name: 'Apartament penthouse' },
   small: { r: [-8, 8, -20, -6], h: H, floor: 'blk_floor_wood', name: 'Kawalerka' },
   family: { r: [8, 30, -20, -6], h: H, floor: TERRAZZO, name: 'Mieszkanie rodzinne' },
   gym: { r: [-30, -18, -6, 8], h: H, floor: RUB, name: 'Siłownia mieszkańców' },
-  commons: { r: [-18, -8, -6, 8], h: H, floor: CARPET, name: 'Strefa wspólna' },
-  hall: { r: [-8, 8, -6, 8], h: HALL_H, floor: GRANITE, name: 'Hol' },
-  corridor: { r: [8, 18, -6, 8], h: H, floor: CARPET, name: 'Korytarz apartamentów' },
+  commons: { r: [-18, -8, -6, 8], h: H, floor: LUXCARPET, name: 'Strefa wspólna' },
+  hall: { r: [-8, 8, -6, 8], h: HALL_H, floor: HALLSTONE, name: 'Hol' },
+  corridor: { r: [8, 18, -6, 8], h: H, floor: OAK, name: 'Korytarz apartamentów' },
   reno: { r: [18, 30, -6, 8], h: H, floor: 'pst_floor_concrete', name: 'Apartament w remoncie' },
   rec: { r: [-30, -18, 8, 20], h: H, floor: OAK, name: 'Strefa rekreacyjna' },
   tech: { r: [-18, -8, 8, 20], h: H, floor: 'blm_floor_plate', name: 'Pomieszczenie techniczne' },
-  lobby: { r: [-8, 18, 8, 20], h: LOBBY_H, floor: MARBLE, name: 'Recepcja' },
-  admin: { r: [18, 30, 8, 20], h: H, floor: 'off_carpet_tile', name: 'Administracja budynku' },
+  lobby: { r: [-8, 18, 8, 20], h: LOBBY_H, floor: STONE, name: 'Recepcja' },
+  admin: { r: [18, 30, 8, 20], h: H, floor: LUXCARPET, name: 'Administracja budynku' },
 };
 
 const O = (axis, at, c, w, y1 = 2.9, y0 = 0) => ({ axis, at, c, w, y0, y1 });
@@ -42,12 +44,12 @@ const OPENINGS = [
   O('z', -8, 5.6, 2, 2.4, 0.9), O('z', 8, 4.5, 1.6, 2.4, 0.9),
 ];
 const WALLS = [
-  ['x', 8, -30, -8, H, SLAT], ['x', 8, -8, 8, HALL_H, CONC], ['x', 8, 8, 18, H, CONC], ['x', 8, 18, 30, H, DRY],
-  ['x', -6, -30, -18, H, CONC], ['x', -6, -18, -8, H, WALNUT], ['x', -6, -8, 8, HALL_H, CONC], ['x', -6, 8, 18, H, FABRIC], ['x', -6, 18, 30, H, DRY],
-  ['z', -18, -6, 8, H, CONC], ['z', -18, 8, 20, H, CONC],
-  ['z', -8, -20, -6, H, FABRIC], ['z', -8, -6, 8, HALL_H, SLAT], ['z', -8, 8, 20, LOBBY_H, CONC],
-  ['z', 8, -20, -6, H, WHITE], ['z', 8, -6, 8, HALL_H, SLAT],
-  ['z', 18, -6, 8, H, DRY], ['z', 18, 8, 20, LOBBY_H, CONC],
+  ['x', 8, -30, -8, H, PANEL], ['x', 8, -8, 8, HALL_H, WHITE], ['x', 8, 8, 18, H, WHITE], ['x', 8, 18, 30, H, WHITE],
+  ['x', -6, -30, -18, H, WHITE], ['x', -6, -18, -8, H, WHITE], ['x', -6, -8, 8, HALL_H, WHITE], ['x', -6, 8, 18, H, PANEL], ['x', -6, 18, 30, H, WHITE],
+  ['z', -18, -6, 8, H, PANEL], ['z', -18, 8, 20, H, PANEL],
+  ['z', -8, -20, -6, H, PANEL], ['z', -8, -6, 8, HALL_H, FABRIC], ['z', -8, 8, 20, LOBBY_H, PANEL],
+  ['z', 8, -20, -6, H, WHITE], ['z', 8, -6, 8, HALL_H, WHITE],
+  ['z', 18, -6, 8, H, WHITE], ['z', 18, 8, 20, LOBBY_H, PANEL],
 ];
 
 function wall(k, [axis, at, a, b, h, material]) {
@@ -74,25 +76,39 @@ function decal(k, texture, x, y, z, w, h, yaw = 0, surface = 'wall', opacity = 1
   const folder = /^lux_(tv|evac|monitoring)/.test(texture) ? 'screens' : /^lux_/.test(texture) ? 'posters' : undefined;
   k.decals.push({ texture, ...(folder ? { textureFolder: folder } : {}), surface, position: vec(x, y, z), yaw, size: { w, h }, opacity });
 }
-function wallDecal(k, room, side, along, y, texture, w, h) {
-  const [x0, x1, z0, z1] = ROOMS[room].r, f = 0.165;
-  const [x, z, yaw] = { n: [along, z0 + f, 0], s: [along, z1 - f, PI], w: [x0 + f, along, Q], e: [x1 - f, along, -Q] }[side];
-  decal(k, texture, x, y, z, w, h, yaw);
-}
 const light = (k, x, y, z, color, power, range, flicker) =>
   k.light(x, y, z, color, power, range, { floorY: 0, ...(flicker ? { flicker } : {}) });
 const npc = (k, id, x, z, yaw, state) => k.civilians.push({ id, position: vec(x, 0, z), yaw, ...(state ? { state } : {}) });
-/** Wpuszczana listwa LED w suficie + światło. */
+const fixtures = [];
+/** Oprawa sufitowa: ciemna rama i panel `light_panel` (świeci bez bloomu); `yaw` 0 = wzdłuż osi X. */
+function fixture(k, x, z, h, w = 1.8, d = 0.5, alongZ = false) {
+  const [fw, fd] = alongZ ? [d, w] : [w, d];
+  box(k, x, h - 0.025, z, fw + 0.16, 0.05, fd + 0.16, 'metal', { ceiling: true, walkable: false });
+  box(k, x, h - 0.066, z, fw, 0.03, fd, 'light_panel', { ceiling: true, walkable: false });
+  fixtures.push([x, z]);
+}
+/** Oprawa sufitowa z lokalnym światłem punktowym pod nią. */
 function ceilingLight(k, x, z, h, color = WARM, power = 5, range = 8, flicker) {
-  box(k, x, h - 0.03, z, 1.6, 0.04, 0.2, 'light_white', { ceiling: true, walkable: false });
-  light(k, x, h - 0.4, z, color, power, range, flicker);
+  fixture(k, x, z, h);
+  light(k, x, h - 0.55, z, color, power * 0.75, range, flicker);
+}
+/** Siatka opraw bez światła punktowego (jasność daje hemisfera): uzupełnia pokoje, gdzie budżet świateł jest pełny. */
+function fixtureGrid(k, room, nx, nz, margin = 3, skip = 3.2) {
+  const [x0, x1, z0, z1] = room.r;
+  for (let i = 0; i < nx; i++)
+    for (let j = 0; j < nz; j++) {
+      const x = x0 + margin + ((x1 - x0 - 2 * margin) * (nx === 1 ? 0.5 : i / (nx - 1)));
+      const z = z0 + margin + ((z1 - z0 - 2 * margin) * (nz === 1 ? 0.5 : j / (nz - 1)));
+      if (fixtures.some(([fx, fz]) => Math.hypot(fx - x, fz - z) < skip)) continue;
+      fixture(k, Math.round(x * 2) / 2, Math.round(z * 2) / 2, room.h);
+    }
 }
 
 function shell(k) {
   for (const room of Object.values(ROOMS)) {
     const [x0, x1, z0, z1] = room.r;
     deck(k, R(x0, x1, z0, z1), 0, room.floor);
-    k.solid(R(x0, x1, z0, z1), room.h, room.h + 0.4, room === ROOMS.reno ? 'lux_drywall' : 'mall_acoustic_ceiling', { ceiling: true, walkable: false });
+    k.solid(R(x0 + 0.02, x1 - 0.02, z0 + 0.02, z1 - 0.02), room.h, room.h + 0.4, CEIL, { ceiling: true, walkable: false });
   }
   for (const w of WALLS) wall(k, w);
   // Szklane fasady na miasto: północ, zachód, wschód. Wyjście ewakuacyjne w północnej.
@@ -104,9 +120,9 @@ function shell(k) {
   box(k, EXIT_X, H - 0.4, -20.1, 2.4, 0.8, 0.4, CONC, still);
   for (let x = -27; x <= 27; x += 3) if (Math.abs(x - EXIT_X) > 2) box(k, x, H / 2, -20.02, 0.1, H, 0.18, 'metal', still);
   for (let z = -17; z <= 17; z += 3) for (const x of [-30.02, 30.02]) box(k, x, H / 2, z, 0.18, H, 0.1, 'metal', still);
-  for (const [x, z, w, d] of [[0, -20.05, 60, 0.3], [-30.05, 0, 0.3, 40], [30.05, 0, 0.3, 40]]) {
+  for (const [x, z, w, d] of [[0, -20.06, 60, 0.28], [-30.06, 0, 0.28, 40], [30.06, 0, 0.28, 40]]) {
     box(k, x, 0.06, z, w, 0.12, d, 'metal', still);
-    box(k, x, H + 0.2, z, w, 0.4, d, CONC, still);
+    box(k, x, H + 0.2, z, w, 0.44, d, CONC, still);
   }
   // Południe: ściana pełna z wejściem.
   segmentedWall(k, 'x', 20.15, -30, 30, 0, LOBBY_H, CONC, [[START_X - 1.6, START_X + 1.6, 0, 3]], 0.3);
@@ -125,14 +141,42 @@ function lobby(k) {
   put(k, 'res_coffee_table_marble', 11.6, 0, 12.6, Q);
   put(k, 'res_ficus_planter', 16.6, 0, 18.6, 0);
   put(k, 'res_ficus_planter', -6.6, 0, 9.6, 0);
+  // Poczekalnia przy zachodniej ścianie: sofa, stolik, fotele, obraz i lampa podłogowa.
+  put(k, 'off_lounge_sofa', -7.2, 0, 13.2, Q);
+  put(k, 'res_coffee_table_marble', -5.1, 0, 13.2, Q);
+  put(k, 'res_lounge_armchair', -4.6, 0, 10.9, -Q + 0.3);
+  put(k, 'res_lounge_armchair', -4.6, 0, 15.6, -Q - 0.3);
+  put(k, 'res_side_table', -6.9, 0, 15.9, 0);
+  k.deco('res_table_lamp', -6.9, 0.6, 15.9, 0);
+  k.deco('res_arc_floor_lamp', -7.0, 0, 11.0, Q);
+  k.deco('res_wall_art_triptych', -7.76, 1.5, 13.2, Q);
+  k.deco('blk_rug_mat', -5.6, 0.01, 13.2, Q);
+  // Konsole przy wejściu, pufy przy stoliku recepcji.
+  against(k, 'lobby', 's', 8.4, 'res_foyer_console');
+  against(k, 'lobby', 's', 15.2, 'res_foyer_console');
+  put(k, 'res_ottoman', 9.0, 0, 12.0, 0.3);
+  put(k, 'res_ottoman', 9.2, 0, 13.6, -0.2);
+  // Pozostałości po ewakuacji.
   k.deco('lux_suitcase', 8.4, 0, 16.2, 0.7);
+  k.deco('lux_suitcase', -1.6, 0, 17.4, 0.5);
+  k.deco('lux_suitcase', 2.8, 0, 18.4, 2.0);
+  k.deco('lux_suitcase', 14.2, 0, 16.6, 1.0);
   k.deco('blk_papers', 3, 0, 14.8, 0.3);
+  k.deco('blk_papers', 11.2, 0, 10.2, 1.1);
   k.deco('blk_shoes', 1.2, 0, 17.4, 1.1);
-  k.neon('hotel', 5, 3.4, 8.32, 3, 0.8, PI, COLOR.amber, 0);
-  decal(k, 'lux_tv_prison', 5, 2.4, 8.32, 2.4, 1.35, PI);
+  k.deco('blk_shoes', 6.4, 0, 16.2, 0.4);
+  k.deco('blk_bags', 6.8, 0, 17.4, 0.3);
+  k.deco('blk_bags', -2.8, 0, 12.6, 1.9);
+  k.deco('blk_groceries', -1.2, 0, 14.6, 0.6);
+  k.deco('blk_chair_fallen', 7.9, 0, 9.8, 0.7);
+  k.deco('blk_clutter', 14.8, 0, 9.4, 0.2);
+  k.neon('hotel', 5, 3.4, 8.19, 3, 0.8, 0, COLOR.amber, 0);
+  decal(k, 'lux_tv_prison', 5, 2.4, 8.165, 2.4, 1.35, 0);
+  decal(k, 'lux_resident_art', -6.7, 2.2, 8.165, 1.0, 1.4, 0);
   against(k, 'lobby', 'e', 11, 'res_elevator_shaft_door', { collide: true });
   put(k, 'res_elevator_call_panel', 17.75, 0, 8.9, -Q);
   for (const x of [-4, 3, 10]) ceilingLight(k, x, 14, LOBBY_H, WARM, 6, 9);
+  fixtureGrid(k, ROOMS.lobby, 5, 2, 2.5);
   box(k, 5, 0.01, 14, 6, 0.02, 3, 'blk_rug', still);
   npc(k, 'luxResident', 5, 10.9, 0);
   npc(k, 'luxResident', 12, 14.6, -2.2);
@@ -150,6 +194,9 @@ function hall(k) {
   put(k, 'res_bonsai_pedestal', 6.6, 0, -1.4, 0);
   put(k, 'res_abstract_sculpture', -6.6, 0, -1.6, 0);
   put(k, 'lux_holo_screen', 0, 0, -1.2, 0);
+  box(k, 0, 1.6, -1.19, 1.44, 0.84, 0.03, 'brk_dark', still);
+  decal(k, 'screen_news', 0, 1.6, -1.17, 1.36, 0.76, 0);
+  decal(k, 'screen_news', 0, 1.6, -1.21, 1.36, 0.76, PI);
   against(k, 'hall', 'n', -5.4, 'res_ficus_planter');
   against(k, 'hall', 'n', 5.4, 'res_ficus_planter');
   decal(k, 'lux_resident_art', -7.83, 4.8, 3, 1.4, 1.9, Q);
@@ -157,9 +204,11 @@ function hall(k) {
   k.deco('lux_suitcase', 1.8, 0, 6.2, 2.2);
   k.deco('blk_bags', -1, 0, 0.4, 0.4);
   put(k, 'lux_smart_lock', 1.7, 0, -5.85, 0);
-  light(k, 0, HALL_H - 1.4, 2, WARM, 10, 13);
+  light(k, 0, HALL_H - 1.0, 2, WARM, 10, 13);
   light(k, 0, 1.8, -1, COLOR.blue, 3, 5);
   for (const x of [-5, 5]) ceilingLight(k, x, -4.5, 3.4, WARM, 4, 7);
+  fixtures.push([0, 2]);
+  fixtureGrid(k, ROOMS.hall, 3, 1, 2.5);
   npc(k, 'luxResident', -3.6, 5.6, PI, 'cowering');
 }
 
@@ -185,9 +234,9 @@ function luxApartment(k) {
   put(k, 'res_wardrobe_glass', -19.6, 0, -6.55, PI);
   k.deco('res_arc_floor_lamp', -25, 0, -15.8, 0.4);
   k.deco('blk_rug_mat', -22, 0.01, -13.4, 0);
-  decal(k, 'lux_tv_prison', -22.4, 1.7, -6.45, 2.6, 1.46, PI);
+  decal(k, 'lux_tv_prison', -22.4, 1.7, -6.73, 2.6, 1.46, PI);
   // Kolekcja Iskry: kolaż na ścianie + gablota.
-  decal(k, 'lux_iskra_collage', -29.83, 1.8, -16.4, 2.6, 1.3, Q);
+  decal(k, 'lux_iskra_collage', -10.8, 1.8, -6.17, 2.6, 1.3, PI);
   put(k, 'res_trophy_case_tall', -29.2, 0, -13, Q);
   put(k, 'res_dining_table_long', -18.6, 0, -16.6, Q);
   for (const x of [-20.4, -18.6, -16.8]) put(k, 'res_dining_chair', x, 0, -17.8, 0);
@@ -204,6 +253,7 @@ function luxApartment(k) {
   ceilingLight(k, -18.6, -17, H, WARM, 3.5, 6);
   ceilingLight(k, -14, -12, H, WARM, 4, 7);
   light(k, -27, 1.6, -9.6, COLOR.violet, 3, 5);
+  fixtureGrid(k, ROOMS.lux, 4, 2, 3);
   npc(k, 'luxResident', -24.6, -17.6, 0.3); // przy oknie
 }
 
@@ -228,7 +278,28 @@ function smallFlat(k) {
   put(k, 'blk_floor_lamp', -7.4, 0, -19.2, 0);
   decal(k, 'lux_resident_art', 7.83, 1.8, -16.4, 1, 1.35, -Q);
   decal(k, 'lux_watch_sleep', -7.83, 1.7, -17.8, 2.2, 1.1, Q);
+  // Zagęszczenie: jadalnia, regał, pozostałości po spakowaniu.
+  put(k, 'blk_dining_table', 3.6, 0, -13.6);
+  put(k, 'blk_dining_chair', 3.6, 0, -14.6, 0);
+  put(k, 'blk_dining_chair', 3.6, 0, -12.6, PI);
+  put(k, 'blk_dining_chair', 4.7, 0, -13.6, -Q);
+  k.deco('lux_meal', 3.6, 0.8, -13.6, 0.4);
+  against(k, 'small', 'w', -8.6, 'res_decor_shelf');
+  put(k, 'res_lounge_armchair', -3.6, 0, -9.6, PI - 0.5);
+  put(k, 'res_side_table', -5.6, 0, -8.4, 0);
+  k.deco('res_table_lamp', -5.6, 0.6, -8.4, 0);
+  put(k, 'res_arc_floor_lamp', 2.6, 0, -8.1, PI);
+  against(k, 'small', 'e', -18.3, 'blk_bookshelf');
+  k.deco('lux_suitcase', -2.9, 0, -7.9, 0.8);
+  k.deco('lux_suitcase', 5.8, 0, -8.0, 2.4);
+  k.deco('blk_groceries', 4.0, 0, -9.6, 0.3);
+  k.deco('blk_shoes', -2.0, 0, -8.2, 0.9);
+  k.deco('blk_papers', 0.4, 0, -16.6, 1.2);
+  k.deco('blk_chair_fallen', 5.4, 0, -15.8, 1.0);
+  k.deco('blk_pot', 6.4, 0, -12.9, 0);
+  k.deco('blk_mug', 3.4, 0.8, -13.8, 0);
   ceilingLight(k, 0, -13, H, '#ffe6c2', 3.5, 7, { pattern: 'buzz', strength: 0.25 });
+  fixtureGrid(k, ROOMS.small, 3, 2, 3);
   light(k, 4.6, 1.2, -19, COLOR.blue, 2, 4);
   npc(k, 'luxResident', 1.6, -19.5, PI); // siedzi przy oknie
 }
@@ -251,10 +322,22 @@ function familyFlat(k) {
   k.deco('blk_shoes', 11.4, 0, -7.2, 0.3);
   k.deco('lux_suitcase', 18.8, 0, -8, 3.1);
   decal(k, 'lux_evac_alert', 12.5, 1.5, -6.18, 1.3, 0.73, PI);
+  against(k, 'family', 's', 20.6, 'res_tv_acoustic_wall', { collide: true });
+  put(k, 'res_coffee_table_marble', 20.5, 0, -15.2, 0);
+  against(k, 'family', 'n', 13.2, 'res_dining_credenza');
+  put(k, 'res_ottoman', 18.0, 0, -16.2, 0.3);
+  put(k, 'res_ottoman', 23.0, 0, -15.6, -0.2);
+  put(k, 'res_arc_floor_lamp', 22.4, 0, -18.8, 0);
+  put(k, 'blk_plant', 9.6, 0, -19.2, 0);
+  k.deco('blk_toys', 25.0, 0, -9.8, 1.0);
+  k.deco('blk_bags', 16.6, 0, -9.0, 0.5);
+  put(k, 'res_ficus_planter', 29.3, 0, -11.6, 0);
   put(k, 'lux_desk_terminal', 9.2, 0, -8.6, Q);
   decal(k, 'lux_evac_alert', 9.52, 1.35, -8.6, 0.42, 0.24, Q);
   ceilingLight(k, 14, -13.4, H, WARM, 5, 8);
   ceilingLight(k, 24, -11, H, WARM, 3.5, 7, { pattern: 'fail', strength: 0.4 });
+  ceilingLight(k, 25.5, -16.5, H, WARM, 3.5, 7);
+  fixtureGrid(k, ROOMS.family, 4, 2, 3);
   npc(k, 'luxResident', 10.4, -8.6, -Q); // próbuje skorzystać z terminalu
   npc(k, 'luxResident', 27.8, -8.6, -Q, 'cowering'); // ukrywa się przy pryczy dzieci
 }
@@ -271,9 +354,18 @@ function renovation(k) {
   k.deco('pst_rubble_heap', 26, 0, -6.2, 0.4);
   k.deco('blk_cable_tray', 24, H - 0.4, 1, 0);
   k.deco('blm_cable_drape', 24, H, 3, 0);
-  decal(k, 'lux_surveillance_doc', 29.83, 1.2, 4.6, 0.36, 0.48, -Q);
-  light(k, 24, 2.6, 2, '#fff1d6', 6, 8, { pattern: 'buzz', strength: 0.2 });
+  decal(k, 'lux_surveillance_doc', 18.165, 1.3, 5.6, 0.36, 0.48, Q);
+  ceilingLight(k, 24, 2, H, '#fff1d6', 6, 8, { pattern: 'buzz', strength: 0.2 });
+  fixtureGrid(k, ROOMS.reno, 3, 2, 3);
   k.fx('drip', 21, H - 0.2, 4, 0.3);
+  put(k, 'lux_ladder', 28.6, 0, 0.8, Q);
+  put(k, 'lux_boxes', 21.0, 0, -4.6, 0.3);
+  k.deco('lux_paint_cans', 19.6, 0, -4.2, 1.1);
+  k.deco('lux_paint_cans', 28.0, 0, 3.0, 0.2);
+  k.deco('lux_plastic_sheet', 21.6, 0, 5.2, 0);
+  k.deco('blk_bags', 20.4, 0, 2.2, 0.8);
+  k.deco('blk_bags', 22.0, 0, 3.4, 2.1);
+  k.deco('blk_wastebasket', 27.6, 0, 6.6, 0);
 }
 
 function gym(k) {
@@ -288,7 +380,18 @@ function gym(k) {
   k.deco('blm_neon_tube_green', -18.17, 0, 6.2, -Q);
   decal(k, 'lux_monitoring', -18.17, 2.4, 1, 1.6, 0.9, -Q);
   ceilingLight(k, -24, -1, H, '#e8f0ff', 5, 8);
-  light(k, -18.6, 1.6, 1, COLOR.green, 2.5, 4);
+  box(k, -28, 1.5, -5.83, 3, 2.2, 0.03, 'dc_mirror_tiles', still);
+  box(k, -21, 1.5, -5.83, 3.2, 2.2, 0.03, 'dc_mirror_tiles', still);
+  put(k, 'lux_rower', -21.4, 0, 6, Q);
+  put(k, 'lux_weight_bench', -22.6, 0, 5.0, 0);
+  against(k, 'gym', 's', -27, 'lux_dumbbell_rack');
+  put(k, 'res_ottoman', -19.6, 0, 3.6, 0.2);
+  put(k, 'blk_fridge', -18.8, 0, 7.4, 0);
+  k.deco('blk_mat', -25.6, 0, -2.4, 0.1);
+  k.deco('blk_mat', -21, 0, 3.6, 1.5);
+  k.deco('blk_wastebasket', -19.2, 0, 7.4, 0);
+  k.deco('blk_mug', -19.7, 0.44, 3.6, 0);
+  fixtureGrid(k, ROOMS.gym, 2, 3, 3);
 }
 
 function commons(k) {
@@ -299,14 +402,18 @@ function commons(k) {
   put(k, 'res_decor_shelf', -10, 0, -5.6, 0);
   k.deco('blk_mug', -13, 0.6, 4, 0);
   k.deco('blk_papers', -11, 0, 0, 0.5);
-  put(k, 'lux_holo_screen_violet', -10.6, 0, -3, -0.5);
+  put(k, 'lux_holo_screen_violet', -10.6, 0, -3, -Q);
+  box(k, -10.61, 1.6, -3, 0.03, 0.84, 1.44, 'brk_dark', still);
+  decal(k, 'lux_monitoring', -10.63, 1.6, -3, 1.36, 0.77, -Q);
+  decal(k, 'lux_monitoring', -10.59, 1.6, -3, 1.36, 0.77, Q);
   against(k, 'commons', 's', -14.6, 'res_bookshelf_wall');
   put(k, 'blk_aquarium', -17.4, 0, 1.2 + 0.4, Q);
   put(k, 'res_ficus_planter', -9.2, 0, 7, 0);
   put(k, 'res_lounge_armchair', -13.6, 0, 2, 0.5);
   k.deco('blk_rug_mat', -13.4, 0.01, 4, 0);
   ceilingLight(k, -13, 1, H, WARM, 4, 7);
-  light(k, -10.6, 1.8, -3, COLOR.violet, 3, 5);
+  light(k, -11.4, 1.8, -3, COLOR.violet, 2, 4);
+  fixtureGrid(k, ROOMS.commons, 2, 2, 3);
 }
 
 function recreation(k) {
@@ -323,6 +430,7 @@ function recreation(k) {
   put(k, 'res_winter_garden_planter', -29.2, 0, 13.6, Q);
   ceilingLight(k, -24, 14, H, WARM, 5, 8);
   light(k, -27.6, 1.4, 18, COLOR.amber, 3, 4);
+  fixtureGrid(k, ROOMS.rec, 3, 2, 3);
   npc(k, 'luxResident', -23, 15.4, 0, 'dead');
 }
 
@@ -331,12 +439,20 @@ function tech(k) {
   put(k, 'city_generator', -11, 0, 18.6, 0);
   put(k, 'trm_control_cabinet', -9, 0, 10, -Q);
   k.deco('city_pipe_run', -14, 0, 19.7, PI);
-  k.deco('blk_cable_tray', -13, H - 0.4, 14, Q);
+  k.deco('blk_cable_tray', -11.2, H - 0.4, 14, Q);
   k.deco('blk_meter', -8.3, 1.2, 15, -Q);
   decal(k, 'lux_surveillance_doc', -17.83, 1.4, 16.4, 0.45, 0.6, Q);
-  light(k, -13, 2.8, 14, '#cfe0ff', 4, 7, { pattern: 'buzz', strength: 0.3 });
+  ceilingLight(k, -13, 14, H, '#cfe0ff', 4, 7, { pattern: 'buzz', strength: 0.3 });
   light(k, -17, 1.4, 11.6, COLOR.green, 2.5, 4);
   k.fx('steam', -14, 0.6, 19.4, 0.4);
+  against(k, 'tech', 'n', -16.4, 'off_office_server_rack');
+  against(k, 'tech', 'n', -15.1, 'off_office_server_rack');
+  against(k, 'tech', 'e', 13.0, 'res_garage_tool_wall', { collide: false });
+  put(k, 'res_drone_charging_dock', -16.4, 0, 17.0, 0);
+  k.deco('city_pipe_run', -16.6, 0, 19.7, PI);
+  k.deco('blk_fire_cabinet', -17.7, 1.2, 9.0, Q);
+  k.deco('blk_wastebasket', -9.0, 0, 15.0, 0);
+  fixtureGrid(k, ROOMS.tech, 2, 3, 3);
 }
 
 function corridor(k) {
@@ -345,12 +461,20 @@ function corridor(k) {
   against(k, 'corridor', 'w', -3, 'res_ficus_planter');
   put(k, 'mall_bench', 13, 0, 7.4, PI);
   for (const [x, z, yaw] of [[8.17, -3, Q], [8.17, 5.6, Q]]) decal(k, 'lux_resident_art', x, 1.8, z, 0.9, 1.2, yaw);
-  put(k, 'res_ficus_planter', 17, 7, 0);
+  against(k, 'corridor', 'e', -4.3, 'res_decor_shelf');
+  against(k, 'corridor', 'e', 5.0, 'res_foyer_console');
+  decal(k, 'lux_resident_art', 17.835, 2.3, 5.0, 0.9, 1.0, -Q);
+  put(k, 'res_lounge_armchair', 11.9, 0, -4.5, 0.3);
+  k.deco('blk_rug_mat', 13, 0.01, 1, 0);
+  k.deco('blk_rug_mat', 13, 0.01, 3.4, 0);
+  k.deco('lux_suitcase', 10.6, 0, 6.2, 2.4);
+  k.deco('blk_chair_fallen', 15.8, 0, 3.6, 2.0);
   k.deco('blk_papers', 14, 0, 4.6, 1.4);
   k.deco('blk_bags', 11, 0, 2, 0.8);
   k.deco('lux_suitcase', 15.4, 0, -1.6, 1.2);
   decal(k, 'lux_watch_sleep', 17.83, 1.9, -1.8, 1.6, 0.8, -Q);
   for (const x of [10.5, 15.5]) ceilingLight(k, x, 1, H, WARM, 3.5, 7, x > 13 ? { pattern: 'fail', strength: 0.5 } : undefined);
+  fixtureGrid(k, ROOMS.corridor, 2, 3, 2.5);
   npc(k, 'luxResident', 13.2, 3, -0.5); // ucieka na widok zagrożenia
 }
 
@@ -364,14 +488,23 @@ function admin(k) {
   put(k, 'off_office_planter', 26.4, 0, 19.2, 0);
   put(k, 'off_office_chair', 21, 0, 17.4, 0.4);
   decal(k, 'lux_monitoring', 24, 2.4, 8.33, 2.2, 1.24, 0);
-  decal(k, 'lux_surveillance_doc', 21.3, 0.785, 18.6, 0.36, 0.48, 0.2, 'floor');
+  decal(k, 'lux_surveillance_doc', 18.165, 1.4, 17.6, 0.36, 0.48, Q);
+  against(k, 'admin', 's', 23.6, 'off_office_printer');
+  against(k, 'admin', 's', 28.6, 'off_coffee_machine');
+  put(k, 'blk_desk', 27.4, 0, 14.6, PI);
+  put(k, 'off_office_chair', 27.4, 0, 13.4, 0.3);
+  against(k, 'admin', 'e', 15.6, 'off_whiteboard_wall', { collide: false, y: 0.9 });
+  k.deco('blk_wastebasket', 25.4, 0, 13.0, 0);
+  k.deco('blk_papers', 22.0, 0, 12.4, 0.9);
   k.deco('blk_papers', 26, 0, 15, 0.7);
   ceilingLight(k, 24, 15, H, '#e8f0ff', 4, 7);
-  light(k, 24, 1.8, 9.6, COLOR.blue, 3, 5);
+  light(k, 24, 1.8, 8.7, COLOR.blue, 3, 5);
+  fixtureGrid(k, ROOMS.admin, 2, 2, 3);
   npc(k, 'luxResident', 27.6, 18.6, PI + 0.5, 'cowering');
 }
 
 export function build(k) {
+  fixtures.length = 0;
   shell(k);
   lobby(k);
   hall(k);
@@ -395,7 +528,7 @@ export function build(k) {
     if (z1 < 20 || id === 'lobby') box(k, (x0 + x1) / 2, room.h - 0.06, z1 - 0.2, x1 - x0 - 0.6, 0.04, 0.05, m, { ceiling: true, walkable: false });
     if (x1 < 30) box(k, x1 - 0.2, room.h - 0.06, (z0 + z1) / 2, 0.05, 0.04, z1 - z0 - 0.6, m, { ceiling: true, walkable: false });
   }
-  for (const [x, z, c] of [[-26, -8, COLOR.amber], [2, -7.4, COLOR.violet], [26, -7.6, COLOR.amber], [-13, 7, COLOR.violet], [-26, 18.6, COLOR.violet], [14, 7.4, COLOR.amber]])
+  for (const [x, z, c] of [[26, -7.6, COLOR.amber], [-26, 18.6, COLOR.violet], [14, 7.4, COLOR.amber]])
     light(k, x, H - 0.4, z, c, 2.5, 5);
   for (const [x, z] of [
     [-28.6, -7.4], [-9.4, -18.6], [28.6, -18.6], [-28.6, 6.6], [-9.4, 6.6], [16.6, 6.6],

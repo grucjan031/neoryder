@@ -7,6 +7,7 @@ export default function generate() {
     id: 'run24',
     name: 'Luksusowy kompleks mieszkalny',
     weather: 'luxuryResidence',
+    theme: 'luxuryResidence',
     bounds: R(-30, 30, -20, 20),
     startX: START_X,
     exitX: EXIT_X,
@@ -14,8 +15,8 @@ export default function generate() {
   });
   build(k);
   for (const [x, z] of [
-    [-3, 0], [4, -2], [-20, -10], [-12, -16], [0, -14], [14, -9], [24, -16], [-25, -5],
-    [-13, -2], [13, -3], [23, 0], [-24, 11], [-13, 12], [0, 12], [10, 16], [24, 15],
+    [-6.8, 1.2], [6.8, 1.2], [-20, -10], [-12, -16], [0, -14], [14, -9], [24, -16], [-25, -5],
+    [-13, -2], [13, -3], [23, 0], [-24, 11], [-13, 12], [-4, -9], [10, 16], [24, 15],
   ])
     k.arena.floorSpawn(vec(x, 0, z));
   k.finish({

@@ -39,6 +39,7 @@ afterEach(() => {
 it('waliduje oba motywy, zachowuje white i odrzuca niepoprawne parametry', () => {
   expect([...themeDefinitions.keys()].sort()).toEqual([
     'barracks',
+    'bioLab',
     'biosphere',
     'blackmarket',
     'block',
@@ -48,6 +49,7 @@ it('waliduje oba motywy, zachowuje white i odrzuca niepoprawne parametry', () =>
     'infected',
     'kuroganeFusion',
     'kuroganeResidence',
+    'luxuryResidence',
     'metroStation',
     'neonStreet',
     'scrapyard',
