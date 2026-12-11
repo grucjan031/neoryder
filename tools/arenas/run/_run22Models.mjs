@@ -60,7 +60,7 @@ function crate(k, w, h, d, band, body = G) {
 /** Kratownica dachowa 12 m wzdłuż X: pasy, krzyżulce, słupki. */
 function truss(k) {
   const L = 12, H = 1.4;
-  for (const y of [0, H]) for (const z of [-0.25, 0.25]) k.box(M, 0, -y, z, L, 0.14, 0.14);
+  for (const y of [0, H]) for (const z of [-0.25, 0.25]) k.box(Y, 0, -y, z, L, 0.16, 0.16);
   const n = 8, step = L / n;
   for (let i = 0; i <= n; i++) {
     const x = -L / 2 + i * step;
@@ -75,11 +75,40 @@ function truss(k) {
 }
 
 /** Lampa hali (high-bay) zawieszona na kablu długości `drop`; punkt zaczepienia u góry (y = 0). */
-function highbay(k, drop) {
+function highbay(k, drop, glow = LW) {
   k.cyl(CB, 0, -drop / 2, 0, 0.012, drop, {}, 5);
   k.cyl(M, 0, -drop - 0.12, 0, 0.12, 0.24, {}, 14);
   k.cyl(D, 0, -drop - 0.38, 0, 0.42, 0.28, {}, 20, 0.16);
-  k.cyl(LW, 0, -drop - 0.53, 0, 0.36, 0.02, {}, 20);
+  k.cyl(glow, 0, -drop - 0.53, 0, 0.36, 0.02, {}, 20);
+  if (glow !== LW) k.cyl(glow, 0, -drop - 0.5, 0, 0.44, 0.03, {}, 20, 0.4);
+}
+
+/** Belka świetlna 4 m wzdłuż X zawieszona pod szyną lub sufitem (góra w y = 0), kolorowy pas LED na spodzie. */
+function ledBar(k, glow) {
+  k.span(D, -2, 2, -0.12, 0, -0.14, 0.14);
+  k.span(M, -2, 2, -0.16, -0.12, -0.16, 0.16);
+  k.span(glow, -1.9, 1.9, -0.185, -0.16, -0.1, 0.1);
+  for (const x of [-1.9, 0, 1.9]) k.span(T, x - 0.04, x + 0.04, -0.2, -0.16, -0.17, 0.17);
+}
+
+/** Oznaczenie na posadzce: ramka ostrzegawcza 1,8 × 1,8 (żółto-czarne pola), wokół słupa. */
+function floorFrame(k) {
+  const a = 0.9, w = 0.14, h = 0.014, n = 8, step = (2 * a) / n, inner = (2 * (a - w)) / n;
+  for (let i = 0; i < n; i++) {
+    const c = i % 2 ? B : Y, x = -a + step * (i + 0.5), z = -a + w + inner * (i + 0.5);
+    for (const sz of [-a + w / 2, a - w / 2]) k.span(c, x - step / 2, x + step / 2, 0, h, sz - w / 2, sz + w / 2);
+    for (const sx of [-a + w / 2, a - w / 2]) k.span(c, sx - w / 2, sx + w / 2, 0, h, z - inner / 2, z + inner / 2);
+  }
+}
+
+/** Linia pasa ruchu 4 m wzdłuż X, żółta, przerywana co 1 m. */
+function floorLine(k) {
+  for (let i = 0; i < 4; i++) k.span(Y, -2 + i + 0.05, -1 + i - 0.05, 0, 0.014, -0.07, 0.07);
+}
+
+/** Przejście dla pieszych 4,4 × 2 m: pasy wzdłuż Z. */
+function crosswalk(k) {
+  for (let i = 0; i < 9; i++) k.span(i % 2 ? B : LW, -2.2 + i * 0.489, -2.2 + (i + 1) * 0.489 - 0.1, 0, 0.014, -1, 1);
 }
 
 /** Roleta bramy dokowej 4 m: listwy, prowadnice, skrzynka zwoju, opcjonalna szczelina u dołu. */
@@ -240,6 +269,15 @@ export const models = {
   trm_truss: make('trm_truss', truss),
   trm_highbay: make('trm_highbay', (k) => highbay(k, 2.2)),
   trm_highbay_short: make('trm_highbay_short', (k) => highbay(k, 0.4)),
+  trm_highbay_amber: make('trm_highbay_amber', (k) => highbay(k, 2.2, A)),
+  trm_highbay_blue: make('trm_highbay_blue', (k) => highbay(k, 2.2, BL)),
+  trm_led_bar_amber: make('trm_led_bar_amber', (k) => ledBar(k, A)),
+  trm_led_bar_blue: make('trm_led_bar_blue', (k) => ledBar(k, BL)),
+  trm_led_bar_green: make('trm_led_bar_green', (k) => ledBar(k, GR)),
+  trm_led_bar_violet: make('trm_led_bar_violet', (k) => ledBar(k, V)),
+  trm_floor_frame: make('trm_floor_frame', floorFrame),
+  trm_floor_line: make('trm_floor_line', floorLine),
+  trm_crosswalk: make('trm_crosswalk', crosswalk),
   trm_shutter: make('trm_shutter', (k) => shutter(k, 0)),
   trm_shutter_open: make('trm_shutter_open', (k) => shutter(k, 3.3)),
   trm_parcel_shelf: make('trm_parcel_shelf', (k) => parcelShelf(k, 3)),

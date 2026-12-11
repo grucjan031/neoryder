@@ -55,8 +55,8 @@
     }
   ],
   "lighting": {
-    "hemiIntensity": 1.5,
-    "keyIntensity": 0.55,
+    "hemiIntensity": 2.1,
+    "keyIntensity": 0.7,
     "panoramaEnabled": false
   }
 }

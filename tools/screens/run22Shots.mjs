@@ -26,6 +26,12 @@ const SHOTS = [
   ['13-hala-wschod', 'tp 22 -14 90 2', [], 600],
   ['14-hala-doki-wzdluz', 'tp -10 -21 -90 1', [], 600],
   ['15-plac-alejka', 'tp 30 -22 180 1', [], 600],
+  ['16-techniczne-wschod', 'tp -13 -19 90 -4', [], 600],
+  ['17-biuro-drzwi', 'tp -30 -3.2 180 -3', [], 600],
+  ['18-szatnia-drzwi', 'tp -25 20 90 -3', [], 600],
+  ['19-warsztat-drzwi', 'tp -25 -14 90 -3', [], 600],
+  ['20-operatorzy-drzwi', 'tp -18 9.4 0 -3', [], 600],
+  ['21-kontrola-wschod', 'tp -10 17 -90 -4', [], 600],
 ];
 const server = await createServer({
   server: {

@@ -1371,9 +1371,9 @@
   "trm_ceiling": {
     "texture": "trm_ceiling",
     "scale": 0.2,
-    "tint": "#5f6670",
+    "tint": "#98a0ac",
     "roughness": 0.7,
-    "metalness": 0.4,
+    "metalness": 0.15,
     "bump": 0.3,
     "wetness": 0
   },
