@@ -15,7 +15,9 @@ import { CollisionGroup, interactionGroups } from '../physics';
 import type { RoomDefinition } from '../world/roomSchema';
 import type { AllyNavigation } from '../allies/ally';
 import { Civilian } from './civilian';
-import { CivilianRagdolls } from './ragdoll';
+import { BloodPools, chooseBlood, type BloodPool } from './bloodPools';
+import { chooseDeadPose } from './deadPose';
+import { CivilianRagdolls, type RagdollPose } from './ragdoll';
 import { motionFade, sampleRig } from './rigPose';
 import {
   civilianDefinitions,
@@ -72,6 +74,9 @@ export class CivilianPopulation {
     { point: Vec3; range: number }
   >();
   private readonly ragdolls: CivilianRagdolls;
+  private readonly blood: BloodPools;
+  /** Świeże plamy podążają za upadającym ciałem aż do zamrożenia pozy. */
+  private readonly spreading: { pool: BloodPool; serial: number; pose: RagdollPose }[] = [];
 
   constructor(
     private readonly host: CivilianHost,
@@ -83,6 +88,7 @@ export class CivilianPopulation {
       t.ragdoll,
       host.ctx.tuning.physics,
     );
+    this.blood = new BloodPools(t.blood);
     this.hiding = new CivilianHiding(
       room.hideSpots ?? automaticHideSpots(room, t.hideInsetM),
       host.ctx.rng.fork('civilian-hiding'),
@@ -126,6 +132,16 @@ export class CivilianPopulation {
         event.knockback,
         event.point,
       );
+      const pool = this.blood.add(
+        {
+          ...chooseBlood(host.ctx.rng.fork(`civilian-blood:${event.target}`), t.blood),
+          x: position.x,
+          y: position.y,
+          z: position.z,
+        },
+        false,
+      );
+      this.spreading.push({ pool, serial: pool.serial, pose: civilian.ragdoll });
       host.ctx.bus.emit('civilianKilled', {
         id: event.target,
         by: event.source,
@@ -226,9 +242,18 @@ export class CivilianPopulation {
     if (state !== 'dead') hurtboxes.add(entity, collider);
     else {
       collider.setEnabled(false);
-      civilian.ragdoll = this.ragdolls.resting(
+      const rng = ctx.rng.fork(`civilian-dead:${index}`);
+      const laid = this.ragdolls.resting(
         sampleRig(civilian.motion, motionFade(civilian.motion, t), feet, yaw),
-        feet, yaw, index % 3, t.residentBodyClearanceM,
+        feet,
+        yaw,
+        chooseDeadPose(rng, t),
+        t.residentBodyClearanceM,
+      );
+      civilian.ragdoll = laid.pose;
+      this.blood.add(
+        { ...chooseBlood(rng, t.blood), x: laid.center.x, y: feet.y, z: laid.center.z },
+        true,
       );
     }
     entities.bindCollider(entity, collider.handle);
@@ -246,6 +271,12 @@ export class CivilianPopulation {
       member.civilian.step(dt, player);
       this.fit(member);
     }
+    this.blood.step(dt);
+  }
+
+  /** Plamy krwi do narysowania; pole `ageS` < 0 oznacza jeszcze niewidoczną. */
+  bloodPools(): readonly BloodPool[] {
+    return this.blood.list();
   }
 
   private hear(point: Vec3, range: number): void {
@@ -378,6 +409,35 @@ export class CivilianPopulation {
   }
   captureRagdolls(dt: number) {
     this.ragdolls.capture(dt);
+    const { rapier, world, ctx } = this.host;
+    for (let i = this.spreading.length - 1; i >= 0; i--) {
+      const { pool, serial, pose } = this.spreading[i]!;
+      if (pool.serial === serial) {
+        const hips = pose.current[0]!.position;
+        const head = pose.current[1]!.position;
+        const center = {
+          x: (hips.x + head.x) / 2,
+          y: (hips.y + head.y) / 2,
+          z: (hips.z + head.z) / 2,
+        };
+        const ground = world.castRay(
+          new rapier.Ray(center, { x: 0, y: -1, z: 0 }),
+          ctx.tuning.civilians.bodyHeightM,
+          true,
+          QueryFilterFlags.EXCLUDE_SENSORS,
+          interactionGroups(CollisionGroup.Corpse, CollisionGroup.World),
+        );
+        pool.supported = ground !== null;
+        if (ground) {
+          pool.x = center.x;
+          pool.y = center.y - ground.timeOfImpact;
+          pool.z = center.z;
+        } else {
+          pool.ageS = -ctx.tuning.civilians.blood.startDelayS;
+        }
+      }
+      if (pool.serial !== serial || pose.frozen) this.spreading.splice(i, 1);
+    }
   }
   reserveBody() {
     this.ragdolls.trim(1);

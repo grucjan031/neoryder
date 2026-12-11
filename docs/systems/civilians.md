@@ -155,3 +155,13 @@ Wpis `civilians[]` pokoju może mieć `state`:
 - `cowering`: zaczyna w `crouching` (`Cower_Loop`); bliski gracz i hałas zerują czas spokoju, a po `tuning.civilians.residentCalmS` lokator szuka kryjówki jak zwykły cywil.
 
 Definicja: `blockResident`. Test: `tests/unit/blockResidents.test.ts`.
+
+## Martwe ciała i plamy krwi
+
+Dla wpisów `state: dead` silnik układa miednicę nad pozycją z danych i opiera szkielet na wysokości `position.y`. Pięć wariantów w `src/data/civilians/rig/deadPoses.json` opisuje pozycje na plecach, brzuchu i boku. Każdy wariant określa skręt głowy oraz ułożenie ramion, przedramion, ud i podudzi. Seed runu i indeks cywila wyznaczają wariant, jego odbicie oraz kierunek. Ciało jest nieruchome od pierwszej klatki i nie potrzebuje brył Rapiera.
+
+Pod tułowiem od razu widać plamę w pełnym rozmiarze. Po śmierci w trakcie gry tułów podlega fizyce. Po każdym kroku Rapiera promień skierowany w dół od środka tułowia wyznacza miejsce plamy, również po upadku na niższy poziom. Plama zaczyna rosnąć po krótkim opóźnieniu, osiąga pełny rozmiar po około 3,5 s i zachowuje ostatnią pozycję po zatrzymaniu symulacji ciała.
+
+Rozmiar, obrót i wydłużenie plamy pochodzą z generatora runu. Widok rysuje plamy jednym `InstancedMesh`. Po zajęciu 32 miejsc kolejna plama zastępuje najstarszą. Parametry znajdują się w `tuning.civilians.blood` i `tuning.civilians.deadPose`.
+
+W scenie `?scene=room-test&room=run21&debug=1` komenda `civilian status` pokazuje sześć plam od wejścia. Na run20 licznik zaczyna od zera. Po wpisaniu `civilian kill` i krótkiej chwili powinien pokazać jedną plamę. Zrzuty wykonuje `node tools/screens/civilianDeadShots.mjs <katalog> [pokój]`.

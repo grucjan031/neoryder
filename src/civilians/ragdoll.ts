@@ -22,6 +22,7 @@ import {
 } from '../core/math';
 import type { Tuning } from '../core/tuning';
 import { CollisionGroup, interactionGroups } from '../physics';
+import { layDead, type DeadPoseChoice } from './deadPose';
 import { segments, type SegmentLine } from './rigPose';
 
 type Params = Tuning['civilians']['ragdoll'];
@@ -71,24 +72,15 @@ export class CivilianRagdolls {
   ) {}
 
   /** Authored corpses: already resting, with no simulation or entry-time fall. */
-  resting(lines: SegmentLine[], feet: Vec3, yaw: number, poseIndex: number, clearance: number): RagdollPose {
-    const heading = new Quaternion().setFromAxisAngle(up, yaw);
-    const axis = new Vector3(poseIndex === 2 ? 0 : 1, 0, poseIndex === 2 ? 1 : 0)
-      .applyQuaternion(heading);
-    const rotation = new Quaternion().setFromAxisAngle(axis, poseIndex === 1 ? -Math.PI / 2 : Math.PI / 2);
-    const origin = new Vector3().copy(lines[0]!.start);
-    const rotated = lines.map(({ start, end }) => ({
-      start: new Vector3().copy(start).sub(origin).applyQuaternion(rotation),
-      end: new Vector3().copy(end).sub(origin).applyQuaternion(rotation),
-    }));
-    const floor = Math.min(...rotated.map((line, i) =>
-      Math.min(line.start.y, line.end.y) - this.t[`${segments[i]!.type}RadiusM`],
-    ));
-    const frames = rotated.map(({ start }) => ({
-      position: { x: feet.x + start.x, y: feet.y + start.y - floor + clearance, z: feet.z + start.z },
-      rotation: { x: rotation.x, y: rotation.y, z: rotation.z, w: rotation.w },
-    }));
-    return { previous: frames, current: frames, frozen: true };
+  resting(
+    lines: SegmentLine[],
+    feet: Vec3,
+    yaw: number,
+    choice: DeadPoseChoice,
+    clearance: number,
+  ): { pose: RagdollPose; center: Vec3 } {
+    const { frames, center } = layDead(lines, feet, yaw, choice, this.t, clearance);
+    return { pose: { previous: frames, current: frames, frozen: true }, center };
   }
 
   spawn(

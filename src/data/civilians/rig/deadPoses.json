@@ -1,0 +1,89 @@
+{
+  "poses": [
+    {
+      "id": "back-sprawl",
+      "rollDeg": 8,
+      "headTurnDeg": 62,
+      "headNodDeg": -10,
+      "headTiltDeg": 14,
+      "limbs": {
+        "armL": [82, 100, 1],
+        "foreL": [92, 82, 1],
+        "armR": [128, 112, 0],
+        "foreR": [150, 150, 0],
+        "thighL": [10, 150, 1],
+        "shinL": [14, 140, 1],
+        "thighR": [34, 80, 1],
+        "shinR": [30, 70, 1]
+      }
+    },
+    {
+      "id": "belly-flat",
+      "rollDeg": 176,
+      "headTurnDeg": -70,
+      "headNodDeg": 6,
+      "headTiltDeg": -8,
+      "limbs": {
+        "armL": [100, 65, 1],
+        "foreL": [118, 55, 1],
+        "armR": [150, 28, 1],
+        "foreR": [160, 45, 1],
+        "thighL": [14, 40, 1],
+        "shinL": [18, 55, 1],
+        "thighR": [28, 130, 1],
+        "shinR": [75, 150, 0]
+      }
+    },
+    {
+      "id": "side-curl",
+      "rollDeg": 78,
+      "headTurnDeg": 25,
+      "headNodDeg": 12,
+      "headTiltDeg": 18,
+      "limbs": {
+        "armL": [55, 40, 0],
+        "foreL": [100, 30, 0],
+        "armR": [70, 120, 1],
+        "foreR": [105, 60, 1],
+        "thighL": [50, 10, 0],
+        "shinL": [85, 170, 0],
+        "thighR": [32, 150, 1],
+        "shinR": [70, 170, 1]
+      }
+    },
+    {
+      "id": "back-twisted",
+      "rollDeg": 38,
+      "headTurnDeg": -80,
+      "headNodDeg": -18,
+      "headTiltDeg": -20,
+      "limbs": {
+        "armL": [140, 90, 1],
+        "foreL": [100, 60, 1],
+        "armR": [60, 20, 0],
+        "foreR": [110, 150, 0],
+        "thighL": [22, 100, 1],
+        "shinL": [58, 60, 0],
+        "thighR": [40, 160, 1],
+        "shinR": [20, 175, 1]
+      }
+    },
+    {
+      "id": "belly-reach",
+      "rollDeg": -150,
+      "headTurnDeg": 78,
+      "headNodDeg": 10,
+      "headTiltDeg": 10,
+      "limbs": {
+        "armL": [168, 50, 1],
+        "foreL": [170, 20, 1],
+        "armR": [88, 70, 1],
+        "foreR": [100, 100, 1],
+        "thighL": [36, 55, 1],
+        "shinL": [50, 70, 1],
+        "thighR": [20, 140, 1],
+        "shinR": [30, 160, 1]
+      }
+    }
+  ]
+}

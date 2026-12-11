@@ -92,6 +92,10 @@ Poziom może wybrać profil `exitRadioTiming`. Profil wskazuje `tuning.missions[
   kroku; `snapshots()` zwraca serializowalne pozycje, yaw, HP, stan,
   kryjówkę, czas śmierci i kierunek upadku. `targets()` udostępnia żywych
   cywilów wyłącznie jawnym zapytaniom mocy gracza. `dispose()` zwalnia zasoby.
+- `CivilianPopulation.bloodPools()` udostępnia widok puli plam w układzie świata.
+  Pozycja wskazuje podłoże pod tułowiem. Wiek i czas wzrostu są w sekundach.
+  Ujemny wiek oznacza plamę ukrytą, a ciała z mapy zaczynają z pełną plamą.
+  `civilian status` podaje liczbę widocznych plam.
 - Cywile nie należą do `EnemyManager`, list celów wrogów, dyrektora,
   aim assist ani warunku ukończenia pokoju. Hurtbox używa grupy Enemy
   wyłącznie dla zgodności z zapytaniami broni/ostrza; rejestr ma team neutral.

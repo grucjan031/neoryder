@@ -77,6 +77,31 @@ export const tuning = {
     hideSeparationM: 1.4,
     controllerOffsetM: 0.02,
     fallDurationS: 0.7,
+    /** Martwi od startu mapy: poza po upadku wybierana z Rng, kierunek względem yaw z niewielkim rozrzutem. */
+    deadPose: { headingJitterDeg: 35 },
+    /** Plama krwi pod ciałem: ciemny, zgaszony bordo (czerwień jaskrawa należy do wrogów). */
+    blood: {
+      maxPools: 32,
+      sizeMinM: 1,
+      sizeMaxM: 1.8,
+      stretchMin: 0.8,
+      stretchMax: 1.2,
+      /** Opóźnienie po śmierci (ciało musi upaść) i czas wzrostu do pełnego rozmiaru. */
+      startDelayS: 0.35,
+      growS: 3.5,
+      color: '#5a1014',
+      /** Słaba własna poświata trzyma plamę czytelną w ciemnych pokojach, bez jaskrawej czerwieni. */
+      emissive: '#3a0a0c',
+      emissiveIntensity: 0.5,
+      opacity: 0.96,
+      roughness: 0.62,
+      metalness: 0.18,
+      liftM: 0.012,
+      textureSize: 256,
+      /** Liczba plam składowych i ich rozrzut (ułamek promienia) w teksturze. */
+      blobs: 46,
+      blobSpread: 0.72,
+    },
     ragdoll: {
       maxActive: 6,
       maxBodies: 90,

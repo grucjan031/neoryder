@@ -9,6 +9,7 @@ import {
 } from './staticBlocks';
 export { placeBlockModel } from './staticBlocks';
 import { CivilianPopulation } from '../civilians/population';
+import { BloodPoolView } from '../render/bloodPoolView';
 import { CivilianView } from '../render/civilianView';
 import { AquariumView } from '../render/aquariumView';
 import { FaunaView } from '../render/faunaView';
@@ -431,6 +432,7 @@ export class RoomScene implements Scene {
   private readonly allyProgress: SceneAllyProgress;
   private civilians?: CivilianPopulation;
   private readonly civilianViews = new Map<EntityId, CivilianView>();
+  private bloodView?: BloodPoolView;
   private aquariumView?: AquariumView;
   private broadcastView?: BroadcastView;
   private broadcastHacked = false;
@@ -2601,6 +2603,14 @@ export class RoomScene implements Scene {
       }
       view.render(civilian, alpha);
     });
+    const pools = this.civilians?.bloodPools();
+    if (pools?.length) {
+      if (!this.bloodView) {
+        this.bloodView = new BloodPoolView(this.ctx.tuning.civilians.blood);
+        this.root.add(this.bloodView.mesh);
+      }
+      this.bloodView.render(pools);
+    }
     for (const view of this.elevatorViews)
       view.render(alpha, this.focusedButton);
     this.metroView?.render(alpha);
@@ -3458,6 +3468,9 @@ export class RoomScene implements Scene {
             (s) =>
               `${s.id}: ${s.state} (${s.position.x.toFixed(1)}, ${s.position.y.toFixed(1)}, ${s.position.z.toFixed(1)})`,
           )
+          .concat(
+            `plamy krwi: ${this.civilians!.bloodPools().filter((p) => p.ageS >= 0).length}`,
+          )
           .join('\n'),
       );
       register(
@@ -4112,6 +4125,7 @@ export class RoomScene implements Scene {
     this.views.clear();
     for (const view of this.civilianViews.values()) view.dispose();
     this.civilianViews.clear();
+    this.bloodView?.dispose();
     this.civilians?.dispose();
     this.presenter?.dispose();
     this.squad?.dispose();
