@@ -173,13 +173,14 @@ export function furnish(k) {
   for (const y of floors)
     for (const s of [-1, 1])
       for (const z of [-18.8, 12.35]) {
-        box(k, s * 13.35, y + 0.7, z, 1.4, 1.4, 2.1, 'container_navy', {
-          walkable: false,
-        });
-        box(k, s * 13.35, y + 1.43, z, 1.5, 0.07, 2.2, 'trim', {
-          walkable: false,
-        });
-        box(k, s * 13.35, y + 1.15, z - 1.08, 0.9, 0.045, 0.025, 'hivis', {
+        // Zamykane skrzynie zaopatrzenia zamiast gołych prostopadłościanów.
+        k.arena.block({
+          model: 'trm_crate_secure',
+          size: vec(1.71, 1.03, 1.04),
+          position: vec(s * 13.35, y + 0.515, z),
+          rotation: vec(0, s * Math.PI / 2, 0),
+          material: 'metal',
+          instance: true,
           walkable: false,
         });
       }
