@@ -7507,6 +7507,7 @@
       },
       "surface": "wall",
       "texture": "screen_news",
+      "textureFolder": "screens",
       "yaw": 0
     },
     {
@@ -7522,6 +7523,7 @@
       },
       "surface": "wall",
       "texture": "screen_news",
+      "textureFolder": "screens",
       "yaw": 3.141592653589793
     },
     {

@@ -201,7 +201,7 @@ function apartments(k) {
   k.deco('blk_toys', -9, 0, 7.5, .4);
   k.deco('blk_toys', -9.5, 0, 4.6, 1.5);
   // Lodówka na zachodniej ścianie patrzy w +X.
-  decal(k, 'ak_zeszyt', -11.08, 1.05, 4.75, .5, .24, Q, 'wall', undefined, [.17, .33]);
+  decal(k, 'ak_zeszyt', -11.08, 1.05, 4.75, .5, .24, Q, 'wall', null, [.17, .33]);
   // 74: kompaktowe białe moduły pracownika korporacji, rozbity panel sterowania.
   put(k, 'blk_sleep_pod', 5.29, 0, 7.42, Q);
   against(k, 'smart', 'e', 3.85, 'blk_desk');

@@ -72,7 +72,7 @@ function against(k, room, side, along, model, { y = 0, collide = true, gap = 0.0
   else k.deco(model, x, y, z, yaw);
 }
 function decal(k, texture, x, y, z, w, h, yaw = 0, surface = 'wall', opacity = 1) {
-  const folder = /^lux_(tv|evac|monitoring)/.test(texture) ? 'screens' : /^lux_/.test(texture) ? 'posters' : undefined;
+  const folder = /^(lux_(tv|evac|monitoring)|screen_)/.test(texture) ? 'screens' : /^lux_/.test(texture) ? 'posters' : undefined;
   k.decals.push({ texture, ...(folder ? { textureFolder: folder } : {}), surface, position: vec(x, y, z), yaw, size: { w, h }, opacity });
 }
 const light = (k, x, y, z, color, power, range, flicker) =>
