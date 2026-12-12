@@ -484,8 +484,8 @@ function lights(k) {
   // Żyrandole, lampa przy fotelu oraz lampy meblowe mają dyfuzory w modelach.
   for (const [x, y, z, color, intensity, range] of [
     [0, 3.98, 9.5, C.warm, 18, 13],
-    [-5, 8.78, -7, C.warm, 22, 16],
-    [5, 8.78, -7, C.amber, 24, 16],
+    [-5, 8.78, -7, C.warm, 30, 18],
+    [5, 8.78, -7, C.amber, 32, 18],
     [-26.5, 3.98, -1, C.warm, 18, 13],
     [0, 8.78, -24, C.warm, 20, 13],
     [21, 8.78, -24, C.violet, 20, 13],

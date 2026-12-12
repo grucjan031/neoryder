@@ -39786,26 +39786,26 @@
       "cone": false,
       "floorY": 0.006999999999999574,
       "groundGlow": false,
-      "intensity": 22,
+      "intensity": 30,
       "position": {
         "x": -5,
         "y": 8.78,
         "z": -7
       },
-      "range": 16
+      "range": 18
     },
     {
       "color": "#ffae1a",
       "cone": false,
       "floorY": 0.006999999999999574,
       "groundGlow": false,
-      "intensity": 24,
+      "intensity": 32,
       "position": {
         "x": 5,
         "y": 8.78,
         "z": -7
       },
-      "range": 16
+      "range": 18
     },
     {
       "color": "#fff1d6",
