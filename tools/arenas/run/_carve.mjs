@@ -32,7 +32,8 @@ function subtract(lo, hi, min, max) {
   return parts;
 }
 
-export function carveOpening(arena, { min, max }) {
+/** `keep`: modele zostające w otworze (np. samo okno, rolety). */
+export function carveOpening(arena, { min, max, keep }) {
   arena.mapGeometry((blocks, decor) => {
     const out = [];
     let thinCount = 0;
@@ -62,9 +63,9 @@ export function carveOpening(arena, { min, max }) {
         });
       }
     }
-    const keep = decor.filter((d) => {
+    const kept = decor.filter((d) => {
       const box = bounds[d.model];
-      if (!box) return true;
+      if (!box || keep?.test(d.model)) return true;
       const k = d.scale ?? 1;
       const r = Math.max(Math.abs(box.min[0]), box.max[0], Math.abs(box.min[2]), box.max[2]) * k;
       return !(
@@ -73,6 +74,6 @@ export function carveOpening(arena, { min, max }) {
         overlaps(d.position.z - r, d.position.z + r, min[2], max[2])
       );
     });
-    return { blocks: out, decor: keep };
+    return { blocks: out, decor: kept };
   });
 }

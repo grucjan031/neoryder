@@ -428,18 +428,11 @@ export const models = {
     for (let i = 0; i < 3; i++) k.box(G, -0.3 + i * 0.09, 0.95, -0.08, 0.025, 0.29, 0.03, { rz: i * 0.15 });
   }),
   blk_window: () => make('blk_window', k => {
-    k.box(D, 0, 0.7, -0.025, 2.25, 1.4, 0.05);
-    for (let i = 0; i < 11; i++) {
-      const x = -0.98 + i * 0.195, h = 0.3 + ((i * 7) % 5) * 0.13;
-      k.box('blk_city', x, h / 2 + 0.05, 0.015, 0.17, h, 0.025);
-      for (let j = 0; j < 5; j++) if (j * 0.12 < h - 0.06)
-        k.box((i + j) % 3 ? 'light_white' : A, x, 0.13 + j * 0.12, 0.032, 0.065, 0.035, 0.008);
-    }
+    // Prawdziwe okno: za szybą otwór w murze i panorama miasta (run21.mjs przebija ścianę).
+    k.box('glass_clear', 0, 0.7, 0.04, 2.25, 1.4, 0.012);
     for (const x of [-1.15, 0, 1.15]) k.box(W, x, 0.7, 0.075, 0.07, 1.48, 0.13);
     for (const y of [0, 1.43]) k.box(W, 0, y, 0.075, 2.37, 0.07, 0.13);
     k.box(W, 0, -0.045, 0.13, 2.45, 0.06, 0.3);
-    // Wąskie refleksy deszczu na szybie, reszta widoku pozostaje czytelna.
-    for (let i = 0; i < 5; i++) k.box('blk_city', -0.9 + i * 0.42, 0.9, 0.07, 0.012, 0.47, 0.008, { rz: -0.08 });
   }),
   blk_led: () => make('blk_led', k => { k.box(M, 0, 0.04, 0, 1.25, 0.08, 0.2); k.box('light_white', 0, 0.008, 0, 1.13, 0.016, 0.14); }),
 };

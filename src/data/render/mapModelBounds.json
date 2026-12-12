@@ -143,7 +143,7 @@
   "blk_wall_unit": {"min":[-1.255,0,-0.27],"max":[1.255,2.09,0.282],"materials":["mat_blk_green","mat_blk_violet","mat_blk_white","mat_brk_dark","mat_neon_amber","mat_trim","mat_wood"]},
   "blk_washer": {"min":[-0.335,0,-0.305],"max":[0.335,0.92,0.346],"materials":["mat_blk_fabric","mat_blk_green","mat_blk_white","mat_brk_dark","mat_metal"]},
   "blk_wastebasket": {"min":[-0.15,0,-0.15],"max":[0.15,0.41,0.15],"materials":["mat_blk_white","mat_brk_dark","mat_metal"]},
-  "blk_window": {"min":[-1.225,-0.075,-0.05],"max":[1.225,1.465,0.28],"materials":["mat_blk_city","mat_blk_white","mat_brk_dark","mat_light_white","mat_neon_amber"]},
+  "blk_window": {"min":[-1.225,-0.075,-0.02],"max":[1.225,1.465,0.28],"materials":["mat_blk_white","mat_glass_clear"]},
   "blm_bar": {"min":[-2.5,0,-0.48],"max":[2.5,1.475,0.45],"materials":["mat_glass_clear","mat_metal","mat_neon_violet","mat_pst_glass_brown","mat_pst_glass_green","mat_rust","mat_wood"]},
   "blm_bar_table": {"min":[-0.5416,0,-0.55],"max":[0.5416,1.09,0.55],"materials":["mat_light_white","mat_pst_glass_green","mat_rust","mat_wood"]},
   "blm_bar_table_b": {"min":[-0.5416,0,-0.55],"max":[0.5416,1.09,0.55],"materials":["mat_light_white","mat_pst_glass_brown","mat_pst_glass_green","mat_rust","mat_wood"]},

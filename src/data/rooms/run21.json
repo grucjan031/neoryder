@@ -415,13 +415,97 @@
     {
       "material": "blk_wall_corridor",
       "position": {
-        "x": -1.5999999999999996,
+        "x": -13.66,
         "y": 1.45,
         "z": -8.5
       },
       "size": {
-        "x": 29.2,
+        "x": 5.079999999999998,
         "y": 2.9,
+        "z": 0.3999999999999986
+      },
+      "walkable": false
+    },
+    {
+      "material": "blk_wall_corridor",
+      "position": {
+        "x": -1.9999999999999996,
+        "y": 1.45,
+        "z": -8.5
+      },
+      "size": {
+        "x": 13.759999999999998,
+        "y": 2.9,
+        "z": 0.3999999999999986
+      },
+      "walkable": false
+    },
+    {
+      "material": "blk_wall_corridor",
+      "position": {
+        "x": 10.06,
+        "y": 1.45,
+        "z": -8.5
+      },
+      "size": {
+        "x": 5.88,
+        "y": 2.9,
+        "z": 0.3999999999999986
+      },
+      "walkable": false
+    },
+    {
+      "material": "blk_wall_corridor",
+      "position": {
+        "x": 6,
+        "y": 0.6075,
+        "z": -8.5
+      },
+      "size": {
+        "x": 2.24,
+        "y": 1.215,
+        "z": 0.3999999999999986
+      },
+      "walkable": false
+    },
+    {
+      "material": "blk_wall_corridor",
+      "position": {
+        "x": 6,
+        "y": 2.7375,
+        "z": -8.5
+      },
+      "size": {
+        "x": 2.24,
+        "y": 0.32499999999999973,
+        "z": 0.3999999999999986
+      },
+      "walkable": false
+    },
+    {
+      "material": "blk_wall_corridor",
+      "position": {
+        "x": -10,
+        "y": 0.6075,
+        "z": -8.5
+      },
+      "size": {
+        "x": 2.240000000000002,
+        "y": 1.215,
+        "z": 0.3999999999999986
+      },
+      "walkable": false
+    },
+    {
+      "material": "blk_wall_corridor",
+      "position": {
+        "x": -10,
+        "y": 2.7375,
+        "z": -8.5
+      },
+      "size": {
+        "x": 2.240000000000002,
+        "y": 0.32499999999999973,
         "z": 0.3999999999999986
       },
       "walkable": false
@@ -653,13 +737,97 @@
     {
       "material": "blk_wall_corridor",
       "position": {
-        "x": 1.5999999999999996,
+        "x": -12.06,
         "y": 1.45,
         "z": 8.5
       },
       "size": {
-        "x": 29.2,
+        "x": 1.879999999999999,
         "y": 2.9,
+        "z": 0.3999999999999986
+      },
+      "walkable": false
+    },
+    {
+      "material": "blk_wall_corridor",
+      "position": {
+        "x": -1.9999999999999996,
+        "y": 1.45,
+        "z": 8.5
+      },
+      "size": {
+        "x": 13.759999999999998,
+        "y": 2.9,
+        "z": 0.3999999999999986
+      },
+      "walkable": false
+    },
+    {
+      "material": "blk_wall_corridor",
+      "position": {
+        "x": 11.66,
+        "y": 1.45,
+        "z": 8.5
+      },
+      "size": {
+        "x": 9.079999999999998,
+        "y": 2.9,
+        "z": 0.3999999999999986
+      },
+      "walkable": false
+    },
+    {
+      "material": "blk_wall_corridor",
+      "position": {
+        "x": 6,
+        "y": 0.6075,
+        "z": 8.5
+      },
+      "size": {
+        "x": 2.24,
+        "y": 1.215,
+        "z": 0.3999999999999986
+      },
+      "walkable": false
+    },
+    {
+      "material": "blk_wall_corridor",
+      "position": {
+        "x": 6,
+        "y": 2.7375,
+        "z": 8.5
+      },
+      "size": {
+        "x": 2.24,
+        "y": 0.32499999999999973,
+        "z": 0.3999999999999986
+      },
+      "walkable": false
+    },
+    {
+      "material": "blk_wall_corridor",
+      "position": {
+        "x": -10,
+        "y": 0.6075,
+        "z": 8.5
+      },
+      "size": {
+        "x": 2.240000000000002,
+        "y": 1.215,
+        "z": 0.3999999999999986
+      },
+      "walkable": false
+    },
+    {
+      "material": "blk_wall_corridor",
+      "position": {
+        "x": -10,
+        "y": 2.7375,
+        "z": 8.5
+      },
+      "size": {
+        "x": 2.240000000000002,
+        "y": 0.32499999999999973,
         "z": 0.3999999999999986
       },
       "walkable": false
@@ -5859,7 +6027,7 @@
       "position": {
         "x": -10,
         "y": 1.175,
-        "z": -8.225000000000001
+        "z": -8.255
       },
       "yaw": 0
     },
@@ -5976,7 +6144,7 @@
       "position": {
         "x": 6,
         "y": 1.175,
-        "z": -8.225000000000001
+        "z": -8.255
       },
       "yaw": 0
     },
@@ -6093,7 +6261,7 @@
       "position": {
         "x": -10,
         "y": 1.175,
-        "z": 8.225000000000001
+        "z": 8.255
       },
       "yaw": 3.141592653589793
     },
@@ -6210,7 +6378,7 @@
       "position": {
         "x": 6,
         "y": 1.175,
-        "z": 8.225000000000001
+        "z": 8.255
       },
       "yaw": 3.141592653589793
     },
@@ -6396,15 +6564,6 @@
       "yaw": 0
     },
     {
-      "model": "blk_bunk",
-      "position": {
-        "x": -11,
-        "y": 0,
-        "z": 7.2250000000000005
-      },
-      "yaw": 3.141592653589793
-    },
-    {
       "model": "blk_sofa",
       "position": {
         "x": -4.695,
@@ -6439,15 +6598,6 @@
         "z": 4.6
       },
       "yaw": 1.5
-    },
-    {
-      "model": "blk_sleep_pod",
-      "position": {
-        "x": 5.29,
-        "y": 0,
-        "z": 7.42
-      },
-      "yaw": 1.5707963267948966
     },
     {
       "model": "blk_desk",
@@ -8200,6 +8350,7 @@
   "maxAlive": 6,
   "minSpawnDistance": 7,
   "name": "Blok przy Kwiatowej, 7. piętro",
+  "panoramaDropM": 21,
   "playerSpawn": {
     "x": -14,
     "y": 0,

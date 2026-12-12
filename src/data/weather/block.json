@@ -57,6 +57,9 @@
   "lighting": {
     "hemiIntensity": 2.1,
     "keyIntensity": 0.6,
-    "panoramaEnabled": false
+    "panoramaEnabled": true
+  },
+  "sky": {
+    "horizonColor": "#2b1f3d"
   }
 }
