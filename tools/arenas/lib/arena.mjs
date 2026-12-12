@@ -208,6 +208,11 @@ export function createArena({
     warn(code, message) {
       metadata.warnings.push({ code, message });
     },
+    /** Poprawki po budowie (np. oprawy pod gołymi światłami): `fn(lights)` zwraca nową listę. */
+    mapLights(fn) {
+      room.lights = fn(structuredClone(room.lights));
+      return builder;
+    },
     toRoom() {
       return canonical(structuredClone(room));
     },

@@ -1,5 +1,6 @@
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRunRoom, R, vec } from './_runKit.mjs';
+import { fixtureFloatingLights } from './_lampFixtures.mjs';
 import { build, EXIT_X, START_X, ROOMS, YB } from './_run26Command.mjs';
 
 export default function generate() {
@@ -43,6 +44,7 @@ export default function generate() {
     navigationMaxRiseM: 0.55,
     navigationHeadroomM: 2.2,
   });
+  fixtureFloatingLights(k.arena, { model: 'off_ceiling_light_panel' });
   return k.arena;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
