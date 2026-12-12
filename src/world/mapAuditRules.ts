@@ -72,6 +72,20 @@ export const thresholds = {
   allowedPairs: [
     ['table', 'chair'],
     ['desk', 'chair'],
+    // Celowo spiętrzony gruz i porzucone graty (pustostan run20).
+    ['pst_rubble', 'pst_rubble'],
+    ['pst_rubble', 'crate'],
+    ['pst_bottles', 'pst_bottles'],
+    // Korony palm i bananowców nad ławkami i latarniami alejek, lampa wzrostu nad kapsułą (run19).
+    ['bio_palm', 'bio_bench'],
+    ['bio_palm', 'bio_lamp'],
+    ['bio_palm', 'bio_totem'],
+    ['bio_banana', 'bio_lamp'],
+    ['bio_banana', 'bio_totem'],
+    ['bio_fern', 'bio_lamp'],
+    ['bio_bush', 'bio_lamp'],
+    ['bio_grow_lamp', 'bio_pod'],
+    ['bio_palm', 'grow_lamp'],
   ] as readonly (readonly string[])[],
 };
 
@@ -153,6 +167,9 @@ export const PASSAGE_FIXTURES = new Set([
   'off_glass_partition_door',
   'off_elevator_shaft_door',
   'off_security_turnstile',
+  // Wyłomy w murze pustostanu: poszarpane obrzeże otworu, przez który się przechodzi.
+  'pst_breach_2x2_2',
+  'pst_breach_3x2_6',
 ]);
 export const CEILING_FIXTURES = new Set([
   'met_vault_rib',
@@ -182,12 +199,19 @@ export const CEILING_FIXTURES = new Set([
 export const exceptions = {
   // Puste obwiednie ram, pomostów, otwartych wagonów i rusztowań.
   hollow:
-    /(?:arch(?:_|$)|frame|scaffold|car_open|canopy|shell|mast|pylon|vault_rib|crane|gantry|roof_truss|tent_dome|_deck|catenary|cable_span|lantern_string)/,
+    /(?:arch(?:_|$)|frame|scaffold|car_open|canopy|shell|mast|pylon|vault_rib|crane|gantry|roof_truss|tent_dome|_deck|catenary|cable_span|lantern_string|pst_hole_|pst_breach_|mtr_tunnel|bio_dome|bio_plinth|bio_skywalk)/,
   // Osadzane w elewacji, suficie lub posadzce elementy instalacji.
   embedded:
     /(?:wall_|_wall|ceiling|shutter|city_door|pipe_run|mullion|junction_box|track_straight|snow_drift|chandelier|busbar)/,
   // Punkty na końcach kabla sprawdzamy zamiast wypełniać jego obwiednię.
   suspended: /(?:pendant|hanging|chandelier|lantern_string|cable_span)/,
+  // Rośliny, skały i brzegi stawu w dżungli zachodzą na siebie z założenia (biosfera run19).
+  vegetation:
+    /bio_(?:fern|bush|flowers|mushrooms|palm|banana|bamboo|giant_tree|vine|liana|moss|rock|pond|cliff)/,
+  // Modele z licem pod szyld cofniętym za wystające listwy ramy (brama biosfery run19).
+  signMounts: /^bio_gate$/,
+  // Unoszące się drony patrolowe: lecą w powietrzu z założenia.
+  airborne: /drone/,
   // Modele, na których można oprzeć wyposażenie.
   deck: /(?:deck|platform|walkway|stairs|staircase|catwalk|escalator)/,
   // Nakładki renderowane na geometrii, panele i efekty holograficzne.

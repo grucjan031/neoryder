@@ -593,7 +593,10 @@ export function auditMap(
               n.box.max.y > box.min.y + CONTACT &&
               n.box.min.y < box.max.y - CONTACT,
           )
-        : !ground && !proxy && !neighbors.length
+        : !ground &&
+          !proxy &&
+          !neighbors.length &&
+          !exceptions.airborne.test(def.model)
     ) {
       add(
         'floatingObject',
@@ -660,6 +663,16 @@ export function auditMap(
               CEILING_FIXTURES.has(name) ||
               exceptions.embedded.test(name) ||
               exceptions.hollow.test(name),
+          )
+        )
+          continue;
+        if (
+          (exceptions.vegetation.test(def.model ?? '') &&
+            exceptions.vegetation.test(peer.def.model ?? '')) ||
+          T.allowedPairs.some(
+            ([x, y]) =>
+              (def.model.includes(x!) && (peer.def.model ?? '').includes(y!)) ||
+              (def.model.includes(y!) && (peer.def.model ?? '').includes(x!)),
           )
         )
           continue;

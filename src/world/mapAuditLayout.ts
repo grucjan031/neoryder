@@ -1172,7 +1172,10 @@ export function inspectLayout(
       !supports.some(
         (s) =>
           contains(s.box, d.position, t.decal) &&
-          surfaceDistance(s.box, d.position) <= t.decal,
+          (surfaceDistance(s.box, d.position) <= t.decal ||
+            exceptions.signMounts.test(
+              ('def' in s && (s.def as { model?: string }).model) || '',
+            )),
       )
     )
       emit('decalFloating', `decals[${i}]`, d.position);
@@ -1310,6 +1313,8 @@ export function inspectLayout(
         exceptions.hollow.test(b.def.model) ||
         exceptions.embedded.test(b.def.model) ||
         exceptions.suspended.test(b.def.model) ||
+        (exceptions.vegetation.test(a.def.model) &&
+          exceptions.vegetation.test(b.def.model)) ||
         t.allowedPairs.some(
           ([x, y]) =>
             (a.def.model.includes(x!) && b.def.model.includes(y!)) ||

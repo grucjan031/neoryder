@@ -18,9 +18,19 @@ export default function generate() {
   shell(k);
   furnish(k);
   dress(k);
+  // Galeria 01 (y 4,8) na z −15 była widoczna z wejścia: spawny w głębi narożnika, za filarem.
+  const SPAWN_Z = { 0: [-15, 9], 4.8: [-20, 9], 9.6: [-15, 9] };
   for (const y of [0, 4.8, 9.6])
     for (const s of [-1, 1])
-      for (const z of [-15, 9]) k.arena.floorSpawn(vec(s * 15, y, z));
+      for (const z of SPAWN_Z[y]) k.arena.floorSpawn(vec(s * 15, y, z));
+  // Galerie poprzeczne: po dwa dodatkowe spawny, razem 16.
+  for (const [x, y, z] of [
+    [-6, 4.8, -21],
+    [6, 4.8, -21],
+    [-6, 9.6, -21],
+    [6, 9.6, -21],
+  ])
+    k.arena.floorSpawn(vec(x, y, z));
   k.finish({
     zones: [
       ['Atrium', R(-12, 12, -18, 18), 'open'],

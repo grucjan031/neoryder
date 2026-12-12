@@ -7,6 +7,7 @@ export default function generate() {
     id: 'run26',
     name: 'Tajne centrum dowodzenia Kurogane Arms',
     weather: 'commandCenter',
+    theme: 'commandCenter',
     bounds: R(-30, 30, -22, 22),
     startX: START_X,
     exitX: EXIT_X,
@@ -14,8 +15,8 @@ export default function generate() {
   });
   build(k);
   for (const [x, y, z] of [
-    [-6, 0, 14.5], [6, 0, 16], [-14, 0, 16], [-14, 0, -1], [-23, 0, -9.5], [20, 0, 2], [14, 0, 20], [14, 0, -12], [20, 0, -8],
-    [-7, YB, -19], [8.6, YB, -18], [-25, YB, -13], [-23, YB, -1], [20, YB, -13], [14, YB, -2], [-7.5, YB, -20.5],
+    [-7, 0, 7], [7, 0, 7.5], [-14, 0, 16], [-14, 0, -1], [-23, 0, -9.5], [20, 0, 2], [14, 0, 20], [14, 0, -12], [20, 0, -8],
+    [-7, YB, -19], [8.6, YB, -18], [-25, YB, -13], [-23, YB, -1], [20, YB, -13], [22, YB, -3], [-7.5, YB, -20.5],
   ])
     k.arena.floorSpawn(vec(x, y, z));
   k.finish({

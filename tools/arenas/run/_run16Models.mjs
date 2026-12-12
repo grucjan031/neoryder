@@ -250,7 +250,7 @@ function bench() {
 /** Gablota reklamowa 1,36 × 2,3 m, dwustronna; plakaty 1,12 × 1,68 w danych mapy. */
 function citylight() {
   const k = kit();
-  k.span('mtr_black', -0.6, 0.6, 0, 0.1, -0.22, 0.22);
+  k.span('mtr_black', -0.6, 0.6, 0, 0.1, -0.16, 0.16);
   k.span('mtr_steel', -0.68, 0.68, 0.1, 2.3, -0.11, 0.11);
   for (const s of [-1, 1]) {
     k.box('light_panel', 0, 1.26, s * 0.112, 1.18, 1.74, 0.008);

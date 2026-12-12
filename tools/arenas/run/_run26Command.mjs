@@ -527,8 +527,8 @@ function dress2(k) {
   put(k, 'mall_trash_bin', -11.0, 0, 10.7, 0);
   against(k, 'briefing', 'e', 18.2, 'mall_trash_bin');
   put(k, 'off_office_chair', -13.6, 0, 19.4, 2.2);
-  put(k, 'res_side_table', -28.6, 0, 21.2, 0);
-  k.deco('blk_papers', -28.6, 0.57, 21.2, 0.3);
+  put(k, 'res_side_table', -27.8, 0, 21.2, 0);
+  k.deco('blk_papers', -27.8, 0.57, 21.2, 0.3);
   // Monitoring: pełna ściana CCTV, zielona listwa i światło.
   wallLed(k, -29.95, 2.55, 2, 'z', 15.7, 'neon_green');
   wallLed(k, -29.95, 0.08, 2, 'z', 15.7, 'neon_green');

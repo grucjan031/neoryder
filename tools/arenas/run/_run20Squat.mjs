@@ -289,7 +289,10 @@ function shell(k) {
     [-24, -21.6, Y[1] - SILL_DROP, Y[2] - 0.4],
   ]);
   // Pustka pod podestem parteru i pod biegami.
-  box(k, -22.8, 1.6, 6.6, 2.4, 3.2, 2.4, 'metal', hidden);
+  box(k, -22.8, 1.6, 6.6, 2.4, 3.2, 2.4, 'metal', {
+    ...hidden,
+    reason: 'pustka pod podestem i biegiem schodów',
+  });
   fill(k, 'x', -14.4, -21.6, 6.6, 0);
   fill(k, 'x', -21.6, -14.4, 3.8, Y[1]);
 
@@ -354,7 +357,16 @@ function shell(k) {
         visible: false,
       });
       fill(k, 'z', zb, zt, x, below, RAMP.width);
-    } else k.deco('pst_rubble_heap', (x0 + x1) / 2, below, (z0 + z1) / 2, h.lv);
+    } else {
+      const cx = (x0 + x1) / 2,
+        cz = (z0 + z1) / 2;
+      k.deco('pst_rubble_heap', cx, below, cz, h.lv);
+      // Rdzeń rumowiska pod dziurą: niska osłona, nie przechodzi się przez nią na wylot.
+      box(k, cx, below + 0.3, cz, 1.6, 0.6, 1.5, CONC, {
+        ...hidden,
+        reason: 'rdzeń rumowiska pod dziurą w stropie',
+      });
+    }
   }
 
   // Zawalony korytarz parteru: gruz i graty zostawiają przejście przy południowej ścianie.
@@ -525,7 +537,18 @@ function scatter(
       blocked.push([x - 0.8, x + 0.8, z - 0.8, z + 0.8]);
       // Niski gruz i worki bez kolizji: pudło z obwiedni było niewidzialną ścianą.
       // Kupy gruzu w pokojach pomniejszone do ~0,4 m, by przejście przez nie nie raziło.
-      k.deco(model, x, y, z, r() * 6, model.startsWith('pst_rubble') ? 0.55 : undefined);
+      k.deco(
+        model,
+        x,
+        y,
+        z,
+        r() * 6,
+        model.startsWith('pst_rubble')
+          ? 0.55
+          : model === 'pst_debris_pile'
+            ? 0.92
+            : undefined,
+      );
       break;
     }
   }
