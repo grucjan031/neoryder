@@ -51,7 +51,7 @@ it.each([...rooms.map((room) => room.id), 'indoorTest'])(
   '%s: widoczny model bloku wypełnia jego kolizję',
   async (id) => {
     const room = testRoomById(id)!;
-    const boxes: Box3[] = [];
+    const boxes: { loose: Box3; exact: Box3 }[] = [];
     const batch = staticBatch.batchStaticGeometry;
     const spy = vi
       .spyOn(staticBatch, 'batchStaticGeometry')
@@ -59,7 +59,12 @@ it.each([...rooms.map((room) => room.id), 'indoorTest'])(
         if (root.name === 'static-models') {
           root.updateWorldMatrix(true, true);
           for (const child of root.children)
-            boxes.push(new Box3().setFromObject(child));
+            // Dopasowanie po zgrubnej obwiedni, wymiary po wierzchołkach: obrócone części
+            // (np. pochylone oparcie leżanki) nie zawyżają wysokości.
+            boxes.push({
+              loose: new Box3().setFromObject(child),
+              exact: new Box3().setFromObject(child, true),
+            });
         }
         batch(root, owned);
       });
@@ -82,7 +87,7 @@ it.each([...rooms.map((room) => room.id), 'indoorTest'])(
         if (!hasMeasuredFit(model)) continue;
         const centre = new Vector3(position.x, position.y, position.z);
         // Model należy do bloku, jeśli jego środek w XZ i spód pokrywają się z blokiem.
-        const box = boxes.find((candidate) => {
+        const box = boxes.find(({ loose: candidate }) => {
           const c = candidate.getCenter(new Vector3());
           return (
             Math.hypot(c.x - centre.x, c.z - centre.z) < 0.05 &&
@@ -94,8 +99,11 @@ it.each([...rooms.map((room) => room.id), 'indoorTest'])(
           failures.push(`${label}: brak modelu ze spodem i środkiem bloku`);
           continue;
         }
-        const extent = box.getSize(new Vector3());
         const r = block.rotation;
+        // Blok przechylony (x/z): oczekiwanie liczone z obróconego pudła, więc też zgrubnie.
+        const extent = (r?.x || r?.z ? box.loose : box.exact).getSize(
+          new Vector3(),
+        );
         const expectedExtent = new Box3()
           .setFromCenterAndSize(
             new Vector3(),

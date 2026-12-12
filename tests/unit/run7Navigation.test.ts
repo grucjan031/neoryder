@@ -216,11 +216,16 @@ it('run7: osłony w salonie nie zostawiają pustego kwadratu większego niż 8 m
   expect(largest * step).toBeLessThanOrEqual(8);
 });
 
-it('pule walk i elit sektora Kurogane zawierają run1–run26', () => {
+it('pula walk Kurogane zawiera run1–run26, elita bez małych map', () => {
   expect(sector.roomPools.combat).toEqual(
     Array.from({ length: 26 }, (_, i) => `run${i + 1}`),
   );
-  expect(sector.roomPools.elite).toEqual(sector.roomPools.combat);
+  // Małe lub jednopoziomowe mapy (audyt map) są tylko w puli walk.
+  expect(sector.roomPools.elite).toEqual(
+    sector.roomPools.combat.filter(
+      (id) => !['run12', 'run13', 'run15', 'run21'].includes(id),
+    ),
+  );
 });
 
 it('run7: wszystkie 31 modeli drugiej partii jest użyte, a obce meble i skrzynie usunięte', () => {

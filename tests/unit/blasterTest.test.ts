@@ -196,7 +196,9 @@ it('styles loaded models, changes local heat neons and disposes source and local
   const dispose = vi.spyOn(vents.material, 'dispose');
   const instances: InstancedMesh[] = [];
   three.traverse((object) => {
-    if (object instanceof InstancedMesh) instances.push(object);
+    // Inne pule (efekty, ramki neonów) też są instancjami; liczymy tylko pule pocisków po 256.
+    if (object instanceof InstancedMesh && object.instanceMatrix.count === 256)
+      instances.push(object);
   });
   expect(instances).toHaveLength(2);
   expect(instances.map((mesh) => mesh.instanceMatrix.count)).toEqual([

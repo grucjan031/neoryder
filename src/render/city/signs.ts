@@ -212,11 +212,15 @@ export class SignRenderer {
       };
       if (def.kind === 'neon') {
         const f = tuning.city.signFrameM;
-        const rotation = new Quaternion().setFromEuler(new Euler(0, def.yaw, 0));
+        const rotation = new Quaternion().setFromEuler(
+          new Euler(0, def.yaw, 0),
+        );
         const offset = new Vector3(0, 0, -f / 2).applyQuaternion(rotation);
         frames.push(
           new Matrix4().compose(
-            new Vector3(def.position.x, def.position.y, def.position.z).add(offset),
+            new Vector3(def.position.x, def.position.y, def.position.z).add(
+              offset,
+            ),
             rotation,
             new Vector3(def.size.w + f, def.size.h + f, f),
           ),
@@ -250,8 +254,13 @@ export class SignRenderer {
     if (frames.length) {
       const material = new MeshBasicMaterial({ color: '#111824' });
       material.userData.bloom = false;
-      const mesh = new InstancedMesh(new BoxGeometry(1, 1, 1), material, frames.length);
+      const mesh = new InstancedMesh(
+        new BoxGeometry(1, 1, 1),
+        material,
+        frames.length,
+      );
       frames.forEach((m, i) => mesh.setMatrixAt(i, m));
+      mesh.name = 'sign-frames';
       mesh.instanceMatrix.needsUpdate = true;
       mesh.computeBoundingSphere();
       mesh.computeBoundingBox();
