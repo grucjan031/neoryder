@@ -43,6 +43,7 @@ it('waliduje oba motywy, zachowuje white i odrzuca niepoprawne parametry', () =>
     'biosphere',
     'blackmarket',
     'block',
+    'commandCenter',
     'dataVault',
     'goliatLab',
     'hideout',
