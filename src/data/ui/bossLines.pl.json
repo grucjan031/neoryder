@@ -1,0 +1,38 @@
+{
+  "kane": {
+    "speaker": "Kane",
+    "intervalS": [9, 15],
+    "minGapS": 5,
+    "chance": { "deflect": 0.3, "knocked": 0.85, "parried": 0.7 },
+    "intro": [
+      "A więc to ty jesteś ostatnią nadzieją Iskry? Żałosne.",
+      "Witaj na szczycie, Rezonanto. Stąd widać cały świat, który wkrótce będzie mój."
+    ],
+    "taunt": [
+      "Kurogane spłonie. Iskra zgaśnie. A ty padniesz pierwszy.",
+      "Rezonans słucha tylko mnie.",
+      "Zniszczę cię, a potem wszystko, co kochasz.",
+      "Czujesz to? To strach. Rezonans go nie ukryje.",
+      "Księgi, które czytałem, opisują twoją śmierć. Dziś ją spełnię.",
+      "Nikt cię tu nie usłyszy. Mgła połyka krzyki.",
+      "Jesteś tylko echem. Ja jestem źródłem.",
+      "Klęknij, a może zostawię cię przy życiu jako sługę."
+    ],
+    "deflect": [
+      "Twoje kule są dla mnie niczym.",
+      "Strzelaj dalej. Lubię ten dźwięk.",
+      "Za wolno."
+    ],
+    "knocked": [
+      "Leż tam, gdzie twoje miejsce.",
+      "Wstawaj. Jeszcze się nie nacieszyłem.",
+      "Tak kończą bohaterowie Iskry."
+    ],
+    "parried": ["Niemożliwe...", "Sprytnie. Ale to niczego nie zmieni."],
+    "phase": [
+      ["Dość zabawy. Pokażę ci prawdziwy Rezonans!"],
+      ["Zniszczę cię, nawet jeśli ta góra ma runąć razem z nami!"]
+    ],
+    "death": "Jeszcze się spotkamy, Rezonanto."
+  }
+}

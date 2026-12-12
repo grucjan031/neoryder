@@ -1,0 +1,38 @@
+{
+  "kane": {
+    "speaker": "Kane",
+    "intervalS": [9, 15],
+    "minGapS": 5,
+    "chance": { "deflect": 0.3, "knocked": 0.85, "parried": 0.7 },
+    "intro": [
+      "So you are Iskra's last hope? Pathetic.",
+      "Welcome to the summit, Resonant. From here you can see the whole world that will soon be mine."
+    ],
+    "taunt": [
+      "Kurogane will burn. Iskra will fade. And you will fall first.",
+      "The Resonance answers only to me.",
+      "I will destroy you, and then everything you love.",
+      "Do you feel it? That is fear. The Resonance cannot hide it.",
+      "The books I have read describe your death. Today I fulfil it.",
+      "No one will hear you here. The fog swallows screams.",
+      "You are only an echo. I am the source.",
+      "Kneel, and perhaps I will let you live as my servant."
+    ],
+    "deflect": [
+      "Your bullets are nothing to me.",
+      "Keep shooting. I like the sound.",
+      "Too slow."
+    ],
+    "knocked": [
+      "Stay down where you belong.",
+      "Get up. I am not done enjoying this.",
+      "This is how Iskra's heroes end."
+    ],
+    "parried": ["Impossible...", "Clever. But it changes nothing."],
+    "phase": [
+      ["Enough games. I will show you the true Resonance!"],
+      ["I will destroy you, even if this mountain falls with us!"]
+    ],
+    "death": "We will meet again, Resonant."
+  }
+}

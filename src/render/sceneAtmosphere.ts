@@ -3,6 +3,7 @@ import type { Box3, PerspectiveCamera, Scene } from 'three';
 import { tuning } from '../core/tuning';
 import { Panorama } from './panorama';
 import { ForestPanorama } from './forestPanorama';
+import { MountainPanorama } from './mountainPanorama';
 import { horizonParameters, type WorldEnvelope } from './horizon';
 import { applyTheme, resolveTheme } from './themes';
 
@@ -14,7 +15,7 @@ export class SceneAtmosphere {
   private readonly previousClip: { near: number; far: number } | undefined;
   private ground?: Mesh<PlaneGeometry, MeshBasicMaterial>;
   private waterPlane?: Mesh<PlaneGeometry, MeshBasicMaterial>;
-  private panorama?: Panorama | ForestPanorama;
+  private panorama?: Panorama | ForestPanorama | MountainPanorama;
   private panoramaKind = '';
   private disposed = false;
   constructor(
@@ -44,6 +45,16 @@ export class SceneAtmosphere {
       nearM: tuning.render.fogNear,
       farM: tuning.render.fogFar,
     });
+    if (tuning.render.panoramaKind === 'mountain') {
+      // Szczyt: dalekie zbocza i morze chmur; bliska płaszczyzna zostaje (viewmodel), mgła jak w motywie.
+      const m = tuning.mountain;
+      const domeRadiusM = m.skyRadiusM;
+      const far = Math.max(
+        base.far,
+        m.cloudSeaRadiusM + base.radiusM + tuning.horizon.clipClearanceM,
+      );
+      return { ...base, expanded: false, domeRadiusM, far };
+    }
     if (tuning.render.panoramaKind === 'forest') {
       const domeRadiusM = tuning.forest.skyRadiusM;
       const far = Math.max(
@@ -87,6 +98,7 @@ export class SceneAtmosphere {
     const elevated = this.panoramaDropM >= tuning.horizon.elevated.minDropM;
     const showGround =
       tuning.render.panoramaKind !== 'forest' &&
+      tuning.render.panoramaKind !== 'mountain' &&
       !!(horizon && (horizon.expanded || elevated));
     if (showGround) {
       if (!this.ground) {
@@ -132,7 +144,11 @@ export class SceneAtmosphere {
     }
     if (this.ground) this.ground.visible = showGround;
     if (this.waterPlane) this.waterPlane.visible = !!horizon?.expanded;
-    const kind = tuning.render.panoramaKind === 'forest' ? 'forest' : 'city';
+    const kind =
+      tuning.render.panoramaKind === 'forest' ||
+      tuning.render.panoramaKind === 'mountain'
+        ? tuning.render.panoramaKind
+        : 'city';
     if (this.panoramaKind !== kind) {
       this.panorama?.dispose();
       this.panorama = undefined;
@@ -142,12 +158,18 @@ export class SceneAtmosphere {
       this.panorama =
         kind === 'forest'
           ? new ForestPanorama(this.seed, this.floorY, this.panoramaExclusion)
-          : new Panorama(
-              this.seed,
-              this.floorY - this.panoramaDropM,
-              this.panoramaExclusion,
-              this.panoramaDropM,
-            );
+          : kind === 'mountain'
+            ? new MountainPanorama(
+                this.seed,
+                this.floorY,
+                this.panoramaExclusion,
+              )
+            : new Panorama(
+                this.seed,
+                this.floorY - this.panoramaDropM,
+                this.panoramaExclusion,
+                this.panoramaDropM,
+              );
       this.scene.add(this.panorama);
     }
     this.panorama?.sync(dt, horizon);

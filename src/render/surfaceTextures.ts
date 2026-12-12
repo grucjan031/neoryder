@@ -17,6 +17,11 @@ export type SurfaceTexture =
   | 'res_dark_walnut'
   | 'res_nero_marble'
   | 'res_plush_carpet'
+  | 'sum_granite'
+  | 'sum_grass'
+  | 'sum_scree'
+  | 'sum_snow'
+  | 'sum_pine'
   | 'gol_floor'
   | 'gol_wall'
   | 'gol_concrete'
@@ -162,7 +167,8 @@ export type SurfaceTexture =
   | 'tech_panel'
   | 'plaster';
 /** Foldery tekstur ładowanych przez materiały (powierzchnie i nadruki modeli). */
-export type TextureFolder = 'surfaces' | 'labels' | 'screens' | 'atlas';
+export type TextureFolder =
+  'surfaces' | 'labels' | 'screens' | 'atlas' | 'summit';
 export interface TextureEntry {
   map: { value: Texture | null };
   ready: { value: number };
@@ -173,7 +179,7 @@ const readyListeners = new Map<string, Array<(texture: Texture) => void>>();
 const available = new Set(
   Object.keys(
     import.meta.glob(
-      '/public/assets/textures/{surfaces,labels,screens,atlas}/*.webp',
+      '/public/assets/textures/{surfaces,labels,screens,atlas,summit}/*.webp',
     ),
   ).map((path) => path.slice('/public'.length)),
 );
@@ -220,7 +226,7 @@ export function assetTexture(
           throw new Error(path);
         const bitmap = await createImageBitmap(await response.blob());
         const texture = new Texture(bitmap);
-        if (folder === 'surfaces')
+        if (folder === 'surfaces' || folder === 'summit')
           texture.wrapS = texture.wrapT = RepeatWrapping;
         if (id !== 'asphalt_puddles') texture.colorSpace = SRGBColorSpace;
         // ImageBitmap i tak nie jest odwracany przez WebGL; UV glTF zakładają brak odwrócenia.

@@ -1,0 +1,75 @@
+{
+  "id": "summitFog",
+  "title": "Mgła na szczycie",
+  "precipitation": {
+    "kind": "snow",
+    "density": 0.12,
+    "speed": 1.6,
+    "color": "#c8d3eb",
+    "opacity": 0.4,
+    "exposureS": 0.025,
+    "widthM": 0.012,
+    "flakes": {
+      "sizeM": 0.05,
+      "swayM": 0.3,
+      "swayPeriodS": 3.5,
+      "windScatter": 0.45,
+      "secondaryColor": "#a8b8d8"
+    }
+  },
+  "wind": {
+    "direction": {
+      "x": 0.9,
+      "z": 0.35
+    },
+    "strength": 1.6,
+    "gustStrength": 0.45,
+    "gustPeriodS": 7
+  },
+  "fog": {
+    "color": "#3a4558",
+    "density": 0.012,
+    "heightM": 9,
+    "strength": 0.62,
+    "nearM": 12,
+    "farM": 150
+  },
+  "surface": {
+    "gloss": 0.05,
+    "reflections": 0,
+    "puddles": 0,
+    "snowCoverage": 0.55,
+    "snowColor": "#aeb9cc"
+  },
+  "lighting": {
+    "hemiIntensity": 2.6,
+    "keyIntensity": 1.5,
+    "panoramaEnabled": true,
+    "panoramaKind": "mountain"
+  },
+  "sky": {
+    "horizonColor": "#2c3446"
+  },
+  "lightning": {
+    "enabled": false,
+    "minIntervalS": 45,
+    "maxIntervalS": 90,
+    "brightness": 0,
+    "color": "#fff1d6",
+    "decayS": 0.18
+  },
+  "dust": {
+    "density": 0.25,
+    "sizeM": 0.06,
+    "opacity": 0.18,
+    "color": "#b9c4d6",
+    "lifeS": 7
+  },
+  "ambience": [
+    {
+      "kind": "wind",
+      "gain": 0.22,
+      "radiusM": 120
+    }
+  ]
+}

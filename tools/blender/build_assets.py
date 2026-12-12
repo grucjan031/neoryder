@@ -28,6 +28,8 @@ OUT_DIR = os.path.join(ROOT, "public", "assets", "models")
 PREVIEW_DIR = os.path.join(ROOT, "tools", "blender", "previews")
 sys.path.insert(0, os.path.dirname(__file__))
 import enemies_v2
+import kane
+import summit_nature
 import weapons_v2
 
 HAND_POSES = os.path.join(ROOT, "src", "data", "hands", "handPoses.json")
@@ -454,6 +456,8 @@ def _enemy_baton(hand, executor=False):
 
 def build_enemy_cc0(archetype):
     source = os.path.join(ROOT, "tools", "blender", "sources", "ual", "AnimationLibrary_Godot_Standard.glb")
+    if archetype == "kane":
+        bpy.context.scene.render.fps = 30  # Import UAL and author the new actions on the same clock.
     bpy.ops.import_scene.gltf(filepath=source)
     rig = bpy.data.objects["Rig"]
     body = bpy.data.objects["Mannequin"]
@@ -463,6 +467,8 @@ def build_enemy_cc0(archetype):
             bpy.data.objects.remove(obj, do_unlink=True)
     role = enemies_v2.ROLE.get(archetype, archetype)
     keep = {*ENEMY_CLIPS[role], "Walk_Loop", "Jog_Fwd_Loop", "Hit_Chest", "Hit_Head"}
+    if archetype == "kane":
+        keep.update(kane.EXTRA_UAL)
     body.name = "armored_body"
     body.data.materials.clear()
     # Ciemny kombinezon: czerwone płyty i świecące akcenty odcinają się od niego.
@@ -515,6 +521,10 @@ def build_enemy_cc0(archetype):
 
     if archetype in enemies_v2.ROLE:
         enemies_v2.dress(sys.modules[__name__], archetype, plate, piece, at)
+        if archetype == "kane":
+            root = _finish_enemy(archetype, rig, root, scale, keep, before, after)
+            kane.animate(rig)
+            return root
         root = _finish_enemy(role, rig, root, scale, keep, before, after)
         enemies_v2.finish(sys.modules[__name__], archetype)
         return root
@@ -836,7 +846,7 @@ def _finish_enemy(archetype, rig, root, scale, keep, before, after):
         _enemy_local("syringe", bm_prism(.20, .02, .02, sides=10), "mat_helix_shell", hand)
         _enemy_local("syringe_plunger", bm_prism(.05, .026, .026, sides=10), GLOW, hand, (0, 0, .04))
     else:
-        if archetype != "lind":
+        if archetype not in ("lind", "kane"):
             _enemy_baton(hand, archetype == "executor")
     for action in list(bpy.data.actions):
         if action.name not in keep:
@@ -5430,7 +5440,7 @@ def build_port_assets():
 
 # --------------------------------------------------------------------------- export / preview
 
-def export_glb(root, path: str, animations: bool = True) -> None:
+def export_glb(root, path: str, animations: bool = True, *, tangents: bool = False) -> None:
     bpy.ops.object.select_all(action="DESELECT")
     for o in [root, *root.children_recursive]:
         o.select_set(True)
@@ -5439,6 +5449,7 @@ def export_glb(root, path: str, animations: bool = True) -> None:
         filepath=path, export_format="GLB", use_selection=True, export_apply=True,
         export_yup=True, export_extras=False, export_cameras=False, export_lights=False,
         export_materials="EXPORT", export_animations=animations,
+        export_tangents=tangents,
     )
 
 
@@ -5726,6 +5737,7 @@ def main() -> None:
         **build_props(),
         **build_city_assets(),
         **build_port_assets(),
+        **summit_nature.builders(),
     }
     os.makedirs(OUT_DIR, exist_ok=True)
     os.makedirs(PREVIEW_DIR, exist_ok=True)
@@ -5735,15 +5747,21 @@ def main() -> None:
         reset_scene()
         root = fn()
         city = name.startswith(("city_", "port_"))
-        asset_dir = os.path.join(OUT_DIR, "city") if city else OUT_DIR
+        nature = name.startswith("nat_")
+        asset_dir = os.path.join(OUT_DIR, "city") if city or nature else OUT_DIR
         preview_dir = os.path.join(PREVIEW_DIR, "city") if city else PREVIEW_DIR
         os.makedirs(asset_dir, exist_ok=True)
         os.makedirs(preview_dir, exist_ok=True)
         # Cywil NPC nie niesie klipów: animacje są w npc_anims.glb.
-        export_glb(root, os.path.join(asset_dir, f"{name}.glb"), animations=name != "npc_civilian")
+        export_glb(root, os.path.join(asset_dir, f"{name}.glb"), animations=name != "npc_civilian",
+                   tangents=nature and summit_nature.GRANITE in root.data.materials)
         if preview:
-            if name == "npc_civilian":
+            if nature:
+                summit_nature.preview(root, os.path.join(preview_dir, f"{name}.png"))
+            elif name == "npc_civilian":
                 render_npc_previews(root, os.path.join(preview_dir, f"{name}.png"))
+            elif name == "enemy_kane":
+                kane.render_previews(sys.modules[__name__], root, preview_dir)
             elif name == "hub_cat":
                 render_cat_preview(root, os.path.join(preview_dir, f"{name}.png"))
             elif name.startswith("player_arm_"):

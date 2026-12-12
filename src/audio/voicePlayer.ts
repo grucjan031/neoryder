@@ -59,6 +59,8 @@ export class VoicePlayer {
         this.say(npc, text, point ?? null),
       ),
       bus.on('hub_chatter_stopped', () => this.stop()),
+      // Boss5: kwestie bossa w walce, bez przestrzenności (słychać je w całej arenie).
+      bus.on('boss_line', ({ speaker, text }) => this.say(speaker, text, null)),
       bus.on('scene_loaded', () => this.stop()),
     ];
   }

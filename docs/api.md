@@ -1593,6 +1593,9 @@ Scena `map-test` udostępnia tekst mapy przez komendę `map` i graf przez `query
 | `boss_spawned`     | `{ id: EntityId; name: string; maxHealth: number; phaseThresholds: number[] }`                       | `Boss`          |
 | `boss_phase`       | `{ id: EntityId; phase: number; phases: number }`                         | `Boss`          |
 | `boss_shield`      | `{ id: EntityId; current: number; max: number }` (0 = brak tarczy)        | `Boss`          |
+| `boss_line`        | `{ id: EntityId; speaker: string; text: string }` — kwestia bossa w walce (boss5) | `Boss` |
+| `boss_blink`       | `{ id: EntityId; phase: 'out' \| 'in'; point: Vec3 }` — zniknięcie i pojawienie się (boss5) | `Boss` |
+| `boss_deflect`     | `{ id: EntityId; point: Vec3 }` — boss odbił ostrzem pocisk gracza (boss5) | `Boss` |
 | `run_ended`        | `{ outcome: 'victory' \| 'death'; summary: RunSummary }`                  | `RunManager`    |
 
 ```ts
@@ -1613,6 +1616,9 @@ boss_wall_impact: { id: EntityId; point: Vec3 };
 boss_landed: { id: EntityId; point: Vec3; radiusM: number };
 boss_phase: { id: EntityId; phase: number; phases: number };
 boss_shield: { id: EntityId; current: number; max: number };
+boss_line: { id: EntityId; speaker: string; text: string };
+boss_blink: { id: EntityId; phase: 'out' | 'in'; point: Vec3 };
+boss_deflect: { id: EntityId; point: Vec3 };
 run_ended: { outcome: 'victory' | 'death'; summary: RunSummary };
 ```
 

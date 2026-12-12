@@ -1601,5 +1601,67 @@
     "metalness": 0,
     "bump": 0,
     "wetness": 0
+  },
+  "nat_granite": {
+    "texture": "sum_granite",
+    "scale": 0.32,
+    "tint": "#666d78",
+    "roughness": 0.92,
+    "metalness": 0,
+    "bump": 1.2,
+    "wetness": 0.15,
+    "foliage": true
+  },
+  "nat_granite_snow": {
+    "texture": "sum_snow",
+    "scale": 0.22,
+    "tint": "#c3ccd9",
+    "roughness": 0.7,
+    "metalness": 0,
+    "bump": 0.4,
+    "wetness": 0.2,
+    "foliage": true
+  },
+  "nat_snow": {
+    "texture": "sum_snow",
+    "scale": 0.22,
+    "tint": "#b7c1d0",
+    "roughness": 0.7,
+    "metalness": 0,
+    "bump": 0.4,
+    "wetness": 0.2,
+    "foliage": true
+  },
+  "nat_pine": {
+    "foliage": true,
+    "texture": "sum_pine",
+    "scale": 1.2,
+    "tint": "#4a6644",
+    "roughness": 0.95,
+    "metalness": 0,
+    "bump": 0.4,
+    "wetness": 0.05
+  },
+  "nat_pine_wood": {
+    "texture": "sum_granite",
+    "scale": 0.3,
+    "tint": "#3b3026",
+    "roughness": 0.95,
+    "metalness": 0,
+    "bump": 0,
+    "wetness": 0,
+    "flat": true,
+    "foliage": true
+  },
+  "nat_lichen": {
+    "texture": "sum_granite",
+    "scale": 0.3,
+    "tint": "#7c7a4c",
+    "roughness": 0.95,
+    "metalness": 0,
+    "bump": 0,
+    "wetness": 0,
+    "flat": true,
+    "foliage": true
   }
 }

@@ -241,7 +241,8 @@ function styleMaterial(material: Material): Material {
   // Barwy ceramiki i opasek kaset pochodzą bezpośrednio z GLB.
   if (name === 'mat_weapon_ceramic' || name === 'mat_cassette_amber')
     return material;
-  const kind = names.get(name);
+  // Modele z Blendera bywają eksportowane bez prefiksu `mat_` (np. `nat_granite`).
+  const kind = names.get(name) ?? names.get(`mat_${name}`);
   if (kind) return getMaterial(kind);
   const print = printMaterial(name);
   if (print) return print;

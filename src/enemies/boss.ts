@@ -4,6 +4,7 @@ import { deathDirection, deathDuration } from './enemyDeath';
 import { arrivalSpeed, updateBodyPose } from './locomotion';
 import { FRIENDLY_FIRE_TAG, Health } from '../combat/damage';
 import type { DamageInfo } from '../combat/damage';
+import type { ProjectileHit } from '../combat/weapons/projectiles';
 import { STUNNED } from '../combat/status/statusSystem';
 import type { GameContext } from '../core/context';
 import type { Vec3 } from '../core/math';
@@ -16,12 +17,15 @@ import {
   physicsArena,
 } from './lindPatterns';
 import type { LindArena, BarrierPattern, GrabPattern } from './lindPatterns';
+import { bossLines } from './bossLines';
+import type { BossLines } from './bossLines';
 import type {
   BossPattern,
   EnemyDefinition,
   FanPattern,
   KnockPattern,
   MalfunctionPattern,
+  RainPattern,
   ShieldPattern,
   SummonPattern,
 } from './enemySchema';
@@ -44,6 +48,10 @@ const copy = (s: EnemySnapshot): EnemySnapshot => ({
   position: { ...s.position },
 });
 
+type DashPattern = Extract<BossPattern, { kind: 'dash' }>;
+type BlinkPattern = Extract<BossPattern, { kind: 'blink' }>;
+type LineKind = 'deflect' | 'knocked' | 'parried';
+
 type BossMinion = Pick<Enemy, 'id' | 'removed'> & {
   current: Pick<EnemySnapshot, 'state'> &
     Partial<Pick<EnemySnapshot, 'position'>>;
@@ -63,7 +71,8 @@ type BossDependencies =
       projectiles: Pick<
         NonNullable<EnemyDependencies['projectiles']>,
         'spawn' | 'addInterceptor'
-      >;
+      > &
+        Partial<Pick<NonNullable<EnemyDependencies['projectiles']>, 'reflect'>>;
       spawnEnemy?(id: string, position: Vec3): BossMinion;
       spawnPoints?: readonly Vec3[];
     });
@@ -154,6 +163,28 @@ export class Boss implements Enemy {
     to: Vec3;
     hit: Set<number>;
   };
+  /** Boss5: cięcia, doskoki, teleport albo deszcz kolców w toku (stan `swing`). */
+  private duel?: {
+    kind: 'combo' | 'dash' | 'blink' | 'rain';
+    timeS: number;
+    index: number;
+    hit: Set<number>;
+    /** Doskok: kierunek, pozostała droga, przerwa przed następnym. */
+    yaw: number;
+    leftM: number;
+    gapS: number;
+    side: number;
+    hidden: boolean;
+    marks: { center: Vec3; ageS: number }[];
+    nextS: number;
+  };
+  /** Boss5: odskok w bok w pościgu. */
+  private evading?: { yaw: number; leftM: number };
+  private evadeS = 0;
+  private readonly lines?: BossLines;
+  private lineGapS = 0;
+  private tauntS = 0;
+  private introS = 0;
   private ring?: {
     pattern: Extract<BossPattern, { kind: 'wave' }>;
     center: Vec3;
@@ -202,9 +233,16 @@ export class Boss implements Enemy {
       distance: 0,
     };
     this.previous = copy(this.current);
+    if (this.data.lines) {
+      this.lines = bossLines(this.data.lines);
+      this.introS = ctx.tuning.enemies.kane.introLineS;
+      this.tauntS = this.rng.float(...this.lines.intervalS);
+    }
+    if (this.data.evade)
+      this.evadeS = this.rng.float(...this.data.evade.cooldownS);
     deps.damage.register(this.id, this.health, {
       stats: this.stats,
-      invulnerable: () => this.shiftS > epsilon,
+      invulnerable: () => this.shiftS > epsilon || this.untouchable(),
       guard: (info) => this.guard(info),
     });
     this.body = deps.world
@@ -253,15 +291,33 @@ export class Boss implements Enemy {
           this.setPattern(null);
           this.resetShield();
           this.body?.disableCollision();
+          this.evading = undefined;
+          this.current.duel = undefined;
           this.current.death = {
             dir: deathDirection(dir),
-            durationS: deathDuration(tags, ctx.tuning.enemies),
+            durationS:
+              this.data.deathStyle === 'vanish'
+                ? ctx.tuning.enemies.kane.vanishS
+                : deathDuration(tags, ctx.tuning.enemies),
           };
+          if (this.lines) this.say(this.lines.death, true);
           this.transition('dead');
           this.killMinions();
         }
       }),
       ctx.bus.on('entity_despawned', ({ id }) => this.ownShots.delete(id)),
+      ctx.bus.on('melee_parried', ({ attacker }) => {
+        const kind = this.duel?.kind;
+        if (attacker !== this.id || (kind !== 'combo' && kind !== 'blink'))
+          return;
+        const k = ctx.tuning.enemies.kane;
+        this.openCounter(k.parryStunS, k.parryStunS, k.parryVulnerableMult);
+        this.sayFrom('parried');
+      }),
+      ctx.bus.on('player_knocked', ({ id }) => {
+        if (id === this.deps.getTarget()?.id) this.sayFrom('knocked');
+      }),
+      this.projectiles.addInterceptor((hit) => this.deflect(hit)),
       this.projectiles.addInterceptor((hit) => {
         this.reflectedHit =
           hit.target === this.id &&
@@ -314,6 +370,12 @@ export class Boss implements Enemy {
   private setPattern(pattern: BossPattern | null): void {
     this.pattern = pattern;
     this.rush = undefined;
+    if (this.duel?.hidden) this.reappear();
+    this.duel = undefined;
+    this.current.duel = undefined;
+    this.current.rain = undefined;
+    this.current.jetStyle =
+      pattern?.kind === 'sweep' ? pattern.style : undefined;
     this.current.airM = undefined;
     this.current.jet = undefined;
     this.current.field = undefined;
@@ -343,12 +405,15 @@ export class Boss implements Enemy {
     this.resetShield();
     this.shiftS = this.ctx.tuning.enemies.phaseShiftS;
     this.transition(this.shiftS > epsilon ? 'recovery' : 'idle');
-    if (changed)
+    if (changed) {
       this.ctx.bus.emit('boss_phase', {
         id: this.id,
         phase: this.phase,
         phases: this.data.phases.length,
       });
+      const lines = this.lines?.phase[index - 1];
+      if (lines?.length) this.say(this.rng.pick(lines), true);
+    }
   }
 
   setPhase(phase: number): boolean {
@@ -447,7 +512,8 @@ export class Boss implements Enemy {
     if (
       pattern.kind === 'charge' ||
       pattern.kind === 'leap' ||
-      pattern.kind === 'swipe'
+      pattern.kind === 'swipe' ||
+      pattern.kind === 'combo'
     ) {
       const s = this.current;
       const floor = s.position.y - this.definition.body!.controllerOffset;
@@ -460,7 +526,7 @@ export class Boss implements Enemy {
           lengthM: this.clearPath(s.yaw, pattern.distanceM),
           halfWidthM: pattern.reachM,
         };
-      if (pattern.kind === 'swipe')
+      if (pattern.kind === 'swipe' || pattern.kind === 'combo')
         return { kind: 'swipe', center, yaw: s.yaw, radiusM: pattern.reachM };
       return {
         kind: 'leap',
@@ -1084,9 +1150,11 @@ export class Boss implements Enemy {
         this.deps.damage.deal(target.id, {
           source: this.id,
           amount: this.stats.get('damage'),
-          tags: ['#fire'],
+          tags: [pattern.style === 'lightning' ? '#power' : '#fire'],
           dir: { x: Math.sin(yaw), y: 0, z: Math.cos(yaw) },
-          statuses: [{ id: 'burning', durationS: pattern.burnS }],
+          ...(pattern.burnS
+            ? { statuses: [{ id: 'burning', durationS: pattern.burnS }] }
+            : {}),
         });
       }
     }
@@ -1186,20 +1254,36 @@ export class Boss implements Enemy {
       return;
     }
     if (pattern.kind === 'sweep') return;
+    if (
+      pattern.kind === 'combo' ||
+      pattern.kind === 'dash' ||
+      pattern.kind === 'blink' ||
+      pattern.kind === 'rain'
+    ) {
+      this.duel = {
+        kind: pattern.kind,
+        timeS: 0,
+        index: 0,
+        hit: new Set(),
+        yaw: this.current.yaw,
+        leftM: 0,
+        gapS: 0,
+        side: this.rng.next() < 0.5 ? -1 : 1,
+        hidden: false,
+        marks: [],
+        nextS: 0,
+      };
+      if (pattern.kind === 'dash') this.aimDash(pattern);
+      if (pattern.kind === 'blink') this.vanish();
+      return;
+    }
     if (pattern.kind === 'swipe')
-      return this.strike(pattern, ['#melee', '#heavy'], new Set(), (q, r) => {
-        const x = q.x - p.x,
-          z = q.z - p.z;
-        const d = Math.hypot(x, z);
-        return (
-          d <= pattern.reachM + r &&
-          Math.abs(q.y - p.y) < this.definition.body!.height &&
-          (d < this.definition.body!.radius + r ||
-            (x * Math.sin(this.current.yaw) + z * Math.cos(this.current.yaw)) /
-              d >=
-              Math.cos((pattern.arcDeg * Math.PI) / 360))
-        );
-      });
+      return this.strike(
+        pattern,
+        ['#melee', '#heavy'],
+        new Set(),
+        this.inArc(pattern.reachM, pattern.arcDeg),
+      );
     if (pattern.kind === 'wave') {
       this.ring = {
         pattern,
@@ -1468,6 +1552,476 @@ export class Boss implements Enemy {
     }
   }
 
+  /** Łuk ciosu przed bossem (`arcDeg` szeroki, `reachM` daleki); tuż przy bossie trafia z każdej strony. */
+  private inArc(reachM: number, arcDeg: number) {
+    const p = this.current.position;
+    const yaw = this.current.yaw;
+    const body = this.definition.body!;
+    return (q: Vec3, r: number): boolean => {
+      const x = q.x - p.x,
+        z = q.z - p.z;
+      const d = Math.hypot(x, z);
+      return (
+        d <= reachM + r &&
+        Math.abs(q.y - p.y) < body.height &&
+        (d < body.radius + r ||
+          (x * Math.sin(yaw) + z * Math.cos(yaw)) / d >=
+            Math.cos((arcDeg * Math.PI) / 360))
+      );
+    };
+  }
+
+  /** Boss5: nietykalny w doskoku, odskoku i po zniknięciu. */
+  private untouchable(): boolean {
+    const duel = this.duel;
+    return (
+      !!this.evading ||
+      !!duel?.hidden ||
+      (duel?.kind === 'dash' &&
+        this.current.state === 'swing' &&
+        duel.leftM > epsilon &&
+        duel.gapS <= epsilon)
+    );
+  }
+
+  private feet(): Vec3 {
+    const p = this.current.position;
+    return { ...p, y: p.y - this.definition.body!.controllerOffset };
+  }
+
+  private say(text: string, force = false): void {
+    const lines = this.lines;
+    if (!lines || (!force && (this.health.dead || this.lineGapS > epsilon)))
+      return;
+    this.lineGapS = lines.minGapS;
+    this.ctx.bus.emit('boss_line', {
+      id: this.id,
+      speaker: lines.speaker,
+      text,
+    });
+  }
+
+  private sayFrom(kind: LineKind): void {
+    const lines = this.lines;
+    if (!lines || this.health.dead || this.lineGapS > epsilon) return;
+    const pool = lines[kind];
+    if (!pool.length || this.rng.next() >= lines.chance[kind]) return;
+    this.say(this.rng.pick(pool));
+  }
+
+  /** Boss5: zapowiedź po pojawieniu się, potem docinki co `intervalS`. */
+  private stepLines(dt: number): void {
+    const lines = this.lines;
+    if (!lines) return;
+    this.lineGapS = Math.max(0, this.lineGapS - dt);
+    if (this.introS > 0) {
+      this.introS -= dt;
+      if (this.introS <= epsilon) {
+        this.introS = 0;
+        this.say(this.rng.pick(lines.intro), true);
+      }
+      return;
+    }
+    this.tauntS -= dt;
+    if (this.tauntS <= epsilon && this.lineGapS <= epsilon) {
+      this.tauntS = this.rng.float(...lines.intervalS);
+      this.say(this.rng.pick(lines.taunt));
+    }
+  }
+
+  /**
+   * Boss5: pocisk gracza trafiający z przodu poza ciosem może zostać odbity ostrzem w strzelca.
+   * Odbity pocisk liczy się jak pocisk bossa: sparowany z powrotem zdejmuje mu zdrowie i otwiera kontrę.
+   */
+  private deflect(hit: ProjectileHit): boolean {
+    const d = this.data.deflect;
+    const s = this.current;
+    if (
+      !d ||
+      !this.projectiles.reflect ||
+      hit.target !== this.id ||
+      hit.owner === this.id ||
+      this.ownShots.has(hit.projectile) ||
+      this.health.dead ||
+      this.shiftS > epsilon ||
+      this.stunS > epsilon ||
+      this.duel ||
+      this.evading ||
+      (s.state !== 'idle' &&
+        s.state !== 'chase' &&
+        s.state !== 'telegraph' &&
+        s.state !== 'cooldown') ||
+      this.deps.statuses?.has(this.id, STUNNED)
+    )
+      return false;
+    const flat = Math.hypot(hit.dir.x, hit.dir.z);
+    if (
+      flat < epsilon ||
+      -(hit.dir.x * Math.sin(s.yaw) + hit.dir.z * Math.cos(s.yaw)) / flat <
+        Math.cos((d.frontDeg * Math.PI) / 360)
+    )
+      return false;
+    const chance = d.chance[Math.min(this.phaseIndex, d.chance.length - 1)]!;
+    if (this.rng.next() >= chance) return false;
+    const target = this.deps.getTarget();
+    const aim = target
+      ? {
+          x: target.position.x - hit.point.x,
+          y: target.position.y - hit.point.y,
+          z: target.position.z - hit.point.z,
+        }
+      : { x: -hit.dir.x, y: -hit.dir.y, z: -hit.dir.z };
+    const spread = (this.rng.float(-d.spreadDeg, d.spreadDeg) * Math.PI) / 180;
+    const c = Math.cos(spread),
+      n = Math.sin(spread);
+    this.projectiles.reflect?.(
+      hit.projectile,
+      this.id,
+      'enemy',
+      { x: aim.x * c + aim.z * n, y: aim.y, z: -aim.x * n + aim.z * c },
+      { speedMult: d.speedMult, damageMult: d.damageMult },
+    );
+    this.ownShots.add(hit.projectile);
+    this.ctx.bus.emit('boss_deflect', { id: this.id, point: { ...hit.point } });
+    this.sayFrom('deflect');
+    return true;
+  }
+
+  /** Cięcie w łuku przed bossem; tylko ciężkie przewraca i przebija blok. */
+  private slash(
+    pattern: KnockPattern,
+    heavy: boolean,
+    reachM: number,
+    arcDeg: number,
+  ): void {
+    this.strike(
+      { ...pattern, downS: heavy ? pattern.downS : 0 },
+      heavy ? ['#melee', '#heavy'] : ['#melee'],
+      new Set(),
+      this.inArc(reachM, arcDeg),
+    );
+  }
+
+  /** Długość wolnej drogi z punktu `from` w kierunku `yaw`, najwyżej `length`. */
+  private rayFrom(from: Vec3, yaw: number, length: number): number {
+    const hit = this.deps.world?.castRay(
+      new Ray(from, { x: Math.sin(yaw), y: 0, z: Math.cos(yaw) }),
+      length,
+      true,
+      QueryFilterFlags.EXCLUDE_SENSORS,
+      interactionGroups(CollisionGroup.Enemy, CollisionGroup.World),
+    );
+    return hit ? hit.timeOfImpact : length;
+  }
+
+  private vanish(): void {
+    if (!this.duel) return;
+    this.duel.hidden = true;
+    this.ctx.bus.emit('boss_blink', {
+      id: this.id,
+      phase: 'out',
+      point: this.feet(),
+    });
+  }
+
+  private reappear(): void {
+    if (!this.duel) return;
+    this.duel.hidden = false;
+    this.ctx.bus.emit('boss_blink', {
+      id: this.id,
+      phase: 'in',
+      point: this.feet(),
+    });
+  }
+
+  /** Teleport za cel (po przeciwnej stronie niż boss); przy ścianie z boku albo bliżej. */
+  private blinkTo(pattern: BlinkPattern): void {
+    const target = this.deps.getTarget();
+    if (!target) return;
+    const s = this.current;
+    const wall = this.ctx.tuning.enemies.kane.blinkWallM;
+    const t = target.position;
+    const base = Math.atan2(t.x - s.position.x, t.z - s.position.z);
+    let yaw = base,
+      length = 0;
+    for (const offset of [0, 0.7, -0.7, 1.4, -1.4]) {
+      const free = Math.min(
+        pattern.behindM,
+        this.rayFrom(t, base + offset, pattern.behindM + wall) - wall,
+      );
+      if (free > length + epsilon) {
+        yaw = base + offset;
+        length = free;
+      }
+      if (length >= pattern.behindM - epsilon) break;
+    }
+    const player = this.ctx.tuning.player;
+    const feetY = t.y - (target.height ?? player.capsuleHeight) / 2;
+    const feet = {
+      x: t.x + Math.sin(yaw) * Math.max(0, length),
+      y: feetY + this.definition.body!.controllerOffset,
+      z: t.z + Math.cos(yaw) * Math.max(0, length),
+    };
+    this.body?.teleport(feet);
+    s.position = feet;
+    s.yaw = Math.atan2(t.x - feet.x, t.z - feet.z);
+    this.previous.position = { ...feet };
+    this.previous.yaw = s.yaw;
+    s.field = {
+      kind: 'swipe',
+      center: this.feet(),
+      yaw: s.yaw,
+      radiusM: pattern.reachM,
+    };
+  }
+
+  /** Kolejny doskok: na przemian w bok od celu, ostatni prosto; kończy się `stopM` przed celem. */
+  private aimDash(pattern: DashPattern): void {
+    const duel = this.duel;
+    if (!duel) return;
+    const s = this.current;
+    const t = this.deps.getTarget()?.position ?? s.position;
+    const dx = t.x - s.position.x,
+      dz = t.z - s.position.z;
+    const distance = Math.hypot(dx, dz);
+    const base = Math.atan2(dx, dz);
+    const last = duel.index >= pattern.count - 1;
+    duel.side = -duel.side;
+    const yaw = last
+      ? base
+      : base + (duel.side * pattern.sideDeg * Math.PI) / 180;
+    const along = distance * Math.cos(yaw - base);
+    duel.yaw = yaw;
+    duel.leftM = Math.max(
+      0,
+      Math.min(
+        pattern.distanceM,
+        along - pattern.stopM,
+        this.clearPath(yaw, pattern.distanceM),
+      ),
+    );
+    duel.gapS = 0;
+    s.yaw = yaw;
+  }
+
+  /** Ruchy pojedynkowe boss5 w stanie `swing`; zwraca prędkość, dopóki trwają. */
+  private stepDuel(dt: number): { vx: number; vz: number } | null {
+    const duel = this.duel;
+    const pattern = this.pattern;
+    const s = this.current;
+    if (!duel || !pattern || s.state !== 'swing') return null;
+    duel.timeS += dt;
+    let vx = 0,
+      vz = 0;
+    let moving = false;
+    const target = this.deps.getTarget();
+    if (pattern.kind === 'combo') {
+      const next = pattern.hits[duel.index];
+      if (next && target) {
+        const gap =
+          Math.hypot(
+            target.position.x - s.position.x,
+            target.position.z - s.position.z,
+          ) -
+          pattern.reachM * 0.55;
+        if (
+          next.lungeM > 0 &&
+          duel.timeS >= next.atS - pattern.lungeS &&
+          duel.timeS < next.atS
+        ) {
+          const speed = Math.min(
+            next.lungeM / pattern.lungeS,
+            Math.max(0, gap) / dt,
+          );
+          vx = Math.sin(s.yaw) * speed;
+          vz = Math.cos(s.yaw) * speed;
+        }
+        if (duel.timeS + epsilon >= next.atS) {
+          duel.index++;
+          this.slash(
+            pattern,
+            next.heavy === true,
+            pattern.reachM,
+            pattern.arcDeg,
+          );
+        }
+      }
+      if (duel.timeS + epsilon >= pattern.durationS)
+        this.transition('recovery');
+    } else if (pattern.kind === 'dash') {
+      if (duel.gapS > epsilon) {
+        duel.gapS -= dt;
+        if (duel.gapS <= epsilon) this.aimDash(pattern);
+      } else if (duel.leftM > epsilon) {
+        moving = true;
+        const reach = pattern.speedMps * dt * 2;
+        const step = Math.min(duel.leftM, pattern.speedMps * dt);
+        if (this.clearPath(duel.yaw, reach) < reach) duel.leftM = 0;
+        else {
+          duel.leftM -= step;
+          vx = (Math.sin(duel.yaw) * step) / dt;
+          vz = (Math.cos(duel.yaw) * step) / dt;
+        }
+        s.yaw = duel.yaw;
+        const height = this.definition.body!.height;
+        this.strike(
+          pattern,
+          ['#melee', '#heavy'],
+          duel.hit,
+          (q, r) =>
+            Math.hypot(q.x - s.position.x, q.z - s.position.z) <=
+              pattern.reachM + r && Math.abs(q.y - s.position.y) < height,
+        );
+      }
+      if (duel.gapS <= epsilon && duel.leftM <= epsilon) {
+        duel.index++;
+        if (duel.index >= pattern.count) this.transition('recovery');
+        else {
+          duel.gapS = Math.max(pattern.gapS, dt);
+          duel.hit = new Set();
+        }
+      }
+    } else if (pattern.kind === 'blink') {
+      if (duel.hidden) {
+        if (duel.timeS + epsilon >= pattern.vanishS) {
+          this.blinkTo(pattern);
+          this.reappear();
+        }
+      } else if (
+        duel.index === 0 &&
+        duel.timeS + epsilon >= pattern.vanishS + pattern.strikeS
+      ) {
+        duel.index = 1;
+        this.slash(pattern, false, pattern.reachM, pattern.arcDeg);
+        this.transition('recovery');
+      }
+    } else if (pattern.kind === 'rain') this.stepRain(pattern, dt);
+    s.duel = {
+      kind: duel.kind,
+      timeS: duel.timeS,
+      index: duel.index,
+      ...(duel.hidden ? { hidden: true } : {}),
+      ...(moving ? { moving: true } : {}),
+    };
+    return { vx, vz };
+  }
+
+  /** Kolce Rezonansu: kolejne w miejscu celu, każdy uderza po `warnS`; boss stoi i kanałuje. */
+  private stepRain(pattern: RainPattern, dt: number): void {
+    const duel = this.duel!;
+    const target = this.deps.getTarget();
+    const player = this.ctx.tuning.player;
+    duel.nextS -= dt;
+    if (duel.index < pattern.count && duel.nextS <= epsilon && target) {
+      const r = duel.index === 0 ? 0 : this.rng.float(0, pattern.scatterM);
+      const a = this.rng.float(0, Math.PI * 2);
+      const t = target.position;
+      duel.marks.push({
+        center: {
+          x: t.x + Math.sin(a) * r,
+          y: t.y - (target.height ?? player.capsuleHeight) / 2,
+          z: t.z + Math.cos(a) * r,
+        },
+        ageS: 0,
+      });
+      duel.index++;
+      duel.nextS = pattern.intervalS;
+    }
+    const fade = this.ctx.tuning.enemies.kane.rainFadeS;
+    for (const mark of duel.marks) {
+      const before = mark.ageS;
+      mark.ageS += dt;
+      if (before >= pattern.warnS || mark.ageS < pattern.warnS) continue;
+      const feel = this.ctx.tuning.enemies;
+      this.shake(feel.bossImpactShake * 0.45, feel.bossImpactShakeS * 0.5);
+      this.ctx.bus.emit('boss_landed', {
+        id: this.id,
+        point: { ...mark.center },
+        radiusM: pattern.radiusM,
+      });
+      if (!target) continue;
+      const feet =
+        target.position.y - (target.height ?? player.capsuleHeight) / 2;
+      const x = target.position.x - mark.center.x,
+        z = target.position.z - mark.center.z;
+      const d = Math.hypot(x, z);
+      if (
+        d > pattern.radiusM + player.capsuleRadius ||
+        Math.abs(feet - mark.center.y) > 1.2
+      )
+        continue;
+      this.deps.damage.deal(target.id, {
+        source: this.id,
+        amount: this.stats.get('damage'),
+        tags: ['#power'],
+        dir: d > epsilon ? { x: x / d, y: 0, z: z / d } : { x: 0, y: 0, z: 1 },
+        ...(pattern.knockback > 0 ? { knockback: pattern.knockback } : {}),
+        point: { ...target.position },
+      });
+    }
+    duel.marks = duel.marks.filter((m) => m.ageS < pattern.warnS + fade);
+    if (duel.index >= pattern.count && duel.marks.length === 0)
+      this.transition('recovery');
+    this.current.rain = duel.marks.map((m) => ({
+      center: m.center,
+      radiusM: pattern.radiusM,
+      ageS: m.ageS,
+      warnS: pattern.warnS,
+    }));
+  }
+
+  private endEvade(): void {
+    if (!this.evading) return;
+    this.evading = undefined;
+    if (this.current.duel?.kind === 'evade') this.current.duel = undefined;
+  }
+
+  /** Boss5: odskok w bok w pościgu (nietykalny), co `evade.cooldownS`. */
+  private stepEvade(
+    dt: number,
+    distance: number,
+    yawToTarget: number,
+  ): { vx: number; vz: number } | null {
+    const e = this.data.evade;
+    if (!e) return null;
+    const ev = this.evading;
+    if (ev) {
+      const reach = e.speedMps * dt * 2;
+      const step = Math.min(ev.leftM, e.speedMps * dt);
+      if (this.clearPath(ev.yaw, reach) < reach) ev.leftM = 0;
+      else ev.leftM -= step;
+      if (ev.leftM <= epsilon) {
+        this.endEvade();
+        return null;
+      }
+      const timeS = (this.current.duel?.timeS ?? 0) + dt;
+      this.current.duel = { kind: 'evade', timeS, index: 0, moving: true };
+      return {
+        vx: (Math.sin(ev.yaw) * step) / dt,
+        vz: (Math.cos(ev.yaw) * step) / dt,
+      };
+    }
+    this.evadeS -= dt;
+    const k = this.ctx.tuning.enemies.kane;
+    if (
+      this.evadeS > epsilon ||
+      distance < k.evadeMinM ||
+      distance > k.evadeMaxM
+    )
+      return null;
+    this.evadeS = this.rng.float(...e.cooldownS);
+    const side = this.rng.next() < 0.5 ? -1 : 1;
+    for (const sign of [side, -side]) {
+      const yaw = yawToTarget + sign * (Math.PI / 2 + 0.2);
+      const free = this.clearPath(yaw, e.distanceM);
+      if (free < e.distanceM * 0.6) continue;
+      this.evading = { yaw, leftM: free };
+      this.current.duel = { kind: 'evade', timeS: 0, index: 0, moving: true };
+      return null;
+    }
+    return null;
+  }
+
   private finishPattern() {
     this.setPattern(null);
     this.transition('idle');
@@ -1514,6 +2068,7 @@ export class Boss implements Enemy {
     this.reflectedHit = false;
     this.counterPending = false;
     this.tickShield(dt);
+    this.stepLines(dt);
     this.tickMotion(dt);
     this.stepRing(dt);
     this.stepPools(dt);
@@ -1524,6 +2079,7 @@ export class Boss implements Enemy {
       this.shiftS = Math.max(0, this.shiftS - dt);
       if (this.shiftS <= epsilon) this.transition('idle');
     } else if (this.stunS > epsilon) {
+      this.endEvade();
       this.stunS = Math.max(0, this.stunS - dt);
       this.setPattern(null);
       if (this.stunS <= epsilon) this.transition('idle');
@@ -1549,6 +2105,7 @@ export class Boss implements Enemy {
         const locked =
           !!this.rush ||
           !!s.jet ||
+          (this.duel?.kind === 'dash' && s.state === 'swing') ||
           (this.pattern?.kind === 'charge' &&
             s.state === 'telegraph' &&
             s.stateTimeS >= this.pattern.telegraphS - this.pattern.lockS);
@@ -1556,15 +2113,22 @@ export class Boss implements Enemy {
           s.yaw += Math.max(-turn, Math.min(turn, delta));
           if (
             s.state === 'telegraph' &&
-            (this.pattern?.kind === 'charge' || this.pattern?.kind === 'swipe')
+            (this.pattern?.kind === 'charge' ||
+              this.pattern?.kind === 'swipe' ||
+              this.pattern?.kind === 'combo')
           )
             s.field = this.prepareField(this.pattern);
         }
         if (s.state === 'stunned') this.transition('idle');
-        const rush = this.stepRush(dt);
+        const rush = this.stepRush(dt) ?? this.stepDuel(dt);
+        const evade =
+          !rush && (s.state === 'idle' || s.state === 'chase')
+            ? this.stepEvade(dt, distance, yaw)
+            : null;
         const approach = this.data.approach;
         const high = this.targetHigh();
         if (rush) ({ vx, vz } = rush);
+        else if (evade) ({ vx, vz } = evade);
         else if (
           approach &&
           (s.state === 'idle' || s.state === 'chase') &&
@@ -1600,6 +2164,7 @@ export class Boss implements Enemy {
         } else if (
           s.state === 'swing' &&
           !this.rush &&
+          !this.duel &&
           !sweeping &&
           s.stateTimeS + epsilon >= this.definition.swingActiveS
         )

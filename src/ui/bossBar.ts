@@ -49,6 +49,11 @@ export class BossBar {
     text.bossShift,
   );
   private readonly verdictName = element('span', 'run-hud__boss-verdict-name');
+  /** Boss5: kwestia bossa w walce; osobny węzeł, bo ostatnia pada już po zniknięciu paska. */
+  readonly line = element('div', 'run-hud__boss-line');
+  private readonly lineSpeaker = element('span', 'run-hud__boss-line-speaker');
+  private readonly lineText = element('span', 'run-hud__boss-line-text');
+  private lineTimer: ReturnType<typeof setTimeout> | undefined;
   private readonly unsubscribe: (() => void)[];
   private bossId: EntityId | null = null;
   private phases = 1;
@@ -67,6 +72,9 @@ export class BossBar {
       element('span', 'run-hud__boss-verdict-title', text.bossDown),
       this.verdictName,
     );
+    this.line.hidden = true;
+    this.line.setAttribute('role', 'status');
+    this.line.append(this.lineSpeaker, this.lineText);
     this.track.setAttribute('role', 'progressbar');
     this.track.setAttribute('aria-label', text.bossHealth);
     this.setRatio(1);
@@ -138,9 +146,30 @@ export class BossBar {
           max > 0 ? (current / max).toFixed(3) : '0',
         );
       }),
+      bus.on('boss_line', ({ speaker, text: said }) => this.say(speaker, said)),
+      bus.on('scene_loaded', () => {
+        clearTimeout(this.lineTimer);
+        this.line.hidden = true;
+      }),
       bus.on('enemy_killed', ({ id }) => this.hide(id, true)),
       bus.on('entity_despawned', ({ id }) => this.hide(id, false)),
     ];
+  }
+
+  private say(speaker: string, said: string): void {
+    const t = this.tuning.vfx;
+    this.lineSpeaker.textContent = speaker;
+    this.lineText.textContent = said;
+    this.line.hidden = false;
+    restartAnimation(this.line, 'run-hud__boss-line--show');
+    clearTimeout(this.lineTimer);
+    this.lineTimer = setTimeout(
+      () => (this.line.hidden = true),
+      Math.max(
+        t.bossLineMinS,
+        t.bossLineBaseS + said.length * t.bossLinePerCharS,
+      ) * 1000,
+    );
   }
 
   /** Ustawienie „błyski” czytane przy każdym zdarzeniu: zmiana w pauzie działa od razu. */
@@ -193,6 +222,8 @@ export class BossBar {
   dispose(): void {
     clearTimeout(this.shiftTimer);
     clearTimeout(this.verdictTimer);
+    clearTimeout(this.lineTimer);
+    this.line.remove();
     for (const unsubscribe of this.unsubscribe) unsubscribe();
     this.node.remove();
     this.verdict.remove();
@@ -211,7 +242,7 @@ export function mountBossBar(
   const root = element('div', 'hud hud--boss-only');
   const layer = element('div', 'run-hud');
   const bar = new BossBar(bus, tuning);
-  layer.append(bar.node, bar.verdict);
+  layer.append(bar.node, bar.verdict, bar.line);
   root.append(layer);
   parent.append(root);
   return () => {

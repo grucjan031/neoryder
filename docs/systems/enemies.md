@@ -1163,3 +1163,45 @@ Główny motyw: **każde trafienie podpala** (status `burning`).
 
 Ogień na podłodze (`pool`) liczy boss (`stepPools`): podpala co `bossPoolTickS`, gdy stopy gracza są niżej niż
 `bossPoolClearM` nad kałużą, więc skok go omija. Liczby w `tuning.enemies.bossPool*` i `bossJetHeightM`.
+
+## Wzorzec — Kane, zbuntowany Rezonant (boss5)
+
+Boss mapy `boss5` (szczyt w Tatrach we mgle). Dane: `src/data/enemies/kane.json`, kwestie:
+`src/data/ui/bossLines.pl.json` (`kane`), widok: `src/render/kaneView.ts`, model `enemy_kane.glb`
+(`tools/blender/kane.py`, własne klipy `Kane_Combo`, `Kane_Dash`, `Kane_Guard`, `Kane_Cast`,
+`Kane_Channel`, `Kane_Taunt`, `Kane_Vanish` obok klipów UAL). Nie wzywa sług. Test w 30 s:
+`?scene=boss-test&boss=kane&debug=1` (albo arena `?scene=room-test&room=boss5&debug=1`), `god`,
+`boss pattern combo|dash|blink|fan|push|sweep|wave|rain`, `boss phase 2|3`, `kill all`.
+Zrzuty: `node tools/screens/kaneShots.mjs [katalog] [filtr] [zapytanie]`. Test: `boss5Kane.test.ts`.
+
+Nowe wzorce `Boss` (wszystkie w stanie `swing`, snapshot `duel`):
+- `combo` — seria cięć w łuku (`hits[].atS` od początku serii, wypad `lungeM` w `lungeS` przed
+  cięciem). Zwykłe cięcia mają tylko `#melee`, więc da się je sparować blokiem; sparowane cięcie
+  (`melee_parried`) ogłusza Kane'a na `tuning.enemies.kane.parryStunS` z mnożnikiem obrażeń.
+  Ostatnie cięcie (`heavy`) to `#melee #heavy` i przewraca (`downS`).
+- `dash` — `count` doskoków zygzakiem (`sideDeg` na przemian), ostatni prosto; każdy kończy się
+  `stopM` przed celem i tnie po drodze (`#heavy`). W ruchu boss jest nietykalny.
+- `blink` — znika (`boss_blink out`, nietykalny), po `vanishS` pojawia się `behindM` za celem (po
+  stronie przeciwnej niż stał; przy ścianie z boku albo bliżej, `kane.blinkWallM`), po `strikeS`
+  tnie w łuku (`#melee`, do sparowania).
+- `rain` — kolce Rezonansu: `count` znaczników co `intervalS` w miejscu celu (pierwszy dokładnie,
+  kolejne z rozrzutem `scatterM`), każdy uderza po `warnS` (`#power`, odrzut). Boss stoi i kanałuje —
+  okno na obrażenia.
+- `sweep` z `style: 'lightning'` — błyskawica Rezonansu obracana w łuku jak strumień ognia boss4;
+  bez `burnS` nie podpala, tag `#power`. Skały i ściany zatrzymują wiązkę.
+Pozostałe: `fan` (czerwone ostrza Rezonansu `#power`, do odbicia ostrzem — `counterOnReflect`),
+`push`, `wave`.
+
+Pola bossa: `deflect` — pocisk gracza trafiający z przodu (`frontDeg`) poza ciosem, ogłuszeniem i
+przejściem fazy odbija się z szansą wg fazy (`chance[faza]`) w strzelca (`speedMult`,
+`damageMult`, rozrzut `spreadDeg`); zdarzenie `boss_deflect`. Odbity pocisk liczy się jak pocisk
+bossa: sparowany z powrotem rani go i otwiera kontrę. `evade` — w pościgu co `cooldownS` odskok w
+bok o `distanceM` (`kane.evadeMinM`–`evadeMaxM` od celu), nietykalny. `lines` — kwestie:
+zapowiedź po `kane.introLineS`, docinki co `intervalS`, reakcje na odbicie, przewrócenie gracza i
+sparowanie (szanse w danych), kwestia przy każdej fazie i ostatnia przy śmierci; najkrótszy odstęp
+`minGapS`. Zdarzenie `boss_line` czyta `BossBar` (napis nisko na środku ekranu, czas z
+`tuning.vfx.bossLine*`). Kwestie są tylko napisami; `VoicePlayer` słucha `boss_line` i zagrałby
+nagranie `kane_*.mp3`, gdyby powstało (na razie żadnego).
+`deathStyle: 'vanish'` — Kane nie pada: klip `Kane_Vanish`, potem rozpływa się w czerwonym żarze
+(`kane.vanishS`), ostrze gaśnie; ostatnia kwestia „Jeszcze się spotkamy, Rezonanto.”.
+Liczby widoku: `tuning.render.kane`.

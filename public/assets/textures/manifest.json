@@ -5898,5 +5898,55 @@
     "dominantColor": "#988767",
     "description": "Ciepły dywan",
     "bytes": 1905062
+  },
+  {
+    "id": "sum_granite",
+    "category": "surfaces",
+    "path": "surfaces/sum_granite.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#6e6d6b",
+    "description": "Granit: szary, ziarnisty, z porostami.",
+    "bytes": 420316
+  },
+  {
+    "id": "sum_grass",
+    "category": "surfaces",
+    "path": "surfaces/sum_grass.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#6f6039",
+    "description": "Wysokogórska murawa: suche źdźbła i kamyki.",
+    "bytes": 471028
+  },
+  {
+    "id": "sum_scree",
+    "category": "surfaces",
+    "path": "surfaces/sum_scree.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#65645f",
+    "description": "Piarg: ostre odłamki granitu.",
+    "bytes": 412110
+  },
+  {
+    "id": "sum_snow",
+    "category": "surfaces",
+    "path": "surfaces/sum_snow.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#a9aaae",
+    "description": "Stary, zbity śnieg z szadzią.",
+    "bytes": 242982
+  },
+  {
+    "id": "sum_pine",
+    "category": "surfaces",
+    "path": "surfaces/sum_pine.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#242e0b",
+    "description": "Igły kosodrzewiny.",
+    "bytes": 298950
   }
 ]

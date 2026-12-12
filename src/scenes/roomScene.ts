@@ -295,6 +295,11 @@ const BOSS_PATTERNS = [
   'leap',
   'wave',
   'sweep',
+  'push',
+  'combo',
+  'dash',
+  'blink',
+  'rain',
 ] as const;
 
 /** Jeden pokój runu: osobny świat i skład walki zgodny z Areną. */

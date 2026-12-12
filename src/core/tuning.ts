@@ -544,6 +544,103 @@ export const tuning = {
     amber: '#ffae1a',
     warm: '#fff1d6',
   },
+  /** Panorama górska (`panoramaKind: 'mountain'`, boss5): tylko tło, bez kolizji. Wysokości względem podłogi. */
+  mountain: {
+    /**
+     * Kopuła nieba z panoramą `summit/sky` (4096×2048, equirectangular 360°×180°, miasto wpieczone przy u≈0,29): v linii horyzontu na obrazie, kąt (°), na którym
+     * ją pokazać (powyżej krawędzi szczytu, żeby granie z obrazu wystawały z chmur), pionowy zakres obrazu (°).
+     */
+    skyRadiusM: 9000,
+    skyHorizonV: 0.51,
+    skyHorizonDeg: 0,
+    skySpanDeg: 180,
+    skyYawDeg: 72.4,
+    skyBrightness: 1.1,
+    /** Gwiazdy (gęstość 0–1, jasność) i ostra tarcza księżyca (promień kątowy w °, siła halo). */
+    starDensity: 0.006,
+    starBrightness: 1.6,
+    moonRadiusDeg: 0.75,
+    moonHalo: 0.35,
+    /** Położenie księżyca na obrazie nieba (u, v): z niego kierunek światła księżyca. */
+    skyMoonU: 0.707,
+    skyMoonV: 0.331,
+    /** Kierunek księżyca dla światła kluczowego sceny: minimalne wzniesienie (°), żeby murawa nie była czarna. */
+    moonKeyMinDeg: 26,
+    /**
+     * Kopuła szczytu (siatka wizualna, kolizja płaska): ściana areny, początek spadku, spadek przy ścianie,
+     * krawędź siatki murawy i spadek na niej, wysokość kęp i zagłębień murawy.
+     */
+    wallApothemM: 25.5,
+    domeStartM: 18,
+    domeWallDropM: 0.2,
+    rimApothemM: 30,
+    domeRimDropM: 2.2,
+    microReliefM: 0.13,
+    groundRings: 90,
+    groundSegments: 320,
+    /** Kępy trawy (instancje z wiatrem): liczba, wysokość, siła kołysania. */
+    grassTufts: 5200,
+    grassHeightM: 0.3,
+    grassWind: 0.06,
+    /** Zbocze za krawędzią kopuły. */
+    shoulderM: 6,
+    shoulderDropM: 3,
+    slopeGrade: 0.78,
+    slopeNoiseM: 9,
+    ridgeGrade: 0.42,
+    ridgeWidthRad: 0.32,
+    ridgeYawsDeg: '60,175',
+    terrainRadiusM: 1500,
+    terrainRings: 72,
+    terrainSegments: 220,
+    /** Morze chmur: wysokość, zasięg, prędkość dryfu, krycie dalekiego brzegu. */
+    cloudSeaY: -55,
+    cloudSeaRadiusM: 7500,
+    cloudSeaScaleM: 420,
+    cloudSeaSpeed: 0.0045,
+    cloudSeaFadeStartM: 4600,
+    cloudSeaBandM: 18,
+    /** Pasma mgły (billboardy `summit/cloud`). */
+    clouds: 70,
+    cloudMinM: 30,
+    cloudMaxM: 320,
+    cloudMinY: -45,
+    cloudMaxY: 8,
+    cloudSizeM: 70,
+    cloudOpacity: 0.5,
+    cloudDriftMps: 1.6,
+    mistBands: 18,
+    mistOpacity: 0.2,
+    /** Pasma mgły przelewające się przez krawędź na arenę. */
+    spillBands: 26,
+    spillOpacity: 0.32,
+    /** Niskie smugi mgły nad polem walki (znikają z bliska, nie zasłaniają walki). */
+    mistInnerBands: 9,
+    mistInnerOpacity: 0.12,
+    /**
+     * Megamiasto na horyzoncie (jeden kierunek, za morzem chmur): azymut środka (° od −Z ku +X), rozpiętość
+     * kątowa pasa z tekstury `summit/city` (proporcje obrazu 4:1 zachowane), odległość bliższego pasa i dalszego,
+     * wiersz obrazu (0–1 od góry) leżący na morzu chmur, jasność świateł i łuny.
+     */
+    cityYawDeg: 32,
+    citySpreadDeg: 62,
+    cityDistM: 4300,
+    cityFarDistM: 5600,
+    cityBaseRow: 0.68,
+    cityGlow: 1.0,
+    /** Haze i światło księżyca. */
+    hazeNearM: 15,
+    hazeFarM: 900,
+    moon: '#c7d6f2',
+    mist: '#3b4658',
+    cloudTop: '#8e9bb0',
+    cloudShadow: '#1d2533',
+    rock: '#55606e',
+    grass: '#4e5640',
+    snow: '#c9d3e2',
+    townGlow: '#ffae1a',
+    townGlowStrength: 0.55,
+  },
   city: {
     /**
      * Panorama i niebo motywów z `panoramaEnabled` (tylko tło, bez świateł punktowych).
@@ -954,6 +1051,30 @@ export const tuning = {
     },
 
     /** Wygląd GOLIATA, mutanta z laboratorium (`src/render/mutantView.ts`). */
+    /** Boss5 (Kane): ostrze plazmowe, smugi, teleport, błyskawica, kolce, wyparowanie. */
+    kane: {
+      bladeColor: '#ff1a1a',
+      bladeCoreColor: '#fff0ea',
+      bladeLengthM: 1.15,
+      bladeRadiusM: 0.022,
+      bladeGlowRadiusM: 0.075,
+      bladeIgniteS: 0.45,
+      bladeLightIntensity: 1.6,
+      bladeLightRangeM: 3.5,
+      trailSamples: 14,
+      trailMinSpeedMps: 5,
+      ghostIntervalS: 0.045,
+      ghostLifeS: 0.32,
+      ghostOpacity: 0.42,
+      lightningSegments: 22,
+      lightningJitterM: 0.32,
+      lightningRefreshS: 0.045,
+      sparkCount: 260,
+      emberColor: '#ff3a2a',
+      vanishDissolveFromS: 1.5,
+      animFadeS: 0.12,
+      guardRangeM: 9,
+    },
     mutant: {
       skinColor: '#b9c79a',
       burntColor: '#8d8078',
@@ -1991,6 +2112,21 @@ export const tuning = {
     bossPoolTickS: 0.6,
     bossPoolBurnS: 2,
     bossJetHeightM: 1.1,
+    /** Boss5 (Kane): sparowane cięcie ogłusza i otwiera okno obrażeń; czas wyparowania po śmierci. */
+    kane: {
+      parryStunS: 0.85,
+      parryVulnerableMult: 1.4,
+      vanishS: 3.6,
+      /** Odskok w bok tylko przy celu w tym pasie odległości (m). */
+      evadeMinM: 3,
+      evadeMaxM: 16,
+      /** Pierwsza kwestia po pojawieniu się. */
+      introLineS: 1.2,
+      /** Odstęp ponownego pojawienia się od ściany przy teleporcie za cel (m). */
+      blinkWallM: 0.8,
+      /** Jak długo widać uderzenie kolca Rezonansu po trafieniu (s). */
+      rainFadeS: 0.35,
+    },
     knockbackLiftRatio: 0.22,
     knockbackMaxLiftSpeed: 4.5,
     wallSlamMinSpeed: 4,
@@ -2227,6 +2363,10 @@ export const tuning = {
     bossFanLengthM: 14,
     /** Rozpad: czas efektu (s), wstrząs, spowolnienie i cisza przed podsumowaniem (s symulacji). */
     bossDeathFxS: 1.7,
+    /** Boss5: czas napisu kwestii bossa: podstawa + na znak, nie krócej niż minimum (s). */
+    bossLineBaseS: 1.6,
+    bossLinePerCharS: 0.055,
+    bossLineMinS: 2.6,
     bossDeathShake: 0.7,
     bossDeathShakeS: 0.5,
     bossDeathSlowmo: 0.3,
@@ -2834,7 +2974,8 @@ export function createTuningGui(t: Tuning = tuning): GUI {
   const gui = new GUI({ title: 'NEORYDER — strojenie' });
   function populate(parent: GUI, group: Record<string, unknown>): void {
     for (const [key, value] of Object.entries(group)) {
-      if (key === 'panoramaKind') parent.add(group, key, ['city', 'forest']);
+      if (key === 'panoramaKind')
+        parent.add(group, key, ['city', 'forest', 'mountain']);
       else if (typeof value === 'number' || typeof value === 'boolean')
         parent.add(group, key);
       else if (typeof value === 'string' && value.startsWith('#'))

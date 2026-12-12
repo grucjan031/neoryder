@@ -1690,3 +1690,50 @@
     font-size: 12px;
   }
 }
+
+/* Boss5: kwestia bossa w walce — napis nisko na środku ekranu. */
+.run-hud__boss-line {
+  position: absolute;
+  bottom: clamp(120px, 21vh, 210px);
+  left: 50%;
+  width: min(760px, 70vw);
+  transform: translateX(-50%);
+  text-align: center;
+  font:
+    500 20px/1.35 Rajdhani,
+    'Segoe UI',
+    sans-serif;
+  color: #f4ece6;
+  text-shadow:
+    0 0 6px #000,
+    0 2px 10px #000c;
+  pointer-events: none;
+}
+.run-hud__boss-line-speaker {
+  margin-right: 0.5em;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #ff8a78;
+  text-shadow:
+    0 0 10px #ff4a1c,
+    0 0 4px #000;
+}
+.run-hud__boss-line-text {
+  font-style: italic;
+}
+.run-hud__boss-line--show {
+  animation: run-hud-boss-line 0.35s ease-out both;
+}
+@keyframes run-hud-boss-line {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 6px);
+    filter: blur(2px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .run-hud__boss-line--show {
+    animation: none;
+  }
+}

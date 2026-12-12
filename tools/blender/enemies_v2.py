@@ -13,9 +13,11 @@ from functools import partial
 
 import bmesh
 from mathutils import Vector
+import kane
 
 # archetyp -> rola bazowa (klipy, skala, uzbrojenie, kalibracja chwytu w `_finish_enemy`)
 ROLE = {
+    "kane": "executor",
     "hunter": "trooper",
     "rozstrojony": "trooper",
     "orbis_director": "sniper",
@@ -109,6 +111,7 @@ def dress(api, archetype, plate, piece, at):
     """Zaklada plyty wroga `archetype` na manekina (wolane z `build_enemy_cc0`)."""
     _palette(api)
     {
+        "kane": kane.dress,
         "hunter": _hunter,
         "rozstrojony": _rozstrojony,
         "orbis_director": _orbis_director,

@@ -10,6 +10,23 @@ import { plasmaBladeDefinition } from '../combat/melee/bladeSchema';
 import { queryBladeArc, queryBladeSpin } from '../combat/melee/bladeQueries';
 import { FppBlade } from '../render/fppBlade';
 import { FlyingBlade } from '../render/flyingBlade';
+import type { BossPattern } from '../enemies/enemySchema';
+
+/** Wzorce wymuszane komendą `boss pattern` (boss5: ruchy Kane'a). */
+const FORCEABLE = new Set<string>([
+  'summon',
+  'shield',
+  'fan',
+  'laser',
+  'gridHack',
+  'push',
+  'wave',
+  'sweep',
+  'combo',
+  'dash',
+  'blink',
+  'rain',
+]);
 import bossText from '../data/ui/bossTest.pl.json';
 import hudText from '../data/ui/hud.pl.json';
 import { ProjectileRenderer } from '../render/projectileRenderer';
@@ -642,16 +659,13 @@ export class AiTest implements Scene {
     register('boss pattern', bossText.patternHelp, (args) => {
       const kind = args[0];
       let started = false;
-      if (
-        args.length === 1 &&
-        (kind === 'summon' ||
-          kind === 'shield' ||
-          kind === 'fan' ||
-          kind === 'laser' ||
-          kind === 'gridHack')
-      )
+      if (args.length === 1 && kind && FORCEABLE.has(kind))
         this.manager.forEach((enemy) => {
-          if (enemy instanceof Boss && enemy.forcePattern(kind)) started = true;
+          if (
+            enemy instanceof Boss &&
+            enemy.forcePattern(kind as BossPattern['kind'])
+          )
+            started = true;
         });
       return started ? `Wzorzec bossa: ${kind}` : bossText.patternInvalid;
     });

@@ -91,6 +91,21 @@ export interface EnemySnapshot {
   /** Boss3: wysokość nad podłogą w trakcie skoku. */
   airM?: number;
   /**
+   * Boss5: ruch pojedynkowy w toku. `timeS` od początku ciosu, `index` bieżące cięcie lub doskok,
+   * `hidden` — boss zniknął (teleport), `moving` — doskok lub odskok w toku (nietykalny).
+   */
+  duel?: {
+    kind: 'combo' | 'dash' | 'blink' | 'rain' | 'evade';
+    timeS: number;
+    index: number;
+    hidden?: boolean;
+    moving?: boolean;
+  };
+  /** Boss5: kolce Rezonansu — zapowiedź (`ageS < warnS`) i uderzenie. */
+  rain?: { center: Vec3; radiusM: number; ageS: number; warnS: number }[];
+  /** Boss5: styl strumienia `jet` (domyślnie ogień). */
+  jetStyle?: 'fire' | 'lightning';
+  /**
    * Ogłuszenie z mocnego odrzutu (`knockback >= stunKnockback`): kierunek przewrócenia w świecie
    * (poziomy, jednostkowy) i odsunięcie modelu oraz hurtboxów od ściany.
    */

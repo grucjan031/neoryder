@@ -92,7 +92,12 @@ export class RunHud {
     this.implants.dataset.micro = text.microImplants;
     this.boss = new BossBar(bus);
     if (!seed?.hideCredits) this.node.append(this.credits);
-    this.node.append(this.implants, this.boss.node, this.boss.verdict);
+    this.node.append(
+      this.implants,
+      this.boss.node,
+      this.boss.verdict,
+      this.boss.line,
+    );
 
     if (seed) {
       this.setCredits(seed.credits);

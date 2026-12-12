@@ -153,7 +153,68 @@ export const bossPatternSchema = z.discriminatedUnion('kind', [
     durationS: positive,
     halfWidthM: positive,
     tickS: positive,
-    burnS: positive,
+    /** Boss4: podpalenie; bez niego (boss5) strumień tylko rani. */
+    burnS: positive.optional(),
+    /** Boss5: błyskawica Rezonansu zamiast płomienia (inny widok i tag `#power`). */
+    style: z.enum(['fire', 'lightning']).optional(),
+  }),
+  /** Boss5: seria cięć w łuku przed bossem; każde z wypadem do przodu (`atS` od początku serii). */
+  z.object({
+    ...patternFields,
+    ...knockFields,
+    kind: z.literal('combo'),
+    reachM: positive,
+    arcDeg: positive.max(360),
+    durationS: positive,
+    lungeS: positive,
+    hits: z
+      .array(
+        z.object({
+          atS: nonnegative,
+          lungeM: nonnegative,
+          /** Ostatnie cięcie: nie da się go sparować i przewraca (`downS`). */
+          heavy: z.boolean().optional(),
+        }),
+      )
+      .min(1),
+  }),
+  /** Boss5: seria doskoków zygzakiem do celu; każdy tnie po drodze, boss jest wtedy nietykalny. */
+  z.object({
+    ...patternFields,
+    ...knockFields,
+    kind: z.literal('dash'),
+    count: z.number().int().positive(),
+    speedMps: positive,
+    distanceM: positive,
+    /** Odchylenie kolejnych doskoków od kierunku do celu (na przemian w lewo i w prawo). */
+    sideDeg: nonnegative.max(90),
+    gapS: nonnegative,
+    reachM: positive,
+    /** Doskok kończy się tyle przed celem. */
+    stopM: nonnegative,
+  }),
+  /** Boss5: boss znika, pojawia się za celem i po `strikeS` tnie w łuku. */
+  z.object({
+    ...patternFields,
+    ...knockFields,
+    kind: z.literal('blink'),
+    vanishS: positive,
+    behindM: positive,
+    strikeS: positive,
+    reachM: positive,
+    arcDeg: positive.max(360),
+  }),
+  /** Boss5: deszcz kolców Rezonansu; każdy spada tam, gdzie stał cel `warnS` wcześniej. */
+  z.object({
+    ...patternFields,
+    kind: z.literal('rain'),
+    count: z.number().int().positive(),
+    intervalS: positive,
+    warnS: positive,
+    radiusM: positive,
+    /** Rozrzut punktów wokół celu; pierwszy kolec zawsze w celu. */
+    scatterM: nonnegative,
+    knockback: nonnegative,
   }),
   z.object({
     ...patternFields,
@@ -201,8 +262,9 @@ export type MalfunctionPattern = Extract<BossPattern, { kind: 'malfunction' }>;
 export type FanPattern = Extract<BossPattern, { kind: 'fan' }>;
 export type KnockPattern = Extract<
   BossPattern,
-  { kind: 'swipe' | 'charge' | 'leap' | 'wave' }
+  { kind: 'swipe' | 'charge' | 'leap' | 'wave' | 'combo' | 'dash' | 'blink' }
 >;
+export type RainPattern = Extract<BossPattern, { kind: 'rain' }>;
 export type ShieldPattern = Extract<BossPattern, { kind: 'shield' }>;
 const clipNames = [
   'Idle_Loop',
@@ -233,9 +295,33 @@ export const bossSchema = z
       .min(1)
       .transform((name) => bossNames.get(name) ?? name),
     counterOnReflect: z.boolean().optional(),
-    deathStyle: z.literal('collapse').optional(),
+    /** `collapse` — Lind (zawalenie areny); `vanish` — boss5 wyparowuje zamiast padać. */
+    deathStyle: z.enum(['collapse', 'vanish']).optional(),
+    /**
+     * Boss5: odbijanie pocisków gracza ostrzem. Szansa wg fazy (ostatnia wartość dla dalszych faz);
+     * działa z przodu (`frontDeg`) i nie w trakcie ciosu, ogłuszenia ani przejścia fazy.
+     */
+    deflect: z
+      .object({
+        chance: z.array(z.number().finite().min(0).max(1)).min(1),
+        frontDeg: positive.max(360),
+        speedMult: positive,
+        damageMult: nonnegative,
+        spreadDeg: nonnegative,
+      })
+      .optional(),
+    /** Boss5: odskok w bok w pościgu (nietykalny); przerwa losowana z `cooldownS`. */
+    evade: z
+      .object({
+        cooldownS: z.tuple([positive, positive]).refine(([a, b]) => a <= b),
+        speedMps: positive,
+        distanceM: positive,
+      })
+      .optional(),
+    /** Boss5: klucz kwestii w `src/data/ui/bossLines.pl.json` (napisy i głos w walce). */
+    lines: z.string().min(1).optional(),
     /** Własny widok bossa zamiast modelu GLB (`scrapMech` — boss2, `mutant` — boss3, `infernex` — boss4). */
-    view: z.enum(['scrapMech', 'mutant', 'infernex']).optional(),
+    view: z.enum(['scrapMech', 'mutant', 'infernex', 'kane']).optional(),
     /**
      * Między wzorcami boss biegnie do celu: do `rangeM` albo najwyżej `maxS`. Cel ponad `highM`
      * jest poza zasięgiem ciosów: boss odchodzi na `retreatM` i tylko strzela albo wzywa wsparcie.
@@ -315,6 +401,10 @@ export const bossSchema = z
             'leap',
             'wave',
             'sweep',
+            'combo',
+            'dash',
+            'blink',
+            'rain',
           ].includes(p.kind),
         )
       )

@@ -80,6 +80,16 @@ const metroKinds = [
   'met_rubber_floor',
 ] as const;
 
+/** Szczyt w Tatrach (boss5): kafle od Codexa (public/assets/textures/summit), barwy płaskie. */
+const summitKinds = [
+  'nat_granite',
+  'nat_granite_snow',
+  'nat_pine',
+  'nat_pine_wood',
+  'nat_lichen',
+  'nat_snow',
+] as const;
+
 const goliatKinds = [
   'gol_floor',
   'gol_wall',
@@ -343,6 +353,7 @@ const portLooks = z
       ...commandKinds,
       ...blockKinds,
       ...goliatKinds,
+      ...summitKinds,
       ...clubKinds,
       ...junkKinds,
       ...fusionKinds,
@@ -378,6 +389,11 @@ const portLooks = z
         'gol_floor',
         'gol_wall',
         'gol_concrete',
+        'sum_granite',
+        'sum_grass',
+        'sum_scree',
+        'sum_snow',
+        'sum_pine',
         'bio_moss',
         'bio_path',
         'bio_bark',
@@ -387,7 +403,7 @@ const portLooks = z
         ...luxuryKinds,
         ...bioLabKinds,
         ...commandKinds,
-      ...blockKinds,
+        ...blockKinds,
         'brk_floor_epoxy',
         'brk_wall_block',
         'brk_tile',
@@ -454,8 +470,9 @@ export const urbanKinds = [
   ...luxuryKinds,
   ...bioLabKinds,
   ...commandKinds,
-      ...blockKinds,
+  ...blockKinds,
   ...goliatKinds,
+  ...summitKinds,
   ...clubKinds,
   ...junkKinds,
   ...fusionKinds,

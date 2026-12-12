@@ -18,15 +18,17 @@ const vec3 = z.object({ x: finite, y: finite, z: finite });
 const size2 = z.object({ w: positive, h: positive });
 
 export const setPieceSchema = z.discriminatedUnion('kind', [
-  z.object({
-    kind: z.literal('searchlight'),
-    blocksBullets: z.boolean().optional(),
-    position: vec3,
-    yaw: finite,
-    sweepRad: nonnegative.max(Math.PI),
-    tiltRad: positive.max(Math.PI / 2),
-    periodS: positive,
-  }).strict(),
+  z
+    .object({
+      kind: z.literal('searchlight'),
+      blocksBullets: z.boolean().optional(),
+      position: vec3,
+      yaw: finite,
+      sweepRad: nonnegative.max(Math.PI),
+      tiltRad: positive.max(Math.PI / 2),
+      periodS: positive,
+    })
+    .strict(),
   z.object({
     kind: z.literal('fusionReactor'),
     blocksBullets: z.boolean().optional(),
@@ -91,6 +93,12 @@ export const BLOCK_MATERIALS = [
   'res_dark_walnut',
   'res_nero_marble',
   'res_plush_carpet',
+  'nat_granite',
+  'nat_granite_snow',
+  'nat_pine',
+  'nat_pine_wood',
+  'nat_lichen',
+  'nat_snow',
   'gol_floor',
   'gol_wall',
   'gol_concrete',

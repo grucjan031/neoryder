@@ -5,7 +5,8 @@
     "lind": "dr Agata Lind",
     "scrapMech": "Stary mech bojowy Kurogane Arms",
     "goliat": "GOLIAT — obiekt zero",
-    "infernex": "INFERNEX — ognisty wirus"
+    "infernex": "INFERNEX — ognisty wirus",
+    "kane": "KANE — zbuntowany Rezonant"
   },
   "patternHelp": "boss pattern <rodzaj> — wymuś zapowiedź ataku wybranego bossa",
   "patternInvalid": "Podaj dostępny wzorzec i poczekaj na koniec przejścia fazy lub ogłuszenia.",
@@ -21,5 +22,10 @@
   "leap": "Skok — wyjdź z kręgu",
   "wave": "Fala Rezonansu — skacz",
   "swipe": "Cios — odskocz",
-  "sweep": "Strumień ognia — schowaj się za kolumną"
+  "sweep": "Strumień ognia — schowaj się za kolumną",
+  "combo": "Seria cięć — paruj pierwsze, przed ostatnim uskocz",
+  "dash": "Doskoki — uskakuj w bok",
+  "blink": "Zniknął — odwróć się i paruj",
+  "rain": "Kolce Rezonansu — nie stój w miejscu",
+  "lightning": "Błyskawica Rezonansu — schowaj się za skałą"
 }

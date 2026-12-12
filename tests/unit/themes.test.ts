@@ -56,13 +56,14 @@ it('waliduje oba motywy, zachowuje white i odrzuca niepoprawne parametry', () =>
     'scrapyard',
     'simulation',
     'squat',
+    'summit',
     'terminal',
     'white',
   ]);
   for (const theme of themeDefinitions.values())
     expect(themeSchema.safeParse(theme).success).toBe(true);
   const white = themeDefinitions.get('white')!;
-  // Pola niezależne od motywu: reaktor, stożki kamer M16 i oprawa areny symulacji.
+  // Pola niezależne od motywu: reaktor, stożki kamer M16, oprawa areny symulacji i bossów.
   const {
     fusionReactor,
     stealthCone,
@@ -71,6 +72,7 @@ it('waliduje oba motywy, zachowuje white i odrzuca niepoprawne parametry', () =>
     scrapMech,
     mutant,
     infernex,
+    kane,
     ...themeDefaults
   } = defaults;
   expect(white.render).toEqual(themeDefaults);
@@ -81,6 +83,7 @@ it('waliduje oba motywy, zachowuje white i odrzuca niepoprawne parametry', () =>
   expect(tuning.render.scrapMech).toBe(scrapMech);
   expect(tuning.render.mutant).toBe(mutant);
   expect(tuning.render.infernex).toBe(infernex);
+  expect(tuning.render.kane).toBe(kane);
   expect(() => loadThemeDefinitions([white, white])).toThrow('Powtórzony');
   expect(
     themeSchema.safeParse({ ...white, rain: { ...white.rain, density: 2 } })

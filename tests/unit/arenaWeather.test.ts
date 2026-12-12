@@ -98,7 +98,7 @@ describe('pogoda z danych', () => {
       'bioLab',
       'biosphere',
       'blackmarket',
-    'block',
+      'block',
       'bulwarNightMarket',
       'bulwarStationNight',
       'clearNight',
@@ -124,6 +124,7 @@ describe('pogoda z danych', () => {
       'snow',
       'squat',
       'storm',
+      'summitFog',
       'terminal',
       'vektorium',
     ]);
