@@ -1,4 +1,4 @@
-import { box, Q, COLOR, vec } from './_run3Kit.mjs';
+import { box, prop, Q, COLOR, vec } from './_run3Kit.mjs';
 import { panel, rooms } from './_run6Kit.mjs';
 import { topAt, verticalRange } from '../lib/geometry.mjs';
 
@@ -133,9 +133,9 @@ export function dress(k, p) {
     [20, 1],
   ])
     chest(k, x, z);
-  chest(k, 7.05, 28.45);
-  k.deco('bw_targ_crate_stack', 7.05, 1.005, 28.45, 0, 0.7);
-  box(k, 7.05, 1.53, 28.45, 0.84, 1.05, 0.63, 'metal', { visible: false });
+  prop(k, 'trm_crate_secure', 7.05, 28.45, 0, 0);
+  k.deco('bw_targ_crate_stack', 7.05, 1.03, 28.45, 0, 0.7);
+  box(k, 7.05, 1.555, 28.45, 0.84, 1.05, 0.63, 'metal', { visible: false });
   for (const [id, x, y, z, w, h, t, mount] of eggs) {
     if (t === null) {
       box(k, x, y - 0.03, z, w + 0.04, 0.05, h + 0.04, 'wood');
@@ -474,11 +474,11 @@ const ACCENTS = [
     ],
   ],
 ];
+/** Skrzynia towaru: prawdziwy model zamiast gołego prostopadłościanu, wariant z pozycji. */
+const CHESTS = ['trm_crate_bio', 'city_crates', 'bw_targ_crate_stack'];
 export function chest(k, x, z) {
-  box(k, x, 0.48, z, 1.06, 0.96, 0.77, 'wood');
-  box(k, x, 0.98, z, 1.1, 0.05, 0.81, 'metal');
-  for (const dx of [-0.36, 0.36])
-    box(k, x + dx, 0.49, z, 0.08, 0.97, 0.8, 'trim');
+  const i = Math.abs(Math.round(x * 7 + z * 13)) % CHESTS.length;
+  prop(k, CHESTS[i], x, z, 0, Math.abs(Math.round(x * 3 + z)) % 2 ? 0 : 2);
 }
 export function city(k) {
   for (const [i, [x, z, h, w]] of [
