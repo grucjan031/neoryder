@@ -151,7 +151,7 @@ function hall(k) {
   against(k, 'hall', 'w', 6.4, 'bw_info_totem');
   put(k, 'bw_planter_bio', -5, 0, 8, 0);
   wallDeco(k, 'hall', 'n', 5.4, 'brc_vine_wall_tall');
-  wallDeco(k, 'hall', 'n', -5.8, 'brc_fungus_wall');
+  wallDeco(k, 'hall', 'n', -3.7, 'brc_fungus_wall'); // poza drzwiami do próbek (x -7.5..-5.5)
   for (const z of [4, 12]) box(k, 0, BIG - 0.5, z, 15.6, 0.3, 0.3, 'bio_frame', { ceiling: true, walkable: false });
   wallDecal(k, 'hall', 'e', 6, 2.4, 'bio_hazard_sign', 1.2, 0.8);
   wallDecal(k, 'hall', 'w', 9.6, 3.6, 'bio_nature_way', 5, 2.5);
@@ -273,7 +273,7 @@ function samples(k) {
   decal(k, 'oil_stain', -11.4, 0.01, -1.2, 1.8, 1.4, 0.7, 'floor', 0.8);
   k.deco('brc_fungus_b', -10.2, 0, -4.4, 0.2);
   k.deco('blk_shards', -10.6, 0.01, -1.4, 0.5);
-  wallDeco(k, 'samples', 'n', -14.6, 'brc_vine_wall');
+  against(k, 'samples', 'n', -14.7, 'brc_root_pipes', { collide: true, gap: 0 }); // pnącze 3,7 m zachodziło na drzwi
   wallDeco(k, 'samples', 'n', -10.4, 'brc_fungus_wall');
   wallDeco(k, 'samples', 's', -10.4, 'brc_vine_wall');
   hang(k, -12.4, 0.4, H, 0.8);

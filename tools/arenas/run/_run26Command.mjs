@@ -383,7 +383,7 @@ function servers(k) {
   const rack = ['lab_cryo_server_rack', 'off_office_server_rack'];
   for (let i = 0; i < 10; i++) {
     const x = -28.8 + i * 1.5;
-    put(k, rack[i % 2], x, YB, -7.2, 0);
+    if (x < -22.2 || x > -17.8) put(k, rack[i % 2], x, YB, -7.2, 0); // wolne drzwi serwerowni (x -21.1..-18.9)
     if (x < -23 || x > -21) put(k, rack[(i + 1) % 2], x, YB, 3.4, PI);
   }
   for (const x of [-26, -20, -14]) put(k, 'trm_control_cabinet', x, YB, -2.6, Q);

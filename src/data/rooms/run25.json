@@ -2741,6 +2741,21 @@
       "walkable": false
     },
     {
+      "material": "metal",
+      "position": {
+        "x": -14.699349999999999,
+        "y": 1.6,
+        "z": -5.5869
+      },
+      "size": {
+        "x": 1.2287,
+        "y": 3.2,
+        "z": 0.5262
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
       "ceiling": true,
       "material": "light_white",
       "position": {
@@ -5945,7 +5960,7 @@
     {
       "model": "brc_fungus_wall",
       "position": {
-        "x": -5.8,
+        "x": -3.7,
         "y": 0,
         "z": -5.7223
       },
@@ -6636,11 +6651,11 @@
       "yaw": 0.5
     },
     {
-      "model": "brc_vine_wall",
+      "model": "brc_root_pipes",
       "position": {
-        "x": -14.6,
+        "x": -14.7,
         "y": 0,
-        "z": -5.7689
+        "z": -5.8368
       },
       "yaw": 0
     },

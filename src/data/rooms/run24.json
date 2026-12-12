@@ -4851,7 +4851,7 @@
     {
       "material": "metal",
       "position": {
-        "x": 24,
+        "x": 25.3,
         "y": 1.11,
         "z": 6.8
       },
@@ -9271,7 +9271,7 @@
     {
       "model": "lux_scaffold",
       "position": {
-        "x": 24,
+        "x": 25.3,
         "y": 0,
         "z": 6.8
       },

@@ -347,7 +347,7 @@ function familyFlat(k) {
 }
 
 function renovation(k) {
-  put(k, 'lux_scaffold', 24, 0, 6.8, 0);
+  put(k, 'lux_scaffold', 25.3, 0, 6.8, 0); // obok drzwi (x 21.8..23.2), nie przed nimi
   put(k, 'lux_ladder', 20, 0, -2, 0.4);
   k.deco('lux_paint_cans', 22.6, 0, 1, 0.3);
   k.deco('lux_plastic_sheet', 26.5, 0, -0.4, Q);
