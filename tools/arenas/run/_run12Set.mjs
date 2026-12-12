@@ -193,6 +193,9 @@ export function studio(k) {
     k.light(x, 4.35, z, col, 32, 14);
   // Podgląd emisji na tylnej ścianie: tło za operatorem nie znika w czerni.
   plaque(k, 'live', -8, 3.1, 3.7, 4.4, 2.2, 2);
+  // Kolumny odsłuchowe po bokach planu i krzesło drugiego prowadzącego.
+  for (const [x, yaw] of [[-14.2, 0.45], [7.3, -0.45]]) prop(k, 'dc_speaker', x, -17.2, 0, 0, { rotation: vec(0, yaw, 0) });
+  prop(k, 'off_office_chair', -4.7, -15.7, 0, 0);
   return screens;
 }
 
