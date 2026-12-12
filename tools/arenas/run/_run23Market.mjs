@@ -133,7 +133,8 @@ function market(k) {
   }
   for (const [x, z] of [[-3.5, -2.5], [3.5, -2.5], [-3.5, 4.5], [3.5, 4.5]]) {
     box(k, x, HALL_H / 2, z, 0.8, HALL_H, 0.8, 'concrete', still);
-    decal(k, 'blm_tag_a', x + 0.41, 1.4, z, 1.6, 0.8, Q, 'wall', 0.9);
+    // Filar ma 0,8 m: tag mieści się na jego ścianie.
+    decal(k, 'blm_tag_a', x + 0.41, 1.4, z, 0.76, 0.38, Q, 'wall', 0.9);
   }
   // Rząd północny stoisk (front na południe), rząd południowy (front na północ), wysepki pośrodku.
   const north = [
@@ -323,7 +324,7 @@ function entry(k) {
   against(k, 'entry', 's', -18.4, 'bw_targ_shrine');
   k.deco('city_trash_bags', -15.6, 0, 21.2, 0.8);
   k.deco('ab_cardboard_scatter', -22.4, 0, 21.0, 0.2);
-  wallDecal(k, 'entry', 'n', -22.9, 2.2, 'blm_tag_a', 2.6, 1.7);
+  wallDecal(k, 'entry', 'n', -23.4, 2.2, 'blm_tag_a', 2.6, 1.7);
   wallDecal(k, 'entry', 'e', 19.6, 1.8, 'blm_iskra_lives', 1.2, 0.6);
   wallNeon(k, 'entry', 'n', -18.6, 3.0, 'open', 1.6, 0.6, COLOR.amber, 0.25);
   ceilingRow(k, 'entry', [[-18.5, 15.2, 'amber', 3], [-19, 19.2, 'warm', 2.4], [-16, 17.6, 'amber', 2.4, true]]);
@@ -378,7 +379,7 @@ function storage(k) {
   k.deco('trm_agv', -4, 0, -16.4, 0.6);
   k.deco('blk_bags', -9.4, 0, -14.2, 0.8);
   k.deco('ab_cardboard_scatter', -8.4, 0, -16.4, 0.2);
-  wallDecal(k, 'storage', 's', -3, 2.1, 'blm_tag_a', 3, 1.5);
+  wallDecal(k, 'storage', 's', -2.7, 2.1, 'blm_tag_a', 3, 1.5);
   wallNeon(k, 'storage', 's', -10.4, 2.8, 'warsztat', 1.8, 0.5, COLOR.amber, 0.2);
   decal(k, 'trm_kurogane_stencil', -2, 0.55, -13.08, 1.1, 0.55, 0.1);
   ceilingRow(k, 'storage', [[-9, -17, 'amber', 3], [-2.5, -16, 'warm', 2.4, true], [-9, -11.6, 'warm', 3], [-2, -11.4, 'amber', 2.6]]);
@@ -523,7 +524,7 @@ function beds(k) {
   put(k, 'blk_floor_lamp', 19.4, 0, 13.4, 0);
   put(k, 'mall_trash_bin', 15.6, 0, 21.2, 0.2);
   k.deco('blk_bags', 24.4, 0, 18.2, 0.5);
-  wallDecal(k, 'beds', 'w', 15.4, 1.8, 'blm_tag_a', 2.6, 1.3);
+  wallDecal(k, 'beds', 'w', 14.7, 1.8, 'blm_tag_a', 2.6, 1.3);
   wallNeon(k, 'beds', 'n', 25.2, 2.8, 'hotel', 1.8, 0.6, COLOR.amber, 0.3);
   ceilingRow(k, 'beds', [[18.5, 16.6, 'amber', 3], [24.6, 18.4, 'warm', 2.4, true], [18.5, 13.4, 'warm', 2.6], [24.6, 13.2, 'amber', 2.4]]);
   bulb(k, 18, LOW_H, 17, COLOR.warm, 3, 6, { pattern: 'buzz', strength: 0.3 });

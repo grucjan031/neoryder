@@ -247,7 +247,7 @@ function luxApartment(k) {
   k.deco('blk_rug_mat', -18.6, 0.01, -16.6, Q);
   k.deco('lux_suitcase', -20, 0, -9.4, 0.4);
   k.deco('blk_papers', -16, 0, -15, 2);
-  decal(k, 'lux_resident_art', -14.6, 1.9, -6.17, 1.1, 1.5, PI);
+  decal(k, 'lux_resident_art', -14.95, 1.9, -6.17, 1.1, 1.5, PI);
   against(k, 'lux', 'e', -7.9, 'res_wine_rack_wall');
   against(k, 'lux', 's', -16.6, 'res_decor_shelf');
   put(k, 'res_ottoman', -23.4, 0, -10.8, 0.4);
@@ -325,7 +325,7 @@ function familyFlat(k) {
   k.deco('blk_rug_mat', 21, 0.01, -12, 0.2);
   k.deco('blk_shoes', 11.4, 0, -7.2, 0.3);
   k.deco('lux_suitcase', 18.8, 0, -8, 3.1);
-  decal(k, 'lux_evac_alert', 12.5, 1.5, -6.18, 1.3, 0.73, PI);
+  decal(k, 'lux_evac_alert', 12.05, 1.5, -6.18, 1.3, 0.73, PI);
   against(k, 'family', 's', 20.6, 'res_tv_acoustic_wall', { collide: true });
   put(k, 'res_coffee_table_marble', 20.5, 0, -15.2, 0);
   against(k, 'family', 'n', 13.2, 'res_dining_credenza');
@@ -470,7 +470,7 @@ function corridor(k) {
   put(k, 'lux_smart_lock', 17.85, 0, 3.4, -Q);
   against(k, 'corridor', 'w', -3, 'res_ficus_planter');
   put(k, 'mall_bench', 13, 0, 7.4, PI);
-  for (const [x, z, yaw] of [[8.17, -3, Q], [8.17, 5.6, Q]]) decal(k, 'lux_resident_art', x, 1.8, z, 0.9, 1.2, yaw);
+  for (const [x, z, yaw] of [[8.17, -3, Q], [8.17, 5.75, Q]]) decal(k, 'lux_resident_art', x, 1.8, z, 0.9, 1.2, yaw);
   against(k, 'corridor', 'e', -4.3, 'res_decor_shelf');
   against(k, 'corridor', 'e', 5.0, 'res_foyer_console');
   decal(k, 'lux_resident_art', 17.835, 2.3, 5.0, 0.9, 1.0, -Q);
@@ -497,7 +497,7 @@ function admin(k) {
   against(k, 'admin', 'e', 12.5, 'off_filing_cabinet');
   put(k, 'off_office_planter', 26.4, 0, 19.2, 0);
   put(k, 'off_office_chair', 21, 0, 17.4, 0.4);
-  decal(k, 'lux_monitoring', 24, 2.4, 8.33, 2.2, 1.24, 0);
+  decal(k, 'lux_monitoring', 24.3, 2.4, 8.33, 2.2, 1.24, 0);
   decal(k, 'lux_surveillance_doc', 18.165, 1.4, 17.6, 0.36, 0.48, Q);
   against(k, 'admin', 's', 23.6, 'off_office_printer');
   against(k, 'admin', 's', 28.6, 'off_coffee_machine');

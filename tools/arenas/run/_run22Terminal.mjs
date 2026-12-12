@@ -303,7 +303,8 @@ function control(k) {
   against(k, 'control', 'e', 15, 'off_desk_pod');
   put(k, 'off_office_chair', 3.4, 0, 15, Q);
   against(k, 'control', 'e', 22.6, 'lab_locker_bank');
-  for (const z of [13.2, 16.2]) {
+  // Między z 15,8 a 18,2 są drzwi: drugi terminal na pełnej ścianie za nimi.
+  for (const z of [13.2, 19.6]) {
     against(k, 'control', 'w', z, 'wh_wall_terminal', { y: 1.0, collide: false });
     wallDecal(k, 'control', 'w', z, 1.55, z === 13.2 ? 'trm_screen_manifest' : 'trm_screen_alert', 0.95, 0.6);
   }
@@ -394,7 +395,7 @@ function checkpoint(k) {
   against(k, 'checkpoint', 'w', 13.2, 'res_cctv_monitor_wall', { y: 0.2, collide: false });
   put(k, 'off_office_chair', -14.4, 0, 12, 0.4);
   against(k, 'checkpoint', 'e', 21.6, 'lab_locker_bank');
-  wallDecal(k, 'checkpoint', 'n', -18, 3.0, 'trm_kurogane_stencil', 3.6, 1.8);
+  wallDecal(k, 'checkpoint', 'n', -18, 3.3, 'trm_kurogane_stencil', 3.6, 1.8);
   // Kolejka do bramek, poczekalnia, bagaż podróżnych.
   for (const x of [-20.6, -15.4]) put(k, 'bw_stn_queue_post_set', x, 0, 22.4, Q);
   against(k, 'checkpoint', 'e', 18.9, 'bw_stn_waiting_seats');
