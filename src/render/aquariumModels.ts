@@ -81,10 +81,14 @@ export class AquariumModel {
     sy: number,
     sz: number,
     rz = 0,
+    tiny = false,
   ): void {
     const small = Math.min(sx, sy, sz) < 0.045;
     this.add(
-      new SphereGeometry(1, small ? 8 : 14, small ? 5 : 9),
+      // Oczy i polipy poniżej 2 cm: dwudziestościan zamiast sfery.
+      tiny || Math.max(sx, sy, sz) < 0.02
+        ? new IcosahedronGeometry(1, 0)
+        : new SphereGeometry(1, small ? 8 : 14, small ? 5 : 9),
       color,
       x,
       y,
@@ -239,10 +243,13 @@ function eyes(
   z: number,
   r: number,
   iris = '#d8c58e',
+  /** Ryba ławicowa: oko ma kilka milimetrów — tęczówka i źrenica z rzadszej siatki, bez blasku. */
+  simple = false,
 ): void {
   for (const side of [-1, 1]) {
-    m.ellipsoid(iris, x, y, z * side, r * 1.28, r * 1.28, r * 0.48);
-    m.ellipsoid(INK, x + r * 0.06, y, (z + r * 0.34) * side, r * 0.92, r * 0.92, r * 0.44);
+    m.ellipsoid(iris, x, y, z * side, r * 1.28, r * 1.28, r * 0.48, 0, simple);
+    m.ellipsoid(INK, x + r * 0.06, y, (z + r * 0.34) * side, r * 0.92, r * 0.92, r * 0.44, 0, simple);
+    if (simple) continue;
     m.ellipsoid(
       MILK,
       x + r * 0.28,
@@ -622,7 +629,7 @@ export function aquariumAnimal(
         [0.48, -0.004, 0.072, 0.034],
         [0.58, -0.008, 0.016, 0.012],
       ],
-      10,
+      8,
       (_x, up) => (up > 0.48 ? NAVY : up > 0.08 ? color : MILK),
     );
     m.finPoly(
@@ -645,7 +652,7 @@ export function aquariumAnimal(
       ],
       0.009,
     );
-    eyes(m, 0.40, 0.025, 0.042, 0.024);
+    eyes(m, 0.40, 0.025, 0.042, 0.024, undefined, true);
   } else if (species === 'reef') {
     buildTang(m, color);
   } else if (species === 'wrasse') {
@@ -982,7 +989,8 @@ export function aquariumAnimal(
         0.24 - j * (0.115 + 0.014 * (i % 3)),
         Math.sin(a) * (0.34 + Math.cos(j * 0.8 + a) * 0.07),
       ]);
-      tube(m, i % 3 ? color : MILK, path, i % 3 ? 0.012 : 0.018, 9);
+      // Czułki mają 1–2 cm średnicy: trzy boki rury wystarczą.
+      tube(m, i % 3 ? color : MILK, path, i % 3 ? 0.012 : 0.018, 9, 3);
     }
   }
   return m.finish();
@@ -1080,10 +1088,10 @@ export function* habitatDecorations(
           ],
           0.052 * h,
           4,
-          5,
+          4,
           (_vx, vy) => Math.max(0, (vy - base) / Math.max(0.4, h)) * 0.025,
         );
-        m.ellipsoid(MILK, tipX, topY, tipZ, 0.055 * h, 0.065 * h, 0.055 * h);
+        m.ellipsoid(MILK, tipX, topY, tipZ, 0.055 * h, 0.065 * h, 0.055 * h, 0, true);
         for (const fork of [-1, 1]) {
           const fAz = az + fork * 0.55;
           const fx = midX + Math.cos(fAz) * spread * 0.46;
@@ -1098,10 +1106,10 @@ export function* habitatDecorations(
             ],
             0.034 * h,
             3,
-            5,
+            4,
             (_vx, vy) => Math.max(0, (vy - base) / Math.max(0.4, h)) * 0.03,
           );
-          m.ellipsoid(MILK, fx, fy, fz, 0.04 * h, 0.048 * h, 0.04 * h);
+          m.ellipsoid(MILK, fx, fy, fz, 0.04 * h, 0.048 * h, 0.04 * h, 0, true);
         }
       }
     } else if (type === 3) {
@@ -1160,7 +1168,7 @@ export function* habitatDecorations(
           ],
           scaleH * 0.042,
           4,
-          5,
+          4,
           (_vx, vy) => Math.pow(Math.max(0, (vy - base) / scaleH), 1.3) * 0.18,
         );
       }
