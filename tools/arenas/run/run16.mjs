@@ -30,6 +30,11 @@ export default function generate() {
     [-6.5, P, 15.6],
   ])
     k.arena.floorSpawn(vec(x, y, z));
+  // Zagrożenia (audyt map): cele Pchnięcia, beczki do detonacji grup, łuki z uszkodzonych instalacji.
+  k.hazards.push(
+    { id: 'transformer-arc', kind: 'electric_field', position: { x: -6.85, y: -4, z: -16.3 }, size: { x: 2.2, y: 2, z: 2.2 }, cycle: { onS: 2.6, offS: 2.4 } },
+    { id: 'rack-arc', kind: 'electric_field', position: { x: 3, y: -4, z: -18.3 }, size: { x: 1.8, y: 2, z: 1.8 }, cycle: { onS: 2.2, offS: 3 } },
+  );
   k.finish({
     zones: [
       ['Hala południowa', R(-16, 16, 14, 28), 'interior'],

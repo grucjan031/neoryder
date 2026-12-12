@@ -19,6 +19,12 @@ export default function generate() {
     [-13, -2], [13, -3], [23, 0], [-24, 11], [-13, 12], [-4, -9], [10, 16], [24, 15],
   ])
     k.arena.floorSpawn(vec(x, 0, z));
+  // Zagrożenia (audyt map): cele Pchnięcia, beczki do detonacji grup, łuki z uszkodzonych instalacji.
+  k.hazards.push(
+    { id: 'tech-room-arc', kind: 'electric_field', position: { x: -11, y: 1, z: 16.85 }, size: { x: 2.2, y: 2, z: 2.2 }, cycle: { onS: 2.6, offS: 2.4 } },
+    { id: 'renovation-solvent', kind: 'explosive_barrel', position: { x: 24, y: 0, z: 5.8 } },
+    { id: 'renovation-paint', kind: 'explosive_barrel', position: { x: 26.68, y: 0, z: 3.08 } },
+  );
   k.finish({
     zones: Object.values(ROOMS).map(({ r, name }) => [name, R(...r), 'interior']),
     points: [

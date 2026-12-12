@@ -35,6 +35,12 @@ export default function generate() {
     [-12, 2, -6],
   ])
     k.arena.floorSpawn(vec(x, Y[lv], z));
+  // Zagrożenia (audyt map): cele Pchnięcia, beczki do detonacji grup, łuki z uszkodzonych instalacji.
+  k.hazards.push(
+    { id: 'fire-gas-bottle', kind: 'explosive_barrel', position: { x: -21, y: 0, z: -7 } },
+    { id: 'top-floor-gas', kind: 'explosive_barrel', position: { x: 13.98, y: 7.2, z: -10.88 } },
+    { id: 'torn-cable-arc', kind: 'electric_field', position: { x: 22.66, y: 1, z: 4.85 }, size: { x: 1.8, y: 2, z: 1.8 }, cycle: { onS: 2.4, offS: 2.8 } },
+  );
   k.finish({
     zones: [
       ['Klatka schodowa', R(-24, -12, 2.4, 12), 'interior'],

@@ -34531,6 +34531,53 @@
       }
     }
   ],
+  "hazards": [
+    {
+      "cycle": {
+        "offS": 2.6,
+        "onS": 2.6
+      },
+      "id": "calibration-booth-arc",
+      "kind": "electric_field",
+      "position": {
+        "x": 6.7,
+        "y": 1,
+        "z": 4.7
+      },
+      "size": {
+        "x": 2.2,
+        "y": 2,
+        "z": 2.2
+      }
+    },
+    {
+      "cycle": {
+        "offS": 2.8,
+        "onS": 2.4
+      },
+      "id": "surveillance-console-arc",
+      "kind": "electric_field",
+      "position": {
+        "x": 2.4,
+        "y": 1,
+        "z": -37.25
+      },
+      "size": {
+        "x": 2.2,
+        "y": 2,
+        "z": 2.2
+      }
+    },
+    {
+      "id": "infirmary-oxygen",
+      "kind": "explosive_barrel",
+      "position": {
+        "x": 14.8,
+        "y": 0,
+        "z": -36.6
+      }
+    }
+  ],
   "id": "run11",
   "lights": [
     {

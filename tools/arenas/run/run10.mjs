@@ -68,6 +68,12 @@ export default function generate() {
       size: vec(4, 3, 1),
     })),
   });
+  // Zagrożenia (audyt map): cele Pchnięcia, beczki do detonacji grup, łuki z uszkodzonych instalacji.
+  k.hazards.push(
+    { id: 'forklift-fuel', kind: 'explosive_barrel', position: { x: 7.25, y: 0, z: 22.5 } },
+    { id: 'container-fuel', kind: 'explosive_barrel', position: { x: -6.5, y: 0, z: -26.25 } },
+    { id: 'office-rack-arc', kind: 'electric_field', position: { x: -26.75, y: 5.2, z: -37.6 }, size: { x: 2.2, y: 2, z: 2.2 }, cycle: { onS: 2.8, offS: 2.4 } },
+  );
   k.finish({
     points: [
       ['A', 0, 0, 3],

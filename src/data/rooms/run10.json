@@ -23892,6 +23892,44 @@
       }
     }
   ],
+  "hazards": [
+    {
+      "id": "forklift-fuel",
+      "kind": "explosive_barrel",
+      "position": {
+        "x": 7.25,
+        "y": 0,
+        "z": 22.5
+      }
+    },
+    {
+      "id": "container-fuel",
+      "kind": "explosive_barrel",
+      "position": {
+        "x": -6.5,
+        "y": 0,
+        "z": -26.25
+      }
+    },
+    {
+      "cycle": {
+        "offS": 2.4,
+        "onS": 2.8
+      },
+      "id": "office-rack-arc",
+      "kind": "electric_field",
+      "position": {
+        "x": -26.75,
+        "y": 5.2,
+        "z": -37.6
+      },
+      "size": {
+        "x": 2.2,
+        "y": 2,
+        "z": 2.2
+      }
+    }
+  ],
   "id": "run10",
   "lights": [
     {

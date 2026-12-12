@@ -52,6 +52,12 @@ export default function generate() {
   ]) {
     k.arena.floorSpawn(vec(x, 0, z));
   }
+  // Zagrożenia (audyt map): cele Pchnięcia, beczki do detonacji grup, łuki z uszkodzonych instalacji.
+  k.hazards.push(
+    { id: 'calibration-booth-arc', kind: 'electric_field', position: { x: 6.7, y: 1, z: 4.7 }, size: { x: 2.2, y: 2, z: 2.2 }, cycle: { onS: 2.6, offS: 2.6 } },
+    { id: 'surveillance-console-arc', kind: 'electric_field', position: { x: 2.4, y: 1, z: -37.25 }, size: { x: 2.2, y: 2, z: 2.2 }, cycle: { onS: 2.4, offS: 2.8 } },
+    { id: 'infirmary-oxygen', kind: 'explosive_barrel', position: { x: 14.8, y: 0, z: -36.6 } },
+  );
   k.finish({
     zones: [
       ['Aula', hall, 'open'],

@@ -19,6 +19,12 @@ export default function generate() {
     [-7, YB, -19], [8.6, YB, -18], [-25, YB, -13], [-23, YB, -1], [20, YB, -13], [22, YB, -3], [-7.5, YB, -20.5],
   ])
     k.arena.floorSpawn(vec(x, y, z));
+  // Zagrożenia (audyt map): cele Pchnięcia, beczki do detonacji grup, łuki z uszkodzonych instalacji.
+  k.hazards.push(
+    { id: 'ops-server-arc', kind: 'electric_field', position: { x: -27.3, y: -3.8, z: 1.65 }, size: { x: 2.2, y: 2, z: 2.2 }, cycle: { onS: 2.6, offS: 2.4 } },
+    { id: 'armory-charge', kind: 'explosive_barrel', position: { x: 13.6, y: 0, z: -20.58 } },
+    { id: 'monitoring-rack-arc', kind: 'electric_field', position: { x: -24, y: 1, z: 8.58 }, size: { x: 2.2, y: 2, z: 2.2 }, cycle: { onS: 2.4, offS: 2.8 } },
+  );
   k.finish({
     zones: Object.values(ROOMS).map(({ r, name }) => [name, R(...r), 'interior']),
     points: [

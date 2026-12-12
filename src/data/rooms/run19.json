@@ -9444,6 +9444,44 @@
       "widthM": 2.8
     }
   ],
+  "hazards": [
+    {
+      "cycle": {
+        "offS": 2.6,
+        "onS": 2.6
+      },
+      "id": "pod-irrigation-arc",
+      "kind": "electric_field",
+      "position": {
+        "x": 3.26,
+        "y": 1,
+        "z": -25.17
+      },
+      "size": {
+        "x": 2.2,
+        "y": 2,
+        "z": 2.2
+      }
+    },
+    {
+      "cycle": {
+        "offS": 2.8,
+        "onS": 2.4
+      },
+      "id": "pod-irrigation-arc-w",
+      "kind": "electric_field",
+      "position": {
+        "x": -20.6,
+        "y": 1,
+        "z": -15.53
+      },
+      "size": {
+        "x": 2.2,
+        "y": 2,
+        "z": 2.2
+      }
+    }
+  ],
   "hideSpots": [
     {
       "x": 9.699999999999998,

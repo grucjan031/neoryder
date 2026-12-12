@@ -11359,6 +11359,62 @@
       }
     }
   ],
+  "hazards": [
+    {
+      "cycle": {
+        "offS": 2.4,
+        "onS": 2.6
+      },
+      "id": "generator-arc",
+      "kind": "electric_field",
+      "position": {
+        "x": 25.05,
+        "y": 1,
+        "z": -16.8
+      },
+      "size": {
+        "x": 2.2,
+        "y": 2,
+        "z": 2.2
+      }
+    },
+    {
+      "cycle": {
+        "offS": 2.8,
+        "onS": 2.4
+      },
+      "id": "repair-generator-arc",
+      "kind": "electric_field",
+      "position": {
+        "x": 17.4,
+        "y": 1,
+        "z": 8.65
+      },
+      "size": {
+        "x": 2.2,
+        "y": 2,
+        "z": 2.2
+      }
+    },
+    {
+      "id": "smuggler-fuel",
+      "kind": "explosive_barrel",
+      "position": {
+        "x": -26.48,
+        "y": 0,
+        "z": 7.75
+      }
+    },
+    {
+      "id": "tunnel-fuel",
+      "kind": "explosive_barrel",
+      "position": {
+        "x": -23.85,
+        "y": 0,
+        "z": -13.72
+      }
+    }
+  ],
   "hideSpots": [
     {
       "x": -26.6,

@@ -10805,6 +10805,44 @@
       }
     }
   ],
+  "hazards": [
+    {
+      "id": "fire-gas-bottle",
+      "kind": "explosive_barrel",
+      "position": {
+        "x": -21,
+        "y": 0,
+        "z": -7
+      }
+    },
+    {
+      "id": "top-floor-gas",
+      "kind": "explosive_barrel",
+      "position": {
+        "x": 13.98,
+        "y": 7.2,
+        "z": -10.88
+      }
+    },
+    {
+      "cycle": {
+        "offS": 2.8,
+        "onS": 2.4
+      },
+      "id": "torn-cable-arc",
+      "kind": "electric_field",
+      "position": {
+        "x": 22.66,
+        "y": 1,
+        "z": 4.85
+      },
+      "size": {
+        "x": 1.8,
+        "y": 2,
+        "z": 1.8
+      }
+    }
+  ],
   "hideSpots": [
     {
       "x": -23,

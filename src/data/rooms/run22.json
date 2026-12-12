@@ -8799,6 +8799,53 @@
       }
     }
   ],
+  "hazards": [
+    {
+      "cycle": {
+        "offS": 2.4,
+        "onS": 2.6
+      },
+      "id": "junction-arc",
+      "kind": "electric_field",
+      "position": {
+        "x": -21.61,
+        "y": 1,
+        "z": -21
+      },
+      "size": {
+        "x": 2.2,
+        "y": 2,
+        "z": 2.2
+      }
+    },
+    {
+      "id": "generator-fuel",
+      "kind": "explosive_barrel",
+      "position": {
+        "x": -20.4,
+        "y": 0,
+        "z": -12.4
+      }
+    },
+    {
+      "cycle": {
+        "offS": 2.8,
+        "onS": 2.4
+      },
+      "id": "junction-arc-w",
+      "kind": "electric_field",
+      "position": {
+        "x": -31.2,
+        "y": 1,
+        "z": -21.8
+      },
+      "size": {
+        "x": 2.2,
+        "y": 2,
+        "z": 2.2
+      }
+    }
+  ],
   "hideSpots": [
     {
       "x": -22.6,

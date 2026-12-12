@@ -10708,6 +10708,26 @@
       }
     }
   ],
+  "hazards": [
+    {
+      "cycle": {
+        "offS": 2.6,
+        "onS": 2.6
+      },
+      "id": "server-aisle-arc",
+      "kind": "electric_field",
+      "position": {
+        "x": -12.45,
+        "y": -5,
+        "z": 6.2
+      },
+      "size": {
+        "x": 2.2,
+        "y": 2,
+        "z": 2.2
+      }
+    }
+  ],
   "id": "run17",
   "lights": [
     {

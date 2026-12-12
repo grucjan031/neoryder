@@ -24376,6 +24376,53 @@
       }
     }
   ],
+  "hazards": [
+    {
+      "cycle": {
+        "offS": 2.6,
+        "onS": 2.6
+      },
+      "id": "flooded-sanitary-arc",
+      "kind": "electric_field",
+      "position": {
+        "x": -22.19,
+        "y": 1,
+        "z": -19.4
+      },
+      "size": {
+        "x": 2.2,
+        "y": 2,
+        "z": 2.2
+      }
+    },
+    {
+      "cycle": {
+        "offS": 2.8,
+        "onS": 2.4
+      },
+      "id": "gallery-sanitary-arc",
+      "kind": "electric_field",
+      "position": {
+        "x": 22.19,
+        "y": 5.8,
+        "z": -19.4
+      },
+      "size": {
+        "x": 2.2,
+        "y": 2,
+        "z": 2.2
+      }
+    },
+    {
+      "id": "mess-gas",
+      "kind": "explosive_barrel",
+      "position": {
+        "x": -5.8,
+        "y": 0,
+        "z": -10
+      }
+    }
+  ],
   "id": "run14",
   "inmates": [
     {

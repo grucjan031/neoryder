@@ -9275,6 +9275,44 @@
       }
     }
   ],
+  "hazards": [
+    {
+      "cycle": {
+        "offS": 2.4,
+        "onS": 2.6
+      },
+      "id": "transformer-arc",
+      "kind": "electric_field",
+      "position": {
+        "x": -6.85,
+        "y": -4,
+        "z": -16.3
+      },
+      "size": {
+        "x": 2.2,
+        "y": 2,
+        "z": 2.2
+      }
+    },
+    {
+      "cycle": {
+        "offS": 3,
+        "onS": 2.2
+      },
+      "id": "rack-arc",
+      "kind": "electric_field",
+      "position": {
+        "x": 3,
+        "y": -4,
+        "z": -18.3
+      },
+      "size": {
+        "x": 1.8,
+        "y": 2,
+        "z": 1.8
+      }
+    }
+  ],
   "hideSpots": [
     {
       "x": -29.5,

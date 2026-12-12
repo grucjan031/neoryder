@@ -7854,6 +7854,44 @@
       "speed": 0.4
     }
   ],
+  "hazards": [
+    {
+      "cycle": {
+        "offS": 2.4,
+        "onS": 2.6
+      },
+      "id": "cryo-rack-arc",
+      "kind": "electric_field",
+      "position": {
+        "x": -25.73,
+        "y": 1,
+        "z": -1.4
+      },
+      "size": {
+        "x": 2.2,
+        "y": 2,
+        "z": 2.2
+      }
+    },
+    {
+      "id": "ruptured-culture",
+      "kind": "explosive_barrel",
+      "position": {
+        "x": 19.25,
+        "y": 0,
+        "z": 5.76
+      }
+    },
+    {
+      "id": "generator-fuel",
+      "kind": "explosive_barrel",
+      "position": {
+        "x": -18.4,
+        "y": 0,
+        "z": 4.95
+      }
+    }
+  ],
   "hideSpots": [
     {
       "x": -26.5,
