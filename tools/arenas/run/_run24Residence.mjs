@@ -125,7 +125,7 @@ function shell(k) {
   }
   // Południe: ściana pełna z wejściem.
   segmentedWall(k, 'x', 20.15, -30, 30, 0, LOBBY_H, CONC, [[START_X - 1.6, START_X + 1.6, 0, 3]], 0.3);
-  k.neon('res_bunker_exit', EXIT_X, 2.9, -19.85, 1.2, 0.35, 0, COLOR.green, 0);
+  k.neon('res_bunker_exit', EXIT_X, 3.27, -19.85, 1.2, 0.35, 0, COLOR.green, 0); // nad bryłą drzwi (wys. 3 m)
 }
 
 /* ───────────── recepcja i hol ───────────── */
@@ -390,7 +390,7 @@ function gym(k) {
   put(k, 'lux_weight_bench', -22.6, 0, 5.0, 0);
   against(k, 'gym', 's', -27, 'lux_dumbbell_rack');
   put(k, 'res_ottoman', -19.6, 0, 3.6, 0.2);
-  put(k, 'blk_fridge', -18.8, 0, 7.4, 0);
+  put(k, 'blk_fridge', -18.8, 0, 7.455, PI); // drzwiami do pokoju, nie do ściany
   k.deco('blk_mat', -25.6, 0, -2.4, 0.1);
   k.deco('blk_mat', -21, 0, 3.6, 1.5);
   k.deco('blk_wastebasket', -19.2, 0, 7.4, 0);

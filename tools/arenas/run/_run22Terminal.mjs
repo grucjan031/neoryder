@@ -389,7 +389,7 @@ function checkpoint(k) {
   put(k, 'off_security_turnstile', -21.6, 0, 16.5, 0, 0.75);
   put(k, 'off_security_turnstile', -14.4, 0, 16.5, 0, 0.75);
   k.deco('bw_stn_scanner_arch', -18, 0, 16.5, 0);
-  k.neon('res_bunker_exit', -18, 3.1, 23.94, 1.25, 0.3, PI, COLOR.green, 0);
+  k.neon('res_bunker_exit', -18, 3.45, 23.94, 1.25, 0.3, PI, COLOR.green, 0); // nad bryłą drzwi (wys. 3 m)
   for (const dx of [-0.7, 0.7]) box(k, -18 + dx, 1.25, 16.5, 0.12, 2.5, 0.9, 'metal', hidden);
   against(k, 'checkpoint', 'e', 13, 'lab_security_desk');
   against(k, 'checkpoint', 'w', 13.2, 'res_cctv_monitor_wall', { y: 0.2, collide: false });

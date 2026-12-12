@@ -8377,13 +8377,13 @@
       "flicker": 0,
       "kind": "neon",
       "position": {
-        "x": 14,
-        "y": 2.53,
-        "z": -8.26
+        "x": 15.6,
+        "y": 2.4,
+        "z": -8.28
       },
       "size": {
-        "h": 0.3,
-        "w": 1.25
+        "h": 0.27,
+        "w": 1.1
       },
       "texture": "res_bunker_exit",
       "tint": "#6dff4a",

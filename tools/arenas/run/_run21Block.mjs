@@ -362,7 +362,7 @@ export function build(k) {
   // Schody za bramą wejściową pozostają zamknięte; grywalny jest wyłącznie podest piętra.
   for (const z of [2.4, 3.4, 4.4, 5.4, 6.4]) box(k, -15.6, 1.05, z, .05, .06, .95, 'metal', still);
   for (const z of [2.4, 4.4, 6.4]) box(k, -15.6, .55, z, .05, 1.1, .05, 'metal', still);
-  k.neon('res_bunker_exit', 14, 2.53, -8.26, 1.25, .3, 0, COLOR.green, 0);
+  k.neon('res_bunker_exit', 15.6, 2.4, -8.28, 1.1, .27, 0, COLOR.green, 0); // obok drzwi: bryła drzwi (gł. 1 m, wys. 3 m) zasłaniała szyld
 }
 
 export const shots = [
