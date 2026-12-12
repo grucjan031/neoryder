@@ -91,10 +91,22 @@ export function batchInstancedTemplate(
   batchStaticGeometry(root, ownedGeometries);
 }
 
+const DECAL_TOUCH_EPSILON_M = 0.001;
+
 /** Właścicielem płaszczyzn decali jest scena. Po scaleniu zwalniamy źródła. */
 export function batchStaticDecals(root: Object3D, decals: Mesh[]): void {
   if (decals.length < 2) return;
-  const bounds = decals.map((mesh) => new Box3().setFromObject(mesh));
+  // Kafle stykające się krawędzią (np. pasy dotykowe) nie nakładają się: 1 mm luzu.
+  const bounds = decals.map((mesh) => {
+    const box = new Box3().setFromObject(mesh);
+    // Tylko osie z wymiarem: płaszczyzna o zerowej grubości nie może stać się pustym pudłem.
+    for (const axis of ['x', 'y', 'z'] as const)
+      if (box.max[axis] - box.min[axis] > 2 * DECAL_TOUCH_EPSILON_M) {
+        box.min[axis] += DECAL_TOUCH_EPSILON_M;
+        box.max[axis] -= DECAL_TOUCH_EPSILON_M;
+      }
+    return box;
+  });
   // Nakładające się warstwy alfa nadal sortuje renderer dla bieżącej kamery.
   const disjoint = new Set(
     decals.filter(

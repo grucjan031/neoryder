@@ -3,11 +3,16 @@ import {
   BoxGeometry,
   ConeGeometry,
   DoubleSide,
+  Euler,
   Group,
+  InstancedMesh,
+  Matrix4,
   Mesh,
   MeshBasicMaterial,
   PlaneGeometry,
+  Quaternion,
   ShaderMaterial,
+  Vector3,
 } from 'three';
 import type { Camera } from 'three';
 import { Rng } from '../../core/rng';
@@ -114,6 +119,8 @@ export class SignRenderer {
   ) {
     this.textures = new CityTextures(load);
     const rng = new Rng(seed);
+    // Ramki neonów są statyczne i mają wspólny materiał: jedna siatka instancji zamiast ramki na szyld.
+    const frames: Matrix4[] = [];
     defs.forEach((def, i) => {
       const group = new Group();
       group.position.copy(def.position);
@@ -204,17 +211,16 @@ export class SignRenderer {
         nextEvent: 0,
       };
       if (def.kind === 'neon') {
-        const frame = new Mesh(
-          new BoxGeometry(
-            def.size.w + tuning.city.signFrameM,
-            def.size.h + tuning.city.signFrameM,
-            tuning.city.signFrameM,
+        const f = tuning.city.signFrameM;
+        const rotation = new Quaternion().setFromEuler(new Euler(0, def.yaw, 0));
+        const offset = new Vector3(0, 0, -f / 2).applyQuaternion(rotation);
+        frames.push(
+          new Matrix4().compose(
+            new Vector3(def.position.x, def.position.y, def.position.z).add(offset),
+            rotation,
+            new Vector3(def.size.w + f, def.size.h + f, f),
           ),
-          new MeshBasicMaterial({ color: '#111824' }),
         );
-        frame.material.userData.bloom = false;
-        frame.position.z = -tuning.city.signFrameM / 2;
-        group.add(frame);
       } else {
         const beam = new Mesh(
           new ConeGeometry(def.size.w / 2, def.size.h, 24, 1, true),
@@ -241,6 +247,16 @@ export class SignRenderer {
       this.signs.push(state);
       this.root.add(group);
     });
+    if (frames.length) {
+      const material = new MeshBasicMaterial({ color: '#111824' });
+      material.userData.bloom = false;
+      const mesh = new InstancedMesh(new BoxGeometry(1, 1, 1), material, frames.length);
+      frames.forEach((m, i) => mesh.setMatrixAt(i, m));
+      mesh.instanceMatrix.needsUpdate = true;
+      mesh.computeBoundingSphere();
+      mesh.computeBoundingBox();
+      this.root.add(mesh);
+    }
   }
 
   update(_dtWorldS: number, dtRealS: number, _camera: Camera): void {
