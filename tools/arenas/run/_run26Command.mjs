@@ -228,7 +228,7 @@ function command(k) {
   wallDecal(k, room, 'e', -6.4, 2.6, 'screen_missions', 3.2, 1.6);
   // Strop: niebieskie i bursztynowe linie LED, oświetlenie.
   for (const [i, x] of [-8, -4, 0, 4, 8].entries()) box(k, x, H - 0.04, -11, 0.12, 0.06, 20, i % 2 ? 'neon_amber' : 'neon_blue', { ceiling: true, walkable: false });
-  box(k, 0, H - 0.04, -17.75, 10, 0.06, 0.12, 'neon_blue', { ceiling: true, walkable: false });
+  box(k, 0, H - 0.055, -17.75, 10, 0.06, 0.12, 'neon_blue', { ceiling: true, walkable: false });
   light(k, 0, YB + 3.4, -17.75, BLUE, 9, 15, YB);
   light(k, -5.5, YB + 3.4, -8, WHITE, 6, 12, YB);
   light(k, 3.5, YB + 3.4, -6, WHITE, 6, 12, YB);
@@ -524,7 +524,7 @@ function dress2(k) {
   light(k, -27.6, 2.4, 18.2, RB, 5, 8, 0);
   against(k, 'briefing', 'n', -23.4, 'off_filing_cabinet');
   against(k, 'briefing', 'n', -16.9, 'off_filing_cabinet');
-  put(k, 'mall_trash_bin', -11.0, 0, 10.7, 0);
+  put(k, 'mall_trash_bin', -9.3, 0, 10.7, 0); // obok donicy z fikusem, nie w niej
   against(k, 'briefing', 'e', 18.2, 'mall_trash_bin');
   put(k, 'off_office_chair', -13.6, 0, 19.4, 2.2);
   put(k, 'res_side_table', -27.8, 0, 21.2, 0);

@@ -2731,7 +2731,7 @@
       "material": "neon_blue",
       "position": {
         "x": 0,
-        "y": 3.96,
+        "y": 3.945,
         "z": -17.75
       },
       "size": {
@@ -5666,7 +5666,7 @@
     {
       "material": "metal",
       "position": {
-        "x": -11,
+        "x": -9.3,
         "y": 0.47,
         "z": 10.7
       },
@@ -9210,7 +9210,7 @@
     {
       "model": "mall_trash_bin",
       "position": {
-        "x": -11,
+        "x": -9.3,
         "y": 0,
         "z": 10.7
       },

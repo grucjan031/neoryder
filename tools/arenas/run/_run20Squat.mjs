@@ -576,7 +576,58 @@ function scatter(
       yaw,
     );
   }
+  grime(k, room, lv, r);
   return blocked;
+}
+
+/**
+ * Zaniedbanie pustostanu: zacieki spod stropu, rdza i okopcenia na ścianach
+ * wewnętrznych (z dala od otworów), pęknięcia i plamy na podłodze.
+ */
+function grime(k, room, lv, r) {
+  const y = Y[lv];
+  const [x0, x1, z0, z1] = face(room);
+  const stains = ['leak_streak', 'res_drain_stain', 'met_rust_drips', 'ab_soot_scorch'];
+  for (const side of ['n', 's', 'w', 'e']) {
+    const [axis, at] = sideLine(room, side);
+    if (axis === 'x' ? Math.abs(at) === OUTER.z : Math.abs(at) === OUTER.x) continue;
+    const [a, b] = axis === 'x' ? [x0, x1] : [z0, z1];
+    const cuts = openingsOn(room, side, lv).map((d) => [d.c - d.w / 2 - 0.9, d.c + d.w / 2 + 0.9]);
+    const n = Math.max(1, Math.round((b - a) / 3.5));
+    for (let i = 0; i < n; i++) {
+      if (r() < 0.35) continue;
+      const w = 0.9 + r() * 0.8;
+      const c = a + ((i + 0.2 + r() * 0.6) / n) * (b - a);
+      if (c - w / 2 < a + 0.15 || c + w / 2 > b - 0.15) continue;
+      if (cuts.some(([c0, c1]) => c + w / 2 > c0 && c - w / 2 < c1)) continue;
+      const [x, z, yaw] = onWall(room, side, c, 0.012 + i * 0.001);
+      const h = 1.1 + r() * 0.5;
+      k.decals.push({
+        texture: stains[Math.floor(r() * stains.length)],
+        surface: 'wall',
+        position: vec(x, y + 3.05 - h / 2, z),
+        yaw,
+        size: { w, h },
+        opacity: 0.7 + r() * 0.25,
+      });
+    }
+  }
+  const floor = ['crack_floor', 'oil_stain', 'res_drain_stain'];
+  const spots = Math.max(1, Math.round(((x1 - x0) * (z1 - z0)) / 28));
+  for (let i = 0; i < spots; i++) {
+    const s = 0.9 + r() * 1.3;
+    const fx = x0 + s / 2 + 0.3 + r() * (x1 - x0 - s - 0.6),
+      fz = z0 + s / 2 + 0.3 + r() * (z1 - z0 - s - 0.6);
+    if (hits(keepOut(room, lv), fx, fz, s / 2, s / 2)) continue;
+    k.decals.push({
+      texture: floor[Math.floor(r() * floor.length)],
+      surface: 'floor',
+      position: vec(fx, y + 0.012 + i * 0.001, fz),
+      yaw: r() * 6.28,
+      size: { w: s, h: s },
+      opacity: 0.55 + r() * 0.3,
+    });
+  }
 }
 
 /** Tapeta do wysokości `h` na licach pomieszczenia, z wycięciami na otwory. */
