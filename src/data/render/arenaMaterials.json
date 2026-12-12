@@ -1519,7 +1519,7 @@
   "blk_bath_tile": {
     "texture": "blk_bath_tile",
     "scale": 0.5,
-    "tint": "#344250",
+    "tint": "#d8d6cc",
     "roughness": 0.8,
     "metalness": 0,
     "bump": 0.12,
@@ -1566,7 +1566,7 @@
     "texture": "grime",
     "scale": 1,
     "flat": true,
-    "tint": "#606879",
+    "tint": "#8c8f9c",
     "roughness": 0.7,
     "metalness": 0,
     "bump": 0,
