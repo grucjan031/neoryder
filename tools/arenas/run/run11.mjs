@@ -1,4 +1,5 @@
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { carveOpening } from './_carve.mjs';
 import { createRunRoom, R, vec } from './_runKit.mjs';
 import { classes, gallery, hall, shell } from './_run11Kit.mjs';
 import { furnish } from './_run11Rooms.mjs';
@@ -40,6 +41,15 @@ export default function generate() {
   shell(k);
   furnish(k);
   dress(k);
+  // Pętla flankująca (audyt map): drzwi zaplecza między salami 01↔02↔03↔04 przy wschodniej ścianie.
+  // Sala 05 (Pokój korekty postaw) zostaje izolatką z jednym wejściem.
+  for (const zw of [8, -4, -16]) {
+    carveOpening(k.arena, { min: [15.0, 0.08, zw - 0.4], max: [17.4, 2.9, zw + 0.4] });
+    // Mosiężna ościeżnica nachodzi na cięte końce muru i okładzin.
+    for (const x of [14.98, 17.42]) k.arena.block({ material: 'hivis', position: vec(x, 1.48, zw), size: vec(0.16, 2.96, 0.6) });
+    k.arena.block({ material: 'hivis', position: vec(16.2, 2.89, zw), size: vec(2.6, 0.14, 0.6) });
+    k.decals.splice(0, k.decals.length, ...k.decals.filter((d) => !(Math.abs(d.position.z - zw) < 0.6 && d.position.x > 13.6 && d.position.x < 18.8)));
+  }
   k.arena.roomMeta({ panoramaDropM: 180 });
   for (const [x, z] of [
     [-8, 22.5],
@@ -58,6 +68,11 @@ export default function generate() {
     { id: 'surveillance-console-arc', kind: 'electric_field', position: { x: 2.4, y: 1, z: -37.25 }, size: { x: 2.2, y: 2, z: 2.2 }, cycle: { onS: 2.4, offS: 2.8 } },
     { id: 'infirmary-oxygen', kind: 'explosive_barrel', position: { x: 14.8, y: 0, z: -36.6 } },
   );
+  // Personel Akademii (audyt map): wychowawca przy biurku, operator nagrań, goście w Auli; kryjówki automatyczne.
+  k.civilians.push({ id: 'cmdClerk', position: vec(5.4, 0, 9.65), yaw: 1.57 });
+  k.civilians.push({ id: 'cmdOperator', position: vec(15.1, 0, -24.75), yaw: 3.14 });
+  k.civilians.push({ id: 'cmdClerk', position: vec(-11.3, 0, 31.2), yaw: 0 });
+  k.civilians.push({ id: 'cmdOfficer', position: vec(11.3, 0, 31.2), yaw: 0 });
   k.finish({
     zones: [
       ['Aula', hall, 'open'],

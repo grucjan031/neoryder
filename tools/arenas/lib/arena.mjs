@@ -208,6 +208,13 @@ export function createArena({
     warn(code, message) {
       metadata.warnings.push({ code, message });
     },
+    /** Poprawki po budowie (np. przebicie drzwi): `fn(blocks, decor)` zwraca { blocks, decor }. */
+    mapGeometry(fn) {
+      const out = fn(structuredClone(room.blocks), structuredClone(room.decor));
+      room.blocks = out.blocks;
+      room.decor = out.decor;
+      return builder;
+    },
     /** Poprawki po budowie (np. oprawy pod gołymi światłami): `fn(lights)` zwraca nową listę. */
     mapLights(fn) {
       room.lights = fn(structuredClone(room.lights));
