@@ -24,8 +24,22 @@ export default function generate() {
     [16.5, -15],
     [-17.5, 13.5],
     [10, -9],
+    // Audyt: 7 spawnów to za mało — loże VIP, zaplecze, kąty sali i przy barze.
+    [-18, -5],
+    [-18, 6],
+    [-12, -12],
+    [12, -12],
+    [5, -24],
+    [-5, -19],
+    [-14, 14],
   ])
     k.arena.floorSpawn(vec(x, 0, z));
+  // Kryjówki gości po alarmie: loże, zaplecze, szatnia, kąty sali.
+  for (const [x, z] of [
+    [-18, -8], [-18, 0], [-18, 9], [-17, -23], [-7, -24], [5, -22], [15, -19],
+    [18, -21], [17, 20], [18, 24], [-6, 12], [10, 13], [-3, -10], [13, -6],
+  ])
+    k.hideSpots.push(vec(x, 0, z));
   // Zagrożenia (audyt map): cele Pchnięcia, beczki do detonacji grup, łuki z uszkodzonych instalacji.
   k.hazards.push(
     { id: 'stage-amp-arc', kind: 'electric_field', position: { x: -13.15, y: 1, z: -15.08 }, size: { x: 2.2, y: 2, z: 2.2 }, cycle: { onS: 2.4, offS: 2.6 } },

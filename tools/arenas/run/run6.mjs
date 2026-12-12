@@ -7,7 +7,7 @@ import { dress, city } from './_run6Dress.mjs';
 export { shots } from './_run6Dress.mjs';
 const WARM_LIGHT = '#fff1d6';
 // Ciepła baza świeci słabo i żarowo: mocna, prawie biała przepalała strop i posadzkę w białe owale.
-const WARM_SCALE = 0.27;
+const WARM_SCALE = 0.6;
 const WARM_TINT = '#ffd3a0';
 const ACCENT_SCALE = 1.4;
 const ACCENT_RANGE_M = 10;
