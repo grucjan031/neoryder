@@ -1324,6 +1324,14 @@ export default function generate() {
     [11.5, -24.2],
   ])
     k.arena.spawn(vec(x, 0, z));
+  // Nocna zmiana magazynu: pracownicy przy stołach z bronią, skrzyniach i wózku; przy alarmie chowają się za regałami.
+  k.civilians.push({ id: 'terminalWorker', position: vec(-19.5, 0, 1.85), yaw: 0 });
+  k.civilians.push({ id: 'terminalWorker', position: vec(-14.4, 0, 10.25), yaw: -1.57 });
+  k.civilians.push({ id: 'terminalWorker', position: vec(9.05, 0, -34.4), yaw: -1.57 });
+  k.civilians.push({ id: 'terminalWorker', position: vec(18.9, 0, 3.8), yaw: 3.14 });
+  k.civilians.push({ id: 'terminalWorker', position: vec(27.25, 0, 6.2), yaw: -1.57 });
+  k.civilians.push({ id: 'terminalWorker', position: vec(-9.65, 0, 17.92), yaw: 3.14 });
+  for (const [x, z] of [[-2.1, -13], [9.9, -17], [14.1, -13], [2.25, -23.72], [20.6, 5.28], [17.6, 13.13], [-2.5, 1.67], [-11.5, 20.3]]) k.hideSpots.push(vec(x, 0, z));
   k.finish({
     points: [
       ['A', -19, 0, 18],

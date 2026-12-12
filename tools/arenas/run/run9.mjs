@@ -79,6 +79,13 @@ export default function generate() {
       size: vec(4, 3, 1),
     })),
   });
+  // Podróżni: automat biletowy, kolejka do kasy, bar mleczny; kryjówki automatyczne.
+  k.civilians.push({ id: 'metroCommuter', position: { x: -7, y: 0, z: 30.75 }, yaw: 0 });
+  k.civilians.push({ id: 'metroCommuter', position: { x: 8.3, y: 0, z: 25.9 }, yaw: 1.57 });
+  k.civilians.push({ id: 'metroTalker', position: { x: -28.9, y: 0, z: 17.7 }, yaw: 3.14 });
+  k.civilians.push({ id: 'metroTalker', position: { x: -23, y: 0, z: 23.7 }, yaw: 3.14 });
+  k.civilians.push({ id: 'metroCommuter', position: { x: -17, y: 0, z: 17.7 }, yaw: 3.14 });
+  k.civilians.push({ id: 'metroCommuter', position: { x: -21.3, y: 0, z: 10 }, yaw: -1.57 });
   k.finish({
     points: [
       ['A', 0, 0, 8],

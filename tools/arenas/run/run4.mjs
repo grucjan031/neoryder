@@ -470,6 +470,15 @@ export default function generate() {
     k.arena.floorSpawn(vec(x, y, z));
   }
 
+  // Nocna zmiana biurowca: urzędnicy przy biurkach, recepcja, aneks kuchenny i sala konferencyjna; kryjówki automatyczne.
+  k.civilians.push({ id: 'cmdClerk', position: { x: -26.2, y: 0, z: 28 }, yaw: 3.14 });
+  k.civilians.push({ id: 'cmdClerk', position: { x: -20.2, y: 0, z: 22.3 }, yaw: 3.14 });
+  k.civilians.push({ id: 'cmdOperator', position: { x: -14.2, y: 0, z: 10.3 }, yaw: 3.14 });
+  k.civilians.push({ id: 'cmdClerk', position: { x: 5.2, y: 0, z: 12.1 }, yaw: 0 });
+  k.civilians.push({ id: 'cmdClerk', position: { x: -22.7, y: 4.8, z: -22.8 }, yaw: 1.57 });
+  k.civilians.push({ id: 'cmdOperator', position: { x: -15.5, y: 4.8, z: -13.18 }, yaw: 3.14 });
+  k.civilians.push({ id: 'cmdClerk', position: { x: 0, y: 9.6, z: -25.5 }, yaw: 0 });
+  k.civilians.push({ id: 'cmdOfficer', position: { x: -1.1, y: 9.6, z: -35 }, yaw: -1.57 });
   k.finish({
     points: [
       ['A', 0, Y_L0, 2],
