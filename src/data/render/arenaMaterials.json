@@ -1663,5 +1663,76 @@
     "wetness": 0,
     "flat": true,
     "foliage": true
+  },
+  "cave_rock": {
+    "texture": "cav_rock",
+    "scale": 0.5,
+    "tint": "#9a9a9c",
+    "roughness": 0.8,
+    "metalness": 0,
+    "bump": 2.2,
+    "wetness": 0.35,
+    "foliage": true,
+    "vertexColors": true
+  },
+  "cave_rock_wet": {
+    "texture": "cav_rock",
+    "scale": 0.55,
+    "tint": "#9a9a9c",
+    "roughness": 0.45,
+    "metalness": 0,
+    "bump": 2.0,
+    "wetness": 0.7,
+    "foliage": true,
+    "vertexColors": true
+  },
+  "cave_flowstone": {
+    "texture": "cav_flowstone",
+    "scale": 0.6,
+    "tint": "#b8b0a2",
+    "roughness": 0.55,
+    "metalness": 0,
+    "bump": 1.4,
+    "wetness": 0.5,
+    "foliage": true,
+    "vertexColors": true
+  },
+  "cave_floor": {
+    "texture": "cav_floor",
+    "scale": 0.45,
+    "tint": "#7a756e",
+    "roughness": 0.85,
+    "metalness": 0,
+    "bump": 1.6,
+    "wetness": 0.45,
+    "vertexColors": true,
+    "foliage": true
+  },
+  "cave_grate": {
+    "texture": "cav_grate",
+    "scale": 1.2,
+    "tint": "#8a929e",
+    "roughness": 0.5,
+    "metalness": 0.6,
+    "bump": 0.8,
+    "wetness": 0.2
+  },
+  "cave_tarp": {
+    "texture": "cav_tarp",
+    "scale": 0.7,
+    "tint": "#8a9078",
+    "roughness": 0.8,
+    "metalness": 0,
+    "bump": 0.7,
+    "wetness": 0.15
+  },
+  "cave_cables": {
+    "texture": "cav_cables",
+    "scale": 2.4,
+    "tint": "#5a5e66",
+    "roughness": 0.6,
+    "metalness": 0,
+    "bump": 0.6,
+    "wetness": 0.1
   }
 }

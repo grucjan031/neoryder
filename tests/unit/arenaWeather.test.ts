@@ -101,6 +101,7 @@ describe('pogoda z danych', () => {
       'block',
       'bulwarNightMarket',
       'bulwarStationNight',
+      'caveDamp',
       'clearNight',
       'club',
       'commandCenter',

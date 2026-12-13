@@ -5948,5 +5948,65 @@
     "dominantColor": "#242e0b",
     "description": "Igły kosodrzewiny.",
     "bytes": 298950
+  },
+  {
+    "id": "cav_rock",
+    "category": "surfaces",
+    "path": "surfaces/cav_rock.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#6c6c64",
+    "description": "Wilgotna skała jaskini: ciemny wapień z warstwami i pęknięciami.",
+    "bytes": 321258
+  },
+  {
+    "id": "cav_flowstone",
+    "category": "surfaces",
+    "path": "surfaces/cav_flowstone.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#b1956e",
+    "description": "Naciek: jasny, gładki osad wapienny z zaciekami.",
+    "bytes": 212580
+  },
+  {
+    "id": "cav_floor",
+    "category": "surfaces",
+    "path": "surfaces/cav_floor.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#7d6947",
+    "description": "Dno jaskini: żwir, błoto i płaskie kamienie.",
+    "bytes": 320974
+  },
+  {
+    "id": "cav_grate",
+    "category": "surfaces",
+    "path": "surfaces/cav_grate.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#505153",
+    "description": "Krata pomostu: stalowa siatka na ciemnym tle.",
+    "bytes": 94318
+  },
+  {
+    "id": "cav_tarp",
+    "category": "surfaces",
+    "path": "surfaces/cav_tarp.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#646449",
+    "description": "Plandeka: oliwkowe płótno z fałdami.",
+    "bytes": 373728
+  },
+  {
+    "id": "cav_cables",
+    "category": "surfaces",
+    "path": "surfaces/cav_cables.webp",
+    "width": 1024,
+    "height": 512,
+    "dominantColor": "#1d1d1d",
+    "description": "Wiązka kabli w gumowej izolacji.",
+    "bytes": 25974
   }
 ]

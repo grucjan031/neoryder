@@ -30,6 +30,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import enemies_v2
 import kane
 import summit_nature
+import twin
 import weapons_v2
 
 HAND_POSES = os.path.join(ROOT, "src", "data", "hands", "handPoses.json")
@@ -360,6 +361,7 @@ ENEMY_CLIPS = {
 ENEMY_CLIPS["helix_guard"] = ENEMY_CLIPS["gunner"]
 ENEMY_CLIPS["helix_medic"] = ("Idle_Loop", "Sword_Idle", "Sword_Attack")
 ENEMY_CLIPS["lind"] = ENEMY_CLIPS["helix_medic"]
+ENEMY_CLIPS["twin"] = ENEMY_CLIPS["trooper"]
 
 
 def _enemy_bone_child(obj, rig, bone, world):
@@ -456,7 +458,7 @@ def _enemy_baton(hand, executor=False):
 
 def build_enemy_cc0(archetype):
     source = os.path.join(ROOT, "tools", "blender", "sources", "ual", "AnimationLibrary_Godot_Standard.glb")
-    if archetype == "kane":
+    if archetype in ("kane", "twin"):
         bpy.context.scene.render.fps = 30  # Import UAL and author the new actions on the same clock.
     bpy.ops.import_scene.gltf(filepath=source)
     rig = bpy.data.objects["Rig"]
@@ -469,6 +471,8 @@ def build_enemy_cc0(archetype):
     keep = {*ENEMY_CLIPS[role], "Walk_Loop", "Jog_Fwd_Loop", "Hit_Chest", "Hit_Head"}
     if archetype == "kane":
         keep.update(kane.EXTRA_UAL)
+    if archetype == "twin":
+        keep.update(twin.EXTRA_UAL)
     body.name = "armored_body"
     body.data.materials.clear()
     # Ciemny kombinezon: czerwone płyty i świecące akcenty odcinają się od niego.
@@ -493,6 +497,8 @@ def build_enemy_cc0(archetype):
     body.parent = rig
     # 1.84 m including helmet; executor geometry is 1.2 times this base size.
     scale = (1.84 / (hi - lo)) * (1.2 if role == "executor" else 1)
+    if archetype == "twin":
+        scale *= 1.15
     root.scale = (scale,) * 3
     rig.location.z = -lo
     bpy.context.view_layer.update()
@@ -518,6 +524,12 @@ def build_enemy_cc0(archetype):
                   bm_prism(length, r0 * .7, r0, sides=4, top_at_origin=False, offset=(0, 0, length / 2)))
             piece(f"{name}_{i}", bone, bm, RED, tuple(pos), (rx, ry, 0))
             pos = pos + _enemy_rot(rx, ry).to_3x3() @ Vector((0, 0, length * .92))
+
+    if archetype == "twin":
+        twin.dress(sys.modules[__name__], rig, piece)
+        root = _finish_enemy(archetype, rig, root, scale, keep, before, after)
+        twin.animate(rig)
+        return root
 
     if archetype in enemies_v2.ROLE:
         enemies_v2.dress(sys.modules[__name__], archetype, plate, piece, at)
@@ -846,7 +858,7 @@ def _finish_enemy(archetype, rig, root, scale, keep, before, after):
         _enemy_local("syringe", bm_prism(.20, .02, .02, sides=10), "mat_helix_shell", hand)
         _enemy_local("syringe_plunger", bm_prism(.05, .026, .026, sides=10), GLOW, hand, (0, 0, .04))
     else:
-        if archetype not in ("lind", "kane"):
+        if archetype not in ("lind", "kane", "twin"):
             _enemy_baton(hand, archetype == "executor")
     for action in list(bpy.data.actions):
         if action.name not in keep:
@@ -5715,6 +5727,7 @@ def main() -> None:
         "enemy_sniper": build_enemy_sniper,
         "enemy_shielder": build_enemy_shielder,
         "enemy_executor": build_enemy_executor,
+        "enemy_twin": lambda: build_enemy_cc0("twin"),
         "enemy_drone": build_enemy_drone,
         "enemy_turret": build_enemy_turret,
         "plasma_blade": build_plasma_blade,
@@ -5762,6 +5775,8 @@ def main() -> None:
                 render_npc_previews(root, os.path.join(preview_dir, f"{name}.png"))
             elif name == "enemy_kane":
                 kane.render_previews(sys.modules[__name__], root, preview_dir)
+            elif name == "enemy_twin":
+                twin.render_previews(sys.modules[__name__], root, preview_dir)
             elif name == "hub_cat":
                 render_cat_preview(root, os.path.join(preview_dir, f"{name}.png"))
             elif name.startswith("player_arm_"):

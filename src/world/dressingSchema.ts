@@ -99,6 +99,13 @@ export const BLOCK_MATERIALS = [
   'nat_pine_wood',
   'nat_lichen',
   'nat_snow',
+  'cave_rock',
+  'cave_rock_wet',
+  'cave_flowstone',
+  'cave_floor',
+  'cave_grate',
+  'cave_tarp',
+  'cave_cables',
   'gol_floor',
   'gol_wall',
   'gol_concrete',
@@ -352,6 +359,8 @@ export const cityLightSchema = z.object({
   flicker: flickerSchema.optional(),
   /** Wysokość podłogi pod światłem (plama światła); brak = podłoga sceny. Areny wielopoziomowe. */
   floorY: finite.optional(),
+  /** Mnożnik ważności przy wyborze do puli świateł (brak = 1): klucz kadru wygrywa z bliższymi źródłami. */
+  priority: positive.optional(),
 });
 export type CityLightDef = z.infer<typeof cityLightSchema>;
 

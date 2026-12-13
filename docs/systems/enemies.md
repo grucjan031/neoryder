@@ -1205,3 +1205,35 @@ nagranie `kane_*.mp3`, gdyby powstało (na razie żadnego).
 `deathStyle: 'vanish'` — Kane nie pada: klip `Kane_Vanish`, potem rozpływa się w czerwonym żarze
 (`kane.vanishS`), ostrze gaśnie; ostatnia kwestia „Jeszcze się spotkamy, Rezonanto.”.
 Liczby widoku: `tuning.render.kane`.
+
+## Wzorzec — Twin, rozszczepiony Rezonant (boss6)
+
+Boss mapy `boss6` (jaskinia z ukrytą bazą: komputery, skrzynie). Drugi zbuntowany Rezonant, po innej
+stronie konfliktu niż Kurogane — nie wzywa sług. Walczy dwoma krótkimi ostrzami plazmowymi i potrafi
+nagle rozdzielić się na dwie postacie. Dane: `src/data/enemies/twin.json` i `twin_echo.json`
+(połowa), kwestie `bossLines.pl.json` (`twin`), widok `src/render/twinView.ts`, model
+`enemy_twin.glb` (`tools/blender/twin.py`). Test w 30 s: `?scene=boss-test&boss=twin&debug=1`
+(albo arena `?scene=room-test&room=boss6&debug=1`), `god`,
+`boss pattern combo|dash|spin|throw|blink|split|swap`, `boss phase 2|3`, `kill all`.
+Test: `boss6Twin.test.ts`.
+
+Mechanika rozszczepienia:
+- `split` — obok bossa (z boku, po stronie z większym wolnym miejscem, `sideM`, odstęp od ściany
+  `tuning.enemies.twin.splitWallM`) pojawia się połowa: osobny `Boss` z danych `enemyId` z polem
+  `echo`. Połowa nie ma paska bossa ani kwestii (bez `boss_spawned`), ma własne zdrowie, a część
+  `echo.linkDamage` każdej rany przechodzi na Twina (tag `#echo_link`). Zdarzenie `boss_split`.
+- Niezabita połowa wraca po `echoS` (`boss_merge`) i leczy Twina o `mergeHeal` swojego zdrowia —
+  najwyżej do progu bieżącej fazy. Zabicie połowy wywołuje kwestię `echoLost`.
+- Rozszczepienie nie zaczyna się, dopóki połowa żyje. Wejście w fazę z `split` od razu je wymusza
+  („dzieli się nagle”). Śmierć Twina zabiera połowę (jak sługi).
+- Ciosy Twina i połowy nie ranią siebie nawzajem.
+
+Pozostałe nowe wzorce (stan `swing`, snapshot `duel`):
+- `spin` — wir: boss sunie do celu (`speedMps`) i co `tickS` tnie dookoła w `radiusM`; ostatnie
+  cięcie `#heavy` przewraca.
+- `throw` — `count` ostrzy rzuconych jak bumerang (`#power #blade_throw`) do `rangeM` albo ściany;
+  potem wracają do dłoni bossa (`twin.throwReturnSpeedMult`). Odbite ostrze rani bossa.
+- `swap` — boss znika i po `vanishS` zamienia się miejscami z połową (bez połowy wraca w miejscu),
+  po `strikeS` tnie w łuku (`#melee`, do sparowania).
+Wspólne z Kane'em: `combo` (4 cięcia), `dash`, `blink`, `deflect`, `evade`, `lines`,
+`deathStyle: 'vanish'` (połowa rozpada się w `twin.echoVanishS`).

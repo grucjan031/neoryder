@@ -1075,6 +1075,40 @@ export const tuning = {
       animFadeS: 0.12,
       guardRangeM: 9,
     },
+    /** Boss6 (Twin): dwie krótkie klingi, smugi, duchy, wir, rozszczepienie i rzucone ostrze. */
+    twin: {
+      bladeColor: '#ff1a1a',
+      bladeCoreColor: '#fff0ea',
+      bladeLengthM: 0.75,
+      bladeRadiusM: 0.02,
+      bladeGlowRadiusM: 0.065,
+      bladeIgniteS: 0.4,
+      bladeLightIntensity: 0.9,
+      bladeLightRangeM: 3,
+      trailSamples: 12,
+      trailMinSpeedMps: 5,
+      ghostIntervalS: 0.04,
+      ghostLifeS: 0.3,
+      ghostOpacity: 0.4,
+      sparkCount: 260,
+      emberColor: '#ff3a2a',
+      animFadeS: 0.1,
+      /** Wyparowanie: ułamek czasu śmierci, od którego sylwetka blednie. */
+      vanishDissolveFrac: 0.4,
+      /** Wir: dodatkowy obrót modelu (obr/s), pierścień wokół i jego krycie. */
+      spinTurnsPerS: 1.6,
+      spinRingOpacity: 0.55,
+      spinRingHeightM: 0.9,
+      /** Połowa po rozszczepieniu: czas materializacji (s), iskry strumienia i błysk. */
+      materializeS: 0.4,
+      splitStreamSparks: 46,
+      splitFlashSize: 0.5,
+      /** Rzucone ostrze: długość i grubość klingi dysku, obrót (obr/s) i poświata. */
+      thrownBladeLengthM: 0.7,
+      thrownBladeWidthM: 0.07,
+      thrownBladeTurnsPerS: 9,
+      thrownBladeGlowOpacity: 0.35,
+    },
     mutant: {
       skinColor: '#b9c79a',
       burntColor: '#8d8078',
@@ -2126,6 +2160,15 @@ export const tuning = {
       blinkWallM: 0.8,
       /** Jak długo widać uderzenie kolca Rezonansu po trafieniu (s). */
       rainFadeS: 0.35,
+    },
+    /** Boss6 (Twin): rozszczepienie i powrót połowy. */
+    twin: {
+      /** Czas rozpadu połowy po śmierci albo powrocie (s). */
+      echoVanishS: 1.1,
+      /** Odstęp połowy od ściany przy rozszczepieniu i zamianie (m). */
+      splitWallM: 0.7,
+      /** Bumerang: kiedy ostrze zawraca, jako ułamek lotu, i ile szybciej wraca. */
+      throwReturnSpeedMult: 1.15,
     },
     knockbackLiftRatio: 0.22,
     knockbackMaxLiftSpeed: 4.5,

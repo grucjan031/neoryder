@@ -764,6 +764,8 @@ export class ProjectileSystem {
       visualScale: number,
       /** Ciężki wybuchowy pocisk `#fire` rysowany jako kula ognia. */
       fireball: boolean,
+      /** Rzucone ostrze plazmowe (`#blade_throw`) rysowane jako wirująca klinga. */
+      thrownBlade: boolean,
     ) => void,
   ): void {
     for (const p of this.pool)
@@ -775,6 +777,7 @@ export class ProjectileSystem {
           p.team,
           p.visualScale,
           !!p.explode && p.tags.includes('#fire') && p.tags.includes('#heavy'),
+          p.tags.includes('#blade_throw'),
         );
   }
 

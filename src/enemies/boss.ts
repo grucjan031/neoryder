@@ -27,7 +27,10 @@ import type {
   MalfunctionPattern,
   RainPattern,
   ShieldPattern,
+  SpinPattern,
+  SplitPattern,
   SummonPattern,
+  ThrowPattern,
 } from './enemySchema';
 import type {
   Enemy,
@@ -42,6 +45,8 @@ const POWER_TAG = '#power';
 const DEBUG_TAG = '#debug';
 /** Obrażenia zadawane sługom w chwili śmierci bossa. */
 const BOSS_DEATH_TAG = '#boss_death';
+/** Boss6: obrażenia przeniesione z połowy na bossa (nie wracają do połowy). */
+const ECHO_TAG = '#echo_link';
 const VULNERABLE_SOURCE = 'boss:vulnerable';
 const copy = (s: EnemySnapshot): EnemySnapshot => ({
   ...s,
@@ -51,6 +56,7 @@ const copy = (s: EnemySnapshot): EnemySnapshot => ({
 type DashPattern = Extract<BossPattern, { kind: 'dash' }>;
 type BlinkPattern = Extract<BossPattern, { kind: 'blink' }>;
 type LineKind = 'deflect' | 'knocked' | 'parried';
+type DuelKind = 'combo' | 'dash' | 'blink' | 'rain' | 'spin' | 'throw' | 'swap';
 
 type BossMinion = Pick<Enemy, 'id' | 'removed'> & {
   current: Pick<EnemySnapshot, 'state'> &
@@ -165,7 +171,7 @@ export class Boss implements Enemy {
   };
   /** Boss5: cięcia, doskoki, teleport albo deszcz kolców w toku (stan `swing`). */
   private duel?: {
-    kind: 'combo' | 'dash' | 'blink' | 'rain';
+    kind: DuelKind;
     timeS: number;
     index: number;
     hit: Set<number>;
@@ -177,7 +183,15 @@ export class Boss implements Enemy {
     hidden: boolean;
     marks: { center: Vec3; ageS: number }[];
     nextS: number;
+    /** Boss6: rzucone ostrza — koniec lotu, chwila zawrócenia i powrotu. */
+    blades: { end: Vec3; outS: number; doneS: number; back: boolean }[];
   };
+  /** Boss6: żywe połowy z rozszczepienia; po `leftS` wracają i leczą o `mergeHeal`. */
+  private echoes: { unit: Boss; leftS: number; mergeHeal: number }[] = [];
+  /** Boss6: połowa zna bossa, który ją stworzył; ciosy jednego nie ranią drugiego. */
+  private master?: Boss;
+  /** Boss6: wzorzec wymuszony po wejściu w fazę (nagłe rozszczepienie). */
+  private queued: BossPattern | null = null;
   /** Boss5: odskok w bok w pościgu. */
   private evading?: { yaw: number; leftM: number };
   private evadeS = 0;
@@ -297,7 +311,9 @@ export class Boss implements Enemy {
             dir: deathDirection(dir),
             durationS:
               this.data.deathStyle === 'vanish'
-                ? ctx.tuning.enemies.kane.vanishS
+                ? this.data.echo
+                  ? ctx.tuning.enemies.twin.echoVanishS
+                  : ctx.tuning.enemies.kane.vanishS
                 : deathDuration(tags, ctx.tuning.enemies),
           };
           if (this.lines) this.say(this.lines.death, true);
@@ -317,6 +333,31 @@ export class Boss implements Enemy {
       ctx.bus.on('player_knocked', ({ id }) => {
         if (id === this.deps.getTarget()?.id) this.sayFrom('knocked');
       }),
+      ctx.bus.on('damage_dealt', ({ target, amount, tags }) => {
+        const echo = this.echoes.find((e) => e.unit.id === target);
+        const link = echo?.unit.data.echo?.linkDamage ?? 0;
+        if (
+          !echo ||
+          this.health.dead ||
+          link <= 0 ||
+          tags.includes(ECHO_TAG) ||
+          tags.includes(BOSS_DEATH_TAG)
+        )
+          return;
+        this.deps.damage.deal(this.id, {
+          source: null,
+          amount: amount * link,
+          tags: [ECHO_TAG],
+        });
+      }),
+      ctx.bus.on('enemy_killed', ({ id, tags }) => {
+        if (
+          !this.health.dead &&
+          !tags.includes(BOSS_DEATH_TAG) &&
+          this.echoes.some((e) => e.unit.id === id)
+        )
+          this.sayPool(this.lines?.echoLost);
+      }),
       this.projectiles.addInterceptor((hit) => this.deflect(hit)),
       this.projectiles.addInterceptor((hit) => {
         this.reflectedHit =
@@ -326,14 +367,15 @@ export class Boss implements Enemy {
         return false;
       }),
     );
-    ctx.bus.emit('boss_spawned', {
-      id: this.id,
-      name: this.data.name,
-      maxHealth: this.health.max,
-      phaseThresholds: this.data.phases
-        .slice(1)
-        .map((phase) => phase.hpThreshold),
-    });
+    if (!this.data.echo)
+      ctx.bus.emit('boss_spawned', {
+        id: this.id,
+        name: this.data.name,
+        maxHealth: this.health.max,
+        phaseThresholds: this.data.phases
+          .slice(1)
+          .map((phase) => phase.hpThreshold),
+      });
   }
 
   get phase(): number {
@@ -413,6 +455,9 @@ export class Boss implements Enemy {
       });
       const lines = this.lines?.phase[index - 1];
       if (lines?.length) this.say(this.rng.pick(lines), true);
+      this.queued =
+        this.data.phases[index]!.patterns.find((p) => p.kind === 'split') ??
+        null;
     }
   }
 
@@ -473,10 +518,44 @@ export class Boss implements Enemy {
       );
     if (pattern.kind === 'shield' || pattern.kind === 'barrier')
       return this.shieldHp <= 0 && this.vulnerableS <= epsilon;
+    if (pattern.kind === 'split')
+      return !!this.deps.spawnEnemy && this.liveEchoes().length === 0;
+    if (pattern.kind === 'swap') return this.liveEchoes().length > 0;
     return true;
   }
 
+  private liveEchoes(): Boss[] {
+    this.echoes = this.echoes.filter(
+      (e) => !e.unit.removed && e.unit.current.state !== 'dead',
+    );
+    return this.echoes.map((e) => e.unit);
+  }
+
+  /** Ciosy bossa omijają jego połowę i bossa, który ją stworzył. */
+  private kin(id: number): boolean {
+    return this.master?.id === id || this.echoes.some((e) => e.unit.id === id);
+  }
+
+  /** Boss6: połowa zapamiętuje bossa, który ją stworzył. */
+  bindMaster(master: Boss): void {
+    this.master = master;
+  }
+
+  /** Boss6: natychmiastowe przeniesienie (zamiana miejsc z połową). */
+  relocate(position: Vec3, yaw: number): void {
+    this.body?.teleport(position);
+    this.current.position = { ...position };
+    this.current.yaw = yaw;
+    this.previous.position = { ...position };
+    this.previous.yaw = yaw;
+  }
+
   private begin(): void {
+    const queued = this.queued;
+    if (queued) {
+      this.queued = null;
+      if (this.eligible(queued, false)) return this.startPattern(queued);
+    }
     const patterns = this.data.phases[this.phaseIndex]!.patterns.filter((p) =>
       this.eligible(p),
     );
@@ -925,6 +1004,7 @@ export class Boss implements Enemy {
     for (const other of this.deps.getNeighbors?.() ?? []) {
       if (
         other.id === this.id ||
+        this.kin(other.id) ||
         hit.has(other.id) ||
         other.removed ||
         other.current.state === 'dead' ||
@@ -1238,6 +1318,7 @@ export class Boss implements Enemy {
     if (pattern.kind === 'malfunction') return this.malfunction(pattern);
     if (pattern.kind === 'shield' || pattern.kind === 'barrier')
       return this.raiseShield(pattern);
+    if (pattern.kind === 'split') return this.split(pattern);
     const target = this.deps.getTarget();
     if (!target) return;
     const p = this.current.position;
@@ -1258,7 +1339,10 @@ export class Boss implements Enemy {
       pattern.kind === 'combo' ||
       pattern.kind === 'dash' ||
       pattern.kind === 'blink' ||
-      pattern.kind === 'rain'
+      pattern.kind === 'rain' ||
+      pattern.kind === 'spin' ||
+      pattern.kind === 'throw' ||
+      pattern.kind === 'swap'
     ) {
       this.duel = {
         kind: pattern.kind,
@@ -1272,9 +1356,11 @@ export class Boss implements Enemy {
         hidden: false,
         marks: [],
         nextS: 0,
+        blades: [],
       };
       if (pattern.kind === 'dash') this.aimDash(pattern);
-      if (pattern.kind === 'blink') this.vanish();
+      if (pattern.kind === 'blink' || pattern.kind === 'swap') this.vanish();
+      if (pattern.kind === 'throw') this.throwBlades(pattern);
       return;
     }
     if (pattern.kind === 'swipe')
@@ -1896,6 +1982,25 @@ export class Boss implements Enemy {
         this.transition('recovery');
       }
     } else if (pattern.kind === 'rain') this.stepRain(pattern, dt);
+    else if (pattern.kind === 'spin') {
+      ({ vx, vz } = this.stepSpin(pattern, dt));
+      moving = vx !== 0 || vz !== 0;
+    } else if (pattern.kind === 'throw') this.stepThrow(pattern);
+    else if (pattern.kind === 'swap') {
+      if (duel.hidden) {
+        if (duel.timeS + epsilon >= pattern.vanishS) {
+          this.swapWithEcho();
+          this.reappear();
+        }
+      } else if (
+        duel.index === 0 &&
+        duel.timeS + epsilon >= pattern.vanishS + pattern.strikeS
+      ) {
+        duel.index = 1;
+        this.slash(pattern, false, pattern.reachM, pattern.arcDeg);
+        this.transition('recovery');
+      }
+    }
     s.duel = {
       kind: duel.kind,
       timeS: duel.timeS,
@@ -1968,6 +2073,229 @@ export class Boss implements Enemy {
       ageS: m.ageS,
       warnS: pattern.warnS,
     }));
+  }
+
+  /** Boss6: wir — boss sunie do celu i co `tickS` tnie dookoła; ostatnie cięcie przewraca. */
+  private stepSpin(
+    pattern: SpinPattern,
+    dt: number,
+  ): { vx: number; vz: number } {
+    const duel = this.duel!;
+    const s = this.current;
+    const target = this.deps.getTarget();
+    let vx = 0,
+      vz = 0;
+    if (target) {
+      const dx = target.position.x - s.position.x,
+        dz = target.position.z - s.position.z;
+      const gap = Math.hypot(dx, dz) - pattern.radiusM * 0.5;
+      const yaw = Math.atan2(dx, dz);
+      const speed = Math.min(pattern.speedMps, Math.max(0, gap) / dt);
+      if (
+        speed > epsilon &&
+        this.clearPath(yaw, speed * dt * 2) >= speed * dt
+      ) {
+        vx = Math.sin(yaw) * speed;
+        vz = Math.cos(yaw) * speed;
+      }
+    }
+    duel.nextS -= dt;
+    if (duel.nextS <= epsilon) {
+      duel.nextS += pattern.tickS;
+      duel.index++;
+      const last = duel.timeS + pattern.tickS > pattern.durationS + epsilon;
+      const height = this.definition.body!.height;
+      this.strike(
+        { ...pattern, downS: last ? pattern.downS : 0 },
+        last ? ['#melee', '#heavy'] : ['#melee'],
+        new Set(),
+        (q, r) =>
+          Math.hypot(q.x - s.position.x, q.z - s.position.z) <=
+            pattern.radiusM + r && Math.abs(q.y - s.position.y) < height,
+      );
+    }
+    if (duel.timeS + epsilon >= pattern.durationS) this.transition('recovery');
+    return { vx, vz };
+  }
+
+  /** Boss6: ostrza lecą do `rangeM` albo ściany; zawracają do bossa w `stepThrow`. */
+  private throwBlades(pattern: ThrowPattern): void {
+    const duel = this.duel!;
+    const origin = this.muzzlePoint();
+    for (let i = 0; i < pattern.count; i++) {
+      const offset = pattern.count === 1 ? 0 : i / (pattern.count - 1) - 0.5;
+      const yaw =
+        this.current.yaw + (offset * pattern.spreadDeg * Math.PI) / 180;
+      const length = Math.max(
+        1,
+        Math.min(pattern.rangeM, this.clearPath(yaw, pattern.rangeM) - 0.3),
+      );
+      const dir = { x: Math.sin(yaw), y: 0, z: Math.cos(yaw) };
+      const outS = length / pattern.projectileSpeed;
+      this.spawnBlade(pattern, origin, dir, pattern.projectileSpeed, outS);
+      duel.blades.push({
+        end: {
+          x: origin.x + dir.x * length,
+          y: origin.y,
+          z: origin.z + dir.z * length,
+        },
+        outS,
+        doneS: Infinity,
+        back: false,
+      });
+    }
+  }
+
+  private stepThrow(pattern: ThrowPattern): void {
+    const duel = this.duel!;
+    const speed =
+      pattern.projectileSpeed *
+      this.ctx.tuning.enemies.twin.throwReturnSpeedMult;
+    const hand = this.muzzlePoint();
+    for (const blade of duel.blades) {
+      if (blade.back || duel.timeS + epsilon < blade.outS) continue;
+      blade.back = true;
+      const x = hand.x - blade.end.x,
+        y = hand.y - blade.end.y,
+        z = hand.z - blade.end.z;
+      const length = Math.max(epsilon, Math.hypot(x, y, z));
+      const backS = length / speed;
+      blade.doneS = blade.outS + backS;
+      this.spawnBlade(
+        pattern,
+        blade.end,
+        { x: x / length, y: y / length, z: z / length },
+        speed,
+        backS,
+      );
+    }
+    if (duel.blades.every((b) => duel.timeS + epsilon >= b.doneS))
+      this.transition('recovery');
+  }
+
+  private spawnBlade(
+    pattern: ThrowPattern,
+    origin: Vec3,
+    dir: Vec3,
+    speed: number,
+    lifetimeS: number,
+  ): void {
+    const shot = this.projectiles.spawn({
+      owner: this.id,
+      team: 'enemy',
+      origin: { ...origin },
+      dir,
+      speed,
+      damage: this.stats.get('damage'),
+      lifetimeS,
+      tags: ['#power', '#blade_throw'],
+      ...(pattern.visualScale ? { visualScale: pattern.visualScale } : {}),
+    });
+    this.ownShots.add(shot);
+  }
+
+  /** Boss6: rozszczepienie — połowa pojawia się z boku, po stronie z większym wolnym miejscem. */
+  private split(pattern: SplitPattern): void {
+    const spawn = this.deps.spawnEnemy;
+    if (!spawn) return;
+    const s = this.current;
+    const wall = this.ctx.tuning.enemies.twin.splitWallM;
+    const first = this.rng.next() < 0.5 ? 1 : -1;
+    let yaw = s.yaw + (first * Math.PI) / 2,
+      free = -1;
+    for (const side of [first, -first]) {
+      const angle = s.yaw + (side * Math.PI) / 2;
+      const room = Math.min(
+        pattern.sideM,
+        this.clearPath(angle, pattern.sideM + wall) - wall,
+      );
+      if (room > free + epsilon) {
+        yaw = angle;
+        free = room;
+      }
+    }
+    const from = this.feet();
+    const to = {
+      x: from.x + Math.sin(yaw) * Math.max(0, free),
+      y: from.y,
+      z: from.z + Math.cos(yaw) * Math.max(0, free),
+    };
+    const unit = spawn(pattern.enemyId, to);
+    if (!(unit instanceof Boss)) return;
+    unit.bindMaster(this);
+    unit.relocate(unit.current.position, s.yaw);
+    this.echoes.push({
+      unit,
+      leftS: pattern.echoS,
+      mergeHeal: pattern.mergeHeal,
+    });
+    this.minions.push({ unit, enemyId: pattern.enemyId });
+    this.ctx.bus.emit('boss_split', { id: this.id, echoId: unit.id, from, to });
+    this.sayPool(this.lines?.split, true);
+  }
+
+  /** Boss6: niezabita połowa wraca po `echoS` i leczy bossa (najwyżej do progu bieżącej fazy). */
+  private stepEchoes(dt: number): void {
+    if (this.health.dead) return;
+    for (const echo of this.echoes) {
+      const unit = echo.unit;
+      if (unit.removed || unit.current.state === 'dead') continue;
+      echo.leftS -= dt;
+      if (echo.leftS > epsilon) continue;
+      const heal = (unit.health.current || 0) * echo.mergeHeal;
+      this.ctx.bus.emit('boss_merge', {
+        id: this.id,
+        echoId: unit.id,
+        from: unit.feet(),
+        to: this.feet(),
+      });
+      this.deps.damage.deal(unit.id, {
+        source: null,
+        amount: Number.MAX_VALUE,
+        tags: [BOSS_DEATH_TAG],
+      });
+      if (heal > 0) {
+        const cap =
+          this.data.phases[this.phaseIndex]!.hpThreshold * this.health.max;
+        this.health.set(Math.min(cap, this.health.current + heal));
+        this.ctx.bus.emit('health_changed', {
+          id: this.id,
+          current: this.health.current,
+          max: this.health.max,
+        });
+      }
+      this.sayPool(this.lines?.merge, true);
+    }
+    this.liveEchoes();
+  }
+
+  /** Boss6: zamiana miejsc z połową (bez połowy boss wraca w tym samym miejscu). */
+  private swapWithEcho(): void {
+    const echo = this.liveEchoes()[0];
+    if (!echo) return;
+    const target = this.deps.getTarget()?.position;
+    const mine = { ...this.current.position };
+    const theirs = { ...echo.current.position };
+    const face = (p: Vec3) =>
+      target ? Math.atan2(target.x - p.x, target.z - p.z) : this.current.yaw;
+    this.ctx.bus.emit('boss_blink', {
+      id: echo.id,
+      phase: 'out',
+      point: echo.feet(),
+    });
+    echo.relocate(mine, face(mine));
+    this.ctx.bus.emit('boss_blink', {
+      id: echo.id,
+      phase: 'in',
+      point: echo.feet(),
+    });
+    this.relocate(theirs, face(theirs));
+  }
+
+  private sayPool(pool: readonly string[] | undefined, force = false): void {
+    if (!pool?.length || this.health.dead) return;
+    if (!force && this.lineGapS > epsilon) return;
+    this.say(this.rng.pick(pool), force);
   }
 
   private endEvade(): void {
@@ -2069,6 +2397,7 @@ export class Boss implements Enemy {
     this.counterPending = false;
     this.tickShield(dt);
     this.stepLines(dt);
+    this.stepEchoes(dt);
     this.tickMotion(dt);
     this.stepRing(dt);
     this.stepPools(dt);

@@ -26,6 +26,10 @@ const FORCEABLE = new Set<string>([
   'dash',
   'blink',
   'rain',
+  'spin',
+  'throw',
+  'split',
+  'swap',
 ]);
 import bossText from '../data/ui/bossTest.pl.json';
 import hudText from '../data/ui/hud.pl.json';

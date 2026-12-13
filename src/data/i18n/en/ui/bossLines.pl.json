@@ -3,7 +3,11 @@
     "speaker": "Kane",
     "intervalS": [9, 15],
     "minGapS": 5,
-    "chance": { "deflect": 0.3, "knocked": 0.85, "parried": 0.7 },
+    "chance": {
+      "deflect": 0.3,
+      "knocked": 0.85,
+      "parried": 0.7
+    },
     "intro": [
       "So you are Iskra's last hope? Pathetic.",
       "Welcome to the summit, Resonant. From here you can see the whole world that will soon be mine."
@@ -34,5 +38,51 @@
       ["I will destroy you, even if this mountain falls with us!"]
     ],
     "death": "We will meet again, Resonant."
+  },
+  "twin": {
+    "speaker": "Twin",
+    "intervalS": [9, 14],
+    "minGapS": 4.5,
+    "chance": {
+      "deflect": 0.3,
+      "knocked": 0.85,
+      "parried": 0.7
+    },
+    "intro": [
+      "You came too deep, Resonant. Nobody will come to help you here.",
+      "Two against one? No... we are one."
+    ],
+    "taunt": [
+      "We see you from two sides at once.",
+      "Kurogane has hunted us for years. You found us first. Bad luck.",
+      "Iskra sent a child into a cave of monsters.",
+      "Which of us is real? Guess.",
+      "Resonance gave us two bodies. It won't give you even one way out.",
+      "These machines count your heartbeats. Not many left.",
+      "Strike one, the other feels it. You lose either way."
+    ],
+    "deflect": [
+      "Too few hands, too few bullets.",
+      "We deflect. Always together.",
+      "Try hitting both of us."
+    ],
+    "knocked": [
+      "Down. That's where you belong.",
+      "Stay down. We'll wait.",
+      "One fall, two witnesses."
+    ],
+    "parried": ["You read our move...", "Good. But there are more of us."],
+    "phase": [
+      ["Enough. Time to meet my other half."],
+      ["We'll tear you in half, the way Resonance tore me!"]
+    ],
+    "death": "We're falling apart... but the echo remains. You'll hear from us again, Resonant.",
+    "split": ["There are two of us.", "We split!", "Meet my other half."],
+    "merge": ["Come back to me.", "Whole again.", "Unity heals wounds."],
+    "echoLost": [
+      "You killed half of me... you'll pay for that.",
+      "I feel the emptiness. You'll pay for it.",
+      "That hurt us both."
+    ]
   }
 }

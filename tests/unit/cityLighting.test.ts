@@ -53,6 +53,22 @@ describe('ważność świateł miasta', () => {
     ).toEqual([1]);
   });
 
+  it('priorytet z danych pokoju wybiera dalsze źródło, brak priorytetu nic nie zmienia', () => {
+    const defs = [def(-4), def(-12)];
+    const priority = { importance: 0.6, keepBonus: 0.5 };
+    expect(selectCityLights(defs, camera(), 1, [], priority)).toEqual([0]);
+    expect(
+      selectCityLights(
+        [defs[0]!, { ...defs[1]!, priority: 12 }],
+        camera(),
+        1,
+        [],
+        priority,
+      ),
+    ).toEqual([1]);
+    expect(lightScore(9, { ...def(0), priority: 1 }, undefined, false)).toBe(9);
+  });
+
   it('histereza utrzymuje przydzielone światło przy remisie odległości', () => {
     const defs = [def(-6), def(-6.2)];
     const priority = { importance: 0.6, keepBonus: 0.5 };

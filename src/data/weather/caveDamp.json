@@ -1,0 +1,70 @@
+{
+  "id": "caveDamp",
+  "title": "Wilgotna jaskinia",
+  "precipitation": {
+    "kind": "none",
+    "density": 0,
+    "speed": 1,
+    "color": "#658cac",
+    "opacity": 0,
+    "exposureS": 0.025,
+    "widthM": 0.013
+  },
+  "wind": {
+    "direction": {
+      "x": 1,
+      "z": 0
+    },
+    "strength": 0,
+    "gustStrength": 0,
+    "gustPeriodS": 7
+  },
+  "fog": {
+    "color": "#141a22",
+    "density": 0.02,
+    "heightM": 7,
+    "strength": 0.5,
+    "nearM": 8,
+    "farM": 60
+  },
+  "surface": {
+    "gloss": 0.25,
+    "reflections": 0.6,
+    "puddles": 0.35
+  },
+  "lighting": {
+    "hemiIntensity": 1.8,
+    "keyIntensity": 0.25,
+    "panoramaEnabled": false
+  },
+  "sky": {
+    "horizonColor": "#0c0f14"
+  },
+  "lightning": {
+    "enabled": false,
+    "minIntervalS": 25,
+    "maxIntervalS": 55,
+    "brightness": 0,
+    "color": "#fff1d6",
+    "decayS": 0.18
+  },
+  "dust": {
+    "density": 0.35,
+    "sizeM": 0.04,
+    "opacity": 0.2,
+    "color": "#d9c9a6",
+    "lifeS": 14
+  },
+  "ambience": [
+    {
+      "kind": "generator",
+      "gain": 0.05,
+      "radiusM": 40
+    },
+    {
+      "kind": "wind",
+      "gain": 0.05,
+      "radiusM": 60
+    }
+  ]
+}

@@ -43,6 +43,7 @@ it('waliduje oba motywy, zachowuje white i odrzuca niepoprawne parametry', () =>
     'biosphere',
     'blackmarket',
     'block',
+    'cave',
     'commandCenter',
     'dataVault',
     'goliatLab',
@@ -73,6 +74,7 @@ it('waliduje oba motywy, zachowuje white i odrzuca niepoprawne parametry', () =>
     mutant,
     infernex,
     kane,
+    twin,
     ...themeDefaults
   } = defaults;
   expect(white.render).toEqual(themeDefaults);
@@ -84,6 +86,7 @@ it('waliduje oba motywy, zachowuje white i odrzuca niepoprawne parametry', () =>
   expect(tuning.render.mutant).toBe(mutant);
   expect(tuning.render.infernex).toBe(infernex);
   expect(tuning.render.kane).toBe(kane);
+  expect(tuning.render.twin).toBe(twin);
   expect(() => loadThemeDefinitions([white, white])).toThrow('Powtórzony');
   expect(
     themeSchema.safeParse({ ...white, rain: { ...white.rain, density: 2 } })

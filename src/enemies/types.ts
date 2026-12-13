@@ -95,7 +95,8 @@ export interface EnemySnapshot {
    * `hidden` — boss zniknął (teleport), `moving` — doskok lub odskok w toku (nietykalny).
    */
   duel?: {
-    kind: 'combo' | 'dash' | 'blink' | 'rain' | 'evade';
+    kind:
+      'combo' | 'dash' | 'blink' | 'rain' | 'evade' | 'spin' | 'throw' | 'swap';
     timeS: number;
     index: number;
     hidden?: boolean;

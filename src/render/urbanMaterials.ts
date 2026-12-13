@@ -90,6 +90,17 @@ const summitKinds = [
   'nat_snow',
 ] as const;
 
+/** Jaskinia Twina (boss6): kafle od Codexa (public/assets/textures/cave), `python tools/textures/caveTextures.py`. */
+const caveKinds = [
+  'cave_rock',
+  'cave_rock_wet',
+  'cave_flowstone',
+  'cave_floor',
+  'cave_grate',
+  'cave_tarp',
+  'cave_cables',
+] as const;
+
 const goliatKinds = [
   'gol_floor',
   'gol_wall',
@@ -354,6 +365,7 @@ const portLooks = z
       ...blockKinds,
       ...goliatKinds,
       ...summitKinds,
+      ...caveKinds,
       ...clubKinds,
       ...junkKinds,
       ...fusionKinds,
@@ -394,6 +406,12 @@ const portLooks = z
         'sum_scree',
         'sum_snow',
         'sum_pine',
+        'cav_rock',
+        'cav_flowstone',
+        'cav_floor',
+        'cav_grate',
+        'cav_tarp',
+        'cav_cables',
         'bio_moss',
         'bio_path',
         'bio_bark',
@@ -440,6 +458,8 @@ const portLooks = z
       flat: z.literal(true).optional(),
       /** Listowie: bez tuszu konturu. */
       foliage: z.literal(true).optional(),
+      /** Barwa wierzchołków modelu (COLOR_0) mnoży teksturę: cieniowanie wnęk i zacieki powłoki jaskini (boss6). */
+      vertexColors: z.literal(true).optional(),
       /** Poniżej 1: materiał przezroczysty (`transparent`, bez zapisu głębi), np. `glass_clear`. */
       opacity: z.number().min(0).max(1).optional(),
     }),
@@ -473,6 +493,7 @@ export const urbanKinds = [
   ...blockKinds,
   ...goliatKinds,
   ...summitKinds,
+  ...caveKinds,
   ...clubKinds,
   ...junkKinds,
   ...fusionKinds,
@@ -748,6 +769,8 @@ export function createUrbanMaterial(
   }
   material.userData.wetness = config.wetness;
   if ('foliage' in config && config.foliage) material.userData.foliage = true;
+  if ('vertexColors' in config && config.vertexColors)
+    material.vertexColors = true;
   if (kind === 'light_panel') {
     material.color.set(0x000000);
     material.emissive.set(urbanColor(kind)).multiplyScalar(getPowerLevel());

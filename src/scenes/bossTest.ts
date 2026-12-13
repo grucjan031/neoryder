@@ -38,7 +38,10 @@ export class BossTest extends AiTest {
     const selected = new URLSearchParams(search).get('boss');
     // Boss5 (Kane) i inni bossowie bez własnej oprawy: pusta arena z jednym bossem.
     const bossId =
-      selected === 'lind' || selected === 'orbisDirector' || selected === 'kane'
+      selected === 'lind' ||
+      selected === 'orbisDirector' ||
+      selected === 'kane' ||
+      selected === 'twin'
         ? selected
         : data.initialEnemies[0]!.id;
     super(loadModels, {

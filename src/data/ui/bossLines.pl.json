@@ -3,7 +3,11 @@
     "speaker": "Kane",
     "intervalS": [9, 15],
     "minGapS": 5,
-    "chance": { "deflect": 0.3, "knocked": 0.85, "parried": 0.7 },
+    "chance": {
+      "deflect": 0.3,
+      "knocked": 0.85,
+      "parried": 0.7
+    },
     "intro": [
       "A więc to ty jesteś ostatnią nadzieją Iskry? Żałosne.",
       "Witaj na szczycie, Rezonanto. Stąd widać cały świat, który wkrótce będzie mój."
@@ -34,5 +38,59 @@
       ["Zniszczę cię, nawet jeśli ta góra ma runąć razem z nami!"]
     ],
     "death": "Jeszcze się spotkamy, Rezonanto."
+  },
+  "twin": {
+    "speaker": "Twin",
+    "intervalS": [9, 14],
+    "minGapS": 4.5,
+    "chance": {
+      "deflect": 0.3,
+      "knocked": 0.85,
+      "parried": 0.7
+    },
+    "intro": [
+      "Zszedłeś za głęboko, Rezonanto. Tu nikt nie przyjdzie ci z pomocą.",
+      "Dwóch na jednego? Nie... to my jesteśmy jednym."
+    ],
+    "taunt": [
+      "Widzimy cię z dwóch stron naraz.",
+      "Kurogane szuka nas od lat. Ty znalazłeś nas pierwszy. Pech.",
+      "Iskra przysłała dziecko do jaskini potworów.",
+      "Który z nas jest prawdziwy? Zgaduj.",
+      "Rezonans dał nam dwa ciała. Tobie nie da nawet jednego wyjścia.",
+      "Te maszyny liczą twoje uderzenia serca. Zostało ich niewiele.",
+      "Uderz jednego, poczuje drugi. I tak przegrasz."
+    ],
+    "deflect": [
+      "Za mało rąk, za mało kul.",
+      "Odbijamy. Zawsze razem.",
+      "Spróbuj trafić w nas obu."
+    ],
+    "knocked": [
+      "Na ziemię. Tam twoje miejsce.",
+      "Leż. Poczekamy.",
+      "Jeden upadek, dwóch świadków."
+    ],
+    "parried": ["Czytałeś nasz ruch...", "Dobrze. Ale nas jest więcej."],
+    "phase": [
+      ["Dość. Czas, żebyś poznał moją drugą połowę."],
+      ["Rozedrzemy cię na pół, tak jak Rezonans rozdarł mnie!"]
+    ],
+    "death": "Rozpadamy się... ale echo zostaje. Jeszcze nas usłyszysz, Rezonanto.",
+    "split": [
+      "Nas jest dwóch.",
+      "Rozdzielamy się!",
+      "Poznaj moją drugą połowę."
+    ],
+    "merge": [
+      "Wracaj do mnie.",
+      "Znowu jesteśmy całością.",
+      "Jedność leczy rany."
+    ],
+    "echoLost": [
+      "Zabiłeś połowę mnie... zapłacisz za to.",
+      "Czuję tę pustkę. Zapłacisz za nią.",
+      "To bolało nas obu."
+    ]
   }
 }

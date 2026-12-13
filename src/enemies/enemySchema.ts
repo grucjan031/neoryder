@@ -204,6 +204,48 @@ export const bossPatternSchema = z.discriminatedUnion('kind', [
     reachM: positive,
     arcDeg: positive.max(360),
   }),
+  /** Boss6: wir z dwoma ostrzami; boss sunie do celu i co `tickS` tnie wokół siebie w `radiusM`. */
+  z.object({
+    ...patternFields,
+    ...knockFields,
+    kind: z.literal('spin'),
+    durationS: positive,
+    speedMps: nonnegative,
+    radiusM: positive,
+    tickS: positive,
+  }),
+  /** Boss6: rzut ostrzem jak bumerangiem: leci do `rangeM` (albo ściany) i wraca do bossa. */
+  z.object({
+    ...patternFields,
+    kind: z.literal('throw'),
+    count: z.number().int().positive(),
+    spreadDeg: nonnegative.max(180),
+    rangeM: positive,
+    projectileSpeed: positive,
+    visualScale: positive.optional(),
+  }),
+  /**
+   * Boss6: rozszczepienie — obok bossa pojawia się jego połowa (`enemyId`, boss z `echo`).
+   * Niezabita po `echoS` wraca do bossa i leczy go o `mergeHeal` swojego zdrowia.
+   */
+  z.object({
+    ...patternFields,
+    kind: z.literal('split'),
+    enemyId: z.string().min(1),
+    sideM: positive,
+    echoS: positive,
+    mergeHeal: nonnegative.max(1),
+  }),
+  /** Boss6: zamiana miejsc z połową; po `strikeS` boss tnie w łuku w nowym miejscu. */
+  z.object({
+    ...patternFields,
+    ...knockFields,
+    kind: z.literal('swap'),
+    vanishS: positive,
+    strikeS: positive,
+    reachM: positive,
+    arcDeg: positive.max(360),
+  }),
   /** Boss5: deszcz kolców Rezonansu; każdy spada tam, gdzie stał cel `warnS` wcześniej. */
   z.object({
     ...patternFields,
@@ -262,9 +304,24 @@ export type MalfunctionPattern = Extract<BossPattern, { kind: 'malfunction' }>;
 export type FanPattern = Extract<BossPattern, { kind: 'fan' }>;
 export type KnockPattern = Extract<
   BossPattern,
-  { kind: 'swipe' | 'charge' | 'leap' | 'wave' | 'combo' | 'dash' | 'blink' }
+  {
+    kind:
+      | 'swipe'
+      | 'charge'
+      | 'leap'
+      | 'wave'
+      | 'combo'
+      | 'dash'
+      | 'blink'
+      | 'spin'
+      | 'swap';
+  }
 >;
 export type RainPattern = Extract<BossPattern, { kind: 'rain' }>;
+export type SpinPattern = Extract<BossPattern, { kind: 'spin' }>;
+export type ThrowPattern = Extract<BossPattern, { kind: 'throw' }>;
+export type SplitPattern = Extract<BossPattern, { kind: 'split' }>;
+export type SwapPattern = Extract<BossPattern, { kind: 'swap' }>;
 export type ShieldPattern = Extract<BossPattern, { kind: 'shield' }>;
 const clipNames = [
   'Idle_Loop',
@@ -321,7 +378,14 @@ export const bossSchema = z
     /** Boss5: klucz kwestii w `src/data/ui/bossLines.pl.json` (napisy i głos w walce). */
     lines: z.string().min(1).optional(),
     /** Własny widok bossa zamiast modelu GLB (`scrapMech` — boss2, `mutant` — boss3, `infernex` — boss4). */
-    view: z.enum(['scrapMech', 'mutant', 'infernex', 'kane']).optional(),
+    view: z
+      .enum(['scrapMech', 'mutant', 'infernex', 'kane', 'twin'])
+      .optional(),
+    /**
+     * Boss6: połowa rozszczepionego bossa — bez paska bossa i kwestii; `linkDamage` jej
+     * obrażeń przechodzi na bossa, który ją stworzył.
+     */
+    echo: z.object({ linkDamage: nonnegative.max(1) }).optional(),
     /**
      * Między wzorcami boss biegnie do celu: do `rangeM` albo najwyżej `maxS`. Cel ponad `highM`
      * jest poza zasięgiem ciosów: boss odchodzi na `retreatM` i tylko strzela albo wzywa wsparcie.

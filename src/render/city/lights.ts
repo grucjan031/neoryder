@@ -50,14 +50,15 @@ const REFERENCE_POWER = 40;
 /** Wynik do porównań (odległość² skorygowana o ważność): mniejszy = ważniejsze. */
 export function lightScore(
   distanceSq: number,
-  def: Pick<CityLightDef, 'intensity' | 'range'>,
+  def: Pick<CityLightDef, 'intensity' | 'range' | 'priority'>,
   priority: LightPriority | undefined,
   kept: boolean,
 ): number {
-  if (!priority || priority.importance <= 0) return distanceSq;
+  const weight = def.priority ?? 1;
+  if (!priority || priority.importance <= 0) return distanceSq / weight;
   const power = Math.max(1e-3, (def.intensity * def.range) / REFERENCE_POWER);
   const keep = kept ? 1 + Math.max(0, priority.keepBonus) : 1;
-  return distanceSq / (Math.pow(power, priority.importance) * keep);
+  return distanceSq / (Math.pow(power, priority.importance) * keep * weight);
 }
 
 const scratchMatrix = new Matrix4();
@@ -90,7 +91,8 @@ export function selectCityLights(
     const def = defs[index]!;
     const kept = priority?.keep?.has(index) ?? false;
     scratchSphere.center.copy(def.position);
-    scratchSphere.radius = def.range + (kept ? (priority?.keepFrustumM ?? 0) : 0);
+    scratchSphere.radius =
+      def.range + (kept ? (priority?.keepFrustumM ?? 0) : 0);
     if (!scratchFrustum.intersectsSphere(scratchSphere)) continue;
     const distance = lightScore(
       scratchOrigin.distanceToSquared(def.position),

@@ -6,7 +6,9 @@
     "scrapMech": "Stary mech bojowy Kurogane Arms",
     "goliat": "GOLIAT — obiekt zero",
     "infernex": "INFERNEX — ognisty wirus",
-    "kane": "KANE — zbuntowany Rezonant"
+    "kane": "KANE — zbuntowany Rezonant",
+    "twin": "TWIN — rozszczepiony Rezonant",
+    "twinEcho": "TWIN — połowa"
   },
   "patternHelp": "boss pattern <rodzaj> — wymuś zapowiedź ataku wybranego bossa",
   "patternInvalid": "Podaj dostępny wzorzec i poczekaj na koniec przejścia fazy lub ogłuszenia.",

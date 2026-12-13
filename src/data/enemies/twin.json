@@ -1,0 +1,415 @@
+{
+  "id": "twin",
+  "kind": "boss",
+  "model": "enemy_twin",
+  "grabbable": false,
+  "maxHealth": 1600,
+  "moveSpeed": 6.6,
+  "turnRateDegS": 340,
+  "attackRange": 60,
+  "telegraphS": 0.45,
+  "swingActiveS": 0.12,
+  "recoveryS": 0.45,
+  "cooldownS": 0.25,
+  "damage": 18,
+  "knockbackResist": 0.9,
+  "stunOnHeavyS": 0.35,
+  "repathJitter": 0.1,
+  "body": {
+    "height": 2.15,
+    "halfHeight": 0.68,
+    "radius": 0.38,
+    "centerY": 1.08,
+    "headY": 1.88,
+    "headRadius": 0.24,
+    "headMultiplier": 1.5,
+    "controllerOffset": 0.02,
+    "knockbackDamping": 10,
+    "attackHalfWidth": 0.7,
+    "attackHalfHeight": 0.9
+  },
+  "attackTags": ["#melee"],
+  "boss": {
+    "name": "twin",
+    "view": "twin",
+    "modelScale": 1,
+    "counterOnReflect": true,
+    "deathStyle": "vanish",
+    "lines": "twin",
+    "muzzle": {
+      "x": 0.3,
+      "y": 1.35,
+      "z": 0.6
+    },
+    "approach": {
+      "rangeM": 3,
+      "maxS": 1.0,
+      "highM": 3.2,
+      "retreatM": 10
+    },
+    "deflect": {
+      "chance": [0.4, 0.5, 0.6],
+      "frontDeg": 150,
+      "speedMult": 1.1,
+      "damageMult": 0.5,
+      "spreadDeg": 5
+    },
+    "evade": {
+      "cooldownS": [2.0, 3.8],
+      "speedMps": 18,
+      "distanceM": 4.2
+    },
+    "phases": [
+      {
+        "hpThreshold": 1,
+        "patterns": [
+          {
+            "kind": "combo",
+            "telegraphS": 0.45,
+            "recoveryS": 0.7,
+            "cooldownS": 0.2,
+            "damage": 14,
+            "maxRangeM": 5,
+            "reachM": 2.4,
+            "arcDeg": 170,
+            "durationS": 1.6,
+            "lungeS": 0.14,
+            "hits": [
+              {
+                "atS": 0.2,
+                "lungeM": 1.2
+              },
+              {
+                "atS": 0.55,
+                "lungeM": 1.0
+              },
+              {
+                "atS": 0.9,
+                "lungeM": 1.2
+              },
+              {
+                "atS": 1.3,
+                "lungeM": 1.6,
+                "heavy": true
+              }
+            ],
+            "knockback": 8,
+            "liftMps": 2.5,
+            "downS": 0.8
+          },
+          {
+            "kind": "dash",
+            "telegraphS": 0.42,
+            "recoveryS": 0.65,
+            "cooldownS": 0.15,
+            "damage": 16,
+            "minRangeM": 4.5,
+            "count": 2,
+            "speedMps": 26,
+            "distanceM": 5.5,
+            "sideDeg": 48,
+            "gapS": 0.12,
+            "reachM": 1.3,
+            "stopM": 1.0,
+            "knockback": 8,
+            "liftMps": 2.5,
+            "downS": 0.6
+          },
+          {
+            "kind": "spin",
+            "telegraphS": 0.6,
+            "recoveryS": 0.8,
+            "cooldownS": 0.25,
+            "damage": 7,
+            "maxRangeM": 9,
+            "durationS": 1.3,
+            "speedMps": 4.5,
+            "radiusM": 1.9,
+            "tickS": 0.22,
+            "knockback": 10,
+            "liftMps": 3,
+            "downS": 0.8
+          },
+          {
+            "kind": "throw",
+            "telegraphS": 0.55,
+            "recoveryS": 0.5,
+            "cooldownS": 0.25,
+            "damage": 15,
+            "minRangeM": 5,
+            "count": 1,
+            "spreadDeg": 0,
+            "rangeM": 16,
+            "projectileSpeed": 19,
+            "visualScale": 1.8
+          },
+          {
+            "kind": "blink",
+            "telegraphS": 0.4,
+            "recoveryS": 0.75,
+            "cooldownS": 0.25,
+            "damage": 20,
+            "vanishS": 0.45,
+            "behindM": 2.0,
+            "strikeS": 0.36,
+            "reachM": 2.6,
+            "arcDeg": 170,
+            "knockback": 8,
+            "liftMps": 2,
+            "downS": 0
+          }
+        ]
+      },
+      {
+        "hpThreshold": 0.66,
+        "patterns": [
+          {
+            "kind": "split",
+            "telegraphS": 0.9,
+            "recoveryS": 0.5,
+            "cooldownS": 0.2,
+            "damage": 0,
+            "enemyId": "twin_echo",
+            "sideM": 3.2,
+            "echoS": 16,
+            "mergeHeal": 0.5
+          },
+          {
+            "kind": "combo",
+            "telegraphS": 0.4,
+            "recoveryS": 0.6,
+            "cooldownS": 0.15,
+            "damage": 15,
+            "maxRangeM": 5,
+            "reachM": 2.4,
+            "arcDeg": 170,
+            "durationS": 1.5,
+            "lungeS": 0.14,
+            "hits": [
+              {
+                "atS": 0.18,
+                "lungeM": 1.3
+              },
+              {
+                "atS": 0.5,
+                "lungeM": 1.1
+              },
+              {
+                "atS": 0.84,
+                "lungeM": 1.3
+              },
+              {
+                "atS": 1.22,
+                "lungeM": 1.7,
+                "heavy": true
+              }
+            ],
+            "knockback": 8,
+            "liftMps": 2.5,
+            "downS": 0.8
+          },
+          {
+            "kind": "dash",
+            "telegraphS": 0.38,
+            "recoveryS": 0.6,
+            "cooldownS": 0.15,
+            "damage": 16,
+            "minRangeM": 4.5,
+            "count": 3,
+            "speedMps": 28,
+            "distanceM": 5.5,
+            "sideDeg": 48,
+            "gapS": 0.12,
+            "reachM": 1.3,
+            "stopM": 1.0,
+            "knockback": 8,
+            "liftMps": 2.5,
+            "downS": 0.6
+          },
+          {
+            "kind": "spin",
+            "telegraphS": 0.55,
+            "recoveryS": 0.7,
+            "cooldownS": 0.25,
+            "damage": 7,
+            "maxRangeM": 9,
+            "durationS": 1.5,
+            "speedMps": 5,
+            "radiusM": 1.9,
+            "tickS": 0.22,
+            "knockback": 10,
+            "liftMps": 3,
+            "downS": 0.8
+          },
+          {
+            "kind": "throw",
+            "telegraphS": 0.5,
+            "recoveryS": 0.45,
+            "cooldownS": 0.25,
+            "damage": 15,
+            "minRangeM": 5,
+            "count": 2,
+            "spreadDeg": 18,
+            "rangeM": 16,
+            "projectileSpeed": 19,
+            "visualScale": 1.8
+          },
+          {
+            "kind": "swap",
+            "telegraphS": 0.35,
+            "recoveryS": 0.6,
+            "cooldownS": 0.2,
+            "damage": 20,
+            "vanishS": 0.3,
+            "strikeS": 0.32,
+            "reachM": 2.6,
+            "arcDeg": 180,
+            "knockback": 9,
+            "liftMps": 2.5,
+            "downS": 0.6
+          },
+          {
+            "kind": "blink",
+            "telegraphS": 0.36,
+            "recoveryS": 0.7,
+            "cooldownS": 0.25,
+            "damage": 20,
+            "vanishS": 0.45,
+            "behindM": 2.0,
+            "strikeS": 0.36,
+            "reachM": 2.6,
+            "arcDeg": 170,
+            "knockback": 8,
+            "liftMps": 2,
+            "downS": 0
+          }
+        ]
+      },
+      {
+        "hpThreshold": 0.33,
+        "patterns": [
+          {
+            "kind": "split",
+            "telegraphS": 0.9,
+            "recoveryS": 0.5,
+            "cooldownS": 0.2,
+            "damage": 0,
+            "enemyId": "twin_echo",
+            "sideM": 3.2,
+            "echoS": 20,
+            "mergeHeal": 0.6
+          },
+          {
+            "kind": "combo",
+            "telegraphS": 0.36,
+            "recoveryS": 0.55,
+            "cooldownS": 0.1,
+            "damage": 16,
+            "maxRangeM": 5,
+            "reachM": 2.4,
+            "arcDeg": 170,
+            "durationS": 1.45,
+            "lungeS": 0.14,
+            "hits": [
+              {
+                "atS": 0.16,
+                "lungeM": 1.3
+              },
+              {
+                "atS": 0.46,
+                "lungeM": 1.2
+              },
+              {
+                "atS": 0.78,
+                "lungeM": 1.3
+              },
+              {
+                "atS": 1.15,
+                "lungeM": 1.8,
+                "heavy": true
+              }
+            ],
+            "knockback": 8,
+            "liftMps": 2.5,
+            "downS": 0.8
+          },
+          {
+            "kind": "dash",
+            "telegraphS": 0.34,
+            "recoveryS": 0.55,
+            "cooldownS": 0.15,
+            "damage": 16,
+            "minRangeM": 4.5,
+            "count": 4,
+            "speedMps": 30,
+            "distanceM": 5.5,
+            "sideDeg": 48,
+            "gapS": 0.12,
+            "reachM": 1.3,
+            "stopM": 1.0,
+            "knockback": 8,
+            "liftMps": 2.5,
+            "downS": 0.6
+          },
+          {
+            "kind": "spin",
+            "telegraphS": 0.5,
+            "recoveryS": 0.65,
+            "cooldownS": 0.25,
+            "damage": 8,
+            "maxRangeM": 9,
+            "durationS": 1.7,
+            "speedMps": 5.5,
+            "radiusM": 1.9,
+            "tickS": 0.22,
+            "knockback": 10,
+            "liftMps": 3,
+            "downS": 0.8
+          },
+          {
+            "kind": "throw",
+            "telegraphS": 0.45,
+            "recoveryS": 0.4,
+            "cooldownS": 0.25,
+            "damage": 15,
+            "minRangeM": 5,
+            "count": 3,
+            "spreadDeg": 24,
+            "rangeM": 16,
+            "projectileSpeed": 19,
+            "visualScale": 1.8
+          },
+          {
+            "kind": "swap",
+            "telegraphS": 0.3,
+            "recoveryS": 0.55,
+            "cooldownS": 0.2,
+            "damage": 22,
+            "vanishS": 0.3,
+            "strikeS": 0.32,
+            "reachM": 2.6,
+            "arcDeg": 180,
+            "knockback": 9,
+            "liftMps": 2.5,
+            "downS": 0.6
+          },
+          {
+            "kind": "blink",
+            "telegraphS": 0.32,
+            "recoveryS": 0.65,
+            "cooldownS": 0.25,
+            "damage": 22,
+            "vanishS": 0.45,
+            "behindM": 2.0,
+            "strikeS": 0.36,
+            "reachM": 2.6,
+            "arcDeg": 170,
+            "knockback": 8,
+            "liftMps": 2,
+            "downS": 0
+          }
+        ]
+      }
+    ]
+  }
+}

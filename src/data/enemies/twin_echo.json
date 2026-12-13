@@ -1,0 +1,152 @@
+{
+  "id": "twin_echo",
+  "kind": "boss",
+  "model": "enemy_twin",
+  "grabbable": false,
+  "maxHealth": 380,
+  "moveSpeed": 6.4,
+  "turnRateDegS": 340,
+  "attackRange": 60,
+  "telegraphS": 0.45,
+  "swingActiveS": 0.12,
+  "recoveryS": 0.45,
+  "cooldownS": 0.25,
+  "damage": 18,
+  "knockbackResist": 0.9,
+  "stunOnHeavyS": 0.35,
+  "repathJitter": 0.1,
+  "body": {
+    "height": 2.15,
+    "halfHeight": 0.68,
+    "radius": 0.38,
+    "centerY": 1.08,
+    "headY": 1.88,
+    "headRadius": 0.24,
+    "headMultiplier": 1.5,
+    "controllerOffset": 0.02,
+    "knockbackDamping": 10,
+    "attackHalfWidth": 0.7,
+    "attackHalfHeight": 0.9
+  },
+  "attackTags": ["#melee"],
+  "boss": {
+    "name": "twinEcho",
+    "view": "twin",
+    "modelScale": 1,
+    "counterOnReflect": false,
+    "deathStyle": "vanish",
+    "muzzle": {
+      "x": 0.3,
+      "y": 1.35,
+      "z": 0.6
+    },
+    "approach": {
+      "rangeM": 3,
+      "maxS": 1.0,
+      "highM": 3.2,
+      "retreatM": 10
+    },
+    "deflect": {
+      "chance": [0.25],
+      "frontDeg": 150,
+      "speedMult": 1.1,
+      "damageMult": 0.5,
+      "spreadDeg": 5
+    },
+    "evade": {
+      "cooldownS": [2.0, 3.8],
+      "speedMps": 18,
+      "distanceM": 4.2
+    },
+    "phases": [
+      {
+        "hpThreshold": 1,
+        "patterns": [
+          {
+            "kind": "combo",
+            "telegraphS": 0.5,
+            "recoveryS": 0.75,
+            "cooldownS": 0.25,
+            "damage": 12,
+            "maxRangeM": 5,
+            "reachM": 2.4,
+            "arcDeg": 170,
+            "durationS": 1.6,
+            "lungeS": 0.14,
+            "hits": [
+              {
+                "atS": 0.2,
+                "lungeM": 1.2
+              },
+              {
+                "atS": 0.55,
+                "lungeM": 1.0
+              },
+              {
+                "atS": 0.9,
+                "lungeM": 1.2
+              },
+              {
+                "atS": 1.3,
+                "lungeM": 1.6,
+                "heavy": true
+              }
+            ],
+            "knockback": 8,
+            "liftMps": 2.5,
+            "downS": 0.8
+          },
+          {
+            "kind": "dash",
+            "telegraphS": 0.45,
+            "recoveryS": 0.7,
+            "cooldownS": 0.15,
+            "damage": 13,
+            "minRangeM": 4.5,
+            "count": 2,
+            "speedMps": 25,
+            "distanceM": 5.5,
+            "sideDeg": 48,
+            "gapS": 0.12,
+            "reachM": 1.3,
+            "stopM": 1.0,
+            "knockback": 8,
+            "liftMps": 2.5,
+            "downS": 0.6
+          },
+          {
+            "kind": "spin",
+            "telegraphS": 0.65,
+            "recoveryS": 0.85,
+            "cooldownS": 0.25,
+            "damage": 6,
+            "maxRangeM": 9,
+            "durationS": 1.2,
+            "speedMps": 4,
+            "radiusM": 1.9,
+            "tickS": 0.22,
+            "knockback": 10,
+            "liftMps": 3,
+            "downS": 0.8
+          },
+          {
+            "kind": "throw",
+            "telegraphS": 0.6,
+            "recoveryS": 0.55,
+            "cooldownS": 0.25,
+            "damage": 12,
+            "minRangeM": 5,
+            "count": 1,
+            "spreadDeg": 0,
+            "rangeM": 16,
+            "projectileSpeed": 19,
+            "visualScale": 1.8
+          }
+        ]
+      }
+    ],
+    "echo": {
+      "linkDamage": 0.5
+    }
+  }
+}

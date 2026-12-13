@@ -1596,6 +1596,8 @@ Scena `map-test` udostępnia tekst mapy przez komendę `map` i graf przez `query
 | `boss_line`        | `{ id: EntityId; speaker: string; text: string }` — kwestia bossa w walce (boss5) | `Boss` |
 | `boss_blink`       | `{ id: EntityId; phase: 'out' \| 'in'; point: Vec3 }` — zniknięcie i pojawienie się (boss5) | `Boss` |
 | `boss_deflect`     | `{ id: EntityId; point: Vec3 }` — boss odbił ostrzem pocisk gracza (boss5) | `Boss` |
+| `boss_split`       | `{ id: EntityId; echoId: EntityId; from: Vec3; to: Vec3 }` — boss rozszczepił się, połowa `echoId` pojawia się w `to` (boss6) | `Boss` |
+| `boss_merge`       | `{ id: EntityId; echoId: EntityId; from: Vec3; to: Vec3 }` — połowa wraca do bossa (boss6) | `Boss` |
 | `run_ended`        | `{ outcome: 'victory' \| 'death'; summary: RunSummary }`                  | `RunManager`    |
 
 ```ts
@@ -1619,6 +1621,8 @@ boss_shield: { id: EntityId; current: number; max: number };
 boss_line: { id: EntityId; speaker: string; text: string };
 boss_blink: { id: EntityId; phase: 'out' | 'in'; point: Vec3 };
 boss_deflect: { id: EntityId; point: Vec3 };
+boss_split: { id: EntityId; echoId: EntityId; from: Vec3; to: Vec3 };
+boss_merge: { id: EntityId; echoId: EntityId; from: Vec3; to: Vec3 };
 run_ended: { outcome: 'victory' | 'death'; summary: RunSummary };
 ```
 

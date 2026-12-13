@@ -309,6 +309,10 @@ export interface GameEvents {
   boss_blink: { id: EntityId; phase: 'out' | 'in'; point: Vec3 };
   /** Boss5: boss odbił ostrzem pocisk gracza w `point`. */
   boss_deflect: { id: EntityId; point: Vec3 };
+  /** Boss6: boss `id` rozszczepił się — jego połowa `echoId` pojawia się w `to` (stopy). */
+  boss_split: { id: EntityId; echoId: EntityId; from: Vec3; to: Vec3 };
+  /** Boss6: połowa `echoId` wraca do bossa `id` (z `from` do `to`, stopy). */
+  boss_merge: { id: EntityId; echoId: EntityId; from: Vec3; to: Vec3 };
   run_ended: {
     outcome: 'victory' | 'death';
     summary: RunSummary;

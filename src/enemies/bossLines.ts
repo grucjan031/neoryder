@@ -3,7 +3,7 @@ import data from '../data/ui/bossLines.pl.json';
 
 const lines = z.array(z.string().min(1));
 const chance = z.number().finite().min(0).max(1);
-/** Kwestie bossa w walce (boss5): napisy na ekranie (`boss_line`). */
+/** Kwestie bossa w walce (boss5, boss6): napisy na ekranie (`boss_line`). */
 const bossLinesSchema = z.object({
   /** Mówiący w napisie; klucz nagrania liczy się z tej nazwy (voiceLines.ts). */
   speaker: z.string().min(1),
@@ -22,6 +22,10 @@ const bossLinesSchema = z.object({
   /** Kwestie przy wejściu w fazę 2, 3, … */
   phase: z.array(lines),
   death: z.string().min(1),
+  /** Boss6: rozszczepienie, powrót połowy i jej zniszczenie przez gracza. */
+  split: lines.optional(),
+  merge: lines.optional(),
+  echoLost: lines.optional(),
 });
 export type BossLines = z.infer<typeof bossLinesSchema>;
 
