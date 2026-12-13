@@ -1197,6 +1197,42 @@
     "bump": 0.2,
     "wetness": 0
   },
+  "ech_boards": {
+    "texture": "ech_boards",
+    "scale": 0.5,
+    "tint": "#b0a090",
+    "roughness": 0.9,
+    "metalness": 0,
+    "bump": 0.45,
+    "wetness": 0
+  },
+  "ech_wallpaper": {
+    "texture": "ech_wallpaper",
+    "scale": 0.35,
+    "tint": "#a89cc0",
+    "roughness": 0.92,
+    "metalness": 0,
+    "bump": 0.2,
+    "wetness": 0
+  },
+  "ech_parquet": {
+    "texture": "ech_parquet",
+    "scale": 0.35,
+    "tint": "#b8a48c",
+    "roughness": 0.6,
+    "metalness": 0,
+    "bump": 0.25,
+    "wetness": 0.05
+  },
+  "ech_plaster_soot": {
+    "texture": "ech_plaster_soot",
+    "scale": 0.35,
+    "tint": "#9a958c",
+    "roughness": 0.95,
+    "metalness": 0,
+    "bump": 0.4,
+    "wetness": 0
+  },
   "lux_gym_rubber": {
     "texture": "lux_gym_rubber",
     "scale": 0.3,

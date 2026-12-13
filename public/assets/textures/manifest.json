@@ -6008,5 +6008,155 @@
     "dominantColor": "#1d1d1d",
     "description": "Wiązka kabli w gumowej izolacji.",
     "bytes": 25974
+  },
+  {
+    "id": "ech_boards",
+    "category": "surfaces",
+    "path": "surfaces/ech_boards.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#3c3329",
+    "description": "Deski zabitego wejścia",
+    "bytes": 1427868
+  },
+  {
+    "id": "ech_wallpaper",
+    "category": "surfaces",
+    "path": "surfaces/ech_wallpaper.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#352b44",
+    "description": "Łuszcząca się tapeta",
+    "bytes": 1635068
+  },
+  {
+    "id": "ech_parquet",
+    "category": "surfaces",
+    "path": "surfaces/ech_parquet.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#3a332a",
+    "description": "Zniszczony parkiet",
+    "bytes": 1415754
+  },
+  {
+    "id": "ech_plaster_soot",
+    "category": "surfaces",
+    "path": "surfaces/ech_plaster_soot.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#867867",
+    "description": "Okopcony tynk",
+    "bytes": 1482848
+  },
+  {
+    "id": "ech_screen_feeds",
+    "category": "screens",
+    "path": "screens/ech_screen_feeds.webp",
+    "width": 1024,
+    "height": 512,
+    "dominantColor": "#170c26",
+    "description": "Przechwycone kamery",
+    "bytes": 596650
+  },
+  {
+    "id": "ech_manifesto",
+    "category": "posters",
+    "path": "posters/ech_manifesto.webp",
+    "width": 768,
+    "height": 1024,
+    "dominantColor": "#160a29",
+    "description": "Manifest Kręgu Echa",
+    "bytes": 1136684
+  },
+  {
+    "id": "ech_world_plan",
+    "category": "posters",
+    "path": "posters/ech_world_plan.webp",
+    "width": 1024,
+    "height": 512,
+    "dominantColor": "#d9a777",
+    "description": "Plan przejęcia świata",
+    "bytes": 705674
+  },
+  {
+    "id": "ech_iskra_crossed",
+    "category": "posters",
+    "path": "posters/ech_iskra_crossed.webp",
+    "width": 1024,
+    "height": 512,
+    "dominantColor": "#1b1628",
+    "description": "ISKRA do wygaszenia",
+    "bytes": 643288
+  },
+  {
+    "id": "ech_kurogane_target",
+    "category": "posters",
+    "path": "posters/ech_kurogane_target.webp",
+    "width": 768,
+    "height": 768,
+    "dominantColor": "#1a1627",
+    "description": "Cel Kurogane Arms",
+    "bytes": 605970
+  },
+  {
+    "id": "ech_recruit",
+    "category": "posters",
+    "path": "posters/ech_recruit.webp",
+    "width": 768,
+    "height": 1024,
+    "dominantColor": "#1b1426",
+    "description": "Werbunek do Kręgu",
+    "bytes": 1034246
+  },
+  {
+    "id": "ech_rota",
+    "category": "posters",
+    "path": "posters/ech_rota.webp",
+    "width": 768,
+    "height": 1024,
+    "dominantColor": "#dab795",
+    "description": "Grafik dyżurów",
+    "bytes": 1136498
+  },
+  {
+    "id": "ech_kane_note",
+    "category": "posters",
+    "path": "posters/ech_kane_note.webp",
+    "width": 768,
+    "height": 384,
+    "dominantColor": "#f8c556",
+    "description": "Karteczka o Kanie",
+    "bytes": 189204
+  },
+  {
+    "id": "ech_whiteboard",
+    "category": "posters",
+    "path": "posters/ech_whiteboard.webp",
+    "width": 1024,
+    "height": 512,
+    "dominantColor": "#e2c7bd",
+    "description": "Tablica planu v14",
+    "bytes": 597540
+  },
+  {
+    "id": "ech_sigil",
+    "category": "posters",
+    "path": "posters/ech_sigil.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#32097c",
+    "description": "Rytualny krąg",
+    "bytes": 646718
+  },
+  {
+    "id": "ech_keep_out",
+    "category": "posters",
+    "path": "posters/ech_keep_out.webp",
+    "width": 1024,
+    "height": 512,
+    "dominantColor": "#241d25",
+    "description": "ECHO SŁUCHA",
+    "bytes": 685752
   }
 ]

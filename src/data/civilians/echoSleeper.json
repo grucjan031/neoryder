@@ -1,0 +1,63 @@
+{
+  "id": "echoSleeper",
+  "model": "/assets/models/npc_tv_crew.glb",
+  "clothingVariants": [
+    {
+      "parts": [
+        "civ_skin",
+        "civ_pants",
+        "civ_boots",
+        "top_hoodie",
+        "tv_face",
+        "tv_crop"
+      ],
+      "materialColors": {
+        "mat_npc_skin": "#c9a184",
+        "tv_hair": "#2a211d",
+        "tv_features": "#3d3433",
+        "mat_npc_shirt": "#cfc6b4",
+        "tv_silk": "#6a4a8a",
+        "tv_equipment": "#2b2830"
+      },
+      "coatColor": "#2e2448",
+      "pantsColor": "#1a1526",
+      "accent": "#8a5cff"
+    },
+    {
+      "parts": [
+        "civ_skin",
+        "civ_pants",
+        "civ_boots",
+        "top_coat",
+        "head_hood",
+        "tv_face"
+      ],
+      "materialColors": {
+        "mat_npc_skin": "#94705a",
+        "tv_hair": "#3a2f2a",
+        "tv_features": "#3d3433",
+        "mat_npc_shirt": "#cfc6b4",
+        "tv_silk": "#6a4a8a",
+        "tv_equipment": "#2b2830"
+      },
+      "coatColor": "#251d3c",
+      "pantsColor": "#16121f",
+      "accent": "#ffae1a"
+    }
+  ],
+  "maxHealth": 40,
+  "fleeSpeedMps": 3.8,
+  "visionRangeM": 8,
+  "visionAngleDeg": 150,
+  "reactionS": 1.0,
+  "idleClip": "Idle_Loop",
+  "reactions": {
+    "flee": 3,
+    "surrender": 3,
+    "prone": 4
+  },
+  "sleeper": {
+    "clip": "Prone_Loop",
+    "wakeChance": 0.6
+  }
+}

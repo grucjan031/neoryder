@@ -139,6 +139,13 @@ const commandKinds = [
   'cmd_carpet',
 ] as const;
 
+const sectKinds = [
+  'ech_boards',
+  'ech_wallpaper',
+  'ech_parquet',
+  'ech_plaster_soot',
+] as const;
+
 const luxuryKinds = [
   'lux_gym_rubber',
   'lux_drywall',
@@ -362,6 +369,7 @@ const portLooks = z
       ...luxuryKinds,
       ...bioLabKinds,
       ...commandKinds,
+      ...sectKinds,
       ...blockKinds,
       ...goliatKinds,
       ...summitKinds,
@@ -421,6 +429,8 @@ const portLooks = z
         ...luxuryKinds,
         ...bioLabKinds,
         ...commandKinds,
+        ...sectKinds,
+      ...sectKinds,
         ...blockKinds,
         'brk_floor_epoxy',
         'brk_wall_block',
@@ -490,6 +500,7 @@ export const urbanKinds = [
   ...luxuryKinds,
   ...bioLabKinds,
   ...commandKinds,
+  ...sectKinds,
   ...blockKinds,
   ...goliatKinds,
   ...summitKinds,

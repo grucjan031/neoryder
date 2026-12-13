@@ -1,0 +1,67 @@
+{
+  "id": "sectHideout",
+  "title": "Siedziba sekty",
+  "precipitation": {
+    "kind": "none",
+    "density": 0,
+    "speed": 18,
+    "color": "#8294b0",
+    "opacity": 0,
+    "exposureS": 0.025,
+    "widthM": 0.013
+  },
+  "wind": {
+    "direction": {
+      "x": 1,
+      "z": 0.45
+    },
+    "strength": 0.55,
+    "gustStrength": 0.3,
+    "gustPeriodS": 11
+  },
+  "fog": {
+    "color": "#120e1c",
+    "density": 0.03,
+    "heightM": 3.4,
+    "strength": 0.45,
+    "nearM": 4,
+    "farM": 60
+  },
+  "surface": {
+    "gloss": 0.08,
+    "reflections": 0,
+    "puddles": 0
+  },
+  "lightning": {
+    "enabled": false,
+    "minIntervalS": 25,
+    "maxIntervalS": 55,
+    "brightness": 0,
+    "color": "#fff1d6",
+    "decayS": 0.18
+  },
+  "dust": {
+    "density": 0.6,
+    "sizeM": 0.11,
+    "opacity": 0.18,
+    "color": "#2a2236",
+    "lifeS": 9
+  },
+  "ambience": [
+    {
+      "kind": "wind",
+      "gain": 0.14,
+      "radiusM": 65
+    },
+    {
+      "kind": "fire",
+      "gain": 0.08,
+      "radiusM": 40
+    }
+  ],
+  "lighting": {
+    "hemiIntensity": 1.85,
+    "keyIntensity": 0.6,
+    "panoramaEnabled": false
+  }
+}

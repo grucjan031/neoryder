@@ -1,0 +1,151 @@
+{
+  "set": "ech",
+  "tool": "built-in imagegen (Codex), sequential single-image calls",
+  "textures": [
+    {
+      "id": "ech_boards",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Deski zabitego wejścia",
+      "subject": "Faded darkened wooden boards nailed crookedly, visible nails, gaps, water stains.",
+      "prompt": "Generate ONLY a seamless square orthographic material texture of faded dark weathered wooden planks nailed crookedly, gaps, nails and water stains. 1024x1024. Absolutely NO lettering, NO words, NO symbols, NO logo, NO signage, NO illustration. Plain material swatch filling entire image. Desaturated brown wood and charcoal. No red, cyan, turquoise, pink or magenta. Flat even illumination. Tileable on both axes."
+    },
+    {
+      "id": "ech_wallpaper",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Łuszcząca się tapeta",
+      "subject": "Peeling old deep indigo violet damask wallpaper, discoloration and exposed plaster.",
+      "prompt": "ONLY a plain square seamless wallpaper material swatch: peeling antique deep indigo damask wallpaper with patches of bare aged plaster and discoloration. Repeating ornamental floral damask, uniform scale across whole canvas. NO lettering, NO words, NO signage, NO centered emblem or centerpiece, NO logo. Flat orthographic front-on view, tileable all edges. 1024x1024. Indigo dark purple, faded beige plaster. No red cyan turquoise pink magenta."
+    },
+    {
+      "id": "ech_parquet",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Zniszczony parkiet",
+      "subject": "Worn dark herringbone parquet, scratches and dust.",
+      "prompt": "ONLY square seamless material texture of worn dark herringbone parquet flooring, scratches, dust, aged desaturated brown wood and charcoal grain. Flat orthographic overhead material swatch full bleed, uniform scale, tileable all edges. NO text, NO letters, NO logo, NO symbols, NO objects, NO decorations. 1024x1024. No red cyan turquoise pink magenta."
+    },
+    {
+      "id": "ech_plaster_soot",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Okopcony tynk",
+      "subject": "Candle-soot stained plaster and concrete, small engraved concentric wave symbols.",
+      "prompt": "ONLY square seamless material swatch of soot-stained plaster concrete wall, black candle soot streaks, small subtle engraved wave symbols scattered across plaster. Orthographic front-on flat even light, full bleed and tileable all edges. 1024x1024. Desaturated warm grey charcoal aged beige. NO text, NO letters, NO signage, NO centered emblem, NO objects. No red cyan turquoise pink magenta."
+    },
+    {
+      "id": "ech_screen_feeds",
+      "category": "screens",
+      "width": 1024,
+      "height": 512,
+      "description": "Przechwycone kamery",
+      "subject": "Intercepted Kurogane and ISKRA surveillance feeds on an old CRT, 3 columns by 2 rows, violet interference. Overlay exactly: „KRĄG ECHA // PODSŁUCH”.",
+      "prompt": "Use case: stylized-concept. Asset type: ech_screen_feeds, 1024x512 game texture. Primary request: Intercepted Kurogane and ISKRA surveillance feeds on an old CRT, 3 columns by 2 rows, violet interference. Overlay exactly: „KRĄG ECHA // PODSŁUCH”. Full-bleed CRT screen content, no device bezel, no perspective, near-black background. Stylized readable Neon Noir painted game art for abandoned tenement / old theatre secret Echo Circle sanctuary. Palette ONLY deep violet/indigo (blue-leaning, hue below 275 degrees), amber, warm white, faded wood, charcoal. STRICTLY NO red, cyan, turquoise, pink or magenta. Crisp legible Polish text exactly as quoted, retain all diacritics. No watermark. Aspect ratio 1024:512."
+    },
+    {
+      "id": "ech_manifesto",
+      "category": "posters",
+      "width": 768,
+      "height": 1024,
+      "description": "Manifest Kręgu Echa",
+      "subject": "Parchment manifesto with concentric wave emblem. Text exactly: „KRĄG ECHA — MANIFEST”, „I. KUROGANE UPADNIE”, „II. ISKRA ZGAŚNIE”, „III. ŚWIAT USŁYSZY ECHO”.",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: ech_manifesto, 768x1024 game texture. Primary request: Parchment manifesto with concentric wave emblem. Text exactly: „KRĄG ECHA — MANIFEST”, „I. KUROGANE UPADNIE”, „II. ISKRA ZGAŚNIE”, „III. ŚWIAT USŁYSZY ECHO”. Isolated artwork on a genuinely transparent background, contained inside canvas with generous clear transparent margins, orthographic front-on (sigil top-down). Stylized readable Neon Noir painted game art for abandoned tenement / old theatre secret Echo Circle sanctuary. Palette ONLY deep violet/indigo (blue-leaning, hue below 275 degrees), amber, warm white, faded wood, charcoal. STRICTLY NO red, cyan, turquoise, pink or magenta. Crisp legible Polish text exactly as quoted, retain all diacritics. No watermark. Aspect ratio 768:1024."
+    },
+    {
+      "id": "ech_world_plan",
+      "category": "posters",
+      "width": 1024,
+      "height": 512,
+      "description": "Plan przejęcia świata",
+      "subject": "Wall-mounted world map board with violet arrows and pins. Header exactly „PLAN PRZEJĘCIA ŚWIATA — FAZA III”. Corner sticky note exactly „budżet: 12 kredytów + pizza”.",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: ech_world_plan, 1024x512 game texture. Primary request: Wall-mounted world map board with violet arrows and pins. Header exactly „PLAN PRZEJĘCIA ŚWIATA — FAZA III”. Corner sticky note exactly „budżet: 12 kredytów + pizza”. Isolated artwork on a genuinely transparent background, contained inside canvas with generous clear transparent margins, orthographic front-on (sigil top-down). Stylized readable Neon Noir painted game art for abandoned tenement / old theatre secret Echo Circle sanctuary. Palette ONLY deep violet/indigo (blue-leaning, hue below 275 degrees), amber, warm white, faded wood, charcoal. STRICTLY NO red, cyan, turquoise, pink or magenta. Crisp legible Polish text exactly as quoted, retain all diacritics. No watermark. Aspect ratio 1024:512."
+    },
+    {
+      "id": "ech_iskra_crossed",
+      "category": "posters",
+      "width": 1024,
+      "height": 512,
+      "description": "ISKRA do wygaszenia",
+      "subject": "Board with photos of masked ISKRA leaders crossed out using amber marker. Header exactly „ISKRA — DO WYGASZENIA”.",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: ech_iskra_crossed, 1024x512 game texture. Primary request: Board with photos of masked ISKRA leaders crossed out using amber marker. Header exactly „ISKRA — DO WYGASZENIA”. Isolated artwork on a genuinely transparent background, contained inside canvas with generous clear transparent margins, orthographic front-on (sigil top-down). Stylized readable Neon Noir painted game art for abandoned tenement / old theatre secret Echo Circle sanctuary. Palette ONLY deep violet/indigo (blue-leaning, hue below 275 degrees), amber, warm white, faded wood, charcoal. STRICTLY NO red, cyan, turquoise, pink or magenta. Crisp legible Polish text exactly as quoted, retain all diacritics. No watermark. Aspect ratio 1024:512."
+    },
+    {
+      "id": "ech_kurogane_target",
+      "category": "posters",
+      "width": 768,
+      "height": 768,
+      "description": "Cel Kurogane Arms",
+      "subject": "Fictional Kurogane Arms logo: stylized steel crane / invented kanji-like mark (not a real brand), in a targeting reticle. Text exactly „CEL NR 1”.",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: ech_kurogane_target, 768x768 game texture. Primary request: Fictional Kurogane Arms logo: stylized steel crane / invented kanji-like mark (not a real brand), in a targeting reticle. Text exactly „CEL NR 1”. Isolated artwork on a genuinely transparent background, contained inside canvas with generous clear transparent margins, orthographic front-on (sigil top-down). Stylized readable Neon Noir painted game art for abandoned tenement / old theatre secret Echo Circle sanctuary. Palette ONLY deep violet/indigo (blue-leaning, hue below 275 degrees), amber, warm white, faded wood, charcoal. STRICTLY NO red, cyan, turquoise, pink or magenta. Crisp legible Polish text exactly as quoted, retain all diacritics. No watermark. Aspect ratio 768:768."
+    },
+    {
+      "id": "ech_recruit",
+      "category": "posters",
+      "width": 768,
+      "height": 1024,
+      "description": "Werbunek do Kręgu",
+      "subject": "Recruitment poster with tear-off tabs at bottom. Text exactly „SŁYSZYSZ SZUM W GŁOWIE? TO NIE MIGRENA.” and „DOŁĄCZ DO KRĘGU ECHA”.",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: ech_recruit, 768x1024 game texture. Primary request: Recruitment poster with tear-off tabs at bottom. Text exactly „SŁYSZYSZ SZUM W GŁOWIE? TO NIE MIGRENA.” and „DOŁĄCZ DO KRĘGU ECHA”. Isolated artwork on a genuinely transparent background, contained inside canvas with generous clear transparent margins, orthographic front-on (sigil top-down). Stylized readable Neon Noir painted game art for abandoned tenement / old theatre secret Echo Circle sanctuary. Palette ONLY deep violet/indigo (blue-leaning, hue below 275 degrees), amber, warm white, faded wood, charcoal. STRICTLY NO red, cyan, turquoise, pink or magenta. Crisp legible Polish text exactly as quoted, retain all diacritics. No watermark. Aspect ratio 768:1024."
+    },
+    {
+      "id": "ech_rota",
+      "category": "posters",
+      "width": 768,
+      "height": 1024,
+      "description": "Grafik dyżurów",
+      "subject": "Paper duty roster. Text exactly „GRAFIK DYŻURÓW”, „Pilnowanie Kamienia — TWIN”, „Pilnowanie Kamienia (drugi) — TWIN”, „Zmywanie — KANE (nie przyszedł)”, „Medytacja — wszyscy”.",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: ech_rota, 768x1024 game texture. Primary request: Paper duty roster. Text exactly „GRAFIK DYŻURÓW”, „Pilnowanie Kamienia — TWIN”, „Pilnowanie Kamienia (drugi) — TWIN”, „Zmywanie — KANE (nie przyszedł)”, „Medytacja — wszyscy”. Isolated artwork on a genuinely transparent background, contained inside canvas with generous clear transparent margins, orthographic front-on (sigil top-down). Stylized readable Neon Noir painted game art for abandoned tenement / old theatre secret Echo Circle sanctuary. Palette ONLY deep violet/indigo (blue-leaning, hue below 275 degrees), amber, warm white, faded wood, charcoal. STRICTLY NO red, cyan, turquoise, pink or magenta. Crisp legible Polish text exactly as quoted, retain all diacritics. No watermark. Aspect ratio 768:1024."
+    },
+    {
+      "id": "ech_kane_note",
+      "category": "posters",
+      "width": 768,
+      "height": 384,
+      "description": "Karteczka o Kanie",
+      "subject": "Yellow sticky note with exactly this handwritten text: „Kane znowu nie odbiera. Ktoś mu powie, że to sekta, nie klub dyskusyjny?”.",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: ech_kane_note, 768x384 game texture. Primary request: Yellow sticky note with exactly this handwritten text: „Kane znowu nie odbiera. Ktoś mu powie, że to sekta, nie klub dyskusyjny?”. Isolated artwork on a genuinely transparent background, contained inside canvas with generous clear transparent margins, orthographic front-on (sigil top-down). Stylized readable Neon Noir painted game art for abandoned tenement / old theatre secret Echo Circle sanctuary. Palette ONLY deep violet/indigo (blue-leaning, hue below 275 degrees), amber, warm white, faded wood, charcoal. STRICTLY NO red, cyan, turquoise, pink or magenta. Crisp legible Polish text exactly as quoted, retain all diacritics. No watermark. Aspect ratio 768:384."
+    },
+    {
+      "id": "ech_whiteboard",
+      "category": "posters",
+      "width": 1024,
+      "height": 512,
+      "description": "Tablica planu v14",
+      "subject": "Dry erase whiteboard. Title exactly „JAK PRZEJĄĆ ŚWIAT v14”. Four numbered steps: 1 „zniszczyć Kurogane”, 2 „zniszczyć Iskrę”, 3 „???”, 4 „ŚWIAT NASZ”. Wave graphs and handwritten aside exactly „kto zjadł moje pierogi”.",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: ech_whiteboard, 1024x512 game texture. Primary request: Dry erase whiteboard. Title exactly „JAK PRZEJĄĆ ŚWIAT v14”. Four numbered steps: 1 „zniszczyć Kurogane”, 2 „zniszczyć Iskrę”, 3 „???”, 4 „ŚWIAT NASZ”. Wave graphs and handwritten aside exactly „kto zjadł moje pierogi”. Isolated artwork on a genuinely transparent background, contained inside canvas with generous clear transparent margins, orthographic front-on (sigil top-down). Stylized readable Neon Noir painted game art for abandoned tenement / old theatre secret Echo Circle sanctuary. Palette ONLY deep violet/indigo (blue-leaning, hue below 275 degrees), amber, warm white, faded wood, charcoal. STRICTLY NO red, cyan, turquoise, pink or magenta. Crisp legible Polish text exactly as quoted, retain all diacritics. No watermark. Aspect ratio 1024:512."
+    },
+    {
+      "id": "ech_sigil",
+      "category": "posters",
+      "width": 1024,
+      "height": 1024,
+      "description": "Rytualny krąg",
+      "subject": "Circular ritual floor sigil decal: concentric waves and invented runes in deep indigo violet paint, amber candles around its circumference. Perfectly top-down, no floor or backdrop.",
+      "transparent": true,
+      "prompt": "ONLY floor decal isolated on true transparent background: thin concentric circular wave rings painted with distressed deep indigo violet paint, invented abstract rune-like markings around the rings, small amber candles seen precisely from directly above around outer circumference. Transparent spaces between all painted rings. NO solid backing, NO wooden disk, NO floor, NO board, NO lettering, NO words, NO signage, NO slogans. 1024x1024 square. Perfectly top-down orthographic. Stylized Neon Noir game texture, blue-leaning violet, amber warm white only. Strictly no red cyan turquoise pink magenta."
+    },
+    {
+      "id": "ech_keep_out",
+      "category": "posters",
+      "width": 1024,
+      "height": 512,
+      "description": "ECHO SŁUCHA",
+      "subject": "Crooked weathered board sign with violet and warm white spray paint lettering exactly „NIE WCHODZIĆ — ECHO SŁUCHA”.",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: ech_keep_out, 1024x512 game texture. Primary request: Crooked weathered board sign with violet and warm white spray paint lettering exactly „NIE WCHODZIĆ — ECHO SŁUCHA”. Isolated artwork on a genuinely transparent background, contained inside canvas with generous clear transparent margins, orthographic front-on (sigil top-down). Stylized readable Neon Noir painted game art for abandoned tenement / old theatre secret Echo Circle sanctuary. Palette ONLY deep violet/indigo (blue-leaning, hue below 275 degrees), amber, warm white, faded wood, charcoal. STRICTLY NO red, cyan, turquoise, pink or magenta. Crisp legible Polish text exactly as quoted, retain all diacritics. No watermark. Aspect ratio 1024:512."
+    }
+  ]
+}
