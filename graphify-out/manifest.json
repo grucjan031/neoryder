@@ -24,9 +24,9 @@
     "semantic_hash": ""
   },
   "public/assets/textures/manifest.json": {
-    "mtime": 1797021879.400146,
-    "seen": 1797022799.649732,
-    "ast_hash": "a28053ca209fbd58287081b41c2dce23",
+    "mtime": 1797127730.0776813,
+    "seen": 1797129593.5565436,
+    "ast_hash": "51de870e76b1f52ec682ab493199b6da",
     "semantic_hash": ""
   },
   "public/assets/ui/hud/manifest.json": {
@@ -270,9 +270,9 @@
     "semantic_hash": ""
   },
   "src/combat/weapons/projectiles.ts": {
-    "mtime": 1796931086.4890873,
-    "seen": 1796931207.1603742,
-    "ast_hash": "f96d7be238b5272df6d7b1be23518c9b",
+    "mtime": 1797127448.7797315,
+    "seen": 1797129593.5566723,
+    "ast_hash": "ce74a3e06f01a7a923ba7130196fdcb0",
     "semantic_hash": ""
   },
   "src/combat/weapons/weapon.ts": {
@@ -300,9 +300,9 @@
     "semantic_hash": ""
   },
   "src/core/events.ts": {
-    "mtime": 1796931086.4900875,
-    "seen": 1796931207.160388,
-    "ast_hash": "20e4923bb645f765c6ab28f1f0f1fdcc",
+    "mtime": 1797126878.3235004,
+    "seen": 1797129593.5566945,
+    "ast_hash": "0d75eef90fd348bd59463b2b3db0d400",
     "semantic_hash": ""
   },
   "src/core/feel.ts": {
@@ -366,9 +366,9 @@
     "semantic_hash": ""
   },
   "src/core/tuning.ts": {
-    "mtime": 1797020051.083599,
-    "seen": 1797020082.6885784,
-    "ast_hash": "9444eb200a67db74caac488c5129ae48",
+    "mtime": 1797127448.8737314,
+    "seen": 1797129593.5567281,
+    "ast_hash": "ac91a3cccfd91b7f03facf564e6110b0",
     "semantic_hash": ""
   },
   "src/data/audio/sfx.json": {
@@ -924,9 +924,9 @@
     "semantic_hash": ""
   },
   "src/data/render/arenaMaterials.json": {
-    "mtime": 1797093524.0647974,
-    "seen": 1797094367.211779,
-    "ast_hash": "62d3d504d5644244c5528cf247a1050f",
+    "mtime": 1797128042.0557456,
+    "seen": 1797129593.5583305,
+    "ast_hash": "88295ada005b04c17c006d23efa24312",
     "semantic_hash": ""
   },
   "src/data/render/portMaterials.json": {
@@ -1164,9 +1164,9 @@
     "semantic_hash": ""
   },
   "src/data/sectors/kurogane.json": {
-    "mtime": 1797081229.4534502,
-    "seen": 1797081555.2596328,
-    "ast_hash": "bc4925aa20570e924174cb501df97fa2",
+    "mtime": 1797128256.584742,
+    "seen": 1797129593.5585268,
+    "ast_hash": "92a01becbf2974f0d82b2168e035fbff",
     "semantic_hash": ""
   },
   "src/data/statuses/burning.json": {
@@ -1596,9 +1596,9 @@
     "semantic_hash": ""
   },
   "src/enemies/boss.ts": {
-    "mtime": 1796936897.3890176,
-    "seen": 1796937018.8208601,
-    "ast_hash": "10c52352c6e206b4788205f9915f63c6",
+    "mtime": 1797126899.2551172,
+    "seen": 1797129593.5591917,
+    "ast_hash": "6f4f7e95e87c0fcd3e127325d05e35e7",
     "semantic_hash": ""
   },
   "src/enemies/director.ts": {
@@ -1638,9 +1638,9 @@
     "semantic_hash": ""
   },
   "src/enemies/enemySchema.ts": {
-    "mtime": 1796936897.3900173,
-    "seen": 1796937018.8208773,
-    "ast_hash": "632df0a0ab7480065c94cc24f47bab4e",
+    "mtime": 1797126878.2779324,
+    "seen": 1797129593.5592217,
+    "ast_hash": "ca9c7a23c2ade37fdb628d25d937849b",
     "semantic_hash": ""
   },
   "src/enemies/enemyView.ts": {
@@ -1692,15 +1692,15 @@
     "semantic_hash": ""
   },
   "src/enemies/types.ts": {
-    "mtime": 1796936897.3910182,
-    "seen": 1796937018.8209484,
-    "ast_hash": "aac14dd8de3859a36aea721ce43b54a8",
+    "mtime": 1797126878.294498,
+    "seen": 1797129593.559311,
+    "ast_hash": "9d29abc0667a9a9029fd40a8628fa076",
     "semantic_hash": ""
   },
   "src/enemies/views.ts": {
-    "mtime": 1796936897.392018,
-    "seen": 1796937018.8209503,
-    "ast_hash": "fc0dd5dce72b7c5a53be8da0e2e84c78",
+    "mtime": 1797127448.584486,
+    "seen": 1797129593.5593126,
+    "ast_hash": "74a7884d0d991800c284144f023a70d8",
     "semantic_hash": ""
   },
   "src/main.ts": {
@@ -1890,15 +1890,15 @@
     "semantic_hash": ""
   },
   "src/render/bossArenaFx.ts": {
-    "mtime": 1795990285.3446493,
-    "seen": 1795990375.4693394,
+    "mtime": 1797116337.8460808,
+    "seen": 1797116579.2714777,
     "ast_hash": "ac96f2b8143ca60506c9f7268912b027",
     "semantic_hash": ""
   },
   "src/render/cityModels.ts": {
-    "mtime": 1796931086.5010867,
-    "seen": 1796931207.1620429,
-    "ast_hash": "342722aaa1c9c5d353fd95475127d209",
+    "mtime": 1797103695.4777012,
+    "seen": 1797116579.2714853,
+    "ast_hash": "a01bfd2db412b455f623be5303529941",
     "semantic_hash": ""
   },
   "src/render/city/decals.ts": {
@@ -1926,9 +1926,9 @@
     "semantic_hash": ""
   },
   "src/render/city/lights.ts": {
-    "mtime": 1796314695.0307264,
-    "seen": 1796314783.1693778,
-    "ast_hash": "36f9a9f6b47186a886419222a9880f27",
+    "mtime": 1797129043.15339,
+    "seen": 1797129593.5594466,
+    "ast_hash": "2d4e61778d4c80e90fbea11ae6ab60e0",
     "semantic_hash": ""
   },
   "src/render/city/particles.ts": {
@@ -2070,9 +2070,9 @@
     "semantic_hash": ""
   },
   "src/render/materials.ts": {
-    "mtime": 1796294039.339213,
-    "seen": 1796294140.1995683,
-    "ast_hash": "190ab8a24ad28bfc963ec5c267ded673",
+    "mtime": 1797102943.713563,
+    "seen": 1797116579.2715657,
+    "ast_hash": "7b7d47216fcb0c455cc4ee019723230a",
     "semantic_hash": ""
   },
   "src/render/missionView.ts": {
@@ -2118,9 +2118,9 @@
     "semantic_hash": ""
   },
   "src/render/projectileRenderer.ts": {
-    "mtime": 1796931086.5020874,
-    "seen": 1796931207.1621342,
-    "ast_hash": "d745846138678e70b8fc3205149b0bc3",
+    "mtime": 1797127448.7064853,
+    "seen": 1797129593.5595908,
+    "ast_hash": "c8d9277aa2d0555862eafdc7341ddff0",
     "semantic_hash": ""
   },
   "src/render/propPrints.ts": {
@@ -2154,9 +2154,9 @@
     "semantic_hash": ""
   },
   "src/render/sceneAtmosphere.ts": {
-    "mtime": 1795799077.476792,
-    "seen": 1795990375.4694104,
-    "ast_hash": "cb1cebcc76bc998adbeb024106f2bf5f",
+    "mtime": 1797100849.228914,
+    "seen": 1797116579.2715993,
+    "ast_hash": "0ace1966960d2c32503689b9dd997bbe",
     "semantic_hash": ""
   },
   "src/render/skyMaterials.ts": {
@@ -2178,15 +2178,15 @@
     "semantic_hash": ""
   },
   "src/render/surfaceTextures.ts": {
-    "mtime": 1797021927.894996,
-    "seen": 1797022799.652483,
-    "ast_hash": "13144941088b11e28334deaea1f78f5c",
+    "mtime": 1797127061.3394349,
+    "seen": 1797129593.5596333,
+    "ast_hash": "68a23a28106155a51914e85659466be3",
     "semantic_hash": ""
   },
   "src/render/themeSchema.ts": {
-    "mtime": 1795799077.4777925,
-    "seen": 1795990375.4694152,
-    "ast_hash": "822a708d398e07345ebf44ed13e957c4",
+    "mtime": 1797100545.8066998,
+    "seen": 1797116579.271613,
+    "ast_hash": "1830b5b4e202f727e41d50ded7dacc9d",
     "semantic_hash": ""
   },
   "src/render/themes.ts": {
@@ -2196,9 +2196,9 @@
     "semantic_hash": ""
   },
   "src/render/urbanMaterials.ts": {
-    "mtime": 1797022515.9619682,
-    "seen": 1797022799.6524887,
-    "ast_hash": "e978c6976abea3f87374593c6aab80eb",
+    "mtime": 1797127598.7774913,
+    "seen": 1797129593.5596428,
+    "ast_hash": "b8d1b384418e9b1f2777f637ef9f5f84",
     "semantic_hash": ""
   },
   "src/render/viewmodelLayer.ts": {
@@ -2208,15 +2208,15 @@
     "semantic_hash": ""
   },
   "src/render/weatherSchema.ts": {
-    "mtime": 1796305797.23041,
-    "seen": 1796305897.0816715,
-    "ast_hash": "328e76c6e24bee98ac6adf7f32f50e61",
+    "mtime": 1797100545.799191,
+    "seen": 1797116579.2716265,
+    "ast_hash": "6fafb06c406acb2dbf5b3e167a55ed55",
     "semantic_hash": ""
   },
   "src/scenes/aiTest.ts": {
-    "mtime": 1796857070.4133072,
-    "seen": 1796857203.6058085,
-    "ast_hash": "224dc4864d564210efb24dde16476171",
+    "mtime": 1797127023.0297892,
+    "seen": 1797129593.5596626,
+    "ast_hash": "044b40cc22799e772092884582e9fa7f",
     "semantic_hash": ""
   },
   "src/scenes/arena.ts": {
@@ -2232,9 +2232,9 @@
     "semantic_hash": ""
   },
   "src/scenes/bossTest.ts": {
-    "mtime": 1795990285.3504515,
-    "seen": 1795990375.469429,
-    "ast_hash": "c0a653d26f81e160d995c1dfad2782cb",
+    "mtime": 1797127023.0517876,
+    "seen": 1797129593.5596704,
+    "ast_hash": "2a15572e593d3c6edc28be1c9389c505",
     "semantic_hash": ""
   },
   "src/scenes/cityFxTest.ts": {
@@ -2346,9 +2346,9 @@
     "semantic_hash": ""
   },
   "src/scenes/roomScene.ts": {
-    "mtime": 1797020051.0865982,
-    "seen": 1797020082.6914327,
-    "ast_hash": "d00608a495b9c40120af72465e4dfd45",
+    "mtime": 1797127023.3013046,
+    "seen": 1797129593.5597458,
+    "ast_hash": "9ddcda03841586aa450f17a5c9d70033",
     "semantic_hash": ""
   },
   "src/scenes/roomTest.ts": {
@@ -2430,9 +2430,9 @@
     "semantic_hash": ""
   },
   "src/ui/bossBar.ts": {
-    "mtime": 1794898485.5569482,
-    "seen": 1795990375.4694827,
-    "ast_hash": "d54fbf7ddd0555b2f5199b150abcee1a",
+    "mtime": 1797100490.3270135,
+    "seen": 1797116579.271699,
+    "ast_hash": "b77f5e437a948ca7c4ed22468db2f99e",
     "semantic_hash": ""
   },
   "src/ui/buildSelect.ts": {
@@ -2598,9 +2598,9 @@
     "semantic_hash": ""
   },
   "src/ui/runHud.ts": {
-    "mtime": 1796294039.3577273,
-    "seen": 1796294140.1997287,
-    "ast_hash": "a1c865289c2fad1b82e357a796db7323",
+    "mtime": 1797116475.791756,
+    "seen": 1797116579.2717721,
+    "ast_hash": "f74563fc6b3361a5496a726c9fe545a0",
     "semantic_hash": ""
   },
   "src/ui/runSave.ts": {
@@ -2730,9 +2730,9 @@
     "semantic_hash": ""
   },
   "src/world/dressingSchema.ts": {
-    "mtime": 1797022515.9599671,
-    "seen": 1797022799.6527307,
-    "ast_hash": "65060374d44e9dc82bdded15f1dd42aa",
+    "mtime": 1797129041.9915183,
+    "seen": 1797129593.5600195,
+    "ast_hash": "accea782c754dfe3350f5b420e7e7e2a",
     "semantic_hash": ""
   },
   "src/world/hazards.ts": {
@@ -3240,9 +3240,9 @@
     "semantic_hash": ""
   },
   "tests/unit/arenaWeather.test.ts": {
-    "mtime": 1797093687.8181558,
-    "seen": 1797094367.213077,
-    "ast_hash": "1df0f281a81116d8bb87e83c16e2a438",
+    "mtime": 1797128261.385194,
+    "seen": 1797129593.56045,
+    "ast_hash": "82a3e2800d46c2f9a9523a66f42c8eb3",
     "semantic_hash": ""
   },
   "tests/unit/assault.test.ts": {
@@ -3366,9 +3366,9 @@
     "semantic_hash": ""
   },
   "tests/unit/cityLighting.test.ts": {
-    "mtime": 1795470443.057875,
-    "seen": 1795990375.4697998,
-    "ast_hash": "ce6b483ceb26413c3b7b137443211c42",
+    "mtime": 1797129043.0953898,
+    "seen": 1797129593.5605307,
+    "ast_hash": "4243f3431e937f1e19337cd5bd8e7ccd",
     "semantic_hash": ""
   },
   "tests/unit/cityModelLoader.test.ts": {
@@ -4290,9 +4290,9 @@
     "semantic_hash": ""
   },
   "tests/unit/themes.test.ts": {
-    "mtime": 1797024182.8787348,
-    "seen": 1797081555.2614667,
-    "ast_hash": "aafd1e69f5cb4b5eac57261ca38ad9f0",
+    "mtime": 1797128256.6557415,
+    "seen": 1797129593.5618277,
+    "ast_hash": "861084ebac38dd8652ab1c7f33835019",
     "semantic_hash": ""
   },
   "tests/unit/threat.test.ts": {
@@ -4392,9 +4392,9 @@
     "semantic_hash": ""
   },
   "tools/blender/build_assets.py": {
-    "mtime": 1796857070.4673054,
-    "seen": 1796857203.607107,
-    "ast_hash": "8c8fcfffd9d1897440af057af0df4941",
+    "mtime": 1797127238.6547182,
+    "seen": 1797129593.5622447,
+    "ast_hash": "1f4a3e66963fc4ee5b6a0430c9afe602",
     "semantic_hash": ""
   },
   "tools/hub/extractNpcAnimations.mjs": {
@@ -4548,9 +4548,9 @@
     "semantic_hash": ""
   },
   "docs/api.md": {
-    "mtime": 1797020051.078049,
-    "seen": 1797020082.6938806,
-    "ast_hash": "3beb26bb8451d85468ab74a0beaf1f37",
+    "mtime": 1797127145.828204,
+    "seen": 1797129593.5626688,
+    "ast_hash": "60e37329c18009d60604a6d1a194a5e2",
     "semantic_hash": ""
   },
   "docs/assets.md": {
@@ -4572,9 +4572,9 @@
     "semantic_hash": ""
   },
   "docs/balance.md": {
-    "mtime": 1796936897.3790183,
-    "seen": 1796937018.8230145,
-    "ast_hash": "a89db51bbde79ff02b6875005c20cbd0",
+    "mtime": 1797129032.3427813,
+    "seen": 1797129593.562707,
+    "ast_hash": "c90f95830f690360205a0f6ee73c8f78",
     "semantic_hash": ""
   },
   "docs/fabula/misje.md": {
@@ -4920,9 +4920,9 @@
     "semantic_hash": ""
   },
   "docs/systems/city.md": {
-    "mtime": 1796305797.1964102,
-    "seen": 1796305897.082888,
-    "ast_hash": "39c0abbb421ae560fd333f8dbfbedeb7",
+    "mtime": 1797129047.3751433,
+    "seen": 1797129593.5629277,
+    "ast_hash": "a708c4b1ebb87ab890505e793357920b",
     "semantic_hash": ""
   },
   "docs/systems/core.md": {
@@ -4938,9 +4938,9 @@
     "semantic_hash": ""
   },
   "docs/systems/enemies.md": {
-    "mtime": 1796936897.380018,
-    "seen": 1796937018.8231378,
-    "ast_hash": "646dddb85f52010cda3f31e7fa81f239",
+    "mtime": 1797127145.8302066,
+    "seen": 1797129593.56294,
+    "ast_hash": "a00b83e17300b93e3b5f23a59e224acd",
     "semantic_hash": ""
   },
   "docs/systems/hands.md": {
@@ -8640,9 +8640,9 @@
     "semantic_hash": ""
   },
   "src/data/ui/bossTest.pl.json": {
-    "mtime": 1796936897.3880177,
-    "seen": 1796937018.8205872,
-    "ast_hash": "b236d4a03d1fa3454a02caf75305c7be",
+    "mtime": 1797126998.2880468,
+    "seen": 1797129593.5587065,
+    "ast_hash": "d0ee27131c2a9b9e8469d883ebcea396",
     "semantic_hash": ""
   },
   "src/data/ui/challenge.pl.json": {
@@ -11664,9 +11664,9 @@
     "semantic_hash": ""
   },
   "src/data/render/mapModelBounds.json": {
-    "mtime": 1797096461.1181593,
-    "seen": 1797096793.2821975,
-    "ast_hash": "516119de680b7dcc1f5ee59216c3b37f",
+    "mtime": 1797129358.5781214,
+    "seen": 1797129593.5583372,
+    "ast_hash": "ac7c76e905ba444623188fb036483356",
     "semantic_hash": ""
   },
   "src/data/rooms/run1.json": {
@@ -11754,9 +11754,9 @@
     "semantic_hash": ""
   },
   "tests/unit/mapAudit.baseline.json": {
-    "mtime": 1797081162.2908204,
-    "seen": 1797081555.2612207,
-    "ast_hash": "8998b5b59ab41f5eb25110f9d19afff7",
+    "mtime": 1797128261.3871932,
+    "seen": 1797129593.5613863,
+    "ast_hash": "a2ef0f12c35d6b0d795296a6e0ce48ee",
     "semantic_hash": ""
   },
   "tests/unit/mapAudit.test.ts": {
@@ -12762,9 +12762,9 @@
     "semantic_hash": ""
   },
   "src/data/sectors/bulwar.json": {
-    "mtime": 1797081229.45445,
-    "seen": 1797081555.2596316,
-    "ast_hash": "4ff43936ba6d05faa9c27f0f5909be86",
+    "mtime": 1797128256.5747428,
+    "seen": 1797129593.5585246,
+    "ast_hash": "6f380a0b683f34d4a6845271fb886375",
     "semantic_hash": ""
   },
   "src/data/weather/bulwarNightMarket.json": {
@@ -26724,9 +26724,9 @@
     "semantic_hash": ""
   },
   "src/data/i18n/en/ui/bossTest.pl.json": {
-    "mtime": 1796936897.3860168,
-    "seen": 1796937018.8200436,
-    "ast_hash": "8aaf683ce6c742e717bccf8c25ad9c7e",
+    "mtime": 1797126998.2920485,
+    "seen": 1797129593.5577912,
+    "ast_hash": "578ece4ebc56cf37a139b01f96be026b",
     "semantic_hash": ""
   },
   "src/data/i18n/en/ui/buildSelect.pl.json": {
@@ -31932,14 +31932,14 @@
     "semantic_hash": ""
   },
   "src/audio/voicePlayer.ts": {
-    "mtime": 1796513170.5638871,
-    "seen": 1796513305.5949397,
-    "ast_hash": "00582e331f826d29d6dc5c86cd5e8c31",
+    "mtime": 1797116474.7735648,
+    "seen": 1797116579.2697392,
+    "ast_hash": "b65e39534fb5711fbee0335080b2c2c0",
     "semantic_hash": ""
   },
   "src/data/audio/voice.json": {
-    "mtime": 1796513170.5668864,
-    "seen": 1796513305.5951326,
+    "mtime": 1797100974.164049,
+    "seen": 1797116579.269888,
     "ast_hash": "29684a589334bc46d6c192c4c0c8a85e",
     "semantic_hash": ""
   },
@@ -31950,8 +31950,8 @@
     "semantic_hash": ""
   },
   "tools/voice/casting.json": {
-    "mtime": 1796513170.5808876,
-    "seen": 1796513305.5994442,
+    "mtime": 1797100974.165051,
+    "seen": 1797116579.2733088,
     "ast_hash": "0348dc9f16fa304d54a4771014597739",
     "semantic_hash": ""
   },
@@ -31968,8 +31968,8 @@
     "semantic_hash": ""
   },
   "docs/dialogi-glos.md": {
-    "mtime": 1796513170.4188313,
-    "seen": 1796513305.599536,
+    "mtime": 1797100974.164049,
+    "seen": 1797116579.2733722,
     "ast_hash": "1f351834ab4333f3e7cc5744ee6089a1",
     "semantic_hash": ""
   },
@@ -38766,278 +38766,278 @@
     "semantic_hash": ""
   },
   "src/data/hitboxes/enemy_absorber.json": {
-    "mtime": 1796857070.3350632,
-    "seen": 1796857203.6044352,
+    "mtime": 1797127249.6287842,
+    "seen": 1797129593.5570319,
     "ast_hash": "beb72f1caba65a6260fe239e860b7aba",
     "semantic_hash": ""
   },
   "src/data/hitboxes/enemy_bastion.json": {
-    "mtime": 1796857070.3350632,
-    "seen": 1796857203.604436,
+    "mtime": 1797127249.6797845,
+    "seen": 1797129593.5570335,
     "ast_hash": "e044625577dbec0c94411d33ad28d1ad",
     "semantic_hash": ""
   },
   "src/data/hitboxes/enemy_blade_dancer.json": {
-    "mtime": 1796857070.3360643,
-    "seen": 1796857203.6044376,
+    "mtime": 1797127249.7445455,
+    "seen": 1797129593.5570354,
     "ast_hash": "f84c6b9b53c528c127945d6b6135db0c",
     "semantic_hash": ""
   },
   "src/data/hitboxes/enemy_blinker.json": {
-    "mtime": 1796857070.3360643,
-    "seen": 1796857203.6044385,
+    "mtime": 1797127249.8110633,
+    "seen": 1797129593.5570376,
     "ast_hash": "ddc1e5880847d9d2551696af3ae9f538",
     "semantic_hash": ""
   },
   "src/data/hitboxes/enemy_bomber.json": {
-    "mtime": 1796857070.3370662,
-    "seen": 1796857203.6044393,
+    "mtime": 1797127249.8780794,
+    "seen": 1797129593.5570402,
     "ast_hash": "f89f63ff9d5a6c74a4fcaeb89a084400",
     "semantic_hash": ""
   },
   "src/data/hitboxes/enemy_broodMother.json": {
-    "mtime": 1796857070.3370662,
-    "seen": 1796857203.6044407,
+    "mtime": 1797127249.9360898,
+    "seen": 1797129593.5570426,
     "ast_hash": "7341c12e24869e296f34c33830359860",
     "semantic_hash": ""
   },
   "src/data/hitboxes/enemy_caller.json": {
-    "mtime": 1796857070.3380666,
-    "seen": 1796857203.6044421,
+    "mtime": 1797127249.994703,
+    "seen": 1797129593.5570462,
     "ast_hash": "59c65fdcb098028cd48629ef7ba15e24",
     "semantic_hash": ""
   },
   "src/data/hitboxes/enemy_carapace.json": {
-    "mtime": 1796857070.3380666,
-    "seen": 1796857203.604443,
+    "mtime": 1797127250.0532756,
+    "seen": 1797129593.5570488,
     "ast_hash": "5c38b96ef0c76fc93644a05e67e5e217",
     "semantic_hash": ""
   },
   "src/data/hitboxes/enemy_chainer.json": {
-    "mtime": 1796857070.3380666,
-    "seen": 1796857203.6044443,
+    "mtime": 1797127250.1137927,
+    "seen": 1797129593.557051,
     "ast_hash": "ed3dac3d7eac7291891ee783eda73a74",
     "semantic_hash": ""
   },
   "src/data/hitboxes/enemy_chimera.json": {
-    "mtime": 1796857070.339066,
-    "seen": 1796857203.6044455,
+    "mtime": 1797127250.3020234,
+    "seen": 1797129593.557053,
     "ast_hash": "5ec8c805833dc8a1d31e2e9be58f43ee",
     "semantic_hash": ""
   },
   "src/data/hitboxes/enemy_colossus.json": {
-    "mtime": 1796857070.339066,
-    "seen": 1796857203.6044464,
+    "mtime": 1797127250.3600242,
+    "seen": 1797129593.5570555,
     "ast_hash": "2c1294cc5b4bf1c21695116abde6b556",
     "semantic_hash": ""
   },
   "src/data/hitboxes/enemy_crusher.json": {
-    "mtime": 1796857070.339066,
-    "seen": 1796857203.6044476,
+    "mtime": 1797127250.4150302,
+    "seen": 1797129593.5570574,
     "ast_hash": "4d0b13db9ebdbe17fb7c36985fd7353a",
     "semantic_hash": ""
   },
   "src/data/hitboxes/enemy_engineer.json": {
-    "mtime": 1796857070.339066,
-    "seen": 1796857203.6044483,
+    "mtime": 1797127250.471033,
+    "seen": 1797129593.5570595,
     "ast_hash": "46c842a971fce7aeb4c1212020119fd4",
     "semantic_hash": ""
   },
   "src/data/hitboxes/enemy_executor.json": {
-    "mtime": 1796857070.3400662,
-    "seen": 1796857203.6044495,
+    "mtime": 1797127250.5310328,
+    "seen": 1797129593.557062,
     "ast_hash": "58ff5dd0f298cfedb1decc158802e272",
     "semantic_hash": ""
   },
   "src/data/hitboxes/enemy_flamer.json": {
-    "mtime": 1796857070.3400662,
-    "seen": 1796857203.6044502,
+    "mtime": 1797127250.5758529,
+    "seen": 1797129593.5570638,
     "ast_hash": "b75798ccc30246e9d96ede1201870adf",
     "semantic_hash": ""
   },
   "src/data/hitboxes/enemy_grenadier.json": {
-    "mtime": 1796857070.341066,
-    "seen": 1796857203.6044514,
+    "mtime": 1797127250.650708,
+    "seen": 1797129593.5570657,
     "ast_hash": "7d39b2eb7c31bd650fda48093b845422",
     "semantic_hash": ""
   },
   "src/data/hitboxes/enemy_gunner.json": {
-    "mtime": 1796857070.341066,
-    "seen": 1796857203.6044524,
+    "mtime": 1797127250.6952198,
+    "seen": 1797129593.5570679,
     "ast_hash": "ee81632f66009ccac096017462f68a36",
     "semantic_hash": ""
   },
   "src/data/hitboxes/enemy_heavy_gunner.json": {
-    "mtime": 1796857070.341066,
-    "seen": 1796857203.604453,
+    "mtime": 1797127250.7422194,
+    "seen": 1797129593.5570695,
     "ast_hash": "72e509914b2f40042c8fc7924372371b",
     "semantic_hash": ""
   },
   "src/data/hitboxes/enemy_helix_guard.json": {
-    "mtime": 1796857070.3420663,
-    "seen": 1796857203.6044538,
+    "mtime": 1797127250.789675,
+    "seen": 1797129593.5570714,
     "ast_hash": "502a4c9662477d68e1082a5ff7b262b5",
     "semantic_hash": ""
   },
   "src/data/hitboxes/enemy_helix_medic.json": {
-    "mtime": 1796857070.3420663,
-    "seen": 1796857203.6044548,
+    "mtime": 1797127250.847739,
+    "seen": 1797129593.5570736,
     "ast_hash": "fb2003e9dc459f5d0705e8909c1d1957",
     "semantic_hash": ""
   },
   "src/data/hitboxes/enemy_hunter.json": {
-    "mtime": 1796857070.3430636,
-    "seen": 1796857203.6044555,
+    "mtime": 1797127250.904261,
+    "seen": 1797129593.557076,
     "ast_hash": "6b45497d7fcfab26ea939afd8e29f671",
     "semantic_hash": ""
   },
   "src/data/hitboxes/enemy_illusionist.json": {
-    "mtime": 1796857070.3430636,
-    "seen": 1796857203.6044562,
+    "mtime": 1797127250.955261,
+    "seen": 1797129593.5570776,
     "ast_hash": "4a1587d74ff7e7c7d6f37ae83d805500",
     "semantic_hash": ""
   },
   "src/data/hitboxes/enemy_jammer.json": {
-    "mtime": 1796857070.3430636,
-    "seen": 1796857203.604457,
+    "mtime": 1797127251.0172787,
+    "seen": 1797129593.5570793,
     "ast_hash": "42cca01d7a832d762a9bf97176ad93fe",
     "semantic_hash": ""
   },
   "src/data/hitboxes/enemy_leaper.json": {
-    "mtime": 1796857070.344065,
-    "seen": 1796857203.6044576,
+    "mtime": 1797127251.328206,
+    "seen": 1797129593.557083,
     "ast_hash": "6aa1984622df6b0edd8bae5975e6ae56",
     "semantic_hash": ""
   },
   "src/data/hitboxes/enemy_lind.json": {
-    "mtime": 1796857070.344065,
-    "seen": 1796857203.6044586,
+    "mtime": 1797127251.392205,
+    "seen": 1797129593.5570846,
     "ast_hash": "24134ee902643c147ffb415caf1ff08c",
     "semantic_hash": ""
   },
   "src/data/hitboxes/enemy_minelayer.json": {
-    "mtime": 1796857070.3450637,
-    "seen": 1796857203.6044595,
+    "mtime": 1797127251.4392142,
+    "seen": 1797129593.5570867,
     "ast_hash": "1ccc330680f9cbef955dd41d8d4e4419",
     "semantic_hash": ""
   },
   "src/data/hitboxes/enemy_monk.json": {
-    "mtime": 1796857070.3450637,
-    "seen": 1796857203.604461,
+    "mtime": 1797127251.4942126,
+    "seen": 1797129593.557089,
     "ast_hash": "00d7b584fc316c123eb577281ce2b08e",
     "semantic_hash": ""
   },
   "src/data/hitboxes/enemy_mortarman.json": {
-    "mtime": 1796857070.3450637,
-    "seen": 1796857203.6044621,
+    "mtime": 1797127251.5367777,
+    "seen": 1797129593.557091,
     "ast_hash": "42dcb8eef21c5a2e8711d9498c22091e",
     "semantic_hash": ""
   },
   "src/data/hitboxes/enemy_netter.json": {
-    "mtime": 1796857070.3460631,
-    "seen": 1796857203.604463,
+    "mtime": 1797127251.5787745,
+    "seen": 1797129593.5570931,
     "ast_hash": "5720c804d0d0634b937445b3849eab96",
     "semantic_hash": ""
   },
   "src/data/hitboxes/enemy_orbis_director.json": {
-    "mtime": 1796857070.3460631,
-    "seen": 1796857203.6044645,
+    "mtime": 1797127251.6274207,
+    "seen": 1797129593.5570958,
     "ast_hash": "565a50a3cd4c797ea6f5437f0a41cf5a",
     "semantic_hash": ""
   },
   "src/data/hitboxes/enemy_orbis_lead.json": {
-    "mtime": 1796857070.3470635,
-    "seen": 1796857203.604466,
+    "mtime": 1797127251.6714296,
+    "seen": 1797129593.5570974,
     "ast_hash": "fad98aa0c618901acb537fcf91659d00",
     "semantic_hash": ""
   },
   "src/data/hitboxes/enemy_pistolero.json": {
-    "mtime": 1796857070.3470635,
-    "seen": 1796857203.6044667,
+    "mtime": 1797127251.7194388,
+    "seen": 1797129593.5570998,
     "ast_hash": "59bd6842e3fc32b699a2a2431a4983f2",
     "semantic_hash": ""
   },
   "src/data/hitboxes/enemy_poisoner.json": {
-    "mtime": 1796857070.3470635,
-    "seen": 1796857203.6044676,
+    "mtime": 1797127251.7778268,
+    "seen": 1797129593.5571015,
     "ast_hash": "e46982b97e8e980ab6e37656c1ef332d",
     "semantic_hash": ""
   },
   "src/data/hitboxes/enemy_ram.json": {
-    "mtime": 1796857070.3480663,
-    "seen": 1796857203.6044688,
+    "mtime": 1797127251.8326612,
+    "seen": 1797129593.5571039,
     "ast_hash": "9d48c97bd707d6a23034fc4297dbe4a9",
     "semantic_hash": ""
   },
   "src/data/hitboxes/enemy_rocketeer.json": {
-    "mtime": 1796857070.3480663,
-    "seen": 1796857203.6044695,
+    "mtime": 1797127251.8746636,
+    "seen": 1797129593.5571053,
     "ast_hash": "64f083f1bcbff69b385ba409af993c48",
     "semantic_hash": ""
   },
   "src/data/hitboxes/enemy_rozstrojony.json": {
-    "mtime": 1796857070.3480663,
-    "seen": 1796857203.6044705,
+    "mtime": 1797127251.9367063,
+    "seen": 1797129593.5571072,
     "ast_hash": "d8e6683f93b461caa45b0d8b1ea2374b",
     "semantic_hash": ""
   },
   "src/data/hitboxes/enemy_security_chief.json": {
-    "mtime": 1796857070.349066,
-    "seen": 1796857203.6044712,
+    "mtime": 1797127251.9987068,
+    "seen": 1797129593.5571089,
     "ast_hash": "6151e3c9285deb7b1335245f6683900a",
     "semantic_hash": ""
   },
   "src/data/hitboxes/enemy_shade.json": {
-    "mtime": 1796857070.349066,
-    "seen": 1796857203.6044724,
+    "mtime": 1797127252.0567067,
+    "seen": 1797129593.5571108,
     "ast_hash": "e4b2bee34cee840489425cd47d925e0b",
     "semantic_hash": ""
   },
   "src/data/hitboxes/enemy_shielder.json": {
-    "mtime": 1796857070.349066,
-    "seen": 1796857203.6044734,
+    "mtime": 1797127252.1136363,
+    "seen": 1797129593.5571127,
     "ast_hash": "1e5dab9aaf19560249390c64a55f171e",
     "semantic_hash": ""
   },
   "src/data/hitboxes/enemy_shotgunner.json": {
-    "mtime": 1796857070.3500662,
-    "seen": 1796857203.604474,
+    "mtime": 1797127252.1541464,
+    "seen": 1797129593.5571146,
     "ast_hash": "53cf567b37e7d7c0c8c9d98c85936f03",
     "semantic_hash": ""
   },
   "src/data/hitboxes/enemy_signaler.json": {
-    "mtime": 1796857070.3500662,
-    "seen": 1796857203.6044748,
+    "mtime": 1797127252.211145,
+    "seen": 1797129593.5571165,
     "ast_hash": "f88c0beacde971ad160c89e8c079fae4",
     "semantic_hash": ""
   },
   "src/data/hitboxes/enemy_sniper.json": {
-    "mtime": 1796857070.3500662,
-    "seen": 1796857203.604476,
+    "mtime": 1797127252.2537026,
+    "seen": 1797129593.5571182,
     "ast_hash": "ce0b7664bdeeab6bf6cc24f428e49ce9",
     "semantic_hash": ""
   },
   "src/data/hitboxes/enemy_spotter.json": {
-    "mtime": 1796857070.3500662,
-    "seen": 1796857203.604477,
+    "mtime": 1797127252.307703,
+    "seen": 1797129593.5571194,
     "ast_hash": "9f766e2056790686c4eb4984bd0a23d6",
     "semantic_hash": ""
   },
   "src/data/hitboxes/enemy_trooper.json": {
-    "mtime": 1796857070.351066,
-    "seen": 1796857203.6044776,
+    "mtime": 1797127252.3647113,
+    "seen": 1797129593.5571208,
     "ast_hash": "f2e18cdca213cd97adf6fa7c3c942199",
     "semantic_hash": ""
   },
   "src/data/hitboxes/enemy_tunnelRat.json": {
-    "mtime": 1796857070.351066,
-    "seen": 1796857203.6044788,
+    "mtime": 1797127252.4337108,
+    "seen": 1797129593.5571234,
     "ast_hash": "617ad02abdd2951d8f85de42bb182a8e",
     "semantic_hash": ""
   },
   "src/data/hitboxes/enemy_warden.json": {
-    "mtime": 1796857070.351066,
-    "seen": 1796857203.6044796,
+    "mtime": 1797127252.824911,
+    "seen": 1797129593.5571277,
     "ast_hash": "59e99ed10a8d9c1f4d69a7d6474fd1bc",
     "semantic_hash": ""
   },
@@ -40020,9 +40020,9 @@
     "semantic_hash": ""
   },
   "tools/blender/enemies_v2.py": {
-    "mtime": 1796857070.4683058,
-    "seen": 1796857203.6071088,
-    "ast_hash": "c923a6f2255e0aba2dfd5926d1d2890f",
+    "mtime": 1797100269.2759967,
+    "seen": 1797116579.2731035,
+    "ast_hash": "e99bcff15c2ddac6d925171a35685335",
     "semantic_hash": ""
   },
   "tools/blender/weapons_v2.py": {
@@ -43623,6 +43623,2700 @@
     "mtime": 1797096583.2603822,
     "seen": 1797096793.2844577,
     "ast_hash": "fc8a91d14f41c861e93a039c37c7a877",
+    "semantic_hash": ""
+  },
+  "src/data/enemies/kane.json": {
+    "mtime": 1797116475.869756,
+    "seen": 1797116579.2700055,
+    "ast_hash": "06519063224d18eb1a3376e77be42365",
+    "semantic_hash": ""
+  },
+  "src/data/hitboxes/enemy_kane.json": {
+    "mtime": 1797127258.647463,
+    "seen": 1797129593.557081,
+    "ast_hash": "8914e1bcdc7d28470f7b269c9f67b7de",
+    "semantic_hash": ""
+  },
+  "src/data/i18n/en/rooms/boss5.json": {
+    "mtime": 1797103224.327912,
+    "seen": 1797116579.270374,
+    "ast_hash": "1292b65cc8a5356286c9bda2b1e5cbc9",
+    "semantic_hash": ""
+  },
+  "src/data/i18n/en/ui/bossLines.pl.json": {
+    "mtime": 1797126998.2825344,
+    "seen": 1797129593.5577893,
+    "ast_hash": "7ab218db2f5380502d11b597505f8d7f",
+    "semantic_hash": ""
+  },
+  "src/data/i18n/en/weather/summitFog.json": {
+    "mtime": 1797100906.205572,
+    "seen": 1797116579.27063,
+    "ast_hash": "3837c6767291434218f2cd90d3f0b280",
+    "semantic_hash": ""
+  },
+  "src/data/rooms/boss5.json": {
+    "mtime": 1797103702.2163093,
+    "seen": 1797116579.270864,
+    "ast_hash": "147d4a892e9e44f9192025d46b93a3b6",
+    "semantic_hash": ""
+  },
+  "src/data/themes/summit.json": {
+    "mtime": 1797101546.540621,
+    "seen": 1797116579.271043,
+    "ast_hash": "d252de6dafae8f6bae5bfe8897815f12",
+    "semantic_hash": ""
+  },
+  "src/data/ui/bossLines.pl.json": {
+    "mtime": 1797126998.2695284,
+    "seen": 1797129593.5587046,
+    "ast_hash": "1819e6030b311c374190b031d404eab1",
+    "semantic_hash": ""
+  },
+  "src/data/weather/summitFog.json": {
+    "mtime": 1797103396.4085662,
+    "seen": 1797116579.271327,
+    "ast_hash": "89b6b9ebceb1de9d6460b1e58f77ec30",
+    "semantic_hash": ""
+  },
+  "src/enemies/bossLines.ts": {
+    "mtime": 1797126878.331501,
+    "seen": 1797129593.5591934,
+    "ast_hash": "6535f7e18ce4f0e2ec85b6aa49c86e63",
+    "semantic_hash": ""
+  },
+  "src/render/kaneView.ts": {
+    "mtime": 1797116476.1447568,
+    "seen": 1797116579.2715592,
+    "ast_hash": "078ec5efc2185d41e3ad0dd043e08c0b",
+    "semantic_hash": ""
+  },
+  "src/render/mountainLayout.ts": {
+    "mtime": 1797116476.1527581,
+    "seen": 1797116579.2715712,
+    "ast_hash": "2f1d4f3df9159c48b8b5ffdd99dde353",
+    "semantic_hash": ""
+  },
+  "src/render/mountainMaterials.ts": {
+    "mtime": 1797116476.1667576,
+    "seen": 1797116579.271572,
+    "ast_hash": "0da2f3f53811638cdcc1859d7b7ff847",
+    "semantic_hash": ""
+  },
+  "src/render/mountainPanorama.ts": {
+    "mtime": 1797116510.209257,
+    "seen": 1797116579.2715735,
+    "ast_hash": "6968d5f09de51212c54f31f9370fa50a",
+    "semantic_hash": ""
+  },
+  "tests/unit/boss5Kane.test.ts": {
+    "mtime": 1797100490.3500886,
+    "seen": 1797116579.272117,
+    "ast_hash": "a28d1f06789d5119472234fb153ffb0f",
+    "semantic_hash": ""
+  },
+  "tests/unit/boss5Room.test.ts": {
+    "mtime": 1797116476.2107575,
+    "seen": 1797116579.2721179,
+    "ast_hash": "3e1f516bbbbebab456262226717636f7",
+    "semantic_hash": ""
+  },
+  "tools/arenas/run/_natBounds.mjs": {
+    "mtime": 1797116476.2317555,
+    "seen": 1797116579.272949,
+    "ast_hash": "ea69c13e54b1e6fae8f8070fe2a93bd7",
+    "semantic_hash": ""
+  },
+  "tools/arenas/run/boss5.mjs": {
+    "mtime": 1797116476.250758,
+    "seen": 1797116579.273041,
+    "ast_hash": "1faecdd4012e7b16bbacac61e466aba9",
+    "semantic_hash": ""
+  },
+  "tools/blender/kane.py": {
+    "mtime": 1797100269.2905731,
+    "seen": 1797116579.2731044,
+    "ast_hash": "fa8f092eea36b649ac13786cbddf38e0",
+    "semantic_hash": ""
+  },
+  "tools/blender/summit_nature.py": {
+    "mtime": 1797103578.4286244,
+    "seen": 1797116579.2731254,
+    "ast_hash": "b2cf569a12cc6a858c33f25308a12401",
+    "semantic_hash": ""
+  },
+  "tools/screens/boss5Shots.mjs": {
+    "mtime": 1797116476.2627583,
+    "seen": 1797116579.2731998,
+    "ast_hash": "fe91dd66ef72291c18963db9070b7202",
+    "semantic_hash": ""
+  },
+  "tools/screens/kaneShots.mjs": {
+    "mtime": 1797116510.1502569,
+    "seen": 1797116579.2732034,
+    "ast_hash": "949469c55682ac7a338811a5f193bbd6",
+    "semantic_hash": ""
+  },
+  "tools/textures/summit.py": {
+    "mtime": 1797099967.103603,
+    "seen": 1797116579.2733002,
+    "ast_hash": "f123714256f62c8fcf38e8e7dffa958d",
+    "semantic_hash": ""
+  },
+  "tools/textures/summitTextures.py": {
+    "mtime": 1797115955.2225108,
+    "seen": 1797116579.2733016,
+    "ast_hash": "8f2fdfce1930439c35a85310d75ab5e2",
+    "semantic_hash": ""
+  },
+  "docs/maps/boss5.md": {
+    "mtime": 1797103784.350771,
+    "seen": 1797116579.2734294,
+    "ast_hash": "720e0c1e5d615a616d964d29ea03f52d",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss5/01-spawn.png": {
+    "mtime": 1797103773.5646083,
+    "seen": 1797116579.2737823,
+    "ast_hash": "a7b92f3f72234bbaac4d66a1a24aac0e",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss5/01b-spawn-clear.png": {
+    "mtime": 1797103784.3893003,
+    "seen": 1797116579.273783,
+    "ast_hash": "f2fdb9a7177587d0f83330d23282a4b6",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss5/02-center-north.png": {
+    "mtime": 1797103784.8822901,
+    "seen": 1797116579.2737842,
+    "ast_hash": "92efe4538bee311517e34651b9d09c17",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss5/03-center-west.png": {
+    "mtime": 1797103785.3890114,
+    "seen": 1797116579.2737849,
+    "ast_hash": "02fbf77f996fdaac0a88eb5d93764584",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss5/04-center-east.png": {
+    "mtime": 1797103785.8862426,
+    "seen": 1797116579.2737858,
+    "ast_hash": "edfe329b41952d5b7ed120dae9ab19fe",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss5/05-center-south.png": {
+    "mtime": 1797103786.375136,
+    "seen": 1797116579.2737868,
+    "ast_hash": "9b33f8f9ae30e07c9a9c9e434214fd21",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss5/06-edge-west-abyss.png": {
+    "mtime": 1797103786.9082036,
+    "seen": 1797116579.273788,
+    "ast_hash": "8d37d9285a3df30ea5d76fdae5275734",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss5/07-city.png": {
+    "mtime": 1797103787.4088328,
+    "seen": 1797116579.2737887,
+    "ast_hash": "2123851b9fd9551ff73b75aa95d0cc81",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss5/07-edge-north-cables.png": {
+    "mtime": 1797102235.01474,
+    "seen": 1797116579.2737896,
+    "ast_hash": "db88a3d77842b6bfda8afb382e095e65",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss5/08-moon-backlight.png": {
+    "mtime": 1797103787.880949,
+    "seen": 1797116579.2737908,
+    "ast_hash": "79885c42dd30bfb2fcdcb38d810c459a",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss5/09-observatory.png": {
+    "mtime": 1797102146.8305824,
+    "seen": 1797116579.2737916,
+    "ast_hash": "5e2f34bedaf5867e9016ada343900bba",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss5/09-rocks-close.png": {
+    "mtime": 1797103788.3924348,
+    "seen": 1797116579.2737925,
+    "ast_hash": "fbe249e2ed8bb53d7e3bd991e0595f89",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss5/10-sky.png": {
+    "mtime": 1797103788.847371,
+    "seen": 1797116579.2737935,
+    "ast_hash": "8b0b6608e900ec932a8fb73012af7a80",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss5/11-edge-southeast.png": {
+    "mtime": 1797103789.356078,
+    "seen": 1797116579.2737944,
+    "ast_hash": "ddbc1e6e3c263b41afec3b6298e61eec",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss5/12-edge-southwest.png": {
+    "mtime": 1797103789.8532417,
+    "seen": 1797116579.2737954,
+    "ast_hash": "0a59f6873ade688cd4b49b64aa0b9f24",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss5/13-low-side.png": {
+    "mtime": 1797103790.335265,
+    "seen": 1797116579.2737963,
+    "ast_hash": "aea77fe36a3056fa399ecbcec4a69fd5",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss5/14-cables.png": {
+    "mtime": 1797102149.3574069,
+    "seen": 1797116579.273797,
+    "ast_hash": "5163a22a4e0e65890c33bf7d7914f925",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss5/14-promo-city-edge.png": {
+    "mtime": 1797103790.8311138,
+    "seen": 1797116579.2737982,
+    "ast_hash": "faab1b2acbfd201d85965426e6801823",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss5/15-pine-close.png": {
+    "mtime": 1797103791.3405836,
+    "seen": 1797116579.2737994,
+    "ast_hash": "3736841bbcb29df4df43e7551a62002d",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss5/16-promo-moon-rocks.png": {
+    "mtime": 1797103791.829407,
+    "seen": 1797116579.2738001,
+    "ast_hash": "daaf2e268a001bbdfff146fb1990949d",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss5/20-boss.png": {
+    "mtime": 1797103792.9408617,
+    "seen": 1797116579.2738013,
+    "ast_hash": "e59f975578555f5281093ca4911f26ad",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss5/21-promo-boss-city.png": {
+    "mtime": 1797103794.0391686,
+    "seen": 1797116579.273802,
+    "ast_hash": "1e16baa5f4de31bc85781617ca5c1d4a",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss5n/01-spawn.png": {
+    "mtime": 1797115973.9967616,
+    "seen": 1797116579.2738032,
+    "ast_hash": "6956b339f8f5fd51bb73460756e5f795",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss5n/01b-spawn-clear.png": {
+    "mtime": 1797115984.852448,
+    "seen": 1797116579.273804,
+    "ast_hash": "ae0b01bc48c8069c97cef42eeeece32b",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss5n/02-center-north.png": {
+    "mtime": 1797115985.3635426,
+    "seen": 1797116579.273805,
+    "ast_hash": "935d05a2b53b29e3493818e63b9097f3",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss5n/03-center-west.png": {
+    "mtime": 1797115985.8759913,
+    "seen": 1797116579.2738056,
+    "ast_hash": "e90c441f3d0edc699cb1426fedbf0a69",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss5n/04-center-east.png": {
+    "mtime": 1797115986.3986912,
+    "seen": 1797116579.2738063,
+    "ast_hash": "a05fbef0e20aa115422d75fcde197796",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss5n/05-center-south.png": {
+    "mtime": 1797115986.9172225,
+    "seen": 1797116579.273807,
+    "ast_hash": "d54ffd8d1b2a35885cfe32f70b17102d",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss5n/06-edge-west-abyss.png": {
+    "mtime": 1797115987.440651,
+    "seen": 1797116579.2738082,
+    "ast_hash": "0d8be70dd24106ee34cbb4557fa00c71",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss5n/07-city.png": {
+    "mtime": 1797115987.954026,
+    "seen": 1797116579.2738092,
+    "ast_hash": "ed05cb019f87296eb7eed42f1338fec5",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss5n/08-moon-backlight.png": {
+    "mtime": 1797115988.4719408,
+    "seen": 1797116579.2738101,
+    "ast_hash": "513c9474553cecd00f468bca4b28093b",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss5n/09-rocks-close.png": {
+    "mtime": 1797115989.003353,
+    "seen": 1797116579.2738106,
+    "ast_hash": "90125e9f3bf086742ae53beb81d7a122",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss5n/10-sky.png": {
+    "mtime": 1797115989.516344,
+    "seen": 1797116579.2738118,
+    "ast_hash": "52b2f94e484d650b1190ad8423aa77a8",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss5n/11-edge-southeast.png": {
+    "mtime": 1797115990.0294378,
+    "seen": 1797116579.2738125,
+    "ast_hash": "157ad3e73a13cdebec7b985d216f4180",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss5n/12-edge-southwest.png": {
+    "mtime": 1797115990.5386927,
+    "seen": 1797116579.2738132,
+    "ast_hash": "43ba3416fefa99f8ea51c7c9e5baf346",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss5n/13-low-side.png": {
+    "mtime": 1797115991.0423346,
+    "seen": 1797116579.273814,
+    "ast_hash": "8fc3e68086eff537c52c6cdbe7212459",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss5n/14-promo-city-edge.png": {
+    "mtime": 1797115991.5408363,
+    "seen": 1797116579.2738147,
+    "ast_hash": "d0f3e94c1e31bb1625135899246529a0",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss5n/15-pine-close.png": {
+    "mtime": 1797115992.056319,
+    "seen": 1797116579.2738156,
+    "ast_hash": "4fa6926cd128e1e86809200453a81090",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss5n/16-promo-moon-rocks.png": {
+    "mtime": 1797115992.5513208,
+    "seen": 1797116579.2738166,
+    "ast_hash": "962b4387136fae1787b61bba68dca4ad",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss5n/20-boss.png": {
+    "mtime": 1797115993.685704,
+    "seen": 1797116579.2738173,
+    "ast_hash": "559117b7f3ea20c0e7616fb49c305888",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss5n/21-promo-boss-city.png": {
+    "mtime": 1797115994.799325,
+    "seen": 1797116579.273818,
+    "ast_hash": "5f184098bdb3840378648d71a7281ea2",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/kane/01-intro.png": {
+    "mtime": 1797116374.038814,
+    "seen": 1797116579.273851,
+    "ast_hash": "bcd68b6075bb54c8b161830576fd0b95",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/kane/02-idle.png": {
+    "mtime": 1797116375.7449949,
+    "seen": 1797116579.2738519,
+    "ast_hash": "d8d81158727285389e79d81ee61779c3",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/kane/03-combo-tel.png": {
+    "mtime": 1797116376.3063667,
+    "seen": 1797116579.2738526,
+    "ast_hash": "3a3a1a8c2b41606dd77ce41746755e76",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/kane/04-combo-1.png": {
+    "mtime": 1797116376.8255317,
+    "seen": 1797116579.2738535,
+    "ast_hash": "bacbb2cabc1e47746dc5ab134f2af7ec",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/kane/05-combo-3.png": {
+    "mtime": 1797116377.7470324,
+    "seen": 1797116579.2738543,
+    "ast_hash": "c98dce07119bb9605e5fc8a521fccbce",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/kane/06-dash.png": {
+    "mtime": 1797116378.467489,
+    "seen": 1797116579.2738552,
+    "ast_hash": "da0e52cbac20da70c38c66124093cf03",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/kane/07-dash-2.png": {
+    "mtime": 1797116378.9060793,
+    "seen": 1797116579.273856,
+    "ast_hash": "a5da2565e940715d03a0d7fb2d02bac9",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/kane/08-blink-out.png": {
+    "mtime": 1797116379.73408,
+    "seen": 1797116579.2738569,
+    "ast_hash": "1ba325df8f517133fcf7123c9ddc1bdb",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/kane/09-blink-in.png": {
+    "mtime": 1797116380.2171621,
+    "seen": 1797116579.2738578,
+    "ast_hash": "f5cf1bf487af2c1c7512249b4ddfcad2",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/kane/10-blink-cut.png": {
+    "mtime": 1797116380.7376544,
+    "seen": 1797116579.2738583,
+    "ast_hash": "c7b5863cc51902930ca5b540b7dd0cde",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/kane/11-fan.png": {
+    "mtime": 1797116381.5832498,
+    "seen": 1797116579.273859,
+    "ast_hash": "4410a6378f047dad0ce4b02dbfb631da",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/kane/12-push.png": {
+    "mtime": 1797116382.3761916,
+    "seen": 1797116579.27386,
+    "ast_hash": "73a822b52e6e1a2ccd3b94b277a26502",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/kane/13-phase2.png": {
+    "mtime": 1797116384.2011597,
+    "seen": 1797116579.273861,
+    "ast_hash": "ae6d8e4f722ce4511beb368c2fd75738",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/kane/13-sweep.png": {
+    "mtime": 1797116385.414572,
+    "seen": 1797116579.2738616,
+    "ast_hash": "55692332eef01f2322d9e6929b170b23",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/kane/14-sweep-on.png": {
+    "mtime": 1797116386.3253179,
+    "seen": 1797116579.2738624,
+    "ast_hash": "77ed726a16cd28a433e3ab48c23bcbad",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/kane/15-wave.png": {
+    "mtime": 1797116387.4470942,
+    "seen": 1797116579.2738633,
+    "ast_hash": "3b8e687ba55476ad0894fdaab98ac79b",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/kane/16-phase3.png": {
+    "mtime": 1797116389.2639143,
+    "seen": 1797116579.2738643,
+    "ast_hash": "804352909e4479138e3921566b021b30",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/kane/16-rain.png": {
+    "mtime": 1797116390.8096013,
+    "seen": 1797116579.2738655,
+    "ast_hash": "f2748415dc20999776ca55572fb24497",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/kane/17-rain-hit.png": {
+    "mtime": 1797116391.5433743,
+    "seen": 1797116579.2738664,
+    "ast_hash": "e91485da41809a8097508f617c1569d9",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/kane/18-death.png": {
+    "mtime": 1797116392.6759815,
+    "seen": 1797116579.2738676,
+    "ast_hash": "b967dbdf7eacd4d163ac984640213dfd",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/kane/19-vanish.png": {
+    "mtime": 1797116394.3977826,
+    "seen": 1797116579.2738686,
+    "ast_hash": "64e597facea255acab219a9543bb1dea",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/kane/20-vanish-end.png": {
+    "mtime": 1797116395.8365898,
+    "seen": 1797116579.2738695,
+    "ast_hash": "83c7fbd9f82c5051d03f4238081c2483",
+    "semantic_hash": ""
+  },
+  "artifacts/neon_noir_tatry_panorama_360_4096x2048.png": {
+    "mtime": 1797103610.5145938,
+    "seen": 1797116579.2755537,
+    "ast_hash": "f2b689bdf10f08bac116bcaaa3587a85",
+    "semantic_hash": ""
+  },
+  "artifacts/neon_noir_tatry_panorama_360_4096x2048.webp": {
+    "mtime": 1797103614.0137758,
+    "seen": 1797116579.2755551,
+    "ast_hash": "253cadd21bdba997f2042860e241dedd",
+    "semantic_hash": ""
+  },
+  "public/assets/textures/summit/city.webp": {
+    "mtime": 1797103004.304087,
+    "seen": 1797116579.277255,
+    "ast_hash": "15f1d1a181b7e83563b085bfa95e57f9",
+    "semantic_hash": ""
+  },
+  "public/assets/textures/summit/city_alpha.webp": {
+    "mtime": 1797103006.234984,
+    "seen": 1797116579.2772565,
+    "ast_hash": "40f9188250b43a494f3ebad9c7c13f31",
+    "semantic_hash": ""
+  },
+  "public/assets/textures/summit/city_far.webp": {
+    "mtime": 1797103008.2921531,
+    "seen": 1797116579.2772572,
+    "ast_hash": "8d0a94e86c1a49c2b00272534ff571eb",
+    "semantic_hash": ""
+  },
+  "public/assets/textures/summit/city_far_alpha.webp": {
+    "mtime": 1797103010.0941584,
+    "seen": 1797116579.2772584,
+    "ast_hash": "42d12af9d5d676f1277a04bfb77a7e11",
+    "semantic_hash": ""
+  },
+  "public/assets/textures/summit/city_glow.webp": {
+    "mtime": 1797103011.600525,
+    "seen": 1797116579.2772598,
+    "ast_hash": "baca25e59296a7bf384c5fab8fafe9fa",
+    "semantic_hash": ""
+  },
+  "public/assets/textures/summit/cloud.webp": {
+    "mtime": 1797099989.8023686,
+    "seen": 1797116579.2772608,
+    "ast_hash": "6ae4dd3bb7a57b2d8e013d8c64c27457",
+    "semantic_hash": ""
+  },
+  "public/assets/textures/summit/cloud_sea.webp": {
+    "mtime": 1797099992.7955825,
+    "seen": 1797116579.2772617,
+    "ast_hash": "eae406136d1e005dcdb903fdbf2781b1",
+    "semantic_hash": ""
+  },
+  "public/assets/textures/summit/granite.webp": {
+    "mtime": 1797099977.390779,
+    "seen": 1797116579.2772627,
+    "ast_hash": "b2a0305f93db1cef32dbd23860a1e41f",
+    "semantic_hash": ""
+  },
+  "public/assets/textures/summit/granite_normal.webp": {
+    "mtime": 1797099983.9204724,
+    "seen": 1797116579.2772634,
+    "ast_hash": "12c9e5d85e8a8f73e68751c13623f252",
+    "semantic_hash": ""
+  },
+  "public/assets/textures/summit/grass.webp": {
+    "mtime": 1797099979.0018134,
+    "seen": 1797116579.277264,
+    "ast_hash": "6817990c6f077f4673d45460dfd42fd6",
+    "semantic_hash": ""
+  },
+  "public/assets/textures/summit/pine.webp": {
+    "mtime": 1797099981.8731127,
+    "seen": 1797116579.2772653,
+    "ast_hash": "cbcec6a87bd90eb3b288b9cfef9e7c3e",
+    "semantic_hash": ""
+  },
+  "public/assets/textures/summit/scree.webp": {
+    "mtime": 1797099980.7896664,
+    "seen": 1797116579.2772663,
+    "ast_hash": "fd785960c59093c6f0cf795577167892",
+    "semantic_hash": ""
+  },
+  "public/assets/textures/summit/sky.webp": {
+    "mtime": 1797103753.000001,
+    "seen": 1797116579.277267,
+    "ast_hash": "49a89bf73dc328ac557f12c965c202c6",
+    "semantic_hash": ""
+  },
+  "public/assets/textures/summit/snow.webp": {
+    "mtime": 1797099981.3121927,
+    "seen": 1797116579.2772677,
+    "ast_hash": "4eaeb9d41b7a8dc5f43a900de28785f6",
+    "semantic_hash": ""
+  },
+  "public/assets/textures/surfaces/sum_granite.webp": {
+    "mtime": 1797103157.964851,
+    "seen": 1797116579.2774174,
+    "ast_hash": "1e1114e86a3d5e21510082b24d6358a5",
+    "semantic_hash": ""
+  },
+  "public/assets/textures/surfaces/sum_grass.webp": {
+    "mtime": 1797103158.3054888,
+    "seen": 1797116579.2774186,
+    "ast_hash": "e48d50448ff6f2974c39954d636f8ada",
+    "semantic_hash": ""
+  },
+  "public/assets/textures/surfaces/sum_pine.webp": {
+    "mtime": 1797103159.194278,
+    "seen": 1797116579.2774193,
+    "ast_hash": "41ac8bae46aefbdd85526f2cec9d0a82",
+    "semantic_hash": ""
+  },
+  "public/assets/textures/surfaces/sum_scree.webp": {
+    "mtime": 1797103158.6330583,
+    "seen": 1797116579.2774198,
+    "ast_hash": "e78db96af318e54c31a7da8f47c530f9",
+    "semantic_hash": ""
+  },
+  "public/assets/textures/surfaces/sum_snow.webp": {
+    "mtime": 1797103158.902392,
+    "seen": 1797116579.277421,
+    "ast_hash": "62daee6f5ade30e2515d0d3e607012f1",
+    "semantic_hash": ""
+  },
+  "tools/blender/previews/enemy_kane.png": {
+    "mtime": 1797100269.3215735,
+    "seen": 1797116579.2779105,
+    "ast_hash": "e44e729ddc00c7d1ba78f50b81348c51",
+    "semantic_hash": ""
+  },
+  "tools/blender/previews/enemy_kane_cast.png": {
+    "mtime": 1797100269.3685744,
+    "seen": 1797116579.2779112,
+    "ast_hash": "e0a9d6fdf3ae8f12d68eab81871f4f34",
+    "semantic_hash": ""
+  },
+  "tools/blender/previews/enemy_kane_combo.png": {
+    "mtime": 1797100269.3525727,
+    "seen": 1797116579.2779121,
+    "ast_hash": "3d18470bc142ad535e52a15096223318",
+    "semantic_hash": ""
+  },
+  "tools/blender/previews/enemy_kane_side.png": {
+    "mtime": 1797100269.3365722,
+    "seen": 1797116579.277913,
+    "ast_hash": "16869b1f72c2368b2598688387a5eb8d",
+    "semantic_hash": ""
+  },
+  "tools/blender/previews/nat_boulder_a.png": {
+    "mtime": 1797103578.3280103,
+    "seen": 1797116579.2781026,
+    "ast_hash": "e6733a2b7213b173ea347978d72876b5",
+    "semantic_hash": ""
+  },
+  "tools/blender/previews/nat_boulder_b.png": {
+    "mtime": 1797103578.3340106,
+    "seen": 1797116579.2781038,
+    "ast_hash": "959cea773e713300c536c10a24aa256e",
+    "semantic_hash": ""
+  },
+  "tools/blender/previews/nat_boulder_c.png": {
+    "mtime": 1797103578.3390102,
+    "seen": 1797116579.2781048,
+    "ast_hash": "acb5197011d8533bb4dea0e11dac5bd5",
+    "semantic_hash": ""
+  },
+  "tools/blender/previews/nat_boulder_d.png": {
+    "mtime": 1797103578.345009,
+    "seen": 1797116579.2781055,
+    "ast_hash": "1484fc8db8aaa48288c34a9e2d475dc8",
+    "semantic_hash": ""
+  },
+  "tools/blender/previews/nat_drift_a.png": {
+    "mtime": 1797103578.3510094,
+    "seen": 1797116579.2781067,
+    "ast_hash": "80d462c1f33c8601f42afbcfb4fe1bb8",
+    "semantic_hash": ""
+  },
+  "tools/blender/previews/nat_drift_b.png": {
+    "mtime": 1797103578.3555768,
+    "seen": 1797116579.2781074,
+    "ast_hash": "68ae70be827f51062fb8bd2b898ae864",
+    "semantic_hash": ""
+  },
+  "tools/blender/previews/nat_ledge_a.png": {
+    "mtime": 1797103578.3625774,
+    "seen": 1797116579.2781086,
+    "ast_hash": "c75b9a60f88fe7675a45335bdf80b2c0",
+    "semantic_hash": ""
+  },
+  "tools/blender/previews/nat_ledge_b.png": {
+    "mtime": 1797103578.3685768,
+    "seen": 1797116579.2781096,
+    "ast_hash": "bc665d8bc90148fc685ea43bc5bde7ae",
+    "semantic_hash": ""
+  },
+  "tools/blender/previews/nat_pine_a.png": {
+    "mtime": 1797103578.3745778,
+    "seen": 1797116579.2781107,
+    "ast_hash": "ed0c6cc314007d02807ccfe4f4704db6",
+    "semantic_hash": ""
+  },
+  "tools/blender/previews/nat_pine_b.png": {
+    "mtime": 1797103578.378578,
+    "seen": 1797116579.2781115,
+    "ast_hash": "57348d171e0a954f574d7fe5081a28c5",
+    "semantic_hash": ""
+  },
+  "tools/blender/previews/nat_pine_c.png": {
+    "mtime": 1797103578.3845775,
+    "seen": 1797116579.2781124,
+    "ast_hash": "d2361222621d9be5d7fb859b4ac715d1",
+    "semantic_hash": ""
+  },
+  "tools/blender/previews/nat_pine_d.png": {
+    "mtime": 1797103578.3891125,
+    "seen": 1797116579.2781136,
+    "ast_hash": "e87f4625357142052fea4172450a0522",
+    "semantic_hash": ""
+  },
+  "tools/blender/previews/nat_scree_patch.png": {
+    "mtime": 1797103578.3941126,
+    "seen": 1797116579.2781143,
+    "ast_hash": "483e042a46e03d6cc2b93690d1325997",
+    "semantic_hash": ""
+  },
+  "tools/blender/previews/nat_tor_a.png": {
+    "mtime": 1797103578.3981125,
+    "seen": 1797116579.2781155,
+    "ast_hash": "363124f46616a23a6ecc9bca249cc048",
+    "semantic_hash": ""
+  },
+  "tools/blender/previews/nat_tor_b.png": {
+    "mtime": 1797103578.4051123,
+    "seen": 1797116579.2781167,
+    "ast_hash": "5071807579b2ecf06dce3fa589b047e3",
+    "semantic_hash": ""
+  },
+  "tools/blender/previews/nat_tor_c.png": {
+    "mtime": 1797103578.4101121,
+    "seen": 1797116579.2781177,
+    "ast_hash": "3446e58b8616e8e853aeb50890cff1d6",
+    "semantic_hash": ""
+  },
+  "src/data/enemies/twin.json": {
+    "mtime": 1797126971.9071143,
+    "seen": 1797129593.557022,
+    "ast_hash": "2f6f0771f376fa7e963179958c43365f",
+    "semantic_hash": ""
+  },
+  "src/data/enemies/twin_echo.json": {
+    "mtime": 1797126971.915107,
+    "seen": 1797129593.5570245,
+    "ast_hash": "b47fedc850d26bef05b62c94c084c021",
+    "semantic_hash": ""
+  },
+  "src/data/hitboxes/enemy_twin.json": {
+    "mtime": 1797127252.7674866,
+    "seen": 1797129593.5571256,
+    "ast_hash": "558ba585f1f1dd37724bb06422952235",
+    "semantic_hash": ""
+  },
+  "src/data/i18n/en/rooms/boss6.json": {
+    "mtime": 1797127205.0730226,
+    "seen": 1797129593.5575566,
+    "ast_hash": "d5b2a8d36de8c7a6b713b9bc4c1838b5",
+    "semantic_hash": ""
+  },
+  "src/data/i18n/en/weather/caveDamp.json": {
+    "mtime": 1797127205.0740225,
+    "seen": 1797129593.5579443,
+    "ast_hash": "fea6d0581043f6448d65ce66588e3728",
+    "semantic_hash": ""
+  },
+  "src/data/rooms/boss6.json": {
+    "mtime": 1797129296.6596017,
+    "seen": 1797129593.5583768,
+    "ast_hash": "f7c06e1719fcb95e44ab5488df808a06",
+    "semantic_hash": ""
+  },
+  "src/data/themes/cave.json": {
+    "mtime": 1797127201.5159261,
+    "seen": 1797129593.558651,
+    "ast_hash": "9f5aba43149da82ba4fadcac3e033bf6",
+    "semantic_hash": ""
+  },
+  "src/data/weather/caveDamp.json": {
+    "mtime": 1797128478.1479232,
+    "seen": 1797129593.5591118,
+    "ast_hash": "01ccb187f2161ce3bd71c3e2cba69b24",
+    "semantic_hash": ""
+  },
+  "src/render/twinView.ts": {
+    "mtime": 1797127700.2024753,
+    "seen": 1797129593.5596411,
+    "ast_hash": "77866d4834f4f2b40032d0f86bb4f3cb",
+    "semantic_hash": ""
+  },
+  "tests/unit/boss6Room.test.ts": {
+    "mtime": 1797128958.970862,
+    "seen": 1797129593.5604987,
+    "ast_hash": "15167b450085935e30eaa7a51b5d18fd",
+    "semantic_hash": ""
+  },
+  "tests/unit/boss6Twin.test.ts": {
+    "mtime": 1797127111.6997416,
+    "seen": 1797129593.5605006,
+    "ast_hash": "d9c5bc816b9a29d7892a48500cbd0a21",
+    "semantic_hash": ""
+  },
+  "tools/arenas/run/_boss6Cave.mjs": {
+    "mtime": 1797129191.0913832,
+    "seen": 1797129593.5619607,
+    "ast_hash": "e9fa22f631f622fc2c087dca9a3f6660",
+    "semantic_hash": ""
+  },
+  "tools/arenas/run/_boss6Layout.mjs": {
+    "mtime": 1797128478.1439154,
+    "seen": 1797129593.561963,
+    "ast_hash": "d5361252bb9fde4db518ae812bbf7a13",
+    "semantic_hash": ""
+  },
+  "tools/arenas/run/_boss6Models.mjs": {
+    "mtime": 1797129358.4466076,
+    "seen": 1797129593.5619643,
+    "ast_hash": "6c45df596d02b9e49c13bed5989db852",
+    "semantic_hash": ""
+  },
+  "tools/arenas/run/boss6.mjs": {
+    "mtime": 1797129295.9823458,
+    "seen": 1797129593.562134,
+    "ast_hash": "876d8aa2da76a7aac3f0ff353c08b4ab",
+    "semantic_hash": ""
+  },
+  "tools/blender/twin.py": {
+    "mtime": 1797127238.702718,
+    "seen": 1797129593.5622907,
+    "ast_hash": "c8d003e4e82cda9d21a8e0400113b657",
+    "semantic_hash": ""
+  },
+  "tools/screens/boss6Shots.mjs": {
+    "mtime": 1797128649.4646337,
+    "seen": 1797129593.5624187,
+    "ast_hash": "44a5228f5cd62f519c91c11969bca6b1",
+    "semantic_hash": ""
+  },
+  "tools/screens/twinShots.mjs": {
+    "mtime": 1797127700.0684724,
+    "seen": 1797129593.562462,
+    "ast_hash": "e0b9ce8ff5c97b7a36b32f5d7018f7ca",
+    "semantic_hash": ""
+  },
+  "tools/textures/cave.py": {
+    "mtime": 1797126956.5389104,
+    "seen": 1797129593.5625012,
+    "ast_hash": "bd3fdb9864e6d5dc4e0a8947435518ca",
+    "semantic_hash": ""
+  },
+  "tools/textures/caveTextures.py": {
+    "mtime": 1797127728.3684933,
+    "seen": 1797129593.5625024,
+    "ast_hash": "0c2bec06e3edbc623ef5ffdafe00cbb1",
+    "semantic_hash": ""
+  },
+  "docs/maps/boss6.md": {
+    "mtime": 1797129437.3180914,
+    "seen": 1797129593.5628202,
+    "ast_hash": "264887eb8958358fad4014aea2a65d22",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v10/01-spawn.png": {
+    "mtime": 1797128398.7961905,
+    "seen": 1797129593.5635085,
+    "ast_hash": "27114759d62fcb8b1a8172f4de5c4b75",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v10/02-center-north-base.png": {
+    "mtime": 1797128399.3179002,
+    "seen": 1797129593.5635102,
+    "ast_hash": "685bf08a9d210f1d52380bd85088ba6f",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v10/03-center-west.png": {
+    "mtime": 1797128399.837638,
+    "seen": 1797129593.5635116,
+    "ast_hash": "743dc6fed115f77a3394625c7165e1e0",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v10/04-center-east.png": {
+    "mtime": 1797128400.37953,
+    "seen": 1797129593.5635133,
+    "ast_hash": "c40e81bfa3a0affb9797b7b7a8b0bb84",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v10/05-north-south-tunnel.png": {
+    "mtime": 1797128400.895425,
+    "seen": 1797129593.5635152,
+    "ast_hash": "e3608771ebef437c7bd8309253f59c91",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v10/06-ceiling.png": {
+    "mtime": 1797128401.4395473,
+    "seen": 1797129593.5635164,
+    "ast_hash": "e171cca543b11f3660e51414cb61d9d5",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v10/07-ceiling-wall.png": {
+    "mtime": 1797128401.9858289,
+    "seen": 1797129593.563518,
+    "ast_hash": "cf7fff2c17f5c522d5139d23f2d8af95",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v10/08-base-desks.png": {
+    "mtime": 1797128402.511455,
+    "seen": 1797129593.5635192,
+    "ast_hash": "234f8891c7a97651266c393511ff0b4c",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v10/09-base-close.png": {
+    "mtime": 1797128403.018139,
+    "seen": 1797129593.563521,
+    "ast_hash": "1749d6b348b4263ee2384a02b0a7ab0d",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v10/10-depot-west.png": {
+    "mtime": 1797128403.5602345,
+    "seen": 1797129593.5635223,
+    "ast_hash": "7020134e6f4672a65871ce7566a06e95",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v10/11-workshop-east.png": {
+    "mtime": 1797128404.0732732,
+    "seen": 1797129593.5635235,
+    "ast_hash": "ffed350048d1ae7bb60a9010a6a6e1fe",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v10/12-crack-pool.png": {
+    "mtime": 1797128404.6139174,
+    "seen": 1797129593.5635252,
+    "ast_hash": "a949113e8e58e03c320c40d75b195698",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v10/13-corner-ne.png": {
+    "mtime": 1797128405.162181,
+    "seen": 1797129593.5635264,
+    "ast_hash": "3fbeab96298a388d2f503ef304f6812a",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v10/14-low-wide.png": {
+    "mtime": 1797128405.6684656,
+    "seen": 1797129593.5635278,
+    "ast_hash": "8a26b1d6567664ea163d327a9d93e3c2",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v10/15-tunnel.png": {
+    "mtime": 1797128406.123029,
+    "seen": 1797129593.5635295,
+    "ast_hash": "279e92a1cd35889eacced293d9997892",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v10/20-boss.png": {
+    "mtime": 1797128408.965399,
+    "seen": 1797129593.5635307,
+    "ast_hash": "91f5f294ec3f32f61abf8fd627a5d8d3",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v11/01-spawn.png": {
+    "mtime": 1797128514.7575688,
+    "seen": 1797129593.5635333,
+    "ast_hash": "c5f2de6ed5612b399d10d4691d427a6b",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v11/02-center-north-base.png": {
+    "mtime": 1797128515.3072088,
+    "seen": 1797129593.5635345,
+    "ast_hash": "ba4bf147ba3a1e5eaed98e2b026cef8b",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v11/03-center-west.png": {
+    "mtime": 1797128515.848884,
+    "seen": 1797129593.5635362,
+    "ast_hash": "a7131e91f5d798243f613738bbd32fee",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v11/04-center-east.png": {
+    "mtime": 1797128516.3792548,
+    "seen": 1797129593.5635376,
+    "ast_hash": "ffa629950d594ded533f0376b5cc85cc",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v11/05-north-south-tunnel.png": {
+    "mtime": 1797128516.8921793,
+    "seen": 1797129593.5635395,
+    "ast_hash": "22910c361fa49c6d8db965e54cabfd05",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v11/06-ceiling.png": {
+    "mtime": 1797128517.4387906,
+    "seen": 1797129593.563541,
+    "ast_hash": "a664a0e1b2f298ffdc168de39177ba62",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v11/07-ceiling-wall.png": {
+    "mtime": 1797128517.9901984,
+    "seen": 1797129593.5635426,
+    "ast_hash": "868dfb85e3d371292a4bbecca74909cc",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v11/08-base-desks.png": {
+    "mtime": 1797128518.515596,
+    "seen": 1797129593.5635443,
+    "ast_hash": "32a1dccd92b7ccd5e65196a56f34f823",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v11/09-base-close.png": {
+    "mtime": 1797128519.018279,
+    "seen": 1797129593.5635462,
+    "ast_hash": "93e07f17b492f636015b2ae995b33a94",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v11/10-depot-west.png": {
+    "mtime": 1797128519.5719957,
+    "seen": 1797129593.5635474,
+    "ast_hash": "c7c1d950cf3673622c4185958883569b",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v11/11-workshop-east.png": {
+    "mtime": 1797128520.0939958,
+    "seen": 1797129593.5635486,
+    "ast_hash": "e7b69e65902586946b97023d39e0b450",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v11/12-crack-pool.png": {
+    "mtime": 1797128520.6281705,
+    "seen": 1797129593.5635502,
+    "ast_hash": "cb6be20f55edadcdb6fad8f57f7544a9",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v11/13-corner-ne.png": {
+    "mtime": 1797128521.179857,
+    "seen": 1797129593.5635521,
+    "ast_hash": "9596d9aef622112fe77d4086a91f6492",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v11/14-low-wide.png": {
+    "mtime": 1797128521.6907213,
+    "seen": 1797129593.5635538,
+    "ast_hash": "29694207279f07b9c96fd16e40023aee",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v11/15-tunnel.png": {
+    "mtime": 1797128522.1558187,
+    "seen": 1797129593.5635552,
+    "ast_hash": "0fcb8665fd0a206fb98d4054d498ca97",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v11/16-pool-close.png": {
+    "mtime": 1797128522.6699195,
+    "seen": 1797129593.563557,
+    "ast_hash": "af700c965c9320ec0d7f288c432f334f",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v11/17-promo-base.png": {
+    "mtime": 1797128523.1977468,
+    "seen": 1797129593.5635583,
+    "ast_hash": "6732ac3b57c5dcb1fa08badacf70495a",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v11/20-boss.png": {
+    "mtime": 1797128526.0599563,
+    "seen": 1797129593.5635598,
+    "ast_hash": "cf6b1c290ed2d528ed2bfc6cb07dabe4",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v12/01-spawn.png": {
+    "mtime": 1797128607.342128,
+    "seen": 1797129593.5635612,
+    "ast_hash": "30d6e776fb8e28f159966ce0a0adfa8c",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v12/02-center-north-base.png": {
+    "mtime": 1797128607.8643677,
+    "seen": 1797129593.5635624,
+    "ast_hash": "5c01411e25c9181689e960808fcc3f57",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v12/03-center-west.png": {
+    "mtime": 1797128608.385691,
+    "seen": 1797129593.5635638,
+    "ast_hash": "0b558e190f288db490969435af5f6dc9",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v12/04-center-east.png": {
+    "mtime": 1797128608.9242084,
+    "seen": 1797129593.563565,
+    "ast_hash": "8e92ebf2fe142390a9c7292fae78a44f",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v12/05-north-south-tunnel.png": {
+    "mtime": 1797128609.4387043,
+    "seen": 1797129593.5635672,
+    "ast_hash": "ccad7224f7f7cb45e427ba46d3fa65e9",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v12/06-ceiling.png": {
+    "mtime": 1797128609.9838412,
+    "seen": 1797129593.5635686,
+    "ast_hash": "3e05425ab36f84879d8451f880135877",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v12/07-ceiling-wall.png": {
+    "mtime": 1797128610.531694,
+    "seen": 1797129593.5635707,
+    "ast_hash": "773dbbd51dc179da6508b0a3c057a665",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v12/08-base-desks.png": {
+    "mtime": 1797128611.0452971,
+    "seen": 1797129593.5635724,
+    "ast_hash": "4441ddb1710cc33d2f8ddf79121f0efb",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v12/09-base-close.png": {
+    "mtime": 1797128611.5608628,
+    "seen": 1797129593.563574,
+    "ast_hash": "1fe03d5c771bb48b7dcaab54bbb56014",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v12/10-depot-west.png": {
+    "mtime": 1797128612.1020186,
+    "seen": 1797129593.5635753,
+    "ast_hash": "e3175fba35ddda2b576bc2996705698e",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v12/11-workshop-east.png": {
+    "mtime": 1797128612.623843,
+    "seen": 1797129593.563577,
+    "ast_hash": "35a20b04729ba95066a1dd1c583ae85e",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v12/12-crack-pool.png": {
+    "mtime": 1797128613.1690607,
+    "seen": 1797129593.5635781,
+    "ast_hash": "6129febff7860c4ba96b606151ba86f2",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v12/13-corner-ne.png": {
+    "mtime": 1797128613.7213397,
+    "seen": 1797129593.5635793,
+    "ast_hash": "89c3cc23c9ed60fa4a3b3aacfd86046d",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v12/14-low-wide.png": {
+    "mtime": 1797128614.2431917,
+    "seen": 1797129593.563581,
+    "ast_hash": "540eb3d4b8acd5bf91aa6205e5b960e6",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v12/15-tunnel.png": {
+    "mtime": 1797128614.7015736,
+    "seen": 1797129593.5635827,
+    "ast_hash": "47cab035ebc1fedfb4e09c121d8f3ff9",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v12/16-pool-close.png": {
+    "mtime": 1797128615.2168503,
+    "seen": 1797129593.563584,
+    "ast_hash": "9852bb2fcdedd401ccbdfbefe6bbb691",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v12/17-promo-base.png": {
+    "mtime": 1797128615.739853,
+    "seen": 1797129593.5635855,
+    "ast_hash": "00f48b15cb256e49ae11367e485e8e63",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v12/20-boss.png": {
+    "mtime": 1797128618.592686,
+    "seen": 1797129593.5635872,
+    "ast_hash": "1284701f10ec745d6f60df7dcc1735e7",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v13/18-tarp-close.png": {
+    "mtime": 1797128665.7601707,
+    "seen": 1797129593.5635889,
+    "ast_hash": "ea332081b119d46f8a816d6e9f3f2403",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v14/01-spawn.png": {
+    "mtime": 1797128736.948787,
+    "seen": 1797129593.56359,
+    "ast_hash": "851c2440243ff04a1ae0d263f3ddd00f",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v14/02-center-north-base.png": {
+    "mtime": 1797128737.4807432,
+    "seen": 1797129593.5635917,
+    "ast_hash": "48587b8a7b38df8a6aef73e732562650",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v14/03-center-west.png": {
+    "mtime": 1797128738.013356,
+    "seen": 1797129593.5635934,
+    "ast_hash": "c89085fe2cc8c5480dd717316d8ca952",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v14/04-center-east.png": {
+    "mtime": 1797128738.543377,
+    "seen": 1797129593.563595,
+    "ast_hash": "2afe126fa675ecc434d10d5ece5e8b53",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v14/05-north-south-tunnel.png": {
+    "mtime": 1797128739.0673842,
+    "seen": 1797129593.5635967,
+    "ast_hash": "aaea071c0d7277c103b9576423834990",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v14/06-ceiling.png": {
+    "mtime": 1797128739.6155035,
+    "seen": 1797129593.5635986,
+    "ast_hash": "afd0c9397ee8029f8c98cbfa4e271a33",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v14/07-ceiling-wall.png": {
+    "mtime": 1797128740.1638825,
+    "seen": 1797129593.5636,
+    "ast_hash": "b06796a230f8a5ebfcc9fe864ebc52d2",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v14/08-base-desks.png": {
+    "mtime": 1797128740.6889386,
+    "seen": 1797129593.563602,
+    "ast_hash": "8fc334a8fa159e8f4f26e668649d17d6",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v14/09-base-close.png": {
+    "mtime": 1797128741.1879404,
+    "seen": 1797129593.5636032,
+    "ast_hash": "3115033ae43bbc6b449da16bb7aa9bd1",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v14/10-depot-west.png": {
+    "mtime": 1797128741.7465215,
+    "seen": 1797129593.5636048,
+    "ast_hash": "19904573a4199a0ad456482f9fe6a9c7",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v14/11-workshop-east.png": {
+    "mtime": 1797128742.2708988,
+    "seen": 1797129593.5636063,
+    "ast_hash": "2df7e321531b4feefa320b357f210cf9",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v14/12-crack-pool.png": {
+    "mtime": 1797128742.8021297,
+    "seen": 1797129593.5636082,
+    "ast_hash": "80e7c3c335f21e080a55a96c865fa87e",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v14/13-corner-ne.png": {
+    "mtime": 1797128743.3509989,
+    "seen": 1797129593.5636094,
+    "ast_hash": "8909ad3576c659fb93f38f2f43fb0853",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v14/14-low-wide.png": {
+    "mtime": 1797128743.8637254,
+    "seen": 1797129593.5636106,
+    "ast_hash": "b84f4485405ba909be612d2d1b284748",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v14/15-tunnel.png": {
+    "mtime": 1797128744.3296275,
+    "seen": 1797129593.5636122,
+    "ast_hash": "eead123b63a4885fe6225a5809feae34",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v14/16-pool-close.png": {
+    "mtime": 1797128744.8262486,
+    "seen": 1797129593.5636141,
+    "ast_hash": "ead1db4b1b5e4ab5cc9bc6ca33e27bb3",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v14/17-promo-base.png": {
+    "mtime": 1797128745.3353543,
+    "seen": 1797129593.5636158,
+    "ast_hash": "10c7ac75b2e04ac62ba7d19c0d615c97",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v14/18-tarp-close.png": {
+    "mtime": 1797128745.900583,
+    "seen": 1797129593.5636172,
+    "ast_hash": "ff29ff3c02dffa3454d48eed4fe34a91",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v14/20-boss.png": {
+    "mtime": 1797128748.7347426,
+    "seen": 1797129593.5636187,
+    "ast_hash": "33e9dce5db05ebe584da8cd30e03011e",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v15/01-spawn.png": {
+    "mtime": 1797128819.5833004,
+    "seen": 1797129593.56362,
+    "ast_hash": "91b1d58baedd5a1882270cce0b44e7be",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v15/02-center-north-base.png": {
+    "mtime": 1797128820.1208153,
+    "seen": 1797129593.5636215,
+    "ast_hash": "f63ab1d0ebe7e6d6e455c0f81d24b13a",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v15/03-center-west.png": {
+    "mtime": 1797128820.6604974,
+    "seen": 1797129593.5636232,
+    "ast_hash": "e69f034a6d8e39f37fa79d72c1761d4c",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v15/04-center-east.png": {
+    "mtime": 1797128821.2177567,
+    "seen": 1797129593.5636246,
+    "ast_hash": "4de9ae352cfc8e2444d78fa9e313a5e5",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v15/05-north-south-tunnel.png": {
+    "mtime": 1797128821.731211,
+    "seen": 1797129593.5636263,
+    "ast_hash": "8462160c89656a2b1f5bc8dc41edcb36",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v15/06-ceiling.png": {
+    "mtime": 1797128822.2725432,
+    "seen": 1797129593.5636277,
+    "ast_hash": "26026f0441fd86785cd044b8cd41e0a5",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v15/07-ceiling-wall.png": {
+    "mtime": 1797128822.8232622,
+    "seen": 1797129593.5636294,
+    "ast_hash": "6672608936e1f259ec15090093858476",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v15/08-base-desks.png": {
+    "mtime": 1797128823.3531334,
+    "seen": 1797129593.5636308,
+    "ast_hash": "4bf20298b1dfd4336fdcfefea6b2e861",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v15/09-base-close.png": {
+    "mtime": 1797128823.8511448,
+    "seen": 1797129593.563632,
+    "ast_hash": "245aef9e60f07c388ecf23a72b2ba592",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v15/10-depot-west.png": {
+    "mtime": 1797128824.3945487,
+    "seen": 1797129593.5636337,
+    "ast_hash": "bf78e9d46a62a7e330e3e92d5878a1d3",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v15/11-workshop-east.png": {
+    "mtime": 1797128824.9139507,
+    "seen": 1797129593.5636353,
+    "ast_hash": "f0df76ffec599b4c878dabaa5191e803",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v15/12-crack-pool.png": {
+    "mtime": 1797128825.4306056,
+    "seen": 1797129593.5636373,
+    "ast_hash": "c216461674131b9d11d7ce2be247a690",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v15/13-corner-ne.png": {
+    "mtime": 1797128825.97917,
+    "seen": 1797129593.5636394,
+    "ast_hash": "a44490f3b4e3e8b97288e3ac81bfd33f",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v15/14-low-wide.png": {
+    "mtime": 1797128826.4951527,
+    "seen": 1797129593.5636406,
+    "ast_hash": "daabb1d149ce414e8885eb78fa065373",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v15/15-tunnel.png": {
+    "mtime": 1797128826.9569714,
+    "seen": 1797129593.5636423,
+    "ast_hash": "1f578b4614206c3b69fbed1460ce9708",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v15/16-pool-close.png": {
+    "mtime": 1797128827.4585233,
+    "seen": 1797129593.563644,
+    "ast_hash": "b3ee85b607e13b65c53bbcbc4ef681d5",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v15/17-promo-base.png": {
+    "mtime": 1797128827.9843943,
+    "seen": 1797129593.5636456,
+    "ast_hash": "f537f1d04cf0e6eaeada31daeaecdc2b",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v15/18-tarp-close.png": {
+    "mtime": 1797128828.5294633,
+    "seen": 1797129593.563647,
+    "ast_hash": "43e05bca4b9276fb46d121fbe9fd9031",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v15/20-boss.png": {
+    "mtime": 1797128831.3615115,
+    "seen": 1797129593.5636482,
+    "ast_hash": "3f65384a0edbc7b48957529ba5849d61",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v16/01-spawn.png": {
+    "mtime": 1797129327.6082802,
+    "seen": 1797129593.56365,
+    "ast_hash": "b148079dabfef25a2fcfd0628082b9c6",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v16/02-center-north-base.png": {
+    "mtime": 1797129328.1474552,
+    "seen": 1797129593.563651,
+    "ast_hash": "9473e130cf6f2eb1c4156443c9c6746b",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v16/03-center-west.png": {
+    "mtime": 1797129328.6785493,
+    "seen": 1797129593.5636525,
+    "ast_hash": "ddf1652260af49b1ea3757b3143a5e30",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v16/04-center-east.png": {
+    "mtime": 1797129329.214375,
+    "seen": 1797129593.5636542,
+    "ast_hash": "d855dba57d31c725ac5b7bcf852a3f15",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v16/05-north-south-tunnel.png": {
+    "mtime": 1797129329.749153,
+    "seen": 1797129593.5636554,
+    "ast_hash": "bb6788a7a621ecc5665078bbf6d18bae",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v16/06-ceiling.png": {
+    "mtime": 1797129330.2828314,
+    "seen": 1797129593.563657,
+    "ast_hash": "32a0cde87b003d22d07eae7bad494d1e",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v16/07-ceiling-wall.png": {
+    "mtime": 1797129330.8040452,
+    "seen": 1797129593.5636585,
+    "ast_hash": "805abba0db01e78b7a77ca5822a25399",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v16/08-base-desks.png": {
+    "mtime": 1797129331.3642921,
+    "seen": 1797129593.5636601,
+    "ast_hash": "3282b2c267086c63c839b50b5a6d369a",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v16/09-base-close.png": {
+    "mtime": 1797129331.8974357,
+    "seen": 1797129593.5636618,
+    "ast_hash": "23cc022dfca7e74486184ac35fbdafba",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v16/10-depot-west.png": {
+    "mtime": 1797129332.452494,
+    "seen": 1797129593.5636632,
+    "ast_hash": "2f1cad7792a405b72b65c04d82b3334a",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v16/11-workshop-east.png": {
+    "mtime": 1797129332.962588,
+    "seen": 1797129593.563665,
+    "ast_hash": "d14e1825f2472b9d0be9f77a1ef34588",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v16/12-crack-pool.png": {
+    "mtime": 1797129333.495914,
+    "seen": 1797129593.5636663,
+    "ast_hash": "9a37ba183dcac7677ce21f955fee6d85",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v16/13-corner-ne.png": {
+    "mtime": 1797129334.032982,
+    "seen": 1797129593.563668,
+    "ast_hash": "59de39ed9bd119ebdbc8f3bed57a59f1",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v16/14-low-wide.png": {
+    "mtime": 1797129334.5461392,
+    "seen": 1797129593.5636694,
+    "ast_hash": "b961f36c693d820d812f10a02f50a3c3",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v16/15-tunnel.png": {
+    "mtime": 1797129334.9986682,
+    "seen": 1797129593.563671,
+    "ast_hash": "e3d6084d74fe9d277adc19c07af02f94",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v16/16-pool-close.png": {
+    "mtime": 1797129335.5137613,
+    "seen": 1797129593.563673,
+    "ast_hash": "dbc3ce3ad1f8acaee0b8a7ade70fbc36",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v16/17-promo-base.png": {
+    "mtime": 1797129336.067027,
+    "seen": 1797129593.5636747,
+    "ast_hash": "4c2efdcc0288da1ed3c7f6e79d4e8ad3",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v16/18-tarp-close.png": {
+    "mtime": 1797129336.5767527,
+    "seen": 1797129593.5636764,
+    "ast_hash": "7bdf6f391f350be8397d953550360496",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v16/20-boss.png": {
+    "mtime": 1797129339.412768,
+    "seen": 1797129593.5636778,
+    "ast_hash": "42d5f74ce9640df29f71c77cd639566a",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v1/01-spawn.png": {
+    "mtime": 1797127256.3899322,
+    "seen": 1797129593.5636795,
+    "ast_hash": "bf3b8db6c29e6d0097f645b13f5ca9d9",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v1/02-center-north-base.png": {
+    "mtime": 1797127256.8531778,
+    "seen": 1797129593.5636806,
+    "ast_hash": "b0059453575ee054ad7dd80f4146484b",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v1/03-center-west.png": {
+    "mtime": 1797127257.3123593,
+    "seen": 1797129593.5636823,
+    "ast_hash": "e7eda756501e0b1e7df0322b7e5ba8bb",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v1/04-center-east.png": {
+    "mtime": 1797127257.7633948,
+    "seen": 1797129593.5636835,
+    "ast_hash": "d7378ce619abefb4b67138e81e1e77a2",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v1/05-north-south-tunnel.png": {
+    "mtime": 1797127258.2165163,
+    "seen": 1797129593.5636857,
+    "ast_hash": "9cedf6c480a493e6afda7b34c37f99a4",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v1/06-ceiling.png": {
+    "mtime": 1797127258.6609733,
+    "seen": 1797129593.5636873,
+    "ast_hash": "5ea6d9f41aa28902a2376f2034fa72d1",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v1/07-ceiling-wall.png": {
+    "mtime": 1797127259.1055033,
+    "seen": 1797129593.5636888,
+    "ast_hash": "5b9e6cfd9775414e4d44bd810282ffa4",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v1/08-base-desks.png": {
+    "mtime": 1797127259.5800662,
+    "seen": 1797129593.5636902,
+    "ast_hash": "7fdcae5d32df7287a9c2e4b2696057a0",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v1/09-base-close.png": {
+    "mtime": 1797127260.050917,
+    "seen": 1797129593.5636919,
+    "ast_hash": "ec28c0fa4a698a2c76b1b1cadb19875b",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v1/10-depot-west.png": {
+    "mtime": 1797127260.5416293,
+    "seen": 1797129593.5636935,
+    "ast_hash": "92a5059fd594b9d357447e80b14f85df",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v1/11-workshop-east.png": {
+    "mtime": 1797127261.019374,
+    "seen": 1797129593.5636952,
+    "ast_hash": "09801528a2cd395333b632a824d79327",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v1/12-crack-pool.png": {
+    "mtime": 1797127261.475562,
+    "seen": 1797129593.5636966,
+    "ast_hash": "ca143e7e21f2d72e3d94b265392b82d5",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v1/13-corner-ne.png": {
+    "mtime": 1797127261.94883,
+    "seen": 1797129593.5636978,
+    "ast_hash": "f626eca8f9991b9f7bad5cb15574c4b1",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v1/14-low-wide.png": {
+    "mtime": 1797127262.424968,
+    "seen": 1797129593.5636995,
+    "ast_hash": "6579038d4028a40ac9b2c3c99cfb071a",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v1/15-tunnel.png": {
+    "mtime": 1797127262.8733711,
+    "seen": 1797129593.563701,
+    "ast_hash": "dfdda36cf8f38d6b767f9e1d483705e7",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v1/20-boss.png": {
+    "mtime": 1797127265.640571,
+    "seen": 1797129593.5637023,
+    "ast_hash": "7be3aaf7d046637bf04e6f31959a9e14",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v2/01-spawn.png": {
+    "mtime": 1797127528.8390174,
+    "seen": 1797129593.5637038,
+    "ast_hash": "4edce75476cf3d8278a0fc698a7100c8",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v2/02-center-north-base.png": {
+    "mtime": 1797127529.3253293,
+    "seen": 1797129593.5637052,
+    "ast_hash": "60043931a5854795b9723e4cf726acd0",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v2/03-center-west.png": {
+    "mtime": 1797127529.8164,
+    "seen": 1797129593.5637069,
+    "ast_hash": "51732043b20fef4ca4674d5ad8047ce7",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v2/04-center-east.png": {
+    "mtime": 1797127530.3026857,
+    "seen": 1797129593.5637088,
+    "ast_hash": "1c8245e7c0975b6e2d14fb0d68594104",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v2/05-north-south-tunnel.png": {
+    "mtime": 1797127530.7838347,
+    "seen": 1797129593.5637102,
+    "ast_hash": "3c472c8f338ad4910725d9c8e42942cb",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v2/06-ceiling.png": {
+    "mtime": 1797127531.2494423,
+    "seen": 1797129593.5637114,
+    "ast_hash": "83c666cec3d468f219aac306b9834470",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v2/07-ceiling-wall.png": {
+    "mtime": 1797127531.7243874,
+    "seen": 1797129593.5637133,
+    "ast_hash": "8a556d0de421ed98e9aea5b957ec1c4f",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v2/08-base-desks.png": {
+    "mtime": 1797127532.2185822,
+    "seen": 1797129593.5637147,
+    "ast_hash": "410d607704a17acd9a75e00be6432725",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v2/09-base-close.png": {
+    "mtime": 1797127532.7088811,
+    "seen": 1797129593.5637167,
+    "ast_hash": "3b66966d8e927681c5bf4ff0078972ad",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v2/10-depot-west.png": {
+    "mtime": 1797127533.1910527,
+    "seen": 1797129593.5637178,
+    "ast_hash": "68c3ab07c74a63c7d4f7541a5f530898",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v2/11-workshop-east.png": {
+    "mtime": 1797127533.6965802,
+    "seen": 1797129593.5637197,
+    "ast_hash": "4cc1277b9a373a2aa2088ab061512474",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v2/12-crack-pool.png": {
+    "mtime": 1797127534.1807623,
+    "seen": 1797129593.5637207,
+    "ast_hash": "7f7856c5d8ff32b61dfef3625d1fd8c1",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v2/13-corner-ne.png": {
+    "mtime": 1797127534.6684558,
+    "seen": 1797129593.5637226,
+    "ast_hash": "6eae46c6f0e2dd88ba6806cfad0af88e",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v2/14-low-wide.png": {
+    "mtime": 1797127535.137986,
+    "seen": 1797129593.563724,
+    "ast_hash": "cc50bae4e4d427051869d3cd02556b77",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v2/15-tunnel.png": {
+    "mtime": 1797127535.562515,
+    "seen": 1797129593.5637257,
+    "ast_hash": "1ea8ff0fa97c2f7bddfb81d8c997b688",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v2/20-boss.png": {
+    "mtime": 1797127538.3548236,
+    "seen": 1797129593.5637274,
+    "ast_hash": "9a0a1f9007bbb2be4a3d1114601ebdeb",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v3/01-spawn.png": {
+    "mtime": 1797127689.4757502,
+    "seen": 1797129593.5637288,
+    "ast_hash": "2bb6903a8bbf777159b6b3583a55a282",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v3/02-center-north-base.png": {
+    "mtime": 1797127690.0270839,
+    "seen": 1797129593.5637302,
+    "ast_hash": "d4e181899d34339d5f2b3c64195f98ad",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v3/03-center-west.png": {
+    "mtime": 1797127690.5368888,
+    "seen": 1797129593.5637314,
+    "ast_hash": "d72a7c66625e77fdd2004e0d3a78e969",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v3/04-center-east.png": {
+    "mtime": 1797127691.0451815,
+    "seen": 1797129593.5637333,
+    "ast_hash": "5d73062201f8b50c83a37891a319677a",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v3/05-north-south-tunnel.png": {
+    "mtime": 1797127691.5251315,
+    "seen": 1797129593.563735,
+    "ast_hash": "86c77c32c96ff95210aca60c9bf50a41",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v3/06-ceiling.png": {
+    "mtime": 1797127692.0019526,
+    "seen": 1797129593.563737,
+    "ast_hash": "c8d85ec1e2e3e363245101c3f62e6144",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v3/07-ceiling-wall.png": {
+    "mtime": 1797127692.5161982,
+    "seen": 1797129593.5637386,
+    "ast_hash": "00f9f233b65aafb262bf9f298b3e8d49",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v3/08-base-desks.png": {
+    "mtime": 1797127693.0135987,
+    "seen": 1797129593.5637395,
+    "ast_hash": "26706ce0512c76c71fa8dddf65d23365",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v3/09-base-close.png": {
+    "mtime": 1797127693.5461051,
+    "seen": 1797129593.5637414,
+    "ast_hash": "3dc62419e5473687d56b2cc6f989b5bb",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v3/10-depot-west.png": {
+    "mtime": 1797127694.058883,
+    "seen": 1797129593.5637426,
+    "ast_hash": "7a72e5b49e35bd4f01c01514d69ee56b",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v3/11-workshop-east.png": {
+    "mtime": 1797127694.56796,
+    "seen": 1797129593.563744,
+    "ast_hash": "de8e69252007578c41fcc7cf361a161c",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v3/12-crack-pool.png": {
+    "mtime": 1797127695.0790625,
+    "seen": 1797129593.5637453,
+    "ast_hash": "57627c9ed93a0f37eb10828de179f563",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v3/13-corner-ne.png": {
+    "mtime": 1797127695.5916939,
+    "seen": 1797129593.563747,
+    "ast_hash": "d7f91557389701566847e42650673799",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v3/14-low-wide.png": {
+    "mtime": 1797127696.077736,
+    "seen": 1797129593.5637481,
+    "ast_hash": "218575c39b7adafbadaa2249168de375",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v3/15-tunnel.png": {
+    "mtime": 1797127696.5079157,
+    "seen": 1797129593.5637493,
+    "ast_hash": "ee3f674f25dfa3f048e3da75261aa198",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v3/20-boss.png": {
+    "mtime": 1797127699.3259616,
+    "seen": 1797129593.563751,
+    "ast_hash": "433e0fbdf3677a5951142bff9257486b",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v4/01-spawn.png": {
+    "mtime": 1797127751.756782,
+    "seen": 1797129593.5637522,
+    "ast_hash": "519821e206174a0b7606dda9a761a306",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v4/02-center-north-base.png": {
+    "mtime": 1797127752.3048072,
+    "seen": 1797129593.5637534,
+    "ast_hash": "4d5ba1add1a517e829ac76097b445678",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v4/03-center-west.png": {
+    "mtime": 1797127752.8551562,
+    "seen": 1797129593.563755,
+    "ast_hash": "0118e9ffe34e9b9620da020092479280",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v4/04-center-east.png": {
+    "mtime": 1797127753.406392,
+    "seen": 1797129593.5637565,
+    "ast_hash": "4dea0ba17362f14a46d1e2d5efa75b47",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v4/05-north-south-tunnel.png": {
+    "mtime": 1797127753.947315,
+    "seen": 1797129593.5637581,
+    "ast_hash": "bc1f0d9e619627b18c896099066ff1c2",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v4/06-ceiling.png": {
+    "mtime": 1797127754.4955552,
+    "seen": 1797129593.56376,
+    "ast_hash": "84ff914f873936181bf116cefc322f35",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v4/07-ceiling-wall.png": {
+    "mtime": 1797127755.0762198,
+    "seen": 1797129593.5637622,
+    "ast_hash": "b29c2dca834bf9220f3a431b0e010a97",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v4/08-base-desks.png": {
+    "mtime": 1797127755.6395247,
+    "seen": 1797129593.5637639,
+    "ast_hash": "ad37c3cd5a6445d989c151eee4bd4cf9",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v4/09-base-close.png": {
+    "mtime": 1797127756.2045252,
+    "seen": 1797129593.563766,
+    "ast_hash": "88e573b70ac3b1aa28cf8dbfc390e48b",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v4/10-depot-west.png": {
+    "mtime": 1797127756.7817109,
+    "seen": 1797129593.5637674,
+    "ast_hash": "83435bc866402f6d0296e42c8acf7284",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v4/11-workshop-east.png": {
+    "mtime": 1797127757.355695,
+    "seen": 1797129593.5637689,
+    "ast_hash": "9dcd75bccde84ec18eff8447bf23f90c",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v4/12-crack-pool.png": {
+    "mtime": 1797127757.9127645,
+    "seen": 1797129593.56377,
+    "ast_hash": "495b84a59f0c6921dc1e7e52a911d268",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v4/13-corner-ne.png": {
+    "mtime": 1797127758.472762,
+    "seen": 1797129593.5637717,
+    "ast_hash": "6f68fbf02027df00195ef323e44d7de2",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v4/14-low-wide.png": {
+    "mtime": 1797127759.0234933,
+    "seen": 1797129593.5637732,
+    "ast_hash": "78e4356efe881d8835388819a8f718e5",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v4/15-tunnel.png": {
+    "mtime": 1797127759.4928603,
+    "seen": 1797129593.563775,
+    "ast_hash": "56ba5b94233db6c8d9a93316eb39ef27",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v4/20-boss.png": {
+    "mtime": 1797127762.373845,
+    "seen": 1797129593.5637765,
+    "ast_hash": "89fc3eeddd0dffecd0619c002ecbc4a7",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v5/01-spawn.png": {
+    "mtime": 1797127889.0068216,
+    "seen": 1797129593.5637789,
+    "ast_hash": "0ff81697261fe62f5e014f1d76cab0fa",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v5/02-center-north-base.png": {
+    "mtime": 1797127889.5363681,
+    "seen": 1797129593.5637803,
+    "ast_hash": "e83963585b73e1873bc9759bbf2156f5",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v5/03-center-west.png": {
+    "mtime": 1797127890.0856204,
+    "seen": 1797129593.563782,
+    "ast_hash": "39ba33e40d79ddfd8acf5bac5f9fff03",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v5/04-center-east.png": {
+    "mtime": 1797127890.618237,
+    "seen": 1797129593.5637834,
+    "ast_hash": "ababcb0aa2bb4b217ed4b37a80b46bfa",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v5/05-north-south-tunnel.png": {
+    "mtime": 1797127891.1434255,
+    "seen": 1797129593.5637846,
+    "ast_hash": "e9cdbe1e30519ba2a770912ec596af04",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v5/06-ceiling.png": {
+    "mtime": 1797127891.6607177,
+    "seen": 1797129593.563786,
+    "ast_hash": "845c49156a214167790d8558b64e01dd",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v5/07-ceiling-wall.png": {
+    "mtime": 1797127892.209578,
+    "seen": 1797129593.5637872,
+    "ast_hash": "43b641b6d764fda5cc2c05c982fe6792",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v5/08-base-desks.png": {
+    "mtime": 1797127892.739783,
+    "seen": 1797129593.5637887,
+    "ast_hash": "712e2710a55da2a5c326b720da81683c",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v5/09-base-close.png": {
+    "mtime": 1797127893.2427037,
+    "seen": 1797129593.5637898,
+    "ast_hash": "b52cc1c6bc46fb87b4370977a280a660",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v5/10-depot-west.png": {
+    "mtime": 1797127893.793448,
+    "seen": 1797129593.563791,
+    "ast_hash": "2da4e672c4d6a8c400d7123565906387",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v5/11-workshop-east.png": {
+    "mtime": 1797127894.3350012,
+    "seen": 1797129593.5637925,
+    "ast_hash": "d05ea224522df90ebae0dda7ed749e43",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v5/12-crack-pool.png": {
+    "mtime": 1797127894.8690927,
+    "seen": 1797129593.563794,
+    "ast_hash": "75a05eabf01be658bb9e6336f2f277c1",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v5/13-corner-ne.png": {
+    "mtime": 1797127895.40591,
+    "seen": 1797129593.5637956,
+    "ast_hash": "8189f63fbfc4a1c47b96be1df56e6572",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v5/14-low-wide.png": {
+    "mtime": 1797127895.9377072,
+    "seen": 1797129593.563797,
+    "ast_hash": "f86d62959949baab4637db1d5bcc7efc",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v5/15-tunnel.png": {
+    "mtime": 1797127896.4185443,
+    "seen": 1797129593.5637984,
+    "ast_hash": "88ddefa5e9d92f4fa982cbd6323a82ef",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v5/20-boss.png": {
+    "mtime": 1797127899.2583919,
+    "seen": 1797129593.5638,
+    "ast_hash": "6b8a3753429b06eee4154d07583e885b",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v6/01-spawn.png": {
+    "mtime": 1797127964.0925794,
+    "seen": 1797129593.5638015,
+    "ast_hash": "c0f8c2a26e9a367f398820901aafaa45",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v6/02-center-north-base.png": {
+    "mtime": 1797127964.6382656,
+    "seen": 1797129593.563803,
+    "ast_hash": "64398ea77ea90acbe133a99bfdc0513b",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v6/03-center-west.png": {
+    "mtime": 1797127965.1895957,
+    "seen": 1797129593.5638044,
+    "ast_hash": "4d19ef29d9757b84d2888dafa822e476",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v6/04-center-east.png": {
+    "mtime": 1797127965.735062,
+    "seen": 1797129593.5638056,
+    "ast_hash": "43143ba539cdee9abbf71fd55e31a548",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v6/05-north-south-tunnel.png": {
+    "mtime": 1797127966.2539153,
+    "seen": 1797129593.5638075,
+    "ast_hash": "613106bc81da7b821a78bec290f58b09",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v6/06-ceiling.png": {
+    "mtime": 1797127966.7657793,
+    "seen": 1797129593.5638087,
+    "ast_hash": "4e6397d8c0255c8d633bdf954b7a3738",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v6/07-ceiling-wall.png": {
+    "mtime": 1797127967.3084905,
+    "seen": 1797129593.5638103,
+    "ast_hash": "8423b41213da99b27d7bebbf0edd0705",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v6/08-base-desks.png": {
+    "mtime": 1797127967.8307688,
+    "seen": 1797129593.5638115,
+    "ast_hash": "5e4d8ca273cd7d18561a9992a72ea975",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v6/09-base-close.png": {
+    "mtime": 1797127968.3337653,
+    "seen": 1797129593.5638137,
+    "ast_hash": "43bd6ac631815b2d1252200969247dfe",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v6/10-depot-west.png": {
+    "mtime": 1797127968.891238,
+    "seen": 1797129593.563815,
+    "ast_hash": "48c16137b1a6a7a341c1a6512fc4b502",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v6/11-workshop-east.png": {
+    "mtime": 1797127969.432768,
+    "seen": 1797129593.5638194,
+    "ast_hash": "444cf1e4bd29da889832a05f80c239c5",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v6/12-crack-pool.png": {
+    "mtime": 1797127969.9723754,
+    "seen": 1797129593.5638216,
+    "ast_hash": "72215242a22ecb3035b57ebe96915bbe",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v6/13-corner-ne.png": {
+    "mtime": 1797127970.5158381,
+    "seen": 1797129593.5638232,
+    "ast_hash": "d28c2396c891fe5df28a6c90b0d428d1",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v6/14-low-wide.png": {
+    "mtime": 1797127971.0331223,
+    "seen": 1797129593.5638247,
+    "ast_hash": "0a4074e94eddd450c2a1a8650b1c3bca",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v6/15-tunnel.png": {
+    "mtime": 1797127971.4966424,
+    "seen": 1797129593.5638263,
+    "ast_hash": "3d771f35ffe9eb984a2d2217e39fb44e",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v6/20-boss.png": {
+    "mtime": 1797127974.3252113,
+    "seen": 1797129593.563828,
+    "ast_hash": "44d1062101801ac41aa507f329cc8ef5",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v7/01-spawn.png": {
+    "mtime": 1797128020.254899,
+    "seen": 1797129593.5638292,
+    "ast_hash": "825e0eae55a08405fdf13a4f31970016",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v7/02-center-north-base.png": {
+    "mtime": 1797128020.7983332,
+    "seen": 1797129593.5638309,
+    "ast_hash": "c98e3e39f4f71d5bb14bf4b495ad58f2",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v7/03-center-west.png": {
+    "mtime": 1797128021.3469312,
+    "seen": 1797129593.5638323,
+    "ast_hash": "464bfe48d2be21c8102b5028ee8fd438",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v7/04-center-east.png": {
+    "mtime": 1797128021.8770485,
+    "seen": 1797129593.563834,
+    "ast_hash": "ca151ac254980631c00b7ec5566f4b1e",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v7/05-north-south-tunnel.png": {
+    "mtime": 1797128022.3899007,
+    "seen": 1797129593.5638354,
+    "ast_hash": "748d0d0b35003693acc62c4f8765408f",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v7/06-ceiling.png": {
+    "mtime": 1797128022.9342692,
+    "seen": 1797129593.5638373,
+    "ast_hash": "345f045411328fac71c9ec04c3015e35",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v7/07-ceiling-wall.png": {
+    "mtime": 1797128023.4624681,
+    "seen": 1797129593.5638387,
+    "ast_hash": "e5ef0108068bdd3faad1457e3bbaecf2",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v7/08-base-desks.png": {
+    "mtime": 1797128023.9807827,
+    "seen": 1797129593.56384,
+    "ast_hash": "36ffa42d02d6cb5277d9a377d3750c27",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v7/09-base-close.png": {
+    "mtime": 1797128024.4803529,
+    "seen": 1797129593.563841,
+    "ast_hash": "d80a71018b49be57a6037ffff492b89e",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v7/10-depot-west.png": {
+    "mtime": 1797128025.0357625,
+    "seen": 1797129593.5638423,
+    "ast_hash": "080d8939646cc66915a891ae631fa4d4",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v7/11-workshop-east.png": {
+    "mtime": 1797128025.5708447,
+    "seen": 1797129593.5638435,
+    "ast_hash": "1d84d6e3cd26492bca27d29fedfda005",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v7/12-crack-pool.png": {
+    "mtime": 1797128026.1130726,
+    "seen": 1797129593.563845,
+    "ast_hash": "86215d9a1730302a6800b0af847f8784",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v7/13-corner-ne.png": {
+    "mtime": 1797128026.6656723,
+    "seen": 1797129593.563846,
+    "ast_hash": "0d84c52917cafe027aa00fe73f5d66c9",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v7/14-low-wide.png": {
+    "mtime": 1797128027.1948712,
+    "seen": 1797129593.5638478,
+    "ast_hash": "56e24a9b437284a67fb4a2b635072894",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v7/15-tunnel.png": {
+    "mtime": 1797128027.6618645,
+    "seen": 1797129593.5638492,
+    "ast_hash": "c7620b7495aba7a2178a3c50fe964b90",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v7/20-boss.png": {
+    "mtime": 1797128030.4904354,
+    "seen": 1797129593.5638504,
+    "ast_hash": "4845998208d1b706c4d92974c11b8640",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v8/01-spawn.png": {
+    "mtime": 1797128086.617032,
+    "seen": 1797129593.5638518,
+    "ast_hash": "c382e246f0697977b60c1c399685e5cc",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v8/02-center-north-base.png": {
+    "mtime": 1797128087.1705043,
+    "seen": 1797129593.563853,
+    "ast_hash": "7522ffac6ba3919c7e8869a8a4784ab3",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v8/03-center-west.png": {
+    "mtime": 1797128087.7185633,
+    "seen": 1797129593.5638547,
+    "ast_hash": "a8b989388860ee448b083fed15e260b1",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v8/04-center-east.png": {
+    "mtime": 1797128088.247074,
+    "seen": 1797129593.563856,
+    "ast_hash": "5cabfa9090879eedae3b8423df28d5fd",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v8/05-north-south-tunnel.png": {
+    "mtime": 1797128088.7602203,
+    "seen": 1797129593.563857,
+    "ast_hash": "70e8f006068914f693b97bc688f675f3",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v8/06-ceiling.png": {
+    "mtime": 1797128089.3037972,
+    "seen": 1797129593.5638587,
+    "ast_hash": "af88564d85876764c95a40e61b26568d",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v8/07-ceiling-wall.png": {
+    "mtime": 1797128089.851549,
+    "seen": 1797129593.5638604,
+    "ast_hash": "cc60c90f813631e2f55612317549b75f",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v8/08-base-desks.png": {
+    "mtime": 1797128090.3744714,
+    "seen": 1797129593.5638618,
+    "ast_hash": "7b0a5858b43c740b9887b246f698288a",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v8/09-base-close.png": {
+    "mtime": 1797128090.8766477,
+    "seen": 1797129593.5638633,
+    "ast_hash": "e871f92e391fb51ec1b0337b1e764663",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v8/10-depot-west.png": {
+    "mtime": 1797128091.4349518,
+    "seen": 1797129593.5638652,
+    "ast_hash": "3335e1093c1b2378bed8051a4d1d3194",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v8/11-workshop-east.png": {
+    "mtime": 1797128091.9535294,
+    "seen": 1797129593.5638666,
+    "ast_hash": "e864e1917d57d42c2bc03c894cccaa72",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v8/12-crack-pool.png": {
+    "mtime": 1797128092.4725718,
+    "seen": 1797129593.5638678,
+    "ast_hash": "91d3d683effa8f12a4e512f824be7354",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v8/13-corner-ne.png": {
+    "mtime": 1797128093.0275533,
+    "seen": 1797129593.5638692,
+    "ast_hash": "35997c90ab451ddb4f7c4bfcc7afb442",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v8/14-low-wide.png": {
+    "mtime": 1797128093.5405705,
+    "seen": 1797129593.5638707,
+    "ast_hash": "05e04fad40fd35c3d2ca7553af8ffbd0",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v8/15-tunnel.png": {
+    "mtime": 1797128094.0083609,
+    "seen": 1797129593.5638723,
+    "ast_hash": "8d9f0fa10fbd7855daf8e8cf0a383966",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v8/20-boss.png": {
+    "mtime": 1797128096.8460007,
+    "seen": 1797129593.5638735,
+    "ast_hash": "be1c5180e0a9bf515b6322ce726b9e6c",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v9/01-spawn.png": {
+    "mtime": 1797128200.046799,
+    "seen": 1797129593.5638747,
+    "ast_hash": "c687fdd3030037ebe8e04aa17f1e4c3c",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v9/02-center-north-base.png": {
+    "mtime": 1797128200.5990224,
+    "seen": 1797129593.5638762,
+    "ast_hash": "966ba9e725eb0ef3976162ae1086bfb2",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v9/03-center-west.png": {
+    "mtime": 1797128201.136855,
+    "seen": 1797129593.5638773,
+    "ast_hash": "bdf871be4c8c389336edd5ce720d6315",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v9/04-center-east.png": {
+    "mtime": 1797128201.653683,
+    "seen": 1797129593.5638788,
+    "ast_hash": "347dcc1b0ad62e64c8eb73df91cd5408",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v9/05-north-south-tunnel.png": {
+    "mtime": 1797128202.16632,
+    "seen": 1797129593.5638802,
+    "ast_hash": "7af7a810758697be9cf70cee64e3777f",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v9/06-ceiling.png": {
+    "mtime": 1797128202.6959758,
+    "seen": 1797129593.5638816,
+    "ast_hash": "2c31de40ad9616dd7c90cc24e80c23cd",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v9/07-ceiling-wall.png": {
+    "mtime": 1797128203.246287,
+    "seen": 1797129593.563883,
+    "ast_hash": "8ad94e0ca0df7bb87f40c1dcdaab79a5",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v9/08-base-desks.png": {
+    "mtime": 1797128203.768724,
+    "seen": 1797129593.5638847,
+    "ast_hash": "f97f4216f7642c13a0973195e93f230c",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v9/09-base-close.png": {
+    "mtime": 1797128204.2773328,
+    "seen": 1797129593.563887,
+    "ast_hash": "a42bdea80b26b58350fb40fb970a2f88",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v9/10-depot-west.png": {
+    "mtime": 1797128204.832421,
+    "seen": 1797129593.5638883,
+    "ast_hash": "f96ab34a380322fc4bd3c6e6a8f7376b",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v9/11-workshop-east.png": {
+    "mtime": 1797128205.3524208,
+    "seen": 1797129593.5638895,
+    "ast_hash": "98f01f1fbe699b8bd647f76860b5b822",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v9/12-crack-pool.png": {
+    "mtime": 1797128205.8721848,
+    "seen": 1797129593.5638907,
+    "ast_hash": "f8298410ae26b113cbcb7ba40e646f12",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v9/13-corner-ne.png": {
+    "mtime": 1797128206.4023578,
+    "seen": 1797129593.5638921,
+    "ast_hash": "505e794f656fe6180dc3403ee43de184",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v9/14-low-wide.png": {
+    "mtime": 1797128206.925011,
+    "seen": 1797129593.5638936,
+    "ast_hash": "266ca392e0797576b77c8d10fb0c3f35",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v9/15-tunnel.png": {
+    "mtime": 1797128207.3942933,
+    "seen": 1797129593.5638952,
+    "ast_hash": "61df53ae5787972a91c5d1b97db18d84",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/boss6/v9/20-boss.png": {
+    "mtime": 1797128210.240291,
+    "seen": 1797129593.5638967,
+    "ast_hash": "aaf72314c1b858aebee894642dd00300",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/twin/01-throw-tel.png": {
+    "mtime": 1797127666.7948327,
+    "seen": 1797129593.5641701,
+    "ast_hash": "5ef483615a88efa9618292fe8c585346",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/twin/02-throw-fly.png": {
+    "mtime": 1797127667.7027402,
+    "seen": 1797129593.5641718,
+    "ast_hash": "841f02029a36188fb7c0ff6c4fa37056",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/twin/03-throw-fly2.png": {
+    "mtime": 1797127667.9908726,
+    "seen": 1797129593.564173,
+    "ast_hash": "d85f88044657aee902a932f81d74db62",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/twin/04-throw-fly3.png": {
+    "mtime": 1797127668.32387,
+    "seen": 1797129593.5641747,
+    "ast_hash": "1bad9e5e87c744141599c8a8c8ddefb3",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/twin/05-throw-catch.png": {
+    "mtime": 1797127668.8550284,
+    "seen": 1797129593.5641758,
+    "ast_hash": "bd542d78f87073788300725d74b47f65",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/twin/06-idle.png": {
+    "mtime": 1797127670.4316266,
+    "seen": 1797129593.564177,
+    "ast_hash": "70da6c55beb4858348be49288d8b3f9a",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/twin/07-combo-tel.png": {
+    "mtime": 1797127670.8839488,
+    "seen": 1797129593.5641787,
+    "ast_hash": "c83b3b218943f2f8755ab1b43ac043eb",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/twin/08-combo-1.png": {
+    "mtime": 1797127671.2698,
+    "seen": 1797129593.5641801,
+    "ast_hash": "c0fb1d885931dd70c69fa180d45b24de",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/twin/09-combo-4.png": {
+    "mtime": 1797127672.0819645,
+    "seen": 1797129593.5641816,
+    "ast_hash": "d55ed663c7e99f98833aaa96ee4e98e5",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/twin/10-spin-tel.png": {
+    "mtime": 1797127672.532648,
+    "seen": 1797129593.5641828,
+    "ast_hash": "1d7a9d254a692eb291f41dc19be115bc",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/twin/11-spin-1.png": {
+    "mtime": 1797127673.089422,
+    "seen": 1797129593.564184,
+    "ast_hash": "dbaa10be2b96edee848e535f0f382631",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/twin/12-spin-2.png": {
+    "mtime": 1797127673.591428,
+    "seen": 1797129593.5641859,
+    "ast_hash": "87b14f897b1b5465226de8df65839646",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/twin/13-dash.png": {
+    "mtime": 1797127674.200938,
+    "seen": 1797129593.5641873,
+    "ast_hash": "a52062906bac624ce24b4d4d8a317659",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/twin/14-phase2.png": {
+    "mtime": 1797127675.9227486,
+    "seen": 1797129593.5641887,
+    "ast_hash": "2bcdc90d785c1459e067e4fd23a184b3",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/twin/15-split-tel.png": {
+    "mtime": 1797127676.474498,
+    "seen": 1797129593.5641901,
+    "ast_hash": "0172d82688c3f50101e27f9a263797e9",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/twin/16-split-0.png": {
+    "mtime": 1797127676.8378735,
+    "seen": 1797129593.5641916,
+    "ast_hash": "093bcc4241d2c7e731d6af79902a922e",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/twin/17-split-1.png": {
+    "mtime": 1797127677.2030528,
+    "seen": 1797129593.5641928,
+    "ast_hash": "df1c252a17b408d18f6770003cde7691",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/twin/18-split-2.png": {
+    "mtime": 1797127677.700561,
+    "seen": 1797129593.5641937,
+    "ast_hash": "50843174f6ff09f9b3ff1f13e8898914",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/twin/19-split-3.png": {
+    "mtime": 1797127678.9093614,
+    "seen": 1797129593.564195,
+    "ast_hash": "abddf2697d1b0b019de98471a52bc599",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/twin/20-blink-out.png": {
+    "mtime": 1797127679.6178968,
+    "seen": 1797129593.5641966,
+    "ast_hash": "78bbccd5e23427927f4cc8d533602c51",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/twin/21-blink-cut.png": {
+    "mtime": 1797127680.1955407,
+    "seen": 1797129593.5641975,
+    "ast_hash": "7be44194fbbcb253790f665658b8cea2",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/twin/22-swap.png": {
+    "mtime": 1797127681.0359614,
+    "seen": 1797129593.564199,
+    "ast_hash": "b9cc9f05343d103fa4e7353957a547e7",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/twin/23-death.png": {
+    "mtime": 1797127682.108565,
+    "seen": 1797129593.5642002,
+    "ast_hash": "97e6b1a702a8081a1b1514051613a311",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/twin/24-vanish.png": {
+    "mtime": 1797127683.4107466,
+    "seen": 1797129593.5642018,
+    "ast_hash": "6935688ef54bea2661349b1430b38087",
+    "semantic_hash": ""
+  },
+  "artifacts/maps/twin/25-vanish-end.png": {
+    "mtime": 1797127684.757746,
+    "seen": 1797129593.5642033,
+    "ast_hash": "16c60a06e1bfa22153c6f1db1bb89b94",
+    "semantic_hash": ""
+  },
+  "public/assets/textures/cave/cables.webp": {
+    "mtime": 1797126964.0531917,
+    "seen": 1797129593.5681808,
+    "ast_hash": "a34a3946d40304107469f72efdab6ea5",
+    "semantic_hash": ""
+  },
+  "public/assets/textures/cave/drip.webp": {
+    "mtime": 1797126967.955325,
+    "seen": 1797129593.5681827,
+    "ast_hash": "dc645d66d4951bfdfcb9729d2c7df804",
+    "semantic_hash": ""
+  },
+  "public/assets/textures/cave/floor.webp": {
+    "mtime": 1797126961.635699,
+    "seen": 1797129593.5681846,
+    "ast_hash": "e50e5c6ad908ca2358cc27950d24ffff",
+    "semantic_hash": ""
+  },
+  "public/assets/textures/cave/floor_normal.webp": {
+    "mtime": 1797126962.5454104,
+    "seen": 1797129593.568186,
+    "ast_hash": "df0299d3dc1c61dc895baf9324a3e426",
+    "semantic_hash": ""
+  },
+  "public/assets/textures/cave/flowstone.webp": {
+    "mtime": 1797126960.3529632,
+    "seen": 1797129593.5681882,
+    "ast_hash": "672ef29074bbcdb38f8a283b5a6fa797",
+    "semantic_hash": ""
+  },
+  "public/assets/textures/cave/grate.webp": {
+    "mtime": 1797126963.503796,
+    "seen": 1797129593.5681896,
+    "ast_hash": "64202bb581a092ab60f7b072c1ab53f2",
+    "semantic_hash": ""
+  },
+  "public/assets/textures/cave/rock.webp": {
+    "mtime": 1797126958.255321,
+    "seen": 1797129593.568191,
+    "ast_hash": "1271adff49f9237073dd72643412cee0",
+    "semantic_hash": ""
+  },
+  "public/assets/textures/cave/rock_normal.webp": {
+    "mtime": 1797126959.1567502,
+    "seen": 1797129593.5681927,
+    "ast_hash": "6c4143c136a1de4369951d40b6a1cf0b",
+    "semantic_hash": ""
+  },
+  "public/assets/textures/cave/tarp.webp": {
+    "mtime": 1797126963.9036844,
+    "seen": 1797129593.5681942,
+    "ast_hash": "f685799fd31a2d40abacc045e2cd00f4",
+    "semantic_hash": ""
+  },
+  "public/assets/textures/surfaces/cav_cables.webp": {
+    "mtime": 1797127730.0656807,
+    "seen": 1797129593.5693922,
+    "ast_hash": "13f394af38e1fe564c9a3a5d956008e7",
+    "semantic_hash": ""
+  },
+  "public/assets/textures/surfaces/cav_floor.webp": {
+    "mtime": 1797127729.4901483,
+    "seen": 1797129593.5693939,
+    "ast_hash": "55eed3fe88a1d5c8a21f39ccc84bef1c",
+    "semantic_hash": ""
+  },
+  "public/assets/textures/surfaces/cav_flowstone.webp": {
+    "mtime": 1797127729.1695848,
+    "seen": 1797129593.5693953,
+    "ast_hash": "116d0aeecbaca1bffcc43f5e20e46749",
+    "semantic_hash": ""
+  },
+  "public/assets/textures/surfaces/cav_grate.webp": {
+    "mtime": 1797127729.6586666,
+    "seen": 1797129593.569397,
+    "ast_hash": "3e8a01a0dcffe1c4debefa25d4f559dc",
+    "semantic_hash": ""
+  },
+  "public/assets/textures/surfaces/cav_rock.webp": {
+    "mtime": 1797127728.8855639,
+    "seen": 1797129593.5693986,
+    "ast_hash": "6de4268a8f12c8efa5398fcdd1520530",
+    "semantic_hash": ""
+  },
+  "public/assets/textures/surfaces/cav_tarp.webp": {
+    "mtime": 1797127729.989682,
+    "seen": 1797129593.5694,
+    "ast_hash": "03b07f190d69594341ab47dc8a693208",
+    "semantic_hash": ""
+  },
+  "tools/blender/previews/enemy_twin.png": {
+    "mtime": 1797127238.7187188,
+    "seen": 1797129593.570515,
+    "ast_hash": "47cd068f88597e32e73f8a7a4f7cfa0d",
+    "semantic_hash": ""
+  },
+  "tools/blender/previews/enemy_twin_combo.png": {
+    "mtime": 1797127238.727724,
+    "seen": 1797129593.570517,
+    "ast_hash": "9d29d4db0b512a2d8386888f5b394670",
+    "semantic_hash": ""
+  },
+  "tools/blender/previews/enemy_twin_side.png": {
+    "mtime": 1797127238.7347226,
+    "seen": 1797129593.5705185,
+    "ast_hash": "44d86350670a321de56fe025564fb569",
+    "semantic_hash": ""
+  },
+  "tools/blender/previews/enemy_twin_spin.png": {
+    "mtime": 1797127238.7437189,
+    "seen": 1797129593.57052,
+    "ast_hash": "2630263b6ba482ace93c99dabee047fb",
+    "semantic_hash": ""
+  },
+  "tools/blender/previews/enemy_twin_split.png": {
+    "mtime": 1797127238.7507186,
+    "seen": 1797129593.570521,
+    "ast_hash": "e67b60d2753a138b3f7a4260d9113e74",
     "semantic_hash": ""
   },
   "package-lock.json": {
