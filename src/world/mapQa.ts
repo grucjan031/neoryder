@@ -74,6 +74,35 @@ export const qaThresholds = {
   repeatRadius: 4,
   repeatLine: 0.3,
   repeatYaw: 0.05,
+  /** Przenikanie modeli: część wspólna względem mniejszego albo głębokość w obu osiach (m). */
+  overlapFraction: 0.15,
+  overlapDepth: 0.15,
+  /** Luźne obwiednie: styk poniżej tylu procent i cieńszy niż tyle to nie przenikanie. */
+  overlapMinFraction: 0.05,
+  overlapMinSpan: 0.05,
+  /** Styk „położony na” i wspólny zakres wysokości mniejszy niż tyle to nie przenikanie (m). */
+  overlapRest: 0.05,
+  /** Modele niższe niż tyle to płaskie elementy podłogi (dywany, maty). */
+  overlapFlat: 0.05,
+  /** Tylko rekwizyty: większe modele to architektura i konstrukcje (sprawdza je audyt). */
+  overlapMaxSize: 3,
+  overlapMaxHeight: 3,
+  /** Pas przed i za otworem przejścia sprawdzany pod kątem mebli (m). */
+  passageApron: 0.8,
+  /** Minimalna wolna szerokość przejścia i dopuszczalne zwężenie otworu (m). */
+  passageMin: 1.2,
+  passageSlack: 0.2,
+  /** Przeszkoda niższa niż tyle albo wisząca wyżej niż tyle nad progiem nie blokuje (m). */
+  passageLow: 0.15,
+  passageHead: 2.1,
+  /** Model bez kolizji niższy niż tyle można przekroczyć (m). */
+  passageLowDecor: 0.4,
+  /** Cieńsze przeszkody to okładziny i plakaty na ścianie przy otworze (m). */
+  passageThin: 0.12,
+  /** Rekwizyt zawieszony na ścianie wyżej niż tyle nad progiem (tablice, szafki hydrantowe) nie zastawia przejścia (m). */
+  passageMounted: 0.5,
+  /** Otwór jest przejściem tylko wtedy, gdy pod progiem jest podłoga (tolerancja, m). */
+  passageFloor: 0.15,
 };
 const T = qaThresholds;
 
@@ -91,6 +120,12 @@ export const modelFacingSchema = z
     repeatAllowedPatterns: patterns,
     stairPatterns: patterns,
     doorPatterns: patterns,
+    /** Nośniki i pojemniki (stoły, blaty, półki, regały): inne modele mogą w nich stać. */
+    overlapCarrierPatterns: patterns,
+    /** Pary celowo złożonych modeli (fragmenty nazw, `*` = dowolny), bez zgłoszeń modelOverlap. */
+    overlapAllowedPairs: z.array(z.tuple([z.string().min(1), z.string().min(1)])),
+    /** Modele, które same są skrzydłem, bramą lub obudową przejścia (nie przeszkody). */
+    passageIgnorePatterns: patterns,
     /** Wymiary GLB modeli rozciąganych do bloku (staticBlocks STRETCH_MODELS). */
     stretchModels: z.record(
       z.string(),
@@ -131,6 +166,8 @@ const R = {
   repeat: regex(facing.repeatAllowedPatterns),
   stair: regex(facing.stairPatterns),
   door: regex(facing.doorPatterns),
+  carrier: regex(facing.overlapCarrierPatterns),
+  passageIgnore: regex(facing.passageIgnorePatterns),
 };
 
 export const qaRules = {
@@ -144,6 +181,8 @@ export const qaRules = {
   placeholderDressing: 'Obszar umeblowany gołymi bryłami zamiast modeli.',
   bareRoom: 'Duży obszar z podłogą prawie bez modeli i dekoracji.',
   repeatedModel: 'Ten sam model w tej samej orientacji powtórzony w linii.',
+  modelOverlap: 'Modele głęboko przenikają się nawzajem.',
+  modelInPassage: 'Model albo mebel zastawia drzwi lub przejście.',
 } as const;
 export type QaRule = keyof typeof qaRules;
 
@@ -181,6 +220,13 @@ export interface QaMapData {
   lights?: readonly QaPlaced[] | undefined;
   doors?: readonly QaBlock[] | undefined;
   gates?: readonly { block: QaBlock }[] | undefined;
+  /**
+   * Świadome wyjątki zapisane w danych mapy (wspólne z `mapAudit`). Wpis z regułą
+   * QA wycisza zgłoszenie o tej samej regule i ścieżce; powód jest obowiązkowy.
+   */
+  auditIgnore?:
+    | readonly { rule: string; path: string; reason: string }[]
+    | undefined;
 }
 
 interface Bounds {
@@ -363,7 +409,17 @@ export function qaMap(map: QaMapData, opts: QaOptions = {}): QaFinding[] {
   checkStairs(map, blocks, items, walls, solidsAt, add);
   checkDressing(map, blocks, items, add);
   checkRepeats(items, add);
-  return findings;
+  checkOverlap(items, add);
+  checkPassages(map, blocks, items, walls, solidsAt, add);
+  const ignored = (map.auditIgnore ?? []).filter((entry) =>
+    Object.hasOwn(qaRules, entry.rule),
+  );
+  for (const entry of ignored)
+    if (!entry.reason?.trim() || !entry.path?.trim())
+      throw new Error(`${mapId}: wyjątek QA wymaga ścieżki i powodu`);
+  return findings.filter(
+    (f) => !ignored.some((i) => i.rule === f.rule && i.path === f.path),
+  );
 }
 
 type Add = (
@@ -1021,3 +1077,264 @@ function checkRepeats(items: Item[], add: Add) {
 }
 
 export { fmt as formatQaPosition };
+
+type Point = { x: number; z: number };
+
+/** Rzut obwiedni na XZ (wypukły czworokąt CCW); przechylone bryły jako AABB. */
+function footprint(box: Box): Point[] {
+  const ax = box.axes[0]!,
+    az = box.axes[2]!;
+  if (Math.abs(box.axes[1]!.y) < 0.95)
+    return [
+      { x: box.min.x, z: box.min.z },
+      { x: box.max.x, z: box.min.z },
+      { x: box.max.x, z: box.max.z },
+      { x: box.min.x, z: box.max.z },
+    ];
+  const [hx, , hz] = box.half;
+  const corner = (sx: number, sz: number) => ({
+    x: box.center.x + ax.x * hx! * sx + az.x * hz! * sz,
+    z: box.center.z + ax.z * hx! * sx + az.z * hz! * sz,
+  });
+  const poly = [corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1)];
+  return signedArea(poly) < 0 ? poly.reverse() : poly;
+}
+function signedArea(poly: readonly Point[]) {
+  let a = 0;
+  for (let i = 0; i < poly.length; i++) {
+    const p = poly[i]!,
+      q = poly[(i + 1) % poly.length]!;
+    a += p.x * q.z - q.x * p.z;
+  }
+  return a / 2;
+}
+/** Część wspólna dwóch wypukłych wielokątów CCW (Sutherland–Hodgman). */
+function clip(subject: readonly Point[], clipper: readonly Point[]): Point[] {
+  let out = [...subject];
+  for (let i = 0; i < clipper.length && out.length; i++) {
+    const a = clipper[i]!,
+      b = clipper[(i + 1) % clipper.length]!;
+    const side = (p: Point) =>
+      (b.x - a.x) * (p.z - a.z) - (b.z - a.z) * (p.x - a.x);
+    const input = out;
+    out = [];
+    for (let j = 0; j < input.length; j++) {
+      const p = input[j]!,
+        q = input[(j + 1) % input.length]!;
+      const sp = side(p),
+        sq = side(q);
+      if (sp >= 0) out.push(p);
+      if (sp >= 0 !== sq >= 0) {
+        const t = sp / (sp - sq);
+        out.push({ x: p.x + (q.x - p.x) * t, z: p.z + (q.z - p.z) * t });
+      }
+    }
+  }
+  return out;
+}
+const spanAlong = (poly: readonly Point[], u: Point) => {
+  const d = poly.map((p) => p.x * u.x + p.z * u.z);
+  return Math.max(...d) - Math.min(...d);
+};
+const height = (b: Box) => b.max.y - b.min.y;
+/** Fragment `*` pasuje do każdego modelu. */
+const part = (model: string, fragment: string) =>
+  fragment === '*' || model.includes(fragment);
+const pairAllowed = (a: string, b: string) =>
+  facing.overlapAllowedPairs.some(
+    ([x, y]) => (part(a, x) && part(b, y)) || (part(a, y) && part(b, x)),
+  );
+
+function checkOverlap(items: Item[], add: Add) {
+  const solid = items.filter(
+    (i) =>
+      !i.path.startsWith('lights[') &&
+      height(i.box) >= T.overlapFlat &&
+      height(i.box) <= T.overlapMaxHeight &&
+      Math.max(extent(i.bounds, 0), extent(i.bounds, 2)) * i.scale <=
+        T.overlapMaxSize &&
+      !R.carrier.test(i.model),
+  );
+  const at = grid(solid);
+  const volume = (i: Item) => {
+    const a = Math.abs(signedArea(footprint(i.box)));
+    return a * height(i.box);
+  };
+  const seen = new Set<string>();
+  for (const a of solid)
+    for (const b of at({ x: a.box.center.x, z: a.box.center.z }).concat(
+      at({ x: a.box.min.x, z: a.box.min.z }),
+      at({ x: a.box.max.x, z: a.box.max.z }),
+      at({ x: a.box.min.x, z: a.box.max.z }),
+      at({ x: a.box.max.x, z: a.box.min.z }),
+    )) {
+      if (a === b) continue;
+      const key = a.path < b.path ? a.path + b.path : b.path + a.path;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      if (!intersects(a.box, b.box, 0) || pairAllowed(a.model, b.model))
+        continue;
+      const shared =
+        Math.min(a.box.max.y, b.box.max.y) - Math.max(a.box.min.y, b.box.min.y);
+      if (shared <= T.overlapRest) continue;
+      const [small, big] = volume(a) <= volume(b) ? [a, b] : [b, a];
+      // Przedmiot postawiony na drugim modelu.
+      if (Math.abs(small.box.min.y - big.box.max.y) <= T.overlapRest) continue;
+      const common = clip(footprint(small.box), footprint(big.box));
+      if (common.length < 3) continue;
+      const area = Math.abs(signedArea(common));
+      const fraction = (area * shared) / Math.max(1e-6, volume(small));
+      const ux = { x: small.box.axes[0]!.x, z: small.box.axes[0]!.z };
+      const uz = { x: small.box.axes[2]!.x, z: small.box.axes[2]!.z };
+      const sx = spanAlong(common, ux),
+        sz = spanAlong(common, uz);
+      const deep =
+        sx > T.overlapDepth &&
+        sz > T.overlapDepth &&
+        fraction > T.overlapMinFraction;
+      const large =
+        fraction > T.overlapFraction && Math.min(sx, sz) > T.overlapMinSpan;
+      if (large || deep)
+        add(
+          'modelOverlap',
+          'error',
+          small.path,
+          small.box.center,
+          `${small.model} w ${big.model} (${big.path}): część wspólna ${Math.round(100 * fraction)}% mniejszego, ${spanAlong(common, ux).toFixed(2)} × ${spanAlong(common, uz).toFixed(2)} m.`,
+        );
+    }
+}
+
+function checkPassages(
+  map: QaMapData,
+  blocks: Solid[],
+  items: Item[],
+  walls: Solid[],
+  solidsAt: Query,
+  add: Add,
+) {
+  const obstacles: {
+    path: string;
+    model: string;
+    box: Box;
+    block: boolean;
+  }[] = [
+    ...items
+      .filter(
+        (i) =>
+          !i.path.startsWith('lights[') &&
+          !R.door.test(i.model) &&
+          !R.stair.test(i.model) &&
+          !R.passageIgnore.test(i.model) &&
+          Math.max(extent(i.bounds, 0), extent(i.bounds, 2)) * i.scale <=
+            T.propMaxSize &&
+          (i.block !== undefined || height(i.box) >= T.passageLowDecor),
+      )
+      .map((i) => ({
+        path: i.path,
+        model: i.model,
+        box: i.box,
+        block: false,
+      })),
+    // Kolizyjne bryły-meble bez modelu: niższe od ściany i nie większe niż rekwizyt.
+    ...blocks
+      .filter(
+        (b) =>
+          !b.def.model &&
+          b.def.visible !== false &&
+          b.def.walkable !== true &&
+          !b.def.ceiling &&
+          b.def.size.y < T.wallHeight &&
+          Math.max(b.def.size.x, b.def.size.z) <= T.propMaxSize,
+      )
+      .map((b) => ({
+        path: b.path,
+        model: b.def.material ?? 'blok',
+        box: b.box,
+        block: true,
+      })),
+  ];
+  const at = grid(obstacles);
+  const floors = blocks.filter((b) => b.def.walkable === true);
+  const floorsAt = grid(floors);
+  const thin = (b: Box) => {
+    const poly = footprint(b);
+    const u = { x: b.axes[0]!.x, z: b.axes[0]!.z },
+      v = { x: b.axes[2]!.x, z: b.axes[2]!.z };
+    return Math.min(spanAlong(poly, u), spanAlong(poly, v)) < T.passageThin;
+  };
+  for (const o of openings(map, items, walls, solidsAt)) {
+    const along: 'x' | 'z' = o.normal === 'x' ? 'z' : 'x';
+    // Okno, nisza lub szczelina nad posadzką to nie przejście.
+    const floorAt = (n: number) => {
+      const p = vec3(o.center.x, o.sill, o.center.z);
+      p[o.normal] += n;
+      return floorsAt(p).some((f) => {
+        const y = surfaceY(f.box, p, 0);
+        return y !== undefined && Math.abs(y - o.sill) <= T.passageFloor;
+      });
+    };
+    if (![0, -o.depth / 2 - 0.3, o.depth / 2 + 0.3].some(floorAt)) continue;
+    const reach = o.depth / 2 + T.passageApron;
+    const lo = o.sill + T.passageLow,
+      hi = o.sill + T.passageHead;
+    const half = o.width / 2;
+    const corner = (n: number, a: number): Point => {
+      const p = { x: o.center.x, z: o.center.z };
+      p[o.normal] += n;
+      p[along] += a;
+      return p;
+    };
+    const zone = [
+      corner(-reach, -half),
+      corner(reach, -half),
+      corner(reach, half),
+      corner(-reach, half),
+    ];
+    if (signedArea(zone) < 0) zone.reverse();
+    const own = new Set(o.path.split('|'));
+    const blocked: [number, number, string, number][] = [];
+    const seen = new Set<string>();
+    let parapet = false;
+    for (const p of [corner(-reach, 0), corner(reach, 0), corner(0, -half), corner(0, half), corner(0, 0)])
+      for (const ob of at(p)) {
+        if (seen.has(ob.path) || own.has(ob.path)) continue;
+        seen.add(ob.path);
+        if (height(ob.box) < T.passageLow || thin(ob.box)) continue;
+        if (ob.box.max.y <= lo || ob.box.min.y >= hi) continue;
+        if (ob.box.min.y >= o.sill + T.passageMounted) continue;
+        // Murek w płaszczyźnie ściany: to okno podawcze albo balustrada, nie przejście.
+        if (
+          ob.block &&
+          Math.abs(ob.box.center[o.normal] - o.center[o.normal]) <
+            o.depth / 2 + 0.05 &&
+          ob.box.max[along] - ob.box.min[along] >= o.width - 0.1
+        )
+          parapet = true;
+        const common = clip(footprint(ob.box), zone);
+        if (common.length < 3 || Math.abs(signedArea(common)) < 0.01) continue;
+        const d = common.map((q) => q[along] - o.center[along]);
+        const from = Math.max(-half, Math.min(...d)),
+          to = Math.min(half, Math.max(...d));
+        if (to - from > 0.02) blocked.push([from, to, ob.path, to - from]);
+      }
+    if (!blocked.length || parapet) continue;
+    blocked.sort((a, b) => a[0] - b[0]);
+    let free = 0,
+      cursor = -half;
+    for (const [from, to] of blocked) {
+      free = Math.max(free, from - cursor);
+      cursor = Math.max(cursor, to);
+    }
+    free = Math.max(free, half - cursor);
+    if (free >= T.passageMin && free >= o.width - T.passageSlack) continue;
+    const worst = blocked.reduce((m, b) => (b[3] > m[3] ? b : m));
+    add(
+      'modelInPassage',
+      'error',
+      worst[2],
+      vec3(o.center.x, o.sill, o.center.z),
+      `Przejście ${o.path} szer. ${o.width.toFixed(2)} m, wolne ${free.toFixed(2)} m: ${blocked.map((b) => b[2]).join(', ')}.`,
+    );
+  }
+}

@@ -765,7 +765,7 @@ function rooms(k) {
   scatter(k, 'n6', 0, 10, { big: 2, small: 3, taken: [[18, 22, -12, -9]] });
   // Nisza pod biegiem B: legowisko na końcu.
   squatter(k, 'slump', -23.3, 0, 3.8, Q);
-  k.deco('pst_bottles_b', -22, 0, 4.4, 1);
+  k.deco('pst_bottles_b', -21.6, 0, 5.0, 1); // obok legowiska, nie na kartonie
   // Łaźnia: muszle, umywalki, gumowa kaczka.
   wc(k, 0, true);
 
@@ -776,6 +776,7 @@ function rooms(k) {
     t.push(squatter(k, 'sleep', -19.4, Y[1], -10.4, Q, 'pst_mattress_b'));
     t.push(squatter(k, 'slump', -17.0, Y[1], -11.2, PI));
     k.deco('pst_bottles', -21, Y[1], -8.4, 2);
+    t.push([-21.8, -20.2, -9.2, -7.6]); // losowe graty omijają butelki
     scatter(k, 'n1', 1, 11, { big: 1, small: 2, taken: t });
   }
   scatter(k, 'n2', 1, 12, { big: 1, small: 2 });

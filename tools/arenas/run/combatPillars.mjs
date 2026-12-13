@@ -223,6 +223,7 @@ export default function generate() {
     step: 5,
     kit: KITS.street,
     salt: 4,
+    skip: [[19, 25]], // drzwi wejścia (x = −14)
     neons: [
       ['cocktail', 5.6, 2.6, 1.3, COLOR.violet, 0.3],
       ['hotel', 6.4, 3, 1.5, COLOR.amber, 0.2],

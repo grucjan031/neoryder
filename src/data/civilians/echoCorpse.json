@@ -1,5 +1,5 @@
 {
-  "id": "echoSleeper",
+  "id": "echoCorpse",
   "model": "/assets/models/npc_tv_crew.glb",
   "clothingVariants": [
     {
@@ -56,8 +56,5 @@
     "surrender": 3,
     "prone": 4
   },
-  "sleeper": {
-    "clip": "Prone_Loop",
-    "wakeChance": 0.6
-  }
+  "bloodless": true
 }

@@ -403,6 +403,12 @@ export function furnish(k, p) {
     rotation: vec(-2 * Math.atan2(cart.d, cart.h), 0, 0),
     position: vec(20, cart.h / 2 - 0.06614, 1.5),
   });
+  k.arena.qaIgnore(
+    'tiltedModel',
+    'bw_med_cart',
+    { x: 20, z: 1.5 },
+    'Wózek celowo przewrócony na bok: ślad szamotaniny w laboratorium, oparty kołem na posadzce.',
+  );
   prop('lab_analyzer_bench', 26, -6.8);
   for (const s of [-1, 1]) {
     box(k, 14 * s, 0.27, -23, 3.4, 0.54, 3.4, 'trim');

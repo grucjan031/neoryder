@@ -47,12 +47,11 @@ it('scena sanktuarium jest dostępna po schodkach z obu stron', () => {
     reach(x, 1, z);
 });
 
-it('siedziba ma kultystów, Starszego na scenie i przechodzi audyt geometrii', () => {
+it('siedziba ma tylko dwa ciała wyznawców i przechodzi audyt geometrii', () => {
   const civ = room.civilians!;
-  expect(civ.length).toBeGreaterThanOrEqual(16);
-  expect(civ.some((c) => c.id === 'echoElder' && c.position.y > 0.5)).toBe(
+  expect(civ).toHaveLength(2);
+  expect(civ.every((c) => c.id === 'echoCorpse' && c.state === 'dead')).toBe(
     true,
   );
-  expect(civ.filter((c) => c.id === 'echoSleeper').length).toBe(2);
   expect(auditMap(room, { mapId: room.id })).toEqual([]);
 });

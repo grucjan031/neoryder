@@ -730,7 +730,19 @@ function bossRunState(): RunState {
     elapsedS: 0,
     map: {
       sectorId: 'kurogane',
-      layers: [[{ id: 'B', layer: 8, index: 0, type: 'boss', next: [] }]],
+      // Pula bossów sektora rośnie z każdym bossem; test sprawdza przebieg walki boss1 (fazy, HP), więc go przypina.
+      layers: [
+        [
+          {
+            id: 'B',
+            layer: 8,
+            index: 0,
+            type: 'boss',
+            next: [],
+            fixed: { roomId: 'boss1', objectives: [] },
+          },
+        ],
+      ],
     },
     currentNodeId: null,
     visited: [],

@@ -104,6 +104,13 @@
       "minM": 10
     }
   },
+  "auditIgnore": [
+    {
+      "path": "blocks[965]",
+      "reason": "Wózek celowo przewrócony na bok: ślad szamotaniny w laboratorium, oparty kołem na posadzce.",
+      "rule": "tiltedModel"
+    }
+  ],
   "blocks": [
     {
       "material": "med_resin_floor",

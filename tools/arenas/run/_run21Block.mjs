@@ -155,13 +155,15 @@ function apartments(k) {
     against(k, id, back, x + (id === 'smart' ? 1.3 : .8), 'blk_bath_sink');
     if (id === 'gamer' || id === 'smart') {
       against(k, id, back, x + 3.2, id === 'gamer' ? 'blk_shower_dark' : 'blk_shower_smart');
-      put(k, 'blk_washer', x + (id === 'smart' ? 1.25 : .9), 0, s * (a.depth + .75), s < 0 ? 0 : PI);
+      // Pralka tyłem do ścianki działowej, frontem do łazienki.
+      put(k, 'blk_washer', x + (id === 'smart' ? 1.25 : .65), 0, s * (a.depth + .75), s < 0 ? PI : 0);
     } else {
       against(k, id, back, x + 2.5, id === 'elders' ? 'blk_bath_retro' : 'blk_bath_family');
       against(k, id, 'e', s * 7.05, 'blk_washer');
     }
     against(k, id, back, x + .85, 'blk_frame', 1.3, false);
-    against(k, id, 'e', s * 7.15, 'blk_towel_rail', 1.1, false);
+    // W łazienkach z kabiną (gamer, smart) kabina stoi w rogu ściany wschodniej: wieszak bliżej drzwi.
+    against(k, id, 'e', s * (id === 'gamer' || id === 'smart' ? 6.3 : 7.15), 'blk_towel_rail', 1.1, false);
     against(k, id, back, x - 2, 'blk_window', 1.1, false);
     against(k, id, back, x - 2, id === 'smart' || id === 'gamer' ? 'blk_blind' : 'blk_curtains', 1.02, false);
     against(k, id, 'w', s * (a.depth - 2.25), a.id === 'smart' ? 'blk_smart_kitchen' : 'blk_kitchen');
@@ -169,7 +171,7 @@ function apartments(k) {
     const yaw = [-0.12, 0.27, 1.48, -1.28][APARTMENTS.indexOf(a)];
     // Skrzydła w przedpokojach, podparte na y=0, z dala od muru i tylnego podziału.
     k.deco('blk_door_torn', x + (s < 0 ? 0.15 : -0.2), 0, s * 3.0, yaw);
-    k.deco('blk_chair_fallen', x + (id === 'elders' ? -.7 : 2.6), 0, s * 2.4, s < 0 ? 0.3 : PI + .2);
+    k.deco('blk_chair_fallen', x + (id === 'elders' ? -.7 : 2.6), 0, s * 2.8, s < 0 ? 0.3 : PI + .2);
     k.deco('blk_clutter', x + 1.8, 0, s * 4.7, 0.7);
     k.hideSpots.push(vec(x + 2, 0, s * 7), vec(x - 1, 0, s * 7.5));
   }
@@ -178,7 +180,7 @@ function apartments(k) {
   put(k, 'blk_gaming_chair', -5.8, 0, -3.1, Q);
   against(k, 'gamer', 'n', -10.95, 'blk_bed');
   put(k, 'blk_side_table', -10, 0, -2.2);
-  k.deco('blk_console', -10.15, .55, -2.06, 0);
+  k.deco('blk_console', -10.2, 0, -2.95, .3); // na podłodze przed stolikiem z telewizorem
   k.deco('blk_game_box', -9.72, .55, -2.45, 0);
   decal(k, 'dc_poster_event', -9.72, .67, -2.426, .17, .17, 0);
   decal(k, 'dc_poster_event', -4.215, 1.9, -3.1, .8, .8, -Q);
@@ -189,7 +191,7 @@ function apartments(k) {
   k.deco('blk_rug_mat', 9.5, 0, -3.65);
   against(k, 'elders', 'n', 5.05, 'blk_bed');
   put(k, 'blk_plant', 7.2, 0, -8, 0);
-  k.deco('pst_gnome', 6.65, 0, -8, 0, .32);
+  k.deco('pst_gnome', 6.6, 0, -8, 0, .4);
   put(k, 'blk_aquarium', 8, 0, -5.03, 0);
   // Tabliczka akwarium: pojedyncze I, rybka też jedna.
   number(k, '1', 8, .52, -4.79);
@@ -244,11 +246,12 @@ function corridor(k) {
   k.deco('blk_radiator', -5.6, .18, 1.14, PI);
   k.deco('blk_noticeboard', 5.5, 1.35, -1.2);
   decal(k, 'brk_laundry_note', 5.5, 1.75, -1.125, .36, .36);
-  // Oparte o ścianę; meble zostawiają ponad 1,6 m szerokości korytarza.
-  put(k, 'blk_bicycle', 11.6, .0325, -1.04);
-  k.deco('blk_bags', -11.2, -.01, -1.08, .3);
+  // Oparte o ścianę; meble zostawiają ponad 1,6 m szerokości korytarza i wolne przejścia
+  // w przegrodach x = ±12 i ±4 (pas 0,8 m przed i za nimi).
+  put(k, 'blk_bicycle', 10.0, .0325, -1.04);
+  k.deco('blk_bags', -10.4, -.01, -1.08, .3);
   k.deco('blk_groceries', 9.6, 0, 1.08, -.4);
-  put(k, 'blk_plant', -3.1, 0, -1.0);
+  put(k, 'blk_plant', -2.6, 0, -1.0);
   k.deco('blk_papers', 1.4, 0, -.5, .8);
   k.deco('blk_stain', -7.5, 0, .35, 1);
   k.deco('blk_stain', 7.3, 0, -.4, .2);
@@ -271,7 +274,8 @@ function domesticDetails(k) {
     // Półka bez zasłaniania okna: na ścianie zachodniej sypialni, gdzie nie ma łóżka piętrowego ani kapsuły.
     if (id === 'gamer' || id === 'elders') against(k, id, 'w', s * 7.2, 'blk_wall_shelf', 1.8, false);
     k.deco('blk_laundry', x - .9, 0, s * 7.85, .7);
-    k.deco('blk_wastebasket', x + 2.6, 0, s * 4.85);
+    // Obok, nie w drzwiach do pokoju (x + 1…x + 3); u seniorów między drzwiami a akwarium.
+    k.deco('blk_wastebasket', x + (id === 'elders' ? -.7 : .3), 0, s * 4.85);
     k.deco('blk_papers', x + .6, 0, s * 4.35, -.6);
     k.deco('blk_shards', x + 1.3, 0, s * 3.1, .2);
     k.deco('blk_stain', x + 1.6, 0, s * 4.65, .3);
@@ -282,7 +286,7 @@ function domesticDetails(k) {
     put(k, 'blk_dining_chair', x - 1.35, 0, s * 3.45, -Q);
     if (id !== 'smart') k.deco('blk_mug', x - 2.3, .78, s * 3.4);
     k.deco('blk_mug', x - 1.9, .78, s * 3.65);
-    against(k, id, 'w', s * 6.0, 'blk_frame', 1.48, false);
+    against(k, id, 'w', s * 6.0, 'blk_frame', 1.7, false);
     against(k, id, 'e', s * (a.depth + .6), 'blk_wall_shelf', 1.45, false);
   }
   // 71: warsztat i sprzęt technika. Rzeczy na biurku: osie biurka (obrót -90°) to lokalne x -> świat z.
@@ -299,7 +303,7 @@ function domesticDetails(k) {
   k.deco('blk_cans', -4.75, .8, -4.8, 0);
   k.deco('blk_cans', -8.7, 0, -4.4, 1);
   k.deco('blk_cables', -6.4, 0, -4.6, .4);
-  k.deco('blk_headset', -10.2, .78, -3.35, .5);
+  k.deco('blk_headset', -10.1, .78, -3.3, .5);
   k.deco('blk_dumbbell', -8.55, 0, -7.9, .3);
   // 72: ciepły kącik herbaciany, obrazy, książki, radio i lampa stojąca.
   put(k, 'blk_side_table', 9.65, 0, -2.95);
@@ -308,12 +312,12 @@ function domesticDetails(k) {
   against(k, 'elders', 'e', -5, 'blk_floor_lamp');
   k.light(11.45, 1.35, -5, COLOR.warm, .9, 2.5, { floorY: 0 });
   against(k, 'elders', 'e', -2.35, 'blk_frame', 1.7, false);
-  against(k, 'elders', 'e', -4.55, 'blk_frame', 1.7, false);
+  against(k, 'elders', 'e', -5.6, 'blk_frame', 1.75, false);
   against(k, 'elders', 'e', -3.45, 'blk_wall_clock', 1.7, false);
   against(k, 'elders', 'w', -2.05, 'blk_frame', 1.7, false);
   k.deco('blk_groceries', 6.3, 0, -1.95);
   put(k, 'blk_armchair', 5.55, 0, -2.4, Q);
-  k.deco('blk_basket', 5.4, 0, -5.0, .4);
+  k.deco('blk_basket', 5.6, 0, -4.3, .4);
   k.deco('blk_walker', 6.1, 0, -7.9, PI - .15);
   atBathWall(k, APARTMENTS[1], -7.4, 'blk_bookshelf');
   // 73: zabawki, książki dzieci, krzesełko, suszarka i wózek na korytarzu.
@@ -331,7 +335,7 @@ function domesticDetails(k) {
   k.deco('blk_schoolbag', -10.4, 0, 1.95, PI - .4);
   put(k, 'blk_drying_rack', -6.2, 0, 2.7);
   atBathWall(k, APARTMENTS[2], 7.3, 'blk_toy_chest');
-  put(k, 'blk_stroller', -11.0, 0, .9, Q);
+  put(k, 'blk_stroller', -10.0, 0, .9, Q);
   // 74: spokojniejsza geometria, rolety, mundur korporacyjny i spakowana walizka.
   k.deco('blk_rug_mat', 8, 0, 4.1, Q);
   k.deco('blk_tv_wall', 9.9, 1.5, 1.82);
@@ -339,7 +343,7 @@ function domesticDetails(k) {
   k.deco('blk_papers', 9, 0, 5.2, 1.1);
   put(k, 'blk_uniform_stand', 5.2, 0, 1.95, PI);
   put(k, 'blk_suitcase', 7.7, 0, 8.1);
-  atDivider(k, APARTMENTS[3], 5.0, 'blk_purifier');
+  atDivider(k, APARTMENTS[3], 5.3, 'blk_purifier');
   k.deco('blk_coffee_machine', 5.55, .78, 3.2, .3);
   k.deco('blk_dock', 10.4, 0, 5.4, 0);
   atDivider(k, APARTMENTS[3], 8.4, 'blk_badge', 1.5, false);

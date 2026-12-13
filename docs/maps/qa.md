@@ -15,6 +15,8 @@ Co łapie automat:
 |---|---|
 | `modelFloating`, `modelSunk`, `floatingObject`, `decalFloating` | obiekt wisi w powietrzu albo jest zapadnięty w podłogę |
 | `modelInWall`, `modelInModel`, `zFighting` | przenikanie modeli i ścian, migotanie płaszczyzn |
+| `modelOverlap` | dwa modele (także dekoracje bez kolizji) głęboko w sobie: część wspólna > 15% objętości mniejszego albo > 0,15 m w obu osiach poziomych przy wspólnej wysokości; pomija rzecz leżącą na drugiej (±0,05 m), nośniki (`overlapCarrierPatterns`: stoły, blaty, regały, dywany, płaskie < 0,05 m) i pary z `overlapAllowedPairs` w `modelFacing.json`. Różni się od `modelInModel` audytu (tam tylko rekwizyty z kolizją i próg 35% objętości) |
+| `modelInPassage` | model albo mebel z kolizji w świetle drzwi lub otworu (0,7–3,3 m, te same otwory co `stairsInDoorway`) albo w pasie 0,8 m przed/za nim, gdy zostaje < 1,2 m lub < szerokość − 0,2 m; pomija płaskie i niskie (< 0,15 m, bez kolizji < 0,4 m), wiszące ≥ 2,1 m i zawieszone na ścianie (spód ≥ 0,5 m nad progiem), okładziny < 0,12 m, okna (bez podłogi przy progu albo z parapetem w płaszczyźnie ściany) oraz skrzydła, bramy i kotary (`passageIgnorePatterns`) |
 | `modelFacingWall` | szafa, regał, automat, ekran, kanapa frontem do ściany |
 | `seatWrongSide` | krzesło po złej stronie biurka/konsoli albo tyłem do niego |
 | `signFacingWall` | szyld lub plakat obrócony do ściany |
@@ -26,6 +28,8 @@ Co łapie automat:
 | `repeatedModel` | kopiuj-wklej tego samego modelu w rzędzie |
 | `forbiddenColor`, `neonTexts` | czerwień/cyan/magenta w otoczeniu |
 | `lightBudget`, `darkCombatZone`, `lampWithoutFixture` | za dużo świateł, ciemna strefa walki, światło bez lampy |
+
+Celowe wyjątki (np. przewrócony wózek, fałszywy otwór między szafami) zapisuje się w danych mapy jako `auditIgnore: [{ rule, path, reason }]`. QA honoruje wpisy z regułą QA i tą samą ścieżką; pusty `reason` lub `path` to błąd. W generatorach służy do tego `arena.qaIgnore(rule, model, { x, z[, y] }, reason)`, który przy zapisie zamienia pozycję na ścieżkę `decor[i]`/`blocks[i]` (dokładnie jedno trafienie).
 
 ## B. Kontrola obrazu (oko, nie automat)
 

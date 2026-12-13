@@ -76,6 +76,24 @@ export function fixtureFloatingLights(arena, { model, yaw = 0, dryRun = false })
       const ceil = ceilingAbove(all, l.position, half);
       if (!Number.isFinite(ceil) || ceil - l.position.y > MAX_CEILING_GAP_M) return l;
       const fy = ceil - height;
+      // Istniejąca oprawa (model bez kolizji) w obrysie nowej: światło schodzi pod nią zamiast dublować lampę.
+      const host = all.find(
+        (s) =>
+          !s.block &&
+          s.max[1] > fy &&
+          s.min[1] < ceil &&
+          [[0, 0], [half[0], half[1]], [-half[0], half[1]], [half[0], -half[1]], [-half[0], -half[1]]].some(([ox, oz]) => {
+            const q = local(s, { x: l.position.x + ox, y: 0, z: l.position.z + oz });
+            return q[0] >= s.min[0] && q[0] <= s.max[0] && q[2] >= s.min[2] && q[2] <= s.max[2];
+          }),
+      );
+      if (host)
+        return { ...l, position: { ...l.position, y: +(host.min[1] - LIGHT_BELOW_FIXTURE_M).toFixed(3) } };
+      const twin = added.find(
+        (a) => Math.abs(a.x - l.position.x) < 2 * half[0] && Math.abs(a.z - l.position.z) < 2 * half[1] && Math.abs(a.y - fy) < height,
+      );
+      if (twin)
+        return { ...l, position: { ...l.position, y: +(twin.y - LIGHT_BELOW_FIXTURE_M).toFixed(3) } };
       added.push({ x: l.position.x, y: fy, z: l.position.z });
       return { ...l, position: { ...l.position, y: +(fy - LIGHT_BELOW_FIXTURE_M).toFixed(3) } };
     }),

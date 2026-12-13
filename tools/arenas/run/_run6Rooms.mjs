@@ -134,16 +134,12 @@ export function furnish(k, p) {
     [20, [10, 14, 22, 30]],
     [26, [10, 18, 25, 32]],
   ])
-    for (const z of zs) {
+    for (const [i, z] of zs.entries()) {
       prop('fish_table', x, z);
       const side = x === 26 ? -1 : 1;
-      const binX = x + side * 1.8;
-      box(k, binX, 0.24, z, 0.88, 0.48, 0.85, 'metal');
-      for (const dx of [-0.24, 0.05, 0.24])
-        box(k, binX + dx, 0.5, z + dx, 0.3, 0.17, 0.32, 'plaster', {
-          rotation: vec(0, dx, dx),
-        });
-      box(k, binX, 0.27, z, 0.89, 0.1, 0.86, 'trim');
+      // Skrzynie towaru przy ladzie: modele na przemian, zamiast gołych brył z „rybami”.
+      if (i % 2) p.prop('trm_crate_bio', x + side * 1.85, z, 0, side);
+      else p.prop('bw_targ_crate_stack', x + side * 1.8, z, 0, side);
     }
   // Kasety na moduły w pasażu oraz zamykane apteczki gabinetu.
   for (const side of [-1, 1])
@@ -184,22 +180,13 @@ export function furnish(k, p) {
     });
     k.deco('city_vent_grate', 24.25, 0, z + 0.85);
   }
-  for (const [x, z] of [
-    [16.8, 11],
-    [23, 17],
-    [17.3, 27.2],
-    [26.3, 22.3],
-  ]) {
-    box(k, x, 0.27, z, 1.3, 0.54, 0.9, 'metal');
-    for (const [dx, dz, tilt] of [
-      [-0.38, 0.12, -0.12],
-      [0.04, -0.1, 0.18],
-      [0.39, 0.12, -0.22],
-    ])
-      box(k, x + dx, 0.57, z + dz, 0.37, 0.16, 0.34, 'plaster', {
-        rotation: vec(0, tilt, tilt),
-      });
-  }
+  for (const [model, x, z, t] of [
+    ['city_crates', 17, 11, 0],
+    ['trm_crate_bio', 23, 17, 1],
+    ['city_crates', 17.3, 27.2, 1],
+    ['trm_crate_bio', 26.3, 22.3, 0],
+  ])
+    p.prop(model, x, z, 0, t);
   for (const s of [-1, 1])
     for (const [i, z] of [-10, -3, 3].entries()) {
       prop('parts_stall', -20 + s * 4, z, 0, -s);
@@ -313,7 +300,7 @@ export function furnish(k, p) {
     ['crate_stack', -3.4, 11],
   ]) {
     const b = p.prop('bw_targ_' + id, x, z);
-    b.rotation = vec(0, Q, Math.PI);
+    b.rotation = vec(0, Q, 0);
   }
   for (const x of [-23.6, -17, -10.4])
     for (const z of [-20, -27.6]) {

@@ -40,6 +40,18 @@
       "minM": 10
     }
   },
+  "auditIgnore": [
+    {
+      "path": "decor[106]",
+      "reason": "Fałszywy otwór: pilaster przy ścianie i wolnostojący słupek bramki skanującej (x ±1,9) nie tworzą drzwi; skrytki stoją z boku otwartego przedsionka.",
+      "rule": "modelInPassage"
+    },
+    {
+      "path": "decor[112]",
+      "reason": "Fałszywy otwór: pilaster przy ścianie i wolnostojący słupek bramki skanującej (x ±1,9) nie tworzą drzwi; skrytki stoją z boku otwartego przedsionka.",
+      "rule": "modelInPassage"
+    }
+  ],
   "blocks": [
     {
       "material": "vlt_floor_stone",
@@ -7598,7 +7610,7 @@
       },
       "rotation": {
         "x": 0,
-        "y": -1.5707963267948966,
+        "y": 1.5707963267948966,
         "z": 0
       },
       "size": {
@@ -10772,44 +10784,8 @@
       "model": "lab_ceiling_strip",
       "position": {
         "x": 0,
-        "y": 6.65,
-        "z": 17
-      },
-      "yaw": 0
-    },
-    {
-      "model": "lab_ceiling_strip",
-      "position": {
-        "x": 0,
-        "y": 3.85,
-        "z": 27
-      },
-      "yaw": 0
-    },
-    {
-      "model": "lab_ceiling_strip",
-      "position": {
-        "x": 0,
-        "y": 3.85,
-        "z": 22.2
-      },
-      "yaw": 0
-    },
-    {
-      "model": "lab_ceiling_strip",
-      "position": {
-        "x": 0,
         "y": 3.85,
         "z": -29
-      },
-      "yaw": 0
-    },
-    {
-      "model": "lab_ceiling_strip",
-      "position": {
-        "x": 24.4,
-        "y": 3.85,
-        "z": 11
       },
       "yaw": 0
     },
@@ -10834,54 +10810,9 @@
     {
       "model": "lab_ceiling_strip",
       "position": {
-        "x": -24.6,
-        "y": 3.85,
-        "z": 11
-      },
-      "yaw": 0
-    },
-    {
-      "model": "lab_ceiling_strip",
-      "position": {
-        "x": -15,
-        "y": -2.75,
-        "z": 8.6
-      },
-      "yaw": 0
-    },
-    {
-      "model": "lab_ceiling_strip",
-      "position": {
-        "x": -5.4,
-        "y": -2.75,
-        "z": 8.6
-      },
-      "yaw": 0
-    },
-    {
-      "model": "lab_ceiling_strip",
-      "position": {
         "x": -10.5,
         "y": -2.75,
         "z": 6
-      },
-      "yaw": 0
-    },
-    {
-      "model": "lab_ceiling_strip",
-      "position": {
-        "x": -15,
-        "y": -2.75,
-        "z": 13.2
-      },
-      "yaw": 0
-    },
-    {
-      "model": "lab_ceiling_strip",
-      "position": {
-        "x": -5.4,
-        "y": -2.75,
-        "z": 13.2
       },
       "yaw": 0
     },
@@ -11360,7 +11291,7 @@
       "intensity": 10,
       "position": {
         "x": 0,
-        "y": 6.5,
+        "y": 4.55,
         "z": 17
       },
       "range": 9
@@ -11371,7 +11302,7 @@
       "intensity": 9,
       "position": {
         "x": 0,
-        "y": 3.7,
+        "y": 3.35,
         "z": 27
       },
       "range": 9
@@ -11382,7 +11313,7 @@
       "intensity": 6,
       "position": {
         "x": 0,
-        "y": 3.7,
+        "y": 3.35,
         "z": 22.2
       },
       "range": 7
@@ -11404,7 +11335,7 @@
       "intensity": 13,
       "position": {
         "x": 24.4,
-        "y": 3.7,
+        "y": 3.35,
         "z": 11
       },
       "range": 10
@@ -11437,7 +11368,7 @@
       "intensity": 8,
       "position": {
         "x": -24.6,
-        "y": 3.7,
+        "y": 3.35,
         "z": 11
       },
       "range": 9
@@ -11448,7 +11379,7 @@
       "intensity": 12,
       "position": {
         "x": -15,
-        "y": -2.9,
+        "y": -3.05,
         "z": 8.6
       },
       "range": 9
@@ -11459,7 +11390,7 @@
       "intensity": 12,
       "position": {
         "x": -5.4,
-        "y": -2.9,
+        "y": -3.05,
         "z": 8.6
       },
       "range": 9
@@ -11481,7 +11412,7 @@
       "intensity": 12,
       "position": {
         "x": -15,
-        "y": -2.9,
+        "y": -3.05,
         "z": 13.2
       },
       "range": 8
@@ -11492,7 +11423,7 @@
       "intensity": 12,
       "position": {
         "x": -5.4,
-        "y": -2.9,
+        "y": -3.05,
         "z": 13.2
       },
       "range": 8

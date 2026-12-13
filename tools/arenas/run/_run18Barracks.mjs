@@ -71,9 +71,10 @@ const DOORS = [
   D('x', 0, -25, 2.4),
   D('x', -12, -25, 3),
   D('x', -12, 25, 2.4),
-  D('z', -14, 2, 2.4),
+  // Drzwi hali przy schodach odsunięte na północ: bieg brk_flight zaczyna się w z = 2,4.
+  D('z', -14, 0, 2.4),
   D('z', -14, -6, 3),
-  D('z', 14, 1.6, 3),
+  D('z', 14, 0.3, 3),
   D('z', 14, -7, 2.4),
   D('x', -2, 34, 2),
   D('x', -16, 0, 3, 3),
@@ -800,7 +801,8 @@ function northRooms(k, placer) {
 
   // Gabinet dowódcy: biurko przodem do drzwi sali odpraw.
   k.deco('vlt_rug', 30, 0, -23, Q);
-  placer.prop('res_colonel_desk', 31.6, -23, 0, -1);
+  // Monitory biurka (lokalne +Z) patrzą na fotel dowódcy pod ścianą.
+  placer.prop('res_colonel_desk', 31.6, -23, 0, 1);
   placer.prop('off_office_chair', 33.4, -23, 0, -1);
   for (const z of [-24.1, -21.9])
     placer.prop('res_lounge_armchair', 28.6, z, 0, 1);

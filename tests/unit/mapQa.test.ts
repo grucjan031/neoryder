@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { qaMap, type QaMapData, type QaRule } from '../../src/world/mapQa';
+import { auditMap } from '../../src/world/mapAudit';
 import { invalid, qaMaps } from '../../tools/maps/mapQaCatalog';
 import baseline from './mapQa.baseline.json';
 
@@ -268,6 +269,141 @@ describe('repeatedModel', () => {
     expect(
       rules(room({ decor: row('off_office_chair', () => 0) }), 'repeatedModel'),
     ).toEqual([]);
+  });
+});
+
+describe('modelOverlap', () => {
+  it('kosz wstawiony w lodówkę', () => {
+    const map = room({
+      decor: [
+        { model: 'blk_fridge', position: v(0, 0, 0), yaw: 0 },
+        { model: 'blk_wastebasket', position: v(0.1, 0, 0.1), yaw: 0 },
+      ],
+    });
+    const found = rules(map, 'modelOverlap');
+    expect(found).toHaveLength(1);
+    expect(found[0]).toMatchObject({ severity: 'error', path: 'decor[1]' });
+  });
+  it('kubek na stole, krzesło wsunięte pod stół i stojące obok modele przechodzą', () => {
+    const map = room({
+      decor: [
+        { model: 'blk_dining_table', position: v(0, 0, 0), yaw: 0 },
+        // Leży na blacie (nośnik) i dotyka go spodem.
+        { model: 'blk_mug', position: v(0.2, 0.78, 0), yaw: 0 },
+        // Para dozwolona w modelFacing.json (krzesło przy stole).
+        { model: 'blk_dining_chair', position: v(0, 0, 0.45), yaw: Math.PI },
+        { model: 'blk_fridge', position: v(3, 0, 0), yaw: 0 },
+        { model: 'blk_wastebasket', position: v(3.6, 0, 0), yaw: 0 },
+      ],
+    });
+    expect(rules(map, 'modelOverlap')).toEqual([]);
+  });
+});
+
+describe('modelInPassage', () => {
+  const walls = [
+    floor(-10, -10, 20, 20),
+    { position: v(-3.5, 1.5, 0), size: v(5, 3, 0.3) },
+    { position: v(3.5, 1.5, 0), size: v(5, 3, 0.3) },
+  ];
+  it('lodówka w świetle przejścia', () => {
+    const map = room({
+      blocks: walls,
+      decor: [{ model: 'blk_fridge', position: v(0.3, 0, 0.7), yaw: 0 }],
+    });
+    const found = rules(map, 'modelInPassage');
+    expect(found).toHaveLength(1);
+    expect(found[0]).toMatchObject({ severity: 'error', path: 'decor[0]' });
+    expect(found[0]!.message).toContain('wolne');
+  });
+  it('mebel obok przejścia, niski drobiazg, lampa pod sufitem i skrzydło drzwi przechodzą', () => {
+    const map = room({
+      blocks: walls,
+      decor: [
+        { model: 'blk_fridge', position: v(2.2, 0, 0.7), yaw: 0 },
+        { model: 'blk_papers', position: v(0, 0, 0.5), yaw: 0 },
+        { model: 'wh_ceiling_lamp', position: v(0, 2.6, 0), yaw: 0 },
+        { model: 'blk_door_torn', position: v(0.4, 0, 0.6), yaw: 0.3 },
+      ],
+    });
+    expect(rules(map, 'modelInPassage')).toEqual([]);
+  });
+  it('okno nad posadzką nie jest przejściem', () => {
+    const map = room({
+      blocks: [
+        floor(-10, -10, 20, 20),
+        { position: v(-3.5, 1.5, 0), size: v(5, 3, 0.3) },
+        { position: v(3.5, 1.5, 0), size: v(5, 3, 0.3) },
+        // Parapet w płaszczyźnie ściany zamienia otwór w okno.
+        { position: v(0, 0.5, 0), size: v(2, 1, 0.3) },
+      ],
+      decor: [{ model: 'blk_fridge', position: v(0.3, 0, 0.7), yaw: 0 }],
+    });
+    expect(rules(map, 'modelInPassage')).toEqual([]);
+  });
+});
+
+describe('auditIgnore w danych mapy', () => {
+  const tilted = room({
+    blocks: [
+      {
+        position: v(0, 0.4, 0),
+        size: v(0.8, 0.8, 1.6),
+        model: 'blk_fridge',
+        rotation: v(Math.PI / 2, 0, 0),
+      },
+    ],
+  });
+  it('wycisza tylko zgłoszenie o tej samej regule i ścieżce', () => {
+    expect(rules(tilted, 'tiltedModel')).toHaveLength(1);
+    const reason = 'Przewrócona lodówka w scenie walki.';
+    expect(
+      rules(
+        {
+          ...tilted,
+          auditIgnore: [{ rule: 'tiltedModel', path: 'blocks[0]', reason }],
+        },
+        'tiltedModel',
+      ),
+    ).toEqual([]);
+    expect(
+      rules(
+        {
+          ...tilted,
+          auditIgnore: [{ rule: 'tiltedModel', path: 'blocks[1]', reason }],
+        },
+        'tiltedModel',
+      ),
+    ).toHaveLength(1);
+  });
+  it('wymaga powodu; wpisy reguł audytu nie są błędem QA', () => {
+    expect(() =>
+      qaMap({
+        ...tilted,
+        auditIgnore: [{ rule: 'tiltedModel', path: 'blocks[0]', reason: ' ' }],
+      }),
+    ).toThrow();
+    expect(
+      rules(
+        {
+          ...tilted,
+          auditIgnore: [
+            { rule: 'floatingObject', path: 'blocks[0]', reason: 'audyt' },
+          ],
+        },
+        'tiltedModel',
+      ),
+    ).toHaveLength(1);
+  });
+  it('mapAudit przyjmuje wyjątek z regułą QA', () => {
+    expect(() =>
+      auditMap({
+        ...tilted,
+        auditIgnore: [
+          { rule: 'tiltedModel', path: 'blocks[0]', reason: 'scena' },
+        ],
+      } as Parameters<typeof auditMap>[0]),
+    ).not.toThrow();
   });
 });
 

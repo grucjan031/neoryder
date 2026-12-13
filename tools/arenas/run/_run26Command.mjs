@@ -297,8 +297,9 @@ function planning(k) {
 
 function commander(k) {
   const room = 'commander';
-  put(k, 'res_colonel_desk', 25, 0, 16, -Q);
-  put(k, 'off_office_chair', 26.6, 0, 16, Q);
+  // Monitory biurka (lokalne +Z) patrzą na fotel dowódcy; fotel przodem do blatu.
+  put(k, 'res_colonel_desk', 25, 0, 16, Q);
+  put(k, 'off_office_chair', 26.6, 0, 16, -Q);
   against(k, room, 'e', 21.2, 'res_trophy_case_tall');
   against(k, room, 'e', 11.6, 'res_wardrobe_glass');
   against(k, room, 's', 15, 'res_bookshelf_wall');
@@ -324,6 +325,12 @@ function operators(k) {
     if (!(x === 12.6 && z === -3.2) && !(x === 23.2 && z === 6.2) && !(x === 16.8 && z === 6.2)) put(k, 'off_office_chair', x, 0, z + 1.4, PI);
   }
   against(k, room, 'e', -0.6, 'lab_mainframe_console');
+  k.arena.qaIgnore(
+    'seatWrongSide',
+    'off_office_chair',
+    { x: 27.4, z: -1.8 },
+    'Krzesło stoi przodem do własnego stanowiska off_desk_pod (27,4; −3,2); konsola przy ścianie wschodniej obok nie jest jego biurkiem.',
+  );
   against(k, room, 'e', 2.4, 'off_coffee_machine');
   against(k, room, 'n', 14, 'off_filing_cabinet');
   against(k, room, 's', 14, 'off_filing_cabinet', {});
@@ -463,7 +470,7 @@ function dress(k) {
   against(k, 'monitoring', 'n', -14, 'res_cctv_monitor_wall', { collide: false });
   against(k, 'monitoring', 's', -27.4, 'off_office_server_rack');
   against(k, 'monitoring', 's', -26, 'off_office_server_rack');
-  against(k, 'monitoring', 's', -13.4, 'blm_crt_stack');
+  against(k, 'monitoring', 's', -17.6, 'blm_crt_stack'); // obok kanapy, nie w niej
   k.neon('fus_main_control_room', -10.17, 3.1, 6.4, 2, 1, -Q, COLOR.blue, 0.06);
   strip(k, -26, -2, H, 0, 'z', '#8dffa0', 3, 9, undefined, 'neon_green');
   strip(k, -26, 5, H, 0, 'z', '#8dffa0', 3, 9, undefined, 'neon_green');
@@ -570,7 +577,7 @@ function dress2(k) {
   wallLed(k, 29.95, 1.3, 2, 'z', 15.6, 'neon_green');
   light(k, 28.4, 2.0, 6.4, '#6dff4a', 3, 7, 0);
   light(k, 28.4, 2.0, -3.4, RB, 4, 8, 0);
-  against(k, 'operators', 'w', -4.8, 'mall_trash_bin');
+  against(k, 'operators', 'w', -3.6, 'mall_trash_bin'); // obok donicy w narożniku (x 11,5)
   against(k, 'operators', 'w', 8.2, 'off_office_printer');
   // Zbrojownia: rząd szaf z bursztynową listwą.
   wallLed(k, 20, 2.65, -21.97, 'x', 15.6, 'neon_amber');

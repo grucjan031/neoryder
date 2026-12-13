@@ -143,9 +143,10 @@ function market(k) {
   ];
   for (const [m, x] of north) put(k, m, x, 0, -6.4, 0);
   const south = [
-    ['city_stall', -11.4], ['bw_targ_tea_counter', -0.2], ['city_market_stall_canopy', 4.6], ['city_stall', 12.2],
+    ['city_stall', -11.4], ['bw_targ_tea_counter', -0.2], ['city_market_stall_canopy', 4.6], ['city_stall', 11.6],
   ];
-  for (const [m, x] of south) put(k, m, x, 0, 8.3, PI);
+  // Wschodni stragan cofnięty od przejścia w ścianie x = 14 (z 4,5…7,5).
+  for (const [m, x] of south) put(k, m, x, 0, x > 11 ? 8.6 : 8.3, PI);
   put(k, 'blm_counter', 0, 0, 1, 0);
   put(k, 'blm_counter_b', 0, 0, 2.2, PI);
   put(k, 'bw_targ_tarp_canopy', -10.8, 0, 0.8, 0);
@@ -153,7 +154,7 @@ function market(k) {
   put(k, 'bw_targ_crate_stack', 9.9, 0, 1.4, -0.3);
   put(k, 'bw_targ_stool_set', -6.6, 0, 5.4, 0.2);
   put(k, 'blm_bar_table', 5.8, 0, -3.4, 0);
-  put(k, 'city_crates', -12.6, 0, -2.6, -0.2);
+  put(k, 'city_crates', -11.8, 0, -2.6, -0.2); // poza światłem przejścia w ścianie x = −14
   // Towar rozłożony na wysepkach i przy filarach.
   put(k, 'mall_display_table', -1.2, 0, -3.5, 0);
   put(k, 'bw_targ_fish_table', 7.8, 0, 3.0, 0.1);
@@ -168,7 +169,7 @@ function market(k) {
   put(k, 'mall_promo_stand', -8.2, 0, -3.6, 0.3);
   k.deco('ab_cardboard_scatter', 2.6, 0, 5.8, 0.6);
   k.deco('city_trash_bags', -9.2, 0, 9.0, 0.4);
-  k.deco('city_trash_bags', 9.6, 0, 9.0, 2.4);
+  k.deco('city_trash_bags', 7.0, 0, 9.0, 2.4); // obok drzwi (x 7,8…10,2), nie w nich
   k.deco('ab_cardboard_scatter', -8.6, 0, 7.2, 2.1);
   k.deco('pst_bottles', -1.2, 0.91, -3.5, 0.3);
   k.deco('pst_bottles_b', 7.8, 1.1, 3.0, 1.1);
@@ -340,7 +341,7 @@ function hacker(k) {
   against(k, 'hacker', 'w', -18.2, 'vlt_server');
   against(k, 'hacker', 'e', -20, 'blm_crt_stack_b');
   against(k, 'hacker', 's', -26.4, 'blm_cot');
-  k.deco('pst_bottles', -16.2, 0, -13.2, 0.4);
+  k.deco('pst_bottles', -16.7, 0, -12.8, 0.4);
   against(k, 'hacker', 'n', -17, 'blm_tech_shelf');
   // Drugie stanowisko pracy, rack z chłodzeniem, wózek ze sprzętem i śmietnik.
   put(k, 'blm_plan_table', -22, 0, -14.6, 0);
@@ -368,7 +369,7 @@ function storage(k) {
   for (const [x, z, m, yaw] of [
     [-11, -12, 'city_crates', 0.2], [-9.6, -12.4, 'bw_targ_crate_stack', 0], [-2, -13.6, 'trm_crate_secure', 0.1],
     [1.6, -18.6, 'trm_pallet_wrapped', 0], [1.6, -16.6, 'trm_pallet_wrapped_b', 0],
-    [-12.4, -15.8, 'junk_tire_pile', 0], [2, -10, 'ab_crate_broken', 0.6],
+    [-10.6, -15.9, 'junk_tire_pile', 0], [2, -10, 'ab_crate_broken', 0.6],
   ]) put(k, m, x, 0, z, yaw);
   put(k, 'trm_crate_secure', -2, 1, -13.6, 0.25);
   for (const [x, z, m, yaw] of [
@@ -514,7 +515,7 @@ function beds(k) {
   k.fx('fire', 22.8, 1.05, 14.8, 0.5);
   light(k, 22.8, 1.6, 14.8, '#ffae1a', 5, 6, { pattern: 'fire', strength: 0.35 });
   k.deco('pst_bottles_b', 19.6, 0, 16.4, 0.3);
-  for (const [x, z, m, yaw] of [[16.2, 18.6, 'blm_cot', 0], [19.8, 21, 'pst_cardboard_bed', Q], [24.6, 21, 'blm_cot_b', Q]])
+  for (const [x, z, m, yaw] of [[16.2, 17.6, 'blm_cot', 0], [19.8, 21, 'pst_cardboard_bed', Q], [24.6, 21, 'blm_cot_b', Q]])
     put(k, m, x, 0, z, yaw);
   k.deco('blm_cable_drape', 21, LOW_H, 17, 0);
   // Noclegownia: kufry, suszarka, wózek z dobytkiem, lampa.
@@ -522,15 +523,15 @@ function beds(k) {
   put(k, 'brk_laundry_cart', 25.2, 0, 14.2, 0.3);
   against(k, 'beds', 'w', 20.4, 'mall_clothes_rack');
   put(k, 'blk_floor_lamp', 19.4, 0, 13.4, 0);
-  put(k, 'mall_trash_bin', 15.6, 0, 21.2, 0.2);
+  put(k, 'mall_trash_bin', 27.3, 0, 21.45, 0);
   k.deco('blk_bags', 24.4, 0, 18.2, 0.5);
   wallDecal(k, 'beds', 'w', 14.7, 1.8, 'blm_tag_a', 2.6, 1.3);
   wallNeon(k, 'beds', 'n', 25.2, 2.8, 'hotel', 1.8, 0.6, COLOR.amber, 0.3);
   ceilingRow(k, 'beds', [[18.5, 16.6, 'amber', 3], [24.6, 18.4, 'warm', 2.4, true], [18.5, 13.4, 'warm', 2.6], [24.6, 13.2, 'amber', 2.4]]);
   bulb(k, 18, LOW_H, 17, COLOR.warm, 3, 6, { pattern: 'buzz', strength: 0.3 });
   npc(k, 'blmClient', 18.4, 16.6, 0.8, 'cowering');
-  k.deco('ab_mattress_camp', 16.6, 0, 20.4, 0.2);
-  npc(k, 'squatterSleeper', 16.6, 20.4, 0.2);
+  k.deco('ab_mattress_camp', 16.6, 0, 20.75, 0.2);
+  npc(k, 'squatterSleeper', 16.6, 20.75, 0.2);
   npc(k, 'squatterSlumped', 27.0, 13.2, -Q);
 }
 

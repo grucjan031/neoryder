@@ -288,8 +288,9 @@ function yard(k) {
   }
   put(k, 'trm_agv_loaded', 30, 0, -1.5, 0.1);
   put(k, 'trm_pallet_wrapped', 30.4, 0, -22.4, 0);
-  put(k, 'trm_bollard', 29, 0, 9, 0);
-  put(k, 'trm_bollard', 31, 0, 9, 0);
+  // Słupki po bokach bramy (x 28,8…31,2), nie w jej świetle.
+  put(k, 'trm_bollard', 28.5, 0, 9, 0);
+  put(k, 'trm_bollard', 31.5, 0, 9, 0);
 }
 
 /* ───────────── kontrola przesyłek ───────────── */
@@ -398,7 +399,7 @@ function checkpoint(k) {
   wallDecal(k, 'checkpoint', 'n', -18, 3.3, 'trm_kurogane_stencil', 3.6, 1.8);
   // Kolejka do bramek, poczekalnia, bagaż podróżnych.
   for (const x of [-20.6, -15.4]) put(k, 'bw_stn_queue_post_set', x, 0, 22.4, Q);
-  against(k, 'checkpoint', 'e', 18.9, 'bw_stn_waiting_seats');
+  against(k, 'checkpoint', 'w', 16.0, 'bw_stn_waiting_seats'); // pod ścianą zachodnią, między monitorami a przejściem (z 19…21)
   put(k, 'bw_stn_luggage_cart', -14.2, 0, 23.1, 0);
   put(k, 'bw_stn_suitcase_pile', -13.8, 0, 19.0, 0.3);
   put(k, 'bw_stn_info_totem', -15.8, 0, 23.6, PI);
@@ -419,8 +420,8 @@ function operators(k) {
   // Pulpity przodem do okna na halę (wschód). Akcent: zieleń monitorów.
   put(k, 'fus_main_control_desk', -14.4, 0, 5.5, -Q);
   put(k, 'fus_diagnostic_console', -14.4, 0, 1.2, -Q);
-  put(k, 'off_office_chair', -15.7, 0, 5.2, -Q);
-  put(k, 'off_office_chair', -15.7, 0, 1.6, -Q + 0.4);
+  put(k, 'off_office_chair', -15.7, 0, 5.2, Q);
+  put(k, 'off_office_chair', -15.7, 0, 1.6, Q - 0.4);
   against(k, 'operators', 'w', 3, 'res_cctv_monitor_wall', { y: 0.3, collide: false });
   against(k, 'operators', 'w', -1.2, 'off_office_server_rack');
   against(k, 'operators', 'n', -20, 'trm_control_cabinet');
@@ -545,6 +546,13 @@ function office(k) {
   against(k, 'office', 'n', -26, 'off_filing_cabinet');
   put(k, 'off_office_chair', -31.8, 0, 3.3, 0.3);
   put(k, 'off_office_chair', -30.2, 0, 3.3, -0.3);
+  for (const x of [-31.8, -30.2])
+    k.arena.qaIgnore(
+      'seatWrongSide',
+      'off_office_chair',
+      { x, z: 3.3 },
+      'Krzesło dla interesanta po stronie gości biurka dyrektora, przodem do blatu; fotel dyrektora stoi po stronie użytkownika (z 6,6).',
+    );
   put(k, 'blk_plant', -35.4, 0, 9.3, 0);
   against(k, 'office', 'w', 0.8, 'blk_tv_wall', { y: 1.3, collide: false });
   put(k, 'mall_trash_bin', -33.4, 0, 6.7, PI);

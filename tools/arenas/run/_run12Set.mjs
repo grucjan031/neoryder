@@ -194,7 +194,7 @@ export function studio(k) {
   // Podgląd emisji na tylnej ścianie: tło za operatorem nie znika w czerni.
   plaque(k, 'live', -8, 3.1, 3.7, 4.4, 2.2, 2);
   // Kolumny odsłuchowe po bokach planu i krzesło drugiego prowadzącego.
-  for (const [x, yaw] of [[-14.2, 0.45], [7.3, -0.45]]) prop(k, 'dc_speaker', x, -17.2, 0, 0, { rotation: vec(0, yaw, 0) });
+  for (const [x, yaw] of [[-14.2, 0.45], [7.3, -0.45]]) prop(k, 'dc_speaker', x, -16.5, 0, 0, { rotation: vec(0, yaw, 0) });
   prop(k, 'off_office_chair', -4.7, -15.7, 0, 0);
   return screens;
 }
@@ -216,12 +216,12 @@ export function technical(k) {
   plaque(k, 'server', 13, 2.97, -18.84, 4.2, 1.05);
   // Reżyserka widzi plan przez długi pas szkła. Konsola ma suwaki i podgląd audio.
   for (const z of [-2.9, -0.37]) prop(k, 'res_recording_console', 9.4, z, 0, 1);
-  prop(k, 'off_office_chair', 11, -1, 0, 1);
+  prop(k, 'off_office_chair', 10.35, -0.6, 0, -1);
   prop(k, 'res_security_console', 16.9, -2.1, 0, -1);
   plaque(k, 'control', 13.05, 2.5, -6.66, 4, 1);
   // Rząd wydawcy pod tylną ścianą i wygłuszenie, które oddziela salę od korytarza.
   prop(k, 'off_executive_desk', 12.1, 2.85, 0, 0);
-  prop(k, 'off_office_chair', 12.1, 1.75, 0, 2);
+  prop(k, 'off_office_chair', 12.1, 1.75, 0, 0);
   for (const x of [9.4, 12.1])
     deco(k, 'off_acoustic_wall_panel', x, 0.75, 3.92, Math.PI);
   deco(k, 'off_acoustic_wall_panel', 9.6, 0.75, -6.92);

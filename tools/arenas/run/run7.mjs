@@ -410,19 +410,23 @@ function landingMass(k, rect, y, floorY) {
 }
 
 function circulation(k, placer) {
-  // 1. Klatka #1: Schody Piwniczne Zachodnie (L0 <-> B, X ∈ [-8.4, -5.2], Z: +16.0 -> +21.0 -> +24.0 -> +29.0).
-  stairFlightWithRails(k, -6.8, 3.2, Y_L0, 16.0, Y_MB0, 21.0, 'neon_amber');
-  deck(k, R(-8.42, -5.18, 21.0, 24.0), Y_MB0, MAT_CONCRETE);
-  landingMass(k, R(-8.4, -5.2, 21.0, 24.0), Y_MB0, Y_B);
+  // 1. Klatka #1: Schody Piwniczne Zachodnie (L0 <-> B, X ∈ [-8.4, -5.2], Z: podest +16.0..+17.2, bieg +17.2 -> +22.2, spocznik -> +24.0, bieg -> +29.0).
+  // Podest 1,2 m za otworem w ścianie holu (z = 16): bieg nie zaczyna się w przejściu.
+  deck(k, R(-8.42, -5.18, 16.0, 17.2), Y_L0, MAT_CONCRETE);
+  stairFlightWithRails(k, -6.8, 3.2, Y_L0, 17.2, Y_MB0, 22.2, 'neon_amber');
+  deck(k, R(-8.42, -5.18, 22.1, 24.0), Y_MB0, MAT_CONCRETE);
+  landingMass(k, R(-8.4, -5.2, 22.1, 24.0), Y_MB0, Y_B);
   stairFlightWithRails(k, -6.8, 3.2, Y_MB0, 24.0, Y_B, 29.0, 'neon_amber', Y_B);
   placer.reserve(R(-8.5, -5.1, 15.2, 16.4), Y_L0);
   placer.reserve(R(-8.5, -5.1, 20.8, 24.2), Y_MB0);
   placer.reserve(R(-8.5, -5.1, 28.6, 29.8), Y_B);
 
-  // 2. Klatka #2: Schody Piwniczne Wschodnie (L0 <-> B, X ∈ [+5.2, +8.4], Z: +16.0 -> +21.0 -> +24.0 -> +29.0).
-  stairFlightWithRails(k, 6.8, 3.2, Y_L0, 16.0, Y_MB0, 21.0, 'neon_blue');
-  deck(k, R(5.18, 8.42, 21.0, 24.0), Y_MB0, MAT_CONCRETE);
-  landingMass(k, R(5.2, 8.4, 21.0, 24.0), Y_MB0, Y_B);
+  // 2. Klatka #2: Schody Piwniczne Wschodnie (L0 <-> B, X ∈ [+5.2, +8.4], Z: podest +16.0..+17.2, bieg +17.2 -> +22.2, spocznik -> +24.0, bieg -> +29.0).
+  // Podest 1,2 m za otworem w ścianie holu (z = 16): bieg nie zaczyna się w przejściu.
+  deck(k, R(5.18, 8.42, 16.0, 17.2), Y_L0, MAT_CONCRETE);
+  stairFlightWithRails(k, 6.8, 3.2, Y_L0, 17.2, Y_MB0, 22.2, 'neon_blue');
+  deck(k, R(5.18, 8.42, 22.1, 24.0), Y_MB0, MAT_CONCRETE);
+  landingMass(k, R(5.2, 8.4, 22.1, 24.0), Y_MB0, Y_B);
   stairFlightWithRails(k, 6.8, 3.2, Y_MB0, 24.0, Y_B, 29.0, 'neon_blue', Y_B);
   placer.reserve(R(5.1, 8.5, 15.2, 16.4), Y_L0);
   placer.reserve(R(5.1, 8.5, 20.8, 24.2), Y_MB0);
@@ -469,10 +473,10 @@ function rails(k) {
   glassBalustrade(k, 'z', -12.08, -9.7, -6.9, Y_M01);
   glassBalustrade(k, 'z', 12.08, -9.7, -6.9, Y_M01);
   glassBalustrade(k, 'z', 15.12, -9.7, -6.9, Y_M01);
-  glassBalustrade(k, 'z', -8.32, 21.1, 23.9, Y_MB0);
-  glassBalustrade(k, 'z', -5.28, 21.1, 23.9, Y_MB0);
-  glassBalustrade(k, 'z', 5.28, 21.1, 23.9, Y_MB0);
-  glassBalustrade(k, 'z', 8.32, 21.1, 23.9, Y_MB0);
+  glassBalustrade(k, 'z', -8.32, 22.2, 23.9, Y_MB0);
+  glassBalustrade(k, 'z', -5.28, 22.2, 23.9, Y_MB0);
+  glassBalustrade(k, 'z', 5.28, 22.2, 23.9, Y_MB0);
+  glassBalustrade(k, 'z', 8.32, 22.2, 23.9, Y_MB0);
 }
 
 export default function generate() {

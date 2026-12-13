@@ -674,7 +674,7 @@ function buildRoomR15(k, p) {
   // 3. Konsole dowodzenia bunkrem tworzące szykanę przed śluzą ewakuacyjną `exit` (19, -3.3, 32.5),
   // z zachowaniem pełnego odstępu od spawnów #19 (16, -4.8, 21), #20 (19, -4.8, 29) oraz beczki (14, -4.8, 29.5).
   p.prop('res_recording_console', 19.5, 21.0, Y_B, 1);
-  p.prop('res_lounge_armchair', 20.8, 21.0, Y_B, 1);
+  p.prop('res_lounge_armchair', 20.8, 21.0, Y_B, -1);
   p.prop('res_security_console', 16.0, 25.2, Y_B, 2);
   p.prop('res_lounge_armchair', 16.0, 23.8, Y_B, 0);
   p.prop('res_tactical_gun_cabinet', 13.5, 16.8, Y_B, 0);

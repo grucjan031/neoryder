@@ -43,6 +43,8 @@ export const civilianSchema = z.object({
       wakeChance: z.number().min(0).max(1),
     })
     .optional(),
+  /** Ciało (`state: dead`) bez plamy krwi, np. zmarli z wycieńczenia; czerwień jest zarezerwowana dla wrogów. */
+  bloodless: z.boolean().optional(),
 });
 export type CivilianTemper = 'flee' | 'surrender' | 'prone';
 export type CivilianDefinition = z.output<typeof civilianSchema>;

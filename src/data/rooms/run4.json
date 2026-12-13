@@ -59,6 +59,18 @@
       "minM": 10
     }
   },
+  "auditIgnore": [
+    {
+      "path": "blocks[739]",
+      "reason": "Fałszywy otwór: szczelina między dwiema szafami na akta (x 14,25), nie drzwi; pylon bramki laserowej stoi celowo na jej osi.",
+      "rule": "modelInPassage"
+    },
+    {
+      "path": "blocks[886]",
+      "reason": "Fałszywy otwór: 0,74 m szczeliny między segmentami ściany z listew (x −6,37…−5,63) to szew okładziny, nie przejście; osłona na wysokości pasa stoi za nim celowo.",
+      "rule": "modelInPassage"
+    }
+  ],
   "blocks": [
     {
       "material": "off_polished_granite",

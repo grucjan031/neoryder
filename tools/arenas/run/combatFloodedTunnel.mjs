@@ -226,6 +226,7 @@ export default function generate() {
     step: 5,
     kit: KITS.street,
     salt: 1,
+    skip: [[55, 61]], // drzwi wyjścia (x = 22)
     neons: [['noodles', 5.6, 3, 1.5, COLOR.amber]],
   });
   for (const [x, z, yaw] of [

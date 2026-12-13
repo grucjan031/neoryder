@@ -50,6 +50,13 @@
       "minM": 8
     }
   },
+  "auditIgnore": [
+    {
+      "path": "decor[110]",
+      "reason": "Krzesło stoi przodem do własnego stanowiska off_desk_pod (27,4; −3,2); konsola przy ścianie wschodniej obok nie jest jego biurkiem.",
+      "rule": "seatWrongSide"
+    }
+  ],
   "blocks": [
     {
       "material": "off_polished_granite",
@@ -5129,7 +5136,7 @@
     {
       "material": "metal",
       "position": {
-        "x": -13.4092,
+        "x": -17.6092,
         "y": 0.78,
         "z": 9.40935
       },
@@ -6020,7 +6027,7 @@
       "position": {
         "x": 10.473,
         "y": 0.47,
-        "z": -4.8
+        "z": -3.6
       },
       "size": {
         "x": 0.606,
@@ -8143,7 +8150,7 @@
         "y": 0,
         "z": 16
       },
-      "yaw": -1.5707963267948966
+      "yaw": 1.5707963267948966
     },
     {
       "model": "off_office_chair",
@@ -8152,7 +8159,7 @@
         "y": 0,
         "z": 16
       },
-      "yaw": 1.5707963267948966
+      "yaw": -1.5707963267948966
     },
     {
       "model": "res_trophy_case_tall",
@@ -9021,7 +9028,7 @@
     {
       "model": "blm_crt_stack",
       "position": {
-        "x": -13.4,
+        "x": -17.6,
         "y": 0,
         "z": 9.43
       },
@@ -9428,7 +9435,7 @@
       "position": {
         "x": 10.473,
         "y": 0,
-        "z": -4.8
+        "z": -3.6
       },
       "yaw": 1.5707963267948966
     },
@@ -9678,27 +9685,9 @@
     {
       "model": "off_ceiling_light_panel",
       "position": {
-        "x": -20,
-        "y": -1.2,
-        "z": 0.6
-      },
-      "yaw": 0
-    },
-    {
-      "model": "off_ceiling_light_panel",
-      "position": {
         "x": 20,
         "y": -1.2,
         "z": -15
-      },
-      "yaw": 0
-    },
-    {
-      "model": "off_ceiling_light_panel",
-      "position": {
-        "x": -6.4,
-        "y": 3.7,
-        "z": 20.4
       },
       "yaw": 0
     },

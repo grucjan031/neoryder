@@ -461,18 +461,6 @@
 <polygon points="313.5,137.1 315,137.1 315,137.8 313.5,137.8" fill="hsl(199.21 35% 26.71%)" stroke="#50606e" stroke-width="0.15"><title>steel_grating; wierzch 0.44 m</title></polygon>
 <polygon points="289.2,54.89 290.8,54.89 290.8,55.28 289.2,55.28" fill="hsl(199.08 35% 26.73%)" stroke="#50606e" stroke-width="0.15"><title>steel_grating; wierzch 0.46 m</title></polygon>
 <polygon points="339.2,124.89 340.8,124.89 340.8,125.28 339.2,125.28" fill="hsl(199.08 35% 26.73%)" stroke="#50606e" stroke-width="0.15"><title>steel_grating; wierzch 0.46 m</title></polygon>
-<polygon points="376.58,128.16 377.12,128.16 377.12,128.53 376.58,128.53" fill="hsl(198.23 35% 26.87%)" stroke="#50606e" stroke-width="0.15"><title>rubber; wierzch 0.56 m</title></polygon>
-<polygon points="376.58,129.47 377.12,129.47 377.12,129.84 376.58,129.84" fill="hsl(198.23 35% 26.87%)" stroke="#50606e" stroke-width="0.15"><title>rubber; wierzch 0.56 m</title></polygon>
-<polygon points="378.88,128.16 379.42,128.16 379.42,128.53 378.88,128.53" fill="hsl(198.23 35% 26.87%)" stroke="#50606e" stroke-width="0.15"><title>rubber; wierzch 0.56 m</title></polygon>
-<polygon points="378.88,129.47 379.42,129.47 379.42,129.84 378.88,129.84" fill="hsl(198.23 35% 26.87%)" stroke="#50606e" stroke-width="0.15"><title>rubber; wierzch 0.56 m</title></polygon>
-<polygon points="404.58,125.16 405.12,125.16 405.12,125.53 404.58,125.53" fill="hsl(198.23 35% 26.87%)" stroke="#50606e" stroke-width="0.15"><title>rubber; wierzch 0.56 m</title></polygon>
-<polygon points="404.58,126.47 405.12,126.47 405.12,126.84 404.58,126.84" fill="hsl(198.23 35% 26.87%)" stroke="#50606e" stroke-width="0.15"><title>rubber; wierzch 0.56 m</title></polygon>
-<polygon points="406.88,125.16 407.42,125.16 407.42,125.53 406.88,125.53" fill="hsl(198.23 35% 26.87%)" stroke="#50606e" stroke-width="0.15"><title>rubber; wierzch 0.56 m</title></polygon>
-<polygon points="406.88,126.47 407.42,126.47 407.42,126.84 406.88,126.84" fill="hsl(198.23 35% 26.87%)" stroke="#50606e" stroke-width="0.15"><title>rubber; wierzch 0.56 m</title></polygon>
-<polygon points="426.58,148.16 427.12,148.16 427.12,148.53 426.58,148.53" fill="hsl(198.23 35% 26.87%)" stroke="#50606e" stroke-width="0.15"><title>rubber; wierzch 0.56 m</title></polygon>
-<polygon points="426.58,149.47 427.12,149.47 427.12,149.84 426.58,149.84" fill="hsl(198.23 35% 26.87%)" stroke="#50606e" stroke-width="0.15"><title>rubber; wierzch 0.56 m</title></polygon>
-<polygon points="428.88,148.16 429.42,148.16 429.42,148.53 428.88,148.53" fill="hsl(198.23 35% 26.87%)" stroke="#50606e" stroke-width="0.15"><title>rubber; wierzch 0.56 m</title></polygon>
-<polygon points="428.88,149.47 429.42,149.47 429.42,149.84 428.88,149.84" fill="hsl(198.23 35% 26.87%)" stroke="#50606e" stroke-width="0.15"><title>rubber; wierzch 0.56 m</title></polygon>
 <polygon points="246.48,106.5 247.71,106.5 247.71,109.5 246.48,109.5" fill="hsl(198.02 35% 26.91%)" stroke="#50606e" stroke-width="0.15"><title>steel_grating; wierzch 0.59 m</title></polygon>
 <polygon points="316.29,106.5 317.52,106.5 317.52,109.5 316.29,109.5" fill="hsl(198.02 35% 26.91%)" stroke="#50606e" stroke-width="0.15"><title>steel_grating; wierzch 0.59 m</title></polygon>
 <polygon points="168.48,131.5 169.71,131.5 169.71,134.5 168.48,134.5" fill="hsl(198.02 35% 26.91%)" stroke="#50606e" stroke-width="0.15"><title>steel_grating; wierzch 0.59 m</title></polygon>
@@ -529,9 +517,6 @@
 <polygon points="313.5,136.4 315,136.4 315,137.1 313.5,137.1" fill="hsl(197.42 35% 27.01%)" stroke="#50606e" stroke-width="0.15"><title>steel_grating; wierzch 0.66 m</title></polygon>
 <polygon points="289.2,55.28 290.8,55.28 290.8,55.67 289.2,55.67" fill="hsl(197.23 35% 27.05%)" stroke="#50606e" stroke-width="0.15"><title>steel_grating; wierzch 0.68 m</title></polygon>
 <polygon points="339.2,125.28 340.8,125.28 340.8,125.67 339.2,125.67" fill="hsl(197.23 35% 27.05%)" stroke="#50606e" stroke-width="0.15"><title>steel_grating; wierzch 0.68 m</title></polygon>
-<polygon points="376.3,128.18 379.7,128.18 379.7,129.82 376.3,129.82" fill="hsl(196.85 35% 27.11%)" stroke="#50606e" stroke-width="0.15"><title>metal; wierzch 0.73 m</title></polygon>
-<polygon points="404.3,125.17 407.7,125.17 407.7,126.83 404.3,126.83" fill="hsl(196.85 35% 27.11%)" stroke="#50606e" stroke-width="0.15"><title>metal; wierzch 0.73 m</title></polygon>
-<polygon points="426.3,148.18 429.7,148.18 429.7,149.82 426.3,149.82" fill="hsl(196.85 35% 27.11%)" stroke="#50606e" stroke-width="0.15"><title>metal; wierzch 0.73 m</title></polygon>
 <polygon points="247.71,106.5 248.95,106.5 248.95,109.5 247.71,109.5" fill="hsl(196.43 35% 27.18%)" stroke="#50606e" stroke-width="0.15"><title>steel_grating; wierzch 0.78 m</title></polygon>
 <polygon points="315.05,106.5 316.29,106.5 316.29,109.5 315.05,109.5" fill="hsl(196.43 35% 27.18%)" stroke="#50606e" stroke-width="0.15"><title>steel_grating; wierzch 0.78 m</title></polygon>
 <polygon points="169.71,131.5 170.95,131.5 170.95,134.5 169.71,134.5" fill="hsl(196.43 35% 27.18%)" stroke="#50606e" stroke-width="0.15"><title>steel_grating; wierzch 0.78 m</title></polygon>
@@ -600,7 +585,7 @@
 <polygon points="307,166.75 309,166.75 309,167.25 307,167.25" fill="hsl(195.23 35% 27.39%)" stroke="#50606e" stroke-width="0.15"><title>city_barrier; wierzch 0.93 m</title></polygon>
 <polygon points="335,166.75 337,166.75 337,167.25 335,167.25" fill="hsl(195.23 35% 27.39%)" stroke="#50606e" stroke-width="0.15"><title>city_barrier; wierzch 0.93 m</title></polygon>
 <polygon points="363,166.75 365,166.75 365,167.25 363,167.25" fill="hsl(195.23 35% 27.39%)" stroke="#50606e" stroke-width="0.15"><title>city_barrier; wierzch 0.93 m</title></polygon>
-<polygon points="47,164.75 49,164.75 49,165.25 47,165.25" fill="hsl(195.23 35% 27.39%)" stroke="#50606e" stroke-width="0.15"><title>city_barrier; wierzch 0.93 m</title></polygon>
+<polygon points="47,156.75 49,156.75 49,157.25 47,157.25" fill="hsl(195.23 35% 27.39%)" stroke="#50606e" stroke-width="0.15"><title>city_barrier; wierzch 0.93 m</title></polygon>
 <polygon points="119,163.75 121,163.75 121,164.25 119,164.25" fill="hsl(195.23 35% 27.39%)" stroke="#50606e" stroke-width="0.15"><title>city_barrier; wierzch 0.93 m</title></polygon>
 <polygon points="323,169.75 325,169.75 325,170.25 323,170.25" fill="hsl(195.23 35% 27.39%)" stroke="#50606e" stroke-width="0.15"><title>city_barrier; wierzch 0.93 m</title></polygon>
 <polygon points="54,96.75 56,96.75 56,97.25 54,97.25" fill="hsl(195.23 35% 27.39%)" stroke="#50606e" stroke-width="0.15"><title>city_barrier; wierzch 0.93 m</title></polygon>
@@ -614,6 +599,9 @@
 <polygon points="199.2,165.5 200.5,165.5 200.5,170.5 199.2,170.5" fill="hsl(194.65 35% 27.49%)" stroke="#50606e" stroke-width="0.15"><title>steel_grating; wierzch 1 m</title></polygon>
 <polygon points="341.6,47.73 342.7,47.73 342.7,48 341.6,48" fill="none" stroke="#d8bd87" stroke-width="0.15" stroke-dasharray="1 1"><title>steel_grating; wierzch 1 m</title></polygon>
 <polygon points="281.12,30 282.4,30 282.4,34 281.12,34" fill="hsl(194.65 35% 27.49%)" stroke="#50606e" stroke-width="0.15"><title>steel_grating; wierzch 1 m</title></polygon>
+<polygon points="379.68,128.53 380.52,128.53 380.52,129.07 379.68,129.07" fill="hsl(194.16 35% 27.57%)" stroke="#50606e" stroke-width="0.15"><title>trm_tool_cart; wierzch 1.06 m</title></polygon>
+<polygon points="407.68,125.53 408.52,125.53 408.52,126.07 407.68,126.07" fill="hsl(194.16 35% 27.57%)" stroke="#50606e" stroke-width="0.15"><title>trm_tool_cart; wierzch 1.06 m</title></polygon>
+<polygon points="429.68,148.53 430.52,148.53 430.52,149.07 429.68,149.07" fill="hsl(194.16 35% 27.57%)" stroke="#50606e" stroke-width="0.15"><title>trm_tool_cart; wierzch 1.06 m</title></polygon>
 <polygon points="191.5,61 216.5,61 216.5,65 191.5,65" fill="hsl(193.84 35% 27.63%)" stroke="#50606e" stroke-width="0.15"><title>maglev_body_panel; wierzch 1.1 m</title></polygon>
 <polygon points="192,61.1 216,61.1 216,64.9 192,64.9" fill="none" stroke="#d8bd87" stroke-width="0.3" stroke-dasharray="1 1"><title>maglev_body_panel; wierzch 1.1 m; chodzenie</title></polygon>
 <polygon points="197,60.3 198.5,60.3 198.5,61 197,61" fill="hsl(193.84 35% 27.63%)" stroke="#50606e" stroke-width="0.15"><title>steel_grating; wierzch 1.1 m</title></polygon>
@@ -750,9 +738,6 @@
 <polygon points="325.7,146.25 330.3,146.25 330.3,147.75 325.7,147.75" fill="hsl(192.37 35% 27.88%)" stroke="#50606e" stroke-width="0.15"><title>rail_sleeper_concrete; wierzch 1.28 m</title></polygon>
 <polygon points="359.7,146.25 364.3,146.25 364.3,147.75 359.7,147.75" fill="hsl(192.37 35% 27.88%)" stroke="#50606e" stroke-width="0.15"><title>rail_sleeper_concrete; wierzch 1.28 m</title></polygon>
 <polygon points="198,163 199.37,163 199.37,167 198,167" fill="hsl(192.23 35% 27.9%)" stroke="#50606e" stroke-width="0.15"><title>steel_grating; wierzch 1.3 m</title></polygon>
-<polygon points="379.48,128.28 379.63,128.28 379.63,129.72 379.48,129.72" fill="hsl(191.97 35% 27.95%)" stroke="#50606e" stroke-width="0.15"><title>metal; wierzch 1.33 m</title></polygon>
-<polygon points="407.48,125.28 407.63,125.28 407.63,126.72 407.48,126.72" fill="hsl(191.97 35% 27.95%)" stroke="#50606e" stroke-width="0.15"><title>metal; wierzch 1.33 m</title></polygon>
-<polygon points="429.48,148.28 429.63,148.28 429.63,149.72 429.48,149.72" fill="hsl(191.97 35% 27.95%)" stroke="#50606e" stroke-width="0.15"><title>metal; wierzch 1.33 m</title></polygon>
 <polygon points="144.01,88.46 145.99,88.46 145.99,89.54 144.01,89.54" fill="hsl(191.97 35% 27.95%)" stroke="#50606e" stroke-width="0.15"><title>city_dumpster; wierzch 1.33 m</title></polygon>
 <polygon points="176.01,88.46 177.99,88.46 177.99,89.54 176.01,89.54" fill="hsl(191.97 35% 27.95%)" stroke="#50606e" stroke-width="0.15"><title>city_dumpster; wierzch 1.33 m</title></polygon>
 <polygon points="208.01,88.46 209.99,88.46 209.99,89.54 208.01,89.54" fill="hsl(191.97 35% 27.95%)" stroke="#50606e" stroke-width="0.15"><title>city_dumpster; wierzch 1.33 m</title></polygon>
@@ -830,9 +815,6 @@
 <polygon points="201.8,165.5 203.1,165.5 203.1,170.5 201.8,170.5" fill="hsl(191.4 35% 28.05%)" stroke="#50606e" stroke-width="0.15"><title>steel_grating; wierzch 1.4 m</title></polygon>
 <polygon points="341.6,48.27 342.7,48.27 342.7,48.54 341.6,48.54" fill="none" stroke="#d8bd87" stroke-width="0.15" stroke-dasharray="1 1"><title>steel_grating; wierzch 1.4 m</title></polygon>
 <polygon points="283.68,30 284.96,30 284.96,34 283.68,34" fill="hsl(191.4 35% 28.05%)" stroke="#50606e" stroke-width="0.15"><title>steel_grating; wierzch 1.4 m</title></polygon>
-<polygon points="376.63,128.38 378.68,128.38 378.68,129.63 376.63,129.63" fill="hsl(191.15 35% 28.09%)" stroke="#50606e" stroke-width="0.15"><title>corrugated; wierzch 1.43 m</title></polygon>
-<polygon points="404.63,125.38 406.68,125.38 406.68,126.63 404.63,126.63" fill="hsl(191.15 35% 28.09%)" stroke="#50606e" stroke-width="0.15"><title>corrugated; wierzch 1.43 m</title></polygon>
-<polygon points="426.63,148.38 428.68,148.38 428.68,149.63 426.63,149.63" fill="hsl(191.15 35% 28.09%)" stroke="#50606e" stroke-width="0.15"><title>corrugated; wierzch 1.43 m</title></polygon>
 <polygon points="45.79,176.03 50.21,176.03 50.21,177.97 45.79,177.97" fill="hsl(190.91 35% 28.13%)" stroke="#50606e" stroke-width="0.15"><title>city_car; wierzch 1.46 m</title></polygon>
 <polygon points="73.79,176.03 78.21,176.03 78.21,177.97 73.79,177.97" fill="hsl(190.91 35% 28.13%)" stroke="#50606e" stroke-width="0.15"><title>city_car; wierzch 1.46 m</title></polygon>
 <polygon points="101.79,176.03 106.21,176.03 106.21,177.97 101.79,177.97" fill="hsl(190.91 35% 28.13%)" stroke="#50606e" stroke-width="0.15"><title>city_car; wierzch 1.46 m</title></polygon>
@@ -988,6 +970,9 @@
 <polygon points="289.2,57.61 290.8,57.61 290.8,58 289.2,58" fill="hsl(186.1 35% 28.95%)" stroke="#50606e" stroke-width="0.15"><title>steel_grating; wierzch 2.05 m</title></polygon>
 <polygon points="339.2,127.61 340.8,127.61 340.8,128 339.2,128" fill="hsl(186.1 35% 28.95%)" stroke="#50606e" stroke-width="0.15"><title>steel_grating; wierzch 2.05 m</title></polygon>
 <polygon points="203.49,163 204.86,163 204.86,167 203.49,167" fill="hsl(185.81 35% 29%)" stroke="#50606e" stroke-width="0.15"><title>steel_grating; wierzch 2.09 m</title></polygon>
+<polygon points="376.6,128.4 379.4,128.4 379.4,129.6 376.6,129.6" fill="hsl(185.7 35% 29.02%)" stroke="#50606e" stroke-width="0.15"><title>wh_forklift; wierzch 2.1 m</title></polygon>
+<polygon points="404.6,125.4 407.4,125.4 407.4,126.6 404.6,126.6" fill="hsl(185.7 35% 29.02%)" stroke="#50606e" stroke-width="0.15"><title>wh_forklift; wierzch 2.1 m</title></polygon>
+<polygon points="426.6,148.4 429.4,148.4 429.4,149.6 426.6,149.6" fill="hsl(185.7 35% 29.02%)" stroke="#50606e" stroke-width="0.15"><title>wh_forklift; wierzch 2.1 m</title></polygon>
 <polygon points="45,160.88 51.5,160.88 51.5,161.13 45,161.13" fill="hsl(185.7 35% 29.02%)" stroke="#50606e" stroke-width="0.15"><title>metal; wierzch 2.1 m</title></polygon>
 <polygon points="56.5,160.88 63,160.88 63,161.13 56.5,161.13" fill="hsl(185.7 35% 29.02%)" stroke="#50606e" stroke-width="0.15"><title>metal; wierzch 2.1 m</title></polygon>
 <polygon points="117,159.88 123.5,159.88 123.5,160.13 117,160.13" fill="hsl(185.7 35% 29.02%)" stroke="#50606e" stroke-width="0.15"><title>metal; wierzch 2.1 m</title></polygon>

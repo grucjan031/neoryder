@@ -501,7 +501,9 @@ function calibration(k) {
   prop(k, 'city_barrier', -16.1, 11.32);
   k.deco('wh_wall_terminal', -10.5, 3.9, -8);
   for (const x of [-18.8, -13.2]) {
-    box(k, x, 0.55, -1, 0.54, 1.1, 3.8, 'machine', { model: 'cover_low' });
+    // Dwie osłony w naturalnej proporcji zamiast jednej rozciągniętej ×2.
+    for (const z of [-1.95, -0.05])
+      box(k, x, 0.55, z, 0.54, 1.1, 1.86, 'machine', { model: 'cover_low' });
     box(k, x, 1.22, -1, 0.36, 0.24, 0.4, 'hivis');
   }
   k.hazards.push(

@@ -2713,15 +2713,6 @@
       "yaw": 0
     },
     {
-      "model": "city_pipe_run",
-      "position": {
-        "x": 21.5,
-        "y": 0,
-        "z": -47.7
-      },
-      "yaw": 0
-    },
-    {
       "model": "city_door",
       "position": {
         "x": 26.5,

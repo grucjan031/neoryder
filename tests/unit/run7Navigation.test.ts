@@ -61,8 +61,9 @@ it.each(targets)(
 
 const stairEnds = [
   ...[-6.8, 6.8].flatMap((x) => [
-    { x, y: 0, aisle: 15, ramp: 17, rise: -0.48 },
-    { x, y: -2.4, aisle: 22, ramp: 20, rise: 0.48 },
+    // Podest 16.0..17.2 przed biegiem: otwór w ścianie holu nie wypada na schodach.
+    { x, y: 0, aisle: 15, ramp: 18.2, rise: -0.48 },
+    { x, y: -2.4, aisle: 22.8, ramp: 21.2, rise: 0.48 },
     { x, y: -2.4, aisle: 23, ramp: 25, rise: -0.48 },
     { x, y: -4.8, aisle: 30, ramp: 28, rise: 0.48 },
   ]),

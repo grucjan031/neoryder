@@ -127,7 +127,13 @@ function wallDecal(k, room, side, along, y, texture, w, h, opts = {}) {
 }
 const floorDecal = (k, texture, x, z, w, h, yaw = 0, opacity = 0.85, y = 0.012) => decal(k, texture, x, y, z, w, h, yaw, 'floor', opacity);
 const light = (k, x, y, z, color, power, range, opts = {}) => k.light(x, y, z, color, power, range, { floorY: 0, ...opts });
-const npc = (k, id, x, z, yaw, state) => k.civilians.push({ id, position: vec(x, 0, z), yaw, ...(state ? { state } : {}) });
+/** Ciało wyznawcy: leży od pierwszej klatki, bez reakcji i bez plamy krwi (`echoCorpse.bloodless`). */
+const corpse = (k, x, z, yaw, y = 0) => k.civilians.push({ id: 'echoCorpse', position: vec(x, y, z), yaw, state: 'dead' });
+/** Ślad ostatnich chwil: przewrócony kubek z ciemną plamą i zgaszone świeczki (bez płomienia światła). */
+function vigil(k, x, z, yaw) {
+  k.deco('blk_mug', x, 0, z, yaw + 2.1);
+  k.deco('blk_stain', x + 0.25 * Math.sin(yaw), 0, z + 0.25 * Math.cos(yaw), yaw, 1.3);
+}
 const face = (x, z, tx, tz) => Math.atan2(tx - x, tz - z);
 
 /** Deska na licu ściany: `axis` — kierunek deski (x albo z), `tilt` — skos w płaszczyźnie ściany. */
@@ -293,6 +299,7 @@ function gate(k) {
   put(k, 'city_trash_bags', 2.4, 0, 19.2, 0.2);
   put(k, 'city_trash_bags', -5.3, 0, 19.3, 1.4);
   debris(k, 1.8, 11.2, 0.2);
+  k.arena.qaIgnore('modelInPassage', 'pst_debris_pile', { x: 1.8, z: 11.2 }, 'Przejście bramy do foyer jest zabite deskami (atrapa, kind sealed); gruz przed nim to dekoracja ruiny, nie zastawia drogi.');
   put(k, 'ab_crate_broken', 3.2, 0, 16.6, 0.5);
   put(k, 'pst_sofa', -5.0, 0, 18.4, Q);
   against(k, room, 'e', 11.9, 'blk_meter', { collide: false, y: 1.5 });
@@ -304,6 +311,8 @@ function gate(k) {
   wallDecal(k, room, 'n', 4.2, 1.6, 'ab_graffiti_spiral', 1.4, 1.4);
   floorDecal(k, 'oil_stain', -2.0, 13.0, 1.4, 1.0, 0.7, 0.6);
   // Zabite przejście do foyer z napisem ostrzegawczym.
+  // Tablica z dykty przybita na deski: naklejka ma jedno płaskie podłoże.
+  k.arena.block({ position: vec(0, 1.45, 10.135), size: vec(2.4, 1.3, 0.03), material: BOARDS, walkable: false });
   decal(k, 'ech_keep_out', 0, 1.45, 10.16, 2.2, 1.1, 0, 'wall', 1, true);
   wallDecal(k, room, 's', -4.2, 1.9, 'pst_graffiti_a', 2.4, 1.2);
   wallDecal(k, room, 's', 4.0, 2.1, 'pst_graffiti_c', 2.0, 1.0);
@@ -343,15 +352,16 @@ function corridor(k, room, x0, x1) {
   // Rytm zabitych okien na ścianie zewnętrznej (szpary z zimnym światłem).
   for (const z of [1.6, 9.0, 18.6]) boardedWindow(k, room, outer, z, { y: 1.4, w: 1.1, h: 1.0, glow: z === 9.0 });
   // Rytm gratów przy ścianie wewnętrznej: skrzynie, kable, świeczki (wolny pas 1 m przy zewnętrznej).
-  put(k, 'trm_crate_bio', band(0.62), 0, 0.9, Q);
+  // Skrzynia za strefą drzwi do sanktuarium (wolna szerokość przejścia).
+  put(k, 'trm_crate_bio', band(0.62), 0, 1.75, Q);
   k.deco('blk_cables', band(0.7), 0, 10.4, west ? 0.3 : 2.6);
   candles(k, band(0.36), 17.4, west ? -Q : Q, { lamp: false });
   wallDecal(k, room, inner, 17.0, 1.7, west ? 'poster_torn1' : 'poster_torn3', 1.0, 1.4);
-  wallDecal(k, room, outer, 13.6, 2.6, 'leak_streak', 1.0, 1.9);
+  wallDecal(k, room, outer, 12.8, 2.6, 'leak_streak', 1.0, 1.9);
   floorDecal(k, 'crack_floor', cx, 4.0, 2.6, 2.6, west ? 0.8 : 2.1, 0.6);
   floorDecal(k, 'ab_glass_shards', cx + (west ? -0.6 : 0.6), 17.0, 1.2, 1.0, 0.3, 0.8);
   // Sekta znaczy bezpieczną drogę świeczkami w stronę sanktuarium.
-  for (const [z, lamp] of [[7.0, false], [2.8, true]]) candles(k, band(0.36), z, west ? -Q : Q, { lamp, power: 1.8, range: 4 });
+  for (const [z, lamp] of [[7.0, false], [3.3, true]]) candles(k, band(0.36), z, west ? -Q : Q, { lamp, power: 1.8, range: 4 });
   floorDecal(k, 'ab_ash_circle', cx, 1.4, 1.4, 1.4, 0.4, 0.5);
   if (west) {
     put(k, 'trm_crate_bio', band(0.62), 0, 19.2, Q);
@@ -374,14 +384,14 @@ function foyer(k) {
   const room = 'foyer';
   // Dawne foyer teatru zamienione na „recepcję” sekty: wieszak z szatami, księga gości, kasa biletowa.
   put(k, 'met_ticket_booth', 3.9, 0, 7.6, -Q);
-  wallDecal(k, room, 'e', 3.8, 2.9, 'ech_recruit', 0.9, 1.2, { lit: true });
+  wallDecal(k, room, 'e', 3.2, 2.9, 'ech_recruit', 0.9, 1.2, { lit: true });
   put(k, 'dc_coat_rack', -4.6, 0, 8.9, PI);
   put(k, 'dc_velvet_rope', -2.65, 0, 1.6, 0);
   put(k, 'dc_velvet_rope', 2.65, 0, 1.6, 0);
-  put(k, 'blk_side_table', -4.9, 0, 4.4, Q);
-  k.deco('blk_papers', -4.9, 0.55, 4.4, 1.2);
-  k.deco('blk_table_lamp', -4.95, 0.55, 3.95, 0);
-  light(k, -4.95, 1.0, 3.95, CANDLE, 2.2, 4.5);
+  put(k, 'blk_side_table', -4.9, 0, 2.6, Q);
+  k.deco('blk_papers', -4.9, 0.55, 2.6, 1.2);
+  k.deco('blk_table_lamp', -4.95, 0.55, 2.15, 0);
+  light(k, -4.95, 1.0, 2.15, CANDLE, 2.2, 4.5);
   put(k, 'blk_plant', -5.2, 0, 0.75, 0);
   put(k, 'blk_plant', 5.2, 0, 0.75, 0);
   k.deco('vlt_rug', 0, 0, 5.2, Q);
@@ -394,8 +404,6 @@ function foyer(k) {
   pendant(k, 0, 5.2, CANDLE, 4, 8.5);
   light(k, 0, 3.0, 0.6, VIOLET, 3, 6);
   k.neon('karaoke', -5.79, 2.75, 8.2, 1.8, 0.9, Q, COLOR.violet, { pattern: 'fail', strength: 0.5 });
-  npc(k, 'echoScribe', 2.6, 7.6, -Q);
-  npc(k, 'echoAcolyte', -2.6, 3.2, face(-2.6, 3.2, 0, 0));
 }
 
 /* ───────────── sanktuarium ───────────── */
@@ -433,21 +441,21 @@ function sanctuary(k) {
   }
   put(k, 'brk_lectern', 0, STAGE.top, -16.0, 0);
   k.deco('blk_papers', 0, STAGE.top + 1.45, -16.0, 0.1, 0.5);
-  npc(k, 'echoElder', 0, -16.9, 0);
-  k.civilians.at(-1).position.y = STAGE.top;
   for (const x of [-2.4, 2.4]) put(k, 'res_dining_chair', x, STAGE.top, -18.4, 0);
   // Krąg rytualny (odsłonięty) i Kamień: bryła ciemnej skały z fioletowymi żyłami pośrodku.
   floorDecal(k, 'ech_sigil', 0, -7.2, 8.0, 8.0, 0, 1, 0.015);
   stone(k, 0, -7.2);
+  // Wyznawca, który padł u stóp Kamienia; świeczki wokół kręgu zgasły razem z nim.
+  corpse(k, 1.0, -5.0, 0.5); // w przejściu między rzędami foteli a Kamieniem
+  vigil(k, -0.3, -2.8, -0.4);
   light(k, 0, 2.2, -7.2, VIOLET, 12, 13, { priority: 4, flicker: { pattern: 'pulse', strength: 0.25 } });
   k.deco('vlt_ring_lamp', 0, HS, -7.2, 0);
   light(k, 0, 5.0, -7.2, INDIGO, 5, 14, { priority: 2 });
-  // Wyznawcy i stołki na obwodzie kręgu (poza znakiem), front zostaje otwarty na łuk wejścia.
+  // Stołki na obwodzie kręgu (poza znakiem), front zostaje otwarty na łuk wejścia.
   const ring = 5.0, deg = PI / 180;
   for (const [d, who] of [[70, 'a'], [-70, 'a'], [110, 'o'], [-110, 'o'], [145, 'a'], [-145, 'a'], [180, 'o']]) {
     const x = Math.sin(d * deg) * ring, z = -7.2 + Math.cos(d * deg) * ring;
-    if (who === 'a') npc(k, 'echoAcolyte', x, z, face(x, z, 0, -7.2));
-    else put(k, 'res_ottoman', x, 0, z, 0);
+    if (who === 'o') put(k, 'res_ottoman', x, 0, z, 0);
   }
   for (const d of [90, -90, 127, -127, 162, -162]) {
     const x = Math.sin(d * deg) * 4.45, z = -7.2 + Math.cos(d * deg) * 4.45;
@@ -490,8 +498,6 @@ function sanctuary(k) {
   light(k, 0, HS - 0.6, -3.6, CANDLE, 5, 11, { priority: 2 });
   light(k, 0, STAGE.top + 3.6, -19.5, AMBER, 6, 10, { priority: 2, floorY: STAGE.top });
   for (const s of [-1, 1]) for (const z of [-11, -5.5]) light(k, s * 8.6, 4.6, z, VIOLET, 3, 8);
-  npc(k, 'echoAcolyte', -7.4, -12.6, face(-7.4, -12.6, 0, -7.2));
-  npc(k, 'echoScribe', 6.8, -3.4, face(6.8, -3.4, 0, -7.2));
 }
 
 /* ───────────── pomieszczenia zachodnie ───────────── */
@@ -526,8 +532,6 @@ function planning(k) {
   k.deco('blk_papers', -11.2, 0, -11.2, 2.1);
   pendant(k, -14.6, -15.6, CANDLE, 5, 9, H, { priority: 1.5 });
   light(k, -18.6, 2.0, -11.4, VIOLET, 2.4, 5);
-  npc(k, 'echoScribe', -12.6, -12.8, face(-12.6, -12.8, -14.6, -15.6));
-  npc(k, 'echoAcolyte', -17.4, -12.6, face(-17.4, -12.6, -19.9, -15));
 }
 
 function surveillance(k) {
@@ -537,9 +541,10 @@ function surveillance(k) {
   against(k, room, 'w', -5.0, 'blm_crt_stack_b');
   against(k, room, 'w', -2.4, 'blm_crt_stack');
   for (const z of [-7.6, -5.0, -2.4]) wallDecal(k, room, 'w', z, 2.45, 'ech_screen_feeds', 1.8, 0.9);
-  against(k, room, 'n', -16.0, 'blm_hacker_desk');
-  wallDecal(k, room, 'n', -16.0, 2.45, 'ech_screen_feeds', 2.0, 1.0);
-  put(k, 'off_office_chair', -16.0, 0, -8.4, PI);
+  // Stanowisko hakera na zachód od drzwi do pokoju planowania (x −16…−14).
+  against(k, room, 'n', -18.4, 'blm_hacker_desk');
+  wallDecal(k, room, 'n', -18.4, 2.45, 'ech_screen_feeds', 2.0, 1.0);
+  put(k, 'off_office_chair', -18.4, 0, -8.4, PI);
   for (const [x, z, yaw] of [[-17.6, -4.4, Q], [-17.6, -6.8, Q]]) put(k, 'pst_crt', x, 0, z, yaw);
   put(k, 'brk_prep_table', -13.0, 0, -4.6, Q);
   k.deco('blk_radio', -13.0, 1.2, -4.0, -Q);
@@ -550,33 +555,32 @@ function surveillance(k) {
   k.deco('blk_cables', -15.6, 0, -6.0, 0.2);
   k.deco('blk_cables', -12.4, 0, -1.4, 1.4);
   k.deco('blk_cables', -17.8, 0, -1.4, 0.3);
-  against(k, room, 's', -11.6, 'off_office_server_rack');
-  against(k, room, 's', -13.0, 'cave_case_stack');
+  against(k, room, 's', -10.4, 'off_office_server_rack');
+  against(k, room, 's', -12.4, 'cave_case_stack');
   against(k, room, 'e', -8.3, 'lab_corkboard_evidence', { collide: false, y: 0.9 });
   wallDecal(k, room, 'n', -12.0, 2.2, 'lux_surveillance_doc', 0.9, 1.2, { lit: true });
   boardedWindow(k, room, 'w', -0.9, { y: 1.3, w: 1.1, h: 1.0 });
   light(k, -18.6, 1.5, -5.0, COLD, 4, 7, { flicker: { pattern: 'buzz', strength: 0.25 } });
-  light(k, -16.0, 1.9, -9.0, COLD, 3, 6);
+  light(k, -18.4, 1.9, -9.0, COLD, 3, 6);
   bulb(k, -13.4, -4.6, '#6dff4a', 2.2, 6);
-  npc(k, 'echoScribe', -17.0, -5.9, -Q);
-  npc(k, 'echoAcolyte', -14.0, -7.8, PI);
 }
 
 function kitchen(k) {
   const room = 'kitchen';
   // Kuchnia sekty: piętrzące się naczynia (Kane nie przyszedł na zmywanie), pizza, grafik dyżurów.
-  against(k, room, 'n', -18.6, 'blk_kitchen');
-  against(k, room, 'n', -16.0, 'blk_kitchen');
-  against(k, room, 'n', -13.9, 'blk_fridge');
-  against(k, room, 'n', -12.8, 'pst_sink');
-  wallDecal(k, room, 'n', -13.9, 1.4, 'ech_rota', 0.6, 0.8, { back: 0.77, lit: true });
+  // Zabudowa po obu stronach drzwi do pokoju nasłuchu (x −16…−14).
+  against(k, room, 'n', -18.7, 'blk_kitchen');
+  against(k, room, 'n', -16.8, 'blk_fridge');
+  against(k, room, 'n', -12.6, 'blk_kitchen');
+  against(k, room, 'n', -11.0, 'pst_sink');
+  wallDecal(k, room, 'n', -16.8, 1.4, 'ech_rota', 0.6, 0.8, { back: 0.77, lit: true });
   wallDecal(k, room, 'n', -11.0, 1.6, 'ech_rota', 0.9, 1.2, { lit: true });
   // Wieża brudnych talerzy i garnków przy zlewie.
-  for (let i = 0; i < 9; i++) box(k, -15.9 + (i % 2) * 0.02, 1.215 + i * 0.03, 0.55, 0.32, 0.025, 0.32, 'light_white', { walkable: false });
-  k.deco('blk_pot', -16.7, 1.205, 0.52, 0.2);
+  for (let i = 0; i < 9; i++) box(k, -12.7 + (i % 2) * 0.02, 1.215 + i * 0.03, 0.55, 0.32, 0.025, 0.32, 'light_white', { walkable: false });
+  k.deco('blk_pot', -13.5, 1.205, 0.52, 0.2);
   k.deco('blk_pot', -18.2, 1.205, 0.5, 0.2);
   k.deco('blk_pot', -18.9, 1.205, 0.52, 1.1);
-  k.deco('blk_mug', -17.4, 1.205, 0.45, 0);
+  k.deco('blk_mug', -17.7, 1.205, 0.45, 0);
   put(k, 'brk_mess_table', -15.2, 0, 5.2, 0);
   for (const [x, z, yaw] of [[-16.4, 4.0, 0], [-14.0, 4.0, 0], [-16.4, 6.4, PI], [-14.0, 6.4, PI]]) put(k, 'blk_dining_chair', x, 0, z, yaw);
   for (const [x, y, z] of [[-15.6, 0.92, 5.2], [-15.6, 1.05, 5.2], [-15.6, 1.18, 5.2]]) k.deco('blk_pizza', x, y, z, 0.3);
@@ -587,7 +591,7 @@ function kitchen(k) {
   for (let i = 0; i < 7; i++) k.deco('blk_pizza', -19.45, i * 0.129, 8.7 + (i % 2) * 0.03, i * 0.2);
   for (let i = 0; i < 4; i++) k.deco('blk_pizza', -18.9, i * 0.129, 9.35, i * 0.4);
   put(k, 'city_trash_bags', -10.6, 0, 1.0, 0.6);
-  put(k, 'blk_wastebasket', -12.0, 0, 0.6, 0);
+  put(k, 'blk_wastebasket', -11.0, 0, 2.4, 0);
   against(k, room, 'w', 3.4, 'blk_wall_shelf', { collide: false, y: 1.5 });
   against(k, room, 'w', 5.8, 'blk_wall_clock', { collide: false, y: 2.2 });
   against(k, room, 's', -18.0, 'blk_wall_unit');
@@ -596,8 +600,6 @@ function kitchen(k) {
   put(k, 'pst_cabinet', -14.4, 0, 9.2, PI);
   pendant(k, -15.2, 5.2, WARM, 5, 9);
   light(k, -16.0, 1.6, 0.6, CANDLE, 2.5, 5);
-  npc(k, 'echoAcolyte', -16.6, 1.1, PI);
-  npc(k, 'echoScribe', -12.6, 5.8, face(-12.6, 5.8, -15.2, 5.2));
 }
 
 function hiddenRoom(k) {
@@ -640,7 +642,9 @@ function hiddenRoom(k) {
   wallDecal(k, room, 'e', 15.6, 1.6, 'ech_rota', 0.6, 0.8, { lit: true });
   light(k, -11.0, 1.9, 17.2, CANDLE, 2, 4.5);
   bulb(k, -14.2, 16.4, CANDLE, 2, 6, H, { pattern: 'fail', strength: 0.35 });
-  npc(k, 'echoAcolyte', -14.4, 16.6, face(-14.4, 16.6, -19.4, 15), 'cowering');
+  // Ostatni strażnik tronu: zmarł na czuwaniu przed pustym tronem, obok kubek i świeczki.
+  corpse(k, -15.0, 15.8, 2.2);
+  vigil(k, -13.9, 16.9, 0.6);
 }
 
 /* ───────────── pomieszczenia wschodnie ───────────── */
@@ -665,7 +669,6 @@ function archive(k) {
   pendant(k, 15.0, -15.6, CANDLE, 4, 8);
   light(k, 15.0, 2.4, -19.2, VIOLET, 2.4, 5);
   k.deco('vlt_sconce', 19.82, 2.4, -11.6, -Q);
-  npc(k, 'echoScribe', 11.4, -13.4, face(11.4, -13.4, 11.6, -15.6));
 }
 
 function mirrorRoom(k) {
@@ -705,7 +708,7 @@ function dorm(k) {
   for (const z of [1.6, 4.4, 7.2]) put(k, 'pst_mattress', 18.8, 0, z, Q);
   put(k, 'brk_bunk_messy', 11.0, 0, 8.6, 0);
   put(k, 'blk_bunk', 13.2, 0, 8.6, 0);
-  put(k, 'blk_drying_rack', 15.6, 0, 9.4, 0);
+  put(k, 'blk_drying_rack', 12.4, 0, 9.45, 0);
   put(k, 'dc_coat_rack', 15.0, 0, 0.6, 0);
   put(k, 'blk_suitcase', 19.6, 0, 9.4, 0.2);
   k.deco('blk_rug_mat', 15.8, 0, 4.4, Q);
@@ -744,9 +747,6 @@ function dorm(k) {
   k.deco('blk_cans', 12.3, 0, 7.5, 0.3);
   put(k, 'blk_basket', 16.4, 0, 9.4, 0.2);
   for (const z of [1.6, 7.2]) against(k, room, 'e', z, 'blk_frame', { collide: false, y: 1.15 });
-  npc(k, 'echoSleeper', 18.8, 1.6, Q);
-  npc(k, 'echoSleeper', 18.8, 7.2, Q);
-  npc(k, 'echoAcolyte', 13.4, 3.6, face(13.4, 3.6, 18.8, 4.4));
 }
 
 function store(k) {
@@ -762,23 +762,22 @@ function store(k) {
   put(k, 'lux_paint_cans', 16.8, 0, 19.3, PI);
   put(k, 'trm_tool_cart', 12.8, 0, 16.4, 0.4);
   put(k, 'lux_ladder', 19.3, 0, 19.0, -Q);
-  put(k, 'lux_scaffold', 16.0, 0, 11.2, 0);
+  put(k, 'lux_scaffold', 18.4, 0, 11.15, 0);
   // Niedokończona tablica „NIE WCHODZIĆ” na kozłach.
   box(k, 13.0, 0.85, 12.6, 2.2, 0.06, 1.1, BOARDS, { walkable: false });
   for (const x of [12.2, 13.8]) box(k, x, 0.41, 12.6, 0.1, 0.82, 1.0, 'wood', still);
   decal(k, 'ech_keep_out', 13.0, 0.89, 12.6, 1.9, 0.95, 0, 'floor', 1);
   k.deco('lux_paint_cans', 14.6, 0, 12.4, 0.8);
-  debris(k, 11.2, 13.2, 0.4);
+  debris(k, 12.9, 14.5, 0);
   k.deco('lux_plastic_sheet', 12.6, 0, 10.2, 0);
   wallDecal(k, room, 'n', 17.0, 1.9, 'pst_graffiti_c', 2.0, 1.0);
   wallDecal(k, room, 'w', 18.0, 1.6, 'ech_keep_out', 1.2, 0.6, { lit: true });
   boardedWindow(k, room, 's', 17.4, { glow: true });
   boardedWindow(k, room, 'e', 16.8, { y: 1.2, w: 1.2, h: 1.1 });
-  k.deco('cave_work_lamp_single', 11.0, 0, 11.0, -2.4);
+  put(k, 'cave_work_lamp_single', 11.0, 0, 11.0, -2.4);
   k.neon('warsztat', 19.83, 2.7, 13.0, 2.0, 1.0, -Q, COLOR.green, { pattern: 'buzz', strength: 0.3 });
   light(k, 11.6, 1.8, 12.4, WARM, 4, 7);
   bulb(k, 15.4, 16.0, WARM, 2.2, 6, H, { pattern: 'buzz', strength: 0.25 });
-  npc(k, 'echoAcolyte', 15.4, 17.8, PI);
 }
 
 

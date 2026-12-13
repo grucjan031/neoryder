@@ -312,10 +312,11 @@ function gratitudeShelves(k, z, width) {
 /** Atlas na zachodniej ścianie oraz plansza sektorów z kasetami map na ścianie tylnej. */
 function cartographyWallDisplays(k, z) {
   panel(k, 'ak_lekcje', 7, 8, 4.28, 2.83, z - 2.6, 3.3, 1.24, 1);
-  panel(k, 'ak_wystawa', 2, 5, 14.8, 2.42, z + 5.73, 2.8, 1.96, 2);
+  // Szafka z kasetami i plansza na zachód od drzwi sali (x 15…17,4).
+  panel(k, 'ak_wystawa', 2, 5, 13.1, 2.42, z + 5.73, 2.8, 1.96, 2);
   for (const [x, rz, west] of [
     [4.5, z - 0.25, true],
-    [14.8, z + 5.5, false],
+    [13.1, z + 5.5, false],
   ]) {
     box(
       k,
@@ -387,7 +388,7 @@ function furnishSala01(k, c) {
   // Katedra prowadzącego po lewej oraz drzewko bonsai patrona po prawej.
   prop(k, 'off_executive_desk', 7.6, z - 4.35, 0, 0);
   prop(k, 'off_office_chair', 7.6, z - 5.4, 0, 0);
-  prop(k, 'res_bonsai_pedestal', 15.6, z - 4.45, 0, 0);
+  prop(k, 'res_bonsai_pedestal', 13.6, z - 4.45, 0, 0); // poza światłem drzwi (x 15…17,4)
   prop(k, 'res_foyer_console', 16.85, z - 3.4, 0, -1);
 
   // SKRZYNKA NA „PODZIĘKOWANIA” na osi sali przed tablicą (X = 11.3, Z = 10.55) — wyższa i wyeksponowana w alejce!
@@ -526,9 +527,10 @@ function furnishSala03(k, c) {
   panel(k, 'ak_wystawa', 2, 5, 11.4, 2.25, z + 5.68, 2.8, 1.96, 2);
 
   // GLOBUS HOLOGRAFICZNY na marmurowo-mosiężnym postumencie.
-  box(k, 15.6, 0.18, z - 4.35, 1.65, 0.36, 1.65, 'res_nero_marble');
-  box(k, 15.6, 0.37, z - 4.35, 1.72, 0.035, 1.72, 'hivis');
-  prop(k, 'res_holo_globe_stand', 15.6, z - 4.35, 0.38, 0);
+  // Postument na zachód od drzwi sali (x 15…17,4).
+  box(k, 13.6, 0.18, z - 4.35, 1.65, 0.36, 1.65, 'res_nero_marble');
+  box(k, 13.6, 0.37, z - 4.35, 1.72, 0.035, 1.72, 'hivis');
+  prop(k, 'res_holo_globe_stand', 13.6, z - 4.35, 0.38, 0);
   prop(k, 'res_foyer_console', 16.9, z - 1.2, 0, -1);
 
   // DUŻY PODŚWIETLANY STÓŁ-MAPA MIASTA POŚRODKU (X = 11.4, Z = -10.0).

@@ -208,6 +208,23 @@ describe('plama w populacji', () => {
     }
   });
 
+  it('ciała bloodless (run27) leżą bez plam i bez reakcji', async () => {
+    const { population, world } = await build('run27');
+    try {
+      const bodies = population.snapshots();
+      expect(bodies).toHaveLength(2);
+      expect(bodies.every((s) => s.state === 'dead')).toBe(true);
+      expect(population.bloodPools()).toHaveLength(0);
+      for (let i = 0; i < 60; i++) population.step(SIM_DT, null);
+      expect(population.snapshots().every((s) => s.state === 'dead')).toBe(
+        true,
+      );
+    } finally {
+      population.dispose();
+      world.free();
+    }
+  });
+
   it('zabicie cywila w grze tworzy rosnącą plamę', async () => {
     const { population, world, damage } = await build('run20');
     try {

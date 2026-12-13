@@ -118,7 +118,7 @@ export function dress(k, p) {
   for (const [x, z] of [
     [-8.7, 25],
     [-5.2, 23.7],
-    [-5.2, 32.6],
+    [-5.0, 31.6], // przed skrzynkami straganów (z 33,05), nie między nimi
     [-8.7, 31],
     [8.7, 24],
     [6.4, 23.8],

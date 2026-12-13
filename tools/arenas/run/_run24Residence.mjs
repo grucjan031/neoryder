@@ -131,8 +131,9 @@ function shell(k) {
 /* ───────────── recepcja i hol ───────────── */
 
 function lobby(k) {
-  put(k, 'off_reception_desk', 5, 0, 12.2, PI);
-  put(k, 'off_office_chair', 5, 0, 10.6, PI);
+  // Lada licem (+Z) do holu, ekrany (−Z) do recepcjonisty pod ścianą z szyldem HOTEL.
+  put(k, 'off_reception_desk', 5, 0, 12.2, 0);
+  put(k, 'off_office_chair', 5, 0, 10.6, 0);
   against(k, 'lobby', 'n', -4, 'res_zen_water_wall', { collide: true });
   against(k, 'lobby', 's', 12.5, 'res_winter_garden_planter');
   against(k, 'lobby', 's', -4.8, 'res_winter_garden_planter');
@@ -301,7 +302,7 @@ function smallFlat(k) {
   k.deco('blk_papers', 0.4, 0, -16.6, 1.2);
   k.deco('blk_chair_fallen', 5.4, 0, -15.8, 1.0);
   k.deco('blk_pot', 6.4, 0, -12.9, 0);
-  k.deco('blk_mug', 3.4, 0.8, -13.8, 0);
+  k.deco('blk_mug', 4.0, 0.8, -13.3, 0);
   ceilingLight(k, 0, -13, H, '#ffe6c2', 3.5, 7, { pattern: 'buzz', strength: 0.25 });
   fixtureGrid(k, ROOMS.small, 3, 2, 3);
   light(k, 4.6, 1.2, -19, COLOR.blue, 2, 4);
@@ -393,7 +394,7 @@ function gym(k) {
   put(k, 'blk_fridge', -18.8, 0, 7.455, PI); // drzwiami do pokoju, nie do ściany
   k.deco('blk_mat', -25.6, 0, -2.4, 0.1);
   k.deco('blk_mat', -21, 0, 3.6, 1.5);
-  k.deco('blk_wastebasket', -19.2, 0, 7.4, 0);
+  k.deco('blk_wastebasket', -18.0, 0, 7.55, 0); // obok lodówki, nie w niej
   k.deco('blk_mug', -19.7, 0.44, 3.6, 0);
   fixtureGrid(k, ROOMS.gym, 2, 3, 3);
 }
@@ -469,7 +470,7 @@ function corridor(k) {
   for (const x of [10, 16]) put(k, 'lux_smart_lock', x + 1.2, 0, -5.85, 0);
   put(k, 'lux_smart_lock', 17.85, 0, 3.4, -Q);
   against(k, 'corridor', 'w', -3, 'res_ficus_planter');
-  put(k, 'mall_bench', 13, 0, 7.4, PI);
+  against(k, 'corridor', 'w', 4.5, 'mall_bench'); // pod ścianą między przejściami do holu (z −0,5…2,5) i recepcji
   for (const [x, z, yaw] of [[8.17, -3, Q], [8.17, 5.75, Q]]) decal(k, 'lux_resident_art', x, 1.8, z, 0.9, 1.2, yaw);
   against(k, 'corridor', 'e', -4.3, 'res_decor_shelf');
   against(k, 'corridor', 'e', 5.0, 'res_foyer_console');

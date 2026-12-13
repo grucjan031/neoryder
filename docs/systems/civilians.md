@@ -158,7 +158,7 @@ Definicja: `blockResident`. Test: `tests/unit/blockResidents.test.ts`.
 
 ## Martwe ciała i plamy krwi
 
-Dla wpisów `state: dead` silnik układa miednicę nad pozycją z danych i opiera szkielet na wysokości `position.y`. Pięć wariantów w `src/data/civilians/rig/deadPoses.json` opisuje pozycje na plecach, brzuchu i boku. Każdy wariant określa skręt głowy oraz ułożenie ramion, przedramion, ud i podudzi. Seed runu i indeks cywila wyznaczają wariant, jego odbicie oraz kierunek. Ciało jest nieruchome od pierwszej klatki i nie potrzebuje brył Rapiera.
+Definicja cywila może mieć `bloodless: true`: jej wpisy `state: dead` leżą bez plamy krwi (np. `echoCorpse` w run27, zmarli z wycieńczenia, bez czerwieni w otoczeniu). Dla wpisów `state: dead` silnik układa miednicę nad pozycją z danych i opiera szkielet na wysokości `position.y`. Pięć wariantów w `src/data/civilians/rig/deadPoses.json` opisuje pozycje na plecach, brzuchu i boku. Każdy wariant określa skręt głowy oraz ułożenie ramion, przedramion, ud i podudzi. Seed runu i indeks cywila wyznaczają wariant, jego odbicie oraz kierunek. Ciało jest nieruchome od pierwszej klatki i nie potrzebuje brył Rapiera.
 
 Pod tułowiem od razu widać plamę w pełnym rozmiarze. Po śmierci w trakcie gry tułów podlega fizyce. Po każdym kroku Rapiera promień skierowany w dół od środka tułowia wyznacza miejsce plamy, również po upadku na niższy poziom. Plama zaczyna rosnąć po krótkim opóźnieniu, osiąga pełny rozmiar po około 3,5 s i zachowuje ostatnią pozycję po zatrzymaniu symulacji ciała.
 

@@ -1,4 +1,5 @@
 import { distance, vec3, type Vec3 } from '../core/math';
+import { qaRules } from './mapQa';
 import measured from '../data/render/mapModelBounds.json';
 import arenaMaterials from '../data/render/arenaMaterials.json';
 import overpass from '../data/render/overpassMaterials.json';
@@ -212,7 +213,8 @@ export function auditMap(
   const findings: AuditFinding[] = [];
   for (const entry of map.auditIgnore ?? [])
     if (
-      !Object.hasOwn(rules, entry.rule) ||
+      (!Object.hasOwn(rules, entry.rule) &&
+        !Object.hasOwn(qaRules, entry.rule)) ||
       !entry.reason?.trim() ||
       !entry.path?.trim()
     )

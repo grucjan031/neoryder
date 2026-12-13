@@ -339,22 +339,6 @@
 <polygon points="192,130 192.25,130 192.25,132.8 192,132.8" fill="hsl(189.13 35% 28.43%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 0.75 m; chodzenie</title></polygon>
 <polygon points="180,148 180.25,148 180.25,150.6 180,150.6" fill="hsl(189.13 35% 28.43%)" stroke="#90be85" stroke-width="0.3"><title>scaffold_planks; wierzch 0.75 m; chodzenie</title></polygon>
 <polygon points="145.4,121.75 148,121.75 148,122 145.4,122" fill="hsl(189.13 35% 28.43%)" stroke="#90be85" stroke-width="0.3"><title>scaffold_planks; wierzch 0.75 m; chodzenie</title></polygon>
-<polygon points="165.4,85.5 166.6,85.5 166.6,86.5 165.4,86.5" fill="hsl(189.13 35% 28.43%)" stroke="#50606e" stroke-width="0.15"><title>scaffold_planks; wierzch 0.75 m</title></polygon>
-<polygon points="167.4,85.5 168.6,85.5 168.6,86.5 167.4,86.5" fill="hsl(189.13 35% 28.43%)" stroke="#50606e" stroke-width="0.15"><title>scaffold_planks; wierzch 0.75 m</title></polygon>
-<polygon points="38.2,42.3 39.4,42.3 39.4,43.3 38.2,43.3" fill="hsl(189.13 35% 28.43%)" stroke="#50606e" stroke-width="0.15"><title>scaffold_planks; wierzch 0.75 m</title></polygon>
-<polygon points="40.4,44.7 41.6,44.7 41.6,45.7 40.4,45.7" fill="hsl(189.13 35% 28.43%)" stroke="#50606e" stroke-width="0.15"><title>scaffold_planks; wierzch 0.75 m</title></polygon>
-<polygon points="44.8,44.7 46,44.7 46,45.7 44.8,45.7" fill="hsl(189.13 35% 28.43%)" stroke="#50606e" stroke-width="0.15"><title>scaffold_planks; wierzch 0.75 m</title></polygon>
-<polygon points="72.2,68.3 73.4,68.3 73.4,69.3 72.2,69.3" fill="hsl(189.13 35% 28.43%)" stroke="#50606e" stroke-width="0.15"><title>scaffold_planks; wierzch 0.75 m</title></polygon>
-<polygon points="74.4,68.3 75.6,68.3 75.6,69.3 74.4,69.3" fill="hsl(189.13 35% 28.43%)" stroke="#50606e" stroke-width="0.15"><title>scaffold_planks; wierzch 0.75 m</title></polygon>
-<polygon points="74.4,70.7 75.6,70.7 75.6,71.7 74.4,71.7" fill="hsl(189.13 35% 28.43%)" stroke="#50606e" stroke-width="0.15"><title>scaffold_planks; wierzch 0.75 m</title></polygon>
-<polygon points="76.6,68.3 77.8,68.3 77.8,69.3 76.6,69.3" fill="hsl(189.13 35% 28.43%)" stroke="#50606e" stroke-width="0.15"><title>scaffold_planks; wierzch 0.75 m</title></polygon>
-<polygon points="130.2,53.1 131.4,53.1 131.4,54.1 130.2,54.1" fill="hsl(189.13 35% 28.43%)" stroke="#50606e" stroke-width="0.15"><title>scaffold_planks; wierzch 0.75 m</title></polygon>
-<polygon points="130.2,55.5 131.4,55.5 131.4,56.5 130.2,56.5" fill="hsl(189.13 35% 28.43%)" stroke="#50606e" stroke-width="0.15"><title>scaffold_planks; wierzch 0.75 m</title></polygon>
-<polygon points="106.4,46.7 107.6,46.7 107.6,47.7 106.4,47.7" fill="hsl(189.13 35% 28.43%)" stroke="#50606e" stroke-width="0.15"><title>scaffold_planks; wierzch 0.75 m</title></polygon>
-<polygon points="110.8,46.7 112,46.7 112,47.7 110.8,47.7" fill="hsl(189.13 35% 28.43%)" stroke="#50606e" stroke-width="0.15"><title>scaffold_planks; wierzch 0.75 m</title></polygon>
-<polygon points="79.9,68.5 81.1,68.5 81.1,69.5 79.9,69.5" fill="hsl(189.13 35% 28.43%)" stroke="#50606e" stroke-width="0.15"><title>scaffold_planks; wierzch 0.75 m</title></polygon>
-<polygon points="79.4,57.5 80.6,57.5 80.6,58.5 79.4,58.5" fill="hsl(189.13 35% 28.43%)" stroke="#50606e" stroke-width="0.15"><title>scaffold_planks; wierzch 0.75 m</title></polygon>
-<polygon points="95.4,68 96.6,68 96.6,69 95.4,69" fill="hsl(189.13 35% 28.43%)" stroke="#50606e" stroke-width="0.15"><title>scaffold_planks; wierzch 0.75 m</title></polygon>
 <polygon points="237.7,234.5 239.3,234.5 239.3,235.5 237.7,235.5" fill="hsl(188.99 35% 28.46%)" stroke="#50606e" stroke-width="0.15"><title>container_ochre; wierzch 0.8 m</title></polygon>
 <polygon points="156.25,97 156.5,97 156.5,99.8 156.25,99.8" fill="hsl(188.89 35% 28.48%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 0.83 m; chodzenie</title></polygon>
 <polygon points="192.25,130 192.5,130 192.5,132.8 192.25,132.8" fill="hsl(188.89 35% 28.48%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 0.83 m; chodzenie</title></polygon>
@@ -414,6 +398,17 @@
 <polygon points="148,71.6 152,71.6 152,72.4 148,72.4" fill="none" stroke="#d8bd87" stroke-width="0.15" stroke-dasharray="1 1"><title>concrete; wierzch 1.09 m</title></polygon>
 <polygon points="217.6,126 218.4,126 218.4,130 217.6,130" fill="none" stroke="#d8bd87" stroke-width="0.15" stroke-dasharray="1 1"><title>concrete; wierzch 1.09 m</title></polygon>
 <polygon points="217.6,116 218.4,116 218.4,120 217.6,120" fill="none" stroke="#d8bd87" stroke-width="0.15" stroke-dasharray="1 1"><title>concrete; wierzch 1.09 m</title></polygon>
+<polygon points="38.2,42.3 39.4,42.3 39.4,43.3 38.2,43.3" fill="none" stroke="#d8bd87" stroke-width="0.15" stroke-dasharray="1 1"><title>concrete; wierzch 1.1 m</title></polygon>
+<polygon points="40.4,44.7 41.6,44.7 41.6,45.7 40.4,45.7" fill="none" stroke="#d8bd87" stroke-width="0.15" stroke-dasharray="1 1"><title>concrete; wierzch 1.1 m</title></polygon>
+<polygon points="72.2,68.3 73.4,68.3 73.4,69.3 72.2,69.3" fill="none" stroke="#d8bd87" stroke-width="0.15" stroke-dasharray="1 1"><title>concrete; wierzch 1.1 m</title></polygon>
+<polygon points="74.4,68.3 75.6,68.3 75.6,69.3 74.4,69.3" fill="none" stroke="#d8bd87" stroke-width="0.15" stroke-dasharray="1 1"><title>concrete; wierzch 1.1 m</title></polygon>
+<polygon points="74.4,70.7 75.6,70.7 75.6,71.7 74.4,71.7" fill="none" stroke="#d8bd87" stroke-width="0.15" stroke-dasharray="1 1"><title>concrete; wierzch 1.1 m</title></polygon>
+<polygon points="76.6,68.3 77.8,68.3 77.8,69.3 76.6,69.3" fill="none" stroke="#d8bd87" stroke-width="0.15" stroke-dasharray="1 1"><title>concrete; wierzch 1.1 m</title></polygon>
+<polygon points="130.2,53.1 131.4,53.1 131.4,54.1 130.2,54.1" fill="none" stroke="#d8bd87" stroke-width="0.15" stroke-dasharray="1 1"><title>concrete; wierzch 1.1 m</title></polygon>
+<polygon points="106.4,46.7 107.6,46.7 107.6,47.7 106.4,47.7" fill="none" stroke="#d8bd87" stroke-width="0.15" stroke-dasharray="1 1"><title>concrete; wierzch 1.1 m</title></polygon>
+<polygon points="79.9,68.5 81.1,68.5 81.1,69.5 79.9,69.5" fill="none" stroke="#d8bd87" stroke-width="0.15" stroke-dasharray="1 1"><title>concrete; wierzch 1.1 m</title></polygon>
+<polygon points="79.4,57.5 80.6,57.5 80.6,58.5 79.4,58.5" fill="none" stroke="#d8bd87" stroke-width="0.15" stroke-dasharray="1 1"><title>concrete; wierzch 1.1 m</title></polygon>
+<polygon points="95.4,68 96.6,68 96.6,69 95.4,69" fill="none" stroke="#d8bd87" stroke-width="0.15" stroke-dasharray="1 1"><title>concrete; wierzch 1.1 m</title></polygon>
 <polygon points="157.25,97 157.5,97 157.5,99.8 157.25,99.8" fill="hsl(187.9 35% 28.65%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 1.17 m; chodzenie</title></polygon>
 <polygon points="193.25,130 193.5,130 193.5,132.8 193.25,132.8" fill="hsl(187.9 35% 28.65%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 1.17 m; chodzenie</title></polygon>
 <polygon points="181.25,148 181.5,148 181.5,150.6 181.25,150.6" fill="hsl(187.9 35% 28.65%)" stroke="#90be85" stroke-width="0.3"><title>scaffold_planks; wierzch 1.17 m; chodzenie</title></polygon>
@@ -452,6 +447,11 @@
 <polygon points="145.4,120 148,120 148,120.25 145.4,120.25" fill="hsl(187.41 35% 28.73%)" stroke="#90be85" stroke-width="0.3"><title>scaffold_planks; wierzch 1.33 m; chodzenie</title></polygon>
 <polygon points="208.44,187.02 208.76,187.02 208.76,188.42 208.44,188.42" fill="none" stroke="#d8bd87" stroke-width="0.3" stroke-dasharray="1 1"><title>steel_grating; wierzch 1.38 m; chodzenie</title></polygon>
 <polygon points="251.59,187.02 251.91,187.02 251.91,188.42 251.59,188.42" fill="none" stroke="#d8bd87" stroke-width="0.3" stroke-dasharray="1 1"><title>steel_grating; wierzch 1.38 m; chodzenie</title></polygon>
+<polygon points="165.4,85.5 166.6,85.5 166.6,86.5 165.4,86.5" fill="none" stroke="#d8bd87" stroke-width="0.15" stroke-dasharray="1 1"><title>concrete; wierzch 1.39 m</title></polygon>
+<polygon points="167.4,85.5 168.6,85.5 168.6,86.5 167.4,86.5" fill="none" stroke="#d8bd87" stroke-width="0.15" stroke-dasharray="1 1"><title>concrete; wierzch 1.39 m</title></polygon>
+<polygon points="44.8,44.7 46,44.7 46,45.7 44.8,45.7" fill="none" stroke="#d8bd87" stroke-width="0.15" stroke-dasharray="1 1"><title>concrete; wierzch 1.39 m</title></polygon>
+<polygon points="130.2,55.5 131.4,55.5 131.4,56.5 130.2,56.5" fill="none" stroke="#d8bd87" stroke-width="0.15" stroke-dasharray="1 1"><title>concrete; wierzch 1.39 m</title></polygon>
+<polygon points="110.8,46.7 112,46.7 112,47.7 110.8,47.7" fill="none" stroke="#d8bd87" stroke-width="0.15" stroke-dasharray="1 1"><title>concrete; wierzch 1.39 m</title></polygon>
 <polygon points="18,257 222,257 222,258 18,258" fill="none" stroke="#d8bd87" stroke-width="0.15" stroke-dasharray="1 1"><title>concrete; wierzch 1.4 m</title></polygon>
 <polygon points="221,252 222,252 222,258 221,258" fill="none" stroke="#d8bd87" stroke-width="0.15" stroke-dasharray="1 1"><title>concrete; wierzch 1.4 m</title></polygon>
 <polygon points="222,251 234,251 234,252 222,252" fill="none" stroke="#d8bd87" stroke-width="0.15" stroke-dasharray="1 1"><title>concrete; wierzch 1.4 m</title></polygon>
@@ -478,8 +478,6 @@
 <polygon points="194,130 194.25,130 194.25,132.8 194,132.8" fill="hsl(187.16 35% 28.77%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 1.42 m; chodzenie</title></polygon>
 <polygon points="182,148 182.25,148 182.25,150.6 182,150.6" fill="hsl(187.16 35% 28.77%)" stroke="#90be85" stroke-width="0.3"><title>scaffold_planks; wierzch 1.42 m; chodzenie</title></polygon>
 <polygon points="145.4,119.75 148,119.75 148,120 145.4,120" fill="hsl(187.16 35% 28.77%)" stroke="#90be85" stroke-width="0.3"><title>scaffold_planks; wierzch 1.42 m; chodzenie</title></polygon>
-<polygon points="165.45,85.55 166.55,85.55 166.55,86.45 165.45,86.45" fill="hsl(187.07 35% 28.79%)" stroke="#50606e" stroke-width="0.15"><title>concrete; wierzch 1.45 m</title></polygon>
-<polygon points="167.45,85.55 168.55,85.55 168.55,86.45 167.45,86.45" fill="hsl(187.07 35% 28.79%)" stroke="#50606e" stroke-width="0.15"><title>concrete; wierzch 1.45 m</title></polygon>
 <polygon points="215.79,227.03 220.21,227.03 220.21,228.97 215.79,228.97" fill="none" stroke="#d8bd87" stroke-width="0.15" stroke-dasharray="1 1"><title>concrete; wierzch 1.46 m</title></polygon>
 <polygon points="215.79,229.83 220.21,229.83 220.21,231.77 215.79,231.77" fill="none" stroke="#d8bd87" stroke-width="0.15" stroke-dasharray="1 1"><title>concrete; wierzch 1.46 m</title></polygon>
 <polygon points="215.79,232.63 220.21,232.63 220.21,234.57 215.79,234.57" fill="none" stroke="#d8bd87" stroke-width="0.15" stroke-dasharray="1 1"><title>concrete; wierzch 1.46 m</title></polygon>
@@ -491,11 +489,6 @@
 <polygon points="194.25,130 194.5,130 194.5,132.8 194.25,132.8" fill="hsl(186.92 35% 28.81%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 1.5 m; chodzenie</title></polygon>
 <polygon points="182.25,148 182.5,148 182.5,150.6 182.25,150.6" fill="hsl(186.92 35% 28.81%)" stroke="#90be85" stroke-width="0.3"><title>scaffold_planks; wierzch 1.5 m; chodzenie</title></polygon>
 <polygon points="145.4,119.5 148,119.5 148,119.75 145.4,119.75" fill="hsl(186.92 35% 28.81%)" stroke="#90be85" stroke-width="0.3"><title>scaffold_planks; wierzch 1.5 m; chodzenie</title></polygon>
-<polygon points="40.45,44.75 41.55,44.75 41.55,45.65 40.45,45.65" fill="hsl(186.92 35% 28.81%)" stroke="#50606e" stroke-width="0.15"><title>concrete; wierzch 1.5 m</title></polygon>
-<polygon points="74.45,68.35 75.55,68.35 75.55,69.25 74.45,69.25" fill="hsl(186.92 35% 28.81%)" stroke="#50606e" stroke-width="0.15"><title>concrete; wierzch 1.5 m</title></polygon>
-<polygon points="76.65,68.35 77.75,68.35 77.75,69.25 76.65,69.25" fill="hsl(186.92 35% 28.81%)" stroke="#50606e" stroke-width="0.15"><title>concrete; wierzch 1.5 m</title></polygon>
-<polygon points="130.25,53.15 131.35,53.15 131.35,54.05 130.25,54.05" fill="hsl(186.92 35% 28.81%)" stroke="#50606e" stroke-width="0.15"><title>concrete; wierzch 1.5 m</title></polygon>
-<polygon points="106.45,46.75 107.55,46.75 107.55,47.65 106.45,47.65" fill="hsl(186.92 35% 28.81%)" stroke="#50606e" stroke-width="0.15"><title>concrete; wierzch 1.5 m</title></polygon>
 <polygon points="48,80 52,80 52,88 48,88" fill="hsl(186.77 35% 28.84%)" stroke="#50606e" stroke-width="0.15"><title>excavation_dirt; wierzch 1.55 m</title></polygon>
 <polygon points="58,80 62,80 62,88 58,88" fill="hsl(186.77 35% 28.84%)" stroke="#50606e" stroke-width="0.15"><title>excavation_dirt; wierzch 1.55 m</title></polygon>
 <polygon points="112,30 116,30 116,38 112,38" fill="hsl(186.77 35% 28.84%)" stroke="#50606e" stroke-width="0.15"><title>excavation_dirt; wierzch 1.55 m</title></polygon>
@@ -605,12 +598,6 @@
 <polygon points="196.5,130 196.75,130 196.75,132.8 196.5,132.8" fill="hsl(184.7 35% 29.19%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 2.25 m; chodzenie</title></polygon>
 <polygon points="184.5,148 184.75,148 184.75,150.6 184.5,150.6" fill="hsl(184.7 35% 29.19%)" stroke="#90be85" stroke-width="0.3"><title>scaffold_planks; wierzch 2.25 m; chodzenie</title></polygon>
 <polygon points="145.4,117.25 148,117.25 148,117.5 145.4,117.5" fill="hsl(184.7 35% 29.19%)" stroke="#90be85" stroke-width="0.3"><title>scaffold_planks; wierzch 2.25 m; chodzenie</title></polygon>
-<polygon points="38.25,42.35 39.35,42.35 39.35,43.25 38.25,43.25" fill="hsl(184.7 35% 29.19%)" stroke="#50606e" stroke-width="0.15"><title>concrete; wierzch 2.25 m</title></polygon>
-<polygon points="44.85,44.75 45.95,44.75 45.95,45.65 44.85,45.65" fill="hsl(184.7 35% 29.19%)" stroke="#50606e" stroke-width="0.15"><title>concrete; wierzch 2.25 m</title></polygon>
-<polygon points="72.25,68.35 73.35,68.35 73.35,69.25 72.25,69.25" fill="hsl(184.7 35% 29.19%)" stroke="#50606e" stroke-width="0.15"><title>concrete; wierzch 2.25 m</title></polygon>
-<polygon points="74.45,70.75 75.55,70.75 75.55,71.65 74.45,71.65" fill="hsl(184.7 35% 29.19%)" stroke="#50606e" stroke-width="0.15"><title>concrete; wierzch 2.25 m</title></polygon>
-<polygon points="130.25,55.55 131.35,55.55 131.35,56.45 130.25,56.45" fill="hsl(184.7 35% 29.19%)" stroke="#50606e" stroke-width="0.15"><title>concrete; wierzch 2.25 m</title></polygon>
-<polygon points="110.85,46.75 111.95,46.75 111.95,47.65 110.85,47.65" fill="hsl(184.7 35% 29.19%)" stroke="#50606e" stroke-width="0.15"><title>concrete; wierzch 2.25 m</title></polygon>
 <polygon points="210,245.2 211.2,245.2 211.2,246.4 210,246.4" fill="hsl(184.55 35% 29.22%)" stroke="#50606e" stroke-width="0.15"><title>container_navy; wierzch 2.3 m</title></polygon>
 <polygon points="211.3,245.2 212.5,245.2 212.5,246.4 211.3,246.4" fill="hsl(184.55 35% 29.22%)" stroke="#50606e" stroke-width="0.15"><title>container_navy; wierzch 2.3 m</title></polygon>
 <polygon points="212.6,245.2 213.8,245.2 213.8,246.4 212.6,246.4" fill="hsl(184.55 35% 29.22%)" stroke="#50606e" stroke-width="0.15"><title>container_navy; wierzch 2.3 m</title></polygon>
@@ -931,8 +918,6 @@
 <polygon points="192,130 192.25,130 192.25,132.8 192,132.8" fill="hsl(177.31 35% 30.46%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 4.75 m; chodzenie</title></polygon>
 <polygon points="180,148 180.25,148 180.25,150.6 180,150.6" fill="hsl(177.31 35% 30.46%)" stroke="#90be85" stroke-width="0.3"><title>scaffold_planks; wierzch 4.75 m; chodzenie</title></polygon>
 <polygon points="145.4,121.75 148,121.75 148,122 145.4,122" fill="hsl(177.31 35% 30.46%)" stroke="#90be85" stroke-width="0.3"><title>scaffold_planks; wierzch 4.75 m; chodzenie</title></polygon>
-<polygon points="197.4,117.5 198.6,117.5 198.6,118.5 197.4,118.5" fill="hsl(177.31 35% 30.46%)" stroke="#50606e" stroke-width="0.15"><title>scaffold_planks; wierzch 4.75 m</title></polygon>
-<polygon points="165.4,139.5 166.6,139.5 166.6,140.5 165.4,140.5" fill="hsl(177.31 35% 30.46%)" stroke="#50606e" stroke-width="0.15"><title>scaffold_planks; wierzch 4.75 m</title></polygon>
 <polygon points="156.25,97 156.5,97 156.5,99.8 156.25,99.8" fill="hsl(177.06 35% 30.5%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 4.83 m; chodzenie</title></polygon>
 <polygon points="192.25,130 192.5,130 192.5,132.8 192.25,132.8" fill="hsl(177.06 35% 30.5%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 4.83 m; chodzenie</title></polygon>
 <polygon points="180.25,148 180.5,148 180.5,150.6 180.25,150.6" fill="hsl(177.06 35% 30.5%)" stroke="#90be85" stroke-width="0.3"><title>scaffold_planks; wierzch 4.83 m; chodzenie</title></polygon>
@@ -977,13 +962,13 @@
 <polygon points="193.75,130 194,130 194,132.8 193.75,132.8" fill="hsl(175.59 35% 30.76%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 5.33 m; chodzenie</title></polygon>
 <polygon points="181.75,148 182,148 182,150.6 181.75,150.6" fill="hsl(175.59 35% 30.76%)" stroke="#90be85" stroke-width="0.3"><title>scaffold_planks; wierzch 5.33 m; chodzenie</title></polygon>
 <polygon points="145.4,120 148,120 148,120.25 145.4,120.25" fill="hsl(175.59 35% 30.76%)" stroke="#90be85" stroke-width="0.3"><title>scaffold_planks; wierzch 5.33 m; chodzenie</title></polygon>
+<polygon points="197.4,117.5 198.6,117.5 198.6,118.5 197.4,118.5" fill="none" stroke="#d8bd87" stroke-width="0.15" stroke-dasharray="1 1"><title>concrete; wierzch 5.39 m</title></polygon>
+<polygon points="165.4,139.5 166.6,139.5 166.6,140.5 165.4,140.5" fill="none" stroke="#d8bd87" stroke-width="0.15" stroke-dasharray="1 1"><title>concrete; wierzch 5.39 m</title></polygon>
 <polygon points="176.85,107.42 179.15,107.42 179.15,108.58 176.85,108.58" fill="hsl(175.39 35% 30.79%)" stroke="#50606e" stroke-width="0.15"><title>formwork_plywood; wierzch 5.4 m</title></polygon>
 <polygon points="158,97 158.25,97 158.25,99.8 158,99.8" fill="hsl(175.34 35% 30.8%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 5.42 m; chodzenie</title></polygon>
 <polygon points="194,130 194.25,130 194.25,132.8 194,132.8" fill="hsl(175.34 35% 30.8%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 5.42 m; chodzenie</title></polygon>
 <polygon points="182,148 182.25,148 182.25,150.6 182,150.6" fill="hsl(175.34 35% 30.8%)" stroke="#90be85" stroke-width="0.3"><title>scaffold_planks; wierzch 5.42 m; chodzenie</title></polygon>
 <polygon points="145.4,119.75 148,119.75 148,120 145.4,120" fill="hsl(175.34 35% 30.8%)" stroke="#90be85" stroke-width="0.3"><title>scaffold_planks; wierzch 5.42 m; chodzenie</title></polygon>
-<polygon points="197.45,117.55 198.55,117.55 198.55,118.45 197.45,118.45" fill="hsl(175.24 35% 30.82%)" stroke="#50606e" stroke-width="0.15"><title>concrete; wierzch 5.45 m</title></polygon>
-<polygon points="165.45,139.55 166.55,139.55 166.55,140.45 165.45,140.45" fill="hsl(175.24 35% 30.82%)" stroke="#50606e" stroke-width="0.15"><title>concrete; wierzch 5.45 m</title></polygon>
 <polygon points="158.25,97 158.5,97 158.5,99.8 158.25,99.8" fill="hsl(175.09 35% 30.84%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 5.5 m; chodzenie</title></polygon>
 <polygon points="194.25,130 194.5,130 194.5,132.8 194.25,132.8" fill="hsl(175.09 35% 30.84%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 5.5 m; chodzenie</title></polygon>
 <polygon points="182.25,148 182.5,148 182.5,150.6 182.25,150.6" fill="hsl(175.09 35% 30.84%)" stroke="#90be85" stroke-width="0.3"><title>scaffold_planks; wierzch 5.5 m; chodzenie</title></polygon>
@@ -1207,7 +1192,6 @@
 <polygon points="192,130 192.25,130 192.25,132.8 192,132.8" fill="hsl(165.49 35% 32.49%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 8.75 m; chodzenie</title></polygon>
 <polygon points="180,148 180.25,148 180.25,150.6 180,150.6" fill="hsl(165.49 35% 32.49%)" stroke="#90be85" stroke-width="0.3"><title>scaffold_planks; wierzch 8.75 m; chodzenie</title></polygon>
 <polygon points="145.4,121.75 148,121.75 148,122 145.4,122" fill="hsl(165.49 35% 32.49%)" stroke="#90be85" stroke-width="0.3"><title>scaffold_planks; wierzch 8.75 m; chodzenie</title></polygon>
-<polygon points="167.4,133.5 168.6,133.5 168.6,134.5 167.4,134.5" fill="hsl(165.49 35% 32.49%)" stroke="#50606e" stroke-width="0.15"><title>scaffold_planks; wierzch 8.75 m</title></polygon>
 <polygon points="156.25,97 156.5,97 156.5,99.8 156.25,99.8" fill="hsl(165.24 35% 32.53%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 8.83 m; chodzenie</title></polygon>
 <polygon points="192.25,130 192.5,130 192.5,132.8 192.25,132.8" fill="hsl(165.24 35% 32.53%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 8.83 m; chodzenie</title></polygon>
 <polygon points="180.25,148 180.5,148 180.5,150.6 180.25,150.6" fill="hsl(165.24 35% 32.53%)" stroke="#90be85" stroke-width="0.3"><title>scaffold_planks; wierzch 8.83 m; chodzenie</title></polygon>
@@ -1238,13 +1222,13 @@
 <polygon points="193.75,130 194,130 194,132.8 193.75,132.8" fill="hsl(163.76 35% 32.78%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 9.33 m; chodzenie</title></polygon>
 <polygon points="181.75,148 182,148 182,150.6 181.75,150.6" fill="hsl(163.76 35% 32.78%)" stroke="#90be85" stroke-width="0.3"><title>scaffold_planks; wierzch 9.33 m; chodzenie</title></polygon>
 <polygon points="145.4,120 148,120 148,120.25 145.4,120.25" fill="hsl(163.76 35% 32.78%)" stroke="#90be85" stroke-width="0.3"><title>scaffold_planks; wierzch 9.33 m; chodzenie</title></polygon>
+<polygon points="167.4,133.5 168.6,133.5 168.6,134.5 167.4,134.5" fill="none" stroke="#d8bd87" stroke-width="0.15" stroke-dasharray="1 1"><title>concrete; wierzch 9.39 m</title></polygon>
 <polygon points="176.85,103.92 179.15,103.92 179.15,105.08 176.85,105.08" fill="hsl(163.56 35% 32.82%)" stroke="#50606e" stroke-width="0.15"><title>formwork_plywood; wierzch 9.4 m</title></polygon>
 <polygon points="155.43,84.85 156.57,84.85 156.57,87.15 155.43,87.15" fill="hsl(163.56 35% 32.82%)" stroke="#50606e" stroke-width="0.15"><title>formwork_plywood; wierzch 9.4 m</title></polygon>
 <polygon points="158,97 158.25,97 158.25,99.8 158,99.8" fill="hsl(163.51 35% 32.83%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 9.42 m; chodzenie</title></polygon>
 <polygon points="194,130 194.25,130 194.25,132.8 194,132.8" fill="hsl(163.51 35% 32.83%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 9.42 m; chodzenie</title></polygon>
 <polygon points="182,148 182.25,148 182.25,150.6 182,150.6" fill="hsl(163.51 35% 32.83%)" stroke="#90be85" stroke-width="0.3"><title>scaffold_planks; wierzch 9.42 m; chodzenie</title></polygon>
 <polygon points="145.4,119.75 148,119.75 148,120 145.4,120" fill="hsl(163.51 35% 32.83%)" stroke="#90be85" stroke-width="0.3"><title>scaffold_planks; wierzch 9.42 m; chodzenie</title></polygon>
-<polygon points="167.45,133.55 168.55,133.55 168.55,134.45 167.45,134.45" fill="hsl(163.42 35% 32.84%)" stroke="#50606e" stroke-width="0.15"><title>concrete; wierzch 9.45 m</title></polygon>
 <polygon points="158.25,97 158.5,97 158.5,99.8 158.25,99.8" fill="hsl(163.27 35% 32.87%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 9.5 m; chodzenie</title></polygon>
 <polygon points="194.25,130 194.5,130 194.5,132.8 194.25,132.8" fill="hsl(163.27 35% 32.87%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 9.5 m; chodzenie</title></polygon>
 <polygon points="182.25,148 182.5,148 182.5,150.6 182.25,150.6" fill="hsl(163.27 35% 32.87%)" stroke="#90be85" stroke-width="0.3"><title>scaffold_planks; wierzch 9.5 m; chodzenie</title></polygon>
@@ -1474,7 +1458,6 @@
 <polygon points="156,97 156.25,97 156.25,99.8 156,99.8" fill="hsl(153.66 35% 34.52%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 12.75 m; chodzenie</title></polygon>
 <polygon points="192,130 192.25,130 192.25,132.8 192,132.8" fill="hsl(153.66 35% 34.52%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 12.75 m; chodzenie</title></polygon>
 <polygon points="180,148 180.25,148 180.25,150.6 180,150.6" fill="hsl(153.66 35% 34.52%)" stroke="#90be85" stroke-width="0.3"><title>scaffold_planks; wierzch 12.75 m; chodzenie</title></polygon>
-<polygon points="197.4,139.5 198.6,139.5 198.6,140.5 197.4,140.5" fill="hsl(153.66 35% 34.52%)" stroke="#50606e" stroke-width="0.15"><title>scaffold_planks; wierzch 12.75 m</title></polygon>
 <polygon points="156.25,97 156.5,97 156.5,99.8 156.25,99.8" fill="hsl(153.41 35% 34.56%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 12.83 m; chodzenie</title></polygon>
 <polygon points="192.25,130 192.5,130 192.5,132.8 192.25,132.8" fill="hsl(153.41 35% 34.56%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 12.83 m; chodzenie</title></polygon>
 <polygon points="180.25,148 180.5,148 180.5,150.6 180.25,150.6" fill="hsl(153.41 35% 34.56%)" stroke="#90be85" stroke-width="0.3"><title>scaffold_planks; wierzch 12.83 m; chodzenie</title></polygon>
@@ -1497,12 +1480,12 @@
 <polygon points="157.75,97 158,97 158,99.8 157.75,99.8" fill="hsl(151.94 35% 34.81%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 13.33 m; chodzenie</title></polygon>
 <polygon points="193.75,130 194,130 194,132.8 193.75,132.8" fill="hsl(151.94 35% 34.81%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 13.33 m; chodzenie</title></polygon>
 <polygon points="181.75,148 182,148 182,150.6 181.75,150.6" fill="hsl(151.94 35% 34.81%)" stroke="#90be85" stroke-width="0.3"><title>scaffold_planks; wierzch 13.33 m; chodzenie</title></polygon>
+<polygon points="197.4,139.5 198.6,139.5 198.6,140.5 197.4,140.5" fill="none" stroke="#d8bd87" stroke-width="0.15" stroke-dasharray="1 1"><title>concrete; wierzch 13.39 m</title></polygon>
 <polygon points="181.2,83.5 182.8,83.5 182.8,84.5 181.2,84.5" fill="none" stroke="#d8bd87" stroke-width="0.15" stroke-dasharray="1 1"><title>concrete; wierzch 13.4 m</title></polygon>
 <polygon points="176.85,97.42 179.15,97.42 179.15,98.58 176.85,98.58" fill="hsl(151.74 35% 34.84%)" stroke="#50606e" stroke-width="0.15"><title>formwork_plywood; wierzch 13.4 m</title></polygon>
 <polygon points="158,97 158.25,97 158.25,99.8 158,99.8" fill="hsl(151.69 35% 34.85%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 13.42 m; chodzenie</title></polygon>
 <polygon points="194,130 194.25,130 194.25,132.8 194,132.8" fill="hsl(151.69 35% 34.85%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 13.42 m; chodzenie</title></polygon>
 <polygon points="182,148 182.25,148 182.25,150.6 182,150.6" fill="hsl(151.69 35% 34.85%)" stroke="#90be85" stroke-width="0.3"><title>scaffold_planks; wierzch 13.42 m; chodzenie</title></polygon>
-<polygon points="197.45,139.55 198.55,139.55 198.55,140.45 197.45,140.45" fill="hsl(151.59 35% 34.87%)" stroke="#50606e" stroke-width="0.15"><title>concrete; wierzch 13.45 m</title></polygon>
 <polygon points="158.25,97 158.5,97 158.5,99.8 158.25,99.8" fill="hsl(151.44 35% 34.9%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 13.5 m; chodzenie</title></polygon>
 <polygon points="194.25,130 194.5,130 194.5,132.8 194.25,132.8" fill="hsl(151.44 35% 34.9%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 13.5 m; chodzenie</title></polygon>
 <polygon points="182.25,148 182.5,148 182.5,150.6 182.25,150.6" fill="hsl(151.44 35% 34.9%)" stroke="#90be85" stroke-width="0.3"><title>scaffold_planks; wierzch 13.5 m; chodzenie</title></polygon>
@@ -1704,7 +1687,6 @@
 <polygon points="156,97 156.25,97 156.25,99.8 156,99.8" fill="hsl(141.84 35% 36.54%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 16.75 m; chodzenie</title></polygon>
 <polygon points="192,130 192.25,130 192.25,132.8 192,132.8" fill="hsl(141.84 35% 36.54%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 16.75 m; chodzenie</title></polygon>
 <polygon points="180,148 180.25,148 180.25,150.6 180,150.6" fill="hsl(141.84 35% 36.54%)" stroke="#90be85" stroke-width="0.3"><title>scaffold_planks; wierzch 16.75 m; chodzenie</title></polygon>
-<polygon points="159.4,83.5 160.6,83.5 160.6,84.5 159.4,84.5" fill="hsl(141.84 35% 36.54%)" stroke="#50606e" stroke-width="0.15"><title>scaffold_planks; wierzch 16.75 m</title></polygon>
 <polygon points="156.25,97 156.5,97 156.5,99.8 156.25,99.8" fill="hsl(141.59 35% 36.58%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 16.83 m; chodzenie</title></polygon>
 <polygon points="192.25,130 192.5,130 192.5,132.8 192.25,132.8" fill="hsl(141.59 35% 36.58%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 16.83 m; chodzenie</title></polygon>
 <polygon points="180.25,148 180.5,148 180.5,150.6 180.25,150.6" fill="hsl(141.59 35% 36.58%)" stroke="#90be85" stroke-width="0.3"><title>scaffold_planks; wierzch 16.83 m; chodzenie</title></polygon>
@@ -1727,11 +1709,11 @@
 <polygon points="157.75,97 158,97 158,99.8 157.75,99.8" fill="hsl(140.11 35% 36.84%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 17.33 m; chodzenie</title></polygon>
 <polygon points="193.75,130 194,130 194,132.8 193.75,132.8" fill="hsl(140.11 35% 36.84%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 17.33 m; chodzenie</title></polygon>
 <polygon points="181.75,148 182,148 182,150.6 181.75,150.6" fill="hsl(140.11 35% 36.84%)" stroke="#90be85" stroke-width="0.3"><title>scaffold_planks; wierzch 17.33 m; chodzenie</title></polygon>
+<polygon points="159.4,83.5 160.6,83.5 160.6,84.5 159.4,84.5" fill="none" stroke="#d8bd87" stroke-width="0.15" stroke-dasharray="1 1"><title>concrete; wierzch 17.39 m</title></polygon>
 <polygon points="189.43,106.85 190.57,106.85 190.57,109.15 189.43,109.15" fill="hsl(139.92 35% 36.87%)" stroke="#50606e" stroke-width="0.15"><title>formwork_plywood; wierzch 17.4 m</title></polygon>
 <polygon points="158,97 158.25,97 158.25,99.8 158,99.8" fill="hsl(139.87 35% 36.88%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 17.42 m; chodzenie</title></polygon>
 <polygon points="194,130 194.25,130 194.25,132.8 194,132.8" fill="hsl(139.87 35% 36.88%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 17.42 m; chodzenie</title></polygon>
 <polygon points="182,148 182.25,148 182.25,150.6 182,150.6" fill="hsl(139.87 35% 36.88%)" stroke="#90be85" stroke-width="0.3"><title>scaffold_planks; wierzch 17.42 m; chodzenie</title></polygon>
-<polygon points="159.45,83.55 160.55,83.55 160.55,84.45 159.45,84.45" fill="hsl(139.77 35% 36.9%)" stroke="#50606e" stroke-width="0.15"><title>concrete; wierzch 17.45 m</title></polygon>
 <polygon points="158.25,97 158.5,97 158.5,99.8 158.25,99.8" fill="hsl(139.62 35% 36.92%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 17.5 m; chodzenie</title></polygon>
 <polygon points="194.25,130 194.5,130 194.5,132.8 194.25,132.8" fill="hsl(139.62 35% 36.92%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 17.5 m; chodzenie</title></polygon>
 <polygon points="182.25,148 182.5,148 182.5,150.6 182.25,150.6" fill="hsl(139.62 35% 36.92%)" stroke="#90be85" stroke-width="0.3"><title>scaffold_planks; wierzch 17.5 m; chodzenie</title></polygon>
@@ -1937,7 +1919,6 @@
 <polygon points="156,97 156.25,97 156.25,99.8 156,99.8" fill="hsl(130.01 35% 38.57%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 20.75 m; chodzenie</title></polygon>
 <polygon points="192,130 192.25,130 192.25,132.8 192,132.8" fill="hsl(130.01 35% 38.57%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 20.75 m; chodzenie</title></polygon>
 <polygon points="180,148 180.25,148 180.25,150.6 180,150.6" fill="hsl(130.01 35% 38.57%)" stroke="#90be85" stroke-width="0.3"><title>scaffold_planks; wierzch 20.75 m; chodzenie</title></polygon>
-<polygon points="199.4,135.5 200.6,135.5 200.6,136.5 199.4,136.5" fill="hsl(130.01 35% 38.57%)" stroke="#50606e" stroke-width="0.15"><title>scaffold_planks; wierzch 20.75 m</title></polygon>
 <polygon points="156.25,97 156.5,97 156.5,99.8 156.25,99.8" fill="hsl(129.77 35% 38.61%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 20.83 m; chodzenie</title></polygon>
 <polygon points="192.25,130 192.5,130 192.5,132.8 192.25,132.8" fill="hsl(129.77 35% 38.61%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 20.83 m; chodzenie</title></polygon>
 <polygon points="180.25,148 180.5,148 180.5,150.6 180.25,150.6" fill="hsl(129.77 35% 38.61%)" stroke="#90be85" stroke-width="0.3"><title>scaffold_planks; wierzch 20.83 m; chodzenie</title></polygon>
@@ -1975,11 +1956,11 @@
 <polygon points="157.75,97 158,97 158,99.8 157.75,99.8" fill="hsl(128.29 35% 38.86%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 21.33 m; chodzenie</title></polygon>
 <polygon points="193.75,130 194,130 194,132.8 193.75,132.8" fill="hsl(128.29 35% 38.86%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 21.33 m; chodzenie</title></polygon>
 <polygon points="181.75,148 182,148 182,150.6 181.75,150.6" fill="hsl(128.29 35% 38.86%)" stroke="#90be85" stroke-width="0.3"><title>scaffold_planks; wierzch 21.33 m; chodzenie</title></polygon>
+<polygon points="199.4,135.5 200.6,135.5 200.6,136.5 199.4,136.5" fill="none" stroke="#d8bd87" stroke-width="0.15" stroke-dasharray="1 1"><title>concrete; wierzch 21.39 m</title></polygon>
 <polygon points="186.85,97.42 189.15,97.42 189.15,98.58 186.85,98.58" fill="hsl(128.09 35% 38.9%)" stroke="#50606e" stroke-width="0.15"><title>formwork_plywood; wierzch 21.4 m</title></polygon>
 <polygon points="158,97 158.25,97 158.25,99.8 158,99.8" fill="hsl(128.04 35% 38.91%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 21.42 m; chodzenie</title></polygon>
 <polygon points="194,130 194.25,130 194.25,132.8 194,132.8" fill="hsl(128.04 35% 38.91%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 21.42 m; chodzenie</title></polygon>
 <polygon points="182,148 182.25,148 182.25,150.6 182,150.6" fill="hsl(128.04 35% 38.91%)" stroke="#90be85" stroke-width="0.3"><title>scaffold_planks; wierzch 21.42 m; chodzenie</title></polygon>
-<polygon points="199.45,135.55 200.55,135.55 200.55,136.45 199.45,136.45" fill="hsl(127.94 35% 38.92%)" stroke="#50606e" stroke-width="0.15"><title>concrete; wierzch 21.45 m</title></polygon>
 <polygon points="158.25,97 158.5,97 158.5,99.8 158.25,99.8" fill="hsl(127.8 35% 38.95%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 21.5 m; chodzenie</title></polygon>
 <polygon points="194.25,130 194.5,130 194.5,132.8 194.25,132.8" fill="hsl(127.8 35% 38.95%)" stroke="#90be85" stroke-width="0.3"><title>concrete_raw_cast; wierzch 21.5 m; chodzenie</title></polygon>
 <polygon points="182.25,148 182.5,148 182.5,150.6 182.25,150.6" fill="hsl(127.8 35% 38.95%)" stroke="#90be85" stroke-width="0.3"><title>scaffold_planks; wierzch 21.5 m; chodzenie</title></polygon>
@@ -2161,18 +2142,15 @@
 <polygon points="283.8,98.9 302.2,98.9 302.2,120.3 283.8,120.3" fill="hsl(118.63 35% 40.52%)" stroke="#50606e" stroke-width="0.15"><title>roof_tar; wierzch 24.6 m</title></polygon>
 <polygon points="283.8,222.8 302.2,222.8 302.2,241.2 283.8,241.2" fill="hsl(118.63 35% 40.52%)" stroke="#50606e" stroke-width="0.15"><title>roof_tar; wierzch 24.6 m</title></polygon>
 <polygon points="283.8,296 302.2,296 302.2,306.2 283.8,306.2" fill="hsl(118.63 35% 40.52%)" stroke="#50606e" stroke-width="0.15"><title>roof_tar; wierzch 24.6 m</title></polygon>
-<polygon points="199.4,121.5 200.6,121.5 200.6,122.5 199.4,122.5" fill="hsl(118.19 35% 40.6%)" stroke="#50606e" stroke-width="0.15"><title>scaffold_planks; wierzch 24.75 m</title></polygon>
-<polygon points="173.4,93.5 174.6,93.5 174.6,94.5 173.4,94.5" fill="hsl(118.19 35% 40.6%)" stroke="#50606e" stroke-width="0.15"><title>scaffold_planks; wierzch 24.75 m</title></polygon>
-<polygon points="175.4,93.5 176.6,93.5 176.6,94.5 175.4,94.5" fill="hsl(118.19 35% 40.6%)" stroke="#50606e" stroke-width="0.15"><title>scaffold_planks; wierzch 24.75 m</title></polygon>
 <polygon points="157.38,106.75 158.63,106.75 158.63,109.25 157.38,109.25" fill="hsl(117.74 35% 40.67%)" stroke="#50606e" stroke-width="0.15"><title>formwork_plywood; wierzch 24.9 m</title></polygon>
 <polygon points="160.75,84.38 163.25,84.38 163.25,85.63 160.75,85.63" fill="hsl(117.74 35% 40.67%)" stroke="#50606e" stroke-width="0.15"><title>formwork_plywood; wierzch 24.9 m</title></polygon>
 <polygon points="165,82.49 171,82.49 171,83.51 165,83.51" fill="none" stroke="#d8bd87" stroke-width="0.15" stroke-dasharray="1 1"><title>concrete; wierzch 25.18 m</title></polygon>
+<polygon points="199.4,121.5 200.6,121.5 200.6,122.5 199.4,122.5" fill="none" stroke="#d8bd87" stroke-width="0.15" stroke-dasharray="1 1"><title>concrete; wierzch 25.39 m</title></polygon>
+<polygon points="173.4,93.5 174.6,93.5 174.6,94.5 173.4,94.5" fill="none" stroke="#d8bd87" stroke-width="0.15" stroke-dasharray="1 1"><title>concrete; wierzch 25.39 m</title></polygon>
+<polygon points="175.4,93.5 176.6,93.5 176.6,94.5 175.4,94.5" fill="none" stroke="#d8bd87" stroke-width="0.15" stroke-dasharray="1 1"><title>concrete; wierzch 25.39 m</title></polygon>
 <polygon points="157.43,106.85 158.57,106.85 158.57,109.15 157.43,109.15" fill="hsl(116.27 35% 40.93%)" stroke="#50606e" stroke-width="0.15"><title>formwork_plywood; wierzch 25.4 m</title></polygon>
 <polygon points="187.2,87.5 188.8,87.5 188.8,88.5 187.2,88.5" fill="none" stroke="#d8bd87" stroke-width="0.15" stroke-dasharray="1 1"><title>concrete; wierzch 25.4 m</title></polygon>
 <polygon points="160.85,84.42 163.15,84.42 163.15,85.58 160.85,85.58" fill="hsl(116.27 35% 40.93%)" stroke="#50606e" stroke-width="0.15"><title>formwork_plywood; wierzch 25.4 m</title></polygon>
-<polygon points="199.45,121.55 200.55,121.55 200.55,122.45 199.45,122.45" fill="hsl(116.12 35% 40.95%)" stroke="#50606e" stroke-width="0.15"><title>concrete; wierzch 25.45 m</title></polygon>
-<polygon points="173.45,93.55 174.55,93.55 174.55,94.45 173.45,94.45" fill="hsl(116.12 35% 40.95%)" stroke="#50606e" stroke-width="0.15"><title>concrete; wierzch 25.45 m</title></polygon>
-<polygon points="175.45,93.55 176.55,93.55 176.55,94.45 175.45,94.45" fill="hsl(116.12 35% 40.95%)" stroke="#50606e" stroke-width="0.15"><title>concrete; wierzch 25.45 m</title></polygon>
 <polygon points="189.39,109.37 190.61,109.37 190.61,110.63 189.39,110.63" fill="none" stroke="#d8bd87" stroke-width="0.15" stroke-dasharray="1 1"><title>concrete; wierzch 25.59 m</title></polygon>
 <polygon points="201.39,111.37 202.61,111.37 202.61,112.63 201.39,112.63" fill="none" stroke="#d8bd87" stroke-width="0.15" stroke-dasharray="1 1"><title>concrete; wierzch 25.59 m</title></polygon>
 <polygon points="196.8,139 199.2,139 199.2,145 196.8,145" fill="none" stroke="#d8bd87" stroke-width="0.15" stroke-dasharray="1 1"><title>concrete; wierzch 25.6 m</title></polygon>
@@ -2629,29 +2607,40 @@
 <circle cx="190" cy="98" r="0.5"><title>city_crates</title></circle>
 <circle cx="192" cy="97.8" r="0.5"><title>city_crates</title></circle>
 <circle cx="201" cy="140" r="0.5"><title>city_generator</title></circle>
+<circle cx="166" cy="86" r="0.5"><title>trm_pallet_wrapped</title></circle>
+<circle cx="168" cy="86" r="0.5"><title>trm_pallet_wrapped</title></circle>
 <circle cx="182" cy="144" r="0.5"><title>city_traffic_cone</title></circle>
 <circle cx="174" cy="144" r="0.5"><title>city_traffic_cone</title></circle>
 <circle cx="190" cy="86" r="0.5"><title>city_crates</title></circle>
 <circle cx="156" cy="108" r="0.5"><title>build_rebar_bundle</title></circle>
+<circle cx="198" cy="118" r="0.5"><title>trm_pallet_wrapped</title></circle>
+<circle cx="166" cy="140" r="0.5"><title>trm_pallet_wrapped</title></circle>
 <circle cx="182" cy="140" r="0.5"><title>city_crates</title></circle>
 <circle cx="169" cy="110" r="0.5"><title>city_crates</title></circle>
 <circle cx="187" cy="118" r="0.5"><title>city_crates</title></circle>
 <circle cx="179" cy="122.5" r="0.5"><title>build_rebar_bundle</title></circle>
 <circle cx="198" cy="106" r="0.5"><title>build_precast_stack</title></circle>
+<circle cx="168" cy="134" r="0.5"><title>trm_pallet_wrapped</title></circle>
 <circle cx="200" cy="84" r="0.5"><title>city_crates</title></circle>
 <circle cx="190" cy="142" r="0.5"><title>build_rebar_bundle</title></circle>
 <circle cx="166" cy="110" r="0.5"><title>city_crates</title></circle>
+<circle cx="198" cy="140" r="0.5"><title>trm_pallet_wrapped</title></circle>
 <circle cx="156" cy="136" r="0.5"><title>build_rebar_bundle</title></circle>
 <circle cx="182" cy="84" r="0.5"><title>city_generator</title></circle>
 <circle cx="178" cy="128" r="0.5"><title>city_crates</title></circle>
+<circle cx="160" cy="84" r="0.5"><title>trm_pallet_wrapped</title></circle>
 <circle cx="200" cy="82" r="0.5"><title>build_rebar_bundle</title></circle>
 <circle cx="168" cy="108" r="0.5"><title>city_crates</title></circle>
+<circle cx="200" cy="136" r="0.5"><title>trm_pallet_wrapped</title></circle>
 <circle cx="156" cy="108" r="0.5"><title>build_rebar_bundle</title></circle>
 <circle cx="168" cy="83" r="0.5"><title>build_rebar_bundle</title></circle>
+<circle cx="200" cy="122" r="0.5"><title>trm_pallet_wrapped</title></circle>
 <circle cx="190" cy="110" r="0.5"><title>city_crates</title></circle>
 <circle cx="184" cy="120" r="0.5"><title>city_traffic_cone</title></circle>
 <circle cx="198" cy="142" r="0.5"><title>build_precast_stack</title></circle>
 <circle cx="188" cy="88" r="0.5"><title>city_generator</title></circle>
+<circle cx="174" cy="94" r="0.5"><title>trm_pallet_wrapped</title></circle>
+<circle cx="176" cy="94" r="0.5"><title>trm_pallet_wrapped</title></circle>
 <circle cx="202" cy="112" r="0.5"><title>city_crates</title></circle>
 <circle cx="168" cy="116" r="0.5"><title>city_traffic_cone</title></circle>
 <circle cx="178" cy="116" r="0.5"><title>city_traffic_cone</title></circle>
@@ -2718,8 +2707,11 @@
 <circle cx="91" cy="35.2" r="0.5"><title>build_rebar_bundle</title></circle>
 <circle cx="91" cy="35.2" r="0.5"><title>build_rebar_bundle</title></circle>
 <circle cx="91" cy="37.4" r="0.5"><title>build_rebar_bundle</title></circle>
+<circle cx="38.8" cy="42.8" r="0.5"><title>trm_pallet_wrapped_b</title></circle>
 <circle cx="38.8" cy="45.2" r="0.5"><title>city_crates</title></circle>
 <circle cx="41" cy="42.8" r="0.5"><title>city_crates</title></circle>
+<circle cx="41" cy="45.2" r="0.5"><title>trm_pallet_wrapped_b</title></circle>
+<circle cx="45.4" cy="45.2" r="0.5"><title>trm_pallet_wrapped</title></circle>
 <circle cx="41" cy="51.2" r="0.5"><title>build_precast_stack</title></circle>
 <circle cx="41" cy="54.41" r="0.5"><title>build_precast_stack</title></circle>
 <circle cx="47.8" cy="51.2" r="0.5"><title>build_precast_stack</title></circle>
@@ -2751,9 +2743,13 @@
 <circle cx="57" cy="73.4" r="0.5"><title>build_rebar_bundle</title></circle>
 <circle cx="63.6" cy="73.4" r="0.5"><title>build_rebar_bundle</title></circle>
 <circle cx="63.6" cy="73.4" r="0.5"><title>build_rebar_bundle</title></circle>
+<circle cx="72.8" cy="68.8" r="0.5"><title>trm_pallet_wrapped_b</title></circle>
 <circle cx="72.8" cy="71.2" r="0.5"><title>city_crates</title></circle>
 <circle cx="72.8" cy="73.6" r="0.5"><title>city_crates</title></circle>
+<circle cx="75" cy="68.8" r="0.5"><title>trm_pallet_wrapped_b</title></circle>
+<circle cx="75" cy="71.2" r="0.5"><title>trm_pallet_wrapped_b</title></circle>
 <circle cx="75" cy="73.6" r="0.5"><title>city_crates</title></circle>
+<circle cx="77.2" cy="68.8" r="0.5"><title>trm_pallet_wrapped_b</title></circle>
 <circle cx="77.2" cy="71.2" r="0.5"><title>city_crates</title></circle>
 <circle cx="97.6" cy="51.6" r="0.5"><title>build_pipe_stack</title></circle>
 <circle cx="97.6" cy="55.4" r="0.5"><title>build_pipe_stack</title></circle>
@@ -2771,6 +2767,8 @@
 <circle cx="107.8" cy="70.41" r="0.5"><title>build_precast_stack</title></circle>
 <circle cx="130.8" cy="48.8" r="0.5"><title>city_crates</title></circle>
 <circle cx="130.8" cy="51.2" r="0.5"><title>city_crates</title></circle>
+<circle cx="130.8" cy="53.6" r="0.5"><title>trm_pallet_wrapped_b</title></circle>
+<circle cx="130.8" cy="56" r="0.5"><title>trm_pallet_wrapped</title></circle>
 <circle cx="133" cy="48.8" r="0.5"><title>city_crates</title></circle>
 <circle cx="133" cy="51.2" r="0.5"><title>city_crates</title></circle>
 <circle cx="133" cy="53.6" r="0.5"><title>city_crates</title></circle>
@@ -2816,8 +2814,13 @@
 <circle cx="113" cy="89.4" r="0.5"><title>build_rebar_bundle</title></circle>
 <circle cx="104.8" cy="44.8" r="0.5"><title>city_crates</title></circle>
 <circle cx="107" cy="44.8" r="0.5"><title>city_crates</title></circle>
+<circle cx="107" cy="47.2" r="0.5"><title>trm_pallet_wrapped_b</title></circle>
 <circle cx="109.2" cy="47.2" r="0.5"><title>city_crates</title></circle>
 <circle cx="111.4" cy="44.8" r="0.5"><title>city_crates</title></circle>
+<circle cx="111.4" cy="47.2" r="0.5"><title>trm_pallet_wrapped</title></circle>
+<circle cx="80.5" cy="69" r="0.5"><title>trm_pallet_wrapped_b</title></circle>
+<circle cx="80" cy="58" r="0.5"><title>trm_pallet_wrapped_b</title></circle>
+<circle cx="96" cy="68.5" r="0.5"><title>trm_pallet_wrapped_b</title></circle>
 <circle cx="33.5" cy="60" r="0.5"><title>port_light_tower</title></circle>
 <circle cx="133.5" cy="42" r="0.5"><title>port_light_tower</title></circle>
 <circle cx="215.03" cy="185.5" r="0.5"><title>build_site_office</title></circle>

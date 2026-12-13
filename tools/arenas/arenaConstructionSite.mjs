@@ -44,6 +44,8 @@ const SIZE = {
   office: vec(6.058, 2.591, 2.438),
   mixer: vec(2.51, 3.55, 9.02),
   crates: vec(1.212, 1.59, 1.256),
+  pallet: vec(1.2, 1.39, 1.0),
+  palletLow: vec(1.2, 1.1, 1.0),
   generator: vec(1.6, 1.4, 1.005),
   dumpster: vec(1.97, 1.33, 1.08),
   barrier: vec(2, 0.929, 0.51),
@@ -505,6 +507,12 @@ function excavation(site) {
   for (let x = -52; x <= -40; x += 6)
     for (let z = 42; z <= 50; z += 4)
       site.crate(x, y, z, 1.2, 0.5, 1.2, 'concrete_raw_cast', 'pal');
+  site.arena.qaIgnore(
+    'placeholderDressing',
+    undefined,
+    { x: -46, z: 42 },
+    'Głowice pali fundamentowych z surowego betonu to element konstrukcji wykopu i niska osłona areny, nie umeblowanie z klocków.',
+  );
   // Skrzynie i kontenery narzędziowe wokół A (osłony co 8–15 m).
   site.prop(
     'port_container_20_olive',
@@ -966,10 +974,7 @@ function towerFloors(site) {
             'formwork_plywood',
           );
       } else if (kind === 'pallet') {
-        if (
-          site.crate(x, level, z, 1.2, 0.75, 1.0, 'scaffold_planks', 'paleta')
-        )
-          site.solid(x, level + 0.75, z, 1.1, 0.7, 0.9, 'concrete');
+        site.prop('trm_pallet_wrapped', x, level, z, SIZE.pallet);
       } else if (kind === 'cone')
         site.deco('city_traffic_cone', x, level, z, x + z);
     }
@@ -1242,17 +1247,16 @@ function storageYard(site) {
             0.15,
           );
         else if (
-          site.crate(x, 0, z, 1.2, 0.75, 1.0, 'scaffold_planks', 'paleta')
-        )
-          site.solid(
+          // Paleta z towarem w folii (model) zamiast gołych brył desek i betonu.
+          site.prop(
+            Math.round(x + z) % 2 ? 'trm_pallet_wrapped' : 'trm_pallet_wrapped_b',
             x,
-            0.75,
+            0,
             z,
-            1.1,
-            0.75 * Math.ceil(site.rng() * 2),
-            0.9,
-            'concrete',
-          );
+            Math.round(x + z) % 2 ? SIZE.pallet : SIZE.palletLow,
+          )
+        )
+          site.rng(); // zachowuje sekwencję losowania reszty placu
       }
   };
   const containerLot = (r, models, layers = 1) => {
@@ -1334,7 +1338,7 @@ function storageYard(site) {
     [-58, -80],
     [-42, -69.5],
   ])
-    site.crate(x, 0, z, 1.2, 0.75, 1.0, 'scaffold_planks', 'paleta');
+    site.prop('trm_pallet_wrapped_b', x, 0, z, SIZE.palletLow);
   site.decal('floor_hazard', -50, 0.01, -82.2, 8, 1, 0, 0.6);
   site.decal('oil_stain', -46, 0.01, -73, 3, 2, 0.6, 0.6);
   // Maszty z naświetlaczami nad przejściami + bursztyn przy C.

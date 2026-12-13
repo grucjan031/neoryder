@@ -188,12 +188,10 @@ function structure(k, placer) {
   // Boczne skrzydła ściany poza obrysem R1 (X ∈ [-22, -12] i [12, 22], y = 0..19.2 m):
   segmentedWall(k, 'x', 22, -22, -12, Y_L0, Y_HALL_CEIL, MAT_CONCRETE);
   segmentedWall(k, 'x', 22, 12, 22, Y_L0, Y_HALL_CEIL, MAT_CONCRETE);
-  // Odcinek wspólny R1 <-> R2 (X ∈ [-12, 12]): 8-metrowy Portal Główny [-4, 4] z bezpośrednim widokiem na Tokamak
-  // oraz dwie 3-metrowe śluzy boczne [-10, -7] i [7, 10].
+  // Odcinek wspólny R1 <-> R2 (X ∈ [-12, 12]): 8-metrowy Portal Główny [-4, 4] z bezpośrednim widokiem na Tokamak.
+  // Bez śluz bocznych: za nimi (Z ∈ [18.4, 21.6]) wznoszą się rampy #1 i #2, otwór wychodził w bok biegu.
   segmentedWall(k, 'x', 22, -12, 12, Y_L0, Y_R1_CEIL, MAT_CONCRETE, [
-    [-10, -7, Y_L0, Y_L0 + 3.4],
     [-4, 4, Y_L0, Y_L0 + 3.8],
-    [7, 10, Y_L0, Y_L0 + 3.4],
   ]);
   segmentedWall(k, 'x', 22, -12, 12, Y_R1_CEIL, Y_HALL_CEIL, MAT_CONCRETE);
 

@@ -335,15 +335,18 @@ function tryShed(w, l, x, z, turn) {
           ? [r.minX, z]
           : [r.maxX, z];
   decor(w, 'city_door', dx, l.roof, dz, yaw);
-  if (w.rng() < 0.5)
+  // Klimatyzator na ścianie naprzeciw drzwi (na ścianie z drzwiami wchodził w skrzydło).
+  if (w.rng() < 0.5) {
+    const back = { n: 's', s: 'n', w: 'e', e: 'w' }[side];
     decor(
       w,
       'city_ac_unit',
-      side === 'n' || side === 's' ? r.minX + 0.8 : dx,
+      side === 'n' || side === 's' ? r.minX + 0.8 : back === 'w' ? r.minX : r.maxX,
       l.roof + 1.4,
-      side === 'n' || side === 's' ? dz : r.minZ + 0.8,
-      yaw,
+      side === 'n' || side === 's' ? (back === 'n' ? r.minZ : r.maxZ) : r.minZ + 0.8,
+      FACE[back].yaw,
     );
+  }
   occupy(w, r, l.roof);
   return true;
 }
@@ -1367,7 +1370,7 @@ function dressFacades(w) {
           const [sx, sz] = at(t, 0.12);
           sign(w, texture, sx, low + 4.4, sz, yaw, 2.6, 1.3, tint);
         } else if (w.rng() < 0.3)
-          decor(w, 'city_sign_box', x, low + 3.6, z, yaw);
+          decor(w, 'city_sign_box', x, low + 3.7, z, yaw); // nad markizą (low + 3,1…3,67)
       }
     }
     // Wyżej: klimatyzatory, rury spustowe, ekrany reklam, balkony pożarowe.

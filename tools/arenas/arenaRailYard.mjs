@@ -471,12 +471,9 @@ export default function generate() {
     [178, 18],
     [200, 41],
   ]) {
-    box(x, 0.62, z, 3.4, 0.22, 1.65, 'metal');
-    box(x - 0.35, 1.08, z, 2.05, 0.7, 1.25, 'corrugated');
-    box(x + 1.55, 1.02, z, 0.15, 0.62, 1.45, 'metal');
-    for (const dx of [-1.15, 1.15])
-      for (const dz of [-0.66, 0.66])
-        box(x + dx, 0.28, z + dz, 0.54, 0.56, 0.37, 'rubber');
+    // Wózek widłowy w naprawie i wózek narzędziowy (modele zamiast wózka z gołych brył).
+    prop('wh_forklift', x, z, 2.8, 2.1, 1.2);
+    prop('trm_tool_cart', x + 2.1, z - 0.2, 0.84, 1.06, 0.54);
     prop('build_pipe_stack', x - 3.8, z - 2.5, 3.02, 2.793, 3);
     box(x + 3.5, 0.64, z + 2.6, 4.2, 1.28, 1.5, 'rail_sleeper_concrete');
     arena.decor('rail_snow_drift_patch', vec(x, 0, z + 4));
@@ -593,7 +590,8 @@ export default function generate() {
     p.wall(vec(x - 9, 0, z), vec(x + 9, 0, z), 2.1, 0.25, 'metal', {
       openings: [{ at: 9, width: 5, height: 2.1 }],
     });
-    prop('city_barrier', x - 6, z + 4, 2, 0.929, 0.51);
+    // Przy (−174; 53) od północy stoi kontener z kontenerem na śmieci: bariera po stronie południowej.
+    prop('city_barrier', x - 6, x === -174 ? z - 4 : z + 4, 2, 0.929, 0.51);
   }
   // Szafy na obrzeżach kładki zostawiają poprzeczne przejazdy pod pomostem.
   for (const [x, z] of [

@@ -144,10 +144,10 @@ export default function generate() {
   }
   for (const z of [-16, 0, 16]) {
     k.face(wallW, 'E', z + 30, 0, 'city_pipe_run', 0.3);
-    k.face(wallE, 'W', z + 30, 2, 'city_ac_unit', 0.35);
+    k.face(wallE, 'W', z + 30, 3.2, 'city_ac_unit', 0.35); // nad żaluzją z dressWall (3 m)
     k.face(wallE, 'W', z + 34, 3, 'city_ac_unit', 0.35);
   }
-  for (const x of [-24, -2, 14])
+  for (const x of [-24, 14]) // x −2: żaluzję stawia już dressWall
     k.face(wallN, 'S', x + 34, 0, 'city_shutter', 0.2);
   k.faceNeon(wallN, 'S', 56, 6.2, 'arrow', 4, 2, COLOR.green, 0.1);
   k.faceNeon(wallN, 'S', 12, 5.2, 'hotel', 3, 1.5, COLOR.violet, 0.3);

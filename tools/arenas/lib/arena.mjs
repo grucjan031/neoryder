@@ -106,6 +106,7 @@ export function createArena({
     zones: [],
     warnings: [],
   };
+  const ignores = [];
   const builder = {
     rng: createRng(seed),
     metadata,
@@ -220,11 +221,49 @@ export function createArena({
       room.lights = fn(structuredClone(room.lights));
       return builder;
     },
-    toRoom() {
-      return canonical(structuredClone(room));
+    /**
+     * Świadomy wyjątek QA/audytu (`auditIgnore`) dla modelu w (x, z). Ścieżkę
+     * `decor[i]`/`blocks[i]` wyznacza `toRoom`, więc przetrwa przesunięcia indeksów.
+     */
+    qaIgnore(rule, model, position, reason) {
+      if (!reason?.trim()) throw new Error('Wyjątek QA wymaga powodu.');
+      ignores.push({ rule, model, position: { ...position }, reason });
+      return builder;
+    },
+    toRoom(strict = false) {
+      const out = structuredClone(room);
+      if (ignores.length) {
+        const near = (item, at) =>
+          item.model === at.model &&
+          Math.abs(item.position.x - at.position.x) < 0.05 &&
+          Math.abs(item.position.z - at.position.z) < 0.05 &&
+          (at.position.y === undefined || Math.abs(item.position.y - at.position.y) < 0.05);
+        out.auditIgnore = [...(out.auditIgnore ?? [])];
+        for (const at of ignores) {
+          const paths = [
+            ...(out.decor ?? []).flatMap((d, i) =>
+              near(d, at) ? [`decor[${i}]`] : [],
+            ),
+            ...out.blocks.flatMap((b, i) =>
+              near(b, at) ? [`blocks[${i}]`] : [],
+            ),
+          ];
+          if (!strict && !paths.length) continue;
+          if (paths.length !== 1)
+            throw new Error(
+              `Wyjątek QA ${at.rule}: ${paths.length} modeli ${at.model} w (${at.position.x}, ${at.position.z}).`,
+            );
+          out.auditIgnore.push({
+            rule: at.rule,
+            path: paths[0],
+            reason: at.reason,
+          });
+        }
+      }
+      return canonical(out);
     },
     write(path) {
-      writeJson(path, builder.toRoom());
+      writeJson(path, builder.toRoom(true));
     },
   };
   return builder;

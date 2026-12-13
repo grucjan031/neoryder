@@ -5,16 +5,12 @@
   "alleyMarket": {},
   "alleyUnderpass": {},
   "alleyUnderpassMission": {},
-  "arenaConstructionSite": {
-    "placeholderDressing": 2
-  },
+  "arenaConstructionSite": {},
   "arenaContainerPort": {},
   "arenaFloodedDocks": {},
   "arenaOverpass": {},
   "arenaPowerPlant": {},
-  "arenaRailYard": {
-    "placeholderDressing": 2
-  },
+  "arenaRailYard": {},
   "arenaRooftops": {},
   "boss1": {},
   "boss2": {},
@@ -45,55 +41,28 @@
   "run1": {},
   "run10": {},
   "run11": {},
-  "run12": {
-    "seatWrongSide": 2
-  },
+  "run12": {},
   "run13": {},
   "run14": {},
   "run15": {},
   "run16": {},
-  "run17": {
-    "seatWrongSide": 1
-  },
-  "run18": {
-    "seatWrongSide": 1,
-    "stairsInDoorway": 2
-  },
+  "run17": {},
+  "run18": {},
   "run19": {},
   "run2": {},
   "run20": {},
-  "run21": {
-    "modelFacingWall": 1
-  },
-  "run22": {
-    "seatWrongSide": 4
-  },
+  "run21": {},
+  "run22": {},
   "run23": {},
-  "run24": {
-    "seatWrongSide": 1
-  },
-  "run25": {
-    "seatWrongSide": 1
-  },
-  "run26": {
-    "seatWrongSide": 2
-  },
+  "run24": {},
+  "run25": {},
+  "run26": {},
   "run3": {},
   "run4": {},
-  "run5": {
-    "tiltedModel": 1
-  },
-  "run6": {
-    "placeholderDressing": 3,
-    "tiltedModel": 2
-  },
-  "run7": {
-    "seatWrongSide": 1,
-    "stairsInDoorway": 2
-  },
-  "run8": {
-    "stairsInDoorway": 2
-  },
+  "run5": {},
+  "run6": {},
+  "run7": {},
+  "run8": {},
   "run9": {},
   "shopRoom": {}
 }

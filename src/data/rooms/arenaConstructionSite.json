@@ -378,6 +378,13 @@
       "minM": 25
     }
   },
+  "auditIgnore": [
+    {
+      "path": "blocks[187]",
+      "reason": "Głowice pali fundamentowych z surowego betonu to element konstrukcji wykopu i niska osłona areny, nie umeblowanie z klocków.",
+      "rule": "placeholderDressing"
+    }
+  ],
   "blocks": [
     {
       "material": "paving",
@@ -22298,56 +22305,32 @@
       "visible": false
     },
     {
-      "material": "scaffold_planks",
-      "position": {
-        "x": 28,
-        "y": 0.375,
-        "z": -52
-      },
-      "size": {
-        "x": 1.2,
-        "y": 0.75,
-        "z": 1
-      }
-    },
-    {
       "material": "concrete",
       "position": {
         "x": 28,
-        "y": 1.1,
-        "z": -52
-      },
-      "size": {
-        "x": 1.1,
-        "y": 0.7,
-        "z": 0.9
-      }
-    },
-    {
-      "material": "scaffold_planks",
-      "position": {
-        "x": 30,
-        "y": 0.375,
+        "y": 0.695,
         "z": -52
       },
       "size": {
         "x": 1.2,
-        "y": 0.75,
+        "y": 1.39,
         "z": 1
-      }
+      },
+      "visible": false
     },
     {
       "material": "concrete",
       "position": {
         "x": 30,
-        "y": 1.1,
+        "y": 0.695,
         "z": -52
       },
       "size": {
-        "x": 1.1,
-        "y": 0.7,
-        "z": 0.9
-      }
+        "x": 1.2,
+        "y": 1.39,
+        "z": 1
+      },
+      "visible": false
     },
     {
       "material": "formwork_plywood",
@@ -22404,56 +22387,32 @@
       "visible": false
     },
     {
-      "material": "scaffold_planks",
-      "position": {
-        "x": 60,
-        "y": 4.375,
-        "z": -20
-      },
-      "size": {
-        "x": 1.2,
-        "y": 0.75,
-        "z": 1
-      }
-    },
-    {
       "material": "concrete",
       "position": {
         "x": 60,
-        "y": 5.1,
+        "y": 4.695,
         "z": -20
       },
       "size": {
-        "x": 1.1,
-        "y": 0.7,
-        "z": 0.9
-      }
-    },
-    {
-      "material": "scaffold_planks",
-      "position": {
-        "x": 28,
-        "y": 4.375,
-        "z": 2
-      },
-      "size": {
         "x": 1.2,
-        "y": 0.75,
+        "y": 1.39,
         "z": 1
-      }
+      },
+      "visible": false
     },
     {
       "material": "concrete",
       "position": {
         "x": 28,
-        "y": 5.1,
+        "y": 4.695,
         "z": 2
       },
       "size": {
-        "x": 1.1,
-        "y": 0.7,
-        "z": 0.9
-      }
+        "x": 1.2,
+        "y": 1.39,
+        "z": 1
+      },
+      "visible": false
     },
     {
       "material": "concrete",
@@ -22552,30 +22511,18 @@
       "visible": false
     },
     {
-      "material": "scaffold_planks",
+      "material": "concrete",
       "position": {
         "x": 30,
-        "y": 8.375,
+        "y": 8.695,
         "z": -4
       },
       "size": {
         "x": 1.2,
-        "y": 0.75,
+        "y": 1.39,
         "z": 1
-      }
-    },
-    {
-      "material": "concrete",
-      "position": {
-        "x": 30,
-        "y": 9.1,
-        "z": -4
       },
-      "size": {
-        "x": 1.1,
-        "y": 0.7,
-        "z": 0.9
-      }
+      "visible": false
     },
     {
       "material": "formwork_plywood",
@@ -22672,30 +22619,18 @@
       "visible": false
     },
     {
-      "material": "scaffold_planks",
+      "material": "concrete",
       "position": {
         "x": 60,
-        "y": 12.375,
+        "y": 12.695,
         "z": 2
       },
       "size": {
         "x": 1.2,
-        "y": 0.75,
+        "y": 1.39,
         "z": 1
-      }
-    },
-    {
-      "material": "concrete",
-      "position": {
-        "x": 60,
-        "y": 13.1,
-        "z": 2
       },
-      "size": {
-        "x": 1.1,
-        "y": 0.7,
-        "z": 0.9
-      }
+      "visible": false
     },
     {
       "material": "concrete",
@@ -22766,30 +22701,18 @@
       }
     },
     {
-      "material": "scaffold_planks",
+      "material": "concrete",
       "position": {
         "x": 22,
-        "y": 16.375,
+        "y": 16.695,
         "z": -54
       },
       "size": {
         "x": 1.2,
-        "y": 0.75,
+        "y": 1.39,
         "z": 1
-      }
-    },
-    {
-      "material": "concrete",
-      "position": {
-        "x": 22,
-        "y": 17.1,
-        "z": -54
       },
-      "size": {
-        "x": 1.1,
-        "y": 0.7,
-        "z": 0.9
-      }
+      "visible": false
     },
     {
       "material": "concrete",
@@ -22846,30 +22769,18 @@
       "visible": false
     },
     {
-      "material": "scaffold_planks",
+      "material": "concrete",
       "position": {
         "x": 62,
-        "y": 20.375,
+        "y": 20.695,
         "z": -2
       },
       "size": {
         "x": 1.2,
-        "y": 0.75,
+        "y": 1.39,
         "z": 1
-      }
-    },
-    {
-      "material": "concrete",
-      "position": {
-        "x": 62,
-        "y": 21.1,
-        "z": -2
       },
-      "size": {
-        "x": 1.1,
-        "y": 0.7,
-        "z": 0.9
-      }
+      "visible": false
     },
     {
       "material": "concrete",
@@ -22900,30 +22811,18 @@
       "visible": false
     },
     {
-      "material": "scaffold_planks",
+      "material": "concrete",
       "position": {
         "x": 62,
-        "y": 24.375,
+        "y": 24.695,
         "z": -16
       },
       "size": {
         "x": 1.2,
-        "y": 0.75,
+        "y": 1.39,
         "z": 1
-      }
-    },
-    {
-      "material": "concrete",
-      "position": {
-        "x": 62,
-        "y": 25.1,
-        "z": -16
       },
-      "size": {
-        "x": 1.1,
-        "y": 0.7,
-        "z": 0.9
-      }
+      "visible": false
     },
     {
       "material": "concrete",
@@ -22994,56 +22893,32 @@
       "visible": false
     },
     {
-      "material": "scaffold_planks",
-      "position": {
-        "x": 36,
-        "y": 24.375,
-        "z": -44
-      },
-      "size": {
-        "x": 1.2,
-        "y": 0.75,
-        "z": 1
-      }
-    },
-    {
       "material": "concrete",
       "position": {
         "x": 36,
-        "y": 25.1,
-        "z": -44
-      },
-      "size": {
-        "x": 1.1,
-        "y": 0.7,
-        "z": 0.9
-      }
-    },
-    {
-      "material": "scaffold_planks",
-      "position": {
-        "x": 38,
-        "y": 24.375,
+        "y": 24.695,
         "z": -44
       },
       "size": {
         "x": 1.2,
-        "y": 0.75,
+        "y": 1.39,
         "z": 1
-      }
+      },
+      "visible": false
     },
     {
       "material": "concrete",
       "position": {
         "x": 38,
-        "y": 25.1,
+        "y": 24.695,
         "z": -44
       },
       "size": {
-        "x": 1.1,
-        "y": 0.7,
-        "z": 0.9
-      }
+        "x": 1.2,
+        "y": 1.39,
+        "z": 1
+      },
+      "visible": false
     },
     {
       "material": "formwork_plywood",
@@ -24236,30 +24111,18 @@
       }
     },
     {
-      "material": "scaffold_planks",
+      "material": "concrete",
       "position": {
         "x": -99.2,
-        "y": 0.375,
+        "y": 0.55,
         "z": -95.2
       },
       "size": {
         "x": 1.2,
-        "y": 0.75,
+        "y": 1.1,
         "z": 1
-      }
-    },
-    {
-      "material": "concrete",
-      "position": {
-        "x": -99.2,
-        "y": 1.5,
-        "z": -95.2
       },
-      "size": {
-        "x": 1.1,
-        "y": 1.5,
-        "z": 0.9
-      }
+      "visible": false
     },
     {
       "material": "concrete",
@@ -24290,56 +24153,32 @@
       "visible": false
     },
     {
-      "material": "scaffold_planks",
-      "position": {
-        "x": -97,
-        "y": 0.375,
-        "z": -92.8
-      },
-      "size": {
-        "x": 1.2,
-        "y": 0.75,
-        "z": 1
-      }
-    },
-    {
       "material": "concrete",
       "position": {
         "x": -97,
-        "y": 1.125,
-        "z": -92.8
-      },
-      "size": {
-        "x": 1.1,
-        "y": 0.75,
-        "z": 0.9
-      }
-    },
-    {
-      "material": "scaffold_planks",
-      "position": {
-        "x": -92.6,
-        "y": 0.375,
+        "y": 0.55,
         "z": -92.8
       },
       "size": {
         "x": 1.2,
-        "y": 0.75,
+        "y": 1.1,
         "z": 1
-      }
+      },
+      "visible": false
     },
     {
       "material": "concrete",
       "position": {
         "x": -92.6,
-        "y": 1.5,
+        "y": 0.695,
         "z": -92.8
       },
       "size": {
-        "x": 1.1,
-        "y": 1.5,
-        "z": 0.9
-      }
+        "x": 1.2,
+        "y": 1.39,
+        "z": 1
+      },
+      "visible": false
     },
     {
       "material": "concrete",
@@ -25036,30 +24875,18 @@
       "visible": false
     },
     {
-      "material": "scaffold_planks",
+      "material": "concrete",
       "position": {
         "x": -65.2,
-        "y": 0.375,
+        "y": 0.55,
         "z": -69.2
       },
       "size": {
         "x": 1.2,
-        "y": 0.75,
+        "y": 1.1,
         "z": 1
-      }
-    },
-    {
-      "material": "concrete",
-      "position": {
-        "x": -65.2,
-        "y": 1.5,
-        "z": -69.2
       },
-      "size": {
-        "x": 1.1,
-        "y": 1.5,
-        "z": 0.9
-      }
+      "visible": false
     },
     {
       "material": "concrete",
@@ -25090,56 +24917,32 @@
       "visible": false
     },
     {
-      "material": "scaffold_planks",
+      "material": "concrete",
       "position": {
         "x": -63,
-        "y": 0.375,
+        "y": 0.55,
         "z": -69.2
       },
       "size": {
         "x": 1.2,
-        "y": 0.75,
+        "y": 1.1,
         "z": 1
-      }
+      },
+      "visible": false
     },
     {
       "material": "concrete",
       "position": {
         "x": -63,
-        "y": 1.125,
-        "z": -69.2
-      },
-      "size": {
-        "x": 1.1,
-        "y": 0.75,
-        "z": 0.9
-      }
-    },
-    {
-      "material": "scaffold_planks",
-      "position": {
-        "x": -63,
-        "y": 0.375,
+        "y": 0.55,
         "z": -66.8
       },
       "size": {
         "x": 1.2,
-        "y": 0.75,
+        "y": 1.1,
         "z": 1
-      }
-    },
-    {
-      "material": "concrete",
-      "position": {
-        "x": -63,
-        "y": 1.5,
-        "z": -66.8
       },
-      "size": {
-        "x": 1.1,
-        "y": 1.5,
-        "z": 0.9
-      }
+      "visible": false
     },
     {
       "material": "concrete",
@@ -25156,30 +24959,18 @@
       "visible": false
     },
     {
-      "material": "scaffold_planks",
+      "material": "concrete",
       "position": {
         "x": -60.8,
-        "y": 0.375,
+        "y": 0.55,
         "z": -69.2
       },
       "size": {
         "x": 1.2,
-        "y": 0.75,
+        "y": 1.1,
         "z": 1
-      }
-    },
-    {
-      "material": "concrete",
-      "position": {
-        "x": -60.8,
-        "y": 1.125,
-        "z": -69.2
       },
-      "size": {
-        "x": 1.1,
-        "y": 0.75,
-        "z": 0.9
-      }
+      "visible": false
     },
     {
       "material": "concrete",
@@ -25450,56 +25241,32 @@
       "visible": false
     },
     {
-      "material": "scaffold_planks",
+      "material": "concrete",
       "position": {
         "x": -7.2,
-        "y": 0.375,
+        "y": 0.55,
         "z": -84.39999999999999
       },
       "size": {
         "x": 1.2,
-        "y": 0.75,
+        "y": 1.1,
         "z": 1
-      }
+      },
+      "visible": false
     },
     {
       "material": "concrete",
       "position": {
         "x": -7.2,
-        "y": 1.125,
-        "z": -84.39999999999999
-      },
-      "size": {
-        "x": 1.1,
-        "y": 0.75,
-        "z": 0.9
-      }
-    },
-    {
-      "material": "scaffold_planks",
-      "position": {
-        "x": -7.2,
-        "y": 0.375,
+        "y": 0.695,
         "z": -81.99999999999999
       },
       "size": {
         "x": 1.2,
-        "y": 0.75,
+        "y": 1.39,
         "z": 1
-      }
-    },
-    {
-      "material": "concrete",
-      "position": {
-        "x": -7.2,
-        "y": 1.5,
-        "z": -81.99999999999999
       },
-      "size": {
-        "x": 1.1,
-        "y": 1.5,
-        "z": 0.9
-      }
+      "visible": false
     },
     {
       "material": "concrete",
@@ -26582,30 +26349,18 @@
       "visible": false
     },
     {
-      "material": "scaffold_planks",
+      "material": "concrete",
       "position": {
         "x": -31.000000000000004,
-        "y": 0.375,
+        "y": 0.55,
         "z": -90.8
       },
       "size": {
         "x": 1.2,
-        "y": 0.75,
+        "y": 1.1,
         "z": 1
-      }
-    },
-    {
-      "material": "concrete",
-      "position": {
-        "x": -31.000000000000004,
-        "y": 1.125,
-        "z": -90.8
       },
-      "size": {
-        "x": 1.1,
-        "y": 0.75,
-        "z": 0.9
-      }
+      "visible": false
     },
     {
       "material": "concrete",
@@ -26636,69 +26391,60 @@
       "visible": false
     },
     {
-      "material": "scaffold_planks",
+      "material": "concrete",
       "position": {
         "x": -26.600000000000005,
-        "y": 0.375,
+        "y": 0.695,
         "z": -90.8
       },
       "size": {
         "x": 1.2,
-        "y": 0.75,
+        "y": 1.39,
         "z": 1
-      }
+      },
+      "visible": false
     },
     {
       "material": "concrete",
       "position": {
-        "x": -26.600000000000005,
-        "y": 1.5,
-        "z": -90.8
-      },
-      "size": {
-        "x": 1.1,
-        "y": 1.5,
-        "z": 0.9
-      }
-    },
-    {
-      "material": "scaffold_planks",
-      "position": {
         "x": -57.5,
-        "y": 0.375,
+        "y": 0.55,
         "z": -69
       },
       "size": {
         "x": 1.2,
-        "y": 0.75,
+        "y": 1.1,
         "z": 1
-      }
+      },
+      "visible": false
     },
     {
-      "material": "scaffold_planks",
+      "material": "concrete",
       "position": {
         "x": -58,
-        "y": 0.375,
+        "y": 0.55,
         "z": -80
       },
       "size": {
         "x": 1.2,
-        "y": 0.75,
+        "y": 1.1,
         "z": 1
-      }
+      },
+      "visible": false
     },
     {
-      "material": "scaffold_planks",
+      "material": "concrete",
       "position": {
         "x": -42,
-        "y": 0.375,
+        "y": 0.55,
         "z": -69.5
       },
       "size": {
         "x": 1.2,
-        "y": 0.75,
+        "y": 1.1,
         "z": 1
-      }
+      },
+      "visible": false
     },
     {
       "material": "concrete",
@@ -34698,6 +34444,24 @@
       "yaw": 0
     },
     {
+      "model": "trm_pallet_wrapped",
+      "position": {
+        "x": 28,
+        "y": 0,
+        "z": -52
+      },
+      "yaw": 0
+    },
+    {
+      "model": "trm_pallet_wrapped",
+      "position": {
+        "x": 30,
+        "y": 0,
+        "z": -52
+      },
+      "yaw": 0
+    },
+    {
       "model": "city_traffic_cone",
       "position": {
         "x": 44,
@@ -34732,6 +34496,24 @@
         "z": -30
       },
       "yaw": 1.5707963267948966
+    },
+    {
+      "model": "trm_pallet_wrapped",
+      "position": {
+        "x": 60,
+        "y": 4,
+        "z": -20
+      },
+      "yaw": 0
+    },
+    {
+      "model": "trm_pallet_wrapped",
+      "position": {
+        "x": 28,
+        "y": 4,
+        "z": 2
+      },
+      "yaw": 0
     },
     {
       "model": "city_crates",
@@ -34779,6 +34561,15 @@
       "yaw": 0
     },
     {
+      "model": "trm_pallet_wrapped",
+      "position": {
+        "x": 30,
+        "y": 8,
+        "z": -4
+      },
+      "yaw": 0
+    },
+    {
       "model": "city_crates",
       "position": {
         "x": 62,
@@ -34802,6 +34593,15 @@
         "x": 28,
         "y": 12,
         "z": -28
+      },
+      "yaw": 0
+    },
+    {
+      "model": "trm_pallet_wrapped",
+      "position": {
+        "x": 60,
+        "y": 12,
+        "z": 2
       },
       "yaw": 0
     },
@@ -34833,6 +34633,15 @@
       "yaw": 0
     },
     {
+      "model": "trm_pallet_wrapped",
+      "position": {
+        "x": 22,
+        "y": 16,
+        "z": -54
+      },
+      "yaw": 0
+    },
+    {
       "model": "build_rebar_bundle",
       "position": {
         "x": 62,
@@ -34851,6 +34660,15 @@
       "yaw": 0
     },
     {
+      "model": "trm_pallet_wrapped",
+      "position": {
+        "x": 62,
+        "y": 20,
+        "z": -2
+      },
+      "yaw": 0
+    },
+    {
       "model": "build_rebar_bundle",
       "position": {
         "x": 18,
@@ -34865,6 +34683,15 @@
         "x": 30,
         "y": 24,
         "z": -55
+      },
+      "yaw": 0
+    },
+    {
+      "model": "trm_pallet_wrapped",
+      "position": {
+        "x": 62,
+        "y": 24,
+        "z": -16
       },
       "yaw": 0
     },
@@ -34901,6 +34728,24 @@
         "x": 50,
         "y": 24,
         "z": -50
+      },
+      "yaw": 0
+    },
+    {
+      "model": "trm_pallet_wrapped",
+      "position": {
+        "x": 36,
+        "y": 24,
+        "z": -44
+      },
+      "yaw": 0
+    },
+    {
+      "model": "trm_pallet_wrapped",
+      "position": {
+        "x": 38,
+        "y": 24,
+        "z": -44
       },
       "yaw": 0
     },
@@ -35499,6 +35344,15 @@
       "yaw": 0
     },
     {
+      "model": "trm_pallet_wrapped_b",
+      "position": {
+        "x": -99.2,
+        "y": 0,
+        "z": -95.2
+      },
+      "yaw": 0
+    },
+    {
       "model": "city_crates",
       "position": {
         "x": -99.2,
@@ -35517,6 +35371,24 @@
       "yaw": 4.71238898038469
     },
     {
+      "model": "trm_pallet_wrapped_b",
+      "position": {
+        "x": -97,
+        "y": 0,
+        "z": -92.8
+      },
+      "yaw": 0
+    },
+    {
+      "model": "trm_pallet_wrapped",
+      "position": {
+        "x": -92.6,
+        "y": 0,
+        "z": -92.8
+      },
+      "yaw": 0
+    },
+    {
       "model": "build_precast_stack",
       "position": {
         "x": -97,
@@ -35792,6 +35664,15 @@
         "x": -74.4,
         "y": 0.71,
         "z": -64.6
+      },
+      "yaw": 0
+    },
+    {
+      "model": "trm_pallet_wrapped_b",
+      "position": {
+        "x": -65.2,
+        "y": 0,
+        "z": -69.2
       },
       "yaw": 0
     },
@@ -35814,6 +35695,24 @@
       "yaw": 0
     },
     {
+      "model": "trm_pallet_wrapped_b",
+      "position": {
+        "x": -63,
+        "y": 0,
+        "z": -69.2
+      },
+      "yaw": 0
+    },
+    {
+      "model": "trm_pallet_wrapped_b",
+      "position": {
+        "x": -63,
+        "y": 0,
+        "z": -66.8
+      },
+      "yaw": 0
+    },
+    {
       "model": "city_crates",
       "position": {
         "x": -63,
@@ -35821,6 +35720,15 @@
         "z": -64.39999999999999
       },
       "yaw": 4.71238898038469
+    },
+    {
+      "model": "trm_pallet_wrapped_b",
+      "position": {
+        "x": -60.8,
+        "y": 0,
+        "z": -69.2
+      },
+      "yaw": 0
     },
     {
       "model": "city_crates",
@@ -35974,6 +35882,24 @@
         "z": -86.8
       },
       "yaw": 3.141592653589793
+    },
+    {
+      "model": "trm_pallet_wrapped_b",
+      "position": {
+        "x": -7.2,
+        "y": 0,
+        "z": -84.39999999999999
+      },
+      "yaw": 0
+    },
+    {
+      "model": "trm_pallet_wrapped",
+      "position": {
+        "x": -7.2,
+        "y": 0,
+        "z": -81.99999999999999
+      },
+      "yaw": 0
     },
     {
       "model": "city_crates",
@@ -36381,6 +36307,15 @@
       "yaw": 0
     },
     {
+      "model": "trm_pallet_wrapped_b",
+      "position": {
+        "x": -31.000000000000004,
+        "y": 0,
+        "z": -90.8
+      },
+      "yaw": 0
+    },
+    {
       "model": "city_crates",
       "position": {
         "x": -28.800000000000004,
@@ -36397,6 +36332,42 @@
         "z": -93.2
       },
       "yaw": 4.71238898038469
+    },
+    {
+      "model": "trm_pallet_wrapped",
+      "position": {
+        "x": -26.600000000000005,
+        "y": 0,
+        "z": -90.8
+      },
+      "yaw": 0
+    },
+    {
+      "model": "trm_pallet_wrapped_b",
+      "position": {
+        "x": -57.5,
+        "y": 0,
+        "z": -69
+      },
+      "yaw": 0
+    },
+    {
+      "model": "trm_pallet_wrapped_b",
+      "position": {
+        "x": -58,
+        "y": 0,
+        "z": -80
+      },
+      "yaw": 0
+    },
+    {
+      "model": "trm_pallet_wrapped_b",
+      "position": {
+        "x": -42,
+        "y": 0,
+        "z": -69.5
+      },
+      "yaw": 0
     },
     {
       "model": "port_light_tower",

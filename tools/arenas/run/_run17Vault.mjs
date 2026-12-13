@@ -522,6 +522,7 @@ function rooms(k, placer) {
     for (const z of [-27, -31.4]) k.deco('vlt_sconce', s * 6, 2.3, z, -s * Q);
     put(k, 'vlt_deposit', s * 5.72, 0, -29.2, -s * Q, 3, 2.4, 0.54);
     put(k, 'vlt_deposit', s * 4, 0, 20.7, 0, 3, 2.4, 0.54);
+    k.arena.qaIgnore('modelInPassage', 'vlt_deposit', { x: s * 4, z: 20.7 }, 'Fałszywy otwór: pilaster przy ścianie i wolnostojący słupek bramki skanującej (x ±1,9) nie tworzą drzwi; skrytki stoją z boku otwartego przedsionka.');
     // Bramka skanująca śluzy.
     box(k, s * 1.9, 1.3, 24, 0.3, 2.6, 0.9, DARK, still);
     box(k, s * 1.73, 1.3, 24, 0.04, 2.3, 0.2, 'neon_amber', still);
@@ -537,7 +538,8 @@ function rooms(k, placer) {
   sign(k, 'vlt_sign_exit', 0, 3.8, -34, 2.6, 0);
 
   // Gabinet głównej archiwistki (wschód): biurko przodem do drzwi.
-  placer.prop('res_colonel_desk', 26.6, 11, 0, -1);
+  // Monitory biurka (lokalne +Z) patrzą na fotel pułkownika pod ścianą.
+  placer.prop('res_colonel_desk', 26.6, 11, 0, 1);
   placer.prop('off_office_chair', 28.3, 11, 0, -1);
   put(k, 'vlt_card_catalog', 23, 0, 5.32, 0, 2.08, 1.35, 0.6);
   put(k, 'vlt_card_catalog', 25.3, 0, 5.32, 0, 2.08, 1.35, 0.6);

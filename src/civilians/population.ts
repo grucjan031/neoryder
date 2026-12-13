@@ -251,10 +251,11 @@ export class CivilianPopulation {
         t.residentBodyClearanceM,
       );
       civilian.ragdoll = laid.pose;
-      this.blood.add(
-        { ...chooseBlood(rng, t.blood), x: laid.center.x, y: feet.y, z: laid.center.z },
-        true,
-      );
+      if (!definition.bloodless)
+        this.blood.add(
+          { ...chooseBlood(rng, t.blood), x: laid.center.x, y: feet.y, z: laid.center.z },
+          true,
+        );
     }
     entities.bindCollider(entity, collider.handle);
     this.members.push({ civilian, collider, controller, shape: 'standing' });

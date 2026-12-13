@@ -223,6 +223,8 @@ function buildRoomR3(k, p) {
     box(k, x, 0.6, 14.0, 0.24, 1.2, 0.24, 'machine', { walkable: false });
     box(k, x, 1.26, 14.0, 0.28, 0.12, 0.28, 'neon_amber', { walkable: false });
   }
+  k.arena.qaIgnore('modelInPassage', undefined, { x: 14.8, y: 0.6, z: 14.0 },
+    'Fałszywy otwór: szczelina między dwiema szafami na akta (x 14,25), nie drzwi; pylon bramki laserowej stoi celowo na jej osi.');
 
   // 10 wysp analityków giełdowych `off_desk_pod` (40 stanowisk) z fotelami wzdłuż okna wschodniego i południowego
   // (poza spawnami (16,0,21) i (25,0,7), z zachowaniem alei >= 2.1 m).
@@ -388,6 +390,8 @@ function buildAtriumA0(k, p) {
   // Osłony na wysokości pasa (`waistDivider`) co ~6–8 m po obu bokach Atrium A0.
   waistDivider(k, p, -7.5, Y_L0, 5.3, 2.2, 0.32);
   waistDivider(k, p, -4.9, Y_L0, -8.6, 2.2, 0.32);
+  k.arena.qaIgnore('modelInPassage', undefined, { x: -4.9, y: 0.08, z: -8.6 },
+    'Fałszywy otwór: 0,74 m szczeliny między segmentami ściany z listew (x −6,37…−5,63) to szew okładziny, nie przejście; osłona na wysokości pasa stoi za nim celowo.');
   waistDivider(k, p, 5.2, Y_L0, -3.8, 2.2, 0.32);
 
   // Poziom L1 Atrium (y = 4.8 m): donice i ławki na Mostkach L1 oraz strefa wypoczynkowa w Północnej Galerii L1.

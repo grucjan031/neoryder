@@ -138,8 +138,9 @@ function ceilings(k) {
 
 function hall(k) {
   put(k, 'lab_bio_scanner_gate', 0, 0, 15, 0);
-  put(k, 'lab_security_desk', -5, 0, 11, Q);
-  put(k, 'off_office_chair', -6.2, 0, 11, -Q);
+  // Monitory biurka są po stronie lokalnego +Z: patrzą na strażnika pod ścianą, ten patrzy na hol.
+  put(k, 'lab_security_desk', -5, 0, 11, -Q);
+  put(k, 'off_office_chair', -6.2, 0, 11, Q);
   put(k, 'brc_tank_blue', 5.4, 0, 6, 0);
   put(k, 'brc_tank', -5.4, 0, 2, 0);
   put(k, 'brc_plant_tall', 6, 0, 17.6, 0);

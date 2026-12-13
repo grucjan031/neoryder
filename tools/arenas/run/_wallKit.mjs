@@ -13,12 +13,14 @@ export function dressWall(
   side,
   from,
   to,
-  { step = 6, kit = [], neons = [], neonEvery = 3, salt = 0, maxY = Infinity } = {},
+  { step = 6, kit = [], neons = [], neonEvery = 3, salt = 0, maxY = Infinity, skip = [] } = {},
 ) {
   let slot = 0;
   for (let along = from + step / 2; along < to; along += step, slot++) {
     const entry = kit[(slot * 5 + salt) % kit.length];
-    if (entry && (entry.y ?? 0) + (entry.h ?? 1.4) <= maxY)
+    // `skip`: zakresy `along` (np. drzwi w murze), w których nie stawiamy modelu przy ziemi.
+    const blocked = skip.some(([a, b]) => along > a && along < b);
+    if (entry && !(blocked && (entry.y ?? 0) < 2.1) && (entry.y ?? 0) + (entry.h ?? 1.4) <= maxY)
       k.face(
         rect,
         side,

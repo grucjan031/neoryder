@@ -77,6 +77,18 @@
       "minM": 10
     }
   },
+  "auditIgnore": [
+    {
+      "path": "decor[353]",
+      "reason": "Krzesło dla interesanta po stronie gości biurka dyrektora, przodem do blatu; fotel dyrektora stoi po stronie użytkownika (z 6,6).",
+      "rule": "seatWrongSide"
+    },
+    {
+      "path": "decor[354]",
+      "reason": "Krzesło dla interesanta po stronie gości biurka dyrektora, przodem do blatu; fotel dyrektora stoi po stronie użytkownika (z 6,6).",
+      "rule": "seatWrongSide"
+    }
+  ],
   "blocks": [
     {
       "material": "trm_floor_epoxy",
@@ -2433,7 +2445,7 @@
     {
       "material": "metal",
       "position": {
-        "x": 29,
+        "x": 28.5,
         "y": 0.55,
         "z": 9
       },
@@ -2448,7 +2460,7 @@
     {
       "material": "metal",
       "position": {
-        "x": 31,
+        "x": 31.5,
         "y": 0.55,
         "z": 9
       },
@@ -3168,9 +3180,9 @@
     {
       "material": "metal",
       "position": {
-        "x": -12.57,
+        "x": -23.43,
         "y": 0.475,
-        "z": 18.9
+        "z": 16
       },
       "size": {
         "x": 0.7,
@@ -6709,7 +6721,7 @@
     {
       "model": "trm_bollard",
       "position": {
-        "x": 29,
+        "x": 28.5,
         "y": 0,
         "z": 9
       },
@@ -6718,7 +6730,7 @@
     {
       "model": "trm_bollard",
       "position": {
-        "x": 31,
+        "x": 31.5,
         "y": 0,
         "z": 9
       },
@@ -7368,11 +7380,11 @@
     {
       "model": "bw_stn_waiting_seats",
       "position": {
-        "x": -12.57,
+        "x": -23.43,
         "y": 0,
-        "z": 18.9
+        "z": 16
       },
-      "yaw": -1.5707963267948966
+      "yaw": 1.5707963267948966
     },
     {
       "model": "bw_stn_luggage_cart",
@@ -7507,7 +7519,7 @@
         "y": 0,
         "z": 5.2
       },
-      "yaw": -1.5707963267948966
+      "yaw": 1.5707963267948966
     },
     {
       "model": "off_office_chair",
@@ -7516,7 +7528,7 @@
         "y": 0,
         "z": 1.6
       },
-      "yaw": -1.1707963267948966
+      "yaw": 1.1707963267948966
     },
     {
       "model": "res_cctv_monitor_wall",

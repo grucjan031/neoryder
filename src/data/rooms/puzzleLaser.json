@@ -344,17 +344,22 @@
     },
     {
       "size": {
-        "x": 1.1,
+        "x": 1.4,
         "y": 1.1,
-        "z": 1.4
+        "z": 1.1
       },
       "position": {
         "x": -4.45,
         "y": 0.55,
         "z": 0.9
       },
+      "rotation": {
+        "x": 0,
+        "y": 1.5707963267948966,
+        "z": 0
+      },
       "material": "metal",
-      "model": "cover_low"
+      "model": "trm_crate_bio"
     },
     {
       "size": {
