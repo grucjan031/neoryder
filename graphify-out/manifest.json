@@ -96,9 +96,9 @@
     "semantic_hash": ""
   },
   "src/combat/damage/damageSystem.ts": {
-    "mtime": 1796857070.3090668,
-    "seen": 1796857203.6042244,
-    "ast_hash": "e614f6d1e28f354d031834cb6e23f7dd",
+    "mtime": 1797167997.8012707,
+    "seen": 1797168150.7904344,
+    "ast_hash": "4c873dce9efe3df0ba635429abc35fbe",
     "semantic_hash": ""
   },
   "src/combat/damage/health.ts": {
@@ -294,9 +294,9 @@
     "semantic_hash": ""
   },
   "src/core/entities.ts": {
-    "mtime": 1796857070.3130648,
-    "seen": 1796857203.604274,
-    "ast_hash": "933694b34883861a442ccaf66a7f2a66",
+    "mtime": 1797167997.7992706,
+    "seen": 1797168150.7905319,
+    "ast_hash": "242994eae85cb7caa04e4e7e40b7da99",
     "semantic_hash": ""
   },
   "src/core/events.ts": {
@@ -1596,9 +1596,9 @@
     "semantic_hash": ""
   },
   "src/enemies/boss.ts": {
-    "mtime": 1797126899.2551172,
-    "seen": 1797129593.5591917,
-    "ast_hash": "6f4f7e95e87c0fcd3e127325d05e35e7",
+    "mtime": 1797168044.8653195,
+    "seen": 1797168150.7930324,
+    "ast_hash": "ebf31379b73c41700b811fd7316179a3",
     "semantic_hash": ""
   },
   "src/enemies/director.ts": {
@@ -2598,9 +2598,9 @@
     "semantic_hash": ""
   },
   "src/ui/runHud.ts": {
-    "mtime": 1797116475.791756,
-    "seen": 1797116579.2717721,
-    "ast_hash": "f74563fc6b3361a5496a726c9fe545a0",
+    "mtime": 1797167997.8012707,
+    "seen": 1797168150.793728,
+    "ast_hash": "fbf9f90d6adafd40b66bbb2649c67866",
     "semantic_hash": ""
   },
   "src/ui/runSave.ts": {
@@ -8094,9 +8094,9 @@
     "semantic_hash": ""
   },
   "src/data/ui/defeat.pl.json": {
-    "mtime": 1796857070.3776417,
-    "seen": 1796857203.6053221,
-    "ast_hash": "5e9fcdf96eb7a0804c2d9012b2153382",
+    "mtime": 1797167997.8022704,
+    "seen": 1797168150.7925797,
+    "ast_hash": "c8d92a726bf0469c1fb9462987f27d72",
     "semantic_hash": ""
   },
   "src/data/ui/descriptions.pl.json": {
@@ -8154,9 +8154,9 @@
     "semantic_hash": ""
   },
   "tests/unit/textClarity.test.ts": {
-    "mtime": 1795611443.530121,
-    "seen": 1795990375.4700913,
-    "ast_hash": "7e6d7655fd0aec16b970328ea8e50266",
+    "mtime": 1797168007.5687485,
+    "seen": 1797168150.7953875,
+    "ast_hash": "bd968c9518d62ec1f2cb6cc11899a4e7",
     "semantic_hash": ""
   },
   "docs/systems/reliability.md": {
@@ -26742,9 +26742,9 @@
     "semantic_hash": ""
   },
   "src/data/i18n/en/ui/defeat.pl.json": {
-    "mtime": 1796857070.3620636,
-    "seen": 1796857203.6048546,
-    "ast_hash": "1fe226e3e46454f72780e07fe728d1c0",
+    "mtime": 1797167997.8022704,
+    "seen": 1797168150.7916708,
+    "ast_hash": "885430e23b23ae478c06971a0bd7b7a3",
     "semantic_hash": ""
   },
   "src/data/i18n/en/ui/descriptions.pl.json": {
