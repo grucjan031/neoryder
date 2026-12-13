@@ -1,0 +1,99 @@
+{
+  "$comment": "Liczba zgłoszeń error z qaMap na mapę i regułę (node tools/maps/mapQa.mjs --all --no-audit --json). Mapy bez wpisu muszą mieć zero błędów.",
+  "alleyBackstreet": {},
+  "alleyCrossing": {},
+  "alleyMarket": {},
+  "alleyUnderpass": {},
+  "alleyUnderpassMission": {},
+  "arenaConstructionSite": {
+    "placeholderDressing": 2
+  },
+  "arenaContainerPort": {},
+  "arenaFloodedDocks": {},
+  "arenaOverpass": {},
+  "arenaPowerPlant": {},
+  "arenaRailYard": {
+    "placeholderDressing": 2
+  },
+  "arenaRooftops": {},
+  "boss1": {},
+  "boss2": {},
+  "boss3": {},
+  "boss4": {},
+  "boss5": {},
+  "boss6": {},
+  "bossRoom": {},
+  "combatCorridor": {},
+  "combatFloodedTunnel": {},
+  "combatLaserYard": {},
+  "combatPillars": {},
+  "combatPlatforms": {},
+  "combatRing": {},
+  "combatSubstation": {},
+  "combatWarehouse": {},
+  "combatYard": {},
+  "eliteChemPlant": {},
+  "eliteCourtyard": {},
+  "eliteFoundry": {},
+  "eliteHall": {},
+  "noodleShop": {},
+  "plazaHolo": {},
+  "puzzleLaser": {},
+  "puzzlePlate": {},
+  "restRoom": {},
+  "rooftopRest": {},
+  "run1": {},
+  "run10": {},
+  "run11": {},
+  "run12": {
+    "seatWrongSide": 2
+  },
+  "run13": {},
+  "run14": {},
+  "run15": {},
+  "run16": {},
+  "run17": {
+    "seatWrongSide": 1
+  },
+  "run18": {
+    "seatWrongSide": 1,
+    "stairsInDoorway": 2
+  },
+  "run19": {},
+  "run2": {},
+  "run20": {},
+  "run21": {
+    "modelFacingWall": 1
+  },
+  "run22": {
+    "seatWrongSide": 4
+  },
+  "run23": {},
+  "run24": {
+    "seatWrongSide": 1
+  },
+  "run25": {
+    "seatWrongSide": 1
+  },
+  "run26": {
+    "seatWrongSide": 2
+  },
+  "run3": {},
+  "run4": {},
+  "run5": {
+    "tiltedModel": 1
+  },
+  "run6": {
+    "placeholderDressing": 3,
+    "tiltedModel": 2
+  },
+  "run7": {
+    "seatWrongSide": 1,
+    "stairsInDoorway": 2
+  },
+  "run8": {
+    "stairsInDoorway": 2
+  },
+  "run9": {},
+  "shopRoom": {}
+}
