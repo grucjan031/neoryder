@@ -313,6 +313,13 @@ describe('przyczyny porażki', () => {
     },
   );
 
+  it('śmierć od bossa pokazuje jego imię, nie stałą etykietę', () => {
+    const message = defeatMessage('boss:Kane');
+    expect(message.cause).toContain('Kane');
+    expect(message.cause).not.toContain('Dyrektor');
+    expect(message.tip).toContain(defeat.causes.boss.tips[0]);
+  });
+
   it.each([undefined, 'removed-enemy', '__proto__', 'constructor'])(
     'brak lub nieznana przyczyna %s daje bezpieczny tekst',
     (cause) => {

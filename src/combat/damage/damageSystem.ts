@@ -283,8 +283,9 @@ export class DamageSystem {
       if (info.tags.includes('#fire')) return 'burning';
       if (info.tags.includes('#elektrycznosc')) return 'overload';
     }
-    return info.source === null
-      ? 'unknown'
-      : (this.registry.kind(info.source) ?? 'unknown');
+    if (info.source === null) return 'unknown';
+    const kind = this.registry.kind(info.source) ?? 'unknown';
+    const label = this.registry.label(info.source);
+    return kind === 'boss' && label ? `boss:${label}` : kind;
   }
 }

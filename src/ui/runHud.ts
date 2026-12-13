@@ -7,11 +7,13 @@ import { BossBar } from './bossBar';
 
 /** Nieznane i stare zdarzenia nie ujawniają graczowi technicznych identyfikatorów. */
 export function defeatMessage(cause?: string): { cause: string; tip: string } {
-  const entry = Object.hasOwn(defeatText.causes, cause ?? '')
-    ? defeatText.causes[cause as keyof typeof defeatText.causes]
+  const bossName = cause?.startsWith('boss:') ? cause.slice(5) : undefined;
+  const key = bossName ? 'boss' : (cause ?? '');
+  const entry = Object.hasOwn(defeatText.causes, key)
+    ? defeatText.causes[key as keyof typeof defeatText.causes]
     : defeatText.causes.unknown;
   return {
-    cause: `${defeatText.causeLabel}: ${entry.label}`,
+    cause: `${defeatText.causeLabel}: ${bossName || entry.label}`,
     tip: `${defeatText.tipLabel}: ${entry.tips[0]}`,
   };
 }

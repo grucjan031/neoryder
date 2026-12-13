@@ -5,6 +5,7 @@ export type { EntityId, Team } from './events';
 interface EntityRecord {
   kind: string;
   team: Team;
+  label?: string;
   colliders: Set<number>;
 }
 
@@ -60,6 +61,16 @@ export class EntityRegistry {
 
   kind(id: EntityId): string | undefined {
     return this.entities.get(id)?.kind;
+  }
+
+  /** Nazwa wyświetlana encji (np. imię bossa na ekranie porażki). */
+  setLabel(id: EntityId, label: string): void {
+    const record = this.entities.get(id);
+    if (record) record.label = label;
+  }
+
+  label(id: EntityId): string | undefined {
+    return this.entities.get(id)?.label;
   }
 
   bindCollider(id: EntityId, colliderHandle: number): void {

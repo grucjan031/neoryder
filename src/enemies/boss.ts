@@ -367,6 +367,7 @@ export class Boss implements Enemy {
         return false;
       }),
     );
+    deps.entities.setLabel(this.id, this.data.name);
     if (!this.data.echo)
       ctx.bus.emit('boss_spawned', {
         id: this.id,
