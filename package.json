@@ -25,6 +25,7 @@
     "balance:missions": "node src/balance/runMissions.mjs",
     "balance:speedrun": "node src/balance/runSpeedrun.mjs",
     "balance:freeplay": "node src/balance/runFreeplay.mjs",
+    "balance:weapons": "node src/balance/runWeapons.mjs",
     "bench:ai": "node tools/perf/ai.mjs",
     "review:changed": "node tools/review/changed.mjs",
     "wasm": "node tools/buildWasm.mjs",

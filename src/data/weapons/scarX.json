@@ -32,7 +32,7 @@
     "endM": 90,
     "minScale": 0.8
   },
-  "headshotMultiplier": 2,
+  "headshotMultiplier": 1.8,
   "moveSpreadScale": 1.8,
   "aimInScale": 1.15,
   "recoilScale": 1,

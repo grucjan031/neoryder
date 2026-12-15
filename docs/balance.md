@@ -1,6 +1,6 @@
 # Balans F2 — symulacja TTK
 
-Data wygenerowania (UTC): 2026-12-13. Generator: `npm run balance`.
+Data wygenerowania (UTC): 2026-12-15. Generator: `npm run balance`.
 
 **Bramka: ZALICZONA** (TTK paczki 5 wrogów, otwarta przestrzeń). Poza przedziałem: brak. Wariant przy ścianie jest informacyjny i nie wpływa na bramkę (w przedziale: NIE).
 Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2, mediana × 2]. Nieskończony TTK nie zalicza bramki. Ocena używa pełnej precyzji, tabele zaokrąglają do 0,001 s.
@@ -23,50 +23,50 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 
 | Wróg           | Ostrze paczki (s) | Moc paczki (s) | Strzelec paczki (s) | Mediana (s) | Ostrze / mediana | Moc / mediana | Strzelec / mediana | W przedziale |
 | -------------- | ----------------: | -------------: | ------------------: | ----------: | ---------------: | ------------: | -----------------: | ------------ |
-| absorber       |             3.083 |          2.100 |               2.417 |       2.417 |            1.276 |         0.869 |              1.000 | TAK          |
-| assaulter      |             3.083 |          1.683 |               2.417 |       2.417 |            1.276 |         0.697 |              1.000 | TAK          |
+| absorber       |             3.083 |          2.100 |               1.917 |       2.100 |            1.468 |         1.000 |              0.913 | TAK          |
+| assaulter      |             3.083 |          1.683 |               1.917 |       1.917 |            1.609 |         0.878 |              1.000 | TAK          |
 | bastion        |             3.083 |          2.100 |               2.417 |       2.417 |            1.276 |         0.869 |              1.000 | TAK          |
 | bladeDancer    |             2.083 |          1.683 |               1.417 |       1.683 |            1.238 |         1.000 |              0.842 | TAK          |
 | blinker        |             2.083 |          1.683 |               1.417 |       1.683 |            1.238 |         1.000 |              0.842 | TAK          |
 | bombDrone      |             0.917 |          0.850 |               0.917 |       0.917 |            1.000 |         0.927 |              1.000 | TAK          |
 | bomber         |             1.583 |          1.683 |               1.417 |       1.583 |            1.000 |         1.063 |              0.895 | TAK          |
-| broodMother    |             3.083 |          2.100 |               2.683 |       2.683 |            1.149 |         0.783 |              1.000 | TAK          |
+| broodMother    |             3.083 |          2.100 |               2.417 |       2.417 |            1.276 |         0.869 |              1.000 | TAK          |
 | caller         |             1.583 |          1.683 |               1.417 |       1.583 |            1.000 |         1.063 |              0.895 | TAK          |
 | carapace       |             4.917 |          9.317 |               5.017 |       5.017 |            0.980 |         1.857 |              1.000 | TAK          |
-| chainer        |             3.083 |          2.100 |               2.417 |       2.417 |            1.276 |         0.869 |              1.000 | TAK          |
+| chainer        |             3.083 |          2.100 |               1.917 |       2.100 |            1.468 |         1.000 |              0.913 | TAK          |
 | chimera        |             8.250 |         21.317 |              11.017 |      11.017 |            0.749 |         1.935 |              1.000 | TAK          |
-| colossus       |             3.083 |          2.100 |               4.817 |       3.083 |            1.000 |         0.681 |              1.562 | TAK          |
+| colossus       |             3.083 |          2.100 |               2.917 |       2.917 |            1.057 |         0.720 |              1.000 | TAK          |
 | crawler        |             0.917 |          0.850 |               0.917 |       0.917 |            1.000 |         0.927 |              1.000 | TAK          |
-| crusher        |             3.083 |          2.100 |               4.817 |       3.083 |            1.000 |         0.681 |              1.562 | TAK          |
+| crusher        |             3.083 |          2.100 |               2.917 |       2.917 |            1.057 |         0.720 |              1.000 | TAK          |
 | drone          |             0.917 |          0.850 |               0.917 |       0.917 |            1.000 |         0.927 |              1.000 | TAK          |
 | engineer       |             3.083 |          1.683 |               1.917 |       1.917 |            1.609 |         0.878 |              1.000 | TAK          |
 | engineerTurret |             1.583 |          1.683 |               1.417 |       1.583 |            1.000 |         1.063 |              0.895 | TAK          |
 | executor       |             8.250 |         21.317 |              11.017 |      11.017 |            0.749 |         1.935 |              1.000 | TAK          |
-| flamer         |             3.083 |          1.683 |               2.417 |       2.417 |            1.276 |         0.697 |              1.000 | TAK          |
+| flamer         |             3.083 |          1.683 |               1.917 |       1.917 |            1.609 |         0.878 |              1.000 | TAK          |
 | grenadier      |             3.083 |          1.683 |               1.917 |       1.917 |            1.609 |         0.878 |              1.000 | TAK          |
-| gunner         |             2.083 |          1.683 |               1.917 |       1.917 |            1.087 |         0.878 |              1.000 | TAK          |
+| gunner         |             2.083 |          1.683 |               1.417 |       1.683 |            1.238 |         1.000 |              0.842 | TAK          |
 | hacker         |             0.917 |          0.850 |               0.917 |       0.917 |            1.000 |         0.927 |              1.000 | TAK          |
-| heavyGunner    |             3.083 |          2.100 |               2.683 |       2.683 |            1.149 |         0.783 |              1.000 | TAK          |
-| helixGuard     |             2.083 |          2.100 |               2.683 |       2.100 |            0.992 |         1.000 |              1.278 | TAK          |
-| helixMedic     |             1.583 |          0.850 |               1.417 |       1.417 |            1.118 |         0.600 |              1.000 | TAK          |
-| hunter         |             2.083 |          1.683 |               1.917 |       1.917 |            1.087 |         0.878 |              1.000 | TAK          |
+| heavyGunner    |             3.083 |          2.100 |               2.417 |       2.417 |            1.276 |         0.869 |              1.000 | TAK          |
+| helixGuard     |             2.083 |          2.100 |               2.417 |       2.100 |            0.992 |         1.000 |              1.151 | TAK          |
+| helixMedic     |             1.583 |          0.850 |               0.917 |       0.917 |            1.727 |         0.927 |              1.000 | TAK          |
+| hunter         |             2.083 |          1.683 |               1.417 |       1.683 |            1.238 |         1.000 |              0.842 | TAK          |
 | illusionist    |             3.083 |          1.683 |               1.917 |       1.917 |            1.609 |         0.878 |              1.000 | TAK          |
 | jammer         |             3.083 |          1.683 |               1.917 |       1.917 |            1.609 |         0.878 |              1.000 | TAK          |
-| laserTurret    |             3.083 |          2.100 |               2.683 |       2.683 |            1.149 |         0.783 |              1.000 | TAK          |
-| leaper         |             2.083 |          1.683 |               1.917 |       1.917 |            1.087 |         0.878 |              1.000 | TAK          |
+| laserTurret    |             3.083 |          2.100 |               2.417 |       2.417 |            1.276 |         0.869 |              1.000 | TAK          |
+| leaper         |             2.083 |          1.683 |               1.417 |       1.683 |            1.238 |         1.000 |              0.842 | TAK          |
 | minelayer      |             2.083 |          1.683 |               1.417 |       1.683 |            1.238 |         1.000 |              0.842 | TAK          |
-| monk           |             2.083 |          1.683 |               1.917 |       1.917 |            1.087 |         0.878 |              1.000 | TAK          |
-| mortarman      |             2.083 |          1.683 |               1.917 |       1.917 |            1.087 |         0.878 |              1.000 | TAK          |
-| netter         |             2.083 |          1.683 |               1.917 |       1.917 |            1.087 |         0.878 |              1.000 | TAK          |
-| pistolero      |             1.583 |          0.850 |               1.417 |       1.417 |            1.118 |         0.600 |              1.000 | TAK          |
-| poisoner       |             1.583 |          0.850 |               1.417 |       1.417 |            1.118 |         0.600 |              1.000 | TAK          |
-| ram            |             4.250 |          4.517 |               5.017 |       4.517 |            0.941 |         1.000 |              1.111 | TAK          |
+| monk           |             2.083 |          1.683 |               1.417 |       1.683 |            1.238 |         1.000 |              0.842 | TAK          |
+| mortarman      |             2.083 |          1.683 |               1.417 |       1.683 |            1.238 |         1.000 |              0.842 | TAK          |
+| netter         |             2.083 |          1.683 |               1.417 |       1.683 |            1.238 |         1.000 |              0.842 | TAK          |
+| pistolero      |             1.583 |          0.850 |               0.917 |       0.917 |            1.727 |         0.927 |              1.000 | TAK          |
+| poisoner       |             1.583 |          0.850 |               0.917 |       0.917 |            1.727 |         0.927 |              1.000 | TAK          |
+| ram            |             4.250 |          4.517 |               2.917 |       4.250 |            1.000 |         1.063 |              0.686 | TAK          |
 | rocketeer      |             3.083 |          2.100 |               2.417 |       2.417 |            1.276 |         0.869 |              1.000 | TAK          |
-| rozstrojony    |             2.083 |          1.683 |               1.917 |       1.917 |            1.087 |         0.878 |              1.000 | TAK          |
+| rozstrojony    |             2.083 |          1.683 |               1.417 |       1.683 |            1.238 |         1.000 |              0.842 | TAK          |
 | sentinelMech   |             8.750 |         21.317 |              11.017 |      11.017 |            0.794 |         1.935 |              1.000 | TAK          |
-| shade          |             2.083 |          1.683 |               1.917 |       1.917 |            1.087 |         0.878 |              1.000 | TAK          |
-| shieldDrone    |             1.583 |          0.850 |               1.417 |       1.417 |            1.118 |         0.600 |              1.000 | TAK          |
-| shielder       |             3.083 |          2.100 |               4.817 |       3.083 |            1.000 |         0.681 |              1.562 | TAK          |
+| shade          |             2.083 |          1.683 |               1.417 |       1.683 |            1.238 |         1.000 |              0.842 | TAK          |
+| shieldDrone    |             1.583 |          0.850 |               0.917 |       0.917 |            1.727 |         0.927 |              1.000 | TAK          |
+| shielder       |             3.083 |          2.100 |               2.917 |       2.917 |            1.057 |         0.720 |              1.000 | TAK          |
 | shotgunner     |             3.083 |          1.683 |               1.917 |       1.917 |            1.609 |         0.878 |              1.000 | TAK          |
 | signaler       |             1.583 |          1.683 |               1.417 |       1.583 |            1.000 |         1.063 |              0.895 | TAK          |
 | sniper         |             1.583 |          0.850 |               1.417 |       1.417 |            1.118 |         0.600 |              1.000 | TAK          |
@@ -75,7 +75,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | swarmNest      |             2.083 |          1.683 |               1.417 |       1.683 |            1.238 |         1.000 |              0.842 | TAK          |
 | tunnelRat      |             1.583 |          0.850 |               0.917 |       0.917 |            1.727 |         0.927 |              1.000 | TAK          |
 | turret         |             3.083 |          2.100 |               2.417 |       2.417 |            1.276 |         0.869 |              1.000 | TAK          |
-| warden         |             2.083 |          1.683 |               1.917 |       1.917 |            1.087 |         0.878 |              1.000 | TAK          |
+| warden         |             2.083 |          1.683 |               1.417 |       1.683 |            1.238 |         1.000 |              0.842 | TAK          |
 
 | Wróg           | Wybrane ostrze    | Priorytet mocy (oba sloty) | Wybrana broń |
 | -------------- | ----------------- | -------------------------- | ------------ |
@@ -86,7 +86,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | blinker        | plasmaBlade:combo | chain → push               | rifle        |
 | bombDrone      | plasmaBlade:combo | chain → push               | rifle        |
 | bomber         | plasmaBlade:combo | chain → push               | rifle        |
-| broodMother    | plasmaBlade:combo | chain → push               | scatter      |
+| broodMother    | plasmaBlade:combo | chain → push               | rifle        |
 | caller         | plasmaBlade:combo | chain → push               | rifle        |
 | carapace       | plasmaBlade:combo | chain → push               | sniper       |
 | chainer        | plasmaBlade:combo | chain → push               | rifle        |
@@ -102,13 +102,13 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | grenadier      | plasmaBlade:combo | chain → push               | rifle        |
 | gunner         | plasmaBlade:combo | chain → push               | rifle        |
 | hacker         | plasmaBlade:combo | chain → push               | rifle        |
-| heavyGunner    | plasmaBlade:combo | chain → push               | scatter      |
-| helixGuard     | plasmaBlade:combo | chain → push               | scatter      |
+| heavyGunner    | plasmaBlade:combo | chain → push               | rifle        |
+| helixGuard     | plasmaBlade:combo | chain → push               | rifle        |
 | helixMedic     | plasmaBlade:combo | chain → push               | rifle        |
 | hunter         | plasmaBlade:combo | chain → push               | rifle        |
 | illusionist    | plasmaBlade:combo | chain → push               | rifle        |
 | jammer         | plasmaBlade:combo | chain → push               | rifle        |
-| laserTurret    | plasmaBlade:combo | chain → push               | scatter      |
+| laserTurret    | plasmaBlade:combo | chain → push               | rifle        |
 | leaper         | plasmaBlade:combo | chain → push               | rifle        |
 | minelayer      | plasmaBlade:combo | chain → push               | rifle        |
 | monk           | plasmaBlade:combo | chain → push               | rifle        |
@@ -116,7 +116,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | netter         | plasmaBlade:combo | chain → push               | rifle        |
 | pistolero      | plasmaBlade:combo | chain → push               | rifle        |
 | poisoner       | plasmaBlade:combo | chain → push               | rifle        |
-| ram            | plasmaBlade:combo | chain → push               | sniper       |
+| ram            | plasmaBlade:combo | chain → push               | rifle        |
 | rocketeer      | plasmaBlade:combo | chain → push               | rifle        |
 | rozstrojony    | plasmaBlade:combo | chain → push               | rifle        |
 | sentinelMech   | plasmaBlade:combo | chain → push               | scatter      |
@@ -315,14 +315,14 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | AK-94 (ak94)                             | caller         |   0.217 |    184.615 |             1.417 |           141.176 |
 | AK-94 (ak94)                             | carapace       |   0.617 |    194.595 |             4.817 |           124.567 |
 | AK-94 (ak94)                             | chainer        |   0.317 |    195.789 |             1.917 |           161.739 |
-| AK-94 (ak94)                             | chimera        |   1.117 |    197.015 |            10.117 |           108.731 |
+| AK-94 (ak94)                             | chimera        |   1.117 |    197.015 |             8.717 |           126.195 |
 | AK-94 (ak94)                             | colossus       |   0.417 |    216.000 |             2.417 |           186.207 |
 | AK-94 (ak94)                             | crawler        |   0.017 |   1080.000 |             0.417 |           216.000 |
 | AK-94 (ak94)                             | crusher        |   0.417 |    204.000 |             2.417 |           175.862 |
 | AK-94 (ak94)                             | drone          |   0.017 |   1080.000 |             0.417 |           216.000 |
 | AK-94 (ak94)                             | engineer       |   0.217 |    253.846 |             1.417 |           194.118 |
 | AK-94 (ak94)                             | engineerTurret |   0.217 |    184.615 |             1.417 |           141.176 |
-| AK-94 (ak94)                             | executor       |   1.117 |    197.015 |            10.117 |           108.731 |
+| AK-94 (ak94)                             | executor       |   1.117 |    197.015 |             8.717 |           126.195 |
 | AK-94 (ak94)                             | flamer         |   0.317 |    189.474 |             1.917 |           156.522 |
 | AK-94 (ak94)                             | grenadier      |   0.217 |    253.846 |             1.417 |           194.118 |
 | AK-94 (ak94)                             | gunner         |   0.217 |    207.692 |             1.417 |           158.824 |
@@ -341,10 +341,10 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | AK-94 (ak94)                             | netter         |   0.217 |    221.538 |             1.417 |           169.412 |
 | AK-94 (ak94)                             | pistolero      |   0.117 |    257.143 |             0.917 |           163.636 |
 | AK-94 (ak94)                             | poisoner       |   0.117 |    274.286 |             0.917 |           174.545 |
-| AK-94 (ak94)                             | ram            |   0.517 |    193.548 |             4.317 |           115.830 |
+| AK-94 (ak94)                             | ram            |   0.517 |    193.548 |             2.917 |           171.429 |
 | AK-94 (ak94)                             | rocketeer      |   0.317 |    221.053 |             1.917 |           182.609 |
 | AK-94 (ak94)                             | rozstrojony    |   0.217 |    207.692 |             1.417 |           158.824 |
-| AK-94 (ak94)                             | sentinelMech   |   1.117 |    201.493 |            10.117 |           111.203 |
+| AK-94 (ak94)                             | sentinelMech   |   1.117 |    201.493 |             8.717 |           129.063 |
 | AK-94 (ak94)                             | shade          |   0.217 |    230.769 |             1.417 |           176.471 |
 | AK-94 (ak94)                             | shieldDrone    |   0.117 |    257.143 |             0.917 |           163.636 |
 | AK-94 (ak94)                             | shielder       |   0.417 |    216.000 |             2.417 |           186.207 |
@@ -357,59 +357,59 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | AK-94 (ak94)                             | tunnelRat      |   0.117 |    222.857 |             0.917 |           141.818 |
 | AK-94 (ak94)                             | turret         |   0.317 |    221.053 |             1.917 |           182.609 |
 | AK-94 (ak94)                             | warden         |   0.217 |    207.692 |             1.417 |           158.824 |
-| AR-19 (ar19)                             | absorber       |   0.433 |    147.692 |             2.433 |           131.507 |
-| AR-19 (ar19)                             | assaulter      |   0.350 |    171.429 |             2.017 |           148.760 |
-| AR-19 (ar19)                             | bastion        |   0.433 |    161.538 |             2.433 |           143.836 |
-| AR-19 (ar19)                             | bladeDancer    |   0.267 |    157.500 |             1.600 |           131.250 |
-| AR-19 (ar19)                             | blinker        |   0.267 |    157.500 |             1.600 |           131.250 |
+| AR-19 (ar19)                             | absorber       |   0.350 |    182.857 |             2.017 |           158.678 |
+| AR-19 (ar19)                             | assaulter      |   0.267 |    225.000 |             1.600 |           187.500 |
+| AR-19 (ar19)                             | bastion        |   0.350 |    200.000 |             2.017 |           173.554 |
+| AR-19 (ar19)                             | bladeDancer    |   0.183 |    229.091 |             1.183 |           177.465 |
+| AR-19 (ar19)                             | blinker        |   0.183 |    229.091 |             1.183 |           177.465 |
 | AR-19 (ar19)                             | bombDrone      |   0.100 |    200.000 |             0.767 |           130.435 |
-| AR-19 (ar19)                             | bomber         |   0.267 |    150.000 |             1.600 |           125.000 |
-| AR-19 (ar19)                             | broodMother    |   0.517 |    154.839 |             4.267 |            93.750 |
-| AR-19 (ar19)                             | caller         |   0.267 |    150.000 |             1.600 |           125.000 |
-| AR-19 (ar19)                             | carapace       |   0.767 |    156.522 |             5.517 |           108.761 |
-| AR-19 (ar19)                             | chainer        |   0.433 |    143.077 |             2.433 |           127.397 |
-| AR-19 (ar19)                             | chimera        |   1.517 |    145.055 |            13.517 |            81.381 |
-| AR-19 (ar19)                             | colossus       |   0.600 |    150.000 |             4.683 |            96.085 |
+| AR-19 (ar19)                             | bomber         |   0.183 |    218.182 |             1.183 |           169.014 |
+| AR-19 (ar19)                             | broodMother    |   0.433 |    184.615 |             2.433 |           164.384 |
+| AR-19 (ar19)                             | caller         |   0.183 |    218.182 |             1.183 |           169.014 |
+| AR-19 (ar19)                             | carapace       |   0.600 |    200.000 |             3.267 |           183.673 |
+| AR-19 (ar19)                             | chainer        |   0.350 |    177.143 |             2.017 |           153.719 |
+| AR-19 (ar19)                             | chimera        |   1.183 |    185.915 |             9.017 |           121.996 |
+| AR-19 (ar19)                             | colossus       |   0.433 |    207.692 |             2.433 |           184.932 |
 | AR-19 (ar19)                             | crawler        |   0.100 |    180.000 |             0.767 |           117.391 |
-| AR-19 (ar19)                             | crusher        |   0.600 |    141.667 |             4.683 |            90.747 |
+| AR-19 (ar19)                             | crusher        |   0.433 |    196.154 |             2.433 |           174.658 |
 | AR-19 (ar19)                             | drone          |   0.100 |    180.000 |             0.767 |           117.391 |
-| AR-19 (ar19)                             | engineer       |   0.350 |    157.143 |             2.017 |           136.364 |
-| AR-19 (ar19)                             | engineerTurret |   0.267 |    150.000 |             1.600 |           125.000 |
-| AR-19 (ar19)                             | executor       |   1.517 |    145.055 |            13.517 |            81.381 |
-| AR-19 (ar19)                             | flamer         |   0.350 |    171.429 |             2.017 |           148.760 |
-| AR-19 (ar19)                             | grenadier      |   0.350 |    157.143 |             2.017 |           136.364 |
-| AR-19 (ar19)                             | gunner         |   0.267 |    168.750 |             1.600 |           140.625 |
+| AR-19 (ar19)                             | engineer       |   0.267 |    206.250 |             1.600 |           171.875 |
+| AR-19 (ar19)                             | engineerTurret |   0.183 |    218.182 |             1.183 |           169.014 |
+| AR-19 (ar19)                             | executor       |   1.183 |    185.915 |             9.017 |           121.996 |
+| AR-19 (ar19)                             | flamer         |   0.267 |    225.000 |             1.600 |           187.500 |
+| AR-19 (ar19)                             | grenadier      |   0.267 |    206.250 |             1.600 |           171.875 |
+| AR-19 (ar19)                             | gunner         |   0.183 |    245.455 |             1.183 |           190.141 |
 | AR-19 (ar19)                             | hacker         |   0.100 |    240.000 |             0.767 |           156.522 |
-| AR-19 (ar19)                             | heavyGunner    |   0.517 |    154.839 |             4.267 |            93.750 |
-| AR-19 (ar19)                             | helixGuard     |   0.517 |    139.355 |             4.267 |            84.375 |
+| AR-19 (ar19)                             | heavyGunner    |   0.433 |    184.615 |             2.433 |           164.384 |
+| AR-19 (ar19)                             | helixGuard     |   0.433 |    166.154 |             2.433 |           147.945 |
 | AR-19 (ar19)                             | helixMedic     |   0.183 |    174.545 |             1.183 |           135.211 |
 | AR-19 (ar19)                             | hunter         |   0.267 |    180.000 |             1.600 |           150.000 |
-| AR-19 (ar19)                             | illusionist    |   0.350 |    157.143 |             2.017 |           136.364 |
-| AR-19 (ar19)                             | jammer         |   0.350 |    157.143 |             2.017 |           136.364 |
-| AR-19 (ar19)                             | laserTurret    |   0.517 |    154.839 |             4.267 |            93.750 |
-| AR-19 (ar19)                             | leaper         |   0.267 |    165.000 |             1.600 |           137.500 |
-| AR-19 (ar19)                             | minelayer      |   0.267 |    157.500 |             1.600 |           131.250 |
+| AR-19 (ar19)                             | illusionist    |   0.267 |    206.250 |             1.600 |           171.875 |
+| AR-19 (ar19)                             | jammer         |   0.267 |    206.250 |             1.600 |           171.875 |
+| AR-19 (ar19)                             | laserTurret    |   0.433 |    184.615 |             2.433 |           164.384 |
+| AR-19 (ar19)                             | leaper         |   0.183 |    240.000 |             1.183 |           185.915 |
+| AR-19 (ar19)                             | minelayer      |   0.183 |    229.091 |             1.183 |           177.465 |
 | AR-19 (ar19)                             | monk           |   0.267 |    172.500 |             1.600 |           143.750 |
-| AR-19 (ar19)                             | mortarman      |   0.350 |    142.857 |             2.017 |           123.967 |
+| AR-19 (ar19)                             | mortarman      |   0.267 |    187.500 |             1.600 |           156.250 |
 | AR-19 (ar19)                             | netter         |   0.267 |    180.000 |             1.600 |           150.000 |
-| AR-19 (ar19)                             | pistolero      |   0.183 |    163.636 |             1.183 |           126.761 |
+| AR-19 (ar19)                             | pistolero      |   0.100 |    300.000 |             0.767 |           195.652 |
 | AR-19 (ar19)                             | poisoner       |   0.183 |    174.545 |             1.183 |           135.211 |
-| AR-19 (ar19)                             | ram            |   0.683 |    146.341 |             5.100 |            98.039 |
-| AR-19 (ar19)                             | rocketeer      |   0.433 |    161.538 |             2.433 |           143.836 |
-| AR-19 (ar19)                             | rozstrojony    |   0.267 |    168.750 |             1.600 |           140.625 |
-| AR-19 (ar19)                             | sentinelMech   |   1.517 |    148.352 |            13.517 |            83.231 |
-| AR-19 (ar19)                             | shade          |   0.350 |    142.857 |             2.017 |           123.967 |
-| AR-19 (ar19)                             | shieldDrone    |   0.183 |    163.636 |             1.183 |           126.761 |
-| AR-19 (ar19)                             | shielder       |   0.600 |    150.000 |             4.683 |            96.085 |
-| AR-19 (ar19)                             | shotgunner     |   0.350 |    148.571 |             2.017 |           128.926 |
-| AR-19 (ar19)                             | signaler       |   0.267 |    150.000 |             1.600 |           125.000 |
+| AR-19 (ar19)                             | ram            |   0.517 |    193.548 |             2.850 |           175.439 |
+| AR-19 (ar19)                             | rocketeer      |   0.350 |    200.000 |             2.017 |           173.554 |
+| AR-19 (ar19)                             | rozstrojony    |   0.183 |    245.455 |             1.183 |           190.141 |
+| AR-19 (ar19)                             | sentinelMech   |   1.183 |    190.141 |             9.017 |           124.769 |
+| AR-19 (ar19)                             | shade          |   0.267 |    187.500 |             1.600 |           156.250 |
+| AR-19 (ar19)                             | shieldDrone    |   0.100 |    300.000 |             0.767 |           195.652 |
+| AR-19 (ar19)                             | shielder       |   0.433 |    207.692 |             2.433 |           184.932 |
+| AR-19 (ar19)                             | shotgunner     |   0.267 |    195.000 |             1.600 |           162.500 |
+| AR-19 (ar19)                             | signaler       |   0.183 |    218.182 |             1.183 |           169.014 |
 | AR-19 (ar19)                             | sniper         |   0.183 |    190.909 |             1.183 |           147.887 |
-| AR-19 (ar19)                             | spider         |   0.350 |    157.143 |             2.017 |           136.364 |
-| AR-19 (ar19)                             | spotter        |   0.267 |    142.500 |             1.600 |           118.750 |
-| AR-19 (ar19)                             | swarmNest      |   0.267 |    157.500 |             1.600 |           131.250 |
-| AR-19 (ar19)                             | tunnelRat      |   0.183 |    141.818 |             1.183 |           109.859 |
-| AR-19 (ar19)                             | turret         |   0.433 |    161.538 |             2.433 |           143.836 |
-| AR-19 (ar19)                             | warden         |   0.267 |    168.750 |             1.600 |           140.625 |
+| AR-19 (ar19)                             | spider         |   0.267 |    206.250 |             1.600 |           171.875 |
+| AR-19 (ar19)                             | spotter        |   0.183 |    207.273 |             1.183 |           160.563 |
+| AR-19 (ar19)                             | swarmNest      |   0.183 |    229.091 |             1.183 |           177.465 |
+| AR-19 (ar19)                             | tunnelRat      |   0.100 |    260.000 |             0.767 |           169.565 |
+| AR-19 (ar19)                             | turret         |   0.350 |    200.000 |             2.017 |           173.554 |
+| AR-19 (ar19)                             | warden         |   0.183 |    245.455 |             1.183 |           190.141 |
 | Łukomiot (arcCaster)                     | absorber       |   0.517 |    123.871 |            11.017 |            29.047 |
 | Łukomiot (arcCaster)                     | assaulter      |   0.517 |    116.129 |            11.017 |            27.231 |
 | Łukomiot (arcCaster)                     | bastion        |   0.517 |    135.484 |            11.017 |            31.770 |
@@ -463,59 +463,59 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Łukomiot (arcCaster)                     | tunnelRat      |   0.267 |     97.500 |             6.017 |            21.607 |
 | Łukomiot (arcCaster)                     | turret         |   0.517 |    135.484 |            11.017 |            31.770 |
 | Łukomiot (arcCaster)                     | warden         |   0.267 |    168.750 |             6.017 |            37.396 |
-| AUG-A9 (augA9)                           | absorber       |   0.417 |    153.600 |             2.417 |           132.414 |
-| AUG-A9 (augA9)                           | assaulter      |   0.317 |    189.474 |             1.917 |           156.522 |
-| AUG-A9 (augA9)                           | bastion        |   0.417 |    168.000 |             2.417 |           144.828 |
-| AUG-A9 (augA9)                           | bladeDancer    |   0.217 |    193.846 |             1.417 |           148.235 |
-| AUG-A9 (augA9)                           | blinker        |   0.217 |    193.846 |             1.417 |           148.235 |
-| AUG-A9 (augA9)                           | bombDrone      |   0.117 |    171.429 |             0.917 |           109.091 |
-| AUG-A9 (augA9)                           | bomber         |   0.217 |    184.615 |             1.417 |           141.176 |
-| AUG-A9 (augA9)                           | broodMother    |   0.517 |    154.839 |             2.917 |           137.143 |
-| AUG-A9 (augA9)                           | caller         |   0.217 |    184.615 |             1.417 |           141.176 |
-| AUG-A9 (augA9)                           | carapace       |   0.717 |    167.442 |             5.317 |           112.853 |
-| AUG-A9 (augA9)                           | chainer        |   0.417 |    148.800 |             2.417 |           128.276 |
-| AUG-A9 (augA9)                           | chimera        |   1.417 |    155.294 |            11.617 |            94.692 |
-| AUG-A9 (augA9)                           | colossus       |   0.517 |    174.194 |             2.917 |           154.286 |
-| AUG-A9 (augA9)                           | crawler        |   0.117 |    154.286 |             0.917 |            98.182 |
-| AUG-A9 (augA9)                           | crusher        |   0.517 |    164.516 |             2.917 |           145.714 |
-| AUG-A9 (augA9)                           | drone          |   0.117 |    154.286 |             0.917 |            98.182 |
-| AUG-A9 (augA9)                           | engineer       |   0.317 |    173.684 |             1.917 |           143.478 |
-| AUG-A9 (augA9)                           | engineerTurret |   0.217 |    184.615 |             1.417 |           141.176 |
-| AUG-A9 (augA9)                           | executor       |   1.417 |    155.294 |            11.617 |            94.692 |
-| AUG-A9 (augA9)                           | flamer         |   0.317 |    189.474 |             1.917 |           156.522 |
-| AUG-A9 (augA9)                           | grenadier      |   0.317 |    173.684 |             1.917 |           143.478 |
-| AUG-A9 (augA9)                           | gunner         |   0.217 |    207.692 |             1.417 |           158.824 |
-| AUG-A9 (augA9)                           | hacker         |   0.117 |    205.714 |             0.917 |           130.909 |
-| AUG-A9 (augA9)                           | heavyGunner    |   0.517 |    154.839 |             2.917 |           137.143 |
-| AUG-A9 (augA9)                           | helixGuard     |   0.517 |    139.355 |             2.917 |           123.429 |
-| AUG-A9 (augA9)                           | helixMedic     |   0.217 |    147.692 |             1.417 |           112.941 |
-| AUG-A9 (augA9)                           | hunter         |   0.317 |    151.579 |             1.917 |           125.217 |
-| AUG-A9 (augA9)                           | illusionist    |   0.317 |    173.684 |             1.917 |           143.478 |
-| AUG-A9 (augA9)                           | jammer         |   0.317 |    173.684 |             1.917 |           143.478 |
-| AUG-A9 (augA9)                           | laserTurret    |   0.517 |    154.839 |             2.917 |           137.143 |
-| AUG-A9 (augA9)                           | leaper         |   0.217 |    203.077 |             1.417 |           155.294 |
-| AUG-A9 (augA9)                           | minelayer      |   0.217 |    193.846 |             1.417 |           148.235 |
-| AUG-A9 (augA9)                           | monk           |   0.317 |    145.263 |             1.917 |           120.000 |
-| AUG-A9 (augA9)                           | mortarman      |   0.317 |    157.895 |             1.917 |           130.435 |
-| AUG-A9 (augA9)                           | netter         |   0.317 |    151.579 |             1.917 |           125.217 |
-| AUG-A9 (augA9)                           | pistolero      |   0.117 |    257.143 |             0.917 |           163.636 |
-| AUG-A9 (augA9)                           | poisoner       |   0.217 |    147.692 |             1.417 |           112.941 |
-| AUG-A9 (augA9)                           | ram            |   0.617 |    162.162 |             4.817 |           103.806 |
-| AUG-A9 (augA9)                           | rocketeer      |   0.417 |    168.000 |             2.417 |           144.828 |
-| AUG-A9 (augA9)                           | rozstrojony    |   0.217 |    207.692 |             1.417 |           158.824 |
-| AUG-A9 (augA9)                           | sentinelMech   |   1.417 |    158.824 |            11.617 |            96.844 |
-| AUG-A9 (augA9)                           | shade          |   0.317 |    157.895 |             1.917 |           130.435 |
-| AUG-A9 (augA9)                           | shieldDrone    |   0.117 |    257.143 |             0.917 |           163.636 |
-| AUG-A9 (augA9)                           | shielder       |   0.517 |    174.194 |             2.917 |           154.286 |
-| AUG-A9 (augA9)                           | shotgunner     |   0.317 |    164.211 |             1.917 |           135.652 |
-| AUG-A9 (augA9)                           | signaler       |   0.217 |    184.615 |             1.417 |           141.176 |
-| AUG-A9 (augA9)                           | sniper         |   0.217 |    161.538 |             1.417 |           123.529 |
-| AUG-A9 (augA9)                           | spider         |   0.317 |    173.684 |             1.917 |           143.478 |
-| AUG-A9 (augA9)                           | spotter        |   0.217 |    175.385 |             1.417 |           134.118 |
-| AUG-A9 (augA9)                           | swarmNest      |   0.217 |    193.846 |             1.417 |           148.235 |
-| AUG-A9 (augA9)                           | tunnelRat      |   0.117 |    222.857 |             0.917 |           141.818 |
-| AUG-A9 (augA9)                           | turret         |   0.417 |    168.000 |             2.417 |           144.828 |
-| AUG-A9 (augA9)                           | warden         |   0.217 |    207.692 |             1.417 |           158.824 |
+| AUG-A9 (augA9)                           | absorber       |   0.350 |    182.857 |             2.017 |           158.678 |
+| AUG-A9 (augA9)                           | assaulter      |   0.267 |    225.000 |             1.600 |           187.500 |
+| AUG-A9 (augA9)                           | bastion        |   0.350 |    200.000 |             2.017 |           173.554 |
+| AUG-A9 (augA9)                           | bladeDancer    |   0.183 |    229.091 |             1.183 |           177.465 |
+| AUG-A9 (augA9)                           | blinker        |   0.183 |    229.091 |             1.183 |           177.465 |
+| AUG-A9 (augA9)                           | bombDrone      |   0.100 |    200.000 |             0.767 |           130.435 |
+| AUG-A9 (augA9)                           | bomber         |   0.183 |    218.182 |             1.183 |           169.014 |
+| AUG-A9 (augA9)                           | broodMother    |   0.433 |    184.615 |             2.433 |           164.384 |
+| AUG-A9 (augA9)                           | caller         |   0.183 |    218.182 |             1.183 |           169.014 |
+| AUG-A9 (augA9)                           | carapace       |   0.600 |    200.000 |             3.267 |           183.673 |
+| AUG-A9 (augA9)                           | chainer        |   0.350 |    177.143 |             2.017 |           153.719 |
+| AUG-A9 (augA9)                           | chimera        |   1.183 |    185.915 |             9.017 |           121.996 |
+| AUG-A9 (augA9)                           | colossus       |   0.433 |    207.692 |             2.433 |           184.932 |
+| AUG-A9 (augA9)                           | crawler        |   0.100 |    180.000 |             0.767 |           117.391 |
+| AUG-A9 (augA9)                           | crusher        |   0.433 |    196.154 |             2.433 |           174.658 |
+| AUG-A9 (augA9)                           | drone          |   0.100 |    180.000 |             0.767 |           117.391 |
+| AUG-A9 (augA9)                           | engineer       |   0.267 |    206.250 |             1.600 |           171.875 |
+| AUG-A9 (augA9)                           | engineerTurret |   0.183 |    218.182 |             1.183 |           169.014 |
+| AUG-A9 (augA9)                           | executor       |   1.183 |    185.915 |             9.017 |           121.996 |
+| AUG-A9 (augA9)                           | flamer         |   0.267 |    225.000 |             1.600 |           187.500 |
+| AUG-A9 (augA9)                           | grenadier      |   0.267 |    206.250 |             1.600 |           171.875 |
+| AUG-A9 (augA9)                           | gunner         |   0.183 |    245.455 |             1.183 |           190.141 |
+| AUG-A9 (augA9)                           | hacker         |   0.100 |    240.000 |             0.767 |           156.522 |
+| AUG-A9 (augA9)                           | heavyGunner    |   0.433 |    184.615 |             2.433 |           164.384 |
+| AUG-A9 (augA9)                           | helixGuard     |   0.433 |    166.154 |             2.433 |           147.945 |
+| AUG-A9 (augA9)                           | helixMedic     |   0.183 |    174.545 |             1.183 |           135.211 |
+| AUG-A9 (augA9)                           | hunter         |   0.267 |    180.000 |             1.600 |           150.000 |
+| AUG-A9 (augA9)                           | illusionist    |   0.267 |    206.250 |             1.600 |           171.875 |
+| AUG-A9 (augA9)                           | jammer         |   0.267 |    206.250 |             1.600 |           171.875 |
+| AUG-A9 (augA9)                           | laserTurret    |   0.433 |    184.615 |             2.433 |           164.384 |
+| AUG-A9 (augA9)                           | leaper         |   0.183 |    240.000 |             1.183 |           185.915 |
+| AUG-A9 (augA9)                           | minelayer      |   0.183 |    229.091 |             1.183 |           177.465 |
+| AUG-A9 (augA9)                           | monk           |   0.267 |    172.500 |             1.600 |           143.750 |
+| AUG-A9 (augA9)                           | mortarman      |   0.267 |    187.500 |             1.600 |           156.250 |
+| AUG-A9 (augA9)                           | netter         |   0.267 |    180.000 |             1.600 |           150.000 |
+| AUG-A9 (augA9)                           | pistolero      |   0.100 |    300.000 |             0.767 |           195.652 |
+| AUG-A9 (augA9)                           | poisoner       |   0.183 |    174.545 |             1.183 |           135.211 |
+| AUG-A9 (augA9)                           | ram            |   0.517 |    193.548 |             2.850 |           175.439 |
+| AUG-A9 (augA9)                           | rocketeer      |   0.350 |    200.000 |             2.017 |           173.554 |
+| AUG-A9 (augA9)                           | rozstrojony    |   0.183 |    245.455 |             1.183 |           190.141 |
+| AUG-A9 (augA9)                           | sentinelMech   |   1.183 |    190.141 |             9.017 |           124.769 |
+| AUG-A9 (augA9)                           | shade          |   0.267 |    187.500 |             1.600 |           156.250 |
+| AUG-A9 (augA9)                           | shieldDrone    |   0.100 |    300.000 |             0.767 |           195.652 |
+| AUG-A9 (augA9)                           | shielder       |   0.433 |    207.692 |             2.433 |           184.932 |
+| AUG-A9 (augA9)                           | shotgunner     |   0.267 |    195.000 |             1.600 |           162.500 |
+| AUG-A9 (augA9)                           | signaler       |   0.183 |    218.182 |             1.183 |           169.014 |
+| AUG-A9 (augA9)                           | sniper         |   0.183 |    190.909 |             1.183 |           147.887 |
+| AUG-A9 (augA9)                           | spider         |   0.267 |    206.250 |             1.600 |           171.875 |
+| AUG-A9 (augA9)                           | spotter        |   0.183 |    207.273 |             1.183 |           160.563 |
+| AUG-A9 (augA9)                           | swarmNest      |   0.183 |    229.091 |             1.183 |           177.465 |
+| AUG-A9 (augA9)                           | tunnelRat      |   0.100 |    260.000 |             0.767 |           169.565 |
+| AUG-A9 (augA9)                           | turret         |   0.350 |    200.000 |             2.017 |           173.554 |
+| AUG-A9 (augA9)                           | warden         |   0.183 |    245.455 |             1.183 |           190.141 |
 | Laser ciągły (beam)                      | absorber       |   3.133 |     20.426 |            21.933 |            14.590 |
 | Laser ciągły (beam)                      | assaulter      |   1.500 |     40.000 |            19.883 |            15.088 |
 | Laser ciągły (beam)                      | bastion        |   3.333 |     21.000 |            24.483 |            14.295 |
@@ -782,102 +782,102 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Granat EMP (emp)                         | turret         |   6.767 |     10.345 |            42.767 |             8.184 |
 | Granat EMP (emp)                         | warden         |   3.767 |     11.947 |            27.767 |             8.103 |
 | FAMAS-F3 (famasF3)                       | absorber       |   0.217 |    295.385 |             1.283 |           249.351 |
-| FAMAS-F3 (famasF3)                       | assaulter      |   0.217 |    276.923 |             1.283 |           233.766 |
-| FAMAS-F3 (famasF3)                       | bastion        |   0.283 |    247.059 |             1.617 |           216.495 |
+| FAMAS-F3 (famasF3)                       | assaulter      |   0.150 |    400.000 |             0.950 |           315.789 |
+| FAMAS-F3 (famasF3)                       | bastion        |   0.217 |    323.077 |             1.283 |           272.727 |
 | FAMAS-F3 (famasF3)                       | bladeDancer    |   0.150 |    280.000 |             0.950 |           221.053 |
 | FAMAS-F3 (famasF3)                       | blinker        |   0.150 |    280.000 |             0.950 |           221.053 |
-| FAMAS-F3 (famasF3)                       | bombDrone      |   0.083 |    240.000 |             0.617 |           162.162 |
-| FAMAS-F3 (famasF3)                       | bomber         |   0.150 |    266.667 |             0.950 |           210.526 |
-| FAMAS-F3 (famasF3)                       | broodMother    |   0.283 |    282.353 |             1.617 |           247.423 |
-| FAMAS-F3 (famasF3)                       | caller         |   0.150 |    266.667 |             0.950 |           210.526 |
-| FAMAS-F3 (famasF3)                       | carapace       |   0.483 |    248.276 |             4.050 |           148.148 |
+| FAMAS-F3 (famasF3)                       | bombDrone      |   0.017 |   1200.000 |             0.283 |           352.941 |
+| FAMAS-F3 (famasF3)                       | bomber         |   0.083 |    480.000 |             0.617 |           324.324 |
+| FAMAS-F3 (famasF3)                       | broodMother    |   0.217 |    369.231 |             1.283 |           311.688 |
+| FAMAS-F3 (famasF3)                       | caller         |   0.083 |    480.000 |             0.617 |           324.324 |
+| FAMAS-F3 (famasF3)                       | carapace       |   0.350 |    342.857 |             1.950 |           307.692 |
 | FAMAS-F3 (famasF3)                       | chainer        |   0.217 |    286.154 |             1.283 |           241.558 |
-| FAMAS-F3 (famasF3)                       | chimera        |   0.883 |    249.057 |             7.483 |           146.993 |
-| FAMAS-F3 (famasF3)                       | colossus       |   0.350 |    257.143 |             1.950 |           230.769 |
-| FAMAS-F3 (famasF3)                       | crawler        |   0.083 |    216.000 |             0.617 |           145.946 |
-| FAMAS-F3 (famasF3)                       | crusher        |   0.350 |    242.857 |             1.950 |           217.949 |
-| FAMAS-F3 (famasF3)                       | drone          |   0.083 |    216.000 |             0.617 |           145.946 |
-| FAMAS-F3 (famasF3)                       | engineer       |   0.217 |    253.846 |             1.283 |           214.286 |
-| FAMAS-F3 (famasF3)                       | engineerTurret |   0.150 |    266.667 |             0.950 |           210.526 |
-| FAMAS-F3 (famasF3)                       | executor       |   0.883 |    249.057 |             7.483 |           146.993 |
-| FAMAS-F3 (famasF3)                       | flamer         |   0.217 |    276.923 |             1.283 |           233.766 |
-| FAMAS-F3 (famasF3)                       | grenadier      |   0.217 |    253.846 |             1.283 |           214.286 |
+| FAMAS-F3 (famasF3)                       | chimera        |   0.683 |    321.951 |             5.050 |           217.822 |
+| FAMAS-F3 (famasF3)                       | colossus       |   0.283 |    317.647 |             1.617 |           278.351 |
+| FAMAS-F3 (famasF3)                       | crawler        |   0.017 |   1080.000 |             0.283 |           317.647 |
+| FAMAS-F3 (famasF3)                       | crusher        |   0.283 |    300.000 |             1.617 |           262.887 |
+| FAMAS-F3 (famasF3)                       | drone          |   0.017 |   1080.000 |             0.283 |           317.647 |
+| FAMAS-F3 (famasF3)                       | engineer       |   0.150 |    366.667 |             0.950 |           289.474 |
+| FAMAS-F3 (famasF3)                       | engineerTurret |   0.083 |    480.000 |             0.617 |           324.324 |
+| FAMAS-F3 (famasF3)                       | executor       |   0.683 |    321.951 |             5.050 |           217.822 |
+| FAMAS-F3 (famasF3)                       | flamer         |   0.150 |    400.000 |             0.950 |           315.789 |
+| FAMAS-F3 (famasF3)                       | grenadier      |   0.150 |    366.667 |             0.950 |           289.474 |
 | FAMAS-F3 (famasF3)                       | gunner         |   0.150 |    300.000 |             0.950 |           236.842 |
 | FAMAS-F3 (famasF3)                       | hacker         |   0.083 |    288.000 |             0.617 |           194.595 |
-| FAMAS-F3 (famasF3)                       | heavyGunner    |   0.283 |    282.353 |             1.617 |           247.423 |
-| FAMAS-F3 (famasF3)                       | helixGuard     |   0.350 |    205.714 |             1.950 |           184.615 |
+| FAMAS-F3 (famasF3)                       | heavyGunner    |   0.217 |    369.231 |             1.283 |           311.688 |
+| FAMAS-F3 (famasF3)                       | helixGuard     |   0.217 |    332.308 |             1.283 |           280.519 |
 | FAMAS-F3 (famasF3)                       | helixMedic     |   0.083 |    384.000 |             0.617 |           259.459 |
 | FAMAS-F3 (famasF3)                       | hunter         |   0.150 |    320.000 |             0.950 |           252.632 |
-| FAMAS-F3 (famasF3)                       | illusionist    |   0.217 |    253.846 |             1.283 |           214.286 |
-| FAMAS-F3 (famasF3)                       | jammer         |   0.217 |    253.846 |             1.283 |           214.286 |
-| FAMAS-F3 (famasF3)                       | laserTurret    |   0.283 |    282.353 |             1.617 |           247.423 |
+| FAMAS-F3 (famasF3)                       | illusionist    |   0.150 |    366.667 |             0.950 |           289.474 |
+| FAMAS-F3 (famasF3)                       | jammer         |   0.150 |    366.667 |             0.950 |           289.474 |
+| FAMAS-F3 (famasF3)                       | laserTurret    |   0.217 |    369.231 |             1.283 |           311.688 |
 | FAMAS-F3 (famasF3)                       | leaper         |   0.150 |    293.333 |             0.950 |           231.579 |
 | FAMAS-F3 (famasF3)                       | minelayer      |   0.150 |    280.000 |             0.950 |           221.053 |
 | FAMAS-F3 (famasF3)                       | monk           |   0.150 |    306.667 |             0.950 |           242.105 |
-| FAMAS-F3 (famasF3)                       | mortarman      |   0.217 |    230.769 |             1.283 |           194.805 |
+| FAMAS-F3 (famasF3)                       | mortarman      |   0.150 |    333.333 |             0.950 |           263.158 |
 | FAMAS-F3 (famasF3)                       | netter         |   0.150 |    320.000 |             0.950 |           252.632 |
 | FAMAS-F3 (famasF3)                       | pistolero      |   0.083 |    360.000 |             0.617 |           243.243 |
 | FAMAS-F3 (famasF3)                       | poisoner       |   0.083 |    384.000 |             0.617 |           259.459 |
-| FAMAS-F3 (famasF3)                       | ram            |   0.417 |    240.000 |             2.283 |           218.978 |
-| FAMAS-F3 (famasF3)                       | rocketeer      |   0.283 |    247.059 |             1.617 |           216.495 |
+| FAMAS-F3 (famasF3)                       | ram            |   0.283 |    352.941 |             1.617 |           309.278 |
+| FAMAS-F3 (famasF3)                       | rocketeer      |   0.217 |    323.077 |             1.283 |           272.727 |
 | FAMAS-F3 (famasF3)                       | rozstrojony    |   0.150 |    300.000 |             0.950 |           236.842 |
-| FAMAS-F3 (famasF3)                       | sentinelMech   |   0.950 |    236.842 |             7.817 |           143.923 |
-| FAMAS-F3 (famasF3)                       | shade          |   0.217 |    230.769 |             1.283 |           194.805 |
+| FAMAS-F3 (famasF3)                       | sentinelMech   |   0.750 |    300.000 |             6.817 |           165.037 |
+| FAMAS-F3 (famasF3)                       | shade          |   0.150 |    333.333 |             0.950 |           263.158 |
 | FAMAS-F3 (famasF3)                       | shieldDrone    |   0.083 |    360.000 |             0.617 |           243.243 |
-| FAMAS-F3 (famasF3)                       | shielder       |   0.350 |    257.143 |             1.950 |           230.769 |
-| FAMAS-F3 (famasF3)                       | shotgunner     |   0.217 |    240.000 |             1.283 |           202.597 |
-| FAMAS-F3 (famasF3)                       | signaler       |   0.150 |    266.667 |             0.950 |           210.526 |
-| FAMAS-F3 (famasF3)                       | sniper         |   0.150 |    233.333 |             0.950 |           184.211 |
-| FAMAS-F3 (famasF3)                       | spider         |   0.217 |    253.846 |             1.283 |           214.286 |
-| FAMAS-F3 (famasF3)                       | spotter        |   0.150 |    253.333 |             0.950 |           200.000 |
+| FAMAS-F3 (famasF3)                       | shielder       |   0.283 |    317.647 |             1.617 |           278.351 |
+| FAMAS-F3 (famasF3)                       | shotgunner     |   0.150 |    346.667 |             0.950 |           273.684 |
+| FAMAS-F3 (famasF3)                       | signaler       |   0.083 |    480.000 |             0.617 |           324.324 |
+| FAMAS-F3 (famasF3)                       | sniper         |   0.083 |    420.000 |             0.617 |           283.784 |
+| FAMAS-F3 (famasF3)                       | spider         |   0.150 |    366.667 |             0.950 |           289.474 |
+| FAMAS-F3 (famasF3)                       | spotter        |   0.083 |    456.000 |             0.617 |           308.108 |
 | FAMAS-F3 (famasF3)                       | swarmNest      |   0.150 |    280.000 |             0.950 |           221.053 |
 | FAMAS-F3 (famasF3)                       | tunnelRat      |   0.083 |    312.000 |             0.617 |           210.811 |
-| FAMAS-F3 (famasF3)                       | turret         |   0.283 |    247.059 |             1.617 |           216.495 |
+| FAMAS-F3 (famasF3)                       | turret         |   0.217 |    323.077 |             1.283 |           272.727 |
 | FAMAS-F3 (famasF3)                       | warden         |   0.150 |    300.000 |             0.950 |           236.842 |
-| M260 (m260)                              | absorber       |   0.267 |    240.000 |             1.600 |           200.000 |
-| M260 (m260)                              | assaulter      |   0.267 |    225.000 |             1.600 |           187.500 |
+| M260 (m260)                              | absorber       |   0.350 |    182.857 |             2.017 |           158.678 |
+| M260 (m260)                              | assaulter      |   0.350 |    171.429 |             2.017 |           148.760 |
 | M260 (m260)                              | bastion        |   0.350 |    200.000 |             2.017 |           173.554 |
 | M260 (m260)                              | bladeDancer    |   0.183 |    229.091 |             1.183 |           177.465 |
 | M260 (m260)                              | blinker        |   0.183 |    229.091 |             1.183 |           177.465 |
 | M260 (m260)                              | bombDrone      |   0.100 |    200.000 |             0.767 |           130.435 |
 | M260 (m260)                              | bomber         |   0.183 |    218.182 |             1.183 |           169.014 |
-| M260 (m260)                              | broodMother    |   0.350 |    228.571 |             2.017 |           198.347 |
+| M260 (m260)                              | broodMother    |   0.433 |    184.615 |             2.433 |           164.384 |
 | M260 (m260)                              | caller         |   0.183 |    218.182 |             1.183 |           169.014 |
-| M260 (m260)                              | carapace       |   0.600 |    200.000 |             3.267 |           183.673 |
-| M260 (m260)                              | chainer        |   0.267 |    232.500 |             1.600 |           193.750 |
-| M260 (m260)                              | chimera        |   1.100 |    200.000 |             5.767 |           190.751 |
-| M260 (m260)                              | colossus       |   0.433 |    207.692 |             2.433 |           184.932 |
+| M260 (m260)                              | carapace       |   0.683 |    175.610 |             3.683 |           162.896 |
+| M260 (m260)                              | chainer        |   0.350 |    177.143 |             2.017 |           153.719 |
+| M260 (m260)                              | chimera        |   1.267 |    173.684 |             6.600 |           166.667 |
+| M260 (m260)                              | colossus       |   0.517 |    174.194 |             2.850 |           157.895 |
 | M260 (m260)                              | crawler        |   0.100 |    180.000 |             0.767 |           117.391 |
-| M260 (m260)                              | crusher        |   0.433 |    196.154 |             2.433 |           174.658 |
+| M260 (m260)                              | crusher        |   0.517 |    164.516 |             2.850 |           149.123 |
 | M260 (m260)                              | drone          |   0.100 |    180.000 |             0.767 |           117.391 |
 | M260 (m260)                              | engineer       |   0.267 |    206.250 |             1.600 |           171.875 |
 | M260 (m260)                              | engineerTurret |   0.183 |    218.182 |             1.183 |           169.014 |
-| M260 (m260)                              | executor       |   1.100 |    200.000 |             5.767 |           190.751 |
-| M260 (m260)                              | flamer         |   0.267 |    225.000 |             1.600 |           187.500 |
+| M260 (m260)                              | executor       |   1.267 |    173.684 |             6.600 |           166.667 |
+| M260 (m260)                              | flamer         |   0.350 |    171.429 |             2.017 |           148.760 |
 | M260 (m260)                              | grenadier      |   0.267 |    206.250 |             1.600 |           171.875 |
-| M260 (m260)                              | gunner         |   0.183 |    245.455 |             1.183 |           190.141 |
+| M260 (m260)                              | gunner         |   0.267 |    168.750 |             1.600 |           140.625 |
 | M260 (m260)                              | hacker         |   0.100 |    240.000 |             0.767 |           156.522 |
-| M260 (m260)                              | heavyGunner    |   0.350 |    228.571 |             2.017 |           198.347 |
+| M260 (m260)                              | heavyGunner    |   0.433 |    184.615 |             2.433 |           164.384 |
 | M260 (m260)                              | helixGuard     |   0.433 |    166.154 |             2.433 |           147.945 |
-| M260 (m260)                              | helixMedic     |   0.100 |    320.000 |             0.767 |           208.696 |
-| M260 (m260)                              | hunter         |   0.183 |    261.818 |             1.183 |           202.817 |
+| M260 (m260)                              | helixMedic     |   0.183 |    174.545 |             1.183 |           135.211 |
+| M260 (m260)                              | hunter         |   0.267 |    180.000 |             1.600 |           150.000 |
 | M260 (m260)                              | illusionist    |   0.267 |    206.250 |             1.600 |           171.875 |
 | M260 (m260)                              | jammer         |   0.267 |    206.250 |             1.600 |           171.875 |
-| M260 (m260)                              | laserTurret    |   0.350 |    228.571 |             2.017 |           198.347 |
-| M260 (m260)                              | leaper         |   0.183 |    240.000 |             1.183 |           185.915 |
+| M260 (m260)                              | laserTurret    |   0.433 |    184.615 |             2.433 |           164.384 |
+| M260 (m260)                              | leaper         |   0.267 |    165.000 |             1.600 |           137.500 |
 | M260 (m260)                              | minelayer      |   0.183 |    229.091 |             1.183 |           177.465 |
-| M260 (m260)                              | monk           |   0.183 |    250.909 |             1.183 |           194.366 |
+| M260 (m260)                              | monk           |   0.267 |    172.500 |             1.600 |           143.750 |
 | M260 (m260)                              | mortarman      |   0.267 |    187.500 |             1.600 |           156.250 |
-| M260 (m260)                              | netter         |   0.183 |    261.818 |             1.183 |           202.817 |
-| M260 (m260)                              | pistolero      |   0.100 |    300.000 |             0.767 |           195.652 |
-| M260 (m260)                              | poisoner       |   0.100 |    320.000 |             0.767 |           208.696 |
-| M260 (m260)                              | ram            |   0.517 |    193.548 |             2.850 |           175.439 |
+| M260 (m260)                              | netter         |   0.267 |    180.000 |             1.600 |           150.000 |
+| M260 (m260)                              | pistolero      |   0.183 |    163.636 |             1.183 |           126.761 |
+| M260 (m260)                              | poisoner       |   0.183 |    174.545 |             1.183 |           135.211 |
+| M260 (m260)                              | ram            |   0.600 |    166.667 |             3.267 |           153.061 |
 | M260 (m260)                              | rocketeer      |   0.350 |    200.000 |             2.017 |           173.554 |
-| M260 (m260)                              | rozstrojony    |   0.183 |    245.455 |             1.183 |           190.141 |
-| M260 (m260)                              | sentinelMech   |   1.183 |    190.141 |             6.183 |           181.941 |
+| M260 (m260)                              | rozstrojony    |   0.267 |    168.750 |             1.600 |           140.625 |
+| M260 (m260)                              | sentinelMech   |   1.350 |    166.667 |             7.017 |           160.333 |
 | M260 (m260)                              | shade          |   0.267 |    187.500 |             1.600 |           156.250 |
-| M260 (m260)                              | shieldDrone    |   0.100 |    300.000 |             0.767 |           195.652 |
-| M260 (m260)                              | shielder       |   0.433 |    207.692 |             2.433 |           184.932 |
+| M260 (m260)                              | shieldDrone    |   0.183 |    163.636 |             1.183 |           126.761 |
+| M260 (m260)                              | shielder       |   0.517 |    174.194 |             2.850 |           157.895 |
 | M260 (m260)                              | shotgunner     |   0.267 |    195.000 |             1.600 |           162.500 |
 | M260 (m260)                              | signaler       |   0.183 |    218.182 |             1.183 |           169.014 |
 | M260 (m260)                              | sniper         |   0.183 |    190.909 |             1.183 |           147.887 |
@@ -886,7 +886,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | M260 (m260)                              | swarmNest      |   0.183 |    229.091 |             1.183 |           177.465 |
 | M260 (m260)                              | tunnelRat      |   0.100 |    260.000 |             0.767 |           169.565 |
 | M260 (m260)                              | turret         |   0.350 |    200.000 |             2.017 |           173.554 |
-| M260 (m260)                              | warden         |   0.183 |    245.455 |             1.183 |           190.141 |
+| M260 (m260)                              | warden         |   0.267 |    168.750 |             1.600 |           140.625 |
 | Pistolet (pistol)                        | absorber       |   0.267 |    240.000 |             2.267 |           141.176 |
 | Pistolet (pistol)                        | assaulter      |   0.267 |    225.000 |             2.267 |           132.353 |
 | Pistolet (pistol)                        | bastion        |   0.517 |    135.484 |             4.767 |            73.427 |
@@ -940,59 +940,59 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Pistolet (pistol)                        | tunnelRat      |   0.017 |   1560.000 |             1.017 |           127.869 |
 | Pistolet (pistol)                        | turret         |   0.517 |    135.484 |             4.767 |            73.427 |
 | Pistolet (pistol)                        | warden         |   0.267 |    168.750 |             2.267 |            99.265 |
-| QBZ-195 (qbz195)                         | absorber       |   0.350 |    182.857 |             1.950 |           164.103 |
-| QBZ-195 (qbz195)                         | assaulter      |   0.350 |    171.429 |             1.950 |           153.846 |
-| QBZ-195 (qbz195)                         | bastion        |   0.417 |    168.000 |             2.283 |           153.285 |
-| QBZ-195 (qbz195)                         | bladeDancer    |   0.217 |    193.846 |             1.283 |           163.636 |
-| QBZ-195 (qbz195)                         | blinker        |   0.217 |    193.846 |             1.283 |           163.636 |
+| QBZ-195 (qbz195)                         | absorber       |   0.283 |    225.882 |             1.617 |           197.938 |
+| QBZ-195 (qbz195)                         | assaulter      |   0.283 |    211.765 |             1.617 |           185.567 |
+| QBZ-195 (qbz195)                         | bastion        |   0.283 |    247.059 |             1.617 |           216.495 |
+| QBZ-195 (qbz195)                         | bladeDancer    |   0.150 |    280.000 |             0.950 |           221.053 |
+| QBZ-195 (qbz195)                         | blinker        |   0.150 |    280.000 |             0.950 |           221.053 |
 | QBZ-195 (qbz195)                         | bombDrone      |   0.083 |    240.000 |             0.617 |           162.162 |
-| QBZ-195 (qbz195)                         | bomber         |   0.217 |    184.615 |             1.283 |           155.844 |
-| QBZ-195 (qbz195)                         | broodMother    |   0.483 |    165.517 |             4.050 |            98.765 |
-| QBZ-195 (qbz195)                         | caller         |   0.217 |    184.615 |             1.283 |           155.844 |
-| QBZ-195 (qbz195)                         | carapace       |   0.683 |    175.610 |             5.050 |           118.812 |
-| QBZ-195 (qbz195)                         | chainer        |   0.350 |    177.143 |             1.950 |           158.974 |
-| QBZ-195 (qbz195)                         | chimera        |   1.283 |    171.429 |            12.350 |            89.069 |
-| QBZ-195 (qbz195)                         | colossus       |   0.550 |    163.636 |             4.383 |           102.662 |
+| QBZ-195 (qbz195)                         | bomber         |   0.150 |    266.667 |             0.950 |           210.526 |
+| QBZ-195 (qbz195)                         | broodMother    |   0.350 |    228.571 |             1.950 |           205.128 |
+| QBZ-195 (qbz195)                         | caller         |   0.150 |    266.667 |             0.950 |           210.526 |
+| QBZ-195 (qbz195)                         | carapace       |   0.550 |    218.182 |             4.383 |           136.882 |
+| QBZ-195 (qbz195)                         | chainer        |   0.283 |    218.824 |             1.617 |           191.753 |
+| QBZ-195 (qbz195)                         | chimera        |   1.017 |    216.393 |             9.583 |           114.783 |
+| QBZ-195 (qbz195)                         | colossus       |   0.417 |    216.000 |             2.283 |           197.080 |
 | QBZ-195 (qbz195)                         | crawler        |   0.083 |    216.000 |             0.617 |           145.946 |
-| QBZ-195 (qbz195)                         | crusher        |   0.483 |    175.862 |             4.050 |           104.938 |
+| QBZ-195 (qbz195)                         | crusher        |   0.417 |    204.000 |             2.283 |           186.131 |
 | QBZ-195 (qbz195)                         | drone          |   0.083 |    216.000 |             0.617 |           145.946 |
-| QBZ-195 (qbz195)                         | engineer       |   0.283 |    194.118 |             1.617 |           170.103 |
-| QBZ-195 (qbz195)                         | engineerTurret |   0.217 |    184.615 |             1.283 |           155.844 |
-| QBZ-195 (qbz195)                         | executor       |   1.283 |    171.429 |            12.350 |            89.069 |
-| QBZ-195 (qbz195)                         | flamer         |   0.350 |    171.429 |             1.950 |           153.846 |
-| QBZ-195 (qbz195)                         | grenadier      |   0.283 |    194.118 |             1.617 |           170.103 |
-| QBZ-195 (qbz195)                         | gunner         |   0.283 |    158.824 |             1.617 |           139.175 |
-| QBZ-195 (qbz195)                         | hacker         |   0.150 |    160.000 |             0.950 |           126.316 |
-| QBZ-195 (qbz195)                         | heavyGunner    |   0.483 |    165.517 |             4.050 |            98.765 |
-| QBZ-195 (qbz195)                         | helixGuard     |   0.483 |    148.966 |             4.050 |            88.889 |
+| QBZ-195 (qbz195)                         | engineer       |   0.217 |    253.846 |             1.283 |           214.286 |
+| QBZ-195 (qbz195)                         | engineerTurret |   0.150 |    266.667 |             0.950 |           210.526 |
+| QBZ-195 (qbz195)                         | executor       |   1.017 |    216.393 |             9.583 |           114.783 |
+| QBZ-195 (qbz195)                         | flamer         |   0.283 |    211.765 |             1.617 |           185.567 |
+| QBZ-195 (qbz195)                         | grenadier      |   0.217 |    253.846 |             1.283 |           214.286 |
+| QBZ-195 (qbz195)                         | gunner         |   0.217 |    207.692 |             1.283 |           175.325 |
+| QBZ-195 (qbz195)                         | hacker         |   0.083 |    288.000 |             0.617 |           194.595 |
+| QBZ-195 (qbz195)                         | heavyGunner    |   0.350 |    228.571 |             1.950 |           205.128 |
+| QBZ-195 (qbz195)                         | helixGuard     |   0.350 |    205.714 |             1.950 |           184.615 |
 | QBZ-195 (qbz195)                         | helixMedic     |   0.150 |    213.333 |             0.950 |           168.421 |
-| QBZ-195 (qbz195)                         | hunter         |   0.283 |    169.412 |             1.617 |           148.454 |
-| QBZ-195 (qbz195)                         | illusionist    |   0.283 |    194.118 |             1.617 |           170.103 |
-| QBZ-195 (qbz195)                         | jammer         |   0.283 |    194.118 |             1.617 |           170.103 |
-| QBZ-195 (qbz195)                         | laserTurret    |   0.483 |    165.517 |             4.050 |            98.765 |
+| QBZ-195 (qbz195)                         | hunter         |   0.217 |    221.538 |             1.283 |           187.013 |
+| QBZ-195 (qbz195)                         | illusionist    |   0.217 |    253.846 |             1.283 |           214.286 |
+| QBZ-195 (qbz195)                         | jammer         |   0.217 |    253.846 |             1.283 |           214.286 |
+| QBZ-195 (qbz195)                         | laserTurret    |   0.350 |    228.571 |             1.950 |           205.128 |
 | QBZ-195 (qbz195)                         | leaper         |   0.217 |    203.077 |             1.283 |           171.429 |
-| QBZ-195 (qbz195)                         | minelayer      |   0.217 |    193.846 |             1.283 |           163.636 |
-| QBZ-195 (qbz195)                         | monk           |   0.283 |    162.353 |             1.617 |           142.268 |
-| QBZ-195 (qbz195)                         | mortarman      |   0.283 |    176.471 |             1.617 |           154.639 |
-| QBZ-195 (qbz195)                         | netter         |   0.283 |    169.412 |             1.617 |           148.454 |
+| QBZ-195 (qbz195)                         | minelayer      |   0.150 |    280.000 |             0.950 |           221.053 |
+| QBZ-195 (qbz195)                         | monk           |   0.217 |    212.308 |             1.283 |           179.221 |
+| QBZ-195 (qbz195)                         | mortarman      |   0.217 |    230.769 |             1.283 |           194.805 |
+| QBZ-195 (qbz195)                         | netter         |   0.217 |    221.538 |             1.283 |           187.013 |
 | QBZ-195 (qbz195)                         | pistolero      |   0.150 |    200.000 |             0.950 |           157.895 |
 | QBZ-195 (qbz195)                         | poisoner       |   0.150 |    213.333 |             0.950 |           168.421 |
-| QBZ-195 (qbz195)                         | ram            |   0.617 |    162.162 |             4.717 |           106.007 |
-| QBZ-195 (qbz195)                         | rocketeer      |   0.417 |    168.000 |             2.283 |           153.285 |
-| QBZ-195 (qbz195)                         | rozstrojony    |   0.283 |    158.824 |             1.617 |           139.175 |
-| QBZ-195 (qbz195)                         | sentinelMech   |   1.350 |    166.667 |            12.683 |            88.699 |
-| QBZ-195 (qbz195)                         | shade          |   0.283 |    176.471 |             1.617 |           154.639 |
+| QBZ-195 (qbz195)                         | ram            |   0.483 |    206.897 |             4.050 |           123.457 |
+| QBZ-195 (qbz195)                         | rocketeer      |   0.283 |    247.059 |             1.617 |           216.495 |
+| QBZ-195 (qbz195)                         | rozstrojony    |   0.217 |    207.692 |             1.283 |           175.325 |
+| QBZ-195 (qbz195)                         | sentinelMech   |   1.083 |    207.692 |             9.917 |           113.445 |
+| QBZ-195 (qbz195)                         | shade          |   0.217 |    230.769 |             1.283 |           194.805 |
 | QBZ-195 (qbz195)                         | shieldDrone    |   0.150 |    200.000 |             0.950 |           157.895 |
-| QBZ-195 (qbz195)                         | shielder       |   0.550 |    163.636 |             4.383 |           102.662 |
-| QBZ-195 (qbz195)                         | shotgunner     |   0.283 |    183.529 |             1.617 |           160.825 |
-| QBZ-195 (qbz195)                         | signaler       |   0.217 |    184.615 |             1.283 |           155.844 |
-| QBZ-195 (qbz195)                         | sniper         |   0.217 |    161.538 |             1.283 |           136.364 |
-| QBZ-195 (qbz195)                         | spider         |   0.283 |    194.118 |             1.617 |           170.103 |
-| QBZ-195 (qbz195)                         | spotter        |   0.217 |    175.385 |             1.283 |           148.052 |
-| QBZ-195 (qbz195)                         | swarmNest      |   0.217 |    193.846 |             1.283 |           163.636 |
-| QBZ-195 (qbz195)                         | tunnelRat      |   0.150 |    173.333 |             0.950 |           136.842 |
-| QBZ-195 (qbz195)                         | turret         |   0.417 |    168.000 |             2.283 |           153.285 |
-| QBZ-195 (qbz195)                         | warden         |   0.283 |    158.824 |             1.617 |           139.175 |
+| QBZ-195 (qbz195)                         | shielder       |   0.417 |    216.000 |             2.283 |           197.080 |
+| QBZ-195 (qbz195)                         | shotgunner     |   0.217 |    240.000 |             1.283 |           202.597 |
+| QBZ-195 (qbz195)                         | signaler       |   0.150 |    266.667 |             0.950 |           210.526 |
+| QBZ-195 (qbz195)                         | sniper         |   0.150 |    233.333 |             0.950 |           184.211 |
+| QBZ-195 (qbz195)                         | spider         |   0.217 |    253.846 |             1.283 |           214.286 |
+| QBZ-195 (qbz195)                         | spotter        |   0.150 |    253.333 |             0.950 |           200.000 |
+| QBZ-195 (qbz195)                         | swarmNest      |   0.150 |    280.000 |             0.950 |           221.053 |
+| QBZ-195 (qbz195)                         | tunnelRat      |   0.083 |    312.000 |             0.617 |           210.811 |
+| QBZ-195 (qbz195)                         | turret         |   0.283 |    247.059 |             1.617 |           216.495 |
+| QBZ-195 (qbz195)                         | warden         |   0.217 |    207.692 |             1.283 |           175.325 |
 | Rewolwer (revolver)                      | absorber       |   0.017 |   3840.000 |             2.150 |           148.837 |
 | Rewolwer (revolver)                      | assaulter      |   0.017 |   3600.000 |             2.150 |           139.535 |
 | Rewolwer (revolver)                      | bastion        |   0.017 |   4200.000 |             2.150 |           162.791 |
@@ -1046,50 +1046,50 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Rewolwer (revolver)                      | tunnelRat      |   0.017 |   1560.000 |             2.150 |            60.465 |
 | Rewolwer (revolver)                      | turret         |   0.017 |   4200.000 |             2.150 |           162.791 |
 | Rewolwer (revolver)                      | warden         |   0.017 |   2700.000 |             2.150 |           104.651 |
-| M417N (rifle)                            | absorber       |   0.417 |    153.600 |             2.417 |           132.414 |
-| M417N (rifle)                            | assaulter      |   0.417 |    144.000 |             2.417 |           124.138 |
+| M417N (rifle)                            | absorber       |   0.317 |    202.105 |             1.917 |           166.957 |
+| M417N (rifle)                            | assaulter      |   0.317 |    189.474 |             1.917 |           156.522 |
 | M417N (rifle)                            | bastion        |   0.417 |    168.000 |             2.417 |           144.828 |
 | M417N (rifle)                            | bladeDancer    |   0.217 |    193.846 |             1.417 |           148.235 |
 | M417N (rifle)                            | blinker        |   0.217 |    193.846 |             1.417 |           148.235 |
 | M417N (rifle)                            | bombDrone      |   0.117 |    171.429 |             0.917 |           109.091 |
 | M417N (rifle)                            | bomber         |   0.217 |    184.615 |             1.417 |           141.176 |
-| M417N (rifle)                            | broodMother    |   0.517 |    154.839 |             2.917 |           137.143 |
+| M417N (rifle)                            | broodMother    |   0.417 |    192.000 |             2.417 |           165.517 |
 | M417N (rifle)                            | caller         |   0.217 |    184.615 |             1.417 |           141.176 |
-| M417N (rifle)                            | carapace       |   0.817 |    146.939 |             5.817 |           103.152 |
-| M417N (rifle)                            | chainer        |   0.417 |    148.800 |             2.417 |           128.276 |
-| M417N (rifle)                            | chimera        |   1.517 |    145.055 |            12.117 |            90.784 |
-| M417N (rifle)                            | colossus       |   0.617 |    145.946 |             4.817 |            93.426 |
+| M417N (rifle)                            | carapace       |   0.717 |    167.442 |             5.317 |           112.853 |
+| M417N (rifle)                            | chainer        |   0.317 |    195.789 |             1.917 |           161.739 |
+| M417N (rifle)                            | chimera        |   1.317 |    167.089 |            11.117 |            98.951 |
+| M417N (rifle)                            | colossus       |   0.517 |    174.194 |             2.917 |           154.286 |
 | M417N (rifle)                            | crawler        |   0.117 |    154.286 |             0.917 |            98.182 |
-| M417N (rifle)                            | crusher        |   0.617 |    137.838 |             4.817 |            88.235 |
+| M417N (rifle)                            | crusher        |   0.517 |    164.516 |             2.917 |           145.714 |
 | M417N (rifle)                            | drone          |   0.117 |    154.286 |             0.917 |            98.182 |
 | M417N (rifle)                            | engineer       |   0.317 |    173.684 |             1.917 |           143.478 |
 | M417N (rifle)                            | engineerTurret |   0.217 |    184.615 |             1.417 |           141.176 |
-| M417N (rifle)                            | executor       |   1.517 |    145.055 |            12.117 |            90.784 |
-| M417N (rifle)                            | flamer         |   0.417 |    144.000 |             2.417 |           124.138 |
+| M417N (rifle)                            | executor       |   1.317 |    167.089 |            11.117 |            98.951 |
+| M417N (rifle)                            | flamer         |   0.317 |    189.474 |             1.917 |           156.522 |
 | M417N (rifle)                            | grenadier      |   0.317 |    173.684 |             1.917 |           143.478 |
-| M417N (rifle)                            | gunner         |   0.317 |    142.105 |             1.917 |           117.391 |
+| M417N (rifle)                            | gunner         |   0.217 |    207.692 |             1.417 |           158.824 |
 | M417N (rifle)                            | hacker         |   0.117 |    205.714 |             0.917 |           130.909 |
-| M417N (rifle)                            | heavyGunner    |   0.517 |    154.839 |             2.917 |           137.143 |
-| M417N (rifle)                            | helixGuard     |   0.517 |    139.355 |             2.917 |           123.429 |
-| M417N (rifle)                            | helixMedic     |   0.217 |    147.692 |             1.417 |           112.941 |
-| M417N (rifle)                            | hunter         |   0.317 |    151.579 |             1.917 |           125.217 |
+| M417N (rifle)                            | heavyGunner    |   0.417 |    192.000 |             2.417 |           165.517 |
+| M417N (rifle)                            | helixGuard     |   0.417 |    172.800 |             2.417 |           148.966 |
+| M417N (rifle)                            | helixMedic     |   0.117 |    274.286 |             0.917 |           174.545 |
+| M417N (rifle)                            | hunter         |   0.217 |    221.538 |             1.417 |           169.412 |
 | M417N (rifle)                            | illusionist    |   0.317 |    173.684 |             1.917 |           143.478 |
 | M417N (rifle)                            | jammer         |   0.317 |    173.684 |             1.917 |           143.478 |
-| M417N (rifle)                            | laserTurret    |   0.517 |    154.839 |             2.917 |           137.143 |
-| M417N (rifle)                            | leaper         |   0.317 |    138.947 |             1.917 |           114.783 |
+| M417N (rifle)                            | laserTurret    |   0.417 |    192.000 |             2.417 |           165.517 |
+| M417N (rifle)                            | leaper         |   0.217 |    203.077 |             1.417 |           155.294 |
 | M417N (rifle)                            | minelayer      |   0.217 |    193.846 |             1.417 |           148.235 |
-| M417N (rifle)                            | monk           |   0.317 |    145.263 |             1.917 |           120.000 |
-| M417N (rifle)                            | mortarman      |   0.317 |    157.895 |             1.917 |           130.435 |
-| M417N (rifle)                            | netter         |   0.317 |    151.579 |             1.917 |           125.217 |
-| M417N (rifle)                            | pistolero      |   0.217 |    138.462 |             1.417 |           105.882 |
-| M417N (rifle)                            | poisoner       |   0.217 |    147.692 |             1.417 |           112.941 |
-| M417N (rifle)                            | ram            |   0.717 |    139.535 |             5.317 |            94.044 |
+| M417N (rifle)                            | monk           |   0.217 |    212.308 |             1.417 |           162.353 |
+| M417N (rifle)                            | mortarman      |   0.217 |    230.769 |             1.417 |           176.471 |
+| M417N (rifle)                            | netter         |   0.217 |    221.538 |             1.417 |           169.412 |
+| M417N (rifle)                            | pistolero      |   0.117 |    257.143 |             0.917 |           163.636 |
+| M417N (rifle)                            | poisoner       |   0.117 |    274.286 |             0.917 |           174.545 |
+| M417N (rifle)                            | ram            |   0.517 |    193.548 |             2.917 |           171.429 |
 | M417N (rifle)                            | rocketeer      |   0.417 |    168.000 |             2.417 |           144.828 |
-| M417N (rifle)                            | rozstrojony    |   0.317 |    142.105 |             1.917 |           117.391 |
-| M417N (rifle)                            | sentinelMech   |   1.617 |    139.175 |            14.017 |            80.262 |
-| M417N (rifle)                            | shade          |   0.317 |    157.895 |             1.917 |           130.435 |
-| M417N (rifle)                            | shieldDrone    |   0.217 |    138.462 |             1.417 |           105.882 |
-| M417N (rifle)                            | shielder       |   0.617 |    145.946 |             4.817 |            93.426 |
+| M417N (rifle)                            | rozstrojony    |   0.217 |    207.692 |             1.417 |           158.824 |
+| M417N (rifle)                            | sentinelMech   |   1.317 |    170.886 |            11.117 |           101.199 |
+| M417N (rifle)                            | shade          |   0.217 |    230.769 |             1.417 |           176.471 |
+| M417N (rifle)                            | shieldDrone    |   0.117 |    257.143 |             0.917 |           163.636 |
+| M417N (rifle)                            | shielder       |   0.517 |    174.194 |             2.917 |           154.286 |
 | M417N (rifle)                            | shotgunner     |   0.317 |    164.211 |             1.917 |           135.652 |
 | M417N (rifle)                            | signaler       |   0.217 |    184.615 |             1.417 |           141.176 |
 | M417N (rifle)                            | sniper         |   0.217 |    161.538 |             1.417 |           123.529 |
@@ -1098,7 +1098,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | M417N (rifle)                            | swarmNest      |   0.217 |    193.846 |             1.417 |           148.235 |
 | M417N (rifle)                            | tunnelRat      |   0.117 |    222.857 |             0.917 |           141.818 |
 | M417N (rifle)                            | turret         |   0.417 |    168.000 |             2.417 |           144.828 |
-| M417N (rifle)                            | warden         |   0.317 |    142.105 |             1.917 |           117.391 |
+| M417N (rifle)                            | warden         |   0.217 |    207.692 |             1.417 |           158.824 |
 | SCAR-X (scarX)                           | absorber       |   0.283 |    225.882 |             1.883 |           169.912 |
 | SCAR-X (scarX)                           | assaulter      |   0.283 |    211.765 |             1.883 |           159.292 |
 | SCAR-X (scarX)                           | bastion        |   0.283 |    247.059 |             1.883 |           185.841 |
@@ -1311,59 +1311,59 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Snajperka (sniper)                       | tunnelRat      |   0.017 |   1560.000 |             5.017 |            25.914 |
 | Snajperka (sniper)                       | turret         |   0.017 |   4200.000 |             5.017 |            69.767 |
 | Snajperka (sniper)                       | warden         |   0.017 |   2700.000 |             5.017 |            44.850 |
-| SVD-30 (svd30)                           | absorber       |   0.250 |    256.000 |             2.117 |           151.181 |
-| SVD-30 (svd30)                           | assaulter      |   0.250 |    240.000 |             2.117 |           141.732 |
-| SVD-30 (svd30)                           | bastion        |   0.250 |    280.000 |             2.117 |           165.354 |
-| SVD-30 (svd30)                           | bladeDancer    |   0.017 |   2520.000 |             0.950 |           221.053 |
-| SVD-30 (svd30)                           | blinker        |   0.017 |   2520.000 |             0.950 |           221.053 |
-| SVD-30 (svd30)                           | bombDrone      |   0.017 |   1200.000 |             0.950 |           105.263 |
-| SVD-30 (svd30)                           | bomber         |   0.017 |   2400.000 |             0.950 |           210.526 |
-| SVD-30 (svd30)                           | broodMother    |   0.250 |    320.000 |             2.117 |           188.976 |
-| SVD-30 (svd30)                           | caller         |   0.017 |   2400.000 |             0.950 |           210.526 |
-| SVD-30 (svd30)                           | carapace       |   0.483 |    248.276 |             4.550 |           131.868 |
-| SVD-30 (svd30)                           | chainer        |   0.250 |    248.000 |             2.117 |           146.457 |
-| SVD-30 (svd30)                           | chimera        |   0.717 |    306.977 |             6.983 |           157.518 |
-| SVD-30 (svd30)                           | colossus       |   0.250 |    360.000 |             2.117 |           212.598 |
-| SVD-30 (svd30)                           | crawler        |   0.017 |   1080.000 |             0.950 |            94.737 |
-| SVD-30 (svd30)                           | crusher        |   0.250 |    340.000 |             2.117 |           200.787 |
-| SVD-30 (svd30)                           | drone          |   0.017 |   1080.000 |             0.950 |            94.737 |
-| SVD-30 (svd30)                           | engineer       |   0.017 |   3300.000 |             0.950 |           289.474 |
-| SVD-30 (svd30)                           | engineerTurret |   0.017 |   2400.000 |             0.950 |           210.526 |
-| SVD-30 (svd30)                           | executor       |   0.717 |    306.977 |             6.983 |           157.518 |
-| SVD-30 (svd30)                           | flamer         |   0.250 |    240.000 |             2.117 |           141.732 |
-| SVD-30 (svd30)                           | grenadier      |   0.017 |   3300.000 |             0.950 |           289.474 |
-| SVD-30 (svd30)                           | gunner         |   0.017 |   2700.000 |             0.950 |           236.842 |
-| SVD-30 (svd30)                           | hacker         |   0.017 |   1440.000 |             0.950 |           126.316 |
-| SVD-30 (svd30)                           | heavyGunner    |   0.250 |    320.000 |             2.117 |           188.976 |
-| SVD-30 (svd30)                           | helixGuard     |   0.250 |    288.000 |             2.117 |           170.079 |
-| SVD-30 (svd30)                           | helixMedic     |   0.017 |   1920.000 |             0.950 |           168.421 |
-| SVD-30 (svd30)                           | hunter         |   0.017 |   2880.000 |             0.950 |           252.632 |
-| SVD-30 (svd30)                           | illusionist    |   0.017 |   3300.000 |             0.950 |           289.474 |
-| SVD-30 (svd30)                           | jammer         |   0.017 |   3300.000 |             0.950 |           289.474 |
-| SVD-30 (svd30)                           | laserTurret    |   0.250 |    320.000 |             2.117 |           188.976 |
-| SVD-30 (svd30)                           | leaper         |   0.017 |   2640.000 |             0.950 |           231.579 |
-| SVD-30 (svd30)                           | minelayer      |   0.017 |   2520.000 |             0.950 |           221.053 |
-| SVD-30 (svd30)                           | monk           |   0.017 |   2760.000 |             0.950 |           242.105 |
-| SVD-30 (svd30)                           | mortarman      |   0.017 |   3000.000 |             0.950 |           263.158 |
-| SVD-30 (svd30)                           | netter         |   0.017 |   2880.000 |             0.950 |           252.632 |
-| SVD-30 (svd30)                           | pistolero      |   0.017 |   1800.000 |             0.950 |           157.895 |
-| SVD-30 (svd30)                           | poisoner       |   0.017 |   1920.000 |             0.950 |           168.421 |
-| SVD-30 (svd30)                           | ram            |   0.250 |    400.000 |             2.117 |           236.220 |
-| SVD-30 (svd30)                           | rocketeer      |   0.250 |    280.000 |             2.117 |           165.354 |
-| SVD-30 (svd30)                           | rozstrojony    |   0.017 |   2700.000 |             0.950 |           236.842 |
-| SVD-30 (svd30)                           | sentinelMech   |   0.950 |    236.842 |             8.150 |           138.037 |
-| SVD-30 (svd30)                           | shade          |   0.017 |   3000.000 |             0.950 |           263.158 |
-| SVD-30 (svd30)                           | shieldDrone    |   0.017 |   1800.000 |             0.950 |           157.895 |
-| SVD-30 (svd30)                           | shielder       |   0.250 |    360.000 |             2.117 |           212.598 |
-| SVD-30 (svd30)                           | shotgunner     |   0.017 |   3120.000 |             0.950 |           273.684 |
-| SVD-30 (svd30)                           | signaler       |   0.017 |   2400.000 |             0.950 |           210.526 |
-| SVD-30 (svd30)                           | sniper         |   0.017 |   2100.000 |             0.950 |           184.211 |
-| SVD-30 (svd30)                           | spider         |   0.017 |   3300.000 |             0.950 |           289.474 |
-| SVD-30 (svd30)                           | spotter        |   0.017 |   2280.000 |             0.950 |           200.000 |
-| SVD-30 (svd30)                           | swarmNest      |   0.017 |   2520.000 |             0.950 |           221.053 |
-| SVD-30 (svd30)                           | tunnelRat      |   0.017 |   1560.000 |             0.950 |           136.842 |
-| SVD-30 (svd30)                           | turret         |   0.250 |    280.000 |             2.117 |           165.354 |
-| SVD-30 (svd30)                           | warden         |   0.017 |   2700.000 |             0.950 |           236.842 |
+| SVD-30 (svd30)                           | absorber       |   0.300 |    213.333 |             2.567 |           124.675 |
+| SVD-30 (svd30)                           | assaulter      |   0.300 |    200.000 |             2.567 |           116.883 |
+| SVD-30 (svd30)                           | bastion        |   0.300 |    233.333 |             2.567 |           136.364 |
+| SVD-30 (svd30)                           | bladeDancer    |   0.017 |   2520.000 |             1.150 |           182.609 |
+| SVD-30 (svd30)                           | blinker        |   0.017 |   2520.000 |             1.150 |           182.609 |
+| SVD-30 (svd30)                           | bombDrone      |   0.017 |   1200.000 |             1.150 |            86.957 |
+| SVD-30 (svd30)                           | bomber         |   0.017 |   2400.000 |             1.150 |           173.913 |
+| SVD-30 (svd30)                           | broodMother    |   0.300 |    266.667 |             2.567 |           155.844 |
+| SVD-30 (svd30)                           | caller         |   0.017 |   2400.000 |             1.150 |           173.913 |
+| SVD-30 (svd30)                           | carapace       |   0.583 |    205.714 |             5.200 |           115.385 |
+| SVD-30 (svd30)                           | chainer        |   0.300 |    206.667 |             2.567 |           120.779 |
+| SVD-30 (svd30)                           | chimera        |   1.150 |    191.304 |            10.467 |           105.096 |
+| SVD-30 (svd30)                           | colossus       |   0.300 |    300.000 |             2.567 |           175.325 |
+| SVD-30 (svd30)                           | crawler        |   0.017 |   1080.000 |             1.150 |            78.261 |
+| SVD-30 (svd30)                           | crusher        |   0.300 |    283.333 |             2.567 |           165.584 |
+| SVD-30 (svd30)                           | drone          |   0.017 |   1080.000 |             1.150 |            78.261 |
+| SVD-30 (svd30)                           | engineer       |   0.300 |    183.333 |             2.567 |           107.143 |
+| SVD-30 (svd30)                           | engineerTurret |   0.017 |   2400.000 |             1.150 |           173.913 |
+| SVD-30 (svd30)                           | executor       |   1.150 |    191.304 |            10.467 |           105.096 |
+| SVD-30 (svd30)                           | flamer         |   0.300 |    200.000 |             2.567 |           116.883 |
+| SVD-30 (svd30)                           | grenadier      |   0.300 |    183.333 |             2.567 |           107.143 |
+| SVD-30 (svd30)                           | gunner         |   0.017 |   2700.000 |             1.150 |           195.652 |
+| SVD-30 (svd30)                           | hacker         |   0.017 |   1440.000 |             1.150 |           104.348 |
+| SVD-30 (svd30)                           | heavyGunner    |   0.300 |    266.667 |             2.567 |           155.844 |
+| SVD-30 (svd30)                           | helixGuard     |   0.300 |    240.000 |             2.567 |           140.260 |
+| SVD-30 (svd30)                           | helixMedic     |   0.017 |   1920.000 |             1.150 |           139.130 |
+| SVD-30 (svd30)                           | hunter         |   0.017 |   2880.000 |             1.150 |           208.696 |
+| SVD-30 (svd30)                           | illusionist    |   0.300 |    183.333 |             2.567 |           107.143 |
+| SVD-30 (svd30)                           | jammer         |   0.300 |    183.333 |             2.567 |           107.143 |
+| SVD-30 (svd30)                           | laserTurret    |   0.300 |    266.667 |             2.567 |           155.844 |
+| SVD-30 (svd30)                           | leaper         |   0.017 |   2640.000 |             1.150 |           191.304 |
+| SVD-30 (svd30)                           | minelayer      |   0.017 |   2520.000 |             1.150 |           182.609 |
+| SVD-30 (svd30)                           | monk           |   0.017 |   2760.000 |             1.150 |           200.000 |
+| SVD-30 (svd30)                           | mortarman      |   0.017 |   3000.000 |             1.150 |           217.391 |
+| SVD-30 (svd30)                           | netter         |   0.017 |   2880.000 |             1.150 |           208.696 |
+| SVD-30 (svd30)                           | pistolero      |   0.017 |   1800.000 |             1.150 |           130.435 |
+| SVD-30 (svd30)                           | poisoner       |   0.017 |   1920.000 |             1.150 |           139.130 |
+| SVD-30 (svd30)                           | ram            |   0.300 |    333.333 |             2.567 |           194.805 |
+| SVD-30 (svd30)                           | rocketeer      |   0.300 |    233.333 |             2.567 |           136.364 |
+| SVD-30 (svd30)                           | rozstrojony    |   0.017 |   2700.000 |             1.150 |           195.652 |
+| SVD-30 (svd30)                           | sentinelMech   |   1.150 |    195.652 |            10.467 |           107.484 |
+| SVD-30 (svd30)                           | shade          |   0.017 |   3000.000 |             1.150 |           217.391 |
+| SVD-30 (svd30)                           | shieldDrone    |   0.017 |   1800.000 |             1.150 |           130.435 |
+| SVD-30 (svd30)                           | shielder       |   0.300 |    300.000 |             2.567 |           175.325 |
+| SVD-30 (svd30)                           | shotgunner     |   0.300 |    173.333 |             2.567 |           101.299 |
+| SVD-30 (svd30)                           | signaler       |   0.017 |   2400.000 |             1.150 |           173.913 |
+| SVD-30 (svd30)                           | sniper         |   0.017 |   2100.000 |             1.150 |           152.174 |
+| SVD-30 (svd30)                           | spider         |   0.300 |    183.333 |             2.567 |           107.143 |
+| SVD-30 (svd30)                           | spotter        |   0.017 |   2280.000 |             1.150 |           165.217 |
+| SVD-30 (svd30)                           | swarmNest      |   0.017 |   2520.000 |             1.150 |           182.609 |
+| SVD-30 (svd30)                           | tunnelRat      |   0.017 |   1560.000 |             1.150 |           113.043 |
+| SVD-30 (svd30)                           | turret         |   0.300 |    233.333 |             2.567 |           136.364 |
+| SVD-30 (svd30)                           | warden         |   0.017 |   2700.000 |             1.150 |           195.652 |
 | Błyskawica (chain)                       | absorber       |   0.433 |    147.692 |             3.767 |            84.956 |
 | Błyskawica (chain)                       | assaulter      |   0.017 |   3600.000 |             1.683 |           178.218 |
 | Błyskawica (chain)                       | bastion        |   0.433 |    161.538 |             3.767 |            92.920 |
@@ -1634,50 +1634,50 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 
 | Wróg           | Ostrze paczki (s) | Moc paczki (s) | Strzelec paczki (s) | Mediana (s) | Ostrze / mediana | Moc / mediana | Strzelec / mediana | W przedziale |
 | -------------- | ----------------: | -------------: | ------------------: | ----------: | ---------------: | ------------: | -----------------: | ------------ |
-| absorber       |             3.083 |          2.433 |               2.417 |       2.433 |            1.267 |         1.000 |              0.993 | TAK          |
-| assaulter      |             3.083 |          2.433 |               2.417 |       2.433 |            1.267 |         1.000 |              0.993 | TAK          |
+| absorber       |             3.083 |          2.433 |               1.917 |       2.433 |            1.267 |         1.000 |              0.788 | TAK          |
+| assaulter      |             3.083 |          2.433 |               1.917 |       2.433 |            1.267 |         1.000 |              0.788 | TAK          |
 | bastion        |             3.083 |          5.417 |               2.417 |       3.083 |            1.000 |         1.757 |              0.784 | TAK          |
 | bladeDancer    |             2.083 |          2.433 |               1.417 |       2.083 |            1.000 |         1.168 |              0.680 | TAK          |
 | blinker        |             2.083 |          2.433 |               1.417 |       2.083 |            1.000 |         1.168 |              0.680 | TAK          |
 | bombDrone      |             0.917 |          2.417 |               0.917 |       0.917 |            1.000 |         2.636 |              1.000 | NIE          |
 | bomber         |             1.583 |          2.433 |               1.417 |       1.583 |            1.000 |         1.537 |              0.895 | TAK          |
-| broodMother    |             3.083 |          5.417 |               2.683 |       3.083 |            1.000 |         1.757 |              0.870 | TAK          |
+| broodMother    |             3.083 |          5.417 |               2.417 |       3.083 |            1.000 |         1.757 |              0.784 | TAK          |
 | caller         |             1.583 |          2.433 |               1.417 |       1.583 |            1.000 |         1.537 |              0.895 | TAK          |
 | carapace       |             4.917 |          5.433 |               5.017 |       5.017 |            0.980 |         1.083 |              1.000 | TAK          |
-| chainer        |             3.083 |          2.433 |               2.417 |       2.433 |            1.267 |         1.000 |              0.993 | TAK          |
+| chainer        |             3.083 |          2.433 |               1.917 |       2.433 |            1.267 |         1.000 |              0.788 | TAK          |
 | chimera        |             8.250 |         29.433 |              11.017 |      11.017 |            0.749 |         2.672 |              1.000 | NIE          |
-| colossus       |             3.083 |          5.417 |               4.817 |       4.817 |            0.640 |         1.125 |              1.000 | TAK          |
+| colossus       |             3.083 |          5.417 |               2.917 |       3.083 |            1.000 |         1.757 |              0.946 | TAK          |
 | crawler        |             0.917 |          2.417 |               0.917 |       0.917 |            1.000 |         2.636 |              1.000 | NIE          |
-| crusher        |             3.083 |          5.417 |               4.817 |       4.817 |            0.640 |         1.125 |              1.000 | TAK          |
+| crusher        |             3.083 |          5.417 |               2.917 |       3.083 |            1.000 |         1.757 |              0.946 | TAK          |
 | drone          |             0.917 |          2.417 |               0.917 |       0.917 |            1.000 |         2.636 |              1.000 | NIE          |
 | engineer       |             3.083 |          2.433 |               1.917 |       2.433 |            1.267 |         1.000 |              0.788 | TAK          |
 | engineerTurret |             1.583 |          2.433 |               1.417 |       1.583 |            1.000 |         1.537 |              0.895 | TAK          |
 | executor       |             8.250 |         29.433 |              11.017 |      11.017 |            0.749 |         2.672 |              1.000 | NIE          |
-| flamer         |             3.083 |          2.433 |               2.417 |       2.433 |            1.267 |         1.000 |              0.993 | TAK          |
+| flamer         |             3.083 |          2.433 |               1.917 |       2.433 |            1.267 |         1.000 |              0.788 | TAK          |
 | grenadier      |             3.083 |          2.433 |               1.917 |       2.433 |            1.267 |         1.000 |              0.788 | TAK          |
-| gunner         |             2.083 |          2.433 |               1.917 |       2.083 |            1.000 |         1.168 |              0.920 | TAK          |
+| gunner         |             2.083 |          2.433 |               1.417 |       2.083 |            1.000 |         1.168 |              0.680 | TAK          |
 | hacker         |             0.917 |          2.417 |               0.917 |       0.917 |            1.000 |         2.636 |              1.000 | NIE          |
-| heavyGunner    |             3.083 |          5.417 |               2.683 |       3.083 |            1.000 |         1.757 |              0.870 | TAK          |
-| helixGuard     |             2.083 |          5.417 |               2.683 |       2.683 |            0.776 |         2.019 |              1.000 | NIE          |
-| helixMedic     |             1.583 |          2.417 |               1.417 |       1.583 |            1.000 |         1.526 |              0.895 | TAK          |
-| hunter         |             2.083 |          2.433 |               1.917 |       2.083 |            1.000 |         1.168 |              0.920 | TAK          |
+| heavyGunner    |             3.083 |          5.417 |               2.417 |       3.083 |            1.000 |         1.757 |              0.784 | TAK          |
+| helixGuard     |             2.083 |          5.417 |               2.417 |       2.417 |            0.862 |         2.241 |              1.000 | NIE          |
+| helixMedic     |             1.583 |          2.417 |               0.917 |       1.583 |            1.000 |         1.526 |              0.579 | TAK          |
+| hunter         |             2.083 |          2.433 |               1.417 |       2.083 |            1.000 |         1.168 |              0.680 | TAK          |
 | illusionist    |             3.083 |          2.433 |               1.917 |       2.433 |            1.267 |         1.000 |              0.788 | TAK          |
 | jammer         |             3.083 |          2.433 |               1.917 |       2.433 |            1.267 |         1.000 |              0.788 | TAK          |
-| laserTurret    |             3.083 |          5.417 |               2.683 |       3.083 |            1.000 |         1.757 |              0.870 | TAK          |
-| leaper         |             2.083 |          2.433 |               1.917 |       2.083 |            1.000 |         1.168 |              0.920 | TAK          |
+| laserTurret    |             3.083 |          5.417 |               2.417 |       3.083 |            1.000 |         1.757 |              0.784 | TAK          |
+| leaper         |             2.083 |          2.433 |               1.417 |       2.083 |            1.000 |         1.168 |              0.680 | TAK          |
 | minelayer      |             2.083 |          2.433 |               1.417 |       2.083 |            1.000 |         1.168 |              0.680 | TAK          |
-| monk           |             2.083 |          2.433 |               1.917 |       2.083 |            1.000 |         1.168 |              0.920 | TAK          |
-| mortarman      |             2.083 |          2.433 |               1.917 |       2.083 |            1.000 |         1.168 |              0.920 | TAK          |
-| netter         |             2.083 |          2.433 |               1.917 |       2.083 |            1.000 |         1.168 |              0.920 | TAK          |
-| pistolero      |             1.583 |          2.417 |               1.417 |       1.583 |            1.000 |         1.526 |              0.895 | TAK          |
-| poisoner       |             1.583 |          2.417 |               1.417 |       1.583 |            1.000 |         1.526 |              0.895 | TAK          |
-| ram            |             4.250 |          5.417 |               5.017 |       5.017 |            0.847 |         1.080 |              1.000 | TAK          |
+| monk           |             2.083 |          2.433 |               1.417 |       2.083 |            1.000 |         1.168 |              0.680 | TAK          |
+| mortarman      |             2.083 |          2.433 |               1.417 |       2.083 |            1.000 |         1.168 |              0.680 | TAK          |
+| netter         |             2.083 |          2.433 |               1.417 |       2.083 |            1.000 |         1.168 |              0.680 | TAK          |
+| pistolero      |             1.583 |          2.417 |               0.917 |       1.583 |            1.000 |         1.526 |              0.579 | TAK          |
+| poisoner       |             1.583 |          2.417 |               0.917 |       1.583 |            1.000 |         1.526 |              0.579 | TAK          |
+| ram            |             4.250 |          5.417 |               2.917 |       4.250 |            1.000 |         1.275 |              0.686 | TAK          |
 | rocketeer      |             3.083 |          5.417 |               2.417 |       3.083 |            1.000 |         1.757 |              0.784 | TAK          |
-| rozstrojony    |             2.083 |          2.433 |               1.917 |       2.083 |            1.000 |         1.168 |              0.920 | TAK          |
+| rozstrojony    |             2.083 |          2.433 |               1.417 |       2.083 |            1.000 |         1.168 |              0.680 | TAK          |
 | sentinelMech   |             8.750 |         29.433 |              11.017 |      11.017 |            0.794 |         2.672 |              1.000 | NIE          |
-| shade          |             2.083 |          2.433 |               1.917 |       2.083 |            1.000 |         1.168 |              0.920 | TAK          |
-| shieldDrone    |             1.583 |          2.417 |               1.417 |       1.583 |            1.000 |         1.526 |              0.895 | TAK          |
-| shielder       |             3.083 |          5.417 |               4.817 |       4.817 |            0.640 |         1.125 |              1.000 | TAK          |
+| shade          |             2.083 |          2.433 |               1.417 |       2.083 |            1.000 |         1.168 |              0.680 | TAK          |
+| shieldDrone    |             1.583 |          2.417 |               0.917 |       1.583 |            1.000 |         1.526 |              0.579 | TAK          |
+| shielder       |             3.083 |          5.417 |               2.917 |       3.083 |            1.000 |         1.757 |              0.946 | TAK          |
 | shotgunner     |             3.083 |          2.433 |               1.917 |       2.433 |            1.267 |         1.000 |              0.788 | TAK          |
 | signaler       |             1.583 |          2.433 |               1.417 |       1.583 |            1.000 |         1.537 |              0.895 | TAK          |
 | sniper         |             1.583 |          2.417 |               1.417 |       1.583 |            1.000 |         1.526 |              0.895 | TAK          |
@@ -1686,7 +1686,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | swarmNest      |             2.083 |          2.433 |               1.417 |       2.083 |            1.000 |         1.168 |              0.680 | TAK          |
 | tunnelRat      |             1.583 |          2.417 |               0.917 |       1.583 |            1.000 |         1.526 |              0.579 | TAK          |
 | turret         |             3.083 |          5.417 |               2.417 |       3.083 |            1.000 |         1.757 |              0.784 | TAK          |
-| warden         |             2.083 |          2.433 |               1.917 |       2.083 |            1.000 |         1.168 |              0.920 | TAK          |
+| warden         |             2.083 |          2.433 |               1.417 |       2.083 |            1.000 |         1.168 |              0.680 | TAK          |
 
 | Wróg           | Wybrane ostrze    | Priorytet mocy (oba sloty) | Wybrana broń |
 | -------------- | ----------------- | -------------------------- | ------------ |
@@ -1697,7 +1697,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | blinker        | plasmaBlade:combo | chain → push               | rifle        |
 | bombDrone      | plasmaBlade:combo | chain → push               | rifle        |
 | bomber         | plasmaBlade:combo | chain → push               | rifle        |
-| broodMother    | plasmaBlade:combo | chain → push               | scatter      |
+| broodMother    | plasmaBlade:combo | chain → push               | rifle        |
 | caller         | plasmaBlade:combo | chain → push               | rifle        |
 | carapace       | plasmaBlade:combo | chain → push               | sniper       |
 | chainer        | plasmaBlade:combo | chain → push               | rifle        |
@@ -1713,13 +1713,13 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | grenadier      | plasmaBlade:combo | chain → push               | rifle        |
 | gunner         | plasmaBlade:combo | chain → push               | rifle        |
 | hacker         | plasmaBlade:combo | chain → push               | rifle        |
-| heavyGunner    | plasmaBlade:combo | chain → push               | scatter      |
-| helixGuard     | plasmaBlade:combo | chain → push               | scatter      |
+| heavyGunner    | plasmaBlade:combo | chain → push               | rifle        |
+| helixGuard     | plasmaBlade:combo | chain → push               | rifle        |
 | helixMedic     | plasmaBlade:combo | chain → push               | rifle        |
 | hunter         | plasmaBlade:combo | chain → push               | rifle        |
 | illusionist    | plasmaBlade:combo | chain → push               | rifle        |
 | jammer         | plasmaBlade:combo | chain → push               | rifle        |
-| laserTurret    | plasmaBlade:combo | chain → push               | scatter      |
+| laserTurret    | plasmaBlade:combo | chain → push               | rifle        |
 | leaper         | plasmaBlade:combo | chain → push               | rifle        |
 | minelayer      | plasmaBlade:combo | chain → push               | rifle        |
 | monk           | plasmaBlade:combo | chain → push               | rifle        |
@@ -1727,7 +1727,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | netter         | plasmaBlade:combo | chain → push               | rifle        |
 | pistolero      | plasmaBlade:combo | chain → push               | rifle        |
 | poisoner       | plasmaBlade:combo | chain → push               | rifle        |
-| ram            | plasmaBlade:combo | chain → push               | sniper       |
+| ram            | plasmaBlade:combo | chain → push               | rifle        |
 | rocketeer      | plasmaBlade:combo | chain → push               | rifle        |
 | rozstrojony    | plasmaBlade:combo | chain → push               | rifle        |
 | sentinelMech   | plasmaBlade:combo | chain → push               | scatter      |
@@ -2040,7 +2040,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | scrapMech       |         10.917 |      30.917 |           10.017 |      10.917 |            1.000 |         2.832 |              0.918 | NIE          |
 | securityChief   |          8.417 |      23.717 |            6.267 |       8.417 |            1.000 |         2.818 |              0.745 | NIE          |
 | twin            |         14.417 |      42.917 |           10.017 |      14.417 |            1.000 |         2.977 |              0.695 | NIE          |
-| twin_echo       |          2.750 |       1.267 |            2.517 |       2.517 |            1.093 |         0.503 |              1.000 | TAK          |
+| twin_echo       |          2.750 |       1.267 |            2.217 |       2.217 |            1.241 |         0.571 |              1.000 | TAK          |
 
 | Wróg            | Wybrane ostrze    | Priorytet mocy (oba sloty) | Wybrana broń |
 | --------------- | ----------------- | -------------------------- | ------------ |
@@ -2054,7 +2054,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | scrapMech       | plasmaBlade:combo | chain → push               | sniper       |
 | securityChief   | plasmaBlade:combo | chain → push               | sniper       |
 | twin            | plasmaBlade:combo | chain → push               | sniper       |
-| twin_echo       | plasmaBlade:combo | chain → push               | sniper       |
+| twin_echo       | plasmaBlade:combo | chain → push               | rifle        |
 
 | Narzędzie                                | Boss            | TTK (s) | DPS (HP/s) | Wejścia w fazy (s)                   |
 | ---------------------------------------- | --------------- | ------: | ---------: | ------------------------------------ |
@@ -2069,28 +2069,28 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | ACR-X (acrX)                             | securityChief   |   9.017 |     99.815 | 1 (0.000) → 2 (1.817) → 3 (5.567)    |
 | ACR-X (acrX)                             | twin            |  14.917 |    107.263 | 1 (0.000) → 2 (3.117) → 3 (8.917)    |
 | ACR-X (acrX)                             | twin_echo       |   2.217 |    171.429 | 1 (0.000)                            |
-| AK-94 (ak94)                             | goliat          |  13.917 |    104.192 | 1 (0.000) → 2 (2.517) → 3 (8.117)    |
-| AK-94 (ak94)                             | infernex        |  14.017 |    107.015 | 1 (0.000) → 2 (2.617) → 3 (8.217)    |
-| AK-94 (ak94)                             | kane            |  17.217 |     98.742 | 1 (0.000) → 2 (5.617) → 3 (11.417)   |
-| AK-94 (ak94)                             | lind            |  28.617 |     90.856 | 1 (0.000) → 2 (10.417) → 3 (21.717)  |
-| AK-94 (ak94)                             | orbisDirector   |   8.217 |     87.627 | 1 (0.000) → 2 (1.317) → 3 (5.017)    |
+| AK-94 (ak94)                             | goliat          |  14.417 |    100.578 | 1 (0.000) → 2 (2.517) → 3 (8.417)    |
+| AK-94 (ak94)                             | infernex        |  14.517 |    103.330 | 1 (0.000) → 2 (2.617) → 3 (8.517)    |
+| AK-94 (ak94)                             | kane            |  17.817 |     95.416 | 1 (0.000) → 2 (5.617) → 3 (11.817)   |
+| AK-94 (ak94)                             | lind            |  26.917 |     96.594 | 1 (0.000) → 2 (10.517) → 3 (20.417)  |
+| AK-94 (ak94)                             | orbisDirector   |   8.517 |     84.540 | 1 (0.000) → 2 (1.317) → 3 (5.017)    |
 | AK-94 (ak94)                             | orbisStrikeLead |   5.017 |    136.545 | 1 (0.000)                            |
-| AK-94 (ak94)                             | paragon         |  13.117 |     83.863 | 1 (0.000) → 2 (2.017) → 3 (7.617)    |
-| AK-94 (ak94)                             | scrapMech       |  13.417 |     96.894 | 1 (0.000) → 2 (2.317) → 3 (7.717)    |
-| AK-94 (ak94)                             | securityChief   |   8.517 |    105.675 | 1 (0.000) → 2 (1.617) → 3 (5.617)    |
-| AK-94 (ak94)                             | twin            |  18.917 |     84.581 | 1 (0.000) → 2 (4.217) → 3 (10.717)   |
+| AK-94 (ak94)                             | paragon         |  11.917 |     92.308 | 1 (0.000) → 2 (2.017) → 3 (7.817)    |
+| AK-94 (ak94)                             | scrapMech       |  13.817 |     94.089 | 1 (0.000) → 2 (2.317) → 3 (8.017)    |
+| AK-94 (ak94)                             | securityChief   |   8.917 |    100.935 | 1 (0.000) → 2 (1.617) → 3 (5.617)    |
+| AK-94 (ak94)                             | twin            |  15.017 |    106.548 | 1 (0.000) → 2 (2.817) → 3 (8.617)    |
 | AK-94 (ak94)                             | twin_echo       |   1.917 |    198.261 | 1 (0.000)                            |
-| AR-19 (ar19)                             | goliat          |  20.350 |     71.253 | 1 (0.000) → 2 (4.850) → 3 (13.267)   |
-| AR-19 (ar19)                             | infernex        |  20.683 |     72.522 | 1 (0.000) → 2 (4.933) → 3 (13.433)   |
-| AR-19 (ar19)                             | kane            |  25.850 |     65.764 | 1 (0.000) → 2 (8.017) → 3 (16.850)   |
-| AR-19 (ar19)                             | lind            |  35.683 |     72.863 | 1 (0.000) → 2 (13.517) → 3 (26.433)  |
-| AR-19 (ar19)                             | orbisDirector   |  11.017 |     65.356 | 1 (0.000) → 2 (1.683) → 3 (7.183)    |
-| AR-19 (ar19)                             | orbisStrikeLead |   7.600 |     90.132 | 1 (0.000)                            |
-| AR-19 (ar19)                             | paragon         |  13.850 |     79.422 | 1 (0.000) → 2 (2.683) → 3 (8.267)    |
-| AR-19 (ar19)                             | scrapMech       |  16.933 |     76.772 | 1 (0.000) → 2 (4.350) → 3 (11.017)   |
-| AR-19 (ar19)                             | securityChief   |  13.433 |     66.998 | 1 (0.000) → 2 (2.183) → 3 (7.767)    |
-| AR-19 (ar19)                             | twin            |  22.767 |     70.278 | 1 (0.000) → 2 (5.183) → 3 (13.933)   |
-| AR-19 (ar19)                             | twin_echo       |   2.600 |    146.154 | 1 (0.000)                            |
+| AR-19 (ar19)                             | goliat          |  15.183 |     95.499 | 1 (0.000) → 2 (2.683) → 3 (8.767)    |
+| AR-19 (ar19)                             | infernex        |  15.350 |     97.720 | 1 (0.000) → 2 (2.767) → 3 (8.850)    |
+| AR-19 (ar19)                             | kane            |  19.267 |     88.235 | 1 (0.000) → 2 (5.517) → 3 (12.433)   |
+| AR-19 (ar19)                             | lind            |  26.100 |     99.617 | 1 (0.000) → 2 (9.433) → 3 (19.267)   |
+| AR-19 (ar19)                             | orbisDirector   |   8.683 |     82.917 | 1 (0.000) → 2 (1.350) → 3 (5.100)    |
+| AR-19 (ar19)                             | orbisStrikeLead |   5.183 |    132.154 | 1 (0.000)                            |
+| AR-19 (ar19)                             | paragon         |   9.850 |    111.675 | 1 (0.000) → 2 (2.100) → 3 (6.600)    |
+| AR-19 (ar19)                             | scrapMech       |  12.933 |    100.515 | 1 (0.000) → 2 (2.433) → 3 (8.433)    |
+| AR-19 (ar19)                             | securityChief   |   9.517 |     94.571 | 1 (0.000) → 2 (1.683) → 3 (5.767)    |
+| AR-19 (ar19)                             | twin            |  15.767 |    101.480 | 1 (0.000) → 2 (3.017) → 3 (9.100)    |
+| AR-19 (ar19)                             | twin_echo       |   2.100 |    180.952 | 1 (0.000)                            |
 | Łukomiot (arcCaster)                     | goliat          |  49.767 |     29.136 | 1 (0.000) → 2 (14.767) → 3 (32.267)  |
 | Łukomiot (arcCaster)                     | infernex        |  51.517 |     29.117 | 1 (0.000) → 2 (16.267) → 3 (34.017)  |
 | Łukomiot (arcCaster)                     | kane            |  60.017 |     28.325 | 1 (0.000) → 2 (18.267) → 3 (39.017)  |
@@ -2102,17 +2102,17 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Łukomiot (arcCaster)                     | securityChief   |  58.267 |     15.446 | 1 (0.000) → 2 (9.267) → 3 (21.517)   |
 | Łukomiot (arcCaster)                     | twin            |  55.017 |     29.082 | 1 (0.000) → 2 (16.517) → 3 (35.767)  |
 | Łukomiot (arcCaster)                     | twin_echo       |  11.267 |     33.728 | 1 (0.000)                            |
-| AUG-A9 (augA9)                           | goliat          |  18.417 |     78.733 | 1 (0.000) → 2 (4.617) → 3 (11.517)   |
-| AUG-A9 (augA9)                           | infernex        |  18.717 |     80.142 | 1 (0.000) → 2 (4.717) → 3 (11.717)   |
-| AUG-A9 (augA9)                           | kane            |  24.317 |     69.911 | 1 (0.000) → 2 (7.817) → 3 (15.317)   |
-| AUG-A9 (augA9)                           | lind            |  33.717 |     77.113 | 1 (0.000) → 2 (11.917) → 3 (24.317)  |
-| AUG-A9 (augA9)                           | orbisDirector   |   9.117 |     78.976 | 1 (0.000) → 2 (1.617) → 3 (5.617)    |
-| AUG-A9 (augA9)                           | orbisStrikeLead |   5.917 |    115.775 | 1 (0.000)                            |
-| AUG-A9 (augA9)                           | paragon         |  14.317 |     76.834 | 1 (0.000) → 2 (2.517) → 3 (8.417)    |
-| AUG-A9 (augA9)                           | scrapMech       |  14.817 |     87.739 | 1 (0.000) → 2 (2.817) → 3 (8.617)    |
-| AUG-A9 (augA9)                           | securityChief   |  11.917 |     75.524 | 1 (0.000) → 2 (2.017) → 3 (7.817)    |
-| AUG-A9 (augA9)                           | twin            |  19.017 |     84.137 | 1 (0.000) → 2 (5.017) → 3 (12.317)   |
-| AUG-A9 (augA9)                           | twin_echo       |   2.517 |    150.993 | 1 (0.000)                            |
+| AUG-A9 (augA9)                           | goliat          |  15.183 |     95.499 | 1 (0.000) → 2 (2.683) → 3 (8.767)    |
+| AUG-A9 (augA9)                           | infernex        |  15.350 |     97.720 | 1 (0.000) → 2 (2.767) → 3 (8.850)    |
+| AUG-A9 (augA9)                           | kane            |  19.267 |     88.235 | 1 (0.000) → 2 (5.517) → 3 (12.433)   |
+| AUG-A9 (augA9)                           | lind            |  26.100 |     99.617 | 1 (0.000) → 2 (9.433) → 3 (19.267)   |
+| AUG-A9 (augA9)                           | orbisDirector   |   8.683 |     82.917 | 1 (0.000) → 2 (1.350) → 3 (5.100)    |
+| AUG-A9 (augA9)                           | orbisStrikeLead |   5.183 |    132.154 | 1 (0.000)                            |
+| AUG-A9 (augA9)                           | paragon         |   9.850 |    111.675 | 1 (0.000) → 2 (2.100) → 3 (6.600)    |
+| AUG-A9 (augA9)                           | scrapMech       |  12.933 |    100.515 | 1 (0.000) → 2 (2.433) → 3 (8.433)    |
+| AUG-A9 (augA9)                           | securityChief   |   9.517 |     94.571 | 1 (0.000) → 2 (1.683) → 3 (5.767)    |
+| AUG-A9 (augA9)                           | twin            |  15.767 |    101.480 | 1 (0.000) → 2 (3.017) → 3 (9.100)    |
+| AUG-A9 (augA9)                           | twin_echo       |   2.100 |    180.952 | 1 (0.000)                            |
 | Laser ciągły (beam)                      | goliat          | 104.383 |     13.891 | 1 (0.000) → 2 (34.083) → 3 (69.633)  |
 | Laser ciągły (beam)                      | infernex        | 111.533 |     13.449 | 1 (0.000) → 2 (36.033) → 3 (73.933)  |
 | Laser ciągły (beam)                      | kane            |       ∞ |     12.958 | 1 (0.000) → 2 (43.183) → 3 (85.783)  |
@@ -2168,28 +2168,28 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Granat EMP (emp)                         | securityChief   |       ∞ |      6.333 | 1 (0.000) → 2 (36.767) → 3 (75.767)  |
 | Granat EMP (emp)                         | twin            |       ∞ |      8.367 | 1 (0.000) → 2 (63.767)               |
 | Granat EMP (emp)                         | twin_echo       |  44.267 |      8.584 | 1 (0.000)                            |
-| FAMAS-F3 (famasF3)                       | goliat          |  12.883 |    112.549 | 1 (0.000) → 2 (2.017) → 3 (7.217)    |
-| FAMAS-F3 (famasF3)                       | infernex        |  12.950 |    115.830 | 1 (0.000) → 2 (2.083) → 3 (7.283)    |
-| FAMAS-F3 (famasF3)                       | kane            |  16.117 |    105.481 | 1 (0.000) → 2 (4.450) → 3 (10.450)   |
-| FAMAS-F3 (famasF3)                       | lind            |  22.050 |    117.914 | 1 (0.000) → 2 (8.017) → 3 (16.117)   |
-| FAMAS-F3 (famasF3)                       | orbisDirector   |   7.550 |     95.364 | 1 (0.000) → 2 (1.017) → 3 (4.450)    |
-| FAMAS-F3 (famasF3)                       | orbisStrikeLead |   4.250 |    161.176 | 1 (0.000)                            |
-| FAMAS-F3 (famasF3)                       | paragon         |  10.650 |    103.286 | 1 (0.000) → 2 (1.617) → 3 (6.883)    |
-| FAMAS-F3 (famasF3)                       | scrapMech       |  12.417 |    104.698 | 1 (0.000) → 2 (1.883) → 3 (6.950)    |
-| FAMAS-F3 (famasF3)                       | securityChief   |   7.750 |    116.129 | 1 (0.000) → 2 (1.283) → 3 (4.983)    |
-| FAMAS-F3 (famasF3)                       | twin            |  13.483 |    118.665 | 1 (0.000) → 2 (2.217) → 3 (7.417)    |
-| FAMAS-F3 (famasF3)                       | twin_echo       |   1.550 |    245.161 | 1 (0.000)                            |
-| M260 (m260)                              | goliat          |  11.683 |    124.108 | 1 (0.000) → 2 (2.517) → 3 (5.933)    |
-| M260 (m260)                              | infernex        |  11.933 |    125.698 | 1 (0.000) → 2 (2.600) → 3 (6.100)    |
-| M260 (m260)                              | kane            |  13.767 |    123.487 | 1 (0.000) → 2 (3.600) → 3 (9.850)    |
-| M260 (m260)                              | lind            |  24.850 |    104.628 | 1 (0.000) → 2 (10.017) → 3 (18.017)  |
-| M260 (m260)                              | orbisDirector   |   5.600 |    128.571 | 1 (0.000) → 2 (1.267) → 3 (3.517)    |
-| M260 (m260)                              | orbisStrikeLead |   3.517 |    194.787 | 1 (0.000)                            |
-| M260 (m260)                              | paragon         |  10.017 |    109.817 | 1 (0.000) → 2 (2.017) → 3 (5.017)    |
-| M260 (m260)                              | scrapMech       |  10.683 |    121.685 | 1 (0.000) → 2 (2.267) → 3 (5.350)    |
-| M260 (m260)                              | securityChief   |   6.517 |    138.107 | 1 (0.000) → 2 (1.600) → 3 (4.183)    |
-| M260 (m260)                              | twin            |  12.683 |    126.150 | 1 (0.000) → 2 (2.767) → 3 (6.433)    |
-| M260 (m260)                              | twin_echo       |   1.933 |    196.552 | 1 (0.000)                            |
+| FAMAS-F3 (famasF3)                       | goliat          |  10.783 |    134.467 | 1 (0.000) → 2 (1.617) → 3 (6.817)    |
+| FAMAS-F3 (famasF3)                       | infernex        |  12.350 |    121.457 | 1 (0.000) → 2 (1.683) → 3 (6.883)    |
+| FAMAS-F3 (famasF3)                       | kane            |  15.383 |    110.509 | 1 (0.000) → 2 (3.917) → 3 (9.650)    |
+| FAMAS-F3 (famasF3)                       | lind            |  21.383 |    121.590 | 1 (0.000) → 2 (7.283) → 3 (15.383)   |
+| FAMAS-F3 (famasF3)                       | orbisDirector   |   7.150 |    100.699 | 1 (0.000) → 2 (0.817) → 3 (4.050)    |
+| FAMAS-F3 (famasF3)                       | orbisStrikeLead |   2.283 |    300.000 | 1 (0.000)                            |
+| FAMAS-F3 (famasF3)                       | paragon         |   7.750 |    141.935 | 1 (0.000) → 2 (1.283) → 3 (4.983)    |
+| FAMAS-F3 (famasF3)                       | scrapMech       |   7.950 |    163.522 | 1 (0.000) → 2 (1.617) → 3 (5.183)    |
+| FAMAS-F3 (famasF3)                       | securityChief   |   7.550 |    119.205 | 1 (0.000) → 2 (1.017) → 3 (4.450)    |
+| FAMAS-F3 (famasF3)                       | twin            |  13.083 |    122.293 | 1 (0.000) → 2 (1.817) → 3 (7.017)    |
+| FAMAS-F3 (famasF3)                       | twin_echo       |   1.217 |    312.329 | 1 (0.000)                            |
+| M260 (m260)                              | goliat          |  12.433 |    116.622 | 1 (0.000) → 2 (2.933) → 3 (6.767)    |
+| M260 (m260)                              | infernex        |  12.517 |    119.840 | 1 (0.000) → 2 (3.017) → 3 (6.933)    |
+| M260 (m260)                              | kane            |  17.350 |     97.983 | 1 (0.000) → 2 (4.017) → 3 (10.683)   |
+| M260 (m260)                              | lind            |  26.100 |     99.617 | 1 (0.000) → 2 (10.683) → 3 (19.350)  |
+| M260 (m260)                              | orbisDirector   |   6.100 |    118.033 | 1 (0.000) → 2 (1.433) → 3 (3.850)    |
+| M260 (m260)                              | orbisStrikeLead |   4.017 |    170.539 | 1 (0.000)                            |
+| M260 (m260)                              | paragon         |  10.767 |    102.167 | 1 (0.000) → 2 (2.267) → 3 (5.517)    |
+| M260 (m260)                              | scrapMech       |  11.517 |    112.880 | 1 (0.000) → 2 (2.517) → 3 (5.933)    |
+| M260 (m260)                              | securityChief   |   9.600 |     93.750 | 1 (0.000) → 2 (1.850) → 3 (4.683)    |
+| M260 (m260)                              | twin            |  14.100 |    113.475 | 1 (0.000) → 2 (3.183) → 3 (9.600)    |
+| M260 (m260)                              | twin_echo       |   2.267 |    167.647 | 1 (0.000)                            |
 | Pistolet (pistol)                        | goliat          |  20.267 |     71.546 | 1 (0.000) → 2 (5.017) → 3 (13.267)   |
 | Pistolet (pistol)                        | infernex        |  20.767 |     72.231 | 1 (0.000) → 2 (5.017) → 3 (13.517)   |
 | Pistolet (pistol)                        | kane            |  26.017 |     65.343 | 1 (0.000) → 2 (8.267) → 3 (17.017)   |
@@ -2201,17 +2201,17 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Pistolet (pistol)                        | securityChief   |  13.267 |     67.839 | 1 (0.000) → 2 (2.267) → 3 (7.767)    |
 | Pistolet (pistol)                        | twin            |  23.267 |     68.768 | 1 (0.000) → 2 (5.267) → 3 (14.267)   |
 | Pistolet (pistol)                        | twin_echo       |   2.767 |    137.349 | 1 (0.000)                            |
-| QBZ-195 (qbz195)                         | goliat          |  20.450 |     70.905 | 1 (0.000) → 2 (4.383) → 3 (12.283)   |
-| QBZ-195 (qbz195)                         | infernex        |  20.583 |     72.874 | 1 (0.000) → 2 (4.517) → 3 (12.350)   |
-| QBZ-195 (qbz195)                         | kane            |  23.817 |     71.379 | 1 (0.000) → 2 (7.550) → 3 (15.517)   |
-| QBZ-195 (qbz195)                         | lind            |  35.017 |     74.250 | 1 (0.000) → 2 (12.550) → 3 (26.050)  |
-| QBZ-195 (qbz195)                         | orbisDirector   |  10.383 |     69.342 | 1 (0.000) → 2 (1.483) → 3 (6.683)    |
-| QBZ-195 (qbz195)                         | orbisStrikeLead |   7.017 |     97.625 | 1 (0.000)                            |
-| QBZ-195 (qbz195)                         | paragon         |  12.683 |     86.728 | 1 (0.000) → 2 (2.283) → 3 (7.483)    |
-| QBZ-195 (qbz195)                         | scrapMech       |  15.717 |     82.715 | 1 (0.000) → 2 (3.983) → 3 (10.317)   |
-| QBZ-195 (qbz195)                         | securityChief   |  12.350 |     72.874 | 1 (0.000) → 2 (1.883) → 3 (7.083)    |
-| QBZ-195 (qbz195)                         | twin            |  20.983 |     76.251 | 1 (0.000) → 2 (4.783) → 3 (12.950)   |
-| QBZ-195 (qbz195)                         | twin_echo       |   2.283 |    166.423 | 1 (0.000)                            |
+| QBZ-195 (qbz195)                         | goliat          |  15.783 |     91.869 | 1 (0.000) → 2 (3.783) → 3 (9.917)    |
+| QBZ-195 (qbz195)                         | infernex        |  15.850 |     94.637 | 1 (0.000) → 2 (3.850) → 3 (10.050)   |
+| QBZ-195 (qbz195)                         | kane            |  20.383 |     83.401 | 1 (0.000) → 2 (6.817) → 3 (13.350)   |
+| QBZ-195 (qbz195)                         | lind            |  28.750 |     90.435 | 1 (0.000) → 2 (9.917) → 3 (20.650)   |
+| QBZ-195 (qbz195)                         | orbisDirector   |   7.550 |     95.364 | 1 (0.000) → 2 (1.150) → 3 (4.717)    |
+| QBZ-195 (qbz195)                         | orbisStrikeLead |   4.650 |    147.312 | 1 (0.000)                            |
+| QBZ-195 (qbz195)                         | paragon         |  12.283 |     89.552 | 1 (0.000) → 2 (1.817) → 3 (7.017)    |
+| QBZ-195 (qbz195)                         | scrapMech       |  12.550 |    103.586 | 1 (0.000) → 2 (2.150) → 3 (7.150)    |
+| QBZ-195 (qbz195)                         | securityChief   |  10.383 |     86.677 | 1 (0.000) → 2 (1.483) → 3 (6.683)    |
+| QBZ-195 (qbz195)                         | twin            |  15.983 |    100.104 | 1 (0.000) → 2 (4.050) → 3 (10.450)   |
+| QBZ-195 (qbz195)                         | twin_echo       |   1.817 |    209.174 | 1 (0.000)                            |
 | Rewolwer (revolver)                      | goliat          |  10.050 |    144.279 | 1 (0.000) → 2 (2.683) → 3 (5.883)    |
 | Rewolwer (revolver)                      | infernex        |  10.583 |    141.732 | 1 (0.000) → 2 (2.683) → 3 (6.417)    |
 | Rewolwer (revolver)                      | kane            |  12.617 |    134.742 | 1 (0.000) → 2 (3.217) → 3 (7.917)    |
@@ -2223,17 +2223,17 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Rewolwer (revolver)                      | securityChief   |   6.417 |    140.260 | 1 (0.000) → 2 (1.617) → 3 (4.283)    |
 | Rewolwer (revolver)                      | twin            |  12.083 |    132.414 | 1 (0.000) → 2 (2.683) → 3 (6.417)    |
 | Rewolwer (revolver)                      | twin_echo       |   1.617 |    235.052 | 1 (0.000)                            |
-| M417N (rifle)                            | goliat          |  19.917 |     72.803 | 1 (0.000) → 2 (4.917) → 3 (12.117)   |
-| M417N (rifle)                            | infernex        |  21.017 |     71.372 | 1 (0.000) → 2 (5.017) → 3 (13.717)   |
-| M417N (rifle)                            | kane            |  26.817 |     63.393 | 1 (0.000) → 2 (8.117) → 3 (17.317)   |
-| M417N (rifle)                            | lind            |  39.517 |     65.795 | 1 (0.000) → 2 (16.817) → 3 (29.817)  |
-| M417N (rifle)                            | orbisDirector   |   9.017 |     79.852 | 1 (0.000) → 2 (1.717) → 3 (5.817)    |
-| M417N (rifle)                            | orbisStrikeLead |   7.617 |     89.934 | 1 (0.000)                            |
-| M417N (rifle)                            | paragon         |  14.317 |     76.834 | 1 (0.000) → 2 (2.717) → 3 (8.517)    |
-| M417N (rifle)                            | scrapMech       |  14.717 |     88.335 | 1 (0.000) → 2 (2.917) → 3 (8.717)    |
-| M417N (rifle)                            | securityChief   |  13.717 |     65.614 | 1 (0.000) → 2 (2.217) → 3 (8.017)    |
-| M417N (rifle)                            | twin            |  21.517 |     74.361 | 1 (0.000) → 2 (5.217) → 3 (14.017)   |
-| M417N (rifle)                            | twin_echo       |   2.717 |    139.877 | 1 (0.000)                            |
+| M417N (rifle)                            | goliat          |  14.817 |     97.863 | 1 (0.000) → 2 (2.917) → 3 (8.617)    |
+| M417N (rifle)                            | infernex        |  17.817 |     84.191 | 1 (0.000) → 2 (4.417) → 3 (11.117)   |
+| M417N (rifle)                            | kane            |  18.417 |     92.308 | 1 (0.000) → 2 (6.017) → 3 (12.217)   |
+| M417N (rifle)                            | lind            |  30.817 |     84.370 | 1 (0.000) → 2 (11.217) → 3 (23.117)  |
+| M417N (rifle)                            | orbisDirector   |   8.717 |     82.600 | 1 (0.000) → 2 (1.417) → 3 (5.217)    |
+| M417N (rifle)                            | orbisStrikeLead |   5.417 |    126.462 | 1 (0.000)                            |
+| M417N (rifle)                            | paragon         |  13.717 |     80.194 | 1 (0.000) → 2 (2.217) → 3 (8.017)    |
+| M417N (rifle)                            | scrapMech       |  14.317 |     90.803 | 1 (0.000) → 2 (2.517) → 3 (8.217)    |
+| M417N (rifle)                            | securityChief   |   9.017 |     99.815 | 1 (0.000) → 2 (1.817) → 3 (6.017)    |
+| M417N (rifle)                            | twin            |  18.217 |     87.832 | 1 (0.000) → 2 (4.617) → 3 (11.517)   |
+| M417N (rifle)                            | twin_echo       |   2.217 |    171.429 | 1 (0.000)                            |
 | SCAR-X (scarX)                           | goliat          |  13.883 |    104.442 | 1 (0.000) → 2 (2.550) → 3 (7.950)    |
 | SCAR-X (scarX)                           | infernex        |  16.717 |     89.731 | 1 (0.000) → 2 (4.050) → 3 (10.383)   |
 | SCAR-X (scarX)                           | kane            |  20.217 |     84.089 | 1 (0.000) → 2 (7.017) → 3 (13.750)   |
@@ -2278,17 +2278,17 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Snajperka (sniper)                       | securityChief   |   6.267 |    143.617 | 1 (0.000) → 2 (1.267) → 3 (3.767)    |
 | Snajperka (sniper)                       | twin            |  10.017 |    159.734 | 1 (0.000) → 2 (2.517) → 3 (6.267)    |
 | Snajperka (sniper)                       | twin_echo       |   2.517 |    150.993 | 1 (0.000)                            |
-| SVD-30 (svd30)                           | goliat          |  12.783 |    113.429 | 1 (0.000) → 2 (1.883) → 3 (7.217)    |
-| SVD-30 (svd30)                           | infernex        |  12.783 |    117.340 | 1 (0.000) → 2 (2.117) → 3 (7.217)    |
-| SVD-30 (svd30)                           | kane            |  16.383 |    103.764 | 1 (0.000) → 2 (4.317) → 3 (10.350)   |
-| SVD-30 (svd30)                           | lind            |  22.417 |    115.985 | 1 (0.000) → 2 (7.917) → 3 (16.150)   |
-| SVD-30 (svd30)                           | orbisDirector   |   7.450 |     96.644 | 1 (0.000) → 2 (0.950) → 3 (4.317)    |
-| SVD-30 (svd30)                           | orbisStrikeLead |   4.083 |    167.755 | 1 (0.000)                            |
-| SVD-30 (svd30)                           | paragon         |   8.150 |    134.969 | 1 (0.000) → 2 (1.417) → 3 (5.250)    |
-| SVD-30 (svd30)                           | scrapMech       |  11.050 |    117.647 | 1 (0.000) → 2 (1.883) → 3 (6.983)    |
-| SVD-30 (svd30)                           | securityChief   |   7.917 |    113.684 | 1 (0.000) → 2 (1.183) → 3 (4.783)    |
-| SVD-30 (svd30)                           | twin            |  13.717 |    116.646 | 1 (0.000) → 2 (2.117) → 3 (7.450)    |
-| SVD-30 (svd30)                           | twin_echo       |   1.417 |    268.235 | 1 (0.000)                            |
+| SVD-30 (svd30)                           | goliat          |  13.950 |    103.943 | 1 (0.000) → 2 (2.567) → 3 (8.117)    |
+| SVD-30 (svd30)                           | infernex        |  13.950 |    107.527 | 1 (0.000) → 2 (2.850) → 3 (8.117)    |
+| SVD-30 (svd30)                           | kane            |  17.433 |     97.514 | 1 (0.000) → 2 (5.483) → 3 (11.600)   |
+| SVD-30 (svd30)                           | lind            |  28.250 |     92.035 | 1 (0.000) → 2 (10.467) → 3 (20.350)  |
+| SVD-30 (svd30)                           | orbisDirector   |   8.400 |     85.714 | 1 (0.000) → 2 (1.433) → 3 (5.200)    |
+| SVD-30 (svd30)                           | orbisStrikeLead |   4.917 |    139.322 | 1 (0.000)                            |
+| SVD-30 (svd30)                           | paragon         |  11.600 |     94.828 | 1 (0.000) → 2 (2.000) → 3 (7.550)    |
+| SVD-30 (svd30)                           | scrapMech       |  13.383 |     97.136 | 1 (0.000) → 2 (2.283) → 3 (7.833)    |
+| SVD-30 (svd30)                           | securityChief   |   8.683 |    103.647 | 1 (0.000) → 2 (1.717) → 3 (5.767)    |
+| SVD-30 (svd30)                           | twin            |  16.017 |     99.896 | 1 (0.000) → 2 (2.850) → 3 (8.400)    |
+| SVD-30 (svd30)                           | twin_echo       |   2.000 |    190.000 | 1 (0.000)                            |
 | Błyskawica (chain)                       | goliat          |  34.983 |     41.448 | 1 (0.000) → 2 (2.517) → 3 (18.183)   |
 | Błyskawica (chain)                       | infernex        |  34.983 |     42.878 | 1 (0.000) → 2 (2.517) → 3 (18.183)   |
 | Błyskawica (chain)                       | kane            |  42.183 |     40.300 | 1 (0.000) → 2 (3.767) → 3 (22.983)   |
@@ -2359,7 +2359,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | scrapMech       |         10.917 |      31.833 |           10.017 |      10.917 |            1.000 |         2.916 |              0.918 | NIE          |
 | securityChief   |          8.417 |      22.233 |            6.267 |       8.417 |            1.000 |         2.642 |              0.745 | NIE          |
 | twin            |         14.417 |      53.433 |           10.017 |      14.417 |            1.000 |         3.706 |              0.695 | NIE          |
-| twin_echo       |          2.750 |       3.033 |            2.517 |       2.750 |            1.000 |         1.103 |              0.915 | TAK          |
+| twin_echo       |          2.750 |       3.033 |            2.217 |       2.750 |            1.000 |         1.103 |              0.806 | TAK          |
 
 | Wróg            | Wybrane ostrze    | Priorytet mocy (oba sloty) | Wybrana broń |
 | --------------- | ----------------- | -------------------------- | ------------ |
@@ -2373,7 +2373,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | scrapMech       | plasmaBlade:combo | chain → push               | sniper       |
 | securityChief   | plasmaBlade:combo | chain → push               | sniper       |
 | twin            | plasmaBlade:combo | chain → push               | sniper       |
-| twin_echo       | plasmaBlade:combo | chain → push               | sniper       |
+| twin_echo       | plasmaBlade:combo | chain → push               | rifle        |
 
 | Narzędzie                                | Boss            | TTK (s) | DPS (HP/s) | Wejścia w fazy (s)                   |
 | ---------------------------------------- | --------------- | ------: | ---------: | ------------------------------------ |
@@ -2388,28 +2388,28 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | ACR-X (acrX)                             | securityChief   |   9.017 |     99.815 | 1 (0.000) → 2 (1.817) → 3 (5.567)    |
 | ACR-X (acrX)                             | twin            |  14.917 |    107.263 | 1 (0.000) → 2 (3.117) → 3 (8.917)    |
 | ACR-X (acrX)                             | twin_echo       |   2.217 |    171.429 | 1 (0.000)                            |
-| AK-94 (ak94)                             | goliat          |  13.917 |    104.192 | 1 (0.000) → 2 (2.517) → 3 (8.117)    |
-| AK-94 (ak94)                             | infernex        |  14.017 |    107.015 | 1 (0.000) → 2 (2.617) → 3 (8.217)    |
-| AK-94 (ak94)                             | kane            |  17.217 |     98.742 | 1 (0.000) → 2 (5.617) → 3 (11.417)   |
-| AK-94 (ak94)                             | lind            |  28.617 |     90.856 | 1 (0.000) → 2 (10.417) → 3 (21.717)  |
-| AK-94 (ak94)                             | orbisDirector   |   8.217 |     87.627 | 1 (0.000) → 2 (1.317) → 3 (5.017)    |
+| AK-94 (ak94)                             | goliat          |  14.417 |    100.578 | 1 (0.000) → 2 (2.517) → 3 (8.417)    |
+| AK-94 (ak94)                             | infernex        |  14.517 |    103.330 | 1 (0.000) → 2 (2.617) → 3 (8.517)    |
+| AK-94 (ak94)                             | kane            |  17.817 |     95.416 | 1 (0.000) → 2 (5.617) → 3 (11.817)   |
+| AK-94 (ak94)                             | lind            |  26.917 |     96.594 | 1 (0.000) → 2 (10.517) → 3 (20.417)  |
+| AK-94 (ak94)                             | orbisDirector   |   8.517 |     84.540 | 1 (0.000) → 2 (1.317) → 3 (5.017)    |
 | AK-94 (ak94)                             | orbisStrikeLead |   5.017 |    136.545 | 1 (0.000)                            |
-| AK-94 (ak94)                             | paragon         |  13.117 |     83.863 | 1 (0.000) → 2 (2.017) → 3 (7.617)    |
-| AK-94 (ak94)                             | scrapMech       |  13.417 |     96.894 | 1 (0.000) → 2 (2.317) → 3 (7.717)    |
-| AK-94 (ak94)                             | securityChief   |   8.517 |    105.675 | 1 (0.000) → 2 (1.617) → 3 (5.617)    |
-| AK-94 (ak94)                             | twin            |  18.917 |     84.581 | 1 (0.000) → 2 (4.217) → 3 (10.717)   |
+| AK-94 (ak94)                             | paragon         |  11.917 |     92.308 | 1 (0.000) → 2 (2.017) → 3 (7.817)    |
+| AK-94 (ak94)                             | scrapMech       |  13.817 |     94.089 | 1 (0.000) → 2 (2.317) → 3 (8.017)    |
+| AK-94 (ak94)                             | securityChief   |   8.917 |    100.935 | 1 (0.000) → 2 (1.617) → 3 (5.617)    |
+| AK-94 (ak94)                             | twin            |  15.017 |    106.548 | 1 (0.000) → 2 (2.817) → 3 (8.617)    |
 | AK-94 (ak94)                             | twin_echo       |   1.917 |    198.261 | 1 (0.000)                            |
-| AR-19 (ar19)                             | goliat          |  20.350 |     71.253 | 1 (0.000) → 2 (4.850) → 3 (13.267)   |
-| AR-19 (ar19)                             | infernex        |  20.683 |     72.522 | 1 (0.000) → 2 (4.933) → 3 (13.433)   |
-| AR-19 (ar19)                             | kane            |  25.850 |     65.764 | 1 (0.000) → 2 (8.017) → 3 (16.850)   |
-| AR-19 (ar19)                             | lind            |  35.683 |     72.863 | 1 (0.000) → 2 (13.517) → 3 (26.433)  |
-| AR-19 (ar19)                             | orbisDirector   |  11.017 |     65.356 | 1 (0.000) → 2 (1.683) → 3 (7.183)    |
-| AR-19 (ar19)                             | orbisStrikeLead |   7.600 |     90.132 | 1 (0.000)                            |
-| AR-19 (ar19)                             | paragon         |  13.850 |     79.422 | 1 (0.000) → 2 (2.683) → 3 (8.267)    |
-| AR-19 (ar19)                             | scrapMech       |  16.933 |     76.772 | 1 (0.000) → 2 (4.350) → 3 (11.017)   |
-| AR-19 (ar19)                             | securityChief   |  13.433 |     66.998 | 1 (0.000) → 2 (2.183) → 3 (7.767)    |
-| AR-19 (ar19)                             | twin            |  22.767 |     70.278 | 1 (0.000) → 2 (5.183) → 3 (13.933)   |
-| AR-19 (ar19)                             | twin_echo       |   2.600 |    146.154 | 1 (0.000)                            |
+| AR-19 (ar19)                             | goliat          |  15.183 |     95.499 | 1 (0.000) → 2 (2.683) → 3 (8.767)    |
+| AR-19 (ar19)                             | infernex        |  15.350 |     97.720 | 1 (0.000) → 2 (2.767) → 3 (8.850)    |
+| AR-19 (ar19)                             | kane            |  19.267 |     88.235 | 1 (0.000) → 2 (5.517) → 3 (12.433)   |
+| AR-19 (ar19)                             | lind            |  26.100 |     99.617 | 1 (0.000) → 2 (9.433) → 3 (19.267)   |
+| AR-19 (ar19)                             | orbisDirector   |   8.683 |     82.917 | 1 (0.000) → 2 (1.350) → 3 (5.100)    |
+| AR-19 (ar19)                             | orbisStrikeLead |   5.183 |    132.154 | 1 (0.000)                            |
+| AR-19 (ar19)                             | paragon         |   9.850 |    111.675 | 1 (0.000) → 2 (2.100) → 3 (6.600)    |
+| AR-19 (ar19)                             | scrapMech       |  12.933 |    100.515 | 1 (0.000) → 2 (2.433) → 3 (8.433)    |
+| AR-19 (ar19)                             | securityChief   |   9.517 |     94.571 | 1 (0.000) → 2 (1.683) → 3 (5.767)    |
+| AR-19 (ar19)                             | twin            |  15.767 |    101.480 | 1 (0.000) → 2 (3.017) → 3 (9.100)    |
+| AR-19 (ar19)                             | twin_echo       |   2.100 |    180.952 | 1 (0.000)                            |
 | Łukomiot (arcCaster)                     | goliat          |  49.767 |     29.136 | 1 (0.000) → 2 (14.767) → 3 (32.267)  |
 | Łukomiot (arcCaster)                     | infernex        |  51.517 |     29.117 | 1 (0.000) → 2 (16.267) → 3 (34.017)  |
 | Łukomiot (arcCaster)                     | kane            |  60.017 |     28.325 | 1 (0.000) → 2 (18.267) → 3 (39.017)  |
@@ -2421,17 +2421,17 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Łukomiot (arcCaster)                     | securityChief   |  58.267 |     15.446 | 1 (0.000) → 2 (9.267) → 3 (21.517)   |
 | Łukomiot (arcCaster)                     | twin            |  55.017 |     29.082 | 1 (0.000) → 2 (16.517) → 3 (35.767)  |
 | Łukomiot (arcCaster)                     | twin_echo       |  11.267 |     33.728 | 1 (0.000)                            |
-| AUG-A9 (augA9)                           | goliat          |  18.417 |     78.733 | 1 (0.000) → 2 (4.617) → 3 (11.517)   |
-| AUG-A9 (augA9)                           | infernex        |  18.717 |     80.142 | 1 (0.000) → 2 (4.717) → 3 (11.717)   |
-| AUG-A9 (augA9)                           | kane            |  24.317 |     69.911 | 1 (0.000) → 2 (7.817) → 3 (15.317)   |
-| AUG-A9 (augA9)                           | lind            |  33.717 |     77.113 | 1 (0.000) → 2 (11.917) → 3 (24.317)  |
-| AUG-A9 (augA9)                           | orbisDirector   |   9.117 |     78.976 | 1 (0.000) → 2 (1.617) → 3 (5.617)    |
-| AUG-A9 (augA9)                           | orbisStrikeLead |   5.917 |    115.775 | 1 (0.000)                            |
-| AUG-A9 (augA9)                           | paragon         |  14.317 |     76.834 | 1 (0.000) → 2 (2.517) → 3 (8.417)    |
-| AUG-A9 (augA9)                           | scrapMech       |  14.817 |     87.739 | 1 (0.000) → 2 (2.817) → 3 (8.617)    |
-| AUG-A9 (augA9)                           | securityChief   |  11.917 |     75.524 | 1 (0.000) → 2 (2.017) → 3 (7.817)    |
-| AUG-A9 (augA9)                           | twin            |  19.017 |     84.137 | 1 (0.000) → 2 (5.017) → 3 (12.317)   |
-| AUG-A9 (augA9)                           | twin_echo       |   2.517 |    150.993 | 1 (0.000)                            |
+| AUG-A9 (augA9)                           | goliat          |  15.183 |     95.499 | 1 (0.000) → 2 (2.683) → 3 (8.767)    |
+| AUG-A9 (augA9)                           | infernex        |  15.350 |     97.720 | 1 (0.000) → 2 (2.767) → 3 (8.850)    |
+| AUG-A9 (augA9)                           | kane            |  19.267 |     88.235 | 1 (0.000) → 2 (5.517) → 3 (12.433)   |
+| AUG-A9 (augA9)                           | lind            |  26.100 |     99.617 | 1 (0.000) → 2 (9.433) → 3 (19.267)   |
+| AUG-A9 (augA9)                           | orbisDirector   |   8.683 |     82.917 | 1 (0.000) → 2 (1.350) → 3 (5.100)    |
+| AUG-A9 (augA9)                           | orbisStrikeLead |   5.183 |    132.154 | 1 (0.000)                            |
+| AUG-A9 (augA9)                           | paragon         |   9.850 |    111.675 | 1 (0.000) → 2 (2.100) → 3 (6.600)    |
+| AUG-A9 (augA9)                           | scrapMech       |  12.933 |    100.515 | 1 (0.000) → 2 (2.433) → 3 (8.433)    |
+| AUG-A9 (augA9)                           | securityChief   |   9.517 |     94.571 | 1 (0.000) → 2 (1.683) → 3 (5.767)    |
+| AUG-A9 (augA9)                           | twin            |  15.767 |    101.480 | 1 (0.000) → 2 (3.017) → 3 (9.100)    |
+| AUG-A9 (augA9)                           | twin_echo       |   2.100 |    180.952 | 1 (0.000)                            |
 | Laser ciągły (beam)                      | goliat          | 104.383 |     13.891 | 1 (0.000) → 2 (34.083) → 3 (69.633)  |
 | Laser ciągły (beam)                      | infernex        | 111.533 |     13.449 | 1 (0.000) → 2 (36.033) → 3 (73.933)  |
 | Laser ciągły (beam)                      | kane            |       ∞ |     12.958 | 1 (0.000) → 2 (43.183) → 3 (85.783)  |
@@ -2487,28 +2487,28 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Granat EMP (emp)                         | securityChief   |       ∞ |      6.333 | 1 (0.000) → 2 (36.767) → 3 (75.767)  |
 | Granat EMP (emp)                         | twin            |       ∞ |      8.367 | 1 (0.000) → 2 (63.767)               |
 | Granat EMP (emp)                         | twin_echo       |  44.267 |      8.584 | 1 (0.000)                            |
-| FAMAS-F3 (famasF3)                       | goliat          |  12.883 |    112.549 | 1 (0.000) → 2 (2.017) → 3 (7.217)    |
-| FAMAS-F3 (famasF3)                       | infernex        |  12.950 |    115.830 | 1 (0.000) → 2 (2.083) → 3 (7.283)    |
-| FAMAS-F3 (famasF3)                       | kane            |  16.117 |    105.481 | 1 (0.000) → 2 (4.450) → 3 (10.450)   |
-| FAMAS-F3 (famasF3)                       | lind            |  22.050 |    117.914 | 1 (0.000) → 2 (8.017) → 3 (16.117)   |
-| FAMAS-F3 (famasF3)                       | orbisDirector   |   7.550 |     95.364 | 1 (0.000) → 2 (1.017) → 3 (4.450)    |
-| FAMAS-F3 (famasF3)                       | orbisStrikeLead |   4.250 |    161.176 | 1 (0.000)                            |
-| FAMAS-F3 (famasF3)                       | paragon         |  10.650 |    103.286 | 1 (0.000) → 2 (1.617) → 3 (6.883)    |
-| FAMAS-F3 (famasF3)                       | scrapMech       |  12.417 |    104.698 | 1 (0.000) → 2 (1.883) → 3 (6.950)    |
-| FAMAS-F3 (famasF3)                       | securityChief   |   7.750 |    116.129 | 1 (0.000) → 2 (1.283) → 3 (4.983)    |
-| FAMAS-F3 (famasF3)                       | twin            |  13.483 |    118.665 | 1 (0.000) → 2 (2.217) → 3 (7.417)    |
-| FAMAS-F3 (famasF3)                       | twin_echo       |   1.550 |    245.161 | 1 (0.000)                            |
-| M260 (m260)                              | goliat          |  11.683 |    124.108 | 1 (0.000) → 2 (2.517) → 3 (5.933)    |
-| M260 (m260)                              | infernex        |  11.933 |    125.698 | 1 (0.000) → 2 (2.600) → 3 (6.100)    |
-| M260 (m260)                              | kane            |  13.767 |    123.487 | 1 (0.000) → 2 (3.600) → 3 (9.850)    |
-| M260 (m260)                              | lind            |  24.850 |    104.628 | 1 (0.000) → 2 (10.017) → 3 (18.017)  |
-| M260 (m260)                              | orbisDirector   |   5.600 |    128.571 | 1 (0.000) → 2 (1.267) → 3 (3.517)    |
-| M260 (m260)                              | orbisStrikeLead |   3.517 |    194.787 | 1 (0.000)                            |
-| M260 (m260)                              | paragon         |  10.017 |    109.817 | 1 (0.000) → 2 (2.017) → 3 (5.017)    |
-| M260 (m260)                              | scrapMech       |  10.683 |    121.685 | 1 (0.000) → 2 (2.267) → 3 (5.350)    |
-| M260 (m260)                              | securityChief   |   6.517 |    138.107 | 1 (0.000) → 2 (1.600) → 3 (4.183)    |
-| M260 (m260)                              | twin            |  12.683 |    126.150 | 1 (0.000) → 2 (2.767) → 3 (6.433)    |
-| M260 (m260)                              | twin_echo       |   1.933 |    196.552 | 1 (0.000)                            |
+| FAMAS-F3 (famasF3)                       | goliat          |  10.783 |    134.467 | 1 (0.000) → 2 (1.617) → 3 (6.817)    |
+| FAMAS-F3 (famasF3)                       | infernex        |  12.350 |    121.457 | 1 (0.000) → 2 (1.683) → 3 (6.883)    |
+| FAMAS-F3 (famasF3)                       | kane            |  15.383 |    110.509 | 1 (0.000) → 2 (3.917) → 3 (9.650)    |
+| FAMAS-F3 (famasF3)                       | lind            |  21.383 |    121.590 | 1 (0.000) → 2 (7.283) → 3 (15.383)   |
+| FAMAS-F3 (famasF3)                       | orbisDirector   |   7.150 |    100.699 | 1 (0.000) → 2 (0.817) → 3 (4.050)    |
+| FAMAS-F3 (famasF3)                       | orbisStrikeLead |   2.283 |    300.000 | 1 (0.000)                            |
+| FAMAS-F3 (famasF3)                       | paragon         |   7.750 |    141.935 | 1 (0.000) → 2 (1.283) → 3 (4.983)    |
+| FAMAS-F3 (famasF3)                       | scrapMech       |   7.950 |    163.522 | 1 (0.000) → 2 (1.617) → 3 (5.183)    |
+| FAMAS-F3 (famasF3)                       | securityChief   |   7.550 |    119.205 | 1 (0.000) → 2 (1.017) → 3 (4.450)    |
+| FAMAS-F3 (famasF3)                       | twin            |  13.083 |    122.293 | 1 (0.000) → 2 (1.817) → 3 (7.017)    |
+| FAMAS-F3 (famasF3)                       | twin_echo       |   1.217 |    312.329 | 1 (0.000)                            |
+| M260 (m260)                              | goliat          |  12.433 |    116.622 | 1 (0.000) → 2 (2.933) → 3 (6.767)    |
+| M260 (m260)                              | infernex        |  12.517 |    119.840 | 1 (0.000) → 2 (3.017) → 3 (6.933)    |
+| M260 (m260)                              | kane            |  17.350 |     97.983 | 1 (0.000) → 2 (4.017) → 3 (10.683)   |
+| M260 (m260)                              | lind            |  26.100 |     99.617 | 1 (0.000) → 2 (10.683) → 3 (19.350)  |
+| M260 (m260)                              | orbisDirector   |   6.100 |    118.033 | 1 (0.000) → 2 (1.433) → 3 (3.850)    |
+| M260 (m260)                              | orbisStrikeLead |   4.017 |    170.539 | 1 (0.000)                            |
+| M260 (m260)                              | paragon         |  10.767 |    102.167 | 1 (0.000) → 2 (2.267) → 3 (5.517)    |
+| M260 (m260)                              | scrapMech       |  11.517 |    112.880 | 1 (0.000) → 2 (2.517) → 3 (5.933)    |
+| M260 (m260)                              | securityChief   |   9.600 |     93.750 | 1 (0.000) → 2 (1.850) → 3 (4.683)    |
+| M260 (m260)                              | twin            |  14.100 |    113.475 | 1 (0.000) → 2 (3.183) → 3 (9.600)    |
+| M260 (m260)                              | twin_echo       |   2.267 |    167.647 | 1 (0.000)                            |
 | Pistolet (pistol)                        | goliat          |  20.267 |     71.546 | 1 (0.000) → 2 (5.017) → 3 (13.267)   |
 | Pistolet (pistol)                        | infernex        |  20.767 |     72.231 | 1 (0.000) → 2 (5.017) → 3 (13.517)   |
 | Pistolet (pistol)                        | kane            |  26.017 |     65.343 | 1 (0.000) → 2 (8.267) → 3 (17.017)   |
@@ -2520,17 +2520,17 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Pistolet (pistol)                        | securityChief   |  13.267 |     67.839 | 1 (0.000) → 2 (2.267) → 3 (7.767)    |
 | Pistolet (pistol)                        | twin            |  23.267 |     68.768 | 1 (0.000) → 2 (5.267) → 3 (14.267)   |
 | Pistolet (pistol)                        | twin_echo       |   2.767 |    137.349 | 1 (0.000)                            |
-| QBZ-195 (qbz195)                         | goliat          |  20.450 |     70.905 | 1 (0.000) → 2 (4.383) → 3 (12.283)   |
-| QBZ-195 (qbz195)                         | infernex        |  20.583 |     72.874 | 1 (0.000) → 2 (4.517) → 3 (12.350)   |
-| QBZ-195 (qbz195)                         | kane            |  23.817 |     71.379 | 1 (0.000) → 2 (7.550) → 3 (15.517)   |
-| QBZ-195 (qbz195)                         | lind            |  35.017 |     74.250 | 1 (0.000) → 2 (12.550) → 3 (26.050)  |
-| QBZ-195 (qbz195)                         | orbisDirector   |  10.383 |     69.342 | 1 (0.000) → 2 (1.483) → 3 (6.683)    |
-| QBZ-195 (qbz195)                         | orbisStrikeLead |   7.017 |     97.625 | 1 (0.000)                            |
-| QBZ-195 (qbz195)                         | paragon         |  12.683 |     86.728 | 1 (0.000) → 2 (2.283) → 3 (7.483)    |
-| QBZ-195 (qbz195)                         | scrapMech       |  15.717 |     82.715 | 1 (0.000) → 2 (3.983) → 3 (10.317)   |
-| QBZ-195 (qbz195)                         | securityChief   |  12.350 |     72.874 | 1 (0.000) → 2 (1.883) → 3 (7.083)    |
-| QBZ-195 (qbz195)                         | twin            |  20.983 |     76.251 | 1 (0.000) → 2 (4.783) → 3 (12.950)   |
-| QBZ-195 (qbz195)                         | twin_echo       |   2.283 |    166.423 | 1 (0.000)                            |
+| QBZ-195 (qbz195)                         | goliat          |  15.783 |     91.869 | 1 (0.000) → 2 (3.783) → 3 (9.917)    |
+| QBZ-195 (qbz195)                         | infernex        |  15.850 |     94.637 | 1 (0.000) → 2 (3.850) → 3 (10.050)   |
+| QBZ-195 (qbz195)                         | kane            |  20.383 |     83.401 | 1 (0.000) → 2 (6.817) → 3 (13.350)   |
+| QBZ-195 (qbz195)                         | lind            |  28.750 |     90.435 | 1 (0.000) → 2 (9.917) → 3 (20.650)   |
+| QBZ-195 (qbz195)                         | orbisDirector   |   7.550 |     95.364 | 1 (0.000) → 2 (1.150) → 3 (4.717)    |
+| QBZ-195 (qbz195)                         | orbisStrikeLead |   4.650 |    147.312 | 1 (0.000)                            |
+| QBZ-195 (qbz195)                         | paragon         |  12.283 |     89.552 | 1 (0.000) → 2 (1.817) → 3 (7.017)    |
+| QBZ-195 (qbz195)                         | scrapMech       |  12.550 |    103.586 | 1 (0.000) → 2 (2.150) → 3 (7.150)    |
+| QBZ-195 (qbz195)                         | securityChief   |  10.383 |     86.677 | 1 (0.000) → 2 (1.483) → 3 (6.683)    |
+| QBZ-195 (qbz195)                         | twin            |  15.983 |    100.104 | 1 (0.000) → 2 (4.050) → 3 (10.450)   |
+| QBZ-195 (qbz195)                         | twin_echo       |   1.817 |    209.174 | 1 (0.000)                            |
 | Rewolwer (revolver)                      | goliat          |  10.050 |    144.279 | 1 (0.000) → 2 (2.683) → 3 (5.883)    |
 | Rewolwer (revolver)                      | infernex        |  10.583 |    141.732 | 1 (0.000) → 2 (2.683) → 3 (6.417)    |
 | Rewolwer (revolver)                      | kane            |  12.617 |    134.742 | 1 (0.000) → 2 (3.217) → 3 (7.917)    |
@@ -2542,17 +2542,17 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Rewolwer (revolver)                      | securityChief   |   6.417 |    140.260 | 1 (0.000) → 2 (1.617) → 3 (4.283)    |
 | Rewolwer (revolver)                      | twin            |  12.083 |    132.414 | 1 (0.000) → 2 (2.683) → 3 (6.417)    |
 | Rewolwer (revolver)                      | twin_echo       |   1.617 |    235.052 | 1 (0.000)                            |
-| M417N (rifle)                            | goliat          |  19.917 |     72.803 | 1 (0.000) → 2 (4.917) → 3 (12.117)   |
-| M417N (rifle)                            | infernex        |  21.017 |     71.372 | 1 (0.000) → 2 (5.017) → 3 (13.717)   |
-| M417N (rifle)                            | kane            |  26.817 |     63.393 | 1 (0.000) → 2 (8.117) → 3 (17.317)   |
-| M417N (rifle)                            | lind            |  39.517 |     65.795 | 1 (0.000) → 2 (16.817) → 3 (29.817)  |
-| M417N (rifle)                            | orbisDirector   |   9.017 |     79.852 | 1 (0.000) → 2 (1.717) → 3 (5.817)    |
-| M417N (rifle)                            | orbisStrikeLead |   7.617 |     89.934 | 1 (0.000)                            |
-| M417N (rifle)                            | paragon         |  14.317 |     76.834 | 1 (0.000) → 2 (2.717) → 3 (8.517)    |
-| M417N (rifle)                            | scrapMech       |  14.717 |     88.335 | 1 (0.000) → 2 (2.917) → 3 (8.717)    |
-| M417N (rifle)                            | securityChief   |  13.717 |     65.614 | 1 (0.000) → 2 (2.217) → 3 (8.017)    |
-| M417N (rifle)                            | twin            |  21.517 |     74.361 | 1 (0.000) → 2 (5.217) → 3 (14.017)   |
-| M417N (rifle)                            | twin_echo       |   2.717 |    139.877 | 1 (0.000)                            |
+| M417N (rifle)                            | goliat          |  14.817 |     97.863 | 1 (0.000) → 2 (2.917) → 3 (8.617)    |
+| M417N (rifle)                            | infernex        |  17.817 |     84.191 | 1 (0.000) → 2 (4.417) → 3 (11.117)   |
+| M417N (rifle)                            | kane            |  18.417 |     92.308 | 1 (0.000) → 2 (6.017) → 3 (12.217)   |
+| M417N (rifle)                            | lind            |  30.817 |     84.370 | 1 (0.000) → 2 (11.217) → 3 (23.117)  |
+| M417N (rifle)                            | orbisDirector   |   8.717 |     82.600 | 1 (0.000) → 2 (1.417) → 3 (5.217)    |
+| M417N (rifle)                            | orbisStrikeLead |   5.417 |    126.462 | 1 (0.000)                            |
+| M417N (rifle)                            | paragon         |  13.717 |     80.194 | 1 (0.000) → 2 (2.217) → 3 (8.017)    |
+| M417N (rifle)                            | scrapMech       |  14.317 |     90.803 | 1 (0.000) → 2 (2.517) → 3 (8.217)    |
+| M417N (rifle)                            | securityChief   |   9.017 |     99.815 | 1 (0.000) → 2 (1.817) → 3 (6.017)    |
+| M417N (rifle)                            | twin            |  18.217 |     87.832 | 1 (0.000) → 2 (4.617) → 3 (11.517)   |
+| M417N (rifle)                            | twin_echo       |   2.217 |    171.429 | 1 (0.000)                            |
 | SCAR-X (scarX)                           | goliat          |  13.883 |    104.442 | 1 (0.000) → 2 (2.550) → 3 (7.950)    |
 | SCAR-X (scarX)                           | infernex        |  16.717 |     89.731 | 1 (0.000) → 2 (4.050) → 3 (10.383)   |
 | SCAR-X (scarX)                           | kane            |  20.217 |     84.089 | 1 (0.000) → 2 (7.017) → 3 (13.750)   |
@@ -2597,17 +2597,17 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Snajperka (sniper)                       | securityChief   |   6.267 |    143.617 | 1 (0.000) → 2 (1.267) → 3 (3.767)    |
 | Snajperka (sniper)                       | twin            |  10.017 |    159.734 | 1 (0.000) → 2 (2.517) → 3 (6.267)    |
 | Snajperka (sniper)                       | twin_echo       |   2.517 |    150.993 | 1 (0.000)                            |
-| SVD-30 (svd30)                           | goliat          |  12.783 |    113.429 | 1 (0.000) → 2 (1.883) → 3 (7.217)    |
-| SVD-30 (svd30)                           | infernex        |  12.783 |    117.340 | 1 (0.000) → 2 (2.117) → 3 (7.217)    |
-| SVD-30 (svd30)                           | kane            |  16.383 |    103.764 | 1 (0.000) → 2 (4.317) → 3 (10.350)   |
-| SVD-30 (svd30)                           | lind            |  22.417 |    115.985 | 1 (0.000) → 2 (7.917) → 3 (16.150)   |
-| SVD-30 (svd30)                           | orbisDirector   |   7.450 |     96.644 | 1 (0.000) → 2 (0.950) → 3 (4.317)    |
-| SVD-30 (svd30)                           | orbisStrikeLead |   4.083 |    167.755 | 1 (0.000)                            |
-| SVD-30 (svd30)                           | paragon         |   8.150 |    134.969 | 1 (0.000) → 2 (1.417) → 3 (5.250)    |
-| SVD-30 (svd30)                           | scrapMech       |  11.050 |    117.647 | 1 (0.000) → 2 (1.883) → 3 (6.983)    |
-| SVD-30 (svd30)                           | securityChief   |   7.917 |    113.684 | 1 (0.000) → 2 (1.183) → 3 (4.783)    |
-| SVD-30 (svd30)                           | twin            |  13.717 |    116.646 | 1 (0.000) → 2 (2.117) → 3 (7.450)    |
-| SVD-30 (svd30)                           | twin_echo       |   1.417 |    268.235 | 1 (0.000)                            |
+| SVD-30 (svd30)                           | goliat          |  13.950 |    103.943 | 1 (0.000) → 2 (2.567) → 3 (8.117)    |
+| SVD-30 (svd30)                           | infernex        |  13.950 |    107.527 | 1 (0.000) → 2 (2.850) → 3 (8.117)    |
+| SVD-30 (svd30)                           | kane            |  17.433 |     97.514 | 1 (0.000) → 2 (5.483) → 3 (11.600)   |
+| SVD-30 (svd30)                           | lind            |  28.250 |     92.035 | 1 (0.000) → 2 (10.467) → 3 (20.350)  |
+| SVD-30 (svd30)                           | orbisDirector   |   8.400 |     85.714 | 1 (0.000) → 2 (1.433) → 3 (5.200)    |
+| SVD-30 (svd30)                           | orbisStrikeLead |   4.917 |    139.322 | 1 (0.000)                            |
+| SVD-30 (svd30)                           | paragon         |  11.600 |     94.828 | 1 (0.000) → 2 (2.000) → 3 (7.550)    |
+| SVD-30 (svd30)                           | scrapMech       |  13.383 |     97.136 | 1 (0.000) → 2 (2.283) → 3 (7.833)    |
+| SVD-30 (svd30)                           | securityChief   |   8.683 |    103.647 | 1 (0.000) → 2 (1.717) → 3 (5.767)    |
+| SVD-30 (svd30)                           | twin            |  16.017 |     99.896 | 1 (0.000) → 2 (2.850) → 3 (8.400)    |
+| SVD-30 (svd30)                           | twin_echo       |   2.000 |    190.000 | 1 (0.000)                            |
 | Błyskawica (chain)                       | goliat          |       ∞ |      0.000 | 1 (0.000)                            |
 | Błyskawica (chain)                       | infernex        |       ∞ |      0.000 | 1 (0.000)                            |
 | Błyskawica (chain)                       | kane            |       ∞ |      0.000 | 1 (0.000)                            |

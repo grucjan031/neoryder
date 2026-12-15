@@ -5,7 +5,7 @@
   "role": "Seria trzech strzałów: zabójczy rytm przy trafieniu w głowę, mało ciepła na strzał.",
   "source": "shop",
   "fireMode": "projectile",
-  "damage": 16,
+  "damage": 20,
   "fireRateHz": 3.2,
   "automatic": false,
   "burst": {
@@ -15,7 +15,7 @@
   "heatPerShot": 2.8,
   "projectileSpeed": 320,
   "projectileLifetimeS": 0.7,
-  "spreadDeg": 2,
+  "spreadDeg": 2.4,
   "aimSpreadScale": 0.07,
   "recoil": {
     "verticalDeg": 0.6,
@@ -34,9 +34,9 @@
   "damageFalloff": {
     "startM": 28,
     "endM": 65,
-    "minScale": 0.72
+    "minScale": 0.84
   },
-  "headshotMultiplier": 2.1,
+  "headshotMultiplier": 2.5,
   "moveSpreadScale": 1.5,
   "aimInScale": 0.95,
   "recoilScale": 1,

@@ -5,7 +5,7 @@
   "role": "Uniwersalny karabin szturmowy: przewidywalny odrzut, dobry na każdy dystans.",
   "source": "shop",
   "fireMode": "projectile",
-  "damage": 14,
+  "damage": 16.9,
   "fireRateHz": 11.5,
   "automatic": true,
   "heatPerShot": 3.4,
@@ -30,9 +30,9 @@
   "damageFalloff": {
     "startM": 25,
     "endM": 60,
-    "minScale": 0.7
+    "minScale": 0.875
   },
-  "headshotMultiplier": 2,
+  "headshotMultiplier": 2.5,
   "moveSpreadScale": 1.6,
   "recoilScale": 1,
   "tags": ["#gun", "#laser"],

@@ -613,7 +613,7 @@ describe('stan sklepu', () => {
     const beam = shopCard(manager, 'weapon:beam')!;
     expect(beam.baseline).toBe('M417N');
     expect(beam.lines.find((entry) => entry.key === 'dps')).toMatchObject({
-      before: '161/s',
+      before: '194/s',
       after: '40/s',
     });
     expect(

@@ -1,5 +1,17 @@
 # Symulator balansu F2-18
 
+## Skuteczność broni R28-B
+
+`npm run balance:weapons` generuje [raport](../balance-bronie.md) z 4096 prób.
+`Weapon` strzela do kolejnych pięciu celów. Model rzutuje kierunki pocisków
+na tułów i głowę, uwzględnia odrzut, spadek obrażeń i ciepło. Bramka porównuje
+średnie geometryczne TTK dla trzech typów wrogów w dziewięciu scenariuszach.
+Sprawdza dominację, nisze, role, rozrzut na 20 m i przewagę nagród nad sklepem.
+Vitest używa 128 prób z tego samego ciągu seedów do kontroli werdyktu.
+Pełny raport sprawdza dodatkowo precyzję oszacowania TTK.
+
+## Symulacja F2
+
 `npm run balance` uruchamia `src/balance/run.mjs` w Node. Istniejący Vite przez
 `createServer` w trybie middleware i `ssrLoadModule` przekształca TypeScript oraz
 `import.meta.glob` loaderów. Nie uruchamia serwera HTTP, przeglądarki ani Rapier;
