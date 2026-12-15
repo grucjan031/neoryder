@@ -2,14 +2,14 @@ import { test, expect } from '@playwright/test';
 import { LOAD_TIMEOUT, SIM_TIMEOUT } from './helpers';
 
 const builds = [
-  { id: 'blade', name: 'Ostrze', synergies: 0 },
-  { id: 'resonance', name: 'Moc', synergies: 0 },
+  { id: 'blade', name: 'Ostrze', synergies: 1 }, // cassetteDancer
+  { id: 'resonance', name: 'Moc', synergies: 1 }, // overloadResonance
   { id: 'gunner', name: 'Strzelec', synergies: 0 },
-  // Tagi presetów: blade + resonance → bladeDancer, parryLock, shockFracture.
-  { id: 'bladeDancer', name: 'Tancerz ostrzy', synergies: 3 },
-  // resonance + gunner → emberRelay, resonancePistolero, resonanceSiphon, stormGunner.
-  { id: 'resonancePistolero', name: 'Pistolero Rezonansu', synergies: 4 },
-  { id: 'stormGunner', name: 'Burzowy strzelec', synergies: 4 },
+  // Ostrze i Moc zachowują obie synergie i dodają bladeDancer, parryLock, shockFracture.
+  { id: 'bladeDancer', name: 'Tancerz ostrzy', synergies: 5 },
+  // Moc ze Strzelcem: overloadResonance, emberRelay, resonancePistolero, resonanceSiphon, stormBringer, stormGunner.
+  { id: 'resonancePistolero', name: 'Pistolero Rezonansu', synergies: 6 },
+  { id: 'stormGunner', name: 'Burzowy strzelec', synergies: 6 },
 ];
 
 for (const build of builds)

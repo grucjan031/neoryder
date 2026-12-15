@@ -704,7 +704,7 @@ trybie debug (`?debug=1` albo `npm run dev`). Bez `?scene=` gra zawsze pokazuje 
   `query('hubNpc')` (id NPC w celowniku albo `null`), `query('hubTalk')` (bieżąca kwestia `{ id, name, role, line }`
   albo `null`), `query('npcs')` (`id`, `x`, `y`, `z`, `bodyYaw` i bieżący `clip` NPC),
   `query('playerPos')`, `query('stations')` (`id`, `x`, `z`, `radius`), `query('meta')`
-  (stan meta), `query('achievements')` (stan naszywek), `query('level')` (poziom, XP, `talentPoints`, `freePoints`),
+  (stan meta), `query('savePending')` (zapis z ekranu kryjówki w toku), `query('achievements')` (stan naszywek), `query('level')` (poziom, XP, `talentPoints`, `freePoints`),
   `query('hubChatter')` (bieżąca linia podsłuchanej rozmowy albo `null`), `query('hubNpcVisible')` (liczba NPC w kadrze),
   `query('hubFauna')`, `query('hubKidsCat')`, `query('hubPower')`, `query('hubAmbience')`, `query('hubArrival')`, `query('horizon')`;
 - komendy meta (`registerMetaCommands`): `meta state|xp|data|cores|threat|unlock all|reset`; `meta threat <n>` ustawia

@@ -89,7 +89,10 @@ test('Na czas i powrót z podsumowania przez Escape', async ({ page }) => {
   await expect(page.locator('[data-speedrun-clock]')).toBeVisible({
     timeout: LOAD_TIMEOUT,
   });
-  await command(page, 'speedrun finish');
+  await expect
+    .poll(() => query(page, 'screen'), { timeout: LOAD_TIMEOUT })
+    .toBe('playing');
+  expect(await command(page, 'speedrun finish')).toBe('Koniec próby.');
   await expect(page.locator('[data-speedrun-summary]')).toBeVisible();
   await page.keyboard.press('Escape');
   await page.waitForURL(/scene=hub/);

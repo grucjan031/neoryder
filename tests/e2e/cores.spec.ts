@@ -65,16 +65,23 @@ test('Zakup i założenie rdzenia w warsztacie przechodzi na strzelnicę', async
   await command(page, 'meta cores 6');
   await command(page, 'hub open workshop');
   await page.locator('[data-action="tab"][data-tab="unlocks"]').click();
-  await page.locator('[data-key="buy:core:slashWave"]').click();
+  await page.locator('[data-key="buy:core:echo"]').click();
   await page.locator('dialog.ui-modal .ui-button--primary').click();
+  // Warsztat odrzuca kolejną zmianę, dopóki trwa zapis poprzedniej.
+  await expect(page.getByText('Kupiono: Echo.')).toBeVisible();
   await page.locator('[data-action="tab"][data-tab="equipment"]').click();
-  await page.locator('button[data-core-path="blade"]').click();
-  await page.locator('.ui-select__option[data-value="slashWave"]').click();
-  await expect(page.locator('button[data-core-path="blade"]')).toContainText(
-    'Fala cięcia',
-  );
+  await expect(
+    page.getByText('Ostrze podstawowe nie przyjmuje ulepszeń'),
+  ).toBeVisible();
+  const power = page.locator('button[data-core-path="power"]');
+  await power.click();
+  await page.locator('.ui-select__option[data-value="echo"]').click();
+  await expect(power).toContainText('Echo');
+  await expect
+    .poll(() => page.evaluate(() => window.__neoryder?.query('savePending')))
+    .toBe(false);
   await open(page, 'range');
   expect(await page.evaluate(() => window.__neoryder?.query('cores'))).toEqual({
-    blade: 'slashWave',
+    power: 'echo',
   });
 });

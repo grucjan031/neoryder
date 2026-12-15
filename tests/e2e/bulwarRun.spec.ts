@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import bulwarSector from '../../src/data/sectors/bulwar.json' with { type: 'json' };
 import { LOAD_TIMEOUT, SIM_TIMEOUT } from './helpers';
 
 test('tablica blokuje Bulwar do M07, a wznowienie zachowuje dzielnicę i jej fale', async ({
@@ -69,10 +70,12 @@ test('tablica blokuje Bulwar do M07, a wznowienie zachowuje dzielnicę i jej fal
   await expect(page.locator('.sector-map__info')).toHaveText(
     'Bulwar · Seed: bulwar-38',
   );
+  expect(await command('god')).toBe('Nieśmiertelność w runie: włączona');
   await page.locator('[data-node-id=L1N1]').click();
   await expect
     .poll(() => query('room'), { timeout: LOAD_TIMEOUT })
-    .toMatch(/^run[1-8]$/);
+    .toEqual(expect.any(String));
+  expect(bulwarSector.roomPools.combat).toContain(await query('room'));
   await expect(page.getByText('SEKTOR BULWAR // FALA')).toBeVisible({
     timeout: LOAD_TIMEOUT,
   });
