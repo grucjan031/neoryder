@@ -14,7 +14,7 @@
       "spawnIntervalS": 0.28,
       "groups": [
         { "enemy": "turret", "count": 2 },
-        { "enemy": "hacker", "count": 1 },
+        { "enemy": "caller", "count": 1 },
         { "enemy": "gunner", "count": 2 }
       ]
     }
