@@ -2,32 +2,32 @@
 
 Seed `r24`, trudność `normal`. Czasy symulacji w sekundach. Δ = czas ukończonej próby normalnej minus model.
 
-| Misja                  | Bez assist · s    | Assist · s        | Trasa / timery / walka | Model | Złoto | Δ     | Diagnoza bez assist / assist                                                                                                                                                               |
-| ---------------------- | ----------------- | ----------------- | ---------------------- | ----- | ----- | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| m01-maszty             | ukończona · 101.9 | ukończona · 107.9 | 31.7 / 27.5 / 60.5     | 119.7 | 115   | -17.8 | — / —                                                                                                                                                                                      |
-| m02-punkt-kontrolny    | ukończona · 68.2  | ukończona · 55.9  | 26.0 / 8.0 / 17.4      | 51.4  | 60    | 16.9  | — / —                                                                                                                                                                                      |
-| m03-list-przewozowy    | ukończona · 194.2 | ukończona · 157.6 | 29.1 / 94.0 / 25.7     | 148.8 | 165   | 45.5  | — / —                                                                                                                                                                                      |
-| m04-ladunek-klasy-k    | ukończona · 488.1 | ukończona · 428.6 | 2.1 / 77.1 / 26.7      | 105.9 | 120   | 382.2 | — / —                                                                                                                                                                                      |
-| m05-adiutant           | ukończona · 50.4  | ukończona · 46.5  | 29.3 / 2.0 / 15.0      | 46.4  | 55    | 4.0   | — / —                                                                                                                                                                                      |
-| m06-odlewnia           | ukończona · 109.0 | ukończona · 93.4  | 27.4 / 5.0 / 50.2      | 82.6  | 95    | 26.4  | — / —                                                                                                                                                                                      |
-| m07-nocny-dyzur        | ukończona · 212.8 | ukończona · 336.3 | 38.7 / 13.5 / 19.3     | 71.5  | 80    | 141.3 | — / —                                                                                                                                                                                      |
-| m08-kwarantanna        | ukończona · 85.8  | ukończona · 91.1  | 27.8 / 35.0 / 30.9     | 93.7  | 95    | -7.9  | — / —                                                                                                                                                                                      |
-| m09-brat               | ukończona · 277.3 | ukończona · 193.3 | 26.9 / 63.5 / 24.9     | 115.2 | 130   | 162.1 | — / —                                                                                                                                                                                      |
-| m10-archiwum           | ukończona · 80.8  | ukończona · 79.8  | 24.5 / 45.0 / 13.2     | 82.7  | 90    | -1.9  | — / —                                                                                                                                                                                      |
-| m11-nadajnik           | ukończona · 259.0 | ukończona · 235.5 | 23.4 / 214.0 / 0.0     | 237.4 | 265   | 21.6  | — / —                                                                                                                                                                                      |
-| m12-sluza              | ukończona · 81.5  | ukończona · 66.1  | 35.0 / 10.0 / 0.0      | 45.0  | 50    | 36.5  | — / —                                                                                                                                                                                      |
-| m13-kamerton           | ukończona · 246.8 | ukończona · 130.3 | 24.3 / 56.5 / 25.2     | 106.0 | 120   | 140.8 | — / —                                                                                                                                                                                      |
-| m14-palacz             | ukończona · 104.8 | ukończona · 127.6 | 26.3 / 34.0 / 20.1     | 80.5  | 90    | 24.4  | — / —                                                                                                                                                                                      |
-| m15-kamienna           | ukończona · 282.5 | ukończona · 286.3 | 16.5 / 187.0 / 7.2     | 210.7 | 235   | 71.8  | — / —                                                                                                                                                                                      |
-| m16-sala-monitorow     | ukończona · 63.8  | ukończona · 62.3  | 27.6 / 28.0 / 0.0      | 55.6  | 65    | 8.2   | — / —                                                                                                                                                                                      |
-| m17-przerwa-w-dostawie | ukończona · 94.3  | ukończona · 89.4  | 41.3 / 8.5 / 6.3       | 56.2  | 65    | 38.2  | — / —                                                                                                                                                                                      |
-| m18-strojenie          | ukończona · 51.4  | ukończona · 76.5  | 28.2 / 1.0 / 11.0      | 40.2  | 45    | 11.2  | — / —                                                                                                                                                                                      |
-| m19-pion               | ukończona · 211.6 | ukończona · 210.2 | 198.8 / 7.0 / 5.0      | 210.8 | 235   | 0.8   | — / —                                                                                                                                                                                      |
-| m20-cisza              | porażka · 39.4    | porażka · 51.4    | 11.3 / 29.5 / 20.7     | 61.5  | 70    | —     | [śmierć gracza przy transfer (0, 1, -2)](../bot-replays/normal/m20-cisza-r24.neoreplay.json) / [śmierć gracza przy transfer (1, 1, 2)](../bot-replays/assist/m20-cisza-r24.neoreplay.json) |
+| Misja                  | Bez assist · s    | Assist · s        | Trasa / timery / walka | Model | Złoto | Δ     | Diagnoza bez assist / assist |
+| ---------------------- | ----------------- | ----------------- | ---------------------- | ----- | ----- | ----- | ---------------------------- |
+| m01-maszty             | ukończona · 106.5 | ukończona · 96.2  | 31.7 / 27.5 / 59.4     | 118.6 | 120   | -12.1 | — / —                        |
+| m02-punkt-kontrolny    | ukończona · 53.5  | ukończona · 41.8  | 26.0 / 8.0 / 15.3      | 49.3  | 55    | 4.2   | — / —                        |
+| m03-list-przewozowy    | ukończona · 203.1 | ukończona · 161.3 | 29.1 / 94.0 / 23.7     | 146.8 | 165   | 56.2  | — / —                        |
+| m04-ladunek-klasy-k    | ukończona · 418.3 | ukończona · 423.6 | 2.1 / 77.1 / 27.1      | 106.3 | 120   | 312.0 | — / —                        |
+| m05-adiutant           | ukończona · 49.9  | ukończona · 41.6  | 29.3 / 2.0 / 14.6      | 46.0  | 55    | 3.9   | — / —                        |
+| m06-odlewnia           | ukończona · 92.1  | ukończona · 94.6  | 27.4 / 5.0 / 42.5      | 74.9  | 85    | 17.2  | — / —                        |
+| m07-nocny-dyzur        | ukończona · 79.5  | ukończona · 68.4  | 38.7 / 13.5 / 19.3     | 71.5  | 80    | 7.9   | — / —                        |
+| m08-kwarantanna        | ukończona · 95.3  | ukończona · 79.6  | 27.8 / 35.0 / 29.3     | 92.1  | 105   | 3.2   | — / —                        |
+| m09-brat               | ukończona · 116.7 | ukończona · 115.5 | 26.9 / 63.5 / 24.9     | 115.3 | 130   | 1.4   | — / —                        |
+| m10-archiwum           | ukończona · 87.1  | ukończona · 82.6  | 24.5 / 45.0 / 16.8     | 86.2  | 95    | 0.8   | — / —                        |
+| m11-nadajnik           | ukończona · 271.4 | ukończona · 235.5 | 23.4 / 214.0 / 0.0     | 237.4 | 265   | 34.0  | — / —                        |
+| m12-sluza              | ukończona · 90.0  | ukończona · 66.1  | 35.0 / 10.0 / 0.0      | 45.0  | 50    | 45.1  | — / —                        |
+| m13-kamerton           | ukończona · 285.1 | ukończona · 128.8 | 24.3 / 56.5 / 28.8     | 109.6 | 125   | 175.5 | — / —                        |
+| m14-palacz             | ukończona · 98.8  | ukończona · 89.4  | 26.3 / 34.0 / 26.8     | 87.1  | 100   | 11.7  | — / —                        |
+| m15-kamienna           | ukończona · 287.1 | ukończona · 281.6 | 16.5 / 187.0 / 7.2     | 210.7 | 235   | 76.5  | — / —                        |
+| m16-sala-monitorow     | ukończona · 67.1  | ukończona · 62.3  | 27.6 / 28.0 / 0.0      | 55.6  | 65    | 11.5  | — / —                        |
+| m17-przerwa-w-dostawie | ukończona · 104.4 | ukończona · 92.5  | 41.3 / 8.5 / 6.3       | 56.2  | 65    | 48.2  | — / —                        |
+| m18-strojenie          | ukończona · 65.9  | ukończona · 49.3  | 28.2 / 1.0 / 24.6      | 53.8  | 60    | 12.1  | — / —                        |
+| m19-pion               | ukończona · 211.1 | ukończona · 210.0 | 198.8 / 7.0 / 4.9      | 210.7 | 235   | 0.4   | — / —                        |
+| m20-cisza              | ukończona · 90.0  | ukończona · 75.1  | 11.3 / 29.5 / 20.4     | 61.2  | 70    | 28.7  | — / —                        |
 
-Ukończenia bez assist: 19/20. Assist: 19/20.
+Ukończenia bez assist: 20/20. Assist: 20/20.
 
-Szybciej niż złoto bez assist: m01-maszty (101.9 s), m05-adiutant (50.4 s), m08-kwarantanna (85.8 s), m10-archiwum (80.8 s), m11-nadajnik (259.0 s), m16-sala-monitorow (63.8 s), m19-pion (211.6 s).
+Szybciej niż złoto bez assist: m01-maszty (106.5 s), m02-punkt-kontrolny (53.5 s), m05-adiutant (49.9 s), m07-nocny-dyzur (79.5 s), m08-kwarantanna (95.3 s), m09-brat (116.7 s), m10-archiwum (87.1 s), m14-palacz (98.8 s), m19-pion (211.1 s).
 
 Wolniej niż brąz bez assist: brak.
 
