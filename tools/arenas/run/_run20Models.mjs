@@ -15,7 +15,6 @@ const CONC = 'pst_floor_concrete',
   FABRIC = 'fabric',
   PLASTIC = 'plastic',
   GLASS = 'glass',
-  RUBBER = 'rubber',
   AMBER = 'neon_amber',
   GREEN = 'neon_green',
   WHITE = 'light_white';
@@ -134,7 +133,11 @@ function rubbleRamp() {
   }
   // Kolejność punktów od −x do +x: normalne grzbietu w górę (odwrócone znikały w odcinaniu tylnych ścian).
   k.loft(RUBBLE, rings, false);
-  k.loft(RUBBLE, rings.map((ring) => [...ring].reverse()), false);
+  k.loft(
+    RUBBLE,
+    rings.map((ring) => [...ring].reverse()),
+    false,
+  );
   // Czoło u góry: urwana płyta stropu.
   const tz = -run / 2;
   k.quad(
@@ -150,11 +153,20 @@ function rubbleRamp() {
     const x = (r() - 0.5) * (width - 0.6);
     const y = at(z);
     const s = 0.15 + r() * 0.35;
-    k.box(r() < 0.6 ? RUBBLE : BRICK, x, y + s * 0.15, z, s * 1.6, s * 0.35, s, {
-      ry: r() * 3,
-      rx: -Math.atan2(rise, run) + (r() - 0.5) * 0.4,
-      rz: (r() - 0.5) * 0.4,
-    });
+    k.box(
+      r() < 0.6 ? RUBBLE : BRICK,
+      x,
+      y + s * 0.15,
+      z,
+      s * 1.6,
+      s * 0.35,
+      s,
+      {
+        ry: r() * 3,
+        rx: -Math.atan2(rise, run) + (r() - 0.5) * 0.4,
+        rz: (r() - 0.5) * 0.4,
+      },
+    );
   }
   for (let i = 0; i < 7; i++) {
     const z = run / 2 - 1 - r() * (run - 2);
@@ -316,11 +328,19 @@ function rubbleHeap(seed) {
     ].map(([rad, y]) =>
       lobes.map((l, i) => {
         const a = (-i / seg) * Math.PI * 2;
-        return [Math.cos(a) * rad * l, y * (0.85 + l * 0.15), Math.sin(a) * rad * l];
+        return [
+          Math.cos(a) * rad * l,
+          y * (0.85 + l * 0.15),
+          Math.sin(a) * rad * l,
+        ];
       }),
     );
     k.loft(RUBBLE, rings, true);
-    k.loft(RUBBLE, rings.map((ring) => [...ring].reverse()), true);
+    k.loft(
+      RUBBLE,
+      rings.map((ring) => [...ring].reverse()),
+      true,
+    );
     for (let i = 0; i < 40; i++) {
       const a = r() * Math.PI * 2,
         d = Math.sqrt(r()) * 1.4;
@@ -372,11 +392,19 @@ function debrisPile(seed) {
     ].map(([rad, y]) =>
       lobes.map((l, i) => {
         const a = (-i / seg) * Math.PI * 2;
-        return [Math.cos(a) * rad * l * 1.1, y * (0.85 + l * 0.15), Math.sin(a) * rad * l * 0.7];
+        return [
+          Math.cos(a) * rad * l * 1.1,
+          y * (0.85 + l * 0.15),
+          Math.sin(a) * rad * l * 0.7,
+        ];
       }),
     );
     k.loft(RUBBLE, rings, true);
-    k.loft(RUBBLE, rings.map((ring) => [...ring].reverse()), true);
+    k.loft(
+      RUBBLE,
+      rings.map((ring) => [...ring].reverse()),
+      true,
+    );
     for (let i = 0; i < 26; i++) {
       const a = r() * Math.PI * 2,
         d = Math.sqrt(r());
@@ -396,7 +424,16 @@ function debrisPile(seed) {
     }
     k.box(RUBBLE, 0.15, 0.3, -0.05, 1.1, 0.1, 0.8, { rz: 0.25, rx: 0.15 });
     for (let i = 0; i < 4; i++)
-      k.cyl(RUST, (r() - 0.5) * 1.6, 0.3, (r() - 0.5) * 0.9, 0.01, 0.9, { rz: (0.9 + r() * 0.5) * (i % 2 ? -1 : 1), rx: r() - 0.5 }, 4);
+      k.cyl(
+        RUST,
+        (r() - 0.5) * 1.6,
+        0.3,
+        (r() - 0.5) * 0.9,
+        0.01,
+        0.9,
+        { rz: (0.9 + r() * 0.5) * (i % 2 ? -1 : 1), rx: r() - 0.5 },
+        4,
+      );
     return k.finish();
   };
 }

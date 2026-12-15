@@ -2,9 +2,9 @@
 // zawaliska stropów jako druga droga w górę, legowiska bezdomnych i kilka niespodzianek.
 // Północ = −Z (wyjście), południe = +Z (wejście). Kondygnacje na y = 0; 3,6; 7,2.
 import { readFileSync } from 'node:fs';
-import { COLOR, R, vec } from './_runKit.mjs';
+import { R, vec } from './_runKit.mjs';
 import { box, deck, segmentedWall } from './_run3Kit.mjs';
-import { FLIGHT, RAMP, breachId, holeId } from './_run20Models.mjs';
+import { RAMP, breachId, holeId } from './_run20Models.mjs';
 
 const BOUNDS = JSON.parse(
   readFileSync(
@@ -27,8 +27,7 @@ const CONC = 'pst_floor_concrete',
   PLASTER = 'pst_wall_plaster',
   BRICK = 'pst_wall_brick',
   PAPER = 'pst_wallpaper',
-  CEIL = 'pst_ceiling',
-  DARK = 'brk_dark';
+  CEIL = 'pst_ceiling';
 
 /** Rzuty pomieszczeń po osiach ścian (x0, x1, z0, z1); te same na każdej kondygnacji. */
 const NX = [-24, -16, -8, 0, 8, 16, 24];
@@ -587,12 +586,21 @@ function scatter(
 function grime(k, room, lv, r) {
   const y = Y[lv];
   const [x0, x1, z0, z1] = face(room);
-  const stains = ['leak_streak', 'res_drain_stain', 'met_rust_drips', 'ab_soot_scorch'];
+  const stains = [
+    'leak_streak',
+    'res_drain_stain',
+    'met_rust_drips',
+    'ab_soot_scorch',
+  ];
   for (const side of ['n', 's', 'w', 'e']) {
     const [axis, at] = sideLine(room, side);
-    if (axis === 'x' ? Math.abs(at) === OUTER.z : Math.abs(at) === OUTER.x) continue;
+    if (axis === 'x' ? Math.abs(at) === OUTER.z : Math.abs(at) === OUTER.x)
+      continue;
     const [a, b] = axis === 'x' ? [x0, x1] : [z0, z1];
-    const cuts = openingsOn(room, side, lv).map((d) => [d.c - d.w / 2 - 0.9, d.c + d.w / 2 + 0.9]);
+    const cuts = openingsOn(room, side, lv).map((d) => [
+      d.c - d.w / 2 - 0.9,
+      d.c + d.w / 2 + 0.9,
+    ]);
     const n = Math.max(1, Math.round((b - a) / 3.5));
     for (let i = 0; i < n; i++) {
       if (r() < 0.35) continue;
