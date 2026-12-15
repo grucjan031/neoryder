@@ -770,3 +770,19 @@ export async function measure(points) {
   },
   240_000,
 );
+
+it('gniazdo roju z fali misji pojawia się bez własnego zdrowia i wypuszcza kule', async () => {
+  const { scene, room, tick } = await missionRun();
+  try {
+    const nest = room.spawnEncounterEnemy('swarmNest', { x: 14, y: 2, z: 1 });
+    expect(nest).not.toBeNull();
+    tick(2);
+    let swarmlings = 0;
+    room['manager'].forEach((enemy) => {
+      if (enemy.definition.id === 'swarmling') swarmlings++;
+    });
+    expect(swarmlings).toBeGreaterThan(0);
+  } finally {
+    scene.dispose();
+  }
+});

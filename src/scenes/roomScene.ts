@@ -3245,8 +3245,9 @@ export class RoomScene implements Scene {
     ]);
     try {
       const id = this.spawnEnemy(kind, position, stealth);
-      if (id !== null) {
-        const health = this.damage.health(id)!;
+      // Gniazdo roju nie ma własnego zdrowia — mają je dopiero jego kule.
+      const health = id === null ? undefined : this.damage.health(id);
+      if (id !== null && health) {
         health.set(health.max * healthFraction);
         this.ctx.bus.emit('health_changed', {
           id,
