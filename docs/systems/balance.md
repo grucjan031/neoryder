@@ -58,7 +58,10 @@ strzałem (1/60 s wobec 0,4 s ostrza), a na arenie liczy się tempo czyszczenia
 fali. Tabele pojedynczego TTK zostają w raporcie informacyjnie.
 
 Ścieżki biorą wyposażenie z `blade`, `resonance`, `gunner`. Ostrze wybiera lepszy
-tryb, Strzelec najlepszą pojedynczą broń. Moc używa ofensywnych slotów, gdy są
+tryb. Strzelec wybiera dla każdego celu broń o najkrótszym TTK wyłącznie
+z presetu `gunner` (obecnie karabin `rifle` i rozpraszacz `scatter`). Ta sama
+zasada obowiązuje dla paczek, pojedynczych wrogów i bossów w obu wariantach
+otoczenia. Moc używa ofensywnych slotów, gdy są
 gotowe i starcza wspólnej energii. Runner sprawdza wszystkie stałe priorytety
 slotów i wybiera najniższy czas osobno dla każdego wroga (osobno dla paczki i dla
 pojedynczego celu). Nie modeluje rotacji z celowym opóźnianiem gotowych mocy.

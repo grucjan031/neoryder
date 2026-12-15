@@ -788,9 +788,7 @@ export function runBalance(options: SimulationOptions = {}): BalanceResult {
   const blade = loadout('blade');
   if (blade.blade !== plasmaBladeDefinition.id)
     throw new Error(`Nieznane ostrze: ${blade.blade}`);
-  // Ścieżka Strzelca liczona na puli trzech broni z kalibracji sprzed slotów 1/2/3
-  // (preset `gunner` nosi dziś dwie); strojenie pod dwa sloty jest w backlogu.
-  const gunnerPath = [...new Set([...loadout('gunner').weapons, 'sniper'])];
+  const gunnerPath = loadout('gunner').weapons;
   const resonance = loadout('resonance');
   const rotations = permutations(damagingPowerIds(resonance.powers, warnings));
   const buildPaths = (
