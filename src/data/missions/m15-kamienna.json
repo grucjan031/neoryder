@@ -16,7 +16,8 @@
     "hacker",
     "shielder",
     "executor",
-    "turret"
+    "turret",
+    "jammer"
   ],
   "fixedNodes": [
     {

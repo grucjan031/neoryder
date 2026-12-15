@@ -2,7 +2,7 @@
   "id": "m12Filtry",
   "firstBreakS": 0,
   "breakS": 0,
-  "maxAlive": 3,
+  "maxAlive": 4,
   "minSpawnDistance": 2,
   "spawnPoints": [
     { "x": 45, "y": 0, "z": 6 },
@@ -12,9 +12,10 @@
     {
       "spawnIntervalS": 0.55,
       "groups": [
-        { "enemy": "drone", "count": 2 },
-        { "enemy": "turret", "count": 1 }
+        { "enemy": "laserTurret", "count": 1 },
+        { "enemy": "drone", "count": 2 }
       ]
-    }
+    },
+    { "spawnIntervalS": 0.55, "groups": [{ "enemy": "drone", "count": 4 }] }
   ]
 }

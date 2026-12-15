@@ -2,7 +2,7 @@
   "id": "m12Pompy",
   "firstBreakS": 0,
   "breakS": 0,
-  "maxAlive": 3,
+  "maxAlive": 6,
   "minSpawnDistance": 2,
   "spawnPoints": [
     { "x": 182, "y": 0, "z": 4 },
@@ -12,9 +12,9 @@
     {
       "spawnIntervalS": 0.55,
       "groups": [
-        { "enemy": "gunner", "count": 1 },
+        { "enemy": "gunner", "count": 2 },
         { "enemy": "assaulter", "count": 1 },
-        { "enemy": "drone", "count": 1 }
+        { "enemy": "drone", "count": 3 }
       ]
     }
   ]

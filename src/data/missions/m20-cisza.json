@@ -16,7 +16,10 @@
     "sniper",
     "shielder",
     "assaulter",
-    "gunner"
+    "gunner",
+    "monk",
+    "laserTurret",
+    "sentinelMech"
   ],
   "fixedNodes": [
     {

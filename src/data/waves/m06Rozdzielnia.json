@@ -20,7 +20,11 @@
         },
         {
           "enemy": "assaulter",
-          "count": 3
+          "count": 2
+        },
+        {
+          "enemy": "crusher",
+          "count": 1
         },
         {
           "enemy": "gunner",

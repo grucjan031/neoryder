@@ -13,18 +13,13 @@
       "spawnIntervalS": 1.3,
       "groups": [
         { "enemy": "turret", "count": 1 },
-        { "enemy": "assaulter", "count": 1 },
-        { "enemy": "gunner", "count": 1 },
+        { "enemy": "jammer", "count": 1 },
         { "enemy": "shielder", "count": 1 }
       ]
     },
     {
       "spawnIntervalS": 1.3,
-      "groups": [
-        { "enemy": "assaulter", "count": 1 },
-        { "enemy": "gunner", "count": 1 },
-        { "enemy": "shielder", "count": 1 }
-      ]
+      "groups": [{ "enemy": "gunner", "count": 1 }]
     }
   ]
 }

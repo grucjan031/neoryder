@@ -15,11 +15,11 @@
       "spawnIntervalS": 0.5,
       "groups": [
         {
-          "enemy": "assaulter",
-          "count": 2
+          "enemy": "flamer",
+          "count": 1
         },
         {
-          "enemy": "gunner",
+          "enemy": "assaulter",
           "count": 2
         }
       ]

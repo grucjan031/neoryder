@@ -1,6 +1,6 @@
 {
   "id": "m11Pursuit",
-  "maxAlive": 3,
+  "maxAlive": 5,
   "firstBreakS": 0,
   "breakS": 0,
   "minSpawnDistance": 2,
@@ -13,7 +13,8 @@
       "spawnIntervalS": 0.55,
       "groups": [
         { "enemy": "assaulter", "count": 2 },
-        { "enemy": "drone", "count": 1 }
+        { "enemy": "drone", "count": 1 },
+        { "enemy": "gunner", "count": 2 }
       ]
     }
   ]

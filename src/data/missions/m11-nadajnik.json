@@ -8,7 +8,15 @@
   "requires": ["m10-archiwum"],
   "layers": 7,
   "summary": "Prześlij dowody Iskry na ekrany Bulwaru. Na dachu starego targu trzy węzły masztu trzymają otwarte pasmo.",
-  "enemies": ["drone", "hacker", "sniper", "gunner", "assaulter"],
+  "enemies": [
+    "drone",
+    "hacker",
+    "sniper",
+    "gunner",
+    "assaulter",
+    "spotter",
+    "warden"
+  ],
   "fixedNodes": [
     {
       "layer": 7,

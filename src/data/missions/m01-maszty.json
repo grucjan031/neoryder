@@ -7,7 +7,7 @@
   "sectorId": "kurogane",
   "requires": [],
   "layers": 7,
-  "enemies": ["assaulter", "gunner", "turret"],
+  "enemies": ["assaulter", "gunner", "turret", "hunter"],
   "fixedNodes": [
     {
       "layer": 1,

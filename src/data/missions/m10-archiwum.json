@@ -6,9 +6,7 @@
   "level": "m10-archiwum",
   "sectorId": "kurogane",
   "summary": "Samotna infiltracja wieży Helixy na Tarasie: otwórz archiwum, pobierz równania potrzebne Tymonowi, zniszcz rdzeń i ucieknij szybem. Bajt prowadzi przez radio, a nagłówki danych ujawnią sekret Wolan.",
-  "requires": [
-    "m09-brat"
-  ],
+  "requires": ["m09-brat"],
   "layers": 7,
   "enemies": [
     "sniper",
@@ -16,19 +14,16 @@
     "gunner",
     "shielder",
     "executor",
-    "drone"
+    "drone",
+    "helixGuard",
+    "carapace"
   ],
   "fixedNodes": [
     {
       "layer": 7,
       "type": "combat",
       "roomId": "combatSubstation",
-      "objectives": [
-        "sluza",
-        "transfer",
-        "rdzen",
-        "exit"
-      ],
+      "objectives": ["sluza", "transfer", "rdzen", "exit"],
       "final": true
     }
   ],
@@ -57,9 +52,7 @@
       "radiusM": 6,
       "holdS": 2,
       "durationS": 30,
-      "checkpoints": [
-        0.5
-      ],
+      "checkpoints": [0.5],
       "waves": [
         {
           "atProgress": 0.1,
@@ -96,9 +89,7 @@
         "z": 0
       },
       "holdS": 3,
-      "unlockAfter": [
-        "rdzen"
-      ]
+      "unlockAfter": ["rdzen"]
     }
   ],
   "briefing": [

@@ -16,7 +16,11 @@
       "groups": [
         {
           "enemy": "assaulter",
-          "count": 3
+          "count": 2
+        },
+        {
+          "enemy": "hunter",
+          "count": 1
         },
         {
           "enemy": "gunner",

@@ -2,7 +2,7 @@
   "id": "m19Mijanka1p60",
   "firstBreakS": 0,
   "breakS": 1,
-  "maxAlive": 8,
+  "maxAlive": 5,
   "minSpawnDistance": 0,
   "spawnPoints": [{ "x": 0, "y": 24, "z": 8 }],
   "waves": [
@@ -10,7 +10,8 @@
       "spawnIntervalS": 0.18,
       "groups": [
         { "enemy": "gunner", "count": 1 },
-        { "enemy": "hacker", "count": 1 }
+        { "enemy": "hacker", "count": 1 },
+        { "enemy": "drone", "count": 3 }
       ]
     }
   ]

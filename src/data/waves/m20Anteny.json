@@ -2,7 +2,7 @@
   "id": "m20Anteny",
   "firstBreakS": 0,
   "breakS": 1,
-  "maxAlive": 8,
+  "maxAlive": 5,
   "minSpawnDistance": 0,
   "spawnPoints": [
     { "x": -60, "y": 0, "z": -3 },
@@ -14,6 +14,21 @@
       "groups": [
         { "enemy": "turret", "count": 2 },
         { "enemy": "drone", "count": 2 }
+      ]
+    },
+    {
+      "spawnIntervalS": 0.25,
+      "groups": [
+        { "enemy": "monk", "count": 1 },
+        { "enemy": "drone", "count": 2 }
+      ]
+    },
+    {
+      "spawnIntervalS": 0.25,
+      "groups": [
+        { "enemy": "laserTurret", "count": 1 },
+        { "enemy": "drone", "count": 2 },
+        { "enemy": "gunner", "count": 2 }
       ]
     }
   ]

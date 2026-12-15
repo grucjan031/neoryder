@@ -14,14 +14,9 @@
     {
       "spawnIntervalS": 0.5,
       "groups": [
-        {
-          "enemy": "sniper",
-          "count": 2
-        },
-        {
-          "enemy": "drone",
-          "count": 2
-        }
+        { "enemy": "sniper", "count": 2 },
+        { "enemy": "drone", "count": 2 },
+        { "enemy": "helixGuard", "count": 2 }
       ]
     }
   ]

@@ -6,28 +6,15 @@
   "act": 1,
   "sectorId": "kurogane",
   "summary": "Kurogane zamyka kurierów w kontenerach przy starej bocznicy w Niecce. Otwórz trzy cele, uwolnij Nadię Korsak i pokonaj Egzekutora, aby wyprowadzić zatrzymanych przez zachodnią bramę.",
-  "requires": [
-    "m01-maszty"
-  ],
+  "requires": ["m01-maszty"],
   "layers": 7,
-  "enemies": [
-    "assaulter",
-    "gunner",
-    "turret",
-    "executor"
-  ],
+  "enemies": ["assaulter", "gunner", "turret", "executor", "bladeDancer"],
   "fixedNodes": [
     {
       "layer": 7,
       "type": "combat",
       "roomId": "combatYard",
-      "objectives": [
-        "cell-1",
-        "cell-2",
-        "cell-3",
-        "executor",
-        "exit"
-      ],
+      "objectives": ["cell-1", "cell-2", "cell-3", "executor", "exit"],
       "final": true
     }
   ],
@@ -54,9 +41,7 @@
         "z": 7
       },
       "holdS": 2,
-      "unlockAfter": [
-        "cell-1"
-      ]
+      "unlockAfter": ["cell-1"]
     },
     {
       "id": "cell-3",
@@ -68,9 +53,7 @@
         "z": -7
       },
       "holdS": 2,
-      "unlockAfter": [
-        "cell-2"
-      ]
+      "unlockAfter": ["cell-2"]
     },
     {
       "id": "executor",
@@ -87,12 +70,7 @@
         "z": 0
       },
       "holdS": 2,
-      "unlockAfter": [
-        "cell-1",
-        "cell-2",
-        "cell-3",
-        "executor"
-      ]
+      "unlockAfter": ["cell-1", "cell-2", "cell-3", "executor"]
     }
   ],
   "briefing": [

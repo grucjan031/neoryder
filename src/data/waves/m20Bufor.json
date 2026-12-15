@@ -2,7 +2,7 @@
   "id": "m20Bufor",
   "firstBreakS": 0,
   "breakS": 1,
-  "maxAlive": 8,
+  "maxAlive": 5,
   "minSpawnDistance": 0,
   "spawnPoints": [
     { "x": -43, "y": 0, "z": 4 },
@@ -12,8 +12,16 @@
     {
       "spawnIntervalS": 0.25,
       "groups": [
+        { "enemy": "sentinelMech", "count": 1 },
+        { "enemy": "assaulter", "count": 1 },
+        { "enemy": "shielder", "count": 1 }
+      ]
+    },
+    {
+      "spawnIntervalS": 0.25,
+      "groups": [
         { "enemy": "assaulter", "count": 2 },
-        { "enemy": "shielder", "count": 2 }
+        { "enemy": "gunner", "count": 3 }
       ]
     }
   ]

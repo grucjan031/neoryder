@@ -15,7 +15,9 @@
     "assaulter",
     "gunner",
     "shielder",
-    "orbisStrikeLead"
+    "orbisStrikeLead",
+    "bastion",
+    "spider"
   ],
   "fixedNodes": [
     {

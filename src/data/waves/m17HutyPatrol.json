@@ -2,7 +2,7 @@
   "id": "m17HutyPatrol",
   "firstBreakS": 0,
   "breakS": 1,
-  "maxAlive": 8,
+  "maxAlive": 5,
   "minSpawnDistance": 0,
   "spawnPoints": [
     { "x": 23.5, "y": 0, "z": 0 },
@@ -12,8 +12,16 @@
     {
       "spawnIntervalS": 0.28,
       "groups": [
-        { "enemy": "assaulter", "count": 1 },
+        { "enemy": "colossus", "count": 1 },
         { "enemy": "gunner", "count": 1 },
+        { "enemy": "drone", "count": 1 }
+      ]
+    },
+    {
+      "spawnIntervalS": 0.28,
+      "groups": [
+        { "enemy": "assaulter", "count": 2 },
+        { "enemy": "gunner", "count": 2 },
         { "enemy": "drone", "count": 1 }
       ]
     }

@@ -2,7 +2,7 @@
   "id": "m17TamaObstawa",
   "firstBreakS": 0,
   "breakS": 1,
-  "maxAlive": 8,
+  "maxAlive": 5,
   "minSpawnDistance": 0,
   "spawnPoints": [
     { "x": -1, "y": -3, "z": 50 },
@@ -14,7 +14,8 @@
       "spawnIntervalS": 0.28,
       "groups": [
         { "enemy": "turret", "count": 2 },
-        { "enemy": "hacker", "count": 1 }
+        { "enemy": "hacker", "count": 1 },
+        { "enemy": "gunner", "count": 2 }
       ]
     }
   ]

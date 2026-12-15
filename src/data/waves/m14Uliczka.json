@@ -2,7 +2,7 @@
   "id": "m14Uliczka",
   "firstBreakS": 0,
   "breakS": 1,
-  "maxAlive": 8,
+  "maxAlive": 4,
   "minSpawnDistance": 0,
   "spawnPoints": [
     { "x": 25, "y": 0, "z": -3 },
@@ -12,8 +12,15 @@
     {
       "spawnIntervalS": 0.35,
       "groups": [
-        { "enemy": "assaulter", "count": 2 },
-        { "enemy": "drone", "count": 1 }
+        { "enemy": "spider", "count": 1 },
+        { "enemy": "assaulter", "count": 2 }
+      ]
+    },
+    {
+      "spawnIntervalS": 0.35,
+      "groups": [
+        { "enemy": "gunner", "count": 2 },
+        { "enemy": "drone", "count": 2 }
       ]
     }
   ]
