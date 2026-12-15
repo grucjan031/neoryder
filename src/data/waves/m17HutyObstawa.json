@@ -2,7 +2,7 @@
   "id": "m17HutyObstawa",
   "firstBreakS": 0,
   "breakS": 1,
-  "maxAlive": 8,
+  "maxAlive": 5,
   "minSpawnDistance": 0,
   "spawnPoints": [
     { "x": 53, "y": 0, "z": -1 },
@@ -13,8 +13,16 @@
     {
       "spawnIntervalS": 0.28,
       "groups": [
-        { "enemy": "gunner", "count": 2 },
-        { "enemy": "assaulter", "count": 1 }
+        { "enemy": "gunner", "count": 3 },
+        { "enemy": "assaulter", "count": 1 },
+        { "enemy": "spotter", "count": 1 }
+      ]
+    },
+    {
+      "spawnIntervalS": 0.28,
+      "groups": [
+        { "enemy": "assaulter", "count": 2 },
+        { "enemy": "drone", "count": 2 }
       ]
     }
   ]

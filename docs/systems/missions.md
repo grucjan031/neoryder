@@ -1,5 +1,20 @@
 # Misje fabularne
 
+## Bramka krzywej R28-M
+
+`npm run balance:missions` wylicza [werdykt dla 20 misji](../balance-misje.md#bramka-krzywej-r28)
+według `src/data/balance/missionCurve.json`. Średnia utrata HP na starcie ma wynosić
+65–135% bazy `90 + 4 × (numer − 1)`. Do trzech uzasadnionych oddechów ma minimum
+40% bazy, a finały aktów mają maksimum 180%. Żadna ścieżka w pojedynczym
+starciu nie może przekroczyć 400% HP. Średnia z misji każdego kolejnego aktu
+musi wzrosnąć o co najmniej 5%. Test `missionCurve.test.ts` obejmuje M01–M20,
+oba wzrosty średniej i werdykt kampanii. W R28-M kampania zalicza bramkę.
+Średnie aktów wynoszą kolejno 106,7%, 113,2% i 119,3% HP. Najwyższa strata
+to 373,0% HP w M15 (`napor`, Ostrze). Obrona trwa nadal 72 s, a po pierwszej
+turze wraca pojedynczy strzelec. M16 pozostaje oddechem, M20 finałem.
+M07 daje oddech po Brandcie, a M13 korzysta z limitu finału. W M11–M13 presję
+zwiększa skład fal przy niezmienionych oknach procedur. Raport ocenia całą kampanię.
+
 Opcjonalne `objectiveNpcs[].look` dobiera strój cywila przy celu. Pola `torso`, `prop`, `shade`
 i `headwear` odpowiadają wariantom widoku kryjówki. Misje obsługują również `headwear: "hair_bob"`.
 `seated` określa siedzisko i animację. W M16 Marta siedzi przy biurku w czwartym rzędzie,

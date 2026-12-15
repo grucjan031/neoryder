@@ -5,7 +5,7 @@
   "role": "Lekki karabin maszynowy: prawie się nie przegrzewa, ale wolno celuje i długo stygnie.",
   "source": "drop",
   "fireMode": "projectile",
-  "damage": 16,
+  "damage": 14,
   "fireRateHz": 12,
   "automatic": true,
   "heatPerShot": 1.15,

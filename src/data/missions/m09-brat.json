@@ -14,7 +14,10 @@
     "shielder",
     "drone",
     "hacker",
-    "securityChief"
+    "securityChief",
+    "heavyGunner",
+    "signaler",
+    "helixGuard"
   ],
   "fixedNodes": [
     {

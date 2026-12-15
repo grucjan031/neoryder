@@ -8,7 +8,7 @@
   "summary": "Przeprowadź Bajta przez budynek Orbis na Bulwarze i wróć z planami Masztu.",
   "requires": ["m15-kamienna"],
   "layers": 7,
-  "enemies": ["drone", "gunner", "assaulter", "hacker", "turret"],
+  "enemies": ["drone", "gunner", "assaulter", "hacker", "turret", "caller"],
   "fixedNodes": [
     {
       "layer": 7,

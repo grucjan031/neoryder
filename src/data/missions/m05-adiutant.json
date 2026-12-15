@@ -8,7 +8,16 @@
   "requires": ["m04-ladunek-klasy-k"],
   "summary": "Ścigaj konwój Hanny Wirskiej po dachach Hut. Omiń grodzie, pokonaj snajperów i eskortę, przejmij kartę do sieci ochrony Brandta i zniknij szybem technicznym.",
   "layers": 7,
-  "enemies": ["assaulter", "gunner", "turret", "shielder", "drone", "sniper"],
+  "enemies": [
+    "assaulter",
+    "gunner",
+    "turret",
+    "shielder",
+    "drone",
+    "sniper",
+    "leaper",
+    "hunter"
+  ],
   "fixedNodes": [
     {
       "layer": 7,

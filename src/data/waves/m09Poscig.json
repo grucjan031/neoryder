@@ -14,14 +14,9 @@
     {
       "spawnIntervalS": 0.5,
       "groups": [
-        {
-          "enemy": "assaulter",
-          "count": 2
-        },
-        {
-          "enemy": "gunner",
-          "count": 2
-        }
+        { "enemy": "assaulter", "count": 2 },
+        { "enemy": "gunner", "count": 2 },
+        { "enemy": "helixGuard", "count": 1 }
       ]
     }
   ]

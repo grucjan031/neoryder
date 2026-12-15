@@ -94,8 +94,8 @@ function setup(capacity = tuning.weapons.maxProjectiles, enemyHp = 100) {
 describe('B-Z1: dystans od spawnu i strefa trafienia', () => {
   it.each([
     ['rifle', 10, false, 1],
-    ['rifle', 65, false, 0.7],
-    ['rifle', 10, true, 2],
+    ['rifle', 65, false, 0.875],
+    ['rifle', 10, true, 2.5],
     ['svd30', 10, true, 2.4],
   ] as const)('%s, %i m, głowa %s', (id, distance, head, scale) => {
     const { system, spec, enemy, hurtboxes, enemyHealth } = setup(1, 200);

@@ -1,6 +1,6 @@
 {
   "id": "m11Patrol",
-  "maxAlive": 2,
+  "maxAlive": 3,
   "firstBreakS": 0,
   "breakS": 0,
   "minSpawnDistance": 2,
@@ -12,8 +12,9 @@
     {
       "spawnIntervalS": 0.55,
       "groups": [
-        { "enemy": "drone", "count": 1 },
-        { "enemy": "gunner", "count": 1 }
+        { "enemy": "gunner", "count": 1 },
+        { "enemy": "spotter", "count": 1 },
+        { "enemy": "drone", "count": 1 }
       ]
     }
   ]

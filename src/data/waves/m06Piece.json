@@ -15,16 +15,12 @@
       "spawnIntervalS": 0.5,
       "groups": [
         {
-          "enemy": "assaulter",
-          "count": 3
-        },
-        {
-          "enemy": "gunner",
-          "count": 2
-        },
-        {
-          "enemy": "drone",
+          "enemy": "crusher",
           "count": 1
+        },
+        {
+          "enemy": "assaulter",
+          "count": 2
         }
       ]
     }

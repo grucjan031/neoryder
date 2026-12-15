@@ -196,13 +196,14 @@ it('styles loaded models, changes local heat neons and disposes source and local
   const dispose = vi.spyOn(vents.material, 'dispose');
   const instances: InstancedMesh[] = [];
   three.traverse((object) => {
-    // Inne pule (efekty, ramki neonów) też są instancjami; liczymy tylko pule pocisków po 256.
+    // Inne pule (efekty, ramki neonów) też są instancjami; liczymy tylko pule pocisków po 256:
+    // gracz, wróg oraz rdzeń i poświata rzuconego ostrza Twina.
     if (object instanceof InstancedMesh && object.instanceMatrix.count === 256)
       instances.push(object);
   });
-  expect(instances).toHaveLength(2);
+  expect(instances).toHaveLength(4);
   expect(instances.map((mesh) => mesh.instanceMatrix.count)).toEqual([
-    256, 256,
+    256, 256, 256, 256,
   ]);
   scene.dispose();
   active.splice(active.indexOf(scene), 1);

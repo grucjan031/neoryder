@@ -31,6 +31,35 @@ import { ArenaNavigation } from '../world/arenaNavigation';
 type Model = ReturnType<typeof modelSpeedruns>[number];
 const thresholds: Record<string, { gold: number; bronze: number }> =
   medals.missions;
+
+// botView udostępnia widoczne cele na nominalnej wysokości głowy.
+// Dostęp do fizyki izolujemy tutaj, bez zmiany sceny ani stanu symulacji.
+function observeTargets(scene: MissionScene, view: BotView) {
+  const room = scene['room'];
+  if (!room || !view.enemies.length) return;
+  const { origin } = room['aim']();
+  view.obstructed = (target) => room['projectiles'].wallBetween(origin, target);
+  const heads = new Map<number, BotView['position']>();
+  for (const box of room['hurtboxes'].values()) {
+    if (!box.headshot) continue;
+    const collider = room['world'].getCollider(box.colliderHandle);
+    if (collider?.isEnabled()) heads.set(box.entity, collider.translation());
+  }
+  room['manager'].forEach((enemy) => {
+    const head = heads.get(enemy.id);
+    if (!head) return;
+    const p = enemy.current.position;
+    const index = view.enemies.findIndex(
+      (e) =>
+        e.x === p.x &&
+        e.z === p.z &&
+        e.y === p.y + (enemy.definition.body?.headY ?? 0),
+    );
+    // Pozycja z botView służy też do nawigacji przez encounterTargets.
+    if (index >= 0) view.enemies[index] = { ...view.enemies[index]!, ...head };
+  });
+}
+
 export async function runMission(
   model: Model,
   seed: string,
@@ -128,7 +157,7 @@ export async function runMission(
         objective?.kind === 'sabotage' ? objective.blastRadiusM : undefined;
       const guardRadius =
         objective?.kind === 'defend' && objective.suppressPowers
-          ? objective.radiusM - tuning.bot.floorProbeM
+          ? objective.radiusM - (3 * tuning.bot.floorProbeM) / 4
           : undefined;
       if (!lift)
         return {
@@ -282,6 +311,7 @@ export async function runMission(
     const segments = [];
     let segment;
     for (let step = 1; step <= Math.ceil(limitS / SIM_DT); step++) {
+      observeTargets(scene, view);
       const input = bot.next(view);
       if (!segment || segment.target !== bot.target) {
         segment = {

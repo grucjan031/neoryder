@@ -1,4 +1,5 @@
 import { tuning } from '../core/tuning';
+import { missionCurve as curve } from '../data/balance/missionCurveSchema';
 import player from '../data/scenes/roomPlayer.json';
 import blaster from '../data/weapons/blaster.json';
 import chain from '../data/powers/chain.json';
@@ -429,6 +430,82 @@ const format = (v: number) => v.toFixed(1).replace('.', ',');
 const triple = (v: number[]) => v.map(format).join(' / ');
 const paths = ['Ostrze', 'Moc', 'Strzelec'];
 
+type CurveInput = Pick<Mission, 'number' | 'act' | 'percent'> & {
+  rows: Pick<Mission['rows'][number], 'id' | 'pressure'>[];
+};
+
+export function evaluateMissionCurve(campaign: CurveInput[]) {
+  const missions = campaign.map(({ number, percent, rows }) => {
+    const base = curve.start + curve.step * (number - 1);
+    const reason = curve.breathers.find((b) => b.mission === number)?.reason;
+    const peak = curve.peaks.some((n) => n === number);
+    const lower = base * (reason ? curve.breatherLower : curve.lower);
+    const upper = base * (peak ? curve.peakUpper : curve.upper);
+    const worst = rows
+      .flatMap((row) =>
+        row.pressure.map((loss, i) => ({
+          encounter: row.id,
+          path: paths[i],
+          loss,
+        })),
+      )
+      .sort((a, b) => b.loss - a.loss)[0];
+    const passed =
+      percent >= lower &&
+      percent <= upper &&
+      !!worst &&
+      worst.loss <= curve.encounterLimit;
+    return { number, base, lower, upper, percent, worst, reason, peak, passed };
+  });
+  const averages = [1, 2, 3].map((act) =>
+    mean(campaign.filter((m) => m.act === act).map((m) => m.percent)),
+  );
+  const acts = averages.map((average, i) => {
+    const minimum = i ? averages[i - 1]! * curve.actGrowth : 0;
+    return { average, minimum, passed: average >= minimum };
+  });
+  const numbers = new Set(missions.map((m) => m.number));
+  const complete = Array.from({ length: 20 }, (_, i) => i + 1).every((n) =>
+    numbers.has(n),
+  );
+  return {
+    missions,
+    acts,
+    passed: complete && [...missions, ...acts].every((m) => m.passed),
+  };
+}
+
+function curveReport(campaign: Mission[]) {
+  const result = evaluateMissionCurve(campaign);
+  const verdict = (passed: boolean) => (passed ? 'TAK' : 'NIE');
+  return [
+    '',
+    '## Bramka krzywej R28',
+    '',
+    `**R28-M dla całej kampanii — ${verdict(result.passed)}.** Baza w % HP = ${curve.start} + ${curve.step} × (numer misji − 1). Najgorsze starcie na dowolnej ścieżce może kosztować najwyżej ${curve.encounterLimit}% HP. Porównania poprzedzają zaokrąglenie.`,
+    '',
+    '| Misja | Baza | Przedział | Średnia | Maksimum (% HP) | Wyjątek | Spełnia |',
+    '| --- | ---: | ---: | ---: | --- | --- | --- |',
+    ...result.missions.map((m) => {
+      const w = m.worst;
+      const max = w
+        ? `${format(w.loss)} · ${w.encounter} · ${w.path}`
+        : 'brak starć';
+      return `| M${String(m.number).padStart(2, '0')} | ${format(m.base)} | ${format(m.lower)}–${format(m.upper)} | ${format(m.percent)} | ${max} | ${m.reason ?? (m.peak ? 'Finał' : '—')} | ${verdict(m.passed)} |`;
+    }),
+    '',
+    `Każda misja ma równą wagę. Wymagany mnożnik średniej poprzedniego aktu wynosi ${curve.actGrowth.toLocaleString('pl-PL')}.`,
+    '',
+    ...result.acts.map(
+      (a, i) =>
+        `- Akt ${['I', 'II', 'III'][i]} — ${format(a.average)}% HP` +
+        (i
+          ? `, minimum ${format(a.minimum)}% HP — ${verdict(a.passed)}`
+          : ' (punkt odniesienia)'),
+    ),
+  ];
+}
+
 function finalActNotes(act: Mission[]) {
   const mission = (n: number) => act.find((m) => m.number === n);
   const m14 = mission(14),
@@ -648,6 +725,7 @@ export function renderMissionReport(
     );
   }
   lines.push(
+    ...curveReport(act),
     ...finalActNotes(act),
     '',
     '## Ograniczenia',

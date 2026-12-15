@@ -15,6 +15,7 @@ export interface BotView {
   state: string;
   failure?: string;
   terrain?: (dx: number, dz: number) => number;
+  obstructed?: (target: Vec3) => boolean;
   encounterTargets?: Record<string, Vec3[]>;
   openGates?: string[];
   cleared?: string[];
@@ -50,14 +51,21 @@ const horizontal = (a: Vec3, b: Vec3) => Math.hypot(a.x - b.x, a.z - b.z);
 const angle = (n: number) => Math.atan2(Math.sin(n), Math.cos(n));
 type Tactics = keyof typeof tuning.bot.tactics;
 const campaignTactics: Readonly<Record<string, Tactics>> = {
-  'm07-nocny-dyzur': 'distant',
+  'm01-maszty': 'advance',
+  'm02-punkt-kontrolny': 'advance',
   'm04-ladunek-klasy-k': 'convoy',
-  'm09-brat': 'distant',
-  'm13-kamerton': 'distant',
   'm05-adiutant': 'advance',
+  'm07-nocny-dyzur': 'advance',
+  'm09-brat': 'advance',
   'm10-archiwum': 'advance',
-  'm18-strojenie': 'suppress',
+  'm13-kamerton': 'distant',
   'm14-palacz': 'flank',
+  'm17-przerwa-w-dostawie': 'flank',
+  'm18-strojenie': 'suppress',
+};
+const assistTactics: Readonly<Record<string, Tactics>> = {
+  'm13-kamerton': 'flank',
+  'm18-strojenie': 'advance',
 };
 export class MissionBot {
   private readonly rules: typeof tuning.bot;
@@ -88,10 +96,9 @@ export class MissionBot {
     private readonly missionId = '',
     assisted = false,
   ) {
-    const tactic =
-      assisted && missionId === 'm13-kamerton'
-        ? 'flank'
-        : campaignTactics[missionId];
+    const tactic = assisted
+      ? (assistTactics[missionId] ?? campaignTactics[missionId])
+      : campaignTactics[missionId];
     this.pursueHidden = tactic === 'suppress';
     this.closeOnShield = tactic !== 'distant';
     this.rules = tactic
@@ -100,6 +107,10 @@ export class MissionBot {
   }
   next(view: BotView): InputSnapshot {
     const rules = this.rules;
+    if (view.obstructed) {
+      const blocked = view.obstructed;
+      view = { ...view, enemies: view.enemies.filter((e) => !blocked(e)) };
+    }
     const held = new Set<Action>();
     const p = view.position;
     let stop = this.stops[this.cursor];
@@ -265,7 +276,9 @@ export class MissionBot {
     const rotate = (r: number) =>
       -Math.max(-max, Math.min(max, r)) / tuning.player.lookSensitivity;
     const yawError = angle(yaw - view.yaw);
-    if (!this.time) held.add('weapon1');
+    // Slot 1 to ostrze; broń palna bota (blaster) siedzi w slocie podręcznym.
+    if (!this.time) held.add('weapon3');
+    if (enemy) held.add('aim');
     if (
       enemy &&
       Math.abs(yawError) < rules.aimTolerance &&
@@ -388,6 +401,18 @@ export class MissionBot {
           }
         }
       }
+    }
+    // Po transferze okrążaj odsłonięty rdzeń zamiast biec pod niego.
+    const orbit = stop?.shoot && this.missionId === 'm20-cisza';
+    if ((stop?.guardRadius || orbit) && view.grounded) held.add('jump');
+    if (orbit) {
+      held.delete('moveRight');
+      held.delete('moveForward');
+      held.delete('moveBack');
+      held.delete('aim');
+      held.delete('power2');
+      held.delete('sprint');
+      held.add('moveLeft');
     }
     const pressed = new Set([...held].filter((a) => !this.previous.has(a)));
     const released = new Set([...this.previous].filter((a) => !held.has(a)));

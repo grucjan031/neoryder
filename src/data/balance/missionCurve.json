@@ -1,0 +1,21 @@
+{
+  "start": 90,
+  "step": 4,
+  "lower": 0.65,
+  "upper": 1.35,
+  "breatherLower": 0.4,
+  "peakUpper": 1.8,
+  "actGrowth": 1.05,
+  "encounterLimit": 400,
+  "breathers": [
+    {
+      "mission": 7,
+      "reason": "Spokojniejsze otwarcie aktu II po walce z Brandtem."
+    },
+    {
+      "mission": 16,
+      "reason": "Eskorta Bajta premiuje omijanie alarmów po obronie zastawki."
+    }
+  ],
+  "peaks": [6, 13, 20]
+}

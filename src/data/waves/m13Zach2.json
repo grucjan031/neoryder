@@ -13,7 +13,8 @@
       "spawnIntervalS": 0.5,
       "groups": [
         { "enemy": "assaulter", "count": 2 },
-        { "enemy": "drone", "count": 1 }
+        { "enemy": "drone", "count": 1 },
+        { "enemy": "helixGuard", "count": 2 }
       ]
     }
   ]

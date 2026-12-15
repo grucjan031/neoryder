@@ -15,7 +15,9 @@
     "drone",
     "executor",
     "assaulter",
-    "lind"
+    "lind",
+    "helixGuard",
+    "helixMedic"
   ],
   "fixedNodes": [
     {

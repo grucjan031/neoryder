@@ -6,15 +6,9 @@
   "act": 2,
   "summary": "Helixa odcięła blok na Bulwarze po rozstrojeniu całej partii Akordu. Otwórz drogi trzem grupom cywilów i osłoń ich ewakuację windą towarową. Szron idzie z tobą.",
   "sectorId": "kurogane",
-  "requires": [
-    "m07-nocny-dyzur"
-  ],
+  "requires": ["m07-nocny-dyzur"],
   "layers": 7,
-  "enemies": [
-    "gunner",
-    "shielder",
-    "rozstrojony"
-  ],
+  "enemies": ["gunner", "shielder", "rozstrojony", "poisoner"],
   "fixedNodes": [
     {
       "layer": 7,
@@ -68,9 +62,7 @@
         "z": 0
       },
       "holdS": 2,
-      "unlockAfter": [
-        "grupa-a"
-      ]
+      "unlockAfter": ["grupa-a"]
     },
     {
       "id": "grupa-b",
@@ -94,9 +86,7 @@
         "z": 0
       },
       "holdS": 2,
-      "unlockAfter": [
-        "grupa-b"
-      ]
+      "unlockAfter": ["grupa-b"]
     },
     {
       "id": "grupa-c",
@@ -143,12 +133,7 @@
         "z": 0
       },
       "holdS": 2,
-      "unlockAfter": [
-        "grupa-a",
-        "grupa-b",
-        "grupa-c",
-        "ewakuacja"
-      ]
+      "unlockAfter": ["grupa-a", "grupa-b", "grupa-c", "ewakuacja"]
     }
   ],
   "briefing": [

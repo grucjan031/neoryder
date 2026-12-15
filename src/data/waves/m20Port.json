@@ -2,7 +2,7 @@
   "id": "m20Port",
   "firstBreakS": 0,
   "breakS": 1,
-  "maxAlive": 8,
+  "maxAlive": 4,
   "minSpawnDistance": 0,
   "spawnPoints": [
     { "x": 11, "y": 0, "z": -3 },
@@ -13,7 +13,7 @@
       "spawnIntervalS": 0.25,
       "groups": [
         { "enemy": "hacker", "count": 2 },
-        { "enemy": "gunner", "count": 2 },
+        { "enemy": "gunner", "count": 1 },
         { "enemy": "drone", "count": 1 }
       ]
     }

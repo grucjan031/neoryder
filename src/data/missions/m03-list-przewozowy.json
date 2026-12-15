@@ -9,7 +9,14 @@
   "requires": ["m02-punkt-kontrolny"],
   "layers": 7,
   "splashAct": 1,
-  "enemies": ["assaulter", "gunner", "turret", "shielder", "drone"],
+  "enemies": [
+    "assaulter",
+    "gunner",
+    "turret",
+    "shielder",
+    "drone",
+    "shotgunner"
+  ],
   "fixedNodes": [
     {
       "layer": 3,

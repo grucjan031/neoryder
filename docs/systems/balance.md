@@ -1,5 +1,17 @@
 # Symulator balansu F2-18
 
+## Skuteczność broni R28-B
+
+`npm run balance:weapons` generuje [raport](../balance-bronie.md) z 4096 prób.
+`Weapon` strzela do kolejnych pięciu celów. Model rzutuje kierunki pocisków
+na tułów i głowę, uwzględnia odrzut, spadek obrażeń i ciepło. Bramka porównuje
+średnie geometryczne TTK dla trzech typów wrogów w dziewięciu scenariuszach.
+Sprawdza dominację, nisze, role, rozrzut na 20 m i przewagę nagród nad sklepem.
+Vitest używa 128 prób z tego samego ciągu seedów do kontroli werdyktu.
+Pełny raport sprawdza dodatkowo precyzję oszacowania TTK.
+
+## Symulacja F2
+
 `npm run balance` uruchamia `src/balance/run.mjs` w Node. Istniejący Vite przez
 `createServer` w trybie middleware i `ssrLoadModule` przekształca TypeScript oraz
 `import.meta.glob` loaderów. Nie uruchamia serwera HTTP, przeglądarki ani Rapier;
@@ -240,3 +252,10 @@ Raport zawiera też tabelę nagród za typowe zwycięstwo i śmierć w warstwie 
 zagrożenia 0–3 (`rewardMult`: 1; 1,15; 1,3; 1,45; Rdzenie za zwycięstwo +`victoryCores`).
 Trudność (`src/data/difficulty.json`: easy, normal, hard, nightmare) nie jest częścią żadnej
 z tych symulacji; opisuje ją `docs/systems/difficulty.md`.
+
+## Ekonomia warsztatu R28-Z3
+
+`npm run balance:economy` generuje [oś zakupów, bilans walut i warianty cen](../balance-ekonomia.md).
+`src/balance/economySim.ts` rozlicza runy F4, misje i tryby dodatkowe przez `MetaManager`.
+Profile różnią się kolejnością zakupów. Warianty cen działają wyłącznie na kopiach definicji
+w pamięci. Test zgodności z F4 i bilansu znajduje się w `tests/unit/economySim.test.ts`.

@@ -4,93 +4,283 @@ import { readFileSync } from 'node:fs';
 import { COLOR, R, vec } from './_runKit.mjs';
 import { box, deck, segmentedWall } from './_run3Kit.mjs';
 
-const BOUNDS = JSON.parse(readFileSync(new URL('../../../src/data/render/mapModelBounds.json', import.meta.url), 'utf8'));
-const DECOR = JSON.parse(readFileSync(new URL('../../../src/world/decorBounds.json', import.meta.url), 'utf8'));
+const BOUNDS = JSON.parse(
+  readFileSync(
+    new URL('../../../src/data/render/mapModelBounds.json', import.meta.url),
+    'utf8',
+  ),
+);
+const DECOR = JSON.parse(
+  readFileSync(
+    new URL('../../../src/world/decorBounds.json', import.meta.url),
+    'utf8',
+  ),
+);
 const bounds = (m) => BOUNDS[m] ?? DECOR[m];
-const Q = Math.PI / 2, PI = Math.PI;
-const still = { walkable: false }, hidden = { visible: false, walkable: false };
+const Q = Math.PI / 2,
+  PI = Math.PI;
+const still = { walkable: false },
+  hidden = { visible: false, walkable: false };
 
-export const START_X = -21, EXIT_X = -5;
-const HALL_H = 7.5, LOW_H = 3.8;
-const WET = 'blm_floor_wet', PLATE = 'blm_floor_plate', TILE = 'blm_wall_tile', BRICK = 'blm_wall_brick',
-  SCRAP = 'blm_wall_scrap', ROOF = 'blm_ceiling';
+export const START_X = -21,
+  EXIT_X = -5;
+const HALL_H = 7.5,
+  LOW_H = 3.8;
+const WET = 'blm_floor_wet',
+  PLATE = 'blm_floor_plate',
+  TILE = 'blm_wall_tile',
+  BRICK = 'blm_wall_brick',
+  SCRAP = 'blm_wall_scrap',
+  ROOF = 'blm_ceiling';
 
 export const ROOMS = {
   market: { r: [-14, 14, -8, 10], h: HALL_H, floor: WET, name: 'Hala targowa' },
-  electronics: { r: [-28, -14, -12, 0], h: LOW_H, floor: PLATE, name: 'Nielegalna elektronika' },
-  implants: { r: [-28, -14, 0, 12], h: LOW_H, floor: 'pst_floor_concrete', name: 'Warsztat implantów' },
+  electronics: {
+    r: [-28, -14, -12, 0],
+    h: LOW_H,
+    floor: PLATE,
+    name: 'Nielegalna elektronika',
+  },
+  implants: {
+    r: [-28, -14, 0, 12],
+    h: LOW_H,
+    floor: 'pst_floor_concrete',
+    name: 'Warsztat implantów',
+  },
   entry: { r: [-28, -14, 12, 22], h: LOW_H, floor: WET, name: 'Zejście' },
-  hacker: { r: [-28, -14, -22, -12], h: LOW_H, floor: 'pst_floor_concrete', name: 'Pokój hakera' },
-  storage: { r: [-14, 4, -22, -8], h: LOW_H, floor: PLATE, name: 'Magazyn nielegalnych towarów' },
-  backroom: { r: [4, 14, -22, -8], h: LOW_H, floor: 'pst_floor_wood', name: 'Zaplecze handlarzy' },
-  hidden: { r: [14, 28, -22, -12], h: LOW_H, floor: 'pst_floor_concrete', name: 'Ukryte pomieszczenie' },
-  arms: { r: [14, 28, -12, 0], h: LOW_H, floor: PLATE, name: 'Handlarz bronią' },
-  repair: { r: [14, 28, 0, 12], h: LOW_H, floor: WET, name: 'Punkt naprawy sprzętu' },
-  beds: { r: [14, 28, 12, 22], h: LOW_H, floor: 'pst_floor_concrete', name: 'Noclegownia' },
+  hacker: {
+    r: [-28, -14, -22, -12],
+    h: LOW_H,
+    floor: 'pst_floor_concrete',
+    name: 'Pokój hakera',
+  },
+  storage: {
+    r: [-14, 4, -22, -8],
+    h: LOW_H,
+    floor: PLATE,
+    name: 'Magazyn nielegalnych towarów',
+  },
+  backroom: {
+    r: [4, 14, -22, -8],
+    h: LOW_H,
+    floor: 'pst_floor_wood',
+    name: 'Zaplecze handlarzy',
+  },
+  hidden: {
+    r: [14, 28, -22, -12],
+    h: LOW_H,
+    floor: 'pst_floor_concrete',
+    name: 'Ukryte pomieszczenie',
+  },
+  arms: {
+    r: [14, 28, -12, 0],
+    h: LOW_H,
+    floor: PLATE,
+    name: 'Handlarz bronią',
+  },
+  repair: {
+    r: [14, 28, 0, 12],
+    h: LOW_H,
+    floor: WET,
+    name: 'Punkt naprawy sprzętu',
+  },
+  beds: {
+    r: [14, 28, 12, 22],
+    h: LOW_H,
+    floor: 'pst_floor_concrete',
+    name: 'Noclegownia',
+  },
   tunnel: { r: [4, 14, 10, 22], h: LOW_H, floor: WET, name: 'Tunel serwisowy' },
-  bar: { r: [-14, 4, 10, 22], h: LOW_H, floor: 'pst_floor_wood', name: 'Bar przemytników' },
+  bar: {
+    r: [-14, 4, 10, 22],
+    h: LOW_H,
+    floor: 'pst_floor_wood',
+    name: 'Bar przemytników',
+  },
 };
 
 const O = (axis, at, c, w, y1 = 2.4, y0 = 0) => ({ axis, at, c, w, y0, y1 });
 export const OPENINGS = [
-  O('z', -14, 16, 2.2), O('x', 12, -21, 2.2), O('z', -14, 6, 3, 3), O('x', 0, -24, 2),
-  O('z', -14, -4, 3.2, 2.2, 0.95), O('z', -14, -7, 1.4), O('x', -12, -18, 1.4), O('z', -14, -17, 2),
-  O('x', -8, -6, 3.6, 3), O('z', 4, -15, 2), O('x', -8, 9, 2), O('z', 14, -19, 1.6),
-  O('x', -12, 24, 2), O('z', 14, -4, 2.6, 2.2, 0.95), O('z', 14, -9.5, 1.4), O('x', 0, 24, 2),
-  O('z', 14, 6, 3, 3), O('x', 12, 21, 2), O('z', 14, 17, 2), O('z', 4, 16, 2),
-  O('x', 10, 9, 2.4), O('x', 10, -6, 4.4, 3),
+  O('z', -14, 16, 2.2),
+  O('x', 12, -21, 2.2),
+  O('z', -14, 6, 3, 3),
+  O('x', 0, -24, 2),
+  O('z', -14, -4, 3.2, 2.2, 0.95),
+  O('z', -14, -7, 1.4),
+  O('x', -12, -18, 1.4),
+  O('z', -14, -17, 2),
+  O('x', -8, -6, 3.6, 3),
+  O('z', 4, -15, 2),
+  O('x', -8, 9, 2),
+  O('z', 14, -19, 1.6),
+  O('x', -12, 24, 2),
+  O('z', 14, -4, 2.6, 2.2, 0.95),
+  O('z', 14, -9.5, 1.4),
+  O('x', 0, 24, 2),
+  O('z', 14, 6, 3, 3),
+  O('x', 12, 21, 2),
+  O('z', 14, 17, 2),
+  O('z', 4, 16, 2),
+  O('x', 10, 9, 2.4),
+  O('x', 10, -6, 4.4, 3),
 ];
 const WALLS = [
-  ['x', -8, -14, 14, HALL_H, BRICK], ['x', 10, -14, 14, HALL_H, BRICK],
-  ['z', -14, -8, 10, HALL_H, TILE], ['z', 14, -8, 10, HALL_H, TILE],
-  ['z', -14, -22, -8, LOW_H, SCRAP], ['z', -14, 10, 22, LOW_H, BRICK],
-  ['z', 14, -22, -8, LOW_H, BRICK], ['z', 14, 10, 22, LOW_H, SCRAP],
-  ['x', -12, -28, -14, LOW_H, SCRAP], ['x', 0, -28, -14, LOW_H, TILE], ['x', 12, -28, -14, LOW_H, BRICK],
-  ['x', -12, 14, 28, LOW_H, BRICK], ['x', 0, 14, 28, LOW_H, SCRAP], ['x', 12, 14, 28, LOW_H, TILE],
-  ['z', 4, -22, -8, LOW_H, SCRAP], ['z', 4, 10, 22, LOW_H, TILE],
+  ['x', -8, -14, 14, HALL_H, BRICK],
+  ['x', 10, -14, 14, HALL_H, BRICK],
+  ['z', -14, -8, 10, HALL_H, TILE],
+  ['z', 14, -8, 10, HALL_H, TILE],
+  ['z', -14, -22, -8, LOW_H, SCRAP],
+  ['z', -14, 10, 22, LOW_H, BRICK],
+  ['z', 14, -22, -8, LOW_H, BRICK],
+  ['z', 14, 10, 22, LOW_H, SCRAP],
+  ['x', -12, -28, -14, LOW_H, SCRAP],
+  ['x', 0, -28, -14, LOW_H, TILE],
+  ['x', 12, -28, -14, LOW_H, BRICK],
+  ['x', -12, 14, 28, LOW_H, BRICK],
+  ['x', 0, 14, 28, LOW_H, SCRAP],
+  ['x', 12, 14, 28, LOW_H, TILE],
+  ['z', 4, -22, -8, LOW_H, SCRAP],
+  ['z', 4, 10, 22, LOW_H, TILE],
 ];
 
 function wall(k, [axis, at, a, b, h, material]) {
-  const cuts = OPENINGS.filter((o) => o.axis === axis && o.at === at && o.c > a && o.c < b);
-  segmentedWall(k, axis, at, a, b, 0, h, material, cuts.map((o) => [o.c - o.w / 2, o.c + o.w / 2, o.y0, o.y1]), 0.4);
+  const cuts = OPENINGS.filter(
+    (o) => o.axis === axis && o.at === at && o.c > a && o.c < b,
+  );
+  segmentedWall(
+    k,
+    axis,
+    at,
+    a,
+    b,
+    0,
+    h,
+    material,
+    cuts.map((o) => [o.c - o.w / 2, o.c + o.w / 2, o.y0, o.y1]),
+    0.4,
+  );
 }
 function put(k, model, x, y, z, yaw = 0) {
   const { min, max } = bounds(model);
-  const cx = (min[0] + max[0]) / 2, cz = (min[2] + max[2]) / 2;
-  const w = max[0] - min[0], h = max[1] - min[1], d = max[2] - min[2];
+  const cx = (min[0] + max[0]) / 2,
+    cz = (min[2] + max[2]) / 2;
+  const w = max[0] - min[0],
+    h = max[1] - min[1],
+    d = max[2] - min[2];
   const odd = Math.abs(Math.sin(yaw)) > 0.5;
   k.deco(model, x, y, z, yaw);
-  box(k, x + cx * Math.cos(yaw) + cz * Math.sin(yaw), y + (min[1] + max[1]) / 2,
-    z - cx * Math.sin(yaw) + cz * Math.cos(yaw), odd ? d : w, h, odd ? w : d, 'metal', hidden);
+  box(
+    k,
+    x + cx * Math.cos(yaw) + cz * Math.sin(yaw),
+    y + (min[1] + max[1]) / 2,
+    z - cx * Math.sin(yaw) + cz * Math.cos(yaw),
+    odd ? d : w,
+    h,
+    odd ? w : d,
+    'metal',
+    hidden,
+  );
 }
-const edge = (room, side) => ({ w: ROOMS[room].r[0] === -28, e: ROOMS[room].r[1] === 28, n: ROOMS[room].r[2] === -22, s: ROOMS[room].r[3] === 22 })[side];
+const edge = (room, side) =>
+  ({
+    w: ROOMS[room].r[0] === -28,
+    e: ROOMS[room].r[1] === 28,
+    n: ROOMS[room].r[2] === -22,
+    s: ROOMS[room].r[3] === 22,
+  })[side];
 const half = (room, side) => (edge(room, side) ? 0 : 0.2);
-function against(k, room, side, along, model, { y = 0, collide = true, gap = 0.02 } = {}) {
+function against(
+  k,
+  room,
+  side,
+  along,
+  model,
+  { y = 0, collide = true, gap = 0.02 } = {},
+) {
   const [x0, x1, z0, z1] = ROOMS[room].r;
   const back = -bounds(model).min[2] + gap + half(room, side);
-  const [x, z, yaw] = { n: [along, z0 + back, 0], s: [along, z1 - back, PI], w: [x0 + back, along, Q], e: [x1 - back, along, -Q] }[side];
+  const [x, z, yaw] = {
+    n: [along, z0 + back, 0],
+    s: [along, z1 - back, PI],
+    w: [x0 + back, along, Q],
+    e: [x1 - back, along, -Q],
+  }[side];
   if (collide) put(k, model, x, y, z, yaw);
   else k.deco(model, x, y, z, yaw);
   return { x, z, yaw };
 }
-function decal(k, texture, x, y, z, w, h, yaw = 0, surface = 'wall', opacity = 1) {
-  const folder = texture === 'blm_hero_file' ? 'screens' : /^(blm|trm)_/.test(texture) ? 'posters' : undefined;
-  k.decals.push({ texture, ...(folder ? { textureFolder: folder } : {}), surface, position: vec(x, y, z), yaw, size: { w, h }, opacity });
+function decal(
+  k,
+  texture,
+  x,
+  y,
+  z,
+  w,
+  h,
+  yaw = 0,
+  surface = 'wall',
+  opacity = 1,
+) {
+  const folder =
+    texture === 'blm_hero_file'
+      ? 'screens'
+      : /^(blm|trm)_/.test(texture)
+        ? 'posters'
+        : undefined;
+  k.decals.push({
+    texture,
+    ...(folder ? { textureFolder: folder } : {}),
+    surface,
+    position: vec(x, y, z),
+    yaw,
+    size: { w, h },
+    opacity,
+  });
 }
 function wallDecal(k, room, side, along, y, texture, w, h) {
-  const [x0, x1, z0, z1] = ROOMS[room].r, f = half(room, side) + 0.015;
-  const [x, z, yaw] = { n: [along, z0 + f, 0], s: [along, z1 - f, PI], w: [x0 + f, along, Q], e: [x1 - f, along, -Q] }[side];
+  const [x0, x1, z0, z1] = ROOMS[room].r,
+    f = half(room, side) + 0.015;
+  const [x, z, yaw] = {
+    n: [along, z0 + f, 0],
+    s: [along, z1 - f, PI],
+    w: [x0 + f, along, Q],
+    e: [x1 - f, along, -Q],
+  }[side];
   decal(k, texture, x, y, z, w, h, yaw);
 }
 function wallNeon(k, room, side, along, y, texture, w, h, tint, flicker = 0.2) {
-  const [x0, x1, z0, z1] = ROOMS[room].r, f = half(room, side) + 0.05;
-  const [x, z, yaw] = { n: [along, z0 + f, 0], s: [along, z1 - f, PI], w: [x0 + f, along, Q], e: [x1 - f, along, -Q] }[side];
+  const [x0, x1, z0, z1] = ROOMS[room].r,
+    f = half(room, side) + 0.05;
+  const [x, z, yaw] = {
+    n: [along, z0 + f, 0],
+    s: [along, z1 - f, PI],
+    w: [x0 + f, along, Q],
+    e: [x1 - f, along, -Q],
+  }[side];
   k.neon(texture, x, y, z, w, h, yaw, tint, flicker);
 }
 const light = (k, x, y, z, color, power, range, flicker) =>
-  k.light(x, y, z, color, power, range, { floorY: 0, ...(flicker ? { flicker } : {}) });
-const npc = (k, id, x, z, yaw, state) => k.civilians.push({ id, position: vec(x, 0, z), yaw, ...(state ? { state } : {}) });
-const bulb = (k, x, h, z, color = COLOR.warm, power = 4, range = 7, flicker) => {
+  k.light(x, y, z, color, power, range, {
+    floorY: 0,
+    ...(flicker ? { flicker } : {}),
+  });
+const npc = (k, id, x, z, yaw, state) =>
+  k.civilians.push({
+    id,
+    position: vec(x, 0, z),
+    yaw,
+    ...(state ? { state } : {}),
+  });
+const bulb = (
+  k,
+  x,
+  h,
+  z,
+  color = COLOR.warm,
+  power = 4,
+  range = 7,
+  flicker,
+) => {
   k.deco('pst_bulb', x, h, z, 0);
   light(k, x, h - 1.5, z, color, power, range, flicker);
 };
@@ -106,19 +296,32 @@ function strip(k, x, z, h, c = 'warm', w = 2.4, d = 0.45, alongZ = false) {
 function pendant(k, x, z, h, drop, c, power, range, flicker) {
   box(k, x, h - drop / 2, z, 0.03, drop, 0.03, 'metal', ceil);
   box(k, x, h - drop - 0.06, z, 0.55, 0.12, 0.55, panelMat(c), ceil);
-  light(k, x, h - drop - 0.35, z, c === 'warm' ? COLOR.warm : COLOR[c], power, range, flicker);
+  light(
+    k,
+    x,
+    h - drop - 0.35,
+    z,
+    c === 'warm' ? COLOR.warm : COLOR[c],
+    power,
+    range,
+    flicker,
+  );
 }
 /** Siatka prostokątnych opraw w pokoju: jasny sufit zamiast czarnej płyty. */
 function ceilingRow(k, roomId, items) {
   const h = ROOMS[roomId].h;
-  for (const [x, z, c = 'warm', w = 2.4, alongZ = false] of items) strip(k, x, z, h, c, w, 0.45, alongZ);
+  for (const [x, z, c = 'warm', w = 2.4, alongZ = false] of items)
+    strip(k, x, z, h, c, w, 0.45, alongZ);
 }
 
 function shell(k) {
   for (const room of Object.values(ROOMS)) {
     const [x0, x1, z0, z1] = room.r;
     deck(k, R(x0, x1, z0, z1), 0, room.floor);
-    k.solid(R(x0, x1, z0, z1), room.h, room.h + 0.4, ROOF, { ceiling: true, walkable: false });
+    k.solid(R(x0, x1, z0, z1), room.h, room.h + 0.4, ROOF, {
+      ceiling: true,
+      walkable: false,
+    });
   }
   for (const w of WALLS) wall(k, w);
   k.perimeter({ heights: [HALL_H + 0.6], thickness: 1.2, material: BRICK });
@@ -131,19 +334,30 @@ function market(k) {
   for (const x of [-10, -3.5, 3.5, 10]) {
     box(k, x, HALL_H - 0.4, 1, 0.5, 0.8, 18, 'concrete', still);
   }
-  for (const [x, z] of [[-3.5, -2.5], [3.5, -2.5], [-3.5, 4.5], [3.5, 4.5]]) {
+  for (const [x, z] of [
+    [-3.5, -2.5],
+    [3.5, -2.5],
+    [-3.5, 4.5],
+    [3.5, 4.5],
+  ]) {
     box(k, x, HALL_H / 2, z, 0.8, HALL_H, 0.8, 'concrete', still);
     // Filar ma 0,8 m: tag mieści się na jego ścianie.
     decal(k, 'blm_tag_a', x + 0.41, 1.4, z, 0.76, 0.38, Q, 'wall', 0.9);
   }
   // Rząd północny stoisk (front na południe), rząd południowy (front na północ), wysepki pośrodku.
   const north = [
-    ['bw_targ_parts_stall', -11.2], ['bw_targ_noodle_cart', -1.4], ['city_market_stall_canopy', 2.6],
-    ['city_market_stall_canopy_violet', 6.2], ['bw_targ_parts_stall', 12.2],
+    ['bw_targ_parts_stall', -11.2],
+    ['bw_targ_noodle_cart', -1.4],
+    ['city_market_stall_canopy', 2.6],
+    ['city_market_stall_canopy_violet', 6.2],
+    ['bw_targ_parts_stall', 12.2],
   ];
   for (const [m, x] of north) put(k, m, x, 0, -6.4, 0);
   const south = [
-    ['city_stall', -11.4], ['bw_targ_tea_counter', -0.2], ['city_market_stall_canopy', 4.6], ['city_stall', 11.6],
+    ['city_stall', -11.4],
+    ['bw_targ_tea_counter', -0.2],
+    ['city_market_stall_canopy', 4.6],
+    ['city_stall', 11.6],
   ];
   // Wschodni stragan cofnięty od przejścia w ścianie x = 14 (z 4,5…7,5).
   for (const [m, x] of south) put(k, m, x, 0, x > 11 ? 8.6 : 8.3, PI);
@@ -174,22 +388,52 @@ function market(k) {
   k.deco('pst_bottles', -1.2, 0.91, -3.5, 0.3);
   k.deco('pst_bottles_b', 7.8, 1.1, 3.0, 1.1);
   // Sufit: kable, girlandy lampionów i lampy; wszystko mocowane do żeber.
-  for (const [x, z, m] of [[-6, -1, 'blm_cable_drape'], [5, 0.5, 'blm_cable_drape_b'], [0, 6, 'blm_cable_drape'], [0, -5, 'blm_cable_drape_b'],
-    [-7.5, 8.4, 'blm_cable_drape_b'], [8, 8.6, 'blm_cable_drape']])
+  for (const [x, z, m] of [
+    [-6, -1, 'blm_cable_drape'],
+    [5, 0.5, 'blm_cable_drape_b'],
+    [0, 6, 'blm_cable_drape'],
+    [0, -5, 'blm_cable_drape_b'],
+    [-7.5, 8.4, 'blm_cable_drape_b'],
+    [8, 8.6, 'blm_cable_drape'],
+  ])
     k.deco(m, x, x === 0 ? HALL_H : HALL_H - 0.8, z, x === 0 ? Q : 0);
   // Girlandy rozpięte dokładnie między żebrami (długość modelu 10 m, skala dopasowuje rozpiętość).
   for (const z of [-4.6, 2.6, 7.0]) {
     k.deco('city_lantern_string', 0, 6.68, z, 0, 0.7);
-    for (const x of [-6.75, 6.75]) k.deco('city_lantern_string', x, 6.68, z, 0, 0.65);
+    for (const x of [-6.75, 6.75])
+      k.deco('city_lantern_string', x, 6.68, z, 0, 0.65);
   }
   for (const x of [-10, 10]) k.deco('city_lantern_string', x, 6.68, 1, Q);
   k.deco('city_cable_span', 0, 6.6, 0.6, Q);
-  for (const [x, z] of [[-3.5, -3], [3.5, -3], [-3.5, 5.6], [3.5, 5.6], [-10, 1], [10, 1]])
+  for (const [x, z] of [
+    [-3.5, -3],
+    [3.5, -3],
+    [-3.5, 5.6],
+    [3.5, 5.6],
+    [-10, 1],
+    [10, 1],
+  ])
     k.deco('fus_highbay_light_strip', x, HALL_H - 1.15, z, Q);
-  for (const [x, z, amber] of [[-8, -3, 1], [-5, 3, 0], [-1, -2.6, 1], [2, 4, 0], [6, -1, 1], [9, 5, 0], [-10, 6, 1], [-12, -4.4, 0], [11.5, 6.2, 1], [0, 8.6, 0]])
-  {
+  for (const [x, z, amber] of [
+    [-8, -3, 1],
+    [-5, 3, 0],
+    [-1, -2.6, 1],
+    [2, 4, 0],
+    [6, -1, 1],
+    [9, 5, 0],
+    [-10, 6, 1],
+    [-12, -4.4, 0],
+    [11.5, 6.2, 1],
+    [0, 8.6, 0],
+  ]) {
     box(k, x, (4.5 + HALL_H) / 2, z, 0.035, HALL_H - 4.5, 0.035, 'metal', ceil);
-    k.deco(amber ? 'bw_targ_paper_lantern_amber' : 'bw_targ_paper_lantern', x, 3.6, z, 0);
+    k.deco(
+      amber ? 'bw_targ_paper_lantern_amber' : 'bw_targ_paper_lantern',
+      x,
+      3.6,
+      z,
+      0,
+    );
   }
   put(k, 'bw_targ_neon_totem', -13.2, 0, 1, Q);
   put(k, 'bw_targ_neon_totem', 13.2, 0, 1, -Q);
@@ -197,7 +441,8 @@ function market(k) {
   const sign = (x, zWall, front, tex, w, h, c, flicker, y = 3.25) => {
     const dz = front * 0.06;
     box(k, x, y, zWall, w + 0.2, h + 0.2, 0.06, 'metal', still);
-    for (const dx of [-w / 2, w / 2]) box(k, x + dx, y - 0.7, zWall, 0.06, 1.4, 0.06, 'metal', still);
+    for (const dx of [-w / 2, w / 2])
+      box(k, x + dx, y - 0.7, zWall, 0.06, 1.4, 0.06, 'metal', still);
     k.neon(tex, x, y, zWall + dz, w, h, front > 0 ? 0 : PI, COLOR[c], flicker);
   };
   sign(-11.2, -5.55, 1, 'targ_sign_czesci', 2.2, 0.6, 'green', 0.2);
@@ -217,12 +462,23 @@ function market(k) {
   wallDecal(k, 'market', 's', 0, 4.8, 'blm_tag_a', 5, 2.5);
   // Światło: kolorowe lampy wiszące (po jednej na strefę) + oprawy bez światła punktowego.
   pendant(k, -9.5, -3.2, HALL_H, 3.7, 'green', 9, 8);
-  pendant(k, 0, -4.2, HALL_H, 3.7, 'amber', 10, 8, { pattern: 'buzz', strength: 0.15 });
+  pendant(k, 0, -4.2, HALL_H, 3.7, 'amber', 10, 8, {
+    pattern: 'buzz',
+    strength: 0.15,
+  });
   pendant(k, 9.5, -3.4, HALL_H, 3.7, 'blue', 8, 8);
   pendant(k, -10.8, 5.2, HALL_H, 3.7, 'amber', 8, 8);
   pendant(k, 1.2, 6.2, HALL_H, 3.7, 'warm', 8, 9);
-  pendant(k, 9.0, 5.4, HALL_H, 3.7, 'violet', 9, 8, { pattern: 'buzz', strength: 0.3 });
-  for (const [x, z, t, w] of [[-8, 2, 'puddle1', 3], [6, 5.6, 'puddle2', 2.4], [1.6, -3.6, 'oil_stain', 1.6], [-12, -6.4, 'puddle2', 2]])
+  pendant(k, 9.0, 5.4, HALL_H, 3.7, 'violet', 9, 8, {
+    pattern: 'buzz',
+    strength: 0.3,
+  });
+  for (const [x, z, t, w] of [
+    [-8, 2, 'puddle1', 3],
+    [6, 5.6, 'puddle2', 2.4],
+    [1.6, -3.6, 'oil_stain', 1.6],
+    [-12, -6.4, 'puddle2', 2],
+  ])
     decal(k, t, x, 0.01, z, w, w * 0.7, x, 'floor', 0.85);
   k.fx('drip', -12, HALL_H - 0.4, -7, 0.4);
   k.fx('drip', 11.5, HALL_H - 0.4, 9, 0.3);
@@ -253,7 +509,14 @@ function market(k) {
 /* ───────────── pomieszczenia boczne ───────────── */
 
 function electronics(k) {
-  for (const x of [-26, -23.5, -21]) against(k, 'electronics', 'n', x, x === -23.5 ? 'blm_tech_shelf_b' : 'blm_tech_shelf');
+  for (const x of [-26, -23.5, -21])
+    against(
+      k,
+      'electronics',
+      'n',
+      x,
+      x === -23.5 ? 'blm_tech_shelf_b' : 'blm_tech_shelf',
+    );
   against(k, 'electronics', 'w', -6, 'blm_crt_stack');
   against(k, 'electronics', 'w', -2.6, 'blm_crt_stack_b');
   put(k, 'blm_counter', -16.4, 0, -4, Q);
@@ -271,9 +534,25 @@ function electronics(k) {
   put(k, 'trm_tool_cart', -21.8, 0, -0.8, 0.2);
   k.deco('pst_bottles', -16.4, 1.27, -5.0, 0.5);
   wallDecal(k, 'electronics', 'e', -9.5, 2.1, 'blm_tag_a', 2.6, 1.3);
-  wallNeon(k, 'electronics', 's', -21.5, 2.7, 'mall_electronics', 2.4, 0.6, COLOR.blue, 0.2);
+  wallNeon(
+    k,
+    'electronics',
+    's',
+    -21.5,
+    2.7,
+    'mall_electronics',
+    2.4,
+    0.6,
+    COLOR.blue,
+    0.2,
+  );
   k.holo('holo_android', -27.6, 2.2, -8.2, 1.2, 1.2, Q, COLOR.blue);
-  ceilingRow(k, 'electronics', [[-23, -9.5, 'blue', 3], [-17.5, -8.2, 'warm', 2.4, true], [-22, -3.4, 'warm', 2.6], [-17.5, -2.4, 'blue', 2.4, true]]);
+  ceilingRow(k, 'electronics', [
+    [-23, -9.5, 'blue', 3],
+    [-17.5, -8.2, 'warm', 2.4, true],
+    [-22, -3.4, 'warm', 2.6],
+    [-17.5, -2.4, 'blue', 2.4, true],
+  ]);
   bulb(k, -21, LOW_H, -6, COLOR.warm, 4, 7);
   pendant(k, -16.8, -4, LOW_H, 0.9, 'blue', 3.5, 5);
   npc(k, 'blmTrader', -17.6, -4.4, -Q);
@@ -302,9 +581,17 @@ function implants(k) {
   put(k, 'brk_footlocker', -16.2, 0, 10.4, 0.1);
   k.holo('holo_implant', -27.6, 2.2, 6, 1.2, 1.2, Q, COLOR.blue);
   wallNeon(k, 'implants', 'e', 9, 2.8, 'implants', 2, 0.6, COLOR.green, 0.3);
-  ceilingRow(k, 'implants', [[-22, 2.2, 'green', 3], [-17.5, 5.2, 'warm', 2.4, true], [-23.5, 7.4, 'warm', 2.6], [-18, 9.6, 'green', 2.4]]);
+  ceilingRow(k, 'implants', [
+    [-22, 2.2, 'green', 3],
+    [-17.5, 5.2, 'warm', 2.4, true],
+    [-23.5, 7.4, 'warm', 2.6],
+    [-18, 9.6, 'green', 2.4],
+  ]);
   pendant(k, -24, 5.2, LOW_H, 0.9, 'warm', 9, 8);
-  pendant(k, -19.5, 4.2, LOW_H, 0.9, 'green', 5, 6, { pattern: 'buzz', strength: 0.4 });
+  pendant(k, -19.5, 4.2, LOW_H, 0.9, 'green', 5, 6, {
+    pattern: 'buzz',
+    strength: 0.4,
+  });
   npc(k, 'blmMechanic', -22.8, 5.6, -Q);
   npc(k, 'blmClient', -18.8, 9.4, 2.4, 'cowering');
 }
@@ -313,7 +600,10 @@ function entry(k) {
   k.deco('pst_flight', -24.4, 0, 18.6, Q);
   box(k, -24.4, 1.9, 15, 2.6, 3.8, 7.4, 'metal', hidden);
   put(k, 'pst_can_fire', -17, 0, 20.6, 0);
-  light(k, -17, 1.6, 20.6, '#ffae1a', 6, 6, { pattern: 'fire', strength: 0.35 });
+  light(k, -17, 1.6, 20.6, '#ffae1a', 6, 6, {
+    pattern: 'fire',
+    strength: 0.35,
+  });
   k.fx('fire', -17, 1.05, 20.6, 0.6);
   // Punkt kontrolny przy wejściu: automaty, półka z paczkami, ławka, skrzynie, kapliczka.
   against(k, 'entry', 'n', -16.5, 'city_vending');
@@ -328,7 +618,11 @@ function entry(k) {
   wallDecal(k, 'entry', 'n', -23.4, 2.2, 'blm_tag_a', 2.6, 1.7);
   wallDecal(k, 'entry', 'e', 19.6, 1.8, 'blm_iskra_lives', 1.2, 0.6);
   wallNeon(k, 'entry', 'n', -18.6, 3.0, 'open', 1.6, 0.6, COLOR.amber, 0.25);
-  ceilingRow(k, 'entry', [[-18.5, 15.2, 'amber', 3], [-19, 19.2, 'warm', 2.4], [-16, 17.6, 'amber', 2.4, true]]);
+  ceilingRow(k, 'entry', [
+    [-18.5, 15.2, 'amber', 3],
+    [-19, 19.2, 'warm', 2.4],
+    [-16, 17.6, 'amber', 2.4, true],
+  ]);
   bulb(k, -21, LOW_H, 15, COLOR.warm, 3, 6, { pattern: 'fail', strength: 0.5 });
   npc(k, 'blmSmuggler', -15.6, 14.6, -2.3);
 }
@@ -354,36 +648,73 @@ function hacker(k) {
   wallDecal(k, 'hacker', 'e', -19.6, 2.4, 'blm_iskra_lives', 1.4, 0.7);
   wallNeon(k, 'hacker', 'w', -22, 2.9, 'iskra', 1.8, 0.7, COLOR.violet, 0.3);
   k.deco('blm_cable_drape_b', -21, LOW_H, -17, 0);
-  for (const [x, z] of [[-22.4, -16.4], [-25.6, -15.6]]) k.deco('pst_bottles', x, 0, z, x);
+  for (const [x, z] of [
+    [-22.4, -16.4],
+    [-25.6, -15.6],
+  ])
+    k.deco('pst_bottles', x, 0, z, x);
   k.deco('ab_cardboard_scatter', -19.4, 0, -15.4, 0.4);
-  ceilingRow(k, 'hacker', [[-24, -17.6, 'violet', 3], [-18, -19.4, 'warm', 2.4, true], [-22, -13.6, 'warm', 2.6], [-17.5, -15, 'violet', 2.4, true]]);
+  ceilingRow(k, 'hacker', [
+    [-24, -17.6, 'violet', 3],
+    [-18, -19.4, 'warm', 2.4, true],
+    [-22, -13.6, 'warm', 2.6],
+    [-17.5, -15, 'violet', 2.4, true],
+  ]);
   pendant(k, -21, -17.4, LOW_H, 0.9, 'violet', 4, 6);
   pendant(k, -26, -14.4, LOW_H, 0.9, 'green', 3, 5);
   npc(k, 'blmHacker', -24, -19.4, PI);
 }
 
 function storage(k) {
-  for (const x of [-12.2, -9.6, 1.6]) against(k, 'storage', 'n', x, 'trm_parcel_shelf');
+  for (const x of [-12.2, -9.6, 1.6])
+    against(k, 'storage', 'n', x, 'trm_parcel_shelf');
   against(k, 'storage', 'n', -1.2, 'trm_parcel_shelf_b');
   against(k, 'storage', 'e', -19.8, 'trm_parcel_shelf_b');
   for (const [x, z, m, yaw] of [
-    [-11, -12, 'city_crates', 0.2], [-9.6, -12.4, 'bw_targ_crate_stack', 0], [-2, -13.6, 'trm_crate_secure', 0.1],
-    [1.6, -18.6, 'trm_pallet_wrapped', 0], [1.6, -16.6, 'trm_pallet_wrapped_b', 0],
-    [-10.6, -15.9, 'junk_tire_pile', 0], [2, -10, 'ab_crate_broken', 0.6],
-  ]) put(k, m, x, 0, z, yaw);
+    [-11, -12, 'city_crates', 0.2],
+    [-9.6, -12.4, 'bw_targ_crate_stack', 0],
+    [-2, -13.6, 'trm_crate_secure', 0.1],
+    [1.6, -18.6, 'trm_pallet_wrapped', 0],
+    [1.6, -16.6, 'trm_pallet_wrapped_b', 0],
+    [-10.6, -15.9, 'junk_tire_pile', 0],
+    [2, -10, 'ab_crate_broken', 0.6],
+  ])
+    put(k, m, x, 0, z, yaw);
   put(k, 'trm_crate_secure', -2, 1, -13.6, 0.25);
   for (const [x, z, m, yaw] of [
-    [-10.8, -19.6, 'trm_pallet_wrapped_b', 0.1], [-8.2, -19.6, 'city_crates', 0], [-4.4, -10.4, 'trm_crate_long', 0],
-    [-11.6, -9.6, 'trm_pallet_wrapped', 0.2], [-6.6, -13.2, 'bw_targ_crate_stack', 0.4], [-0.4, -17.6, 'junk_bale_a', 0.2],
-    [-2.6, -9.8, 'trm_crate_bio', 0.1], [-13.0, -18.6, 'trm_crate_bio', 0],
-  ]) put(k, m, x, 0, z, yaw);
+    [-10.8, -19.6, 'trm_pallet_wrapped_b', 0.1],
+    [-8.2, -19.6, 'city_crates', 0],
+    [-4.4, -10.4, 'trm_crate_long', 0],
+    [-11.6, -9.6, 'trm_pallet_wrapped', 0.2],
+    [-6.6, -13.2, 'bw_targ_crate_stack', 0.4],
+    [-0.4, -17.6, 'junk_bale_a', 0.2],
+    [-2.6, -9.8, 'trm_crate_bio', 0.1],
+    [-13.0, -18.6, 'trm_crate_bio', 0],
+  ])
+    put(k, m, x, 0, z, yaw);
   k.deco('trm_agv', -4, 0, -16.4, 0.6);
   k.deco('blk_bags', -9.4, 0, -14.2, 0.8);
   k.deco('ab_cardboard_scatter', -8.4, 0, -16.4, 0.2);
   wallDecal(k, 'storage', 's', -2.7, 2.1, 'blm_tag_a', 3, 1.5);
-  wallNeon(k, 'storage', 's', -10.4, 2.8, 'warsztat', 1.8, 0.5, COLOR.amber, 0.2);
+  wallNeon(
+    k,
+    'storage',
+    's',
+    -10.4,
+    2.8,
+    'warsztat',
+    1.8,
+    0.5,
+    COLOR.amber,
+    0.2,
+  );
   decal(k, 'trm_kurogane_stencil', -2, 0.55, -13.08, 1.1, 0.55, 0.1);
-  ceilingRow(k, 'storage', [[-9, -17, 'amber', 3], [-2.5, -16, 'warm', 2.4, true], [-9, -11.6, 'warm', 3], [-2, -11.4, 'amber', 2.6]]);
+  ceilingRow(k, 'storage', [
+    [-9, -17, 'amber', 3],
+    [-2.5, -16, 'warm', 2.4, true],
+    [-9, -11.6, 'warm', 3],
+    [-2, -11.4, 'amber', 2.6],
+  ]);
   bulb(k, -8, LOW_H, -15, COLOR.warm, 4, 7);
   bulb(k, 0, LOW_H, -12, COLOR.warm, 3, 6, { pattern: 'buzz', strength: 0.3 });
   npc(k, 'blmSmuggler', -6, -14, 2.8);
@@ -406,13 +737,23 @@ function backroom(k) {
   put(k, 'res_tv_acoustic_wall', 9, 0, -21.6, 0);
   // Zaplecze handlarzy: stolik do kart, lodówka, regał z butelkami, stołki.
   put(k, 'blm_bar_table_b', 11.6, 0, -11.8, 0);
-  for (const [x, z] of [[10.6, -12.8], [12.6, -12.8], [11.6, -10.6]]) put(k, 'dc_bar_stool', x, 0, z, 0);
+  for (const [x, z] of [
+    [10.6, -12.8],
+    [12.6, -12.8],
+    [11.6, -10.6],
+  ])
+    put(k, 'dc_bar_stool', x, 0, z, 0);
   against(k, 'backroom', 'e', -12.6, 'blk_fridge');
   against(k, 'backroom', 'w', -9.6, 'dc_bottle_shelf');
   put(k, 'brk_footlocker', 5.6, 0, -12.4, 0.2);
   k.deco('blk_table_lamp', 9.2, 0.95, -15.8, 0);
   wallNeon(k, 'backroom', 'w', -17.4, 2.8, 'sake', 1.4, 0.5, COLOR.amber, 0.25);
-  ceilingRow(k, 'backroom', [[8.6, -18.4, 'amber', 3], [9.4, -11.6, 'warm', 2.6], [6, -14, 'warm', 2.4, true], [12.6, -14.8, 'amber', 2.4, true]]);
+  ceilingRow(k, 'backroom', [
+    [8.6, -18.4, 'amber', 3],
+    [9.4, -11.6, 'warm', 2.6],
+    [6, -14, 'warm', 2.4, true],
+    [12.6, -14.8, 'amber', 2.4, true],
+  ]);
   bulb(k, 8.6, LOW_H, -15.4, COLOR.warm, 5, 7);
   npc(k, 'blmTrader', 7.2, -14.4, 2.3);
   npc(k, 'blmSmuggler', 10, -13.6, -2.6);
@@ -423,7 +764,9 @@ function hiddenRoom(k) {
   put(k, 'blm_plan_table', 20, 0, -17, 0);
   put(k, 'ab_candle_shrine', 26.8, 0, -13.6, -Q);
   against(k, 'hidden', 'n', 22, 'bw_targ_drawer_wall');
-  against(k, 'hidden', 's', 22, 'res_investigation_board_iskra', { collide: false });
+  against(k, 'hidden', 's', 22, 'res_investigation_board_iskra', {
+    collide: false,
+  });
   put(k, 'blm_hacker_desk', 16.2, 0, -14.6, Q);
   put(k, 'off_office_chair', 17.4, 0, -14.6, -Q);
   against(k, 'hidden', 'n', 25.6, 'blm_tech_shelf');
@@ -442,14 +785,24 @@ function hiddenRoom(k) {
   wallDecal(k, 'hidden', 'n', 17.6, 1.8, 'blm_wanted', 1.2, 1.6);
   wallNeon(k, 'hidden', 'e', -17, 2.6, 'iskra', 1.6, 0.7, COLOR.violet, 0.1);
   wallDecal(k, 'hidden', 'w', -14.8, 1.6, 'blm_iskra_lives', 1.4, 0.7);
-  ceilingRow(k, 'hidden', [[20, -19.4, 'violet', 3], [24, -17.4, 'warm', 2.4, true], [19, -13.8, 'warm', 2.6], [25.4, -13, 'violet', 2.2]]);
+  ceilingRow(k, 'hidden', [
+    [20, -19.4, 'violet', 3],
+    [24, -17.4, 'warm', 2.4, true],
+    [19, -13.8, 'warm', 2.6],
+    [25.4, -13, 'violet', 2.2],
+  ]);
   pendant(k, 20, -17, LOW_H, 0.9, 'violet', 4, 6);
-  light(k, 26.6, 1.2, -13.6, '#ffae1a', 3, 4, { pattern: 'fire', strength: 0.3 });
+  light(k, 26.6, 1.2, -13.6, '#ffae1a', 3, 4, {
+    pattern: 'fire',
+    strength: 0.3,
+  });
   npc(k, 'blmHacker', 21.4, -18.2, 0.4);
 }
 
 function arms(k) {
-  const wallRack = against(k, 'arms', 'e', -8, 'blm_weapon_wall', { collide: false });
+  const wallRack = against(k, 'arms', 'e', -8, 'blm_weapon_wall', {
+    collide: false,
+  });
   box(k, wallRack.x, 1.2, -8, 0.5, 2.4, 3, 'metal', hidden);
   against(k, 'arms', 'n', 20.6, 'brk_rifle_rack');
   against(k, 'arms', 'n', 18.4, 'lab_prototype_weapon_rack');
@@ -474,14 +827,21 @@ function arms(k) {
   k.deco('blk_bags', 24.8, 0, -5.4, 0.6);
   put(k, 'trm_crate_long', 26.4, 0, -0.8, 0);
   put(k, 'trm_tool_cart', 20.2, 0, -3.0, 0.4);
-  ceilingRow(k, 'arms', [[19, -9.4, 'amber', 3], [24.6, -7, 'warm', 2.4, true], [18.6, -2.4, 'warm', 2.6], [24.4, -1.6, 'amber', 2.4]]);
+  ceilingRow(k, 'arms', [
+    [19, -9.4, 'amber', 3],
+    [24.6, -7, 'warm', 2.4, true],
+    [18.6, -2.4, 'warm', 2.6],
+    [24.4, -1.6, 'amber', 2.4],
+  ]);
   bulb(k, 21, LOW_H, -6, COLOR.warm, 4, 7);
   npc(k, 'blmTrader', 17.8, -4.2, Q);
   npc(k, 'blmSmuggler', 24, -4.6, -1.2);
 }
 
 function repair(k) {
-  const toolWall = against(k, 'repair', 'e', 6, 'res_garage_tool_wall', { collide: false });
+  const toolWall = against(k, 'repair', 'e', 6, 'res_garage_tool_wall', {
+    collide: false,
+  });
   box(k, toolWall.x, 1.1, 6, 0.5, 2.2, 3.4, 'metal', hidden);
   against(k, 'repair', 's', 24.4, 'bw_targ_parts_stall');
   put(k, 'trm_tool_cart', 22, 0, 4, 0.4);
@@ -500,7 +860,12 @@ function repair(k) {
   k.deco('blk_bags', 24.0, 0, 8.2, 0.7);
   wallDecal(k, 'repair', 'e', 9.8, 2, 'blm_tag_a', 2.4, 1.2);
   wallNeon(k, 'repair', 's', 18.4, 2.8, 'repair', 1.8, 0.55, COLOR.blue, 0.3);
-  ceilingRow(k, 'repair', [[19.5, 2.4, 'blue', 3], [24.6, 5.4, 'warm', 2.4, true], [18.6, 8.2, 'warm', 2.6], [24.2, 9.6, 'blue', 2.4]]);
+  ceilingRow(k, 'repair', [
+    [19.5, 2.4, 'blue', 3],
+    [24.6, 5.4, 'warm', 2.4, true],
+    [18.6, 8.2, 'warm', 2.6],
+    [24.2, 9.6, 'blue', 2.4],
+  ]);
   bulb(k, 21, LOW_H, 6, COLOR.warm, 5, 7, { pattern: 'buzz', strength: 0.25 });
   k.fx('sparks', 22, 1, 4, 0.5);
   npc(k, 'blmMechanic', 23.4, 4.4, -2.2);
@@ -508,14 +873,26 @@ function repair(k) {
 }
 
 function beds(k) {
-  for (const [x, z, m, yaw] of [[16.2, 15, 'blm_cot', 0], [18.4, 15, 'blm_cot_b', 0], [26.4, 20.2, 'blm_cot', Q], [26.4, 16.8, 'blm_cot_b', Q]])
+  for (const [x, z, m, yaw] of [
+    [16.2, 15, 'blm_cot', 0],
+    [18.4, 15, 'blm_cot_b', 0],
+    [26.4, 20.2, 'blm_cot', Q],
+    [26.4, 16.8, 'blm_cot_b', Q],
+  ])
     put(k, m, x, 0, z, yaw);
   put(k, 'ab_tarp_shelter', 21.6, 0, 19.6, 0);
   put(k, 'pst_can_fire', 22.8, 0, 14.8, 0);
   k.fx('fire', 22.8, 1.05, 14.8, 0.5);
-  light(k, 22.8, 1.6, 14.8, '#ffae1a', 5, 6, { pattern: 'fire', strength: 0.35 });
+  light(k, 22.8, 1.6, 14.8, '#ffae1a', 5, 6, {
+    pattern: 'fire',
+    strength: 0.35,
+  });
   k.deco('pst_bottles_b', 19.6, 0, 16.4, 0.3);
-  for (const [x, z, m, yaw] of [[16.2, 17.6, 'blm_cot', 0], [19.8, 21, 'pst_cardboard_bed', Q], [24.6, 21, 'blm_cot_b', Q]])
+  for (const [x, z, m, yaw] of [
+    [16.2, 17.6, 'blm_cot', 0],
+    [19.8, 21, 'pst_cardboard_bed', Q],
+    [24.6, 21, 'blm_cot_b', Q],
+  ])
     put(k, m, x, 0, z, yaw);
   k.deco('blm_cable_drape', 21, LOW_H, 17, 0);
   // Noclegownia: kufry, suszarka, wózek z dobytkiem, lampa.
@@ -527,7 +904,12 @@ function beds(k) {
   k.deco('blk_bags', 24.4, 0, 18.2, 0.5);
   wallDecal(k, 'beds', 'w', 14.7, 1.8, 'blm_tag_a', 2.6, 1.3);
   wallNeon(k, 'beds', 'n', 25.2, 2.8, 'hotel', 1.8, 0.6, COLOR.amber, 0.3);
-  ceilingRow(k, 'beds', [[18.5, 16.6, 'amber', 3], [24.6, 18.4, 'warm', 2.4, true], [18.5, 13.4, 'warm', 2.6], [24.6, 13.2, 'amber', 2.4]]);
+  ceilingRow(k, 'beds', [
+    [18.5, 16.6, 'amber', 3],
+    [24.6, 18.4, 'warm', 2.4, true],
+    [18.5, 13.4, 'warm', 2.6],
+    [24.6, 13.2, 'amber', 2.4],
+  ]);
   bulb(k, 18, LOW_H, 17, COLOR.warm, 3, 6, { pattern: 'buzz', strength: 0.3 });
   npc(k, 'blmClient', 18.4, 16.6, 0.8, 'cowering');
   k.deco('ab_mattress_camp', 16.6, 0, 20.75, 0.2);
@@ -540,7 +922,8 @@ function tunnel(k) {
   decal(k, 'blm_tag_a', 4.215, 1.5, 19.5, 3, 1.5, Q, 'wall', 0.9);
   k.deco('city_trash_bags', 6, 0, 21, 0.8);
   k.deco('ab_cardboard_scatter', 10, 0, 14, 1.2);
-  for (const z of [11.6, 21.4]) box(k, 9, LOW_H - 0.3, z, 10, 0.25, 0.25, 'rust', still);
+  for (const z of [11.6, 21.4])
+    box(k, 9, LOW_H - 0.3, z, 10, 0.25, 0.25, 'rust', still);
   box(k, 13.5, 0.6, 16, 0.5, 0.5, 11.6, 'rust', still);
   put(k, 'city_dumpster', 5.4, 0, 12.4, Q);
   put(k, 'ab_burn_barrel', 11, 0, 19.4, 0);
@@ -561,8 +944,22 @@ function tunnel(k) {
   npc(k, 'blmSmuggler', 6, 16.6, -1);
   decal(k, 'puddle1', 8, 0.01, 16, 2.6, 1.8, 0.4, 'floor', 0.85);
   decal(k, 'puddle2', 11, 0.01, 13, 1.8, 1.4, 1.2, 'floor', 0.8);
-  ceilingRow(k, 'tunnel', [[9, 13.2, 'green', 3], [9, 16.6, 'warm', 3.4, true], [9, 20.2, 'green', 3]]);
-  for (const z of [13, 20]) bulb(k, 9, LOW_H, z, COLOR.green, 3, 6, z === 13 ? { pattern: 'fail', strength: 0.6 } : undefined);
+  ceilingRow(k, 'tunnel', [
+    [9, 13.2, 'green', 3],
+    [9, 16.6, 'warm', 3.4, true],
+    [9, 20.2, 'green', 3],
+  ]);
+  for (const z of [13, 20])
+    bulb(
+      k,
+      9,
+      LOW_H,
+      z,
+      COLOR.green,
+      3,
+      6,
+      z === 13 ? { pattern: 'fail', strength: 0.6 } : undefined,
+    );
   k.fx('drip', 8, LOW_H - 0.2, 18, 0.6);
   k.fx('steam', 13, 0.6, 12, 0.4);
 }
@@ -570,8 +967,14 @@ function tunnel(k) {
 function bar(k) {
   against(k, 'bar', 's', -6, 'blm_bar', { gap: 1.0 });
   against(k, 'bar', 's', -6, 'dc_bottle_shelf', { collide: false, gap: 0 });
-  for (const x of [-8.4, -6.8, -5.2, -3.6]) put(k, 'dc_bar_stool', x, 0, 19.2, 0);
-  for (const [x, z, m] of [[-10.6, 14, 'blm_bar_table'], [-6, 13.6, 'blm_bar_table_b'], [0.6, 14.6, 'blm_bar_table'], [0.8, 19, 'blm_bar_table_b']])
+  for (const x of [-8.4, -6.8, -5.2, -3.6])
+    put(k, 'dc_bar_stool', x, 0, 19.2, 0);
+  for (const [x, z, m] of [
+    [-10.6, 14, 'blm_bar_table'],
+    [-6, 13.6, 'blm_bar_table_b'],
+    [0.6, 14.6, 'blm_bar_table'],
+    [0.8, 19, 'blm_bar_table_b'],
+  ])
     put(k, m, x, 0, z, 0);
   put(k, 'pst_arcade', -13, 0, 20.8, Q);
   put(k, 'pst_arcade', -13, 0, 19.6, Q);
@@ -579,16 +982,32 @@ function bar(k) {
   against(k, 'bar', 'n', -13, 'dc_speaker');
   put(k, 'pst_sofa', 2.6, 0, 11.4 + 0.6, PI);
   put(k, 'city_crates', -1.6, 0, 21, 0.2);
-  for (const [x, z] of [[-11.6, 14], [-9.6, 14], [-6, 12.4], [-6, 14.8], [1.8, 15.6], [0.6, 20.2]]) put(k, 'dc_bar_stool', x, 0, z, 0);
+  for (const [x, z] of [
+    [-11.6, 14],
+    [-9.6, 14],
+    [-6, 12.4],
+    [-6, 14.8],
+    [1.8, 15.6],
+    [0.6, 20.2],
+  ])
+    put(k, 'dc_bar_stool', x, 0, z, 0);
   k.deco('blm_cable_drape_b', -5, LOW_H, 16, 0);
   wallDecal(k, 'bar', 'w', 18.4, 2.0, 'blm_iskra_lives', 1.2, 0.6);
   wallNeon(k, 'bar', 'n', -11, 2.8, 'bar_24h', 2, 0.6, COLOR.amber, 0.2);
   wallNeon(k, 'bar', 'e', 18, 2.6, 'beer', 1.2, 0.8, COLOR.green, 0.3);
   wallDecal(k, 'bar', 'w', 14, 1.8, 'blm_price_board', 1, 1);
-  ceilingRow(k, 'bar', [[-8, 17, 'amber', 3, true], [-1, 17.6, 'violet', 3, true], [-6, 12.4, 'warm', 3], [1, 12, 'warm', 2.4]]);
+  ceilingRow(k, 'bar', [
+    [-8, 17, 'amber', 3, true],
+    [-1, 17.6, 'violet', 3, true],
+    [-6, 12.4, 'warm', 3],
+    [1, 12, 'warm', 2.4],
+  ]);
   pendant(k, -6, 20, LOW_H, 0.9, 'violet', 6, 7);
   pendant(k, -10.6, 14, LOW_H, 0.9, 'amber', 4, 5);
-  pendant(k, 0.6, 16.6, LOW_H, 0.9, 'amber', 4, 6, { pattern: 'buzz', strength: 0.2 });
+  pendant(k, 0.6, 16.6, LOW_H, 0.9, 'amber', 4, 6, {
+    pattern: 'buzz',
+    strength: 0.2,
+  });
   npc(k, 'blmTrader', -6, 21.1, PI);
   npc(k, 'blmSmuggler', -6.8, 18.4, 0, undefined);
   npc(k, 'blmClient', -10.6, 13.0, 0.2);
@@ -614,28 +1033,77 @@ export function build(k) {
   bar(k);
   // Brud podziemia: zacieki, tagi i oleiste plamy (każdy w innym pokoju, poza otworami drzwiowymi).
   const grime = [
-    ['electronics', 'oil_stain'], ['implants', 'ab_graffiti_eyes', 'e', 2.6, 1.3], ['hacker', 'ab_graffiti_spiral', 'w', -19.6, 1.2],
-    ['storage', 'ab_graffiti_tally', 'e', -12, 1.2], ['backroom', 'ab_soot_scorch', 'e', -11.6, 1.0], ['hidden', 'ab_graffiti_hands', 'e', -20, 1.4],
-    ['arms', 'ab_graffiti_eyes', 'e', -2.4, 1.2], ['repair', 'ab_soot_scorch', 'w', 2, 1.1], ['beds', 'ab_graffiti_hands', 'e', 14.6, 1.4],
-    ['tunnel', 'ab_graffiti_spiral', 'e', 14, 1.2], ['bar', 'ab_graffiti_tally', 's', 2.2, 1.1],
+    ['electronics', 'oil_stain'],
+    ['implants', 'ab_graffiti_eyes', 'e', 2.6, 1.3],
+    ['hacker', 'ab_graffiti_spiral', 'w', -19.6, 1.2],
+    ['storage', 'ab_graffiti_tally', 'e', -12, 1.2],
+    ['backroom', 'ab_soot_scorch', 'e', -11.6, 1.0],
+    ['hidden', 'ab_graffiti_hands', 'e', -20, 1.4],
+    ['arms', 'ab_graffiti_eyes', 'e', -2.4, 1.2],
+    ['repair', 'ab_soot_scorch', 'w', 2, 1.1],
+    ['beds', 'ab_graffiti_hands', 'e', 14.6, 1.4],
+    ['tunnel', 'ab_graffiti_spiral', 'e', 14, 1.2],
+    ['bar', 'ab_graffiti_tally', 's', 2.2, 1.1],
   ];
   for (const [id, t, side, along, y] of grime) {
     const [x0, x1, z0, z1] = ROOMS[id].r;
-    if (t === 'oil_stain') decal(k, t, (x0 + x1) / 2 + 1.3, 0.01, (z0 + z1) / 2 - 1, 1.8, 1.3, 2, 'floor', 0.8);
+    if (t === 'oil_stain')
+      decal(
+        k,
+        t,
+        (x0 + x1) / 2 + 1.3,
+        0.01,
+        (z0 + z1) / 2 - 1,
+        1.8,
+        1.3,
+        2,
+        'floor',
+        0.8,
+      );
     else wallDecal(k, id, side, along, y, t, 1.4, 1.4);
   }
   // Rury i listwy pod sufitem małych pomieszczeń.
   for (const [id, room] of Object.entries(ROOMS)) {
     if (id === 'market') continue;
-    const [x0, x1, z0, z1] = room.r;
+    const [x0, x1, z0] = room.r;
     const n = Object.keys(ROOMS).indexOf(id);
     const zz = z0 + 0.35;
-    box(k, (x0 + x1) / 2, LOW_H - 0.25, zz, x1 - x0 - 0.8, 0.14, 0.14, n % 2 ? 'rust' : 'metal', still);
-    box(k, (x0 + x1) / 2, LOW_H - 0.45, zz - 0.03, x1 - x0 - 0.8, 0.08, 0.08, 'metal', still);
+    box(
+      k,
+      (x0 + x1) / 2,
+      LOW_H - 0.25,
+      zz,
+      x1 - x0 - 0.8,
+      0.14,
+      0.14,
+      n % 2 ? 'rust' : 'metal',
+      still,
+    );
+    box(
+      k,
+      (x0 + x1) / 2,
+      LOW_H - 0.45,
+      zz - 0.03,
+      x1 - x0 - 0.8,
+      0.08,
+      0.08,
+      'metal',
+      still,
+    );
   }
   for (const [x, z] of [
-    [-26.6, -10.6], [-26.6, 1.4], [-15.4, -20.6], [-12.6, -20.6], [5.4, -20.6], [15.4, -13.4],
-    [26.6, -1.4], [15.4, 1.4], [26.6, 10.6], [5.4, 20.6], [-12.6, 20.6], [-26.6, 20.6],
+    [-26.6, -10.6],
+    [-26.6, 1.4],
+    [-15.4, -20.6],
+    [-12.6, -20.6],
+    [5.4, -20.6],
+    [15.4, -13.4],
+    [26.6, -1.4],
+    [15.4, 1.4],
+    [26.6, 10.6],
+    [5.4, 20.6],
+    [-12.6, 20.6],
+    [-26.6, 20.6],
   ])
     k.hideSpots.push(vec(x, 0, z));
 }

@@ -8,7 +8,14 @@
   "level": "m12-sluza",
   "requires": ["m11-nadajnik"],
   "layers": 6,
-  "enemies": ["turret", "drone", "gunner", "assaulter"],
+  "enemies": [
+    "turret",
+    "drone",
+    "gunner",
+    "assaulter",
+    "laserTurret",
+    "shieldDrone"
+  ],
   "fixedNodes": [
     {
       "layer": 6,

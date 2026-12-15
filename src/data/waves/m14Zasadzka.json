@@ -2,7 +2,7 @@
   "id": "m14Zasadzka",
   "firstBreakS": 0,
   "breakS": 1,
-  "maxAlive": 8,
+  "maxAlive": 5,
   "minSpawnDistance": 0,
   "spawnPoints": [
     { "x": 131, "y": 0, "z": -0.6 },
@@ -14,15 +14,16 @@
     {
       "spawnIntervalS": 0.35,
       "groups": [
-        { "enemy": "assaulter", "count": 1 },
+        { "enemy": "assaulter", "count": 2 },
         { "enemy": "shielder", "count": 1 },
-        { "enemy": "sniper", "count": 1 }
+        { "enemy": "sniper", "count": 1 },
+        { "enemy": "drone", "count": 1 }
       ]
     },
     {
       "spawnIntervalS": 0.35,
       "groups": [
-        { "enemy": "gunner", "count": 1 },
+        { "enemy": "gunner", "count": 3 },
         { "enemy": "hacker", "count": 1 },
         { "enemy": "drone", "count": 1 }
       ]

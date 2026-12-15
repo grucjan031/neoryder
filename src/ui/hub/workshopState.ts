@@ -1023,7 +1023,7 @@ export function weaponSheet(def: WeaponDefinition): WeaponSheet {
     ...shared,
     damage: round(def.fireMode === 'lob' ? def.damage : perShot),
     fireRate: round(def.fireRateHz),
-    dps: round(perShot * def.fireRateHz),
+    dps: Math.round(perShot * def.fireRateHz),
     hipSpread:
       def.fireMode === 'arc'
         ? null

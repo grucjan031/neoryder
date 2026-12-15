@@ -16,7 +16,11 @@
     "drone",
     "hacker",
     "turret",
-    "executor"
+    "executor",
+    "ram",
+    "shieldDrone",
+    "spotter",
+    "colossus"
   ],
   "fixedNodes": [
     {
