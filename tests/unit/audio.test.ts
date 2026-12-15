@@ -102,6 +102,27 @@ function fakeContext() {
 
 const def = loadSfx(sfxData);
 
+it('hak bez punktu gra wyłącznie swój sygnał po stronie wskazanej przez locate', () => {
+  const bus = new EventBus();
+  const fake = fakeContext();
+  const audio = new AudioSystem(bus, def, {
+    createContext: () => fake.ctx,
+    tuning,
+    masterVolume: () => 1,
+    listener: () => ({ position: { x: 0, y: 0, z: 0 }, yaw: 0 }),
+    locate: (id) => (id === 2 ? { x: 3, y: 0, z: 0 } : null),
+  });
+  bus.emit('enemy_telegraph', {
+    id: 2,
+    kind: 'aim',
+    style: 'pull',
+    durationS: 1,
+  });
+  expect(audio.recentSounds).toEqual(['telegraphPull']);
+  expect(fake.log.panners.at(-1)).toBeGreaterThan(0);
+  audio.dispose();
+});
+
 function setup(
   definition: SfxDefinition = def,
   listener = { position: { x: 0, y: 1.6, z: 0 }, yaw: 0 },

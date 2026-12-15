@@ -2,10 +2,7 @@
   "sounds": {
     "metroApproach": {
       "volume": 0.75,
-      "pitch": [
-        1,
-        1
-      ],
+      "pitch": [1, 1],
       "spatial": true,
       "variants": [
         [
@@ -58,10 +55,7 @@
     },
     "metroArrive": {
       "volume": 0.6,
-      "pitch": [
-        1,
-        1
-      ],
+      "pitch": [1, 1],
       "spatial": true,
       "variants": [
         [
@@ -106,10 +100,7 @@
     },
     "metroDoors": {
       "volume": 0.6,
-      "pitch": [
-        1,
-        1
-      ],
+      "pitch": [1, 1],
       "spatial": true,
       "variants": [
         [
@@ -202,10 +193,7 @@
     },
     "metroDepart": {
       "volume": 0.7,
-      "pitch": [
-        1,
-        1
-      ],
+      "pitch": [1, 1],
       "spatial": true,
       "variants": [
         [
@@ -2378,6 +2366,1185 @@
         ]
       ]
     },
+    "telegraphPush": {
+      "volume": 0.56,
+      "pitch": [1, 1],
+      "spatial": true,
+      "cooldownS": 0.18,
+      "variants": [
+        [
+          {
+            "wave": "triangle",
+            "freq": 220,
+            "freqEnd": 90,
+            "durationS": 0.32,
+            "attackS": 0.025,
+            "delayS": 0,
+            "gain": 0.46
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.29,
+            "attackS": 0.025,
+            "delayS": 0.05,
+            "gain": 0.325,
+            "filter": {
+              "type": "bandpass",
+              "freq": 850,
+              "freqEnd": 280,
+              "q": 0.8
+            }
+          }
+        ]
+      ]
+    },
+    "telegraphBarrier": {
+      "volume": 0.56,
+      "pitch": [1, 1],
+      "spatial": true,
+      "cooldownS": 0.18,
+      "variants": [
+        [
+          {
+            "wave": "sine",
+            "freq": 330,
+            "freqEnd": 440,
+            "durationS": 0.58,
+            "attackS": 0.14,
+            "delayS": 0,
+            "gain": 0.46
+          },
+          {
+            "wave": "sine",
+            "freq": 495,
+            "freqEnd": 660,
+            "durationS": 0.55,
+            "attackS": 0.14,
+            "delayS": 0.03,
+            "gain": 0.23
+          },
+          {
+            "wave": "sine",
+            "freq": 660,
+            "freqEnd": 880,
+            "durationS": 0.5,
+            "attackS": 0.14,
+            "delayS": 0.08,
+            "gain": 0.23
+          }
+        ]
+      ]
+    },
+    "telegraphGrab": {
+      "volume": 0.56,
+      "pitch": [1, 1],
+      "spatial": true,
+      "cooldownS": 0.18,
+      "variants": [
+        [
+          {
+            "wave": "sawtooth",
+            "freq": 370,
+            "freqEnd": 80,
+            "durationS": 0.48,
+            "attackS": 0.025,
+            "delayS": 0,
+            "gain": 0.31,
+            "filter": {
+              "type": "lowpass",
+              "freq": 740,
+              "freqEnd": 500
+            }
+          },
+          {
+            "wave": "square",
+            "freq": 800,
+            "freqEnd": 160,
+            "durationS": 0.09,
+            "attackS": 0.004,
+            "delayS": 0.35,
+            "gain": 0.155,
+            "filter": {
+              "type": "lowpass",
+              "freq": 1600,
+              "freqEnd": 500
+            }
+          }
+        ]
+      ]
+    },
+    "telegraphLaser": {
+      "volume": 0.56,
+      "pitch": [1, 1],
+      "spatial": true,
+      "cooldownS": 0.18,
+      "variants": [
+        [
+          {
+            "wave": "sine",
+            "freq": 1450,
+            "freqEnd": 3800,
+            "durationS": 0.54,
+            "attackS": 0.14,
+            "delayS": 0,
+            "gain": 0.46
+          },
+          {
+            "wave": "triangle",
+            "freq": 725,
+            "freqEnd": 1900,
+            "durationS": 0.44,
+            "attackS": 0.14,
+            "delayS": 0.1,
+            "gain": 0.23
+          }
+        ]
+      ]
+    },
+    "telegraphGridHack": {
+      "volume": 0.56,
+      "pitch": [1, 1],
+      "spatial": true,
+      "cooldownS": 0.18,
+      "variants": [
+        [
+          {
+            "wave": "square",
+            "freq": 920,
+            "freqEnd": 460,
+            "durationS": 0.19,
+            "attackS": 0.004,
+            "delayS": 0,
+            "gain": 0.31,
+            "filter": {
+              "type": "lowpass",
+              "freq": 1840,
+              "freqEnd": 920
+            }
+          },
+          {
+            "wave": "square",
+            "freq": 1380,
+            "freqEnd": 690,
+            "durationS": 0.11,
+            "attackS": 0.004,
+            "delayS": 0.21,
+            "gain": 0.155,
+            "filter": {
+              "type": "lowpass",
+              "freq": 2760,
+              "freqEnd": 1380
+            }
+          },
+          {
+            "wave": "square",
+            "freq": 460,
+            "freqEnd": 230,
+            "durationS": 0.1,
+            "attackS": 0.004,
+            "delayS": 0.34,
+            "gain": 0.155,
+            "filter": {
+              "type": "lowpass",
+              "freq": 920,
+              "freqEnd": 500
+            }
+          }
+        ]
+      ]
+    },
+    "telegraphSlam": {
+      "volume": 0.56,
+      "pitch": [1, 1],
+      "spatial": true,
+      "cooldownS": 0.18,
+      "variants": [
+        [
+          {
+            "wave": "square",
+            "freq": 68,
+            "freqEnd": 115,
+            "durationS": 0.45,
+            "attackS": 0.025,
+            "delayS": 0,
+            "gain": 0.31,
+            "filter": {
+              "type": "lowpass",
+              "freq": 500,
+              "freqEnd": 500
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.16,
+            "attackS": 0.004,
+            "delayS": 0.29,
+            "gain": 0.22,
+            "filter": {
+              "type": "bandpass",
+              "freq": 320,
+              "freqEnd": 110,
+              "q": 0.8
+            }
+          }
+        ]
+      ]
+    },
+    "telegraphSwipe": {
+      "volume": 0.56,
+      "pitch": [1, 1],
+      "spatial": true,
+      "cooldownS": 0.18,
+      "variants": [
+        [
+          {
+            "wave": "noise",
+            "durationS": 0.26,
+            "attackS": 0.025,
+            "delayS": 0,
+            "gain": 0.65,
+            "filter": {
+              "type": "bandpass",
+              "freq": 3400,
+              "freqEnd": 630,
+              "q": 0.8
+            }
+          },
+          {
+            "wave": "triangle",
+            "freq": 450,
+            "freqEnd": 120,
+            "durationS": 0.17,
+            "attackS": 0.004,
+            "delayS": 0.06,
+            "gain": 0.23
+          }
+        ]
+      ]
+    },
+    "telegraphCharge": {
+      "volume": 0.56,
+      "pitch": [1, 1],
+      "spatial": true,
+      "cooldownS": 0.18,
+      "variants": [
+        [
+          {
+            "wave": "sawtooth",
+            "freq": 90,
+            "freqEnd": 330,
+            "durationS": 0.56,
+            "attackS": 0.14,
+            "delayS": 0,
+            "gain": 0.31,
+            "filter": {
+              "type": "lowpass",
+              "freq": 500,
+              "freqEnd": 660
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.45,
+            "attackS": 0.14,
+            "delayS": 0.08,
+            "gain": 0.22,
+            "filter": {
+              "type": "bandpass",
+              "freq": 200,
+              "freqEnd": 1100,
+              "q": 0.8
+            }
+          }
+        ]
+      ]
+    },
+    "telegraphLeap": {
+      "volume": 0.56,
+      "pitch": [1, 1],
+      "spatial": true,
+      "cooldownS": 0.18,
+      "variants": [
+        [
+          {
+            "wave": "triangle",
+            "freq": 470,
+            "freqEnd": 1270,
+            "durationS": 0.32,
+            "attackS": 0.025,
+            "delayS": 0,
+            "gain": 0.46
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.19,
+            "attackS": 0.004,
+            "delayS": 0.09,
+            "gain": 0.325,
+            "filter": {
+              "type": "bandpass",
+              "freq": 650,
+              "freqEnd": 2200,
+              "q": 0.8
+            }
+          }
+        ]
+      ]
+    },
+    "telegraphWave": {
+      "volume": 0.56,
+      "pitch": [1, 1],
+      "spatial": true,
+      "cooldownS": 0.18,
+      "variants": [
+        [
+          {
+            "wave": "sine",
+            "freq": 58,
+            "freqEnd": 175,
+            "durationS": 0.65,
+            "attackS": 0.14,
+            "delayS": 0,
+            "gain": 0.46
+          },
+          {
+            "wave": "triangle",
+            "freq": 116,
+            "freqEnd": 350,
+            "durationS": 0.58,
+            "attackS": 0.14,
+            "delayS": 0.07,
+            "gain": 0.23
+          }
+        ]
+      ]
+    },
+    "telegraphSweep": {
+      "volume": 0.56,
+      "pitch": [1, 1],
+      "spatial": true,
+      "cooldownS": 0.18,
+      "variants": [
+        [
+          {
+            "wave": "noise",
+            "durationS": 0.62,
+            "attackS": 0.025,
+            "delayS": 0,
+            "gain": 0.65,
+            "filter": {
+              "type": "bandpass",
+              "freq": 800,
+              "freqEnd": 4200,
+              "q": 0.8
+            }
+          },
+          {
+            "wave": "sawtooth",
+            "freq": 155,
+            "freqEnd": 310,
+            "durationS": 0.53,
+            "attackS": 0.025,
+            "delayS": 0.06,
+            "gain": 0.155,
+            "filter": {
+              "type": "lowpass",
+              "freq": 500,
+              "freqEnd": 620
+            }
+          }
+        ]
+      ]
+    },
+    "telegraphCombo": {
+      "volume": 0.56,
+      "pitch": [1, 1],
+      "spatial": true,
+      "cooldownS": 0.18,
+      "variants": [
+        [
+          {
+            "wave": "square",
+            "freq": 290,
+            "freqEnd": 250,
+            "durationS": 0.1,
+            "attackS": 0.004,
+            "delayS": 0,
+            "gain": 0.31,
+            "filter": {
+              "type": "lowpass",
+              "freq": 580,
+              "freqEnd": 500
+            }
+          },
+          {
+            "wave": "square",
+            "freq": 370,
+            "freqEnd": 320,
+            "durationS": 0.1,
+            "attackS": 0.004,
+            "delayS": 0.13,
+            "gain": 0.155,
+            "filter": {
+              "type": "lowpass",
+              "freq": 740,
+              "freqEnd": 640
+            }
+          },
+          {
+            "wave": "square",
+            "freq": 450,
+            "freqEnd": 390,
+            "durationS": 0.1,
+            "attackS": 0.004,
+            "delayS": 0.26,
+            "gain": 0.155,
+            "filter": {
+              "type": "lowpass",
+              "freq": 900,
+              "freqEnd": 780
+            }
+          }
+        ]
+      ]
+    },
+    "telegraphDash": {
+      "volume": 0.56,
+      "pitch": [1, 1],
+      "spatial": true,
+      "cooldownS": 0.18,
+      "variants": [
+        [
+          {
+            "wave": "noise",
+            "durationS": 0.19,
+            "attackS": 0.004,
+            "delayS": 0,
+            "gain": 0.65,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1600,
+              "freqEnd": 350,
+              "q": 0.8
+            }
+          },
+          {
+            "wave": "sine",
+            "freq": 1200,
+            "freqEnd": 240,
+            "durationS": 0.15,
+            "attackS": 0.004,
+            "delayS": 0.02,
+            "gain": 0.23
+          }
+        ]
+      ]
+    },
+    "telegraphSpin": {
+      "volume": 0.56,
+      "pitch": [1, 1],
+      "spatial": true,
+      "cooldownS": 0.18,
+      "variants": [
+        [
+          {
+            "wave": "sawtooth",
+            "freq": 190,
+            "freqEnd": 650,
+            "durationS": 0.31,
+            "attackS": 0.025,
+            "delayS": 0,
+            "gain": 0.31,
+            "filter": {
+              "type": "lowpass",
+              "freq": 500,
+              "freqEnd": 1300
+            }
+          },
+          {
+            "wave": "sawtooth",
+            "freq": 650,
+            "freqEnd": 190,
+            "durationS": 0.31,
+            "attackS": 0.025,
+            "delayS": 0.26,
+            "gain": 0.155,
+            "filter": {
+              "type": "lowpass",
+              "freq": 1300,
+              "freqEnd": 500
+            }
+          }
+        ]
+      ]
+    },
+    "telegraphThrow": {
+      "volume": 0.56,
+      "pitch": [1, 1],
+      "spatial": true,
+      "cooldownS": 0.18,
+      "variants": [
+        [
+          {
+            "wave": "triangle",
+            "freq": 960,
+            "freqEnd": 410,
+            "durationS": 0.24,
+            "attackS": 0.025,
+            "delayS": 0,
+            "gain": 0.46
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.17,
+            "attackS": 0.004,
+            "delayS": 0.14,
+            "gain": 0.325,
+            "filter": {
+              "type": "bandpass",
+              "freq": 2400,
+              "freqEnd": 4900,
+              "q": 0.8
+            }
+          }
+        ]
+      ]
+    },
+    "telegraphSplit": {
+      "volume": 0.56,
+      "pitch": [1, 1],
+      "spatial": true,
+      "cooldownS": 0.18,
+      "variants": [
+        [
+          {
+            "wave": "sine",
+            "freq": 650,
+            "freqEnd": 980,
+            "durationS": 0.48,
+            "attackS": 0.025,
+            "delayS": 0,
+            "gain": 0.46
+          },
+          {
+            "wave": "sine",
+            "freq": 650,
+            "freqEnd": 325,
+            "durationS": 0.48,
+            "attackS": 0.025,
+            "delayS": 0,
+            "gain": 0.23
+          }
+        ]
+      ]
+    },
+    "telegraphSwap": {
+      "volume": 0.56,
+      "pitch": [1, 1],
+      "spatial": true,
+      "cooldownS": 0.18,
+      "variants": [
+        [
+          {
+            "wave": "triangle",
+            "freq": 1950,
+            "freqEnd": 480,
+            "durationS": 0.18,
+            "attackS": 0.004,
+            "delayS": 0,
+            "gain": 0.46
+          },
+          {
+            "wave": "triangle",
+            "freq": 480,
+            "freqEnd": 1950,
+            "durationS": 0.18,
+            "attackS": 0.004,
+            "delayS": 0.19,
+            "gain": 0.23
+          }
+        ]
+      ]
+    },
+    "telegraphRain": {
+      "volume": 0.56,
+      "pitch": [1, 1],
+      "spatial": true,
+      "cooldownS": 0.18,
+      "variants": [
+        [
+          {
+            "wave": "sine",
+            "freq": 3050,
+            "freqEnd": 740,
+            "durationS": 0.25,
+            "attackS": 0.025,
+            "delayS": 0,
+            "gain": 0.46
+          },
+          {
+            "wave": "sine",
+            "freq": 2500,
+            "freqEnd": 570,
+            "durationS": 0.24,
+            "attackS": 0.025,
+            "delayS": 0.1,
+            "gain": 0.23
+          },
+          {
+            "wave": "sine",
+            "freq": 2100,
+            "freqEnd": 400,
+            "durationS": 0.22,
+            "attackS": 0.025,
+            "delayS": 0.21,
+            "gain": 0.23
+          }
+        ]
+      ]
+    },
+    "telegraphSwarm": {
+      "volume": 0.56,
+      "pitch": [1, 1],
+      "spatial": true,
+      "cooldownS": 0.18,
+      "variants": [
+        [
+          {
+            "wave": "sawtooth",
+            "freq": 760,
+            "freqEnd": 550,
+            "durationS": 0.5,
+            "attackS": 0.025,
+            "delayS": 0,
+            "gain": 0.31,
+            "filter": {
+              "type": "lowpass",
+              "freq": 1520,
+              "freqEnd": 1100
+            }
+          },
+          {
+            "wave": "sawtooth",
+            "freq": 778,
+            "freqEnd": 580,
+            "durationS": 0.47,
+            "attackS": 0.025,
+            "delayS": 0.03,
+            "gain": 0.155,
+            "filter": {
+              "type": "lowpass",
+              "freq": 1556,
+              "freqEnd": 1160
+            }
+          }
+        ]
+      ]
+    },
+    "telegraphMalfunction": {
+      "volume": 0.56,
+      "pitch": [1, 1],
+      "spatial": true,
+      "cooldownS": 0.18,
+      "variants": [
+        [
+          {
+            "wave": "square",
+            "freq": 155,
+            "freqEnd": 73,
+            "durationS": 0.17,
+            "attackS": 0.004,
+            "delayS": 0,
+            "gain": 0.31,
+            "filter": {
+              "type": "lowpass",
+              "freq": 500,
+              "freqEnd": 500
+            }
+          },
+          {
+            "wave": "square",
+            "freq": 630,
+            "freqEnd": 95,
+            "durationS": 0.1,
+            "attackS": 0.004,
+            "delayS": 0.2,
+            "gain": 0.155,
+            "filter": {
+              "type": "lowpass",
+              "freq": 1260,
+              "freqEnd": 500
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.13,
+            "attackS": 0.004,
+            "delayS": 0.33,
+            "gain": 0.22,
+            "filter": {
+              "type": "bandpass",
+              "freq": 2000,
+              "freqEnd": 470,
+              "q": 0.8
+            }
+          }
+        ]
+      ]
+    },
+    "telegraphMineArm": {
+      "volume": 0.56,
+      "pitch": [1, 1],
+      "spatial": true,
+      "cooldownS": 0.18,
+      "variants": [
+        [
+          {
+            "wave": "square",
+            "freq": 1750,
+            "freqEnd": 1750,
+            "durationS": 0.08,
+            "attackS": 0.004,
+            "delayS": 0,
+            "gain": 0.31,
+            "filter": {
+              "type": "lowpass",
+              "freq": 3500,
+              "freqEnd": 3500
+            }
+          },
+          {
+            "wave": "square",
+            "freq": 875,
+            "freqEnd": 875,
+            "durationS": 0.14,
+            "attackS": 0.004,
+            "delayS": 0.12,
+            "gain": 0.155,
+            "filter": {
+              "type": "lowpass",
+              "freq": 1750,
+              "freqEnd": 1750
+            }
+          }
+        ]
+      ]
+    },
+    "telegraphMark": {
+      "volume": 0.56,
+      "pitch": [1, 1],
+      "spatial": true,
+      "cooldownS": 0.18,
+      "variants": [
+        [
+          {
+            "wave": "triangle",
+            "freq": 3700,
+            "freqEnd": 3700,
+            "durationS": 0.085,
+            "attackS": 0.004,
+            "delayS": 0,
+            "gain": 0.46
+          },
+          {
+            "wave": "triangle",
+            "freq": 4200,
+            "freqEnd": 4200,
+            "durationS": 0.085,
+            "attackS": 0.004,
+            "delayS": 0.15,
+            "gain": 0.23
+          }
+        ]
+      ]
+    },
+    "telegraphHeal": {
+      "volume": 0.56,
+      "pitch": [1, 1],
+      "spatial": true,
+      "cooldownS": 0.18,
+      "variants": [
+        [
+          {
+            "wave": "sine",
+            "freq": 160,
+            "freqEnd": 320,
+            "durationS": 0.32,
+            "attackS": 0.025,
+            "delayS": 0,
+            "gain": 0.46
+          },
+          {
+            "wave": "sine",
+            "freq": 480,
+            "freqEnd": 640,
+            "durationS": 0.32,
+            "attackS": 0.025,
+            "delayS": 0.18,
+            "gain": 0.23
+          }
+        ]
+      ]
+    },
+    "telegraphDecoys": {
+      "volume": 0.56,
+      "pitch": [1, 1],
+      "spatial": true,
+      "cooldownS": 0.18,
+      "variants": [
+        [
+          {
+            "wave": "sawtooth",
+            "freq": 1520,
+            "freqEnd": 980,
+            "durationS": 0.16,
+            "attackS": 0.004,
+            "delayS": 0,
+            "gain": 0.31,
+            "filter": {
+              "type": "lowpass",
+              "freq": 3040,
+              "freqEnd": 1960
+            }
+          },
+          {
+            "wave": "sawtooth",
+            "freq": 1520,
+            "freqEnd": 980,
+            "durationS": 0.14,
+            "attackS": 0.004,
+            "delayS": 0.11,
+            "gain": 0.155,
+            "filter": {
+              "type": "lowpass",
+              "freq": 3040,
+              "freqEnd": 1960
+            }
+          },
+          {
+            "wave": "sawtooth",
+            "freq": 1520,
+            "freqEnd": 980,
+            "durationS": 0.12,
+            "attackS": 0.004,
+            "delayS": 0.22,
+            "gain": 0.155,
+            "filter": {
+              "type": "lowpass",
+              "freq": 3040,
+              "freqEnd": 1960
+            }
+          }
+        ]
+      ]
+    },
+    "telegraphCloak": {
+      "volume": 0.56,
+      "pitch": [1, 1],
+      "spatial": true,
+      "cooldownS": 0.18,
+      "variants": [
+        [
+          {
+            "wave": "noise",
+            "durationS": 0.45,
+            "attackS": 0.025,
+            "delayS": 0,
+            "gain": 0.65,
+            "filter": {
+              "type": "bandpass",
+              "freq": 7200,
+              "freqEnd": 1400,
+              "q": 0.8
+            }
+          },
+          {
+            "wave": "sine",
+            "freq": 3200,
+            "freqEnd": 900,
+            "durationS": 0.3,
+            "attackS": 0.025,
+            "delayS": 0.05,
+            "gain": 0.23
+          }
+        ]
+      ]
+    },
+    "telegraphPull": {
+      "volume": 0.56,
+      "pitch": [1, 1],
+      "spatial": true,
+      "cooldownS": 0.18,
+      "variants": [
+        [
+          {
+            "wave": "triangle",
+            "freq": 195,
+            "freqEnd": 54,
+            "durationS": 0.43,
+            "attackS": 0.045,
+            "delayS": 0,
+            "gain": 0.58
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.39,
+            "attackS": 0.07,
+            "delayS": 0,
+            "gain": 0.45,
+            "filter": {
+              "type": "bandpass",
+              "freq": 2100,
+              "freqEnd": 180,
+              "q": 0.8
+            }
+          },
+          {
+            "wave": "square",
+            "freq": 2860,
+            "freqEnd": 870,
+            "durationS": 0.046,
+            "attackS": 0.001,
+            "delayS": 0.29,
+            "gain": 0.135
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.05,
+            "attackS": 0.002,
+            "delayS": 0.29,
+            "gain": 0.45,
+            "filter": {
+              "type": "bandpass",
+              "freq": 4800,
+              "freqEnd": 2400,
+              "q": 2
+            }
+          }
+        ]
+      ]
+    },
+    "telegraphNet": {
+      "volume": 0.56,
+      "pitch": [1, 1],
+      "spatial": true,
+      "cooldownS": 0.18,
+      "variants": [
+        [
+          {
+            "wave": "noise",
+            "durationS": 0.14,
+            "attackS": 0.006,
+            "delayS": 0,
+            "gain": 0.54,
+            "filter": {
+              "type": "bandpass",
+              "freq": 12850,
+              "freqEnd": 1900,
+              "q": 0.8
+            }
+          },
+          {
+            "wave": "triangle",
+            "freq": 6600,
+            "freqEnd": 7800,
+            "durationS": 0.075,
+            "attackS": 0.014,
+            "delayS": 0.085,
+            "gain": 0.08
+          },
+          {
+            "wave": "sine",
+            "freq": 3450,
+            "freqEnd": 4700,
+            "durationS": 0.16,
+            "attackS": 0.03,
+            "delayS": 0.09,
+            "gain": 0.19
+          }
+        ]
+      ]
+    },
+    "telegraphCone": {
+      "volume": 0.56,
+      "pitch": [1, 1],
+      "spatial": true,
+      "cooldownS": 0.18,
+      "variants": [
+        [
+          {
+            "wave": "noise",
+            "durationS": 0.6,
+            "attackS": 0.07,
+            "delayS": 0,
+            "gain": 0.7,
+            "filter": {
+              "type": "bandpass",
+              "freq": 765,
+              "freqEnd": 160,
+              "q": 0.45
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.52,
+            "attackS": 0.025,
+            "delayS": 0,
+            "gain": 0.59,
+            "filter": {
+              "type": "bandpass",
+              "freq": 6100,
+              "freqEnd": 570,
+              "q": 0.55
+            }
+          }
+        ]
+      ]
+    },
+    "telegraphRelease": {
+      "volume": 0.56,
+      "pitch": [1, 1],
+      "spatial": true,
+      "cooldownS": 0.18,
+      "variants": [
+        [
+          {
+            "wave": "sawtooth",
+            "freq": 48,
+            "freqEnd": 295,
+            "durationS": 0.77,
+            "attackS": 0.37,
+            "delayS": 0,
+            "gain": 0.31,
+            "filter": {
+              "type": "lowpass",
+              "freq": 280,
+              "freqEnd": 1400
+            }
+          },
+          {
+            "wave": "sawtooth",
+            "freq": 49,
+            "freqEnd": 306,
+            "durationS": 0.75,
+            "attackS": 0.36,
+            "delayS": 0.02,
+            "gain": 0.19,
+            "filter": {
+              "type": "lowpass",
+              "freq": 280,
+              "freqEnd": 1400
+            }
+          }
+        ]
+      ]
+    },
+    "telegraphShockwave": {
+      "volume": 0.56,
+      "pitch": [1, 1],
+      "spatial": true,
+      "cooldownS": 0.18,
+      "variants": [
+        [
+          {
+            "wave": "sine",
+            "freq": 46,
+            "freqEnd": 126,
+            "durationS": 0.38,
+            "attackS": 0.18,
+            "delayS": 0,
+            "gain": 0.72
+          },
+          {
+            "wave": "triangle",
+            "freq": 138,
+            "freqEnd": 378,
+            "durationS": 0.37,
+            "attackS": 0.17,
+            "delayS": 0,
+            "gain": 0.34
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.17,
+            "attackS": 0.03,
+            "delayS": 0.2,
+            "gain": 0.33,
+            "filter": {
+              "type": "bandpass",
+              "freq": 170,
+              "freqEnd": 580,
+              "q": 0.8
+            }
+          }
+        ]
+      ]
+    },
+    "telegraphHop": {
+      "volume": 0.56,
+      "pitch": [1, 1],
+      "spatial": true,
+      "cooldownS": 0.18,
+      "variants": [
+        [
+          {
+            "wave": "triangle",
+            "freq": 95,
+            "freqEnd": 780,
+            "durationS": 0.18,
+            "attackS": 0.04,
+            "delayS": 0,
+            "gain": 0.55
+          },
+          {
+            "wave": "sine",
+            "freq": 390,
+            "freqEnd": 850,
+            "durationS": 0.12,
+            "attackS": 0.012,
+            "delayS": 0.11,
+            "gain": 0.33
+          }
+        ]
+      ]
+    },
+    "telegraphNullZone": {
+      "volume": 0.56,
+      "pitch": [1, 1],
+      "spatial": true,
+      "cooldownS": 0.18,
+      "variants": [
+        [
+          {
+            "wave": "noise",
+            "durationS": 0.46,
+            "attackS": 0.025,
+            "delayS": 0,
+            "gain": 0.65,
+            "filter": {
+              "type": "bandpass",
+              "freq": 380,
+              "freqEnd": 100,
+              "q": 0.8
+            }
+          },
+          {
+            "wave": "square",
+            "freq": 360,
+            "freqEnd": 60,
+            "durationS": 0.34,
+            "attackS": 0.025,
+            "delayS": 0.06,
+            "gain": 0.155,
+            "filter": {
+              "type": "lowpass",
+              "freq": 720,
+              "freqEnd": 500
+            }
+          }
+        ]
+      ]
+    },
     "telegraphHatch": {
       "volume": 0.7,
       "pitch": [0.97, 1.03],
@@ -2845,6 +4012,237 @@
         "actorIsPlayer": true
       },
       "sound": "dash"
+    },
+    {
+      "event": "enemy_telegraph",
+      "when": {
+        "telegraphKind": "push"
+      },
+      "sound": "telegraphPush"
+    },
+    {
+      "event": "enemy_telegraph",
+      "when": {
+        "telegraphKind": "barrier"
+      },
+      "sound": "telegraphBarrier"
+    },
+    {
+      "event": "enemy_telegraph",
+      "when": {
+        "telegraphKind": "grab"
+      },
+      "sound": "telegraphGrab"
+    },
+    {
+      "event": "enemy_telegraph",
+      "when": {
+        "telegraphKind": "laser"
+      },
+      "sound": "telegraphLaser"
+    },
+    {
+      "event": "enemy_telegraph",
+      "when": {
+        "telegraphKind": "gridHack"
+      },
+      "sound": "telegraphGridHack"
+    },
+    {
+      "event": "enemy_telegraph",
+      "when": {
+        "telegraphKind": "slam"
+      },
+      "sound": "telegraphSlam"
+    },
+    {
+      "event": "enemy_telegraph",
+      "when": {
+        "telegraphKind": "swipe"
+      },
+      "sound": "telegraphSwipe"
+    },
+    {
+      "event": "enemy_telegraph",
+      "when": {
+        "telegraphKind": "charge"
+      },
+      "sound": "telegraphCharge"
+    },
+    {
+      "event": "enemy_telegraph",
+      "when": {
+        "telegraphKind": "leap"
+      },
+      "sound": "telegraphLeap"
+    },
+    {
+      "event": "enemy_telegraph",
+      "when": {
+        "telegraphKind": "wave"
+      },
+      "sound": "telegraphWave"
+    },
+    {
+      "event": "enemy_telegraph",
+      "when": {
+        "telegraphKind": "sweep"
+      },
+      "sound": "telegraphSweep"
+    },
+    {
+      "event": "enemy_telegraph",
+      "when": {
+        "telegraphKind": "combo"
+      },
+      "sound": "telegraphCombo"
+    },
+    {
+      "event": "enemy_telegraph",
+      "when": {
+        "telegraphKind": "dash"
+      },
+      "sound": "telegraphDash"
+    },
+    {
+      "event": "enemy_telegraph",
+      "when": {
+        "telegraphKind": "spin"
+      },
+      "sound": "telegraphSpin"
+    },
+    {
+      "event": "enemy_telegraph",
+      "when": {
+        "telegraphKind": "throw"
+      },
+      "sound": "telegraphThrow"
+    },
+    {
+      "event": "enemy_telegraph",
+      "when": {
+        "telegraphKind": "split"
+      },
+      "sound": "telegraphSplit"
+    },
+    {
+      "event": "enemy_telegraph",
+      "when": {
+        "telegraphKind": "swap"
+      },
+      "sound": "telegraphSwap"
+    },
+    {
+      "event": "enemy_telegraph",
+      "when": {
+        "telegraphKind": "rain"
+      },
+      "sound": "telegraphRain"
+    },
+    {
+      "event": "enemy_telegraph",
+      "when": {
+        "telegraphKind": "swarm"
+      },
+      "sound": "telegraphSwarm"
+    },
+    {
+      "event": "enemy_telegraph",
+      "when": {
+        "telegraphKind": "malfunction"
+      },
+      "sound": "telegraphMalfunction"
+    },
+    {
+      "event": "enemy_telegraph",
+      "when": {
+        "telegraphKind": "mineArm"
+      },
+      "sound": "telegraphMineArm"
+    },
+    {
+      "event": "enemy_telegraph",
+      "when": {
+        "telegraphKind": "mark"
+      },
+      "sound": "telegraphMark"
+    },
+    {
+      "event": "enemy_telegraph",
+      "when": {
+        "telegraphKind": "heal"
+      },
+      "sound": "telegraphHeal"
+    },
+    {
+      "event": "enemy_telegraph",
+      "when": {
+        "telegraphKind": "decoys"
+      },
+      "sound": "telegraphDecoys"
+    },
+    {
+      "event": "enemy_telegraph",
+      "when": {
+        "telegraphKind": "cloak"
+      },
+      "sound": "telegraphCloak"
+    },
+    {
+      "event": "enemy_telegraph",
+      "when": {
+        "telegraphKind": "nullZone"
+      },
+      "sound": "telegraphNullZone"
+    },
+    {
+      "event": "enemy_telegraph",
+      "when": {
+        "telegraphKind": "pull"
+      },
+      "sound": "telegraphPull"
+    },
+    {
+      "event": "enemy_telegraph",
+      "when": {
+        "telegraphKind": "net"
+      },
+      "sound": "telegraphNet"
+    },
+    {
+      "event": "enemy_telegraph",
+      "when": {
+        "telegraphKind": "cone"
+      },
+      "sound": "telegraphCone"
+    },
+    {
+      "event": "enemy_telegraph",
+      "when": {
+        "telegraphKind": "release"
+      },
+      "sound": "telegraphRelease"
+    },
+    {
+      "event": "enemy_telegraph",
+      "when": {
+        "telegraphKind": "shockwave"
+      },
+      "sound": "telegraphShockwave"
+    },
+    {
+      "event": "enemy_telegraph",
+      "when": {
+        "telegraphKind": "hop"
+      },
+      "sound": "telegraphHop"
+    },
+    {
+      "event": "enemy_telegraph",
+      "when": {
+        "telegraphKind": "swing"
+      },
+      "sound": "telegraph"
     },
     {
       "event": "enemy_telegraph",

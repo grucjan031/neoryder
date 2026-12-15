@@ -104,6 +104,126 @@
   "blinkArrive": {
     "text": "Enemy appeared behind you!"
   },
+  "telegraphPush": {
+    "text": "Push incoming"
+  },
+  "telegraphBarrier": {
+    "text": "Enemy raising a barrier"
+  },
+  "telegraphGrab": {
+    "text": "Enemy preparing to grab"
+  },
+  "telegraphLaser": {
+    "text": "Laser charging"
+  },
+  "telegraphGridHack": {
+    "text": "Grid hack incoming"
+  },
+  "telegraphSlam": {
+    "text": "Ground slam incoming"
+  },
+  "telegraphSwipe": {
+    "text": "Wide strike incoming"
+  },
+  "telegraphCharge": {
+    "text": "Enemy charging"
+  },
+  "telegraphLeap": {
+    "text": "Enemy about to leap"
+  },
+  "telegraphWave": {
+    "text": "Shockwave incoming"
+  },
+  "telegraphSweep": {
+    "text": "Sweeping jet incoming"
+  },
+  "telegraphCombo": {
+    "text": "Combo incoming"
+  },
+  "telegraphDash": {
+    "text": "Enemy about to dash"
+  },
+  "telegraphSpin": {
+    "text": "Spin attack incoming"
+  },
+  "telegraphThrow": {
+    "text": "Enemy preparing to throw"
+  },
+  "telegraphSplit": {
+    "text": "Boss splitting"
+  },
+  "telegraphSwap": {
+    "text": "Position swap incoming"
+  },
+  "telegraphRain": {
+    "text": "Spike rain incoming"
+  },
+  "telegraphSwarm": {
+    "text": "Swarm incoming"
+  },
+  "telegraphMalfunction": {
+    "text": "Erratic fire incoming"
+  },
+  "telegraphMineArm": {
+    "text": "Mine arming"
+  },
+  "telegraphMark": {
+    "text": "Enemy locking on"
+  },
+  "telegraphHeal": {
+    "text": "Enemy healing"
+  },
+  "telegraphDecoys": {
+    "text": "Holograms appearing"
+  },
+  "telegraphCloak": {
+    "text": "Enemy cloaking"
+  },
+  "telegraphPull": {
+    "text": "Enemy aiming a hook"
+  },
+  "telegraphNet": {
+    "text": "Enemy casting a net"
+  },
+  "telegraphCone": {
+    "text": "Cone attack incoming"
+  },
+  "telegraphRelease": {
+    "text": "Absorber releasing energy"
+  },
+  "telegraphShockwave": {
+    "text": "Enemy preparing a shockwave"
+  },
+  "telegraphHop": {
+    "text": "Enemy about to hop"
+  },
+  "telegraphNullZone": {
+    "text": "Powers jammed"
+  },
+  "telegraphFuse": {
+    "text": "Enemy about to explode"
+  },
+  "telegraphGrenade": {
+    "text": "Explosive incoming"
+  },
+  "telegraphMortar": {
+    "text": "Mortar strike incoming"
+  },
+  "telegraphRocket": {
+    "text": "Rocket incoming"
+  },
+  "telegraphMineBeep": {
+    "text": "Mine about to explode"
+  },
+  "telegraphDeploy": {
+    "text": "Enemy deploying a turret"
+  },
+  "telegraphSummon": {
+    "text": "Enemy calling reinforcements"
+  },
+  "telegraphShield": {
+    "text": "Enemy activating shield"
+  },
   "telegraphHatch": {
     "text": "Tunnel rat coming out of a hatch"
   }

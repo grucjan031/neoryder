@@ -32,7 +32,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | bomber         |             1.583 |          1.683 |               1.417 |       1.583 |            1.000 |         1.063 |              0.895 | TAK          |
 | broodMother    |             3.083 |          2.100 |               2.417 |       2.417 |            1.276 |         0.869 |              1.000 | TAK          |
 | caller         |             1.583 |          1.683 |               1.417 |       1.583 |            1.000 |         1.063 |              0.895 | TAK          |
-| carapace       |             4.917 |          9.317 |               5.017 |       5.017 |            0.980 |         1.857 |              1.000 | TAK          |
+| carapace       |             4.917 |          9.317 |               5.317 |       5.317 |            0.925 |         1.752 |              1.000 | TAK          |
 | chainer        |             3.083 |          2.100 |               1.917 |       2.100 |            1.468 |         1.000 |              0.913 | TAK          |
 | chimera        |             8.250 |         21.317 |              11.017 |      11.017 |            0.749 |         1.935 |              1.000 | TAK          |
 | colossus       |             3.083 |          2.100 |               2.917 |       2.917 |            1.057 |         0.720 |              1.000 | TAK          |
@@ -88,7 +88,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | bomber         | plasmaBlade:combo | chain → push               | rifle        |
 | broodMother    | plasmaBlade:combo | chain → push               | rifle        |
 | caller         | plasmaBlade:combo | chain → push               | rifle        |
-| carapace       | plasmaBlade:combo | chain → push               | sniper       |
+| carapace       | plasmaBlade:combo | chain → push               | rifle        |
 | chainer        | plasmaBlade:combo | chain → push               | rifle        |
 | chimera        | plasmaBlade:combo | chain → push               | scatter      |
 | colossus       | plasmaBlade:combo | chain → push               | rifle        |
@@ -146,16 +146,16 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | bomber         |          0.250 |       0.017 |            0.017 |       0.017 |           15.000 |         1.000 |              1.000 | NIE          |
 | broodMother    |          0.417 |       0.017 |            0.017 |       0.017 |           25.000 |         1.000 |              1.000 | NIE          |
 | caller         |          0.250 |       0.017 |            0.017 |       0.017 |           15.000 |         1.000 |              1.000 | NIE          |
-| carapace       |          0.917 |       0.433 |            0.017 |       0.433 |            2.115 |         1.000 |              0.038 | NIE          |
+| carapace       |          0.917 |       0.433 |            0.683 |       0.683 |            1.341 |         0.634 |              1.000 | TAK          |
 | chainer        |          0.417 |       0.017 |            0.017 |       0.017 |           25.000 |         1.000 |              1.000 | NIE          |
-| chimera        |          1.583 |       0.617 |            1.267 |       1.267 |            1.250 |         0.487 |              1.000 | NIE          |
-| colossus       |          0.417 |       0.017 |            0.017 |       0.017 |           25.000 |         1.000 |              1.000 | NIE          |
+| chimera        |          1.583 |       0.617 |            1.317 |       1.317 |            1.203 |         0.468 |              1.000 | NIE          |
+| colossus       |          0.417 |       0.017 |            0.517 |       0.417 |            1.000 |         0.040 |              1.240 | NIE          |
 | crawler        |          0.083 |       0.017 |            0.017 |       0.017 |            5.000 |         1.000 |              1.000 | NIE          |
-| crusher        |          0.417 |       0.017 |            0.017 |       0.017 |           25.000 |         1.000 |              1.000 | NIE          |
+| crusher        |          0.417 |       0.017 |            0.517 |       0.417 |            1.000 |         0.040 |              1.240 | NIE          |
 | drone          |          0.083 |       0.017 |            0.017 |       0.017 |            5.000 |         1.000 |              1.000 | NIE          |
 | engineer       |          0.417 |       0.017 |            0.017 |       0.017 |           25.000 |         1.000 |              1.000 | NIE          |
 | engineerTurret |          0.250 |       0.017 |            0.017 |       0.017 |           15.000 |         1.000 |              1.000 | NIE          |
-| executor       |          1.583 |       0.617 |            1.267 |       1.267 |            1.250 |         0.487 |              1.000 | NIE          |
+| executor       |          1.583 |       0.617 |            1.317 |       1.317 |            1.203 |         0.468 |              1.000 | NIE          |
 | flamer         |          0.417 |       0.017 |            0.017 |       0.017 |           25.000 |         1.000 |              1.000 | NIE          |
 | grenadier      |          0.417 |       0.017 |            0.017 |       0.017 |           25.000 |         1.000 |              1.000 | NIE          |
 | gunner         |          0.250 |       0.017 |            0.017 |       0.017 |           15.000 |         1.000 |              1.000 | NIE          |
@@ -174,13 +174,13 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | netter         |          0.250 |       0.017 |            0.017 |       0.017 |           15.000 |         1.000 |              1.000 | NIE          |
 | pistolero      |          0.250 |       0.017 |            0.017 |       0.017 |           15.000 |         1.000 |              1.000 | NIE          |
 | poisoner       |          0.250 |       0.017 |            0.017 |       0.017 |           15.000 |         1.000 |              1.000 | NIE          |
-| ram            |          0.667 |       0.017 |            0.017 |       0.017 |           40.000 |         1.000 |              1.000 | NIE          |
+| ram            |          0.667 |       0.017 |            0.517 |       0.517 |            1.290 |         0.032 |              1.000 | NIE          |
 | rocketeer      |          0.417 |       0.017 |            0.017 |       0.017 |           25.000 |         1.000 |              1.000 | NIE          |
 | rozstrojony    |          0.250 |       0.017 |            0.017 |       0.017 |           15.000 |         1.000 |              1.000 | NIE          |
-| sentinelMech   |          1.583 |       0.617 |            1.267 |       1.267 |            1.250 |         0.487 |              1.000 | NIE          |
+| sentinelMech   |          1.583 |       0.617 |            1.317 |       1.317 |            1.203 |         0.468 |              1.000 | NIE          |
 | shade          |          0.250 |       0.017 |            0.017 |       0.017 |           15.000 |         1.000 |              1.000 | NIE          |
 | shieldDrone    |          0.250 |       0.017 |            0.017 |       0.017 |           15.000 |         1.000 |              1.000 | NIE          |
-| shielder       |          0.417 |       0.017 |            0.017 |       0.017 |           25.000 |         1.000 |              1.000 | NIE          |
+| shielder       |          0.417 |       0.017 |            0.517 |       0.417 |            1.000 |         0.040 |              1.240 | NIE          |
 | shotgunner     |          0.417 |       0.017 |            0.017 |       0.017 |           25.000 |         1.000 |              1.000 | NIE          |
 | signaler       |          0.250 |       0.017 |            0.017 |       0.017 |           15.000 |         1.000 |              1.000 | NIE          |
 | sniper         |          0.250 |       0.017 |            0.017 |       0.017 |           15.000 |         1.000 |              1.000 | NIE          |
@@ -202,16 +202,16 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | bomber         | plasmaBlade:combo | chain → push               | scatter      |
 | broodMother    | plasmaBlade:combo | chain → push               | scatter      |
 | caller         | plasmaBlade:combo | chain → push               | scatter      |
-| carapace       | plasmaBlade:combo | chain → push               | sniper       |
+| carapace       | plasmaBlade:combo | chain → push               | scatter      |
 | chainer        | plasmaBlade:combo | chain → push               | scatter      |
-| chimera        | plasmaBlade:combo | chain → push               | sniper       |
-| colossus       | plasmaBlade:combo | chain → push               | sniper       |
+| chimera        | plasmaBlade:combo | chain → push               | rifle        |
+| colossus       | plasmaBlade:combo | chain → push               | rifle        |
 | crawler        | plasmaBlade:combo | chain → push               | scatter      |
-| crusher        | plasmaBlade:combo | chain → push               | sniper       |
+| crusher        | plasmaBlade:combo | chain → push               | rifle        |
 | drone          | plasmaBlade:combo | chain → push               | scatter      |
 | engineer       | plasmaBlade:combo | chain → push               | scatter      |
 | engineerTurret | plasmaBlade:combo | chain → push               | scatter      |
-| executor       | plasmaBlade:combo | chain → push               | sniper       |
+| executor       | plasmaBlade:combo | chain → push               | rifle        |
 | flamer         | plasmaBlade:combo | chain → push               | scatter      |
 | grenadier      | plasmaBlade:combo | chain → push               | scatter      |
 | gunner         | plasmaBlade:combo | chain → push               | scatter      |
@@ -230,13 +230,13 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | netter         | plasmaBlade:combo | chain → push               | scatter      |
 | pistolero      | plasmaBlade:combo | chain → push               | scatter      |
 | poisoner       | plasmaBlade:combo | chain → push               | scatter      |
-| ram            | plasmaBlade:heavy | chain → push               | sniper       |
+| ram            | plasmaBlade:heavy | chain → push               | rifle        |
 | rocketeer      | plasmaBlade:combo | chain → push               | scatter      |
 | rozstrojony    | plasmaBlade:combo | chain → push               | scatter      |
-| sentinelMech   | plasmaBlade:combo | chain → push               | sniper       |
+| sentinelMech   | plasmaBlade:combo | chain → push               | rifle        |
 | shade          | plasmaBlade:combo | chain → push               | scatter      |
 | shieldDrone    | plasmaBlade:combo | chain → push               | scatter      |
-| shielder       | plasmaBlade:combo | chain → push               | sniper       |
+| shielder       | plasmaBlade:combo | chain → push               | rifle        |
 | shotgunner     | plasmaBlade:combo | chain → push               | scatter      |
 | signaler       | plasmaBlade:combo | chain → push               | scatter      |
 | sniper         | plasmaBlade:combo | chain → push               | scatter      |
@@ -1643,7 +1643,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | bomber         |             1.583 |          2.433 |               1.417 |       1.583 |            1.000 |         1.537 |              0.895 | TAK          |
 | broodMother    |             3.083 |          5.417 |               2.417 |       3.083 |            1.000 |         1.757 |              0.784 | TAK          |
 | caller         |             1.583 |          2.433 |               1.417 |       1.583 |            1.000 |         1.537 |              0.895 | TAK          |
-| carapace       |             4.917 |          5.433 |               5.017 |       5.017 |            0.980 |         1.083 |              1.000 | TAK          |
+| carapace       |             4.917 |          5.433 |               5.317 |       5.317 |            0.925 |         1.022 |              1.000 | TAK          |
 | chainer        |             3.083 |          2.433 |               1.917 |       2.433 |            1.267 |         1.000 |              0.788 | TAK          |
 | chimera        |             8.250 |         29.433 |              11.017 |      11.017 |            0.749 |         2.672 |              1.000 | NIE          |
 | colossus       |             3.083 |          5.417 |               2.917 |       3.083 |            1.000 |         1.757 |              0.946 | TAK          |
@@ -1699,7 +1699,7 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | bomber         | plasmaBlade:combo | chain → push               | rifle        |
 | broodMother    | plasmaBlade:combo | chain → push               | rifle        |
 | caller         | plasmaBlade:combo | chain → push               | rifle        |
-| carapace       | plasmaBlade:combo | chain → push               | sniper       |
+| carapace       | plasmaBlade:combo | chain → push               | rifle        |
 | chainer        | plasmaBlade:combo | chain → push               | rifle        |
 | chimera        | plasmaBlade:combo | chain → push               | scatter      |
 | colossus       | plasmaBlade:combo | chain → push               | rifle        |
@@ -1757,16 +1757,16 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | bomber         |          0.250 |       0.033 |            0.017 |       0.033 |            7.500 |         1.000 |              0.500 | NIE          |
 | broodMother    |          0.417 |       0.617 |            0.017 |       0.417 |            1.000 |         1.480 |              0.040 | NIE          |
 | caller         |          0.250 |       0.033 |            0.017 |       0.033 |            7.500 |         1.000 |              0.500 | NIE          |
-| carapace       |          0.917 |       0.633 |            0.017 |       0.633 |            1.447 |         1.000 |              0.026 | NIE          |
+| carapace       |          0.917 |       0.633 |            0.683 |       0.683 |            1.341 |         0.927 |              1.000 | TAK          |
 | chainer        |          0.417 |       0.033 |            0.017 |       0.033 |           12.500 |         1.000 |              0.500 | NIE          |
-| chimera        |          1.583 |       1.817 |            1.267 |       1.583 |            1.000 |         1.147 |              0.800 | TAK          |
-| colossus       |          0.417 |       0.617 |            0.017 |       0.417 |            1.000 |         1.480 |              0.040 | NIE          |
+| chimera        |          1.583 |       1.817 |            1.317 |       1.583 |            1.000 |         1.147 |              0.832 | TAK          |
+| colossus       |          0.417 |       0.617 |            0.517 |       0.517 |            0.806 |         1.194 |              1.000 | TAK          |
 | crawler        |          0.083 |       0.017 |            0.017 |       0.017 |            5.000 |         1.000 |              1.000 | NIE          |
-| crusher        |          0.417 |       0.617 |            0.017 |       0.417 |            1.000 |         1.480 |              0.040 | NIE          |
+| crusher        |          0.417 |       0.617 |            0.517 |       0.517 |            0.806 |         1.194 |              1.000 | TAK          |
 | drone          |          0.083 |       0.017 |            0.017 |       0.017 |            5.000 |         1.000 |              1.000 | NIE          |
 | engineer       |          0.417 |       0.033 |            0.017 |       0.033 |           12.500 |         1.000 |              0.500 | NIE          |
 | engineerTurret |          0.250 |       0.033 |            0.017 |       0.033 |            7.500 |         1.000 |              0.500 | NIE          |
-| executor       |          1.583 |       1.817 |            1.267 |       1.583 |            1.000 |         1.147 |              0.800 | TAK          |
+| executor       |          1.583 |       1.817 |            1.317 |       1.583 |            1.000 |         1.147 |              0.832 | TAK          |
 | flamer         |          0.417 |       0.033 |            0.017 |       0.033 |           12.500 |         1.000 |              0.500 | NIE          |
 | grenadier      |          0.417 |       0.033 |            0.017 |       0.033 |           12.500 |         1.000 |              0.500 | NIE          |
 | gunner         |          0.250 |       0.033 |            0.017 |       0.033 |            7.500 |         1.000 |              0.500 | NIE          |
@@ -1785,13 +1785,13 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | netter         |          0.250 |       0.033 |            0.017 |       0.033 |            7.500 |         1.000 |              0.500 | NIE          |
 | pistolero      |          0.250 |       0.017 |            0.017 |       0.017 |           15.000 |         1.000 |              1.000 | NIE          |
 | poisoner       |          0.250 |       0.017 |            0.017 |       0.017 |           15.000 |         1.000 |              1.000 | NIE          |
-| ram            |          0.667 |       0.617 |            0.017 |       0.617 |            1.081 |         1.000 |              0.027 | NIE          |
+| ram            |          0.667 |       0.617 |            0.517 |       0.617 |            1.081 |         1.000 |              0.838 | TAK          |
 | rocketeer      |          0.417 |       0.617 |            0.017 |       0.417 |            1.000 |         1.480 |              0.040 | NIE          |
 | rozstrojony    |          0.250 |       0.033 |            0.017 |       0.033 |            7.500 |         1.000 |              0.500 | NIE          |
-| sentinelMech   |          1.583 |       1.817 |            1.267 |       1.583 |            1.000 |         1.147 |              0.800 | TAK          |
+| sentinelMech   |          1.583 |       1.817 |            1.317 |       1.583 |            1.000 |         1.147 |              0.832 | TAK          |
 | shade          |          0.250 |       0.033 |            0.017 |       0.033 |            7.500 |         1.000 |              0.500 | NIE          |
 | shieldDrone    |          0.250 |       0.017 |            0.017 |       0.017 |           15.000 |         1.000 |              1.000 | NIE          |
-| shielder       |          0.417 |       0.617 |            0.017 |       0.417 |            1.000 |         1.480 |              0.040 | NIE          |
+| shielder       |          0.417 |       0.617 |            0.517 |       0.517 |            0.806 |         1.194 |              1.000 | TAK          |
 | shotgunner     |          0.417 |       0.033 |            0.017 |       0.033 |           12.500 |         1.000 |              0.500 | NIE          |
 | signaler       |          0.250 |       0.033 |            0.017 |       0.033 |            7.500 |         1.000 |              0.500 | NIE          |
 | sniper         |          0.250 |       0.017 |            0.017 |       0.017 |           15.000 |         1.000 |              1.000 | NIE          |
@@ -1813,16 +1813,16 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | bomber         | plasmaBlade:combo | chain → push               | scatter      |
 | broodMother    | plasmaBlade:combo | chain → push               | scatter      |
 | caller         | plasmaBlade:combo | chain → push               | scatter      |
-| carapace       | plasmaBlade:combo | chain → push               | sniper       |
+| carapace       | plasmaBlade:combo | chain → push               | scatter      |
 | chainer        | plasmaBlade:combo | chain → push               | scatter      |
-| chimera        | plasmaBlade:combo | chain → push               | sniper       |
-| colossus       | plasmaBlade:combo | chain → push               | sniper       |
+| chimera        | plasmaBlade:combo | chain → push               | rifle        |
+| colossus       | plasmaBlade:combo | chain → push               | rifle        |
 | crawler        | plasmaBlade:combo | chain → push               | scatter      |
-| crusher        | plasmaBlade:combo | chain → push               | sniper       |
+| crusher        | plasmaBlade:combo | chain → push               | rifle        |
 | drone          | plasmaBlade:combo | chain → push               | scatter      |
 | engineer       | plasmaBlade:combo | chain → push               | scatter      |
 | engineerTurret | plasmaBlade:combo | chain → push               | scatter      |
-| executor       | plasmaBlade:combo | chain → push               | sniper       |
+| executor       | plasmaBlade:combo | chain → push               | rifle        |
 | flamer         | plasmaBlade:combo | chain → push               | scatter      |
 | grenadier      | plasmaBlade:combo | chain → push               | scatter      |
 | gunner         | plasmaBlade:combo | chain → push               | scatter      |
@@ -1841,13 +1841,13 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | netter         | plasmaBlade:combo | chain → push               | scatter      |
 | pistolero      | plasmaBlade:combo | chain → push               | scatter      |
 | poisoner       | plasmaBlade:combo | chain → push               | scatter      |
-| ram            | plasmaBlade:heavy | chain → push               | sniper       |
+| ram            | plasmaBlade:heavy | chain → push               | rifle        |
 | rocketeer      | plasmaBlade:combo | chain → push               | scatter      |
 | rozstrojony    | plasmaBlade:combo | chain → push               | scatter      |
-| sentinelMech   | plasmaBlade:combo | chain → push               | sniper       |
+| sentinelMech   | plasmaBlade:combo | chain → push               | rifle        |
 | shade          | plasmaBlade:combo | chain → push               | scatter      |
 | shieldDrone    | plasmaBlade:combo | chain → push               | scatter      |
-| shielder       | plasmaBlade:combo | chain → push               | sniper       |
+| shielder       | plasmaBlade:combo | chain → push               | rifle        |
 | shotgunner     | plasmaBlade:combo | chain → push               | scatter      |
 | signaler       | plasmaBlade:combo | chain → push               | scatter      |
 | sniper         | plasmaBlade:combo | chain → push               | scatter      |
@@ -2030,30 +2030,30 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 
 | Wróg            | Ostrze TTK (s) | Moc TTK (s) | Strzelec TTK (s) | Mediana (s) | Ostrze / mediana | Moc / mediana | Strzelec / mediana | W przedziale |
 | --------------- | -------------: | ----------: | ---------------: | ----------: | ---------------: | ------------: | -----------------: | ------------ |
-| goliat          |         12.917 |      35.717 |           10.017 |      12.917 |            1.000 |         2.765 |              0.775 | NIE          |
-| infernex        |         12.917 |      35.717 |           10.017 |      12.917 |            1.000 |         2.765 |              0.775 | NIE          |
-| kane            |         15.083 |      47.717 |           13.767 |      15.083 |            1.000 |         3.164 |              0.913 | NIE          |
-| lind            |         20.417 |      66.917 |           18.767 |      20.417 |            1.000 |         3.278 |              0.919 | NIE          |
-| orbisDirector   |          6.917 |      15.917 |            6.267 |       6.917 |            1.000 |         2.301 |              0.906 | NIE          |
-| orbisStrikeLead |          5.083 |       4.517 |            3.767 |       4.517 |            1.125 |         1.000 |              0.834 | TAK          |
-| paragon         |          9.750 |      24.933 |            8.767 |       9.750 |            1.000 |         2.557 |              0.899 | NIE          |
-| scrapMech       |         10.917 |      30.917 |           10.017 |      10.917 |            1.000 |         2.832 |              0.918 | NIE          |
-| securityChief   |          8.417 |      23.717 |            6.267 |       8.417 |            1.000 |         2.818 |              0.745 | NIE          |
-| twin            |         14.417 |      42.917 |           10.017 |      14.417 |            1.000 |         2.977 |              0.695 | NIE          |
+| goliat          |         12.917 |      35.717 |           14.817 |      14.817 |            0.872 |         2.411 |              1.000 | NIE          |
+| infernex        |         12.917 |      35.717 |           17.183 |      17.183 |            0.752 |         2.079 |              1.000 | NIE          |
+| kane            |         15.083 |      47.717 |           18.417 |      18.417 |            0.819 |         2.591 |              1.000 | NIE          |
+| lind            |         20.417 |      66.917 |           29.683 |      29.683 |            0.688 |         2.254 |              1.000 | NIE          |
+| orbisDirector   |          6.917 |      15.917 |            8.183 |       8.183 |            0.845 |         1.945 |              1.000 | TAK          |
+| orbisStrikeLead |          5.083 |       4.517 |            5.350 |       5.083 |            1.000 |         0.889 |              1.052 | TAK          |
+| paragon         |          9.750 |      24.933 |           12.350 |      12.350 |            0.789 |         2.019 |              1.000 | NIE          |
+| scrapMech       |         10.917 |      30.917 |           13.683 |      13.683 |            0.798 |         2.259 |              1.000 | NIE          |
+| securityChief   |          8.417 |      23.717 |            8.850 |       8.850 |            0.951 |         2.680 |              1.000 | NIE          |
+| twin            |         14.417 |      42.917 |           17.183 |      17.183 |            0.839 |         2.498 |              1.000 | NIE          |
 | twin_echo       |          2.750 |       1.267 |            2.217 |       2.217 |            1.241 |         0.571 |              1.000 | TAK          |
 
 | Wróg            | Wybrane ostrze    | Priorytet mocy (oba sloty) | Wybrana broń |
 | --------------- | ----------------- | -------------------------- | ------------ |
-| goliat          | plasmaBlade:combo | chain → push               | sniper       |
-| infernex        | plasmaBlade:combo | chain → push               | sniper       |
-| kane            | plasmaBlade:combo | chain → push               | sniper       |
-| lind            | plasmaBlade:combo | chain → push               | sniper       |
-| orbisDirector   | plasmaBlade:combo | chain → push               | sniper       |
-| orbisStrikeLead | plasmaBlade:combo | chain → push               | sniper       |
-| paragon         | plasmaBlade:combo | chain → push               | sniper       |
-| scrapMech       | plasmaBlade:combo | chain → push               | sniper       |
-| securityChief   | plasmaBlade:combo | chain → push               | sniper       |
-| twin            | plasmaBlade:combo | chain → push               | sniper       |
+| goliat          | plasmaBlade:combo | chain → push               | rifle        |
+| infernex        | plasmaBlade:combo | chain → push               | scatter      |
+| kane            | plasmaBlade:combo | chain → push               | rifle        |
+| lind            | plasmaBlade:combo | chain → push               | scatter      |
+| orbisDirector   | plasmaBlade:combo | chain → push               | scatter      |
+| orbisStrikeLead | plasmaBlade:combo | chain → push               | scatter      |
+| paragon         | plasmaBlade:combo | chain → push               | scatter      |
+| scrapMech       | plasmaBlade:combo | chain → push               | scatter      |
+| securityChief   | plasmaBlade:combo | chain → push               | scatter      |
+| twin            | plasmaBlade:combo | chain → push               | scatter      |
 | twin_echo       | plasmaBlade:combo | chain → push               | rifle        |
 
 | Narzędzie                                | Boss            | TTK (s) | DPS (HP/s) | Wejścia w fazy (s)                   |
@@ -2349,30 +2349,30 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 
 | Wróg            | Ostrze TTK (s) | Moc TTK (s) | Strzelec TTK (s) | Mediana (s) | Ostrze / mediana | Moc / mediana | Strzelec / mediana | W przedziale |
 | --------------- | -------------: | ----------: | ---------------: | ----------: | ---------------: | ------------: | -----------------: | ------------ |
-| goliat          |         12.917 |      41.433 |           10.017 |      12.917 |            1.000 |         3.208 |              0.775 | NIE          |
-| infernex        |         12.917 |      41.450 |           10.017 |      12.917 |            1.000 |         3.209 |              0.775 | NIE          |
-| kane            |         15.083 |      51.050 |           13.767 |      15.083 |            1.000 |         3.385 |              0.913 | NIE          |
-| lind            |         20.417 |      79.850 |           18.767 |      20.417 |            1.000 |         3.911 |              0.919 | NIE          |
-| orbisDirector   |          6.917 |      15.033 |            6.267 |       6.917 |            1.000 |         2.173 |              0.906 | NIE          |
-| orbisStrikeLead |          5.083 |       9.233 |            3.767 |       5.083 |            1.000 |         1.816 |              0.741 | TAK          |
-| paragon         |          9.750 |      27.033 |            8.767 |       9.750 |            1.000 |         2.773 |              0.899 | NIE          |
-| scrapMech       |         10.917 |      31.833 |           10.017 |      10.917 |            1.000 |         2.916 |              0.918 | NIE          |
-| securityChief   |          8.417 |      22.233 |            6.267 |       8.417 |            1.000 |         2.642 |              0.745 | NIE          |
-| twin            |         14.417 |      53.433 |           10.017 |      14.417 |            1.000 |         3.706 |              0.695 | NIE          |
+| goliat          |         12.917 |      41.433 |           14.817 |      14.817 |            0.872 |         2.796 |              1.000 | NIE          |
+| infernex        |         12.917 |      41.450 |           17.183 |      17.183 |            0.752 |         2.412 |              1.000 | NIE          |
+| kane            |         15.083 |      51.050 |           18.417 |      18.417 |            0.819 |         2.772 |              1.000 | NIE          |
+| lind            |         20.417 |      79.850 |           29.683 |      29.683 |            0.688 |         2.690 |              1.000 | NIE          |
+| orbisDirector   |          6.917 |      15.033 |            8.183 |       8.183 |            0.845 |         1.837 |              1.000 | TAK          |
+| orbisStrikeLead |          5.083 |       9.233 |            5.350 |       5.350 |            0.950 |         1.726 |              1.000 | TAK          |
+| paragon         |          9.750 |      27.033 |           12.350 |      12.350 |            0.789 |         2.189 |              1.000 | NIE          |
+| scrapMech       |         10.917 |      31.833 |           13.683 |      13.683 |            0.798 |         2.326 |              1.000 | NIE          |
+| securityChief   |          8.417 |      22.233 |            8.850 |       8.850 |            0.951 |         2.512 |              1.000 | NIE          |
+| twin            |         14.417 |      53.433 |           17.183 |      17.183 |            0.839 |         3.110 |              1.000 | NIE          |
 | twin_echo       |          2.750 |       3.033 |            2.217 |       2.750 |            1.000 |         1.103 |              0.806 | TAK          |
 
 | Wróg            | Wybrane ostrze    | Priorytet mocy (oba sloty) | Wybrana broń |
 | --------------- | ----------------- | -------------------------- | ------------ |
-| goliat          | plasmaBlade:combo | chain → push               | sniper       |
-| infernex        | plasmaBlade:combo | chain → push               | sniper       |
-| kane            | plasmaBlade:combo | chain → push               | sniper       |
-| lind            | plasmaBlade:combo | chain → push               | sniper       |
-| orbisDirector   | plasmaBlade:combo | chain → push               | sniper       |
-| orbisStrikeLead | plasmaBlade:combo | chain → push               | sniper       |
-| paragon         | plasmaBlade:combo | chain → push               | sniper       |
-| scrapMech       | plasmaBlade:combo | chain → push               | sniper       |
-| securityChief   | plasmaBlade:combo | chain → push               | sniper       |
-| twin            | plasmaBlade:combo | chain → push               | sniper       |
+| goliat          | plasmaBlade:combo | chain → push               | rifle        |
+| infernex        | plasmaBlade:combo | chain → push               | scatter      |
+| kane            | plasmaBlade:combo | chain → push               | rifle        |
+| lind            | plasmaBlade:combo | chain → push               | scatter      |
+| orbisDirector   | plasmaBlade:combo | chain → push               | scatter      |
+| orbisStrikeLead | plasmaBlade:combo | chain → push               | scatter      |
+| paragon         | plasmaBlade:combo | chain → push               | scatter      |
+| scrapMech       | plasmaBlade:combo | chain → push               | scatter      |
+| securityChief   | plasmaBlade:combo | chain → push               | scatter      |
+| twin            | plasmaBlade:combo | chain → push               | scatter      |
 | twin_echo       | plasmaBlade:combo | chain → push               | rifle        |
 
 | Narzędzie                                | Boss            | TTK (s) | DPS (HP/s) | Wejścia w fazy (s)                   |
@@ -2666,7 +2666,7 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 
 ## Wnioski
 
-- Bramka (paczka ×5, otwarta przestrzeń): 0/53 wrogów poza przedziałem (brak). Pojedyncze TTK (informacyjnie): 53/53. Przy ścianie (informacyjnie, paczka): 8/53.
+- Bramka (paczka ×5, otwarta przestrzeń): 0/53 wrogów poza przedziałem (brak). Pojedyncze TTK (informacyjnie): 52/53. Przy ścianie (informacyjnie, paczka): 8/53.
 - Pojedyncze TTK jest bardzo wrażliwe na obrażenia jednego trafienia (zabójstwo w 1/60 s wobec 0,4 s ostrza); dlatego bramkę liczy paczka.
 - Wynik jest liczbową podstawą decyzji o danych. Nie zastępuje playtestu 12 fal ani oceny feel.
 

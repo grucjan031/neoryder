@@ -660,6 +660,11 @@ odczytują zmiany bez przeładowania. Wywołanie z `Storage` zawsze dekoduje oso
 Nie dodano zdarzenia do `GameEvents`. `main.ts` ustawia bazowy FOV w `tuning.camera.fov`
 przy starcie i po zmianie ustawień. `FpsCamera` mnoży amplitudę traumy przez
 `screenShake`, a `PlayerController` odwraca znak pionowego ruchu dla `invertY`.
+`AudioSystemOptions.locate?: (id: EntityId) => Vec3 | null` uzupełnia brakujący
+punkt `enemy_telegraph`. Jawny `point` ma pierwszeństwo. Bez pozycji dźwięk gra centralnie.
+Fakt `telegraphKind` ma wartość `style ?? kind`. Styl wybiera dźwięk i jego napis,
+a symulacja i HUD nadal rozpoznają atak po `kind`.
+
 `AudioSystemOptions.sfxVolume?: () => number` (domyślnie 1) mnoży głośność główną;
 `AudioSystem.updateVolume()` aktualizuje gain także dla trwających dźwięków.
 `quality` i `musicVolume` są obecnie wyłącznie zapisywane.
@@ -947,7 +952,7 @@ power_denied: { power: string; user: EntityId; reason: 'no_energy' | 'cooldown' 
 power_released: { power: string; user: EntityId }; // F2-09: odnowienie od puszczenia
 
 // wrogowie (#08)
-enemy_telegraph: { id: EntityId; kind: string; durationS: number; point?: Vec3 }; // B-Z17: point = źródło dźwięku przestrzennego (kind 'blink', 'blinkArrive' i 'hatch' z B-Z19)
+enemy_telegraph: { id: EntityId; kind: string; style?: string; durationS: number; point?: Vec3 }; // style = wariant brzmienia, point = źródło dźwięku
 enemy_footstep: { id: EntityId; point: Vec3 }; // B-Z17: krok ukrytego Cienia co `cloak.stepM` drogi, słyszalny i w napisach
 enemy_stunned: { id: EntityId; durationS: number };
 enemy_healed: { id: EntityId; sourceId: EntityId; amount: number }; // B-Z13: wiązka Sanitariusza, co krok symulacji; amount = faktycznie odnowione HP

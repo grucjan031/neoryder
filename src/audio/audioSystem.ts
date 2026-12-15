@@ -26,6 +26,7 @@ export interface AudioSystemOptions {
   deferAmbienceUntilPrepared?: boolean;
   onCue?: (sound: string, point?: Vec3 | null, actor?: EntityId | null) => void;
   listener?: () => Listener | null;
+  locate?: (id: EntityId) => Vec3 | null;
   /** Kosmetyczny generator (warianty, pitch, szum) — nie wpływa na symulację. */
   seed?: string;
   /** Pobiera plik próbki (domyślnie fetch z /assets/sfx/); null = bez próbek. */
@@ -397,10 +398,11 @@ export class AudioSystem {
     switch (event) {
       case 'enemy_telegraph': {
         const e = p as GameEvents['enemy_telegraph'];
+        const point = e.point ?? this.opts.locate?.(e.id);
         return {
-          telegraphKind: e.kind,
+          telegraphKind: e.style ?? e.kind,
           actor: e.id,
-          ...(e.point ? { point: e.point } : {}),
+          ...(point ? { point } : {}),
         };
       }
       case 'enemy_footstep': {

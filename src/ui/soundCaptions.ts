@@ -84,7 +84,9 @@ export class SoundCaptions {
   show(sound: string, point?: Vec3 | null, actor?: EntityId | null): void {
     if (!this.enabled() || !Object.hasOwn(captions, sound)) return;
     const key =
-      actor != null && this.bosses.has(actor) && sound.startsWith('telegraph')
+      actor != null &&
+      this.bosses.has(actor) &&
+      (sound === 'telegraph' || sound === 'telegraphAim')
         ? 'bossSpecial'
         : sound;
     this.queue.push(

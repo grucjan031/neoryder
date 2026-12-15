@@ -112,7 +112,6 @@ Zasada: zadania spoza bieżącej fazy trafiają tutaj, nie do kodu. Przegląd na
 | --- | --- |
 | Wspólny skład walki `Arena` i `RoomScene` | F3-04 powiela skład, by zachować Arenę i jej asercje bez zmian; wydzielenie rdzenia wymaga pełnej regresji jednostkowej i e2e Areny |
 | Zagadka z Chwytem (F3-19, typ węzła `puzzle`) | Płyta naciskowa i blokada fotonowa. `typeWeights.puzzle` = 0,08 w danych sektora |
-| TTK bossa w symulatorze balansu (`docs/balance.md`), jeśli jeszcze go nie ma | Strojenie po playteście F3 |
 | ~~Oddzielenie viewmodelu od głębi świata~~ | Zaimplementowane. Próba przy ścianie: `?scene=room-test&viewmodel=wall&debug=1` |
 
 ## Wynikłe z planu F4
@@ -135,7 +134,6 @@ Zasada: zadania spoza bieżącej fazy trafiają tutaj, nie do kodu. Przegląd na
 
 | Pomysł | Dlaczego odłożone |
 | --- | --- |
-| Strojenie balansu pod dwa sloty broni: symulator (`src/balance/simulator.ts`) liczy ścieżkę Strzelca na puli karabin + rozpraszacz + snajperka, choć gracz nosi dziś najwyżej dwie bronie; z samym karabinem i rozpraszaczem Tarczownik wypada z bramki | Osobne zadanie balansu, zmienia raport i medale na czas |
 | Preset `resonancePistolero` startuje z Rozpraszaczem (slot 2), nie z Pistoletem | Wymaga pola „broń startowa” w presecie; do decyzji przy przeglądzie buildów |
 | Dalsze perki broni (np. trzeci slot, szybsza zamiana, większy magazyn ciepła broni podręcznej) | Podwaliny są w `TALENT_PERKS`; projekt drzewka do uzgodnienia |
 | Nowe bronie w pustych kategoriach (druga strzelba, drugi karabin, pistolet maszynowy podręczny) | Wymaga modeli i danych; kategorie są gotowe w `weaponCategories.json` |

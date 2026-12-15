@@ -382,6 +382,7 @@ async function main(): Promise<void> {
     sfxVolume: () => settings.sfxVolume,
     deferAmbienceUntilPrepared: scene.id === 'mission' || scene.id === 'hub',
     onCue: (sound, point, actor) => soundCaptions.show(sound, point, actor),
+    locate: (id) => threatPosition(bus, id),
     listener: () => ({ position: camera.position, yaw: camera.rotation.y }),
   });
   const voice = new VoicePlayer(bus, {

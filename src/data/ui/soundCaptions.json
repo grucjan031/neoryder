@@ -209,6 +209,246 @@
     "durationMs": 2400,
     "direction": true
   },
+  "telegraphPush": {
+    "text": "Odepchnięcie",
+    "priority": 4,
+    "durationMs": 1800,
+    "direction": true
+  },
+  "telegraphBarrier": {
+    "text": "Wróg stawia barierę",
+    "priority": 4,
+    "durationMs": 1800,
+    "direction": true
+  },
+  "telegraphGrab": {
+    "text": "Wróg szykuje chwyt",
+    "priority": 4,
+    "durationMs": 1800,
+    "direction": true
+  },
+  "telegraphLaser": {
+    "text": "Laser się ładuje",
+    "priority": 4,
+    "durationMs": 1800,
+    "direction": true
+  },
+  "telegraphGridHack": {
+    "text": "Hakowanie sieci",
+    "priority": 4,
+    "durationMs": 1800,
+    "direction": true
+  },
+  "telegraphSlam": {
+    "text": "Uderzenie w ziemię",
+    "priority": 4,
+    "durationMs": 1800,
+    "direction": true
+  },
+  "telegraphSwipe": {
+    "text": "Zamaszysty cios",
+    "priority": 4,
+    "durationMs": 1800,
+    "direction": true
+  },
+  "telegraphCharge": {
+    "text": "Wróg szarżuje",
+    "priority": 4,
+    "durationMs": 1800,
+    "direction": true
+  },
+  "telegraphLeap": {
+    "text": "Wróg szykuje skok",
+    "priority": 4,
+    "durationMs": 1800,
+    "direction": true
+  },
+  "telegraphWave": {
+    "text": "Fala uderzeniowa",
+    "priority": 4,
+    "durationMs": 1800,
+    "direction": true
+  },
+  "telegraphSweep": {
+    "text": "Nadciąga strumień energii",
+    "priority": 4,
+    "durationMs": 1800,
+    "direction": true
+  },
+  "telegraphCombo": {
+    "text": "Seria ciosów",
+    "priority": 4,
+    "durationMs": 1800,
+    "direction": true
+  },
+  "telegraphDash": {
+    "text": "Wróg szykuje zryw",
+    "priority": 4,
+    "durationMs": 1800,
+    "direction": true
+  },
+  "telegraphSpin": {
+    "text": "Atak obrotowy",
+    "priority": 4,
+    "durationMs": 1800,
+    "direction": true
+  },
+  "telegraphThrow": {
+    "text": "Wróg szykuje rzut",
+    "priority": 4,
+    "durationMs": 1800,
+    "direction": true
+  },
+  "telegraphSplit": {
+    "text": "Boss się rozdziela",
+    "priority": 4,
+    "durationMs": 1800,
+    "direction": true
+  },
+  "telegraphSwap": {
+    "text": "Zamiana miejsc",
+    "priority": 4,
+    "durationMs": 1800,
+    "direction": true
+  },
+  "telegraphRain": {
+    "text": "Deszcz kolców",
+    "priority": 4,
+    "durationMs": 1800,
+    "direction": true
+  },
+  "telegraphSwarm": {
+    "text": "Nadlatuje rój",
+    "priority": 4,
+    "durationMs": 1800,
+    "direction": true
+  },
+  "telegraphMalfunction": {
+    "text": "Niekontrolowany ostrzał",
+    "priority": 4,
+    "durationMs": 1800,
+    "direction": true
+  },
+  "telegraphMineArm": {
+    "text": "Mina się uzbraja",
+    "priority": 4,
+    "durationMs": 1800,
+    "direction": true
+  },
+  "telegraphMark": {
+    "text": "Wróg cię namierza",
+    "priority": 4,
+    "durationMs": 1800,
+    "direction": true
+  },
+  "telegraphHeal": {
+    "text": "Wróg rozpoczyna leczenie",
+    "priority": 3,
+    "durationMs": 1800,
+    "direction": true
+  },
+  "telegraphDecoys": {
+    "text": "Pojawiają się hologramy",
+    "priority": 3,
+    "durationMs": 1800,
+    "direction": true
+  },
+  "telegraphCloak": {
+    "text": "Wróg znika",
+    "priority": 3,
+    "durationMs": 1800,
+    "direction": true
+  },
+  "telegraphPull": {
+    "text": "Wróg celuje hakiem",
+    "priority": 4,
+    "durationMs": 1800,
+    "direction": true
+  },
+  "telegraphNet": {
+    "text": "Wróg zarzuca sieć",
+    "priority": 4,
+    "durationMs": 1800,
+    "direction": true
+  },
+  "telegraphCone": {
+    "text": "Atak stożkowy",
+    "priority": 4,
+    "durationMs": 1800,
+    "direction": true
+  },
+  "telegraphRelease": {
+    "text": "Pochłaniacz uwalnia energię",
+    "priority": 4,
+    "durationMs": 1800,
+    "direction": true
+  },
+  "telegraphShockwave": {
+    "text": "Wróg szykuje falę uderzeniową",
+    "priority": 4,
+    "durationMs": 1800,
+    "direction": true
+  },
+  "telegraphHop": {
+    "text": "Wróg szykuje podskok",
+    "priority": 4,
+    "durationMs": 1800,
+    "direction": true
+  },
+  "telegraphNullZone": {
+    "text": "Moce zagłuszone",
+    "priority": 4,
+    "durationMs": 1800,
+    "direction": true
+  },
+  "telegraphFuse": {
+    "text": "Wróg zaraz wybuchnie",
+    "priority": 4,
+    "durationMs": 1800,
+    "direction": true
+  },
+  "telegraphGrenade": {
+    "text": "Nadciąga ładunek wybuchowy",
+    "priority": 4,
+    "durationMs": 1800,
+    "direction": true
+  },
+  "telegraphMortar": {
+    "text": "Ostrzał moździerzowy",
+    "priority": 4,
+    "durationMs": 1800,
+    "direction": true
+  },
+  "telegraphRocket": {
+    "text": "Nadlatuje rakieta",
+    "priority": 4,
+    "durationMs": 1800,
+    "direction": true
+  },
+  "telegraphMineBeep": {
+    "text": "Mina zaraz wybuchnie",
+    "priority": 4,
+    "durationMs": 1800,
+    "direction": true
+  },
+  "telegraphDeploy": {
+    "text": "Wróg stawia wieżyczkę",
+    "priority": 3,
+    "durationMs": 1800,
+    "direction": true
+  },
+  "telegraphSummon": {
+    "text": "Wróg wzywa posiłki",
+    "priority": 3,
+    "durationMs": 1800,
+    "direction": true
+  },
+  "telegraphShield": {
+    "text": "Wróg uruchamia osłonę",
+    "priority": 3,
+    "durationMs": 1800,
+    "direction": true
+  },
   "telegraphHatch": {
     "text": "Szczur tunelowy wychodzi z włazu",
     "priority": 3,

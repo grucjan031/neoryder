@@ -113,10 +113,16 @@ Partia 7 (#17, #18, #27, #37, #50, #51, B-Z20): bloki `throw` (Szturmowiec, rzut
 
 ## Podsumowanie wdrożenia
 
-**Wdrożone: 52 z 52 rodzajów** (każdy ma własny model, wpis w danych i mechanikę z kolumny „Zakres”). Czego brakuje do pełnej ekspozycji frakcji:
+**Wdrożone: 52 z 52 rodzajów** (każdy ma własny model, wpis w danych i mechanikę z kolumny „Zakres”).
+
+**Dźwięki własne (S1).** Wszystkie rodzaje `enemy_telegraph` mają reguły i napisy PL/EN.
+Leczenie, znikanie, hologramy, namierzanie i wejście w strefę zagłuszania mają osobne sygnały.
+Hak, sieć i stożek nadal dzielą sygnał celowania, a fala Miażdżyciela i wyładowanie
+Pochłaniacza korzystają z ostrzeżenia o ciężkim ciosie. Szczegóły w [opisie audio](systems/audio.md).
+
+Czego brakuje do pełnej ekspozycji frakcji:
 
 - pul sektorowych dla Orbis, Helixa, Chóru i Okazów (wrogowie tych frakcji siedzą w Kurogane i Bulwarze),
-- dźwięków własnych dla mechanik partii 5–7 (używane są istniejące `enemy_telegraph`; napisy dla niesłyszących tylko tam, gdzie je dodano),
 - ręcznej oceny „feel” w grze (liczby z danych, strojone tylko testami i zrzutami).
 
 ## Kolejność wdrożenia

@@ -377,6 +377,12 @@ export class Medic implements Enemy {
     }
     if (!pick.ready) return { mode: 'approach', goal: { ...ally.position } };
     this.healTarget = ally.id;
+    this.ctx.bus.emit('enemy_telegraph', {
+      id: this.id,
+      kind: 'heal',
+      durationS: params.maxChannelS,
+      point: { ...s.position },
+    });
     this.healChannelS = 0;
     this.healTaken = 0;
     return { mode: 'channel', look: chestOf(ally) };
