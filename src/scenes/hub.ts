@@ -198,6 +198,8 @@ const EMPTY_ACTIONS: ReadonlySet<never> = new Set();
 export class HubScene implements Scene {
   readonly id: string = 'hub';
   private layout: HubLayout;
+  /** Zapisy meta-progresu z ekranów kryjówki, które jeszcze trwają (zapytanie `savePending`). */
+  private pendingSaves = 0;
   private readonly params: URLSearchParams;
   private readonly navigate: (url: string) => void;
   private readonly loadModels: boolean;
@@ -350,7 +352,14 @@ export class HubScene implements Scene {
             store.endless?.loadBest(key) ?? Promise.resolve(null),
           freeplayBest: () =>
             store.endless?.loadBest('freeplay') ?? Promise.resolve(null),
-          save: () => saveMetaManager(store, this.meta),
+          save: async () => {
+            this.pendingSaves++;
+            try {
+              await saveMetaManager(store, this.meta);
+            } finally {
+              this.pendingSaves--;
+            }
+          },
           navigate: (url) =>
             this.go(new URLSearchParams(url.replace(/^\?/, ''))),
         },
@@ -1681,6 +1690,8 @@ export class HubScene implements Scene {
         return this.soundscape?.query() ?? [];
       case 'meta':
         return this.meta.state;
+      case 'savePending':
+        return this.pendingSaves > 0;
       case 'allyProgress':
         return queryAllyProgress(this.meta.state.allies);
       case 'achievements':

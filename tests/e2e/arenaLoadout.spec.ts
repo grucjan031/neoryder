@@ -15,7 +15,7 @@ test('arena: gunner switches weapon slots and swaps blade/gun with R', async ({
     })
     .toBe('arena');
   const weapon = page.locator('.hud__weapon-name');
-  await expect(weapon).toHaveText('Karabin');
+  await expect(weapon).toHaveText('M417N');
   await expect
     .poll(() => page.evaluate(() => window.__neoryder?.query('loadout')))
     .toBe('gunner');
@@ -32,7 +32,7 @@ test('arena: gunner switches weapon slots and swaps blade/gun with R', async ({
     })
     .toBe('scatter');
   await page.keyboard.press('Digit2');
-  await expect(weapon).toHaveText('Karabin', { timeout: SIM_TIMEOUT });
+  await expect(weapon).toHaveText('M417N', { timeout: SIM_TIMEOUT });
   const weaponBlock = page.locator('.hud__weapon');
   await expect(weaponBlock).not.toHaveClass(/hud__weapon--inactive/);
   await expect
