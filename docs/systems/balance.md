@@ -252,3 +252,10 @@ Raport zawiera też tabelę nagród za typowe zwycięstwo i śmierć w warstwie 
 zagrożenia 0–3 (`rewardMult`: 1; 1,15; 1,3; 1,45; Rdzenie za zwycięstwo +`victoryCores`).
 Trudność (`src/data/difficulty.json`: easy, normal, hard, nightmare) nie jest częścią żadnej
 z tych symulacji; opisuje ją `docs/systems/difficulty.md`.
+
+## Ekonomia warsztatu R28-Z3
+
+`npm run balance:economy` generuje [oś zakupów, bilans walut i warianty cen](../balance-ekonomia.md).
+`src/balance/economySim.ts` rozlicza runy F4, misje i tryby dodatkowe przez `MetaManager`.
+Profile różnią się kolejnością zakupów. Warianty cen działają wyłącznie na kopiach definicji
+w pamięci. Test zgodności z F4 i bilansu znajduje się w `tests/unit/economySim.test.ts`.
