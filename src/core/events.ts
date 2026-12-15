@@ -195,6 +195,8 @@ export interface GameEvents {
   enemy_telegraph: {
     id: EntityId;
     kind: string;
+    /** S1b: wariant brzmienia zapowiedzi; logika gry i testy patrzą tylko na `kind`. */
+    style?: string;
     durationS: number;
     /** B-Z17: miejsce zapowiedzi, gdy dźwięk ma być przestrzenny (teleport Mignięcia). */
     point?: Vec3;

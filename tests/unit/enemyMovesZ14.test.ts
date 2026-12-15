@@ -229,6 +229,17 @@ describe('granat', () => {
     expect(s.ordnance.items).toHaveLength(0);
   });
 
+  it('zapowiedź granatu niesie miejsce wyrzutu (dźwięk kierunkowy bez szukania po id)', () => {
+    const s = setup(10);
+    const points: ({ x: number; y: number; z: number } | undefined)[] = [];
+    s.bus.on('enemy_telegraph', (e) => {
+      if (e.kind === 'grenade') points.push(e.point);
+    });
+    s.ordnance.throwGrenade(1000, s.rng, muzzle, s.target(), grenade, 30);
+    expect(points).toHaveLength(1);
+    expect(points[0]).toEqual(s.ordnance.items[0]!.from);
+  });
+
   it('wybuch rani gracza w promieniu z falloffem, poza promieniem nie rani', () => {
     const s = setup(10);
     s.ordnance.throwGrenade(

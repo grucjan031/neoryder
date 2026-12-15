@@ -38,7 +38,7 @@ przechodzą 1:1).
   (`hub_prop_used`: `jukebox|noodles|radio|bag`), `faunaKind` (`meow|rat`), `tagsAny` (co najmniej jeden
   tag), `tagsNone` (żaden tag), `killed`, `targetIsPlayer`, `sourceIsPlayer`, `actorIsPlayer`, `team`
   (`player|enemy|neutral`), `minSpeed` (>=), `overheatRising`, `heatWarningRising`, `lowHealthRising`,
-  `telegraphKind` (dokładna równość z `enemy_telegraph.kind`), `positiveDelta`. Schemat zod odrzuca
+  `telegraphKind` (dokładna równość z `style ?? kind` dla `enemy_telegraph`), `positiveDelta`. Schemat zod odrzuca
   nieznane zdarzenia, nieznane warunki i reguły wskazujące nieistniejący dźwięk (oraz `pitch` z min > max).
 - **Zdarzenia obsługiwane** (`SFX_EVENTS`): `hub_prop_used`, `hub_fauna_sound`, `execute_performed`,
   `explosion`, `damage_dealt`, `melee_swing`, `melee_blocked`, `parry_success`, `melee_parried`,
@@ -125,7 +125,8 @@ Kolejność w tabeli = kolejność sprawdzania w `sfx.json` dla danego zdarzenia
 | ------------------------------- | ------------------------------------ | --------------------------- | ------------------------------------------------------------ |
 | `enemy_telegraph`               | `telegraphKind: heavy`               | `telegraphHeavy`            | Cios przebijający blok — trzeba uskoczyć                     |
 | `enemy_telegraph`               | `telegraphKind: aim`                 | `telegraphAim`              | Celowanie przed strzałem (strzelec, dron, wachlarz)          |
-| `enemy_telegraph`               | inne rodzaje (też `summon`/`shield`) | `telegraph`                 | Nadchodzący cios wręcz (do zablokowania)                     |
+| `enemy_telegraph`               | pozostałe znane rodzaje              | według rodzaju, patrz S1    | Osobne sygnały mechanik i ataków bossa                      |
+| `enemy_telegraph`               | `swing` lub brak dopasowania          | `telegraph`                 | Zwykły cios lub nieznany rodzaj                             |
 | `health_changed`                | aktor = gracz, `lowHealthRising`     | `lowHealth`                 | Niskie zdrowie (<25%), jednorazowo                           |
 | `currency_changed`              | `positiveDelta`                      | `pickup`                    | Przyrost waluty; wydatki i delta 0 są ciche                  |
 | `implant_acquired`              | —                                    | `pickup`                    | Zdobycie lub ulepszenie implantu                             |
@@ -159,9 +160,34 @@ Uwagi:
   neutralnych celów nie jest zmieniane.
 - Nie ma osobnego faktu trafienia krytycznego ani osobnego rodzaju zapowiedzi snajpera — używane są
   zabójstwo i `aim`.
-- `enemy_telegraph` nie niesie punktu, więc żaden telegraf nie jest przestrzenny (także `telegraphHeavy`,
-  mimo `spatial: true` w danych — flaga nie ma wtedy efektu).
+- Dla `spatial: true` pierwszeństwo ma `enemy_telegraph.point`. Gdy go brakuje,
+  `AudioSystemOptions.locate?: (id: EntityId) => Vec3 | null` dostarcza pozycję do audio
+  i napisu. Gra używa `threatPosition(bus, id)`. Bez funkcji lub przy wyniku `null`
+  sygnał gra centralnie.
 - `explosion` też nie jest przestrzenny (adapter faktów nie przekazuje jego `point`).
+
+### Zapowiedzi wrogów (S1 i S1b)
+
+Każdy emitowany `kind` i styl ma jawny warunek `telegraphKind` przed regułą ogólną.
+Identyfikator dźwięku to `telegraph` i rodzaj z wielką pierwszą literą, z wyjątkami
+`swing` → `telegraph` i `blinkArrive` → `blinkArrive`. Ten sam identyfikator wybiera
+napis w obu językach. Boss zachowuje `bossSpecial` przy ogólnej zapowiedzi i celowaniu
+(`fan` → `aim`). Przy konkretnych atakach gracz czyta nazwę zagrożenia.
+
+Nowe emisje z punktem źródłowym pojawiają się raz na początku kanału leczenia (`heal`),
+zanikania (`cloak`), namierzania (`mark`), przy rozstawieniu hologramów (`decoys`, pozycja
+sprzed przetasowania) i przy wejściu w aktywną strefę (`nullZone`). Odświeżanie statusu
+nie powtarza ostrzeżenia. Emisje bossa nie podają punktu (kierunek daje `locate`).
+Ładunki (`grenade`, `mortar`, `rocket`, `mineArm`, `mineBeep`) podają `point` = bieżąca pozycja
+ładunku (wyrzut, znacznik moździerza, mina), bo nie są wrogami w rejestrze i `locate` ich nie znajdzie.
+
+Opcjonalne pole `enemy_telegraph.style?: string` wybiera brzmienie i napis bez zmiany
+`kind` dla logiki gry. Dla `aim` style to hak (`pull`), sieć (`net`) i stożek (`cone`).
+Dla `heavy` są to wyładowanie Pochłaniacza (`release`), fala Miażdżyciela (`shockwave`),
+podskok (`hop`) oraz trzy style współdzielące reguły bossa — doskok (`leap`), szarża
+(`charge`) i zamach Kolosa (`throw`). Lot ładunku nadal emituje `grenade` bez stylu.
+Test `enemyTelegraphAudio.test.ts` sprawdza wybór reguł, napisy i odrębność nowych
+przepisów według przebiegu i oktawy początkowej najgłośniejszej warstwy.
 
 ### Alerty progowe (`alerts` w `sfx.json`)
 
@@ -185,7 +211,7 @@ histerezy: `heatReset < heatThreshold`, `healthReset > healthThreshold`).
   przychodzi po jego spawnie). `weapon_switched` właściciela-gracza zeruje ostrzeżenie ciepła i stan
   przegrzania tej broni przed migawką nowej.
 
-## Przepisy SFX (`sfx.json`, 29 dźwięków)
+## Wybrane przepisy SFX (`sfx.json`)
 
 Parametry odtwarzania (głośność przepisu `volume`, `pitch`, `spatial`, `cooldownS`) — pełne warstwy są w
 pliku danych i przenoszą się 1:1:
@@ -222,7 +248,7 @@ pliku danych i przenoszą się 1:1:
 | `pickup`         |    0,6 | 1–1       |    —    |      0,12 | arpeggio sinus 880/1100/1320 Hz co 80 ms                                                                                             |
 | `runReward`      |    0,6 | 1–1       |    —    |         1 | dłuższe arpeggio 440/550/660/880 Hz co 160 ms (do 1,03 s)                                                                            |
 
-\* flaga `spatial` bez efektu (brak punktu w `enemy_telegraph`).
+\* Przy `heavy` emitenci nie przekazują punktu.
 
 Zasada rozróżnialności: obrona (blok, parowanie), zagrożenie (wręcz, celowanie), ciepło, trafienie
 (w tym obrażenia gracza i niskie zdrowie), nagroda mają brzmieć rozpoznawalnie względem siebie; kontrolują

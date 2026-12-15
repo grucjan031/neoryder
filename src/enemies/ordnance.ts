@@ -302,7 +302,13 @@ export class OrdnanceSystem {
   }
 
   private telegraph(item: OrdnanceItem, kind: string, durationS: number): void {
-    this.ctx.bus.emit('enemy_telegraph', { id: item.id, kind, durationS });
+    // Ładunek nie jest zarejestrowanym wrogiem, więc audio nie znajdzie go po id — dajemy punkt.
+    this.ctx.bus.emit('enemy_telegraph', {
+      id: item.id,
+      kind,
+      durationS,
+      point: { ...item.position },
+    });
   }
 
   /** Granat po łuku w pobliże celu (z rozrzutem i lekkim wyprzedzeniem); false, gdy rzut niemożliwy. */

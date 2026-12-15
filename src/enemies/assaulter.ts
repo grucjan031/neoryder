@@ -938,6 +938,9 @@ export class Assaulter implements Enemy {
               : move.kind === 'pull'
                 ? 'aim'
                 : 'heavy',
+        ...(move.kind === 'fuse' || move.kind === 'blink'
+          ? {}
+          : { style: move.kind }),
         durationS: move.durationS,
         ...(move.kind === 'blink' ? { point: { ...s.position } } : {}),
       });
@@ -1188,6 +1191,13 @@ export class Assaulter implements Enemy {
           this.cloakState.hitRevealS,
         ) ||
         (s.controlled ?? false);
+      if (!visible && this.cloakState.alpha === 1)
+        this.ctx.bus.emit('enemy_telegraph', {
+          id: this.id,
+          kind: 'cloak',
+          durationS: d.cloak.fadeOutS,
+          point: { ...s.position },
+        });
       s.cloak = tickCloak(this.cloakState, d.cloak, dt, visible);
       const steps = footsteps(this.cloakState, movedM, d.cloak.stepM);
       for (let i = 0; i < steps; i++)
@@ -1309,6 +1319,13 @@ export class Assaulter implements Enemy {
         active &&
         !!target &&
         inNullZone(z, s.position, target.position, target.height);
+      if (inside && !s.zone?.nullZone?.inside)
+        this.ctx.bus.emit('enemy_telegraph', {
+          id: this.id,
+          kind: 'nullZone',
+          durationS: z.refreshS * 2,
+          point: { ...s.position },
+        });
       if (
         inside &&
         target &&

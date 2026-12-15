@@ -311,7 +311,15 @@ export class Gunner implements Enemy {
           this.coverPhase = null;
         },
       });
-      if (placed) this.glitchS = k.spawnGlitchS;
+      if (placed) {
+        this.glitchS = k.spawnGlitchS;
+        this.ctx.bus.emit('enemy_telegraph', {
+          id: this.id,
+          kind: 'decoys',
+          durationS: k.spawnGlitchS,
+          point: here,
+        });
+      }
     }
     s.cloak = snapshotOf(1, this.glitchS / k.spawnGlitchS, 1);
   }
@@ -380,6 +388,11 @@ export class Gunner implements Enemy {
       this.ctx.bus.emit('enemy_telegraph', {
         id: this.id,
         kind: 'aim',
+        ...(this.definition.cone
+          ? { style: 'cone' }
+          : this.definition.net
+            ? { style: 'net' }
+            : {}),
         durationS: this.aimDuration(),
       });
     if (state === 'burst') {
@@ -516,6 +529,7 @@ export class Gunner implements Enemy {
       this.ctx.bus.emit('enemy_telegraph', {
         id: this.id,
         kind: 'heavy',
+        style: 'hop',
         durationS: cfg.windupS,
       });
       return true;
@@ -801,6 +815,13 @@ export class Gunner implements Enemy {
         !this.isStunned() &&
         !(this.deps.statuses?.has(this.id, 'jammed') ?? false) &&
         inMarkBand(m, distance);
+      if (contact && this.marker.contactS === 0)
+        this.ctx.bus.emit('enemy_telegraph', {
+          id: this.id,
+          kind: 'mark',
+          durationS: m.lockS,
+          point: { ...s.position },
+        });
       if (this.marker.step(dt, contact) && target)
         this.deps.statuses?.apply?.(
           target.id,
