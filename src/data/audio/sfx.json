@@ -107,7 +107,7 @@
           {
             "wave": "square",
             "freq": 988,
-            "delayS": 0.0,
+            "delayS": 0,
             "durationS": 0.14,
             "attackS": 0.005,
             "gain": 0.13,
@@ -707,10 +707,19 @@
           }
         ]
       ],
-      "samples": ["blasterShot_1.mp3", "blasterShot_2.mp3", "blasterShot_3.mp3"]
+      "samples": [
+        "blasterShot_1.mp3",
+        "blasterShot_2.mp3",
+        "blasterShot_3.mp3"
+      ],
+      "sampleGains": {
+        "blasterShot_1.mp3": 0.99,
+        "blasterShot_2.mp3": 0.99,
+        "blasterShot_3.mp3": 6.79
+      }
     },
     "enemyShot": {
-      "volume": 0.35,
+      "volume": 0.6,
       "pitch": [0.9, 1.05],
       "variants": [
         [
@@ -727,7 +736,12 @@
           }
         ]
       ],
-      "samples": ["enemyShot_1.mp3", "enemyShot_2.mp3", "enemyShot_3.mp3"]
+      "samples": ["enemyShot_1.mp3", "enemyShot_2.mp3", "enemyShot_3.mp3"],
+      "sampleGains": {
+        "enemyShot_1.mp3": 5.26,
+        "enemyShot_2.mp3": 1.03,
+        "enemyShot_3.mp3": 1.55
+      }
     },
     "overheat": {
       "volume": 0.6,
@@ -898,22 +912,33 @@
       "samples": ["playerHurt_1.mp3", "playerHurt_2.mp3", "playerHurt_3.mp3"]
     },
     "telegraph": {
-      "volume": 0.3,
+      "volume": 0.7,
       "pitch": [0.97, 1.03],
       "cooldownS": 0.1,
+      "spatial": true,
+      "minAttenuation": 0.5,
       "variants": [
         [
           {
-            "wave": "sine",
-            "freq": 700,
-            "freqEnd": 1150,
-            "durationS": 0.12,
-            "gain": 0.5,
-            "attackS": 0.04
+            "wave": "triangle",
+            "durationS": 0.065,
+            "gain": 0.46,
+            "attackS": 0.004,
+            "delayS": 0,
+            "freq": 1200,
+            "freqEnd": 820
+          },
+          {
+            "wave": "triangle",
+            "durationS": 0.09,
+            "gain": 0.46,
+            "attackS": 0.004,
+            "delayS": 0.065,
+            "freq": 1650,
+            "freqEnd": 1650
           }
         ]
-      ],
-      "samples": ["telegraph_1.mp3", "telegraph_2.mp3", "telegraph_3.mp3"]
+      ]
     },
     "waveStart": {
       "volume": 0.5,
@@ -1118,23 +1143,33 @@
       "samples": ["lowHealth_1.mp3"]
     },
     "telegraphAim": {
-      "volume": 0.6,
-      "pitch": [1, 1],
-      "cooldownS": 0.1,
+      "volume": 0.35,
+      "pitch": [0.97, 1.03],
+      "cooldownS": 0.15,
+      "spatial": true,
+      "minAttenuation": 0.5,
       "variants": [
         [
           {
             "wave": "sine",
-            "freq": 2100,
-            "durationS": 0.45,
-            "gain": 0.5,
+            "durationS": 0.06,
+            "gain": 0.46,
+            "attackS": 0.004,
             "delayS": 0,
-            "attackS": 0.15,
-            "freqEnd": 3400
+            "freq": 2400,
+            "freqEnd": 2400
+          },
+          {
+            "wave": "sine",
+            "durationS": 0.15,
+            "gain": 0.36,
+            "attackS": 0.01,
+            "delayS": 0.075,
+            "freq": 2400,
+            "freqEnd": 3000
           }
         ]
-      ],
-      "samples": ["telegraphAim_1.mp3"]
+      ]
     },
     "telegraphFuse": {
       "volume": 0.6,
@@ -1290,49 +1325,75 @@
       "samples": ["runReward_1.mp3"]
     },
     "telegraphHeavy": {
-      "volume": 0.55,
+      "volume": 1.1,
       "pitch": [0.97, 1.03],
       "cooldownS": 0.1,
       "spatial": true,
+      "minAttenuation": 0.5,
       "variants": [
         [
           {
             "wave": "sawtooth",
+            "durationS": 0.17,
+            "gain": 0.6,
+            "attackS": 0.006,
+            "delayS": 0,
             "freq": 110,
-            "freqEnd": 220,
-            "durationS": 0.38,
-            "gain": 0.55,
-            "attackS": 0.08,
+            "freqEnd": 110,
             "filter": {
               "type": "lowpass",
-              "freq": 500,
-              "freqEnd": 1400,
+              "freq": 900,
+              "freqEnd": 700,
               "q": 2
             }
           },
           {
-            "wave": "square",
-            "freq": 55,
-            "freqEnd": 70,
-            "durationS": 0.38,
-            "gain": 0.25,
-            "attackS": 0.08,
+            "wave": "sawtooth",
+            "durationS": 0.17,
+            "gain": 0.4,
+            "attackS": 0.006,
+            "delayS": 0,
+            "freq": 165,
+            "freqEnd": 165,
             "filter": {
               "type": "lowpass",
-              "freq": 300
+              "freq": 1100,
+              "freqEnd": 800,
+              "q": 2
             }
           },
           {
-            "wave": "triangle",
-            "freq": 1320,
-            "durationS": 0.06,
+            "wave": "sawtooth",
+            "durationS": 0.2,
+            "gain": 0.6,
+            "attackS": 0.006,
+            "delayS": 0.21,
+            "freq": 110,
+            "freqEnd": 110,
+            "filter": {
+              "type": "lowpass",
+              "freq": 1100,
+              "freqEnd": 800,
+              "q": 2
+            }
+          },
+          {
+            "wave": "sawtooth",
+            "durationS": 0.2,
             "gain": 0.4,
-            "delayS": 0.36,
-            "attackS": 0.002
+            "attackS": 0.006,
+            "delayS": 0.21,
+            "freq": 156,
+            "freqEnd": 156,
+            "filter": {
+              "type": "lowpass",
+              "freq": 1300,
+              "freqEnd": 900,
+              "q": 2
+            }
           }
         ]
-      ],
-      "samples": ["telegraphHeavy_1.mp3"]
+      ]
     },
     "radioOpen": {
       "volume": 0.55,
@@ -1426,7 +1487,16 @@
           }
         ]
       ],
-      "samples": ["shot_pistol_1.mp3", "shot_pistol_2.mp3", "shot_pistol_3.mp3"]
+      "samples": [
+        "shot_pistol_1.mp3",
+        "shot_pistol_2.mp3",
+        "shot_pistol_3.mp3"
+      ],
+      "sampleGains": {
+        "shot_pistol_1.mp3": 1.25,
+        "shot_pistol_2.mp3": 12.06,
+        "shot_pistol_3.mp3": 13.29
+      }
     },
     "shot_revolver": {
       "volume": 0.4,
@@ -1459,7 +1529,12 @@
         "shot_revolver_1.mp3",
         "shot_revolver_2.mp3",
         "shot_revolver_3.mp3"
-      ]
+      ],
+      "sampleGains": {
+        "shot_revolver_1.mp3": 6.5,
+        "shot_revolver_2.mp3": 8.23,
+        "shot_revolver_3.mp3": 6.7
+      }
     },
     "shot_rifle": {
       "volume": 0.4,
@@ -1488,7 +1563,12 @@
           }
         ]
       ],
-      "samples": ["shot_rifle_1.mp3", "shot_rifle_2.mp3", "shot_rifle_3.mp3"]
+      "samples": ["shot_rifle_1.mp3", "shot_rifle_2.mp3", "shot_rifle_3.mp3"],
+      "sampleGains": {
+        "shot_rifle_1.mp3": 1.08,
+        "shot_rifle_2.mp3": 0.91,
+        "shot_rifle_3.mp3": 0.92
+      }
     },
     "shot_smg": {
       "volume": 0.4,
@@ -1517,7 +1597,12 @@
           }
         ]
       ],
-      "samples": ["shot_smg_1.mp3", "shot_smg_2.mp3", "shot_smg_3.mp3"]
+      "samples": ["shot_smg_1.mp3", "shot_smg_2.mp3", "shot_smg_3.mp3"],
+      "sampleGains": {
+        "shot_smg_1.mp3": 13.27,
+        "shot_smg_2.mp3": 21.09,
+        "shot_smg_3.mp3": 6.7
+      }
     },
     "shot_scatter": {
       "volume": 0.4,
@@ -1550,7 +1635,12 @@
         "shot_scatter_1.mp3",
         "shot_scatter_2.mp3",
         "shot_scatter_3.mp3"
-      ]
+      ],
+      "sampleGains": {
+        "shot_scatter_1.mp3": 15.78,
+        "shot_scatter_2.mp3": 15.43,
+        "shot_scatter_3.mp3": 9.55
+      }
     },
     "shot_sniper": {
       "volume": 0.4,
@@ -1579,7 +1669,16 @@
           }
         ]
       ],
-      "samples": ["shot_sniper_1.mp3", "shot_sniper_2.mp3", "shot_sniper_3.mp3"]
+      "samples": [
+        "shot_sniper_1.mp3",
+        "shot_sniper_2.mp3",
+        "shot_sniper_3.mp3"
+      ],
+      "sampleGains": {
+        "shot_sniper_1.mp3": 1.69,
+        "shot_sniper_2.mp3": 2.27,
+        "shot_sniper_3.mp3": 1.97
+      }
     },
     "shot_beam": {
       "volume": 0.4,
@@ -1608,7 +1707,10 @@
           }
         ]
       ],
-      "samples": ["shot_beam_1.mp3"]
+      "samples": ["shot_beam_1.mp3"],
+      "sampleGains": {
+        "shot_beam_1.mp3": 8.18
+      }
     },
     "shot_arc": {
       "volume": 0.4,
@@ -1637,7 +1739,12 @@
           }
         ]
       ],
-      "samples": ["shot_arc_1.mp3", "shot_arc_2.mp3", "shot_arc_3.mp3"]
+      "samples": ["shot_arc_1.mp3", "shot_arc_2.mp3", "shot_arc_3.mp3"],
+      "sampleGains": {
+        "shot_arc_1.mp3": 1.18,
+        "shot_arc_2.mp3": 1.03,
+        "shot_arc_3.mp3": 0.85
+      }
     },
     "shot_crossbow": {
       "volume": 0.4,
@@ -1666,11 +1773,11 @@
           }
         ]
       ],
-      "samples": [
-        "shot_crossbow_1.mp3",
-        "shot_crossbow_2.mp3",
-        "shot_crossbow_3.mp3"
-      ]
+      "samples": ["shot_crossbow_1.mp3", "shot_crossbow_3.mp3"],
+      "sampleGains": {
+        "shot_crossbow_1.mp3": 2.28,
+        "shot_crossbow_3.mp3": 5.52
+      }
     },
     "shot_grenade": {
       "volume": 0.4,
@@ -1703,7 +1810,12 @@
         "shot_grenade_1.mp3",
         "shot_grenade_2.mp3",
         "shot_grenade_3.mp3"
-      ]
+      ],
+      "sampleGains": {
+        "shot_grenade_1.mp3": 1.16,
+        "shot_grenade_2.mp3": 0.94,
+        "shot_grenade_3.mp3": 0.95
+      }
     },
     "emp": {
       "volume": 0.4,
@@ -1732,7 +1844,10 @@
           }
         ]
       ],
-      "samples": ["emp_1.mp3"]
+      "samples": ["emp_1.mp3"],
+      "sampleGains": {
+        "emp_1.mp3": 5.3
+      }
     },
     "power_grab": {
       "volume": 0.75,
@@ -1939,7 +2054,7 @@
       "samples": ["execute_1.mp3"]
     },
     "telegraphGrenade": {
-      "volume": 0.5,
+      "volume": 0.74,
       "pitch": [0.97, 1.03],
       "cooldownS": 0.15,
       "spatial": true,
@@ -2149,7 +2264,7 @@
       ]
     },
     "telegraphSummon": {
-      "volume": 0.6,
+      "volume": 0.5,
       "pitch": [0.98, 1.02],
       "cooldownS": 0.3,
       "spatial": true,
@@ -2160,7 +2275,7 @@
             "freq": 180,
             "freqEnd": 360,
             "durationS": 1,
-            "gain": 0.26,
+            "gain": 0.1,
             "attackS": 0.05,
             "filter": {
               "type": "lowpass",
@@ -2173,7 +2288,7 @@
             "wave": "square",
             "freq": 880,
             "durationS": 0.12,
-            "gain": 0.22,
+            "gain": 0.3,
             "delayS": 0.05,
             "attackS": 0.004
           },
@@ -2181,7 +2296,7 @@
             "wave": "square",
             "freq": 880,
             "durationS": 0.12,
-            "gain": 0.24,
+            "gain": 0.32,
             "delayS": 0.4,
             "attackS": 0.004
           },
@@ -2189,7 +2304,7 @@
             "wave": "square",
             "freq": 1320,
             "durationS": 0.2,
-            "gain": 0.28,
+            "gain": 0.36,
             "delayS": 0.78,
             "attackS": 0.004
           }
@@ -2197,7 +2312,7 @@
       ]
     },
     "telegraphDeploy": {
-      "volume": 0.55,
+      "volume": 0.76,
       "pitch": [0.97, 1.03],
       "cooldownS": 0.3,
       "spatial": true,
@@ -2367,7 +2482,7 @@
       ]
     },
     "telegraphPush": {
-      "volume": 0.56,
+      "volume": 0.83,
       "pitch": [1, 1],
       "spatial": true,
       "cooldownS": 0.18,
@@ -2399,7 +2514,7 @@
       ]
     },
     "telegraphBarrier": {
-      "volume": 0.56,
+      "volume": 0.44,
       "pitch": [1, 1],
       "spatial": true,
       "cooldownS": 0.18,
@@ -2436,7 +2551,7 @@
       ]
     },
     "telegraphGrab": {
-      "volume": 0.56,
+      "volume": 0.7,
       "pitch": [1, 1],
       "spatial": true,
       "cooldownS": 0.18,
@@ -2474,7 +2589,7 @@
       ]
     },
     "telegraphLaser": {
-      "volume": 0.56,
+      "volume": 0.26,
       "pitch": [1, 1],
       "spatial": true,
       "cooldownS": 0.18,
@@ -2554,7 +2669,7 @@
       ]
     },
     "telegraphSlam": {
-      "volume": 0.56,
+      "volume": 1.19,
       "pitch": [1, 1],
       "spatial": true,
       "cooldownS": 0.18,
@@ -2623,7 +2738,7 @@
       ]
     },
     "telegraphCharge": {
-      "volume": 0.56,
+      "volume": 0.94,
       "pitch": [1, 1],
       "spatial": true,
       "cooldownS": 0.18,
@@ -2692,7 +2807,7 @@
       ]
     },
     "telegraphWave": {
-      "volume": 0.56,
+      "volume": 1.49,
       "pitch": [1, 1],
       "spatial": true,
       "cooldownS": 0.18,
@@ -2757,7 +2872,7 @@
       ]
     },
     "telegraphCombo": {
-      "volume": 0.56,
+      "volume": 1.13,
       "pitch": [1, 1],
       "spatial": true,
       "cooldownS": 0.18,
@@ -2841,7 +2956,7 @@
       ]
     },
     "telegraphSpin": {
-      "volume": 0.56,
+      "volume": 1.06,
       "pitch": [1, 1],
       "spatial": true,
       "cooldownS": 0.18,
@@ -2911,7 +3026,7 @@
       ]
     },
     "telegraphSplit": {
-      "volume": 0.56,
+      "volume": 0.44,
       "pitch": [1, 1],
       "spatial": true,
       "cooldownS": 0.18,
@@ -2967,7 +3082,7 @@
       ]
     },
     "telegraphRain": {
-      "volume": 0.56,
+      "volume": 0.43,
       "pitch": [1, 1],
       "spatial": true,
       "cooldownS": 0.18,
@@ -3042,7 +3157,7 @@
       ]
     },
     "telegraphMalfunction": {
-      "volume": 0.56,
+      "volume": 1.33,
       "pitch": [1, 1],
       "spatial": true,
       "cooldownS": 0.18,
@@ -3131,7 +3246,7 @@
       ]
     },
     "telegraphMark": {
-      "volume": 0.56,
+      "volume": 0.75,
       "pitch": [1, 1],
       "spatial": true,
       "cooldownS": 0.18,
@@ -3156,10 +3271,11 @@
             "gain": 0.23
           }
         ]
-      ]
+      ],
+      "minAttenuation": 0.4
     },
     "telegraphHeal": {
-      "volume": 0.56,
+      "volume": 0.65,
       "pitch": [1, 1],
       "spatial": true,
       "cooldownS": 0.18,
@@ -3187,7 +3303,7 @@
       ]
     },
     "telegraphDecoys": {
-      "volume": 0.56,
+      "volume": 0.67,
       "pitch": [1, 1],
       "spatial": true,
       "cooldownS": 0.18,
@@ -3402,7 +3518,7 @@
       ]
     },
     "telegraphRelease": {
-      "volume": 0.56,
+      "volume": 0.86,
       "pitch": [1, 1],
       "spatial": true,
       "cooldownS": 0.18,
@@ -3440,7 +3556,7 @@
       ]
     },
     "telegraphShockwave": {
-      "volume": 0.56,
+      "volume": 0.73,
       "pitch": [1, 1],
       "spatial": true,
       "cooldownS": 0.18,
@@ -3481,7 +3597,7 @@
       ]
     },
     "telegraphHop": {
-      "volume": 0.56,
+      "volume": 0.73,
       "pitch": [1, 1],
       "spatial": true,
       "cooldownS": 0.18,
@@ -3509,7 +3625,7 @@
       ]
     },
     "telegraphNullZone": {
-      "volume": 0.56,
+      "volume": 0.92,
       "pitch": [1, 1],
       "spatial": true,
       "cooldownS": 0.18,
