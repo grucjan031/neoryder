@@ -11,7 +11,11 @@ const def = loadSfx(sfxData);
 
 /** Atrapa Web Audio z dekodowaniem próbek; liczy oscylatory i źródła buforów. */
 function fakeContext(decode = true) {
-  const log = { oscillators: 0, bufferSources: [] as { buffer: unknown }[] };
+  const log = {
+    oscillators: 0,
+    bufferSources: [] as { buffer: unknown }[],
+    gains: [] as { value: number }[],
+  };
   const param = () => {
     const p = {
       value: 0,
@@ -39,7 +43,11 @@ function fakeContext(decode = true) {
     state: 'running',
     sampleRate: 8000,
     destination: node(),
-    createGain: () => ({ ...node(), gain: param() }),
+    createGain: () => {
+      const gain = param();
+      log.gains.push(gain);
+      return { ...node(), gain };
+    },
     createOscillator: () => {
       log.oscillators++;
       return { ...source(), type: 'sine', frequency: param() };
@@ -98,6 +106,21 @@ describe('nagrane próbki dźwięków', () => {
     expect(files.length).toBeGreaterThan(50);
     for (const file of files)
       expect(existsSync(`public/assets/sfx/${file}`), file).toBe(true);
+  });
+
+  it('wyrównanie głośności wskazuje tylko istniejące próbki i działa', async () => {
+    for (const [name, s] of Object.entries(def.sounds))
+      for (const file of Object.keys(s.sampleGains ?? {}))
+        expect(s.samples, name).toContain(file);
+    const { audio, fake } = setup();
+    audio.play('shot_smg');
+    await flush();
+    audio.play('shot_smg');
+    const { tag } = fake.log.bufferSources.at(-1)?.buffer as { tag: string };
+    const smg = def.sounds.shot_smg!;
+    expect(fake.log.gains.at(-1)?.value).toBeCloseTo(
+      smg.volume * tuning.audio.sampleGain * smg.sampleGains![tag]!,
+    );
   });
 
   it('przed wczytaniem gra syntezą, po wczytaniu próbką', async () => {

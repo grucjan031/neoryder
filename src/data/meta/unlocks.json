@@ -187,35 +187,35 @@
     "cost": {
       "data": 64
     },
-    "minLevel": 2
+    "minLevel": 3
   },
   {
     "id": "weapon:ak94",
     "cost": {
       "data": 96
     },
-    "minLevel": 3
+    "minLevel": 5
   },
   {
     "id": "weapon:augA9",
     "cost": {
       "data": 120
     },
-    "minLevel": 4
+    "minLevel": 7
   },
   {
     "id": "weapon:scarX",
     "cost": {
       "data": 144
     },
-    "minLevel": 5
+    "minLevel": 9
   },
   {
     "id": "weapon:famasF3",
     "cost": {
       "data": 168
     },
-    "minLevel": 6
+    "minLevel": 11
   },
   {
     "id": "weapon:scatter",

@@ -14,6 +14,7 @@ function fakeContext() {
     started: 0,
     stopped: 0,
     panners: [] as number[],
+    gains: [] as { value: number }[],
     resumed: 0,
   };
   const param = (initial = 0) => {
@@ -47,7 +48,11 @@ function fakeContext() {
     state: 'suspended',
     sampleRate: 8000,
     destination: node(),
-    createGain: () => ({ ...node(), gain: param(1) }),
+    createGain: () => {
+      const gain = param(1);
+      log.gains.push(gain);
+      return { ...node(), gain };
+    },
     createOscillator: () => {
       const frequency = param(440);
       const osc = { ...source(), type: 'sine', frequency };
@@ -122,6 +127,32 @@ it('hak bez punktu gra wyłącznie swój sygnał po stronie wskazanej przez loca
   expect(fake.log.panners.at(-1)).toBeGreaterThan(0);
   audio.dispose();
 });
+
+it.each(['telegraph', 'telegraphHeavy', 'telegraphAim'])(
+  '%s ostrzega od razu i słychać go z daleka',
+  (name) => {
+    const sound = def.sounds[name]!;
+    expect(sound.samples).toBeUndefined();
+    const first = sound.variants[0]![0]!;
+    expect(first.delayS ?? 0).toBe(0);
+    expect(first.attackS ?? 0).toBeLessThanOrEqual(0.02);
+
+    const fake = fakeContext();
+    const audio = new AudioSystem(new EventBus(), def, {
+      createContext: () => fake.ctx,
+      tuning,
+      masterVolume: () => 1,
+      listener: () => ({ position: { x: 0, y: 0, z: 0 }, yaw: 0 }),
+    });
+    audio.play(name, { point: { x: 60, y: 0, z: 0 } });
+    // gains[0] to szyna master, gains[1] to głos dźwięku.
+    expect(fake.log.gains[1]?.value).toBeCloseTo(
+      sound.volume * sound.minAttenuation!,
+    );
+    expect(fake.log.panners.at(-1)).toBeGreaterThan(0);
+    audio.dispose();
+  },
+);
 
 function setup(
   definition: SfxDefinition = def,

@@ -327,7 +327,7 @@ export class AudioSystem {
         a.refDistance,
         a.maxPan,
       );
-      level *= attenuation;
+      level *= Math.max(attenuation, sound.minAttenuation ?? 0);
       panner = ctx.createStereoPanner();
       panner.pan.setValueAtTime(pan, now);
       voiceGain.connect(panner);
@@ -336,11 +336,12 @@ export class AudioSystem {
     // Pitch z zakresu danych: [min, max) z kosmetycznego generatora (min == max — bez zmian).
     const [low, high] = sound.pitch;
     const pitch = high > low ? this.rng.float(low, high) : low;
-    const loaded = sound.samples?.flatMap((f) => this.samples.get(f) ?? []);
+    const loaded = sound.samples?.filter((f) => this.samples.has(f));
     let played;
     if (loaded?.length) {
-      level *= a.sampleGain;
-      played = playSample(ctx, voiceGain, this.rng.pick(loaded), pitch, now);
+      const file = this.rng.pick(loaded);
+      level *= a.sampleGain * (sound.sampleGains?.[file] ?? 1);
+      played = playSample(ctx, voiceGain, this.samples.get(file)!, pitch, now);
     } else {
       const variant = this.rng.pick(sound.variants);
       played = playLayers(ctx, voiceGain, variant, pitch, this.noise, now);

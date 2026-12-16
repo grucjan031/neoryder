@@ -67,6 +67,8 @@ export const soundSchema = z.object({
   pitch: z.tuple([z.number().positive(), z.number().positive()]),
   /** Panorama i tłumienie z odległości od słuchacza (wymaga punktu zdarzenia). */
   spatial: z.boolean().optional(),
+  /** Dolna granica tłumienia z odległości (0..1) — ważne sygnały słychać też z daleka. */
+  minAttenuation: z.number().min(0).max(1).optional(),
   /** Minimalny odstęp między odtworzeniami tego dźwięku (s) — przeciw spamowi. */
   cooldownS: z.number().nonnegative().optional(),
   /**
@@ -77,6 +79,8 @@ export const soundSchema = z.object({
     .array(z.string().regex(/^[\w-]+\.(mp3|ogg|wav)$/))
     .min(1)
     .optional(),
+  /** Wyrównanie głośności nagrań: plik z `samples` → mnożnik (brak = 1). */
+  sampleGains: z.record(z.string(), z.number().positive()).optional(),
 });
 export type SfxSound = z.infer<typeof soundSchema>;
 

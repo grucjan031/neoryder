@@ -86,6 +86,11 @@ przechodzą 1:1).
   losowana jest jedna wczytana próbka (kosmetyczny `Rng`), `pitch` z zakresu danych zmienia prędkość
   odtwarzania, a głośność to `volume` × `tuning.audio.sampleGain` (0,6). Panorama, tłumienie, `cooldownS`
   i limit głosów działają tak samo jak dla syntezy.
+- Nagrania mają bardzo różny poziom, dlatego `sampleGains` (plik → mnożnik, brak = 1) wyrównuje każdy plik
+  osobno. Wersje jednego dźwięku grają równo, a bronie mają poziom według roli (dBA, najgłośniejsze 100 ms):
+  rozpraszacz i snajperka −28, rewolwer −29, karabin −30, łuk i granatnik −31, pistolet −33, SMG i kusza −34,
+  blaster −35, promień i strzał wroga −36, EMP −37 (ogranicza go szczyt). `shot_crossbow_2` jest niemal puste
+  i nie jest używane. Nowe nagranie dostrój do tej skali.
 - Próbki wczytują się w tle (`fetch` + `decodeAudioData`) zaraz po utworzeniu kontekstu audio. Dopóki
   próbka danego dźwięku się nie wczyta, albo gdy jej pobranie się nie uda, gra przepis syntezy z `variants`,
   który pozostaje obowiązkowy.
@@ -98,8 +103,10 @@ przechodzą 1:1).
   `shot_grenade` dla `clusterLauncher`, `emp`), a moc — dla każdej mocy (`when.power`: `power_grab`,
   `power_chain`, `power_shockwave`, `power_barrier`, `power_focus`). Broń lub moc bez własnej reguły gra
   `blasterShot` / `push`. Egzekucja gra `execute`.
-- Bez próbek (na razie syntezą): `bagHit`, `squadOpen`. Wygenerowane, ale jeszcze niepodpięte (brak zdarzeń
-  lub osobnych systemów): kroki, pętle drona i wieżyczki, buczenie ostrza, ambienty, dźwięki UI,
+- Bez próbek (syntezą): `bagHit`, `squadOpen` i wszystkie zapowiedzi wrogów. Nagrania `telegraph_*`,
+  `telegraphAim_1` i `telegraphHeavy_1` są odłączone: były ciche, a najgłośniejsze dopiero pod koniec, więc
+  ostrzegały za późno.
+- Wygenerowane, ale jeszcze niepodpięte (brak zdarzeń lub osobnych systemów): kroki, pętle drona i wieżyczki, buczenie ostrza, ambienty, dźwięki UI,
   `shield_hit`, `enemy_alert`, `implant` — pliki w `artifacts/sfx_eleven/` (poza repo).
 
 ## Głosy NPC
@@ -166,6 +173,14 @@ Uwagi:
   sygnał gra centralnie.
 - `explosion` też nie jest przestrzenny (adapter faktów nie przekazuje jego `point`).
 
+### Głośność zapowiedzi
+
+- Zapowiedzi mają z bliska od −29 do −22 dBA (najgłośniejsze 100 ms, przed `masterGain`), czyli więcej niż
+  strzał blastera gracza (−35). `telegraphAim` gra najczęściej, dlatego leży przy dolnej granicy. Nową zapowiedź
+  dostrój do tego zakresu i zacznij od razu, bez długiego narastania.
+- `minAttenuation` (0–1, opcjonalne) to dolna granica tłumienia z odległości. `telegraph`, `telegraphHeavy`
+  i `telegraphAim` mają 0,5, `telegraphMark` 0,4: słychać kierunek, a daleki strzelec cichnie najwyżej o 6 dB.
+
 ### Zapowiedzi wrogów (S1 i S1b)
 
 Każdy emitowany `kind` i styl ma jawny warunek `telegraphKind` przed regułą ogólną.
@@ -229,16 +244,16 @@ pliku danych i przenoszą się 1:1:
 | `block`          |    0,6 | 1–1       |    —    |      0,04 | niski dwuton sinus 380 + 570 Hz, 200 ms                                                                                              |
 | `parry`          |    0,7 | 0,97–1,03 |    —    |      0,04 | trzask (szum highpass 5 kHz, 30 ms), metaliczne „dzyń” 1,87/2,99/4,86 kHz i krótki dół 180→90 Hz, 160 ms                             |
 | `blasterShot`    |    0,4 | 0,93–1,1  |    —    |         — | piła 950→180 Hz lowpass 3 kHz + szum highpass                                                                                        |
-| `enemyShot`      |   0,35 | 0,9–1,05  |    —    |         — | kwadrat 420→140 Hz lowpass 1,8 kHz                                                                                                   |
+| `enemyShot`      |    0,6 | 0,9–1,05  |    —    |         — | kwadrat 420→140 Hz lowpass 1,8 kHz                                                                                                   |
 | `overheat`       |    0,6 | 1–1       |    —    |         — | szum bandpass 4000→900 Hz (0,7 s) + sinus 320→140 Hz                                                                                 |
 | `push`           |   0,75 | 0,95–1,05 |    —    |         — | szum lowpass 250→1400 Hz + sinus 85→40 Hz + trójkąt 660→990 Hz                                                                       |
 | `denied`         |    0,4 | 1–1       |    —    |       0,2 | dwa krótkie kwadraty 180 i 150 Hz (opóźnienie 0,1 s)                                                                                 |
 | `land`           |    0,5 | 0,9–1,1   |    —    |         — | sinus 120→55 Hz + szum lowpass 350 Hz                                                                                                |
 | `dash`           |   0,45 | 0,95–1,1  |    —    |         — | szum bandpass 2400→500 Hz                                                                                                            |
 | `playerHurt`     |    0,7 | 0,92–1,05 |    —    |         — | piła 210→85 Hz lowpass 1,1 kHz + szum                                                                                                |
-| `telegraph`      |    0,3 | 0,97–1,03 |    —    |       0,1 | narastający sinus 700→1150 Hz, 120 ms                                                                                                |
-| `telegraphHeavy` |   0,55 | 0,97–1,03 |   ✓*    |       0,1 | warkot piły 110→220 Hz (lowpass 500→1400) + kwadrat 55→70 Hz, na końcu tyknięcie 1320 Hz (opóźnienie 0,36 s)                         |
-| `telegraphAim`   |    0,6 | 1–1       |    —    |       0,1 | wolno narastający sinus 2100→3400 Hz, attack 0,15 s, 450 ms                                                                          |
+| `telegraph`      |    0,7 | 0,97–1,03 |    ✓    |       0,1 | dwa szybkie trójkąty: 1200→820 Hz, potem 1650 Hz, razem 155 ms                                                                       |
+| `telegraphHeavy` |    1,1 | 0,97–1,03 |    ✓    |       0,1 | dwa uderzenia warkotu: piły 110+165 Hz, po 0,21 s piły 110+156 Hz (lowpass), razem 410 ms                                            |
+| `telegraphAim`   |   0,35 | 0,97–1,03 |    ✓    |      0,15 | sinus 2400 Hz, po 75 ms narastający 2400→3000 Hz, razem 225 ms                                                                       |
 | `waveStart`      |    0,5 | 1–1       |    —    |         — | trójkąty 440 + 660 Hz (opóźnienie 0,14 s)                                                                                            |
 | `waveCleared`    |    0,5 | 1–1       |    —    |         — | trójkąty 660/880/1320 Hz co 0,1 s                                                                                                    |
 | `hub_meow`       |   0,22 | 0,94–1,06 |    ✓    |        20 | piła 620→380 Hz przez bandpass 1400→780 Hz (Q 3)                                                                                     |
@@ -247,8 +262,6 @@ pliku danych i przenoszą się 1:1:
 | `lowHealth`      |   0,65 | 1–1       |    —    |         1 | dwa niskie pulsy (~92 i ~84 Hz z oktawą), drugi po 0,26 s                                                                            |
 | `pickup`         |    0,6 | 1–1       |    —    |      0,12 | arpeggio sinus 880/1100/1320 Hz co 80 ms                                                                                             |
 | `runReward`      |    0,6 | 1–1       |    —    |         1 | dłuższe arpeggio 440/550/660/880 Hz co 160 ms (do 1,03 s)                                                                            |
-
-\* Przy `heavy` emitenci nie przekazują punktu.
 
 Zasada rozróżnialności: obrona (blok, parowanie), zagrożenie (wręcz, celowanie), ciepło, trafienie
 (w tym obrażenia gracza i niskie zdrowie), nagroda mają brzmieć rozpoznawalnie względem siebie; kontrolują
@@ -295,9 +308,9 @@ blok: centroid 6923 Hz kontra 449 Hz, 160 ms kontra 200 ms.
 | land           |    0,120 |  0,350 | 0,0711 |          1299 |
 | dash           |    0,200 |  0,102 | 0,0110 |          8840 |
 | playerHurt     |    0,220 |  0,243 | 0,0337 |          3423 |
-| telegraph      |    0,120 |  0,149 | 0,0411 |           811 |
-| telegraphHeavy |    0,420 |  0,401 | 0,0674 |          1151 |
-| telegraphAim   |    0,450 |  0,299 | 0,0822 |          2414 |
+| telegraph      |    0,155 |  0,308 | 0,0504 |          2351 |
+| telegraphHeavy |    0,410 |  0,785 | 0,0906 |           651 |
+| telegraphAim   |    0,225 |  0,159 | 0,0262 |          2439 |
 | waveStart      |    0,360 |  0,195 | 0,0294 |          1183 |
 | waveCleared    |    0,500 |  0,171 | 0,0269 |          1850 |
 | hub_meow       |    0,320 |  0,015 | 0,0019 |          3958 |
