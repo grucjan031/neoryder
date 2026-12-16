@@ -35,6 +35,15 @@ for (const build of builds)
     await card.click();
     await expect.poll(() => q('state')).toBe('playing');
     expect(await q('loadout')).toBe(build.id);
+    if (build.id === 'resonancePistolero' || build.id === 'gunner') {
+      expect(await q('heldItem')).toMatchObject({
+        held: 'gun',
+        swapping: false,
+      });
+      expect(await q('weapon')).toBe(
+        build.id === 'gunner' ? 'rifle' : 'pistol',
+      );
+    }
     expect(await q('synergies')).toHaveLength(build.synergies);
     await expect(card).toBeHidden();
     await expect.poll(() => q('wave'), { timeout: SIM_TIMEOUT }).toBe(1);

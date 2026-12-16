@@ -2,6 +2,10 @@
 
 ## Rdzenie
 
+Warsztat pokazuje i sprzedaje rdzenie z `path: "blade"` dopiero po odblokowaniu
+co najmniej jednego widocznego ostrza z `upgradeable !== false`. Ostrze nie musi
+być założone. Wymagania osiągnięć i zasady sprzedaży rdzeni mocy pozostają bez zmian.
+
 Slot „Rdzeń ostrza” w Wyposażeniu przyjmuje jeden rdzeń GEN II, jeśli definicja założonego ostrza pozwala na ulepszenia (`upgradeable`, domyślnie `true`). Podstawowe ostrze plazmowe ma `upgradeable: false`. Przy wczytywaniu wyposażenia, zapisanych buildów, runów i punktów kontrolnych jego slot jest czyszczony, a kupione rdzenie pozostają odblokowane.
 
 W scenie `?scene=melee-test&debug=1` polecenie `blade staffBlade` przełącza na wariant testowy. Potem `core blade slashWave` zakłada Falę cięcia, a `core blade homingMirror` zakłada Lustro naprowadzające.

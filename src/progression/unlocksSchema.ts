@@ -80,6 +80,30 @@ export function isAvailableUnlock(id: string): boolean {
   );
 }
 
+export function isWorkshopOffer(
+  id: string,
+  unlocks: readonly string[],
+  blades: ReadonlyMap<
+    string,
+    { hidden: boolean; upgradeable?: boolean }
+  > = bladeDefinitions,
+): boolean {
+  if (!isAvailableUnlock(id)) return false;
+  if (
+    !id.startsWith('core:') ||
+    coreDefinitions.get(id.slice('core:'.length))?.path !== 'blade'
+  )
+    return true;
+  for (const [key, blade] of blades)
+    if (
+      !blade.hidden &&
+      blade.upgradeable !== false &&
+      unlocks.includes(`blade:${key}`)
+    )
+      return true;
+  return false;
+}
+
 export const unlockDefinitions = loadUnlockDefinitions([
   ...unlocksData,
   ...[...coreDefinitions.values()].map(({ id, cost, achievement }) => ({

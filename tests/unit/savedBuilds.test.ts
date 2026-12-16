@@ -39,6 +39,26 @@ it('otwiera starszy zapis i zachowuje numery niezależnych slotów po usunięciu
   expect(() => restored.saveBuild(4, 'Poza zakresem')).toThrow();
 });
 
+it('zachowuje broń startową w zapisanym zestawie i usuwa wybór po zdjęciu broni', () => {
+  const manager = new MetaManager(createStarterMetaState());
+  manager.debugUnlockAll();
+  manager.setLoadout({
+    ...manager.state.loadout,
+    weapons: ['scatter', 'pistol'],
+    startHeld: 'gun',
+    startWeapon: 'pistol',
+  });
+  manager.saveBuild(1, 'Pistolero');
+  const restored = MetaManager.restore(manager.serialize());
+  restored.setLoadout({ ...restored.state.loadout, weapons: ['scatter'] });
+  expect(restored.loadout().startWeapon).toBeUndefined();
+  expect(restored.applyBuild(1)).toEqual([]);
+  expect(restored.missionEquipment().loadout).toMatchObject({
+    startHeld: 'gun',
+    startWeapon: 'pistol',
+  });
+});
+
 it('uzupełnia rdzenie w starym zapisie i pozwala użyć rdzenia mocy', () => {
   const legacy = createStarterMetaState();
   delete legacy.loadout.cores;

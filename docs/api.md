@@ -1293,7 +1293,9 @@ export function createEnemyView(enemy: Enemy, loadModels?: boolean): EnemyViewLi
 
 ```ts
 // src/progression/loadout.ts — src/data/loadouts/*.json
-export interface Loadout { id: string; name: string; blade: string; weapons: string[]; powers: string[]; tags: string[]; startHeld: HeldKind }
+export interface Loadout { id: string; name: string; blade: string; weapons: string[]; powers: string[]; tags: string[]; startHeld: HeldKind; startWeapon?: string }
+// Indeks w weapons po normalizacji. Przy starcie z bronią wybiera startWeapon, domyślnie 0.
+export function startWeaponIndex(loadout: Loadout): number
 // weapons: 1–3 id broni; powers: 1–2 id mocy; tags: np. '#build_blade' (wymagania synergii)
 // Walidacja znanych id (ostrze: dowolne id z bladeDefinitions), bez powtórzeń broni, mocy i id ekwipunków.
 export const loadoutSchema: z.ZodType<Loadout>;
@@ -2129,6 +2131,8 @@ class AchievementTracker {
 interface ApplyRunResult { /* ... */ achievements: { id: string; reward: { data: number; cores: number } }[] }
 MetaManager.hasAchievement(id: string): boolean;
 MetaManager.debugGrantAchievement(id: string): void;     // bez nagrody, konsola debug
+// isWorkshopOffer(id, unlocks) filtruje ofertę i zakup. Rdzenie ostrza wymagają
+// odblokowanego, widocznego ostrza przyjmującego ulepszenia.
 // UnlockDefinition.requiresAchievement?: string — buyUnlock rzuca „Wymagana naszywka: <tytuł>.”
 ```
 

@@ -70,7 +70,11 @@ czeka na koniec ciosu do `hands.swapBufferS`, a w trakcie zamiany strzał jest
 zablokowany. Nietrzymane bronie wyłącznie stygną (`Weapon.cool`). Z bronią w ręku
 PPM to celowanie (nie blok); środkowy przycisk (rzut) oraz PPM w trakcie zamiany
 natychmiast przywracają ostrze (szczegóły: [hands.md](hands.md)). Gunner oraz oba buildy strzeleckich
-hybryd zaczynają z bronią (`startHeld`); reset przywraca wybór z loadoutu.
+hybryd zaczynają z bronią (`startHeld`). Przy `startHeld: "gun"` opcjonalne
+`startWeapon` wskazuje identyfikator z listy `weapons` po uporządkowaniu slotów.
+Pistolero Rezonansu dobywa `pistol` ze slotu 3, a Rozpraszacz zostaje w slocie 2.
+Bez pola gra wybiera pierwszą broń z listy. Start i reset areny lub pokoju
+przywracają ten wybór. Starsze zapisy działają bez migracji.
 
 `src/data/weapons/*.json` są ładowane przez `import.meta.glob` i walidowane przy
 ładowaniu przez `weaponSchema.ts`. `weaponDefinitions: ReadonlyMap<string,

@@ -439,6 +439,12 @@ it('nakłada implanty ze źródłem na obie instancje Stats przed przywróceniem
     ).toHaveLength(4);
 });
 
+it('Pistolero wchodzi do pokoju z pistoletem w ręce', async () => {
+  const { scene } = await setup(runState({ loadoutId: 'resonancePistolero' }));
+  expect(scene.heldView().held).toBe('gun');
+  expect(scene.query('weapon')).toBe('pistol');
+});
+
 it('HeldItem bierze startHeld z loadoutu, rozdziela atak i strzał; PPM z bronią celuje, ŚPM przywraca ostrze', async () => {
   const { scene, commands, bus } = await setup(
     runState({ loadoutId: 'gunner' }),

@@ -193,7 +193,7 @@ import { LightningRenderer } from '../render/lightningRenderer';
 import { OrdnanceView } from '../vfx/ordnanceView';
 import { BarrierPower } from '../combat/powers/barrier';
 import { ExplosionRenderer } from '../render/explosionRenderer';
-import type { Loadout } from '../progression/loadout';
+import { startWeaponIndex, type Loadout } from '../progression/loadout';
 import { resolveLoadout } from '../progression/patches';
 import { modulePatches } from '../progression/moduleSchema';
 import type { ResolvedLoadout } from '../progression/patches';
@@ -2027,7 +2027,7 @@ export class RoomScene implements Scene {
       castWall: (origin, dir, max) => this.castWall(origin, dir, max),
       grab: this.puzzleGrab,
     });
-    this.weaponSlot = 0;
+    this.weaponSlot = startWeaponIndex(this.loadout);
     sceneCores(this.ctx).bind(this.blade, this.powers);
     this.weapons = this.resolved.weapons.map((definition) =>
       this.createWeapon(definition),
@@ -2876,7 +2876,7 @@ export class RoomScene implements Scene {
     this.powers.reset();
     this.blade.reset();
     for (const weapon of this.weapons) weapon.reset();
-    this.selectWeapon(0);
+    this.selectWeapon(startWeaponIndex(this.loadout));
     this.health.reset();
     this.registerPlayer();
     this.hud?.setLoadout(this.loadout);

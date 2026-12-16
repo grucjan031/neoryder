@@ -3,6 +3,8 @@ import {
   loadLoadout,
   loadLoadoutDefinitions,
   loadoutDefinitions,
+  savedLoadoutSchema,
+  startWeaponIndex,
 } from '../../src/progression/loadout';
 
 const classic = {
@@ -46,6 +48,23 @@ describe('Loadout', () => {
       powers: ['push'],
       tags: ['#build_gunner'],
     });
+  });
+
+  it('wybiera slot 3 Pistolero i domyślny slot 2 Strzelca po odczycie zapisu', () => {
+    const pistolero = savedLoadoutSchema.parse(
+      loadoutDefinitions.get('resonancePistolero'),
+    );
+    expect(pistolero.weapons).toEqual(['scatter', 'pistol']);
+    expect(startWeaponIndex(pistolero)).toBe(1);
+    expect(startWeaponIndex({ ...pistolero, startHeld: 'blade' })).toBe(0);
+    const gunner = savedLoadoutSchema.parse(loadoutDefinitions.get('gunner'));
+    expect(startWeaponIndex(gunner)).toBe(0);
+  });
+
+  it('odrzuca broń startową spoza zestawu', () => {
+    expect(() =>
+      loadLoadout({ ...classic, startHeld: 'gun', startWeapon: 'pistol' }),
+    ).toThrow('Broń startowa musi należeć do listy weapons');
   });
 
   it.each([

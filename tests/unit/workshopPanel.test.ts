@@ -2,6 +2,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { MetaManager } from '../../src/progression/meta';
 import { createStarterMetaState } from '../../src/progression/progressionSchema';
+import { isWorkshopOffer } from '../../src/progression/unlocksSchema';
 import type { HubPanel } from '../../src/ui/hub/hubPanel';
 import { createWorkshopPanel } from '../../src/ui/hub/workshopPanel';
 import {
@@ -14,6 +15,35 @@ import {
   toggleSelection,
   unlockRows,
 } from '../../src/ui/hub/workshopState';
+
+it('oferuje rdzenie ostrza tylko dla odblokowanego, widocznego i ulepszalnego ostrza', () => {
+  const blades = new Map([
+    ['hidden', { hidden: true, upgradeable: true }],
+    ['base', { hidden: false, upgradeable: false }],
+    ['new', { hidden: false, upgradeable: true }],
+  ]);
+  const owned = ['blade:base', 'blade:hidden'];
+  for (const id of ['core:slashWave', 'core:homingMirror']) {
+    expect(isWorkshopOffer(id, owned, blades)).toBe(false);
+    expect(isWorkshopOffer(id, [...owned, 'blade:new'], blades)).toBe(true);
+  }
+  for (const id of ['core:echo', 'core:feedbackLoop'])
+    expect(isWorkshopOffer(id, [], blades)).toBe(true);
+});
+
+it('blokuje bezpośredni zakup rdzenia ostrza i zachowuje stary zakup bez zwrotu', () => {
+  const state = createStarterMetaState();
+  state.data = 1000;
+  state.cores = 100;
+  state.unlocks.push('core:homingMirror');
+  const manager = MetaManager.restore(state);
+  expect(() => manager.buyUnlock('core:slashWave')).toThrow(
+    'Nieznane odblokowanie: core:slashWave',
+  );
+  expect(manager.isUnlocked('core:slashWave')).toBe(false);
+  expect(manager.isUnlocked('core:homingMirror')).toBe(true);
+  expect(manager.state).toMatchObject({ data: 1000, cores: 100 });
+});
 
 const panels: HubPanel[] = [];
 afterEach(() => {
@@ -392,9 +422,8 @@ describe('createWorkshopPanel', () => {
     trigger().click();
     expect(select('echo')).toBeNull();
     trigger().click();
-    expect(row(panel.root, 'core:homingMirror').dataset.status).toBe(
-      'achievement',
-    );
+    expect(row(panel.root, 'core:homingMirror')).toBeNull();
+    expect(row(panel.root, 'core:slashWave')).toBeNull();
     expect(row(panel.root, 'core:feedbackLoop').dataset.status).toBe(
       'achievement',
     );
@@ -471,10 +500,10 @@ describe('createWorkshopPanel', () => {
     expect(save).not.toHaveBeenCalled();
     openCard(panel.root, 'weapon:rifle').click();
     expect(document.querySelector('dialog.ui-modal')!.textContent).toContain(
-      'Cena: 80 Dane',
+      'Cena: 32 Dane',
     );
     await confirmModal();
-    expect(manager.state.data).toBe(20);
+    expect(manager.state.data).toBe(68);
     expect(manager.isUnlocked('weapon:rifle')).toBe(true);
     expect(save).toHaveBeenCalledTimes(1);
     expect(row(panel.root, 'weapon:rifle').textContent).toContain('Posiadane');
@@ -482,7 +511,7 @@ describe('createWorkshopPanel', () => {
     expect(gunOptions(panel.root, 'primary')).toEqual(['', 'rifle']);
     expect(
       panel.root.querySelector('[data-stat="data"] strong')!.textContent,
-    ).toBe('20');
+    ).toBe('68');
     expect(status(panel.root)).toBe('Kupiono: M417N.');
   });
 

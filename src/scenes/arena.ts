@@ -116,7 +116,7 @@ import { LightningRenderer } from '../render/lightningRenderer';
 import { OrdnanceView } from '../vfx/ordnanceView';
 import { BarrierPower } from '../combat/powers/barrier';
 import { ExplosionRenderer } from '../render/explosionRenderer';
-import { loadoutDefinitions } from '../progression/loadout';
+import { loadoutDefinitions, startWeaponIndex } from '../progression/loadout';
 import type { Loadout } from '../progression/loadout';
 import { resolveLoadout } from '../progression/patches';
 import type { ResolvedLoadout } from '../progression/patches';
@@ -1195,7 +1195,7 @@ export class Arena implements Scene {
       },
       castWall: (origin, dir, max) => this.castWall(origin, dir, max),
     });
-    this.weaponSlot = 0;
+    this.weaponSlot = startWeaponIndex(this.loadout);
     sceneCores(this.ctx).bind(this.blade, this.powers);
     this.weapons = this.resolved.weapons.map(
       (definition) =>

@@ -126,6 +126,6 @@ describe('sloty modułów S4c', () => {
     const after = simulateTypicalRuns();
     expect(after).toEqual(before);
     expect(after.finalLevel).toBe(7);
-    expect(after.purchases).toBe(4);
+    expect(after.purchases).toBe(5);
   });
 });

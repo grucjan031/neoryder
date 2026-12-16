@@ -156,9 +156,9 @@ describe('MetaManager: naszywki Iskry', () => {
     meta.debugAddData(500);
     meta.buyUnlock('weapon:rifle');
     expect(meta.hasAchievement('pierwszy-zakup')).toBe(true);
-    expect(meta.state.data).toBe(500 - 80);
+    expect(meta.state.data).toBe(500 - 32);
     meta.buyUnlock('power:grab');
-    expect(meta.state.data).toBe(500 - 80 - 80);
+    expect(meta.state.data).toBe(500 - 32 - 80);
   });
 
   it('bramka: odblokowanie wymagające naszywki nie kupi się bez niej', () => {

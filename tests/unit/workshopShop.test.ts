@@ -723,7 +723,7 @@ describe('panel sklepu', () => {
     expect(q('[data-testid="weapon-preview"]').dataset.weapon).toBe('rifle');
     const action = () => q<HTMLButtonElement>('[data-action="card"]');
     expect(action().dataset.cardAction).toBe('buy');
-    expect(q('.workshop__card-state').textContent).toBe('Cena: 80 Dane');
+    expect(q('.workshop__card-state').textContent).toBe('Cena: 32 Dane');
     action().click();
     await confirmModal();
     expect(manager.isUnlocked('weapon:rifle')).toBe(true);
