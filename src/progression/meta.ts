@@ -62,7 +62,11 @@ import {
   rollRunRewardCards,
   runRewardsConfig,
 } from './runRewardCards';
-import { isAvailableUnlock, unlockDefinitions } from './unlocksSchema';
+import {
+  isAvailableUnlock,
+  isWorkshopOffer,
+  unlockDefinitions,
+} from './unlocksSchema';
 import { legendaryDefinitions } from './legendarySchema';
 import type { UnlockDefinition } from './unlocksSchema';
 import {
@@ -229,9 +233,11 @@ export interface ApplyRunResult {
   achievements: AchievementUnlock[];
 }
 
+type StartChoice = Partial<Pick<Loadout, 'startHeld' | 'startWeapon'>>;
+
 /** Błędy zakupów i zmian to wyjątki `Error` z polskim komunikatem (jak w `shop.ts`). */
 export class MetaManager {
-  private current: MetaState;
+  private current: MetaState & { loadout: LoadoutChoice & StartChoice };
   private readonly events: EventBus | undefined;
   private readonly rules: MetaRules;
   private debugRewardRolls = 0;
@@ -412,6 +418,8 @@ export class MetaManager {
       weapons = [fallback];
     }
     weapons = normalizeWeaponOrder(weapons, weaponCategoryOf);
+    if (loadout.startWeapon && !weapons.includes(loadout.startWeapon))
+      delete loadout.startWeapon;
     if (weapons.join() === loadout.weapons.join()) return;
     loadout.weapons = weapons;
     loadout.modules = Object.fromEntries(
@@ -545,7 +553,10 @@ export class MetaManager {
         : null;
       if (weapon) {
         const kept = s.loadout.weapons.filter((id) => id !== weapon);
-        if (kept.length > 0) s.loadout.weapons = kept;
+        if (kept.length > 0) {
+          s.loadout.weapons = kept;
+          if (s.loadout.startWeapon === weapon) delete s.loadout.startWeapon;
+        }
         delete s.loadout.skins[weapon];
       }
     }
@@ -587,7 +598,8 @@ export class MetaManager {
   }
 
   loadout(): Loadout {
-    const { blade, weapons, powers, modules } = this.current.loadout;
+    const { blade, weapons, powers, modules, startHeld, startWeapon } =
+      this.current.loadout;
     return {
       id: 'custom',
       name: CUSTOM_LOADOUT_NAME,
@@ -599,7 +611,8 @@ export class MetaManager {
           }
         : {}),
       blade,
-      startHeld: 'blade',
+      startHeld: startHeld ?? 'blade',
+      ...(startWeapon !== undefined ? { startWeapon } : {}),
       weapons: [...weapons],
       powers: [...powers],
       tags: [],
@@ -938,7 +951,7 @@ export class MetaManager {
       weaponDefinitions.get(id.slice('weapon:'.length))?.source === 'drop'
     )
       throw new Error(copy.dropOnly);
-    if (!def || !isAvailableUnlock(id))
+    if (!def || !isWorkshopOffer(id, this.current.unlocks))
       throw new Error(format(copy.unknownUnlock, { id }));
     if (this.isUnlocked(id)) throw new Error(copy.unlocked);
     if (
@@ -1032,7 +1045,7 @@ export class MetaManager {
       this.current.savedBuilds?.filter((row) => row.id !== slot) ?? [];
   }
 
-  setLoadout(choice: LoadoutChoiceInput): void {
+  setLoadout(choice: LoadoutChoiceInput & StartChoice): void {
     if (
       !isAvailableBlade(choice.blade) ||
       !this.isUnlocked(`blade:${choice.blade}`)
@@ -1094,6 +1107,10 @@ export class MetaManager {
       if (id && (!item || !this.hasAchievement(item.achievement)))
         throw new Error(workshopLabels.errors.skinUnavailable);
     this.current.loadout = {
+      ...(choice.startHeld ? { startHeld: choice.startHeld } : {}),
+      ...(choice.startWeapon && choice.weapons.includes(choice.startWeapon)
+        ? { startWeapon: choice.startWeapon }
+        : {}),
       bladeSkin,
       weaponNeon,
       cores,

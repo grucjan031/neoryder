@@ -13,16 +13,27 @@ import {
 const count = z.number().int().min(0);
 const ids = z.array(z.string().min(1));
 
-export const loadoutChoiceSchema = z.object({
-  blade: z.string().min(1),
-  bladeSkin: z.string().default(''),
-  weaponNeon: z.string().default(''),
-  weapons: ids.min(1).max(3),
-  powers: ids.min(1).max(2),
-  skins: z.record(z.string(), z.string()).default({}),
-  cores: coreSlotsSchema,
-  modules: z.record(z.string().min(1), ids).default({}),
-});
+export const loadoutChoiceSchema = z
+  .object({
+    blade: z.string().min(1),
+    bladeSkin: z.string().default(''),
+    weaponNeon: z.string().default(''),
+    weapons: ids.min(1).max(3),
+    startHeld: z.enum(['blade', 'gun']).optional(),
+    startWeapon: z.string().optional(),
+    powers: ids.min(1).max(2),
+    skins: z.record(z.string(), z.string()).default({}),
+    cores: coreSlotsSchema,
+    modules: z.record(z.string().min(1), ids).default({}),
+  })
+  .refine(
+    ({ startWeapon, weapons }) =>
+      startWeapon === undefined || weapons.includes(startWeapon),
+    {
+      path: ['startWeapon'],
+      message: 'Broń startowa musi należeć do listy weapons tego zestawu.',
+    },
+  );
 
 export const runRewardsSchema = z.object({
   xp: count,

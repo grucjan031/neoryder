@@ -134,6 +134,5 @@ Zasada: zadania spoza bieżącej fazy trafiają tutaj, nie do kodu. Przegląd na
 
 | Pomysł | Dlaczego odłożone |
 | --- | --- |
-| Preset `resonancePistolero` startuje z Rozpraszaczem (slot 2), nie z Pistoletem | Wymaga pola „broń startowa” w presecie; do decyzji przy przeglądzie buildów |
 | Dalsze perki broni (np. trzeci slot, szybsza zamiana, większy magazyn ciepła broni podręcznej) | Podwaliny są w `TALENT_PERKS`; projekt drzewka do uzgodnienia |
 | Nowe bronie w pustych kategoriach (druga strzelba, drugi karabin, pistolet maszynowy podręczny) | Wymaga modeli i danych; kategorie są gotowe w `weaponCategories.json` |

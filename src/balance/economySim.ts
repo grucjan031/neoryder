@@ -10,7 +10,7 @@ import { defaultMetaRules, MetaManager } from '../progression/meta';
 import { createStarterMetaState } from '../progression/progressionSchema';
 import { talentTrees } from '../progression/talentSchema';
 import {
-  isAvailableUnlock,
+  isWorkshopOffer,
   type UnlockDefinition,
 } from '../progression/unlocksSchema';
 import { endlessProfiles, endlessRewardRooms } from '../world/endless';
@@ -135,16 +135,17 @@ export function simulateEconomy(profile: Profile, options: Options = {}) {
     ...defaultMetaRules,
     unlocks,
   });
-  const shop = [...unlocks.values()]
-    .filter(
-      (x) => isAvailableUnlock(x.id) && (!f4 || !x.id.startsWith('skin:')),
-    )
+  const catalog = [...unlocks.values()]
+    .filter((x) => !f4 || !x.id.startsWith('skin:'))
     .sort(
       (a, b) =>
         priority(profile, a.id) - priority(profile, b.id) ||
         price(a) - price(b) ||
         a.id.localeCompare(b.id),
     );
+  const offers = (owned: readonly string[]) =>
+    catalog.filter((x) => isWorkshopOffer(x.id, owned));
+  let shop = offers(meta.state.unlocks);
   const income = {
     run: wallet(),
     story: wallet(),
@@ -181,6 +182,7 @@ export function simulateEconomy(profile: Profile, options: Options = {}) {
     let balance = meta.state;
     let blocked = '';
     while (true) {
+      shop = offers(balance.unlocks);
       const available = shop.filter(
         (x) =>
           !meta.isUnlocked(x.id) &&

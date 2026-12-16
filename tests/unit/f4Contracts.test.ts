@@ -140,11 +140,22 @@ describe('dane meta F4 przechodzą schematy', () => {
     expect(loaded.get('slot:power2')?.cost.cores).toBeGreaterThan(0);
     expect(loaded.get('power:focus')?.cost.cores).toBeGreaterThan(0);
     expect(loaded.get('blade:staffBlade')?.cost.cores).toBeGreaterThan(0);
+    const rifles = new Map([
+      ['weapon:rifle', 32],
+      ['weapon:ar19', 64],
+      ['weapon:ak94', 96],
+      ['weapon:augA9', 120],
+      ['weapon:scarX', 144],
+      ['weapon:famasF3', 168],
+    ]);
+    for (const [id, price] of rifles)
+      expect(loaded.get(id)?.cost.data).toBe(price);
     for (const unlock of loaded.values()) {
       expect(unlock.minLevel).toBeGreaterThanOrEqual(1);
       expect(unlock.minLevel).toBeLessThanOrEqual(6);
       if (unlock.cost.data !== undefined && !unlock.id.startsWith('slot:')) {
-        expect(unlock.cost.data).toBeGreaterThanOrEqual(80);
+        if (!rifles.has(unlock.id))
+          expect(unlock.cost.data).toBeGreaterThanOrEqual(80);
         expect(unlock.cost.data).toBeLessThanOrEqual(
           unlock.id.startsWith('module:')
             ? 240
@@ -193,7 +204,7 @@ describe('dane meta F4 przechodzą schematy', () => {
 
 describe('schematy odrzucają błędne przykłady', () => {
   it('unlocks: nieznane id, nieznany slot, duplikat, brak kosztu i ujemny koszt', () => {
-    const ok = { id: 'weapon:rifle', cost: { data: 80 }, minLevel: 1 };
+    const ok = { id: 'weapon:rifle', cost: { data: 32 }, minLevel: 1 };
     expect(() => loadUnlockDefinitions([ok])).not.toThrow();
     expect(() =>
       loadUnlockDefinitions([{ ...ok, id: 'weapon:nieistnieje' }]),

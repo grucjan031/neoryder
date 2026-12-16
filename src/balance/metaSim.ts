@@ -219,7 +219,7 @@ export function renderMetaSection(
   return [
     '## Meta-progres (F4)',
     '',
-    `Symulacja 5 typowych runów nowego gracza na Poziomie zagrożenia 0 (\`src/balance/metaSim.ts\`, \`tests/unit/metaBalance.test.ts\`). **Wynik: poziom ${sim.finalLevel}, ${sim.purchases} zakupów w warsztacie** (cel bramki F4: poziom 5–8, 2–4 zakupy, pierwszy run co najmniej 1 poziom, żaden run więcej niż 3 poziomy).`,
+    `Symulacja 5 typowych runów nowego gracza na Poziomie zagrożenia 0 (\`src/balance/metaSim.ts\`, \`tests/unit/metaBalance.test.ts\`). **Wynik: poziom ${sim.finalLevel}, ${sim.purchases} zakupów w warsztacie** (cel bramki F4: poziom 5–8, 2–5 zakupów, pierwszy run co najmniej 1 poziom, żaden run więcej niż 3 poziomy).`,
     '',
     'Model runu: stała ścieżka przez sektor Kurogane Arms (warstwy: walka, walka, walka, elita, sklep, elita, odpoczynek, boss). `roomsCleared` to wszystkie ukończone węzły (tak liczy `RunManager`: także sklep i odpoczynek, a przy zwycięstwie boss), więc śmierć w warstwie L daje L − 1 pokoi, a zwycięstwo 8. `elitesCleared`: 0, 1, 1, 2. Zabójstwa: 6 na pokój walki, 10 na elitę, boss 1 + 4 pomocników. `elapsedS`: suma `expectedDurationS` ukończonych pokoi. Po każdym runie gracz kupuje zachłannie talenty (najtańszy dostępny węzeł, remis: id) za wszystkie wolne punkty oraz odblokowania (najtańsze dostępne, Dane i Rdzenie), dopóki go stać.',
     '',

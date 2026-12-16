@@ -178,42 +178,42 @@
   {
     "id": "weapon:rifle",
     "cost": {
-      "data": 80
+      "data": 32
     },
     "minLevel": 1
   },
   {
     "id": "weapon:ar19",
     "cost": {
-      "data": 160
+      "data": 64
     },
     "minLevel": 2
   },
   {
     "id": "weapon:ak94",
     "cost": {
-      "data": 240
+      "data": 96
     },
     "minLevel": 3
   },
   {
     "id": "weapon:augA9",
     "cost": {
-      "data": 300
+      "data": 120
     },
     "minLevel": 4
   },
   {
     "id": "weapon:scarX",
     "cost": {
-      "data": 360
+      "data": 144
     },
     "minLevel": 5
   },
   {
     "id": "weapon:famasF3",
     "cost": {
-      "data": 420
+      "data": 168
     },
     "minLevel": 6
   },

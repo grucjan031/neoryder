@@ -40,6 +40,7 @@ export const loadoutSchema = z
       .string()
       .refine((id) => bladeDefinitions.has(id), 'Nieznane ostrze'),
     startHeld: z.enum(['blade', 'gun']).default('blade'),
+    startWeapon: z.string().optional(),
     drone: droneSelectionSchema.optional(),
     weapons: z
       .array(
@@ -70,6 +71,14 @@ export const loadoutSchema = z
     cores: coreSlotsSchema,
     modules: z.record(z.string().min(1), z.array(z.string())).optional(),
   })
+  .refine(
+    ({ startWeapon, weapons }) =>
+      startWeapon === undefined || weapons.includes(startWeapon),
+    {
+      path: ['startWeapon'],
+      message: 'Broń startowa musi należeć do listy weapons tego zestawu.',
+    },
+  )
   .transform((loadout) =>
     repairBladeLoadout(
       loadout.modules === undefined
@@ -86,6 +95,15 @@ type NormalizedLoadout = z.infer<typeof loadoutSchema>;
 export type Loadout = Omit<NormalizedLoadout, 'cores'> &
   Partial<Pick<NormalizedLoadout, 'cores'>>;
 export const savedLoadoutSchema: z.ZodType<Loadout> = loadoutSchema;
+
+export function startWeaponIndex({
+  startHeld,
+  startWeapon,
+  weapons,
+}: Loadout): number {
+  if (startHeld !== 'gun' || startWeapon === undefined) return 0;
+  return Math.max(0, weapons.indexOf(startWeapon));
+}
 
 export function loadLoadout(data: unknown): Loadout {
   return loadoutSchema.parse(data);

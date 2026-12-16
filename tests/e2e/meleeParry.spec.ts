@@ -19,10 +19,17 @@ test('parowanie wręcz: blok tuż przed ciosem Szturmowca paruje bez błędów',
     page.evaluate((n) => window.__neoryder?.query(n), name);
   const command = (text: string) =>
     page.evaluate((c) => window.__neoryder?.command(c), text);
-  await expect
-    .poll(() => query('enemies'), { timeout: LOAD_TIMEOUT })
-    .toBeGreaterThan(0);
-  await command('god');
+  // Gotowość i god w jednym evaluate: wrogowie pokoju ranią gracza już po ok. 2 s.
+  await page.waitForFunction(
+    () => {
+      const game = window.__neoryder;
+      if (!game || !(Number(game.query('enemies')) > 0)) return false;
+      game.command('god');
+      return true;
+    },
+    null,
+    { timeout: LOAD_TIMEOUT },
+  );
   await command('kill all');
   await expect.poll(() => query('enemies')).toBe(0);
   expect(await command('spawn assaulter 1')).toBe('Utworzono: 1');

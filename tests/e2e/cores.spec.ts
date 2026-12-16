@@ -65,6 +65,8 @@ test('Zakup i założenie rdzenia w warsztacie przechodzi na strzelnicę', async
   await command(page, 'meta cores 6');
   await command(page, 'hub open workshop');
   await page.locator('[data-action="tab"][data-tab="unlocks"]').click();
+  for (const id of ['slashWave', 'homingMirror'])
+    await expect(page.locator(`[data-unlock="core:${id}"]`)).toHaveCount(0);
   await page.locator('[data-key="buy:core:echo"]').click();
   await page.locator('dialog.ui-modal .ui-button--primary').click();
   // Warsztat odrzuca kolejną zmianę, dopóki trwa zapis poprzedniej.

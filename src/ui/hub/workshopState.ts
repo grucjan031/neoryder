@@ -43,7 +43,7 @@ import { adsMagnification } from '../../player/fpsCamera';
 import type { MetaManager } from '../../progression/meta';
 import { achievementDefinitions } from '../../progression/achievementsSchema';
 import {
-  isAvailableUnlock,
+  isWorkshopOffer,
   LEGACY_SLOT_UNLOCKS,
   unlockDefinitions,
 } from '../../progression/unlocksSchema';
@@ -414,7 +414,7 @@ export function unlockRows(
   const ids = [...defs.keys()];
   for (const id of unlocks)
     if (!defs.has(id) && !LEGACY_SLOT_UNLOCKS.includes(id)) ids.push(id);
-  return ids.filter(isAvailableUnlock).map((id) => {
+  return ids.filter((id) => isWorkshopOffer(id, unlocks)).map((id) => {
     const def = defs.get(id);
     const { kind, key } = splitId(id);
     const required = def?.requiresAchievement;

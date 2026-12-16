@@ -160,7 +160,7 @@ Grywalna scena `?scene=hub` (`src/scenes/hub.ts`): nieczynna stacja metra (peron
 
 Komendy konsoli (hub, run, room-test): `meta state`, `meta xp <n>`, `meta data <n>`, `meta cores <n>`, `meta unlock all`, `meta reset`, `talent <id>`, `talent reset`, `threat <n>`, `hub open <stacja>`. `query`: `meta`, `level`, `hubStation`.
 
-**Kryterium bramki F4 (testowalne):** symulacja 5 typowych runów (3 śmierci w warstwach 3–6, 2 zwycięstwa; test `tests/unit/metaBalance.test.ts`, raport w `docs/balance.md`) daje poziom 5–8 oraz 2–4 zakupy w warsztacie, a pełne drzewko statystyk mieści się w limitach z pkt 4. Odczucie „czuć progres, ale gra stawia opór” ocenia człowiek w `docs/playtest-F4.md`.
+**Kryterium bramki F4 (testowalne):** symulacja 5 typowych runów (3 śmierci w warstwach 3–6, 2 zwycięstwa; test `tests/unit/metaBalance.test.ts`, raport w `docs/balance.md`) daje poziom 5–8 oraz 2–5 zakupów w warsztacie (górna granica 4 → 5 od 2026-12-15: wariant A cen karabinów, `docs/balance-ekonomia.md`), a pełne drzewko statystyk mieści się w limitach z pkt 4. Odczucie „czuć progres, ale gra stawia opór” ocenia człowiek w `docs/playtest-F4.md`.
 
 ## Konsekwencje
 

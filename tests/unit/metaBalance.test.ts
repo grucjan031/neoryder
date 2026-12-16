@@ -28,9 +28,10 @@ describe('balans meta (F4-11)', () => {
     expect(sim.finalLevel).toBeLessThanOrEqual(8);
   });
 
-  it('po 5 runach 2–4 zakupy w warsztacie (Dane i Rdzenie)', () => {
+  // Górna granica 4 → 5: wariant A (2026-12-15) obniżył ceny sześciu karabinów ×0,4.
+  it('po 5 runach 2–5 zakupów w warsztacie (Dane i Rdzenie)', () => {
     expect(sim.purchases).toBeGreaterThanOrEqual(2);
-    expect(sim.purchases).toBeLessThanOrEqual(4);
+    expect(sim.purchases).toBeLessThanOrEqual(5);
   });
 
   it('pierwszy run (śmierć w warstwie 3) daje co najmniej 1 poziom, żaden run więcej niż 3', () => {

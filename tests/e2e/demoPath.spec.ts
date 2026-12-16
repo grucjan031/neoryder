@@ -526,7 +526,10 @@ async function tutorial(page: Page) {
   await command(page, 'tp 0 8 0 0 0');
   await step(2);
   // Krótkie naciśnięcie może wypaść między klatkami wolnego GPU; ćwiczenie
-  // jest wtedy powtarzane od pozycji startowej.
+  // jest wtedy powtarzane od pozycji startowej. Klawisz z Playwrighta dociera
+  // nawet po 0,5 s, a skok trwa 52 kroki: bez spowolnienia drugie naciśnięcie
+  // wypada po lądowaniu.
+  await command(page, 'timescale 0.2');
   await expect
     .poll(
       async () => {

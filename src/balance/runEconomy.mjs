@@ -42,9 +42,9 @@ await withBalanceModule(
     ];
     table(headers, results.map(milestone));
     lines.push(
-      `Warsztat obejmuje ${results[0].total} dostępnych pozycji z unlockDefinitions, w tym skórki i cztery rdzenie wyposażenia. Pomijam ukryte twinBlades i staffBlade. Liczę posiadane pozycje, również moduły z kart i darmowy hunter z bazą. Pełny zestaw oznacza zgodne rdzeń, broń i moduł użytkowy według droneSelectionSchema. Karabiny sklepowe to rifle, ar19, ak94, augA9, scarX i famasF3.`,
+      `Warsztat obejmuje ${results[0].total} dostępnych pozycji z unlockDefinitions, w tym skórki i rdzenie mocy. Pomijam ukryte ostrza oraz rdzenie ostrza, dopóki gracz nie odblokuje widocznego ostrza przyjmującego ulepszenia. Liczę posiadane pozycje, również moduły z kart i darmowy hunter z bazą. Pełny zestaw oznacza zgodne rdzeń, broń i moduł użytkowy według droneSelectionSchema. Karabiny sklepowe to rifle, ar19, ak94, augA9, scarX i famasF3.`,
       '',
-      `**Blokada przez styl gry.** Strzelec walczący tylko bronią palną, bez parowań, po ${fmt(last(specialist).hours)} h ma ${last(specialist).owned}/${specialist.total} pozycji i ${last(specialist).data} D oraz ${last(specialist).cores} R. Brakuje ${specialist.missing.join(', ')}. Potrzeba zwycięstwa z przewagą mocy, 150 parowań i 120 zabójstw mocami. Sama korekta cen nie wystarczy.`,
+      `**Blokada przez styl gry.** Strzelec walczący tylko bronią palną, bez parowań, po ${fmt(last(specialist).hours)} h ma ${last(specialist).owned}/${specialist.total} pozycji i ${last(specialist).data} D oraz ${last(specialist).cores} R. Brakuje ${specialist.missing.join(', ')}. Potrzeba zwycięstwa z przewagą mocy, 120 zabójstw mocami. Sama korekta cen nie wystarczy.`,
       '',
       '## Dochód i ograniczenia',
       '',
@@ -134,31 +134,11 @@ await withBalanceModule(
     );
 
     lines.push(
-      '## Propozycje do decyzji właścicieli',
+      '## Przyjęto wariant A, 2026-12-15',
       '',
-      'Warianty są niezależne. Zmieniam wyłącznie ceny w Danych na kopii unlocks.json. Koszty w Rdzeniach, ceny czterech rdzeni wyposażenia i runRewards.json pozostają bez zmian. Ten ostatni plik steruje kartami, a stawki za pokoje i zwycięstwa pochodzą z progression.json.',
+      'Po samej obniżce cen przy 77 pozycjach czas do sześciu karabinów wynosił 0,97 h dla Strzelca, 4,12 h dla Kolekcjonera i 5,17 h dla Ostrza/Mocy. Po ukryciu rdzeni ostrza profil Ostrze/Moc wcześniej przeznacza Dane na karabiny.',
       '',
-    );
-    for (const [title, description, options] of [
-      [
-        'A. Sześć karabinów do 8 h dla wszystkich',
-        'Ceny karabinów w kolejności z tabeli wyposażenia spadają z 80, 160, 240, 300, 360, 420 do 32, 64, 96, 120, 144, 168 D (×0,4). Pozostałe ceny bez zmian.',
-        { rifleScale: 0.4 },
-      ],
-      [
-        'B. Komplet warsztatu w 25–35 h i sześć karabinów Strzelca do 2 h',
-        'Karabiny kosztują 60, 120, 180, 225, 270, 315 D (×0,75). Wszystkie pozostałe ceny w Danych w unlocks.json rosną ×1,8, np. baza drona z 300 do 540 D, arc ze 140 do 252 D.',
-        { rifleScale: 0.75, shopScale: 1.8 },
-      ],
-    ]) {
-      lines.push('### ' + title, '', description, '');
-      table(
-        headers,
-        profiles.map((p) => milestone(simulateEconomy(p, options))),
-      );
-    }
-    lines.push(
-      'Wariant A ułatwia zmianę karabinu także poza profilem Strzelca. Wariant B wydłuża zbieranie wyposażenia kosztem późniejszego dostępu do drona. W obu przypadkach warto sprawdzić w grze, czy gracz po wyczerpaniu puli modułów regularnie wybiera Dane.',
+      'Tabela wyposażenia uwzględnia ceny sześciu karabinów obniżone z 80, 160, 240, 300, 360 i 420 D do 32, 64, 96, 120, 144 i 168 D. Pozostałe ceny, koszty w Rdzeniach i nagrody pozostają bez zmian.',
       '',
       '## Założenia i ograniczenia',
       '',
@@ -168,7 +148,7 @@ await withBalanceModule(
       `- Co ${s.arenaEvery} runów freeplay do fali ${s.freeplayWave} (endlessRewardRooms), po pierwszym także jedno udane wyzwanie ${s.week}. Szacunek ${s.waveS} s/falę. Sesje dodatkowe wliczają się do czasu.`,
       '- MetaManager.applyRun i claimRunRewardCard obsługują wybór po runie i freeplay. Priorytet ma brakująca broń drop, potem Dane, moduł, w końcu pierwsza pozostała karta. Brak gwarancji oferty Danych. Talenty jak w F4. Zakupy po każdej sesji, z kontrolą poziomu, osiągnięć i bazy drona.',
       '- Kolekcjoner wybiera najtańszą osiągalną pozycję według sumy D + R, przy remisie według ID. Strzelec oszczędza kolejno na karabiny, moduły broni, drona z modułami i resztę. Ostrze/Moc zaczyna od dostępnych ostrzy, mocy, slotu i rdzeni. W grupie obowiązuje reguła kolekcjonera. Pomijam pozycje z niespełnionym warunkiem.',
-      `- Kontrola F4 bez misji, kart, skórek i dodatkowych zdarzeń daje poziom ${last(f4).level} i ${f4.rows.flatMap((x) => x.bought).length} zakupy. Pełny scenariusz od pierwszego runu dolicza karty i aktywności, więc jego pierwszych pięć runów ma inny budżet.`,
+      `- Kontrola F4 bez misji, kart, skórek i dodatkowych zdarzeń daje poziom ${last(f4).level}. Liczba zakupów wynosi ${f4.rows.flatMap((x) => x.bought).length} i przekracza dawny cel 2–4. Pełny scenariusz od pierwszego runu dolicza karty i aktywności, więc jego pierwszych pięć runów ma inny budżet.`,
     );
     await writeFormatted('docs/balance-ekonomia.md', lines.join('\n') + '\n');
     console.log(lines.slice(6, 11).join('\n'));
