@@ -140,19 +140,24 @@ describe('dane meta F4 przechodzą schematy', () => {
     expect(loaded.get('slot:power2')?.cost.cores).toBeGreaterThan(0);
     expect(loaded.get('power:focus')?.cost.cores).toBeGreaterThan(0);
     expect(loaded.get('blade:staffBlade')?.cost.cores).toBeGreaterThan(0);
-    const rifles = new Map([
-      ['weapon:rifle', 32],
-      ['weapon:ar19', 64],
-      ['weapon:ak94', 96],
-      ['weapon:augA9', 120],
-      ['weapon:scarX', 144],
-      ['weapon:famasF3', 168],
+    const rifles = new Map<string, [number, number]>([
+      ['weapon:rifle', [32, 1]],
+      ['weapon:ar19', [64, 3]],
+      ['weapon:ak94', [96, 5]],
+      ['weapon:augA9', [120, 7]],
+      ['weapon:scarX', [144, 9]],
+      ['weapon:famasF3', [168, 11]],
     ]);
-    for (const [id, price] of rifles)
-      expect(loaded.get(id)?.cost.data).toBe(price);
+    // Poziomy karabinów rozkładają zakupy w czasie (docs/balance-ekonomia.md).
+    for (const [id, [price, level]] of rifles)
+      expect(loaded.get(id)).toMatchObject({
+        cost: { data: price },
+        minLevel: level,
+      });
     for (const unlock of loaded.values()) {
       expect(unlock.minLevel).toBeGreaterThanOrEqual(1);
-      expect(unlock.minLevel).toBeLessThanOrEqual(6);
+      if (!rifles.has(unlock.id))
+        expect(unlock.minLevel).toBeLessThanOrEqual(6);
       if (unlock.cost.data !== undefined && !unlock.id.startsWith('slot:')) {
         if (!rifles.has(unlock.id))
           expect(unlock.cost.data).toBeGreaterThanOrEqual(80);

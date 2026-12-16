@@ -6,13 +6,13 @@ Raport generuje `npm run balance:economy`. Wszystkie czasy oznaczają godziny ak
 
 | Profil      | 1. karabin | 6 karabinów |  Dron | Pełny zestaw drona |  50% |  100% |
 | ----------- | ---------: | ----------: | ----: | -----------------: | ---: | ----: |
-| Strzelec    |       0,13 |        0,97 |  5,20 |               5,95 | 5,55 | 15,18 |
-| Kolekcjoner |       0,13 |        4,12 | 10,51 |              11,66 | 4,34 | 14,80 |
-| Ostrze/Moc  |       1,52 |        4,70 | 10,51 |              11,66 | 4,34 | 14,80 |
+| Strzelec    |       0,13 |        2,40 |  5,55 |               6,18 | 5,55 | 15,58 |
+| Kolekcjoner |       0,13 |        4,12 | 10,50 |              11,66 | 4,34 | 14,80 |
+| Ostrze/Moc  |       1,52 |        4,70 | 10,50 |              11,66 | 4,34 | 14,80 |
 
 Warsztat obejmuje 75 dostępnych pozycji z unlockDefinitions, w tym skórki i rdzenie mocy. Pomijam ukryte ostrza oraz rdzenie ostrza, dopóki gracz nie odblokuje widocznego ostrza przyjmującego ulepszenia. Liczę posiadane pozycje, również moduły z kart i darmowy hunter z bazą. Pełny zestaw oznacza zgodne rdzeń, broń i moduł użytkowy według droneSelectionSchema. Karabiny sklepowe to rifle, ar19, ak94, augA9, scarX i famasF3.
 
-**Blokada przez styl gry.** Strzelec walczący tylko bronią palną, bez parowań, po 38,55 h ma 73/75 pozycji i 12732 D oraz 471 R. Brakuje power:focus, core:feedbackLoop. Potrzeba zwycięstwa z przewagą mocy, 120 zabójstw mocami. Sama korekta cen nie wystarczy.
+**Blokada przez styl gry.** Strzelec walczący tylko bronią palną, bez parowań, po 38,55 h ma 73/75 pozycji i 12682 D oraz 463 R. Brakuje power:focus, core:feedbackLoop. Potrzeba zwycięstwa z przewagą mocy, 120 zabójstw mocami. Sama korekta cen nie wystarczy.
 
 ## Dochód i ograniczenia
 
@@ -20,9 +20,9 @@ Dochód brutto na godzinę obejmuje cały horyzont. Wydatki i zapas przy 100% po
 
 | Profil      |  Czas |    D/h |   R/h | Wydano D / R | Zapas przy 100% D / R | Brak D | Brak R |
 | ----------- | ----: | -----: | ----: | -----------: | --------------------: | -----: | -----: |
-| Strzelec    | 38,55 | 565,64 | 13,41 |    9234 / 59 |              62 / 191 |     89 |      0 |
-| Kolekcjoner | 38,55 | 558,63 | 13,41 |    8754 / 65 |              59 / 180 |     86 |      1 |
-| Ostrze/Moc  | 38,55 | 558,63 | 13,41 |    8774 / 59 |              39 / 186 |     86 |      1 |
+| Strzelec    | 38,55 | 569,16 | 13,41 |    9474 / 65 |             115 / 190 |     91 |      0 |
+| Kolekcjoner | 38,55 | 558,66 | 13,41 |    8754 / 65 |              59 / 180 |     86 |      1 |
+| Ostrze/Moc  | 38,55 | 558,66 | 13,41 |    8774 / 59 |              39 / 186 |     86 |      1 |
 
 Najczęściej brakuje Danych. Rdzenie gromadzą się już przed skompletowaniem warsztatu. Po 100% obie waluty rosną bez kolejnych zakupów w tym katalogu. Inne wydatki, np. na sojuszników, są poza modelem.
 
@@ -32,16 +32,16 @@ Komórki podają D / R i liczbę posiadanych pozycji po ostatniej sesji zakończ
 
 | Godzina |         Strzelec |      Kolekcjoner |       Ostrze/Moc |
 | ------- | ---------------: | ---------------: | ---------------: |
-| 1       |      18 / 20 (8) |      50 / 9 (11) |     162 / 12 (7) |
-| 2       |     97 / 53 (14) |     59 / 37 (19) |     69 / 25 (17) |
+| 1       |      50 / 20 (8) |      50 / 9 (11) |     162 / 12 (7) |
+| 2       |    105 / 53 (14) |     59 / 37 (19) |     69 / 25 (17) |
 | 5       |    18 / 115 (35) |    168 / 85 (42) |     48 / 73 (42) |
-| 8       |   205 / 174 (48) |     0 / 132 (58) |   160 / 120 (57) |
-| 10      |    65 / 167 (62) |    65 / 136 (62) |   215 / 142 (61) |
-| 15      |   119 / 186 (74) |    69 / 180 (75) |    49 / 186 (75) |
-| 20      |  2340 / 241 (75) |  2550 / 235 (75) |  2530 / 241 (75) |
-| 25      |  5154 / 300 (75) |  5364 / 294 (75) |  5344 / 300 (75) |
-| 30      |  7832 / 354 (75) |  8042 / 348 (75) |  8022 / 354 (75) |
-| Koniec  | 12572 / 458 (75) | 12782 / 452 (75) | 12762 / 458 (75) |
+| 8       |    55 / 168 (48) |     0 / 132 (58) |   160 / 120 (57) |
+| 10      |   100 / 161 (60) |    65 / 136 (62) |   215 / 142 (61) |
+| 15      |   209 / 186 (73) |    69 / 180 (75) |    49 / 186 (75) |
+| 20      |  2235 / 235 (75) |  2550 / 235 (75) |  2530 / 241 (75) |
+| 25      |  5049 / 294 (75) |  5364 / 294 (75) |  5344 / 300 (75) |
+| 30      |  7727 / 348 (75) |  8042 / 348 (75) |  8022 / 354 (75) |
+| Koniec  | 12467 / 452 (75) | 12782 / 452 (75) | 12762 / 458 (75) |
 
 ### Udział źródeł dochodu
 
@@ -49,18 +49,18 @@ Każda komórka podaje kwotę i udział w przychodzie danej waluty. Nagrody za p
 
 | Źródło          |     Strzelec D |   Strzelec R |  Kolekcjoner D | Kolekcjoner R |   Ostrze/Moc D | Ostrze/Moc R |
 | --------------- | -------------: | -----------: | -------------: | ------------: | -------------: | -----------: |
-| Runy            | 10287 (47,18%) | 406 (78,53%) | 10287 (47,77%) |  406 (78,53%) | 10287 (47,77%) | 406 (78,53%) |
-| Misje fabularne |  3124 (14,33%) |  95 (18,38%) |  3124 (14,51%) |   95 (18,38%) |  3124 (14,51%) |  95 (18,38%) |
+| Runy            | 10287 (46,88%) | 406 (78,53%) | 10287 (47,77%) |  406 (78,53%) | 10287 (47,77%) | 406 (78,53%) |
+| Misje fabularne |  3124 (14,24%) |  95 (18,38%) |  3124 (14,51%) |   95 (18,38%) |  3124 (14,51%) |  95 (18,38%) |
 | Misje poboczne  |    195 (0,89%) |    2 (0,39%) |    195 (0,91%) |     2 (0,39%) |    195 (0,91%) |    2 (0,39%) |
-| 1 z 3           |  7695 (35,29%) |    0 (0,00%) |  7425 (34,48%) |     0 (0,00%) |  7425 (34,48%) |    0 (0,00%) |
+| 1 z 3           |  7830 (35,69%) |    0 (0,00%) |  7425 (34,48%) |     0 (0,00%) |  7425 (34,48%) |    0 (0,00%) |
 | Medale          |    140 (0,64%) |    0 (0,00%) |    140 (0,65%) |     0 (0,00%) |    140 (0,65%) |    0 (0,00%) |
-| Osiągnięcia     |    185 (0,85%) |   12 (2,32%) |    185 (0,86%) |    12 (2,32%) |    185 (0,86%) |   12 (2,32%) |
-| Tydzień         |     60 (0,28%) |    2 (0,39%) |     60 (0,28%) |     2 (0,39%) |     60 (0,28%) |    2 (0,39%) |
+| Osiągnięcia     |    185 (0,84%) |   12 (2,32%) |    185 (0,86%) |    12 (2,32%) |    185 (0,86%) |   12 (2,32%) |
+| Tydzień         |     60 (0,27%) |    2 (0,39%) |     60 (0,28%) |     2 (0,39%) |     60 (0,28%) |    2 (0,39%) |
 | Freeplay        |    120 (0,55%) |    0 (0,00%) |    120 (0,56%) |     0 (0,00%) |    120 (0,56%) |    0 (0,00%) |
 
 | Wybrane karty | Broń | Dane | Moduł |  XP | Fragment |
 | ------------- | ---: | ---: | ----: | --: | -------: |
-| Strzelec      |    4 |  106 |    15 |   0 |        7 |
+| Strzelec      |    4 |  108 |    14 |   0 |        6 |
 | Kolekcjoner   |    4 |  103 |    18 |   0 |        7 |
 | Ostrze/Moc    |    4 |  103 |    18 |   0 |        7 |
 
@@ -69,6 +69,10 @@ Każda komórka podaje kwotę i udział w przychodzie danej waluty. Nagrody za p
 Po samej obniżce cen przy 77 pozycjach czas do sześciu karabinów wynosił 0,97 h dla Strzelca, 4,12 h dla Kolekcjonera i 5,17 h dla Ostrza/Mocy. Po ukryciu rdzeni ostrza profil Ostrze/Moc wcześniej przeznacza Dane na karabiny.
 
 Tabela wyposażenia uwzględnia ceny sześciu karabinów obniżone z 80, 160, 240, 300, 360 i 420 D do 32, 64, 96, 120, 144 i 168 D. Pozostałe ceny, koszty w Rdzeniach i nagrody pozostają bez zmian.
+
+## Poziomy karabinów, 2026-12-16
+
+Przy poziomach 1–6 Strzelec kupował dwa karabiny po pierwszej sesji, a komplet miał po 0,97 h. Wymagane poziomy to teraz 1, 3, 5, 7, 9 i 11, ceny bez zmian. Poziom rośnie tak samo w każdym profilu, dlatego próg hamuje tylko gracza, który wydaje wszystko na karabiny. Kolekcjoner i Ostrze/Moc kończą komplet w tym samym czasie co wcześniej.
 
 ## Założenia i ograniczenia
 
