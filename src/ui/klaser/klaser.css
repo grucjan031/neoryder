@@ -111,11 +111,14 @@
   pointer-events: none;
 }
 .klaser[data-phase='opening'] .klaser__cover {
-  animation:
-    klaser-cover calc(0.8s * var(--k, 1)) calc(0.2s * var(--k, 1))
-      cubic-bezier(0.6, 0.05, 0.25, 1) both,
-    klaser-cover-fade calc(0.2s * var(--k, 1)) calc(1.2s * var(--k, 1)) ease-out
-      forwards;
+  animation: klaser-cover calc(0.8s * var(--k, 1)) calc(0.2s * var(--k, 1))
+    cubic-bezier(0.6, 0.05, 0.25, 1) both;
+}
+/* Wygaszanie na stronach, nie na okładce: opacity na rodzicu spłaszcza preserve-3d
+   i odsłania lustrzany przód. */
+.klaser[data-phase='opening'] .klaser__cover-face {
+  animation: klaser-cover-fade calc(0.2s * var(--k, 1)) calc(1.2s * var(--k, 1))
+    ease-out forwards;
 }
 .klaser:not([data-phase='closed'], [data-phase='opening']) .klaser__cover {
   display: none;
