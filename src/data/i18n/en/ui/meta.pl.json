@@ -25,6 +25,14 @@
       "trophies": {
         "title": "Trophy wall",
         "description": "Keepsakes from defeated bosses, medals and side jobs."
+      },
+      "equipment": {
+        "title": "Armory",
+        "description": "This rack will hold armor and gear. Mira is still fitting the clamps."
+      },
+      "upgrades": {
+        "title": "Kamienna model",
+        "description": "Plans for expanding the hideout. Wolan marks what gets repaired first."
       }
     },
     "placeholder": "Temporary screen. The full station will be available in a future update.",

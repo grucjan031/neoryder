@@ -470,6 +470,15 @@
     "tint": "#4b5362",
     "texture": "met_vault_concrete"
   },
+  "kz_wet_floor": {
+    "scale": 0.4,
+    "roughness": 0.45,
+    "metalness": 0.1,
+    "bump": 0.35,
+    "wetness": 1,
+    "tint": "#5a5c70",
+    "texture": "blm_floor_wet"
+  },
   "met_ballast": {
     "scale": 0.4,
     "roughness": 0.95,

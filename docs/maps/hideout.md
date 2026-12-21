@@ -336,3 +336,20 @@ i `audit-xii-4/` (po), 45 kadrów FPP.
   wychodziły prawie czarne. `hemiIntensity` bez zmian (2,6). Lampy pomieszczeń mają większy zasięg, do 2,4 natężenia.
 - **QA:** `npm run map:qa -- hideout` działa i pilnuje kryjówki w `mapQa.test.ts` (0 błędów). Trzy ostrzeżenia zostają
   świadomie: łódź w zalanym tunelu poza obszarem gry oraz dwie rampy, których dolny koniec jest wpuszczony w posadzkę.
+
+### 9.8 Runda 10: cel 9/10 (21 XII 2026)
+
+Użytkownik zgodził się na jasność ponad 2,6 i cieńszy kontur, ale tylko w kryjówce. Zrzuty: `artifacts/maps/hideout/r10-before/`
+(przed) i `r10-final/` (po).
+
+- **Woda na torach:** kwadratowa płyta zniknęła. Przed M15 na torze T2 leży płytkie rozlewisko z nieregularnym brzegiem
+  między szynami (y −1,42). Po M15 zastępuje je tafla na całą nieckę (y −0,68, wcześniej −0,12, przez co cięła skład).
+  Odbicia pokazują prawdziwą halę (`reflectBox`).
+- **Kontur i światło:** blok `look` w motywie, `hemiIntensity` 4,6, światła sal do 18; światło otoczenia ciepłe z góry, chłodne z dołu (granatowe sklepienie).
+- **Hala:** szyld „KAMIENNA” z zegarem na wprost spawnu, girlandy lampionów, mozaika przy ognisku, mural 15 × 5 m
+  nad zachodnimi tunelami, łódka serwisowa. Rozmieszczenie: `tools/hub/hideout/_heroes.mjs`.
+- **Sale:** turbogenerator (rozdzielnia), kabina nagraniowa (radio), rdzeń (serwerownia), wyspa handlowa (targ, zamiast
+  dwóch przednich straganów), scena z pianinem (bar), zielona okładzina i lampiony (jadłodajnia), dywany.
+- **Tablica misji:** krzyżyk po M06 przekreśla tylko wiersz Odlewni, a napisy końca kampanii nie nachodzą na tablicę.
+- **M15:** poziom misji kopiuje kryjówkę. Po każdej zmianie układu uruchom
+  `node tools/levels/buildM15.mjs --level` (bez flagi generator nadpisuje też ręcznie strojoną misję i fale).

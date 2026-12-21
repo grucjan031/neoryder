@@ -6,136 +6,57 @@
       "label": "WORKSHOP"
     },
     {
-      "id": "missions",
-      "label": "MISSIONS"
+      "id": "equipment",
+      "label": "GEAR"
+    },
+    {
+      "id": "upgrades",
+      "label": "UPGRADES"
     },
     {
       "id": "talents",
       "label": "TALENTS"
     },
     {
-      "id": "arena",
-      "label": "TRAINING GROUND"
-    },
-    {
       "id": "trophies",
       "label": "TROPHIES"
+    },
+    {
+      "id": "missions",
+      "label": "MISSIONS"
+    },
+    {
+      "id": "arena",
+      "label": "TRAINING GROUND"
     }
   ],
   "neonTexts": [
     {
-      "text": "BULWAR — BLACKOUT"
-    },
-    {
-      "text": "CHOIR: 3 DAYS"
-    },
-    {
-      "text": "TRAINING GROUND"
-    },
-    {
       "text": "KAMIENNA"
-    },
-    {
-      "text": "KAMIENNA"
-    },
-    {
-      "text": "KAMIENNA"
-    },
-    {
-      "text": "KAMIENNA"
-    },
-    {
-      "text": "KAMIENNA"
-    },
-    {
-      "text": "KAMIENNA"
-    },
-    {
-      "text": "KAMIENNA"
-    },
-    {
-      "text": "KAMIENNA"
-    },
-    {
-      "text": "PLATFORM 1"
-    },
-    {
-      "text": "PLATFORM 2"
-    },
-    {
-      "text": "PLATFORM 1"
-    },
-    {
-      "text": "PLATFORM 2"
-    },
-    {
-      "text": "CANTEEN · QUARTERS"
-    },
-    {
-      "text": "ISKRA RADIO"
-    },
-    {
-      "text": "SWITCH ROOM"
-    },
-    {
-      "text": "MARKET"
     },
     {
       "text": "LAST TRAIN BAR"
     },
     {
-      "text": "SERVER ROOM"
-    },
-    {
-      "text": "STAIRS · EXIT"
-    },
-    {
-      "text": "KAMIENNA"
-    },
-    {
-      "text": "KAMIENNA"
-    },
-    {
-      "text": "CANTEEN"
+      "text": "LAST TRAIN BAR"
     },
     {
       "text": "ON AIR"
     },
     {
-      "text": "RADIO ISKRA"
-    },
-    {
-      "text": "LAST TRAIN BAR"
-    },
-    {
-      "text": "TICKETS"
-    },
-    {
-      "text": "MARKET"
-    },
-    {
-      "text": "LAST TRAIN"
-    },
-    {
       "text": "COME BACK TO US"
-    },
-    {
-      "text": "NIECKA: MASTS SILENT"
-    },
-    {
-      "text": "EXIT — CLOSED"
-    },
-    {
-      "text": "DANGER! 15 kV"
     },
     {
       "text": "FOUNDRIES CROSSED OUT"
     },
     {
-      "text": "RYS THE CAT RULES THE STATION"
+      "text": "RAIDS · WAREHOUSE 9"
     },
     {
-      "text": "WHO IS MISSING?"
+      "text": "AIRLOCK → THREE WINGS"
+    },
+    {
+      "text": "MEZZANINE · QUIET"
     },
     {
       "text": "BOARD EMPTY"
@@ -144,16 +65,7 @@
       "text": "Campaign complete — freeplay coming soon"
     },
     {
-      "text": "RAIDS · WAREHOUSE 9"
-    },
-    {
       "text": "WIRSKA’S CARD · ACCESS"
-    },
-    {
-      "text": "TYMON’S CONTRACT"
-    },
-    {
-      "text": "WAREHOUSE · SZRON HAS THE KEY"
     },
     {
       "text": "K-0 · LOCAL COPY"
@@ -162,16 +74,19 @@
       "text": "ORBIS · FREEZE FRAME"
     },
     {
-      "text": "AIRLOCK → THREE WINGS"
+      "text": "CHOIR: 3 DAYS"
+    },
+    {
+      "text": "BULWAR — BLACKOUT"
+    },
+    {
+      "text": "TYMON’S CONTRACT"
+    },
+    {
+      "text": "WAREHOUSE · SZRON HAS THE KEY"
     },
     {
       "text": "DUTY ROOM · UNTIL DAWN"
-    },
-    {
-      "text": "MEZZANINE · QUIET"
-    },
-    {
-      "text": "LAST TRAIN"
     }
   ],
   "props": [
@@ -215,79 +130,35 @@
   "zones": [
     {
       "id": "hall",
-      "label": "Platform Hall"
+      "label": "Kamienna Hall"
+    },
+    {
+      "id": "forge",
+      "label": "The Forge"
+    },
+    {
+      "id": "lock",
+      "label": "Trophy Airlock"
     },
     {
       "id": "platform_n",
       "label": "Platform 1"
     },
     {
-      "id": "gallery_n",
-      "label": "North Gallery"
-    },
-    {
-      "id": "training",
-      "label": "Training"
-    },
-    {
       "id": "tracks",
-      "label": "Tracks"
+      "label": "Canal"
     },
     {
       "id": "platform_s",
       "label": "Platform 2"
     },
     {
+      "id": "mezzanine",
+      "label": "Mezzanine"
+    },
+    {
       "id": "gallery_s",
-      "label": "South Gallery"
-    },
-    {
-      "id": "footbridge",
-      "label": "Footbridge"
-    },
-    {
-      "id": "wagon",
-      "label": "Mira’s Railcar"
-    },
-    {
-      "id": "portal_w",
-      "label": "Barricade"
-    },
-    {
-      "id": "portal_e",
-      "label": "Training Tunnel"
-    },
-    {
-      "id": "corridor",
-      "label": "Service Corridor"
-    },
-    {
-      "id": "toilet",
-      "label": "Old Restroom"
-    },
-    {
-      "id": "canteen",
-      "label": "Canteen"
-    },
-    {
-      "id": "quarters",
-      "label": "Quarters"
-    },
-    {
-      "id": "radio",
-      "label": "Iskra Radio"
-    },
-    {
-      "id": "power",
-      "label": "Switch Room"
-    },
-    {
-      "id": "market",
-      "label": "Market"
-    },
-    {
-      "id": "gates",
-      "label": "Ticket Gates"
+      "label": "Footbridge Landing"
     },
     {
       "id": "bar",
@@ -295,24 +166,22 @@
     },
     {
       "id": "server",
-      "label": "Server Room"
+      "label": "Server Room & Radio"
     },
     {
-      "id": "escalators",
-      "label": "Escalators"
+      "id": "power",
+      "label": "Pumps"
     },
     {
       "id": "memorial",
       "label": "Wall of the Missing"
+    },
+    {
+      "id": "portal_e",
+      "label": "Training Tunnel"
     }
   ],
   "setPieces": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
     {
       "rows": [
         "M01 MASTS        PLATFORM 1",
@@ -320,6 +189,10 @@
         "M06 FOUNDRY      PLATFORM 1",
         "DEPOT            CANCELLED"
       ]
-    }
+    },
+    null,
+    null,
+    null,
+    null
   ]
 }

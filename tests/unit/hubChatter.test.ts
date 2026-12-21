@@ -1,8 +1,10 @@
-import { expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { EventBus } from '../../src/core/events';
 import { tuning } from '../../src/core/tuning';
 import { HubChatter } from '../../src/world/hubChatter';
 import type { ChatterLine } from '../../src/world/hubChatter';
+import { NpcDialogue } from '../../src/world/hubNpcs';
+import type { NpcConversation } from '../../src/world/hubNpcs';
 import { lifeTexts } from '../fixtures/hubLife';
 
 const player = { x: 0, y: 0, z: 0 };
@@ -177,4 +179,53 @@ it('pojedyncze powitanie pomija promień, emituje zdarzenie, wygasa i podlega bl
   chatter.say(line);
   chatter.step(0.1, far, true);
   expect(chatter.line).toBeNull();
+});
+
+const conv = (id: string, npcs: string[], text = 'abc'): NpcConversation => ({
+  id,
+  npcs,
+  lines: npcs.map((npc) => ({ npc, text })),
+});
+
+describe('rozmowy NPC bez zapętlania', () => {
+  const t = {
+    ...tuning.hub,
+    chatterLineBaseS: 1,
+    chatterLineCharS: 0,
+    chatterGapS: 0.5,
+    chatterCooldownS: 3,
+    chatterGroupGapS: 1,
+  };
+  const positions = new Map([
+    ['a', { x: 0, y: 0, z: 0 }],
+    ['b', { x: 1, y: 0, z: 0 }],
+  ]);
+  const player = { x: 0, y: 0, z: 0 };
+  const run = (chatter: HubChatter, seconds: number) => {
+    const heard: string[] = [];
+    for (let s = 0; s < seconds; s += 0.1) {
+      chatter.step(0.1, player, false);
+      const id = chatter.activeId;
+      if (id && heard.at(-1) !== id) heard.push(id);
+    }
+    return heard;
+  };
+
+  it('grupa przechodzi przez wszystkie tematy, zanim powtórzy pierwszy', () => {
+    const chatter = new HubChatter(
+      [conv('one', ['a', 'b']), conv('two', ['a', 'b']), conv('three', ['a'])],
+      positions,
+      t,
+    );
+    const heard = run(chatter, 40);
+    expect(heard.slice(0, 3).sort()).toEqual(['one', 'three', 'two']);
+    expect(new Set(heard.slice(0, 3)).size).toBe(3);
+  });
+
+  it('rozmowa z graczem zaczyna od wylosowanej kwestii', () => {
+    const texts = [{ id: 'x', name: 'X', role: 'r', lines: ['1', '2', '3'] }];
+    const dialogue = new NpcDialogue(texts, () => 2);
+    expect(dialogue.talk('x')?.line).toBe('3');
+    expect(dialogue.talk('x')?.line).toBe('1');
+  });
 });

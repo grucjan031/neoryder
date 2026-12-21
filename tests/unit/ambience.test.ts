@@ -331,7 +331,7 @@ describe('pejzaż dźwiękowy Węzła Kamienna', () => {
 
   it('każde źródło leży w obrysie stacji, ma profil i sensowny zasięg', () => {
     for (const s of sources) {
-      expect(s.position.x).toBeGreaterThanOrEqual(-46);
+      expect(s.position.x).toBeGreaterThanOrEqual(-50);
       expect(s.position.x).toBeLessThanOrEqual(46);
       expect(s.position.z).toBeGreaterThanOrEqual(-32);
       expect(s.position.z).toBeLessThanOrEqual(34);
@@ -339,21 +339,22 @@ describe('pejzaż dźwiękowy Węzła Kamienna', () => {
     }
   });
 
-  it('strefy mają swoje źródła: portale, tor T2, szyb, targ, bar, serwerownia, radio, jadłodajnia', () => {
-    expect(inside('portal_w', 'wind')).toBe(true);
-    expect(inside('portal_e', 'wind')).toBe(true);
-    expect(inside('portal_e', 'rumble')).toBe(true);
-    expect(inside('tracks', 'water')).toBe(true);
-    expect(inside('escalators', 'generator')).toBe(true);
-    expect(inside('escalators', 'rain')).toBe(true);
-    expect(inside('market', 'crowd')).toBe(true);
-    expect(inside('bar', 'jukebox')).toBe(true);
-    expect(inside('bar', 'crowd')).toBe(true);
-    expect(inside('server', 'generator')).toBe(true);
-    expect(inside('radio', 'radio')).toBe(true);
-    expect(inside('power', 'generator')).toBe(true);
-    expect(inside('canteen', 'cooking')).toBe(true);
-    expect(inside('hall', 'wind')).toBe(true);
+  it('strefy mają swoje źródła: tunel, kanał, Kuźnia, bar z kuchnią, serwerownia z radiem, pompy', () => {
+    for (const [id, kind] of [
+      ['portal_e', 'wind'],
+      ['portal_e', 'rumble'],
+      ['tracks', 'water'],
+      ['forge', 'generator'],
+      ['platform_n', 'crowd'],
+      ['bar', 'jukebox'],
+      ['bar', 'crowd'],
+      ['bar', 'cooking'],
+      ['server', 'generator'],
+      ['server', 'radio'],
+      ['power', 'generator'],
+      ['hall', 'wind'],
+    ] as const)
+      expect(inside(id, kind), `${id}: ${kind}`).toBe(true);
   });
 
   it('woda zalanego toru leży nad taflą, a ognisko i bar są w swoich strefach', () => {
@@ -383,12 +384,12 @@ describe('pejzaż dźwiękowy Węzła Kamienna', () => {
       c.audio.activeAmbience
         .filter((a) => a.kind === 'rumble')
         .map((a) => a.gain);
-    const near = { x: 41, y: 1.5, z: 0 };
+    const near = { x: 30, y: 1.5, z: 0 };
     c.listener.position = { ...near };
     sc.render(0.5);
     expect(gains()).toEqual([]);
     ctx.bus.emit('hideout_train_light_started', {
-      point: { x: 43, y: 1, z: -3.5 },
+      point: { x: 31, y: 1, z: -3.5 },
       durationS: 2,
     });
     for (let i = 0; i < 60; i++) sc.step(1 / 60, near);

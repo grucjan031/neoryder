@@ -35,14 +35,16 @@ export interface StationMarkerDef {
 
 const CANVAS_W = 512;
 const CANVAS_H = 176;
-const SPRITE_W_M = 4.6;
+const SPRITE_W_M = 3.1;
+/** Najszerszy napis w teksturze (px): dłuższe etykiety dostają mniejszy krój, żeby poświata się nie ucinała. */
+const LABEL_MAX_PX = 430;
 /** Wysokość napisu nad górą obiektu stacji (m) i minimalna wysokość nad podłogą. */
-const LIFT_M = 1.5;
-const MIN_HEIGHT_M = 3.3;
+const LIFT_M = 0.7;
+const MIN_HEIGHT_M = 2.9;
 /** Pierścień strefy wygasa do tego poziomu, gdy gracz jest przy stacji (wtedy działa podpowiedź klawisza). */
 const NEAR_OPACITY = 0.3;
 const RING_INDEX = 2;
-const FADE_START_M = 2.5;
+const FADE_START_M = 7;
 const FADE_LENGTH_M = 6;
 
 const smooth = (t: number): number => {
@@ -60,10 +62,17 @@ function labelTexture(text: string, color: string): CanvasTexture | null {
   if (!context) return null;
   context.textAlign = 'center';
   context.textBaseline = 'middle';
-  context.font = '700 92px Rajdhani, "Segoe UI", sans-serif';
+  const font = (px: number): string =>
+    `700 ${px}px Rajdhani, "Segoe UI", sans-serif`;
+  context.font = font(92);
+  context.font = font(
+    Math.floor(
+      92 * Math.min(1, LABEL_MAX_PX / context.measureText(text).width),
+    ),
+  );
   context.lineJoin = 'round';
   context.shadowColor = color;
-  context.shadowBlur = 34;
+  context.shadowBlur = 22;
   context.fillStyle = color;
   context.fillText(text, CANVAS_W / 2, 64);
   context.shadowBlur = 14;
@@ -103,8 +112,7 @@ interface Marker {
 /**
  * Pływające, świecące znaczniki nad stacjami kryjówki (misje, talenty, warsztat, poligon):
  * napis z etykiety stacji (`label` z układu kryjówki, ten sam, który pokazuje podpowiedź
- * interakcji), słup światła od podłogi i pierścień strefy. Widoczne z daleka także zza
- * przeszkód; przy stacji wygasają, bo wtedy gracz widzi podpowiedź klawisza.
+ * interakcji), słup światła od podłogi i pierścień strefy. Ściany je zasłaniają; przy stacji wygasają, bo wtedy gracz widzi podpowiedź klawisza.
  */
 export class HubStationMarkers {
   readonly root = new Group();
@@ -131,7 +139,6 @@ export class HubStationMarkers {
         map: texture,
         color: texture ? 0xffffff : color,
         transparent: true,
-        depthTest: false,
         depthWrite: false,
         toneMapped: false,
         fog: false,
@@ -158,7 +165,7 @@ export class HubStationMarkers {
         this.resources.push(material);
         return material;
       };
-      const beamMaterial = glow(0.32);
+      const beamMaterial = glow(0.14);
       const beamHeight = Math.max(0.5, baseY - 0.9);
       const beamGeometry = new CylinderGeometry(
         0.035,

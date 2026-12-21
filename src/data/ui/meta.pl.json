@@ -25,6 +25,14 @@
       "trophies": {
         "title": "Ściana trofeów",
         "description": "Pamiątki po pokonanych przeciwnikach, medalach i zleceniach pobocznych."
+      },
+      "equipment": {
+        "title": "Zbrojownia",
+        "description": "Stojak czeka na zbroje i ekwipunek. Mira dopiero stroi zaczepy."
+      },
+      "upgrades": {
+        "title": "Makieta Kamiennej",
+        "description": "Plan rozbudowy kryjówki. Wolan zaznacza na makiecie, co naprawiamy najpierw."
       }
     },
     "placeholder": "Ekran tymczasowy — pełna wersja trafi do kryjówki w kolejnych zadaniach.",

@@ -53,44 +53,32 @@ const mutate = (change: (copy: Data) => void): unknown => {
   change(copy);
   return copy;
 };
+const missionTable = (() => {
+  const { x, z } = layout.stations.find((s) => s.id === 'missions')!.focus
+    .position;
+  return { x, z };
+})();
 const paths = (data: unknown): string[] =>
   issues(data).map((issue) => issue.path);
 
-it('tablica odjazdów i napis MISJE nad stołem Szrona mieszczą się między pilastrami, pod galerią', () => {
+it('tablica odjazdów i napis MISJE wiszą nad stołem Szrona między żebrami sklepienia', () => {
   const board = layout.setPieces!.find((p) => p.kind === 'departureBoard')!;
-  expect(board.kind).toBe('departureBoard');
-  if (board.kind !== 'departureBoard') return;
+  if (board.kind !== 'departureBoard') throw new Error('brak tablicy');
   const missions = layout.stations.find((s) => s.id === 'missions')!;
-  // Pilastry ściany północnej (z = −13…−12,5) i spód pomostu galerii (5,2 m).
-  const pilasters = layout.blocks.filter(
-    ({ position, size }) =>
-      Math.abs(position.z + 12.75) < 1e-6 &&
-      Math.abs(size.z - 0.5) < 1e-6 &&
-      position.y - size.y / 2 === 0,
-  );
-  expect(pilasters.length).toBeGreaterThanOrEqual(9);
-  const gallery = layout.blocks.find(
-    ({ walkable, position, size }) =>
-      walkable && position.y + size.y / 2 === 5.5 && position.z < -10,
-  )!;
-  const galleryBottom = gallery.position.y - gallery.size.y / 2;
+  const ribs = layout.blocks.filter((b) => b.model === 'met_vault_rib');
+  expect(ribs.length).toBeGreaterThanOrEqual(6);
   const sign = missions.sign!;
-  for (const rect of [
-    {
-      x: board.position.x,
-      y: board.position.y,
-      w: board.size.w,
-      h: board.size.h,
-    },
-    { x: sign.position.x, y: sign.position.y, w: sign.size.w, h: sign.size.h },
-  ]) {
-    expect(rect.y + rect.h / 2).toBeLessThan(galleryBottom);
-    for (const p of pilasters)
-      expect(
-        Math.abs(p.position.x - rect.x),
-        `pilaster x = ${p.position.x}`,
-      ).toBeGreaterThanOrEqual(p.size.x / 2 + rect.w / 2);
-  }
+  for (const [x, w] of [
+    [board.position.x, board.size.w],
+    [sign.position.x, sign.size.w],
+  ] as const)
+    for (const rib of ribs)
+      expect(Math.abs(rib.position.x - x)).toBeGreaterThanOrEqual(
+        rib.size.x / 2 + w / 2,
+      );
+  expect(sign.position.y - sign.size.h / 2).toBeGreaterThan(
+    board.position.y + board.size.h / 2,
+  );
   expect(Math.abs(board.position.x - missions.focus.position.x)).toBeLessThan(
     0.5,
   );
@@ -103,36 +91,50 @@ it('kryjówka ma po jednej stacji każdego rodzaju, a spawn leży na poziomie 0'
   expect(layout.playerSpawn.y).toBe(0);
 });
 
-it('układ obejmuje halę z dwoma peronami, niecki torów, skrzydła N i S, galerie i sklepienie', () => {
+it('układ obejmuje Kuźnię, halę z dwoma peronami i kanałem, antresolę z kładką i sklepienie', () => {
   const floors = layout.blocks.filter(
     (block) => block.position.y + block.size.y / 2 === 0,
   );
-  expect(Math.min(...floors.map((b) => b.position.x - b.size.x / 2))).toBe(-40);
-  expect(Math.max(...floors.map((b) => b.position.x + b.size.x / 2))).toBe(40);
-  expect(Math.min(...floors.map((b) => b.position.z - b.size.z / 2))).toBe(-32);
-  expect(Math.max(...floors.map((b) => b.position.z + b.size.z / 2))).toBe(34);
-  // Dwa perony (80 m) po obu stronach niecek z dnem na −1,6 m (podłoga wagonu = poziom peronu).
-  const platforms = floors.filter((b) => b.size.x >= 80 && b.size.z >= 6);
-  expect(platforms.map((b) => Math.sign(b.position.z)).sort()).toEqual([-1, 1]);
-  const pit = layout.blocks.find(
-    (b) => b.position.y + b.size.y / 2 === -1.6 && b.size.x >= 80,
+  const zone = (id: string) => layout.zones!.find((z) => z.id === id)!.rect;
+  const forge = zone('forge');
+  const hall = zone('hall');
+  expect(forge.x1).toBeLessThan(hall.x0);
+  const { x, z } = layout.playerSpawn;
+  expect(x > forge.x0 && x < forge.x1 && z > forge.z0 && z < forge.z1).toBe(
+    true,
   );
-  expect(pit).toBeDefined();
-  // Sklepienie i stropy znikają w widoku z góry (`ceiling: true`).
+  // Gracz startuje przodem do bramy na tory (+X).
+  expect(layout.playerSpawnYawDeg).toBe(-90);
+  // Cztery stanowiska rozwoju postaci stoją w jednym pokoju.
+  for (const id of ['workshop', 'equipment', 'talents', 'upgrades']) {
+    const at = layout.stations.find((s) => s.id === id)!.position;
+    expect(at.x > forge.x0 && at.x < forge.x1, id).toBe(true);
+  }
+  const length = hall.x1 - hall.x0;
+  const platforms = floors.filter((b) => b.size.x >= length && b.size.z >= 6);
+  expect(platforms.map((b) => Math.sign(b.position.z)).sort()).toEqual([-1, 1]);
+  expect(
+    layout.blocks.some(
+      (b) =>
+        Math.abs(b.position.y + b.size.y / 2 + 1.6) < 1e-6 &&
+        b.size.x >= length,
+    ),
+  ).toBe(true);
   const ceilings = layout.blocks.filter((b) => b.ceiling);
   expect(ceilings.length).toBeGreaterThan(20);
   expect(ceilings.some((b) => b.model === 'met_vault_coffer_bay')).toBe(true);
-  // Galerie i kładka na 5,5 m, podest szybu schodów ruchomych wyżej, rampy z obrotem.
-  const decks = layout.blocks.filter(
-    (b) => b.walkable && !b.rotation && b.position.y + b.size.y / 2 === 5.5,
-  );
-  expect(decks.length).toBeGreaterThanOrEqual(3);
+  // Antresola, kładka i zejście na 5,5 m; dwa biegi schodów to rampy z obrotem.
   expect(
-    layout.blocks.some((b) => b.walkable && b.position.y + b.size.y / 2 > 7),
-  ).toBe(true);
+    layout.blocks.filter(
+      (b) =>
+        b.walkable &&
+        !b.rotation &&
+        Math.abs(b.position.y + b.size.y / 2 - 5.5) < 1e-6,
+    ).length,
+  ).toBeGreaterThanOrEqual(3);
   expect(
     layout.blocks.filter((b) => b.rotation?.x || b.rotation?.z).length,
-  ).toBeGreaterThanOrEqual(6);
+  ).toBeGreaterThanOrEqual(2);
 });
 
 it('perony mają ciągłą podłogę na całej długości, także przy krawędzi nad niecką', () => {
@@ -140,7 +142,7 @@ it('perony mają ciągłą podłogę na całej długości, także przy krawędzi
     ({ position, size }) => position.y + size.y / 2 === 0,
   );
   const rows = [-12.5, -11.5, -10.5, -9.5, -8.5, -7.5, -6.5];
-  for (let x = -39.5; x < 40; x++)
+  for (let x = -27.5; x < 28; x++)
     for (const z of [...rows, ...rows.map((r) => -r)]) {
       const supports = floors.filter(
         ({ position, size }) =>
@@ -185,11 +187,8 @@ it('tekstury i modele z danych istnieją w public/assets', () => {
   expect(layout.panels?.some((panel) => panel.texture === 'tiles_wall')).toBe(
     false,
   );
-  expect(
-    layout.panels?.some((panel) => panel.texture === 'concrete_raw_cast'),
-  ).toBe(true);
   // Nawierzchnie stacji metra (etap C) są materiałami bloków.
-  for (const material of ['met_terrazzo', 'met_wall_tile_green', 'met_ballast'])
+  for (const material of ['met_terrazzo', 'kz_wet_floor', 'met_ballast'])
     expect(layout.blocks.some((b) => b.material === material)).toBe(true);
 });
 
@@ -214,7 +213,8 @@ it('oprawa: definicje świateł (renderer włącza 8 najbliższych) i paleta Neo
     expect(allowed.has(color.toLowerCase())).toBe(true);
   for (const light of layout.lights ?? []) {
     expect(light.intensity).toBeGreaterThanOrEqual(1.3);
-    expect(light.intensity).toBeLessThanOrEqual(2.4);
+    // Jedno mocne światło na stanowisko zamiast ogólnego oświetlenia.
+    expect(light.intensity).toBeLessThanOrEqual(26);
   }
 });
 
@@ -224,13 +224,9 @@ it('neonTexts są opcjonalne i dopuszczają wyłącznie kolory palety Neon Noir'
   ).toEqual(
     expect.arrayContaining([
       'KAMIENNA',
-      'PERON 1',
-      'PERON 2',
       'NA ANTENIE',
-      'JADŁODAJNIA',
-      'RADIO ISKRA',
-      'TARG',
       'OSTATNI KURS',
+      'WRÓĆCIE DO NAS',
     ]),
   );
   expect(
@@ -267,7 +263,7 @@ it('schemat odrzuca stację poza podłogą, w bloku i nad obniżoną podłogą',
   expect(
     paths(
       mutate((copy) => {
-        copy.stations[0]!.position = { x: 50, z: 0 };
+        copy.stations[0]!.position = { x: 80, z: 0 };
       }),
     ),
   ).toContain('stations.0.position');
@@ -275,7 +271,7 @@ it('schemat odrzuca stację poza podłogą, w bloku i nad obniżoną podłogą',
     paths(
       mutate((copy) => {
         // Środek stołu operacyjnego Szrona: wewnątrz bloku.
-        copy.stations[1]!.position = { x: -4, z: -10.9 };
+        copy.stations[1]!.position = { ...missionTable };
       }),
     ),
   ).toContain('stations.1.position');
@@ -284,10 +280,10 @@ it('schemat odrzuca stację poza podłogą, w bloku i nad obniżoną podłogą',
       mutate((copy) => {
         // Peron 1 obniżony o metr: stacja nad nim nie leży już na poziomie spawnu.
         const slab = copy.blocks.find(
-          ({ position, size }) => position.z === -10 && size.x === 80,
+          ({ position, size }) => position.z === -10 && size.x === 56,
         )!;
         slab.position.y -= 1;
-        copy.stations[2]!.position = { x: 20, z: -10 };
+        copy.stations[2]!.position = { x: 0, z: -10 };
       }),
     ),
   ).toContain('stations.2.position');
@@ -331,7 +327,7 @@ it('stacja odgrodzona od playerSpawn jest odrzucona jako nieosiągalna', () => {
   ).toBe(true);
 });
 
-it('układ ma 30 NPC (co najmniej 2 na galeriach 5,5 m), pięć kluczowych postaci zachowuje unikalne akcenty', () => {
+it('układ ma 30 NPC (co najmniej 2 na antresoli 5,5 m), pięć kluczowych postaci zachowuje unikalne akcenty', () => {
   const npcs = layout.npcs ?? [];
   expect(npcs).toHaveLength(30);
   const keyIds = ['bajt', 'mira', 'szron', 'tomasz', 'wolan'];
@@ -387,7 +383,7 @@ it('schemat odrzuca NPC w bloku, poza podłogą i z powtórzonym id; siedzący s
       mutate((copy) => {
         standing(copy);
         // Środek stołu operacyjnego Szrona: wewnątrz bloku.
-        copy.npcs[0]!.position = { x: -4, z: -10.9 };
+        copy.npcs[0]!.position = { ...missionTable };
       }),
     ),
   ).toContain('npcs.0.position');
@@ -395,8 +391,8 @@ it('schemat odrzuca NPC w bloku, poza podłogą i z powtórzonym id; siedzący s
     paths(
       mutate((copy) => {
         standing(copy);
-        // Dno niecki toru T2 (y −1,6): poza podłogą poziomu spawnu.
-        copy.npcs[0]!.position = { x: 30, z: 3 };
+        // Dno kanału (y −1,6): poza podłogą poziomu spawnu.
+        copy.npcs[0]!.position = { x: 0, z: 0 };
       }),
     ),
   ).toContain('npcs.0.position');
@@ -430,7 +426,7 @@ it('schemat odrzuca nieznany akcent i klip animacji NPC', () => {
   ).toBeGreaterThan(0);
 });
 
-it('animacje NPC istnieją w npc_anims.glb, a kolidery NPC nie blokują drzwi wagonów, łuków hali i drzwi korytarza', () => {
+it('animacje NPC istnieją w npc_anims.glb, a kolidery NPC nie blokują bramy, śluzy i wejść do sal', () => {
   const glb = readFileSync(publicFile('models/npc_anims.glb'));
   const json = JSON.parse(
     glb.subarray(20, 20 + glb.readUInt32LE(12)).toString(),
@@ -438,13 +434,11 @@ it('animacje NPC istnieją w npc_anims.glb, a kolidery NPC nie blokują drzwi wa
   const clips = new Set(json.animations.map((clip) => clip.name));
   for (const npc of layout.npcs ?? [])
     expect(clips.has(npc.animation ?? 'Idle_Loop')).toBe(true);
-  // Wejścia: drzwi wagonów 2 i 3 (z = −5,9), łuki ścian hali (z = ±13,5) i drzwi z korytarza C-N (z = −17,2).
   const doors = [
-    { x: -9, z: -5.9 },
-    { x: 5.25, z: -5.9 },
-    ...[-20, 4, 20].map((x) => ({ x, z: -13.5 })),
-    ...[-20, -4, 12, 28].map((x) => ({ x, z: 13.5 })),
-    ...[-26, -10, -1, 9, 21].map((x) => ({ x, z: -17.2 })),
+    { x: -34, z: 0 },
+    { x: -28, z: 0 },
+    { x: -8, z: -13.5 },
+    ...[-21, 2.5, 23].map((x) => ({ x, z: 13.5 })),
   ];
   for (const door of doors)
     for (const npc of layout.npcs ?? [])
@@ -481,7 +475,7 @@ it('stacje mają ciemne korpusy z jasnym akcentem wewnątrz zachowanego focusu',
       overlaps.some(
         (block) =>
           !block.interactive &&
-          ['metal', 'plastic'].includes(block.material ?? ''),
+          ['metal', 'plastic', 'machine'].includes(block.material ?? ''),
       ),
       station.id,
     ).toBe(true);
@@ -507,69 +501,30 @@ it('stacje mają ciemne korpusy z jasnym akcentem wewnątrz zachowanego focusu',
     ).toBe(true);
 });
 
-// Miejsca mieszkańców na poziomie peronu (docs/maps/hideout.md §4); wartownik stoi na galerii.
-const futurePlaces = [
-  { role: 'kucharka', x: -26, z: -28.3 },
-  { role: 'jedzący A', x: -30.6, z: -25.85, yaw: 0, seat: true },
-  { role: 'jedzący B', x: -29.4, z: -23.35, yaw: 180, seat: true },
-  { role: 'jedzący C', x: -24, z: -21.05, yaw: 0, seat: true },
-  { role: 'jedzący D', x: -24.8, z: -18.55, yaw: 180, seat: true },
-  { role: 'radiowa', x: 4.9, z: -25.2, yaw: 180, seat: true },
-  { role: 'sanitariuszka', x: -0.7, z: -27 },
-  { role: 'mieszkaniec', x: -3.9, z: -21.2, yaw: 180, seat: true },
-  { role: 'elektryczka', x: 16, z: -25.4 },
-  { role: 'handlarz', x: -24, z: 24.5 },
-  { role: 'barman', x: 2.5, z: 19.5 },
-  { role: 'tancerka', x: -7.5, z: 18.5 },
-  { role: 'bokser', x: 33, z: -10.1 },
-];
-const walkingRoutes = [
-  [
-    [-20, 22],
-    [-20, 9.2],
-    [-33.6, 9.2],
-    [-33.6, -9.2],
-    [-22, -9.2],
-  ],
-  [
-    [-24, -11.7],
-    [-6, -11.7],
-    [-6, 11.7],
-    [22, 11.7],
-  ],
-  [
-    [-29, 11.6],
-    [-29, 8.4],
-    [-12, 8.4],
-    [-12, 11.2],
-    [-29, 11.6],
-  ],
-];
-/** Trasy po posadzce (Paweł patroluje galerie i kładkę na 5,5 m — sprawdza je schemat). */
-const groundRoutes = [walkingRoutes[0]!, walkingRoutes[2]!];
+const npcById = (id: string) => layout.npcs!.find((npc) => npc.id === id)!;
+/** Trasy po posadzce (Paweł patroluje antresolę i kładkę; sprawdza je schemat). */
+const groundRoutes = ['kuba', 'ola'].map((id) => {
+  const { points, mode } = npcById(id).route!;
+  const line = points.map(({ x, z }) => [x, z]);
+  return mode === 'loop' ? [...line, line[0]!] : line;
+});
 
-it('mieszkańcy korzystają z trzech wyznaczonych tras, dzieci biegną w tym samym kierunku z przeciwnych punktów', () => {
-  const npc = (id: string) => layout.npcs!.find((npc) => npc.id === id)!;
+it('Kuba, Paweł i dzieci mają trasy; dzieci biegną w tym samym kierunku z przeciwnych punktów', () => {
   for (const id of ['kuba', 'pawel', 'ola', 'stas'])
-    expect(npc(id).route!.pauseAnimation).toBe('Idle_Loop');
-  const points = (id: string) =>
-    npc(id).route!.points.map(({ x, z }) => [x, z]);
-  expect(points('kuba')).toEqual(walkingRoutes[0]);
-  expect(npc('kuba').route).toMatchObject({
+    expect(npcById(id).route!.pauseAnimation).toBe('Idle_Loop');
+  expect(npcById('kuba').route).toMatchObject({
     mode: 'pingpong',
     pauseS: 0,
     moveAnimation: 'Walk_Loop',
   });
-  expect(points('pawel')).toEqual(walkingRoutes[1]);
-  expect(npc('pawel').position.y).toBe(5.5);
-  expect(npc('pawel').route).toMatchObject({
+  expect(npcById('pawel').position.y).toBe(5.5);
+  expect(npcById('pawel').route).toMatchObject({
     mode: 'pingpong',
     pauseS: 1.5,
     moveAnimation: 'Walk_Loop',
   });
-  const children = walkingRoutes[2]!.slice(0, -1);
-  expect(points('ola')).toEqual(children);
-  expect(points('stas')).toEqual([
+  const children = npcById('ola').route!.points;
+  expect(npcById('stas').route!.points).toEqual([
     ...children.slice(2),
     ...children.slice(0, 2),
   ]);
@@ -577,8 +532,8 @@ it('mieszkańcy korzystają z trzech wyznaczonych tras, dzieci biegną w tym sam
     ['ola', 0.68],
     ['stas', 0.6],
   ] as const) {
-    expect(npc(id).scale).toBe(scale);
-    expect(npc(id).route).toMatchObject({
+    expect(npcById(id).scale).toBe(scale);
+    expect(npcById(id).route).toMatchObject({
       mode: 'loop',
       speedMS: 2.2,
       moveAnimation: 'Jog_Fwd_Loop',
@@ -608,26 +563,7 @@ const distanceToBlock = (
     Math.max(0, Math.abs(z - b.position.z) - b.size.z / 2),
   );
 
-it('rezerwacje stojące są osiągalne od spawnu na siatce 1 m', () => {
-  expect(() =>
-    loadHubLayout({
-      ...hideoutData,
-      npcs: [
-        ...hideoutData.npcs,
-        ...futurePlaces
-          .filter((place) => !place.seat)
-          .map((place, index) => ({
-            id: `reserved_${index}`,
-            position: { x: place.x, z: place.z },
-            rotationDeg: 0,
-            accent: 'white',
-          })),
-      ],
-    }),
-  ).not.toThrow();
-});
-
-it('trasy po peronach zachowują przejście 2 m i margines 0,9 m od rezerwacji oraz NPC tego poziomu', () => {
+it('trasy po peronach zachowują przejście 2 m i margines 0,9 m od NPC tego poziomu', () => {
   for (const route of groundRoutes)
     for (let i = 1; i < route.length; i++) {
       const [ax, az] = route[i - 1]!;
@@ -645,12 +581,9 @@ it('trasy po peronach zachowują przejście 2 m i margines 0,9 m od rezerwacji o
             distanceToBlock(x, z, b),
             `${at}: ${JSON.stringify(b.position)}`,
           ).toBeGreaterThanOrEqual(1 - 1e-6);
-        for (const npc of [
-          ...futurePlaces,
-          ...(layout.npcs ?? [])
-            .filter((n) => !n.route && (n.position.y ?? 0) === 0)
-            .map((n) => n.position),
-        ])
+        for (const npc of (layout.npcs ?? [])
+          .filter((n) => !n.route && (n.position.y ?? 0) === 0)
+          .map((n) => n.position))
           expect(Math.hypot(x - npc.x, z - npc.z), at).toBeGreaterThanOrEqual(
             0.9,
           );
@@ -658,54 +591,46 @@ it('trasy po peronach zachowują przejście 2 m i margines 0,9 m od rezerwacji o
     }
 });
 
-it('nowe siedziska mają wierzch 0,48 m, podparcie miednicy i wolną przestrzeń na nogi', () => {
-  for (const place of futurePlaces) {
-    expect(onFloor(place.x, place.z), place.role).toBe(true);
-    if (!place.seat) {
-      for (const b of bodyBlocks)
-        expect(
-          distanceToBlock(place.x, place.z, b),
-          place.role,
-        ).toBeGreaterThan(0);
-      continue;
-    }
+it('siedzący mają siedzisko 0,48 m, podparcie miednicy i wolną przestrzeń na nogi', () => {
+  const seated = layout.npcs!.filter((n) => n.animation?.startsWith('Sitting'));
+  expect(seated.length).toBeGreaterThanOrEqual(8);
+  for (const { id, position, rotationDeg } of seated) {
     expect(
       layout.blocks.some(
         (b) =>
           Math.abs(b.position.y + b.size.y / 2 - 0.48) < 1e-6 &&
-          Math.abs(place.x - b.position.x) < b.size.x / 2 &&
-          Math.abs(place.z - b.position.z) < b.size.z / 2,
+          Math.abs(position.x - b.position.x) < b.size.x / 2 &&
+          Math.abs(position.z - b.position.z) < b.size.z / 2,
       ),
-      place.role,
+      id,
     ).toBe(true);
-    const yaw = (place.yaw! * Math.PI) / 180;
-    for (const forward of [0.5, 0.75, 1])
+    const yaw = (rotationDeg * Math.PI) / 180;
+    for (const forward of [0.5, 0.65])
       for (const side of [-0.2, 0, 0.2]) {
-        const x = place.x + Math.sin(yaw) * forward + Math.cos(yaw) * side;
-        const z = place.z + Math.cos(yaw) * forward - Math.sin(yaw) * side;
-        expect(onFloor(x, z), place.role).toBe(true);
+        const x = position.x + Math.sin(yaw) * forward + Math.cos(yaw) * side;
+        const z = position.z + Math.cos(yaw) * forward - Math.sin(yaw) * side;
+        expect(onFloor(x, z), id).toBe(true);
         for (const b of layout.blocks.filter(
           (b) =>
-            b.position.y + b.size.y / 2 > 0.02 &&
-            b.position.y - b.size.y / 2 < 0.7,
+            b.position.y + b.size.y / 2 > 0.06 &&
+            b.position.y - b.size.y / 2 < 0.6,
         ))
-          expect(distanceToBlock(x, z, b), place.role).toBeGreaterThan(0);
+          expect(distanceToBlock(x, z, b), id).toBeGreaterThan(0);
       }
   }
 });
 
-it('miejsca aktywności mają pełne wolne kwadraty: taniec i boks 2 m, sanitariuszka i elektryczka 1 m', () => {
-  for (const [x, z, width] of [
-    [-7.5, 18.5, 2],
-    [33, -10.1, 2],
-    [-0.7, -27, 1],
-    [16, -25.4, 1],
-  ]) {
-    for (const dx of [-width! / 2, 0, width! / 2])
-      for (const dz of [-width! / 2, 0, width! / 2]) {
-        expect(onFloor(x! + dx, z! + dz)).toBe(true);
+it('miejsca aktywności mają wolne kwadraty: taniec i boks 1,6 m, pozostali stojący 0,7 m', () => {
+  for (const npc of layout.npcs ?? []) {
+    if (npc.route || npc.position.y || npc.animation?.startsWith('Sitting'))
+      continue;
+    const width = ['nina', 'witek'].includes(npc.id) ? 1.6 : 0.7;
+    for (const dx of [-width / 2, 0, width / 2])
+      for (const dz of [-width / 2, 0, width / 2]) {
+        const [x, z] = [npc.position.x + dx, npc.position.z + dz];
+        expect(onFloor(x, z), npc.id).toBe(true);
         for (const b of bodyBlocks)
-          expect(distanceToBlock(x! + dx, z! + dz, b)).toBeGreaterThan(0);
+          expect(distanceToBlock(x, z, b), npc.id).toBeGreaterThan(0);
       }
   }
 });

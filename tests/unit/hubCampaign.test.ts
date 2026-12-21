@@ -68,15 +68,15 @@ it('przywraca ogień i światło Tomasza, wyłącza awaryjną lampę, pokazuje e
         ).toBe(true);
     const barrel = hub.lights!.filter(
       (l) =>
-        l.position.x === -10 && l.position.z === 21.5 && l.position.y === 1.6,
+        l.position.x === -8.2 && l.position.z === -17.6 && l.position.y === 1.9,
     );
     expect(barrel).toHaveLength(1);
     expect(barrel[0]).toMatchObject(
       finished
-        ? { color: '#fff1d6', intensity: 2, range: 7 }
+        ? { color: '#ffae1a', intensity: 14, range: 7 }
         : {
             color: '#ffae1a',
-            intensity: 2.2,
+            intensity: 14,
             range: 7,
             flicker: { pattern: 'fail', strength: 0.25, periodS: 1.3 },
           },
@@ -88,7 +88,7 @@ it('przywraca ogień i światło Tomasza, wyłącza awaryjną lampę, pokazuje e
     );
     if (finished) {
       expect(hub.decor!.some((d) => d.until === 'm20-cisza')).toBe(false);
-      expect(hub.npcs!.find((n) => n.id === 'ida')!.position.z).toBe(22.95);
+      expect(hub.npcs!.find((n) => n.id === 'ida')!.position.z).toBe(-16.15);
       for (const name of ['bajt', 'wolan', 'szron', 'mira'])
         expect(dialogue.npcs.find((n) => n.id === name)!.lines).toContain(
           missionDefinitions
@@ -126,15 +126,15 @@ it('po Pionie rozmowy prowadzą tylko obecni NPC, a Ida siedzi na peronie', () =
   ).toBe(false);
 });
 
-it('po zalaniu zostają woda, wyłamane drzwi i dwa pozostałe ognie', () => {
+it('po zalaniu zostają woda, wyłamane drzwi i ognisko na peronie', () => {
   const before = applyHubCampaign(layout, new Set([M14]));
   const after = applyHubCampaign(layout, new Set([M14, 'm15-kamienna']));
   expect(after.fires).toEqual(
-    before.fires!.filter((f) => f.position.z !== 21.5),
+    before.fires!.filter((f) => f.position.z !== -17.6),
   );
   expect(
     after.setPieces!.filter((p) => p.kind === 'waterSurface'),
-  ).toHaveLength(2);
+  ).toHaveLength(1);
   expect(
     before.setPieces!.filter((p) => p.kind === 'waterSurface'),
   ).toHaveLength(1);
@@ -148,7 +148,9 @@ it('po zalaniu zostają woda, wyłamane drzwi i dwa pozostałe ognie', () => {
   const water = (hub: typeof layout) =>
     hub.setPieces!.find((p) => p.after === m15 && p.kind === 'waterSurface');
   expect(water(before)).toBeUndefined();
-  expect(water(after)?.position.y).toBe(-0.12);
+  // Tafla wyraźnie pod krawędzią peronu (0) i nad szynami (−1,3).
+  expect(water(after)!.position.y).toBeLessThan(-0.4);
+  expect(water(after)!.position.y).toBeGreaterThan(-1.3);
   const line =
     'Mam jego kłódkę. Wolałabym mieć klucz i słyszeć, jak z drugiej strony narzeka na zamek.';
   const mira = (completed: string[]) =>
@@ -230,7 +232,10 @@ it('audytuje wyposażenie M13 razem z koliderami stacji i usuwa je po ewakuacji'
   );
   expect(findings.filter((f) => f.severity === 'error')).toEqual([]);
   progress.add('m15-kamienna');
-  expect(applyHubCampaign(layout, progress).campaignFurniture).toHaveLength(0);
+  // Zostaje tylko łódka na podniesionej wodzie.
+  expect(
+    applyHubCampaign(layout, progress).campaignFurniture!.map((b) => b.model),
+  ).toEqual(['met_rowboat']);
 });
 
 it('mieszkańcy reagują na powrót z misji dema', () => {
@@ -461,7 +466,7 @@ it('po każdym etapie kampanii rozmowy prowadzą tylko obecni NPC', () => {
   }
 });
 
-it('powrót ze Strojenia dodaje stół z kubkami w wagonie Miry i jej kwestię ze scenariusza', () => {
+it('powrót ze Strojenia dodaje stół z kubkami przy stole Miry i jej kwestię ze scenariusza', () => {
   const completed = new Set(['m17-przerwa-w-dostawie']);
   const table = () =>
     applyHubCampaign(layout, completed).decor?.find(

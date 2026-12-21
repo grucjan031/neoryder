@@ -46,6 +46,17 @@ export const CARS = [
   { x: 5.25, model: 'met_train_car_open', open: true },
 ];
 export const T2_Z = 3.5;
+/** Wnętrze hali do odbić w wodzie. */
+export const HALL_BOX = {
+  min: { x: -40, y: -1.6, z: -13 },
+  max: { x: 40, y: 14, z: 13 },
+};
+/** Miejsca kapania ze sklepienia na tor T2 (x, z). */
+export const WATER_DRIPS = [
+  [-3, 2.6],
+  [7.5, 4.4],
+  [15, 2.2],
+];
 /** Kładka K nad torami (x −7,2…−4,8). */
 export const K = { x0: -7.2, x1: -4.8 };
 /** Galerie G1 (y 5,5): pomost x −28…28, schody przy ścianie. */
@@ -185,23 +196,18 @@ function pit(L) {
   for (const z of [TRAIN_Z, T2_Z])
     for (let x = -44; x <= 44; x += 4)
       decor(L, 'met_track_segment', x, Y.pit, z);
-  // Zalany tor T2: płaska woda na −1,1 i kapanie ze sklepienia.
+  // Zalany tor T2: rozlewisko z nieregularnym brzegiem między podkładami i kapanie ze sklepienia.
+  // Po M15 (`until`) zastępuje je tafla na całą nieckę z `_campaign.mjs`.
   L.setPieces.push({
     kind: 'waterSurface',
     position: { x: 5, y: Y.water, z: 3.5 },
-    size: { x: 30, z: 4.6 },
-    drips: [
-      { x: -3, y: Y.water, z: 2.6 },
-      { x: 7.5, y: Y.water, z: 4.4 },
-      { x: 15, y: Y.water, z: 2.2 },
-    ],
+    size: { x: 46, z: 4.8 },
+    shoreM: 1.5,
+    reflectBox: HALL_BOX,
+    drips: WATER_DRIPS.map(([x, z]) => ({ x, y: Y.water, z })),
+    until: 'm15-kamienna',
   });
-  for (const [x, z] of [
-    [-3, 2.6],
-    [7.5, 4.4],
-    [15, 2.2],
-  ])
-    fx(L, 'drip', x, 8.6, z, 1.4);
+  for (const [x, z] of WATER_DRIPS) fx(L, 'drip', x, 8.6, z, 1.4);
   // Zejście z P2 do niecki T2 ze skrzyń (5 stopni po 0,32 m) — dojście do wnęki z łódką.
   for (let i = 0; i < 4; i++) {
     const top = -0.32 * (i + 1);
@@ -783,15 +789,15 @@ function hallDressing(L) {
     decal(L, t, x, 0.01, z, 1.8, 1.4, 0, 'floor');
   decal(L, 'leak_streak', 0, 6.6, -12.97, 1.2, 2.2, 0, 'wall');
   // Światła hali: ciepłe wyspy pod galeriami, chłodne odbicia nad torami.
-  light(L, -30, 4.2, -9.5, C.white, 1.9, 16);
-  light(L, 8, 4.2, -9.5, C.white, 1.9, 16);
-  light(L, -22, 4.2, 9.5, C.white, 1.9, 16);
-  light(L, 24, 4.2, 9.5, C.amber, 1.9, 15);
-  light(L, 2, 4.2, 9.8, C.white, 1.8, 14);
-  light(L, -12, 3.6, 0, C.blue, 1.5, 12);
-  light(L, 20, 3.6, 0, C.blue, 1.4, 11);
+  light(L, -30, 4.2, -9.5, C.white, 9, 17);
+  light(L, 8, 4.2, -9.5, C.white, 9, 17);
+  light(L, -22, 4.2, 9.5, C.white, 9, 17);
+  light(L, 24, 4.2, 9.5, C.amber, 10, 17);
+  light(L, 2, 4.2, 9.8, C.amber, 8, 16);
+  light(L, -12, 3.6, 0, C.blue, 6, 14);
+  light(L, 20, 3.6, 0, C.blue, 6, 14);
   // Sklepienie: wysokie, szerokie światła, żeby strop nie był czarny (CityLights włącza najbliższe).
-  for (const x of [-24, 0, 24]) light(L, x, 9.3, 0, C.white, 2.4, 24);
+  for (const x of [-24, 0, 24]) light(L, x, 9.3, 0, C.white, 14, 26);
   // Gzyms świetlny pod sklepieniem wzdłuż obu ścian (`ceiling`: znika w przekroju i w widoku z góry).
   for (const side of [-1, 1])
     box(
@@ -901,7 +907,8 @@ function hallGlows(L) {
     // Ściany czołowe: kinkiety (5,0…6,2 m) i mural / baner podświetlony od dołu.
     const face = side * 39.955;
     const endYaw = side < 0 ? Q : -Q;
-    for (const z of [-4.2, 4.2])
+    const lampZ = side < 0 ? 8.6 : 4.2;
+    for (const z of [-lampZ, lampZ])
       glow(L, 'radial', face, 5.6, z, 3.4, 4.2, endYaw, C.amber, 0.38);
     glow(L, 'up', face, 5.4, 0, 7.6, 4.6, endYaw, C.white, 0.3);
   }
@@ -954,7 +961,7 @@ function hallGlows(L) {
 function hallLandmarks(L) {
   const scale = 1.6;
   const h = 2.91 * scale;
-  for (const x of [-24, 8, 24]) {
+  for (const x of [-24, 24]) {
     // Drążek z kątownika przy żebrze, na którym wiszą oba banery.
     box(
       L,
@@ -1063,16 +1070,20 @@ function endWalls(L) {
     panel(
       L,
       'poster',
-      side < 0 ? 'mural_spark' : 'banner_iskra',
+      side < 0 ? 'met_mural_iskra_hall' : 'banner_iskra',
       out(0.03),
-      5.6,
+      side < 0 ? 7.2 : 5.6,
       0,
-      6,
-      3,
+      side < 0 ? 15 : 6,
+      side < 0 ? 5 : 3,
       yaw,
+      side < 0 ? { glow: 0.45 } : {},
     );
-    neonText(L, 'KAMIENNA', out(0.03), 8.0, 0, 5.2, 0.9, yaw, C.white);
-    for (const z of [-4.2, 4.2]) {
+    const nameY = side < 0 ? 10.5 : 8.0;
+    neonText(L, 'KAMIENNA', out(0.03), nameY, 0, 5.2, 0.9, yaw, C.white);
+    // Kinkiety po bokach obrazu.
+    const lampZ = side < 0 ? 8.6 : 4.2;
+    for (const z of [-lampZ, lampZ]) {
       box(
         L,
         Math.min(face, out(0.06)),
@@ -1150,10 +1161,10 @@ function platformLife(L) {
   for (const x of FIRE_SEATS)
     furn(L, 'met_crate_seat', x, 0, FIRE.z, 0, { h: 0.48 });
   // Dwa ciepłe światła: ogień oraz poświata kręgu od strony spawnu (twarze i posadzka).
-  light(L, FIRE.x, 1.3, FIRE.z, C.amber, 2.4, 11, {
+  light(L, FIRE.x, 1.3, FIRE.z, C.amber, 7, 13, {
     flicker: { pattern: 'pulse', strength: 0.25, periodS: 1.1 },
   });
-  light(L, FIRE.x, 2.6, FIRE.z + 2.4, C.amber, 2.0, 9);
+  light(L, FIRE.x, 2.6, FIRE.z + 2.4, C.amber, 5, 11);
   // P2: wózek z makaronem przy krawędzi peronu (od strony spawnu) i skrzynki obok.
   mblock(L, 'bw_targ_noodle_cart', 4.6, 0, 7.75, 2.6, 2.5, 1.5, {
     material: 'wood',

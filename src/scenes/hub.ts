@@ -68,7 +68,6 @@ import { createMetaBar } from '../ui/hub/metaBar';
 import { HubGuide } from '../ui/hubGuide';
 import { hubGuideTarget, type HubGuideTarget } from '../world/hubGuide';
 import { createHubGreetings } from '../ui/hub/greetings';
-import { voiceLine } from '../audio/voiceLines';
 import type { MetaBar } from '../ui/hub/metaBar';
 import { createMissionsPanel } from '../ui/hub/missionsPanel';
 import { freeplayUnlocked } from '../core/endlessSave';
@@ -416,6 +415,7 @@ export class HubScene implements Scene {
       z: 0,
     });
     this.entities = new EntityRegistry(ctx.bus);
+    this.pendingLook = this.spawnLook();
     const floorY = this.layout.playerSpawn.y;
     this.atmosphere = new SceneAtmosphere(
       three,
@@ -497,7 +497,6 @@ export class HubScene implements Scene {
       speakerPositions,
       ctx.tuning.hub,
       ctx.bus,
-      (npc, text) => voiceLine(npc, text)?.durationS,
     );
     this.powerDip = new HubPowerDip(
       ctx.rng.fork('hub-power-dip'),
@@ -795,6 +794,11 @@ export class HubScene implements Scene {
     }));
     this.npcs = new HubNpcs(this.npcStates, this.ctx.tuning);
     this.root.add(this.npcs.root);
+  }
+
+  private spawnLook(): { yaw: number; pitch: number } | null {
+    const deg = this.layout.playerSpawnYawDeg;
+    return deg === undefined ? null : { yaw: (deg * Math.PI) / 180, pitch: 0 };
   }
 
   private spawnPosition(): Vec3 {
@@ -1131,14 +1135,13 @@ export class HubScene implements Scene {
     this.chatter.interrupt();
     const state = this.npcById.get(id);
     if (state?.def.route) state.route.moving = false;
-    const voiced = voiceLine(id, line.line)?.durationS;
     this.talk = {
       line,
       remainingS: Math.max(
         this.ctx.tuning.hub.npcLineS,
-        voiced === undefined
-          ? 0
-          : voiced + this.ctx.tuning.hub.chatterVoicePadS,
+        // Dłuższa kwestia zostaje na ekranie tyle, ile trzeba na jej przeczytanie.
+        this.ctx.tuning.hub.chatterLineBaseS +
+          this.ctx.tuning.hub.chatterLineCharS * line.line.length,
       ),
       anywhere,
     };
@@ -1612,6 +1615,7 @@ export class HubScene implements Scene {
     if (this.stations.opened) this.closeStation();
     this.stand(true);
     this.player.teleport(this.spawnPosition());
+    this.pendingLook = this.spawnLook();
     this.previous = this.player.getState();
   }
 

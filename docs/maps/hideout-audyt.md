@@ -38,3 +38,13 @@ Zrzuty wyjściowe: `artifacts/maps/hideout/audit-xii-0/` (42 kadry FPP). Narzęd
 
 - Drobne detale daleko od kamery zlewa globalny gruby tusz (`lookPresets.ts`, wariant `b`) — zmiana dotknęłaby całej gry.
 - Korytarz C-N i ściana wejściowa miejsca pamięci są nadal spokojne.
+
+## Runda 10 (21 XII 2026, cel 9/10)
+
+- [x] kwadratowa tafla wody na torach, przed M15 i po M15
+- [x] gruby kontur zlewał detale: cieńszy tusz tylko w motywie kryjówki
+- [x] za ciemne sale i ciemne zielone okładziny
+- [x] brak dużego akcentu przy spawnie; puste środki radia, rozdzielni, serwerowni, targu i baru
+- [x] krzyżyk i napisy kampanii na całej tablicy misji
+- [x] poziom M15 nie nadążał za kryjówką po poprzedniej rundzie: odświeżony, haker przestawiony, bo rdzeń serwerowni zasłaniał mu terminal
+- [ ] korytarz C-N nadal najspokojniejszy

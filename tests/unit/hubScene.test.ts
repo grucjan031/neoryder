@@ -129,16 +129,16 @@ async function setup(
 const position = (scene: HubScene) =>
   scene.query('playerPos') as { x: number; y: number; z: number };
 
-it('Iga odpowiada tylko z rozdzielni; ściana od strony radia przesłania cel', async () => {
+it('Iga odpowiada tylko z sali pomp; ściana hali przesłania cel', async () => {
   const { scene, commands } = await setup();
-  // Iga kuca w N4 przy ścianie z N3 (x 14…14,4): zza ściany 2,6 m od niej, w zasięgu, ale bez widoku.
-  commands.execute('hub tp 13.4 -25.4');
+  // Za ścianą hali cel jest poza widokiem.
+  commands.execute('hub tp 20 12.4');
   commands.execute('hub look iga');
   scene.step(SIM_DT, interact);
   expect(scene.query('hubNpc')).toBeNull();
   expect(scene.query('hubTalk')).toBeNull();
 
-  commands.execute('hub tp 17.5 -23.4');
+  commands.execute('hub tp 21.6 16.6');
   commands.execute('hub look iga');
   scene.step(SIM_DT, interact);
   expect(scene.query('hubNpc')).toBe('iga');
@@ -147,43 +147,44 @@ it('Iga odpowiada tylko z rozdzielni; ściana od strony radia przesłania cel', 
 
 it('NPC za ladą (niska geometria) odpowiada, także gdy promień przechodzi nad ladą w dolną część ciała', async () => {
   const { scene, commands } = await setup();
-  // Pitch -22,5° z oka: promień mija blat straganu (1,15 m) tuż nad nim i trafia w ciało Marka.
-  commands.execute('hub tp -24 21.3 180 -22.5');
+  // Promień mija blat lady (1,12 m) i trafia w ciało Rudego.
+  commands.execute('hub tp 0.1 -19');
+  commands.execute('hub look rudy');
   scene.step(SIM_DT, idle);
-  expect(scene.query('hubNpc')).toBe('marek');
+  expect(scene.query('hubNpc')).toBe('rudy');
   scene.step(SIM_DT, interact);
-  expect(scene.query('hubTalk')).toMatchObject({ id: 'marek' });
+  expect(scene.query('hubTalk')).toMatchObject({ id: 'rudy' });
 });
 
 it('rekwizyt za wysoką ścianą nie reaguje na E, a przez przejście w ścianie tak', async () => {
   const { scene, commands } = await setup();
-  // Szafa grająca stoi w S2 przy ścianie z targiem S1 (x −14…−13,6, drzwi z 19…21).
-  commands.execute('hub tp -15.2 18');
-  commands.execute('hub look jukebox');
+  // Radio stoi pod wschodnią ścianą serwerowni; z peronu dzieli je ściana hali.
+  commands.execute('hub tp 11 12.6');
+  commands.execute('hub look radio');
   scene.step(SIM_DT, idle);
   expect(scene.query('hubTarget')).toBeNull();
   scene.step(SIM_DT, interact);
   expect(scene.query('hubProps')).toContainEqual(
-    expect.objectContaining({ id: 'jukebox', cooldownLeft: 0 }),
+    expect.objectContaining({ id: 'radio', cooldownLeft: 0 }),
   );
 
-  commands.execute('hub tp -14.4 20.9');
-  commands.execute('hub look jukebox');
+  commands.execute('hub tp 9.9 16.4');
+  commands.execute('hub look radio');
   scene.step(SIM_DT, idle);
   expect(scene.query('hubTarget')).toMatchObject({
     kind: 'prop',
-    id: 'jukebox',
+    id: 'radio',
   });
 });
 
 it('Węgielka można pogłaskać po podejściu na 2,1 m w poziomie (zasięg XZ, nie 3D od oka)', async () => {
   const { scene, commands } = await setup();
-  // Kot leży w (-32.6, 25.2) przed kasą biletową; gracz stoi 2,1 m od niego w poziomie.
-  commands.execute('hub tp -30.5 25.2');
+  // Kot zaczyna na peronie 2 (−20; 9,8); gracz stoi 2,1 m od niego w poziomie.
+  commands.execute('hub tp -22.1 9.8');
   commands.execute('hub look cat');
   scene.step(SIM_DT, idle);
   expect(scene.query('hubTarget')).toMatchObject({ kind: 'cat' });
-  commands.execute('hub tp -29 25.2');
+  commands.execute('hub tp -20 12.8');
   commands.execute('hub look cat');
   scene.step(SIM_DT, idle);
   expect(scene.query('hubTarget')).toBeNull();
@@ -198,7 +199,7 @@ it('E przy Węgielku uruchamia ujęcie, kładzie kota i raz emituje miauknięcie
   const meow = vi.fn();
   bus.on('hub_fauna_sound', meow);
   expect(three.getObjectByName('hub-cat-pet-hand')).toBeUndefined();
-  commands.execute('hub tp -32.6 26.2');
+  commands.execute('hub tp -20 10.8');
   expect(commands.execute('hub look cat')).toBe('Patrzysz na: cat');
   scene.step(SIM_DT, interact);
   scene.render(1);
@@ -209,7 +210,7 @@ it('E przy Węgielku uruchamia ujęcie, kładzie kota i raz emituje miauknięcie
   expect(scene.query('hubFauna')).toMatchObject({ cat: { state: 'lie' } });
   expect(meow).toHaveBeenCalledExactlyOnceWith({
     kind: 'meow',
-    point: { x: -32.6, y: 0, z: 25.2 },
+    point: { x: -20, y: 0, z: 9.8 },
   });
   for (let i = 0; i < 20; i++) scene.step(SIM_DT, holdInteract);
   scene.render(1);
@@ -227,7 +228,7 @@ it('rekwizyty działają przez E, debug i atak; przytrzymane E i cooldown nie po
   const { scene, commands, bus } = await setup();
   const used: string[] = [];
   bus.on('hub_prop_used', ({ prop }) => used.push(prop));
-  commands.execute('hub tp -12 18');
+  commands.execute('hub tp -11.9 -20.4');
   commands.execute('hub look jukebox');
   scene.step(SIM_DT, interact);
   expect(used).toEqual(['jukebox']);
@@ -252,7 +253,7 @@ it('rekwizyty działają przez E, debug i atak; przytrzymane E i cooldown nie po
   commands.execute('cutaway skip');
   for (let i = 0; i <= Math.ceil(tuning.hub.cutaway.blendOutS / SIM_DT); i++)
     scene.step(SIM_DT, idle);
-  commands.execute('hub tp 33 -7');
+  commands.execute('hub tp 25.6 -10.4');
   commands.execute('hub look bag');
   scene.step(SIM_DT, { ...idle, pressed: new Set(['attack']) });
   expect(used.at(-1)).toBe('bag');
@@ -283,7 +284,7 @@ it('debug pozwala powtórzyć ujęcie ramenu natychmiast po powrocie', async () 
 
 it('radio wymusza audycję i drugie E przerywa ją również przed końcem cooldownu', async () => {
   const { scene, commands } = await setup();
-  commands.execute('hub tp 6.5 -25.5');
+  commands.execute('hub tp 9.9 16.4');
   commands.execute('hub look radio');
   scene.step(SIM_DT, interact);
   expect(scene.query('hubChatter')).toMatchObject({
@@ -326,8 +327,8 @@ it('hub open pokazuje nakładkę i emituje zdarzenie, hub close ją zamyka i wzn
 
 it('stacja wymaga patrzenia i zbocza E; nakładka ignoruje E, po zamknięciu można otworzyć ją ponownie', async () => {
   const { scene, commands, screens, opened } = await setup();
-  // Środek strefy talentów, wzrok w −Z (od terminala).
-  commands.execute('hub tp 10 24 0');
+  // Środek strefy talentów, wzrok w −Z (od fotela).
+  commands.execute('hub tp -37.4 1.8 0');
   scene.step(SIM_DT, idle);
   expect(scene.query('hubFocus')).toBeNull();
   scene.step(SIM_DT, interact);
@@ -356,7 +357,7 @@ it.each([false, true])(
   'odrzuca zaległe E po zamknięciu nakładki (kroki przy otwartej: %s)',
   async (stepsWhileOpen) => {
     const { scene, commands, screens, opened } = await setup();
-    commands.execute('hub tp 10 24');
+    commands.execute('hub tp -37.4 1.8');
     commands.execute('hub look talents');
     scene.step(SIM_DT, interact);
     expect(scene.query('hubStation')).toBe('talents');
@@ -410,7 +411,8 @@ it('przy otwartej nakładce ruch gracza jest zatrzymany', async () => {
   expect(position(scene)).toEqual(before);
   commands.execute('hub close');
   for (let i = 0; i < 30; i++) scene.step(SIM_DT, walkForward);
-  expect(position(scene).z).toBeLessThan(before.z - 0.5);
+  // Start przodem do bramy (+X).
+  expect(position(scene).x).toBeGreaterThan(before.x + 0.5);
 });
 
 it('oprawy mieszczą się w puli świateł kryjówki bez dodatkowych cieni', async () => {
@@ -421,9 +423,9 @@ it('oprawy mieszczą się w puli świateł kryjówki bez dodatkowych cieni', asy
   expect(three.getObjectsByProperty('type', 'SpotLight')).toHaveLength(0);
 });
 
-it('gracz przechodzi przejściem przez tory z peronu 1 na peron 2 bez skoku i zmiany poziomu', async () => {
+it('gracz przechodzi pomostem przy bramie z peronu 1 na peron 2 bez skoku i zmiany poziomu', async () => {
   const { scene, commands } = await setup();
-  commands.execute('hub tp 16 -9 180');
+  commands.execute('hub tp -26.4 -9 180');
   for (let i = 0; i < 20; i++) scene.step(SIM_DT, idle);
   const floor = position(scene).y;
   for (let i = 0; i < 360; i++) {
@@ -551,16 +553,21 @@ it('NPC: spojrzenie pokazuje cel hubNpc, E daje kolejne kwestie w pętli, bez ot
   expect(scene.query('hubStation')).toBeNull();
 });
 
-it('NPC: dymek znika po npcLineS sekundach i po odejściu gracza', async () => {
+it('NPC: dymek znika po czasie na przeczytanie i po odejściu gracza', async () => {
   const { scene, commands } = await setup();
   const wolan = npcSpot(scene, 'wolan');
   commands.execute(`hub tp ${wolan.x - 1.6} ${wolan.z - 0.4}`);
   commands.execute('hub look wolan');
   scene.step(SIM_DT, idle);
   scene.step(SIM_DT, interact);
-  expect(scene.query('hubTalk')).not.toBeNull();
-  for (let i = 0; i < (tuning.hub.npcLineS - 0.5) * 60; i++)
-    scene.step(SIM_DT, idle);
+  const talk = scene.query('hubTalk') as { line: string };
+  expect(talk).not.toBeNull();
+  const lineS = Math.max(
+    tuning.hub.npcLineS,
+    tuning.hub.chatterLineBaseS +
+      tuning.hub.chatterLineCharS * talk.line.length,
+  );
+  for (let i = 0; i < (lineS - 0.5) * 60; i++) scene.step(SIM_DT, idle);
   expect(scene.query('hubTalk')).not.toBeNull();
   for (let i = 0; i < 60; i++) scene.step(SIM_DT, idle);
   expect(scene.query('hubTalk')).toBeNull();
@@ -970,7 +977,7 @@ it('M przełącza plan stacji, query i komenda hub map działają', async () => 
 it('otwarty plan blokuje E, a otwarta stacja blokuje M', async () => {
   const hubMap = new FakeMap();
   const { scene, commands, opened } = await setup('', { hubMap });
-  commands.execute('hub tp -4 -9');
+  commands.execute('hub tp -23.8 -9');
   commands.execute('hub look missions');
   scene.step(SIM_DT, idle);
   scene.step(SIM_DT, mapKey);
@@ -1001,7 +1008,7 @@ const look = (scene: HubScene) =>
 
 async function atSeat(params = '', options: HubSceneOptions = {}) {
   const env = await setup(params, options);
-  env.commands.execute('hub tp -23.6 -21.9');
+  env.commands.execute('hub tp -11.7 -17.35');
   env.commands.execute(`hub look ${SEAT_ID}`);
   env.scene.step(SIM_DT, idle);
   return env;
@@ -1013,7 +1020,7 @@ function settle(scene: HubScene): void {
 }
 
 it('E na siedzisku siada, ruch jest ignorowany, E albo WASD wstaje bez zmiany pozycji', async () => {
-  const { scene } = await atSeat();
+  const { scene, commands } = await atSeat();
   expect(scene.query('hubSeat')).toBeNull();
   const before = { ...position(scene) };
   scene.step(SIM_DT, interact);
@@ -1031,6 +1038,8 @@ it('E na siedzisku siada, ruch jest ignorowany, E albo WASD wstaje bez zmiany po
   expect(position(scene).y).toBeCloseTo(before.y, 2);
   scene.step(SIM_DT, interact);
   expect(scene.query('hubSeat')).toBeNull();
+  // Po wstaniu gracz patrzy na stolik: znowu spójrz na sofę.
+  commands.execute(`hub look ${SEAT_ID}`);
   scene.step(SIM_DT, interact);
   expect(scene.query('hubSeat')).toBe(SEAT_ID);
   scene.step(SIM_DT, idle);
@@ -1068,7 +1077,7 @@ it('mapa, stacja i dymek blokują siadanie; hub sit / hub stand działają', asy
   commands.execute('hub talk tomasz');
   expect(scene.query('hubTalk')).not.toBeNull();
   expect(commands.execute(`hub sit ${SEAT_ID}`)).toContain('Nie można');
-  for (let i = 0; i < 400 && scene.query('hubTalk'); i++)
+  for (let i = 0; i < 1200 && scene.query('hubTalk'); i++)
     scene.step(SIM_DT, idle);
   expect(commands.execute('hub sit')).toContain('hub sit');
   expect(commands.execute('hub sit jukebox')).toContain('Nie można');

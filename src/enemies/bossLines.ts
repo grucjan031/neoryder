@@ -5,7 +5,7 @@ const lines = z.array(z.string().min(1));
 const chance = z.number().finite().min(0).max(1);
 /** Kwestie bossa w walce (boss5, boss6): napisy na ekranie (`boss_line`). */
 const bossLinesSchema = z.object({
-  /** Mówiący w napisie; klucz nagrania liczy się z tej nazwy (voiceLines.ts). */
+  /** Mówiący w napisie. */
   speaker: z.string().min(1),
   /** Przerwa między docinkami w walce, losowana z przedziału. */
   intervalS: z

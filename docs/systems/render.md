@@ -1571,6 +1571,8 @@ Pole `setPieces` jest wspólne dla kryjówki i pokojów. `CityDressing` aktualiz
 - `departureBoard` rysuje opcjonalne napisy `rows` na emisyjnej teksturze tablicy o wymiarach `size: {w,h}`. Kolejne wiersze przewijają klapki. Pozycja wskazuje środek tablicy, a `yaw` obraca ją od +Z.
 - `lightShaft` rzuca miękkie smugi od `position` pionowo w dół przez obszar `size: {x,y,z}`. `color` to ciepła biel lub błękit, `intensity` reguluje jasność. Krople i rozpryski korzystają ze stałych pul instancji.
 - `waterSurface` kładzie lustro wody o wymiarach `size: {x,z}` wokół `position`. Animowane normalne zniekształcają odbicie otoczenia. Punkty `drips` w układzie świata wyznaczają środki rozchodzących się kręgów.
+  Opcjonalne `shoreM` daje nieregularny brzeg (największe cofnięcie od prostokąta `size`), a `reflectBox: {min,max}` włącza odbicia z poprawną perspektywą wnętrza: sonda 256 px nad taflą, siła w `tuning.setPieces.waterReflectStrength`. Bez tych pól tafla działa jak dotąd.
+- Motyw może mieć blok `look` (np. `inkWidth`, `outlineNormalThreshold`, `celStrength`). Nadpisuje on wariant stylu z `lookPresets.ts` tylko w tym motywie i tylko wtedy, gdy wariant jest włączony. Używa go kryjówka.
 
 Materiały `met_*` (`met_terrazzo`, `met_wall_tile_green`, `met_wall_tile_cream`, `met_vault_concrete`, `met_ballast`, `met_platform_edge_strip`, `met_rubber_floor`) są w `src/data/render/arenaMaterials.json` i na liście `BLOCK_MATERIALS`. Brakująca tekstura `met_rubber_floor` zastępowana jest wzorem `rubber_fender`.
 

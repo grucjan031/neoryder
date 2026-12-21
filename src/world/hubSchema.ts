@@ -409,6 +409,8 @@ export const hubLayoutSchema = z
     id: z.string().min(1),
     name: z.string().min(1),
     playerSpawn: vec3Schema,
+    /** Kierunek patrzenia na starcie (stopnie, 0 = −Z, −90 = +X). */
+    playerSpawnYawDeg: finite.optional(),
     blocks: z.array(hubBlockSchema),
     /** Ruchome wyposażenie pobytu. M15 współdzieli ze stacją stałą geometrię blocks. */
     campaignFurniture: z

@@ -619,8 +619,6 @@ function radio(L) {
   prop(L, 'res_recording_console', 4.46, 0, -21.2, Q, { solidH: 1.0 });
   prop(L, 'off_office_chair', 5.4, 0, -21.4, -Q, { solidH: 0.5, inset: 0.1 });
   decor(L, 'lab_corkboard_evidence', 4.0, 1.05, -26.6, Q);
-  decor(L, 'off_acoustic_wall_panel', 14.0, 0.6, -19.4, -Q);
-  glow(L, 'radial', 13.99, 1.8, -19.4, 3.0, 2.8, -Q, C.amber, 0.26);
   glow(L, 'radial', 4.01, 2.4, -21.2, 5.0, 2.2, Q, C.green, 0.2);
   prop(L, 'off_filing_cabinet', 5.4, 0, -17.8, PI);
   item(L, 9.6, 1.0, -27.3, 0.08, 0.1, 0.08, 'hivis');
@@ -658,8 +656,6 @@ function server(L) {
     prop(L, 'lab_cryo_server_rack', 8.52, 0, z, Q);
     glow(L, 'radial', 8.01, 1.6, z, 2.2, 2.6, Q, C.violet, 0.3);
   }
-  // Spód podciągów stropu na 3,68 m (podciągi co 3,5 m w osi X).
-  decor(L, 'fus_overhead_cable_tray', 12.5, 3.68 - 0.85, 19.4);
 }
 
 /** Jadłodajnia: miski i kubki przed jedzącymi, tablica z menu i kartka z zupą dnia. */

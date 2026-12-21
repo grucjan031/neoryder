@@ -1739,3 +1739,19 @@ Tekstury z tej samej rundy (`tools/textures/hideout3.py`): `met_checker_floor`, 
 | `met_medic_desk`      | 2.20 × 1.55 × 0.80 | 3524     |
 | `met_vent_unit`       | 1.60 × 1.00 × 0.35 | 2128     |
 | `met_wall_radiator`   | 1.60 × 0.90 × 0.25 | 2224     |
+
+## Duże akcenty kryjówki: `hideout_hero`
+
+8 modeli z `tools/blender/sets/hideout_hero.py` (Codex `gpt-6.3-astra`, XII 2026). Podglądy: `artifacts/models/hideout_hero/`.
+Tekstury z tej samej rundy (`tools/textures/hideout4.py`): `met_floor_medallion`, `met_rug_deco`, `met_mural_iskra_hall`.
+
+| Model                 | AABB x × y × z (m)  | Trójkąty |
+| --------------------- | ------------------- | -------- |
+| `met_hero_sign`       | 14.00 × 5.00 × 1.00 | 8620     |
+| `met_lantern_garland` | 12.00 × 1.80 × 0.60 | 4076     |
+| `met_power_turbine`   | 4.60 × 2.40 × 2.20  | 7786     |
+| `met_radio_booth`     | 3.40 × 2.60 × 2.60  | 7293     |
+| `met_server_core`     | 3.00 × 3.60 × 3.00  | 7118     |
+| `met_market_island`   | 4.20 × 3.20 × 4.20  | 8498     |
+| `met_bar_stage`       | 4.00 × 2.60 × 2.20  | 7836     |
+| `met_rowboat`         | 3.60 × 1.50 × 1.40  | 4108     |

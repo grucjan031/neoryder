@@ -16,7 +16,7 @@ describe('zones w układzie', () => {
   it('hideout.json ma strefy z tabeli układu', () => {
     const ids = layout.zones!.map((z) => z.id);
     expect(ids).toEqual(
-      expect.arrayContaining(['hall', 'tracks', 'wagon', 'canteen', 'market']),
+      expect.arrayContaining(['hall', 'tracks', 'forge', 'bar', 'server']),
     );
     expect(layout.zones!.length).toBeGreaterThanOrEqual(12);
   });
@@ -85,8 +85,20 @@ describe('hubMapModel', () => {
   it('małe strefy nie dostają podpisu, duże mają go w lewym górnym rogu', () => {
     const caption = (id: string) =>
       model.zones.find((z) => z.id === id)!.caption;
-    expect(caption('footbridge')).toBeNull(); // 2,4 m szerokości
-    expect(caption('training')).toBeNull();
+    const tiny = hubMapModel(
+      {
+        blocks: layout.blocks,
+        stations: [],
+        zones: [
+          { id: 'a', label: 'Hala', rect: { x0: 0, z0: 0, x1: 60, z1: 30 } },
+          { id: 'b', label: 'Wnęka', rect: { x0: 30, z0: 10, x1: 32, z1: 12 } },
+        ],
+      },
+      { x: 5, z: 2.5 },
+      0,
+      0,
+    );
+    expect(tiny.zones.find((z) => z.id === 'b')!.caption).toBeNull();
     const tracks = model.zones.find((z) => z.id === 'tracks')!;
     expect(caption('tracks')).toMatchObject({ anchor: 'start' });
     expect(caption('tracks')!.x).toBeGreaterThan(tracks.x);
@@ -94,21 +106,37 @@ describe('hubMapModel', () => {
     expect(caption('tracks')!.y).toBeLessThan(tracks.y + tracks.h);
   });
   it('podpis rodzica ucieka do prawego rogu, gdy lewy zajmuje dziecko', () => {
-    // Targ: lewy górny róg zajmują bramki biletowe, więc podpis idzie w prawo.
-    expect(model.zones.find((z) => z.id === 'market')!.caption).toMatchObject({
+    const rect = { x0: 0, z0: 0, x1: 40, z1: 30 };
+    const m = hubMapModel(
+      {
+        blocks: layout.blocks,
+        stations: [],
+        zones: [
+          { id: 'rodzic', label: 'Rodzic', rect },
+          {
+            id: 'dziecko',
+            label: 'Dziecko',
+            rect: { x0: 0, z0: 0, x1: 18, z1: 14 },
+          },
+        ],
+      },
+      { x: 5, z: 2.5 },
+      0,
+      0,
+    );
+    expect(m.zones.find((z) => z.id === 'rodzic')!.caption).toMatchObject({
       anchor: 'end',
     });
-    const canteen = model.zones.find((z) => z.id === 'canteen')!;
-    expect(canteen.caption).toMatchObject({ anchor: 'start' });
+    expect(m.zones.find((z) => z.id === 'dziecko')!.caption).toMatchObject({
+      anchor: 'start',
+    });
   });
   it('strefy zagnieżdżone są rysowane po rodzicu', () => {
     const order = model.zones.map((z) => z.id);
     for (const [child, parent] of [
       ['platform_s', 'hall'],
-      ['training', 'platform_n'],
-      ['gallery_n', 'platform_n'],
-      ['gates', 'market'],
-      ['wagon', 'tracks'],
+      ['mezzanine', 'platform_n'],
+      ['gallery_s', 'platform_s'],
     ] as const)
       expect(order.indexOf(child)).toBeGreaterThan(order.indexOf(parent));
   });
@@ -125,7 +153,9 @@ describe('hubMapModel', () => {
     );
     expect(color).toEqual({
       missions: 'amber',
-      workshop: 'green',
+      workshop: 'amber',
+      equipment: 'white',
+      upgrades: 'blue',
       talents: 'violet',
       arena: 'blue',
       trophies: 'white',

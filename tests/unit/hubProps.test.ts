@@ -230,32 +230,6 @@ it('kwestie Heli są z danych i powtarzalne dla seeda', () => {
   expect(lines.every((line) => texts.noodles.lines.includes(line))).toBe(true);
 });
 
-it('strzałki korytarza mieszczą się na podłodze i prowadzą na zachód / wschód', () => {
-  const arrows = layout.decals!.filter(
-    (d) => d.texture === 'floor_arrow' && d.position.z < -8,
-  );
-  expect(arrows).toHaveLength(3);
-  for (const d of arrows) {
-    expect(d.surface).toBe('floor');
-    expect(
-      layout.blocks.some((b) => {
-        const halfX =
-          (Math.abs(Math.cos(d.yaw)) * d.size.w +
-            Math.abs(Math.sin(d.yaw)) * d.size.h) /
-          2;
-        const halfZ =
-          (Math.abs(Math.sin(d.yaw)) * d.size.w +
-            Math.abs(Math.cos(d.yaw)) * d.size.h) /
-          2;
-        return (
-          Math.abs(b.position.y + b.size.y / 2 - (d.position.y - 0.012)) <
-            1e-6 &&
-          Math.abs(d.position.x - b.position.x) + halfX <= b.size.x / 2 &&
-          Math.abs(d.position.z - b.position.z) + halfZ <= b.size.z / 2
-        );
-      }),
-    ).toBe(true);
-    expect(d.yaw).toBeCloseTo(d.position.x < 0 ? Math.PI / 2 : -Math.PI / 2, 4);
-  }
+it('oprawa mieści się w limicie 36 świateł na każdym etapie kampanii', () => {
   expect(maxActiveLights(layout)).toBeLessThanOrEqual(36);
 });

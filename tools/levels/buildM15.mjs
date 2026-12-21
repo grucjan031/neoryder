@@ -1,3 +1,4 @@
+// `--level`: tylko geometria po zmianie kryjówki. Bez flagi nadpisuje też misję i fale (ręczne strojenie przepada).
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { format } from 'prettier';
 import { createServer } from 'vite';
@@ -94,7 +95,7 @@ const encounters = [
     hackerTarget: 'lacznosc',
     deployment: {
       sniper: [v(-6, 5.5, 0)],
-      hacker: [floor(11, 14.1), floor(21, 18.5)],
+      hacker: [floor(12.6, 13.2), floor(21, 18.5)],
       shielder: [east[1]],
     },
   }),
@@ -144,7 +145,7 @@ const level = {
   ],
   signs: hub.signs,
   decals: hub.decals,
-  setPieces: hub.setPieces,
+  setPieces: hub.setPieces.map((piece) => without(piece, ['after', 'until'])),
   ambientFx: [
     ...hub.ambientFx,
     ...[-40, -38, 38, 40].map((x, i) => ({
@@ -165,9 +166,8 @@ const level = {
   objectiveOrder: Object.keys(positions),
   floodFinale: {
     objective: 'zastawka',
-    surfaceY: read('hub/hideout').setPieces.find(
-      (p) => p.kind === 'waterSurface' && p.after === id,
-    ).position.y,
+    // Kulminacja: woda dochodzi pod krawędź peronu; w kryjówce po misji pompy trzymają ją niżej.
+    surfaceY: -0.12,
     position: pit(0, 0),
     size: { x: 92, z: 12 },
   },
@@ -377,11 +377,13 @@ for (const [i, e] of encounters.entries())
       groups: groups(turn),
     })),
   });
-for (const [path, data] of files)
+for (const [path, data] of files) {
+  if (process.argv.includes('--level') && !path.startsWith('levels/')) continue;
   writeFileSync(
     'src/data/' + path + '.json',
     await format(JSON.stringify(data), { parser: 'json' }),
   );
+}
 console.log({
   copied: blocks.length,
   cover: covers.length,

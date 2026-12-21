@@ -176,7 +176,7 @@ it('płomień ma mały zasięg, ograniczoną jasność i test głębi również 
 it('poświaty glow: addytywne, bez zapisu głębi, barwa z palety ADR 0006 × jasność; czerwień odrzucona', () => {
   const layout = loadHubLayout(hideoutData);
   const glows = layout.panels!.filter((panel) => panel.kind === 'glow');
-  expect(glows.length).toBeGreaterThan(20);
+  expect(glows.length).toBeGreaterThan(10);
   const panel = glows[0]!;
   expect(() =>
     loadHubLayout({

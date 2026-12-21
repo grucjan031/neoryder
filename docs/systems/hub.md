@@ -110,6 +110,10 @@ styl: `docs/adr/0006-neon-noir.md`.
 
 ## Układ i dane
 
+> **Przebudowa XII 2026 (w toku):** układ generuje `node tools/hub/kamienna/build.mjs [--check]`: Kuźnia (start, warsztat, ekwipunek,
+> rozbudowa, talenty), śluza trofeów, hala z kanałem, bar, serwerownia z radiem, pompy, ściana zaginionych. Plan i stan prac:
+> `docs/maps/hideout-noir-plan.md`. Opis niżej dotyczy poprzedniego układu (`tools/hub/hideout/`), z którego powstał poziom M15.
+
 - `src/data/hub/hideout.json` (`id` `hideout`, `name` „Kryjówka Iskry”, `theme` `hideout`, `playerSpawn` (−3,2; 0; 12,2) — przed kręgiem przy ognisku na P2) to układ
   „Węzeł Kamienna” (projekt: `docs/maps/hideout.md`). **Nie edytuj go ręcznie** — generuje go deterministyczny skrypt
   `node tools/hub/hideout/build.mjs` (z `--check` dodatkowo waliduje wynik `hubLayoutSchema` przez Vite SSR i wypisuje błędy).
@@ -158,9 +162,9 @@ styl: `docs/adr/0006-neon-noir.md`.
   Siedzący NPC (`animation` zaczyna się od `Sitting`) wymaga `seat` i siedziska pod miednicą, więc nie podlega walidacji bloków dla stojących postaci.
 - Motyw `hideout` (`src/data/themes/hideout.json`): bez deszczu i burzy (`rain.enabled: false`), bez panoramy miasta
   (`panoramaEnabled: 0`), niebo `skyTop #05070d` / `skyHorizon #1c1612`, ciepła mgła `#2a2128` (`fogStrength` 0,85, blisko 6 m, daleko 85 m,
-  `heightFogDensity` 0,012), światło otoczenia `hemiSky #7584a6` / `hemiGround #75699a` (`hemiIntensity` 3 — rozjaśnione dla 15-metrowej hali,
+  `heightFogDensity` 0,012), światło otoczenia `hemiSky #b6b1ae` / `hemiGround #8c8db4` (`hemiIntensity` 4,6 — rozjaśnione dla 15-metrowej hali,
   żeby sklepienie i perony nie ginęły w czerni), barwy `plaster #8a90a2` i `concrete #5f6b84` (wypełnienia sklepienia), spokojniejsze światło kluczowe
-  `#d8c6a8` (`keyIntensity` 0,85), bloom 0,34 / promień 0,85, winieta 0,28, kolor `interactive` `#d9dde3`, wróg `#e0262b`, gracz
+  `#d8c6a8` (`keyIntensity` 1,5), cieńszy tusz tylko tutaj (blok `look` motywu, opis w `render.md`), bloom 0,34 / promień 0,85, winieta 0,28, kolor `interactive` `#d9dde3`, wróg `#e0262b`, gracz
   `#00e5ff`, Rezonans `#ff2bd6`, kontur `#0c1220`. Układ definiuje 36 świateł o wyrównanym natężeniu 1,4–2,2 (limit testu: 36, w tym trzy wysokie pod sklepieniem o zasięgu 24 m), a
   `CityLights` włącza naraz do 8 świateł zależnie od kamery i jakości (`tuning.city.maxLights`); reszta to emisja i poświata (neony,
   paski `neon_*`, płomień, oprawy `city_lantern_string` ze stożkami, lampy w wagonie).
@@ -533,14 +537,14 @@ Wszystkie miejsca i kierunki odpowiadają przygotowanym rekwizytom, bez korekt w
 - `HubChatter` (`src/world/hubChatter.ts`) wybiera rozmowę w `radiusM` (domyślnie
   `chatterRadiusM`, 5 m) od środka bieżących pozycji uczestników. Otwarcie stacji lub dymek E blokuje
   start i przerywa aktywną rozmowę. Kwestia trwa `chatterLineBaseS + chatterLineCharS * text.length`,
-  między kwestiami jest `chatterGapS`; nagrana kwestia trwa co najmniej nagranie + `chatterVoicePadS`.
+  między kwestiami jest `chatterGapS`.
   Wybór: najpierw rozmowy słyszane najrzadziej, potem najbliższe — grupa przechodzi przez wszystkie tematy, zanim
   powtórzy pierwszy. Po ostatniej kwestii odnowienie tej rozmowy trwa `chatterCooldownS` (240 s), a inne rozmowy
   z tymi samymi NPC czekają `chatterGroupGapS` (25 s). Wyjście poza promień + `chatterExitMarginM` przerywa; powrót zaczyna od pierwszej kwestii.
   Przerwanie nie nakłada odnowienia. Każda nowa kwestia emituje `hub_chatter_line { conversation, npc, text, point }`, przerwanie aktywnej rozmowy —
   `hub_chatter_stopped`. Rozmowa z graczem (E) zaczyna od wylosowanej kwestii (`NpcDialogue(texts, startAt)`, `Rng`
   z seeda `hub-talk-start`), więc NPC nie wita każdym razem tym samym zdaniem; emituje `hub_npc_talk`.
-- Głos: `VoicePlayer` czyta nagrane kwestie (patrz `docs/systems/audio.md`, „Głosy NPC”); bez nagrania zostaje sam napis.
+- Kwestie są tylko tekstowe. Dymek rozmowy z graczem zostaje co najmniej `npcLineS`, a dla długiej kwestii `chatterLineBaseS + chatterLineCharS * długość`.
 - Mówca w bezczynności przechodzi w `Idle_Talking_Loop` lub `Sitting_Talking_Loop`, z crossfade;
   po kwestii wraca do swojego klipu. Ruch i inne zajęcia zachowują swój klip. `HubChatterUi`
   (`src/ui/hubChatter.ts`, CSS) rysuje mniejsze, półprzezroczyste napisy nad dymkiem/podpowiedzią (`bottom: 26%`, środek poziomo,

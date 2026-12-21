@@ -30,6 +30,7 @@ export const CITY_MODEL_PREFIXES = [
   'gol_',
   'nat_',
   'junk_',
+  'kz_',
 ] as const;
 export function isCityModelFile(model: string | undefined): boolean {
   return (

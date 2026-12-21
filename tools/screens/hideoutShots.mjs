@@ -1,14 +1,15 @@
 // Zrzuty kryjówki „Węzeł Kamienna” do oceny (docs/maps/hideout.md §8): 10 widoków audytu (`?scene=map-audit`)
 // i 45 ujęć FPP z `hub tp` (pozycje jak w tabeli ujęć w docs/systems/hub.md).
-// Użycie: node tools/screens/hideoutShots.mjs [katalog] [audit|fpp|all] [filtr nazwy]
+// Użycie: node tools/screens/hideoutShots.mjs [katalog] [audit|fpp|all] [filtr nazwy] [misje|all]
 // Domyślnie: artifacts/maps/hideout/after, all. Uruchamia własny serwer Vite i zamyka go na końcu.
-import { realpathSync } from 'node:fs';
+import { readdirSync, realpathSync } from 'node:fs';
 import { mkdir } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { chromium } from '@playwright/test';
 import { createServer, searchForWorkspaceRoot } from 'vite';
 
-const [outArg, mode = 'all', filter = ''] = process.argv.slice(2);
+const [outArg, mode = 'all', filter = '', campaign = ''] =
+  process.argv.slice(2);
 if (!['audit', 'fpp', 'all'].includes(mode))
   throw new Error(
     'Użycie: node tools/screens/hideoutShots.mjs [katalog] [audit|fpp|all] [filtr]',
@@ -16,55 +17,43 @@ if (!['audit', 'fpp', 'all'].includes(mode))
 const output = resolve(outArg ?? join('artifacts', 'maps', 'hideout', 'after'));
 /** Ujęcia FPP: `hub tp <x> <z> <yaw> <pitch>` (yaw 0 patrzy w −Z, 90 w −X). */
 const FPP = [
-  ['fpp-01-spawn', 'hub tp -3.2 12.2 0 2'],
-  ['fpp-02-vault-k', 'hub tp -2 8 30 25'],
-  ['fpp-03-missions', 'hub tp -4 -7.5 0 2'],
-  ['fpp-04-wagon', 'hub tp -9 -8.5 180 -4'],
-  ['fpp-05-train-p2', 'hub tp -20 10 20 3'],
-  ['fpp-06-p2-west', 'hub tp 10 10 90 3'],
-  ['fpp-07-canteen', 'hub tp -27 -18.5 0 -8'],
-  ['fpp-08-quarters', 'hub tp -10 -18.5 0 -5'],
-  ['fpp-09-radio', 'hub tp 9 -18.5 0 -8'],
-  ['fpp-10-power', 'hub tp 20 -18.5 0 -8'],
-  ['fpp-11-corridor', 'hub tp -20 -15.5 -90 0'],
-  ['fpp-12-market', 'hub tp -20 16 210 -4'],
-  ['fpp-13-bar', 'hub tp -4 15.2 180 -6'],
-  ['fpp-14-server', 'hub tp 12 15 180 -6'],
-  ['fpp-15-escalator', 'hub tp 30 15 180 18'],
-  ['fpp-16-arena', 'hub tp 30 -8.5 -80 0'],
-  ['fpp-17-portal-w', 'hub tp -32 9.5 45 -6'],
-  ['fpp-18-den', 'hub tp -26 9.5 120 -10'],
-  ['fpp-19-memorial', 'hub tp -8 28.5 180 0'],
-  // Drugie ujęcie każdego pomieszczenia (docs/maps/qa.md, etap B) i ciągi komunikacyjne.
-  ['fpp-20-canteen-back', 'hub tp -19 -24.6 65 -4'],
-  ['fpp-21-canteen-counter', 'hub tp -26 -24.9 0 -4'],
-  ['fpp-22-quarters-back', 'hub tp 1 -24.3 90 -4'],
-  ['fpp-23-quarters-medic', 'hub tp -3.6 -24.2 -45 -8'],
-  ['fpp-24-radio-back', 'hub tp 5.2 -19 -40 -4'],
-  ['fpp-25-power-back', 'hub tp 24.6 -25.4 -215 -6'],
-  ['fpp-26-corridor-back', 'hub tp 24 -15.5 90 0'],
-  ['fpp-27-toilet', 'hub tp 27 -14.8 -60 -8'],
-  ['fpp-28-market-stalls', 'hub tp -26.5 20.5 180 -4'],
-  ['fpp-29-market-back', 'hub tp -16 31 45 -3'],
-  ['fpp-30-booths', 'hub tp -29.5 25.2 90 -4'],
-  ['fpp-31-bar-back', 'hub tp -9 25 -20 -4'],
-  ['fpp-32-bar-counter', 'hub tp -1.5 19 -90 -4'],
-  ['fpp-33-server-back', 'hub tp 15.4 22.2 90 -4'],
-  ['fpp-34-server-racks', 'hub tp 13.5 18.8 -110 -4'],
-  ['fpp-35-escalator-side', 'hub tp 25.2 16 200 12'],
-  ['fpp-36-p1-east', 'hub tp 12 -9 -90 2'],
-  ['fpp-37-p1-west', 'hub tp -14 -9 90 2'],
-  ['fpp-38-p2-east', 'hub tp 8 10 -90 2'],
-  ['fpp-39-arena-corner', 'hub tp 36 -7.5 45 -4'],
-  ['fpp-40-memorial-back', 'hub tp -8 30.4 0 0'],
-  ['fpp-41-den-front', 'hub tp -31 8 200 -8'],
-  ['fpp-42-trophies', 'hub tp 34 8 -120 0'],
-  ['fpp-43-noodles', 'hub tp -25.2 -25.6 25 -22'],
-  ['fpp-44-medic', 'hub tp -0.7 -25.8 0 -14'],
-  ['fpp-45-stall', 'hub tp -26.5 26.2 150 -8'],
+  ['fpp-01-spawn', 'hub tp -47.5 0 -90 2'],
+  ['fpp-02-workshop', 'hub tp -43.2 -1.5 0 -4'],
+  ['fpp-03-equipment', 'hub tp -37.4 -2.5 0 0'],
+  ['fpp-04-talents', 'hub tp -37.4 -0.5 180 4'],
+  ['fpp-05-upgrades', 'hub tp -43.2 1.5 180 -6'],
+  ['fpp-06-forge-back', 'hub tp -35 0 90 0'],
+  ['fpp-07-lock', 'hub tp -33 2.5 -60 0'],
+  ['fpp-08-hall-gate', 'hub tp -27 0 -90 4'],
+  ['fpp-09-missions', 'hub tp -23.8 -7 0 4'],
+  ['fpp-10-fire', 'hub tp -10 -7 65 -2'],
+  ['fpp-11-containers', 'hub tp 2 -7.6 -60 8'],
+  ['fpp-12-p1-east', 'hub tp -6 -8.5 -90 4'],
+  ['fpp-13-p1-west', 'hub tp 22 -7.6 90 4'],
+  ['fpp-14-water', 'hub tp 0 -7.2 200 -12'],
+  ['fpp-15-p2-east', 'hub tp -22 8.5 -90 2'],
+  ['fpp-16-p2-west', 'hub tp 24 8.5 90 2'],
+  ['fpp-17-arena', 'hub tp 22 -7.6 -110 0'],
+  ['fpp-18-stall', 'hub tp -12 8 180 -4'],
+  ['fpp-19-bar', 'hub tp -8 -15 -30 -4'],
+  ['fpp-20-bar-back', 'hub tp -1.6 -21.6 140 -4'],
+  ['fpp-21-bar-tomasz', 'hub tp -3 -17 80 -8'],
+  ['fpp-22-server', 'hub tp 2.5 15 200 -4'],
+  ['fpp-23-server-back', 'hub tp 5.6 19 -60 -4'],
+  ['fpp-24-radio', 'hub tp 6.6 17 -70 -4'],
+  ['fpp-25-pumps', 'hub tp 23 15 170 -4'],
+  ['fpp-26-memorial', 'hub tp -21 14 180 2'],
+  ['fpp-27-under-deck', 'hub tp 17.6 -7.6 -30 -4'],
+  ['fpp-28-spawn-left', 'hub tp -47.5 0 -40 0'],
+  ['fpp-29-spawn-right', 'hub tp -47.5 0 -140 0'],
 ];
+/** Wszystkie misje kampanii: tak kryjówkę widzi gracz po M20. */
+const ALL_MISSIONS = readdirSync('src/data/missions')
+  .filter((f) => /^m\d\d-/.test(f))
+  .map((f) => f.replace('.json', ''))
+  .join(',');
 /** Równoległe strony (GPU przez ANGLE D3D11). */
-const WORKERS = 3;
+const WORKERS = Number(process.env.SHOT_WORKERS ?? 3);
 /** Czekamy, aż kamera, modele i napisy się ustalą. */
 const SETTLE_MS = { load: 7000, audit: 500, fpp: 900 };
 
@@ -156,7 +145,9 @@ try {
     const queue = FPP.filter(([name]) => !filter || name.match(filter));
     const worker = async () => {
       if (!queue.length) return;
-      const page = await open('scene=hub&debug=1&seed=hub-shots');
+      const page = await open(
+        `scene=hub&debug=1&seed=hub-shots&campaign=${campaign === 'all' ? ALL_MISSIONS : campaign || 'none'}`,
+      );
       await page.waitForFunction(() => window.__neoryder?.command);
       await page.waitForTimeout(SETTLE_MS.load);
       // Sama mapa: bez HUD-u i ostrza.

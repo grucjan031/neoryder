@@ -6238,5 +6238,35 @@
     "dominantColor": "#f5d9b9",
     "description": "Mapa tuneli Iskry",
     "bytes": 1985104
+  },
+  {
+    "id": "met_floor_medallion",
+    "category": "decals",
+    "path": "decals/met_floor_medallion.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#2b3653",
+    "description": "Mozaika posadzkowa z błyskawicą",
+    "bytes": 1026350
+  },
+  {
+    "id": "met_rug_deco",
+    "category": "decals",
+    "path": "decals/met_rug_deco.webp",
+    "width": 1024,
+    "height": 682,
+    "dominantColor": "#f79c15",
+    "description": "Dywan art déco",
+    "bytes": 893892
+  },
+  {
+    "id": "met_mural_iskra_hall",
+    "category": "posters",
+    "path": "posters/met_mural_iskra_hall.webp",
+    "width": 1536,
+    "height": 512,
+    "dominantColor": "#1c2b53",
+    "description": "Mural hali: ludzie Iskry i pociąg",
+    "bytes": 1108472
   }
 ]

@@ -14,15 +14,25 @@ import data from '../../src/data/scenes/horizonTest.json';
 const room = loadRoom(data);
 const profile = weatherDefinitions.get('clearNight')!;
 
-it('kryjówka „Węzeł Kamienna” (ok. 93 × 67 m) przechodzi w tryb rozszerzony z mgłą przed płaszczyzną far', () => {
+it('stacja Kamienna z M15 (ok. 93 × 67 m) przechodzi w tryb rozszerzony z mgłą przed płaszczyzną far', () => {
+  const kamienna = levelDefinitions.get('m15-kamienna')!;
   const fog = { nearM: 18, farM: 135 };
   const horizon = horizonParameters(
-    worldEnvelope(hideout.blocks, hideout.playerSpawn),
+    worldEnvelope(kamienna.blocks, kamienna.playerSpawn),
     fog,
   );
   expect(horizon.expanded).toBe(true);
   expect(horizon.near).toBeGreaterThanOrEqual(0.1);
   expect(horizon.far).toBeGreaterThanOrEqual(220);
+  expect(horizon.fogFar).toBeLessThan(horizon.far);
+});
+
+it('mniejsza kryjówka mieści się w zwykłym zasięgu, z mgłą przed płaszczyzną far', () => {
+  const horizon = horizonParameters(
+    worldEnvelope(hideout.blocks, hideout.playerSpawn),
+    { nearM: 8, farM: 70 },
+  );
+  expect(horizon.radiusM).toBeLessThan(horizon.far);
   expect(horizon.fogFar).toBeLessThan(horizon.far);
 });
 

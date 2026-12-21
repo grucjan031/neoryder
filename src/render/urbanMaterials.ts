@@ -75,6 +75,7 @@ const metroKinds = [
   'met_wall_tile_green',
   'met_wall_tile_cream',
   'met_vault_concrete',
+  'kz_wet_floor',
   'met_ballast',
   'met_platform_edge_strip',
   'met_rubber_floor',

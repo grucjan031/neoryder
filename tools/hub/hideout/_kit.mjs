@@ -11,7 +11,10 @@ export const Y = {
   floor: 0,
   pit: -1.6,
   rail: -1.3,
-  water: -1.1,
+  /** Tafla nad podkładami, pod główkami szyn (szyny wystają z wody). */
+  water: -1.42,
+  /** Po zalaniu z M15 pompy trzymają wodę wyraźnie pod krawędzią peronu. */
+  flood: -0.68,
   gallery: 5.5,
   /** Spód żeber sklepienia: żebra stoją na pilastrach 0..3 m, łuk zaczyna się na 8,88, wierzchołek 15. */
   vaultBase: 3,

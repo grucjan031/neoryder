@@ -1152,14 +1152,14 @@ Bryła bakteriofaga (`src/render/infernexView.ts`, pozy w `infernexPose.ts`): ka
 z okiem, kurczliwy trzon z zębatych pierścieni, płyta podstawy z igłą i sześć nóg z IK, które stawiają kroki trójkami.
 Główny motyw: **każde trafienie podpala** (status `burning`).
 
-| Wzorzec | Co robi | Kontra |
-|---|---|---|
-| `fan` | kule ognia krążą wokół głowy w zapowiedzi, potem salwa 3/5/7 wybuchających kul | boczny unik, osłona |
-| `charge` | zwija się w płonącą kulę, toczy i zostawia ślad ognia (`pool`); uderzenie w kolumnę ogłusza | uskocz za wysoki heks |
-| `leap` | skok z wbiciem igły, kałuża ognia w miejscu lądowania | wyjdź z kręgu |
-| `wave` | wstrzyknięcie igły w podłogę, pierścień ognia | przeskocz |
-| `sweep` | strumień ognia obracany łukiem 150–230° (sektor pokazany w zapowiedzi); osłona zatrzymuje płomień | schowaj się za wysokim heksem |
-| `swarm` | zarodniki `infernexSpore` (kamikadze, wybuch podpala) | zestrzel, zanim dolecą |
+| Wzorzec  | Co robi                                                                                           | Kontra                        |
+| -------- | ------------------------------------------------------------------------------------------------- | ----------------------------- |
+| `fan`    | kule ognia krążą wokół głowy w zapowiedzi, potem salwa 3/5/7 wybuchających kul                    | boczny unik, osłona           |
+| `charge` | zwija się w płonącą kulę, toczy i zostawia ślad ognia (`pool`); uderzenie w kolumnę ogłusza       | uskocz za wysoki heks         |
+| `leap`   | skok z wbiciem igły, kałuża ognia w miejscu lądowania                                             | wyjdź z kręgu                 |
+| `wave`   | wstrzyknięcie igły w podłogę, pierścień ognia                                                     | przeskocz                     |
+| `sweep`  | strumień ognia obracany łukiem 150–230° (sektor pokazany w zapowiedzi); osłona zatrzymuje płomień | schowaj się za wysokim heksem |
+| `swarm`  | zarodniki `infernexSpore` (kamikadze, wybuch podpala)                                             | zestrzel, zanim dolecą        |
 
 Ogień na podłodze (`pool`) liczy boss (`stepPools`): podpala co `bossPoolTickS`, gdy stopy gracza są niżej niż
 `bossPoolClearM` nad kałużą, więc skok go omija. Liczby w `tuning.enemies.bossPool*` i `bossJetHeightM`.
@@ -1175,6 +1175,7 @@ Boss mapy `boss5` (szczyt w Tatrach we mgle). Dane: `src/data/enemies/kane.json`
 Zrzuty: `node tools/screens/kaneShots.mjs [katalog] [filtr] [zapytanie]`. Test: `boss5Kane.test.ts`.
 
 Nowe wzorce `Boss` (wszystkie w stanie `swing`, snapshot `duel`):
+
 - `combo` — seria cięć w łuku (`hits[].atS` od początku serii, wypad `lungeM` w `lungeS` przed
   cięciem). Zwykłe cięcia mają tylko `#melee`, więc da się je sparować blokiem; sparowane cięcie
   (`melee_parried`) ogłusza Kane'a na `tuning.enemies.kane.parryStunS` z mnożnikiem obrażeń.
@@ -1189,8 +1190,8 @@ Nowe wzorce `Boss` (wszystkie w stanie `swing`, snapshot `duel`):
   okno na obrażenia.
 - `sweep` z `style: 'lightning'` — błyskawica Rezonansu obracana w łuku jak strumień ognia boss4;
   bez `burnS` nie podpala, tag `#power`. Skały i ściany zatrzymują wiązkę.
-Pozostałe: `fan` (czerwone ostrza Rezonansu `#power`, do odbicia ostrzem — `counterOnReflect`),
-`push`, `wave`.
+  Pozostałe: `fan` (czerwone ostrza Rezonansu `#power`, do odbicia ostrzem — `counterOnReflect`),
+  `push`, `wave`.
 
 Pola bossa: `deflect` — pocisk gracza trafiający z przodu (`frontDeg`) poza ciosem, ogłuszeniem i
 przejściem fazy odbija się z szansą wg fazy (`chance[faza]`) w strzelca (`speedMult`,
@@ -1200,8 +1201,7 @@ bok o `distanceM` (`kane.evadeMinM`–`evadeMaxM` od celu), nietykalny. `lines` 
 zapowiedź po `kane.introLineS`, docinki co `intervalS`, reakcje na odbicie, przewrócenie gracza i
 sparowanie (szanse w danych), kwestia przy każdej fazie i ostatnia przy śmierci; najkrótszy odstęp
 `minGapS`. Zdarzenie `boss_line` czyta `BossBar` (napis nisko na środku ekranu, czas z
-`tuning.vfx.bossLine*`). Kwestie są tylko napisami; `VoicePlayer` słucha `boss_line` i zagrałby
-nagranie `kane_*.mp3`, gdyby powstało (na razie żadnego).
+`tuning.vfx.bossLine*`). Kwestie są tylko napisami.
 `deathStyle: 'vanish'` — Kane nie pada: klip `Kane_Vanish`, potem rozpływa się w czerwonym żarze
 (`kane.vanishS`), ostrze gaśnie; ostatnia kwestia „Jeszcze się spotkamy, Rezonanto.”.
 Liczby widoku: `tuning.render.kane`.
@@ -1218,6 +1218,7 @@ nagle rozdzielić się na dwie postacie. Dane: `src/data/enemies/twin.json` i `t
 Test: `boss6Twin.test.ts`.
 
 Mechanika rozszczepienia:
+
 - `split` — obok bossa (z boku, po stronie z większym wolnym miejscem, `sideM`, odstęp od ściany
   `tuning.enemies.twin.splitWallM`) pojawia się połowa: osobny `Boss` z danych `enemyId` z polem
   `echo`. Połowa nie ma paska bossa ani kwestii (bez `boss_spawned`), ma własne zdrowie, a część
@@ -1229,11 +1230,12 @@ Mechanika rozszczepienia:
 - Ciosy Twina i połowy nie ranią siebie nawzajem.
 
 Pozostałe nowe wzorce (stan `swing`, snapshot `duel`):
+
 - `spin` — wir: boss sunie do celu (`speedMps`) i co `tickS` tnie dookoła w `radiusM`; ostatnie
   cięcie `#heavy` przewraca.
 - `throw` — `count` ostrzy rzuconych jak bumerang (`#power #blade_throw`) do `rangeM` albo ściany;
   potem wracają do dłoni bossa (`twin.throwReturnSpeedMult`). Odbite ostrze rani bossa.
 - `swap` — boss znika i po `vanishS` zamienia się miejscami z połową (bez połowy wraca w miejscu),
   po `strikeS` tnie w łuku (`#melee`, do sparowania).
-Wspólne z Kane'em: `combo` (4 cięcia), `dash`, `blink`, `deflect`, `evade`, `lines`,
-`deathStyle: 'vanish'` (połowa rozpada się w `twin.echoVanishS`).
+  Wspólne z Kane'em: `combo` (4 cięcia), `dash`, `blink`, `deflect`, `evade`, `lines`,
+  `deathStyle: 'vanish'` (połowa rozpada się w `twin.echoVanishS`).

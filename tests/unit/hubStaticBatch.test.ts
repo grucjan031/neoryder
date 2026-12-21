@@ -85,12 +85,12 @@ it('kryjówka: geometria statyczna scalona w komórkach, bez utraty trójkątów
       roots.push(root.name);
       const pre = stats(root);
       const limit = HUB_BATCH_CELL_M + largestExtent(root) + 0.001;
-      const bounds = new Box3().setFromObject(root);
+      const bounds = new Box3().setFromObject(root, true);
       batch(root, owned, options);
       const post = stats(root);
       expect(post.triangles).toBe(pre.triangles);
       expect(post.materials).toBe(pre.materials);
-      const afterBounds = new Box3().setFromObject(root);
+      const afterBounds = new Box3().setFromObject(root, true);
       if (!bounds.isEmpty()) {
         expect(afterBounds.min.distanceTo(bounds.min)).toBeLessThan(0.0001);
         expect(afterBounds.max.distanceTo(bounds.max)).toBeLessThan(0.0001);

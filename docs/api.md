@@ -2098,8 +2098,7 @@ hub_npc_talk: { npc: string; text: string; point?: Vec3 | null };
 ```
 
 Emitują: `MetaManager` (zdarzenia meta), scena kryjówki (`hub_station_opened`, `hub_npc_talk` przy rozmowie E, `hub_chatter_stopped` przy jej końcu) i `HubChatter`
-(`hub_chatter_line` z pozycją mówcy, `hub_chatter_stopped` przy przerwaniu). Słucha ich `VoicePlayer` (`src/audio/voicePlayer.ts`),
-który czyta nagrane kwestie z mapy `src/data/audio/voice.json` (`voiceLine(npc, text)` w `src/audio/voiceLines.ts`).
+(`hub_chatter_line` z pozycją mówcy, `hub_chatter_stopped` przy przerwaniu). Kwestie są tylko tekstowe.
 
 ### Naszywki Iskry — osiągnięcia (S4b-01)
 
@@ -2156,8 +2155,7 @@ przełącza klipy z crossfade i ogranicza aktualizacje odległych mixerów.
 `NpcTexts.conversations?`: `{ id; npcs: string[]; radiusM?; lines: {npc; text}[] }[]`.
 `loadNpcTexts(data, npcs?)` sprawdza schemat i przy przekazanym układzie także id uczestników.
 `src/world/hubChatter.ts`: `HubChatter.step(dt, player, blocked)` wybiera najbliższą rozmowę
-w promieniu od środka bieżących pozycji uczestników, obsługuje kwestie, przerwy i odnowienie. Piąty argument konstruktora `lineDuration(npc, text)` zwraca
-czas nagrania (s) albo `undefined`; kwestia trwa wtedy co najmniej nagranie + `chatterVoicePadS`.
+w promieniu od środka bieżących pozycji uczestników, obsługuje kwestie, przerwy i odnowienie.
 `interrupt()` przerywa bez odnowienia; `force(id)` pomija odległość i odnowienie do końca rozmowy.
 `line` to `{ conversation, npc, text } | null`; nowe kwestie emitują `hub_chatter_line`.
 `HubChatterUi.update(line)` aktualizuje DOM tylko przy zmianie kwestii, wyłącznie z renderu sceny.
@@ -2178,6 +2176,9 @@ interface HubScreens {  // wstrzykiwane do HubScene (opcja `screens`)
 }
 // HtmlHubScreens(parent, { panels?: Partial<Record<HubStationId, HubPanelFactory>>, host?: { manager, save, navigate } })
 // montuje panel (src/ui/hub/hubPanel.ts) stacji z rejestru; HubScene opcje: metaStore?, panels?, metaBar?.
+// Stacje `equipment` (ekwipunek) i `upgrades` (rozbudowa kryjówki) stoją w Kuźni i czekają na swoje systemy:
+// system dodaje `HubPanelFactory` pod tym id w DEFAULT_PANELS (src/scenes/hub.ts). Bez fabryki widać opis z meta.pl.json.
+// HubLayout.playerSpawnYawDeg?: kierunek patrzenia na starcie (0 = −Z, −90 = +X).
 // Pasek meta: createMetaBar(manager, bus) w src/ui/hub/metaBar.ts. Tablica misji: createMissionsPanel w src/ui/hub/missionsPanel.ts.
 class HubStations {  // czysta logika stref, bez DOM
   constructor(zones: readonly HubZone[], bus: EventBus, exitMarginM: number);
@@ -2951,7 +2952,7 @@ Snapshot wroga udostępnia widokowi tryb ruchu `chimeraMode` (skradanie, sprint,
 | --- | --- | --- |
 | `departureBoard` | `position` w środku tablicy, `size: {w,h}` | opcjonalne `rows: string[]` i `yaw` w radianach, przód +Z |
 | `lightShaft` | `position` na środku górnej krawędzi, `size: {x,y,z}` do podłogi | `color` (#fff1d6 lub #3d7bff), dodatnie `intensity` |
-| `waterSurface` | `position` w środku lustra, `size: {x,z}` | opcjonalne `drips: Vec3[]` we współrzędnych świata, rzutowane na taflę |
+| `waterSurface` | `position` w środku lustra, `size: {x,z}` | opcjonalne `drips: Vec3[]` we współrzędnych świata, rzutowane na taflę; `shoreM` (nieregularny brzeg), `reflectBox: {min,max}` (odbicia wnętrza) |
 | `fusionReactor` | `position` na środku podstawy | opcjonalne `yaw` i `scale` |
 
 Blok kryjówki przyjmuje `rotation: Vec3` (kąty Eulera XYZ w radianach). Obrót działa wokół środka bloku na model, bryłę zastępczą i kolizję. Starsze `yaw` to dodatkowy obrót samego modelu wokół lokalnej osi Y. Znacznik `ceiling` przypisuje geometrię do grupy audytu `room-ceilings`. Poza poziomem wejścia pozycje i trasy stojących NPC wymagają poziomej podpory `walkable: true`.

@@ -63,6 +63,10 @@ export const setPieceSchema = z.discriminatedUnion('kind', [
       position: vec3,
       size: z.object({ x: positive, z: positive }),
       drips: z.array(vec3).optional(),
+      /** Nieregularny brzeg: największe cofnięcie linii wody od prostokąta `size` (m). */
+      shoreM: positive.optional(),
+      /** Prostopadłościan wnętrza (świat): odbicia z poprawną perspektywą zamiast mapy otoczenia. */
+      reflectBox: z.object({ min: vec3, max: vec3 }).strict().optional(),
     })
     .strict(),
 ]);
@@ -86,6 +90,7 @@ export const BLOCK_MATERIALS = [
   'met_wall_tile_green',
   'met_wall_tile_cream',
   'met_vault_concrete',
+  'kz_wet_floor',
   'met_ballast',
   'met_platform_edge_strip',
   'met_rubber_floor',

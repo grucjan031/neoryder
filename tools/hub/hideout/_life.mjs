@@ -48,7 +48,7 @@ export function buildStations(L) {
   box(L, -4.1, -3.9, 4.0, 5.2, 10.3, 10.5, 'metal');
   decor(L, 'met_station_clock', -4, 4.0, 10.32, PI);
   // Warianty kampanii: przekreślone huty na tablicy (po M06), skrzynie z listu przewozowego (po M03).
-  neonText(L, 'HUTY PRZEKREŚLONE', -4, 3.4, -12.68, 6, 1.4, 0, C.white, {
+  neonText(L, 'HUTY PRZEKREŚLONE', -4, 3.39, -12.68, 4.7, 0.26, 0, C.white, {
     after: 'm06-odlewnia',
     cross: true,
   });
@@ -133,13 +133,13 @@ export function buildStations(L) {
   box(L, 39.2, 40, 0, 1.6, -12.4, -10.8, 'metal');
   box(L, 39.14, 39.2, 0.9, 1.4, -11.9, -11.3, 'metal', { interactive: true });
   panel(L, 'screen', 'screen_status', 39.98, 2.0, -9.6, 1.2, 0.6, -Q);
-  light(L, 37.5, 4.2, -10.5, C.blue, 1.8, 9, {
+  light(L, 37.5, 4.2, -10.5, C.blue, 6, 11, {
     flicker: { pattern: 'buzz', strength: 0.08, periodS: 0.3 },
   });
   // Stół misji: światło bursztynowe.
-  light(L, -4, 4.4, -9.6, C.amber, 2.1, 9);
+  light(L, -4, 4.4, -9.6, C.amber, 8, 12);
   // Warsztat: lampka w wagonie.
-  light(L, mira, 1.9, TRAIN_Z, C.green, 1.6, 7);
+  light(L, mira, 1.9, TRAIN_Z, C.green, 4, 8);
   buildTrophyWall(L);
 }
 
@@ -311,7 +311,7 @@ export function buildDen(L) {
   neonText(L, 'KTO ZNIKŁ?', -28.4, 1.2, 12.97, 1.0, 0.2, PI, C.amber);
   // Lampion na skrzynce, ciepła lampka i rysunki dzieci nad kocem.
   decor(L, 'bw_targ_paper_lantern_amber', -28.6, 1.75, 12.62);
-  light(L, -30.4, 1.1, 10.4, C.amber, 2.0, 7, {
+  light(L, -30.4, 1.1, 10.4, C.amber, 4, 8, {
     flicker: { pattern: 'pulse', strength: 0.2, periodS: 2.6 },
   });
   decal(L, 'met_kids_chalk', -26.2, 1.25, 12.97, 2.0, 2.0, PI, 'wall');

@@ -45,7 +45,9 @@ export interface HubMapPlayer {
 /** Kolor znacznika stacji = kolor jej neonowego napisu w hali. */
 export const HUB_MAP_STATION_COLORS: Record<string, HubZoneColor> = {
   missions: 'amber',
-  workshop: 'green',
+  workshop: 'amber',
+  equipment: 'white',
+  upgrades: 'blue',
   talents: 'violet',
   arena: 'blue',
   trophies: 'white',

@@ -18,9 +18,6 @@ interface Conversation {
   plays: number;
 }
 
-/** Długość nagranej kwestii (s) albo undefined, gdy jest tylko napis. */
-export type LineDuration = (npc: string, text: string) => number | undefined;
-
 /** Deterministyczny zegar rozmów. Pozycje uczestników są referencjami do stanu symulacji. */
 export class HubChatter {
   private readonly conversations: Conversation[];
@@ -37,7 +34,6 @@ export class HubChatter {
     positions: ReadonlyMap<string, Vec3>,
     private readonly tuning: Tuning['hub'],
     private readonly bus?: EventBus,
-    private readonly lineDuration: LineDuration = () => undefined,
   ) {
     this.conversations = defs.map((def) => ({
       def,
@@ -163,12 +159,9 @@ export class HubChatter {
       point: line.point ?? this.active!.positions[this.lastSpeaker] ?? null,
     };
     this.gap = false;
-    const voiced = this.lineDuration(line.npc, line.text);
-    this.left = Math.max(
+    this.left =
       this.tuning.chatterLineBaseS +
-        this.tuning.chatterLineCharS * line.text.length,
-      voiced === undefined ? 0 : voiced + this.tuning.chatterVoicePadS,
-    );
+      this.tuning.chatterLineCharS * line.text.length;
     this.bus?.emit('hub_chatter_line', this.current);
   }
 

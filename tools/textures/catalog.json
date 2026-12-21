@@ -6030,5 +6030,35 @@
     "subject": "Square opaque edge-to-edge hand-annotated resistance map of metro tunnels on aged paper: tunnel lines, stations as circles, amber routes, violet danger zones, pins with string, taped photos corners, pencil notes as illegible scribbles",
     "prompt": "Square opaque edge-to-edge hand-annotated resistance map of metro tunnels on aged paper: tunnel lines, stations as circles, amber routes, violet danger zones, pins with string, taped photos corners, pencil notes as illegible scribbles. Only readable text, title at the top: „TUNELE ISKRY”. Stylized hand-painted graphic-novel game art, bold ink contours, Neon Noir. Palette only amber, warm white, blue-leaning violet, cobalt blue, bottle green, charcoal. STRICTLY no red, cyan, turquoise, pink or magenta. No watermark, no real brands.",
     "set": "hideout3"
+  },
+  {
+    "id": "met_floor_medallion",
+    "category": "decals",
+    "width": 1024,
+    "height": 1024,
+    "description": "Mozaika posadzkowa z błyskawicą",
+    "subject": "Round art deco metro station floor mosaic seen from directly above: eight-point compass rose, amber lightning bolt in the centre, cream, green and navy stone rings, slightly worn",
+    "prompt": "Round art deco metro station floor mosaic seen from directly above: eight-point compass rose, amber lightning bolt in the centre, cream, green and navy stone rings, slightly worn. Flat comic cel shading, bold clean outlines, palette amber, bottle green, navy, violet, cream. No red, cyan, magenta, no text.",
+    "set": "hideout4"
+  },
+  {
+    "id": "met_rug_deco",
+    "category": "decals",
+    "width": 1024,
+    "height": 682,
+    "description": "Dywan art déco",
+    "subject": "Old geometric art deco rug seen from directly above, zigzag border, diamonds and track lines, violet, amber, cream and green, frayed",
+    "prompt": "Old geometric art deco rug seen from directly above, zigzag border, diamonds and track lines, violet, amber, cream and green, frayed. Flat comic cel shading, bold clean outlines, palette amber, bottle green, navy, violet, cream. No red, cyan, magenta, no text.",
+    "set": "hideout4"
+  },
+  {
+    "id": "met_mural_iskra_hall",
+    "category": "posters",
+    "width": 1536,
+    "height": 512,
+    "description": "Mural hali: ludzie Iskry i pociąg",
+    "subject": "Wide 3:1 heroic street mural of the underground resistance: cook with a steaming bowl, engineer with a welder, children with a cat and paper boats, metro train bursting out of a tunnel in amber light, guard with a lantern, pianist, rainy night city behind",
+    "prompt": "Wide 3:1 heroic street mural of the underground resistance: cook with a steaming bowl, engineer with a welder, children with a cat and paper boats, metro train bursting out of a tunnel in amber light, guard with a lantern, pianist, rainy night city behind. Flat comic cel shading, bold clean outlines, palette amber, bottle green, navy, violet, cream. No red, cyan, magenta, no text.",
+    "set": "hideout4"
   }
 ]

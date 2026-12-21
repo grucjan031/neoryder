@@ -5,6 +5,21 @@ const nonnegative = z.number().finite().nonnegative();
 const unit = nonnegative.max(1);
 const inkDefaults = { ...tuning.render };
 export const themeSchema = z.object({
+  /** Korekta stylu komiksowego (`lookPresets.ts`) tylko dla tego motywu, np. cieńszy tusz we wnętrzach. */
+  look: z
+    .object({
+      inkWidth: nonnegative,
+      inkNormalScale: unit,
+      inkNormalFadeNearM: nonnegative,
+      inkNormalFadeFarM: nonnegative,
+      outlineNormalThreshold: nonnegative,
+      outlineFarNormal: unit,
+      outlineColor: color,
+      celStrength: unit,
+    })
+    .partial()
+    .strict()
+    .optional(),
   id: z.string().regex(/^[a-zA-Z0-9_]+$/),
   render: z
     .object({

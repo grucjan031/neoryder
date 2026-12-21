@@ -1,6 +1,9 @@
 // Ślady kampanii w kryjówce (warunki `after`/`until`): rekwizyty, napisy i zmiany po kolejnych misjach.
 // Generator dokłada je do układu — bez tego pliku przebudowa kasowałaby ślady wszystkich misji.
 
+import { Y } from './_kit.mjs';
+import { HALL_BOX, WATER_DRIPS } from './_hall.mjs';
+
 /** Na początku list (kolejność jak w dotychczasowych danych). */
 const FIRST = {
   panels: [],
@@ -132,14 +135,14 @@ const LAST = {
       text: 'TABLICA PUSTA',
       position: {
         x: -4,
-        y: 2.6,
+        y: 2.66,
         z: -12.64,
       },
       size: {
-        w: 3,
-        h: 0.4,
+        w: 2.2,
+        h: 0.26,
       },
-      yaw: 0,
+      yaw: 2.2,
       color: '#fff1d6',
       after: 'm20-cisza',
     },
@@ -147,14 +150,14 @@ const LAST = {
       text: 'Kampania ukończona — tryb wolny wkrótce',
       position: {
         x: -4,
-        y: 2.24,
+        y: 2.34,
         z: -12.64,
       },
       size: {
-        w: 6.4,
-        h: 0.28,
+        w: 5.2,
+        h: 0.24,
       },
-      yaw: 0,
+      yaw: 5.2,
       color: '#fff1d6',
       after: 'm20-cisza',
     },
@@ -317,9 +320,9 @@ const LAST = {
     {
       model: 'bw_treatment_bed',
       position: {
-        x: 13,
+        x: 15.2,
         y: 0,
-        z: 20,
+        z: 22.8,
       },
       after: 'm04-ladunek-klasy-k',
       until: 'm15-kamienna',
@@ -338,15 +341,10 @@ const LAST = {
   setPieces: [
     {
       kind: 'waterSurface',
-      position: {
-        x: 0,
-        y: -0.12,
-        z: 0,
-      },
-      size: {
-        x: 92,
-        z: 12,
-      },
+      position: { x: 0, y: Y.flood, z: 0 },
+      size: { x: 92, z: 12 },
+      reflectBox: HALL_BOX,
+      drips: WATER_DRIPS.map(([x, z]) => ({ x, y: Y.flood, z })),
       after: 'm15-kamienna',
     },
   ],
@@ -354,6 +352,13 @@ const LAST = {
 
 /** Meble z kolizją stawiane po misjach (galeria G1-N). */
 const FURNITURE = [
+  {
+    size: { x: 3.6, y: 1.5, z: 1.4 },
+    position: { x: 3.2, y: Y.flood - 0.16 + 0.75, z: 3.4 },
+    model: 'met_rowboat',
+    material: 'wood',
+    after: 'm15-kamienna',
+  },
   {
     size: {
       x: 2.08,
@@ -393,9 +398,9 @@ const FURNITURE = [
       z: 2,
     },
     position: {
-      x: 13,
+      x: 15.2,
       y: 0.32,
-      z: 20,
+      z: 22.8,
     },
     material: 'metal',
     visible: false,

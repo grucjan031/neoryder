@@ -8,6 +8,7 @@ import { createLayout } from './_kit.mjs';
 import { buildHall, buildTunnelHaze } from './_hall.mjs';
 import { buildWings } from './_wings.mjs';
 import { buildInteriors } from './_interiors.mjs';
+import { buildHeroes } from './_heroes.mjs';
 import { applyCampaign } from './_campaign.mjs';
 import {
   buildDen,
@@ -23,6 +24,7 @@ export function buildHideout() {
   buildHall(L);
   buildWings(L);
   buildInteriors(L);
+  buildHeroes(L);
   buildTunnelHaze(L);
   buildStations(L);
   buildProps(L);

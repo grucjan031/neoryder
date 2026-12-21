@@ -305,7 +305,7 @@ export interface GameEvents {
   };
   boss_phase: { id: EntityId; phase: number; phases: number };
   boss_shield: { id: EntityId; current: number; max: number };
-  /** Boss5: kwestia bossa w walce (napis pod paskiem, głos przez VoicePlayer). */
+  /** Boss5: kwestia bossa w walce (napis pod paskiem). */
   boss_line: { id: EntityId; speaker: string; text: string };
   /** Boss5: boss znika (`phase: 'out'`) albo pojawia się (`'in'`) w `point` (stopy). */
   boss_blink: { id: EntityId; phase: 'out' | 'in'; point: Vec3 };
