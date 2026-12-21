@@ -6158,5 +6158,85 @@
     "dominantColor": "#241d25",
     "description": "ECHO SŁUCHA",
     "bytes": 685752
+  },
+  {
+    "id": "met_checker_floor",
+    "category": "surfaces",
+    "path": "surfaces/met_checker_floor.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#364315",
+    "description": "Posadzka jadłodajni w szachownicę",
+    "bytes": 1465634
+  },
+  {
+    "id": "met_oil_paint",
+    "category": "surfaces",
+    "path": "surfaces/met_oil_paint.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#a3a967",
+    "description": "Lamperia olejna kwater",
+    "bytes": 147986
+  },
+  {
+    "id": "met_deco_wallpaper",
+    "category": "surfaces",
+    "path": "surfaces/met_deco_wallpaper.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#232634",
+    "description": "Tapeta art déco baru",
+    "bytes": 2169522
+  },
+  {
+    "id": "met_hex_floor",
+    "category": "surfaces",
+    "path": "surfaces/met_hex_floor.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#ecd8ba",
+    "description": "Posadzka heksagonalna toalety i sali pamięci",
+    "bytes": 1312632
+  },
+  {
+    "id": "met_mural_exodus",
+    "category": "posters",
+    "path": "posters/met_mural_exodus.webp",
+    "width": 1024,
+    "height": 512,
+    "dominantColor": "#272428",
+    "description": "Mural korytarza: historia Kamiennej",
+    "bytes": 926862
+  },
+  {
+    "id": "met_mural_market",
+    "category": "posters",
+    "path": "posters/met_mural_market.webp",
+    "width": 1024,
+    "height": 512,
+    "dominantColor": "#fdf6dc",
+    "description": "Mural targu",
+    "bytes": 1012988
+  },
+  {
+    "id": "met_kids_chalk",
+    "category": "decals",
+    "path": "decals/met_kids_chalk.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#fafafa",
+    "description": "Rysunki kredą dzieci",
+    "bytes": 1059446
+  },
+  {
+    "id": "met_iskra_stencil_map",
+    "category": "posters",
+    "path": "posters/met_iskra_stencil_map.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#f5d9b9",
+    "description": "Mapa tuneli Iskry",
+    "bytes": 1985104
   }
 ]

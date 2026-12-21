@@ -1,0 +1,79 @@
+{
+  "set": "hideout3",
+  "tool": "built-in imagegen (Codex), sequential single-image calls",
+  "textures": [
+    {
+      "id": "met_checker_floor",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Posadzka jadłodajni w szachownicę",
+      "subject": "ONLY a square seamless material texture: old checkerboard canteen floor of small square ceramic tiles, exactly 8 by 8 tiles, alternating warm cream and dark bottle green, worn glaze, hairline cracks, a few chipped corners, dark grout",
+      "prompt": "ONLY a square seamless material texture: old checkerboard canteen floor of small square ceramic tiles, exactly 8 by 8 tiles, alternating warm cream and dark bottle green, worn glaze, hairline cracks, a few chipped corners, dark grout. Flat even illumination, orthographic front-on, full bleed, uniform scale, seamlessly tileable on both axes. NO text, NO letters, NO logo, NO objects. Stylized hand-painted graphic-novel game texture with fine ink lines and wear. STRICTLY no red, cyan, turquoise, pink or magenta. 1024x1024."
+    },
+    {
+      "id": "met_oil_paint",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Lamperia olejna kwater",
+      "subject": "ONLY a square seamless material texture: old institutional wall painted with glossy sage green oil paint, brush marks, small flaking chips revealing cream undercoat and grey plaster, faint scuffs",
+      "prompt": "ONLY a square seamless material texture: old institutional wall painted with glossy sage green oil paint, brush marks, small flaking chips revealing cream undercoat and grey plaster, faint scuffs. No horizontal band, no border. Flat even illumination, orthographic front-on, full bleed, uniform scale, seamlessly tileable on both axes. NO text, NO letters, NO logo, NO objects. Stylized hand-painted graphic-novel game texture with fine ink lines and wear. STRICTLY no red, cyan, turquoise, pink or magenta. 1024x1024."
+    },
+    {
+      "id": "met_deco_wallpaper",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Tapeta art déco baru",
+      "subject": "ONLY a square seamless wallpaper swatch: art deco fan scallop pattern, deep indigo navy background with thin antique gold ochre lines, slightly aged and rubbed, 6 by 6 repeats",
+      "prompt": "ONLY a square seamless wallpaper swatch: art deco fan scallop pattern, deep indigo navy background with thin antique gold ochre lines, slightly aged and rubbed, 6 by 6 repeats. Flat even illumination, orthographic front-on, full bleed, uniform scale, seamlessly tileable on both axes. NO text, NO letters, NO logo, NO objects. Stylized hand-painted graphic-novel game texture with fine ink lines and wear. STRICTLY no red, cyan, turquoise, pink or magenta. 1024x1024."
+    },
+    {
+      "id": "met_hex_floor",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Posadzka heksagonalna toalety i sali pamięci",
+      "subject": "ONLY a square seamless material texture: vintage small hexagonal mosaic floor tiles, warm off-white hexagons with a regular sparse pattern of charcoal hexagon flowers, aged grout, few cracks",
+      "prompt": "ONLY a square seamless material texture: vintage small hexagonal mosaic floor tiles, warm off-white hexagons with a regular sparse pattern of charcoal hexagon flowers, aged grout, few cracks. Flat even illumination, orthographic front-on, full bleed, uniform scale, seamlessly tileable on both axes. NO text, NO letters, NO logo, NO objects. Stylized hand-painted graphic-novel game texture with fine ink lines and wear. STRICTLY no red, cyan, turquoise, pink or magenta. 1024x1024."
+    },
+    {
+      "id": "met_mural_exodus",
+      "category": "posters",
+      "width": 1024,
+      "height": 512,
+      "description": "Mural korytarza: historia Kamiennej",
+      "subject": "A wide 2:1 opaque edge-to-edge wall mural painted by resistance fighters on station tiles: silhouettes of people with lanterns walking along metro tracks out of a tunnel toward a huge amber lightning bolt rising like a sun over a dark city skyline",
+      "prompt": "A wide 2:1 opaque edge-to-edge wall mural painted by resistance fighters on station tiles: silhouettes of people with lanterns walking along metro tracks out of a tunnel toward a huge amber lightning bolt rising like a sun over a dark city skyline. Strong readable shapes, spray and brush texture, drips. Only text, small at the bottom: „ŚWIATŁO NIESIEMY SAMI”. Stylized hand-painted graphic-novel game art, bold ink contours, Neon Noir. Palette only amber, warm white, blue-leaning violet, cobalt blue, bottle green, charcoal. STRICTLY no red, cyan, turquoise, pink or magenta. No watermark, no real brands."
+    },
+    {
+      "id": "met_mural_market",
+      "category": "posters",
+      "width": 1024,
+      "height": 512,
+      "description": "Mural targu",
+      "subject": "A wide 2:1 opaque edge-to-edge wall mural: joyful underground market, mushrooms, noodle bowls, fish, vegetables, wrenches and radios flying out of an open crate, amber lanterns, a black cat with green eyes sitting in the center",
+      "prompt": "A wide 2:1 opaque edge-to-edge wall mural: joyful underground market, mushrooms, noodle bowls, fish, vegetables, wrenches and radios flying out of an open crate, amber lanterns, a black cat with green eyes sitting in the center. Only text, large: „TARG KAMIENNA”. Stylized hand-painted graphic-novel game art, bold ink contours, Neon Noir. Palette only amber, warm white, blue-leaning violet, cobalt blue, bottle green, charcoal. STRICTLY no red, cyan, turquoise, pink or magenta. No watermark, no real brands."
+    },
+    {
+      "id": "met_kids_chalk",
+      "category": "decals",
+      "width": 1024,
+      "height": 1024,
+      "description": "Rysunki kredą dzieci",
+      "subject": "ONLY a decal isolated on a genuinely transparent background with clear margins: naive children's chalk drawings on nothing: a smiling cat with a crown, a metro train with lightning bolt, a house with sun, two stick figure kids holding hands, a hopscotch grid",
+      "prompt": "ONLY a decal isolated on a genuinely transparent background with clear margins: naive children's chalk drawings on nothing: a smiling cat with a crown, a metro train with lightning bolt, a house with sun, two stick figure kids holding hands, a hopscotch grid. White, amber, violet and blue chalk strokes, dusty. No text, no backing board, no wall.",
+      "transparent": true
+    },
+    {
+      "id": "met_iskra_stencil_map",
+      "category": "posters",
+      "width": 1024,
+      "height": 1024,
+      "description": "Mapa tuneli Iskry",
+      "subject": "Square opaque edge-to-edge hand-annotated resistance map of metro tunnels on aged paper: tunnel lines, stations as circles, amber routes, violet danger zones, pins with string, taped photos corners, pencil notes as illegible scribbles",
+      "prompt": "Square opaque edge-to-edge hand-annotated resistance map of metro tunnels on aged paper: tunnel lines, stations as circles, amber routes, violet danger zones, pins with string, taped photos corners, pencil notes as illegible scribbles. Only readable text, title at the top: „TUNELE ISKRY”. Stylized hand-painted graphic-novel game art, bold ink contours, Neon Noir. Palette only amber, warm white, blue-leaning violet, cobalt blue, bottle green, charcoal. STRICTLY no red, cyan, turquoise, pink or magenta. No watermark, no real brands."
+    }
+  ]
+}

@@ -8,6 +8,7 @@ import { createLayout } from './_kit.mjs';
 import { buildHall, buildTunnelHaze } from './_hall.mjs';
 import { buildWings } from './_wings.mjs';
 import { buildInteriors } from './_interiors.mjs';
+import { applyCampaign } from './_campaign.mjs';
 import {
   buildDen,
   buildFauna,
@@ -29,7 +30,7 @@ export function buildHideout() {
   buildNpcs(L);
   buildZones(L);
   buildFauna(L);
-  return {
+  return applyCampaign({
     id: 'hideout',
     name: 'Kryjówka Iskry',
     theme: 'hideout',
@@ -49,7 +50,7 @@ export function buildHideout() {
     props: L.props,
     fauna: L.fauna,
     zones: L.zones,
-  };
+  });
 }
 
 const out = fileURLToPath(

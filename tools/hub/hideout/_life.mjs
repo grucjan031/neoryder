@@ -8,6 +8,7 @@ import {
   box,
   decal,
   decor,
+  furn,
   light,
   mblock,
   neonText,
@@ -39,7 +40,7 @@ export function buildStations(L) {
     yaw: 0,
     rows: [
       'M01 MASZTY        PERON 1',
-      'M03 LIST PRZEWOZOWY  PERON 2',
+      'M03 LIST PRZEWOZ. PERON 2',
       'M06 ODLEWNIA      PERON 1',
       'ZAJEZDNIA         ODWOLANY',
     ],
@@ -146,23 +147,23 @@ export function buildStations(L) {
 // Stacja `trophies` otwiera panel pamiątek; ściana w świecie to oprawa (pamiątki pokazuje panel).
 function buildTrophyWall(L) {
   const z = 9.5;
-  box(L, 39.78, 40, 0.9, 2.7, z - 2.3, z + 2.3, 'metal');
-  for (const y of [1.1, 1.7, 2.3])
-    box(L, 39.6, 39.78, y, y + 0.05, z - 2.1, z + 2.1, 'wood');
-  box(L, 39.74, 39.78, 0.9, 1.0, z - 0.5, z + 0.5, 'metal', {
+  // Dwie przeszklone gabloty przy ścianie, na wieńcu listwa interakcji.
+  for (const dz of [-1.2, 1.2])
+    furn(L, 'res_trophy_case_tall', 39.56, 0, z + dz, -Q);
+  box(L, 39.3, 39.7, 2.4, 2.48, z - 0.5, z + 0.5, 'metal', {
     interactive: true,
   });
   L.stations.push({
     id: 'trophies',
     focus: {
-      position: { x: 39.8, y: 1.8, z },
-      size: { x: 0.4, y: 1.8, z: 4.6 },
+      position: { x: 39.5, y: 1.6, z },
+      size: { x: 0.95, y: 2.2, z: 4.6 },
     },
     position: pt(38.2, z),
     radius: 1.2,
     label: 'TROFEA',
     sign: {
-      position: { x: 39.98, y: 3.1, z },
+      position: { x: 39.98, y: 3.25, z },
       size: { w: 2.2, h: 0.4 },
       yaw: -Q,
       color: C.white,
@@ -171,17 +172,22 @@ function buildTrophyWall(L) {
 }
 
 export function buildProps(L) {
+  // Poligon: manekiny pod schodami i stół z bronią przy ścianie czołowej.
+  furn(L, 'met_training_dummy', 29.6, 0, -10.4, Q);
+  furn(L, 'met_training_dummy', 29.6, 0, -8.7, Q);
+  furn(L, 'met_weapon_bench', 39.52, 0, -7.75, -Q);
   // Worek treningowy na bramownicy przy stacji poligonu.
   box(L, 31.45, 31.75, 0, 5.0, -9.05, -8.75, 'metal');
   box(L, 34.25, 34.55, 0, 5.0, -9.05, -8.75, 'metal');
   box(L, 31.45, 34.55, 5.0, 5.3, -9.1, -8.7, 'hivis');
   // Kanapa na P2 przy spawnie.
   // x −0,3…2,5: obok kiosku (x 4,45…7,55), bez nachodzenia.
-  box(L, -0.1, 2.3, 0, 0.45, 11.4, 12.2, 'fabric');
-  box(L, -0.1, 2.3, 0, 0.95, 12.2, 12.55, 'fabric');
-  box(L, -0.3, -0.1, 0, 0.65, 11.4, 12.55, 'fabric');
-  box(L, 2.3, 2.5, 0, 0.65, 11.4, 12.55, 'fabric');
-  box(L, 0.5, 1.7, 0, 0.42, 10.2, 10.9, 'wood');
+  furn(L, 'met_booth_sofa', 1.1, 0, 12.0, PI, { h: 0.45 });
+  furn(L, 'met_crate_seat', 0.9, 0, 10.5, 0.1, {
+    h: 0.48,
+    scale: 0.95,
+    solid: false,
+  });
   // Szafa grająca: blok w `_wings.mjs` (S2).
   L.props.push(
     {
@@ -261,7 +267,7 @@ export function buildProps(L) {
       sit: { position: { x: -16, y: 1.15, z: -29.3 }, yawDeg: 180 },
     },
   );
-  box(L, -16.8, -15.2, 0, 0.48, -29.6, -28.8, 'wood');
+  furn(L, 'met_field_cot', -16, 0, -29.2, 0, { h: 0.48, scale: 0.9 });
   // Radio na pulpicie dyspozytora.
   box(L, 4.92, 5.78, 1.0, 1.35, -27.74, -27.16, 'rust');
   buildKlaserTable(L);
@@ -289,10 +295,8 @@ export function buildKlaserTable(L) {
 
 /** Kryjówka dzieci pod schodami G1-S (zakamarek 4): koc, skrzynka, rysunki kredą, lampka. */
 export function buildDen(L) {
-  box(L, -31.2, -29.4, 0, 0.06, 11.9, 12.9, 'fabric');
-  box(L, -31.6, -31.0, 0, 0.45, 12.3, 12.9, 'wood');
-  decal(L, 'targ_ee_kot', -30.6, 0.9, 12.97, 0.9, 0.7, PI, 'wall');
-  decal(L, 'sticker_cluster', -29.0, 0.7, 12.97, 0.8, 0.6, PI, 'wall');
+  // Baza z kartonów i koców pod biegiem schodów, z dala od pilastra i trasy dzieci (x −29).
+  furn(L, 'met_kids_fort', -31.05, 0, 11.65, PI, { scale: 0.78 });
   neonText(
     L,
     'KOT RYŚ KRÓL STACJI',
@@ -306,11 +310,11 @@ export function buildDen(L) {
   );
   neonText(L, 'KTO ZNIKŁ?', -28.4, 1.2, 12.97, 1.0, 0.2, PI, C.amber);
   // Lampion na skrzynce, ciepła lampka i rysunki dzieci nad kocem.
-  decor(L, 'bw_targ_paper_lantern_amber', -31.3, 0.45, 12.6);
-  light(L, -28.8, 1.7, 11.0, C.amber, 2.0, 7, {
+  decor(L, 'bw_targ_paper_lantern_amber', -28.6, 1.75, 12.62);
+  light(L, -30.4, 1.1, 10.4, C.amber, 2.0, 7, {
     flicker: { pattern: 'pulse', strength: 0.2, periodS: 2.6 },
   });
-  decal(L, 'graffiti_piece', -27.2, 1.0, 12.97, 1.4, 0.7, PI, 'wall');
+  decal(L, 'met_kids_chalk', -26.2, 1.25, 12.97, 2.0, 2.0, PI, 'wall');
   // Wnęka pod kładką w niecce T2 (zakamarek 5): łódka z drzwi i świeczka.
   box(L, -6.5, -5.6, Y.water - 0.03, Y.water + 0.05, 2.4, 4.4, 'wood', {
     rotation: { x: 0, y: 0.25, z: 0 },

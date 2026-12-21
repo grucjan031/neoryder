@@ -1,0 +1,394 @@
+[
+  {
+    "model": "met_server_rack_row",
+    "size": [
+      5.1,
+      2.3,
+      0.9
+    ],
+    "triangles": 8248,
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_blue",
+      "mat_neon_green",
+      "mat_paint",
+      "mat_rubber",
+      "mat_snow",
+      "mat_trim"
+    ]
+  },
+  {
+    "model": "met_switchgear",
+    "size": [
+      1.5,
+      2.4,
+      0.8
+    ],
+    "triangles": 3099,
+    "materials": [
+      "mat_cable",
+      "mat_glass",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim"
+    ]
+  },
+  {
+    "model": "met_switchgear_open",
+    "size": [
+      1.5,
+      2.4,
+      0.8
+    ],
+    "triangles": 5295,
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim"
+    ]
+  },
+  {
+    "model": "met_dispatch_desk",
+    "size": [
+      7.6,
+      2.9,
+      1.2
+    ],
+    "triangles": 9063,
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  {
+    "model": "met_radio_rack",
+    "size": [
+      2,
+      2.2,
+      0.9
+    ],
+    "triangles": 5063,
+    "materials": [
+      "mat_cable",
+      "mat_glass",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_green",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  {
+    "model": "met_talent_terminal",
+    "size": [
+      2,
+      2.5,
+      0.8
+    ],
+    "triangles": 5054,
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_violet",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  {
+    "model": "met_memorial_wall",
+    "size": [
+      6.4,
+      2.3,
+      0.35
+    ],
+    "triangles": 7396,
+    "materials": [
+      "mat_cable",
+      "mat_concrete",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  {
+    "model": "met_memorial_altar",
+    "size": [
+      6.8,
+      0.95,
+      0.7
+    ],
+    "triangles": 7272,
+    "materials": [
+      "mat_cable",
+      "mat_concrete",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  {
+    "model": "met_kids_fort",
+    "size": [
+      2.6,
+      1.7,
+      1.8
+    ],
+    "triangles": 4192,
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_wood"
+    ]
+  },
+  {
+    "model": "met_training_dummy",
+    "size": [
+      0.8,
+      1.9,
+      0.7
+    ],
+    "triangles": 3214,
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_machine",
+      "mat_metal",
+      "mat_rubber",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  {
+    "model": "met_weapon_bench",
+    "size": [
+      2.4,
+      1.9,
+      0.9
+    ],
+    "triangles": 5254,
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  {
+    "model": "met_toilet_stalls",
+    "size": [
+      2.6,
+      2.1,
+      1.4
+    ],
+    "triangles": 3932,
+    "materials": [
+      "mat_concrete",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  {
+    "model": "met_washbasins",
+    "size": [
+      1.8,
+      1.9,
+      0.55
+    ],
+    "triangles": 2804,
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_snow",
+      "mat_trim"
+    ]
+  },
+  {
+    "model": "met_field_cot",
+    "size": [
+      1.9,
+      0.62,
+      0.8
+    ],
+    "triangles": 1604,
+    "materials": [
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_wood"
+    ]
+  },
+  {
+    "model": "met_medic_desk",
+    "size": [
+      2.2,
+      1.55,
+      0.8
+    ],
+    "triangles": 3524,
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  {
+    "model": "met_vent_unit",
+    "size": [
+      1.6,
+      1,
+      0.35
+    ],
+    "triangles": 2128,
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  {
+    "model": "met_wall_radiator",
+    "size": [
+      1.6,
+      0.9,
+      0.25
+    ],
+    "triangles": 2224,
+    "materials": [
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  }
+]

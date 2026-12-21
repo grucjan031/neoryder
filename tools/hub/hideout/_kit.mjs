@@ -265,7 +265,8 @@ export function ceiling(L, r, y, material, opts = {}) {
   const w = r.x1 - r.x0,
     d = r.z1 - r.z0;
   const along = w >= d ? 'x' : 'z';
-  const beams = Math.max(1, Math.round((along === 'x' ? w : d) / 4));
+  const beams =
+    opts.beams ?? Math.max(1, Math.round((along === 'x' ? w : d) / 4));
   for (let i = 1; i < beams; i++) {
     const t = i / beams;
     if (along === 'x') {
@@ -469,42 +470,72 @@ export function slopeBox(
 }
 
 /** Stół z blatem 0,88–1,0 m i nogami przy końcach (wolne miejsce na nogi siedzących). */
-export function table(L, cx, cz, len = 3, depth = 0.9, top = 'wood') {
-  box(
-    L,
-    cx - len / 2,
-    cx + len / 2,
-    0.88,
-    1.0,
-    cz - depth / 2,
-    cz + depth / 2,
-    top,
-  );
+export function table(L, cx, cz) {
+  decor(L, 'met_canteen_table', cx, 0, cz);
+  collider(L, cx - 1.5, cx + 1.5, 0.88, 1.0, cz - 0.45, cz + 0.45);
   for (const s of [-1, 1])
-    box(
+    collider(
       L,
-      cx + s * (len / 2 - 0.25) - 0.06,
-      cx + s * (len / 2 - 0.25) + 0.06,
+      cx + s * 1.25 - 0.06,
+      cx + s * 1.25 + 0.06,
       0,
       0.88,
-      cz - depth * 0.36,
-      cz + depth * 0.36,
-      'metal',
+      cz - 0.32,
+      cz + 0.32,
     );
 }
 
-/** Ława z wierzchem 0,48 m. */
-export function bench(L, cx, cz, len = 3, depth = 0.56, mat = 'wood') {
-  box(
+/**
+ * Mebel-model z niewidocznym koliderem pod obrysem (yaw = wielokrotność 90°). `h` = wysokość kolidera
+ * (np. sam blat lub siedzisko 0,48 m), `solid: false` = bez kolizji, `inset` = zwężenie kolidera.
+ */
+export function furn(L, model, x, y, z, yaw = 0, opts = {}) {
+  const { h, scale = 1, solid = true, inset = 0, block, ...extra } = opts;
+  decor(L, model, x, y, z, yaw, scale === 1 ? extra : { scale, ...extra });
+  if (!solid) return;
+  const d = dims(model);
+  const turned = Math.round(yaw / Q) % 2 !== 0;
+  const sx = ((turned ? d.d : d.w) * scale) / 2 - inset,
+    sz = ((turned ? d.w : d.d) * scale) / 2 - inset;
+  return collider(
     L,
-    cx - len / 2,
-    cx + len / 2,
-    0,
-    0.48,
-    cz - depth / 2,
-    cz + depth / 2,
-    mat,
+    x - sx,
+    x + sx,
+    y,
+    y + (h ?? d.h * scale),
+    z - sz,
+    z + sz,
+    block,
   );
+}
+
+/** Ława z wierzchem 0,48 m. */
+export function bench(L, cx, cz) {
+  furn(L, 'met_canteen_bench', cx, 0, cz);
+}
+
+/** Beczka z ogniem: niewidoczny blok `barrel` (kolizja, kotwica `fires`) i model z żarem. */
+export function fireBarrel(L, x, y, z) {
+  box(L, x - 0.45, x + 0.45, y, y + 0.95, z - 0.45, z + 0.45, 'rust', {
+    shape: 'barrel',
+    visible: false,
+  });
+  decor(L, 'met_fire_barrel', x, y, z, 0.6);
+}
+
+/** Barierka z rur (pochwyt, dwie poprzeczki, słupki) od `a` do `b` wzdłuż osi, bez kolizji własnej ściany. */
+export function railBars(L, axis, a, b, y, at) {
+  const bar = (p, q, y0, y1, half, material) =>
+    axis === 'x'
+      ? box(L, p, q, y0, y1, at - half, at + half, material)
+      : box(L, at - half, at + half, y0, y1, p, q, material);
+  bar(a, b, y + 1.02, y + 1.1, 0.035, 'hivis');
+  for (const h of [0.35, 0.68]) bar(a, b, y + h, y + h + 0.04, 0.02, 'metal');
+  const posts = Math.max(1, Math.round((b - a) / 1.4));
+  for (let i = 0; i <= posts; i++) {
+    const p = a + 0.04 + ((b - a - 0.08) * i) / posts;
+    bar(p - 0.03, p + 0.03, y, y + 1.02, 0.03, 'metal');
+  }
 }
 
 /** Wpis siedzącego NPC (pozycja na siedzisku, wierzch 0,48 m). */

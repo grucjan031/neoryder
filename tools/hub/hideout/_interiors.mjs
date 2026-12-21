@@ -12,6 +12,7 @@ import {
   decal,
   decor,
   dims,
+  furn,
   glow,
   neonText,
   panel,
@@ -471,8 +472,6 @@ function bar(L) {
   }
   collider(L, 3.4, 3.95, 0, 2.8, 15.05, 21.45);
   // Lada: bursztynowa listwa pod blatem i fioletowa przy posadzce, butelki, kubki i nalewak.
-  box(L, 0.87, 0.9, 0.97, 1.03, 15.5, 23.5, 'neon_amber');
-  box(L, 0.96, 1.0, 0.04, 0.08, 15.5, 23.5, 'neon_violet');
   glow(L, 'down', 0.86, 0.55, 19.5, 8.0, 1.0, -Q, C.amber, 0.3);
   [
     [16.0, 'glass_clear'],
@@ -498,18 +497,7 @@ function bar(L) {
     [-11.2, 15.8, 'paint', 'hivis'],
   ];
   tables.forEach(([cx, cz, cupA, cupB], i) => {
-    box(
-      L,
-      cx - 0.42,
-      cx + 0.42,
-      1.02,
-      1.07,
-      cz - 0.42,
-      cz + 0.42,
-      'res_dark_walnut',
-    );
-    box(L, cx - 0.04, cx + 0.04, 0.04, 1.02, cz - 0.04, cz + 0.04, 'metal');
-    box(L, cx - 0.25, cx + 0.25, 0, 0.04, cz - 0.25, cz + 0.25, 'metal');
+    furn(L, 'met_bar_table', cx, 0, cz, 0, { inset: 0.06 });
     decor(L, 'res_table_lamp', cx + 0.2, 1.07, cz - 0.18, 0, { scale: 0.62 });
     item(L, cx - 0.2, 1.07, cz + 0.12, 0.08, 0.11, 0.08, cupA);
     item(L, cx + 0.04, 1.07, cz + 0.26, 0.08, 0.11, 0.08, cupB);
@@ -529,7 +517,6 @@ function bar(L) {
     glow(L, 'radial', x + 1.3, 1.55, 25.99, 2.8, 1.9, PI, C.amber, 0.3);
   }
   // Szafa grająca: listwa na górze, fioletowa łuna na ścianie, głośnik obok, plakat NOCNY RYTM.
-  box(L, -12.76, -12.72, 1.6, 1.68, 17.6, 18.4, 'neon_amber');
   glow(L, 'radial', -13.59, 1.4, 18.0, 2.8, 2.8, Q, C.violet, 0.42);
   box(L, -13.55, -13.0, 0, 1.25, 16.35, 17.05, 'machine');
   box(L, -13.0, -12.98, 0.22, 0.62, 16.5, 16.9, 'rubber');
@@ -573,6 +560,45 @@ function bar(L) {
     );
     box(L, a, b, 1.2, 1.26, 25.96, 26, 'wood');
   }
+  // Tapeta art déco nad boazerią (pod plakatami i szyldami).
+  for (const [a, b] of [
+    [14.05, 18.95],
+    [21.05, 25.95],
+  ])
+    panel(
+      L,
+      'tiles',
+      'met_deco_wallpaper',
+      -13.594,
+      2.7,
+      (a + b) / 2,
+      b - a,
+      2.8,
+      Q,
+      {
+        tileM: 2.2,
+        roughness: 0.7,
+      },
+    );
+  for (const [a, b] of [
+    [-13.55, -9.05],
+    [-6.95, 3.95],
+  ])
+    panel(
+      L,
+      'tiles',
+      'met_deco_wallpaper',
+      (a + b) / 2,
+      2.7,
+      25.994,
+      b - a,
+      2.8,
+      PI,
+      {
+        tileM: 2.2,
+        roughness: 0.7,
+      },
+    );
   // Rury pod stropem wzdłuż ściany zachodniej.
   for (const z of [16, 20, 23.9])
     decor(L, 'met_pipe_run_ceiling', -13.12, 4.2 - 0.681, z, Q);
@@ -647,7 +673,7 @@ function canteen(L) {
     item(L, x, 1.0, z, 0.2, 0.07, 0.2, 'plaster');
     item(L, x + 0.28, 1.0, z, 0.08, 0.1, 0.08, 'hivis');
   }
-  decal(L, 'targ_menu_board', -33.99, 2.0, -21.5, 1.2, 1.5, Q, 'wall');
+  decal(L, 'targ_menu_board', -33.99, 2.0, -25.2, 1.2, 1.5, Q, 'wall');
   decal(L, 'targ_ee_zupa', -32.6, 1.5, -29.98, 0.8, 1.0, 0, 'wall');
 }
 
@@ -656,24 +682,9 @@ function canteen(L) {
  * ciepła łuna świec na ścianie.
  */
 function memorial(L) {
-  let k = 0;
-  for (let n = 0; n < 12; n++) {
-    const x = -11.55 + n * 0.62 + (n % 3) * 0.05;
-    photo(L, x, 1.0 + (n % 2) * 0.12, 31.985, PI, k++);
-    if (n % 3 !== 1) photo(L, x + 0.22, 2.3 + (n % 3) * 0.08, 31.985, PI, k++);
-  }
-  for (let n = 0; n < 5; n++) {
-    photo(L, -11.985, 1.3 + (n % 2) * 0.26, 29.0 + n * 0.5, Q, k++);
-    photo(L, -4.015, 1.4 + ((n + 1) % 2) * 0.24, 29.0 + n * 0.5, -Q, k++);
-  }
   decor(L, 'met_shrine_candles', -11.0, 0, 30.6);
   decor(L, 'met_shrine_candles', -5.0, 0, 30.6);
   prop(L, 'bw_targ_shrine', -11.5, 0, 28.9, Q);
   glow(L, 'radial', -8, 0.9, 31.99, 7.4, 2.0, PI, C.amber, 0.38);
   glow(L, 'up', -8, 1.9, 31.99, 7.0, 1.4, PI, C.amber, 0.2);
-  decal(L, 'note_object_07', -6.2, 0.012, 30.2, 0.4, 0.4, 0.3, 'floor');
-  decal(L, 'targ_ee_origami', -10.3, 1.75, 31.98, 0.5, 0.5, PI, 'wall');
-  decal(L, 'med_card_tymon', -5.9, 1.75, 31.98, 0.62, 0.42, PI, 'wall');
-  decal(L, 'med_scratch_ida', -8.0, 0.75, 31.98, 1.2, 0.24, PI, 'wall');
-  decal(L, 'note_intern_locker13', -11.985, 1.85, 30.4, 0.6, 0.32, Q, 'wall');
 }

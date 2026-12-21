@@ -453,12 +453,12 @@
     "texture": "met_wall_tile_green"
   },
   "met_wall_tile_cream": {
-    "scale": 0.4,
+    "scale": 0.7,
     "roughness": 0.3,
     "metalness": 0.05,
     "bump": 0.15,
     "wetness": 0.3,
-    "tint": "#8c8878",
+    "tint": "#aca690",
     "texture": "met_wall_tile_cream"
   },
   "met_vault_concrete": {
@@ -1196,6 +1196,42 @@
     "metalness": 0,
     "bump": 0.2,
     "wetness": 0
+  },
+  "met_checker_floor": {
+    "texture": "met_checker_floor",
+    "scale": 0.5,
+    "tint": "#a8a698",
+    "roughness": 0.3,
+    "metalness": 0,
+    "bump": 0.2,
+    "wetness": 0.45
+  },
+  "met_oil_paint": {
+    "texture": "met_oil_paint",
+    "scale": 0.4,
+    "tint": "#9fb3a2",
+    "roughness": 0.45,
+    "metalness": 0,
+    "bump": 0.25,
+    "wetness": 0.15
+  },
+  "met_deco_wallpaper": {
+    "texture": "met_deco_wallpaper",
+    "scale": 0.45,
+    "tint": "#b4b0c8",
+    "roughness": 0.7,
+    "metalness": 0,
+    "bump": 0.12,
+    "wetness": 0
+  },
+  "met_hex_floor": {
+    "texture": "met_hex_floor",
+    "scale": 0.6,
+    "tint": "#a09c90",
+    "roughness": 0.35,
+    "metalness": 0,
+    "bump": 0.2,
+    "wetness": 0.35
   },
   "ech_boards": {
     "texture": "ech_boards",

@@ -320,3 +320,19 @@ i kartki to naklejki, duże modele stoją na niewidocznym koliderze (audyt `noCo
   Szyb S4: dwie dłuższe, słabe łuny ciepłej bieli w dolnej części ścian (z 17,2 i 21,6).
 - **Uwaga techniczna:** panele `tiles` wielkości zdjęcia (ok. 0,2 m) z jasnym odcieniem renderują się w kryjówce jako
   ciemne kwadraty (cień i kontur), dlatego zdjęcia i kartki to naklejki (`med_card_tymon`, `note_*`, `targ_ee_origami`).
+
+### 9.7 Runda 9: audyt (XII 2026)
+
+Lista usterek i ich stan: `docs/maps/hideout-audyt.md`. Zrzuty: `artifacts/maps/hideout/audit-xii-0/` (przed)
+i `audit-xii-4/` (po), 45 kadrów FPP.
+
+- **Meble zamiast brył:** 33 nowe modele (`docs/assets.md`). Pomocnik `furn` w `_kit.mjs` stawia model i niewidoczny
+  kolider pod jego obrysem; `fireBarrel` i `railBars` robią to samo dla beczek z ogniem i barierek.
+- **Ślady kampanii** (`after` / `until`) są w `_campaign.mjs`. Wcześniej istniały tylko w JSON-ie i przebudowa mapy
+  by je skasowała. Nowe napisy dopisuj na końcu listy: nakładka angielska dopasowuje `neonTexts` po indeksie.
+- **Pomieszczenia:** szachownica i mural w jadłodajni, tapeta art déco w barze, heksagony w toalecie i miejscu pamięci,
+  olejna lamperia w kwaterach, stół z hologramem w radiu, transformator w rozdzielni, mural w targu i w korytarzu C-N.
+- **Motyw:** jaśniejsze barwy materiałów (`paint`, `lacquer`, `metal`, `wood`, `fabric`, `machine` i inne), bo modele
+  wychodziły prawie czarne. `hemiIntensity` bez zmian (2,6). Lampy pomieszczeń mają większy zasięg, do 2,4 natężenia.
+- **QA:** `npm run map:qa -- hideout` działa i pilnuje kryjówki w `mapQa.test.ts` (0 błędów). Trzy ostrzeżenia zostają
+  świadomie: łódź w zalanym tunelu poza obszarem gry oraz dwie rampy, których dolny koniec jest wpuszczony w posadzkę.

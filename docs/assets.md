@@ -1695,3 +1695,47 @@ Materiały po nazwie: `armor` (tekstura `mech_armor`, UV z rzutu pudełkowego, 0
 
 Prace własne. Mutant: `tools/models/goliat.py`; wyposażenie: `tools/arenas/run/_boss3Models.mjs`;
 tekstury: `tools/textures/gol.py` i `gol-prompts.json`. Szczegóły: `docs/maps/boss3.md`.
+
+## Wyposażenie kryjówki: `hideout_life` i `hideout_tech`
+
+33 modele z `tools/blender/sets/hideout_life.py` i `hideout_tech.py` (Codex `gpt-6.3-astra`, XII 2026): meble jadłodajni,
+baru i targu, aparatura radia, rozdzielni i serwerowni, miejsce pamięci, toaleta, kwatery. Front modelu to +Z, spód y 0,
+siedziska mają wierzch 0,48 m. Podglądy: `artifacts/models/hideout_life/`, `artifacts/models/hideout_tech/`.
+Tekstury z tej samej rundy (`tools/textures/hideout3.py`): `met_checker_floor`, `met_oil_paint`, `met_deco_wallpaper`,
+`met_hex_floor`, `met_mural_exodus`, `met_mural_market`, `met_iskra_stencil_map`, `met_kids_chalk`.
+
+| Model                 | AABB x × y × z (m) | Trójkąty |
+| --------------------- | ------------------ | -------- |
+| `met_canteen_table`   | 3.00 × 1.00 × 0.90 | 3112     |
+| `met_canteen_bench`   | 3.00 × 0.48 × 0.50 | 1864     |
+| `met_canteen_counter` | 5.00 × 1.42 × 1.00 | 6188     |
+| `met_canteen_range`   | 5.00 × 2.30 × 0.80 | 7906     |
+| `met_stall_food`      | 3.60 × 2.70 × 2.00 | 6904     |
+| `met_stall_parts`     | 3.60 × 2.70 × 2.00 | 7028     |
+| `met_stall_cloth`     | 3.60 × 2.70 × 2.00 | 6232     |
+| `met_bar_counter`     | 4.00 × 1.12 × 1.00 | 3792     |
+| `met_bar_stool`       | 0.50 × 0.48 × 0.50 | 1164     |
+| `met_bar_table`       | 0.90 × 1.07 × 0.90 | 1552     |
+| `met_booth_table`     | 1.60 × 0.76 × 0.80 | 1652     |
+| `met_booth_sofa`      | 2.60 × 1.05 × 0.95 | 3652     |
+| `met_jukebox`         | 0.95 × 1.80 × 0.70 | 4756     |
+| `met_crate_seat`      | 0.60 × 0.48 × 0.60 | 1096     |
+| `met_fire_barrel`     | 0.90 × 0.95 × 0.90 | 2712     |
+| `met_market_crates`   | 1.80 × 1.20 × 1.20 | 3336     |
+| `met_server_rack_row` | 5.10 × 2.30 × 0.90 | 8248     |
+| `met_switchgear`      | 1.50 × 2.40 × 0.80 | 3099     |
+| `met_switchgear_open` | 1.50 × 2.40 × 0.80 | 5295     |
+| `met_dispatch_desk`   | 7.60 × 2.90 × 1.20 | 9063     |
+| `met_radio_rack`      | 2.00 × 2.20 × 0.90 | 5063     |
+| `met_talent_terminal` | 2.00 × 2.50 × 0.80 | 5054     |
+| `met_memorial_wall`   | 6.40 × 2.30 × 0.35 | 7396     |
+| `met_memorial_altar`  | 6.80 × 0.95 × 0.70 | 7272     |
+| `met_kids_fort`       | 2.60 × 1.70 × 1.80 | 4192     |
+| `met_training_dummy`  | 0.80 × 1.90 × 0.70 | 3214     |
+| `met_weapon_bench`    | 2.40 × 1.90 × 0.90 | 5254     |
+| `met_toilet_stalls`   | 2.60 × 2.10 × 1.40 | 3932     |
+| `met_washbasins`      | 1.80 × 1.90 × 0.55 | 2804     |
+| `met_field_cot`       | 1.90 × 0.62 × 0.80 | 1604     |
+| `met_medic_desk`      | 2.20 × 1.55 × 0.80 | 3524     |
+| `met_vent_unit`       | 1.60 × 1.00 × 0.35 | 2128     |
+| `met_wall_radiator`   | 1.60 × 0.90 × 0.25 | 2224     |

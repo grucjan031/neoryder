@@ -1,0 +1,327 @@
+[
+  {
+    "model": "met_canteen_table",
+    "size": [
+      3,
+      1,
+      0.9
+    ],
+    "triangles": 3112,
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_rubber",
+      "mat_rust",
+      "mat_wood"
+    ]
+  },
+  {
+    "model": "met_canteen_bench",
+    "size": [
+      3,
+      0.48,
+      0.5
+    ],
+    "triangles": 1864,
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_rubber",
+      "mat_rust",
+      "mat_wood"
+    ]
+  },
+  {
+    "model": "met_canteen_counter",
+    "size": [
+      5,
+      1.42,
+      1
+    ],
+    "triangles": 6188,
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_glass_clear",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  {
+    "model": "met_canteen_range",
+    "size": [
+      5,
+      2.3,
+      0.8
+    ],
+    "triangles": 7906,
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  {
+    "model": "met_stall_food",
+    "size": [
+      3.6,
+      2.7,
+      2
+    ],
+    "triangles": 6904,
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  {
+    "model": "met_stall_parts",
+    "size": [
+      3.6,
+      2.7,
+      2
+    ],
+    "triangles": 7028,
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_blue",
+      "mat_paint",
+      "mat_plaster",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  {
+    "model": "met_stall_cloth",
+    "size": [
+      3.6,
+      2.7,
+      2
+    ],
+    "triangles": 6232,
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  {
+    "model": "met_bar_counter",
+    "size": [
+      4,
+      1.12,
+      1
+    ],
+    "triangles": 3792,
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_machine",
+      "mat_neon_amber",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  {
+    "model": "met_bar_stool",
+    "size": [
+      0.5,
+      0.48,
+      0.5
+    ],
+    "triangles": 1164,
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  {
+    "model": "met_bar_table",
+    "size": [
+      0.9,
+      1.07,
+      0.9
+    ],
+    "triangles": 1552,
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_machine",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  {
+    "model": "met_booth_table",
+    "size": [
+      1.6,
+      0.76,
+      0.8
+    ],
+    "triangles": 1652,
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_machine",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  {
+    "model": "met_booth_sofa",
+    "size": [
+      2.6,
+      1.05,
+      0.95
+    ],
+    "triangles": 3652,
+    "materials": [
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_wood"
+    ]
+  },
+  {
+    "model": "met_jukebox",
+    "size": [
+      0.95,
+      1.8,
+      0.7
+    ],
+    "triangles": 4756,
+    "materials": [
+      "mat_cable",
+      "mat_glass_clear",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_violet",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  {
+    "model": "met_crate_seat",
+    "size": [
+      0.6,
+      0.48,
+      0.6
+    ],
+    "triangles": 1096,
+    "materials": [
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  {
+    "model": "met_fire_barrel",
+    "size": [
+      0.9,
+      0.95,
+      0.9
+    ],
+    "triangles": 2712,
+    "materials": [
+      "mat_cable",
+      "mat_concrete",
+      "mat_machine",
+      "mat_neon_amber",
+      "mat_rust",
+      "mat_trim"
+    ]
+  },
+  {
+    "model": "met_market_crates",
+    "size": [
+      1.8,
+      1.2,
+      1.2
+    ],
+    "triangles": 3336,
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_machine",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  }
+]

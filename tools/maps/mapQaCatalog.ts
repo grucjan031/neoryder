@@ -1,4 +1,5 @@
 import { loadRoom } from '../../src/world/roomSchema';
+import hideout from '../../src/data/hub/hideout.json';
 import type { QaMapData } from '../../src/world/mapQa';
 
 const files = import.meta.glob<unknown>('../../src/data/rooms/*.json', {
@@ -27,3 +28,11 @@ for (const [path, data] of Object.entries(files).sort(([a], [b]) =>
     );
   }
 }
+// Kryjówka ma własny schemat (hubSchema), ale te same bloki, modele i dekoracje.
+// Obrót modelu bloku nazywa się tu `yaw`, a w pokojach `modelYaw`.
+qaMaps.set('hideout', {
+  ...hideout,
+  blocks: hideout.blocks.map((block) =>
+    'yaw' in block ? { ...block, modelYaw: block.yaw } : block,
+  ),
+} as unknown as QaMapData);

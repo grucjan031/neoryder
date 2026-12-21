@@ -352,6 +352,7 @@ Stacje (`HUB_STATION_IDS`: `talents`, `workshop`, `missions`, `arena`; wartości
 | `talents`  | TALENTY  | terminal drzewek, kącik łączności | 14,05; 13,6; r 2               | 14,05; 1; 15,65 → 1,3 × 2 × 0,7               | (7,95; 3,4; 11,5); 2,6 × 0,65; −π/2; `#8a5cff` |
 | `arena`    | POLIGON  | wejście w tunel na poligon        | 14; −4,8; r 2                  | 14; 1,75; −7,2 → 3 × 3,5 × 0,6                | (14; 4,1; −6,94); 2,8 × 0,7; 0; `#3d7bff`      |
 
+Z bliska napis i słup znacznika znikają całkiem (widać szyld stacji), zostaje przygaszony pierścień strefy.
 Nad każdą stacją wisi znacznik `HubStationMarkers` (`src/render/hubStationMarkers.ts`): pływający napis `label` (sprite 4,6 m szerokości,
 płótno 512 × 176 px, `700 92px Rajdhani`, poświata i strzałka w dół, rysowany bez testu głębi, `renderOrder` 30), wąski świecący słup od
 podłogi (walec r 0,035 m, krycie 0,32, addytywnie) i pierścień strefy na podłodze (szerokość 0,09 m przy promieniu strefy, krycie 0,55, pulsuje
@@ -608,7 +609,7 @@ bez czekania na zasięg lub odnowienie.
 
 Piąta stacja kryjówki: pamiątki po postępie gracza. Stoi na wschodniej ścianie czołowej peronu P2 (x 40, z 7…12) — ślepy koniec
 poza ścieżkami, stanowiskami i trasami NPC; Ściana zaginionych S5 pozostaje nietknięta. Obiekty świata (generator
-`tools/hub/hideout/_life.mjs`, `buildTrophyWall`): płyta z blachy, trzy drewniane półki (y 1,1 / 1,7 / 2,3) i jasna płytka interaktywna (wymóg testu stacji: ciemny korpus plus jasny akcent), neon `TROFEA` w ciepłej bieli `#fff1d6`. Strefa: środek (38,2; 9,5), promień 1,2 m; znacznik i kolor planu stacji — ciepła biel.
+`tools/hub/hideout/_life.mjs`, `buildTrophyWall`): dwie przeszklone gabloty `res_trophy_case_tall` i jasna listwa interaktywna na ich wieńcu (wymóg testu stacji: ciemny korpus plus jasny akcent), neon `TROFEA` w ciepłej bieli `#fff1d6`. Strefa: środek (38,2; 9,5), promień 1,2 m; znacznik i kolor planu stacji — ciepła biel.
 W świecie ściana jest oprawą, a pamiątki pokazuje panel (nie ma modeli zależnych od zapisu). Interakcja jak przy innych stacjach: spojrzenie + E
 → `hub_station_opened { station: 'trophies' }` → `createTrophiesPanel` (`src/ui/hub/trophiesPanel.ts`).
 

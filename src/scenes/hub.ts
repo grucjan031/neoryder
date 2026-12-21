@@ -256,6 +256,8 @@ export class HubScene implements Scene {
   private player!: PlayerController;
   private legs?: FppLegs;
   private previous!: PlayerState;
+  /** Debug (`hub blade off`): kadry bez ostrza do przeglądu mapy. */
+  private bladeHidden = false;
   private cutaway!: HubCutaway;
   private body?: ThirdPersonBody;
   private shotCameraPose?: ReturnType<typeof shotCamera>;
@@ -1602,7 +1604,7 @@ export class HubScene implements Scene {
       held: 'blade',
       blade: IDLE_BLADE,
       horizontalSpeed: Math.hypot(velocity.x, velocity.z),
-      visible: !cameraOverride && blend === 0,
+      visible: !this.bladeHidden && !cameraOverride && blend === 0,
     });
   }
 
@@ -2006,6 +2008,14 @@ export class HubScene implements Scene {
         this.endTalk();
         this.chatter.force(args[0]);
         return `Rozmowa: ${args[0]}`;
+      },
+    );
+    register(
+      'hub blade',
+      'hub blade on|off — pokaż lub ukryj ostrze',
+      ([v]) => {
+        this.bladeHidden = v === 'off';
+        return this.bladeHidden ? 'Ostrze ukryte.' : 'Ostrze widoczne.';
       },
     );
     register('hub dip', 'hub dip — wymuś spadek napięcia', (args) => {

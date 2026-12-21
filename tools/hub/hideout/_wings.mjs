@@ -11,7 +11,10 @@ import {
   collider,
   decal,
   facePanel,
+  furn,
   decor,
+  fireBarrel,
+  railBars,
   fx,
   glow,
   light,
@@ -93,9 +96,23 @@ function north(L) {
     decor(L, 'met_pipe_run_ceiling', x, 3.5 - 0.68 - 0.32, -16.4);
   for (const x of [-28, -12, 6, 22])
     box(L, x - 0.5, x + 0.5, 3.12, 3.18, -15.2, -14.8, 'light_panel');
+  // Mural historii stacji na długiej ścianie południowej, mapa tuneli, grzejniki i wentylacja między drzwiami.
+  panel(L, 'poster', 'met_mural_exodus', -8, 1.75, -14.03, 5.2, 2.6, PI, {
+    glow: 0.3,
+  });
+  glow(L, 'down', -8, 2.1, -14.04, 7.0, 2.8, PI, C.amber, 0.3);
+  panel(L, 'poster', 'met_iskra_stencil_map', 15, 1.7, -16.93, 1.5, 1.5, 0, {
+    glow: 0.35,
+  });
+  for (const x of [-31, -18, -5.5, 12.4, 24])
+    decor(L, 'met_wall_radiator', x, 0.12, -16.82);
+  for (const x of [-22, 4.6, 17.4]) decor(L, 'met_vent_unit', x, 1.75, -16.8);
+  furn(L, 'bw_stn_suitcase_pile', -29.4, 0, -14.5, PI, { scale: 0.8 });
+  furn(L, 'bw_stn_luggage_cart', 11.2, 0, -14.42, PI);
+  furn(L, 'met_bench_station', -14.4, 0, -14.36, PI);
   decor(L, 'met_cable_bundle_wall', -16, 2.4, -16.89);
   decor(L, 'met_cable_bundle_wall', 2, 2.4, -16.89);
-  light(L, -8, 3.1, -15.5, C.white, 1.5, 9);
+  light(L, -8, 3.1, -15.5, C.white, 2.2, 14);
   decal(L, 'floor_arrow', -14, 0.012, -15.5, 1.2, 0.6, Q, 'floor');
   decal(L, 'floor_arrow', -30, 0.012, -15.5, 1.2, 0.6, Q, 'floor');
   decal(L, 'floor_arrow', 12, 0.012, -15.5, 1.2, 0.6, -Q, 'floor');
@@ -103,7 +120,7 @@ function north(L) {
   // Zakamarek 8: dawna toaleta stacyjna z graffiti Iskry.
   room(L, WC, {
     h: 3.0,
-    floor: 'gas_station_tiles',
+    floor: 'met_hex_floor',
     wall: 'met_wall_tile_cream',
     ceilMat: 'concrete',
     skip: ['w', 's'],
@@ -112,35 +129,36 @@ function north(L) {
     wainscotTop: 1.6,
     wainscotOpts: { tileM: 1.5 },
   });
-  for (const x of [27.4, 28.6])
-    box(L, x - 0.5, x + 0.5, 0, 0.85, -16.95, -16.35, 'plastic');
-  box(L, 29.4, 29.95, 0.85, 1.9, -16.9, -16.0, 'glass');
-  decal(L, 'graffiti_iskra', 28.2, 1.7, -16.99 + 0.02, 1.8, 0.9, 0, 'wall');
-  decal(L, 'graffiti_tag1', 29.98, 1.5, -15.2, 1.0, 0.6, -Q, 'wall');
-  decal(L, 'puddle2', 28, 0.01, -15.3, 1.0, 0.8, 0, 'floor');
+  furn(L, 'met_toilet_stalls', 27.85, 0, -16.28);
+  furn(L, 'met_washbasins', 29.72, 0, -14.98, -Q);
+  decal(L, 'graffiti_iskra', 28.0, 2.55, -16.99 + 0.02, 1.5, 0.75, 0, 'wall');
   fx(L, 'drip', 28.8, 2.9, -15.6, 0.8);
 
   // N1 Jadłodajnia (dawny bufet): lada Heli, 3 stoły z ławami, para.
   room(L, N1, {
     h: 4.5,
-    floor: 'targ_fish_tiles',
+    floor: 'met_checker_floor',
     wall: 'met_wall_tile_cream',
     ceilMat: 'met_vault_concrete',
     skip: ['s'],
     doors: { e: [{ at: -24, w: 1.8 }] },
   });
   threshold(L, 'z', -24, 1.8, N1.x1, N1.x1 + 0.4);
-  // Lada (ciemny korpus) wzdłuż ściany północnej, za nią kuchnia.
-  box(L, -31, -21, 0, 1.0, -27.4, -26.6, 'metal');
-  box(L, -31.1, -20.9, 1.0, 1.08, -27.5, -26.5, 'wood');
-  box(L, -31, -21, 0, 0.9, -29.9, -29.2, 'machine');
-  for (const x of [-29.5, -27.4, -25.2]) {
-    box(L, x - 0.3, x + 0.3, 0.9, 1.25, -29.75, -29.35, 'rust');
-    fx(L, 'steam', x, 1.4, -29.55, 1);
-  }
-  box(L, -24, -22, 1.4, 2.4, -29.98, -29.9, 'metal');
-  panel(L, 'screen', 'screen_menu', -23, 1.95, -29.88, 1.6, 0.8, 0);
-  neonText(L, 'JADŁODAJNIA', -26, 3.5, -29.97, 4.2, 0.7, 0, C.white);
+  // Lada wydawcza (dwa moduły) wzdłuż ściany północnej, za nią ściana kuchenna z garnkami i lodówka.
+  for (const x of [-28.5, -23.5]) decor(L, 'met_canteen_counter', x, 0, -27.0);
+  collider(L, -31, -21, 0, 1.08, -27.5, -26.5, { material: 'wood' });
+  panel(L, 'poster', 'met_mural_exodus', -33.97, 2.2, -21.4, 4.6, 2.3, Q, {
+    glow: 0.3,
+  });
+  for (const z of [-20.2, -24.4])
+    decor(L, 'met_wall_radiator', -18.2, 0.12, z, -Q);
+  furn(L, 'met_canteen_range', -28.6, 0, -29.55, 0, { h: 1.0 });
+  furn(L, 'off_kitchenette_counter', -23.9, 0, -29.5, 0);
+  furn(L, 'res_smart_fridge', -20.9, 0, -29.45, 0);
+  for (const x of [-30.3, -29.4, -28.5]) fx(L, 'steam', x, 1.55, -29.55, 1);
+  box(L, -24.9, -22.9, 2.3, 3.2, -29.98, -29.9, 'metal');
+  panel(L, 'screen', 'screen_menu', -23.9, 2.75, -29.88, 1.6, 0.8, 0);
+  neonText(L, 'JADŁODAJNIA', -26, 3.85, -29.97, 4.2, 0.7, 0, C.white);
   sign(L, 'noodles', -32.5, 2.6, -29.97, 1.6, 1.0, 0, { tint: C.amber });
   for (const z of [-24.6, -19.8]) {
     for (const x of [-30, -24.4]) {
@@ -153,8 +171,8 @@ function north(L) {
   decor(L, 'city_lantern_string', -26, 4.2, -25, 0, { scale: 1.6 });
   decor(L, 'met_lamp_pendant', -30, 4.5 - 1.5, -22);
   decor(L, 'met_lamp_pendant', -24.4, 4.5 - 1.5, -22);
-  light(L, -27, 3.6, -22, C.amber, 2.0, 12);
-  light(L, -26, 3.2, -28.4, C.white, 1.6, 7);
+  light(L, -27, 3.6, -22, C.amber, 2.4, 20);
+  light(L, -26, 3.2, -27.9, C.white, 2.4, 14);
   decal(L, 'oil_stain', -23.5, 0.01, -28.2, 1.2, 0.8, 0, 'floor');
   for (const y of [1.3, 1.9])
     box(L, -33.98, -33.55, y, y + 0.05, -28.5, -25.5, 'wood');
@@ -166,9 +184,9 @@ function north(L) {
     wall: 'plaster',
     ceilMat: 'concrete',
     skip: ['s', 'w'],
-    wainscot: 'concrete_raw_cast',
-    wainscotTop: 1.2,
-    wainscotOpts: { tint: '#8490a3', tileM: 4, roughness: 0.94 },
+    wainscot: 'met_oil_paint',
+    wainscotTop: 1.5,
+    wainscotOpts: { tileM: 2.5, roughness: 0.45 },
   });
   // Przegrody boksów (2,2 m wysokości) w dwóch rzędach z przejściem środkiem z = −25…−23,5.
   const boxXs = [-17.6, -12.6, -7.6, -2.6, 2];
@@ -188,6 +206,27 @@ function north(L) {
     });
     decor(L, 'met_curtain_rail', xa + 2.5, 0, -25.5, 0);
     decor(L, 'met_curtain_rail', xa + 2.5, 0, -22.9, PI);
+    // Tkanina między fałdami modelu (same fałdy wyglądały jak pręty).
+    for (const [z, dir] of [
+      [-25.5, 1],
+      [-22.9, -1],
+    ])
+      for (const [a, b] of [
+        [-0.92, -0.33],
+        [0.06, 0.9],
+      ]) {
+        const [x0, x1] = [xa + 2.5 + dir * a, xa + 2.5 + dir * b];
+        box(
+          L,
+          Math.min(x0, x1),
+          Math.max(x0, x1),
+          0.03,
+          1.86,
+          z - 0.012,
+          z + 0.012,
+          'fabric',
+        );
+      }
     box(L, xa + 3.1, xa + 4.2, 0, 0.5, -31.9, -31.2, i % 2 ? 'wood' : 'rust');
   }
   // Pranie na linkach nad przejściem.
@@ -197,17 +236,19 @@ function north(L) {
     box(L, x + 0.1, x + 0.8, 2.05, 2.6, -24.32, -24.28, 'paint');
   }
   // Kącik sanitariuszki (Zofia) w boksie wschodnim i miejsce Teo.
-  box(L, -1.8, 0.4, 0, 0.72, -28.4, -27.6, 'plastic');
-  box(L, 0.6, 1.8, 0, 1.4, -29.0, -28.4, 'metal');
-  box(L, 0.7, 1.7, 1.4, 1.42, -28.9, -28.5, 'light_panel');
+  for (const z of [-24.6, -20.4])
+    decor(L, 'met_wall_radiator', 1.8, 0.12, z, -Q);
+  decor(L, 'met_vent_unit', 1.75, 1.9, -22.4, -Q);
+  furn(L, 'met_medic_desk', -0.7, 0, -28.05);
+  furn(L, 'bw_sample_fridge', 1.35, 0, -28.6, -Q);
   // Teo siedzi na krawędzi łóżka polowego (wierzch 0,48).
-  box(L, -4.8, -3.0, 0, 0.48, -21.6, -20.8, 'fabric');
+  furn(L, 'met_field_cot', -3.9, 0, -21.2, 0, { h: 0.48 });
   panel(L, 'poster', 'poster_iskra_recruit', -16.0, 1.5, -31.97, 0.8, 1.2, 0);
   decal(L, 'sticker_cluster', -5, 1.4, -31.98, 1.2, 0.9, 0, 'wall');
   decal(L, 'targ_ee_kot', -14.5, 1.3, -31.98, 1.0, 0.8, 0, 'wall');
   decal(L, 'graffiti_tag3', 1.98, 1.4, -26.5, 1.4, 0.7, -Q, 'wall');
-  light(L, -10, 3.0, -24.2, C.amber, 1.6, 10);
-  light(L, 0, 2.6, -28, C.white, 1.4, 6);
+  light(L, -10, 3.0, -24.2, C.amber, 2.4, 19);
+  light(L, 0, 2.6, -27.2, C.white, 2.4, 13);
   box(L, -16.5, -15.5, 3.24, 3.3, -24.6, -23.8, 'light_panel');
 
   // N3 Radio Iskry (dyspozytornia): pulpit z mapą linii, odbiorniki, wygłuszenie.
@@ -220,20 +261,23 @@ function north(L) {
     doors: { e: [{ at: -22, w: 1.6 }] },
   });
   threshold(L, 'z', -22, 1.6, N3.x1, N3.x1 + 0.4);
-  box(L, 5, 12.6, 0, 0.95, -27.9, -26.9, 'metal');
-  box(L, 5, 12.6, 0.95, 1.0, -27.95, -26.85, 'plastic');
-  box(L, 5.2, 12.4, 1.4, 2.8, -27.98, -27.9, 'machine');
-  panel(L, 'screen', 'screen_map', 8.8, 2.1, -27.88, 3.2, 1.2, 0);
-  panel(L, 'screen', 'screen_comms', 11.6, 2.1, -27.88, 1.4, 0.9, 0);
-  panel(L, 'screen', 'screen_status', 6.1, 2.1, -27.88, 1.4, 0.9, 0);
-  box(L, 7.5, 8.2, 1.0, 1.25, -27.6, -27.1, 'plastic');
-  box(L, 4.6, 5.2, 0, 0.48, -25.5, -24.9, 'plastic');
-  box(L, 12.8, 13.9, 0, 2.2, -27.9, -24.0, 'machine');
-  neonText(L, 'NA ANTENIE', 8.8, 3.15, -27.97, 1.4, 0.26, 0, C.amber, {
+  // Stół z hologramem miasta pośrodku: stąd dyspozytor prowadzi grupy.
+  furn(L, 'lab_briefing_holotable', 9.2, 0, -22.6, 0, { scale: 0.75 });
+  // Pulpit dyspozytora z aparaturą (wnęki ekranów w modelu), regały nadajników przy ścianie wschodniej, Lena.
+  decor(L, 'met_dispatch_desk', 8.8, 0, -27.4);
+  collider(L, 5, 12.6, 0, 1.0, -27.95, -26.85);
+  collider(L, 5, 12.6, 1.0, 2.9, -27.98, -27.78);
+  panel(L, 'screen', 'screen_map', 8.8, 2.1, -27.765, 3.2, 1.2, 0);
+  panel(L, 'screen', 'screen_comms', 11.5, 2.1, -27.765, 1.4, 0.9, 0);
+  panel(L, 'screen', 'screen_status', 6.1, 2.1, -27.765, 1.4, 0.9, 0);
+  furn(L, 'met_crate_seat', 4.9, 0, -25.2, 0, { h: 0.48 });
+  for (const z of [-25.75, -23.7])
+    furn(L, 'met_radio_rack', 13.53, 0, z - 0.1, -Q);
+  neonText(L, 'NA ANTENIE', 8.8, 3.25, -27.97, 1.4, 0.26, 0, C.amber, {
     flicker: { pattern: 'pulse', strength: 0.2, periodS: 4 },
   });
   neonText(L, 'RADIO ISKRA', 9, 2.95, -17.03, 2.6, 0.5, PI, C.blue);
-  light(L, 9, 3.0, -24, C.blue, 1.6, 9);
+  light(L, 9, 3.0, -23.6, C.blue, 2.4, 17);
 
   // N4 Rozdzielnia: szafy wysokiego napięcia, generator, kable, iskry.
   room(L, N4, {
@@ -246,22 +290,27 @@ function north(L) {
     wainscotTop: 3.0,
     wainscotOpts: { tint: '#8490a3', tileM: 4, roughness: 0.94 },
   });
-  for (let x = 15.2; x < 25; x += 1.6)
-    box(L, x, x + 1.4, 0, 2.4, -27.9, -27.1, 'machine');
-  for (let x = 15.2; x < 25; x += 1.6)
-    box(L, x + 0.2, x + 1.2, 1.6, 1.7, -27.12, -27.08, 'neon_amber');
+  furn(L, 'fus_pulse_transformer', 20.4, 0, -23.6, 0, { scale: 0.9 });
+  // Rząd szaf 15 kV; trzecia otwarta (iskry na stykach, Iga właśnie przy niej pracuje).
+  for (let i = 0; i < 6; i++)
+    furn(
+      L,
+      i === 2 ? 'met_switchgear_open' : 'met_switchgear',
+      16.05 + i * 1.54,
+      0,
+      -27.55,
+    );
   mblock(L, 'city_generator', 23.8, 0, -21.5, 2.2, 1.6, 1.4, {
     yaw: Q,
     material: 'machine',
   });
-  box(L, 15.0, 15.6, 0, 1.8, -23.5, -19.5, 'machine');
   decor(L, 'met_cable_bundle_wall', 20, 3.2, -28 + 0.12);
   decor(L, 'met_cable_bundle_wall', 25.89, 2.6, -20.4, -Q);
-  fx(L, 'sparks', 16.8, 1.7, -26.9, 0.6);
+  fx(L, 'sparks', 19.13, 1.0, -27.1, 0.6);
   fx(L, 'sparks', 23.1, 1.2, -21.4, 0.4);
-  box(L, 16.6, 17.4, 0, 0.6, -24.3, -23.7, 'rust');
+  furn(L, 'fus_junction_box', 16.4, 0, -23.9, PI, { scale: 0.8 });
   decal(L, 'floor_hazard', 20, 0.01, -25.3, 3.0, 1.0, 0, 'floor');
-  light(L, 20.5, 3.5, -23, C.amber, 1.7, 9, {
+  light(L, 18.4, 3.5, -21.2, C.amber, 2.4, 18, {
     flicker: { pattern: 'buzz', strength: 0.1, periodS: 0.4 },
   });
 }
@@ -331,28 +380,30 @@ function south(L) {
     [-24, 28.5],
     [-18.5, 28.5],
   ];
-  for (const [x, z] of stalls) {
-    box(L, x - 1.6, x + 1.6, 0, 0.95, z - 0.5, z + 0.5, 'wood');
-    box(L, x - 1.5, x + 1.5, 0.95, 1.15, z - 0.4, z + 0.4, 'fabric');
-    for (const sx of [-1.6, 1.5])
-      box(L, x + sx, x + sx + 0.1, 0, 2.6, z + 0.9, z + 1.0, 'metal');
-    box(L, x - 1.8, x + 1.8, 2.6, 2.66, z - 0.6, z + 1.2, 'fabric');
+  for (const [i, [x, z]] of stalls.entries()) {
+    // Lada od strony klienta (−Z), handlarz stoi za nią (+Z).
+    const kind = ['food', 'parts', 'cloth', 'food', 'parts'][i];
+    decor(L, `met_stall_${kind}`, x, 0, z + 0.5, PI);
+    collider(L, x - 1.6, x + 1.6, 0, 1.15, z - 0.5, z + 0.35);
   }
-  mblock(L, 'city_crates', -16.2, 0, 25.5, 1.8, 1.2, 1.2, { material: 'wood' });
+  furn(L, 'met_market_crates', -14.9, 0, 28.1, -Q);
+  panel(L, 'poster', 'met_mural_market', -26.5, 3.0, 31.965, 4.6, 2.3, PI, {
+    glow: 0.3,
+  });
+  glow(L, 'down', -26.5, 3.4, 31.95, 6.4, 2.6, PI, C.amber, 0.3);
   decor(L, 'city_lantern_string', -25, 5.6, 21, 0, { scale: 2.2 });
   decor(L, 'city_lantern_string', -25, 5.6, 26, 0, { scale: 2.2 });
   for (const x of [-30, -22]) decor(L, 'met_lamp_pendant', x, 6 - 1.5, 20);
-  neonText(L, 'TARG', -25, 4.6, 31.97, 3.0, 0.7, PI, C.green, {
+  neonText(L, 'TARG', -26.5, 4.55, 31.97, 3.0, 0.7, PI, C.green, {
     flicker: { pattern: 'buzz', strength: 0.07, periodS: 0.35 },
   });
   panel(L, 'poster', 'poster_koalicja_defaced', -14.02, 2.2, 28, 1.0, 1.5, -Q);
   decal(L, 'targ_ee_kamienna', -20, 2.0, 31.97, 1.2, 0.9, PI, 'wall');
   decal(L, 'graffiti_tag2', -14.02, 1.9, 16.5, 1.4, 0.7, -Q, 'wall');
-  decal(L, 'puddle1', -27, 0.01, 20, 1.6, 1.2, 0, 'floor');
   decal(L, 'targ_floor_stall_marks', -26.5, 0.01, 25.8, 4.0, 2.0, 0, 'floor');
-  light(L, -26, 4.6, 26, C.green, 1.6, 12);
-  light(L, -22, 4.8, 17, C.white, 1.6, 10);
-  light(L, -31, 4.2, 22, C.amber, 1.5, 9);
+  light(L, -26, 4.6, 26, C.white, 2.4, 20);
+  light(L, -22, 4.8, 17, C.white, 2.4, 17);
+  light(L, -31, 4.2, 22, C.amber, 2.4, 17);
 
   // S2 Bar „Ostatni Kurs” (pasaż kiosków): lada, szafa grająca, parkiet, boksy, beczka z ogniem.
   room(L, S2, {
@@ -366,38 +417,30 @@ function south(L) {
   threshold(L, 'x', -8, 2, S2.z1, S2.z1 + 0.4);
   threshold(L, 'z', 20, 2, S2.x1, S2.x1 + 0.4);
   // Lada baru wzdłuż ściany wschodniej i stołki (wierzch 0,48).
-  box(L, 1.0, 1.8, 0, 1.05, 15.5, 23.5, 'res_dark_walnut');
-  box(L, 0.9, 1.9, 1.05, 1.12, 15.4, 23.6, 'wood');
-  // Regały z butelkami za ladą: `_interiors.mjs` (bar). Stołki na nodze: poduszka, rura, stopa (wierzch 0,48).
-  for (const z of [16.4, 17.6, 18.8, 21.6]) {
-    box(L, 0.06, 0.54, 0.4, 0.48, z - 0.24, z + 0.24, 'fabric');
-    box(L, 0.27, 0.33, 0.04, 0.4, z - 0.03, z + 0.03, 'metal');
-    box(L, 0.12, 0.48, 0, 0.04, z - 0.18, z + 0.18, 'rubber');
-  }
-  sign(L, 'sign_bar', 3.98, 3.48, 18.5, 1.8, 0.9, -Q, { tint: C.violet });
+  for (const z of [17.5, 21.5]) furn(L, 'met_bar_counter', 1.4, 0, z, -Q);
+  // Regały z butelkami za ladą: `_interiors.mjs` (bar).
+  for (const z of [16.4, 17.6, 18.8, 21.6])
+    furn(L, 'met_bar_stool', 0.3, 0, z, Q, { h: 0.48 });
   neonText(L, 'OSTATNI KURS', -4, 3.6, 14.03, 3.4, 0.5, 0, C.violet);
   // Szafa grająca przy ścianie zachodniej, parkiet.
-  box(L, -13.4, -12.75, 0, 1.8, 17.55, 18.45, 'plastic');
-  box(L, -12.78, -12.74, 0.9, 1.5, 17.65, 18.35, 'neon_violet');
+  furn(L, 'met_jukebox', -13.2, 0, 18, Q);
   decal(L, 'floor_lane_line', -7.5, 0.01, 18.5, 3.6, 3.6, 0, 'floor', {
     tint: C.violet,
     opacity: 0.35,
   });
   // Boksy z kanapami przy ścianie południowej.
   for (const x of [-12, -3]) {
-    box(L, x, x + 2.6, 0, 0.45, 24.6, 25.4, 'fabric');
-    box(L, x, x + 2.6, 0, 1.0, 25.4, 25.9, 'fabric');
-    box(L, x + 0.5, x + 2.1, 0.7, 0.76, 23.5, 24.4, 'wood');
-    box(L, x + 1.25, x + 1.35, 0, 0.7, 23.9, 24.0, 'metal');
+    furn(L, 'met_booth_sofa', x + 1.3, 0, 25.45, PI, { h: 0.45 });
+    furn(L, 'met_booth_table', x + 1.3, 0, 23.95, 0, { inset: 0.05 });
   }
   // Beczka z ogniem i skrzynka-siedzisko Tomasza.
-  box(L, -10.45, -9.55, 0, 0.95, 21.05, 21.95, 'rust', { shape: 'barrel' });
-  box(L, -11.6, -10.9, 0, 0.48, 22.6, 23.3, 'wood');
+  fireBarrel(L, -10, 0, 21.5);
+  furn(L, 'met_crate_seat', -11.25, 0, 22.95, 0, { h: 0.48 });
   L.fires.push({ position: { x: -10, y: 0.95, z: 21.5 }, size: 1.0 });
   decor(L, 'city_lantern_string', -5, 3.9, 20, Q, { scale: 1.2 });
   decor(L, 'met_hanging_banner', -4, 4.2 - 2.912, 25.5);
   panel(L, 'poster', 'banner_iskra', -6.5, 2.5, 25.97, 2.2, 1.1, PI);
-  light(L, -7, 3.6, 18.5, C.violet, 1.8, 10, {
+  light(L, -7, 3.6, 18.5, C.violet, 2.4, 18, {
     flicker: { pattern: 'pulse', strength: 0.15, periodS: 2.2 },
   });
   light(L, -10, 1.6, 21.5, C.amber, 2.2, 7, {
@@ -411,23 +454,25 @@ function south(L) {
   box(L, -9, -7, 2.8, 3.0, 26.4, 27.6, 'concrete', { ceiling: true });
   room(L, S5, {
     h: 3.2,
-    floor: 'met_terrazzo',
+    floor: 'met_hex_floor',
     wall: 'met_wall_tile_cream',
     ceilMat: 'concrete',
     doors: { n: [{ at: -8, w: 2 }] },
+    // Trzy przęsła: belka na osi zasłaniałaby napis nad tablicą.
+    beams: 3,
     strip: false,
   });
   threshold(L, 'x', -8, 2, S5.z0 - 0.4, S5.z0);
-  box(L, -11.5, -4.5, 0, 0.5, 31.3, 31.95, 'concrete');
-  for (const x of [-10.2, -8, -5.8])
-    decor(L, 'met_shrine_candles', x, 0.5, 31.6);
-  panel(L, 'poster', 'poster_iskra_recruit', -11.0, 1.6, 31.97, 0.6, 0.9, PI);
-  decal(L, 'targ_ee_nadia', -9.3, 1.6, 31.98, 1.0, 1.0, PI, 'wall');
-  decal(L, 'targ_ee_list_gonczy', -7.0, 1.7, 31.98, 0.9, 1.1, PI, 'wall');
-  decal(L, 'poster_torn3', -5.0, 1.5, 31.98, 0.8, 1.0, PI, 'wall');
-  decal(L, 'note_object_07', -8.1, 2.3, 31.98, 0.5, 0.5, PI, 'wall');
-  neonText(L, 'WRÓĆCIE DO NAS', -8, 2.75, 31.97, 2.6, 0.32, PI, C.white);
-  light(L, -8, 1.4, 30.6, C.amber, 1.4, 5, {
+  // Ołtarz ze zniczami i tablica zdjęć na siatce (modele); bez plakatów i ogłoszeń — to miejsce pamięci.
+  furn(L, 'met_memorial_altar', -8, 0, 31.63, PI);
+  decor(L, 'met_memorial_wall', -8, 0.36, 31.82, PI);
+  // Mniejsze tablice na ścianach bocznych.
+  for (const s of [-1, 1])
+    decor(L, 'met_memorial_wall', -8 + s * 3.89, 1.0, 29.9, -s * Q, {
+      scale: 0.5,
+    });
+  neonText(L, 'WRÓĆCIE DO NAS', -8, 2.9, 31.97, 2.6, 0.32, PI, C.white);
+  light(L, -8, 1.6, 30.0, C.amber, 2.4, 12, {
     flicker: { pattern: 'pulse', strength: 0.3, periodS: 1.7 },
   });
 
@@ -452,11 +497,7 @@ function south(L) {
   threshold(L, 'z', 20, 2, S3.x0 - 0.4, S3.x0);
   threshold(L, 'z', 18, 1.8, S3.x1, S3.x1 + 0.4);
   for (const z of [17, 20.5, 24]) {
-    box(L, 16.5, 21.6, 0, 2.3, z - 0.45, z + 0.45, 'machine');
-    for (let x = 17; x < 21.5; x += 1.3) {
-      box(L, x, x + 0.9, 1.5, 1.56, z - 0.47, z - 0.45, 'neon_blue');
-      box(L, x, x + 0.9, 0.7, 0.74, z - 0.47, z - 0.45, 'neon_green');
-    }
+    furn(L, 'met_server_rack_row', 19.05, 0, z, PI);
   }
   for (const z of [16.5, 21])
     panel(L, 'screen', 'screen_status', 16.47, 1.9, z + 0.6, 0.7, 0.4, -Q);
@@ -471,15 +512,16 @@ function south(L) {
     yaw: 0,
   });
   // Terminal Wolana (stacja talentów) i krzesło Bajta.
-  box(L, 9.0, 11.0, 0, 1.0, 25.2, 25.95, 'metal');
+  furn(L, 'met_talent_terminal', 10, 0, 25.58, PI, { h: 1.0 });
   box(L, 9.6, 10.4, 1.0, 1.06, 25.35, 25.75, 'metal', { interactive: true });
-  box(L, 9.0, 11.0, 1.2, 2.4, 25.9, 25.95, 'machine');
-  panel(L, 'screen', 'screen_talents', 10, 1.8, 25.88, 1.6, 1.0, PI);
-  box(L, 13.6, 14.4, 0, 0.48, 16.0, 16.8, 'plastic');
-  box(L, 13.2, 15.2, 0, 0.8, 14.3, 15.2, 'metal');
+  panel(L, 'screen', 'screen_talents', 10, 1.8, 25.86, 1.6, 1.0, PI);
+  furn(L, 'met_crate_seat', 14, 0, 16.4, 0, { h: 0.48 });
+  furn(L, 'met_booth_table', 14.2, 0, 14.6);
+  // Skrzynka pod przyrząd zdobyty w M19.
+  furn(L, 'met_crate_seat', 12.5, 0, 24.9, 0, { h: 0.48 });
   panel(L, 'screen', 'screen_iskra_board', 14.2, 1.6, 14.03, 1.6, 0.9, 0);
-  decor(L, 'met_cable_bundle_wall', 12, 0.01, 14.13);
-  light(L, 13, 3.3, 20, C.violet, 1.8, 10);
+  decor(L, 'met_cable_bundle_wall', 10.6, 3.0, 14.13);
+  light(L, 13, 3.3, 20, C.violet, 2.4, 19);
   neonText(L, 'NIECKA: MASZTY CISZA', 21.97, 3.2, 21.5, 2.4, 0.3, -Q, C.green, {
     after: 'm01-maszty',
   });
@@ -541,28 +583,18 @@ function south(L) {
   mblock(L, 'met_rubble_pile', 34, Y.shaftLanding, 33.1, 2.25, 0.56, 1.43, {
     material: 'concrete',
   });
-  box(
-    L,
-    24.1,
-    25.9,
-    Y.shaftLanding,
-    Y.shaftLanding + 1.1,
-    31.3,
-    31.36,
-    'hivis',
-  );
-  box(
-    L,
-    34.1,
-    35.9,
-    Y.shaftLanding,
-    Y.shaftLanding + 1.1,
-    31.3,
-    31.36,
-    'hivis',
-  );
-  decal(L, 'puddle1', 30, Y.shaftLanding + 0.01, 32.3, 2.2, 1.4, 0, 'floor');
-  decal(L, 'puddle2', 30, 0.01, 15.5, 2.0, 1.2, 0, 'floor');
+  for (const x of [25, 35]) {
+    collider(
+      L,
+      x - 0.9,
+      x + 0.9,
+      Y.shaftLanding,
+      Y.shaftLanding + 1.1,
+      31.3,
+      31.36,
+    );
+    railBars(L, 'x', x - 0.9, x + 0.9, Y.shaftLanding, 31.33);
+  }
   L.setPieces.push({
     kind: 'lightShaft',
     position: { x: 30, y: 12, z: 32 },
@@ -606,16 +638,14 @@ function marketEastWall(L) {
     material: 'wood',
   });
   for (const z of [22.9, 25.1])
-    box(L, -15.95, -15.55, 0, 0.48, z - 0.2, z + 0.2, 'wood');
+    furn(L, 'met_crate_seat', -15.75, 0, z, 0, { h: 0.48 });
   sign(L, 'targ_sign_herbaciarnia', face - 0.03, 3.3, 24, 2.4, 1.2, yaw, {
     tint: C.amber,
   });
   for (const z of [22.8, 25.2]) decor(L, 'met_lamp_pendant', -15.1, 6 - 1.5, z);
   glow(L, 'radial', face - 0.04, 2.5, 24, 6.0, 4.6, yaw, C.amber, 0.34);
   // Skrzynki i worek pod graffiti NURA przy wejściu; lampa i plama światła na graffiti.
-  box(L, -14.9, -14.1, 0, 0.8, 15.2, 16.1, 'wood');
-  box(L, -14.85, -14.15, 0.8, 1.25, 15.35, 15.95, 'scaffold_planks');
-  box(L, -14.8, -14.1, 0, 0.55, 16.3, 17.0, 'fabric');
+  furn(L, 'met_market_crates', -14.65, 0, 15.6, -Q);
   decor(L, 'met_lamp_pendant', -15.2, 6 - 1.5, 16.6);
   glow(L, 'radial', face - 0.04, 2.3, 16.6, 4.2, 3.6, yaw, C.amber, 0.28);
   // Drzwi do baru: fioletowy napis jak nad łukiem baru w hali i łuna nad nadprożem.
@@ -935,9 +965,7 @@ function shaftDressing(L) {
   light(L, 30, 6.4, 24.5, C.amber, 2.4, 18);
   // Cel na górze: ognisko Iskry w beczce, znak ISKRA i lampiony nad podestem.
   const top = Y.shaftLanding;
-  box(L, 24.25, 25.15, top, top + 0.95, 31.5, 32.4, 'rust', {
-    shape: 'barrel',
-  });
+  fireBarrel(L, 24.7, top, 31.95);
   L.fires.push({ position: { x: 24.7, y: top + 0.95, z: 31.95 }, size: 0.9 });
   sign(L, 'iskra', 30, top + 1.45, 33.97, 1.1, 1.1, PI, { tint: C.amber });
   // Świecąca rama zawalonego wyjścia: widoczny z dołu cel biegu schodów.

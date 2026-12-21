@@ -39,8 +39,9 @@ const SPRITE_W_M = 4.6;
 /** Wysokość napisu nad górą obiektu stacji (m) i minimalna wysokość nad podłogą. */
 const LIFT_M = 1.5;
 const MIN_HEIGHT_M = 3.3;
-/** Znacznik wygasa do tego poziomu, gdy gracz jest przy stacji (wtedy działa podpowiedź klawisza). */
+/** Pierścień strefy wygasa do tego poziomu, gdy gracz jest przy stacji (wtedy działa podpowiedź klawisza). */
 const NEAR_OPACITY = 0.3;
+const RING_INDEX = 2;
 const FADE_START_M = 2.5;
 const FADE_LENGTH_M = 6;
 
@@ -213,14 +214,16 @@ export class HubStationMarkers {
       const far = smooth(
         (distance - station.radius - FADE_START_M) / FADE_LENGTH_M,
       );
-      const factor = NEAR_OPACITY + (1 - NEAR_OPACITY) * far;
+      // Napis i słup znikają całkiem (z bliska widać szyld stacji), zostaje przygaszony pierścień strefy.
       marker.materials.forEach((material, i) => {
+        const factor =
+          i === RING_INDEX ? NEAR_OPACITY + (1 - NEAR_OPACITY) * far : far;
         material.opacity = marker.baseOpacity[i]! * factor;
       });
       marker.sprite.position.y =
         marker.baseY + Math.sin(this.timeS * 1.6 + marker.phase) * 0.09;
       // Delikatna pulsacja pierścienia, żeby strefa przyciągała wzrok.
-      const ring = marker.materials[2];
+      const ring = marker.materials[RING_INDEX];
       if (ring)
         ring.opacity *= 0.8 + 0.2 * Math.sin(this.timeS * 2.4 + marker.phase);
     }

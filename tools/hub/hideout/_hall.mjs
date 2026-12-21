@@ -9,6 +9,9 @@ import {
   box,
   collider,
   decal,
+  fireBarrel,
+  furn,
+  railBars,
   decor,
   facePanel,
   fx,
@@ -467,11 +470,10 @@ function train(L) {
   decor(L, 'city_lantern_string', -24.5, 2.3, -4.3, 0, { scale: 0.5 });
   // Warsztat Miry w wagonie 2: stół pod ścianą +Z, akcent interaktywny na blacie.
   const mira = CARS[1].x;
-  box(L, mira - 1.05, mira + 1.05, 0, 0.9, z1 - 0.8, z1 - 0.15, 'metal');
+  furn(L, 'met_weapon_bench', mira, 0, z1 - 0.5, PI, { scale: 0.88, h: 0.9 });
   box(L, mira - 0.5, mira + 0.5, 0.9, 0.98, z1 - 0.62, z1 - 0.3, 'metal', {
     interactive: true,
   });
-  box(L, mira - 1.0, mira + 1.0, 1.3, 2.0, z1 - 0.2, z1 - 0.15, 'machine');
   box(L, mira - 3.4, mira - 2.4, 0, 0.8, z1 - 0.75, z1 - 0.15, 'rust');
   box(L, mira + 2.2, mira + 3.4, 0, 1.1, z1 - 0.65, z1 - 0.15, 'machine');
   // Sypialnia w wagonie 3: koce na ławkach, lampka.
@@ -655,8 +657,10 @@ function crossings(L) {
     for (const z of [-3.5, 0, 3.5])
       box(L, a + 0.2, b - 0.2, Y.pit, -0.22, z - 0.2, z + 0.2, 'rust');
     // Poręcze po obu stronach pomostu.
-    for (const x of [a, b - 0.06])
-      box(L, x, x + 0.06, 0, 1.0, -5.6, 5.6, 'hivis');
+    for (const x of [a, b - 0.06]) {
+      collider(L, x, x + 0.06, 0, 1.1, -5.6, 5.6);
+      railBars(L, 'z', -5.6, 5.6, 0, x + 0.03);
+    }
   }
 }
 
@@ -750,7 +754,11 @@ function hallDressing(L) {
     yaw: PI,
     material: 'metal',
   });
-  sign(L, 'metro', 6, 3.4, 12.98, 1.6, 0.8, PI, { tint: C.white });
+  // Szyld METRO na dachu kiosku (na ścianie zasłaniał go daszek).
+  for (const x of [5.4, 6.6])
+    box(L, x - 0.03, x + 0.03, 2.6, 3.4, 11.72, 11.78, 'metal');
+  box(L, 5.15, 6.85, 2.72, 3.58, 11.66, 11.72, 'metal');
+  sign(L, 'metro', 6, 3.15, 11.64, 1.6, 0.8, PI, { tint: C.white });
   // Kable i rury pod galeriami (ściana nad przejściami).
   for (const x of [-34, 34]) decor(L, 'met_cable_bundle_wall', x, 4.0, -12.89);
   for (const x of [-34, 16])
@@ -764,14 +772,10 @@ function hallDressing(L) {
   panel(L, 'poster', 'poster_iskra_recruit', 36, 1.9, 12.97, 1.0, 1.5, PI);
   decal(L, 'graffiti_iskra', -28, 1.4, -12.97, 2.2, 1.1, 0, 'wall');
   decal(L, 'graffiti_resist', 28, 1.5, -12.97, 2.0, 1.0, 0, 'wall');
-  decal(L, 'graffiti_tag2', 36, 1.2, 12.97, 1.6, 0.8, PI, 'wall');
+  decal(L, 'graffiti_tag2', 38.4, 1.5, 12.97, 1.6, 0.8, PI, 'wall');
   decal(L, 'poster_torn1', -36, 1.6, -12.97, 0.8, 1.1, 0, 'wall');
   // Posadzka: kałuże, pęknięcia, zacieki.
   for (const [x, z, t] of [
-    [-16, -9, 'puddle1'],
-    [9, -11, 'puddle2'],
-    [-8, 9.5, 'puddle1'],
-    [14, 10.5, 'puddle2'],
     [30, 9, 'crack_floor'],
     [-34, -9.5, 'crack_floor'],
     [24, -8.5, 'oil_stain'],
@@ -994,14 +998,14 @@ function hallLandmarks(L) {
     'wall',
   );
   for (const [x, side, y, s, tex] of [
-    [-30, -1, 2.95, 0.8, 'met_limescale_drips'],
-    [-14, -1, 3.0, 0.6, 'met_rust_drips'],
-    [7.2, -1, 2.9, 0.9, 'met_limescale_drips'],
-    [-30, 1, 2.95, 0.7, 'met_rust_drips'],
-    [8.6, 1, 2.9, 0.8, 'met_limescale_drips'],
-    [18, 1, 3.0, 0.6, 'met_rust_drips'],
-    [-20, -1, 7.9, 1.2, 'met_limescale_drips'],
-    [20, 1, 7.9, 1.0, 'met_rust_drips'],
+    [-30, -1, 3.08, 0.8, 'met_limescale_drips'],
+    [-14, -1, 3.18, 0.6, 'met_rust_drips'],
+    [7.2, -1, 3.03, 0.9, 'met_limescale_drips'],
+    [-26, 1, 3.13, 0.7, 'met_rust_drips'],
+    [8.6, 1, 3.08, 0.8, 'met_limescale_drips'],
+    [17.4, 1, 3.18, 0.6, 'met_rust_drips'],
+    [-20, -1, 7.84, 1.2, 'met_limescale_drips'],
+    [20, 1, 7.94, 1.0, 'met_rust_drips'],
   ])
     decal(L, tex, x, y, side * 12.97, s, s, side < 0 ? 0 : PI, 'wall');
   // Ekran „kurs zawieszony” podwieszony pod galerią G1-N nad peronem (widoczny ze spawnu).
@@ -1125,8 +1129,10 @@ function platformLife(L) {
     [14.9, 16.6, 'fabric'],
     [16.8, 18.5, 'rubber'],
   ]) {
-    box(L, a, b, 0, 0.08, 11.9, 12.85, mat);
-    box(L, b - 0.45, b - 0.05, 0.08, 0.2, 12.0, 12.75, 'plaster');
+    furn(L, 'met_field_cot', (a + b) / 2, 0, 12.45, PI, {
+      h: 0.48,
+      scale: mat === 'rubber' ? 0.86 : 0.88,
+    });
   }
   decor(L, 'bw_targ_paper_lantern_amber', 16.7, 2.6, 12.3);
   // P2: stolik herbaciany z dwiema skrzynkami-siedziskami i lampionem.
@@ -1134,39 +1140,16 @@ function platformLife(L) {
     material: 'wood',
   });
   for (const x of [22.6, 25.4])
-    box(L, x - 0.25, x + 0.25, 0, 0.48, 11.5, 12.0, 'wood');
-  decor(L, 'bw_targ_paper_lantern_amber', 24, Y.gallery - 0.3 - 0.9, 11.75);
+    furn(L, 'met_crate_seat', x, 0, 11.75, 0, { h: 0.48 });
+  decor(L, 'bw_targ_paper_lantern_amber', 24.8, Y.gallery - 0.3 - 0.9, 11.75);
   for (const x of [37, -7.2]) decor(L, 'res_ficus_planter', x, 0, 12.3);
   // P2 przy spawnie: krąg przy ognisku w beczce (skrzynki-siedziska), ciepłe światło.
-  box(
-    L,
-    FIRE.x - 0.45,
-    FIRE.x + 0.45,
-    0,
-    0.95,
-    FIRE.z - 0.45,
-    FIRE.z + 0.45,
-    'rust',
-    {
-      shape: 'barrel',
-    },
-  );
+  fireBarrel(L, FIRE.x, 0, FIRE.z);
   L.fires.push({ position: { x: FIRE.x, y: 0.95, z: FIRE.z }, size: 1.05 });
   // Skrzynki-siedziska (wierzch 0,48 m) dla Kai i Bruna; od strony spawnu kadr zostaje otwarty.
   for (const x of FIRE_SEATS)
-    box(L, x - 0.35, x + 0.35, 0, 0.48, FIRE.z - 0.35, FIRE.z + 0.35, 'wood');
-  // Żar w beczce (emisja widoczna z wysokości oczu) i dwa ciepłe światła: ogień oraz poświata kręgu
-  // od strony spawnu (twarze i posadzka). Najsilniejsze dopuszczalne natężenie, więc CityLights wybiera je przy spawnie.
-  box(
-    L,
-    FIRE.x - 0.34,
-    FIRE.x + 0.34,
-    0.86,
-    0.9,
-    FIRE.z - 0.34,
-    FIRE.z + 0.34,
-    'neon_amber',
-  );
+    furn(L, 'met_crate_seat', x, 0, FIRE.z, 0, { h: 0.48 });
+  // Dwa ciepłe światła: ogień oraz poświata kręgu od strony spawnu (twarze i posadzka).
   light(L, FIRE.x, 1.3, FIRE.z, C.amber, 2.4, 11, {
     flicker: { pattern: 'pulse', strength: 0.25, periodS: 1.1 },
   });
