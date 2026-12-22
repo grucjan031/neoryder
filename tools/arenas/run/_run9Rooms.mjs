@@ -284,7 +284,7 @@ export function furnish(k, p) {
     [-28, 1, 1],
     [-25, -12],
     [-16, -12],
-    [-12, -12],
+    [-11.55, -12.6],
   ]);
   row(
     'waiting_seats',

@@ -83,6 +83,8 @@ export function createRunRoom({
   wallMaterial = 'facade',
   wallHeights = [14, 18, 22],
   doorWidth = 4,
+  /** Luz otworu w murze ponad szerokość drzwi; 0, gdy ościeże ma wypełnić otwór bez szpary. */
+  openingPad = 0.8,
 }) {
   const arena = createArena({
     id,
@@ -317,7 +319,7 @@ export function createRunRoom({
       material = wallMaterial,
     } = {}) {
       const { minX, maxX, minZ, maxZ } = bounds;
-      const opening = { width: doorWidth + 0.8, height: 3.4 };
+      const opening = { width: doorWidth + openingPad, height: 3.4 };
       const run = (from, to, axisOpenings, salt) => {
         const length = Math.hypot(to.x - from.x, to.z - from.z);
         // Dzielimy ścianę na segmenty różnej wysokości (skyline); otwory nie mogą ich przecinać.

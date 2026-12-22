@@ -4,7 +4,7 @@ Cel: etap 1 = weryfikacja i naprawa wszystkich 33 map, etap 2 = ulepszanie od na
 
 **Podział od 18:25 (22 XII):** agent A (ten plik): boss2, run4–run10, run23–run25 i wspólny kod (nawigacja, drzwi, sonda gracza, reguły QA). Agent B: `ulepszanie-map-plan-b.md`, agent C (także elementy interaktywne): `ulepszanie-map-plan-c.md`. Wiersze cudzych map poniżej to stan z chwili podziału; aktualne są w plikach B i C.
 
-**Stan na 2026-12-22, ok. 18:35:** pierwszy push (wspólny kod, `doorLook`, naprawy boss2, run4, run7–run10, run23–run25) w trakcie sprawdzania.
+**Stan na 2026-12-22, wieczór:** etap 1 map agenta A zrobiony, trwa etap 2.
 
 ## Tabela map
 
@@ -13,7 +13,7 @@ Kolumna „wrogowie”: liczba punktów, do których gracz dochodzi pieszo, a tr
 | Mapa | Znalezione | Naprawione (lokalnie) | Wrogowie | Ocena przed | Ocena po | Status | Hash |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | boss1 | brak generatora (JSON ręczny), 24× kolizja bez siatki (info QA) | – | – | 7,5 wst. | | do obejrzenia, fazy | |
-| boss2 | wyjście po belach nad bramą poza arenę i upadek w pustkę | niewidoczna granica 18 m i zamknięta luka nad bramą; sonda: 0 upadków | – | 7,5–8 wst. | | naprawa gotowa, fazy do sprawdzenia | |
+| boss2 | wyjście po belach nad bramą poza arenę i upadek w pustkę; środek i dok do wzmocnienia | niewidoczna granica 18 m i zamknięta luka nad bramą; sonda: 0 upadków | – | 7,5 | | etap 1 zrobiony, czeka na etap 2 | 365a1945 + drugi push |
 | boss3 | płaskie szaroniebieskie światło, gołe ściany, podłoga i sufit | – | – | 6 wst. | | etap 2: mocna przebudowa | |
 | boss4 | – | – | – | 8,5 wst. | | fazy do sprawdzenia | |
 | boss5 | ciemne pudło drzwi na zboczu | `doorLook: none` do ustawienia | – | | | w toku | |
@@ -21,13 +21,13 @@ Kolumna „wrogowie”: liczba punktów, do których gracz dochodzi pieszo, a tr
 | run1 | klockowe biurka sterowni, długie gołe ściany, obrócony napis K-09, STOP do góry nogami | – | 196 → 44 | 6,5 wst. | | do naprawy | |
 | run2 | monotonne piętra, gołe ściany, strzałka na podłodze w stronę wejścia, wnęki przy x ±18,13 poza obrysem | – | 531 → 104 | 7 wst. | | do naprawy | |
 | run3 | – | – | 372 → 93 | | | częściowo obejrzana | |
-| run4 | pułapka za donicą (−9,4; 29,6); odcięte kąty foyer | donica dosunięta do szyby | 1050 → 448 | | | sonda do powtórki, kąty foyer do otwarcia | |
-| run5 | goła ściana antresoli, duże puste posadzki | – | 493 → 55 | 6,5 wst. | | do naprawy | |
-| run6 | niedostępna dla wrogów scena i kąty straganów | – | 366 → 84 | | | częściowo obejrzana | |
-| run7 | 5 pułapek za donicami i regałem | meble dosunięte; sonda: 0 pułapek | 448 → 155 | | | naprawa gotowa | |
-| run8 | pułapka za wymiennikiem ciepła | wymienniki dosunięte; sonda: 0 pułapek | 568 → 117 | | | naprawa gotowa | |
-| run9 | przeskok z wagonu nad szybą na tor i upadek poza mapę | niewidoczna ściana do sufitu na obu końcach toru | 497 → 39 | | | sonda po naprawie do odczytania | |
-| run10 | pułapka między regałem, słupem i skrzynią | skrzynia odsunięta; sonda: 0 pułapek | 599 → 279 | | | rampy załadunkowe bez tras wrogów | |
+| run4 | pułapka za donicą (−9,4; 29,6); odcięte kąty foyer; ciemne puste fragmenty, gołe drewniane ściany | donica dosunięta do szyby | 1050 → 448 | 7,5 | | etap 1 zrobiony, czeka na etap 2 | 365a1945 + drugi push |
+| run5 | goła ściana antresoli, duże puste posadzki; gołe szare ściany, puste posadzki, monotonne światło; dobre: kolumna DNA, panorama | – | 493 → 55 | 6 | | etap 1 zrobiony, czeka na etap 2 | 365a1945 + drugi push |
+| run6 | niedostępna dla wrogów scena i kąty straganów; gołe ściany galerii i zaplecza, ciemne puste balkony; dobre: lampiony | – | 366 → 84 | 6,5 | | etap 1 zrobiony, czeka na etap 2 | 365a1945 + drugi push |
+| run7 | 5 pułapek za donicami i regałem; gołe ściany piwnicy, pusty taras | meble dosunięte; sonda: 0 pułapek | 448 → 155 | 7,5 | | etap 1 zrobiony, czeka na etap 2 | 365a1945 + drugi push |
+| run8 | pułapka za wymiennikiem ciepła; puste korytarze galerii, powtarzalne ściany; dobry reaktor | wymienniki dosunięte; sonda: 0 pułapek | 568 → 117 | 7,5 | | etap 1 zrobiony, czeka na etap 2 | 365a1945 + drugi push |
+| run9 | przeskok z wagonu nad szybą na tor i upadek poza mapę; gołe ściany hali i antresoli, pusty hol, jednolity granat | niewidoczna ściana do sufitu na obu końcach toru | 497 → 39 | 6,5 | | etap 1 zrobiony, czeka na etap 2 | 365a1945 + drugi push |
+| run10 | pułapka między regałem, słupem i skrzynią; bardzo ciemne rogi, gołe ściany | skrzynia odsunięta; sonda: 0 pułapek | 599 → 279 | 7 | | etap 1 zrobiony, czeka na etap 2 | 365a1945 + drugi push |
 | run11 | – | – | 70 → 52 | | | do obejrzenia | |
 | run12 | – | – | 12 → 4 | | | do obejrzenia | |
 | run13 | – | – | 0 → 0 | | | do obejrzenia | |
@@ -40,9 +40,9 @@ Kolumna „wrogowie”: liczba punktów, do których gracz dochodzi pieszo, a tr
 | run20 | dwa pokoje na piętrach bez tras wrogów | – | 442 → 123 | | | przyczyna szukana | |
 | run21 | – | – | 1 → 1 | | | do obejrzenia | |
 | run22 | – | – | 17 → 9 | | | do obejrzenia | |
-| run23 | pułapka przy totemie; slumsy (15–19; 10–19) bez tras wrogów | totem przesunięty; sonda: 0 pułapek | 86 → 46 | | | slumsy w toku | |
-| run24 | 3 pułapki za donicami i lampą | meble przesunięte | 69 → 20 | | | sonda do odczytania | |
-| run25 | 2 pułapki (stojak na próbki, palma) | meble przesunięte | 44 → 21 | | | sonda do odczytania | |
+| run23 | pułapka przy totemie; slumsy (15–19; 10–19) bez tras wrogów; rzadkie boczne sale, jednolity brąz, neon ISKRA w stronę czerwieni | totem przesunięty; sonda: 0 pułapek | 86 → 46 | 6,5 | | etap 1 zrobiony, czeka na etap 2 | 365a1945 + drugi push |
+| run24 | 3 pułapki za donicami i lampą; białe gołe ściany, jednolite jasne światło, brak nocnego klimatu | meble przesunięte | 69 → 20 | 5,5 | | etap 1 zrobiony, czeka na etap 2 | 365a1945 + drugi push |
+| run25 | 2 pułapki (stojak na próbki, palma); powtarzalne rozciągnięte panele, puste sale, klockowe ściany roślin; dobre: tuby, dżungla | meble przesunięte | 44 → 21 | 6 | | etap 1 zrobiony, czeka na etap 2 | 365a1945 + drugi push |
 | run26 | – | – | 181 → 13 | | | do obejrzenia | |
 | run27 | – | – | 83 → 12 | 8,5 wst. | | do obejrzenia | |
 
@@ -56,10 +56,10 @@ Wspólne dla wszystkich map: `map:qa` 0 błędów na starcie (przed zmianami); d
 
 ## Następny krok (agent A)
 
-1. Azyle bez tras wrogów: run4 (foyer), run10 (rampy), run23 (slumsy); pułapka run9 (−10,63; −13,45); przerwa między drzwiami a otworem w run23 (widać tło).
-2. Sondy map ze zmianami, objazd zrzutów i checklista B, walka z bossem boss2, oceny.
-3. Etap 2 od najsłabszych.
+1. Etap 2 od najsłabszych: run24, run25, run5, run23, run6, run9, run10, run4, run7, run8, boss2.
+2. Przy przebudowie: azyle run23 (19,5–27,6; 20–21,6), run10 (rampy, stosy), run7 (balkony), run8 (23–27; 20–21,4), run4 (foyer).
 
 ## Dziennik
 
 - 2026-12-22: `map:qa` wszystkich map; sonda gracza dla 33 map; nowe drzwi; naprawa ucieczek (boss2, run9) i pułapek (run4, 7, 8, 10, 23, 24, 25); przebudowa siatki nawigacji. Testy nawigacji: ostatni przebieg 257/258, jedyny błąd to próg w `run5Navigation`, zmieniony później i jeszcze nieuruchomiony ponownie. Limit 5h Codexa 94%, reset ok. 18:20.
+- 2026-12-22 wieczór: pierwszy push 365a1945 (pełny vitest 6919, arenaPerf 18, e2e 28/28), ocena 11 map agenta A. Drugi push: `openingPad` w `_runKit.mjs` (ościeże bez szpary z tłem), pułapki run9 i run25; sondy run9, run23–run25 bez upadków i pułapek.

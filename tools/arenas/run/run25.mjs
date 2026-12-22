@@ -11,7 +11,8 @@ export default function generate() {
     bounds: R(-28, 28, -20, 20),
     startX: START_X,
     exitX: EXIT_X,
-    doorWidth: 2.2,
+    doorWidth: 3,
+    openingPad: 0,
   });
   build(k);
   for (const [x, z] of [
