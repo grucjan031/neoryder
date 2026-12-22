@@ -14676,5 +14676,92 @@
       "mat_trim",
       "mat_wood"
     ]
+  },
+  "mall_nova_star": {
+    "min": [-2.3166, -0.0235, -2.5684],
+    "max": [2.4849, 5.2, 2.0868],
+    "materials": [
+      "mat_hivis",
+      "mat_light_white",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_violet",
+      "mat_trim"
+    ]
+  },
+  "mech_breaker": {
+    "min": [-0.4, -0.46, 0],
+    "max": [0.3, 0.7457, 0.56],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_interactive",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_rubber",
+      "mat_trim"
+    ]
+  },
+  "mech_breaker_handle": {
+    "min": [-0.125, -0.01, -0.007],
+    "max": [0.125, 0.294, 0.119],
+    "materials": ["mat_hivis", "mat_metal", "mat_neon_amber", "mat_trim"]
+  },
+  "mech_button": {
+    "min": [-0.13, -0.3653, 0],
+    "max": [0.13, 0.15, 0.174],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_interactive",
+      "mat_machine",
+      "mat_metal",
+      "mat_rubber",
+      "mat_trim"
+    ]
+  },
+  "mech_button_handle": {
+    "min": [-0.0591, -0.06, -0.02],
+    "max": [0.0591, 0.06, 0.056],
+    "materials": ["mat_metal", "mat_neon_amber"]
+  },
+  "mech_lever": {
+    "min": [-0.17, -0.27, 0],
+    "max": [0.17, 0.463, 0.15],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_interactive",
+      "mat_machine",
+      "mat_metal",
+      "mat_rubber",
+      "mat_trim"
+    ]
+  },
+  "mech_lever_handle": {
+    "min": [-0.034, -0.04, -0.04],
+    "max": [0.034, 0.378, 0.04],
+    "materials": ["mat_cable", "mat_hivis", "mat_metal", "mat_neon_amber"]
+  },
+  "mech_valve": {
+    "min": [-0.1, -0.42, 0],
+    "max": [0.1, 0.42, 0.27],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_machine",
+      "mat_metal",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim"
+    ]
+  },
+  "mech_valve_handle": {
+    "min": [-0.169, -0.1664, -0.022],
+    "max": [0.1687, 0.1664, 0.036],
+    "materials": ["mat_metal", "mat_neon_amber", "mat_trim"]
   }
 }

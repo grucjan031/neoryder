@@ -5,6 +5,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRunRoom } from './_runKit.mjs';
 import { buildShops } from './_run2Shops.mjs';
 import { SPAWNS, dress } from './_run2Dress.mjs';
+import { nova } from './_run2Nova.mjs';
 import {
   COLOR,
   LEVELS,
@@ -27,6 +28,9 @@ import {
 
 const STONE = 'mall_stone_floor';
 const INLAY = 'mall_terrazzo_inlay';
+/** Posadzki pięter: każda kondygnacja ma własny kolor. */
+const UPPER = { 1: 'blk_floor_terrazzo', 2: 'res_nero_marble' };
+const WALLS = 'met_deco_wallpaper';
 const CEIL = 'mall_acoustic_ceiling';
 const SLOPE = Math.atan2(5.2, 10.4);
 const FILL_STEP = 0.5;
@@ -62,17 +66,17 @@ function structure(k) {
     for (const s of [-1, 1]) {
       const mirror = (x0, x1, z0, z1) =>
         R(Math.min(s * x0, s * x1), Math.max(s * x0, s * x1), z0, z1);
-      d(mirror(18, 13, -18, 25), STONE);
-      d(mirror(13, 12, 18, 25), STONE);
-      d(mirror(14, 12, -25, -18), STONE);
+      d(mirror(18, 13, -18, 25), UPPER[level]);
+      d(mirror(13, 12, 18, 25), UPPER[level]);
+      d(mirror(14, 12, -25, -18), UPPER[level]);
       d(mirror(13, 12, -18, 18), INLAY);
       const soffit = (rect) =>
         solid(k, rect, y - SLAB - 0.06, y - SLAB, CEIL, { walkable: false });
       soffit(mirror(18, 12, -18, 25));
       soffit(mirror(14, 12, -25, -18));
     }
-    d(R(-12, 12, -25, -19), STONE);
-    d(R(-12, 12, 19, 25), STONE);
+    d(R(-12, 12, -25, -19), UPPER[level]);
+    d(R(-12, 12, 19, 25), UPPER[level]);
     d(R(-12, 12, -19, -18), INLAY);
     d(R(-12, 12, 18, 19), INLAY);
     for (const rect of [R(-12, 12, -25, -18), R(-12, 12, 18, 25)])
@@ -101,39 +105,39 @@ function structure(k) {
   for (const s of [-1, 1]) {
     const m = (x0, x1, z0, z1) =>
       R(Math.min(s * x0, s * x1), Math.max(s * x0, s * x1), z0, z1);
-    solid(k, m(24.5, 18, -26, -18), -1, ROOF, 'tiles_wall');
-    solid(k, m(24.5, 18, 18, 26), -1, ROOF, 'tiles_wall');
-    solid(k, m(18, 12, -26, -25), -1, ROOF, 'tiles_wall');
+    solid(k, m(24.5, 18, -26, -18), -1, ROOF, WALLS);
+    solid(k, m(24.5, 18, 18, 26), -1, ROOF, WALLS);
+    solid(k, m(18, 12, -26, -25), -1, ROOF, WALLS);
   }
   // Wejście główne (południe): mury z otworem 4,8 m na przeszklone drzwi i przedsionek ulicy.
-  solid(k, R(-18, -2.4, 25, 26), -1, ROOF, 'tiles_wall');
-  solid(k, R(2.4, 18, 25, 26), -1, ROOF, 'tiles_wall');
+  solid(k, R(-18, -2.4, 25, 26), -1, ROOF, WALLS);
+  solid(k, R(2.4, 18, 25, 26), -1, ROOF, WALLS);
   solid(k, R(-2.4, 2.4, 25, 26), 3.4, ROOF, 'trim');
   // Północ: parter ma mur z otworem i przedsionek wyjścia, L1 i L2 sklepy N i zaplecza.
-  solid(k, R(-12, -2.4, -31.5, -25), -1, STORY, 'tiles_wall');
-  solid(k, R(2.4, 12, -31.5, -25), -1, STORY, 'tiles_wall');
+  solid(k, R(-12, -2.4, -31.5, -25), -1, STORY, WALLS);
+  solid(k, R(2.4, 12, -31.5, -25), -1, STORY, WALLS);
   solid(k, R(-2.4, 2.4, -31.5, -25), 3.4, STORY, 'trim');
   solid(k, R(-2.4, 2.4, -32.5, -31.5), 3.4, STORY, 'trim');
-  solid(k, R(-2.4, 2.4, -32.5, -31.8), -1, 3.4, 'tiles_wall');
-  for (const x of [-2.9, 2.9]) box(k, x, 1.2, -32, 1, 4.4, 1, 'tiles_wall');
+  solid(k, R(-2.4, 2.4, -32.5, -31.8), -1, 3.4, WALLS);
+  for (const x of [-2.9, 2.9]) box(k, x, 1.2, -32, 1, 4.4, 1, WALLS);
   deck(k, R(-2.4, 2.4, -31.8, -25), 0, INLAY, 1);
   solid(k, R(-12.5, 12.5, -32.5, -31.5), STORY, ROOF, 'plaster');
   solid(k, R(-12.5, -12, -31.5, -25), STORY, ROOF, 'plaster');
   solid(k, R(12, 12.5, -31.5, -25), STORY, ROOF, 'plaster');
   // Przedsionek wejścia: ciemna wnęka ze szkłem, neonami ulicy i zamkniętym skrzydłem drzwi gry.
-  solid(k, R(-3.4, -2.4, 26, 31.6), -1, 3.6, 'tiles_wall');
-  solid(k, R(2.4, 3.4, 26, 31.6), -1, 3.6, 'tiles_wall');
+  solid(k, R(-3.4, -2.4, 26, 31.6), -1, 3.6, WALLS);
+  solid(k, R(2.4, 3.4, 26, 31.6), -1, 3.6, WALLS);
   solid(k, R(-3.4, 3.4, 26, 31.6), 3.6, 4.2, 'trim');
   deck(k, R(-2.4, 2.4, 25, 31.6), 0, 'paving', 1);
   // Zaplecza (drzwi serwisowe) na bokach W i E oraz na północy L1 i L2.
   for (const level of [0, 1, 2]) {
     const y = LEVELS[level];
-    const side = (rect) => solid(k, rect, y, y + storyH(level), 'tiles_wall');
+    const side = (rect) => solid(k, rect, y, y + storyH(level), WALLS);
     if (level !== 0) side(R(-24.5, -18, -6, 6));
     side(R(18, 24.5, -6, 6));
   }
-  solid(k, R(0, 12, -31.5, -25), LEVELS[1], LEVELS[1] + STORY, 'tiles_wall');
-  solid(k, R(-12, 0, -31.5, -25), LEVELS[2], ROOF, 'tiles_wall');
+  solid(k, R(0, 12, -31.5, -25), LEVELS[1], LEVELS[1] + STORY, WALLS);
+  solid(k, R(-12, 0, -31.5, -25), LEVELS[2], ROOF, WALLS);
   // Przegrody między sąsiednimi sklepami parteru (zachód).
   for (const z of [-6, 6])
     solid(k, R(-24.5, -18.9, z - 0.15, z + 0.15), 0, STORY, 'plaster');
@@ -399,6 +403,7 @@ export default function generate() {
   rails(k);
   buildShops(k, placer);
   dress(k, placer);
+  nova(k);
   k.arena.roomMeta({
     playerSpawn: vec(0, 0, 22),
     doors: [

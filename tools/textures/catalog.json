@@ -6200,5 +6200,115 @@
     "subject": "Hand-painted naive panorama on several sheets of old cardboard taped together with visible tape strips, landscape 16:9, as if painted by a retired tram driver together with two children: the view from a train driver's cab over a sunny seaside railway, two rails running straight into the distance along a beach, a deep blue sea with small sailing boats, a huge amber sun, tiny striped beach tents, a lighthouse, a cat sitting on a signal post, a child's oversized seagull, uneven brush strokes, one corner of cardboard peeling. Flat comic cel shading with bold dark outlines, palette warm amber, cream, bottle green, navy and royal blue, a little violet. No red, no cyan, no turquoise, no magenta, no pink, no text, no letters, no frame.",
     "prompt": "Hand-painted naive panorama on several sheets of old cardboard taped together with visible tape strips, landscape 16:9, as if painted by a retired tram driver together with two children: the view from a train driver's cab over a sunny seaside railway, two rails running straight into the distance along a beach, a deep blue sea with small sailing boats, a huge amber sun, tiny striped beach tents, a lighthouse, a cat sitting on a signal post, a child's oversized seagull, uneven brush strokes, one corner of cardboard peeling. Flat comic cel shading with bold dark outlines, palette warm amber, cream, bottle green, navy and royal blue, a little violet. No red, no cyan, no turquoise, no magenta, no pink, no text, no letters, no frame.",
     "set": "hideout7"
+  },
+  {
+    "id": "run2_mural_koi",
+    "category": "posters",
+    "width": 1280,
+    "height": 720,
+    "description": "Mural z karpiami koi nad pasażem",
+    "subject": "Huge shopping-gallery wall mural, landscape 16:9: three giant stylised koi fish made of amber and cream paper-cut scales swimming between skyscrapers at night, swirling water ribbons in royal blue and violet, falling lily petals, tiny shoppers with umbrellas below looking up. Flat comic cel shading with bold dark outlines, clean graphic shapes, night neon-noir mood, palette: deep navy, warm amber, cream, leaf green, violet and royal blue. No red, no cyan, no turquoise, no magenta, no pink, no text, no letters, no numbers, no logo, no frame, no border, image fills the whole canvas.",
+    "prompt": "Huge shopping-gallery wall mural, landscape 16:9: three giant stylised koi fish made of amber and cream paper-cut scales swimming between skyscrapers at night, swirling water ribbons in royal blue and violet, falling lily petals, tiny shoppers with umbrellas below looking up. Flat comic cel shading with bold dark outlines, clean graphic shapes, night neon-noir mood, palette: deep navy, warm amber, cream, leaf green, violet and royal blue. No red, no cyan, no turquoise, no magenta, no pink, no text, no letters, no numbers, no logo, no frame, no border, image fills the whole canvas.",
+    "set": "mapyC"
+  },
+  {
+    "id": "run2_mural_dancer",
+    "category": "posters",
+    "width": 1280,
+    "height": 720,
+    "description": "Mural z tancerką i miastem",
+    "subject": "Huge shopping-gallery wall mural, landscape 16:9: elegant androgynous fashion dancer in a flowing violet and amber coat with a round visor, coat dissolving into flying geometric birds and a city skyline, dynamic diagonal composition. Flat comic cel shading with bold dark outlines, clean graphic shapes, night neon-noir mood, palette: deep navy, warm amber, cream, leaf green, violet and royal blue. No red, no cyan, no turquoise, no magenta, no pink, no text, no letters, no numbers, no logo, no frame, no border, image fills the whole canvas.",
+    "prompt": "Huge shopping-gallery wall mural, landscape 16:9: elegant androgynous fashion dancer in a flowing violet and amber coat with a round visor, coat dissolving into flying geometric birds and a city skyline, dynamic diagonal composition. Flat comic cel shading with bold dark outlines, clean graphic shapes, night neon-noir mood, palette: deep navy, warm amber, cream, leaf green, violet and royal blue. No red, no cyan, no turquoise, no magenta, no pink, no text, no letters, no numbers, no logo, no frame, no border, image fills the whole canvas.",
+    "set": "mapyC"
+  },
+  {
+    "id": "run2_poster_ramen",
+    "category": "posters",
+    "width": 720,
+    "height": 1280,
+    "description": "Plakat baru z ramenem",
+    "subject": "Vertical street-food poster: a steaming bowl of ramen the size of a building placed among night rooftops, tiny people climbing chopsticks like bridges, egg yolk glowing like an amber moon, green onions, violet steam curls. Flat comic cel shading with bold dark outlines, clean graphic shapes, night neon-noir mood, palette: deep navy, warm amber, cream, leaf green, violet and royal blue. No red, no cyan, no turquoise, no magenta, no pink, no text, no letters, no numbers, no logo, no frame, no border, image fills the whole canvas.",
+    "prompt": "Vertical street-food poster: a steaming bowl of ramen the size of a building placed among night rooftops, tiny people climbing chopsticks like bridges, egg yolk glowing like an amber moon, green onions, violet steam curls. Flat comic cel shading with bold dark outlines, clean graphic shapes, night neon-noir mood, palette: deep navy, warm amber, cream, leaf green, violet and royal blue. No red, no cyan, no turquoise, no magenta, no pink, no text, no letters, no numbers, no logo, no frame, no border, image fills the whole canvas.",
+    "set": "mapyC"
+  },
+  {
+    "id": "run18_mural_garrison",
+    "category": "posters",
+    "width": 1280,
+    "height": 720,
+    "description": "Mural garnizonu na ścianie hali",
+    "subject": "Military barracks hall wall mural, landscape 16:9, painted on concrete: three armoured soldiers in olive armour seen from low angle holding a tall banner pole, behind them a huge eight-wheeled armoured vehicle and rays of amber searchlights, mountains silhouette, stencil-like propaganda style, slightly worn paint. Flat comic cel shading with bold dark outlines, clean graphic shapes, night neon-noir mood, palette: deep navy, warm amber, cream, leaf green, violet and royal blue. No red, no cyan, no turquoise, no magenta, no pink, no text, no letters, no numbers, no logo, no frame, no border, image fills the whole canvas.",
+    "prompt": "Military barracks hall wall mural, landscape 16:9, painted on concrete: three armoured soldiers in olive armour seen from low angle holding a tall banner pole, behind them a huge eight-wheeled armoured vehicle and rays of amber searchlights, mountains silhouette, stencil-like propaganda style, slightly worn paint. Flat comic cel shading with bold dark outlines, clean graphic shapes, night neon-noir mood, palette: deep navy, warm amber, cream, leaf green, violet and royal blue. No red, no cyan, no turquoise, no magenta, no pink, no text, no letters, no numbers, no logo, no frame, no border, image fills the whole canvas.",
+    "set": "mapyC"
+  },
+  {
+    "id": "run20_mural_fox",
+    "category": "posters",
+    "width": 1280,
+    "height": 720,
+    "description": "Graffiti lisa w pustostanie",
+    "subject": "Large spray-paint graffiti mural on a decayed plaster wall, landscape 16:9: giant sleeping fox curled around a tiny lit tenement house, violet and leaf green fur strokes with amber eyes half open, dripping paint, stars sprayed around, plaster cracks visible, background is dirty beige-grey plaster. Flat comic cel shading with bold dark outlines, clean graphic shapes, night neon-noir mood, palette: deep navy, warm amber, cream, leaf green, violet and royal blue. No red, no cyan, no turquoise, no magenta, no pink, no text, no letters, no numbers, no logo, no frame, no border, image fills the whole canvas.",
+    "prompt": "Large spray-paint graffiti mural on a decayed plaster wall, landscape 16:9: giant sleeping fox curled around a tiny lit tenement house, violet and leaf green fur strokes with amber eyes half open, dripping paint, stars sprayed around, plaster cracks visible, background is dirty beige-grey plaster. Flat comic cel shading with bold dark outlines, clean graphic shapes, night neon-noir mood, palette: deep navy, warm amber, cream, leaf green, violet and royal blue. No red, no cyan, no turquoise, no magenta, no pink, no text, no letters, no numbers, no logo, no frame, no border, image fills the whole canvas.",
+    "set": "mapyC"
+  },
+  {
+    "id": "run20_mural_eyes",
+    "category": "posters",
+    "width": 720,
+    "height": 1280,
+    "description": "Graffiti kobiety z sową",
+    "subject": "Vertical spray-paint graffiti mural on decayed grey-beige plaster: old man with a huge beard turning into a flock of night birds, an owl on his head, violet and amber paint, green highlights, drips, plaster cracks visible. Flat comic cel shading with bold dark outlines, clean graphic shapes, night neon-noir mood, palette: deep navy, warm amber, cream, leaf green, violet and royal blue. No red, no cyan, no turquoise, no magenta, no pink, no text, no letters, no numbers, no logo, no frame, no border, image fills the whole canvas.",
+    "prompt": "Vertical spray-paint graffiti mural on decayed grey-beige plaster: old man with a huge beard turning into a flock of night birds, an owl on his head, violet and amber paint, green highlights, drips, plaster cracks visible. Flat comic cel shading with bold dark outlines, clean graphic shapes, night neon-noir mood, palette: deep navy, warm amber, cream, leaf green, violet and royal blue. No red, no cyan, no turquoise, no magenta, no pink, no text, no letters, no numbers, no logo, no frame, no border, image fills the whole canvas.",
+    "set": "mapyC"
+  },
+  {
+    "id": "run17_relief_keepers",
+    "category": "posters",
+    "width": 1280,
+    "height": 720,
+    "description": "Relief strażników skarbca",
+    "subject": "Art-deco bas-relief panel for a bank vault wall, landscape 16:9: two monumental symmetrical guardians facing each other, holding one enormous ornate key above a stylised city, radiating sun rays, gold and dark navy stone, thin violet enamel inlays, crisp geometric relief shading. Flat comic cel shading with bold dark outlines, clean graphic shapes, night neon-noir mood, palette: deep navy, warm amber, cream, leaf green, violet and royal blue. No red, no cyan, no turquoise, no magenta, no pink, no text, no letters, no numbers, no logo, no frame, no border, image fills the whole canvas.",
+    "prompt": "Art-deco bas-relief panel for a bank vault wall, landscape 16:9: two monumental symmetrical guardians facing each other, holding one enormous ornate key above a stylised city, radiating sun rays, gold and dark navy stone, thin violet enamel inlays, crisp geometric relief shading. Flat comic cel shading with bold dark outlines, clean graphic shapes, night neon-noir mood, palette: deep navy, warm amber, cream, leaf green, violet and royal blue. No red, no cyan, no turquoise, no magenta, no pink, no text, no letters, no numbers, no logo, no frame, no border, image fills the whole canvas.",
+    "set": "mapyC"
+  },
+  {
+    "id": "run21_mural_courtyard",
+    "category": "posters",
+    "width": 720,
+    "height": 1280,
+    "description": "Malunek na końcu korytarza bloku",
+    "subject": "Vertical wall painting made by apartment-block tenants at the end of a corridor: a dreamy courtyard at night with a chestnut tree, laundry lines like flags, a boy riding a paper crane over balconies, lit windows amber and green, violet sky, naive but skilled brushwork on olive plaster. Flat comic cel shading with bold dark outlines, clean graphic shapes, night neon-noir mood, palette: deep navy, warm amber, cream, leaf green, violet and royal blue. No red, no cyan, no turquoise, no magenta, no pink, no text, no letters, no numbers, no logo, no frame, no border, image fills the whole canvas.",
+    "prompt": "Vertical wall painting made by apartment-block tenants at the end of a corridor: a dreamy courtyard at night with a chestnut tree, laundry lines like flags, a boy riding a paper crane over balconies, lit windows amber and green, violet sky, naive but skilled brushwork on olive plaster. Flat comic cel shading with bold dark outlines, clean graphic shapes, night neon-noir mood, palette: deep navy, warm amber, cream, leaf green, violet and royal blue. No red, no cyan, no turquoise, no magenta, no pink, no text, no letters, no numbers, no logo, no frame, no border, image fills the whole canvas.",
+    "set": "mapyC"
+  },
+  {
+    "id": "run22_mural_freight",
+    "category": "posters",
+    "width": 1280,
+    "height": 720,
+    "description": "Mural terminala towarowego",
+    "subject": "Industrial freight-terminal wall mural, landscape 16:9, painted on concrete: colossal gantry crane shaped like a heron lifting a shipping container from a sea of containers, amber sun disc behind, navy and ochre stripes, tiny dock workers, worn stencil paint. Flat comic cel shading with bold dark outlines, clean graphic shapes, night neon-noir mood, palette: deep navy, warm amber, cream, leaf green, violet and royal blue. No red, no cyan, no turquoise, no magenta, no pink, no text, no letters, no numbers, no logo, no frame, no border, image fills the whole canvas.",
+    "prompt": "Industrial freight-terminal wall mural, landscape 16:9, painted on concrete: colossal gantry crane shaped like a heron lifting a shipping container from a sea of containers, amber sun disc behind, navy and ochre stripes, tiny dock workers, worn stencil paint. Flat comic cel shading with bold dark outlines, clean graphic shapes, night neon-noir mood, palette: deep navy, warm amber, cream, leaf green, violet and royal blue. No red, no cyan, no turquoise, no magenta, no pink, no text, no letters, no numbers, no logo, no frame, no border, image fills the whole canvas.",
+    "set": "mapyC"
+  },
+  {
+    "id": "run26_wall_city",
+    "category": "posters",
+    "width": 1280,
+    "height": 720,
+    "description": "Ściana operacyjna: miasto z góry",
+    "subject": "Futuristic command-center wall display, landscape 16:9: isometric tactical map of a huge coastal cyberpunk city at night drawn with thin glowing lines, amber routes, royal blue district blocks, green sensor circles, violet river, dark navy background, no text. Flat comic cel shading with bold dark outlines, clean graphic shapes, night neon-noir mood, palette: deep navy, warm amber, cream, leaf green, violet and royal blue. No red, no cyan, no turquoise, no magenta, no pink, no text, no letters, no numbers, no logo, no frame, no border, image fills the whole canvas.",
+    "prompt": "Futuristic command-center wall display, landscape 16:9: isometric tactical map of a huge coastal cyberpunk city at night drawn with thin glowing lines, amber routes, royal blue district blocks, green sensor circles, violet river, dark navy background, no text. Flat comic cel shading with bold dark outlines, clean graphic shapes, night neon-noir mood, palette: deep navy, warm amber, cream, leaf green, violet and royal blue. No red, no cyan, no turquoise, no magenta, no pink, no text, no letters, no numbers, no logo, no frame, no border, image fills the whole canvas.",
+    "set": "mapyC"
+  },
+  {
+    "id": "run27_tapestry_echo",
+    "category": "posters",
+    "width": 720,
+    "height": 1280,
+    "description": "Gobelin Kręgu Echa",
+    "subject": "Vertical ritual tapestry of a secret society: concentric sound-wave circles emanating from an open palm, thirteen hooded figures standing around, crescent moon, candles, woven textile look, violet, gold-amber and dark navy threads, fringe at the bottom. Flat comic cel shading with bold dark outlines, clean graphic shapes, night neon-noir mood, palette: deep navy, warm amber, cream, leaf green, violet and royal blue. No red, no cyan, no turquoise, no magenta, no pink, no text, no letters, no numbers, no logo, no frame, no border, image fills the whole canvas.",
+    "prompt": "Vertical ritual tapestry of a secret society: concentric sound-wave circles emanating from an open palm, thirteen hooded figures standing around, crescent moon, candles, woven textile look, violet, gold-amber and dark navy threads, fringe at the bottom. Flat comic cel shading with bold dark outlines, clean graphic shapes, night neon-noir mood, palette: deep navy, warm amber, cream, leaf green, violet and royal blue. No red, no cyan, no turquoise, no magenta, no pink, no text, no letters, no numbers, no logo, no frame, no border, image fills the whole canvas.",
+    "set": "mapyC"
   }
 ]
