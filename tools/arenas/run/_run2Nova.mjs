@@ -113,6 +113,18 @@ function murals(k) {
     [1, 2, 'run2_mural_koi'],
   ])
     mural(k, texture, s2 * 18, LEVELS[level] + 3.5, 0, 3.4, -s2 * Q, WIDE);
+  // Boki biegów schodów na parterze.
+  for (const s3 of [-1, 1])
+    mural(
+      k,
+      s3 < 0 ? 'run2_mural_dancer' : 'run2_mural_koi',
+      s3 * 14.0,
+      1.2,
+      -21.8,
+      3.2,
+      -s3 * Q,
+      WIDE,
+    );
   // Północ parteru: bar przy wyjściu.
   for (const x of [-8.2, 8.2])
     mural(k, 'run2_poster_ramen', x, 2.3, -25, 1.9, 0, TALL);

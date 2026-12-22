@@ -92,6 +92,13 @@ export function kit() {
       }
       return k;
     },
+    parts,
+    /** Dokłada części innego zestawu obrócone o `ry` wokół osi Y. */
+    merge(other, ry = 0) {
+      for (const [id, geoms] of other.parts)
+        for (const g of geoms) k.add(id, g.clone(), { ry });
+      return k;
+    },
     finish(name) {
       const root = new Group();
       if (name) root.name = name;

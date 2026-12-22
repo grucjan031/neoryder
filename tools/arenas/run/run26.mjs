@@ -13,6 +13,7 @@ export default function generate() {
     startX: START_X,
     exitX: EXIT_X,
     doorWidth: 2.2,
+    openingPad: 0,
   });
   build(k);
   for (const [x, y, z] of [
@@ -45,6 +46,14 @@ export default function generate() {
     navigationHeadroomM: 2.2,
   });
   fixtureFloatingLights(k.arena, { model: 'off_ceiling_light_panel' });
+  // Światło tuż pod stropem wypalało na nim białe plamy; oprawa zostaje, punkt schodzi niżej.
+  k.arena.mapLights((lights) =>
+    lights.map((l) => {
+      const roof = l.position.y > 0 ? 4 : l.position.x > -10 && l.position.x < 10 ? 4 : -0.6;
+      const y = Math.min(l.position.y, roof - 1.15);
+      return { ...l, position: { ...l.position, y: +y.toFixed(3) } };
+    }),
+  );
   return k.arena;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)

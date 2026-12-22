@@ -704,22 +704,93 @@ function runway(k) {
     }
   }
   prop(k, 'wh_overhead_crane', craneX, craneZ, 8.5);
-  prop(k, 'port_container_20_graphite', craneX, craneZ, 5.5);
-  // The hook carries the central stem of the spreader. Its four short vertical
-  // slings terminate at the top corner castings of the container.
-  const cargoTop = 5.5 + bounds.port_container_20_graphite.max[1];
-  box(k, 6, 8.43, -12, 0.09, 0.16, 0.09, 'metal');
-  box(k, 6, 8.31, -12, 5.82, 0.12, 0.18, 'crane_paint');
-  for (const x of [3.15, 8.85]) {
-    box(k, x, 8.31, -12, 0.12, 0.12, 2.28, 'crane_paint');
-    for (const z of [-13.08, -10.92])
-      box(k, x, (cargoTop + 8.25) / 2, z, 0.06, 8.25 - cargoTop, 0.06, 'metal');
-  }
-  // Outboard brackets put the warning lamps in front of the cargo's south face.
-  for (const x of [3.55, 8.45]) {
-    box(k, x, 5.72, -10.5, 0.95, 0.14, 0.68, 'machine');
-    lamp(k, x, 5.65, -10.14, COLOR.amber, 26, 12);
-  }
+  // Lampy ostrzegawcze suwnicy; ładunek jest częścią mechanizmu `crane-drop`.
+  for (const x of [3.4, 8.6])
+    lamp(k, x, 8.5, craneZ + 1.2, COLOR.amber, 22, 12);
+}
+
+/** Zrzut kontenera z suwnicy i rozłącznik rozdzielni. */
+function mechanisms(k) {
+  const size = bounds.port_container_20_graphite;
+  const dim = vec(
+    size.max[0] - size.min[0],
+    size.max[1],
+    size.max[2] - size.min[2],
+  );
+  const half = size.max[1] / 2;
+  k.arena.roomMeta({
+    mechanisms: [
+      {
+        id: 'crane-drop',
+        prompt: 'dropLoad',
+        mode: 'once',
+        triggers: [
+          {
+            kind: 'switch',
+            look: 'lever',
+            position: vec(-8, 4.95, -12),
+            yaw: quarter,
+          },
+          {
+            kind: 'switch',
+            look: 'lever',
+            position: vec(5.5, 1.35, -20.381),
+            yaw: 0,
+          },
+        ],
+        effects: [
+          {
+            kind: 'mover',
+            motion: 'drop',
+            from: vec(6, 5.5 + half, -12),
+            to: vec(6, half + 0.01, -12),
+            size: dim,
+            model: 'port_container_20_graphite',
+            ropeTopY: 8.5,
+            shockM: 4,
+          },
+        ],
+      },
+      {
+        id: 'substation-breaker',
+        prompt: 'power',
+        mode: 'toggle',
+        triggers: [
+          {
+            kind: 'switch',
+            look: 'breaker',
+            position: vec(3.1, 1.35, 30),
+            yaw: Math.PI,
+          },
+        ],
+        effects: [
+          {
+            kind: 'hazards',
+            ids: ['substation-arc', 'calibration-beam'],
+            action: 'off',
+          },
+          { kind: 'lights', area: { x0: -6, x1: 12, z0: 14, z1: 30 } },
+        ],
+      },
+    ],
+  });
+}
+
+/** Prototyp mecha spięty na lawecie: cel transportu i punkt centralny hali. */
+function walker(k) {
+  const x = 20.6,
+    z = 7.4;
+  k.deco('wh_walker', x, 0, z, -quarter);
+  const hull = (dx, y0, dz, w, h, d) =>
+    box(k, x + dx, y0 + h / 2, z + dz, w, h, d, 'metal', {
+      visible: false,
+      walkable: false,
+    });
+  hull(0, 0, 0, 3.3, 0.72, 6.2);
+  hull(0, 0.72, -0.4, 2.6, 1.9, 2.6);
+  hull(0, 2.6, -0.3, 3.2, 2.5, 3);
+  for (const dx of [-3.1, 1.6])
+    postLamp(k, x + dx, z - 4.7, 3.5, COLOR.amber, 22, 9);
 }
 
 // Wire-mesh wall of the deposit cage: grating panels between posts with door gaps.
@@ -774,7 +845,7 @@ function belt(k, x0, x1, z, cases = []) {
 function postLamp(k, x, z, y, color, intensity, range) {
   k.deco('wh_task_lamp', x, 0, z);
   box(k, x, 1.7, z, 0.4, 3.4, 0.4, 'metal', { visible: false });
-  k.light(x + 0.75, y - 0.35, z, color, intensity * 2, range, { floorY: 0 });
+  k.light(x + 0.75, y - 0.35, z, color, intensity * 1.3, range, { floorY: 0 });
 }
 
 // North-west: stilted foreman booth with a window on the hall, ramp access.
@@ -844,8 +915,8 @@ function sortingLine(k) {
   box(k, 6.5, 0.45, -34.4, 0.1, 0.9, 0.98, 'hazard');
   prop(k, 'wh_weapon_case_stack', 7.15, -27.35);
   prop(k, 'wh_weapon_case_stack', 7.35, -34.4);
-  postLamp(k, 0.4, -29.4, 3.3, COLOR.warm, 14, 7);
-  postLamp(k, 4.6, -29.4, 3.3, COLOR.amber, 12, 7);
+  postLamp(k, -1.9, -30.6, 3.3, COLOR.warm, 14, 7);
+  postLamp(k, 5.3, -29.4, 3.3, COLOR.amber, 12, 7);
   prop(k, 'city_barrier', 8.3, -31, 0, 0);
   prop(k, 'city_barrier', 11.7, -31, 0, 0);
   mark(k, 'floor_hazard', 1.6, -26.7, 4.4, 0.6, 0);
@@ -896,9 +967,7 @@ function depositCage(k) {
     z1 - z0,
     'steel_grating',
   );
-  prop(k, 'wh_weapon_case_stack', 17.5, -36.9, 0, 1);
   prop(k, 'wh_weapon_case_stack', 17.5, -35.1, 0, 1);
-  prop(k, 'wh_weapon_case_stack', 15.85, -36.9, 0, 1);
   prop(k, 'wh_workbench_weapons', 16.05, -33.1, 0, 1);
   k.arena.block({
     position: vec(17.4, 0.5, -33.1),
@@ -1100,7 +1169,30 @@ function fittings(k) {
   box(k, 18, 5.1, 13.6, 7.8, 3, 0.3, 'metal', { visible: false });
   box(k, 0.4, 2.3, -37.8, 5.4, 4.6, 0.4, 'metal', { visible: false });
   poster(k, 'hands', 24.6, 5.3, 13.73, Math.PI, 1.8);
-  run(17.4, 5.2, -38, 0);
+  k.deco('wh_carousel', 16.3, 0, -37.08);
+  box(k, 16.3, 3.8, -37.2, 3.3, 7.6, 1.6, 'metal', {
+    visible: false,
+    walkable: false,
+  });
+  for (const z of [4.6, -10.4]) {
+    run(28, 3.6, z, 3);
+    box(k, 27.86, 5.1, z, 0.3, 3, 7.8, 'metal', {
+      visible: false,
+      walkable: false,
+    });
+  }
+  // Paletyzator PP-4 między liniami sortowania.
+  k.deco('wh_palletizer', 2.2, 0, -31.1);
+  for (const [x, z, w, h, d] of [
+    [2.2, -31.4, 1.9, 4, 2],
+    [0.85, -29.75, 1.4, 1.6, 0.9],
+    [3.6, -29.75, 1.4, 0.7, 0.9],
+    [2.2, -33, 4.5, 1.9, 0.14],
+    [0, -31.75, 0.14, 1.9, 2.5],
+    [4.4, -31.75, 0.14, 1.9, 2.5],
+    [4.4, -30.14, 0.46, 1.1, 0.4],
+  ])
+    box(k, x, h / 2, z, w, h, d, 'metal', { visible: false, walkable: false });
   poster(k, 'robot', 12.6, 5.3, 13.73, Math.PI, 1.8);
   poster(k, 'helmet', 13.6, 2.2, -37.98, 0);
 }
@@ -1184,8 +1276,7 @@ function dispatch(k) {
   }
   for (const z of [-20.2, -16.6]) k.deco('city_pipe_run', -8, 0, z, quarter);
   prop(k, 'port_container_40_navy', 2.25, -21.6);
-  prop(k, 'port_container_20_graphite', 20.6, 7.4);
-  prop(k, 'port_container_20_ochre', 20.6, 7.4, 2.591);
+  walker(k);
   prop(k, 'port_container_20_navy', 20.5, -13.719, 0, 0, { walkable: true });
   prop(k, 'build_precast_stack', 19, -8.2, 0, 0, { walkable: true });
   for (const x of [17.53, 23.47]) rail(k, 'z', x, -14.9, -12.54, 2.591);
@@ -1309,7 +1400,6 @@ function dispatch(k) {
     box(k, x, y, -37.93, 0.12 * gs, 0.56 * gs, 0.14, 'neon_green');
   box(k, 10, 6.55, -36.98, 4.7, 0.24, 2.04, 'machine');
   lamp(k, 10, 6.43, -36.35, COLOR.green, 19, 9);
-  k.deco('wh_wall_terminal', 15.85, 1.32, -38);
   k.deco('wh_wall_terminal', 21.8, 1.3, 13.75, Math.PI);
   for (const [x, z] of [
     [-3.7, -17.5],
@@ -1368,6 +1458,7 @@ export default function generate() {
     id: 'run1',
     name: 'Magazyn Kurogane Arms',
     weather: 'kuroganeWarehouse',
+    openingPad: 0,
     theme: 'kuroganeWarehouse',
     bounds: R(-24, 28, -38, 30),
     startX: -15,
@@ -1379,6 +1470,7 @@ export default function generate() {
   calibration(k);
   dispatch(k);
   fittings(k);
+  mechanisms(k);
   skylights(k);
   k.arena.roomMeta({
     doors: [
@@ -1406,7 +1498,7 @@ export default function generate() {
     [17, -5],
     [5, -16],
     [19, -20],
-    [2.5, -31.2],
+    [6.3, -31.9],
     [23.5, -31],
     [11.5, -24.2],
   ])
@@ -1447,7 +1539,7 @@ export default function generate() {
     [9.9, -17],
     [14.1, -13],
     [2.25, -23.72],
-    [20.6, 5.28],
+    [23.4, 9.2],
     [17.6, 13.13],
     [-2.5, 1.67],
     [-11.5, 20.3],

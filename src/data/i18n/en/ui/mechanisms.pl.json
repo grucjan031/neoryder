@@ -22,9 +22,12 @@
     "bookcase": "Slide the bookcase",
     "coolant": "Vent the liquid nitrogen",
     "culturePod": "Drop the culture pod",
-    "dispense": "Dispense medicine"
+    "dispense": "Dispense medicine",
+    "co2": "Fire the CO2 jets",
+    "halon": "Trigger the halon system"
   },
   "messages": {
-    "supply": "Stash found"
+    "supply": "Stash found",
+    "iskraFile": "ISKRA file: “The object only answers those who are not looking for it.”"
   }
 }

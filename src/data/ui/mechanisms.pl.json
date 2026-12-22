@@ -22,9 +22,12 @@
     "bookcase": "Przesuń regał",
     "coolant": "Uwolnij ciekły azot",
     "culturePod": "Zrzuć kapsułę hodowlaną",
-    "dispense": "Pobierz lek"
+    "dispense": "Pobierz lek",
+    "co2": "Odpal działa CO2",
+    "halon": "Uruchom gaszenie halonem"
   },
   "messages": {
-    "supply": "Zapas odnaleziony"
+    "supply": "Zapas odnaleziony",
+    "iskraFile": "Teczka ISKRA: „Obiekt odpowiada tylko temu, kto go nie szuka.”"
   }
 }

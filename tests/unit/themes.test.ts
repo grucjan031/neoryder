@@ -55,12 +55,14 @@ it('waliduje oba motywy, zachowuje white i odrzuca niepoprawne parametry', () =>
     'luxuryResidence',
     'metroStation',
     'neonStreet',
+    'pulsClub',
     'scrapyard',
     'sectHideout',
     'simulation',
     'squat',
     'summit',
     'terminal',
+    'vektorium',
     'white',
   ]);
   for (const theme of themeDefinitions.values())

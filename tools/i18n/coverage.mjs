@@ -40,7 +40,7 @@ function natural(value, key, file) {
   if (
     file.startsWith('rooms/') &&
     ['prompt', 'text'].includes(key) &&
-    /^[a-z][a-zA-Z]+$/.test(value)
+    /^[a-z][a-zA-Z\d]+$/.test(value)
   )
     return false;
   if (rules.textKeys.includes(key)) return true;

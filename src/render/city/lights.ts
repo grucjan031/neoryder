@@ -98,7 +98,9 @@ export function selectCityLights(
       (scratchOrigin.x < from.x0 ||
         scratchOrigin.x > from.x1 ||
         scratchOrigin.z < from.z0 ||
-        scratchOrigin.z > from.z1)
+        scratchOrigin.z > from.z1 ||
+        scratchOrigin.y < (from.y0 ?? -Infinity) ||
+        scratchOrigin.y > (from.y1 ?? Infinity))
     )
       continue;
     const kept = priority?.keep?.has(index) ?? false;

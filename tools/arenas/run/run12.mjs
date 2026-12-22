@@ -70,24 +70,24 @@ function shell(k) {
   const lobbyFloor = R(-18, 8, 4, 19);
   const studioFloor = R(-18, 8, -19, 4);
   for (const [rect, mat, h] of [
-    [lobbyFloor, 'off_polished_granite', 6.3],
-    [studioFloor, 'met_rubber_floor', 6.3],
+    [lobbyFloor, 'tv_lobby_floor', 6.3],
+    [studioFloor, 'tv_studio_floor', 6.3],
     [R(8, 18, -19, 19), 'off_carpet_tile', 3.9],
   ]) {
     deck(k, rect, 0, mat);
-    ceilingSlab(k, rect, h, 'mall_acoustic_ceiling');
+    ceilingSlab(k, rect, h, 'tv_ceiling');
   }
   k.perimeter({
     heights: [6.65],
     thickness: 0.5,
-    material: 'lab_bunker_concrete',
+    material: 'tv_wall',
   });
   // Dwa wejścia z holu flankują ścianę recepcji.
   segmentedWall(k, 'x', 4, -18, 8, 0, 6.3, 'off_wood_slat_wall', [
     [-16, -12, 0, 3.7],
     [2, 6, 0, 3.7],
   ]);
-  segmentedWall(k, 'z', 8, -19, 19, 0, 6.3, 'container_navy', [
+  segmentedWall(k, 'z', 8, -19, 19, 0, 6.3, 'tv_wall', [
     [-12.4, -9.6, 0, 2.9],
     [-6.4, -4.4, 0, 2.9],
     [-4, 1, 1.05, 2.95],
@@ -97,7 +97,7 @@ function shell(k) {
   for (const z of [-3.95, -1.5, 0.95])
     box(k, 8, 2, z, 0.18, 1.9, 0.07, 'metal');
   for (const z of [-7, 4])
-    segmentedWall(k, 'x', z, 8.2, 18, 0, 3.9, 'lab_cleanroom_wall', [
+    segmentedWall(k, 'x', z, 8.2, 18, 0, 3.9, 'tv_backstage_wall', [
       [14.8, 17.4, 0, 2.9],
     ]);
   for (const [x, z, facing] of [
@@ -149,6 +149,8 @@ export default function generate() {
     id: 'run12',
     name: 'Wektorium • Dom Jednego Sygnału',
     weather: 'vektorium',
+    theme: 'vektorium',
+    openingPad: 0,
     bounds: R(-18, 18, -19, 19),
     startX: -5,
     exitX: -15,
@@ -158,6 +160,45 @@ export default function generate() {
   const screens = studio(k);
   const terminal = technical(k);
   k.arena.roomMeta({
+    mechanisms: [
+      // Rozdzielnica świateł planu w reżyserce: ciemność ogłusza załogę studia.
+      {
+        id: 'studio-lights',
+        prompt: 'lightsOff',
+        promptOn: 'lightsOn',
+        mode: 'toggle',
+        triggers: [
+          {
+            kind: 'switch',
+            look: 'breaker',
+            position: vec(11.4, 1.35, -6.8),
+            yaw: 0,
+          },
+        ],
+        effects: [
+          { kind: 'lights', area: { x0: -18, x1: 7.9, z0: -19, z1: 4 } },
+        ],
+      },
+      // Barek gościa „Wieczoru z prezesem”.
+      {
+        id: 'guest-bar',
+        prompt: 'search',
+        mode: 'once',
+        triggers: [
+          {
+            kind: 'switch',
+            look: 'none',
+            position: vec(-14.2, 0.75, -10),
+            yaw: 0,
+            size: vec(1.9, 0.9, 0.3),
+          },
+        ],
+        effects: [
+          { kind: 'supply', heal: true, energy: true },
+          { kind: 'message', text: 'supply' },
+        ],
+      },
+    ],
     broadcast: {
       terminal,
       liveTexture: 'tv_live',
@@ -176,24 +217,24 @@ export default function generate() {
   for (const [x, z] of [
     [-11, -16.8],
     [5.4, -15.4],
-    [-16, -7],
-    [2, -1],
+    [-16.7, -11.8],
+    [6.6, 1.6],
     [10.8, -17.3],
     [16, -9.1],
     [16.4, 0.6],
     [10, 1.9],
     [16.3, 16.6],
     [9.4, 15.7],
-    [-15.7, 11],
-    [5.4, 12.6],
+    [-16.8, 7.9],
+    [6.9, 9.2],
   ])
     k.hideSpots.push(vec(x, 0, z));
   for (const [x, z] of [
-    [-15, -10],
+    [-15, -12],
     [-10, -13],
-    [-5, -8],
-    [4, -12],
-    [5, -5],
+    [-4.4, -6.4],
+    [4, -12.4],
+    [1.6, -4.2],
     [10.5, -14],
     [12.4, -9],
     [13.5, 1],
@@ -203,9 +244,23 @@ export default function generate() {
     k.arena.floorSpawn(vec(x, 0, z));
   // Zagrożenia (audyt map): cele Pchnięcia, beczki do detonacji grup, łuki z uszkodzonych instalacji.
   k.hazards.push(
-    { id: 'server-room-arc', kind: 'electric_field', position: { x: 15.15, y: 1, z: -14.9 }, size: { x: 2.2, y: 2, z: 2.2 }, cycle: { onS: 2.6, offS: 2.4 } },
-    { id: 'props-store-fuel', kind: 'explosive_barrel', position: { x: 12.65, y: 0, z: 16.05 } },
-    { id: 'generator-fuel', kind: 'explosive_barrel', position: { x: -13.7, y: 0, z: -4.55 } },
+    {
+      id: 'server-room-arc',
+      kind: 'electric_field',
+      position: { x: 15.15, y: 1, z: -14.9 },
+      size: { x: 2.2, y: 2, z: 2.2 },
+      cycle: { onS: 2.6, offS: 2.4 },
+    },
+    {
+      id: 'props-store-fuel',
+      kind: 'explosive_barrel',
+      position: { x: 12.65, y: 0, z: 16.05 },
+    },
+    {
+      id: 'generator-fuel',
+      kind: 'explosive_barrel',
+      position: { x: -11.4, y: 0, z: -2.5 },
+    },
   );
   k.finish({
     zones: [
@@ -216,8 +271,8 @@ export default function generate() {
       ['Magazyn', R(8, 18, 4, 19), 'interior'],
     ],
     points: [
-      ['A', -5, 0, 12],
-      ['B', -13, 0, -6],
+      ['A', -9.2, 0, 10],
+      ['B', -10.4, 0, -7.6],
       ['C', 12, 0, -11],
     ],
     maxAlive: 8,

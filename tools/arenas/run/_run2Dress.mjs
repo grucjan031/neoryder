@@ -89,6 +89,18 @@ function facades(k, p) {
     const ox = sideways ? Math.sin(yaw) : 0,
       oz = sideways ? 0 : Math.cos(yaw);
     deco(k, 'mall_shutter_grille', x + ox * 0.1, y, z + oz * 0.1, yaw);
+    // Zaciemniona szyba za kratą, żeby nie było widać okładziny korytarza.
+    box(
+      k,
+      x + ox * 0.025,
+      y + 1.8,
+      z + oz * 0.025,
+      sideways ? 0.05 : 4,
+      3.6,
+      sideways ? 4 : 0.05,
+      'trim',
+      { walkable: false },
+    );
     box(
       k,
       x + ox * 0.1,
@@ -760,7 +772,7 @@ function lights(k) {
   ]) {
     const y0 = LEVELS[level];
     const top = level === 2 ? ROOF : y0 + STORY - 0.14;
-    k.light(x, top - 0.5, z, color, 22, 12, {
+    k.light(x, top - 0.5, z, color, level === 0 ? 17 : 22, 12, {
       floorY: y0,
       groundGlow: false,
       ...(flicker ? { flicker } : {}),

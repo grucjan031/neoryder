@@ -21,7 +21,7 @@
   },
   "fog": {
     "color": "#140f2a",
-    "density": 0.012,
+    "density": 0.008,
     "heightM": 9,
     "strength": 0.35,
     "nearM": 18,
@@ -33,8 +33,8 @@
     "puddles": 0
   },
   "lighting": {
-    "hemiIntensity": 1.6,
-    "keyIntensity": 0.7,
+    "hemiIntensity": 2.5,
+    "keyIntensity": 0.8,
     "panoramaEnabled": false
   },
   "sky": {

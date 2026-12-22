@@ -5,7 +5,7 @@ import { build, EXIT_X, START_X, ROOMS } from './_run21Block.mjs';
 export { shots } from './_run21Block.mjs';
 
 export default function generate() {
-  const k = createRunRoom({ id: 'run21', name: 'Blok przy Kwiatowej, 7. piętro', weather: 'block', theme: 'block', bounds: R(-16, 16, -8.5, 8.5), startX: START_X, exitX: EXIT_X, doorWidth: 2 });
+  const k = createRunRoom({ id: 'run21', name: 'Blok przy Kwiatowej, 7. piętro', weather: 'block', theme: 'block', bounds: R(-16, 16, -8.5, 8.5), startX: START_X, exitX: EXIT_X, doorWidth: 2, openingPad: 0 });
   build(k);
   // Okna z widokiem na miasto: otwór w murze za każdym blk_window (panorama zamiast malowanego tła).
   for (const w of k.arena.toRoom().decor.filter((d) => d.model === 'blk_window')) {

@@ -1,6 +1,7 @@
 // Krypta danych Kurogane Arms (run17): bryła, wyposażenie, oprawa i kadry.
 // Północ = −Z (wyjście), południe = +Z (wejście). Piętro na y = 0, krypta na y = −6. Bez okien.
 import { COLOR, R, vec } from './_runKit.mjs';
+import { life } from './_run17Life.mjs';
 import { box, createPlacer, deck, segmentedWall } from './_run3Kit.mjs';
 
 const Q = Math.PI / 2;
@@ -174,6 +175,8 @@ function shell(k) {
         0,
         LOW + 0.4,
         s > 0 ? 'off_wood_slat_wall' : 'mtr_wall_panel',
+        // Przejście do skrytki archiwistki za przesuwnym regałem.
+        s > 0 && z === 17.2 ? [[23.9, 25.7, 0, 2.8]] : [],
       );
   }
   segmentedWall(k, 'x', 20.2, -20.4, 20.4, 0, HIGH, STONE, [[-2, 2, 0, 3.2]]);
@@ -543,14 +546,13 @@ function rooms(k, placer) {
   placer.prop('off_office_chair', 28.3, 11, 0, -1);
   put(k, 'vlt_card_catalog', 23, 0, 5.32, 0, 2.08, 1.35, 0.6);
   put(k, 'vlt_card_catalog', 25.3, 0, 5.32, 0, 2.08, 1.35, 0.6);
-  put(k, 'vlt_archive_wall', 25.6, -1.3, 17, PI, 4, 5.4, 1.2);
   framed(k, 'vlt_portrait_founder', 30, 2.3, 11, 1.4, 2.1, -Q);
-  framed(k, 'vlt_ee_witness', 30, 1.9, 8, 1.1, 1.1, -Q, DARK);
+  framed(k, 'vlt_ee_witness', 30, 1.9, 13.6, 1.1, 1.1, -Q, DARK);
   put(k, 'vlt_pedestal_tape', 22, 0, 16, PI, 0.9, 1.7, 0.9);
   framed(k, 'vlt_ee_run0', 22, 2.4, 17, 0.8, 0.8, PI);
   k.deco('vlt_rug', 25.6, 0, 11, Q);
   for (const z of [9.9, 12.1]) placer.prop('res_lounge_armchair', 24, z, 0, 1);
-  placer.prop('res_holo_globe_stand', 29, 15.9, 0, 0);
+  placer.prop('res_holo_globe_stand', 29, 7.9, 0, 0);
   placer.prop('res_arc_floor_lamp', 28.8, 6, 0, 0);
   k.deco('vlt_ring_low', 25.4, LOW, 11);
   k.light(24.4, 2.4, 11, COLOR.warm, 13, 10, { floorY: 0 });
@@ -628,6 +630,7 @@ export function build(k) {
   crypt(k);
   archive(k);
   rooms(k, placer);
+  life(k, { put, framed, pilaster, L, HIGH, LOW });
 }
 
 function view(name, x, y, z, tx, ty, tz, timeS = 8, fov = 75) {

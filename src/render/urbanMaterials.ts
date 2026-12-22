@@ -126,6 +126,23 @@ const goliatKinds = [
   'gol_pad',
 ] as const;
 
+const televisionKinds = [
+  'tv_wall',
+  'tv_lobby_floor',
+  'tv_studio_floor',
+  'tv_backstage_wall',
+  'tv_chroma',
+  'tv_dusk',
+  'dc_hall_wall',
+  'dc_foyer_wall',
+  'dc_foyer_carpet',
+  'dc_ceiling',
+  'dc_backstage_wall',
+  'dc_aqua',
+  'tv_ceiling',
+  'tv_carpet',
+] as const;
+
 const blockKinds = [
   'blk_floor_terrazzo',
   'blk_wall_corridor',
@@ -283,6 +300,7 @@ const vaultKinds = [
   'vlt_brass',
   'vlt_paper',
   'vlt_leather',
+  'vlt_emerald',
 ] as const;
 
 const metroStationKinds = [
@@ -414,6 +432,7 @@ const portLooks = z
       ...terminalKinds,
       ...marketKinds,
       ...luxuryKinds,
+      ...televisionKinds,
       ...overhaulKinds,
       ...bioLabKinds,
       ...commandKinds,
@@ -564,6 +583,7 @@ export const urbanKinds = [
   ...terminalKinds,
   ...marketKinds,
   ...luxuryKinds,
+  ...televisionKinds,
   ...overhaulKinds,
   ...bioLabKinds,
   ...commandKinds,
@@ -767,7 +787,7 @@ export function worldPositionShader(
 // Okno wybierane z atlasu 4x4 deterministycznie z indeksu okna na ścianie (lustro: city/windowAtlas.ts).
 const windowCode = /* glsl */ `
   vec3 cityCross = cross(dFdx(vCityWorld), dFdy(vCityWorld));
-  vec3 cityNormal = abs(dot(cityCross, cityCross) > 1e-12 ? normalize(cityCross) : vec3(0.0, 1.0, 0.0));
+  vec3 cityNormal = abs(dot(cityCross, cityCross) > 1e-24 ? normalize(cityCross) : vec3(0.0, 1.0, 0.0));
   vec2 cityUv = cityNormal.x > cityNormal.z ? vCityWorld.zy : vCityWorld.xy;
   vec2 windowCell = cityUv / windowPitch;
   vec2 windowId = floor(windowCell);
@@ -903,7 +923,7 @@ export function createUrbanMaterial(
         float cityHeight = 0.0;
         if (cityDetail > 0.0) {
           vec3 nCross = cross(dFdx(vCityWorld), dFdy(vCityWorld));
-          vec3 nFacing = dot(nCross, nCross) > 1e-12 ? normalize(nCross) : vec3(0.0, 1.0, 0.0);
+          vec3 nFacing = dot(nCross, nCross) > 1e-24 ? normalize(nCross) : vec3(0.0, 1.0, 0.0);
           vec3 nCity = abs(nFacing);
           // Mapy mają flipY=false: v = -y stawia napisy pionowo, znak normalnej usuwa odbicie lustrzane na ścianach +X i -Z.
           vec2 uvSide = vec2(nFacing.x > 0.0 ? -vCityWorld.z : vCityWorld.z, -vCityWorld.y);
