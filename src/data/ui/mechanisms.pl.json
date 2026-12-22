@@ -1,0 +1,25 @@
+{
+  "prompts": {
+    "use": "Użyj",
+    "lever": "Pociągnij dźwignię",
+    "dropLoad": "Zrzuć ładunek",
+    "steam": "Otwórz zawór pary",
+    "power": "Przełącz zasilanie",
+    "lightsOff": "Zgaś światła",
+    "lightsOn": "Zapal światła",
+    "openDoor": "Otwórz drzwi",
+    "closeDoor": "Zamknij drzwi",
+    "openShutter": "Podnieś roletę",
+    "closeShutter": "Opuść roletę",
+    "platform": "Uruchom platformę",
+    "detonate": "Odpal ładunek",
+    "lasersOff": "Wyłącz lasery",
+    "jukebox": "Włącz szafę grającą",
+    "jukeboxOff": "Wyłącz szafę grającą",
+    "search": "Przeszukaj",
+    "read": "Czytaj"
+  },
+  "messages": {
+    "supply": "Zapas odnaleziony"
+  }
+}

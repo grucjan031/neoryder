@@ -7,6 +7,7 @@ import { z } from 'zod';
 import { aquariumsSchema } from './aquariumSchema';
 import { faunaSchema } from './faunaSchema';
 import { inmatesSchema } from './inmateSchema';
+import { mechanismSchema, validateMechanisms } from './mechanismSchema';
 import { metroSchema } from './metroSchema';
 import { length, scale, sub } from '../core/math';
 import { tuning } from '../core/tuning';
@@ -267,6 +268,8 @@ export const roomSchema = z
     inmates: inmatesSchema.optional(),
     /** Kursujące składy metra (kolizja, drzwi, potrącenia); docs/systems/metro.md. */
     metro: metroSchema.optional(),
+    /** Elementy interaktywne: przełączniki i cele z efektami; docs/systems/mechanisms.md. */
+    mechanisms: z.array(mechanismSchema).optional(),
     broadcast: z
       .object({
         terminal: z.object({ position: vec3Schema, size: positiveVec3Schema }),
@@ -352,6 +355,9 @@ export const roomSchema = z
         message: 'bossEnemy jest dozwolone tylko w pokoju typu boss.',
       });
     validatePuzzle(room, ctx);
+    validateMechanisms(room, (path, message) =>
+      ctx.addIssue({ code: 'custom', path, message }),
+    );
     validateLayout(room, ctx);
   });
 

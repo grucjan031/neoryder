@@ -82,6 +82,8 @@ export type SurfaceTexture =
   | 'lux_drywall'
   | 'lux_wood_floor'
   | 'lux_wall_fabric'
+  | 'run24_wallpaper'
+  | 'run24_ceiling'
   | 'lux_marble_light'
   | 'lux_plaster_warm'
   | 'lux_oak_light'

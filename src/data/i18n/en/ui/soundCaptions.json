@@ -226,5 +226,26 @@
   },
   "telegraphHatch": {
     "text": "Tunnel rat coming out of a hatch"
+  },
+  "mech_impact": {
+    "text": "A load slams into the ground"
+  },
+  "mech_steam": {
+    "text": "Hissing steam"
+  },
+  "mech_electric": {
+    "text": "Crackling electricity"
+  },
+  "mech_warn": {
+    "text": "Warning signal"
+  },
+  "mech_move": {
+    "text": "Machinery moving"
+  },
+  "mech_jukebox": {
+    "text": "A jukebox plays"
+  },
+  "mech_lights": {
+    "text": "Lights switch"
   }
 }

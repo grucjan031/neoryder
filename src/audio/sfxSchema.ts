@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { MECHANISM_CUES } from '../world/mechanismSchema';
 
 /** Zdarzenia, które moduł audio umie obsłużyć (podzbiór GameEvents). */
 export const SFX_EVENTS = [
@@ -9,6 +10,7 @@ export const SFX_EVENTS = [
   'metroArrived',
   'metroDoorsClosing',
   'metroDeparted',
+  'mechanism_cue',
   'hub_prop_used',
   'hub_fauna_sound',
   'hub_night_train',
@@ -134,6 +136,7 @@ const whenSchema = z
     channel: z.enum(['radio', 'squad', 'local']).optional(),
     phase: z.enum(['open', 'close', 'start', 'step', 'done', 'end']).optional(),
     faunaKind: z.enum(['meow', 'rat']).optional(),
+    cue: z.enum(MECHANISM_CUES).optional(),
     tagsAny: z.array(z.string()).optional(),
     tagsNone: z.array(z.string()).optional(),
     killed: z.boolean().optional(),

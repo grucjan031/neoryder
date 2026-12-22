@@ -175,6 +175,10 @@ export class Medic implements Enemy {
   private healSpot?: Vec3;
   private healSpotFor: EntityId | null = null;
 
+  moveTo(feet: Vec3): void {
+    this.body.teleport(feet);
+  }
+
   constructor(
     private readonly ctx: Pick<GameContext, 'bus' | 'tuning' | 'rng'>,
     private readonly deps: EnemyDependencies,

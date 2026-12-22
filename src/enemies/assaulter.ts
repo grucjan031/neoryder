@@ -531,6 +531,10 @@ export class Assaulter implements Enemy {
       this.stunS = Math.max(this.stunS, this.current.stateTimeS + remaining);
   }
 
+  moveTo(feet: Vec3): void {
+    this.body.teleport(feet);
+  }
+
   syncControlled(): void {
     if (!this.removed && this.current.controlled)
       this.current.position = this.body.position();
