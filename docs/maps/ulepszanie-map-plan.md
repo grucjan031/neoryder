@@ -4,7 +4,7 @@ Cel: etap 1 = weryfikacja i naprawa wszystkich 33 map, etap 2 = ulepszanie od na
 
 **Podział od 18:25 (22 XII):** agent A (ten plik): boss2, run4–run10, run23–run25 i wspólny kod (nawigacja, drzwi, sonda gracza, reguły QA). Agent B: `ulepszanie-map-plan-b.md`, agent C (także elementy interaktywne): `ulepszanie-map-plan-c.md`. Wiersze cudzych map poniżej to stan z chwili podziału; aktualne są w plikach B i C.
 
-**Stan na 2026-12-22, wieczór:** etap 1 map agenta A zrobiony, trwa etap 2.
+**Stan na 2026-12-23, 00:35:** etap 1 map agenta A zrobiony. Etap 2: run5, run6, run23, run24, run25 przebudowane (pierwsze podejście, oceny wstępne), run9 w toku.
 
 ## Tabela map
 
@@ -22,8 +22,8 @@ Kolumna „wrogowie”: liczba punktów, do których gracz dochodzi pieszo, a tr
 | run2 | monotonne piętra, gołe ściany, strzałka na podłodze w stronę wejścia, wnęki przy x ±18,13 poza obrysem | – | 531 → 104 | 7 wst. | | do naprawy | |
 | run3 | – | – | 372 → 93 | | | częściowo obejrzana | |
 | run4 | pułapka za donicą (−9,4; 29,6); odcięte kąty foyer; ciemne puste fragmenty, gołe drewniane ściany | donica dosunięta do szyby | 1050 → 448 | 7,5 | | etap 1 zrobiony, czeka na etap 2 | 365a1945 + drugi push |
-| run5 | goła ściana antresoli, duże puste posadzki; gołe szare ściany, puste posadzki, monotonne światło; dobre: kolumna DNA, panorama | – | 493 → 55 | 6 | | etap 1 zrobiony, czeka na etap 2 | 365a1945 + drugi push |
-| run6 | niedostępna dla wrogów scena i kąty straganów; gołe ściany galerii i zaplecza, ciemne puste balkony; dobre: lampiony | – | 366 → 84 | 6,5 | | etap 1 zrobiony, czeka na etap 2 | 365a1945 + drugi push |
+| run5 | goła ściana antresoli, duże puste posadzki; gołe szare ściany, puste posadzki, monotonne światło; dobre: kolumna DNA, panorama | – | 493 → 55 | 6 | 7,5 wst. | etap 2: przebudowa „Ogród Helixy”; do zrobienia: własne tekstury ścian i posadzki, puste obszary | 9256d87d |
+| run6 | niedostępna dla wrogów scena i kąty straganów; gołe ściany galerii i zaplecza, ciemne puste balkony; dobre: lampiony | – | 366 → 84 | 6,5 | 8 wst. | etap 2: przebudowa „Wielki Czajnik”; do zrobienia: własne tekstury, ciemne stropy | 9256d87d |
 | run7 | 5 pułapek za donicami i regałem; gołe ściany piwnicy, pusty taras | meble dosunięte; sonda: 0 pułapek | 448 → 155 | 7,5 | | etap 1 zrobiony, czeka na etap 2 | 365a1945 + drugi push |
 | run8 | pułapka za wymiennikiem ciepła; puste korytarze galerii, powtarzalne ściany; dobry reaktor | wymienniki dosunięte; sonda: 0 pułapek | 568 → 117 | 7,5 | | etap 1 zrobiony, czeka na etap 2 | 365a1945 + drugi push |
 | run9 | przeskok z wagonu nad szybą na tor i upadek poza mapę; gołe ściany hali i antresoli, pusty hol, jednolity granat | niewidoczna ściana do sufitu na obu końcach toru | 497 → 39 | 6,5 | | etap 1 zrobiony, czeka na etap 2 | 365a1945 + drugi push |
@@ -40,9 +40,9 @@ Kolumna „wrogowie”: liczba punktów, do których gracz dochodzi pieszo, a tr
 | run20 | dwa pokoje na piętrach bez tras wrogów | – | 442 → 123 | | | przyczyna szukana | |
 | run21 | – | – | 1 → 1 | | | do obejrzenia | |
 | run22 | – | – | 17 → 9 | | | do obejrzenia | |
-| run23 | pułapka przy totemie; slumsy (15–19; 10–19) bez tras wrogów; rzadkie boczne sale, jednolity brąz, neon ISKRA w stronę czerwieni | totem przesunięty; sonda: 0 pułapek | 86 → 46 | 6,5 | | etap 1 zrobiony, czeka na etap 2 | 365a1945 + drugi push |
-| run24 | 3 pułapki za donicami i lampą; białe gołe ściany, jednolite jasne światło, brak nocnego klimatu | meble przesunięte | 69 → 20 | 5,5 | | etap 1 zrobiony, czeka na etap 2 | 365a1945 + drugi push |
-| run25 | 2 pułapki (stojak na próbki, palma); powtarzalne rozciągnięte panele, puste sale, klockowe ściany roślin; dobre: tuby, dżungla | meble przesunięte | 44 → 21 | 6 | | etap 1 zrobiony, czeka na etap 2 | 365a1945 + drugi push |
+| run23 | pułapka przy totemie; slumsy (15–19; 10–19) bez tras wrogów; rzadkie boczne sale, jednolity brąz, neon ISKRA w stronę czerwieni | totem przesunięty; sonda: 0 pułapek | 86 → 46 | 6,5 | 8 wst. | etap 2: przebudowa „Złoty Sum”; do zrobienia: własne tekstury, pomiar FPS | 9256d87d |
+| run24 | 3 pułapki za donicami i lampą; białe gołe ściany, jednolite jasne światło, brak nocnego klimatu | meble przesunięte | 69 → 20 | 5,5 | 8 wst. | etap 2: przebudowa i mechanizmy; drugi przegląd zdjęć | 9256d87d |
+| run25 | 2 pułapki (stojak na próbki, palma); powtarzalne rozciągnięte panele, puste sale, klockowe ściany roślin; dobre: tuby, dżungla | meble przesunięte | 44 → 21 | 6 | 8 wst. | etap 2: przebudowa „organizm matka”; drugi przegląd zdjęć | 9256d87d |
 | run26 | – | – | 181 → 13 | | | do obejrzenia | |
 | run27 | – | – | 83 → 12 | 8,5 wst. | | do obejrzenia | |
 
@@ -56,10 +56,13 @@ Wspólne dla wszystkich map: `map:qa` 0 błędów na starcie (przed zmianami); d
 
 ## Następny krok (agent A)
 
-1. Etap 2 od najsłabszych: run24, run25, run5, run23, run6, run9, run10, run4, run7, run8, boss2.
-2. Przy przebudowie: azyle run23 (19,5–27,6; 20–21,6), run10 (rampy, stosy), run7 (balkony), run8 (23–27; 20–21,4), run4 (foyer).
+1. run9 „Stacja Żurawi”: materiały `run9_*`, moduły ścian, zegar i żurawie w hali, mechanizmy (zasilanie toru, siatka bagażowa, biuro rzeczy znalezionych), zrzuty, sonda, testy, docs, push.
+2. Własne tekstury (Codex, `tools/textures/mapA-prompts.json`) w run5, run6, run23; puste obszary run5, stropy run6, FPS run23.
+3. run10 „Ćma”, run4 „Czarna Góra”, run7 „Czarna Pantera”, run8 „Serce Heliosa”, boss2 „Cmentarz Kolosa”: modele gotowe w `tools/blender/sets/{run10_cma,run4_zarzad,run7_willa,run8_helios,boss2_kolos}.py`, do wstawienia przez generatory razem z mechanizmami.
+4. Azyle: run23 (19,5–27,6; 20–21,6), run10 (rampy, stosy), run7 (balkony), run8 (23–27; 20–21,4), run4 (foyer).
 
 ## Dziennik
 
 - 2026-12-22: `map:qa` wszystkich map; sonda gracza dla 33 map; nowe drzwi; naprawa ucieczek (boss2, run9) i pułapek (run4, 7, 8, 10, 23, 24, 25); przebudowa siatki nawigacji. Testy nawigacji: ostatni przebieg 257/258, jedyny błąd to próg w `run5Navigation`, zmieniony później i jeszcze nieuruchomiony ponownie. Limit 5h Codexa 94%, reset ok. 18:20.
 - 2026-12-22 wieczór: pierwszy push 365a1945 (pełny vitest 6919, arenaPerf 18, e2e 28/28), ocena 11 map agenta A. Drugi push: `openingPad` w `_runKit.mjs` (ościeże bez szpary z tłem), pułapki run9 i run25; sondy run9, run23–run25 bez upadków i pułapek.
+- 2026-12-23 00:35: scalone origin/main (run1, 12, 15, 17–22, 26), pełny vitest 6943/6943, arenaPerf 18/18, map:qa 0 błędów na run5, 6, 23, 24, 25 (run5: 4 ostrzeżenia o pustych obszarach). Wydajność nawigacji: arenaConstructionSite 105 → 111 ms (mediana). Modele etapu 2 dla run4, run7–run10 i boss2.
