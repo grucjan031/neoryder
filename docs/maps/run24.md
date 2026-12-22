@@ -1,22 +1,26 @@
-# run24 — Luksusowy kompleks mieszkalny
+# run24 — Luksusowy kompleks mieszkalny („Złota klatka”)
 
-Wysokie piętro prywatnego kompleksu dla zamożnych mieszkańców tuż po nagłym incydencie: część lokatorów uciekła w pośpiechu, inni zostali. Szklane fasady od północy, zachodu i wschodu pokazują żywe miasto z systemu panoramy (`weather.lighting.panoramaEnabled`, `panoramaDropM: 120`) — wieżowce, światła okien, reklamy i ruch pojazdów. Generator: `tools/arenas/run/run24.mjs`, bryła i wyposażenie `_run24Residence.mjs`, modele `_run24Models.mjs` (`lux_*`), tekstury Codexa `tools/textures/lux.py` + `lux-prompts.json`. Pogoda `luxuryResidence` (bez opadów we wnętrzu).
+Wysokie piętro Kurogane Arms w nocnej blokadzie. Budynek chroni lokatorów tak dokładnie, że sam stał się klatką: kraty zjeżdżają na okna, a mosiężne jaskółki na ścianach to kamery programu OKO DOMOWE. Szklane fasady od północy, zachodu i wschodu pokazują miasto (panorama, `panoramaDropM: 120`). Generator: `tools/arenas/run/run24.mjs`, bryła i wyposażenie `_run24Residence.mjs`, modele `tools/blender/sets/run24_klatka.py` (`run24_*`) i `_run24Models.mjs` (`lux_*`), tekstury `tools/textures/mapA.py` i `lux.py`. Pogoda `luxuryResidence`.
+
+**Punkt centralny:** ptaszarnia w holu (4,2 × 5,9 m) z drzewem i uciekającymi jaskółkami, widoczna od wejścia przez całą recepcję. Za nią mural i rzeźba kinetyczna z ośmiu jaskółek pod stropem.
+
+**Światło:** ciemne wnętrze (hemisfera 2,6) z plamami bursztynu przy żyrandolach, kinkietach i klatce; fiolet w sypialni i u dzieci, zieleń w siłowni i serwerowni, błękit w biurze ochrony. Tapeta, kasetony i parkiet mają `albedo` (pełne barwy tekstury).
 
 ## Układ (X na wschód, Z na południe)
 | Pomieszczenie | Rzut | Wysokość | Treść |
 |---|---|---|---|
-| Recepcja | x −8…18, z 8…20 | 4,8 m | wejście, lada recepcji, ściana wodna, winda, kanapa, porzucona walizka, TV „YOUR HOME IS YOUR PRISON” |
-| Hol | x −8…8, z −6…8 | 7,2 m | antresola z balustradą, żyrandol liniowy, kanapy, ekran holo, rzeźba, bonsai |
-| Apartament penthouse | x −30…−8, z −20…−6 | 3,6 m | salon z widokiem, fortepian holo, wyspa z niedokończonym posiłkiem, jadalnia, sypialnia za szklaną ścianką, wanna wolnostojąca, kolekcja Iskry |
-| Kawalerka | x −8…8, z −20…−6 | 3,6 m | łóżko, biurko gracza, aneks, siedzisko przy oknie (mieszkaniec przy oknie), „THEY WATCH YOU SLEEP”, wyjście ewakuacyjne |
-| Mieszkanie rodzinne | x 8…30, z −20…−6 | 3,6 m | stół z przerwanym obiadem, piętrowe łóżko dzieci, zabawki, akwarium, terminal z alarmem ewakuacyjnym |
-| Siłownia | x −30…−18, z −6…8 | 3,6 m | bieżnie przy oknie, ławki, hantle, wioślarz, ekran monitoringu |
-| Strefa wspólna | x −18…−8, z −6…8 | 3,6 m | kanapa, fotele, ekspres, regał, akwarium |
-| Korytarz apartamentów | x 8…18, z −6…8 | 3,6 m | inteligentne zamki, ławka, obrazy, porzucone torby |
-| Apartament w remoncie | x 18…30, z −6…8 | 3,6 m | rusztowanie, drabina, farby, folia, płyty g-k, gruz, ukryty dokument o monitoringu |
-| Strefa rekreacyjna | x −30…−18, z 8…20 | 3,6 m | bilard, bar whisky, sauna, leżak, ciało mieszkańca, notatka ruchu oporu |
-| Pomieszczenie techniczne | x −18…−8, z 8…20 | 3,6 m | szafy serwerowe, agregat, szafa sterownicza, rury, dokument o monitoringu |
-| Administracja budynku | x 18…30, z 8…20 | 3,6 m | konsola ochrony, ściana monitoringu lokatorów, biurko z dokumentem |
+| Recepcja | x −8…18, z 8…20 | 4,8 m | dywany z klatką prowadzą do holu, lada, portret założyciela, ekran BLOKADA PIĘTRA / FLOOR LOCKDOWN, przewrócony lokaj-robot z tacą |
+| Hol ptaszarni | x −8…8, z −6…8 | 7,2 m | klatka, marmurowe schody (z −2) na antresolę klubową na północy i zachodzie (y 3,7): biblioteka, mural, fotele, globus |
+| Penthouse | x −30…−8, z −20…−6 | 3,6 m | salon, fortepian, jadalnia, wyspa, sypialnia za szkłem, wanna przy oknie, kolekcja Iskry |
+| Kawalerka | x −8…8, z −20…−6 | 3,6 m | bałagan gracza, „THEY WATCH YOU SLEEP”, wyjście ewakuacyjne |
+| Mieszkanie rodzinne | x 8…30, z −20…−6 | 3,6 m | przerwany obiad, kącik dzieci, alarm ewakuacji na telewizorze |
+| Siłownia | x −30…−18, z −6…8 | 3,6 m | lustra z zieloną listwą, bieżnie przy oknie, ekran monitoringu |
+| Strefa wspólna | x −18…−8, z −6…8 | 3,6 m | loża z dywanem, akwarium, biblioteczka, holo z podglądem mieszkań |
+| Korytarz | x 8…18, z −6…8 | 3,6 m | chodnik, kinkiety, portret, porzucone walizki |
+| Remont | x 18…30, z −6…8 | 3,6 m | lampy budowlane, folia, pod tynkiem gniazda na kolejne kamery |
+| Strefa rekreacyjna | x −30…−18, z 8…20 | 3,6 m | bilard pod mosiężną lampą, bar, sauna, ciało lokatora |
+| Techniczne | x −18…−8, z 8…20 | 3,6 m | serwery, agregat, gniazdo dronów i zapasowe jaskółki |
+| Biuro OKO DOMOWE | x 18…30, z 8…20 | 3,6 m | ściana ekranów, konsola, dokumenty |
 
 ## Easter eggi
 - TV w recepcji i w penthousie: „YOUR HOME IS YOUR PRISON”.

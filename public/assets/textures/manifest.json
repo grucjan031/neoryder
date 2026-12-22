@@ -6498,5 +6498,65 @@
     "dominantColor": "#a8a9a5",
     "description": "Cztery wyżłobienia po pazurach.",
     "bytes": 22480
+  },
+  {
+    "id": "run24_wallpaper",
+    "category": "surfaces",
+    "path": "surfaces/run24_wallpaper.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#0a1329",
+    "description": "Tapeta z jaskółkami i trzcinami",
+    "bytes": 1323152
+  },
+  {
+    "id": "run24_ceiling",
+    "category": "surfaces",
+    "path": "surfaces/run24_ceiling.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#271c12",
+    "description": "Kasetony z orzecha",
+    "bytes": 1123722
+  },
+  {
+    "id": "run24_rug",
+    "category": "posters",
+    "path": "posters/run24_rug.webp",
+    "width": 1536,
+    "height": 1024,
+    "dominantColor": "#171a35",
+    "description": "Dywan ze złotą klatką",
+    "bytes": 2391086
+  },
+  {
+    "id": "run24_mural",
+    "category": "posters",
+    "path": "posters/run24_mural.webp",
+    "width": 1536,
+    "height": 1024,
+    "dominantColor": "#0a142b",
+    "description": "Mural: jaskółki uciekają z klatki nad miastem",
+    "bytes": 2256780
+  },
+  {
+    "id": "run24_portrait",
+    "category": "posters",
+    "path": "posters/run24_portrait.webp",
+    "width": 768,
+    "height": 1024,
+    "dominantColor": "#1b191b",
+    "description": "Portret założyciela Kurogane Arms",
+    "bytes": 808420
+  },
+  {
+    "id": "run24_lockdown",
+    "category": "screens",
+    "path": "screens/run24_lockdown.webp",
+    "width": 1024,
+    "height": 576,
+    "dominantColor": "#fdb702",
+    "description": "Ekran blokady piętra (PL/EN)",
+    "bytes": 177272
   }
 ]

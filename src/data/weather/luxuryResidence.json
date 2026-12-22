@@ -1,6 +1,6 @@
 {
   "id": "luxuryResidence",
-  "title": "Kompleks mieszkalny nocą",
+  "title": "Kompleks mieszkalny w blokadzie",
   "precipitation": {
     "kind": "none",
     "density": 0,
@@ -33,8 +33,8 @@
     "puddles": 0.15
   },
   "lighting": {
-    "hemiIntensity": 3.2,
-    "keyIntensity": 1.3,
+    "hemiIntensity": 2.6,
+    "keyIntensity": 0.9,
     "panoramaEnabled": true
   },
   "sky": {

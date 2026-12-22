@@ -1,0 +1,60 @@
+{
+  "set": "mapA",
+  "tool": "built-in imagegen (Codex), sequential single-image calls",
+  "textures": [
+    {
+      "id": "run24_wallpaper",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Tapeta z jaskółkami i trzcinami",
+      "subject": "Luxury art-deco wallpaper: midnight navy ground with thin muted-gold line drawings of swallows flying between tall reeds and slim vertical cage bars, elegant la",
+      "prompt": "Luxury art-deco wallpaper: midnight navy ground with thin muted-gold line drawings of swallows flying between tall reeds and slim vertical cage bars, elegant large repeat, sparse, slightly worn silk texture."
+    },
+    {
+      "id": "run24_ceiling",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Kasetony z orzecha",
+      "subject": "Dark walnut coffered ceiling seen straight on: a 2x2 grid of square recessed coffers with thin brass inlay lines, deep brown-black wood grain, very subtle bevel",
+      "prompt": "Dark walnut coffered ceiling seen straight on: a 2x2 grid of square recessed coffers with thin brass inlay lines, deep brown-black wood grain, very subtle bevel shading."
+    },
+    {
+      "id": "run24_rug",
+      "category": "posters",
+      "width": 1536,
+      "height": 1024,
+      "description": "Dywan ze złotą klatką",
+      "subject": "Flat top-down view of one large rectangular art-deco carpet filling the entire landscape 3:2 image edge to edge, no background visible: deep violet and midnight",
+      "prompt": "Flat top-down view of one large rectangular art-deco carpet filling the entire landscape 3:2 image edge to edge, no background visible: deep violet and midnight navy fields, muted gold geometric border, in the center a stylised gold birdcage with an open door and three swallows. Woven wool texture, worn a little, no text."
+    },
+    {
+      "id": "run24_mural",
+      "category": "posters",
+      "width": 1536,
+      "height": 1024,
+      "description": "Mural: jaskółki uciekają z klatki nad miastem",
+      "subject": "Landscape 3:2 painting filling the whole image, art-deco lacquer panel with gold leaf: a flock of golden swallows bursting out of a huge open birdcage above a n",
+      "prompt": "Landscape 3:2 painting filling the whole image, art-deco lacquer panel with gold leaf: a flock of golden swallows bursting out of a huge open birdcage above a night city skyline with amber and blue windows, dark navy lacquer background, no text, no frame."
+    },
+    {
+      "id": "run24_portrait",
+      "category": "posters",
+      "width": 768,
+      "height": 1024,
+      "description": "Portret założyciela Kurogane Arms",
+      "subject": "Portrait 3:4 oil painting filling the whole image, dark noir palette with amber key light: a stern elderly property tycoon in a midnight-blue suit seated in a w",
+      "prompt": "Portrait 3:4 oil painting filling the whole image, dark noir palette with amber key light: a stern elderly property tycoon in a midnight-blue suit seated in a wing chair, holding a small golden empty birdcage on the knee, stylised painted shapes, no text, no frame."
+    },
+    {
+      "id": "run24_lockdown",
+      "category": "screens",
+      "width": 1024,
+      "height": 576,
+      "description": "Ekran blokady piętra (PL/EN)",
+      "subject": "Landscape 16:9 building information screen, pure black background, amber and warm white glowing vector graphics: large birdcage-like lock icon on the left, on t",
+      "prompt": "Landscape 16:9 building information screen, pure black background, amber and warm white glowing vector graphics: large birdcage-like lock icon on the left, on the right exactly this text in clean sans serif, three lines: 'KUROGANE ARMS' , 'BLOKADA PIĘTRA' , 'FLOOR LOCKDOWN'. Below a thin amber hazard line. Nothing else."
+    }
+  ]
+}

@@ -176,6 +176,13 @@ const luxuryKinds = [
   'lux_carpet_warm',
 ] as const;
 
+/** Przebudowa map z XII 2026: własne okładziny run24, run25 (tools/textures/mapA.py). */
+const overhaulKinds = [
+  'run24_wallpaper',
+  'run24_ceiling',
+  'run24_parquet',
+] as const;
+
 const marketKinds = [
   'blm_floor_wet',
   'blm_floor_plate',
@@ -386,6 +393,7 @@ const portLooks = z
       ...terminalKinds,
       ...marketKinds,
       ...luxuryKinds,
+      ...overhaulKinds,
       ...bioLabKinds,
       ...commandKinds,
       ...sectKinds,
@@ -453,6 +461,7 @@ const portLooks = z
         ...terminalKinds,
         ...marketKinds,
         ...luxuryKinds,
+        ...overhaulKinds,
         ...bioLabKinds,
         ...commandKinds,
         ...sectKinds,
@@ -494,6 +503,8 @@ const portLooks = z
       wetness: z.number().min(0).max(1),
       /** Płaska barwa `tint` bez tekstury i shadera miasta (dla materiałów bez pliku tekstury). */
       flat: z.literal(true).optional(),
+      /** Pełne barwy tekstury × mnożnik (tapety, wzory); `tint` zostaje tylko przy wyłączonym detalu. */
+      albedo: z.number().positive().optional(),
       /** Listowie: bez tuszu konturu. */
       foliage: z.literal(true).optional(),
       /** Barwa wierzchołków modelu (COLOR_0) mnoży teksturę: cieniowanie wnęk i zacieki powłoki jaskini (boss6). */
@@ -526,6 +537,7 @@ export const urbanKinds = [
   ...terminalKinds,
   ...marketKinds,
   ...luxuryKinds,
+  ...overhaulKinds,
   ...bioLabKinds,
   ...commandKinds,
   ...sectKinds,
@@ -874,7 +886,11 @@ export function createUrbanMaterial(
           float grain = cityNoise(vCityWorld.xz*18.0 + vCityWorld.y*7.0);
           float dirt = cityNoise(vCityWorld.xy*0.4);
           if (grimeReady > 0.5) dirt = texture2D(grimeMap,vCityWorld.xy*0.25).r;
-          diffuseColor.rgb *= mix(vec3(0.82+grain*0.18),vec3(0.5)+tex*0.9,surfaceReady)*(0.85+dirt*0.15);
+          ${
+            'albedo' in config && config.albedo
+              ? `diffuseColor.rgb = mix(diffuseColor.rgb, tex * ${glsl(config.albedo)}, surfaceReady) * (0.85+dirt*0.15);`
+              : 'diffuseColor.rgb *= mix(vec3(0.82+grain*0.18),vec3(0.5)+tex*0.9,surfaceReady)*(0.85+dirt*0.15);'
+          }
           ${
             kind === 'hazard'
               ? `vec2 hazardUv = nCity.y > max(nCity.x, nCity.z) ? vCityWorld.xz
