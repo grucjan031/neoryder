@@ -17,12 +17,12 @@ Korytarz: x −16…16, z −1,5…1,5; wejście z klatki na zachodzie, ewakuacj
 
 Każde mieszkanie zajmuje 8 × 7 m. Ścianka między salonem i tylnymi pomieszczeniami oraz podział sypialnia/łazienka mają osobne parametry. Wszystkie pokoje zachowują wejścia, dostępne kryjówki i połączenie z korytarzem.
 
-| Lokal | Obrys x / z | Ścianka salonu z | Podział sypialnia/łazienka x | Wnętrze i łazienka |
-|---|---|---|---|---|
-| 71, technik/gracz | −12…−4 / −8,5…−1,5 | −5,2 | −8 | Ciemna guma, akustyka, dwa monitory, fotel, żaluzje, sprzęt i kartki; ciemne płytki, pełna kabina z brodzikiem, szkłem, baterią i słuchawką zamocowaną do panelu. Pralka bliżej wejścia. |
-| 72, starsze małżeństwo | 4…12 / −8,5…−1,5 | −5,7 | 8,15 | Parkiet, tapeta retro, meblościanka, kanapa, dywan, herbata, obrazy, zasłony i akwarium; kremowe płytki retro, wanna na nóżkach i pralka przy bocznej ścianie. |
-| 73, rodzina | −12…−4 / 1,5…8,5 | 5,4 | −7,5 | Szerszy pokój dziecka z łóżkiem piętrowym, zabawkami, lampką i robotem, salon z dywanem, TV i zasłonami; zielonkawe płytki, wanna z dwiema zabawkami kąpielowymi. |
-| 74, pracownik Kurogane | 4…12 / 1,5…8,5 | 5,8 | 8,7 | Białe moduły, lastryko, kapsuła, rolety i ścienny TV; węższa biała łazienka z kabiną smart, szklanym frontem i panelem przy baterii. |
+| Lokal                  | Obrys x / z        | Ścianka salonu z | Podział sypialnia/łazienka x | Wnętrze i łazienka                                                                                                                                                                       |
+| ---------------------- | ------------------ | ---------------- | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 71, technik/gracz      | −12…−4 / −8,5…−1,5 | −5,2             | −8                           | Ciemna guma, akustyka, dwa monitory, fotel, żaluzje, sprzęt i kartki; ciemne płytki, pełna kabina z brodzikiem, szkłem, baterią i słuchawką zamocowaną do panelu. Pralka bliżej wejścia. |
+| 72, starsze małżeństwo | 4…12 / −8,5…−1,5   | −5,7             | 8,15                         | Parkiet, tapeta retro, meblościanka, kanapa, dywan, herbata, obrazy, zasłony i akwarium; kremowe płytki retro, wanna na nóżkach i pralka przy bocznej ścianie.                           |
+| 73, rodzina            | −12…−4 / 1,5…8,5   | 5,4              | −7,5                         | Szerszy pokój dziecka z łóżkiem piętrowym, zabawkami, lampką i robotem, salon z dywanem, TV i zasłonami; zielonkawe płytki, wanna z dwiema zabawkami kąpielowymi.                        |
+| 74, pracownik Kurogane | 4…12 / 1,5…8,5     | 5,8              | 8,7                          | Białe moduły, lastryko, kapsuła, rolety i ścienny TV; węższa biała łazienka z kabiną smart, szklanym frontem i panelem przy baterii.                                                     |
 
 Każdy lokal ma dodatkowo jadalnię z krzesłem i kubkami, półki z książkami, regał, wieszak z kurtkami, buty, kosz, ubrania, garnek, obraz, ręcznik, lampę sufitową i stojącą/stołową. Nalot widać w przewróconych krzesłach, rozbitych naczyniach, rozsypanych papierach i łuskach. Łącznie 44–50 instancji dekoracji na mieszkanie.
 
@@ -62,11 +62,17 @@ Pole `state` w `civilians[]` (zob. `docs/api.md`, `docs/systems/civilians.md`): 
 
 `?scene=room-test&room=run21&debug=1`; `node tools/screens/run21Shots.mjs [katalog] [filtr]`. Nowe kadry 21–24 (filtr np. `noir` lub `kabina`) zapisano w `SHOTS`:
 
-| Kadr | Komenda |
-|---|---|
-| Rytm lamp, lamperia i zamieszkany korytarz | `tp -12.8 0 -90 -4` |
-| Kabina i ciemna łazienka 71 | `tp -6.4 -6.3 -35 -12` |
-| Kącik herbaciany, kanapa i głębia mieszkania 72 | `tp 8 -2.4 -35 -10` |
-| Rodzinny salon 73 z detalami po nalocie | `tp -8.3 2.4 -155 -10` |
+| Kadr                                            | Komenda                |
+| ----------------------------------------------- | ---------------------- |
+| Rytm lamp, lamperia i zamieszkany korytarz      | `tp -12.8 0 -90 -4`    |
+| Kabina i ciemna łazienka 71                     | `tp -6.4 -6.3 -35 -12` |
+| Kącik herbaciany, kanapa i głębia mieszkania 72 | `tp 8 -2.4 -35 -10`    |
+| Rodzinny salon 73 z detalami po nalocie         | `tp -8.3 2.4 -155 -10` |
 
 Smart-mieszkanie: istniejące kadry 16–18. Do oceny ręcznej: czytelność ciemniejszych powierzchni, kontrast ciepłych lamp i lokalnych akcentów, różnice łazienek, brak przeciskania się przez niewidzialne kolidery. Ocena celu ≥ 7,5/10 wymaga zrzutów lokalnych; sandbox nie weryfikuje renderu Chromium.
+
+## Przebudowa, grudzień 2026
+
+`_run21Life.mjs`: listwy w kolorze lokatora, mural `run21_mural_courtyard` na klatce i przy wyjściu oraz mechanizmy `moved-stove`,
+`corridor-heating`, `floor-fuses`, `smart-floor` i `fridge`. Generator używa `openingPad: 0`, więc drzwi wypełniają otwór.
+Ocena własna: 8,6/10.

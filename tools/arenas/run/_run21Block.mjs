@@ -1,6 +1,7 @@
 // Jedna kondygnacja. Osie ścian i otwory wspólne dla geometrii oraz wystroju.
 import { readFileSync } from 'node:fs';
 import { COLOR, R, vec } from './_runKit.mjs';
+import { life } from './_run21Life.mjs';
 import { box, deck, segmentedWall } from './_run3Kit.mjs';
 
 const BOUNDS = JSON.parse(
@@ -730,6 +731,7 @@ export function build(k) {
   corridor(k);
   domesticDetails(k);
   residents(k);
+  life(k, { apartments: APARTMENTS, put, decal });
   number(k, '7', -15.77, 1.8, 5.6, Q, 'neon_blue');
   // Schody za bramą wejściową pozostają zamknięte; grywalny jest wyłącznie podest piętra.
   for (const z of [2.4, 3.4, 4.4, 5.4, 6.4])

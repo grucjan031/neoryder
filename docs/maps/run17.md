@@ -29,3 +29,9 @@ z Codexa, napisy proceduralne). Pogoda i motyw: `dataVault`. Test: `run17Navigat
 Ocena własna na podstawie zrzutów: 8/10. Mapa jest w pulach `roomPools` obu sektorów
 (użytkownik zgodził się na automatyczną akceptację map powyżej 7,5/10). Płynność na
 prawdziwej karcie graficznej i przebieg walki nie były sprawdzane.
+
+## Przebudowa, grudzień 2026
+
+`_run17Life.mjs`: boazerie, neony, reliefy, skrytka (x 22,4…27,4; z 17,4…20) i mechanizmy `core-surge` (wyładowanie pod rdzeniem),
+`cold-room` (mróz w serwerowni), `vault-lasers` i `zero-exhibit` (lasery i zapasy w Depozycie 0), `archivist-globe` (przesuwny regał),
+`archivist-stash`, `archive-lights`. Podłoga skrytki jest celowo nieosiągalna do czasu obrócenia globusa. Ocena własna: 8,8/10.
