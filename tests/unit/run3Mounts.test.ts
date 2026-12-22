@@ -159,7 +159,9 @@ describe('mocowania oznaczeń run3', () => {
 
   it('światła mają poprawną wysokość posadzki, oprawę i co najmniej 1,6 m odstępu od ścian', () => {
     const fixtures = (run3.decor ?? [])
-      .filter(({ model }) => model === 'lab_ceiling_strip')
+      .filter(({ model }) =>
+        ['lab_ceiling_strip', 'lab_x51_coffer'].includes(model),
+      )
       .map(decorBounds);
     // Kolektor ma otwarty środek. Świecą wskaźniki na jego dwóch poprzeczkach.
     const indicators = (run3.decor ?? [])
@@ -188,8 +190,17 @@ describe('mocowania oznaczeń run3', () => {
         label,
       ).toBeGreaterThanOrEqual(1.6 - 1e-6);
       const p = new Vector3().copy(light.position);
+      // Lampa może wisieć niżej niż oprawa, byle prosto pod nią.
       const nearbyFixture =
-        fixtures.some((box) => box.distanceToPoint(p) <= 0.11) ||
+        fixtures.some(
+          ({ min, max }) =>
+            p.y <= max.y &&
+            p.y >= min.y - 2.7 &&
+            p.x >= min.x - 0.3 &&
+            p.x <= max.x + 0.3 &&
+            p.z >= min.z - 0.3 &&
+            p.z <= max.z + 0.3,
+        ) ||
         indicators.some((center) => center.distanceTo(p) <= 0.11) ||
         blocks.some(
           (block) => block.material === 'neon_violet' && gap(p, block) <= 0.05,
@@ -255,18 +266,35 @@ describe('mocowania oznaczeń run3', () => {
 
   it('kolizje rur przyściennych podążają za modelem po obrocie i skalowaniu', () => {
     const colliders = run3.blocks.filter((block) => block.visible === false);
-    for (const pipe of (run3.decor ?? []).filter((item) => item.model === 'city_pipe_run')) {
+    for (const pipe of (run3.decor ?? []).filter(
+      (item) => item.model === 'city_pipe_run',
+    )) {
       const bounds = decorBounds(pipe);
       const turn = new Euler(0, pipe.yaw ?? 0, 0);
       const scale = pipe.scale ?? 1;
       const label = JSON.stringify(pipe.position);
-      const nearby = colliders.filter((block) => bounds.intersectsBox(blockBounds(block)));
+      const nearby = colliders.filter((block) =>
+        bounds.intersectsBox(blockBounds(block)),
+      );
       const sample = (x: number, y: number) =>
-        new Vector3(x, y, 0.22).multiplyScalar(scale).applyEuler(turn).add(pipe.position);
-      for (const [y, shift] of [[1, 0], [2.8, 0.1], [4, 0.2]] as const) {
+        new Vector3(x, y, 0.22)
+          .multiplyScalar(scale)
+          .applyEuler(turn)
+          .add(pipe.position);
+      for (const [y, shift] of [
+        [1, 0],
+        [2.8, 0.1],
+        [4, 0.2],
+      ] as const) {
         for (const x of [-0.18, 0.16])
-          expect(nearby.some((block) => gap(sample(x + shift, y), block) <= 1e-6), label).toBe(true);
-        expect(nearby.some((block) => gap(sample(shift, y), block) <= 1e-6), label).toBe(false);
+          expect(
+            nearby.some((block) => gap(sample(x + shift, y), block) <= 1e-6),
+            label,
+          ).toBe(true);
+        expect(
+          nearby.some((block) => gap(sample(shift, y), block) <= 1e-6),
+          label,
+        ).toBe(false);
       }
     }
   });

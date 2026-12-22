@@ -23,9 +23,13 @@ export const SLAB = 0.4;
 export const WALL_T = 0.4;
 
 /** Materiały powierzchniowe laboratorium (F-03). */
-export const MAT_EPOXY = 'lab_epoxy_floor';
+export const MAT_EPOXY = 'x51_floor';
 export const MAT_BUNKER = 'lab_bunker_concrete';
-export const MAT_CLEAN = 'lab_cleanroom_wall';
+export const MAT_CLEAN = 'x51_wall';
+export const MAT_CEILING = 'x51_ceiling';
+export const MAT_ARCHIVE_WALL = 'x51_archive_wall';
+export const MAT_ARCHIVE_FLOOR = 'x51_archive_floor';
+export const MAT_TILE = 'x51_tile_floor';
 export const MAT_INLAY = 'mall_terrazzo_inlay';
 export const MAT_HAZARD = 'hazard_stripes_worn';
 export const MAT_GRATING = 'steel_grating';
@@ -130,7 +134,10 @@ export function wallPipeRun(k, x, y, z, yaw, scale) {
   const sin = Math.sin(yaw);
   const cos = Math.cos(yaw);
   // Środki i średnice odcinków odpowiadają geometrii city_pipe_run.
-  for (const [pipeX, diameter] of [[-0.18, 0.15], [0.16, 0.09]]) {
+  for (const [pipeX, diameter] of [
+    [-0.18, 0.15],
+    [0.16, 0.09],
+  ]) {
     for (const [x0, y0, x1, y1] of [
       [pipeX, 0.08, pipeX, 2.7],
       [pipeX, 2.7, pipeX + 0.2, 2.9],
@@ -184,17 +191,10 @@ export function bioScannerGate(k, placer, x, y, z, turn = 0) {
       walkable: false,
     });
   }
-  box(
-    k,
-    x,
-    y + 2.45,
-    z,
-    odd ? 1.4 : 3.2,
-    0.3,
-    odd ? 3.2 : 1.4,
-    'metal',
-    { visible: false, walkable: false },
-  );
+  box(k, x, y + 2.45, z, odd ? 1.4 : 3.2, 0.3, odd ? 3.2 : 1.4, 'metal', {
+    visible: false,
+    walkable: false,
+  });
 }
 
 /**
@@ -216,17 +216,10 @@ export function blastDoorFrame(k, x, y, z, turn = 0) {
       walkable: false,
     });
   }
-  box(
-    k,
-    x,
-    y + 3.6,
-    z,
-    odd ? 0.6 : 4.8,
-    0.4,
-    odd ? 4.8 : 0.6,
-    'metal',
-    { visible: false, walkable: false },
-  );
+  box(k, x, y + 3.6, z, odd ? 0.6 : 4.8, 0.4, odd ? 4.8 : 0.6, 'metal', {
+    visible: false,
+    walkable: false,
+  });
 }
 
 /**

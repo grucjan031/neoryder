@@ -18,6 +18,8 @@ import {
 } from './_run3Kit.mjs';
 
 const C = COLOR;
+const CRAFT_Z = -27.2;
+const CRANE_POST = { x: 3.1, z: -19.05 };
 
 /**
  * Mapa tekstur szyldów, plakatów i decali laboratorium (§4.2 docs/maps/run3.md).
@@ -449,11 +451,9 @@ function easterEggsAndDecals(k) {
   }
   // Pasy ostrzegawcze i strefy autoryzacji na posadzce Centralnego Holu P5 oraz Galerii B1.
   for (const [z, w, h, tint] of [
-    [22.5, 9.6, 0.75, C.amber],
-    [18.5, 3.8, 1.4, C.amber],
-    [14.5, 9.6, 0.75, C.blue],
-    [9.5, 7.6, 2.2, C.amber],
-    [0.6, 13.4, 0.85, C.amber],
+    [22.5, 9.6, 0.45, C.warm],
+    [14.5, 9.6, 0.45, C.warm],
+    [0.6, 13.4, 0.6, C.warm],
   ])
     mark(k, 'floor_hazard', 0, Y_PARTER + 0.006, z, w, h, 0, tint, 0.72);
   for (const sx of [-1, 1]) {
@@ -808,34 +808,45 @@ function lights(k) {
     range,
     options,
     mounted = false,
+    drop = 0.45,
   ) => {
     if (!mounted) ceilingStrip(k, x, mountY, z);
-    k.light(x, mountY - 0.45, z, tint, intensity, range, options);
+    k.light(x, mountY - drop, z, tint, intensity, range, options);
   };
   // --- PARTER I SZYB WINDY ---
   // P5 Centralny Hol (3)
-  strip(0, H_HALL, 18.5, C.warm, 30, 14, { floorY: Y_PARTER }, true);
-  strip(0, 6.06, 11, C.blue, 28, 14, { floorY: Y_PARTER }, true);
+  strip(0, H_HALL, 18.5, C.warm, 30, 15, { floorY: Y_PARTER }, true, 2.7);
+  strip(0, 6.06, 11, C.blue, 28, 15, { floorY: Y_PARTER }, true, 2.4);
   strip(2.42, Y_B1_CEIL, -5.25, C.amber, 26, 13, {
     floorY: Y_CATWALK,
     groundGlow: false,
     flicker: { pattern: 'pulse', periodS: 2.2 },
   });
-  // P1 Kordon Zero (2)
-  strip(-18, 4.57, 21.0, C.amber, 26, 12, { floorY: Y_PARTER });
-  strip(-22, 4.57, 24.5, C.warm, 22, 10, { floorY: Y_PARTER }, true);
-  // P2 Czarne Archiwum (2)
-  strip(-18, 4.57, 7.0, C.warm, 28, 12, { floorY: Y_PARTER });
-  strip(-23.6, 4.57, 7.0, C.amber, 18, 8, {
+  // Skrzydła: lampy pod kasetonami, 1,5 m poniżej stropu, żeby nie paliły plam na suficie.
+  const wing = (x, z, tint, intensity, range, options) =>
+    k.light(x, 3.25, z, tint, intensity, range, {
+      floorY: Y_PARTER,
+      groundGlow: false,
+      ...options,
+    });
+  for (const [x, z, tint, intensity] of [
+    // P1 Kordon Zero, P2 Czarne Archiwum
+    [-19.9, 21, C.warm, 24],
+    [-12.3, 21, C.amber, 18],
+    [-19.9, 7, C.amber, 22],
+    [-12.3, 11.4, C.green, 13],
+    // P3 Biochemia, P4 Zbrojownia
+    [16.1, 21, C.warm, 24],
+    [23.7, 21, C.green, 18],
+    [12.3, 7, C.warm, 17],
+    [23.7, 7, C.warm, 17],
+  ])
+    wing(x, z, tint, intensity, 12);
+  // Fiolet klatki Faradaya świeci spod cewki.
+  box(k, 18, 3.26, 7, 0.5, 0.05, 0.5, 'neon_violet', { walkable: false });
+  k.light(18, 3.2, 7, C.violet, 26, 10, {
     floorY: Y_PARTER,
     groundGlow: false,
-  });
-  // P3 Lab. Biochemii (2)
-  strip(18, 4.57, 21.0, C.green, 26, 12, { floorY: Y_PARTER });
-  strip(23.5, 4.57, 21.0, C.blue, 22, 10, { floorY: Y_PARTER });
-  // P4 Zbrojownia Prototypów (1)
-  strip(18, 4.57, 7.0, C.violet, 32, 13, {
-    floorY: Y_PARTER,
     flicker: { pattern: 'buzz', strength: 0.25 },
   });
 
@@ -890,26 +901,209 @@ function lights(k) {
     groundGlow: false,
     flicker: { pattern: 'buzz', strength: 0.35 },
   });
+  // Reflektor na wrak X-51 od strony wyjścia.
+  strip(
+    0,
+    Y_B1_CEIL,
+    -32.2,
+    C.warm,
+    30,
+    11,
+    {
+      floorY: Y_BASEMENT,
+      groundGlow: false,
+      priority: 2,
+    },
+    false,
+    1.3,
+  );
   // 1 zielony portal nad śluzą wyjściową exit
   strip(0, Y_B1_CEIL, -42, C.green, 34, 15, { floorY: Y_BASEMENT });
 
   // B2 Szatnia Dekontaminacyjna (2)
-  strip(-26, Y_B23_CEIL, -18.0, C.warm, 24, 11, { floorY: Y_BASEMENT });
-  strip(-26, Y_B23_CEIL, -24.0, C.green, 18, 9, { floorY: Y_BASEMENT });
+  strip(
+    -26,
+    Y_B23_CEIL,
+    -18.0,
+    C.warm,
+    28,
+    13,
+    { floorY: Y_BASEMENT },
+    false,
+    1.3,
+  );
+  strip(
+    -26,
+    Y_B23_CEIL,
+    -24.0,
+    C.green,
+    18,
+    9,
+    { floorY: Y_BASEMENT },
+    false,
+    1.3,
+  );
 
   // B3 Zaplecze Serwerowe (2)
-  strip(26, Y_B23_CEIL, -14.5, C.amber, 20, 11, {
-    floorY: Y_BASEMENT,
-    groundGlow: false,
+  strip(
+    26,
+    Y_B23_CEIL,
+    -14.5,
+    C.amber,
+    20,
+    11,
+    {
+      floorY: Y_BASEMENT,
+      groundGlow: false,
+    },
+    false,
+    1.3,
+  );
+  strip(
+    26,
+    Y_B23_CEIL,
+    -21.5,
+    C.violet,
+    20,
+    11,
+    {
+      floorY: Y_BASEMENT,
+      groundGlow: false,
+    },
+    false,
+    1.3,
+  );
+  strip(
+    29,
+    Y_B23_CEIL,
+    -12.1,
+    C.warm,
+    7,
+    7,
+    {
+      floorY: Y_BASEMENT,
+      groundGlow: false,
+    },
+    false,
+    1.3,
+  );
+}
+
+/** Wrak obiektu X-51 na dźwigu, przeciążenie klatki anomalii i awaryjna dekontaminacja. */
+export function mechanisms() {
+  const at = (look, x, y, z, yaw) => ({
+    kind: 'switch',
+    look,
+    position: vec(x, y, z),
+    yaw,
   });
-  strip(26, Y_B23_CEIL, -21.5, C.violet, 20, 11, {
-    floorY: Y_BASEMENT,
-    groundGlow: false,
+  return [
+    {
+      id: 'x51-craft-drop',
+      prompt: 'dropLoad',
+      mode: 'once',
+      triggers: [
+        at('lever', CRANE_POST.x, Y_CATWALK + 1.2, CRANE_POST.z - 0.1, PI),
+        // Zwolnienie zaczepu z dołu: trafienie w blok hakowy nad wrakiem.
+        {
+          kind: 'target',
+          position: vec(0, 3.55, CRAFT_Z),
+          size: vec(0.9, 0.7, 0.9),
+          health: 20,
+        },
+      ],
+      effects: [
+        {
+          kind: 'mover',
+          motion: 'drop',
+          from: vec(0, 1.35, CRAFT_Z),
+          to: vec(0, Y_BASEMENT + 1.05, CRAFT_Z),
+          size: vec(4, 2.1, 4),
+          model: 'lab_x51_craft',
+          ropeTopY: Y_B1_CEIL,
+          shockM: 2.5,
+        },
+      ],
+    },
+    {
+      id: 'anomaly-overload',
+      prompt: 'shock',
+      mode: 'repeat',
+      cooldownS: 22,
+      triggers: [at('breaker', 10.2, 1.35, 12.9, Q)],
+      effects: [
+        {
+          kind: 'zone',
+          element: 'electric',
+          position: vec(18, 1.4, 7),
+          size: vec(8, 2.8, 8),
+          durationS: 4,
+        },
+      ],
+    },
+    {
+      id: 'decon-purge',
+      prompt: 'steam',
+      mode: 'repeat',
+      cooldownS: 22,
+      triggers: [
+        at('valve', -19.8, Y_BASEMENT + 1.3, -18, Q),
+        at('valve', -28.2, Y_BASEMENT + 1.3, -25.8, 0),
+      ],
+      effects: [
+        {
+          kind: 'zone',
+          element: 'steam',
+          position: vec(-26, Y_BASEMENT + 1.4, -18),
+          size: vec(11.2, 2.8, 13),
+          durationS: 5,
+        },
+      ],
+    },
+  ];
+}
+
+/** Słupek dźwigu na Mostku Centralnym i blok hakowy pod stropem. */
+function crane(k, p) {
+  const { x, z } = CRANE_POST;
+  p.reserve(R(x - 0.3, x + 0.3, z - 0.15, z + 0.15), Y_CATWALK);
+  box(k, x, Y_CATWALK + 0.8, z, 0.5, 1.6, 0.2, 'machine', { walkable: false });
+  box(k, x, Y_CATWALK + 1.63, z, 0.56, 0.06, 0.26, 'neon_amber', {
+    walkable: false,
   });
-  strip(29, Y_B23_CEIL, -12.1, C.warm, 7, 7, {
-    floorY: Y_BASEMENT,
-    groundGlow: false,
+  // Wózek dźwigu przy dźwigarze i obrys strefy zrzutu.
+  box(k, 0, 4.1, CRAFT_Z, 1.5, 0.6, 1.1, 'hivis', {
+    ceiling: true,
+    walkable: false,
   });
+  box(k, 0, 3.55, CRAFT_Z, 0.8, 0.5, 0.6, 'machine', {
+    ceiling: true,
+    walkable: false,
+  });
+  mark(
+    k,
+    'floor_hazard',
+    0,
+    Y_BASEMENT + 0.012,
+    CRAFT_Z + 2.3,
+    4.6,
+    0.5,
+    0,
+    C.amber,
+    0.8,
+  );
+  mark(
+    k,
+    'floor_hazard',
+    0,
+    Y_BASEMENT + 0.012,
+    CRAFT_Z - 2.3,
+    4.6,
+    0.5,
+    0,
+    C.amber,
+    0.8,
+  );
 }
 
 /** Detal i światło ślepych ścian: południowy mur B1 pod parterem, drzwi serwisowe i obramienia wejść. */
@@ -969,6 +1163,7 @@ export function dress(k, placer) {
   deadEnds(k);
   crates(k, placer);
   hazards(k, placer);
+  crane(k, placer);
   easterEggsAndDecals(k);
   signage(k);
   lights(k);
