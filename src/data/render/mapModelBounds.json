@@ -14978,5 +14978,142 @@
       "mat_machine",
       "mat_metal"
     ]
+  },
+  "tv_screen_tower": {
+    "min": [-1.95, 0, -1.95],
+    "max": [1.95, 5.54, 1.95],
+    "materials": [
+      "mat_cable",
+      "mat_container_graphite",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_blue",
+      "mat_neon_green",
+      "mat_neon_violet",
+      "mat_off_wood_slat_wall",
+      "mat_res_nero_marble",
+      "mat_trim",
+      "mat_vlt_brass"
+    ]
+  },
+  "tv_anchor_desk": {
+    "min": [-2.5916, 0, -0.79],
+    "max": [2.5916, 1.465, 1.1589],
+    "materials": [
+      "mat_container_graphite",
+      "mat_light_white",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_blue",
+      "mat_off_wood_slat_wall",
+      "mat_res_nero_marble",
+      "mat_rubber",
+      "mat_vlt_brass"
+    ]
+  },
+  "tv_halo": {
+    "min": [-3.8772, -0.73, -3.8772],
+    "max": [3.8772, 1.3569, 3.8772],
+    "materials": [
+      "mat_container_graphite",
+      "mat_light_panel",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_trim"
+    ]
+  },
+  "tv_seat_row": {
+    "min": [-1.64, 0, -0.3244],
+    "max": [1.64, 1.114, 0.2932],
+    "materials": [
+      "mat_container_graphite",
+      "mat_dc_velvet_upholstery",
+      "mat_machine",
+      "mat_metal",
+      "mat_off_wood_slat_wall",
+      "mat_vlt_brass"
+    ]
+  },
+  "tv_crane": {
+    "min": [-0.62, 0.004, -1.85],
+    "max": [0.62, 3.4596, 5.15],
+    "materials": [
+      "mat_cable",
+      "mat_container_graphite",
+      "mat_glass",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_blue",
+      "mat_rubber",
+      "mat_trim",
+      "mat_vlt_brass"
+    ]
+  },
+  "tv_spotlight": {
+    "min": [-0.5197, 0, -0.5998],
+    "max": [0.6265, 2.7344, 0.5236],
+    "materials": [
+      "mat_cable",
+      "mat_container_graphite",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_rubber",
+      "mat_trim"
+    ]
+  },
+  "tv_curtain": {
+    "min": [-2, 0.05, 0],
+    "max": [2, 5.2, 0.31],
+    "materials": [
+      "mat_container_graphite",
+      "mat_dc_velvet_upholstery",
+      "mat_vlt_brass"
+    ]
+  },
+  "tv_green_screen": {
+    "min": [-1.83, 0, -0.1],
+    "max": [1.83, 3.32, 2.42],
+    "materials": [
+      "mat_formwork_plywood",
+      "mat_metal",
+      "mat_trim",
+      "mat_tv_chroma"
+    ]
+  },
+  "tv_skyline_flat": {
+    "min": [-3.3, 0, -0.12],
+    "max": [3.3, 3.84, 0.32],
+    "materials": [
+      "mat_container_graphite",
+      "mat_formwork_plywood",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_neon_amber",
+      "mat_off_wood_slat_wall",
+      "mat_tv_dusk"
+    ]
+  },
+  "tv_monitor_cart": {
+    "min": [-0.66, 0.0034, -0.4674],
+    "max": [0.66, 1.95, 0.35],
+    "materials": [
+      "mat_cable",
+      "mat_container_graphite",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_blue",
+      "mat_neon_green",
+      "mat_rubber"
+    ]
+  },
+  "tv_stage_disc": {
+    "min": [-4.8, 0, -4.8],
+    "max": [4.8, 0.03, 4.8],
+    "materials": ["mat_neon_blue", "mat_res_nero_marble", "mat_vlt_brass"]
   }
 }
