@@ -6470,6 +6470,76 @@
     "bytes": 471424
   },
   {
+    "id": "gol_footprint",
+    "category": "decals",
+    "path": "decals/gol_footprint.webp",
+    "width": 512,
+    "height": 512,
+    "dominantColor": "#459639",
+    "description": "Ślad stopy GOLIATA w płynie odżywczym.",
+    "bytes": 17722
+  },
+  {
+    "id": "gol_spill",
+    "category": "decals",
+    "path": "decals/gol_spill.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#45963b",
+    "description": "Rozlany płyn odżywczy przy Komorze Zero.",
+    "bytes": 42982
+  },
+  {
+    "id": "gol_claws",
+    "category": "decals",
+    "path": "decals/gol_claws.webp",
+    "width": 512,
+    "height": 512,
+    "dominantColor": "#a8a9a5",
+    "description": "Cztery wyżłobienia po pazurach.",
+    "bytes": 22480
+  },
+  {
+    "id": "wh_poster_helmet",
+    "category": "posters",
+    "path": "posters/wh_poster_helmet.webp",
+    "width": 512,
+    "height": 768,
+    "dominantColor": "#d9d2c5",
+    "description": "Plakat BHP z kaskiem.",
+    "bytes": 23544
+  },
+  {
+    "id": "wh_poster_days",
+    "category": "posters",
+    "path": "posters/wh_poster_days.webp",
+    "width": 512,
+    "height": 768,
+    "dominantColor": "#1e1f23",
+    "description": "Licznik dni bez zgubionej rakiety.",
+    "bytes": 18270
+  },
+  {
+    "id": "wh_poster_robot",
+    "category": "posters",
+    "path": "posters/wh_poster_robot.webp",
+    "width": 512,
+    "height": 768,
+    "dominantColor": "#54603e",
+    "description": "Pracownik miesiąca: paletyzator.",
+    "bytes": 18292
+  },
+  {
+    "id": "wh_poster_hands",
+    "category": "posters",
+    "path": "posters/wh_poster_hands.webp",
+    "width": 512,
+    "height": 768,
+    "dominantColor": "#df9422",
+    "description": "Ostrzeżenie: to nie jest makieta.",
+    "bytes": 27136
+  },
+  {
     "id": "run2_mural_koi",
     "category": "posters",
     "path": "posters/run2_mural_koi.webp",

@@ -1,4 +1,5 @@
 // Budowa GLB stacji Rondo Zenit: części łączone według materiału, zapis i pomiar obwiedni.
+import { format } from 'prettier';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import {
   Box3,
@@ -113,7 +114,7 @@ export async function writeModels(models) {
   const out = new URL('../../../public/assets/models/city/', import.meta.url);
   mkdirSync(out, { recursive: true });
   const boundsPath = new URL('../../../src/data/render/mapModelBounds.json', import.meta.url);
-  let text = readFileSync(boundsPath, 'utf8');
+  const table = JSON.parse(readFileSync(boundsPath, 'utf8'));
   for (const [name, make] of Object.entries(models)) {
     const root = await make();
     const bytes = await new GLTFExporter().parseAsync(root, { binary: true });
@@ -127,12 +128,8 @@ export async function writeModels(models) {
       used.add(o.material.name);
       triangles += o.geometry.attributes.position.count / 3;
     });
-    const entry = `  "${name}": ${JSON.stringify({ min: xyz(bounds.min), max: xyz(bounds.max), materials: [...used].sort() })}`;
-    const existing = new RegExp(`^  "${name}": .*?(,?)$`, 'm');
-    text = existing.test(text)
-      ? text.replace(existing, (_, comma) => entry + comma)
-      : text.trimEnd().replace(/\n}$/, `,\n${entry}\n}`) + '\n';
+    table[name] = { min: xyz(bounds.min), max: xyz(bounds.max), materials: [...used].sort() };
     console.log(name, xyz(bounds.min), xyz(bounds.max), `${triangles} tri`, `${(bytes.byteLength / 1024) | 0} KB`);
   }
-  writeFileSync(boundsPath, text);
+  writeFileSync(boundsPath, await format(JSON.stringify(table, null, 2), { parser: 'json', singleQuote: true }));
 }

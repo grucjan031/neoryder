@@ -12,6 +12,7 @@ export default function generate() {
     startX: START_X,
     exitX: EXIT_X,
     doorWidth: 2.2,
+    openingPad: 0,
   });
   build(k);
   for (const [x, z] of [

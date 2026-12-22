@@ -97,6 +97,25 @@ it('wiąże każde światło z widoczną oprawą i właściwą posadzką', () =>
         new Vector3().copy(d.position),
       ),
     );
+  // Światło wisi pod oprawą (do 1,6 m), a w snopie świetlika niżej, przy hali.
+  const under = (point: Vector3, model: string, maxDrop: number) =>
+    room.decor!.some((d) => {
+      const drop = d.position.y - point.y;
+      return (
+        d.model === model &&
+        Math.hypot(d.position.x - point.x, d.position.z - point.z) <= 0.8 &&
+        drop >= 0 &&
+        drop <= maxDrop
+      );
+    });
+  const taskLamp = (point: Vector3) =>
+    room.decor!.some(
+      (d) =>
+        d.model === 'wh_task_lamp' &&
+        Math.hypot(d.position.x + 0.75 - point.x, d.position.z - point.z) <=
+          0.3 &&
+        Math.abs(point.y - 3.1) <= 0.5,
+    );
   const luminous = visible
     .filter((b) => /^(light_|neon_)/.test(b.material ?? ''))
     .map(hull);
@@ -124,7 +143,10 @@ it('wiąże każde światło z widoczną oprawą i właściwą posadzką', () =>
     expect(Math.min(...walls.map(gap)), label).toBeGreaterThanOrEqual(1.6);
     expect(
       fixtures.some((shape) => shape.distanceToPoint(point) <= 0.6) ||
-        luminous.some((shape) => gap(shape) <= 0.6),
+        luminous.some((shape) => gap(shape) <= 0.6) ||
+        under(point, 'wh_ceiling_lamp', 1.6) ||
+        under(point, 'kz_skylight', 6.6) ||
+        taskLamp(point),
       label,
     ).toBe(true);
   }

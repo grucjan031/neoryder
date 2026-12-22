@@ -6202,6 +6202,76 @@
     "set": "hideout7"
   },
   {
+    "id": "gol_footprint",
+    "category": "decals",
+    "width": 512,
+    "height": 512,
+    "description": "Ślad stopy GOLIATA w płynie odżywczym.",
+    "subject": "Ślad stopy GOLIATA w płynie odżywczym.",
+    "prompt": "Proceduralnie: tools/textures/gol.py",
+    "set": "gol"
+  },
+  {
+    "id": "gol_spill",
+    "category": "decals",
+    "width": 1024,
+    "height": 1024,
+    "description": "Rozlany płyn odżywczy przy Komorze Zero.",
+    "subject": "Rozlany płyn odżywczy przy Komorze Zero.",
+    "prompt": "Proceduralnie: tools/textures/gol.py",
+    "set": "gol"
+  },
+  {
+    "id": "gol_claws",
+    "category": "decals",
+    "width": 512,
+    "height": 512,
+    "description": "Cztery wyżłobienia po pazurach.",
+    "subject": "Cztery wyżłobienia po pazurach.",
+    "prompt": "Proceduralnie: tools/textures/gol.py",
+    "set": "gol"
+  },
+  {
+    "id": "wh_poster_helmet",
+    "category": "posters",
+    "width": 512,
+    "height": 768,
+    "description": "Plakat BHP z kaskiem.",
+    "subject": "Plakat BHP z kaskiem.",
+    "prompt": "Proceduralnie: tools/textures/whPosters.py",
+    "set": "wh"
+  },
+  {
+    "id": "wh_poster_days",
+    "category": "posters",
+    "width": 512,
+    "height": 768,
+    "description": "Licznik dni bez zgubionej rakiety.",
+    "subject": "Licznik dni bez zgubionej rakiety.",
+    "prompt": "Proceduralnie: tools/textures/whPosters.py",
+    "set": "wh"
+  },
+  {
+    "id": "wh_poster_robot",
+    "category": "posters",
+    "width": 512,
+    "height": 768,
+    "description": "Pracownik miesiąca: paletyzator.",
+    "subject": "Pracownik miesiąca: paletyzator.",
+    "prompt": "Proceduralnie: tools/textures/whPosters.py",
+    "set": "wh"
+  },
+  {
+    "id": "wh_poster_hands",
+    "category": "posters",
+    "width": 512,
+    "height": 768,
+    "description": "Ostrzeżenie: to nie jest makieta.",
+    "subject": "Ostrzeżenie: to nie jest makieta.",
+    "prompt": "Proceduralnie: tools/textures/whPosters.py",
+    "set": "wh"
+  },
+  {
     "id": "run2_mural_koi",
     "category": "posters",
     "width": 1280,

@@ -8,7 +8,8 @@ import json
 import math
 import sys
 
-from PIL import Image, ImageDraw, ImageEnhance
+import numpy as np
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
 
 import mtr  # noqa: F401  (korekta barw plakatów w dc.prepare)
 import dc
@@ -70,6 +71,75 @@ def emblem():
     return img
 
 
+def field(n, blobs, seed, rough=0.16):
+    """Pole plamy z elips (x, y, rx, ry, kąt) w zakresie −1…1, z postrzępionym brzegiem."""
+    v, u = np.mgrid[0:n, 0:n] / (n / 2) - 1
+    rng = np.random.default_rng(seed)
+    noise = np.zeros((n, n))
+    for size, gain in ((9, 1.0), (23, 0.55), (61, 0.3)):
+        cell = Image.fromarray((rng.random((size, size)) * 255).astype(np.uint8)).resize((n, n), Image.Resampling.BICUBIC)
+        noise += (np.asarray(cell, dtype=np.float32) / 255 - 0.5) * gain
+    total = np.zeros((n, n))
+    for x, y, rx, ry, a in blobs:
+        c, s = math.cos(a), math.sin(a)
+        p, q = (u - x) * c + (v - y) * s, -(u - x) * s + (v - y) * c
+        total += np.exp(-2.4 * ((p / rx) ** 2 + (q / ry) ** 2))
+    return total + noise * rough
+
+
+def fluid(f, level=0.35, alpha=0.9):
+    """Płyn odżywczy: ciemna obwódka, zielone wnętrze i jasny odblask przy brzegu."""
+    t = np.clip((f - level) / 0.05, 0, 1)
+    depth = np.clip((f - level) / 0.5, 0, 1)[..., None]
+    rgb = np.array([34, 74, 40]) * (1 - depth) + np.array([70, 150, 58]) * depth
+    rim = ((f > level + 0.05) & (f < level + 0.085))[..., None]
+    rgb = np.where(rim, np.array([150, 214, 112]), rgb)
+    rgb = np.where((f < level + 0.035)[..., None], np.array([16, 30, 24]), rgb)
+    out = np.dstack([rgb, t * 255 * alpha]).astype(np.uint8)
+    return Image.fromarray(out, "RGBA").filter(ImageFilter.GaussianBlur(1.1))
+
+
+def footprint():
+    toes = [(-0.42, -0.62, 0.17, 0.2, 0.3), (-0.12, -0.74, 0.17, 0.21, 0.05), (0.2, -0.7, 0.16, 0.2, -0.1), (0.46, -0.52, 0.14, 0.17, -0.3)]
+    sole = [(-0.05, -0.18, 0.62, 0.36, 0.1), (0.05, 0.2, 0.42, 0.42, 0), (0.02, 0.56, 0.42, 0.32, 0)]
+    drops = [(0.72, 0.1, 0.09, 0.08, 0), (-0.72, 0.3, 0.07, 0.09, 0), (0.62, -0.84, 0.07, 0.06, 0)]
+    return fluid(field(768, toes + sole + drops, 5, 0.12), 0.42)
+
+
+def spill():
+    rng = np.random.default_rng(23)
+    blobs = [(0, 0, 0.55, 0.5, 0)]
+    for i in range(15):
+        a = i / 15 * math.tau + rng.uniform(-0.15, 0.15)
+        d = rng.uniform(0.35, 0.62)
+        blobs.append((math.cos(a) * d, math.sin(a) * d, rng.uniform(0.16, 0.3), rng.uniform(0.06, 0.12), a))
+        e = d + rng.uniform(0.14, 0.24)
+        blobs.append((math.cos(a) * e, math.sin(a) * e, 0.05, 0.05, 0))
+    return fluid(field(1024, blobs, 9), 0.36, 0.85)
+
+
+def claws():
+    """Cztery wyżłobienia po pazurach: ciemne dno i jasna, wyszczerbiona krawędź."""
+    n = 1024
+    img = Image.new("RGBA", (n, n), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    rng = np.random.default_rng(31)
+    for i in range(4):
+        x0, y0, length = 190 + i * 185, 120 + abs(i - 1.4) * 70, 700 - abs(i - 1.6) * 110
+        left, right = [], []
+        for j in range(29):
+            t = j / 28
+            w = 30 * math.sin(math.pi * min(1, t * 1.05 + 0.02)) ** 0.6 + 2
+            x, y = x0 + 90 * t * t - 40 * t, y0 + t * length
+            left.append((x - w * rng.uniform(0.75, 1.2), y))
+            right.append((x + w * rng.uniform(0.75, 1.2), y))
+        shape = left + right[::-1]
+        d.polygon([(x + (9 if k < len(left) else 13), y + 5) for k, (x, y) in enumerate(shape)], fill=(168, 168, 164, 255))
+        d.polygon([(x - 12 if k < len(left) else x, y) for k, (x, y) in enumerate(shape)], fill=(100, 100, 98, 255))
+        d.polygon(shape, fill=(17, 17, 17, 255))
+    return img.filter(ImageFilter.GaussianBlur(0.8))
+
+
 SIGNS = {
     "goliat": ("PROJEKT GOLIAT", "oddział medycyny bojowej Kurogane Arms", AMBER),
     "chamber": ("KOMORA ZERO", "szkło pancerne, gwarancja dożywotnia", AMBER),
@@ -91,6 +161,9 @@ _prepare = dc.prepare
 
 
 def prepare(source, item):
+    # Dekale z własnym kanałem alfa omijają kluczowanie zieleni (płyn jest zielony).
+    if item["category"] == "decals" and source.mode == "RGBA":
+        return dc.clamp_reserved_hsv(source.resize((item["width"], item["height"]), Image.Resampling.LANCZOS))
     if item["id"] in TONE:
         contrast, light = TONE[item["id"]]
         source = ImageEnhance.Contrast(source.convert("RGB")).enhance(contrast)
@@ -114,6 +187,9 @@ if __name__ == "__main__":
     for tid, (title, lines) in SHEETS.items():
         add(tid, sheet(title, lines), "posters", 512, 512, f"Kartka: {title}.")
     add("gol_emblem", emblem(), "decals", 1024, 1024, "Krąg pola prób na posadzkę hali.", floodKey=True)
+    add("gol_footprint", footprint(), "decals", 512, 512, "Ślad stopy GOLIATA w płynie odżywczym.")
+    add("gol_spill", spill(), "decals", 1024, 1024, "Rozlany płyn odżywczy przy Komorze Zero.")
+    add("gol_claws", claws(), "decals", 512, 512, "Cztery wyżłobienia po pazurach.")
     spec["textures"] = list(rows.values())
     path.write_text(json.dumps(spec, ensure_ascii=False, indent=2) + "\n", encoding="utf8", newline="\n")
     dc.build("--partial" in sys.argv, path)
