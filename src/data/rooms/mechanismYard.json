@@ -48,7 +48,8 @@
         "x": 32,
         "y": 1,
         "z": 32
-      }
+      },
+      "walkable": true
     },
     {
       "material": "concrete",
@@ -219,6 +220,34 @@
         "y": 1.8,
         "z": 0.3
       }
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 11.5,
+        "y": 0.6,
+        "z": -13
+      },
+      "size": {
+        "x": 1,
+        "y": 1.2,
+        "z": 1
+      },
+      "visible": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 14.6,
+        "y": 1,
+        "z": 9
+      },
+      "size": {
+        "x": 0.8,
+        "y": 2,
+        "z": 0.9
+      },
+      "visible": false
     }
   ],
   "decor": [
@@ -247,7 +276,7 @@
       "position": {
         "x": 0,
         "y": 1.5,
-        "z": 15.1
+        "z": 14.7
       },
       "role": "entry",
       "size": {
@@ -261,7 +290,7 @@
       "position": {
         "x": 0,
         "y": 1.5,
-        "z": -15.1
+        "z": -14.7
       },
       "role": "exit",
       "size": {
@@ -278,16 +307,16 @@
         "onS": 30
       },
       "from": {
-        "x": -6,
+        "x": 8,
         "y": 1,
-        "z": -13
+        "z": 11
       },
       "id": "yard-laser",
       "kind": "laser_gate",
       "to": {
-        "x": 6,
+        "x": 13,
         "y": 1,
-        "z": -13
+        "z": 11
       }
     },
     {

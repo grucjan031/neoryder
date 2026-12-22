@@ -182,12 +182,13 @@ export class MechanismView {
         view.movers.push(mover);
         this.moverViews.push(mover);
         const half = moverHalf(effect);
+        const shock = effect.shockM ?? tuning.mechanisms.dropMarginM;
         if (effect.motion === 'drop')
           view.markers.push(
             this.areaMarker(effect.to, {
-              x: 2 * (half.x + tuning.mechanisms.dropMarginM / 2),
+              x: 2 * (half.x + shock / 2),
               y: 2 * half.y,
-              z: 2 * (half.z + tuning.mechanisms.dropMarginM / 2),
+              z: 2 * (half.z + shock / 2),
             }),
           );
         const top = effect.from.y + half.y;

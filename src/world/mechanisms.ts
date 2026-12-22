@@ -133,6 +133,9 @@ export class MechanismSystem {
   private readonly targets: Target[] = [];
   private readonly offBus: () => void;
   private disposed = false;
+  private timeS = 0;
+  /** Migotanie światłem nie zatrzymuje walki: ogłuszenie wraca dopiero po przerwie. */
+  private nextStunS = 0;
 
   constructor(private readonly o: MechanismOptions) {
     this.entries = o.mechanisms.map((def) => {
@@ -460,6 +463,8 @@ export class MechanismSystem {
   }
 
   private blind(effect: LightsEffect): void {
+    if (this.timeS < this.nextStunS) return;
+    this.nextStunS = this.timeS + this.o.tuning.darkStunCooldownS;
     const { area: a, y0 = -Infinity, y1 = Infinity } = effect;
     for (const target of [...this.o.targets()]) {
       const p = target.position;
@@ -571,7 +576,11 @@ export class MechanismSystem {
       const dx = Math.max(0, Math.abs(p.x - to.x) - half.x);
       const dz = Math.max(0, Math.abs(p.z - to.z) - half.z);
       const gap = Math.hypot(dx, dz) - target.radius;
-      if (gap > t.dropMarginM || feet < floor - 0.6 || feet > effect.from.y)
+      if (
+        gap > (effect.shockM ?? t.dropMarginM) ||
+        feet < floor - 0.6 ||
+        feet > (gap <= 0 ? effect.from.y : floor + t.dropShockHeightM)
+      )
         continue;
       const length = Math.hypot(p.x - to.x, p.z - to.z);
       this.hit(
@@ -642,6 +651,7 @@ export class MechanismSystem {
         }
       return;
     }
+    this.timeS += dt;
     for (const entry of this.entries) {
       entry.timeS += dt;
       if (entry.phase === 'warn' && entry.timeS + 1e-9 >= this.delay(entry))

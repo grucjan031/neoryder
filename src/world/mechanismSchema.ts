@@ -99,6 +99,8 @@ export const mechanismEffectSchema = z.discriminatedUnion('kind', [
       /** `drop` spada z przyspieszeniem i miażdży; brak = `slide`. */
       motion: z.enum(['slide', 'drop']).optional(),
       moveS: positive.optional(),
+      /** Ładunek: zasięg fali wokół bryły; brak = `tuning.mechanisms.dropMarginM`. */
+      shockM: positive.optional(),
       /** Wysokość zaczepu liny nad ładunkiem (tylko widok). */
       ropeTopY: finite.optional(),
     })
@@ -276,6 +278,8 @@ export function validateMechanisms(
       if (effect.kind !== 'mover') continue;
       if (effect.motion === 'drop' && effect.to.y >= effect.from.y)
         issue(path, 'Ładunek musi spadać w dół.');
+      if (effect.motion !== 'drop' && effect.shockM)
+        issue(path, 'shockM dotyczy tylko spadającego ładunku.');
       if (Math.abs(Math.sin(2 * (effect.yaw ?? 0))) > 1e-3)
         issue(path, 'Ruchoma bryła obraca się tylko o ćwiartki.');
       const h = moverHalf(effect);

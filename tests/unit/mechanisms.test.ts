@@ -288,6 +288,30 @@ describe('skutki', () => {
     expect(out.feet.y).toBeCloseTo(0);
   });
 
+  it('fala ładunku nie sięga pięter nad miejscem upadku', () => {
+    const s = setup([
+      mech([
+        {
+          kind: 'mover',
+          motion: 'drop',
+          from: at(0, 12),
+          to: at(0, 1),
+          size: at(2, 2, 2),
+          shockM: 4,
+        },
+      ]),
+    ]);
+    const near = s.add(4.5);
+    const balcony = s.add(4.5, 6.1);
+    s.system.use('m');
+    s.step(4);
+    expect(s.hits.map((h) => h.target)).toEqual([near]);
+    expect(s.hits[0]!.amount).toBeCloseTo(
+      tuning.mechanisms.dropDamage * tuning.mechanisms.dropEdgeFraction,
+    );
+    expect(balcony).not.toBe(near);
+  });
+
   it('strefa pary rani i spowalnia tylko w środku, gracza słabiej', () => {
     const s = setup([
       mech([
@@ -369,6 +393,14 @@ describe('skutki', () => {
     s.system.use('m');
     expect(s.system.darkAreas()).toHaveLength(0);
     expect(s.system.hazardDisabled('l')).toBe(false);
+    s.step(0.1);
+    s.system.use('m');
+    expect(s.hits).toHaveLength(1);
+    s.step(tuning.mechanisms.darkStunCooldownS);
+    s.system.use('m');
+    s.step(0.1);
+    s.system.use('m');
+    expect(s.hits).toHaveLength(2);
   });
 
   it('sprzątanie usuwa ciała, cele i nasłuch', () => {

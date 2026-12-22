@@ -16,7 +16,7 @@ const box = (x, y, z, w, h, d, material = 'concrete', extra = {}) =>
     ...extra,
   });
 
-box(0, -0.5, 0, 2 * H, 1, 2 * H, 'paving');
+box(0, -0.5, 0, 2 * H, 1, 2 * H, 'paving', { walkable: true });
 for (const s of [-1, 1]) {
   box(s * (H - 0.5), 2.5, 0, 1, 5, 2 * H);
   box(0, 2.5, s * (H - 0.5), 2 * H, 5, 1);
@@ -37,13 +37,13 @@ arena.roomMeta({
     {
       id: 'entry',
       role: 'entry',
-      position: vec(0, 1.5, H - 0.9),
+      position: vec(0, 1.5, H - 1.3),
       size: vec(3, 3, 0.4),
     },
     {
       id: 'exit',
       role: 'exit',
-      position: vec(0, 1.5, -H + 0.9),
+      position: vec(0, 1.5, -H + 1.3),
       size: vec(3, 3, 0.4),
     },
   ],
@@ -51,8 +51,8 @@ arena.roomMeta({
     {
       kind: 'laser_gate',
       id: 'yard-laser',
-      from: vec(-6, 1, -13),
-      to: vec(6, 1, -13),
+      from: vec(8, 1, 11),
+      to: vec(13, 1, 11),
       cycle: { onS: 30, offS: 0.1 },
     },
     { kind: 'explosive_barrel', id: 'yard-barrel', position: vec(5, 0, -8) },
@@ -238,6 +238,8 @@ arena.roomMeta({
   ],
 });
 box(-14, 3.9, -7.15, 0.5, 1.8, 0.3, 'metal');
+box(11.5, 0.6, -13, 1, 1.2, 1, 'metal', { visible: false });
+box(14.6, 1, 9, 0.8, 2, 0.9, 'metal', { visible: false });
 arena.decor('city_crates', vec(11.5, 0, -13));
 arena.decor('city_vending', vec(14.6, 0, 9), -Math.PI / 2);
 for (const [x, z] of [

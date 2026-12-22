@@ -1589,6 +1589,7 @@ export const tuning = {
     dropDamage: 220,
     dropMarginM: 1.2,
     dropEdgeFraction: 0.35,
+    dropShockHeightM: 1.5,
     dropKnockback: 14,
     dropShake: 0.35,
     dropShakeS: 0.45,
@@ -1601,6 +1602,7 @@ export const tuning = {
     blastKnockback: 13,
     /** Zgaszone światła: tyle wrogowie w środku stoją zdezorientowani. */
     darkStunS: 2.5,
+    darkStunCooldownS: 25,
     zoneS: 5,
     zoneTickS: 0.5,
     zones: {
