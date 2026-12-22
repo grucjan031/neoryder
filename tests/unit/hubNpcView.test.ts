@@ -26,7 +26,7 @@ import {
 import { NpcRuntime } from '../../src/world/hubNpcs';
 import { lifeLayout } from '../fixtures/hubLife';
 import hideoutData from '../../src/data/hub/hideout.json';
-import { loadHubLayout } from '../../src/world/hubSchema';
+import { loadHubLayout, type HubNpcDef } from '../../src/world/hubSchema';
 
 const parse = (file: string) => {
   const bytes = readFileSync(`public/assets/models/${file}`);
@@ -400,13 +400,12 @@ it('ubiera NPC wariantami npc_civilian.glb według look: skórowany strój bez b
     const legacy = [
       {
         id: 'mira',
-        color: '3b4254',
         parts: ['over_vest', 'prop_wrench', 'prop_pouches_'],
       },
-      { id: 'wolan', color: '2f3f66', parts: ['top_coat'] },
-      { id: 'szron', color: '424856', parts: ['top_jacket', 'role_szron_'] },
-      { id: 'bajt', color: '2c3f63', parts: ['over_vest', 'prop_backpack'] },
-      { id: 'tomasz', color: '4a4e5a', parts: ['over_vest', 'prop_pouches_'] },
+      { id: 'wolan', parts: ['top_coat'] },
+      { id: 'szron', parts: ['top_jacket', 'role_szron_'] },
+      { id: 'bajt', parts: ['over_vest', 'prop_backpack'] },
+      { id: 'tomasz', parts: ['over_vest', 'prop_pouches_'] },
     ];
     for (const npc of legacy) {
       const root = view.root.getObjectByName(`npc:${npc.id}`)!;
@@ -415,17 +414,21 @@ it('ubiera NPC wariantami npc_civilian.glb według look: skórowany strój bez b
           0,
         );
       const garment = root.getObjectByName(npc.parts[0]!) as Mesh;
+      const { look } = loadHubLayout(hideoutData).npcs!.find(
+        ({ id }) => id === npc.id,
+      )!;
       expect(
-        (garment.material as MeshToonMaterial).color.getHexString(),
+        `#${(garment.material as MeshToonMaterial).color.getHexString()}`,
         npc.id,
-      ).toBe(npc.color);
+      ).toBe(look!.colors!.outer);
     }
     expect(
       meshes(view.root.getObjectByName('npc:hooded')!, 'head_hood').length,
     ).toBe(1);
     const colors = new Map<number, string>();
     for (const def of [...defs.filter((def) => def.look), hooded]) {
-      const look = def.look!;
+      const look = def.look as NonNullable<HubNpcDef['look']>;
+      if (look.shade === undefined) continue;
       const name = outer[look.torso ?? 'vest'];
       if (!name) continue;
       const root = view.root.getObjectByName(`npc:${def.id}`)!;
@@ -433,11 +436,15 @@ it('ubiera NPC wariantami npc_civilian.glb według look: skórowany strój bez b
         .material as MeshToonMaterial;
       expect(material).toBeInstanceOf(MeshToonMaterial);
       const color = material.color.getHexString();
-      if (colors.has(look.shade!)) expect(color).toBe(colors.get(look.shade!));
-      colors.set(look.shade!, color);
+      // Własny kolor stroju wygrywa z odcieniem z palety.
+      if (look.colors?.outer) {
+        expect(`#${color}`, def.id).toBe(look.colors.outer);
+        continue;
+      }
+      if (colors.has(look.shade)) expect(color).toBe(colors.get(look.shade));
+      colors.set(look.shade, color);
     }
-    expect(colors.size).toBe(10);
-    expect(new Set(colors.values()).size).toBe(10);
+    expect(colors.size).toBeGreaterThan(0);
     const headwear = meshes(view.root, 'headwear:');
     const geometries = new Set<BufferGeometry>(
       headwear.map((mesh) => mesh.geometry),

@@ -422,6 +422,14 @@ culling, więcej trójkątów (hala +9%, peron B +26%).
 | peron B          |         304 |      279 |           75k → 95k |
 | jadłodajnia      |         236 |      222 |          92k → 100k |
 
+**XII 2026 (Kamienna po przebudowie, 1080p, pełna jakość):** `static-world` kryjówki scala się z budżetem
+`tuning.arena.batchTriangleBudget`, jak misje: mało trójkątów na materiał daje jedną siatkę na całą halę. Mieszkańcy dalej niż
+`tuning.hub.npcDetailM` mają uproszczoną głowę i rzadszą siatkę stroju. Kadr ze startu (cała oś stacji): 2377 → 1455 wywołań,
+4,23 → 2,26 mln trójkątów, 46 → 62 FPS. Później scalono stroje postaci na dystans (`hubNpcFar.ts`, ok. −250 wywołań w kadrze startu)
+i ukryto drobne rekwizyty dalej niż `tuning.hub.propCullM`: 1323 → 956 wywołań, a najgorsze 5% klatek 29 → 61 FPS. Pomiary rób
+z `stats=0`: licznik `stats.js` sam zabiera ok. 10% procesora. Światła układu mają `visibleFrom`, więc pula 8 lamp trafia do sali, w której stoi gracz.
+Drobiny pyłu z przejazdu pociągu mają `noOutline`: kontur jest grubszy niż okruch i robił z nich czarne kwadraty.
+
 Większe przebudowy (nie wykonane): scalanie akcesoriów NPC per kość i materiał (ok. −40% wywołań akcesoriów, w hali rzędu −100 we wszystkich przebiegach, wymaga zmiany testów liczących akcesoria i własnej geometrii do zwolnienia); udostępnienie
 materiału stroju między NPC (bez scalania nic nie daje); instancje/atlas dla plakatów HubDecor (ok. −30);
 jeden materiał z atrybutem na światła/stożki CityDressing (ok. −40, zmiana shaderów); maska odbić w high

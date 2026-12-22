@@ -32,10 +32,10 @@
   ],
   "neonTexts": [
     {
-      "text": "KAMIENNA"
+      "text": "LAST TRAIN BAR"
     },
     {
-      "text": "LAST TRAIN BAR"
+      "text": "KAMIENNA"
     },
     {
       "text": "LAST TRAIN BAR"
@@ -44,7 +44,19 @@
       "text": "ON AIR"
     },
     {
+      "text": "NIT IN THE PIPE"
+    },
+    {
       "text": "COME BACK TO US"
+    },
+    {
+      "text": "INFIRMARY"
+    },
+    {
+      "text": "POST"
+    },
+    {
+      "text": "CHRONICLE"
     },
     {
       "text": "FOUNDRIES CROSSED OUT"
@@ -78,6 +90,9 @@
     },
     {
       "text": "BULWAR — BLACKOUT"
+    },
+    {
+      "text": "K-112"
     },
     {
       "text": "TYMON’S CONTRACT"
@@ -119,12 +134,240 @@
       "label": "Sit"
     },
     {
+      "id": "bunk_free",
+      "label": "Get some sleep"
+    },
+    {
+      "id": "look_locks",
+      "label": "Look at the locks"
+    },
+    {
+      "id": "look_greenhouse",
+      "label": "Read the note"
+    },
+    {
+      "id": "look_case_board",
+      "label": "Look at the board"
+    },
+    {
+      "id": "look_hook_map",
+      "label": "Look at the map"
+    },
+    {
+      "id": "look_gate",
+      "label": "Listen at the gate"
+    },
+    {
+      "id": "look_nook",
+      "label": "Look at the shelf"
+    },
+    {
+      "id": "seat_nook",
+      "label": "Sit down"
+    },
+    {
+      "id": "look_door3",
+      "label": "Look at the third door"
+    },
+    {
+      "id": "look_booth",
+      "label": "Look into the booth"
+    },
+    {
+      "id": "look_notices",
+      "label": "Read the notices"
+    },
+    {
+      "id": "look_charge",
+      "label": "Look at the charger"
+    },
+    {
+      "id": "look_growth",
+      "label": "Look at the height chart"
+    },
+    {
+      "id": "seat_reading",
+      "label": "Sit down"
+    },
+    {
+      "id": "look_fort",
+      "label": "Peek into the fort"
+    },
+    {
+      "id": "look_boots",
+      "label": "Look at the boots"
+    },
+    {
+      "id": "look_memorial",
+      "label": "Look at the photos"
+    },
+    {
+      "id": "look_books",
+      "label": "Browse the shelf"
+    },
+    {
+      "id": "look_coats",
+      "label": "Look at the coat rack"
+    },
+    {
+      "id": "look_lookout",
+      "label": "Look at the lookout post"
+    },
+    {
+      "id": "look_desk",
+      "label": "Glance at the screen"
+    },
+    {
+      "id": "look_laundry",
+      "label": "Look in the basket"
+    },
+    {
       "id": "seat_bunk_edge",
       "label": "Sit"
     },
     {
       "id": "klaser_table",
       "label": "Legend binder"
+    },
+    {
+      "id": "billiard",
+      "label": "Hit the cue ball"
+    },
+    {
+      "id": "boats",
+      "label": "Launch a boat"
+    },
+    {
+      "id": "guitar",
+      "label": "Play a chord"
+    },
+    {
+      "id": "look_courier",
+      "label": "Look at the route map"
+    },
+    {
+      "id": "look_lesson",
+      "label": "Look at the blackboard"
+    },
+    {
+      "id": "knives",
+      "label": "Throw a knife"
+    },
+    {
+      "id": "look_lantern",
+      "label": "Look at the lantern"
+    },
+    {
+      "id": "look_puppets",
+      "label": "Read the playbill"
+    },
+    {
+      "id": "look_zero",
+      "label": "Greet the driver"
+    },
+    {
+      "id": "look_relics",
+      "label": "Look at the display case"
+    },
+    {
+      "id": "puppets",
+      "label": "Drop in a button"
+    },
+    {
+      "id": "chronicle",
+      "label": "Read the chronicle"
+    },
+    {
+      "id": "seat_tram",
+      "label": "Sit down"
+    },
+    {
+      "id": "look_xray",
+      "label": "Look at the X-rays"
+    },
+    {
+      "id": "look_limbs",
+      "label": "Look at the limbs"
+    },
+    {
+      "id": "look_leeches",
+      "label": "Peer into the jars"
+    },
+    {
+      "id": "look_card",
+      "label": "Read your chart"
+    },
+    {
+      "id": "seat_clinic",
+      "label": "Lie down"
+    },
+    {
+      "id": "look_lost",
+      "label": "Look over the shelves"
+    },
+    {
+      "id": "look_panorama",
+      "label": "Look out the windscreen"
+    },
+    {
+      "id": "look_diorama",
+      "label": "Look at the model"
+    },
+    {
+      "id": "ride",
+      "label": "Push the controller"
+    },
+    {
+      "id": "seat_driver",
+      "label": "Sit down"
+    },
+    {
+      "id": "look_rat",
+      "label": "Say hello to Nit"
+    },
+    {
+      "id": "look_fridge",
+      "label": "Look inside the coldest rack"
+    },
+    {
+      "id": "arcade",
+      "label": "Play “Nit in the Pipe”"
+    },
+    {
+      "id": "look_ledger",
+      "label": "Look in the ledger"
+    },
+    {
+      "id": "look_capes",
+      "label": "Go through the coat rack"
+    },
+    {
+      "id": "look_scores",
+      "label": "Check the scores"
+    },
+    {
+      "id": "look_spikes",
+      "label": "Read the tags"
+    },
+    {
+      "id": "look_stars",
+      "label": "Look at the sky map"
+    },
+    {
+      "id": "seat_stars",
+      "label": "Sit down"
+    },
+    {
+      "id": "look_skeleton",
+      "label": "Greet the skeleton"
+    },
+    {
+      "id": "look_thanks",
+      "label": "Look at the payment board"
+    },
+    {
+      "id": "seat_waiting",
+      "label": "Sit down"
     }
   ],
   "zones": [
@@ -147,6 +390,10 @@
     {
       "id": "tracks",
       "label": "Canal"
+    },
+    {
+      "id": "home",
+      "label": "Teo's Carriage"
     },
     {
       "id": "platform_s",
@@ -175,6 +422,10 @@
     {
       "id": "memorial",
       "label": "Wall of the Missing"
+    },
+    {
+      "id": "clinic",
+      "label": "Infirmary"
     },
     {
       "id": "portal_e",

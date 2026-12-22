@@ -3,6 +3,7 @@ import {
   CanvasTexture,
   Color,
   DoubleSide,
+  Float32BufferAttribute,
   Group,
   Mesh,
   MeshBasicMaterial,
@@ -56,6 +57,8 @@ const posterTextures = new Map<string, Texture>();
  * 20 m zamiast 10 m: hala 815 → 656 wywołań rysowania, kosztem ok. +9–26% trójkątów (docs/systems/render.md).
  */
 export const HUB_BATCH_CELL_M = 20;
+/** Podział siatek w pomieszczeniu dłuższym niż komórka hali. */
+export const LONG_ROOM_BATCH = { cellSize: 8, triangleBudget: 3000 };
 
 /**
  * Kosmetyczna oprawa kryjówki spoza `dressingSchema`: okładziny ścian, ekrany
@@ -78,8 +81,8 @@ export class HubDecor {
   private readonly rng: Rng;
   private flameTexture: CanvasTexture | null = null;
   private readonly glowTextures = new Map<HubGlowShape, CanvasTexture>();
-  /** Poświaty o tym samym kształcie, barwie i jasności dzielą materiał (i scalają się w komórce). */
-  private readonly glowMaterials = new Map<string, MeshBasicMaterial>();
+  /** Jeden materiał na kształt poświaty; barwa i jasność siedzą w wierzchołkach, więc cała komórka to jedna siatka. */
+  private readonly glowMaterials = new Map<HubGlowShape, MeshBasicMaterial>();
   private timeS = 0;
   private disposed = false;
 
@@ -247,13 +250,14 @@ export class HubDecor {
     return material;
   }
 
-  /** Plakat, baner albo mural: nieprzezroczysta płaszczyzna z `posters/<texture>.webp`. */
+  /** Plakat, baner albo mural: płaszczyzna z `posters/<texture>.webp`; alfa tekstury wycina kształt (mozaika w łuku). */
   private poster(panel: HubPanelDef): Mesh {
     const { geometry, place } = this.plane(panel);
     const material = new MeshStandardMaterial({
       color: 0xffffff,
       roughness: 0.85,
       metalness: 0,
+      alphaTest: 0.5,
       polygonOffset: true,
       polygonOffsetFactor: -1,
       polygonOffsetUnits: -2,
@@ -301,13 +305,20 @@ export class HubDecor {
     const shape = panel.texture as HubGlowShape;
     const tint = panel.tint ?? DEFAULT_GLOW_TINT;
     const strength = panel.glow ?? this.hubTuning.glowDefault;
-    const key = `${shape}|${tint}|${strength}`;
-    let material = this.glowMaterials.get(key);
+    const { r, g, b } = new Color(tint).multiplyScalar(
+      strength * this.hubTuning.glowStrength,
+    );
+    geometry.setAttribute(
+      'color',
+      new Float32BufferAttribute(
+        Array.from({ length: 4 }, () => [r, g, b]).flat(),
+        3,
+      ),
+    );
+    let material = this.glowMaterials.get(shape);
     if (!material) {
       material = new MeshBasicMaterial({
-        color: new Color(tint).multiplyScalar(
-          strength * this.hubTuning.glowStrength,
-        ),
+        vertexColors: true,
         blending: AdditiveBlending,
         transparent: true,
         depthWrite: false,
@@ -315,7 +326,7 @@ export class HubDecor {
       });
       const map = this.glowTexture(shape);
       if (map) material.map = map;
-      this.glowMaterials.set(key, material);
+      this.glowMaterials.set(shape, material);
       this.materials.push(material);
     }
     const mesh = new Mesh(geometry, material);

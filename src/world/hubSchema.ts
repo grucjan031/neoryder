@@ -87,21 +87,110 @@ export const hubFocusSchema = z.object({
 export const hubPropSchema = z
   .object({
     id: z.string().regex(/^[a-z0-9_]+$/),
-    kind: z.enum(['jukebox', 'noodles', 'radio', 'bag', 'seat', 'klaser']),
+    kind: z.enum([
+      'jukebox',
+      'noodles',
+      'radio',
+      'bag',
+      'seat',
+      'klaser',
+      'bed',
+      'look',
+      'billiard',
+      'boats',
+      'guitar',
+      'knives',
+      'chronicle',
+      'puppets',
+      'ride',
+      'arcade',
+    ]),
     label: z.string().trim().min(1),
     focus: hubFocusSchema,
-    /** Punkt oka i kierunek patrzenia po usiądnięciu (tylko `seat`). */
-    sit: z.object({ position: vec3Schema, yawDeg: finite }).optional(),
+    /** Punkt oka i kierunek patrzenia po usiądnięciu (tylko `seat` i `arcade`). */
+    sit: z
+      .object({
+        position: vec3Schema,
+        yawDeg: finite,
+        /** Uniesienie wzroku przy siadaniu (stopnie, dodatnie = w górę). */
+        pitchDeg: finite.min(-80).max(80).optional(),
+      })
+      .optional(),
   })
   .superRefine((prop, ctx) => {
-    if ((prop.kind === 'seat') !== (prop.sit !== undefined))
+    const seated = prop.kind === 'seat' || prop.kind === 'arcade';
+    if (seated !== (prop.sit !== undefined))
       ctx.addIssue({
         code: 'custom',
         path: ['sit'],
-        message: 'Pole sit jest wymagane dla seat i niedozwolone dla reszty.',
+        message:
+          'Pole sit jest wymagane dla seat i arcade, niedozwolone dla reszty.',
       });
   });
 export type HubPropDef = z.infer<typeof hubPropSchema>;
+
+const floorRect = {
+  x0: finite,
+  x1: finite,
+  z0: finite,
+  z1: finite,
+};
+export const hubRoomSchema = z
+  .object({
+    id: z.string().regex(/^[a-z0-9_]+$/),
+    rect: z.object(floorRect).strict(),
+    door: z.object({ ...floorRect, y1: finite }).strict(),
+  })
+  .strict()
+  .refine(
+    ({ rect: r, door: d }) =>
+      r.x0 < r.x1 && r.z0 < r.z1 && d.x0 < d.x1 && d.z0 < d.z1,
+    'Pomieszczenie i drzwi muszą mieć dodatnie wymiary.',
+  );
+
+const favorModel = {
+  model: z.string().regex(/^kz_[a-z0-9_]+$/),
+  position: vec3Schema,
+  yaw: finite.optional(),
+  scale: positive.optional(),
+};
+/** Miejsca drobnych spraw (`src/world/hubFavors.ts`): przedmioty kroków i ślady po załatwieniu. */
+export const hubFavorPlacesSchema = z
+  .object({
+    spots: z.array(
+      z
+        .object({
+          id: z.string().regex(/^[a-z0-9_]+$/),
+          focus: hubFocusSchema,
+          /** Widoczny, dopóki sprawa stoi na tym punkcie. */
+          item: z
+            .object({
+              ...favorModel,
+              /** Unosi się na wodzie: `position.y` liczy się od jej tafli. */
+              floats: z.literal(true).optional(),
+            })
+            .strict()
+            .optional(),
+        })
+        .strict(),
+    ),
+    traces: z.array(
+      z
+        .object({
+          ...favorModel,
+          favor: z.string().regex(/^[a-z0-9_]+$/),
+          /** Ślad pojawia się po tylu krokach; bez pola po całej sprawie. */
+          step: z.number().int().positive().optional(),
+          /** Wisi na worku treningowym; `position` względem jego środka. */
+          attach: z.literal('bag').optional(),
+          /** Pole wskazania: E pokazuje kwestie śladu z `favors.pl.json`. */
+          focus: hubFocusSchema.optional(),
+        })
+        .strict(),
+    ),
+  })
+  .strict();
+export type HubFavorPlaces = z.infer<typeof hubFavorPlacesSchema>;
 
 export const hubStationSchema = z.object({
   id: z.enum(HUB_STATION_IDS),
@@ -200,9 +289,22 @@ export const NPC_ANIMATIONS = [
 ] as const;
 export type NpcAnimation = (typeof NPC_ANIMATIONS)[number];
 
+/** Postój w punkcie trasy: NPC odwraca się i wykonuje swoją czynność. */
+export const npcRouteStopSchema = z
+  .object({
+    pauseS: positive,
+    animation: z.enum(NPC_ANIMATIONS).optional(),
+    /** Kierunek patrzenia w czasie postoju (jak `rotationDeg`); brak = kierunek dojścia. */
+    yawDeg: finite.optional(),
+  })
+  .strict();
+export const npcRoutePointSchema = roomSpawnPointSchema.extend({
+  stop: npcRouteStopSchema.optional(),
+});
+
 export const npcRouteSchema = z
   .object({
-    points: z.array(roomSpawnPointSchema).min(2),
+    points: z.array(npcRoutePointSchema).min(2),
     mode: z.enum(['loop', 'pingpong']).optional(),
     speedMS: positive.optional(),
     pauseS: finite.nonnegative().optional(),
@@ -217,6 +319,14 @@ export const npcRouteSchema = z
           path: [key],
           message: 'Trasa nie może używać animacji siedzącej.',
         });
+    route.points.forEach((point, index) => {
+      if (point.stop?.animation?.startsWith('Sitting'))
+        ctx.addIssue({
+          code: 'custom',
+          path: ['points', index, 'stop', 'animation'],
+          message: 'Postój na trasie nie może używać animacji siedzącej.',
+        });
+    });
   });
 export type NpcRoute = z.infer<typeof npcRouteSchema>;
 
@@ -232,6 +342,10 @@ export const hubNpcSchema = z
     rotationDeg: finite,
     /** Pacjent na odchylonym oparciu łóżka zabiegowego. */
     bedRest: z.boolean().optional(),
+    /** Leży na wznak: `position` to środek posłania (y = wierzch materaca), `rotationDeg` pokazuje na stopy. */
+    lying: z.boolean().optional(),
+    /** Śpi: zamknięte oczy, nie reaguje na gracza ani nie rozmawia. */
+    asleep: z.boolean().optional(),
     scale: finite.min(0.55).max(1.15).optional(),
     look: z
       .object({
@@ -248,6 +362,31 @@ export const hubNpcSchema = z
             'bandana',
             'hood',
           ])
+          .optional(),
+        /** Szerokość sylwetki (1 = manekin); głowa zachowuje proporcje. */
+        girth: finite.min(0.85).max(1.25).optional(),
+        /** Proporcje ciała względem manekina; `belly` i `bust` to wypukłość w metrach. */
+        physique: z
+          .object({
+            shoulders: finite.min(0.75).max(1.15).optional(),
+            arms: finite.min(0.65).max(1.2).optional(),
+            chest: finite.min(0.8).max(1.2).optional(),
+            waist: finite.min(0.75).max(1.35).optional(),
+            hips: finite.min(0.85).max(1.3).optional(),
+            legs: finite.min(0.75).max(1.2).optional(),
+            belly: finite.min(0).max(0.1).optional(),
+            bust: finite.min(0).max(0.05).optional(),
+          })
+          .strict()
+          .optional(),
+        /** Własne kolory stroju; brak bierze odcień `shade` i paletę z tuning.ts. */
+        colors: z
+          .object({
+            outer: hexColor.optional(),
+            shirt: hexColor.optional(),
+            pants: hexColor.optional(),
+          })
+          .strict()
           .optional(),
         torso: z
           .enum(['vest', 'apron', 'coat', 'jacket', 'hoodie', 'none'])
@@ -281,6 +420,12 @@ export const hubNpcSchema = z
     seat: z.object({ heightM: positive, offset: vec3Schema }).optional(),
   })
   .superRefine((npc, ctx) => {
+    if (npc.route && (npc.lying || npc.asleep))
+      ctx.addIssue({
+        code: 'custom',
+        path: ['route'],
+        message: 'Śpiący albo leżący NPC nie chodzi.',
+      });
     if (npc.route) {
       if (npc.seat || npc.animation?.startsWith('Sitting'))
         ctx.addIssue({
@@ -424,7 +569,10 @@ export const hubLayoutSchema = z
     props: z.array(hubPropSchema).optional(),
     decor: z.array(hubDecorSchema).optional(),
     fauna: hubFaunaSchema.optional(),
+    favors: hubFavorPlacesSchema.optional(),
     zones: z.array(hubZoneSchema).optional(),
+    /** Pomieszczenia z jednymi drzwiami do hali: wnętrza nie są rysowane, gdy drzwi nie widać. */
+    rooms: z.array(hubRoomSchema).optional(),
   })
   .superRefine((layout, ctx) => {
     const zoneIds = new Set<string>();
@@ -588,13 +736,13 @@ export const hubLayoutSchema = z
     );
   });
 
-/** NPC stojące podlegają walidacji podłogi i osiągalności; siedzący stoją na bloku (stołek). */
+/** NPC stojące podlegają walidacji podłogi i osiągalności; siedzący i leżący są na meblu. */
 function standingNpcs(layout: {
   npcs?: HubNpcDef[] | undefined;
 }): { npc: HubNpcDef; index: number }[] {
   return (layout.npcs ?? [])
     .map((npc, index) => ({ npc, index }))
-    .filter(({ npc }) => !npc.animation?.startsWith('Sitting'));
+    .filter(({ npc }) => !npc.lying && !npc.animation?.startsWith('Sitting'));
 }
 
 export type HubLayout = z.infer<typeof hubLayoutSchema>;

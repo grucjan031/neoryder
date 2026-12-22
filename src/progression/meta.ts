@@ -845,6 +845,17 @@ export class MetaManager {
       this.events?.emit('achievement_unlocked', { id: unlock.id });
   }
 
+  /** Zamknięte kroki drobnej sprawy kryjówki (`src/world/hubFavors.ts`). */
+  setHubFavor(id: string, steps: number): void {
+    (this.current.hubFavors ??= {})[id] = steps;
+  }
+
+  /** Rekord zabawki kryjówki; niższy wynik niczego nie zmienia. */
+  setHubRecord(id: string, score: number): void {
+    const records = (this.current.hubRecords ??= {});
+    records[id] = Math.max(records[id] ?? 0, score);
+  }
+
   acceptContract(contact: string, completed: ReadonlySet<string>) {
     const mission = [...missionCatalog.values()].find(
       (m) => m.contract?.contact === contact && completed.has(m.contract.after),

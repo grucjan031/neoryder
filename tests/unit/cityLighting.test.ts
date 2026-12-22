@@ -42,6 +42,12 @@ describe('ważność świateł miasta', () => {
     ).toBe(9);
   });
 
+  it('visibleFrom: lampa sąsiedniej sali nie zabiera miejsca w puli', () => {
+    const near = { ...def(-3), visibleFrom: { x0: 5, x1: 9, z0: -9, z1: 9 } };
+    const own = { ...def(-8), visibleFrom: { x0: -2, x1: 2, z0: -9, z1: 9 } };
+    expect(selectCityLights([near, own], camera(), 1)).toEqual([1]);
+  });
+
   it('jasne źródło o większym zasięgu wygrywa z bliższym słabym', () => {
     const defs = [def(-4, 1, 4), def(-8, 6, 14)];
     expect(selectCityLights(defs, camera(), 1)).toEqual([0]);

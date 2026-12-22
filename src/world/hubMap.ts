@@ -164,6 +164,10 @@ function captionFor(
         position.z > box.z0 - 1 &&
         position.z < box.z1 + 1,
     );
+  // Podpis dłuższy niż strefa przy prawej krawędzi planu wychodzi w lewo, nie poza plan.
+  const over =
+    zone.label.length * t.mapLabelCharM > r.x1 - r.x0 - t.mapLabelMarginM &&
+    r.x1 >= Math.max(...all.map((other) => other.rect.x1));
   const leftAt = {
     x: r.x0 + t.mapLabelMarginM,
     z: top,
@@ -174,6 +178,7 @@ function captionFor(
     z: top,
     anchor: 'end',
   } as const;
+  if (over) return rightAt;
   // Najpierw róg wolny od dzieci i stacji, potem tylko od dzieci, na końcu lewy.
   for (const clear of [
     (box: Rect) => !hitsChild(box) && !hitsStation(box),
@@ -182,7 +187,8 @@ function captionFor(
     if (clear(left)) return leftAt;
     if (clear(right)) return rightAt;
   }
-  return leftAt;
+  // Strefa zakryta w obu rogach przez własne części (hala pod peronami) nie ma podpisu.
+  return null;
 }
 
 /**
@@ -230,7 +236,7 @@ export function hubMapModel(
       point: point(station.position.x, station.position.z),
     })),
     props: (layout.props ?? [])
-      .filter((prop) => prop.kind !== 'seat')
+      .filter((prop) => prop.kind !== 'seat' && prop.kind !== 'look')
       .map((prop) => ({
         id: prop.id,
         label: prop.label,

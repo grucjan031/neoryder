@@ -165,11 +165,20 @@ describe('hubMapModel', () => {
     expect(missions.x).toBeLessThan(arena.x);
     expect(missions.y).toBeLessThan(0.5);
     expect(model.props.map((p) => p.id).sort()).toEqual([
+      'arcade',
       'bag',
+      'billiard',
+      'boats',
+      'bunk_free',
+      'chronicle',
+      'guitar',
       'jukebox',
       'klaser_table',
+      'knives',
       'noodles',
+      'puppets',
       'radio',
+      'ride',
     ]);
     expect(model.props.every((p) => p.point.x >= 0 && p.point.x <= 1)).toBe(
       true,

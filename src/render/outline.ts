@@ -676,6 +676,8 @@ function disableCulling(scene: Scene): () => void {
   };
 }
 
+const AQUARIUM_RESCAN_FRAMES = 60;
+
 /**
  * Pipeline stylu: kolor + normalne/głębia (obrys Sobela, niebo, mgła), opcjonalnie bloom
  * selektywny, opcjonalnie końcowy pass kompozycji (winieta, impulsy obrażeń i Skupienia).
@@ -826,6 +828,8 @@ export class StylePipeline {
   private debugCopy: FullscreenPass | undefined;
   private readonly postFxState = new PostFxState();
   private lastRenderMs = 0;
+  private aquariumScan: { scene: Scene; calls: number; found: boolean } | null =
+    null;
   private offEvents: (() => void) | undefined;
 
   constructor(private readonly renderer: WebGLRenderer) {
@@ -836,6 +840,7 @@ export class StylePipeline {
     this.skyBackground.renderOrder = SKY_BACKGROUND_ORDER;
     this.skyBackground.userData.noOutline = true;
     this.skyBackground.userData.bloom = false;
+    this.skyBackground.userData.viewmodelScan = false;
   }
 
   /** Stan impulsów kompozycji (obrażenia, Skupienie); testy i debug mogą go ustawiać wprost. */
@@ -1001,6 +1006,7 @@ export class StylePipeline {
     const override = scene.overrideMaterial;
     const background = scene.background;
     const autoClear = renderer.autoClear;
+    const matrixAuto = scene.matrixWorldAutoUpdate;
     renderer.getClearColor(this.clearColor);
     const clearAlpha = renderer.getClearAlpha();
     let restoreHidden: (() => void) | null = null;
@@ -1016,6 +1022,8 @@ export class StylePipeline {
         this.skyBackground.removeFromParent();
         frameProfiler?.end();
       }
+      // Stan sceny jest ten sam do końca klatki: normalne, odbicia i poświata biorą gotowe macierze.
+      scene.matrixWorldAutoUpdate = false;
       frameProfiler?.begin('normals');
       try {
         scene.overrideMaterial = this.normalMaterial;
@@ -1024,10 +1032,7 @@ export class StylePipeline {
         renderer.setRenderTarget(this.normalTarget);
         restoreHidden = hideNoOutline(scene);
         uniforms.foliageActive.value = foliageHidden();
-        if (
-          uniforms.reflectionStrength.value > 0 ||
-          scene.getObjectByName('living-aquariums')
-        ) {
+        if (uniforms.reflectionStrength.value > 0 || this.hasAquariums(scene)) {
           this.wetNormals ??= new WetNormals();
           this.wetNormals.render(
             renderer,
@@ -1117,8 +1122,21 @@ export class StylePipeline {
       scene.background = background;
       renderer.setClearColor(this.clearColor, clearAlpha);
       renderer.autoClear = autoClear;
+      scene.matrixWorldAutoUpdate = matrixAuto;
       renderer.setRenderTarget(target);
     }
+  }
+
+  /** Akwaria potrzebują normalnych wody; całe drzewo przeszukiwane co pewien czas, nie co klatkę. */
+  private hasAquariums(scene: Scene): boolean {
+    const scan = this.aquariumScan;
+    if (scan?.scene !== scene || ++scan.calls >= AQUARIUM_RESCAN_FRAMES)
+      this.aquariumScan = {
+        scene,
+        calls: 0,
+        found: scene.getObjectByName('living-aquariums') !== undefined,
+      };
+    return this.aquariumScan!.found;
   }
 
   /**

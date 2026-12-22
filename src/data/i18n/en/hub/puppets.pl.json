@@ -1,0 +1,406 @@
+{
+  "names": {
+    "szron": "Szron with a thimble",
+    "kurier": "Cardboard Courier",
+    "maszt": "Paper-roll Mast",
+    "wolan": "Doctor in the coat",
+    "tomasz": "Doll with the poker",
+    "tymon": "Temporary Tymon"
+  },
+  "plays": [
+    {
+      "id": "start",
+      "title": "Szron Versus the Mast",
+      "cast": [
+        {
+          "who": "szron",
+          "x": -0.36
+        },
+        {
+          "who": "kurier",
+          "x": 0.02
+        },
+        {
+          "who": "maszt",
+          "x": 0.36
+        }
+      ],
+      "lines": [
+        {
+          "who": "maszt",
+          "move": "shake",
+          "text": "I am the Mast. I am tall and I hear everything."
+        },
+        {
+          "who": "szron",
+          "move": "bow",
+          "text": "Good morning. I have come to switch you off."
+        },
+        {
+          "who": "maszt",
+          "move": "shake",
+          "text": "You can't. I have an antenna."
+        },
+        {
+          "who": "szron",
+          "move": "hop",
+          "text": "And I have the Courier."
+        },
+        {
+          "who": "kurier",
+          "move": "hop",
+          "text": "I'm not here. I'm on my way."
+        },
+        {
+          "who": "szron",
+          "move": "none",
+          "text": "We'll wait."
+        },
+        {
+          "who": "kurier",
+          "move": "charge",
+          "text": "Here. There were stairs."
+        },
+        {
+          "who": "maszt",
+          "move": "fall",
+          "text": "Ow. End of broadcast."
+        },
+        {
+          "who": "szron",
+          "move": "bow",
+          "text": "Thank you. Tea is at six."
+        }
+      ]
+    },
+    {
+      "id": "fasola",
+      "after": "m06-odlewnia",
+      "title": "The Mast Grows",
+      "cast": [
+        {
+          "who": "szron",
+          "x": -0.36
+        },
+        {
+          "who": "kurier",
+          "x": 0.02
+        },
+        {
+          "who": "maszt",
+          "x": 0.36
+        }
+      ],
+      "lines": [
+        {
+          "who": "maszt",
+          "move": "shake",
+          "text": "I grew by one roll. Now I can even hear what you eat."
+        },
+        {
+          "who": "szron",
+          "move": "none",
+          "text": "Beans."
+        },
+        {
+          "who": "maszt",
+          "move": "shake",
+          "text": "Again?!"
+        },
+        {
+          "who": "kurier",
+          "move": "hop",
+          "text": "Again. I'm going out for bread. I'll knock you over on the way."
+        },
+        {
+          "who": "maszt",
+          "move": "shake",
+          "text": "Which one? There are lots of us!"
+        },
+        {
+          "who": "kurier",
+          "move": "charge",
+          "text": "One at a time."
+        },
+        {
+          "who": "maszt",
+          "move": "fall",
+          "text": "So I was first."
+        },
+        {
+          "who": "szron",
+          "move": "bow",
+          "text": "The beans were good. I say that because Kaja is watching."
+        }
+      ]
+    },
+    {
+      "id": "doktor",
+      "after": "m12-sluza",
+      "title": "The Mast Sees the Doctor",
+      "cast": [
+        {
+          "who": "wolan",
+          "x": -0.34
+        },
+        {
+          "who": "kurier",
+          "x": 0.02
+        },
+        {
+          "who": "maszt",
+          "x": 0.36
+        }
+      ],
+      "lines": [
+        {
+          "who": "wolan",
+          "move": "bow",
+          "text": "Please say “aaah”."
+        },
+        {
+          "who": "maszt",
+          "move": "shake",
+          "text": "Aaah. Everybody listens to me and my neck hurts."
+        },
+        {
+          "who": "wolan",
+          "move": "none",
+          "text": "That comes from looking down on people. Please climb down."
+        },
+        {
+          "who": "maszt",
+          "move": "shake",
+          "text": "I can't. Nobody showed me the stairs."
+        },
+        {
+          "who": "kurier",
+          "move": "hop",
+          "text": "I know all the stairs."
+        },
+        {
+          "who": "wolan",
+          "move": "none",
+          "text": "Prescription: be quiet three times a day."
+        },
+        {
+          "who": "maszt",
+          "move": "shake",
+          "text": "And the lollipop?"
+        },
+        {
+          "who": "wolan",
+          "move": "bow",
+          "text": "After you are switched off."
+        }
+      ]
+    },
+    {
+      "id": "odwolane",
+      "after": "m14-palacz",
+      "title": "Untitled",
+      "cast": [
+        {
+          "who": "szron",
+          "x": -0.36
+        },
+        {
+          "who": "tomasz",
+          "x": 0.3
+        },
+        {
+          "who": "kurier",
+          "x": -0.02
+        }
+      ],
+      "lines": [
+        {
+          "who": "szron",
+          "move": "none",
+          "text": "There is no show today."
+        },
+        {
+          "who": "kurier",
+          "move": "none",
+          "text": "There is. It's just that nobody knows their lines."
+        },
+        {
+          "who": "szron",
+          "move": "none",
+          "text": "Ola, it's recording."
+        },
+        {
+          "who": "kurier",
+          "move": "none",
+          "text": "I know. Leave it."
+        }
+      ]
+    },
+    {
+      "id": "proba",
+      "after": "m15-kamienna",
+      "title": "Rehearsal",
+      "cast": [
+        {
+          "who": "szron",
+          "x": -0.4
+        },
+        {
+          "who": "kurier",
+          "x": -0.1
+        },
+        {
+          "who": "wolan",
+          "x": 0.14
+        },
+        {
+          "who": "tymon",
+          "x": 0.42
+        }
+      ],
+      "lines": [
+        {
+          "who": "szron",
+          "move": "none",
+          "text": "Rehearsal. Taking attendance. Courier?"
+        },
+        {
+          "who": "kurier",
+          "move": "hop",
+          "text": "Attendance confirmed."
+        },
+        {
+          "who": "szron",
+          "move": "none",
+          "text": "Doctor Wolan?"
+        },
+        {
+          "who": "wolan",
+          "move": "bow",
+          "text": "Present. No coughing backstage, please."
+        },
+        {
+          "who": "szron",
+          "move": "none",
+          "text": "Tymon?"
+        },
+        {
+          "who": "kurier",
+          "move": "none",
+          "text": "That's the temporary one. The real one is on his way."
+        },
+        {
+          "who": "szron",
+          "move": "bow",
+          "text": "Then we wait. We have tickets for every day."
+        }
+      ]
+    },
+    {
+      "id": "rekawy",
+      "after": "m18-strojenie",
+      "title": "New Sleeves",
+      "cast": [
+        {
+          "who": "tymon",
+          "x": -0.34
+        },
+        {
+          "who": "kurier",
+          "x": 0.02
+        },
+        {
+          "who": "maszt",
+          "x": 0.36
+        }
+      ],
+      "lines": [
+        {
+          "who": "tymon",
+          "move": "bow",
+          "text": "I'm back. I have new sleeves."
+        },
+        {
+          "who": "maszt",
+          "move": "shake",
+          "text": "I know you. I used to talk through you."
+        },
+        {
+          "who": "tymon",
+          "move": "none",
+          "text": "I know. Now I talk for myself. No."
+        },
+        {
+          "who": "maszt",
+          "move": "shake",
+          "text": "Is that all?"
+        },
+        {
+          "who": "tymon",
+          "move": "none",
+          "text": "I practised for a long time."
+        },
+        {
+          "who": "kurier",
+          "move": "charge",
+          "text": "Shall we go in? The audience paid a button."
+        },
+        {
+          "who": "maszt",
+          "move": "fall",
+          "text": "Not the stairs again..."
+        }
+      ]
+    },
+    {
+      "id": "cisza",
+      "after": "m20-cisza",
+      "title": "Silence",
+      "cast": [
+        {
+          "who": "szron",
+          "x": -0.4
+        },
+        {
+          "who": "kurier",
+          "x": -0.14
+        },
+        {
+          "who": "tymon",
+          "x": 0.12
+        },
+        {
+          "who": "wolan",
+          "x": 0.4
+        }
+      ],
+      "lines": [
+        {
+          "who": "szron",
+          "move": "bow",
+          "text": "A play called “Silence”. Please switch off your masts."
+        },
+        {
+          "who": "kurier",
+          "move": "hush",
+          "text": "..."
+        },
+        {
+          "who": "kurier",
+          "move": "hop",
+          "text": "The end. You may cough."
+        },
+        {
+          "who": "tymon",
+          "move": "hop",
+          "text": "Encore?"
+        },
+        {
+          "who": "szron",
+          "move": "bow",
+          "text": "The encore is tomorrow. Also silence."
+        }
+      ]
+    }
+  ]
+}

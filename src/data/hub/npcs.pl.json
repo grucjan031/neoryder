@@ -8,11 +8,11 @@
       "npc": {
         "id": "ida",
         "position": {
-          "x": 20.9,
-          "y": 0.64,
-          "z": -9.6
+          "x": -12,
+          "y": 0.55,
+          "z": 19.9
         },
-        "rotationDeg": 0,
+        "rotationDeg": 180,
         "accent": "violet",
         "look": {
           "shade": 3,
@@ -20,7 +20,8 @@
           "torso": "coat",
           "prop": "none"
         },
-        "bedRest": true
+        "lying": true,
+        "asleep": true
       },
       "text": {
         "id": "ida",
@@ -36,10 +37,10 @@
       "npc": {
         "id": "ida",
         "position": {
-          "x": -9.4,
-          "z": -18.8
+          "x": -8.56,
+          "z": -18.95
         },
-        "rotationDeg": 45,
+        "rotationDeg": 15,
         "accent": "violet",
         "look": {
           "shade": 3,
@@ -49,11 +50,11 @@
         },
         "animation": "Sitting_Idle_Loop",
         "seat": {
-          "heightM": 0.68,
+          "heightM": 0.48,
           "offset": {
-            "x": 0,
+            "x": -0.002812,
             "y": -0.48,
-            "z": 0.33
+            "z": 0.333626
           }
         }
       },
@@ -101,7 +102,7 @@
       "npc": {
         "id": "ocalala",
         "position": {
-          "x": 15.2,
+          "x": 12.4,
           "y": 5.5,
           "z": -10.4
         },
@@ -147,11 +148,11 @@
           {
             "after": "m20-cisza",
             "position": {
-              "x": -9.45,
+              "x": -8.56,
               "y": 0,
-              "z": -16.15
+              "z": -18.95
             },
-            "rotationDeg": 139
+            "rotationDeg": 15
           }
         ],
         "look": {
@@ -182,7 +183,7 @@
       "npc": {
         "id": "tymon",
         "position": {
-          "x": -47.3,
+          "x": -47.8,
           "y": 0,
           "z": -5.825
         },
@@ -233,28 +234,25 @@
       "name": "Mira",
       "role": "Mechaniczka",
       "lines": [
-        "Nie dotykaj spawarki, chyba że chcesz zostać bez brwi. Masz Dane? W warsztacie odblokujesz nowe zabawki i moce.",
-        "Twoje sloty ekwipunku to nie worek bez dna. Wybierz przed wyjściem to, co faktycznie ocali ci skórę w sektorze Kurogane.",
-        "Pancerze Kurogane Arms są grube, ale ich chłodzenie broni to żart. Pilnuj własnego przegrzania, bo zostaniesz z gorącym złomem.",
-        "Ostrze plazmowe trzyma kalibrację idealnie, sama je stroiłam. Jak je zarysujesz na tarczy, to sam będziesz je polerował.",
-        "Ta stara stacja metra sypie się szybciej niż tanie implanty Helixy, ale mój warsztat przeżyje nas wszystkich.",
-        "Przerobiłam środkowy wagon na warsztat, bo przynajmniej stalowe burty trzymają wilgoć z dala od elektroniki.",
-        "Tylko nie łaź mi z butami po dachu składu, jak kalibruję emiter — każde drganie widać potem na wiązce."
+        "Podaj klucz. Nie ten. Ten też nie. Dobra, palcami.",
+        "Na hamulcu suwnicy nie siadaj. Trzyma, ale z przyzwyczajenia.",
+        "Daj rękojeść. Kto ci to czyścił, kot?",
+        "Wolan przesuwa fotel w moją stronę. Co noc o kawałek. Narysowałam kredą linię.",
+        "Kawa jest w puszce z napisem „nity”. W puszce „kawa” są nity. Działa tylko na Bajta.",
+        "Trzymaj tu. Mocniej. Jak zacznie parzyć, to znaczy, że działa."
       ],
       "reactions": {
         "firstVisit": [
-          "Widziałam cię na poligonie. Ostrze trzyma łuk równo, więc zanim wyjdziesz na miasto, zajrzyj do stołu i dobierz sprzęt pod siebie.",
-          "Nowa twarz na peronie, a już pół stacji o tobie gada. Zostaw wrażenia na później i sprawdź u mnie ekwipunek przed pierwszym wyjściem."
+          "Ręce z kieszeni, łap drugi koniec. Dobra. Teraz cześć.",
+          "Ty jesteś ten kontener z Hut. Stół masz tutaj. Klucze są policzone."
         ],
         "victory": [
-          "Wróciłeś w jednym kawałku i nawet pancerz ma jeszcze trochę lakieru. Masz jakieś Dane? Stół czeka, możemy odblokować coś cięższego.",
-          "Kurogane pewnie jeszcze liczy rozwalone drony, a ty stoisz tu jak gdyby nigdy nic. Dobra robota, Kurierze — rzucę okiem na twoje ostrze.",
-          "Słyszałam, że wyczyściłeś sektor szybciej, niż Iga łata bezpieczniki. Przynieś łupy do warsztatu, to podkręcimy ci resztę zabawek."
+          "Całe. Znaczy ostrze. Ty też, widzę.",
+          "Połóż, co masz do naprawy, i idź zjeść. W tej kolejności."
         ],
         "death": [
-          "Ledwo cię wnieśli z tunelu, a ja już musiałam prostować ci obudowę emitera. Następnym razem nie testuj twardości ich pancerza własną głową.",
-          "Dobrze, że znów stoisz na nogach, bo sprzęt po tym wypadzie wyglądał jak złom z Niecki. Podkręciłam styki, ale resztę musisz wyćwiczyć sam.",
-          "Chłopaki z patrolu wyciągnęli cię w ostatniej chwili, choć rękojeść była cała osmalona. Weź oddech i sprawdź moduły, zanim ruszysz znów."
+          "Nie gadaj. Rękojeść wezmę, jak przestaniesz ją ściskać.",
+          "Kurwa. Dobra, oddycha. Siadaj na skrzyni. Tej niższej."
         ],
         "afterMission": {
           "m01-maszty": [
@@ -327,6 +325,43 @@
           "lines": [
             "Mam jego podpis przy imieniu. Tym razem na właściwej stronie."
           ]
+        },
+        {
+          "until": "m03-list-przewozowy",
+          "lines": [
+            "Stój. Gdzieś przy twoim bucie leży śrubka, której szukam od wtorku."
+          ]
+        },
+        {
+          "until": "m06-odlewnia",
+          "lines": [
+            "Znowu brakuje dwóch przekaźników. Iga mówi, że to nie ona. Bardzo szybko to mówi."
+          ]
+        },
+        {
+          "until": "m09-brat",
+          "lines": [
+            "Ta kurtka przy drzwiach to Tymona. Nie wieszaj na niej swojej."
+          ]
+        },
+        {
+          "after": "m03-list-przewozowy",
+          "lines": [
+            "Śrubka się znalazła. Kot miał ją w legowisku. Razem z moim szkłem i czterema innymi."
+          ]
+        },
+        {
+          "after": "m06-odlewnia",
+          "lines": [
+            "Przekaźniki Igi suszą się u mnie na grzejniku. Nie przeprosiłam. Naprawiłam jej lutownicę."
+          ]
+        },
+        {
+          "after": "m17-przerwa-w-dostawie",
+          "until": "m20-cisza",
+          "lines": [
+            "Latarnia ma osobny bezpiecznik. Podpisany. Kto go wyjmie, będzie mi to tłumaczył."
+          ]
         }
       ]
     },
@@ -335,28 +370,25 @@
       "name": "Doktor Wolan",
       "role": "Badaczka Rezonansu",
       "lines": [
-        "Kora ruchowa dobrze znosi obciążenie, ale nie forsuj się ponad miarę. W terminalu rozwiniesz nowe ścieżki talentów.",
-        "Jeśli obecna konfiguracja węzłów ci nie służy, zrób darmowy reset w terminalu. Neuroplastyczność pozwala szukać lepszej drogi.",
-        "Przekierowanie Rezonansu do kończyn odblokuje podwójny skok i zwiększy wytrzymałość. Na górze bardzo się to przyda.",
-        "Koalicja poluje na Rezonantów, bo nie potrafi nas w pełni kontrolować. Tutaj, w Iskrze, jesteś wśród swoich.",
-        "Pamiętaj o ukryciu sygnatury implantu przed skanerami. Nawet najlepsi agenci potrzebują chwili na regenerację.",
-        "W serwerowni za południowym peronem mamy najstabilniejsze chłodzenie na całym Węźle Kamienna. Przynajmniej aparatura nie wariuje od wilgoci.",
-        "Zanim podejdziesz do terminala, zajrzyj czasem do wnęki ze ścianą zaginionych za pasażem — przypomina, o kogo tu gramy."
+        "Wstrzymujesz oddech, kiedy mówisz, że nic nie boli. Jedenaście sekund. Poprzednio było osiem.",
+        "Proszę nie siadać na fotelu w mokrym płaszczu. Skóra schnie dwie doby, sprawdziłam.",
+        "Tętno sześćdziesiąt cztery. Po wizycie w barze bywa dziewięćdziesiąt. Nie pytam, co Rudy nalewa.",
+        "Mira zużywa dziennie dwieście gramów cyny i ani jednego „dzień dobry”.",
+        "Śpię cztery godziny. Proszę tak nie patrzeć, w zeszłym miesiącu spałam trzy.",
+        "Tutaj fiolka z krwią, tam sok z buraka. Proszę nie przestawiać. Raz ktoś przestawił."
       ],
       "reactions": {
         "firstVisit": [
-          "Twoje odczyty po ćwiczeniach na poligonie są zaskakująco stabilne. Jeśli chcesz dostroić ścieżki przed pierwszym wyjściem, terminal jest gotowy.",
-          "Witaj w Kamiennej, Kurierze. Zanim wejdziesz w głąb sektorów, poświęć chwilę na kalibrację swoich węzłów — na górze nikt nie da ci na to czasu."
+          "Proszę dłoń. Wewnętrzną stroną. Zimna. Zapiszę i na dziś dam ci spokój.",
+          "Dwie i pół tony zatrzymane w powietrzu. Czy była krew z nosa? To nie egzamin, proszę mówić prawdę."
         ],
         "victory": [
-          "Znakomity wynik, a poziom obciążenia kory mieści się w bezpiecznych granicach. Możemy spokojnie rozwinąć kolejne połączenia w terminalu.",
-          "Wróciłeś z czystą sygnaturą i kompletem odczytów z sektora. Rezonans współpracuje z tobą coraz płynniej, widać to na każdym wykresie.",
-          "Wracasz z akcji spokojny i skoncentrowany, bez śladu rozstrojenia. Takie wypady pokazują, że decyzja o przyjęciu cię do Iskry była słuszna."
+          "Ręka drży dwadzieścia sekund po wysiłku. Poprzednio czterdzieści. Proszę coś zjeść.",
+          "Źrenice równe. Możesz iść. Nie, chwila, jeszcze raz w lewo."
         ],
         "death": [
-          "Spokojnie, już jesteś w kryjówce — zespół wyciągnął cię z sektora, gdy straciłeś przytomność. Układ nerwowy potrzebuje chwili, ale wszystko wraca do normy.",
-          "Przeciążenie po takim starciu potrafi zwalić z nóg, nawet przy silnym Rezonansie. Jeśli czujesz, że obecny układ węzłów cię hamuje, zmień go w terminalu.",
-          "Dobrze, że otworzyłeś oczy. Zofia zajęła się ranami, a ja wyciszyłam skoki napięcia w implancie — nie spiesz się z kolejnym wyjściem."
+          "Cztery minuty bez tętna, według mojego zegarka. Proszę nie wstawać przed siódmą.",
+          "Słyszysz lewym uchem? Dobrze. Prawe wraca zwykle po dobie."
         ],
         "afterMission": {
           "m01-maszty": [
@@ -418,6 +450,32 @@
           "lines": [
             "Buty stoją pod łóżkiem. Pierwszą noc przespał bez budzenia."
           ]
+        },
+        {
+          "until": "m03-list-przewozowy",
+          "lines": [
+            "Pomiar robimy przed jedzeniem. Po rzepie wykres jest nieczytelny."
+          ]
+        },
+        {
+          "until": "m10-archiwum",
+          "lines": [
+            "Zeszyt jest prywatny. Strony są numerowane, więc zobaczę.",
+            "Miałam kiedyś gabinet z oknem na rzekę. Proszę podać drugą rękę."
+          ]
+        },
+        {
+          "after": "m10-archiwum",
+          "lines": [
+            "Zeszyt leży na wierzchu. Kto chce, czyta. Na razie otworzyła go tylko Zofia.",
+            "Strona pierwsza, podpis czytelny. Miałam wtedy bardzo staranne pismo."
+          ]
+        },
+        {
+          "after": "sprawa-kreda",
+          "lines": [
+            "Pani Mira przekroczyła linię. Przyniosła herbatę. Nie zapisałam tego jako naruszenia."
+          ]
         }
       ]
     },
@@ -426,28 +484,25 @@
       "name": "Kapitan Szron",
       "role": "Koordynator operacji",
       "lines": [
-        "Tablica jest aktualna. Wyższy poziom zagrożenia oznacza ostrzejszy ogień, ale i znacznie lepsze nagrody.",
-        "Cel na dziś: sektor Kurogane Arms. Ich Dyrektor Ochrony trzyma tam twardy garnizon, więc nie lekceważ zwiadu.",
-        "Elitarne jednostki niosą Rdzenie. Jeśli masz czysty strzał i zapas energii, zdejmuj je w pierwszej kolejności.",
-        "Przed wejściem na arenę bossa weź oddech i uzupełnij zasoby. Martwy agent nie przyniesie nam żadnych Danych.",
-        "Góra ma kredyty i pancerze, my mamy determinację i wschodni portal na poligon. Rozgrzej się, zanim wyjdziesz w tunel.",
-        "Pod tą kładką na pierwszym peronie mam pełny wgląd w oba tory i wejścia ze skrzydeł. Nikt nie przejdzie przez halę bez meldunku.",
-        "Stara tablica odjazdów z klapkami dobrze służy za tablicę misji, a zegar stacyjny nad nią odlicza nam czas między patrolami."
+        "Trzy wyjścia z sektora. Dwa są na mapie.",
+        "Ktoś powiesił na tablicy kartkę „wtorek: spać”. Szukam sprawcy. Pismo pasuje do jadłospisu.",
+        "Czwarty haczyk jest luźny. Wieszam na nim grafik zmywania. Nikt się nie skarży, jak spadnie.",
+        "Stoję, bo na siedząco zasypiam.",
+        "Paweł zameldował but w wodzie. Kazałem uzupełnić o rozmiar.",
+        "Poprzednią mapę zjadły szczury. Zaczęły od koszar Kurogane, więc nie interweniowałem."
       ],
       "reactions": {
         "firstVisit": [
-          "Poligon masz za sobą, teraz zaczyna się prawdziwa robota. Podejdź do tablicy misji, kiedy będziesz gotowy na pierwszy sektor.",
-          "Dobrze cię widzieć na stanowisku, Kurierze. Iskra nie potrzebuje cudów, tylko chłodnej głowy i sprawnego powrotu z zadaniami."
+          "Nazwisko zostaw dla siebie. Tu masz haczyk. Siódmy, przy krawędzi.",
+          "Kurogane ma cię na liście. Ja mam cię w grafiku. Zmywanie, czwartek."
         ],
         "victory": [
-          "Zadanie wykonane, sektor oczyszczony — tak ma wyglądać każdy wypad. Zgłoś się do Miry z Danymi i szykuj do kolejnego wyjścia.",
-          "Czysta robota. Pokazałeś korporacyjnym, że nawet za ich murami nie mają już pełnej kontroli nad Neo-Rydem.",
-          "Wróciłeś z kompletem i bez zbędnego zamieszania na łączach. Jeśli czujesz się pewnie, następnym razem możemy podnieść poprzeczkę."
+          "Wyszła jedna osoba, wróciła jedna. Rachunek się zgadza.",
+          "Raport może być ustny. Krótszy niż Pawła."
         ],
         "death": [
-          "Zwiad wyciągnął cię spod ognia, zanim zamknęli kwartał. Żadnych wymówek — przeanalizuj, co poszło nie tak, i wróć tam mądrzejszy.",
-          "Zdarza się nawet najlepszym, kiedy sektor zagęści ogień. Najważniejsze, że znów stoisz na peronie i mamy czas na poprawkę.",
-          "Tym razem góra okazała się twardsza, ale nasi ludzie nie zostawiają swoich na betonie. Opatrz rany, przeładuj sprzęt i próbujemy jeszcze raz."
+          "Nieśli cię boczną trasą. Skreśliłem ją, jest już spalona. Znajdę inną.",
+          "Zdjąłem twoją kartkę z haczyka. Zaraz powieszę z powrotem. Procedura."
         ],
         "afterMission": {
           "m01-maszty": [
@@ -505,28 +560,25 @@
       "name": "Bajt",
       "role": "Haker",
       "lines": [
-        "Siedzę na nasłuchu szyfrów Koalicji. Orbis Grid znowu łata swoje firewalle taśmą klejącą, żenada na łączach.",
-        "Ruch w nasłuchu: w sektorze latają drony zwiadowcze i siedzą snajperzy. Nie stój w miejscu, bo cię namierzą w sekundę.",
-        "Zgarniasz Kredyty podczas akcji? Wydawaj je w sklepie po drodze, w sieci po śmierci i tak przepadną.",
-        "Przechwyciłem pingi od Helixy Dynamics — znowu testują jakieś stymulanty na ochronie Kurogane. Dobrze wiedzieć, nie?",
-        "Mam czysty kanał na twój komunikator, zero szumów. Jak tylko złamię kolejny węzeł Orbisu, zrzucę ci dane na HUD.",
-        "Te szafy w serwerowni pamiętają jeszcze czasy, gdy przez Kamienną jeździły pociągi ekspresowe. Trochę nowego krzemu i gryzą szyfry Orbisu jak złoto.",
-        "Puściłem światłowód z serwerowni po wysokiej kładce prosto do dyspozytorni Leny — zero strat na sygnale przez całą halę."
+        "Orbis przysłał mi ankietę po włamaniu. Dałem cztery gwiazdki. Za wolno odpowiadali.",
+        "Ten wentylator gra fis. Lena mówi, że ges. Nie rozmawialiśmy przez to dwa dni.",
+        "W ich kadrach figuruję jako ekspres do kawy. Dwa razy mieli mnie serwisować.",
+        "Nie stawiaj tam kubka, to osiem miesięcy nagrań z Bulwaru. Dobra, stawiaj. I tak jest ciepłe.",
+        "Zjadłem coś z puszki bez etykiety. Było słodkie. Albo to był smar.",
+        "Kiedyś siedziałem po drugiej stronie tych kamer. Nie, nie opowiem. Podaj ten szary kabel."
       ],
       "reactions": {
         "firstVisit": [
-          "Widziałem twoje logi z poligonu, całkiem zgrabny czas reakcji. Jak wejdziesz do sektora, wrzucę ci na HUD świeże znaczniki z nasłuchu.",
-          "Łącze z twoim komunikatorem już śmiga bez opóźnień. Zanim ruszysz pierwszy raz w miasto, pamiętaj tylko nie stać na otwartej linii ognia."
+          "Ty jesteś ten kontener. Znaczy ta osoba od... Widziałem nagranie. Skasowałem. Siadaj.",
+          "Cześć, Bajt, nie dotykaj niebieskiego. Ani szarego. Krzesło jest okej."
         ],
         "victory": [
-          "Ale im namieszałeś w logach Kurogane! Na ich kanale alarmowym połowa patroli dalej szuka ducha, a ty już pijesz herbatę w metrze.",
-          "Piękny przebieg, zero śladu na głównych węzłach Orbisu. Takie pakiety z akcji to ja mogę dekodować do rana.",
-          "Widziałem na telemetrii, jak złożyłeś ich garnizon bez zadyszki. Zanieś Dane do warsztatu i możemy planować kolejny rajd."
+          "Miałem cię na trzech kamerach, czwartą zasłonił gołąb. Kurwa, co za gołąb.",
+          "Mam to nagrane. Chcesz kopię? Nie? Ja bym chciał."
         ],
         "death": [
-          "Gdy twój sygnał nagle zjechał do zera, prawie wysłałem tu pół peronu z noszami. Dobrze, że patrol zdążył zgarnąć cię z ulicy przed skanerami.",
-          "Auć, ten wykres tętna na moim ekranie wyglądał paskudnie. Przynajmniej odzyskaliśmy cię z sektora, a sieć szybko zapomni o całym zamieszaniu.",
-          "Zostawiłeś w sektorze wszystkie Kredyty z akcji, ale ważniejsze, że sam wróciłeś pod ziemię. Zresetuję ci kanał i lecimy dalej, jak dojdziesz do siebie."
+          "Kanał siadł i przez minutę miałem sam szum, więc... nic. Dobrze, że jesteś. Idę do kabli.",
+          "Nie odsłuchuj logów z dzisiaj. Strasznie tam klnę."
         ],
         "afterMission": {
           "m01-maszty": [
@@ -607,6 +659,12 @@
           "lines": [
             "Kartka z numerami leży u Wolan. A dysk? W pudełku. Bez sieci."
           ]
+        },
+        {
+          "until": "m16-sala-monitorow",
+          "lines": [
+            "Nie śpię, bo... dobra, nieważne. Ktoś mi odpisuje. Od nich. Z przecinkami."
+          ]
         }
       ]
     },
@@ -615,37 +673,36 @@
       "name": "Stary Tomasz",
       "role": "Weteran",
       "lines": [
-        "Pamiętam Neo-Ryd, zanim korporacje odcięły nam niebo. Dziś na dole grzeje tylko ta beczka i wspomnienia.",
-        "Ostrze plazmowe to nie tylko broń do ataku, młody. Dobrze wyczute parowanie odbije nawet salwę prosto w strzelca.",
-        "Nigdy nie walcz w otwartym polu, kiedy mają przewagę ognia. Szukaj osłon, bo nawet najlepszy pancerz ma swoje granice.",
-        "Widziałem, jak powstawała Iskra z garstki uciekinierów z górnych poziomów. Nie zmarnuj tego, co tu zbudowaliśmy.",
-        "Usiądź na chwilę przy ogniu, jeśli ręce ci drżą. W tym mieście nawet weterani muszą czasem odłożyć ostrze.",
-        "W pasażu kiosków przy „Ostatnim Kursie” nie ciągnie tak od zalanego toru jak na otwartej hali.",
-        "Czasem podchodzę pod szyb starych schodów ruchomych i patrzę przez kratę na deszcz. Dobrze wiedzieć, że nad Kamienną wciąż jest niebo."
+        "...i wtedy mówię mu, że beczka jest pusta. A nie była. Siadaj, początek opowiem później.",
+        "Piszę kronikę, zeszyt leży w tym wagonie, co wisi przy kładce. Zajrzyj. Ciebie też zapisałem.",
+        "Tę beczkę toczyłem z Hut całą noc. Pod koniec sprawdziłem. Była pełna.",
+        "Na tym stołku siedział Piotr. Siadaj, siadaj. Niech się nie kurzy.",
+        "Herbaty? Mów, jak było po drodze. Stary już nigdzie nie chodzi, to chociaż posłucha.",
+        "Ktoś na górze wie, że tu jesteś? Rodzina, sąsiadka? Pytam, bo potem stoją przy oknie i czekają.",
+        "Rudy dolewa mi wody do herbaty i mówi, że mocna szkodzi na serce. Co on wie o moim sercu.",
+        "Pierwszej zimy było nas siedmioro i jedna łyżka. Łyżkę mam do dziś."
       ],
       "reactions": {
         "firstVisit": [
-          "Słyszałem trzask ostrza na poligonie, młody — masz pewną rękę. Zanim wyjdziesz na deszcz, ogrzej dłonie przy beczce i nie spiesz się pod lufy.",
-          "Pierwszy wypad pamięta się najdłużej, więc nie noś na plecach całego miasta. Zrób swoje i wróć przed zmianą warty."
+          "Usiądź najpierw. Herbata jest ciepła. Reszta poczeka do rana.",
+          "Rękawy do ognia. Potem powiesz staremu, skąd cię przywiało."
         ],
         "victory": [
-          "Wiedziałem po oczach, że wrócisz o własnych siłach. Usiądź przy ogniu na minutę, zanim znów zaczną cię ciągnąć po tunelach.",
-          "Dobra robota, młody. Od dawna nikt nie utarł nosa ochronie Kurogane tak czysto, żeby aż w Iskrze zrobiło się cieplej.",
-          "Przyniosłeś z góry coś więcej niż Dane — przyniosłeś nam jeszcze jeden spokojny wieczór na peronie. Szanuj ten ogień, bo sam wiesz, jak łatwo gaśnie."
+          "Słyszałem już. Ale opowiedz jeszcze raz, Rudy przekręcił środek.",
+          "Dołożyłem, jak usłyszałem kroki. Twoje poznaję, lewa noga cięższa."
         ],
         "death": [
-          "Spokojnie, młody, jesteś już przy beczce. Chłopaki wyciągnęli cię z zaułka całego w sadzy, ale najważniejsze, że znów oddychasz tutejszym powietrzem.",
-          "Każdy, kto walczył z korporacją, zaliczył kiedyś twarde lądowanie na mokrym asfalcie. Dobrze, że nasi byli blisko i nie dali ci tam zostać.",
-          "Nie patrz tak na swoje ręce, każdemu czasem zabraknie sekundy. Odpocznij przy ogniu, a jutro znów przypomnisz im, dlaczego boją się ciemności."
+          "Posiedź. Nie musisz nic mówić. Ja kiedyś nie mówiłem trzy dni.",
+          "Trzymaj kubek w obu rękach. Wyleje się, trudno."
         ],
         "afterMission": {
           "m01-maszty": [
-            "Patrole poszły tam, gdzie wygodnie, jak mówiłem. Siadaj przy ogniu, zmarzniesz.",
-            "Spalona latarnia, suchy zaułek, właz przy murze. Ścieżka się zgadzała. Osusz się, młody."
+            "Spalona latarnia, suchy zaułek, właz przy murze. Zgadzało się? No. Osusz rękawy.",
+            "Trzy maszty. Rano ktoś na górze dostanie za to burę. Herbaty?"
           ],
           "m06-odlewnia": [
-            "Nie cieszę się, młody. Człowiek, który trzymał dzielnicę w garści, nie ginie bez echa. Siadaj przy ogniu.",
-            "Brandt... Znałem to nazwisko, wszyscy znali. Dobrze, że Szron stoi przy tablicy, a nie przy ogniu. Wolałbym, żeby jeszcze na mnie nie patrzył."
+            "Człowiek trzymał dzielnicę w garści piętnaście lat i już go nie ma. Siadaj. Muszę pomyśleć.",
+            "Brandt... Wszyscy znali to nazwisko. Dobrze, że Szron stoi przy tablicy, a nie tutaj."
           ]
         }
       },
@@ -663,43 +720,101 @@
       "name": "Hela",
       "role": "Kucharka",
       "lines": [
-        "Usiądź jak człowiek, Kurierze, na stojąco bulion nie pójdzie ci w nogi. Kuba znów przytargał z targu więcej rzepy niż makaronu, ale głodny nie wyjdziesz.",
-        "Wszyscy gonią za Danymi, a zapominają zjeść coś ciepłego. Zanim ruszysz na akcję, zajrzyj do tunelu na poligon — tam przynajmniej nie strzelają na ostro.",
-        "Przy wyższym poziomie zagrożenia w sektorze Kurogane robi się gęsto, więc nie zgrywaj bohatera na pusty brzuch. Nagrody nic ci nie dadzą, jak nie wrócisz.",
-        "Niech no tylko Szron znowu powie, że nie ma czasu na miskę. Dziewięć lat w podziemiu, a chudy jak przewód od pompy.",
-        "Ten dawny bufet za północnym peronem ma najlepsze wyciągi na całym Węźle Kamienna. Przynajmniej para z kotłów nie idzie na korytarz służbowy.",
-        "Kuba marudzi, że z hali biletowej przez pomosty ma daleko z workami, ale jak nalewam gulasz, to pierwszy podstawia miskę."
+        "Miska albo ręce z lady. Ladę myłam.",
+        "Bajt znowu oddał łyżkę z lutowiem. Ósma. Niedługo będziemy jeść śrubokrętem.",
+        "Kapitanowi zanoszę pod tablicę. Do stołu nie przyjdzie, bo stół nie ma haczyków.",
+        "Solniczkę przykręciłam do blatu. Spytaj Marka czemu.",
+        "Schodzę przed szóstą, a tu zawsze ktoś już stoi i patrzy na zegarek. Czego oni chcą?",
+        "Olek je na stojąco. Jeszcze chwila i będę mu lać prosto do buta."
       ],
       "reactions": {
         "firstVisit": [
-          "Zanim w ogóle wystawisz nos poza tunel, zjedz porządną miskę kaszy z gulaszem. Na pusty żołądek nawet najlepszy refleks z poligonu nic nie znaczy."
+          "Skóra i kości. Siadaj. Nie pytałam, czy głód jest. Powiedziałam: siadaj.",
+          "Zupa jest, chleba nie ma. Miskę oddaje się umytą, więcej regulaminu nie mamy."
         ],
         "victory": [
-          "No nareszcie wróciłeś cały i głodny! Zostawiłam dla ciebie podwójną porcję gorącego makaronu w garnku, siadaj od razu do stołu.",
-          "Słyszałam, że ładnie pogoniłeś tych z góry, więc dzisiaj dorzucam do bulionu ekstra kawałek suszonego mięsa. Zasłużyłeś na ciepły posiłek."
+          "Buty! Dopiero co zamiotłam. No już, właź, bo stygnie.",
+          "Zostawiłam ci z dna, gdzie gęste. Olkowi ani słowa."
         ],
         "death": [
-          "Jak tylko wnieśli cię z sektora, od razu nastawiłam mocny wywar na kościach. Zjedz choć pół miski na spokojnie, to szybciej staniesz na nogi.",
-          "Koniec zgrywania twardziela bez obiadu, Kurierze. Masz tu ciepły chleb i gorącą zupę — zanim ruszysz znów, musisz odzyskać trochę sił."
+          "Bulion. Małymi łykami. Jak wróci, naleję drugi raz, mam czas.",
+          "Najpierw miska. Nakrzyczę na ciebie potem."
         ],
         "afterMission": {
           "m06-odlewnia": [
-            "Szron nie zjadł dziś nic, a ja nie nalewam na siłę. Zostawiłam miskę przy tablicy, niech stygnie. Ty siadaj i jedz."
+            "Szron nie zjadł dziś nic, a ja nie nalewam na siłę. Zostawiłam miskę przy tablicy. Ty siadaj i jedz."
           ]
         }
-      }
+      },
+      "campaignLines": [
+        {
+          "until": "m03-list-przewozowy",
+          "lines": [
+            "Rzepa. Nie patrz tak, Kuba komuś pożyczył i oddają nam w rzepie.",
+            "Czwarty tydzień. Była zupa z rzepy, placki z rzepy, a w niedzielę rzepa udawała jabłko."
+          ]
+        },
+        {
+          "after": "m03-list-przewozowy",
+          "lines": [
+            "Kasza. Dwieście kilo ze stemplem portu. Nie pytam, czyja była. Dokładka?",
+            "Tydzień bez rzepy, a oni już marudzą, że kasza. Mam jeszcze jeden worek rzepy, jakby co."
+          ]
+        },
+        {
+          "after": "m14-palacz",
+          "lines": ["Nalałam o jedną miskę za dużo. Zjedz, nie będę wylewać."]
+        },
+        {
+          "after": "sprawa-miska",
+          "lines": [
+            "Olek przyniósł miskę. Osobiście, umytą, i stał przy ladzie całe osiem sekund."
+          ]
+        }
+      ]
     },
     {
       "id": "jarek",
       "name": "Jarek",
       "role": "Monter sieci",
       "lines": [
-        "Słyszałeś? Orbis zmienił szyfry na kamerach przy estakadzie, a trzy ulice dalej wciąż lecą po starym kablu. Ludzie gadają, że sam Szron cię tu przyprowadził.",
-        "Podpinam się pod magistrale Orbisu między trzecią a czwartą w nocy, jak pół Niecki śpi. Wtedy nawet ich algorytmy nie widzą, że ktoś im podbiera pasmo.",
-        "Podobno na rampie w Hutach zatrzymano kontener gołymi myślami — tak przynajmniej plotkują na targu pod estakadą. Tylko cicho, przy Szronie nic nie mówiłem.",
-        "Ewa mówi, że za dużo gadam, ale ktoś w tej dziurze musi wiedzieć, co się dzieje na powierzchni. Od niej wyciągniesz dwa słowa na zmianę i koniec.",
-        "Przeciągnąłem nowe skrętki wzdłuż górnej galerii nad peronem. Pięć i pół metra nad ziemią nikt mi przynajmniej nie depcze po złączkach.",
-        "Lubię czasem wejść po drabinie na dach wagonu i popatrzeć z góry na oba perony. Z takiej perspektywy Węzeł Kamienna wygląda jak podziemne miasto."
+        "Nie ode mnie to masz. Na kanale jest niedźwiedź.",
+        "Dobra, niedźwiedzia wymyśliłem. We wtorek. W czwartek wrócił do mnie z opisem futra.",
+        "To miejsce jest zajęte. Znaczy wolne. Dla Ewy. Znaczy siadaj, siadaj obok.",
+        "Wpiąłem się wczoraj w kabel i słyszałem dwóch techników Orbisu. Gadali o zupie. Jedenaście minut.",
+        "Wiesia widziała pociąg bez świateł. Wiesia! Ona nie zmyśla, od zmyślania jestem ja."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "Krążą o tobie trzy wersje. W najlepszej trzymasz tramwaj. Jedną ręką."
+        ],
+        "victory": [
+          "Nic nie mów. Najpierw ja opowiem, jak było, a ty powiesz, co się zgadza.",
+          "Podobno mur w sektorze przewrócił się od samego patrzenia. Wymyśliłem to przed chwilą. Może być?"
+        ],
+        "death": [
+          "Wszystkim powiedziałem, że było ich czternastu. Nie poprawiaj."
+        ]
+      },
+      "campaignLines": [
+        {
+          "until": "m03-list-przewozowy",
+          "lines": [
+            "Podobno Rudy pędzi z rzepy. Podobno od tego poprawia się słuch."
+          ]
+        },
+        {
+          "after": "m02-punkt-kontrolny",
+          "lines": [
+            "Kurogane wysłało patrol na niedźwiedzia. Sześciu ludzi. Ewa miała przez to wolny cały zachodni brzeg."
+          ]
+        },
+        {
+          "after": "m11-nadajnik",
+          "lines": [
+            "Podmienili nam nagranie w pół godziny. Ja na porządną plotkę potrzebuję dwóch dni."
+          ]
+        }
       ]
     },
     {
@@ -707,12 +822,28 @@
       "name": "Ewa",
       "role": "Zwiadowczyni",
       "lines": [
-        "Jarek myśli, że z kradzionego kabla widać wszystko, a potem dziwi się, że na estakadzie stoją nowe maszty Kurogane. Wyjdź na górę w deszcz, to pogadamy.",
-        "Drony lecą teraz w parach nad kanałem i co cztery minuty zawracają przy starym szyldzie Helixy. Przynajmniej są punktualne, w przeciwieństwie do naszej kawy.",
-        "Wróciłam godzinę temu, buty jeszcze chlupią wodą z Niecki. Jak chcesz wiedzieć, gdzie nie wchodzić, to pytaj krótko, bo oczy same mi się zamykają.",
-        "Mówią o tobie „nowy od kontenera”, jakbyś był atrakcją z Bulwaru. Dla mnie liczy się tylko to, czy umiesz patrzeć pod nogi, jak wyjdziesz na powierzchnię.",
-        "Jak wracam przemoczona z patrolu, od razu idę do wagonu-sypialni na końcu składu. Tam przynajmniej nikt nie świeci latarką po oczach.",
-        "Z wysokiej kładki nad torami dobrze widać, kto kręci się przy zachodniej barykadzie, a kto schodzi do bufetu Heli."
+        "Zachodni brzeg. Glina. But zostanie, noga wyjdzie.",
+        "Jarek zawsze zajmuje mi miejsce. Mówi, że przypadkiem. Od września.",
+        "Jak pada od wschodu, drony lecą nisko. Dziś pada od wschodu.",
+        "Spałam na dachu pralni. Ciepły komin. Nie mów Zofii.",
+        "W Hutach psy szczekają po dwa. Jak szczeka jeden, ktoś tam stoi.",
+        "Masz kamyk w lewym bucie. Słychać."
+      ],
+      "reactions": {
+        "firstVisit": ["Stawiasz pięty. Słychać cię od straganów."],
+        "victory": [
+          "Lewy rękaw mokry, prawy suchy. Czyli powrót kanałem. Dobrze.",
+          "Nikt za tobą nie idzie. Sprawdziłam do drugiego zejścia."
+        ],
+        "death": ["Wróciłam po twoją rękawicę. Leży przy piecu."]
+      },
+      "campaignLines": [
+        {
+          "after": "m12-sluza",
+          "lines": [
+            "Przy śluzie zostawiłam ślady o dwa numery większe. Buty od Feliksa. Niech szukają kogoś wysokiego."
+          ]
+        }
       ]
     },
     {
@@ -720,13 +851,29 @@
       "name": "Lena",
       "role": "Radio Iskry",
       "lines": [
-        "Dobrze cię widzieć, Kurierze. Nocą w Niecce ludzie słyszą tylko szum pomp i propagandę Orbisu, więc puszczam im w eter choć kilka minut prawdziwego głosu.",
-        "Nadajemy krótko, z ruchomego przekaźnika pod estakadą, żeby wozy nasłuchowe Kurogane nie zdążyły namierzyć sygnału. Trzy minuty prawdy i znikamy w eterze.",
-        "Ludzie w zalewowych kwartałach nie chcą wielkich haseł. Wystarczy im usłyszeć w odbiorniku, że ktoś na dole jeszcze walczy i nie sprzedał się Koalicji.",
-        "Jak wrócisz z górnych sektorów, daj znać, co mówią na ulicy. Dobry głos w nocy niesie dalej niż najlepsze szyfry Bajta.",
-        "W tej dawnej dyspozytorni za korytarzem służbowym zostały jeszcze oryginalne pulpity nastawcze. Przerobiłam je na konsoletę Radia Iskry.",
-        "Przez szybę dyspozytorni nie słychać hałasu z hali peronowej, tylko ciche buczenie generatora Igi za ścianą."
+        "Ciii. Dwanaście sekund do wejścia. ...Nie, dziesięć minut. Źle spojrzałam.",
+        "Na górze słucha mnie czterdzieści osób. Albo jedna na czterdziestu radiach.",
+        "Jak milczę dłużej niż trzy sekundy, ludzie myślą, że nas wzięli. Więc gadam.",
+        "Bajt chrapie w rytmie. Raz puściłam to jako przerywnik. Przyszły dwa listy.",
+        "Mikrofon jest z kasy biletowej, trzeba się schylać. Dlatego brzmię, jakbym się przyznawała."
       ],
+      "reactions": {
+        "firstVisit": [
+          "Masz dobry głos? Nie odpowiadaj, mam słuchawki. Machnij."
+        ],
+        "victory": [
+          "Powiem na antenie, że ktoś dziś wrócił do domu. Bez szczegółów. Może być?",
+          "Słuchacze pytają, co to był za huk. Powiedziałam, że remont."
+        ],
+        "death": [
+          "Szukali cię długo, więc puściłam walca trzy razy z rzędu. Nikt nie dzwonił z pretensjami."
+        ],
+        "afterMission": {
+          "z06-przed-switem": [
+            "Zostawiłam magnetofon przy lampie. Na pudełku jest jego pismo."
+          ]
+        }
+      },
       "campaignLines": [
         {
           "after": "m11-nadajnik",
@@ -739,53 +886,129 @@
           "lines": [
             "Zostawiłam magnetofon przy lampie. Na pudełku jest jego pismo."
           ]
-        }
-      ],
-      "reactions": {
-        "afterMission": {
-          "z06-przed-switem": [
-            "Zostawiłam magnetofon przy lampie. Na pudełku jest jego pismo."
+        },
+        {
+          "until": "m01-maszty",
+          "lines": [
+            "Pan Henryk z dziesiątego piętra co noc prosił o tego samego walca. Od dziewięciu dni nie dzwoni."
+          ]
+        },
+        {
+          "until": "m03-list-przewozowy",
+          "lines": [
+            "Zamykaj drzwi na klamkę. Wczoraj poszła na antenie kłótnia o rzepę. Całe cztery minuty."
+          ]
+        },
+        {
+          "after": "m01-maszty",
+          "lines": [
+            "Pan Henryk zadzwonił. Maszty siedziały mu na linii. Nagadał mi, że puszczam za cicho."
+          ]
+        },
+        {
+          "after": "m17-przerwa-w-dostawie",
+          "until": "m20-cisza",
+          "lines": [
+            "Pan Henryk słucha teraz na baterie. Puszczam mu krótszą wersję, żeby starczyło."
+          ]
+        },
+        {
+          "after": "sprawa-walc",
+          "lines": [
+            "Napisali z dziesiątego piętra, że tańczyli przy zlewie. Puszczam im walca co noc o drugiej."
           ]
         }
-      }
+      ]
     },
     {
       "id": "zofia",
       "name": "Zofia",
       "role": "Sanitariuszka",
       "lines": [
-        "Pokaż ręce, zanim usiądziesz. W przychodniach Helixy łatają ludzi tak, by po miesiącu wrócili po kolejną dawkę — u mnie masz czysty bandaż i święty spokój.",
-        "Nie lubię wyciągać odłamków po postrzale snajpera. Jak zobaczysz na sobie czerwony promień lasera, masz ułamek sekundy na unik albo blok.",
-        "W sektorze nie ma miejsca na wahanie — gdy wróg chwieje się po ciosie, dobij go z bliska, zanim to ja będę musiała zszywać ciebie.",
-        "Wilgoć w Kamiennej nie służy nikomu, zwłaszcza starszym jak Teo. Dobrze, że Tomasz pilnuje ognia w pasażu, bo bez tego połowa stacji dawno by się rozłożyła.",
-        "Urządziłam punkt opatrunkowy w dawnych szatniach za północnym peronem — prycze za zasłonami dają rannym choć trochę spokoju.",
-        "Przez to kapanie ze sklepienia nad południowym torem ciągle brakuje mi suchych koców w kwaterach."
+        "Pokaż rękę. Drugą. Tę, którą chowasz.",
+        "Ten bandaż był prany osiem razy. Łucja wyszywa na nim kreski, żebym wiedziała.",
+        "Witek mówi, że kolano go nie boli. Mówi to, trzymając się ściany.",
+        "Mam nić czarną i zieloną. Zielona ładniejsza, czarna trzyma. Wybierz teraz, póki nie boli.",
+        "Gorączkę mierzę ręką. Termometr ma Wolan i wydaje go na podpis.",
+        "Kto krzyczy, ten poczeka. Do cichych idę najpierw.",
+        "Fotel jest z siedemnastki. Wyjeździł dwadzieścia lat i żadnego zastrzyku się nie bał.",
+        "Ten z pierwszej pryczy pyta, kiedy wyjdzie. Mówię: jak przestanie pytać przez sen."
       ],
       "reactions": {
         "firstVisit": [
-          "Świetnie się składa, że rzuciłam okiem na twoje dłonie przed pierwszym wyjściem. Mam zapas czystych bandaży, ale wolałabym nie testować ich dzisiaj na tobie."
+          "Od dziś twoją kartę prowadzę ja. Na razie jest pusta. Postaraj się.",
+          "Szczepienia? Uczulenia? Dobra, i tak mamy tylko spirytus."
         ],
         "victory": [
-          "Widzę, że tym razem obeszło się bez głębszych zadrapań. Oby więcej takich powrotów, bo moje zapasy gazy wcale nie rosną na torach.",
-          "Tętno masz równe i nie ciągniesz lewej nogi — to najlepszy raport medyczny, jaki mogłam dostać po akcji. Tak trzymaj."
+          "Obejdź mnie dookoła. Jeszcze raz. Dobra, możesz iść się chwalić.",
+          "Nic nie cieknie? To mi nie zajmuj łóżka."
         ],
         "death": [
-          "Nie szarp ramieniem, dopiero co zszyłam rozcięcie i zmieniłam opatrunek. Gdyby patrol nie zdążył na czas, leżałbyś pod ich lampami znacznie dłużej.",
-          "Zmyłam ci z twarzy pół kanału i przewinęłam żebra ciasnym bandażem. Przez następną godzinę siedzisz spokojnie, aż żel pod opatrunkiem przestanie piec."
+          "Dwa żebra, łuk brwiowy i to, co mówisz przez sen. Z żebrami sobie poradzę.",
+          "Leż. Łóżko już po tobie ciepłe, nikt go nie weźmie."
         ]
-      }
+      },
+      "campaignLines": [
+        {
+          "until": "m07-nocny-dyzur",
+          "lines": [
+            "Olek znowu przyniósł list. Połóż tam, pod resztą. Nie, nie otwieram."
+          ]
+        },
+        {
+          "after": "m07-nocny-dyzur",
+          "lines": [
+            "Otworzyłam te listy. Koleżanka z przychodni pyta, czy u nas też ludzie budzą się z cudzymi snami."
+          ]
+        },
+        {
+          "after": "m13-kamerton",
+          "lines": [
+            "Dwanaście prycz i jedna ja. Bogna uczy się robić zastrzyki. Na razie na rękawie kurtki."
+          ]
+        }
+      ]
     },
     {
       "id": "teo",
       "name": "Teo",
       "role": "Były motorniczy",
       "lines": [
-        "Trzydzieści lat temu wjeżdżałem tu składem punktualnie o szóstej rano. Zanim woda zalała dolny poziom Niecki, peron drugi pachniał ozonem i smarem, nie pleśnią.",
-        "Tunele za Kamienną biegną pod całym miastem, choć połowę zawalono. Jak zgaśnie światło, po samym echu poznasz, czy idziesz w stronę rzeki, czy pod fabryki.",
-        "Młodzi myślą, że ta stacja zawsze była kryjówką. A ja pamiętam, jak ludzie biegli tędy do pracy w Hutach, zanim korporacje postawiły mury i bramki.",
-        "Zofia znowu krzyczy, że siedzę w przeciągu, ale człowiek po tylu latach w kabinie nie umie wysiedzieć w kącie. Przynajmniej tu na dole nie słychać dronów.",
-        "Ten martwy skład na północnym torze to moja stara seria. W ostatnim wagonie zrobili teraz sypialnię, ale w kabinie wciąż zostały moje rysy na pulpicie.",
-        "W labiryncie dawnych szatni za zasłonami jest całkiem cicho, choć czasem brakuje mi widoku na semafory w tunelu."
+        "Szósta zero dwie. Powinna być szósta. Do dziś wiem, kto przytrzymał drzwi.",
+        "Skład 4407, ten tutaj. Trzecie drzwi zacinają się od nowości. Trzeba je lekko unieść.",
+        "Zegarek oddałem Markowi. Nie szkodzi. Jest trzynaście po.",
+        "Dwadzieścia lat bez kursu, a o piątej czterdzieści i tak szukam czapki.",
+        "Siedzę tu, bo tutaj był znak „czoło pociągu”. Kolana mam równo z kreską.",
+        "Kazali zdać klucze, to zdałem. Nikt nie spytał, czy wszystkie."
+      ],
+      "reactions": {
+        "firstVisit": ["Godzina przybycia? Nieważne, zapamiętałem."],
+        "victory": [
+          "Siedem minut przed czasem. Kiedyś trzeba by odczekać pod semaforem."
+        ],
+        "death": [
+          "Opóźnienie. Zdarza się. Irena cię zapowiedziała, więc musi być przyjazd."
+        ]
+      },
+      "campaignLines": [
+        {
+          "after": "m04-ladunek-klasy-k",
+          "lines": [
+            "Lokomotywa w dwie osoby i bez hamulca. Mira mi narysowała. Nic nie powiem. Pięknie."
+          ]
+        },
+        {
+          "after": "m15-kamienna",
+          "lines": [
+            "Skład 4407 ma mokrą podłogę. Pierwszy raz, odkąd wyjechał z fabryki. Przetarłem."
+          ]
+        },
+        {
+          "after": "m13-kamerton",
+          "lines": [
+            "Stałem do tej szyby dwie godziny i dwie minuty. O te dwie proszę nie pytać."
+          ]
+        }
       ]
     },
     {
@@ -793,21 +1016,28 @@
       "name": "Iga",
       "role": "Elektryczka",
       "lines": [
-        "Nie depcz po tym kablu, jeszcze nie zaizolowałam mostka. Ciągniemy lewy prąd z podstacji Kurogane — jak światło mrugnie, to znaczy, że grzebią w sieci.",
-        "Mira zabrała mi z rozdzielni ostatnie sprawne przekaźniki do swojego warsztatu. Ładnie to tak okradać koleżankę, która pilnuje, żeby pompy nie stanęły?",
-        "Jak pompy w szybie staną na dwie godziny, woda z południowego toru wejdzie nam na peron. Ale według Miry ważniejsze jest przecież strojenie jej spawarki.",
-        "Stara instalacja metra pamięta lepsze czasy niż połowa sprzętu na powierzchni. Trzeba tylko wiedzieć, w którą puszkę kopnąć, a którą obejść z daleka.",
-        "Generator w rozdzielni na północnym skrzydle mruczy dziś wyjątkowo równo. Jak nikt nie podłączy na lewo grzejnika, dociągniemy bez awarii do rana.",
-        "Muszę znów wejść na górną galerię i wymienić oprawy nad peronem, zanim połowa hali pod piętnastometrowym sklepieniem utonie w półmroku."
+        "Ten kabel jest pod prądem. Tamten chyba też. Idź środkiem.",
+        "No już, już, malutka. Nie do ciebie mówię, do pompy.",
+        "W wodzie pstryka zawór zwrotny. Od lat. Powiedziałam dzieciakom, że to nic. Teraz boją się bardziej.",
+        "Prąd bierzemy z podstacji Kurogane. Płacą za niego terminowo, nie mam uwag.",
+        "Lewa pompa to Basia. Prawa nie ma imienia, bo mnie kopnęła.",
+        "Nie krzycz przy rozdzielni. Jej nie szkodzi. Mnie szkodzi."
       ],
       "reactions": {
+        "firstVisit": ["Stań na gumie. Na gumie! Dobra. Cześć."],
+        "victory": [
+          "Dwudziesta druga czternaście, spadek o osiem procent. To twoje? Następnym razem uprzedź."
+        ],
+        "death": [
+          "Stanęła pompa i stanęło serce, w tej samej minucie. Pompa ruszyła pierwsza."
+        ],
         "afterMission": {
-          "m01-maszty": [
-            "Przy trzecim wybuchu stanęła pompa w dolnym szybie, na minutę. Ruszyła. Nie dziękuj, kopnęłam ją.",
-            "Światło mrugnęło trzy razy, jak maszty szły w powietrze. Wiedziałam, że to Niecka, nie ja."
-          ],
           "z01-lewy-prad": [
             "Słyszysz obie pompy? Wczoraj o tej porze jedną musiałam już wyłączać."
+          ],
+          "m01-maszty": [
+            "Przy trzecim wybuchu stanęła pompa, na całą minutę. Nie dziękuj, kopnęłam ją.",
+            "Światło mrugnęło trzy razy. Wiedziałam, że to Niecka, a nie moje złącze. Prawie wiedziałam."
           ]
         }
       },
@@ -823,6 +1053,18 @@
           "lines": [
             "Słyszysz obie pompy? Wczoraj o tej porze jedną musiałam już wyłączać."
           ]
+        },
+        {
+          "until": "m06-odlewnia",
+          "lines": [
+            "Mira bierze moje przekaźniki. Zamknęłam szafkę na kłódkę. Kłódka też zniknęła."
+          ]
+        },
+        {
+          "after": "m06-odlewnia",
+          "lines": [
+            "Dwanaście przekaźników na sznurku pod kładką. Na każdym kredą „bilet”. To nie Mira. Nie chcę o tym mówić."
+          ]
         }
       ]
     },
@@ -831,12 +1073,31 @@
       "name": "Marek",
       "role": "Handlarz",
       "lines": [
-        "W hali biletowej nic nie ma za darmo — części za baterie, baterie za filtry, wszystko ma cenę. Nawet cisza, którą przy zachodniej barykadzie trzyma Grzesiek.",
-        "Jeśli zbierasz Dane i Rdzenie z akcji, zajrzyj do wagonu Miry. Odblokujesz tam nie tylko nowe bronie i moce, ale też dodatkowe sloty na ekwipunek.",
-        "Do każdej broni palnej wkręcisz trzy moduły — od Rykoszetu i Przebicia po Podpalenie czy Nadprzewodnik. Dobry moduł zmienia pistolet w poważny argument.",
-        "Na targu pod estakadami coraz trudniej o nieskażone leki spoza obiegu Helixy. Jak ktoś pyta o pochodzenie towaru, to znaczy, że nie stać go na resztę.",
-        "Rozłożyłem kram między bramkami a kasami za drugim peronem. Solidne okienka, tylko w jednej kasie zadomowił się Węgielek i nie daje postawić tam skrzynek.",
-        "Przez kratę nad zasypanymi schodami ruchomymi wpada deszcz i światło z ulicy, ale przynajmniej pod naszymi kasami zawsze jest sucho."
+        "Lampa cztery pięćdziesiąt, minus rysa, plus to, że pytasz przed snem. Pięć.",
+        "Ten zegarek nie jest na sprzedaż. Znaczy jest. Za dziewięćset.",
+        "Wczoraj ktoś wyłożył dziewięćset za zegarek. Od rana kosztuje tysiąc dwieście.",
+        "Nakręcam go co wieczór. Towar ma chodzić. Nie patrz tak, to jest towar.",
+        "Tadek wszystko ma ostatnie. Ja mam przedostatnie. Uczciwie.",
+        "Solniczka? Jaka solniczka. A, ta. To był depozyt.",
+        "Zakłady przyjmuje Kuba, ja tylko prowadzę księgę. Dziś najwięcej stoi na piątej czterdzieści.",
+        "W jedną broń wkręcisz trzy moduły. Czwarty też ci sprzedam. Kto bogatemu zabroni."
+      ],
+      "reactions": {
+        "firstVisit": ["Oglądać można. Dotykać za grosz. Żartuję. Za dwa."],
+        "victory": [
+          "Krew na kołnierzu to trzydzieści procent mniej za płaszcz. Zmyj, zanim ktoś zobaczy."
+        ],
+        "death": [
+          "Odkupiłem twoją latarkę od szabrowników. Oddaję po kosztach. Dobra, oddaję."
+        ]
+      },
+      "campaignLines": [
+        {
+          "after": "m20-cisza",
+          "lines": [
+            "Oddałem Teo zegarek. Za zero. Wpisałem w straty i nie mogę na tę kolumnę patrzeć."
+          ]
+        }
       ]
     },
     {
@@ -844,12 +1105,31 @@
       "name": "Grzesiek",
       "role": "Wartownik",
       "lines": [
-        "Spokojnie, Kurierze, za barykadą w zachodnim portalu nic się nie rusza bez mojej wiedzy. Siedzę przy reflektorze i nasłuchuję, czy nie brzęczą drony Kurogane.",
-        "Warta przy zachodnim tunelu to dziewięć godzin gapienia się w worki z piaskiem i jedna minuta, gdy woda kapie w innym rytmie. Wtedy człowiek od razu trzeźwieje.",
-        "Marek pilnuje straganu w hali biletowej jak skarbca Orbisu, choć połowa tego złomu nie przetrwałaby deszczu w Niecce. Tylko cicho, bo utnie mi suchary.",
-        "Jak wychodzisz poza tunel, nie hałasuj przy studzienkach. Echo w zamkniętych liniach metra niesie się dalej, niż ci się wydaje.",
-        "Reflektor na barykadzie grzeje lepiej niż kawa z bufetu. Jak cokolwiek wyjdzie z mroku między kolumnami w niecce torów, zobaczę to pierwszy.",
-        "Z mojego posterunku przy zachodnim portalu mam na oku oba pomosty przez tory i dziób martwego składu."
+        "Mów szeptem. Zenek nie lubi hałasu. Zenek to ten za bramą.",
+        "Co noc trzy stuknięcia. Odstukuję cztery. Tak jakoś wyszło.",
+        "Kapie co dwie sekundy. Jak zacznie co trzy, budzę wszystkich.",
+        "Reflektor grzeje mnie z lewej. Prawą stronę mam zimną od października.",
+        "Spytałem Zenka, czy jest z Kurogane. Stuknął raz. Nie ustaliliśmy, co znaczy raz.",
+        "Do bramy się nie puka od środka. Olek zapukał i siedem godzin leżeliśmy."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "Stój! Hasło! ...Dobra, nie mamy hasła. Ale ładnie stoisz."
+        ],
+        "victory": [
+          "Słychać cię od trzystu metrów. Kroki spokojne, więc odłożyłem broń."
+        ],
+        "death": [
+          "Otwierałem, jak cię nieśli. Ta brama zawsze skrzypi. Dziś nie skrzypnęła."
+        ]
+      },
+      "campaignLines": [
+        {
+          "after": "m15-kamienna",
+          "lines": [
+            "Tamtej nocy Zenek walnął w bramę raz, z całej siły. Zdążyłem zgasić reflektor. Mam u niego dług."
+          ]
+        }
       ]
     },
     {
@@ -857,25 +1137,22 @@
       "name": "Rudy",
       "role": "Barman",
       "lines": [
-        "Nalać ci czegoś na odwagę, czy dopiero wróciłeś z góry? Destyluję tu ze wszystkiego, co nie świeci w ciemności i nie ma logo Helixy na etykiecie.",
-        "Mój bimber ma jedną zaletę względem wody z Niecki — zabija wszystkie bakterie, łącznie z tymi, które wpadłyby na pomysł, żeby się w nim rozmnażać.",
-        "Od peronu ciągnie chłodem, więc w „Ostatnim Kursie” albo grzejesz ręce przy beczce Tomasza, albo bierzesz kieliszek ode mnie. Moja opcja ma ciekawszy posmak.",
-        "Ludzie mówią, że powinienem otworzyć lokal na Bulwarze. Pewnie, i od razu podać ochronie Kurogane adres na paragonie.",
-        "Urządziłem „Ostatni Kurs” w starym pasażu kiosków za południowym peronem. Rolety pamiętają jeszcze papierosy na kartki, a kontuar wytrzyma niejedną burdę.",
-        "Od zalanego toru ciągnie wilgocią, ale jak Nina podkręci szafę grającą, a Tomasz dorzuci do beczki, to w pasażu robi się całkiem domowo."
+        "Nic nie słyszałem, stoję za barem. Jak chcesz, żebym czegoś nie słyszał, mów głośniej.",
+        "Ten kieliszek z brzegu jest nalany. Nie dla ciebie. Bez urazy.",
+        "Ewa pije wodę i płaci jak za wódkę. Mówi, że to za krzesło przy ścianie.",
+        "Szafa gra trzy kawałki. Czwarty wyjąłem. Pewna osoba przy nim płakała i psuła mi utarg.",
+        "W „Ostatnim Kursie” literę „K” trzeba raz w tygodniu kopnąć. Najlepiej w środę.",
+        "Stary Tomasz, herbata. Hela, nic, bo pracuje, czyli kropelka. Ty jeszcze nie masz swojego."
       ],
       "reactions": {
         "firstVisit": [
-          "Pierwszy kurs pod niebo, co? Wpadnij po wszystkim na szklankę mojego specyfiku — albo uczcimy sukces, albo przepłuczemy kurz z płuc."
+          "Pierwszy na koszt domu. Drugi też, bo po pierwszym nikt nie pamięta, że był."
         ],
         "victory": [
-          "No proszę, bohater wraca z sektora bez jednej rysy na szklance! Pierwsza kolejka idzie na koszt firmy, zanim Bajt zajmie cały bar.",
-          "Słyszałem, że narobiłeś na górze niezłego bałaganu. Usiądź przy ladzie, poleję czegoś mocniejszego niż deszcz w Niecce."
+          "Twój stołek to trzeci od lewej. Pozostałe się kiwają.",
+          "Szkło w plecach czy ktoś ci tylko źle życzy? Obróć się. Dobra, można pić."
         ],
-        "death": [
-          "Wyglądasz, jakbyś próbował zatrzymać pociąg własną klatką, Kurierze. Zofia nie pozwala ci jeszcze pić bimbru, więc masz tu przynajmniej czystą wodę.",
-          "Po takim zderzeniu z asfaltem nawet mój bimber wydałby ci się łagodny. Dobrze, że nasi wyciągnęli cię w porę — następny kieliszek wypijemy po wygranej."
-        ],
+        "death": ["Mleko w proszku, ciepłe. Nikomu nie powiem."],
         "afterMission": {
           "z02-nocny-przemial": [
             "Spróbuj piętki. Pierwsza mąka od miesiąca, której nie musiałem przesiewać dwa razy."
@@ -900,6 +1177,35 @@
           "lines": [
             "Spróbuj piętki. Pierwsza mąka od miesiąca, której nie musiałem przesiewać dwa razy."
           ]
+        },
+        {
+          "until": "m03-list-przewozowy",
+          "lines": ["Rzepówka. Trzy składniki i wszystkie to rzepa."]
+        },
+        {
+          "after": "m03-list-przewozowy",
+          "lines": [
+            "Rzepa się skończyła, więc rzepówka robi się rocznikiem. Zostało jedenaście butelek. Marek już liczy."
+          ]
+        },
+        {
+          "after": "m20-cisza",
+          "lines": [
+            "Ten kieliszek z brzegu dziś wypiłem. Za Piotra. Jutro postawię czysty."
+          ]
+        },
+        {
+          "after": "sprawa-walc",
+          "lines": [
+            "Ktoś włącza walca. Zawsze akurat, jak kroję cebulę. W barze. Do drinków."
+          ]
+        },
+        {
+          "after": "m10-archiwum",
+          "until": "m15-kamienna",
+          "lines": [
+            "Zielone szkło w latarni to ode mnie. Gorzka. Opróżniłem osobiście, dla sprawy."
+          ]
         }
       ]
     },
@@ -908,12 +1214,50 @@
       "name": "Nina",
       "role": "Szmuglerka",
       "lines": [
-        "Ta stara szafa grająca ma więcej charakteru niż cała stacja. Jak człowiek przez pół nocy omija patrole między Bulwarem a Niecką, to potem musi rozruszać nogi.",
-        "Przewózka z górnych dzielnic to prosta robota, dopóki masz dobre papiery przewozowe i wiesz, który celnik lubi słuchać muzyki zamiast sprawdzać dno skrzyni.",
-        "Wszyscy tu wyglądają, jakby nieśli na plecach cały ciężar Neo-Rydu. Ktoś musi czasem włączyć głośniejszą płytę, inaczej oszalejemy od tego szumu pomp.",
-        "Nie patrz tak, jakbym nie wiedziała, co dzieje się na górze. Po prostu wolę nie chwalić się każdym przemyconym transportem przy całym peronie.",
-        "W pasażu kiosków koło „Ostatniego Kursu” akustyka jest sto razy lepsza niż w głównej hali pod piętnastometrowym sklepieniem.",
-        "Przenoszę skrzynki przez bramki w hali biletowej, tylko muszę uważać, żeby nie zbudzić kota w kasie."
+        "Do oclenia mam katar i jeden bardzo ciężki płaszcz.",
+        "Płytę wiozłam w pudełku po cieście. Pies na bramce wąchał i płakał.",
+        "Z tego peronu uciekałyśmy z mamą, jak zamykali stację. Miałam pięć lat i kalosze w kaczki.",
+        "Nie siadaj na tamtej walizce. Nie jest moja, nie wiem czyja, i tyka.",
+        "Tańczę, bo jak stoję, to liczę. A jak liczę, to mi wychodzi, że mam wracać do biura."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "Masz coś do oclenia? Nie? To źle się pakujesz. Nauczę cię."
+        ],
+        "victory": [
+          "Zatańczysz? Dobra, siadaj, widzę kolana.",
+          "Na bramkach zamieszanie, wszyscy patrzą na ciebie. Przewiozłam lodówkę. Dzięki."
+        ],
+        "death": [
+          "Przywiozłam ci pomarańczę. Nie pytaj, gdzie ją wiozłam. Obierz."
+        ]
+      },
+      "campaignLines": [
+        {
+          "until": "m11-nadajnik",
+          "lines": [
+            "Celnik na czwartej bramce nie zagląda do torby. Pyta, czy mam walca. Drugi miesiąc tak pyta."
+          ]
+        },
+        {
+          "after": "m11-nadajnik",
+          "until": "m20-cisza",
+          "lines": [
+            "Na czwartej bramce stoi ktoś nowy. Zagląda do torby. Walca nie zna."
+          ]
+        },
+        {
+          "after": "m20-cisza",
+          "lines": [
+            "Olek przyniósł mi płytę z czwartej bramki. Walc. Na kopercie moje nazwisko z błędem."
+          ]
+        },
+        {
+          "after": "sprawa-kalosz",
+          "lines": [
+            "Zmierzyłam ten kalosz. Wchodzą trzy palce. Dwadzieścia lat się pakuję i pierwszy raz coś wyjęłam."
+          ]
+        }
       ]
     },
     {
@@ -921,38 +1265,77 @@
       "name": "Witek",
       "role": "Instruktor walki",
       "lines": [
-        "W klatkach w Hutach szybko pojmowałeś, że siła bez rytmu to prosta droga na deski. Worek przynajmniej nie oddaje, ale też nie wybacza kiepskiej pracy nóg.",
-        "Z ostrzem nie machaj na oślep — trzy szybkie cięcia układają się w serię, a ciężki zamach rozbija tarcze. Doskok z cięciem też otworzy ci drogę.",
-        "Kiedy leci w ciebie seria, wciśnij blok tuż przed trafieniem, żeby odbić pociski. Między strzałami puszczaj gardę, bo ciągłe trzymanie tylko zżera energię.",
-        "Szron przysłał tu kiedyś dwóch młodych z góry, którzy myśleli, że walka wygląda jak w reklamach Orbisu. Po dziesięciu minutach przy worku zrzedły im miny.",
-        "Poligon za wschodnim portalem daje dość miejsca na rozbieg i cięcie, a echo w tunelu od razu zdradzi, czy dobrze stawiasz stopy.",
-        "Zanim ruszysz spod tablicy odjazdów na peronie pierwszym, wpadnij tu na dziesięć serii w worek — ręka sama złapie rytm."
+        "Worek ma na imię Zdzisiek. Nie ja wymyśliłem, miał na metce.",
+        "Łokieć. Łokieć! Dobrze. Nie do ciebie, do siebie mówię.",
+        "Kolano nie boli. Zofia ci powie, że boli. Zofia nie ma mojego kolana.",
+        "Uczyłem kiedyś dzieci judo. Jeden ciągle wiązał sąsiadom pasy ze sobą. Najlepszy z grupy. Nosi teraz mundur Orbisu.",
+        "Sto dwadzieścia. Sto dwadzieścia jeden. Zgubiłem. Jeden.",
+        "Jak upadasz, klepnij matę. Nie ma maty, to klepnij mnie."
       ],
       "reactions": {
         "firstVisit": [
-          "Ruch na poligonie masz niezły, ale w sektorze nie oszczędzaj nóg. Pamiętaj o ciężkim ciosie na tarcze i puszczaj gardę między seriami, żeby nie spalić energii."
+          "Stań, jak stoisz. Nie poprawiaj się. Aha. Dobra, zaczniemy od stóp.",
+          "Przywitaj się ze Zdziśkiem. Lewą. Mocniej, on się nie obraża."
         ],
         "victory": [
-          "Dobre tempo, ale widziałem po śladach na ostrzu, że za długo trzymałeś blok pod ogniem. Następnym razem paruj w ostatniej chwili i tnij z doskoku.",
-          "Wyszarpany wynik, choć przy dużym tłoku pamiętaj o rytmie trzech cięć zamiast machać na ślepo. Wykorzystuj osłony i nie dawaj się zamknąć w kącie."
+          "Ile razy prawą? Po barku widzę. Jutro cały dzień lewa.",
+          "Oddech równy. To kiedy ty się tam zmęczysz? Nieważne, jutro na worku."
         ],
         "death": [
-          "Za bardzo pchałeś się w otwarte pole bez krycia. Następnym razem zejdź z linii czerwonego lasera snajpera, zanim w ogóle pomyślisz o kontrataku.",
-          "Kiedy przeciwnik chwieje się po ciosie, dobijaj go od razu z bliska zamiast cofać się pod cudzy ogień. Popraw pracę nóg na worku i wracasz do gry."
+          "Upadasz lepiej niż miesiąc temu. Poważnie. Barkiem, nie głową.",
+          "Dziś nic nie ćwiczymy. Siadaj, potrzymasz mi Zdziśka."
         ]
-      }
+      },
+      "campaignLines": [
+        {
+          "after": "sprawa-kolano",
+          "lines": [
+            "Zdzisiek w opasce kopie mocniej. Ja nic nie mówię, ja tylko widzę."
+          ]
+        }
+      ]
     },
     {
       "id": "kuba",
       "name": "Kuba",
       "role": "Tragarz",
       "lines": [
-        "Z hali biletowej przez pomosty nad torami do bufetu Heli i z powrotem, po cztery razy dziennie. Moje kolana pamiętają każdy worek kaszy, który tu wniosłem.",
-        "Na targu pod estakadą znów podnieśli ceny prowiantu, bo Kurogane zamknęło boczny przejazd. Ale spróbuj powiedzieć to Heli, a odeśle cię z pustą skrzynią.",
-        "Jak widzę, że ktoś stawia w kasach nową skrzynkę z narzędziami, od razu czuję ból w krzyżu. Każdy mówi „tylko kilka kilo”, a potem ledwo wlekę to przez peron.",
-        "Przynajmniej w Kamiennej nie pada za kołnierz, jeśli nie stoisz nad zalanym torem. Na targu pod wiaduktem zawsze kapie z rur prosto na plecy.",
-        "Przeciskanie się z workami przez stare bramki biletowe w południowym skrzydle to sport dla cierpliwych. Dobrze, że wyjęliśmy chociaż kołowrotki.",
-        "Raz próbowałem skrócić sobie drogę górną galerią i kładką na pięciu i pół metra, ale z pełną skrzynią na schodach mało nie wyzionąłem ducha."
+        "To nie był hazard. Obstawialiśmy, o której przyjdzie Hela.",
+        "Ja tej skrzyni nie upuściłem. Ona mnie wypuściła.",
+        "Pod estakadą skupują zegary dworcowe. Tak tylko mówię. Na nasz nawet nie patrzę.",
+        "Przerwa? Jaka przerwa. Stoję, bo... sprawdzam, czy podłoga trzyma.",
+        "Kolano od noszenia, plecy od noszenia, a ręka od... od noszenia. Tak."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "Pomóc? Nie, mam. Dobra, złap z tamtej strony. Nic ciężkiego, tylko duże."
+        ],
+        "victory": [
+          "Nie stawiałem, że nie wrócisz. Jakby Marek coś mówił. Nie stawiałem."
+        ],
+        "death": [
+          "Niosłem cię od zejścia. Nic nie mówię, taka robota. Ale kieszenie opróżnij, błagam."
+        ]
+      },
+      "campaignLines": [
+        {
+          "until": "m03-list-przewozowy",
+          "lines": [
+            "Heli powiedziałem, że ktoś mi wisi i oddaje w rzepie. No. Ktoś komuś wisi, to się zgadza."
+          ]
+        },
+        {
+          "after": "m03-list-przewozowy",
+          "lines": [
+            "Kasza z portu poszła na mój dług i jeszcze zostało. Nie gram więcej. No, o tę resztkę."
+          ]
+        },
+        {
+          "after": "m06-odlewnia",
+          "lines": [
+            "Piąta czterdzieści jeden. Codziennie! Wiesia miała to zapisane i nikt jej nie spytał. Nikt!"
+          ]
+        }
       ]
     },
     {
@@ -960,12 +1343,31 @@
       "name": "Paweł",
       "role": "Patrolowy",
       "lines": [
-        "Barykada w zachodnim portalu sprawdzona, czujki nienaruszone. W tej komórce każdy musi znać procedury alarmowe, inaczej skończymy jak skrytki na obrzeżach.",
-        "Kapitan Szron mówi krótko i konkretnie, bo na służbie nie ma czasu na wiersze. Gdyby wszyscy brali z niego przykład, nikt nie włóczyłby się po peronie.",
-        "Obchodzę galerie i kładkę co czterdzieści minut, nawet jak dudni po całej hali. Dyscyplina trzyma nas przy życiu bardziej niż worki z piaskiem w tunelu.",
-        "Masz zezwolenie na wyjście w sektor, Kurierze, więc trzymaj się planu. Zamelduj się przy tablicy misji, zanim ruszysz w głąb tunelu.",
-        "Górne galerie i kładka na pięciu i pół metra wysokości dają czysty przegląd obu peronów. Z góry od razu widać, kto łamie regulamin.",
-        "Sprawdzam na obchodzie kratę nad szybem nieczynnych schodów ruchomych i barykadę Grześka przy zachodnim portalu — żadnych niespodzianek z góry."
+        "Meldunek o pełnej. Stan wody: bez zmian. But: jeden, lewy.",
+        "Wczoraj płynął prawy. Rozmiar czterdzieści jeden. Właściciela w środku nie stwierdzono.",
+        "Kapitan oddał mi raport z poprawionym przecinkiem. Drugi znalazłem sam.",
+        "W wodzie coś pstryka. Wpisałem „zjawisko”. Kapitan dopisał „jakie?”.",
+        "Stoję w połowie kładki, bo z obu końców wieje tak samo. Sprawdziłem.",
+        "Kot przechodzi o drugiej i o czwartej. Nie salutuje."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "Kładką proszę iść prawą stroną. Lewa też trzyma, ale wpisałem prawą."
+        ],
+        "victory": [
+          "Powrót odnotowany. Na uwagi mam jedną linijkę. Może być „bez uwag”?"
+        ],
+        "death": [
+          "Zużyłem na ciebie całą stronę. Kapitan pierwszy raz nic nie poprawił."
+        ]
+      },
+      "campaignLines": [
+        {
+          "after": "m15-kamienna",
+          "lines": [
+            "Stan wody: plus czterdzieści centymetrów. Buty: zero. Wolałem buty."
+          ]
+        }
       ]
     },
     {
@@ -973,51 +1375,133 @@
       "name": "Ola",
       "role": "Dziecko z peronu",
       "lines": [
-        "Ej, to ty jesteś tym Kurierem! Jarek mówił, że zatrzymałeś wielką skrzynię samymi oczami i błysnęło na różowo — pokażesz jeszcze raz, jak wrócisz?",
-        "Wiem, że nie wolno podchodzić do beczki Tomasza bez dorosłych, ale Stasiowi marzną ręce. Zresztą pilnujemy razem pociągu, choć już nigdzie nie pojedzie.",
-        "Jak urosnę, to nie będę nosić skrzynek jak Kuba, tylko wezmę świecące ostrze jak ty. Tylko Mira nie pozwala nam nawet dotknąć śrubokręta w warsztacie.",
-        "Widzieliśmy ze Stasiem zwiadowcę z góry, jak spoglądał przez kratę nad starymi schodami ruchomymi, ale Szron kazał nam siedzieć cicho na peronie.",
-        "Narysowałam kredą klasy na drugim peronie, tylko trzeba skakać ostrożnie przy krawędzi, żeby nie chlapać z zalanego toru!",
-        "Mamy ze Stasiem tajną kryjówkę pod schodami galerii i wchodzimy czasem po drabinie na dach wagonu, jak Mira jest zajęta spawaniem."
+        "Staś mówi, że w wodzie siedzi kontroler. Skaczę po suchym, bo nie mam biletu.",
+        "Słyszysz pstryk? To on kasuje.",
+        "Masz bilet? Pokaż. To nie bilet, to rękawiczka.",
+        "Węgielek jeździ za darmo. Koty mają ulgę.",
+        "Jak dorosnę, będę Ireną. Ona jedna wie, gdzie są końce peronów.",
+        "Buty pływają, ale krótko. Tylko nie mów panu Feliksowi."
       ],
       "reactions": {
         "firstVisit": [
-          "Idziesz już na górę pierwszy raz? Jak zobaczysz tam coś błyszczącego albo wielkiego robota, to zapamiętaj wszystko i opowiesz nam ze Stasiem po powrocie!"
+          "Jesteś Kurier? To czemu bez paczki?",
+          "Możesz skakać z nami, ale zaczyna się od siódemki i nie wolno oddychać na zielonym."
         ],
         "victory": [
-          "Wróciłeś! Staś zakładał się, że twoje ostrze świeci jeszcze jaśniej niż przed wyjściem — włączysz je na sekundę, żebym mogła sprawdzić?",
-          "Jarek mówił, że narobiłeś na górze strasznego hałasu i wszystkie drony pogubiły drogę. Pokażesz nam kiedyś, jak robisz ten różowy błysk?"
+          "Ile ich było? Więcej niż dziesięć? Staś, więcej niż dziesięć!",
+          "Zajęliśmy ci miejsce przy ogniu. Staś na nim leży, żeby było ciepłe."
         ],
         "death": [
-          "Kazali nam ze Stasiem siedzieć cicho na peronie, jak wnosili cię z tunelu, ale już wyglądasz lepiej. Przyniosłam ci stary bilet z pociągu na szczęście!",
-          "Pani Zofia mówiła, że tylko trochę się poobijałeś na schodach w mieście i musisz odpocząć. Jak już odzyskasz siły, to pobawimy się znowu w odbijanie strzałów?"
+          "Narysowałam cię kredą, jak leżysz. Potem dorysowałam, jak wstajesz.",
+          "Łucja mówi, że masz odpoczywać, więc będziemy cicho. STAŚ, CICHO!"
         ]
-      }
+      },
+      "campaignLines": [
+        {
+          "until": "m06-odlewnia",
+          "lines": [
+            "Bilety robimy z takich szarych kostek z drucikami. Nie powiem, skąd."
+          ]
+        },
+        {
+          "after": "m06-odlewnia",
+          "lines": [
+            "Iga zabrała nam bilety i dała po zielonej lampce. Lampki są lepsze, bo świecą pod kocem."
+          ]
+        },
+        {
+          "after": "m15-kamienna",
+          "lines": [
+            "Jak przyszła duża woda, Staś zostawił kontrolerowi kanapkę. Rano jej nie było."
+          ]
+        },
+        {
+          "after": "sprawa-buty",
+          "lines": [
+            "Pan Feliks przyszedł na wodowanie. Stał daleko i mówił, że sprawdza podłogę."
+          ]
+        }
+      ]
     },
     {
       "id": "stas",
       "name": "Staś",
       "role": "Dziecko z peronu",
       "lines": [
-        "Ola mówi, że umiesz podnosić ciężkie rzeczy bez rąk. Ja próbowałem wczoraj podnieść kamień przy torach, ale nawet nie drgnął.",
-        "Trochę się boję, jak w tunelu wyje pompa, ale Ola zawsze idzie pierwsza. Tomasz mówi, że w Kamiennej nic złego nam nie zrobią.",
-        "Lubię makaron u Heli, bo zawsze dolewa więcej zupy, jak nikt nie patrzy. Tylko nie pozwala biegać z miską po schodach.",
-        "Widziałem u pani doktor na ekranie taki fioletowy błysk — twój też tak świeci, jak robisz sztuczki Rezonansem?",
-        "Pod schodami na galerię mamy z Olą naszą bazę, a na peronie drugim skaczemy w klasy, które narysowaliśmy kredą.",
-        "Węgielek śpi w okienku starej kasy biletowej za drugim peronem. Jak podchodzę po cichu przy bramkach, to daje się podrapać za uchem."
+        "Kontroler ma płetwy i czapkę. Widziałem czapkę.",
+        "Ja się nie boję wody. Ja tylko lubię chodzić przy ścianie.",
+        "Zawsze jestem dronem. Ola mówi, że mam do tego głos. Bzzz.",
+        "Wypadł mi ząb na tym peronie. Jak znajdziesz, to mój.",
+        "Pan Paweł zapisuje buty. Dziś mu puszczę kalosz."
+      ],
+      "reactions": {
+        "firstVisit": [
+          "A umiesz zatrzymać kontener? A krzesło? A mnie, jak biegnę?"
+        ],
+        "victory": ["Pokaż siniaka. Łaaał."],
+        "death": ["Ola płakała. Ja nie. Ja tylko pilnowałem drzwi."]
+      },
+      "campaignLines": [
+        {
+          "until": "m14-palacz",
+          "lines": [
+            "Dziadek Tomasz mówi, że szczury umieją liczyć do siedmiu. Sprawdzam. Na razie do trzech."
+          ]
+        },
+        {
+          "after": "m14-palacz",
+          "lines": [
+            "Czemu nikt nie siada na stołku dziadka Tomasza? Ola mówi, żeby teraz nie pytać."
+          ]
+        },
+        {
+          "after": "sprawa-zab",
+          "lines": ["Drugi się rusza. Bilet powrotny!"]
+        },
+        {
+          "after": "m15-kamienna",
+          "lines": [
+            "Zrobiłem w blasze pięć gwiazd. Mira dała mi gwóźdź i patrzyła w drugą stronę."
+          ]
+        }
       ]
     },
     {
       "id": "bogna",
       "name": "Bogna",
-      "role": "Praczka",
+      "role": "Krawcowa",
       "lines": [
-        "W misce z deszczówką schodzi prawie wszystko — smar z Hut, rdza z kanałów, czasem krew. Po plamach poznam, kto gdzie był, zanim jeszcze zdąży usiąść przy stole.",
-        "Cała stacja przechodzi przez moje ręce, rękaw po rękawie. Chcesz plotek? Nie słuchaj Bajta na łączach, tylko spójrz, kto przynosi kurtkę w błocie z Niecki.",
-        "Siedzę w jadłodajni nad stertą cudzych ubrań i ceruję, póki nitka trzyma. Nie kładź tylko mokrego płaszcza na czystej robocie Feliksa, bo pogoni cię szydłem.",
-        "Gruba dratwa zatrzyma wiatr, ale nie pocisk Kurogane. Zanim wyjdziesz na górę, weź od Miry z wagonu coś, w czym nie wrócisz do mnie w strzępach.",
-        "W tym dawnym bufecie za północnym peronem jest najcieplej na całej Kamiennej, więc pranie schnie szybciej niż w kwaterach za zasłonami.",
-        "Dzieciaki znowu wytarzały rękawy w kolorowej kredzie na drugim peronie, ale przynajmniej nie wchodzą w kałuże przy zalanym torze."
+        "Z kieszeni Bajta: trzy bezpieczniki, łyżka i druga łyżka. Hela mnie ozłoci.",
+        "Rzeczy z kieszeni kładę na gazecie. Kto do jutra nie odbierze, ten nie miał.",
+        "Kapitan nosi w podszewce zdjęcie. Zaszyłam tak, żeby było po tej samej stronie co przedtem.",
+        "Guzików nie dobieram. Każdy dostaje inny i potem wiem, kto gdzie zgubił.",
+        "Łucja pierze, ja szyję. Kto to myli, ten nosi tydzień na lewą stronę.",
+        "Rękaw Bruna robię czwarty raz. Zawsze lewy i zawsze w poniedziałek.",
+        "Stój prosto, coś ci wisi. Nie, już nic. Urwałam."
+      ],
+      "reactions": {
+        "firstVisit": ["Obróć się. Kto ci to zapinał, Kurogane?"],
+        "victory": [
+          "Dziura na wylot, a w środku nikogo nie drasnęło. Lubię takie płaszcze."
+        ],
+        "death": [
+          "Płaszcz będzie na jutro. Do kieszeni nie zaglądałam. Prawie."
+        ]
+      },
+      "campaignLines": [
+        {
+          "after": "m13-kamerton",
+          "until": "m15-kamienna",
+          "lines": [
+            "Szyję koszule tym z prycz. Pytam, jaki kolor. Zastanawiają się po pół dnia."
+          ]
+        },
+        {
+          "after": "sprawa-zdjecie",
+          "lines": [
+            "Kapitan przyniósł płaszcz do zszycia. Podszewka i tak była dobra. Zszyłam drugi raz."
+          ]
+        }
       ]
     },
     {
@@ -1025,12 +1509,42 @@
       "name": "Feliks",
       "role": "Szewc",
       "lines": [
-        "Równy szew, woskowana dratwa, zero pośpiechu. Zwiadowcy wracają z rozdartą podeszwą, a potem oczekują cudu w pięć minut.",
-        "Kiedyś szyłem skóry i teczki na Bulwarze dla gości w czystych płaszczach. Teraz łatam tu buty i kurtki — mniej gadania, więcej sensu.",
-        "Bogna po drugiej stronie stołu gada za dwoje, ja wolę liczyć ściegi. Chcesz oddać przemoczoną kurtkę, najpierw wytrzep piach z kieszeni.",
-        "Krzywa łata obetrze piętę po jednym biegu w Niecce. Zostaw buty przy nodze stołu, równo. Zajmę się nimi, jak skończę tę cholewkę.",
-        "W dawnym bufecie mam dobre światło nad stołem i spokój od przeciągów, które hulają po wielkiej hali peronowej.",
-        "Kuba zdziera zelówki na tych pomostach przez tory i przy bramkach w hali biletowej szybciej, niż nadążam kroić gumę na podeszwy."
+        "Podeszwa. Połóż. Nie, bokiem.",
+        "Ktoś mi bierze buty z kołka. Po jednym. Co to za złodziej, co bierze po jednym.",
+        "Ewa: obcas. Kuba: całość. Ty: lewa pięta.",
+        "Cicho. Liczę. ...Od nowa.",
+        "Sześć ściegów na cal. Mira robi na oko. Widać."
+      ],
+      "reactions": {
+        "firstVisit": ["Rozmiar? Dobra, widzę."],
+        "victory": ["Podeszwy całe. Czyli dobrze się biegnie."],
+        "death": ["Zdjęli ci buty, jak cię nieśli. Stoją u mnie. Wyschły."]
+      },
+      "campaignLines": [
+        {
+          "until": "m18-strojenie",
+          "lines": [
+            "Te brązowe czekają od zeszłej zimy. Czterdzieści trzy. Zapłacone z góry.",
+            "Marek chciał te brązowe kupić. Nie."
+          ]
+        },
+        {
+          "after": "m07-nocny-dyzur",
+          "until": "m18-strojenie",
+          "lines": [
+            "Mira przyszła, postała przy brązowych. Nic nie mówiła. Ja też."
+          ]
+        },
+        {
+          "after": "m18-strojenie",
+          "lines": ["Brązowe odebrane. Za luźne teraz. Dałem wkładkę."]
+        },
+        {
+          "after": "sprawa-buty",
+          "lines": [
+            "Czterdzieści jeden i pół. Nie ma takiego rozmiaru. Teraz jest."
+          ]
+        }
       ]
     },
     {
@@ -1038,278 +1552,327 @@
       "name": "Kaja",
       "role": "Palaczka",
       "lines": [
-        "Siadaj bliżej ognia, Kurierze. Na drugim peronie zawsze ciągnie od tunelu, a ja nie grzeję całej hali.",
-        "Palę tu tylko stare podkłady i suche skrzynki z targu. Jak wrzucisz plastik, sam będziesz wdychał ten siwy dym.",
-        "Tomasz ma swoją beczkę w pasażu przy barze, ja pilnuję tej przy torach. Ktoś musi witać przemoczonych, zanim dojdą do bufetu.",
-        "Patrzę na tę tablicę odjazdów naprzeciwko po dwanaście godzin dziennie. Pociągi odwołane, za to wy biegacie częściej niż ekspresy.",
-        "Nad głową mam sznury z praniem Bogny, pod bokiem zalany tor. Cud, że w tej beczce w ogóle chce się palić coś więcej niż wspomnienia.",
-        "Nie pytaj mnie o wielką strategię Szrona. Moja robota jest prosta: dopóki z beczki lecą iskry, stacja jeszcze nie zamarzła."
+        "Dąb: godzina. Sosna: kwadrans. Drzwi od szafy: trzydzieści siedem minut.",
+        "Tamta ławka to dąb. Suchy. Irena wie, że na nią patrzę.",
+        "Co rano leżą przy beczce świeże podkłady. Nie pytam. Palę.",
+        "Nie pluj w ogień. Bruno raz splunął i stracił pół brwi.",
+        "Książek nie palę. Raporty Pawła tak, jak kapitan skończy.",
+        "Siadaj od strony toru, tam dym nie idzie. Dobra, idzie. Ale mniej."
       ],
       "reactions": {
         "firstVisit": [
-          "Nowy po poligonie? Grzej ręce, póki masz chwilę. Na górze jedyne ciepło to przegrzana cewka w karabinie Kurogane.",
-          "Wszyscy nowi patrzą najpierw na sklepienie, potem na ogień. Siadaj na skrzynce, zanim Szron przypomni sobie, że masz nogi."
+          "Palisz? Nie o to pytam. Czy masz przy sobie coś, co się pali."
         ],
         "victory": [
-          "Wróciłeś o własnych siłach i nawet nie dymisz bardziej niż moja beczka. Jak na wypad w sektor, całkiem przyzwoity wynik.",
-          "Żyjesz. Dorzucę z tej okazji suchą klepkę na ruszt, bo na fajerwerki pod tym sklepieniem raczej nas nie stać."
+          "Mokre rzeczy z lewej, suche z prawej. Siebie też tak ustaw."
         ],
-        "death": [
-          "Wnieśli cię mokrego jak szmatę z południowego toru. Usiądź przy żarze, wykręcę ci chociaż płaszcz, zanim Zofia znów zacznie krzyczeć.",
-          "Twardy ten beton na górze, co? Grzej kości przy beczce, bo na zimno nawet najlepsze ostrze Miry ci nie pomoże."
-        ],
+        "death": ["Nogi bliżej. Jak zacznie śmierdzieć guma, to dalej."],
         "afterMission": {
-          "m01-maszty": [
-            "Trzy huki w Niecce i od razu przyjemniej siedzieć przy ogniu. Przynajmniej dziś nikt nam nie zagląda skanerem pod ziemię.",
-            "Iga klęła na czym świat stoi, jak mrugnęło światło, a mojej beczce nawet płomień nie drgnął. Stara szkoła wygrywa."
-          ],
-          "m03-list-przewozowy": [
-            "Chłodnie do Helixy pod eskortą Tarczowników. Na górze wożą mróz w kontenerach, my na dole chuchamy w żar. Piękny podział ról."
-          ],
           "m06-odlewnia": [
-            "W Odlewni mieli piece na pół dzielnicy, a i tak skończyli w zimnym cemencie. Dorzucę do beczki — dziś nikt na peronie nie idzie spać.",
-            "Szron przekreślił Huty i stoi pod tablicą jak słup soli. Zostaw go, przy ogniu jest dziś wystarczająco cicho."
+            "Huty zgasły, z góry nie idzie nawet łuna. Dołożyłam dzisiaj dębu. Raz można."
           ]
         }
-      }
+      },
+      "campaignLines": [
+        {
+          "until": "m14-palacz",
+          "lines": [
+            "Tomasz ma w barze beczkę do gadania. Moja jest do grzania."
+          ]
+        },
+        {
+          "after": "m15-kamienna",
+          "lines": [
+            "Beczka w barze zimna, moją przetoczyłam wyżej, zanim doszła woda. Paznokcie mam czarne do dziś."
+          ]
+        },
+        {
+          "after": "sprawa-lawka",
+          "lines": [
+            "Sprawdziłam. Ta ławka nie jest nawet sucha. Tak bym tylko siedziała i patrzyła, jak nie płonie."
+          ]
+        }
+      ]
     },
     {
       "id": "bruno",
       "name": "Bruno",
       "role": "Monter torów",
       "lines": [
-        "Tory na Kamiennej trzymam w ryzach, choć pociąg nie przyjechał tu od lat. Jak szyna dzwoni pod kluczem, to znaczy, że tunel jeszcze żyje.",
-        "Podkłady w północnej niecce są suche jak pieprz, za to na południowym torze woda żre śruby szybciej, niż nadążam smarować gwinty.",
-        "Znam każdy rozjazd pod tym miastem od rzeki aż po Huty. Daj mi łom i latarkę, a przeprowadzę cię pod samym nosem patroli Kurogane.",
-        "Pomosty przez tory zbiliśmy z dębowych podkładów i blachy ryflowanej. Kuba może po nich wozić choćby pół targu, ani drgną.",
-        "Trzecia szyna dawno odcięta od trakcji, ale nie radzę sprawdzać językiem — Iga puściła pod osłoną połowę swoich lewych kabli.",
-        "Lubię posiedzieć przy beczce Kai po obchodzie w niecce. Jak człowiek cały dzień wącha rdzę i mokry tłuczeń, dym z drewna pachnie jak perfumy."
+        "Rozjazd siedemnaście! Kocham go. Zawsze się zacina w tę samą stronę, jak człowiek.",
+        "Drezynę pcham nocą, bo w dzień Grzesiek strzela. Cicho sza, dobra?",
+        "Wracam tunelem, to pukam w bramę, żeby wiedział, że swój. Odpukuje! Cztery razy! Miły chłopak.",
+        "Rękaw? Zahaczyłem o... o ścianę. Łucji nic nie mów.",
+        "Irena lubi tę ławkę, a Kaja lubi dąb. No to ktoś musi przywieźć inny dąb, nie?",
+        "Stuknij w szynę. Dźwięczy? Zdrowa! A teraz w tamtą. No właśnie."
       ],
       "reactions": {
         "firstVisit": [
-          "No, nareszcie ktoś, kto nie boi się zejść w tunel! Jak wrócisz z poligonu, uważaj na złącza przy wschodnim portalu, łatwo tam skręcić kostkę.",
-          "Witaj na Kamiennej, młody! Jakbyś kiedyś zgubił drogę w podziemiach, idź zawsze wzdłuż suchej szyny — doprowadzi cię prosto pod nasz semafor."
+          "O, świeże ręce! Pokaż. Eee, za czyste. Nic, przejdzie."
         ],
         "victory": [
-          "Ha, słyszałem po echu w szybie wentylacyjnym, że narobiłeś na górze niezłego rabanu! Siadaj na skrzynce, opowiesz, jak pękały ich tarcze.",
-          "Wróciłeś prosty jak nowa szyna z walcowni! Po takiej robocie należy ci się kufel u Rudego albo chociaż gorąca miska z wózka."
+          "Ha! Wiedziałem! Kaja, płacisz! ...Czekaj, zakład był odwrotnie."
         ],
         "death": [
-          "O rany, wyglądasz, jakby przejechała po tobie drezyna z tłuczniem. Dobrze, że chłopaki wciągnęli cię przez właz, zanim zleciały się drony.",
-          "Nic nie pękło na amen, skoro siedzisz o własnych siłach! Otrzep gruz z kolan, ogrzej gnaty przy beczce i następnym razem trzymaj się osłon."
-        ],
-        "afterMission": {
-          "m01-maszty": [
-            "Jak te trzy maszty runęły w Niecce, aż podsypka pod północnym torem zadrżała! Piękny huk, mało mi klucz z ręki nie wypadł."
-          ],
-          "m03-list-przewozowy": [
-            "Bocznica kolejowa w porcie, znam ten odcinek! Za dawnych lat sam wymieniałem tam iglice na zwrotnicy, zanim Kurogane ogrodziło nabrzeże."
-          ],
-          "m06-odlewnia": [
-            "Odlewnia w Hutach... Kiedyś braliśmy stamtąd najlepszą stal na szyny, zanim Brandt zamienił zakłady w prywatną twierdzę. Dobrze, że to już koniec.",
-            "Po tym rajdzie w Hutach nawet stare żebra pod sklepieniem wydają się lżejsze. Siadaj przy ogniu, bracie, zasłużyłeś na długą przerwę."
+          "Mnie kiedyś drezyna przejechała po nodze. Bolało krócej niż gadanie Zofii. Trzymaj się!"
+        ]
+      },
+      "campaignLines": [
+        {
+          "after": "m04-ladunek-klasy-k",
+          "lines": [
+            "Lokomotywa! Prawdziwa! Stałem w tunelu i machałem czapką jak gówniarz."
+          ]
+        },
+        {
+          "after": "m15-kamienna",
+          "lines": [
+            "Zobaczyłem ich w tunelu i walnąłem w bramę kluczem. Grzesiek myśli, że to jakiś Zenek. Niech myśli."
+          ]
+        },
+        {
+          "after": "sprawa-pukanie",
+          "lines": [
+            "Dzwonek! Szarpię trzy razy, a młody od razu cztery. Lepsze niż radio!"
+          ]
+        },
+        {
+          "until": "m06-odlewnia",
+          "lines": [
+            "Latarnia z peronu leżała na bocznicy! Do góry nogami, w środku gołębie! Wyprosiłem gołębie!"
+          ]
+        },
+        {
+          "after": "m17-przerwa-w-dostawie",
+          "until": "m20-cisza",
+          "lines": [
+            "Świeci! Z siedemnastki ją widać! Pół kilometra tunelu, a ona świeci!"
+          ]
+        },
+        {
+          "after": "m20-cisza",
+          "lines": [
+            "Wisi tam, gdzie wisiała! Zmierzyłem! No, dwa metry w lewo, ale nikt nie wie!"
           ]
         }
-      }
+      ]
     },
     {
       "id": "irena",
       "name": "Irena",
       "role": "Była konduktorka",
       "lines": [
-        "Kiedyś sprawdzałam tu bilety na linii ekspresowej. Teraz pilnuję, żeby ogień na drugim peronie nie zgasł i żeby każdy miał dokąd wrócić.",
-        "W noc zamknięcia stacji wyprowadzałam z Teo ostatni tłum za bramki. Kazali nam mówić pasażerom, że to tylko dwutygodniowa awaria pod rzeką.",
-        "Zegar nad tablicą odjazdów stanął dokładnie o jedenastej czterdzieści. Szron liczy na nim zmiany warty, a ja wciąż widzę spóźnionych z nocnej zmiany.",
-        "Zielone kafle na ścianach i mozaika z nazwą Kamienna przetrwały powódź i Koalicję. Dobra robota starych murarzy, nie to co dzisiejsze plomby Orbisu.",
-        "Torbę konduktorską noszę do dziś, tylko zamiast dziurkacza trzymam w niej suche opatrunki i zapasowe baterie do latarek dla patroli.",
-        "Dzieciaki skaczą w klasy dokładnie tam, gdzie kiedyś ustawiała się kolejka do pierwszego wagonu. Przynajmniej śmiech niesie się pod sklepieniem tak samo."
+        "Proszę odsunąć się od krawędzi peronu. Przepraszam. Odruch.",
+        "Na tej ławce siadali ci, co nie zdążyli. Kaja mierzy ją wzrokiem od listopada.",
+        "Mam w aktach dwie minuty opóźnienia. Kobieta biegła z dzieckiem, co miałam zrobić?",
+        "Mała miała kalosze w kaczki. Biegła szybciej niż matka.",
+        "Tadek sprzedał mi mój własny kasownik. Drugi raz. Tym razem taniej.",
+        "Zapowiedzi czyta się wolno. Teo uważa, że za wolno. Dwadzieścia lat mi to mówi.",
+        "Pan Bruno chodzi nocą z latarką i myśli, że nikt nie widzi. Zostawiam mu herbatę w termosie."
       ],
       "reactions": {
         "firstVisit": [
-          "Witaj na Węźle Kamienna, Kurierze. Biletów już tu nie sprawdzam — jeśli szukasz przydziału, Kapitan Szron czeka przy tablicy na pierwszym peronie.",
-          "Dobrze widzieć kogoś nowego po tej stronie bramek. Ogrzej dłonie przy naszym ogniu i rozejrzyj się po hali, zanim ruszysz w pierwszy tunel."
+          "Stacja Kamienna, stacja końcowa. Przepraszam, chciałam to jeszcze raz powiedzieć."
         ],
         "victory": [
-          "Punktualny powrót z górnego sektora — za moich czasów wpisalibyśmy to do książki dyżurnego ruchu. Odpocznij chwilę przy ogniu, Kurierze.",
-          "Zawsze liczę w myślach tych, którzy wychodzą za wschodni portal. Dobrze móc odhaczyć twój kurs po stronie szczęśliwych powrotów."
+          "Kurs zakończony planowo. Proszę sprawdzić, czy nic nie zostało w tunelu."
         ],
-        "death": [
-          "Najważniejsze, że patrol dowiózł cię z powrotem na stację. Za bramkami bywa brutalnie, ale tutaj nikt nie zostaje sam na zimnym lastryko.",
-          "Weź głęboki oddech, jesteś już na drugim peronie. Kaja dorzuciła do beczki, więc usiądź na skrzynce, aż przestaną ci drżeć dłonie."
-        ],
-        "afterMission": {
-          "m01-maszty": [
-            "Przez te maszty w Niecce ludzie bali się nawet podejść do dawnych zejść metra. Dziś w nocy cała dzielnica oddycha odrobinę lżej.",
-            "Trzy wybuchy na powierzchni, a pod naszym sklepieniem tylko cichy brzęk kafli. Dobra robota, Kurierze — ten kurs należał do ciebie."
-          ],
-          "m03-list-przewozowy": [
-            "Listy przewozowe bez nazwisk, tylko numery i „klasa K”... Za moich czasów w wagonach woziło się ludzi do domu, nie w zaplombowanych chłodniach."
-          ],
-          "m06-odlewnia": [
-            "Tylu pasażerów z dawnej linii do Hut nigdy nie wróciło z nocnej zmiany. Teraz przynajmniej wiemy, kto podpisywał na nich wyroki w Odlewni.",
-            "Patrzyłam, jak Szron przekreśla Huty na tablicy odjazdów. Ta linia była martwa od lat, ale dopiero dzisiaj zamknęliśmy ją naprawdę."
+        "death": ["Proszę zająć miejsce. Nigdzie nie odjeżdżamy."]
+      },
+      "campaignLines": [
+        {
+          "after": "m20-cisza",
+          "lines": [
+            "Pani Nina spytała, od kiedy tu pracuję. Powiedziałam. Siedziała potem przy ogniu do drugiej."
+          ]
+        },
+        {
+          "after": "m20-cisza",
+          "lines": [
+            "Gasiłam ją ostatnia, w noc powodzi. Prosimy odsunąć się od krawędzi. Przepraszam. Ładnie świeci."
           ]
         }
-      }
+      ]
     },
     {
       "id": "olek",
       "name": "Olek",
       "role": "Kurier",
       "lines": [
-        "Makaron z tego wózka na peronie to najlepsze, co dziś jadłem. Biorę drugą miskę na szybko, bo za godzinę znów biegnę z meldunkiem pod estakadę.",
-        "Na górze aż huczy od plotek, bracie! Na targu przy kanale gadają, że ktoś w pojedynkę rozstawia po kątach patrole Kurogane — wychodzi, że to o tobie.",
-        "Wczoraj przemykałem pod Bulwarem: Orbis wywiesił nowe hologramy o „bezpiecznym mieście”, a dwie przecznice dalej stoją zasieki i wozy pancerne.",
-        "Moja robota to czysty sprint od studzienki do studzienki — paczka dla Leny, części dla Miry i z powrotem, zanim dron zdąży obrócić głowicę.",
-        "Hela wystawiła ten wózek z bulionem na drugi peron dla takich jak my, co wpadają tylko na pięć minut i nie mają czasu schodzić do głównego bufetu.",
-        "Widziałeś stare reklamy w szybie przy schodach ruchomych? Na powierzchni Helixa wciska ludziom jeszcze gorszy syf, tylko w ładniejszych neonach."
+        "Nie mogę gadać, mam cztery minuty. Dobra, trzy. Co tam?",
+        "Schodami dziewięć minut, szybem sześć. Szybem, ale potem śmierdzisz.",
+        "Zupę wypiłem w biegu, a miska została na trzecim piętrze. Hela jeszcze nie wie.",
+        "Pan Feliks mówi, że zdzieram lewą piętę. Bo cała trasa skręca w lewo!",
+        "Mam paczkę dla Grześka. Od Grześka. Sam sobie wysłał, żeby sprawdzić, czy dojdzie."
       ],
       "reactions": {
         "firstVisit": [
-          "O, nowy Kurier w Iskrze! Jak będziesz śmigał po dachach i zaułkach w sektorze, trzymaj tempo — dla ruchomego celu snajperzy Kurogane są za wolni.",
-          "Świeżo po poligonie, co? Łap miskę z wózka na rozgrzewkę, bo na powierzchni leje jak z cebra i nikt nie częstuje darmowym bulionem!"
+          "Też Kurier? Jaką masz trasę? Nie mów. Bulwar? Nie mów!"
         ],
         "victory": [
-          "Wiedziałem, że wrócisz przed czasem! Na ulicy pod wiaduktem już widziałem trzy wozy na sygnale — pięknie im tam podniosłeś ciśnienie!",
-          "Szybki wypad, szybki powrót, dokładnie w naszym stylu! Zgarniaj gorący makaron z wózka, póki Kuba nie wyjadł wszystkiego po drodze z targu."
+          "Dwa bloki dalej było słychać! Stałem pod daszkiem i jadłem bułkę."
         ],
         "death": [
-          "Ej, żyjesz! Jak chłopaki nieśli cię przez tunel, myślałem, że już po tobie, ale widzę, że twarda sztuka z ciebie. Zjedz coś ciepłego na stojąco!",
-          "Każdy kurier kiedyś wpadnie na patrol za rogiem, nie łam się! Otrzep kurtkę, łyknij gorącego wywaru z wózka i następnym razem bierz zakręt szerzej."
+          "Biegłem po Zofię. Minuta czterdzieści. Mój rekord i nie chcę go poprawiać."
         ],
         "afterMission": {
           "m01-maszty": [
-            "Chłopie, jak te trzy maszty w Niecce poszły z dymem, ludzie na dachach pod estakadą otwierali okna i bili brawo! Cała ulica o tym gada!"
-          ],
-          "m03-list-przewozowy": [
-            "W porcie do rana stały blokady na trzech skrzyżowaniach! Przebiegłem bocznym kanałem, a strażnicy Kurogane wyglądali, jakby zgubili wypłatę."
-          ],
-          "m06-odlewnia": [
-            "Na powierzchni nikt jeszcze nie wierzy, że Odlewnia Brandta padła w jedną noc. W Hutach ludzie wychodzą przed bramy i patrzą na wygaszone kominy.",
-            "Po takiej akcji w Hutach możesz brać z wózka dokładkę bez kolejki do końca roku! Nawet Hela dziś nie krzyczy, jak ktoś siorbie nad miską."
+            "Trzy maszty, jeden po drugim! Ludzie otwierali okna. Jeden pan bił brawo pokrywką."
           ]
         }
-      }
+      },
+      "campaignLines": [
+        {
+          "until": "m07-nocny-dyzur",
+          "lines": [
+            "Trzeci list do Zofii, bez nadawcy. Ona go nie otwiera, ja go nie czytam. Męczące to."
+          ]
+        },
+        {
+          "after": "m01-maszty",
+          "lines": [
+            "Pan Henryk zszedł po list na sam dół, w kapciach. Dziesięć pięter. Pytał o Lenę."
+          ]
+        },
+        {
+          "after": "m17-przerwa-w-dostawie",
+          "lines": [
+            "Na Bulwarze ciemno, biegam na pamięć. Dziewięćset czternaście schodów, jakby kto pytał."
+          ]
+        }
+      ]
     },
     {
       "id": "lucja",
       "name": "Łucja",
       "role": "Praczka",
       "lines": [
-        "Uważaj na sznury, Kurierze. Pranie schnie tu dwa dni, bo od tunelu ciągnie wilgocią.",
-        "Zdejmuj ten mokry płaszcz, dziecko, bo się rozchorujesz. Dam ci suchy koc, a płaszcz pójdzie na sznur. Przy Kai wyschnie szybciej.",
-        "Wiesz, że Bruno trzeci tydzień łata ten sam rękaw? Powiedziałam mu: albo nowa kurtka, albo przestań się czołgać pod torami.",
-        "Z prania wiem o was wszystko. Czyja koszula pachnie smarem, czyja prochem, a kto wraca z krwią na mankiecie i mówi, że to sos.",
-        "Mydło mamy z Hut, ale ze starych zapasów. Szoruj kołnierz, nie rękawy, bo to na kołnierzu zbiera się najwięcej brudu.",
-        "Nie stój pod sznurami, bo ci kapie za kołnierz. Siadaj, zaraz zaparzę ci coś ciepłego, wyglądasz jak z krzyża zdjęty."
+        "Zdejmuj, dziecko. Płaszcz, mówię. Toż z tego można wodę na herbatę wykręcić.",
+        "Siedemnaście lewych skarpet. Siedemnaście! Czy wy na jednej nodze chodzicie?",
+        "Bruno mówi, że o ścianę. A na rękawie smar z osi. Pięciu synów opierałam, ja znam smar.",
+        "Kapitanowi krochmalę kołnierzyk. Nie prosił. Ale stoi potem jakoś prościej.",
+        "Mydło kroję nitką, na kosteczki. Zofii większe, bo myje ręce i myje.",
+        "Nie stój pod sznurem, bo kapie. No masz. Kapnęło."
       ],
       "reactions": {
         "firstVisit": [
-          "Nowy? Oddaj kurtkę, to ci przepiorę. Nie dyskutuj, w tym czymś pachniesz jak magazyn Kurogane po deszczu.",
-          "Ach, to ty jesteś ten nowy Kurier. Chudy jesteś. Wpadaj na drugi peron, zawsze znajdzie się dla ciebie coś suchego."
+          "Kto cię puścił na taki deszcz w czymś takim? Nikt? To od dziś ja puszczam. Albo nie."
         ],
         "victory": [
-          "Wróciłeś, dzięki Bogu. Dawaj ubranie na sznur, a sam do bufetu. I żadnych dyskusji, ja tu matkuję.",
-          "Cały jesteś? Pokaż ręce. No, to dobrze. Zostaw buty przy ogniu, wyszoruję ci rękawy, zanim zaschnie."
+          "Wszystko na sobie? Buty dwa? No, to chwała Bogu i do miski."
         ],
         "death": [
-          "Matko, ale cię zmoczyło. Zdejmuj to wszystko, dam ci koc i gorącą herbatę. Zofia obejrzy cię, jak przestaniesz się trząść.",
-          "Cicho, cicho. Wyprałam już gorsze rzeczy niż twoja kurtka. Siadaj przy Kai, ja zajmę się resztą."
+          "Już, już. Krew pierze się w zimnej, resztę w ciepłej. Daj rękę, dziecko."
         ],
         "afterMission": {
-          "m01-maszty": [
-            "Maszty w Niecce poszły z dymem, a sadza leci aż tutaj. Kurtkę przynieś mi dziś, nie jutro, bo w tkaninie zaschnie na amen.",
-            "Olek mówił, że ludzie na dachach klaskali. Ładnie, ale po takim dymie będę miała pranie na tydzień."
-          ],
-          "m03-list-przewozowy": [
-            "Port, kontenery, chłodnie. Pachniesz mrożonką i smarem. Daj to tutaj, a jak wyschnie, nikt nie pozna, że było w porcie."
-          ],
           "m06-odlewnia": [
-            "Z Odlewni przyszedł popiół i osiadł mi na sznurach. Nie narzekam, powtórzę pranie, bo to znaczy, że wygraliście.",
-            "Szron stoi pod tablicą i nie odzywa się od rana. Zanieś mu gorącej herbaty, ode mnie nie przyjmie, a przemarznie."
+            "Popiół z Hut osiadł mi na sznurach. Wyprałam drugi raz i nawet nie sarknęłam."
           ]
         }
-      }
+      },
+      "campaignLines": [
+        {
+          "after": "m03-list-przewozowy",
+          "lines": [
+            "Z portu przyszło wszystko jak śledzie. Trzy prania i dalej czuć. Kot chodzi za twoim płaszczem."
+          ]
+        },
+        {
+          "after": "m13-kamerton",
+          "until": "m15-kamienna",
+          "lines": [
+            "Dwanaście prześcieradeł dziennie. A niech będzie dwadzieścia, byle ktoś pod nimi marudził."
+          ]
+        }
+      ]
     },
     {
       "id": "tadek",
       "name": "Tadek",
       "role": "Straganiarz",
       "lines": [
-        "Baterie, świece, suchary z Hut. Na peronie pierwszym taniej niż na targu, słowo.",
-        "Ostatnia sztuka, Kurierze, naprawdę ostatnia! Tydzień temu też była ostatnia, ale ta jest jeszcze bardziej ostatnia, uwierz mi.",
-        "Latarka na korbkę, prawie nowa. Prawie, bo jedna korbka wyłamana, ale druga działa jak marzenie. Dla ciebie pół ceny.",
-        "Za tą barykadą, tam gdzie zachodni portal, leży podobno cały skład towaru. Ja tam nie chodzę. Nie jestem głupi, tylko kupiec.",
-        "Handel to zaufanie. Taki z Kurogane też chciał u mnie kupić, ale nie sprzedałem. Zapłaciłby kulą, a nie kredytem.",
-        "Nie targuj się tak, nie lubię, kiedy ktoś ma rację. Dobra, dziesięć procent taniej, ale nikomu ani słowa, bo interes padnie."
+        "Latarka na korbkę, ostatnia sztuka. Korbka też ostatnia sztuka, więc ostrożnie.",
+        "Cegła z Kamiennej, autentyk. Olek sprzedaje je na górze na pamiątkę. Ja tu dłubię.",
+        "Kasownik konduktorski, jedyny taki. Dwa razy sprzedany, czyli ma branie.",
+        "U Marka wszystko chodzi i za to się płaci. U mnie cicho leży.",
+        "Reklamacji nie przyjmuję. Mogę wysłuchać.",
+        "Weź tę czapkę. Nie pasuje? Głowa się ułoży.",
+        "Buty, czterdzieści jeden, lekko wilgotne. Znalezione pod kładką. Ostatnia para."
       ],
       "reactions": {
         "firstVisit": [
-          "Nowy w stacji, tak? Wchodź, rozejrzyj się. Wszystko ostatnia sztuka, więc nie zwlekaj, bo jutro tego nie będzie.",
-          "Dobry wieczór! Tadek, handluję czym się da. Jak czegoś potrzebujesz, to ja to mam, a jak nie mam, to znajdę."
+          "Pierwsza wizyta? Na pierwszą wizytę są ceny specjalne. Specjalne dla mnie."
         ],
         "victory": [
-          "Wracasz bogaty w doświadczenie, a pewnie ubogi w amunicję. Mam akurat ostatnią paczkę, ale tylko dziś taniej.",
-          "Wracasz cały, to wracaj i do mnie. Dobrego klienta poznaję po tym, że przeżywa. Czego dziś szukasz?"
+          "Szczęśliwa kurtka, co? Odkupię. Napiszę na kartce, że szczęśliwa."
         ],
-        "death": [
-          "Oj, nieładnie wyglądasz. Daj spokój tym wielkim misjom i kup sobie porządny hełm. Ostatni. Dla ciebie z rabatem.",
-          "No i po co ci to było? Ja nie krytykuję, ja tylko mówię, że mam jeszcze jedną apteczkę. Ostatnią, rzecz jasna."
-        ],
-        "afterMission": {
-          "m01-maszty": [
-            "Po masztach w Niecce wszyscy chcą baterii. Ostatnie sztuki poszły w godzinę, a kolejna dostawa jutro. Ostatnia, oczywiście.",
-            "Ludzie mówią o was z podziwem. Ja mówię: świetnie, bo klienci w dobrym humorze płacą bez targowania. Prawie."
-          ],
-          "m03-list-przewozowy": [
-            "Port i chłodnie? Jak coś ci zostało z tamtego towaru, to ja chętnie wezmę w komis. Uczciwie, jak zawsze."
-          ],
-          "m06-odlewnia": [
-            "Odlewnia padła, a ja nie mam ani kawałka żelaza na pamiątkę. Jak coś masz w kieszeni, kupuję. Dobra cena.",
-            "Szron przekreślił Huty, więc suchary z Hut to teraz towar kolekcjonerski. Mam dwie paczki, ostatnie. Cena do uzgodnienia."
+        "death": ["Mówiłem: weź hełm. Nie mówiłem? To mówię. Ostatni."]
+      },
+      "campaignLines": [
+        {
+          "after": "m03-list-przewozowy",
+          "lines": [
+            "Mam stempel portowy, czyściutki. Postawisz na czym chcesz i od razu jest droższe."
+          ]
+        },
+        {
+          "after": "m15-kamienna",
+          "lines": [
+            "Towar popowodziowy, wszystko minus połowa! Mokre, ale za to opłukane."
           ]
         }
-      }
+      ]
     },
     {
       "id": "wiesia",
       "name": "Wiesia",
       "role": "Obserwatorka",
       "lines": [
-        "Z galerii widać cały peron. Zapisuję, kto schodzi z tuneli i o której.",
-        "Patrol Kurogane przechodzi górą co czterdzieści minut. Dziś spóźnił się o siedem. To nie jest dobry znak.",
-        "Pociąg-widmo. Wczoraj trzy, przedwczoraj dwa. Bez świateł, bez dźwięku. Zapisuję godziny. Nikt nie pyta po co.",
-        "Mapa na stole to nie ozdoba. Każda szpilka to patrol, wejście albo dron. Dotkniesz, to palce ci pozbieram.",
-        "Mało gadam, dużo patrzę. Kto za dużo mówi, ten nie widzi. Szron wie, co ma, dlatego mnie tu posadził.",
-        "Zachodni portal zabarykadowany. Tadek twierdzi, że tam nic nie ma. Ja liczę dłużej niż on i wiem, że czasem coś się rusza."
+        "Trzecia siedemnaście. Skład bez świateł, jeden wagon, od strony Hut. Czwarty raz w tym miesiącu.",
+        "Hela schodzi o piątej czterdzieści jeden. Zawsze. Grali o to na pieniądze i nikt mnie nie spytał.",
+        "Kapitan: trzecia dziesięć, trzecia czterdzieści, czwarta pięć. Myśli, że chodzi cicho.",
+        "Nie stój w świetle. Pół kroku. Teraz dobrze.",
+        "Wachtę kończę o szóstej. Zostaję do siódmej. O siódmej ładnie pada przez kratę.",
+        "Dwudziesta dziesięć, kładka. Wzrost metr dwadzieścia, puszcza buty na wodę. Nie zgłaszam.",
+        "Mam trzydzieści zeszytów. Szron czyta co piąty. Myśli, że nie wiem, który."
       ],
       "reactions": {
         "firstVisit": [
-          "Nowy. Zapisane. Zszedłeś o osiemnastej dwanaście. Idź, odpocznij, nie przeszkadzaj w liczeniu.",
-          "Cicho wchodzisz. Dobrze. Na górze patrol, nie stój przy balustradzie, bo cię widać z hali."
+          "Zapisane: jedna osoba, mokra, od strony Kuźni. Imię dopiszę, jak zostaniesz."
         ],
         "victory": [
-          "Wróciłeś. Notuję godzinę. Przez ciebie dwa patrole zmieniły trasę. Dobra robota, ale bez gadania.",
-          "Dziewiętnasta czterdzieści. Cały. Dobrze. Idź do bufetu, ja dopiszę to do rejestru."
+          "Dwudziesta druga zero osiem, wejście. Lewy but rozwiązany."
         ],
         "death": [
-          "Wnieśli cię o dwudziestej trzeciej piętnaście. Zapisane. Odpocznij, ja patrzę na tunel za ciebie.",
-          "Ślad od schodów do Zofii. Zanotowałam. Nie wstawaj, to nie pora na odwagę."
+          "Niosły cię cztery osoby. Jedenaście minut od bramy do łóżka. Nie siadałam."
         ],
         "afterMission": {
           "m01-maszty": [
-            "Trzy huki w Niecce, zapisane o drugiej siedem. Patrol na górze zawrócił po dziesięciu minutach. Dobry wynik.",
-            "Po masztach drony latały nad dzielnicą godzinę, potem odeszły. Policzone."
-          ],
-          "m03-list-przewozowy": [
-            "Port. Kurogane przesunęło dwa patrole na nabrzeże. Nasza stacja przez trzy godziny miała mniej oczu na sobie. Zapisane."
-          ],
-          "m06-odlewnia": [
-            "Odlewnia. Komin zgasł, poświata nad Hutami zniknęła o trzeciej dziesięć. Pociąg-widmo przejechał o czwartej. Pierwszy od tygodnia.",
-            "Szron stoi pod tablicą i patrzy na mapę. Ja patrzę na niego. Obie strony coś liczą."
+            "Druga siedem, trzy huki. Drony kręciły się godzinę i odeszły. Pierwszy raz mam pustą stronę."
           ]
         }
-      }
+      },
+      "campaignLines": [
+        {
+          "after": "m14-palacz",
+          "lines": [
+            "Sprawdziłam wstecz, trzy lata. Co drugi czwartek wychodził na godzinę. Miałam to zapisane i nic nie powiedziałam."
+          ]
+        },
+        {
+          "after": "m15-kamienna",
+          "lines": [
+            "Druga pięćdziesiąt cztery. To ostatni wpis z tamtej nocy. Dalej kartki są sklejone.",
+            "Kronikę po Tomaszu mam w wagonie przy kładce. Ja wpisuję godziny. Reszta pisze, co chce, i nie dba o margines."
+          ]
+        },
+        {
+          "after": "sprawa-zeszyt",
+          "lines": [
+            "Zeszyt trzydziesty drugi. Pierwsza strona: „Oddałam tamten. Nie żałuję. 21:15”."
+          ]
+        }
+      ]
     }
   ],
   "conversations": [
@@ -1773,157 +2336,622 @@
       ]
     },
     {
-      "id": "hela_kuba_market",
-      "npcs": ["hela", "kuba"],
+      "id": "hela_rudy_rzepa",
+      "npcs": ["hela", "rudy"],
+      "until": "m03-list-przewozowy",
       "lines": [
         {
-          "npc": "kuba",
-          "text": "Hela, znowu rzepa i suszona soja. Pod estakadą zabuliliśmy za ten worek dwa razy więcej niż tydzień temu."
+          "npc": "hela",
+          "text": "Rudy, gdzie jest worek, co stał przy piecu?"
+        },
+        {
+          "npc": "rudy",
+          "text": "Jaki worek?"
         },
         {
           "npc": "hela",
-          "text": "Bo jak widzą twoją zmęczoną minę, Kuba, to od razu doliczają podatek od naiwności. Postaw to przy garnkach, zaraz coś z tego wyczaruję."
+          "text": "Rzepa. Dwadzieścia kilo."
         },
         {
-          "npc": "kuba",
-          "text": "Moje kolana nie znają słowa „zaraz”. Następnym razem wyślij Pawła, niech im pomacha przepisami."
+          "npc": "rudy",
+          "text": "A. To już nie jest rzepa."
         },
         {
           "npc": "hela",
-          "text": "Paweł by im zrobił kontrolę wagi i wrócilibyśmy bez kolacji. Masz, napij się ciepłego wywaru i siadaj na chwilę."
+          "text": "...Nalej."
         }
       ]
     },
     {
-      "id": "jarek_ewa_courier",
+      "id": "hela_rudy_kasza",
+      "npcs": ["rudy", "hela"],
+      "after": "m03-list-przewozowy",
+      "lines": [
+        {
+          "npc": "rudy",
+          "text": "Jedenaście butelek rzepówki i koniec. Nie mam z czego."
+        },
+        {
+          "npc": "hela",
+          "text": "Kaszy ci nie dam."
+        },
+        {
+          "npc": "rudy",
+          "text": "Nic nie mówiłem o kaszy."
+        },
+        {
+          "npc": "hela",
+          "text": "Patrzyłeś na nią."
+        }
+      ]
+    },
+    {
+      "id": "hela_jarek_ewa_supper",
+      "npcs": ["jarek", "ewa", "hela"],
+      "lines": [
+        {
+          "npc": "jarek",
+          "text": "A najgorsze, że on podobno chodzi na dwóch łapach."
+        },
+        {
+          "npc": "ewa",
+          "text": "Kto?"
+        },
+        {
+          "npc": "jarek",
+          "text": "Niedźwiedź."
+        },
+        {
+          "npc": "hela",
+          "text": "Ten, którego wymyśliłeś przy mojej ladzie?"
+        },
+        {
+          "npc": "jarek",
+          "text": "Ale dwie łapy to już nie ode mnie!"
+        },
+        {
+          "npc": "ewa",
+          "text": "Widziałam ślady. Jedz."
+        }
+      ]
+    },
+    {
+      "id": "jarek_ewa_seat",
       "npcs": ["jarek", "ewa"],
       "lines": [
         {
           "npc": "jarek",
-          "text": "Mówię ci, Ewa, słyszałem to prosto od chłopaków z przekaźnika — ten nowy naprawdę zatrzymał kontener samym Rezonansem."
+          "text": "O, Ewa. Akurat wolne."
         },
         {
           "npc": "ewa",
-          "text": "Jarek, ty słyszałeś też, że w czerwcu Orbis wyłączy kamery na Bulwarze. Zamiast plotek lepiej popatrz na trasy dronów nad kanałem."
+          "text": "Leży na nim twoja kurtka."
         },
         {
           "npc": "jarek",
-          "text": "Patrzyłem! Dwa przelatują nad starym szyldem Helixy, potem odbijają na maszty Kurogane. Ale i tak uważam, że Szron przyprowadził tu asa."
+          "text": "Zdejmę. Przypadkiem leży."
         },
         {
           "npc": "ewa",
-          "text": "Oby ten as umiał też schować głowę, kiedy snajper odpala laser. Reszta wyjdzie w praniu."
+          "text": "Wczoraj też leżała."
+        },
+        {
+          "npc": "jarek",
+          "text": "Wczoraj to był sweter."
         }
       ]
     },
     {
       "id": "rudy_nina_jukebox",
-      "npcs": ["rudy", "nina"],
+      "npcs": ["nina", "rudy"],
+      "until": "m11-nadajnik",
       "lines": [
         {
           "npc": "nina",
-          "text": "Rudy, przestaw tę szafę o pół tonu, bo przy basie znowu trzeszczy jak zepsuty głośnik Orbisu."
+          "text": "Masz walca?"
         },
         {
           "npc": "rudy",
-          "text": "To nie szafa, Nina, tylko moje szklanki drżą przed twoim kolejnym kursem z Bulwaru. Co przywiozłaś tym razem?"
+          "text": "Mam trzy kawałki i przy żadnym nie da się wirować. Dla kogo?"
         },
         {
           "npc": "nina",
-          "text": "Trochę czystych filtrów i jedną starą płytę, której nikt na górze już nie słucha. Celnik na bramce wolał patrzeć w telefon."
+          "text": "Dla celnika."
         },
         {
           "npc": "rudy",
-          "text": "Za dobrą muzykę polewam podwójnie. Tylko uważaj następnym razem, bo na Bulwarze coraz częściej zmieniają warty."
+          "text": "Łapówka?"
+        },
+        {
+          "npc": "nina",
+          "text": "Nie wiem. Pytał tak, jakby to było dla jego mamy."
+        }
+      ]
+    },
+    {
+      "id": "rudy_nina_doors",
+      "npcs": ["nina", "rudy"],
+      "lines": [
+        {
+          "npc": "nina",
+          "text": "Miałam pięć lat. Drzwi już się zamykały i ktoś złapał je ręką."
+        },
+        {
+          "npc": "rudy",
+          "text": "Kto?"
+        },
+        {
+          "npc": "nina",
+          "text": "Mama widziała tylko rękaw od munduru. Skład ruszył spóźniony i całą drogę było jej wstyd."
+        },
+        {
+          "npc": "rudy",
+          "text": "A tobie?"
+        },
+        {
+          "npc": "nina",
+          "text": "Mnie spadł kalosz."
         }
       ]
     },
     {
       "id": "tomasz_rudy_barrel",
-      "until": "m14-palacz",
       "npcs": ["tomasz", "rudy"],
+      "until": "m14-palacz",
       "lines": [
         {
           "npc": "tomasz",
-          "text": "Dwanaście lat minęło, Rudy, a ta beczka przy pasażu kiosków grzeje lepiej niż połowa grzejników w starych blokach Niecki."
+          "text": "...siedem osób i jedna łyżka, rozumiesz."
         },
         {
           "npc": "rudy",
-          "text": "I dym z niej gryzie w oczy tak samo jak pierwszego dnia, Tomasz. Pamiętasz, jak w sześciu siedzieliśmy tu po ciemku bez jednej lampy?"
+          "text": "Wczoraj było sześć."
         },
         {
           "npc": "tomasz",
-          "text": "Pamiętam. Wtedy nikt nie wierzył, że przetrwamy do zimy, a teraz mamy warsztat, radio i nawet dzieciaki biegają po peronie."
+          "text": "Bo wczoraj nie liczyłem Piotra."
         },
         {
           "npc": "rudy",
-          "text": "Dopóki Koalicja myśli, że jesteśmy tylko garstką cieni w starym metrze, możemy jeszcze chwilę spokojnie podkładać do ognia."
+          "text": "Dolać ci?"
+        },
+        {
+          "npc": "tomasz",
+          "text": "Dolej. Temu z brzegu też."
         }
       ]
     },
     {
-      "id": "marek_grzes_tunnel",
-      "npcs": ["marek", "grzes"],
+      "id": "tomasz_nina_dance",
+      "npcs": ["nina", "tomasz"],
+      "until": "m14-palacz",
       "lines": [
         {
-          "npc": "grzes",
-          "text": "Marek, w zachodnim tunelu za barykadą od godziny jest podejrzanie cicho. Nawet szczury przy workach przestały skrobać."
+          "npc": "nina",
+          "text": "Jeden kawałek."
+        },
+        {
+          "npc": "tomasz",
+          "text": "Moje kolana mają godzinę policyjną."
+        },
+        {
+          "npc": "nina",
+          "text": "To na siedząco. Same ręce."
+        },
+        {
+          "npc": "tomasz",
+          "text": "Niech będzie. Ale prowadzę."
+        }
+      ]
+    },
+    {
+      "id": "tomasz_nina_first_settlers",
+      "npcs": ["nina", "tomasz"],
+      "until": "m14-palacz",
+      "lines": [
+        {
+          "npc": "nina",
+          "text": "Tomasz, a jak to jest, że Kurogane nigdy tu nie zeszło?"
+        },
+        {
+          "npc": "tomasz",
+          "text": "Szczęście."
+        },
+        {
+          "npc": "nina",
+          "text": "Dwanaście lat?"
+        },
+        {
+          "npc": "tomasz",
+          "text": "Pij, bo ci wystygnie."
+        }
+      ]
+    },
+    {
+      "id": "rudy_nina_cup",
+      "npcs": ["nina", "rudy"],
+      "after": "m14-palacz",
+      "until": "m20-cisza",
+      "lines": [
+        {
+          "npc": "nina",
+          "text": "Zabierz tę herbatę, Rudy. Jest zimna."
+        },
+        {
+          "npc": "rudy",
+          "text": "Zaraz."
+        },
+        {
+          "npc": "nina",
+          "text": "Wczoraj też mówiłeś zaraz."
+        },
+        {
+          "npc": "rudy",
+          "text": "To jego kubek. Nie wiem, czy się go myje, czy wyrzuca."
+        }
+      ]
+    },
+    {
+      "id": "kaja_bruno_irena_fire",
+      "npcs": ["kaja", "irena", "bruno"],
+      "lines": [
+        {
+          "npc": "kaja",
+          "text": "Zostały dwa podkłady. Potem biorę się za ławkę."
+        },
+        {
+          "npc": "irena",
+          "text": "Tę?"
+        },
+        {
+          "npc": "kaja",
+          "text": "Tę."
+        },
+        {
+          "npc": "bruno",
+          "text": "Poczekaj do jutra! Może gdzieś się... znajdzie jakiś dąb."
+        },
+        {
+          "npc": "kaja",
+          "text": "W nocy? Sam z siebie?"
+        },
+        {
+          "npc": "bruno",
+          "text": "Dęby tak mają."
+        }
+      ]
+    },
+    {
+      "id": "kaja_irena_door",
+      "npcs": ["irena", "kaja"],
+      "lines": [
+        {
+          "npc": "irena",
+          "text": "Wstrzymałam skład na dwie minuty. Teo mi tego nie darował."
+        },
+        {
+          "npc": "kaja",
+          "text": "Dwadzieścia lat temu."
+        },
+        {
+          "npc": "irena",
+          "text": "I cztery miesiące. Mała zgubiła u nas kalosz."
+        },
+        {
+          "npc": "kaja",
+          "text": "I co z nim zrobiłaś?"
+        },
+        {
+          "npc": "irena",
+          "text": "Leży w rzeczach znalezionych. Termin odbioru dawno minął."
+        }
+      ]
+    },
+    {
+      "id": "bruno_irena_night",
+      "npcs": ["irena", "bruno"],
+      "lines": [
+        {
+          "npc": "irena",
+          "text": "Panie Bruno, o trzeciej w nocy coś skrzypiało."
+        },
+        {
+          "npc": "bruno",
+          "text": "U mnie? Skąd! Spałem jak podkład!"
+        },
+        {
+          "npc": "irena",
+          "text": "Oś. Prawa."
+        },
+        {
+          "npc": "bruno",
+          "text": "...Dam smaru."
+        },
+        {
+          "npc": "irena",
+          "text": "Dziękuję. I latarkę proszę trzymać niżej."
+        }
+      ]
+    },
+    {
+      "id": "kuba_kaja_debt",
+      "npcs": ["kaja", "kuba"],
+      "until": "m03-list-przewozowy",
+      "lines": [
+        {
+          "npc": "kaja",
+          "text": "Kuba. Ile ty właściwie przegrałeś?"
+        },
+        {
+          "npc": "kuba",
+          "text": "Nic nie przegrałem. Zaokrągliłem."
+        },
+        {
+          "npc": "kaja",
+          "text": "Do ilu?"
+        },
+        {
+          "npc": "kuba",
+          "text": "Do wiosny."
+        }
+      ]
+    },
+    {
+      "id": "szron_kaja_sleep",
+      "npcs": ["kaja", "szron"],
+      "lines": [
+        {
+          "npc": "kaja",
+          "text": "Kapitanie, już późno."
+        },
+        {
+          "npc": "szron",
+          "text": "Za dziesięć dwunasta."
+        },
+        {
+          "npc": "kaja",
+          "text": "Godzinę temu też było za dziesięć."
+        },
+        {
+          "npc": "szron",
+          "text": "Bo ten zegar stoi. Dlatego go lubię."
+        }
+      ]
+    },
+    {
+      "id": "szron_kaja_miska",
+      "npcs": ["kaja", "szron"],
+      "after": "m06-odlewnia",
+      "until": "m14-palacz",
+      "lines": [
+        {
+          "npc": "kaja",
+          "text": "Hela zostawiła miskę. Stygnie."
+        },
+        {
+          "npc": "szron",
+          "text": "Dziewięć lat układałem, co mu powiem."
+        },
+        {
+          "npc": "kaja",
+          "text": "I co?"
+        },
+        {
+          "npc": "szron",
+          "text": "Nie zdążyłem z pierwszym zdaniem."
+        },
+        {
+          "npc": "kaja",
+          "text": "Postawię bliżej ognia."
+        }
+      ]
+    },
+    {
+      "id": "szron_planning",
+      "npcs": ["szron"],
+      "lines": [
+        {
+          "npc": "szron",
+          "text": "Pierwsza drużyna wraca o czwartej. Druga dziesięć po. Nie razem, bo razem gadają."
+        },
+        {
+          "npc": "szron",
+          "text": "Kto mi tu powiesił „kup mleko”?"
+        },
+        {
+          "npc": "szron",
+          "text": "Sześć minut między patrolami. Pięć. Liczmy pięć."
+        }
+      ]
+    },
+    {
+      "id": "szron_kuba_hook",
+      "npcs": ["szron", "kuba"],
+      "lines": [
+        {
+          "npc": "szron",
+          "text": "Kuba. Zmywanie. Czwartek."
+        },
+        {
+          "npc": "kuba",
+          "text": "W czwartek mam plecy."
+        },
+        {
+          "npc": "szron",
+          "text": "A w piątek?"
+        },
+        {
+          "npc": "kuba",
+          "text": "W piątek odpoczywam po czwartku."
+        },
+        {
+          "npc": "szron",
+          "text": "Zapisuję: czwartek i piątek."
+        }
+      ]
+    },
+    {
+      "id": "marek_tadek_market",
+      "npcs": ["marek", "tadek"],
+      "lines": [
+        {
+          "npc": "marek",
+          "text": "Ile masz tych ostatnich latarek?"
+        },
+        {
+          "npc": "tadek",
+          "text": "Jedną."
         },
         {
           "npc": "marek",
-          "text": "To pewnie dlatego, że wyprzedałem w hali biletowej cały zapas suszonego mięsa. Jak nie ma jedzenia, to i gryzonie idą pod estakadę."
+          "text": "A w skrzyni?"
         },
         {
-          "npc": "grzes",
-          "text": "Mówię poważnie. Nad kanałem znowu krążył zwiadowca, a ty rozkładasz ogniwa po kasach jak na wystawie."
+          "npc": "tadek",
+          "text": "W skrzyni są następne ostatnie."
+        }
+      ]
+    },
+    {
+      "id": "marek_tadek_watch",
+      "npcs": ["tadek", "marek"],
+      "until": "m20-cisza",
+      "lines": [
+        {
+          "npc": "tadek",
+          "text": "Ja bym ten zegarek sprzedał w dziesięć minut."
         },
         {
           "npc": "marek",
-          "text": "Spokojnie, Grzesiek. Jak usłyszysz coś więcej niż kapiącą ze sklepienia wodę, wtedy będziemy pakować stragan. Na razie pilnuj portalu."
+          "text": "Wiem."
+        },
+        {
+          "npc": "tadek",
+          "text": "Dawali ci tysiąc. Teo wziął za niego czterdzieści."
+        },
+        {
+          "npc": "marek",
+          "text": "Klient ci stoi, Tadek."
+        },
+        {
+          "npc": "tadek",
+          "text": "Gdzie?"
         }
       ]
     },
     {
-      "id": "lena_radio_broadcast",
-      "npcs": ["lena"],
+      "id": "feliks_marek_boots",
+      "npcs": ["marek", "feliks"],
+      "until": "m18-strojenie",
       "lines": [
         {
-          "npc": "lena",
-          "text": "Tu nocne pasmo z głębi Niecki, dla wszystkich, którzy jeszcze nie śpią przy wyłączonym świetle."
+          "npc": "marek",
+          "text": "Dwieście za te brązowe. Stoją i stoją."
         },
         {
-          "npc": "lena",
-          "text": "W oficjalnych wiadomościach Orbis Grid znów mówi o spokoju i wzroście wydajności. Wy dobrze wiecie, ile kosztuje ta cisza za oknem."
+          "npc": "feliks",
+          "text": "Nie."
         },
         {
-          "npc": "lena",
-          "text": "Uważajcie przy estakadach po północy i nie ufajcie darmowym punktom medycznym przy kanale. Pamiętajcie — na dole wciąż ktoś czuwa."
+          "npc": "marek",
+          "text": "Nikt po nie nie przyjdzie, Feliks."
         },
         {
-          "npc": "lena",
-          "text": "Zostawiam was z kawałkiem starego sygnału sprzed powodzi. Zanim nas namierzą, wyłączam nadajnik. Do usłyszenia jutro."
+          "npc": "feliks",
+          "text": "Ty sobie zegarek nakręć."
         }
       ]
     },
     {
-      "id": "zofia_teo_station",
-      "npcs": ["zofia", "teo"],
+      "id": "tadek_teo_clock",
+      "npcs": ["tadek", "teo"],
+      "until": "m20-cisza",
       "lines": [
         {
-          "npc": "zofia",
-          "text": "Teo, znowu zdjąłeś ciepłą kamizelkę. Chcesz skończyć z zapaleniem płuc i wylądować u tych rzeźników z Helixy?"
+          "npc": "tadek",
+          "text": "Teo, która jest?"
         },
         {
           "npc": "teo",
-          "text": "Prędzej zamarznę w tunelu, Zofia, niż dam sobie wbić ich darmową igłę. Kiedyś na Kamiennej mieliśmy normalną dyżurkę przy dyspozytorni."
+          "text": "Czternaście po."
         },
         {
-          "npc": "zofia",
-          "text": "Pamiętam tę dyżurkę, czasem tam zaglądałam po zmianie. Zanim woda zalała południowy tor, ludzie chociaż wiedzieli, co biorą."
+          "npc": "tadek",
+          "text": "Przecież nie masz zegarka."
         },
         {
           "npc": "teo",
-          "text": "I pociągi chodziły co dziesięć minut. Teraz przynajmniej mamy ciebie i czyste bandaże, to też sporo jak na takie czasy."
+          "text": "Pompa wzięła oddech. Bierze co kwadrans, minutę za wcześnie."
+        }
+      ]
+    },
+    {
+      "id": "olek_feliks_heel",
+      "npcs": ["olek", "feliks"],
+      "lines": [
+        {
+          "npc": "olek",
+          "text": "Panie Feliksie, na już! Stoję na jednej nodze!"
+        },
+        {
+          "npc": "feliks",
+          "text": "Widzę."
+        },
+        {
+          "npc": "olek",
+          "text": "Długo?"
+        },
+        {
+          "npc": "feliks",
+          "text": "Dziewięć ściegów."
+        },
+        {
+          "npc": "olek",
+          "text": "A szybciej?"
+        },
+        {
+          "npc": "feliks",
+          "text": "Jedenaście."
+        }
+      ]
+    },
+    {
+      "id": "grzes_olek_gate",
+      "npcs": ["olek", "grzes"],
+      "lines": [
+        {
+          "npc": "olek",
+          "text": "Paczka dla Grześka! Od... Grześka?"
+        },
+        {
+          "npc": "grzes",
+          "text": "Cicho. Połóż. Nie rzucaj."
+        },
+        {
+          "npc": "olek",
+          "text": "A co w niej jest?"
+        },
+        {
+          "npc": "grzes",
+          "text": "Kanapka. Trzeci dzień idzie. Nieźle."
+        }
+      ]
+    },
+    {
+      "id": "grzes_gate",
+      "npcs": ["grzes"],
+      "lines": [
+        {
+          "npc": "grzes",
+          "text": "Zenek? Jesteś?"
+        },
+        {
+          "npc": "grzes",
+          "text": "...Trzy. Cztery ode mnie."
+        },
+        {
+          "npc": "grzes",
+          "text": "U nas dziś była zupa. Nie wiem, co wy tam macie."
         }
       ]
     },
@@ -1932,20 +2960,69 @@
       "npcs": ["ola", "stas"],
       "lines": [
         {
-          "npc": "ola",
-          "text": "Dobra, Staś, teraz ty jesteś dronem Kurogane i lecisz nad torami, a ja jestem Kurierem i odbijam twoje strzały!"
-        },
-        {
           "npc": "stas",
-          "text": "Ale ja nie chcę być dronem! Zawsze każesz mi być tym złym, a potem spadam za ławkę."
+          "text": "Bilety do kontroli!"
         },
         {
           "npc": "ola",
-          "text": "Ktoś musi, inaczej Iskra nie ma z kim walczyć! Potem się zamienimy i ty będziesz miał ostrze plazmowe z kija."
+          "text": "Nie możesz być kontrolerem. Kontroler jest w wodzie."
         },
         {
           "npc": "stas",
-          "text": "Obiecujesz? Tylko nie uderzaj tak mocno jak wczoraj, bo Zofia znowu będzie sprawdzać mi łokieć."
+          "text": "To kim jestem?"
+        },
+        {
+          "npc": "ola",
+          "text": "Dronem."
+        },
+        {
+          "npc": "stas",
+          "text": "Zawsze jestem dronem!"
+        },
+        {
+          "npc": "ola",
+          "text": "Bo umiesz."
+        }
+      ]
+    },
+    {
+      "id": "ola_stas_tickets",
+      "npcs": ["ola", "stas"],
+      "until": "m06-odlewnia",
+      "lines": [
+        {
+          "npc": "stas",
+          "text": "Zostały nam cztery bilety."
+        },
+        {
+          "npc": "ola",
+          "text": "To wrzuć jeden, bo pstryka."
+        },
+        {
+          "npc": "stas",
+          "text": "A jak Iga zobaczy?"
+        },
+        {
+          "npc": "ola",
+          "text": "Iga jeździ bez biletu. Niech ona się boi."
+        }
+      ]
+    },
+    {
+      "id": "ola_stas_boots",
+      "npcs": ["ola", "stas"],
+      "lines": [
+        {
+          "npc": "ola",
+          "text": "Ten statek nazywa się „Czterdzieści jeden”."
+        },
+        {
+          "npc": "stas",
+          "text": "A gdzie drugi?"
+        },
+        {
+          "npc": "ola",
+          "text": "Pan Paweł go zapisał. Jak zapisał, to już jego."
         }
       ]
     },
@@ -1956,160 +3033,38 @@
       "lines": [
         {
           "npc": "stas",
-          "text": "Ola, patrz, Węgielek się nie boi! Chyba mruczy, słyszysz?"
+          "text": "On mruczy czy warczy?"
         },
         {
           "npc": "ola",
-          "text": "Cicho, bo go spłoszysz. Mruczy, mruczy! Ale ciepły, jak mały piecyk."
+          "text": "Mruczy. Warczy się w drugą stronę."
         },
         {
           "npc": "stas",
-          "text": "A może go zabierzemy do naszych kwater? Byłby nasz na zawsze."
+          "text": "Węgielek, masz bilet?"
         },
         {
           "npc": "ola",
-          "text": "Tomasz mówił, że Węgielek jest kotem całej stacji. Ale możemy go odwiedzać, kiedy tylko chcemy."
+          "text": "Koty mają ulgę. Mówiłam ci."
         }
       ]
     },
     {
-      "id": "wolan_bajt_night_shift",
-      "npcs": ["wolan", "bajt"],
+      "id": "ola_stas_sandwich",
+      "npcs": ["ola", "stas"],
+      "after": "m15-kamienna",
       "lines": [
         {
-          "npc": "bajt",
-          "text": "Doktor Wolan, te pakiety z szyfrowanych kanałów Orbisu mają dziwny narzut przy pomiarach aktywności sieci w Niecce."
+          "npc": "stas",
+          "text": "Zjadł całą kanapkę."
         },
         {
-          "npc": "wolan",
-          "text": "Zostaw na razie wykresy sieciowe, Bajt, i porównaj je z odczytami Rezonansu z ostatnich dni. Interesuje mnie próg obciążenia kory."
+          "npc": "ola",
+          "text": "Może to szczur."
         },
         {
-          "npc": "bajt",
-          "text": "Jasne, już wrzucam na drugi ekran. Szkoda tylko, że w tej wilgoci połowa serwerów grzeje się jak stary blaster."
-        },
-        {
-          "npc": "wolan",
-          "text": "Dopóki nikt z góry nie patrzy na nasze logi, możemy pracować spokojnie. Za godzinę zmienimy się na nocnej wachcie."
-        }
-      ]
-    },
-    {
-      "id": "witek_bag_drill",
-      "npcs": ["witek"],
-      "lines": [
-        {
-          "npc": "witek",
-          "text": "Raz, dwa, trzy — wyjście z biodra. Nie zatrzymuj ręki po trzecim cięciu, bo w klatce od razu dostaniesz kontrę."
-        },
-        {
-          "npc": "witek",
-          "text": "Garda wysoko, łokieć przy żebrach. Parowanie to ułamek sekundy, nie czekaj, aż pocisk sam zwolni."
-        },
-        {
-          "npc": "witek",
-          "text": "Oddech, krok w bok, ciężkie zejście. Jeszcze dziesięć serii, zanim w tej hali zapadnie cisza."
-        },
-        {
-          "npc": "witek",
-          "text": "Kurwa, szew znowu puszcza na worku. Mira mnie zabije, jak znowu przyjdę po łatę z taśmy."
-        }
-      ]
-    },
-    {
-      "id": "hela_jarek_ewa_supper",
-      "npcs": ["hela", "jarek", "ewa"],
-      "lines": [
-        {
-          "npc": "hela",
-          "text": "Ewa, podsuń miskę, doleję ci jeszcze gorącej zupy. Po powrocie z Niecki nawet nie zdążyłaś ściągnąć przemoczonej kurtki."
-        },
-        {
-          "npc": "jarek",
-          "text": "A słyszeliście, co gadają pod estakadą? Podobno w nocy przy wieży Orbisu zniknął cały patrol i nikt nie wie, kto ich zgarnął."
-        },
-        {
-          "npc": "hela",
-          "text": "Jarek, daj dziewczynie zjeść w spokoju. Ledwo weszła z deszczu, a ty już jej serwujesz bajki z targu zamiast kolacji."
-        },
-        {
-          "npc": "jarek",
-          "text": "To nie bajki, Hela! Chłopaki z nocnej zmiany na przekaźniku mówili, że nawet sygnatury zniknęły z..."
-        },
-        {
-          "npc": "ewa",
-          "text": "Jarek, zamknij się i jedz swoją rzepę. O północy mam kolejną zmianę przy kanale i nie chcę słuchać twoich plotek."
-        }
-      ]
-    },
-    {
-      "id": "tomasz_nina_dance",
-      "until": "m14-palacz",
-      "npcs": ["tomasz", "nina"],
-      "lines": [
-        {
-          "npc": "nina",
-          "text": "Tomasz, zostaw na chwilę tę beczkę i chodź pod szafę. Znalazłam na Bulwarze stary winyl, jeszcze nie całkiem zjechany."
-        },
-        {
-          "npc": "tomasz",
-          "text": "Moje kolana nadają się już tylko do siedzenia przy ogniu, Nina. Taniec zostaw młodym, póki jeszcze mają siłę w nogach."
-        },
-        {
-          "npc": "nina",
-          "text": "Nie wykręcaj się wiekiem. Wszyscy tu chodzą sztywni jak strażnicy Kurogane, a jeden kawałek jeszcze nikogo nie zabił."
-        },
-        {
-          "npc": "tomasz",
-          "text": "Ech, pamiętam dawne potańcówki tuż przy peronie, jeszcze przed wielką powodzią. Ktoś wtedy ciągnął prąd do głośników prosto z lamp."
-        },
-        {
-          "npc": "nina",
-          "text": "To właśnie o to chodzi, stary. Puśćmy płytę chociaż na trzy minuty — niech ta stacja przypomni sobie, że żyje."
-        }
-      ]
-    },
-    {
-      "id": "mira_workbench",
-      "npcs": ["mira"],
-      "lines": [
-        {
-          "npc": "mira",
-          "text": "Dobra, jeszcze ten jeden styk przy cewce emitera i powinno trzymać napięcie bez pływania po skali."
-        },
-        {
-          "npc": "mira",
-          "text": "Kto to lutował wcześniej, w rękawicach spawalniczych? Cała szyna krzywa, a cyna wylazła bokiem."
-        },
-        {
-          "npc": "mira",
-          "text": "Kurwa, znowu zwarcie na masie. Dobrze, że zdjęłam palce z obudowy, zanim strzelił łuk."
-        },
-        {
-          "npc": "mira",
-          "text": "Nic, trzeba wstawić ten zapasowy przekaźnik od Igi. Jak nie zauważy do wieczora, to może przeżyję."
-        }
-      ]
-    },
-    {
-      "id": "iga_wiring",
-      "npcs": ["iga"],
-      "lines": [
-        {
-          "npc": "iga",
-          "text": "No świetnie, znowu mruga na lewej fazie. Ta instalacja pamięta jeszcze pierwsze składy przed powodzią."
-        },
-        {
-          "npc": "iga",
-          "text": "Szlag by to trafił, cała skrzynka zielona od wilgoci, a bezpieczniki trzymają się już tylko na słowo honoru."
-        },
-        {
-          "npc": "iga",
-          "text": "I oczywiście brakuje dwóch przekaźników. Mira znowu zrobiła sobie ze ściany swój prywatny magazyn części."
-        },
-        {
-          "npc": "iga",
-          "text": "Jak w nocy staną pompy i woda z Niecki zaleje nam buty, to jej osobiście zatkam tym złomem spawarkę."
+          "npc": "stas",
+          "text": "Szczur zostawia skórkę."
         }
       ]
     },
@@ -2119,425 +3074,521 @@
       "lines": [
         {
           "npc": "teo",
-          "text": "Szósta zero dwie, skład z Kamiennej zawsze ruszał bez minuty spóźnienia... nawet jak na górze lało jak z cebra."
+          "text": "Piąta czterdzieści. Czapka. Gdzie ja ją..."
         },
         {
           "npc": "teo",
-          "text": "Przed drugim rozjazdem zawsze lekko stukało na złączu szyn. Człowiek z zamkniętymi oczami wiedział, kiedy hamować."
+          "text": "Trzecie drzwi się zatną, to ręką. Lekko do góry. O tak."
         },
         {
           "npc": "teo",
-          "text": "Na drugim peronie zawsze buczały wtedy transformatory, a ludzie z Hut przysypiali na ławkach po nocnej zmianie."
-        },
-        {
-          "npc": "teo",
-          "text": "Teraz słychać tylko pompy i deszcz przez kratę nad schodami. Ale jak przymknę oczy za zasłoną w szatni, to jeszcze czuję drganie torów pod pryczą."
+          "text": "Irena zapowie. Za wolno zapowie. No i niech zapowie."
         }
       ]
     },
     {
-      "id": "szron_planning",
-      "npcs": ["szron"],
+      "id": "bajt_lena_night",
+      "npcs": ["lena", "bajt"],
+      "until": "m16-sala-monitorow",
       "lines": [
         {
-          "npc": "szron",
-          "text": "Dwie drużyny zwiadu wracają o czwartej. Trzecia zostaje przy zachodnim zejściu, dopóki nie ucichną skanery."
+          "npc": "lena",
+          "text": "Znowu do niego piszesz?"
         },
         {
-          "npc": "szron",
-          "text": "Brakuje nam jednego człowieka na północną flankę i trzech godzin snu na głowę. Znowu trzeba ciąć harmonogram."
+          "npc": "bajt",
+          "text": "Nie wiem, czy do niego. Do stanowiska czternaście."
         },
         {
-          "npc": "szron",
-          "text": "Północ, okno na sześć minut między zmianą patroli Kurogane. Tyle wystarczy, jeśli nikt się nie spóźni."
+          "npc": "lena",
+          "text": "I co pisze stanowisko czternaście?"
+        },
+        {
+          "npc": "bajt",
+          "text": "Że u nich też pada."
+        },
+        {
+          "npc": "lena",
+          "text": "Bajt, oni siedzą nad chmurami."
+        },
+        {
+          "npc": "bajt",
+          "text": "No właśnie."
         }
       ]
     },
     {
-      "id": "bogna_feliks_mending",
-      "npcs": ["bogna", "feliks"],
+      "id": "bajt_lena_henryk",
+      "npcs": ["lena", "bajt"],
+      "until": "m01-maszty",
       "lines": [
         {
-          "npc": "bogna",
-          "text": "Patrz na te buty, Feliks. Ktoś po nocnej zmianie wlókł się chyba prosto przez kanał w Niecce — podeszwa aż chlupie."
+          "npc": "lena",
+          "text": "Dziewiąta noc. Pan Henryk nie dzwoni."
         },
         {
-          "npc": "feliks",
-          "text": "Ewa. Tylko ona wraca z takiego błota bez słowa. Postaw je bliżej ciepła, jak wyschną, to złapię szwem."
+          "npc": "bajt",
+          "text": "Może mu się radio zepsuło."
         },
         {
-          "npc": "bogna",
-          "text": "Podeszwa pękła przy samym czubku, a cholewka ledwo się trzyma. Myślałam, że pójdą już do kosza."
+          "npc": "lena",
+          "text": "On je sam zbudował."
         },
         {
-          "npc": "feliks",
-          "text": "Szkoda dobrej skóry. Wytnę łatę ze starego pasa i pociągnę woskiem — jeszcze parę nocnych obchodów wytrzymają."
-        },
-        {
-          "npc": "bogna",
-          "text": "Święta racja. W Kamiennej nic się nie marnuje — co nie wróci na nogi zwiadowcy, skończy u mnie jako ścierka."
+          "npc": "bajt",
+          "text": "To sprawdzę linię. Czekaj. Coś na niej siedzi. Od dnia, kiedy postawili maszty."
         }
       ]
     },
     {
-      "id": "wolan_bajt_kaseta",
-      "npcs": ["wolan", "bajt"],
+      "id": "bajt_lena_kaseta",
+      "npcs": ["bajt", "lena"],
       "after": "m01-maszty",
+      "until": "m06-odlewnia",
       "lines": [
         {
           "npc": "bajt",
-          "text": "Pani doktor, ta kaseta z masztu ma numer partii Helixy. Pasuje do czegokolwiek, co pani widziała?"
+          "text": "Patrz. Naklejka Helixy. Na maszcie Kurogane."
         },
         {
-          "npc": "wolan",
-          "text": "Proszę pokazać numer. ... Nie. Nie widziałam. Proszę go zapisać i nigdzie nie wysyłać."
+          "npc": "lena",
+          "text": "Może kupili używany."
         },
         {
           "npc": "bajt",
-          "text": "Wysyłać? Ja przy tej kasecie nawet głośno nie oddycham."
+          "text": "Helixa nie sprzedaje używanych. Nawet kosze na śmieci niszczą komisyjnie."
         },
         {
-          "npc": "wolan",
-          "text": "To dobrze. Jutro rano porównam go z archiwum."
+          "npc": "lena",
+          "text": "Skąd wiesz?"
+        },
+        {
+          "npc": "bajt",
+          "text": "Siedziałem w jednym."
         }
       ]
     },
     {
-      "id": "mira_tomasz_tarcze",
-      "until": "m14-palacz",
-      "npcs": ["mira", "tomasz"],
+      "id": "bajt_lena_tape",
+      "npcs": ["lena", "bajt"],
+      "after": "m11-nadajnik",
+      "until": "m16-sala-monitorow",
+      "lines": [
+        {
+          "npc": "lena",
+          "text": "Dwadzieścia osiem minut. Tyle szło nasze."
+        },
+        {
+          "npc": "bajt",
+          "text": "A potem ich. Te same twarze, ten sam głos. Wycięli jedno „nie”."
+        },
+        {
+          "npc": "lena",
+          "text": "Mam oryginał na taśmie."
+        },
+        {
+          "npc": "bajt",
+          "text": "Rób kopie. Małe, do kieszeni. Olek je rozniesie."
+        }
+      ]
+    },
+    {
+      "id": "bajt_lena_station",
+      "npcs": ["lena", "bajt"],
+      "after": "m16-sala-monitorow",
+      "lines": [
+        {
+          "npc": "lena",
+          "text": "I to ona odpisywała? Ta z czternastki?"
+        },
+        {
+          "npc": "bajt",
+          "text": "Nie zapytałem."
+        },
+        {
+          "npc": "lena",
+          "text": "Bajt!"
+        },
+        {
+          "npc": "bajt",
+          "text": "Przecinki się zgadzały."
+        }
+      ]
+    },
+    {
+      "id": "lena_radio_broadcast",
+      "npcs": ["lena"],
+      "lines": [
+        {
+          "npc": "lena",
+          "text": "Tu Kamienna. Oficjalnie nas nie ma, pada deszcz i jest po drugiej."
+        },
+        {
+          "npc": "lena",
+          "text": "Pani z bloku szóstego prosi sąsiada, żeby przestał wiercić. Ona wie, że to pan."
+        },
+        {
+          "npc": "lena",
+          "text": "Zaginęły dwa buty, rozmiar czterdzieści jeden. Znalazca proszony jest o powagę."
+        },
+        {
+          "npc": "lena",
+          "text": "A teraz walc. Pan wie, dla kogo."
+        }
+      ]
+    },
+    {
+      "id": "iga_wiring",
+      "npcs": ["iga"],
+      "lines": [
+        {
+          "npc": "iga",
+          "text": "No i czego mruczysz? Przecież masz nową uszczelkę."
+        },
+        {
+          "npc": "iga",
+          "text": "Lewa chodzi, prawa udaje. Słyszę cię, prawa."
+        },
+        {
+          "npc": "iga",
+          "text": "Dociągnij do rana, a potem pogadamy."
+        }
+      ]
+    },
+    {
+      "id": "iga_relays",
+      "npcs": ["iga"],
+      "until": "m06-odlewnia",
+      "lines": [
+        {
+          "npc": "iga",
+          "text": "Siedem przekaźników. Wczoraj było dziewięć."
+        },
+        {
+          "npc": "iga",
+          "text": "Mira. Na pewno Mira. Ona nawet mruga jak przekaźnik."
+        }
+      ]
+    },
+    {
+      "id": "mira_workbench",
+      "npcs": ["mira"],
+      "lines": [
+        {
+          "npc": "mira",
+          "text": "Nie rób mi tego. No już. Wejdź. ...Weszło."
+        },
+        {
+          "npc": "mira",
+          "text": "Kto to lutował? A. Ja."
+        },
+        {
+          "npc": "mira",
+          "text": "Kurwa, masa! Palce są. Jedziemy dalej."
+        }
+      ]
+    },
+    {
+      "id": "mira_wolan_line",
+      "npcs": ["mira", "wolan"],
+      "lines": [
+        {
+          "npc": "mira",
+          "text": "Fotel stoi za kredą."
+        },
+        {
+          "npc": "wolan",
+          "text": "O cztery centymetry."
+        },
+        {
+          "npc": "mira",
+          "text": "Wczoraj o dwa."
+        },
+        {
+          "npc": "wolan",
+          "text": "Linia się starła. Mogę narysować nową, mam linijkę."
+        },
+        {
+          "npc": "mira",
+          "text": "Ja narysuję."
+        }
+      ]
+    },
+    {
+      "id": "mira_wolan_coffee",
+      "npcs": ["wolan", "mira"],
+      "lines": [
+        {
+          "npc": "wolan",
+          "text": "W puszce po kawie były nity."
+        },
+        {
+          "npc": "mira",
+          "text": "Bo kawa jest w nitach."
+        },
+        {
+          "npc": "wolan",
+          "text": "Zdążyłam zaparzyć."
+        },
+        {
+          "npc": "mira",
+          "text": "I jak?"
+        },
+        {
+          "npc": "wolan",
+          "text": "Słabsza niż zwykle."
+        }
+      ]
+    },
+    {
+      "id": "mira_wolan_sensor",
+      "npcs": ["mira", "wolan"],
+      "after": "m01-maszty",
+      "until": "m04-ladunek-klasy-k",
+      "lines": [
+        {
+          "npc": "mira",
+          "text": "Ten czujnik z masztu to precyzyjna robota. Kto takie składa?"
+        },
+        {
+          "npc": "wolan",
+          "text": "Proszę go odłożyć."
+        },
+        {
+          "npc": "mira",
+          "text": "Zna to pani?"
+        },
+        {
+          "npc": "wolan",
+          "text": "Ma ostrą krawędź."
+        }
+      ]
+    },
+    {
+      "id": "mira_wolan_shield",
+      "npcs": ["mira", "wolan"],
       "after": "m03-list-przewozowy",
+      "until": "m06-odlewnia",
       "lines": [
         {
           "npc": "mira",
-          "text": "Tomasz, widziałeś kiedyś takich Tarczowników? Pełna tarcza balistyczna, sztywna jak wrota."
+          "text": "Płyta z tarczy. Osiem milimetrów i ani rysy."
         },
         {
-          "npc": "tomasz",
-          "text": "Nie w Niecce. Kurogane trzymało ich na większą robotę. Skoro ściągnęli ich do portu, pilnują tam czegoś cennego."
+          "npc": "wolan",
+          "text": "Od środka jest wgnieciona."
         },
         {
           "npc": "mira",
-          "text": "Klasa K."
+          "text": "Od czego?"
         },
         {
-          "npc": "tomasz",
-          "text": "Mhm. Zapytaj Szrona, co to znaczy. Ja się na tych literach nie znam."
+          "npc": "wolan",
+          "text": "Od palców. Proszę przyłożyć swoje."
         }
       ]
     },
     {
-      "id": "iga_szron_miska",
-      "npcs": ["iga", "szron"],
-      "after": "m06-odlewnia",
+      "id": "mira_wolan_signature",
+      "npcs": ["wolan", "mira"],
+      "after": "m10-archiwum",
+      "until": "m13-kamerton",
       "lines": [
         {
-          "npc": "iga",
-          "text": "Kapitanie, Hela zostawiła miskę. Stygnie."
+          "npc": "wolan",
+          "text": "Położyłam pani szczypce po lewej."
         },
         {
-          "npc": "szron",
-          "text": "Zaraz."
+          "npc": "mira",
+          "text": "Widzę."
         },
         {
-          "npc": "iga",
-          "text": "Tablica sama się już nie cofnie, kapitanie."
+          "npc": "wolan",
+          "text": "Podpis na pierwszej stronie jest mój. Chciałam, żeby pani to usłyszała ode mnie."
         },
         {
-          "npc": "szron",
-          "text": "Wiem, Iga. Idź do swoich pomp."
+          "npc": "mira",
+          "text": "Umiem czytać. Proszę podać lampę."
         }
       ]
     },
     {
-      "id": "teo_zofia_last_train",
-      "npcs": ["teo", "zofia"],
+      "id": "mira_wolan_tremor",
+      "npcs": ["mira", "wolan"],
+      "after": "m18-strojenie",
+      "until": "m20-cisza",
       "lines": [
         {
-          "npc": "teo",
-          "text": "Ten skład na północnym torze sam tu wprowadziłem w noc zamknięcia linii. Kazali zgasić reflektory i zostawić klucze w dyspozytorni."
+          "npc": "mira",
+          "text": "Ile on się jeszcze będzie tak trząsł?"
+        },
+        {
+          "npc": "wolan",
+          "text": "Krócej, kiedy przestanie pani liczyć."
+        },
+        {
+          "npc": "mira",
+          "text": "Nie liczę."
+        },
+        {
+          "npc": "wolan",
+          "text": "Na głos pani liczy."
+        }
+      ]
+    },
+    {
+      "id": "witek_bag_drill",
+      "npcs": ["witek"],
+      "lines": [
+        {
+          "npc": "witek",
+          "text": "Sto osiemnaście. Sto dziewiętnaście. Nie bujaj się, Zdzisiek."
+        },
+        {
+          "npc": "witek",
+          "text": "Przepraszam. To było za mocno."
+        },
+        {
+          "npc": "witek",
+          "text": "Dwadzieścia... nie. Od początku."
+        }
+      ]
+    },
+    {
+      "id": "witek_zofia_knee",
+      "npcs": ["zofia", "witek"],
+      "lines": [
+        {
+          "npc": "zofia",
+          "text": "Przysiad."
+        },
+        {
+          "npc": "witek",
+          "text": "Robiłem rano."
         },
         {
           "npc": "zofia",
-          "text": "Pamiętam tamten wieczór, Teo. Ludzie stali przed bramkami z dobytkiem w reklamówkach, bo nikt nie wierzył, że zamykają metro na stałe."
+          "text": "Zrób teraz."
         },
         {
-          "npc": "teo",
-          "text": "Miał być tylko remont tunelu pod rzeką, góra dwa tygodnie. A dwadzieścia lat później wciąż śpię trzy ściany od własnej kabiny."
+          "npc": "witek",
+          "text": "Teraz mam worek."
         },
         {
           "npc": "zofia",
-          "text": "Przynajmniej twój pociąg nadal ma dach nad głową i ogrzewa warsztat Miry. Teraz leż spokojnie, bo znów zaczynasz kaszleć."
+          "text": "Worek poczeka. Kolano strzeliło ci na „dzień dobry”."
         }
       ]
     },
     {
-      "id": "tomasz_nina_first_settlers",
-      "until": "m14-palacz",
-      "npcs": ["tomasz", "nina"],
+      "id": "bogna_lucja_socks",
+      "npcs": ["lucja", "bogna"],
       "lines": [
         {
-          "npc": "nina",
-          "text": "Tomasz, kto właściwie pierwszy zszedł na Kamienną po powodzi? Szron nigdy nie chce o tym gadać."
-        },
-        {
-          "npc": "tomasz",
-          "text": "Szron, ja i trójka z dawnej brygady portowej. Opuściliśmy się na linach przez szyb schodów ruchomych, bo wszystkie bramki były zaspawane."
-        },
-        {
-          "npc": "nina",
-          "text": "I tak po prostu zostaliście w ciemnym tunelu pełnym wody?"
-        },
-        {
-          "npc": "tomasz",
-          "text": "Teo znalazł w rozdzielni suchy kabel, a ja rozpaliłem w tej beczce stare podkłady. Gdzie był ogień i dach, tam zaczynali schodzić kolejni."
-        }
-      ]
-    },
-    {
-      "id": "marek_kuba_bargain",
-      "npcs": ["marek", "kuba"],
-      "lines": [
-        {
-          "npc": "marek",
-          "text": "Kuba, nie rzucaj tak tej skrzyni przy bramkach! W środku są kondensatory dla Miry, a nie brukiew dla Heli."
-        },
-        {
-          "npc": "kuba",
-          "text": "Jakbyś napisał na wieku „lekkie”, to może moje plecy potraktowałyby je delikatniej. Gdzie mam to upchnąć, w trzeciej kasie?"
-        },
-        {
-          "npc": "marek",
-          "text": "Oszalałeś? W trzecim okienku śpi Węgielek. Ostatnio jak przesunąłem mu koc o dwa cale, podrapał mi najlepszą kaburę na sprzedaż."
-        },
-        {
-          "npc": "kuba",
-          "text": "Świetnie, w tej kryjówce nawet kot ma własny lokal z szybą, a ja dymam przez pomosty z workiem na karku."
-        }
-      ]
-    },
-    {
-      "id": "hela_bogna_feliks_rations",
-      "npcs": ["hela", "bogna", "feliks"],
-      "lines": [
-        {
-          "npc": "hela",
-          "text": "Bogna, Feliks, odłóżcie na dziesięć minut te igły i szydła. Jak gulasz wystygnie, to nawet zwiadowcy nie przegryzą tej soi."
+          "npc": "lucja",
+          "text": "Osiemnasta. Lewa!"
         },
         {
           "npc": "bogna",
-          "text": "Już idę, Hela, tylko dokończę łatę na rękawie. Swoją drogą mogłabyś czasem sypnąć do kotła czegoś, co nie rosło w cieniu pod estakadą."
-        },
-        {
-          "npc": "feliks",
-          "text": "Nie narzekaj, Bogna. Dopóki w misce nie pływa podeszwa z mojego stołu, kuchnia Heli trzyma poziom."
-        },
-        {
-          "npc": "hela",
-          "text": "Bardzo śmieszne, szewcze. Jeszcze słowo o mojej kuchni, a jutro oboje dostaniecie sam wywar z rzepy na dokładkę."
-        }
-      ]
-    },
-    {
-      "id": "wolan_bajt_stolen_power",
-      "npcs": ["wolan", "bajt"],
-      "lines": [
-        {
-          "npc": "bajt",
-          "text": "Pani doktor, napięcie na szynie znów pływa. Iga ciągnie pełną moc z podstacji Kurogane, a Mira pewnie znów odpaliła spawarkę w wagonie."
-        },
-        {
-          "npc": "wolan",
-          "text": "Przełącz terminal na kondensatory buforowe, Bajt. Nie możemy stracić kalibracji węzłów przez czyjeś spawanie na peronie."
-        },
-        {
-          "npc": "bajt",
-          "text": "Już przełączam. Najlepsze, że w logach Kurogane nasz pobór prądu dalej figuruje jako „oświetlenie awaryjne nieczynnego tunelu”."
-        },
-        {
-          "npc": "wolan",
-          "text": "I niech tak zostanie. Dopóki ich księgowość wierzy w nieczynne lampy, nasze serwery mają darmowe chłodzenie."
-        }
-      ]
-    },
-    {
-      "id": "szron_mira_flooded_track",
-      "npcs": ["szron", "mira"],
-      "lines": [
-        {
-          "npc": "szron",
-          "text": "Mira, Iga meldowała, że woda w południowej niecce podniosła się o trzy centymetry. Przykręć pobór w wagonie, kiedy chodzą pompy."
-        },
-        {
-          "npc": "mira",
-          "text": "Kapitanie, połowa tego przecieku kapie prosto z pękniętego kasetonu pod sklepieniem. Zimą mogę tam co najwyżej podstawić większe wiadro."
-        },
-        {
-          "npc": "szron",
-          "text": "Wiadro nie utrzyma suchego przejścia na drugi peron. Jak zalejemy pomosty, Kuba nie dowiezie zaopatrzenia z hali biletowej."
-        },
-        {
-          "npc": "mira",
-          "text": "Dobra, odłączę na noc piec indukcyjny. Ale jak jutro zabraknie wygrzanych ogniw do ostrzy, to wyślę Kuriera z reklamacją do rozdzielni."
-        }
-      ]
-    },
-    {
-      "id": "grzes_pawel_gallery_watch",
-      "npcs": ["grzes", "pawel"],
-      "lines": [
-        {
-          "npc": "pawel",
-          "text": "Grzesiek, jak sytuacja pod zachodnim portalem? Z kładki widziałem, że przestawiłeś snop reflektora na lewą szynę."
-        },
-        {
-          "npc": "grzes",
-          "text": "Dwadzieścia minut temu za barykadą coś zadzwoniło o stal, jakby osunął się stary semafor. Od tamtej pory w tunelu jest za cicho."
-        },
-        {
-          "npc": "pawel",
-          "text": "Skanery Bajta nic nie wykryły, ale podwoję obchód po obu galeriach. Przy tej wysokości sklepienia każde echo z tunelu niesie się pod sam łuk."
-        },
-        {
-          "npc": "grzes",
-          "text": "Trzymam palec na włączniku lampy. Jak tylko coś błyśnie między workami z piaskiem, cała hala dowie się o tym pierwsza."
-        }
-      ]
-    },
-    {
-      "id": "tomasz_nina_missing_wall",
-      "until": "m14-palacz",
-      "npcs": ["tomasz", "nina"],
-      "lines": [
-        {
-          "npc": "tomasz",
-          "text": "Widziałaś, Nina? Ktoś dziś rano przypiął nowe zdjęcie we wnęce za barem. Chłopak z nocnej zmiany przy śluzach, ledwo dwadzieścia lat."
-        },
-        {
-          "npc": "nina",
-          "text": "Widziałam. Zostawiłam pod ścianą zaginionych paczkę świeczek z ostatniego przemytu, żeby płomień nie gasł przy tym przeciągu z peronu."
-        },
-        {
-          "npc": "tomasz",
-          "text": "Marta, Piotr, Mateusz... Coraz mniej wolnego miejsca na tych kaflach, a Orbis w komunikatach dalej nazywa to dobrowolną relokacją."
-        },
-        {
-          "npc": "nina",
-          "text": "Dlatego nie gaszę szafy grającej do rana, Tomasz. Jeśli któryś z nich znajdzie drogę przez tunele, niech słyszy z daleka, że wciąż tu czekamy."
-        }
-      ]
-    },
-    {
-      "id": "ola_stas_kuba_cat_crown",
-      "npcs": ["ola", "stas", "kuba"],
-      "lines": [
-        {
-          "npc": "kuba",
-          "text": "Ej, drobiazg, z drogi pod nogami! Jak potknę się o wasze pudełka z kredą, zasypię cały drugi peron suszoną rzepą."
-        },
-        {
-          "npc": "ola",
-          "text": "Uważaj na linie, Kuba, depczesz nam po koronie! Węgielek upolował dziś wielkiego szczura przy kasach i mianowaliśmy go królem stacji."
-        },
-        {
-          "npc": "stas",
-          "text": "Zostawiliśmy mu nawet kawałek kiełbasy pod schodami galerii, ale zjadł i poszedł spać z powrotem do swojego okienka za szybą."
-        },
-        {
-          "npc": "kuba",
-          "text": "Mądry zwierzak. Zje przydział, położy się w suchej kasie i nikt mu nie każe nosić worków przez tory."
-        }
-      ]
-    },
-    {
-      "id": "lena_iga_night_hum",
-      "npcs": ["lena", "iga"],
-      "lines": [
-        {
-          "npc": "lena",
-          "text": "Iga, słyszysz mnie przez ścianę? Za trzy minuty wchodzę z nocnym pasmem na Nieckę, nie dotykaj teraz głównego bezpiecznika."
-        },
-        {
-          "npc": "iga",
-          "text": "Spokojnie, Lena, podpięłam twoją konsoletę pod osobny obwód. Nawet jak Kurogane puści impuls kontrolny po kablu, radio nie straci fazy."
-        },
-        {
-          "npc": "lena",
-          "text": "Dzięki. Swoją drogą od północy w słuchawkach niesie się dziwny, niski pomruk z zachodniego tunelu, jakby coś drgało pod samą podsypką."
-        },
-        {
-          "npc": "iga",
-          "text": "Też to czuję na obudowie transformatora. Pilnuj mikrofonu, a ja nie spuszczam oka z mierników, dopóki nie wrócą zwiadowcy."
-        }
-      ]
-    },
-    {
-      "id": "kaja_bruno_irena_fire",
-      "npcs": ["kaja", "bruno", "irena"],
-      "lines": [
-        {
-          "npc": "irena",
-          "text": "Dwadzieścia lat od ostatniego kursu, a ja wciąż patrzę w zachodni tunel, jakby zza zakrętu miały błysnąć reflektory składu."
-        },
-        {
-          "npc": "bruno",
-          "text": "Prędzej zobaczysz tam szczura w kasku, Irena. Za barykadą sam rozkręciłem dwa przęsła szyn, żeby żaden dron na wózku nie wjechał na peron."
-        },
-        {
-          "npc": "kaja",
-          "text": "I bardzo dobrze. Przynajmniej zostało nam z tamtego toru dość dębowych podkładów, żebym miała czym karmić tę beczkę do kolejnej zimy."
-        },
-        {
-          "npc": "irena",
-          "text": "Śmiejcie się, ale dopóki ten ogień na drugim peronie nie gaśnie, każdy kurier wracający z mroku wie od progu, że trafił do domu."
-        },
-        {
-          "npc": "kaja",
-          "text": "Dlatego nie śpię na warcie, konduktorko. Podaj jeszcze dwie suche klepki spod ławki, bo od zalanego toru znowu ciągnie mgłą."
-        }
-      ]
-    },
-    {
-      "id": "olek_hela_noodles",
-      "npcs": ["olek", "hela"],
-      "lines": [
-        {
-          "npc": "olek",
-          "text": "Hela, ten bulion z wózka ratuje mi dziś życie! Na górze pod estakadą taki ziąb, że patrolom Kurogane przymarzają wizjery do hełmów."
-        },
-        {
-          "npc": "hela",
-          "text": "Mniej gadaj, więcej jedz, Olek, bo ci kluski wystygną. Co tam znowu wykrzykują na targu pod wiaduktem?"
-        },
-        {
-          "npc": "olek",
-          "text": "Gadają, że Orbis podwaja nagrody za namiary na Rezonantów, a kupcy i tak pokazują dronom ślepe zaułki przy kanale."
-        },
-        {
-          "npc": "hela",
-          "text": "Bo w Niecce każdy wie, kto ludziom łata dachy, a kto stawia bramki. Masz tu dokładkę i zmykaj z meldunkiem, zanim Szron zacznie gwizdać."
-        }
-      ]
-    },
-    {
-      "id": "lucja_kaja_laundry",
-      "npcs": ["lucja", "kaja"],
-      "lines": [
-        {
-          "npc": "lucja",
-          "text": "Kaja, nie dorzucaj tak, bo mi dym wchodzi w prześcieradła! Dwa dni schły, a teraz będą pachniały jak stary podkład."
-        },
-        {
-          "npc": "kaja",
-          "text": "To przewieś je na drugi sznur. Jak tu nie zapalę, cały peron stanie w szronie, a ty będziesz suszyć lód."
+          "text": "Daj. Z dwóch lewych zrobię parę."
         },
         {
           "npc": "lucja",
-          "text": "Wiem, wiem, ratujesz nam skórę. Ale koszula Bruna jeszcze pachnie smarem, a teraz dojdzie smoła. Tego już nie dopiorę."
+          "text": "Przecież będzie widać."
+        },
+        {
+          "npc": "bogna",
+          "text": "A kto im w skarpetki patrzy?"
+        },
+        {
+          "npc": "lucja",
+          "text": "Ja patrzę."
+        }
+      ]
+    },
+    {
+      "id": "bogna_lucja_sleeve",
+      "npcs": ["bogna", "lucja"],
+      "lines": [
+        {
+          "npc": "bogna",
+          "text": "Bruno mówi, że to od ściany."
+        },
+        {
+          "npc": "lucja",
+          "text": "Ściana nie ma osi."
+        },
+        {
+          "npc": "bogna",
+          "text": "Powiedzieć mu, że wiemy?"
+        },
+        {
+          "npc": "lucja",
+          "text": "Daj grubszą nitkę. I kieszeń na latarkę."
+        }
+      ]
+    },
+    {
+      "id": "wiesia_log",
+      "npcs": ["wiesia"],
+      "lines": [
+        {
+          "npc": "wiesia",
+          "text": "Druga zero cztery. Kot, z lewej na prawą."
+        },
+        {
+          "npc": "wiesia",
+          "text": "Druga pięć. Kapitan. W skarpetkach, niby nie słychać."
+        },
+        {
+          "npc": "wiesia",
+          "text": "Druga jedenaście. Nic. Podkreślam."
+        }
+      ]
+    },
+    {
+      "id": "wiesia_pawel_boots",
+      "npcs": ["pawel", "wiesia"],
+      "until": "m15-kamienna",
+      "lines": [
+        {
+          "npc": "pawel",
+          "text": "Ile dziś butów?"
+        },
+        {
+          "npc": "wiesia",
+          "text": "Dwa."
+        },
+        {
+          "npc": "pawel",
+          "text": "Ja mam jeden."
+        },
+        {
+          "npc": "wiesia",
+          "text": "Drugi płynął, kiedy opisywałeś pierwszy."
+        }
+      ]
+    },
+    {
+      "id": "kaja_irena_flood",
+      "npcs": ["irena", "kaja"],
+      "after": "m15-kamienna",
+      "lines": [
+        {
+          "npc": "irena",
+          "text": "Ławka pływała. Znalazłam ją przy schodach."
         },
         {
           "npc": "kaja",
-          "text": "Przynieś ją, wysuszę nad żarem, a dym wywieje do rana. Ale najpierw pogadaj z nim o tym rękawie."
+          "text": "Postawię ją przy ogniu."
+        },
+        {
+          "npc": "irena",
+          "text": "Przy."
+        },
+        {
+          "npc": "kaja",
+          "text": "Przy. Nie w."
         }
       ]
     }

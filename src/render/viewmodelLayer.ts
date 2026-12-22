@@ -74,16 +74,16 @@ export function invalidateViewmodelLights(scene: Scene): void {
 // i okresowo, nie w każdym przebiegu.
 function enableViewmodelLights(scene: Scene): void {
   const scan = lightScans.get(scene);
-  if (
-    scan &&
-    scan.children === scene.children.length &&
-    ++scan.calls < LIGHT_RESCAN_CALLS
-  )
+  // Tło nieba wchodzi do sceny tylko na przebieg koloru: samo z siebie nie wymusza przeszukania.
+  const last = scene.children.at(-1);
+  const children =
+    scene.children.length - (last?.userData.viewmodelScan === false ? 1 : 0);
+  if (scan && scan.children === children && ++scan.calls < LIGHT_RESCAN_CALLS)
     return;
   scene.traverse((object) => {
     if ('isLight' in object) object.layers.enable(VIEWMODEL_LAYER);
   });
-  lightScans.set(scene, { children: scene.children.length, calls: 0 });
+  lightScans.set(scene, { children, calls: 0 });
 }
 
 const anchorInverse = new Matrix4();

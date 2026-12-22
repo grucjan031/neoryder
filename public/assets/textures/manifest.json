@@ -6268,5 +6268,205 @@
     "dominantColor": "#1c2b53",
     "description": "Mural hali: ludzie Iskry i pociąg",
     "bytes": 1108472
+  },
+  {
+    "id": "kz_block_wall",
+    "category": "surfaces",
+    "path": "surfaces/kz_block_wall.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#646c76",
+    "description": "Ściana z wielkich bloków betonu, zacieki i kotwy",
+    "bytes": 1175424
+  },
+  {
+    "id": "kz_slab_floor",
+    "category": "surfaces",
+    "path": "surfaces/kz_slab_floor.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#74777c",
+    "description": "Posadzka z płyt betonowych z kałużami",
+    "bytes": 1221946
+  },
+  {
+    "id": "kz_platform_paver",
+    "category": "surfaces",
+    "path": "surfaces/kz_platform_paver.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#495665",
+    "description": "Peron: kamienne płyty, łaty i ubytki",
+    "bytes": 1277546
+  },
+  {
+    "id": "kz_patch_plate",
+    "category": "surfaces",
+    "path": "surfaces/kz_patch_plate.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#55575c",
+    "description": "Ściana z łatanych blach",
+    "bytes": 1417622
+  },
+  {
+    "id": "kz_wagon_panel",
+    "category": "surfaces",
+    "path": "surfaces/kz_wagon_panel.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#1b2e4a",
+    "description": "Boazeria z rozebranych wagonów",
+    "bytes": 879838
+  },
+  {
+    "id": "kz_floor_mesh",
+    "category": "surfaces",
+    "path": "surfaces/kz_floor_mesh.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#586677",
+    "description": "Krata pomostowa",
+    "bytes": 974658
+  },
+  {
+    "id": "kz_mural_lamplighter",
+    "category": "posters",
+    "path": "posters/kz_mural_lamplighter.webp",
+    "width": 1536,
+    "height": 768,
+    "dominantColor": "#192338",
+    "description": "Mural: latarnik prowadzi ludzi torem",
+    "bytes": 2014516
+  },
+  {
+    "id": "kz_chalk_controller",
+    "category": "decals",
+    "path": "decals/kz_chalk_controller.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#fbfcfb",
+    "description": "Kredowy rysunek dzieci: kontroler w wodzie",
+    "bytes": 583656
+  },
+  {
+    "id": "kz_turnip_board",
+    "category": "posters",
+    "path": "posters/kz_turnip_board.webp",
+    "width": 768,
+    "height": 1024,
+    "dominantColor": "#0d1928",
+    "description": "Tablica kuchenna z długiem w rzepie",
+    "bytes": 1145340
+  },
+  {
+    "id": "kz_hook_map",
+    "category": "posters",
+    "path": "posters/kz_hook_map.webp",
+    "width": 1536,
+    "height": 768,
+    "dominantColor": "#152249",
+    "description": "Plan sektora Szrona: haczyki i nici",
+    "bytes": 1773374
+  },
+  {
+    "id": "kz_mosaic_lamplighter",
+    "category": "posters",
+    "path": "posters/kz_mosaic_lamplighter.webp",
+    "width": 1536,
+    "height": 1024,
+    "dominantColor": "#f7c986",
+    "description": "Mozaika nad tunelami: latarniczka i budowniczowie metra",
+    "bytes": 2221800
+  },
+  {
+    "id": "kz_floor_paint",
+    "category": "decals",
+    "path": "decals/kz_floor_paint.webp",
+    "width": 1024,
+    "height": 2048,
+    "dominantColor": "#e6e6e6",
+    "description": "Farba na posadzce: linie i napisy prowadzące do pomieszczeń (atlas pasów)",
+    "bytes": 376508
+  },
+  {
+    "id": "kz_poster_anatomy",
+    "category": "posters",
+    "path": "posters/kz_poster_anatomy.webp",
+    "width": 1024,
+    "height": 1536,
+    "dominantColor": "#fbe3b7",
+    "description": "Plansza anatomiczna lecznicy: człowiek i protezy",
+    "bytes": 2620210
+  },
+  {
+    "id": "kz_clinic_rules",
+    "category": "posters",
+    "path": "posters/kz_clinic_rules.webp",
+    "width": 1536,
+    "height": 1024,
+    "dominantColor": "#022a1c",
+    "description": "Tablica zasad lecznicy",
+    "bytes": 1988930
+  },
+  {
+    "id": "kz_home_panorama",
+    "category": "posters",
+    "path": "posters/kz_home_panorama.webp",
+    "width": 1536,
+    "height": 864,
+    "dominantColor": "#fbd899",
+    "description": "Panorama z kartonu w przedniej szybie wagonu Tea",
+    "bytes": 1908532
+  },
+  {
+    "id": "kz_clinic_mosaic",
+    "category": "surfaces",
+    "path": "surfaces/kz_clinic_mosaic.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#757a6b",
+    "description": "Posadzka lecznicy: sześciokątna mozaika z kwiatami, spękana i łatana",
+    "bytes": 226424
+  },
+  {
+    "id": "kz_bar_parquet",
+    "category": "surfaces",
+    "path": "surfaces/kz_bar_parquet.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#694730",
+    "description": "Podłoga baru: jodełka z ław wagonów, kapsle i gwoździe",
+    "bytes": 218020
+  },
+  {
+    "id": "kz_forge_blocks",
+    "category": "surfaces",
+    "path": "surfaces/kz_forge_blocks.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#5f3d27",
+    "description": "Podłoga Kuźni: drewniana kostka na sztorc, olej i klocki ze stali",
+    "bytes": 199442
+  },
+  {
+    "id": "kz_pump_plate",
+    "category": "surfaces",
+    "path": "surfaces/kz_pump_plate.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#445c54",
+    "description": "Podłoga pomp: blacha ryflowana pod startą farbą, wkręty i rdza",
+    "bytes": 358534
+  },
+  {
+    "id": "kz_memorial_fans",
+    "category": "surfaces",
+    "path": "surfaces/kz_memorial_fans.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#3f4157",
+    "description": "Posadzka sali zaginionych: wachlarze z kostki, pojedyncze kostki z mosiądzu",
+    "bytes": 471424
   }
 ]

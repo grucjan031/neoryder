@@ -121,7 +121,7 @@
     {
       "lines": [
         {
-          "text": "Last three in the shaft. Stop at Mira's workshop car if you need supplies, then get across the tracks!"
+          "text": "Last three in the shaft. Supply crates are in the Forge. Take what you need, then get across the tracks to the server room!"
         }
       ]
     },
@@ -131,7 +131,7 @@
           "text": "Fuck, snipers on the catwalk over the tracks! They've got me and Wolan pinned at the desk. Two hacker drones are already cutting our link!"
         },
         {
-          "text": "Push through the car or cross the track bed, Courier! If Bajt's terminal goes, we lose the M10 plans and our only lead on Choir!"
+          "text": "Take the footbridge or cross the track bed, Courier! If Bajt's terminal goes, we lose the M10 plans and our only lead on Choir!"
         }
       ]
     },

@@ -2,157 +2,113 @@
   "sources": [
     {
       "kind": "wind",
-      "position": {
-        "x": 0,
-        "y": 6,
-        "z": 0
-      },
+      "position": { "x": 0, "y": 6, "z": 0 },
       "radiusM": 40,
       "gain": 0.12
     },
     {
       "kind": "wind",
-      "position": {
-        "x": 31,
-        "y": 1.5,
-        "z": 0
-      },
+      "position": { "x": 31, "y": 1.5, "z": 0 },
       "radiusM": 18,
       "gain": 0.5
     },
     {
       "kind": "rumble",
-      "position": {
-        "x": 31,
-        "y": 1.5,
-        "z": 0
-      },
+      "position": { "x": 31, "y": 1.5, "z": 0 },
       "radiusM": 26,
       "gain": 0
     },
+    { "kind": "water", "position": { "x": 3, "y": -1, "z": 0 }, "radiusM": 20 },
     {
       "kind": "water",
-      "position": {
-        "x": 3,
-        "y": -1,
-        "z": 0
-      },
-      "radiusM": 20
-    },
-    {
-      "kind": "water",
-      "position": {
-        "x": -22,
-        "y": -1,
-        "z": 0
-      },
+      "position": { "x": -22, "y": -1, "z": 0 },
       "radiusM": 12,
       "gain": 0.7
     },
     {
       "kind": "generator",
-      "position": {
-        "x": -34.9,
-        "y": 1.2,
-        "z": -8.2
-      },
+      "position": { "x": -34.9, "y": 1.2, "z": -8.2 },
       "radiusM": 11,
       "gain": 0.2
     },
     {
       "kind": "generator",
-      "position": {
-        "x": -37.4,
-        "y": 2.4,
-        "z": 5
-      },
+      "position": { "x": -37.4, "y": 2.4, "z": 5 },
       "radiusM": 8,
       "gain": 0.12
     },
     {
+      "kind": "rain",
+      "position": { "x": -50, "y": 3, "z": 0 },
+      "radiusM": 14,
+      "gain": 0.16
+    },
+    {
+      "kind": "generator",
+      "position": { "x": -46, "y": 5, "z": 0 },
+      "radiusM": 13,
+      "gain": 0.1
+    },
+    {
       "kind": "crowd",
-      "position": {
-        "x": -14,
-        "y": 1.4,
-        "z": -9
-      },
+      "position": { "x": -15.2, "y": 1.4, "z": -9.9 },
       "radiusM": 14,
       "gain": 0.5
     },
     {
       "kind": "crowd",
-      "position": {
-        "x": -8,
-        "y": 1.4,
-        "z": 10
-      },
+      "position": { "x": -8, "y": 1.4, "z": 10 },
       "radiusM": 13,
       "gain": 0.25
     },
     {
       "kind": "jukebox",
-      "position": {
-        "x": -12.4,
-        "y": 1.2,
-        "z": -21.7
-      },
+      "position": { "x": -12.4, "y": 1.2, "z": -15.2 },
       "radiusM": 13
     },
     {
       "kind": "crowd",
-      "position": {
-        "x": -5,
-        "y": 1.4,
-        "z": -18.5
-      },
+      "position": { "x": -5, "y": 1.4, "z": -18.5 },
       "radiusM": 12,
       "gain": 0.75
     },
     {
       "kind": "cooking",
-      "position": {
-        "x": -5.5,
-        "y": 1.1,
-        "z": -22
-      },
+      "position": { "x": -5.5, "y": 1.1, "z": -22.4 },
       "radiusM": 9
     },
     {
+      "kind": "cooking",
+      "position": { "x": -12.3, "y": 1.1, "z": 14.4 },
+      "radiusM": 5,
+      "gain": 0.3
+    },
+    {
       "kind": "generator",
-      "position": {
-        "x": 3,
-        "y": 1.5,
-        "z": 18.8
-      },
+      "position": { "x": 3, "y": 1.5, "z": 18 },
       "radiusM": 11,
       "gain": 0.16
     },
     {
       "kind": "radio",
-      "position": {
-        "x": 11.2,
-        "y": 1.2,
-        "z": 15.3
-      },
+      "position": { "x": 11.2, "y": 1.2, "z": 15.3 },
       "radiusM": 9
     },
     {
       "kind": "generator",
-      "position": {
-        "x": 21.6,
-        "y": 1.5,
-        "z": 20.4
-      },
+      "position": { "x": 22.5, "y": 1.5, "z": 20 },
       "radiusM": 13,
       "gain": 0.24
     },
     {
+      "kind": "water",
+      "position": { "x": 22.5, "y": 0.4, "z": 18 },
+      "radiusM": 9,
+      "gain": 0.6
+    },
+    {
       "kind": "rain",
-      "position": {
-        "x": 6,
-        "y": 9,
-        "z": -6
-      },
+      "position": { "x": 6, "y": 9, "z": -6 },
       "radiusM": 14,
       "gain": 0.1
     }

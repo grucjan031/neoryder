@@ -3742,6 +3742,3411 @@
           }
         ]
       ]
+    },
+    "hub_draisine_joint": {
+      "volume": 0.5,
+      "pitch": [0.92, 1.06],
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "noise",
+            "durationS": 0.09,
+            "attackS": 0.004,
+            "gain": 0.8,
+            "filter": {
+              "type": "bandpass",
+              "freq": 900,
+              "freqEnd": 300
+            }
+          },
+          {
+            "wave": "triangle",
+            "freq": 190,
+            "freqEnd": 120,
+            "durationS": 0.16,
+            "attackS": 0.004,
+            "gain": 0.35
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.08,
+            "attackS": 0.004,
+            "delayS": 0.13,
+            "gain": 0.6,
+            "filter": {
+              "type": "bandpass",
+              "freq": 760,
+              "freqEnd": 260
+            }
+          },
+          {
+            "wave": "triangle",
+            "freq": 165,
+            "freqEnd": 105,
+            "durationS": 0.16,
+            "attackS": 0.004,
+            "delayS": 0.13,
+            "gain": 0.28
+          }
+        ],
+        [
+          {
+            "wave": "noise",
+            "durationS": 0.09,
+            "attackS": 0.004,
+            "gain": 0.75,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1050,
+              "freqEnd": 320
+            }
+          },
+          {
+            "wave": "triangle",
+            "freq": 205,
+            "freqEnd": 130,
+            "durationS": 0.15,
+            "attackS": 0.004,
+            "gain": 0.32
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.08,
+            "attackS": 0.004,
+            "delayS": 0.15,
+            "gain": 0.55,
+            "filter": {
+              "type": "bandpass",
+              "freq": 700,
+              "freqEnd": 240
+            }
+          },
+          {
+            "wave": "sine",
+            "freq": 150,
+            "freqEnd": 95,
+            "durationS": 0.18,
+            "attackS": 0.004,
+            "delayS": 0.15,
+            "gain": 0.3
+          }
+        ]
+      ]
+    },
+    "hub_draisine_stop": {
+      "volume": 0.45,
+      "pitch": [0.97, 1.03],
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "sine",
+            "freq": 1240,
+            "freqEnd": 860,
+            "durationS": 1.3,
+            "attackS": 0.3,
+            "gain": 0.09
+          },
+          {
+            "wave": "sine",
+            "freq": 1870,
+            "freqEnd": 1310,
+            "durationS": 1.1,
+            "attackS": 0.3,
+            "delayS": 0.1,
+            "gain": 0.04
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.5,
+            "attackS": 0.004,
+            "delayS": 1.15,
+            "gain": 0.4,
+            "filter": {
+              "type": "bandpass",
+              "freq": 420,
+              "freqEnd": 180
+            }
+          },
+          {
+            "wave": "triangle",
+            "freq": 2300,
+            "freqEnd": 2250,
+            "durationS": 0.35,
+            "attackS": 0.004,
+            "delayS": 1.6,
+            "gain": 0.05
+          },
+          {
+            "wave": "triangle",
+            "freq": 2710,
+            "freqEnd": 2660,
+            "durationS": 0.3,
+            "attackS": 0.004,
+            "delayS": 1.75,
+            "gain": 0.04
+          }
+        ]
+      ]
+    },
+    "hub_ferry_pole": {
+      "volume": 0.32,
+      "pitch": [0.9, 1.1],
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "noise",
+            "durationS": 0.35,
+            "attackS": 0.06,
+            "gain": 0.4,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1100,
+              "freqEnd": 420
+            }
+          },
+          {
+            "wave": "sine",
+            "freq": 310,
+            "freqEnd": 520,
+            "durationS": 0.1,
+            "attackS": 0.004,
+            "gain": 0.12,
+            "delayS": 0.22
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.6,
+            "attackS": 0.2,
+            "gain": 0.22,
+            "filter": {
+              "type": "bandpass",
+              "freq": 700,
+              "freqEnd": 300
+            },
+            "delayS": 0.35
+          }
+        ],
+        [
+          {
+            "wave": "noise",
+            "durationS": 0.4,
+            "attackS": 0.08,
+            "gain": 0.36,
+            "filter": {
+              "type": "bandpass",
+              "freq": 900,
+              "freqEnd": 380
+            }
+          },
+          {
+            "wave": "sine",
+            "freq": 260,
+            "freqEnd": 470,
+            "durationS": 0.12,
+            "attackS": 0.004,
+            "gain": 0.12,
+            "delayS": 0.28
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.5,
+            "attackS": 0.2,
+            "gain": 0.2,
+            "filter": {
+              "type": "bandpass",
+              "freq": 620,
+              "freqEnd": 280
+            },
+            "delayS": 0.4
+          }
+        ]
+      ]
+    },
+    "hub_ferry_dock": {
+      "volume": 0.5,
+      "pitch": [0.97, 1.03],
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "triangle",
+            "freq": 92,
+            "freqEnd": 58,
+            "durationS": 0.28,
+            "attackS": 0.004,
+            "gain": 0.6
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.18,
+            "attackS": 0.02,
+            "gain": 0.45,
+            "filter": {
+              "type": "bandpass",
+              "freq": 420,
+              "freqEnd": 160
+            }
+          },
+          {
+            "wave": "triangle",
+            "freq": 78,
+            "freqEnd": 52,
+            "durationS": 0.22,
+            "attackS": 0.004,
+            "gain": 0.35,
+            "delayS": 0.5
+          },
+          {
+            "wave": "noise",
+            "durationS": 1.1,
+            "attackS": 0.3,
+            "gain": 0.18,
+            "filter": {
+              "type": "bandpass",
+              "freq": 800,
+              "freqEnd": 300
+            },
+            "delayS": 0.3
+          },
+          {
+            "wave": "sine",
+            "freq": 1175,
+            "freqEnd": 1175,
+            "durationS": 1.0,
+            "attackS": 0.002,
+            "gain": 0.16,
+            "delayS": 1.0
+          },
+          {
+            "wave": "sine",
+            "freq": 1762,
+            "freqEnd": 1762,
+            "durationS": 0.6,
+            "attackS": 0.002,
+            "gain": 0.07,
+            "delayS": 1.0
+          },
+          {
+            "wave": "sine",
+            "freq": 1175,
+            "freqEnd": 1175,
+            "durationS": 1.0,
+            "attackS": 0.002,
+            "gain": 0.13,
+            "delayS": 1.45
+          }
+        ]
+      ]
+    },
+    "hub_ferry_winch": {
+      "volume": 0.3,
+      "pitch": [0.96, 1.04],
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "sawtooth",
+            "freq": 54,
+            "freqEnd": 82,
+            "durationS": 1.2,
+            "attackS": 0.12,
+            "gain": 0.22
+          },
+          {
+            "wave": "triangle",
+            "freq": 162,
+            "freqEnd": 236,
+            "durationS": 1.2,
+            "attackS": 0.15,
+            "gain": 0.16
+          },
+          {
+            "wave": "noise",
+            "durationS": 1.1,
+            "attackS": 0.15,
+            "gain": 0.12,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1500,
+              "freqEnd": 1900
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.02,
+            "attackS": 0.001,
+            "gain": 0.3,
+            "filter": {
+              "type": "bandpass",
+              "freq": 2600,
+              "freqEnd": 1700
+            },
+            "delayS": 0.1
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.02,
+            "attackS": 0.001,
+            "gain": 0.3,
+            "filter": {
+              "type": "bandpass",
+              "freq": 2600,
+              "freqEnd": 1700
+            },
+            "delayS": 0.2
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.02,
+            "attackS": 0.001,
+            "gain": 0.3,
+            "filter": {
+              "type": "bandpass",
+              "freq": 2600,
+              "freqEnd": 1700
+            },
+            "delayS": 0.30000000000000004
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.02,
+            "attackS": 0.001,
+            "gain": 0.3,
+            "filter": {
+              "type": "bandpass",
+              "freq": 2600,
+              "freqEnd": 1700
+            },
+            "delayS": 0.4
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.02,
+            "attackS": 0.001,
+            "gain": 0.3,
+            "filter": {
+              "type": "bandpass",
+              "freq": 2600,
+              "freqEnd": 1700
+            },
+            "delayS": 0.5
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.02,
+            "attackS": 0.001,
+            "gain": 0.3,
+            "filter": {
+              "type": "bandpass",
+              "freq": 2600,
+              "freqEnd": 1700
+            },
+            "delayS": 0.6000000000000001
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.02,
+            "attackS": 0.001,
+            "gain": 0.3,
+            "filter": {
+              "type": "bandpass",
+              "freq": 2600,
+              "freqEnd": 1700
+            },
+            "delayS": 0.7000000000000001
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.02,
+            "attackS": 0.001,
+            "gain": 0.3,
+            "filter": {
+              "type": "bandpass",
+              "freq": 2600,
+              "freqEnd": 1700
+            },
+            "delayS": 0.8
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.02,
+            "attackS": 0.001,
+            "gain": 0.3,
+            "filter": {
+              "type": "bandpass",
+              "freq": 2600,
+              "freqEnd": 1700
+            },
+            "delayS": 0.9
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.02,
+            "attackS": 0.001,
+            "gain": 0.3,
+            "filter": {
+              "type": "bandpass",
+              "freq": 2600,
+              "freqEnd": 1700
+            },
+            "delayS": 1.0
+          }
+        ]
+      ]
+    },
+    "hub_ferry_crate": {
+      "volume": 0.5,
+      "pitch": [0.94, 1.06],
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "triangle",
+            "freq": 128,
+            "freqEnd": 72,
+            "durationS": 0.18,
+            "attackS": 0.004,
+            "gain": 0.55
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.12,
+            "attackS": 0.02,
+            "gain": 0.6,
+            "filter": {
+              "type": "bandpass",
+              "freq": 700,
+              "freqEnd": 240
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.06,
+            "attackS": 0.02,
+            "gain": 0.3,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1700,
+              "freqEnd": 900
+            },
+            "delayS": 0.09
+          },
+          {
+            "wave": "sine",
+            "freq": 2100,
+            "freqEnd": 1900,
+            "durationS": 0.12,
+            "attackS": 0.001,
+            "gain": 0.05,
+            "delayS": 0.05
+          }
+        ]
+      ]
+    },
+    "hub_pool_cue": {
+      "volume": 0.5,
+      "pitch": [0.96, 1.05],
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "triangle",
+            "freq": 620,
+            "durationS": 0.05,
+            "attackS": 0.001,
+            "gain": 0.5,
+            "freqEnd": 380
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.03,
+            "attackS": 0.001,
+            "gain": 0.7,
+            "filter": {
+              "type": "bandpass",
+              "freq": 2400
+            }
+          },
+          {
+            "wave": "sine",
+            "freq": 210,
+            "durationS": 0.07,
+            "attackS": 0.001,
+            "gain": 0.35,
+            "freqEnd": 150
+          }
+        ]
+      ]
+    },
+    "hub_pool_click": {
+      "volume": 0.45,
+      "pitch": [0.93, 1.09],
+      "spatial": true,
+      "cooldownS": 0.03,
+      "variants": [
+        [
+          {
+            "wave": "sine",
+            "freq": 2350,
+            "durationS": 0.035,
+            "attackS": 0.001,
+            "gain": 0.5,
+            "freqEnd": 1900
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.018,
+            "attackS": 0.001,
+            "gain": 0.7,
+            "filter": {
+              "type": "bandpass",
+              "freq": 4200,
+              "q": 1.2
+            }
+          }
+        ],
+        [
+          {
+            "wave": "sine",
+            "freq": 2050,
+            "durationS": 0.04,
+            "attackS": 0.001,
+            "gain": 0.45,
+            "freqEnd": 1700
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.02,
+            "attackS": 0.001,
+            "gain": 0.6,
+            "filter": {
+              "type": "bandpass",
+              "freq": 3600,
+              "q": 1.2
+            }
+          }
+        ]
+      ]
+    },
+    "hub_pool_cushion": {
+      "volume": 0.3,
+      "pitch": [0.92, 1.06],
+      "spatial": true,
+      "cooldownS": 0.05,
+      "variants": [
+        [
+          {
+            "wave": "sine",
+            "freq": 135,
+            "durationS": 0.09,
+            "attackS": 0.001,
+            "gain": 0.8,
+            "freqEnd": 90
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.05,
+            "attackS": 0.001,
+            "gain": 0.35,
+            "filter": {
+              "type": "lowpass",
+              "freq": 700
+            }
+          }
+        ]
+      ]
+    },
+    "hub_pool_pocket": {
+      "volume": 0.5,
+      "pitch": [0.95, 1.05],
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "sine",
+            "freq": 180,
+            "durationS": 0.12,
+            "attackS": 0.001,
+            "gain": 0.7,
+            "freqEnd": 95
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.06,
+            "attackS": 0.001,
+            "gain": 0.4,
+            "filter": {
+              "type": "lowpass",
+              "freq": 900
+            }
+          },
+          {
+            "wave": "triangle",
+            "freq": 480,
+            "durationS": 0.05,
+            "attackS": 0.001,
+            "gain": 0.25,
+            "freqEnd": 320,
+            "delayS": 0.1
+          },
+          {
+            "wave": "triangle",
+            "freq": 430,
+            "durationS": 0.05,
+            "attackS": 0.001,
+            "gain": 0.18,
+            "freqEnd": 290,
+            "delayS": 0.19
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.16,
+            "attackS": 0.001,
+            "gain": 0.12,
+            "filter": {
+              "type": "bandpass",
+              "freq": 800
+            },
+            "delayS": 0.08
+          }
+        ]
+      ]
+    },
+    "hub_boat_splash": {
+      "volume": 0.4,
+      "pitch": [0.94, 1.08],
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "noise",
+            "durationS": 0.12,
+            "attackS": 0.03,
+            "gain": 0.25,
+            "filter": {
+              "type": "bandpass",
+              "freq": 3200,
+              "freqEnd": 1800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.28,
+            "attackS": 0.02,
+            "gain": 0.5,
+            "filter": {
+              "type": "bandpass",
+              "freq": 900,
+              "freqEnd": 420
+            },
+            "delayS": 0.82
+          },
+          {
+            "wave": "sine",
+            "freq": 520,
+            "durationS": 0.09,
+            "attackS": 0.001,
+            "gain": 0.2,
+            "freqEnd": 880,
+            "delayS": 0.86
+          },
+          {
+            "wave": "sine",
+            "freq": 430,
+            "durationS": 0.1,
+            "attackS": 0.001,
+            "gain": 0.15,
+            "freqEnd": 760,
+            "delayS": 1.02
+          }
+        ]
+      ]
+    },
+    "hub_guitar": {
+      "volume": 0.5,
+      "pitch": [1, 1],
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "triangle",
+            "freq": 110,
+            "durationS": 2.3,
+            "attackS": 0.003,
+            "gain": 0.24
+          },
+          {
+            "wave": "sawtooth",
+            "freq": 110.22,
+            "durationS": 0.9,
+            "attackS": 0.002,
+            "gain": 0.07,
+            "filter": {
+              "type": "lowpass",
+              "freq": 2600,
+              "freqEnd": 380
+            }
+          },
+          {
+            "wave": "triangle",
+            "freq": 164.8,
+            "durationS": 2.1799999999999997,
+            "attackS": 0.003,
+            "gain": 0.24,
+            "delayS": 0.028
+          },
+          {
+            "wave": "sawtooth",
+            "freq": 165.1296,
+            "durationS": 0.9,
+            "attackS": 0.002,
+            "gain": 0.07,
+            "delayS": 0.028,
+            "filter": {
+              "type": "lowpass",
+              "freq": 2600,
+              "freqEnd": 380
+            }
+          },
+          {
+            "wave": "triangle",
+            "freq": 220,
+            "durationS": 2.0599999999999996,
+            "attackS": 0.003,
+            "gain": 0.24,
+            "delayS": 0.056
+          },
+          {
+            "wave": "sawtooth",
+            "freq": 220.44,
+            "durationS": 0.9,
+            "attackS": 0.002,
+            "gain": 0.07,
+            "delayS": 0.056,
+            "filter": {
+              "type": "lowpass",
+              "freq": 2600,
+              "freqEnd": 380
+            }
+          },
+          {
+            "wave": "triangle",
+            "freq": 261.6,
+            "durationS": 1.94,
+            "attackS": 0.003,
+            "gain": 0.24,
+            "delayS": 0.084
+          },
+          {
+            "wave": "sawtooth",
+            "freq": 262.1232,
+            "durationS": 0.9,
+            "attackS": 0.002,
+            "gain": 0.07,
+            "delayS": 0.084,
+            "filter": {
+              "type": "lowpass",
+              "freq": 2600,
+              "freqEnd": 380
+            }
+          },
+          {
+            "wave": "triangle",
+            "freq": 329.6,
+            "durationS": 1.8199999999999998,
+            "attackS": 0.003,
+            "gain": 0.24,
+            "delayS": 0.112
+          },
+          {
+            "wave": "sawtooth",
+            "freq": 330.2592,
+            "durationS": 0.9,
+            "attackS": 0.002,
+            "gain": 0.07,
+            "delayS": 0.112,
+            "filter": {
+              "type": "lowpass",
+              "freq": 2600,
+              "freqEnd": 380
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.03,
+            "attackS": 0.001,
+            "gain": 0.1,
+            "filter": {
+              "type": "bandpass",
+              "freq": 2800
+            }
+          }
+        ],
+        [
+          {
+            "wave": "triangle",
+            "freq": 130.8,
+            "durationS": 2.3,
+            "attackS": 0.003,
+            "gain": 0.24
+          },
+          {
+            "wave": "sawtooth",
+            "freq": 131.0616,
+            "durationS": 0.9,
+            "attackS": 0.002,
+            "gain": 0.07,
+            "filter": {
+              "type": "lowpass",
+              "freq": 2600,
+              "freqEnd": 380
+            }
+          },
+          {
+            "wave": "triangle",
+            "freq": 164.8,
+            "durationS": 2.1799999999999997,
+            "attackS": 0.003,
+            "gain": 0.24,
+            "delayS": 0.028
+          },
+          {
+            "wave": "sawtooth",
+            "freq": 165.1296,
+            "durationS": 0.9,
+            "attackS": 0.002,
+            "gain": 0.07,
+            "delayS": 0.028,
+            "filter": {
+              "type": "lowpass",
+              "freq": 2600,
+              "freqEnd": 380
+            }
+          },
+          {
+            "wave": "triangle",
+            "freq": 196,
+            "durationS": 2.0599999999999996,
+            "attackS": 0.003,
+            "gain": 0.24,
+            "delayS": 0.056
+          },
+          {
+            "wave": "sawtooth",
+            "freq": 196.392,
+            "durationS": 0.9,
+            "attackS": 0.002,
+            "gain": 0.07,
+            "delayS": 0.056,
+            "filter": {
+              "type": "lowpass",
+              "freq": 2600,
+              "freqEnd": 380
+            }
+          },
+          {
+            "wave": "triangle",
+            "freq": 261.6,
+            "durationS": 1.94,
+            "attackS": 0.003,
+            "gain": 0.24,
+            "delayS": 0.084
+          },
+          {
+            "wave": "sawtooth",
+            "freq": 262.1232,
+            "durationS": 0.9,
+            "attackS": 0.002,
+            "gain": 0.07,
+            "delayS": 0.084,
+            "filter": {
+              "type": "lowpass",
+              "freq": 2600,
+              "freqEnd": 380
+            }
+          },
+          {
+            "wave": "triangle",
+            "freq": 329.6,
+            "durationS": 1.8199999999999998,
+            "attackS": 0.003,
+            "gain": 0.24,
+            "delayS": 0.112
+          },
+          {
+            "wave": "sawtooth",
+            "freq": 330.2592,
+            "durationS": 0.9,
+            "attackS": 0.002,
+            "gain": 0.07,
+            "delayS": 0.112,
+            "filter": {
+              "type": "lowpass",
+              "freq": 2600,
+              "freqEnd": 380
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.03,
+            "attackS": 0.001,
+            "gain": 0.1,
+            "filter": {
+              "type": "bandpass",
+              "freq": 2800
+            }
+          }
+        ],
+        [
+          {
+            "wave": "triangle",
+            "freq": 98,
+            "durationS": 2.3,
+            "attackS": 0.003,
+            "gain": 0.24
+          },
+          {
+            "wave": "sawtooth",
+            "freq": 98.196,
+            "durationS": 0.9,
+            "attackS": 0.002,
+            "gain": 0.07,
+            "filter": {
+              "type": "lowpass",
+              "freq": 2600,
+              "freqEnd": 380
+            }
+          },
+          {
+            "wave": "triangle",
+            "freq": 146.8,
+            "durationS": 2.1799999999999997,
+            "attackS": 0.003,
+            "gain": 0.24,
+            "delayS": 0.028
+          },
+          {
+            "wave": "sawtooth",
+            "freq": 147.0936,
+            "durationS": 0.9,
+            "attackS": 0.002,
+            "gain": 0.07,
+            "delayS": 0.028,
+            "filter": {
+              "type": "lowpass",
+              "freq": 2600,
+              "freqEnd": 380
+            }
+          },
+          {
+            "wave": "triangle",
+            "freq": 196,
+            "durationS": 2.0599999999999996,
+            "attackS": 0.003,
+            "gain": 0.24,
+            "delayS": 0.056
+          },
+          {
+            "wave": "sawtooth",
+            "freq": 196.392,
+            "durationS": 0.9,
+            "attackS": 0.002,
+            "gain": 0.07,
+            "delayS": 0.056,
+            "filter": {
+              "type": "lowpass",
+              "freq": 2600,
+              "freqEnd": 380
+            }
+          },
+          {
+            "wave": "triangle",
+            "freq": 246.9,
+            "durationS": 1.94,
+            "attackS": 0.003,
+            "gain": 0.24,
+            "delayS": 0.084
+          },
+          {
+            "wave": "sawtooth",
+            "freq": 247.3938,
+            "durationS": 0.9,
+            "attackS": 0.002,
+            "gain": 0.07,
+            "delayS": 0.084,
+            "filter": {
+              "type": "lowpass",
+              "freq": 2600,
+              "freqEnd": 380
+            }
+          },
+          {
+            "wave": "triangle",
+            "freq": 392,
+            "durationS": 1.8199999999999998,
+            "attackS": 0.003,
+            "gain": 0.24,
+            "delayS": 0.112
+          },
+          {
+            "wave": "sawtooth",
+            "freq": 392.784,
+            "durationS": 0.9,
+            "attackS": 0.002,
+            "gain": 0.07,
+            "delayS": 0.112,
+            "filter": {
+              "type": "lowpass",
+              "freq": 2600,
+              "freqEnd": 380
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.03,
+            "attackS": 0.001,
+            "gain": 0.1,
+            "filter": {
+              "type": "bandpass",
+              "freq": 2800
+            }
+          }
+        ],
+        [
+          {
+            "wave": "triangle",
+            "freq": 82.4,
+            "durationS": 2.3,
+            "attackS": 0.003,
+            "gain": 0.24
+          },
+          {
+            "wave": "sawtooth",
+            "freq": 82.5648,
+            "durationS": 0.9,
+            "attackS": 0.002,
+            "gain": 0.07,
+            "filter": {
+              "type": "lowpass",
+              "freq": 2600,
+              "freqEnd": 380
+            }
+          },
+          {
+            "wave": "triangle",
+            "freq": 123.5,
+            "durationS": 2.1799999999999997,
+            "attackS": 0.003,
+            "gain": 0.24,
+            "delayS": 0.028
+          },
+          {
+            "wave": "sawtooth",
+            "freq": 123.747,
+            "durationS": 0.9,
+            "attackS": 0.002,
+            "gain": 0.07,
+            "delayS": 0.028,
+            "filter": {
+              "type": "lowpass",
+              "freq": 2600,
+              "freqEnd": 380
+            }
+          },
+          {
+            "wave": "triangle",
+            "freq": 164.8,
+            "durationS": 2.0599999999999996,
+            "attackS": 0.003,
+            "gain": 0.24,
+            "delayS": 0.056
+          },
+          {
+            "wave": "sawtooth",
+            "freq": 165.1296,
+            "durationS": 0.9,
+            "attackS": 0.002,
+            "gain": 0.07,
+            "delayS": 0.056,
+            "filter": {
+              "type": "lowpass",
+              "freq": 2600,
+              "freqEnd": 380
+            }
+          },
+          {
+            "wave": "triangle",
+            "freq": 196,
+            "durationS": 1.94,
+            "attackS": 0.003,
+            "gain": 0.24,
+            "delayS": 0.084
+          },
+          {
+            "wave": "sawtooth",
+            "freq": 196.392,
+            "durationS": 0.9,
+            "attackS": 0.002,
+            "gain": 0.07,
+            "delayS": 0.084,
+            "filter": {
+              "type": "lowpass",
+              "freq": 2600,
+              "freqEnd": 380
+            }
+          },
+          {
+            "wave": "triangle",
+            "freq": 329.6,
+            "durationS": 1.8199999999999998,
+            "attackS": 0.003,
+            "gain": 0.24,
+            "delayS": 0.112
+          },
+          {
+            "wave": "sawtooth",
+            "freq": 330.2592,
+            "durationS": 0.9,
+            "attackS": 0.002,
+            "gain": 0.07,
+            "delayS": 0.112,
+            "filter": {
+              "type": "lowpass",
+              "freq": 2600,
+              "freqEnd": 380
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.03,
+            "attackS": 0.001,
+            "gain": 0.1,
+            "filter": {
+              "type": "bandpass",
+              "freq": 2800
+            }
+          }
+        ],
+        [
+          {
+            "wave": "triangle",
+            "freq": 146.8,
+            "durationS": 2.3,
+            "attackS": 0.003,
+            "gain": 0.24
+          },
+          {
+            "wave": "sawtooth",
+            "freq": 147.0936,
+            "durationS": 0.9,
+            "attackS": 0.002,
+            "gain": 0.07,
+            "filter": {
+              "type": "lowpass",
+              "freq": 2600,
+              "freqEnd": 380
+            }
+          },
+          {
+            "wave": "triangle",
+            "freq": 220,
+            "durationS": 2.1799999999999997,
+            "attackS": 0.003,
+            "gain": 0.24,
+            "delayS": 0.028
+          },
+          {
+            "wave": "sawtooth",
+            "freq": 220.44,
+            "durationS": 0.9,
+            "attackS": 0.002,
+            "gain": 0.07,
+            "delayS": 0.028,
+            "filter": {
+              "type": "lowpass",
+              "freq": 2600,
+              "freqEnd": 380
+            }
+          },
+          {
+            "wave": "triangle",
+            "freq": 293.7,
+            "durationS": 2.0599999999999996,
+            "attackS": 0.003,
+            "gain": 0.24,
+            "delayS": 0.056
+          },
+          {
+            "wave": "sawtooth",
+            "freq": 294.2874,
+            "durationS": 0.9,
+            "attackS": 0.002,
+            "gain": 0.07,
+            "delayS": 0.056,
+            "filter": {
+              "type": "lowpass",
+              "freq": 2600,
+              "freqEnd": 380
+            }
+          },
+          {
+            "wave": "triangle",
+            "freq": 349.2,
+            "durationS": 1.94,
+            "attackS": 0.003,
+            "gain": 0.24,
+            "delayS": 0.084
+          },
+          {
+            "wave": "sawtooth",
+            "freq": 349.8984,
+            "durationS": 0.9,
+            "attackS": 0.002,
+            "gain": 0.07,
+            "delayS": 0.084,
+            "filter": {
+              "type": "lowpass",
+              "freq": 2600,
+              "freqEnd": 380
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.03,
+            "attackS": 0.001,
+            "gain": 0.1,
+            "filter": {
+              "type": "bandpass",
+              "freq": 2800
+            }
+          }
+        ],
+        [
+          {
+            "wave": "triangle",
+            "freq": 87.3,
+            "durationS": 2.3,
+            "attackS": 0.003,
+            "gain": 0.24
+          },
+          {
+            "wave": "sawtooth",
+            "freq": 87.4746,
+            "durationS": 0.9,
+            "attackS": 0.002,
+            "gain": 0.07,
+            "filter": {
+              "type": "lowpass",
+              "freq": 2600,
+              "freqEnd": 380
+            }
+          },
+          {
+            "wave": "triangle",
+            "freq": 130.8,
+            "durationS": 2.1799999999999997,
+            "attackS": 0.003,
+            "gain": 0.24,
+            "delayS": 0.028
+          },
+          {
+            "wave": "sawtooth",
+            "freq": 131.0616,
+            "durationS": 0.9,
+            "attackS": 0.002,
+            "gain": 0.07,
+            "delayS": 0.028,
+            "filter": {
+              "type": "lowpass",
+              "freq": 2600,
+              "freqEnd": 380
+            }
+          },
+          {
+            "wave": "triangle",
+            "freq": 174.6,
+            "durationS": 2.0599999999999996,
+            "attackS": 0.003,
+            "gain": 0.24,
+            "delayS": 0.056
+          },
+          {
+            "wave": "sawtooth",
+            "freq": 174.9492,
+            "durationS": 0.9,
+            "attackS": 0.002,
+            "gain": 0.07,
+            "delayS": 0.056,
+            "filter": {
+              "type": "lowpass",
+              "freq": 2600,
+              "freqEnd": 380
+            }
+          },
+          {
+            "wave": "triangle",
+            "freq": 220,
+            "durationS": 1.94,
+            "attackS": 0.003,
+            "gain": 0.24,
+            "delayS": 0.084
+          },
+          {
+            "wave": "sawtooth",
+            "freq": 220.44,
+            "durationS": 0.9,
+            "attackS": 0.002,
+            "gain": 0.07,
+            "delayS": 0.084,
+            "filter": {
+              "type": "lowpass",
+              "freq": 2600,
+              "freqEnd": 380
+            }
+          },
+          {
+            "wave": "triangle",
+            "freq": 349.2,
+            "durationS": 1.8199999999999998,
+            "attackS": 0.003,
+            "gain": 0.24,
+            "delayS": 0.112
+          },
+          {
+            "wave": "sawtooth",
+            "freq": 349.8984,
+            "durationS": 0.9,
+            "attackS": 0.002,
+            "gain": 0.07,
+            "delayS": 0.112,
+            "filter": {
+              "type": "lowpass",
+              "freq": 2600,
+              "freqEnd": 380
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.03,
+            "attackS": 0.001,
+            "gain": 0.1,
+            "filter": {
+              "type": "bandpass",
+              "freq": 2800
+            }
+          }
+        ]
+      ]
+    },
+    "hub_bell": {
+      "volume": 0.4,
+      "pitch": [0.99, 1.01],
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "sine",
+            "freq": 1568,
+            "durationS": 1.1,
+            "attackS": 0.002,
+            "gain": 0.3
+          },
+          {
+            "wave": "sine",
+            "freq": 2352.5,
+            "durationS": 0.7,
+            "attackS": 0.002,
+            "gain": 0.14
+          },
+          {
+            "wave": "sine",
+            "freq": 4186,
+            "durationS": 0.32,
+            "attackS": 0.001,
+            "gain": 0.08
+          },
+          {
+            "wave": "triangle",
+            "freq": 784,
+            "durationS": 0.9,
+            "attackS": 0.003,
+            "gain": 0.1
+          },
+          {
+            "wave": "sine",
+            "freq": 1568,
+            "durationS": 1.1,
+            "attackS": 0.002,
+            "gain": 0.105,
+            "delayS": 1.5
+          },
+          {
+            "wave": "sine",
+            "freq": 2352.5,
+            "durationS": 0.7,
+            "attackS": 0.002,
+            "gain": 0.049,
+            "delayS": 1.5
+          },
+          {
+            "wave": "sine",
+            "freq": 4186,
+            "durationS": 0.32,
+            "attackS": 0.001,
+            "gain": 0.027999999999999997,
+            "delayS": 1.5
+          },
+          {
+            "wave": "triangle",
+            "freq": 784,
+            "durationS": 0.9,
+            "attackS": 0.003,
+            "gain": 0.034999999999999996,
+            "delayS": 1.5
+          },
+          {
+            "wave": "sine",
+            "freq": 1568,
+            "durationS": 1.1,
+            "attackS": 0.002,
+            "gain": 0.09,
+            "delayS": 1.85
+          },
+          {
+            "wave": "sine",
+            "freq": 2352.5,
+            "durationS": 0.7,
+            "attackS": 0.002,
+            "gain": 0.042,
+            "delayS": 1.85
+          },
+          {
+            "wave": "sine",
+            "freq": 4186,
+            "durationS": 0.32,
+            "attackS": 0.001,
+            "gain": 0.024,
+            "delayS": 1.85
+          },
+          {
+            "wave": "triangle",
+            "freq": 784,
+            "durationS": 0.9,
+            "attackS": 0.003,
+            "gain": 0.03,
+            "delayS": 1.85
+          }
+        ]
+      ]
+    },
+    "hub_knife_throw": {
+      "volume": 0.35,
+      "pitch": [0.92, 1.1],
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "noise",
+            "durationS": 0.24,
+            "attackS": 0.06,
+            "gain": 0.4,
+            "filter": {
+              "type": "bandpass",
+              "freq": 900,
+              "freqEnd": 2600
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.08,
+            "attackS": 0.02,
+            "gain": 0.18,
+            "filter": {
+              "type": "bandpass",
+              "freq": 3200,
+              "freqEnd": 1800
+            },
+            "delayS": 0.12
+          }
+        ]
+      ]
+    },
+    "hub_knife_stick": {
+      "volume": 0.55,
+      "pitch": [0.93, 1.07],
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "triangle",
+            "freq": 210,
+            "freqEnd": 120,
+            "durationS": 0.12,
+            "attackS": 0.002,
+            "gain": 0.6
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.05,
+            "attackS": 0.004,
+            "gain": 0.7,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1500,
+              "freqEnd": 600
+            }
+          },
+          {
+            "wave": "sine",
+            "freq": 690,
+            "freqEnd": 640,
+            "durationS": 0.28,
+            "attackS": 0.002,
+            "gain": 0.1
+          },
+          {
+            "wave": "triangle",
+            "freq": 38,
+            "freqEnd": 34,
+            "durationS": 0.3,
+            "attackS": 0.002,
+            "gain": 0.25
+          }
+        ],
+        [
+          {
+            "wave": "triangle",
+            "freq": 190,
+            "freqEnd": 112,
+            "durationS": 0.12,
+            "attackS": 0.002,
+            "gain": 0.6
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.05,
+            "attackS": 0.004,
+            "gain": 0.7,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1700,
+              "freqEnd": 650
+            }
+          },
+          {
+            "wave": "sine",
+            "freq": 760,
+            "freqEnd": 700,
+            "durationS": 0.24,
+            "attackS": 0.002,
+            "gain": 0.09
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.04,
+            "attackS": 0.004,
+            "gain": 0.12,
+            "filter": {
+              "type": "bandpass",
+              "freq": 900,
+              "freqEnd": 500
+            },
+            "delayS": 0.07
+          }
+        ]
+      ]
+    },
+    "hub_knife_clang": {
+      "volume": 0.45,
+      "pitch": [0.95, 1.08],
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "sine",
+            "freq": 2480,
+            "freqEnd": 2440,
+            "durationS": 0.5,
+            "attackS": 0.002,
+            "gain": 0.2
+          },
+          {
+            "wave": "sine",
+            "freq": 3710,
+            "freqEnd": 3690,
+            "durationS": 0.3,
+            "attackS": 0.002,
+            "gain": 0.12
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.04,
+            "attackS": 0.004,
+            "gain": 0.5,
+            "filter": {
+              "type": "bandpass",
+              "freq": 3600,
+              "freqEnd": 2400
+            }
+          },
+          {
+            "wave": "sine",
+            "freq": 2210,
+            "freqEnd": 2190,
+            "durationS": 0.3,
+            "attackS": 0.002,
+            "gain": 0.12,
+            "delayS": 0.42
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.03,
+            "attackS": 0.004,
+            "gain": 0.3,
+            "filter": {
+              "type": "bandpass",
+              "freq": 3000,
+              "freqEnd": 2000
+            },
+            "delayS": 0.42
+          },
+          {
+            "wave": "sine",
+            "freq": 2350,
+            "freqEnd": 2330,
+            "durationS": 0.2,
+            "attackS": 0.002,
+            "gain": 0.08,
+            "delayS": 0.62
+          }
+        ]
+      ]
+    },
+    "hub_applause": {
+      "volume": 0.55,
+      "pitch": [0.95, 1.05],
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.296,
+            "delayS": 0.116,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1600,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.379,
+            "delayS": 0.332,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1350,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.247,
+            "delayS": 0.513,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1100,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.262,
+            "delayS": 0.718,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1100,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.33,
+            "delayS": 0.902,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1350,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.269,
+            "delayS": 1.121,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1100,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.233,
+            "delayS": 1.314,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1350,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.372,
+            "delayS": 0.061,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1600,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.374,
+            "delayS": 0.317,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1100,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.35,
+            "delayS": 0.565,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1600,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.237,
+            "delayS": 0.818,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1100,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.297,
+            "delayS": 1.06,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1900,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.29,
+            "delayS": 1.308,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1900,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.205,
+            "delayS": 1.55,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1350,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.217,
+            "delayS": 1.8,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1600,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.393,
+            "delayS": 0.094,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1600,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.291,
+            "delayS": 0.366,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1100,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.421,
+            "delayS": 0.608,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1600,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.279,
+            "delayS": 0.877,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1900,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.291,
+            "delayS": 1.14,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1100,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.314,
+            "delayS": 1.4,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1100,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.168,
+            "delayS": 1.667,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1900,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.285,
+            "delayS": 0.105,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1350,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.385,
+            "delayS": 0.324,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1350,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.385,
+            "delayS": 0.526,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1350,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.289,
+            "delayS": 0.775,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1900,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.213,
+            "delayS": 0.973,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1600,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.305,
+            "delayS": 1.205,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1600,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.249,
+            "delayS": 1.428,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1900,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.245,
+            "delayS": 1.612,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1350,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.134,
+            "delayS": 1.849,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1100,
+              "freqEnd": 800
+            }
+          }
+        ],
+        [
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.342,
+            "delayS": 0.133,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1600,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.385,
+            "delayS": 0.371,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1350,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.37,
+            "delayS": 0.61,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1100,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.299,
+            "delayS": 0.856,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1900,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.263,
+            "delayS": 1.068,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1900,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.27,
+            "delayS": 1.286,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1100,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.284,
+            "delayS": 1.532,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1100,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.177,
+            "delayS": 1.748,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1100,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.415,
+            "delayS": 0.159,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1600,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.455,
+            "delayS": 0.372,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1900,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.263,
+            "delayS": 0.577,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1900,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.303,
+            "delayS": 0.75,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1350,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.216,
+            "delayS": 0.946,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1600,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.248,
+            "delayS": 1.155,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1100,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.186,
+            "delayS": 1.36,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1600,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.156,
+            "delayS": 1.539,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1100,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.433,
+            "delayS": 0.192,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1600,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.446,
+            "delayS": 0.407,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1350,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.34,
+            "delayS": 0.635,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1600,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.33,
+            "delayS": 0.839,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1350,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.327,
+            "delayS": 1.058,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1350,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.208,
+            "delayS": 1.256,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1100,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.284,
+            "delayS": 1.478,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1900,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.378,
+            "delayS": 0.119,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1600,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.455,
+            "delayS": 0.335,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1350,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.259,
+            "delayS": 0.578,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1600,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.255,
+            "delayS": 0.822,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1100,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.275,
+            "delayS": 1.062,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1100,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.298,
+            "delayS": 1.279,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1900,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.258,
+            "delayS": 1.543,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1900,
+              "freqEnd": 800
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.045,
+            "attackS": 0.001,
+            "gain": 0.238,
+            "delayS": 1.769,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1600,
+              "freqEnd": 800
+            }
+          }
+        ]
+      ]
+    },
+    "hub_favor_note": {
+      "volume": 0.3,
+      "pitch": [1, 1],
+      "spatial": false,
+      "variants": [
+        [
+          {
+            "wave": "noise",
+            "durationS": 0.09,
+            "attackS": 0.01,
+            "gain": 0.16,
+            "filter": {
+              "type": "bandpass",
+              "freq": 3400,
+              "freqEnd": 1700
+            }
+          },
+          {
+            "wave": "triangle",
+            "freq": 587.33,
+            "durationS": 0.22,
+            "attackS": 0.004,
+            "gain": 0.12,
+            "delayS": 0.06
+          }
+        ]
+      ]
+    },
+    "hub_favor_done": {
+      "volume": 0.34,
+      "pitch": [1, 1],
+      "spatial": false,
+      "variants": [
+        [
+          {
+            "wave": "triangle",
+            "freq": 587.33,
+            "durationS": 0.4,
+            "attackS": 0.004,
+            "gain": 0.14
+          },
+          {
+            "wave": "triangle",
+            "freq": 739.99,
+            "durationS": 0.4,
+            "attackS": 0.004,
+            "gain": 0.13,
+            "delayS": 0.12
+          },
+          {
+            "wave": "triangle",
+            "freq": 880,
+            "durationS": 0.9,
+            "attackS": 0.004,
+            "gain": 0.14,
+            "delayS": 0.24
+          },
+          {
+            "wave": "sine",
+            "freq": 1760,
+            "durationS": 0.7,
+            "attackS": 0.004,
+            "gain": 0.04,
+            "delayS": 0.24
+          }
+        ]
+      ]
+    },
+    "hub_puppet_crank": {
+      "volume": 0.5,
+      "pitch": [0.97, 1.03],
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "sine",
+            "freq": 2850,
+            "durationS": 0.12,
+            "attackS": 0.004,
+            "gain": 0.22
+          },
+          {
+            "wave": "sine",
+            "freq": 3900,
+            "durationS": 0.07,
+            "attackS": 0.004,
+            "gain": 0.12,
+            "delayS": 0.06
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.04,
+            "attackS": 0.002,
+            "gain": 0.25,
+            "delayS": 0.06,
+            "filter": {
+              "type": "bandpass",
+              "freq": 2600,
+              "freqEnd": 1560.0
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.025,
+            "attackS": 0.002,
+            "gain": 0.3,
+            "delayS": 0.32,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1900,
+              "freqEnd": 1140.0
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.025,
+            "attackS": 0.002,
+            "gain": 0.3,
+            "delayS": 0.405,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1900,
+              "freqEnd": 1140.0
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.025,
+            "attackS": 0.002,
+            "gain": 0.3,
+            "delayS": 0.49,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1900,
+              "freqEnd": 1140.0
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.025,
+            "attackS": 0.002,
+            "gain": 0.3,
+            "delayS": 0.575,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1900,
+              "freqEnd": 1140.0
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.025,
+            "attackS": 0.002,
+            "gain": 0.3,
+            "delayS": 0.66,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1900,
+              "freqEnd": 1140.0
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.025,
+            "attackS": 0.002,
+            "gain": 0.3,
+            "delayS": 0.7450000000000001,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1900,
+              "freqEnd": 1140.0
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.025,
+            "attackS": 0.002,
+            "gain": 0.3,
+            "delayS": 0.8300000000000001,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1900,
+              "freqEnd": 1140.0
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.025,
+            "attackS": 0.002,
+            "gain": 0.3,
+            "delayS": 0.915,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1900,
+              "freqEnd": 1140.0
+            }
+          },
+          {
+            "wave": "triangle",
+            "freq": 150,
+            "freqEnd": 310,
+            "durationS": 0.7,
+            "attackS": 0.004,
+            "gain": 0.12,
+            "delayS": 0.95
+          }
+        ]
+      ]
+    },
+    "hub_puppet_voice": {
+      "volume": 0.34,
+      "pitch": [0.86, 1.18],
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "triangle",
+            "freq": 430,
+            "freqEnd": 481.6,
+            "durationS": 0.08,
+            "attackS": 0.004,
+            "gain": 0.26,
+            "delayS": 0.02
+          },
+          {
+            "wave": "sine",
+            "freq": 864.3,
+            "durationS": 0.064,
+            "attackS": 0.004,
+            "gain": 0.07,
+            "delayS": 0.02
+          },
+          {
+            "wave": "triangle",
+            "freq": 516.0,
+            "freqEnd": 577.9200000000001,
+            "durationS": 0.07,
+            "attackS": 0.004,
+            "gain": 0.26,
+            "delayS": 0.135
+          },
+          {
+            "wave": "sine",
+            "freq": 1037.1599999999999,
+            "durationS": 0.05600000000000001,
+            "attackS": 0.004,
+            "gain": 0.07,
+            "delayS": 0.135
+          },
+          {
+            "wave": "triangle",
+            "freq": 387.0,
+            "freqEnd": 433.44000000000005,
+            "durationS": 0.1,
+            "attackS": 0.004,
+            "gain": 0.26,
+            "delayS": 0.25
+          },
+          {
+            "wave": "sine",
+            "freq": 777.8699999999999,
+            "durationS": 0.08000000000000002,
+            "attackS": 0.004,
+            "gain": 0.07,
+            "delayS": 0.25
+          },
+          {
+            "wave": "triangle",
+            "freq": 451.5,
+            "freqEnd": 505.68000000000006,
+            "durationS": 0.08,
+            "attackS": 0.004,
+            "gain": 0.26,
+            "delayS": 0.365
+          },
+          {
+            "wave": "sine",
+            "freq": 907.5149999999999,
+            "durationS": 0.064,
+            "attackS": 0.004,
+            "gain": 0.07,
+            "delayS": 0.365
+          },
+          {
+            "wave": "triangle",
+            "freq": 344.0,
+            "freqEnd": 385.28000000000003,
+            "durationS": 0.13,
+            "attackS": 0.004,
+            "gain": 0.26,
+            "delayS": 0.48
+          },
+          {
+            "wave": "sine",
+            "freq": 691.4399999999999,
+            "durationS": 0.10400000000000001,
+            "attackS": 0.004,
+            "gain": 0.07,
+            "delayS": 0.48
+          }
+        ],
+        [
+          {
+            "wave": "triangle",
+            "freq": 429.00000000000006,
+            "freqEnd": 480.48000000000013,
+            "durationS": 0.07,
+            "attackS": 0.004,
+            "gain": 0.26,
+            "delayS": 0.02
+          },
+          {
+            "wave": "sine",
+            "freq": 862.2900000000001,
+            "durationS": 0.05600000000000001,
+            "attackS": 0.004,
+            "gain": 0.07,
+            "delayS": 0.02
+          },
+          {
+            "wave": "triangle",
+            "freq": 390,
+            "freqEnd": 436.80000000000007,
+            "durationS": 0.07,
+            "attackS": 0.004,
+            "gain": 0.26,
+            "delayS": 0.135
+          },
+          {
+            "wave": "sine",
+            "freq": 783.8999999999999,
+            "durationS": 0.05600000000000001,
+            "attackS": 0.004,
+            "gain": 0.07,
+            "delayS": 0.135
+          },
+          {
+            "wave": "triangle",
+            "freq": 507.0,
+            "freqEnd": 567.84,
+            "durationS": 0.09,
+            "attackS": 0.004,
+            "gain": 0.26,
+            "delayS": 0.25
+          },
+          {
+            "wave": "sine",
+            "freq": 1019.0699999999999,
+            "durationS": 0.072,
+            "attackS": 0.004,
+            "gain": 0.07,
+            "delayS": 0.25
+          },
+          {
+            "wave": "triangle",
+            "freq": 370.5,
+            "freqEnd": 414.96000000000004,
+            "durationS": 0.14,
+            "attackS": 0.004,
+            "gain": 0.26,
+            "delayS": 0.365
+          },
+          {
+            "wave": "sine",
+            "freq": 744.7049999999999,
+            "durationS": 0.11200000000000002,
+            "attackS": 0.004,
+            "gain": 0.07,
+            "delayS": 0.365
+          }
+        ],
+        [
+          {
+            "wave": "triangle",
+            "freq": 423.0,
+            "freqEnd": 473.76000000000005,
+            "durationS": 0.09,
+            "attackS": 0.004,
+            "gain": 0.26,
+            "delayS": 0.02
+          },
+          {
+            "wave": "sine",
+            "freq": 850.2299999999999,
+            "durationS": 0.072,
+            "attackS": 0.004,
+            "gain": 0.07,
+            "delayS": 0.02
+          },
+          {
+            "wave": "triangle",
+            "freq": 540.5,
+            "freqEnd": 605.36,
+            "durationS": 0.07,
+            "attackS": 0.004,
+            "gain": 0.26,
+            "delayS": 0.135
+          },
+          {
+            "wave": "sine",
+            "freq": 1086.405,
+            "durationS": 0.05600000000000001,
+            "attackS": 0.004,
+            "gain": 0.07,
+            "delayS": 0.135
+          },
+          {
+            "wave": "triangle",
+            "freq": 470,
+            "freqEnd": 526.4000000000001,
+            "durationS": 0.07,
+            "attackS": 0.004,
+            "gain": 0.26,
+            "delayS": 0.25
+          },
+          {
+            "wave": "sine",
+            "freq": 944.6999999999999,
+            "durationS": 0.05600000000000001,
+            "attackS": 0.004,
+            "gain": 0.07,
+            "delayS": 0.25
+          },
+          {
+            "wave": "triangle",
+            "freq": 587.5,
+            "freqEnd": 658.0000000000001,
+            "durationS": 0.08,
+            "attackS": 0.004,
+            "gain": 0.26,
+            "delayS": 0.365
+          },
+          {
+            "wave": "sine",
+            "freq": 1180.8749999999998,
+            "durationS": 0.064,
+            "attackS": 0.004,
+            "gain": 0.07,
+            "delayS": 0.365
+          },
+          {
+            "wave": "triangle",
+            "freq": 493.5,
+            "freqEnd": 552.72,
+            "durationS": 0.07,
+            "attackS": 0.004,
+            "gain": 0.26,
+            "delayS": 0.48
+          },
+          {
+            "wave": "sine",
+            "freq": 991.935,
+            "durationS": 0.05600000000000001,
+            "attackS": 0.004,
+            "gain": 0.07,
+            "delayS": 0.48
+          },
+          {
+            "wave": "triangle",
+            "freq": 399.5,
+            "freqEnd": 447.44000000000005,
+            "durationS": 0.14,
+            "attackS": 0.004,
+            "gain": 0.26,
+            "delayS": 0.595
+          },
+          {
+            "wave": "sine",
+            "freq": 802.9949999999999,
+            "durationS": 0.11200000000000002,
+            "attackS": 0.004,
+            "gain": 0.07,
+            "delayS": 0.595
+          }
+        ]
+      ]
+    },
+    "hub_puppet_fall": {
+      "volume": 0.5,
+      "pitch": [0.95, 1.05],
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "triangle",
+            "freq": 620,
+            "freqEnd": 170,
+            "durationS": 0.42,
+            "attackS": 0.004,
+            "gain": 0.22
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.07,
+            "attackS": 0.002,
+            "gain": 0.5,
+            "delayS": 0.45,
+            "filter": {
+              "type": "bandpass",
+              "freq": 700,
+              "freqEnd": 420.0
+            }
+          },
+          {
+            "wave": "triangle",
+            "freq": 140,
+            "freqEnd": 80,
+            "durationS": 0.12,
+            "attackS": 0.004,
+            "gain": 0.5,
+            "delayS": 0.45
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.05,
+            "attackS": 0.002,
+            "gain": 0.25,
+            "delayS": 0.58,
+            "filter": {
+              "type": "bandpass",
+              "freq": 900,
+              "freqEnd": 540.0
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.04,
+            "attackS": 0.002,
+            "gain": 0.14,
+            "delayS": 0.68,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1100,
+              "freqEnd": 660.0
+            }
+          }
+        ]
+      ]
+    },
+    "hub_ride_lever": {
+      "volume": 0.5,
+      "pitch": [0.97, 1.03],
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "noise",
+            "durationS": 0.05,
+            "attackS": 0.004,
+            "gain": 0.6,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1800,
+              "freqEnd": 700
+            }
+          },
+          {
+            "wave": "triangle",
+            "freq": 320,
+            "freqEnd": 180,
+            "durationS": 0.12,
+            "attackS": 0.004,
+            "gain": 0.4
+          },
+          {
+            "wave": "noise",
+            "durationS": 1.6,
+            "attackS": 0.5,
+            "gain": 0.18,
+            "filter": {
+              "type": "lowpass",
+              "freq": 240,
+              "freqEnd": 90
+            },
+            "delayS": 0.15
+          },
+          {
+            "wave": "sine",
+            "freq": 70,
+            "freqEnd": 128,
+            "durationS": 2,
+            "attackS": 0.6,
+            "gain": 0.3,
+            "delayS": 0.2
+          }
+        ]
+      ]
+    },
+    "hub_ride_joint": {
+      "volume": 0.42,
+      "pitch": [0.94, 1.05],
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "noise",
+            "durationS": 0.07,
+            "attackS": 0.004,
+            "gain": 0.8,
+            "filter": {
+              "type": "bandpass",
+              "freq": 700,
+              "freqEnd": 260
+            }
+          },
+          {
+            "wave": "triangle",
+            "freq": 150,
+            "freqEnd": 88,
+            "durationS": 0.14,
+            "attackS": 0.004,
+            "gain": 0.5
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.07,
+            "attackS": 0.004,
+            "gain": 0.6,
+            "filter": {
+              "type": "bandpass",
+              "freq": 640,
+              "freqEnd": 240
+            },
+            "delayS": 0.16
+          },
+          {
+            "wave": "triangle",
+            "freq": 138,
+            "freqEnd": 82,
+            "durationS": 0.14,
+            "attackS": 0.004,
+            "gain": 0.36,
+            "delayS": 0.16
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.7,
+            "attackS": 0.15,
+            "gain": 0.22,
+            "filter": {
+              "type": "lowpass",
+              "freq": 170,
+              "freqEnd": 80
+            }
+          }
+        ]
+      ]
+    },
+    "hub_ride_brake": {
+      "volume": 0.34,
+      "pitch": [0.97, 1.03],
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "sine",
+            "freq": 1480,
+            "freqEnd": 1020,
+            "durationS": 1.9,
+            "attackS": 0.5,
+            "gain": 0.1
+          },
+          {
+            "wave": "sine",
+            "freq": 2210,
+            "freqEnd": 1530,
+            "durationS": 1.6,
+            "attackS": 0.5,
+            "gain": 0.04,
+            "delayS": 0.1
+          },
+          {
+            "wave": "noise",
+            "durationS": 2,
+            "attackS": 0.4,
+            "gain": 0.2,
+            "filter": {
+              "type": "lowpass",
+              "freq": 900,
+              "freqEnd": 240
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.5,
+            "attackS": 0.02,
+            "gain": 0.3,
+            "filter": {
+              "type": "bandpass",
+              "freq": 2600,
+              "freqEnd": 900
+            },
+            "delayS": 1.9
+          }
+        ]
+      ]
+    },
+    "hub_ride_chime": {
+      "volume": 0.4,
+      "pitch": [1, 1],
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "sine",
+            "freq": 659,
+            "freqEnd": 659,
+            "durationS": 0.9,
+            "attackS": 0.004,
+            "gain": 0.4
+          },
+          {
+            "wave": "sine",
+            "freq": 523,
+            "freqEnd": 523,
+            "durationS": 1.1,
+            "attackS": 0.004,
+            "gain": 0.4,
+            "delayS": 0.32
+          },
+          {
+            "wave": "sine",
+            "freq": 392,
+            "freqEnd": 392,
+            "durationS": 1.4,
+            "attackS": 0.004,
+            "gain": 0.42,
+            "delayS": 0.64
+          },
+          {
+            "wave": "triangle",
+            "freq": 1318,
+            "freqEnd": 1318,
+            "durationS": 0.3,
+            "attackS": 0.004,
+            "gain": 0.06
+          }
+        ]
+      ]
+    },
+    "hub_arcade_start": {
+      "volume": 0.3,
+      "pitch": [1, 1],
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "square",
+            "freq": 330,
+            "freqEnd": 330,
+            "durationS": 0.09,
+            "attackS": 0.002,
+            "gain": 0.35
+          },
+          {
+            "wave": "square",
+            "freq": 440,
+            "freqEnd": 440,
+            "durationS": 0.09,
+            "attackS": 0.002,
+            "gain": 0.35,
+            "delayS": 0.1
+          },
+          {
+            "wave": "square",
+            "freq": 660,
+            "freqEnd": 660,
+            "durationS": 0.2,
+            "attackS": 0.002,
+            "gain": 0.35,
+            "delayS": 0.2
+          }
+        ]
+      ]
+    },
+    "hub_arcade_move": {
+      "volume": 0.16,
+      "pitch": [0.97, 1.03],
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "square",
+            "freq": 280,
+            "freqEnd": 420,
+            "durationS": 0.06,
+            "attackS": 0.002,
+            "gain": 0.4
+          }
+        ]
+      ]
+    },
+    "hub_arcade_nut": {
+      "volume": 0.24,
+      "pitch": [1, 1],
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "square",
+            "freq": 880,
+            "freqEnd": 880,
+            "durationS": 0.05,
+            "attackS": 0.002,
+            "gain": 0.35
+          },
+          {
+            "wave": "square",
+            "freq": 1175,
+            "freqEnd": 1175,
+            "durationS": 0.1,
+            "attackS": 0.002,
+            "gain": 0.35,
+            "delayS": 0.05
+          }
+        ]
+      ]
+    },
+    "hub_arcade_helmet": {
+      "volume": 0.28,
+      "pitch": [1, 1],
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "square",
+            "freq": 440,
+            "freqEnd": 880,
+            "durationS": 0.18,
+            "attackS": 0.002,
+            "gain": 0.3
+          },
+          {
+            "wave": "triangle",
+            "freq": 880,
+            "freqEnd": 1320,
+            "durationS": 0.2,
+            "attackS": 0.002,
+            "gain": 0.3,
+            "delayS": 0.12
+          }
+        ]
+      ]
+    },
+    "hub_arcade_hit": {
+      "volume": 0.32,
+      "pitch": [1, 1],
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "square",
+            "freq": 220,
+            "freqEnd": 70,
+            "durationS": 0.22,
+            "attackS": 0.002,
+            "gain": 0.4
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.16,
+            "attackS": 0.002,
+            "gain": 0.5,
+            "filter": {
+              "type": "lowpass",
+              "freq": 2200,
+              "freqEnd": 400
+            }
+          }
+        ]
+      ]
+    },
+    "hub_arcade_over": {
+      "volume": 0.32,
+      "pitch": [1, 1],
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "square",
+            "freq": 392,
+            "freqEnd": 392,
+            "durationS": 0.14,
+            "attackS": 0.002,
+            "gain": 0.35
+          },
+          {
+            "wave": "square",
+            "freq": 311,
+            "freqEnd": 311,
+            "durationS": 0.14,
+            "attackS": 0.002,
+            "gain": 0.35,
+            "delayS": 0.15
+          },
+          {
+            "wave": "square",
+            "freq": 233,
+            "freqEnd": 116,
+            "durationS": 0.5,
+            "attackS": 0.002,
+            "gain": 0.35,
+            "delayS": 0.3
+          }
+        ]
+      ]
+    },
+    "hub_turnstile": {
+      "volume": 0.4,
+      "pitch": [0.95, 1.06],
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "noise",
+            "durationS": 0.04,
+            "attackS": 0.002,
+            "gain": 0.7,
+            "filter": {
+              "type": "bandpass",
+              "freq": 2600,
+              "freqEnd": 1200
+            }
+          },
+          {
+            "wave": "triangle",
+            "freq": 420,
+            "freqEnd": 210,
+            "durationS": 0.07,
+            "attackS": 0.002,
+            "gain": 0.4
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.05,
+            "attackS": 0.002,
+            "gain": 0.5,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1800,
+              "freqEnd": 900
+            },
+            "delayS": 0.11
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.06,
+            "attackS": 0.002,
+            "gain": 0.8,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1400,
+              "freqEnd": 500
+            },
+            "delayS": 0.24
+          },
+          {
+            "wave": "triangle",
+            "freq": 240,
+            "freqEnd": 120,
+            "durationS": 0.12,
+            "attackS": 0.002,
+            "gain": 0.5,
+            "delayS": 0.24
+          }
+        ]
+      ]
     }
   },
   "rules": [
@@ -4378,6 +7783,251 @@
         "kind": "bag"
       },
       "sound": "bagHit"
+    },
+    {
+      "event": "hub_night_train",
+      "when": {
+        "kind": "joint"
+      },
+      "sound": "hub_draisine_joint"
+    },
+    {
+      "event": "hub_night_train",
+      "when": {
+        "kind": "stop"
+      },
+      "sound": "hub_draisine_stop"
+    },
+    {
+      "event": "hub_ferry",
+      "when": {
+        "kind": "pole"
+      },
+      "sound": "hub_ferry_pole"
+    },
+    {
+      "event": "hub_ferry",
+      "when": {
+        "kind": "dock"
+      },
+      "sound": "hub_ferry_dock"
+    },
+    {
+      "event": "hub_ferry",
+      "when": {
+        "kind": "winch"
+      },
+      "sound": "hub_ferry_winch"
+    },
+    {
+      "event": "hub_ferry",
+      "when": {
+        "kind": "crate"
+      },
+      "sound": "hub_ferry_crate"
+    },
+    {
+      "event": "hub_toy",
+      "when": {
+        "kind": "cue"
+      },
+      "sound": "hub_pool_cue"
+    },
+    {
+      "event": "hub_toy",
+      "when": {
+        "kind": "click"
+      },
+      "sound": "hub_pool_click"
+    },
+    {
+      "event": "hub_toy",
+      "when": {
+        "kind": "cushion"
+      },
+      "sound": "hub_pool_cushion"
+    },
+    {
+      "event": "hub_toy",
+      "when": {
+        "kind": "pocket"
+      },
+      "sound": "hub_pool_pocket"
+    },
+    {
+      "event": "hub_toy",
+      "when": {
+        "kind": "boat"
+      },
+      "sound": "hub_boat_splash"
+    },
+    {
+      "event": "hub_toy",
+      "when": {
+        "kind": "guitar"
+      },
+      "sound": "hub_guitar"
+    },
+    {
+      "event": "hub_toy",
+      "when": {
+        "kind": "bell"
+      },
+      "sound": "hub_bell"
+    },
+    {
+      "event": "hub_toy",
+      "when": {
+        "kind": "throw"
+      },
+      "sound": "hub_knife_throw"
+    },
+    {
+      "event": "hub_toy",
+      "when": {
+        "kind": "stick"
+      },
+      "sound": "hub_knife_stick"
+    },
+    {
+      "event": "hub_toy",
+      "when": {
+        "kind": "clang"
+      },
+      "sound": "hub_knife_clang"
+    },
+    {
+      "event": "hub_toy",
+      "when": {
+        "kind": "crank"
+      },
+      "sound": "hub_puppet_crank"
+    },
+    {
+      "event": "hub_toy",
+      "when": {
+        "kind": "puppet"
+      },
+      "sound": "hub_puppet_voice"
+    },
+    {
+      "event": "hub_toy",
+      "when": {
+        "kind": "puppetFall"
+      },
+      "sound": "hub_puppet_fall"
+    },
+    {
+      "event": "hub_toy",
+      "when": {
+        "kind": "rideLever"
+      },
+      "sound": "hub_ride_lever"
+    },
+    {
+      "event": "hub_toy",
+      "when": {
+        "kind": "rideJoint"
+      },
+      "sound": "hub_ride_joint"
+    },
+    {
+      "event": "hub_toy",
+      "when": {
+        "kind": "rideBrake"
+      },
+      "sound": "hub_ride_brake"
+    },
+    {
+      "event": "hub_toy",
+      "when": {
+        "kind": "rideChime"
+      },
+      "sound": "hub_ride_chime"
+    },
+    {
+      "event": "hub_toy",
+      "when": {
+        "kind": "arcadeStart"
+      },
+      "sound": "hub_arcade_start"
+    },
+    {
+      "event": "hub_toy",
+      "when": {
+        "kind": "arcadeMove"
+      },
+      "sound": "hub_arcade_move"
+    },
+    {
+      "event": "hub_toy",
+      "when": {
+        "kind": "arcadeNut"
+      },
+      "sound": "hub_arcade_nut"
+    },
+    {
+      "event": "hub_toy",
+      "when": {
+        "kind": "arcadeHelmet"
+      },
+      "sound": "hub_arcade_helmet"
+    },
+    {
+      "event": "hub_toy",
+      "when": {
+        "kind": "arcadeHit"
+      },
+      "sound": "hub_arcade_hit"
+    },
+    {
+      "event": "hub_toy",
+      "when": {
+        "kind": "arcadeOver"
+      },
+      "sound": "hub_arcade_over"
+    },
+    {
+      "event": "hub_toy",
+      "when": {
+        "kind": "turnstile"
+      },
+      "sound": "hub_turnstile"
+    },
+    {
+      "event": "hub_toy",
+      "when": {
+        "kind": "clap"
+      },
+      "sound": "hub_applause"
+    },
+    {
+      "event": "hub_concert",
+      "when": {
+        "phase": "end"
+      },
+      "sound": "hub_applause"
+    },
+    {
+      "event": "hub_favor",
+      "when": {
+        "phase": "start"
+      },
+      "sound": "hub_favor_note"
+    },
+    {
+      "event": "hub_favor",
+      "when": {
+        "phase": "step"
+      },
+      "sound": "hub_favor_note"
+    },
+    {
+      "event": "hub_favor",
+      "when": {
+        "phase": "done"
+      },
+      "sound": "hub_favor_done"
     },
     {
       "event": "hub_fauna_sound",

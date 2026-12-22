@@ -7,6 +7,7 @@ import {
   BoxGeometry,
   Mesh,
   MeshBasicMaterial,
+  MeshLambertMaterial,
   Group,
   DoubleSide,
   type BufferGeometry,
@@ -200,7 +201,7 @@ class MissionRoom extends RoomScene {
       if (!(mesh instanceof Mesh)) return;
       const m = mesh.material;
       if (
-        m instanceof MeshBasicMaterial &&
+        (m instanceof MeshBasicMaterial || m instanceof MeshLambertMaterial) &&
         m.transparent &&
         m.side === DoubleSide &&
         m.polygonOffset &&

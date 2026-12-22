@@ -89,6 +89,15 @@ export function selectCityLights(
   let count = 0;
   for (let index = 0; index < defs.length; index++) {
     const def = defs[index]!;
+    const from = def.visibleFrom;
+    if (
+      from &&
+      (scratchOrigin.x < from.x0 ||
+        scratchOrigin.x > from.x1 ||
+        scratchOrigin.z < from.z0 ||
+        scratchOrigin.z > from.z1)
+    )
+      continue;
     const kept = priority?.keep?.has(index) ?? false;
     scratchSphere.center.copy(def.position);
     scratchSphere.radius =

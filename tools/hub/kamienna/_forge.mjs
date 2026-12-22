@@ -12,10 +12,14 @@ import {
   fx,
   glow,
   light,
+  panel,
   pt,
 } from './_kit.mjs';
 import { FORGE, LOCK } from './_shell.mjs';
 
+/** Bramki u wylotu śluzy; między słupkami zostają przejścia po 2,7 m. */
+const GATE_X = -27.67;
+const GATE_Z = [-2.5, 0.5, 3.5];
 /** Model docelowy, a do czasu jego powstania zastępczy. */
 function hero(L, model, fallback, x, z, yaw, opts) {
   let id = model;
@@ -27,6 +31,20 @@ function hero(L, model, fallback, x, z, yaw, opts) {
   return furn(L, id, x, 0, z, yaw, opts);
 }
 
+/** Miejsce Kuriera przy zachodniej bramie (lico na wschód). */
+export const NOOK = { x: -49.82, z: -3.78 };
+const GALLERY_Y = 4.4;
+
+/** Galerie nad stanowiskami: nikt tam nie wchodzi z ulicy, ale z dołu widać, czyje są. */
+function galleries(L) {
+  decor(L, 'kz_parts_cabin', -38.9, GALLERY_Y, -8.14, 0);
+  glow(L, 'soft', -39.45, 5.9, -7.3, 4.4, 2.6, 0, C.amber, 0.22);
+  decor(L, 'kz_scooter_stand', -44.2, GALLERY_Y, -7.9, 0.2);
+  decor(L, 'kz_drone_racks', -39.6, GALLERY_Y, 8.1, PI);
+  glow(L, 'soft', -39.6, 5.7, 8.7, 5.4, 2.8, PI, C.blue, 0.9);
+  decor(L, 'kz_gallery_stores', -45.4, GALLERY_Y, 8.2, PI);
+}
+
 export function buildForge(L) {
   hero(L, 'kz_forge_bench', 'met_weapon_bench', -43.2, -6, 0, { h: 1.1 });
   hero(L, 'kz_armor_frame', 'res_armor_display_stand', -37.4, -7.2, 0);
@@ -35,9 +53,8 @@ export function buildForge(L) {
     h: 1.0,
   });
   // Szafki i półki wypełniają wnęki między stanowiskami.
-  furn(L, 'res_garage_tool_wall', -46.6, 0, -8.7, 0);
-  furn(L, 'lab_prototype_weapon_rack', -40.4, 0, -8.5, 0);
-  furn(L, 'city_crates', -40.2, 0, 8.2, 0.2);
+  furn(L, 'kz_tool_wall', -46, 0.75, -8.62, 0);
+  furn(L, 'kz_weapon_rack', -40.4, 0, -8.5, 0);
   for (const [x, z, tone] of [
     [-43.2, -5.6, 'amber'],
     [-37.4, -6.4, 'white'],
@@ -72,15 +89,7 @@ function gate(L) {
 
 /** Kratownica w podłodze: bursztyn prześwituje od spodu. */
 function grate(L) {
-  box(L, -44, -36, 0.004, 0.012, -2.5, 2.5, 'rubber');
-  for (let x = -43.5; x < -36; x += 1)
-    box(L, x - 0.07, x + 0.07, 0.012, 0.018, -2.4, 2.4, 'neon_amber');
-  for (let i = 0; i <= 16; i++) {
-    const x = -44 + i * 0.5;
-    box(L, x - 0.05, x + 0.05, 0.02, 0.05, -2.5, 2.5, 'metal');
-  }
-  for (let z = -2.5; z <= 2.5; z += 0.5)
-    box(L, -44, -36, 0.03, 0.06, z - 0.05, z + 0.05, 'metal');
+  decor(L, 'kz_floor_grate', -40, 0, 0);
 }
 
 const station = (id, label, x, z, size, at, color, sign) => ({
@@ -166,29 +175,51 @@ function stations(L) {
 function clutter(L) {
   for (const s of [-1, 1]) {
     for (const x of [-48, -44, -40, -36])
-      decor(L, 'met_pipe_run_ceiling', x, 3.5, s * 8.4, 0);
+      decor(L, 'kz_pipe_run', x, 3.5, s * 8.4, 0);
   }
   for (const z of [-3, 0, 3])
-    decor(L, 'fus_overhead_cable_tray', -41, 6.4, z, 0);
+    for (const x of [-46.5, -42.5, -38.5])
+      decor(L, 'kz_cable_tray', x, 6.6, z, 0);
   for (const [x, z] of [
     [-47, -4],
     [-39, 0],
     [-40, 5],
   ])
-    decor(L, 'city_cable_span', x, 7.2, z, z ? 0.5 : Q);
-  furn(L, 'cave_case_stack', -48.4, 0, 6, 0.4, { solid: false });
-  collider(L, -49.6, -47.4, 0, 1.1, 5.2, 6.8);
-  furn(L, 'city_generator', -34.9, 0, -8.2, 0);
-  decor(L, 'met_cable_bundle_wall', -49.85, 2.2, 0, Q);
-  furn(L, 'met_switchgear', -49.5, 0, -1.6, Q);
-  furn(L, 'met_switchgear', -49.5, 0, 1.6, Q);
+    decor(L, 'kz_cable_span', x, 6.4, z, z ? 0.5 : Q);
+  furn(L, 'kz_generator', -34.9, 0, -8.2, 0);
+  // Zachodnia brama: tędy wraca się z miasta. Zamknięta, zanim ktokolwiek zdejmie plecak.
+  decor(L, 'kz_gate_shutter', -49.72, 0, 0, Q);
+  collider(L, -50, -49.4, 0, 5, -2.3, 2.3);
+  // Naświetle nad bramą: bez niego wejście z miasta ginie w mroku.
+  for (const z of [-1.3, 1.3]) hangLamp(L, -48.6, 5.2, z, 'amber', 6.4, 0.9);
+  // Po M17 światło spod bramy przejmuje zapalona latarnia na suwnicy (`_campaign.mjs`), po M20 wraca.
+  const visibleFrom = { x0: -50, x1: -36, z0: -9, z1: 9 };
+  for (const gate of [
+    { until: 'm17-przerwa-w-dostawie' },
+    { after: 'm20-cisza' },
+  ])
+    light(L, -47.9, 3.7, -1.5, C.amber, 16, 7, { visibleFrom, ...gate });
+  for (const z of [-5.95, 3.9]) furn(L, 'kz_switchgear', -49.5, 0, z, Q);
+  furn(L, 'kz_coat_rack', -48.6, 0, -8.82, 0, { scale: 0.92 });
+  // Gabinet Wolan: biurko i leżanka za makietą stacji.
+  furn(L, 'kz_medic_desk', -47, 0, 8.4, PI);
+  // Fotel Wolan, co noc o kawałek bliżej warsztatu.
+  furn(L, 'kz_armchair', -48.5, 0, 6.1, Q, { h: 0.445 });
+  furn(L, 'kz_cot', -39.9, 0, 8.5, 0, { solid: false });
+  galleries(L);
+  // Miejsce Kuriera: pierwsza rzecz po prawej, kiedy się wraca. Dary na półce dokłada `_campaign.mjs`.
+  decor(L, 'kz_kurier_nook', NOOK.x, 0, NOOK.z, Q);
+  glow(L, 'radial', -49.7, 1.45, NOOK.z, 3.4, 2.8, Q, C.amber, 0.22);
+  collider(L, -50, NOOK.x + 0.48, 0, 0.46, NOOK.z - 1.05, NOOK.z + 1.05);
+  // Suwnica pod stropem.
+  decor(L, 'kz_gantry_crane', -40.4, 5.9, 0, Q);
 }
 
 function trophies(L) {
   const z = LOCK.z0;
   for (const x of [-32.3, -29.75])
-    furn(L, 'res_trophy_case_tall', x, 0, z + 0.44, 0, { scale: 0.95 });
-  box(L, -31.5, -30.5, 2.1, 2.16, z + 0.3, z + 0.6, 'metal', {
+    furn(L, 'kz_trophy_case', x, 0, z + 0.44, 0, { scale: 0.95 });
+  box(L, -31.12, -30.93, 2.1, 2.16, z + 0.3, z + 0.6, 'metal', {
     interactive: true,
   });
   L.stations.push(
@@ -207,6 +238,36 @@ function trophies(L) {
       },
     ),
   );
-  light(L, -31, 3.4, -2.6, C.white, 5, 5);
-  glow(L, 'down', -31, 3.6, z + 0.04, 4, 2.4, 0, C.white, 0.25);
+  light(L, -31, 3.4, -2.8, C.white, 15, 6, { cone: true });
+  hangLamp(L, -31, 3.45, -3.4, 'white', 5.4, 2.4);
+  // Naprzeciw trofeów: ludzie, dla których się je przynosi.
+  const s = LOCK.z1 - 0.03;
+  panel(L, 'poster', 'mural_spark', -31, 2.3, s, 5, 2.5, PI, { glow: 0.3 });
+  glow(L, 'up', -31, 1.8, s - 0.05, 5.6, 3.4, PI, C.amber, 0.25);
+  furn(L, 'kz_signal_lamp', -32.75, 0, 4.5, PI);
+  // Pulpit wartownika i dawne bramki biletowe; trójnogi i licznik dokłada `HubTurnstilesView`.
+  furn(L, 'kz_entry_desk', -31.3, 0, 3.4, PI, { h: 1.03 });
+  for (const z of GATE_Z)
+    furn(L, 'kz_entry_pedestal', GATE_X, 0, z, 0, { inset: 0.02 });
+  decor(L, 'kz_entry_gantry', GATE_X, 0, 0, 0);
+  for (const s of [-1, 1])
+    collider(
+      L,
+      GATE_X - 0.25,
+      GATE_X + 0.25,
+      0,
+      3.3,
+      s * 4.65 - 0.17,
+      s * 4.65 + 0.17,
+    );
+  // Żarówki bramy świecą na przejścia.
+  for (const z of [-1, 2]) {
+    glow(L, 'down', GATE_X, 1.45, z, 2.4, 2.3, Q, C.amber, 0.3);
+    glow(L, 'down', GATE_X, 1.45, z, 2.4, 2.3, -Q, C.amber, 0.3);
+  }
+  furn(L, 'kz_entry_coats', -27.62, 0, 5.95, Q);
+  light(L, -31, 2.2, 3.4, C.amber, 7, 5);
+  for (const lz of [-2.2, 2.2])
+    for (const x of [-32.4, -29.4])
+      decor(L, 'kz_cable_tray', x, 4.6, lz, 0, { scale: 0.8 });
 }

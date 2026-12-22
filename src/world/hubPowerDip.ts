@@ -113,11 +113,69 @@ export class HubPowerDip {
   }
 }
 
+const comments = z
+  .array(z.object({ npc: z.string().min(1), text: z.string().min(1) }))
+  .min(1);
 export const hubEventsSchema = z.object({
-  powerDip: z
-    .array(z.object({ npc: z.string().min(1), text: z.string().min(1) }))
-    .min(1),
+  powerDip: comments,
+  /** Komentarze tych, którzy nie śpią, gdy staje nocna drezyna. */
+  nightTrain: comments,
+  /** Świt: dobija łódź z zaopatrzeniem. */
+  ferry: comments,
+  /** Komentarze do pociągu, który przejeżdża nad stacją i sypie tynkiem. */
+  trainPass: comments,
+  /** Bilard: wbita bila, wpadka białej, pusty stół. */
+  billiardPot: comments,
+  billiardFoul: comments,
+  billiardClear: comments,
+  /** Ktoś puścił papierową łódkę. */
+  boat: comments,
+  guitar: comments,
+  /** Zapowiedź i oklaski po piosence. */
+  concertStart: comments,
+  concertEnd: comments,
+  /** Noże: środek, pudło, rekord, dobra i słaba seria. */
+  knifeBull: comments,
+  knifeMiss: comments,
+  knifeRecord: comments,
+  knifeGood: comments,
+  knifePoor: comments,
+  /** Koniec sztuki w teatrzyku. */
+  puppetsEnd: comments,
+  /** Wagon Tea wrócił z „ostatniego kursu”. */
+  rideEnd: comments,
+  /** Automat Bajta: koniec biegu i nowy rekord. */
+  arcadeOver: comments,
+  arcadeRecord: comments,
+  /** Ktoś dłużej leży pod niebem z żarówek; ktoś przeszedł przez bramkę w śluzie. */
+  stars: comments,
+  gate: comments,
 });
+export const HUB_EVENT_KINDS = [
+  'powerDip',
+  'nightTrain',
+  'ferry',
+  'trainPass',
+  'billiardPot',
+  'billiardFoul',
+  'billiardClear',
+  'boat',
+  'guitar',
+  'concertStart',
+  'concertEnd',
+  'knifeBull',
+  'knifeMiss',
+  'knifeRecord',
+  'knifeGood',
+  'knifePoor',
+  'puppetsEnd',
+  'rideEnd',
+  'arcadeOver',
+  'arcadeRecord',
+  'stars',
+  'gate',
+] as const;
+export type HubEventKind = (typeof HUB_EVENT_KINDS)[number];
 export type HubEvents = z.infer<typeof hubEventsSchema>;
 export type PowerDipComment = HubEvents['powerDip'][number];
 
@@ -127,10 +185,11 @@ export function loadHubEvents(
   npcIds?: ReadonlySet<string>,
 ): HubEvents {
   const events = hubEventsSchema.parse(data);
-  events.powerDip.forEach((entry, index) => {
-    if (npcIds && !npcIds.has(entry.npc))
-      throw new Error(`Nieznany NPC w powerDip[${index}]: ${entry.npc}.`);
-  });
+  for (const kind of HUB_EVENT_KINDS)
+    events[kind].forEach((entry, index) => {
+      if (npcIds && !npcIds.has(entry.npc))
+        throw new Error(`Nieznany NPC w ${kind}[${index}]: ${entry.npc}.`);
+    });
   return events;
 }
 

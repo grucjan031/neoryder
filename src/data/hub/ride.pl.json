@@ -1,0 +1,58 @@
+{
+  "speaker": "Teo z głośnika",
+  "depart": [
+    "Proszę odsunąć się od drzwi. Nie pamiętam, które się zamykają.",
+    "Odjazd według rozkładu z wtorku. Dzisiaj też jest jakiś dzień.",
+    "Ostatni kurs. Wczoraj też był ostatni."
+  ],
+  "stops": [
+    {
+      "id": "rondo",
+      "text": "Rondo Zachód. Po lewej woda, po prawej też woda. Wysiadanie na własną odpowiedzialność."
+    },
+    {
+      "id": "zajezdnia",
+      "text": "Zajezdnia. Zostawiłem tu kanapkę, w ostatni czwartek przed zamknięciem. Proszę nie szukać."
+    },
+    {
+      "id": "maszty",
+      "after": "m01-maszty",
+      "text": "Maszty. Światła zgaszone. Pasażerów uprasza się o normalne sny."
+    },
+    {
+      "id": "odlewnia",
+      "after": "m06-odlewnia",
+      "text": "Odlewnia. Nieczynna. Skargi przyjmuje Kurier, osobiście."
+    },
+    {
+      "id": "sluza",
+      "after": "m12-sluza",
+      "text": "Śluza. Trzy skrzydła, jedne drzwi. Proszę nie pchać się wszyscy do środkowych."
+    },
+    {
+      "id": "taras",
+      "after": "m13-kamerton",
+      "text": "Taras. Tu wsiadło dwanaście osób bez biletu. Nie wypisałem ani jednego mandatu."
+    },
+    {
+      "id": "magazyn",
+      "after": "m15-kamienna",
+      "text": "Magazyn dziewięć. Przejeżdżamy bez zatrzymania. Tak będzie lepiej dla wszystkich."
+    },
+    {
+      "id": "bulwar",
+      "after": "m18-strojenie",
+      "text": "Bulwar. Ciemno na całej długości. Ładnie, prawda? Pierwszy raz od lat widać rzekę."
+    },
+    {
+      "id": "cisza",
+      "after": "m20-cisza",
+      "text": "Wieża. Wsiada tu sporo ludzi, którzy nie wiedzą dokąd. Zrobimy im miejsce."
+    }
+  ],
+  "terminus": [
+    "Kamienna. Końcowa. Co zostawione w wagonie, wisi już z zawieszką.",
+    "Kamienna. Końcowa. Dziękuję za wspólną podróż. Dwadzieścia lat na to czekałem.",
+    "Kamienna. Końcowa. Proszę wysiadać, muszę wytrzeć podłogę."
+  ]
+}

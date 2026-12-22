@@ -7,17 +7,88 @@
     "petCat": "Pogłaszcz Węgielka",
     "seat": "Usiądź",
     "klaser": "Klaser legend",
-    "stand": "Wstań"
+    "stand": "Wstań",
+    "bed": "Prześpij się",
+    "look": "Obejrzyj",
+    "billiard": "Uderz białą",
+    "boats": "Puść łódkę",
+    "guitar": "Zagraj akord",
+    "knives": "Rzuć nożem",
+    "chronicle": "Czytaj kronikę",
+    "puppets": "Wrzuć guzik",
+    "ride": "Rusz nastawnik",
+    "arcade": "Zagraj w „Nit w rurze”",
+    "leaveArcade": "Odejdź od automatu"
   },
   "jukebox": {
     "speaker": "Szafa grająca",
-    "tracks": ["Ostatni kurs z Kamiennej", "Deszcz przez kratę", "Świt na drugim peronie"]
+    "tracks": [
+      "Ostatni kurs z Kamiennej",
+      "Deszcz przez kratę",
+      "Świt na drugim peronie"
+    ],
+    "bonus": "Walc z czwartej przegródki"
   },
   "noodles": {
     "lines": [
-      "Jedz, póki ciepłe. W bufecie Heli nikt nie pyta o wczoraj.",
-      "Bulion prawdziwy. Reszta Węzła Kamienna ma prawo milczeć.",
-      "Na koszt firmy. Którejś z tych, co spłonęły na górze."
+      "Gęste. Łyżka stoi sama.",
+      "Ciepłe i słone. Ktoś dorzucił jajko i się nie przyznał.",
+      "Na dnie miski wydrapano: „umyj”."
+    ]
+  },
+  "boats": {
+    "speaker": "Papierowa łódka",
+    "lines": [
+      "Zwykły bilet ulgowy, złożony w pół. Data sprzed zamknięcia stacji.",
+      "Na burcie ołówkiem: „do mamy”. Reszta się nie zmieściła.",
+      "Świeczka z pudełka spod ściany zaginionych. Pali się około sześciu minut.",
+      "Dziób zagięty krzywo. Skręca w lewo, ale płynie.",
+      "Papier z rozkładu jazdy. Widać jeszcze „odj. 6:02”.",
+      "W tunelu światełko robi się coraz mniejsze. Nie słychać, żeby zgasło.",
+      "Kartka z zeszytu w kratkę. Dyktando, trzy błędy."
+    ]
+  },
+  "bed": {
+    "line": "Koc drapie. Ktoś zostawił poduszkę po ciepłej stronie."
+  },
+  "knives": {
+    "title": "NOŻE W FILAR",
+    "rows": [
+      {
+        "name": "ZOFIA",
+        "score": 47
+      },
+      {
+        "name": "SZRON",
+        "score": 44
+      },
+      {
+        "name": "WITEK",
+        "score": 31
+      },
+      {
+        "name": "STAŚ",
+        "score": 3
+      }
+    ],
+    "you": "KURIER",
+    "round": "Seria",
+    "speaker": "Linia na podłodze",
+    "tooClose": "Farbą: „STĄD. Bliżej to się nazywa wbijanie”."
+  },
+  "turnstiles": {
+    "out": "WYSZŁO",
+    "back": "WRÓCIŁO",
+    "passes": "PRZEJŚĆ DZIŚ",
+    "start": {
+      "out": 214,
+      "back": 171
+    },
+    "returned": [
+      {
+        "after": "m13-kamerton",
+        "count": 13
+      }
     ]
   }
 }

@@ -1,9 +1,47 @@
-# Kryjówka Iskry od nowa — „Węzeł Kamienna” (projekt, XI 2026)
+# Kryjówka Iskry — „Węzeł Kamienna”
 
-Status: projekt Opusa, do realizacji na gałęzi `feat-hideout` (worktree `neoryder-hideout`).
-Cel jakości: **ocena Opusa ≥ 8/10** na zrzutach (`node tools/screens/mapAudit.mjs hideout --tag after`
-oraz ujęcia FPP z `hub tp`). Kryjówka **pozostaje stacją metra** — dawną stacją przesiadkową Kamienna,
-przejętą przez Iskrę. Ma być duża (ok. 3× obecnej powierzchni), wysoka, wielopoziomowa i pełna zakamarków.
+## Stan obecny (XII 2026)
+
+Kryjówka jest zalaną stacją metra, w której mieszka Iskra: mokra posadzka, ciemne sklepienie, ogniska i kolorowe lampy, w których
+widać tylko to, co ważne. Każda sala ma własną barwę i własny powód, żeby do niej zajrzeć. Plan przebudowy i dziennik prac:
+`docs/maps/hideout-noir-plan.md`. Postacie i dialogi: `docs/maps/hideout-dialogi.md`. System: `docs/systems/hub.md`.
+
+Osie: +X wschód, +Z południe. Perony y 0, dno kanału −1,6, antresola, galeria i kładka 5,5.
+
+| Miejsce                     | Zakres (x; z)             | Barwa                    | Po co tam iść                                                        |
+| --------------------------- | ------------------------- | ------------------------ | -------------------------------------------------------------------- |
+| Kuźnia                      | −50…−34; ±9               | bursztyn, fiolet, błękit | start; warsztat, ekwipunek, rozbudowa, talenty; Mira i Wolan         |
+| Śluza trofeów               | −34…−28                   | ciepła biel              | trofea po drodze do hali                                             |
+| Mostek                      | −28…−25                   | —                        | przejście nad kanałem między peronami                                |
+| Peron 1 (północ)            | −28…28; −13…−7            | bursztyn                 | tablica misji i Szron, ognisko, domy z kontenerów, poligon z Witkiem |
+| Kanał                       | −28…34; −6…6              | błękit                   | zalane tory, skład metra, dwa zejścia do wody, portal wschodni       |
+| Peron 2 (południe)          | −28…28; 7…13              | zieleń, fiolet           | targ Marka, stragany, dzieci, kasa; zach. poczta, wsch. szkoła       |
+| Bar „Ostatni Kurs”          | −13…4; −23…−14            | bursztyn                 | Hela i ramen, Rudy, szafa grająca, bilard, klaser legend, Tomasz     |
+| Serwerownia i radio         | −2…12; 14…22              | fiolet, zieleń           | Bajt i Lena na antenie                                               |
+| Pompy                       | 18…27; 14…22              | bursztyn, błękit         | Iga; prąd i woda całej stacji                                        |
+| Ściana zaginionych          | −24…−18; 14…19            | ciepła biel              | zdjęcia, świece, pamiątki                                            |
+| Antresola                   | 4…24; −13…−8 (y 5,5)      | fiolet                   | łóżka, grządki, kuchenka, Zofia pod spodem                           |
+| Kładka i galeria południowa | 5…7 i 3…11; 10…13 (y 5,5) | bursztyn                 | widok na całą halę, fotel z lampą, drugie schody                     |
+
+Przejścia tworzą pętle: P1 → schody → antresola → kładka → galeria → schody → P2 → mostek → P1. Z kanału wychodzi się zejściami przy
+x 24…27 (północ) i −20…−17 (południe).
+
+Zrzuty: `node tools/screens/hideoutShots.mjs <katalog> fpp [regex]` (41 kadrów z oczu gracza), portrety:
+`node tools/screens/hideoutPortraits.mjs`.
+
+### Ostrzeżenia `map:qa`, które zostają
+
+`npm run map:qa -- hideout`: 0 błędów. Pozostałe ostrzeżenia sprawdzono na zrzutach:
+
+- „Poza obrysem grywalnej podłogi” przy światłach i dekoracjach ściany zaginionych, tablicy misji i kanału: audyt nie zalicza posadzek
+  pomieszczeń bocznych i wody do obrysu; elementy stoją na podłodze albo wiszą na ścianie.
+- „Przenikające się modele” pod sklepieniem (y 12): żebra celowo wchodzą w kratownicę, a talerz anteny jest do niej przykręcony.
+- „Brak dojścia do końca rampy” przy zejściach do wody: rampa kończy się pod lustrem wody, poniżej podłogi liczonej przez audyt.
+  Test `hubScene` i przejście w grze potwierdzają, że gracz wychodzi z kanału.
+
+## Historia: projekt z XI 2026
+
+Sekcje niżej opisują poprzedni układ i jego rundy poprawek. Generator tamtej wersji (`tools/hub/hideout/`) usunięto w XII 2026.
 
 ## 1. Dlaczego obecna wersja jest słaba (4–5/10)
 
@@ -156,7 +194,7 @@ kreda dzieci — „KOT RYŚ KRÓL STACJI”, „KTO ZNIKŁ?”.
 
 ## 9. Realizacja etapu D (generator, XI 2026)
 
-Generator: `node tools/hub/hideout/build.mjs [--check]` → `src/data/hub/hideout.json` (opis plików w `docs/systems/hub.md`).
+Generator: `node tools/hub/kamienna/build.mjs [--check]` → `src/data/hub/hideout.json` (opis plików w `docs/systems/hub.md`).
 Odstępstwa od §3, wymuszone geometrią modeli i walidacją:
 
 - **Poziomy:** dno niecek y −1,6 (główka szyny −1,3, podłoga wagonu y 0); żebra sklepienia stoją na pilastrach 0…3 m,

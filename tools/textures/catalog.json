@@ -6060,5 +6060,145 @@
     "subject": "Wide 3:1 heroic street mural of the underground resistance: cook with a steaming bowl, engineer with a welder, children with a cat and paper boats, metro train bursting out of a tunnel in amber light, guard with a lantern, pianist, rainy night city behind",
     "prompt": "Wide 3:1 heroic street mural of the underground resistance: cook with a steaming bowl, engineer with a welder, children with a cat and paper boats, metro train bursting out of a tunnel in amber light, guard with a lantern, pianist, rainy night city behind. Flat comic cel shading, bold clean outlines, palette amber, bottle green, navy, violet, cream. No red, cyan, magenta, no text.",
     "set": "hideout4"
+  },
+  {
+    "id": "kz_block_wall",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Ściana z wielkich bloków betonu, zacieki i kotwy",
+    "subject": "Underground station wall of large rectangular cast concrete blocks in running bond, exactly 3 blocks across and 6 courses high, deep dark joints, chipped corners, damp vertical streaks, pale mineral bloom, a few round tie holes",
+    "prompt": "Underground station wall of large rectangular cast concrete blocks in running bond, exactly 3 blocks across and 6 courses high, deep dark joints, chipped corners, damp vertical streaks, pale mineral bloom, a few round tie holes. Seamless square texture tileable on both axes, full bleed, orthographic, perfectly flat even light. Stylized comic cel shading, bold clean dark outlines, readable painted shapes, restrained slate grey and cold blue palette with sparse amber rust. No perspective, no objects in front, no text, no frame, no watermark. Strictly no red, cyan, turquoise, pink or magenta.",
+    "set": "kuznia"
+  },
+  {
+    "id": "kz_slab_floor",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Posadzka z płyt betonowych z kałużami",
+    "subject": "Floor of large worn concrete slabs seen from directly above, 2 by 2 slabs, dark joints, hairline cracks, oil stains, irregular darker wet puddle patches with crisp edges, scuffed drag marks",
+    "prompt": "Floor of large worn concrete slabs seen from directly above, 2 by 2 slabs, dark joints, hairline cracks, oil stains, irregular darker wet puddle patches with crisp edges, scuffed drag marks. Seamless square texture tileable on both axes, full bleed, orthographic, perfectly flat even light. Stylized comic cel shading, bold clean dark outlines, readable painted shapes, restrained slate grey and cold blue palette with sparse amber rust. No perspective, no objects in front, no text, no frame, no watermark. Strictly no red, cyan, turquoise, pink or magenta.",
+    "set": "kuznia"
+  },
+  {
+    "id": "kz_platform_paver",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Peron: kamienne płyty, łaty i ubytki",
+    "subject": "Old metro platform paving seen from directly above, square stone pavers 6 by 6, uneven tones of grey-blue, several replaced by rough concrete patches or bare steel plates, dirt in joints, worn walking path",
+    "prompt": "Old metro platform paving seen from directly above, square stone pavers 6 by 6, uneven tones of grey-blue, several replaced by rough concrete patches or bare steel plates, dirt in joints, worn walking path. Seamless square texture tileable on both axes, full bleed, orthographic, perfectly flat even light. Stylized comic cel shading, bold clean dark outlines, readable painted shapes, restrained slate grey and cold blue palette with sparse amber rust. No perspective, no objects in front, no text, no frame, no watermark. Strictly no red, cyan, turquoise, pink or magenta.",
+    "set": "kuznia"
+  },
+  {
+    "id": "kz_patch_plate",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Ściana z łatanych blach",
+    "subject": "Improvised wall of overlapping riveted steel plates and corrugated offcuts, mixed graphite, navy and faded ochre paint, weld seams, rivets, scratches, small rust bleeds",
+    "prompt": "Improvised wall of overlapping riveted steel plates and corrugated offcuts, mixed graphite, navy and faded ochre paint, weld seams, rivets, scratches, small rust bleeds. Seamless square texture tileable on both axes, full bleed, orthographic, perfectly flat even light. Stylized comic cel shading, bold clean dark outlines, readable painted shapes, restrained slate grey and cold blue palette with sparse amber rust. No perspective, no objects in front, no text, no frame, no watermark. Strictly no red, cyan, turquoise, pink or magenta.",
+    "set": "kuznia"
+  },
+  {
+    "id": "kz_wagon_panel",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Boazeria z rozebranych wagonów",
+    "subject": "Wall cladding salvaged from old metro carriages: vertical varnished dark wood slats, horizontal brushed metal trim strips with screws, worn varnish, small knife scratches",
+    "prompt": "Wall cladding salvaged from old metro carriages: vertical varnished dark wood slats, horizontal brushed metal trim strips with screws, worn varnish, small knife scratches. Seamless square texture tileable on both axes, full bleed, orthographic, perfectly flat even light. Stylized comic cel shading, bold clean dark outlines, readable painted shapes, restrained slate grey and cold blue palette with sparse amber rust. No perspective, no objects in front, no text, no frame, no watermark. Strictly no red, cyan, turquoise, pink or magenta.",
+    "set": "kuznia"
+  },
+  {
+    "id": "kz_floor_mesh",
+    "category": "surfaces",
+    "width": 1024,
+    "height": 1024,
+    "description": "Krata pomostowa",
+    "subject": "Industrial steel walkway grating seen from directly above, dense rectangular bar grid with thick bearing bars, near-black gaps, worn bright edges, welded cross plate",
+    "prompt": "Industrial steel walkway grating seen from directly above, dense rectangular bar grid with thick bearing bars, near-black gaps, worn bright edges, welded cross plate. Seamless square texture tileable on both axes, full bleed, orthographic, perfectly flat even light. Stylized comic cel shading, bold clean dark outlines, readable painted shapes, restrained slate grey and cold blue palette with sparse amber rust. No perspective, no objects in front, no text, no frame, no watermark. Strictly no red, cyan, turquoise, pink or magenta.",
+    "set": "kuznia"
+  },
+  {
+    "id": "kz_mural_lamplighter",
+    "category": "posters",
+    "width": 1536,
+    "height": 768,
+    "description": "Mural: latarnik prowadzi ludzi torem",
+    "subject": "Wide 2:1 faded mural painted on concrete blocks: a tall old lamplighter in a railway coat walks along flooded tracks holding a glowing amber lantern, a long line of small silhouettes with bundles follows him into a dark arched tunnel, paint flaking, deep navy and amber",
+    "prompt": "Wide 2:1 faded mural painted on concrete blocks: a tall old lamplighter in a railway coat walks along flooded tracks holding a glowing amber lantern, a long line of small silhouettes with bundles follows him into a dark arched tunnel, paint flaking, deep navy and amber. Full bleed, front-on, no perspective. Stylized comic cel shading, bold clean outlines, palette deep navy, slate, amber, warm cream, a little violet. No letters, no words, no watermark. Strictly no red, cyan, turquoise, pink or magenta.",
+    "set": "kuznia"
+  },
+  {
+    "id": "kz_chalk_controller",
+    "category": "decals",
+    "width": 1024,
+    "height": 1024,
+    "description": "Kredowy rysunek dzieci: kontroler w wodzie",
+    "subject": "Child chalk drawing: a grumpy ticket inspector with a peaked cap and very long arms standing waist deep in wavy water, holding a ticket punch, two tiny laughing kids jumping over squares above, a cat, crooked white, amber and violet chalk lines",
+    "prompt": "Child chalk drawing: a grumpy ticket inspector with a peaked cap and very long arms standing waist deep in wavy water, holding a ticket punch, two tiny laughing kids jumping over squares above, a cat, crooked white, amber and violet chalk lines. Isolated on a perfectly uniform pure green #00ff00 background for keying, front-on, no perspective, no letters, no watermark. Strictly no red, cyan, pink or magenta.",
+    "set": "kuznia"
+  },
+  {
+    "id": "kz_turnip_board",
+    "category": "posters",
+    "width": 768,
+    "height": 1024,
+    "description": "Tablica kuchenna z długiem w rzepie",
+    "subject": "Kitchen blackboard in a wooden frame filled with neat rows of small chalk drawn turnips, most of them crossed out, tally marks beside them, one onion circled in amber chalk, one tiny drawing of a sad man with a cap",
+    "prompt": "Kitchen blackboard in a wooden frame filled with neat rows of small chalk drawn turnips, most of them crossed out, tally marks beside them, one onion circled in amber chalk, one tiny drawing of a sad man with a cap. Full bleed, front-on, no perspective. Stylized comic cel shading, bold clean outlines, palette deep navy, slate, amber, warm cream, a little violet. No letters, no words, no watermark. Strictly no red, cyan, turquoise, pink or magenta.",
+    "set": "kuznia"
+  },
+  {
+    "id": "kz_hook_map",
+    "category": "posters",
+    "width": 1536,
+    "height": 768,
+    "description": "Plan sektora Szrona: haczyki i nici",
+    "subject": "Wide 2:1 hand-drawn operational plan of a metro network and city blocks on dark navy board, brass hooks, amber and white strings between hooks, small blank paper tags, one route deliberately drawn off the edge of the map",
+    "prompt": "Wide 2:1 hand-drawn operational plan of a metro network and city blocks on dark navy board, brass hooks, amber and white strings between hooks, small blank paper tags, one route deliberately drawn off the edge of the map. Full bleed, front-on, no perspective. Stylized comic cel shading, bold clean outlines, palette deep navy, slate, amber, warm cream, a little violet. No letters, no words, no watermark. Strictly no red, cyan, turquoise, pink or magenta.",
+    "set": "kuznia"
+  },
+  {
+    "id": "kz_mosaic_lamplighter",
+    "category": "posters",
+    "width": 1536,
+    "height": 1024,
+    "description": "Mozaika nad tunelami: latarniczka i budowniczowie metra",
+    "subject": "Monumental arched wall mosaic from an old metro station opening day, made of thousands of small square stone tiles with visible grout: a giant calm lamplighter woman in a long coat raises a glowing amber lantern above a tunnel, swallows fly out of the lantern light, below her tiny builders with shovels and a small tram, stepped art deco sun rays behind, some tiles missing in patches showing dark plaster, wide 3:2 composition whose top edge is a semicircular arch with a stone border",
+    "prompt": "Monumental arched wall mosaic from an old metro station opening day, made of thousands of small square stone tiles with visible grout: a giant calm lamplighter woman in a long coat raises a glowing amber lantern above a tunnel, swallows fly out of the lantern light, below her tiny builders with shovels and a small tram, stepped art deco sun rays behind, some tiles missing in patches showing dark plaster, wide 3:2 composition whose top edge is a semicircular arch with a stone border. Flat comic cel shading, bold clean outlines, palette amber, bottle green, navy, violet, cream. No red, no cyan, no magenta, no text, no letters. Area outside the arch solid flat navy.",
+    "set": "hideout5"
+  },
+  {
+    "id": "kz_poster_anatomy",
+    "category": "posters",
+    "width": 1024,
+    "height": 1536,
+    "description": "Plansza anatomiczna lecznicy: człowiek i protezy",
+    "subject": "Hand-printed underground clinic anatomy poster, portrait 2:3, aged cream paper with fold creases and tape on corners: a full-height front view of a standing person drawn as a friendly medical diagram, left half bones and organs, right half mechanical prosthetics, implants, coiled wires and tiny gears, a small tram running along the spine as the nervous system, a teacup where the stomach is, thin leader lines ending in empty round tags, a decorative border of bandage rolls and swallows. Flat comic cel shading, bold clean dark outlines, palette cream, bottle green, navy, amber, violet. No red, no cyan, no magenta, no blood, no text, no letters.",
+    "prompt": "Hand-printed underground clinic anatomy poster, portrait 2:3, aged cream paper with fold creases and tape on corners: a full-height front view of a standing person drawn as a friendly medical diagram, left half bones and organs, right half mechanical prosthetics, implants, coiled wires and tiny gears, a small tram running along the spine as the nervous system, a teacup where the stomach is, thin leader lines ending in empty round tags, a decorative border of bandage rolls and swallows. Flat comic cel shading, bold clean dark outlines, palette cream, bottle green, navy, amber, violet. No red, no cyan, no magenta, no blood, no text, no letters.",
+    "set": "hideout6"
+  },
+  {
+    "id": "kz_clinic_rules",
+    "category": "posters",
+    "width": 1536,
+    "height": 1024,
+    "description": "Tablica zasad lecznicy",
+    "subject": "Hand-painted wooden notice board of an underground metro clinic, landscape 3:2, dark bottle-green planks with brass corners and a small painted green cross, chalk and cream paint hand lettering in Polish, exactly these six lines, correctly spelled with Polish diacritics, large and legible: ZASADY / 1. Buty wytrzeć. / 2. Broń na hak. / 3. Pijawek nie karmić. / 4. Guziki oddawać Bognie. / 5. Kto krzyczy, ten poczeka. Beside line 3 a tiny doodle of a leech in a jar, beside line 4 a painted button. Flat comic cel shading, bold clean outlines, palette bottle green, cream, amber, navy. No red, no cyan, no magenta, no other text.",
+    "prompt": "Hand-painted wooden notice board of an underground metro clinic, landscape 3:2, dark bottle-green planks with brass corners and a small painted green cross, chalk and cream paint hand lettering in Polish, exactly these six lines, correctly spelled with Polish diacritics, large and legible: ZASADY / 1. Buty wytrzeć. / 2. Broń na hak. / 3. Pijawek nie karmić. / 4. Guziki oddawać Bognie. / 5. Kto krzyczy, ten poczeka. Beside line 3 a tiny doodle of a leech in a jar, beside line 4 a painted button. Flat comic cel shading, bold clean outlines, palette bottle green, cream, amber, navy. No red, no cyan, no magenta, no other text.",
+    "set": "hideout6"
+  },
+  {
+    "id": "kz_home_panorama",
+    "category": "posters",
+    "width": 1536,
+    "height": 864,
+    "description": "Panorama z kartonu w przedniej szybie wagonu Tea",
+    "subject": "Hand-painted naive panorama on several sheets of old cardboard taped together with visible tape strips, landscape 16:9, as if painted by a retired tram driver together with two children: the view from a train driver's cab over a sunny seaside railway, two rails running straight into the distance along a beach, a deep blue sea with small sailing boats, a huge amber sun, tiny striped beach tents, a lighthouse, a cat sitting on a signal post, a child's oversized seagull, uneven brush strokes, one corner of cardboard peeling. Flat comic cel shading with bold dark outlines, palette warm amber, cream, bottle green, navy and royal blue, a little violet. No red, no cyan, no turquoise, no magenta, no pink, no text, no letters, no frame.",
+    "prompt": "Hand-painted naive panorama on several sheets of old cardboard taped together with visible tape strips, landscape 16:9, as if painted by a retired tram driver together with two children: the view from a train driver's cab over a sunny seaside railway, two rails running straight into the distance along a beach, a deep blue sea with small sailing boats, a huge amber sun, tiny striped beach tents, a lighthouse, a cat sitting on a signal post, a child's oversized seagull, uneven brush strokes, one corner of cardboard peeling. Flat comic cel shading with bold dark outlines, palette warm amber, cream, bottle green, navy and royal blue, a little violet. No red, no cyan, no turquoise, no magenta, no pink, no text, no letters, no frame.",
+    "set": "hideout7"
   }
 ]

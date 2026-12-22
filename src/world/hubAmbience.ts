@@ -20,7 +20,7 @@ export function hubAmbienceSources(
   };
   for (const fire of layout.fires ?? []) add('fire', fire.position);
   for (const block of layout.blocks)
-    if (block.model === 'city_generator') add('generator', block.position);
+    if (block.model?.endsWith('_generator')) add('generator', block.position);
   for (const fx of layout.ambientFx ?? [])
     if (fx.kind === 'drip' || fx.kind === 'steam') add(fx.kind, fx.position);
   const screens = (layout.panels ?? []).filter((p) => p.kind === 'screen');

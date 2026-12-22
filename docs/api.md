@@ -146,6 +146,19 @@ wymiary focus dodatnie. `label` pochodzi z walidowanego `hub/props.pl.json`.
 `selectHubTarget(..., focusPaddingM, props = [])` wybiera najbliższe trafienie
 spośród stacji, NPC i rekwizytów; cel rekwizytu ma `{ kind: 'prop', id }`.
 
+Rekwizyty `kind: 'look' | 'bed' | 'billiard' | 'boats' | 'guitar' | 'knives' | 'puppets' | 'ride' | 'arcade' | 'chronicle'` obsługuje scena, nie `HubProps.use`; nie emitują `hub_prop_used`.
+Drobne sprawy mieszkańców (`src/world/hubFavors.ts`, opis w `docs/systems/hub.md`) emitują `hub_favor: { id: string; step: number;
+phase: 'start' | 'step' | 'done' }` po zamknięciu kroku. Postęp: `MetaState.hubFavors?: Record<string, number>`, zapis przez
+`MetaManager.setHubFavor(id, steps)`. Zdarzenie `hub_prop_used` szafy grającej niesie `track` (0–3; 3 po sprawie „Czwarta przegródka”).
+
+Zabawki emitują `hub_toy: { kind: 'cue' | 'click' | 'cushion' | 'pocket' | 'boat' | 'guitar' | 'bell' |
+'throw' | 'stick' | 'clang' | 'crank' | 'puppet' | 'puppetFall' | 'clap' | 'rideLever' | 'rideJoint' | 'rideBrake' | 'rideChime' | 'arcadeStart' | 'arcadeMove' | 'arcadeNut' | 'arcadeHelmet' | 'arcadeHit' | 'arcadeOver' | 'turnstile'; point: Vec3 }`. Rekordy zabawek: `MetaState.hubRecords?: Record<string, number>` przez
+`MetaManager.setHubRecord(id, score)` (tylko w górę). `HubToys`
+(`src/scenes/hubToys.ts`): `use(def, yaw): boolean`, `step(dt): HubEventKind | null`, `update(alpha, dt, eye, aimYaw, facing)`.
+Nocna drezyna emituje `hub_night_train: { kind: 'joint' | 'stop'; point: Vec3 }`. Poranna łódź: `hub_ferry: { kind: 'pole' | 'dock' | 'winch' | 'crate'; point: Vec3 }`. Wieczorny koncert: `hub_concert: { phase: 'start' | 'near' | 'far' | 'end'; point: Vec3 }`; `MusicDirector` milknie między `start`/`near` a `far`/`end`. Zapytanie debug `hubEvent` oddaje trwające wydarzenie pory (`concert`, `nightTrain`, `ferry` albo `null`). Rodzaje komentowanych zdarzeń: `HUB_EVENT_KINDS`
+(`src/world/hubPowerDip.ts`), teksty `events.pl.json`. Pory: `applyHubShift(layout, shift)`, `hubShiftFor(meta, naps)`
+(`src/world/hubShift.ts`). Pomieszczenia: `layout.rooms`, `visibleHubRooms` (`src/world/hubRooms.ts`).
+
 `HubProps` jest stanem symulacji bez DOM/Three.js: `step(dt)`,
 `use(id, yaw, interruptRadio = false): boolean`, `snapshot` oraz `bags` (kąt X/Z, poprzedni kąt,
 prędkość). Przy zaakceptowanym użyciu emituje
@@ -170,6 +183,10 @@ wybrany promieniem w zasięgu. Ruch worka nie ma collidera.
 
 `DecalDef.textureFolder?: 'screens' | 'labels'` pozwala umieścić na ścianie
 lub podłodze ten sam nadruk co na modelu. Bez tego pola renderer czyta `decals/`.
+`DecalDef.grounded?: boolean` oznacza naklejkę leżącą w całości na nieprzezroczystej
+powierzchni; renderer scala takie naklejki w jedną siatkę na teksturę (bez podziału na
+płaszczyzny). Nachodzące na siebie naklejki o różnych teksturach dostają kolejne warstwy
+`renderOrder`, więc kolejność z układu zostaje. Nie ustawiać na szkle, siatce ani w powietrzu.
 Opcjonalne `textureBand: [top, bottom]` wybiera poziomy wycinek obrazu.
 Obie granice liczy się od góry w przedziale 0–1, a `bottom` musi być większe od `top`.
 
@@ -2144,6 +2161,7 @@ Szczegóły: `docs/systems/hub.md`.
 NPC: `HubNpcDef.scale?` (0,55–1,15, domyślnie 1) oraz `route?`:
 `{ points: {x,z}[]; mode?: 'loop'|'pingpong'; speedMS?; pauseS?; moveAnimation?; pauseAnimation? }`.
 Początek trasy musi równać się `position`; trasy nie dotyczą siedzących NPC.
+Punkt trasy przyjmuje `stop?: { pauseS; animation?; yawDeg? }` (postój z czynnością). `look.girth?` (0,85–1,25) to tęgość sylwetki.
 `src/world/hubNpcs.ts`: `createNpcRouteState(npc)` i `stepNpcRoute(state, route, dt, ctx)`
 mutują wyłącznie serializowalny stan; kontekst zawiera gracza, aktywność rozmowy i `tuning.hub`.
 `NpcRuntime` przechowuje bieżącą/poprzednią pozycję i kierunek; `step(dt, player, talking)`
@@ -2154,8 +2172,10 @@ przełącza klipy z crossfade i ogranicza aktualizacje odległych mixerów.
 
 `NpcTexts.conversations?`: `{ id; npcs: string[]; radiusM?; lines: {npc; text}[] }[]`.
 `loadNpcTexts(data, npcs?)` sprawdza schemat i przy przekazanym układzie także id uczestników.
-`src/world/hubChatter.ts`: `HubChatter.step(dt, player, blocked)` wybiera najbliższą rozmowę
-w promieniu od środka bieżących pozycji uczestników, obsługuje kwestie, przerwy i odnowienie.
+`conversations[].until` i `npcs[].campaignLines[].until?`: element znika po ukończeniu misji `until`.
+`src/world/hubChatter.ts`: `HubChatter.step(dt, player, blocked)` wybiera rozmowę słyszaną najrzadziej, przy remisie tę z `until`,
+potem najbliższą, w promieniu od środka bieżących pozycji uczestników, obsługuje kwestie, przerwy i odnowienie.
+Rozmowa startuje, gdy uczestnicy są najwyżej `tuning.hub.chatterSpreadM` od siebie; `holds(npcId)` mówi, że NPC ma przystać.
 `interrupt()` przerywa bez odnowienia; `force(id)` pomija odległość i odnowienie do końca rozmowy.
 `line` to `{ conversation, npc, text } | null`; nowe kwestie emitują `hub_chatter_line`.
 `HubChatterUi.update(line)` aktualizuje DOM tylko przy zmianie kwestii, wyłącznie z renderu sceny.
@@ -2189,7 +2209,10 @@ class HubStations {  // czysta logika stref, bez DOM
 }
 ```
 
-`loadHubLayout(data): HubLayout` — układ w formacie pokoju (`playerSpawn`, `blocks` z polem `interactive`, pola oprawy z `dressingSchema`) plus `stations`, `panels` (`tiles` | `screen` | `poster`, okładziny `tiles` przyjmują opcjonalne `roughness` od 0 do 1), `npcs` (`{ id, position, rotationDeg, animation?, accent }`) i `fires`. `HubScene` rejestruje komendy debug `hub open <stacja>`, `hub close`, `hub look <stacja|npc>`, `hub talk <npc>`, `hub tp <x> <z> [yawDeg] [pitchDeg]` i zapytania `query('hubStation' | 'hubFocus' | 'hubNpc' | 'hubTalk' | 'playerPos' | 'stations' | 'npcs')`. Teksty rozmów NPC: `src/data/hub/npcs.pl.json` (`loadNpcTexts`, `src/world/hubNpcs.ts`); `selectHubTarget` (`src/world/hubStations.ts`) wybiera stację albo NPC promieniem z oka; liczby NPC w `tuning.hub` (`npcLineS`, `npcTurnRangeM`, `npcTurnSpeedRadS`, `npcHeadMaxRad`, `npcStandBodyMaxRad`, `npcSeatedBodyMaxRad`).
+`CityLightDef.visibleFrom?: { x0; x1; z0; z1 }` — światło kandyduje do puli tylko wtedy, gdy kamera stoi w tym prostokącie
+(sale obok siebie nie zabierają sobie lamp). Bez pola działa jak dotąd.
+
+`loadHubLayout(data): HubLayout` — układ w formacie pokoju (`playerSpawn`, `blocks` z polem `interactive`, pola oprawy z `dressingSchema`) plus `stations`, `panels` (`tiles` | `screen` | `poster`, okładziny `tiles` przyjmują opcjonalne `roughness` od 0 do 1), `npcs` (`{ id, position, rotationDeg, animation?, accent }`) i `fires`. `HubScene` rejestruje komendy debug `hub open <stacja>`, `hub close`, `hub look <stacja|npc>`, `hub talk <npc>`, `hub tp <x> <z> [yawDeg] [pitchDeg] [y]` i zapytania `query('hubNpcHeads' | 'hubStation' | 'hubFocus' | 'hubNpc' | 'hubTalk' | 'playerPos' | 'stations' | 'npcs')`. Teksty rozmów NPC: `src/data/hub/npcs.pl.json` (`loadNpcTexts`, `src/world/hubNpcs.ts`); `selectHubTarget` (`src/world/hubStations.ts`) wybiera stację albo NPC promieniem z oka; liczby NPC w `tuning.hub` (`npcLineS`, `npcTurnRangeM`, `npcTurnSpeedRadS`, `npcHeadMaxRad`, `npcStandBodyMaxRad`, `npcSeatedBodyMaxRad`).
 
 ### Zapis v3 — `src/core/save.ts`
 

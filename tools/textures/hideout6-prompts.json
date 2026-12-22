@@ -1,0 +1,26 @@
+{
+  "set": "hideout6",
+  "tool": "built-in imagegen (Codex), sequential single-image calls",
+  "textures": [
+    {
+      "id": "kz_poster_anatomy",
+      "category": "posters",
+      "transparent": false,
+      "width": 1024,
+      "height": 1536,
+      "description": "Plansza anatomiczna lecznicy: człowiek i protezy",
+      "subject": "Hand-printed underground clinic anatomy poster, portrait 2:3, aged cream paper with fold creases and tape on corners: a full-height front view of a standing person drawn as a friendly medical diagram, left half bones and organs, right half mechanical prosthetics, implants, coiled wires and tiny gears, a small tram running along the spine as the nervous system, a teacup where the stomach is, thin leader lines ending in empty round tags, a decorative border of bandage rolls and swallows. Flat comic cel shading, bold clean dark outlines, palette cream, bottle green, navy, amber, violet. No red, no cyan, no magenta, no blood, no text, no letters.",
+      "prompt": "Hand-printed underground clinic anatomy poster, portrait 2:3, aged cream paper with fold creases and tape on corners: a full-height front view of a standing person drawn as a friendly medical diagram, left half bones and organs, right half mechanical prosthetics, implants, coiled wires and tiny gears, a small tram running along the spine as the nervous system, a teacup where the stomach is, thin leader lines ending in empty round tags, a decorative border of bandage rolls and swallows. Flat comic cel shading, bold clean dark outlines, palette cream, bottle green, navy, amber, violet. No red, no cyan, no magenta, no blood, no text, no letters."
+    },
+    {
+      "id": "kz_clinic_rules",
+      "category": "posters",
+      "transparent": false,
+      "width": 1536,
+      "height": 1024,
+      "description": "Tablica zasad lecznicy",
+      "subject": "Hand-painted wooden notice board of an underground metro clinic, landscape 3:2, dark bottle-green planks with brass corners and a small painted green cross, chalk and cream paint hand lettering in Polish, exactly these six lines, correctly spelled with Polish diacritics, large and legible: ZASADY / 1. Buty wytrzeć. / 2. Broń na hak. / 3. Pijawek nie karmić. / 4. Guziki oddawać Bognie. / 5. Kto krzyczy, ten poczeka. Beside line 3 a tiny doodle of a leech in a jar, beside line 4 a painted button. Flat comic cel shading, bold clean outlines, palette bottle green, cream, amber, navy. No red, no cyan, no magenta, no other text.",
+      "prompt": "Hand-painted wooden notice board of an underground metro clinic, landscape 3:2, dark bottle-green planks with brass corners and a small painted green cross, chalk and cream paint hand lettering in Polish, exactly these six lines, correctly spelled with Polish diacritics, large and legible: ZASADY / 1. Buty wytrzeć. / 2. Broń na hak. / 3. Pijawek nie karmić. / 4. Guziki oddawać Bognie. / 5. Kto krzyczy, ten poczeka. Beside line 3 a tiny doodle of a leech in a jar, beside line 4 a painted button. Flat comic cel shading, bold clean outlines, palette bottle green, cream, amber, navy. No red, no cyan, no magenta, no other text."
+    }
+  ]
+}

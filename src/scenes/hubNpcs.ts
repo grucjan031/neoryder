@@ -13,10 +13,12 @@ import {
   Mesh,
   MeshBasicMaterial,
   MeshToonMaterial,
+  Object3D,
   OctahedronGeometry,
   SphereGeometry,
   TorusGeometry,
   Quaternion,
+  Skeleton,
   SkinnedMesh,
   Sphere,
   Vector3,
@@ -26,7 +28,6 @@ import type {
   AnimationAction,
   BufferGeometry,
   Material,
-  Object3D,
   WebGLProgramParametersWithUniforms,
 } from 'three';
 import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
@@ -35,13 +36,38 @@ import { inOutfit, loadBody, loadClips } from '../render/npcAssets';
 export { inOutfit, loadBody, loadClips } from '../render/npcAssets';
 import type { Vec3 } from '../core/math';
 import type { Tuning } from '../core/tuning';
+import { cloneCityModel } from '../render/cityModels';
 import { gradientMap } from '../render/materials';
+import { createBlanketGeometry } from './hubBlanket';
+import {
+  shapeGeometry,
+  shapeSkeleton,
+  withoutStaticPositions,
+} from './hubPhysique';
+import { createFarMaterial, mergeFarBody } from './hubNpcFar';
+import type { FarPart } from './hubNpcFar';
 import { isSeated, npcRootPosition, wrapAngle } from '../world/hubNpcs';
 import type { NpcRuntime } from '../world/hubNpcs';
 import type { HubNpcDef, NpcAccent, NpcAnimation } from '../world/hubSchema';
 import type { ObjectiveNpcLook } from '../world/levelSchema';
 import { hubInteractions } from '../world/hubInteractions';
 import type { ShotSphere } from './hubCutaway';
+import {
+  animateFace,
+  GARB_PART,
+  attachResident,
+  attachWear,
+  KEEP_HUE_GLSL,
+  keepHue,
+  RESIDENT_IDS,
+  showDetail,
+  loadResidents,
+  subdivided,
+  WEAR_PART,
+  withoutHead,
+} from './hubResidents';
+import type { ResidentFace } from './hubResidents';
+import { HubMusician } from './hubMusician';
 
 const { soup } = hubInteractions;
 
@@ -69,6 +95,15 @@ const BODY_COLORS = [
 const RIM_STRENGTH = 0.55;
 const RIM_POWER = 2.6;
 const NECK_SHARE = 0.4;
+const LEG_BONES = ['L', 'R'].flatMap((side) =>
+  ['thigh', 'shin'].map((part) => `DEF-${part}${side}`),
+);
+/** Dłonie i stopy śpiących chowają się w całości pod kocem, żeby nic przez niego nie przebijało. */
+const TUCKED_BONES = ['forearm', 'foot'].flatMap((part) => [
+  `DEF-${part}L`,
+  `DEF-${part}R`,
+]);
+const TUCKED_SCALE = 0.001;
 type NpcTorso = NonNullable<NonNullable<HubNpcDef['look']>['torso']>;
 /** Siatki `npc_civilian.glb` widoczne dla każdego wariantu górnej części stroju. */
 const TORSO_PARTS: Record<NpcTorso, readonly string[]> = {
@@ -90,6 +125,9 @@ const KEY_OUTFITS: Record<
   bajt: { torso: 'vest', parts: ['prop_backpack'] },
   tomasz: { torso: 'vest', parts: ['prop_pouches'] },
 };
+/** Części, na których leżą naszyte detale mieszkańców. */
+const WORN_PARTS = /^(top|over)_|^civ_pants/;
+const UNIFORM_TRIM = /^(over_vest|top_jacket)__accent/;
 const ALWAYS_PARTS = ['civ_skin', 'civ_pants', 'civ_boots'];
 
 /** Nazwy części `npc_civilian.glb` w stroju NPC (część obejmuje też węzły `<nazwa>_*`). */
@@ -207,6 +245,18 @@ interface NpcView {
   neck?: Object3D;
   head?: Object3D;
   chest?: Object3D;
+  /** Nogi leżącego: poza spoczynkowa szkieletu zamiast kroku z animacji stania. */
+  legs?: { bone: Object3D; rest: Quaternion }[];
+  tucked?: Object3D[];
+  face?: ResidentFace;
+  /** Strój z gęstszą siatką z bliska (łaty trzymają się tkaniny). */
+  garments: { mesh: SkinnedMesh; near: BufferGeometry; far: BufferGeometry }[];
+  detailed?: boolean;
+  /** Na dystans: jedna scalona siatka stroju zamiast osobnych części. */
+  farBody?: { mesh: SkinnedMesh; parts: Mesh[] };
+  musician?: HubMusician;
+  /** Wygładzone pochylenie głowy do gracza (rad, dodatnie = w górę). */
+  pitch: number;
   skins: SkinnedMesh[];
   marker: Mesh;
   /** Materiały na wyłączność NPC (geometrie i materiały wspólne są w HubNpcs). */
@@ -225,10 +275,13 @@ function npcInFrustum(
   const scale = view.root.scale.y;
   cullSphere.center.set(
     view.root.position.x,
-    view.root.position.y + t.npcBoundsCenterM * scale,
+    view.root.position.y + (view.def.lying ? 0 : t.npcBoundsCenterM * scale),
     view.root.position.z,
   );
-  cullSphere.radius = t.npcBoundsRadiusM * scale + t.npcCullMarginM;
+  // Leżący ma korzeń przy stopach, więc sfera sięga po głowę.
+  cullSphere.radius =
+    (t.npcBoundsRadiusM + (view.def.lying ? t.npcBoundsCenterM : 0)) * scale +
+    t.npcCullMarginM;
   return frustum.intersectsSphere(cullSphere);
 }
 
@@ -236,12 +289,16 @@ const yawAxis = new Vector3(0, 1, 0);
 const parentWorld = new Quaternion();
 const delta = new Quaternion();
 
-/** Obraca kość o `yaw` wokół osi Y świata (niezależnie od orientacji lokalnych osi kości). */
-function yawBone(bone: Object3D, yaw: number): void {
+const facing = new Vector3();
+const headWorld = new Vector3();
+const pitchAxis = new Vector3();
+
+/** Obraca kość o `angle` wokół osi świata (niezależnie od orientacji lokalnych osi kości). */
+function turnBone(bone: Object3D, axis: Vector3, angle: number): void {
   const parent = bone.parent;
-  if (!parent || yaw === 0) return;
+  if (!parent || angle === 0) return;
   parent.getWorldQuaternion(parentWorld);
-  delta.setFromAxisAngle(yawAxis, yaw);
+  delta.setFromAxisAngle(axis, angle);
   // lokalnie: inv(parentWorld) * delta * parentWorld * rotacja
   bone.quaternion
     .premultiply(parentWorld)
@@ -269,6 +326,7 @@ export class HubNpcs {
   }[] = [];
   /** Materiały wspólne dla wszystkich NPC (skóra, buty, koszule, spodnie, rekwizyty), klucz: kolor. */
   private readonly shared = new Map<string, MeshToonMaterial>();
+  private farMaterial?: MeshToonMaterial;
   private disposed = false;
   private readonly position = { x: 0, y: 0, z: 0 };
   private readonly rootPosition = { x: 0, y: 0, z: 0 };
@@ -282,6 +340,7 @@ export class HubNpcs {
   });
   private time = 0;
   private alpha = 1;
+  private readonly eye = { x: 0, y: 0, z: 0 };
 
   constructor(
     states: readonly NpcRuntime[],
@@ -293,14 +352,20 @@ export class HubNpcs {
     this.markerMaterial.userData.bloom = true;
     states.forEach((state, index) => {
       const def = state.def;
-      const look = { ...def.look, ...lookFor?.(def.id) };
+      const look: ObjectiveNpcLook = { ...def.look, ...lookFor?.(def.id) };
       const root = new Group();
       root.name = `npc:${def.id}`;
       const baseYaw = (def.rotationDeg * Math.PI) / 180;
       root.position.copy(npcRootPosition(def));
       root.rotation.y = baseYaw;
       if (def.bedRest) root.rotation.set(-Math.PI * 0.4, baseYaw, 0, 'YXZ');
-      root.scale.setScalar(def.scale ?? 1);
+      if (def.lying) {
+        root.rotation.set(-Math.PI / 2, baseYaw, 0, 'YXZ');
+        this.addBlanket(def, baseYaw);
+      }
+      const scale = def.scale ?? 1;
+      const girth = look.girth ?? 1;
+      root.scale.set(scale * girth, scale, scale * girth);
       this.root.add(root);
       const marker = new Mesh(this.markerGeometry, this.markerMaterial);
       marker.name = `npcMarker:${def.id}`;
@@ -322,15 +387,39 @@ export class HubNpcs {
         state,
         actions: new Map(),
         animDt: 0,
+        pitch: 0,
+        garments: [],
         visible: true,
         animFrames:
           index % Math.max(1, Math.round(tuning.hub.npcAnimFarFrames)),
-        material: this.material(def.accent, look.shade ?? index % 5),
+        material: this.material(
+          def.accent,
+          look.shade ?? index % 5,
+          look.colors?.outer,
+        ),
         accent: this.accentMaterial(def.accent),
         skins: [],
         owned: [],
       });
     });
+  }
+
+  /** Koc kładzie się na posłaniu, nie na szkielecie: śpiący oddycha pod spodem. */
+  private addBlanket(def: HubNpcDef, yaw: number): void {
+    const phase = hash(`${def.id}:blanket`);
+    const colors = this.tuning.hub.npcBlanketColors;
+    const geometry = createBlanketGeometry(phase);
+    this.geometries.set(`blanket:${def.id}`, geometry);
+    const mesh = new Mesh(
+      geometry,
+      this.cloth(colors[Math.floor(phase * colors.length)]!),
+    );
+    mesh.name = `npcBlanket:${def.id}`;
+    mesh.position.set(def.position.x, def.position.y ?? 0, def.position.z);
+    mesh.rotation.y = yaw;
+    const scale = def.scale ?? 1;
+    mesh.scale.set(1, scale, scale);
+    this.root.add(mesh);
   }
 
   private geometry(shape: HeadwearShape): BufferGeometry {
@@ -358,15 +447,30 @@ export class HubNpcs {
   }
 
   /** Wspólny materiał tkaniny/rekwizytu w danym kolorze (dwustronny: otwarte rękawy i brzegi). */
-  private cloth(color: string): MeshToonMaterial {
-    let material = this.shared.get(color);
+  /** `own`: kolor stroju osoby, który ma przetrwać kolorowe światło (jak skóra). */
+  private cloth(color: string, own = false): MeshToonMaterial {
+    const key = own ? `own:${color}` : color;
+    let material = this.shared.get(key);
     if (!material) {
       material = new MeshToonMaterial({
         color: new Color(color),
         gradientMap,
         side: DoubleSide,
       });
-      this.shared.set(color, material);
+      if (own) keepHue(material);
+      this.shared.set(key, material);
+    }
+    return material;
+  }
+
+  /** Skóra dłoni w odcieniu twarzy, z tym samym wyrównaniem barwy światła. */
+  private skin(color: string): MeshToonMaterial {
+    const key = `skin:${color}`;
+    let material = this.shared.get(key);
+    if (!material) {
+      material = new MeshToonMaterial({ color: new Color(color), gradientMap });
+      keepHue(material);
+      this.shared.set(key, material);
     }
     return material;
   }
@@ -382,9 +486,15 @@ export class HubNpcs {
       case 'mat_npc_accent':
         return view.accent;
       case 'mat_npc_shirt':
-        return this.cloth(pick(t.npcShirtColors, ':shirt'));
+        return this.cloth(
+          view.look.colors?.shirt ?? pick(t.npcShirtColors, ':shirt'),
+          view.look.colors?.shirt !== undefined,
+        );
       case 'mat_npc_pants':
-        return this.cloth(pick(t.npcPantsColors, ':pants'));
+        return this.cloth(
+          view.look.colors?.pants ?? pick(t.npcPantsColors, ':pants'),
+          view.look.colors?.pants !== undefined,
+        );
       case 'mat_npc_boots':
         return this.cloth(t.npcBootsColor);
       case 'mat_npc_skin':
@@ -396,9 +506,13 @@ export class HubNpcs {
     }
   }
 
-  private material(accent: NpcAccent, index: number): MeshToonMaterial {
+  private material(
+    accent: NpcAccent,
+    index: number,
+    own?: string,
+  ): MeshToonMaterial {
     const material = new MeshToonMaterial({
-      color: new Color(BODY_COLORS[index % BODY_COLORS.length]!),
+      color: new Color(own ?? BODY_COLORS[index % BODY_COLORS.length]!),
       gradientMap,
       side: DoubleSide,
     });
@@ -415,50 +529,158 @@ export class HubNpcs {
           `#include <emissivemap_fragment>
           totalEmissiveRadiance += npcRimColor * ${RIM_STRENGTH.toFixed(2)} * pow(max(0.0, 1.0 - abs(dot(normal, normalize(vViewPosition)))), ${RIM_POWER.toFixed(2)});`,
         );
+      if (own)
+        shader.fragmentShader = shader.fragmentShader.replace(
+          '#include <opaque_fragment>',
+          `${KEEP_HUE_GLSL}\n#include <opaque_fragment>`,
+        );
     };
-    material.customProgramCacheKey = () => `npcRim_${accent}`;
+    material.customProgramCacheKey = () =>
+      `npcRim_${accent}${own ? '_own' : ''}`;
     return material;
   }
 
   /** Wczytuje model i klipy; bez modelu NPC zostają bez widoku (collider i dialog działają). */
   async load(): Promise<void> {
-    const [template, clips] = await Promise.all([loadBody(), loadClips()]);
+    const [template, clips, residents] = await Promise.all([
+      loadBody(),
+      loadClips(),
+      this.views.some(({ def }) => RESIDENT_IDS.has(def.id))
+        ? loadResidents()
+        : null,
+    ]);
     if (this.disposed || !template) return;
+    const moves = withoutStaticPositions(clips);
     for (const view of this.views) {
       const instance = clone(template);
-      const parts = npcOutfit(view.def, view.look);
-      const unused: Object3D[] = [];
+      const { physique, colors } = view.look;
+      const t = this.tuning.hub;
+      const bodyMeshes: Mesh[] = [];
       instance.traverse((node) => {
-        if (!(node instanceof Mesh)) return;
-        if (!inOutfit(node.name, parts)) {
+        if (node instanceof Mesh) bodyMeshes.push(node);
+      });
+      const face =
+        residents &&
+        attachResident(residents, instance, view.def.id, view.accent, {
+          girth: view.look.girth ?? 1,
+          headScale:
+            (view.def.scale ?? 1) < t.npcChildScale ? t.npcChildHead : 1,
+          phase: hash(`${view.def.id}:blink`),
+          asleep: view.def.bedRest === true || view.def.asleep === true,
+        });
+      if (face) view.face = face;
+      // Kaptur manekina nie pasuje do własnej fryzury mieszkańca.
+      const parts = npcOutfit(view.def, view.look).filter(
+        (part) => !face || part !== 'head_hood',
+      );
+      const unused: Object3D[] = [];
+      const farParts: FarPart[] = [];
+      const rigid: (() => void)[] = [];
+      for (const node of bodyMeshes) {
+        // Świecący pas na piersi to mundur manekina; mieszkaniec ma własne detale.
+        const uniform = face && UNIFORM_TRIM.test(node.name);
+        if (uniform || !inOutfit(node.name, parts)) {
           unused.push(node);
-          return;
+          continue;
         }
         const name = (node.material as Material).name;
-        node.material = this.partMaterial(view, name);
+        node.material =
+          face && name === 'mat_npc_skin'
+            ? this.skin(face.skin)
+            : this.partMaterial(view, name);
         if (name === 'mat_npc_accent') node.userData.noOutline = true;
-        if (node instanceof SkinnedMesh) {
+        const addFar = (): void => {
+          if (!face || name === 'mat_npc_accent') return;
+          const outer = node.material === view.material;
+          farParts.push({
+            mesh: node,
+            color: (node.material as MeshToonMaterial).color,
+            ...(outer && { rim: view.accent.color }),
+            keepHue:
+              name === 'mat_npc_skin' ||
+              (outer && colors?.outer !== undefined) ||
+              (name === 'mat_npc_shirt' && colors?.shirt !== undefined) ||
+              (name === 'mat_npc_pants' && colors?.pants !== undefined),
+          });
+        };
+        if (!(node instanceof SkinnedMesh)) {
+          rigid.push(addFar);
+        } else {
           node.frustumCulled = true;
           node.boundingSphere = new Sphere(
             new Vector3(0, this.tuning.hub.npcBoundsCenterM, 0),
             this.tuning.hub.npcBoundsRadiusM,
           );
           view.skins.push(node);
+          if (face && node.name.startsWith('civ_skin'))
+            node.geometry = shapeGeometry(withoutHead(node), physique);
+          else if (face && WORN_PARTS.test(node.name)) {
+            const near = subdivided(subdivided(node.geometry));
+            node.geometry = shapeGeometry(node.geometry, physique);
+            view.garments.push({
+              mesh: node,
+              near: shapeGeometry(near, physique),
+              far: node.geometry,
+            });
+          }
+          addFar();
         }
-      });
+      }
       for (const node of unused) node.removeFromParent();
       // Skórowane części stroju dzielą jeden szkielet: jedna aktualizacja macierzy kości na NPC.
       const [first, ...rest] = view.skins;
       if (first)
         for (const skin of rest) skin.bind(first.skeleton, skin.bindMatrix);
       view.skins.length = Math.min(view.skins.length, 1);
+      if (first && face && residents) {
+        const wear = (part: typeof WEAR_PART | typeof GARB_PART): Mesh[] =>
+          attachWear(
+            residents,
+            first,
+            view.def.id,
+            part,
+            view.accent,
+            physique,
+          );
+        face.near.push(...wear(WEAR_PART));
+        // Peleryny i kołnierze przebijałyby koc śpiącego.
+        if (!view.def.lying)
+          for (const mesh of wear(GARB_PART)) this.addPainted(mesh, farParts);
+      }
+      // Skórowana część musi być pierwsza: jej szkielet niesie całą scaloną postać.
+      for (const add of rigid) add();
+      const farHead: FarPart[] = [];
+      face?.far?.traverse((node) => {
+        if (node instanceof Mesh) this.addPainted(node, farHead);
+      });
+      this.farMaterial ??= createFarMaterial(RIM_STRENGTH, RIM_POWER);
+      const merged = mergeFarBody([...farParts, ...farHead], this.farMaterial);
+      if (merged) {
+        merged.visible = false;
+        for (const { mesh } of farHead) mesh.removeFromParent();
+        view.farBody = {
+          mesh: merged,
+          parts: farParts.map(({ mesh }) => mesh),
+        };
+      }
+      shapeSkeleton(instance, physique);
       view.root.add(instance);
+      if (first) this.sleepOffscreen(view, first.skeleton);
       view.head = instance.getObjectByName('DEF-head');
+      if (view.def.lying) {
+        view.tucked = TUCKED_BONES.flatMap(
+          (name) => instance.getObjectByName(name) ?? [],
+        );
+        view.legs = LEG_BONES.flatMap((name) => {
+          const bone = instance.getObjectByName(name);
+          return bone ? [{ bone, rest: bone.quaternion.clone() }] : [];
+        });
+      }
       view.chest = instance.getObjectByName('DEF-spine003');
-      if (view.head) this.dress(view, view.head);
+      if (view.head && !face) this.dress(view, view.head);
       view.neck = instance.getObjectByName('DEF-neck');
       const mixer = new AnimationMixer(instance);
-      for (const clip of clips) {
+      for (const clip of moves) {
         const action = mixer.clipAction(clip);
         action.setLoop(LoopRepeat, Infinity);
         action.time = hash(view.def.id) * clip.duration;
@@ -470,6 +692,32 @@ export class HubNpcs {
       view.action?.play();
       view.mixer = mixer;
     }
+  }
+
+  /**
+   * Postać poza kadrem nie przelicza macierzy kości, a widoczna robi to raz na klatkę: kolejne
+   * przebiegi obrazu (obrys, poświata) dostają te same kości.
+   */
+  private sleepOffscreen(view: NpcView, skeleton: Skeleton): void {
+    const { root } = view;
+    let moved = true;
+    root.updateMatrixWorld = (force) => {
+      if (view.mixer && !view.visible && !force) return;
+      moved = true;
+      Object3D.prototype.updateMatrixWorld.call(root, force);
+    };
+    skeleton.update = () => {
+      if (!moved) return;
+      moved = false;
+      Skeleton.prototype.update.call(skeleton);
+    };
+  }
+
+  /** Część z Blendera malowana kolorami wierzchołków; świecące detale zostają osobno (bloom). */
+  private addPainted(mesh: Mesh, parts: FarPart[]): void {
+    const material = mesh.material as MeshToonMaterial;
+    if (material.vertexColors)
+      parts.push({ mesh, color: material.color, keepHue: true });
   }
 
   /**
@@ -683,6 +931,21 @@ export class HubNpcs {
     view.action = action;
   }
 
+  /** Daje mieszkańcowi gitarę; `null`, gdy go nie ma albo nie ma modelu. */
+  async giveGuitar(id: string, beatS: number): Promise<HubMusician | null> {
+    const view = this.views.find(({ def }) => def.id === id);
+    const guitar = view?.mixer && (await cloneCityModel('kz_acoustic'));
+    if (!view || !guitar) return null;
+    const musician = HubMusician.attach(
+      view.root,
+      guitar,
+      beatS,
+      this.tuning.hub,
+    );
+    if (musician) view.musician = musician;
+    return musician;
+  }
+
   faceCounter(active: boolean): void {
     const hela = this.views.find(({ def }) => def.id === soup.npc);
     if (hela) hela.state.faceBase = active;
@@ -700,6 +963,9 @@ export class HubNpcs {
     const t = this.tuning.hub;
     this.time += dt;
     this.alpha = alpha;
+    this.eye.x = camera.x;
+    this.eye.y = camera.y;
+    this.eye.z = camera.z;
     this.releaseRetired(dt);
     if (gesture !== null) this.beginServing();
     const pulse =
@@ -761,12 +1027,13 @@ export class HubNpcs {
       if (!view.mixer) continue;
       view.animDt += dt;
       view.animFrames++;
-      const near =
-        Math.hypot(
-          camera.x - this.position.x,
-          camera.y - this.position.y,
-          camera.z - this.position.z,
-        ) <= t.npcAnimFarM;
+      const distance = Math.hypot(
+        camera.x - this.position.x,
+        camera.y - this.position.y,
+        camera.z - this.position.z,
+      );
+      const near = distance <= t.npcAnimFarM;
+      this.setDetail(view, distance);
       if (
         !npcAnimDue(
           near,
@@ -778,7 +1045,33 @@ export class HubNpcs {
       )
         continue;
       this.pose(view);
+      if (view.face && state.awake) view.face.asleep = false;
+      if (view.face && view.detailed)
+        animateFace(
+          view.face,
+          this.time,
+          speaker === view.def.id || view.musician?.singing === true,
+          t,
+        );
     }
+  }
+
+  /** Pełna twarz i detale stroju tylko z bliska; margines zapobiega migotaniu na granicy. */
+  private setDetail(view: NpcView, distance: number): void {
+    if (!view.face) return;
+    const t = this.tuning.hub;
+    const limit = view.detailed
+      ? t.npcDetailM + t.npcDetailMarginM
+      : t.npcDetailM;
+    const detailed = distance <= limit;
+    if (detailed === view.detailed) return;
+    view.detailed = detailed;
+    showDetail(view.face, detailed);
+    for (const { mesh, near, far } of view.garments)
+      mesh.geometry = detailed ? near : far;
+    if (!view.farBody) return;
+    view.farBody.mesh.visible = !detailed;
+    for (const part of view.farBody.parts) part.visible = detailed;
   }
 
   private releaseRetired(dt: number): void {
@@ -797,7 +1090,10 @@ export class HubNpcs {
    * Test kadru NPC po ustawieniu kamery w bieżącej klatce. NPC wracający do kadru z zaległym dt
    * dostaje od razu aktualną pozę, więc po powrocie nie ma skoku animacji.
    */
-  cull(camera: Camera): void {
+  cull(
+    camera: Camera,
+    hidden: (point: { x: number; z: number }) => boolean = () => false,
+  ): void {
     const t = this.tuning.hub;
     frustumMatrix.multiplyMatrices(
       camera.projectionMatrix,
@@ -805,31 +1101,108 @@ export class HubNpcs {
     );
     frustum.setFromProjectionMatrix(frustumMatrix);
     for (const view of this.views) {
-      const visible = npcInFrustum(frustum, view, t);
+      const visible =
+        npcInFrustum(frustum, view, t) && !hidden(view.root.position);
       if (visible && !view.visible && view.mixer && view.animDt > 0)
         this.pose(view);
       view.visible = visible;
+      view.root.visible = !hidden(view.root.position);
     }
   }
 
   private pose(view: NpcView): void {
     const state = view.state;
     const alpha = this.alpha;
-    view.mixer!.update(view.animDt);
+    const dt = view.animDt;
+    view.mixer!.update(dt);
     view.animDt = 0;
     view.animFrames = 0;
     const headYaw =
       state.previousHeadYaw +
       (state.look.headYaw - state.previousHeadYaw) * alpha;
     view.root.updateMatrixWorld(true);
-    if (view.neck) yawBone(view.neck, headYaw * NECK_SHARE);
-    if (view.head) yawBone(view.head, headYaw * (1 - NECK_SHARE));
+    if (view.def.asleep && !state.awake) {
+      this.nod(view);
+      for (const skin of view.skins) skin.skeleton.update();
+      return;
+    }
+    if (view.neck) turnBone(view.neck, yawAxis, headYaw * NECK_SHARE);
+    if (view.head) turnBone(view.head, yawAxis, headYaw * (1 - NECK_SHARE));
+    this.lookUp(view, dt);
+    view.musician?.pose(dt);
     for (const skin of view.skins) skin.skeleton.update();
+  }
+
+  /** Śpiącemu na siedząco głowa opada na pierś, leżącemu przechyla się na bok. */
+  private nod(view: NpcView): void {
+    const { head, neck } = view;
+    if (!head) return;
+    const t = this.tuning.hub;
+    const phase = hash(`${view.def.id}:nod`);
+    const breath = Math.sin(this.time * t.npcSleepBreathHz * Math.PI * 2);
+    if (view.def.lying) {
+      for (const { bone, rest } of view.legs ?? []) bone.quaternion.copy(rest);
+      for (const bone of view.tucked ?? []) bone.scale.setScalar(TUCKED_SCALE);
+      view.root.updateMatrixWorld(true);
+      facing.set(0, 1, 0).transformDirection(view.root.matrixWorld);
+      turnBone(head, facing, (phase < 0.5 ? -1 : 1) * t.npcSleepTurnRad);
+      return;
+    }
+    facing.set(0, 0, 1).transformDirection(view.root.matrixWorld);
+    pitchAxis.set(-facing.z, 0, facing.x).normalize();
+    const angle = -t.npcSleepNodRad * (0.9 + phase * 0.2 + breath * 0.06);
+    if (neck) turnBone(neck, pitchAxis, angle * NECK_SHARE);
+    turnBone(head, pitchAxis, angle * (1 - NECK_SHARE));
+    turnBone(head, facing, (phase - 0.5) * t.npcSleepNodRad * 0.6);
+  }
+
+  /**
+   * Pochylenie głowy do oczu gracza: siedzący i klęczący podnoszą wzrok, gdy ktoś stanie przed nimi.
+   * Kosmetyka; kierunek w poziomie prowadzi symulacja (`updateNpcLook`).
+   */
+  private lookUp(view: NpcView, dt: number): void {
+    const { head, neck } = view;
+    if (!head) return;
+    const t = this.tuning.hub;
+    head.getWorldPosition(headWorld);
+    facing.set(0, 0, 1).transformDirection(head.matrixWorld);
+    const dx = this.eye.x - headWorld.x;
+    const dz = this.eye.z - headWorld.z;
+    const flat = Math.hypot(dx, dz);
+    const forward = Math.hypot(facing.x, facing.z);
+    let target = 0;
+    if (flat > 0.05 && flat < t.npcTurnRangeM && forward > 0.05) {
+      const aligned = (facing.x * dx + facing.z * dz) / (flat * forward);
+      const rise = Math.atan2(
+        this.eye.y - headWorld.y - t.npcEyeAboveHeadM * view.root.scale.y,
+        flat,
+      );
+      target =
+        MathUtils.clamp(
+          rise - Math.atan2(facing.y, forward),
+          -t.npcPitchMaxRad,
+          t.npcPitchMaxRad,
+        ) * MathUtils.smoothstep(aligned, 0.45, 0.85);
+    }
+    view.pitch = MathUtils.damp(view.pitch, target, t.npcPitchRate, dt);
+    if (Math.abs(view.pitch) < 0.002 || forward <= 0.05) return;
+    pitchAxis.set(-facing.z, 0, facing.x).normalize();
+    if (neck) turnBone(neck, pitchAxis, view.pitch * NECK_SHARE);
+    turnBone(head, pitchAxis, view.pitch * (neck ? 1 - NECK_SHARE : 1));
   }
 
   /** Liczba NPC aktualnie w kadrze (debug). */
   get visibleCount(): number {
     return this.views.reduce((sum, view) => sum + (view.visible ? 1 : 0), 0);
+  }
+
+  /** Pozycje głów i kierunek tułowia (debug, portrety `tools/screens/hideoutPortraits.mjs`). */
+  heads(): { id: string; yaw: number; head: number[] }[] {
+    return this.views.map(({ def, state, head }) => ({
+      id: def.id,
+      yaw: state.look.bodyYaw,
+      head: head?.getWorldPosition(new Vector3()).toArray() ?? [],
+    }));
   }
 
   bodyYaw(id: string): number | undefined {
@@ -844,12 +1217,14 @@ export class HubNpcs {
       view.mixer?.uncacheRoot(view.mixer.getRoot());
       for (const skin of view.skins) skin.skeleton.dispose();
       view.material.dispose();
+      view.farBody?.mesh.geometry.dispose();
       view.accent.dispose();
       for (const resource of view.owned) resource.dispose();
     }
     this.views.length = 0;
     for (const material of this.shared.values()) material.dispose();
     this.shared.clear();
+    this.farMaterial?.dispose();
     this.markerGeometry.dispose();
     this.markerMaterial.dispose();
     for (const geometry of this.geometries.values()) geometry.dispose();

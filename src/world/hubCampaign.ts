@@ -131,7 +131,7 @@ export function applyCampaignTexts(
     ),
   ].map((npc) => {
     const extra = (npc.campaignLines ?? [])
-      .filter(({ after }) => completed.has(after))
+      .filter((entry) => campaignVisible(entry, completed))
       .flatMap(({ lines }) => lines);
     return extra.length > 0 ? { ...npc, lines: [...npc.lines, ...extra] } : npc;
   });
@@ -174,7 +174,7 @@ export function collectCampaignMissionIds(
   }
   texts.conversations?.forEach(gate);
   for (const npc of texts.npcs) {
-    for (const { after } of npc.campaignLines ?? []) ids.push(after);
+    npc.campaignLines?.forEach(gate);
     ids.push(...Object.keys(npc.reactions?.afterMission ?? {}));
   }
   return ids;

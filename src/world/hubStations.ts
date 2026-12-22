@@ -101,6 +101,8 @@ export function selectHubTarget(
   focusPaddingM: number,
   props: readonly { id: string; focus: HubFocusBox }[] = [],
   blocked?: (candidate: HubTargetCandidate) => boolean,
+  /** Drobne cele, które wygrywają z dużą bryłą, gdy gracz stoi w jej środku. */
+  precise?: ReadonlySet<string>,
 ): HubTarget | null {
   const candidates = hubTargetCandidates(
     stations,
@@ -112,6 +114,12 @@ export function selectHubTarget(
     focusPaddingM,
     props,
   );
+  if (precise?.size)
+    candidates.sort((a, b) =>
+      a.distanceM > 0 && b.distanceM > 0
+        ? 0
+        : Number(precise.has(b.target.id)) - Number(precise.has(a.target.id)),
+    );
   for (const candidate of candidates)
     if (!blocked?.(candidate)) return candidate.target;
   return null;

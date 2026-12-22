@@ -1,0 +1,52 @@
+.hub-shift {
+  position: fixed;
+  left: 50%;
+  top: 15%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  text-align: center;
+  color: #fff1d6;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+  text-shadow: 0 0 18px rgb(255 174 26 / 35%);
+}
+
+.hub-shift.is-open {
+  opacity: 1;
+}
+
+.hub-shift__clock {
+  display: block;
+  font-size: 46px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+}
+
+.hub-shift__caption {
+  display: block;
+  margin-top: 4px;
+  font-size: 17px;
+  letter-spacing: 0.04em;
+  opacity: 0.86;
+}
+
+.hub-nap {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background: #05070d;
+  color: #fff1d6;
+  font-size: 20px;
+  letter-spacing: 0.04em;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hub-shift {
+    transition: none;
+  }
+}

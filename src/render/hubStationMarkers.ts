@@ -30,7 +30,7 @@ export interface StationMarkerDef {
   position: { x: number; z: number };
   radius: number;
   focus: { position: Vec3; size: Vec3 };
-  sign?: { color?: string };
+  sign?: { color?: string; position?: Vec3; yaw?: number };
 }
 
 const CANVAS_W = 512;
@@ -46,6 +46,11 @@ const NEAR_OPACITY = 0.3;
 const RING_INDEX = 2;
 const FADE_START_M = 7;
 const FADE_LENGTH_M = 6;
+
+const SPRITE_INDEX = 0;
+/** Cosinus kąta do szyldu: poniżej `SIDE` napis znacznika jest pełny, powyżej `FRONT` znika. */
+const SIGN_SIDE_COS = 0.25;
+const SIGN_FRONT_COS = 0.5;
 
 const smooth = (t: number): number => {
   const x = Math.min(1, Math.max(0, t));
@@ -97,6 +102,21 @@ function labelTexture(text: string, color: string): CanvasTexture | null {
   const texture = new CanvasTexture(canvas);
   texture.colorSpace = SRGBColorSpace;
   return texture;
+}
+
+/** 1 = szyld stacji niewidoczny z tego miejsca, 0 = widać go z przodu i napis znacznika byłby powtórką. */
+export function signHiddenFactor(
+  sign: StationMarkerDef['sign'],
+  viewer: Pick<Vec3, 'x' | 'z'>,
+): number {
+  if (!sign?.position || sign.yaw === undefined) return 1;
+  const dx = viewer.x - sign.position.x;
+  const dz = viewer.z - sign.position.z;
+  const length = Math.hypot(dx, dz) || 1;
+  const facing = (dx * Math.sin(sign.yaw) + dz * Math.cos(sign.yaw)) / length;
+  return (
+    1 - smooth((facing - SIGN_SIDE_COS) / (SIGN_FRONT_COS - SIGN_SIDE_COS))
+  );
 }
 
 interface Marker {
@@ -221,10 +241,15 @@ export class HubStationMarkers {
       const far = smooth(
         (distance - station.radius - FADE_START_M) / FADE_LENGTH_M,
       );
+      const spriteFactor = far * signHiddenFactor(station.sign, viewer);
       // Napis i słup znikają całkiem (z bliska widać szyld stacji), zostaje przygaszony pierścień strefy.
       marker.materials.forEach((material, i) => {
         const factor =
-          i === RING_INDEX ? NEAR_OPACITY + (1 - NEAR_OPACITY) * far : far;
+          i === RING_INDEX
+            ? NEAR_OPACITY + (1 - NEAR_OPACITY) * far
+            : i === SPRITE_INDEX
+              ? spriteFactor
+              : far;
         material.opacity = marker.baseOpacity[i]! * factor;
       });
       marker.sprite.position.y =

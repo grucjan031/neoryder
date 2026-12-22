@@ -18,7 +18,12 @@ import {
 import { ThirdPersonBody } from '../render/thirdPersonBody';
 import { hubInteractions } from '../world/hubInteractions';
 import type { BufferGeometry, Scene as ThreeScene } from 'three';
-import type { Ray, RigidBody, World } from '@dimforge/rapier3d-compat';
+import type {
+  Collider,
+  Ray,
+  RigidBody,
+  World,
+} from '@dimforge/rapier3d-compat';
 import type { GameContext } from '../core/context';
 import { EntityRegistry } from '../core/entities';
 import type { EntityId } from '../core/events';
@@ -35,7 +40,25 @@ import hideoutData from '../data/hub/hideout.json';
 import npcTextData from '../data/hub/npcs.pl.json';
 import eventData from '../data/hub/events.pl.json';
 import propTextData from '../data/hub/props.pl.json';
+import { trainLampLevel } from '../world/hubTrain';
+import { HubNightTrain } from '../world/hubNightTrain';
+import { HubNightTrainView } from './hubNightTrainView';
+import { FERRY_STACK, HubFerry } from '../world/hubFerry';
+import { HubFerryView } from './hubFerryView';
+import { HubRoomView } from './hubRoomView';
+import { HubLooks, hubLooks } from '../world/hubLooks';
 import { HubProps, hubPropTextsSchema } from '../world/hubProps';
+import { HubFavorsView } from './hubFavorsView';
+import { HubToys, isHubToy } from './hubToys';
+import type { HubToyAim } from './hubToys';
+import type { HubMusician } from './hubMusician';
+import { HubConcert } from '../world/hubConcert';
+import {
+  concertSong,
+  isHumming,
+  songDurationS,
+  songEvents,
+} from '../audio/concertSong';
 import { HubPropView } from './hubPropView';
 import { HubWarmth } from '../ui/hubWarmth';
 import { CollisionGroup, initPhysics, interactionGroups } from '../physics';
@@ -63,11 +86,32 @@ import { createStyleLights } from '../render/lights';
 import { getMaterial } from '../render/materials';
 import { worldEnvelope } from '../render/horizon';
 import { SceneAtmosphere } from '../render/sceneAtmosphere';
-import { batchStaticGeometry } from '../render/staticBatch';
+import { batchStaticGeometry, freezeStatic } from '../render/staticBatch';
 import { createMetaBar } from '../ui/hub/metaBar';
 import { HubGuide } from '../ui/hubGuide';
 import { hubGuideTarget, type HubGuideTarget } from '../world/hubGuide';
 import { createHubGreetings } from '../ui/hub/greetings';
+import { HubFavorsUi } from '../ui/hubFavors';
+import {
+  HubFavors,
+  doneFavorTokens,
+  favorToken,
+  hubFavorTexts,
+} from '../world/hubFavors';
+import type { HubFavorLine, HubFavorProgress } from '../world/hubFavors';
+import { createHubNaps } from '../ui/hub/naps';
+import type { HubNaps } from '../ui/hub/naps';
+import { HubShiftUi } from '../ui/hubShift';
+import {
+  HUB_SHIFTS,
+  applyHubShift,
+  applyShiftTexts,
+  hubShiftFor,
+  hubShifts,
+  hubShiftTexts,
+  isHubShift,
+} from '../world/hubShift';
+import type { HubShift } from '../world/hubShift';
 import type { MetaBar } from '../ui/hub/metaBar';
 import { createMissionsPanel } from '../ui/hub/missionsPanel';
 import { freeplayUnlocked } from '../core/endlessSave';
@@ -76,6 +120,18 @@ import { showDebrief } from '../ui/missionUi';
 import { showRunRewardChoice } from '../ui/runRewardChoice';
 import { openKlaser } from '../ui/klaser/klaser';
 import type { KlaserHandle } from '../ui/klaser/klaser';
+import { openChronicle } from '../ui/chronicle/chronicle';
+import {
+  chroniclePages,
+  chronicleSize,
+  hubChronicle,
+} from '../world/hubChronicle';
+import type { ChronicleEntry } from '../world/hubChronicle';
+import { hubPuppets } from '../world/hubPuppets';
+import { hubRide } from '../world/hubRide';
+import { HubTurnstiles } from '../world/hubTurnstiles';
+import { HubTurnstilesView } from './hubTurnstilesView';
+import { HubStarsView } from './hubStarsView';
 import type { RewardChoiceHandle } from '../ui/runRewardChoice';
 import { createTalentsPanel } from '../ui/hub/talentsPanel';
 import { createWorkshopPanel } from '../ui/hub/workshopPanel';
@@ -89,7 +145,7 @@ import {
   loadHubEvents,
   pickDipComment,
 } from '../world/hubPowerDip';
-import type { HubEvents } from '../world/hubPowerDip';
+import type { HubEventKind, HubEvents } from '../world/hubPowerDip';
 import { setPowerLevel } from '../render/powerLevel';
 import { HubArrival, hubArrivalContext } from '../world/hubArrival';
 import {
@@ -107,7 +163,7 @@ import { registerMetaCommands } from '../ui/metaCommands';
 import { queryAllyProgress } from '../allies/sceneProgress';
 import type { CommandHost } from '../ui/metaCommands';
 import { loadHubLayout } from '../world/hubSchema';
-import type { HubLayout, HubPropDef } from '../world/hubSchema';
+import type { HubFavorPlaces, HubLayout, HubPropDef } from '../world/hubSchema';
 import {
   NpcRuntime,
   npcRadius,
@@ -123,7 +179,7 @@ import {
   selectHubTarget,
 } from '../world/hubStations';
 import type { HubTarget } from '../world/hubStations';
-import { HUB_BATCH_CELL_M, HubDecor } from './hubDecor';
+import { HUB_BATCH_CELL_M, HubDecor, LONG_ROOM_BATCH } from './hubDecor';
 import { HubNpcs } from './hubNpcs';
 import { HubSoundscape } from './hubSoundscape';
 import { HubFauna } from './hubFauna';
@@ -143,6 +199,8 @@ export interface HubSceneOptions {
   npcTexts?: NpcTexts;
   /** Pamięć ostatniego powitania (domyślnie adapter UI na localStorage). */
   greetings?: HubGreetings;
+  /** Licznik drzemek (domyślnie localStorage). */
+  naps?: HubNaps;
   /** Zapis meta (domyślnie IndexedDB); w testach pamięć. */
   metaStore?: SaveStore;
   /** Fabryki paneli stacji (domyślnie tablica misji, talenty i warsztat). */
@@ -185,6 +243,20 @@ const stationList = HUB_STATION_IDS.join('|');
 const lookList = `${stationList}|<npc>|<propId>|cat`;
 // E jest przypisane do power2; w kryjówce nie ma walki ani mocy.
 const HUB_INTERACT_ACTION = 'power2';
+/** Sprawy z dodatkowym skutkiem: płyta w szafie, opaska na worku i dzwonek przy bramie. */
+/** Kto gra na wieczornym koncercie w barze. */
+const CONCERT_NPC = 'jarek';
+const JUKEBOX_FAVOR_SPOT = 'szafa';
+const BAG_FAVOR = 'kolano';
+const BELL_FAVOR = 'pukanie';
+
+interface FavorTarget {
+  id: string;
+  focus: HubFavorPlaces['spots'][number]['focus'];
+  label: string;
+  spot?: string;
+  trace?: string;
+}
 const SEAT_MOVE_ACTIONS = [
   'moveForward',
   'moveBack',
@@ -229,10 +301,36 @@ export class HubScene implements Scene {
     translation: Vec3;
   }[] = [];
   private props!: HubProps;
+  private looks!: HubLooks;
   private propView?: HubPropView;
+  private toys?: HubToys;
+  private toyRng!: Rng;
+  private favors: HubFavors | null = null;
+  private favorsView: HubFavorsView | null = null;
+  private favorsUi: HubFavorsUi | null = null;
+  private favorTargets: FavorTarget[] = [];
+  private favorTargetIds: ReadonlySet<string> = new Set();
+  private favorsSaved = true;
+  private mapWasOpen = false;
+  private readonly traceTurns = new Map<string, number>();
+  private readonly favorNotes = () => ({
+    open: this.favors?.notes() ?? [],
+    finished: this.favors?.finished.map(({ title }) => title) ?? [],
+  });
+  private readonly isWaiting = (id: string): boolean =>
+    this.isArrivalPending(id) || (this.favors?.waitsFor(id) ?? false);
   private warmth?: HubWarmth;
   private chatter!: HubChatter;
   private powerDip!: HubPowerDip;
+  private roomView: HubRoomView | null = null;
+  private nightTrain: HubNightTrain | null = null;
+  private nightTrainView: HubNightTrainView | null = null;
+  private ferry: HubFerry | null = null;
+  private ferryView: HubFerryView | null = null;
+  private ferryStack: Collider | null = null;
+  private concert: HubConcert | null = null;
+  private musician: HubMusician | null = null;
+  private readonly hums = songEvents(concertSong).hums;
   private hubEvents!: HubEvents;
   private dipRng!: Rng;
   private greetings!: HubGreetings;
@@ -240,6 +338,14 @@ export class HubScene implements Scene {
   private arrivalElapsedS = 0;
   private arrivalPending = false;
   private chatterUi: HubChatterUi | null = null;
+  private shift: HubShift = 'evening';
+  private shiftUi: HubShiftUi | null = null;
+  private chronicle: readonly ChronicleEntry[] = [];
+  private shiftAgeS = 0;
+  /** Czas od położenia się spać (s); null = gracz nie śpi. */
+  private napS: number | null = null;
+  private napDone = false;
+  private naps!: HubNaps;
   private talk: {
     line: NpcLine;
     remainingS: number;
@@ -279,10 +385,17 @@ export class HubScene implements Scene {
   private pendingLook: { yaw: number; pitch: number } | null = null;
   private discardInteractAfterClose = false;
   private lookScale = 1;
+  private turnstiles: HubTurnstiles | null = null;
+  private turnstilesView: HubTurnstilesView | null = null;
+  private starsView: HubStarsView | null = null;
+  private starsS = 0;
+  /** Ostatnie wychylenie gałki pada przy automacie (−1, 0, 1). */
+  private arcadeTilt = 0;
   /** Siedzisko, na którym gracz siedzi; `seatPose` zostaje do końca powrotu kamery. */
   private seat: HubPropDef | null = null;
   /** Księga Klasera otwarta ze stołu w kryjówce (ten sam dialog co zakładka w warsztacie). */
-  private klaser: KlaserHandle | null = null;
+  /** Otwarta księga: Klaser legend albo kronika stacji. */
+  private book: Pick<KlaserHandle, 'root' | 'close'> | null = null;
   private seatPose: HubPropDef | null = null;
   private seatBlend = 0;
   private previousSeatBlend = 0;
@@ -386,14 +499,28 @@ export class HubScene implements Scene {
     assertCampaignMissions(
       this.layout,
       loadedTexts,
-      new Set(missionDefinitions.keys()),
+      new Set([
+        ...missionDefinitions.keys(),
+        ...hubFavorTexts.favors.map(({ id }) => favorToken(id)),
+      ]),
     );
+    const favorProgress = this.favorProgress();
     const completed = new Set([
       ...this.campaignCompleted(),
       ...(this.meta.state.sideMissions?.completed ?? []),
+      ...doneFavorTokens(favorProgress),
     ]);
     this.layout = applyHubCampaign(this.layout, completed);
-    this.npcTexts = applyCampaignTexts(loadedTexts, completed);
+    this.naps = this.options.naps ?? createHubNaps();
+    this.shift = this.currentShift();
+    this.layout = applyHubShift(this.layout, this.shift);
+    this.npcTexts = applyShiftTexts(
+      applyCampaignTexts(loadedTexts, completed),
+      this.layout,
+      this.shift,
+    );
+    if (this.layout.id === 'hideout' && this.screensOption === undefined)
+      this.shiftUi = new HubShiftUi(hubShiftTexts.get(this.shift)!);
     if (this.screensOption === undefined)
       this.chatterUi = new HubChatterUi(this.layout.npcs ?? [], this.npcTexts);
     // Walidacja względem danych gry; sceny testowe z własnymi NPC po prostu pomijają wpisy bez NPC.
@@ -426,6 +553,12 @@ export class HubScene implements Scene {
       worldEnvelope(this.layout.blocks, this.layout.playerSpawn),
       ctx.camera,
     );
+    // Motyw przywraca `SceneAtmosphere.dispose`, więc pora może go tu przyciemnić.
+    if (this.layout.id === 'hideout') {
+      const { hemi, render } = hubShifts.get(this.shift)!;
+      ctx.tuning.render.hemiIntensity *= hemi;
+      Object.assign(ctx.tuning.render, render);
+    }
     three.add(this.root);
     this.root.add(this.lights);
     // Bryły, modele i dekoracje scalane razem: ten sam materiał z różnych korzeni to jedna siatka na komórkę.
@@ -447,9 +580,29 @@ export class HubScene implements Scene {
     );
     await loadDecor(staticDecor, this.layout.decor, this.loadModels);
     if (this.disposed) return;
-    batchStaticGeometry(staticWorld, this.geometries, {
+    const batch = {
       cellSize: HUB_BATCH_CELL_M,
-    });
+      triangleBudget: ctx.tuning.arena.batchTriangleBudget,
+    };
+    if (this.layout.rooms?.length) {
+      this.roomView = new HubRoomView(this.layout.rooms);
+      this.root.add(this.roomView.root);
+      this.roomView.collect(staticWorld.children);
+      // Pomieszczenie znika w całości, więc wystarczy jedna siatka na materiał. Długa Kuźnia
+      // ze śluzą dzieli się na części, żeby nie rysować jej za plecami gracza.
+      this.roomView.groups.forEach((group, i) => {
+        const { x0, x1, z0, z1 } = this.layout.rooms![i]!.rect;
+        batchStaticGeometry(
+          group,
+          this.geometries,
+          Math.max(x1 - x0, z1 - z0) > HUB_BATCH_CELL_M ? LONG_ROOM_BATCH : {},
+        );
+      });
+    }
+    batchStaticGeometry(staticWorld, this.geometries, batch);
+    this.roomView?.track([staticWorld, ...this.roomView.groups]);
+    freezeStatic(staticWorld);
+    if (this.roomView) freezeStatic(this.roomView.root);
     if (this.layout.id === hideoutAmbience.layoutId)
       this.ambience = new HideoutAmbience(this.root, ctx);
     this.dressing = new CityDressing(
@@ -478,11 +631,49 @@ export class HubScene implements Scene {
       ctx.rng.fork('hub-props'),
       hubPropTextsSchema.parse(propTextData),
     );
+    this.looks = new HubLooks(
+      hubLooks,
+      this.shift,
+      completed,
+      this.meta.state.stats,
+    );
+    this.chronicle = chroniclePages(hubChronicle.entries, completed);
+    this.toyRng = ctx.rng.fork('hub-toys');
+    this.toys = new HubToys(
+      this.layout,
+      this.root,
+      ctx.tuning.hub,
+      this.toyRng,
+      ctx.bus,
+      this.props.texts.knives,
+      completed,
+      this.meta.state.hubRecords?.knives,
+      this.meta.state.hubRecords?.arcade,
+    );
+    this.buildTurnstiles(completed);
+    if (this.layout.id === hideoutAmbience.layoutId) {
+      this.starsView = new HubStarsView(
+        completed,
+        ctx.rng.fork('hub-stars'),
+        ctx.tuning.hub,
+      );
+      this.root.add(this.starsView.root);
+    }
+    if (this.loadModels)
+      await Promise.all([
+        this.turnstilesView?.load(),
+        this.toys.knivesView?.load(),
+        this.toys.puppetsView?.load(),
+        this.toys.rideView?.load(this.root),
+      ]);
+    if (this.disposed) return;
     this.propView = new HubPropView(this.props, ctx.tuning.hub);
     this.root.add(this.propView.root);
     if (this.screensOption === undefined) this.warmth = new HubWarmth();
 
     this.buildNpcs();
+    if (this.layout.favors) await this.buildFavors(completed, favorProgress);
+    if (this.disposed) return;
     const speakerPositions = new Map(
       this.npcStates.map((state) => [state.def.id, state.position]),
     );
@@ -569,11 +760,45 @@ export class HubScene implements Scene {
         this.fauna.runtime.ground,
         ctx.tuning.hub,
       );
+    if (this.layout.id === 'hideout' && this.shift === 'night') {
+      this.nightTrain = new HubNightTrain(
+        ctx.rng.fork('hub-night-train'),
+        ctx.tuning.hub,
+        ctx.bus,
+      );
+      this.nightTrainView = new HubNightTrainView(
+        this.nightTrain,
+        ctx.tuning.hub,
+      );
+      this.root.add(this.nightTrainView.root);
+      if (this.loadModels) await this.nightTrainView.load();
+      if (this.disposed) return;
+    }
+    if (this.layout.id === 'hideout') {
+      const water = this.layout.setPieces?.find(
+        ({ kind }) => kind === 'waterSurface',
+      );
+      if (this.shift === 'dawn' && water)
+        this.ferry = new HubFerry(
+          water.position.y,
+          ctx.tuning.hub,
+          ctx.rng.fork('hub-ferry'),
+          ctx.bus,
+        );
+      this.ferryView = new HubFerryView(this.ferry, ctx.tuning.hub);
+      this.root.add(this.ferryView.root);
+      if (this.loadModels) await this.ferryView.load();
+      if (this.disposed) return;
+    }
+    await this.buildConcert();
+    if (this.disposed) return;
     this.soundscape = new HubSoundscape(
       ctx,
       this.root,
       this.layout,
       this.fauna.sources,
+      this.layout.id === 'hideout' ? hubShifts.get(this.shift)!.sounds : {},
+      this.concert?.stage ?? null,
     );
     await ctx.audio?.prepareAmbience();
     if (this.disposed) return;
@@ -796,6 +1021,177 @@ export class HubScene implements Scene {
     this.root.add(this.npcs.root);
   }
 
+  /** Postęp drobnych spraw: zapis meta albo w debugu `?favors=all|id:krok,…` (bez zapisu). */
+  private favorProgress(): HubFavorProgress {
+    const override = this.ctx.commands ? this.params.get('favors') : null;
+    this.favorsSaved = override === null;
+    if (override === null) return this.meta.state.hubFavors ?? {};
+    if (override === 'all')
+      return Object.fromEntries(
+        hubFavorTexts.favors.map(({ id, steps }) => [id, steps.length]),
+      );
+    return Object.fromEntries(
+      override
+        .split(',')
+        .filter(Boolean)
+        .map((entry) => {
+          const [id, step] = entry.split(':');
+          return [id!, Number(step ?? 99)];
+        }),
+    );
+  }
+
+  private async buildFavors(
+    completed: ReadonlySet<string>,
+    progress: HubFavorProgress,
+  ): Promise<void> {
+    const t = this.ctx.tuning.hub;
+    this.favors = new HubFavors(
+      hubFavorTexts.favors,
+      completed,
+      new Map(
+        this.npcStates.map(({ def }) => [def.id, def.asleep === true] as const),
+      ),
+      progress,
+      t.favorMaxOpen,
+    );
+    const bag = this.layout.props?.find((p) => p.kind === 'bag');
+    const pivot = bag && this.propView?.pivot(bag.id);
+    const places = this.layout.favors!;
+    this.favorsView = new HubFavorsView(
+      places,
+      this.favors,
+      t,
+      this.layout.setPieces?.find((p) => p.kind === 'waterSurface')?.position
+        .y ?? null,
+      bag && pivot
+        ? { pivot, centerY: bag.focus.position.y - t.bagCeilingM }
+        : null,
+      this.loadModels,
+    );
+    this.root.add(this.favorsView.root);
+    if (this.screensOption === undefined)
+      this.favorsUi = new HubFavorsUi(hubFavorTexts.ui);
+    this.props.bonusTrack = this.favors.isDone('walc');
+    this.refreshFavorTargets();
+    await this.favorsView.refresh();
+  }
+
+  private fillMapFavors(): void {
+    const { favors } = this;
+    if (!favors) return;
+    const { ui } = hubFavorTexts;
+    this.hubMap?.setFavors?.({
+      title: ui.list,
+      empty: ui.empty,
+      summary: `${ui.done} ${favors.finished.length}/${hubFavorTexts.favors.length}`,
+      items: favors.notes().map(({ title, note, target, waits }) => ({
+        title,
+        note: waits ? `${note} ${ui[waits]}` : note,
+        at:
+          ('npc' in target
+            ? this.npcTargets.find(({ id }) => id === target.npc)
+            : this.layout.favors?.spots.find(({ id }) => id === target.spot)
+          )?.focus.position ?? null,
+      })),
+    });
+  }
+
+  /** Cele wskazania: punkty bieżących kroków (przed rekwizytami) i ślady z tekstem. */
+  private refreshFavorTargets(): void {
+    const { favors } = this;
+    const places = this.layout.favors;
+    if (!favors || !places) return;
+    const labels = this.props.texts.labels;
+    this.favorTargets = [
+      ...favors.spots().flatMap(({ id, label }) => {
+        const spot = places.spots.find((s) => s.id === id);
+        return spot
+          ? [{ id: `favor:${id}`, focus: spot.focus, label, spot: id }]
+          : [];
+      }),
+      ...places.traces.flatMap(({ favor, step, focus }) =>
+        focus &&
+        (step === undefined
+          ? favors.isDone(favor)
+          : favors.stepOf(favor) >= step)
+          ? [{ id: `trace:${favor}`, focus, label: labels.look, trace: favor }]
+          : [],
+      ),
+    ];
+    this.favorTargetIds = new Set(this.favorTargets.map(({ id }) => id));
+  }
+
+  private useFavorTarget(target: FavorTarget): boolean {
+    if (!this.favors) return false;
+    this.endTalk();
+    this.arrivalPending = false;
+    if (target.trace) {
+      this.sayTrace(target.trace);
+      return true;
+    }
+    const line = this.favors.useSpot(target.spot!);
+    if (!line) return false;
+    // Najpierw szafa: jej tytuł utworu ustępuje kwestii sprawy.
+    if (line.phase && target.spot === JUKEBOX_FAVOR_SPOT) {
+      this.props.bonusTrack = true;
+      const jukebox = this.layout.props?.find((p) => p.kind === 'jukebox');
+      if (jukebox)
+        this.props.playTrack(
+          jukebox.id,
+          this.props.texts.jukebox.tracks.length,
+        );
+    }
+    this.chatter.say({
+      conversation: target.id,
+      npc: line.name!,
+      text: line.text,
+    });
+    this.advanceFavor(line);
+    return true;
+  }
+
+  private sayTrace(favor: string): void {
+    const trace = hubFavorTexts.favors.find((f) => f.id === favor)?.trace;
+    if (!trace) return;
+    const turn = this.traceTurns.get(favor) ?? 0;
+    this.traceTurns.set(favor, turn + 1);
+    this.chatter.say({
+      conversation: `trace:${favor}`,
+      npc: trace.name,
+      text: trace.lines[turn % trace.lines.length]!,
+    });
+    if (favor === BELL_FAVOR) {
+      const focus = this.favorTargets.find((t) => t.trace === favor)?.focus;
+      if (focus)
+        this.ctx.bus.emit('hub_toy', { kind: 'bell', point: focus.position });
+    }
+  }
+
+  /** Zamknięty krok: karta z notatką, model, cele wskazania i zapis. */
+  private advanceFavor(line: HubFavorLine): void {
+    if (!line.phase || !this.favors) return;
+    const note = this.favors.notes().find(({ id }) => id === line.favor);
+    const def = hubFavorTexts.favors.find(({ id }) => id === line.favor)!;
+    this.ctx.bus.emit('hub_favor', {
+      id: line.favor,
+      step: this.favors.stepOf(line.favor),
+      phase: line.phase,
+    });
+    this.favorsUi?.announce(
+      def.title,
+      note?.note ?? null,
+      this.ctx.tuning.hub.favorCardS,
+    );
+    this.refreshFavorTargets();
+    void this.favorsView?.refresh();
+    if (!this.favorsSaved || !this.metaStore) return;
+    this.meta.setHubFavor(line.favor, this.favors.stepOf(line.favor));
+    void saveMetaManager(this.metaStore, this.meta).catch((error) =>
+      console.error('Zapis spraw kryjówki', error),
+    );
+  }
+
   private spawnLook(): { yaw: number; pitch: number } | null {
     const deg = this.layout.playerSpawnYawDeg;
     return deg === undefined ? null : { yaw: (deg * Math.PI) / 180, pitch: 0 };
@@ -872,7 +1268,11 @@ export class HubScene implements Scene {
       state.pitch,
       t.interactRangeM,
       t.focusPaddingM,
-      cat ? [...props, { id: 'cat', focus: cat }] : props,
+      [
+        ...this.favorTargets,
+        ...props,
+        ...(cat ? [{ id: 'cat', focus: cat }] : []),
+      ],
       ({ distanceM }) =>
         this.world.castRay(
           (ray ??= new this.rapier.Ray(eye, direction)),
@@ -884,6 +1284,7 @@ export class HubScene implements Scene {
           undefined,
           occluder,
         ) !== null,
+      this.favorTargetIds,
     );
     return target?.kind === 'prop' && target.id === 'cat' && cat
       ? { kind: 'cat', id: 'cat' }
@@ -979,11 +1380,29 @@ export class HubScene implements Scene {
     );
   }
 
+  private propKind(id: string): HubPropDef['kind'] | null {
+    return this.layout.props?.find((p) => p.id === id)?.kind ?? null;
+  }
+
+  private propLabel(id: string): string | null {
+    const def = this.layout.props?.find((p) => p.id === id);
+    if (def?.kind === 'chronicle' && this.chronicleUnread())
+      return hubChronicle.ui.labelNew;
+    return def?.label ?? null;
+  }
+
   private useProp(id: string): boolean {
     if (this.stations.opened || this.cutaway.active) return false;
+    const favor = this.favorTargets.find((t) => t.id === id);
+    if (favor) return this.useFavorTarget(favor);
     const def = this.layout.props?.find((p) => p.id === id);
-    if (def?.kind === 'seat') return this.toggleSeat(id);
+    if (def?.kind === 'seat' || def?.kind === 'arcade')
+      return this.toggleSeat(id);
     if (def?.kind === 'klaser') return this.openKlaserBook();
+    if (def?.kind === 'chronicle') return this.openChronicleBook();
+    if (def?.kind === 'bed') return this.sleep();
+    if (def?.kind === 'look') return this.look(id);
+    if (def && isHubToy(def.kind)) return this.play(def);
     return this.props.use(
       id,
       this.player.getState().yaw,
@@ -991,9 +1410,9 @@ export class HubScene implements Scene {
     );
   }
 
-  private openKlaserBook(): boolean {
+  private canOpenBook(): boolean {
     if (
-      this.klaser ||
+      this.book ||
       this.seat ||
       this.talk !== null ||
       this.hubMap?.isOpen === true ||
@@ -1002,16 +1421,198 @@ export class HubScene implements Scene {
       return false;
     this.endTalk();
     this.chatter.interrupt();
+    return true;
+  }
+
+  /** Nieprzeczytane kartki albo dopiski w kronice. */
+  private chronicleUnread(): boolean {
+    return (
+      chronicleSize(this.chronicle) >
+      (this.meta.state.hubRecords?.chronicle ?? 0)
+    );
+  }
+
+  private openChronicleBook(): boolean {
+    if (!this.canOpenBook()) return false;
+    const handle = openChronicle({
+      pages: this.chronicle,
+      onClose: () => {
+        if (this.book === handle) this.book = null;
+        this.discardInteractAfterClose = true;
+      },
+    });
+    this.book = handle;
+    if (this.chronicleUnread()) {
+      this.meta.setHubRecord('chronicle', chronicleSize(this.chronicle));
+      this.saveHubRecords();
+    }
+    return true;
+  }
+
+  private openKlaserBook(): boolean {
+    if (!this.canOpenBook()) return false;
     const handle = openKlaser({
       state: () => ({ fragments: this.meta.state.legendFragments ?? {} }),
       onClose: () => {
-        if (this.klaser === handle) this.klaser = null;
+        if (this.book === handle) this.book = null;
         // Zamknięcie Esc nie może od razu wywołać kolejnego E z tej samej klatki.
         this.discardInteractAfterClose = true;
       },
     });
-    this.klaser = handle;
+    this.book = handle;
     return true;
+  }
+
+  /** Rekwizyt do obejrzenia: kolejna kwestia w dymku, podpisana nazwą przedmiotu. */
+  private look(id: string): boolean {
+    const seen = this.looks.next(id);
+    if (!seen || this.talk !== null) return false;
+    this.arrivalPending = false;
+    this.chatter.say({ conversation: id, npc: seen.name, text: seen.text });
+    return true;
+  }
+
+  private stepToys(dt: number): void {
+    const event = this.toys?.step(dt, this.player.getState().position);
+    const t = this.ctx.tuning.hub;
+    this.speakPuppet();
+    this.speakRide();
+    // Widownia ma pierwszeństwo przed rozmową, która akurat chciałaby się zacząć.
+    if (event === 'puppetsEnd' || event === 'rideEnd') this.chatter.interrupt();
+    if (event) this.saveKnives();
+    if (
+      event &&
+      (event === 'billiardClear' ||
+        event === 'knifeRecord' ||
+        event === 'puppetsEnd' ||
+        event === 'rideEnd' ||
+        this.toyRng.next() < t.toyCommentChance)
+    )
+      this.commentEvent(
+        event,
+        t.toyCommentRadiusM,
+        this.player.getState().position,
+      );
+  }
+
+  /** Kwestia z teatrzyku trafia do dymka, chyba że gracz akurat z kimś rozmawia. */
+  private speakPuppet(): void {
+    const line = this.toys?.takeLine();
+    if (!line || this.talk !== null || line.move === 'hush') return;
+    this.chatter.say({
+      conversation: 'puppets',
+      npc: hubPuppets.names[line.who],
+      text: line.text,
+    });
+  }
+
+  /** Zapowiedź przystanku z głośnika w wagonie Tea. */
+  private speakRide(): void {
+    const text = this.toys?.takeAnnouncement();
+    if (!text || this.talk !== null) return;
+    this.chatter.say({ conversation: 'ride', npc: hubRide.speaker, text });
+  }
+
+  /** Rekord noży zapisuje się od razu po serii. */
+  private saveKnives(): void {
+    const best = this.toys?.knives?.best ?? 0;
+    if (best <= (this.meta.state.hubRecords?.knives ?? 0)) return;
+    this.meta.setHubRecord('knives', best);
+    this.saveHubRecords();
+  }
+
+  private saveHubRecords(): void {
+    if (!this.metaStore) return;
+    void saveMetaManager(this.metaStore, this.meta).catch((error) =>
+      console.error('Zapis rekordów kryjówki', error),
+    );
+  }
+
+  private toyAim(kind: HubPropDef['kind']): HubToyAim {
+    const { yaw, pitch } = this.player.getState();
+    return { kind, eye: this.eyePosition(), yaw, pitch };
+  }
+
+  private play(def: HubPropDef): boolean {
+    const aim = this.toyAim(def.kind);
+    if (!this.toys?.use(def, aim)) {
+      if (def.kind !== 'knives' || this.toys?.knives?.behindLine(aim.eye))
+        return false;
+      const { speaker, tooClose } = this.props.texts.knives;
+      if (this.talk === null)
+        this.chatter.say({
+          conversation: def.id,
+          npc: speaker,
+          text: tooClose,
+        });
+      return true;
+    }
+    this.arrivalPending = false;
+    const t = this.ctx.tuning.hub;
+    if (def.kind === 'puppets') this.speakPuppet();
+    if (def.kind === 'ride') this.speakRide();
+    if (
+      def.kind === 'billiard' ||
+      def.kind === 'knives' ||
+      def.kind === 'puppets' ||
+      def.kind === 'ride'
+    )
+      return true;
+    const kind = def.kind === 'boats' ? 'boat' : 'guitar';
+    const answered =
+      this.toyRng.next() < t.toyCommentChance &&
+      this.commentEvent(
+        kind,
+        t.toyCommentRadiusM,
+        this.player.getState().position,
+      );
+    if (kind === 'boat' && !answered && this.talk === null)
+      this.chatter.say({
+        conversation: def.id,
+        npc: this.props.texts.boats.speaker,
+        text: this.toyRng.pick(this.props.texts.boats.lines),
+      });
+    return true;
+  }
+
+  /** Drzemka: ekran gaśnie, a stacja wczytuje się o następnej porze. */
+  private sleep(): boolean {
+    if (
+      this.napS !== null ||
+      this.seat ||
+      this.talk !== null ||
+      this.hubMap?.isOpen === true ||
+      this.pendingSaves > 0
+    )
+      return false;
+    this.endTalk();
+    this.chatter.interrupt();
+    this.napS = 0;
+    this.shiftUi?.setNapText(this.props.texts.bed.line);
+    return true;
+  }
+
+  private stepNap(dt: number): void {
+    this.napS! += dt;
+    if (this.napS! < this.ctx.tuning.hub.napFadeS || this.napDone) return;
+    this.napDone = true;
+    this.naps.add();
+    const query = new URLSearchParams(this.params);
+    query.set('scene', 'hub');
+    const override = query.get('shift');
+    if (override !== null && isHubShift(override))
+      query.set(
+        'shift',
+        HUB_SHIFTS[(HUB_SHIFTS.indexOf(override) + 1) % HUB_SHIFTS.length]!,
+      );
+    this.navigate(`?${query}`);
+  }
+
+  /** Pora stacji: `?shift=` w debugu, poza tym liczba powrotów i drzemek. */
+  private currentShift(): HubShift {
+    const override = this.ctx.commands ? this.params.get('shift') : null;
+    if (override !== null && isHubShift(override)) return override;
+    return hubShiftFor(this.meta.state, this.naps.count());
   }
 
   private toggleSeat(id: string): boolean {
@@ -1045,6 +1646,93 @@ export class HubScene implements Scene {
     return true;
   }
 
+  /** Ktoś w pobliżu odzywa się, gdy gracz przeszedł przez bramkę albo dłużej leży pod niebem. */
+  private stepRemarks(dt: number): void {
+    const t = this.ctx.tuning.hub;
+    const player = this.player.getState().position;
+    const passes = this.turnstiles?.passes ?? 0;
+    this.turnstiles?.step(dt, player);
+    if (
+      (this.turnstiles?.passes ?? 0) > passes &&
+      this.toyRng.next() < t.gateCommentChance
+    )
+      this.commentEvent('gate', t.toyCommentRadiusM, player);
+    const before = this.starsS;
+    this.starsS = this.seat?.id === 'seat_stars' ? before + dt : 0;
+    if (before < t.starsCommentS && this.starsS >= t.starsCommentS)
+      this.commentEvent('stars', t.starsCommentRadiusM, player);
+  }
+
+  /** Bramki stoją tam, gdzie ich słupki w układzie; bez bramy w układzie nie ma licznika. */
+  private buildTurnstiles(completed: ReadonlySet<string>): void {
+    const decor = this.layout.decor ?? [];
+    const gantry = decor.find(({ model }) => model === 'kz_entry_gantry');
+    if (!gantry) return;
+    const { tuning, bus } = this.ctx;
+    const { runs } = this.meta.state.stats;
+    const { start, returned } = this.props.texts.turnstiles;
+    this.turnstiles = new HubTurnstiles(
+      decor
+        .filter(({ model }) => model === 'kz_entry_pedestal')
+        .map(({ position }) => position),
+      tuning.hub,
+      bus,
+    );
+    this.turnstilesView = new HubTurnstilesView(
+      this.turnstiles,
+      gantry.position,
+      {
+        out: start.out + runs,
+        back:
+          start.back +
+          runs +
+          returned
+            .filter(({ after }) => completed.has(after))
+            .reduce((sum, { count }) => sum + count, 0),
+      },
+      this.props.texts.turnstiles,
+      tuning.hub,
+    );
+    this.root.add(this.turnstilesView.root);
+  }
+
+  private get atArcade(): boolean {
+    return this.seat?.kind === 'arcade';
+  }
+
+  /** Automat Bajta: ruch przód/tył zmienia tor, skok zaczyna bieg. */
+  private stepArcade(dt: number, input: InputSnapshot, mapOpen: boolean): void {
+    const { tuning } = this.ctx;
+    const y = input.gamepad?.move.y ?? 0;
+    const tilt = Math.abs(y) > 0.5 ? Math.sign(y) : 0;
+    const flick = tilt !== this.arcadeTilt ? tilt : 0;
+    this.arcadeTilt = tilt;
+    const outcome = this.toys?.stepArcade(
+      dt,
+      this.atArcade && !mapOpen
+        ? {
+            up: input.pressed.has('moveForward') || flick > 0,
+            down: input.pressed.has('moveBack') || flick < 0,
+            start: input.pressed.has('jump'),
+          }
+        : null,
+    );
+    if (!outcome) return;
+    if (outcome === 'arcadeRecord') {
+      this.meta.setHubRecord('arcade', this.toys!.arcade!.best);
+      this.saveHubRecords();
+    }
+    if (
+      outcome === 'arcadeRecord' ||
+      this.toyRng.next() < tuning.hub.toyCommentChance
+    )
+      this.commentEvent(
+        outcome,
+        tuning.hub.toyCommentRadiusM,
+        this.player.getState().position,
+      );
+  }
+
   /** Siedząc, gracz nie rusza się, a obrót głowy jest ograniczony do zakresu wokół kierunku siedziska. */
   private seatedInput(input: InputSnapshot, dt: number): InputSnapshot {
     const sit = this.seat!.sit!;
@@ -1057,7 +1745,21 @@ export class HubScene implements Scene {
     const center = (sit.yawDeg * Math.PI) / 180;
     const nearest =
       center + Math.round((state.yaw - center) / (2 * Math.PI)) * 2 * Math.PI;
-    if (this.seatBlend >= 1) {
+    const locked = this.atArcade;
+    // Przy automacie wzrok trzyma się ekranu: na wysokości oczu, na wprost.
+    // Leżak podnosi wzrok przy siadaniu, potem głowa jest wolna.
+    const raised =
+      sit.pitchDeg !== undefined && this.seatBlend < 1
+        ? (sit.pitchDeg * Math.PI) / 180
+        : null;
+    const aim = locked ? 0 : raised;
+    const pitch =
+      aim === null
+        ? null
+        : aim +
+          (state.pitch - aim) *
+            Math.exp(-dt / Math.max(1e-3, t.sitBlendS / (locked ? 3 : 6)));
+    if (this.seatBlend >= 1 && !locked) {
       const limit = (t.sitYawLimitDeg * Math.PI) / 180;
       yaw = Math.max(nearest - limit, Math.min(nearest + limit, yaw));
     } else
@@ -1069,14 +1771,22 @@ export class HubScene implements Scene {
       released: EMPTY_ACTIONS,
       lookDelta: {
         x: !pad && this.lookScale > 0 ? (state.yaw - yaw) / this.lookScale : 0,
-        y: input.lookDelta.y,
+        y:
+          pitch === null
+            ? input.lookDelta.y
+            : !pad && this.lookScale > 0
+              ? (state.pitch - pitch) / this.lookScale
+              : 0,
       },
       ...(pad
         ? {
             gamepad: {
               ...pad,
               move: { x: 0, y: 0 },
-              look: { x: (state.yaw - yaw) / SIM_DT, y: pad.look.y },
+              look: {
+                x: (state.yaw - yaw) / SIM_DT,
+                y: pitch === null ? pad.look.y : (state.pitch - pitch) / SIM_DT,
+              },
             },
           }
         : {}),
@@ -1087,7 +1797,17 @@ export class HubScene implements Scene {
     id: string,
     kind: 'jukebox' | 'noodles' | 'radio' | 'bag',
   ): void {
-    if (kind === 'bag') return;
+    if (kind === 'bag') {
+      // Pierwsze uderzenie w worek z opaską: kartka od Zofii.
+      if (
+        this.favors?.isDone(BAG_FAVOR) &&
+        !this.traceTurns.has(BAG_FAVOR) &&
+        !this.talk &&
+        !this.chatter.line
+      )
+        this.sayTrace(BAG_FAVOR);
+      return;
+    }
     this.endTalk();
     // First-use arrival must not replace a prop's explicit message.
     this.arrivalPending = false;
@@ -1097,7 +1817,7 @@ export class HubScene implements Scene {
       this.chatter.say({
         conversation: id,
         npc: this.props.texts.jukebox.speaker,
-        text: this.props.texts.jukebox.tracks[track]!,
+        text: this.props.trackName(id),
       });
     } else if (kind === 'noodles') {
       this.startCutaway('noodles');
@@ -1123,9 +1843,16 @@ export class HubScene implements Scene {
 
   /** Pokazuje kolejną kwestię NPC (E przy spojrzeniu albo `hub talk`, które nie wymaga bliskości); `null`, gdy brak tekstów NPC. */
   private talkTo(id: string, anywhere = false): NpcLine | null {
-    const line = this.arrival?.react(id) ?? this.dialogue.talk(id);
-    if (!line) return null;
     const offer = this.meta.acceptContract(id, this.campaignCompleted());
+    const reaction = this.arrival?.react(id);
+    // Kolejność: powitanie po misji, zlecenie, drobna sprawa, zwykła kwestia.
+    const favor = reaction || offer ? null : (this.favors?.talk(id) ?? null);
+    const line = reaction ?? this.dialogue.talk(id);
+    if (!line) return null;
+    if (favor) {
+      line.line = favor.text;
+      this.advanceFavor(favor);
+    }
     if (offer) {
       line.line = offer;
       void saveMetaManager(this.metaStore!, this.meta).catch((error) =>
@@ -1145,6 +1872,8 @@ export class HubScene implements Scene {
       ),
       anywhere,
     };
+    // Zlecenie i wieść o misji budzą śpiącego; zwykłe zagadnięcie go nie rusza.
+    if ((offer || reaction) && state) state.awake = true;
     this.ctx.bus.emit('hub_npc_talk', { npc: id, text: line.line });
     this.dialogUi?.show(line);
     return line;
@@ -1184,7 +1913,7 @@ export class HubScene implements Scene {
 
   /** Odprawa misji albo nakładka wyboru nagrody: ruch, powitanie i ujęcia czekają jak przy stacji. */
   private isDebriefOpen(): boolean {
-    if (this.rewardChoice !== null || this.klaser !== null) return true;
+    if (this.rewardChoice !== null || this.book !== null) return true;
     if (this.options.debriefOpen) return this.options.debriefOpen();
     return (
       typeof document !== 'undefined' &&
@@ -1213,8 +1942,58 @@ export class HubScene implements Scene {
     this.greetings.mark(this.arrival.state.key);
   }
 
-  /** Po powrocie prądu najbliższy mieszkaniec z komentarzem mówi kwestię (o ile nic innego nie trwa). */
-  private commentPowerDip(player: Vec3): void {
+  /** Po zdarzeniu na stacji najbliższy mieszkaniec z komentarzem mówi kwestię (o ile nic innego nie trwa). */
+  /** Rozładowane skrzynki zatrzymują gracza; kolizja czeka, aż zejdzie z ich miejsca. */
+  private stepFerryStack(player: Vec3): void {
+    const standing = this.ferry?.delivered ?? false;
+    if (standing === (this.ferryStack !== null)) return;
+    if (!standing) {
+      this.world.removeCollider(this.ferryStack!, false);
+      this.ferryStack = null;
+      return;
+    }
+    const { position, size } = FERRY_STACK;
+    const clear = this.ctx.tuning.player.capsuleRadius * 1.5;
+    if (
+      Math.abs(player.x - position.x) < size.x / 2 + clear &&
+      Math.abs(player.z - position.z) < size.z / 2 + clear
+    )
+      return;
+    this.ferryStack = this.world.createCollider(
+      blockCollider(
+        this.rapier.ColliderDesc,
+        size,
+        position,
+        blockQuaternion(),
+      ),
+    );
+  }
+
+  /** Wieczorem Jarek siedzi z gitarą na scenie baru; o innych porach koncertu nie ma. */
+  private async buildConcert(): Promise<void> {
+    const { ctx } = this;
+    const player = this.npcStates.find(({ def }) => def.id === CONCERT_NPC);
+    if (this.shift !== 'evening' || this.layout.id !== 'hideout' || !player)
+      return;
+    const { x, y, z } = player.position;
+    this.concert = new HubConcert(
+      { x, y: y + 1, z },
+      songDurationS(concertSong),
+      ctx.tuning.hub,
+      ctx.rng.fork('hub-concert'),
+      ctx.bus,
+    );
+    if (this.loadModels)
+      this.musician =
+        (await this.npcs?.giveGuitar(CONCERT_NPC, 60 / concertSong.bpm)) ??
+        null;
+  }
+
+  private commentEvent(
+    kind: HubEventKind,
+    radiusM: number,
+    player: Vec3,
+  ): boolean {
     const blocked =
       this.talk !== null ||
       this.chatter.line !== null ||
@@ -1222,19 +2001,22 @@ export class HubScene implements Scene {
       this.stations.opened !== null ||
       this.hubMap?.isOpen === true;
     const comment = pickDipComment(
-      this.hubEvents.powerDip,
-      this.npcStates.map(({ def, position }) => ({ id: def.id, position })),
+      this.hubEvents[kind],
+      this.npcStates
+        .filter(({ def }) => !def.asleep)
+        .map(({ def, position }) => ({ id: def.id, position })),
       player,
-      this.ctx.tuning.hub.powerDipCommentRadiusM,
+      radiusM,
       this.dipRng,
       blocked,
     );
-    if (comment)
-      this.chatter.say({
-        conversation: 'power_dip',
-        npc: comment.npc,
-        text: comment.text,
-      });
+    if (!comment) return false;
+    this.chatter.say({
+      conversation: kind,
+      npc: comment.npc,
+      text: comment.text,
+    });
+    return true;
   }
 
   /** Dymek znika po `npcLineS` s albo gdy gracz odejdzie od NPC. */
@@ -1268,6 +2050,11 @@ export class HubScene implements Scene {
     this.previous = this.player.getState();
     // Nakładka otwarta: ruch gracza zatrzymany (jak ekran sklepu w RunScene).
     if (this.stations.opened || this.isDebriefOpen() || !(dt > 0)) return;
+    if (this.napS !== null) {
+      this.stepNap(dt);
+      return;
+    }
+    this.shiftAgeS += dt;
     const playing = this.cutaway.active;
     if (playing && input.pressed.has(HUB_INTERACT_ACTION)) this.cutaway.skip();
     this.cutaway.step(dt);
@@ -1282,15 +2069,19 @@ export class HubScene implements Scene {
     )
       this.fppView.inspect();
     this.props.step(dt);
+    this.stepToys(dt);
     const seated = this.seat !== null;
     const stick = input.gamepad?.move;
     if (
       seated &&
+      !this.atArcade &&
       (stick?.x ||
         stick?.y ||
         SEAT_MOVE_ACTIONS.some((a) => input.pressed.has(a)))
     )
       this.stand();
+    this.stepArcade(dt, input, mapOpen);
+    this.stepRemarks(dt);
     this.previousSeatBlend = this.seatBlend;
     const blendStep = dt / Math.max(1e-3, this.ctx.tuning.hub.sitBlendS);
     this.seatBlend = Math.max(
@@ -1305,7 +2096,7 @@ export class HubScene implements Scene {
       state.step(
         dt,
         player,
-        this.talk?.line.id === state.def.id,
+        this.talk?.line.id === state.def.id || this.chatter.holds(state.def.id),
         this.ctx.tuning.player.capsuleRadius,
         this.chatter.line?.npc === state.def.id,
         this.talk?.line.id === state.def.id
@@ -1322,9 +2113,36 @@ export class HubScene implements Scene {
       entry.translation.z = entry.state.position.z;
       entry.body.setNextKinematicTranslation(entry.translation);
     }
-    this.soundscape?.step(dt, player);
+    if (
+      this.soundscape?.step(dt, player) &&
+      this.dipRng.chance(this.ctx.tuning.hub.trainCommentChance)
+    )
+      this.commentEvent(
+        'trainPass',
+        this.ctx.tuning.hub.trainCommentRadiusM,
+        player,
+      );
     this.ambience?.step(dt);
-    if (this.powerDip.step(dt)) this.commentPowerDip(player);
+    const { powerDipCommentRadiusM, nightTrainCommentRadiusM } =
+      this.ctx.tuning.hub;
+    if (this.powerDip.step(dt))
+      this.commentEvent('powerDip', powerDipCommentRadiusM, player);
+    if (this.nightTrain?.step(dt))
+      this.commentEvent('nightTrain', nightTrainCommentRadiusM, player);
+    if (this.ferry?.step(dt))
+      this.commentEvent(
+        'ferry',
+        this.ctx.tuning.hub.ferryCommentRadiusM,
+        player,
+      );
+    this.stepFerryStack(player);
+    const concert = this.concert?.step(dt, player);
+    if (concert)
+      this.commentEvent(
+        concert === 'start' ? 'concertStart' : 'concertEnd',
+        this.ctx.tuning.hub.concertCommentRadiusM,
+        player,
+      );
     if (!playing)
       this.player.step(
         dt,
@@ -1364,7 +2182,10 @@ export class HubScene implements Scene {
     this.chatter.step(
       dt,
       this.player.getState().position,
-      this.stations.opened !== null || this.talk !== null,
+      // Rozmowy z sali nie zasłaniają ekranu; po biegu ktoś może skomentować wynik.
+      this.stations.opened !== null ||
+        this.talk !== null ||
+        (this.atArcade && this.toys?.arcade?.phase !== 'over'),
     );
     this.tickArrival(dt);
   }
@@ -1450,6 +2271,10 @@ export class HubScene implements Scene {
       kind === 'cat' ? catState(time, settings.catPhases) : undefined,
     );
     const mapOpen = this.hubMap?.isOpen === true;
+    if (mapOpen !== this.mapWasOpen) {
+      this.mapWasOpen = mapOpen;
+      if (mapOpen) this.fillMapFavors();
+    }
     if (mapOpen) {
       const state = this.player.getState();
       this.hubMap?.update(state.position, state.yaw);
@@ -1457,8 +2282,15 @@ export class HubScene implements Scene {
     const target = this.seat || kind ? null : this.focusedTarget();
     if (this.seat) {
       this.prompt?.update(
-        this.props.texts.labels.stand,
-        this.stations.opened !== null || mapOpen || this.klaser !== null,
+        this.atArcade
+          ? this.props.texts.labels.leaveArcade
+          : this.props.texts.labels.stand,
+        this.stations.opened !== null ||
+          mapOpen ||
+          this.book !== null ||
+          this.toys?.arcade?.phase === 'play',
+        undefined,
+        this.atArcade,
       );
     } else if (target?.kind === 'npc') {
       const name =
@@ -1470,39 +2302,85 @@ export class HubScene implements Scene {
         this.stations.opened !== null ||
           this.talk !== null ||
           mapOpen ||
-          this.klaser !== null,
+          this.book !== null,
         name,
       );
     } else if (target?.kind === 'prop' || target?.kind === 'cat') {
       this.prompt?.update(
         target.kind === 'cat'
           ? this.props.texts.labels.petCat
-          : (this.layout.props?.find((p) => p.id === target.id)?.label ?? null),
-        this.stations.opened !== null || mapOpen || this.klaser !== null,
+          : (this.favorTargets.find((t) => t.id === target.id)?.label ??
+              this.propLabel(target.id)),
+        this.stations.opened !== null ||
+          mapOpen ||
+          this.book !== null ||
+          // W czasie sztuki nic nie zasłania sceny.
+          (this.toys?.puppets?.playing === true &&
+            this.propKind(target.id) === 'puppets') ||
+          (this.toys?.ride?.active === true &&
+            (this.propKind(target.id) === 'ride' ||
+              target.id === 'look_panorama')),
       );
     } else
       this.prompt?.update(
         this.layout.stations.find(
           ({ id }) => target?.kind === 'station' && id === target.id,
         )?.label ?? null,
-        this.stations.opened !== null || mapOpen || this.klaser !== null,
+        this.stations.opened !== null || mapOpen || this.book !== null,
       );
     this.warmth?.update(
       this.props.warmthLeft,
       this.ctx.tuning.hub.noodlesWarmthS,
     );
     const power = this.powerDip.level(loadSettings().flashes);
-    setPowerLevel(power);
+    setPowerLevel(
+      power *
+        trainLampLevel(
+          this.soundscape?.trainProgress ?? null,
+          this.ctx.tuning.hub,
+          loadSettings().flashes,
+        ),
+    );
     this.ctx.audio?.setPowerLevel(power);
     this.decor?.update(frameDt);
+    this.nightTrainView?.update(alpha);
+    this.ferryView?.update(alpha, frameDt);
+    this.turnstilesView?.update(alpha);
+    this.starsView?.update(frameDt ?? 0);
     this.propView?.update(frameDt);
+    const aimed =
+      target?.kind === 'prop'
+        ? this.layout.props?.find((p) => p.id === target.id)?.kind
+        : undefined;
+    this.toys?.update(
+      alpha,
+      frameDt,
+      this.player.getState().position,
+      aimed ? this.toyAim(aimed) : null,
+      this.ctx.camera?.quaternion ?? null,
+    );
+    this.favorsView?.update(frameDt);
+    this.favorsUi?.update(frameDt, mapOpen);
     this.chatterUi?.update(this.chatter.line);
+    this.shiftUi?.update(
+      this.shiftAgeS > this.ctx.tuning.hub.shiftCaptionDelayS &&
+        this.shiftAgeS <
+          this.ctx.tuning.hub.shiftCaptionDelayS +
+            this.ctx.tuning.hub.shiftCaptionS,
+      this.napS === null ? 0 : this.napS / this.ctx.tuning.hub.napFadeS,
+    );
+    const songS = this.concert?.ageS ?? null;
+    this.soundscape?.setConcert(songS === null ? 0 : 1);
+    if (this.musician) {
+      this.musician.songS = songS;
+      this.musician.singing = songS !== null && isHumming(this.hums, songS);
+    }
     this.npcs?.render(
       alpha,
       frameDt,
       this.ctx.camera?.position ?? this.player.getState().position,
       this.talk?.line.id ?? this.chatter.line?.npc ?? null,
-      this.arrival ? this.isArrivalPending : null,
+      this.isWaiting,
       meal?.phase === 'serve' || meal?.phase === 'take' ? meal.progress : null,
     );
     if (this.body) {
@@ -1537,6 +2415,10 @@ export class HubScene implements Scene {
       this.body?.bone('DEF-handR'),
       push,
       this.npcs?.servingHand,
+    );
+    this.propView?.cull(
+      this.ctx.camera?.position ?? this.player.getState().position,
+      this.ctx.tuning.hub.propCullM,
     );
     this.lights.sync();
     this.atmosphere?.sync(frameDt);
@@ -1599,7 +2481,8 @@ export class HubScene implements Scene {
       camera.updateProjectionMatrix();
     }
     camera.updateMatrixWorld();
-    this.npcs?.cull(camera);
+    this.roomView?.cull(camera);
+    this.npcs?.cull(camera, (point) => this.roomView?.hides(point) ?? false);
     this.soundscape?.render(alpha, this.stations.opened !== null);
     this.dressing?.render(frameDt, camera);
     const velocity = playerState.velocity;
@@ -1626,7 +2509,12 @@ export class HubScene implements Scene {
         kind: this.cutaway.kind,
         t: this.cutaway.t(1),
       };
+    if (name === 'hubNpcHeads') return this.npcs?.heads() ?? [];
     if (name === 'horizon') return this.atmosphere?.horizon();
+    if (name === 'hubFavors')
+      return this.favors
+        ? { ...this.favorNotes(), spots: this.favors.spots() }
+        : null;
     if (name === 'hubFauna') return this.fauna?.runtime.query();
     if (name === 'hubKidsCat') return this.kidsCat?.query() ?? null;
     if (name === 'cutawayDebug') {
@@ -1684,6 +2572,39 @@ export class HubScene implements Scene {
     switch (name) {
       case 'hubNpcVisible':
         return this.npcs?.visibleCount ?? 0;
+      case 'hubEvent':
+        // Wydarzenie bieżącej pory: koncert, drezyna albo łódź.
+        return this.concert?.playing
+          ? 'concert'
+          : this.nightTrain?.active
+            ? 'nightTrain'
+            : this.ferry?.active
+              ? 'ferry'
+              : null;
+      case 'hubPuppets':
+        return {
+          play: this.toys?.puppets?.play.id ?? null,
+          line: this.toys?.puppets?.line ?? null,
+        };
+      case 'hubRide':
+        return {
+          active: this.toys?.ride?.active ?? false,
+          speed: this.toys?.ride?.speed ?? 0,
+        };
+      case 'hubTurnstiles':
+        return this.turnstiles?.passes ?? null;
+      case 'hubArcade': {
+        const game = this.toys?.arcade;
+        return (
+          game && { phase: game.phase, score: game.score, lane: game.lane }
+        );
+      }
+      case 'hubBilliard':
+        return this.toys?.billiard?.balls.map(({ x, z }) => [x, z]) ?? null;
+      case 'hubKnives':
+        return (this.toys?.knives?.landed ?? []).length;
+      case 'hubShift':
+        return this.shift;
       case 'hubProps':
         return this.props.snapshot;
       case 'hubPower':
@@ -1825,6 +2746,18 @@ export class HubScene implements Scene {
       }
       return 'cutaway noodles|cat|skip';
     });
+    register(
+      'hub favor',
+      'hub favor <id> <krok> — ustaw postęp drobnej sprawy (bez zapisu do końca wizyty)',
+      ([id, step]) => {
+        if (!id || !this.favors?.set(id, Number(step ?? 0)))
+          return `Sprawy: ${hubFavorTexts.favors.map((f) => f.id).join(', ')}`;
+        this.props.bonusTrack = this.favors.isDone('walc');
+        this.refreshFavorTargets();
+        void this.favorsView?.refresh();
+        return `${id}: ${this.favors.stepOf(id)}`;
+      },
+    );
     register('hub use', 'hub use <propId>', (args) => {
       if (args.length !== 1 || !args[0]) return 'hub use <propId>';
       return String(this.useProp(args[0]));
@@ -1935,17 +2868,18 @@ export class HubScene implements Scene {
     );
     register(
       'hub tp',
-      'hub tp <x> <z> [yawDeg] [pitchDeg] — teleport gracza (yaw 0 = patrzy w −Z)',
+      'hub tp <x> <z> [yawDeg] [pitchDeg] [y] — teleport gracza (yaw 0 = patrzy w −Z, y = poziom podłogi)',
       (args) => {
-        const [x, z, yaw = 0, pitch = 0] = args.map(Number);
+        const [x, z, yaw = 0, pitch = 0, y = 0] = args.map(Number);
         if (
           args.length < 2 ||
-          args.length > 4 ||
-          [x, z, yaw, pitch].some((value) => !Number.isFinite(value))
+          args.length > 5 ||
+          [x, z, yaw, pitch, y].some((value) => !Number.isFinite(value))
         )
-          return 'Użycie: hub tp <x> <z> [yawDeg] [pitchDeg]';
+          return 'Użycie: hub tp <x> <z> [yawDeg] [pitchDeg] [y]';
         this.stand(true);
-        this.player.teleport({ ...this.spawnPosition(), x: x!, z: z! });
+        const spawn = this.spawnPosition();
+        this.player.teleport({ x: x!, y: spawn.y + y, z: z! });
         this.previous = this.player.getState();
         this.pendingLook = {
           yaw: (yaw! * Math.PI) / 180,
@@ -2027,6 +2961,51 @@ export class HubScene implements Scene {
       this.powerDip.force();
       return 'Prąd przygasa.';
     });
+    register(
+      'hub nighttrain',
+      'hub nighttrain — wymuś przejazd nocnej drezyny (tylko nocą)',
+      () => {
+        if (!this.nightTrain) return 'Drezyna jeździ tylko nocą.';
+        this.nightTrain.force();
+        return 'Drezyna wytacza się z tunelu.';
+      },
+    );
+    register(
+      'hub concert',
+      'hub concert — Jarek zaczyna grać (tylko wieczorem)',
+      () => {
+        if (!this.concert) return 'Koncerty są tylko wieczorem.';
+        this.concert.force();
+        return 'Jarek stroi E od hamulca.';
+      },
+    );
+    register(
+      'hub ferry',
+      'hub ferry — wymuś przypłynięcie łodzi z zaopatrzeniem (tylko o świcie)',
+      () => {
+        if (!this.ferry) return 'Łódź przypływa tylko o świcie.';
+        this.ferry.force();
+        return 'Łódź wypływa z tunelu.';
+      },
+    );
+    register(
+      'hub shift',
+      'hub shift [evening|night|dawn] — pora stacji (przeładowuje scenę)',
+      ([id]) => {
+        if (id === undefined) return `Pora: ${this.shift}`;
+        if (!isHubShift(id)) return `Pory: ${HUB_SHIFTS.join(', ')}`;
+        const query = new URLSearchParams(this.params);
+        query.set('scene', 'hub');
+        query.set('shift', id);
+        this.navigate(`?${query}`);
+        return `Pora: ${id}`;
+      },
+    );
+    register('hub chronicle', 'hub chronicle — otwórz kronikę stacji', () =>
+      this.openChronicleBook()
+        ? `Kronika: ${this.chronicle.length} kartek`
+        : 'Kronika niedostępna przy otwartym oknie, rozmowie lub na siedzeniu.',
+    );
     register('hub map', 'hub map — przełącz plan stacji', () => {
       if (!this.hubMap) return 'Plan stacji niedostępny.';
       if (this.stations.opened || this.talk !== null)
@@ -2049,8 +3028,8 @@ export class HubScene implements Scene {
     this.disposed = true;
     this.rewardChoice?.dispose();
     this.rewardChoice = null;
-    this.klaser?.close();
-    this.klaser = null;
+    this.book?.close();
+    this.book = null;
     try {
       for (const off of this.off.splice(0)) off();
       this.stations?.dispose();
@@ -2058,10 +3037,14 @@ export class HubScene implements Scene {
       this.screens?.dispose();
       this.prompt?.dispose();
       this.propView?.dispose();
+      this.toys?.dispose();
+      this.favorsView?.dispose();
+      this.favorsUi?.dispose();
       this.warmth?.dispose();
       this.dialogUi?.dispose();
       this.hubMap?.dispose();
       this.chatterUi?.dispose();
+      this.shiftUi?.dispose();
       this.npcs?.dispose();
       this.metaBar?.dispose();
       this.guide?.dispose();
@@ -2078,6 +3061,10 @@ export class HubScene implements Scene {
       this.ctx?.audio?.setPowerLevel(1);
       this.decor?.dispose();
       this.soundscape?.dispose();
+      this.nightTrainView?.dispose();
+      this.ferryView?.dispose();
+      this.turnstilesView?.dispose();
+      this.starsView?.dispose();
       this.ambience?.dispose();
       this.fauna?.dispose();
       this.dressing?.dispose();

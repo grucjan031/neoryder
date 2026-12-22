@@ -59,7 +59,7 @@ test('obrona Kamiennej, ewakuacja i powrót na zalaną stację', async ({
   await expect
     .poll(() => query('mission'), { timeout: SIM_TIMEOUT })
     .toMatchObject({ floodElapsedS: 4, activeEncounters: [] });
-  await command('tp -15 -11.6 0 0 5.5');
+  await command('tp 21.6 -11.7 0 0 5.5');
   await expect(page.locator('[data-mission-summary]')).toBeVisible({
     timeout: LOAD_TIMEOUT,
   });

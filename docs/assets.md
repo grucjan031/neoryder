@@ -1594,6 +1594,40 @@ je o 90°. Wagon otwarty ma drzwi otwarte po stronie −Z. `met_escalator` to bi
 | [met_wall_tile_arch](../artifacts/models/metro_kamienna/met_wall_tile_arch.png)       | 5.40 × 4.40 × 0.61   | 3132      |
 | **SUMA: 34**                                                                          |                      | **74662** |
 
+### Modele Kuźni i hali (`kz_*`) oraz mieszkańcy
+
+Źródła: `tools/blender/sets/kuznia.py` (astra: wrota, stół z ramionami, rama pancerza, pierścień talentów, makieta stacji),
+`kz_heroes.py` (astra: brama, suwnica, pompa, kolektor rur, agregat, ściana narzędzi, gablota, stojak z bronią, kasa, tablica śledcza),
+`kz_hall.py`, `kz_build.py`, `kz_props.py`, `kz_wall.py`, `kz_deck.py` (ściana monitorów i biurko Bajta, próg kablowy, dach składu,
+worki poligonu, regał z książkami), `kz_trophies.py` (11 pamiątek do gablot),
+`kz_station.py` (astra: wagony, stragany, fort dzieci, buda, prycza, biurka, stołki), `kz_rooms.py` (astra: kontenery, lada i regał baru,
+rdzeń serwerowni, agregat, portal tunelu, automat, drezyna), `kz_life.py` (astra: kuchnia Heli, radio, serwery, rozdzielnie, ściana
+zaginionych, scena), `kz_yard.py` (astra: krawędzie peronu, tor, schody, zegar, tablica odjazdów, umywalki, kapliczka), `kz_loft.py`
+(balkon z kłódkami, szklarnia, łóżko dzieci, skrzynka z łódkami). Budowa jednego modelu:
+`blender -b --factory-startup --python-exit-code 1 -P tools/blender/sets/kz_props.py -- --only kz_bike`, potem
+`python tools/levels/mergeModelBounds.py kz_`. Zasady: przód +Z, pivot na spodzie, materiały po nazwie, sylwetka toczona i fazowana
+zamiast pudełek, ślady napraw, bez czerwieni, cyjanu i magenty.
+`kz_favors.py`: warsztat Feliksa, ławka Ireny, poczta Olka, legowisko kota, przedmioty i ślady drobnych spraw, kable serwerowni;
+`kz_campaign.py` (astra): ślady kampanii (skrzynie, stół holo, bateria, ogniwo, latarnia, stół Miry, łóżko, łódź);
+`kz_school.py`: szkoła peronowa (tablica, ławki, regał z globusem, elementarz) i kąt kurierów (plan tras, rower towarowy);
+`kz_galleries.py`: galerie Kuźni (kantorek, regał z dronami, skuter, zapasy), miejsce Kuriera i siedem darów na półkę.
+`kz_piers.py`: sześć zabudów filarów nawy (`kz_pier_*`).
+`kz_music.py`: gitara akustyczna z wieczornego koncertu (`kz_acoustic`).
+`kz_lantern.py`: wielka latarnia w częściach (kosz, misa, dach, szyby, wersja zapalona, całość, łańcuch).
+`kz_range.py`: tarcza ze szpuli, kredowa tablica wyników, nóż i linia rzutu.
+`kz_ferry.py`: poranna łódź, przewoźnik, drąg, dwie skrzynki i żurawik (słup, ramię, wózek, kleszcze). Mozaika nad tunelami:
+`posters/kz_mosaic_lamplighter.webp`, zestaw `tools/textures/hideout5.py`.
+`kz_mezz.py`: antresola (ściana prycz, teatrzyk z lalkami `kz_puppet_*`, latawce).
+`kz_tram.py` (astra): wagon „zero” z wnętrzem, zawieszenie, mostek, pulpit Kroniki, gablota pamiątek, kukła motorniczego.
+`kz_clinic.py` (astra): lecznica Zofii; plansza `kz_poster_anatomy` i tablica `kz_clinic_rules` z zestawu `tools/textures/hideout6.py`.
+`kz_home.py` (astra): wagon Tea z wnętrzem i meblami; `kz_diorama.py`: makieta stacji i kolejka `kz_home_minitrain`.
+`kz_net.py` (astra): serwerownia z automatem; `kz_entry.py` (astra): bramki, pulpit i wieszak w śluzie, wyposażenie poligonu; `kz_memo.py`: tor pamięci; `kz_stars.py`: leżak z lunetą i mapą nieba; `kz_waiting.py`: poczekalnia lecznicy; `tools/textures/hideoutTiles.py`: posadzki Kuźni, lecznicy, baru, pomp i sali zaginionych (własne, proceduralne); `tools/textures/hideout7.py`: panorama `kz_home_panorama` w szybie wagonu Tea.
+
+`npc_residents.glb`: głowy, mimika i detale stroju 33 mieszkańców, źródło `tools/blender/residents.py`, `residents_cast.py` i `residents_garb.py`
+(opis: `docs/systems/hub.md`, „Własne postacie”). Tekstury Kuźni: `tools/textures/kuznia-prompts.json` i `kuznia.py`
+(ostatnia partia: `kz_patch_plate`, `kz_wagon_panel`, `kz_floor_mesh`, `kz_mural_lamplighter`, `kz_turnip_board`, `kz_hook_map`,
+`kz_chalk_controller`).
+
 ## Stacja maglevu (run9)
 
 Zestaw obejmuje 29 pozycji z §3.1 i osobny bursztynowy wariant lampy. Blender zapisuje pliki w `public/assets/models/city/` oraz rzuty front, bok i góra w `tools/blender/previews/bulwar/`.
@@ -1755,3 +1789,9 @@ Tekstury z tej samej rundy (`tools/textures/hideout4.py`): `met_floor_medallion`
 | `met_market_island`   | 4.20 × 3.20 × 4.20  | 8498     |
 | `met_bar_stage`       | 4.00 × 2.60 × 2.20  | 7836     |
 | `met_rowboat`         | 3.60 × 1.50 × 1.40  | 4108     |
+
+## Pisma kroniki (`public/assets/fonts/`)
+
+Kronika Kamiennej używa krojów Caveat (The Caveat Project Authors) i Patrick Hand (Patrick Wagesreiter), oba na licencji SIL OFL 1.1
+z repozytorium google/fonts. Teksty licencji leżą obok plików: `Caveat-OFL.txt`, `PatrickHand-OFL.txt`.
+Atlas farby na posadzkę `decals/kz_floor_paint.webp` powstaje w całości ze skryptu `tools/textures/hideoutPaint.py`.

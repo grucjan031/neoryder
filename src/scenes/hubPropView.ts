@@ -31,7 +31,7 @@ import type { Tuning } from '../core/tuning';
 import { ease, type noodlesState } from './hubCutaway';
 const { soup } = hubInteractions;
 
-/** Blat stołu z księgą Klasera (`hideout.json`, `tools/hub/hideout/_life.mjs`: stół ma górę na 0,82 m). */
+/** Blat stołu z księgą Klasera (`hideout.json`, `tools/hub/kamienna/_life.mjs`: stół ma górę na 0,82 m). */
 const KLASER_TABLE_TOP_M = 0.82;
 const KLASER_AMBER = '#ffae1a';
 const KLASER_TILT = (18 * Math.PI) / 180;
@@ -57,6 +57,11 @@ export class HubPropView {
   private klaserTexture: CanvasTexture | null = null;
   private time = 0;
 
+  /** Obrotowy zaczep worka (środek worka wisi `bagCeilingM − focus.y` niżej). */
+  pivot(id: string): Group | null {
+    return this.pivots.get(id) ?? null;
+  }
+
   constructor(
     private readonly props: HubProps,
     t: Tuning['hub'],
@@ -76,7 +81,7 @@ export class HubPropView {
       const size = def.focus.size;
       const add = (
         geometry: BufferGeometry,
-        material: 'fabric' | 'rubber',
+        material: 'fabric' | 'rubber' | 'metal',
         y: number,
       ): void => {
         this.geometries.push(geometry);
@@ -84,26 +89,65 @@ export class HubPropView {
         mesh.position.y = y;
         pivot.add(mesh);
       };
-      add(new BoxGeometry(size.x, size.y, size.z), 'fabric', -length);
-      add(
-        new BoxGeometry(
-          size.x + t.bagRimExtraM,
-          t.bagRimHeightM,
-          size.z + t.bagRimExtraM,
-        ),
-        'rubber',
-        -length - size.y / 2 + t.bagRimHeightM / 2,
-      );
-      const rope = length - size.y / 2;
+      // Worek: toczony, wybrzuszony u dołu, ściągnięty taśmami, na czterech paskach i linie.
+      const radius = size.x / 2;
+      const half = size.y / 2;
+      const profile = [
+        [0.02, -half],
+        [0.72, -half],
+        [0.95, -half + 0.05],
+        [1, -half * 0.55],
+        [0.97, 0],
+        [0.93, half * 0.6],
+        [0.9, half - 0.06],
+        [0.8, half],
+        [0.02, half],
+      ].map(([k, y]) => new Vector2(k! * radius, y!));
+      add(new LatheGeometry(profile, 22), 'fabric', -length);
+      const band = (y: number, k: number, height: number): void =>
+        add(
+          new CylinderGeometry(
+            radius * k + t.bagRimExtraM,
+            radius * k + t.bagRimExtraM,
+            height,
+            22,
+            1,
+          ),
+          'rubber',
+          -length + y,
+        );
+      band(-half + t.bagRimHeightM, 0.96, t.bagRimHeightM);
+      band(-half * 0.2, 0.96, t.bagRimHeightM * 0.6);
+      band(half - t.bagRimHeightM, 0.91, t.bagRimHeightM);
+      const rope = length - half;
+      const strap = 0.3;
+      for (let i = 0; i < 4; i++) {
+        const a = (i * Math.PI) / 2 + Math.PI / 4;
+        const strapGeometry = new TubeGeometry(
+          new CatmullRomCurve3([
+            new Vector3(
+              Math.cos(a) * radius * 0.82,
+              0,
+              Math.sin(a) * radius * 0.82,
+            ),
+            new Vector3(0, strap, 0),
+          ]),
+          2,
+          0.014,
+          6,
+        );
+        add(strapGeometry, 'rubber', -rope);
+      }
+      add(new TorusGeometry(0.045, 0.012, 6, 14), 'metal', -rope + strap);
       add(
         new CylinderGeometry(
           t.bagRopeRadiusM,
           t.bagRopeRadiusM,
-          rope,
+          rope - strap,
           t.bagRopeSegments,
         ),
-        'rubber',
-        -rope / 2,
+        'metal',
+        -(rope - strap) / 2,
       );
       this.pivots.set(def.id, pivot);
       this.root.add(pivot);
@@ -480,6 +524,16 @@ export class HubPropView {
   get bowlFull() {
     const contents = this.bowls[0]?.contents;
     return contents?.visible && contents.scale.y === 1;
+  }
+
+  /** Po `render`: z daleka detale mają poniżej piksela, a każdy kosztuje osobne wywołania rysowania. */
+  cull(eye: Vec3, rangeM: number): void {
+    for (const node of this.root.children) {
+      const near =
+        Math.hypot(node.position.x - eye.x, node.position.z - eye.z) <= rangeM;
+      const bowl = this.bowls.some(({ root }) => root === node);
+      node.visible = bowl ? node.visible && near : near;
+    }
   }
 
   render(

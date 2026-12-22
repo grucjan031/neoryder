@@ -57,7 +57,7 @@ async function finishMission(page: Page, id: MissionId) {
         floodElapsedS: 4,
         activeEncounters: [],
       });
-      await run('tp -15 -11.6 0 0 5.5');
+      await run('tp 21.6 -11.7 0 0 5.5');
       break;
     case 'm16-sala-monitorow':
     case 'm18-strojenie': {
@@ -112,7 +112,7 @@ async function finishMission(page: Page, id: MissionId) {
 
 async function barrel(page: Page, lit: boolean) {
   await page.keyboard.press('KeyG');
-  await command(page, 'hub tp -10 22');
+  await command(page, 'hub tp -4 -16.4');
   await poll(page, 'audioState').toBe('running');
   await poll(page, 'hubAmbience').not.toEqual([]);
   const fire = expect.arrayContaining([
@@ -192,7 +192,7 @@ test('Akt III na jednym zapisie od Kamiennej do epilogu', async ({ page }) => {
     await command(page, 'hub close');
     await barrel(page, true);
     await poll(page, 'npcs').toContainEqual(
-      expect.objectContaining({ id: 'ida', x: -11.25, z: 22.95 }),
+      expect.objectContaining({ id: 'ida', x: -8.56, z: -18.95 }),
     );
     // Najpierw Bajt reaguje na powrót, potem przewija stałe kwestie z kampanii.
     const epilogue = 'Miasto widziało wszystko na żywo';

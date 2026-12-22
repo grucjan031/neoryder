@@ -70,12 +70,15 @@ describe('dane rekwizytów', () => {
         focus: { ...prop.focus, size: { x: 0, y: 1, z: 1 } },
       }).success,
     ).toBe(false);
-    for (const p of layout.props!) expect(p.label).toBe(texts.labels[p.kind]);
+    for (const p of layout.props!)
+      // Na stole zabiegowym leży się, a nie siedzi.
+      if (p.kind !== 'look' && p.id !== 'seat_clinic')
+        expect(p.label).toBe(texts.labels[p.kind]);
   });
 
   it('seat wymaga sit, a pozostałe rodzaje go nie przyjmują', () => {
     const seats = layout.props!.filter((p) => p.kind === 'seat');
-    expect(seats).toHaveLength(4);
+    expect(seats).toHaveLength(11);
     for (const s of seats)
       expect(hubPropSchema.safeParse(s).success).toBe(true);
     const seat = seats[0]!;
@@ -195,6 +198,27 @@ it('ramen stoi na ladzie, pusta miska znika i wraca pełna', () => {
   }
 });
 
+it('drobne rekwizyty znikają z daleka i wracają, a pusta miska nie pojawia się przez odległość', () => {
+  const { props } = setup();
+  const view = new HubPropView(props, tuning.hub);
+  try {
+    const bowl = view.root.getObjectByName('hub:soup:noodles')!;
+    const { x, z } = bowl.position;
+    const range = tuning.hub.propCullM;
+    view.render(1);
+    view.cull({ x: x + range + 1, y: 1.6, z }, range);
+    expect(bowl.visible).toBe(false);
+    view.render(1);
+    view.cull({ x: x + 2, y: 1.6, z }, range);
+    expect(bowl.visible).toBe(true);
+    view.render(1, noodlesState(0.92));
+    view.cull({ x, y: 1.6, z }, range);
+    expect(bowl.visible).toBe(false);
+  } finally {
+    view.dispose();
+  }
+});
+
 it('worek dostaje impuls w kierunku spojrzenia, interpoluje i wygasa deterministycznie', () => {
   const a = setup().props,
     b = setup().props;
@@ -230,6 +254,6 @@ it('kwestie Heli są z danych i powtarzalne dla seeda', () => {
   expect(lines.every((line) => texts.noodles.lines.includes(line))).toBe(true);
 });
 
-it('oprawa mieści się w limicie 36 świateł na każdym etapie kampanii', () => {
-  expect(maxActiveLights(layout)).toBeLessThanOrEqual(36);
+it('oprawa mieści się w limicie 60 świateł na każdym etapie kampanii', () => {
+  expect(maxActiveLights(layout)).toBeLessThanOrEqual(60);
 });

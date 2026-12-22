@@ -1,0 +1,28 @@
+{
+  "title": "NIT W RURZE",
+  "press": "SPACJA: NAKRĘTKA",
+  "controls": "PRZÓD / TYŁ: ZMIANA TORU",
+  "over": "KONIEC PRĄDU",
+  "record": "NOWY REKORD",
+  "score": "WYNIK",
+  "you": "KURIER",
+  "stages": ["KOLEKTOR", "STARA LINIA", "CHŁODNIA ORBISU", "NIE PCHAĆ SIĘ TAM"],
+  "rows": [
+    {
+      "name": "SZRON",
+      "score": 1840
+    },
+    {
+      "name": "BAJT",
+      "score": 1520
+    },
+    {
+      "name": "KUBA",
+      "score": 760
+    },
+    {
+      "name": "WOLAN",
+      "score": 45
+    }
+  ]
+}

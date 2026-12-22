@@ -1,24 +1,24 @@
 {
   "playerSpawn": {
-    "x": -4,
+    "x": -2,
     "y": 0,
-    "z": -8
+    "z": -8.8
   },
   "checkpoints": [
     {
       "id": "start",
       "position": {
-        "x": -4,
+        "x": -2,
         "y": 0,
-        "z": -8
+        "z": -8.8
       },
-      "yawDeg": -90,
+      "yawDeg": 90,
       "zone": {
         "kind": "box",
         "position": {
-          "x": -4,
+          "x": -2,
           "y": 0,
-          "z": -8
+          "z": -8.8
         },
         "size": {
           "x": 5,
@@ -31,19 +31,19 @@
   "objectiveOrder": ["sygnal-1", "sygnal-2", "sygnal-3"],
   "objectivePositions": {
     "sygnal-1": {
-      "x": -20,
-      "y": 0,
-      "z": -8.5
+      "x": 11.4,
+      "y": 5.5,
+      "z": -9.4
     },
     "sygnal-2": {
-      "x": 44,
+      "x": 25.8,
       "y": -1.6,
-      "z": -4
+      "z": 1.4
     },
     "sygnal-3": {
-      "x": 14,
-      "y": 0,
-      "z": 20
+      "x": 9,
+      "y": 5.5,
+      "z": 10.9
     }
   },
   "encounters": [
@@ -52,14 +52,14 @@
       "wave": "m15Wylom",
       "spawnPoints": [
         {
-          "x": 42,
+          "x": 32.6,
           "y": -1.6,
-          "z": 2
+          "z": 1.6
         },
         {
-          "x": 36,
+          "x": 32.6,
           "y": -1.6,
-          "z": -2
+          "z": -1.4
         }
       ],
       "zone": {

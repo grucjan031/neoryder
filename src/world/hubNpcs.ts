@@ -58,6 +58,8 @@ export const npcTextsSchema = z.object({
       name: z.string().min(1),
       role: z.string().min(1),
       lines: z.array(z.string().min(1)).min(1),
+      /** Ile pierwszych kwestii dotyczy bieżącej pory; rozmowa zaczyna się od nich. */
+      fresh: z.number().int().positive().optional(),
       reactions: z
         .object({
           firstVisit: reactionLinesSchema.optional(),
@@ -69,9 +71,25 @@ export const npcTextsSchema = z.object({
             .optional(),
         })
         .optional(),
-      /** Stałe kwestie dołączane do puli rozmowy po ukończeniu misji `after`. */
+      /**
+       * Kwestie zależne od kampanii, dołączane do puli rozmowy: od ukończenia `after`
+       * (bez niego od początku) do ukończenia `until`.
+       */
       campaignLines: z
-        .array(z.object({ after: missionIdSchema, lines: reactionLinesSchema }))
+        .array(
+          z
+            .object({
+              after: missionIdSchema.optional(),
+              until: missionIdSchema.optional(),
+              lines: reactionLinesSchema,
+            })
+            .refine(
+              ({ after, until }) => after !== undefined || until !== undefined,
+              {
+                message: 'Kwestia kampanii wymaga `after` albo `until`.',
+              },
+            ),
+        )
         .optional(),
     }),
   ),
@@ -105,6 +123,9 @@ export function loadNpcTexts(
 export const NPC_RADIUS_M = 0.4;
 export const NPC_STANDING_HEIGHT_M = 1.8;
 export const NPC_SEATED_HEIGHT_M = 1.35;
+/** Leżący: grubość ciała pod kocem i odległość osi korzenia od pleców. */
+export const NPC_LYING_HEIGHT_M = 0.5;
+const NPC_LYING_BACK_M = 0.12;
 
 export const isSeated = (npc: Pick<HubNpcDef, 'animation'>): boolean =>
   npc.animation?.startsWith('Sitting') ?? false;
@@ -120,8 +141,9 @@ export function npcRootPosition(
   out.x = base.x;
   out.y = base.y;
   out.z = base.z;
-  if (npc.bedRest) {
+  if (npc.bedRest || npc.lying) {
     const halfLength = (NPC_STANDING_HEIGHT_M * (npc.scale ?? 1)) / 2;
+    if (npc.lying) out.y += NPC_LYING_BACK_M * (npc.scale ?? 1);
     out.x += halfLength * Math.sin(yaw);
     out.z += halfLength * Math.cos(yaw);
     return out;
@@ -136,8 +158,9 @@ export function npcRootPosition(
 }
 
 export function npcHeight(
-  npc: Pick<HubNpcDef, 'animation' | 'scale' | 'bedRest'>,
+  npc: Pick<HubNpcDef, 'animation' | 'scale' | 'bedRest' | 'lying'>,
 ): number {
+  if (npc.lying) return NPC_LYING_HEIGHT_M * (npc.scale ?? 1);
   if (npc.bedRest) return NPC_RADIUS_M * 2 * (npc.scale ?? 1);
   return (
     (isSeated(npc) ? NPC_SEATED_HEIGHT_M : NPC_STANDING_HEIGHT_M) *
@@ -190,7 +213,7 @@ export class NpcDialogue {
     if (!npc) return null;
     const index =
       this.cursor.get(id) ??
-      Math.max(0, Math.floor(this.startAt(id, npc.lines.length))) %
+      Math.max(0, Math.floor(this.startAt(id, npc.fresh ?? npc.lines.length))) %
         npc.lines.length;
     this.cursor.set(id, (index + 1) % npc.lines.length);
     return {
@@ -271,12 +294,16 @@ export interface NpcRouteState {
   yaw: number;
   moving: boolean;
 }
+/** Czas postoju w punkcie: własny postój punktu albo wspólna pauza trasy. */
+const pauseAt = (route: NpcRoute, index: number): number =>
+  route.points[index]?.stop?.pauseS ?? route.pauseS ?? 0;
+
 export function createNpcRouteState(npc: HubNpcDef): NpcRouteState {
   return {
     position: { ...npc.position, y: npc.position.y ?? 0 },
     segment: 0,
     direction: 1,
-    pauseLeft: npc.route?.pauseS ?? 0,
+    pauseLeft: npc.route ? pauseAt(npc.route, 0) : 0,
     yaw: (npc.rotationDeg * Math.PI) / 180,
     moving: false,
   };
@@ -304,7 +331,7 @@ function arriveAtRoutePoint(
     (next === 0 || next === route.points.length - 1)
   )
     state.direction = state.direction === 1 ? -1 : 1;
-  state.pauseLeft = route.pauseS ?? 0;
+  state.pauseLeft = pauseAt(route, next);
   if (state.pauseLeft > 0) state.moving = false;
 }
 
@@ -324,6 +351,12 @@ export function stepNpcRoute(
       const wait = Math.min(left, state.pauseLeft);
       state.pauseLeft -= wait;
       left -= wait;
+      const yawDeg = route.points[state.segment]?.stop?.yawDeg;
+      if (yawDeg !== undefined) {
+        const turn = ctx.tuning.npcWalkTurnRadS * wait;
+        const delta = wrapAngle((yawDeg * Math.PI) / 180 - state.yaw);
+        state.yaw += Math.max(-turn, Math.min(turn, delta));
+      }
       emptySegments = 0;
       if (left <= 0) return;
     }
@@ -406,6 +439,8 @@ export class NpcRuntime {
   faceBase = false;
   /** Zewnętrzne sterowanie (spotkanie z kotem): trasa i patrzenie wstrzymane, pozycję i yaw ustawia sterujący. */
   controlled = false;
+  /** Obudzony przez gracza (zlecenie): otwiera oczy, ale zostaje na swoim miejscu. */
+  awake = false;
   /** Wymuszona poza animacji w czasie sterowania (null = bazowa). */
   pose: NpcAnimation | null = null;
   private readonly idleRng: Rng;
@@ -433,7 +468,7 @@ export class NpcRuntime {
     lookAt?: Vec3 | null,
     playerOnLevel = true,
   ): void {
-    if (this.def.bedRest) return;
+    if (this.def.bedRest || this.def.lying || this.def.asleep) return;
     this.stepIdleVariety(dt, talking || speaking);
     Object.assign(this.previousPosition, this.position);
     this.previousBodyYaw = this.look.bodyYaw;
@@ -442,6 +477,8 @@ export class NpcRuntime {
     if (this.controlled) {
       this.look.bodyYaw = this.route.yaw;
       this.look.headYaw = 0;
+    } else if (this.def.route && this.faceBase) {
+      this.returnToStart(dt);
     } else if (this.def.route) {
       stepNpcRoute(this.route, this.def.route, dt, {
         player,
@@ -453,12 +490,9 @@ export class NpcRuntime {
             ? undefined
             : npcRadius(this.def) + playerRadiusM,
       });
-      if (!talking) {
-        this.look.bodyYaw = this.route.yaw;
-        this.look.headYaw = 0;
-      }
+      if (!talking) this.lookOnRoute(dt, player, playerOnLevel);
     }
-    if (!this.controlled && (!this.def.route || talking)) {
+    if (!this.controlled && (!this.def.route || (talking && !this.faceBase))) {
       this.look = updateNpcLook(
         this.look,
         this.def.route ? this.route.yaw : this.baseYaw,
@@ -485,6 +519,61 @@ export class NpcRuntime {
     this.focus.position.x = this.position.x;
     this.focus.position.z = this.position.z;
   }
+  /** W marszu tułów idzie za trasą; na postoju mieszkaniec zerka na gracza, nie przerywając pracy. */
+  private lookOnRoute(dt: number, player: Vec3, playerOnLevel: boolean): void {
+    const t = this.tuning;
+    const watching = !this.route.moving && playerOnLevel;
+    const clip = this.animation(false);
+    const free = clip.startsWith('Idle') && this.route.pauseLeft > 0;
+    const look = updateNpcLook(
+      this.look,
+      this.route.yaw,
+      this.position,
+      player,
+      dt,
+      {
+        rangeM: watching ? t.npcTurnRangeM : -1,
+        turnSpeedRadS: watching ? t.npcTurnSpeedRadS : t.npcWalkTurnRadS * 2,
+        headMaxRad: t.npcHeadMaxRad,
+        bodyMaxRad: free ? t.npcStandBodyMaxRad : 0,
+      },
+    );
+    this.look = look;
+  }
+
+  /** Podawanie zupy: mieszkaniec z trasą wraca prosto do pierwszego punktu i staje w kierunku bazowym. */
+  private returnToStart(dt: number): void {
+    const { route, tuning: t } = this;
+    const start = this.def.route!.points[0]!;
+    const dx = start.x - route.position.x,
+      dz = start.z - route.position.z;
+    const distance = Math.hypot(dx, dz);
+    const reach = (this.def.route!.speedMS ?? t.npcWalkSpeedMS) * dt;
+    route.moving = distance > reach;
+    const amount = route.moving ? reach / distance : 1;
+    route.position.x += dx * amount;
+    route.position.z += dz * amount;
+    if (!route.moving) {
+      route.segment = 0;
+      route.direction = 1;
+      route.pauseLeft = pauseAt(this.def.route!, 0);
+    }
+    this.look = updateNpcLook(
+      this.look,
+      route.moving ? Math.atan2(dx, dz) : this.baseYaw,
+      this.position,
+      this.position,
+      dt,
+      {
+        rangeM: -1,
+        turnSpeedRadS: t.npcWalkTurnRadS,
+        headMaxRad: t.npcHeadMaxRad,
+        bodyMaxRad: 0,
+      },
+    );
+    route.yaw = this.look.bodyYaw;
+  }
+
   private stepIdleVariety(dt: number, busy: boolean): void {
     if (this.def.route || !(dt > 0)) return;
     const pool = NPC_IDLE_VARIETY[this.def.animation ?? 'Idle_Loop'];
@@ -512,11 +601,18 @@ export class NpcRuntime {
   }
 
   animation(speaking: boolean): NpcAnimation {
-    if (this.def.bedRest) return 'Idle_Loop';
-    const base = this.def.route
+    if (this.def.bedRest || this.def.lying) return 'Idle_Loop';
+    if (this.def.asleep) return this.def.animation ?? 'Idle_Loop';
+    const route = this.def.route;
+    // Czynność postoju tylko w jego trakcie: NPC ustępujący graczowi po prostu stoi.
+    const stop =
+      this.route.pauseLeft > 0
+        ? route?.points[this.route.segment]?.stop?.animation
+        : undefined;
+    const base = route
       ? this.route.moving
-        ? (this.def.route.moveAnimation ?? 'Walk_Loop')
-        : (this.def.route.pauseAnimation ?? this.def.animation ?? 'Idle_Loop')
+        ? (route.moveAnimation ?? 'Walk_Loop')
+        : (stop ?? route.pauseAnimation ?? this.def.animation ?? 'Idle_Loop')
       : (this.def.animation ?? 'Idle_Loop');
     if (this.controlled && this.pose) return this.pose;
     if (!speaking) return this.idleClip ?? base;

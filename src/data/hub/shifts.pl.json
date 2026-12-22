@@ -1,0 +1,856 @@
+{
+  "shifts": [
+    {
+      "id": "evening",
+      "label": "Wieczór",
+      "clock": "21:40",
+      "caption": "Kamienna. Zupa jeszcze ciepła.",
+      "npcs": [],
+      "conversations": []
+    },
+    {
+      "id": "night",
+      "label": "Noc",
+      "clock": "3:10",
+      "caption": "Kamienna śpi. Prawie cała.",
+      "board": [
+        "DRUZYNA 1         POWROT 04:00",
+        "DRUZYNA 2         POWROT 04:10",
+        "KTO CHODZI        CICHO",
+        "BEZ SWIATEL       03:17"
+      ],
+      "npcs": [
+        {
+          "id": "mira",
+          "lines": [
+            "Cicho. Jak położę pilnik, to zasnę. Więc nie kładę.",
+            "Wolan myśli, że nie widzę, jak przesuwa ten fotel. Widzę. Skrzypi."
+          ]
+        },
+        {
+          "id": "wolan",
+          "lines": [
+            "O tej porze ręce mam spokojniejsze niż w dzień. Proszę usiąść, zbadam źrenice.",
+            "Mira od godziny szlifuje ten sam zaczep. Nie zwracam uwagi, bo wtedy szlifuje dwie."
+          ]
+        },
+        {
+          "id": "szron",
+          "lines": [
+            "Buty stoją pod tablicą. W skarpetkach słyszę więcej.",
+            "Liczę oddechy, nie głowy. Głowy się chowają.",
+            "Druga drużyna ma pięć minut zapasu. Miała sześć."
+          ]
+        },
+        {
+          "id": "bajt",
+          "lines": ["[Śpi w słuchawkach. Leci z nich szum wentylatora. Fis.]"]
+        },
+        {
+          "id": "tomasz",
+          "lines": [
+            "O, ktoś nie śpi. Siadaj. Ta historia i tak jest długa.",
+            "Piotr zasypiał na siedząco, z kubkiem. Ani razu nie rozlał. Do dziś nie wiem jak."
+          ]
+        },
+        {
+          "id": "hela",
+          "lines": [
+            "[Śpi na wznak, z chochlą pod poduszką.]",
+            "[Mamrocze przez sen: „...a sól oddać”.]"
+          ]
+        },
+        {
+          "id": "jarek",
+          "lines": [
+            "Pilnuję ognia. Znaczy Kaja pilnuje. Ja pilnuję, żeby Ewa nie siedziała sama.",
+            "Mam taką historię, że... Nie. Cicho jest. Niech będzie cicho."
+          ]
+        },
+        {
+          "id": "ewa",
+          "lines": [
+            "Wychodzę o czwartej. Do tej pory grzeję ręce.",
+            "Jarek milczy od dziesięciu minut. Sprawdzałam, oddycha."
+          ]
+        },
+        {
+          "id": "bogna",
+          "lines": [
+            "Szyję po ciemku, na dotyk. Równiej wychodzi, bo się nie zamyślam.",
+            "Tamto łóżko na dole jest wolne. Koc prany, poduszka nie pytaj."
+          ]
+        },
+        {
+          "id": "feliks",
+          "lines": ["[Śpi z butem na kolanach. Palce dalej trzymają nitkę.]"]
+        },
+        {
+          "id": "lena",
+          "lines": [
+            "W nocy mówię ciszej. Ludzie trzymają radio pod poduszką, nie będę im krzyczeć do ucha.",
+            "O trzeciej dzwoni zawsze ten sam pan. Nic nie mówi. Puszczam mu walca."
+          ]
+        },
+        {
+          "id": "zofia",
+          "lines": [
+            "Siedzę, bo ktoś musi słyszeć, jak zakaszlą.",
+            "Jeśli to nie krwawi, mów szeptem. Jeśli krwawi, też szeptem."
+          ]
+        },
+        {
+          "id": "teo",
+          "lines": [
+            "[Śpi z zegarkiem w dłoni, chociaż zegarek ma Marek. To pokrywka od słoika.]"
+          ]
+        },
+        {
+          "id": "iga",
+          "lines": [
+            "W nocy słychać, która śrubka. O. Ta. Słyszysz?",
+            "Basia chodzi jak złoto. Prawa wie, że nikt nie patrzy, i oszukuje."
+          ]
+        },
+        {
+          "id": "marek",
+          "lines": [
+            "Gramy na towar. Mam już cztery jego ostatnie latarki.",
+            "Zegarek? Na stole nie leży. Jeszcze."
+          ]
+        },
+        {
+          "id": "grzes",
+          "lines": [
+            "Trzy stuknięcia były o drugiej. Od tamtej pory nic. Może Zenek też drzemie.",
+            "Nie śpię. Mrugam długo."
+          ]
+        },
+        {
+          "id": "rudy",
+          "lines": [
+            "Nocna taryfa. Ta sama wódka, tylko nalewam wolniej.",
+            "Karciarze płacą na koniec. Dlatego nie dam im skończyć."
+          ]
+        },
+        {
+          "id": "nina",
+          "lines": [
+            "Trzecia rano to najlepsza sala. Nikt nie patrzy na nogi.",
+            "Mama mówiła, że na peronach się nie tańczy. No to jestem w barze."
+          ]
+        },
+        {
+          "id": "witek",
+          "lines": [
+            "[Śpi z gardą przy twarzy. Lepiej nie podchodzić od lewej.]"
+          ]
+        },
+        {
+          "id": "kuba",
+          "lines": ["[Śpi. Mówi przez sen: „ja tego nie upuściłem”.]"]
+        },
+        {
+          "id": "pawel",
+          "lines": [
+            "Meldunek nocny. Cicho. Bardzo cicho. Podejrzanie nie, po prostu cicho.",
+            "Kapitan przeszedł dołem o trzeciej dziesięć. Udaję, że nie widzę. On udaje, że wierzy."
+          ]
+        },
+        {
+          "id": "ola",
+          "lines": [
+            "[Śpi po stronie fortu, żeby pilnować. W ręku ma zgniecioną rękawiczkę, czyli bilet.]"
+          ]
+        },
+        {
+          "id": "stas",
+          "lines": ["[Śpi i cicho buczy. Pewnie znowu jest dronem.]"]
+        },
+        {
+          "id": "kaja",
+          "lines": [
+            "Zostało na dwie godziny. Drzwi od szafy trzymam na świt.",
+            "W nocy ogień gada najwięcej. Mokra sosna. Narzeka."
+          ]
+        },
+        {
+          "id": "bruno",
+          "lines": [
+            "Ćśś! Smaruję oś. Irena powiedziała, że skrzypi. Ona to słyszy przez sen!",
+            "Drezyna wraca przed świtem. Widzieć nic nie widzisz, dobra?"
+          ]
+        },
+        {
+          "id": "irena",
+          "lines": [
+            "W nocy czytam im nazwiska. Po cichu, całą listę. W dzień jest za głośno.",
+            "Ten chłopiec na zdjęciu miał bilet ulgowy. Pamiętam, bo był na drugą stronę miasta."
+          ]
+        },
+        {
+          "id": "olek",
+          "lines": [
+            "[Śpi w butach. Lewa pięta zdarta, noga podryguje w biegu.]"
+          ]
+        },
+        {
+          "id": "lucja",
+          "lines": ["[Śpi. Ręce złożone, jakby coś składała.]"]
+        },
+        {
+          "id": "tadek",
+          "lines": [
+            "Karta też ostatnia sztuka. Dama. Uszy zagięte, każdy ją zna.",
+            "Przegrałem korbkę od latarki. Latarki mu nie oddam, niech ma problem."
+          ]
+        },
+        {
+          "id": "wiesia",
+          "lines": [
+            "Trzecia siedemnaście. Jeszcze chwila. Nie oddychaj na szybkę.",
+            "Kapitan, pierwsza runda. W skarpetkach, lewa ma dziurę."
+          ]
+        }
+      ],
+      "conversations": [
+        {
+          "id": "szron_planning",
+          "npcs": ["szron"],
+          "lines": [
+            {
+              "npc": "szron",
+              "text": "Wszystkie prycze pełne. Prawie wszystkie. I kot."
+            },
+            {
+              "npc": "szron",
+              "text": "Kto zostawił świecę. ...Dobra. Niech się świeci."
+            }
+          ]
+        },
+        {
+          "id": "night_jarek_ewa_fire",
+          "npcs": ["ewa", "jarek"],
+          "lines": [
+            {
+              "npc": "jarek",
+              "text": "Zimno ci?"
+            },
+            {
+              "npc": "ewa",
+              "text": "Nie."
+            },
+            {
+              "npc": "jarek",
+              "text": "Bo mam kurtkę."
+            },
+            {
+              "npc": "ewa",
+              "text": "Masz ją na sobie."
+            },
+            {
+              "npc": "jarek",
+              "text": "No to już nie mam."
+            }
+          ]
+        },
+        {
+          "id": "night_kaja_ewa_wood",
+          "npcs": ["kaja", "ewa"],
+          "lines": [
+            {
+              "npc": "kaja",
+              "text": "O czwartej?"
+            },
+            {
+              "npc": "ewa",
+              "text": "O czwartej. Zachodni brzeg."
+            },
+            {
+              "npc": "kaja",
+              "text": "Zostawię żar. Jak wrócisz, będzie co rozdmuchać."
+            }
+          ]
+        },
+        {
+          "id": "night_marek_tadek_cards",
+          "npcs": ["marek", "tadek"],
+          "lines": [
+            {
+              "npc": "marek",
+              "text": "Stawiam mydło."
+            },
+            {
+              "npc": "tadek",
+              "text": "Używane?"
+            },
+            {
+              "npc": "marek",
+              "text": "Raz. Przez Bajta."
+            },
+            {
+              "npc": "tadek",
+              "text": "To jak nowe. Sprawdzam."
+            }
+          ]
+        },
+        {
+          "id": "night_rudy_nina_song",
+          "npcs": ["nina", "rudy"],
+          "lines": [
+            {
+              "npc": "nina",
+              "text": "Puść ten czwarty kawałek."
+            },
+            {
+              "npc": "rudy",
+              "text": "Nie mam czwartego."
+            },
+            {
+              "npc": "nina",
+              "text": "Masz. Pod kasą, w serwetce."
+            },
+            {
+              "npc": "rudy",
+              "text": "Znowu będziesz płakać."
+            },
+            {
+              "npc": "nina",
+              "text": "O trzeciej się nie liczy."
+            }
+          ]
+        },
+        {
+          "id": "wiesia_log",
+          "npcs": ["wiesia"],
+          "lines": [
+            {
+              "npc": "wiesia",
+              "text": "Trzecia piętnaście. Woda drży, a pompy stoją równo."
+            },
+            {
+              "npc": "wiesia",
+              "text": "Trzecia szesnaście. Szczury idą na drugą stronę. Wszystkie naraz."
+            },
+            {
+              "npc": "wiesia",
+              "text": "Trzecia siedemnaście. No. Jesteś."
+            }
+          ]
+        },
+        {
+          "id": "grzes_gate",
+          "npcs": ["grzes"],
+          "lines": [
+            {
+              "npc": "grzes",
+              "text": "Zenek, śpisz?"
+            },
+            {
+              "npc": "grzes",
+              "text": "Ja też nie."
+            },
+            {
+              "npc": "grzes",
+              "text": "Fajnie tak. Każdy po swojej stronie."
+            }
+          ]
+        },
+        {
+          "id": "irena_names",
+          "npcs": ["irena"],
+          "lines": [
+            {
+              "npc": "irena",
+              "text": "Adamski. Bielak. Bielak młodszy."
+            },
+            {
+              "npc": "irena",
+              "text": "Czarnecka. Ta miała skrzypce, zajmowały osobne miejsce."
+            },
+            {
+              "npc": "irena",
+              "text": "Dudek. Dudek zawsze wsiadał w ostatniej chwili. No, wsiadaj."
+            }
+          ]
+        },
+        {
+          "id": "lena_radio_broadcast",
+          "npcs": ["lena"],
+          "radiusM": 7,
+          "lines": [
+            {
+              "npc": "lena",
+              "text": "Trzecia dziesięć. Jeśli mnie słyszysz, to nie śpisz. Ja też nie, więc jest nas dwoje."
+            },
+            {
+              "npc": "lena",
+              "text": "Pogoda na górze bez zmian. Pada. Pogoda na dole: kapie."
+            },
+            {
+              "npc": "lena",
+              "text": "Pani z szóstego przekazuje, że sąsiad przestał wiercić. Teraz się martwi."
+            },
+            {
+              "npc": "lena",
+              "text": "Walc. Ściszam, żeby nie obudzić tych, którym się udało."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dawn",
+      "label": "Świt",
+      "clock": "5:41",
+      "caption": "Przez kraty schodzi szare światło. Hela stawia garnek.",
+      "board": [
+        "DRUZYNA 1         WROCILA",
+        "DRUZYNA 2         WROCILA",
+        "SNIADANIE         PERON 1",
+        "KAPITAN           SPI. CISZA"
+      ],
+      "npcs": [
+        {
+          "id": "mira",
+          "lines": [
+            "[Śpi w fotelu Wolan. Na podłodze starta linia kredy, na kolanach pilnik.]"
+          ]
+        },
+        {
+          "id": "wolan",
+          "lines": [
+            "Ciszej, proszę. Zasnęła o czwartej dwanaście. Fotel stoi dokładnie tam, gdzie miał stać.",
+            "Pilnika nie wyjmuję. Próbowałam. Trzyma go mocniej niż na jawie."
+          ]
+        },
+        {
+          "id": "szron",
+          "lines": [
+            "[Kapitan śpi na siedząco. Bez butów. Ktoś przykrył mu stopy mapą sektora.]"
+          ]
+        },
+        {
+          "id": "bajt",
+          "lines": [
+            "Śniło mi się, że Orbis dał mi podwyżkę. Obudziłem się spocony.",
+            "Kawa z puszki „nity” się skończyła. Zostały nity. Też z tej puszki."
+          ]
+        },
+        {
+          "id": "tomasz",
+          "lines": [
+            "Uczę ich do śniadania. Potem oni uczą mnie, gdzie schowali kredę.",
+            "Pisać umieją. Liczyć umieją do siedmiu, od szczurów."
+          ]
+        },
+        {
+          "id": "hela",
+          "lines": [
+            "Piąta czterdzieści jeden i już stoją. Zegarki mają, łyżek nie mają.",
+            "Najpierw ci, co wrócili. Reszta może popatrzeć, jak się miesza."
+          ]
+        },
+        {
+          "id": "jarek",
+          "lines": [
+            "Biorę dwie miski. Jedna dla mnie, druga... też dla mnie. Dobra, dla Ewy. Śpi jeszcze.",
+            "Kto obstawiał czterdzieści jeden? Ja obstawiałem czterdzieści. Znowu!"
+          ]
+        },
+        {
+          "id": "ewa",
+          "lines": ["[Śpi w kurtce, która nie jest jej. Rękawy za długie.]"]
+        },
+        {
+          "id": "bogna",
+          "lines": ["[Śpi z naparstkiem na palcu.]"]
+        },
+        {
+          "id": "feliks",
+          "lines": [
+            "Obudził mnie but. Spadł. Dobry but, nie pękł.",
+            "Rano skóra jest twarda. Ja też."
+          ]
+        },
+        {
+          "id": "lena",
+          "lines": [
+            "Zaraz schodzę z anteny. Jeszcze tylko powiem „dzień dobry” i sprawdzę, czy ktoś odpowie.",
+            "Oficjalnie jest świt. Nieoficjalnie Iga dołożyła dwie żarówki."
+          ]
+        },
+        {
+          "id": "zofia",
+          "lines": [
+            "[Śpi na siedząco, z palcami na czyimś nadgarstku. Puls bierze nawet teraz.]"
+          ]
+        },
+        {
+          "id": "teo",
+          "lines": [
+            "Trzecie drzwi, ręką, do góry. O. Zawsze się dają namówić.",
+            "Czapka jest. Skład jest. Prądu nie ma. Dwa z trzech."
+          ]
+        },
+        {
+          "id": "iga",
+          "lines": [
+            "Pompy przetrwały noc. Ja prawie. Nie mów im, że się martwiłam.",
+            "Woda spadła o dwa palce. Moje palce. Grube rękawice, ale liczę."
+          ]
+        },
+        {
+          "id": "marek",
+          "lines": [
+            "Pierwszy klient ma zniżkę. Zniżka jest w cenie.",
+            "Tadek całą noc grał uczciwie. Podejrzane."
+          ]
+        },
+        {
+          "id": "grzes",
+          "lines": [
+            "O piątej Zenek zastukał pięć razy. Nie wiem, czy to godzina, czy „dzień dobry”.",
+            "Zmiana za dwie godziny. Śniadanie za godzinę. Mogę stać, wiem, na co czekam."
+          ]
+        },
+        {
+          "id": "rudy",
+          "lines": [
+            "Zamknięte. Otwarte. Zależy, o co chodzi.",
+            "Zmywam po karciarzach. Jeden zapłacił latarką bez korbki. Drugi korbką."
+          ]
+        },
+        {
+          "id": "nina",
+          "lines": [
+            "Buty zdjęłam o czwartej. Same by nie zeszły.",
+            "Jeszcze pięć minut posiedzę i znowu będę mieć siłę wyglądać na wypoczętą."
+          ]
+        },
+        {
+          "id": "witek",
+          "lines": [
+            "Rozgrzewka przed śniadaniem. Zdzisiek już ciepły.",
+            "Kolano rano trzeszczy, to znaczy, że żyje."
+          ]
+        },
+        {
+          "id": "kuba",
+          "lines": [
+            "Czterdzieści jeden. Wygrałem. To nie hazard, to obserwacja.",
+            "Stoję drugi. Pierwszy był Jarek, ale się odwrócił."
+          ]
+        },
+        {
+          "id": "pawel",
+          "lines": [
+            "Meldunek poranny. Odbiorca śpi. Czytam mu szeptem, niech ma.",
+            "Noc spokojna. But zero. Skład bez świateł: jeden. Tego mu nie przeczytam, bo się obudzi."
+          ]
+        },
+        {
+          "id": "ola",
+          "lines": [
+            "Cicho, mamy lekcję. Możesz siąść z tyłu, jak masz ołówek.",
+            "Kontroler pływa tylko w nocy. Rano ma wolne."
+          ]
+        },
+        {
+          "id": "stas",
+          "lines": [
+            "Nie chrapałem. Leciałem.",
+            "Umiem już napisać „dron”. Zostało mi „zapalenie”, bo pan Tomasz mówi, że krótkie są za łatwe."
+          ]
+        },
+        {
+          "id": "kaja",
+          "lines": [
+            "Usiadł o piątej. Pierwszy raz od listopada. Kto go obudzi, idzie do pieca.",
+            "Drzwi od szafy poszły. Trzydzieści siedem minut, co do minuty."
+          ]
+        },
+        {
+          "id": "bruno",
+          "lines": [
+            "[Śpi w butach, uśmiechnięty. Pod pryczą leży świeża dębowa decha.]"
+          ]
+        },
+        {
+          "id": "irena",
+          "lines": [
+            "Zapowiadam. Nie dla pociągu. Dla Teo.",
+            "Dzień dobry. Peron drugi, proszę zachować ostrożność. Śliskie, Paweł mył."
+          ]
+        },
+        {
+          "id": "olek",
+          "lines": [
+            "Jem na stojąco, bo za sześć minut już mnie tu nie ma. Pięć.",
+            "Spałem w butach. Oszczędność: czterdzieści sekund."
+          ]
+        },
+        {
+          "id": "lucja",
+          "lines": [
+            "Rano najlepiej schnie, jak kraty puszczają powietrze. Potem już tylko mży.",
+            "Bruno znowu w butach do pościeli. No i kto to będzie prał, dziecko?"
+          ]
+        },
+        {
+          "id": "tadek",
+          "lines": [
+            "Latarka bez korbki, ostatnia sztuka. Znaczy teraz naprawdę ostatnia.",
+            "Karta dama do kompletu. Kto kupi talię, dostanie ją gratis. Talii nie mam."
+          ]
+        },
+        {
+          "id": "wiesia",
+          "lines": [
+            "Zostaję do siódmej. Teraz ładnie pada, widzisz? Jak przez sito.",
+            "Noc spisana. Jeden skład, jeden kapitan, dwoje na jednej kurtce."
+          ]
+        }
+      ],
+      "conversations": [
+        {
+          "id": "dawn_queue",
+          "npcs": ["kuba", "jarek", "hela"],
+          "lines": [
+            {
+              "npc": "kuba",
+              "text": "Czterdzieści jeden. Płaćcie."
+            },
+            {
+              "npc": "jarek",
+              "text": "Zegarek ci się spieszy!"
+            },
+            {
+              "npc": "hela",
+              "text": "Kto obstawia moje wyjście, ten zmywa."
+            },
+            {
+              "npc": "kuba",
+              "text": "To ja... obstawiałem pogodę."
+            },
+            {
+              "npc": "hela",
+              "text": "Pada. Zmywasz."
+            }
+          ]
+        },
+        {
+          "id": "dawn_olek_hela",
+          "npcs": ["olek", "hela"],
+          "lines": [
+            {
+              "npc": "olek",
+              "text": "Pani Helu, ja na wynos!"
+            },
+            {
+              "npc": "hela",
+              "text": "Ostatnia miska na wynos wróciła bez dna."
+            },
+            {
+              "npc": "olek",
+              "text": "Bo Feliks potrzebował krążka!"
+            },
+            {
+              "npc": "hela",
+              "text": "Jesz tutaj. Stojąc. Pięć minut."
+            }
+          ]
+        },
+        {
+          "id": "dawn_pawel_kaja_report",
+          "npcs": ["pawel", "kaja"],
+          "lines": [
+            {
+              "npc": "pawel",
+              "text": "Meldunek poranny, kapitanie."
+            },
+            {
+              "npc": "kaja",
+              "text": "Śpi."
+            },
+            {
+              "npc": "pawel",
+              "text": "Widzę. Regulamin mówi: zameldować. Nie mówi: obudzić."
+            },
+            {
+              "npc": "kaja",
+              "text": "To melduj ciszej."
+            },
+            {
+              "npc": "pawel",
+              "text": "Meldunek poranny. Szeptem. Cisza bez zmian."
+            }
+          ]
+        },
+        {
+          "id": "dawn_teo_irena",
+          "npcs": ["irena", "teo"],
+          "lines": [
+            {
+              "npc": "irena",
+              "text": "Skład do Hut, tor drugi. Odjazd piąta czterdzieści."
+            },
+            {
+              "npc": "teo",
+              "text": "Jest czterdzieści jeden."
+            },
+            {
+              "npc": "irena",
+              "text": "Opóźnienie jedna minuta. Za utrudnienia przepraszamy."
+            },
+            {
+              "npc": "teo",
+              "text": "Kobieta z dzieckiem?"
+            },
+            {
+              "npc": "irena",
+              "text": "Zdążyła."
+            }
+          ]
+        },
+        {
+          "id": "rudy_nina_doors",
+          "npcs": ["nina", "rudy"],
+          "lines": [
+            {
+              "npc": "nina",
+              "text": "Jaka była ta serwetka?"
+            },
+            {
+              "npc": "rudy",
+              "text": "Mokra."
+            },
+            {
+              "npc": "nina",
+              "text": "Mówiłam, że o trzeciej się nie liczy."
+            },
+            {
+              "npc": "rudy",
+              "text": "Liczy się. Wstawiłem ci na rachunek: serwetka, jedna."
+            }
+          ]
+        },
+        {
+          "id": "marek_tadek_market",
+          "npcs": ["marek", "tadek"],
+          "lines": [
+            {
+              "npc": "marek",
+              "text": "Oddaj korbkę."
+            },
+            {
+              "npc": "tadek",
+              "text": "Oddaj latarkę."
+            },
+            {
+              "npc": "marek",
+              "text": "To może spółka?"
+            },
+            {
+              "npc": "tadek",
+              "text": "Ja świecę, ty kręcisz."
+            }
+          ]
+        },
+        {
+          "id": "grzes_gate",
+          "npcs": ["grzes"],
+          "lines": [
+            {
+              "npc": "grzes",
+              "text": "Pięć. To ja też pięć."
+            },
+            {
+              "npc": "grzes",
+              "text": "Dzień dobry, Zenek."
+            },
+            {
+              "npc": "grzes",
+              "text": "Jakbyś kiedyś chciał, to u nas jest zupa. Tylko zapukaj."
+            }
+          ]
+        },
+        {
+          "id": "wiesia_log",
+          "npcs": ["wiesia"],
+          "lines": [
+            {
+              "npc": "wiesia",
+              "text": "Piąta czterdzieści jeden. Hela. Co do minuty."
+            },
+            {
+              "npc": "wiesia",
+              "text": "Piąta czterdzieści dwa. Kapitan siedzi. Podkreślam dwa razy."
+            },
+            {
+              "npc": "wiesia",
+              "text": "Piąta czterdzieści trzy. Światło na wodzie. Tego się nie zapisuje, na to się patrzy."
+            }
+          ]
+        },
+        {
+          "id": "lena_radio_broadcast",
+          "npcs": ["lena"],
+          "radiusM": 7,
+          "lines": [
+            {
+              "npc": "lena",
+              "text": "Dzień dobry. Tu Kamienna, której nie ma. Przeżyliśmy noc, wy też, skoro słychać."
+            },
+            {
+              "npc": "lena",
+              "text": "Komunikat dla osób z górnych pięter: nad pralnią o szóstej latają dwa drony. Pranie wieszać po siódmej."
+            },
+            {
+              "npc": "lena",
+              "text": "Pan od walca dziś odłożył słuchawkę pierwszy. To dobrze. Znaczy, że zasnął."
+            },
+            {
+              "npc": "lena",
+              "text": "Schodzę z anteny. Do usłyszenia, jak się ściemni."
+            }
+          ]
+        },
+        {
+          "id": "dawn_lesson",
+          "npcs": ["tomasz", "ola", "stas"],
+          "lines": [
+            {
+              "npc": "tomasz",
+              "text": "Kto powie, skąd się bierze prąd?"
+            },
+            {
+              "npc": "stas",
+              "text": "Z gniazdka!"
+            },
+            {
+              "npc": "ola",
+              "text": "Od Igi."
+            },
+            {
+              "npc": "tomasz",
+              "text": "A Iga skąd ma?"
+            },
+            {
+              "npc": "ola",
+              "text": "Tego nie wolno mówić."
+            },
+            {
+              "npc": "tomasz",
+              "text": "Piątka. Siadaj."
+            },
+            {
+              "npc": "stas",
+              "text": "Ja cały czas siedzę!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

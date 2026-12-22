@@ -52,6 +52,7 @@
     calc(90vw - 3rem),
     calc((100dvh - var(--meta-bar-h, 0px) - 14rem) * var(--map-aspect, 1.5))
   );
+  container-type: inline-size;
   aspect-ratio: var(--map-aspect, 1.5);
   border: 1px solid var(--c-line);
   background: rgb(3 7 14 / 70%);
@@ -82,13 +83,13 @@
   --zone-color: var(--map-white);
 }
 .hub-map__zone rect {
-  fill: rgba(5, 10, 20, 0.72);
+  fill: color-mix(in srgb, var(--zone-color) 7%, rgb(5 10 20 / 72%));
   stroke: var(--zone-color);
   stroke-width: 1.5px;
   vector-effect: non-scaling-stroke;
 }
 .hub-map__zone-label {
-  font-size: 2.3px;
+  font-size: 2px;
   dominant-baseline: hanging;
   text-transform: uppercase;
   letter-spacing: 0.1px;
@@ -114,7 +115,7 @@
   stroke-width: 0.25px;
 }
 .hub-map__station-label {
-  font-size: 3.2px;
+  font-size: 2.7px;
   font-weight: 700;
   letter-spacing: 0.12px;
   text-anchor: middle;
@@ -126,6 +127,61 @@
   fill: var(--c-player);
   stroke: #050a14;
   stroke-width: 0.3px;
+}
+.hub-map__favor-marks path {
+  fill: #6dff4a;
+  stroke: #050a14;
+  stroke-width: 0.5px;
+}
+.hub-map__favor-marks text {
+  font-size: 2.6px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+  fill: #050a14;
+}
+/* Wolny lewy górny róg planu, nad Kuźnią; rozmiary liczone od szerokości planu. */
+.hub-map__favors {
+  position: absolute;
+  left: 1.4%;
+  top: 2.4%;
+  width: 41%;
+  font-size: 1.35cqw;
+  line-height: 1.25;
+  text-align: left;
+}
+.hub-map__favors h3 {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 0.45em;
+  color: #6dff4a;
+  font: 600 1.2cqw / 1.2 var(--font-display);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.hub-map__favors h3 span {
+  color: var(--c-text-faint);
+  letter-spacing: 0.06em;
+}
+.hub-map__favors p {
+  margin: 0;
+  color: var(--c-text-muted);
+}
+.hub-map__favors ol {
+  margin: 0;
+  padding: 0 0 0 1.5em;
+}
+.hub-map__favors li {
+  margin-top: 0.3em;
+  color: var(--c-text-muted);
+}
+.hub-map__favors li::marker {
+  color: #6dff4a;
+  font-weight: 700;
+}
+.hub-map__favors strong {
+  margin-right: 0.5em;
+  color: var(--c-text);
 }
 .hub-map__north {
   position: absolute;

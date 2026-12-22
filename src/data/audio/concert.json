@@ -1,0 +1,27 @@
+{
+  "bpm": 88,
+  "beatsPerBar": 4,
+  "chords": {
+    "Am": ["A2", "E3", "A3", "C4", "E4"],
+    "G": ["G2", "D3", "G3", "B3", "G4"],
+    "E": ["E2", "B2", "E3", "G#3", "E4"]
+  },
+  "bars": [
+    { "chord": "Am", "play": "pick" },
+    { "chord": "Am", "play": "pick" },
+    { "chord": "Am", "play": "pick", "hum": "E3*3 . . D3 C3*2 . D3*2 ." },
+    { "chord": "G", "play": "pick", "hum": "D3*3 . . C3 B2*4 . . ." },
+    { "chord": "Am", "play": "pick", "hum": "C3*3 . . D3 E3*2 . A3*2 ." },
+    { "chord": "E", "play": "pick", "hum": "G#3*6 . . . . . . ." },
+    { "chord": "Am", "play": "strum", "hum": "A3*3 . . G3 E3*2 . C3*2 ." },
+    { "chord": "G", "play": "strum", "hum": "D3*3 . . E3 D3*2 . B2*2 ." },
+    { "chord": "E", "play": "strum", "hum": "B2*3 . . C3 D3*2 . G#2*2 ." },
+    { "chord": "Am", "play": "strum", "hum": "A2*7 . . . . . . ." },
+    { "chord": "Am", "play": "strum", "hum": "A3*3 . . B3 C4*2 . A3*2 ." },
+    { "chord": "G", "play": "strum", "hum": "B3*3 . . A3 G3*2 . D3*2 ." },
+    { "chord": "E", "play": "strum", "hum": "E3*3 . . F3 G#3*2 . B3*2 ." },
+    { "chord": "Am", "play": "strum", "hum": "A3*7 . . . . . . ." },
+    { "chord": "E", "play": "pick", "hum": "G#3*2 . E3*2 . D3*2 . B2*2 ." },
+    { "chord": "Am", "play": "last", "hum": "A2*7 . . . . . . ." }
+  ]
+}

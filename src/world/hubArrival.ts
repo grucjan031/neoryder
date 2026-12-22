@@ -70,6 +70,8 @@ export class HubArrival {
       const text = texts.find(({ id }) => id === npc.id);
       if (!text || !reactionPool(text, context)) continue;
       this.eligible.add(npc.id);
+      // Śpiący nie wita sam z siebie.
+      if (npc.asleep) continue;
       const distance = Math.hypot(
         npc.position.x - spawn.x,
         (npc.position.y ?? 0) - spawn.y,

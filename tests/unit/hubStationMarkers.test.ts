@@ -71,6 +71,13 @@ describe('znaczniki stacji kryjówki', () => {
     expect(far).toBeCloseTo(1, 5);
     // Przy stacji napis znika: z bliska widać jej szyld, a dwa napisy nachodziły na siebie.
     expect(near).toBe(0);
+    // Z daleka, ale na wprost szyldu: wystarcza szyld.
+    markers.update(1 / 60, {
+      x: workshop.position.x,
+      y: 1.6,
+      z: workshop.position.z + 40,
+    });
+    expect(sprite().material.opacity).toBe(0);
     markers.dispose();
     expect(markers.root.parent).toBeNull();
   });

@@ -28,6 +28,8 @@ import { CommandRegistry } from '../../src/ui/debugCommands';
 import { MissionScene } from '../../src/scenes/mission';
 import { levelSchema } from '../../src/world/levelSchema';
 import { levelDefinitions, levelWaves } from '../../src/world/levels';
+import { applyHubCampaign } from '../../src/world/hubCampaign';
+import { loadHubLayout } from '../../src/world/hubSchema';
 import { missionDefinitions } from '../../src/world/missions';
 import hideout from '../../src/data/hub/hideout.json';
 const id = 'm15-kamienna';
@@ -87,8 +89,57 @@ it('bierze wysokość zalania i wygląd napisu z danych stacji', () => {
   ).toBe(false);
   expect(level.terminalMessage).toMatchObject({ color: '#6dff4a', yawDeg: 0 });
 });
-// Poziom M15 ma jeszcze układ stacji sprzed przebudowy kryjówki. Zgodność brył z kryjówką wróci
-// tu razem z jego odtworzeniem (docs/maps/hideout-noir-plan.md, zadanie 10).
+/** Kryjówka w stanie, w jakim zastaje ją M15: po ukończeniu misji 1–14. */
+const before = applyHubCampaign(
+  loadHubLayout(hideout),
+  new Set(
+    [...missionDefinitions.values()]
+      .filter((m) => m.number < 15)
+      .map((m) => m.id),
+  ),
+);
+/** Wagon Tea jest na czas obławy zamknięty: pełna bryła zamiast ścian, podłogi i mebli. */
+const inHome = ({
+  position: p,
+  size: s,
+}: {
+  position: { x: number; y: number; z: number };
+  size: { x: number; y: number; z: number };
+}) =>
+  p.x - s.x / 2 > -14.01 &&
+  p.x + s.x / 2 < -0.49 &&
+  p.y - s.y / 2 > -1.31 &&
+  p.y + s.y / 2 < 2.31 &&
+  p.z - s.z / 2 > 3.09 &&
+  p.z + s.z / 2 < 5.91;
+const shared = before.blocks.filter((b) => !inHome(b));
+const covers = level.blocks.slice(shared.length + 1);
+it('stoi na tej samej stacji co kryjówka: po każdej jej zmianie `buildM15.mjs --level`', () => {
+  // Obrót bryły jest w poziomie wpisany w rozmiar albo w rotację, więc porównujemy położenie i wysokość.
+  const place = (b: {
+    position: { x: number; y: number; z: number };
+    size: { y: number };
+  }) => [b.position.x, b.position.y, b.position.z, b.size.y];
+  expect(level.blocks.slice(0, shared.length).map(place)).toEqual(
+    shared.map(place),
+  );
+  expect(level.blocks[shared.length]!.size).toEqual({
+    x: 13.5,
+    y: 3.6,
+    z: 2.8,
+  });
+  expect(level.blocks.filter(inHome)).toHaveLength(1);
+  // Wagon zewsząd ten sam, tylko bez wnętrza.
+  const models = level.decor!.map(({ model }) => model);
+  expect(models).not.toContain('kz_home_wagon');
+  expect(
+    models.filter((m) => m.startsWith('kz_home_d') && m !== 'kz_home_door'),
+  ).toEqual([]);
+  expect(level.decor!.length).toBeLessThan(before.decor!.length + 1);
+  expect(level.decor!.length).toBeGreaterThan(before.decor!.length - 20);
+  expect(covers.length).toBeGreaterThanOrEqual(12);
+  for (const cover of covers) expect(cover.model).toBeDefined();
+});
 it('ma kolejność celów, fale i dialogi obrony stacji', () => {
   expect(level.objectiveOrder).toEqual([
     'antresola',
@@ -111,27 +162,20 @@ it('ma kolejność celów, fale i dialogi obrony stacji', () => {
     { data: 10 },
     { data: 10 },
   ]);
-  const ramps = level.blocks.filter(
-    (b) => b.walkable && b.position.z === -11.5 && b.rotation?.z,
-  );
-  expect(ramps.map((b) => Math.sign(b.position.x)).sort()).toEqual([-1, 1]);
-  expect(
-    level.blocks.find(
-      (b) => b.model === 'met_drafting_table' && b.position.x === -4,
-    )?.position.z,
-  ).toBe(-10.9);
-  // Strefy układu stacji, z którego powstał poziom M15.
+  const ramps = level.blocks.filter((b) => b.walkable && b.rotation?.z);
+  // Dwa zejścia do kanału oraz schody na antresolę i galerię południową.
+  expect(ramps).toHaveLength(4);
   const zones = {
-    gallery_n: { x0: -36.7, z0: -13, x1: 36.7, z1: -10.5 },
-    wagon: { x0: -15.75, z0: -5.9, x1: -2.25, z1: -3.1 },
-    server: { x0: 8, z0: 14, x1: 22, z1: 26 },
-    platform_n: { x0: -40, z0: -13, x1: 40, z1: -6 },
-    portal_e: { x0: 40, z0: -6, x1: 46, z1: 6 },
+    deck: { x0: 4, z0: -13, x1: 24, z1: -8 },
+    forge: { x0: -50, z0: -9, x1: -34, z1: 9 },
+    server: { x0: -2, z0: 14, x1: 12, z1: 22 },
+    platform_n: { x0: -28, z0: -13, x1: 28, z1: -7 },
+    portal_e: { x0: 24, z0: -6, x1: 34, z1: 6 },
   };
   for (const [objective, zoneId] of [
-    ['szyb', 'gallery_n'],
-    ['skrzynia-1', 'wagon'],
-    ['skrzynia-2', 'wagon'],
+    ['szyb', 'deck'],
+    ['skrzynia-1', 'forge'],
+    ['skrzynia-2', 'forge'],
     ['lacznosc', 'server'],
     ['magazyn', 'platform_n'],
     ['odnoga', 'portal_e'],
@@ -253,7 +297,7 @@ it('wiązkami dwóch hakerów przerywa obronę, ponawia checkpoint i przestaje z
     // Strzelcy ostrzeliwują bezczynnego gracza z dystansu; test mierzy tylko tempo hakerów.
     commands.execute('god');
     commands.execute('mission stage 2');
-    commands.execute('tp 14 22 0 0 0');
+    commands.execute('tp 8.6 16.4 0 0 0');
     const terminal = () =>
       scene.query('mission') as {
         terminalHp: number;
@@ -391,7 +435,7 @@ it('zatapia obsadę po dojściu tafli i przez 30 sekund nie odtwarza fal', async
     bus.on('enemy_killed', (e) => victims.add(e.id));
     const basin = room.spawnEncounterEnemy('turret', { x: 0, y: -1.6, z: 0 })!;
     const platform = room.spawnEncounterEnemy('turret', { x: 10, y: 0, z: 7 })!;
-    const sniper = room.spawnEncounterEnemy('sniper', { x: -6, y: 5.5, z: 0 })!;
+    const sniper = room.spawnEncounterEnemy('sniper', { x: 6, y: 5.5, z: 1 })!;
     expect([basin, platform, sniper]).not.toContain(null);
     commands.execute('flood now');
     const spawns = vi.spyOn(room['manager'], 'spawn');
@@ -443,10 +487,11 @@ it('scala statykę w widokach serwerowni, magazynu i galerii', async () => {
   const { scene } = await missionRun(true, world);
   try {
     const camera = new PerspectiveCamera(90, 16 / 9, 0.1, 200);
+    let decals = 0;
     for (const [name, x, y, z] of [
-      ['serwerownia', 14, 1.7, 17],
-      ['magazyn', -18, 1.7, -8],
-      ['galeria', -12, 7.2, -11.5],
+      ['serwerownia', 3, 1.7, 15],
+      ['magazyn', 18, 1.7, -8.4],
+      ['galeria', 9, 7.2, -10],
     ] as const) {
       camera.position.set(x, y, z);
       camera.lookAt(0, 1, 0);
@@ -479,8 +524,10 @@ it('scala statykę w widokach serwerowni, magazynu i galerii', async () => {
       });
       console.info(name, { meshes, materials: materials.size, flatSinglePass });
       expect(meshes, name).toBeLessThanOrEqual(360);
-      expect(flatSinglePass, name).toBeGreaterThan(0);
+      decals += flatSinglePass;
     }
+    // Serwerownia nie ma plam na podłodze; hala i galeria mają.
+    expect(decals).toBeGreaterThan(0);
   } finally {
     scene.dispose();
     loader.mockRestore();
@@ -515,13 +562,12 @@ it('sprawdza barwy osłon, rekwizytów, świateł, napisu i cząstek powodziowej
         hex,
       ).toBe(false);
     };
-    const covers = level.blocks.slice(-27);
     for (const cover of covers)
       checkColor('#' + getMaterial(cover.material!).color.getHexString());
     for (const model of new Set(
       covers
         .map((b) => b.model!)
-        .concat(level.decor!.slice(-2).map((d) => d.model)),
+        .concat(level.decor!.slice(-1).map((d) => d.model)),
     ))
       assertPalette((await cloneCityModel(model))!);
     const model = scene['room']!.objectiveModel()!;
@@ -654,7 +700,7 @@ it('otwarcie zastawki usuwa obsadę torów bez kredytu, rani gracza i zapisuje z
     await store.saveMission!(dryCheckpoint);
     scene = create(true);
     await scene.init(ctx, new Scene());
-    commands.execute('tp -15 -11.6 0 0 5.5');
+    commands.execute('tp 21.6 -11.7 0 0 5.5');
     tick(72 * 60 - 2);
     expect(scene.query('mission')).toMatchObject({
       activeEncounters: ['napor'],
@@ -676,7 +722,7 @@ it('otwarcie zastawki usuwa obsadę torów bez kredytu, rani gracza i zapisuje z
       activeEncounters: [],
       floodElapsedS: 4,
     });
-    commands.execute('tp -15 -11.6 0 0 5.5');
+    commands.execute('tp 21.6 -11.7 0 0 5.5');
     tick(70);
     await expect
       .poll(async () => (await store.loadMeta())?.meta.campaign.completed)

@@ -44,7 +44,7 @@
       "kind": "defend",
       "durationS": 75,
       "radiusM": 18,
-      "position": { "x": -20, "y": 0, "z": -8.5 },
+      "position": { "x": -6.6, "y": 0, "z": -9.2 },
       "progressLabel": "Ewakuacja kamertonów",
       "pausedLabel": "EWAKUACJA WSTRZYMANA — wróć pod schody"
     },
@@ -54,7 +54,7 @@
       "kind": "interact",
       "prop": "charge",
       "optional": true,
-      "position": { "x": 44, "y": -1.6, "z": -4 },
+      "position": { "x": 25.8, "y": -1.6, "z": 1.4 },
       "holdS": 3,
       "unlockAfter": []
     },
@@ -64,7 +64,7 @@
       "kind": "defend",
       "durationS": 35,
       "radiusM": 4,
-      "position": { "x": 14, "y": 0, "z": 20 },
+      "position": { "x": 6.4, "y": 0, "z": 18.4 },
       "progressLabel": "Czyszczenie terminala",
       "pausedLabel": "CZYSZCZENIE WSTRZYMANE — wróć do terminalu"
     },
@@ -74,7 +74,7 @@
       "kind": "interact",
       "prop": "toolbox",
       "optional": true,
-      "position": { "x": -12, "y": 0, "z": -4.5 },
+      "position": { "x": -43.5, "y": 0, "z": -3.6 },
       "holdS": 2,
       "unlockAfter": ["antresola"]
     },
@@ -84,7 +84,7 @@
       "kind": "interact",
       "prop": "toolbox",
       "optional": true,
-      "position": { "x": -7.5, "y": 0, "z": -4.5 },
+      "position": { "x": -37.6, "y": 0, "z": 1.6 },
       "holdS": 2,
       "unlockAfter": ["antresola"]
     },
@@ -103,7 +103,7 @@
       "id": "szyb",
       "label": "Wejdź do szybu",
       "kind": "exit",
-      "position": { "x": -15, "y": 5.5, "z": -11.6 },
+      "position": { "x": 21.6, "y": 5.5, "z": -11.7 },
       "holdS": 1,
       "unlockAfter": ["zastawka"]
     }
@@ -191,7 +191,7 @@
       "lines": [
         {
           "speaker": "wolan",
-          "text": "Ostatnia trójka jest w szybie. Zejdź do wagonu-warsztatu Miry, jeśli potrzebujesz zapasów, i ruszaj na drugą stronę torów!"
+          "text": "Ostatnia trójka jest w szybie. Skrzynie z zapasami stoją w Kuźni. Weź, co trzeba, i ruszaj do serwerowni, na drugą stronę torów!"
         }
       ]
     },
@@ -204,7 +204,7 @@
         },
         {
           "speaker": "mira",
-          "text": "Przebijaj się przez wagon albo nieckę torów, Kurier! Jeśli położą terminal Bajta, tracimy plany z M10 i cały ślad „Chóru”!"
+          "text": "Przebijaj się kładką albo niecką torów, Kurier! Jeśli położą terminal Bajta, tracimy plany z M10 i cały ślad „Chóru”!"
         }
       ]
     },

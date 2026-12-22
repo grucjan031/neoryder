@@ -1,0 +1,406 @@
+{
+  "names": {
+    "szron": "Szron z naparstkiem",
+    "kurier": "Kurier z tektury",
+    "maszt": "Maszt z rolek",
+    "wolan": "Doktor z fartuchem",
+    "tomasz": "Lalka z pogrzebaczem",
+    "tymon": "Tymczasowy Tymon"
+  },
+  "plays": [
+    {
+      "id": "start",
+      "title": "Szron kontra Maszt",
+      "cast": [
+        {
+          "who": "szron",
+          "x": -0.36
+        },
+        {
+          "who": "kurier",
+          "x": 0.02
+        },
+        {
+          "who": "maszt",
+          "x": 0.36
+        }
+      ],
+      "lines": [
+        {
+          "who": "maszt",
+          "move": "shake",
+          "text": "Jestem Maszt. Jestem wysoki i wszystko słyszę."
+        },
+        {
+          "who": "szron",
+          "move": "bow",
+          "text": "Dzień dobry. Przyszedłem cię wyłączyć."
+        },
+        {
+          "who": "maszt",
+          "move": "shake",
+          "text": "Nie możesz. Mam antenę."
+        },
+        {
+          "who": "szron",
+          "move": "hop",
+          "text": "A ja mam Kuriera."
+        },
+        {
+          "who": "kurier",
+          "move": "hop",
+          "text": "Nie ma mnie. Jestem w drodze."
+        },
+        {
+          "who": "szron",
+          "move": "none",
+          "text": "Poczekamy."
+        },
+        {
+          "who": "kurier",
+          "move": "charge",
+          "text": "Już. Były schody."
+        },
+        {
+          "who": "maszt",
+          "move": "fall",
+          "text": "Au. Koniec audycji."
+        },
+        {
+          "who": "szron",
+          "move": "bow",
+          "text": "Dziękuję. Herbata o szóstej."
+        }
+      ]
+    },
+    {
+      "id": "fasola",
+      "after": "m06-odlewnia",
+      "title": "Maszt rośnie",
+      "cast": [
+        {
+          "who": "szron",
+          "x": -0.36
+        },
+        {
+          "who": "kurier",
+          "x": 0.02
+        },
+        {
+          "who": "maszt",
+          "x": 0.36
+        }
+      ],
+      "lines": [
+        {
+          "who": "maszt",
+          "move": "shake",
+          "text": "Urosłem o jedną rolkę. Teraz słyszę nawet, co jecie."
+        },
+        {
+          "who": "szron",
+          "move": "none",
+          "text": "Fasolę."
+        },
+        {
+          "who": "maszt",
+          "move": "shake",
+          "text": "Znowu?!"
+        },
+        {
+          "who": "kurier",
+          "move": "hop",
+          "text": "Znowu. Idę po chleb. Po drodze cię przewrócę."
+        },
+        {
+          "who": "maszt",
+          "move": "shake",
+          "text": "Którego? Jest nas dużo!"
+        },
+        {
+          "who": "kurier",
+          "move": "charge",
+          "text": "Po kolei."
+        },
+        {
+          "who": "maszt",
+          "move": "fall",
+          "text": "To ja byłem pierwszy."
+        },
+        {
+          "who": "szron",
+          "move": "bow",
+          "text": "Fasola była dobra. Mówię to, bo Kaja patrzy."
+        }
+      ]
+    },
+    {
+      "id": "doktor",
+      "after": "m12-sluza",
+      "title": "Maszt u doktora",
+      "cast": [
+        {
+          "who": "wolan",
+          "x": -0.34
+        },
+        {
+          "who": "kurier",
+          "x": 0.02
+        },
+        {
+          "who": "maszt",
+          "x": 0.36
+        }
+      ],
+      "lines": [
+        {
+          "who": "wolan",
+          "move": "bow",
+          "text": "Proszę powiedzieć „aaa”."
+        },
+        {
+          "who": "maszt",
+          "move": "shake",
+          "text": "Aaa. Wszyscy mnie słuchają i boli mnie szyja."
+        },
+        {
+          "who": "wolan",
+          "move": "none",
+          "text": "To od patrzenia z góry. Proszę zejść."
+        },
+        {
+          "who": "maszt",
+          "move": "shake",
+          "text": "Nie umiem. Nikt mi nie pokazał schodów."
+        },
+        {
+          "who": "kurier",
+          "move": "hop",
+          "text": "Ja znam wszystkie schody."
+        },
+        {
+          "who": "wolan",
+          "move": "none",
+          "text": "Recepta: trzy razy dziennie być cicho."
+        },
+        {
+          "who": "maszt",
+          "move": "shake",
+          "text": "A lizak?"
+        },
+        {
+          "who": "wolan",
+          "move": "bow",
+          "text": "Po wyłączeniu."
+        }
+      ]
+    },
+    {
+      "id": "odwolane",
+      "after": "m14-palacz",
+      "title": "Bez tytułu",
+      "cast": [
+        {
+          "who": "szron",
+          "x": -0.36
+        },
+        {
+          "who": "tomasz",
+          "x": 0.3
+        },
+        {
+          "who": "kurier",
+          "x": -0.02
+        }
+      ],
+      "lines": [
+        {
+          "who": "szron",
+          "move": "none",
+          "text": "Dzisiaj nie ma przedstawienia."
+        },
+        {
+          "who": "kurier",
+          "move": "none",
+          "text": "Jest. Tylko nikt nie wie, co ma mówić."
+        },
+        {
+          "who": "szron",
+          "move": "none",
+          "text": "Ola, to się nagrywa."
+        },
+        {
+          "who": "kurier",
+          "move": "none",
+          "text": "Wiem. Zostaw."
+        }
+      ]
+    },
+    {
+      "id": "proba",
+      "after": "m15-kamienna",
+      "title": "Próba",
+      "cast": [
+        {
+          "who": "szron",
+          "x": -0.4
+        },
+        {
+          "who": "kurier",
+          "x": -0.1
+        },
+        {
+          "who": "wolan",
+          "x": 0.14
+        },
+        {
+          "who": "tymon",
+          "x": 0.42
+        }
+      ],
+      "lines": [
+        {
+          "who": "szron",
+          "move": "none",
+          "text": "Próba. Sprawdzam obecność. Kurier?"
+        },
+        {
+          "who": "kurier",
+          "move": "hop",
+          "text": "Obecność potwierdzam."
+        },
+        {
+          "who": "szron",
+          "move": "none",
+          "text": "Doktor Wolan?"
+        },
+        {
+          "who": "wolan",
+          "move": "bow",
+          "text": "Jestem. Proszę nie kaszleć za kulisami."
+        },
+        {
+          "who": "szron",
+          "move": "none",
+          "text": "Tymon?"
+        },
+        {
+          "who": "kurier",
+          "move": "none",
+          "text": "Tymczasowy. Prawdziwy jest w drodze."
+        },
+        {
+          "who": "szron",
+          "move": "bow",
+          "text": "To czekamy. Mamy bilety na każdy dzień."
+        }
+      ]
+    },
+    {
+      "id": "rekawy",
+      "after": "m18-strojenie",
+      "title": "Nowe rękawy",
+      "cast": [
+        {
+          "who": "tymon",
+          "x": -0.34
+        },
+        {
+          "who": "kurier",
+          "x": 0.02
+        },
+        {
+          "who": "maszt",
+          "x": 0.36
+        }
+      ],
+      "lines": [
+        {
+          "who": "tymon",
+          "move": "bow",
+          "text": "Wróciłem. Mam nowe rękawy."
+        },
+        {
+          "who": "maszt",
+          "move": "shake",
+          "text": "Znam cię. Mówiłem przez ciebie."
+        },
+        {
+          "who": "tymon",
+          "move": "none",
+          "text": "Wiem. Teraz mówię sam. Nie."
+        },
+        {
+          "who": "maszt",
+          "move": "shake",
+          "text": "Tylko tyle?"
+        },
+        {
+          "who": "tymon",
+          "move": "none",
+          "text": "Długo ćwiczyłem."
+        },
+        {
+          "who": "kurier",
+          "move": "charge",
+          "text": "Wchodzimy? Bo widownia zapłaciła guzikiem."
+        },
+        {
+          "who": "maszt",
+          "move": "fall",
+          "text": "Znowu schody..."
+        }
+      ]
+    },
+    {
+      "id": "cisza",
+      "after": "m20-cisza",
+      "title": "Cisza",
+      "cast": [
+        {
+          "who": "szron",
+          "x": -0.4
+        },
+        {
+          "who": "kurier",
+          "x": -0.14
+        },
+        {
+          "who": "tymon",
+          "x": 0.12
+        },
+        {
+          "who": "wolan",
+          "x": 0.4
+        }
+      ],
+      "lines": [
+        {
+          "who": "szron",
+          "move": "bow",
+          "text": "Sztuka pod tytułem „Cisza”. Prosimy wyłączyć maszty."
+        },
+        {
+          "who": "kurier",
+          "move": "hush",
+          "text": "..."
+        },
+        {
+          "who": "kurier",
+          "move": "hop",
+          "text": "Koniec. Można kaszleć."
+        },
+        {
+          "who": "tymon",
+          "move": "hop",
+          "text": "Bis?"
+        },
+        {
+          "who": "szron",
+          "move": "bow",
+          "text": "Bis jest jutro. Też cisza."
+        }
+      ]
+    }
+  ]
+}

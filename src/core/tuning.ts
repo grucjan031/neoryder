@@ -1656,6 +1656,13 @@ export const tuning = {
         roots: [-2, -7, 0, -5],
         chordSemitones: [12, 17, 19, 22],
       },
+      /** Czwarta przegródka szafy: walc odblokowany sprawą `walc`. */
+      waltz: {
+        bpm: 126,
+        beatsPerBar: 3,
+        roots: [5, 5, -2, -2, 0, 0, 5, 0],
+        chordSemitones: [12, 15, 19],
+      },
     },
     ambienceJukeboxBars: 8,
     ambienceJukeboxBeatsPerBar: 4,
@@ -1691,11 +1698,28 @@ export const tuning = {
       cooking: { radiusM: 9, gain: 0.25, filterHz: 2400, toneHz: 0 },
       water: { radiusM: 14, gain: 0.3, filterHz: 700, toneHz: 0 },
       rumble: { radiusM: 22, gain: 0.5, filterHz: 140, toneHz: 36 },
+      concert: { radiusM: 20, gain: 1.6, filterHz: 5200, toneHz: 0 },
     },
     /** Przejazd pociągu w portalu E: szczytowa głośność źródła `rumble` (obwiednia sin², czas z zdarzenia). */
     portalTrainGain: 0.9,
     /** Czas przejazdu, gdy zdarzenie nie podaje długości (s). */
     portalTrainDefaultS: 7,
+    /** Koncert na żywo: struny (Karplus-Strong), nucenie i stopa; czasy w s. */
+    concert: {
+      pluckBrightness: 0.5,
+      pluckS: 2.4,
+      pluckDecayS: 2.6,
+      pluckFadeS: 0.08,
+      pluckGain: 0.5,
+      humGain: 0.075,
+      humVibrato: 0.006,
+      humVibratoHz: 5.2,
+      humAttackS: 0.07,
+      humReleaseS: 0.12,
+      stompGain: 0.3,
+      stompHz: 68,
+      stompS: 0.16,
+    },
     ambienceCrowdBands: {
       lowHz: 350,
       midHz: 850,
@@ -2624,7 +2648,7 @@ export const tuning = {
     bagDamping: 0.75,
     bagMaxAngleRad: 0.5,
     bagRestEpsilon: 0.001,
-    bagCeilingM: 5,
+    bagCeilingM: 4,
     bagRopeRadiusM: 0.018,
     bagRopeSegments: 8,
     bagRimExtraM: 0.02,
@@ -2726,6 +2750,213 @@ export const tuning = {
     ratRetryS: 1,
     ratBurstHz: 8,
     ratBurstFraction: 0.12,
+    /** Nocna drezyna bez świateł: pierwszy przejazd i odstęp (s), czas dojazdu i odjazdu (s), postój (s), rozświetlanie latarni (s). */
+    nightTrainFirstS: { min: 45, max: 80 },
+    nightTrainIntervalS: { min: 260, max: 420 },
+    nightTrainRollS: 15,
+    nightTrainHoldS: 11,
+    nightTrainLanternFadeS: 1.6,
+    nightTrainLanternColor: '#ffae1a',
+    nightTrainGlowM: 3.4,
+    /** Wychylenie dźwigni (rad), jej faza na metr drogi i odstęp stuków na złączach szyn (m). */
+    nightTrainLeverRad: 0.3,
+    nightTrainLeverRadPerM: 1.7,
+    nightTrainJointM: 2.4,
+    nightTrainCommentRadiusM: 22,
+    /** Poranna łódź: pierwszy kurs (s), wpłynięcie i odpłynięcie (s), przerwa na cumowanie (s), jeden kurs żurawika (s). */
+    ferryFirstS: { min: 14, max: 26 },
+    ferryGlideS: 26,
+    ferryMoorS: 2.4,
+    ferryCraneS: 6.4,
+    ferryCommentRadiusM: 20,
+    /** Zanurzenie (m), kołysanie (Hz, m, rad). */
+    ferryDraughtM: 0.06,
+    ferryBobHz: 0.23,
+    ferryBobM: 0.012,
+    ferryRollRad: 0.02,
+    /** Drąg: rytm pchnięć (s), chwyt od końca (m), wysuw (m), pochylenie i obrót przewoźnika (rad, 1/s). */
+    ferryStrokeS: 3.4,
+    ferryPoleGripM: 2.1,
+    ferryPoleLiftM: 0.85,
+    ferryLeanRad: 0.09,
+    ferryTurnRad: 0.6,
+    ferryTurnRate: 1.6,
+    ferryCrateSkewRad: 0.05,
+    ferryLanternColor: '#ffae1a',
+    ferryLanternOpacity: 0.85,
+    ferryGlowM: 2.6,
+    /** Bilard w barze: prędkość białej po uderzeniu (m/s), opór sukna (m/s²), sprężystość bil i band, podkroki, próg stuku (m/s). */
+    billiardCueSpeedMS: { min: 4.3, max: 4.8 },
+    billiardFrictionMS2: 0.36,
+    billiardBounce: 0.96,
+    billiardCushionBounce: 0.74,
+    billiardSubsteps: 6,
+    billiardClickMinMS: 0.12,
+    /** Wieczorny koncert Jarka: pierwszy występ, przerwy (s) i zasięg od sceny (m). */
+    concertFirstS: { min: 6, max: 16 },
+    concertGapS: { min: 100, max: 170 },
+    concertHeardM: 14,
+    concertCommentRadiusM: 16,
+    concertPoseFadeS: 0.6,
+    /** Ruch dłoni: przesunięcie chwytu na gryfie i zamach nad strunami (m). */
+    concertGripM: 0.07,
+    concertStrumM: 0.07,
+    /** Gitara w układzie siedzącej postaci (m, rad). */
+    concertGuitar: {
+      position: { x: -0.06, y: 0.56, z: 0.27 },
+      pitch: -0.18,
+      yaw: 0.28,
+      roll: 0.26,
+    },
+    /** Noże w filar: linia rzutu (m od tarczy), drżenie dłoni (m), przerwa między nożami i po serii (s). */
+    knifeLineM: 2.75,
+    knifeSwayM: 0.085,
+    knifeCooldownS: 0.55,
+    knifeRoundPauseS: 1.6,
+    /** Lot (s), łuk (m), obroty, skręt wbitego noża (rad), punkt wyrzutu względem oka (m), odbicie i spadek pudła. */
+    knifeFlightS: 0.3,
+    knifeArcM: 0.09,
+    knifeTurns: 1.5,
+    knifeRollRad: 0.35,
+    /** Zwis rękojeści wbitego noża (rad) i skala modelu: oba dla czytelności z linii rzutu. */
+    knifeDroopRad: 0.5,
+    knifeScale: 1.35,
+    knifeHand: { x: 0.24, y: -0.2, z: 0.35 },
+    knifeBounceMS: 0.9,
+    knifeFallMS2: 9.8,
+    /** Seria (max 50): próg rekordu do skomentowania, dobra i słaba seria. */
+    knifeRecordMin: 20,
+    knifeGoodMin: 34,
+    knifePoorMax: 9,
+    knifeMarkerColor: '#fff1d6',
+    /** Teatrzyk: czas kwestii (stały i na znak, s), cisza (s), odległość, z której widownia „wychodzi” (m). */
+    puppetLineBaseS: 1.8,
+    puppetCharS: 0.045,
+    puppetHushS: 4,
+    /** Ostatnia kwestia wybrzmiewa, zanim ktoś zaklaszcze (s). */
+    puppetEndS: 0.3,
+    /** Światło rampy: siła na lalkach w przerwie i w czasie sztuki, tempo rozjaśniania (1/s). */
+    puppetIdleLight: 0.22,
+    puppetPlayLight: 0.85,
+    puppetLightRate: 3,
+    puppetLeaveM: 6,
+    /** Ruch kukiełek: rytm mowy (Hz, m), czas gestu (s), skok, ukłon, kiwanie, upadek i zwrot do mówiącego (rad). */
+    puppetTalkHz: 3.4,
+    puppetTalkM: 0.022,
+    puppetMoveS: 0.9,
+    puppetHopM: 0.09,
+    puppetBowRad: 0.7,
+    puppetShakeRad: 0.22,
+    puppetShakeHz: 2.2,
+    puppetChargeReach: 0.62,
+    puppetFallS: 0.45,
+    puppetFallRad: 1.45,
+    puppetTurnRad: 0.6,
+    /** „Ostatni kurs”: zasłona tunelu (s), odcinek z rozpędem i hamowaniem (s), postój z zapowiedzią (s). */
+    rideDarkS: 1.4,
+    rideRunS: 9,
+    rideAccelS: 3,
+    rideBrakeS: 2.6,
+    rideStopS: 4.4,
+    /** Prędkość (m/s), odstęp złączy szyn (m), lampy tunelu na stronę i ich odstęp (m), smuga przy pełnej prędkości. */
+    rideSpeedMS: 17,
+    rideJointM: 12.5,
+    rideLampCount: 6,
+    rideLampGapM: 5.2,
+    rideStreak: 4.5,
+    /** Światła przed kabiną i głębia tunelu (m). */
+    rideFrontLamps: 8,
+    rideFrontDepthM: 70,
+    /** Wychylenie nastawnika (rad) i tempo (1/s). */
+    rideLeverRad: 1.5,
+    rideLeverRate: 5,
+    /** Bramki w śluzie: tempo obrotu (1/s), zasięg przejścia obok słupka (m) i najdłuższy krok liczony jako ruch (m). */
+    turnstileRate: 7,
+    turnstileReachM: 2.7,
+    turnstileMaxStepM: 1.5,
+    turnstileColors: { out: '#ffae1a', back: '#6dff4a', passes: '#3d7bff' },
+    /** Niebo z żarówek: odstęp od sklepienia (ułamek promienia), promienie (m), jasność i tempo pulsu. */
+    starInset: 0.13,
+    starRadiusM: 0.2,
+    starDustCount: 420,
+    starDustRadiusM: 0.062,
+    starWireM: 0.035,
+    starWireLevel: 0.75,
+    starNewestRate: 0.8,
+    /** Po tylu sekundach leżenia ktoś w pobliżu zagaduje (s, m); szansa na słowo przy bramce. */
+    starsCommentS: 9,
+    starsCommentRadiusM: 14,
+    gateCommentChance: 0.4,
+    /** Jasność drobnych światełek po całej kampanii. */
+    starAllBoost: 1.35,
+    /** „Nit w rurze”: prędkość (px/s) i jej przyrost na przebyty piksel. */
+    arcadeSpeed: { start: 105, max: 260, gainPerPx: 0.0125 },
+    /** Zmiana toru (s na tor), widoczny odcinek rury (px), zasięg zetknięcia (px, tory). */
+    arcadeLaneS: 0.11,
+    arcadeViewPx: 280,
+    arcadeReachPx: 17,
+    arcadeReachLanes: 0.55,
+    /** Odstęp kolumn przeszkód (s) i skrócenie na odcinek rury o długości `arcadeStagePx`. */
+    arcadeGapS: { max: 1.15, min: 0.62, perStage: 0.13 },
+    arcadeStagePx: 2600,
+    arcadePxPerPoint: 10,
+    arcadeNutPoints: 15,
+    arcadeNutChance: 0.55,
+    arcadeHelmetChance: 0.12,
+    /** Nietykalność po utracie kasku (s) i przerwa przed kolejnym biegiem (s). */
+    arcadeSafeS: 1.2,
+    arcadeRetryS: 0.7,
+    /** Tafla ekranu (m), odległość rysowania (m) i odświeżanie tablicy (s). */
+    arcadeScreenM: { w: 0.56, h: 0.42 },
+    arcadeCullM: 9,
+    arcadeIdleFrameS: 0.1,
+    /** Kolejka na makiecie Tea (m/s). */
+    dioramaSpeedMS: 0.2,
+    /** Połowa długości i szerokości wnętrza wagonu (m). */
+    rideCarHalfM: { x: 6.4, z: 1.15 },
+    /** Ponowne ustawienie po wbiciu wszystkich (s), ruch kija (s), odstęp kija od białej (m), zasięg rysowania (m). */
+    billiardRerackS: 5,
+    billiardStrokeS: 0.22,
+    billiardCueGapM: 0.09,
+    billiardAimColor: '#fff1d6',
+    billiardCullM: 22,
+    toyCommentRadiusM: 11,
+    /** Drobne sprawy mieszkańców: ile propozycji naraz i ile stoi karta z notatką. */
+    favorMaxOpen: 4,
+    favorCardS: 7,
+    favorGlintColor: '#ffd27a',
+    favorGlintM: 0.8,
+    favorGlintY: 0.12,
+    favorFloatGlintY: 0.3,
+    favorGlintHz: 0.7,
+    /** Szansa, że ktoś skomentuje wbitą bilę, łódkę albo gitarę (0-1). */
+    toyCommentChance: 0.45,
+    /** Papierowe łódki: limit, liczba na wejściu, odstęp cudzych (s), odnowienie (s), prąd (m/s), pół szerokości nurtu (m). */
+    boatMax: 9,
+    boatInitialCount: 2,
+    boatStrayS: { min: 55, max: 110 },
+    boatCooldownS: 1.2,
+    boatSpeedMS: 0.42,
+    boatLaneM: 0.9,
+    boatWanderM: 0.35,
+    boatPull: 0.12,
+    boatSettleS: 6,
+    /** Zsunięcie z nabrzeża (s), jego łuk (m), miejsce wodowania (z) i krawędź względem skrzynki. */
+    boatDropS: 0.9,
+    boatHopM: 0.18,
+    boatShoreZ: -5.1,
+    boatQuayOffset: { x: 0, y: 0.12, z: 0.75 },
+    boatBobHz: 0.42,
+    boatBobM: 0.012,
+    boatYawRad: 0.45,
+    boatFadeM: 5,
+    boatScale: 2,
+    boatGlowM: 2.8,
+    boatAuraM: 1.7,
+    /** Wierzch skrzynki z łódkami (m). */
+    boatStandTopM: 0.5,
+    boatCandleColor: '#ffae1a',
+    guitarCooldownS: 1.1,
     /** Spadek napięcia: odstęp od początku do początku i pierwszy po wejściu (s), czas trwania (s), poziom minimalny (0-1), promień wyboru komentującego NPC (m). */
     powerDipIntervalS: { min: 240, max: 480 },
     powerDipFirstS: { min: 90, max: 180 },
@@ -2750,6 +2981,11 @@ export const tuning = {
     trainLowHz: 38,
     trainFilterHz: 130,
     trainToneGain: 0.45,
+    /** Drżenie lamp w szczycie przejazdu (0-1; zero przy wyłączonych błyskach), jego częstotliwość (Hz), szansa i promień komentarza (m). */
+    trainLampDip: 0.2,
+    trainLampHz: 2.3,
+    trainCommentChance: 0.6,
+    trainCommentRadiusM: 12,
     trainShakeIntensity: 0.16,
     trainShakeS: 1.5,
     trainDustMax: 96,
@@ -2764,6 +3000,7 @@ export const tuning = {
     trainDustDriftMS: 0.2,
     trainDustFallMS: 0.3,
     trainDustSizeM: 0.035,
+    trainDustOpacity: 0.55,
     trainDustColor: '#b7ada0',
     interactRangeM: 3.5,
     focusPaddingM: 0.2,
@@ -2809,11 +3046,42 @@ export const tuning = {
     npcSkinColor: '#8a8279',
     npcGearColor: '#2f2c28',
     npcMetalColor: '#6d737b',
+    /** Mimika mieszkańców: okres i czas mrugnięcia (s), kąt domknięcia powiek (rad). */
+    npcBlinkPeriodS: 4.4,
+    npcBlinkS: 0.17,
+    npcLidCloseRad: 0.95,
+    /** Pora stacji: opóźnienie i czas napisu z godziną oraz ściemnienie przy drzemce (s). */
+    shiftCaptionDelayS: 1.2,
+    shiftCaptionS: 5,
+    napFadeS: 2.2,
+    /** Śpiący: opad głowy na siedząco i skręt na leżąco (rad), oddech (Hz), barwy koców. */
+    npcSleepNodRad: 0.62,
+    npcSleepTurnRad: 0.55,
+    npcSleepBreathHz: 0.22,
+    npcBlanketColors: ['#4a4f63', '#5a4c3c', '#3f5148', '#57495f', '#6a5a44'],
+    /** Usta przy mówieniu: tempo sylab (Hz), opad dolnej wargi (m) i rozciągnięcie szczeliny ust. */
+    npcMouthHz: 4.2,
+    npcLipDropM: 0.008,
+    npcMouthOpen: 3.2,
+    /** Do tej odległości (m) mieszkaniec ma pełną twarz i detale stroju; margines przeciw migotaniu. */
+    npcDetailM: 9,
+    npcDetailMarginM: 1,
+    /** Drobne rekwizyty interaktywne (miski, księga, worek) znikają dalej niż tyle metrów od kamery. */
+    propCullM: 26,
+    /** Podnoszenie wzroku na gracza: limit (rad), szybkość (1/s) i wysokość oczu nad kością głowy (m). */
+    npcPitchMaxRad: 0.75,
+    npcPitchRate: 4,
+    npcEyeAboveHeadM: 0.127,
+    /** Dzieci (skala postaci poniżej progu) mają głowę większą względem ciała. */
+    npcChildScale: 0.8,
+    npcChildHead: 1.22,
     /** Zapas (m) ponad sferę NPC w teście kadru. */
     npcCullMarginM: 0.3,
     npcRouteSampleM: 0.25,
     npcRouteStaticClearanceM: 0.9,
     chatterRadiusM: 5,
+    /** Rozmowa rusza dopiero, gdy żadna para uczestników nie stoi dalej od siebie (m). */
+    chatterSpreadM: 9,
     chatterLineBaseS: 1.8,
     chatterLineCharS: 0.045,
     chatterGapS: 0.45,

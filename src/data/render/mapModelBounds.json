@@ -8843,80 +8843,5838 @@
     "max": [1.925, 2.76, 1.245],
     "materials": ["mat_nat_granite", "mat_nat_lichen", "mat_nat_granite_snow"]
   },
-  "cave_shell": {"min":[-22.3003,-0.4,-21.2537],"max":[22.8457,12.9617,26.156],"materials":["mat_brk_dark","mat_cave_floor","mat_cave_flowstone","mat_cave_rock","mat_cave_rock_wet"]},
-  "cave_desk_rig": {"min":[-1.15,0,-1.0094],"max":[1.1901,1.59,0.45],"materials":["mat_brk_dark","mat_cable","mat_hivis","mat_metal","mat_neon_green","mat_plastic","mat_trim","mat_wood"]},
-  "cave_comms_desk": {"min":[-0.8,0,-0.7608],"max":[0.8,1.7475,0.4],"materials":["mat_brk_dark","mat_cable","mat_gol_dark","mat_metal","mat_neon_amber","mat_plastic","mat_trim","mat_wood"]},
-  "cave_monitor_wall": {"min":[-1.56,0,-0.9127],"max":[1.56,2.5,0.35],"materials":["mat_brk_dark","mat_cable","mat_metal","mat_neon_green","mat_neon_white","mat_plastic","mat_rubber"]},
-  "cave_server_rack_a": {"min":[-0.35,0,-1.3603],"max":[0.35,2.06,0.5],"materials":["mat_brk_dark","mat_cable","mat_gol_dark","mat_metal","mat_neon_amber","mat_neon_green","mat_neon_white"]},
-  "cave_server_rack_b": {"min":[-0.35,0,-1.3516],"max":[0.35,2.06,0.5],"materials":["mat_brk_dark","mat_cable","mat_gol_dark","mat_metal","mat_neon_amber","mat_neon_green","mat_neon_white"]},
-  "cave_crate_tarp": {"min":[-1.1925,-0.01,-1.3097],"max":[1.05,1.2152,1.312],"materials":["mat_cave_tarp","mat_metal","mat_paint","mat_trim","mat_wood"]},
-  "cave_case_stack": {"min":[-1.0221,0,-0.3386],"max":[1.13,1.08,0.78],"materials":["mat_gol_dark","mat_hivis","mat_metal","mat_paint"]},
-  "cave_work_lamp": {"min":[-0.49,0,-2.308],"max":[0.5466,2.1461,0.3716],"materials":["mat_brk_dark","mat_cable","mat_hivis","mat_metal","mat_neon_white","mat_rubber"]},
-  "cave_work_lamp_single": {"min":[-0.4788,0,-2.308],"max":[0.5466,2.1461,0.3716],"materials":["mat_brk_dark","mat_cable","mat_hivis","mat_metal","mat_neon_white","mat_rubber"]},
-  "cave_grate_deck": {"min":[-3.0475,0,-1.54],"max":[3.0475,0.323,1.85],"materials":["mat_brk_dark","mat_cave_grate","mat_hivis","mat_metal","mat_neon_amber"]},
-  "cave_cable_run_a": {"min":[-3.5128,-0.002,-0.4634],"max":[3.5106,0.07,0.5332],"materials":["mat_cable","mat_hivis","mat_rubber"]},
-  "cave_cable_run_b": {"min":[-2.2654,-0.002,-0.486],"max":[2.2629,0.07,0.5332],"materials":["mat_cable","mat_hivis","mat_rubber"]},
-  "cave_generator": {"min":[-1.45,0,-0.6088],"max":[1,1.9632,0.5],"materials":["mat_brk_dark","mat_hivis","mat_metal","mat_neon_amber","mat_neon_green","mat_paint","mat_rubber","mat_rust"]},
-  "cave_cot": {"min":[-0.963,-0.005,-0.365],"max":[1.6,0.715,0.365],"materials":["mat_fabric","mat_metal","mat_neon_amber","mat_paint","mat_plastic","mat_wood"]},
-  "cave_workbench": {"min":[-1,0,-0.4214],"max":[1,1.5769,0.4],"materials":["mat_brk_dark","mat_hivis","mat_metal","mat_neon_green","mat_neon_white","mat_plastic","mat_wood"]},
-  "cave_power_box": {"min":[-1.311,0,-0.6164],"max":[1.213,1.3,1.4099],"materials":["mat_brk_dark","mat_cable","mat_gol_dark","mat_hivis","mat_metal","mat_neon_amber","mat_neon_green"]},
-  "cave_hatch_frame": {"min":[-2.6,0,-0.35],"max":[2.6,3.75,0.5],"materials":["mat_brk_dark","mat_cable","mat_gol_dark","mat_hivis","mat_metal","mat_neon_amber","mat_trim"]},
-  "cave_barrels": {"min":[-0.3,0,-0.82],"max":[0.92,0.92,0.4],"materials":["mat_gol_dark","mat_hivis","mat_metal","mat_paint","mat_rust"]},
-  "cave_light_string_a": {"min":[-8.532,3.225,-1.3917],"max":[9.2034,4.9108,4.415],"materials":["mat_brk_dark","mat_cable","mat_neon_white"]},
-  "cave_light_string_b": {"min":[-8.9639,3.4688,-18.9317],"max":[-2.2687,5.0107,-2.2578],"materials":["mat_brk_dark","mat_cable","mat_neon_white"]},
-  "cave_light_string_c": {"min":[10.3119,3.6306,-2.6798],"max":[21.9813,4.8107,4.2483],"materials":["mat_brk_dark","mat_cable","mat_neon_white"]},
-  "cave_light_string_d": {"min":[-12.3912,3.1406,-0.9204],"max":[-9.3703,4.4109,10.3754],"materials":["mat_brk_dark","mat_cable","mat_neon_white"]},
-  "cave_training_post": {"min":[-0.4417,-0.005,-0.4388],"max":[0.4417,2.04,0.4388],"materials":["mat_brk_dark","mat_metal","mat_rubber","mat_trim","mat_wood"]},
-  "cave_cable_main_a": {"min":[1.3401,0.003,-13.9657],"max":[12.7425,0.051,23.6186],"materials":["mat_cable","mat_hivis"]},
-  "cave_cable_main_b": {"min":[-15.515,0.003,-14.2396],"max":[-2.8699,0.051,-1.7849],"materials":["mat_cable","mat_hivis"]},
-  "cave_tunnel_arch": {"min":[-3.4,0,-0.15],"max":[3.4,3.92,0.15],"materials":["mat_brk_dark","mat_cable","mat_hivis","mat_metal","mat_neon_amber"]},
-  "cave_led_strip_a": {"min":[-10.884,0.0211,-20.3227],"max":[10.4832,3.1193,-14.9544],"materials":["mat_cable","mat_metal","mat_neon_amber"]},
-  "cave_led_strip_b": {"min":[-21.1728,0.0205,-6.6794],"max":[-18.8093,2.8193,9.5511],"materials":["mat_cable","mat_metal","mat_neon_white"]},
-  "cave_led_strip_c": {"min":[16.7826,0.0209,-8.7143],"max":[22.2834,2.9193,7.7698],"materials":["mat_cable","mat_metal","mat_neon_amber"]},
-  "cave_pallet": {"min":[-0.6,0,-0.5006],"max":[0.6,0.143,0.5006],"materials":["mat_rust","mat_wood"]},
-  "cave_duckboard": {"min":[-1.2,0,-0.3617],"max":[1.2,0.064,0.3624],"materials":["mat_wood"]},
-  "cave_tent": {"min":[-1.8614,-0.01,-1.4],"max":[1.8614,1.678,1.65],"materials":["mat_cable","mat_cave_tarp","mat_fabric","mat_metal","mat_neon_amber","mat_neon_white","mat_paint","mat_trim","mat_wood"]},
-  "cave_cable_bundle_a": {"min":[2.4648,-0.0141,-15.1381],"max":[5.8021,0.4442,-14.3006],"materials":["mat_brk_dark","mat_cave_cables","mat_hivis"]},
-  "cave_cable_bundle_b": {"min":[-1.6159,-0.011,-18.16],"max":[6.0308,0.125,-15.8749],"materials":["mat_brk_dark","mat_cave_cables","mat_hivis"]},
-  "met_canteen_table": {"min":[-1.5,0,-0.45],"max":[1.5,1,0.45],"materials":["mat_cable","mat_hivis","mat_machine","mat_metal","mat_paint","mat_rubber","mat_rust","mat_wood"]},
-  "met_canteen_bench": {"min":[-1.5,0,-0.25],"max":[1.5,0.48,0.25],"materials":["mat_cable","mat_hivis","mat_machine","mat_metal","mat_paint","mat_rubber","mat_rust","mat_wood"]},
-  "met_canteen_counter": {"min":[-2.5,0,-0.5],"max":[2.5,1.42,0.5],"materials":["mat_cable","mat_fabric","mat_glass_clear","mat_hivis","mat_lacquer","mat_light_panel","mat_machine","mat_metal","mat_paint","mat_plaster","mat_rust","mat_snow","mat_trim","mat_wood"]},
-  "met_canteen_range": {"min":[-2.5,0,-0.4],"max":[2.5,2.3,0.4],"materials":["mat_cable","mat_fabric","mat_hivis","mat_lacquer","mat_light_panel","mat_machine","mat_metal","mat_neon_amber","mat_paint","mat_plaster","mat_rust","mat_snow","mat_trim","mat_wood"]},
-  "met_stall_food": {"min":[-1.8,0,-1.0],"max":[1.8,2.7,1.0],"materials":["mat_cable","mat_fabric","mat_hivis","mat_lacquer","mat_machine","mat_metal","mat_neon_amber","mat_paint","mat_plaster","mat_rust","mat_snow","mat_trim","mat_wood"]},
-  "met_stall_parts": {"min":[-1.8,0,-1.0],"max":[1.8,2.7,1.0],"materials":["mat_cable","mat_hivis","mat_lacquer","mat_machine","mat_metal","mat_neon_blue","mat_paint","mat_plaster","mat_snow","mat_trim","mat_wood"]},
-  "met_stall_cloth": {"min":[-1.8,0,-1.0],"max":[1.8,2.7,1.0],"materials":["mat_cable","mat_fabric","mat_hivis","mat_lacquer","mat_machine","mat_metal","mat_paint","mat_plaster","mat_trim","mat_wood"]},
-  "met_switchgear": {"min":[-0.75,0,-0.4],"max":[0.75,2.4,0.4],"materials":["mat_cable","mat_glass","mat_hivis","mat_lacquer","mat_machine","mat_metal","mat_neon_amber","mat_paint","mat_plaster","mat_rubber","mat_rust","mat_snow","mat_trim"]},
-  "met_switchgear_open": {"min":[-0.75,0,-0.4],"max":[0.75,2.4,0.4],"materials":["mat_cable","mat_hivis","mat_lacquer","mat_machine","mat_metal","mat_neon_amber","mat_paint","mat_plaster","mat_rubber","mat_rust","mat_snow","mat_trim"]},
-  "met_server_rack_row": {"min":[-2.55,0,-0.45],"max":[2.55,2.3,0.45],"materials":["mat_cable","mat_hivis","mat_lacquer","mat_machine","mat_metal","mat_neon_blue","mat_neon_green","mat_paint","mat_rubber","mat_snow","mat_trim"]},
-  "met_dispatch_desk": {"min":[-3.8,0,-0.6],"max":[3.8,2.9,0.6],"materials":["mat_cable","mat_hivis","mat_lacquer","mat_light_panel","mat_machine","mat_metal","mat_neon_amber","mat_paint","mat_plaster","mat_rubber","mat_rust","mat_snow","mat_trim","mat_wood"]},
-  "met_radio_rack": {"min":[-1.0,0,-0.45],"max":[1.0,2.2,0.45],"materials":["mat_cable","mat_glass","mat_hivis","mat_lacquer","mat_machine","mat_metal","mat_neon_amber","mat_neon_green","mat_paint","mat_plaster","mat_rubber","mat_rust","mat_snow","mat_trim","mat_wood"]},
-  "met_talent_terminal": {"min":[-1.0,0,-0.4],"max":[1.0,2.5,0.4],"materials":["mat_cable","mat_hivis","mat_lacquer","mat_machine","mat_metal","mat_neon_violet","mat_paint","mat_plaster","mat_rubber","mat_snow","mat_trim","mat_wood"]},
-  "met_bar_counter": {"min":[-2.0,0,-0.5],"max":[2.0,1.12,0.5],"materials":["mat_cable","mat_hivis","mat_machine","mat_neon_amber","mat_rust","mat_trim","mat_wood"]},
-  "met_booth_table": {"min":[-0.8,0,-0.4],"max":[0.8,0.76,0.4],"materials":["mat_cable","mat_hivis","mat_machine","mat_rust","mat_trim","mat_wood"]},
-  "met_booth_sofa": {"min":[-1.3,0,-0.475],"max":[1.3,1.05,0.475],"materials":["mat_fabric","mat_hivis","mat_lacquer","mat_paint","mat_plaster","mat_rust","mat_wood"]},
-  "met_memorial_altar": {"min":[-3.4,0,-0.35],"max":[3.4,0.95,0.35],"materials":["mat_cable","mat_concrete","mat_fabric","mat_hivis","mat_lacquer","mat_light_panel","mat_machine","mat_metal","mat_neon_amber","mat_paint","mat_plaster","mat_rubber","mat_rust","mat_snow","mat_trim","mat_wood"]},
-  "met_memorial_wall": {"min":[-3.2,0,-0.175],"max":[3.2,2.3,0.175],"materials":["mat_cable","mat_concrete","mat_fabric","mat_hivis","mat_lacquer","mat_light_panel","mat_machine","mat_metal","mat_neon_amber","mat_paint","mat_plaster","mat_snow","mat_trim","mat_wood"]},
-  "met_kids_fort": {"min":[-1.3,0,-0.9],"max":[1.3,1.7,0.9],"materials":["mat_cable","mat_fabric","mat_hivis","mat_lacquer","mat_machine","mat_metal","mat_neon_amber","mat_paint","mat_plaster","mat_rust","mat_snow","mat_wood"]},
-  "met_training_dummy": {"min":[-0.4,0,-0.35],"max":[0.4,1.9,0.35],"materials":["mat_cable","mat_fabric","mat_hivis","mat_machine","mat_metal","mat_rubber","mat_rust","mat_trim","mat_wood"]},
-  "met_weapon_bench": {"min":[-1.2,0,-0.45],"max":[1.2,1.9,0.45],"materials":["mat_cable","mat_fabric","mat_hivis","mat_lacquer","mat_light_panel","mat_machine","mat_metal","mat_paint","mat_plaster","mat_rubber","mat_rust","mat_snow","mat_trim","mat_wood"]},
-  "met_field_cot": {"min":[-0.95,0,-0.4],"max":[0.95,0.62,0.4],"materials":["mat_fabric","mat_hivis","mat_lacquer","mat_machine","mat_metal","mat_paint","mat_plaster","mat_rubber","mat_wood"]},
-  "met_washbasins": {"min":[-0.9,0,-0.275],"max":[0.9,1.9,0.275],"materials":["mat_cable","mat_fabric","mat_hivis","mat_lacquer","mat_machine","mat_metal","mat_paint","mat_plaster","mat_snow","mat_trim"]},
-  "met_toilet_stalls": {"min":[-1.3,0,-0.7],"max":[1.3,2.1,0.7],"materials":["mat_concrete","mat_hivis","mat_lacquer","mat_machine","mat_metal","mat_paint","mat_plaster","mat_rust","mat_snow","mat_trim","mat_wood"]},
-  "met_market_crates": {"min":[-0.9,0,-0.6],"max":[0.9,1.2,0.6],"materials":["mat_cable","mat_fabric","mat_hivis","mat_machine","mat_paint","mat_plaster","mat_rust","mat_snow","mat_trim","mat_wood"]},
-  "met_bar_stool": {"min":[-0.25,0,-0.25],"max":[0.25,0.48,0.25],"materials":["mat_cable","mat_hivis","mat_paint","mat_plaster","mat_rust","mat_trim","mat_wood"]},
-  "met_bar_table": {"min":[-0.45,0,-0.45],"max":[0.45,1.07,0.45],"materials":["mat_cable","mat_hivis","mat_machine","mat_rust","mat_trim","mat_wood"]},
-  "met_jukebox": {"min":[-0.475,0,-0.35],"max":[0.475,1.8,0.35],"materials":["mat_cable","mat_glass_clear","mat_hivis","mat_lacquer","mat_machine","mat_metal","mat_neon_amber","mat_neon_violet","mat_paint","mat_plaster","mat_rust","mat_trim","mat_wood"]},
-  "met_crate_seat": {"min":[-0.3,0,-0.3],"max":[0.3,0.48,0.3],"materials":["mat_fabric","mat_hivis","mat_lacquer","mat_machine","mat_paint","mat_plaster","mat_rust","mat_trim","mat_wood"]},
-  "met_fire_barrel": {"min":[-0.45,0,-0.45],"max":[0.45,0.95,0.45],"materials":["mat_cable","mat_concrete","mat_machine","mat_neon_amber","mat_rust","mat_trim"]},
-  "met_medic_desk": {"min":[-1.1,0,-0.4],"max":[1.1,1.55,0.4],"materials":["mat_cable","mat_fabric","mat_hivis","mat_lacquer","mat_light_panel","mat_machine","mat_metal","mat_paint","mat_plaster","mat_rubber","mat_snow","mat_trim","mat_wood"]},
-  "met_vent_unit": {"min":[-0.8,0,-0.175],"max":[0.8,1,0.175],"materials":["mat_cable","mat_hivis","mat_lacquer","mat_machine","mat_metal","mat_neon_amber","mat_paint","mat_plaster","mat_trim","mat_wood"]},
-  "met_wall_radiator": {"min":[-0.8,0,-0.125],"max":[0.8,0.9,0.125],"materials":["mat_fabric","mat_hivis","mat_lacquer","mat_machine","mat_metal","mat_paint","mat_plaster","mat_rust","mat_trim","mat_wood"]},
-  "met_hero_sign": {"min":[-7.0,0,-0.5],"max":[7.0,5,0.5],"materials":["mat_cable","mat_hivis","mat_lacquer","mat_light_panel","mat_machine","mat_metal","mat_neon_amber","mat_paint"]},
-  "met_lantern_garland": {"min":[-6.0,0,-0.3],"max":[6.0,1.8,0.3],"materials":["mat_fabric","mat_hivis","mat_lacquer","mat_light_panel","mat_neon_amber","mat_neon_green","mat_neon_violet","mat_plaster","mat_wood"]},
-  "met_power_turbine": {"min":[-2.3,0,-1.1],"max":[2.3,2.4,1.1],"materials":["mat_cable","mat_hivis","mat_lacquer","mat_light_panel","mat_machine","mat_metal","mat_neon_amber","mat_neon_green","mat_paint","mat_plaster","mat_rust","mat_trim"]},
-  "met_radio_booth": {"min":[-1.7,0,-1.3],"max":[1.7,2.6,1.3],"materials":["mat_cable","mat_fabric","mat_hivis","mat_lacquer","mat_light_panel","mat_machine","mat_metal","mat_neon_amber","mat_neon_green","mat_paint","mat_plaster","mat_rust","mat_snow","mat_trim","mat_wood"]},
-  "met_server_core": {"min":[-1.5,0,-1.5],"max":[1.5,3.6,1.5],"materials":["mat_hivis","mat_lacquer","mat_light_panel","mat_machine","mat_metal","mat_neon_amber","mat_neon_blue","mat_neon_green","mat_neon_violet","mat_paint","mat_plaster"]},
-  "met_market_island": {"min":[-2.1,0,-2.1],"max":[2.1,3.2,2.1],"materials":["mat_fabric","mat_hivis","mat_lacquer","mat_light_panel","mat_machine","mat_metal","mat_neon_amber","mat_neon_green","mat_paint","mat_plaster","mat_rust","mat_snow","mat_wood"]},
-  "met_bar_stage": {"min":[-2.0,0,-1.1],"max":[2.0,2.6,1.1],"materials":["mat_cable","mat_fabric","mat_hivis","mat_lacquer","mat_light_panel","mat_machine","mat_metal","mat_neon_amber","mat_neon_violet","mat_paint","mat_plaster","mat_rust","mat_snow","mat_wood"]},
-  "met_rowboat": {"min":[-1.8,0,-0.7],"max":[1.8,1.5,0.7],"materials":["mat_hivis","mat_lacquer","mat_metal","mat_neon_amber","mat_paint","mat_plaster","mat_rust","mat_wood"]}
+  "cave_shell": {
+    "min": [-22.3003, -0.4, -21.2537],
+    "max": [22.8457, 12.9617, 26.156],
+    "materials": [
+      "mat_brk_dark",
+      "mat_cave_floor",
+      "mat_cave_flowstone",
+      "mat_cave_rock",
+      "mat_cave_rock_wet"
+    ]
+  },
+  "cave_desk_rig": {
+    "min": [-1.15, 0, -1.0094],
+    "max": [1.1901, 1.59, 0.45],
+    "materials": [
+      "mat_brk_dark",
+      "mat_cable",
+      "mat_hivis",
+      "mat_metal",
+      "mat_neon_green",
+      "mat_plastic",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "cave_comms_desk": {
+    "min": [-0.8, 0, -0.7608],
+    "max": [0.8, 1.7475, 0.4],
+    "materials": [
+      "mat_brk_dark",
+      "mat_cable",
+      "mat_gol_dark",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_plastic",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "cave_monitor_wall": {
+    "min": [-1.56, 0, -0.9127],
+    "max": [1.56, 2.5, 0.35],
+    "materials": [
+      "mat_brk_dark",
+      "mat_cable",
+      "mat_metal",
+      "mat_neon_green",
+      "mat_neon_white",
+      "mat_plastic",
+      "mat_rubber"
+    ]
+  },
+  "cave_server_rack_a": {
+    "min": [-0.35, 0, -1.3603],
+    "max": [0.35, 2.06, 0.5],
+    "materials": [
+      "mat_brk_dark",
+      "mat_cable",
+      "mat_gol_dark",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_green",
+      "mat_neon_white"
+    ]
+  },
+  "cave_server_rack_b": {
+    "min": [-0.35, 0, -1.3516],
+    "max": [0.35, 2.06, 0.5],
+    "materials": [
+      "mat_brk_dark",
+      "mat_cable",
+      "mat_gol_dark",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_green",
+      "mat_neon_white"
+    ]
+  },
+  "cave_crate_tarp": {
+    "min": [-1.1925, -0.01, -1.3097],
+    "max": [1.05, 1.2152, 1.312],
+    "materials": [
+      "mat_cave_tarp",
+      "mat_metal",
+      "mat_paint",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "cave_case_stack": {
+    "min": [-1.0221, 0, -0.3386],
+    "max": [1.13, 1.08, 0.78],
+    "materials": ["mat_gol_dark", "mat_hivis", "mat_metal", "mat_paint"]
+  },
+  "cave_work_lamp": {
+    "min": [-0.49, 0, -2.308],
+    "max": [0.5466, 2.1461, 0.3716],
+    "materials": [
+      "mat_brk_dark",
+      "mat_cable",
+      "mat_hivis",
+      "mat_metal",
+      "mat_neon_white",
+      "mat_rubber"
+    ]
+  },
+  "cave_work_lamp_single": {
+    "min": [-0.4788, 0, -2.308],
+    "max": [0.5466, 2.1461, 0.3716],
+    "materials": [
+      "mat_brk_dark",
+      "mat_cable",
+      "mat_hivis",
+      "mat_metal",
+      "mat_neon_white",
+      "mat_rubber"
+    ]
+  },
+  "cave_grate_deck": {
+    "min": [-3.0475, 0, -1.54],
+    "max": [3.0475, 0.323, 1.85],
+    "materials": [
+      "mat_brk_dark",
+      "mat_cave_grate",
+      "mat_hivis",
+      "mat_metal",
+      "mat_neon_amber"
+    ]
+  },
+  "cave_cable_run_a": {
+    "min": [-3.5128, -0.002, -0.4634],
+    "max": [3.5106, 0.07, 0.5332],
+    "materials": ["mat_cable", "mat_hivis", "mat_rubber"]
+  },
+  "cave_cable_run_b": {
+    "min": [-2.2654, -0.002, -0.486],
+    "max": [2.2629, 0.07, 0.5332],
+    "materials": ["mat_cable", "mat_hivis", "mat_rubber"]
+  },
+  "cave_generator": {
+    "min": [-1.45, 0, -0.6088],
+    "max": [1, 1.9632, 0.5],
+    "materials": [
+      "mat_brk_dark",
+      "mat_hivis",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_green",
+      "mat_paint",
+      "mat_rubber",
+      "mat_rust"
+    ]
+  },
+  "cave_cot": {
+    "min": [-0.963, -0.005, -0.365],
+    "max": [1.6, 0.715, 0.365],
+    "materials": [
+      "mat_fabric",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plastic",
+      "mat_wood"
+    ]
+  },
+  "cave_workbench": {
+    "min": [-1, 0, -0.4214],
+    "max": [1, 1.5769, 0.4],
+    "materials": [
+      "mat_brk_dark",
+      "mat_hivis",
+      "mat_metal",
+      "mat_neon_green",
+      "mat_neon_white",
+      "mat_plastic",
+      "mat_wood"
+    ]
+  },
+  "cave_power_box": {
+    "min": [-1.311, 0, -0.6164],
+    "max": [1.213, 1.3, 1.4099],
+    "materials": [
+      "mat_brk_dark",
+      "mat_cable",
+      "mat_gol_dark",
+      "mat_hivis",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_green"
+    ]
+  },
+  "cave_hatch_frame": {
+    "min": [-2.6, 0, -0.35],
+    "max": [2.6, 3.75, 0.5],
+    "materials": [
+      "mat_brk_dark",
+      "mat_cable",
+      "mat_gol_dark",
+      "mat_hivis",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_trim"
+    ]
+  },
+  "cave_barrels": {
+    "min": [-0.3, 0, -0.82],
+    "max": [0.92, 0.92, 0.4],
+    "materials": [
+      "mat_gol_dark",
+      "mat_hivis",
+      "mat_metal",
+      "mat_paint",
+      "mat_rust"
+    ]
+  },
+  "cave_light_string_a": {
+    "min": [-8.532, 3.225, -1.3917],
+    "max": [9.2034, 4.9108, 4.415],
+    "materials": ["mat_brk_dark", "mat_cable", "mat_neon_white"]
+  },
+  "cave_light_string_b": {
+    "min": [-8.9639, 3.4688, -18.9317],
+    "max": [-2.2687, 5.0107, -2.2578],
+    "materials": ["mat_brk_dark", "mat_cable", "mat_neon_white"]
+  },
+  "cave_light_string_c": {
+    "min": [10.3119, 3.6306, -2.6798],
+    "max": [21.9813, 4.8107, 4.2483],
+    "materials": ["mat_brk_dark", "mat_cable", "mat_neon_white"]
+  },
+  "cave_light_string_d": {
+    "min": [-12.3912, 3.1406, -0.9204],
+    "max": [-9.3703, 4.4109, 10.3754],
+    "materials": ["mat_brk_dark", "mat_cable", "mat_neon_white"]
+  },
+  "cave_training_post": {
+    "min": [-0.4417, -0.005, -0.4388],
+    "max": [0.4417, 2.04, 0.4388],
+    "materials": [
+      "mat_brk_dark",
+      "mat_metal",
+      "mat_rubber",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "cave_cable_main_a": {
+    "min": [1.3401, 0.003, -13.9657],
+    "max": [12.7425, 0.051, 23.6186],
+    "materials": ["mat_cable", "mat_hivis"]
+  },
+  "cave_cable_main_b": {
+    "min": [-15.515, 0.003, -14.2396],
+    "max": [-2.8699, 0.051, -1.7849],
+    "materials": ["mat_cable", "mat_hivis"]
+  },
+  "cave_tunnel_arch": {
+    "min": [-3.4, 0, -0.15],
+    "max": [3.4, 3.92, 0.15],
+    "materials": [
+      "mat_brk_dark",
+      "mat_cable",
+      "mat_hivis",
+      "mat_metal",
+      "mat_neon_amber"
+    ]
+  },
+  "cave_led_strip_a": {
+    "min": [-10.884, 0.0211, -20.3227],
+    "max": [10.4832, 3.1193, -14.9544],
+    "materials": ["mat_cable", "mat_metal", "mat_neon_amber"]
+  },
+  "cave_led_strip_b": {
+    "min": [-21.1728, 0.0205, -6.6794],
+    "max": [-18.8093, 2.8193, 9.5511],
+    "materials": ["mat_cable", "mat_metal", "mat_neon_white"]
+  },
+  "cave_led_strip_c": {
+    "min": [16.7826, 0.0209, -8.7143],
+    "max": [22.2834, 2.9193, 7.7698],
+    "materials": ["mat_cable", "mat_metal", "mat_neon_amber"]
+  },
+  "cave_pallet": {
+    "min": [-0.6, 0, -0.5006],
+    "max": [0.6, 0.143, 0.5006],
+    "materials": ["mat_rust", "mat_wood"]
+  },
+  "cave_duckboard": {
+    "min": [-1.2, 0, -0.3617],
+    "max": [1.2, 0.064, 0.3624],
+    "materials": ["mat_wood"]
+  },
+  "cave_tent": {
+    "min": [-1.8614, -0.01, -1.4],
+    "max": [1.8614, 1.678, 1.65],
+    "materials": [
+      "mat_cable",
+      "mat_cave_tarp",
+      "mat_fabric",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_white",
+      "mat_paint",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "cave_cable_bundle_a": {
+    "min": [2.4648, -0.0141, -15.1381],
+    "max": [5.8021, 0.4442, -14.3006],
+    "materials": ["mat_brk_dark", "mat_cave_cables", "mat_hivis"]
+  },
+  "cave_cable_bundle_b": {
+    "min": [-1.6159, -0.011, -18.16],
+    "max": [6.0308, 0.125, -15.8749],
+    "materials": ["mat_brk_dark", "mat_cave_cables", "mat_hivis"]
+  },
+  "met_canteen_table": {
+    "min": [-1.5, 0, -0.45],
+    "max": [1.5, 1, 0.45],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_rubber",
+      "mat_rust",
+      "mat_wood"
+    ]
+  },
+  "met_canteen_bench": {
+    "min": [-1.5, 0, -0.25],
+    "max": [1.5, 0.48, 0.25],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_rubber",
+      "mat_rust",
+      "mat_wood"
+    ]
+  },
+  "met_canteen_counter": {
+    "min": [-2.5, 0, -0.5],
+    "max": [2.5, 1.42, 0.5],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_glass_clear",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "met_canteen_range": {
+    "min": [-2.5, 0, -0.4],
+    "max": [2.5, 2.3, 0.4],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "met_stall_food": {
+    "min": [-1.8, 0, -1.0],
+    "max": [1.8, 2.7, 1.0],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "met_stall_parts": {
+    "min": [-1.8, 0, -1.0],
+    "max": [1.8, 2.7, 1.0],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_blue",
+      "mat_paint",
+      "mat_plaster",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "met_stall_cloth": {
+    "min": [-1.8, 0, -1.0],
+    "max": [1.8, 2.7, 1.0],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "met_switchgear": {
+    "min": [-0.75, 0, -0.4],
+    "max": [0.75, 2.4, 0.4],
+    "materials": [
+      "mat_cable",
+      "mat_glass",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim"
+    ]
+  },
+  "met_switchgear_open": {
+    "min": [-0.75, 0, -0.4],
+    "max": [0.75, 2.4, 0.4],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim"
+    ]
+  },
+  "met_server_rack_row": {
+    "min": [-2.55, 0, -0.45],
+    "max": [2.55, 2.3, 0.45],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_blue",
+      "mat_neon_green",
+      "mat_paint",
+      "mat_rubber",
+      "mat_snow",
+      "mat_trim"
+    ]
+  },
+  "met_dispatch_desk": {
+    "min": [-3.8, 0, -0.6],
+    "max": [3.8, 2.9, 0.6],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "met_radio_rack": {
+    "min": [-1.0, 0, -0.45],
+    "max": [1.0, 2.2, 0.45],
+    "materials": [
+      "mat_cable",
+      "mat_glass",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_green",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "met_talent_terminal": {
+    "min": [-1.0, 0, -0.4],
+    "max": [1.0, 2.5, 0.4],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_violet",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "met_bar_counter": {
+    "min": [-2.0, 0, -0.5],
+    "max": [2.0, 1.12, 0.5],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_machine",
+      "mat_neon_amber",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "met_booth_table": {
+    "min": [-0.8, 0, -0.4],
+    "max": [0.8, 0.76, 0.4],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_machine",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "met_booth_sofa": {
+    "min": [-1.3, 0, -0.475],
+    "max": [1.3, 1.05, 0.475],
+    "materials": [
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_wood"
+    ]
+  },
+  "met_memorial_altar": {
+    "min": [-3.4, 0, -0.35],
+    "max": [3.4, 0.95, 0.35],
+    "materials": [
+      "mat_cable",
+      "mat_concrete",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "met_memorial_wall": {
+    "min": [-3.2, 0, -0.175],
+    "max": [3.2, 2.3, 0.175],
+    "materials": [
+      "mat_cable",
+      "mat_concrete",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "met_kids_fort": {
+    "min": [-1.3, 0, -0.9],
+    "max": [1.3, 1.7, 0.9],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_wood"
+    ]
+  },
+  "met_training_dummy": {
+    "min": [-0.4, 0, -0.35],
+    "max": [0.4, 1.9, 0.35],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_machine",
+      "mat_metal",
+      "mat_rubber",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "met_weapon_bench": {
+    "min": [-1.2, 0, -0.45],
+    "max": [1.2, 1.9, 0.45],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "met_field_cot": {
+    "min": [-0.95, 0, -0.4],
+    "max": [0.95, 0.62, 0.4],
+    "materials": [
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_wood"
+    ]
+  },
+  "met_washbasins": {
+    "min": [-0.9, 0, -0.275],
+    "max": [0.9, 1.9, 0.275],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_snow",
+      "mat_trim"
+    ]
+  },
+  "met_toilet_stalls": {
+    "min": [-1.3, 0, -0.7],
+    "max": [1.3, 2.1, 0.7],
+    "materials": [
+      "mat_concrete",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "met_market_crates": {
+    "min": [-0.9, 0, -0.6],
+    "max": [0.9, 1.2, 0.6],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_machine",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "met_bar_stool": {
+    "min": [-0.25, 0, -0.25],
+    "max": [0.25, 0.48, 0.25],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "met_bar_table": {
+    "min": [-0.45, 0, -0.45],
+    "max": [0.45, 1.07, 0.45],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_machine",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "met_jukebox": {
+    "min": [-0.475, 0, -0.35],
+    "max": [0.475, 1.8, 0.35],
+    "materials": [
+      "mat_cable",
+      "mat_glass_clear",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_violet",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "met_crate_seat": {
+    "min": [-0.3, 0, -0.3],
+    "max": [0.3, 0.48, 0.3],
+    "materials": [
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "met_fire_barrel": {
+    "min": [-0.45, 0, -0.45],
+    "max": [0.45, 0.95, 0.45],
+    "materials": [
+      "mat_cable",
+      "mat_concrete",
+      "mat_machine",
+      "mat_neon_amber",
+      "mat_rust",
+      "mat_trim"
+    ]
+  },
+  "met_medic_desk": {
+    "min": [-1.1, 0, -0.4],
+    "max": [1.1, 1.55, 0.4],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "met_vent_unit": {
+    "min": [-0.8, 0, -0.175],
+    "max": [0.8, 1, 0.175],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "met_wall_radiator": {
+    "min": [-0.8, 0, -0.125],
+    "max": [0.8, 0.9, 0.125],
+    "materials": [
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "met_hero_sign": {
+    "min": [-7.0, 0, -0.5],
+    "max": [7.0, 5, 0.5],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint"
+    ]
+  },
+  "met_lantern_garland": {
+    "min": [-6.0, 0, -0.3],
+    "max": [6.0, 1.8, 0.3],
+    "materials": [
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_neon_amber",
+      "mat_neon_green",
+      "mat_neon_violet",
+      "mat_plaster",
+      "mat_wood"
+    ]
+  },
+  "met_power_turbine": {
+    "min": [-2.3, 0, -1.1],
+    "max": [2.3, 2.4, 1.1],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_green",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_trim"
+    ]
+  },
+  "met_radio_booth": {
+    "min": [-1.7, 0, -1.3],
+    "max": [1.7, 2.6, 1.3],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_green",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "met_server_core": {
+    "min": [-1.5, 0, -1.5],
+    "max": [1.5, 3.6, 1.5],
+    "materials": [
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_blue",
+      "mat_neon_green",
+      "mat_neon_violet",
+      "mat_paint",
+      "mat_plaster"
+    ]
+  },
+  "met_market_island": {
+    "min": [-2.1, 0, -2.1],
+    "max": [2.1, 3.2, 2.1],
+    "materials": [
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_green",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_wood"
+    ]
+  },
+  "met_bar_stage": {
+    "min": [-2.0, 0, -1.1],
+    "max": [2.0, 2.6, 1.1],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_violet",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_wood"
+    ]
+  },
+  "met_rowboat": {
+    "min": [-1.8, 0, -0.7],
+    "max": [1.8, 1.5, 0.7],
+    "materials": [
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_wood"
+    ]
+  },
+  "kz_arcade": {
+    "min": [-4, 0, -0.62],
+    "max": [4, 5, 0.62],
+    "materials": ["mat_concrete", "mat_trim"]
+  },
+  "kz_cables_a": {
+    "min": [-4, 0.052, -0.25],
+    "max": [4, 1.87, 0.29],
+    "materials": ["mat_cable", "mat_machine", "mat_rubber", "mat_trim"]
+  },
+  "kz_cables_b": {
+    "min": [-4, -0.0028, -0.2],
+    "max": [4, 2.04, 0.2],
+    "materials": [
+      "mat_cable",
+      "mat_machine",
+      "mat_rubber",
+      "mat_rust",
+      "mat_trim"
+    ]
+  },
+  "kz_diaphragm": {
+    "min": [-0.6, 0, -13],
+    "max": [0.6, 6.12, 13],
+    "materials": ["mat_concrete"]
+  },
+  "kz_lamp_amber": {
+    "min": [-0.375, -0.0084, -0.605],
+    "max": [0.375, 0.8257, 0.5493],
+    "materials": [
+      "mat_cable",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_trim"
+    ]
+  },
+  "kz_lamp_blue": {
+    "min": [-0.375, -0.0084, -0.605],
+    "max": [0.375, 0.8257, 0.5493],
+    "materials": [
+      "mat_cable",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_blue",
+      "mat_trim"
+    ]
+  },
+  "kz_lamp_violet": {
+    "min": [-0.375, -0.0084, -0.605],
+    "max": [0.375, 0.8257, 0.5493],
+    "materials": [
+      "mat_cable",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_violet",
+      "mat_trim"
+    ]
+  },
+  "kz_lamp_white": {
+    "min": [-0.375, -0.0084, -0.605],
+    "max": [0.375, 0.8257, 0.5493],
+    "materials": [
+      "mat_cable",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_trim"
+    ]
+  },
+  "kz_pier": {
+    "min": [-0.75, 0, -0.75],
+    "max": [0.75, 9, 0.75],
+    "materials": [
+      "mat_cable",
+      "mat_concrete",
+      "mat_machine",
+      "mat_metal",
+      "mat_rust",
+      "mat_trim"
+    ]
+  },
+  "kz_vault": {
+    "min": [-4, 0, -13],
+    "max": [4, 6.12, 13],
+    "materials": ["mat_concrete", "mat_rust", "mat_trim"]
+  },
+  "kz_ac_unit": {
+    "min": [-0.46, -0.0128, 0],
+    "max": [0.6585, 0.66, 0.495],
+    "materials": [
+      "mat_cable",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow"
+    ]
+  },
+  "kz_album_table": {
+    "min": [-0.86, 0, -0.412],
+    "max": [0.86, 1.3132, 0.412],
+    "materials": [
+      "mat_cable",
+      "mat_glass",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_armchair": {
+    "min": [-0.5326, 0, -0.45],
+    "max": [0.5326, 1.13, 0.4538],
+    "materials": [
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_wood"
+    ]
+  },
+  "kz_awning": {
+    "min": [-1.27, -0.02, 0],
+    "max": [1.27, 0.606, 1.198],
+    "materials": [
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster"
+    ]
+  },
+  "kz_bag_hoist": {
+    "min": [-0.17, 0.03, 0],
+    "max": [0.17, 0.885, 1.105],
+    "materials": [
+      "mat_hivis",
+      "mat_machine",
+      "mat_metal",
+      "mat_plaster",
+      "mat_rust",
+      "mat_trim"
+    ]
+  },
+  "kz_barrels": {
+    "min": [-0.59, 0, -0.39],
+    "max": [0.59, 1.02, 0.462],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_violet",
+      "mat_paint",
+      "mat_rust",
+      "mat_snow"
+    ]
+  },
+  "kz_basket": {
+    "min": [-0.4236, -0.0045, -0.2843],
+    "max": [0.4236, 0.6605, 0.33],
+    "materials": [
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_wood"
+    ]
+  },
+  "kz_bench": {
+    "min": [-1.1, 0, -0.307],
+    "max": [1.1, 0.926, 0.34],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_metal",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_bike": {
+    "min": [-0.852, -0.0058, -0.3085],
+    "max": [0.8947, 1.05, 0.3085],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_wood"
+    ]
+  },
+  "kz_billiard": {
+    "min": [-1.335, 0, -0.745],
+    "max": [1.335, 0.942, 0.745],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_metal",
+      "mat_neon_blue",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_wood"
+    ]
+  },
+  "kz_boots": {
+    "min": [-0.46, 0, -0.22],
+    "max": [0.4744, 0.263, 0.22],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_lacquer",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust"
+    ]
+  },
+  "kz_bottles": {
+    "min": [-0.246, 0, -0.246],
+    "max": [0.2459, 0.385, 0.246],
+    "materials": [
+      "mat_glass",
+      "mat_hivis",
+      "mat_machine",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_rust",
+      "mat_snow",
+      "mat_wood"
+    ]
+  },
+  "kz_cable_span": {
+    "min": [-4, 0.0079, -0.08],
+    "max": [4, 0.97, 0.08],
+    "materials": ["mat_cable", "mat_machine", "mat_rubber", "mat_trim"]
+  },
+  "kz_cable_tray": {
+    "min": [-2.0018, -0.0152, -0.37],
+    "max": [2.0014, 0.8, 0.37],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_rubber",
+      "mat_rust",
+      "mat_trim"
+    ]
+  },
+  "kz_clothes_line": {
+    "min": [-1.07, 0, -0.348],
+    "max": [1.048, 1.675, 0.348],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_violet",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_wood"
+    ]
+  },
+  "kz_coat_rack": {
+    "min": [-0.9283, 0.0549, 0],
+    "max": [0.75, 2.105, 0.28],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_wood"
+    ]
+  },
+  "kz_column_32": {
+    "min": [-0.23, 0, -0.21],
+    "max": [0.23, 3.2, 0.235],
+    "materials": [
+      "mat_cable",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_rust",
+      "mat_trim"
+    ]
+  },
+  "kz_column_42": {
+    "min": [-0.23, 0, -0.21],
+    "max": [0.23, 4.2, 0.235],
+    "materials": [
+      "mat_cable",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_rust",
+      "mat_trim"
+    ]
+  },
+  "kz_column_525": {
+    "min": [-0.23, 0, -0.21],
+    "max": [0.23, 5.25, 0.235],
+    "materials": [
+      "mat_cable",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_rust",
+      "mat_trim"
+    ]
+  },
+  "kz_cot": {
+    "min": [-1.02, 0, -0.422],
+    "max": [1.02, 0.67, 0.422],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_wood"
+    ]
+  },
+  "kz_dish": {
+    "min": [-0.634, 0, -0.36],
+    "max": [0.8, 3.3005, 0.8228],
+    "materials": [
+      "mat_cable",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_green",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_trim"
+    ]
+  },
+  "kz_floor_grate": {
+    "min": [-4, -0.008, -2.5],
+    "max": [4, 0.07, 2.5],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_rust",
+      "mat_trim"
+    ]
+  },
+  "kz_floor_lamp": {
+    "min": [-0.265, 0, -0.265],
+    "max": [0.3084, 1.6295, 0.265],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_plaster",
+      "mat_rust"
+    ]
+  },
+  "kz_home_door": {
+    "min": [-0.62, 0, -0.03],
+    "max": [0.91, 2.49, 0.24],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim"
+    ]
+  },
+  "kz_kitchenette": {
+    "min": [-1.15, 0, -0.33],
+    "max": [1.15, 1.57, 0.3909],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_violet",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_lantern_amber": {
+    "min": [-0.262, -0.0005, -0.262],
+    "max": [0.2619, 0.95, 0.262],
+    "materials": ["mat_cable", "mat_hivis", "mat_neon_amber", "mat_rust"]
+  },
+  "kz_lantern_green": {
+    "min": [-0.262, -0.0005, -0.262],
+    "max": [0.2619, 0.95, 0.262],
+    "materials": ["mat_cable", "mat_hivis", "mat_neon_green", "mat_rust"]
+  },
+  "kz_lantern_violet": {
+    "min": [-0.262, -0.0005, -0.262],
+    "max": [0.2619, 0.95, 0.262],
+    "materials": ["mat_cable", "mat_hivis", "mat_neon_violet", "mat_rust"]
+  },
+  "kz_lockers": {
+    "min": [-1.32, 0, -0.25],
+    "max": [1.32, 2.46, 0.595],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim"
+    ]
+  },
+  "kz_pallet": {
+    "min": [-0.605, 0, -0.5],
+    "max": [0.605, 0.404, 0.5],
+    "materials": [
+      "mat_fabric",
+      "mat_metal",
+      "mat_plaster",
+      "mat_rust",
+      "mat_wood"
+    ]
+  },
+  "kz_parts_shelf": {
+    "min": [-1.2025, 0, -0.287],
+    "max": [1.2025, 2.38, 0.3211],
+    "materials": [
+      "mat_cable",
+      "mat_glass",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_blue",
+      "mat_neon_green",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_plant": {
+    "min": [-0.348, 0, -0.3815],
+    "max": [0.4125, 1.1005, 0.3127],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust"
+    ]
+  },
+  "kz_planter": {
+    "min": [-1.36, 0, -0.456],
+    "max": [1.36, 1.5002, 0.456],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_machine",
+      "mat_neon_violet",
+      "mat_paint",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_rail": {
+    "min": [-1.045, 0, -0.075],
+    "max": [1, 1.101, 0.075],
+    "materials": [
+      "mat_hivis",
+      "mat_machine",
+      "mat_metal",
+      "mat_rubber",
+      "mat_rust",
+      "mat_trim"
+    ]
+  },
+  "kz_range_terminal": {
+    "min": [-0.9738, 0, -0.4],
+    "max": [0.9, 1.58, 0.4267],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_blue",
+      "mat_neon_green",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_snow",
+      "mat_trim"
+    ]
+  },
+  "kz_rug": {
+    "min": [-2.1162, 0, -1.5],
+    "max": [2.1162, 0.0285, 1.5],
+    "materials": ["mat_fabric", "mat_lacquer", "mat_plaster", "mat_rust"]
+  },
+  "kz_seat_row": {
+    "min": [-0.96, 0, -0.3844],
+    "max": [0.96, 0.98, 0.25],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_side_table": {
+    "min": [-0.42, 0, -0.4157],
+    "max": [0.42, 1.0029, 0.4157],
+    "materials": [
+      "mat_cable",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_wood"
+    ]
+  },
+  "kz_sign_frame": {
+    "min": [-3.8476, 0, -0.17],
+    "max": [3.9711, 2.4533, 0.105],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_rust",
+      "mat_trim"
+    ]
+  },
+  "kz_skylight": {
+    "min": [-1.73, -0.0286, -1.73],
+    "max": [1.73, 0.595, 1.73],
+    "materials": [
+      "mat_cable",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_blue",
+      "mat_rust",
+      "mat_trim"
+    ]
+  },
+  "kz_snacks": {
+    "min": [-0.445, -0.01, -0.207],
+    "max": [0.414, 0.35, 0.27],
+    "materials": [
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow"
+    ]
+  },
+  "kz_tool_cart": {
+    "min": [-0.39, 0, -0.26],
+    "max": [0.4855, 0.978, 0.296],
+    "materials": [
+      "mat_cable",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_toy_chest": {
+    "min": [-0.45, 0.005, -0.345],
+    "max": [0.45, 0.81, 0.26],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_violet",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_tube_amber": {
+    "min": [-0.64, -0.006, -0.19],
+    "max": [0.64, 0.96, 0.19],
+    "materials": [
+      "mat_cable",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_trim"
+    ]
+  },
+  "kz_tube_blue": {
+    "min": [-0.64, -0.006, -0.19],
+    "max": [0.64, 0.96, 0.19],
+    "materials": [
+      "mat_cable",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_blue",
+      "mat_trim"
+    ]
+  },
+  "kz_tube_violet": {
+    "min": [-0.64, -0.006, -0.19],
+    "max": [0.64, 0.96, 0.19],
+    "materials": [
+      "mat_cable",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_violet",
+      "mat_trim"
+    ]
+  },
+  "kz_tube_white": {
+    "min": [-0.64, -0.006, -0.19],
+    "max": [0.64, 0.96, 0.19],
+    "materials": [
+      "mat_cable",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_trim"
+    ]
+  },
+  "kz_vent_window_blue": {
+    "min": [-1.05, -0.005, -0.01],
+    "max": [1.05, 1.245, 0.23],
+    "materials": ["mat_cable", "mat_concrete", "mat_neon_blue"]
+  },
+  "kz_vent_window_violet": {
+    "min": [-1.05, -0.005, -0.01],
+    "max": [1.05, 1.245, 0.23],
+    "materials": ["mat_cable", "mat_concrete", "mat_neon_violet"]
+  },
+  "kz_wall_bay": {
+    "min": [-1, 0, -0.015],
+    "max": [1, 3, 0.172],
+    "materials": [
+      "mat_cable",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_green",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim"
+    ]
+  },
+  "kz_washer": {
+    "min": [-0.34, 0, -0.4079],
+    "max": [0.34, 1.14, 0.402],
+    "materials": [
+      "mat_cable",
+      "mat_glass",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_green",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim"
+    ]
+  },
+  "kz_window_amber": {
+    "min": [-0.68, -0.015, 0],
+    "max": [0.68, 1.09, 0.25],
+    "materials": [
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_trim"
+    ]
+  },
+  "kz_window_blue": {
+    "min": [-0.68, -0.015, 0],
+    "max": [0.68, 1.09, 0.25],
+    "materials": [
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_blue",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_trim"
+    ]
+  },
+  "kz_window_dark": {
+    "min": [-0.68, -0.015, 0],
+    "max": [0.68, 1.09, 0.25],
+    "materials": [
+      "mat_cable",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_trim"
+    ]
+  },
+  "kz_window_violet": {
+    "min": [-0.68, -0.015, 0],
+    "max": [0.68, 1.09, 0.25],
+    "materials": [
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_violet",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_trim"
+    ]
+  },
+  "kz_window_white": {
+    "min": [-0.68, -0.015, 0],
+    "max": [0.68, 1.09, 0.25],
+    "materials": [
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_trim"
+    ]
+  },
+  "kz_wall_bay_plain": {
+    "min": [-1, 0, -0.015],
+    "max": [1, 3, 0.172],
+    "materials": [
+      "mat_cable",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_rubber",
+      "mat_rust",
+      "mat_trim"
+    ]
+  },
+  "kz_ammo_bench": {
+    "min": [-0.95, 0, -0.35],
+    "max": [0.95, 1.45, 0.35],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_blue",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_breaker": {
+    "min": [-0.85, -0.002, 0],
+    "max": [0.85, 1.9814, 0.265],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_green",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_duct": {
+    "min": [-2, -0.0197, 0],
+    "max": [2, 0.76, 0.78],
+    "materials": [
+      "mat_cable",
+      "mat_machine",
+      "mat_metal",
+      "mat_plaster",
+      "mat_rust",
+      "mat_trim"
+    ]
+  },
+  "kz_hose_reel": {
+    "min": [-0.68, -0.0042, 0],
+    "max": [0.7862, 1.51, 0.38],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_name_tags": {
+    "min": [-1.5, -0.0097, 0],
+    "max": [1.5, 1.775, 0.24],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_violet",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_target": {
+    "min": [-0.55, 0, -0.3],
+    "max": [0.59, 1.87, 0.34],
+    "materials": [
+      "mat_cable",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_green",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_trim"
+    ]
+  },
+  "kz_wall_fan": {
+    "min": [-0.92, -0.0162, 0],
+    "max": [0.92, 1.88, 0.337],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_green",
+      "mat_paint",
+      "mat_rust",
+      "mat_trim"
+    ]
+  },
+  "kz_garland": {
+    "min": [-3.455, -0.0024, -0.2662],
+    "max": [3.455, 1.58, 0.2662],
+    "materials": [
+      "mat_cable",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_green",
+      "mat_neon_violet",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow"
+    ]
+  },
+  "kz_bookcase": {
+    "min": [-0.925, 0.006, -0.162],
+    "max": [0.925, 1.5481, 0.1775],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_cable_ramp": {
+    "min": [-0.7859, -0.0001, -0.296],
+    "max": [0.7859, 0.072, 0.296],
+    "materials": ["mat_cable", "mat_hivis", "mat_metal", "mat_rubber"]
+  },
+  "kz_crt_wall": {
+    "min": [-1.0341, 0, -0.43],
+    "max": [1.0404, 1.98, 0.13],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_blue",
+      "mat_neon_green",
+      "mat_neon_violet",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_hammock": {
+    "min": [-1.4057, -0.0093, -0.4114],
+    "max": [1.4057, 1.16, 0.522],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_wood"
+    ]
+  },
+  "kz_lookout": {
+    "min": [-1.1616, -0.0003, -0.638],
+    "max": [1.1623, 1.66, 0.5671],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_wood"
+    ]
+  },
+  "kz_sandbags": {
+    "min": [-1.3057, 0, -0.1935],
+    "max": [1.3069, 0.674, 0.5882],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_wood"
+    ]
+  },
+  "kz_water_catch": {
+    "min": [-0.972, 0, -0.622],
+    "max": [1.1, 1.755, 0.6677],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim"
+    ]
+  },
+  "kz_case_board": {
+    "min": [-1.6, 0, -0.11],
+    "max": [1.6, 1.8, 0.11],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_gantry_crane": {
+    "min": [-7, -0.0002, -1.6],
+    "max": [7, 1.4, 1.6],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_trim"
+    ]
+  },
+  "kz_gate_shutter": {
+    "min": [-2.25, 0, -0.26],
+    "max": [2.25, 5.08, 0.26],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_rubber",
+      "mat_rust",
+      "mat_trim"
+    ]
+  },
+  "kz_hacker_desk": {
+    "min": [-1.18, -0.0015, -0.57],
+    "max": [1.18, 1.8831, 0.432],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_blue",
+      "mat_neon_green",
+      "mat_neon_violet",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_pipe_manifold": {
+    "min": [-2, 0, -0.275],
+    "max": [2, 3.6, 0.275],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim"
+    ]
+  },
+  "kz_power_box": {
+    "min": [-1.26, 0, -1.015],
+    "max": [1.26, 1.3, 1.015],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_green",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim"
+    ]
+  },
+  "kz_pump_unit": {
+    "min": [-1.4, 0, -0.9],
+    "max": [1.4, 2.6, 0.9],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim"
+    ]
+  },
+  "kz_ticket_booth": {
+    "min": [-1.4, 0, -1.05],
+    "max": [1.4, 2.62, 1.05],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_tool_wall": {
+    "min": [-1.7, 0, -0.225],
+    "max": [1.7, 2.2, 0.225],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_green",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_trophy_case": {
+    "min": [-1.2, 0, -0.425],
+    "max": [1.2, 2.4, 0.425],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_trim"
+    ]
+  },
+  "kz_weapon_rack": {
+    "min": [-1.2, 0, -0.4],
+    "max": [1.2, 2.2, 0.4],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_trophy_brandt": {
+    "min": [-0.17, 0, -0.085],
+    "max": [0.17, 0.3245, 0.092],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_trophy_choir": {
+    "min": [-0.15, 0, -0.085],
+    "max": [0.15, 0.36, 0.092],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_neon_violet",
+      "mat_trim"
+    ]
+  },
+  "kz_trophy_executor": {
+    "min": [-0.18, 0, -0.0936],
+    "max": [0.18, 0.24, 0.117],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_neon_amber",
+      "mat_plaster",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_trophy_lind": {
+    "min": [-0.17, 0, -0.085],
+    "max": [0.17, 0.3639, 0.092],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_metal",
+      "mat_neon_violet",
+      "mat_plaster",
+      "mat_trim"
+    ]
+  },
+  "kz_trophy_orbis": {
+    "min": [-0.17, 0, -0.085],
+    "max": [0.17, 0.335, 0.092],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_neon_amber",
+      "mat_plaster",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_trophy_z01": {
+    "min": [-0.17, 0, -0.085],
+    "max": [0.17, 0.37, 0.092],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_trim"
+    ]
+  },
+  "kz_trophy_z02": {
+    "min": [-0.17, 0, -0.085],
+    "max": [0.17, 0.294, 0.092],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_neon_amber",
+      "mat_plaster",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_trophy_z03": {
+    "min": [-0.17, 0, -0.085],
+    "max": [0.1774, 0.303, 0.092],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_metal",
+      "mat_neon_blue",
+      "mat_plaster",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_trophy_z04": {
+    "min": [-0.17, 0, -0.085],
+    "max": [0.17, 0.2893, 0.0924],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_neon_green",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim"
+    ]
+  },
+  "kz_trophy_z05": {
+    "min": [-0.17, 0, -0.085],
+    "max": [0.17, 0.3397, 0.092],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_light_panel",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_blue",
+      "mat_paint",
+      "mat_plaster",
+      "mat_snow",
+      "mat_trim"
+    ]
+  },
+  "kz_trophy_z06": {
+    "min": [-0.18, 0, -0.085],
+    "max": [0.18, 0.32, 0.092],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_violet",
+      "mat_paint",
+      "mat_plaster",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_balcony_seat": {
+    "min": [-0.9599, -0.0037, -0.4062],
+    "max": [1.48, 0.95, 0.298],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_blue",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_bar_stool": {
+    "min": [-0.25, 0, -0.25],
+    "max": [0.2504, 0.4845, 0.25],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_machine",
+      "mat_metal",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust"
+    ]
+  },
+  "kz_bunk": {
+    "min": [-1.04, 0, -0.454],
+    "max": [1.04, 1.94, 0.461],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_wood"
+    ]
+  },
+  "kz_bunk_curtain": {
+    "min": [-0.085, 0, -1.0761],
+    "max": [0.085, 2.0881, 1.0761],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_drafting_table": {
+    "min": [-1.1, 0, -0.63],
+    "max": [1.1, 1.479, 0.63],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_blue",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_snow",
+      "mat_wood"
+    ]
+  },
+  "kz_greenhouse": {
+    "min": [-2.9, 0, -0.814],
+    "max": [2.9, 3.0904, 0.8979],
+    "materials": [
+      "mat_cable",
+      "mat_glass",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_neon_amber",
+      "mat_neon_blue",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim"
+    ]
+  },
+  "kz_kids_bed": {
+    "min": [-0.738, 0, -0.78],
+    "max": [0.738, 1.42, 0.76],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_glass",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_blue",
+      "mat_neon_green",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_wood"
+    ]
+  },
+  "kz_kids_fort": {
+    "min": [-1.303, 0, -0.9],
+    "max": [1.3011, 1.7, 0.9],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_blue",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_lamp_off": {
+    "min": [-0.375, -0.0084, -0.605],
+    "max": [0.375, 0.8257, 0.5493],
+    "materials": ["mat_cable", "mat_machine", "mat_metal", "mat_trim"]
+  },
+  "kz_lantern_off": {
+    "min": [-0.262, -0.0005, -0.262],
+    "max": [0.2619, 0.95, 0.262],
+    "materials": ["mat_cable", "mat_hivis", "mat_paint", "mat_rust"]
+  },
+  "kz_lock_rail": {
+    "min": [-0.9404, 0.0791, 0.038],
+    "max": [0.9404, 1.0338, 0.125],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_snow"
+    ]
+  },
+  "kz_medic_desk": {
+    "min": [-1.1, 0, -0.4],
+    "max": [1.1, 1.549, 0.4],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_shack": {
+    "min": [-1.55, 0, -1.3101],
+    "max": [1.55, 2.4, 1.3249],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_stall_cloth": {
+    "min": [-1.8, 0, -1.0018],
+    "max": [1.8, 2.7054, 1.002],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_violet",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_stall_parts": {
+    "min": [-1.8, 0, -1.0018],
+    "max": [1.8, 2.7054, 1.002],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_blue",
+      "mat_neon_green",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_tube_off": {
+    "min": [-0.64, -0.006, -0.19],
+    "max": [0.64, 0.96, 0.19],
+    "materials": ["mat_cable", "mat_machine", "mat_metal", "mat_trim"]
+  },
+  "kz_umbrella_canopy": {
+    "min": [-1.9986, 0, -2.4971],
+    "max": [1.8342, 4.6, 2.5978],
+    "materials": [
+      "mat_cable",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_blue",
+      "mat_neon_violet",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_wood"
+    ]
+  },
+  "kz_wagon": {
+    "min": [-6.75, 0, -1.4081],
+    "max": [6.75, 3.6, 1.4081],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_wagon_cab": {
+    "min": [-1.394, 0, -0.99],
+    "max": [1.3965, 3.6, 0.99],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_container_navy": {
+    "min": [-3.0325, 0, -1.22],
+    "max": [3.0325, 2.591, 1.22],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim"
+    ]
+  },
+  "kz_container_ochre": {
+    "min": [-3.0325, 0, -1.22],
+    "max": [3.0325, 2.591, 1.22],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_machine",
+      "mat_metal",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_skylight_dawn": {
+    "min": [-1.73, -0.0286, -1.73],
+    "max": [1.73, 0.595, 1.73],
+    "materials": [
+      "mat_cable",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_rust",
+      "mat_trim"
+    ]
+  },
+  "kz_bar_counter": {
+    "min": [-2, 0, -0.4995],
+    "max": [2, 1.124, 0.5],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_bottle_shelf": {
+    "min": [-2, 0, -0.2],
+    "max": [2, 2.43, 0.221],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_violet",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_container_graphite": {
+    "min": [-3.0325, 0, -1.22],
+    "max": [3.0325, 2.591, 1.22],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim"
+    ]
+  },
+  "kz_container_olive": {
+    "min": [-3.0325, 0, -1.22],
+    "max": [3.0325, 2.591, 1.22],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_wood"
+    ]
+  },
+  "kz_crate_seat": {
+    "min": [-0.304, 0, -0.304],
+    "max": [0.304, 0.4866, 0.304],
+    "materials": [
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_wood"
+    ]
+  },
+  "kz_draisine": {
+    "min": [-1.49, -0.03, -0.79],
+    "max": [1.49, 1.6735, 0.79],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_glass",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_draisine_lever": {
+    "min": [-0.788, -0.075, -0.385],
+    "max": [0.788, 0.075, 0.385],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_plaster",
+      "mat_rust",
+      "mat_wood"
+    ]
+  },
+  "kz_generator": {
+    "min": [-0.805, 0, -0.502],
+    "max": [0.8, 1.4, 0.502],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_blue",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_server_core": {
+    "min": [-1.5, 0, -1.5],
+    "max": [1.5, 3.6, 1.502],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_blue",
+      "mat_neon_violet",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_tunnel_portal": {
+    "min": [-4, 0, -0.89],
+    "max": [4, 6, 0.89],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_turbine": {
+    "min": [-2.3, 0, -1.1],
+    "max": [2.3, 2.4, 1.1],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_trim"
+    ]
+  },
+  "kz_vending": {
+    "min": [-0.5055, 0, -0.4],
+    "max": [0.5115, 1.95, 0.3995],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_violet",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_bar_stage": {
+    "min": [-2, 0, -1.1],
+    "max": [2, 2.6, 1.1],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_violet",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_booth_sofa": {
+    "min": [-1.313, 0, -0.47],
+    "max": [1.3, 1.05, 0.4959],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_booth_table": {
+    "min": [-0.8, 0, -0.4],
+    "max": [0.8, 0.789, 0.405],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_wood"
+    ]
+  },
+  "kz_canteen_counter": {
+    "min": [-2.5, 0, -0.5],
+    "max": [2.5, 1.4229, 0.5],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_canteen_range": {
+    "min": [-2.5, 0, -0.4],
+    "max": [2.5, 2.3, 0.4],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_jukebox": {
+    "min": [-0.47, 0, -0.3495],
+    "max": [0.485, 1.802, 0.3725],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_violet",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_memorial_altar": {
+    "min": [-3.4, 0, -0.35],
+    "max": [3.4, 0.95, 0.35],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_wood"
+    ]
+  },
+  "kz_memorial_wall": {
+    "min": [-3.2, 0, -0.171],
+    "max": [3.2, 2.3, 0.17],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_radio_booth": {
+    "min": [-1.7, 0, -1.3],
+    "max": [1.7, 2.6, 1.309],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_radio_rack": {
+    "min": [-1, 0, -0.45],
+    "max": [1, 2.2002, 0.45],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_green",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_server_rows": {
+    "min": [-2.55, 0, -0.4434],
+    "max": [2.55, 2.3059, 0.4545],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_blue",
+      "mat_neon_violet",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_switchgear": {
+    "min": [-0.75, 0, -0.4],
+    "max": [0.75, 2.3988, 0.4],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_green",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim"
+    ]
+  },
+  "kz_switchgear_open": {
+    "min": [-0.75, 0, -0.4],
+    "max": [0.75, 2.3988, 0.4],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_green",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_bar_table": {
+    "min": [-0.453, 0, -0.453],
+    "max": [0.453, 1.073, 0.453],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_barrel_rack": {
+    "min": [-1.2, 0, -0.5425],
+    "max": [1.2, 1.65, 0.5425],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_departure_board": {
+    "min": [-4, 0, -0.17],
+    "max": [4, 2, 0.1765],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_field_cot": {
+    "min": [-0.95, 0, -0.4024],
+    "max": [0.95, 0.635, 0.4024],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_fire_barrel": {
+    "min": [-0.45, 0, -0.45],
+    "max": [0.45, 0.95, 0.45],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_ladder": {
+    "min": [-0.3824, 0, -0.45],
+    "max": [0.3824, 3.2, 0.454],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_pipe_run": {
+    "min": [-2, 0, -0.47],
+    "max": [2, 0.68, 0.47],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_platform_edge": {
+    "min": [-2, 0, -0.5],
+    "max": [2, 0.3, 0.506],
+    "materials": [
+      "mat_fabric",
+      "mat_hivis",
+      "mat_machine",
+      "mat_metal",
+      "mat_plaster",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_platform_edge_worn": {
+    "min": [-2, 0, -0.5],
+    "max": [2, 0.3, 0.506],
+    "materials": [
+      "mat_fabric",
+      "mat_hivis",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_produce_crates": {
+    "min": [-0.9, 0, -0.604],
+    "max": [0.9, 1.1944, 0.5927],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_shrine": {
+    "min": [-0.65, 0, -0.3119],
+    "max": [0.65, 0.59, 0.301],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_signal_lamp": {
+    "min": [-0.275, 0, -0.3],
+    "max": [0.275, 2.37, 0.302],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_stairs": {
+    "min": [-0.902, 0, -4.5],
+    "max": [0.907, 6.53, 4.5],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_station_clock": {
+    "min": [-0.74, 0.0001, -0.18],
+    "max": [0.737, 1.131, 0.18],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_plaster",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_tarp": {
+    "min": [-2.0087, 0, -1.5018],
+    "max": [2.0087, 3.6174, 1.5018],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_track": {
+    "min": [-2, 0, -1.25],
+    "max": [2, 0.3, 1.25],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_machine",
+      "mat_metal",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_track_buffer": {
+    "min": [-1.45, 0, -0.9],
+    "max": [1.45, 1.5308, 0.906],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_training_dummy": {
+    "min": [-0.406, 0, -0.35],
+    "max": [0.406, 1.896, 0.36],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_vent_unit": {
+    "min": [-0.8, 0, -0.17],
+    "max": [0.8, 1, 0.191],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_washbasins": {
+    "min": [-0.901, 0, -0.28],
+    "max": [0.9, 1.9, 0.279],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_boat_stand": {
+    "min": [-0.42, -0.0001, -0.27],
+    "max": [0.42, 1.3317, 0.276],
+    "materials": [
+      "mat_cable",
+      "mat_glass",
+      "mat_hivis",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_wood"
+    ]
+  },
+  "kz_brown_boots": {
+    "min": [-0.2316, 0, -0.2142],
+    "max": [0.2316, 0.3364, 0.2142],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_machine",
+      "mat_plaster",
+      "mat_snow",
+      "mat_wood"
+    ]
+  },
+  "kz_capacitor_bank": {
+    "min": [-0.654, 0, -0.297],
+    "max": [0.654, 1.009, 0.3022],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_violet",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_capacitor_cell": {
+    "min": [-0.17, 0, -0.08],
+    "max": [0.17, 0.26, 0.0845],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_violet",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_cat_bed": {
+    "min": [-0.626, -0.02, -0.252],
+    "max": [0.535, 0.211, 0.3],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_wood"
+    ]
+  },
+  "kz_cobbler": {
+    "min": [-1.31, 0, -0.25],
+    "max": [1.31, 2.085, 0.4692],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_fav_bandage": {
+    "min": [-0.309, 0.005, -0.309],
+    "max": [0.309, 0.236, 0.332],
+    "materials": ["mat_plaster", "mat_snow"]
+  },
+  "kz_fav_bell": {
+    "min": [-0.1615, 0.004, 0.001],
+    "max": [0.0848, 0.4915, 0.2429],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_metal",
+      "mat_plaster",
+      "mat_rust"
+    ]
+  },
+  "kz_fav_boot": {
+    "min": [-0.0984, 0, -0.154],
+    "max": [0.2035, 0.375, 0.1677],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow"
+    ]
+  },
+  "kz_fav_boots": {
+    "min": [-0.1459, 0, -0.1557],
+    "max": [0.1443, 0.335, 0.1792],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow"
+    ]
+  },
+  "kz_fav_bowl": {
+    "min": [-0.107, 0, -0.107],
+    "max": [0.142, 0.121, 0.107],
+    "materials": ["mat_lacquer", "mat_machine", "mat_paint", "mat_plaster"]
+  },
+  "kz_fav_chalk": {
+    "min": [-0.0243, 0, -1.0975],
+    "max": [0.304, 0.018, 1.0866],
+    "materials": ["mat_paint"]
+  },
+  "kz_fav_cup": {
+    "min": [-0.056, 0, -0.054],
+    "max": [0.0902, 0.3514, 0.054],
+    "materials": ["mat_cable", "mat_hivis", "mat_paint", "mat_plaster"]
+  },
+  "kz_fav_dish": {
+    "min": [-0.088, 0, -0.0867],
+    "max": [0.088, 0.027, 0.0867],
+    "materials": [
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_metal",
+      "mat_plaster",
+      "mat_rust"
+    ]
+  },
+  "kz_fav_lasts": {
+    "min": [-0.1841, 0, -0.1253],
+    "max": [0.2018, 0.3408, 0.2437],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_paint",
+      "mat_plaster",
+      "mat_snow",
+      "mat_wood"
+    ]
+  },
+  "kz_fav_notebook": {
+    "min": [-0.204, -0.0015, -0.137],
+    "max": [0.1543, 0.09, 0.205],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_neon_amber",
+      "mat_plaster",
+      "mat_snow"
+    ]
+  },
+  "kz_fav_photo": {
+    "min": [-0.0801, 0.0043, 0.009],
+    "max": [0.1041, 0.3518, 0.0285],
+    "materials": ["mat_cable", "mat_hivis", "mat_plaster", "mat_snow"]
+  },
+  "kz_fav_plate": {
+    "min": [-0.12, 0, -0.0425],
+    "max": [0.12, 0.0094, 0.0425],
+    "materials": ["mat_cable", "mat_hivis", "mat_metal"]
+  },
+  "kz_fav_record": {
+    "min": [-0.155, -0.0007, -0.0371],
+    "max": [0.205, 0.31, 0.0371],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_paint",
+      "mat_plaster"
+    ]
+  },
+  "kz_fav_thermos": {
+    "min": [-0.1347, -0.002, -0.0478],
+    "max": [0.24, 0.1318, 0.109],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_machine",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust"
+    ]
+  },
+  "kz_fav_tooth": {
+    "min": [-0.0125, 0.0003, -0.01],
+    "max": [0.0125, 0.027, 0.01],
+    "materials": ["mat_plaster", "mat_snow"]
+  },
+  "kz_fav_tooth_jar": {
+    "min": [-0.055, 0, -0.055],
+    "max": [0.055, 0.176, 0.0575],
+    "materials": [
+      "mat_cable",
+      "mat_glass",
+      "mat_hivis",
+      "mat_plaster",
+      "mat_snow"
+    ]
+  },
+  "kz_fav_wellies": {
+    "min": [-0.126, 0, -0.1018],
+    "max": [0.1088, 0.362, 0.1107],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_paint",
+      "mat_plaster",
+      "mat_snow"
+    ]
+  },
+  "kz_hoard": {
+    "min": [-0.0741, -0.0045, -0.0852],
+    "max": [0.0846, 0.0285, 0.129],
+    "materials": [
+      "mat_glass",
+      "mat_hivis",
+      "mat_machine",
+      "mat_metal",
+      "mat_rust"
+    ]
+  },
+  "kz_holo_table": {
+    "min": [-0.7, 0, -0.463],
+    "max": [0.7, 1.05, 0.45],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_blue",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_lamplighter_lamp": {
+    "min": [-0.22, 0, -0.22],
+    "max": [0.225, 1.58, 0.22],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim"
+    ]
+  },
+  "kz_loot_crates": {
+    "min": [-0.4579, 0, -0.454],
+    "max": [0.4579, 0.9675, 0.4659],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_mail_rack": {
+    "min": [-0.73, 0, -0.18],
+    "max": [0.7716, 2.03, 0.27],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_wood"
+    ]
+  },
+  "kz_mira_table": {
+    "min": [-0.5, 0, -0.5],
+    "max": [0.5, 0.9627, 0.5],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_oak_bench": {
+    "min": [-0.8, -0.0011, -0.3097],
+    "max": [0.8, 0.9037, 0.251],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_plaster",
+      "mat_rust",
+      "mat_wood"
+    ]
+  },
+  "kz_floor_cables": {
+    "min": [-3.5026, -0.006, -0.36],
+    "max": [3.5014, 0.1196, 0.7096],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber"
+    ]
+  },
+  "kz_rowboat": {
+    "min": [-1.797, 0, -0.687],
+    "max": [1.8, 1.111, 0.6957],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_treatment_bed": {
+    "min": [-0.447, 0, -0.985],
+    "max": [0.451, 1.5976, 0.996],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_alphabet": {
+    "min": [-2.02, 0.0496, -0.02],
+    "max": [2.02, 0.57, 0.03],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_wood"
+    ]
+  },
+  "kz_blackboard": {
+    "min": [-1.205, 0, -0.35],
+    "max": [1.2234, 2.125, 0.35],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_violet",
+      "mat_paint",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_wood"
+    ]
+  },
+  "kz_cargo_bike": {
+    "min": [-1.211, -0.0191, -0.3279],
+    "max": [1.1658, 1.7502, 0.3279],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_wood"
+    ]
+  },
+  "kz_courier_wall": {
+    "min": [-1.3, 0, -0.12],
+    "max": [1.415, 2.19, 0.185],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_neon_amber",
+      "mat_neon_blue",
+      "mat_neon_green",
+      "mat_neon_violet",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_globe_shelf": {
+    "min": [-0.55, 0, -0.21],
+    "max": [0.55, 1.7807, 0.2071],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_wood"
+    ]
+  },
+  "kz_school_desk": {
+    "min": [-0.605, 0.001, -0.27],
+    "max": [0.605, 0.688, 0.805],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_neon_green",
+      "mat_neon_violet",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_wood"
+    ]
+  },
+  "kz_ferry": {
+    "min": [-2.42, -0.006, -0.8585],
+    "max": [2.42, 1.8819, 0.8585],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_ferry_crate_jars": {
+    "min": [-0.322, 0, -0.214],
+    "max": [0.322, 0.4105, 0.215],
+    "materials": [
+      "mat_fabric",
+      "mat_hivis",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim"
+    ]
+  },
+  "kz_ferry_crate_roots": {
+    "min": [-0.322, 0, -0.214],
+    "max": [0.322, 0.34, 0.215],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_ferry_pole": {
+    "min": [-0.028, 0, -0.028],
+    "max": [0.028, 3.3, 0.028],
+    "materials": ["mat_metal", "mat_rust", "mat_wood"]
+  },
+  "kz_ferryman": {
+    "min": [-0.343, 0, -0.3365],
+    "max": [0.5167, 1.872, 0.3623],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_davit": {
+    "min": [-0.26, 0, -0.3194],
+    "max": [0.26, 2.5, 0.23],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim"
+    ]
+  },
+  "kz_davit_arm": {
+    "min": [-2.635, 0, -0.134],
+    "max": [0.48, 0.69, 0.134],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_trim"
+    ]
+  },
+  "kz_davit_tongs": {
+    "min": [-0.3751, -0.0143, -0.065],
+    "max": [0.3751, 0.575, 0.065],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_machine",
+      "mat_metal",
+      "mat_trim"
+    ]
+  },
+  "kz_davit_trolley": {
+    "min": [-0.1, 0, -0.1],
+    "max": [0.1, 0.185, 0.1],
+    "materials": ["mat_hivis", "mat_machine", "mat_metal", "mat_trim"]
+  },
+  "kz_knife_board": {
+    "min": [-0.52, 0, -0.002],
+    "max": [0.52, 1.047, 0.066],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_knife_chalk": {
+    "min": [-0.4925, 0.027, -0.015],
+    "max": [0.4925, 0.918, 0.0848],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_neon_amber",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_wood"
+    ]
+  },
+  "kz_throw_knife": {
+    "min": [-0.018, 0.0002, 0],
+    "max": [0.022, 0.0238, 0.2627],
+    "materials": [
+      "mat_hivis",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_plaster",
+      "mat_snow"
+    ]
+  },
+  "kz_throw_line": {
+    "min": [-0.43, 0, -0.15],
+    "max": [0.43, 0.004, 0.15],
+    "materials": ["mat_neon_amber", "mat_plaster"]
+  },
+  "kz_lantern_base": {
+    "min": [-0.6097, 0, -0.5315],
+    "max": [0.612, 0.605, 0.5315],
+    "materials": [
+      "mat_hivis",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_trim"
+    ]
+  },
+  "kz_lantern_crown": {
+    "min": [-1.034, 0, -0.9],
+    "max": [1.034, 0.74, 0.9],
+    "materials": ["mat_hivis", "mat_paint", "mat_plaster", "mat_trim"]
+  },
+  "kz_lantern_frame": {
+    "min": [-0.9755, -0.01, -0.8736],
+    "max": [0.9755, 2.271, 0.8736],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_plaster",
+      "mat_snow",
+      "mat_trim"
+    ]
+  },
+  "kz_lantern_glass_a": {
+    "min": [-0.8947, 0.0245, -0.7908],
+    "max": [0.8944, 1.3247, 0.7605],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust"
+    ]
+  },
+  "kz_lantern_glass_b": {
+    "min": [-0.8949, 0.0245, -0.7599],
+    "max": [0.8947, 1.3252, 0.7908],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust"
+    ]
+  },
+  "kz_lantern_glass_c": {
+    "min": [-0.8949, 0.0245, -0.7599],
+    "max": [0.8947, 1.3252, 0.7895],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow"
+    ]
+  },
+  "kz_lantern_lit": {
+    "min": [-0.8949, 0.0245, -0.7908],
+    "max": [0.8947, 1.3252, 0.7895],
+    "materials": [
+      "mat_cable",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_violet",
+      "mat_paint",
+      "mat_rust",
+      "mat_snow"
+    ]
+  },
+  "kz_lantern_whole": {
+    "min": [-1.034, 0, -0.9],
+    "max": [1.034, 2.831, 0.9],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_violet",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim"
+    ]
+  },
+  "kz_lantern_chain": {
+    "min": [-0.067, -0.037, -0.067],
+    "max": [0.0666, 5.642, 0.0666],
+    "materials": ["mat_hivis", "mat_metal"]
+  },
+  "kz_acoustic": {
+    "min": [-0.317, 0.0063, -0.0987],
+    "max": [0.735, 0.3924, 0.0736],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_drone_racks": {
+    "min": [-2.1275, 0, -0.585],
+    "max": [2.64, 2.105, 0.4775],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_blue",
+      "mat_neon_green",
+      "mat_neon_violet",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_gallery_stores": {
+    "min": [-1.8944, -0.0145, -0.6345],
+    "max": [2.2025, 2.054, 0.561],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_wood"
+    ]
+  },
+  "kz_gift_bolt": {
+    "min": [-0.0484, 0, -0.01],
+    "max": [0.0484, 0.2006, 0.026],
+    "materials": ["mat_hivis", "mat_machine", "mat_metal"]
+  },
+  "kz_gift_boots": {
+    "min": [-0.1417, 0, -0.1331],
+    "max": [0.1417, 0.252, 0.16],
+    "materials": [
+      "mat_cable",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_wood"
+    ]
+  },
+  "kz_gift_drawing": {
+    "min": [-0.2356, -0.0029, -0.0025],
+    "max": [0.2356, 0.3429, 0.017],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_neon_amber",
+      "mat_neon_blue",
+      "mat_neon_green",
+      "mat_neon_violet",
+      "mat_snow"
+    ]
+  },
+  "kz_gift_headlamp": {
+    "min": [-0.114, 0.015, -0.1055],
+    "max": [0.1199, 0.0799, 0.139],
+    "materials": [
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_neon_amber",
+      "mat_neon_blue",
+      "mat_rust",
+      "mat_trim"
+    ]
+  },
+  "kz_gift_jar": {
+    "min": [-0.075, -0.001, -0.0731],
+    "max": [0.091, 0.195, 0.0731],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow"
+    ]
+  },
+  "kz_gift_mug": {
+    "min": [-0.09, -0.004, -0.08],
+    "max": [0.0906, 0.104, 0.08],
+    "materials": ["mat_cable", "mat_lacquer", "mat_paint", "mat_plaster"]
+  },
+  "kz_gift_socks": {
+    "min": [-0.16, 0.06, -0.017],
+    "max": [0.16, 0.36, 0.017],
+    "materials": [
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_wood"
+    ]
+  },
+  "kz_kurier_nook": {
+    "min": [-1.0655, 0, 0.005],
+    "max": [1.05, 1.77, 0.485],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_parts_cabin": {
+    "min": [-2.035, 0, -0.83],
+    "max": [2.035, 2.82, 0.96],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_neon_amber",
+      "mat_neon_green",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_scooter_stand": {
+    "min": [-1.045, -0.0106, -0.38],
+    "max": [1.1044, 1.53, 0.54],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim"
+    ]
+  },
+  "kz_pier_bench": {
+    "min": [-1.2268, 0, -0.68],
+    "max": [1.275, 2.1317, 1.22],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_neon_amber",
+      "mat_neon_violet",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_pier_charge": {
+    "min": [-1.0223, -0.0022, -0.4055],
+    "max": [1.36, 1.925, 0.849],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_blue",
+      "mat_neon_green",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_pier_garden": {
+    "min": [-1.0189, 0, -0.5784],
+    "max": [1.0193, 1.9066, 1.0775],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_violet",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_pier_growth": {
+    "min": [-0.54, 0, -0.307],
+    "max": [0.61, 2.37, 1.052],
+    "materials": [
+      "mat_cable",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_neon_amber",
+      "mat_neon_blue",
+      "mat_neon_green",
+      "mat_neon_violet",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_wood"
+    ]
+  },
+  "kz_pier_notices": {
+    "min": [-0.6025, -0.0041, -0.45],
+    "max": [1.12, 2.2898, 1.1375],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_blue",
+      "mat_neon_violet",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_pier_sink": {
+    "min": [-0.7417, 0, -0.3],
+    "max": [0.8104, 2.6015, 1.07],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_blue",
+      "mat_neon_violet",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_bunk_wall": {
+    "min": [-1.56, 0, 0],
+    "max": [1.52, 2.7466, 0.3851],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_kites": {
+    "min": [-3.23, -0.0456, -0.5392],
+    "max": [3.23, 2.5, 0.5623],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_lacquer",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_blue",
+      "mat_neon_green",
+      "mat_neon_violet",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_wood"
+    ]
+  },
+  "kz_puppets": {
+    "min": [-0.8, 0, 0],
+    "max": [0.81, 2, 0.445],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_blue",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_wood"
+    ]
+  },
+  "kz_puppet_kurier": {
+    "min": [-0.15, -0.06, -0.079],
+    "max": [0.241, 0.516, 0.0843],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_machine",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_wood"
+    ]
+  },
+  "kz_puppet_maszt": {
+    "min": [-0.09, -0.06, -0.076],
+    "max": [0.09, 0.6773, 0.076],
+    "materials": [
+      "mat_cable",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_violet",
+      "mat_snow",
+      "mat_wood"
+    ]
+  },
+  "kz_puppet_szron": {
+    "min": [-0.15, -0.06, -0.079],
+    "max": [0.144, 0.425, 0.114],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_paint",
+      "mat_plaster",
+      "mat_snow",
+      "mat_wood"
+    ]
+  },
+  "kz_puppet_tomasz": {
+    "min": [-0.15, -0.06, -0.079],
+    "max": [0.1774, 0.445, 0.1],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_machine",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_wood"
+    ]
+  },
+  "kz_puppet_tymon": {
+    "min": [-0.17, -0.06, -0.082],
+    "max": [0.17, 0.4411, 0.0814],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_neon_amber",
+      "mat_plaster",
+      "mat_snow",
+      "mat_wood"
+    ]
+  },
+  "kz_puppet_wolan": {
+    "min": [-0.14, -0.06, -0.0923],
+    "max": [0.14, 0.455, 0.1],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_machine",
+      "mat_plaster",
+      "mat_snow",
+      "mat_wood"
+    ]
+  },
+  "kz_tram_zero": {
+    "min": [-4.6, 0, -1.25],
+    "max": [4.6, 3.3501, 1.25],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_tram_rig": {
+    "min": [-3.4, 0, -0.95],
+    "max": [3.4, 5.5, 0.95],
+    "materials": [
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_rust",
+      "mat_trim"
+    ]
+  },
+  "kz_tram_gangway": {
+    "min": [-0.55, -0.12, -0.65],
+    "max": [0.55, 1.12, 0.65],
+    "materials": [
+      "mat_fabric",
+      "mat_hivis",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_rubber",
+      "mat_rust",
+      "mat_trim"
+    ]
+  },
+  "kz_chronicle_desk": {
+    "min": [-0.4515, 0, -0.32],
+    "max": [0.4515, 1.454, 0.3478],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_relic_cabinet": {
+    "min": [-1.4, 0, -0.2],
+    "max": [1.4, 0.982, 0.205],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_conductor_dummy": {
+    "min": [-0.362, 0, -0.4],
+    "max": [0.362, 1.3023, 0.4195],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_clinic_table": {
+    "min": [-0.55, 0, -1.0567],
+    "max": [0.5525, 1.0951, 1.055],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_green",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_clinic_lamp": {
+    "min": [-0.949, 0, -0.749],
+    "max": [0.95, 1.6, 0.75],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_white",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_trim"
+    ]
+  },
+  "kz_clinic_bed": {
+    "min": [-0.5555, 0, -1.0261],
+    "max": [0.5555, 1.9564, 1.066],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_clinic_patient": {
+    "min": [-0.417, 0, -0.9347],
+    "max": [0.4153, 0.418, 0.8322],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_green",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_clinic_curtain": {
+    "min": [-1.15, 0, -0.12],
+    "max": [1.15, 2.3, 0.12],
+    "materials": [
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_clinic_cabinet": {
+    "min": [-0.75, 0, -0.24],
+    "max": [0.75, 2.15, 0.2481],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_clinic_limbs": {
+    "min": [-1.4, 0, -0.4],
+    "max": [1.4, 2.45, 0.403],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_green",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_clinic_xray": {
+    "min": [-1, 0, 0],
+    "max": [1, 0.95, 0.12],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_machine",
+      "mat_metal",
+      "mat_plaster",
+      "mat_snow",
+      "mat_trim"
+    ]
+  },
+  "kz_clinic_leeches": {
+    "min": [-0.4, 0, -0.3],
+    "max": [0.4, 1.25, 0.3],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_green",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_clinic_sink": {
+    "min": [-1.0095, 0, -0.32],
+    "max": [1, 1.75, 0.32],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_clinic_desk": {
+    "min": [-0.8, 0, -0.38],
+    "max": [0.8, 1.344, 0.392],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_clinic_gurney": {
+    "min": [-0.42, 0, -1.0512],
+    "max": [0.42, 1.056, 1.0512],
+    "materials": [
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_clinic_sign": {
+    "min": [-0.42, 0, 0],
+    "max": [0.42, 0.84, 0.62],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_green",
+      "mat_paint",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_clinic_growth": {
+    "min": [-0.3, 0, 0],
+    "max": [0.3, 1.7, 0.102],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_wood"
+    ]
+  },
+  "kz_home_booth": {
+    "min": [-1.05, 0, -0.42],
+    "max": [1.05, 1.05, 0.42],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_home_bunk": {
+    "min": [-1, 0, -0.42],
+    "max": [1, 2.1, 0.419],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_home_desk": {
+    "min": [-0.45, 0, -0.85],
+    "max": [0.45, 1.25, 0.85],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_green",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_home_diorama": {
+    "min": [-1.25, 0.0151, -0.421],
+    "max": [1.25, 1.3099, 0.422],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_blue",
+      "mat_neon_green",
+      "mat_neon_violet",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_home_kitchen": {
+    "min": [-0.8, 0, -0.3],
+    "max": [0.8, 1.6, 0.3044],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_home_lever": {
+    "min": [-0.089, 0, -0.089],
+    "max": [0.089, 0.24, 0.22],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_home_lost": {
+    "min": [-1.25, 0, -0.24],
+    "max": [1.25, 2.05, 0.236],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_home_minitrain": {
+    "min": [-0.098, 0, -0.018],
+    "max": [0.1, 0.055, 0.018],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_white",
+      "mat_paint",
+      "mat_rust"
+    ]
+  },
+  "kz_home_stool": {
+    "min": [-0.24, 0, -0.251],
+    "max": [0.24, 0.98, 0.26],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_wood"
+    ]
+  },
+  "kz_home_stove": {
+    "min": [-0.32, 0, -0.32],
+    "max": [0.32, 2.25, 0.32],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_home_wagon": {
+    "min": [-6.75, 0, -1.41],
+    "max": [6.75, 3.6, 1.41],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_white",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_entry_pedestal": {
+    "min": [-0.5, 0, -0.1665],
+    "max": [0.5, 1.06, 0.16],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_green",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_net_arcade": {
+    "min": [-0.42, 0, -0.4474],
+    "max": [0.42, 1.95, 0.45],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_blue",
+      "mat_neon_green",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_net_floor": {
+    "min": [-2, 0, -1.5],
+    "max": [2, 0.045, 1.5],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_net_fridge": {
+    "min": [-0.451, 0, -0.42],
+    "max": [0.451, 2, 0.422],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_green",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_net_nest": {
+    "min": [-2.0015, 0.001, -1.39],
+    "max": [2.0015, 1.3, 1.4],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_green",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim"
+    ]
+  },
+  "kz_net_nook": {
+    "min": [-1.3, 0, -0.85],
+    "max": [1.3, 1.05, 0.85],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_green",
+      "mat_neon_violet",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_net_openrack": {
+    "min": [-0.451, 0, -0.45],
+    "max": [0.451, 2.05, 0.7985],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_glass",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_green",
+      "mat_neon_white",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_trim"
+    ]
+  },
+  "kz_net_patch": {
+    "min": [-1.2, 0, 0],
+    "max": [1.2, 2.3, 0.351],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_green",
+      "mat_paint",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_net_radiator": {
+    "min": [-1.9, 0, 0],
+    "max": [1.906, 2.493, 0.422],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_glass",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_blue",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_net_rat": {
+    "min": [-0.1008, 0, -0.1973],
+    "max": [0.0942, 0.16, 0.195],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_entry_coats": {
+    "min": [-0.844, 0, -0.312],
+    "max": [0.855, 2.05, 0.312],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_white",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_entry_gantry": {
+    "min": [-0.3, 0, -4.8],
+    "max": [0.301, 3.3, 4.8],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_green",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_entry_rotor": {
+    "min": [-0.3822, 0, -0.034],
+    "max": [0.3822, 0.6704, 0.3143],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_machine",
+      "mat_metal",
+      "mat_rubber",
+      "mat_trim"
+    ]
+  },
+  "kz_entry_desk": {
+    "min": [-0.9555, 0, -0.446],
+    "max": [0.9555, 1.4492, 0.456],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_range_mat": {
+    "min": [-2.196, 0, -1.596],
+    "max": [2.2, 0.067, 1.6],
+    "materials": [
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_range_rail": {
+    "min": [-2.6, 0, -0.345],
+    "max": [2.605, 2.6, 0.3489],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_green",
+      "mat_neon_white",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_range_scores": {
+    "min": [-1.1, 0, 0],
+    "max": [1.1, 1.6, 0.152],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_range_weights": {
+    "min": [-1.148, 0, -0.7395],
+    "max": [1.148, 1.549, 0.738],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_memo_track": {
+    "min": [-0.89, -0.003, -1.625],
+    "max": [0.89, 0.054, 1.625],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_violet",
+      "mat_rust",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_memo_track_back": {
+    "min": [-0.89, -0.003, -1.625],
+    "max": [0.89, 0.1755, 1.625],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_blue",
+      "mat_neon_green",
+      "mat_neon_violet",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_star_spot": {
+    "min": [-0.807, -0.0078, -0.79],
+    "max": [0.8882, 1.4585, 0.8948],
+    "materials": [
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_blue",
+      "mat_neon_white",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_clinic_bench": {
+    "min": [-0.88, -0.0089, -0.3448],
+    "max": [0.82, 1.0336, 0.3],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_blue",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "kz_clinic_skeleton": {
+    "min": [-0.4097, 0, -0.3539],
+    "max": [0.272, 1.9059, 0.2033],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim"
+    ]
+  },
+  "kz_clinic_thanks": {
+    "min": [-1.1542, 0.024, 0.005],
+    "max": [1.1542, 1.456, 0.135],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_blue",
+      "mat_neon_green",
+      "mat_neon_violet",
+      "mat_paint",
+      "mat_plaster",
+      "mat_rust",
+      "mat_snow",
+      "mat_wood"
+    ]
+  },
+  "kz_clinic_wheelchair": {
+    "min": [-0.364, 0, -0.5071],
+    "max": [0.364, 1.007, 0.54],
+    "materials": [
+      "mat_cable",
+      "mat_fabric",
+      "mat_hivis",
+      "mat_lacquer",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_paint",
+      "mat_rubber",
+      "mat_rust",
+      "mat_snow",
+      "mat_trim",
+      "mat_wood"
+    ]
+  }
 }

@@ -62,6 +62,11 @@ export interface GameEvents {
   hub_train_passed: { durationS: number };
   hideout_train_light_started: { point: Vec3; durationS: number };
   hub_power_dip: { durationS: number };
+  hub_night_train: { kind: 'joint' | 'stop'; point: Vec3 };
+  /** Poranna łódź: pchnięcie drągiem, dobicie, wciągarka żurawika, skrzynka na peronie. */
+  hub_ferry: { kind: 'pole' | 'dock' | 'winch' | 'crate'; point: Vec3 };
+  /** Wieczorny koncert: początek, wyjście z zasięgu i powrót, koniec. */
+  hub_concert: { phase: 'start' | 'near' | 'far' | 'end'; point: Vec3 };
   enemy_executable: { id: EntityId; ready: boolean };
   execute_performed: { attacker: EntityId; target: EntityId; point: Vec3 };
   alarm_raised: { groupId: string };
@@ -343,6 +348,44 @@ export interface GameEvents {
   hub_prop_used: {
     prop: string;
     kind: 'jukebox' | 'noodles' | 'radio' | 'bag';
+    /** Numer utworu po przełączeniu szafy grającej. */
+    track?: number;
+  };
+  /** Zabawka w kryjówce wydała dźwięk: bilard, łódka, gitara. */
+  hub_toy: {
+    kind:
+      | 'cue'
+      | 'click'
+      | 'cushion'
+      | 'pocket'
+      | 'boat'
+      | 'guitar'
+      | 'bell'
+      | 'throw'
+      | 'stick'
+      | 'clang'
+      | 'crank'
+      | 'puppet'
+      | 'puppetFall'
+      | 'clap'
+      | 'rideLever'
+      | 'rideJoint'
+      | 'rideBrake'
+      | 'rideChime'
+      | 'arcadeStart'
+      | 'arcadeMove'
+      | 'arcadeNut'
+      | 'arcadeHelmet'
+      | 'arcadeHit'
+      | 'arcadeOver'
+      | 'turnstile';
+    point: Vec3;
+  };
+  /** Postęp drobnej sprawy mieszkańca; `step` = liczba zamkniętych kroków. */
+  hub_favor: {
+    id: string;
+    step: number;
+    phase: 'start' | 'step' | 'done';
   };
   hub_station_opened: { station: HubStationId };
   hub_chatter_line: {

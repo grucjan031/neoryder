@@ -36,7 +36,7 @@ const openHub = async (page: Page, extra = '') => {
   await waitSimSteps(page, 5);
 };
 
-test('rozmowę przy wagonie po Bracie zastępuje rozmowa o Archiwum', async ({
+test('rozmowę w Kuźni po Bracie zastępuje rozmowa o Archiwum', async ({
   page,
 }) => {
   await openHub(page);
@@ -56,7 +56,7 @@ test('rozmowę przy wagonie po Bracie zastępuje rozmowa o Archiwum', async ({
       { timeout: LOAD_TIMEOUT },
     );
     await waitSimSteps(page, 5);
-    await command(page, 'hub tp -9 -5.3 60 0');
+    await command(page, 'hub tp -44.2 -3 60 0');
     await expect(page.locator('.hub-chatter')).toBeVisible({
       timeout: LOAD_TIMEOUT,
     });
@@ -377,7 +377,7 @@ test('hub: hub sit <id> siada, hub stand wstaje', async ({ page }) => {
   const errors = collectErrors(page);
   await openHub(page);
   expect(await query(page, 'hubSeat')).toBeNull();
-  await command(page, 'hub tp -23.6 -21.9');
+  await command(page, 'hub tp -11.9 -20.9');
   await command(page, 'hub sit seat_canteen_bench');
   expect(await query(page, 'hubSeat')).toBe('seat_canteen_bench');
   await waitSimSteps(page, 30);

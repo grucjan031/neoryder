@@ -18,8 +18,8 @@ wskazówkę bez przeładowania. Testy: `hubGuide.test.ts`, `hub.spec.ts`.
 
 ## Rekwizyty
 
-`hideout.json.props` definiuje `id`, `kind` (`jukebox`, `noodles`, `radio`, `bag`, `seat`, `klaser`),
-`label` i `focus` o dodatnich wymiarach, takim jak dla stacji. Id są unikalne (`^[a-z0-9_]+$`).
+`hideout.json.props` definiuje `id`, `kind` (`jukebox`, `noodles`, `radio`, `bag`, `seat`, `klaser`, `bed`,
+`look`, `billiard`, `boats`, `guitar`), `label` i `focus` o dodatnich wymiarach, takim jak dla stacji. Id są unikalne (`^[a-z0-9_]+$`).
 E używa najbliższego trafienia promieniem z oka spośród stacji, NPC, rekwizytów i kota
 w `interactRangeM`, pomijając cele zasłonięte wysoką geometrią (kolider bloku z górną krawędzią wyżej niż `losOccluderMinTopM` = 1,4 m nad podłogą;
 lady, stoły i ławki nie zasłaniają, ściany i filary tak), i bierze wtedy kolejny niezasłonięty cel; podpowiedź pokazuje E i `label` z układu (nie z tekstów). Przytrzymanie nie powtarza
@@ -27,16 +27,21 @@ użycia (liczy się zbocze `power2`). Teksty i nazwy utworów są w walidowanym 
 (`labels.{jukebox,noodles,radio,bag,seat,stand}`, `jukebox.{speaker,tracks[3]}`, `noodles.lines[≥2]`); do podpowiedzi
 służy z nich tylko `labels.stand` („Wstań”), pozostałe etykiety bierze się z układu.
 
-| id                    | kind    | label                  | focus: środek (x; y; z) → wymiary (x × y × z) |
-| --------------------- | ------- | ---------------------- | --------------------------------------------- |
-| `jukebox`             | jukebox | Przełącz utwór         | −6,8; 0,9; 15,4 → 0,9 × 1,8 × 0,65            |
-| `noodles`             | noodles | Zjedz miskę            | −17; 1,15; −17,6 → 3,4 × 0,4 × 0,85           |
-| `radio`               | radio   | Włącz / wyłącz audycję | 5,1; 1,1; −16,9 → 0,85 × 0,45 × 0,58          |
-| `bag`                 | bag     | Uderz w worek          | 18,3; 2,1; −2,4 → 0,6 × 1,8 × 0,6             |
-| `seat_platform_couch` | seat    | Usiądź                 | −15,1; 0,6; 9,05 → 1,2 × 0,9 × 0,9            |
-| `seat_canteen_bench`  | seat    | Usiądź                 | −16,1; 0,4; −13,55 → 1 × 0,8 × 0,56           |
-| `seat_bar_stool`      | seat    | Usiądź                 | −3; 0,3; 12,9 → 0,5 × 0,6 × 0,5               |
-| `seat_bunk_edge`      | seat    | Usiądź                 | −1,5; 0,5; −17,2 → 0,7 × 0,7 × 1,2            |
+| id                    | kind     | label                  | focus: środek (x; y; z) → wymiary (x × y × z) |
+| --------------------- | -------- | ---------------------- | --------------------------------------------- |
+| `jukebox`             | jukebox  | Przełącz utwór         | −12,5; 0,9; −15,2 → 0,7 × 1,8 × 0,95          |
+| `noodles`             | noodles  | Zjedz miskę            | −5,5; 1,15; −20,1 → 3,4 × 0,4 × 0,85          |
+| `radio`               | radio    | Włącz / wyłącz audycję | 10,4; 1; 15,85 → 0,6 × 0,45 × 0,85            |
+| `bag`                 | bag      | Uderz w worek          | 25,6; 2,1; −12,08 → 0,6 × 1,8 × 0,6           |
+| `billiard`            | billiard | Uderz białą            | −3,4; 0,85; −17,42 → 2,2 × 0,3 × 1,2          |
+| `boats`               | boats    | Puść łódkę             | −18,3; 0,62; −6,75 → 0,9 × 0,5 × 0,6          |
+| `guitar`              | guitar   | Zagraj akord           | −11,42; 1; −17,13 → 0,5 × 1,2 × 0,6           |
+| `seat_platform_couch` | seat     | Usiądź                 | −11; 0,6; −10,35 → 0,9 × 0,9 × 1,2            |
+| `seat_canteen_bench`  | seat     | Usiądź                 | −11,9; 0,6; −22,4 → 1,2 × 0,9 × 0,9           |
+| `seat_bar_stool`      | seat     | Usiądź                 | −0,2; 0,3; −15,8 → 0,5 × 0,6 × 0,5            |
+| `seat_bunk_edge`      | seat     | Usiądź                 | −26,4; 0,4; 11,8 → 1,6 × 0,8 × 0,8            |
+| `bunk_free`           | bed      | Prześpij się           | 20,9; 6,25; −11,66 → 0,94 × 0,5 × 1,7         |
+| `klaser_table`        | klaser   | Klaser legend          | −3,5; 0,9; −15,2 → 1,7 × 0,5 × 0,8            |
 
 - Szafa grająca na peronie B przełącza utwory 0→1→2→0 (start: „Ostatni peron”,
   dalej „Deszcz na kredyt”, „Świt odwołany”). Trzy oryginalne frazy basu i padów
@@ -67,31 +72,21 @@ Przy otwartej stacji użycie jest odrzucane. Parametry wahadła i wyglądu liny:
 zwraca `{ id, kind, cooldownLeft, track?, angle?: { x, z } }[]`. `hub look <propId>`
 ustawia spojrzenie do testu E.
 
-Kamery do sprawdzenia w `?scene=hub&debug=1` (po teleportacji można użyć
-`hub look <propId>`):
+Kamery do sprawdzenia w `?scene=hub&debug=1` (po teleportacji można użyć `hub look <propId>`):
 
-| Rekwizyt      | Kamera                    |
-| ------------- | ------------------------- |
-| Szafa grająca | `hub tp -12 18 90 -10`    |
-| Makaron       | `hub tp -26 -25 0 -16`    |
-| Radio         | `hub tp 6.5 -25.5 0 -24`  |
-| Worek         | `hub tp 33 -7 0 12`       |
-| Korytarz      | `hub tp -20 -15.5 -90 -8` |
+| Rekwizyt      | Kamera                      |
+| ------------- | --------------------------- |
+| Szafa grająca | `hub tp -10.6 -15.2 90 -6`  |
+| Miska         | `hub tp -5.5 -18.8 0 -16`   |
+| Radio         | `hub tp 9.2 16.9 -50 -14`   |
+| Worek         | `hub tp 25.6 -10.4 0 6`     |
+| Bilard        | `hub tp -5.2 -17.3 -90 -24` |
+| Łódki         | `hub tp -18.3 -8 180 -28`   |
+| Gitara        | `hub tp -10.1 -17.4 80 -12` |
 
-## Migotanie i korytarz północny
+## Migotanie
 
-`neonTexts[].flicker` korzysta z tego samego schematu i `HubDecor` co napisy
-stacji: „NA ANTENIE” łagodnie pulsuje, „TARG” lekko brzęczy, „KWATERY” ma
-rzadką awarię co 25 s (parametry: „NA ANTENIE” `pulse` 0,2 / 4 s, „KWATERY” `fail` 0,55 / 25 s, „TARG” `buzz` 0,07 / 0,35 s).
-Lampy z migotaniem: dwie lampy korytarza (4,5; 4; −9) i (−17,5; 2,9; −8,8) mają `fail` 0,55 (21 s / 17 s), lampa
-nad wejściem na poligon (14; 3,6; −6,2, błękit `#3d7bff`) ma `buzz` 0,08 / 0,3 s. Neony `signs[]`: `iskra` 0,12,
-`warsztat` 0,05, `sign_bar` 0,15, `metro` przy peronie B (0; 3,5; 15,9) `buzz` 0,08 / 0,4 s, `metro` na zachodniej
-ścianie hali 0,3 (liczba 0..1 to starszy format migotania napisów); pozostałe neony i hologram nie migają.
-
-Trzy strzałki (`floor_arrow` 0,85 × 0,65 m) leżą na podłodze korytarza na y = 0,012 m, z = −9,75 m
-(x −15,2 i −7 — yaw +90°, x 1,7 — yaw −90°): dwie kierują ku jadłodajni, jedna ku radiu.
-Matowe okładziny `concrete_raw_cast` (odcień `#8490a3`, `tileM` 4 m, `roughness` 0,94) na ścianach porządkują bryłę
-bez dodatkowych świateł (nadal 28) i colliderów. Przejście ma ≥ 2 m szerokości.
+Napisy, lampy i neony korzystają z jednego schematu; wzory konkretnych lamp są w generatorze (`tools/hub/kamienna/`).
 
 Opcjonalne `lights[].flicker`, `signs[].flicker` oraz `stations[].sign.flicker`
 przyjmują `{ pattern: 'buzz' | 'fail' | 'pulse', strength?: 0..1, periodS?: >0 }`
@@ -110,28 +105,18 @@ styl: `docs/adr/0006-neon-noir.md`.
 
 ## Układ i dane
 
-> **Przebudowa XII 2026 (w toku):** układ generuje `node tools/hub/kamienna/build.mjs [--check]`: Kuźnia (start, warsztat, ekwipunek,
-> rozbudowa, talenty), śluza trofeów, hala z kanałem, bar, serwerownia z radiem, pompy, ściana zaginionych. Plan i stan prac:
-> `docs/maps/hideout-noir-plan.md`. Opis niżej dotyczy poprzedniego układu (`tools/hub/hideout/`), z którego powstał poziom M15.
-
-- `src/data/hub/hideout.json` (`id` `hideout`, `name` „Kryjówka Iskry”, `theme` `hideout`, `playerSpawn` (−3,2; 0; 12,2) — przed kręgiem przy ognisku na P2) to układ
-  „Węzeł Kamienna” (projekt: `docs/maps/hideout.md`). **Nie edytuj go ręcznie** — generuje go deterministyczny skrypt
-  `node tools/hub/hideout/build.mjs` (z `--check` dodatkowo waliduje wynik `hubLayoutSchema` przez Vite SSR i wypisuje błędy).
-  Pliki generatora: `_kit.mjs` (bloki, ściany z otworami, pomieszczenia ze stropem `ceiling: true`, rampy z obrotem, stoły i ławy),
-  `_hall.mjs` (hala peronowa: perony, niecki z torami na y −1,6, skład 3 wagonów, kolumny, sklepienie z żeber i kasetonów,
-  galerie y 5,5 ze schodami, kładka K, przejścia przez tory, portale W/E), `_wings.mjs` (C-N, N1–N4, toaleta, S1–S5 z szybem
-  schodów ruchomych do podestu y 7,2), `_life.mjs` (stacje, 23 NPC, rekwizyty, strefy planu, kot i szczury), `_interiors.mjs` (wyposażenie pomieszczeń
-  bocznych: pościel, szafki, lampki-emisja, regały baru, stoliki, zdjęcia — runda 8), `build.mjs` (zapis).
-  Po zmianie generatora: `node tools/hub/hideout/build.mjs --check`, `node tools/levels/mapAudit.mjs hideout`, testy `hub*`.
-  Współrzędne w historycznych tabelach poprawek niżej (sprzed etapu D) dotyczą poprzedniego, mniejszego układu.
-  Walidacja: `src/world/hubSchema.ts` (`loadHubLayout`). Obecnie: ok. 1480 bloków (w tym listwy świecących łuków sklepienia i drobne rekwizyty pomieszczeń bocznych), ok. 205 poświat `glow`, 5 stacji, 30 NPC (2 na galeriach y 5,5),
-  ok. 245 `decor` (modele `met_*` i dekoracje targowe/mieszkalne na peronach), 36 `lights`, 8 `setPieces` (tablica odjazdów,
-  snop światła w szybie, woda na torze T2), 3 ognie (beczka Tomasza w barze, krąg przy ognisku na P2 obok spawnu, ognisko na podeście szybu S4), 8 rekwizytów,
-  17 stref planu. Runda poprawek po etapie D (XI 2026): wykończenie dolnego pasa ścian hali (cokół, bursztynowy pas linii,
-  listwa), kinkiety `light_panel` na pilastrach, pasy światła przy podciągu kolumn, świecące lico galerii (`neon_amber`),
-  podświetlone napisy kierunkowe nad łukami, mural i KAMIENNA na ścianach czołowych, sceny na peronach (pranie, namiot,
-  legowiska, stolik herbaciany, rośliny, girlandy) oraz szyb S4 z pasami świetlnymi wzdłuż biegu, reklamami w ramach,
-  lampami na balustradach i świecącą ramą wyjścia (szczegóły: `docs/maps/hideout.md` §9). Format pokoju:
+- `src/data/hub/hideout.json` (`id` `hideout`, `name` „Kryjówka Iskry”, `theme` `hideout`, `playerSpawn` (−47,5; 0; 0) w Kuźni,
+  `playerSpawnYawDeg` −90: pierwszy kadr biegnie przez śluzę trofeów do hali). **Nie edytuj go ręcznie**: generuje go deterministyczny
+  skrypt `node tools/hub/kamienna/build.mjs` (z `--check` dodatkowo waliduje wynik schematem). Ten sam skrypt pisze
+  `hideoutAmbience.json` i `ambience.json`. Pliki generatora: `_kit.mjs` (bryły, modele, barierki, rampy, światła), `_shell.mjs`
+  (mury, otwory, kanał, antresola, kładka i stałe pomieszczeń), `_forge.mjs` (Kuźnia i śluza), `_hall.mjs` (perony, domy z kontenerów,
+  targ, poligon, malowidła), `_rooms.mjs` (bar, serwerownia, pompy, ściana zaginionych), `_life.mjs` (stacje, NPC, rekwizyty, strefy
+  planu, zwierzęta), `_looks.mjs` (wygląd NPC), `_grime.mjs` (zacieki, kałuże, graffiti, ślady), `_campaign.mjs` (ślady kampanii),
+  `_ambience.mjs` (dźwięk i drobne zdarzenia).
+  Po zmianie generatora: `node tools/hub/kamienna/build.mjs --check`, `node tools/levels/buildM15.mjs --level` (misja M15 toczy się
+  w tej samej stacji), `npm run map:qa -- hideout`, testy `hub*` i `missionM15Level`.
+  Walidacja: `src/world/hubSchema.ts` (`loadHubLayout`). Układ, zawartość pomieszczeń i kadry kontrolne: `docs/maps/hideout.md`.
+  Format pokoju:
   `playerSpawn`, `blocks` (`material`, `model` `city_*`), pola oprawy z `dressingSchema` (`theme`, `signs`, `lights`,
   `decals`, `ambientFx`, `decor`) plus pola kryjówki:
   - `blocks[].interactive: true` — jasny obiekt interaktywny (materiał `interactive`, #d9dde3);
@@ -160,14 +145,11 @@ styl: `docs/adr/0006-neon-noir.md`.
   cienkie nakładki, np. pasy ostrzegawcze, mają dolną krawędź ponad podłogą i nie są przeszkodą). Dodatkowo: jedna
   stacja każdego `id`, jeden NPC każdego `id`, strefy nie nachodzą na siebie (odległość środków ≥ suma promieni).
   Siedzący NPC (`animation` zaczyna się od `Sitting`) wymaga `seat` i siedziska pod miednicą, więc nie podlega walidacji bloków dla stojących postaci.
-- Motyw `hideout` (`src/data/themes/hideout.json`): bez deszczu i burzy (`rain.enabled: false`), bez panoramy miasta
-  (`panoramaEnabled: 0`), niebo `skyTop #05070d` / `skyHorizon #1c1612`, ciepła mgła `#2a2128` (`fogStrength` 0,85, blisko 6 m, daleko 85 m,
-  `heightFogDensity` 0,012), światło otoczenia `hemiSky #b6b1ae` / `hemiGround #8c8db4` (`hemiIntensity` 4,6 — rozjaśnione dla 15-metrowej hali,
-  żeby sklepienie i perony nie ginęły w czerni), barwy `plaster #8a90a2` i `concrete #5f6b84` (wypełnienia sklepienia), spokojniejsze światło kluczowe
-  `#d8c6a8` (`keyIntensity` 1,5), cieńszy tusz tylko tutaj (blok `look` motywu, opis w `render.md`), bloom 0,34 / promień 0,85, winieta 0,28, kolor `interactive` `#d9dde3`, wróg `#e0262b`, gracz
-  `#00e5ff`, Rezonans `#ff2bd6`, kontur `#0c1220`. Układ definiuje 36 świateł o wyrównanym natężeniu 1,4–2,2 (limit testu: 36, w tym trzy wysokie pod sklepieniem o zasięgu 24 m), a
-  `CityLights` włącza naraz do 8 świateł zależnie od kamery i jakości (`tuning.city.maxLights`); reszta to emisja i poświata (neony,
-  paski `neon_*`, płomień, oprawy `city_lantern_string` ze stożkami, lampy w wagonie).
+- Motyw `hideout` (`src/data/themes/hideout.json`): bez deszczu i panoramy, niebo `skyTop #05070d` / `skyHorizon #0a0d18`, chłodna mgła
+  `#222c5a` (`fogStrength` 0,85, od 10 do 78 m, `heightFogDensity` 0,012), światło otoczenia `hemiSky #6f76a6` / `hemiGround #35344e`
+  (`hemiIntensity` 3), słabe światło kluczowe `#7f8fc0` (0,35), mokra posadzka z odbiciami (`reflectionStrength` 1,3), cieńszy tusz tylko
+  tutaj (blok `look`, opis w `render.md`), bloom 0,42 / promień 0,85, winieta 0,42. Światła układu mają `visibleFrom`: lampa świeci tylko
+  wtedy, gdy kamera jest w jej pomieszczeniu albo tuż przed wejściem, więc sale nie zabierają sobie puli `tuning.city.maxLights`.
 
 ### Wygląd okładzin, napisów, płomieni i beczek (`HubDecor`, `HubScene.buildBlocks`)
 
@@ -180,7 +162,7 @@ materiale w komórkach 20 m (`HUB_BATCH_CELL_M`). Napisy i płomienie mają osob
 - `poster`: `/assets/textures/posters/<texture>.webp` (obecne: `banner_iskra`, `mural_spark`, `poster_iskra_recruit`,
   `poster_koalicja_defaced`), roughness 0,85, kolor sRGB, anizotropia 4, `polygonOffset` (−1; −2) dla płaszczyzn przy ścianie; brak pliku
   daje jednolity kolor `#3a4458` i ostrzeżenie w konsoli. Z `glow` > 0 plakat świeci własną teksturą (`emissiveMap` = mapa,
-  `emissiveIntensity` = `glow` × `tuning.hub.posterGlowStrength` 1) — kasetony reklam w szybie S4, mural i baner nad biegiem, plakat w targu.
+  `emissiveIntensity` = `glow` × `tuning.hub.posterGlowStrength` 1) (malowidła i plakaty hali).
 - `glow` (poświata): `MeshBasic` z gradientem 64 × 64 px generowanym w kodzie (biały, alfa = kształt^`glowFalloff` 1,3), barwa `tint` ×
   `glow` (domyślnie `glowDefault` 0,4) × `glowStrength` 1, mieszanie addytywne, `depthWrite` wyłączony, bez bloomu i konturu, tylko przód
   (z tyłu niewidoczna — np. poświata okien składu nie świeci do wnętrza wagonu). `radial` — plama (kinkiet, halo lampy), `up` / `down` —
@@ -192,7 +174,7 @@ materiale w komórkach 20 m (`HUB_BATCH_CELL_M`). Napisy i płomienie mają osob
   zasilania × migotanie (`sourceFlicker`).
 - Ogień (`fires[]`): tekstura 64 × 96 px — trzy języki płomienia na całą wysokość (gradient od podstawy `#fff1d6` → `#ffae1a` → przezroczysty
   czubek, warstwy dodawane) i gorący rdzeń u podstawy; `firePlanes` = 3 płaszczyzny obrócone co π/3, rozmiar `size` (domyślnie
-  `fireDefaultSizeM` 0,6; w kryjówce 1,05 przy spawnie, 1,0 w barze, 0,9 na podeście S4) × `fireHeightRatio` 1,45 w pionie, skala
+  `fireDefaultSizeM` 0,6; w kryjówce 1,05 przy ognisku na P1 i 0,75 w barze) × `fireHeightRatio` 1,45 w pionie, skala
   `fireSizeScale` 0,7, jasność `fireBrightness` 0,85, krycie `fireOpacity` 0,9, addytywnie, `depthTest` włączony, `depthWrite` wyłączony.
   Podstawa płomienia leży na krawędzi beczki (kotwice `hideoutAmbience.json`); płomień jest węższy niż otwór beczki (< 0,8 m)
   i może wystawać ponad nią (< 1,3 m z migotaniem). Migotanie wysokości: `1 + 0,12·sin(φ) + 0,07·sin(2,7·φ + 1,3)`,
@@ -204,117 +186,12 @@ materiale w komórkach 20 m (`HUB_BATCH_CELL_M`). Napisy i płomienie mają osob
 - Bloki bez modelu rysują się jako prostopadłościan (materiał `interactive` dla `interactive: true`, inaczej `material`, domyślnie `world`);
   blok z `model` `city_*` zastępuje bryłę modelem ustawionym na dolnej ścianie bloku i obróconym o `yaw`.
 
-## Układ (dwa skrzydła mieszkalne)
+## Układ
 
-Współrzędne: +Z w stronę pasażu i peronu B, +X na wschód; sufit na 5 m. Obrys podłóg obejmuje
-x −34…20, z −19…16. Nowe skrzydła dodają 448 m² podłogi na poziomie 0 (336 m² północ, 112 m² zachód).
-
-| Strefa             | Zakres                       | Zawartość                                                                                                                                                                                                            |
-| ------------------ | ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Hala (peron A)     | x −20…20, z −7…3             | główna hala ze spawnem (0; 0,8); tylna ściana: antresola, tablica misji (stacja `missions`, Kapitan Szron), neon ISKRA, automat, kiosk, generator, wejście na poligon w tunelu (x 12,5…15,5; stacja `arena`)         |
-| Antresola          | x −20…−11, z −7…−3, y 2,4    | podest z barierką i kolizyjnymi stopniami (12 × 0,2 m, bieg 0,3 m; autostep gracza 0,35 m), skrzynie, pod spodem magazyn z zielonym światłem                                                                         |
-| Pasaż              | z 3…8, podłoga y 0           | betonowa posadzka łączy oba perony. Na obu końcach stoją grafitowe przegrody z blachy                                                                                                                                |
-| Wagon-warsztat     | x −16…−3, z 3…7, podłoga y 0 | wagon metra w hali: dwoje drzwi od strony hali (x −13…−11 i −8…−6), okna od strony peronu B, stół warsztatowy (stacja `workshop`), ławki, generator, Mira                                                            |
-| Kładka             | x 4…7, z 3…8, poziom peronu  | metalowy pomost z barierkami na poziomie pasażu, łączy halę z peronem B                                                                                                                                              |
-| Peron B            | x −20…20, z 8…16             | zachód: strefa wypoczynku (otwarty bar i neon `sign_bar`, beczka z ogniem i Stary Tomasz, dwie kanapy, stolik, skrzynie, mural `mural_spark`, sznury lampek); środek: automat i kiosk; baner `banner_iskra` na targu |
-| Kącik łączności    | x 8…20, z 8…16               | pomieszczenie z wejściem 3 m (z 10…13): szafy serwerowe z ekranami, terminal drzew (stacja `talents`, Doktor Wolan), biurko Bajta z ekranem `screen_comms`, hologram Kurogane, projektor, antena, kable              |
-| Przejście północne | x −20…8, z −11…−8            | poprzeczny korytarz 3 m; wejście z hali x 3…6 przez ścianę z −8…−7, wysokość 3,5 m; rozdzielnia i wnęka robocza elektryczki                                                                                          |
-| Jadłodajnia        | x −20…−8, z −19…−11          | wejście x −16…−12; budka z makaronem, garnki z parą, menu i neon `noodles`, dwa stoły z czterema ławami na wysokości 0,48 m, zapasy i lampiony; bursztyn/ciepła biel                                                 |
-| Kwatery            | x −8…1, z −19…−11            | wejście x −6…−3; trzy łóżka ze skrzyń i materacy `fabric`, zasłony, szafka medyczna, rzeczy osobiste, przygaszona ciepła biel                                                                                        |
-| Radio Iskry        | x 1…8, z −19…−11             | wejście x 3…6; biurko z otwartą przestrzenią na nogi, stołek 0,48 m, mikrofon, sześć odbiorników z ekranami, antena i kable; błękit                                                                                  |
-| Targ wymiany       | x −34…−20, z 8…16            | wejście przez zachodnią ścianę x −21…−20, z 11…15 (4 m), z dala od baru; `city_stall`, `city_kiosk`, skrzynie, lada handlarza, plandeka, lampki; zieleń/fiolet                                                       |
-| Trening w hali     | x 15,1…19, z −3,4…−1,4       | worek `fabric`/`rubber` na linie; wolny kwadrat 2 × 2 m obok                                                                                                                                                         |
-| Bar i parkiet      | x −7,5…−1,4, z 11,8…16       | szafa grająca z paskami zieleni/fioletu, parkiet 2 × 2 m, otwarta lada z miejscem dla barmana                                                                                                                        |
-
-Kanapa peronu B stoi pod ścianą południową (stolik i dodatkowy stołek obok), dwie niepalące się beczki stoją na targu,
-dzięki czemu wejście z targu ma wolne dojście przez peron. Bar ma neon `sign_bar` i stołki; zamiast pełnego collidera
-`city_stall` jest lada, blat, słupki i daszek, z miejscem za ladą. Oznaczenia wnętrz północnych i targu pochodzą z `neonTexts` i ekranów.
-
-Oprawa skrzydła północnego: kwatery mają pięć miejsc do spania (dwie prycze piętrowe),
-zasłony, koce z przygaszonymi akcentami tkanin `tiles/tarp`, walizki, dywaniki, ubrania na wieszaku,
-pranie pod sufitem, książki, kubki, plakaty, puszkę farby i grzejnik. Dolna prycza mieszkańca zachowuje
-siedzisko na 0,48 m. Radio ma wysunięty regał odbiorników z ekranami i błękitnymi paskami, mikrofon
-na wysięgniku, słuchawki, mikser, wiązki kabli, wygłuszenie `tarp`/`rubber` i baner Iskry. W korytarzu
-są rury, przewody, lampy kratowe co 4 m (naprzemiennie bursztyn i ciepła biel), skrzynki, beczki,
-kratkę z parą, kapanie, graffiti, naklejki i malowane strzałki. Światła punktowe korytarza mają
-krótki zasięg; kwatery korzystają z dwóch świateł. Mały neon METRO przy treningu (`x 19,9; y 4,15; z −5,2`, 1,6 × 0,8 m) wisi
-poza bezpośrednim tłem worka. Kontrola z kamer:
-`hub tp -4.5 -12 0 -15`, `hub tp 4.5 -12.5 0 -12`, `hub tp 4.5 -9.75 90 -8`,
-`hub tp 15.5 -1 -120 -10`.
-
-### Miejsca mieszkańców i rezerwacje
-
-Miejsca poniżej zajmują mieszkańcy z listy NPC: Kucharka = `hela`, jedzący A–D = `jarek`, `ewa`, `bogna`, `feliks`, radiowa = `lena`,
-sanitariuszka = `zofia`, mieszkaniec pryczy = `teo`, elektryczka = `iga`, handlarz = `marek`, wartownik = `grzes`, barman = `rudy`,
-tancerka = `nina`, bokser = `witek`; wolnych rezerwacji nie ma.
-Wszystkie pozycje mają poziom podłogi y = 0. Obrót NPC: 0 = +Z, 90 = +X, 180 = −Z.
-Siedziska mają górną powierzchnię y = 0,48; środek pod miednicą podano w tabeli.
-Siedzące postacie używają tego samego `seat.heightM: 0.48` i
-`seat.offset: { x: -0.002812, y: -0.48, z: 0.333626 }` co Tomasz i Bajt.
-
-| Rola                           | position {x,z}        | rotationDeg | Siedzisko: środek {x,y,z}, wysokość    |
-| ------------------------------ | --------------------- | ----------- | -------------------------------------- |
-| Kucharka stojąca               | {x: −17, z: −18,4}    | 0           | —                                      |
-| Jedzący A                      | {x: −17,6, z: −13,55} | 180         | {x: −17,6, y: 0,48, z: −13,55}, 0,48 m |
-| Jedzący B, naprzeciw A         | {x: −17,6, z: −16,05} | 0           | {x: −17,6, y: 0,48, z: −16,05}, 0,48 m |
-| Jedzący C, drugi stół          | {x: −10,5, z: −13,55} | 180         | {x: −10,5, y: 0,48, z: −13,55}, 0,48 m |
-| Jedzący D, drugi stół          | {x: −10,5, z: −16,05} | 0           | {x: −10,5, y: 0,48, z: −16,05}, 0,48 m |
-| Radiowa siedząca               | {x: 5, z: −15,9}      | 180         | {x: 5, y: 0,48, z: −15,9}, 0,48 m      |
-| Sanitariuszka klęcząca         | {x: −3,5, z: −13,4}   | 90          | wolny kwadrat 1 × 1 m przy łóżku       |
-| Mieszkaniec na krawędzi pryczy | {x: −6,5, z: −16,4}   | 0           | {x: −6,5, y: 0,48, z: −16,4}, 0,48 m   |
-| Elektryczka kucająca           | {x: −10, z: −8,7}     | 0           | wolny kwadrat 1 × 1 m przed puszką     |
-| Handlarz                       | {x: −25, z: 15,4}     | 180         | —                                      |
-| Wartownik przy wejściu         | {x: −22,5, z: 10,7}   | 0           | —                                      |
-| Barman                         | {x: −3, z: 15,2}      | 180         | —                                      |
-| Tancerka                       | {x: −6,5, z: 12,8}    | 180         | wolny kwadrat 2 × 2 m                  |
-| Bokser                         | {x: 17,35, z: −2,4}   | 90          | wolny kwadrat 2 × 2 m                  |
-
-### Trasy piesze
-
-Punkty `(x, z)` mają y = 0 i są łączone odcinkami prostymi. Trasy ii i iii są zamknięte,
-trasę i Kuba przechodzi w obu kierunkach (`pingpong`, bez postoju). Paweł korzysta z trasy ii
-(`loop`, `Walk_Loop`, postoje 1,5 s), Ola i Staś z trasy iii (`loop`, `Jog_Fwd_Loop`, 2,2 m/s,
-bez postoju). Ola zaczyna w (0,5; 11), Staś w przeciwległym (6; 13,5), z tą samą kolejnością obiegu.
-W danych pętle nie powtarzają pierwszego punktu na końcu — zamyka je `mode: loop`.
-Wszyscy chodzący mają `pauseAnimation: Idle_Loop`, aby podczas postoju i zatrzymania na rozmowę stać w miejscu.
-Kuba i Paweł idą z domyślną prędkością `npcWalkSpeedMS` (1,3 m/s), Kuba bez postoju (`pauseS` 0, `pingpong`).
-Korytarze mają co najmniej 2 m szerokości; test
-`hubLayout.test.ts` sprawdza podłogę, metr odstępu od brył i 0,9 m od obecnych oraz zarezerwowanych NPC
-wzdłuż całych odcinków (próbki co najwyżej 0,1 m).
-
-| Trasa                                                    | Kolejne punkty (x, z)                                                                                                  |
-| -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| i: targ → peron B → kładka → hala → północ → jadłodajnia | (−30, 13) → (−10, 13) → (−10, 11) → (5.5, 11) → (5.5, −2.5) → (4.5, −2.5) → (4.5, −9.75) → (−14, −9.75) → (−14, −12.5) |
-| ii: pętla hali                                           | (−7, −2.5) → (6, −2.5) → (6, −0.5) → (−7, −0.5) → (−7, −2.5)                                                           |
-| iii: pętla dzieci na peronie B                           | (0.5, 11) → (6, 11) → (6, 13.5) → (0.5, 13.5) → (0.5, 11)                                                              |
-
-Kamery kontrolne nowych stref (`?scene=hub&debug=1`; yaw kamery 0 = −Z, pitch ujemny = w dół):
-
-| Strefa            | Komenda                  | Co sprawdzić                                          |
-| ----------------- | ------------------------ | ----------------------------------------------------- |
-| Hala (spawn, P2)  | `hub tp 0 9 0 6`         | skład w niecce, kolumny, sklepienie z lampami, napisy |
-| Sklepienie / K    | `hub tp -2 8 30 25`      | żebra, kasetony, galerie i kładka nad torami          |
-| Stół misji        | `hub tp -4 -7.5 0 2`     | tablica odjazdów między pilastrami, zegar, Szron      |
-| Wagon Miry        | `hub tp -9 -8.5 180 -4`  | otwarte drzwi, stół warsztatowy, Mira w wagonie       |
-| Jadłodajnia (N1)  | `hub tp -27 -18.5 0 -8`  | lada Heli z parą, 4 stoły, ławy 0,48 m                |
-| Kwatery (N2)      | `hub tp -10 -18.5 0 -5`  | boksy z pryczami, zasłony, pranie                     |
-| Radio (N3)        | `hub tp 9 -18.5 0 -8`    | pulpit z mapą linii, Lena, radio                      |
-| Korytarz C-N      | `hub tp -20 -15.5 -90 0` | rury, lampy, drzwi do N1–N4, toaleta na końcu         |
-| Targ (S1)         | `hub tp -20 16 210 -4`   | bramki, kasy (legowisko kota), stragany               |
-| Bar (S2)          | `hub tp -4 15.2 180 -6`  | lada, szafa grająca, parkiet, beczka z ogniem         |
-| Szyb schodów (S4) | `hub tp 30 15 180 18`    | 3 schody ruchome, podest y 7,2, krata i snop światła  |
-| Poligon / trening | `hub tp 30 -8.5 -80 0`   | terminal przy ścianie E, worek na bramownicy, Witek   |
-| Kryjówka dzieci   | `hub tp -26 9.5 120 -10` | koc pod schodami G1-S, napisy kredą                   |
-
-Znacznik warsztatu używa zieleni `#6dff4a`, a znacznik nieznanej stacji ciepłej bieli `#fff1d6`, zgodnie z ADR 0006.
-
-Wszystkie perony i przejścia są na poziomie 0, więc strefy są osiągalne bez skoków (podwójny skok jest talentem);
-antresola jest opcjonalna. Przy ścianach końcowych pasażu (x ±20, z 3…8) para unosi się tuż nad posadzką. Każda stacja ma własny kolor widoczny z daleka: misje bursztyn (napis `MISJE` `#ffae1a` nad tablicą),
-warsztat zieleń (neon `warsztat`; stacja nie ma `sign`), talenty fiolet (napis `TALENTY` `#8a5cff` nad wejściem do kącika łączności),
-poligon błękit (napis `POLIGON` `#3d7bff` i światło nad wejściem). Na blacie warsztatu stoją pomniejszone modele (`city_generator`, `city_crates`). Neony `iskra`, `warsztat`, `sign_bar` i `metro`, ekrany `screen_talents`, `screen_missions`,
-`screen_comms`, `screen_status`, `screen_menu`, `screen_map`, `screen_news`, plakaty `poster_iskra_recruit` i
-`poster_koalicja_defaced` na hali, graffiti; para z kratki, kapanie, iskry (także z beczki), lampiony, kable i paski
-neonowe na filarach.
+Współrzędne: +X na wschód, +Z na południe, perony na y 0, dno kanału −1,6, antresola, galeria i kładka 5,5.
+Droga od startu: Kuźnia → śluza trofeów → mostek → hala z kanałem; z peronów wejścia do baru, serwerowni z radiem, pomp i ściany
+zaginionych; schody na antresolę (P1) i galerię południową (P2) łączy kładka nad torami, więc nie ma ślepych końców. Z kanału
+wychodzi się dwoma zejściami do wody. Zakresy, zawartość i kadry: `docs/maps/hideout.md`, sekcja „Stan obecny”.
 
 ## Stacje i strefy
 
@@ -347,16 +224,21 @@ neonowe na filarach.
 - zamknięcie (`Zamknij`, Esc, `hub close`) wywołuje `ctx.resume`, więc gra wraca do przechwyconej myszy.
 - Otwarta odprawa misji (`[data-mission-debrief][open]`) działa jak otwarta stacja: `main.ts` (`ownsInterface`) nie otwiera nad nią menu pauzy, a `HubScene` wstrzymuje ruch i powitanie po powrocie do zamknięcia odprawy (opcja `debriefOpen` w testach).
 
-Stacje (`HUB_STATION_IDS`: `talents`, `workshop`, `missions`, `arena`; wartości z `hideout.json`):
+Stacje (`HUB_STATION_IDS`; wartości z `hideout.json`). `equipment` i `upgrades` mają miejsce, model i panel zastępczy; ich systemy
+powstaną osobno (kontrakt w `docs/api.md`).
 
-| id         | label    | opis                              | strefa: środek (x; z), promień | focus: środek (x; y; z) → wymiary (x × y × z) | napis `sign` (pozycja; rozmiar; yaw; kolor)    |
-| ---------- | -------- | --------------------------------- | ------------------------------ | --------------------------------------------- | ---------------------------------------------- |
-| `workshop` | WARSZTAT | stół w wagonie-warsztacie         | −9,5; 4,4; r 2                 | −9,5; 0,475; 6,2 → 2,6 × 0,95 × 1,1           | brak (neon `warsztat` z `signs`)               |
-| `missions` | MISJE    | tablica misji w hali              | −6; −4,4; r 2,4                | −6; 1,2; −6,85 → 3,2 × 2,4 × 0,3              | (−6; 3,05; −6,94); 2,4 × 0,6; 0; `#ffae1a`     |
-| `talents`  | TALENTY  | terminal drzewek, kącik łączności | 14,05; 13,6; r 2               | 14,05; 1; 15,65 → 1,3 × 2 × 0,7               | (7,95; 3,4; 11,5); 2,6 × 0,65; −π/2; `#8a5cff` |
-| `arena`    | POLIGON  | wejście w tunel na poligon        | 14; −4,8; r 2                  | 14; 1,75; −7,2 → 3 × 3,5 × 0,6                | (14; 4,1; −6,94); 2,8 × 0,7; 0; `#3d7bff`      |
+| id          | label     | strefa: środek (x; z), promień | focus: środek (x; y; z) → wymiary  | napis `sign`                   |
+| ----------- | --------- | ------------------------------ | ---------------------------------- | ------------------------------ |
+| `workshop`  | WARSZTAT  | −43,2; −4; r 1,1               | −43,2; 1,1; −6 → 3,6 × 2,2 × 1,8   | −43,2; 3,75; −6,96; `#ffae1a`  |
+| `equipment` | EKWIPUNEK | −37,4; −4,6; r 1,1             | −37,4; 1,1; −7,2 → 2,8 × 2,6 × 1,6 | −37,4; 3,75; −6,96; `#fff1d6`  |
+| `upgrades`  | ROZBUDOWA | −43,2; 3,6; r 1,1              | −43,2; 1,1; 5,6 → 3 × 1,8 × 1,8    | −43,2; 3,75; 6,96; `#3d7bff`   |
+| `talents`   | TALENTY   | −37,4; 1,8; r 1,1              | −37,4; 1,1; 5 → 3,4 × 3 × 3        | −37,2; 3,75; 6,96; `#8a5cff`   |
+| `trophies`  | TROFEA    | −31; −3; r 1,1                 | −31; 1,1; −4,5 → 4,6 × 2,2 × 0,95  | −31; 3; −4,97; `#fff1d6`       |
+| `missions`  | MISJE     | −23,8; −9; r 1,3               | −23,8; 1; −10,9 → 2,6 × 2 × 1,6    | −23,8; 4,65; −12,95; `#ffae1a` |
+| `arena`     | POLIGON   | 25,7; −9,6; r 1,1              | 27,6; 0,8; −9,6 → 0,9 × 1,6 × 1,8  | 27,98; 3; −9,6; `#3d7bff`      |
 
-Z bliska napis i słup znacznika znikają całkiem (widać szyld stacji), zostaje przygaszony pierścień strefy.
+Z bliska napis i słup znacznika znikają całkiem (widać szyld stacji), zostaje przygaszony pierścień strefy. Z daleka napis znika też wtedy,
+gdy szyld widać z przodu (`signHiddenFactor`), żeby nazwa stacji nie dublowała się w kadrze.
 Nad każdą stacją wisi znacznik `HubStationMarkers` (`src/render/hubStationMarkers.ts`): pływający napis `label` (sprite 4,6 m szerokości,
 płótno 512 × 176 px, `700 92px Rajdhani`, poświata i strzałka w dół, rysowany bez testu głębi, `renderOrder` 30), wąski świecący słup od
 podłogi (walec r 0,035 m, krycie 0,32, addytywnie) i pierścień strefy na podłodze (szerokość 0,09 m przy promieniu strefy, krycie 0,55, pulsuje
@@ -366,43 +248,42 @@ workshop `#00e5ff`, missions `#ffae1a`, talents `#8a5cff`, arena `#3d7bff`. Kryc
 
 ## NPC
 
-23 postacie (nie wrogowie; 23 wpisy tekstów w `npcs.pl.json`). Pięć kluczowych: Mira (mechaniczka, wagon-warsztat), Doktor Wolan (badaczka Rezonansu, przy terminalu),
-Kapitan Szron (koordynator, przy tablicy misji), Bajt (haker, siedzi przy ekranach w kąciku łączności), Stary Tomasz
-(weteran, siedzi przy beczce z ogniem).
+30 postaci (nie wrogowie). Karty postaci, ich sprawy i ton wypowiedzi: `docs/maps/hideout-dialogi.md`. Każda ma własną głowę
+z fryzurą, nakryciem i mimiką oraz detale stroju (`npc_residents.glb`, sekcja „Własne postacie”). Tabela pochodzi z danych; goście
+kampanii (`after`) dochodzą po misjach.
 
-Kluczowi (bez `look`; strój roli w `KEY_OUTFITS`, każdy z unikalnym akcentem; `position.y` = 0):
-
-| id     | Miejsce                           | position (x; z) | rotationDeg | animation         | accent | nakrycie głowy    |
-| ------ | --------------------------------- | --------------- | ----------- | ----------------- | ------ | ----------------- |
-| mira   | wagon-warsztat, przy stole        | −7,4; 5,4       | 90          | Idle_Loop         | green  | opaska (`mira`)   |
-| wolan  | przy terminalu drzewek            | 15,9; 14,6      | 300         | Idle_Loop         | violet | gogle (`wolan`)   |
-| szron  | przy tablicy misji                | −3,2; −5,4      | 240         | Idle_Loop         | amber  | czapka z paskiem  |
-| bajt   | biurko w kąciku łączności, siedzi | 18,4; 12        | 90          | Sitting_Idle_Loop | blue   | słuchawki         |
-| tomasz | przy beczce z ogniem, siedzi      | −11,8; 11,5     | 270         | Sitting_Idle_Loop | white  | czapka z naszywką |
-
-18 mieszkańców poniżej ma `position.y = 0`; pozycja chodzących oznacza początek trasy.
-Wszystkie miejsca i kierunki odpowiadają przygotowanym rekwizytom, bez korekt współrzędnych.
-
-| id     | Miejsce / zajęcie              | position (x; z) | rotationDeg | animation            | look: shade / headwear / torso / prop |
-| ------ | ------------------------------ | --------------- | ----------- | -------------------- | ------------------------------------- |
-| hela   | kuchnia, za ladą               | −17; −18,4      | 0           | Idle_Loop            | 5 / bandana / apron / none            |
-| jarek  | ława przy pierwszym stole      | −17,6; −13,55   | 180         | Sitting_Talking_Loop | 1 / headphones / jacket / satchel     |
-| ewa    | przeciwległa ława              | −17,6; −16,05   | 0           | Sitting_Idle_Loop    | 6 / hood / jacket / pouches           |
-| bogna  | drugi stół, ława               | −10,5; −13,55   | 180         | Sitting_Talking_Loop | 7 / bandana / apron / none            |
-| feliks | drugi stół, przeciwległa ława  | −10,5; −16,05   | 0           | Sitting_Idle_Loop    | 4 / glasses / vest / toolbelt         |
-| lena   | radio, stołek przed mikrofonem | 5; −15,9        | 180         | Sitting_Talking_Loop | 8 / headphones / vest / none          |
-| zofia  | przy łóżku polowym             | −3,5; −13,4     | 90          | Fixing_Kneeling      | 4 / none / coat / satchel             |
-| teo    | krawędź pryczy                 | −6,5; −16,4     | 0           | Sitting_Idle_Loop    | 9 / cap / coat / none                 |
-| iga    | rozdzielnia w korytarzu        | −10; −8,7       | 0           | Crouch_Idle_Loop     | 7 / goggles / vest / toolbelt         |
-| marek  | za ladą na targu               | −25; 15,4       | 180         | Idle_Talking_Loop    | 6 / beanie / coat / satchel           |
-| grzes  | wejście na targ                | −22,5; 10,7     | 0           | Idle_Torch_Loop      | 2 / cap_stripe / jacket / pouches     |
-| rudy   | za barem                       | −3; 15,2        | 180         | Idle_Loop            | 5 / none / apron / none               |
-| nina   | parkiet                        | −6,5; 12,8      | 180         | Dance_Loop           | 9 / glasses / jacket / none           |
-| witek  | przed workiem treningowym      | 17,35; −2,4     | 90          | Punch_Jab            | 0 / bandana / vest / none             |
-| kuba   | trasa i                        | −30; 13         | 90          | Walk_Loop            | 3 / beanie / vest / backpack          |
-| pawel  | trasa ii                       | −7; −2,5        | 90          | Walk_Loop            | 7 / cap_stripe / jacket / pouches     |
-| ola    | trasa iii, scale 0,68          | 0,5; 11         | 90          | Jog_Fwd_Loop         | 8 / beanie / hoodie / backpack        |
-| stas   | trasa iii, scale 0,6           | 6; 13,5         | 270         | Jog_Fwd_Loop         | 2 / cap / hoodie / none               |
+| id       | kto                                 | position (x; z)     | ruch           | czynność                                    |
+| -------- | ----------------------------------- | ------------------- | -------------- | ------------------------------------------- |
+| `mira`   | Mira, Mechaniczka                   | −45,8; −4,4         | trasa pingpong | Interact, PickUp_Table                      |
+| `wolan`  | Doktor Wolan, Badaczka Rezonansu    | −40,7; 3            | trasa pingpong | Idle_Loop, Interact                         |
+| `szron`  | Kapitan Szron, Koordynator operacji | −21,5; −10,4        | miejsce        | Idle_Loop                                   |
+| `bajt`   | Bajt, Haker                         | 7,2; 20,2           | miejsce        | Sitting_Idle_Loop                           |
+| `tomasz` | Stary Tomasz, Weteran               | −6,4; −17,85        | miejsce        | Sitting_Idle_Loop                           |
+| `hela`   | Hela, Kucharka                      | −5,5; −21,3         | trasa loop     | Idle_Loop, Interact, PickUp_Table           |
+| `jarek`  | Jarek, Monter sieci                 | −0,2; −17,4         | miejsce        | Sitting_Talking_Loop                        |
+| `ewa`    | Ewa, Zwiadowczyni                   | −0,2; −20           | miejsce        | Sitting_Idle_Loop                           |
+| `bogna`  | Bogna, Krawcowa                     | 11,4; −10,6 (y 5,5) | miejsce        | Idle_Talking_Loop                           |
+| `feliks` | Feliks, Szewc                       | −16,6; 11,4         | miejsce        | Sitting_Idle_Loop                           |
+| `lena`   | Lena, Radio Iskry                   | 9; 15,85            | miejsce        | Sitting_Talking_Loop                        |
+| `zofia`  | Zofia, Sanitariuszka                | 19,5; −11           | miejsce        | Fixing_Kneeling                             |
+| `teo`    | Teo, Były motorniczy                | 0,1; 11,7           | miejsce        | Sitting_Idle_Loop                           |
+| `iga`    | Iga, Elektryczka                    | 21,6; 18,4          | trasa pingpong | Crouch_Idle_Loop, Fixing_Kneeling, Interact |
+| `marek`  | Marek, Handlarz                     | −9,6; 11            | miejsce        | Idle_Talking_Loop                           |
+| `grzes`  | Grzesiek, Wartownik                 | −27,4; 3,4          | trasa pingpong | Idle_Torch_Loop                             |
+| `rudy`   | Rudy, Barman                        | 2,4; −16,6          | trasa pingpong | Interact, PickUp_Table, Idle_Talking_Loop   |
+| `nina`   | Nina, Szmuglerka                    | −1,5; −18,7         | trasa pingpong | Idle_Talking_Loop, Dance_Loop               |
+| `witek`  | Witek, Instruktor walki             | 24,4; −11,4         | trasa loop     | Punch_Jab, Idle_Loop, Punch_Cross           |
+| `kuba`   | Kuba, Tragarz                       | −8; −8,45           | trasa pingpong | PickUp_Table, Idle_Talking_Loop             |
+| `pawel`  | Paweł, Patrolowy                    | 22; −9,2 (y 5,5)    | trasa pingpong | Idle_Loop                                   |
+| `ola`    | Ola, Dziecko z peronu               | 8; 8,46             | trasa loop     | marsz                                       |
+| `stas`   | Staś, Dziecko z peronu              | 21; 9               | trasa loop     | marsz                                       |
+| `kaja`   | Kaja, Palaczka                      | −17; −9,9           | miejsce        | Sitting_Talking_Loop                        |
+| `bruno`  | Bruno, Monter torów                 | −13,4; −9,9         | miejsce        | Sitting_Idle_Loop                           |
+| `irena`  | Irena, Była konduktorka             | −18,1; −9,9         | miejsce        | Idle_Talking_Loop                           |
+| `olek`   | Olek, Kurier                        | −24; 10,2           | trasa pingpong | Idle_Loop, Interact                         |
+| `lucja`  | Łucja, Praczka                      | 7,9; −10,7 (y 5,5)  | miejsce        | Idle_Loop                                   |
+| `tadek`  | Tadek, Straganiarz                  | −5; 10,7            | miejsce        | Idle_Loop                                   |
+| `wiesia` | Wiesia, Obserwatorka                | 23; −10,9 (y 5,5)   | miejsce        | Idle_Loop                                   |
 
 - **Dane:** `hideout.json` → `npcs: { id, position {x, z, y?}, rotationDeg, animation?, accent, scale?, seat?, route?, look? }[]`
   (`hubNpcSchema`, `src/world/hubSchema.ts`). `rotationDeg` to kierunek patrzenia na podłodze: 0 = +Z (w stronę
@@ -425,7 +306,7 @@ Wszystkie miejsca i kierunki odpowiadają przygotowanym rekwizytom, bez korekt w
   plecak z paskami i ekranikiem, torba na ukos przy lewym biodrze, pas z kieszeniami i narzędziami, klucz.
   Brak odcienia zachowuje dotychczasowy wybór z pierwszych pięciu kolorów według kolejności NPC;
   brak rekwizytu bierze strój roli per id (niżej), brak `torso` daje kamizelkę. Jawne `none` pomija daną część.
-  Pięć kluczowych postaci nie ma `look`; ich strój roli jest w `KEY_OUTFITS`: Mira — kamizelka, saszetki i klucz,
+  Pięć kluczowych postaci ma w `look` tylko sylwetkę i kolory; ich strój roli jest w `KEY_OUTFITS`: Mira — kamizelka, saszetki i klucz,
   Wolan — płaszcz i gogle, Szron — kurtka z pagonami i naszywką (`role_szron`) oraz czapka z paskiem,
   Bajt — kamizelka, plecak z ekranikiem i słuchawki, Tomasz — kamizelka, saszetki i czapka z naszywką.
   Paleta ma 10 ciemnych odcieni grafitu, granatu, szarości, oliwki, brązu i śliwki: `#3b4254`, `#2f3f66`, `#424856`, `#2c3f63`, `#4a4e5a`,
@@ -487,6 +368,23 @@ Wszystkie miejsca i kierunki odpowiadają przygotowanym rekwizytom, bez korekt w
   jest ukryta. Teksty: `src/data/hub/npcs.pl.json` (`{ talkPrompt, npcs: [{ id, name, role, lines[] }] }`, schemat
   `npcTextsSchema`; id muszą pasować do `hideout.json`).
 
+### Własne postacie
+
+`tools/blender/residents.py` z obsadą w `residents_cast.py` buduje `public/assets/models/npc_residents.glb`: 33 osoby, po siatce głowy,
+powiek, ust i wargi, detalach stroju z wagami kości `npc_civilian.glb`, rzeczach w dłoniach i uproszczonej głowie `<id>__far`.
+Skrypt rzutuje detale na tułów wybrany w `_looks.mjs`, więc po zmianie wyglądu trzeba go uruchomić ponownie
+(`blender -b --factory-startup -P tools/blender/residents.py`). W grze (`src/scenes/hubResidents.ts`): mruganie (`npcBlink*`),
+ruch ust podczas mówienia (`npcMouth*`), podnoszenie wzroku na gracza (`npcPitch*`), sylwetka `look.girth` 0,85–1,25 i zachowanie barwy
+skóry w kolorowym świetle. Pełna twarz i gęsta siatka stroju są widoczne do `npcDetailM` (9 m, margines `npcDetailMarginM`), dalej
+zastępuje je wersja uproszczona: strój scalony w jedną siatkę na postać (`src/scenes/hubNpcFar.ts`), z kolorem, obwódką akcentu
+i wyrównaniem barwy w atrybutach wierzchołków. Miski, księga i worek znikają dalej niż `propCullM` od kamery. `query('hubNpcHeads')` podaje pozycje głów; portrety: `tools/screens/hideoutPortraits.mjs`.
+
+**Sylwetka, kolory i strój.** `look.physique` (`shoulders`, `arms`, `chest`, `waist`, `hips`, `legs`, `belly`, `bust`) zmienia kształt
+manekina i detali stroju tą samą funkcją (`src/scenes/hubPhysique.ts`), razem z położeniem kości ramion; klipy tracą wtedy stałe
+położenie ramion. `look.colors` (`outer`, `shirt`, `pants`) wygrywa z `shade`. Wartości trzyma tabela `BODY` w `_looks.mjs`. Każda osoba
+ma też jeden element widoczny z drugiego końca hali (naramiennik, peleryna, futro, spódnica), siatkę `<id>__garb` z
+`tools/blender/residents_garb.py`; nie znika na dystansie. Po zmianie `_looks.mjs`: `build.mjs`, potem `residents.py`.
+
 ### Skala, trasy i podsłuchane rozmowy
 
 - `scale` jest opcjonalne (0,55–1,15; domyślnie 1; Ola: 0,68, Staś: 0,6). Skaluje model, promień i wysokość
@@ -494,6 +392,8 @@ Wszystkie miejsca i kierunki odpowiadają przygotowanym rekwizytom, bez korekt w
 - `route`: `points` (co najmniej 2 punkty X/Z), `mode` (`loop`, domyślnie, albo `pingpong`),
   `speedMS` (domyślnie `npcWalkSpeedMS`), `pauseS` (domyślnie 0, także w punkcie startowym),
   `moveAnimation` (domyślnie `Walk_Loop`) i `pauseAnimation` (domyślnie animacja NPC albo `Idle_Loop`).
+  Punkt może mieć `stop: { pauseS, animation?, yawDeg? }`: postój z czynnością i kierunkiem. Na postoju NPC zerka na gracza,
+  a przy bezczynnym klipie lekko obraca tułów; w marszu patrzy przed siebie.
   `position` musi równać się pierwszemu punktowi; trasa wyklucza siedzenie i animacje siedzące.
 - `stepNpcRoute` i `NpcRuntime` w `src/world/hubNpcs.ts` działają w stałym kroku bez Three.js/DOM/RNG.
   Stan trasy (pozycja, segment, kierunek, yaw, pozostały postój, ruch) można zapisać jako JSON.
@@ -538,7 +438,8 @@ Wszystkie miejsca i kierunki odpowiadają przygotowanym rekwizytom, bez korekt w
   `chatterRadiusM`, 5 m) od środka bieżących pozycji uczestników. Otwarcie stacji lub dymek E blokuje
   start i przerywa aktywną rozmowę. Kwestia trwa `chatterLineBaseS + chatterLineCharS * text.length`,
   między kwestiami jest `chatterGapS`.
-  Wybór: najpierw rozmowy słyszane najrzadziej, potem najbliższe — grupa przechodzi przez wszystkie tematy, zanim
+  Rozmowa czeka, aż wszyscy uczestnicy będą najwyżej `chatterSpreadM` (9 m) od siebie, a chodzący przystają do jej końca (`holds`).
+  Wybór: najpierw rozmowy słyszane najrzadziej, przy remisie te o ostatniej misji (`until`), potem najbliższe — grupa przechodzi przez wszystkie tematy, zanim
   powtórzy pierwszy. Po ostatniej kwestii odnowienie tej rozmowy trwa `chatterCooldownS` (240 s), a inne rozmowy
   z tymi samymi NPC czekają `chatterGroupGapS` (25 s). Wyjście poza promień + `chatterExitMarginM` przerywa; powrót zaczyna od pierwszej kwestii.
   Przerwanie nie nakłada odnowienia. Każda nowa kwestia emituje `hub_chatter_line { conversation, npc, text, point }`, przerwanie aktywnej rozmowy —
@@ -611,10 +512,11 @@ bez czekania na zasięg lub odnowienie.
 
 ## Ściana trofeów (stacja `trophies`)
 
-Piąta stacja kryjówki: pamiątki po postępie gracza. Stoi na wschodniej ścianie czołowej peronu P2 (x 40, z 7…12) — ślepy koniec
-poza ścieżkami, stanowiskami i trasami NPC; Ściana zaginionych S5 pozostaje nietknięta. Obiekty świata (generator
-`tools/hub/hideout/_life.mjs`, `buildTrophyWall`): dwie przeszklone gabloty `res_trophy_case_tall` i jasna listwa interaktywna na ich wieńcu (wymóg testu stacji: ciemny korpus plus jasny akcent), neon `TROFEA` w ciepłej bieli `#fff1d6`. Strefa: środek (38,2; 9,5), promień 1,2 m; znacznik i kolor planu stacji — ciepła biel.
-W świecie ściana jest oprawą, a pamiątki pokazuje panel (nie ma modeli zależnych od zapisu). Interakcja jak przy innych stacjach: spojrzenie + E
+Pamiątki po postępie gracza stoją w śluzie między Kuźnią a halą, więc gracz mija je przy każdym wyjściu. Obiekty świata
+(`tools/hub/kamienna/_forge.mjs`): dwie otwarte gabloty i neon `TROFEA` w ciepłej bieli `#fff1d6`.
+Na półkach stoi 11 modeli `kz_trophy_*` (`TROPHIES` w `_campaign.mjs`): pięć fabularnych po lewej, sześć za zlecenia po prawej.
+Każdy pojawia się po tej samej misji co wpis w panelu; pilnuje tego test `hubCampaign`. Medale za czas są tylko w panelu, a komenda
+`hub trophies all` zmienia tylko panel. Interakcja jak przy innych stacjach: spojrzenie + E
 → `hub_station_opened { station: 'trophies' }` → `createTrophiesPanel` (`src/ui/hub/trophiesPanel.ts`).
 
 Dlaczego stacja, a nie rekwizyt `kind: 'trophy'`: blokada ruchu, podpowiedź, pauza i panele w scenie opierają się na `stations.opened`,
@@ -636,7 +538,7 @@ trafiają do zapisu, więc migracja jest zbędna).
 - Panel: nagłówek, licznik „Zdobyte: X z Y” (`role=status`), sekcje kategorii, karty fokusowalne (strzałki, Home/End). Zdobyte: ikona w kolorze
   kategorii (boss bursztyn, zlecenie ciepła biel, medal: złoto `#ffae1a`, srebro `#c9d2de`, brąz `#b9823f`), tytuł, opis; zablokowane: szara sylwetka, „???”
   i „Jeszcze nie zdobyte.” bez ujawniania tytułu. Brak czerwieni, cyanu i magenty. Odświeżenie po zdarzeniach meta jak w pozostałych panelach.
-- Kontrola w 30 s (`?scene=hub&debug=1`): `hub tp 38.2 9.5 90 0` (kamera na ścianę), `hub trophies all`, `hub open trophies`; `hub trophies off` wraca do stanu z zapisu.
+- Kontrola w 30 s (`?scene=hub&debug=1`): `hub tp -31 -2.6 0 0` (kamera na gabloty), `hub trophies all`, `hub open trophies`; `hub trophies off` wraca do stanu z zapisu.
 - Testy: `tests/unit/hubTrophies.test.ts` (schemat, odblokowanie z zapisu, medale, panel, flaga debug), `hubScene.test.ts` (komenda; wspólny test stacji
   sprawdza spojrzenie i E także dla `trophies`), `hubLayout.test.ts`, `hubMap.test.ts`.
 
@@ -666,11 +568,8 @@ Klawisz M (akcja `map`, `src/data/inputBindings.json`; M było wolne, więc Tab 
 - Dane: opcjonalne `zones: { id, label, rect { x0, z0, x1, z1 }, color? }[]` w `hideout.json` (schemat `hubZoneSchema`
   w `hubSchema.ts`). Prostokąty są w osiach świata (x0 < x1, z0 < z1), muszą mieścić się w obrysie bloków układu,
   `id` są unikalne, `color` to wyłącznie `amber|green|violet|blue|white` (domyślnie `white`; cyan, czerwień i magenta
-  są zarezerwowane). Strefy odpowiadają wierszom tabeli „Układ” (14, `id` → etykieta, kolor): `hall` Hala (peron A) amber, `tracks` Pasaż white, `platform_b` Peron B amber,
-  `corridor` Korytarz white, `canteen` Jadłodajnia amber, `quarters` Kwatery white, `radio` Radio Iskry blue, `market` Targ wymiany green,
-  `comms` Kącik łączności violet, `bar` Bar i parkiet violet, `mezzanine` Antresola white, `wagon` Wagon green, `footbridge` Kładka white,
-  `training` Trening blue (prostokąty jak w kolumnie „Zakres” tabeli „Układ”). Strefy zagnieżdżone (np. Antresola w hali) są rysowane później, więc leżą na wierzchu.
-- Model: `hubMapModel(layout, playerPos, playerYaw)` w `src/world/hubMap.ts` (czysta funkcja). Plan północą w górę (−Z u góry, +X w prawo), współrzędne x i y w 0..1 osobno dla osi względem obszaru stref z marginesem `tuning.hub.mapPaddingM`; proporcje niesie `aspect` (ramka UI ma te same proporcje i może być szersza niż wyższa). Strefy są posortowane od największej, więc zagnieżdżone rysują się nad rodzicem. Podpis strefy (`caption`) leży w lewym górnym rogu, a gdy zajmuje go strefa zagnieżdżona albo stacja, w prawym; strefa węższa niż 5 m lub płytsza niż 3 m nie ma podpisu (tylko `<title>`; progi w `tuning.hub.mapLabel*`). Zwraca też stacje (kolor napisu: misje bursztyn, warsztat zieleń, talenty fiolet, poligon błękit), rekwizyty (bez siedzisk) jako punkty w środku ich `focus` i gracza (punkt, `headingRad` = −yaw). Obszar planu to obwiednia stref (x −34…20, z −19…16) z marginesem 2 m. NPC nie są na planie. Podpisy stacji: pod znacznikiem, na ciemnej podkładce, większe i jaśniejsze niż podpisy stref.
+  są zarezerwowane). Strefy (13): `hall` Hala Kamienna, `forge` Kuźnia, `lock` Śluza trofeów, `platform_n` Peron 1, `tracks` Kanał, `platform_s` Peron 2, `mezzanine` Antresola, `gallery_s` Zejście z kładki, `bar` Bar Ostatni Kurs, `server` Serwerownia i radio, `power` Pompy, `memorial` Ściana zaginionych, `portal_e` Tunel na poligon. Strefy zagnieżdżone (np. Antresola w hali) są rysowane później, więc leżą na wierzchu.
+- Model: `hubMapModel(layout, playerPos, playerYaw)` w `src/world/hubMap.ts` (czysta funkcja). Plan północą w górę (−Z u góry, +X w prawo), współrzędne x i y w 0..1 osobno dla osi względem obszaru stref z marginesem `tuning.hub.mapPaddingM`; proporcje niesie `aspect` (ramka UI ma te same proporcje i może być szersza niż wyższa). Strefy są posortowane od największej, więc zagnieżdżone rysują się nad rodzicem. Podpis strefy (`caption`) leży w lewym górnym rogu, a gdy zajmuje go strefa zagnieżdżona albo stacja, w prawym; strefa węższa niż 5 m lub płytsza niż 3 m nie ma podpisu (tylko `<title>`; progi w `tuning.hub.mapLabel*`). Zwraca też stacje (kolor napisu: misje bursztyn, warsztat zieleń, talenty fiolet, poligon błękit), rekwizyty (bez siedzisk) jako punkty w środku ich `focus` i gracza (punkt, `headingRad` = −yaw). Obszar planu to obwiednia stref z marginesem 2 m. NPC nie są na planie. Podpisy stacji: na ciemnej podkładce pod, nad albo obok znacznika, w pierwszym miejscu, które nie zasłania innych (`placeLabels`). Strefa przykryta w obu rogach przez własne części (hala) nie ma podpisu.
 - UI: SVG o wysokości `viewBox` 100 (szerokość = 100 × `aspect`) budowany raz przy pierwszym otwarciu (obrysy stref 1,5 px w kolorze strefy
   `amber #ffae1a`, `green #6dff4a`, `violet #ad92ff`, `blue #7aa4ff`, `white #fff1d6`, wypełnienie `rgba(5,10,20,.72)`; podpisy 2,3 jednostki, wielkie litery,
   krycie 0,75; znaczniki stacji — kółko r 1,6 z obwódką w kolorze stacji i podpisem 3,2 jednostki na podkładce; kropki rekwizytów r 0,7 `#a9bccb`;
@@ -788,57 +687,10 @@ klipie, prędkość łapy w podporze klipu `walk` = `catWalkClipSpeedMS`, mapowa
 `missionsPanel.test.ts`, `metaBar.test.ts`, `mainMenu.test.ts`, `hubFauna.test.ts`, `hubKidsCat.test.ts`, `hubPowerDip.test.ts`,
 `hubStationMarkers.test.ts`, `hubStaticBatch.test.ts`, `hubNpcIdleVariety.test.ts`, `hubNpcConversationLook.test.ts`, `achievementsUi.test.ts`;
 e2e: `tests/e2e/hub.spec.ts`.
-Ręcznie: `?scene=hub&debug=1`, `hub tp 10 24 0` — brak podpowiedzi mimo zasięgu; `hub look talents` —
+Ręcznie: `?scene=hub&debug=1`, `hub tp -43.2 -4 180` — brak podpowiedzi mimo zasięgu; `hub look talents` —
 podpowiedź „E TALENTY”; E otwiera, Esc zamyka, kolejne E ponownie otwiera. Sprawdzić też tablicę misji,
 warsztat i poligon oraz zasięg i margines brył interakcji (parametry `hub` w lil-gui).
 Ze strefy stacji: `hub tp <x> <z>` z `query('stations')` i `hub look <stacja>` — podpowiedź widoczna, E otwiera.
-
-### Kontrola poprawek oprawy kryjówki (bug1–bug6)
-
-W `tools/hub/` nie ma generatora układu; `hideout.json` jest edytowany bezpośrednio. Jasność obiektów interaktywnych
-pozostaje `#d9dde3`, ale dotyczy teraz cienkich blatów i listew: warsztat ma metalowe szafki, tablica misji ciemne
-plecy i ramę, terminal talentów ciemny korpus i cokół, a portal ciemne słupki z jasnymi paskami. `focus` stacji
-zachowuje poprzednie położenie i rozmiar; sprawdzić podpowiedź oraz E po `hub look <stacja>`.
-
-Blada ściana widoczna z boku terminalu w `bug3` odpowiadała jednolicie jasnemu bokowi bryły `talents`.
-Dodatkowo dwie okładziny ścianki łączności rozciągały się przez drzwi: są teraz podzielone na pełne odcinki
-`z 8…10`, `13…16` i nadproże `y 2,8…5`. Płaszczyzny pozostają jednostronne, zwrócone do właściwego wnętrza;
-test sprawdza ich orientację oraz pełne podparcie na blokach.
-
-Ogień miał trzy nakładające się addytywne płaszczyzny o szerokości 0,95 m. Teraz ma dwie, szerokość 0,4275 m,
-wysokość bazową 0,5985 m, jasność 0,38 i krycie 0,55. Parametry rozmiaru, jasności i migotania są w `tuning.hub.fire*`
-(lil-gui); materiał ma jawne `depthTest: true`, `depthWrite: false`. Beczki mają otwarte metalowe walce,
-obręcze i ciemne wnętrze zamiast sześcianów. Nie ma pasującego modelu beczki w `models/city/`.
-
-`graffiti_resist` (OPÓR) odsunięto od narożnika do `z −4,5` i zmniejszono do 1,6 × 1,6 m (zakres `z −5,3…−3,7`).
-`sticker_cluster` przeniesiono z wnętrza ścianki (`x 8,3`) na jej zachodnie lico (`x 7,98`).
-`hubLayout.test.ts` używa `wallDecalFitsBlock` z `dressingSchema` dla wszystkich naklejek ściennych i okładzin.
-
-Kryjówka i sektory korzystają ze wspólnego modelu `city_lantern_string`. W kryjówce mocowania przewodu sięgają sufitu na 5 m.
-Na przewodzie wiszą cztery metalowe oprawy z osłoniętym bursztynowym kloszem od spodu. Klosze korzystają z selektywnego bloomu.
-Pod każdym z nich krótki addytywny stożek wygasa ku podłodze. Wszystkie stożki sznurów tworzą jeden `InstancedMesh` z testem głębokości i wyłączonym zapisem głębokości.
-Położenie kloszy i parametry stożka określa `src/data/render/lanternString.json`. Girlandy nie zajmują miejsc w puli świateł punktowych.
-
-Kamery kontrolne w `?scene=hub&debug=1` (yaw 0 = −Z, pitch ujemny = w dół):
-
-| Punkt / zrzut         | Komendy konsoli                                                                                                                              | Co sprawdzić                                                                                              |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| 1, Tomasz / bug2      | `hub tp -10.2 10.2 129 -22`, potem opcjonalnie `hub look tomasz`                                                                             | Miednica nad stołkiem, obie stopy na podłodze; po podejściu obrót nie przesuwa miednicy.                  |
-| 1, Bajt / bug3        | `hub tp 17 13.8 -38 -20`, potem `hub look bajt`                                                                                              | Stołek pod miednicą, nogi mieszczą się pod biurkiem.                                                      |
-| 2, blada bryła / bug3 | `hub tp 18 14.3 105 -8`                                                                                                                      | Ciemny bok terminalu po lewej; brak płaszczyzny w otworze drzwi łączności.                                |
-| 3, warsztat / bug1    | `hub tp -9.5 4.4 180 -18`, potem `hub look workshop`                                                                                         | Ciemne szafki, cienki jasny blat, E otwiera warsztat.                                                     |
-| 3, pozostałe stacje   | `hub tp -6 -4.4 0`, potem `hub look missions`; `hub tp 14.05 13.6 180`, potem `hub look talents`; `hub tp 14 -4.8 0`, potem `hub look arena` | Ramy i korpusy, jasne akcenty, niezmienione działanie E.                                                  |
-| 4, ogień / bug2       | `hub tp -11.2 10 123 -12`                                                                                                                    | Płomień mieści się nad otworem beczki, obręcze pozostają czytelne; beczka zasłania dolną część płomienia. |
-| 5, OPÓR / bug4        | `hub tp -17.5 -3 59 5`                                                                                                                       | Cały prostokąt graffiti na zachodniej ścianie; brzegi nie wystają za narożnik.                            |
-| 6, lampy / bug1       | `hub tp -8 10.6 90 5`                                                                                                                        | Hala w stronę Tomasza, wagon po prawej; kontrola wspólnego halo na filarach.                              |
-| 6, lampy / bug6       | `hub tp -12 10.6 -90 5`                                                                                                                      | Wagon po lewej, bar po prawej; kontrola rozmytych kopii lampionów.                                        |
-
-Testy regresji: `hubSeating.test.ts`, `hubDecor.test.ts`, rozszerzone `hubLayout.test.ts` oraz dotychczasowe
-testy sceny i interakcji. E2E i zrzuty kontrolne wykonuje manager.
-NPC: `hub tp -8.2 3.9 255`, `hub look mira` — „MIRA / POROZMAWIAJ”, E pokazuje dymek, kolejne E następną kwestię.
-Hela: `hub tp -16.9 -16.75`, `hub look noodles`, E. Iga: `hub look iga` po `hub tp -10 -5.5` i po
-`hub tp -10 -9.9`. Węgielek na początku wizyty: `hub tp -14.5 13.5`, `hub look cat`, E.
-Antresola: `hub tp -12 1.4 0` i trzymać W (schody). Kładka: `hub tp 5.5 3.6 180`; łączność: `hub tp 9.2 10.6 262`.
 
 ### Terminal drzewek
 
@@ -1063,9 +915,7 @@ Próba w 30 s: `?scene=hub&debug=1`, `hub campaign m01-maszty m03-list-przewozow
 Rekwizyt `seat` ma dodatkowe pole `sit: { position, yawDeg }` (wymagane dla `seat`, niedozwolone dla
 pozostałych rodzajów): `position` to punkt oka gracza po usiądnięciu (ok. 1,15 m nad podłogą), `yawDeg` kierunek
 patrzenia (0 = −Z, jak w `hub tp`). Etykiety „Usiądź” i „Wstań” są w `props.pl.json` (`labels.seat`, `labels.stand`).
-Cztery siedziska gracza w `hideout.json`, wszystkie poza miejscami NPC: `seat_platform_couch` (kanapa na peronie B
-przy beczce z ogniem; oko (−15,1; 1,15; 9,3), yaw −143°), `seat_canteen_bench` (wolne miejsce na ławie w jadłodajni; (−16,1; 1,15; −13,45), yaw 0°),
-`seat_bar_stool` (stołek przy barze; (−3; 1,15; 12,9), yaw 180°), `seat_bunk_edge` (krawędź pryczy w kwaterach; (−1,55; 1,15; −17,2), yaw −90°).
+Siedziska gracza wymienia tabela w sekcji „Rekwizyty”; wszystkie leżą poza miejscami NPC.
 
 E na siedzisku siada: kamera płynnie (`hub.sitBlendS`, 0,4 s) przechodzi do `sit.position`, a obrót ciągnie się
 do `yawDeg`. Potem mysz obraca widok w zakresie ±`hub.sitYawLimitDeg` (100°) wokół `yawDeg`, pitch jak zwykle.
@@ -1073,7 +923,7 @@ Ciało gracza stoi w miejscu (kontroler jest krokowany z pustym wejściem poza r
 są ignorowane; przejście kamery używa krzywej smoothstep po `sitBlendS`, a obrót do `yawDeg` — wygładzenia wykładniczego o stałej `sitBlendS / 3`. Podpowiedź pokazuje klawisz E i „Wstań”. Ponowne E albo naciśnięcie klawisza ruchu (WASD) wstaje: kamera
 wraca na pozycję przed siedziskiem. Otwarty plan stacji (M), stacja i dymek rozmowy blokują siadanie jak inne
 interakcje (komenda `hub sit` również); `hub tp` i `reset` zdejmują siedzenie od razu. Siedzenie nie emituje
-`hub_prop_used`. Stan: `query('hubSeat')`. Ręczna próba w 30 s: `hub tp -23.6 -21.9`, `hub look seat_canteen_bench`,
+`hub_prop_used`. Stan: `query('hubSeat')`. Ręczna próba w 30 s: `hub tp -11.9 -21 0 -20`, `hub look seat_canteen_bench`,
 E; albo `hub sit seat_bar_stool`, poruszaj myszą, `hub stand`.
 
 Testy: `hubScene.test.ts` (siadanie, wstawanie E i WASD, ograniczenie yaw, blokady, komendy), `hubProps.test.ts`
@@ -1099,13 +949,10 @@ rozmowie, brak bez kontekstu). Ręcznie: `hub arrive victory` i rozejrzyj się p
 `HubSoundscape` podpina do AudioSystem trzy grupy źródeł (`{ kind, position, radiusM, gain?, track? }`):
 (1) wyciągane z układu przez `hubAmbienceSources` — `fire` przy każdym `fires[]`, `generator` przy każdym bloku z modelem `city_generator`, `drip` i
 `steam` z `ambientFx[]` oraz `screens` (ekrany `panels` kind `screen` zgrupowane w skupiska o promieniu ≤ `audio.ambienceScreenClusterM` = 4 m od pierwszego
-ekranu, źródło w środku skupiska); promień z `tuning.audio.ambienceProfiles[kind].radiusM`; (2) jawne wpisy `src/data/hub/ambience.json` (układ „Węzeł Kamienna”, 18 źródeł; pozycje leżą w strefach z `zones`, pilnuje tego test):
-`wind` pogłos sklepienia hali (0; 6; 0) r 46 gain 0,12; `wind` w portalach W (−43; 1,5; 0) i E (43; 1,5; 0) r 16 gain 0,5; `rumble` w portalu E (gain 0 do przejazdu);
-`water` nad zalanym torem T2 (5; −1,1; 3,5) r 18; szyb S4: `generator` schodów ruchomych (30; 4; 24) r 14 gain 0,18, `rain` pod kratą (30; 11; 32) r 14 gain 0,4,
-`wind` echo szybu (30; 8; 28) r 16 gain 0,25; `crowd` targu S1 (−25; 1,5; 23) r 17 gain 0,75; bar S2: `jukebox` (−13,07; 1,2; 18) r 13 i `crowd` (−5; 1,4; 20) r 12 gain 0,6;
-`generator` serwerowni S3 (15; 1,5; 20) r 12 gain 0,14 (obok automatycznych `screens`); jadłodajnia N1: `cooking` (−26; 1,1; −27) r 9 i `crowd` (−26; 1,3; −23) r 13 gain 0,8;
-`crowd` kwater N2 (−8; 1,3; −25) r 10 gain 0,3; `radio` N3 (5,35; 1,2; −27,45) r 9; `generator` rozdzielni N4 (21; 1,5; −23) r 12 gain 0,22 (obok automatycznego generatora);
-`crowd` peronu P1 (−10; 1,5; −9) r 16 gain 0,2. Ognisko w beczce, kapanie i para pochodzą z `fires[]`/`ambientFx[]` automatycznie; (3) ruchome źródło `purr` kota.
+ekranu, źródło w środku skupiska); promień z `tuning.audio.ambienceProfiles[kind].radiusM`; (2) jawne wpisy `src/data/hub/ambience.json` z generatora
+`tools/hub/kamienna/_ambience.mjs` (pozycje leżą w strefach z `zones`, pilnuje tego test): deszcz za bramą zachodnią i wyciąg w Kuźni, pogłos i woda
+hali, `wind` i `rumble` w portalu E (gain 0 do przejazdu), gwar przy ognisku, targu i w barze, szafa grająca, kuchnia Heli, generatory serwerowni
+i pomp, radio; (3) ruchome źródło `purr` kota.
 Nowe skrzydła mogą dopisywać źródła do `ambience.json`. Źródła zasilane (`generator`, `screens`, `jukebox`, `radio`) cichną przy spadku napięcia.
 **Przejazd pociągu w portalu E:** `HubSoundscape.startPortalTrain(durationS?)` uruchamia obwiednię sin² źródła `rumble` (szczyt `audio.portalTrainGain` 0,9,
 domyślny czas `audio.portalTrainDefaultS` 7 s); ręcznie komenda `hub portaltrain`. Podpięte pod zdarzenie `hideout_train_light_started { durationS }` (subskrypcja w konstruktorze `HubSoundscape`, zdejmowana w `dispose`).
@@ -1115,7 +962,7 @@ Szczegóły syntezy, głośności i limitów opisuje sekcja „Otoczenie” w au
 70–140 s od początku poprzedniego, według `ctx.rng.fork('hub-train')`.
 Przejazd trwa `trainDurationS` = 7 s i emituje `hub_train_passed { durationS }` na początku; w szczycie (po połowie czasu) lekki
 `camera_shake` (`trainShakeIntensity` 0,16, `trainShakeS` 1,5 s, bez kierunku) respektowany przez FpsCamera (`screenShake`) i ciepłoszary pył `#b7ada0`:
-`trainDustCount` = 60 sześciennych drobin (pula `trainDustMax` 96) w `trainDustClusters` = 4 skupiskach rozrzuconych w promieniu `trainDustRadiusM` 3 m od gracza
+`trainDustCount` = 60 sześciennych drobin (pula `trainDustMax` 96) półprzezroczystych (`trainDustOpacity` 0,55), bez konturu, w `trainDustClusters` = 4 skupiskach rozrzuconych w promieniu `trainDustRadiusM` 3 m od gracza
 (rozrzut w skupisku 0,45 m), startujących tuż pod sufitem (najniższa dolna krawędź bloku nad graczem albo `playerSpawn.y + 4,4 m`, minus 0,08 m),
 opadających z prędkością 0,3 m/s (przyspieszenie −0,8 m/s², dryf ±0,2 m/s), żyjących 3,6 s, rozmiar 0,035 m malejący do zera; znikają po dotknięciu
 podłogi. Pył ma stałą pulę i interpolowany render (`InstancedMesh`), nie tworzy ciał Rapiera; parametry są w `hub.train*` i lil-gui. Dźwięk przejazdu:
@@ -1131,14 +978,14 @@ w konsoli wykonaj `hub train`; po około 3,5 s sprawdź delikatny wstrząs i py�
 ## Żywa stacja
 
 `HideoutAmbience` działa tylko w układzie `hideout`. Kotwice z `src/data/hub/hideoutAmbience.json`
-umieszczają pył w szybie S4 i pod trzema lampami sklepienia. Para wznosi się znad rur
-N1, a dym znad palenisk na peronie i w S4. Trzy przecieki kończą się na wysokości
-tafli T2. `WaterSurface` odtwarza własne kręgi według zegara shadera.
+umieszczają pył w portalu E, w Kuźni i pod dwiema lampami peronów. Para wznosi się znad garnków
+Heli, a dym znad ogniska i beczki w barze. Trzy przecieki kończą się na wysokości
+tafli kanału. `WaterSurface` odtwarza własne kręgi według zegara shadera.
 
 Pierwszy i kolejne rozbłyski w portalu E przypadają w odstępach 40–70 s czasu
 symulacji z `Rng`. Dwa reflektory na jednym quadzie zbliżają się w tunelu,
 chwilowo wzmacniając istniejące światło przy semaforze. Początek przejazdu emituje
-`hideout_train_light_started`. Trzy lampy sklepienia mają wzory `buzz`, `fail` i
+`hideout_train_light_started`. Trzy lampy peronów mają wzory `buzz`, `fail` i
 `pulse` z `CityLights`, z uwzględnieniem ustawienia błysków.
 
 W przebiegu koloru są maksymalnie trzy wywołania rysowania dla 64 drobin pyłu,
@@ -1147,7 +994,7 @@ korzysta z istniejącego budżetu świateł punktowych. Strojenie jest w folderz
 `hideoutAmbience` panelu lil-gui. Zwiększenie pojemności puli wymaga ponownego
 wczytania sceny.
 
-Ręczna próba w 30 s w `?scene=hub&debug=1`: wykonaj `hub tp 33 -6.7 -112`,
+Ręczna próba w 30 s w `?scene=hub&debug=1`: wykonaj `hub tp 24 -7.6 -112`,
 wykonaj `hub trainlight` i zamknij konsolę.
 Sprawdź narastanie i zanik reflektorów, a spod kładki sprawdź ruch kropli do T2.
 
@@ -1169,10 +1016,215 @@ jasność hali spada tylko o część pochodzącą ze świateł punktowych i emi
 
 Po powrocie prądu najbliższy graczowi mieszkaniec z wpisem w `src/data/hub/events.pl.json`
 (promień `powerDipCommentRadiusM`, 14 m) mówi losową kwestię przez `HubChatter.say`
-(`conversation: 'power_dip'`), o ile nie trwa dymek, rozmowa podsłuchana ani otwarta
+(`conversation: 'powerDip'`), o ile nie trwa dymek, rozmowa podsłuchana ani otwarta
 stacja/plan. Zdarzenie `hub_power_dip { durationS }` jest emitowane na początku.
 
 Debug: `hub dip` wymusza spadek, `query('hubPower')` → `{ level, active, nextInS }`.
+
+## Pory stacji
+
+Stacja ma trzy pory: `evening`, `night`, `dawn` (`src/world/hubShift.ts`, dane `src/data/hub/shifts.json` z `_shifts.mjs`, napisy
+`shifts.pl.json`). Pora zmienia się po powrocie z misji i po drzemce na wolnej pryczy (`bunk_free`, `kind: 'bed'`): ekran gaśnie na
+`napFadeS`, a scena wczytuje się o następnej porze. `applyHubShift` działa po `applyHubCampaign` i zmienia: jasność lamp według
+barwy, wygaszone lampy (razem z modelem klosza i świetlówki), światło ogólne i smugi, głośność źródeł otoczenia, tablicę odjazdów
+oraz miejsca, trasy, sen (`asleep`, `lying`) i kwestie mieszkańców. Nocą leżący mają koc (`hubBlanket.ts`) i nie noszą elementu
+`garb`, który by go przebijał. O świcie Tomasz uczy Olę i Stasia w szkole na wschodnim końcu peronu 2 (`_corners.mjs`,
+rozmowa `dawn_lesson`). Debug: `?shift=night`. Testy: `hubShift.test.ts`, e2e `hubShift.spec.ts`.
+
+## Ślady mieszkańców
+
+Rekwizyty `kind: 'look'` (`LOOKS` w `_life.mjs`, teksty `src/data/hub/looks.pl.json`, logika `src/world/hubLooks.ts`) pokazują
+w dymku kolejne kwestie o przedmiocie: kłódki na siatce, kartka w szklarni, zawartość kasy. Kwestie pory idą przed stałymi,
+a wpis `campaign` zastępuje stałe po danej misji. Nie widać ich na planie stacji.
+
+## Zabawki
+
+Bilard, papierowe łódki, gitara i noże (`src/scenes/hubToys.ts`, widoki `hubToysView.ts` i `hubKnivesView.ts`; liczby `billiard*`,
+`boat*`, `guitar*`, `knife*`,
+`toy*` w `tuning.hub`). Dźwięki idą zdarzeniem `hub_toy { kind, point }`, a mieszkańcy w promieniu `toyCommentRadiusM` komentują
+z szansą `toyCommentChance` (`billiardPot`, `billiardFoul`, `billiardClear`, `boat`, `guitar` w `events.pl.json`).
+
+- **Bilard** (`src/world/hubBilliard.ts`): romb z dziewięciu bil i biała, prawdziwe zderzenia, bandy i sześć łuz. Celuje się wzrokiem:
+  linia kończy się na pierwszej bili albo na bandzie, E uderza. Uderzyć można dopiero, gdy wszystko stoi. Biała w łuzie wraca na pole
+  startowe; po wbiciu wszystkich stół ustawia się od nowa po `billiardRerackS`. Symulacja jest płaska, bez ciał Rapiera.
+- **Łódki** (`src/world/hubBoats.ts`): E przy skrzynce na P1 puszcza łódkę ze świeczką. Zsuwa się na wodę, prąd niesie ją na wschód i gaśnie
+  w tunelu. Co `boatStrayS` przypływa cudza spod pomostu przy bramie. Najwyżej `boatMax` naraz; płomień to poświata bez światła punktowego.
+- **Gitara**: E na scenie baru gra jeden z sześciu akordów.
+- **Noże w filar** (`src/world/hubKnives.ts`, wschodni filar P1 przy poligonie): pięć rzutów w serii, pola za 10, 8, 5, 2 i 1. Celuje się
+  wzrokiem, ale dłoń drży (`knifeSwayM`), więc liczy się chwila rzutu; pierścień na tarczy pokazuje, gdzie nóż poleci. Rzuca się zza linii
+  na podłodze (`knifeLineM`); bliżej pojawia się tylko napis z farby. Wynik serii i rekord gracza trafiają na kredową tablicę między wyniki
+  mieszkańców (`knives` w `props.pl.json`). Rekord zapisuje `MetaManager.setHubRecord('knives', …)` w `MetaState.hubRecords`.
+  Komentarze: `knifeBull`, `knifeMiss`, `knifeRecord`, `knifeGood`, `knifePoor`. Miejsce: `hub tp 23.7 -6.9 90 -3`.
+
+## Wielka latarnia
+
+Latarnia dworcowa z mozaiki rośnie w Kuźni razem z kampanią (`lantern` w `tools/hub/kamienna/_campaign.mjs`, modele
+`tools/blender/sets/kz_lantern.py`): na starcie goły kosz na suwnicy, po M3 misa z zaworem, po M6 dach, po M10 trzy szyby, po M13 komplet,
+po M15 blacha w miejscu wybitej szyby, po M17 się pali, a po M20 wisi nad kanałem za bramą. Każdy etap ma kwestie w `look_lantern`,
+a Bruno, Teo, Rudy, Staś, Mira i Irena mówią o niej w `campaignLines`. Światła `after`/`until` podmieniają istniejące, więc na żadnym
+etapie nie ma ich więcej niż 60. Audyt map pomija powtórzenia elementów, z których jeden znika po misji odsłaniającej drugi.
+
+## Miejsce Kuriera i galerie Kuźni
+
+Przy zachodniej bramie stoi `kz_kurier_nook`: płaszcz, torba, ławka (`seat_nook`) i półka z kartką Szrona. Półka zaczyna pusta; po misjach
+M2, M5, M8, M11, M14, M17 i M20 przybywa na niej rzecz od mieszkańca (`GIFTS` w `_campaign.mjs`, modele `kz_gift_*`), a ślad `look_nook`
+dostaje nowe kwestie. Na galeriach nad stanowiskami stoją kantorek Miry z oświetlonym oknem, skuter kuriera, regał z dronami i zapasy
+(`galleries` w `_forge.mjs`); gracz tam nie wchodzi.
+
+## Gospodarze filarów
+
+Sześć filarów nawy ma własną zabudowę (`PIER_HOSTS` w `_hall.mjs`, modele `kz_pier_*`): słup ogłoszeń, czytelnia z ławką (`seat_reading`),
+ogródek z puszek, miarka wzrostu, punkt ładowania i umywalnia. Kolidery są w układzie modelu, przód +Z zwrócony do peronu. Zabudowa nie
+może wchodzić w pas 1 m od tras mieszkańców. Ślady `look_notices`, `look_charge` i `look_growth` zmieniają się z kampanią.
+
+## Linie i napisy na posadzce
+
+Kolorowe linie malowane pędzlem prowadzą z Kuźni do pomieszczeń (`ROUTES` w `_grime.mjs`): bursztyn do baru, błękit na poligon, zieleń
+do radia, biel do pomp, fiolet z powrotem do Kuźni. Przy odgałęzieniach leżą nazwy, a na peronie 2 napis „NIE BIEGAĆ / STASIU.”.
+Wszystko to pasy jednego atlasu `decals/kz_floor_paint.webp` (`textureBand`), rysowanego przez `tools/textures/hideoutPaint.py`.
+
+## Kronika Kamiennej
+
+Zeszyt w kratkę na pulpicie w wagonie „zero” (`kind: "chronicle"`, dane `src/data/hub/chronicle.pl.json` i tłumaczenie, schemat
+i filtr `src/world/hubChronicle.ts`, okno `src/ui/chronicle/`). Po każdej misji przybywa kartka, czasem też dopisek na marginesie
+starszej. Do M14 pisze Tomasz, potem Wiesia, Bajt, Iga, Mira i Ida; każda ręka ma własny krój i atrament, każda kartka szkic
+(`sketches.ts`). Ostatnia strona po M20 jest pusta, dla Kuriera.
+
+`chroniclePages(entries, completed)` zwraca kartki i dopiski znane na danym etapie, `chronicleSize` ich liczbę. Rekord
+`hubRecords.chronicle` pamięta, ile już przeczytano; gdy przybyło, podpowiedź zmienia się na „nowy wpis”. Księga otwiera się na ostatniej
+rozkładówce, strzałki i A/D przewracają kartki, Esc odkłada. Okno należy do listy `ownsInterface` w `main.ts` (inaczej Esc otwiera pauzę).
+Komenda `hub chronicle`, test `hubChronicle.test.ts`.
+
+## Wagon „zero”
+
+Zabytkowy tramwaj wisi na linach nad kanałem (`tools/hub/kamienna/_tram.mjs`, modele `kz_tram.py`). Wchodzi się z kładki przez
+przerwę w barierce (`TRAM_GAP`) i mostek. Podłoga jest na wysokości antresoli. W środku: pulpit z Kroniką (`chronicle`), ława
+(`seat_tram`), gablota pamiątek (`look_relics`) i kukła motorniczego (`look_zero`).
+
+## Teatrzyk na korbę
+
+Rekwizyt `kind: 'puppets'` na antresoli. E wrzuca guzik i uruchamia sztukę; repertuar zależy od postępu (`puppets.pl.json`,
+`currentPlay`: ostatnia sztuka, której misja jest ukończona). `HubPuppets` (symulacja) podaje pozy i kwestie, `HubPuppetsView`
+rusza lalkami `kz_puppet_*`. W czasie sztuki podpowiedź znika, a rozmowy w pobliżu milkną. Na końcu ktoś z widowni komentuje
+(`events.pl.json`, `puppetsEnd`). Odejście od sceny przerywa sztukę. Liczby: `tuning.hub.puppet*`.
+
+## Wagon Tea i „Ostatni kurs”
+
+Pierwszy skład przy peronie 2 ma wnętrze (`_home.mjs`, modele `kz_home.py`): boks z warcabami, kuchnia, piecyk, koja, regał rzeczy
+znalezionych (`look_lost`) i makieta stacji (`look_diorama`, `kz_diorama.py`), po której stale krąży kolejka. Nocą Teo śpi przy pulpicie.
+Rekwizyt `kind: 'ride'` to nastawnik. E uruchamia udawany kurs: `HubRide` (czysta symulacja) liczy prędkość, drogę i trzy odcinki
+z hamowaniem, a `HubRideView` stawia za oknami czarny tunel z lampami i kablami. Skład i gracz stoją. Tunel sięga tylko pół metra poza
+wagon. Głośnik zapowiada odjazd, dwa przystanki i końcową (`ride.pl.json`): przystanek z `after` otwiera ukończona misja, najnowszy
+otwarty jest zawsze, drugi losuje `planRide`. Wyjście z wagonu przerywa kurs. Po powrocie ktoś komentuje (`events.pl.json`,
+`rideEnd`). Liczby: `tuning.hub.ride*`, `dioramaSpeedMS`. W M15 wagon jest zamknięty: `buildM15.mjs` wstawia pełną bryłę i `kz_wagon`.
+
+## Serwerownia i automat „Nit w rurze”
+
+`server()` w `_rooms.mjs`, modele `kz_net.py`: podłoga techniczna, krosownica, chłodzenie wodą z kanału, szafa w naprawie, lodówka w szafie
+serwerowej, kąt odpoczynku i szczur Nit (`look_rat`, `look_fridge`). Automat to rekwizyt `kind: 'arcade'` z polem `sit`: E ustawia oko przed
+ekranem i blokuje głowę, skok zaczyna bieg, przód i tył zmieniają tor, E odchodzi. `HubArcade` to czysta symulacja: szczur biegnie sam,
+kolumna przeszkód zostawia wolny tor najwyżej jeden od poprzedniego, kask przyjmuje jedno uderzenie, tempo rośnie z drogą.
+`HubArcadeView` rysuje płótno 320×240 na tafli modelu `kz_net_arcade`; z daleka stoi. Napisy i tablica: `arcade.pl.json`, rekord:
+`hubRecords.arcade`, komentarze: `arcadeOver` i `arcadeRecord` w `events.pl.json`, liczby: `tuning.hub.arcade*`.
+
+## Śluza, poligon i tor pamięci
+
+U wylotu śluzy stoją trzy dawne bramki biletowe (`kz_entry_pedestal`, `kz_entry_rotor`, brama `kz_entry_gantry`, modele `kz_entry.py`).
+Nikogo nie zatrzymują: `HubTurnstiles` wykrywa przejście obok słupka, obraca jego trójnóg o jeden ząb i liczy przejścia od wejścia.
+Miejsca bramek bierze z dekoracji układu. `HubTurnstilesView` rysuje tablicę „wyszło / wróciło / przejść dziś”: stan początkowy i dopiski
+za odzyskanych są w `props.pl.json` (`turnstiles`), wyprawy Kuriera w `meta.stats.runs`. Różnica 43 to liczba zaginionych i gwoździ
+w torze pamięci. Liczby: `tuning.hub.turnstile*`. Obok pulpit wartownika z księgą (`look_ledger`) i wieszak (`look_capes`).
+
+Poligon: mata, siłownia ze złomu, szyna z celami i tablica wyników (`look_scores`).
+
+Sala zaginionych: tor pamięci w posadzce (`kz_memo.py`, `look_spikes`). Po M13 trzynaście gwoździ zastępują niezapominajki
+(`kz_memo_track_back`).
+
+## Niebo Kamiennej
+
+Pod sklepieniem nawy wisi niebo z żarówek: trzy gwiazdozbiory (Błyskawica M1–M6, Tramwaj M7–M14, Dom M15–M20) z `stars.json`. Jedna misja
+kampanii to jedna żarówka; przewód między dwiema zapala się, gdy świecą obie. `hubStars.ts` liczy położenie i stan, `HubStarsView` rysuje
+żarówki, przewody i drobne światełka (InstancedMesh, przygasają razem z zasilaniem). Najnowsza żarówka jest większa i pulsuje.
+Pod niebem, na peronie 2, stoi leżak z lunetą i mapą (`kz_star_spot`, `seat_stars`, `look_stars`). `sit.pitchDeg` w rekwizycie podnosi wzrok
+przy siadaniu, potem głowa jest wolna. Kto poleży `starsCommentS` sekund, temu ktoś w pobliżu odpowie (`events.pl.json`, `stars`).
+Liczby: `tuning.hub.star*`. Podobnie po przejściu przez bramkę (`gate`, szansa `gateCommentChance`).
+
+## Wydajność rysowania
+
+- Stałe grupy (`static-world`, `static-rooms`) po scaleniu przechodzą przez `freezeStatic`: puste węzły znikają, macierze są policzone
+  raz. Nie wolno do nich nic dokładać ani w nich ruszać po inicjalizacji.
+- `HubRoomView` wycina kadr obrysem drzwi: wnętrze i jego mieszkańcy rysują się tylko wtedy, gdy mieszczą się w ostrosłupie z oka przez drzwi.
+- Mieszkaniec dalej niż `npcDetailM` to jedna siatka (`mergeFarBody`): strój, peleryna, głowa i rekwizyty na wspólnym szkielecie.
+  Poza kadrem nie liczy macierzy kości.
+- `StylePipeline` liczy macierze sceny raz na klatkę, w przebiegu koloru.
+
+## Posadzki sal
+
+Każda sala ma własną podłogę: Kuźnia drewnianą kostkę zajezdni (`kz_forge_floor`), bar jodełkę z ław wagonów (`kz_bar_floor`), lecznica mozaikę (`kz_clinic_floor`), pompy blachę ryflowaną
+(`kz_pump_floor`), sala zaginionych kostkę w wachlarze (`kz_memorial_floor`). Tekstury liczy `tools/textures/hideoutTiles.py`. Materiał gry
+rozjaśnia cienie (0,5 + 0,9 × tekstura), więc ciemne posadzki mają w generatorze podbity kontrast.
+
+## Lecznica
+
+Sala na południe od peronu 2 (`_clinic.mjs`, `CLINIC`, modele `kz_clinic.py`), wejście między straganem Tadka a kasą. Zofia krąży
+między stołem, szafą, pryczami i biurkiem; nocą rzuca do tarczy, o świcie śpi przy biurku. Prycze zmieniają się z kampanią
+(`_campaign.mjs`): Ida leży na środkowej od M4 do M8, po M13 zajęte są wszystkie. Ślady: `look_xray`, `look_limbs`, `look_leeches`
+i `look_card`. Karta Kuriera czyta licznik wypraw z zapisu: `deaths` w `looks.pl.json` to progi powrotów na noszach, a `{runs}`,
+`{victories}` i `{deaths}` w tekście zastępują liczby z `meta.stats`.
+
+## Wieczorny koncert
+
+Każda pora ma jedno wydarzenie: wieczór koncert, noc drezynę, świt łódź. Wieczorem Jarek siedzi na krześle na scenie baru z gitarą
+`kz_acoustic`, Ewa na sofie, a miejsce obok niej jest dla gracza (`seat_canteen_bench`). `HubConcert` (`src/world/hubConcert.ts`) zaczyna
+piosenkę, gdy minie przerwa i gracz jest bliżej niż `concertHeardM` od sceny; potem robi przerwę `concertGapS`. Początek i koniec dostają
+komentarze `concertStart` i `concertEnd`, koniec także oklaski. Szafa grająca milknie, dopóki gracz słyszy koncert.
+
+Piosenka to dane `src/data/audio/concert.json` (tempo, trzy chwyty, takty, nucona melodia w ósemkach). Dźwięk liczy
+`src/audio/concertSong.ts`: struny metodą Karplusa-Stronga, nucenie i stopa, jako źródło przestrzenne `concert`. Liczby brzmienia są
+w `tuning.audio.concert`. Ręce prowadzi `HubMusician` (`src/scenes/hubMusician.ts`): dwuczłonowe IK po mikserze, prawa dłoń bije w rytm,
+lewa zmienia chwyt co takt; przy nuceniu ruszają się usta. Ustawienie gitary: `tuning.hub.concertGuitar`. Komenda `hub concert`.
+
+## Drobne sprawy
+
+Dwanaście wątków mieszkańców wewnątrz stacji: rozmowa → przedmiot albo druga osoba → rozmowa → trwały ślad. Nie dają nagród w walutach;
+nagrodą jest zmiana na stacji i nowe kwestie. Teksty: `src/data/hub/favors.pl.json` (+EN), miejsca: `favors` w układzie
+(`tools/hub/kamienna/_favors.mjs`), logika: `src/world/hubFavors.ts`, widok: `src/scenes/hubFavorsView.ts`, karta: `src/ui/hubFavors.ts`.
+
+- **Krok** ma mieszkańca (`npc`) albo punkt (`spot` z `label` i `name`). Kwestie kroku idą po kolei, a zamyka go ostatnia. Każdy krok poza
+  ostatnim ma `note`, czyli podpowiedź, co dalej.
+- **Propozycje**: naraz najwyżej `tuning.hub.favorMaxOpen` spraw, w kolejności z danych, i tylko gdy wszystkie potrzebne osoby są na
+  stacji. Zaczęte nie znikają. `after` / `until` to misje kampanii, `requires` to liczba innych załatwionych spraw (zeszyt Wiesi).
+  Śpiący nie zamyka kroku; notatka mówi wtedy „Teraz śpi”.
+  O skończonej misji (`afterMission`) opowie po zagadnięciu nawet śpiący; ogólnych powitań nie wygłasza.
+- **Kolejność w rozmowie**: reakcja na powrót, zlecenie poboczne, sprawa, zwykła kwestia. Znacznik nad głową ma też mieszkaniec, na którym
+  sprawa stoi.
+- **Ślady** (`traces`): model pojawia się po całej sprawie albo po kroku `step`; z polem `focus` da się go obejrzeć (E). Opaska wisi na
+  worku (`attach: 'bag'`) i kołysze się z nim. Płyta odblokowuje czwarty utwór szafy (`jukebox.bonus`), a dzwonek przy bramie dzwoni.
+- **Pamięć**: po załatwieniu sprawa działa w `campaignLines` jak misja o identyfikatorze `sprawa-<id>`; nowe kwestie padają od następnej wizyty.
+- **Zapis**: `MetaState.hubFavors` (liczba zamkniętych kroków) przez `MetaManager.setHubFavor`.
+- **Plan stacji**: lista zaczętych spraw w lewym górnym rogu i numerowane zielone znaczniki, dokąd iść (`HubMap.setFavors`).
+- **Debug**: `hub favor <id> <krok>`, parametr `?favors=all` albo `?favors=buty:2,zab:3` (bez zapisu), `query('hubFavors')`.
+  Przejście wszystkich spraw ze zrzutami: `artifacts/maps/hideout/favors.mjs`. Testy: `hubFavors.test.ts`, e2e `hubFavors.spec.ts`.
+
+## Zdarzenia
+
+Poza spadkiem napięcia: przejazd pociągu nad stacją przygasza lampy (`trainLampLevel`, `trainLampDip`, `trainLampHz`) i ma komentarze
+`trainPass`; nocą po torze północnym wytacza się drezyna bez załogi (`hubNightTrain.ts`, komenda `hub nighttrain`, komentarze
+`nightTrain`).
+
+**Poranna łódź** (`src/world/hubFerry.ts`, widok `src/scenes/hubFerryView.ts`, modele `kz_ferry.py`): raz na poranek z tunelu wypływa
+„Spóźniona”, dobija do peronu 1 (x 16), a żurawik Igi przenosi trzy skrzynki na krawędź. Położenie łodzi, kleszczy i skrzynek to czysta
+funkcja wieku kursu (`pose`). Rozładowane skrzynki zostają i dostają kolizję (`FERRY_STACK`), dopiero gdy gracz zejdzie z ich miejsca.
+Ramię żurawika stoi zaparkowane o każdej porze. Liczby `ferry*` w `tuning.hub`, zdarzenie `hub_ferry`, komentarze `ferry`
+w `events.pl.json`, komenda `hub ferry`, test `hubFerry.test.ts`.
+
+## Pomieszczenia i wydajność
+
+`rooms[]` w układzie (`_life.mjs`: Kuźnia, bar, serwerownia, pompy, ściana zaginionych) ma obrys i drzwi. `visibleHubRooms`
+(`src/world/hubRooms.ts`) zwraca wnętrza, w których stoi kamera albo których drzwi widać; `HubRoomView` chowa resztę razem z ich
+mieszkańcami. Statyczna geometria wnętrza to jedna siatka na materiał, bez podziału na komórki. Wyjątkiem jest Kuźnia ze śluzą: jest
+długa, więc dzieli ją `LONG_ROOM_BATCH`, a `HubRoomView.track` odrzuca kawałki poza ostrosłupem widzenia ich prostopadłościanem.
+Poświaty (`glow`) dzielą jeden materiał na kształt, a barwę i siłę mają w wierzchołkach.
 
 ## Interfejs stacji (U2)
 
@@ -1201,4 +1253,4 @@ W scenie `?scene=hub-setpieces` idź prosto po rampie na podest. Na wprost wida�
 
 ## Klaser na stole (B-Z12)
 
-Rekwizyt `klaser_table` (`kind: "klaser"`, etykieta „Klaser legend”) to stół z księgą w sali baru przy łuku (−5,5; 16,5). Stół (blat 0,82 m i dwie nogi) to bloki w `hideout.json`, odtwarzane przez generator (`buildKlaserTable` w `tools/hub/hideout/_life.mjs`; poziom M15 kopiuje bryły hubu, więc po zmianie: `node tools/levels/buildM15.mjs`). Sama księga to widok w `src/scenes/hubPropView.ts` (B-Z16): ciemna okładka 0,45 × 0,32 m, grubość 6 cm, bursztynowy świecący romb z okręgiem (jak w UI Klasera), ramka i grzbiet z przetłoczeniami, podstawka z dwoma klinami (kąt 18° do wejścia do sali), addytywna poświata na okładce i na blacie oraz łagodny puls (`update(dt)`, 0,28 Hz). Stan meta nie przechowuje informacji o nieobejrzanych fragmentach, więc puls jest stały. Bez światła punktowego: kryjówka stoi przy limicie 36 świateł (test `hubProps`). Uwaga: generator nadal nie odtwarza śladów kampanii (pola `after`/`until`, `campaignFurniture`, `campaignPositions`) — te są tylko w `hideout.json`; różni się wyłącznie tym. E otwiera ten sam dialog co zakładka Klaser w warsztacie (`openKlaser`, stan z `meta.state.legendFragments`); `HubProps` go nie obsługuje, bo to nakładka, nie akcja z odnowieniem. Podczas otwartej księgi scena stoi jak przy odprawie (`isDebriefOpen`), a podpowiedź jest ukryta; Esc zamyka dialog i oddaje sterowanie. Test: `tests/e2e/klaserHub.spec.ts`.
+Rekwizyt `klaser_table` (`kind: "klaser"`, etykieta „Klaser legend”) to stół z księgą w barze (−3,5; −15,2), model `kz_album_table` z generatora `tools/hub/kamienna/_rooms.mjs`. Sama księga to widok w `src/scenes/hubPropView.ts` (B-Z16): ciemna okładka 0,45 × 0,32 m, grubość 6 cm, bursztynowy świecący romb z okręgiem (jak w UI Klasera), ramka i grzbiet z przetłoczeniami, podstawka z dwoma klinami (kąt 18° do wejścia do sali), addytywna poświata na okładce i na blacie oraz łagodny puls (`update(dt)`, 0,28 Hz). Stan meta nie przechowuje informacji o nieobejrzanych fragmentach, więc puls jest stały. Bez światła punktowego. E otwiera ten sam dialog co zakładka Klaser w warsztacie (`openKlaser`, stan z `meta.state.legendFragments`); `HubProps` go nie obsługuje, bo to nakładka, nie akcja z odnowieniem. Podczas otwartej księgi scena stoi jak przy odprawie (`isDebriefOpen`), a podpowiedź jest ukryta; Esc zamyka dialog i oddaje sterowanie. Test: `tests/e2e/klaserHub.spec.ts`.

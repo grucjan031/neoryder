@@ -7,6 +7,7 @@ import { CityLights } from '../../src/render/city/lights';
 import { getMaterial, syncMaterials } from '../../src/render/materials';
 import { getPowerLevel, setPowerLevel } from '../../src/render/powerLevel';
 import {
+  HUB_EVENT_KINDS,
   HubPowerDip,
   loadHubEvents,
   pickDipComment,
@@ -157,13 +158,13 @@ describe('events.pl.json', () => {
     expect(loadHubEvents(events, ids).powerDip.length).toBeGreaterThan(0);
   });
   it('odrzuca nieznanego NPC, pusty tekst i brak wpisów', () => {
-    expect(() =>
-      loadHubEvents({ powerDip: [{ npc: 'nikt', text: 'x' }] }, ids),
-    ).toThrow(/Nieznany NPC/);
-    expect(() =>
-      loadHubEvents({ powerDip: [{ npc: 'iga', text: '' }] }, ids),
-    ).toThrow();
-    expect(() => loadHubEvents({ powerDip: [] }, ids)).toThrow();
+    for (const kind of HUB_EVENT_KINDS) {
+      const load = (entries: { npc: string; text: string }[]) => () =>
+        loadHubEvents({ ...events, [kind]: entries }, ids);
+      expect(load([{ npc: 'nikt', text: 'x' }])).toThrow(/Nieznany NPC/);
+      expect(load([{ npc: 'iga', text: '' }])).toThrow();
+      expect(load([])).toThrow();
+    }
   });
 });
 

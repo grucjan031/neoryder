@@ -1,3 +1,4 @@
+import trophyData from '../../src/data/hub/trophies.json';
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import hideoutData from '../../src/data/hub/hideout.json';
@@ -13,6 +14,7 @@ import {
 } from '../../src/world/hubCampaign';
 import { loadNpcTexts, NpcDialogue } from '../../src/world/hubNpcs';
 import { hubLayoutSchema, loadHubLayout } from '../../src/world/hubSchema';
+import { favorToken, hubFavorTexts } from '../../src/world/hubFavors';
 import { missionDefinitions } from '../../src/world/missions';
 import { auditMap } from '../../src/world/mapAudit';
 import { lifeLayout, lifeTexts } from '../fixtures/hubLife';
@@ -88,7 +90,7 @@ it('przywraca ogień i światło Tomasza, wyłącza awaryjną lampę, pokazuje e
     );
     if (finished) {
       expect(hub.decor!.some((d) => d.until === 'm20-cisza')).toBe(false);
-      expect(hub.npcs!.find((n) => n.id === 'ida')!.position.z).toBe(-16.15);
+      expect(hub.npcs!.find((n) => n.id === 'ida')!.position.z).toBe(-18.95);
       for (const name of ['bajt', 'wolan', 'szron', 'mira'])
         expect(dialogue.npcs.find((n) => n.id === name)!.lines).toContain(
           missionDefinitions
@@ -138,9 +140,9 @@ it('po zalaniu zostają woda, wyłamane drzwi i ognisko na peronie', () => {
   expect(
     before.setPieces!.filter((p) => p.kind === 'waterSurface'),
   ).toHaveLength(1);
-  expect(after.decor!.find((d) => d.after === 'm15-kamienna')?.model).toBe(
-    'city_door',
-  );
+  expect(
+    after.decor!.filter((d) => d.after === 'm15-kamienna').map((d) => d.model),
+  ).toEqual(expect.arrayContaining(['kz_home_door', 'kz_lantern_glass_c']));
   const m15 = 'm15-kamienna';
   expect(before.fires!.some((f) => f.until === m15)).toBe(true);
   expect(after.fires!.some((f) => f.until === m15)).toBe(false);
@@ -178,7 +180,14 @@ it('id misji w polach kampanii istnieją w danych misji', () => {
   const ids = collectCampaignMissionIds(layout, texts);
   expect(ids.length).toBeGreaterThan(0);
   expect(() =>
-    assertCampaignMissions(layout, texts, new Set(missionDefinitions.keys())),
+    assertCampaignMissions(
+      layout,
+      texts,
+      new Set([
+        ...missionDefinitions.keys(),
+        ...hubFavorTexts.favors.map(({ id }) => favorToken(id)),
+      ]),
+    ),
   ).not.toThrow();
   expect(() => assertCampaignMissions(layout, texts, new Set())).toThrow(
     /Nieznana misja/,
@@ -218,14 +227,32 @@ it('każda ukończona misja daje widoczny ślad i jedną aktualną rozmowę dru�
   }
 });
 
+it('układ przechodzi schemat na każdym etapie kampanii: goście stoją na podłodze i nikomu nie wchodzą w drogę', () => {
+  const all = [...missionDefinitions.values()].sort(
+    (a, b) => a.number - b.number,
+  );
+  for (let i = 0; i <= all.length; i++) {
+    const done = new Set(all.slice(0, i).map((m) => m.id));
+    const result = hubLayoutSchema.safeParse(applyHubCampaign(layout, done));
+    // Mebli kampanii (`campaignFurniture`) ta reguła schematu nie widzi.
+    const issues = (result.error?.issues ?? []).filter(
+      (issue) => !issue.message.includes('bloku walkable'),
+    );
+    expect(issues, `po ${all[i - 1]?.id ?? 'starcie'}`).toEqual([]);
+  }
+});
+
 it('audytuje wyposażenie M13 razem z koliderami stacji i usuwa je po ewakuacji', () => {
   const progress = new Set(['m04-ladunek-klasy-k', 'm13-kamerton']);
   const active = applyHubCampaign(layout, progress);
   const furniture = active.campaignFurniture!;
   expect(
-    furniture.filter((item) => item.model === 'met_bunk_bed'),
+    furniture.filter((item) => item.model === 'kz_field_cot'),
   ).toHaveLength(2);
-  expect(furniture.some((item) => item.visible === false)).toBe(true);
+  // W lecznicy leżą wtedy pacjenci na wszystkich trzech pryczach.
+  expect(
+    active.decor!.filter((item) => item.model === 'kz_clinic_patient'),
+  ).toHaveLength(3);
   const findings = auditMap(
     { ...hideoutData, blocks: [...hideoutData.blocks, ...furniture] },
     { full: true },
@@ -235,7 +262,7 @@ it('audytuje wyposażenie M13 razem z koliderami stacji i usuwa je po ewakuacji'
   // Zostaje tylko łódka na podniesionej wodzie.
   expect(
     applyHubCampaign(layout, progress).campaignFurniture!.map((b) => b.model),
-  ).toEqual(['met_rowboat']);
+  ).toEqual(['kz_rowboat']);
 });
 
 it('mieszkańcy reagują na powrót z misji dema', () => {
@@ -280,8 +307,8 @@ it('otoczenie: elementy pojawiają się dopiero po misji', () => {
   expect(texts0(after6)).toContain('HUTY PRZEKREŚLONE');
   expect(texts0(after6)).not.toContain('NIECKA: MASZTY CISZA');
   const after3 = applyHubCampaign(layout, new Set([M3]));
-  expect(after3.decor?.filter((d) => d.model === 'city_crates').length).toBe(
-    (base.decor?.filter((d) => d.model === 'city_crates').length ?? 0) + 2,
+  expect(after3.decor?.filter((d) => d.model === 'kz_loot_crates').length).toBe(
+    1,
   );
 });
 
@@ -432,9 +459,7 @@ it('pokazuje plany, odliczanie i kwestie Bajta oraz Wolan po powrocie z Sali', (
     const hub = applyHubCampaign(layout, completed);
     expect(hub.neonTexts?.some((n) => n.text === 'CHÓR: 3 DNI')).toBe(cleared);
     expect(
-      hub.decor?.some(
-        (d) => d.after === M16 && d.model === 'lab_briefing_holotable',
-      ),
+      hub.decor?.some((d) => d.after === M16 && d.model === 'kz_holo_table'),
     ).toBe(cleared);
     for (const id of ['bajt', 'wolan']) {
       const lines = texts.npcs
@@ -470,7 +495,7 @@ it('powrót ze Strojenia dodaje stół z kubkami przy stole Miry i jej kwestię 
   const completed = new Set(['m17-przerwa-w-dostawie']);
   const table = () =>
     applyHubCampaign(layout, completed).decor?.find(
-      (d) => d.model === 'bw_stn_bar_table' && d.after === M18,
+      (d) => d.model === 'kz_mira_table' && d.after === M18,
     );
   const miraLines = () =>
     applyCampaignTexts(texts, completed).npcs.find((npc) => npc.id === 'mira')!
@@ -523,7 +548,7 @@ it('po M18 Tymon siada obok Miry i można z nim porozmawiać', () => {
   const hostChanges = structuredClone(layout);
   hostChanges.npcs!.find((n) => n.id === 'mira')!.until = 'koniec';
   const plainTexts = structuredClone(npcTextData);
-  delete plainTexts.npcs.find((n) => n.id === 'mira')!.campaignLines;
+  plainTexts.npcs.find((n) => n.id === 'mira')!.campaignLines = [];
   const hostTexts = loadNpcTexts(plainTexts, hostChanges.npcs);
   for (const progress of [new Set([M18]), new Set([M18, 'koniec'])]) {
     const present = applyHubCampaign(hostChanges, progress).npcs!.some(
@@ -554,9 +579,7 @@ it('po M17 włącza szyld, akumulator i kwestie dyżurne Miry i Bajta', () => {
       cleared,
     );
     expect(
-      hub.decor?.some(
-        (d) => d.after === id && d.model === 'fus_capacitor_bank',
-      ),
+      hub.decor?.some((d) => d.after === id && d.model === 'kz_capacitor_bank'),
     ).toBe(cleared);
     for (const name of ['mira', 'bajt']) {
       const line = texts.npcs
@@ -569,4 +592,20 @@ it('po M17 włącza szyld, akumulator i kwestie dyżurne Miry i Bajta', () => {
       ).toBe(cleared);
     }
   }
+});
+
+it('gabloty: pamiątka pojawia się po tym samym dokonaniu co w panelu trofeów', () => {
+  const shown = (completed: string[]) =>
+    applyHubCampaign(layout, new Set(completed)).decor!.filter(
+      (d) => d.model.startsWith('kz_trophy_') && d.model !== 'kz_trophy_case',
+    );
+  expect(shown([])).toHaveLength(0);
+  const earned = trophyData.trophies.filter(
+    ({ unlock }) => unlock.type !== 'speedrunMedal',
+  );
+  for (const { id, unlock } of earned)
+    expect(shown([unlock.id]), id).toHaveLength(1);
+  expect(shown(earned.map(({ unlock }) => unlock.id))).toHaveLength(
+    earned.length,
+  );
 });

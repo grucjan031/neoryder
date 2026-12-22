@@ -223,9 +223,16 @@
     "door_torn",
     "chair_fallen",
     "wall_unit",
-    "queue_post"
+    "queue_post",
+    "trophy_case"
   ],
   "overlapAllowedPairs": [
+    ["kz_clinic_patient", "kz_clinic_bed"],
+    ["kz_home_", "kz_home_wagon"],
+    ["kz_net_rat", "kz_net_nook"],
+    ["kz_", "kz_home_wagon"],
+    ["kz_lantern_", "kz_lantern_"],
+    ["kz_gift_", "kz_kurier_nook"],
     ["chair", "table"],
     ["chair", "desk"],
     ["junk_bale", "junk_bale"],
@@ -238,9 +245,20 @@
     ["nat_", "nat_"],
     ["radiator", "*"],
     ["pst_window", "*"],
-    ["work_lamp", "*"]
+    ["work_lamp", "*"],
+    ["kz_wall_bay", "*"],
+    ["kz_rail", "kz_rail"]
   ],
-  "passageIgnorePatterns": ["door", "gate", "shutter", "curtain", "_arch", "shell", "decon_shower", "secret_shelf"],
+  "passageIgnorePatterns": [
+    "door",
+    "gate",
+    "shutter",
+    "curtain",
+    "_arch",
+    "shell",
+    "decon_shower",
+    "secret_shelf"
+  ],
   "stretchModels": {
     "pillar": [1, 4, 1],
     "cover_low": [2, 1, 0.6]

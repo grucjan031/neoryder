@@ -1,6 +1,9 @@
 // Ślady kampanii (`after`/`until`): rekwizyty i napisy po kolejnych misjach.
-import { C, PI, Y } from './_kit.mjs';
+import { C, PI, Q, Y } from './_kit.mjs';
+import { NOOK } from './_forge.mjs';
 import { BAR_FIRE } from './_rooms.mjs';
+import { BEDS, BED_Z } from './_clinic.mjs';
+import { LOCK } from './_shell.mjs';
 
 const text = (label, x, y, z, w, yaw, color, gate, extra = {}) => ({
   text: label,
@@ -15,8 +18,11 @@ const text = (label, x, y, z, w, yaw, color, gate, extra = {}) => ({
 const board = (label, y, w, color, gate, extra) =>
   text(label, -23.8, y, -12.68, w, 0, color, gate, extra);
 const desk = (label, color, gate) =>
-  text(label, 7.2, 3.05, 21.93, 2.5, PI, color, gate);
-const span = (after, until) => ({ after, ...(until && { until }) });
+  text(label, 7, 3.05, 21.8, 2.5, PI, color, gate);
+const span = (after, until) => ({
+  ...(after && { after }),
+  ...(until && { until }),
+});
 const M = {
   1: 'm01-maszty',
   2: 'm02-punkt-kontrolny',
@@ -40,6 +46,77 @@ const M = {
   20: 'm20-cisza',
 };
 
+/** Dary dla Kuriera: model, misja, miejsce w układzie `kz_kurier_nook` (x wzdłuż ściany, y, z od ściany). */
+const GIFTS = [
+  ['jar', M[2], 0.12, 1.217, 0.18],
+  ['boots', M[5], -0.55, 0.046, 0.3],
+  ['drawing', M[8], 0.46, 0.76, 0.02],
+  ['headlamp', M[11], 0.38, 1.2, 0.17],
+  ['mug', M[14], 0.66, 1.22, 0.18],
+  ['socks', M[17], -0.17, 1.26, 0.13],
+  ['bolt', M[20], 0.78, 1.33, 0.08],
+];
+
+/** Półki `kz_trophy_case` w skali 0,95 i środki obu gablot (`_forge.mjs`, `trophies`). */
+const SHELF_Y = [0.43, 1.037, 1.642];
+const CASE_X = [-32.3, -29.75];
+/** Model, półka (0 = dolna), kolumna, gablota (0 = fabuła, 1 = zlecenia), warunek. */
+const TROPHIES = [
+  ['executor', 2, -1, 0, M[2]],
+  ['brandt', 2, 0, 0, M[6]],
+  ['lind', 2, 1, 0, M[13]],
+  ['orbis', 1, -0.5, 0, M[14]],
+  ['choir', 1, 0.5, 0, M[20]],
+  ['z01', 2, -1, 1, 'z01-lewy-prad'],
+  ['z02', 2, 0, 1, 'z02-nocny-przemial'],
+  ['z03', 2, 1, 1, 'z03-karta-tymona'],
+  ['z04', 1, -1, 1, 'z04-druga-kopia'],
+  ['z05', 1, 0, 1, 'z05-bez-numeru'],
+  ['z06', 1, 1, 1, 'z06-przed-switem'],
+];
+
+/** Wielka latarnia: wisi na suwnicy w Kuźni i rośnie z kampanią, a po M20 świeci nad kanałem. */
+const LANTERN = { x: -40.4, y: 3.06, z: 0 };
+/** Miejsce po finale: nisko nad wodą, pod świetlikiem tuż za bramą; z boku osi, żeby nie zasłonić mozaiki. */
+const LANTERN_HALL = { x: -20, y: 1.5, z: -2.8 };
+/** Spód części względem spodu całości (`LEVEL` w `kz_lantern.py`). */
+const LANTERN_PARTS = [
+  ['frame', 0.56, span(undefined, M[20])],
+  ['base', 0, span(M[3], M[20])],
+  ['crown', 1.93, span(M[6], M[20])],
+  ['glass_a', 0.6, span(M[10], M[17])],
+  ['glass_b', 0.6, span(M[13], M[15])],
+  // Po obławie jedną szybę zastępuje blacha.
+  ['glass_c', 0.6, span(M[15], M[17])],
+  ['lit', 0.6, span(M[17], M[20])],
+];
+
+function lantern(layout, put) {
+  const { x, y, z } = LANTERN;
+  for (const [part, dy, gate] of LANTERN_PARTS)
+    put(`kz_lantern_${part}`, x, y + dy, z, gate);
+  const hall = LANTERN_HALL;
+  put('kz_lantern_whole', hall.x, hall.y, hall.z, span(M[20]), { scale: 1.25 });
+  for (const dy of [3.45, 8.98])
+    put('kz_lantern_chain', hall.x, hall.y + dy, hall.z, span(M[20]));
+  layout.lights.push({
+    position: { x, y: y - 1, z },
+    color: C.amber,
+    intensity: 22,
+    range: 9,
+    visibleFrom: { x0: -50, x1: -31.5, z0: -9, z1: 9 },
+    ...span(M[17], M[20]),
+  });
+  layout.lights.push({
+    position: { x: hall.x, y: hall.y - 1.1, z: hall.z },
+    color: C.amber,
+    intensity: 30,
+    range: 15,
+    visibleFrom: { x0: -30.5, x1: 40, z0: -13.5, z1: 13.5 },
+    ...span(M[20]),
+  });
+}
+
 export function applyCampaign(layout) {
   layout.neonTexts.push(
     board('HUTY PRZEKREŚLONE', 3.39, 4.7, C.white, span(M[6]), { cross: true }),
@@ -59,6 +136,7 @@ export function applyCampaign(layout) {
     desk('ORBIS · STOPKLATKA', C.amber, span(M[11], M[16])),
     desk('CHÓR: 3 DNI', C.amber, span(M[16], M[17])),
     desk('BULWAR — ZACIEMNIENIE', C.green, span(M[17])),
+    text('K-112', -12.3, 1.5, 20.96, 0.7, PI, C.violet, span(M[4], M[8])),
     text('UMOWA TYMONA', -46.6, 1.9, -8.96, 1.25, 0, C.white, span(M[7], M[9])),
     text(
       'MAGAZYN · KLUCZ U SZRONA',
@@ -83,16 +161,35 @@ export function applyCampaign(layout) {
   );
   const put = (model, x, y, z, gate, extra = {}) =>
     layout.decor.push({ model, position: { x, y, z }, ...extra, ...gate });
-  put('city_crates', -26.4, 0, -12, span(M[3]), { yaw: 0.3, scale: 0.6 });
-  put('city_crates', -25.6, 0, -12.4, span(M[3]), { yaw: -0.2, scale: 0.4 });
-  put('lab_briefing_holotable', 5, 0, 21.3, span(M[16]), { scale: 0.42 });
-  put('fus_capacitor_bank', 5.4, 0, 20.4, span(M[17]), { scale: 0.35 });
-  put('city_street_lamp', 4.7, 0, 21.8, span(M[17], M[20]), { scale: 0.35 });
-  put('bw_stn_bar_table', -47.6, 0, -4.8, span(M[18]));
-  put('fus_capacitor_bank', -35, 0.6, 7.9, span(M[19]), { scale: 0.09 });
-  put('res_bar_stool', -9.4, 0, -18.8, span(M[8], M[19]));
-  put('bw_treatment_bed', 20.9, 0, -9.6, span(M[4], M[15]));
-  put('city_door', 16.95, 0, -9.4, span(M[15]), { yaw: 1.1 });
+  for (const [model, after, along, y, out] of GIFTS)
+    put(`kz_gift_${model}`, NOOK.x + out, y, NOOK.z - along, span(after), {
+      yaw: Q,
+    });
+  // Gabloty w śluzie: pamiątki o tych samych warunkach co panel trofeów (`trophies.json`). Medale za czas są tylko w panelu.
+  for (const [model, shelf, column, side, after] of TROPHIES)
+    put(
+      `kz_trophy_${model}`,
+      CASE_X[side] + column * 0.62,
+      SHELF_Y[shelf],
+      LOCK.z0 + 0.5,
+      { after },
+      { scale: 1.3 },
+    );
+  lantern(layout, put);
+  put('kz_loot_crates', -19.4, 0, -12.4, span(M[3]), { yaw: 0.3 });
+  put('kz_holo_table', 5, 0, 21.3, span(M[16]), { yaw: PI });
+  put('kz_capacitor_bank', 5.4, 0, 20.4, span(M[17]));
+  put('kz_lamplighter_lamp', 4.7, 0, 21.4, span(M[17], M[20]));
+  put('kz_mira_table', -48.1, 0, -4.8, span(M[18]), { yaw: Q });
+  put('kz_capacitor_cell', -35, 0, 7.9, span(M[19]));
+  put('kz_bar_stool', -9.4, 0, -18.8, span(M[8], M[19]));
+  // Prycze lecznicy: po drugiej dyżuruje Ida, po Kamertonie robi się ciasno.
+  const patient = (i, gate) =>
+    put('kz_clinic_patient', BEDS[i], 0.55, BED_Z, gate, { yaw: PI });
+  patient(0, span(undefined, M[20]));
+  patient(1, span(M[13], M[19]));
+  patient(2, span(M[13], M[17]));
+  put('kz_home_door', 16.95, 0, -9.4, span(M[15]), { yaw: 1.1 });
   layout.panels.push({
     kind: 'screen',
     texture: 'screen_comms',
@@ -101,30 +198,24 @@ export function applyCampaign(layout) {
     yaw: 0,
     after: M[1],
   });
-  const bunk = (x) => ({
-    size: { x: 2.08, y: 1.94, z: 0.92 },
-    position: { x, y: Y.gallery + 0.97, z: -12.3 },
-    model: 'met_bunk_bed',
+  // Uchodźcy z M13 śpią na polówkach pod schodami peronu 2.
+  const cot = (z) => ({
+    size: { x: 1.9, y: 0.49, z: 0.8 },
+    position: { x: 22.6, y: 0.245, z },
+    model: 'kz_field_cot',
     material: 'metal',
     ...span(M[13], M[15]),
   });
   layout.campaignFurniture = [
     {
-      size: { x: 3.6, y: 1.5, z: 1.4 },
-      position: { x: -10, y: Y.flood + 0.59, z: -3.4 },
-      model: 'met_rowboat',
+      size: { x: 3.6, y: 1.1, z: 1.4 },
+      position: { x: -10, y: Y.flood + 0.35, z: -3.4 },
+      model: 'kz_rowboat',
       material: 'wood',
       ...span(M[15]),
     },
-    {
-      size: { x: 0.84, y: 0.64, z: 2 },
-      position: { x: 20.9, y: 0.32, z: -9.6 },
-      material: 'metal',
-      visible: false,
-      ...span(M[4], M[15]),
-    },
-    bunk(19.4),
-    bunk(21.9),
+    cot(12.4),
+    cot(11.1),
   ];
   const npc = (id) => layout.npcs.find((n) => n.id === id);
   npc('szron').campaignPositions = [

@@ -93,8 +93,19 @@ export function batchInstancedTemplate(
 
 const DECAL_TOUCH_EPSILON_M = 0.001;
 
-/** Właścicielem płaszczyzn decali jest scena. Po scaleniu zwalniamy źródła. */
-export function batchStaticDecals(root: Object3D, decals: Mesh[]): void {
+/** Krok `renderOrder` między warstwami naklejek; tysiąc warstw mieści się przed następnym porządkiem. */
+const DECAL_LAYER_STEP = 0.001;
+
+/**
+ * Właścicielem płaszczyzn decali jest scena. Po scaleniu zwalniamy źródła. Naklejki z `layered` leżą na
+ * podłożu i mają kolejność z listy: późniejsza na wierzchu. Dostają warstwy `renderOrder`, w obrębie
+ * warstwy nic się nie nakłada, więc scalają się wszystkie.
+ */
+export function batchStaticDecals(
+  root: Object3D,
+  decals: Mesh[],
+  layered: ReadonlySet<Mesh> = new Set(),
+): void {
   if (decals.length < 2) return;
   // Kafle stykające się krawędzią (np. pasy dotykowe) nie nakładają się: 1 mm luzu.
   const bounds = decals.map((mesh) => {
@@ -107,10 +118,21 @@ export function batchStaticDecals(root: Object3D, decals: Mesh[]): void {
       }
     return box;
   });
-  // Nakładające się warstwy alfa nadal sortuje renderer dla bieżącej kamery.
+  const layers: number[] = [];
+  decals.forEach((mesh, i) => {
+    let layer = 0;
+    if (layered.has(mesh))
+      for (let j = 0; j < i; j++)
+        if (layered.has(decals[j]!) && bounds[j]!.intersectsBox(bounds[i]!))
+          layer = Math.max(layer, layers[j]! + 1);
+    layers.push(layer);
+    mesh.renderOrder += layer * DECAL_LAYER_STEP;
+  });
+  // Pozostałe nakładające się warstwy alfa nadal sortuje renderer dla bieżącej kamery.
   const disjoint = new Set(
     decals.filter(
-      (_, i) =>
+      (mesh, i) =>
+        layered.has(mesh) ||
         !bounds.some((box, j) => i !== j && box.intersectsBox(bounds[i]!)),
     ),
   );
@@ -118,6 +140,26 @@ export function batchStaticDecals(root: Object3D, decals: Mesh[]): void {
     batchTransparent: (mesh) => disjoint.has(mesh),
   });
   for (const mesh of decals) if (!mesh.parent) mesh.geometry.dispose();
+}
+
+/**
+ * Po scaleniu: usuwa puste węzły po modelach i liczy macierze ostatni raz. Stojące drzewo nie jest już
+ * przechodzone co klatkę. Tylko dla korzeni, w których nic się nie rusza ani nie dochodzi.
+ */
+export function freezeStatic(root: Object3D): void {
+  const prune = (node: Object3D): void => {
+    for (const child of [...node.children]) {
+      prune(child);
+      if (
+        !child.children.length &&
+        (child.type === 'Object3D' || child.type === 'Group')
+      )
+        child.removeFromParent();
+    }
+  };
+  prune(root);
+  root.updateWorldMatrix(true, true);
+  root.updateMatrixWorld = () => {};
 }
 
 /** Wyłącznie korzenie statyczne. Oryginały należą do cache/modelu, wynik do sceny. */

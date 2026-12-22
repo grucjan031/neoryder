@@ -293,3 +293,48 @@ it('strefa kontaktu: NPC czeka, gdy w następnym kroku wszedłby w gracza obok t
   stepNpcRoute(behind, route, 0.5, { ...ctx, player: { x: -0.5, y: 0, z: 0 } });
   expect(behind.position.x).toBeCloseTo(0.5);
 });
+
+it('postój z czynnością: własny czas, kierunek i animacja punktu', () => {
+  const npc = walker();
+  npc.route!.points[0]!.stop = {
+    pauseS: 2,
+    animation: 'Interact',
+    yawDeg: 180,
+  };
+  const runtime = new NpcRuntime(npc, tuning.hub);
+  expect(runtime.route.pauseLeft).toBe(2);
+  runtime.step(1, far, false);
+  expect(runtime.position.x).toBe(0);
+  expect(runtime.animation(false)).toBe('Interact');
+  expect(Math.cos(runtime.route.yaw - Math.PI)).toBeCloseTo(1, 1);
+  runtime.step(2, far, false);
+  expect(runtime.position.x).toBeGreaterThan(0);
+  expect(runtime.animation(false)).toBe('Walk_Loop');
+});
+
+it('na postoju zerka na gracza, w marszu patrzy przed siebie', () => {
+  const npc = walker();
+  npc.route!.points[0]!.stop = { pauseS: 3, animation: 'Idle_Loop' };
+  const runtime = new NpcRuntime(npc, tuning.hub);
+  const near = { x: 0, y: 0, z: 2 };
+  for (let i = 0; i < 60; i++) runtime.step(1 / 60, near, false);
+  expect(runtime.position.x).toBe(0);
+  expect(
+    Math.abs(runtime.look.bodyYaw + runtime.look.headYaw - runtime.baseYaw),
+  ).toBeGreaterThan(0.3);
+  for (let i = 0; i < 240; i++) runtime.step(1 / 60, far, false);
+  expect(runtime.position.x).toBeGreaterThan(0);
+  expect(Math.abs(runtime.look.headYaw)).toBeLessThan(0.05);
+});
+
+it('faceBase przerywa trasę i prowadzi NPC do pierwszego punktu', () => {
+  const npc = walker(),
+    runtime = new NpcRuntime(npc, tuning.hub);
+  for (let i = 0; i < 180; i++) runtime.step(1 / 60, far, false);
+  expect(runtime.position.x).toBeGreaterThan(1);
+  runtime.faceBase = true;
+  for (let i = 0; i < 400; i++) runtime.step(1 / 60, far, false);
+  expect(runtime.position.x).toBeCloseTo(0);
+  expect(runtime.route.moving).toBe(false);
+  expect(Math.cos(runtime.look.bodyYaw - runtime.baseYaw)).toBeCloseTo(1, 2);
+});

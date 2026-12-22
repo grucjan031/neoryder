@@ -76,6 +76,9 @@
   pointer-events: none;
   animation: hub-prompt-in var(--t-slow) var(--ease);
 }
+.hub-prompt--low {
+  bottom: 3%;
+}
 .hub-prompt::before {
   content: attr(aria-label);
   grid-column: 2;

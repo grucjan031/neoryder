@@ -3,10 +3,10 @@ import { z } from 'zod';
 /** Stany muzyki (poza „off”, który oznacza ciszę). */
 export const MUSIC_LOOPS = ['calm', 'combat', 'boss'] as const;
 /**
- * Warianty spokoju wybierane szafą grającą w kryjówce (kolejno: calm, calmRain, calmDawn;
+ * Warianty spokoju wybierane szafą grającą w kryjówce (kolejno: calm, calmRain, calmDawn, calmWaltz;
  * indeks = numer utworu szafy).
  */
-export const CALM_VARIANTS = ['calmRain', 'calmDawn'] as const;
+export const CALM_VARIANTS = ['calmRain', 'calmDawn', 'calmWaltz'] as const;
 export const JUKEBOX_LOOPS = ['calm', ...CALM_VARIANTS] as const;
 const SCORE_IDS = [
   ...MUSIC_LOOPS,
@@ -188,6 +188,7 @@ export const musicSchema = z
         boss: musicLoopSchema,
         calmRain: musicLoopSchema,
         calmDawn: musicLoopSchema,
+        calmWaltz: musicLoopSchema,
         act1Calm: musicLoopSchema,
         act2Calm: musicLoopSchema,
         act2Combat: musicLoopSchema,

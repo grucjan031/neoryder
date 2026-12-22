@@ -2,6 +2,18 @@ import type { EventBus } from '../core/events';
 import type { Rng } from '../core/rng';
 import type { Tuning } from '../core/tuning';
 
+/** Mnożnik jasności lamp podczas przejazdu: nierówne, wolne kołysanie; bez błysków stałe 1. */
+export function trainLampLevel(
+  progress: number | null,
+  t: Pick<Tuning['hub'], 'trainLampDip' | 'trainLampHz' | 'trainDurationS'>,
+  flashes: boolean,
+): number {
+  if (progress === null || !flashes) return 1;
+  const phase = 2 * Math.PI * t.trainLampHz * progress * t.trainDurationS;
+  const sway = 0.5 + 0.25 * (Math.sin(phase) + Math.sin(phase * 0.43));
+  return 1 - t.trainLampDip * Math.sin(Math.PI * progress) ** 2 * sway;
+}
+
 /** Zegar symulacji; render i audio jedynie odczytują postęp. */
 export class HubTrain {
   private remainingS: number;

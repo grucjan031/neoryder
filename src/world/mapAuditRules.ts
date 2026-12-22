@@ -86,6 +86,8 @@ export const thresholds = {
     ['bio_bush', 'bio_lamp'],
     ['bio_grow_lamp', 'bio_pod'],
     ['bio_palm', 'grow_lamp'],
+    // Pamiątki stoją na półkach otwartej gabloty (kryjówka).
+    ['kz_trophy_', 'kz_trophy_case'],
   ] as readonly (readonly string[])[],
 };
 
@@ -93,7 +95,9 @@ export const WALL_FIXTURES = new Set([
   'met_wall_tile_arch',
   'met_cable_bundle_wall',
   'met_departure_board',
+  'kz_departure_board',
   'met_station_clock',
+  'kz_station_clock',
   'met_ladder_steel',
   'bw_stn_locker_wall',
   'bw_stn_departure_board',
@@ -151,6 +155,7 @@ export const WALL_FIXTURES = new Set([
 export const PASSAGE_FIXTURES = new Set([
   'met_wall_tile_arch',
   'met_tunnel_portal',
+  'kz_tunnel_portal',
   'bw_stn_ticket_gate',
   'bw_stn_scanner_arch',
   'bw_elevator_shaft_door',
@@ -175,6 +180,7 @@ export const CEILING_FIXTURES = new Set([
   'met_vault_rib',
   'met_vault_coffer_bay',
   'met_pipe_run_ceiling',
+  'kz_pipe_run',
   'met_lamp_pendant',
   'met_grate_ceiling',
   'met_hanging_banner',

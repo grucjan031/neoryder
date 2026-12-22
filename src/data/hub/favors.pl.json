@@ -1,0 +1,506 @@
+{
+  "ui": {
+    "kicker": "Sprawa",
+    "done": "Załatwione",
+    "list": "Sprawy",
+    "empty": "Nikt nic nie chce. Podejrzane.",
+    "asleep": "Teraz śpi.",
+    "away": "Nie ma na stacji."
+  },
+  "favors": [
+    {
+      "id": "kolano",
+      "title": "Opaska dla worka",
+      "steps": [
+        {
+          "npc": "zofia",
+          "lines": [
+            "Masz wolne ręce, to weź opaskę. Na kolano, dla Witka.",
+            "Powiedz, że to dla worka. Inaczej nie weźmie."
+          ],
+          "note": "Opaska dla Witka. Oficjalnie: dla worka."
+        },
+        {
+          "npc": "witek",
+          "lines": [
+            "Dla Zdziśka? No tak. On ma słabe kolano.",
+            "Połóż. Założę mu po treningu. Jemu."
+          ],
+          "note": "Zofia będzie pytać, czy założona."
+        },
+        {
+          "npc": "zofia",
+          "lines": [
+            "Na worek założył? Równo, z kokardą?",
+            "Dobrze. Jutro dam ci drugą. Worek ma dwa kolana."
+          ]
+        }
+      ],
+      "trace": {
+        "name": "Zdzisiek",
+        "lines": [
+          "Opaska elastyczna, zawiązana na kokardę. Worek nie narzeka.",
+          "Pod kokardą kartka pismem Zofii: „Oszczędzać”."
+        ]
+      }
+    },
+    {
+      "id": "buty",
+      "title": "Czterdzieści jeden",
+      "steps": [
+        {
+          "npc": "feliks",
+          "lines": [
+            "Czterdzieści jeden. Para. Zniknęła z kołka, najpierw lewy, potem prawy.",
+            "Paweł mówi, że pływają. Przynieś. Za sznurowadło, nie za język."
+          ],
+          "note": "Lewy but pływa w kanale, przy pomoście pod bramą."
+        },
+        {
+          "spot": "but_lewy",
+          "label": "Wyłów but",
+          "name": "But, lewy",
+          "lines": [
+            "Cięższy, niż wygląda. W cholewce siedzi papierowa czapka kapitana."
+          ],
+          "note": "Prawy popłynął dalej, do zejścia przy tunelu."
+        },
+        {
+          "spot": "but_prawy",
+          "label": "Wyłów but",
+          "name": "But, prawy",
+          "lines": [
+            "Zaczepił się sznurowadłem o słupek. Na podeszwie kredą: „41”."
+          ],
+          "note": "Oba buty dla Feliksa."
+        },
+        {
+          "npc": "feliks",
+          "lines": [
+            "Para. ...Czapka. Papierowa. Aha.",
+            "Masz dwa stare kopyta, drewniane. Oddaj właścicielce czapki. Też pływają, a nikt w nich nie chodzi."
+          ],
+          "note": "Drewniane kopyta dla Oli."
+        },
+        {
+          "npc": "ola",
+          "lines": [
+            "Pan Feliks wie? A mówił „złodziej” czy „złodziejka”?",
+            "One mają już kadłub! Ten większy będzie „Czterdzieści jeden i pół”."
+          ]
+        }
+      ],
+      "trace": {
+        "name": "Dwa okręty",
+        "lines": [
+          "Kopyta szewskie z masztami z ołówków. Większy: „Czterdzieści jeden i pół”.",
+          "Na mniejszym wydrapane: „pan Feliks”. Bez pytania."
+        ]
+      }
+    },
+    {
+      "id": "zab",
+      "title": "Ząb",
+      "steps": [
+        {
+          "npc": "stas",
+          "lines": [
+            "Wypadł mi ząb. Na tym peronie, przy krawędzi.",
+            "Sam nie szukam, bo dron nie umie się schylać. Bzzz."
+          ],
+          "note": "Ząb Stasia leży na peronie 2, przy krawędzi nad wodą."
+        },
+        {
+          "spot": "zab",
+          "label": "Podnieś",
+          "name": "Ząb",
+          "lines": [
+            "Mleczny, dolna jedynka. Siedział w szparze między płytami."
+          ],
+          "note": "Ząb dla Stasia."
+        },
+        {
+          "npc": "stas",
+          "lines": [
+            "To mój! Pasuje do dziury, patrz. Aaa.",
+            "Schowam go w forcie. Jak przyjdzie kontroler, zapłacę zębem."
+          ]
+        }
+      ],
+      "trace": {
+        "name": "Słoik",
+        "lines": [
+          "Ząb na wacie. Na wieczku wydrapany dron.",
+          "Cennik na karteczce: „1 ząb = 1 bilet. Reszty nie wydajemy”."
+        ]
+      }
+    },
+    {
+      "id": "miska",
+      "title": "Miska z trzeciego piętra",
+      "steps": [
+        {
+          "npc": "olek",
+          "lines": [
+            "Mam miskę Heli! Z trzeciego piętra. Stała tam dwa tygodnie.",
+            "Ja nie oddam, po mnie wszystko widać. Tobie nic nie widać. Masz, leć."
+          ],
+          "note": "Miska dla Heli."
+        },
+        {
+          "npc": "hela",
+          "lines": [
+            "Umyta. Czyli Olek mył, bo pietruszka została na dnie.",
+            "Daj mu ten kubek. Z przykrywką i na sznurku. Niech go sobie na szyi powiesi."
+          ],
+          "note": "Kubek z przykrywką dla Olka."
+        },
+        {
+          "npc": "olek",
+          "lines": [
+            "Z przykrywką? Czyli wie. Krzyczała? Nie mów. Mów.",
+            "Jeszcze ciepły. ...Mam wolną minutę. Pierwszą od marca."
+          ]
+        }
+      ],
+      "trace": {
+        "name": "Kubek na haku",
+        "lines": [
+          "Sznurek ma długość od szyi do ust. Ktoś to zmierzył.",
+          "Pod spodem nitką: „WRACA DO H.”"
+        ]
+      }
+    },
+    {
+      "id": "zdjecie",
+      "title": "Podszewka",
+      "steps": [
+        {
+          "npc": "bogna",
+          "lines": [
+            "Kapitanowi puściła podszewka. Zdjęcie wypadło mi prosto na gazetę.",
+            "Zanieś mu. Nie odwracaj. Ja też nie odwracałam."
+          ],
+          "note": "Zdjęcie dla kapitana. Nie odwracać."
+        },
+        {
+          "npc": "szron",
+          "lines": [
+            "Róg zagięty tak samo jak wczoraj. Czyli nikt nie oglądał.",
+            "Zszywać nie trzeba. Sznurek na tablicy musiał się gdzieś skończyć."
+          ]
+        }
+      ],
+      "trace": {
+        "name": "Zdjęcie na sznurku",
+        "lines": [
+          "Przypięte odwrotem do ludzi. Data sprzed trzynastu lat i nic więcej.",
+          "Sznurek z całej tablicy prowadzi tutaj."
+        ]
+      }
+    },
+    {
+      "id": "pukanie",
+      "title": "Trzy stuknięcia",
+      "steps": [
+        {
+          "npc": "grzes",
+          "lines": [
+            "Zenek nie puka. Druga noc. Odstukałem cztery razy w nic.",
+            "Sprawdzisz pod bramą? Ja nie mogę. Reflektor sam nie postoi."
+          ],
+          "note": "Zajrzeć pod bramę w Kuźni."
+        },
+        {
+          "spot": "termos",
+          "label": "Zajrzyj pod bramę",
+          "name": "Pod bramą",
+          "lines": [
+            "Pusty termos. Jeszcze pachnie herbatą i smarem. Na dnie wydrapane „B.”"
+          ],
+          "note": "Termos kogoś na B, kto chodzi w smarze."
+        },
+        {
+          "npc": "bruno",
+          "lines": [
+            "Mój termos! To znaczy... skąd! Dobra, mój. Cicho sza.",
+            "Zdarłem kłykcie na tej bramie, to nie pukam. Masz dzwonek z semafora, powieś chłopakowi, co?"
+          ],
+          "note": "Powiesić dzwonek przy bramie."
+        },
+        {
+          "spot": "dzwonek",
+          "label": "Powieś dzwonek",
+          "name": "Dzwonek",
+          "lines": [
+            "Wisi. Sznurek przechodzi szparą na drugą stronę. Szarpnięcie i działa."
+          ],
+          "note": "Grzesiek powinien to usłyszeć."
+        },
+        {
+          "npc": "grzes",
+          "lines": [
+            "Od Zenka? ...Zadzwonił trzy razy. Odpowiedziałem cztery.",
+            "On na to pięć. Kłócimy się o coś, tylko nie wiem, o co."
+          ]
+        }
+      ],
+      "trace": {
+        "name": "Dzwonek",
+        "lines": [
+          "Dzyń. Cisza. Potem z drugiej strony: dzyń, dzyń.",
+          "Na sznurku cztery węzły. Piąty zaczęty."
+        ]
+      }
+    },
+    {
+      "id": "walc",
+      "title": "Czwarta przegródka",
+      "steps": [
+        {
+          "npc": "nina",
+          "lines": [
+            "Rudy mówi, że szafa ma trzy kawałki. Kłamie. Czwarty leży za butelkami.",
+            "Spytaj go, kto przy nim płakał. Ja pytałam, to zaczął myć czystą szklankę."
+          ],
+          "note": "Zapytać Rudego o czwartą płytę."
+        },
+        {
+          "npc": "rudy",
+          "lines": [
+            "Nina cię przysłała? ...Ja płakałem, jasne? Raz. No, dwa.",
+            "Weź. Niech Lena puści to u siebie, przez szybę nie słychać, kto pociąga nosem."
+          ],
+          "note": "Płyta dla Leny, do radia."
+        },
+        {
+          "npc": "lena",
+          "lines": [
+            "Walc! Z trzaskiem na początku, słyszysz? Zgram sobie na taśmę. ...Już.",
+            "Płytę włóż z powrotem do szafy. Rudy nic nie słyszał, stał za barem."
+          ],
+          "note": "Włożyć płytę do szafy grającej."
+        },
+        {
+          "spot": "szafa",
+          "label": "Włóż płytę",
+          "name": "Szafa grająca",
+          "lines": ["Czwarta przegródka. Igła trafia w trzask i rusza na trzy."]
+        }
+      ],
+      "trace": {
+        "name": "Okładka",
+        "lines": [
+          "Walc, strona B. Dedykacja rozmazana, da się odczytać tylko „K.”",
+          "Na odwrocie Lena dopisała: „Dla 10. piętra i dla pana zza baru”."
+        ]
+      }
+    },
+    {
+      "id": "lawka",
+      "title": "Zarezerwowane",
+      "steps": [
+        {
+          "npc": "irena",
+          "lines": [
+            "Przysługa służbowa. Kaja zmierzyła moją ławkę sznurkiem. Dwa razy.",
+            "To tabliczka z pierwszej klasy. Proszę ją położyć na siedzisku. Ja nie umiem kłamać na głos."
+          ],
+          "note": "Położyć tabliczkę na ławce Ireny."
+        },
+        {
+          "spot": "lawka",
+          "label": "Połóż tabliczkę",
+          "name": "Ławka",
+          "lines": [
+            "„ZAREZERWOWANE”. Mosiądz. Ławka od razu wygląda na cudzą."
+          ],
+          "note": "Kaja na pewno zauważy."
+        },
+        {
+          "npc": "kaja",
+          "lines": [
+            "Zarezerwowane. Od kiedy? Od teraz. Aha.",
+            "Dobra. Lakierowanego nie palę, śmierdzi. Powiedz Irenie, że uwierzyłam."
+          ],
+          "note": "Irena czeka na wiadomość."
+        },
+        {
+          "npc": "irena",
+          "lines": [
+            "Uwierzyła? ...Zrobiła mi miejsce od strony, gdzie nie dymi.",
+            "Proszę odsunąć się od krawędzi. Przepraszam. To ze wzruszenia."
+          ]
+        }
+      ],
+      "trace": {
+        "name": "Tabliczka",
+        "lines": [
+          "„ZAREZERWOWANE”. Pod spodem, kredą: „dla Ireny. K.”",
+          "Jedna deska jest cieplejsza. Od strony ognia."
+        ]
+      }
+    },
+    {
+      "id": "srubka",
+      "title": "Lewy gwint",
+      "until": "m03-list-przewozowy",
+      "steps": [
+        {
+          "npc": "mira",
+          "lines": [
+            "Śrubka. Lewy gwint, mosiężna. Nie ma od wtorku.",
+            "Leżała na stole. Kot też leżał na stole. Sprawdź, co ma w legowisku."
+          ],
+          "note": "Legowisko Węgielka, przy warsztacie Feliksa."
+        },
+        {
+          "spot": "legowisko",
+          "label": "Przeszukaj legowisko",
+          "name": "Legowisko Węgielka",
+          "lines": [
+            "Śrubka, cztery inne śrubki i szkło z lupy. Kot patrzy i powoli mruga."
+          ],
+          "note": "Śrubka dla Miry."
+        },
+        {
+          "npc": "mira",
+          "lines": [
+            "Ta. Oślinił ją, drań.",
+            "Postawię mu spodek z nakrętkami. Niech kradnie swoje."
+          ]
+        }
+      ],
+      "trace": {
+        "name": "Spodek",
+        "lines": [
+          "Nakrętki dla kota. Sześć sztuk. Wczoraj było osiem.",
+          "Na brzegu ślad łapy w smarze."
+        ]
+      }
+    },
+    {
+      "id": "kreda",
+      "title": "Linia",
+      "steps": [
+        {
+          "npc": "wolan",
+          "lines": [
+            "Linia pani Miry starła się na długości metra. Mam nową kredę, zieloną.",
+            "Proszę ją zanieść. I dodać, że fotel stoi tam, gdzie stoi."
+          ],
+          "note": "Kreda dla Miry."
+        },
+        {
+          "npc": "mira",
+          "lines": [
+            "Przysłała kredę? Do własnej granicy?",
+            "Mam ręce w smarze. Ty rysuj. Tam, gdzie fotel stoi. Niech ma."
+          ],
+          "note": "Narysować linię na podłodze przy fotelu Wolan."
+        },
+        {
+          "spot": "linia",
+          "label": "Narysuj linię",
+          "name": "Linia",
+          "lines": [
+            "Prosta prawie do końca. Na końcu skręca, bo fotel znowu drgnął."
+          ],
+          "note": "Doktor Wolan oceni."
+        },
+        {
+          "npc": "wolan",
+          "lines": [
+            "Cztery centymetry na moją korzyść. Zapisuję.",
+            "Fotel zostaje na miejscu. Do czwartku."
+          ]
+        }
+      ],
+      "trace": {
+        "name": "Granica",
+        "lines": [
+          "Zielona kreda. Po stronie warsztatu dopisane: „i ani centymetra”.",
+          "Po stronie fotela, drobnym pismem: „4,0 cm”."
+        ]
+      }
+    },
+    {
+      "id": "kalosz",
+      "title": "Rzeczy znalezione",
+      "after": "m20-cisza",
+      "steps": [
+        {
+          "npc": "irena",
+          "lines": [
+            "Mam w rzeczach znalezionych kalosz. Dziecięcy, w kaczki. Termin odbioru minął dwadzieścia lat temu.",
+            "O drzwiach pani Ninie powiedziałam. O kaloszu nie umiałam. Zaniesie to ktoś za mnie?"
+          ],
+          "note": "Kalosz dla Niny."
+        },
+        {
+          "npc": "nina",
+          "lines": [
+            "Nic do oclenia, mam tylko... Skąd to masz?",
+            "Drugi leży w tamtej walizce. Tak, w mojej. Nie, nie tyka. Powiedz Teo, za kogo czekał."
+          ],
+          "note": "Powiedzieć Teo, dlaczego skład ruszył o 6:02."
+        },
+        {
+          "npc": "teo",
+          "lines": [
+            "Nina? Ta z baru? To ona miała pięć lat?",
+            "Dwie minuty. ...Wpisz tam, gdzie się wpisuje: odjazd planowy."
+          ],
+          "note": "Irena powinna to usłyszeć: odjazd planowy."
+        },
+        {
+          "npc": "irena",
+          "lines": [
+            "Planowy? Teo tak powiedział? Tym słowem?",
+            "Proszę odsunąć się od krawędzi peronu. Muszę chwilę popatrzeć na tory."
+          ]
+        }
+      ],
+      "trace": {
+        "name": "Para kaloszy",
+        "lines": [
+          "Lewy z walizki, prawy z rzeczy znalezionych. W jednym ktoś postawił kwiaty.",
+          "Kwitek odbioru, podpis: Nina. Opóźnienie: 0 min."
+        ]
+      }
+    },
+    {
+      "id": "zeszyt",
+      "title": "Zeszyt trzydziesty pierwszy",
+      "requires": 7,
+      "steps": [
+        {
+          "npc": "wiesia",
+          "lines": [
+            "Buty, miska, dzwonek, płyta. Wszystko mam, z godzinami. Nikt mnie nie pytał, to sama powiem.",
+            "Zeszyt trzydziesty pierwszy. Pierwszy, który oddaję. Połóż go w Kuźni, przy wieszaku."
+          ],
+          "note": "Zeszyt Wiesi położyć w Kuźni, na skrzynce przy wieszaku."
+        },
+        {
+          "spot": "zeszyt",
+          "label": "Połóż zeszyt",
+          "name": "Zeszyt trzydziesty pierwszy",
+          "lines": [
+            "Pierwszy wpis: „Ktoś nowy. Buty mokre. Rozgląda się, gdzie wolno usiąść”.",
+            "Ostatni: „Siada bez pytania”."
+          ]
+        }
+      ],
+      "trace": {
+        "name": "Zeszyt trzydziesty pierwszy",
+        "lines": [
+          "„18:40. Wyłowiony but, lewy. Nikt nie prosił dwa razy”.",
+          "„Zofia pyta o worek. Worek nie odpowiada. Zapisuję”.",
+          "„Wraca z dołu. Najpierw idzie do ognia, dopiero potem do tablicy”.",
+          "Reszta kartek jest pusta. Na marginesie: „Cdn.”"
+        ]
+      }
+    }
+  ]
+}

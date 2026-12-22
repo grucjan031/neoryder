@@ -471,13 +471,13 @@
     "texture": "met_vault_concrete"
   },
   "kz_wet_floor": {
-    "scale": 0.4,
-    "roughness": 0.45,
+    "texture": "kz_slab_floor",
+    "scale": 0.25,
+    "roughness": 0.42,
     "metalness": 0.1,
     "bump": 0.35,
     "wetness": 1,
-    "tint": "#5a5c70",
-    "texture": "blm_floor_wet"
+    "tint": "#62667e"
   },
   "met_ballast": {
     "scale": 0.4,
@@ -1815,5 +1815,104 @@
     "metalness": 0,
     "bump": 0.6,
     "wetness": 0.1
+  },
+  "kz_block_wall": {
+    "texture": "kz_block_wall",
+    "scale": 0.25,
+    "roughness": 0.8,
+    "metalness": 0.05,
+    "bump": 0.5,
+    "wetness": 0.1,
+    "tint": "#6a7290"
+  },
+  "kz_platform_paver": {
+    "texture": "kz_platform_paver",
+    "scale": 0.3,
+    "roughness": 0.45,
+    "metalness": 0.05,
+    "bump": 0.4,
+    "wetness": 0.7,
+    "tint": "#6a7086"
+  },
+  "kz_patch_plate": {
+    "texture": "kz_patch_plate",
+    "scale": 0.3,
+    "roughness": 0.6,
+    "metalness": 0.4,
+    "bump": 0.5,
+    "wetness": 0.1,
+    "tint": "#767d96"
+  },
+  "kz_wagon_panel": {
+    "texture": "kz_wagon_panel",
+    "scale": 0.45,
+    "roughness": 0.5,
+    "metalness": 0.05,
+    "bump": 0.4,
+    "wetness": 0.1,
+    "tint": "#8d90b0"
+  },
+  "kz_floor_mesh": {
+    "texture": "kz_floor_mesh",
+    "scale": 0.8,
+    "roughness": 0.5,
+    "metalness": 0.4,
+    "bump": 0.5,
+    "wetness": 0.4,
+    "tint": "#6a7188"
+  },
+  "kz_clinic_floor": {
+    "texture": "kz_clinic_mosaic",
+    "scale": 0.5,
+    "roughness": 0.62,
+    "metalness": 0.05,
+    "bump": 0.35,
+    "wetness": 0.35,
+    "tint": "#8c8a96"
+  },
+  "kz_clinic_tile": {
+    "scale": 0.7,
+    "roughness": 0.85,
+    "metalness": 0.05,
+    "bump": 0.15,
+    "wetness": 0.05,
+    "tint": "#aca690",
+    "texture": "met_wall_tile_cream"
+  },
+  "kz_bar_floor": {
+    "texture": "kz_bar_parquet",
+    "scale": 0.5,
+    "roughness": 0.5,
+    "metalness": 0.05,
+    "bump": 0.45,
+    "wetness": 0.45,
+    "tint": "#a8a0a4"
+  },
+  "kz_memorial_floor": {
+    "texture": "kz_memorial_fans",
+    "scale": 0.3,
+    "roughness": 0.7,
+    "metalness": 0.08,
+    "bump": 0.45,
+    "wetness": 0.25,
+    "tint": "#6f7488"
+  },
+  "kz_pump_floor": {
+    "texture": "kz_pump_plate",
+    "scale": 0.4,
+    "roughness": 0.5,
+    "metalness": 0.35,
+    "bump": 0.5,
+    "wetness": 0.35,
+    "tint": "#7f8494"
+  },
+  "kz_forge_floor": {
+    "texture": "kz_forge_blocks",
+    "scale": 0.4,
+    "roughness": 0.5,
+    "metalness": 0.08,
+    "bump": 0.45,
+    "wetness": 0.6,
+    "tint": "#868aa0"
   }
 }

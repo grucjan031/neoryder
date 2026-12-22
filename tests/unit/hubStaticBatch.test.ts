@@ -15,7 +15,7 @@ import { createMemorySaveStore } from '../../src/core/save';
 import { tuning } from '../../src/core/tuning';
 import * as staticBatch from '../../src/render/staticBatch';
 import { HubScene } from '../../src/scenes/hub';
-import { HUB_BATCH_CELL_M } from '../../src/scenes/hubDecor';
+import { HUB_BATCH_CELL_M, LONG_ROOM_BATCH } from '../../src/scenes/hubDecor';
 import { CommandRegistry } from '../../src/ui/debugCommands';
 import type { HubScreens } from '../../src/ui/hubScreens';
 
@@ -81,7 +81,20 @@ it('kryjówka: geometria statyczna scalona w komórkach, bez utraty trójkątów
   const batch = staticBatch.batchStaticGeometry;
   vi.spyOn(staticBatch, 'batchStaticGeometry').mockImplementation(
     (root, owned, options) => {
-      expect(options?.cellSize).toBe(HUB_BATCH_CELL_M);
+      // Ruchome rekwizyty scalają się same w sobie, bez podziału na komórki.
+      if (!root.name.startsWith('static-') && !options) {
+        batch(root, owned, options);
+        return;
+      }
+      // Pomieszczenie znika w całości, gdy nie widać drzwi: dzieli się tylko długa Kuźnia ze śluzą.
+      const room = root.name.startsWith('static-room:');
+      expect(options?.cellSize).toBe(
+        root.name === 'static-room:forge'
+          ? LONG_ROOM_BATCH.cellSize
+          : room
+            ? undefined
+            : HUB_BATCH_CELL_M,
+      );
       roots.push(root.name);
       const pre = stats(root);
       const limit = HUB_BATCH_CELL_M + largestExtent(root) + 0.001;
@@ -103,6 +116,15 @@ it('kryjówka: geometria statyczna scalona w komórkach, bez utraty trójkątów
         )
           return;
         merged++;
+        // Siatka w budżecie trójkątów może sięgać przez całą halę: jedno tanie wywołanie rysowania.
+        const triangles =
+          (object.geometry.index?.count ??
+            object.geometry.getAttribute('position').count) / 3;
+        if (
+          room ||
+          (options?.triangleBudget && triangles <= options.triangleBudget)
+        )
+          return;
         const box = object.geometry.boundingBox!;
         expect(box.max.x - box.min.x).toBeLessThanOrEqual(limit);
         expect(box.max.z - box.min.z).toBeLessThanOrEqual(limit);

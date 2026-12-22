@@ -14,12 +14,24 @@ import data from '../../src/data/scenes/horizonTest.json';
 const room = loadRoom(data);
 const profile = weatherDefinitions.get('clearNight')!;
 
-it('stacja Kamienna z M15 (ok. 93 × 67 m) przechodzi w tryb rozszerzony z mgłą przed płaszczyzną far', () => {
+it('stacja Kamienna z M15 (ok. 85 × 46 m) mieści się w zwykłym zasięgu', () => {
   const kamienna = levelDefinitions.get('m15-kamienna')!;
-  const fog = { nearM: 18, farM: 135 };
   const horizon = horizonParameters(
     worldEnvelope(kamienna.blocks, kamienna.playerSpawn),
-    fog,
+    { nearM: 18, farM: 135 },
+  );
+  expect(horizon.expanded).toBe(false);
+  expect(horizon.radiusM).toBeLessThan(horizon.ringsM[0]!);
+});
+
+it('duży poziom przechodzi w tryb rozszerzony z mgłą przed płaszczyzną far', () => {
+  const origin = { x: 0, y: 0, z: 0 };
+  const horizon = horizonParameters(
+    worldEnvelope(
+      [{ position: origin, size: { x: 180, y: 12, z: 90 } }],
+      origin,
+    ),
+    { nearM: 18, farM: 135 },
   );
   expect(horizon.expanded).toBe(true);
   expect(horizon.near).toBeGreaterThanOrEqual(0.1);

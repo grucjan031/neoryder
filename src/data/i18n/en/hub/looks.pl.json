@@ -1,0 +1,757 @@
+{
+  "looks": [
+    {
+      "id": "look_locks",
+      "name": "Locks on the fence",
+      "lines": [
+        "A bike lock with two sets of initials. The key hangs next to it on a string. Nobody's taken it.",
+        "The smallest one has \"Ola + Staś + cat\" scratched into it.",
+        "A combination lock. Somebody left it at 3-1-7.",
+        "Right at the bottom, a lock from a Kurogane warehouse, shot through. It has initials too."
+      ],
+      "shifts": {
+        "night": ["The fence is ringing softly. Nobody on the footbridge."]
+      }
+    },
+    {
+      "id": "look_greenhouse",
+      "name": "Note on the post",
+      "lines": [
+        "Hela's handwriting: \"Tomato one: alive. Tomato two: alive. Tomato three: Kuba.\"",
+        "Below: \"Water them! B.\" And under that: \"Do not water them. H.\"",
+        "On the back, a list of who's been eating the chives. Eight times \"J.\""
+      ],
+      "shifts": {
+        "dawn": ["Added today: \"Tomato two: green, but trying.\""]
+      }
+    },
+    {
+      "id": "look_case_board",
+      "name": "The captain's board",
+      "lines": [
+        "Photos, pins, string. The string runs right across the board and ends at an empty spot.",
+        "A slip in the corner with three question marks: \"Boot, left. WHO\".",
+        "A receipt for tea, from September. Also pinned, also on the string."
+      ],
+      "shifts": {
+        "night": [
+          "Two boots stand under the board, lined up as if for inspection."
+        ]
+      }
+    },
+    {
+      "id": "look_hook_map",
+      "name": "Map with hooks",
+      "lines": [
+        "Two ways out of the sector are marked in green. Over the third spot there's a sticking plaster.",
+        "A cellar key hangs on one of the hooks. The building above that cellar is gone.",
+        "One corner has been gnawed off. Somebody outlined the toothmarks and wrote in the date."
+      ]
+    },
+    {
+      "id": "look_gate",
+      "name": "The gate",
+      "lines": [
+        "Someone coughs on the other side. Then pretends not to be there.",
+        "Tally marks on the frame, in threes and fours. In the last row somebody lost count and apologised: \"sorry\"."
+      ],
+      "shifts": {
+        "night": ["Three knocks. Then silence and a smell of grease."],
+        "dawn": ["Five knocks. Someone walks away, shuffling in slippers."]
+      }
+    },
+    {
+      "id": "look_nook",
+      "name": "The Courier's corner",
+      "lines": [
+        "A hook, a shelf and half a bench. On the tape: COURIER. A card from Szron: “Taken”.",
+        "The coat is still wet. Someone slid a tray under it so it would drip quietly."
+      ],
+      "campaign": [
+        {
+          "lines": [
+            "A jar from Hela. The label says “Not turnip”. Inside: turnip."
+          ]
+        },
+        {
+          "lines": ["Boots with new soles. A card: “Left heel. Good now. F.”"]
+        },
+        {
+          "lines": [
+            "A drawing: a train, water and someone with their arms up. The inspector came out purple.",
+            "Under the drawing, in smaller letters: “this is not a complaint”."
+          ]
+        },
+        {
+          "lines": [
+            "A headlamp from Iga. The cable is tagged “Surplus”. It shines blue, there was no other glass."
+          ]
+        },
+        {
+          "lines": ["Tomasz's mug, bottom up. Nobody wrote anything."]
+        },
+        {
+          "lines": [
+            "Socks from Łucja. Both left. “Nobody sees inside a boot, child.”"
+          ]
+        },
+        {
+          "lines": [
+            "A screw on a chain. The one from Tuesday. No card, just a fingerprint in grease.",
+            "The shelf is full. Under “Taken” Szron has added another word: “Still”."
+          ]
+        }
+      ],
+      "shifts": {
+        "night": [
+          "A folded blanket on the bench. The bunks are upstairs, but someone thought: you never know."
+        ],
+        "dawn": [
+          "The coat hangs dry and inside out. Łucja has already been here."
+        ]
+      }
+    },
+    {
+      "id": "look_door3",
+      "name": "Third door",
+      "lines": [
+        "The rubber edge is worn away in one place, the width of a hand.",
+        "There's a ticket folded in four stuck in the gap. The door won't close on it.",
+        "Behind the glass, two seats and a timetable valid until the day they shut the station."
+      ],
+      "shifts": {
+        "dawn": ["A fresh handprint on the glass. Still warm."]
+      }
+    },
+    {
+      "id": "look_booth",
+      "name": "Teo's booth",
+      "lines": [
+        "On the counter, a jar lid with clock hands drawn on it. It says six.",
+        "A timetable. \"6:02\" crossed out, \"6:00\" written above. Crossed out again.",
+        "The ticket drawer. Buttons instead of tickets, sorted by line."
+      ]
+    },
+    {
+      "id": "look_notices",
+      "name": "Notice pier",
+      "lines": [
+        "“Meeting cancelled, everyone turned up”. Signed: Teo.",
+        "Almost every strip is gone from the slip that says “Courage”. Two left."
+      ],
+      "campaign": [
+        {
+          "lines": [
+            "A new note: “Thank you for returning the ladder. We would also like the rungs”."
+          ]
+        },
+        {
+          "lines": [
+            "Under the dance class someone wrote: “Got the shoes, not the courage. J.” Pinned beside it, a strip from the next slip."
+          ]
+        },
+        {
+          "lines": [
+            "Dance class, a new line: “Partner found. Steps on feet. E.”"
+          ]
+        },
+        {
+          "lines": [
+            "Someone took everything down and left a single note: “Tomorrow is a day too. Cleaning at eight”."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look_charge",
+      "name": "Charging point",
+      "lines": [
+        "Fifteen devices on one power strip. The teddy is charging too, and Staś takes no comments.",
+        "A note on the meter: “Whoever cranked last knows who they are”. Nobody has come forward."
+      ],
+      "campaign": [
+        {
+          "lines": [
+            "A rota by the crank. The captain is down three times, always for three in the morning."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look_growth",
+      "name": "Height chart",
+      "lines": [
+        "Witek is at the top, marked “jumping”. Hela asked to be erased, so someone drew her in thicker.",
+        "Staś has grown five centimetres since May. Two of them are the hat."
+      ],
+      "campaign": [
+        {
+          "lines": [
+            "A new line: “Courier”. Next to it, sums for how much to subtract for the backpack."
+          ]
+        },
+        {
+          "lines": [
+            "Ola's line is two fingers higher. Under the date: “measured at breakfast, everyone was there”."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look_fort",
+      "name": "The fort",
+      "lines": [
+        "A sign on the cardboard: \"GROWN-UPS KNOCK\". Smaller, underneath: \"cat doesn't have to\".",
+        "Inside, two socks and a relay wrapped in a hanky. Labelled: \"master ticket\".",
+        "The inspector's on the wall: flippers, cap, and three tickets in his teeth."
+      ],
+      "shifts": {
+        "night": ["A tiny \"bzzz\" comes from the bed next door."]
+      },
+      "campaign": [
+        {
+          "lines": [
+            "A sign on the cardboard: \"GROWN-UPS KNOCK\". Smaller, underneath: \"cat doesn't have to\".",
+            "The relay's gone, there's just its shape in the dust. Beside it a receipt: \"Returned. Iga gave us a flashlight for it.\"",
+            "The inspector's on the wall: flippers, cap, and three tickets in his teeth."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look_boots",
+      "name": "Boots by the wall",
+      "lines": [
+        "There's a tiny screw in the left one. Somebody's been looking for one like that since Tuesday.",
+        "A child's welly with ducks on it. The rubber's cracked, the ducks are fine.",
+        "A tag on the laces: \"not mine, but nice\"."
+      ]
+    },
+    {
+      "id": "look_memorial",
+      "name": "Wall of the missing",
+      "lines": [
+        "Under a boy's photo, a reduced-fare ticket, punched one way.",
+        "Some of the names were added in pencil. Beside one: \"always got on at the last second\".",
+        "By the burnt-down candle there's a box of new ones. Somebody counts them out in sevens."
+      ],
+      "shifts": {
+        "night": [
+          "Every candle is lit. At this hour somebody must have gone round the whole wall."
+        ]
+      }
+    },
+    {
+      "id": "look_books",
+      "name": "Bookshelf",
+      "lines": [
+        "\"Passenger Transport Regulations\". Every prohibition underlined. In the margin: \"ha\".",
+        "A crime novel missing its last page. Pencilled on the cover: \"it's the postman. J.\"",
+        "A squared notebook, number seventeen. Nothing but times. \"Put back where you found it. W.\""
+      ]
+    },
+    {
+      "id": "look_coats",
+      "name": "Coat rack in the Forge",
+      "lines": [
+        "A long coat, a bag and an apron. In the coat pocket, a piece of chalk.",
+        "Mira's apron has a file up the sleeve. A spare. And another one up the other."
+      ]
+    },
+    {
+      "id": "look_lookout",
+      "name": "Lookout on the train roof",
+      "lines": [
+        "A blanket, a crate and binoculars with one lens missing. Through the other you can only see water.",
+        "A flask with a note: \"for Mr. Bruno, it's freezing\". Tea, still warm."
+      ],
+      "shifts": {
+        "night": [
+          "The flask is empty. Under it a second note, in huge letters: \"THANK YOU!!!\""
+        ]
+      }
+    },
+    {
+      "id": "look_desk",
+      "name": "Bajt's desk",
+      "lines": [
+        "A survey: \"How would you rate your recent break-in?\" Four stars ticked.",
+        "A tin marked \"rivets\". It smells of coffee.",
+        "A sticky note on the monitor: \"sleep\". Dated three weeks ago."
+      ],
+      "shifts": {
+        "night": [
+          "An open chat window. Someone at Orbis is typing. They stop. They're typing again."
+        ]
+      }
+    },
+    {
+      "id": "look_laundry",
+      "name": "Washer and basket",
+      "lines": [
+        "Seventeen socks. All lefts, Łucja checked twice.",
+        "A jacket with one black sleeve. Written on the label: \"it's NOT grease. B.\""
+      ]
+    },
+    {
+      "id": "look_courier",
+      "name": "Route Map",
+      "lines": [
+        "Three routes, all of them Olek's. A note by the train station: “it bites here”.",
+        "Records: Olek, Olek, Olek, Bajt. Above them Szron, 4:10. The handwriting is Ola's.",
+        "Bajt: forty-one minutes. Someone added: “no elevator, there was a nap”."
+      ],
+      "shifts": {
+        "dawn": [
+          "The bike's box is full, the tyres are hard. Olek is in the soup queue, watching the clock."
+        ]
+      }
+    },
+    {
+      "id": "look_lesson",
+      "name": "Blackboard",
+      "lines": [
+        "Where does power come from: “the socket” is crossed out, “Iga” isn't. Tomasz let it stand.",
+        "Seven times six is forty-two shoes. Feliks has corrected it to forty-one.",
+        "The sun wears glasses. None of the artists have ever seen it without a grate."
+      ],
+      "shifts": {
+        "dawn": [
+          "Class is on. The topic is written neatly, the rest came from the desks."
+        ]
+      }
+    },
+    {
+      "id": "look_lantern",
+      "name": "Station lantern",
+      "lines": [
+        "The steel cage of the platform lantern. The tag reads: “Bruno, siding 17. Do not sit.”",
+        "Chalk on the hoop: “2.83 m without the hook”. Below, in another hand: “won't fit through the door either way”.",
+        "There's a bulb on a cable inside. Somebody tied a bow on it."
+      ],
+      "campaign": [
+        {
+          "lines": [
+            "A bowl and a valve have turned up. The tap turns both ways and hisses both ways.",
+            "Tag on the valve: “Mira says it's good. Iga says it's off a bathtub.”"
+          ]
+        },
+        {
+          "lines": [
+            "The roof was cast in the Foundries and still smells of sand. Stamped underneath: PLANT 4, SCRAP.",
+            "Number 1 on the eaves. Nobody remembers there being a second."
+          ]
+        },
+        {
+          "lines": [
+            "Three panes in. Glass from lampshades, bottles and one door Szron isn't asking about.",
+            "The green pane still says “…TTERS”. Rudy only gave up the bottle once it was empty."
+          ]
+        },
+        {
+          "lines": [
+            "All six. The figure with the lantern has Teo's cap on, because Teo posed for it.",
+            "The train on the pane is number 402. Wiesia picked the number and that was that."
+          ]
+        },
+        {
+          "lines": [
+            "One pane has been gone since the night of the raid. In its place, a tin sheet and nail holes.",
+            "The holes make five stars. Under them a chalk sun, just in case."
+          ]
+        },
+        {
+          "lines": [
+            "It's lit. Power from the Boulevard, Iga's cable, Mira's tape.",
+            "It shines brighter through Staś's stars than through the glass."
+          ]
+        },
+        {
+          "lines": [
+            "An empty hook. A note on it: “Hanging where it belongs. B.”",
+            "One bolt left on the crane. Mira insists it's a spare."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look_puppets",
+      "name": "Puppet theatre",
+      "lines": [
+        "The Szron puppet has a thimble. Szron watched the rehearsal and asked if the thimble was clean.",
+        "Fourteen buttons in the tin. One is from a uniform, thread still on.",
+        "The cardboard Courier has a teaspoon for a sword. The bag really opens, there is a boiled sweet inside."
+      ],
+      "campaign": [
+        {
+          "after": "m06-odlewnia",
+          "lines": [
+            "The Mast is made of toilet rolls. Wiesia has been looking for those rolls since Tuesday.",
+            "Under the stage, a script on a receipt: “The Mast talks. Szron walks up. The end”."
+          ]
+        },
+        {
+          "after": "m12-sluza",
+          "lines": [
+            "A new doll in a white coat. She treats the Mast, because Staś decided the Mast is ill too."
+          ]
+        },
+        {
+          "after": "m14-palacz",
+          "lines": [
+            "The puppet with the poker lies face down on the boards. A note on a string: “asleep, do not touch”."
+          ]
+        },
+        {
+          "after": "m15-kamienna",
+          "lines": [
+            "The date on the bill is crossed out. Underneath: “We start when everyone is here”.",
+            "Someone added a third puppet in a jacket too big for it. Written on the back: “Tymon, temporary”."
+          ]
+        },
+        {
+          "after": "m18-strojenie",
+          "lines": [
+            "Temporary Tymon got sleeves that fit. Mira did the sewing, the seam holds like a weld."
+          ]
+        },
+        {
+          "after": "m20-cisza",
+          "lines": [
+            "Tonight: “Silence”. The cast stands still for four seconds and bows. Sold out."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look_zero",
+      "name": "Zenon the driver",
+      "lines": [
+        "Zenon the driver has buttons for eyes. Staś says he blinks once you leave.",
+        "Chalk on the console: “DO NOT TALK TO THE DRIVER”. Below, in a child's hand: “ok when stopped”.",
+        "The bell works. Tomasz asks you not to after ten at night."
+      ],
+      "campaign": [
+        {
+          "after": "m06-odlewnia",
+          "lines": [
+            "Zenon got a monthly pass. Already punched, so all is in order."
+          ]
+        },
+        {
+          "after": "m14-palacz",
+          "lines": [
+            "A tea mug sits next to Zenon. Nobody has washed it and nobody has moved it."
+          ]
+        },
+        {
+          "after": "m15-kamienna",
+          "lines": [
+            "The water never reached the wheels. Zenon has it logged as a run with no delays."
+          ]
+        },
+        {
+          "after": "m20-cisza",
+          "lines": [
+            "There is a ticket on his lap to a stop called “Up”. One way, child fare."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look_relics",
+      "name": "Display case",
+      "lines": [
+        "Dispatcher's cap, signal paddle, ticket punch. A note: “The punch bites. Tested. Kuba”.",
+        "A kettle with a forehead-shaped dent. Tomasz won't say whose.",
+        "The key to switch number 3. The switch is under water, the key is here."
+      ],
+      "campaign": [
+        {
+          "after": "m10-archiwum",
+          "lines": [
+            "The photo shows the station crew, twenty-three people. Bajt has seventeen names so far."
+          ]
+        },
+        {
+          "after": "m15-kamienna",
+          "lines": [
+            "The kettle has a second dent, from shrapnel. Wiesia added the time: 4:02."
+          ]
+        },
+        {
+          "after": "m20-cisza",
+          "lines": [
+            "An empty spot by the key, with a note: “for the Mast key, once Bajt gives it back”."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look_xray",
+      "name": "Zofia's X-rays",
+      "lines": [
+        "A hand. Four fingers of bone, the fifth from a catalogue.",
+        "A knee full of screws. The envelope says: “the bag's knee”.",
+        "A ribcage with a button in it. Caption: “Staś. Came out on Wednesday”."
+      ],
+      "shifts": {
+        "night": ["The lightbox hums. Zofia leaves it on instead of a lamp."]
+      }
+    },
+    {
+      "id": "look_limbs",
+      "name": "Wall of limbs",
+      "lines": [
+        "A work arm, left. Tag: “Bruno, by Monday. Not for opening tins”.",
+        "A small hand made of pen tubes. Three bigger ones beside it, for later.",
+        "A box of lenses. Label: “Eyes, used. Two of them see better at night”."
+      ],
+      "campaign": [
+        {
+          "after": "m13-kamerton",
+          "lines": [
+            "Four empty hooks. On the tape: “issued, Terrace”.",
+            "A new tag: “Right, woman's. Has to be able to hold a mug”."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look_leeches",
+      "name": "Leeches",
+      "lines": [
+        "Three jars. Ribbons on the lids: “morning”, “night”, “on leave”.",
+        "One has a name. The note: “Chairman. Keep fingers out”.",
+        "Price list on the trolley: “Leech: one jar of compote. Leech off: a second jar”."
+      ],
+      "shifts": {
+        "night": [
+          "The “night” jar is empty. Someone sleeps on the stool with a sleeve rolled up."
+        ]
+      }
+    },
+    {
+      "id": "look_card",
+      "name": "Chart: COURIER",
+      "lines": [
+        "Zofia's handwriting: “Allergies: Kurogane security. Appetite: yes”.",
+        "Trips topside: {runs}. Back on own two feet: {victories}."
+      ],
+      "deaths": [
+        {
+          "min": 1,
+          "lines": [
+            "Returns by stretcher: {deaths}. Pencil strokes, like for milk bottles.",
+            "Trips topside: {runs}. Back on own two feet: {victories}."
+          ]
+        },
+        {
+          "min": 5,
+          "lines": [
+            "Returns by stretcher: {deaths}. Zofia has glued on a second sheet.",
+            "In the margin: “Left shoulder again. What does this Courier open doors with?”",
+            "Trips topside: {runs}. Back on own two feet: {victories}."
+          ]
+        },
+        {
+          "min": 20,
+          "lines": [
+            "Returns by stretcher: {deaths}. Past twenty Zofia switched to dots.",
+            "A slip from Bogna: “Coat stitching, subscription”.",
+            "Trips topside: {runs}. Back on own two feet: {victories}."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look_lost",
+      "name": "Lost property",
+      "lines": [
+        "Umbrellas, eleven of them. Every tag has a date and a carriage number.",
+        "Dentures in a glass. Tag: “Owner rang, but I couldn't make out a word”.",
+        "A bear with one eye. Tag: “Riding to the end. Minds the others”.",
+        "An empty tag on a hook. “House key, T.M. Will collect in person”."
+      ],
+      "shifts": {
+        "night": ["Someone has moved the bear closer to the lamp."]
+      }
+    },
+    {
+      "id": "look_panorama",
+      "name": "The windscreen",
+      "lines": [
+        "A cardboard sea instead of a windscreen. Rails, a beach, a lighthouse. Smells of poster paint.",
+        "The gull is bigger than the sailing boat. Signed on the back: “Staś, author of the gull”.",
+        "The cat on the signal post has the face of a duty controller."
+      ],
+      "campaign": [
+        {
+          "after": "m20-cisza",
+          "lines": [
+            "Someone has painted a person with a backpack on the beach. Sitting. Not running anywhere."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look_diorama",
+      "name": "Teo's model",
+      "lines": [
+        "The whole station, scale “by eye”. The cat came out bigger than a carriage.",
+        "Two children on the platform edge, button and wax. Teo glued those down hardest.",
+        "Szron is two centimetres tall and still looks like he's telling you to move along."
+      ],
+      "campaign": [
+        {
+          "after": "m15-kamienna",
+          "lines": [
+            "The footbridge has been glued a second time. You can still smell it.",
+            "By the barrel in the bar stands an empty matchstick stool."
+          ]
+        },
+        {
+          "after": "m20-cisza",
+          "lines": [
+            "A new figure by the gate: coat, backpack, case on a cable. Caption: “our Courier”."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look_rat",
+      "name": "Nit",
+      "lines": [
+        "A rat in welding goggles. Holding a nut, not giving it back.",
+        "Nit sniffs your sleeve. Something in that sleeve is owed to him.",
+        "The scratch behind the ear has been accepted. The nut is still his."
+      ],
+      "shifts": {
+        "night": [
+          "Nit isn't asleep. He's guarding a chair nobody's sitting in."
+        ]
+      }
+    },
+    {
+      "id": "look_fridge",
+      "name": "The coldest rack",
+      "lines": [
+        "Top half: Orbis call archive. Bottom half: pickles.",
+        "A note on the door: “Who ate 192.168.0.4?”",
+        "Hela's pot, signed. The thermometer draws a wave: someone keeps looking in."
+      ]
+    },
+    {
+      "id": "look_ledger",
+      "name": "The exit ledger",
+      "lines": [
+        "Two times next to every name: out and back. Next to some, only one.",
+        "Latest entry: “Courier. Boots wet, mood unchanged”.",
+        "A sum in the margin: 43. Crossed out and done again. Still 43."
+      ],
+      "campaign": [
+        {
+          "after": "m13-kamerton",
+          "lines": [
+            "Margin: 43 minus 13. The thirty is in pencil, so it can be rubbed out."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look_capes",
+      "name": "Wet things",
+      "lines": [
+        "Five rain capes, one of them child-sized. A snail lives in that one's pocket.",
+        "An umbrella marked “borrowed”. From whom, it doesn't say.",
+        "Three pairs of boots drying by size. Somebody has a system."
+      ]
+    },
+    {
+      "id": "look_scores",
+      "name": "The range board",
+      "lines": [
+        "The tags: hammer is Szron, mug is Witek. Nobody has owned up to the rat. The rat is winning.",
+        "The lightning bolt has a note: “leave for the Courier”.",
+        "A glove on a nail. Left hand. Somebody is still wearing the right."
+      ]
+    },
+    {
+      "id": "look_spikes",
+      "name": "Forty-three spikes",
+      "lines": [
+        "A tag on every spike: a name, and the hour somebody stopped waiting on the platform and started waiting here.",
+        "The forty-fourth hole is empty. Someone plugged it with chewing gum so it wouldn't tempt anyone.",
+        "“Adam, platform 2.” The head is worn shiny, like a door handle."
+      ],
+      "campaign": [
+        {
+          "after": "m13-kamerton",
+          "lines": [
+            "Thirteen spikes have been pulled. In the holes stand spent cartridges, and in those, forget-me-nots.",
+            "The thirteen tags lie blank side up. Bogna says that's how you dry laundry, and people."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look_stars",
+      "name": "Map of the sky",
+      "lines": [
+        "Three constellations, twenty light bulbs. Signed: “Iga, wiring and outer space”.",
+        "Instructions down the side: “No staring longer than fifteen minutes. Neck.”",
+        "The Bolt, the Tram, the House. An arrow at the House: “last, because it costs the most bulbs”."
+      ],
+      "campaign": [
+        {
+          "after": "m01-maszty",
+          "lines": [
+            "The first bulb is ticked off. Next to it, a date and a greasy thumbprint."
+          ]
+        },
+        {
+          "after": "m06-odlewnia",
+          "lines": [
+            "The whole Bolt is lit. Iga has added the power draw and three exclamation marks. Happy ones."
+          ]
+        },
+        {
+          "after": "m14-palacz",
+          "lines": [
+            "The Tram is lit down to the last lamp. Teo has corrected it in pencil: “this is a type 102”."
+          ]
+        },
+        {
+          "after": "m20-cisza",
+          "lines": [
+            "Everything is ticked off. At the bottom, a new empty box labelled: “next sky”."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look_skeleton",
+      "name": "Mr. Czesław",
+      "lines": [
+        "A note on the stand: “Mr. Czesław. Model patient, never says a word”.",
+        "The left arm is from the Forge, on trial. Bruno's note: “Czesław reports no issues”.",
+        "He wears the “Next” sign because Zofia doesn't like shouting."
+      ],
+      "shifts": {
+        "night": [
+          "After dark the kids give him a wide berth. Czesław keeps waving."
+        ]
+      }
+    },
+    {
+      "id": "look_thanks",
+      "name": "Payment board",
+      "lines": [
+        "A watch, socks, a string of buttons. At the bottom: “the rest: tomorrow”.",
+        "A note: “5 fingers”. Somebody counted them and signed for it.",
+        "A size thirteen spanner. Zofia's note: “For an appendix. Fair price”.",
+        "A fresh bread roll. Zofia eats it every morning, and every morning there's a new one."
+      ]
+    }
+  ]
+}

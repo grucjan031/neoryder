@@ -36,48 +36,90 @@ const without = (record, fields) =>
   Object.fromEntries(
     Object.entries(record).filter(([key]) => !fields.includes(key)),
   );
-const blocks = hub.blocks.map(({ yaw, ...block }) => ({
-  ...without(block, ['shape', 'interactive']),
-  ...(yaw && {
-    rotation: v(0, yaw, 0),
-    size:
-      Math.abs(Math.cos(yaw)) < 0.001
-        ? v(block.size.z, block.size.y, block.size.x)
-        : block.size,
+/** Wagon Tea jest w czasie obławy zamknięty: ta sama pełna bryła co pozostałe składy. */
+const HOME = { x: [-14, -0.5], y: [-1.3, 2.3], z: [3.1, 5.9] };
+const inHome = ({ position: p, size: s }) =>
+  ['x', 'y', 'z'].every(
+    (a) =>
+      p[a] - s[a] / 2 > HOME[a][0] - 0.01 &&
+      p[a] + s[a] / 2 < HOME[a][1] + 0.01,
+  );
+const homeShell = (() => {
+  const round = (n) => Math.round(n * 1000) / 1000;
+  const span = (a) => round(HOME[a][1] - HOME[a][0]);
+  const mid = (a) => round((HOME[a][0] + HOME[a][1]) / 2);
+  return {
+    size: v(span('x'), span('y'), span('z')),
+    position: v(mid('x'), mid('y'), mid('z')),
+    material: 'metal',
+    visible: false,
+  };
+})();
+const atHome = ({ position: p }) =>
+  p.x > HOME.x[0] && p.x < HOME.x[1] && p.y < 1.9 && p.z > 3.1 && p.z < 5.9;
+const hubDecor = hub.decor.flatMap((piece) =>
+  piece.model === 'kz_home_wagon'
+    ? [{ ...piece, model: 'kz_wagon' }]
+    : atHome(piece) && piece.position.y > -0.5
+      ? []
+      : [piece],
+);
+const blocks = [...hub.blocks.filter((b) => !inHome(b)), homeShell].map(
+  ({ yaw, ...block }) => ({
+    ...without(block, ['shape', 'interactive']),
+    ...(yaw && {
+      rotation: v(0, yaw, 0),
+      size:
+        Math.abs(Math.cos(yaw)) < 0.001
+          ? v(block.size.z, block.size.y, block.size.x)
+          : block.size,
+    }),
+    ...(block.material === 'met_ballast' && { walkable: true }),
   }),
-  ...(block.material === 'met_ballast' && { walkable: true }),
-}));
-const station = { kind: 'box', position: v(0, 3, 0), size: v(100, 24, 80) };
+);
+const station = { kind: 'box', position: v(0, 3, 0), size: v(110, 24, 80) };
 const obj = (id) => ({ kind: 'objective', id });
 const positions = {
-  antresola: floor(-20, -8.5),
-  odnoga: pit(44, -4),
-  lacznosc: floor(14, 20),
-  'skrzynia-1': floor(-12, -4.5),
-  'skrzynia-2': floor(-7.5, -4.5),
-  magazyn: floor(-22, -10),
-  zastawka: floor(-4, -8),
-  szyb: v(-15, 5.5, -11.6),
+  antresola: floor(-6.6, -9.2),
+  odnoga: pit(25.8, 1.4),
+  lacznosc: floor(6.4, 18.4),
+  'skrzynia-1': floor(-43.5, -3.6),
+  'skrzynia-2': floor(-37.6, 1.6),
+  magazyn: floor(18.4, -10.4),
+  zastawka: floor(-2, -8.8),
+  szyb: v(21.6, 5.5, -11.7),
 };
-const spawn = floor(-4, -8);
-const east = [pit(42, 2), pit(36, -2)],
-  west = pit(-40, 2);
+const spawn = floor(-2, -8.8);
+const east = [pit(32.6, 1.6), pit(32.6, -1.4)],
+  west = pit(-20.5, 0);
 const block = (position, size, material) => ({ position, size, material });
-const covers = [];
-for (const x of [-32, -24, -16, -8, 0, 8, 16, 24, 32]) {
-  for (const [z, y] of [
-    [-7.4, 0],
-    [8, 0],
-    [1.8, -1.6],
-  ]) {
-    const model =
-      z > 6 ? 'met_bench_station' : z < 0 ? 'met_sandbag_wall' : 'city_crates';
-    covers.push({
-      ...block(v(x, y + 0.48, z), v(1.65, 0.96, 0.72), 'metal'),
-      model,
-    });
-  }
-}
+/** Miejsca na osłony: krawędzie peronów, środek podłóg i dno kanału. Zajęte przez wystrój odpadają. */
+const spots = [];
+for (const x of [-22, -16, -8.6, -0.4, 8, 16, 24])
+  spots.push(
+    [x, 0, -8.6, 'met_sandbag_wall'],
+    [x, 0, 8.7, 'met_bench_station'],
+  );
+for (const x of [-17, -8, 1, 10, 18])
+  spots.push([x, -1.6, x % 2 ? 1.6 : -1.4, 'city_crates']);
+const SIZE = v(1.65, 0.96, 0.72);
+const overlaps = (x, y, z) =>
+  blocks.some(
+    ({ position: p, size, rotation }) =>
+      !rotation &&
+      Math.abs(p.x - x) < (size.x + SIZE.x) / 2 + 0.35 &&
+      Math.abs(p.z - z) < (size.z + SIZE.z) / 2 + 0.35 &&
+      p.y + size.y / 2 > y + 0.05 &&
+      p.y - size.y / 2 < y + 1.8,
+  );
+const clear = (x, z) =>
+  Object.values(positions).every((p) => Math.hypot(p.x - x, p.z - z) > 2.4);
+const covers = spots
+  .filter(([x, y, z]) => !overlaps(x, y, z) && clear(x, z))
+  .map(([x, y, z, model]) => ({
+    ...block(v(x, y + 0.48, z), SIZE, 'metal'),
+    model,
+  }));
 const encounter = (id, wave, spawnPoints, after, extra = {}) => ({
   id,
   wave,
@@ -94,8 +136,8 @@ const encounters = [
     untilObjective: 'lacznosc',
     hackerTarget: 'lacznosc',
     deployment: {
-      sniper: [v(-6, 5.5, 0)],
-      hacker: [floor(12.6, 13.2), floor(21, 18.5)],
+      sniper: [v(6, 5.5, 1)],
+      hacker: [floor(1.4, 12.3), floor(2.6, 12.6)],
       shielder: [east[1]],
     },
   }),
@@ -123,39 +165,45 @@ const level = {
   type: 'combat',
   ambience: [
     { kind: 'rumble', position: { x: -20, y: 1, z: -8 }, radiusM: 19 },
-    { kind: 'water', position: { x: 44, y: -1, z: -4 }, radiusM: 22 },
-    { kind: 'radio', position: { x: 14, y: 1, z: 20 }, radiusM: 15 },
+    { kind: 'water', position: { x: 30, y: -1, z: 0 }, radiusM: 22 },
+    { kind: 'radio', position: { x: 5, y: 1, z: 18 }, radiusM: 15 },
   ],
   playerSpawn: spawn,
   spawnPoints: east,
   blocks: [...blocks, ...covers],
   lights: [
     ...hub.lights,
-    ...[-36, -18, 0, 18, 36].map((x) => ({
-      position: v(x, 3, 5.4),
+    ...[-22, -11, 0, 11, 22].map((x) => ({
+      position: v(x, 3, 7.6),
       color: '#ffae1a',
       range: 6,
       intensity: 2,
     })),
   ],
   decor: [
-    ...hub.decor.map((piece) => without(piece, ['after', 'until'])),
-    { model: 'city_door', position: floor(-22, -12.6) },
-    { model: 'city_vent_grate', position: v(-15, 7.9, -11.6), scale: 2 },
+    ...hubDecor.map((piece) => without(piece, ['after', 'until'])),
+    // W kryjówce trójnogi obraca `HubTurnstilesView`; tu stoją zablokowane.
+    ...hubDecor
+      .filter(({ model }) => model === 'kz_entry_pedestal')
+      .map(({ position: p }) => ({
+        model: 'kz_entry_rotor',
+        position: v(p.x, 0.423, Math.round((p.z + 0.17) * 1e3) / 1e3),
+      })),
+    { model: 'city_vent_grate', position: v(21.6, 7.9, -12.8), scale: 2 },
   ],
   signs: hub.signs,
   decals: hub.decals,
   setPieces: hub.setPieces.map((piece) => without(piece, ['after', 'until'])),
   ambientFx: [
     ...hub.ambientFx,
-    ...[-40, -38, 38, 40].map((x, i) => ({
+    ...[-22, -18, 27, 29].map((x, i) => ({
       kind: i % 2 ? 'sparks' : 'steam',
-      position: v(x, 1, 2.2),
+      position: v(x, 0.6, 2.2),
       rate: 0.8,
     })),
   ],
   terminalMessage: {
-    position: v(-15, 7.2, -12.8),
+    position: v(21.6, 8.6, -12.7),
     text: 'WYJŚCIE',
     color: '#6dff4a',
     yawDeg: 0,
@@ -168,13 +216,13 @@ const level = {
     objective: 'zastawka',
     // Kulminacja: woda dochodzi pod krawędź peronu; w kryjówce po misji pompy trzymają ją niżej.
     surfaceY: -0.12,
-    position: pit(0, 0),
-    size: { x: 92, z: 12 },
+    position: pit(3, 0),
+    size: { x: 62, z: 12 },
   },
   gates: [
     {
       id: 'krata',
-      block: block(v(-15, 6.7, -12.65), v(1.7, 2.4, 0.15), 'metal'),
+      block: block(v(21.6, 6.7, -12.6), v(1.7, 2.4, 0.15), 'metal'),
       after: obj('zastawka'),
     },
   ],

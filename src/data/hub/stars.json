@@ -1,0 +1,152 @@
+{
+  "constellations": [
+    {
+      "id": "bolt",
+      "color": "#ffae1a",
+      "stars": [
+        {
+          "mission": "m01-maszty",
+          "x": -21.4,
+          "z": -5.2
+        },
+        {
+          "mission": "m02-punkt-kontrolny",
+          "x": -19.2,
+          "z": 0.5
+        },
+        {
+          "mission": "m03-list-przewozowy",
+          "x": -17.6,
+          "z": -0.7
+        },
+        {
+          "mission": "m04-ladunek-klasy-k",
+          "x": -14.6,
+          "z": 5.4
+        },
+        {
+          "mission": "m05-adiutant",
+          "x": -16.6,
+          "z": 0.2
+        },
+        {
+          "mission": "m06-odlewnia",
+          "x": -18.3,
+          "z": 1.3
+        }
+      ],
+      "edges": [
+        [0, 1],
+        [1, 5],
+        [5, 3],
+        [3, 4],
+        [4, 2],
+        [2, 0]
+      ]
+    },
+    {
+      "id": "tram",
+      "color": "#3d7bff",
+      "stars": [
+        {
+          "mission": "m07-nocny-dyzur",
+          "x": -9.6,
+          "z": 2.6
+        },
+        {
+          "mission": "m08-kwarantanna",
+          "x": -9.6,
+          "z": -2.4
+        },
+        {
+          "mission": "m09-brat",
+          "x": -6.4,
+          "z": -5.4
+        },
+        {
+          "mission": "m10-archiwum",
+          "x": -1.6,
+          "z": -2.4
+        },
+        {
+          "mission": "m11-nadajnik",
+          "x": -1.6,
+          "z": 2.6
+        },
+        {
+          "mission": "m12-sluza",
+          "x": -3.6,
+          "z": 4.8
+        },
+        {
+          "mission": "m13-kamerton",
+          "x": -7.6,
+          "z": 4.8
+        },
+        {
+          "mission": "m14-palacz",
+          "x": 0.6,
+          "z": 1.2
+        }
+      ],
+      "edges": [
+        [0, 1],
+        [1, 3],
+        [3, 4],
+        [4, 0],
+        [2, 1],
+        [2, 3],
+        [0, 6],
+        [4, 5],
+        [4, 7],
+        [3, 7]
+      ]
+    },
+    {
+      "id": "home",
+      "color": "#fff1d6",
+      "stars": [
+        {
+          "mission": "m15-kamienna",
+          "x": 6.2,
+          "z": 4.6
+        },
+        {
+          "mission": "m16-sala-monitorow",
+          "x": 6.2,
+          "z": -0.8
+        },
+        {
+          "mission": "m17-przerwa-w-dostawie",
+          "x": 9.2,
+          "z": -5.2
+        },
+        {
+          "mission": "m18-strojenie",
+          "x": 12.2,
+          "z": -0.8
+        },
+        {
+          "mission": "m19-pion",
+          "x": 12.2,
+          "z": 4.6
+        },
+        {
+          "mission": "m20-cisza",
+          "x": 9.2,
+          "z": 2.2
+        }
+      ],
+      "edges": [
+        [0, 1],
+        [1, 2],
+        [2, 3],
+        [3, 4],
+        [4, 0],
+        [1, 3],
+        [5, 0],
+        [5, 4]
+      ]
+    }
+  ]
+}

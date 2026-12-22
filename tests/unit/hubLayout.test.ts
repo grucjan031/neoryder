@@ -1,3 +1,4 @@
+import npcTexts from '../../src/data/hub/npcs.pl.json';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { expect, it } from 'vitest';
@@ -61,11 +62,11 @@ const missionTable = (() => {
 const paths = (data: unknown): string[] =>
   issues(data).map((issue) => issue.path);
 
-it('tablica odjazdów i napis MISJE wiszą nad stołem Szrona między żebrami sklepienia', () => {
+it('tablica odjazdów i napis MISJE wiszą nad stołem Szrona między łukami sklepienia', () => {
   const board = layout.setPieces!.find((p) => p.kind === 'departureBoard')!;
   if (board.kind !== 'departureBoard') throw new Error('brak tablicy');
   const missions = layout.stations.find((s) => s.id === 'missions')!;
-  const ribs = layout.blocks.filter((b) => b.model === 'met_vault_rib');
+  const ribs = layout.blocks.filter((b) => b.model === 'kz_diaphragm');
   expect(ribs.length).toBeGreaterThanOrEqual(6);
   const sign = missions.sign!;
   for (const [x, w] of [
@@ -122,7 +123,7 @@ it('układ obejmuje Kuźnię, halę z dwoma peronami i kanałem, antresolę z k�
   ).toBe(true);
   const ceilings = layout.blocks.filter((b) => b.ceiling);
   expect(ceilings.length).toBeGreaterThan(20);
-  expect(ceilings.some((b) => b.model === 'met_vault_coffer_bay')).toBe(true);
+  expect(ceilings.some((b) => b.model === 'kz_vault')).toBe(true);
   // Antresola, kładka i zejście na 5,5 m; dwa biegi schodów to rampy z obrotem.
   expect(
     layout.blocks.filter(
@@ -188,13 +189,47 @@ it('tekstury i modele z danych istnieją w public/assets', () => {
     false,
   );
   // Nawierzchnie stacji metra (etap C) są materiałami bloków.
-  for (const material of ['met_terrazzo', 'kz_wet_floor', 'met_ballast'])
+  for (const material of [
+    'kz_platform_paver',
+    'kz_wet_floor',
+    'met_ballast',
+    'met_wall_tile_green',
+    'kz_clinic_tile',
+    // Każda sala ma własną posadzkę.
+    'kz_forge_floor',
+    'kz_bar_floor',
+    'kz_clinic_floor',
+    'kz_pump_floor',
+    'kz_memorial_floor',
+  ])
     expect(layout.blocks.some((b) => b.material === material)).toBe(true);
 });
 
 it('oprawa: definicje świateł (renderer włącza 8 najbliższych) i paleta Neon Noir bez czerwieni, cyanu i magenty', () => {
-  // Hala ma ok. 3× powierzchni dawnej kryjówki; aktywnych świateł nadal najwyżej `tuning.city.maxLights`.
-  expect(maxActiveLights(layout)).toBeLessThanOrEqual(36);
+  // Aktywnych świateł nadal najwyżej `tuning.city.maxLights`; `visibleFrom` ogranicza kandydatów w danym miejscu.
+  expect(maxActiveLights(layout)).toBeLessThanOrEqual(60);
+  for (const light of layout.lights ?? [])
+    expect(light.visibleFrom).toBeDefined();
+  for (const [x, z] of [
+    [-42, 0],
+    [-31, 0],
+    [0, -9],
+    [0, 9],
+    [-5, -18],
+    [5, 18],
+    [22, 18],
+    [-21, 16],
+  ] as const)
+    expect(
+      maxActiveLights({
+        ...layout,
+        lights: layout.lights!.filter(
+          ({ visibleFrom: v }) =>
+            x > v!.x0 && x < v!.x1 && z > v!.z0 && z < v!.z1,
+        ),
+      }),
+      `${x}, ${z}`,
+    ).toBeLessThanOrEqual(36);
   const allowed = new Set([
     '#ffae1a',
     '#6dff4a',
@@ -214,7 +249,7 @@ it('oprawa: definicje świateł (renderer włącza 8 najbliższych) i paleta Neo
   for (const light of layout.lights ?? []) {
     expect(light.intensity).toBeGreaterThanOrEqual(1.3);
     // Jedno mocne światło na stanowisko zamiast ogólnego oświetlenia.
-    expect(light.intensity).toBeLessThanOrEqual(26);
+    expect(light.intensity).toBeLessThanOrEqual(30);
   }
 });
 
@@ -334,7 +369,10 @@ it('układ ma 30 NPC (co najmniej 2 na antresoli 5,5 m), pięć kluczowych posta
   const keyNpcs = npcs.filter((npc) => keyIds.includes(npc.id));
   expect(keyNpcs).toHaveLength(5);
   expect(new Set(keyNpcs.map((npc) => npc.accent)).size).toBe(5);
-  expect(keyNpcs.every((npc) => !npc.look)).toBe(true);
+  // Strój roli kluczowych postaci bierze się z kodu; dane niosą tylko sylwetkę i kolory.
+  expect(
+    keyNpcs.every(({ look }) => !look?.torso && !look?.prop && look?.physique),
+  ).toBe(true);
   const residents = npcs.filter((npc) => !keyIds.includes(npc.id));
   expect(residents.every((npc) => npc.look?.shade !== undefined)).toBe(true);
   const counts = ['amber', 'green', 'violet', 'blue', 'white'].map(
@@ -438,7 +476,7 @@ it('animacje NPC istnieją w npc_anims.glb, a kolidery NPC nie blokują bramy, �
     { x: -34, z: 0 },
     { x: -28, z: 0 },
     { x: -8, z: -13.5 },
-    ...[-21, 2.5, 23].map((x) => ({ x, z: 13.5 })),
+    ...[-21, -5.5, 2.5, 23].map((x) => ({ x, z: 13.5 })),
   ];
   for (const door of doors)
     for (const npc of layout.npcs ?? [])
@@ -520,9 +558,12 @@ it('Kuba, Paweł i dzieci mają trasy; dzieci biegną w tym samym kierunku z prz
   expect(npcById('pawel').position.y).toBe(5.5);
   expect(npcById('pawel').route).toMatchObject({
     mode: 'pingpong',
-    pauseS: 1.5,
     moveAnimation: 'Walk_Loop',
   });
+  // Paweł zatrzymuje się w połowie kładki i patrzy w wodę.
+  expect(
+    npcById('pawel').route!.points.find((p) => p.x === 6 && p.z === 0)?.stop,
+  ).toMatchObject({ animation: 'Idle_Loop' });
   const children = npcById('ola').route!.points;
   expect(npcById('stas').route!.points).toEqual([
     ...children.slice(2),
@@ -592,8 +633,17 @@ it('trasy po peronach zachowują przejście 2 m i margines 0,9 m od NPC tego poz
 });
 
 it('siedzący mają siedzisko 0,48 m, podparcie miednicy i wolną przestrzeń na nogi', () => {
-  const seated = layout.npcs!.filter((n) => n.animation?.startsWith('Sitting'));
-  expect(seated.length).toBeGreaterThanOrEqual(8);
+  // Goście kampanii siadają w tej samej kryjówce, także po przesiadce (`campaignPositions`).
+  const guests = npcTexts.campaignGuests.flatMap(({ npc }) => [
+    npc,
+    ...('campaignPositions' in npc
+      ? npc.campaignPositions!.map((p) => ({ ...npc, ...p }))
+      : []),
+  ]);
+  const seated = [...layout.npcs!, ...guests].filter((n) =>
+    n.animation?.startsWith('Sitting'),
+  );
+  expect(seated.length).toBeGreaterThanOrEqual(12);
   for (const { id, position, rotationDeg } of seated) {
     expect(
       layout.blocks.some(

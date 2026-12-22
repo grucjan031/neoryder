@@ -13,6 +13,9 @@ import { CityTextures, disposeCityGroup } from './resources';
 import { batchStaticDecals } from '../staticBatch';
 import type { TextureLoad } from './resources';
 
+/** Przed wodą, szkłem i poświatami, które mogą stać między naklejką a kamerą. */
+const GROUNDED_RENDER_ORDER = -1;
+
 export class DecalRenderer {
   readonly root = new Group();
   private readonly textures: CityTextures;
@@ -25,10 +28,12 @@ export class DecalRenderer {
       MeshBasicMaterial | MeshLambertMaterial
     >();
     const decals: Mesh[] = [];
+    const grounded = new Set<Mesh>();
     for (const def of defs) {
       // Wspólna płaszczyzna zachowuje kolejność głębi rozłącznych naklejek.
-      const plane =
-        def.surface === 'floor'
+      const plane = def.grounded
+        ? 'grounded'
+        : def.surface === 'floor'
           ? [def.position.y]
           : [
               def.yaw,
@@ -55,6 +60,8 @@ export class DecalRenderer {
           polygonOffsetFactor: -1,
           polygonOffsetUnits: -1,
           side: DoubleSide,
+          // Płaska naklejka nie ma tyłu do osobnego przebiegu.
+          forceSinglePass: true,
         };
         const shared = def.lit
           ? new MeshLambertMaterial(params)
@@ -89,10 +96,14 @@ export class DecalRenderer {
         mesh.position.z += Math.cos(def.yaw) * tuning.city.surfaceOffsetM;
       }
       mesh.userData.noOutline = true;
+      if (def.grounded) {
+        mesh.renderOrder = GROUNDED_RENDER_ORDER;
+        grounded.add(mesh);
+      }
       this.root.add(mesh);
       decals.push(mesh);
     }
-    batchStaticDecals(this.root, decals);
+    batchStaticDecals(this.root, decals, grounded);
   }
   update(dtWorldS: number, dtRealS: number, camera: Camera): void {
     void dtWorldS;

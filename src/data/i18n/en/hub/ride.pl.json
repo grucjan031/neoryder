@@ -1,0 +1,58 @@
+{
+  "speaker": "Teo on the speaker",
+  "depart": [
+    "Please stand clear of the doors. I forget which ones close.",
+    "Departing on the Tuesday timetable. Today is some day or other too.",
+    "Last service of the night. Yesterday's was the last one as well."
+  ],
+  "stops": [
+    {
+      "id": "rondo",
+      "text": "Rondo Zachód. Water on the left, water on the right. Alight at your own risk."
+    },
+    {
+      "id": "zajezdnia",
+      "text": "The Depot. I left a sandwich here, the last Thursday before they closed. Please don't look for it."
+    },
+    {
+      "id": "maszty",
+      "after": "m01-maszty",
+      "text": "Masts. Lights out. Passengers are kindly asked to dream normally."
+    },
+    {
+      "id": "odlewnia",
+      "after": "m06-odlewnia",
+      "text": "The Foundry. Closed. Complaints are handled by the Courier, in person."
+    },
+    {
+      "id": "sluza",
+      "after": "m12-sluza",
+      "text": "The Airlock. Three wings, one door. Please don't all crowd the middle one."
+    },
+    {
+      "id": "taras",
+      "after": "m13-kamerton",
+      "text": "The Terrace. Twelve people boarded here without a ticket. I didn't write a single fine."
+    },
+    {
+      "id": "magazyn",
+      "after": "m15-kamienna",
+      "text": "Warehouse nine. We're running straight through. Better for everyone."
+    },
+    {
+      "id": "bulwar",
+      "after": "m18-strojenie",
+      "text": "The Boulevard. Dark from end to end. Pretty, isn't it? First time in years you can see the river."
+    },
+    {
+      "id": "cisza",
+      "after": "m20-cisza",
+      "text": "The Tower. Plenty of people get on here not knowing where to. We'll make room."
+    }
+  ],
+  "terminus": [
+    "Kamienna. Terminus. Whatever you left on board already has a tag on it.",
+    "Kamienna. Terminus. Thank you for travelling with me. I've waited twenty years to say it.",
+    "Kamienna. Terminus. Everybody off, I have to mop the floor."
+  ]
+}

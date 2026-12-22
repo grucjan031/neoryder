@@ -18,6 +18,9 @@ interface Conversation {
   plays: number;
 }
 
+/** Rozmowa o ostatniej misji (ma `until`) znika po następnej, więc idzie przed codziennymi. */
+const topical = ({ def }: Conversation): boolean => def.until !== undefined;
+
 /** Deterministyczny zegar rozmów. Pozycje uczestników są referencjami do stanu symulacji. */
 export class HubChatter {
   private readonly conversations: Conversation[];
@@ -130,6 +133,22 @@ export class HubChatter {
     );
   }
 
+  /** Uczestnicy z trasami bywają daleko od siebie; rozmowa czeka, aż się spotkają. */
+  private gathered(entry: Conversation): boolean {
+    const limit = this.tuning.chatterSpreadM;
+    return entry.positions.every((a, i) =>
+      entry.positions
+        .slice(i + 1)
+        .every((b) => Math.hypot(a.x - b.x, a.z - b.z) <= limit),
+    );
+  }
+
+  /** Uczestnik trwającej rozmowy co najmniej dwóch osób przystaje na trasie do jej końca. */
+  holds(npcId: string): boolean {
+    const npcs = this.active?.def.npcs;
+    return npcs !== undefined && npcs.length > 1 && npcs.includes(npcId);
+  }
+
   private distance(entry: Conversation, player: Vec3): number {
     let x = 0,
       z = 0;
@@ -174,7 +193,7 @@ export class HubChatter {
       return;
     }
     if (!this.active) {
-      // W zasięgu wygrywa rozmowa słyszana najrzadziej, przy remisie najbliższa —
+      // W zasięgu wygrywa rozmowa słyszana najrzadziej, przy remisie ta o ostatniej misji, dalej najbliższa —
       // ta sama grupa NPC nie powtarza jednej wymiany, dopóki ma inne.
       let nearest: Conversation | null = null;
       let nearestDistance = Infinity;
@@ -183,10 +202,14 @@ export class HubChatter {
         const distance = this.distance(entry, player);
         if (distance > (entry.def.radiusM ?? this.tuning.chatterRadiusM))
           continue;
+        if (!this.gathered(entry)) continue;
         if (
           !nearest ||
           entry.plays < nearest.plays ||
-          (entry.plays === nearest.plays && distance < nearestDistance)
+          (entry.plays === nearest.plays &&
+            (topical(entry) === topical(nearest)
+              ? distance < nearestDistance
+              : topical(entry)))
         ) {
           nearest = entry;
           nearestDistance = distance;

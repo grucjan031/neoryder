@@ -179,12 +179,12 @@ it('rekwizyt za wysoką ścianą nie reaguje na E, a przez przejście w ścianie
 
 it('Węgielka można pogłaskać po podejściu na 2,1 m w poziomie (zasięg XZ, nie 3D od oka)', async () => {
   const { scene, commands } = await setup();
-  // Kot zaczyna na peronie 2 (−20; 9,8); gracz stoi 2,1 m od niego w poziomie.
-  commands.execute('hub tp -22.1 9.8');
+  // Kot zaczyna na peronie 2 (−18,6; 9,8); gracz stoi 2,1 m od niego w poziomie.
+  commands.execute('hub tp -20.7 9.8');
   commands.execute('hub look cat');
   scene.step(SIM_DT, idle);
   expect(scene.query('hubTarget')).toMatchObject({ kind: 'cat' });
-  commands.execute('hub tp -20 12.8');
+  commands.execute('hub tp -18.6 12.4');
   commands.execute('hub look cat');
   scene.step(SIM_DT, idle);
   expect(scene.query('hubTarget')).toBeNull();
@@ -199,7 +199,7 @@ it('E przy Węgielku uruchamia ujęcie, kładzie kota i raz emituje miauknięcie
   const meow = vi.fn();
   bus.on('hub_fauna_sound', meow);
   expect(three.getObjectByName('hub-cat-pet-hand')).toBeUndefined();
-  commands.execute('hub tp -20 10.8');
+  commands.execute('hub tp -18.6 8.8');
   expect(commands.execute('hub look cat')).toBe('Patrzysz na: cat');
   scene.step(SIM_DT, interact);
   scene.render(1);
@@ -210,7 +210,7 @@ it('E przy Węgielku uruchamia ujęcie, kładzie kota i raz emituje miauknięcie
   expect(scene.query('hubFauna')).toMatchObject({ cat: { state: 'lie' } });
   expect(meow).toHaveBeenCalledExactlyOnceWith({
     kind: 'meow',
-    point: { x: -20, y: 0, z: 9.8 },
+    point: { x: -18.6, y: 0, z: 9.8 },
   });
   for (let i = 0; i < 20; i++) scene.step(SIM_DT, holdInteract);
   scene.render(1);
@@ -228,7 +228,7 @@ it('rekwizyty działają przez E, debug i atak; przytrzymane E i cooldown nie po
   const { scene, commands, bus } = await setup();
   const used: string[] = [];
   bus.on('hub_prop_used', ({ prop }) => used.push(prop));
-  commands.execute('hub tp -11.9 -20.4');
+  commands.execute('hub tp -11.4 -15.2');
   commands.execute('hub look jukebox');
   scene.step(SIM_DT, interact);
   expect(used).toEqual(['jukebox']);
@@ -642,7 +642,11 @@ it('fixture życia: ruch działa bez renderu/DOM, rozmowy emitują zdarzenia, de
     npc: 'kid',
   });
   expect(lines).toEqual(['kid']);
+  // Rozmówcy przystają na trasie i ruszają dalej, gdy skończą.
+  const held = npcSpot(scene, 'kid').x;
   for (let i = 0; i < 30; i++) scene.step(SIM_DT, idle);
+  expect(npcSpot(scene, 'kid').x).toBe(held);
+  for (let i = 0; i < 400; i++) scene.step(SIM_DT, idle);
   expect(npcSpot(scene, 'kid').x).toBeGreaterThan(0.4);
   const beforeRender = npcSpot(scene, 'kid').x;
   for (let i = 0; i < 10; i++) scene.render(0.5, SIM_DT);
@@ -1008,7 +1012,7 @@ const look = (scene: HubScene) =>
 
 async function atSeat(params = '', options: HubSceneOptions = {}) {
   const env = await setup(params, options);
-  env.commands.execute('hub tp -11.7 -17.35');
+  env.commands.execute('hub tp -9.9 -21.8');
   env.commands.execute(`hub look ${SEAT_ID}`);
   env.scene.step(SIM_DT, idle);
   return env;
@@ -1122,7 +1126,7 @@ it('hub dip: zdarzenie, hubPower i komentarz najbliższego mieszkańca po powroc
   const dips: number[] = [];
   bus.on('hub_power_dip', ({ durationS }) => dips.push(durationS));
   expect(scene.query('hubPower')).toMatchObject({ level: 1, active: false });
-  commands.execute('hub tp 10 5');
+  commands.execute('hub tp 16 -1.5');
   for (let i = 0; i < 60 * 20; i++) scene.step(SIM_DT, idle);
   expect(scene.query('hubChatter')).toBeNull();
   expect(commands.execute('hub dip extra')).toContain('Użycie');
@@ -1132,7 +1136,7 @@ it('hub dip: zdarzenie, hubPower i komentarz najbliższego mieszkańca po powroc
   for (let i = 0; i < 60 * 3; i++) scene.step(SIM_DT, idle);
   expect(scene.query('hubPower')).toMatchObject({ level: 1, active: false });
   expect(scene.query('hubChatter')).toMatchObject({
-    conversation: 'power_dip',
+    conversation: 'powerDip',
   });
 });
 
@@ -1161,7 +1165,10 @@ it('ruch, animacja i kinematyczny walec NPC pozostają na galerii nad graczem', 
   });
   const { scene, three, commands } = await setup(
     '',
-    { layout: loadHubLayout(layout), npcTexts: lifeTexts() },
+    {
+      layout: loadHubLayout(layout),
+      npcTexts: { ...lifeTexts(), conversations: [] },
+    },
     new PerspectiveCamera(),
   );
   commands.execute('hub tp 1 0');
@@ -1180,4 +1187,22 @@ it('ruch, animacja i kinematyczny walec NPC pozostają na galerii nad graczem', 
       expect.objectContaining({ id: 'kid', y: 5.5, clip: 'Walk_Loop' }),
     ]),
   );
+});
+
+it('z kanału wychodzi się pieszo obydwoma zejściami do wody', async () => {
+  const { scene, commands } = await setup();
+  const walk: InputSnapshot = { ...idle, held: new Set(['moveForward']) };
+  // Wschodnie zejście ma stopę na wschodzie (marsz na zachód), zachodnie odwrotnie; oba kończą się na peronie.
+  for (const [x, z, yaw, edge] of [
+    [28.2, -5.2, 90, 23.6],
+    [-15.6, 5.2, 90, -20.2],
+  ] as const) {
+    commands.execute(`hub tp ${x} ${z} ${yaw} 0 -1.6`);
+    for (let i = 0; i < 30; i++) scene.step(SIM_DT, idle);
+    expect(position(scene).y).toBeLessThan(-0.5);
+    for (let i = 0; i < 300 && position(scene).x > edge; i++)
+      scene.step(SIM_DT, walk);
+    expect(position(scene).x).toBeLessThanOrEqual(edge);
+    expect(position(scene).y).toBeGreaterThan(-0.15);
+  }
 });

@@ -77,7 +77,7 @@ it('okładziny kryjówki są jednostronne i zwrócone od ściany do wnętrza', (
     expect(material.side).toBe(FrontSide);
     expect(material.depthTest).toBe(true);
   });
-  expect(meshes).toBeGreaterThan(0);
+  expect(meshes > 0).toBe(panels.length > 0);
   for (const panel of panels) {
     const nx = Math.sin(panel.yaw);
     const nz = Math.cos(panel.yaw);
@@ -192,14 +192,19 @@ it('poświaty glow: addytywne, bez zapisu głębi, barwa z palety ADR 0006 × ja
   ).toThrow();
   const decor = new HubDecor([panel], [], [], tuning.hub);
   let material: MeshBasicMaterial | undefined;
+  let green = NaN;
   decor.root.traverse((object) => {
-    if (object instanceof Mesh) material = object.material as MeshBasicMaterial;
+    if (!(object instanceof Mesh)) return;
+    material = object.material as MeshBasicMaterial;
+    green = object.geometry.getAttribute('color').getY(0);
   });
+  // Barwa w wierzchołkach: poświaty jednego kształtu dzielą materiał i scalają się.
+  expect(material!.vertexColors).toBe(true);
   expect(material!.blending).toBe(AdditiveBlending);
   expect(material!.depthWrite).toBe(false);
   expect(material!.side).toBe(FrontSide);
   const expected = panel.glow! * tuning.hub.glowStrength;
-  expect(material!.color.g).toBeCloseTo(
+  expect(green).toBeCloseTo(
     new MeshBasicMaterial({ color: panel.tint }).color.g * expected,
     5,
   );

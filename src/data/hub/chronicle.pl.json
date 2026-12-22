@@ -1,0 +1,292 @@
+{
+  "ui": {
+    "title": "Kronika",
+    "label": "Czytaj kronikę",
+    "labelNew": "Czytaj kronikę (nowy wpis)",
+    "prev": "Poprzednia kartka",
+    "next": "Następna kartka",
+    "close": "Odłóż",
+    "keys": "← → kartki · Esc odłóż",
+    "pageOf": "Kartki {a}–{b} z {total}",
+    "blank": "Czysta strona"
+  },
+  "entries": [
+    {
+      "id": "start",
+      "hand": "tomasz",
+      "sketch": "notebook",
+      "title": "Zeszyt czwarty",
+      "text": "Pierwsze trzy zamokły w powodzi, leżą na dole pulpitu. Da się czytać co drugą stronę. Piszę, kto przyszedł, co przyniósł i czego zabrakło. Proszę nie wyrywać kartek na rozpałkę.",
+      "signature": "Tomasz",
+      "notes": [
+        {
+          "hand": "kaja",
+          "text": "To było raz."
+        }
+      ]
+    },
+    {
+      "id": "m01",
+      "after": "m01-maszty",
+      "hand": "tomasz",
+      "sketch": "masts",
+      "title": "Maszty",
+      "text": "Trzy maszty mniej nad Niecką. Prowadziłem przez radio, bo znam tam każdy zaułek. Kurier skręca, zanim skończę mówić. Mira pyta, czy wróciły torby po ładunkach. Wróciła jedna.",
+      "signature": "Tomasz",
+      "notes": [
+        {
+          "hand": "szron",
+          "after": "m14-palacz",
+          "text": "Prowadził dobrze. Sprawdziłem każdy skręt."
+        }
+      ]
+    },
+    {
+      "id": "m02",
+      "after": "m02-punkt-kontrolny",
+      "hand": "tomasz",
+      "sketch": "container",
+      "title": "Punkt kontrolny",
+      "text": "Trzy kontenery na bocznicy otwarte. Nadia zjadła dwie miski, pożyczyła latarkę i wróciła na Bulwar, bo stamtąd lepiej widać. Latarki nie ma do dziś.",
+      "signature": "Tomasz"
+    },
+    {
+      "id": "m03",
+      "after": "m03-list-przewozowy",
+      "hand": "tomasz",
+      "sketch": "letter",
+      "title": "List przewozowy",
+      "text": "Bajt czytał listy przewozowe na głos przy kolacji. Co tydzień jeden kontener chłodniczy, klasa K, na Taras. Przy trzecim liście Hela zabrała mu miskę i nikt już nie jadł.",
+      "signature": "Tomasz"
+    },
+    {
+      "id": "m04",
+      "after": "m04-ladunek-klasy-k",
+      "hand": "tomasz",
+      "sketch": "clock",
+      "title": "Ładunek klasy K",
+      "text": "W kontenerze była kobieta. Zapytała, która godzina. Teo podał z sekundami. Śpi u doktor Wolan, pod moim kocem, tym w kratę.",
+      "signature": "Tomasz",
+      "notes": [
+        {
+          "hand": "ida",
+          "after": "m08-kwarantanna",
+          "text": "Koc oddam. Jeszcze nie teraz."
+        }
+      ]
+    },
+    {
+      "id": "m05",
+      "after": "m05-adiutant",
+      "hand": "tomasz",
+      "sketch": "shoe",
+      "title": "Adiutant",
+      "text": "Kurier wraca z dachów z kartą i bez lewej podeszwy. W Hutach mówili ludziom, że Szron utonął. Poszedłem sprawdzić. Siedzi przy tablicy, suchy.",
+      "signature": "Tomasz"
+    },
+    {
+      "id": "m06",
+      "after": "m06-odlewnia",
+      "hand": "tomasz",
+      "sketch": "folder",
+      "title": "Odlewnia",
+      "text": "Brandt nie żyje. Szron słuchał przez radio do końca, potem układał haczyki według długości. Na serwerze jest folder, którego Bajt nie umie otworzyć. Nazywa się „Palacz”. Kazałem mu się wyspać.",
+      "signature": "Tomasz",
+      "notes": [
+        {
+          "hand": "bajt",
+          "after": "m14-palacz",
+          "text": "Nie wyspałem się. Szkoda, że nie bardziej."
+        }
+      ]
+    },
+    {
+      "id": "m07",
+      "after": "m07-nocny-dyzur",
+      "hand": "tomasz",
+      "sketch": "paper",
+      "title": "Nocny dyżur",
+      "text": "Rejestr z przychodni. Na jedenastej stronie jest Tymon, podpis własny. Mira przeczytała, złożyła kartkę na cztery i włączyła tokarkę. Do rana nic na niej nie leżało.",
+      "signature": "Tomasz"
+    },
+    {
+      "id": "m08",
+      "after": "m08-kwarantanna",
+      "hand": "tomasz",
+      "sketch": "sofa",
+      "title": "Kwarantanna",
+      "text": "Ida wstała i trafiła do wyjścia, choć nikt jej nie pokazał. Ludzie z bloku za estakadą śpią na antresoli, dzieci na sofie. Posiedzę przy beczce. I tak nie śpię.",
+      "signature": "Tomasz"
+    },
+    {
+      "id": "m09",
+      "after": "m09-brat",
+      "hand": "tomasz",
+      "sketch": "padlock",
+      "title": "Brat",
+      "text": "Tymon jest w magazynie pod kluczem. Mira zaniosła mu kolację i siedziała za drzwiami, aż skończył. Wiedział, że tam siedzi. Jadł bardzo wolno.",
+      "signature": "Tomasz",
+      "notes": [
+        {
+          "hand": "mira",
+          "after": "m18-strojenie",
+          "text": "Wiedziałam, że wie."
+        }
+      ]
+    },
+    {
+      "id": "m10",
+      "after": "m10-archiwum",
+      "hand": "tomasz",
+      "sketch": "cups",
+      "title": "Archiwum",
+      "text": "Protokół kamertonów napisała doktor Wolan. Szron zamknął się z nią na czterdzieści minut. Została. Zaniosłem jej herbatę i nie wiedziałem, co powiedzieć, więc powiedziałem, że gorąca.",
+      "signature": "Tomasz",
+      "notes": [
+        {
+          "hand": "wolan",
+          "after": "m14-palacz",
+          "text": "Dwie łyżeczki cukru. Nie słodzę. Wypiłam całą."
+        }
+      ]
+    },
+    {
+      "id": "m11",
+      "after": "m11-nadajnik",
+      "hand": "tomasz",
+      "sketch": "speaker",
+      "title": "Nadajnik",
+      "text": "Pół godziny szło nasze nagranie. Potem na tych samych ekranach byliśmy zamachowcami. Lena puściła walc i trzy razy powiedziała „dobranoc”, bo nie wiedziała, czy ktoś jeszcze słucha.",
+      "signature": "Tomasz"
+    },
+    {
+      "id": "m12",
+      "after": "m12-sluza",
+      "hand": "tomasz",
+      "sketch": "coat",
+      "title": "Śluza",
+      "text": "Kurier wraca i pachnie szpitalem na cały peron. Łucja zabrała kurtkę do prania, zanim ktoś się odezwał. Doktor Wolan nie pomyliła ani jednej grodzi. Potem długo myła ręce.",
+      "signature": "Tomasz"
+    },
+    {
+      "id": "m13",
+      "after": "m13-kamerton",
+      "hand": "tomasz",
+      "sketch": "tally",
+      "title": "Kamerton",
+      "text": "Dwanaście osób na noszach, cztery na własnych nogach. Trzy zmarły przy odłączaniu, doktor Wolan podała mi imiona i wkleiłem je z tyłu. Zabrakło kubków. Piją na zmiany i nikt się nie spieszy.",
+      "signature": "Tomasz"
+    },
+    {
+      "id": "m14",
+      "after": "m14-palacz",
+      "hand": "tomasz",
+      "sketch": "coldbarrel",
+      "text": "Zapytali, więc powiedziałem. Dziewięć lat, co drugi czwartek. Nazwiska ludzi, których nie znałem, za to, że nikt tu nie schodzi. Drewno jest pod schodami, suche po lewej. Uszczelka przy trzeciej pompie do wymiany. Zeszyt zostawiam.",
+      "signature": "Tomasz",
+      "notes": [
+        {
+          "hand": "iga",
+          "after": "m15-kamienna",
+          "text": "Uszczelka wymieniona."
+        }
+      ]
+    },
+    {
+      "id": "m15",
+      "after": "m15-kamienna",
+      "hand": "wiesia",
+      "sketch": "valve",
+      "title": "Kamienna",
+      "text": "Zeszyt leżał mokry, wysuszyłam. Pisze Wiesia. Nikt mnie nie prosił. 2:54 weszli tunelem. 4:41 Tomasz przy zastawce. 4:43 woda. Dwoje zostało przy poligonie, dwoje nie dobiegło do szybu. Imiona są na ścianie, przy świeczkach. Tymona zabrali.",
+      "signature": "Wiesia",
+      "notes": [
+        {
+          "hand": "szron",
+          "after": "m15-kamienna",
+          "text": "Prosimy pisać dalej."
+        }
+      ]
+    },
+    {
+      "id": "m16",
+      "after": "m16-sala-monitorow",
+      "hand": "bajt",
+      "sketch": "chair",
+      "title": "Sala monitorów",
+      "text": "Wiesia mówi, że mam to napisać ja, bo tam byłem. OK. Moje stare krzesło dalej skrzypi w lewo. Mamy plany Masztu i datę. Mam też długopis z Orbisu, tym piszę. Kiepski jest.",
+      "signature": "Bajt",
+      "notes": [
+        {
+          "hand": "wiesia",
+          "after": "m16-sala-monitorow",
+          "text": "Wejście 22:08, powrót 4:20. Reszta się zgadza."
+        }
+      ]
+    },
+    {
+      "id": "m17",
+      "after": "m17-przerwa-w-dostawie",
+      "hand": "iga",
+      "sketch": "bulbs",
+      "title": "Przerwa w dostawie",
+      "text": "Trzy podstacje jednej nocy. Dół miasta zgasł i pierwszy raz było słychać, jak cicho chodzą moje pompy. Mira nosiła ze mną akumulatory. Oddała cztery przekaźniki. Nie pytałam, skąd je ma.",
+      "signature": "Iga"
+    },
+    {
+      "id": "m18",
+      "after": "m18-strojenie",
+      "hand": "mira",
+      "sketch": "lockparts",
+      "title": "Strojenie",
+      "text": "Tymon śpi u mnie w warsztacie. Zamek z magazynu rozebrałam na części. Sprężyna się przyda.",
+      "signature": "Mira",
+      "notes": [
+        {
+          "hand": "hela",
+          "after": "m18-strojenie",
+          "text": "Zjadł trzy miski. Rzepy!"
+        }
+      ]
+    },
+    {
+      "id": "m19",
+      "after": "m19-pion",
+      "hand": "ida",
+      "sketch": "hand",
+      "title": "Pion",
+      "text": "Trzymałam hamulec windy. Teo mówi, że cztery minuty jedenaście. Potem nie mogłam otworzyć dłoni i Zofia wkładała mi w nią łyżkę, coraz grubszą. Winda dojechała.",
+      "signature": "Ida"
+    },
+    {
+      "id": "m20",
+      "after": "m20-cisza",
+      "hand": "wiesia",
+      "sketch": "barrel",
+      "title": "Cisza",
+      "text": "6:02 Maszt nie nadaje. 6:20 Grzesiek otworzył bramę. Nikt nie przyszedł, więc została otwarta. 7:05 Ida rozpaliła beczkę. Kaja dała jej krzesło i nie powiedziała, czyje. 7:30 śniadanie, wszyscy. Kawy zabrakło o 7:34.",
+      "signature": "Wiesia",
+      "notes": [
+        {
+          "hand": "kuba",
+          "after": "m20-cisza",
+          "text": "Obecny! (Kuba)"
+        },
+        {
+          "hand": "ola",
+          "after": "m20-cisza",
+          "text": "kto teraz jest zły?"
+        }
+      ]
+    },
+    {
+      "id": "kurier",
+      "after": "m20-cisza",
+      "hand": "wiesia",
+      "sketch": "pencil",
+      "title": "Miejsce dla Kuriera",
+      "text": "Ta strona jest twoja. Nie trzeba nic pisać. Ołówek wisi na sznurku, bo Kuba.",
+      "signature": "Wiesia"
+    }
+  ]
+}

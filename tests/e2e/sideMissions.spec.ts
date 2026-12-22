@@ -1,10 +1,11 @@
 import { expect, test } from '@playwright/test';
 import { LOAD_TIMEOUT } from './helpers';
 
-for (const [id, giver, gate, goals, reaction] of [
+for (const [id, giver, offer, gate, goals, reaction] of [
   [
     'z01-lewy-prad',
     'iga',
+    'robotę',
     'm03-list-przewozowy',
     ['licznik-1', 'licznik-2', 'licznik-3', 'powrot'],
     'obie pompy',
@@ -12,9 +13,19 @@ for (const [id, giver, gate, goals, reaction] of [
   [
     'z04-druga-kopia',
     'bajt',
+    'robotę',
     'm10-archiwum',
     ['wejscie', 'powielacz', 'transfer'],
     'Kartka z numerami',
+  ],
+  // Korzysta z geometrii M15, czyli z układu kryjówki: pilnuje, że przebudowa jej nie zepsuła.
+  [
+    'z06-przed-switem',
+    'lena',
+    'Zlecenie wpiszę na tablicę',
+    'm16-sala-monitorow',
+    ['sygnal-1', 'sygnal-2', 'sygnal-3'],
+    'Zostawiłam magnetofon',
   ],
 ] as const) {
   test(id + ' od rozmowy do powrotu', async ({ page }) => {
@@ -54,7 +65,7 @@ for (const [id, giver, gate, goals, reaction] of [
     const card = page.locator('[data-mission="' + id + '"]');
     await expect(card).toBeHidden();
     await command('hub close');
-    expect(await command('hub talk ' + giver)).toContain('robotę');
+    expect(await command('hub talk ' + giver)).toContain(offer);
     await command('hub open missions');
     await expect(card).toBeVisible();
     if (giver === 'iga') {

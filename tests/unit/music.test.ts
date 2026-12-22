@@ -80,7 +80,7 @@ describe('schemat muzyki', () => {
       for (const track of loop.tracks)
         expect(compileTrack(loop, track).length).toBeGreaterThan(0);
     }
-    expect(bpms.size).toBe(3);
+    expect(bpms.size).toBe(1 + CALM_VARIANTS.length);
   });
 
   it('sonary mają dokładnie 1320 Hz i grają naprzemiennie co dwa takty', () => {
@@ -268,17 +268,19 @@ describe('MusicDirector', () => {
     expect(director.state).toBe('combat');
   });
 
-  it('szafa grająca przełącza utwór spokoju po kolei i wraca do calm', () => {
+  it('szafa grająca włącza utwór ze zdarzenia, także czwartą płytę', () => {
     const { bus, director, states } = setup();
-    const use = () =>
-      bus.emit('hub_prop_used', { prop: 'jukebox', kind: 'jukebox' });
-    use();
+    const use = (track: number) =>
+      bus.emit('hub_prop_used', { prop: 'jukebox', kind: 'jukebox', track });
+    use(1);
     expect(director.state).toBe('calmRain');
-    use();
+    use(2);
     expect(director.state).toBe('calmDawn');
-    use();
+    use(3);
+    expect(director.state).toBe('calmWaltz');
+    use(0);
     expect(director.state).toBe('calm');
-    use();
+    use(1);
     expect(states.slice(-2)).toEqual(['calm', 'calmRain']);
   });
 

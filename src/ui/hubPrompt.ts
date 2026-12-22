@@ -29,7 +29,10 @@ export class HubPrompt {
     label: string | null,
     overlayOpen = false,
     caption: string = text.interact,
+    /** Podpowiedź przy dolnej krawędzi, gdy środek zajmuje ekran automatu. */
+    low = false,
   ): void {
+    this.root.classList.toggle('hub-prompt--low', low);
     this.root.hidden = label === null || overlayOpen;
     this.label.textContent = label ?? '';
     if (this.root.getAttribute('aria-label') !== caption)

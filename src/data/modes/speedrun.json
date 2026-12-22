@@ -14,7 +14,7 @@
     "m12-sluza": { "gold": 50, "silver": 70, "bronze": 100 },
     "m13-kamerton": { "gold": 125, "silver": 170, "bronze": 315 },
     "m14-palacz": { "gold": 100, "silver": 135, "bronze": 175 },
-    "m15-kamienna": { "gold": 235, "silver": 315, "bronze": 420 },
+    "m15-kamienna": { "gold": 230, "silver": 310, "bronze": 415 },
     "m16-sala-monitorow": { "gold": 65, "silver": 85, "bronze": 115 },
     "m17-przerwa-w-dostawie": { "gold": 65, "silver": 85, "bronze": 115 },
     "m18-strojenie": { "gold": 60, "silver": 80, "bronze": 110 },

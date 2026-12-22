@@ -1,3 +1,4 @@
+import { concertSong, renderSong, songDurationS } from './concertSong';
 import { Rng } from '../core/rng';
 import type { Tuning } from '../core/tuning';
 import type { AmbienceKind } from './ambienceSchema';
@@ -174,6 +175,7 @@ export class AmbienceSynth {
           layer('buffer', 0, 'highpass', p.filterHz);
           break;
         case 'drip':
+        case 'concert':
         case 'jukebox':
           layer('buffer', 0, 'lowpass', p.filterHz);
           break;
@@ -204,7 +206,8 @@ export class AmbienceSynth {
   }
 
   async prepare(kind: AmbienceKind, track = 0): Promise<void> {
-    if (!['fire', 'drip', 'radio', 'beep', 'jukebox'].includes(kind)) return;
+    if (!['fire', 'drip', 'radio', 'beep', 'jukebox', 'concert'].includes(kind))
+      return;
     const key = `${kind}:${kind === 'jukebox' ? track : 0}`;
     if (this.buffers.has(key)) return;
     let deadline = performance.now() + 6;
@@ -231,15 +234,27 @@ export class AmbienceSynth {
         ? t.ambienceJukeboxPhrases.rain
         : track === 2
           ? t.ambienceJukeboxPhrases.dawn
-          : null;
+          : track === 3
+            ? t.ambienceJukeboxPhrases.waltz
+            : null;
     const beatS = 60 / (phrase?.bpm ?? t.ambienceJukeboxBpm);
-    const barS = beatS * t.ambienceJukeboxBeatsPerBar;
+    const barS =
+      beatS *
+      (track === 3
+        ? t.ambienceJukeboxPhrases.waltz.beatsPerBar
+        : t.ambienceJukeboxBeatsPerBar);
     const duration =
-      kind === 'jukebox' ? barS * t.ambienceJukeboxBars : t.ambienceLoopS;
+      kind === 'jukebox'
+        ? barS * t.ambienceJukeboxBars
+        : kind === 'concert'
+          ? songDurationS(concertSong)
+          : t.ambienceLoopS;
     const length = Math.max(1, Math.ceil(duration * ctx.sampleRate));
     const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
     const data = buffer.getChannelData(0);
-    if (kind === 'beep') {
+    if (kind === 'concert') {
+      yield* renderSong(concertSong, data, ctx.sampleRate, t.concert, rng);
+    } else if (kind === 'beep') {
       const span = t.ambienceBeepDurationS;
       for (
         let at = 0;

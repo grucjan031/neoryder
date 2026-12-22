@@ -52,7 +52,8 @@ export const setPieceSchema = z.discriminatedUnion('kind', [
       blocksBullets: z.boolean().optional(),
       position: vec3,
       size: z.object({ x: positive, y: positive, z: positive }),
-      color: z.enum(['#fff1d6', '#3d7bff']),
+      // Trzecia barwa: szare światło przed wschodem (świt w kryjówce).
+      color: z.enum(['#fff1d6', '#3d7bff', '#b4c2f0']),
       intensity: positive,
     })
     .strict(),
@@ -91,6 +92,17 @@ export const BLOCK_MATERIALS = [
   'met_wall_tile_cream',
   'met_vault_concrete',
   'kz_wet_floor',
+  'kz_block_wall',
+  'kz_platform_paver',
+  'kz_patch_plate',
+  'kz_wagon_panel',
+  'kz_floor_mesh',
+  'kz_clinic_floor',
+  'kz_clinic_tile',
+  'kz_bar_floor',
+  'kz_forge_floor',
+  'kz_pump_floor',
+  'kz_memorial_floor',
   'met_ballast',
   'met_platform_edge_strip',
   'met_rubber_floor',
@@ -374,6 +386,15 @@ export const cityLightSchema = z.object({
   floorY: finite.optional(),
   /** Mnożnik ważności przy wyborze do puli świateł (brak = 1): klucz kadru wygrywa z bliższymi źródłami. */
   priority: positive.optional(),
+  /**
+   * Prostokąt (rzut XZ), z którego lampa ma sens: poza nim nie trafia do puli, więc nie prześwituje przez ściany
+   * i nie zabiera miejsca lampom pomieszczenia. Brak = widoczna zewsząd. Plama i stożek zostają.
+   */
+  visibleFrom: z
+    .object({ x0: finite, x1: finite, z0: finite, z1: finite })
+    .strict()
+    .refine((r) => r.x0 < r.x1 && r.z0 < r.z1, 'Pusty prostokąt visibleFrom.')
+    .optional(),
 });
 export type CityLightDef = z.infer<typeof cityLightSchema>;
 
@@ -393,6 +414,12 @@ export const decalSchema = z.object({
   opacity: unit.optional(),
   /** true = materiał oświetlany przez światła sceny (ogniska, hemisfera, mgła); brak = nieoświetlony. */
   lit: z.boolean().optional(),
+  /**
+   * true = całość leży na nieprzezroczystej powierzchni. O widoczności decyduje wtedy bufor
+   * głębi, więc renderer scala takie naklejki między płaszczyznami i rysuje je przed resztą
+   * przezroczystych. Nie ustawiać na szkle, siatce ani w powietrzu.
+   */
+  grounded: z.boolean().optional(),
 });
 export type DecalDef = z.infer<typeof decalSchema>;
 

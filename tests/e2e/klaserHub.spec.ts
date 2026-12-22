@@ -25,8 +25,8 @@ test('Klaser: księga na stole w kryjówce — podpowiedź, E otwiera, Esc zamyk
     .toBe('hub');
   await waitSimSteps(page, 5);
 
-  // Podejście do stołu przy łuku sali baru, wzrok w stronę księgi.
-  await command(page, 'hub tp -5.5 19.2 0 -14');
+  // Podejście do stołu w barze, wzrok w stronę księgi.
+  await command(page, 'hub tp -3.5 -16.5 180 -14');
   await waitSimSteps(page, 5);
   await expect
     .poll(

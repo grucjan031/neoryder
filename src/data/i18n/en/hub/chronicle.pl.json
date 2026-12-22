@@ -1,0 +1,292 @@
+{
+  "ui": {
+    "title": "Chronicle",
+    "label": "Read the chronicle",
+    "labelNew": "Read the chronicle (new entry)",
+    "prev": "Previous page",
+    "next": "Next page",
+    "close": "Put it down",
+    "keys": "← → pages · Esc put it down",
+    "pageOf": "Pages {a}–{b} of {total}",
+    "blank": "Blank page"
+  },
+  "entries": [
+    {
+      "id": "start",
+      "hand": "tomasz",
+      "sketch": "notebook",
+      "title": "Notebook four",
+      "text": "The first three got wet in the flood, they are at the bottom of the desk. You can read every other page. I write down who came, what they brought and what we ran out of. Please do not tear out pages for kindling.",
+      "signature": "Tomasz",
+      "notes": [
+        {
+          "hand": "kaja",
+          "text": "That was once."
+        }
+      ]
+    },
+    {
+      "id": "m01",
+      "after": "m01-maszty",
+      "hand": "tomasz",
+      "sketch": "masts",
+      "title": "Masts",
+      "text": "Three masts fewer over Niecka. I guided by radio, I know every alley there. The Courier turns before I finish the sentence. Mira asks if the charge bags came back. One did.",
+      "signature": "Tomasz",
+      "notes": [
+        {
+          "hand": "szron",
+          "after": "m14-palacz",
+          "text": "He guided well. I checked every turn."
+        }
+      ]
+    },
+    {
+      "id": "m02",
+      "after": "m02-punkt-kontrolny",
+      "hand": "tomasz",
+      "sketch": "container",
+      "title": "Checkpoint",
+      "text": "Three containers on the siding opened. Nadia ate two bowls, borrowed a torch and went back to Bulwar, because you see more from there. The torch is still out.",
+      "signature": "Tomasz"
+    },
+    {
+      "id": "m03",
+      "after": "m03-list-przewozowy",
+      "hand": "tomasz",
+      "sketch": "letter",
+      "title": "Waybill",
+      "text": "Bajt read the waybills aloud at supper. One refrigerated container every week, class K, to Taras. At the third one Hela took his bowl away and nobody ate after that.",
+      "signature": "Tomasz"
+    },
+    {
+      "id": "m04",
+      "after": "m04-ladunek-klasy-k",
+      "hand": "tomasz",
+      "sketch": "clock",
+      "title": "Class K Cargo",
+      "text": "There was a woman in the container. She asked what time it was. Teo told her, to the second. She is asleep at Doctor Wolan's, under my blanket, the checked one.",
+      "signature": "Tomasz",
+      "notes": [
+        {
+          "hand": "ida",
+          "after": "m08-kwarantanna",
+          "text": "I will give the blanket back. Not yet."
+        }
+      ]
+    },
+    {
+      "id": "m05",
+      "after": "m05-adiutant",
+      "hand": "tomasz",
+      "sketch": "shoe",
+      "title": "The Adjutant",
+      "text": "The Courier is back from the rooftops with the card and without a left sole. In Huty they told people Szron had drowned. I went to check. He is at the board, dry.",
+      "signature": "Tomasz"
+    },
+    {
+      "id": "m06",
+      "after": "m06-odlewnia",
+      "hand": "tomasz",
+      "sketch": "folder",
+      "title": "The Foundry",
+      "text": "Brandt is dead. Szron listened on the radio to the end, then sorted his hooks by length. There is a folder on the server that Bajt cannot open. It is called “Stoker”. I told him to get some sleep.",
+      "signature": "Tomasz",
+      "notes": [
+        {
+          "hand": "bajt",
+          "after": "m14-palacz",
+          "text": "I didn't sleep. Wish I'd slept even less."
+        }
+      ]
+    },
+    {
+      "id": "m07",
+      "after": "m07-nocny-dyzur",
+      "hand": "tomasz",
+      "sketch": "paper",
+      "title": "Night Shift",
+      "text": "The clinic register. Tymon is on page eleven, signed in his own hand. Mira read it, folded the page in four and switched on the lathe. There was nothing on it until morning.",
+      "signature": "Tomasz"
+    },
+    {
+      "id": "m08",
+      "after": "m08-kwarantanna",
+      "hand": "tomasz",
+      "sketch": "sofa",
+      "title": "Quarantine",
+      "text": "Ida got up and found the way out, though nobody had shown her. The people from the block behind the flyover sleep on the mezzanine, the children on the sofa. I will sit by the barrel. I don't sleep anyway.",
+      "signature": "Tomasz"
+    },
+    {
+      "id": "m09",
+      "after": "m09-brat",
+      "hand": "tomasz",
+      "sketch": "padlock",
+      "title": "Brother",
+      "text": "Tymon is in the storeroom under lock and key. Mira took him supper and sat behind the door until he finished. He knew she was there. He ate very slowly.",
+      "signature": "Tomasz",
+      "notes": [
+        {
+          "hand": "mira",
+          "after": "m18-strojenie",
+          "text": "I knew he knew."
+        }
+      ]
+    },
+    {
+      "id": "m10",
+      "after": "m10-archiwum",
+      "hand": "tomasz",
+      "sketch": "cups",
+      "title": "The Archive",
+      "text": "Doctor Wolan wrote the tuning fork protocol. Szron shut himself in with her for forty minutes. She stayed. I took her some tea and did not know what to say, so I said it was hot.",
+      "signature": "Tomasz",
+      "notes": [
+        {
+          "hand": "wolan",
+          "after": "m14-palacz",
+          "text": "Two sugars. I don't take sugar. I drank all of it."
+        }
+      ]
+    },
+    {
+      "id": "m11",
+      "after": "m11-nadajnik",
+      "hand": "tomasz",
+      "sketch": "speaker",
+      "title": "The Transmitter",
+      "text": "Our recording ran for half an hour. Then, on the same screens, we were bombers. Lena put a waltz on and said “good night” three times, because she did not know if anyone was still listening.",
+      "signature": "Tomasz"
+    },
+    {
+      "id": "m12",
+      "after": "m12-sluza",
+      "hand": "tomasz",
+      "sketch": "coat",
+      "title": "The Lock",
+      "text": "The Courier is back and smells of hospital right across the platform. Łucja took the jacket to wash before anyone spoke. Doctor Wolan did not get a single bulkhead wrong. Afterwards she washed her hands for a long time.",
+      "signature": "Tomasz"
+    },
+    {
+      "id": "m13",
+      "after": "m13-kamerton",
+      "hand": "tomasz",
+      "sketch": "tally",
+      "title": "Tuning Fork",
+      "text": "Twelve people on stretchers, four on their own feet. Three died while being disconnected. Doctor Wolan gave me their names and I glued them in at the back. We ran out of cups. They take turns and nobody hurries.",
+      "signature": "Tomasz"
+    },
+    {
+      "id": "m14",
+      "after": "m14-palacz",
+      "hand": "tomasz",
+      "sketch": "coldbarrel",
+      "text": "They asked, so I told them. Nine years, every other Thursday. The names of people I did not know, so that nobody would come down here. The wood is under the stairs, dry on the left. The seal on pump three needs replacing. I am leaving the notebook.",
+      "signature": "Tomasz",
+      "notes": [
+        {
+          "hand": "iga",
+          "after": "m15-kamienna",
+          "text": "Seal replaced."
+        }
+      ]
+    },
+    {
+      "id": "m15",
+      "after": "m15-kamienna",
+      "hand": "wiesia",
+      "sketch": "valve",
+      "title": "Kamienna",
+      "text": "The notebook was wet, I dried it. This is Wiesia. Nobody asked me to. 2:54 they came through the tunnel. 4:41 Tomasz at the valve. 4:43 water. Two stayed at the range, two did not reach the shaft. The names are on the wall, by the candles. They took Tymon.",
+      "signature": "Wiesia",
+      "notes": [
+        {
+          "hand": "szron",
+          "after": "m15-kamienna",
+          "text": "Please keep writing."
+        }
+      ]
+    },
+    {
+      "id": "m16",
+      "after": "m16-sala-monitorow",
+      "hand": "bajt",
+      "sketch": "chair",
+      "title": "Monitor Room",
+      "text": "Wiesia says I have to write this one because I was there. OK. My old chair still squeaks to the left. We have the plans of the Mast and a date. I also have an Orbis pen, I'm using it now. It's rubbish.",
+      "signature": "Bajt",
+      "notes": [
+        {
+          "hand": "wiesia",
+          "after": "m16-sala-monitorow",
+          "text": "Out 22:08, back 4:20. The rest is correct."
+        }
+      ]
+    },
+    {
+      "id": "m17",
+      "after": "m17-przerwa-w-dostawie",
+      "hand": "iga",
+      "sketch": "bulbs",
+      "title": "Power Cut",
+      "text": "Three substations in one night. The lower city went dark and for the first time you could hear how quietly my pumps run. Mira carried batteries with me. She gave back four relays. I didn't ask where she got them.",
+      "signature": "Iga"
+    },
+    {
+      "id": "m18",
+      "after": "m18-strojenie",
+      "hand": "mira",
+      "sketch": "lockparts",
+      "title": "Tuning",
+      "text": "Tymon is asleep in my workshop. I took the storeroom lock apart. The spring will come in useful.",
+      "signature": "Mira",
+      "notes": [
+        {
+          "hand": "hela",
+          "after": "m18-strojenie",
+          "text": "He ate three bowls. Of turnip!"
+        }
+      ]
+    },
+    {
+      "id": "m19",
+      "after": "m19-pion",
+      "hand": "ida",
+      "sketch": "hand",
+      "title": "The Shaft",
+      "text": "I held the lift brake. Teo says four minutes eleven. Then I could not open my hand, and Zofia kept putting a spoon in it, a thicker one each time. The lift made it.",
+      "signature": "Ida"
+    },
+    {
+      "id": "m20",
+      "after": "m20-cisza",
+      "hand": "wiesia",
+      "sketch": "barrel",
+      "title": "Silence",
+      "text": "6:02 the Mast is off the air. 6:20 Grzesiek opened the gate. Nobody came, so it stayed open. 7:05 Ida lit the barrel. Kaja gave her a chair and did not say whose. 7:30 breakfast, everyone. Coffee ran out at 7:34.",
+      "signature": "Wiesia",
+      "notes": [
+        {
+          "hand": "kuba",
+          "after": "m20-cisza",
+          "text": "Present! (Kuba)"
+        },
+        {
+          "hand": "ola",
+          "after": "m20-cisza",
+          "text": "who is the bad one now?"
+        }
+      ]
+    },
+    {
+      "id": "kurier",
+      "after": "m20-cisza",
+      "hand": "wiesia",
+      "sketch": "pencil",
+      "title": "Space for the Courier",
+      "text": "This page is yours. You don't have to write anything. The pencil is on a string because of Kuba.",
+      "signature": "Wiesia"
+    }
+  ]
+}

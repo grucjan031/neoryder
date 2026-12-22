@@ -31,6 +31,8 @@ export class MusicDirector {
   private jukebox = 0;
   private palette?: import('./musicSchema').MusicPalette;
   private stealth = false;
+  /** W zasięgu słychać koncert na żywo: szafa milknie. */
+  private live = false;
   private override: MusicState | null = null;
   private current: MusicState | null = null;
   private readonly off: (() => void)[] = [];
@@ -52,9 +54,13 @@ export class MusicDirector {
         if (id === this.bossId) this.bossEnded();
         this.poll();
       }),
-      bus.on('hub_prop_used', ({ kind }) => {
+      bus.on('hub_prop_used', ({ kind, track }) => {
         if (kind !== 'jukebox') return;
-        this.jukebox = (this.jukebox + 1) % JUKEBOX_LOOPS.length;
+        this.jukebox = (track ?? this.jukebox + 1) % JUKEBOX_LOOPS.length;
+        this.poll();
+      }),
+      bus.on('hub_concert', ({ phase }) => {
+        this.live = phase === 'start' || phase === 'near';
         this.poll();
       }),
       bus.on('mission_audio', ({ palette, stealth }) => {
@@ -76,6 +82,7 @@ export class MusicDirector {
         this.stealth = false;
         this.opts.onDuck?.(false);
         this.jukebox = 0;
+        this.live = false;
         this.bossId = null;
         this.waveActive = false;
         this.combatUntil = -Infinity;
@@ -118,7 +125,7 @@ export class MusicDirector {
     return this.current ?? 'calm';
   }
 
-  /** Numer utworu szafy (0..2). */
+  /** Numer utworu szafy (0..3; czwarty dochodzi po sprawie `walc`). */
   get jukeboxTrack(): number {
     return this.jukebox;
   }
@@ -149,6 +156,7 @@ export class MusicDirector {
       return this.palette?.combat ?? 'combat';
     if (this.palette)
       return this.stealth ? this.palette.stealth : this.palette.calm;
+    if (this.live) return 'off';
     return JUKEBOX_LOOPS[this.jukebox] ?? 'calm';
   }
 

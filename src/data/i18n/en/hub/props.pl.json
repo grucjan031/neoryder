@@ -7,7 +7,18 @@
     "petCat": "Pet Węgielek",
     "seat": "Sit",
     "klaser": "Legend binder",
-    "stand": "Stand"
+    "stand": "Stand",
+    "bed": "Get some sleep",
+    "look": "Look",
+    "billiard": "Hit the cue ball",
+    "boats": "Launch a boat",
+    "guitar": "Play a chord",
+    "knives": "Throw a knife",
+    "chronicle": "Read the chronicle",
+    "puppets": "Drop in a button",
+    "ride": "Push the controller",
+    "arcade": "Play “Nit in the Pipe”",
+    "leaveArcade": "Step away from the machine"
   },
   "jukebox": {
     "speaker": "Jukebox",
@@ -15,13 +26,65 @@
       "Last Train from Kamienna",
       "Rain Through the Grate",
       "Dawn on Platform Two"
-    ]
+    ],
+    "bonus": "Waltz from the Fourth Slot"
   },
   "noodles": {
     "lines": [
-      "Eat while it's hot. At Hela's, nobody asks about yesterday.",
-      "Real broth. The rest of Kamienna Junction has the right to remain silent.",
-      "On the house. One of the ones that burned down topside."
+      "Thick. The spoon stands up on its own.",
+      "Warm and salty. Somebody added an egg and never owned up.",
+      "Scratched into the bottom of the bowl: \"wash me\"."
+    ]
+  },
+  "boats": {
+    "speaker": "Paper boat",
+    "lines": [
+      "An ordinary concession ticket, folded in half. Dated before the station closed.",
+      "In pencil on the side: “to mum”. The rest didn't fit.",
+      "A candle from the box under the wall of the missing. Burns for about six minutes.",
+      "The bow is folded crooked. It drifts left, but it floats.",
+      "Timetable paper. You can still make out “dep. 6:02”.",
+      "In the tunnel the light gets smaller and smaller. You never hear it go out.",
+      "A sheet from a squared notebook. Dictation, three mistakes."
+    ]
+  },
+  "bed": {
+    "line": "The blanket itches. Somebody left you the warm side of the pillow."
+  },
+  "knives": {
+    "title": "KNIVES",
+    "rows": [
+      {
+        "name": "ZOFIA"
+      },
+      {
+        "name": "SZRON"
+      },
+      {
+        "name": "WITEK"
+      },
+      {
+        "name": "STAŚ"
+      }
+    ],
+    "you": "COURIER",
+    "round": "Round",
+    "speaker": "Line on the floor",
+    "tooClose": "In paint: “FROM HERE. Any closer and it's called stabbing”."
+  },
+  "turnstiles": {
+    "out": "WENT OUT",
+    "back": "CAME BACK",
+    "passes": "PASSES TODAY",
+    "start": {
+      "out": 214,
+      "back": 171
+    },
+    "returned": [
+      {
+        "after": "m13-kamerton",
+        "count": 13
+      }
     ]
   }
 }

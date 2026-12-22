@@ -26,11 +26,25 @@ const text = z
   })
   .parse(textData).hub.map;
 
+/** Drobne sprawy na planie: lista w wolnym rogu i numerowane znaczniki, dokąd iść. */
+export interface HubMapFavors {
+  title: string;
+  empty: string;
+  items: {
+    title: string;
+    note: string;
+    at: { x: number; z: number } | null;
+  }[];
+  /** Np. „Załatwione 3/12”. */
+  summary: string;
+}
+
 /** Podgląd planu stacji wstrzykiwany do `HubScene` (w testach atrapa). */
 export interface HubMapView {
   readonly isOpen: boolean;
   toggle(): void;
   close(): void;
+  setFavors?(favors: HubMapFavors): void;
   /** Wywoływane co klatkę renderu; przesuwa tylko znacznik gracza i tylko przy otwartym planie. */
   update(pos: { x: number; z: number }, yaw: number): void;
   dispose(): void;
@@ -39,7 +53,9 @@ export interface HubMapView {
 const SVG_NS = 'http://www.w3.org/2000/svg';
 /** Wysokość viewBox; szerokość to VIEW × aspect, więc jednostka jest jednakowa w obu osiach. */
 const VIEW = 100;
-const STATION_FONT = 3.2;
+const STATION_FONT = 2.7;
+const LABEL_H = STATION_FONT + 1.1;
+const MARK_R = 1.6;
 const num = (value: number): string => String(Math.round(value * 1000) / 1000);
 
 function svgEl<K extends keyof SVGElementTagNameMap>(
@@ -51,10 +67,55 @@ function svgEl<K extends keyof SVGElementTagNameMap>(
   return el;
 }
 
+interface Label {
+  x: number;
+  y: number;
+  w: number;
+}
+
+/** Podpisy stacji pod, nad albo obok znacznika: pierwsze miejsce, które nie zasłania innych. */
+export function placeLabels(
+  marks: readonly { x: number; y: number; w: number }[],
+  width: number,
+): Label[] {
+  const gap = MARK_R + 0.8;
+  const placed: Label[] = [];
+  const free = (a: Label, own: number): boolean =>
+    a.x >= 0 &&
+    a.x + a.w <= width &&
+    placed.every(
+      (b) =>
+        a.x >= b.x + b.w ||
+        a.x + a.w <= b.x ||
+        a.y >= b.y + LABEL_H ||
+        a.y + LABEL_H <= b.y,
+    ) &&
+    marks.every(
+      (m, i) =>
+        i === own ||
+        m.x + MARK_R <= a.x ||
+        m.x - MARK_R >= a.x + a.w ||
+        m.y + MARK_R <= a.y ||
+        m.y - MARK_R >= a.y + LABEL_H,
+    );
+  marks.forEach(({ x, y, w }, own) => {
+    const spots: Label[] = [
+      { x: x - w / 2, y: y + gap, w },
+      { x: x - w / 2, y: y - gap - LABEL_H, w },
+      { x: x + gap, y: y - LABEL_H / 2, w },
+      { x: x - gap - w, y: y - LABEL_H / 2, w },
+    ];
+    placed.push(spots.find((spot) => free(spot, own)) ?? spots[0]!);
+  });
+  return placed;
+}
+
 /** Nakładka „Plan stacji” (M): SVG budowany raz, w klatce przesuwa się tylko znacznik gracza. */
 export class HubMap implements HubMapView {
   private readonly root = document.createElement('section');
   private readonly player = svgEl('g', { class: 'hub-map__player' });
+  private readonly favorMarks = svgEl('g', { class: 'hub-map__favor-marks' });
+  private readonly favorList = document.createElement('aside');
   private built = false;
   private lastKey = '';
   private readonly frame: HubMapFrame;
@@ -108,6 +169,43 @@ export class HubMap implements HubMapView {
     if (this.built) this.place(hubMapPlayer(this.frame, pos, yaw));
   }
 
+  setFavors({ title, empty, items, summary }: HubMapFavors): void {
+    const heading = document.createElement('h3');
+    heading.textContent = title;
+    const count = document.createElement('span');
+    count.textContent = summary;
+    heading.append(count);
+    const list = document.createElement('ol');
+    this.favorMarks.replaceChildren();
+    items.forEach((item, i) => {
+      const row = document.createElement('li');
+      const name = document.createElement('strong');
+      name.textContent = item.title;
+      row.append(name, item.note);
+      list.append(row);
+      if (!item.at) return;
+      const { point } = hubMapPlayer(this.frame, item.at, 0);
+      const mark = svgEl('g', {
+        transform: `translate(${num(point.x * this.sx)} ${num(point.y * VIEW)})`,
+      });
+      const tip = svgEl('title');
+      tip.textContent = item.title;
+      const digit = svgEl('text');
+      digit.textContent = String(i + 1);
+      mark.append(
+        tip,
+        svgEl('path', { d: 'M0 -2.3 L2.3 0 L0 2.3 L-2.3 0 Z' }),
+        digit,
+      );
+      this.favorMarks.append(mark);
+    });
+    if (items.length === 0) {
+      const row = document.createElement('p');
+      row.textContent = empty;
+      this.favorList.replaceChildren(heading, row);
+    } else this.favorList.replaceChildren(heading, list);
+  }
+
   dispose(): void {
     window.removeEventListener('keydown', this.onKey);
     this.root.remove();
@@ -138,6 +236,7 @@ export class HubMap implements HubMapView {
     const model = hubMapModel(this.layout, this.layout.playerSpawn, 0);
     this.sx = VIEW * model.aspect;
     const sx = this.sx;
+    this.favorList.className = 'hub-map__favors';
     const kicker = document.createElement('p');
     kicker.className = 'hub-map__kicker';
     kicker.textContent = text.kicker;
@@ -188,7 +287,15 @@ export class HubMap implements HubMapView {
       dot.append(tip);
       svg.append(dot);
     }
-    for (const station of model.stations) {
+    const labels = placeLabels(
+      model.stations.map(({ label, point }) => ({
+        x: point.x * sx,
+        y: point.y * VIEW,
+        w: label.length * STATION_FONT * 0.74 + 2,
+      })),
+      sx,
+    );
+    for (const [i, station] of model.stations.entries()) {
       const g = svgEl('g', {
         class: 'hub-map__station',
         'data-station': station.id,
@@ -199,20 +306,20 @@ export class HubMap implements HubMapView {
       const mark = svgEl('circle', {
         cx: num(cx),
         cy: num(cy),
-        r: '1.6',
+        r: String(MARK_R),
       });
-      const padW = station.label.length * STATION_FONT * 0.66 + 2.4;
+      const at = labels[i]!;
       const pad = svgEl('rect', {
-        x: num(cx - padW / 2),
-        y: num(cy + 2.4),
-        width: num(padW),
-        height: num(STATION_FONT + 1.2),
+        x: num(at.x),
+        y: num(at.y),
+        width: num(at.w),
+        height: num(LABEL_H),
         rx: '0.6',
         class: 'hub-map__station-pad',
       });
       const label = svgEl('text', {
-        x: num(cx),
-        y: num(cy + 3),
+        x: num(at.x + at.w / 2),
+        y: num(at.y + 0.65),
         class: 'hub-map__station-label',
       });
       label.textContent = station.label;
@@ -222,7 +329,7 @@ export class HubMap implements HubMapView {
     this.player.append(
       svgEl('path', { d: 'M0 -2.2 L1.6 1.6 L0 0.7 L-1.6 1.6 Z' }),
     );
-    svg.append(this.player);
+    svg.append(this.favorMarks, this.player);
     this.place(model.player);
     const north = document.createElement('span');
     north.className = 'hub-map__north';
@@ -230,7 +337,7 @@ export class HubMap implements HubMapView {
     const frame = document.createElement('div');
     frame.className = 'hub-map__frame';
     frame.style.setProperty('--map-aspect', String(model.aspect));
-    frame.append(svg, north);
+    frame.append(svg, north, this.favorList);
     const legend = document.createElement('ul');
     legend.className = 'hub-map__legend';
     legend.setAttribute('aria-label', text.legendLabel);

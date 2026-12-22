@@ -394,7 +394,7 @@ Podstawą jest mniejszy z dwóch czasów: modelu i ukończonej próby bota r24 n
 | m12-sluza              |    50 |     70 |  100 | 35.0 / 10.0 / 0.0          |
 | m13-kamerton           |   125 |    170 |  315 | 24.3 / 56.5 / 30.4         |
 | m14-palacz             |   100 |    135 |  175 | 26.3 / 34.0 / 27.4         |
-| m15-kamienna           |   235 |    315 |  420 | 16.5 / 187.0 / 7.2         |
+| m15-kamienna           |   230 |    310 |  415 | 13.3 / 187.0 / 7.2         |
 | m16-sala-monitorow     |    65 |     85 |  115 | 27.6 / 28.0 / 0.0          |
 | m17-przerwa-w-dostawie |    65 |     85 |  115 | 41.3 / 8.5 / 6.3           |
 | m18-strojenie          |    60 |     80 |  110 | 28.2 / 1.0 / 24.6          |

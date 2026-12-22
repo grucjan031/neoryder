@@ -1,52 +1,567 @@
 {
   "powerDip": [
     {
-      "text": "Damn it. The generator in the switch room's running on tape and a promise again."
+      "text": "Not me! It's the substation. ...No, it was me."
     },
     {
-      "text": "Mira's cranked up the welder on a dodgy fuse again. Guess who gets to patch up the switchboard."
+      "text": "Come back, little one, come back... There."
     },
     {
-      "text": "Fuck. Another short on the line. Any longer and it'll melt the contacts in my car."
+      "text": "Fuck, I was soldering!"
     },
     {
-      "text": "Looks like Kurogane checked the meters. We lost a phase for a second."
+      "text": "Iga! I can hear you not saying anything!"
     },
     {
-      "text": "Two seconds of darkness in the arcade and I thought I'd be pouring drinks by smell."
+      "text": "Nobody touch the glasses. I've counted them."
     },
     {
-      "text": "At least my moonshine at the Last Train gives off a glow. More than those overhead lights do."
+      "text": "Whoever drank from someone else's, tell me quietly later."
     },
     {
-      "text": "Easy. Power always comes back. That fire in the barrel keeps you warmer than any bulb."
+      "text": "Sit, sit. The barrel's still on."
     },
     {
-      "text": "We've spent whole nights on platform two in the dark. I can live with two seconds."
+      "text": "Piotr would've started singing about now. Awful voice."
     },
     {
-      "text": "Good thing I've got the soup over a flame. You never know with their electricity."
+      "text": "Whose hand is that in my pot?!"
     },
     {
-      "text": "One more flicker and somebody's getting a ladle of boiling water down their collar!"
+      "text": "Nobody move. I'm carrying boiling water."
     },
     {
-      "text": "Whoa! When the lights went out up there, it was like a real ghost tunnel!"
+      "text": "The inspector turned it off! Nobody move!"
     },
     {
-      "text": "Staś, hold my hand! Phew, lights are back. It was scary dark under those stairs."
+      "text": "Staś, is that you holding my hand? Staś?"
     },
     {
-      "text": "Hey! Another surge in the server room. One more and my drives full of intercepts are toast!"
+      "text": "No, no, no, no... It saved. I think."
     },
     {
-      "text": "Fluctuation on the Kurogane line. Hold your posts by the board."
+      "text": "Two seconds. Everyone stays where they were."
     },
     {
-      "text": "A dip like that used to stop the whole train at Kamienna. Both platforms went dark in a second."
+      "text": "Pantograph's bounced. It'll catch in a second."
     },
     {
-      "text": "Great. There goes my console again. I was halfway through a sentence on the night broadcast."
+      "text": "...and as you can hear, it's dark here too. I'm here, I'm here."
+    }
+  ],
+  "nightTrain": [
+    {
+      "text": "Three seventeen. Lamps out, wheels dry. Noted."
+    },
+    {
+      "text": "It stops for eleven seconds. Always eleven."
+    },
+    {
+      "text": "Vehicles: one. Crew: zero. I'm not writing that down, I'd have to explain it again."
+    },
+    {
+      "text": "Hold fire. It always leaves."
+    },
+    {
+      "text": "It leaves planks. Never asks for a signature."
+    },
+    {
+      "text": "It's not me! I'm standing right here! Everybody can see me standing here!"
+    },
+    {
+      "text": "I've greased its axles. I never asked whose it was."
+    },
+    {
+      "text": "On track one... a vehicle. Please stand clear of the edge. Please."
+    },
+    {
+      "text": "No tracks on the bank. I've checked three times."
+    },
+    {
+      "text": "I told you! I told you all! ...Ewa, come here, closer. You're cold."
+    },
+    {
+      "text": "Oak. An hour a plank. I don't ask where from."
+    },
+    {
+      "text": "Zenek, is that for you? ...Zenek says no."
+    },
+    {
+      "text": "I'm interrupting the waltz. Can you hear that too?"
+    },
+    {
+      "text": "It doesn't draw any power. I checked. It draws nothing."
+    }
+  ],
+  "ferry": [
+    {
+      "text": "The “Late One”! Early again. Three crates, I'm counting out loud."
+    },
+    {
+      "text": "Leeks, yes. Carrots, yes. No meat, so today's soup will be honest."
+    },
+    {
+      "text": "Nobody touches the crates until I've listed them! You touch it, you bought it."
+    },
+    {
+      "text": "Who goes there? ...Password! ...Oh, it's the one with the hat. Come in."
+    },
+    {
+      "text": "The Hat is here! There's no face under it, I checked from the jetty."
+    },
+    {
+      "text": "A crane! Crane, crane, crane!"
+    },
+    {
+      "text": "That's my crane. The motor's from a washing machine, so now and then it tries to spin."
+    },
+    {
+      "text": "Easy, easy... Don't stare at it, it gets nervous."
+    },
+    {
+      "text": "Five fifty. Boat “Late One”, three items. On time, out of spite."
+    },
+    {
+      "text": "One boat. One person. Papers in order, because there aren't any."
+    },
+    {
+      "text": "I asked once where it all comes from. Got a finger pointing up. I don't ask any more."
+    },
+    {
+      "text": "Hear that? That's the pole on the bottom. Best sound in the station, right after the kettle."
+    },
+    {
+      "text": "The letters are in the one with the jars! I'm carrying all of them, just so you know."
+    },
+    {
+      "text": "Been running since Piotr's days. Piotr used to say “Captain”, and the hat came off."
+    },
+    {
+      "text": "Three crates. I bet on two. I owe Rudy a dinner."
+    },
+    {
+      "text": "Now arriving at platform one... arriving! My God, something on schedule at last."
+    }
+  ],
+  "trainPass": [
+    {
+      "text": "Freight. Eight cars, and one of them has a flat wheel."
+    },
+    {
+      "text": "Hear that? Braking too late. On that bend they all do."
+    },
+    {
+      "text": "Lids! Hold the lids!"
+    },
+    {
+      "text": "Plaster in the soup. Anyone asks, it’s pepper."
+    },
+    {
+      "text": "Nine cars. I had eight. Of course I did."
+    },
+    {
+      "text": "Don’t breathe. I’ve got two hundredths of play here."
+    },
+    {
+      "text": "Waiting. Waiting. ...Right, it’s gone."
+    },
+    {
+      "text": "Fourth bottle from the left always rings the loudest. No idea why. It’s empty."
+    },
+    {
+      "text": "That’s not interference, folks. That’s driving over our heads."
+    },
+    {
+      "text": "The needle can wait. Please keep the arm still until it passes."
+    },
+    {
+      "text": "Hand on the table. You don’t stitch straight in a tremor."
+    },
+    {
+      "text": "The inspector’s going over the top! Everybody show your tickets!"
+    },
+    {
+      "text": "Twelve. Or just one, but really long."
+    },
+    {
+      "text": "It’s knocking on number seventeen! I told them it was loose! I even wrote in!"
+    },
+    {
+      "text": "When it’s passing, Zenek doesn’t knock. He’s listening too."
+    },
+    {
+      "text": "No refunds for plaster on the goods."
+    },
+    {
+      "text": "The fittings are holding. One isn’t, but nobody’s standing under it."
+    },
+    {
+      "text": "Heels. They hear it first."
+    },
+    {
+      "text": "Sparks went sideways. Stand here, on the brick side."
+    },
+    {
+      "text": "An armoured one goes slower. That was an ordinary train."
+    },
+    {
+      "text": "Wave: four centimetres. The boot has floated off."
+    },
+    {
+      "text": "This train does not stop at this station. Hasn’t for twelve years. Sorry."
+    }
+  ],
+  "billiardPot": [
+    {
+      "npc": "rudy",
+      "text": "It went in. I saw nothing, I'm behind the bar."
+    },
+    {
+      "npc": "jarek",
+      "text": "Off three cushions! Off two. Fine, straight in. But I'll be telling it as three."
+    },
+    {
+      "npc": "ewa",
+      "text": "The table slopes north. Two degrees. Remember that."
+    },
+    {
+      "npc": "nina",
+      "text": "Nice. Playing for anything? I've got oranges."
+    },
+    {
+      "npc": "tomasz",
+      "text": "Piotr used to sink them like that too. Then he'd strut round the table for an hour."
+    },
+    {
+      "npc": "kuba",
+      "text": "I'm not betting. I'm watching. Watching's allowed."
+    },
+    {
+      "npc": "hela",
+      "text": "Quieter with those balls, my sauce will split."
+    }
+  ],
+  "billiardFoul": [
+    {
+      "npc": "rudy",
+      "text": "The cue ball's where it always is. Under the jukebox. Kick it twice."
+    },
+    {
+      "npc": "jarek",
+      "text": "I didn't see that. Ewa did, and she won't tell."
+    },
+    {
+      "npc": "ewa",
+      "text": "Too hard. And your foot slipped."
+    },
+    {
+      "npc": "nina",
+      "text": "The white doesn't count, I'm not paying duty on it."
+    },
+    {
+      "npc": "tomasz",
+      "text": "White in the pocket means tea for everyone. Those were the rules."
+    },
+    {
+      "npc": "kuba",
+      "text": "Ouch. I mean: shame. Who'd bet on that. Nobody bet on that."
+    }
+  ],
+  "billiardClear": [
+    {
+      "npc": "rudy",
+      "text": "Clean table. I'm racking the next one, you lot always get it crooked."
+    },
+    {
+      "npc": "jarek",
+      "text": "All nine! By tomorrow it'll be fifteen. You didn't hear it from me."
+    },
+    {
+      "npc": "ewa",
+      "text": "Clean. No tracks."
+    },
+    {
+      "npc": "nina",
+      "text": "Right, I'm not playing you for money."
+    },
+    {
+      "npc": "tomasz",
+      "text": "Well, look at that. And that felt still remembers carriage number four."
+    },
+    {
+      "npc": "hela",
+      "text": "Finished? Then wash your hands and eat."
+    }
+  ],
+  "boat": [
+    {
+      "npc": "ola",
+      "text": "Blow on her back! Gently, or she'll go out."
+    },
+    {
+      "npc": "stas",
+      "text": "The inspector will let her through. She's made of ticket."
+    },
+    {
+      "npc": "pawel",
+      "text": "Canal traffic: one vessel, paper. Heading east. Logging it."
+    },
+    {
+      "npc": "irena",
+      "text": "Departing from track one. Passengers aboard: none. Sorry. It's a pretty one."
+    },
+    {
+      "npc": "kaja",
+      "text": "That wax is good for six minutes. Enough to reach the tunnel."
+    },
+    {
+      "npc": "bruno",
+      "text": "IT FLOATS! ...It floats. Sorry. It floats."
+    },
+    {
+      "npc": "szron",
+      "text": "Hold fire. That light's ours."
+    },
+    {
+      "npc": "grzes",
+      "text": "One came back yesterday. Upstream. Zenek asked me not to say."
+    },
+    {
+      "npc": "teo",
+      "text": "Passing the marker eighteen seconds late. Weak current."
+    },
+    {
+      "npc": "ewa",
+      "text": "Current's half a step per second today. She'll make it."
+    }
+  ],
+  "guitar": [
+    {
+      "npc": "nina",
+      "text": "Keep that chord. I know how to dance to that one."
+    },
+    {
+      "npc": "rudy",
+      "text": "The E string's off a bicycle brake. Holds its tune better than the last one."
+    },
+    {
+      "npc": "jarek",
+      "text": "I know this one! It's... no, I don't. But I was humming along."
+    },
+    {
+      "npc": "tomasz",
+      "text": "Piotr knew three chords. They got us through the whole winter."
+    },
+    {
+      "npc": "hela",
+      "text": "Go on, play. Nobody asks what's in the pot when there's music."
+    },
+    {
+      "npc": "ewa",
+      "text": "Second string's flat. Leave it. It's better that way."
+    }
+  ],
+  "knifeBull": [
+    {
+      "text": "Dead centre. Don't move that hand, remember it."
+    },
+    {
+      "text": "I saw that! Boss, did you see that?"
+    },
+    {
+      "text": "Right in the eye! The target's. The target has an eye."
+    },
+    {
+      "text": "Ten."
+    }
+  ],
+  "knifeMiss": [
+    {
+      "text": "That pillar is old too. It remembers the war too. Leave it be."
+    },
+    {
+      "text": "I threw like that my whole first month. Same pillar, too."
+    },
+    {
+      "text": "If it lands in the water, I dive for it and I keep it."
+    },
+    {
+      "text": "I can do that too! I've got three points!"
+    }
+  ],
+  "knifeRecord": [
+    {
+      "text": "New score. Write it clearly, Witek will read it out loud anyway."
+    },
+    {
+      "text": "Oh, come on. That's everyone ahead of me except Staś."
+    },
+    {
+      "text": "New one on the board! Staś, you're still last!"
+    },
+    {
+      "text": "Who bet against? Because I did. Sadly, I did."
+    }
+  ],
+  "knifeGood": [
+    {
+      "text": "Even. Even beats pretty."
+    },
+    {
+      "text": "I'm just having an off day. Since Tuesday."
+    },
+    {
+      "text": "That'll do."
+    },
+    {
+      "text": "Flies nicely. Shame I know what it's for later."
+    }
+  ],
+  "knifePoor": [
+    {
+      "text": "Breathe. A knife goes on the exhale, not on the anger."
+    },
+    {
+      "text": "Staś has three. I'm only saying, you've got room to grow."
+    },
+    {
+      "text": "I can show you how to hold it! They just won't give me a knife."
+    },
+    {
+      "text": "Easy now. I had money on you missing. Thanks."
+    }
+  ],
+  "concertStart": [
+    {
+      "text": "Piotr's song. Three chords. I know two, the third I fake."
+    },
+    {
+      "text": "This one's about a train. Or a girl. Piotr never cleared that up."
+    },
+    {
+      "text": "Right, quiet down. I mean, you can talk. Just quieter."
+    },
+    {
+      "text": "Ewa, this one's not for you. I mean, you can listen. Anyone can."
+    }
+  ],
+  "concertEnd": [
+    {
+      "text": "Piotr always slipped in the third bar. I'm glad Jarek does too."
+    },
+    {
+      "text": "The glass on the end won't fill itself. Half my takings go on sentiment."
+    },
+    {
+      "text": "He looked at me in the second verse and lost the chord."
+    },
+    {
+      "text": "Lovely. Wash your hands and come to the table."
+    },
+    {
+      "text": "Half a tone flat and I can't stand still to it. So it's good."
+    },
+    {
+      "text": "Did they clap? They clapped. I heard three hands."
+    }
+  ],
+  "puppetsEnd": [
+    {
+      "text": "I paid two buttons. My jacket won't close, but it was worth it."
+    },
+    {
+      "text": "Third time today. I know the lines better than the cast."
+    },
+    {
+      "text": "Bravo. Now move along please, keep the walkway clear."
+    },
+    {
+      "text": "Did you like it? Staś played the Mast, I played everyone else."
+    },
+    {
+      "text": "I was the Mast!"
+    },
+    {
+      "text": "That curtain is my net curtain. Nobody asked, but it hangs nicely."
+    }
+  ],
+  "rideEnd": [
+    {
+      "text": "On time. Nobody will check, but on time."
+    },
+    {
+      "text": "So where did you go? Aha. Did anyone buy a souvenir?"
+    },
+    {
+      "text": "Shook my stock again. One capacitor toured half the counter."
+    },
+    {
+      "text": "It rocks. Two in the bunks stopped tossing. Tell him to run it more often."
+    }
+  ],
+  "arcadeOver": [
+    {
+      "text": "Power does that. There are helmets further down the pipe, look for them."
+    },
+    {
+      "text": "I would've gone over the top."
+    },
+    {
+      "text": "Bajt, it's squeaking F sharp again. That game of yours."
+    }
+  ],
+  "arcadeRecord": [
+    {
+      "text": "New record. Writing it down. Szron is pretending not to look."
+    },
+    {
+      "text": "I'm interrupting the show. We have a new record on the rat."
+    },
+    {
+      "text": "How many?! I've got seven hundred and sixty and a swollen thumb."
+    }
+  ],
+  "stars": [
+    {
+      "text": "The third bulb blinks because the thread's loose. Leave it. It can be a comet."
+    },
+    {
+      "text": "How long have you been lying there? Ten minutes?! I do two laps of the station in ten minutes."
+    },
+    {
+      "text": "Feet: off the canvas. Deckchair: fresh."
+    },
+    {
+      "text": "That tram up there has no pantograph. I reported it. Eighteen forty."
+    },
+    {
+      "text": "The purple one's mine. Called it. You can have the one next to it."
+    },
+    {
+      "text": "If you look long enough, they fall. Staś says it's drips. Staś doesn't know anything."
+    },
+    {
+      "text": "Sky: no change. Observers: one, in a deckchair."
+    },
+    {
+      "text": "Attention, the Tram constellation will depart with a delay. Sorry. I couldn't help myself."
+    },
+    {
+      "text": "Twenty bulbs at four watts each. Iga swore it was two."
+    }
+  ],
+  "gate": [
+    {
+      "text": "Through, click, written down. Time, name, mood. I guess the mood."
+    },
+    {
+      "text": "The middle one pulls left. The right one squeaks. Everyone uses the middle one anyway."
+    },
+    {
+      "text": "I'm not betting on how many times you'll go through today. I just know. And I'm not saying the odds."
+    },
+    {
+      "text": "GREASED YESTERDAY! ...Greased yesterday. It's supposed to run quiet. So am I."
     }
   ]
 }

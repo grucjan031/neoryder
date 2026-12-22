@@ -2,67 +2,693 @@
   "powerDip": [
     {
       "npc": "iga",
-      "text": "Szlag by to, generator w rozdzielni znów trzyma się na słowo honoru i taśmę."
+      "text": "To nie ja! To podstacja. ...Nie, to jednak ja."
     },
     {
       "npc": "iga",
-      "text": "Mira znów podkręca spawarkę w wagonie na lewym bezpieczniku, a potem ja łatam całą rozdzielnię!"
+      "text": "Wracaj, malutka, wracaj... Jest."
     },
     {
       "npc": "mira",
-      "text": "Kurwa, znowu zwarcie na linii — jeszcze chwila i stopi mi styki w wagonie."
+      "text": "Kurwa, lutowałam!"
     },
     {
       "npc": "mira",
-      "text": "Kurogane chyba właśnie sprawdziło liczniki, bo na chwilę odcięło nam fazę."
+      "text": "Iga! Słyszę, jak nic nie mówisz!"
     },
     {
       "npc": "rudy",
-      "text": "Światło w pasażu kiosków padło na dwie sekundy, a już myślałem, że będę musiał lać po ciemku na węch."
+      "text": "Nikt nie rusza szklanek. Są policzone."
     },
     {
       "npc": "rudy",
-      "text": "Mój bimber w „Ostatnim Kursie” chociaż świeci własnym blaskiem, w przeciwieństwie do lamp pod sklepieniem."
+      "text": "Kto wypił z cudzego, ten mi powie po cichu."
     },
     {
       "npc": "tomasz",
-      "text": "Spokojnie, prąd zawsze wraca, a ogień w beczce i tak grzeje pewniej niż te żarówki."
+      "text": "Siedźcie, siedźcie. Beczka się nie wyłączyła."
     },
     {
       "npc": "tomasz",
-      "text": "Bywały noce, że siedzieliśmy na drugim peronie całkiem po ciemku, więc dwie sekundy to żaden kłopot."
+      "text": "Piotr by teraz coś zaśpiewał. Okropnie fałszował."
     },
     {
       "npc": "hela",
-      "text": "Całe szczęście, że w bufecie zupa stoi na ogniu, bo z tym ich prądem nigdy nic nie wiadomo."
+      "text": "Kto mi pcha rękę do garnka?!"
     },
     {
       "npc": "hela",
-      "text": "Jeszcze raz tak mrugnie i wleję komuś chochlę wrzątku za kołnierz zamiast do miski!"
+      "text": "Nie ruszać się. Niosę wrzątek."
     },
     {
       "npc": "ola",
-      "text": "O rany, jak pod sklepieniem wszystko zgasło, to przez chwilę wyglądało jak w prawdziwym tunelu duchów!"
+      "text": "Kontroler zgasił! Nikt się nie rusza!"
     },
     {
       "npc": "ola",
-      "text": "Staś, nie puszczaj ręki! Uff, już wróciło, ale pod schodami galerii było strasznie ciemno."
+      "text": "Staś, to ty mnie trzymasz? Staś?"
     },
     {
       "npc": "bajt",
-      "text": "Hej, znowu szarpnęło napięciem w serwerowni — jeszcze jeden taki skok i spali mi dyski z nasłuchem!"
+      "text": "Nie, nie, nie, nie... Zapisało się. Chyba."
     },
     {
       "npc": "szron",
-      "text": "Zwykłe wahnięcie na linii Kurogane. Zostać na stanowiskach przy tablicy."
+      "text": "Dwie sekundy. Wszyscy stoją tam, gdzie stali."
     },
     {
       "npc": "teo",
-      "text": "Kiedyś przy takim spadku napięcia cały skład stawał na Kamiennej i światła na obu peronach gasły w sekundę."
+      "text": "Pantograf odskoczył. Zaraz złapie."
     },
     {
       "npc": "lena",
-      "text": "No pięknie, znowu wywaliło mi konsoletę w dyspozytorni w połowie zdania na nocnym paśmie."
+      "text": "...i jak państwo słyszą, u nas też ciemno. Jestem, jestem."
+    }
+  ],
+  "nightTrain": [
+    {
+      "npc": "wiesia",
+      "text": "Trzecia siedemnaście. Lampy zgaszone, koła suche. Zapisane."
+    },
+    {
+      "npc": "wiesia",
+      "text": "Stoi jedenaście sekund. Zawsze jedenaście."
+    },
+    {
+      "npc": "pawel",
+      "text": "Pojazd jeden. Załoga zero. Tego nie wpiszę, bo znowu będę tłumaczyć."
+    },
+    {
+      "npc": "szron",
+      "text": "Nie strzelać. Zawsze odjeżdża."
+    },
+    {
+      "npc": "szron",
+      "text": "Deski zostawia. Nigdy nie prosi o pokwitowanie."
+    },
+    {
+      "npc": "bruno",
+      "text": "To nie ja! Ja stoję tutaj! Wszyscy widzą, że stoję tutaj!"
+    },
+    {
+      "npc": "bruno",
+      "text": "Smarowałem jej osie. Nie pytałem, czyja."
+    },
+    {
+      "npc": "irena",
+      "text": "Na torze pierwszym... pojazd. Proszę odsunąć się od krawędzi. Proszę."
+    },
+    {
+      "npc": "ewa",
+      "text": "Bez śladów na brzegu. Sprawdzałam trzy razy."
+    },
+    {
+      "npc": "jarek",
+      "text": "Mówiłem wam! Mówiłem! ...Ewa, chodź tu bliżej. Tobie zimno."
+    },
+    {
+      "npc": "kaja",
+      "text": "Dębina. Godzina na deskę. Nie pytam skąd."
+    },
+    {
+      "npc": "grzes",
+      "text": "Zenek, to do ciebie? ...Zenek mówi, że nie."
+    },
+    {
+      "npc": "lena",
+      "text": "Przerywam walca. Państwo też to słyszą?"
+    },
+    {
+      "npc": "iga",
+      "text": "Ona nie bierze prądu. Sprawdzałam. Nic nie bierze."
+    }
+  ],
+  "ferry": [
+    {
+      "npc": "hela",
+      "text": "„Spóźniona”! I znowu przed czasem. Trzy skrzynki, liczę na głos."
+    },
+    {
+      "npc": "hela",
+      "text": "Por jest. Marchew jest. Mięsa nie ma, więc zupa będzie szczera."
+    },
+    {
+      "npc": "marek",
+      "text": "Nie dotykać skrzynek, zanim nie spiszę! Kto dotknie, ten kupił."
+    },
+    {
+      "npc": "grzes",
+      "text": "Kto płynie? ...Hasło! ...A, to ten w kapeluszu. Wpuszczam."
+    },
+    {
+      "npc": "ola",
+      "text": "Kapelusz przypłynął! Pod spodem nie ma twarzy, sprawdzałam z pomostu."
+    },
+    {
+      "npc": "stas",
+      "text": "Dźwig! Dźwig, dźwig, dźwig!"
+    },
+    {
+      "npc": "iga",
+      "text": "Mój żurawik. Silnik z pralki, więc czasem próbuje odwirować."
+    },
+    {
+      "npc": "iga",
+      "text": "Lekko, lekko... Nie patrzcie na niego, bo się denerwuje."
+    },
+    {
+      "npc": "wiesia",
+      "text": "Piąta pięćdziesiąt. Łódź „Spóźniona”, trzy sztuki. Punktualnie, na złość."
+    },
+    {
+      "npc": "szron",
+      "text": "Jedna łódź. Jeden człowiek. Papiery w porządku, bo ich nie ma."
+    },
+    {
+      "npc": "witek",
+      "text": "Pytałem raz, skąd to bierze. Pokazał palcem w górę. Więcej nie pytam."
+    },
+    {
+      "npc": "lena",
+      "text": "Słyszycie? To drąg o dno. Najlepszy dźwięk na stacji, zaraz po czajniku."
+    },
+    {
+      "npc": "olek",
+      "text": "Listy są w tej ze słoikami! Od razu mówię, że niosę wszystkie."
+    },
+    {
+      "npc": "tomasz",
+      "text": "Woził jeszcze za Piotra. Piotr mu mówił „kapitanie”, a on zdejmował kapelusz."
+    },
+    {
+      "npc": "kuba",
+      "text": "Trzy skrzynki. Obstawiałem dwie. Wiszę Rudemu kolację."
+    },
+    {
+      "npc": "irena",
+      "text": "Na peron pierwszy wpływa... wpływa! Mój Boże, wreszcie coś według rozkładu."
+    }
+  ],
+  "trainPass": [
+    {
+      "npc": "teo",
+      "text": "Towarowy. Osiem wagonów i jeden z płaskim kołem."
+    },
+    {
+      "npc": "teo",
+      "text": "Słyszysz? Za późno hamuje. Na tym łuku wszyscy za późno."
+    },
+    {
+      "npc": "hela",
+      "text": "Pokrywki! Trzymać pokrywki!"
+    },
+    {
+      "npc": "hela",
+      "text": "Tynk w zupie. Kto zapyta, temu powiem, że pieprz."
+    },
+    {
+      "npc": "kuba",
+      "text": "Dziewięć wagonów. Obstawiałem osiem. No oczywiście."
+    },
+    {
+      "npc": "mira",
+      "text": "Nie oddychaj. Mam tu luz na dwie setne."
+    },
+    {
+      "npc": "mira",
+      "text": "Czekam. Czekam. ...Dobra, przejechał."
+    },
+    {
+      "npc": "rudy",
+      "text": "Czwarta butelka od lewej zawsze dzwoni najgłośniej. Nie wiem czemu. Pusta."
+    },
+    {
+      "npc": "lena",
+      "text": "To nie zakłócenia, proszę państwa. To nam jedzie po głowie."
+    },
+    {
+      "npc": "wolan",
+      "text": "Igła poczeka. Proszę nie ruszać ręką, aż przejedzie."
+    },
+    {
+      "npc": "zofia",
+      "text": "Ręka na stół. Przy trzęsieniu szyje się krzywo."
+    },
+    {
+      "npc": "ola",
+      "text": "Kontroler jedzie górą! Wszyscy pokazują bilety!"
+    },
+    {
+      "npc": "stas",
+      "text": "Dwanaście. Albo jeden, tylko bardzo długi."
+    },
+    {
+      "npc": "bruno",
+      "text": "Tłucze na siedemnastce! Mówiłem im, że tam jest luz! Pisałem nawet!"
+    },
+    {
+      "npc": "grzes",
+      "text": "Jak jedzie, Zenek nie puka. Też słucha."
+    },
+    {
+      "npc": "marek",
+      "text": "Za tynk na towarze nie zwracam."
+    },
+    {
+      "npc": "iga",
+      "text": "Oprawy trzymają. Jedna nie trzyma, ale nad nią nikt nie stoi."
+    },
+    {
+      "npc": "feliks",
+      "text": "Obcasy. One słyszą pierwsze."
+    },
+    {
+      "npc": "kaja",
+      "text": "Iskry poszły bokiem. Stań tu, od strony cegły."
+    },
+    {
+      "npc": "szron",
+      "text": "Pancerny jedzie wolniej. Ten był zwykły."
+    },
+    {
+      "npc": "pawel",
+      "text": "Fala: cztery centymetry. But odpłynął."
+    },
+    {
+      "npc": "irena",
+      "text": "Pociąg nie zatrzymuje się na tej stacji. Od dwunastu lat. Przepraszam."
+    }
+  ],
+  "billiardPot": [
+    {
+      "npc": "rudy",
+      "text": "Wpadła. Nic nie widziałem, stoję za barem."
+    },
+    {
+      "npc": "jarek",
+      "text": "Od trzech band! Od dwóch. Dobra, prosto. Ale opowiem, że od trzech."
+    },
+    {
+      "npc": "ewa",
+      "text": "Stół leci na północ. Dwa stopnie. Pamiętaj."
+    },
+    {
+      "npc": "nina",
+      "text": "Ładnie. Gramy o coś? Mam pomarańcze."
+    },
+    {
+      "npc": "tomasz",
+      "text": "Piotr też tak trafiał. I potem godzinę chodził dumny koło stołu."
+    },
+    {
+      "npc": "kuba",
+      "text": "Nie obstawiam. Patrzę. Patrzeć wolno."
+    },
+    {
+      "npc": "hela",
+      "text": "Ciszej tam z tymi kulami, bo mi się sos zwarzy."
+    }
+  ],
+  "billiardFoul": [
+    {
+      "npc": "rudy",
+      "text": "Biała leży tam, gdzie zawsze. Pod szafą. Kopnij dwa razy."
+    },
+    {
+      "npc": "jarek",
+      "text": "Tego nie widziałem. A Ewa widziała i nie powie."
+    },
+    {
+      "npc": "ewa",
+      "text": "Za mocno. I stopa ci uciekła."
+    },
+    {
+      "npc": "nina",
+      "text": "Biała się nie liczy, nie płacę za nią cła."
+    },
+    {
+      "npc": "tomasz",
+      "text": "Biała w łuzie to herbata dla wszystkich. Takie były zasady."
+    },
+    {
+      "npc": "kuba",
+      "text": "Au. Znaczy: szkoda. Kto by stawiał. Nikt nie stawiał."
+    }
+  ],
+  "billiardClear": [
+    {
+      "npc": "rudy",
+      "text": "Pusty stół. Następne ustawiam ja, bo wy zawsze krzywo."
+    },
+    {
+      "npc": "jarek",
+      "text": "Wszystkie dziewięć! Jutro będzie, że piętnaście. Nie ode mnie."
+    },
+    {
+      "npc": "ewa",
+      "text": "Czysto. Bez śladów."
+    },
+    {
+      "npc": "nina",
+      "text": "Dobra, z tobą nie gram na pieniądze."
+    },
+    {
+      "npc": "tomasz",
+      "text": "No proszę. A sukno pamięta jeszcze wagon numer cztery."
+    },
+    {
+      "npc": "hela",
+      "text": "Skończone? To ręce umyć i jeść."
+    }
+  ],
+  "boat": [
+    {
+      "npc": "ola",
+      "text": "Dmuchnij jej w plecy! Tylko lekko, bo zgaśnie."
+    },
+    {
+      "npc": "stas",
+      "text": "Kontroler ją przepuści. Ona cała jest z biletu."
+    },
+    {
+      "npc": "pawel",
+      "text": "Ruch na kanale: jednostka jedna, papierowa. Kurs na wschód. Wpisuję."
+    },
+    {
+      "npc": "irena",
+      "text": "Odpływa z toru pierwszego. Osób na pokładzie: zero. Przepraszam. Ładna."
+    },
+    {
+      "npc": "kaja",
+      "text": "Ten stearyn to sześć minut. Do tunelu starczy."
+    },
+    {
+      "npc": "bruno",
+      "text": "PŁYNIE! ...Płynie. Przepraszam. Płynie."
+    },
+    {
+      "npc": "szron",
+      "text": "Nie strzelać. Światło nasze."
+    },
+    {
+      "npc": "grzes",
+      "text": "Wczoraj jedna wróciła. Pod prąd. Zenek prosił, żeby nie mówić."
+    },
+    {
+      "npc": "teo",
+      "text": "Mija wskaźnik osiemnaście sekund po czasie. Prąd słaby."
+    },
+    {
+      "npc": "ewa",
+      "text": "Prąd ma dziś pół kroku na sekundę. Dopłynie."
+    }
+  ],
+  "guitar": [
+    {
+      "npc": "nina",
+      "text": "Zostaw ten akord. Do niego umiem zatańczyć."
+    },
+    {
+      "npc": "rudy",
+      "text": "Struna E jest od hamulca rowerowego. Trzyma strój lepiej niż poprzednia."
+    },
+    {
+      "npc": "jarek",
+      "text": "Znam to! To jest... nie, nie znam. Ale nuciłem."
+    },
+    {
+      "npc": "tomasz",
+      "text": "Piotr znał trzy chwyty. Na całą zimę starczyło."
+    },
+    {
+      "npc": "hela",
+      "text": "Graj, graj. Przy muzyce nikt nie pyta, co w garnku."
+    },
+    {
+      "npc": "ewa",
+      "text": "Druga struna za nisko. Zostaw. Tak jest lepiej."
+    }
+  ],
+  "knifeBull": [
+    {
+      "npc": "zofia",
+      "text": "Środek. Nie ruszaj ręką, zapamiętaj ją."
+    },
+    {
+      "npc": "witek",
+      "text": "Widziałem! Szefowa, widziała szefowa?"
+    },
+    {
+      "npc": "ola",
+      "text": "Prosto w oko! Tarczy. Tarcza ma oko."
+    },
+    {
+      "npc": "szron",
+      "text": "Dziesięć."
+    }
+  ],
+  "knifeMiss": [
+    {
+      "npc": "zofia",
+      "text": "Filar też stary. Też pamięta wojnę. Zostaw go."
+    },
+    {
+      "npc": "witek",
+      "text": "Rzucałem tak przez pierwszy miesiąc. W ten sam filar."
+    },
+    {
+      "npc": "iga",
+      "text": "Jak wpadnie do wody, to ja nurkuję i ja go sobie biorę."
+    },
+    {
+      "npc": "stas",
+      "text": "Ja też tak umiem! Mam trzy punkty!"
+    }
+  ],
+  "knifeRecord": [
+    {
+      "npc": "zofia",
+      "text": "Nowy wynik. Dopisz go czytelnie, Witek i tak przeczyta na głos."
+    },
+    {
+      "npc": "witek",
+      "text": "No nie. To już mnie przeskoczyli wszyscy oprócz Stasia."
+    },
+    {
+      "npc": "ola",
+      "text": "Nowe na tablicy! Staś, dalej jesteś ostatni!"
+    },
+    {
+      "npc": "kuba",
+      "text": "Kto obstawiał przeciwko? Bo ja, niestety, ja."
+    }
+  ],
+  "knifeGood": [
+    {
+      "npc": "zofia",
+      "text": "Równo. Równo jest lepsze niż ładnie."
+    },
+    {
+      "npc": "witek",
+      "text": "A ja mam gorszy dzień. Od wtorku."
+    },
+    {
+      "npc": "szron",
+      "text": "Wystarczy."
+    },
+    {
+      "npc": "ewa",
+      "text": "Ładnie leci. Gorzej, że wiem, do czego to potem służy."
+    }
+  ],
+  "knifePoor": [
+    {
+      "npc": "zofia",
+      "text": "Oddychaj. Nóż leci na wydechu, nie na złości."
+    },
+    {
+      "npc": "witek",
+      "text": "Staś ma trzy. Tylko mówię, że wszystko przed tobą."
+    },
+    {
+      "npc": "stas",
+      "text": "Mogę ci pokazać, jak się trzyma! Ale mi nie dają noża."
+    },
+    {
+      "npc": "kuba",
+      "text": "Spokojnie. Postawiłem, że spudłujesz. Dzięki."
+    }
+  ],
+  "concertStart": [
+    {
+      "npc": "jarek",
+      "text": "Piosenka Piotra. Trzy chwyty. Dwa umiem, trzeci udaję."
+    },
+    {
+      "npc": "jarek",
+      "text": "Ta jest o pociągu. Albo o dziewczynie. Piotr nigdy nie doprecyzował."
+    },
+    {
+      "npc": "jarek",
+      "text": "Dobra, ciszej tam. To znaczy możecie gadać. Ale ciszej."
+    },
+    {
+      "npc": "jarek",
+      "text": "Ewa, to nie dla ciebie. Znaczy możesz słuchać. Wszyscy mogą."
+    }
+  ],
+  "concertEnd": [
+    {
+      "npc": "tomasz",
+      "text": "Piotr w trzecim takcie zawsze się mylił. Dobrze, że Jarek też."
+    },
+    {
+      "npc": "rudy",
+      "text": "Kieliszek z brzegu sam się nie napełni. Pół utargu mi idzie na sentymenty."
+    },
+    {
+      "npc": "ewa",
+      "text": "W drugiej zwrotce spojrzał na mnie i zgubił chwyt."
+    },
+    {
+      "npc": "hela",
+      "text": "Ładne. Ręce myć i do stołu."
+    },
+    {
+      "npc": "nina",
+      "text": "Pół tonu za nisko i nie da się przy tym ustać. Czyli dobre."
+    },
+    {
+      "npc": "jarek",
+      "text": "Klaskali? Klaskali. Słyszałem trzy ręce."
+    }
+  ],
+  "puppetsEnd": [
+    {
+      "npc": "bruno",
+      "text": "Płaciłem dwa guziki. Rozpina mi się kurtka, ale warto."
+    },
+    {
+      "npc": "bogna",
+      "text": "Trzeci raz dziś. Kwestie znam lepiej niż aktorzy."
+    },
+    {
+      "npc": "pawel",
+      "text": "Brawo. Proszę się rozejść, przejście ma być wolne."
+    },
+    {
+      "npc": "ola",
+      "text": "Podobało się? Maszt grał Staś, ja grałam wszystkich."
+    },
+    {
+      "npc": "stas",
+      "text": "Ja byłem Maszt!"
+    },
+    {
+      "npc": "irena",
+      "text": "Ta kurtyna to moja firanka. Nikt nie pytał, ale ładnie wisi."
+    }
+  ],
+  "rideEnd": [
+    {
+      "npc": "teo",
+      "text": "Punktualnie. Nikt nie sprawdzi, ale punktualnie."
+    },
+    {
+      "npc": "tadek",
+      "text": "I gdzie byliście? Aha. A pamiątkę ktoś kupił?"
+    },
+    {
+      "npc": "marek",
+      "text": "Znowu trzęsło mi towarem. Jeden kondensator zwiedził pół lady."
+    },
+    {
+      "npc": "zofia",
+      "text": "Kołysze. Dwóch na pryczach przestało się wiercić. Niech jeździ częściej."
+    }
+  ],
+  "arcadeOver": [
+    {
+      "npc": "bajt",
+      "text": "Prąd ma to do siebie. Kaski leżą dalej w rurze, szukaj."
+    },
+    {
+      "npc": "kuba",
+      "text": "Ja bym przeszedł górą."
+    },
+    {
+      "npc": "lena",
+      "text": "Bajt, ona znowu piszczy fis. Ta twoja gra."
+    }
+  ],
+  "arcadeRecord": [
+    {
+      "npc": "bajt",
+      "text": "Nowy rekord. Dopisuję. Szron udaje, że nie patrzy."
+    },
+    {
+      "npc": "lena",
+      "text": "Przerywam audycję. Mamy nowy rekord na szczurze."
+    },
+    {
+      "npc": "kuba",
+      "text": "Ile?! Ja mam siedemset sześćdziesiąt i spuchnięty kciuk."
+    }
+  ],
+  "stars": [
+    {
+      "npc": "iga",
+      "text": "Trzecia żarówka mruga, bo gwint się rusza. Zostaw. To będzie kometa."
+    },
+    {
+      "npc": "olek",
+      "text": "Ile tak leżysz? Dziesięć minut?! Ja w dziesięć minut obiegam stację. Dwa razy."
+    },
+    {
+      "npc": "feliks",
+      "text": "Stopy: poza płótno. Leżak: świeży."
+    },
+    {
+      "npc": "teo",
+      "text": "Ten tramwaj u góry nie ma pantografu. Zgłosiłem. Osiemnasta czterdzieści."
+    },
+    {
+      "npc": "stas",
+      "text": "Ta fioletowa jest moja. Zaklepana. Możesz wziąć sąsiednią."
+    },
+    {
+      "npc": "ola",
+      "text": "Jak się długo patrzy, to lecą. Staś mówi, że to krople. Staś się nie zna."
+    },
+    {
+      "npc": "pawel",
+      "text": "Niebo: bez zmian. Obserwator: jeden, na leżaku."
+    },
+    {
+      "npc": "irena",
+      "text": "Uwaga, gwiazdozbiór Tramwaj odjedzie z opóźnieniem. Przepraszam. Nie mogłam się powstrzymać."
+    },
+    {
+      "npc": "mira",
+      "text": "Dwadzieścia żarówek po cztery waty. Iga przysięgała, że po dwa."
+    }
+  ],
+  "gate": [
+    {
+      "npc": "grzes",
+      "text": "Przeszło, kliknęło, wpisane. Godzina, imię, humor. Humor zgaduję."
+    },
+    {
+      "npc": "grzes",
+      "text": "Środkowa ciągnie w lewo. Prawa skrzypi. Wszyscy i tak idą środkową."
+    },
+    {
+      "npc": "kuba",
+      "text": "Nie obstawiam, ile razy dziś przejdziesz. Po prostu wiem. I nikomu nie mówię za ile."
+    },
+    {
+      "npc": "bruno",
+      "text": "SMAROWANA WCZORAJ! ...Wczoraj smarowana. Ma chodzić cicho. Ja też próbuję."
     }
   ]
 }

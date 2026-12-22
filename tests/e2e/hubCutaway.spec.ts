@@ -23,9 +23,9 @@ const distance = (a: Point, b: Point) =>
 async function expectBowlOnCounter(page: Page) {
   const d = (await query(page, 'cutawayDebug')) as Measurement;
   expect(distance(d.bowlBase, d.rest)).toBeLessThanOrEqual(0.05);
-  // Górna powierzchnia drewnianego blatu lady Heli w hideout.json (środek z = −27).
+  // Górna powierzchnia drewnianego blatu lady Heli w hideout.json (środek z = −20,1, głębokość 1 m).
   expect(d.bowlBase[1]).toBeCloseTo(1.08, 4);
-  expect(Math.abs(d.bowlBase[2] + 27) + 0.14).toBeLessThan(0.85 / 2);
+  expect(Math.abs(d.bowlBase[2] + 20.1) + 0.14).toBeLessThan(1 / 2);
   expect(d.full).toBe(true);
   console.log(
     'Miska na ladzie',
@@ -34,6 +34,7 @@ async function expectBowlOnCounter(page: Page) {
     distance(d.bowlBase, d.rest),
   );
 }
+const CAT_SPOT = 'hub tp -16.6 9 90';
 test.beforeEach(async ({ page }) => {
   await page.goto('/?scene=hub&debug=1&fx=lite&seed=ujecie');
   await expect
@@ -47,6 +48,8 @@ for (const kind of ['noodles', 'cat']) {
   test(
     kind + ' blokuje ruch, kończy się i oddaje sterowanie',
     async ({ page }) => {
+      // Kot staje przy postaci tylko w swoim rejonie peronu.
+      if (kind === 'cat') await command(page, CAT_SPOT);
       expect(await command(page, 'cutaway ' + kind)).toBe('true');
       await expect
         .poll(() => query(page, 'hubCutaway'))
@@ -103,6 +106,7 @@ for (const kind of ['noodles', 'cat']) {
 }
 for (const key of ['skip', 'KeyE', 'Escape']) {
   test(key + ' skraca ujęcie do powrotu kamery', async ({ page }) => {
+    if (key !== 'skip') await command(page, CAT_SPOT);
     await command(page, key === 'skip' ? 'cutaway noodles' : 'cutaway cat');
     await waitSimSteps(page, key === 'skip' ? 200 : 5);
     if (key === 'skip') await command(page, 'cutaway skip');

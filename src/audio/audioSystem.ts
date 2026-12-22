@@ -52,9 +52,16 @@ interface Voice {
 
 /** Pola zdarzenia użyte w warunkach reguł. */
 interface EventFacts {
-  kind?: GameEvents['hub_prop_used']['kind'];
+  kind?:
+    | GameEvents['hub_prop_used']['kind']
+    | GameEvents['hub_night_train']['kind']
+    | GameEvents['hub_ferry']['kind']
+    | GameEvents['hub_toy']['kind'];
   channel?: GameEvents['radio_line']['channel'];
-  phase?: GameEvents['radio_line']['phase'];
+  phase?:
+    | GameEvents['radio_line']['phase']
+    | GameEvents['hub_favor']['phase']
+    | GameEvents['hub_concert']['phase'];
   faunaKind?: 'meow' | 'rat';
   tags?: readonly string[];
   killed?: boolean;
@@ -436,6 +443,16 @@ export class AudioSystem {
         return p as GameEvents['radio_line'];
       case 'hub_prop_used':
         return { kind: (p as GameEvents['hub_prop_used']).kind };
+      case 'hub_night_train':
+        return p as GameEvents['hub_night_train'];
+      case 'hub_ferry':
+        return p as GameEvents['hub_ferry'];
+      case 'hub_concert':
+        return p as GameEvents['hub_concert'];
+      case 'hub_favor':
+        return { phase: (p as GameEvents['hub_favor']).phase };
+      case 'hub_toy':
+        return p as GameEvents['hub_toy'];
       case 'hub_fauna_sound': {
         const e = p as GameEvents['hub_fauna_sound'];
         return { faunaKind: e.kind, point: e.point };

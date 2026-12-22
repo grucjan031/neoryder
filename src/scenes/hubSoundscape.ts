@@ -26,6 +26,10 @@ export class HubSoundscape {
     parent: Object3D,
     layout: HubLayout,
     private readonly extraSources: readonly AmbienceSource[] = [],
+    /** Mnożniki głośności wg rodzaju źródła (pora stacji). */
+    gains: Readonly<Record<string, number>> = {},
+    /** Scena wieczornego koncertu; bez niej nie ma źródła `concert`. */
+    stage: Vec3 | null = null,
   ) {
     this.train = new HubTrain(
       ctx.rng.fork('hub-train'),
@@ -39,10 +43,17 @@ export class HubSoundscape {
     );
     this.mesh = new InstancedMesh(
       new BoxGeometry(1, 1, 1),
-      new MeshBasicMaterial({ color: ctx.tuning.hub.trainDustColor }),
+      new MeshBasicMaterial({
+        color: ctx.tuning.hub.trainDustColor,
+        transparent: true,
+        opacity: ctx.tuning.hub.trainDustOpacity,
+        depthWrite: false,
+      }),
       this.dust.particles.length,
     );
     this.mesh.name = 'hub-train-dust';
+    // Kontur jest grubszy niż okruch: bez tego pył wygląda jak czarne kwadraty.
+    this.mesh.userData.noOutline = true;
     this.mesh.frustumCulled = false;
     this.mesh.count = 0;
     parent.add(this.mesh);
@@ -50,9 +61,26 @@ export class HubSoundscape {
       layout,
       loadAmbience(ambienceData),
       ctx.tuning.audio,
-    );
-    this.extraOffset = this.sources.length;
+    ).map((source) => {
+      const factor = gains[source.kind];
+      return factor === undefined
+        ? source
+        : {
+            ...source,
+            gain:
+              (source.gain ??
+                ctx.tuning.audio.ambienceProfiles[source.kind].gain) * factor,
+          };
+    });
     this.portalIndex = this.sources.findIndex((x) => x.kind === 'rumble');
+    if (stage)
+      this.sources.push({
+        kind: 'concert',
+        position: stage,
+        radiusM: ctx.tuning.audio.ambienceProfiles.concert.radiusM,
+        gain: 0,
+      });
+    this.extraOffset = this.sources.length;
     ctx.audio?.setAmbience([...this.sources, ...extraSources]);
     const offTrain = ctx.commands?.register(
       'hub train',
@@ -88,6 +116,15 @@ export class HubSoundscape {
     this.ctx.audio?.setAmbience([...this.sources, ...this.extraSources]);
   }
 
+  /** Głośność koncertu na scenie baru; piosenka rusza od początku, gdy poziom przestaje być zerem. */
+  setConcert(level: number): void {
+    const index = this.sources.findIndex((x) => x.kind === 'concert');
+    const source = this.sources[index];
+    if (!source) return;
+    source.gain = level * this.ctx.tuning.audio.ambienceProfiles.concert.gain;
+    this.ctx.audio?.updateAmbienceSource(index, source.position, source.gain);
+  }
+
   /**
    * Przejazd pociągu w portalu E (dudnienie źródła `rumble`, obwiednia sin²).
    * Wołane przez zdarzenie `hideout_train_light_started` oraz ręcznie (`hub portaltrain`).
@@ -98,14 +135,21 @@ export class HubSoundscape {
     this.portalPass = { elapsedS: 0, durationS: d };
   }
 
-  step(dt: number, player: Vec3): void {
+  get trainProgress(): number | null {
+    return this.train.progress;
+  }
+
+  /** Zwraca true w szczycie przejazdu pociągu nad stacją. */
+  step(dt: number, player: Vec3): boolean {
     const pass = this.portalPass;
     if (pass) {
       pass.elapsedS += dt;
       if (pass.elapsedS >= pass.durationS) this.portalPass = null;
     }
-    if (this.train.step(dt)) this.dust.burst(player);
+    const peak = this.train.step(dt);
+    if (peak) this.dust.burst(player);
     this.dust.step(dt);
+    return peak;
   }
 
   /** `suspended`: stacja otwarta - zegar przejazdu stoi, więc audio jak przy pauzie. */

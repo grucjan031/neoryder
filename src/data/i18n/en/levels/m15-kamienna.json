@@ -1,12 +1,6 @@
 {
   "name": "Kamienna Junction",
   "setPieces": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
     {
       "rows": [
         "M01 MASTS        PLATFORM 1",

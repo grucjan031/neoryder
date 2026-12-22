@@ -1,0 +1,771 @@
+{
+  "looks": [
+    {
+      "id": "look_locks",
+      "name": "Kłódki na siatce",
+      "lines": [
+        "Rowerowa, dwie pary inicjałów. Kluczyk wisi obok na sznurku. Nikt go nie zabrał.",
+        "Najmniejsza ma wydrapane: „Ola + Staś + kot”.",
+        "Szyfrowa. Ktoś zostawił na niej 3-1-7.",
+        "Na samym dole kłódka z magazynu Kurogane, przestrzelona. Też ma inicjały."
+      ],
+      "shifts": {
+        "night": ["Siatka dzwoni po cichu. Na kładce nikogo."]
+      }
+    },
+    {
+      "id": "look_greenhouse",
+      "name": "Kartka na słupku",
+      "lines": [
+        "Pismo Heli: „Pomidor pierwszy: żyje. Pomidor drugi: żyje. Pomidor trzeci: Kuba”.",
+        "Niżej: „Podlewać! B.” I pod spodem: „Nie podlewać. H.”",
+        "Na odwrocie lista, kto wyjada szczypiorek. Osiem razy „J.”"
+      ],
+      "shifts": {
+        "dawn": ["Dopisane dzisiaj: „Pomidor drugi: zielony, ale się stara”."]
+      }
+    },
+    {
+      "id": "look_case_board",
+      "name": "Tablica kapitana",
+      "lines": [
+        "Zdjęcia, pinezki, sznurek. Sznurek biegnie przez całą tablicę i kończy się na pustym miejscu.",
+        "W rogu kartka z trzema pytajnikami: „But, lewy. KTO”.",
+        "Rachunek za herbatę z września. Też przypięty, też połączony sznurkiem."
+      ],
+      "shifts": {
+        "night": ["Pod tablicą stoją dwa buty, równo jak na odprawie."]
+      }
+    },
+    {
+      "id": "look_hook_map",
+      "name": "Mapa z haczykami",
+      "lines": [
+        "Dwa wyjścia z sektora zaznaczone na zielono. W trzecim miejscu jest plaster.",
+        "Na jednym haczyku wisi klucz od piwnicy. Kamienicy nad piwnicą już nie ma.",
+        "Róg mapy obgryziony. Ktoś obrysował ślady zębów i wpisał datę."
+      ]
+    },
+    {
+      "id": "look_gate",
+      "name": "Brama",
+      "lines": [
+        "Po drugiej stronie ktoś kaszle. Potem udaje, że go nie ma.",
+        "Na framudze kreski, po trzy i po cztery. W ostatnim rzędzie ktoś się pomylił i przeprosił: „sory”."
+      ],
+      "shifts": {
+        "night": ["Trzy stuknięcia. Potem cisza i zapach smaru."],
+        "dawn": ["Pięć stuknięć. Ktoś odchodzi, szurając kapciami."]
+      }
+    },
+    {
+      "id": "look_nook",
+      "name": "Miejsce Kuriera",
+      "lines": [
+        "Hak, półka i pół ławki. Na taśmie: KURIER. Kartka od Szrona: „Zajęte”.",
+        "Płaszcz jeszcze mokry. Ktoś podstawił blachę, żeby kapało po cichu."
+      ],
+      "campaign": [
+        {
+          "after": "m02-punkt-kontrolny",
+          "lines": ["Słoik od Heli. Na etykiecie: „Nie rzepa”. W środku rzepa."]
+        },
+        {
+          "after": "m05-adiutant",
+          "lines": [
+            "Buty z nową podeszwą. Kartka: „Lewa pięta. Już dobrze. F.”"
+          ]
+        },
+        {
+          "after": "m08-kwarantanna",
+          "lines": [
+            "Rysunek: pociąg, woda i ktoś z rękami w górze. Kontroler wyszedł fioletowy.",
+            "Pod rysunkiem mniejszy podpis: „to nie jest skarga”."
+          ]
+        },
+        {
+          "after": "m11-nadajnik",
+          "lines": [
+            "Czołówka od Igi. Na kablu metka: „Zbędny”. Świeci na niebiesko, innego szkła nie było."
+          ]
+        },
+        {
+          "after": "m14-palacz",
+          "lines": ["Kubek Tomasza, dnem do góry. Nikt nic nie dopisał."]
+        },
+        {
+          "after": "m17-przerwa-w-dostawie",
+          "lines": [
+            "Skarpety od Łucji. Obie lewe. „Dziecko, w bucie nie widać”."
+          ]
+        },
+        {
+          "after": "m20-cisza",
+          "lines": [
+            "Na łańcuszku śrubka. Ta od wtorku. Bez kartki, tylko odcisk palca w smarze.",
+            "Półka pełna. Szron dopisał pod „Zajęte” drugie słowo: „Nadal”."
+          ]
+        }
+      ],
+      "shifts": {
+        "night": [
+          "Na ławce złożony koc. Prycze są na górze, ale komuś przyszło do głowy, że bywa różnie."
+        ],
+        "dawn": ["Płaszcz wisi suchy i na lewą stronę. Łucja już tu była."]
+      }
+    },
+    {
+      "id": "look_door3",
+      "name": "Trzecie drzwi",
+      "lines": [
+        "Guma na krawędzi wytarta w jednym miejscu, na szerokość dłoni.",
+        "W szparze tkwi bilet złożony na cztery. Drzwi się na nim nie domykają.",
+        "Za szybą dwa siedzenia i rozkład ważny do dnia, w którym zamknęli stację."
+      ],
+      "shifts": {
+        "dawn": ["Na szybie świeży odcisk dłoni. Jeszcze ciepły."]
+      }
+    },
+    {
+      "id": "look_booth",
+      "name": "Kasa Teo",
+      "lines": [
+        "Na ladzie pokrywka od słoika z narysowanymi wskazówkami. Pokazuje szóstą.",
+        "Rozkład jazdy. „6:02” skreślone, nad nim „6:00”. Znowu skreślone.",
+        "Szuflada na bilety. Zamiast biletów guziki, posortowane według linii."
+      ]
+    },
+    {
+      "id": "look_notices",
+      "name": "Słup ogłoszeń",
+      "lines": [
+        "„Zebranie odwołane, bo wszyscy przyszli”. Podpisano: Teo.",
+        "Od kartki „Odwaga” oderwano prawie wszystkie paski. Zostały dwa."
+      ],
+      "campaign": [
+        {
+          "after": "m06-odlewnia",
+          "lines": [
+            "Nowa kartka: „Dziękujemy za zwrot drabiny. Prosimy jeszcze o szczeble”."
+          ]
+        },
+        {
+          "after": "m09-brat",
+          "lines": [
+            "Pod kursem tańca dopisek: „Mam buty, nie mam odwagi. J.” Obok przypięty pasek z sąsiedniej kartki."
+          ]
+        },
+        {
+          "after": "m16-sala-monitorow",
+          "lines": ["Kurs tańca, nowy dopisek: „Partner jest. Depcze. E.”"]
+        },
+        {
+          "after": "m20-cisza",
+          "lines": [
+            "Ktoś zdjął wszystko i powiesił jedną kartkę: „Jutro też jest dzień. Sprzątanie o ósmej”."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look_charge",
+      "name": "Punkt ładowania",
+      "lines": [
+        "Piętnaście urządzeń na jednej listwie. Miś też się ładuje i Staś nie przyjmuje uwag.",
+        "Na liczniku kartka: „Kto kręcił ostatni, ten wie”. Nikt się nie przyznaje."
+      ],
+      "campaign": [
+        {
+          "after": "m13-kamerton",
+          "lines": [
+            "Przy korbie lista dyżurów. Kapitan wpisany trzy razy, zawsze na trzecią w nocy."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look_growth",
+      "name": "Miarka",
+      "lines": [
+        "Najwyżej Witek, z dopiskiem „skacze”. Hela kazała się wymazać i ktoś ją narysował grubiej.",
+        "Staś urósł od maja pięć centymetrów. Dwa z nich to czapka."
+      ],
+      "campaign": [
+        {
+          "after": "m10-archiwum",
+          "lines": [
+            "Nowa kreska: „Kurier”. Obok obliczenia, ile odjąć za plecak."
+          ]
+        },
+        {
+          "after": "m20-cisza",
+          "lines": [
+            "Kreska Oli wyżej o dwa palce. Pod datą dopisane: „mierzone na śniadaniu, wszyscy byli”."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look_fort",
+      "name": "Fort",
+      "lines": [
+        "Na kartonie napis: „DOROŚLI PUKAJĄ”. Pod spodem mniejszym: „kot nie musi”.",
+        "W środku dwie skarpety i przekaźnik zawinięty w chustkę. Podpisany: „bilet główny”.",
+        "Na ścianie kontroler: płetwy, czapka i trzy bilety w zębach."
+      ],
+      "shifts": {
+        "night": ["Z łóżka obok słychać cichutkie „bzzz”."]
+      },
+      "campaign": [
+        {
+          "after": "m06-odlewnia",
+          "lines": [
+            "Na kartonie napis: „DOROŚLI PUKAJĄ”. Pod spodem mniejszym: „kot nie musi”.",
+            "Po przekaźniku został ślad w kurzu. Obok pokwitowanie: „Oddane. Iga dała za to latarkę”.",
+            "Na ścianie kontroler: płetwy, czapka i trzy bilety w zębach."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look_boots",
+      "name": "Buty pod ścianą",
+      "lines": [
+        "W lewym leży mała śrubka. Ktoś szuka takiej od wtorku.",
+        "Kalosz w kaczki, rozmiar dziecięcy. Guma spękana, kaczki całe.",
+        "Karteczka na sznurówce: „nie moje, ale ładne”."
+      ]
+    },
+    {
+      "id": "look_memorial",
+      "name": "Ściana zaginionych",
+      "lines": [
+        "Pod zdjęciem chłopca bilet ulgowy, skasowany w jedną stronę.",
+        "Kilka nazwisk dopisano ołówkiem. Przy jednym: „wsiadał w ostatniej chwili”.",
+        "Pod wypaloną świeczką stoi pudełko nowych. Ktoś odlicza je po siedem."
+      ],
+      "shifts": {
+        "night": [
+          "Wszystkie świeczki się palą. O tej porze ktoś musiał obejść całą ścianę."
+        ]
+      }
+    },
+    {
+      "id": "look_books",
+      "name": "Półka z książkami",
+      "lines": [
+        "„Regulamin przewozu osób”. Wszystkie zakazy podkreślone. Na marginesie: „ha”.",
+        "Kryminał bez ostatniej strony. Na okładce ołówkiem: „to listonosz. J.”",
+        "Zeszyt w kratkę, numer siedemnaście. Same godziny. „Odkładać na miejsce. W.”"
+      ]
+    },
+    {
+      "id": "look_coats",
+      "name": "Wieszak w Kuźni",
+      "lines": [
+        "Długi płaszcz, torba i fartuch. W kieszeni płaszcza kawałek kredy.",
+        "Fartuch Miry ma w rękawie pilnik. Zapasowy. I jeszcze jeden w drugim."
+      ]
+    },
+    {
+      "id": "look_lookout",
+      "name": "Posterunek na dachu składu",
+      "lines": [
+        "Koc, skrzynka i lornetka bez jednego szkła. Przez drugie widać tylko wodę.",
+        "Termos z kartką: „dla pana Bruna, bo ziąb”. Herbata, jeszcze ciepła."
+      ],
+      "shifts": {
+        "night": [
+          "Termos pusty. Pod spodem druga kartka, wielkimi literami: „DZIĘKUJĘ!!!”."
+        ]
+      }
+    },
+    {
+      "id": "look_desk",
+      "name": "Biurko Bajta",
+      "lines": [
+        "Ankieta: „Jak oceniasz niedawne włamanie?” Zaznaczone cztery gwiazdki.",
+        "Puszka z napisem „nity”. Pachnie kawą.",
+        "Karteczka na monitorze: „spać”. Data sprzed trzech tygodni."
+      ],
+      "shifts": {
+        "night": [
+          "Otwarte okno rozmowy. Ktoś z Orbisu pisze. Przestaje. Znowu pisze."
+        ]
+      }
+    },
+    {
+      "id": "look_laundry",
+      "name": "Pralka i kosz",
+      "lines": [
+        "Siedemnaście skarpet. Wszystkie lewe, Łucja sprawdzała dwa razy.",
+        "Kurtka z czarnym rękawem. Na metce dopisane: „to NIE jest smar. B.”"
+      ]
+    },
+    {
+      "id": "look_courier",
+      "name": "Plan tras",
+      "lines": [
+        "Trzy trasy, wszystkie Olka. Przy dworcu kartka: „tu gryzie”.",
+        "Rekordy: Olek, Olek, Olek, Bajt. Nad nimi Szron, 4:10. Charakter pisma: Ola.",
+        "Bajt: czterdzieści jeden minut. Dopisane: „windy nie było, była drzemka”."
+      ],
+      "shifts": {
+        "dawn": [
+          "Skrzynia roweru pełna, opony twarde. Olek stoi w kolejce po zupę i patrzy na zegar."
+        ]
+      }
+    },
+    {
+      "id": "look_lesson",
+      "name": "Tablica",
+      "lines": [
+        "Skąd jest prąd: „z gniazdka” skreślone, „od Igi” zostało. Tomasz nie poprawiał.",
+        "Siedem razy sześć to czterdzieści dwa buty. Feliks poprawił na czterdzieści jeden.",
+        "Słońce ma okulary. Nikt z rysujących nie widział go bez krat."
+      ],
+      "shifts": {
+        "dawn": ["Lekcja trwa. Temat napisany równo, reszta już z ławek."]
+      }
+    },
+    {
+      "id": "look_lantern",
+      "name": "Latarnia dworcowa",
+      "lines": [
+        "Stalowy kosz latarni z peronu. Na metce: „Bruno, bocznica 17. Nie siadać”.",
+        "Kreda na obręczy: „2,83 m bez haka”. Niżej, inną ręką: „przez drzwi nie wejdzie i tak”.",
+        "W środku wisi żarówka na kablu. Ktoś zawiązał jej kokardę."
+      ],
+      "campaign": [
+        {
+          "after": "m03-list-przewozowy",
+          "lines": [
+            "Doszła misa z zaworem. Kurek kręci się w obie strony i w obie syczy.",
+            "Metka na zaworze: „Mira mówi, że dobry. Iga mówi, że do wanny”."
+          ]
+        },
+        {
+          "after": "m06-odlewnia",
+          "lines": [
+            "Dach odlany w Hutach, jeszcze pachnie piaskiem. Od spodu wybite: ZAKŁAD 4, ODPAD.",
+            "Na okapie numer 1. Nikt nie pamięta, żeby były następne."
+          ]
+        },
+        {
+          "after": "m10-archiwum",
+          "lines": [
+            "Trzy szyby na miejscu. Szkło z kloszy, z butelek i z jednych drzwi, o które Szron nie pyta.",
+            "W zielonej szybie widać wytłoczone „…RZKA”. Rudy oddał butelkę dopiero pustą."
+          ]
+        },
+        {
+          "after": "m13-kamerton",
+          "lines": [
+            "Komplet. Postać z latarnią ma czapkę Tea, bo Teo pozował.",
+            "Skład na szybie ma numer 402. Podobno numer wybierała Wiesia i nie było dyskusji."
+          ]
+        },
+        {
+          "after": "m15-kamienna",
+          "lines": [
+            "Jednej szyby nie ma od nocy obławy. W jej miejscu blacha i dziurki od gwoździa.",
+            "Dziurki układają się w pięć gwiazd. Pod spodem kredą słońce, na wszelki wypadek."
+          ]
+        },
+        {
+          "after": "m17-przerwa-w-dostawie",
+          "lines": [
+            "Pali się. Prąd z Bulwaru, przewód Igi, taśma Miry.",
+            "Przez gwiazdy Stasia świeci jaśniej niż przez szkło."
+          ]
+        },
+        {
+          "after": "m20-cisza",
+          "lines": [
+            "Pusty hak. Na nim kartka: „Wisi u siebie. B.”",
+            "Na suwnicy została jedna śruba. Mira twierdzi, że zapasowa."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look_puppets",
+      "name": "Teatrzyk",
+      "lines": [
+        "Kukiełka Szrona ma naparstek. Szron obejrzał próbę i zapytał, czy naparstek jest umyty.",
+        "W puszce czternaście guzików. Jeden mundurowy, z nitką.",
+        "Kurier z tektury ma miecz z łyżeczki. Torba otwiera się naprawdę, w środku jest landrynka."
+      ],
+      "campaign": [
+        {
+          "after": "m06-odlewnia",
+          "lines": [
+            "Maszt stoi z rolek po papierze. Wiesia szuka tych rolek od wtorku.",
+            "Pod sceną scenariusz na paragonie: „Maszt gada. Szron idzie. Koniec”."
+          ]
+        },
+        {
+          "after": "m12-sluza",
+          "lines": [
+            "Doszła lalka w białym fartuchu. Leczy Maszt, bo Staś uznał, że Maszt też jest chory."
+          ]
+        },
+        {
+          "after": "m14-palacz",
+          "lines": [
+            "Kukiełka z pogrzebaczem leży twarzą do desek. Na sznurku kartka: „śpi, nie ruszać”."
+          ]
+        },
+        {
+          "after": "m15-kamienna",
+          "lines": [
+            "Na afiszu przekreślona data. Pod spodem: „Zaczniemy, jak będzie komplet”.",
+            "Ktoś dołożył trzecią kukiełkę w za dużej kurtce. Z tyłu wypisane: „Tymon, tymczasowy”."
+          ]
+        },
+        {
+          "after": "m18-strojenie",
+          "lines": [
+            "Tymczasowy Tymon dostał rękawy na miarę. Szyła Mira, szew trzyma jak spaw."
+          ]
+        },
+        {
+          "after": "m20-cisza",
+          "lines": [
+            "Repertuar na dziś: „Cisza”. Aktorzy stoją cztery sekundy i się kłaniają. Bilety wyprzedane."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look_zero",
+      "name": "Motorniczy Zenon",
+      "lines": [
+        "Motorniczy Zenon ma guziki zamiast oczu. Staś twierdzi, że mruga, jak się wyjdzie.",
+        "Na pulpicie kredą: „NIE ROZMAWIAĆ Z MOTORNICZYM”. Niżej, dziecięcą ręką: „można, jak stoi”.",
+        "Dzwonek działa. Tomasz prosi, żeby po dwudziestej drugiej nie."
+      ],
+      "campaign": [
+        {
+          "after": "m06-odlewnia",
+          "lines": [
+            "Zenon dostał bilet miesięczny. Już skasowany, więc wszystko się zgadza."
+          ]
+        },
+        {
+          "after": "m14-palacz",
+          "lines": [
+            "Obok Zenona stoi kubek po herbacie. Nikt go nie umył i nikt nie przestawił."
+          ]
+        },
+        {
+          "after": "m15-kamienna",
+          "lines": [
+            "Woda nie sięgnęła nawet kół. Zenon ma to wpisane jako kurs bez opóźnień."
+          ]
+        },
+        {
+          "after": "m20-cisza",
+          "lines": [
+            "Na kolanach ma bilet do stacji „Góra”. W jedną stronę, ulgowy."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look_relics",
+      "name": "Gablota",
+      "lines": [
+        "Czapka dyżurnego, lizak, kasownik. Kartka: „Kasownik gryzie. Sprawdzone. Kuba”.",
+        "Czajnik z wgnieceniem w kształcie czoła. Tomasz nie chce powiedzieć, czyjego.",
+        "Klucz od zwrotnicy numer 3. Zwrotnica leży pod wodą, klucz leży tutaj."
+      ],
+      "campaign": [
+        {
+          "after": "m10-archiwum",
+          "lines": [
+            "Na zdjęciu obsada stacji, dwadzieścia trzy osoby. Bajt ma już siedemnaście nazwisk."
+          ]
+        },
+        {
+          "after": "m15-kamienna",
+          "lines": [
+            "Czajnik ma drugie wgniecenie, od odłamka. Wiesia dopisała godzinę: 4:02."
+          ]
+        },
+        {
+          "after": "m20-cisza",
+          "lines": [
+            "Obok klucza wolne miejsce i karteczka: „na klucz do Masztu, jak Bajt go odda”."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look_xray",
+      "name": "Klisze Zofii",
+      "lines": [
+        "Dłoń. Cztery palce kostne, piąty z katalogu.",
+        "Kolano ze śrubami. Na kopercie: „kolano worka”.",
+        "Klatka piersiowa, w środku guzik. Podpis: „Staś. Wyszedł w środę”."
+      ],
+      "shifts": {
+        "night": [
+          "Podświetlarka brzęczy. Zofia zostawia ją włączoną zamiast lampki."
+        ]
+      }
+    },
+    {
+      "id": "look_limbs",
+      "name": "Ściana protez",
+      "lines": [
+        "Ręka robocza, lewa. Metka: „Bruno, na poniedziałek. Nie otwierać nią konserw”.",
+        "Mała dłoń z rurek po długopisach. Obok trzy większe, na później.",
+        "Pudełko obiektywów. Napis: „Oczy, używane. Dwa widzą lepiej w nocy”."
+      ],
+      "campaign": [
+        {
+          "after": "m13-kamerton",
+          "lines": [
+            "Cztery haki puste. Na taśmie: „wydane, Taras”.",
+            "Nowa metka: „Prawa, kobieca. Ma umieć trzymać kubek”."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look_leeches",
+      "name": "Pijawki",
+      "lines": [
+        "Trzy słoje. Na wieczkach tasiemki: „rano”, „noc”, „urlop”.",
+        "Jedna ma imię. Kartka: „Prezes. Nie brać do palców”.",
+        "Cennik na kółku: „Pijawka: słoik kompotu. Zdjęcie pijawki: drugi słoik”."
+      ],
+      "shifts": {
+        "night": [
+          "Słój „noc” pusty. Na taborecie ktoś śpi z podwiniętym rękawem."
+        ]
+      }
+    },
+    {
+      "id": "look_card",
+      "name": "Karta: KURIER",
+      "lines": [
+        "Pismo Zofii: „Uczulenia: ochrona Kurogane. Apetyt: tak”.",
+        "Wyjścia na górę: {runs}. O własnych nogach: {victories}."
+      ],
+      "deaths": [
+        {
+          "min": 1,
+          "lines": [
+            "Powroty na noszach: {deaths}. Kreski ołówkiem, jak przy butelkach mleka.",
+            "Wyjścia na górę: {runs}. O własnych nogach: {victories}."
+          ]
+        },
+        {
+          "min": 5,
+          "lines": [
+            "Powroty na noszach: {deaths}. Zofia dokleiła drugą kartkę.",
+            "Na marginesie: „Znowu lewy bark. Czym ten Kurier otwiera drzwi?”",
+            "Wyjścia na górę: {runs}. O własnych nogach: {victories}."
+          ]
+        },
+        {
+          "min": 20,
+          "lines": [
+            "Powroty na noszach: {deaths}. Od dwudziestego Zofia stawia kropki.",
+            "Doklejony kwit od Bogny: „Zszywanie płaszcza, abonament”.",
+            "Wyjścia na górę: {runs}. O własnych nogach: {victories}."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look_lost",
+      "name": "Rzeczy znalezione",
+      "lines": [
+        "Parasole, sztuk jedenaście. Na każdej zawieszce data i numer wagonu.",
+        "Szczęka w szklance. Zawieszka: „Właściciel dzwonił, ale nie zrozumiałem”.",
+        "Miś bez oka. Zawieszka: „Jedzie do końca. Pilnuje reszty”.",
+        "Pusta zawieszka na haku. „Klucz do domu T.M. Odbierze osobiście”."
+      ],
+      "shifts": {
+        "night": ["Ktoś odłożył misia bliżej lampki."]
+      }
+    },
+    {
+      "id": "look_panorama",
+      "name": "Przednia szyba",
+      "lines": [
+        "Zamiast szyby karton z morzem. Szyny, plaża, latarnia. Pachnie farbą plakatową.",
+        "Mewa jest większa od żaglówki. Podpis z tyłu: „Staś, autor mewy”.",
+        "Kot na semaforze ma minę dyżurnego ruchu."
+      ],
+      "campaign": [
+        {
+          "after": "m20-cisza",
+          "lines": [
+            "Na plaży ktoś domalował osobę z plecakiem. Siedzi. Nigdzie nie biegnie."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look_diorama",
+      "name": "Makieta Tea",
+      "lines": [
+        "Cała stacja w skali „na oko”. Kot wyszedł większy od wagonu.",
+        "Dwoje dzieci na krawędzi peronu, guzik i wosk. Teo przykleił je najmocniej.",
+        "Szron ma dwa centymetry i nadal wygląda, jakby kazał się przesunąć."
+      ],
+      "campaign": [
+        {
+          "after": "m15-kamienna",
+          "lines": [
+            "Kładka sklejona drugi raz. Klej jeszcze pachnie.",
+            "Przy beczce w barze stoi pusty taboret z zapałki."
+          ]
+        },
+        {
+          "after": "m20-cisza",
+          "lines": [
+            "Nowa figurka przy bramie: płaszcz, plecak, walizka na kablu. Podpis: „nasz Kurier”."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look_rat",
+      "name": "Nit",
+      "lines": [
+        "Szczur w okularach spawalniczych. Trzyma nakrętkę i nie odda.",
+        "Nit obwąchuje rękaw. Coś z tego rękawa już mu się należy.",
+        "Drapanie za uchem zostało przyjęte. Nakrętka nadal jego."
+      ],
+      "shifts": {
+        "night": ["Nit nie śpi. Pilnuje fotela, na którym nikt nie siedzi."]
+      }
+    },
+    {
+      "id": "look_fridge",
+      "name": "Najzimniejsza szafa",
+      "lines": [
+        "Góra: archiwum rozmów Orbisu. Dół: ogórki.",
+        "Kartka na drzwiczkach: „Kto zjadł 192.168.0.4?”",
+        "Garnek Heli, podpisany. Termometr rysuje falę: ktoś ciągle tu zagląda."
+      ]
+    },
+    {
+      "id": "look_ledger",
+      "name": "Księga wyjść",
+      "lines": [
+        "Przy każdym nazwisku dwie godziny: wyjście i powrót. Przy niektórych tylko jedna.",
+        "Ostatni wpis: „Kurier. Buty mokre, humor bez zmian”.",
+        "Rachunek na marginesie: 43. Przekreślony i policzony od nowa. Znowu 43."
+      ],
+      "campaign": [
+        {
+          "after": "m13-kamerton",
+          "lines": [
+            "Margines: 43 minus 13. Trzydzieści napisane ołówkiem, żeby dało się zetrzeć."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look_capes",
+      "name": "Mokre rzeczy",
+      "lines": [
+        "Pięć peleryn, jedna dziecięca. W dziecięcej kieszeni mieszka ślimak.",
+        "Parasol z napisem „pożyczony”. Od kogo, nie napisano.",
+        "Trzy pary butów schną według rozmiaru. Ktoś ma na to system."
+      ]
+    },
+    {
+      "id": "look_scores",
+      "name": "Tablica poligonu",
+      "lines": [
+        "Tabliczki: młot to Szron, kubek to Witek. Kto jest szczurem, nikt się nie przyznał. Szczur prowadzi.",
+        "Błyskawica ma dopisane: „zostawić dla Kuriera”.",
+        "Rękawica na gwoździu. Lewa. Prawą ktoś jeszcze nosi."
+      ]
+    },
+    {
+      "id": "look_spikes",
+      "name": "Czterdzieści trzy gwoździe",
+      "lines": [
+        "Na każdym gwoździu tabliczka: imię i godzina, o której ktoś przestał czekać na peronie i zaczął czekać tutaj.",
+        "Czterdziesty czwarty otwór jest pusty. Ktoś zakleił go gumą do żucia, żeby nie kusił.",
+        "„Adam, peron 2.” Główka wytarta do połysku, jak klamka."
+      ],
+      "campaign": [
+        {
+          "after": "m13-kamerton",
+          "lines": [
+            "Trzynaście gwoździ wyjęto. W otworach stoją łuski po nabojach, w łuskach niezapominajki.",
+            "Tabliczki trzynastu leżą czystą stroną do góry. Bogna mówi, że tak się suszy pranie i ludzi."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look_stars",
+      "name": "Mapa nieba",
+      "lines": [
+        "Trzy gwiazdozbiory, dwadzieścia żarówek. Podpis: „Iga, instalacje i kosmos”.",
+        "Z boku instrukcja: „Nie gapić się dłużej niż kwadrans. Szyja”.",
+        "Błyskawica, Tramwaj, Dom. Przy Domu strzałka: „ten na końcu, bo najdroższy w żarówkach”."
+      ],
+      "campaign": [
+        {
+          "after": "m01-maszty",
+          "lines": [
+            "Pierwsza żarówka odhaczona. Obok data i odcisk usmarowanego kciuka."
+          ]
+        },
+        {
+          "after": "m06-odlewnia",
+          "lines": [
+            "Błyskawica pali się cała. Iga dopisała zużycie prądu i trzy wykrzykniki. Radosne."
+          ]
+        },
+        {
+          "after": "m14-palacz",
+          "lines": [
+            "Tramwaj świeci do ostatniej lampki. Teo poprawił ołówkiem: „to jest skład typu 102”."
+          ]
+        },
+        {
+          "after": "m20-cisza",
+          "lines": [
+            "Wszystko odhaczone. Na dole nowy, pusty prostokąt z podpisem: „następne niebo”."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look_skeleton",
+      "name": "Pan Czesław",
+      "lines": [
+        "Kartka na statywie: „Pan Czesław. Pacjent wzorowy, nie odzywa się”.",
+        "Lewe ramię z Kuźni, na próbę. Bruno notuje: „Czesław nie zgłasza uwag”.",
+        "Tabliczka „Następny” wisi na nim, bo Zofia nie lubi krzyczeć."
+      ],
+      "shifts": {
+        "night": [
+          "Po zmroku dzieci obchodzą go szerokim łukiem. Czesław macha dalej."
+        ]
+      }
+    },
+    {
+      "id": "look_thanks",
+      "name": "Tablica zapłat",
+      "lines": [
+        "Zegarek, skarpety, sznur guzików. Na dole: „reszta: jutro”.",
+        "Kartka: „5 palców”. Ktoś policzył i pokwitował.",
+        "Klucz trzynastka. Dopisek Zofii: „Za wyrostek. Uczciwa cena”.",
+        "Świeża bułka. Zofia zjada ją co rano i co rano leży nowa."
+      ]
+    }
+  ]
+}

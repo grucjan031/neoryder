@@ -23,6 +23,16 @@ export function i18nPlugin(): Plugin {
       if (id.startsWith(dataRoot) && !id.startsWith(dataRoot + 'i18n/'))
         return prefix + id.slice(dataRoot.length) + '.js';
     },
+    // Moduł danych jest wirtualny, więc zmianę pliku JSON trzeba z nim skojarzyć samemu.
+    handleHotUpdate({ file, server, modules }) {
+      const changed = normalizePath(file);
+      if (!changed.startsWith(dataRoot) || !changed.endsWith('.json')) return;
+      const relative = changed
+        .slice(dataRoot.length)
+        .replace(/^i18n\/en\//, '');
+      const data = server.moduleGraph.getModuleById(prefix + relative + '.js');
+      return data && !modules.includes(data) ? [...modules, data] : modules;
+    },
     load(id) {
       if (!id.startsWith(prefix)) return;
       const relative = id.slice(prefix.length, -3);

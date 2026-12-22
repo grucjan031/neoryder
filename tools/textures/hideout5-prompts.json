@@ -1,0 +1,16 @@
+{
+  "set": "hideout5",
+  "tool": "built-in imagegen (Codex), sequential single-image calls",
+  "textures": [
+    {
+      "id": "kz_mosaic_lamplighter",
+      "category": "posters",
+      "transparent": true,
+      "width": 1536,
+      "height": 1024,
+      "description": "Mozaika nad tunelami: latarniczka i budowniczowie metra",
+      "subject": "Monumental arched wall mosaic from an old metro station opening day, made of thousands of small square stone tiles with visible grout: a giant calm lamplighter woman in a long coat raises a glowing amber lantern above a tunnel, swallows fly out of the lantern light, below her tiny builders with shovels and a small tram, stepped art deco sun rays behind, some tiles missing in patches showing dark plaster, wide 3:2 composition whose top edge is a semicircular arch with a stone border",
+      "prompt": "Monumental arched wall mosaic from an old metro station opening day, made of thousands of small square stone tiles with visible grout: a giant calm lamplighter woman in a long coat raises a glowing amber lantern above a tunnel, swallows fly out of the lantern light, below her tiny builders with shovels and a small tram, stepped art deco sun rays behind, some tiles missing in patches showing dark plaster, wide 3:2 composition whose top edge is a semicircular arch with a stone border. Flat comic cel shading, bold clean outlines, palette amber, bottle green, navy, violet, cream. No red, no cyan, no magenta, no text, no letters. Area outside the arch solid flat navy."
+    }
+  ]
+}

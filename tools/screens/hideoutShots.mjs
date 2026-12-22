@@ -46,6 +46,18 @@ const FPP = [
   ['fpp-27-under-deck', 'hub tp 17.6 -7.6 -30 -4'],
   ['fpp-28-spawn-left', 'hub tp -47.5 0 -40 0'],
   ['fpp-29-spawn-right', 'hub tp -47.5 0 -140 0'],
+  ['fpp-30-deck', 'hub tp 21 -9 80 -6 5.5'],
+  ['fpp-31-bridge', 'hub tp 6 0 90 -8 5.5'],
+  ['fpp-32-gallery-s', 'hub tp 9.5 11.5 60 -10 5.5'],
+  ['fpp-33-p2-shops', 'hub tp 2 8.6 130 0'],
+  ['fpp-34-lock-south', 'hub tp -31 -1 180 0'],
+  ['fpp-35-from-tunnel', 'hub tp 26 -8 60 6'],
+  ['fpp-36-forge-lab', 'hub tp -42 2 140 -2'],
+  ['fpp-37-bar-door', 'hub tp -8 -7.8 0 4'],
+  ['fpp-38-range', 'hub tp 20.5 -8.6 -40 2'],
+  ['fpp-39-memorial-side', 'hub tp -19.6 18 60 0'],
+  ['fpp-40-p1-stairs', 'hub tp -8 -9 -70 0'],
+  ['fpp-41-p2-gate', 'hub tp -15 8.6 100 4'],
 ];
 /** Wszystkie misje kampanii: tak kryjówkę widzi gracz po M20. */
 const ALL_MISSIONS = readdirSync('src/data/missions')
@@ -55,7 +67,7 @@ const ALL_MISSIONS = readdirSync('src/data/missions')
 /** Równoległe strony (GPU przez ANGLE D3D11). */
 const WORKERS = Number(process.env.SHOT_WORKERS ?? 3);
 /** Czekamy, aż kamera, modele i napisy się ustalą. */
-const SETTLE_MS = { load: 7000, audit: 500, fpp: 900 };
+const SETTLE_MS = { load: 7000, audit: 500, fpp: 2200 };
 
 const server = await createServer({
   server: {
@@ -146,7 +158,7 @@ try {
     const worker = async () => {
       if (!queue.length) return;
       const page = await open(
-        `scene=hub&debug=1&seed=hub-shots&campaign=${campaign === 'all' ? ALL_MISSIONS : campaign || 'none'}`,
+        `scene=hub&debug=1&seed=hub-shots&campaign=${campaign === 'all' ? ALL_MISSIONS : campaign || 'none'}${process.env.SHOT_SHIFT ? `&shift=${process.env.SHOT_SHIFT}` : ''}`,
       );
       await page.waitForFunction(() => window.__neoryder?.command);
       await page.waitForTimeout(SETTLE_MS.load);
@@ -159,7 +171,15 @@ try {
       for (let shot; (shot = queue.shift());) {
         const [name, cmd] = shot;
         await page.evaluate((c) => window.__neoryder.command(c), cmd);
-        await page.waitForTimeout(SETTLE_MS.fpp);
+        // SHOT_CMD: zdarzenie wymuszone przed kadrem, SHOT_WAIT: ile ms po nim.
+        if (process.env.SHOT_CMD)
+          await page.evaluate(
+            (c) => window.__neoryder.command(c),
+            process.env.SHOT_CMD,
+          );
+        await page.waitForTimeout(
+          Number(process.env.SHOT_WAIT) || SETTLE_MS.fpp,
+        );
         await page.screenshot({ path: join(output, `${name}.png`) });
         console.log(name);
       }

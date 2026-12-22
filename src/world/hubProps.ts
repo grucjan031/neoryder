@@ -15,9 +15,55 @@ export const hubPropTextsSchema = z.object({
     seat: text,
     klaser: text,
     stand: text,
+    bed: text,
+    look: text,
+    billiard: text,
+    boats: text,
+    guitar: text,
+    knives: text,
+    chronicle: text,
+    puppets: text,
+    ride: text,
+    arcade: text,
+    /** Podpowiedź w czasie gry na automacie. */
+    leaveArcade: text,
   }),
-  jukebox: z.object({ speaker: text, tracks: z.tuple([text, text, text]) }),
+  /** Tablica nad bramkami; `start` to stan księgi sprzed kampanii, `returned` dopisuje odzyskanych. */
+  turnstiles: z.object({
+    out: text,
+    back: text,
+    passes: text,
+    start: z.object({
+      out: z.number().int().nonnegative(),
+      back: z.number().int().nonnegative(),
+    }),
+    returned: z.array(
+      z.object({ after: text, count: z.number().int().positive() }),
+    ),
+  }),
+  jukebox: z.object({
+    speaker: text,
+    tracks: z.tuple([text, text, text]),
+    /** Czwarta przegródka; płyta wraca na miejsce po sprawie `walc`. */
+    bonus: text,
+  }),
   noodles: z.object({ lines: z.array(text).min(2) }),
+  /** Myśli przy puszczaniu łódki; `speaker` podpisuje dymek. */
+  boats: z.object({ speaker: text, lines: z.array(text).min(2) }),
+  /** Kredowa tablica przy tarczy do noży: stałe wyniki mieszkańców i podpis rekordu gracza. */
+  knives: z.object({
+    title: text,
+    rows: z
+      .array(z.object({ name: text, score: z.number().int().min(0).max(50) }))
+      .length(4),
+    you: text,
+    round: text,
+    /** Podpis i podpowiedź, gdy gracz stoi przed linią rzutu. */
+    speaker: text,
+    tooClose: text,
+  }),
+  /** Napis na ciemnym ekranie, gdy gracz przesypia porę. */
+  bed: z.object({ line: text }),
 });
 export type HubPropTexts = z.infer<typeof hubPropTextsSchema>;
 
@@ -34,6 +80,8 @@ export class HubProps {
   private readonly tracks = new Map<string, number>();
   readonly bags: HubBagState[];
   warmthLeft = 0;
+  /** Czwarty utwór szafy jest na miejscu. */
+  bonusTrack = false;
 
   constructor(
     readonly defs: readonly HubPropDef[],
@@ -57,6 +105,17 @@ export class HubProps {
     return this.tracks.get(id) ?? 0;
   }
 
+  trackName(id: string): string {
+    const { tracks, bonus } = this.texts.jukebox;
+    return tracks[this.track(id)] ?? bonus;
+  }
+
+  /** Od razu włącza wskazany utwór (np. zaraz po włożeniu płyty). */
+  playTrack(id: string, track: number): void {
+    this.tracks.set(id, track);
+    this.bus.emit('hub_prop_used', { prop: id, kind: 'jukebox', track });
+  }
+
   noodleLine(): string {
     return this.rng.pick(this.texts.noodles.lines);
   }
@@ -67,6 +126,16 @@ export class HubProps {
       !prop ||
       prop.kind === 'seat' ||
       prop.kind === 'klaser' ||
+      prop.kind === 'bed' ||
+      prop.kind === 'look' ||
+      prop.kind === 'billiard' ||
+      prop.kind === 'boats' ||
+      prop.kind === 'guitar' ||
+      prop.kind === 'knives' ||
+      prop.kind === 'chronicle' ||
+      prop.kind === 'puppets' ||
+      prop.kind === 'ride' ||
+      prop.kind === 'arcade' ||
       ((this.cooldowns.get(id) ?? 0) > 0 &&
         !(prop.kind === 'radio' && interruptRadio))
     )
@@ -78,7 +147,8 @@ export class HubProps {
     if (prop.kind === 'jukebox')
       this.tracks.set(
         id,
-        (this.track(id) + 1) % this.texts.jukebox.tracks.length,
+        (this.track(id) + 1) %
+          (this.texts.jukebox.tracks.length + (this.bonusTrack ? 1 : 0)),
       );
     if (prop.kind === 'noodles') this.warmthLeft = this.t.noodlesWarmthS;
     if (prop.kind === 'bag') {
@@ -86,7 +156,11 @@ export class HubProps {
       bag.velocity.x -= Math.sin(yaw) * this.t.bagImpulseRadS;
       bag.velocity.z -= Math.cos(yaw) * this.t.bagImpulseRadS;
     }
-    this.bus.emit('hub_prop_used', { prop: id, kind: prop.kind });
+    this.bus.emit('hub_prop_used', {
+      prop: id,
+      kind: prop.kind,
+      ...(prop.kind === 'jukebox' && { track: this.track(id) }),
+    });
     return true;
   }
 

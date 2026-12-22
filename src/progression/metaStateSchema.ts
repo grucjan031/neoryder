@@ -128,6 +128,9 @@ export const metaStateSchema: z.ZodType<MetaState> = z
     sideMissions: z
       .object({ accepted: z.array(z.string()), completed: z.array(z.string()) })
       .default({ accepted: [], completed: [] }),
+    // Uszkodzone sprawy kryjówki nie unieważniają reszty zapisu meta.
+    hubFavors: z.record(z.string().min(1), count).optional().catch(undefined),
+    hubRecords: z.record(z.string().min(1), count).optional().catch(undefined),
     campaign: z.object({
       completed: ids,
       pendingDebrief: z.string().min(1).nullable(),

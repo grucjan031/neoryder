@@ -91,6 +91,10 @@ export interface MetaState {
   /** W starszych stanach pole jest pominięte. */
   savedBuilds?: { id: number; name: string; loadout: LoadoutChoice }[];
   sideMissions?: { accepted: string[]; completed: string[] };
+  /** Drobne sprawy kryjówki: zamknięte kroki każdej zaczętej; brak pola = nic nie zaczęte. */
+  hubFavors?: Record<string, number>;
+  /** Rekordy zabawek kryjówki, np. `knives`; brak pola = nic nie zagrane. */
+  hubRecords?: Record<string, number>;
   campaign: { completed: string[]; pendingDebrief: string | null };
   /** Łączne doświadczenie; poziom wynika z krzywej w danych. */
   xp: number;

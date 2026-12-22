@@ -1,0 +1,764 @@
+{
+  "shifts": [
+    {
+      "id": "evening",
+      "label": "Evening",
+      "caption": "Kamienna. The soup is still warm.",
+      "npcs": [],
+      "conversations": []
+    },
+    {
+      "id": "night",
+      "label": "Night",
+      "caption": "Kamienna is asleep. Most of it.",
+      "board": [
+        "TEAM 1            BACK 04:00",
+        "TEAM 2            BACK 04:10",
+        "IF YOU WALK       QUIETLY",
+        "NO LIGHTS         03:17"
+      ],
+      "npcs": [
+        {
+          "id": "mira",
+          "lines": [
+            "Quiet. If I put the file down I'll fall asleep. So I don't put it down.",
+            "Wolan thinks I don't notice that armchair moving. I notice. It squeaks."
+          ]
+        },
+        {
+          "id": "wolan",
+          "lines": [
+            "My hands are steadier at this hour than by day. Sit down, please, I'll check your pupils.",
+            "Mira has been filing the same catch for an hour. I don't mention it, or she'll file two."
+          ]
+        },
+        {
+          "id": "szron",
+          "lines": [
+            "Boots are under the board. I hear more in socks.",
+            "I count breaths, not heads. Heads hide.",
+            "Second team has five minutes to spare. It had six."
+          ]
+        },
+        {
+          "id": "bajt",
+          "lines": [
+            "[Asleep with his headphones on. They're playing fan noise. F sharp.]"
+          ]
+        },
+        {
+          "id": "tomasz",
+          "lines": [
+            "Oh, somebody's awake. Sit. This story is long anyway.",
+            "Piotr used to fall asleep sitting up, mug in hand. Never spilled a drop. I still don't know how."
+          ]
+        },
+        {
+          "id": "hela",
+          "lines": [
+            "[Asleep on her back, ladle under the pillow.]",
+            "[Mumbling in her sleep: \"...and give me back my salt.\"]"
+          ]
+        },
+        {
+          "id": "jarek",
+          "lines": [
+            "I'm watching the fire. Well, Kaja's watching it. I'm watching that Ewa doesn't sit alone.",
+            "I've got this story, right... No. It's quiet. Let it be quiet."
+          ]
+        },
+        {
+          "id": "ewa",
+          "lines": [
+            "I head out at four. Till then I'm warming my hands.",
+            "Jarek hasn't said a word for ten minutes. I checked, he's breathing."
+          ]
+        },
+        {
+          "id": "bogna",
+          "lines": [
+            "I sew in the dark, by touch. Comes out straighter, because I don't start thinking.",
+            "That bottom bunk is free. The blanket's clean. Don't ask about the pillow."
+          ]
+        },
+        {
+          "id": "feliks",
+          "lines": [
+            "[Asleep with a boot in his lap. His fingers are still holding the thread.]"
+          ]
+        },
+        {
+          "id": "lena",
+          "lines": [
+            "I talk softer at night. People keep the radio under the pillow, I'm not going to shout in their ear.",
+            "The same man always calls at three. Never says a word. I play him a waltz."
+          ]
+        },
+        {
+          "id": "zofia",
+          "lines": [
+            "I'm up because somebody has to hear it when they cough.",
+            "If it isn't bleeding, whisper. If it is bleeding, whisper too."
+          ]
+        },
+        {
+          "id": "teo",
+          "lines": [
+            "[Asleep with a watch in his hand, except Marek has the watch. It's a jar lid.]"
+          ]
+        },
+        {
+          "id": "iga",
+          "lines": [
+            "At night you can hear which screw it is. There. That one. Hear it?",
+            "Basia's running like a dream. The right one knows nobody's looking, so she cheats."
+          ]
+        },
+        {
+          "id": "marek",
+          "lines": [
+            "We're playing for stock. I've already got four of his last flashlights.",
+            "The watch? It's not on the table. Yet."
+          ]
+        },
+        {
+          "id": "grzes",
+          "lines": [
+            "Three knocks at two o'clock. Nothing since. Maybe Zenek's dozing too.",
+            "I'm not asleep. I'm blinking slowly."
+          ]
+        },
+        {
+          "id": "rudy",
+          "lines": [
+            "Night rates. Same vodka, I just pour it slower.",
+            "Card players pay at the end. Which is why I won't let them finish."
+          ]
+        },
+        {
+          "id": "nina",
+          "lines": [
+            "Three in the morning is the best crowd. Nobody watches your feet.",
+            "Mum used to say you don't dance on platforms. So here I am in the bar."
+          ]
+        },
+        {
+          "id": "witek",
+          "lines": [
+            "[Asleep with his guard up. Better not come in from the left.]"
+          ]
+        },
+        {
+          "id": "kuba",
+          "lines": ["[Asleep. Talking in his sleep: \"I didn't drop it.\"]"]
+        },
+        {
+          "id": "pawel",
+          "lines": [
+            "Night report. Quiet. Very quiet. Not suspiciously, just quiet.",
+            "The captain went by downstairs at ten past three. I pretend I don't see him. He pretends he believes me."
+          ]
+        },
+        {
+          "id": "ola",
+          "lines": [
+            "[Sleeping on the fort side, to keep watch. In her hand a crumpled glove, which is a ticket.]"
+          ]
+        },
+        {
+          "id": "stas",
+          "lines": [
+            "[Asleep and humming softly. Probably being a drone again.]"
+          ]
+        },
+        {
+          "id": "kaja",
+          "lines": [
+            "Two hours' worth left. I'm saving the wardrobe door for dawn.",
+            "The fire talks most at night. Wet pine. It complains."
+          ]
+        },
+        {
+          "id": "bruno",
+          "lines": [
+            "Shh! I'm greasing the axle. Irena said it squeaks. She hears it in her sleep!",
+            "The trolley's back before dawn. You see nothing, all right?"
+          ]
+        },
+        {
+          "id": "irena",
+          "lines": [
+            "At night I read them their names. Quietly, the whole list. It's too loud by day.",
+            "The boy in that photo had a reduced fare. I remember, because it was to the far side of the city."
+          ]
+        },
+        {
+          "id": "olek",
+          "lines": [
+            "[Asleep in his shoes. Left heel worn down, one leg twitching mid-run.]"
+          ]
+        },
+        {
+          "id": "lucja",
+          "lines": ["[Asleep. Hands folded, as if she were folding something.]"]
+        },
+        {
+          "id": "tadek",
+          "lines": [
+            "This card's the last one too. A queen. Dog-eared, everybody knows her.",
+            "I lost the flashlight crank. I'm keeping the flashlight, let that be his problem."
+          ]
+        },
+        {
+          "id": "wiesia",
+          "lines": [
+            "Three seventeen. One more moment. Don't breathe on the glass.",
+            "The captain, first round. In socks, hole in the left one."
+          ]
+        }
+      ],
+      "conversations": [
+        {
+          "id": "szron_planning",
+          "lines": [
+            {
+              "text": "All the bunks are full. Almost all. And the cat."
+            },
+            {
+              "text": "Who left a candle burning. ...Fine. Let it burn."
+            }
+          ]
+        },
+        {
+          "id": "night_jarek_ewa_fire",
+          "lines": [
+            {
+              "text": "You cold?"
+            },
+            {
+              "text": "No."
+            },
+            {
+              "text": "Because I've got a jacket."
+            },
+            {
+              "text": "You're wearing it."
+            },
+            {
+              "text": "Well, now I'm not."
+            }
+          ]
+        },
+        {
+          "id": "night_kaja_ewa_wood",
+          "lines": [
+            {
+              "text": "At four?"
+            },
+            {
+              "text": "At four. West bank."
+            },
+            {
+              "text": "I'll leave the embers. You'll have something to blow on when you're back."
+            }
+          ]
+        },
+        {
+          "id": "night_marek_tadek_cards",
+          "lines": [
+            {
+              "text": "I'll bet the soap."
+            },
+            {
+              "text": "Used?"
+            },
+            {
+              "text": "Once. By Bajt."
+            },
+            {
+              "text": "Good as new, then. I'll call."
+            }
+          ]
+        },
+        {
+          "id": "night_rudy_nina_song",
+          "lines": [
+            {
+              "text": "Play the fourth track."
+            },
+            {
+              "text": "I don't have a fourth."
+            },
+            {
+              "text": "You do. Under the till, in a napkin."
+            },
+            {
+              "text": "You'll cry again."
+            },
+            {
+              "text": "At three it doesn't count."
+            }
+          ]
+        },
+        {
+          "id": "wiesia_log",
+          "lines": [
+            {
+              "text": "Three fifteen. The water's trembling and the pumps are steady."
+            },
+            {
+              "text": "Three sixteen. The rats are crossing over. All of them at once."
+            },
+            {
+              "text": "Three seventeen. There. There you are."
+            }
+          ]
+        },
+        {
+          "id": "grzes_gate",
+          "lines": [
+            {
+              "text": "Zenek, you asleep?"
+            },
+            {
+              "text": "Me neither."
+            },
+            {
+              "text": "This is nice. Each on his own side."
+            }
+          ]
+        },
+        {
+          "id": "irena_names",
+          "lines": [
+            {
+              "text": "Adamski. Bielak. Bielak the younger."
+            },
+            {
+              "text": "Czarnecka. She had a violin, it took a seat of its own."
+            },
+            {
+              "text": "Dudek. Dudek always got on at the last second. Well, get on."
+            }
+          ]
+        },
+        {
+          "id": "lena_radio_broadcast",
+          "lines": [
+            {
+              "text": "Ten past three. If you can hear me, you're not asleep. Neither am I, so that makes two of us."
+            },
+            {
+              "text": "Weather up top, no change. Rain. Weather down below: dripping."
+            },
+            {
+              "text": "The lady on the sixth floor reports that her neighbour has stopped drilling. Now she's worried."
+            },
+            {
+              "text": "A waltz. Turning it down, so as not to wake the ones who managed."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dawn",
+      "label": "Dawn",
+      "caption": "Grey light comes down through the grates. Hela puts the pot on.",
+      "board": [
+        "TEAM 1            RETURNED",
+        "TEAM 2            RETURNED",
+        "BREAKFAST         PLATFORM 1",
+        "CAPTAIN           ASLEEP. HUSH"
+      ],
+      "npcs": [
+        {
+          "id": "mira",
+          "lines": [
+            "[Asleep in Wolan's armchair. A rubbed-out chalk line on the floor, a file in her lap.]"
+          ]
+        },
+        {
+          "id": "wolan",
+          "lines": [
+            "Softly, please. She fell asleep at twelve past four. The armchair is exactly where it's supposed to be.",
+            "I'm not taking the file away. I tried. She holds it tighter than when she's awake."
+          ]
+        },
+        {
+          "id": "szron",
+          "lines": [
+            "[The captain is asleep sitting up. No boots. Someone has covered his feet with a sector map.]"
+          ]
+        },
+        {
+          "id": "bajt",
+          "lines": [
+            "I dreamt Orbis gave me a raise. Woke up in a sweat.",
+            "The coffee in the tin marked \"rivets\" has run out. Only rivets left. Also from that tin."
+          ]
+        },
+        {
+          "id": "tomasz",
+          "lines": [
+            "I teach them until breakfast. Then they teach me where they've hidden the chalk.",
+            "They can write. They can count to seven, the rats showed them."
+          ]
+        },
+        {
+          "id": "hela",
+          "lines": [
+            "Five forty-one and there they stand. Watches they've got, spoons they haven't.",
+            "First the ones who came back. The rest can watch me stir."
+          ]
+        },
+        {
+          "id": "jarek",
+          "lines": [
+            "I'm taking two bowls. One for me, the other... also for me. Fine, for Ewa. She's still asleep.",
+            "Who had forty-one? I had forty. Again!"
+          ]
+        },
+        {
+          "id": "ewa",
+          "lines": [
+            "[Asleep in a jacket that isn't hers. The sleeves are too long.]"
+          ]
+        },
+        {
+          "id": "bogna",
+          "lines": ["[Asleep with a thimble on her finger.]"]
+        },
+        {
+          "id": "feliks",
+          "lines": [
+            "A boot woke me up. It fell. Good boot, didn't split.",
+            "Leather's stiff in the morning. So am I."
+          ]
+        },
+        {
+          "id": "lena",
+          "lines": [
+            "I'm off the air in a minute. Just going to say good morning and see if anyone answers.",
+            "Officially it's dawn. Unofficially Iga screwed in two more bulbs."
+          ]
+        },
+        {
+          "id": "zofia",
+          "lines": [
+            "[Asleep sitting up, fingers on someone's wrist. Taking a pulse even now.]"
+          ]
+        },
+        {
+          "id": "teo",
+          "lines": [
+            "Third door, by hand, upwards. There. They always let themselves be talked into it.",
+            "Got the cap. Got the train. No power. Two out of three."
+          ]
+        },
+        {
+          "id": "iga",
+          "lines": [
+            "The pumps made it through the night. I nearly did. Don't tell them I was worried.",
+            "Water's down by two fingers. My fingers. Thick gloves, but I'm counting it."
+          ]
+        },
+        {
+          "id": "marek",
+          "lines": [
+            "First customer gets a discount. The discount's included in the price.",
+            "Tadek played fair all night. Suspicious."
+          ]
+        },
+        {
+          "id": "grzes",
+          "lines": [
+            "At five Zenek knocked five times. I don't know if that's the hour or \"good morning\".",
+            "Shift ends in two hours. Breakfast in one. I can stand, I know what I'm waiting for."
+          ]
+        },
+        {
+          "id": "rudy",
+          "lines": [
+            "Closed. Open. Depends what you want.",
+            "I'm washing up after the card players. One paid with a flashlight with no crank. The other with the crank."
+          ]
+        },
+        {
+          "id": "nina",
+          "lines": [
+            "I took my shoes off at four. They wouldn't have come off by themselves.",
+            "Five more minutes sitting down and I'll have the strength to look rested again."
+          ]
+        },
+        {
+          "id": "witek",
+          "lines": [
+            "Warm-up before breakfast. Zdzisiek's already warm.",
+            "The knee creaks in the morning, which means it's alive."
+          ]
+        },
+        {
+          "id": "kuba",
+          "lines": [
+            "Forty-one. I won. That's not gambling, that's observation.",
+            "I'm second in line. Jarek was first, but he turned round."
+          ]
+        },
+        {
+          "id": "pawel",
+          "lines": [
+            "Morning report. The recipient is asleep. I'm whispering it to him, he should have it.",
+            "Quiet night. Boots: zero. Trains without lights: one. I won't read him that, he'd wake up."
+          ]
+        },
+        {
+          "id": "ola",
+          "lines": [
+            "Shh, we're in class. You can sit at the back if you've got a pencil.",
+            "The inspector only swims at night. Mornings he's off."
+          ]
+        },
+        {
+          "id": "stas",
+          "lines": [
+            "I wasn't snoring. I was flying.",
+            "I can write “drone” now. Next is “inflammation”, Mr. Tomasz says short words are too easy."
+          ]
+        },
+        {
+          "id": "kaja",
+          "lines": [
+            "He sat down at five. First time since November. Whoever wakes him goes in the stove.",
+            "The wardrobe door's gone. Thirty-seven minutes, to the minute."
+          ]
+        },
+        {
+          "id": "bruno",
+          "lines": [
+            "[Asleep in his boots, smiling. There's a fresh oak plank under the bunk.]"
+          ]
+        },
+        {
+          "id": "irena",
+          "lines": [
+            "I'm making an announcement. Not for the train. For Teo.",
+            "Good morning. Platform two, please mind your step. Slippery, Paweł's been mopping."
+          ]
+        },
+        {
+          "id": "olek",
+          "lines": [
+            "I eat standing up, because in six minutes I'm gone. Five.",
+            "I slept in my shoes. Saves forty seconds."
+          ]
+        },
+        {
+          "id": "lucja",
+          "lines": [
+            "Mornings are best for drying, when the grates let the air through. After that it's just drizzle.",
+            "Bruno in bed with his boots on again. And who's going to wash that, child?"
+          ]
+        },
+        {
+          "id": "tadek",
+          "lines": [
+            "Flashlight without a crank, last one. I mean now it really is the last one.",
+            "Queen of cards to go with it. Buy the deck, get her free. I haven't got a deck."
+          ]
+        },
+        {
+          "id": "wiesia",
+          "lines": [
+            "I'm staying till seven. It's falling nicely now, see? Like through a sieve.",
+            "Night's written down. One train, one captain, two people on one jacket."
+          ]
+        }
+      ],
+      "conversations": [
+        {
+          "id": "dawn_queue",
+          "lines": [
+            {
+              "text": "Forty-one. Pay up."
+            },
+            {
+              "text": "Your watch is fast!"
+            },
+            {
+              "text": "Anyone who bets on me washes up."
+            },
+            {
+              "text": "I was... betting on the weather."
+            },
+            {
+              "text": "It's raining. You're washing up."
+            }
+          ]
+        },
+        {
+          "id": "dawn_olek_hela",
+          "lines": [
+            {
+              "text": "Mrs Hela, mine's to go!"
+            },
+            {
+              "text": "The last bowl to go came back without a bottom."
+            },
+            {
+              "text": "Because Feliks needed a disc!"
+            },
+            {
+              "text": "You eat here. Standing. Five minutes."
+            }
+          ]
+        },
+        {
+          "id": "dawn_pawel_kaja_report",
+          "lines": [
+            {
+              "text": "Morning report, captain."
+            },
+            {
+              "text": "He's asleep."
+            },
+            {
+              "text": "I see that. Regulations say: report. They don't say: wake."
+            },
+            {
+              "text": "Then report quieter."
+            },
+            {
+              "text": "Morning report. Whispered. Silence, no change."
+            }
+          ]
+        },
+        {
+          "id": "dawn_teo_irena",
+          "lines": [
+            {
+              "text": "Service to Huty, track two. Departure five forty."
+            },
+            {
+              "text": "It's forty-one."
+            },
+            {
+              "text": "One minute's delay. We apologise for the inconvenience."
+            },
+            {
+              "text": "The woman with the child?"
+            },
+            {
+              "text": "She made it."
+            }
+          ]
+        },
+        {
+          "id": "rudy_nina_doors",
+          "lines": [
+            {
+              "text": "What state was that napkin in?"
+            },
+            {
+              "text": "Wet."
+            },
+            {
+              "text": "I told you, at three it doesn't count."
+            },
+            {
+              "text": "It counts. I put it on your tab: napkin, one."
+            }
+          ]
+        },
+        {
+          "id": "marek_tadek_market",
+          "lines": [
+            {
+              "text": "Give me the crank."
+            },
+            {
+              "text": "Give me the flashlight."
+            },
+            {
+              "text": "How about a partnership?"
+            },
+            {
+              "text": "I shine, you turn."
+            }
+          ]
+        },
+        {
+          "id": "grzes_gate",
+          "lines": [
+            {
+              "text": "Five. Then five from me too."
+            },
+            {
+              "text": "Good morning, Zenek."
+            },
+            {
+              "text": "If you ever felt like it, we've got soup. Just knock."
+            }
+          ]
+        },
+        {
+          "id": "wiesia_log",
+          "lines": [
+            {
+              "text": "Five forty-one. Hela. To the minute."
+            },
+            {
+              "text": "Five forty-two. The captain is sitting. Underlined twice."
+            },
+            {
+              "text": "Five forty-three. Light on the water. You don't write that down, you look at it."
+            }
+          ]
+        },
+        {
+          "id": "lena_radio_broadcast",
+          "lines": [
+            {
+              "text": "Good morning. This is Kamienna, which doesn't exist. We made it through the night, and so did you, since you're listening."
+            },
+            {
+              "text": "Notice for the upper floors: two drones over the laundry at six. Hang your washing after seven."
+            },
+            {
+              "text": "The waltz gentleman hung up first today. That's good. It means he fell asleep."
+            },
+            {
+              "text": "Going off the air. Talk to you when it gets dark."
+            }
+          ]
+        },
+        {
+          "id": "dawn_lesson",
+          "lines": [
+            {
+              "text": "Who can tell me where power comes from?"
+            },
+            {
+              "text": "The socket!"
+            },
+            {
+              "text": "Iga."
+            },
+            {
+              "text": "And where does Iga get it?"
+            },
+            {
+              "text": "We're not allowed to say."
+            },
+            {
+              "text": "Top marks. Sit down."
+            },
+            {
+              "text": "I've been sitting the whole time!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

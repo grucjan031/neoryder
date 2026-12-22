@@ -205,6 +205,12 @@ function ceilingContact(fixture: Box, support: Box): boolean {
   );
 }
 
+/** Element znika po tej samej misji, po której pojawia się drugi: nigdy nie stoją razem. */
+const replaces = (a: object, b: object): boolean => {
+  const { until } = a as { until?: string };
+  return until !== undefined && until === (b as { after?: string }).after;
+};
+
 export function auditMap(
   map: AuditMapData,
   opts: { mapId?: string; full?: boolean; costs?: ModelCosts } = {},
@@ -653,6 +659,7 @@ export function auditMap(
       ...placed.slice(0, i),
     ];
     for (const peer of peers) {
+      if (replaces(def, peer.def) || replaces(peer.def, def)) continue;
       const exact =
         distance(box.center, peer.box.center) < DUPLICATE &&
         box.half.every((h, k) => Math.abs(h - peer.box.half[k]!) < DUPLICATE) &&

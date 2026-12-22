@@ -72,26 +72,30 @@ export function createLayout() {
     props: [],
     stations: [],
     zones: [],
+    rooms: [],
   };
 }
 
-/** Blok z zakresów osi (x0..x1, y0..y1, z0..z1). */
-/** Wisząca lampa: przewód, klosz i świecąca listwa (bez światła punktowego). */
+/**
+ * Świetlówka warsztatowa na łańcuchach (model `kz_tube_*`, bez światła punktowego): `y` = spód oprawy,
+ * `top` = strop, `w` = długość oprawy; dłuższe niż 1,9 m to kilka lamp w rzędzie.
+ */
 export function hangLamp(L, x, y, z, tone, top = y + 1.4, w = 0.9) {
-  box(L, x - 0.02, x + 0.02, y + 0.12, top, z - 0.02, z + 0.02, 'rubber');
-  box(L, x - w / 2, x + w / 2, y, y + 0.12, z - 0.14, z + 0.14, 'metal');
-  box(
-    L,
-    x - w / 2 + 0.06,
-    x + w / 2 - 0.06,
-    y - 0.03,
-    y,
-    z - 0.09,
-    z + 0.09,
-    `neon_${tone}`,
-  );
+  const n = Math.max(1, Math.round(w / 1.6));
+  const scale = round(Math.min(1.15, Math.max(0.55, w / n / 1.3)));
+  for (let i = 0; i < n; i++) {
+    const cx = x + (w / n) * (i - (n - 1) / 2);
+    decor(L, `kz_tube_${tone}`, cx, y, z, 0, { scale });
+    const from = y + 0.93 * scale;
+    if (top - from < 0.05) continue;
+    for (const s of [-1, 1]) {
+      const wx = cx + s * 0.42 * scale;
+      box(L, wx - 0.01, wx + 0.01, from, top, z - 0.01, z + 0.01, 'rubber');
+    }
+  }
 }
 
+/** Blok z zakresów osi (x0..x1, y0..y1, z0..z1). */
 export function box(L, x0, x1, y0, y1, z0, z1, material, opts = {}) {
   if (x1 <= x0 || y1 <= y0 || z1 <= z0)
     throw new Error(`Pusty blok ${[x0, x1, y0, y1, z0, z1]}`);
@@ -512,18 +516,25 @@ export function furn(L, model, x, y, z, yaw = 0, opts = {}) {
   const { h, scale = 1, solid = true, inset = 0, block, ...extra } = opts;
   decor(L, model, x, y, z, yaw, scale === 1 ? extra : { scale, ...extra });
   if (!solid) return;
+  // Modele ścienne mają punkt zaczepienia z tyłu, dlatego kolider idzie za środkiem AABB.
+  const { min, max } = bounds[model];
+  const [c, n] = [Math.round(Math.cos(yaw)), Math.round(Math.sin(yaw))];
+  const mx = ((min[0] + max[0]) / 2) * scale,
+    mz = ((min[2] + max[2]) / 2) * scale;
   const d = dims(model);
-  const turned = Math.round(yaw / Q) % 2 !== 0;
+  const turned = n !== 0;
+  const cx = x + mx * c + mz * n,
+    cz = z - mx * n + mz * c;
   const sx = ((turned ? d.d : d.w) * scale) / 2 - inset,
     sz = ((turned ? d.w : d.d) * scale) / 2 - inset;
   return collider(
     L,
-    x - sx,
-    x + sx,
+    cx - sx,
+    cx + sx,
     y,
     y + (h ?? d.h * scale),
-    z - sz,
-    z + sz,
+    cz - sz,
+    cz + sz,
     block,
   );
 }
@@ -539,22 +550,28 @@ export function fireBarrel(L, x, y, z) {
     shape: 'barrel',
     visible: false,
   });
-  decor(L, 'met_fire_barrel', x, y, z, 0.6);
+  decor(L, 'kz_fire_barrel', x, y, z, 0.6);
 }
 
-/** Barierka z rur (pochwyt, dwie poprzeczki, słupki) od `a` do `b` wzdłuż osi, bez kolizji własnej ściany. */
+/** Stalowy słup-dwuteownik `kz_column_*` z koliderem; `h` to 3.2, 4.2 albo 5.25 m. */
+export function column(L, x, z, h, yaw = 0) {
+  decor(L, `kz_column_${String(h).replace('.', '')}`, x, 0, z, yaw);
+  collider(L, x - 0.15, x + 0.15, 0, h, z - 0.15, z + 0.15);
+}
+
+/** Barierka z modułów `kz_rail` (2 m) od `a` do `b` wzdłuż osi, z niewidocznym koliderem. */
 export function railBars(L, axis, a, b, y, at) {
-  const bar = (p, q, y0, y1, half, material) =>
-    axis === 'x'
-      ? box(L, p, q, y0, y1, at - half, at + half, material)
-      : box(L, at - half, at + half, y0, y1, p, q, material);
-  bar(a, b, y + 1.02, y + 1.1, 0.035, 'hivis');
-  for (const h of [0.35, 0.68]) bar(a, b, y + h, y + h + 0.04, 0.02, 'metal');
-  const posts = Math.max(1, Math.round((b - a) / 1.4));
-  for (let i = 0; i <= posts; i++) {
-    const p = a + 0.04 + ((b - a - 0.08) * i) / posts;
-    bar(p - 0.03, p + 0.03, y, y + 1.02, 0.03, 'metal');
+  const len = b - a;
+  // Moduły skalują się o kilka procent, żeby stykały się bez zakładek.
+  const n = Math.max(1, Math.round(len / 2));
+  const scale = round(len / (2 * n));
+  for (let i = 0; i < n; i++) {
+    const p = a + (len / n) * (i + 0.5);
+    if (axis === 'x') decor(L, 'kz_rail', p, y, at, 0, { scale });
+    else decor(L, 'kz_rail', at, y, p, Q, { scale });
   }
+  if (axis === 'x') collider(L, a, b, y, y + 1.1, at - 0.04, at + 0.04);
+  else collider(L, at - 0.04, at + 0.04, y, y + 1.1, a, b);
 }
 
 /** Wpis siedzącego NPC (pozycja na siedzisku, wierzch 0,48 m). */
@@ -570,19 +587,14 @@ export function pt(x, z, y) {
 }
 
 /**
- * Stalowy szkielet ściany od strony wnętrza: słupki co ~3 m, dwie belki i przewód. `side` jak w `room`,
- * `skip` to odcinki bez okładziny (otwory).
+ * Okładzina ściany od strony wnętrza z przęseł `kz_wall_bay` (blacha falista, słupek, korytko z kablami).
+ * `side` jak w `room`, `skip` to odcinki bez okładziny (otwory). Przęsła skalują się do wysokości `h`.
  */
 export function steelwork(L, r, side, h, skip = []) {
   const alongX = side === 'n' || side === 's';
   const [a, b] = alongX ? [r.x0, r.x1] : [r.z0, r.z1];
   const face = { n: r.z0, s: r.z1, w: r.x0, e: r.x1 }[side];
-  const dir = side === 'n' || side === 'w' ? 1 : -1;
-  const put = (s0, s1, y0, y1, depth, material) => {
-    const [f0, f1] = dir > 0 ? [face, face + depth] : [face - depth, face];
-    if (alongX) box(L, s0, s1, y0, y1, f0, f1, material);
-    else box(L, f0, f1, y0, y1, s0, s1, material);
-  };
+  const yaw = { n: 0, s: PI, w: Q, e: -Q }[side];
   const free = [];
   let from = a;
   for (const [s0, s1] of [...skip].sort((p, q) => p[0] - q[0])) {
@@ -591,17 +603,14 @@ export function steelwork(L, r, side, h, skip = []) {
   }
   if (from < b) free.push([from, b]);
   for (const [s0, s1] of free) {
-    put(s0, s1, 0, 0.3, 0.06, 'rubber');
-    put(s0, s1, 1.25, 1.37, 0.07, 'rust');
-    put(s0, s1, h - 0.5, h - 0.36, 0.1, 'metal');
-    put(s0, s1, 0.3, 1.25, 0.03, 'corrugated');
-    const n = Math.max(1, Math.round((s1 - s0) / 3));
-    for (let i = 0; i <= n; i++) {
-      const c = Math.min(
-        s1 - 0.11,
-        Math.max(s0 + 0.11, s0 + ((s1 - s0) * i) / n),
-      );
-      put(c - 0.11, c + 0.11, 0, h, 0.14, 'rust');
+    const n = Math.ceil((s1 - s0) / ((h / 3) * 2) - 0.01);
+    const step = (s1 - s0) / n;
+    for (let i = 0; i < n; i++) {
+      const c = s0 + step * (i + 0.5);
+      const model = i % 3 === 1 ? 'kz_wall_bay' : 'kz_wall_bay_plain';
+      const scale = round(step / 2);
+      if (alongX) decor(L, model, c, 0, face, yaw, { scale });
+      else decor(L, model, face, 0, c, yaw, { scale });
     }
   }
 }

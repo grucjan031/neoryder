@@ -1,0 +1,506 @@
+{
+  "ui": {
+    "kicker": "Favor",
+    "done": "Settled",
+    "list": "Favors",
+    "empty": "Nobody wants anything. Suspicious.",
+    "asleep": "Asleep right now.",
+    "away": "Not at the station."
+  },
+  "favors": [
+    {
+      "id": "kolano",
+      "title": "A Brace for the Bag",
+      "steps": [
+        {
+          "npc": "zofia",
+          "lines": [
+            "Your hands are free, so take this brace. It's for a knee. Witek's.",
+            "Say it's for the bag. He won't take it otherwise."
+          ],
+          "note": "A brace for Witek. Officially: for the bag."
+        },
+        {
+          "npc": "witek",
+          "lines": [
+            "For Zdzisiek? Right. He's got a bad knee.",
+            "Leave it here. I'll put it on after training. On him."
+          ],
+          "note": "Zofia will ask whether it's on."
+        },
+        {
+          "npc": "zofia",
+          "lines": [
+            "On the bag, he put it? Straight, with a bow?",
+            "Good. Tomorrow you'll get another. The bag has two knees."
+          ]
+        }
+      ],
+      "trace": {
+        "name": "Zdzisiek",
+        "lines": [
+          "An elastic brace, tied in a bow. The bag has no complaints.",
+          "Under the bow, a note in Zofia's hand: “Take it easy”."
+        ]
+      }
+    },
+    {
+      "id": "buty",
+      "title": "Size Forty-One",
+      "steps": [
+        {
+          "npc": "feliks",
+          "lines": [
+            "Forty-one. One pair. Gone off the peg, first the left, then the right.",
+            "Paweł says they float. Bring them in. By the lace, not the tongue."
+          ],
+          "note": "The left shoe is floating in the canal, by the jetty near the gate."
+        },
+        {
+          "spot": "but_lewy",
+          "label": "Fish out the shoe",
+          "name": "Shoe, left",
+          "lines": [
+            "Heavier than it looks. There's a paper captain's hat inside."
+          ],
+          "note": "The right one drifted on, to the steps by the tunnel."
+        },
+        {
+          "spot": "but_prawy",
+          "label": "Fish out the shoe",
+          "name": "Shoe, right",
+          "lines": ["Its lace caught on a post. Chalked on the sole: “41”."],
+          "note": "Both shoes for Feliks."
+        },
+        {
+          "npc": "feliks",
+          "lines": [
+            "A pair. ...A hat. Paper. I see.",
+            "Here, two old lasts, wooden. For the owner of that hat. They float too, and nobody walks in them."
+          ],
+          "note": "Wooden lasts for Ola."
+        },
+        {
+          "npc": "ola",
+          "lines": [
+            "Does Mr. Feliks know? Did he say “thief” or “shipwright”?",
+            "They've already got hulls! The big one's going to be “Forty-One and a Half”."
+          ]
+        }
+      ],
+      "trace": {
+        "name": "Two Warships",
+        "lines": [
+          "Cobbler's lasts with pencils for masts. The big one: “Forty-One and a Half”.",
+          "Scratched on the small one: “Mr. Feliks”. Nobody asked him."
+        ]
+      }
+    },
+    {
+      "id": "zab",
+      "title": "The Tooth",
+      "steps": [
+        {
+          "npc": "stas",
+          "lines": [
+            "My tooth fell out. On this platform, near the edge.",
+            "I'm not looking myself, drones can't bend down. Bzzz."
+          ],
+          "note": "Staś's tooth is on platform 2, near the edge over the water."
+        },
+        {
+          "spot": "zab",
+          "label": "Pick up",
+          "name": "Tooth",
+          "lines": [
+            "A milk tooth, lower front. It was stuck between two slabs."
+          ],
+          "note": "The tooth goes back to Staś."
+        },
+        {
+          "npc": "stas",
+          "lines": [
+            "That's mine! It fits the hole, look. Aaah.",
+            "It's going in the fort. When the inspector comes, I'll pay with a tooth."
+          ]
+        }
+      ],
+      "trace": {
+        "name": "Jar",
+        "lines": [
+          "A tooth on cotton wool. A drone scratched into the lid.",
+          "A price list: “1 tooth = 1 ticket. No change given”."
+        ]
+      }
+    },
+    {
+      "id": "miska",
+      "title": "The Third-Floor Bowl",
+      "steps": [
+        {
+          "npc": "olek",
+          "lines": [
+            "I've got Hela's bowl! From the third floor. It sat there for two weeks.",
+            "I can't give it back, everything shows on my face. Nothing shows on yours. Here, go."
+          ],
+          "note": "A bowl for Hela."
+        },
+        {
+          "npc": "hela",
+          "lines": [
+            "Washed. So Olek washed it, there's parsley left at the bottom.",
+            "Give him this cup. With a lid, on a string. He can hang it round his neck."
+          ],
+          "note": "A lidded cup for Olek."
+        },
+        {
+          "npc": "olek",
+          "lines": [
+            "With a lid? So she knows. Did she yell? Don't tell me. Tell me.",
+            "Still warm. ...I've got a free minute. First one since March."
+          ]
+        }
+      ],
+      "trace": {
+        "name": "Cup on a Hook",
+        "lines": [
+          "The string is exactly as long as neck to mouth. Somebody measured.",
+          "Stitched underneath: “RETURNS TO H.”"
+        ]
+      }
+    },
+    {
+      "id": "zdjecie",
+      "title": "The Lining",
+      "steps": [
+        {
+          "npc": "bogna",
+          "lines": [
+            "The captain's lining gave out. A photo dropped right onto my newspaper.",
+            "Take it to him. Don't turn it over. I didn't either."
+          ],
+          "note": "A photo for the captain. Do not turn it over."
+        },
+        {
+          "npc": "szron",
+          "lines": [
+            "Corner folded the same as yesterday. So nobody looked.",
+            "No need to sew it. The string on the board had to end somewhere."
+          ]
+        }
+      ],
+      "trace": {
+        "name": "Photo on a String",
+        "lines": [
+          "Pinned with its back to the room. A date thirteen years old and nothing else.",
+          "The string from the whole board leads here."
+        ]
+      }
+    },
+    {
+      "id": "pukanie",
+      "title": "Three Knocks",
+      "steps": [
+        {
+          "npc": "grzes",
+          "lines": [
+            "Zenek isn't knocking. Second night. I knocked four times at nothing.",
+            "Could you check under the gate? I can't. This searchlight won't stand here by itself."
+          ],
+          "note": "Look under the gate in the Forge."
+        },
+        {
+          "spot": "termos",
+          "label": "Look under the gate",
+          "name": "Under the Gate",
+          "lines": [
+            "An empty thermos. Still smells of tea and grease. Scratched on the bottom: “B.”"
+          ],
+          "note": "Thermos belongs to a B. who works in grease."
+        },
+        {
+          "npc": "bruno",
+          "lines": [
+            "My thermos! I mean... no! Fine, it's mine. Not a word.",
+            "Skinned my knuckles on that gate, so no more knocking. Here's a semaphore bell. Hang it for the kid, eh?"
+          ],
+          "note": "Hang the bell by the gate."
+        },
+        {
+          "spot": "dzwonek",
+          "label": "Hang the bell",
+          "name": "Bell",
+          "lines": [
+            "It's up. The string runs through the gap to the other side. One tug and it works."
+          ],
+          "note": "Grzesiek should have heard that."
+        },
+        {
+          "npc": "grzes",
+          "lines": [
+            "From Zenek? ...He rang three times. I answered four.",
+            "Then he went five. We're having an argument, I just don't know about what."
+          ]
+        }
+      ],
+      "trace": {
+        "name": "Bell",
+        "lines": [
+          "Ding. Silence. Then, from the other side: ding, ding.",
+          "Four knots in the string. A fifth one started."
+        ]
+      }
+    },
+    {
+      "id": "walc",
+      "title": "The Fourth Slot",
+      "steps": [
+        {
+          "npc": "nina",
+          "lines": [
+            "Rudy says the jukebox has three songs. He's lying. The fourth is behind the bottles.",
+            "Ask him who cried to it. I did, and he started washing a clean glass."
+          ],
+          "note": "Ask Rudy about the fourth record."
+        },
+        {
+          "npc": "rudy",
+          "lines": [
+            "Nina sent you? ...I cried, all right? Once. Well, twice.",
+            "Take it. Let Lena play it in there, you can't hear sniffling through the glass."
+          ],
+          "note": "The record goes to Lena, at the radio."
+        },
+        {
+          "npc": "lena",
+          "lines": [
+            "A waltz! It opens with a crackle, hear that? I'll copy it to tape. ...Done.",
+            "Put the record back in the jukebox. Rudy heard nothing, he was behind the bar."
+          ],
+          "note": "Put the record in the jukebox."
+        },
+        {
+          "spot": "szafa",
+          "label": "Insert the record",
+          "name": "Jukebox",
+          "lines": [
+            "Fourth slot. The needle finds the crackle and sets off in three."
+          ]
+        }
+      ],
+      "trace": {
+        "name": "Record Sleeve",
+        "lines": [
+          "A waltz, side B. The dedication is smudged, only a “K.” is left.",
+          "On the back Lena added: “For the 10th floor and the gentleman behind the bar”."
+        ]
+      }
+    },
+    {
+      "id": "lawka",
+      "title": "Reserved",
+      "steps": [
+        {
+          "npc": "irena",
+          "lines": [
+            "A service favor. Kaja measured my bench with a piece of string. Twice.",
+            "This plate is from first class. Please put it on the seat. I can't lie out loud."
+          ],
+          "note": "Put the plate on Irena's bench."
+        },
+        {
+          "spot": "lawka",
+          "label": "Place the plate",
+          "name": "Bench",
+          "lines": [
+            "“RESERVED”. Brass. Suddenly the bench looks like somebody else's."
+          ],
+          "note": "Kaja is bound to notice."
+        },
+        {
+          "npc": "kaja",
+          "lines": [
+            "Reserved. Since when? Since now. Right.",
+            "Fine. I don't burn varnished wood, it stinks. Tell Irena I believed it."
+          ],
+          "note": "Irena is waiting for news."
+        },
+        {
+          "npc": "irena",
+          "lines": [
+            "She believed it? ...She made room for me on the side where there's no smoke.",
+            "Please stand clear of the edge. Pardon me. I'm moved."
+          ]
+        }
+      ],
+      "trace": {
+        "name": "Brass Plate",
+        "lines": [
+          "“RESERVED”. Chalked below: “for Irena. K.”",
+          "One plank is warmer. The one on the fire side."
+        ]
+      }
+    },
+    {
+      "id": "srubka",
+      "title": "Left-Hand Thread",
+      "until": "m03-list-przewozowy",
+      "steps": [
+        {
+          "npc": "mira",
+          "lines": [
+            "A screw. Left-hand thread, brass. Missing since Tuesday.",
+            "It was on the table. The cat was on the table too. Check what he's got in his bed."
+          ],
+          "note": "Węgielek's bed, next to Feliks's workshop."
+        },
+        {
+          "spot": "legowisko",
+          "label": "Search the bed",
+          "name": "Węgielek's Bed",
+          "lines": [
+            "The screw, four other screws and a loupe lens. The cat watches and blinks slowly."
+          ],
+          "note": "The screw goes to Mira."
+        },
+        {
+          "npc": "mira",
+          "lines": [
+            "That's the one. He drooled on it, the bastard.",
+            "I'll put out a saucer of nuts. Let him steal his own."
+          ]
+        }
+      ],
+      "trace": {
+        "name": "Saucer",
+        "lines": [
+          "Nuts for the cat. Six of them. Yesterday there were eight.",
+          "A greasy paw print on the rim."
+        ]
+      }
+    },
+    {
+      "id": "kreda",
+      "title": "The Line",
+      "steps": [
+        {
+          "npc": "wolan",
+          "lines": [
+            "One metre of Ms. Mira's line has worn off. I have new chalk, a green one.",
+            "Please take it to her. And add that the armchair stands where it stands."
+          ],
+          "note": "Chalk for Mira."
+        },
+        {
+          "npc": "mira",
+          "lines": [
+            "She sent chalk? For her own border?",
+            "My hands are all grease. You draw it. Where the chair stands now. Let her have it."
+          ],
+          "note": "Draw the line on the floor by Wolan's armchair."
+        },
+        {
+          "spot": "linia",
+          "label": "Draw the line",
+          "name": "The Line",
+          "lines": [
+            "Straight, almost to the end. There it swerves, because the armchair twitched again."
+          ],
+          "note": "Doctor Wolan will be the judge."
+        },
+        {
+          "npc": "wolan",
+          "lines": [
+            "Four centimetres in my favor. Noted.",
+            "The armchair stays put. Until Thursday."
+          ]
+        }
+      ],
+      "trace": {
+        "name": "The Border",
+        "lines": [
+          "Green chalk. On the workshop side: “and not one centimetre more”.",
+          "On the armchair side, in tiny script: “4.0 cm”."
+        ]
+      }
+    },
+    {
+      "id": "kalosz",
+      "title": "Lost Property",
+      "after": "m20-cisza",
+      "steps": [
+        {
+          "npc": "irena",
+          "lines": [
+            "There's a rubber boot in lost property. A child's, with ducks. Uncollected for twenty years.",
+            "I told Miss Nina about the doors. I couldn't tell her about the boot. Would you take it?"
+          ],
+          "note": "The boot goes to Nina."
+        },
+        {
+          "npc": "nina",
+          "lines": [
+            "Nothing to declare, just a... Where did you get that?",
+            "The other one's in that suitcase. Mine, yes. No, it doesn't tick. Tell Teo who he waited for."
+          ],
+          "note": "Tell Teo why the train left at 6:02."
+        },
+        {
+          "npc": "teo",
+          "lines": [
+            "Nina? From the bar? She was the five-year-old?",
+            "Two minutes. ...Write it down wherever it's written down: departed on time."
+          ],
+          "note": "Irena should hear this: departed on time."
+        },
+        {
+          "npc": "irena",
+          "lines": [
+            "On time? Teo said that? Those words?",
+            "Please stand clear of the platform edge. I need to look at the tracks for a while."
+          ]
+        }
+      ],
+      "trace": {
+        "name": "A Pair of Rubber Boots",
+        "lines": [
+          "The left from the suitcase, the right from lost property. Someone put flowers in one.",
+          "A receipt signed: Nina. Delay: 0 min."
+        ]
+      }
+    },
+    {
+      "id": "zeszyt",
+      "title": "Notebook Thirty-One",
+      "requires": 7,
+      "steps": [
+        {
+          "npc": "wiesia",
+          "lines": [
+            "Shoes, bowl, bell, record. I've got it all, with times. Nobody asked, so I'm telling you.",
+            "Notebook thirty-one. The first I've ever given away. Put it in the Forge, by the coat rack."
+          ],
+          "note": "Leave Wiesia's notebook in the Forge, on the crate by the coat rack."
+        },
+        {
+          "spot": "zeszyt",
+          "label": "Leave the notebook",
+          "name": "Notebook Thirty-One",
+          "lines": [
+            "First entry: “Someone new. Wet shoes. Looking around for where it's all right to sit”.",
+            "The last: “Sits down without asking”."
+          ]
+        }
+      ],
+      "trace": {
+        "name": "Notebook Thirty-One",
+        "lines": [
+          "“18:40. One shoe recovered, left. Nobody had to ask twice”.",
+          "“Zofia asks about the bag. The bag does not answer. Noted”.",
+          "“Back from below. Goes to the fire first, and only then to the board”.",
+          "The remaining pages are blank. In the margin: “TBC”."
+        ]
+      }
+    }
+  ]
+}

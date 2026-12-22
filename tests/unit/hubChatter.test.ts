@@ -229,3 +229,36 @@ describe('rozmowy NPC bez zapętlania', () => {
     expect(dialogue.talk('x')?.line).toBe('1');
   });
 });
+
+it('rozmowa o ostatniej misji (until) idzie przed bliższą codzienną', () => {
+  const { t, defs, kid, friend } = setup();
+  const story = { ...defs[0]!, id: 'story', until: 'm02-test' };
+  const near = { ...defs[0]!, id: 'near', npcs: ['kid'], lines: [] as never };
+  near.lines = [{ npc: 'kid', text: 'Codzienność.' }] as never;
+  const chatter = new HubChatter(
+    [near, story] as NpcConversation[],
+    new Map([
+      ['kid', kid],
+      ['friend', friend],
+    ]),
+    t,
+  );
+  chatter.step(0.1, player, false);
+  expect(chatter.line?.conversation).toBe('story');
+});
+
+it('rozmowa czeka, aż uczestnicy się zejdą, a potem trzyma obu w miejscu', () => {
+  const { chatter, kid, friend, t } = setup();
+  kid.x = -t.chatterSpreadM;
+  friend.x = t.chatterSpreadM;
+  chatter.step(0.1, player, false);
+  expect(chatter.line).toBeNull();
+  expect(chatter.holds('kid')).toBe(false);
+  kid.x = -1;
+  friend.x = 1;
+  chatter.step(0.1, player, false);
+  expect(chatter.line?.conversation).toBe('hello');
+  expect(chatter.holds('kid')).toBe(true);
+  expect(chatter.holds('friend')).toBe(true);
+  expect(chatter.holds('ktoś')).toBe(false);
+});
