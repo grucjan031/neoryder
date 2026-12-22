@@ -9216,8 +9216,8 @@
     ]
   },
   "met_stall_food": {
-    "min": [-1.8, 0, -1.0],
-    "max": [1.8, 2.7, 1.0],
+    "min": [-1.8, 0, -1],
+    "max": [1.8, 2.7, 1],
     "materials": [
       "mat_cable",
       "mat_fabric",
@@ -9235,8 +9235,8 @@
     ]
   },
   "met_stall_parts": {
-    "min": [-1.8, 0, -1.0],
-    "max": [1.8, 2.7, 1.0],
+    "min": [-1.8, 0, -1],
+    "max": [1.8, 2.7, 1],
     "materials": [
       "mat_cable",
       "mat_hivis",
@@ -9252,8 +9252,8 @@
     ]
   },
   "met_stall_cloth": {
-    "min": [-1.8, 0, -1.0],
-    "max": [1.8, 2.7, 1.0],
+    "min": [-1.8, 0, -1],
+    "max": [1.8, 2.7, 1],
     "materials": [
       "mat_cable",
       "mat_fabric",
@@ -9342,8 +9342,8 @@
     ]
   },
   "met_radio_rack": {
-    "min": [-1.0, 0, -0.45],
-    "max": [1.0, 2.2, 0.45],
+    "min": [-1, 0, -0.45],
+    "max": [1, 2.2, 0.45],
     "materials": [
       "mat_cable",
       "mat_glass",
@@ -9363,8 +9363,8 @@
     ]
   },
   "met_talent_terminal": {
-    "min": [-1.0, 0, -0.4],
-    "max": [1.0, 2.5, 0.4],
+    "min": [-1, 0, -0.4],
+    "max": [1, 2.5, 0.4],
     "materials": [
       "mat_cable",
       "mat_hivis",
@@ -9381,8 +9381,8 @@
     ]
   },
   "met_bar_counter": {
-    "min": [-2.0, 0, -0.5],
-    "max": [2.0, 1.12, 0.5],
+    "min": [-2, 0, -0.5],
+    "max": [2, 1.12, 0.5],
     "materials": [
       "mat_cable",
       "mat_hivis",
@@ -9700,8 +9700,8 @@
     ]
   },
   "met_hero_sign": {
-    "min": [-7.0, 0, -0.5],
-    "max": [7.0, 5, 0.5],
+    "min": [-7, 0, -0.5],
+    "max": [7, 5, 0.5],
     "materials": [
       "mat_cable",
       "mat_hivis",
@@ -9714,8 +9714,8 @@
     ]
   },
   "met_lantern_garland": {
-    "min": [-6.0, 0, -0.3],
-    "max": [6.0, 1.8, 0.3],
+    "min": [-6, 0, -0.3],
+    "max": [6, 1.8, 0.3],
     "materials": [
       "mat_fabric",
       "mat_hivis",
@@ -9804,8 +9804,8 @@
     ]
   },
   "met_bar_stage": {
-    "min": [-2.0, 0, -1.1],
-    "max": [2.0, 2.6, 1.1],
+    "min": [-2, 0, -1.1],
+    "max": [2, 2.6, 1.1],
     "materials": [
       "mat_cable",
       "mat_fabric",
@@ -14841,6 +14841,142 @@
       "mat_neon_amber",
       "mat_neon_green",
       "mat_rubber"
+    ]
+  },
+  "wh_gate_08": {
+    "min": [-3.3, 0, -0.06],
+    "max": [3.45, 7.35, 0.875],
+    "materials": [
+      "mat_cable",
+      "mat_container_graphite",
+      "mat_hazard",
+      "mat_hivis",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_green",
+      "mat_rubber",
+      "mat_trim"
+    ]
+  },
+  "wh_gate_10": {
+    "min": [-3.3, 0, -0.06],
+    "max": [3.45, 7.35, 0.875],
+    "materials": [
+      "mat_cable",
+      "mat_container_graphite",
+      "mat_hazard",
+      "mat_hivis",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_green",
+      "mat_rubber",
+      "mat_trim"
+    ]
+  },
+  "wh_gate_07": {
+    "min": [-3.3, 0, -0.06],
+    "max": [3.45, 7.35, 0.875],
+    "materials": [
+      "mat_cable",
+      "mat_container_graphite",
+      "mat_hazard",
+      "mat_hivis",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_green",
+      "mat_rubber",
+      "mat_trim"
+    ]
+  },
+  "wh_belt_long": {
+    "min": [-1.7, 0, -0.56],
+    "max": [1.7, 0.89, 0.66],
+    "materials": [
+      "mat_container_graphite",
+      "mat_hivis",
+      "mat_machine",
+      "mat_metal",
+      "mat_rubber",
+      "mat_trim"
+    ]
+  },
+  "wh_belt": {
+    "min": [-1.4, 0, -0.56],
+    "max": [1.4, 0.89, 0.66],
+    "materials": [
+      "mat_container_graphite",
+      "mat_hivis",
+      "mat_machine",
+      "mat_metal",
+      "mat_rubber",
+      "mat_trim"
+    ]
+  },
+  "wh_belt_short": {
+    "min": [-1, 0, -0.56],
+    "max": [1, 0.89, 0.66],
+    "materials": [
+      "mat_container_graphite",
+      "mat_hivis",
+      "mat_machine",
+      "mat_metal",
+      "mat_rubber",
+      "mat_trim"
+    ]
+  },
+  "wh_trailer_side": {
+    "min": [-5.33, 0, -0.15],
+    "max": [5.3, 3.52, 0.255],
+    "materials": [
+      "mat_container_graphite",
+      "mat_container_olive",
+      "mat_hivis",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_rubber",
+      "mat_trim"
+    ]
+  },
+  "wh_wall_run": {
+    "min": [-4, 0, 0],
+    "max": [4, 3.68, 0.51],
+    "materials": [
+      "mat_cable",
+      "mat_container_graphite",
+      "mat_container_olive",
+      "mat_hivis",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_green",
+      "mat_rubber",
+      "mat_trim"
+    ]
+  },
+  "wh_ceiling_run": {
+    "min": [-4, -0.8, -1.08],
+    "max": [4, 0, 0.77],
+    "materials": [
+      "mat_cable",
+      "mat_container_graphite",
+      "mat_hivis",
+      "mat_machine",
+      "mat_metal",
+      "mat_trim"
+    ]
+  },
+  "wh_task_lamp": {
+    "min": [-0.3742, 0, -0.38],
+    "max": [1.2, 3.5437, 0.38],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal"
     ]
   }
 }

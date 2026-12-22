@@ -6230,5 +6230,45 @@
     "subject": "Cztery wyżłobienia po pazurach.",
     "prompt": "Proceduralnie: tools/textures/gol.py",
     "set": "gol"
+  },
+  {
+    "id": "wh_poster_helmet",
+    "category": "posters",
+    "width": 512,
+    "height": 768,
+    "description": "Plakat BHP z kaskiem.",
+    "subject": "Plakat BHP z kaskiem.",
+    "prompt": "Proceduralnie: tools/textures/whPosters.py",
+    "set": "wh"
+  },
+  {
+    "id": "wh_poster_days",
+    "category": "posters",
+    "width": 512,
+    "height": 768,
+    "description": "Licznik dni bez zgubionej rakiety.",
+    "subject": "Licznik dni bez zgubionej rakiety.",
+    "prompt": "Proceduralnie: tools/textures/whPosters.py",
+    "set": "wh"
+  },
+  {
+    "id": "wh_poster_robot",
+    "category": "posters",
+    "width": 512,
+    "height": 768,
+    "description": "Pracownik miesiąca: paletyzator.",
+    "subject": "Pracownik miesiąca: paletyzator.",
+    "prompt": "Proceduralnie: tools/textures/whPosters.py",
+    "set": "wh"
+  },
+  {
+    "id": "wh_poster_hands",
+    "category": "posters",
+    "width": 512,
+    "height": 768,
+    "description": "Ostrzeżenie: to nie jest makieta.",
+    "subject": "Ostrzeżenie: to nie jest makieta.",
+    "prompt": "Proceduralnie: tools/textures/whPosters.py",
+    "set": "wh"
   }
 ]
