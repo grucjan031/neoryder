@@ -22,3 +22,12 @@ Pogoda i motyw: `biosphere`. Testy: `run19Navigation.test.ts`, `fauna.test.ts`.
 Ocena własna na podstawie zrzutów: 8,5/10. Mapa jest w pulach `roomPools` obu sektorów
 (użytkownik zgodził się na automatyczną akceptację map powyżej 7,5/10). Płynność na
 prawdziwej karcie graficznej i przebieg walki nie były sprawdzane.
+
+## Przebudowa, grudzień 2026
+
+- Błąd: żebra i szkło kopuły przechodziły przez środek obu śluz; teraz kończą się na obudowie śluzy.
+- Śluzy: zamiast wypalonej białej płyty wręgi, ciemna lamperia, dysze odkażania, akta projektu Eden i ostrzeżenia.
+- Tablice miały puste rewersy widoczne z wejścia; dwa terraria stały w lampach wzrostowych.
+- Mechanizmy: jezioro pod prądem (dwie szafki), mgła chłodząca nad zachodnim kręgiem, tryb nocny, wisząca wyspa ogrodu do zrzucenia.
+- Ocena: bezsensy 1,9; detal 1,8; nastrój 1,9; czytelność 1,6; charakter 1,8.
+- Do poprawy: przy samym cokole (r ≈ 31,2 m) jest 35 punktów, do których wróg nie dochodzi środkiem ciała, tylko na wyciągnięcie ręki.

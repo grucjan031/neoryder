@@ -2,6 +2,7 @@
 // i zaplecze terminalu. X na wschód, Z na południe; wejście od południa, wyjście bramą doku na północy.
 import { readFileSync } from 'node:fs';
 import { COLOR, R, vec } from './_runKit.mjs';
+import { life } from './_run22Life.mjs';
 import { box, deck, segmentedWall } from './_run3Kit.mjs';
 
 const BOUNDS = JSON.parse(
@@ -179,9 +180,7 @@ function hall(k) {
   k.deco('wh_overhead_crane', 0, 9.9, -11, 0);
   k.deco('wh_overhead_crane', 16, 9.9, -2, 0);
   // Kontener na haku suwnicy: zawieszony nad głowami, liny do mostu.
-  k.deco('port_container_20_navy', 0, 5.4, -11, Q * 0.15);
-  for (const [dx, dz] of [[-2.2, -0.8], [2.2, -0.8], [-2.2, 0.8], [2.2, 0.8]])
-    box(k, dx * Math.cos(0.236) + dz * Math.sin(0.236), 8.95, -11 - dx * Math.sin(0.236) + dz * Math.cos(0.236), 0.04, 1.9, 0.04, 'metal', still);
+  // Zrzucany przez mechanizm `crane-drop` (_run22Life.mjs).
   // Kratownice dachu i lampy hali.
   for (const z of [-21, -15, -9, -3, 3, 9]) for (const x of [-6, 6, 18]) k.deco('trm_truss', x, HALL_H - 0.05, z, 0);
   // Rytm świateł: kolor oprawy zmienia się po przekątnej siatki; światło punktowe ma tylko sześć opraw (limit budżetu).
@@ -608,6 +607,7 @@ export function build(k) {
   workshop(k);
   office(k);
   lockers(k);
+  life(k, { ROOMS, OPENINGS, wallHalf });
   for (const [x, z] of [
     [-22.6, 22.6], [-34.6, 22.6], [-34.6, -2.6], [-34.6, -22.6], [-22.6, -22.6], [-22.6, -2.6],
     [-10.6, 22.6], [22.6, 22.6], [34.6, 22.6], [34.6, -22.6], [-10.6, -22.6],

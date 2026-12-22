@@ -62,5 +62,7 @@ Walidator sprawdza id zagrożeń, zgodność trybu ze skutkami i to, czy ruchoma
 ## Widok
 
 Lampka: pulsujący bursztyn = gotowy, zieleń = działa, przygaszona = odnawia się lub zużyty.
+Zapowiedź strefy jest zawsze bursztynowa; działająca strefa ma barwę żywiołu, a prąd dodatkowo łuki wyładowań
+(`tuning.mechanisms.view.arc*`). Model części ruchomej stoi na y = 0 (spód bryły `size`), nie w jej środku.
 Modele `mech_*` (`tools/blender/sets/mechanisms.py`): płyta i osobny uchwyt z początkiem w osi obrotu.
 Bez modeli zostaje sama lampka i bryły zastępcze części ruchomych.

@@ -20,10 +20,17 @@
     "read": "Czytaj",
     "co2": "Odpal działa CO2",
     "freeze": "Zatrzymaj symulację",
-    "shock": "Uruchom impuls defibrylatora"
+    "shock": "Uruchom impuls defibrylatora",
+    "halon": "Uruchom gaszenie halonem",
+    "lakePump": "Podłącz jezioro do prądu",
+    "mist": "Otwórz mgłę chłodzącą",
+    "nightOn": "Włącz tryb nocny",
+    "nightOff": "Włącz tryb dzienny",
+    "anomaly": "Przeciąż klatkę anomalii"
   },
   "messages": {
     "supply": "Zapas odnaleziony",
-    "dataCore": "Rdzeń danych przejęty"
+    "dataCore": "Rdzeń danych przejęty",
+    "iskraFile": "Teczka ISKRA: „Obiekt odpowiada tylko temu, kto go nie szuka.”"
   }
 }

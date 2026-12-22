@@ -758,6 +758,15 @@
     "bump": 0,
     "wetness": 0
   },
+  "vlt_emerald": {
+    "texture": "met_deco_wallpaper",
+    "scale": 0.5,
+    "tint": "#5f9a78",
+    "roughness": 0.9,
+    "metalness": 0,
+    "bump": 0.15,
+    "wetness": 0
+  },
   "vlt_leather": {
     "texture": "grime",
     "scale": 1,
@@ -1183,8 +1192,8 @@
     "texture": "cmd_wall_black",
     "scale": 0.3,
     "tint": "#c0c6d0",
-    "roughness": 0.45,
-    "metalness": 0.2,
+    "roughness": 0.88,
+    "metalness": 0.05,
     "bump": 0.2,
     "wetness": 0
   },

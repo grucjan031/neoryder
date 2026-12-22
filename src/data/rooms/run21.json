@@ -5330,6 +5330,231 @@
       "walkable": false
     },
     {
+      "ceiling": true,
+      "material": "neon_blue",
+      "position": {
+        "x": -8,
+        "y": 2.52,
+        "z": -1.26
+      },
+      "size": {
+        "x": 2.1,
+        "y": 0.05,
+        "z": 0.05
+      },
+      "walkable": false
+    },
+    {
+      "ceiling": true,
+      "material": "neon_blue",
+      "position": {
+        "x": -10,
+        "y": 2.83,
+        "z": -8.2
+      },
+      "size": {
+        "x": 3,
+        "y": 0.05,
+        "z": 0.05
+      },
+      "walkable": false
+    },
+    {
+      "ceiling": true,
+      "material": "neon_amber",
+      "position": {
+        "x": 8,
+        "y": 2.52,
+        "z": -1.26
+      },
+      "size": {
+        "x": 2.1,
+        "y": 0.05,
+        "z": 0.05
+      },
+      "walkable": false
+    },
+    {
+      "ceiling": true,
+      "material": "neon_amber",
+      "position": {
+        "x": 6,
+        "y": 2.83,
+        "z": -8.2
+      },
+      "size": {
+        "x": 3,
+        "y": 0.05,
+        "z": 0.05
+      },
+      "walkable": false
+    },
+    {
+      "ceiling": true,
+      "material": "neon_green",
+      "position": {
+        "x": -8,
+        "y": 2.52,
+        "z": 1.26
+      },
+      "size": {
+        "x": 2.1,
+        "y": 0.05,
+        "z": 0.05
+      },
+      "walkable": false
+    },
+    {
+      "ceiling": true,
+      "material": "neon_green",
+      "position": {
+        "x": -10,
+        "y": 2.83,
+        "z": 8.2
+      },
+      "size": {
+        "x": 3,
+        "y": 0.05,
+        "z": 0.05
+      },
+      "walkable": false
+    },
+    {
+      "ceiling": true,
+      "material": "neon_violet",
+      "position": {
+        "x": 8,
+        "y": 2.52,
+        "z": 1.26
+      },
+      "size": {
+        "x": 2.1,
+        "y": 0.05,
+        "z": 0.05
+      },
+      "walkable": false
+    },
+    {
+      "ceiling": true,
+      "material": "neon_violet",
+      "position": {
+        "x": 6,
+        "y": 2.83,
+        "z": 8.2
+      },
+      "size": {
+        "x": 3,
+        "y": 0.05,
+        "z": 0.05
+      },
+      "walkable": false
+    },
+    {
+      "ceiling": true,
+      "material": "neon_blue",
+      "position": {
+        "x": -4.24,
+        "y": 2.35,
+        "z": -4.05
+      },
+      "size": {
+        "x": 0.04,
+        "y": 0.05,
+        "z": 2.6
+      },
+      "walkable": false
+    },
+    {
+      "ceiling": true,
+      "material": "neon_blue",
+      "position": {
+        "x": -12.24,
+        "y": 2.8,
+        "z": 5.2
+      },
+      "size": {
+        "x": 0.05,
+        "y": 0.05,
+        "z": 1.6
+      },
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -12.545,
+        "y": 1.015,
+        "z": 7.5208
+      },
+      "size": {
+        "x": 0.45,
+        "y": 2.03,
+        "z": 1.5015999999999998
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -12.6537,
+        "y": 0.565,
+        "z": 3.1020000000000003
+      },
+      "size": {
+        "x": 0.6679999999999999,
+        "y": 1.13,
+        "z": 0.6006
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "ceiling": true,
+      "material": "neon_green",
+      "position": {
+        "x": 12.24,
+        "y": 2.8,
+        "z": -5
+      },
+      "size": {
+        "x": 0.05,
+        "y": 0.05,
+        "z": 1.6
+      },
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -15.205,
+        "y": 0.48,
+        "z": 7.1
+      },
+      "size": {
+        "x": 0.79,
+        "y": 0.96,
+        "z": 0.86
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 15.446299999999999,
+        "y": 0.565,
+        "z": -7.848
+      },
+      "size": {
+        "x": 0.6679999999999999,
+        "y": 1.13,
+        "z": 0.6006
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
       "material": "brk_dark",
       "position": {
         "x": -15.77,
@@ -5713,6 +5938,38 @@
       "texture": "brk_laundry_note",
       "textureFolder": "posters",
       "yaw": 0
+    },
+    {
+      "opacity": 1,
+      "position": {
+        "x": -12.215,
+        "y": 1.42,
+        "z": 5.2
+      },
+      "size": {
+        "h": 2.66,
+        "w": 1.5
+      },
+      "surface": "wall",
+      "texture": "run21_mural_courtyard",
+      "textureFolder": "posters",
+      "yaw": -1.5707963267948966
+    },
+    {
+      "opacity": 1,
+      "position": {
+        "x": 12.215,
+        "y": 1.42,
+        "z": -5
+      },
+      "size": {
+        "h": 2.66,
+        "w": 1.5
+      },
+      "surface": "wall",
+      "texture": "run21_mural_courtyard",
+      "textureFolder": "posters",
+      "yaw": 1.5707963267948966
     }
   ],
   "decor": [
@@ -8128,6 +8385,87 @@
         "z": 5.5675
       },
       "yaw": 3.141592653589793
+    },
+    {
+      "model": "kz_mail_rack",
+      "position": {
+        "x": -12.5,
+        "y": 0,
+        "z": 7.5
+      },
+      "yaw": -1.5707963267948966
+    },
+    {
+      "model": "blk_plant",
+      "position": {
+        "x": -12.65,
+        "y": 0,
+        "z": 3.1
+      },
+      "yaw": 0
+    },
+    {
+      "model": "blk_noticeboard",
+      "position": {
+        "x": -15.78,
+        "y": 1.45,
+        "z": 7.1
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
+      "model": "blk_mat",
+      "position": {
+        "x": -14,
+        "y": 0,
+        "z": 7.4
+      },
+      "yaw": 0
+    },
+    {
+      "model": "blk_papers",
+      "position": {
+        "x": -13.3,
+        "y": 0,
+        "z": 6.6
+      },
+      "yaw": 0.4
+    },
+    {
+      "model": "blk_armchair",
+      "position": {
+        "x": -15.2,
+        "y": 0,
+        "z": 7.1
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
+      "model": "blk_plant",
+      "position": {
+        "x": 15.45,
+        "y": 0,
+        "z": -7.85
+      },
+      "yaw": 0
+    },
+    {
+      "model": "blk_bags",
+      "position": {
+        "x": 15.2,
+        "y": 0,
+        "z": -6.6
+      },
+      "yaw": 0.5
+    },
+    {
+      "model": "blk_radiator",
+      "position": {
+        "x": 15.75,
+        "y": 0.18,
+        "z": -2.5
+      },
+      "yaw": -1.5707963267948966
     }
   ],
   "director": {
@@ -8346,9 +8684,323 @@
         "z": 7.15
       },
       "range": 2.2
+    },
+    {
+      "color": "#3d7bff",
+      "floorY": 0,
+      "groundGlow": false,
+      "intensity": 5,
+      "position": {
+        "x": -8,
+        "y": 2.36,
+        "z": -0.95
+      },
+      "range": 4.5
+    },
+    {
+      "color": "#3d7bff",
+      "floorY": 0,
+      "groundGlow": false,
+      "intensity": 7,
+      "position": {
+        "x": -10,
+        "y": 2.55,
+        "z": -7.85
+      },
+      "range": 5
+    },
+    {
+      "color": "#ffae1a",
+      "floorY": 0,
+      "groundGlow": false,
+      "intensity": 5,
+      "position": {
+        "x": 8,
+        "y": 2.36,
+        "z": -0.95
+      },
+      "range": 4.5
+    },
+    {
+      "color": "#ffae1a",
+      "floorY": 0,
+      "groundGlow": false,
+      "intensity": 7,
+      "position": {
+        "x": 6,
+        "y": 2.55,
+        "z": -7.85
+      },
+      "range": 5
+    },
+    {
+      "color": "#6dff4a",
+      "floorY": 0,
+      "groundGlow": false,
+      "intensity": 5,
+      "position": {
+        "x": -8,
+        "y": 2.36,
+        "z": 0.95
+      },
+      "range": 4.5
+    },
+    {
+      "color": "#6dff4a",
+      "floorY": 0,
+      "groundGlow": false,
+      "intensity": 7,
+      "position": {
+        "x": -10,
+        "y": 2.55,
+        "z": 7.85
+      },
+      "range": 5
+    },
+    {
+      "color": "#8a5cff",
+      "floorY": 0,
+      "groundGlow": false,
+      "intensity": 5,
+      "position": {
+        "x": 8,
+        "y": 2.36,
+        "z": 0.95
+      },
+      "range": 4.5
+    },
+    {
+      "color": "#8a5cff",
+      "floorY": 0,
+      "groundGlow": false,
+      "intensity": 7,
+      "position": {
+        "x": 6,
+        "y": 2.55,
+        "z": 7.85
+      },
+      "range": 5
+    },
+    {
+      "color": "#3d7bff",
+      "floorY": 0,
+      "groundGlow": false,
+      "intensity": 6,
+      "position": {
+        "x": -4.6,
+        "y": 2.2,
+        "z": -4.05
+      },
+      "range": 4.5
+    },
+    {
+      "color": "#3d7bff",
+      "floorY": 0,
+      "groundGlow": false,
+      "intensity": 6,
+      "position": {
+        "x": -12.65,
+        "y": 2.6,
+        "z": 5.2
+      },
+      "range": 4.6
+    },
+    {
+      "color": "#6dff4a",
+      "floorY": 0,
+      "groundGlow": false,
+      "intensity": 5,
+      "position": {
+        "x": 12.65,
+        "y": 2.6,
+        "z": -5
+      },
+      "range": 4.6
     }
   ],
   "maxAlive": 6,
+  "mechanisms": [
+    {
+      "effects": [
+        {
+          "kind": "blast",
+          "position": {
+            "x": 15,
+            "y": 0.8,
+            "z": -5
+          },
+          "radiusM": 3.6
+        },
+        {
+          "durationS": 6,
+          "element": "fire",
+          "kind": "zone",
+          "position": {
+            "x": 14.2,
+            "y": 0.6,
+            "z": -5
+          },
+          "size": {
+            "x": 3,
+            "y": 1.2,
+            "z": 3
+          }
+        }
+      ],
+      "id": "moved-stove",
+      "mode": "once",
+      "prompt": "detonate",
+      "triggers": [
+        {
+          "kind": "target",
+          "model": "pst_stove",
+          "position": {
+            "x": 15.4,
+            "y": 0.57,
+            "z": -5
+          },
+          "size": {
+            "x": 1.2,
+            "y": 1.13,
+            "z": 0.68
+          },
+          "yaw": -1.5707963267948966
+        }
+      ]
+    },
+    {
+      "cooldownS": 18,
+      "effects": [
+        {
+          "durationS": 6,
+          "element": "steam",
+          "kind": "zone",
+          "position": {
+            "x": -5.6,
+            "y": 1.2,
+            "z": 0
+          },
+          "size": {
+            "x": 5,
+            "y": 2.4,
+            "z": 2.4
+          }
+        }
+      ],
+      "id": "corridor-heating",
+      "mode": "repeat",
+      "prompt": "steam",
+      "triggers": [
+        {
+          "kind": "switch",
+          "look": "valve",
+          "position": {
+            "x": -4.6,
+            "y": 1.3,
+            "z": 1.27
+          },
+          "yaw": 3.141592653589793
+        }
+      ]
+    },
+    {
+      "effects": [
+        {
+          "area": {
+            "x0": -16,
+            "x1": 16,
+            "z0": -8.5,
+            "z1": 8.5
+          },
+          "kind": "lights"
+        }
+      ],
+      "id": "floor-fuses",
+      "mode": "toggle",
+      "prompt": "lightsOff",
+      "promptOn": "lightsOn",
+      "triggers": [
+        {
+          "kind": "switch",
+          "look": "breaker",
+          "position": {
+            "x": 3.95,
+            "y": 1.45,
+            "z": -1.27
+          },
+          "yaw": 0
+        }
+      ]
+    },
+    {
+      "cooldownS": 20,
+      "effects": [
+        {
+          "durationS": 5,
+          "element": "electric",
+          "kind": "zone",
+          "position": {
+            "x": 8,
+            "y": 0.6,
+            "z": 3.6
+          },
+          "size": {
+            "x": 5,
+            "y": 1.2,
+            "z": 3
+          }
+        }
+      ],
+      "id": "smart-floor",
+      "mode": "repeat",
+      "prompt": "power",
+      "triggers": [
+        {
+          "kind": "switch",
+          "look": "none",
+          "position": {
+            "x": 11.7,
+            "y": 1.6,
+            "z": 2.65
+          },
+          "size": {
+            "x": 0.9,
+            "y": 0.9,
+            "z": 0.4
+          },
+          "yaw": -1.5707963267948966
+        }
+      ]
+    },
+    {
+      "effects": [
+        {
+          "heal": true,
+          "kind": "supply"
+        }
+      ],
+      "id": "fridge",
+      "mode": "once",
+      "prompt": "search",
+      "triggers": [
+        {
+          "kind": "switch",
+          "look": "none",
+          "position": {
+            "x": 4.7,
+            "y": 1,
+            "z": -5.05
+          },
+          "size": {
+            "x": 0.9,
+            "y": 1.8,
+            "z": 0.9
+          },
+          "yaw": 1.5707963267948966
+        }
+      ]
+    }
+  ],
   "minSpawnDistance": 7,
   "name": "Blok przy Kwiatowej, 7. piętro",
   "panoramaDropM": 21,

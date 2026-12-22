@@ -1027,7 +1027,7 @@ export function mechanisms() {
     },
     {
       id: 'anomaly-overload',
-      prompt: 'shock',
+      prompt: 'anomaly',
       mode: 'repeat',
       cooldownS: 22,
       triggers: [at('breaker', 10.2, 1.35, 12.9, Q)],

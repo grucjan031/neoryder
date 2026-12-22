@@ -250,6 +250,7 @@ export const BLOCK_MATERIALS = [
   'vlt_brass',
   'vlt_paper',
   'vlt_leather',
+  'vlt_emerald',
   'mtr_platform_slab',
   'mtr_wall_panel',
   'mtr_tunnel_lining',

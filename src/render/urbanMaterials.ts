@@ -282,6 +282,7 @@ const vaultKinds = [
   'vlt_brass',
   'vlt_paper',
   'vlt_leather',
+  'vlt_emerald',
 ] as const;
 
 const metroStationKinds = [

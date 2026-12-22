@@ -34,3 +34,11 @@ Ciepła biel lamp hali w plamach, pomarańczowe (bursztynowe) pulsujące świat�
 
 ## Podgląd
 `?scene=room-test&room=run22&debug=1`; zrzuty: `node tools/screens/run22Shots.mjs [katalog] [filtr]`.
+
+## Przebudowa, grudzień 2026
+
+- Okładziny i neon pod stropem w ośmiu pomieszczeniach zamiast powtarzanego betonu w pasy.
+- Trzy wielkie murale frachtu w hali i na placu, fioletowe i bursztynowe linie pod dachem.
+- Mechanizmy: zrzut kontenera z suwnicy (`crane-drop`), wyłącznik świateł hali, zawór pary w technicznym, wyładowanie skrzyni ISKRA, zapas w skrzyni „TOP SECRET”.
+- Drzwi startu i wyjścia bez szpar (`openingPad: 0`).
+- Znane: probe wskazuje 9 punktów bez nawigacji wrogów, w wąskich miejscach za meblami i kontenerami. Zostawione.

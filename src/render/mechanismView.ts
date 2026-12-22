@@ -1,6 +1,8 @@
 import {
   AdditiveBlending,
+  BufferAttribute,
   BoxGeometry,
+  BufferGeometry,
   CircleGeometry,
   Color,
   CylinderGeometry,
@@ -11,7 +13,6 @@ import {
   MeshToonMaterial,
   PlaneGeometry,
   SphereGeometry,
-  type BufferGeometry,
   type Camera,
   type Material,
   type Object3D,
@@ -75,6 +76,16 @@ const HANDLES: Record<
 const AMBER = new Color('#ffae1a');
 const GREEN = new Color('#6dff4a');
 const FROST = 0xb9c8ff;
+/** Barwa podłogi działającej strefy; zapowiedź jest zawsze bursztynowa. */
+const ZONE_COLOR: Record<ZoneEffect['element'], Color> = {
+  steam: new Color('#e6e2d6'),
+  electric: new Color('#8f7dff'),
+  fire: new Color('#ff8a1a'),
+  frost: new Color('#9fb2ff'),
+};
+/** Wierzchołki jednej wstęgi wyładowania: odcinki × 6 × dwie płaszczyzny. */
+const ARC_SEGMENTS = 7;
+const ARC_VERTICES = ARC_SEGMENTS * 12;
 
 interface SwitchView {
   look?: Look;
@@ -87,6 +98,13 @@ interface Marker {
   materials: { material: MeshBasicMaterial; opacity: number }[];
   /** Strefa świeci także w czasie działania; ładunek i wybuch tylko w zapowiedzi. */
   zone?: number;
+  color?: Color;
+}
+interface ArcView {
+  mesh: Mesh<BufferGeometry, MeshBasicMaterial>;
+  effect: ZoneEffect;
+  zone: number;
+  nextS: number;
 }
 interface MoverView {
   root: Group;
@@ -100,6 +118,7 @@ interface View {
   markers: Marker[];
   movers: MoverView[];
   emit: number[];
+  arcs: ArcView[];
 }
 
 /** Rysuje stan `MechanismSystem`; niczego nie symuluje. */
@@ -141,6 +160,7 @@ export class MechanismView {
         markers: [],
         movers: [],
         emit: [],
+        arcs: [],
       };
       this.views.set(def.id, view);
       for (const trigger of def.triggers) {
@@ -162,11 +182,20 @@ export class MechanismView {
         root.add(part.lamp);
       }
       for (const effect of def.effects) {
-        if (effect.kind === 'zone')
+        if (effect.kind === 'zone') {
+          const zone = view.emit.length;
           view.markers.push(
-            this.areaMarker(effect.position, effect.size, view.emit.length),
+            this.areaMarker(
+              effect.position,
+              effect.size,
+              zone,
+              ZONE_COLOR[effect.element],
+            ),
           );
-        if (effect.kind === 'zone') view.emit.push(0);
+          if (effect.element === 'electric')
+            view.arcs.push(this.arcs(effect, zone));
+          view.emit.push(0);
+        }
         if (effect.kind === 'blast')
           view.markers.push(
             this.circleMarker(
@@ -318,7 +347,7 @@ export class MechanismView {
     return material;
   }
 
-  private marker(root: Group, zone?: number): Marker {
+  private marker(root: Group, zone?: number, color?: Color): Marker {
     root.visible = false;
     this.root.add(root);
     const materials = root.children.flatMap((o) =>
@@ -327,7 +356,12 @@ export class MechanismView {
         : [],
     );
     for (const child of root.children) child.userData.noOutline = true;
-    return { root, materials, ...(zone === undefined ? {} : { zone }) };
+    return {
+      root,
+      materials,
+      ...(zone === undefined ? {} : { zone }),
+      ...(color ? { color } : {}),
+    };
   }
 
   /** Prostokąt na podłodze pod strefą: ramka i delikatne wypełnienie. */
@@ -335,6 +369,7 @@ export class MechanismView {
     at: { x: number; y: number; z: number },
     size: { x: number; y: number; z: number },
     zone?: number,
+    color?: Color,
   ): Marker {
     const root = new Group();
     root.position.set(at.x, at.y - size.y / 2 + 0.03, at.z);
@@ -358,7 +393,7 @@ export class MechanismView {
     );
     fill.rotation.x = -Math.PI / 2;
     root.add(fill);
-    return this.marker(root, zone);
+    return this.marker(root, zone, color);
   }
 
   private circleMarker(
@@ -443,8 +478,14 @@ export class MechanismView {
       const active =
         marker.zone !== undefined && (state.zones[marker.zone] ?? false);
       marker.root.visible = warn || active;
-      for (const { material, opacity } of marker.materials)
-        material.opacity = opacity * (warn ? 0.35 + 0.65 * pulse : 0.5);
+      for (const { material, opacity } of marker.materials) {
+        material.opacity = opacity * (warn ? 0.35 + 0.65 * pulse : 0.7);
+        if (marker.color) material.color.copy(warn ? AMBER : marker.color);
+      }
+    }
+    for (const arc of view.arcs) {
+      arc.mesh.visible = state.zones[arc.zone] ?? false;
+      if (arc.mesh.visible && this.timeS >= arc.nextS) this.strike(arc);
     }
     let zone = 0;
     for (const effect of view.def.effects) {
@@ -452,6 +493,79 @@ export class MechanismView {
       const index = zone++;
       if (state.zones[index]) this.emit(effect, view.emit, index, dt);
     }
+  }
+
+  /** Nowe łuki wyładowania nad całą strefą. */
+  private strike(arc: ArcView): void {
+    const t = tuning.mechanisms.view;
+    arc.nextS = this.timeS + t.arcPeriodS;
+    const { position: c, size } = arc.effect;
+    const at = arc.mesh.geometry.getAttribute('position') as BufferAttribute;
+    const floor = c.y - size.y / 2;
+    let v = 0;
+    const put = (x: number, y: number, z: number) => at.setXYZ(v++, x, y, z);
+    for (let i = 0; i < at.count / ARC_VERTICES; i++) {
+      const angle = this.rng.float(0, Math.PI * 2);
+      const length = this.rng.float(0.5, 1) * t.arcLengthM;
+      const [dx, dz] = [Math.cos(angle), Math.sin(angle)];
+      const reach = (half: number, d: number) =>
+        Math.max(0, half - (Math.abs(d) * length) / 2);
+      const x0 =
+        c.x + this.rng.float(-1, 1) * reach(size.x / 2, dx) - (dx * length) / 2;
+      const z0 =
+        c.z + this.rng.float(-1, 1) * reach(size.z / 2, dz) - (dz * length) / 2;
+      const rise = this.rng.float(0.15, 1) * Math.min(size.y, t.arcRiseM);
+      const w = t.arcWidthM * this.rng.float(0.5, 1);
+      let a = [x0, floor + 0.06, z0];
+      for (let j = 1; j <= ARC_SEGMENTS; j++) {
+        const u = j / ARC_SEGMENTS;
+        const side = j < ARC_SEGMENTS ? this.rng.float(-0.28, 0.28) : 0;
+        const b = [
+          x0 + dx * length * u - dz * side,
+          floor + 0.06 + Math.sin(u * Math.PI) * rise,
+          z0 + dz * length * u + dx * side,
+        ];
+        for (const [ox, oy, oz] of [
+          [-dz * w, 0, dx * w],
+          [0, w, 0],
+        ] as const) {
+          const [p, q] = [a, b] as [number[], number[]];
+          const corner = (k: number[], s: number) =>
+            put(k[0]! + ox * s, k[1]! + oy * s, k[2]! + oz * s);
+          corner(p, -1);
+          corner(p, 1);
+          corner(q, 1);
+          corner(p, -1);
+          corner(q, 1);
+          corner(q, -1);
+        }
+        a = b;
+      }
+    }
+    at.needsUpdate = true;
+  }
+
+  private arcs(effect: ZoneEffect, zone: number): ArcView {
+    const t = tuning.mechanisms.view;
+    const count = Math.round(
+      Math.max(
+        3,
+        Math.min(t.arcMax, effect.size.x * effect.size.z * t.arcPerM2),
+      ),
+    );
+    const geometry = this.geometry(new BufferGeometry());
+    geometry.setAttribute(
+      'position',
+      new BufferAttribute(new Float32Array(count * ARC_VERTICES * 3), 3),
+    );
+    const material = this.glow(new Color('#d8ccff'), 0.95);
+    material.userData.bloom = true;
+    const mesh = new Mesh(geometry, material);
+    mesh.userData.noOutline = true;
+    mesh.frustumCulled = false;
+    mesh.visible = false;
+    this.root.add(mesh);
+    return { mesh, effect, zone, nextS: 0 };
   }
 
   private emit(
@@ -502,7 +616,7 @@ export class MechanismView {
       } else {
         p.y = floor + this.rng.float(0, 0.6) * size.y * 0.5;
         p.vy = element === 'frost' ? 0.25 : this.rng.float(0.8, 1.9);
-        p.size = this.rng.float(0.7, 1.3);
+        p.size = this.rng.float(0.7, 1.3) * t.vapourScale;
         p.color = element === 'frost' ? FROST : 0xd9dde3;
       }
     }

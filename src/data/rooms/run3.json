@@ -16847,7 +16847,7 @@
       ],
       "id": "anomaly-overload",
       "mode": "repeat",
-      "prompt": "shock",
+      "prompt": "anomaly",
       "triggers": [
         {
           "kind": "switch",

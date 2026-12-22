@@ -20,10 +20,17 @@
     "read": "Read",
     "co2": "Fire the CO2 jets",
     "freeze": "Freeze the simulation",
-    "shock": "Fire the defibrillator pulse"
+    "shock": "Fire the defibrillator pulse",
+    "halon": "Trigger the halon system",
+    "lakePump": "Electrify the lake",
+    "mist": "Open the cooling mist",
+    "nightOn": "Switch to night mode",
+    "nightOff": "Switch to day mode",
+    "anomaly": "Overload the anomaly cage"
   },
   "messages": {
     "supply": "Stash found",
-    "dataCore": "Data core captured"
+    "dataCore": "Data core captured",
+    "iskraFile": "ISKRA file: “The object only answers those who are not looking for it.”"
   }
 }
