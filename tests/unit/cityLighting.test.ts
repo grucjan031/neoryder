@@ -48,6 +48,14 @@ describe('ważność świateł miasta', () => {
     expect(selectCityLights([near, own], camera(), 1)).toEqual([1]);
   });
 
+  it('visibleFrom: zakres wysokości odcina lampy innych pięter', () => {
+    const area = { x0: -9, x1: 9, z0: -9, z1: 9 };
+    const upstairs = { ...def(-3), visibleFrom: { ...area, y0: 3.4, y1: 7 } };
+    const below = { ...def(-3), visibleFrom: { ...area, y1: -1 } };
+    const own = { ...def(-8), visibleFrom: { ...area, y0: -1, y1: 3.4 } };
+    expect(selectCityLights([upstairs, below, own], camera(), 1)).toEqual([2]);
+  });
+
   it('jasne źródło o większym zasięgu wygrywa z bliższym słabym', () => {
     const defs = [def(-4, 1, 4), def(-8, 6, 14)];
     expect(selectCityLights(defs, camera(), 1)).toEqual([0]);

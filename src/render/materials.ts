@@ -164,7 +164,7 @@ function addFloorGrid(material: MeshToonMaterial): void {
         `#include <color_fragment>
         {
           vec3 gridCross = cross(dFdx(vGridPos), dFdy(vGridPos));
-          vec3 gridNormal = dot(gridCross, gridCross) > 1e-12 ? normalize(gridCross) : vec3(0.0, 1.0, 0.0);
+          vec3 gridNormal = dot(gridCross, gridCross) > 1e-24 ? normalize(gridCross) : vec3(0.0, 1.0, 0.0);
           float horizontal = smoothstep(0.85, 0.95, abs(gridNormal.y));
           vec2 cell = vGridPos.xz / gridSize;
           vec2 width = max(fwidth(cell), vec2(1e-5));

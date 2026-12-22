@@ -23,3 +23,9 @@ proceduralne). Pogoda i motyw: `barracks`. Test: `run18Navigation.test.ts`.
 Ocena własna na podstawie zrzutów: 8/10. Mapa jest w pulach `roomPools` obu sektorów
 (użytkownik zgodził się na automatyczną akceptację map powyżej 7,5/10). Płynność na
 prawdziwej karcie graficznej i przebieg walki nie były sprawdzane.
+
+## Przebudowa, grudzień 2026
+
+`_run18Life.mjs`: neony stref, murale, godła, narożniki i mechanizmy `engine-hoist` (zrzut silnika), `garrison-power`,
+`shower-steam`, `kitchen-gas` (cel do rozstrzelania) i `armory-stash`. Modele `brk_engine`, `brk_neon_crest`, `brk_gas_rack`:
+`tools/blender/sets/mapy_c.py`. Ocena własna po zmianach: 8,5/10.

@@ -2213,7 +2213,7 @@ class HubStations {  // czysta logika stref, bez DOM
 }
 ```
 
-`CityLightDef.visibleFrom?: { x0; x1; z0; z1 }` — światło kandyduje do puli tylko wtedy, gdy kamera stoi w tym prostokącie
+`CityLightDef.visibleFrom?: { x0; x1; z0; z1; y0?; y1? }` — światło kandyduje do puli tylko wtedy, gdy kamera stoi w tym prostokącie
 (sale obok siebie nie zabierają sobie lamp). Bez pola działa jak dotąd.
 
 `loadHubLayout(data): HubLayout` — układ w formacie pokoju (`playerSpawn`, `blocks` z polem `interactive`, pola oprawy z `dressingSchema`) plus `stations`, `panels` (`tiles` | `screen` | `poster`, okładziny `tiles` przyjmują opcjonalne `roughness` od 0 do 1), `npcs` (`{ id, position, rotationDeg, animation?, accent }`) i `fires`. `HubScene` rejestruje komendy debug `hub open <stacja>`, `hub close`, `hub look <stacja|npc>`, `hub talk <npc>`, `hub tp <x> <z> [yawDeg] [pitchDeg] [y]` i zapytania `query('hubNpcHeads' | 'hubStation' | 'hubFocus' | 'hubNpc' | 'hubTalk' | 'playerPos' | 'stations' | 'npcs')`. Teksty rozmów NPC: `src/data/hub/npcs.pl.json` (`loadNpcTexts`, `src/world/hubNpcs.ts`); `selectHubTarget` (`src/world/hubStations.ts`) wybiera stację albo NPC promieniem z oka; liczby NPC w `tuning.hub` (`npcLineS`, `npcTurnRangeM`, `npcTurnSpeedRadS`, `npcHeadMaxRad`, `npcStandBodyMaxRad`, `npcSeatedBodyMaxRad`).

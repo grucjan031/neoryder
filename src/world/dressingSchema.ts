@@ -391,12 +391,24 @@ export const cityLightSchema = z.object({
   priority: positive.optional(),
   /**
    * Prostokąt (rzut XZ), z którego lampa ma sens: poza nim nie trafia do puli, więc nie prześwituje przez ściany
-   * i nie zabiera miejsca lampom pomieszczenia. Brak = widoczna zewsząd. Plama i stożek zostają.
+   * i nie zabiera miejsca lampom pomieszczenia. `y0`/`y1` (opcjonalne) zawężają też wysokość oka gracza, żeby lampy
+   * innych pięter nie zajmowały puli. Brak = widoczna zewsząd. Plama i stożek zostają.
    */
   visibleFrom: z
-    .object({ x0: finite, x1: finite, z0: finite, z1: finite })
+    .object({
+      x0: finite,
+      x1: finite,
+      z0: finite,
+      z1: finite,
+      y0: finite.optional(),
+      y1: finite.optional(),
+    })
     .strict()
-    .refine((r) => r.x0 < r.x1 && r.z0 < r.z1, 'Pusty prostokąt visibleFrom.')
+    .refine(
+      (r) =>
+        r.x0 < r.x1 && r.z0 < r.z1 && (r.y0 ?? -Infinity) < (r.y1 ?? Infinity),
+      'Pusty prostokąt visibleFrom.',
+    )
     .optional(),
 });
 export type CityLightDef = z.infer<typeof cityLightSchema>;

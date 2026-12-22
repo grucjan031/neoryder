@@ -15188,5 +15188,92 @@
     "min": [-0.169, -0.1664, -0.022],
     "max": [0.1687, 0.1664, 0.036],
     "materials": ["mat_metal", "mat_neon_amber", "mat_trim"]
+  },
+  "brk_engine": {
+    "min": [-1.525, 0, -0.885],
+    "max": [1.52, 3.06, 0.885],
+    "materials": [
+      "mat_brk_olive",
+      "mat_hivis",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_trim"
+    ]
+  },
+  "brk_gas_rack": {
+    "min": [-0.65, 0, -0.31],
+    "max": [0.65, 1.65, 0.315],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_machine",
+      "mat_metal",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_trim"
+    ]
+  },
+  "brk_neon_crest": {
+    "min": [-1.35, 0, 0],
+    "max": [1.35, 2.5, 0.162],
+    "materials": ["mat_metal", "mat_neon_amber", "mat_neon_green", "mat_trim"]
+  },
+  "pst_neon_moon": {
+    "min": [-1.1, 0, -0.005],
+    "max": [1.1285, 2.0049, 0.4],
+    "materials": [
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_blue",
+      "mat_neon_violet",
+      "mat_rubber",
+      "mat_trim"
+    ]
+  },
+  "pst_piano": {
+    "min": [-0.81, 0, -0.396],
+    "max": [0.81, 2.67, 0.4359],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_plaster",
+      "mat_trim",
+      "mat_wood"
+    ]
+  },
+  "pst_stove": {
+    "min": [-0.63, 0, -0.32],
+    "max": [0.566, 1.125, 0.3739],
+    "materials": [
+      "mat_cable",
+      "mat_hivis",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_blue",
+      "mat_neon_green",
+      "mat_plaster",
+      "mat_rubber",
+      "mat_trim"
+    ]
+  },
+  "ech_bell": {
+    "min": [-1.1, 0, -1.1],
+    "max": [1.1, 3, 1.1],
+    "materials": [
+      "mat_hivis",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_violet",
+      "mat_trim"
+    ]
+  },
+  "cave_stalactite_drop": {
+    "min": [-1.1788, 0, -1.1404],
+    "max": [1.2544, 4.2, 1.2986],
+    "materials": ["mat_cave_rock", "mat_neon_amber", "mat_neon_violet"]
   }
 }
