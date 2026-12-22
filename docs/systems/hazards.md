@@ -1,6 +1,7 @@
 # Zagrożenia w pokojach (Z2)
 
 Kod: `src/world/hazards.ts`, `src/render/hazardView.ts`. Kontrakt: `docs/api.md`.
+Włączanie, wyłączanie i detonowanie zagrożeń przełącznikiem: [mechanisms.md](mechanisms.md).
 Zagrożenia wspierają pozycjonowanie w walce: pole jako cel Pchnięcia wroga,
 beczki do detonowania grup i laser do przeskoczenia.
 

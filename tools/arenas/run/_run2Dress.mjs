@@ -476,7 +476,7 @@ function gates(k) {
   k.light(0, 2.8, -27.75, C.green, 28, 13, { floorY: 0 });
   deco(k, 'mall_security_fixture', -3.2, 1.1, -25, Q * 0);
   for (const z of [-21, -17.5, 8, 13.5, 19])
-    mark(k, 'floor_arrow', 0, 0.01, z, 1.4, 1.6, PI, C.green, 0.55);
+    mark(k, 'floor_arrow', 0, 0.01, z, 1.4, 1.6, 0, C.green, 0.55);
   mark(k, 'mall_exit_stencil', 0, 0.01, -24.2, 2.2, 2.2, 0, C.warm, 0.85);
 }
 

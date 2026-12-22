@@ -99,9 +99,14 @@ it('mocuje lampy przy źródłach i oddziela je w poziomie od ścian', () => {
     .filter(
       (b) =>
         b.size.y >= 2.6 &&
-        ['tiles_wall', 'plaster', 'concrete', 'lacquer', 'trim'].includes(
-          b.material ?? '',
-        ),
+        [
+          'met_deco_wallpaper',
+          'tiles_wall',
+          'plaster',
+          'concrete',
+          'lacquer',
+          'trim',
+        ].includes(b.material ?? ''),
     )
     .map(box);
   const fixtures = [
@@ -133,6 +138,19 @@ it('mocuje lampy przy źródłach i oddziela je w poziomie od ścian', () => {
         center.y += ((ay + by) / 2) * scale;
         return new Box3().setFromCenterAndSize(center, size);
       }),
+    // Rzeźba „Nova” świeci sama; porusza nią mechanizm, więc nie ma jej w decor.
+    ...room
+      .mechanisms!.flatMap((m) => m.effects)
+      .flatMap((e) =>
+        e.kind === 'mover' && e.model === 'mall_nova_star'
+          ? [
+              new Box3().setFromCenterAndSize(
+                new Vector3().copy(e.from),
+                new Vector3().copy(e.size),
+              ),
+            ]
+          : [],
+      ),
   ];
   for (const light of room.lights!) {
     const p = new Vector3().copy(light.position);

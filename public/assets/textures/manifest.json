@@ -6558,5 +6558,155 @@
     "dominantColor": "#fdb702",
     "description": "Ekran blokady piętra (PL/EN)",
     "bytes": 177272
+  },
+  {
+    "id": "wh_poster_helmet",
+    "category": "posters",
+    "path": "posters/wh_poster_helmet.webp",
+    "width": 512,
+    "height": 768,
+    "dominantColor": "#d9d2c5",
+    "description": "Plakat BHP z kaskiem.",
+    "bytes": 23544
+  },
+  {
+    "id": "wh_poster_days",
+    "category": "posters",
+    "path": "posters/wh_poster_days.webp",
+    "width": 512,
+    "height": 768,
+    "dominantColor": "#1e1f23",
+    "description": "Licznik dni bez zgubionej rakiety.",
+    "bytes": 18270
+  },
+  {
+    "id": "wh_poster_robot",
+    "category": "posters",
+    "path": "posters/wh_poster_robot.webp",
+    "width": 512,
+    "height": 768,
+    "dominantColor": "#54603e",
+    "description": "Pracownik miesiąca: paletyzator.",
+    "bytes": 18292
+  },
+  {
+    "id": "wh_poster_hands",
+    "category": "posters",
+    "path": "posters/wh_poster_hands.webp",
+    "width": 512,
+    "height": 768,
+    "dominantColor": "#df9422",
+    "description": "Ostrzeżenie: to nie jest makieta.",
+    "bytes": 27136
+  },
+  {
+    "id": "run2_mural_koi",
+    "category": "posters",
+    "path": "posters/run2_mural_koi.webp",
+    "width": 1280,
+    "height": 720,
+    "dominantColor": "#021133",
+    "description": "Mural z karpiami koi nad pasażem",
+    "bytes": 1297174
+  },
+  {
+    "id": "run2_mural_dancer",
+    "category": "posters",
+    "path": "posters/run2_mural_dancer.webp",
+    "width": 1280,
+    "height": 720,
+    "dominantColor": "#071144",
+    "description": "Mural z tancerką i miastem",
+    "bytes": 934524
+  },
+  {
+    "id": "run2_poster_ramen",
+    "category": "posters",
+    "path": "posters/run2_poster_ramen.webp",
+    "width": 720,
+    "height": 1280,
+    "dominantColor": "#010c46",
+    "description": "Plakat baru z ramenem",
+    "bytes": 1086158
+  },
+  {
+    "id": "run18_mural_garrison",
+    "category": "posters",
+    "path": "posters/run18_mural_garrison.webp",
+    "width": 1280,
+    "height": 720,
+    "dominantColor": "#151d42",
+    "description": "Mural garnizonu na ścianie hali",
+    "bytes": 1291612
+  },
+  {
+    "id": "run20_mural_fox",
+    "category": "posters",
+    "path": "posters/run20_mural_fox.webp",
+    "width": 1280,
+    "height": 720,
+    "dominantColor": "#0c193c",
+    "description": "Graffiti lisa w pustostanie",
+    "bytes": 1457170
+  },
+  {
+    "id": "run20_mural_eyes",
+    "category": "posters",
+    "path": "posters/run20_mural_eyes.webp",
+    "width": 720,
+    "height": 1280,
+    "dominantColor": "#121d49",
+    "description": "Graffiti kobiety z sową",
+    "bytes": 1562428
+  },
+  {
+    "id": "run17_relief_keepers",
+    "category": "posters",
+    "path": "posters/run17_relief_keepers.webp",
+    "width": 1280,
+    "height": 720,
+    "dominantColor": "#151a36",
+    "description": "Relief strażników skarbca",
+    "bytes": 1335094
+  },
+  {
+    "id": "run21_mural_courtyard",
+    "category": "posters",
+    "path": "posters/run21_mural_courtyard.webp",
+    "width": 720,
+    "height": 1280,
+    "dominantColor": "#242528",
+    "description": "Malunek na końcu korytarza bloku",
+    "bytes": 1265162
+  },
+  {
+    "id": "run22_mural_freight",
+    "category": "posters",
+    "path": "posters/run22_mural_freight.webp",
+    "width": 1280,
+    "height": 720,
+    "dominantColor": "#162445",
+    "description": "Mural terminala towarowego",
+    "bytes": 1356486
+  },
+  {
+    "id": "run26_wall_city",
+    "category": "posters",
+    "path": "posters/run26_wall_city.webp",
+    "width": 1280,
+    "height": 720,
+    "dominantColor": "#010f48",
+    "description": "Ściana operacyjna: miasto z góry",
+    "bytes": 1611004
+  },
+  {
+    "id": "run27_tapestry_echo",
+    "category": "posters",
+    "path": "posters/run27_tapestry_echo.webp",
+    "width": 720,
+    "height": 1280,
+    "dominantColor": "#060b26",
+    "description": "Gobelin Kręgu Echa",
+    "bytes": 1617316
   }
 ]

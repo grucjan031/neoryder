@@ -56,6 +56,8 @@ interface HazardOptions {
   hazards: readonly Hazard[];
   tuning: Tuning['hazards'];
   laserBlocked?(id: string): boolean;
+  /** Pole lub laser wyłączony przez mechanizm pokoju. */
+  disabled?(id: string): boolean;
   targets(): readonly HazardTarget[];
 }
 
@@ -183,6 +185,7 @@ export class HazardSystem {
     const state = entry.state;
     state.alive = entry.alive;
     if (
+      (d.kind !== 'explosive_barrel' && this.options.disabled?.(d.id)) ||
       ((d.kind === 'laser_gate' || d.kind === 'electric_field') &&
         this.hooks?.disabled(d.id)) ||
       (d.kind === 'electric_field' &&

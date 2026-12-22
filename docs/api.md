@@ -3306,3 +3306,16 @@ Tarcze idą przez `DamageSystem.addGuard` (pochłaniają obrażenia gracza, nie 
 // simulation.outline: 'circle' | 'hex', simulation.risers { cells, count, warnS, moveS, holdMinS, holdMaxS }.
 // RiserField (src/world/risers.ts): step(dt, occupants), states → SimulationVoid.setRisers(states).
 ```
+
+## Elementy interaktywne pokoi
+
+Dane: opcjonalne `RoomDefinition.mechanisms` (`mechanismSchema`, `src/world/mechanismSchema.ts`). Opis pól i zasad:
+[systems/mechanisms.md](systems/mechanisms.md).
+
+- `MechanismSystem` (`src/world/mechanisms.ts`): `focus(eye, dir, maxM)` → `{ id, prompt } | null`, `use(id, source?)`,
+  `step(dt)` przed krokiem gracza, `platforms(): MovingPlatform[]`, `hazardDisabled(id)`, `darkAreas()`, `state()`, `dispose()`.
+  Scena podaje `targets`, `push`, `detonate` i `supply`.
+- `mechanismObstacles(mechanisms)`: bloki dla nawigacji (spoczynek i pozycja końcowa części ruchomych).
+- Zdarzenia: `mechanism_used { id, by }`, `mechanism_cue { id, cue, point }` (dźwięk), `mechanism_message { text }` (HUD).
+- `HazardSystem` przyjmuje `disabled?(id)`; `Enemy.moveTo?(feet)` przestawia wroga natychmiast.
+- `query('mechanisms')` zwraca `MechanismState[]`.

@@ -188,6 +188,10 @@ export class Supporter implements Enemy {
     else delete this.current.support;
   }
 
+  moveTo(feet: Vec3): void {
+    this.body.teleport(feet);
+  }
+
   step(dt: number): void {
     const s = this.current,
       d = this.definition,

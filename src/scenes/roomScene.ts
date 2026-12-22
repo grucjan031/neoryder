@@ -75,6 +75,10 @@ import { ElevatorCabin, type ElevatorButton } from '../world/elevatorCabin';
 import { ElevatorPassengers } from '../world/elevatorPassengers';
 import { DoorView } from '../render/doorView';
 import { ElevatorView } from '../render/elevatorView';
+import { MechanismView } from '../render/mechanismView';
+import { MechanismSystem } from '../world/mechanisms';
+import { mechanismObstacles } from '../world/mechanismSchema';
+import type { MovingPlatform } from '../physics/platformMotion';
 import { MetroSystem } from '../world/metro';
 import { MetroView } from '../render/metroView';
 import { isElevatorPortalDecor } from '../world/elevatorSchema';
@@ -417,7 +421,11 @@ export class RoomScene implements Scene {
   private readonly elevatorViews: ElevatorView[] = [];
   private metro?: MetroSystem;
   private metroView?: MetroView;
-  private platformFloors?: ElevatorCabin[];
+  private platformFloors?: MovingPlatform[];
+  private mechanisms?: MechanismSystem;
+  private mechanismView?: MechanismView;
+  private focusedMechanism: { id: string; prompt: string } | null = null;
+  private mechanismKeyDown = false;
   private passengers?: ElevatorPassengers;
   private focusedButton?: ElevatorButton;
   private staticWorld?: Group;
@@ -653,7 +661,10 @@ export class RoomScene implements Scene {
 
     this.atmosphere.sync(0);
     if (this.layout.elevators?.length) {
-      this.navigation = new ArenaNavigation(this.layout, ctx.tuning);
+      this.navigation = new ArenaNavigation(
+        this.navigationLayout(),
+        ctx.tuning,
+      );
       for (const def of this.layout.elevators) {
         const cabin = new ElevatorCabin(
           def,
@@ -676,6 +687,41 @@ export class RoomScene implements Scene {
       if (this.disposed) return;
     }
     const playerId = this.entities.create('player', 'player');
+    let mechanismTargets: () => readonly HazardTarget[] = () => [];
+    if (this.layout.mechanisms?.length) {
+      this.mechanisms = new MechanismSystem({
+        world: this.world,
+        bus: ctx.bus,
+        damage: this.damage,
+        entities: this.entities,
+        hurtboxes: this.hurtboxes,
+        playerId,
+        mechanisms: this.layout.mechanisms,
+        tuning: ctx.tuning.mechanisms,
+        gravity: ctx.tuning.physics.gravity,
+        targets: () => mechanismTargets(),
+        push: (id, feet) => this.pushFromMechanism(id, feet),
+        detonate: (id) => this.hazards.detonate(id),
+        supply: ({ heal, energy }) => {
+          if (heal) {
+            this.health.heal(ctx.tuning.mechanisms.supplyHeal);
+            this.emitHealth();
+          }
+          if (energy) this.energy.add(ctx.tuning.mechanisms.supplyEnergy);
+        },
+      });
+      const platforms = this.mechanisms.platforms();
+      if (platforms.length)
+        this.platformFloors = [...(this.platformFloors ?? []), ...platforms];
+      this.mechanismView = new MechanismView(
+        this.mechanisms,
+        this.layout.mechanisms,
+        this.layout.lights,
+      );
+      this.root.add(this.mechanismView.root);
+      await this.mechanismView.load(this.loadModels);
+      if (this.disposed) return;
+    }
     this.player = new PlayerController(
       playerId,
       this.world,
@@ -937,6 +983,7 @@ export class RoomScene implements Scene {
         hazardTargets.push(target);
       return hazardTargets;
     };
+    mechanismTargets = collectHazardTargets;
     if (this.layout.metro) {
       this.metro = new MetroSystem(this.layout.metro, {
         world: this.world,
@@ -992,6 +1039,7 @@ export class RoomScene implements Scene {
       hazards: this.layout.hazards ?? [],
       tuning: ctx.tuning.hazards,
       laserBlocked: (id) => this.puzzle?.blocksLaser(id) ?? false,
+      disabled: (id) => this.mechanisms?.hazardDisabled(id) ?? false,
       targets: collectHazardTargets,
     });
     this.hazardView = new HazardView(this.layout.hazards ?? []);
@@ -1165,7 +1213,7 @@ export class RoomScene implements Scene {
     this.refreshSynergyInputs();
 
     if (this.layout.arena && !this.navigation)
-      this.navigation = new ArenaNavigation(this.layout);
+      this.navigation = new ArenaNavigation(this.navigationLayout());
     this.director = new WaveDirector(
       this.waves,
       {
@@ -2288,7 +2336,7 @@ export class RoomScene implements Scene {
       ),
     );
     this.syncHeistCarry();
-    if (this.platformFloors && dt > 0) {
+    if (this.cabins.size && dt > 0) {
       const p = this.previous,
         feet = { ...p.position, y: p.position.y - p.height / 2 };
       for (const cabin of this.cabins.values()) {
@@ -2312,8 +2360,9 @@ export class RoomScene implements Scene {
           this.state === 'playing' && cabin.holds(feet),
         );
       }
-    } else if (this.platformFloors)
+    } else if (this.cabins.size)
       for (const cabin of this.cabins.values()) cabin.hold();
+    this.mechanisms?.step(dt);
     this.metro?.step(dt);
     this.player.step(pdt, input, wind);
     this.blade.step(pdt, bladeInput);
@@ -2326,7 +2375,13 @@ export class RoomScene implements Scene {
         this.terminalKeyDown = true;
       }
     }
-    const usingTerminal = this.terminalFocused || this.terminalKeyDown;
+    if (this.mechanisms) this.focusMechanism(input.pressed.has('power2'));
+    if (!input.held.has('power2')) this.mechanismKeyDown = false;
+    const usingTerminal =
+      this.terminalFocused ||
+      this.terminalKeyDown ||
+      this.focusedMechanism !== null ||
+      this.mechanismKeyDown;
     if (!input.held.has('power2')) this.terminalKeyDown = false;
     const reviving =
       !usingTerminal &&
@@ -2580,6 +2635,44 @@ export class RoomScene implements Scene {
     );
   }
 
+  private focusMechanism(pressed: boolean): void {
+    this.focusedMechanism = null;
+    if (this.state !== 'playing' || this.terminalFocused || this.focusedButton)
+      return;
+    const { origin, dir } = this.aim();
+    const { reachM } = this.ctx.tuning.mechanisms;
+    const reach = this.castWall(origin, dir, reachM) ?? reachM;
+    this.focusedMechanism = this.mechanisms!.focus(origin, dir, reach);
+    if (pressed && this.focusedMechanism) {
+      this.mechanisms!.use(this.focusedMechanism.id);
+      this.mechanismKeyDown = true;
+    }
+  }
+
+  /** Postać przygnieciona ładunkiem wychodzi obok niego (`feet`: stopy). */
+  private pushFromMechanism(id: EntityId, feet: Vec3): void {
+    if (id === this.playerId) {
+      const { capsuleHeight, controllerOffset } = this.ctx.tuning.player;
+      if (!this.health.dead)
+        this.player.teleport({
+          ...feet,
+          y: feet.y + capsuleHeight / 2 + controllerOffset,
+        });
+      return;
+    }
+    this.manager.forEach((enemy) => {
+      if (enemy.id === id) enemy.moveTo?.(feet);
+    });
+  }
+
+  /** Nawigacja omija obie pozycje ruchomych części mechanizmów. */
+  private navigationLayout(): RoomDefinition {
+    const moving = mechanismObstacles(this.layout.mechanisms);
+    return moving.length
+      ? { ...this.layout, blocks: [...this.layout.blocks, ...moving] }
+      : this.layout;
+  }
+
   private hackBroadcast(): boolean {
     if (this.broadcastHacked || !this.layout.broadcast) return false;
     this.broadcastHacked = true;
@@ -2642,9 +2735,18 @@ export class RoomScene implements Scene {
       this.state === 'playing'
         ? this.terminalFocused
           ? 'hack'
-          : this.focusedButton?.action
+          : this.focusedMechanism
+            ? { mechanism: this.focusedMechanism.prompt }
+            : this.focusedButton?.action
         : undefined,
     );
+    if (this.mechanismView)
+      this.mechanismView.update(
+        frameDt,
+        alpha,
+        this.ctx.camera,
+        this.focusedMechanism?.id,
+      );
     this.hazardView.advance(frameDt);
     this.hazardView.update(this.hazards.state(), alpha);
     this.propView?.render(alpha);
@@ -3132,8 +3234,8 @@ export class RoomScene implements Scene {
     if (this.allyNav !== undefined) return this.allyNav;
     try {
       this.allyNav = this.layout.arena
-        ? new ArenaNavigation(this.layout)
-        : buildFloorNavigation(this.layout, this.ctx.tuning);
+        ? new ArenaNavigation(this.navigationLayout())
+        : buildFloorNavigation(this.navigationLayout(), this.ctx.tuning);
     } catch {
       this.allyNav = null;
     }
@@ -3423,6 +3525,17 @@ export class RoomScene implements Scene {
     if (this.puzzle)
       register('puzzle status', puzzleText.debugStatus, () =>
         JSON.stringify(this.query('puzzle')),
+      );
+    if (this.mechanisms)
+      register(
+        'mechanism',
+        'mechanism list | mechanism use <id> — elementy interaktywne pokoju',
+        (args) =>
+          args[0] === 'use'
+            ? this.mechanisms!.use(args[1] ?? '')
+              ? `Użyto: ${args[1]}.`
+              : 'Mechanizm nieznany albo niegotowy.'
+            : JSON.stringify(this.mechanisms!.state()),
       );
     if (this.cabins.size)
       register('elevator call', 'elevator call <id> <piętro od 0>', (args) => {
@@ -3907,6 +4020,8 @@ export class RoomScene implements Scene {
           id: c.def.id,
           ...structuredClone(c.state),
         }));
+      case 'mechanisms':
+        return this.mechanisms?.state() ?? [];
       case 'metro':
         return this.metro
           ? { timeS: this.metro.timeS, trains: this.metro.snapshot() }
@@ -4105,6 +4220,8 @@ export class RoomScene implements Scene {
   private disposeParts(): void {
     for (const view of this.elevatorViews) view.dispose();
     this.metroView?.dispose();
+    this.mechanismView?.dispose();
+    this.mechanisms?.dispose();
     this.metro?.dispose();
     this.navigation?.dispose();
     this.hazardView?.dispose();

@@ -235,6 +235,8 @@ export interface Enemy {
   readonly removed: boolean;
   grabTarget?(): GrabTarget;
   syncControlled?(): void;
+  /** Natychmiastowe przestawienie stóp (np. spod ładunku mechanizmu). */
+  moveTo?(feet: Vec3): void;
   step(dt: number): void;
   dispose(): void;
 }

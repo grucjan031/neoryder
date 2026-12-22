@@ -36,6 +36,13 @@ function natural(value, key, file) {
     /^[a-z][a-zA-Z]+$/.test(value)
   )
     return false;
+  // Mechanizmy pokoi wskazują klucze z ui/mechanisms.pl.json, nie gotowe teksty.
+  if (
+    file.startsWith('rooms/') &&
+    ['prompt', 'text'].includes(key) &&
+    /^[a-z][a-zA-Z]+$/.test(value)
+  )
+    return false;
   if (rules.textKeys.includes(key)) return true;
   return !/^[a-z][A-Za-z\d]*(?:[-_.:][A-Za-z\d]+)*$/.test(value);
 }

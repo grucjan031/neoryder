@@ -63,6 +63,7 @@ interface EventFacts {
     | GameEvents['hub_favor']['phase']
     | GameEvents['hub_concert']['phase'];
   faunaKind?: 'meow' | 'rat';
+  cue?: GameEvents['mechanism_cue']['cue'];
   tags?: readonly string[];
   killed?: boolean;
   target?: EntityId | null;
@@ -439,6 +440,10 @@ export class AudioSystem {
       case 'metroDoorsClosing':
       case 'metroDeparted':
         return { point: (p as GameEvents['metroArrived']).point };
+      case 'mechanism_cue': {
+        const e = p as GameEvents['mechanism_cue'];
+        return { cue: e.cue, point: e.point };
+      }
       case 'radio_line':
         return p as GameEvents['radio_line'];
       case 'hub_prop_used':
@@ -531,6 +536,7 @@ export class AudioSystem {
     if (when.channel !== undefined && f.channel !== when.channel) return false;
     if (when.phase !== undefined && f.phase !== when.phase) return false;
     if (when.kind !== undefined && f.kind !== when.kind) return false;
+    if (when.cue !== undefined && f.cue !== when.cue) return false;
     if (when.faunaKind !== undefined && when.faunaKind !== f.faunaKind)
       return false;
     if (when.tagsAny && !when.tagsAny.some((t) => f.tags?.includes(t)))

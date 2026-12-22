@@ -13,6 +13,7 @@ import {
   storyH,
   vec,
 } from './_run2Kit.mjs';
+import { OPEN_SHOP } from './_run2Nova.mjs';
 
 const BACK = 6.5; // wewnętrzne lico tylnej ściany (u)
 const WALL = 0.9; // lico ściany frontowej od strony wnętrza (u)
@@ -381,7 +382,7 @@ function shopKit(k, def) {
       S.neon(def.sign, -0.075, v, 4.1, 3.8, 0.95, 0, C.warm, 0);
     }
     if (['S-01', 'S-02', 'S-04', 'S-05'].includes(def.id))
-      S.light(3.4, 3, storyH(def.level) - 0.48, C.warm, 85, 10);
+      S.light(3.4, 3, storyH(def.level) - 0.48, C.warm, 40, 10);
     S.B(-0.035, 0.5, -0.35, 0.35, 1.65, 2.75, 'trim');
     S.neon('mall_opening', -0.05, 0, 2.2, 0.65, 0.98, 0, C.warm, 0);
     if (!def.noPoster) {
@@ -409,12 +410,15 @@ function front(k, def) {
   for (const m of [-3, 3]) {
     const o = f.at(0.5, m);
     deco(k, 'mall_storefront', o.x, y0, o.z, f.front);
+    // Pole sklepu z podnoszoną roletą: kratę rysuje mechanizm (_run2Nova.mjs).
+    const open = def.id === OPEN_SHOP.id && m === OPEN_SHOP.bay;
     const g = f.at(0.4, m);
-    deco(k, 'mall_shutter_grille', g.x, y0, g.z, f.front);
-    solid(k, f.rect(0.31, 0.49, m - 2, m + 2), y0, y0 + 3.6, 'metal', {
-      visible: false,
-      walkable: false,
-    });
+    if (!open) deco(k, 'mall_shutter_grille', g.x, y0, g.z, f.front);
+    if (!open)
+      solid(k, f.rect(0.31, 0.49, m - 2, m + 2), y0, y0 + 3.6, 'metal', {
+        visible: false,
+        walkable: false,
+      });
     for (const [a, b] of [
       [m - 3, m - 2],
       [m + 2, m + 3],

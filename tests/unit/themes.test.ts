@@ -51,6 +51,7 @@ it('waliduje oba motywy, zachowuje white i odrzuca niepoprawne parametry', () =>
     'infected',
     'kuroganeFusion',
     'kuroganeResidence',
+    'kuroganeWarehouse',
     'luxuryResidence',
     'metroStation',
     'neonStreet',

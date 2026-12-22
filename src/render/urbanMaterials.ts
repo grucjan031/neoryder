@@ -177,11 +177,8 @@ const luxuryKinds = [
 ] as const;
 
 /** Przebudowa map z XII 2026: własne okładziny run24, run25 (tools/textures/mapA.py). */
-const overhaulKinds = [
-  'run24_wallpaper',
-  'run24_ceiling',
-  'run24_parquet',
-] as const;
+const overhaulTextures = ['run24_wallpaper', 'run24_ceiling'] as const;
+const overhaulKinds = [...overhaulTextures, 'run24_parquet'] as const;
 
 const marketKinds = [
   'blm_floor_wet',
@@ -461,7 +458,7 @@ const portLooks = z
         ...terminalKinds,
         ...marketKinds,
         ...luxuryKinds,
-        ...overhaulKinds,
+        ...overhaulTextures,
         ...bioLabKinds,
         ...commandKinds,
         ...sectKinds,
@@ -837,6 +834,7 @@ export function createUrbanMaterial(
     return material;
   const scale = glsl(config.scale);
   // Kafel tekstury ma 1024 px: relief gaśnie, gdy piksel ekranu obejmuje kilka tekseli.
+  const albedo = 'albedo' in config ? (config.albedo as number) : 0;
   const texelsPerPixel = glsl(config.scale * 1024);
   material.onBeforeCompile = (shader) => {
     worldPositionShader(shader);
@@ -887,8 +885,8 @@ export function createUrbanMaterial(
           float dirt = cityNoise(vCityWorld.xy*0.4);
           if (grimeReady > 0.5) dirt = texture2D(grimeMap,vCityWorld.xy*0.25).r;
           ${
-            'albedo' in config && config.albedo
-              ? `diffuseColor.rgb = mix(diffuseColor.rgb, tex * ${glsl(config.albedo)}, surfaceReady) * (0.85+dirt*0.15);`
+            albedo
+              ? `diffuseColor.rgb = mix(diffuseColor.rgb, tex * ${glsl(albedo)}, surfaceReady) * (0.85+dirt*0.15);`
               : 'diffuseColor.rgb *= mix(vec3(0.82+grain*0.18),vec3(0.5)+tex*0.9,surfaceReady)*(0.85+dirt*0.15);'
           }
           ${
