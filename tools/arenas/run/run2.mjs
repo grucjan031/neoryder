@@ -29,7 +29,7 @@ import {
 const STONE = 'mall_stone_floor';
 const INLAY = 'mall_terrazzo_inlay';
 /** Posadzki pięter: każda kondygnacja ma własny kolor. */
-const UPPER = { 1: 'blk_floor_terrazzo', 2: 'res_nero_marble' };
+const UPPER = { 1: 'blk_floor_terrazzo', 2: 'met_checker_floor' };
 const WALLS = 'met_deco_wallpaper';
 const CEIL = 'mall_acoustic_ceiling';
 const SLOPE = Math.atan2(5.2, 10.4);
