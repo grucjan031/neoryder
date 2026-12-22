@@ -110,11 +110,84 @@ def patch_panel():
     save(im, "patch")
 
 
+def show_base(title, line, foot, bg, ink=BONE):
+    im = Image.new("RGB", (640, 960), bg)
+    d = ImageDraw.Draw(im)
+    d.rectangle((0, 830, 640, 960), fill=INK)
+    mark(d, 30, 928, 64, GOLD)
+    d.text((140, 868), foot, font=font(27, True), fill=GOLD)
+    y = 34
+    for row in title:
+        size = 104
+        while d.textlength(row, font=font(size)) > 580:
+            size -= 3
+        d.text((30, y), row, font=font(size), fill=ink)
+        y += size + 6
+    d.text((32, 770), line, font=font(29), fill=ink)
+    return im, d
+
+
+def shows():
+    im, d = show_base(("PORANEK",), "Zanim pomyślisz, my już wiemy.", "CODZIENNIE 5:00", "#c98a2c", INK)
+    d.pieslice((120, 330, 520, 730), 180, 360, fill=BONE)
+    for i in range(9):
+        d.rectangle((40, 548 + i*22, 600, 554 + i*22), fill="#8a5a1c")
+    save(im, "show_morning")
+    im, d = show_base(("KTO", "ZAPŁACI?"), "Teleturniej kredytowy. Wygrywa bank.", "PIĄTEK 21:00", "#4b3a86")
+    for i, h in enumerate((130, 230, 330, 180)):
+        x = 74 + i*128
+        d.rectangle((x, 730-h, x+104, 730), fill=(GOLD if i == 2 else "#7a68bd"))
+        d.ellipse((x+22, 640-h, x+82, 700-h), fill=BONE)
+    save(im, "show_quiz")
+    im, d = show_base(("WIECZÓR Z", "PREZESEM"), "Prezes odpowiada na pytania prezesa.", "NIEDZIELA 20:15", "#26457c")
+    for x in (170, 470):
+        d.ellipse((x-62, 330, x+62, 454), fill=BONE)
+        d.polygon([(x-120, 730), (x-86, 480), (x+86, 480), (x+120, 730)], fill=INK)
+        d.polygon([(x-16, 482), (x+16, 482), (x, 610)], fill=GOLD)
+    save(im, "show_president")
+    im, d = show_base(("POGODA DLA", "ZARZĄDU"), "Słonecznie. Od czterdziestego piętra.", "CO GODZINĘ", "#33614a")
+    d.ellipse((330, 300, 520, 490), fill=GOLD)
+    for x, y, w in ((90, 500, 300), (260, 580, 330)):
+        d.rounded_rectangle((x, y, x+w, y+74), 37, fill=BONE)
+        d.ellipse((x+60, y-54, x+180, y+66), fill=BONE)
+    for i in range(12):
+        d.line((90 + i*42, 676, 76 + i*42, 726), fill="#8fb7a2", width=6)
+    save(im, "show_weather")
+
+
+def programme():
+    """Kadry 16:9 na wieżę ekranów w holu."""
+    im = Image.new("RGB", (1024, 576), "#33614a")
+    d = ImageDraw.Draw(im)
+    d.polygon([(90, 90), (560, 60), (640, 260), (520, 500), (180, 470), (60, 280)], fill="#5b8d6c")
+    for x, y, t in ((170, 160, "12°"), (380, 150, "14°"), (300, 330, "13°"), (480, 300, "11°")):
+        d.ellipse((x-8, y-8, x+88, y+88), fill=GOLD)
+        d.text((x+2, y+14), t, font=font(42), fill=INK)
+    d.text((680, 70), "POGODA", font=font(70), fill=BONE)
+    for i, row in enumerate(("Deszcz: 100%", "Smog: w normie", "Norma: nowa")):
+        d.text((684, 190 + i*66), row, font=font(38), fill=BONE)
+    d.rectangle((0, 510, 1024, 576), fill=GOLD)
+    d.text((30, 522), "WEKTORIUM  /  PARASOL TYLKO DLA ABONENTÓW", font=font(32, True), fill=INK)
+    save(im, "programme_weather")
+    im = Image.new("RGB", (1024, 576), "#4b3a86")
+    d = ImageDraw.Draw(im)
+    d.text((44, 34), "KTO ZAPŁACI?", font=font(92), fill=GOLD)
+    d.text((48, 160), "Ile wynosi rata za powietrze?", font=font(48), fill=BONE)
+    for i, row in enumerate(("A  Za dużo", "B  Tyle samo, ale jutro", "C  Rata jest darem", "D  Pytanie wycofane")):
+        x, y = 48 + (i % 2)*480, 260 + (i//2)*110
+        d.rounded_rectangle((x, y, x+450, y+84), 20, fill=(GOLD if i == 2 else "#30245c"))
+        d.text((x+22, y+22), row, font=font(33), fill=(INK if i == 2 else BONE))
+    d.text((48, 510), "Nagroda: umorzenie jednej z trzech opłat", font=font(30, True), fill=BONE)
+    save(im, "programme_quiz")
+
+
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True, parents=True)
     on_air()
     takeover()
     patch_panel()
+    shows()
+    programme()
     for entry in (
         ("ident", "WEKTORIUM", "DOM JEDNEGO SYGNAŁU  /  CENTRALA"),
         ("studio", "STUDIO 01", "EMISJA NA ŻYWO  /  CISZA NA PLANIE"),

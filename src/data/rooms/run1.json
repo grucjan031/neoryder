@@ -10831,151 +10831,6 @@
       }
     },
     {
-      "instance": true,
-      "material": "metal",
-      "model": "port_container_20_graphite",
-      "position": {
-        "x": 6,
-        "y": 6.7955000000000005,
-        "z": -12
-      },
-      "size": {
-        "x": 6.058,
-        "y": 2.591,
-        "z": 2.438
-      }
-    },
-    {
-      "material": "metal",
-      "position": {
-        "x": 6,
-        "y": 8.43,
-        "z": -12
-      },
-      "size": {
-        "x": 0.09,
-        "y": 0.16,
-        "z": 0.09
-      }
-    },
-    {
-      "material": "crane_paint",
-      "position": {
-        "x": 6,
-        "y": 8.31,
-        "z": -12
-      },
-      "size": {
-        "x": 5.82,
-        "y": 0.12,
-        "z": 0.18
-      }
-    },
-    {
-      "material": "crane_paint",
-      "position": {
-        "x": 3.15,
-        "y": 8.31,
-        "z": -12
-      },
-      "size": {
-        "x": 0.12,
-        "y": 0.12,
-        "z": 2.28
-      }
-    },
-    {
-      "material": "metal",
-      "position": {
-        "x": 3.15,
-        "y": 8.1705,
-        "z": -13.08
-      },
-      "size": {
-        "x": 0.06,
-        "y": 0.15899999999999892,
-        "z": 0.06
-      }
-    },
-    {
-      "material": "metal",
-      "position": {
-        "x": 3.15,
-        "y": 8.1705,
-        "z": -10.92
-      },
-      "size": {
-        "x": 0.06,
-        "y": 0.15899999999999892,
-        "z": 0.06
-      }
-    },
-    {
-      "material": "crane_paint",
-      "position": {
-        "x": 8.85,
-        "y": 8.31,
-        "z": -12
-      },
-      "size": {
-        "x": 0.12,
-        "y": 0.12,
-        "z": 2.28
-      }
-    },
-    {
-      "material": "metal",
-      "position": {
-        "x": 8.85,
-        "y": 8.1705,
-        "z": -13.08
-      },
-      "size": {
-        "x": 0.06,
-        "y": 0.15899999999999892,
-        "z": 0.06
-      }
-    },
-    {
-      "material": "metal",
-      "position": {
-        "x": 8.85,
-        "y": 8.1705,
-        "z": -10.92
-      },
-      "size": {
-        "x": 0.06,
-        "y": 0.15899999999999892,
-        "z": 0.06
-      }
-    },
-    {
-      "material": "machine",
-      "position": {
-        "x": 3.55,
-        "y": 5.72,
-        "z": -10.5
-      },
-      "size": {
-        "x": 0.95,
-        "y": 0.14,
-        "z": 0.68
-      }
-    },
-    {
-      "material": "machine",
-      "position": {
-        "x": 8.45,
-        "y": 5.72,
-        "z": -10.5
-      },
-      "size": {
-        "x": 0.95,
-        "y": 0.14,
-        "z": 0.68
-      }
-    },
-    {
       "material": "steel_grating",
       "position": {
         "x": -5.5,
@@ -11875,9 +11730,9 @@
     {
       "material": "metal",
       "position": {
-        "x": 0.4,
+        "x": -1.9,
         "y": 1.7,
-        "z": -29.4
+        "z": -30.6
       },
       "size": {
         "x": 0.4,
@@ -11889,7 +11744,7 @@
     {
       "material": "metal",
       "position": {
-        "x": 4.6,
+        "x": 5.3,
         "y": 1.7,
         "z": -29.4
       },
@@ -12565,47 +12420,7 @@
       "position": {
         "x": 17.5,
         "y": 0.55,
-        "z": -36.9
-      },
-      "rotation": {
-        "x": 0,
-        "y": 1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 1.6,
-        "y": 1.1,
-        "z": 1.2
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "wh_weapon_case_stack",
-      "position": {
-        "x": 17.5,
-        "y": 0.55,
         "z": -35.1
-      },
-      "rotation": {
-        "x": 0,
-        "y": 1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 1.6,
-        "y": 1.1,
-        "z": 1.2
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "wh_weapon_case_stack",
-      "position": {
-        "x": 15.85,
-        "y": 0.55,
-        "z": -36.9
       },
       "rotation": {
         "x": 0,
@@ -14885,34 +14700,77 @@
       }
     },
     {
-      "instance": true,
       "material": "metal",
-      "model": "port_container_20_graphite",
       "position": {
         "x": 20.6,
-        "y": 1.2955,
+        "y": 0.36,
         "z": 7.4
       },
       "size": {
-        "x": 6.058,
-        "y": 2.591,
-        "z": 2.438
-      }
+        "x": 3.3,
+        "y": 0.72,
+        "z": 6.2
+      },
+      "visible": false,
+      "walkable": false
     },
     {
-      "instance": true,
       "material": "metal",
-      "model": "port_container_20_ochre",
       "position": {
         "x": 20.6,
-        "y": 3.8865000000000003,
-        "z": 7.4
+        "y": 1.67,
+        "z": 7
       },
       "size": {
-        "x": 6.058,
-        "y": 2.591,
-        "z": 2.438
-      }
+        "x": 2.6,
+        "y": 1.9,
+        "z": 2.6
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 20.6,
+        "y": 3.85,
+        "z": 7.1000000000000005
+      },
+      "size": {
+        "x": 3.2,
+        "y": 2.5,
+        "z": 3
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 17.5,
+        "y": 1.7,
+        "z": 2.7
+      },
+      "size": {
+        "x": 0.4,
+        "y": 3.4,
+        "z": 0.4
+      },
+      "visible": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 22.200000000000003,
+        "y": 1.7,
+        "z": 2.7
+      },
+      "size": {
+        "x": 0.4,
+        "y": 3.4,
+        "z": 0.4
+      },
+      "visible": false
     },
     {
       "instance": true,
@@ -16696,6 +16554,156 @@
         "z": 0.4
       },
       "visible": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 16.3,
+        "y": 3.8,
+        "z": -37.2
+      },
+      "size": {
+        "x": 3.3,
+        "y": 7.6,
+        "z": 1.6
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 27.86,
+        "y": 5.1,
+        "z": 4.6
+      },
+      "size": {
+        "x": 0.3,
+        "y": 3,
+        "z": 7.8
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 27.86,
+        "y": 5.1,
+        "z": -10.4
+      },
+      "size": {
+        "x": 0.3,
+        "y": 3,
+        "z": 7.8
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 2.2,
+        "y": 2,
+        "z": -31.4
+      },
+      "size": {
+        "x": 1.9,
+        "y": 4,
+        "z": 2
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 0.85,
+        "y": 0.8,
+        "z": -29.75
+      },
+      "size": {
+        "x": 1.4,
+        "y": 1.6,
+        "z": 0.9
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 3.6,
+        "y": 0.35,
+        "z": -29.75
+      },
+      "size": {
+        "x": 1.4,
+        "y": 0.7,
+        "z": 0.9
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 2.2,
+        "y": 0.95,
+        "z": -33
+      },
+      "size": {
+        "x": 4.5,
+        "y": 1.9,
+        "z": 0.14
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 0,
+        "y": 0.95,
+        "z": -31.75
+      },
+      "size": {
+        "x": 0.14,
+        "y": 1.9,
+        "z": 2.5
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 4.4,
+        "y": 0.95,
+        "z": -31.75
+      },
+      "size": {
+        "x": 0.14,
+        "y": 1.9,
+        "z": 2.5
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 4.4,
+        "y": 0.55,
+        "z": -30.14
+      },
+      "size": {
+        "x": 0.46,
+        "y": 1.1,
+        "z": 0.4
+      },
+      "visible": false,
+      "walkable": false
     }
   ],
   "civilians": [
@@ -18491,18 +18499,18 @@
     {
       "model": "wh_ceiling_lamp",
       "position": {
-        "x": 3.55,
-        "y": 5.2,
-        "z": -10.14
+        "x": 3.4,
+        "y": 8.05,
+        "z": -10.8
       },
       "yaw": 0
     },
     {
       "model": "wh_ceiling_lamp",
       "position": {
-        "x": 8.45,
-        "y": 5.2,
-        "z": -10.14
+        "x": 8.6,
+        "y": 8.05,
+        "z": -10.8
       },
       "yaw": 0
     },
@@ -18581,16 +18589,16 @@
     {
       "model": "wh_task_lamp",
       "position": {
-        "x": 0.4,
+        "x": -1.9,
         "y": 0,
-        "z": -29.4
+        "z": -30.6
       },
       "yaw": 0
     },
     {
       "model": "wh_task_lamp",
       "position": {
-        "x": 4.6,
+        "x": 5.3,
         "y": 0,
         "z": -29.4
       },
@@ -18741,6 +18749,33 @@
       "yaw": 1.5707963267948966
     },
     {
+      "model": "wh_walker",
+      "position": {
+        "x": 20.6,
+        "y": 0,
+        "z": 7.4
+      },
+      "yaw": -1.5707963267948966
+    },
+    {
+      "model": "wh_task_lamp",
+      "position": {
+        "x": 17.5,
+        "y": 0,
+        "z": 2.7
+      },
+      "yaw": 0
+    },
+    {
+      "model": "wh_task_lamp",
+      "position": {
+        "x": 22.200000000000003,
+        "y": 0,
+        "z": 2.7
+      },
+      "yaw": 0
+    },
+    {
       "model": "wh_ceiling_lamp",
       "position": {
         "x": -3.25,
@@ -18872,15 +18907,6 @@
         "x": 10,
         "y": 5.9799999999999995,
         "z": -36.35
-      },
-      "yaw": 0
-    },
-    {
-      "model": "wh_wall_terminal",
-      "position": {
-        "x": 15.85,
-        "y": 1.32,
-        "z": -38
       },
       "yaw": 0
     },
@@ -19137,11 +19163,38 @@
       "yaw": 3.141592653589793
     },
     {
+      "model": "wh_carousel",
+      "position": {
+        "x": 16.3,
+        "y": 0,
+        "z": -37.08
+      },
+      "yaw": 0
+    },
+    {
       "model": "wh_wall_run",
       "position": {
-        "x": 17.4,
-        "y": 5.2,
-        "z": -38
+        "x": 28,
+        "y": 3.6,
+        "z": 4.6
+      },
+      "yaw": 4.71238898038469
+    },
+    {
+      "model": "wh_wall_run",
+      "position": {
+        "x": 28,
+        "y": 3.6,
+        "z": -10.4
+      },
+      "yaw": 4.71238898038469
+    },
+    {
+      "model": "wh_palletizer",
+      "position": {
+        "x": 2.2,
+        "y": 0,
+        "z": -31.1
       },
       "yaw": 0
     },
@@ -19316,9 +19369,9 @@
       "z": -23.72
     },
     {
-      "x": 20.6,
+      "x": 23.4,
       "y": 0,
-      "z": 5.28
+      "z": 9.2
     },
     {
       "x": 17.6,
@@ -19513,11 +19566,11 @@
       "cone": false,
       "floorY": 0,
       "groundGlow": false,
-      "intensity": 29.9,
+      "intensity": 68.2,
       "position": {
-        "x": 3.55,
-        "y": 3.9000000000000004,
-        "z": -10.14
+        "x": 3.4,
+        "y": 6.550000000000001,
+        "z": -10.8
       },
       "range": 12
     },
@@ -19526,11 +19579,11 @@
       "cone": false,
       "floorY": 0,
       "groundGlow": false,
-      "intensity": 29.9,
+      "intensity": 68.2,
       "position": {
-        "x": 8.45,
-        "y": 3.9000000000000004,
-        "z": -10.14
+        "x": 8.6,
+        "y": 6.550000000000001,
+        "z": -10.8
       },
       "range": 12
     },
@@ -19563,20 +19616,20 @@
     {
       "color": "#fff1d6",
       "floorY": 0,
-      "intensity": 28,
+      "intensity": 18.2,
       "position": {
-        "x": 1.15,
+        "x": -1.15,
         "y": 2.9499999999999997,
-        "z": -29.4
+        "z": -30.6
       },
       "range": 7
     },
     {
       "color": "#ffae1a",
       "floorY": 0,
-      "intensity": 24,
+      "intensity": 15.600000000000001,
       "position": {
-        "x": 5.35,
+        "x": 6.05,
         "y": 2.9499999999999997,
         "z": -29.4
       },
@@ -19700,6 +19753,28 @@
         "z": 6.2
       },
       "range": 4
+    },
+    {
+      "color": "#ffae1a",
+      "floorY": 0,
+      "intensity": 28.6,
+      "position": {
+        "x": 18.25,
+        "y": 3.15,
+        "z": 2.7
+      },
+      "range": 9
+    },
+    {
+      "color": "#ffae1a",
+      "floorY": 0,
+      "intensity": 28.6,
+      "position": {
+        "x": 22.950000000000003,
+        "y": 3.15,
+        "z": 2.7
+      },
+      "range": 9
     },
     {
       "color": "#fff1d6",
@@ -19996,6 +20071,95 @@
     }
   ],
   "maxAlive": 10,
+  "mechanisms": [
+    {
+      "effects": [
+        {
+          "from": {
+            "x": 6,
+            "y": 6.7955000000000005,
+            "z": -12
+          },
+          "kind": "mover",
+          "model": "port_container_20_graphite",
+          "motion": "drop",
+          "ropeTopY": 8.5,
+          "shockM": 4,
+          "size": {
+            "x": 6.058,
+            "y": 2.591,
+            "z": 2.438
+          },
+          "to": {
+            "x": 6,
+            "y": 1.3055,
+            "z": -12
+          }
+        }
+      ],
+      "id": "crane-drop",
+      "mode": "once",
+      "prompt": "dropLoad",
+      "triggers": [
+        {
+          "kind": "switch",
+          "look": "lever",
+          "position": {
+            "x": -8,
+            "y": 4.95,
+            "z": -12
+          },
+          "yaw": 1.5707963267948966
+        },
+        {
+          "kind": "switch",
+          "look": "lever",
+          "position": {
+            "x": 5.5,
+            "y": 1.35,
+            "z": -20.381
+          },
+          "yaw": 0
+        }
+      ]
+    },
+    {
+      "effects": [
+        {
+          "action": "off",
+          "ids": [
+            "substation-arc",
+            "calibration-beam"
+          ],
+          "kind": "hazards"
+        },
+        {
+          "area": {
+            "x0": -6,
+            "x1": 12,
+            "z0": 14,
+            "z1": 30
+          },
+          "kind": "lights"
+        }
+      ],
+      "id": "substation-breaker",
+      "mode": "toggle",
+      "prompt": "power",
+      "triggers": [
+        {
+          "kind": "switch",
+          "look": "breaker",
+          "position": {
+            "x": 3.1,
+            "y": 1.35,
+            "z": 30
+          },
+          "yaw": 3.141592653589793
+        }
+      ]
+    }
+  ],
   "minSpawnDistance": 10,
   "name": "Magazyn Kurogane Arms",
   "playerSpawn": {
@@ -20188,8 +20352,8 @@
       "z": -20
     },
     {
-      "x": 2.5,
-      "z": -31.2
+      "x": 6.3,
+      "z": -31.9
     },
     {
       "x": 23.5,

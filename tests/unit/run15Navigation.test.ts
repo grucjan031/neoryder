@@ -19,7 +19,7 @@ it('posiłki, wyjście, parkiet, scena, bar i trzy loże VIP są osiągalne', ()
   const exit = room.doors.find((door) => door.role === 'exit')!;
   for (const p of room.spawnPoints) reach({ ...p, y: p.y ?? 0 });
   reach({ ...exit.position, y: 0 });
-  reach({ x: 0, y: 0.06, z: 1 });
+  reach({ x: 0, y: 0.06, z: -4 });
   reach({ x: 0, y: 1.1, z: -14 });
   reach({ x: -17.5, y: 0, z: 0 });
   for (const z of [-10, -1, 8]) reach({ x: 15.2, y: 0.45, z });

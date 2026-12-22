@@ -31,6 +31,7 @@ export const CITY_MODEL_PREFIXES = [
   'nat_',
   'junk_',
   'kz_',
+  'tv_',
   'mech_',
   'pst_',
   'ech_',

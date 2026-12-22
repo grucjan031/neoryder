@@ -246,7 +246,18 @@ function coatRack() {
     const x = -1.3 + i * 0.26;
     const id = coats[(i * 3) % coats.length];
     const len = 0.85 + ((i * 7) % 4) * 0.08;
-    k.box(x, 1.74 - len / 2, 0, 0.09, len, 0.48, id, 0, 0, ((i % 3) - 1) * 0.04);
+    k.box(
+      x,
+      1.74 - len / 2,
+      0,
+      0.09,
+      len,
+      0.48,
+      id,
+      0,
+      0,
+      ((i % 3) - 1) * 0.04,
+    );
   }
   return k.finish();
 }

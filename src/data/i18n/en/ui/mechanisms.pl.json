@@ -17,7 +17,8 @@
     "jukebox": "Play the jukebox",
     "jukeboxOff": "Stop the jukebox",
     "search": "Search",
-    "read": "Read"
+    "read": "Read",
+    "co2": "Fire the CO2 jets"
   },
   "messages": {
     "supply": "Stash found"

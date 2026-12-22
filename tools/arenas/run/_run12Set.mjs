@@ -1,7 +1,34 @@
-import { box, deco, prop } from './_run3Kit.mjs';
+import { box, deck, deco, prop } from './_run3Kit.mjs';
 import { COLOR, vec } from './_runKit.mjs';
 
 const Q = Math.PI / 2;
+/** Niewidoczna bryła kolizji pod dekoracją wolnostojącą lub o złożonym kształcie. */
+const hull = (k, x, y0, z, w, h, d, opts = {}) =>
+  box(k, x, y0 + h / 2, z, w, h, d, 'metal', {
+    visible: false,
+    walkable: false,
+    ...opts,
+  });
+/** Plakat programu stacji w ramie. */
+function show(k, id, x, y, z, turn, h = 2.1) {
+  frame(k, x, y, z, h / 1.5, h, turn);
+  k.decal('tv_show_' + id, x, y, z, h / 1.5, h, turn * Q, 'wall', 1);
+}
+function curtains(k, list) {
+  for (const [x, z, turn] of list) {
+    k.deco('tv_curtain', x, 0, z, turn * Q);
+    const odd = Math.abs(turn) % 2;
+    hull(
+      k,
+      x + (odd ? Math.sign(turn) * 0.13 : 0),
+      0,
+      z + (odd ? 0 : 0.13),
+      odd ? 0.26 : 4,
+      5.2,
+      odd ? 4 : 0.26,
+    );
+  }
+}
 const overhead = { ceiling: true, walkable: false };
 function frame(k, x, y, z, w, h, turn = 0) {
   const sideways = Math.abs(turn) % 2;
@@ -28,18 +55,56 @@ export function lobby(k) {
   plaque(k, 'ident', -5, 3.55, 4.35, 10.8, 2.7);
   for (const [x, z, turn] of [
     [-17.82, 9, 1],
-    [7.77, 14.4, -1],
+    [7.77, 15.2, -1],
   ]) {
     plaque(k, 'live', x, 3.35, z, 5.1, 2.55, turn);
   }
-  for (const [x, z, q] of [
-    [-14.8, 13.6, 1],
-    [4.4, 15.2, 2],
-  ])
-    prop(k, 'off_lounge_sofa', x, z, 0, q);
-  prop(k, 'res_coffee_table_marble', -12.65, 13.6, 0, 1);
-  prop(k, 'off_office_planter', 4.5, 12);
-  prop(k, 'off_office_planter', -14.8, 7.3);
+  // Wieża ekranów w osi wejścia: znak stacji i pierwsza osłona.
+  const tower = { x: -5, z: 12.4 };
+  k.deco('tv_screen_tower', tower.x, 0, tower.z);
+  hull(k, tower.x, 0, tower.z, 3.4, 0.38, 3.4);
+  hull(k, tower.x, 0.38, tower.z, 2.5, 4.4, 2.5);
+  ['live', 'programme_quiz', 'live', 'programme_weather'].forEach((id, side) =>
+    k.decal(
+      'tv_' + id,
+      tower.x + Math.sin(side * Q) * 1.1,
+      2.21,
+      tower.z + Math.cos(side * Q) * 1.1,
+      1.78,
+      0.95,
+      side * Q,
+      'wall',
+      1,
+    ),
+  );
+  // Poczekalnia gości na dywanie i bar przy magazynie.
+  deck(
+    k,
+    { minX: -17.2, maxX: -10.4, minZ: 10.6, maxZ: 16.4 },
+    0.02,
+    'tv_carpet',
+    0.02,
+  );
+  prop(k, 'res_luxury_sofa_l', -15.9, 13.6, 0.02, 1);
+  prop(k, 'res_coffee_table_marble', -13.3, 13.6, 0.02, 1);
+  prop(k, 'res_lounge_armchair', -11.6, 12.7, 0.02, 3);
+  prop(k, 'res_lounge_armchair', -11.6, 14.6, 0.02, 3);
+  prop(k, 'res_arc_floor_lamp', -16.4, 16, 0.02);
+  prop(k, 'res_whisky_bar_counter', 4.6, 16.4, 0, 2);
+  prop(k, 'off_coffee_machine', 5.6, 18.5, 0, 2);
+  prop(k, 'res_decor_shelf', 3.4, 18.6, 0, 2);
+  for (const x of [3.7, 4.7, 5.6]) prop(k, 'res_bar_stool', x, 15.3, 0, 2);
+  prop(k, 'bw_stn_bar_table', 5.4, 12.2);
+  prop(k, 'off_office_planter', -14.4, 5.4);
+  prop(k, 'off_office_planter', 6.6, 6);
+  for (const x of [-9.4, -0.2]) prop(k, 'bw_stn_queue_post_set', x, 8.4, 0, 1);
+  // Gablota nagród, które stacja przyznała sobie sama.
+  prop(k, 'res_trophy_case_tall', -10.2, 18.45, 0, 2);
+  prop(k, 'res_trophy_case_tall', 0.4, 18.45, 0, 2);
+  show(k, 'morning', -13.6, 2.5, 18.72, 2);
+  show(k, 'president', -16, 2.5, 18.72, 2);
+  show(k, 'quiz', 7.77, 2.5, 11.4, -1);
+  show(k, 'weather', -17.72, 2.4, 5.8, 1);
   for (const x of [-10.8, 0.8]) {
     box(k, x, 2.9, 4.34, 0.34, 5.8, 0.27, 'res_nero_marble');
     box(k, x, 2.9, 4.495, 0.065, 5.65, 0.035, 'neon_amber');
@@ -51,12 +116,11 @@ export function lobby(k) {
       box(k, x, 5.91, z, 6.3, 0.045, 0.16, 'light_panel', overhead);
   }
   for (const x of [-14, 4]) plaque(k, 'studio', x, 4.54, 4.34, 3.75, 0.94);
-  for (const [x, z, color] of [
-    [-9, 5.4, COLOR.amber],
-    [-13, 11.3, COLOR.warm],
-    [3, 14.25, COLOR.blue],
-  ])
-    k.light(x, 5.7, z, color, 26, 13);
+  k.light(-4.8, 3.4, 6.1, COLOR.amber, 34, 9, { groundGlow: false });
+  k.light(-13.6, 3.9, 13.4, COLOR.warm, 60, 13, { priority: 3 });
+  k.light(2.6, 4, 14.4, COLOR.warm, 64, 14, { priority: 3 });
+  k.light(-5, 2.6, 15.2, COLOR.blue, 26, 8, { groundGlow: false });
+  k.light(-5, 3.9, 9.6, COLOR.warm, 36, 10, { groundGlow: false });
 }
 
 function rod(k, a, b, thickness, material, opts = {}) {
@@ -137,6 +201,89 @@ function truss(k, z) {
   }
 }
 
+/** Trybuna widowni: cztery stopnie z fotelami i dwa podejścia; szczyt daje linię ognia na cały plan. */
+export const STANDS = {
+  x0: -10.5,
+  x1: 0.5,
+  z0: -0.6,
+  tier: 1.05,
+  rise: 0.45,
+  aisle: 1.5,
+};
+function bleachers(k) {
+  const { x0, x1, z0, tier, rise, aisle } = STANDS;
+  for (let i = 0; i < 4; i++) {
+    const y = rise * (i + 1),
+      a = z0 + tier * i,
+      b = i === 3 ? 3.75 : a + tier;
+    k.solid(
+      { minX: x0 + aisle, maxX: x1 - aisle, minZ: a, maxZ: b },
+      0,
+      y,
+      'tv_studio_floor',
+      { walkable: true },
+    );
+    box(
+      k,
+      (x0 + x1) / 2,
+      y - 0.035,
+      a - 0.012,
+      x1 - x0 - 2 * aisle,
+      0.05,
+      0.03,
+      i % 2 ? 'neon_blue' : 'neon_amber',
+      { walkable: false },
+    );
+    if (i < 3)
+      for (const x of [-6.7, -3.3]) prop(k, 'tv_seat_row', x, a + 0.62, y, 2);
+    // Schodkowa obudowa boków.
+    for (const x of [x0 - 0.06, x1 + 0.06])
+      box(
+        k,
+        x,
+        (y + 0.75) / 2,
+        (a + b) / 2,
+        0.12,
+        y + 0.75,
+        b - a,
+        'off_wood_slat_wall',
+        { walkable: false },
+      );
+  }
+  const top = z0 + tier * 3;
+  for (const x of [x0 + aisle / 2, x1 - aisle / 2]) {
+    k.ramp(vec(x, 0, -1.9), vec(x, rise * 4, top), aisle, 'tv_carpet');
+    k.solid(
+      { minX: x - aisle / 2, maxX: x + aisle / 2, minZ: top, maxZ: 3.75 },
+      0,
+      rise * 4,
+      'tv_studio_floor',
+      { walkable: true },
+    );
+  }
+}
+
+/** Plan „Wieczoru z prezesem”: makieta panoramy, kanapa i barek z zapasem. */
+function talkShow(k) {
+  k.deco('tv_skyline_flat', -17.35, 0, -7, Q);
+  hull(k, -17.3, 0, -7, 0.5, 3.84, 6.7);
+  deck(
+    k,
+    { minX: -16.7, maxX: -11.4, minZ: -9.9, maxZ: -4.1 },
+    0.02,
+    'tv_carpet',
+    0.02,
+  );
+  prop(k, 'res_luxury_sofa_l', -15.3, -7.9, 0.02, 1);
+  prop(k, 'res_lounge_armchair', -14.6, -4.9, 0.02, 2);
+  prop(k, 'res_coffee_table_marble', -12.9, -7.6, 0.02, 1);
+  prop(k, 'res_arc_floor_lamp', -16, -4.6, 0.02);
+  prop(k, 'res_foyer_console', -14.2, -10.3, 0, 0);
+  box(k, -14.2, 0.42, -10.06, 1.7, 0.05, 0.05, 'light_panel', {
+    walkable: false,
+  });
+}
+
 export function studio(k) {
   const screens = [];
   for (const [id, x, w, h] of [
@@ -150,52 +297,64 @@ export function studio(k) {
     for (const side of [-1, 1])
       box(k, x + side * w * 0.41, 0.57, -18.68, 0.14, 1.14, 0.15, 'metal');
   }
-  // Stół kotwiczony w osi środkowego ekranu, z dwiema skośnymi burtami.
-  box(k, -3, 0.5, -14.5, 4.25, 1, 1.13, 'off_wood_slat_wall');
-  box(k, -3, 1.07, -14.5, 4.48, 0.14, 1.28, 'res_nero_marble');
-  plaque(k, 'ident', -3, 0.57, -13.8, 2.35, 0.59);
-  for (const side of [-1, 1]) {
-    const rotation = vec(0, side * 0.34, 0);
-    box(k, -3 + side * 2.85, 0.5, -14.78, 1.63, 1, 1, 'off_wood_slat_wall', {
-      rotation,
-    });
-    box(
-      k,
-      -3 + side * 2.85,
-      1.07,
-      -14.78,
-      1.63,
-      0.14,
-      1.11,
-      'res_nero_marble',
-      { rotation },
-    );
+  // Krąg planu, łukowy stół i pierścień lamp w osi środkowego ekranu.
+  k.deco('tv_stage_disc', -3, 0, -13.6);
+  k.deco('tv_anchor_desk', -3, 0.03, -14.2, Math.PI);
+  hull(k, -3, 0, -13.85, 3.4, 1.06, 1);
+  for (const side of [-1, 1]) hull(k, -3 + side * 2.05, 0, -14.6, 1, 1.06, 1.3);
+  k.deco('tv_halo', -3, 4.55, -13.2);
+  for (const dx of [-2.26, 2.26])
+    for (const dz of [-2.26, 2.26])
+      box(k, -3 + dx, 6.09, -13.2 + dz, 0.12, 0.44, 0.12, 'metal', overhead);
+  bleachers(k);
+  talkShow(k);
+  // Zielony horyzont pogody i żuraw nad widownią.
+  k.deco('tv_green_screen', 7.72, 0, -8, -Q, 0.74);
+  hull(k, 7.7, 0, -8, 0.16, 2.46, 2.7);
+  for (const [x, z, yaw] of [
+    [4.7, -9.6, 1.1],
+    [4.9, -6.2, 2],
+    [-7.9, -9.7, 2.4],
+    [2.1, -10, -2.5],
+  ]) {
+    k.deco('tv_spotlight', x, 0, z, yaw);
+    hull(k, x, 0, z, 0.6, 2.4, 0.6);
   }
-  box(k, -3, 1.16, -14.5, 0.38, 0.025, 0.27, 'plaster', {
-    rotation: vec(0, 0.15, 0),
-  });
+  k.deco('tv_crane', 4.3, 0, -3.4, -2.4);
+  hull(k, 4.3, 0, -3.4, 1.4, 1.3, 1.4);
+  prop(k, 'tv_monitor_cart', -6.2, -8.6, 0, 2);
+  curtains(k, [
+    [-17.74, -15.2, 1],
+    [-17.74, -0.6, 1],
+    [7.74, -15.6, -1],
+    [-9.7, 3.72, 2],
+  ]);
   camera(k, -9.6, -4.45, -0.48);
   camera(k, 0.65, -6.7, 0.36);
   camera(k, -3, -9.3, 0);
-  for (const z of [-14, -6, 1.4]) truss(k, z);
-  for (const z of [-15.3, -10.7, -6.1, -1.5]) {
-    box(k, -17.79, 2.7, z, 0.36, 5.4, 3.8, 'off_wood_slat_wall');
-    box(k, -17.58, 2.7, z - 1.74, 0.045, 5.2, 0.065, 'neon_blue');
-  }
-  for (const x of [-13.7, 3.8]) prop(k, 'wh_weapon_case_stack', x, -3.3);
-  for (const [x, z, col] of [
-    [-9, -14, COLOR.blue],
-    [3, -14, COLOR.blue],
-    [-3, -14, COLOR.warm],
-    [-9, -6, COLOR.amber],
-    [3, -6, COLOR.warm],
+  for (const z of [-7.4, -2.6, 1.6]) truss(k, z);
+  for (const [x, z] of [
+    [-12.4, -1.2],
+    [2.7, 1.9],
   ])
-    k.light(x, 4.35, z, col, 32, 14);
+    prop(k, 'wh_weapon_case_stack', x, z);
+  k.light(-3, 3.7, -12, COLOR.warm, 78, 13, { priority: 7, groundGlow: false });
+  k.light(-12.8, 3.4, -15.2, COLOR.blue, 46, 11, { groundGlow: false });
+  k.light(4.6, 3.4, -15.2, COLOR.violet, 54, 11, { groundGlow: false });
+  k.light(-14, 2.9, -6.2, COLOR.amber, 44, 9, { priority: 2 });
+  k.light(-5, 4.2, -2.6, COLOR.warm, 62, 14, {
+    priority: 3,
+    groundGlow: false,
+  });
+  k.light(5, 2.9, -8, COLOR.warm, 44, 8, { groundGlow: false, priority: 2 });
   // Podgląd emisji na tylnej ścianie: tło za operatorem nie znika w czerni.
-  plaque(k, 'live', -8, 3.1, 3.7, 4.4, 2.2, 2);
-  // Kolumny odsłuchowe po bokach planu i krzesło drugiego prowadzącego.
-  for (const [x, yaw] of [[-14.2, 0.45], [7.3, -0.45]]) prop(k, 'dc_speaker', x, -16.5, 0, 0, { rotation: vec(0, yaw, 0) });
-  prop(k, 'off_office_chair', -4.7, -15.7, 0, 0);
+  plaque(k, 'live', -4.4, 3.4, 3.7, 4.4, 2.2, 2);
+  for (const [x, yaw] of [
+    [-6.85, 0.2],
+    [0.85, -0.2],
+  ])
+    prop(k, 'dc_speaker', x, -18, 0, 0, { rotation: vec(0, yaw, 0) });
+  for (const x of [-4.6, -1.4]) prop(k, 'off_office_chair', x, -15.9);
   return screens;
 }
 
@@ -250,10 +409,10 @@ export function technical(k) {
     box(k, 13, 3.69, z, 4.65, 0.038, 0.23, 'light_panel', overhead);
     k.light(
       13,
-      2.9,
+      2.5,
       z,
       z < -7 ? COLOR.green : COLOR.warm,
-      z < -7 ? 30 : 22,
+      z < -7 ? 34 : 52,
       11,
     );
   }

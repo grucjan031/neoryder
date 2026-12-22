@@ -1953,5 +1953,133 @@
     "bump": 0.45,
     "wetness": 0.6,
     "tint": "#868aa0"
+  },
+  "tv_chroma": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#2f8a3c",
+    "roughness": 0.95,
+    "metalness": 0,
+    "bump": 0,
+    "wetness": 0
+  },
+  "tv_dusk": {
+    "texture": "grime",
+    "scale": 1,
+    "flat": true,
+    "tint": "#3a3f8a",
+    "roughness": 0.95,
+    "metalness": 0,
+    "bump": 0,
+    "wetness": 0
+  },
+  "tv_wall": {
+    "texture": "lux_plaster_warm",
+    "scale": 0.4,
+    "tint": "#8f8474",
+    "roughness": 0.9,
+    "metalness": 0,
+    "bump": 0.1,
+    "wetness": 0
+  },
+  "tv_lobby_floor": {
+    "texture": "stn_terrazzo",
+    "scale": 0.4,
+    "roughness": 0.3,
+    "metalness": 0.03,
+    "bump": 0.25,
+    "wetness": 0.45,
+    "tint": "#8a8071"
+  },
+  "tv_studio_floor": {
+    "scale": 0.4,
+    "roughness": 0.8,
+    "metalness": 0.05,
+    "bump": 0.3,
+    "wetness": 0.05,
+    "tint": "#4c4a52",
+    "texture": "met_rubber_floor"
+  },
+  "tv_backstage_wall": {
+    "texture": "lab_cleanroom_wall",
+    "tint": "#77726c",
+    "scale": 0.5,
+    "roughness": 0.35,
+    "metalness": 0.25,
+    "bump": 0.3,
+    "wetness": 0.1
+  },
+  "tv_ceiling": {
+    "texture": "mall_acoustic_ceiling",
+    "tint": "#4d4a4c",
+    "scale": 0.5,
+    "roughness": 1,
+    "metalness": 0,
+    "bump": 0.45,
+    "wetness": 0
+  },
+  "tv_carpet": {
+    "texture": "cmd_carpet",
+    "scale": 0.3,
+    "tint": "#5b4f86",
+    "roughness": 0.95,
+    "metalness": 0,
+    "bump": 0.2,
+    "wetness": 0
+  },
+  "dc_hall_wall": {
+    "tint": "#57507c",
+    "scale": 0.5,
+    "roughness": 0.9,
+    "metalness": 0.02,
+    "bump": 0.7,
+    "wetness": 0,
+    "texture": "dc_acoustic_wall"
+  },
+  "dc_foyer_wall": {
+    "tint": "#6b5a86",
+    "scale": 0.5,
+    "roughness": 0.85,
+    "metalness": 0,
+    "bump": 0.35,
+    "wetness": 0,
+    "texture": "lux_wall_fabric"
+  },
+  "dc_foyer_carpet": {
+    "tint": "#4d4072",
+    "scale": 0.5,
+    "roughness": 0.95,
+    "metalness": 0,
+    "bump": 0.4,
+    "wetness": 0,
+    "texture": "res_plush_carpet"
+  },
+  "dc_ceiling": {
+    "tint": "#3c3a4a",
+    "scale": 0.5,
+    "roughness": 1,
+    "metalness": 0,
+    "bump": 0.45,
+    "wetness": 0,
+    "texture": "mall_acoustic_ceiling"
+  },
+  "dc_backstage_wall": {
+    "tint": "#7f7686",
+    "scale": 0.5,
+    "roughness": 0.92,
+    "metalness": 0,
+    "bump": 0.6,
+    "wetness": 0,
+    "texture": "pst_wall_brick"
+  },
+  "dc_aqua": {
+    "tint": "#5f8fe8",
+    "scale": 0.5,
+    "roughness": 0.6,
+    "metalness": 0,
+    "bump": 0,
+    "wetness": 0,
+    "texture": "lux_plaster_warm"
   }
 }

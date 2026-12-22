@@ -126,6 +126,23 @@ const goliatKinds = [
   'gol_pad',
 ] as const;
 
+const televisionKinds = [
+  'tv_wall',
+  'tv_lobby_floor',
+  'tv_studio_floor',
+  'tv_backstage_wall',
+  'tv_chroma',
+  'tv_dusk',
+  'dc_hall_wall',
+  'dc_foyer_wall',
+  'dc_foyer_carpet',
+  'dc_ceiling',
+  'dc_backstage_wall',
+  'dc_aqua',
+  'tv_ceiling',
+  'tv_carpet',
+] as const;
+
 const blockKinds = [
   'blk_floor_terrazzo',
   'blk_wall_corridor',
@@ -391,6 +408,7 @@ const portLooks = z
       ...terminalKinds,
       ...marketKinds,
       ...luxuryKinds,
+      ...televisionKinds,
       ...overhaulKinds,
       ...bioLabKinds,
       ...commandKinds,
@@ -535,6 +553,7 @@ export const urbanKinds = [
   ...terminalKinds,
   ...marketKinds,
   ...luxuryKinds,
+  ...televisionKinds,
   ...overhaulKinds,
   ...bioLabKinds,
   ...commandKinds,
