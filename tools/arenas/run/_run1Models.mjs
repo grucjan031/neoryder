@@ -406,7 +406,362 @@ function taskLamp() {
   return k.finish();
 }
 
+const beam = (k, id, a, b, r, sides = 8) =>
+  k.add(
+    id,
+    new TubeGeometry(
+      new CatmullRomCurve3([new Vector3(...a), new Vector3(...b)]),
+      1,
+      r,
+      sides,
+    ),
+  );
+
+/** Robot paletyzujący PP-4: obrotowa kolumna, dwa ramiona, chwytak ze skrzynią, palety i kojec z tyłu. */
+function palletizer() {
+  const k = kit();
+  plate(k, MACHINE, -1, 1, 0, 0.16, -1, 1, 0.04);
+  k.cyl(DARK, 0, 0.34, -0.2, 0.78, 0.36, {}, 24, 0.86);
+  k.cyl(HAZARD, 0, 0.54, -0.2, 0.74, 0.06, {}, 24);
+  k.cyl(HIVIS, 0, 0.8, -0.2, 0.62, 0.46, {}, 20, 0.7);
+  // Jarzmo barku.
+  for (const x of [-0.42, 0.42])
+    plate(k, HIVIS, x - 0.12, x + 0.12, 0.95, 2.05, -0.62, 0.22, 0.05);
+  k.cyl(DARK, 0, 1.72, -0.2, 0.3, 1.2, { rz: Q }, 20);
+  for (const x of [-0.62, 0.62])
+    k.cyl(TRIM, x, 1.72, -0.2, 0.2, 0.05, { rz: Q }, 14);
+  // Ramię dolne: dwie płyty i siłownik.
+  const shoulder = [0, 1.72, -0.2],
+    elbow = [0, 3.75, -0.75],
+    wrist = [0, 3.05, 1.45];
+  const link = (from, to, w, h, id) => {
+    const dy = to[1] - from[1],
+      dz = to[2] - from[2],
+      len = Math.hypot(dy, dz);
+    k.add(id, new BoxGeometry(w, h, len), {
+      x: from[0],
+      y: (from[1] + to[1]) / 2,
+      z: (from[2] + to[2]) / 2,
+      rx: -Math.atan2(dy, dz),
+    });
+  };
+  for (const x of [-0.2, 0.2])
+    link(
+      [x, shoulder[1], shoulder[2]],
+      [x, elbow[1], elbow[2]],
+      0.12,
+      0.46,
+      HIVIS,
+    );
+  link(shoulder, elbow, 0.3, 0.24, DARK);
+  k.cyl(DARK, 0, elbow[1], elbow[2], 0.34, 0.74, { rz: Q }, 20);
+  for (const x of [-0.39, 0.39])
+    k.cyl(TRIM, x, elbow[1], elbow[2], 0.2, 0.05, { rz: Q }, 14);
+  link(
+    [0, elbow[1] + 0.05, elbow[2]],
+    [0, wrist[1] + 0.05, wrist[2]],
+    0.34,
+    0.4,
+    HIVIS,
+  );
+  link(
+    [0, elbow[1] + 0.32, elbow[2] + 0.1],
+    [0, wrist[1] + 0.26, wrist[2] - 0.2],
+    0.12,
+    0.08,
+    METAL,
+  );
+  k.span(DARK, -0.3, 0.3, 3.5, 4.12, -1.45, -1.02);
+  beam(k, TRIM, [0.32, 1.5, 0.1], [0.32, 3.1, -0.42], 0.05);
+  beam(k, DARK, [0.32, 1.45, 0.12], [0.32, 2.3, -0.16], 0.08);
+  tube(
+    k,
+    'cable',
+    [
+      [-0.32, 0.9, -0.7],
+      [-0.46, 2.2, -0.9],
+      [-0.42, 3.7, -1.2],
+      [-0.24, 3.75, 0.2],
+      [-0.14, 3.1, 1.3],
+    ],
+    0.05,
+    26,
+    7,
+  );
+  // Nadgarstek, chwytak i skrzynia w powietrzu.
+  k.cyl(DARK, 0, wrist[1], wrist[2], 0.24, 0.5, { rz: Q }, 16);
+  k.cyl(METAL, 0, 2.72, wrist[2], 0.12, 0.5, {}, 14);
+  k.span(MACHINE, -0.72, 0.72, 2.4, 2.5, wrist[2] - 0.36, wrist[2] + 0.36);
+  const chest = (x, y, z, w = 1.3, d = 0.66) => {
+    plate(
+      k,
+      OLIVE,
+      x - w / 2,
+      x + w / 2,
+      y,
+      y + 0.46,
+      z - d / 2,
+      z + d / 2,
+      0.06,
+    );
+    for (const dx of [-w * 0.3, w * 0.3])
+      k.span(
+        DARK,
+        x + dx - 0.05,
+        x + dx + 0.05,
+        y - 0.01,
+        y + 0.475,
+        z - d / 2 - 0.015,
+        z + d / 2 + 0.015,
+      );
+    k.span(
+      HIVIS,
+      x - 0.14,
+      x + 0.14,
+      y + 0.18,
+      y + 0.28,
+      z + d / 2,
+      z + d / 2 + 0.012,
+    );
+  };
+  for (const x of [-0.7, 0.7]) {
+    k.span(
+      METAL,
+      x - 0.03,
+      x + 0.03,
+      1.9,
+      2.42,
+      wrist[2] - 0.3,
+      wrist[2] + 0.3,
+    );
+    k.span(
+      RUBBER,
+      x - Math.sign(x) * 0.05 - 0.02,
+      x - Math.sign(x) * 0.05 + 0.02,
+      1.92,
+      2.2,
+      wrist[2] - 0.26,
+      wrist[2] + 0.26,
+    );
+  }
+  chest(0, 1.9, wrist[2], 1.24);
+  // Paleta docelowa i odkładcza.
+  for (const [cx, cz, stack] of [
+    [-1.35, 1.35, 3],
+    [1.4, 1.35, 1],
+  ]) {
+    for (const dz of [-0.36, 0, 0.36])
+      k.span(
+        'wood',
+        cx - 0.68,
+        cx + 0.68,
+        0,
+        0.09,
+        cz + dz - 0.05,
+        cz + dz + 0.05,
+      );
+    for (let i = 0; i < 5; i++)
+      k.span(
+        'wood',
+        cx - 0.68 + i * 0.285,
+        cx - 0.48 + i * 0.285,
+        0.09,
+        0.13,
+        cz - 0.42,
+        cz + 0.42,
+      );
+    for (let i = 0; i < stack; i++)
+      chest(cx + (i % 2 ? 0.03 : 0), 0.13 + i * 0.47, cz, 1.24);
+  }
+  // Kojec: słupki i siatka z tyłu oraz po bokach.
+  const post = (x, z) => {
+    k.span(HIVIS, x - 0.04, x + 0.04, 0, 1.9, z - 0.04, z + 0.04);
+    k.span(DARK, x - 0.09, x + 0.09, 0, 0.03, z - 0.09, z + 0.09);
+  };
+  for (const x of [-2.2, -0.75, 0.75, 2.2]) post(x, -1.9);
+  for (const x of [-2.2, 2.2]) for (const z of [-0.6, 0.6]) post(x, z);
+  const panel = (x0, x1, z0, z1) => {
+    const alongX = x1 - x0 > z1 - z0;
+    for (const y of [0.2, 1.8])
+      k.span(METAL, x0, x1, y - 0.02, y + 0.02, z0, z1);
+    const n = Math.round((alongX ? x1 - x0 : z1 - z0) / 0.2);
+    for (let i = 1; i < n; i++) {
+      const t = i / n;
+      if (alongX)
+        k.span(
+          METAL,
+          x0 + (x1 - x0) * t - 0.008,
+          x0 + (x1 - x0) * t + 0.008,
+          0.2,
+          1.8,
+          z0,
+          z1,
+        );
+      else
+        k.span(
+          METAL,
+          x0,
+          x1,
+          0.2,
+          1.8,
+          z0 + (z1 - z0) * t - 0.008,
+          z0 + (z1 - z0) * t + 0.008,
+        );
+    }
+    for (const y of [0.73, 1.26])
+      k.span(METAL, x0, x1, y - 0.008, y + 0.008, z0, z1);
+  };
+  for (const [a, b] of [
+    [-2.2, -0.75],
+    [-0.75, 0.75],
+    [0.75, 2.2],
+  ])
+    panel(a, b, -1.91, -1.89);
+  for (const x of [-2.2, 2.2])
+    for (const [a, b] of [
+      [-1.9, -0.6],
+      [-0.6, 0.6],
+    ])
+      panel(x - 0.01, x + 0.01, a, b);
+  // Pulpit operatora i kolumna sygnałowa.
+  plate(k, MACHINE, 1.98, 2.42, 0, 1.05, 0.78, 1.14, 0.05);
+  k.box(DARK, 2.2, 1.12, 0.96, 0.5, 0.06, 0.42, { rx: 0.35 });
+  k.box(GREEN, 2.12, 1.16, 0.97, 0.22, 0.012, 0.2, { rx: 0.35 });
+  k.cyl(HIVIS, 2.35, 1.17, 0.98, 0.045, 0.06, { rx: 0.35 }, 12);
+  k.cyl(METAL, -2.2, 2.1, -1.9, 0.025, 0.4, {}, 8);
+  k.cyl(AMBER, -2.2, 2.34, -1.9, 0.06, 0.12, {}, 12);
+  k.cyl(GREEN, -2.2, 2.47, -1.9, 0.06, 0.12, {}, 12);
+  return k.finish();
+}
+
+/** Karabin w uchwycie, leżący wzdłuż X; długość ok. 1,1 m. */
+function rifle(k, x, y, z, flip) {
+  const s = flip ? -1 : 1;
+  const sx = (a, b) => [x + Math.min(a * s, b * s), x + Math.max(a * s, b * s)];
+  const part = (id, a, b, y0, y1, d) => {
+    const [x0, x1] = sx(a, b);
+    k.span(id, x0, x1, y + y0, y + y1, z - d, z + d);
+  };
+  part(DARK, -0.2, 0.22, -0.05, 0.06, 0.035);
+  part(METAL, 0.22, 0.6, 0, 0.035, 0.018);
+  part(OLIVE, 0.2, 0.42, -0.035, 0.045, 0.032);
+  part(OLIVE, -0.52, -0.2, -0.08, 0.05, 0.028);
+  part(DARK, -0.04, 0.05, -0.2, -0.05, 0.024);
+  part(METAL, -0.08, 0.14, 0.08, 0.12, 0.022);
+}
+
+/** Pionowy magazyn karuzelowy 3,2 × 7,6 × 1,8 m; tył płaski w z = −0,9. */
+function carousel() {
+  const k = kit();
+  for (const s of [-1, 1]) {
+    k.span(MACHINE, s * 1.36 - 0.24, s * 1.36 + 0.24, 0, 7, -0.9, 0.72);
+    k.span(HIVIS, s * 1.36 - 0.06, s * 1.36 + 0.06, 0.2, 6.8, 0.72, 0.76);
+    for (const y of [1.9, 3.6, 5.3])
+      k.span(
+        METAL,
+        s * 1.36 - 0.26,
+        s * 1.36 + 0.26,
+        y - 0.04,
+        y + 0.04,
+        -0.9,
+        0.78,
+      );
+  }
+  k.span(DARK, -1.12, 1.12, 0, 7, -0.9, -0.7);
+  // Okno wydawcze i lada.
+  plate(k, MACHINE, -1.12, 1.12, 0, 0.88, -0.7, 0.72, 0.03);
+  k.span(TRIM, -1.24, 1.24, 0.88, 0.95, -0.4, 0.9);
+  k.span(WHITE, -1.02, 1.02, 1.92, 1.96, 0.1, 0.6);
+  k.span(MACHINE, -1.12, 1.12, 1.96, 2.24, -0.7, 0.72);
+  for (let i = 0; i < 9; i++)
+    k.span(
+      i % 2 ? HAZARD : DARK,
+      -1.08 + i * 0.24,
+      -0.86 + i * 0.24,
+      0.7,
+      0.82,
+      0.72,
+      0.735,
+    );
+  rifle(k, 0, 1.12, 0.2, false);
+  k.span(RUBBER, -0.7, 0.7, 0.95, 0.99, -0.05, 0.45);
+  // Łańcuch półek za szybą: osiem poziomów, światło za krawędzią.
+  for (let i = 0; i < 7; i++) {
+    const y = 2.62 + i * 0.6;
+    k.span(METAL, -1.08, 1.08, y - 0.18, y - 0.14, -0.62, 0.38);
+    k.span(
+      i === 3 ? GREEN : AMBER,
+      -1.08,
+      1.08,
+      y - 0.18,
+      y - 0.155,
+      0.38,
+      0.4,
+    );
+    rifle(k, -0.02, y + 0.08, 0.12, i % 2 === 1);
+    for (const x of [-0.42, 0.42])
+      k.span(DARK, x - 0.03, x + 0.03, y - 0.14, y + 0.02, 0.06, 0.18);
+    k.span(WHITE, -1.06, 1.06, y + 0.36, y + 0.375, -0.64, -0.6);
+  }
+  for (const x of [-1.02, 1.02]) {
+    k.span(DARK, x - 0.035, x + 0.035, 2.3, 6.7, 0.24, 0.32);
+    for (let i = 0; i < 22; i++)
+      k.span(
+        METAL,
+        x - 0.05,
+        x + 0.05,
+        2.36 + i * 0.2,
+        2.44 + i * 0.2,
+        0.31,
+        0.34,
+      );
+  }
+  // Szprosy frontu.
+  for (const y of [2.26, 4.4, 6.72])
+    k.span(METAL, -1.12, 1.12, y - 0.05, y + 0.05, 0.6, 0.72);
+  k.span(METAL, -0.03, 0.03, 2.26, 6.72, 0.62, 0.68);
+  // Zwieńczenie: przekładnia i silnik.
+  plate(k, MACHINE, -1.6, 1.6, 6.78, 7.1, -0.9, 0.78, 0.06);
+  k.cyl(DARK, -0.4, 7.36, -0.1, 0.24, 0.9, { rz: Q }, 18);
+  for (let i = 0; i < 6; i++)
+    k.cyl(METAL, -0.7 + i * 0.12, 7.36, -0.1, 0.26, 0.03, { rz: Q }, 18);
+  plate(k, HIVIS, 0.1, 0.62, 7.1, 7.6, -0.4, 0.2, 0.06);
+  k.cyl(AMBER, 1.2, 7.2, 0.3, 0.09, 0.18, {}, 14);
+  // Tablica stanu, drabinka i kanał kablowy.
+  plate(k, DARK, 1.14, 1.58, 1.15, 1.75, 0.76, 0.84, 0.04);
+  k.span(GREEN, 1.2, 1.52, 1.5, 1.68, 0.84, 0.85);
+  for (let i = 0; i < 4; i++)
+    k.span(
+      i ? GREEN : AMBER,
+      1.21 + i * 0.09,
+      1.26 + i * 0.09,
+      1.3,
+      1.35,
+      0.84,
+      0.85,
+    );
+  for (const z of [-0.45, 0.05])
+    k.span(METAL, -1.72, -1.68, 0.4, 7.05, z - 0.02, z + 0.02);
+  for (let i = 0; i < 20; i++)
+    k.span(
+      METAL,
+      -1.715,
+      -1.685,
+      0.55 + i * 0.33,
+      0.58 + i * 0.33,
+      -0.45,
+      0.05,
+    );
+  for (const y of [1, 3.6, 6.4])
+    for (const z of [-0.45, 0.05])
+      k.span(METAL, -1.7, -1.58, y - 0.02, y + 0.02, z - 0.02, z + 0.02);
+  k.span('cable', 1.6, 1.7, 0, 7, -0.6, -0.3);
+  return k.finish();
+}
+
 const MODELS = {
+  wh_palletizer: palletizer,
+  wh_carousel: carousel,
   wh_gate_08: gate(8, false),
   wh_gate_10: gate(10, true),
   wh_gate_07: gate(7, false),

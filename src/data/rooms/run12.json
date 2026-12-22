@@ -2530,6 +2530,20 @@
       }
     },
     {
+      "material": "light_panel",
+      "position": {
+        "x": -14.2,
+        "y": 0.42,
+        "z": -10.06
+      },
+      "size": {
+        "x": 1.7,
+        "y": 0.05,
+        "z": 0.05
+      },
+      "walkable": false
+    },
+    {
       "material": "metal",
       "position": {
         "x": 7.7,
@@ -8549,13 +8563,14 @@
     {
       "color": "#fff1d6",
       "groundGlow": false,
-      "intensity": 40,
+      "intensity": 44,
       "position": {
-        "x": 5.2,
-        "y": 3.2,
-        "z": -7.2
+        "x": 5,
+        "y": 2.9,
+        "z": -8
       },
-      "range": 9
+      "priority": 2,
+      "range": 8
     },
     {
       "color": "#6dff4a",
@@ -8619,6 +8634,70 @@
     }
   ],
   "maxAlive": 8,
+  "mechanisms": [
+    {
+      "effects": [
+        {
+          "area": {
+            "x0": -18,
+            "x1": 7.9,
+            "z0": -19,
+            "z1": 4
+          },
+          "kind": "lights"
+        }
+      ],
+      "id": "studio-lights",
+      "mode": "toggle",
+      "prompt": "lightsOff",
+      "promptOn": "lightsOn",
+      "triggers": [
+        {
+          "kind": "switch",
+          "look": "breaker",
+          "position": {
+            "x": 11.4,
+            "y": 1.35,
+            "z": -6.8
+          },
+          "yaw": 0
+        }
+      ]
+    },
+    {
+      "effects": [
+        {
+          "energy": true,
+          "heal": true,
+          "kind": "supply"
+        },
+        {
+          "kind": "message",
+          "text": "supply"
+        }
+      ],
+      "id": "guest-bar",
+      "mode": "once",
+      "prompt": "search",
+      "triggers": [
+        {
+          "kind": "switch",
+          "look": "none",
+          "position": {
+            "x": -14.2,
+            "y": 0.75,
+            "z": -10
+          },
+          "size": {
+            "x": 1.9,
+            "y": 0.9,
+            "z": 0.3
+          },
+          "yaw": 0
+        }
+      ]
+    }
+  ],
   "minSpawnDistance": 10,
   "name": "Wektorium • Dom Jednego Sygnału",
   "playerSpawn": {

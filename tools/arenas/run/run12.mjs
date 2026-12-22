@@ -160,6 +160,45 @@ export default function generate() {
   const screens = studio(k);
   const terminal = technical(k);
   k.arena.roomMeta({
+    mechanisms: [
+      // Rozdzielnica świateł planu w reżyserce: ciemność ogłusza załogę studia.
+      {
+        id: 'studio-lights',
+        prompt: 'lightsOff',
+        promptOn: 'lightsOn',
+        mode: 'toggle',
+        triggers: [
+          {
+            kind: 'switch',
+            look: 'breaker',
+            position: vec(11.4, 1.35, -6.8),
+            yaw: 0,
+          },
+        ],
+        effects: [
+          { kind: 'lights', area: { x0: -18, x1: 7.9, z0: -19, z1: 4 } },
+        ],
+      },
+      // Barek gościa „Wieczoru z prezesem”.
+      {
+        id: 'guest-bar',
+        prompt: 'search',
+        mode: 'once',
+        triggers: [
+          {
+            kind: 'switch',
+            look: 'none',
+            position: vec(-14.2, 0.75, -10),
+            yaw: 0,
+            size: vec(1.9, 0.9, 0.3),
+          },
+        ],
+        effects: [
+          { kind: 'supply', heal: true, energy: true },
+          { kind: 'message', text: 'supply' },
+        ],
+      },
+    ],
     broadcast: {
       terminal,
       liveTexture: 'tv_live',

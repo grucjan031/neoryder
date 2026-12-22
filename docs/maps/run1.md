@@ -563,3 +563,26 @@ Audyt `mapAudit.mjs run1` przeszedł z 27 ostrzeżeń do 0 błędów i 0 ostrze�
 - **Podgląd statyczny nie rozjaśnia nowo przydzielonych świateł.** `mapAuditScene.ts:141,167` przekazuje czas klatki 0, a `src/render/city/lights.ts:233–234,273` skaluje natężenie przydzielonej lampy przez zerową wówczas wartość przejścia. Można to sprawdzić w kadrze sortowni przy `(4,60; 3,18; -29,40)`.
 - **Pełna bryła słupa wypełnia zarys konsoli także pod nią.** `src/scenes/roomScene.ts:1222–1226` tworzy collider wspólny dla całego modelu, a `src/scenes/staticBlocks.ts:91–95` używa prostopadłościanu. Przykład to wewnętrzna strona zachodniego słupa przy `(-1,94; 5; -19)`. Konsola zaczyna się powyżej poziomu gracza, a obrys z `mapModelBounds.json` sięga do `x = -1,24` na całej wysokości. Receptą dla powtarzanych słupów jest obsługa lokalnych brył kolizji przy zachowaniu instancjonowania renderu. Nakładki AABB słup–szyna i szyna–koła suwnicy mieszczą się w tej samej strefie montażu, na wysokości `8,20…8,84 m`.
 - **Do oględzin w grze** pozostają wygląd osłon i oświetlenia oraz próba obejścia zabezpieczeń skokiem przy naczepie `(26,40; 3,62; -27)`. Chromium kończy start z `spawn EPERM` w tym środowisku.
+
+## 7. Przebudowa z 22 XII 2026 (ma pierwszeństwo przed wcześniejszymi sekcjami)
+
+Ocena przed: 6,5. Ocena po: **8,7**.
+
+- **Światło i paleta.** Motyw `kuroganeWarehouse` zastąpił granatową paletę metra szarością blachy, oliwką i bursztynem. Hemisfera spadła z 3,6 do 2,7, a halę budują ciepłe lampy (z priorytetem dla alei i warsztatu) i cztery świetliki ze snopami księżyca.
+- **Prototyp `wh_walker`** (model astry, `tools/blender/sets/wh_heroes.py`) stoi na lawecie w miejscu dwóch kontenerów przy (20,6; 7,4). To cel transportu i punkt orientacyjny widoczny z galerii.
+- **Zestaw `_run1Models.mjs`**: robot paletyzujący między liniami sortowania (2,2; −31,1), karuzela z bronią w klatce depozytowej (16,3; −37), bramy doków 08 i 10 z numerami, taśmociągi rolkowe, bok naczepy, instalacje ścian i stropu, lampy stanowiskowe. Zastąpiły bryły z prostopadłościanów.
+- **Sterownia brygadzisty** ma prawdziwe stanowisko z monitorami i krzesłem. Napisy STOP i K-09 czyta się z kierunku ruchu. Plakaty BHP: `tools/textures/whPosters.py`.
+- **Drzwi** mają `openingPad: 0`, więc przy ościeżu nie widać szpary.
+
+### Mechanizmy
+
+| Id | Wyzwalacz | Skutek |
+| --- | --- | --- |
+| `crane-drop` | dźwignia na antresoli zachodniej (−8; 4,95; −12) i na kontenerze na końcu alei (5,5; 1,35; −20,4) | kontener 07 spada z suwnicy na środek alei, miażdży stojących pod nim i zostaje jako osłona |
+| `substation-breaker` | rozdzielnica na południowej ścianie rozdzielni (3,1; 1,35; 30) | wyłącza łuk `substation-arc` i promień `calibration-beam`, gasi lampy rozdzielni |
+
+Sprawdzenie w 30 s: `?scene=room-test&room=run1&debug=1`, `tp 6 -2 0 6`, `mechanism use crane-drop`.
+
+### Słabe miejsca
+
+Wschodnia ściana pod galerią jest nadal długa i dość jednolita. Śluza ma przy lampie jasny odblask na stropie.

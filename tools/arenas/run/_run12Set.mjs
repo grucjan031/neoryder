@@ -279,6 +279,9 @@ function talkShow(k) {
   prop(k, 'res_coffee_table_marble', -12.9, -7.6, 0.02, 1);
   prop(k, 'res_arc_floor_lamp', -16, -4.6, 0.02);
   prop(k, 'res_foyer_console', -14.2, -10.3, 0, 0);
+  box(k, -14.2, 0.42, -10.06, 1.7, 0.05, 0.05, 'light_panel', {
+    walkable: false,
+  });
 }
 
 export function studio(k) {
@@ -343,7 +346,7 @@ export function studio(k) {
     priority: 3,
     groundGlow: false,
   });
-  k.light(5.2, 3.2, -7.2, COLOR.warm, 40, 9, { groundGlow: false });
+  k.light(5, 2.9, -8, COLOR.warm, 44, 8, { groundGlow: false, priority: 2 });
   // Podgląd emisji na tylnej ścianie: tło za operatorem nie znika w czerni.
   plaque(k, 'live', -4.4, 3.4, 3.7, 4.4, 2.2, 2);
   for (const [x, yaw] of [

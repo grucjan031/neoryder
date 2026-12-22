@@ -580,7 +580,7 @@ function greenScreen() {
   for (let i = 0; i < profile.length - 1; i++) {
     const [z0, y0] = profile[i],
       [z1, y1] = profile[i + 1];
-    k.quad(GREEN_PAINT, [-x, y0, z0], [x, y0, z0], [x, y1, z1], [-x, y1, z1]);
+    k.quad(GREEN_PAINT, [-x, y1, z1], [x, y1, z1], [x, y0, z0], [-x, y0, z0]);
   }
   k.span('formwork_plywood', -x, x, 0, 3.32, -0.04, 0.04);
   k.span('formwork_plywood', -x, x, 0, 0.035, 0, 2.42);

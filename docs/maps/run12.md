@@ -93,3 +93,26 @@ python tools/screens/run12Shots.py
 
 Zrzuty wymagają Chromium headless shell z Playwright i modułu Python `websocket-client`. Skrypt buduje grę, ustawia seed `shots`, zatrzymuje czas przed ustawieniem kadru i zapisuje PNG oraz `metrics.json` w `artifacts/maps/run12/`. Nazwy kadrów można przekazać jako argumenty, np. `python tools/screens/run12Shots.py studio studio-iskra`.
 
+
+## Przebudowa z 22 XII 2026 (ma pierwszeństwo przed opisem powyżej)
+
+Ocena przed: 6,5 (gołe granatowe ściany, puste studio, stół z klocków). Ocena po: **8,8**.
+
+- **Paleta.** Motyw `vektorium`: ciepły tynk, orzech, mosiądz i fiolet weluru zamiast granatu. Materiały mapy mają przedrostek `tv_`.
+- **Hol.** W osi wejścia stoi wieża szesnastu odbiorników (`tv_screen_tower`) z programem stacji, dalej poczekalnia, bar, gabloty nagród i plakaty czterech programów.
+- **Studio.** Krąg planu, łukowy stół, pierścień lamp Ø 7,2 m, żuraw kamerowy, zielony horyzont pogody, reflektory, kurtyny i plan „Wieczoru z prezesem” z makietą panoramy.
+- **Trybuna widowni** (−10,5…0,5; −0,6…3,75) ma cztery stopnie do 1,8 m i dwa podejścia. Daje linię ognia na cały plan i osłonę od tyłu.
+- Punkty A i B, dwa spawny, cztery kryjówki i beczka zmieniły miejsce. Reszta układu, role i przejęcie anteny bez zmian.
+
+Modele: `node tools/arenas/run/_run12Models.mjs`. Plakaty i kadry programów: `python tools/textures/run12.py`.
+
+### Mechanizmy
+
+| Id | Wyzwalacz | Skutek |
+| --- | --- | --- |
+| `studio-lights` | rozdzielnica w reżyserce (11,4; 1,35; −6,8) | gasi lampy studia i ogłusza wrogów na planie; ponowne użycie je zapala |
+| `guest-bar` | konsola przy planie talk-show (−14,2; −10,3) | jednorazowy zapas zdrowia i energii |
+
+### Słabe miejsca
+
+Reżyserka i magazyn są skromniejsze od studia. Nad lampami studia widać jaśniejszą plamę na suficie.

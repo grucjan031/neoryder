@@ -61,6 +61,7 @@ it('waliduje oba motywy, zachowuje white i odrzuca niepoprawne parametry', () =>
     'squat',
     'summit',
     'terminal',
+    'vektorium',
     'white',
   ]);
   for (const theme of themeDefinitions.values())

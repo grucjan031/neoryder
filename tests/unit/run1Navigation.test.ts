@@ -89,16 +89,23 @@ it('run1: z posadzki alei widać ładunek, suwnicę i każdy segment dziewiątki
     ({ block }) => block.material === 'neon_green' && block.position.z < -23,
   );
   expect(glyph).toHaveLength(6);
-  const cargo = hulls.find(
-    ({ block }) =>
-      block.model === 'port_container_20_graphite' && block.position.y > 5,
-  )!;
+  // Kontener na haku jest ruchomą częścią mechanizmu, nie blokiem pokoju.
+  const load = room
+    .mechanisms!.find((m) => m.id === 'crane-drop')!
+    .effects.find((e) => e.kind === 'mover')!;
+  const cargo = {
+    block: { model: load.model, material: undefined },
+    hull: new OBB(
+      new Vector3().copy(load.from),
+      new Vector3().copy(load.size).multiplyScalar(0.5),
+    ),
+  };
   const crane = hulls.find(({ block }) => block.model === 'wh_overhead_crane')!;
   for (const target of [...glyph, cargo, crane]) {
     const ray = new Ray(eye, target.hull.center.clone().sub(eye).normalize());
     const hit = target.hull.intersectRay(ray, new Vector3())!;
     for (const other of hulls) {
-      if (other === target) continue;
+      if (other.hull === target.hull) continue;
       const obstruction = other.hull.intersectRay(ray, new Vector3());
       if (obstruction)
         expect(
