@@ -151,9 +151,11 @@ export default function generate() {
     [1, 48, -HALF - 2, 0],
     [1, 48, HALF + 2, 0],
   ])
-    block(sx, 10, sz, x, 5, z, undefined, { visible: false });
-  block(20, 10, 1, -12.2, 5, HALF + 2, undefined, { visible: false });
-  block(20, 10, 1, 12.2, 5, HALF + 2, undefined, { visible: false });
+    block(sx, 18, sz, x, 9, z, undefined, { visible: false });
+  block(22, 18, 1, -13.2, 9, HALF + 2, undefined, { visible: false });
+  block(22, 18, 1, 13.2, 9, HALF + 2, undefined, { visible: false });
+  // Nad bramą: z bel dało się przeskoczyć belkę i wypaść za złomowisko.
+  block(4.4, 13.55, 2, 0, 11.225, HALF + 1.5, undefined, { visible: false });
   // Brama wejściowa: drzwi z colliderem i rozdarta siatka po bokach.
   block(4.4, 0.5, 0.5, 0, 4.2, HALF + 1, 'junk_rust_plate');
   for (const x of [-2.2, 2.2])
@@ -718,6 +720,7 @@ export default function generate() {
     name: 'Złomowisko Kurogane Arms',
     type: 'boss',
     theme: 'scrapyard',
+    doorLook: 'shutter',
     weather: 'rain',
     bossEnemy: 'scrapMech',
     playerSpawn: v(0, 0, 18),

@@ -139,8 +139,8 @@ function lobby(k) {
   against(k, 'lobby', 's', -4.8, 'res_winter_garden_planter');
   put(k, 'off_lounge_sofa', 13.5, 0, 12.6, -Q);
   put(k, 'res_coffee_table_marble', 11.6, 0, 12.6, Q);
-  put(k, 'res_ficus_planter', 16.6, 0, 18.6, 0);
-  put(k, 'res_ficus_planter', -6.6, 0, 9.6, 0);
+  put(k, 'res_ficus_planter', 17.0, 0, 19.2, 0);
+  put(k, 'res_ficus_planter', -7.05, 0, 9.0, 0);
   // Poczekalnia przy zachodniej ścianie: sofa, stolik, fotele, obraz i lampa podłogowa.
   put(k, 'off_lounge_sofa', -7.2, 0, 13.2, Q);
   put(k, 'res_coffee_table_marble', -5.1, 0, 13.2, Q);
@@ -438,7 +438,7 @@ function recreation(k) {
   put(k, 'res_wine_barrel_rack', -28.9, 0, 16.4, Q);
   put(k, 'dc_cocktail_table', -20.0, 0, 12.6, 0);
   put(k, 'res_ottoman', -22.4, 0, 12.6, 0.3);
-  put(k, 'blk_floor_lamp', -19.0, 0, 9.2, 0);
+  put(k, 'blk_floor_lamp', -18.55, 0, 9.85, 0);
   put(k, 'res_arc_floor_lamp', -23.0, 0, 19.3, 0);
   k.deco('res_wall_art_triptych', -28, 1.5, 8.25, 0);
   fixtureGrid(k, ROOMS.rec, 3, 2, 3);

@@ -69,8 +69,11 @@ function train(k, p) {
         );
         box(k, (lo + hi) / 2, 2.9, z, hi - lo, 1, 0.14, 'metal');
         box(k, (lo + hi) / 2, 2.45, z, hi - lo, 0.07, 0.18, 'neon_amber');
-        for (const jamb of [lo, hi])
-          box(k, jamb, 0.55, -27 + s * 2.6, 0.08, 1.1, 0.8, 'metal');
+        for (const jamb of [lo, hi]) {
+            box(k, jamb, 0.55, -27 + s * 2.6, 0.08, 1.1, 0.8, 'metal');
+          // Szyba nad ościeżem: obok progu gracz wpadał w szczelinę toru bez wyjścia.
+          box(k, jamb, 2.25, -27 + s * 2.6, 0.06, 2.3, 0.8, 'glass_clear');
+        }
       }
       for (const dx of [-7.45, -2.55, 0, 2.55, 7.45])
         p.prop('bw_stn_seat_row', x + dx, -27 + s * 1.61, 0, s > 0 ? 2 : 0);
@@ -89,9 +92,14 @@ function train(k, p) {
     p.prop('bw_stn_suitcase_pile', x - 8.05, -27);
   }
   for (const z of [-30, -24]) {
+    // Okap nad szczeliną między szybą a dachem składu domyka tor od góry.
+    box(k, 0, 3.45, -27 + Math.sign(z + 27) * 2.62, 60, 0.1, 0.96, 'metal');
     for (const [lo, hi] of spans(-30, 30, openings)) {
       box(k, (hi + lo) / 2, 0.55, z, hi - lo, 1.1, 0.12, 'metal');
-      box(k, (hi + lo) / 2, 1.45, z, hi - lo, 0.7, 0.08, 'glass_clear');
+      // Drzwi peronowe do wysokości dachu składu: niższą szybę dało się przeskoczyć i wypaść na tor.
+      box(k, (hi + lo) / 2, 2.25, z, hi - lo, 2.3, 0.08, 'glass_clear');
+      for (let x = lo; x < hi; x += 3)
+        box(k, Math.min(x + 0.04, hi - 0.04), 2.25, z, 0.08, 2.3, 0.14, 'trim');
       const side = z === -30 ? -1 : 1;
       box(
         k,
@@ -130,8 +138,11 @@ function train(k, p) {
         'rubber',
       );
   for (const x of [-29.55, 29.55]) {
+    box(k, x, 3.45, -27, 0.9, 0.1, 4.28, 'metal');
     p.prop('city_highway_barrier', x, -27, -1.2, 1);
     box(k, Math.sign(x) * 30, 1.1, -27, 0.08, 4.6, 6, 'glass_clear');
+    // Z dachu wagonu dało się przeskoczyć szybę i wypaść z tunelu poza mapę.
+    box(k, Math.sign(x) * 30, 6.7, -27, 0.3, 6.6, 6, 'metal', { visible: false });
   }
 }
 

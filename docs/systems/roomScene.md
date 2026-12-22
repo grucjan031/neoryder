@@ -110,7 +110,7 @@ wróg musi być typu boss, inaczej wyjątek) i wywołuje `completeRoom` na
 rozdziela wejście ostrza i spust broni: R zmienia rękę, PPM przywraca ostrze
 i blok, rzut przywraca ostrze, 1/2/3 wybiera broń, moce działają niezależnie.
 `hold blade|gun` ustawia rękę natychmiast. Pozostałe komendy walki:
-`god`, `spawn <id> [n]` (1–50, 8 m przed graczem), `hit <dmg>`, `kill all`, `wave <n>`,
+`god`, `viewmodel <on|off>` (ręce i broń w kadrze, do zrzutów), `spawn <id> [n]` (1–50, 8 m przed graczem), `hit <dmg>`, `kill all`, `wave <n>`,
 `status <id> [s]`, `hurt <n>`, `tp <x> <z> [yawDeg] [pitchDeg] [floorY]`,
 `look <yawDeg> [pitchDeg]`, `execute ready`, `weaken <procent>`, `hazard list`,
 `hazard detonate <id>`, `implant <id>`, `talent <id>|reset`, `boss phase <n>`,

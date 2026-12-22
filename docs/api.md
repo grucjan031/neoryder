@@ -1733,6 +1733,10 @@ Komendy konsoli debug (`window.__neoryder.command`, zadania F3-07, F3-09, F3-11)
 
 ### RoomScene (F3-04)
 
+Drzwi: `new DoorView(id, position, size, look: DoorLook, outward)` (`src/render/doorView.ts`),
+`setOpen(open, instant?)`, `isOpen`, `update(dt)` w `render`, `dispose()`. Widok nie ma kolizji;
+kolizję drzwi trzyma `RoomScene`. `DoorLook` to pole `doorLook` pokoju (`dressingSchema.ts`).
+
 `src/scenes/roomScene.ts`: `new RoomScene(room: RoomDefinition, run: RunState,
 waves: WavesDefinition, options?: RoomSceneOptions)` implementuje `Scene`.
 Bieżący węzeł pochodzi z `run.currentNodeId` i `run.map`, ekwipunek z `run.loadoutId`.

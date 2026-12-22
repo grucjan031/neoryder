@@ -1,3 +1,4 @@
+import { DOOR_LOOKS } from './doorLooks.mjs';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 
@@ -232,6 +233,7 @@ export function createArena({
     },
     toRoom(strict = false) {
       const out = structuredClone(room);
+      if (DOOR_LOOKS[out.id]) out.doorLook ??= DOOR_LOOKS[out.id];
       if (ignores.length) {
         const near = (item, at) =>
           item.model === at.model &&

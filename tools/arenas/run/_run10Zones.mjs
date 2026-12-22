@@ -308,7 +308,7 @@ export function h1(c) {
   must(c, 'ab_forklift_wreck', 6, 22.5, { turn: 3 });
 
   // Gruz przy wybitej bramie (X = −12) i osłony.
-  must(c, 'ab_debris_pile', -12, 39.55, { y: 1.2 });
+  must(c, 'ab_debris_pile', -12, 39.5, { y: 1.2 });
   must(c, 'ab_roof_sheet_fallen', -16.5, 34.5);
   must(c, 'ab_roof_sheet_fallen', -12.3, 24.5, { turn: 1 });
   must(c, 'ab_debris_pile', -12.5, 26.8, { turn: 1 });
@@ -338,16 +338,16 @@ export function h1(c) {
     put(c, 'city_dumpster', x, z, { turn: t });
   // Palety rozjechane na dokach.
   for (const [x, z] of [
-    [-19, 40],
-    [-24.5, 40.2],
-    [-14.6, 40],
-    [13.5, 40],
-    [19.5, 40.1],
-    [24, 40],
+    [-17.6, 40.85],
+    [-20.4, 40.85],
+    [-15.35, 40.85],
+    [15.35, 40.85],
+    [17.6, 40.85],
+    [20.4, 40.85],
   ])
     put(c, 'ab_crate_broken', x, z, { y: 1.2, turn: Math.floor(c.rnd() * 4) });
-  put(c, 'city_crates', -26.5, 40, { y: 1.2 });
-  put(c, 'city_crates', 27, 40.4, { y: 1.2 });
+  put(c, 'city_crates', -27.6, 40.85, { y: 1.2 });
+  put(c, 'city_crates', 27.6, 40.85, { y: 1.2 });
   scatterFlat(c, R(-27, 27, 19, 39), 'ab_cardboard_scatter', 14);
   scatterFlat(c, dockW, 'ab_cardboard_scatter', 3, 1.2);
   scatterFlat(c, dockE, 'ab_cardboard_scatter', 3, 1.2);

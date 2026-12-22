@@ -435,7 +435,7 @@ function market(k) {
       0,
     );
   }
-  put(k, 'bw_targ_neon_totem', -13.2, 0, 1, Q);
+  put(k, 'bw_targ_neon_totem', -13.2, 0, 1.95, Q);
   put(k, 'bw_targ_neon_totem', 13.2, 0, 1, -Q);
   // Szyldy: tablica na słupkach nad stoiskiem, neon tuż przed nią (lico zwrócone do alei).
   const sign = (x, zWall, front, tex, w, h, c, flicker, y = 3.25) => {
@@ -899,7 +899,7 @@ function beds(k) {
   put(k, 'brk_footlocker', 17.2, 0, 13.4, 0.1);
   put(k, 'brk_laundry_cart', 25.2, 0, 14.2, 0.3);
   against(k, 'beds', 'w', 20.4, 'mall_clothes_rack');
-  put(k, 'blk_floor_lamp', 19.4, 0, 13.4, 0);
+  put(k, 'blk_floor_lamp', 19.4, 0, 13.9, 0);
   put(k, 'mall_trash_bin', 27.3, 0, 21.45, 0);
   k.deco('blk_bags', 24.4, 0, 18.2, 0.5);
   wallDecal(k, 'beds', 'w', 14.7, 1.8, 'blm_tag_a', 2.6, 1.3);
@@ -924,7 +924,9 @@ function tunnel(k) {
   k.deco('ab_cardboard_scatter', 10, 0, 14, 1.2);
   for (const z of [11.6, 21.4])
     box(k, 9, LOW_H - 0.3, z, 10, 0.25, 0.25, 'rust', still);
-  box(k, 13.5, 0.6, 16, 0.5, 0.5, 11.6, 'rust', still);
+  // Rura kończy się przy przejściu do koczowiska (z 16–18): wcześniej zagradzała je w poprzek.
+  box(k, 13.5, 0.6, 12.9, 0.5, 0.5, 5.4, 'rust', still);
+  box(k, 13.5, 0.6, 20.1, 0.5, 0.5, 3.4, 'rust', still);
   put(k, 'city_dumpster', 5.4, 0, 12.4, Q);
   put(k, 'ab_burn_barrel', 11, 0, 19.4, 0);
   k.fx('fire', 11, 1, 19.4, 0.5);

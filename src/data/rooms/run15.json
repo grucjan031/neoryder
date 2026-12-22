@@ -6005,6 +6005,7 @@
       }
     }
   },
+  "doorLook": "shutter",
   "doors": [
     {
       "id": "entry",

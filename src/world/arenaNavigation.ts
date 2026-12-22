@@ -29,7 +29,7 @@ export class ArenaNavigation {
     if (!config) throw new Error('Nawigacja wymaga danych areny.');
     this.cell = config.navigationCellM;
     if (room.blocks.some((b) => b.walkable)) {
-      this.surface = new ArenaSurfaceNavigation(room);
+      this.surface = new ArenaSurfaceNavigation(room, settings);
       return;
     }
     const floors = room.blocks.filter(

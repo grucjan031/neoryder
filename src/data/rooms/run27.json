@@ -24006,6 +24006,7 @@
       }
     }
   },
+  "doorLook": "wood",
   "doors": [
     {
       "id": "entry",

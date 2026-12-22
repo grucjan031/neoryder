@@ -437,9 +437,9 @@ function buildRoomR6(k, p) {
   p.prop('fus_steam_turbine_generator', 31.2, 15.2, Y_L0, 0);
 
   // 3 pionowe Wymienniki Ciepła Obiegu Pierwotnego `fus_heat_exchanger_tower` (2.4 × 4.6 × 2.4 m) przy ścianie E.
-  p.prop('fus_heat_exchanger_tower', 35.8, 1.5, Y_L0, -1);
-  p.prop('fus_heat_exchanger_tower', 35.8, 9.0, Y_L0, -1);
-  p.prop('fus_heat_exchanger_tower', 35.8, 16.5, Y_L0, -1);
+  p.prop('fus_heat_exchanger_tower', 36.1, 1.5, Y_L0, -1);
+  p.prop('fus_heat_exchanger_tower', 36.1, 9.0, Y_L0, -1);
+  p.prop('fus_heat_exchanger_tower', 36.1, 16.5, Y_L0, -1);
 
   // Bogata aparatura energetyczna, kriopompy, bank kondensatorów, agregat, konsole i palety wypełniające Halę Turbin
   // (w tym zachodni i południowo-zachodni kadr 07-corner-se wokół spawnu #9 (26, 0, 15)!):

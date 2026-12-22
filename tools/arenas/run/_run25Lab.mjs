@@ -310,7 +310,7 @@ function genetics(k) {
   against(k, 'genetics', 's', 26, 'bw_sample_fridge');
   put(k, 'brc_tank_empty', 18, 0, 6, 0);
   put(k, 'brc_plant_low_b', 26.4, 0, -3.6, 0.4);
-  put(k, 'brc_sample_rack_b', 26.6, 0, 6.4, -Q);
+  put(k, 'brc_sample_rack_b', 27.5, 0, 6.85, -Q);
   put(k, 'bw_med_cart', 18.4, 0, -3.4, 0.6);
   wallDecal(k, 'genetics', 'e', -0.6, 1.6, 'bio_project_eden', 0.6, 0.8);
   strip(k, 22, 4, H);
@@ -321,7 +321,7 @@ function genetics(k) {
 function greenhouse(k) {
   // Szklarnia: rośliny nietypowych kształtów rozsadzają donice, pnącza i korzenie wchodzą na białe ściany.
   for (const [m, x, z, yaw] of [
-    ['bio_banana', -24, -16, 0.4], ['bio_palm_low', -9, -16.4, 1.2], ['bio_bamboo', -26.4, -8.6, 0], ['bio_bush_blue', -14, -8.6, 0.6],
+    ['bio_banana', -24, -16, 0.4], ['bio_palm_low', -9, -16.55, 1.2], ['bio_bamboo', -26.4, -8.6, 0], ['bio_bush_blue', -14, -8.6, 0.6],
   ]) put(k, m, x, 0, z, yaw);
   for (const [m, x, z] of [
     ['brc_plant_tall', -19, -12], ['brc_plant_tall_b', -12.6, -14.6], ['brc_plant_low', -22.6, -9], ['brc_plant_low_b', -6.6, -9.4], ['brc_plant_tall', -16, -17.8],
@@ -337,7 +337,7 @@ function greenhouse(k) {
   }
   // Pnącza i grzyby na ścianach.
   for (const [side, along, m] of [
-    ['n', -26, 'brc_vine_wall_tall'], ['n', -21.2, 'brc_fungus_wall'], ['n', -11.6, 'brc_vine_wall_tall'], ['n', -8, 'brc_fungus_wall'], ['n', -5.6, 'brc_vine_wall_tall'],
+    ['n', -26, 'brc_vine_wall_tall'], ['n', -21.2, 'brc_fungus_wall'], ['n', -11.6, 'brc_vine_wall_tall'], ['n', -8.6, 'brc_fungus_wall'], ['n', -5.6, 'brc_vine_wall_tall'],
     ['w', -17.2, 'brc_vine_wall_tall'], ['w', -10.4, 'brc_vine_wall_tall'],
     ['s', -26.2, 'brc_vine_wall_tall'], ['s', -17.6, 'brc_vine_wall_tall'], ['s', -9.8, 'brc_fungus_wall'], ['s', -15.6, 'brc_fungus_wall'],
   ]) wallDeco(k, 'greenhouse', side, along, m);

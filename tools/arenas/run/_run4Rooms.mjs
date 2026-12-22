@@ -44,20 +44,20 @@ function buildRoomR1(k, p) {
     walkable: false,
   });
   p.prop('lab_locker_bench', -5.6, 25.4, Y_L0, 0);
-  p.prop('off_lounge_sofa', -5.6, 23.7, Y_L0, 0);
-  p.prop('off_lounge_sofa', -5.6, 27.1, Y_L0, 2);
+  p.prop('off_lounge_sofa', -5.6, 23.4, Y_L0, 0);
+  p.prop('off_lounge_sofa', -5.6, 27.4, Y_L0, 2);
   p.prop('off_lounge_sofa', -8.2, 25.4, Y_L0, 1);
   p.prop('off_office_planter', -2.8, 25.4, Y_L0, 1);
-  p.prop('off_office_planter', -8.0, 28.8, Y_L0, 0);
-  p.prop('off_office_planter', -4.2, 28.8, Y_L0, 0);
+  p.prop('off_office_planter', -8.0, 29.3, Y_L0, 0);
+  p.prop('off_office_planter', -4.2, 29.35, Y_L0, 0);
 
   // Strefa Wschodnia (X = +5.4, Z = 26.8 — z wolnym pasem >= 2.3 m do bramy R3 na Z ∈ [22, 26])
   box(k, 5.6, Y_L0 - 0.014, 26.8, 5.4, 0.04, 4.8, MAT_CARPET, {
     walkable: false,
   });
   p.prop('lab_locker_bench', 5.4, 26.8, Y_L0, 0);
-  p.prop('off_lounge_sofa', 5.4, 25.1, Y_L0, 0);
-  p.prop('off_lounge_sofa', 5.4, 28.5, Y_L0, 2);
+  p.prop('off_lounge_sofa', 5.4, 24.85, Y_L0, 0);
+  p.prop('off_lounge_sofa', 5.4, 28.75, Y_L0, 2);
   p.prop('off_lounge_sofa', 8.0, 27.3, Y_L0, -1);
   p.prop('off_office_planter', 2.8, 24.7, Y_L0, -1);
   p.prop('off_office_planter', 2.8, 28.55, Y_L0, -1);
@@ -72,9 +72,9 @@ function buildRoomR1(k, p) {
     p.prop('off_lounge_sofa', sx * 5.8, 18.8, Y_L0, 2);
     p.prop('mall_bench', sx * 3.4, 17.2, Y_L0, 1);
   }
-  p.prop('off_lounge_sofa', 8.2, 17.2, Y_L0, -1);
-  p.prop('off_office_planter', -8.4, 15.8, Y_L0, 1);
-  p.prop('off_office_planter', 8.4, 19.8, Y_L0, -1);
+  p.prop('off_lounge_sofa', 7.95, 17.2, Y_L0, -1);
+  p.prop('off_office_planter', -9.3, 15.0, Y_L0, 1);
+  p.prop('off_office_planter', 9.3, 19.8, Y_L0, -1);
 
   // Dwie monumentalne Lady Recepcyjne + Ścianki Reprezentacyjne z Logo Kurogane Arms za recepcją (Z = 11.0).
   // Środkowy prześwit X ∈ [-1.55, +1.55] (>= 3.1 m) zostawia czystą oś widoku 01-spawn na Atrium i windę!
