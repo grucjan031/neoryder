@@ -3943,19 +3943,6 @@
       "mat_neon_green"
     ]
   },
-  "gol_chamber": {
-    "min": [-5.31, 0, -5.31],
-    "max": [5.31, 12, 5.7147],
-    "materials": [
-      "mat_glass_clear",
-      "mat_gol_amber",
-      "mat_gol_dark",
-      "mat_gol_shell",
-      "mat_gol_steel",
-      "mat_neon_amber",
-      "mat_neon_green"
-    ]
-  },
   "gol_debris_a": {
     "min": [-3.3555, 0.0125, -3.222],
     "max": [3.7613, 0.1807, 3.2937],
@@ -14675,6 +14662,185 @@
       "mat_snow",
       "mat_trim",
       "mat_wood"
+    ]
+  },
+  "gol_alcove": {
+    "min": [-3.12, 0, 0],
+    "max": [3.12, 9.1, 1.3721],
+    "materials": [
+      "mat_gol_amber",
+      "mat_gol_dark",
+      "mat_gol_fluid",
+      "mat_gol_shell",
+      "mat_gol_steel",
+      "mat_light_panel",
+      "mat_neon_amber",
+      "mat_neon_green"
+    ]
+  },
+  "gol_unit_vent": {
+    "min": [-3, 0, 0],
+    "max": [3, 4.6, 0.6923],
+    "materials": [
+      "mat_gol_amber",
+      "mat_gol_dark",
+      "mat_gol_shell",
+      "mat_gol_steel",
+      "mat_neon_green"
+    ]
+  },
+  "gol_unit_pumps": {
+    "min": [-3, -0.042, 0],
+    "max": [3, 4.6, 1.01],
+    "materials": [
+      "mat_gol_amber",
+      "mat_gol_dark",
+      "mat_gol_fluid",
+      "mat_gol_pad",
+      "mat_gol_shell",
+      "mat_gol_steel",
+      "mat_neon_amber",
+      "mat_neon_green"
+    ]
+  },
+  "gol_lodge": {
+    "min": [-5.6, -0.5, 0],
+    "max": [5.6, 3.38, 1.13],
+    "materials": [
+      "mat_glass_clear",
+      "mat_gol_amber",
+      "mat_gol_dark",
+      "mat_gol_shell",
+      "mat_gol_steel",
+      "mat_light_panel"
+    ]
+  },
+  "gol_ceiling": {
+    "min": [-7.5, -2.3228, -4.5],
+    "max": [7.5, 0, 4.5],
+    "materials": [
+      "mat_gol_amber",
+      "mat_gol_dark",
+      "mat_gol_fluid",
+      "mat_gol_shell",
+      "mat_gol_steel"
+    ]
+  },
+  "gol_channel": {
+    "min": [-2, 0, -0.425],
+    "max": [2, 0.03, 0.425],
+    "materials": [
+      "mat_gol_amber",
+      "mat_gol_dark",
+      "mat_gol_fluid",
+      "mat_neon_green"
+    ]
+  },
+  "gol_trunk": {
+    "min": [-3.0028, -0.0003, -0.56],
+    "max": [3.0033, 0.22, 0.56],
+    "materials": [
+      "mat_gol_amber",
+      "mat_gol_dark",
+      "mat_gol_fluid",
+      "mat_gol_steel"
+    ]
+  },
+  "gol_cell": {
+    "min": [-1.8668, 0.002, 0],
+    "max": [1.8026, 2.9, 3.04],
+    "materials": [
+      "mat_gol_dark",
+      "mat_gol_fluid",
+      "mat_gol_pad",
+      "mat_gol_steel"
+    ]
+  },
+  "gol_burst_a": {
+    "min": [-3.568, 0.004, -3.6522],
+    "max": [3.2745, 0.3225, 3.4015],
+    "materials": ["mat_gol_fluid", "mat_gol_pad", "mat_gol_shell"]
+  },
+  "gol_burst_b": {
+    "min": [-1.5451, 0.004, -2.2392],
+    "max": [2.3948, 0.387, 2.0443],
+    "materials": ["mat_gol_fluid", "mat_gol_pad", "mat_gol_shell"]
+  },
+  "gol_underdeck": {
+    "min": [-5, -0.362, -3],
+    "max": [5, 0, 3],
+    "materials": [
+      "mat_gol_amber",
+      "mat_gol_dark",
+      "mat_gol_fluid",
+      "mat_gol_steel"
+    ]
+  },
+  "gol_stair_side": {
+    "min": [0.7, -0.0567, 0],
+    "max": [8.4, 4.42, 0.22],
+    "materials": [
+      "mat_gol_amber",
+      "mat_gol_dark",
+      "mat_gol_shell",
+      "mat_gol_steel",
+      "mat_neon_green"
+    ]
+  },
+  "gol_stair_side_b": {
+    "min": [0.7, -0.0567, -0.22],
+    "max": [8.4, 4.42, 0],
+    "materials": [
+      "mat_gol_amber",
+      "mat_gol_dark",
+      "mat_gol_shell",
+      "mat_gol_steel",
+      "mat_neon_green"
+    ]
+  },
+  "gol_cradle": {
+    "min": [-2.1, 0, -1.1],
+    "max": [2.1, 5.2, 1.1],
+    "materials": [
+      "mat_gol_amber",
+      "mat_gol_dark",
+      "mat_gol_fluid",
+      "mat_gol_pad",
+      "mat_gol_shell",
+      "mat_gol_steel",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_green",
+      "mat_rubber"
+    ]
+  },
+  "gol_door_torn": {
+    "min": [-2.3, 0, -1.7],
+    "max": [2.3, 0.9, 1.7],
+    "materials": [
+      "mat_gol_amber",
+      "mat_gol_dark",
+      "mat_gol_shell",
+      "mat_gol_steel",
+      "mat_hazard",
+      "mat_metal",
+      "mat_rubber"
+    ]
+  },
+  "gol_zero": {
+    "min": [-6.07, 0, -5.3063],
+    "max": [6.07, 12, 5.3063],
+    "materials": [
+      "mat_glass_clear",
+      "mat_gol_amber",
+      "mat_gol_dark",
+      "mat_gol_pad",
+      "mat_gol_shell",
+      "mat_gol_steel",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_green",
+      "mat_rubber"
     ]
   }
 }

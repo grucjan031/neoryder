@@ -6200,5 +6200,35 @@
     "subject": "Hand-painted naive panorama on several sheets of old cardboard taped together with visible tape strips, landscape 16:9, as if painted by a retired tram driver together with two children: the view from a train driver's cab over a sunny seaside railway, two rails running straight into the distance along a beach, a deep blue sea with small sailing boats, a huge amber sun, tiny striped beach tents, a lighthouse, a cat sitting on a signal post, a child's oversized seagull, uneven brush strokes, one corner of cardboard peeling. Flat comic cel shading with bold dark outlines, palette warm amber, cream, bottle green, navy and royal blue, a little violet. No red, no cyan, no turquoise, no magenta, no pink, no text, no letters, no frame.",
     "prompt": "Hand-painted naive panorama on several sheets of old cardboard taped together with visible tape strips, landscape 16:9, as if painted by a retired tram driver together with two children: the view from a train driver's cab over a sunny seaside railway, two rails running straight into the distance along a beach, a deep blue sea with small sailing boats, a huge amber sun, tiny striped beach tents, a lighthouse, a cat sitting on a signal post, a child's oversized seagull, uneven brush strokes, one corner of cardboard peeling. Flat comic cel shading with bold dark outlines, palette warm amber, cream, bottle green, navy and royal blue, a little violet. No red, no cyan, no turquoise, no magenta, no pink, no text, no letters, no frame.",
     "set": "hideout7"
+  },
+  {
+    "id": "gol_footprint",
+    "category": "decals",
+    "width": 512,
+    "height": 512,
+    "description": "Ślad stopy GOLIATA w płynie odżywczym.",
+    "subject": "Ślad stopy GOLIATA w płynie odżywczym.",
+    "prompt": "Proceduralnie: tools/textures/gol.py",
+    "set": "gol"
+  },
+  {
+    "id": "gol_spill",
+    "category": "decals",
+    "width": 1024,
+    "height": 1024,
+    "description": "Rozlany płyn odżywczy przy Komorze Zero.",
+    "subject": "Rozlany płyn odżywczy przy Komorze Zero.",
+    "prompt": "Proceduralnie: tools/textures/gol.py",
+    "set": "gol"
+  },
+  {
+    "id": "gol_claws",
+    "category": "decals",
+    "width": 512,
+    "height": 512,
+    "description": "Cztery wyżłobienia po pazurach.",
+    "subject": "Cztery wyżłobienia po pazurach.",
+    "prompt": "Proceduralnie: tools/textures/gol.py",
+    "set": "gol"
   }
 ]
