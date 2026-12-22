@@ -3943,19 +3943,6 @@
       "mat_neon_green"
     ]
   },
-  "gol_chamber": {
-    "min": [-5.31, 0, -5.31],
-    "max": [5.31, 12, 5.7147],
-    "materials": [
-      "mat_glass_clear",
-      "mat_gol_amber",
-      "mat_gol_dark",
-      "mat_gol_shell",
-      "mat_gol_steel",
-      "mat_neon_amber",
-      "mat_neon_green"
-    ]
-  },
   "gol_debris_a": {
     "min": [-3.3555, 0.0125, -3.222],
     "max": [3.7613, 0.1807, 3.2937],

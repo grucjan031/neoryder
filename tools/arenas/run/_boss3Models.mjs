@@ -229,129 +229,6 @@ const tank = (curl, scale, turn, light) => async () => {
   return k.finish();
 };
 
-/** Komora Zero: rozerwana od środka, wyrwa na południe (+Z), głowica pod stropem. */
-function chamber() {
-  const k = kit();
-  const { r, plinth } = CHAMBER;
-  k.cyl(DARK, 0, plinth / 2, 0, r + 0.7, plinth, {}, 56);
-  ring(k, AMBER, r + 0.66, 0.05, 0, plinth, 0, {}, 72);
-  k.cyl(STEEL, 0, plinth + 0.02, 0, r - 0.25, 0.04, {}, 48);
-  for (const q of [1.5, 2.6, 3.7])
-    ring(k, q === 2.6 ? GREEN : DARK, q, 0.035, 0, plinth + 0.05, 0, {}, 56);
-  const top = HALL - 2.6;
-  const at = (a, q = r) => [Math.sin(a) * q, Math.cos(a) * q];
-  const gap = (a) => Math.abs(Math.atan2(Math.sin(a), Math.cos(a)));
-  const n = 36;
-  for (let i = 0; i < n; i++) {
-    const a0 = (i / n) * TAU,
-      a1 = ((i + 1) / n) * TAU,
-      mid = (a0 + a1) / 2,
-      open = gap(mid);
-    const [x0, z0] = at(a0),
-      [x1, z1] = at(a1);
-    // Dolna obręcz z ząbkami szkła; w wyrwie wygięta i pusta.
-    if (open > 0.62) {
-      k.quad(
-        STEEL,
-        [x0, 1.05, z0],
-        [x1, 1.05, z1],
-        [x1, plinth, z1],
-        [x0, plinth, z0],
-      );
-      k.quad(
-        STEEL,
-        [x1, 1.05, z1],
-        [x0, 1.05, z0],
-        [x0, plinth, z0],
-        [x1, plinth, z1],
-      );
-      const full = open > 1.5;
-      const h = full ? top : 1.4 + hash(i, 5) * 2.2 * open;
-      const tip = full ? 0.5 : hash(i, 2);
-      const m = at(a0 + (a1 - a0) * tip);
-      if (full) {
-        shard(k, GLASS, [x0, 1.05, z0], [x1, 1.05, z1], [x1, h, z1]);
-        shard(k, GLASS, [x0, 1.05, z0], [x1, h, z1], [x0, h, z0]);
-      } else shard(k, GLASS, [x0, 1.05, z0], [x1, 1.05, z1], [m[0], h, m[1]]);
-    }
-    if (open <= 1.5) {
-      const m = at(a0 + (a1 - a0) * hash(i, 9));
-      const drop = top - 0.5 - hash(i, 4) * 2.4;
-      shard(k, GLASS, [x0, top, z0], [x1, top, z1], [m[0], drop, m[1]]);
-    }
-  }
-  for (const a of [0.75, 1.5, 2.3, Math.PI, -2.3, -1.5, -0.75]) {
-    const [x, z] = at(a, r + 0.12);
-    const bent = gap(a) < 1;
-    if (!bent)
-      k.cyl(STEEL, x, (top + plinth) / 2, z, 0.16, top - plinth, {}, 10);
-    else {
-      // Słupy przy wyrwie wygięte na zewnątrz.
-      const [bx, bz] = at(a * 0.92, r + 1.5);
-      cable(
-        k,
-        STEEL,
-        [
-          [x, plinth, z],
-          [x, 1.8, z + 0.1],
-          [bx, 3.6, bz],
-          [bx * 1.1, 4.5, bz + 0.9],
-        ],
-        0.15,
-      );
-      cable(
-        k,
-        STEEL,
-        [
-          [x, top, z],
-          [x, top - 1.6, z + 0.1],
-          [x * 1.1, top - 2.7, z + 0.9],
-        ],
-        0.15,
-      );
-    }
-  }
-  for (const y of [3.4, 6.2])
-    k.add(STEEL, new TorusGeometry(r + 0.05, 0.09, 8, 40, TAU - 3), {
-      rx: Q,
-      ry: Math.PI + (TAU - 3) / 2 - Q + Math.PI,
-      y,
-    });
-  // Głowica od szkła do stropu.
-  k.cyl(DARK, 0, top + 0.2, 0, r + 0.35, 0.4, {}, 56);
-  ring(k, WARM, r + 0.37, 0.06, 0, top + 0.2, 0, {}, 72);
-  k.cyl(STEEL, 0, top + 0.95, 0, r - 0.7, 1.1, {}, 56, r + 0.2);
-  k.cyl(SHELL, 0, (top + 1.5 + HALL) / 2, 0, r - 1.3, HALL - top - 1.5, {}, 48);
-  for (let i = 0; i < 9; i++) {
-    const a = (i / 9) * TAU + 0.2,
-      [x, z] = at(a, 1 + hash(i) * 2.2),
-      len = 2 + hash(i, 6) * 3.4;
-    cable(
-      k,
-      i % 3 ? DARK : AMBER,
-      [
-        [x, top, z],
-        [x * 1.05, top - len * 0.5, z + 0.1],
-        [x * 1.2 + 0.2, top - len * 0.85, z + 0.35],
-        [x * 1.1 + 0.5, top - len, z + 0.2],
-      ],
-      0.06 + hash(i, 3) * 0.05,
-    );
-  }
-  // Uprząż, z której się wyrwał: pierścień i pęknięte łańcuchy.
-  ring(k, STEEL, 1.3, 0.12, 0, top - 1.1, 0);
-  for (const s of [-1, 1]) {
-    rod(k, STEEL, [s * 1.3, top - 1.1, 0], [s * 1.6, top, 0], 0.06);
-    for (let i = 0; i < 9; i++)
-      k.add(STEEL, new TorusGeometry(0.13, 0.035, 6, 12), {
-        ry: i % 2 ? Q : 0,
-        x: s * 1.3,
-        y: top - 1.35 - i * 0.2,
-      });
-  }
-  return k.finish();
-}
-
 /** Odłamki szkła na posadzce. */
 const debris = (seed, count, spread) => () => {
   const k = kit();
@@ -726,7 +603,6 @@ const MODELS = {
   gol_tank_a: tank(1, 0.78, 0.25, GREEN),
   gol_tank_b: tank(0.55, 0.86, -0.2, GREEN),
   gol_tank_c: tank(1.25, 0.62, 0.6, WARM),
-  gol_chamber: chamber,
   gol_debris_a: debris(3, 34, 3.4),
   gol_debris_b: debris(11, 16, 1.8),
   gol_surgeon: surgeon,

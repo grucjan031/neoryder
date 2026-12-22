@@ -10,21 +10,33 @@ Zrzuty do oceny: `node tools/screens/boss3Shots.mjs [katalog] [filtr]`.
 
 Hala 60 × 52 m, strop 12 m, wejście od południa (+Z).
 
-- **Północ:** Komora Zero, rozerwana od środka; można do niej wejść po rampie. Obok serwerownia
-  i trzy cele wcześniejszych obiektów.
-- **Boki:** osiem zbiorników z uśpionymi klonami (ta sama bryła co boss, rzadsza siatka).
+- **Północ:** Komora Zero (`gol_zero`), rozerwana od środka i świecąca na zielono: punkt centralny
+  widoczny od wejścia. Można do niej wejść po rampie. Przed nią leżą wyrwane wrota
+  (`gol_door_torn`, niska osłona), grube odłamki i rozlany płyn; ślady stóp prowadzą na krąg prób.
+  Obok serwerownia (błękit) i trzy cele z pryczami i łańcuchami (bursztyn). Nad nimi loże
+  inwestorów z sylwetkami za szybą.
+- **Boki:** osiem zbiorników z uśpionymi klonami (ta sama bryła co boss, rzadsza siatka)
+  w podświetlonych niszach z instalacją. Kanały odżywki w posadzce biegną od nich do komory.
 - **Środek:** krąg pola prób pod robotem chirurgicznym, sześć żelbetowych filarów 2,4 m. Filar
   zatrzymuje szarżę i ogłusza bossa.
 - **Południe:** pomost na 4,6 m z dwoma biegami schodów i sterownią; pod nim sala zabiegowa
-  i analityka. GOLIAT mieści się pod pomostem.
+  (ciepłe światło) i analityka (błękit). GOLIAT mieści się pod pomostem. Przy zachodnich schodach
+  stoi uprząż transportowa olbrzyma (`gol_cradle`).
 - Dziewięcioro naukowców (`scientist`) reaguje jak inni cywile i ucieka do `hideSpots`.
 
 Pokój nie ma fal: kończy go śmierć bossa. Żołnierze to obstawa z początku walki i wezwania.
-Silnik świeci ośmioma najbliższymi lampami, dlatego jest ich mało i mają duży zasięg.
+
+**Światło:** ciemna hala (hemisfera 2,0, klucz 0,55) i osobne barwy stref. Silnik świeci ośmioma
+lampami, więc komora i krąg mają `priority`, a lampy pod pomostem `visibleFrom`.
 
 ## Modele i tekstury
+
+Oprawa hali (nisze, moduły ścian i stropu, loże, kanały, cele, odłamki):
+`node tools/arenas/run/_boss3Detail.mjs [model…]`. Komora, wrota i uprząż (Blender, model Codex astra):
+`"D:/Blender/blender.exe" -b --factory-startup --python-exit-code 1 --python tools/blender/sets/gol_zero.py`,
+potem `python tools/levels/mergeModelBounds.py gol_`.
 
 Modele `gol_*`: `node tools/arenas/run/_boss3Models.mjs [model…]`. Klony powstają z
 `tools/models/goliatLow.glb` (`python tools/models/goliat.py 0.13 tools/models/goliatLow.glb`).
 Tekstury `gol_*`: `python tools/textures/gol.py` (posadzka, skóra, ściana i beton z Codexa, reszta
-obrazów z ComfyUI skryptem `comfyGol.py`, szyldy i godło proceduralnie).
+obrazów z ComfyUI skryptem `comfyGol.py`, szyldy, godło, ślady stóp, płyn i pazury proceduralnie).

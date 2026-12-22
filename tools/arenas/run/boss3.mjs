@@ -206,7 +206,7 @@ function chamber(k, placer) {
   k.deco('gol_burst_b', 1.2, plinth, z + 1, 1);
   // Zielona komora to jedyne bardzo jasne miejsce północy: prowadzi wzrok od wejścia.
   k.light(0, 4.4, z + 0.6, COLOR.green, 120, 20, { priority: 14 });
-  k.light(0, 8.6, z + 7.4, COLOR.amber, 34, 11, {
+  k.light(0, 7.6, z + 7.4, COLOR.amber, 20, 10, {
     flicker: { pattern: 'fail' },
   });
   // Płyn i ślady stóp prowadzą od wyrwy na krąg prób.
@@ -338,6 +338,8 @@ function north(k, placer) {
     const x = 18.5 + i * 4.3;
     k.deco('gol_cage', x, 0, front);
     k.deco('gol_cell', x, 0, back);
+    // Cela jest zamknięta; bryła zatrzymuje pociski lecące między wygiętymi prętami.
+    box(k, x, 1.45, back + 1.5, 3.7, 2.9, 3, 'metal', hidden);
     box(k, x, 2.15, front, 4, 4.3, 0.3, 'metal', hidden);
     box(
       k,

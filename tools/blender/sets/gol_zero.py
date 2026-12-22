@@ -229,8 +229,9 @@ def door(r):
         for cx,cz in ((-.86,.12),(.85,-.13)):
             bumps += .22*exp(-((x-cx)/.58)**4-((z-cz)/.48)**4)
             for j in range(4):
-                bumps += .15*exp(-((x-(cx-.33+j*.22))/.125)**2-((z-(cz+.27))/.17)**2)
-            bumps += .10*exp(-((x-(cx+.45))/.19)**2-((z-(cz-.10))/.25)**2)
+                bumps += .17*exp(-((x-(cx-.39+j*.26))/.095)**2-((z-(cz+.27))/.17)**2)
+            thumb = cx + (.45 if cx<0 else -.45)
+            bumps += .14*exp(-((x-thumb)/.19)**2-((z-(cz-.10))/.25)**2)
         return bend+bumps
     verts = []
     for layer in (0,1):
@@ -242,7 +243,10 @@ def door(r):
                 xx = x*(1-.055*(abs(z)/1.5)**12)
                 zz = z
                 if j == 0:
-                    zz += .055*(1+sin(i*2.7)) + (.13 if i%7==0 else 0)
+                    tears = (.02,.08,.20,.03,.12,.02,.28,.16,.03,.15,.02,.09,.22,.02,.08)
+                    t = i/nx*(len(tears)-1)
+                    k = min(int(t),len(tears)-2)
+                    zz += tears[k]+(tears[k+1]-tears[k])*(t-k)
                 if i == nx:
                     xx -= .045*(1+sin(j*3.1))
                 yy = height(xx,zz)+.19*layer
@@ -258,7 +262,7 @@ def door(r):
     boundary += [nz*stride+i for i in range(nx-1,-1,-1)]+[j*stride for j in range(nz-1,0,-1)]
     for a,b in zip(boundary,boundary[1:]+boundary[:1]):
         faces.append((a,b,b+layer_size,a+layer_size))
-    surface(r,"wybita_plyta",verts,faces,SHELL)
+    plate = surface(r,"wybita_plyta",verts,faces,SHELL)
     # Krawędziowe ramy śledzą tę samą deformację, oparte na płycie.
     for s in (-1,1):
         wire(r,[(s*2.08,height(s*2.08,z)+.10,z) for z in (-1.25,-.6,0,.6,1.25)],.10,STEEL,8)
@@ -277,6 +281,15 @@ def door(r):
         prism(r,"pas_ostrzegawczy",[(x-.14,z-.10),(x+.07,z-.10),
               (x+.18,z+.10),(x-.03,z+.10)],"y",h,h+.014,HAZARD if i%2==0 else DARK)
     for s,cx,cz in ((-1,-.86,.12),(1,.85,-.13)):
+        for k in range(3):
+            x = cx-.26+k*.26
+            points = []
+            for j in range(14):
+                z = cz+.12+j*.27/13
+                hit, pos, _, _ = plate.ray_cast(ba._city_point((x,2,z)),ba._city_point((0,-1,0)))
+                assert hit
+                points.append((pos.x,pos.z+.004,-pos.y))
+            wire(r,points,.009,STEEL,3)
         for k in range(3):
             pts = []
             for j in range(4):

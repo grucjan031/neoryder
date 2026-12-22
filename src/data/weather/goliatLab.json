@@ -20,7 +20,7 @@
     "gustPeriodS": 7
   },
   "fog": {
-    "color": "#0e1a1a",
+    "color": "#101a14",
     "density": 0.007,
     "heightM": 9,
     "strength": 0.42,
