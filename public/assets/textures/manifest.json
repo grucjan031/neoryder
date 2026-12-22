@@ -6708,5 +6708,35 @@
     "dominantColor": "#060b26",
     "description": "Gobelin Kręgu Echa",
     "bytes": 1617316
+  },
+  {
+    "id": "run27_peel_a",
+    "category": "decals",
+    "path": "decals/run27_peel_a.webp",
+    "width": 512,
+    "height": 512,
+    "dominantColor": "#584e47",
+    "description": "Ubytek tapety: okopcony tynk, listwy i rozdarty papier",
+    "bytes": 160670
+  },
+  {
+    "id": "run27_peel_b",
+    "category": "decals",
+    "path": "decals/run27_peel_b.webp",
+    "width": 512,
+    "height": 512,
+    "dominantColor": "#594f47",
+    "description": "Ubytek tapety: okopcony tynk, listwy i rozdarty papier",
+    "bytes": 189036
+  },
+  {
+    "id": "run27_peel_c",
+    "category": "decals",
+    "path": "decals/run27_peel_c.webp",
+    "width": 512,
+    "height": 512,
+    "dominantColor": "#635851",
+    "description": "Ubytek tapety: okopcony tynk, listwy i rozdarty papier",
+    "bytes": 130680
   }
 ]

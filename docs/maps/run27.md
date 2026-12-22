@@ -37,3 +37,11 @@ Manifest (`ech_manifesto`), plan przejęcia świata z budżetem (`ech_world_plan
 
 ## Ocena i słabe miejsca
 Ocena własna po rundzie 2: 8,5/10. Słabsze: łaty desek w korytarzach z bliska wyglądają kanciasto (czarny kontur na prymitywach); dużo bloków (≈1280) — `drawBudget` w `map:qa` tylko jako info, porównywalnie z run26.
+
+## Przebudowa, grudzień 2026
+
+- Błąd wyglądu: „odpadnięta tapeta” była gładkim prostokątem i wyglądała jak pusta tablica; teraz postrzępione ubytki z tynkiem i listwami (`run27_peel_*`, proceduralne).
+- Dzwon Echa nad sceną (własny model), gobeliny Kręgu na bokach sanktuarium.
+- Mechanizmy: zrzut dzwonu (dwie dźwignie na portalu), Kamień rażący cały krąg, światła sali, fundusz sekty w ukrytej komorze.
+- Ocena: bezsensy 1,8; detal 1,8; nastrój 1,9; czytelność 1,6; charakter 1,9.
+- Do poprawy: 12 punktów bez trasy wroga (za kasą foyer, między fotelami); archiwum i korytarze są ciemne.

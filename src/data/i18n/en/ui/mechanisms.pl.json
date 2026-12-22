@@ -23,9 +23,12 @@
     "lakePump": "Electrify the lake",
     "mist": "Open the cooling mist",
     "nightOn": "Switch to night mode",
+    "echoBell": "Cut the Echo Bell loose",
+    "echoStone": "Wake the Stone",
     "nightOff": "Switch to day mode"
   },
   "messages": {
+    "sectFund": "Echo Circle fund: 12 credits and half a pizza",
     "supply": "Stash found",
     "iskraFile": "ISKRA file: “The object only answers those who are not looking for it.”"
   }
