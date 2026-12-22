@@ -27,11 +27,14 @@
     "nightOn": "Switch to night mode",
     "nightOff": "Switch to day mode",
     "anomaly": "Overload the anomaly cage",
-    "shockFloor": "Electrify the floor"
+    "shockFloor": "Electrify the floor",
+    "echoBell": "Cut the Echo Bell loose",
+    "echoStone": "Wake the Stone"
   },
   "messages": {
     "supply": "Stash found",
     "dataCore": "Data core captured",
-    "iskraFile": "ISKRA file: “The object only answers those who are not looking for it.”"
+    "iskraFile": "ISKRA file: “The object only answers those who are not looking for it.”",
+    "sectFund": "Echo Circle fund: 12 credits and half a pizza"
   }
 }

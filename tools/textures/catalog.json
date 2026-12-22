@@ -6440,5 +6440,35 @@
     "subject": "Vertical ritual tapestry of a secret society: concentric sound-wave circles emanating from an open palm, thirteen hooded figures standing around, crescent moon, candles, woven textile look, violet, gold-amber and dark navy threads, fringe at the bottom. Flat comic cel shading with bold dark outlines, clean graphic shapes, night neon-noir mood, palette: deep navy, warm amber, cream, leaf green, violet and royal blue. No red, no cyan, no turquoise, no magenta, no pink, no text, no letters, no numbers, no logo, no frame, no border, image fills the whole canvas.",
     "prompt": "Vertical ritual tapestry of a secret society: concentric sound-wave circles emanating from an open palm, thirteen hooded figures standing around, crescent moon, candles, woven textile look, violet, gold-amber and dark navy threads, fringe at the bottom. Flat comic cel shading with bold dark outlines, clean graphic shapes, night neon-noir mood, palette: deep navy, warm amber, cream, leaf green, violet and royal blue. No red, no cyan, no turquoise, no magenta, no pink, no text, no letters, no numbers, no logo, no frame, no border, image fills the whole canvas.",
     "set": "mapyC"
+  },
+  {
+    "id": "run27_peel_a",
+    "category": "decals",
+    "width": 512,
+    "height": 512,
+    "description": "Ubytek tapety: okopcony tynk, listwy i rozdarty papier",
+    "subject": "Ubytek tapety: okopcony tynk, listwy i rozdarty papier",
+    "prompt": "Proceduralne: tools/textures/run27Peel.py",
+    "set": "mapyC"
+  },
+  {
+    "id": "run27_peel_b",
+    "category": "decals",
+    "width": 512,
+    "height": 512,
+    "description": "Ubytek tapety: okopcony tynk, listwy i rozdarty papier",
+    "subject": "Ubytek tapety: okopcony tynk, listwy i rozdarty papier",
+    "prompt": "Proceduralne: tools/textures/run27Peel.py",
+    "set": "mapyC"
+  },
+  {
+    "id": "run27_peel_c",
+    "category": "decals",
+    "width": 512,
+    "height": 512,
+    "description": "Ubytek tapety: okopcony tynk, listwy i rozdarty papier",
+    "subject": "Ubytek tapety: okopcony tynk, listwy i rozdarty papier",
+    "prompt": "Proceduralne: tools/textures/run27Peel.py",
+    "set": "mapyC"
   }
 ]

@@ -27,11 +27,14 @@
     "nightOn": "Włącz tryb nocny",
     "nightOff": "Włącz tryb dzienny",
     "anomaly": "Przeciąż klatkę anomalii",
-    "shockFloor": "Włącz podłogę porażeniową"
+    "shockFloor": "Włącz podłogę porażeniową",
+    "echoBell": "Zerwij linę Dzwonu Echa",
+    "echoStone": "Obudź Kamień"
   },
   "messages": {
     "supply": "Zapas odnaleziony",
     "dataCore": "Rdzeń danych przejęty",
-    "iskraFile": "Teczka ISKRA: „Obiekt odpowiada tylko temu, kto go nie szuka.”"
+    "iskraFile": "Teczka ISKRA: „Obiekt odpowiada tylko temu, kto go nie szuka.”",
+    "sectFund": "Fundusz Kręgu Echa: 12 kredytów i pół pizzy"
   }
 }

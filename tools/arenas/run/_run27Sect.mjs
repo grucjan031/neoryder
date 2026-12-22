@@ -1,6 +1,7 @@
 // Siedziba sekty Krąg Echa (run27): opuszczona kamienica z dawnym teatrem. Z zewnątrz ruina, okna i
 // przejścia zabite deskami; w głębi zadbane, mroczne sanktuarium Rezonantów. X na wschód, Z na południe.
 // Jedna kondygnacja (y = 0, wysokość 3,6), sala teatralna (sanktuarium) wysoka na 7,5 m ze sceną.
+import { life } from './_run27Life.mjs';
 import { existsSync, readFileSync } from 'node:fs';
 import { COLOR, R, vec } from './_runKit.mjs';
 import { box, segmentedWall } from './_run3Kit.mjs';
@@ -42,7 +43,7 @@ function resolveTex(texture) {
   const t = TEX[texture];
   if (t) return has(t[0], texture) ? [texture, t[0]] : [t[1], t[2] === 'decals' ? undefined : t[2]];
   if (FOLDER.test(texture)) return [texture, 'screens'];
-  if (/^(brk_|trm_|vlt_|pst_|poster_iskra|banner_|met_iskra|blm_|cmd_)/.test(texture) && has('posters', texture)) return [texture, 'posters'];
+  if (/^(run27_tapestry|brk_|trm_|vlt_|pst_|poster_iskra|banner_|met_iskra|blm_|cmd_)/.test(texture) && has('posters', texture)) return [texture, 'posters'];
   return [texture, undefined];
 }
 
@@ -453,7 +454,7 @@ function sanctuary(k) {
   light(k, 0, 5.0, -7.2, INDIGO, 5, 14, { priority: 2 });
   // Stołki na obwodzie kręgu (poza znakiem), front zostaje otwarty na łuk wejścia.
   const ring = 5.0, deg = PI / 180;
-  for (const [d, who] of [[70, 'a'], [-70, 'a'], [110, 'o'], [-110, 'o'], [145, 'a'], [-145, 'a'], [180, 'o']]) {
+  for (const [d, who] of [[70, 'a'], [-70, 'a'], [110, 'o'], [-110, 'o'], [145, 'a'], [-145, 'a']]) {
     const x = Math.sin(d * deg) * ring, z = -7.2 + Math.cos(d * deg) * ring;
     if (who === 'o') put(k, 'res_ottoman', x, 0, z, 0);
   }
@@ -489,7 +490,8 @@ function sanctuary(k) {
   // Długie sztandary między lożami i kinkiety z tyłu sali.
   for (const s of [-1, 1]) {
     box(k, s * 9.3, 3.6, -8.25, 0.06, 5.4, 1.5, 'fabric', still);
-    decal(k, 'ech_sigil', s * 9.26, 4.4, -8.25, 1.2, 1.2, s > 0 ? -Q : Q, 'wall', 1, true);
+    decal(k, 'run27_tapestry_echo', s * 9.26, 3.55, -8.25, 1.44, 2.56, s > 0 ? -Q : Q, 'wall', 1, true);
+    decal(k, 'ech_sigil', s * 9.26, 5.5, -8.25, 0.9, 0.9, s > 0 ? -Q : Q, 'wall', 1, true);
     k.deco('vlt_sconce', s * 9.31, 2.6, -1.6, s > 0 ? -Q : Q);
     light(k, s * 9.0, 2.6, -1.6, CANDLE, 3, 7);
   }
@@ -865,18 +867,17 @@ function lining(k, key) {
       let paper = [[a, b]];
       for (const v of wins) paper = cutOut(paper, v.a, v.b);
       for (const [p0, p1] of paper) {
-        // Płaty odpadniętej tapety: w przerwie tylko pas nad i pod ubytkiem.
-        const holes = [];
-        for (let t = p0 + 0.6; t < p1 - 1.4; t += 2.2 + rnd() * 2.5) if (rnd() < 0.55) holes.push([t, t + 0.5 + rnd() * 0.7]);
-        let cursor = p0;
-        for (const [h0, h1] of holes) {
-          facePanel(k, w, cursor, h0, 1.16, top - 0.2, 0.005, LINE - 0.005, PAPER);
-          const y0 = 1.5 + rnd() * 0.6, y1 = Math.min(top - 0.45, y0 + 0.5 + rnd() * 0.7);
-          facePanel(k, w, h0, h1, 1.16, y0, 0.005, LINE - 0.005, PAPER);
-          facePanel(k, w, h0, h1, y1, top - 0.2, 0.005, LINE - 0.005, PAPER);
-          cursor = h1;
+        // Płaty odpadniętej tapety: postrzępiony ubytek z tynkiem i listwami na ciągłej okładzinie.
+        facePanel(k, w, p0, p1, 1.16, top - 0.2, 0.005, LINE - 0.005, PAPER);
+        for (let t = p0 + 0.6; t < p1 - 1.4; t += 2.2 + rnd() * 2.5) {
+          if (rnd() >= 0.55) continue;
+          const along = t + 0.45, size = 1.25 + rnd() * 0.75, y = 1.95 + rnd() * 0.5;
+          const [x, z, yaw] = spot(key, w.side, along, 0.008);
+          const near = (q, r) => Math.hypot(q.x - x, q.z - z) < r && Math.abs(q.y - y) < 1.3;
+          if (along - size / 2 < p0 || along + size / 2 > p1) continue;
+          if (k.decals.some((q) => q.surface === 'wall' && near(q.position, size / 2 + q.size.w / 2 - 0.1))) continue;
+          decal(k, `run27_peel_${'abc'[Math.floor(rnd() * 3)]}`, x, y, z, size, size, yaw);
         }
-        facePanel(k, w, cursor, p1, 1.16, top - 0.2, 0.005, LINE - 0.005, PAPER);
       }
       for (const v of wins) {
         const [g0, g1] = [Math.max(a, v.a), Math.min(b, v.b)];
@@ -971,9 +972,10 @@ function sanctuaryArchitecture(k) {
   for (const z of [-13.6, -10.0, -4.4]) {
     box(k, 0, 6.7, z, 15, 0.08, 0.08, 'metal', still);
     for (const x of [-5, 5]) box(k, x, 7.1, z, 0.03, 0.76, 0.03, 'metal', still);
-    for (const x of [-6, -3, 0, 3, 6]) k.deco('dc_moving_head', x, 6.66, z, PI);
+    // Środkiem sztankietu nad sceną idzie lina Dzwonu Echa.
+    for (const x of [-6, -3, 0, 3, 6]) if (x || z !== -13.6) k.deco('dc_moving_head', x, 6.66, z, PI);
   }
-  light(k, 0, 6.0, -13.6, AMBER, 5, 10, { priority: 1.5 });
+  light(k, 2.4, 6.0, -13.0, AMBER, 5, 10, { priority: 1.5 });
   for (const [x, z] of [[-6, -15.5], [5.5, -2.5], [-3, -10.5]]) decal(k, 'res_drain_stain', x, HS - 0.025, z, 2.4, 1.6, rnd() * PI, 'floor', 0.5);
 }
 
@@ -997,6 +999,7 @@ export function build(k) {
   for (const key of ['wcorr', 'ecorr']) wallPatches(k, key, 2);
   sanctuaryArchitecture(k);
   ceilings(k);
+  life(k);
   for (const [x, z] of [
     [-5.4, 11.0], [-4.6, 16.2], [-8.6, 19.2], [8.6, 0.9], [-19.0, -19.0], [-19.2, -0.8], [-10.6, 9.2],
     [-10.6, 19.0], [18.6, -18.2], [12.2, 6.0], [10.6, 19.0], [8.6, -13.0], [-8.8, -13.6],

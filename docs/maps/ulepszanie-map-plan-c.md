@@ -16,11 +16,11 @@ Oceny „przed” po obejrzeniu wszystkich arkuszy obchodu (cztery kierunki z 6�
 | run22 | hala dobra; tło szare, powtarzalny pas ostrzegawczy, suwnica tylko jako dekoracja | 17 → 9 | 7,8 | 8,6 | zrzut kontenera, światła hali, para, wyładowanie ISKRA, skrzynia z zapasem | etap 2 gotowy |
 | run26 | centrum dowodzenia mocne; ostre białe plamy odbić na ścianach, puste ściany działowe | 181 → 8 | 7,8 | 8,7 | zgaszenie sali, holostół, halon w serwerowni, lasery archiwum, teczka ISKRA | etap 2 gotowy |
 | run19 | kopuła i drzewo znakomite; ciemne płyty w śluzach | 119 → 35 (przy cokole) | 8,3 | 9,0 | jezioro pod prądem, mgła chłodząca, tryb nocny, wisząca wyspa ogrodu | etap 2 gotowy |
-| run27 | gęsta i klimatyczna; pojedyncze puste ściany                                                            | 83 → 12   | 8,5   |     |                                                                                                   | do zrobienia  |
+| run27 | gęsta i klimatyczna; pojedyncze puste ściany | 83 → 12 | 8,5 | 9,0 | Dzwon Echa, Kamień, światła sali, fundusz sekty | etap 2 gotowy |
 | boss5 | szczyt we mgle piękny; pudło drzwi na zboczu                                                            | –         | 8,0   |     | –                                                                                                 | do zrobienia  |
 | boss6 | jaskinia dobra; środek areny ciemny, plamy przepaleń na ścianach                                        | –         | 8,0   |     |                                                                                                   | do zrobienia  |
 
-**Następny krok:** run27 lekko (dzwon ech_bell, gobelin run27_tapestry_echo), potem boss5, boss6 i przebieg walk z bossami.
+**Następny krok:** boss5 i boss6: przebieg faz, granice areny, teleporty, koniec walki; potem lekkie poprawki obu aren (boss6: cave_stalactite_drop, ciemny środek).
 
 ## Stan bazy elementów interaktywnych
 
@@ -95,6 +95,14 @@ Nieruszone: sterowanie mechanizmami przez wrogów (wrogowie ich nie używają).
 - Mechanizmy: jezioro pod prądem (dwie szafki), mgła chłodząca nad zachodnim kręgiem, tryb nocny, wisząca wyspa ogrodu do zrzucenia.
 - Ocena: bezsensy 1,9; detal 1,8; nastrój 1,9; czytelność 1,6; charakter 1,8.
 - Do poprawy: przy samym cokole (r ≈ 31,2 m) jest 35 punktów, do których wróg nie dochodzi środkiem ciała, tylko na wyciągnięcie ręki.
+
+### run27: 8,5 → 9,0
+
+- Błąd wyglądu: „odpadnięta tapeta” była gładkim prostokątem i wyglądała jak pusta tablica; teraz postrzępione ubytki z tynkiem i listwami (`run27_peel_*`, proceduralne).
+- Dzwon Echa nad sceną (własny model), gobeliny Kręgu na bokach sanktuarium.
+- Mechanizmy: zrzut dzwonu (dwie dźwignie na portalu), Kamień rażący cały krąg, światła sali, fundusz sekty w ukrytej komorze.
+- Ocena: bezsensy 1,8; detal 1,8; nastrój 1,9; czytelność 1,6; charakter 1,9.
+- Do poprawy: 12 punktów bez trasy wroga (za kasą foyer, między fotelami); archiwum i korytarze są ciemne.
 
 ## Poprawki wspólne znalezione przy mapach
 
