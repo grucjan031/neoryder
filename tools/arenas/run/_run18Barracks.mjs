@@ -3,6 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { COLOR, R, vec } from './_runKit.mjs';
 import { box, createPlacer, deck, segmentedWall } from './_run3Kit.mjs';
+import { life } from './_run18Life.mjs';
 import { FLIGHT } from './_run18Models.mjs';
 
 const BOUNDS = JSON.parse(
@@ -38,18 +39,18 @@ export const ROOMS = {
     lining: ['brk_mint', 1.3],
     floor: TILE,
   },
-  laundry: { r: [20.2, 36, 16.2, 30], lining: dado },
+  laundry: { r: [20.2, 36, 16.2, 30], lining: ['brk_sand', 1.3] },
   southCorridor: { r: [-36, 36, 12.2, 15.8], lining: dado },
   dormA: { r: [-36, -14.2, 0.2, 11.8], lining: dado },
-  gym: { r: [-36, -14.2, -11.8, -0.2], lining: dado },
+  gym: { r: [-36, -14.2, -11.8, -0.2], lining: ['mtr_navy', 1.5] },
   hall: { r: [-13.8, 13.8, -11.8, 11.8], lining: [OLIVE, 1.5] },
-  mess: { r: [14.2, 36, -1.8, 11.8], lining: dado },
+  mess: { r: [14.2, 36, -1.8, 11.8], lining: ['brk_sand', 1.3] },
   kitchen: { r: [14.2, 36, -11.8, -2.2], lining: [TILE, 2.9], floor: TILE },
   northCorridor: { r: [-36, 36, -15.8, -12.2], lining: dado },
-  range: { r: [-36, -16.2, -30, -16.2], lining: dado },
-  armory: { r: [-15.8, -6.2, -30, -16.2], lining: dado },
+  range: { r: [-36, -16.2, -30, -16.2], lining: [DARK, 1.3] },
+  armory: { r: [-15.8, -6.2, -30, -16.2], lining: [DARK, 1.6] },
   vestibule: { r: [-5.8, 5.8, -30, -16.2], lining: dado },
-  briefing: { r: [6.2, 21.8, -30, -16.2], lining: dado },
+  briefing: { r: [6.2, 21.8, -30, -16.2], lining: ['mtr_navy', 1.3] },
   office: { r: [22.2, 36, -30, -16.2], lining: ['wood', 1.3], floor: 'wood' },
 };
 
@@ -544,7 +545,6 @@ function southRooms(k, placer) {
   for (const x of [-31.4, -19.4]) put(k, 'brk_mess_table', x, 0, 6, 0);
   tubes(k, [-31.4, -25, -18.6], [6]);
   for (const x of [-31, -19]) light(k, x, 2.2, 5, COLOR.warm, 9, 10);
-  framed(k, 'brk_poster_boots', 'dormA', 'w', 6, 2.3, 1, 1.5);
   framed(k, 'brk_rules', 'dormA', 'e', 8.5, 2.1, 1.1, 1.1);
 
   [-34.8, -32.1, -29.4, -26.7, -24, -21.3, -18.6].forEach((x, i) =>
@@ -684,7 +684,7 @@ function middleRooms(k) {
   for (const x of [22, 26]) put(k, 'brk_servery', x, 0, -2, 0);
   sign(k, 'brk_sign_servery', 'mess', 'n', 24, 3.3, 3.2);
   framed(k, 'brk_menu', 'mess', 'n', 30.4, 2, 1.4, 1.4);
-  framed(k, 'brk_banner', 'mess', 'e', 5, 2.6, 1.2, 2.4, OLIVE);
+  framed(k, 'brk_banner', 'mess', 'e', 4.6, 2.6, 1.2, 2.4, OLIVE);
   framed(k, 'brk_poster_boots', 'mess', 's', 20, 2.3, 1, 1.5);
   framed(k, 'brk_poster_serve', 'mess', 's', 30, 2.3, 1, 1.5);
   tubes(k, [18.4, 25, 31.6], [1.6, 6.8], 'brk_tube_low');
@@ -832,6 +832,7 @@ export function build(k) {
   southRooms(k, placer);
   middleRooms(k);
   northRooms(k, placer);
+  life(k, { ROOMS, against, onWall });
 }
 
 function view(name, x, y, z, tx, ty, tz, timeS = 8, fov = 75) {

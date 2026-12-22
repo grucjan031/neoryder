@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { R, vec } from './_runKit.mjs';
 import { box, deck, segmentedWall } from './_run3Kit.mjs';
 import { RAMP, breachId, holeId } from './_run20Models.mjs';
+import { life, murals, storyRooms } from './_run20Life.mjs';
 
 const BOUNDS = JSON.parse(
   readFileSync(
@@ -402,11 +403,36 @@ const LIGHT = {
   blue: '#3d7bff',
 };
 const ACCENTS = [LIGHT.violet, LIGHT.green, LIGHT.fire];
-const light = (k, x, y, z, color, power, range, floorY, flicker) =>
+/** Lampy innych pięter nie zajmują puli świateł; wyjątek: klatka schodowa i okolice dziur w stropie. */
+const light = (k, x, y, z, color, power, range, floorY, flicker) => {
+  const open =
+    (x < -12 && z > 2.4) ||
+    HOLES.some(
+      ({ lv, r: [x0, x1, z0, z1] }) =>
+        (Y[lv] === floorY || Y[lv - 1] === floorY) &&
+        x > x0 - 4 &&
+        x < x1 + 4 &&
+        z > z0 - 4 &&
+        z < z1 + 4,
+    );
   k.light(x, y, z, color, power, range, {
     floorY,
+    ...(open
+      ? {}
+      : {
+          visibleFrom: {
+            x0: -60,
+            x1: 60,
+            z0: -60,
+            z1: 60,
+            y0: floorY - 0.2,
+            y1: floorY + 3.8,
+          },
+        }),
+    ...(Math.abs(z) < 2.4 ? { priority: 2 } : {}),
     ...(flicker ? { flicker } : {}),
   });
+};
 
 /** Strefy, których nie wolno zastawić: przed drzwiami i wyłomami, nad zawaliskami. */
 function keepOut(room, lv) {
@@ -445,7 +471,11 @@ function scatter(
   small += 3;
   const y = Y[lv];
   const [x0, x1, z0, z1] = face(room);
-  const blocked = [...keepOut(room, lv), ...taken];
+  const blocked = [
+    ...keepOut(room, lv),
+    ...taken,
+    ...storyRooms(k, room, lv, { put, onWall, keepOut, light, y, BOUNDS }),
+  ];
   const sides = ['n', 's', 'w', 'e'];
   const along = (side) => (side === 'n' || side === 's' ? [x0, x1] : [z0, z1]);
   const tryWall = (model, side) => {
@@ -463,6 +493,8 @@ function scatter(
     }
     return null;
   };
+  // Pasy ściany zajęte przez okna i murale: graffiti nie może wchodzić na deski.
+  const covered = murals(room, lv).map((m) => [m.side, m.at, m.w / 2]);
   // Okna zabite deskami na ścianach zewnętrznych, kaloryfer pod jednym z nich.
   let accent = !windows;
   if (windows)
@@ -477,6 +509,7 @@ function scatter(
         const [x, z, yaw] = onWall(room, side, c, 0.0);
         if (hits(keepOut(room, lv), x, z, 1, 1)) continue;
         k.deco(r() < 0.5 ? 'pst_window' : 'pst_window_b', x, y + 1, z, yaw);
+        covered.push([side, c, 1]);
         if (i === 0) k.deco('pst_radiator', x, y, z, yaw);
         // Neon z ulicy sączy się przez deski: jeden akcent na pokój, barwy na przemian.
         if (accent) continue;
@@ -488,8 +521,8 @@ function scatter(
           y + 1.8,
           z + Math.cos(yaw) * 0.8,
           tone,
-          6,
-          5,
+          11,
+          7,
           y,
         );
       }
@@ -552,11 +585,27 @@ function scatter(
     }
   }
   for (let i = 0; i < graffiti; i++) {
-    const side = sides[Math.floor(r() * 4)];
-    const [a, b] = along(side);
-    const c = a + 1.5 + r() * Math.max(0, b - a - 3);
+    const free = (side, c) =>
+      !covered.some(
+        ([s, at, half]) => s === side && Math.abs(at - c) < half + 1.6,
+      ) &&
+      !hits(
+        keepOut(room, lv),
+        ...onWall(room, side, c, 0.03).slice(0, 2),
+        1.2,
+        1.2,
+      );
+    let side = null,
+      c = 0;
+    for (let t = 0; t < 8 && !side; t++) {
+      const s = sides[Math.floor(r() * 4)];
+      const [a, b] = along(s);
+      c = a + 1.5 + r() * Math.max(0, b - a - 3);
+      if (free(s, c)) side = s;
+    }
+    if (!side) continue;
+    covered.push([side, c, 1.4]);
     const [x, z, yaw] = onWall(room, side, c, 0.03);
-    if (hits(keepOut(room, lv), x, z, 1.2, 1.2)) continue;
     const tex = [
       'pst_graffiti_a',
       'pst_graffiti_b',
@@ -588,7 +637,7 @@ function grime(k, room, lv, r) {
   const [x0, x1, z0, z1] = face(room);
   const stains = [
     'leak_streak',
-    'res_drain_stain',
+    'leak_streak',
     'met_rust_drips',
     'ab_soot_scorch',
   ];
@@ -620,7 +669,7 @@ function grime(k, room, lv, r) {
       });
     }
   }
-  const floor = ['crack_floor', 'oil_stain', 'res_drain_stain'];
+  const floor = ['crack_floor', 'oil_stain'];
   const spots = Math.max(1, Math.round(((x1 - x0) * (z1 - z0)) / 28));
   for (let i = 0; i < spots; i++) {
     const s = 0.9 + r() * 1.3;
@@ -715,15 +764,15 @@ function corridors(k) {
   for (let lv = 0; lv < 3; lv++) {
     for (const x of [-18, -6, 8, 20]) {
       if (lv === 0 && x === 8) continue;
-      const broken = (lv + x) % 3 === 0;
+      const broken = (lv * 12 + x) % 5 === 0;
       hangBulb(
         k,
         x,
         lv,
         0,
         LIGHT.bulb,
-        broken ? 3 : 4.5,
-        7,
+        broken ? 6 : 11,
+        9,
         broken
           ? { pattern: 'fail', strength: 0.7 }
           : { pattern: 'buzz', strength: 0.15 },
@@ -855,7 +904,12 @@ function rooms(k) {
     taken: [squatter(k, 'sleep', 6.4, Y[2], 10.4, -Q)],
   });
   scatter(k, 's3', 2, 28, { big: 1, small: 3 });
-  scatter(k, 's4', 2, 29, { big: 0, small: 1, taken: [[16, 24, 2.4, 12]] });
+  scatter(k, 's4', 2, 29, {
+    windows: false,
+    big: 0,
+    small: 1,
+    taken: [[16, 24, 2.4, 12]],
+  });
   wc(k, 2, false);
   // Dziupla nad biegiem A: tron z kartonów, piramida z butelek i król, który śpi.
   {
@@ -938,6 +992,8 @@ function roomLamps(k) {
   ];
   for (let lv = 0; lv < 3; lv++) {
     const gaps = HOLES.filter((h) => h.lv === lv + 1).map((h) => h.r);
+    // Pod belką z pianinem (n3, drugie piętro) nie ma miejsca na żarówkę.
+    if (lv === 2) gaps.push([-5.4, -2.6, -8.8, -6.2]);
     rooms.forEach((room, i) => {
       const [x0, x1, z0, z1] = face(room);
       const cx = (x0 + x1) / 2,
@@ -953,7 +1009,7 @@ function roomLamps(k) {
             !hits(gaps, x, z, 0.7, 0.7),
         );
       if (!spot) return;
-      hangBulb(k, spot[0], lv, spot[1], tones[(i + lv) % 3], 3.2, 5.5);
+      hangBulb(k, spot[0], lv, spot[1], tones[(i + lv) % 3], 5.5, 7);
     });
   }
 }
@@ -965,6 +1021,7 @@ export function build(k) {
   corridors(k);
   rooms(k);
   roomLamps(k);
+  life(k, { onWall, decal, Y, TOP });
   // Kryjówki dla przytomnych: kąty pomieszczeń bez przejść.
   for (const [x, lv, z] of [
     [-23, 0, -11],
