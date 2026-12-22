@@ -1192,8 +1192,8 @@
     "texture": "cmd_wall_black",
     "scale": 0.3,
     "tint": "#c0c6d0",
-    "roughness": 0.45,
-    "metalness": 0.2,
+    "roughness": 0.88,
+    "metalness": 0.05,
     "bump": 0.2,
     "wetness": 0
   },

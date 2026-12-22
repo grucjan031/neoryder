@@ -3,6 +3,7 @@
 // Parter: podłoga y = 0, wysokość 4. Poziom podziemny: podłoga y = -4,8, sufit pod płytą parteru (y = -0,6).
 import { readFileSync } from 'node:fs';
 import { COLOR, R, vec } from './_runKit.mjs';
+import { life } from './_run26Life.mjs';
 import { box, segmentedWall } from './_run3Kit.mjs';
 
 const BOUNDS = JSON.parse(readFileSync(new URL('../../../src/data/render/mapModelBounds.json', import.meta.url), 'utf8'));
@@ -80,15 +81,19 @@ function against(k, room, side, along, model, { collide = true, gap = 0.02, y } 
 }
 const SCREENS = /^(cmd_(city_map|facilities|ops_graphs|map_list)|screen_|lux_monitoring|trm_screen_alert|blm_hero_file)/;
 function decal(k, texture, x, y, z, w, h, yaw = 0, surface = 'wall', opacity = 1) {
-  const folder = SCREENS.test(texture) ? 'screens' : /^(cmd_|brk_|trm_|vlt_)/.test(texture) ? 'posters' : undefined;
+  const folder = SCREENS.test(texture) ? 'screens' : /^(cmd_|brk_|trm_|vlt_|run26_)/.test(texture) ? 'posters' : undefined;
   k.decals.push({ texture, ...(folder ? { textureFolder: folder } : {}), surface, position: vec(x, y, z), yaw, size: { w, h }, opacity });
 }
 function wallDecal(k, room, side, along, y, texture, w, h) {
   const [x, z, yaw] = spot(room, side, along, 0.015);
   decal(k, texture, x, y, z, w, h, yaw);
 }
-const light = (k, x, y, z, color, power, range, floorY, flicker) =>
-  k.light(x, y, z, color, power, range, { floorY, ...(flicker ? { flicker } : {}) });
+// Sala dowodzenia i galeria widzą się nawzajem; pozostałe pokoje oświetla tylko własna kondygnacja (pula 8 świateł).
+const light = (k, x, y, z, color, power, range, floorY, flicker) => {
+  const open = Math.abs(x) <= 10 && z <= 4;
+  const storey = { x0: -60, x1: 60, z0: -60, z1: 60, y0: floorY - 0.2, y1: floorY + 3.8 };
+  k.light(x, y, z, color, power, range, { floorY, ...(flicker ? { flicker } : {}), ...(open ? {} : { visibleFrom: storey }) });
+};
 const npc = (k, id, x, y, z, yaw, state) => k.civilians.push({ id, position: vec(x, y, z), yaw, ...(state ? { state } : {}) });
 /** Listwa sufitowa (bryła świecąca przy suficie) z punktem światła pod nią. */
 function strip(k, x, z, top, y0, along = 'x', color = WHITE, power = 5, range = 9, flicker, mat = 'light_white') {
@@ -217,7 +222,7 @@ function command(k) {
   ]) k.holo(tex, x, YB + 2.8, z, 2.6, 1.3, yaw, COLOR.blue);
   for (const x of [-5.6, 5.6]) put(k, 'res_holo_globe_stand', x, YB, -17.75, 0);
   // Wielkie ekrany na ścianach.
-  decal(k, 'cmd_city_map', 0, 0.9, -21.98, 7.2, 4.05, 0);
+  decal(k, 'run26_wall_city', 0, 0.9, -21.98, 7.2, 4.05, 0);
   decal(k, 'cmd_facilities', -6.5, 0.9, -21.98, 4.8, 2.7, 0);
   decal(k, 'cmd_ops_graphs', 6.5, 0.9, -21.98, 4.8, 2.7, 0);
   for (const [tex, x, w] of [['screen_missions', -6.5, 3.2], ['screen_comms', -2.2, 3.2], ['screen_news', 2.2, 3.2], ['lux_monitoring', 6.5, 2.8]])
@@ -617,6 +622,7 @@ export function build(k) {
   archive(k);
   dress(k);
   dress2(k);
+  life(k, { ROOMS, OPENINGS, light, YB });
   for (const [x, y, z] of [
     [-8.6, 0, 20.4], [8.6, 0, 14.0], [-28.4, 0, 11.4], [-29.4, 0, 8.6], [-28.4, 0, -8.6], [28.4, 0, 8.6], [12, 0, 21.0],
     [28.4, 0, -20.4], [-9, YB, -20.8], [-28.4, YB, -9.6], [-12, YB, 2.4], [28.4, YB, -15.4], [28.4, YB, 2.4], [8.8, YB, -19.6],

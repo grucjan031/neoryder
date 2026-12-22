@@ -18,9 +18,11 @@
     "jukeboxOff": "Wyłącz szafę grającą",
     "search": "Przeszukaj",
     "read": "Czytaj",
-    "co2": "Odpal działa CO2"
+    "co2": "Odpal działa CO2",
+    "halon": "Uruchom gaszenie halonem"
   },
   "messages": {
-    "supply": "Zapas odnaleziony"
+    "supply": "Zapas odnaleziony",
+    "iskraFile": "Teczka ISKRA: „Obiekt odpowiada tylko temu, kto go nie szuka.”"
   }
 }

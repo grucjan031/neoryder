@@ -79,12 +79,12 @@
   },
   "auditIgnore": [
     {
-      "path": "decor[353]",
+      "path": "decor[352]",
       "reason": "Krzesło dla interesanta po stronie gości biurka dyrektora, przodem do blatu; fotel dyrektora stoi po stronie użytkownika (z 6,6).",
       "rule": "seatWrongSide"
     },
     {
-      "path": "decor[354]",
+      "path": "decor[353]",
       "reason": "Krzesło dla interesanta po stronie gości biurka dyrektora, przodem do blatu; fotel dyrektora stoi po stronie użytkownika (z 6,6).",
       "rule": "seatWrongSide"
     }
@@ -1196,12 +1196,12 @@
     {
       "material": "trm_wall_concrete",
       "position": {
-        "x": -26.875,
+        "x": -26.775000000000002,
         "y": 6.3,
         "z": -24.6
       },
       "size": {
-        "x": 20.650000000000002,
+        "x": 20.85,
         "y": 12.6,
         "z": 1.2
       },
@@ -1210,12 +1210,12 @@
     {
       "material": "trm_wall_concrete",
       "position": {
-        "x": -6.225,
+        "x": -5.925000000000001,
         "y": 6.3,
         "z": -24.6
       },
       "size": {
-        "x": 20.650000000000002,
+        "x": 20.85,
         "y": 12.6,
         "z": 1.2
       },
@@ -1229,7 +1229,7 @@
         "z": -24.6
       },
       "size": {
-        "x": 3.799999999999997,
+        "x": 3,
         "y": 9.2,
         "z": 1.2
       },
@@ -1238,12 +1238,12 @@
     {
       "material": "trm_wall_concrete",
       "position": {
-        "x": 15.224999999999998,
+        "x": 14.925,
         "y": 6.3,
         "z": -24.6
       },
       "size": {
-        "x": 14.649999999999999,
+        "x": 14.850000000000001,
         "y": 12.6,
         "z": 1.2
       },
@@ -1252,12 +1252,12 @@
     {
       "material": "trm_wall_concrete",
       "position": {
-        "x": 29.875,
+        "x": 29.775000000000002,
         "y": 6.3,
         "z": -24.6
       },
       "size": {
-        "x": 14.650000000000006,
+        "x": 14.850000000000001,
         "y": 12.6,
         "z": 1.2
       },
@@ -1266,12 +1266,12 @@
     {
       "material": "trm_wall_concrete",
       "position": {
-        "x": -28.55,
+        "x": -28.35,
         "y": 6.3,
         "z": 24.6
       },
       "size": {
-        "x": 17.300000000000004,
+        "x": 17.700000000000003,
         "y": 12.6,
         "z": 1.2
       },
@@ -1285,7 +1285,7 @@
         "z": 24.6
       },
       "size": {
-        "x": 3.799999999999997,
+        "x": 3,
         "y": 9.2,
         "z": 1.2
       },
@@ -1294,12 +1294,12 @@
     {
       "material": "trm_wall_concrete",
       "position": {
-        "x": -7.216666666666665,
+        "x": -7.549999999999997,
         "y": 6.3,
         "z": 24.6
       },
       "size": {
-        "x": 17.766666666666673,
+        "x": 17.900000000000006,
         "y": 12.6,
         "z": 1.2
       },
@@ -1308,12 +1308,12 @@
     {
       "material": "trm_wall_concrete",
       "position": {
-        "x": 10.550000000000004,
+        "x": 10.350000000000005,
         "y": 6.3,
         "z": 24.6
       },
       "size": {
-        "x": 17.766666666666666,
+        "x": 17.9,
         "y": 12.6,
         "z": 1.2
       },
@@ -1322,12 +1322,12 @@
     {
       "material": "trm_wall_concrete",
       "position": {
-        "x": 28.31666666666667,
+        "x": 28.250000000000004,
         "y": 6.3,
         "z": 24.6
       },
       "size": {
-        "x": 17.766666666666666,
+        "x": 17.9,
         "y": 12.6,
         "z": 1.2
       },
@@ -1680,62 +1680,6 @@
         "x": 0.5,
         "y": 0.5,
         "z": 34
-      },
-      "walkable": false
-    },
-    {
-      "material": "metal",
-      "position": {
-        "x": -2.3260705332995215,
-        "y": 8.95,
-        "z": -11.263430966508649
-      },
-      "size": {
-        "x": 0.04,
-        "y": 1.9,
-        "z": 0.04
-      },
-      "walkable": false
-    },
-    {
-      "material": "metal",
-      "position": {
-        "x": 1.9519659200672326,
-        "y": 8.95,
-        "z": -12.292218652897445
-      },
-      "size": {
-        "x": 0.04,
-        "y": 1.9,
-        "z": 0.04
-      },
-      "walkable": false
-    },
-    {
-      "material": "metal",
-      "position": {
-        "x": -1.9519659200672326,
-        "y": 8.95,
-        "z": -9.707781347102555
-      },
-      "size": {
-        "x": 0.04,
-        "y": 1.9,
-        "z": 0.04
-      },
-      "walkable": false
-    },
-    {
-      "material": "metal",
-      "position": {
-        "x": 2.3260705332995215,
-        "y": 8.95,
-        "z": -10.736569033491351
-      },
-      "size": {
-        "x": 0.04,
-        "y": 1.9,
-        "z": 0.04
       },
       "walkable": false
     },
@@ -4601,6 +4545,1537 @@
       },
       "visible": false,
       "walkable": false
+    },
+    {
+      "material": "mtr_navy",
+      "position": {
+        "x": -18,
+        "y": 1.5505,
+        "z": -23.994
+      },
+      "size": {
+        "x": 11.600000000000001,
+        "y": 3.099,
+        "z": 0.012000000000000455
+      },
+      "walkable": false
+    },
+    {
+      "material": "mtr_navy",
+      "position": {
+        "x": -19.41,
+        "y": 1.5505,
+        "z": -4.206
+      },
+      "size": {
+        "x": 8.780000000000001,
+        "y": 3.099,
+        "z": 0.012000000000000455
+      },
+      "walkable": false
+    },
+    {
+      "material": "mtr_navy",
+      "position": {
+        "x": -14,
+        "y": 2.75,
+        "z": -4.206
+      },
+      "size": {
+        "x": 2.039999999999999,
+        "y": 0.7000000000000002,
+        "z": 0.012000000000000455
+      },
+      "walkable": false
+    },
+    {
+      "material": "mtr_navy",
+      "position": {
+        "x": -12.59,
+        "y": 1.5505,
+        "z": -4.206
+      },
+      "size": {
+        "x": 0.7800000000000011,
+        "y": 3.099,
+        "z": 0.012000000000000455
+      },
+      "walkable": false
+    },
+    {
+      "material": "mtr_navy",
+      "position": {
+        "x": -23.794,
+        "y": 1.5505,
+        "z": -19.509999999999998
+      },
+      "size": {
+        "x": 0.012000000000000455,
+        "y": 3.099,
+        "z": 8.580000000000002
+      },
+      "walkable": false
+    },
+    {
+      "material": "mtr_navy",
+      "position": {
+        "x": -23.794,
+        "y": 2.75,
+        "z": -14
+      },
+      "size": {
+        "x": 0.012000000000000455,
+        "y": 0.7000000000000002,
+        "z": 2.4399999999999977
+      },
+      "walkable": false
+    },
+    {
+      "material": "mtr_navy",
+      "position": {
+        "x": -23.794,
+        "y": 1.5505,
+        "z": -8.49
+      },
+      "size": {
+        "x": 0.012000000000000455,
+        "y": 3.099,
+        "z": 8.580000000000002
+      },
+      "walkable": false
+    },
+    {
+      "ceiling": true,
+      "material": "neon_blue",
+      "position": {
+        "x": -23.68,
+        "y": 4.08,
+        "z": -14
+      },
+      "size": {
+        "x": 0.06,
+        "y": 0.08,
+        "z": 19
+      },
+      "walkable": false
+    },
+    {
+      "material": "mtr_navy",
+      "position": {
+        "x": -12.206,
+        "y": 1.5505,
+        "z": -22.509999999999998
+      },
+      "size": {
+        "x": 0.012000000000000455,
+        "y": 3.099,
+        "z": 2.580000000000002
+      },
+      "walkable": false
+    },
+    {
+      "material": "mtr_navy",
+      "position": {
+        "x": -12.206,
+        "y": 2.75,
+        "z": -20
+      },
+      "size": {
+        "x": 0.012000000000000455,
+        "y": 0.7000000000000002,
+        "z": 2.4399999999999977
+      },
+      "walkable": false
+    },
+    {
+      "material": "mtr_navy",
+      "position": {
+        "x": -12.206,
+        "y": 1.5505,
+        "z": -11.49
+      },
+      "size": {
+        "x": 0.012000000000000455,
+        "y": 3.099,
+        "z": 14.580000000000002
+      },
+      "walkable": false
+    },
+    {
+      "ceiling": true,
+      "material": "neon_blue",
+      "position": {
+        "x": -12.32,
+        "y": 4.08,
+        "z": -14
+      },
+      "size": {
+        "x": 0.06,
+        "y": 0.08,
+        "z": 19
+      },
+      "walkable": false
+    },
+    {
+      "material": "brk_sand",
+      "position": {
+        "x": -30,
+        "y": 1.6005,
+        "z": -23.994
+      },
+      "size": {
+        "x": 11.599999999999998,
+        "y": 3.1990000000000003,
+        "z": 0.012000000000000455
+      },
+      "walkable": false
+    },
+    {
+      "material": "brk_sand",
+      "position": {
+        "x": -33.66,
+        "y": 1.6005,
+        "z": -4.206
+      },
+      "size": {
+        "x": 4.279999999999998,
+        "y": 3.1990000000000003,
+        "z": 0.012000000000000455
+      },
+      "walkable": false
+    },
+    {
+      "material": "brk_sand",
+      "position": {
+        "x": -30,
+        "y": 3.1,
+        "z": -4.206
+      },
+      "size": {
+        "x": 3.039999999999999,
+        "y": 0.20000000000000018,
+        "z": 0.012000000000000455
+      },
+      "walkable": false
+    },
+    {
+      "material": "brk_sand",
+      "position": {
+        "x": -26.34,
+        "y": 1.6005,
+        "z": -4.206
+      },
+      "size": {
+        "x": 4.280000000000001,
+        "y": 3.1990000000000003,
+        "z": 0.012000000000000455
+      },
+      "walkable": false
+    },
+    {
+      "material": "brk_sand",
+      "position": {
+        "x": -35.994,
+        "y": 1.6005,
+        "z": -14
+      },
+      "size": {
+        "x": 0.012000000000000455,
+        "y": 3.1990000000000003,
+        "z": 19.6
+      },
+      "walkable": false
+    },
+    {
+      "ceiling": true,
+      "material": "neon_amber",
+      "position": {
+        "x": -35.88,
+        "y": 5.88,
+        "z": -14
+      },
+      "size": {
+        "x": 0.06,
+        "y": 0.08,
+        "z": 19
+      },
+      "walkable": false
+    },
+    {
+      "material": "brk_sand",
+      "position": {
+        "x": -24.206,
+        "y": 1.6005,
+        "z": -19.509999999999998
+      },
+      "size": {
+        "x": 0.012000000000000455,
+        "y": 3.1990000000000003,
+        "z": 8.580000000000002
+      },
+      "walkable": false
+    },
+    {
+      "material": "brk_sand",
+      "position": {
+        "x": -24.206,
+        "y": 2.8,
+        "z": -14
+      },
+      "size": {
+        "x": 0.012000000000000455,
+        "y": 0.8000000000000003,
+        "z": 2.4399999999999977
+      },
+      "walkable": false
+    },
+    {
+      "material": "brk_sand",
+      "position": {
+        "x": -24.206,
+        "y": 1.6005,
+        "z": -8.49
+      },
+      "size": {
+        "x": 0.012000000000000455,
+        "y": 3.1990000000000003,
+        "z": 8.580000000000002
+      },
+      "walkable": false
+    },
+    {
+      "ceiling": true,
+      "material": "neon_amber",
+      "position": {
+        "x": -24.32,
+        "y": 5.88,
+        "z": -14
+      },
+      "size": {
+        "x": 0.06,
+        "y": 0.08,
+        "z": 19
+      },
+      "walkable": false
+    },
+    {
+      "material": "blk_bath_tile",
+      "position": {
+        "x": -33.41,
+        "y": 1.3005,
+        "z": 10.206
+      },
+      "size": {
+        "x": 4.779999999999998,
+        "y": 2.599,
+        "z": 0.012000000000000455
+      },
+      "walkable": false
+    },
+    {
+      "material": "blk_bath_tile",
+      "position": {
+        "x": -30,
+        "y": 2.5,
+        "z": 10.206
+      },
+      "size": {
+        "x": 2.039999999999999,
+        "y": 0.20000000000000018,
+        "z": 0.012000000000000455
+      },
+      "walkable": false
+    },
+    {
+      "material": "blk_bath_tile",
+      "position": {
+        "x": -26.59,
+        "y": 1.3005,
+        "z": 10.206
+      },
+      "size": {
+        "x": 4.780000000000001,
+        "y": 2.599,
+        "z": 0.012000000000000455
+      },
+      "walkable": false
+    },
+    {
+      "ceiling": true,
+      "material": "neon_green",
+      "position": {
+        "x": -30,
+        "y": 4.08,
+        "z": 10.32
+      },
+      "size": {
+        "x": 11,
+        "y": 0.08,
+        "z": 0.06
+      },
+      "walkable": false
+    },
+    {
+      "material": "blk_bath_tile",
+      "position": {
+        "x": -30,
+        "y": 1.3005,
+        "z": 23.994
+      },
+      "size": {
+        "x": 11.599999999999998,
+        "y": 2.599,
+        "z": 0.012000000000000455
+      },
+      "walkable": false
+    },
+    {
+      "ceiling": true,
+      "material": "neon_green",
+      "position": {
+        "x": -30,
+        "y": 4.08,
+        "z": 23.88
+      },
+      "size": {
+        "x": 11,
+        "y": 0.08,
+        "z": 0.06
+      },
+      "walkable": false
+    },
+    {
+      "material": "blk_bath_tile",
+      "position": {
+        "x": -35.994,
+        "y": 1.3005,
+        "z": 17
+      },
+      "size": {
+        "x": 0.012000000000000455,
+        "y": 2.599,
+        "z": 13.600000000000001
+      },
+      "walkable": false
+    },
+    {
+      "material": "blk_bath_tile",
+      "position": {
+        "x": -24.206,
+        "y": 1.3005,
+        "z": 14.59
+      },
+      "size": {
+        "x": 0.012000000000000455,
+        "y": 2.599,
+        "z": 8.780000000000001
+      },
+      "walkable": false
+    },
+    {
+      "material": "blk_bath_tile",
+      "position": {
+        "x": -24.206,
+        "y": 2.5,
+        "z": 20
+      },
+      "size": {
+        "x": 0.012000000000000455,
+        "y": 0.20000000000000018,
+        "z": 2.039999999999999
+      },
+      "walkable": false
+    },
+    {
+      "material": "blk_bath_tile",
+      "position": {
+        "x": -24.206,
+        "y": 1.3005,
+        "z": 22.41
+      },
+      "size": {
+        "x": 0.012000000000000455,
+        "y": 2.599,
+        "z": 2.780000000000001
+      },
+      "walkable": false
+    },
+    {
+      "material": "trm_wall_panel",
+      "position": {
+        "x": -8.41,
+        "y": 1.4505,
+        "z": 10.206
+      },
+      "size": {
+        "x": 6.780000000000001,
+        "y": 2.899,
+        "z": 0.012000000000000455
+      },
+      "walkable": false
+    },
+    {
+      "material": "trm_wall_panel",
+      "position": {
+        "x": 0.09999999999999998,
+        "y": 1.4505,
+        "z": 10.206
+      },
+      "size": {
+        "x": 2.16,
+        "y": 2.899,
+        "z": 0.012000000000000455
+      },
+      "walkable": false
+    },
+    {
+      "material": "trm_wall_panel",
+      "position": {
+        "x": 2.9999999999999996,
+        "y": 0.5005,
+        "z": 10.206
+      },
+      "size": {
+        "x": 3.6399999999999997,
+        "y": 0.999,
+        "z": 0.012000000000000455
+      },
+      "walkable": false
+    },
+    {
+      "material": "trm_wall_panel",
+      "position": {
+        "x": 2.9999999999999996,
+        "y": 2.8499999999999996,
+        "z": 10.206
+      },
+      "size": {
+        "x": 3.6399999999999997,
+        "y": 0.10000000000000009,
+        "z": 0.012000000000000455
+      },
+      "walkable": false
+    },
+    {
+      "material": "trm_wall_panel",
+      "position": {
+        "x": 5.31,
+        "y": 1.4505,
+        "z": 10.206
+      },
+      "size": {
+        "x": 0.9800000000000004,
+        "y": 2.899,
+        "z": 0.012000000000000455
+      },
+      "walkable": false
+    },
+    {
+      "ceiling": true,
+      "material": "neon_green",
+      "position": {
+        "x": -3,
+        "y": 4.08,
+        "z": 10.32
+      },
+      "size": {
+        "x": 17,
+        "y": 0.08,
+        "z": 0.06
+      },
+      "walkable": false
+    },
+    {
+      "material": "trm_wall_panel",
+      "position": {
+        "x": -3.0000000000000004,
+        "y": 1.4505,
+        "z": 23.994
+      },
+      "size": {
+        "x": 17.6,
+        "y": 2.899,
+        "z": 0.012000000000000455
+      },
+      "walkable": false
+    },
+    {
+      "ceiling": true,
+      "material": "neon_green",
+      "position": {
+        "x": -3,
+        "y": 4.08,
+        "z": 23.88
+      },
+      "size": {
+        "x": 17,
+        "y": 0.08,
+        "z": 0.06
+      },
+      "walkable": false
+    },
+    {
+      "material": "trm_wall_panel",
+      "position": {
+        "x": -11.794,
+        "y": 1.4505,
+        "z": 12.99
+      },
+      "size": {
+        "x": 0.012000000000000455,
+        "y": 2.899,
+        "z": 5.580000000000002
+      },
+      "walkable": false
+    },
+    {
+      "material": "trm_wall_panel",
+      "position": {
+        "x": -11.794,
+        "y": 2.65,
+        "z": 17
+      },
+      "size": {
+        "x": 0.012000000000000455,
+        "y": 0.5,
+        "z": 2.4399999999999977
+      },
+      "walkable": false
+    },
+    {
+      "material": "trm_wall_panel",
+      "position": {
+        "x": -11.794,
+        "y": 1.4505,
+        "z": 21.009999999999998
+      },
+      "size": {
+        "x": 0.012000000000000455,
+        "y": 2.899,
+        "z": 5.580000000000002
+      },
+      "walkable": false
+    },
+    {
+      "material": "trm_wall_panel",
+      "position": {
+        "x": 5.794,
+        "y": 1.4505,
+        "z": 14.59
+      },
+      "size": {
+        "x": 0.012000000000000455,
+        "y": 2.899,
+        "z": 8.780000000000001
+      },
+      "walkable": false
+    },
+    {
+      "material": "trm_wall_panel",
+      "position": {
+        "x": 5.794,
+        "y": 2.65,
+        "z": 20
+      },
+      "size": {
+        "x": 0.012000000000000455,
+        "y": 0.5,
+        "z": 2.039999999999999
+      },
+      "walkable": false
+    },
+    {
+      "material": "trm_wall_panel",
+      "position": {
+        "x": 5.794,
+        "y": 1.4505,
+        "z": 22.41
+      },
+      "size": {
+        "x": 0.012000000000000455,
+        "y": 2.899,
+        "z": 2.780000000000001
+      },
+      "walkable": false
+    },
+    {
+      "material": "trm_wall_panel",
+      "position": {
+        "x": 9.49,
+        "y": 2.3005,
+        "z": 10.206
+      },
+      "size": {
+        "x": 6.580000000000001,
+        "y": 4.598999999999999,
+        "z": 0.012000000000000455
+      },
+      "walkable": false
+    },
+    {
+      "material": "trm_wall_panel",
+      "position": {
+        "x": 15,
+        "y": 4.4,
+        "z": 10.206
+      },
+      "size": {
+        "x": 4.439999999999998,
+        "y": 0.39999999999999947,
+        "z": 0.012000000000000455
+      },
+      "walkable": false
+    },
+    {
+      "material": "trm_wall_panel",
+      "position": {
+        "x": 20.509999999999998,
+        "y": 2.3005,
+        "z": 10.206
+      },
+      "size": {
+        "x": 6.580000000000002,
+        "y": 4.598999999999999,
+        "z": 0.012000000000000455
+      },
+      "walkable": false
+    },
+    {
+      "ceiling": true,
+      "material": "neon_amber",
+      "position": {
+        "x": 15,
+        "y": 7.38,
+        "z": 10.32
+      },
+      "size": {
+        "x": 17,
+        "y": 0.08,
+        "z": 0.06
+      },
+      "walkable": false
+    },
+    {
+      "material": "trm_wall_panel",
+      "position": {
+        "x": 15,
+        "y": 2.3005,
+        "z": 23.994
+      },
+      "size": {
+        "x": 17.6,
+        "y": 4.598999999999999,
+        "z": 0.012000000000000455
+      },
+      "walkable": false
+    },
+    {
+      "ceiling": true,
+      "material": "neon_amber",
+      "position": {
+        "x": 15,
+        "y": 7.38,
+        "z": 23.88
+      },
+      "size": {
+        "x": 17,
+        "y": 0.08,
+        "z": 0.06
+      },
+      "walkable": false
+    },
+    {
+      "material": "trm_wall_panel",
+      "position": {
+        "x": 6.206,
+        "y": 2.3005,
+        "z": 14.59
+      },
+      "size": {
+        "x": 0.012000000000000455,
+        "y": 4.598999999999999,
+        "z": 8.780000000000001
+      },
+      "walkable": false
+    },
+    {
+      "material": "trm_wall_panel",
+      "position": {
+        "x": 6.206,
+        "y": 3.5,
+        "z": 20
+      },
+      "size": {
+        "x": 0.012000000000000455,
+        "y": 2.1999999999999997,
+        "z": 2.039999999999999
+      },
+      "walkable": false
+    },
+    {
+      "material": "trm_wall_panel",
+      "position": {
+        "x": 6.206,
+        "y": 2.3005,
+        "z": 22.41
+      },
+      "size": {
+        "x": 0.012000000000000455,
+        "y": 4.598999999999999,
+        "z": 2.780000000000001
+      },
+      "walkable": false
+    },
+    {
+      "material": "trm_wall_panel",
+      "position": {
+        "x": 23.794,
+        "y": 2.3005,
+        "z": 13.09
+      },
+      "size": {
+        "x": 0.012000000000000455,
+        "y": 4.598999999999999,
+        "z": 5.780000000000001
+      },
+      "walkable": false
+    },
+    {
+      "material": "trm_wall_panel",
+      "position": {
+        "x": 23.794,
+        "y": 3.5,
+        "z": 17
+      },
+      "size": {
+        "x": 0.012000000000000455,
+        "y": 2.1999999999999997,
+        "z": 2.039999999999999
+      },
+      "walkable": false
+    },
+    {
+      "material": "trm_wall_panel",
+      "position": {
+        "x": 23.794,
+        "y": 2.3005,
+        "z": 20.91
+      },
+      "size": {
+        "x": 0.012000000000000455,
+        "y": 4.598999999999999,
+        "z": 5.780000000000001
+      },
+      "walkable": false
+    },
+    {
+      "material": "cmd_wall_black",
+      "position": {
+        "x": 26.490000000000002,
+        "y": 2.3005,
+        "z": 10.206
+      },
+      "size": {
+        "x": 4.580000000000002,
+        "y": 4.598999999999999,
+        "z": 0.012000000000000455
+      },
+      "walkable": false
+    },
+    {
+      "material": "cmd_wall_black",
+      "position": {
+        "x": 30,
+        "y": 3.5999999999999996,
+        "z": 10.206
+      },
+      "size": {
+        "x": 2.4399999999999977,
+        "y": 1.9999999999999996,
+        "z": 0.012000000000000455
+      },
+      "walkable": false
+    },
+    {
+      "material": "cmd_wall_black",
+      "position": {
+        "x": 33.51,
+        "y": 2.3005,
+        "z": 10.206
+      },
+      "size": {
+        "x": 4.579999999999998,
+        "y": 4.598999999999999,
+        "z": 0.012000000000000455
+      },
+      "walkable": false
+    },
+    {
+      "material": "cmd_wall_black",
+      "position": {
+        "x": 30,
+        "y": 2.3005,
+        "z": 23.994
+      },
+      "size": {
+        "x": 11.599999999999998,
+        "y": 4.598999999999999,
+        "z": 0.012000000000000455
+      },
+      "walkable": false
+    },
+    {
+      "material": "cmd_wall_black",
+      "position": {
+        "x": 24.206,
+        "y": 2.3005,
+        "z": 13.09
+      },
+      "size": {
+        "x": 0.012000000000000455,
+        "y": 4.598999999999999,
+        "z": 5.780000000000001
+      },
+      "walkable": false
+    },
+    {
+      "material": "cmd_wall_black",
+      "position": {
+        "x": 24.206,
+        "y": 3.5,
+        "z": 17
+      },
+      "size": {
+        "x": 0.012000000000000455,
+        "y": 2.1999999999999997,
+        "z": 2.039999999999999
+      },
+      "walkable": false
+    },
+    {
+      "material": "cmd_wall_black",
+      "position": {
+        "x": 24.206,
+        "y": 2.3005,
+        "z": 20.91
+      },
+      "size": {
+        "x": 0.012000000000000455,
+        "y": 4.598999999999999,
+        "z": 5.780000000000001
+      },
+      "walkable": false
+    },
+    {
+      "ceiling": true,
+      "material": "neon_violet",
+      "position": {
+        "x": 24.32,
+        "y": 7.38,
+        "z": 17
+      },
+      "size": {
+        "x": 0.06,
+        "y": 0.08,
+        "z": 13
+      },
+      "walkable": false
+    },
+    {
+      "material": "cmd_wall_black",
+      "position": {
+        "x": 35.994,
+        "y": 2.3005,
+        "z": 17
+      },
+      "size": {
+        "x": 0.012000000000000455,
+        "y": 4.598999999999999,
+        "z": 13.600000000000001
+      },
+      "walkable": false
+    },
+    {
+      "ceiling": true,
+      "material": "neon_violet",
+      "position": {
+        "x": 35.88,
+        "y": 7.38,
+        "z": 17
+      },
+      "size": {
+        "x": 0.06,
+        "y": 0.08,
+        "z": 13
+      },
+      "walkable": false
+    },
+    {
+      "material": "mtr_navy",
+      "position": {
+        "x": -21.41,
+        "y": 1.4505,
+        "z": 10.206
+      },
+      "size": {
+        "x": 4.780000000000001,
+        "y": 2.899,
+        "z": 0.012000000000000455
+      },
+      "walkable": false
+    },
+    {
+      "material": "mtr_navy",
+      "position": {
+        "x": -18,
+        "y": 2.65,
+        "z": 10.206
+      },
+      "size": {
+        "x": 2.039999999999999,
+        "y": 0.5,
+        "z": 0.012000000000000455
+      },
+      "walkable": false
+    },
+    {
+      "material": "mtr_navy",
+      "position": {
+        "x": -14.59,
+        "y": 1.4505,
+        "z": 10.206
+      },
+      "size": {
+        "x": 4.780000000000001,
+        "y": 2.899,
+        "z": 0.012000000000000455
+      },
+      "walkable": false
+    },
+    {
+      "material": "mtr_navy",
+      "position": {
+        "x": -21.9,
+        "y": 1.4505,
+        "z": 23.994
+      },
+      "size": {
+        "x": 3.8000000000000007,
+        "y": 2.899,
+        "z": 0.012000000000000455
+      },
+      "walkable": false
+    },
+    {
+      "material": "mtr_navy",
+      "position": {
+        "x": -14.1,
+        "y": 1.4505,
+        "z": 23.994
+      },
+      "size": {
+        "x": 3.8000000000000007,
+        "y": 2.899,
+        "z": 0.012000000000000455
+      },
+      "walkable": false
+    },
+    {
+      "material": "mtr_navy",
+      "position": {
+        "x": -23.794,
+        "y": 1.4505,
+        "z": 14.59
+      },
+      "size": {
+        "x": 0.012000000000000455,
+        "y": 2.899,
+        "z": 8.780000000000001
+      },
+      "walkable": false
+    },
+    {
+      "material": "mtr_navy",
+      "position": {
+        "x": -23.794,
+        "y": 2.65,
+        "z": 20
+      },
+      "size": {
+        "x": 0.012000000000000455,
+        "y": 0.5,
+        "z": 2.039999999999999
+      },
+      "walkable": false
+    },
+    {
+      "material": "mtr_navy",
+      "position": {
+        "x": -23.794,
+        "y": 1.4505,
+        "z": 22.41
+      },
+      "size": {
+        "x": 0.012000000000000455,
+        "y": 2.899,
+        "z": 2.780000000000001
+      },
+      "walkable": false
+    },
+    {
+      "ceiling": true,
+      "material": "neon_blue",
+      "position": {
+        "x": -23.68,
+        "y": 4.08,
+        "z": 17
+      },
+      "size": {
+        "x": 0.06,
+        "y": 0.08,
+        "z": 13
+      },
+      "walkable": false
+    },
+    {
+      "material": "mtr_navy",
+      "position": {
+        "x": -12.206,
+        "y": 1.4505,
+        "z": 12.99
+      },
+      "size": {
+        "x": 0.012000000000000455,
+        "y": 2.899,
+        "z": 5.580000000000002
+      },
+      "walkable": false
+    },
+    {
+      "material": "mtr_navy",
+      "position": {
+        "x": -12.206,
+        "y": 2.65,
+        "z": 17
+      },
+      "size": {
+        "x": 0.012000000000000455,
+        "y": 0.5,
+        "z": 2.4399999999999977
+      },
+      "walkable": false
+    },
+    {
+      "material": "mtr_navy",
+      "position": {
+        "x": -12.206,
+        "y": 1.4505,
+        "z": 21.009999999999998
+      },
+      "size": {
+        "x": 0.012000000000000455,
+        "y": 2.899,
+        "z": 5.580000000000002
+      },
+      "walkable": false
+    },
+    {
+      "ceiling": true,
+      "material": "neon_blue",
+      "position": {
+        "x": -12.32,
+        "y": 4.08,
+        "z": 17
+      },
+      "size": {
+        "x": 0.06,
+        "y": 0.08,
+        "z": 13
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -33.66,
+        "y": 2.0505,
+        "z": -3.794
+      },
+      "size": {
+        "x": 4.279999999999998,
+        "y": 4.098999999999999,
+        "z": 0.011999999999999567
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -30,
+        "y": 3.55,
+        "z": -3.794
+      },
+      "size": {
+        "x": 3.039999999999999,
+        "y": 1.0999999999999996,
+        "z": 0.011999999999999567
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -26.34,
+        "y": 2.0505,
+        "z": -3.794
+      },
+      "size": {
+        "x": 4.280000000000001,
+        "y": 4.098999999999999,
+        "z": 0.011999999999999567
+      },
+      "walkable": false
+    },
+    {
+      "ceiling": true,
+      "material": "neon_violet",
+      "position": {
+        "x": -30,
+        "y": 4.08,
+        "z": -3.68
+      },
+      "size": {
+        "x": 11,
+        "y": 0.08,
+        "z": 0.06
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -33.41,
+        "y": 2.0505,
+        "z": 9.794
+      },
+      "size": {
+        "x": 4.779999999999998,
+        "y": 4.098999999999999,
+        "z": 0.012000000000000455
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -30,
+        "y": 3.25,
+        "z": 9.794
+      },
+      "size": {
+        "x": 2.039999999999999,
+        "y": 1.6999999999999997,
+        "z": 0.012000000000000455
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -26.59,
+        "y": 2.0505,
+        "z": 9.794
+      },
+      "size": {
+        "x": 4.780000000000001,
+        "y": 4.098999999999999,
+        "z": 0.012000000000000455
+      },
+      "walkable": false
+    },
+    {
+      "ceiling": true,
+      "material": "neon_violet",
+      "position": {
+        "x": -30,
+        "y": 4.08,
+        "z": 9.68
+      },
+      "size": {
+        "x": 11,
+        "y": 0.08,
+        "z": 0.06
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -35.994,
+        "y": 2.0505,
+        "z": 3.0000000000000004
+      },
+      "size": {
+        "x": 0.012000000000000455,
+        "y": 4.098999999999999,
+        "z": 13.600000000000001
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -24.206,
+        "y": 2.0505,
+        "z": 0.5900000000000003
+      },
+      "size": {
+        "x": 0.012000000000000455,
+        "y": 4.098999999999999,
+        "z": 8.780000000000001
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -24.206,
+        "y": 3.25,
+        "z": 6
+      },
+      "size": {
+        "x": 0.012000000000000455,
+        "y": 1.6999999999999997,
+        "z": 2.039999999999999
+      },
+      "walkable": false
+    },
+    {
+      "material": "off_wood_slat_wall",
+      "position": {
+        "x": -24.206,
+        "y": 2.0505,
+        "z": 8.41
+      },
+      "size": {
+        "x": 0.012000000000000455,
+        "y": 4.098999999999999,
+        "z": 2.780000000000001
+      },
+      "walkable": false
+    },
+    {
+      "material": "brk_dark",
+      "position": {
+        "x": -11.72,
+        "y": 3.9887499999999996,
+        "z": 2.2
+      },
+      "size": {
+        "x": 0.16,
+        "y": 0.16,
+        "z": 9.32
+      },
+      "walkable": false
+    },
+    {
+      "material": "brk_dark",
+      "position": {
+        "x": -11.72,
+        "y": 6.6,
+        "z": -2.38
+      },
+      "size": {
+        "x": 0.16,
+        "y": 5.0625,
+        "z": 0.16
+      },
+      "walkable": false
+    },
+    {
+      "material": "brk_dark",
+      "position": {
+        "x": -11.72,
+        "y": 9.21125,
+        "z": 2.2
+      },
+      "size": {
+        "x": 0.16,
+        "y": 0.16,
+        "z": 9.32
+      },
+      "walkable": false
+    },
+    {
+      "material": "brk_dark",
+      "position": {
+        "x": -11.72,
+        "y": 6.6,
+        "z": 6.78
+      },
+      "size": {
+        "x": 0.16,
+        "y": 5.0625,
+        "z": 0.16
+      },
+      "walkable": false
+    },
+    {
+      "material": "brk_dark",
+      "position": {
+        "x": 17,
+        "y": 5.4825,
+        "z": 9.72
+      },
+      "size": {
+        "x": 7.92,
+        "y": 0.16,
+        "z": 0.16
+      },
+      "walkable": false
+    },
+    {
+      "material": "brk_dark",
+      "position": {
+        "x": 13.120000000000001,
+        "y": 7.7,
+        "z": 9.72
+      },
+      "size": {
+        "x": 0.16,
+        "y": 4.2749999999999995,
+        "z": 0.16
+      },
+      "walkable": false
+    },
+    {
+      "material": "brk_dark",
+      "position": {
+        "x": 17,
+        "y": 9.9175,
+        "z": 9.72
+      },
+      "size": {
+        "x": 7.92,
+        "y": 0.16,
+        "z": 0.16
+      },
+      "walkable": false
+    },
+    {
+      "material": "brk_dark",
+      "position": {
+        "x": 20.88,
+        "y": 7.7,
+        "z": 9.72
+      },
+      "size": {
+        "x": 0.16,
+        "y": 4.2749999999999995,
+        "z": 0.16
+      },
+      "walkable": false
+    },
+    {
+      "material": "brk_dark",
+      "position": {
+        "x": 35.92,
+        "y": 5.182500000000001,
+        "z": -13
+      },
+      "size": {
+        "x": 0.16,
+        "y": 0.16,
+        "z": 7.92
+      },
+      "walkable": false
+    },
+    {
+      "material": "brk_dark",
+      "position": {
+        "x": 35.92,
+        "y": 7.4,
+        "z": -16.88
+      },
+      "size": {
+        "x": 0.16,
+        "y": 4.2749999999999995,
+        "z": 0.16
+      },
+      "walkable": false
+    },
+    {
+      "material": "brk_dark",
+      "position": {
+        "x": 35.92,
+        "y": 9.6175,
+        "z": -13
+      },
+      "size": {
+        "x": 0.16,
+        "y": 0.16,
+        "z": 7.92
+      },
+      "walkable": false
+    },
+    {
+      "material": "brk_dark",
+      "position": {
+        "x": 35.92,
+        "y": 7.4,
+        "z": -9.120000000000001
+      },
+      "size": {
+        "x": 0.16,
+        "y": 4.2749999999999995,
+        "z": 0.16
+      },
+      "walkable": false
+    },
+    {
+      "ceiling": true,
+      "material": "neon_violet",
+      "position": {
+        "x": -11.7,
+        "y": 10.9,
+        "z": -7
+      },
+      "size": {
+        "x": 0.08,
+        "y": 0.1,
+        "z": 32
+      },
+      "walkable": false
+    },
+    {
+      "ceiling": true,
+      "material": "neon_amber",
+      "position": {
+        "x": 6,
+        "y": 10.9,
+        "z": 9.68
+      },
+      "size": {
+        "x": 34,
+        "y": 0.1,
+        "z": 0.08
+      },
+      "walkable": false
+    },
+    {
+      "ceiling": true,
+      "material": "neon_violet",
+      "position": {
+        "x": 30,
+        "y": 10.9,
+        "z": -23.85
+      },
+      "size": {
+        "x": 11,
+        "y": 0.1,
+        "z": 0.08
+      },
+      "walkable": false
     }
   ],
   "civilians": [
@@ -5211,6 +6686,54 @@
       "texture": "trm_kurogane_stencil",
       "textureFolder": "posters",
       "yaw": 3.141592653589793
+    },
+    {
+      "opacity": 1,
+      "position": {
+        "x": -11.770000000000001,
+        "y": 6.6,
+        "z": 2.2
+      },
+      "size": {
+        "h": 5.0625,
+        "w": 9
+      },
+      "surface": "wall",
+      "texture": "run22_mural_freight",
+      "textureFolder": "posters",
+      "yaw": 1.5707963267948966
+    },
+    {
+      "opacity": 1,
+      "position": {
+        "x": 17,
+        "y": 7.7,
+        "z": 9.770000000000001
+      },
+      "size": {
+        "h": 4.2749999999999995,
+        "w": 7.6
+      },
+      "surface": "wall",
+      "texture": "run22_mural_freight",
+      "textureFolder": "posters",
+      "yaw": 3.141592653589793
+    },
+    {
+      "opacity": 1,
+      "position": {
+        "x": 35.97,
+        "y": 7.4,
+        "z": -13
+      },
+      "size": {
+        "h": 4.2749999999999995,
+        "w": 7.6
+      },
+      "surface": "wall",
+      "texture": "run22_mural_freight",
+      "textureFolder": "posters",
+      "yaw": -1.5707963267948966
     }
   ],
   "decor": [
@@ -5231,15 +6754,6 @@
         "z": -2
       },
       "yaw": 0
-    },
-    {
-      "model": "port_container_20_navy",
-      "position": {
-        "x": 0,
-        "y": 5.4,
-        "z": -11
-      },
-      "yaw": 0.23561944901923448
     },
     {
       "model": "trm_truss",
@@ -9365,9 +10879,412 @@
         "z": 19.5
       },
       "range": 6
+    },
+    {
+      "color": "#3d7bff",
+      "floorY": 0,
+      "groundGlow": false,
+      "intensity": 9,
+      "position": {
+        "x": -23.25,
+        "y": 3.7,
+        "z": -17
+      },
+      "range": 8
+    },
+    {
+      "color": "#3d7bff",
+      "floorY": 0,
+      "groundGlow": false,
+      "intensity": 9,
+      "position": {
+        "x": -12.75,
+        "y": 3.7,
+        "z": -11
+      },
+      "range": 8
+    },
+    {
+      "color": "#ffae1a",
+      "floorY": 0,
+      "groundGlow": false,
+      "intensity": 16,
+      "position": {
+        "x": -35.25,
+        "y": 5.5,
+        "z": -17
+      },
+      "range": 10
+    },
+    {
+      "color": "#ffae1a",
+      "floorY": 0,
+      "groundGlow": false,
+      "intensity": 16,
+      "position": {
+        "x": -24.75,
+        "y": 5.5,
+        "z": -11
+      },
+      "range": 10
+    },
+    {
+      "color": "#6dff4a",
+      "floorY": 0,
+      "groundGlow": false,
+      "intensity": 9,
+      "position": {
+        "x": -33.4,
+        "y": 3.7,
+        "z": 10.75
+      },
+      "range": 8
+    },
+    {
+      "color": "#6dff4a",
+      "floorY": 0,
+      "groundGlow": false,
+      "intensity": 9,
+      "position": {
+        "x": -26.6,
+        "y": 3.7,
+        "z": 23.25
+      },
+      "range": 8
+    },
+    {
+      "color": "#6dff4a",
+      "floorY": 0,
+      "groundGlow": false,
+      "intensity": 9,
+      "position": {
+        "x": -6.4,
+        "y": 3.7,
+        "z": 10.75
+      },
+      "range": 8
+    },
+    {
+      "color": "#6dff4a",
+      "floorY": 0,
+      "groundGlow": false,
+      "intensity": 9,
+      "position": {
+        "x": 0.3999999999999999,
+        "y": 3.7,
+        "z": 23.25
+      },
+      "range": 8
+    },
+    {
+      "color": "#ffae1a",
+      "floorY": 0,
+      "groundGlow": false,
+      "intensity": 16,
+      "position": {
+        "x": 11.6,
+        "y": 7,
+        "z": 10.75
+      },
+      "range": 10
+    },
+    {
+      "color": "#ffae1a",
+      "floorY": 0,
+      "groundGlow": false,
+      "intensity": 16,
+      "position": {
+        "x": 18.4,
+        "y": 7,
+        "z": 23.25
+      },
+      "range": 10
+    },
+    {
+      "color": "#8a5cff",
+      "floorY": 0,
+      "groundGlow": false,
+      "intensity": 16,
+      "position": {
+        "x": 24.75,
+        "y": 7,
+        "z": 14
+      },
+      "range": 10
+    },
+    {
+      "color": "#8a5cff",
+      "floorY": 0,
+      "groundGlow": false,
+      "intensity": 16,
+      "position": {
+        "x": 35.25,
+        "y": 7,
+        "z": 20
+      },
+      "range": 10
+    },
+    {
+      "color": "#3d7bff",
+      "floorY": 0,
+      "groundGlow": false,
+      "intensity": 9,
+      "position": {
+        "x": -23.25,
+        "y": 3.7,
+        "z": 14
+      },
+      "range": 8
+    },
+    {
+      "color": "#3d7bff",
+      "floorY": 0,
+      "groundGlow": false,
+      "intensity": 9,
+      "position": {
+        "x": -12.75,
+        "y": 3.7,
+        "z": 20
+      },
+      "range": 8
+    },
+    {
+      "color": "#8a5cff",
+      "floorY": 0,
+      "groundGlow": false,
+      "intensity": 9,
+      "position": {
+        "x": -33.4,
+        "y": 3.7,
+        "z": -3.25
+      },
+      "range": 8
+    },
+    {
+      "color": "#8a5cff",
+      "floorY": 0,
+      "groundGlow": false,
+      "intensity": 9,
+      "position": {
+        "x": -26.6,
+        "y": 3.7,
+        "z": 9.25
+      },
+      "range": 8
+    },
+    {
+      "color": "#8a5cff",
+      "floorY": 0,
+      "groundGlow": false,
+      "intensity": 26,
+      "position": {
+        "x": -11.2,
+        "y": 9.9,
+        "z": -2
+      },
+      "range": 14
+    },
+    {
+      "color": "#8a5cff",
+      "floorY": 0,
+      "groundGlow": false,
+      "intensity": 24,
+      "position": {
+        "x": 30,
+        "y": 10.4,
+        "z": -23.2
+      },
+      "range": 14
     }
   ],
   "maxAlive": 9,
+  "mechanisms": [
+    {
+      "effects": [
+        {
+          "from": {
+            "x": 0,
+            "y": 6.7,
+            "z": -11
+          },
+          "kind": "mover",
+          "model": "port_container_20_navy",
+          "motion": "drop",
+          "ropeTopY": 9.9,
+          "shockM": 5,
+          "size": {
+            "x": 6.06,
+            "y": 2.59,
+            "z": 2.44
+          },
+          "to": {
+            "x": 0,
+            "y": 1.3,
+            "z": -11
+          }
+        }
+      ],
+      "id": "crane-drop",
+      "mode": "once",
+      "prompt": "dropLoad",
+      "triggers": [
+        {
+          "kind": "switch",
+          "look": "lever",
+          "position": {
+            "x": -11.76,
+            "y": 1.35,
+            "z": 9.2
+          },
+          "yaw": 1.5707963267948966
+        },
+        {
+          "kind": "switch",
+          "look": "button",
+          "position": {
+            "x": -12.24,
+            "y": 1.35,
+            "z": 9.2
+          },
+          "yaw": -1.5707963267948966
+        }
+      ]
+    },
+    {
+      "effects": [
+        {
+          "area": {
+            "x0": -12,
+            "x1": 36,
+            "z0": -24,
+            "z1": 10
+          },
+          "kind": "lights"
+        }
+      ],
+      "id": "hall-lights",
+      "mode": "toggle",
+      "prompt": "lightsOff",
+      "promptOn": "lightsOn",
+      "triggers": [
+        {
+          "kind": "switch",
+          "look": "breaker",
+          "position": {
+            "x": -11.76,
+            "y": 1.4,
+            "z": -12
+          },
+          "yaw": 1.5707963267948966
+        }
+      ]
+    },
+    {
+      "cooldownS": 18,
+      "effects": [
+        {
+          "durationS": 6,
+          "element": "steam",
+          "kind": "zone",
+          "position": {
+            "x": -18,
+            "y": 1.2,
+            "z": -14
+          },
+          "size": {
+            "x": 9,
+            "y": 2.4,
+            "z": 3.6
+          }
+        }
+      ],
+      "id": "pipe-steam",
+      "mode": "repeat",
+      "prompt": "steam",
+      "triggers": [
+        {
+          "kind": "switch",
+          "look": "valve",
+          "position": {
+            "x": -23.74,
+            "y": 1.3,
+            "z": -11.6
+          },
+          "yaw": 1.5707963267948966
+        }
+      ]
+    },
+    {
+      "cooldownS": 22,
+      "delayS": 0.8,
+      "effects": [
+        {
+          "durationS": 5,
+          "element": "electric",
+          "kind": "zone",
+          "position": {
+            "x": 30,
+            "y": 1,
+            "z": 16.6
+          },
+          "size": {
+            "x": 7,
+            "y": 2,
+            "z": 5.4
+          }
+        }
+      ],
+      "id": "iskra-case",
+      "mode": "repeat",
+      "prompt": "power",
+      "triggers": [
+        {
+          "kind": "switch",
+          "look": "none",
+          "position": {
+            "x": 30,
+            "y": 1,
+            "z": 21.4
+          },
+          "size": {
+            "x": 1.6,
+            "y": 1.2,
+            "z": 1
+          },
+          "yaw": 3.141592653589793
+        }
+      ]
+    },
+    {
+      "effects": [
+        {
+          "energy": true,
+          "heal": true,
+          "kind": "supply"
+        }
+      ],
+      "id": "secret-crate",
+      "mode": "once",
+      "prompt": "search",
+      "triggers": [
+        {
+          "kind": "switch",
+          "look": "none",
+          "position": {
+            "x": 8,
+            "y": 0.6,
+            "z": 22.4
+          },
+          "size": {
+            "x": 1.4,
+            "y": 1.2,
+            "z": 1.4
+          },
+          "yaw": 1.5707963267948966
+        }
+      ]
+    }
+  ],
   "minSpawnDistance": 10,
   "name": "Terminal transportowy Kurogane Arms",
   "playerSpawn": {

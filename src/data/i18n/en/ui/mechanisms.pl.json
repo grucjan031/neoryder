@@ -18,9 +18,11 @@
     "jukeboxOff": "Stop the jukebox",
     "search": "Search",
     "read": "Read",
-    "co2": "Fire the CO2 jets"
+    "co2": "Fire the CO2 jets",
+    "halon": "Trigger the halon system"
   },
   "messages": {
-    "supply": "Stash found"
+    "supply": "Stash found",
+    "iskraFile": "ISKRA file: “The object only answers those who are not looking for it.”"
   }
 }
