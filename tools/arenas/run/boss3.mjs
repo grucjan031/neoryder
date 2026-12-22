@@ -74,6 +74,17 @@ function sign(k, id, x, y, z, w, yaw) {
   );
 }
 
+function floorDecal(k, texture, x, z, w, h, yaw, opacity) {
+  k.decals.push({
+    texture,
+    surface: 'floor',
+    position: vec(x, 0.013, z),
+    yaw,
+    size: { w, h },
+    opacity,
+  });
+}
+
 function shell(k) {
   k.ground(R(-X, X, -Z, Z), 0, 'gol_floor');
   k.solid(
@@ -116,7 +127,7 @@ function shell(k) {
     }
   };
   band(0, 0.5, 0.1, DARK);
-  for (const z of [-20, -9.5, -2.5, 4.5, 11.5])
+  for (const z of [-16.5, -9.5, -2.5, 4.5, 11.5])
     for (const s of [-1, 1])
       box(k, s * (X - 0.2), HALL / 2, z, 0.4, HALL, 0.7, STEEL, still);
   for (const x of [-X + 0.3, -14.2, -7, 7, 14.2, X - 0.3])
@@ -127,17 +138,27 @@ function shell(k) {
     for (const s of [-1, 1])
       if (z < 20) k.deco('gol_pipes', s * X, 9.6, z - 0, s > 0 ? -Q : Q);
   }
+  // Pola stropu między kratownicami: żebra, kanały i koryta kablowe.
+  for (const [i, z] of [-15, -5, 5, 15].entries())
+    for (const [j, x] of [-22.5, -7.5, 7.5, 22.5].entries())
+      k.deco('gol_ceiling', x, HALL, z, (i + j) % 2 ? PI : 0);
+  for (const x of [-22.5, -7.5, 7.5, 22.5])
+    k.deco('gol_ceiling', x, HALL, 24.4, 0);
   for (const x of [-22, -11, 11, 22])
     for (const z of [-15, -5, 5, 15]) k.deco('gol_lamp', x, HALL, z, Q);
-  // Silnik świeci ośmioma najbliższymi lampami, więc jest ich mało i sięgają daleko.
-  for (const x of [-16, 16])
-    for (const z of [-13, 13]) k.light(x, 7.4, z, COLOR.warm, 62, 26);
+  // Moduły techniczne w narożach hali i nad pomostem.
+  for (const s of [-1, 1]) {
+    k.deco('gol_unit_vent', s * X, 4.7, -21.3, -s * Q);
+    if (s > 0) k.deco('gol_unit_pumps', X, 4.7, 15.5, -Q);
+    k.deco('gol_unit_vent', s * 24, 6.9, Z, PI);
+    k.deco('gol_unit_pumps', s * 14.5, 6.9, Z, PI);
+  }
 }
 
 function chamber(k, placer) {
   const { x, z } = ZERO;
   const { r, plinth } = CHAMBER;
-  k.deco('gol_chamber', x, 0, z);
+  k.deco('gol_zero', x, 0, z);
   const top = vec(0, plinth, z + r + 0.4),
     foot = vec(0, 0, z + r + 2.6);
   k.p.ramp({ from: foot, to: top, width: 4, material: STEEL });
@@ -179,12 +200,40 @@ function chamber(k, placer) {
     );
   }
   placer.reserve(R(-6, 6, -Z, z + r + 2.6));
-  k.deco('gol_debris_a', 0, 0, -12, 0.4);
-  k.deco('gol_debris_b', -4.4, 0, -13.4, 2);
-  k.deco('gol_debris_b', 4.8, 0, -10.6, 4);
-  k.deco('gol_debris_b', 1.2, plinth, z + 1, 1);
-  k.light(0, 4.6, z + 1, COLOR.green, 60, 16);
-  k.light(0, 9.5, z + 5.6, COLOR.amber, 30, 12);
+  k.deco('gol_burst_a', 0, 0, -11.6, 0.4);
+  k.deco('gol_burst_b', -5.6, 0, -13.4, 2);
+  k.deco('gol_burst_b', 5.4, 0, -10.2, 4);
+  k.deco('gol_burst_b', 1.2, plinth, z + 1, 1);
+  // Zielona komora to jedyne bardzo jasne miejsce północy: prowadzi wzrok od wejścia.
+  k.light(0, 4.4, z + 0.6, COLOR.green, 120, 20, { priority: 14 });
+  k.light(0, 8.6, z + 7.4, COLOR.amber, 34, 11, {
+    flicker: { pattern: 'fail' },
+  });
+  // Płyn i ślady stóp prowadzą od wyrwy na krąg prób.
+  floorDecal(k, 'gol_spill', 0, -12.9, 8.4, 8.4, 0.3, 0.92);
+  floorDecal(k, 'gol_spill', -4.6, -16.2, 4.2, 4.2, 2.1, 0.9);
+  [
+    [0.95, -9.2, 0.16, 0.95],
+    [-0.85, -7.3, -0.1, 0.85],
+    [1.15, -5.2, 0.2, 0.7],
+    [-0.5, -3.1, 0, 0.5],
+    [1.5, -1.2, 0.35, 0.32],
+  ].forEach(([fx, fz, yaw, opacity]) =>
+    floorDecal(k, 'gol_footprint', fx, fz, 1.25, 1.25, PI + yaw, opacity),
+  );
+  // Wyrwane wrota komory: jedyna nowa osłona przed wyrwą.
+  placer.prop('gol_door_torn', -7, -9.4, 0, 0);
+  floorDecal(k, 'gol_claws', -3.4, -6.4, 2.6, 2.6, 0.7, 0.9);
+  floorDecal(k, 'gol_claws', 6.6, -4.4, 2.2, 2.2, -0.9, 0.85);
+  for (const s of [-1, 1]) {
+    k.deco('gol_trunk', s * 8.6, 0, -25.1);
+    k.deco('gol_trunk', s * 14.4, 0, -25.1);
+    // Kanały odżywki od zbiorników do komory.
+    for (let i = 0; i < 7; i++)
+      k.deco('gol_channel', s * 25, 0, -14.4 + i * 4, Q);
+    for (let i = 0; i < 5; i++)
+      k.deco('gol_channel', s * (23 - i * 4), 0, -16.6);
+  }
   box(k, 0, HALL - 0.95, z + 5.5, 0.12, 1.9, 0.12, DARK, overhead);
   for (const s of [-1, 1])
     box(k, s * 3, HALL - 0.95, z + 5.5, 0.12, 1.9, 0.12, DARK, overhead);
@@ -193,12 +242,16 @@ function chamber(k, placer) {
   k.fx('steam', -3.6, 0, z + 6.4, 3);
   k.fx('sparks', -3.6, 7.6, z + 2.6, 2);
   k.fx('sparks', 2.2, 6.4, z + 0.6, 2);
+  k.deco('gol_screen_xray', -10.8, 6.4, -Z);
+  poster(k, 'gol_xray', -10.8, 6.4, -Z + 0.13, 4.4, 4.4, 0);
+  k.deco('gol_screen_vitals', 10.9, 6.6, -Z);
+  poster(k, 'gol_vitals', 10.9, 6.6, -Z + 0.13, 6.4, 3.2, 0);
   for (const s of [-1, 1]) {
-    k.deco('gol_screen_xray', s * 10.6, 6.6, -Z);
-    poster(k, 'gol_xray', s * 10.6, 6.6, -Z + 0.13, 4.4, 4.4, 0);
-    k.deco('gol_screen_vitals', s * 21.4, 7.2, -Z);
-    poster(k, 'gol_vitals', s * 21.4, 7.2, -Z + 0.13, 6.4, 3.2, 0);
+    k.deco('gol_lodge', s * 22, 6.1, -Z);
+    k.light(s * 22, 7.4, -Z + 2.6, COLOR.warm, 26, 9);
   }
+  k.deco('gol_unit_pumps', -X, 0.2, -21.3, Q);
+  k.solid(R(-X, -X + 0.9, -24.3, -18.3), 0, 3.4, 'metal', hidden);
 }
 
 function tanks(k, placer) {
@@ -208,6 +261,7 @@ function tanks(k, placer) {
         (i * 2 + (s > 0 ? 1 : 0)) % 3
       ];
       const x = s * 27.85;
+      k.deco('gol_alcove', s * X, 0, z, -s * Q);
       k.deco(model, x, 0, z, -s * Q);
       for (const a of [0, PI / 4])
         box(k, x, 3, z, 2.9, 6, 2.9, 'glass_clear', {
@@ -218,9 +272,10 @@ function tanks(k, placer) {
     }
   });
   for (const s of [-1, 1])
-    for (const z of [-9.5, 4.5]) k.light(s * 24.6, 3, z, COLOR.green, 30, 13);
-  sign(k, 'nursery', X - 0.46, 8.3, -2.5, 6, -Q);
-  sign(k, 'goliat', -X + 0.46, 8.3, -2.5, 6, Q);
+    for (const z of [-9.5, 4.5])
+      k.light(s * 25.4, 3.4, z, COLOR.green, 46, 13, { groundGlow: false });
+  sign(k, 'nursery', X - 0.72, 8.55, -2.5, 6, -Q);
+  sign(k, 'goliat', -X + 0.72, 8.55, -2.5, 6, Q);
 }
 
 function arena(k, placer) {
@@ -242,9 +297,10 @@ function arena(k, placer) {
     yaw: 0,
     size: { w: 13, h: 13 },
     opacity: 1,
+    lit: true,
   });
   k.deco('gol_surgeon', 0, HALL, 0, 0.3);
-  k.light(0, 7, 0, COLOR.warm, 62, 20);
+  k.light(0, 6, 0, COLOR.warm, 105, 17, { priority: 6 });
   placer.prop('gol_table', -7.6, 3.4, 0, 0);
   for (const [x, z, t] of [
     [-5, 13.4, 0],
@@ -265,7 +321,7 @@ function north(k, placer) {
     placer.prop('lab_cryo_server_rack', -28.6 + i * 1.5, -Z + 0.9, 0, 0);
   placer.prop('lab_mainframe_console', -24.6, -21, 0, 2);
   placer.prop('lab_mainframe_console', -20.4, -21, 0, 2);
-  k.light(-22, 3.6, -22.8, COLOR.blue, 40, 12);
+  k.light(-22, 3.4, -22.2, COLOR.blue, 60, 12);
   // Cele wcześniejszych obiektów.
   const back = -Z,
     front = -21.4;
@@ -281,6 +337,7 @@ function north(k, placer) {
   for (let i = 0; i < 3; i++) {
     const x = 18.5 + i * 4.3;
     k.deco('gol_cage', x, 0, front);
+    k.deco('gol_cell', x, 0, back);
     box(k, x, 2.15, front, 4, 4.3, 0.3, 'metal', hidden);
     box(
       k,
@@ -294,7 +351,9 @@ function north(k, placer) {
       still,
     );
   }
-  k.light(22.8, 2.6, -22.4, COLOR.amber, 26, 11);
+  k.light(22.8, 2.9, -22.6, COLOR.amber, 44, 10, {
+    flicker: { pattern: 'buzz' },
+  });
   placer.reserve(R(16, X, back, front + 0.4));
   box(k, 15.3, 1.7, -Z + 0.05, 1.3, 1.3, 0.1, DARK, still);
   poster(k, 'gol_note_feed', 15.3, 1.7, -Z + 0.115, 1.2, 1.2, 0);
@@ -302,12 +361,14 @@ function north(k, placer) {
 
 function gallery(k, placer) {
   const y = GALLERY;
-  deck(k, R(-X, X, EDGE, Z), y, STEEL, 0.3);
+  deck(k, R(-X, X, EDGE, Z), y, 'gol_floor', 0.3);
   box(k, 0, y - 0.2, EDGE + 0.02, 2 * X, 0.4, 0.14, 'hazard', still);
   for (const x of [-18, -8.6, 8.6, 18]) {
     box(k, x, (y - 0.3) / 2, EDGE + 0.5, 0.5, y - 0.3, 0.5, DARK, still);
     placer.reserve(R(x - 0.4, x + 0.4, EDGE, EDGE + 1));
   }
+  for (const x of [-25, -15, -5, 5, 15, 25])
+    k.deco('gol_underdeck', x, y - 0.3, 22.9);
   const sx = 23.2;
   const rails = (from, to) => {
     const n = Math.round((to - from) / 2),
@@ -331,6 +392,11 @@ function gallery(k, placer) {
     rails(...(s > 0 ? [24.4, X] : [-X, -24.4]));
     rails(...(s > 0 ? [8, 22] : [-22, -8]));
     k.deco('gol_stairs', x, 0, EDGE, Q);
+    // Bieg rośnie na południe: lico zabudowy ku hali i ku ścianie.
+    k.deco('gol_stair_side', x - 1.16, 0, EDGE - STAIR.run, -Q);
+    k.deco('gol_stair_side_b', x + 1.16, 0, EDGE - STAIR.run, -Q);
+    k.deco('gol_unit_pumps', s * X, y + 0.35, 22.8, -s * Q);
+    box(k, s * (X - 0.5), y + 1.7, 22.8, 1, 3.4, 6, 'metal', hidden);
     k.p.ramp({
       from: vec(x, 0, EDGE - STAIR.run),
       to: vec(x, y, EDGE),
@@ -391,6 +457,10 @@ function gallery(k, placer) {
   for (const x of [-4, 4])
     box(k, x, top - 0.06, 22.6, 2.4, 0.1, 0.5, 'light_panel', still);
   k.light(0, y + 1.9, 22.9, COLOR.warm, 16, 12);
+  placer.prop('off_lounge_sofa', -9.8, Z - 0.7, y, 2);
+  placer.prop('off_coffee_machine', -25, Z - 0.6, y, 2);
+  placer.prop('lab_prototype_weapon_rack', 9.8, Z - 0.5, y, 2);
+  placer.prop('off_kitchenette_counter', 25, Z - 0.6, y, 2);
   sign(k, 'control', 0, y + 3.15, EDGE - 0.07, 3.2, PI);
   poster(k, 'gol_note_safety', -5.4, y + 1.8, Z - 0.02, 1.3, 1.3, PI);
   poster(k, 'gol_note_order', 5.4, y + 1.8, Z - 0.02, 1.3, 1.3, PI);
@@ -398,6 +468,8 @@ function gallery(k, placer) {
     placer.prop('lab_classified_cabinet', s * 12, Z - 0.5, y, 2);
     placer.prop('lab_classified_cabinet', s * 13.8, Z - 0.5, y, 2);
     placer.prop('lab_security_desk', s * 18, Z - 1, y, 2);
+    placer.prop('lab_locker_bank', s * 21.6, Z - 0.5, y, 2);
+    placer.prop('lab_locker_bank', s * 28.2, Z - 0.5, y, 2);
     k.deco('gol_lamp', s * 16, HALL, 22.8);
   }
 }
@@ -420,15 +492,43 @@ function southBays(k, placer) {
   placer.prop('lab_centrifuge_bench', 25.2, Z - 0.75, 0, 2);
   placer.prop('lab_hazmat_suit_rack', 8.4, Z - 0.5, 0, 2);
   placer.prop('lab_hazmat_suit_rack', -8.4, Z - 0.5, 0, 2);
-  placer.prop('lab_cocoon_incubator', -X + 0.8, 17, 0, 1);
-  placer.prop('lab_cocoon_incubator', -X + 0.8, 15, 0, 1);
-  placer.prop('lab_cocoon_incubator', X - 0.8, 17, 0, 3);
-  placer.prop('lab_cocoon_incubator', X - 0.8, 15, 0, 3);
+  // Uprząż transportowa czeka na następnego ochotnika.
+  placer.prop('gol_cradle', -X + 1.15, 15.5, 0, 1);
+  k.light(-26.2, 4.4, 14.6, COLOR.warm, 36, 9, {
+    groundGlow: false,
+    priority: 3,
+    visibleFrom: { x0: -X, x1: -12, z0: 0, z1: Z },
+  });
+  for (const z of [17, 15])
+    placer.prop('lab_cocoon_incubator', X - 0.8, z, 0, 3);
+  // Zabiegi: parawany między łóżkami i stół operacyjny na środku; analityka: wyspa mikroskopów.
+  for (const x of [-24.7, -20.1])
+    placer.prop('kz_clinic_curtain', x, 22.6, 0, 1);
+  placer.prop('bw_operating_table', -15.4, 22.4, 0, 1);
+  placer.prop('kz_clinic_lamp', -13.6, 21.2, 0, 0);
+  placer.prop('res_instrument_trolley', -16.8, 21, 0, 0);
+  placer.prop('brc_sample_fridge', -X + 0.5, 24.8, 0, 1);
+  placer.prop('brc_sample_rack', -X + 0.5, 23, 0, 1);
+  placer.prop('bw_lab_analyzer_bench', 20.8, 22.3, 0, 0);
+  placer.prop('bw_lab_analyzer_bench', 20.8, 21.4, 0, 2);
+  for (const z of [21.2, 23, 24.8])
+    placer.prop('brc_tank_humanoid', X - 0.9, z, 0, 3);
   for (const x of [-25, -15, 0, 15, 25]) {
-    box(k, x, GALLERY - 0.34, 22.8, 2.6, 0.08, 0.4, 'light_panel', still);
+    box(k, x, GALLERY - 0.62, 22.8, 2.6, 0.08, 0.4, 'light_panel', still);
   }
-  for (const x of [-20, 0, 18])
-    k.light(x, 2.7, 21.6, COLOR.warm, x ? 27 : 13, 14);
+  // Lampy pod pomostem liczą się tylko z południowej połowy hali.
+  const south = { x0: -X, x1: X, z0: 6, z1: Z };
+  k.light(-20, 2.9, 21.8, COLOR.warm, 34, 13, {
+    groundGlow: false,
+    priority: 3,
+    visibleFrom: south,
+  });
+  k.light(19, 2.9, 21.8, COLOR.blue, 46, 13, {
+    groundGlow: false,
+    priority: 3,
+    visibleFrom: south,
+  });
+  k.light(0, 2.7, 22, COLOR.warm, 12, 11);
   sign(k, 'surgery', -14, 3.55, EDGE + 0.5, 3.6, PI);
 }
 

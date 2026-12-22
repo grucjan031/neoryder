@@ -20,12 +20,12 @@
     "gustPeriodS": 7
   },
   "fog": {
-    "color": "#141d26",
-    "density": 0.004,
+    "color": "#0e1a1a",
+    "density": 0.007,
     "heightM": 9,
-    "strength": 0.18,
-    "nearM": 24,
-    "farM": 100
+    "strength": 0.42,
+    "nearM": 16,
+    "farM": 80
   },
   "surface": {
     "gloss": 0,
@@ -33,8 +33,8 @@
     "puddles": 0
   },
   "lighting": {
-    "hemiIntensity": 5.4,
-    "keyIntensity": 1.9,
+    "hemiIntensity": 2.0,
+    "keyIntensity": 0.55,
     "panoramaEnabled": false
   },
   "sky": {

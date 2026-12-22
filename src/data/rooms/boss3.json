@@ -282,7 +282,7 @@
       "position": {
         "x": -29.8,
         "y": 6,
-        "z": -20
+        "z": -16.5
       },
       "size": {
         "x": 0.4,
@@ -296,7 +296,7 @@
       "position": {
         "x": 29.8,
         "y": 6,
-        "z": -20
+        "z": -16.5
       },
       "size": {
         "x": 0.4,
@@ -841,6 +841,21 @@
       "walkable": false
     },
     {
+      "instance": true,
+      "material": "metal",
+      "model": "gol_door_torn",
+      "position": {
+        "x": -7,
+        "y": 0.45,
+        "z": -9.4
+      },
+      "size": {
+        "x": 4.6,
+        "y": 0.9,
+        "z": 3.4
+      }
+    },
+    {
       "ceiling": true,
       "material": "gol_dark",
       "position": {
@@ -900,6 +915,21 @@
       "walkable": false
     },
     {
+      "material": "metal",
+      "position": {
+        "x": -29.55,
+        "y": 1.7,
+        "z": -21.3
+      },
+      "size": {
+        "x": 0.8999999999999986,
+        "y": 3.4,
+        "z": 6
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
       "material": "glass_clear",
       "position": {
         "x": -27.85,
@@ -1222,8 +1252,8 @@
     {
       "material": "gol_dark",
       "position": {
-        "x": 29.54,
-        "y": 8.3,
+        "x": 29.28,
+        "y": 8.55,
         "z": -2.5
       },
       "size": {
@@ -1236,8 +1266,8 @@
     {
       "material": "gol_dark",
       "position": {
-        "x": -29.54,
-        "y": 8.3,
+        "x": -29.28,
+        "y": 8.55,
         "z": -2.5
       },
       "size": {
@@ -1818,7 +1848,7 @@
       "walkable": false
     },
     {
-      "material": "gol_steel",
+      "material": "gol_floor",
       "position": {
         "x": 0,
         "y": 4.449999999999999,
@@ -1927,6 +1957,21 @@
         "x": 14,
         "y": 1.08,
         "z": 0.1
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": -29.5,
+        "y": 6.3,
+        "z": 22.8
+      },
+      "size": {
+        "x": 1,
+        "y": 3.4,
+        "z": 6
       },
       "visible": false,
       "walkable": false
@@ -2115,6 +2160,21 @@
         "x": 14,
         "y": 1.08,
         "z": 0.1
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 29.5,
+        "y": 6.3,
+        "z": 22.8
+      },
+      "size": {
+        "x": 1,
+        "y": 3.4,
+        "z": 6
       },
       "visible": false,
       "walkable": false
@@ -2648,6 +2708,86 @@
       "walkable": false
     },
     {
+      "instance": true,
+      "material": "metal",
+      "model": "off_lounge_sofa",
+      "position": {
+        "x": -9.8,
+        "y": 5.074999999999999,
+        "z": 25.3
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.141592653589793,
+        "z": 0
+      },
+      "size": {
+        "x": 2.6,
+        "y": 0.95,
+        "z": 1.05
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "off_coffee_machine",
+      "position": {
+        "x": -25,
+        "y": 5.375,
+        "z": 25.4
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.141592653589793,
+        "z": 0
+      },
+      "size": {
+        "x": 1.4,
+        "y": 1.55,
+        "z": 0.85
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "lab_prototype_weapon_rack",
+      "position": {
+        "x": 9.8,
+        "y": 5.699999999999999,
+        "z": 25.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.141592653589793,
+        "z": 0
+      },
+      "size": {
+        "x": 2.4,
+        "y": 2.2,
+        "z": 0.8
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "off_kitchenette_counter",
+      "position": {
+        "x": 25,
+        "y": 5.699999999999999,
+        "z": 25.4
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.141592653589793,
+        "z": 0
+      },
+      "size": {
+        "x": 3.6,
+        "y": 2.2,
+        "z": 0.9
+      }
+    },
+    {
       "material": "gol_dark",
       "position": {
         "x": 0,
@@ -2724,6 +2864,46 @@
     {
       "instance": true,
       "material": "metal",
+      "model": "lab_locker_bank",
+      "position": {
+        "x": -21.6,
+        "y": 5.6499999999999995,
+        "z": 25.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.141592653589793,
+        "z": 0
+      },
+      "size": {
+        "x": 2.4,
+        "y": 2.1,
+        "z": 0.65
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "lab_locker_bank",
+      "position": {
+        "x": -28.2,
+        "y": 5.6499999999999995,
+        "z": 25.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.141592653589793,
+        "z": 0
+      },
+      "size": {
+        "x": 2.4,
+        "y": 2.1,
+        "z": 0.65
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
       "model": "lab_classified_cabinet",
       "position": {
         "x": 12,
@@ -2779,6 +2959,46 @@
         "x": 3.4,
         "y": 1.25,
         "z": 1.4
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "lab_locker_bank",
+      "position": {
+        "x": 21.6,
+        "y": 5.6499999999999995,
+        "z": 25.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.141592653589793,
+        "z": 0
+      },
+      "size": {
+        "x": 2.4,
+        "y": 2.1,
+        "z": 0.65
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "lab_locker_bank",
+      "position": {
+        "x": 28.2,
+        "y": 5.6499999999999995,
+        "z": 25.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.141592653589793,
+        "z": 0
+      },
+      "size": {
+        "x": 2.4,
+        "y": 2.1,
+        "z": 0.65
       }
     },
     {
@@ -3092,11 +3312,11 @@
     {
       "instance": true,
       "material": "metal",
-      "model": "lab_cocoon_incubator",
+      "model": "gol_cradle",
       "position": {
-        "x": -29.2,
-        "y": 1.05,
-        "z": 17
+        "x": -28.85,
+        "y": 2.6,
+        "z": 15.5
       },
       "rotation": {
         "x": 0,
@@ -3104,29 +3324,9 @@
         "z": 0
       },
       "size": {
-        "x": 1.1,
-        "y": 2.1,
-        "z": 1.1
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "lab_cocoon_incubator",
-      "position": {
-        "x": -29.2,
-        "y": 1.05,
-        "z": 15
-      },
-      "rotation": {
-        "x": 0,
-        "y": 1.5707963267948966,
-        "z": 0
-      },
-      "size": {
-        "x": 1.1,
-        "y": 2.1,
-        "z": 1.1
+        "x": 4.2,
+        "y": 5.2,
+        "z": 2.2
       }
     },
     {
@@ -3167,13 +3367,238 @@
         "x": 1.1,
         "y": 2.1,
         "z": 1.1
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "kz_clinic_curtain",
+      "position": {
+        "x": -24.7,
+        "y": 1.15,
+        "z": 22.6
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.5707963267948966,
+        "z": 0
+      },
+      "size": {
+        "x": 2.3,
+        "y": 2.3,
+        "z": 0.24
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "kz_clinic_curtain",
+      "position": {
+        "x": -20.1,
+        "y": 1.15,
+        "z": 22.6
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.5707963267948966,
+        "z": 0
+      },
+      "size": {
+        "x": 2.3,
+        "y": 2.3,
+        "z": 0.24
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "bw_operating_table",
+      "position": {
+        "x": -15.4,
+        "y": 0.4997,
+        "z": 22.4
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.5707963267948966,
+        "z": 0
+      },
+      "size": {
+        "x": 0.9,
+        "y": 0.9994,
+        "z": 2.1974
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "kz_clinic_lamp",
+      "position": {
+        "x": -13.6,
+        "y": 0.8,
+        "z": 21.2
+      },
+      "size": {
+        "x": 1.899,
+        "y": 1.6,
+        "z": 1.499
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "res_instrument_trolley",
+      "position": {
+        "x": -16.8,
+        "y": 0.525,
+        "z": 21
+      },
+      "size": {
+        "x": 1.4,
+        "y": 1.05,
+        "z": 0.75
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "brc_sample_fridge",
+      "position": {
+        "x": -29.5,
+        "y": 1,
+        "z": 24.8
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.5707963267948966,
+        "z": 0
+      },
+      "size": {
+        "x": 0.9,
+        "y": 2,
+        "z": 0.7144999999999999
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "brc_sample_rack",
+      "position": {
+        "x": -29.5,
+        "y": 0.9,
+        "z": 23
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1.5707963267948966,
+        "z": 0
+      },
+      "size": {
+        "x": 1.86,
+        "y": 1.8,
+        "z": 0.6
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "bw_lab_analyzer_bench",
+      "position": {
+        "x": 20.8,
+        "y": 0.7498,
+        "z": 22.3
+      },
+      "size": {
+        "x": 2.4,
+        "y": 1.4996,
+        "z": 0.8
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "bw_lab_analyzer_bench",
+      "position": {
+        "x": 20.8,
+        "y": 0.7498,
+        "z": 21.4
+      },
+      "rotation": {
+        "x": 0,
+        "y": 3.141592653589793,
+        "z": 0
+      },
+      "size": {
+        "x": 2.4,
+        "y": 1.4996,
+        "z": 0.8
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "brc_tank_humanoid",
+      "position": {
+        "x": 29.1,
+        "y": 1.7479,
+        "z": 21.2
+      },
+      "rotation": {
+        "x": 0,
+        "y": 4.71238898038469,
+        "z": 0
+      },
+      "size": {
+        "x": 1.5,
+        "y": 3.4958,
+        "z": 1.5150000000000001
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "brc_tank_humanoid",
+      "position": {
+        "x": 29.1,
+        "y": 1.7479,
+        "z": 23
+      },
+      "rotation": {
+        "x": 0,
+        "y": 4.71238898038469,
+        "z": 0
+      },
+      "size": {
+        "x": 1.5,
+        "y": 3.4958,
+        "z": 1.5150000000000001
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
+      "model": "brc_tank_humanoid",
+      "position": {
+        "x": 29.1,
+        "y": 1.7479,
+        "z": 24.8
+      },
+      "rotation": {
+        "x": 0,
+        "y": 4.71238898038469,
+        "z": 0
+      },
+      "size": {
+        "x": 1.5,
+        "y": 3.4958,
+        "z": 1.5150000000000001
       }
     },
     {
       "material": "light_panel",
       "position": {
         "x": -25,
-        "y": 4.26,
+        "y": 3.9799999999999995,
         "z": 22.8
       },
       "size": {
@@ -3187,7 +3612,7 @@
       "material": "light_panel",
       "position": {
         "x": -15,
-        "y": 4.26,
+        "y": 3.9799999999999995,
         "z": 22.8
       },
       "size": {
@@ -3201,7 +3626,7 @@
       "material": "light_panel",
       "position": {
         "x": 0,
-        "y": 4.26,
+        "y": 3.9799999999999995,
         "z": 22.8
       },
       "size": {
@@ -3215,7 +3640,7 @@
       "material": "light_panel",
       "position": {
         "x": 15,
-        "y": 4.26,
+        "y": 3.9799999999999995,
         "z": 22.8
       },
       "size": {
@@ -3229,7 +3654,7 @@
       "material": "light_panel",
       "position": {
         "x": 25,
-        "y": 4.26,
+        "y": 3.9799999999999995,
         "z": 22.8
       },
       "size": {
@@ -3340,6 +3765,141 @@
   ],
   "decals": [
     {
+      "opacity": 0.92,
+      "position": {
+        "x": 0,
+        "y": 0.013,
+        "z": -12.9
+      },
+      "size": {
+        "h": 8.4,
+        "w": 8.4
+      },
+      "surface": "floor",
+      "texture": "gol_spill",
+      "yaw": 0.3
+    },
+    {
+      "opacity": 0.9,
+      "position": {
+        "x": -4.6,
+        "y": 0.013,
+        "z": -16.2
+      },
+      "size": {
+        "h": 4.2,
+        "w": 4.2
+      },
+      "surface": "floor",
+      "texture": "gol_spill",
+      "yaw": 2.1
+    },
+    {
+      "opacity": 0.95,
+      "position": {
+        "x": 0.95,
+        "y": 0.013,
+        "z": -9.2
+      },
+      "size": {
+        "h": 1.25,
+        "w": 1.25
+      },
+      "surface": "floor",
+      "texture": "gol_footprint",
+      "yaw": 3.3015926535897933
+    },
+    {
+      "opacity": 0.85,
+      "position": {
+        "x": -0.85,
+        "y": 0.013,
+        "z": -7.3
+      },
+      "size": {
+        "h": 1.25,
+        "w": 1.25
+      },
+      "surface": "floor",
+      "texture": "gol_footprint",
+      "yaw": 3.041592653589793
+    },
+    {
+      "opacity": 0.7,
+      "position": {
+        "x": 1.15,
+        "y": 0.013,
+        "z": -5.2
+      },
+      "size": {
+        "h": 1.25,
+        "w": 1.25
+      },
+      "surface": "floor",
+      "texture": "gol_footprint",
+      "yaw": 3.3415926535897933
+    },
+    {
+      "opacity": 0.5,
+      "position": {
+        "x": -0.5,
+        "y": 0.013,
+        "z": -3.1
+      },
+      "size": {
+        "h": 1.25,
+        "w": 1.25
+      },
+      "surface": "floor",
+      "texture": "gol_footprint",
+      "yaw": 3.141592653589793
+    },
+    {
+      "opacity": 0.32,
+      "position": {
+        "x": 1.5,
+        "y": 0.013,
+        "z": -1.2
+      },
+      "size": {
+        "h": 1.25,
+        "w": 1.25
+      },
+      "surface": "floor",
+      "texture": "gol_footprint",
+      "yaw": 3.491592653589793
+    },
+    {
+      "opacity": 0.9,
+      "position": {
+        "x": -3.4,
+        "y": 0.013,
+        "z": -6.4
+      },
+      "size": {
+        "h": 2.6,
+        "w": 2.6
+      },
+      "surface": "floor",
+      "texture": "gol_claws",
+      "yaw": 0.7
+    },
+    {
+      "opacity": 0.85,
+      "position": {
+        "x": 6.6,
+        "y": 0.013,
+        "z": -4.4
+      },
+      "size": {
+        "h": 2.2,
+        "w": 2.2
+      },
+      "surface": "floor",
+      "texture": "gol_claws",
+      "yaw": -0.9
+    },
+    {
       "opacity": 1,
       "position": {
         "x": 0,
@@ -3358,8 +3918,8 @@
     {
       "opacity": 1,
       "position": {
-        "x": -10.6,
-        "y": 6.6,
+        "x": -10.8,
+        "y": 6.4,
         "z": -25.87
       },
       "size": {
@@ -3374,43 +3934,11 @@
     {
       "opacity": 1,
       "position": {
-        "x": -21.4,
-        "y": 7.2,
-        "z": -25.87
-      },
-      "size": {
-        "h": 3.2,
-        "w": 6.4
-      },
-      "surface": "wall",
-      "texture": "gol_vitals",
-      "textureFolder": "posters",
-      "yaw": 0
-    },
-    {
-      "opacity": 1,
-      "position": {
-        "x": 10.6,
+        "x": 10.9,
         "y": 6.6,
         "z": -25.87
       },
       "size": {
-        "h": 4.4,
-        "w": 4.4
-      },
-      "surface": "wall",
-      "texture": "gol_xray",
-      "textureFolder": "posters",
-      "yaw": 0
-    },
-    {
-      "opacity": 1,
-      "position": {
-        "x": 21.4,
-        "y": 7.2,
-        "z": -25.87
-      },
-      "size": {
         "h": 3.2,
         "w": 6.4
       },
@@ -3422,8 +3950,8 @@
     {
       "opacity": 1,
       "position": {
-        "x": 29.465,
-        "y": 8.3,
+        "x": 29.205000000000002,
+        "y": 8.55,
         "z": -2.5
       },
       "size": {
@@ -3438,8 +3966,8 @@
     {
       "opacity": 1,
       "position": {
-        "x": -29.465,
-        "y": 8.3,
+        "x": -29.205000000000002,
+        "y": 8.55,
         "z": -2.5
       },
       "size": {
@@ -3452,6 +3980,7 @@
       "yaw": 1.5707963267948966
     },
     {
+      "lit": true,
       "opacity": 1,
       "position": {
         "x": 0,
@@ -3734,6 +4263,186 @@
       "yaw": 0
     },
     {
+      "model": "gol_ceiling",
+      "position": {
+        "x": -22.5,
+        "y": 12,
+        "z": -15
+      },
+      "yaw": 0
+    },
+    {
+      "model": "gol_ceiling",
+      "position": {
+        "x": -7.5,
+        "y": 12,
+        "z": -15
+      },
+      "yaw": 3.141592653589793
+    },
+    {
+      "model": "gol_ceiling",
+      "position": {
+        "x": 7.5,
+        "y": 12,
+        "z": -15
+      },
+      "yaw": 0
+    },
+    {
+      "model": "gol_ceiling",
+      "position": {
+        "x": 22.5,
+        "y": 12,
+        "z": -15
+      },
+      "yaw": 3.141592653589793
+    },
+    {
+      "model": "gol_ceiling",
+      "position": {
+        "x": -22.5,
+        "y": 12,
+        "z": -5
+      },
+      "yaw": 3.141592653589793
+    },
+    {
+      "model": "gol_ceiling",
+      "position": {
+        "x": -7.5,
+        "y": 12,
+        "z": -5
+      },
+      "yaw": 0
+    },
+    {
+      "model": "gol_ceiling",
+      "position": {
+        "x": 7.5,
+        "y": 12,
+        "z": -5
+      },
+      "yaw": 3.141592653589793
+    },
+    {
+      "model": "gol_ceiling",
+      "position": {
+        "x": 22.5,
+        "y": 12,
+        "z": -5
+      },
+      "yaw": 0
+    },
+    {
+      "model": "gol_ceiling",
+      "position": {
+        "x": -22.5,
+        "y": 12,
+        "z": 5
+      },
+      "yaw": 0
+    },
+    {
+      "model": "gol_ceiling",
+      "position": {
+        "x": -7.5,
+        "y": 12,
+        "z": 5
+      },
+      "yaw": 3.141592653589793
+    },
+    {
+      "model": "gol_ceiling",
+      "position": {
+        "x": 7.5,
+        "y": 12,
+        "z": 5
+      },
+      "yaw": 0
+    },
+    {
+      "model": "gol_ceiling",
+      "position": {
+        "x": 22.5,
+        "y": 12,
+        "z": 5
+      },
+      "yaw": 3.141592653589793
+    },
+    {
+      "model": "gol_ceiling",
+      "position": {
+        "x": -22.5,
+        "y": 12,
+        "z": 15
+      },
+      "yaw": 3.141592653589793
+    },
+    {
+      "model": "gol_ceiling",
+      "position": {
+        "x": -7.5,
+        "y": 12,
+        "z": 15
+      },
+      "yaw": 0
+    },
+    {
+      "model": "gol_ceiling",
+      "position": {
+        "x": 7.5,
+        "y": 12,
+        "z": 15
+      },
+      "yaw": 3.141592653589793
+    },
+    {
+      "model": "gol_ceiling",
+      "position": {
+        "x": 22.5,
+        "y": 12,
+        "z": 15
+      },
+      "yaw": 0
+    },
+    {
+      "model": "gol_ceiling",
+      "position": {
+        "x": -22.5,
+        "y": 12,
+        "z": 24.4
+      },
+      "yaw": 0
+    },
+    {
+      "model": "gol_ceiling",
+      "position": {
+        "x": -7.5,
+        "y": 12,
+        "z": 24.4
+      },
+      "yaw": 0
+    },
+    {
+      "model": "gol_ceiling",
+      "position": {
+        "x": 7.5,
+        "y": 12,
+        "z": 24.4
+      },
+      "yaw": 0
+    },
+    {
+      "model": "gol_ceiling",
+      "position": {
+        "x": 22.5,
+        "y": 12,
+        "z": 24.4
+      },
+      "yaw": 0
+    },
+    {
       "model": "gol_lamp",
       "position": {
         "x": -22,
@@ -3878,7 +4587,70 @@
       "yaw": 1.5707963267948966
     },
     {
-      "model": "gol_chamber",
+      "model": "gol_unit_vent",
+      "position": {
+        "x": -30,
+        "y": 4.7,
+        "z": -21.3
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
+      "model": "gol_unit_vent",
+      "position": {
+        "x": -24,
+        "y": 6.9,
+        "z": 26
+      },
+      "yaw": 3.141592653589793
+    },
+    {
+      "model": "gol_unit_pumps",
+      "position": {
+        "x": -14.5,
+        "y": 6.9,
+        "z": 26
+      },
+      "yaw": 3.141592653589793
+    },
+    {
+      "model": "gol_unit_vent",
+      "position": {
+        "x": 30,
+        "y": 4.7,
+        "z": -21.3
+      },
+      "yaw": -1.5707963267948966
+    },
+    {
+      "model": "gol_unit_pumps",
+      "position": {
+        "x": 30,
+        "y": 4.7,
+        "z": 15.5
+      },
+      "yaw": -1.5707963267948966
+    },
+    {
+      "model": "gol_unit_vent",
+      "position": {
+        "x": 24,
+        "y": 6.9,
+        "z": 26
+      },
+      "yaw": 3.141592653589793
+    },
+    {
+      "model": "gol_unit_pumps",
+      "position": {
+        "x": 14.5,
+        "y": 6.9,
+        "z": 26
+      },
+      "yaw": 3.141592653589793
+    },
+    {
+      "model": "gol_zero",
       "position": {
         "x": 0,
         "y": 0,
@@ -3887,34 +4659,34 @@
       "yaw": 0
     },
     {
-      "model": "gol_debris_a",
+      "model": "gol_burst_a",
       "position": {
         "x": 0,
         "y": 0,
-        "z": -12
+        "z": -11.6
       },
       "yaw": 0.4
     },
     {
-      "model": "gol_debris_b",
+      "model": "gol_burst_b",
       "position": {
-        "x": -4.4,
+        "x": -5.6,
         "y": 0,
         "z": -13.4
       },
       "yaw": 2
     },
     {
-      "model": "gol_debris_b",
+      "model": "gol_burst_b",
       "position": {
-        "x": 4.8,
+        "x": 5.4,
         "y": 0,
-        "z": -10.6
+        "z": -10.2
       },
       "yaw": 4
     },
     {
-      "model": "gol_debris_b",
+      "model": "gol_burst_b",
       "position": {
         "x": 1.2,
         "y": 0.45,
@@ -3923,10 +4695,262 @@
       "yaw": 1
     },
     {
+      "model": "gol_trunk",
+      "position": {
+        "x": -8.6,
+        "y": 0,
+        "z": -25.1
+      },
+      "yaw": 0
+    },
+    {
+      "model": "gol_trunk",
+      "position": {
+        "x": -14.4,
+        "y": 0,
+        "z": -25.1
+      },
+      "yaw": 0
+    },
+    {
+      "model": "gol_channel",
+      "position": {
+        "x": -25,
+        "y": 0,
+        "z": -14.4
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
+      "model": "gol_channel",
+      "position": {
+        "x": -25,
+        "y": 0,
+        "z": -10.4
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
+      "model": "gol_channel",
+      "position": {
+        "x": -25,
+        "y": 0,
+        "z": -6.4
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
+      "model": "gol_channel",
+      "position": {
+        "x": -25,
+        "y": 0,
+        "z": -2.4000000000000004
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
+      "model": "gol_channel",
+      "position": {
+        "x": -25,
+        "y": 0,
+        "z": 1.5999999999999996
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
+      "model": "gol_channel",
+      "position": {
+        "x": -25,
+        "y": 0,
+        "z": 5.6
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
+      "model": "gol_channel",
+      "position": {
+        "x": -25,
+        "y": 0,
+        "z": 9.6
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
+      "model": "gol_channel",
+      "position": {
+        "x": -23,
+        "y": 0,
+        "z": -16.6
+      },
+      "yaw": 0
+    },
+    {
+      "model": "gol_channel",
+      "position": {
+        "x": -19,
+        "y": 0,
+        "z": -16.6
+      },
+      "yaw": 0
+    },
+    {
+      "model": "gol_channel",
+      "position": {
+        "x": -15,
+        "y": 0,
+        "z": -16.6
+      },
+      "yaw": 0
+    },
+    {
+      "model": "gol_channel",
+      "position": {
+        "x": -11,
+        "y": 0,
+        "z": -16.6
+      },
+      "yaw": 0
+    },
+    {
+      "model": "gol_channel",
+      "position": {
+        "x": -7,
+        "y": 0,
+        "z": -16.6
+      },
+      "yaw": 0
+    },
+    {
+      "model": "gol_trunk",
+      "position": {
+        "x": 8.6,
+        "y": 0,
+        "z": -25.1
+      },
+      "yaw": 0
+    },
+    {
+      "model": "gol_trunk",
+      "position": {
+        "x": 14.4,
+        "y": 0,
+        "z": -25.1
+      },
+      "yaw": 0
+    },
+    {
+      "model": "gol_channel",
+      "position": {
+        "x": 25,
+        "y": 0,
+        "z": -14.4
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
+      "model": "gol_channel",
+      "position": {
+        "x": 25,
+        "y": 0,
+        "z": -10.4
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
+      "model": "gol_channel",
+      "position": {
+        "x": 25,
+        "y": 0,
+        "z": -6.4
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
+      "model": "gol_channel",
+      "position": {
+        "x": 25,
+        "y": 0,
+        "z": -2.4000000000000004
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
+      "model": "gol_channel",
+      "position": {
+        "x": 25,
+        "y": 0,
+        "z": 1.5999999999999996
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
+      "model": "gol_channel",
+      "position": {
+        "x": 25,
+        "y": 0,
+        "z": 5.6
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
+      "model": "gol_channel",
+      "position": {
+        "x": 25,
+        "y": 0,
+        "z": 9.6
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
+      "model": "gol_channel",
+      "position": {
+        "x": 23,
+        "y": 0,
+        "z": -16.6
+      },
+      "yaw": 0
+    },
+    {
+      "model": "gol_channel",
+      "position": {
+        "x": 19,
+        "y": 0,
+        "z": -16.6
+      },
+      "yaw": 0
+    },
+    {
+      "model": "gol_channel",
+      "position": {
+        "x": 15,
+        "y": 0,
+        "z": -16.6
+      },
+      "yaw": 0
+    },
+    {
+      "model": "gol_channel",
+      "position": {
+        "x": 11,
+        "y": 0,
+        "z": -16.6
+      },
+      "yaw": 0
+    },
+    {
+      "model": "gol_channel",
+      "position": {
+        "x": 7,
+        "y": 0,
+        "z": -16.6
+      },
+      "yaw": 0
+    },
+    {
       "model": "gol_screen_xray",
       "position": {
-        "x": -10.6,
-        "y": 6.6,
+        "x": -10.8,
+        "y": 6.4,
         "z": -26
       },
       "yaw": 0
@@ -3934,29 +4958,47 @@
     {
       "model": "gol_screen_vitals",
       "position": {
-        "x": -21.4,
-        "y": 7.2,
-        "z": -26
-      },
-      "yaw": 0
-    },
-    {
-      "model": "gol_screen_xray",
-      "position": {
-        "x": 10.6,
+        "x": 10.9,
         "y": 6.6,
         "z": -26
       },
       "yaw": 0
     },
     {
-      "model": "gol_screen_vitals",
+      "model": "gol_lodge",
       "position": {
-        "x": 21.4,
-        "y": 7.2,
+        "x": -22,
+        "y": 6.1,
         "z": -26
       },
       "yaw": 0
+    },
+    {
+      "model": "gol_lodge",
+      "position": {
+        "x": 22,
+        "y": 6.1,
+        "z": -26
+      },
+      "yaw": 0
+    },
+    {
+      "model": "gol_unit_pumps",
+      "position": {
+        "x": -30,
+        "y": 0.2,
+        "z": -21.3
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
+      "model": "gol_alcove",
+      "position": {
+        "x": -30,
+        "y": 0,
+        "z": -13
+      },
+      "yaw": 1.5707963267948966
     },
     {
       "model": "gol_tank_a",
@@ -3968,6 +5010,15 @@
       "yaw": 1.5707963267948966
     },
     {
+      "model": "gol_alcove",
+      "position": {
+        "x": 30,
+        "y": 0,
+        "z": -13
+      },
+      "yaw": -1.5707963267948966
+    },
+    {
       "model": "gol_tank_b",
       "position": {
         "x": 27.85,
@@ -3977,6 +5028,15 @@
       "yaw": -1.5707963267948966
     },
     {
+      "model": "gol_alcove",
+      "position": {
+        "x": -30,
+        "y": 0,
+        "z": -6
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
       "model": "gol_tank_c",
       "position": {
         "x": -27.85,
@@ -3984,6 +5044,15 @@
         "z": -6
       },
       "yaw": 1.5707963267948966
+    },
+    {
+      "model": "gol_alcove",
+      "position": {
+        "x": 30,
+        "y": 0,
+        "z": -6
+      },
+      "yaw": -1.5707963267948966
     },
     {
       "model": "gol_tank_a",
@@ -3995,6 +5064,15 @@
       "yaw": -1.5707963267948966
     },
     {
+      "model": "gol_alcove",
+      "position": {
+        "x": -30,
+        "y": 0,
+        "z": 1
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
       "model": "gol_tank_b",
       "position": {
         "x": -27.85,
@@ -4004,6 +5082,15 @@
       "yaw": 1.5707963267948966
     },
     {
+      "model": "gol_alcove",
+      "position": {
+        "x": 30,
+        "y": 0,
+        "z": 1
+      },
+      "yaw": -1.5707963267948966
+    },
+    {
       "model": "gol_tank_c",
       "position": {
         "x": 27.85,
@@ -4011,6 +5098,15 @@
         "z": 1
       },
       "yaw": -1.5707963267948966
+    },
+    {
+      "model": "gol_alcove",
+      "position": {
+        "x": -30,
+        "y": 0,
+        "z": 8
+      },
+      "yaw": 1.5707963267948966
     },
     {
       "model": "gol_tank_a",
@@ -4020,6 +5116,15 @@
         "z": 8
       },
       "yaw": 1.5707963267948966
+    },
+    {
+      "model": "gol_alcove",
+      "position": {
+        "x": 30,
+        "y": 0,
+        "z": 8
+      },
+      "yaw": -1.5707963267948966
     },
     {
       "model": "gol_tank_b",
@@ -4103,6 +5208,15 @@
       "yaw": 0
     },
     {
+      "model": "gol_cell",
+      "position": {
+        "x": 18.5,
+        "y": 0,
+        "z": -26
+      },
+      "yaw": 0
+    },
+    {
       "model": "gol_cage",
       "position": {
         "x": 22.8,
@@ -4112,11 +5226,83 @@
       "yaw": 0
     },
     {
+      "model": "gol_cell",
+      "position": {
+        "x": 22.8,
+        "y": 0,
+        "z": -26
+      },
+      "yaw": 0
+    },
+    {
       "model": "gol_cage",
       "position": {
         "x": 27.1,
         "y": 0,
         "z": -21.4
+      },
+      "yaw": 0
+    },
+    {
+      "model": "gol_cell",
+      "position": {
+        "x": 27.1,
+        "y": 0,
+        "z": -26
+      },
+      "yaw": 0
+    },
+    {
+      "model": "gol_underdeck",
+      "position": {
+        "x": -25,
+        "y": 4.3,
+        "z": 22.9
+      },
+      "yaw": 0
+    },
+    {
+      "model": "gol_underdeck",
+      "position": {
+        "x": -15,
+        "y": 4.3,
+        "z": 22.9
+      },
+      "yaw": 0
+    },
+    {
+      "model": "gol_underdeck",
+      "position": {
+        "x": -5,
+        "y": 4.3,
+        "z": 22.9
+      },
+      "yaw": 0
+    },
+    {
+      "model": "gol_underdeck",
+      "position": {
+        "x": 5,
+        "y": 4.3,
+        "z": 22.9
+      },
+      "yaw": 0
+    },
+    {
+      "model": "gol_underdeck",
+      "position": {
+        "x": 15,
+        "y": 4.3,
+        "z": 22.9
+      },
+      "yaw": 0
+    },
+    {
+      "model": "gol_underdeck",
+      "position": {
+        "x": 25,
+        "y": 4.3,
+        "z": 22.9
       },
       "yaw": 0
     },
@@ -4220,6 +5406,33 @@
       "yaw": 1.5707963267948966
     },
     {
+      "model": "gol_stair_side",
+      "position": {
+        "x": -24.36,
+        "y": 0,
+        "z": 11.1
+      },
+      "yaw": -1.5707963267948966
+    },
+    {
+      "model": "gol_stair_side_b",
+      "position": {
+        "x": -22.04,
+        "y": 0,
+        "z": 11.1
+      },
+      "yaw": -1.5707963267948966
+    },
+    {
+      "model": "gol_unit_pumps",
+      "position": {
+        "x": -30,
+        "y": 4.949999999999999,
+        "z": 22.8
+      },
+      "yaw": 1.5707963267948966
+    },
+    {
       "model": "gol_rail",
       "position": {
         "x": 25.333333333333332,
@@ -4319,6 +5532,33 @@
       "yaw": 1.5707963267948966
     },
     {
+      "model": "gol_stair_side",
+      "position": {
+        "x": 22.04,
+        "y": 0,
+        "z": 11.1
+      },
+      "yaw": -1.5707963267948966
+    },
+    {
+      "model": "gol_stair_side_b",
+      "position": {
+        "x": 24.36,
+        "y": 0,
+        "z": 11.1
+      },
+      "yaw": -1.5707963267948966
+    },
+    {
+      "model": "gol_unit_pumps",
+      "position": {
+        "x": 30,
+        "y": 4.949999999999999,
+        "z": 22.8
+      },
+      "yaw": -1.5707963267948966
+    },
+    {
       "model": "gol_lamp",
       "position": {
         "x": -16,
@@ -4410,134 +5650,126 @@
   "id": "boss3",
   "lights": [
     {
-      "color": "#fff1d6",
-      "intensity": 62,
-      "position": {
-        "x": -16,
-        "y": 7.4,
-        "z": -13
-      },
-      "range": 26
-    },
-    {
-      "color": "#fff1d6",
-      "intensity": 62,
-      "position": {
-        "x": -16,
-        "y": 7.4,
-        "z": 13
-      },
-      "range": 26
-    },
-    {
-      "color": "#fff1d6",
-      "intensity": 62,
-      "position": {
-        "x": 16,
-        "y": 7.4,
-        "z": -13
-      },
-      "range": 26
-    },
-    {
-      "color": "#fff1d6",
-      "intensity": 62,
-      "position": {
-        "x": 16,
-        "y": 7.4,
-        "z": 13
-      },
-      "range": 26
-    },
-    {
       "color": "#6dff4a",
-      "intensity": 60,
+      "intensity": 120,
       "position": {
         "x": 0,
-        "y": 4.6,
-        "z": -19.4
+        "y": 4.4,
+        "z": -19.799999999999997
       },
-      "range": 16
-    },
-    {
-      "color": "#ffae1a",
-      "intensity": 30,
-      "position": {
-        "x": 0,
-        "y": 9.5,
-        "z": -14.799999999999999
-      },
-      "range": 12
-    },
-    {
-      "color": "#6dff4a",
-      "intensity": 30,
-      "position": {
-        "x": -24.6,
-        "y": 3,
-        "z": -9.5
-      },
-      "range": 13
-    },
-    {
-      "color": "#6dff4a",
-      "intensity": 30,
-      "position": {
-        "x": -24.6,
-        "y": 3,
-        "z": 4.5
-      },
-      "range": 13
-    },
-    {
-      "color": "#6dff4a",
-      "intensity": 30,
-      "position": {
-        "x": 24.6,
-        "y": 3,
-        "z": -9.5
-      },
-      "range": 13
-    },
-    {
-      "color": "#6dff4a",
-      "intensity": 30,
-      "position": {
-        "x": 24.6,
-        "y": 3,
-        "z": 4.5
-      },
-      "range": 13
-    },
-    {
-      "color": "#fff1d6",
-      "intensity": 62,
-      "position": {
-        "x": 0,
-        "y": 7,
-        "z": 0
-      },
+      "priority": 14,
       "range": 20
     },
     {
-      "color": "#3d7bff",
-      "intensity": 40,
+      "color": "#ffae1a",
+      "flicker": {
+        "pattern": "fail"
+      },
+      "intensity": 34,
+      "position": {
+        "x": 0,
+        "y": 8.6,
+        "z": -12.999999999999998
+      },
+      "range": 11
+    },
+    {
+      "color": "#fff1d6",
+      "intensity": 26,
       "position": {
         "x": -22,
-        "y": 3.6,
-        "z": -22.8
+        "y": 7.4,
+        "z": -23.4
+      },
+      "range": 9
+    },
+    {
+      "color": "#fff1d6",
+      "intensity": 26,
+      "position": {
+        "x": 22,
+        "y": 7.4,
+        "z": -23.4
+      },
+      "range": 9
+    },
+    {
+      "color": "#6dff4a",
+      "groundGlow": false,
+      "intensity": 46,
+      "position": {
+        "x": -25.4,
+        "y": 3.4,
+        "z": -9.5
+      },
+      "range": 13
+    },
+    {
+      "color": "#6dff4a",
+      "groundGlow": false,
+      "intensity": 46,
+      "position": {
+        "x": -25.4,
+        "y": 3.4,
+        "z": 4.5
+      },
+      "range": 13
+    },
+    {
+      "color": "#6dff4a",
+      "groundGlow": false,
+      "intensity": 46,
+      "position": {
+        "x": 25.4,
+        "y": 3.4,
+        "z": -9.5
+      },
+      "range": 13
+    },
+    {
+      "color": "#6dff4a",
+      "groundGlow": false,
+      "intensity": 46,
+      "position": {
+        "x": 25.4,
+        "y": 3.4,
+        "z": 4.5
+      },
+      "range": 13
+    },
+    {
+      "color": "#fff1d6",
+      "intensity": 105,
+      "position": {
+        "x": 0,
+        "y": 6,
+        "z": 0
+      },
+      "priority": 6,
+      "range": 17
+    },
+    {
+      "color": "#3d7bff",
+      "intensity": 60,
+      "position": {
+        "x": -22,
+        "y": 3.4,
+        "z": -22.2
       },
       "range": 12
     },
     {
       "color": "#ffae1a",
-      "intensity": 26,
+      "flicker": {
+        "pattern": "buzz"
+      },
+      "intensity": 44,
       "position": {
         "x": 22.8,
-        "y": 2.6,
-        "z": -22.4
+        "y": 2.9,
+        "z": -22.6
       },
-      "range": 11
+      "range": 10
     },
     {
       "color": "#fff1d6",
@@ -4551,33 +5783,67 @@
     },
     {
       "color": "#fff1d6",
-      "intensity": 27,
+      "groundGlow": false,
+      "intensity": 36,
       "position": {
-        "x": -20,
-        "y": 2.7,
-        "z": 21.6
+        "x": -26.2,
+        "y": 4.4,
+        "z": 14.6
       },
-      "range": 14
+      "priority": 3,
+      "range": 9,
+      "visibleFrom": {
+        "x0": -30,
+        "x1": -12,
+        "z0": 0,
+        "z1": 26
+      }
     },
     {
       "color": "#fff1d6",
-      "intensity": 13,
+      "groundGlow": false,
+      "intensity": 34,
+      "position": {
+        "x": -20,
+        "y": 2.9,
+        "z": 21.8
+      },
+      "priority": 3,
+      "range": 13,
+      "visibleFrom": {
+        "x0": -30,
+        "x1": 30,
+        "z0": 6,
+        "z1": 26
+      }
+    },
+    {
+      "color": "#3d7bff",
+      "groundGlow": false,
+      "intensity": 46,
+      "position": {
+        "x": 19,
+        "y": 2.9,
+        "z": 21.8
+      },
+      "priority": 3,
+      "range": 13,
+      "visibleFrom": {
+        "x0": -30,
+        "x1": 30,
+        "z0": 6,
+        "z1": 26
+      }
+    },
+    {
+      "color": "#fff1d6",
+      "intensity": 12,
       "position": {
         "x": 0,
         "y": 2.7,
-        "z": 21.6
+        "z": 22
       },
-      "range": 14
-    },
-    {
-      "color": "#fff1d6",
-      "intensity": 27,
-      "position": {
-        "x": 18,
-        "y": 2.7,
-        "z": 21.6
-      },
-      "range": 14
+      "range": 11
     }
   ],
   "maxAlive": 16,
