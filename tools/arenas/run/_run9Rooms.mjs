@@ -1,3 +1,4 @@
+import { wallArt } from './_mapWallKit.mjs';
 import { R, vec, box, deck, spans, Q } from './_run3Kit.mjs';
 import { roof } from './_run9Kit.mjs';
 
@@ -70,7 +71,7 @@ function train(k, p) {
         box(k, (lo + hi) / 2, 2.9, z, hi - lo, 1, 0.14, 'metal');
         box(k, (lo + hi) / 2, 2.45, z, hi - lo, 0.07, 0.18, 'neon_amber');
         for (const jamb of [lo, hi]) {
-            box(k, jamb, 0.55, -27 + s * 2.6, 0.08, 1.1, 0.8, 'metal');
+          box(k, jamb, 0.55, -27 + s * 2.6, 0.08, 1.1, 0.8, 'metal');
           // Szyba nad ościeżem: obok progu gracz wpadał w szczelinę toru bez wyjścia.
           box(k, jamb, 2.25, -27 + s * 2.6, 0.06, 2.3, 0.8, 'glass_clear');
         }
@@ -142,7 +143,9 @@ function train(k, p) {
     p.prop('city_highway_barrier', x, -27, -1.2, 1);
     box(k, Math.sign(x) * 30, 1.1, -27, 0.08, 4.6, 6, 'glass_clear');
     // Z dachu wagonu dało się przeskoczyć szybę i wypaść z tunelu poza mapę.
-    box(k, Math.sign(x) * 30, 6.7, -27, 0.3, 6.6, 6, 'metal', { visible: false });
+    box(k, Math.sign(x) * 30, 6.7, -27, 0.3, 6.6, 6, 'metal', {
+      visible: false,
+    });
   }
 }
 
@@ -155,6 +158,142 @@ function scanner(k, x, z) {
     });
   box(k, x, 2.32, z, 1.4, 0.36, 0.7, 'metal', { visible: false });
 }
+/** Wolno stojące wysepki: zadrzewione ławy, budki z herbatą i muzealny wagonik. */
+function islands(k) {
+  const place = (model, x, z, ...cores) => {
+    k.deco(model, x, 0, z);
+    for (const [w, d, y0, y1] of cores)
+      k.solid(R(x - w / 2, x + w / 2, z - d / 2, z + d / 2), y0, y1, 'metal', {
+        visible: false,
+        walkable: false,
+      });
+  };
+  for (const [x, z] of [
+    [6.2, 30.7],
+    [-15, 19.5],
+    [-20, -2],
+    [24, -11.2],
+    [8, -34.2],
+  ])
+    place(
+      'run9_planter',
+      x,
+      z,
+      [2.46, 1.5, 0, 0.47],
+      [1.5, 2.46, 0, 0.47],
+      [1.7, 1.7, 0.47, 0.66],
+      [0.3, 0.3, 0.66, 2],
+    );
+  for (const [x, z] of [
+    [-13.8, 9.6],
+    [-4, -34.2],
+  ])
+    place(
+      'run9_kiosk',
+      x,
+      z,
+      [2.4, 1.5, 0, 1.07],
+      [1.5, 2.4, 0, 1.07],
+      [2, 2, 1.07, 2.9],
+    );
+  place('run9_tram', -20, 25.2, [5.4, 2.2, 0, 0.5], [4.6, 1.8, 0.5, 2.8]);
+}
+
+/** Zegar z informacją pośrodku hali, stado żurawi pod świetlikiem, żebra sklepienia i mozaika. */
+function centerpiece(k) {
+  k.deco('run9_clock', 0, 0, 0);
+  const core = (w, d, y0, y1) =>
+    k.solid(R(-w / 2, w / 2, -d / 2, d / 2), y0, y1, 'metal', {
+      visible: false,
+      walkable: false,
+    });
+  core(3.4, 1.9, 0, 0.48);
+  core(1.9, 3.4, 0, 0.48);
+  core(2.8, 2.8, 0, 0.48);
+  core(2.3, 2.3, 0.48, 1.1);
+  core(1.4, 1.4, 1.1, 3.9);
+  core(1.86, 1.86, 3.9, 5.6);
+  k.deco('run9_cranes', 0, 11.84, 11.5, 0, 0.88);
+  for (let z = -12; z <= 20; z += 4)
+    for (const s of [-1, 1])
+      k.deco('run9_bracket', s * 9.8, 8.72, z, s < 0 ? 0 : Math.PI);
+  box(k, 0, 8.3, 21.76, 9.3, 6.3, 0.12, 'vlt_brass');
+  wallArt(k, 'run9_mosaic', 0, 8.3, 21.69, 9, 6, Math.PI);
+}
+
+/** Zasilanie toru razi krawędź peronu, siatka bagażowa spada, a biuro rzeczy znalezionych ma jeden zapas. */
+export function mechanisms(k) {
+  k.arena.roomMeta({
+    mechanisms: [
+      {
+        id: 'platform-rail',
+        prompt: 'rail',
+        mode: 'repeat',
+        cooldownS: 24,
+        triggers: [
+          {
+            kind: 'switch',
+            look: 'breaker',
+            position: vec(10.4, 1.4, -14.25),
+            yaw: Math.PI,
+          },
+        ],
+        effects: [
+          {
+            kind: 'zone',
+            element: 'electric',
+            position: vec(10, 1, -23),
+            size: vec(15, 2, 2.4),
+            durationS: 4,
+          },
+        ],
+      },
+      {
+        id: 'luggage-net',
+        prompt: 'luggage',
+        mode: 'once',
+        triggers: [
+          {
+            kind: 'switch',
+            look: 'lever',
+            position: vec(10.25, 1.4, 17.2),
+            yaw: Q,
+          },
+        ],
+        effects: [
+          {
+            kind: 'mover',
+            motion: 'drop',
+            from: vec(17.4, 3.42, 17.3),
+            to: vec(17.4, 1.33, 17.3),
+            size: vec(2.9, 2.64, 2.1),
+            model: 'run9_luggage',
+            ropeTopY: 4.78,
+            shockM: 3,
+          },
+        ],
+      },
+      {
+        id: 'lost-property',
+        prompt: 'search',
+        mode: 'once',
+        triggers: [
+          {
+            kind: 'switch',
+            look: 'button',
+            position: vec(24, 0.8, 30.5),
+            yaw: Math.PI,
+          },
+        ],
+        effects: [
+          { kind: 'supply', heal: true, energy: true },
+          { kind: 'message', text: 'supply' },
+        ],
+      },
+    ],
+  });
+}
+
 export function furnish(k, p) {
   const row = (name, points, turn = 0) => {
     for (const [x, z, t = turn] of points) p.prop('bw_stn_' + name, x, z, 0, t);
@@ -256,8 +395,8 @@ export function furnish(k, p) {
     ),
   );
   p.prop('bw_stn_wet_floor_set', -0.2, 4, 0, 0, { instance: false });
-  k.deco('bw_stn_hall_clock', 0, 6, 0);
-  box(k, 0, 10.3, 0, 0.12, 3.4, 0.12, 'trim');
+  centerpiece(k);
+  islands(k);
   for (const x of [-5, 5]) {
     p.prop('bw_stn_departure_board', x, -13.45, 7);
     for (const dx of [-2.25, 2.25])
@@ -347,6 +486,8 @@ export function furnish(k, p) {
     const columnX = x === 15 ? 16.6 : x;
     box(k, columnX, (top - 0.14) / 2, -23, 0.2, top - 0.14, 0.2, 'metal');
     box(k, columnX, top - 0.07, -23, 0.66, 0.14, 0.66, 'trim');
+    if (Math.abs(x) > 3)
+      k.deco('run9_canopy', columnX, top - 1.87, -23, 0, 0.79);
   }
   for (const x of [-23, -17, -9, 20, 26]) p.prop('city_crates', x, -36.6);
   box(k, -26, 1.15, -36.7, 2, 2.3, 0.85, 'metal');

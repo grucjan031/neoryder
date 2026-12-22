@@ -6748,5 +6748,215 @@
     "dominantColor": "#fab804",
     "description": "Ekran wzrostu roślin (PL/EN)",
     "bytes": 110380
+  },
+  {
+    "id": "run5_wall",
+    "category": "surfaces",
+    "path": "surfaces/run5_wall.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#eee2cb",
+    "description": "Porcelanowe panele przychodni",
+    "bytes": 26610
+  },
+  {
+    "id": "run5_floor",
+    "category": "surfaces",
+    "path": "surfaces/run5_floor.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#fdf4e0",
+    "description": "Jasne lastryko przychodni",
+    "bytes": 80142
+  },
+  {
+    "id": "run5_mural",
+    "category": "posters",
+    "path": "posters/run5_mural.webp",
+    "width": 1536,
+    "height": 1024,
+    "dominantColor": "#0d1c38",
+    "description": "Mural: drzewo podwójnej helisy",
+    "bytes": 2113012
+  },
+  {
+    "id": "run23_wall",
+    "category": "surfaces",
+    "path": "surfaces/run23_wall.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#181c36",
+    "description": "Glazura starego bazaru",
+    "bytes": 1605524
+  },
+  {
+    "id": "run23_rug",
+    "category": "posters",
+    "path": "posters/run23_rug.webp",
+    "width": 1536,
+    "height": 1024,
+    "dominantColor": "#262934",
+    "description": "Dywan bazaru",
+    "bytes": 2489398
+  },
+  {
+    "id": "run23_mural",
+    "category": "posters",
+    "path": "posters/run23_mural.webp",
+    "width": 1536,
+    "height": 1024,
+    "dominantColor": "#28272c",
+    "description": "Mural: złoty sum czarnego rynku",
+    "bytes": 2443510
+  },
+  {
+    "id": "run6_wall",
+    "category": "surfaces",
+    "path": "surfaces/run6_wall.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#293a16",
+    "description": "Deski nocnego targu",
+    "bytes": 1290740
+  },
+  {
+    "id": "run6_awning",
+    "category": "surfaces",
+    "path": "surfaces/run6_awning.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#36235a",
+    "description": "Płótno straganów",
+    "bytes": 1456024
+  },
+  {
+    "id": "run6_mural",
+    "category": "posters",
+    "path": "posters/run6_mural.webp",
+    "width": 1536,
+    "height": 1024,
+    "dominantColor": "#292436",
+    "description": "Mural: smok z lampionów",
+    "bytes": 2481676
+  },
+  {
+    "id": "run9_tile",
+    "category": "surfaces",
+    "path": "surfaces/run9_tile.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#edd7b5",
+    "description": "Glazura stacji",
+    "bytes": 1055402
+  },
+  {
+    "id": "run9_mosaic",
+    "category": "posters",
+    "path": "posters/run9_mosaic.webp",
+    "width": 1536,
+    "height": 1024,
+    "dominantColor": "#0b1558",
+    "description": "Mozaika: żurawie i maglev",
+    "bytes": 2618000
+  },
+  {
+    "id": "run9_map",
+    "category": "posters",
+    "path": "posters/run9_map.webp",
+    "width": 768,
+    "height": 1024,
+    "dominantColor": "#0b1328",
+    "description": "Schemat linii",
+    "bytes": 603710
+  },
+  {
+    "id": "run10_brick",
+    "category": "surfaces",
+    "path": "surfaces/run10_brick.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#263c24",
+    "description": "Cegła Składu 7",
+    "bytes": 1345298
+  },
+  {
+    "id": "run10_mural",
+    "category": "posters",
+    "path": "posters/run10_mural.webp",
+    "width": 1536,
+    "height": 1024,
+    "dominantColor": "#282728",
+    "description": "Mural: ćma Składu 7",
+    "bytes": 2581270
+  },
+  {
+    "id": "run4_wall",
+    "category": "surfaces",
+    "path": "surfaces/run4_wall.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#2c261c",
+    "description": "Orzech z mosiężną intarsją",
+    "bytes": 1464354
+  },
+  {
+    "id": "run4_mural",
+    "category": "posters",
+    "path": "posters/run4_mural.webp",
+    "width": 1536,
+    "height": 1024,
+    "dominantColor": "#13182c",
+    "description": "Płaskorzeźba wieży",
+    "bytes": 1801158
+  },
+  {
+    "id": "run7_wall",
+    "category": "surfaces",
+    "path": "surfaces/run7_wall.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#2c2721",
+    "description": "Zwęglony cedr i washi",
+    "bytes": 1286440
+  },
+  {
+    "id": "run7_byobu",
+    "category": "posters",
+    "path": "posters/run7_byobu.webp",
+    "width": 1536,
+    "height": 1024,
+    "dominantColor": "#f3bb44",
+    "description": "Parawan: pantery wśród sosen",
+    "bytes": 2282836
+  },
+  {
+    "id": "run8_wall",
+    "category": "surfaces",
+    "path": "surfaces/run8_wall.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#4a4747",
+    "description": "Ceramiczne płytki osłony cieplnej",
+    "bytes": 1260722
+  },
+  {
+    "id": "run8_diagram",
+    "category": "screens",
+    "path": "screens/run8_diagram.webp",
+    "width": 1024,
+    "height": 576,
+    "dominantColor": "#220a3c",
+    "description": "Ekran tokamaka",
+    "bytes": 307224
+  },
+  {
+    "id": "boss2_banner",
+    "category": "posters",
+    "path": "posters/boss2_banner.webp",
+    "width": 1536,
+    "height": 1024,
+    "dominantColor": "#45431d",
+    "description": "Billboard złomowiska",
+    "bytes": 2104302
   }
 ]

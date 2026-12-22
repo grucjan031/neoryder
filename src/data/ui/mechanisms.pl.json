@@ -28,7 +28,9 @@
     "lakePump": "Podłącz jezioro do prądu",
     "mist": "Otwórz mgłę chłodzącą",
     "nightOn": "Włącz tryb nocny",
-    "nightOff": "Włącz tryb dzienny"
+    "nightOff": "Włącz tryb dzienny",
+    "rail": "Zasil tor",
+    "luggage": "Zwolnij siatkę bagażową"
   },
   "messages": {
     "supply": "Zapas odnaleziony",

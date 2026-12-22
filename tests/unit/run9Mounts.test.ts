@@ -173,7 +173,17 @@ it('utrzymuje oprawy z dala od ścian i wyłącza plamy światła', () => {
           (b) =>
             (b.material?.startsWith('neon_') || b.material === 'light_panel') &&
             gap(l.position, b) < 0.42,
+        ) ||
+        // Świecące kule zegara i obręcz żurawi są częścią modeli dekoracji.
+        room.decor!.some(
+          (d) =>
+            /^run9_(clock|cranes)$/.test(d.model) &&
+            Math.hypot(
+              l.position.x - d.position.x,
+              l.position.z - d.position.z,
+            ) < 2.7,
         ),
+      JSON.stringify(l),
     ).toBe(true);
     for (const slab of blocks.filter(
       (b) => (b.ceiling && Math.max(b.size.x, b.size.z) >= 4) || b.walkable,

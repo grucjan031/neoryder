@@ -313,5 +313,98 @@ def run9_wall_lockers(r):
             box(r, "lampka", x+.17, y+.14, .278, .035, .035, .008, GREEN if rng.random() < .7 else AMBER)
 
 
+@model(9000, (.3, .35, 1))
+def run9_planter(r):
+    # Okrągła ława z drzewkiem i kulami lamp: ⌀ 2,6 m, 3,4 m wysokości.
+    n = 20
+    loft(r, "misa", [[(q*cos(tau*i/n), y, q*sin(tau*i/n)) for i in range(n)] for y, q in ((0, .8), (.1, .82), (.62, .92), (.66, .82), (.58, .78))], NAVY)
+    drum(r, "ziemia", 0, 0, .5, .63, .8, "mat_run25_moss", n)
+    for i in range(n):
+        t, u = tau*(i+.06)/n, tau*(i+.94)/n
+        for q in (.98, 1.1, 1.22):
+            beam(r, "lawka", (q*cos(t), .44, q*sin(t)), (q*cos(u), .44, q*sin(u)), .1, .05, WALNUT)
+        if i % 5 == 0:
+            beam(r, "noga", (.86*cos(t), .2, .86*sin(t)), (1.26*cos(t), .4, 1.26*sin(t)), .08, .07, BRASS)
+            rod(r, "noga", (1.2*cos(t), 0, 1.2*sin(t)), (1.2*cos(t), .42, 1.2*sin(t)), .035, BRASS, 6)
+    wire(r, ringpts(0, .6, 0, .93, "y", 24), .03, BRASS, 5)
+    wire(r, [(0, .5, 0), (.08, 1.1, .05), (-.04, 1.7, 0), (.03, 2.4, .04)], .075, "mat_bio_bark", 7)
+    rng = random.Random(3)
+    for i in range(6):
+        a = tau*i/6
+        x, y, z = .5*cos(a), 2.15+.35*(i % 2), .5*sin(a)
+        wire(r, [(0, 1.6+.1*i, 0), (x*.6, y-.2, z*.6), (x, y, z)], .03, "mat_bio_bark", 5)
+        q = rng.uniform(.34, .46)
+        form(r, "korona", x, z, [(y-q*.6, q*.5, q*.5, 0), (y-q*.1, q, q*.95, 0), (y+q*.45, q*.7, q*.72, 0), (y+q*.7, q*.2, q*.2, 0)], ("mat_bio_leaf", "mat_bio_leaf_dark", "mat_bio_leaf_lime")[i % 3], 8)
+    form(r, "korona", 0, 0, [(2.5, .3, .3, 0), (2.8, .5, .5, 0), (3.15, .34, .34, 0), (3.35, .08, .08, 0)], "mat_bio_leaf", 9)
+    for i in range(3):
+        a = tau*i/3+.5
+        globe(r, .62*cos(a), .86, .62*sin(a), .13)
+
+
+@model(9000, (.4, .25, 1))
+def run9_kiosk(r):
+    # Ośmioboczna budka z herbatą: ⌀ 2,6 m, 3,1 m, markiza w pasy i mosiężny samowar.
+    n = 8
+    def ring(q, y, k=.5):
+        return [(q*cos(tau*(i+k)/n), y, q*sin(tau*(i+k)/n)) for i in range(n)]
+    loft(r, "cokol", [ring(1.15, 0), ring(1.15, .16)], INK)
+    loft(r, "lada", [ring(1.08, .16), ring(1.08, 1.0)], WALNUT)
+    loft(r, "blat", [ring(1.26, 1.0), ring(1.26, 1.07)], BRASS)
+    for i in range(n):
+        a, b = tau*(i+.5)/n, tau*(i+1.5)/n
+        m = tau*(i+1)/n
+        rod(r, "slup", (1.05*cos(a), 1.07, 1.05*sin(a)), (1.05*cos(a), 2.4, 1.05*sin(a)), .045, BRASS, 7)
+        q = (cos(a), sin(a)), (cos(b), sin(b))
+        for k in range(4):
+            u0, u1 = k/4, (k+1)/4
+            f = lambda t, rad, y: ((q[0][0]*(1-t)+q[1][0]*t)*rad, y, (q[0][1]*(1-t)+q[1][1]*t)*rad)  # noqa: E731
+            blanket(r, "markiza", [[f(u0, .5, 2.95), f(u1, .5, 2.95)], [f(u0, 1.38, 2.42), f(u1, 1.38, 2.42)], [f(u0, 1.39, 2.26), f(u1, 1.39, 2.26)]], CREAM if (k+i*4) % 2 else NAVY, .02)
+        beam(r, "panel", (.97*cos(m-.25), .58, .97*sin(m-.25)), (.97*cos(m+.25), .58, .97*sin(m+.25)), .14, .5, (NAVY, SAND)[i % 2])
+        box(r, "czarka", 1.12*cos(m), 1.11, 1.12*sin(m), .1, .08, .1, CREAM, .02)
+    drum(r, "dach", 0, 0, 2.94, 3.02, .52, BRASS, 16)
+    form(r, "samowar", 0, 0, [(1.07, .2, .2, 0), (1.2, .12, .12, 0), (1.35, .3, .3, 0), (1.75, .32, .32, 0), (1.9, .15, .15, 0), (2.05, .2, .2, 0), (2.1, .05, .05, 0)], BRASS, 14)
+    globe(r, 0, 2.62, 0, .16)
+    for i in range(5):
+        a = tau*i/5
+        form(r, "puszka", .7*cos(a), .7*sin(a), [(1.07, .1, .1, 0), (1.32, .1, .1, 0), (1.36, .04, .04, 0)], (OLIVE, PLUM, SAND, NAVY, BRASS)[i], 9)
+
+
+@model(12000, (.45, .25, 1))
+def run9_tram(r):
+    # Muzealny wagonik „Żuraw 1” na podeście: 5,4 × 2,2 × 2,9 m, dłuższy bok wzdłuż X.
+    box(r, "podest", 0, .12, 0, 5.4, .24, 2.2, WALNUT, .02)
+    for z in (-.62, .62):
+        box(r, "szyna", 0, .28, z, 5.2, .08, .1, STEEL)
+    for x in (-1.5, 1.5):
+        for s in SIDES:
+            rod(r, "kolo", (x, .56, s*.55), (x, .56, s*.7), .26, INK, 14)
+            rod(r, "piasta", (x, .56, s*.7), (x, .56, s*.73), .1, BRASS, 10)
+    def hull(k, y0, y1, q=1.):
+        pts = [(-2.35, 0), (-2.05, .72), (-1.5, .92), (1.5, .92), (2.05, .72), (2.35, 0), (2.05, -.72), (1.5, -.92), (-1.5, -.92), (-2.05, -.72)]
+        loft(r, k, [[(x*q, y, z*q) for x, z in pts] for y in (y0, y1)], {"rama": INK, "pudlo": NAVY, "pas": CREAM, "gzyms": BRASS, "dach": CREAM, "nadstawka": NAVY}[k])
+    hull("rama", .5, .72, .96); hull("pudlo", .72, 1.35); hull("pas", 1.35, 1.5, 1.01)
+    hull("gzyms", 2.32, 2.42, 1.03); hull("dach", 2.42, 2.58, .97); hull("nadstawka", 2.58, 2.8, .6)
+    box(r, "wnetrze", 0, 1.9, 0, 2.9, .8, .5, AMBER)
+    for s in SIDES:
+        for i in range(6):
+            box(r, "slupek", -1.5+i*.6, 1.9, s*.9, .09, .86, .06, WALNUT)
+        for i in range(5):
+            box(r, "szyba", -1.2+i*.6, 1.93, s*.88, .5, .72, .015, GLASS)
+            box(r, "luk", -1.2+i*.6, 2.24, s*.9, .5, .07, .05, BRASS)
+        for z in (.72, -.72):
+            rod(r, "slupek", (s*2.03, 1.5, z), (s*2.03, 2.34, z), .05, WALNUT, 6)
+        rod(r, "reflektor", (s*2.2, 1.12, 0), (s*2.42, 1.12, 0), .17, BRASS, 14)
+        rod(r, "szklo", (s*2.42, 1.12, 0), (s*2.44, 1.12, 0), .13, WHITE, 14)
+        # Żuraw na burcie.
+        w = [(-.7, 1.05), (-.25, 1.22), (.05, 1.05), (.5, 1.25), (.15, .95), (.55, .85), (.0, .88), (-.2, .95)]
+        prism(r, "znak", w, "z", *sorted((s*.92, s*.945)), CREAM)
+        beam(r, "szyja", (.0, .95, s*.94), (.8, 1.12, s*.94), .04, .03, BRASS)
+    wire(r, [(-.5, 2.8, 0), (0, 3.02, 0), (.5, 2.8, 0)], .03, STEEL, 5)
+    for x in (-2.55, 2.55):
+        for z in (-1.0, 1.0):
+            rod(r, "slupek", (x, .24, z), (x, .95, z), .03, BRASS, 7)
+        wire(r, [(x, .9, -1.0), (x, .72, 0), (x, .9, 1.0)], .025, PLUM, 5)
+
+
 if __name__ == "__main__":
     main("run9")

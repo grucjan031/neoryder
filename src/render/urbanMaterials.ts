@@ -195,6 +195,16 @@ const luxuryKinds = [
 
 /** Przebudowa map z XII 2026: własne okładziny run24, run25 (tools/textures/mapA.py). */
 const overhaulTextures = [
+  'run9_tile',
+  'run8_wall',
+  'run7_wall',
+  'run4_wall',
+  'run10_brick',
+  'run23_wall',
+  'run6_awning',
+  'run6_wall',
+  'run5_floor',
+  'run5_wall',
   'run25_moss',
   'run25_wall',
   'run24_wallpaper',
@@ -202,13 +212,20 @@ const overhaulTextures = [
 ] as const;
 const overhaulKinds = [
   ...overhaulTextures,
+  'run9_plaster',
+  'run9_ceiling',
+  'run9_platform',
+  'run9_floor',
+  'run9_tile_plum',
+  'run9_tile_moss',
+  'run9_tile_blue',
+  'run9_tile_ochre',
   'run6_ceiling',
   'run6_mint',
   'run6_tin',
   'run6_floor',
   'run6_tile',
   'run6_plank',
-  'run6_wall',
   'run23_ceiling',
   'run23_plate',
   'run23_floor',
@@ -216,8 +233,6 @@ const overhaulKinds = [
   'run23_brick',
   'run23_tile',
   'run5_garden',
-  'run5_floor',
-  'run5_wall',
   'run24_parquet',
 ] as const;
 

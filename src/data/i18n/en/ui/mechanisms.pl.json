@@ -28,7 +28,9 @@
     "lakePump": "Electrify the lake",
     "mist": "Open the cooling mist",
     "nightOn": "Switch to night mode",
-    "nightOff": "Switch to day mode"
+    "nightOff": "Switch to day mode",
+    "rail": "Power the rail",
+    "luggage": "Release the luggage net"
   },
   "messages": {
     "supply": "Stash found",

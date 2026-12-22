@@ -91,6 +91,195 @@
       "description": "Ekran wzrostu roślin (PL/EN)",
       "subject": "Landscape 16:9 lab monitoring screen, pure black background, glowing green and amber vector graphics: plant growth curve rising steeply, leaf silhouette with sc",
       "prompt": "Landscape 16:9 lab monitoring screen, pure black background, glowing green and amber vector graphics: plant growth curve rising steeply, leaf silhouette with scan lines, four small vials indicators, header text exactly 'WZROST 340%  /  GROWTH 340%'. Nothing else."
+    },
+    {
+      "id": "run5_wall",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Porcelanowe panele przychodni",
+      "subject": "Luxury private clinic wall: warm ivory porcelain panels, large vertical format with softly rounded corners, slender brushed-gold seams, one embossed pale sage b",
+      "prompt": "Luxury private clinic wall: warm ivory porcelain panels, large vertical format with softly rounded corners, slender brushed-gold seams, one embossed pale sage botanical vine relief climbing across a few panels, very clean."
+    },
+    {
+      "id": "run5_floor",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Jasne lastryko przychodni",
+      "subject": "Pale ivory terrazzo floor with fine sage green, honey amber and violet stone chips and thin brass divider strips forming a large calm grid, satin polish.",
+      "prompt": "Pale ivory terrazzo floor with fine sage green, honey amber and violet stone chips and thin brass divider strips forming a large calm grid, satin polish."
+    },
+    {
+      "id": "run5_mural",
+      "category": "posters",
+      "width": 1536,
+      "height": 1024,
+      "description": "Mural: drzewo podwójnej helisy",
+      "subject": "Landscape 3:2 clinic mural filling the whole image: two giant trees twisted into a double helix, their canopy of luminous sage and gold leaves over a deep midni",
+      "prompt": "Landscape 3:2 clinic mural filling the whole image: two giant trees twisted into a double helix, their canopy of luminous sage and gold leaves over a deep midnight-blue night sky, tiny human silhouettes below, elegant flat modern style, no text, no frame."
+    },
+    {
+      "id": "run23_wall",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Glazura starego bazaru",
+      "subject": "Old underground bazaar tunnel wall covered with hand-glazed square tiles in deep indigo, ochre and bottle green star patterns, many cracked, some missing showin",
+      "prompt": "Old underground bazaar tunnel wall covered with hand-glazed square tiles in deep indigo, ochre and bottle green star patterns, many cracked, some missing showing dark mortar, soot stains."
+    },
+    {
+      "id": "run23_rug",
+      "category": "posters",
+      "width": 1536,
+      "height": 1024,
+      "description": "Dywan bazaru",
+      "subject": "Flat top-down view of one worn bazaar carpet filling the whole landscape 3:2 image edge to edge: deep indigo, ochre and bottle green geometric knot pattern with",
+      "prompt": "Flat top-down view of one worn bazaar carpet filling the whole landscape 3:2 image edge to edge: deep indigo, ochre and bottle green geometric knot pattern with circuit-board motifs woven into the border, frayed, no text."
+    },
+    {
+      "id": "run23_mural",
+      "category": "posters",
+      "width": 1536,
+      "height": 1024,
+      "description": "Mural: złoty sum czarnego rynku",
+      "subject": "Landscape 3:2 tunnel graffiti mural filling the whole image: a giant golden catfish with coins for scales swimming through violet smoke and paper lanterns, bold",
+      "prompt": "Landscape 3:2 tunnel graffiti mural filling the whole image: a giant golden catfish with coins for scales swimming through violet smoke and paper lanterns, bold spray paint shapes on dark concrete, no text."
+    },
+    {
+      "id": "run6_wall",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Deski nocnego targu",
+      "subject": "Night market wall of old painted timber boards in deep bottle green and warm ochre, layered with torn blank paper strips, staples and faded painted stripes, lac",
+      "prompt": "Night market wall of old painted timber boards in deep bottle green and warm ochre, layered with torn blank paper strips, staples and faded painted stripes, lacquer worn at the edges."
+    },
+    {
+      "id": "run6_awning",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Płótno straganów",
+      "subject": "Market stall awning cloth: wide woven stripes of deep violet, warm cream and mustard with small hand-sewn patches and visible stitching, slight folds.",
+      "prompt": "Market stall awning cloth: wide woven stripes of deep violet, warm cream and mustard with small hand-sewn patches and visible stitching, slight folds."
+    },
+    {
+      "id": "run6_mural",
+      "category": "posters",
+      "width": 1536,
+      "height": 1024,
+      "description": "Mural: smok z lampionów",
+      "subject": "Landscape 3:2 mural filling the whole image: a long amber and gold dragon made of paper lanterns winding above a night market street under a viaduct, violet nig",
+      "prompt": "Landscape 3:2 mural filling the whole image: a long amber and gold dragon made of paper lanterns winding above a night market street under a viaduct, violet night sky, warm light, flat painted woodblock style, no text."
+    },
+    {
+      "id": "run9_tile",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Glazura stacji",
+      "subject": "Metro station wall of glazed bevelled brick tiles, mostly warm cream, with a horizontal band of deep cobalt and amber tiles in a rhythmic chevron pattern, sligh",
+      "prompt": "Metro station wall of glazed bevelled brick tiles, mostly warm cream, with a horizontal band of deep cobalt and amber tiles in a rhythmic chevron pattern, slightly worn grout."
+    },
+    {
+      "id": "run9_mosaic",
+      "category": "posters",
+      "width": 1536,
+      "height": 1024,
+      "description": "Mozaika: żurawie i maglev",
+      "subject": "Landscape 3:2 station mosaic filling the whole image, made of small square glass tesserae: white cranes flying beside a streamlined night train over a cobalt ri",
+      "prompt": "Landscape 3:2 station mosaic filling the whole image, made of small square glass tesserae: white cranes flying beside a streamlined night train over a cobalt river, amber moon, violet hills, no text."
+    },
+    {
+      "id": "run9_map",
+      "category": "posters",
+      "width": 768,
+      "height": 1024,
+      "description": "Schemat linii",
+      "subject": "Portrait 3:4 transit network diagram poster filling the image: dark navy background, thick rounded lines in amber, green, violet, blue and warm white with plain",
+      "prompt": "Portrait 3:4 transit network diagram poster filling the image: dark navy background, thick rounded lines in amber, green, violet, blue and warm white with plain round station dots, no letters, no text at all."
+    },
+    {
+      "id": "run10_brick",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Cegła Składu 7",
+      "subject": "Abandoned warehouse wall: old large bricks once painted cream above and bottle green below, paint peeling in big flakes, rain streaks, exposed warm brown brick ",
+      "prompt": "Abandoned warehouse wall: old large bricks once painted cream above and bottle green below, paint peeling in big flakes, rain streaks, exposed warm brown brick patches."
+    },
+    {
+      "id": "run10_mural",
+      "category": "posters",
+      "width": 1536,
+      "height": 1024,
+      "description": "Mural: ćma Składu 7",
+      "subject": "Landscape 3:2 graffiti mural filling the whole image on dark concrete: a huge moth with outspread amber and violet wings patterned like shipping labels and cogs",
+      "prompt": "Landscape 3:2 graffiti mural filling the whole image on dark concrete: a huge moth with outspread amber and violet wings patterned like shipping labels and cogs, spray paint drips, no text."
+    },
+    {
+      "id": "run4_wall",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Orzech z mosiężną intarsją",
+      "subject": "Corporate headquarters wall: dark smoked walnut veneer with large inlaid thin brass fan and mountain line geometry, art deco, crisp repeating composition.",
+      "prompt": "Corporate headquarters wall: dark smoked walnut veneer with large inlaid thin brass fan and mountain line geometry, art deco, crisp repeating composition."
+    },
+    {
+      "id": "run4_mural",
+      "category": "posters",
+      "width": 1536,
+      "height": 1024,
+      "description": "Płaskorzeźba wieży",
+      "subject": "Landscape 3:2 corporate lobby relief filling the whole image: a stylised black tower rising above golden clouds and geometric waves, hammered brass and midnight",
+      "prompt": "Landscape 3:2 corporate lobby relief filling the whole image: a stylised black tower rising above golden clouds and geometric waves, hammered brass and midnight-blue enamel, no text."
+    },
+    {
+      "id": "run7_wall",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Zwęglony cedr i washi",
+      "subject": "Japanese residence wall: charred black cedar boards alternating with warm washi paper panels in a dark timber lattice, subtle pressed bamboo leaves in the paper",
+      "prompt": "Japanese residence wall: charred black cedar boards alternating with warm washi paper panels in a dark timber lattice, subtle pressed bamboo leaves in the paper."
+    },
+    {
+      "id": "run7_byobu",
+      "category": "posters",
+      "width": 1536,
+      "height": 1024,
+      "description": "Parawan: pantery wśród sosen",
+      "subject": "Landscape 3:2 Japanese folding screen painting filling the whole image, gold leaf background: two black panthers walking through ink pine trees and mist, violet",
+      "prompt": "Landscape 3:2 Japanese folding screen painting filling the whole image, gold leaf background: two black panthers walking through ink pine trees and mist, violet irises, no text, no frame."
+    },
+    {
+      "id": "run8_wall",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Ceramiczne płytki osłony cieplnej",
+      "subject": "Fusion reactor hall cladding: hexagonal ceramic heat shield tiles in graphite and warm off-white, some tiles tinted amber by heat, fine bolts in the corners, th",
+      "prompt": "Fusion reactor hall cladding: hexagonal ceramic heat shield tiles in graphite and warm off-white, some tiles tinted amber by heat, fine bolts in the corners, thin dark gaps."
+    },
+    {
+      "id": "run8_diagram",
+      "category": "screens",
+      "width": 1024,
+      "height": 576,
+      "description": "Ekran tokamaka",
+      "subject": "Landscape 16:9 control room screen, pure black background, glowing amber, violet and green vector graphics: cross-section of a tokamak plasma ring with magnetic",
+      "prompt": "Landscape 16:9 control room screen, pure black background, glowing amber, violet and green vector graphics: cross-section of a tokamak plasma ring with magnetic field lines and bar gauges, no letters, no text."
+    },
+    {
+      "id": "boss2_banner",
+      "category": "posters",
+      "width": 1536,
+      "height": 1024,
+      "description": "Billboard złomowiska",
+      "subject": "Landscape 3:2 weathered scrapyard billboard filling the whole image: a giant friendly mechanical claw crane holding a crushed car like a trophy, mustard yellow ",
+      "prompt": "Landscape 3:2 weathered scrapyard billboard filling the whole image: a giant friendly mechanical claw crane holding a crushed car like a trophy, mustard yellow and dark green paint, rust streaks, no text."
     }
   ]
 }

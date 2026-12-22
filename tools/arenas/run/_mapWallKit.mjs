@@ -3,6 +3,19 @@
 import { readFileSync } from 'node:fs';
 import { vec } from './_runKit.mjs';
 
+/** Mural, plakat lub ekran na ścianie z katalogu `posters` (albo innego `folder`). */
+export function wallArt(k, texture, x, y, z, w, h, yaw, folder = 'posters') {
+  k.decals.push({
+    texture,
+    textureFolder: folder,
+    surface: 'wall',
+    position: vec(x, y, z),
+    yaw,
+    size: { w, h },
+    opacity: 1,
+  });
+}
+
 const read = (path) =>
   JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 const MODELS = {
@@ -84,12 +97,24 @@ export function obstacles(k) {
     things.push(
       aabb({ x: p.x, y: p.y + 1, z: p.z }, { x: 0.7, y: 1.8, z: 0.7 }),
     );
+  // Szyb windy razem z miejscem przed drzwiami.
+  for (const e of room.elevators ?? [])
+    for (const stop of e.stops)
+      things.push({
+        x0: e.x - e.width / 2 - 1,
+        x1: e.x + e.width / 2 + 1,
+        z0: e.z - e.depth / 2 - 1,
+        z1: e.z + e.depth / 2 + 1,
+        y0: stop.y,
+        y1: stop.y + 3,
+      });
   return { blocks, things };
 }
 
 /**
  * `room`: `{ r: [x0,x1,z0,z1], y?, inset }`; `inset` to odległość lica ściany od krawędzi rzutu
- * (liczba albo `{n,s,w,e}`), `modules`: nazwy modeli z tyłem w z = 0. Zwraca liczbę modułów.
+ * (liczba albo `{n,s,w,e}`), `modules`: nazwy modeli z tyłem w z = 0; `reach`: jak głęboko za modułem
+ * szukać pełnej ściany (więcej, gdy przed licem są lamperie i pilastry). Zwraca liczbę modułów.
  */
 export function dressWalls(
   k,
@@ -105,6 +130,7 @@ export function dressWalls(
     start = 0,
     limit = 99,
     clearance = 0.12,
+    reach = 0.08,
   } = {},
 ) {
   const [x0, x1, z0, z1] = room.r,
@@ -135,7 +161,7 @@ export function dressWalls(
           const probe = rect(
             u - 0.02,
             u + 0.02,
-            -0.08,
+            -reach,
             -0.03,
             y + h,
             y + h + 0.02,
