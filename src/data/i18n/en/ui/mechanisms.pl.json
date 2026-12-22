@@ -30,10 +30,17 @@
     "nightOn": "Switch to night mode",
     "nightOff": "Switch to day mode",
     "rail": "Power the rail",
-    "luggage": "Release the luggage net"
+    "luggage": "Release the luggage net",
+    "freeze": "Freeze the simulation",
+    "shock": "Fire the defibrillator pulse",
+    "anomaly": "Overload the anomaly cage",
+    "echoBell": "Cut the Echo Bell loose",
+    "echoStone": "Wake the Stone"
   },
   "messages": {
     "supply": "Stash found",
-    "iskraFile": "ISKRA file: “The object only answers those who are not looking for it.”"
+    "iskraFile": "ISKRA file: “The object only answers those who are not looking for it.”",
+    "dataCore": "Data core captured",
+    "sectFund": "Echo Circle fund: 12 credits and half a pizza"
   }
 }

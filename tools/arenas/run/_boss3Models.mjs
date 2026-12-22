@@ -598,7 +598,56 @@ async function captive() {
   return g;
 }
 
+/** Kapsuła transportowa obiektu: pancerny walec z oknem na okaz; Ø 2,2 × 3,1 m, stoi na y = 0. */
+function capsule() {
+  const k = kit();
+  const oct = (id, r0, r1, y0, y1, seg = 12) =>
+    k.cyl(id, 0, (y0 + y1) / 2, 0, r1, y1 - y0, {}, seg, r0);
+  oct(DARK, 1.05, 1.1, 0, 0.18);
+  oct(SHELL, 1.1, 1.0, 0.18, 0.55);
+  oct('hazard', 1.02, 1.02, 0.55, 0.66);
+  oct(STEEL, 0.62, 0.62, 0.66, 2.35);
+  oct('hazard', 1.02, 1.02, 2.35, 2.46);
+  oct(SHELL, 1.0, 0.86, 2.46, 2.8);
+  oct(DARK, 0.7, 0.5, 2.8, 2.95);
+  // Osiem słupów pancerza, między nimi świecące okna z cieniem okazu.
+  for (let i = 0; i < 8; i++) {
+    const c = kit();
+    c.span(SHELL, -0.17, 0.17, 0.6, 2.42, 0.78, 1.04);
+    c.span(DARK, -0.05, 0.05, 0.75, 2.25, 1.04, 1.07);
+    for (const y of [0.85, 1.5, 2.15])
+      c.span(STEEL, -0.13, 0.13, y, y + 0.06, 1.04, 1.08);
+    k.merge(c, (i * TAU) / 8);
+    const w = kit();
+    w.span(GREEN, -0.24, 0.24, 0.72, 2.3, 0.66, 0.7);
+    if (i % 2 === 0) {
+      w.span(DARK, -0.09, 0.09, 1.05, 1.85, 0.7, 0.76);
+      w.span(DARK, -0.17, 0.17, 1.55, 1.8, 0.7, 0.75);
+      w.add(DARK, new SphereGeometry(0.1, 10, 8), { y: 1.98, z: 0.72 });
+    } else
+      for (const y of [1.0, 1.4, 1.8])
+        w.span(STEEL, -0.24, 0.24, y, y + 0.03, 0.7, 0.74);
+    k.merge(w, ((i + 0.5) * TAU) / 8);
+  }
+  // Zaczep, przewody i tabliczka.
+  k.add(STEEL, new TorusGeometry(0.17, 0.045, 8, 16), { y: 3.05 });
+  for (const a of [0.4, 2.5, 4.6])
+    cable(
+      k,
+      DARK,
+      [
+        [Math.cos(a) * 0.5, 2.9, Math.sin(a) * 0.5],
+        [Math.cos(a) * 1.05, 2.75, Math.sin(a) * 1.05],
+        [Math.cos(a) * 1.12, 2.2, Math.sin(a) * 1.12],
+        [Math.cos(a) * 1.05, 0.5, Math.sin(a) * 1.05],
+      ],
+      0.035,
+    );
+  return k.finish();
+}
+
 const MODELS = {
+  gol_capsule: capsule,
   gol_captive: captive,
   gol_tank_a: tank(1, 0.78, 0.25, GREEN),
   gol_tank_b: tank(0.55, 0.86, -0.2, GREEN),

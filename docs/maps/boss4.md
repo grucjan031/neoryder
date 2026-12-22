@@ -5,6 +5,7 @@ Arena bossa na wzór `boss1`, ale symulację zajął ognisty wirus. Dane: `src/d
 Scena testowa: `?scene=room-test&room=boss4&debug=1`, komenda `boss pattern <fan|charge|leap|wave|sweep|swarm>`.
 
 ## Układ
+
 - Heksowa pustka (`SimulationVoid`, `simulation.variant: "infected"`), ale w odróżnieniu od boss1 o **sześciokątnym
   zarysie** (`outline: "hex"`, apotema 22 m, heks 1,25 m); granica i sześć ścian (po 6 krótkich segmentów) idą wzdłuż
   boków.
@@ -22,6 +23,16 @@ Scena testowa: `?scene=room-test&room=boss4&debug=1`, komenda `boss pattern <fan
 - Motyw `infected` (`src/data/themes/infected.json`), cztery długie światła, wejście jako portal od południa.
 
 ## Tekstury
+
 Niebo wygenerował Codex (`tools/textures/raw/inf_void_sky.png`; wersja z ComfyUI zostaje jako `inf_void_sky_comfy.png`).
 Pozostałe: lokalny ComfyUI (SDXL), `python tools/textures/comfyInf.py` generuje surowe obrazy, `--build` robi WebP do
 `public/assets/textures/sim/`. Czerwienie są przesuwane do bursztynu (`calm_red`).
+
+## Uzupełnienie z 22 XII 2026
+
+Ocena przed: 8,5, po: **9**.
+
+- Cztery **zarodniki wirusa** (`inf_spore`, promień 14 m, kąty 50°, 130°, 230° i 310°) po trafieniu wybuchają w promieniu 5 m i ranią także bossa. Wysuwane filary omijają ich otoczenie (203 pola zamiast 231).
+- Portal wejścia otacza kolczasta brama `inf_gate`.
+- Modele: `node tools/arenas/run/_boss4Models.mjs`.
+- Sprawdzone w grze: trzy fazy, śmierć bossa i ukończenie pokoju.

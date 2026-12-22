@@ -40,3 +40,12 @@ Modele `gol_*`: `node tools/arenas/run/_boss3Models.mjs [model…]`. Klony powst
 `tools/models/goliatLow.glb` (`python tools/models/goliat.py 0.13 tools/models/goliatLow.glb`).
 Tekstury `gol_*`: `python tools/textures/gol.py` (posadzka, skóra, ściana i beton z Codexa, reszta
 obrazów z ComfyUI skryptem `comfyGol.py`, szyldy, godło, ślady stóp, płyn i pazury proceduralnie).
+
+## Mechanizmy (22 XII 2026)
+
+| Id              | Wyzwalacz                                                  | Skutek                                                                                 |
+| --------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `capsule-drop`  | dźwignia na ścianie sterowni (pomost) i na filarze (12; 9) | kapsuła `gol_capsule` z suwnicy spada na (0; 9,4), miażdży i zostaje jako pełna osłona |
+| `surgeon-shock` | rozdzielnice na filarach (−12; −8), (−12; 9) i (12; −8)    | robot chirurgiczny razi prądem krąg prób 11 × 11 m przez 3,5 s, odnowienie 20 s        |
+
+Ocena przed przebudową: 6, po: **8,9**. Sprawdzone w grze: trzy fazy, śmierć bossa i ukończenie pokoju.

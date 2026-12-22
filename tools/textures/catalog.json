@@ -6690,5 +6690,35 @@
     "subject": "Landscape 3:2 weathered scrapyard billboard filling the whole image: a giant friendly mechanical claw crane holding a crushed car like a trophy, mustard yellow ",
     "prompt": "Landscape 3:2 weathered scrapyard billboard filling the whole image: a giant friendly mechanical claw crane holding a crushed car like a trophy, mustard yellow and dark green paint, rust streaks, no text.",
     "set": "mapA"
+  },
+  {
+    "id": "run27_peel_a",
+    "category": "decals",
+    "width": 512,
+    "height": 512,
+    "description": "Ubytek tapety: okopcony tynk, listwy i rozdarty papier",
+    "subject": "Ubytek tapety: okopcony tynk, listwy i rozdarty papier",
+    "prompt": "Proceduralne: tools/textures/run27Peel.py",
+    "set": "mapyC"
+  },
+  {
+    "id": "run27_peel_b",
+    "category": "decals",
+    "width": 512,
+    "height": 512,
+    "description": "Ubytek tapety: okopcony tynk, listwy i rozdarty papier",
+    "subject": "Ubytek tapety: okopcony tynk, listwy i rozdarty papier",
+    "prompt": "Proceduralne: tools/textures/run27Peel.py",
+    "set": "mapyC"
+  },
+  {
+    "id": "run27_peel_c",
+    "category": "decals",
+    "width": 512,
+    "height": 512,
+    "description": "Ubytek tapety: okopcony tynk, listwy i rozdarty papier",
+    "subject": "Ubytek tapety: okopcony tynk, listwy i rozdarty papier",
+    "prompt": "Proceduralne: tools/textures/run27Peel.py",
+    "set": "mapyC"
   }
 ]

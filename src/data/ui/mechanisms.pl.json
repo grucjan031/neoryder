@@ -30,10 +30,17 @@
     "nightOn": "Włącz tryb nocny",
     "nightOff": "Włącz tryb dzienny",
     "rail": "Zasil tor",
-    "luggage": "Zwolnij siatkę bagażową"
+    "luggage": "Zwolnij siatkę bagażową",
+    "freeze": "Zatrzymaj symulację",
+    "shock": "Uruchom impuls defibrylatora",
+    "anomaly": "Przeciąż klatkę anomalii",
+    "echoBell": "Zerwij linę Dzwonu Echa",
+    "echoStone": "Obudź Kamień"
   },
   "messages": {
     "supply": "Zapas odnaleziony",
-    "iskraFile": "Teczka ISKRA: „Obiekt odpowiada tylko temu, kto go nie szuka.”"
+    "iskraFile": "Teczka ISKRA: „Obiekt odpowiada tylko temu, kto go nie szuka.”",
+    "dataCore": "Rdzeń danych przejęty",
+    "sectFund": "Fundusz Kręgu Echa: 12 kredytów i pół pizzy"
   }
 }
