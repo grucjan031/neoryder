@@ -19,7 +19,11 @@
     "search": "Search",
     "read": "Read",
     "co2": "Fire the CO2 jets",
-    "halon": "Trigger the halon system"
+    "halon": "Trigger the halon system",
+    "lakePump": "Electrify the lake",
+    "mist": "Open the cooling mist",
+    "nightOn": "Switch to night mode",
+    "nightOff": "Switch to day mode"
   },
   "messages": {
     "supply": "Stash found",

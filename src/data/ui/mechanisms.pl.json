@@ -19,7 +19,11 @@
     "search": "Przeszukaj",
     "read": "Czytaj",
     "co2": "Odpal działa CO2",
-    "halon": "Uruchom gaszenie halonem"
+    "halon": "Uruchom gaszenie halonem",
+    "lakePump": "Podłącz jezioro do prądu",
+    "mist": "Otwórz mgłę chłodzącą",
+    "nightOn": "Włącz tryb nocny",
+    "nightOff": "Włącz tryb dzienny"
   },
   "messages": {
     "supply": "Zapas odnaleziony",

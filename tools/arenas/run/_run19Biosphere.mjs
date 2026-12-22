@@ -2,6 +2,7 @@
 // Północ = −Z (wyjście), południe = +Z (wejście). Runo na y = 0, kładka na y = 2,9.
 import { COLOR, R, vec } from './_runKit.mjs';
 import { box } from './_run3Kit.mjs';
+import { life, PUMPS } from './_run19Life.mjs';
 import { GATE, POND, RINGS, SKY, WALKS } from './_run19Models.mjs';
 
 const PI = Math.PI;
@@ -98,7 +99,26 @@ function shell(k) {
       size: { w: 4.6, h: 1.15 },
       opacity: 1,
     });
-    k.light(0, 2.6, s * 33.6, COLOR.warm, 10, 9);
+    k.light(0, 2.1, s * 33.4, COLOR.warm, 4, 8);
+    // Akta projektu i ostrzeżenia na ścianach tunelu.
+    for (const [texture, e, w, h] of s > 0
+      ? [
+          ['bio_project_eden', 1, 0.76, 1.07],
+          ['bio_hazard_sign', -1, 1.1, 0.62],
+        ]
+      : [
+          ['bio_never_life', 1, 0.75, 0.75],
+          ['bio_hazard_sign', -1, 1.1, 0.62],
+        ])
+      k.decals.push({
+        texture,
+        textureFolder: 'posters',
+        surface: 'wall',
+        position: vec(e * 2.17, 1.72, s * 33.4),
+        yaw: e > 0 ? -PI / 2 : PI / 2,
+        size: { w, h },
+        opacity: 1,
+      });
   }
 }
 
@@ -209,13 +229,13 @@ function furniture(k) {
     );
   }
   // Tablice: lico do ścieżki.
-  for (const [board, deg, r, look] of [
-    ['bio_board_rules', 10, 23.7, 26],
-    ['bio_board_map', -10, 23.7, 26],
-    ['bio_board_tree', 12, 14.9, 17],
-    ['bio_board_snake', 78, 28.2, 26],
-    ['bio_board_spider', -118, 28.2, 26],
-    ['bio_board_butterfly', -35, 19.1, 17],
+  for (const [board, deg, r, look, back] of [
+    ['bio_board_rules', 10, 23.7, 26, 'bio_board_butterfly'],
+    ['bio_board_map', -10, 23.7, 26, 'bio_board_tree'],
+    ['bio_board_tree', 12, 14.9, 17, 'bio_nature_way'],
+    ['bio_board_snake', 78, 28.2, 26, 'bio_nature_way'],
+    ['bio_board_spider', -118, 28.2, 26, 'bio_nature_way'],
+    ['bio_board_butterfly', -35, 19.1, 17, 'bio_board_rules'],
   ]) {
     const [x, z] = polar(deg, r);
     const yaw = face(x, z, ...polar(deg, look));
@@ -229,16 +249,29 @@ function furniture(k) {
       size: { w: 1.14, h: 1.14 },
       opacity: 1,
     });
+    // Rewers tablicy widać z wewnętrznego kręgu.
+    k.decals.push({
+      texture: back,
+      textureFolder: 'posters',
+      surface: 'wall',
+      position: vec(x - Math.sin(yaw) * 0.06, 1.5, z - Math.cos(yaw) * 0.06),
+      yaw: yaw + PI,
+      size: { w: 1.14, h: back === 'bio_nature_way' ? 0.57 : 1.14 },
+      opacity: 1,
+    });
   }
   for (const [deg, r] of [
-    [52, 23.6],
+    [68, 23.6],
     [-52, 23.6],
-    [128, 23.6],
+    [119, 23.6],
     [-128, 23.6],
     [172, 23.4],
     [-172, 23.4],
   ])
     put('bio_pod', ...polar(deg, r), 0, 1.3, [1.3, 2, 1.3]);
+  // Szafki techniczne z mechanizmami (_run19Life.mjs).
+  for (const { x, z, yaw } of PUMPS)
+    put('bio_pump', x, z, yaw, 1.5, [1.5, 1.56, 0.5]);
   // Wysokie lampy wzrostowe dają główne światło sali.
   for (let i = 0; i < 10; i++) {
     const [x, z] = polar(18 + i * 36, i % 2 ? 23.4 : 28.5);
@@ -536,6 +569,7 @@ export function build(k) {
   jungle(k, furniture(k));
   wildlife(k);
   visitors(k);
+  life(k);
 }
 
 function view(name, x, y, z, tx, ty, tz, timeS = 8, fov = 75) {
