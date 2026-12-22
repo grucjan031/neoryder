@@ -23,6 +23,8 @@ Połączenia tworzą pętle wokół hali: elektronika, implanty, bar, tunel, nap
 
 ## Przebudowa z grudnia 2026: „Złoty Sum”
 
+Dopracowanie 23 XII: gwiaździsta mozaika na ścianach suchych pokojów i baru (`run23_wall`), mural suma nad halą (`run23_mural`), cztery dywany z układem scalonym (`run23_rug`), jaśniejsze tło (`hemiIntensity` 2,8 → 3,7).
+
 - Nad halą wisi patron bazaru: **lampion Złotego Suma** (`run23_catfish`, 6 m, papier na żebrach, łuski z monet, fioletowe płetwy i wąsy). To główne światło i punkt orientacyjny hali.
 - Podziemie odzyskało kolor: szmaragdowe kafle, śliwkowa cegła, żółto-oliwna blacha (`run23_tile`, `run23_brick`, `run23_scrap`, `run23_floor`, `run23_plate`, `run23_ceiling`).
 - Gołe ściany zabudowują cztery moduły straganów: zielarz (`run23_wall_jars`), kobierce (`run23_wall_cloth`), radiowiec (`run23_wall_radio`), kapliczka Suma (`run23_wall_shrine`). Rozstawia je `cladding()` przez wspólny `_mapWallKit.mjs`: tylko przy pełnej ścianie i poza drzwiami, spawnami, meblami i planszami.

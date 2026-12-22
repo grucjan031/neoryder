@@ -16980,5 +16980,90 @@
       "mat_neon_violet",
       "mat_trim"
     ]
+  },
+  "run5_mod_aquarium": {
+    "min": [-1.495, 0.0, -0.0],
+    "max": [1.495, 3.2, 0.41],
+    "materials": [
+      "mat_bio_leaf",
+      "mat_bio_leaf_dark",
+      "mat_bio_leaf_lime",
+      "mat_bio_petal_gold",
+      "mat_blk_violet",
+      "mat_brk_sand",
+      "mat_glass_clear",
+      "mat_light_white",
+      "mat_mtr_steel",
+      "mat_mtr_white",
+      "mat_neon_blue",
+      "mat_res_dark_walnut",
+      "mat_vlt_brass"
+    ]
+  },
+  "run5_mod_herbarium": {
+    "min": [-1.495, 0.0, -0.0],
+    "max": [1.495, 3.2, 0.39],
+    "materials": [
+      "mat_bio_leaf",
+      "mat_bio_leaf_blue",
+      "mat_bio_leaf_dark",
+      "mat_bio_leaf_lime",
+      "mat_bio_petal_gold",
+      "mat_blk_violet",
+      "mat_brk_mint",
+      "mat_brk_olive",
+      "mat_brk_sand",
+      "mat_mtr_black",
+      "mat_mtr_navy",
+      "mat_mtr_white",
+      "mat_res_dark_walnut",
+      "mat_vlt_brass"
+    ]
+  },
+  "run5_mod_capsules": {
+    "min": [-1.495, 0.0, -0.0],
+    "max": [1.495, 3.2, 0.426],
+    "materials": [
+      "mat_bio_leaf",
+      "mat_bio_petal_gold",
+      "mat_blk_violet",
+      "mat_brk_mint",
+      "mat_mtr_navy",
+      "mat_mtr_steel",
+      "mat_mtr_white",
+      "mat_neon_amber",
+      "mat_neon_blue",
+      "mat_neon_green",
+      "mat_neon_violet",
+      "mat_vlt_brass"
+    ]
+  },
+  "run5_mod_spine": {
+    "min": [-1.495, 0.0, -0.0],
+    "max": [1.495, 3.2, 0.42],
+    "materials": [
+      "mat_bio_leaf",
+      "mat_bio_leaf_dark",
+      "mat_bio_leaf_lime",
+      "mat_brk_mint",
+      "mat_brk_sand",
+      "mat_mtr_white",
+      "mat_neon_green",
+      "mat_res_dark_walnut",
+      "mat_vlt_brass"
+    ]
+  },
+  "run5_bench": {
+    "min": [-1.49, 0.0, -1.565],
+    "max": [1.431, 2.52, 1.33],
+    "materials": [
+      "mat_bio_leaf",
+      "mat_bio_leaf_dark",
+      "mat_bio_petal_gold",
+      "mat_brk_mint",
+      "mat_mtr_white",
+      "mat_neon_amber",
+      "mat_res_dark_walnut"
+    ]
   }
 }

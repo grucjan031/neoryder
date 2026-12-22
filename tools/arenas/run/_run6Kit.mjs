@@ -9,7 +9,7 @@ import {
   Q,
   COLOR,
 } from './_run3Kit.mjs';
-import { dressWalls, obstacles } from './_mapWallKit.mjs';
+import { dressWalls, obstacles, wallArt } from './_mapWallKit.mjs';
 export const rooms = [
   [
     'Brama targu',
@@ -247,10 +247,10 @@ export function shell(k) {
         [-1, 1],
         [3, 10],
       ])
-        roof(k, R(a, b, -14, 22), 10, 'concrete');
-    else if (i === 7) roof(k, R(-4, 24, -38, -14), 10, 'concrete');
+        roof(k, R(a, b, -14, 22), 10, 'run6_ceiling');
+    else if (i === 7) roof(k, R(-4, 24, -38, -14), 10, 'run6_ceiling');
     // Stropy ciemne i matowe: na jasnym oprawy zostawiały białe owalne plamy.
-    else roof(k, r, h, i === 1 ? 'concrete' : 'run6_ceiling');
+    else roof(k, r, h, 'run6_ceiling');
     for (const [axis, at, a, b, side] of [
       ['x', r.minZ, r.minX, r.maxX, 1],
       ['x', r.maxZ, r.minX, r.maxX, -1],
@@ -528,4 +528,54 @@ export function cladding(k) {
       { height: 3.12, pitch: 3.3, limit, seen },
     );
   }
+}
+
+/** Pasiaste płachty rozpięte pod wysokimi stropami i smok nad sceną oraz nad garkuchniami. */
+export function canopies(k) {
+  const sail = (x, y, z, w, d, along, drop) => {
+    const slope = Math.atan2(drop, w / 2);
+    const half = Math.hypot(w / 2, drop);
+    for (const s of [-1, 1])
+      box(
+        k,
+        along ? x : x + (s * w) / 4,
+        y - drop / 2,
+        along ? z + (s * w) / 4 : z,
+        along ? d : half,
+        0.03,
+        along ? half : d,
+        'run6_awning',
+        {
+          ceiling: true,
+          walkable: false,
+          rotation: along ? vec(s * slope, 0, 0) : vec(0, 0, -s * slope),
+        },
+      );
+    for (const s of [-1, 1])
+      box(
+        k,
+        along ? x : x + (s * w) / 2,
+        y - drop,
+        along ? z + (s * w) / 2 : z,
+        along ? d + 0.3 : 0.06,
+        0.06,
+        along ? 0.06 : d + 0.3,
+        'wood',
+        { ceiling: true, walkable: false },
+      );
+  };
+  for (const [z, y] of [
+    [10.5, 8],
+    [17.5, 7.6],
+    [24.5, 8],
+    [31, 7.6],
+  ])
+    for (const x of [-25, -15]) sail(x, y, z, 4.6, 6.8, true, 0.8);
+  for (const z of [-9, 5, 17])
+    for (const s of [-1, 1]) sail(s * 6.6, 9.4, z, 4.4, 6, false, 0.9);
+  // Murale wiszą na ramach przed pilastrami.
+  box(k, 0.3, 7.1, -13.74, 7.4, 5, 0.16, 'wood', { walkable: false });
+  wallArt(k, 'run6_mural', 0.3, 7.1, -13.65, 7.2, 4.8, 0);
+  box(k, -29.74, 6.4, 20, 0.16, 5, 7.4, 'wood', { walkable: false });
+  wallArt(k, 'run6_mural', -29.65, 6.4, 20, 7.2, 4.8, Q);
 }

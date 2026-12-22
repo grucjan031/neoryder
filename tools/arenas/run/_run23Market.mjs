@@ -33,6 +33,7 @@ const WET = 'run23_floor',
   TILE = 'run23_tile',
   BRICK = 'run23_brick',
   SCRAP = 'run23_scrap',
+  STARS = 'run23_wall',
   ROOF = 'run23_ceiling';
 
 export const ROOMS = {
@@ -136,13 +137,13 @@ const WALLS = [
   ['z', 14, -22, -8, LOW_H, BRICK],
   ['z', 14, 10, 22, LOW_H, SCRAP],
   ['x', -12, -28, -14, LOW_H, SCRAP],
-  ['x', 0, -28, -14, LOW_H, TILE],
+  ['x', 0, -28, -14, LOW_H, STARS],
   ['x', 12, -28, -14, LOW_H, BRICK],
-  ['x', -12, 14, 28, LOW_H, BRICK],
+  ['x', -12, 14, 28, LOW_H, STARS],
   ['x', 0, 14, 28, LOW_H, SCRAP],
-  ['x', 12, 14, 28, LOW_H, TILE],
+  ['x', 12, 14, 28, LOW_H, STARS],
   ['z', 4, -22, -8, LOW_H, SCRAP],
-  ['z', 4, 10, 22, LOW_H, TILE],
+  ['z', 4, 10, 22, LOW_H, STARS],
 ];
 
 function wall(k, [axis, at, a, b, h, material]) {
@@ -226,7 +227,7 @@ function decal(
   const folder =
     texture === 'blm_hero_file'
       ? 'screens'
-      : /^(blm|trm)_/.test(texture)
+      : /^(blm|trm|run23)_/.test(texture)
         ? 'posters'
         : undefined;
   k.decals.push({
@@ -1037,6 +1038,15 @@ export function build(k) {
   beds(k);
   tunnel(k);
   bar(k);
+  // Sum patrona nad halą i dywany przemytników w suchych pokojach.
+  decal(k, 'run23_mural', 0.6, 5.4, -7.785, 4.8, 3.2);
+  for (const [x, z, yaw] of [
+    [21, -17, 0],
+    [21, 17, Q],
+    [-21, 6, Q],
+    [-21, -17, 0],
+  ])
+    decal(k, 'run23_rug', x, 0.012, z, 4.5, 3, yaw, 'floor', 1);
   mechanisms(k);
   // Brud podziemia: zacieki, tagi i oleiste plamy (każdy w innym pokoju, poza otworami drzwiowymi).
   const grime = [

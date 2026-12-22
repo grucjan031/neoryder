@@ -1,7 +1,7 @@
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRunRoom, R, vec } from './_runKit.mjs';
 import { createPlacer } from './_run3Kit.mjs';
-import { cladding, rooms, shell, upper } from './_run6Kit.mjs';
+import { canopies, cladding, rooms, shell, upper } from './_run6Kit.mjs';
 import { furnish, mechanisms } from './_run6Rooms.mjs';
 import { dress, city } from './_run6Dress.mjs';
 export { shots } from './_run6Dress.mjs';
@@ -16,6 +16,7 @@ export default function generate() {
   const k = createRunRoom({
     id: 'run6',
     name: 'Bulwar — nocny targ pod estakadą',
+    theme: 'lanternMarket',
     weather: 'bulwarNightMarket',
     bounds: R(-30, 30, -40.5, 36.5),
     startX: 0,
@@ -74,6 +75,7 @@ export default function generate() {
     k.arena.floorSpawn(vec(x, y, z));
   }
   mechanisms(k);
+  canopies(k);
   cladding(k);
   k.arena.roomMeta({
     playerSpawn: vec(0, 0, 31),
