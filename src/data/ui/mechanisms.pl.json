@@ -17,7 +17,8 @@
     "jukebox": "Włącz szafę grającą",
     "jukeboxOff": "Wyłącz szafę grającą",
     "search": "Przeszukaj",
-    "read": "Czytaj"
+    "read": "Czytaj",
+    "co2": "Odpal działa CO2"
   },
   "messages": {
     "supply": "Zapas odnaleziony"

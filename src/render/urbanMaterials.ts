@@ -133,6 +133,12 @@ const televisionKinds = [
   'tv_backstage_wall',
   'tv_chroma',
   'tv_dusk',
+  'dc_hall_wall',
+  'dc_foyer_wall',
+  'dc_foyer_carpet',
+  'dc_ceiling',
+  'dc_backstage_wall',
+  'dc_aqua',
   'tv_ceiling',
   'tv_carpet',
 ] as const;

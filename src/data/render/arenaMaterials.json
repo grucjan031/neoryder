@@ -2018,5 +2018,59 @@
     "metalness": 0,
     "bump": 0.2,
     "wetness": 0
+  },
+  "dc_hall_wall": {
+    "tint": "#57507c",
+    "scale": 0.5,
+    "roughness": 0.9,
+    "metalness": 0.02,
+    "bump": 0.7,
+    "wetness": 0,
+    "texture": "dc_acoustic_wall"
+  },
+  "dc_foyer_wall": {
+    "tint": "#6b5a86",
+    "scale": 0.5,
+    "roughness": 0.85,
+    "metalness": 0,
+    "bump": 0.35,
+    "wetness": 0,
+    "texture": "lux_wall_fabric"
+  },
+  "dc_foyer_carpet": {
+    "tint": "#4d4072",
+    "scale": 0.5,
+    "roughness": 0.95,
+    "metalness": 0,
+    "bump": 0.4,
+    "wetness": 0,
+    "texture": "res_plush_carpet"
+  },
+  "dc_ceiling": {
+    "tint": "#3c3a4a",
+    "scale": 0.5,
+    "roughness": 1,
+    "metalness": 0,
+    "bump": 0.45,
+    "wetness": 0,
+    "texture": "mall_acoustic_ceiling"
+  },
+  "dc_backstage_wall": {
+    "tint": "#7f7686",
+    "scale": 0.5,
+    "roughness": 0.92,
+    "metalness": 0,
+    "bump": 0.6,
+    "wetness": 0,
+    "texture": "pst_wall_brick"
+  },
+  "dc_aqua": {
+    "tint": "#5f8fe8",
+    "scale": 0.5,
+    "roughness": 0.6,
+    "metalness": 0,
+    "bump": 0,
+    "wetness": 0,
+    "texture": "lux_plaster_warm"
   }
 }

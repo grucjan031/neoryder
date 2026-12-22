@@ -29,14 +29,14 @@ Z=26   +--------------------ENTRY--------------------+
 
 ## Strefy i walka
 
-| Strefa  | Obszar                     | Rola                                                                                     |
-| ------- | -------------------------- | ---------------------------------------------------------------------------------------- |
-| Foyer   | Z 17…26                    | Start, kolejka z linami, pulpit selekcjonera, szatnia; dwa przejścia po 8 m na salę.     |
-| Parkiet | X −9…9, Z −7…9, y 0,06     | Otwarta arena; osłony do pasa: dwa podesty go-go; pełne: cztery lustrzane kolumny.       |
-| Scena   | X −7…7, Z −16…−11, y 1,1   | Podwyższenie z rampami z obu stron; konsola DJ-a i kolumny jako osłony.                  |
-| Bar     | X −20…−13, Z −9…10         | Lada wyspowa z przejściami obsługi na obu końcach; strzał wzdłuż lady.                    |
-| Loże    | X 13…20, podest y 0,45     | Trzy loże za szkłem `glass_clear`, rampa i drzwi do każdej; kanapa U jako osłona.         |
-| Zaplecze| Z −26…−16, strop 4,2 m     | WC, magazyn ze skrzyniami, korytarz do wyjścia; 3 z 7 punktów posiłków.                   |
+| Strefa   | Obszar                   | Rola                                                                                 |
+| -------- | ------------------------ | ------------------------------------------------------------------------------------ |
+| Foyer    | Z 17…26                  | Start, kolejka z linami, pulpit selekcjonera, szatnia; dwa przejścia po 8 m na salę. |
+| Parkiet  | X −9…9, Z −7…9, y 0,06   | Otwarta arena; osłony do pasa: dwa podesty go-go; pełne: cztery lustrzane kolumny.   |
+| Scena    | X −7…7, Z −16…−11, y 1,1 | Podwyższenie z rampami z obu stron; konsola DJ-a i kolumny jako osłony.              |
+| Bar      | X −20…−13, Z −9…10       | Lada wyspowa z przejściami obsługi na obu końcach; strzał wzdłuż lady.               |
+| Loże     | X 13…20, podest y 0,45   | Trzy loże za szkłem `glass_clear`, rampa i drzwi do każdej; kanapa U jako osłona.    |
+| Zaplecze | Z −26…−16, strop 4,2 m   | WC, magazyn ze skrzyniami, korytarz do wyjścia; 3 z 7 punktów posiłków.              |
 
 Goście: 11 `clubDancer` (`Dance_Loop`) na parkiecie, 7 `clubPatron`
 (`Idle_Talking_Loop`) przy barze, w lożach i w szatni. Zasady w `docs/systems/civilians.md`.
@@ -52,12 +52,12 @@ Goście: 11 `clubDancer` (`Dance_Loop`) na parkiecie, 7 `clubPatron`
 
 ## Easter eggi
 
-| Gdzie                                   | Odkrycie                                                                       |
-| --------------------------------------- | ------------------------------------------------------------------------------ |
-| Stolik loży VIP 2 (16,6; 0,88; −0,8)    | Trzy kreski białego proszku i czarna karta „KUROGANE · 0451”.                  |
-| Pulpit selekcjonera (−4,4; 1,25; 21,5)  | Lista VIP: zakreślony „płk. K. Vane”, skreślony „Bajt — wpuścić tylnymi drzwiami”. |
-| Lada baru (−14,75; 1,19; 3,3)           | Serwetka „szafka 19 — nie otwieraj” (powrót numeru 19 z run11, run13, run14).   |
-| Podłoga loży VIP 1                      | Zerwana opaska „PULS — STREFA 0”.                                              |
+| Gdzie                                  | Odkrycie                                                                           |
+| -------------------------------------- | ---------------------------------------------------------------------------------- |
+| Stolik loży VIP 2 (16,6; 0,88; −0,8)   | Trzy kreski białego proszku i czarna karta „KUROGANE · 0451”.                      |
+| Pulpit selekcjonera (−4,4; 1,25; 21,5) | Lista VIP: zakreślony „płk. K. Vane”, skreślony „Bajt — wpuścić tylnymi drzwiami”. |
+| Lada baru (−14,75; 1,19; 3,3)          | Serwetka „szafka 19 — nie otwieraj” (powrót numeru 19 z run11, run13, run14).      |
+| Podłoga loży VIP 1                     | Zerwana opaska „PULS — STREFA 0”.                                                  |
 
 ## Potok i kontrola
 
@@ -72,3 +72,30 @@ Goście: 11 `clubDancer` (`Dance_Loop`) na parkiecie, 7 `clubPatron`
    w tej sesji Chromium kończył się kodem 0xC0000409 także dla run14.
 6. `tests/unit/run15Navigation.test.ts`: osiągalność posiłków, wyjścia, parkietu, sceny,
    baru, lóż, WC i magazynu; goście poza bryłami.
+
+## Przebudowa z 22 XII 2026 (ma pierwszeństwo przed opisem powyżej)
+
+Ocena przed: 7 (czarne ściany, puste loże i WC, butelki jak kredki). Ocena po: **8,9**.
+
+- **Paleta.** Motyw `pulsClub` i materiały `dc_hall_wall`, `dc_foyer_wall`, `dc_foyer_carpet`, `dc_ceiling`, `dc_backstage_wall`: ściany są fioletowe zamiast czarnych, a sufity matowe. Hemisfera wzrosła z 1,6 do 2,5.
+- **Kula lustrzana** Ø 2,6 m wisi na wciągarce nad środkiem parkietu. Na podestach go-go stoją ramy z hologramami tancerek.
+- **Scena.** Łuk z czterech świecących pierścieni z korektorem i szyldem, fasetowy front konsoli, wiszące kolumny liniowe.
+- **Bar Orbita.** Łukowe wnęki z butelkami o pięciu sylwetkach, lampy w kształcie planet z pierścieniami, wieże piwne i drinki na ladzie.
+- **Foyer.** Tunel trzech świecących żeber prowadzi na szyld PULS (wcześniej neon był schowany w ścianie), dalej lamele „fala dźwiękowa”, lamperia i szatnia z prawdziwymi płaszczami.
+- **Loże.** Żyrandole, szampan, akwarium w VIP 2, rośliny i obrazy.
+- **Zaplecze.** Kabiny i umywalki w WC, skrzynie transportowe, szafki, regały i kanał wentylacyjny.
+
+Modele: `node tools/arenas/run/_run15SetModels.mjs [model…]`.
+
+### Mechanizmy
+
+| Id            | Wyzwalacz                                          | Skutek                                                                                               |
+| ------------- | -------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `mirror-ball` | dźwignie na kolumnach (10,2; 6,5) i (−10,2; −4,5)  | kula spada na środek parkietu, miażdży wrogów i zostaje jako pełna osłona                            |
+| `co2-jets`    | przyciski na kolumnach (−10,8; 7,1) i (10,8; −5,1) | przez 5 s zimna mgła CO2 na północnym i południowym pasie parkietu rani i spowalnia; odnowienie 14 s |
+
+Punkt A przesunięto na (0; −4,5), bo kula ląduje na (0; 1).
+
+### Słabe miejsca
+
+Krawędzie sali poza parkietem są ciemne. Nad lampami foyer widać jasny krąg na suficie.
