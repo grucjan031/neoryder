@@ -438,6 +438,10 @@ export function upper(k) {
   for (const x of [-2, 2])
     for (const [lo, hi] of spans(-33, -20.5, [[-24.14, -23.86]]))
       box(k, x, 6.275, (lo + hi) / 2, 0.09, 0.69, hi - lo, 'glass_clear');
+  // Nad torem kładka jest szklanym tunelem: przez niższą szybę dało się wyskoczyć na dachy.
+  for (const x of [-2, 2])
+    box(k, x, 7.36, -27, 0.09, 1.48, 6, 'glass_clear');
+  box(k, 0, 8.12, -27, 4.3, 0.08, 6, 'glass_clear');
   // Dwustronna bramownica na granicy peronów, nad odkrytym przęsłem.
   for (const side of [-1, 1]) {
     box(k, side * 2.08, 6.42, -24, 0.16, 3.24, 0.28, 'trim');

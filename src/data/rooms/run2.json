@@ -43718,6 +43718,7 @@
       }
     }
   },
+  "doorLook": "elevator",
   "doors": [
     {
       "id": "entry",

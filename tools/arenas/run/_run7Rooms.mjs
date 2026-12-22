@@ -98,7 +98,7 @@ function buildRoomR1(k, p) {
   // Wschodnia strefa konsoli wejściowej i foyer (poza wejściem R7 Z ∈ [8, 12] i Klatką #2 X ∈ [5.2, 8.4], Z = 16).
   p.prop('res_coat_closet', 7.6, 4.7, Y_L0, 0);
   p.prop('res_foyer_console', 7.6, 6.7, Y_L0);
-  p.prop('res_decor_shelf', 9.4, 6.1, Y_L0, -1);
+  p.prop('res_decor_shelf', 9.4, 5.4, Y_L0, -1);
   p.prop('res_abstract_sculpture', 7.7, 12.7, Y_L0);
   p.prop('res_bonsai_pedestal', 5.2, 6.5, Y_L0, 0);
   p.prop('res_lounge_armchair', 3.6, 11.6, Y_L0, -1);
@@ -400,7 +400,7 @@ function buildRoomR8(k, p) {
   p.prop('res_lounge_armchair', -7.2, -21.3, Y_L1, 2);
   p.prop('res_lounge_armchair', -7.2, -25.7, Y_L1, 0);
   p.prop('res_bookshelf_wall', -9.2, -29.3, Y_L1, 0);
-  p.prop('res_ficus_planter', -10.4, -19.4, Y_L1, 0);
+  p.prop('res_ficus_planter', -10.9, -18.9, Y_L1, 0);
 
   // 4. Wschodnia strefa odpraw taktycznych i tajnych akt (X ∈ [3.5, 10.5]):
   p.prop('res_holo_globe_stand', 6.5, -23.5, Y_L1, 0);
@@ -440,8 +440,8 @@ function buildRoomR9(k, p) {
   p.prop('res_colonel_desk', -16.0, -24.0, Y_L1, -1);
   p.prop('res_lounge_armchair', -17.6, -24.0, Y_L1, 1);
   p.prop('res_decor_shelf', -13.29, -28.8, Y_L1);
-  p.prop('res_ficus_planter', -28.4, -19.6, Y_L1, 1);
-  p.prop('res_ficus_planter', -28.4, -28.4, Y_L1, 1);
+  p.prop('res_ficus_planter', -28.4, -19.05, Y_L1, 1);
+  p.prop('res_ficus_planter', -28.4, -28.95, Y_L1, 1);
 
   for (const x of [-26.0, -21.0, -16.0]) {
     recessedLedStrip(k, x, Y_L1_CEIL, -21.0, 0);
@@ -561,7 +561,7 @@ function buildRoomR12(k, p) {
   p.prop('res_pool_lounger', 8.2, -39.2, Y_L1, 0);
   p.prop('res_pool_lounger', 19.6, -39.2, Y_L1, 0);
   p.prop('res_ficus_planter', 22.2, -36.5, Y_L1, -1);
-  p.prop('res_ficus_planter', 5.6, -40.6, Y_L1, 0);
+  p.prop('res_ficus_planter', 5.1, -41.1, Y_L1, 0);
 
   for (const x of [8.5, 14.0, 19.5]) {
     recessedLedStrip(k, x, Y_L1_CEIL, -33.0, 0);

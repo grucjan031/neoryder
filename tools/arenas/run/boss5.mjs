@@ -260,6 +260,7 @@ export default function generate() {
     name: 'Szczyt',
     type: 'boss',
     theme: 'summit',
+    doorLook: 'none',
     weather: 'summitFog',
     bossEnemy: 'kane',
     playerSpawn: v(0, 0, 19),

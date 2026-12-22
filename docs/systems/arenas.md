@@ -69,6 +69,14 @@ w scenie z Rapierem.
 | `ArenaNavigation`, siatka i pięć pól                       |      66,65 ms |        ≤ 500 ms |
 | `RoomScene`, 12 wrogów, średnia z 600 kroków po rozgrzewce | 0,759 ms/krok |     ≤ 2 ms/krok |
 
+Siatki o boku do `tuning.arena.navFineCellM` i z `spawnRing` (mapy runu) mają trzy uzupełnienia; wielkie
+areny z grubszą siatką i poziomy misji działają bez nich. Prześwity węższe od kroku siatki: gdy środek komórki wypada w przeszkodzie, siatka próbuje
+punktów odsuniętych o `tuning.arena.navNudgeCells` boku i dokłada je, jeśli łączą się z istniejącą
+trasą. Przejście o szerokości prześwit × 2 + 0,2 m jest dzięki temu zawsze przejezdne (testy w
+`tests/unit/arenaNavigationGaps.test.ts`). Krawędzie do `tuning.arena.navIgnoredLedgeM` (dywan,
+blacha, próg) nie są przeszkodą, bo kapsuła na nie wchodzi. Cel na brzegu schodów lub podestu
+wskazuje najbliższą komórkę tego poziomu, a nie podłogę piętro niżej.
+
 Budowa siatki korzysta z indeksu brył w kubełkach 2 m (wynik identyczny
 z pełnym przeglądem; budowa 240 × 240 m spadła z 5,4 s do ok. 0,15 s).
 Pole odległości zajmuje cztery bajty na węzeł i punkt docelowy. Dane

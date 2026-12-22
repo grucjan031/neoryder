@@ -76,6 +76,7 @@ it('waliduje oba motywy, zachowuje white i odrzuca niepoprawne parametry', () =>
     infernex,
     kane,
     twin,
+    doorSlideS,
     ...themeDefaults
   } = defaults;
   expect(white.render).toEqual(themeDefaults);
@@ -88,6 +89,7 @@ it('waliduje oba motywy, zachowuje white i odrzuca niepoprawne parametry', () =>
   expect(tuning.render.infernex).toBe(infernex);
   expect(tuning.render.kane).toBe(kane);
   expect(tuning.render.twin).toBe(twin);
+  expect(tuning.render.doorSlideS).toBe(doorSlideS);
   expect(() => loadThemeDefinitions([white, white])).toThrow('Powtórzony');
   expect(
     themeSchema.safeParse({ ...white, rain: { ...white.rain, density: 2 } })

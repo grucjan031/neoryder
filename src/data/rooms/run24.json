@@ -2112,9 +2112,9 @@
     {
       "material": "metal",
       "position": {
-        "x": 16.6,
+        "x": 17,
         "y": 0.95,
-        "z": 18.6
+        "z": 19.2
       },
       "size": {
         "x": 1.25,
@@ -2127,9 +2127,9 @@
     {
       "material": "metal",
       "position": {
-        "x": -6.6,
+        "x": -7.05,
         "y": 0.95,
-        "z": 9.6
+        "z": 9
       },
       "size": {
         "x": 1.25,
@@ -6077,9 +6077,9 @@
     {
       "material": "metal",
       "position": {
-        "x": -19,
+        "x": -18.55,
         "y": 0.82,
-        "z": 9.2
+        "z": 9.85
       },
       "size": {
         "x": 0.58,
@@ -7930,18 +7930,18 @@
     {
       "model": "res_ficus_planter",
       "position": {
-        "x": 16.6,
+        "x": 17,
         "y": 0,
-        "z": 18.6
+        "z": 19.2
       },
       "yaw": 0
     },
     {
       "model": "res_ficus_planter",
       "position": {
-        "x": -6.6,
+        "x": -7.05,
         "y": 0,
-        "z": 9.6
+        "z": 9
       },
       "yaw": 0
     },
@@ -9856,9 +9856,9 @@
     {
       "model": "blk_floor_lamp",
       "position": {
-        "x": -19,
+        "x": -18.55,
         "y": 0,
-        "z": 9.2
+        "z": 9.85
       },
       "yaw": 0
     },
@@ -10312,6 +10312,7 @@
       }
     }
   },
+  "doorLook": "wood",
   "doors": [
     {
       "id": "entry",

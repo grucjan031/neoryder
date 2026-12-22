@@ -960,6 +960,8 @@ export const tuning = {
     rollLerpRate: 14,
   },
   render: {
+    /** Czas rozsuwania drzwi wyjścia po oczyszczeniu pokoju (s). */
+    doorSlideS: 0.7,
     stealthCone: {
       opacity: 0.22,
       suspiciousOpacity: 0.44,
@@ -1601,6 +1603,12 @@ export const tuning = {
     instanceMergeTriangles: 30000,
     /** Promień (komórki siatki), w którym nawigacja szuka najbliższej przejezdnej komórki dla startu/celu poza siatką. */
     navFallbackCells: 2,
+    /** Odsunięcie próbnego punktu od środka zablokowanej komórki nawigacji (ułamek boku). */
+    navNudgeCells: 0.4,
+    /** Największy bok komórki wnętrza (map runu); większe siatki wielkich aren działają po staremu. */
+    navFineCellM: 0.5,
+    /** Najwyższa krawędź (dywan, blacha, próg), której nawigacja nie uznaje za przeszkodę; poniżej `enemies.stepHeight`. */
+    navIgnoredLedgeM: 0.2,
     waveSpawnMaxDistanceM: 22,
     waveSpawnSightHeightM: 1.5,
   },

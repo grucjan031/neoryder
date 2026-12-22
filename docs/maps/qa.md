@@ -31,6 +31,17 @@ Co łapie automat:
 
 Celowe wyjątki (np. przewrócony wózek, fałszywy otwór między szafami) zapisuje się w danych mapy jako `auditIgnore: [{ rule, path, reason }]`. QA honoruje wpisy z regułą QA i tą samą ścieżką; pusty `reason` lub `path` to błąd. W generatorach służy do tego `arena.qaIgnore(rule, model, { x, z[, y] }, reason)`, który przy zapisie zamienia pozycję na ścieżkę `decor[i]`/`blocks[i]` (dokładnie jedno trafienie).
 
+## A2. Sonda fizyczna gracza
+
+`node tools/maps/playerProbe.mjs <id...> [--advanced] [--out katalog] [--trace x,y,z]` przechodzi mapę prawdziwym `PlayerController` w świecie fizyki pokoju (chód i skoki w 8 kierunkach; `--advanced` dodaje podwójny skok ze zrywem). Raport:
+
+- **UPADEK, POZA OBRYSEM:** gracz wydostał się z mapy. Zawsze błąd do naprawy; `--trace` wypisuje drogę do wskazanego punktu.
+- **PUŁAPKA:** miejsce, z którego nie da się wrócić do startu. Zwykle kieszeń szersza niż 0,7 m za meblem: dosuń mebel do ściany albo zostaw ≥ 1 m.
+- **azyl bez wrogów:** obszar, do którego gracz dochodzi, a wrogowie nie mają trasy. Dopuszczalny tylko celowo (tory metra). Przejście między meblami musi mieć ≥ 1 m (kapsuła wroga 0,8 m + luz siatki).
+- **nieosiągalna podłoga:** pokój odcięty dla gracza (celowo: cele, klatki).
+
+`node tools/screens/mapTour.mjs <id...> --probe <katalog z --out>` robi zrzuty 2×2 (cztery strony) z równo rozłożonych punktów sondy; `--at "x,z,yaw[,pitch[,y]];…"` pojedyncze kadry, `--live` z wrogami.
+
 ## B. Kontrola obrazu (oko, nie automat)
 
 Przed zrzutami **restart vite** (serwer trzyma stary JSON pokoju i materiałów). Zrzuty: `node tools/screens/<id>Shots.mjs` — co najmniej dwa ujęcia na pomieszczenie (od wejścia i z przeciwnej strony) plus przejścia między poziomami. Zrzuty oglądam sam (podagenci mają niską czułość przy arkuszach). Przy każdym pomieszczeniu sprawdzam listę:

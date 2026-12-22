@@ -10870,6 +10870,7 @@
       }
     }
   },
+  "doorLook": "vault",
   "doors": [
     {
       "id": "entry",

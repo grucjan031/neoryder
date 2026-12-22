@@ -13189,7 +13189,7 @@
       "material": "metal",
       "model": "fus_heat_exchanger_tower",
       "position": {
-        "x": 35.8,
+        "x": 36.1,
         "y": 2.3,
         "z": 1.5
       },
@@ -13209,7 +13209,7 @@
       "material": "metal",
       "model": "fus_heat_exchanger_tower",
       "position": {
-        "x": 35.8,
+        "x": 36.1,
         "y": 2.3,
         "z": 9
       },
@@ -13229,7 +13229,7 @@
       "material": "metal",
       "model": "fus_heat_exchanger_tower",
       "position": {
-        "x": 35.8,
+        "x": 36.1,
         "y": 2.3,
         "z": 16.5
       },

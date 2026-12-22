@@ -160,9 +160,11 @@ it.each(['?look=b', '?look=off'])(
         const paint = getMaterial('paint');
         expect(paint.color.getHexString()).toBe('3e5a48');
         for (const id of ['entry', 'exit']) {
-          const door = three.getObjectByName(`door:${id}`);
-          expect(door).toBeInstanceOf(Mesh);
-          expect((door as Mesh).material).toBe(paint);
+          const meshes = three
+            .getObjectByName(`door:${id}`)!
+            .getObjectsByProperty('isMesh', true);
+          expect(meshes.length).toBeGreaterThan(3);
+          expect(meshes.length).toBeLessThanOrEqual(16);
         }
         const texture = resolveTextureKey('surfaces', urbanLooks.paint.texture);
         expect(texture).toBe('surfaces/painted_metal');
@@ -305,7 +307,15 @@ it('zamyka fizyczne drzwi i otwiera exit dopiero po ostatniej fali, emitując zd
     entry: { role: 'entry', open: false },
     exit: { role: 'exit', open: false },
   });
-  expect(three.getObjectByName('door:entry')?.visible).toBe(true);
+  // Zamknięte drzwi mają bursztynową lampkę, otwarte zieloną; skrzydła chowają się po animacji.
+  const lamp = (id: string) =>
+    three
+      .getObjectByName(`door:${id}`)!
+      .getObjectsByProperty('isMesh', true)
+      .filter((mesh) => mesh.parent!.visible)
+      .map((mesh) => ((mesh as Mesh).material as { name: string }).name);
+  expect(lamp('entry')).toContain('mat_neon_amber');
+  expect(lamp('exit')).toContain('mat_neon_amber');
   expect(events).toEqual([
     {
       entered: {
@@ -344,7 +354,9 @@ it('zamyka fizyczne drzwi i otwiera exit dopiero po ostatniej fali, emitując zd
     entry: { role: 'entry', open: false },
     exit: { role: 'exit', open: true },
   });
-  expect(three.getObjectByName('door:exit')?.visible).toBe(false);
+  expect(lamp('exit')).toContain('mat_neon_green');
+  expect(lamp('exit')).not.toContain('mat_neon_amber');
+  expect(lamp('entry')).toContain('mat_neon_amber');
   scene.clear();
   scene.step(SIM_DT, idle);
   expect(events).toHaveLength(2);

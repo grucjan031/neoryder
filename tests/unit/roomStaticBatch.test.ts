@@ -223,7 +223,7 @@ it.each([
       expect(doors).toHaveLength(room.doors.length);
       const colliders = scene.query('bodies');
       scene.clear();
-      expect(root.getObjectByName('door:exit')?.visible).toBe(false);
+      expect(scene.query('doors')).toMatchObject({ exit: { open: true } });
       expect(scene.query('bodies')).toBe(colliders);
       console.log(
         JSON.stringify({

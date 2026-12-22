@@ -94,6 +94,12 @@ Każdy pokój ma dokładnie jedne drzwi entry i exit; boss ma tylko entry.
 Id drzwi muszą być unikalne w pokoju. Drzwi zajmują przerwy w ścianach;
 ich zamykanie i otwieranie realizuje F3-04.
 
+Wygląd drzwi: pole `doorLook` (`blast` domyślnie, `elevator`, `wood`, `shutter`, `vault`,
+`clean`, `none` = sama kolizja, gdy mapa ma własną scenografię wejścia). Modeluje je
+`src/render/doorView.ts`: ościeże, skrzydła, lampa bursztynowa (zamknięte) lub zielona (otwarte)
+i animacja `tuning.render.doorSlideS`. Mapy runu biorą wartość z `tools/arenas/lib/doorLooks.mjs`.
+Pokoje symulacji (boss1, boss4) nie rysują drzwi.
+
 Pole `hazards` (opcjonalne): `electric_field` (`position`, `size`, opcjonalny
 `cycle {onS, offS, offsetS?}`), `explosive_barrel` (`position`), `laser_gate`
 (`from`, `to`, wymagany `cycle`). Id zagrożeń unikalne. Wszystkie punkty obrysu
