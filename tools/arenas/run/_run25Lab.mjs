@@ -321,7 +321,7 @@ function genetics(k) {
 function greenhouse(k) {
   // Szklarnia: rośliny nietypowych kształtów rozsadzają donice, pnącza i korzenie wchodzą na białe ściany.
   for (const [m, x, z, yaw] of [
-    ['bio_banana', -24, -16, 0.4], ['bio_palm_low', -9, -16.55, 1.2], ['bio_bamboo', -26.4, -8.6, 0], ['bio_bush_blue', -14, -8.6, 0.6],
+    ['bio_banana', -24, -16, 0.4], ['bio_palm_low', -9, -17.05, 1.2], ['bio_bamboo', -26.4, -8.6, 0], ['bio_bush_blue', -14, -8.6, 0.6],
   ]) put(k, m, x, 0, z, yaw);
   for (const [m, x, z] of [
     ['brc_plant_tall', -19, -12], ['brc_plant_tall_b', -12.6, -14.6], ['brc_plant_low', -22.6, -9], ['brc_plant_low_b', -6.6, -9.4], ['brc_plant_tall', -16, -17.8],

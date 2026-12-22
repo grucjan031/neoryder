@@ -114,9 +114,9 @@ function shell(k) {
   glassFacade(k, 'x', -20.1, -30, 30, 0, H, -1, [[EXIT_X - 1.6, EXIT_X + 1.6, 0, H]]);
   glassFacade(k, 'z', -30.1, -20, 20, 0, H, -1);
   glassFacade(k, 'z', 30.1, -20, 20, 0, H, 1);
-  box(k, EXIT_X - 1.4, H / 2, -20.1, 0.4, H, 0.4, CONC, still);
-  box(k, EXIT_X + 1.4, H / 2, -20.1, 0.4, H, 0.4, CONC, still);
-  box(k, EXIT_X, H - 0.4, -20.1, 2.4, 0.8, 0.4, CONC, still);
+  box(k, EXIT_X - 1.35, H / 2, -20.1, 0.5, H, 0.4, CONC, still);
+  box(k, EXIT_X + 1.35, H / 2, -20.1, 0.5, H, 0.4, CONC, still);
+  box(k, EXIT_X, H - 0.3, -20.1, 2.2, 0.6, 0.4, CONC, still);
   for (let x = -27; x <= 27; x += 3) if (Math.abs(x - EXIT_X) > 2) box(k, x, H / 2, -20.02, 0.1, H, 0.18, 'metal', still);
   for (let z = -17; z <= 17; z += 3) for (const x of [-30.02, 30.02]) box(k, x, H / 2, z, 0.18, H, 0.1, 'metal', still);
   for (const [x, z, w, d] of [[0, -20.06, 60, 0.28], [-30.06, 0, 0.28, 40], [30.06, 0, 0.28, 40]]) {
@@ -124,7 +124,7 @@ function shell(k) {
     box(k, x, H + 0.2, z, w, 0.44, d, CONC, still);
   }
   // Południe: ściana pełna z wejściem.
-  segmentedWall(k, 'x', 20.15, -30, 30, 0, LOBBY_H, CONC, [[START_X - 1.6, START_X + 1.6, 0, 3]], 0.3);
+  segmentedWall(k, 'x', 20.15, -30, 30, 0, LOBBY_H, CONC, [[START_X - 1.1, START_X + 1.1, 0, 3]], 0.3);
   k.neon('res_bunker_exit', EXIT_X, 3.27, -19.85, 1.2, 0.35, 0, COLOR.green, 0); // nad bryłą drzwi (wys. 3 m)
 }
 
