@@ -15712,5 +15712,124 @@
       "mat_bio_white",
       "mat_neon_amber"
     ]
+  },
+  "sim_anchor": {
+    "min": [-0.9869, 0, -1.1],
+    "max": [0.9869, 6.03, 1.1],
+    "materials": [
+      "mat_container_graphite",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_neon_blue",
+      "mat_neon_violet",
+      "mat_trim"
+    ]
+  },
+  "sim_core": {
+    "min": [-0.528, 0.42, -0.4573],
+    "max": [0.528, 1.08, 0.4573],
+    "materials": [
+      "mat_light_panel",
+      "mat_neon_blue",
+      "mat_neon_violet",
+      "mat_trim"
+    ]
+  },
+  "sim_gate": {
+    "min": [-3.2915, 0, -0.6],
+    "max": [3.2915, 5.15, 0.6],
+    "materials": [
+      "mat_container_graphite",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_neon_blue",
+      "mat_neon_violet"
+    ]
+  },
+  "gol_capsule": {
+    "min": [-1.1, 0, -1.1491],
+    "max": [1.1, 3.265, 1.1],
+    "materials": [
+      "mat_gol_dark",
+      "mat_gol_shell",
+      "mat_gol_steel",
+      "mat_hazard",
+      "mat_neon_green"
+    ]
+  },
+  "inf_spore": {
+    "min": [-1.2484, -0.2077, -1.1677],
+    "max": [1.2598, 2.3159, 1.2604],
+    "materials": ["mat_cav_rock", "mat_container_graphite", "mat_neon_amber"]
+  },
+  "inf_gate": {
+    "min": [-2.9129, -0.2423, -1.0547],
+    "max": [2.9129, 5.1408, 0.9814],
+    "materials": ["mat_cav_rock", "mat_container_graphite", "mat_neon_amber"]
+  },
+  "lab_x51_craft": {
+    "min": [-2.0321, 0, -2.02],
+    "max": [2.0321, 2.1, 2.2297],
+    "materials": [
+      "mat_container_graphite",
+      "mat_glass_clear",
+      "mat_gol_shell",
+      "mat_hivis",
+      "mat_neon_blue",
+      "mat_neon_violet",
+      "mat_plastic",
+      "mat_rubber",
+      "mat_trim"
+    ]
+  },
+  "lab_x51_coffer": {
+    "min": [-2, -0.24, -2],
+    "max": [2, 0, 2],
+    "materials": [
+      "mat_container_graphite",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_plastic",
+      "mat_trim"
+    ]
+  },
+  "lab_x51_specimens": {
+    "min": [-2, 0, 0],
+    "max": [2, 2.6, 0.3],
+    "materials": [
+      "mat_container_graphite",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_neon_amber",
+      "mat_neon_green",
+      "mat_plastic",
+      "mat_trim"
+    ]
+  },
+  "lab_x51_tech_wall": {
+    "min": [-2, 0, 0],
+    "max": [2, 3, 0.2791],
+    "materials": [
+      "mat_container_graphite",
+      "mat_hivis",
+      "mat_machine",
+      "mat_neon_amber",
+      "mat_neon_blue",
+      "mat_neon_green",
+      "mat_plastic",
+      "mat_rubber",
+      "mat_trim"
+    ]
+  },
+  "lab_x51_coil": {
+    "min": [-2.255, -1.24, -2.17],
+    "max": [2.255, 0.0128, 2.17],
+    "materials": [
+      "mat_container_graphite",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_neon_violet",
+      "mat_trim"
+    ]
   }
 }

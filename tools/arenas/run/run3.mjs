@@ -4,15 +4,19 @@
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRunRoom } from './_runKit.mjs';
 import { buildRooms } from './_run3Rooms.mjs';
-import { SPAWNS, dress } from './_run3Dress.mjs';
+import { SPAWNS, dress, mechanisms } from './_run3Dress.mjs';
 import {
   H_HALL,
   H_WING,
+  MAT_ARCHIVE_FLOOR,
+  MAT_ARCHIVE_WALL,
   MAT_BUNKER,
+  MAT_CEILING,
   MAT_CLEAN,
   MAT_EPOXY,
   MAT_GRATING,
   MAT_SERVER,
+  MAT_TILE,
   MAT_TURBINE,
   R,
   ROOMS,
@@ -38,8 +42,8 @@ import {
 function structure(k) {
   // 1. Posadzki Parteru (y = 0.00 m, płyta -1.00..0.00 m, granice na pełnych metrach).
   deck(k, ROOMS.P1, Y_PARTER, MAT_EPOXY, 1);
-  deck(k, ROOMS.P2, Y_PARTER, MAT_EPOXY, 1);
-  deck(k, ROOMS.P3, Y_PARTER, MAT_EPOXY, 1);
+  deck(k, ROOMS.P2, Y_PARTER, MAT_ARCHIVE_FLOOR, 1);
+  deck(k, ROOMS.P3, Y_PARTER, MAT_TILE, 1);
   deck(k, ROOMS.P4, Y_PARTER, 'tread_plate', 1);
   deck(k, ROOMS.P5, Y_PARTER, MAT_EPOXY, 1);
   // Wnęka drzwi wejściowych entry (południe P5: X ∈ [-2, 2], Z ∈ [28, 29]).
@@ -65,13 +69,13 @@ function structure(k) {
   deck(k, R(-3.5, 3.5, -20.5, -18.8), Y_CATWALK, MAT_GRATING);
 
   // 4. Stropy ukrywane w ujęciach z góry (`ceiling: true`).
-  ceilingSlab(k, R(-26, -10, 0, 28), H_WING, MAT_CLEAN);
-  ceilingSlab(k, R(10, 26, 0, 28), H_WING, MAT_CLEAN);
-  ceilingSlab(k, R(-10, 10, 0, 28), H_HALL, MAT_CLEAN);
-  ceilingSlab(k, R(-2.4, 2.4, 28, 29.2), 3.6, MAT_CLEAN);
-  ceilingSlab(k, ROOMS.B1, Y_B1_CEIL, MAT_CLEAN);
+  ceilingSlab(k, R(-26, -10, 0, 28), H_WING, MAT_CEILING);
+  ceilingSlab(k, R(10, 26, 0, 28), H_WING, MAT_CEILING);
+  ceilingSlab(k, R(-10, 10, 0, 28), H_HALL, MAT_CEILING);
+  ceilingSlab(k, R(-2.4, 2.4, 28, 29.2), 3.6, MAT_CEILING);
+  ceilingSlab(k, ROOMS.B1, Y_B1_CEIL, MAT_CEILING);
   ceilingSlab(k, R(-2.4, 2.4, -45.2, -44), Y_BASEMENT + 3.8, MAT_BUNKER);
-  ceilingSlab(k, ROOMS.B2, Y_B23_CEIL, MAT_CLEAN);
+  ceilingSlab(k, ROOMS.B2, Y_B23_CEIL, MAT_CEILING);
   ceilingSlab(k, ROOMS.B3, Y_B23_CEIL, MAT_BUNKER);
 
   // 5. Ściany zewnętrzne i działowe Parteru (y = 0.0 m).
@@ -91,7 +95,8 @@ function structure(k) {
   });
 
   // Zachód (X = -26) i Wschód (X = +26) Parteru.
-  segmentedWall(k, 'z', -26, 0, 28, Y_PARTER, H_WING, MAT_CLEAN);
+  segmentedWall(k, 'z', -26, 0, 14, Y_PARTER, H_WING, MAT_ARCHIVE_WALL);
+  segmentedWall(k, 'z', -26, 14, 28, Y_PARTER, H_WING, MAT_CLEAN);
   segmentedWall(k, 'z', 26, 0, 28, Y_PARTER, H_WING, MAT_CLEAN);
 
   // Ściany działowe P1/P2 (Z = 14, brama [-20, -16]) oraz P3/P4 (Z = 14, brama [16, 20]).
@@ -121,7 +126,7 @@ function structure(k) {
 
   // Północna granica Parteru (Z = 0) — styk z Wielką Salą Testów Humanoidalnych B1:
   // Odcinki zewnętrzne poza obrysem B1 (X ∈ [-26, -20] i [20, 26]).
-  segmentedWall(k, 'x', 0, -26, -20, Y_PARTER, H_WING, MAT_CLEAN);
+  segmentedWall(k, 'x', 0, -26, -20, Y_PARTER, H_WING, MAT_ARCHIVE_WALL);
   segmentedWall(k, 'x', 0, 20, 26, Y_PARTER, H_WING, MAT_CLEAN);
   // Ściana P2 / B1 (X ∈ [-20, -10]) z otworem okna obserwacyjnego X ∈ [-19.5, -11.5], Y ∈ [1.0, 3.6].
   segmentedWall(k, 'x', 0, -20, -10, Y_PARTER, H_WING, MAT_CLEAN, [
@@ -465,6 +470,7 @@ export default function generate() {
 
   // Punkt startu gracza na Parterze (0, 0, 25) oraz drzwi entry (Parter) i exit (Piwnica y = -5.2 m).
   k.arena.roomMeta({
+    mechanisms: mechanisms(),
     playerSpawn: vec(0, Y_PARTER, 25),
     doors: [
       {

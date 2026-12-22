@@ -19,17 +19,21 @@
     "search": "Search",
     "read": "Read",
     "co2": "Fire the CO2 jets",
+    "freeze": "Freeze the simulation",
+    "shock": "Fire the defibrillator pulse",
     "halon": "Trigger the halon system",
     "lakePump": "Electrify the lake",
     "mist": "Open the cooling mist",
     "nightOn": "Switch to night mode",
+    "nightOff": "Switch to day mode",
+    "anomaly": "Overload the anomaly cage",
     "echoBell": "Cut the Echo Bell loose",
-    "echoStone": "Wake the Stone",
-    "nightOff": "Switch to day mode"
+    "echoStone": "Wake the Stone"
   },
   "messages": {
-    "sectFund": "Echo Circle fund: 12 credits and half a pizza",
     "supply": "Stash found",
-    "iskraFile": "ISKRA file: “The object only answers those who are not looking for it.”"
+    "dataCore": "Data core captured",
+    "iskraFile": "ISKRA file: “The object only answers those who are not looking for it.”",
+    "sectFund": "Echo Circle fund: 12 credits and half a pizza"
   }
 }

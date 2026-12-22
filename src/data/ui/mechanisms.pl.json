@@ -19,17 +19,21 @@
     "search": "Przeszukaj",
     "read": "Czytaj",
     "co2": "Odpal działa CO2",
+    "freeze": "Zatrzymaj symulację",
+    "shock": "Uruchom impuls defibrylatora",
     "halon": "Uruchom gaszenie halonem",
     "lakePump": "Podłącz jezioro do prądu",
     "mist": "Otwórz mgłę chłodzącą",
     "nightOn": "Włącz tryb nocny",
+    "nightOff": "Włącz tryb dzienny",
+    "anomaly": "Przeciąż klatkę anomalii",
     "echoBell": "Zerwij linę Dzwonu Echa",
-    "echoStone": "Obudź Kamień",
-    "nightOff": "Włącz tryb dzienny"
+    "echoStone": "Obudź Kamień"
   },
   "messages": {
-    "sectFund": "Fundusz Kręgu Echa: 12 kredytów i pół pizzy",
     "supply": "Zapas odnaleziony",
-    "iskraFile": "Teczka ISKRA: „Obiekt odpowiada tylko temu, kto go nie szuka.”"
+    "dataCore": "Rdzeń danych przejęty",
+    "iskraFile": "Teczka ISKRA: „Obiekt odpowiada tylko temu, kto go nie szuka.”",
+    "sectFund": "Fundusz Kręgu Echa: 12 kredytów i pół pizzy"
   }
 }

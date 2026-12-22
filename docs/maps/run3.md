@@ -568,3 +568,26 @@ Pozycje w tabeli podano w metrach, w kolejności `(x, y, z)`. Znak `±` oznacza 
 - Audyt widoczności próbkuje oba końce promienia na `coverHeight` i sprawdza stożek widzenia. Dla pierwotnych trzech punktów z powyższej tabeli zwracał zero zgłoszeń. Pomiar z oczu gracza `(0, 1.65, 25)` i od progu `(0, 1.65, 27.7)` na trójkątach GLB wykazał odsłonięte spawny. [Wysokość promienia w mapAuditLayout.ts](../../src/world/mapAuditLayout.ts#L261)
 
 Sprawdzono geometrię, trasy nawigacji oraz przejazd kapsuły Rapiera po osi wszystkich sześciu ramp w obu kierunkach. Do odbioru w `?scene=map-walk&map=run3` pozostają czytelność tablic przez szkło szybu, wygląd tekstur w ruchu, zachowanie gracza podczas skoków przy szafach i balustradach oraz ujęcia GPU. Lokalny Playwright zatrzymał się przy uruchamianiu Chromium z błędem `spawn EPERM`.
+
+## Przebudowa z 23 XII 2026 (ma pierwszeństwo przed opisem powyżej)
+
+Ocena przed: 8 (granatowe skrzydła parteru z gołymi ścianami i czarnym stropem). Ocena po: **8,8**.
+
+- **Obiekt X-51.** Nad sekcją kokonów wisi na dźwigu rozdarty dysk Ø 4 m, od którego wziął nazwę cały sektor. Widać go z Mostka Centralnego i od wyjścia.
+- **Skrzydła parteru.** Każde ma kasetonowy strop (`lab_x51_coffer`), ścianę techniczną albo ścianę próbek i własny charakter: szara śluza P1, oliwkowe archiwum P2 z wykładziną, kafelkowa biochemia P3, stalowa zbrojownia P4 z cewką tłumiącą nad klatką anomalii.
+- **Światło.** Lampy wiszą 1,3–2,7 m pod oprawami, więc nie palą plam na suficie. Połysk posadzek jest mniejszy, pasy ostrzegawcze jaśniejsze i dalsze od czerwieni.
+- Układ, spawny, zagrożenia i role bez zmian.
+
+Modele: `node tools/arenas/run/_run3Models.mjs`. Materiały mapy mają przedrostek `x51_`.
+
+### Mechanizmy
+
+| Id                 | Wyzwalacz                                                                                   | Skutek                                                                       |
+| ------------------ | ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `x51-craft-drop`   | dźwignia na słupku Mostku Centralnego (3,1; −19,15) albo zniszczenie bloku hakowego nad wrakiem | dysk spada na salę kokonów (0; −27,2), miażdży wrogów i zostaje jako osłona  |
+| `anomaly-overload` | rozdzielnica w P4 (10,2; 12,9)                                                              | klatka anomalii razi prądem 8 × 8 m przez 4 s; odnawia się 22 s              |
+| `decon-purge`      | zawór przy bramie B2 od strony sali (−19,8; −18) albo w szatni (−28,2; −25,8)               | para zalewa szatnię dekontaminacyjną na 5 s; odnawia się 22 s                |
+
+### Słabe miejsca
+
+Meble laboratoryjne mają ciemnogranatowe tyły, przez co z bliska zlewają się ze sobą. Strop sali kokonów pozostaje bardzo ciemny.

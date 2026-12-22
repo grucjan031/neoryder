@@ -81,6 +81,13 @@ export const COCOON_CLUSTERS = [
   },
 ];
 
+/** Kasetonowy sufit skrzydła: 4 × 3 kasety po 4 m, środkowe z dyfuzorem. */
+function coffers(k, x, z) {
+  for (const dx of [-6, -2, 2, 6])
+    for (const dz of [-4.4, 0, 4.4])
+      deco(k, 'lab_x51_coffer', x + dx * 0.95, H_WING, z + dz, 0, 0.95);
+}
+
 /** P1 — Punkt Kontrolny i Śluza Bezpieczeństwa „Kordon Zero” (X ∈ [-26, -10], Z ∈ [14, 28], y = 0). */
 function buildRoomP1(k, p) {
   // Centralna bramka skanera biometrycznego (wolny środek przejścia na X = -18).
@@ -110,20 +117,14 @@ function buildRoomP1(k, p) {
   box(k, -25.74, 3.6, 21.0, 0.08, 0.08, 12.8, 'neon_amber', {
     walkable: false,
   });
-  for (const z of [17.5, 21.0, 24.5])
-    box(k, -18.0, 4.68, z, 15.6, 0.22, 0.28, 'machine', {
-      ceiling: true,
-      walkable: false,
-    });
-  for (const x of [-22, -14])
-    for (const z of [17.5, 24.5]) ceilingStrip(k, x, 4.57, z, 0);
+  coffers(k, -18, 21);
   deco(k, 'mall_security_fixture', -10.2, 1.2, 24.5, -Q);
   deco(k, 'wh_wall_terminal', -10.2, 1.2, 17.8, -Q);
   deco(k, 'city_door', -25.8, 0, 22.8, Q);
-  deco(k, 'city_ad_screen', -19.5, 1.2, 27.78, PI);
-  deco(k, 'city_ad_screen', -23.0, 1.2, 14.22, 0);
+  deco(k, 'lab_x51_tech_wall', -21, 0.3, 27.8, PI);
+  deco(k, 'lab_x51_tech_wall', -23.2, 0.3, 14.2, 0);
   deco(k, 'lab_corkboard_evidence', -13.0, 1.1, 14.22, 0);
-  wallPipeRun(k, -25.8, Y_PARTER, 16.4, Q, 0.79);
+  wallPipeRun(k, -25.8, Y_PARTER, 16.4, Q, 0.74);
 }
 
 /** P2 — Czarne Archiwum i Sala Odpraw „Strefa 51” (X ∈ [-26, -10], Z ∈ [0, 14], y = 0). */
@@ -153,18 +154,11 @@ function buildRoomP2(k, p) {
   box(k, -10.26, 3.6, 7.0, 0.08, 0.08, 12.8, 'light_panel', {
     walkable: false,
   });
-  for (const z of [3.5, 7.0, 10.5])
-    box(k, -18.0, 4.68, z, 15.6, 0.22, 0.28, 'machine', {
-      ceiling: true,
-      walkable: false,
-    });
-  for (const x of [-22, -14])
-    for (const z of [3.5, 10.5]) ceilingStrip(k, x, 4.57, z, 0);
-  deco(k, 'mall_security_fixture', -10.2, 1.2, 11.2, -Q);
+  coffers(k, -18, 7);
+  deco(k, 'lab_x51_tech_wall', -10.2, 0.3, 11.75, -Q);
   deco(k, 'wh_wall_terminal', -10.2, 1.2, 3.6, -Q);
-  deco(k, 'city_ad_screen', -23.0, 1.2, 13.78, PI);
-  deco(k, 'city_ad_screen', -13.0, 1.2, 13.78, PI);
-  wallPipeRun(k, -23.0, Y_PARTER, 0.2, 0, 0.79);
+  deco(k, 'lab_x51_specimens', -23.1, 0.9, 13.8, PI);
+  wallPipeRun(k, -23.0, Y_PARTER, 0.2, 0, 0.74);
 }
 
 /** P3 — Laboratorium Biochemii i Ksenobiologii (X ∈ [10, 26], Z ∈ [14, 28], y = 0). */
@@ -181,22 +175,18 @@ function buildRoomP3(k, p) {
   p.prop('lab_cocoon_incubator', 13.2, 16.2, Y_PARTER, 0);
   p.prop('city_barrier', 22.2, 16.0, Y_PARTER, 0);
   // Detal architektoniczny ścian P3: pilastry, listwy bio-hazard, ekrany, klimatyzatory i rury.
-  for (const z of [15.2, 21.0, 26.8])
+  for (const z of [15.2, 26.8])
     box(k, 25.72, 2.4, z, 0.16, H_WING, 0.32, 'trim', { walkable: false });
   for (const x of [12.0, 16.5, 19.5, 24.0])
     box(k, x, 2.4, 27.72, 0.32, H_WING, 0.16, 'trim', { walkable: false });
   box(k, 25.74, 3.6, 21.0, 0.08, 0.08, 12.8, 'neon_green', { walkable: false });
   box(k, 18.0, 3.6, 27.74, 14.8, 0.08, 0.08, 'neon_blue', { walkable: false });
-  for (const z of [17.5, 21.0, 24.5])
-    box(k, 18.0, 4.68, z, 15.6, 0.22, 0.28, 'machine', {
-      ceiling: true,
-      walkable: false,
-    });
-  wallPipeRun(k, 25.8, Y_PARTER, 22.0, -Q, 0.79);
-  wallPipeRun(k, 18.0, Y_PARTER, 27.8, PI, 0.79);
+  coffers(k, 18, 21);
+  deco(k, 'lab_x51_specimens', 25.8, 0.75, 21, -Q);
+  wallPipeRun(k, 18.0, Y_PARTER, 27.8, PI, 0.74);
   deco(k, 'lab_corkboard_evidence', 10.22, 1.1, 25.2, Q);
-  deco(k, 'city_ad_screen', 13.0, 1.2, 14.22, 0);
-  deco(k, 'city_ad_screen', 23.0, 1.2, 14.22, 0);
+  deco(k, 'lab_x51_specimens', 12.9, 0.9, 14.2, 0);
+  deco(k, 'lab_x51_specimens', 23.1, 0.9, 14.2, 0);
   deco(k, 'wh_wall_terminal', 20.5, 1.2, 27.78, PI);
   deco(k, 'city_ac_unit', 15.5, 3.2, 27.78, PI);
   for (const [x, z] of [
@@ -206,9 +196,6 @@ function buildRoomP3(k, p) {
     deco(k, 'city_vent_grate', x, Y_PARTER, z);
     k.fx('steam', x, 0.06, z, 0.55);
   }
-  for (const x of [14, 22])
-    for (const z of [17.5, 24.5]) ceilingStrip(k, x, 4.57, z, 0);
-  deco(k, 'mall_security_fixture', 10.2, 1.2, 16.8, Q);
 }
 
 /** P4 — Zbrojownia Prototypów i Komora Testów Anomalii (X ∈ [10, 26], Z ∈ [0, 14], y = 0). */
@@ -235,18 +222,14 @@ function buildRoomP4(k, p) {
     box(k, 25.72, 2.4, z, 0.16, H_WING, 0.32, 'trim', { walkable: false });
   box(k, 25.74, 3.6, 7.0, 0.08, 0.08, 12.8, 'neon_violet', { walkable: false });
   box(k, 10.26, 3.6, 7.0, 0.08, 0.08, 12.8, 'neon_amber', { walkable: false });
-  for (const z of [3.5, 7.0, 10.5])
-    box(k, 18.0, 4.68, z, 15.6, 0.22, 0.28, 'machine', {
-      ceiling: true,
-      walkable: false,
-    });
+  coffers(k, 18, 7);
   deco(k, 'wh_wall_terminal', 10.2, 1.2, 10.4, Q);
-  deco(k, 'mall_security_fixture', 10.2, 1.2, 3.5, Q);
-  deco(k, 'city_ad_screen', 10.22, 1.2, 1.8, Q);
+  deco(k, 'lab_x51_tech_wall', 10.2, 0.3, 2.35, Q);
+  deco(k, 'lab_x51_tech_wall', 23, 0.3, 13.8, PI);
+  // Cewka tłumiąca nad klatką anomalii.
+  deco(k, 'lab_x51_coil', 18, 4.56, 7, 0);
   deco(k, 'lab_corkboard_evidence', 22.8, 1.1, 0.22, 0);
-  wallPipeRun(k, 25.8, Y_PARTER, 2.2, -Q, 0.79);
-  for (const x of [14, 22])
-    for (const z of [3.5, 10.5]) ceilingStrip(k, x, 4.57, z, 0);
+  wallPipeRun(k, 25.8, Y_PARTER, 2.2, -Q, 0.74);
 }
 
 /** P5 — Centralny Hol Badawczy i Szyb Windy Towarowej (X ∈ [-10, 10], Z ∈ [0, 28], y = 0). */
@@ -397,7 +380,7 @@ function buildRoomP5(k, p) {
   box(k, 0, Y_BASEMENT + 0.1, -1.8, 3.9, 0.2, 3.2, 'machine', {
     walkable: false,
   });
-  deco(k, 'lab_freight_elevator', 0, Y_BASEMENT + 0.2, -1.8, 0, 0.79);
+  deco(k, 'lab_freight_elevator', 0, Y_BASEMENT + 0.2, -1.8, 0, 0.74);
   p.reserve(R(-2.4, 2.4, -3.6, 0.4), Y_PARTER);
   p.reserve(R(-2.4, 2.4, -3.6, 0.4), Y_CATWALK);
   p.reserve(R(-2.4, 2.4, -3.6, 0.4), Y_BASEMENT);
