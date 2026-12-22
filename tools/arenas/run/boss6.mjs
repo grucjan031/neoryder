@@ -11,6 +11,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { writeJson } from '../lib/arena.mjs';
 import { CAVE, POOLS, ceilingY, collisionRadius, planRadius } from './_boss6Cave.mjs';
+import { life } from './_boss6Life.mjs';
 import { BOULDERS, COLUMNS, CRACK, LED_STRIPS, STALAGMITES, STRINGS } from './_boss6Layout.mjs';
 import { SCREENS, stringPath, stripPath } from './_boss6Models.mjs';
 
@@ -95,7 +96,7 @@ export default function generate() {
     cave_generator: [2.4, 1.05, 1.0, -0.2, 0],
     cave_cot: [2.5, 0.6, 0.75, 0.3, 0],
     cave_workbench: [2.0, 1.0, 0.8, 0, 0],
-    cave_power_box: [0.7, 1.3, 0.6, 0, 0],
+    cave_power_box: [0.7, 1.3, 0.26, 0, 0],
     cave_barrels: [1.25, 0.92, 1.25, 0.3, -0.2],
     cave_training_post: [0.5, 2.05, 0.5, 0, 0],
     cave_tent: [2.3, 1.65, 2.6, 0, 0],
@@ -186,7 +187,7 @@ export default function generate() {
   put('cave_cable_bundle_b', 0, 0, 0);
   put('cave_duckboard', 0.2, 0, -12.15, Math.PI / 2 + 0.06);
   put('cave_duckboard', -0.05, 0, -9.85, Math.PI / 2 - 0.08);
-  gear('cave_power_box', 4.4, -13.0, -0.3);
+  gear('cave_power_box', 4.4, -13.0, 0.45);
   put('cave_cable_main_a', 0, 0, 0);
   put('cave_cable_main_b', 0, 0, 0);
   put('cave_cable_run_a', 3.4, 0, -11.6, 0.5);
@@ -252,7 +253,7 @@ export default function generate() {
     const pts = stripPath(def);
     const [x, y, z] = pts[Math.round(0.5 * (pts.length - 1))];
     const l = Math.hypot(x, z);
-    light(x - (x / l) * 1.4, y - 0.3, z - (z / l) * 1.4, STRIP_LIGHT[def[3]], 30, 12, { groundGlow: false });
+    light(x - (x / l) * 2.4, y - 0.3, z - (z / l) * 2.4, STRIP_LIGHT[def[3]], 18, 13, { groundGlow: false });
   });
 
   // --- Girlandy żarówek między kolumnami i ścianą.
@@ -261,7 +262,9 @@ export default function generate() {
     put(`cave_light_string_${'abcd'[i]}`, 0, 0, 0);
     if (i === 1 || i === 2) return;
     const [x, y, z] = at(0.5);
-    light(x, y - 0.4, z, '#ffd59a', 7, 10);
+    // Girlanda nad środkiem komory jest głównym światłem pola walki.
+    if (i === 0) light(x, y + 0.6, z, '#ffd59a', 30, 19, { priority: 7 });
+    else light(x, y - 0.4, z, '#ffd59a', 7, 10);
   });
 
   // --- Kałuże w nieckach dna (tafla pod poziomem dna: brzeg wody wyznacza siatka dna) i kapanie.
@@ -303,6 +306,7 @@ export default function generate() {
     decals,
     ambientFx,
     setPieces,
+    mechanisms: life({ v, local }),
     spawnPoints: [{ x: 0, z: -12 }],
     doors: [{ id: 'entry', role: 'entry', position: v(0, 1.6, doorZ), size: v(3.4, 3.2, 0.6) }],
     props: [{ kind: 'bossSpawn', position: v(0, 0, -5) }],

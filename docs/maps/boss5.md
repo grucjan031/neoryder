@@ -6,6 +6,7 @@ Dane: `src/data/rooms/boss5.json`, generowane przez `node tools/arenas/run/boss5
 `21-promo-boss-city` z Kane'em). Scena testowa: `?scene=room-test&room=boss5&debug=1`.
 
 ## Układ
+
 - Ośmiokątna kopuła szczytu; pole walki ok. 50 m za niewidzialną ścianą (apotema 25,5 m). Kolizja podłogi jest płaska
   (y = 0), a siatka wizualna (panorama) opada od 18 m ku krawędzi (0,2 m przy ścianie, 2,2 m na krawędzi za nią) i ma
   mikrorzeźbę ±0,13 m. Dekoracje stoją na wysokości kopuły (`dome()` w generatorze = `domeHeight()` w
@@ -18,8 +19,10 @@ Dane: `src/data/rooms/boss5.json`, generowane przez `node tools/arenas/run/boss5
   łuna miasta na chmurach. Śnieg na wierzchach skał daje pokrycie śniegiem z pogody `summitFog`.
 
 ## Panorama górska
+
 `panoramaKind: "mountain"` (motyw `summit`, pogoda `summitFog`) włącza `src/render/mountainPanorama.ts`
 (tylko render, liczby w `tuning.mountain`):
+
 - murawa kopuły (materiał PBR: kafle murawy, piargu i śniegu mieszane wg szumu, zagłębień i strony zawietrznej) i
   ok. 5000 kęp trawy kołysanych wiatrem,
 - zbocze od krawędzi kopuły w dół do morza chmur, morze chmur (dwie warstwy `cloud_sea`) z łuną w stronę miasta,
@@ -29,12 +32,20 @@ Dane: `src/data/rooms/boss5.json`, generowane przez `node tools/arenas/run/boss5
 - kopuła nieba: tekstura nieba, gwiazdy i ostra tarcza księżyca w shaderze; `skyGradient` motywu = 0.
 
 ## Tekstury
+
 `python tools/textures/summitTextures.py` kopiuje kafle Codexa z `public/assets/textures/summit/` do
 `surfaces/sum_*` (granit, murawa, piarg, śnieg, igły) i dopisuje manifest. Kolory zastrzeżone (czerwień, cyan,
 magenta) nie występują w otoczeniu.
 
 ## Do zrobienia
+
 - Nowe niebo `summit/sky.webp` (4096×2048, pełna equirect, miasto wpieczone przy u ≈ 0,29, księżyc przy u ≈ 0,69):
   przełączyć shader z `sky_wide` na `sky` (horyzont v = 0,5, zakres 180°), wyliczyć `skyYawDeg` tak, by wpieczone
   miasto wypadło na `cityYawDeg` (albo usunąć pasy `city*`), ustawić `skyMoonU/V` na księżyc z obrazu,
   usunąć `sky_wide.webp` i jego budowanie w `summitTextures.py`.
+
+## Przebudowa, grudzień 2026
+
+- Kane dosięga gracza także na szczytach skał: teleportem w każdej fazie, kulami w fazach 1–2, deszczem kolców w fazie 3.
+- Światło ostrza bierze się z puli o stałej liczbie świateł (`src/render/steadyLights.ts`), bez przycięć przy zniknięciu.
+- `tests/unit/bossDuelRooms.test.ts`: wszystkie fazy i wzorce na prawdziwej arenie, granice, koniec walki.

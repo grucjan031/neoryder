@@ -15272,9 +15272,9 @@
     ]
   },
   "cave_stalactite_drop": {
-    "min": [-1.1788, 0, -1.1404],
-    "max": [1.2544, 4.2, 1.2986],
-    "materials": ["mat_cave_rock", "mat_neon_amber", "mat_neon_violet"]
+    "min": [-1.2026, 0, -1.1546],
+    "max": [1.2178, 4.2, 1.2569],
+    "materials": ["mat_cave_flowstone", "mat_neon_amber", "mat_neon_violet"]
   },
   "tv_screen_tower": {
     "min": [-1.95, 0, -1.95],

@@ -28,7 +28,9 @@
     "nightOff": "Włącz tryb dzienny",
     "anomaly": "Przeciąż klatkę anomalii",
     "echoBell": "Zerwij linę Dzwonu Echa",
-    "echoStone": "Obudź Kamień"
+    "echoStone": "Obudź Kamień",
+    "pool": "Puść prąd w kałużę",
+    "generator": "Zgaś agregat"
   },
   "messages": {
     "supply": "Zapas odnaleziony",

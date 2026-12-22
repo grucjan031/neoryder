@@ -70,6 +70,22 @@ describe('boss6 — jaskinia Twina', () => {
       expect(Math.hypot(b.position.x, b.position.z + 2)).toBeGreaterThan(4.5);
   });
 
+  it('stalaktyty zwisają pod sklepieniem, spadają na dno poza startem bossa i gracza', () => {
+    const parsed = roomSchema.parse(room);
+    const drops = parsed.mechanisms!.flatMap((m) =>
+      m.effects.flatMap((e) => (e.kind === 'mover' ? [e] : [])),
+    );
+    expect(drops).toHaveLength(3);
+    for (const d of drops) {
+      expect(d.motion).toBe('drop');
+      // Dolny koniec wysoko nad głową; po upadku zostaje osłona wyższa od gracza.
+      expect(d.from.y - d.size.y / 2).toBeGreaterThan(6);
+      expect(d.to.y + d.size.y / 2).toBeGreaterThan(2);
+      expect(Math.hypot(d.to.x, d.to.z + 5)).toBeGreaterThan(4);
+      expect(Math.hypot(d.to.x, d.to.z - 18)).toBeGreaterThan(8);
+    }
+  });
+
   it('jaskinia jest zamknięta: powłoka skały i ściana kolizji dookoła', () => {
     const parsed = roomSchema.parse(room);
     expect(parsed.decor?.some((d) => d.model === 'cave_shell')).toBe(true);

@@ -2,7 +2,7 @@
 // Skała (dno, ściany, sklepienie, nacieki, głazy) to jedna powłoka `cave_shell` w układzie świata (yaw 0, pozycja 0):
 // siatki indeksowane z gładkimi normalnymi, materiały `cave_*` (rzut trójplanarny w shaderze miasta).
 // Sprzęt Twina to modele z prostych brył (`_run16ModelKit.mjs`), przód w +Z.
-import { BufferGeometry, Float32BufferAttribute, Group, Mesh, MeshStandardMaterial, Uint8BufferAttribute } from 'three';
+import { BufferGeometry, CircleGeometry, CylinderGeometry, Float32BufferAttribute, Group, Mesh, MeshStandardMaterial, Uint8BufferAttribute } from 'three';
 import { pathToFileURL } from 'node:url';
 import { createRng } from '../lib/arena.mjs';
 import {
@@ -871,8 +871,47 @@ function barrels(k) {
   k.span(HV, -0.29, 0.29, 0.42, 0.5, 0.25, 0.3);
 }
 
+/** Kępa stalaktytów z kryształami, którą zrzuca trafienie (mechanizm): czubek na y = 0, podstawa na y = 4,2. */
+function stalactiteDrop() {
+  const TOP = 3.6;
+  const fangs = [[0, 0, TOP, 0.85]];
+  [[0.72, 2.6, 0.5], [0.78, 2.0, 0.45], [0.7, 2.9, 0.5], [0.8, 1.7, 0.42], [0.74, 2.3, 0.48]].forEach(([d, len, r], i) => {
+    const a = (i / 5) * TAU + 0.3;
+    fangs.push([Math.cos(a) * d, Math.sin(a) * d, len, r]);
+  });
+  const root = new Group();
+  root.name = 'cave_stalactite_drop';
+  const rock = merge(
+    fangs.flatMap(([x, z, len, r], i) => {
+      // Zaślepka przełomu: po upadku kępę widać też z góry.
+      const cap = strip(new CircleGeometry(r * 1.06, 8).rotateX(-Math.PI / 2).translate(x, TOP + 0.58 + i * 0.003, z));
+      cap.setAttribute(
+        'color',
+        new Float32BufferAttribute(new Float32Array(cap.attributes.position.count * 3).fill(0.62), 3),
+      );
+      return [strip(stalactite(x, z, TOP, len, r, 3.1 + i * 2.7)), cap];
+    }),
+  );
+  root.add(new Mesh(bytesColor(rock), mat('cave_flowstone')));
+  // Kryształy w szczelinach: znak, że kępa jest inna niż reszta sklepienia.
+  for (const [id, shift] of [['neon_amber', 0], ['neon_violet', 1]]) {
+    const parts = [];
+    for (let i = shift; i < 6; i += 2) {
+      const a = (i / 6) * TAU + 0.65;
+      const g = new CylinderGeometry(0.004, 0.09, 0.8, 5).toNonIndexed();
+      g.rotateX(Math.PI / 2 + 0.7);
+      g.rotateY(Math.PI / 2 - a);
+      g.translate(Math.cos(a) * 0.8, 2.3 + 0.16 * i, Math.sin(a) * 0.8);
+      parts.push(strip(g));
+    }
+    root.add(new Mesh(merge(parts), mat(id)));
+  }
+  return root;
+}
+
 export const MODELS = {
   cave_shell: shell,
+  cave_stalactite_drop: stalactiteDrop,
   cave_desk_rig: make('cave_desk_rig', deskRig),
   cave_comms_desk: make('cave_comms_desk', commsDesk),
   cave_monitor_wall: make('cave_monitor_wall', monitorWall),

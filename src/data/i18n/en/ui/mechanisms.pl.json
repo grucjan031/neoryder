@@ -28,7 +28,9 @@
     "nightOff": "Switch to day mode",
     "anomaly": "Overload the anomaly cage",
     "echoBell": "Cut the Echo Bell loose",
-    "echoStone": "Wake the Stone"
+    "echoStone": "Wake the Stone",
+    "pool": "Electrify the pool",
+    "generator": "Kill the generator"
   },
   "messages": {
     "supply": "Stash found",

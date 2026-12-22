@@ -6,21 +6,21 @@ interaktywnych: [../systems/mechanisms.md](../systems/mechanisms.md) (scena `?sc
 Kolumna „wrogowie”: punkty dostępne dla gracza bez trasy wroga (przed → po poprawce nawigacji agenta A).
 Oceny „przed” po obejrzeniu wszystkich arkuszy obchodu (cztery kierunki z 6–16 punktów).
 
-| Mapa  | Uwagi z obchodu                                                                                         | Wrogowie  | Przed | Po  | Elementy interaktywne                                                                             | Stan          |
-| ----- | ------------------------------------------------------------------------------------------------------- | --------- | ----- | --- | ------------------------------------------------------------------------------------------------- | ------------- |
-| run2  | piętra jednakowo granatowe, gołe ściany tylnych korytarzy, puste podesty, strzałka podłogowa do wejścia | 531 → 104 | 6,5   | 8,5 | rzeźba Nova (zrzut, dwie dźwignie), wyłącznik światła, otwierany sklep z zapasami                 | etap 2 gotowy |
-| run18 | spójne koszary, ale monotonna oliwka i beton, zero neonów, puste narożniki, płaska siłownia             | 143 → 3   | 7,0   | 8,5 | silnik na wciągarce, zasilanie garnizonu, para w łaźni, butle z gazem w kuchni, skrytka zbrojowni | etap 2 gotowy |
-| run20 | duże puste pokoje, szare kratki na ścianach, graffiti na oknach, dwa pokoje bez tras wrogów             | 442 → 0   | 7,0   | 8,6 | pianino nad dziurą (dwie dźwignie), kuchenka z butlą, bezpieczniki piętra, skrzynia zabawek       | etap 2 gotowy |
-| run17 | świetny rdzeń i oko na podłodze; puste ściany w galerii dolnej, wąskie szczeliny za schodami            | 252 → 0   | 7,5   | 8,8 | wyładowanie rdzenia, mróz w serwerowni, lasery Depozytu 0, regał skrytki, światła archiwum        | etap 2 gotowy |
-| run21 | mieszkania dobre; końce korytarza gołe, mało neonu                                                      | 1 → 1     | 7,5   | 8,6 | kuchenka z butlą, para, bezpieczniki, podłoga w 74, lodówka                                       | etap 2 gotowy |
-| run22 | hala dobra; tło szare, powtarzalny pas ostrzegawczy, suwnica tylko jako dekoracja | 17 → 9 | 7,8 | 8,6 | zrzut kontenera, światła hali, para, wyładowanie ISKRA, skrzynia z zapasem | etap 2 gotowy |
-| run26 | centrum dowodzenia mocne; ostre białe plamy odbić na ścianach, puste ściany działowe | 181 → 8 | 7,8 | 8,7 | zgaszenie sali, holostół, halon w serwerowni, lasery archiwum, teczka ISKRA | etap 2 gotowy |
-| run19 | kopuła i drzewo znakomite; ciemne płyty w śluzach | 119 → 35 (przy cokole) | 8,3 | 9,0 | jezioro pod prądem, mgła chłodząca, tryb nocny, wisząca wyspa ogrodu | etap 2 gotowy |
-| run27 | gęsta i klimatyczna; pojedyncze puste ściany | 83 → 12 | 8,5 | 9,0 | Dzwon Echa, Kamień, światła sali, fundusz sekty | etap 2 gotowy |
-| boss5 | szczyt we mgle piękny; pudło drzwi na zboczu                                                            | –         | 8,0   |     | –                                                                                                 | do zrobienia  |
-| boss6 | jaskinia dobra; środek areny ciemny, plamy przepaleń na ścianach                                        | –         | 8,0   |     |                                                                                                   | do zrobienia  |
+| Mapa  | Uwagi z obchodu                                                                                         | Wrogowie                                                     | Przed | Po  | Elementy interaktywne                                                                             | Stan          |
+| ----- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | ----- | --- | ------------------------------------------------------------------------------------------------- | ------------- |
+| run2  | piętra jednakowo granatowe, gołe ściany tylnych korytarzy, puste podesty, strzałka podłogowa do wejścia | 531 → 104                                                    | 6,5   | 8,5 | rzeźba Nova (zrzut, dwie dźwignie), wyłącznik światła, otwierany sklep z zapasami                 | etap 2 gotowy |
+| run18 | spójne koszary, ale monotonna oliwka i beton, zero neonów, puste narożniki, płaska siłownia             | 143 → 3                                                      | 7,0   | 8,5 | silnik na wciągarce, zasilanie garnizonu, para w łaźni, butle z gazem w kuchni, skrytka zbrojowni | etap 2 gotowy |
+| run20 | duże puste pokoje, szare kratki na ścianach, graffiti na oknach, dwa pokoje bez tras wrogów             | 442 → 0                                                      | 7,0   | 8,6 | pianino nad dziurą (dwie dźwignie), kuchenka z butlą, bezpieczniki piętra, skrzynia zabawek       | etap 2 gotowy |
+| run17 | świetny rdzeń i oko na podłodze; puste ściany w galerii dolnej, wąskie szczeliny za schodami            | 252 → 0                                                      | 7,5   | 8,8 | wyładowanie rdzenia, mróz w serwerowni, lasery Depozytu 0, regał skrytki, światła archiwum        | etap 2 gotowy |
+| run21 | mieszkania dobre; końce korytarza gołe, mało neonu                                                      | 1 → 1                                                        | 7,5   | 8,6 | kuchenka z butlą, para, bezpieczniki, podłoga w 74, lodówka                                       | etap 2 gotowy |
+| run22 | hala dobra; tło szare, powtarzalny pas ostrzegawczy, suwnica tylko jako dekoracja                       | 17 → 9                                                       | 7,8   | 8,6 | zrzut kontenera, światła hali, para, wyładowanie ISKRA, skrzynia z zapasem                        | etap 2 gotowy |
+| run26 | centrum dowodzenia mocne; ostre białe plamy odbić na ścianach, puste ściany działowe                    | 181 → 8                                                      | 7,8   | 8,7 | zgaszenie sali, holostół, halon w serwerowni, lasery archiwum, teczka ISKRA                       | etap 2 gotowy |
+| run19 | kopuła i drzewo znakomite; ciemne płyty w śluzach                                                       | 119 → 35 (przy cokole)                                       | 8,3   | 9,0 | jezioro pod prądem, mgła chłodząca, tryb nocny, wisząca wyspa ogrodu                              | etap 2 gotowy |
+| run27 | gęsta i klimatyczna; pojedyncze puste ściany                                                            | 83 → 12                                                      | 8,5   | 9,0 | Dzwon Echa, Kamień, światła sali, fundusz sekty                                                   | etap 2 gotowy |
+| boss5 | szczyt we mgle piękny; pudło drzwi na zboczu                                                            | – → Kane stał bezczynnie, gdy gracz był na skale: naprawione | 8,0   | 8,4 | – (dzika przyroda)                                                                                | etap 2 gotowy |
+| boss6 | jaskinia dobra; środek areny ciemny, plamy przepaleń na ścianach                                        | – → zatrzymanie gry na 4 s przy rozszczepieniu: naprawione   | 8,0   | 8,8 | stalaktyty do zestrzelenia, prąd w kałuży, agregat                                                | etap 2 gotowy |
 
-**Następny krok:** boss5 i boss6: przebieg faz, granice areny, teleporty, koniec walki; potem lekkie poprawki obu aren (boss6: cave_stalactite_drop, ciemny środek).
+**Następny krok:** wszystkie mapy agenta C gotowe; zostaje pełny vitest, krótkie e2e i sprawdzenie Kryjówki po zmianach wspólnych.
 
 ## Stan bazy elementów interaktywnych
 
@@ -103,6 +103,27 @@ Nieruszone: sterowanie mechanizmami przez wrogów (wrogowie ich nie używają).
 - Mechanizmy: zrzut dzwonu (dwie dźwignie na portalu), Kamień rażący cały krąg, światła sali, fundusz sekty w ukrytej komorze.
 - Ocena: bezsensy 1,8; detal 1,8; nastrój 1,9; czytelność 1,6; charakter 1,9.
 - Do poprawy: 12 punktów bez trasy wroga (za kasą foyer, między fotelami); archiwum i korytarze są ciemne.
+
+### boss5: ocena 8,0 → 8,4
+
+- **Bezpieczne miejsce na skałach:** w fazie 3 Kane nie miał żadnego wzorca dla gracza powyżej 3,2 m i stał bezczynnie.
+  Teraz używa tam teleportu i deszczu kolców (`HIGH_PATTERNS` w `src/enemies/boss.ts`).
+- **Przycięcia:** światło ostrza pochodzi z puli `src/render/steadyLights.ts`, więc zniknięcie bossa nie wymusza
+  kompilacji shaderów (najdłuższa klatka po śmierci ok. 200 → 33 ms).
+- Pudło drzwi na zboczu zniknęło już po wspólnej poprawce drzwi; sprawdzone na zrzucie z punktu startu.
+- Walka: `bossDuelRooms.test.ts` przechodzi wszystkie fazy i wzorce z graczem na środku, przy krawędzi i na skałach.
+- Bez elementów interaktywnych: dzika przyroda bez urządzeń, zgodnie ze zleceniem.
+
+### boss6: ocena 8,0 → 8,8
+
+- **Zatrzymanie gry na ok. 4 s** przy pierwszym rozszczepieniu Twina i drugie po jego śmierci: połowa wnosiła własne
+  światła, co kompilowało od nowa wszystkie shadery. Światła ostrzy mają teraz stałą liczbę; najdłuższa klatka
+  walki to 50 ms, a po śmierci 67 ms.
+- **Bezpieczne miejsce na stalagmitach:** Twin sięga gracza powyżej 3,2 m rzutem ostrzy, teleportem i rozszczepieniem.
+- **Mechanizmy** (`_boss6Life.mjs`): trzy kępy stalaktytów z kryształami do zestrzelenia (zostają jako osłony), prąd
+  w kałuży z dwóch skrzynek, agregat obozu gaszący światła na 6 s i ogłuszający Twina.
+- **Światło:** girlanda nad środkiem oświetla pole walki; światła taśm LED słabsze i dalej od skały, bez przepaleń.
+- Skrzynka przy bazie obrócona do kałuży: dźwignię zasłaniał stalagmit.
 
 ## Poprawki wspólne znalezione przy mapach
 
