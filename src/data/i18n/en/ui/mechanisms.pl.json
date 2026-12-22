@@ -26,7 +26,8 @@
     "mist": "Open the cooling mist",
     "nightOn": "Switch to night mode",
     "nightOff": "Switch to day mode",
-    "anomaly": "Overload the anomaly cage"
+    "anomaly": "Overload the anomaly cage",
+    "shockFloor": "Electrify the floor"
   },
   "messages": {
     "supply": "Stash found",

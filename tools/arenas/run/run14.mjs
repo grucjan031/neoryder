@@ -2,6 +2,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRunRoom } from './_runKit.mjs';
 import { R, vec, shell } from './_run14Kit.mjs';
 import { furnish } from './_run14Rooms.mjs';
+import { life } from './_run14Life.mjs';
 import { dress } from './_run14Dress.mjs';
 export { shots } from './_run14Dress.mjs';
 
@@ -10,6 +11,8 @@ export default function generate() {
     id: 'run14',
     name: 'Panoptykon — korporacyjny blok penitencjarny',
     weather: 'prison',
+    theme: 'panopticon',
+    openingPad: 0,
     bounds: R(-18, 18, -24, 24),
     startX: 0,
     exitX: 0,
@@ -17,6 +20,7 @@ export default function generate() {
   k.arena.arenaMeta({ navigationCellM: 0.5, navigationClearanceM: 0.4 });
   shell(k);
   furnish(k);
+  life(k);
   dress(k);
   // Galeria 01 (y 4,8) na z −15 była widoczna z wejścia: spawny w głębi narożnika, za filarem.
   const SPAWN_Z = { 0: [-15, 9], 4.8: [-20, 9], 9.6: [-15, 9] };
@@ -33,9 +37,25 @@ export default function generate() {
     k.arena.floorSpawn(vec(x, y, z));
   // Zagrożenia (audyt map): cele Pchnięcia, beczki do detonacji grup, łuki z uszkodzonych instalacji.
   k.hazards.push(
-    { id: 'flooded-sanitary-arc', kind: 'electric_field', position: { x: -22.19, y: 1, z: -19.4 }, size: { x: 2.2, y: 2, z: 2.2 }, cycle: { onS: 2.6, offS: 2.6 } },
-    { id: 'gallery-sanitary-arc', kind: 'electric_field', position: { x: 22.19, y: 5.8, z: -19.4 }, size: { x: 2.2, y: 2, z: 2.2 }, cycle: { onS: 2.4, offS: 2.8 } },
-    { id: 'mess-gas', kind: 'explosive_barrel', position: { x: -5.8, y: 0, z: -10 } },
+    {
+      id: 'flooded-sanitary-arc',
+      kind: 'electric_field',
+      position: { x: -22.19, y: 1, z: -19.4 },
+      size: { x: 2.2, y: 2, z: 2.2 },
+      cycle: { onS: 2.6, offS: 2.6 },
+    },
+    {
+      id: 'gallery-sanitary-arc',
+      kind: 'electric_field',
+      position: { x: 22.19, y: 5.8, z: -19.4 },
+      size: { x: 2.2, y: 2, z: 2.2 },
+      cycle: { onS: 2.4, offS: 2.8 },
+    },
+    {
+      id: 'mess-gas',
+      kind: 'explosive_barrel',
+      position: { x: -5.8, y: 0, z: -10 },
+    },
   );
   k.finish({
     zones: [

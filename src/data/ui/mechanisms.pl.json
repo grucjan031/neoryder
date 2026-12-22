@@ -26,7 +26,8 @@
     "mist": "Otwórz mgłę chłodzącą",
     "nightOn": "Włącz tryb nocny",
     "nightOff": "Włącz tryb dzienny",
-    "anomaly": "Przeciąż klatkę anomalii"
+    "anomaly": "Przeciąż klatkę anomalii",
+    "shockFloor": "Włącz podłogę porażeniową"
   },
   "messages": {
     "supply": "Zapas odnaleziony",

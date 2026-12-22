@@ -15831,5 +15831,39 @@
       "mat_neon_violet",
       "mat_trim"
     ]
+  },
+  "pr_tower": {
+    "min": [-3.3, 0, -3.3],
+    "max": [3.3, 12.6, 3.3],
+    "materials": [
+      "mat_cable",
+      "mat_container_graphite",
+      "mat_glass_clear",
+      "mat_gol_shell",
+      "mat_hivis",
+      "mat_light_panel",
+      "mat_machine",
+      "mat_metal",
+      "mat_neon_amber",
+      "mat_neon_green",
+      "mat_plastic",
+      "mat_rubber",
+      "mat_trim"
+    ]
+  },
+  "pr_transport_cage": {
+    "min": [-1.5, 0, -1.5],
+    "max": [1.5, 3.2, 1.5],
+    "materials": [
+      "mat_cable",
+      "mat_container_graphite",
+      "mat_hazard",
+      "mat_hivis",
+      "mat_machine",
+      "mat_metal",
+      "mat_plastic",
+      "mat_rubber",
+      "mat_trim"
+    ]
   }
 }
