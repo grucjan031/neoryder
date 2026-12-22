@@ -73,6 +73,7 @@ import { getLiteFx } from '../render/fxMode';
 import type { HazardTarget } from '../world/hazards';
 import { ElevatorCabin, type ElevatorButton } from '../world/elevatorCabin';
 import { ElevatorPassengers } from '../world/elevatorPassengers';
+import { DoorView } from '../render/doorView';
 import { ElevatorView } from '../render/elevatorView';
 import { MechanismView } from '../render/mechanismView';
 import { MechanismSystem } from '../world/mechanisms';
@@ -388,7 +389,7 @@ export class RoomScene implements Scene {
   >();
   private readonly doors = new Map<
     string,
-    { role: 'entry' | 'exit'; mesh: Mesh; collider: Collider }
+    { role: 'entry' | 'exit'; view: DoorView; collider: Collider }
   >();
   private god = false;
   /** Cisza po zwycięstwie nad bossem (RunScene): gracz nietykalny, bez pocisków i statusów. */
@@ -1731,20 +1732,21 @@ export class RoomScene implements Scene {
     if (this.disposed) return;
     for (const door of this.layout.doors) {
       const { size, position } = door;
-      const geometry = new BoxGeometry(size.x, size.y, size.z);
-      this.geometries.add(geometry);
-      const mesh = new Mesh(geometry, getMaterial('paint'));
-      mesh.name = `door:${door.id}`;
-      mesh.position.copy(position);
       // W pustce symulacji drzwi zastępuje portal (SimulationVoid); collider zostaje.
-      if (this.layout.simulation) mesh.layers.disableAll();
-      this.root.add(mesh);
+      const view = new DoorView(
+        door.id,
+        position,
+        size,
+        this.layout.simulation ? 'none' : (this.layout.doorLook ?? 'blast'),
+        position.z < this.layout.playerSpawn.z ? -1 : 1,
+      );
+      this.root.add(view.root);
       const collider = this.world.createCollider(
         this.rapier.ColliderDesc.cuboid(size.x / 2, size.y / 2, size.z / 2)
           .setTranslation(position.x, position.y, position.z)
           .setCollisionGroups(interactionGroups(CollisionGroup.World, 0xffff)),
       );
-      this.doors.set(door.id, { role: door.role, mesh, collider });
+      this.doors.set(door.id, { role: door.role, view, collider });
     }
   }
 
@@ -2683,6 +2685,7 @@ export class RoomScene implements Scene {
     frameDt = 1 / 60,
     cameraOverride?: { position: Vector3; rotation: Euler },
   ): void {
+    for (const door of this.doors.values()) door.view.update(frameDt);
     this.aquariumTimeS += frameDt;
     if (this.broadcastHacked && this.broadcastView && this.layout.broadcast)
       this.broadcastView.show(this.layout.broadcast.hackedTexture);
@@ -3030,7 +3033,7 @@ export class RoomScene implements Scene {
     for (const door of this.doors.values()) {
       if (door.role !== 'exit') continue;
       door.collider.setEnabled(false);
-      door.mesh.visible = false;
+      door.view.setOpen(true);
     }
   }
 
@@ -3308,7 +3311,7 @@ export class RoomScene implements Scene {
     this.puzzleHud?.update(null);
     for (const door of this.doors.values()) {
       door.collider.setEnabled(true);
-      door.mesh.visible = true;
+      door.view.setOpen(false, true);
     }
     this.state = 'playing';
     this.passiveEncounter = options.passive;
@@ -3416,7 +3419,7 @@ export class RoomScene implements Scene {
     for (const door of this.doors.values())
       if (door.role === 'exit') {
         door.collider.setEnabled(false);
-        door.mesh.visible = false;
+        door.view.setOpen(true);
       }
   }
 
@@ -3881,6 +3884,14 @@ export class RoomScene implements Scene {
       this.director.goto(n);
       return `Fala ${n}.`;
     });
+    register(
+      'viewmodel',
+      'viewmodel <on|off> — ręce i broń w kadrze',
+      (args) => {
+        this.fppView.root.visible = args[0] !== 'off';
+        return `Ręce i broń: ${this.fppView.root.visible ? 'widoczne' : 'ukryte'}`;
+      },
+    );
     register('god', 'god — nieśmiertelność gracza', () => {
       this.god = !this.god;
       this.playerStats.removeBySource('debug:god');
@@ -4275,6 +4286,7 @@ export class RoomScene implements Scene {
     this.scopeVignette?.dispose();
     this.player?.dispose();
     this.world?.free();
+    for (const door of this.doors.values()) door.view.dispose();
     this.doors.clear();
     for (const g of this.geometries) g.dispose();
     this.geometries.clear();

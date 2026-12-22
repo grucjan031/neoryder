@@ -483,9 +483,23 @@ export const decorSchema = z.object({
 });
 export type DecorDef = z.infer<typeof decorSchema>;
 
+/** Wygląd drzwi wejścia i wyjścia (`src/render/doorView.ts`); `none` = sama kolizja, bez modelu. */
+export const doorLookSchema = z.enum([
+  'blast',
+  'elevator',
+  'wood',
+  'shutter',
+  'vault',
+  'clean',
+  'none',
+]);
+export type DoorLook = z.infer<typeof doorLookSchema>;
+
 /** Pola oprawy dołączane do schematu pokoju i układu areny. */
 export const dressingFields = {
   setPieces: z.array(setPieceSchema).optional(),
+  /** Brak = `blast` (stalowa brama). */
+  doorLook: doorLookSchema.optional(),
   weather: z
     .string()
     .regex(/^[a-zA-Z0-9_]+$/)

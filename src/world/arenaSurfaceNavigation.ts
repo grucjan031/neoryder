@@ -5,7 +5,13 @@ import { tuning, type Tuning } from '../core/tuning';
 import { NO_CELL, type RouteGraph } from './enemyBatch';
 
 type Block = RoomDefinition['blocks'][number];
-type Cell = { position: Vec3; neighbors: number[]; surface: Block };
+type Cell = {
+  position: Vec3;
+  neighbors: number[];
+  surface: Block;
+  /** Punkt odsunięty od środka komórki: komórka jest wolna tylko częściowo. */
+  nudged: boolean;
+};
 /** Stałe bryły liczone raz: obwiednia z obrotem Y, cos/tan nachylenia Z. */
 type Shape = {
   block: Block;
@@ -32,6 +38,25 @@ function topOf(s: Shape, x: number, z: number, margin = 0): number | undefined {
   return s.y + s.tan * (x - s.x) - s.tanX * (z - s.z) + s.lift;
 }
 const EPSILON = 1e-5;
+const SIDES = [
+  [-1, 0],
+  [1, 0],
+  [0, -1],
+  [0, 1],
+] as const;
+/** Kolejność prób punktu odsuniętego od środka komórki: boki, narożniki. */
+const NUDGES = [
+  [-1, 0],
+  [1, 0],
+  [0, -1],
+  [0, 1],
+  [-1, -1],
+  [1, -1],
+  [-1, 1],
+  [1, 1],
+] as const;
+/** Punkty kontrolne krawędzi między węzłami odsuniętymi od środka. */
+const EDGE_SAMPLES = [0.25, 0.5, 0.75, 1];
 /** Kubełki indeksu brył (m); wynik nawigacji nie zależy od tej wartości. */
 const INDEX_CELL_M = 2;
 /** Liczba buforowanych pól celu (jak w crate Rust); cel ruchomy nie rozdyma pamięci. */
@@ -123,6 +148,8 @@ export class ArenaSurfaceNavigation {
   private readonly fields = new Map<number, Int32Array>();
   private readonly cell: number;
   private readonly clearance: number;
+  /** Drobna siatka wnętrz: punkty odsunięte, niskie krawędzie i brzegi schodów. */
+  private readonly fine: boolean;
   /** 0 = nieznane, 1 = pełne otoczenie, 2 = brak (cache `isInterior`). */
   private interior = new Uint8Array(0);
   private scratch = new Int32Array(0);
@@ -151,6 +178,12 @@ export class ArenaSurfaceNavigation {
     const margin = config.navigationClearanceM;
     const rise = this.rise;
     const headroom = config.navigationHeadroomM;
+    // Tylko mapy runu (mają `spawnRing`): poziomy misji i kryjówka budują projekcję bez
+    // pierścienia, a medale misji skalibrowano na dotychczasowych trasach.
+    this.fine =
+      room.arena?.spawnRing !== undefined &&
+      this.cell <= settings.arena.navFineCellM;
+    const ledge = this.fine ? settings.arena.navIgnoredLedgeM : 0;
     // Indeks XZ: bryła trafia do kubełków całego obszaru, w którym top() z marginesem
     // może zwrócić wysokość, więc lokalne kandydaty dają ten sam wynik co pełna lista.
     const surfaceIndex = this.index(surfaces, margin);
@@ -176,6 +209,8 @@ export class ArenaSurfaceNavigation {
         if (o.walkable && top <= y + rise && topOf(o, x, z) === undefined)
           continue;
         const bottom = top - o.sizeY / o.cos;
+        // Dywan, blacha czy próg nie zatrzyma wroga: kapsuła i tak na nie wchodzi.
+        if (ledge && !o.walkable && top <= y + ledge) continue;
         if (top > y + EPSILON && bottom < y + headroom) return true;
       }
       return false;
@@ -190,6 +225,7 @@ export class ArenaSurfaceNavigation {
       ) -
       this.firstZ +
       1;
+    const blocked: { position: Vec3; surface: Block }[] = [];
     for (const b of surfaces) {
       if (b.rotation?.y || (b.rotation?.x && b.rotation?.z))
         throw new Error('Powierzchnia nawigacji wymaga rampy w osi X lub Z.');
@@ -217,7 +253,10 @@ export class ArenaSurfaceNavigation {
           let free = true;
           for (let i = 0; free && i < offsets.length; i += 2)
             free = supported(p.x + offsets[i]!, p.z + offsets[i + 1]!, y);
-          if (!free || obstructed(b, p.x, p.z, y)) continue;
+          if (!free || obstructed(b, p.x, p.z, y)) {
+            if (!b.rotation) blocked.push({ position: p, surface: b });
+            continue;
+          }
           const key = this.key(p);
           const column = this.columns.get(key) ?? [];
           if (
@@ -228,7 +267,12 @@ export class ArenaSurfaceNavigation {
             continue;
           column.push(this.cells.length);
           this.columns.set(key, column);
-          this.cells.push({ position: p, neighbors: [], surface: b });
+          this.cells.push({
+            position: p,
+            neighbors: [],
+            surface: b,
+            nudged: false,
+          });
         }
       }
     }
@@ -260,6 +304,28 @@ export class ArenaSurfaceNavigation {
             c.neighbors.push(i);
       }
     }
+    const straight = (surface: Block, a: Vec3, b: Vec3): boolean =>
+      EDGE_SAMPLES.every((t) => {
+        const x = a.x + (b.x - a.x) * t,
+          z = a.z + (b.z - a.z) * t,
+          y = Math.max(a.y, b.y);
+        for (let i = 0; i < offsets.length; i += 2)
+          if (!supported(x + offsets[i]!, z + offsets[i + 1]!, y)) return false;
+        return !obstructed(surface, x, z, y);
+      });
+    if (this.fine)
+      this.addNudged(
+        blocked,
+        settings.arena.navNudgeCells,
+        // Skos przy narożniku zahacza o kilka centymetrów, które kapsuła obchodzi ślizgiem:
+        // wystarczy, że wolna jest droga po łamanej.
+        (surface, a, b) =>
+          straight(surface, a, b) ||
+          [
+            { x: b.x, y: a.y, z: a.z },
+            { x: a.x, y: a.y, z: b.z },
+          ].some((m) => straight(surface, a, m) && straight(surface, m, b)),
+      );
     this.interior = new Uint8Array(this.cells.length);
     if (room.elevators?.length)
       this.elevatorRoutes = new ElevatorRoutes(
@@ -273,6 +339,83 @@ export class ArenaSurfaceNavigation {
             : (steps * this.cell) / settings.elevator.navWalkMps;
         },
       );
+  }
+
+  /**
+   * Przejście szersze od kapsuły bywa nieobecne w siatce, bo środki komórek trafiają
+   * w przeszkodę. Dokłada punkty odsunięte od środka, lecz tylko te, które łączą się
+   * z istniejącą siatką na tej samej wysokości; dotychczasowe trasy pozostają bez zmian.
+   */
+  private addNudged(
+    blocked: readonly { position: Vec3; surface: Block }[],
+    nudge: number,
+    open: (surface: Block, a: Vec3, b: Vec3) => boolean,
+  ): void {
+    const base = this.cells.length;
+    const spare = new Map<number, { position: Vec3; surface: Block }[]>();
+    for (const c of blocked) {
+      const key = this.key(c.position);
+      const column = spare.get(key);
+      if (column) column.push(c);
+      else spare.set(key, [c]);
+    }
+    for (let from = 0; from < this.cells.length; from++) {
+      const c = this.cells[from]!;
+      if (c.surface.rotation) continue;
+      const cx = (Math.floor(c.position.x / this.cell) + 0.5) * this.cell;
+      const cz = (Math.floor(c.position.z / this.cell) + 0.5) * this.cell;
+      for (const [dx, dz] of SIDES) {
+        const at = {
+          x: cx + dx * this.cell,
+          y: c.position.y,
+          z: cz + dz * this.cell,
+        };
+        const key = this.key(at);
+        const column = this.columns.get(key);
+        const known = column?.find(
+          (i) => Math.abs(this.cells[i]!.position.y - at.y) < EPSILON,
+        );
+        if (from >= base)
+          for (const id of column ?? []) {
+            const other = this.cells[id]!;
+            if (
+              id !== from &&
+              !c.neighbors.includes(id) &&
+              Math.abs(other.position.y - at.y) <= this.rise &&
+              this.connects(c, other) &&
+              (open(c.surface, c.position, other.position) ||
+                open(other.surface, c.position, other.position))
+            ) {
+              c.neighbors.push(id);
+              other.neighbors.push(from);
+            }
+          }
+        if (known !== undefined) continue;
+        const free = spare
+          .get(key)
+          ?.find((s) => Math.abs(s.position.y - at.y) < EPSILON);
+        if (!free) continue;
+        for (const [ox, oz] of NUDGES) {
+          const p = {
+            x: at.x + ox * nudge * this.cell,
+            y: at.y,
+            z: at.z + oz * nudge * this.cell,
+          };
+          if (!open(free.surface, c.position, p)) continue;
+          const id = this.cells.length;
+          this.cells.push({
+            position: p,
+            neighbors: [from],
+            surface: free.surface,
+            nudged: true,
+          });
+          c.neighbors.push(id);
+          if (column) column.push(id);
+          else this.columns.set(key, [id]);
+          break;
+        }
+      }
+    }
   }
 
   private connects(a: Cell, b: Cell): boolean {
@@ -375,11 +518,17 @@ export class ArenaSurfaceNavigation {
         undefined,
       );
     const exact = pick(this.columns.get(this.key(p)));
-    if (exact !== undefined) return exact;
+    const offLevel =
+      exact === undefined
+        ? Infinity
+        : Math.abs(this.cells[exact]!.position.y - p.y);
+    if (offLevel <= this.rise || (exact !== undefined && !this.fine))
+      return exact;
     // Margines przy przeszkodzie/krawędzi: najbliższa komórka w małym promieniu.
+    // Brzeg schodów nie ma własnej komórki, więc sama kolumna wskazałaby piętro niżej.
     const r = tuning.arena.navFallbackCells;
-    let best: number | undefined;
-    let bestD = Infinity;
+    let best = exact;
+    let bestD = offLevel;
     for (let dx = -r; dx <= r; dx++)
       for (let dz = -r; dz <= r; dz++) {
         const i = pick(
@@ -549,7 +698,7 @@ export class ArenaSurfaceNavigation {
               id = column[k]!;
               break;
             }
-        if (id < 0) return false;
+        if (id < 0 || this.cells[id]!.nudged) return false;
         grid[(x - x0) * h + z - z0] = id;
       }
     for (let x = x0; x <= x1; x++)
@@ -696,6 +845,7 @@ export class ArenaSurfaceNavigation {
         const index = this.locate(sample);
         clear =
           index !== undefined &&
+          !this.cells[index]!.nudged &&
           Math.abs(this.cells[index]!.position.y - sample.y) <= this.rise &&
           (index === previous ||
             this.cells[previous!]!.neighbors.includes(index));
@@ -710,6 +860,14 @@ export class ArenaSurfaceNavigation {
       const middle = Math.floor((low + high) / 2);
       if (clearTo(path[middle]!)) low = middle;
       else high = middle;
+    }
+    if (low === 0 && this.fine) {
+      // Przy odsuniętym punkcie skrót bywa zablokowany: dojdź do węzła, a po nim do następnego.
+      const step = path[1]!;
+      const passed =
+        Math.hypot(step.x - start.x, step.z - start.z) <=
+        Math.hypot(step.x - first.x, step.z - first.z) + this.cell / 10;
+      return { ...(passed ? step : first) };
     }
     return { ...path[low]! };
   }

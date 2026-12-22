@@ -293,6 +293,7 @@ export default function generate() {
     name: 'Jaskinia Twina',
     type: 'boss',
     theme: 'cave',
+    doorLook: 'none',
     weather: 'caveDamp',
     bossEnemy: 'twin',
     playerSpawn: v(0, 0, 18),

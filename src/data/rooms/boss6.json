@@ -4114,6 +4114,7 @@
       "yaw": 0
     }
   ],
+  "doorLook": "none",
   "doors": [
     {
       "id": "entry",

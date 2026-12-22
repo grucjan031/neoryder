@@ -39,6 +39,14 @@ export default function generate() {
   // Punkty kamer zrzutów i start gracza zostają wolne od rekwizytów (promień 3 m).
   c.avoid = [...shots.map((s) => [s.x, s.z]), [5, 39.5]];
   furnish(c);
+  // Skrzynia przy słupie domykała za przewróconym regałem kieszeń bez wyjścia; odsuwamy ją dopiero
+  // po rozstawieniu reszty, żeby nie przelosować całej hali.
+  k.arena.mapGeometry((blocks, decor) => {
+    const crate = blocks.find((b) => b.model === 'city_crates' && b.position.x === -17.9 && b.position.z === -11.7);
+    if (!crate) throw new Error('Brak skrzyni przy słupie B2.');
+    crate.position.z = -10.8;
+    return { blocks, decor };
+  });
   const stats = dress(c);
   const { seen } = reach(c);
   const cellOk = (x, z, y) =>

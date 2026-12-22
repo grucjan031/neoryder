@@ -10133,6 +10133,7 @@
       }
     }
   },
+  "doorLook": "clean",
   "doors": [
     {
       "id": "entry",
