@@ -1341,6 +1341,192 @@
     "bump": 0.2,
     "wetness": 0
   },
+  "run25_wall": {
+    "texture": "run25_wall",
+    "scale": 0.42,
+    "tint": "#9aa08c",
+    "albedo": 2.0,
+    "roughness": 0.45,
+    "metalness": 0.1,
+    "bump": 0.35,
+    "wetness": 0.3
+  },
+  "run25_moss": {
+    "texture": "run25_moss",
+    "scale": 0.5,
+    "tint": "#35521f",
+    "albedo": 1.25,
+    "roughness": 0.95,
+    "metalness": 0,
+    "bump": 0.5,
+    "wetness": 0.1
+  },
+  "run5_wall": {
+    "texture": "med_wall_panel",
+    "scale": 0.5,
+    "tint": "#e9e2d0",
+    "albedo": 2.5,
+    "roughness": 0.5,
+    "metalness": 0.02,
+    "bump": 0.25,
+    "wetness": 0.05
+  },
+  "run5_floor": {
+    "texture": "med_resin_floor",
+    "scale": 0.35,
+    "tint": "#c9c6b8",
+    "albedo": 2.3,
+    "roughness": 0.55,
+    "metalness": 0.05,
+    "bump": 0.15,
+    "wetness": 0.15
+  },
+  "run5_garden": {
+    "texture": "med_atrium_terrazzo",
+    "scale": 0.3,
+    "tint": "#56635c",
+    "albedo": 0.95,
+    "roughness": 0.5,
+    "metalness": 0.05,
+    "bump": 0.15,
+    "wetness": 0.3
+  },
+  "run23_tile": {
+    "texture": "blm_wall_tile",
+    "scale": 0.35,
+    "tint": "#38573a",
+    "albedo": 2.4,
+    "roughness": 0.45,
+    "metalness": 0.05,
+    "bump": 0.35,
+    "wetness": 0.4
+  },
+  "run23_brick": {
+    "texture": "blm_wall_brick",
+    "scale": 0.3,
+    "tint": "#5a527a",
+    "albedo": 2.4,
+    "roughness": 0.75,
+    "metalness": 0.02,
+    "bump": 0.45,
+    "wetness": 0.35
+  },
+  "run23_scrap": {
+    "texture": "blm_wall_scrap",
+    "scale": 0.3,
+    "tint": "#7a7058",
+    "albedo": 1.45,
+    "roughness": 0.6,
+    "metalness": 0.35,
+    "bump": 0.45,
+    "wetness": 0.25
+  },
+  "run23_floor": {
+    "texture": "blm_floor_wet",
+    "scale": 0.22,
+    "tint": "#5a5560",
+    "albedo": 1.45,
+    "roughness": 0.4,
+    "metalness": 0.1,
+    "bump": 0.25,
+    "wetness": 0.6
+  },
+  "run23_plate": {
+    "texture": "blm_floor_plate",
+    "scale": 0.3,
+    "tint": "#5a5a62",
+    "albedo": 1.5,
+    "roughness": 0.5,
+    "metalness": 0.3,
+    "bump": 0.3,
+    "wetness": 0.45
+  },
+  "run23_ceiling": {
+    "texture": "blm_ceiling",
+    "scale": 0.18,
+    "tint": "#4a4238",
+    "albedo": 0.95,
+    "roughness": 0.85,
+    "metalness": 0.05,
+    "bump": 0.3,
+    "wetness": 0.1
+  },
+  "run6_wall": {
+    "texture": "formwork_plywood",
+    "scale": 0.35,
+    "tint": "#9a6a34",
+    "albedo": 1.7,
+    "wash": "#ffd9a8",
+    "roughness": 0.8,
+    "metalness": 0.02,
+    "bump": 0.35,
+    "wetness": 0.2
+  },
+  "run6_plank": {
+    "texture": "targ_wood_planks",
+    "scale": 0.3,
+    "tint": "#8f5a26",
+    "albedo": 2.6,
+    "wash": "#ffc98a",
+    "roughness": 0.75,
+    "metalness": 0.02,
+    "bump": 0.35,
+    "wetness": 0.2
+  },
+  "run6_tile": {
+    "texture": "targ_fish_tiles",
+    "scale": 0.4,
+    "tint": "#1f4f9a",
+    "albedo": 2.5,
+    "wash": "#7fa8ff",
+    "roughness": 0.4,
+    "metalness": 0.05,
+    "bump": 0.25,
+    "wetness": 0.45
+  },
+  "run6_floor": {
+    "texture": "targ_wet_pavers",
+    "scale": 0.22,
+    "tint": "#4c4a66",
+    "albedo": 1.8,
+    "wash": "#d8c8ff",
+    "roughness": 0.45,
+    "metalness": 0.05,
+    "bump": 0.35,
+    "wetness": 0.6
+  },
+  "run6_tin": {
+    "texture": "corrugated",
+    "scale": 0.35,
+    "tint": "#55606c",
+    "albedo": 2.0,
+    "wash": "#c8c0ff",
+    "roughness": 0.5,
+    "metalness": 0.35,
+    "bump": 0.45,
+    "wetness": 0.3
+  },
+  "run6_mint": {
+    "texture": "stn_wall_tiles",
+    "scale": 0.35,
+    "tint": "#3a8058",
+    "albedo": 1.7,
+    "wash": "#8fe0b0",
+    "roughness": 0.5,
+    "metalness": 0.05,
+    "bump": 0.25,
+    "wetness": 0.3
+  },
+  "run6_ceiling": {
+    "texture": "roof_tar",
+    "scale": 0.2,
+    "tint": "#4e4a50",
+    "albedo": 1.5,
+    "roughness": 0.85,
+    "metalness": 0.05,
+    "bump": 0.35,
+    "wetness": 0.1
+  },
   "run24_wallpaper": {
     "texture": "run24_wallpaper",
     "scale": 0.42,

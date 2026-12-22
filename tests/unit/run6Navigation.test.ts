@@ -158,6 +158,8 @@ it('każdy kwadrat większy niż osiem metrów zawiera osłonę', () => {
         b.position.y + b.size.y / 2 > 0.8,
     )
     .map(footprint);
+  const kettle = room.decor!.find((d) => d.model === 'run6_kettle')!.position;
+  covers.push({ x: kettle.x, z: kettle.z, hx: 1.6, hz: 1.6 });
   let prev = new Uint16Array(121);
   for (let j = 0; j < 144; j++) {
     const row = new Uint16Array(121);
@@ -175,5 +177,23 @@ it('każdy kwadrat większy niż osiem metrów zawiera osłonę', () => {
       expect(row[i]! * 0.5, JSON.stringify([x, z])).toBeLessThanOrEqual(8);
     }
     prev = row;
+  }
+});
+
+it('czajnik, tuńczyk i dozownik mają dojście do wyłączników', () => {
+  const mechanisms = room.mechanisms!;
+  expect(mechanisms.map((m) => m.id).sort()).toEqual([
+    'great-kettle',
+    'no-questions-kit',
+    'tuna-hook',
+  ]);
+  const nav = new ArenaNavigation(room);
+  for (const [x, z] of [
+    [-8, 11],
+    [11.4, 19],
+    [22.2, -3],
+  ] as const) {
+    const last = nav.path(room.playerSpawn, { x, y: 0, z }).at(-2)!;
+    expect(Math.hypot(last.x - x, last.y, last.z - z)).toBeLessThan(1);
   }
 });

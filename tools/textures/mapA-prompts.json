@@ -55,6 +55,42 @@
       "description": "Ekran blokady piętra (PL/EN)",
       "subject": "Landscape 16:9 building information screen, pure black background, amber and warm white glowing vector graphics: large birdcage-like lock icon on the left, on t",
       "prompt": "Landscape 16:9 building information screen, pure black background, amber and warm white glowing vector graphics: large birdcage-like lock icon on the left, on the right exactly this text in clean sans serif, three lines: 'KUROGANE ARMS' , 'BLOKADA PIĘTRA' , 'FLOOR LOCKDOWN'. Below a thin amber hazard line. Nothing else."
+    },
+    {
+      "id": "run25_wall",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Panele laboratorium",
+      "subject": "Bio laboratory wall cladding: large matte sage-grey ceramic panels in a staggered layout with narrow dark gaskets, small countersunk screws at corners, faint co",
+      "prompt": "Bio laboratory wall cladding: large matte sage-grey ceramic panels in a staggered layout with narrow dark gaskets, small countersunk screws at corners, faint condensation streaks and a few thin green algae stains creeping from the joints."
+    },
+    {
+      "id": "run25_moss",
+      "category": "surfaces",
+      "width": 1024,
+      "height": 1024,
+      "description": "Żywa ściana roślin",
+      "subject": "Dense living green wall seen straight on: layered ferns, broad leaves, moss cushions and a few thin vines, deep forest greens with lime tips and dark gaps betwe",
+      "prompt": "Dense living green wall seen straight on: layered ferns, broad leaves, moss cushions and a few thin vines, deep forest greens with lime tips and dark gaps between plants, rich depth, small pale yellow blossoms."
+    },
+    {
+      "id": "run25_chart",
+      "category": "posters",
+      "width": 768,
+      "height": 1024,
+      "description": "Plansza botaniczna SPECIMEN 25",
+      "subject": "Portrait 3:4 vintage scientific wall chart on aged cream paper filling the whole image: botanical cross-section of a carnivorous mutated flower with root system",
+      "prompt": "Portrait 3:4 vintage scientific wall chart on aged cream paper filling the whole image: botanical cross-section of a carnivorous mutated flower with root system, numbered callouts with tiny illegible marks, title text exactly 'SPECIMEN 25' at the top, green, ochre and dark ink."
+    },
+    {
+      "id": "run25_screen",
+      "category": "screens",
+      "width": 1024,
+      "height": 576,
+      "description": "Ekran wzrostu roślin (PL/EN)",
+      "subject": "Landscape 16:9 lab monitoring screen, pure black background, glowing green and amber vector graphics: plant growth curve rising steeply, leaf silhouette with sc",
+      "prompt": "Landscape 16:9 lab monitoring screen, pure black background, glowing green and amber vector graphics: plant growth curve rising steeply, leaf silhouette with scan lines, four small vials indicators, header text exactly 'WZROST 340%  /  GROWTH 340%'. Nothing else."
     }
   ]
 }

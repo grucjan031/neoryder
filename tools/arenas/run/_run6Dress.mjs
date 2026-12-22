@@ -96,7 +96,6 @@ export function dress(k, p) {
   // Zapasy pozostawione na trasach dostaw oraz pod galeriami.
   for (const [x, z] of [
     [2.25, 3],
-    [-2.25, 13.4],
     [-2.25, 7.8],
     [2.05, 10.8],
     [-24, -32],

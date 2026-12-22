@@ -12,6 +12,12 @@ Bezpłatna przychodnia Helixy zajmuje całe 61. piętro wieży nad Bulwarem. Pac
 
 Jedna opowieść, jeden styl: **medycyna przyszłości korporacji, która leczy po to, żeby mieć klienta.** Wszędzie ten sam język form: kość słoniowa (laminat `mat_clinic_laminate`), szary winyl, szczotkowana stal, mleczne i przezroczyste szkło, zaokrąglone naroża, cienkie linie światła. Żadnych kramów, śmietników, pachołków, asfaltu, lampionów.
 
+### 1.1. Przebudowa z grudnia 2026: „Ogród Helixy”
+
+- Ściany i posadzki są teraz kością słoniową (`run5_wall`, `run5_floor`), a lamperia ma barwę oddziału: orzech w rejestracji, mięta w aptece, gabinetach i na bloku, granat w diagnostyce, fiolet w kalibracji, zieleń w regeneracji. Listwa mosiężna zamyka lamperię.
+- Atrium jest ogrodem: w dwóch sadzawkach rosną **drzewa podwójnej helisy** (`run5_helix_tree`, 9,2 m, świecące szczeble i lampiony), zamiast rzeźb `bw_helix_sculpture`. Wszystkie donice to `run5_planter_a/b`; `greenery()` rozstawia je też w oddziałach, w wolnych miejscach z dala od przejść. Modele: `tools/blender/sets/run5_ogrod.py`.
+- Elementy interaktywne: `sky-garden` (dźwignia pod galerią, x 7, z −8,2) zrywa wiszący ogród, który zostaje jako osłona; `scanner-overload` (rozdzielnia w diagnostyce) na 4 s razi prądem otoczenie skanera i odnawia się po 22 s; `pharmacy` (dozownik w aptece) wydaje jednorazowy zapas.
+
 ## 2. Układ
 
 Metry świata. `+X` wschód, `+Z` południe (wejście), `−Z` północ (wyjście). Posadzka wszystkich pomieszczeń `y = 0`. Antresola Atrium `y = 4.4`. Granice posadzek i otworów na liczbach całkowitych. Obrys `X ∈ [−28, 28]`, `Z ∈ [−38, 34]` (56 × 72 m, 4032 m²).

@@ -3,7 +3,7 @@ import { createRunRoom, R, vec } from './_runKit.mjs';
 import { createPlacer } from './_run3Kit.mjs';
 import { atrium, interiors, rooms, shell } from './_run5Kit.mjs';
 import { furnish } from './_run5Rooms.mjs';
-import { city, dress } from './_run5Dress.mjs';
+import { city, dress, greenery, mechanisms } from './_run5Dress.mjs';
 export { shots } from './_run5Dress.mjs';
 
 export default function generate() {
@@ -22,6 +22,7 @@ export default function generate() {
   dress(k);
   interiors(k, p);
   city(k);
+  mechanisms(k);
   // Gabinety zabiegowe: personel przy dwóch stanowiskach z leżankami.
   k.civilians.push(
     { id: 'scientist', position: vec(16.25, 0, 10.25), yaw: -Math.PI / 2 },
@@ -74,14 +75,15 @@ export default function generate() {
     [-12.8, -4.7],
     [11.9, 2.4],
     [26, -3.3],
-    [-17.3, -23],
+    [-18.4, -23],
     [23.7, -25.1],
     [-16, -10.7, 4.4],
     [9.4, -32.8, 4.4],
   ];
+  for (const [x, z, y] of spawns)
+    if (!y) p.reserve(R(x - 0.9, x + 0.9, z - 0.9, z + 0.9));
+  greenery(k, p, rooms);
   for (const [x, z, y = 0] of spawns) {
-    if (!p.free(x, z, y, 1))
-      throw Error('Brak metra wokół spawnu ' + [x, y, z]);
     k.arena.floorSpawn(vec(x, y, z));
   }
   k.arena.roomMeta({

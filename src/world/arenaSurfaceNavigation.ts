@@ -254,7 +254,8 @@ export class ArenaSurfaceNavigation {
           for (let i = 0; free && i < offsets.length; i += 2)
             free = supported(p.x + offsets[i]!, p.z + offsets[i + 1]!, y);
           if (!free || obstructed(b, p.x, p.z, y)) {
-            if (!b.rotation) blocked.push({ position: p, surface: b });
+            if (this.fine && !b.rotation)
+              blocked.push({ position: p, surface: b });
             continue;
           }
           const key = this.key(p);

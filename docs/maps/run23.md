@@ -21,6 +21,14 @@ Nielegalny bazar w starej komorze tunelu pod miastem: wysoka hala targowa z łuk
 
 Połączenia tworzą pętle wokół hali: elektronika, implanty, bar, tunel, naprawa i handlarz bronią wychodzą do hali; zaplecze ↔ ukryte ↔ handlarz bronią ↔ naprawa ↔ noclegownia ↔ tunel ↔ bar ↔ zejście ↔ implanty ↔ elektronika ↔ haker ↔ magazyn ↔ zaplecze.
 
+## Przebudowa z grudnia 2026: „Złoty Sum”
+
+- Nad halą wisi patron bazaru: **lampion Złotego Suma** (`run23_catfish`, 6 m, papier na żebrach, łuski z monet, fioletowe płetwy i wąsy). To główne światło i punkt orientacyjny hali.
+- Podziemie odzyskało kolor: szmaragdowe kafle, śliwkowa cegła, żółto-oliwna blacha (`run23_tile`, `run23_brick`, `run23_scrap`, `run23_floor`, `run23_plate`, `run23_ceiling`).
+- Gołe ściany zabudowują cztery moduły straganów: zielarz (`run23_wall_jars`), kobierce (`run23_wall_cloth`), radiowiec (`run23_wall_radio`), kapliczka Suma (`run23_wall_shrine`). Rozstawia je `cladding()` przez wspólny `_mapWallKit.mjs`: tylko przy pełnej ścianie i poza drzwiami, spawnami, meblami i planszami.
+- Elementy interaktywne: `golden-catfish` (dźwignia na filarze, x 3,5, z 4,9) zrzuca lampion, który ogłusza wrogów i zostaje jako osłona; `tunnel-steam` (zawór w tunelu, x 13,8, z 13) zalewa przejście parą na 5 s; `smuggler-stash` (przycisk w ukrytym pomieszczeniu) otwiera jednorazowy zapas.
+- Modele: `tools/blender/sets/run23_bazar.py`.
+
 ## Easter eggi
 - Graffiti „THE SYSTEM IS LYING” na zachodniej ścianie hali.
 - Ukryte, małe „ISKRA LIVES” w zejściu, u hakera i w ukrytym pomieszczeniu.

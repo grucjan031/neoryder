@@ -14,7 +14,7 @@ const eggs = [
   ['plaque_k112', -19, 1.6, 0.36, 0.9, 0.45, 0],
   ['scratch_ida', -22.2, 0.9, -7.79, 1.2, 0.6, 0],
   ['nameplate_wolan', 21.8, 1.6, 5.79, 0.9, 0.45, 2],
-  ['plaque_donor', -14, 1.6, -21.293, 0.9, 0.45, 0],
+  ['plaque_donor', -14, 1.6, -19.4, 0.9, 0.45, 0],
 ];
 function look(name, x, z, floorY, tx, ty, tz) {
   return {
@@ -59,6 +59,46 @@ export const shots = [
     );
   }),
 ];
+/** Donice pod ścianami tam, gdzie zostało wolne miejsce z dala od przejść. */
+export function greenery(k, p, rooms) {
+  let n = 0;
+  for (const [i, [, , r]] of rooms.slice(0, 7).entries()) {
+    let left = [2, 3, 2, 3, 3, 3, 3][i];
+    const spots = [];
+    for (let x = r.minX + 1.7; x <= r.maxX - 1.7; x += 1.1)
+      spots.push([x, r.minZ + 1.7], [x, r.maxZ - 1.7]);
+    for (let z = r.minZ + 2.8; z <= r.maxZ - 2.8; z += 1.1)
+      spots.push([r.minX + 1.7, z], [r.maxX - 1.7, z]);
+    const used = [];
+    while (left-- > 0) {
+      const spot = spots
+        .filter(
+          ([x, z]) =>
+            p.free(x, z, 0, 1.75) &&
+            portals.every(([px, pz]) => Math.hypot(px - x, pz - z) > 4) &&
+            [...k.hideSpots, ...k.civilians.map((c) => c.position)].every(
+              (h) => Math.hypot(h.x - x, h.z - z) > 2.2,
+            ),
+        )
+        .map(([x, z]) => [
+          x,
+          z,
+          Math.min(9, ...used.map(([u, v]) => Math.hypot(u - x, v - z))),
+        ])
+        .sort((a, b) => b[2] - a[2])[0];
+      if (!spot || spot[2] < 4) break;
+      const [x, z] = spot;
+      used.push(spot);
+      p.reserve({ minX: x - 1.2, maxX: x + 1.2, minZ: z - 1.2, maxZ: z + 1.2 });
+      k.deco(n++ % 2 ? 'run5_planter_b' : 'run5_planter_a', x, 0, z, n);
+      for (let j = 0; j < 4; j++)
+        box(k, x, 0.33, z, 2.2, 0.66, 0.92, 'metal', {
+          rotation: vec(0, (j * Q) / 2, 0),
+          visible: false,
+        });
+    }
+  }
+}
 export function dress(k) {
   for (const [i, [id, x, y, z, w, h, t]] of eggs.entries()) {
     if ([0, 8, 11].includes(i)) monitor(k, x, y, z, w, h, t, 'med_' + id, true);
@@ -225,7 +265,6 @@ export function dress(k) {
         width,
       );
     }
-  for (const x of [-14, 14]) floorMark('med_floor_helix_logo', x, -23, 6, 6);
   for (const z of [-4.3, 0.3])
     floorMark('med_quarantine_tape', 21, z, 3.4, 0.42);
   floorMark('med_floor_helix_logo', -19, -1, 4.8, 4.8);
@@ -271,12 +310,21 @@ function lights(k) {
   for (const x of [-11, 11])
     for (const z of [-18, -32]) ceiling(x, 9.6, z, z === -32 ? 4.4 : 0);
   for (const s of [-1, 1]) {
+    k.light(14 * s, 7.4, -20.4, COLOR.amber, 46, 17, {
+      priority: 5,
+      groundGlow: false,
+      floorY: 0,
+    });
+    k.light(14 * s - 2.2, 5.2, -24.6, COLOR.warm, 34, 15, {
+      priority: 5,
+      groundGlow: false,
+      floorY: 0,
+    });
     for (const [dx, c] of [
       [-1.15, 'blue'],
       [1.15, 'violet'],
     ]) {
-      detail(k, 14 * s + dx, 0.59, -22.2, 0.24, 0.1, 0.28, 'neon_' + c);
-      k.light(14 * s + dx, 0.72, -22.2, COLOR[c], 10, 10, {
+      k.light(14 * s + dx * 1.5, 1.1, -21.2, COLOR[c], 14, 11, {
         floorY: 0,
         groundGlow: false,
       });
@@ -306,6 +354,77 @@ function lights(k) {
       groundGlow: false,
     });
   }
+}
+/** Trzy elementy interaktywne: skaner, automat apteczny i wiszący ogród. */
+export function mechanisms(k) {
+  k.arena.roomMeta({
+    mechanisms: [
+      {
+        id: 'sky-garden',
+        prompt: 'dropLoad',
+        mode: 'once',
+        triggers: [
+          {
+            kind: 'switch',
+            look: 'lever',
+            position: vec(7, 1.45, -8.2),
+            yaw: PI,
+          },
+        ],
+        effects: [
+          {
+            kind: 'mover',
+            motion: 'drop',
+            from: vec(8, 7.9, -23.4),
+            to: vec(8, 1.32, -23.4),
+            size: vec(3.4, 2.62, 3.4),
+            model: 'run5_sky_garden',
+            ropeTopY: 10,
+            shockM: 4,
+          },
+        ],
+      },
+      {
+        id: 'scanner-overload',
+        prompt: 'power',
+        mode: 'repeat',
+        holdS: 4,
+        cooldownS: 22,
+        triggers: [
+          {
+            kind: 'switch',
+            look: 'breaker',
+            position: vec(-15.8, 1.6, 19.8),
+            yaw: PI,
+          },
+        ],
+        effects: [
+          {
+            kind: 'zone',
+            element: 'electric',
+            position: vec(-19, 0.9, 13),
+            size: vec(8, 1.8, 7),
+            durationS: 4,
+          },
+        ],
+      },
+      {
+        id: 'pharmacy',
+        prompt: 'dispense',
+        mode: 'once',
+        triggers: [
+          {
+            kind: 'switch',
+            look: 'none',
+            position: vec(-27, 1.2, 25),
+            yaw: Q,
+            size: vec(1.2, 2.2, 1.6),
+          },
+        ],
+        effects: [{ kind: 'supply', heal: true, energy: true }],
+      },
+    ],
+  });
 }
 export function city(k) {
   box(k, 0, -2.25, -39, 58, 0.5, 2, 'metal');

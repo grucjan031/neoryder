@@ -90,7 +90,116 @@ function wagon(k) {
     }
   }
 }
+/** Wielki Czajnik: serce placu, widoczne od bramy i z obu galerii. */
+export const KETTLE = { x: -1.4, z: 13.2 };
+function kettle(k, p) {
+  const { x, z } = KETTLE;
+  k.deco('run6_kettle', x, 0, z);
+  p.reserve(R(x - 2, x + 2.3, z - 2, z + 2));
+  for (const [y, height, diameter] of [
+    [0, 1.1, 3.8],
+    [1.1, 2.4, 3.1],
+  ])
+    for (let i = 0; i < 4; i++)
+      box(
+        k,
+        x,
+        y + height / 2,
+        z,
+        diameter * Math.cos(Math.PI / 8),
+        height,
+        diameter * Math.sin(Math.PI / 8),
+        'metal',
+        { rotation: vec(0, (i * Q) / 2, 0), visible: false },
+      );
+  k.fx('steam', x + 2.45, 3.4, z, 0.9);
+  k.fx('steam', x, 4.4, z, 0.6);
+  for (const [dx, dz] of [
+    [2.3, 1.2],
+    [-2.3, -1.2],
+  ])
+    k.light(x + dx, 3, z + dz, '#ffb347', 30, 13, {
+      groundGlow: false,
+      floorY: 0,
+      priority: 6,
+    });
+}
+
+export function mechanisms(k) {
+  k.arena.roomMeta({
+    mechanisms: [
+      {
+        // Zawór na słupie galerii odkręca czajnik: para zalewa środek placu.
+        id: 'great-kettle',
+        prompt: 'steam',
+        mode: 'repeat',
+        holdS: 5,
+        cooldownS: 26,
+        triggers: [
+          {
+            kind: 'switch',
+            look: 'valve',
+            position: vec(-9.11, 1.4, 11),
+            yaw: Q,
+          },
+        ],
+        effects: [
+          {
+            kind: 'zone',
+            element: 'steam',
+            position: vec(KETTLE.x, 1, KETTLE.z),
+            size: vec(9, 2, 9),
+            durationS: 5,
+          },
+        ],
+      },
+      {
+        // Hak hali rybnej puszcza trzymetrowego tuńczyka.
+        id: 'tuna-hook',
+        prompt: 'dropLoad',
+        mode: 'once',
+        triggers: [
+          {
+            kind: 'switch',
+            look: 'lever',
+            position: vec(10.27, 1.4, 19),
+            yaw: Q,
+          },
+        ],
+        effects: [
+          {
+            kind: 'mover',
+            motion: 'drop',
+            from: vec(16.6, 3.9, 20.4),
+            to: vec(16.6, 0.6, 20.4),
+            size: vec(3, 1.2, 0.8),
+            model: 'run6_tuna',
+            ropeTopY: 5.2,
+            shockM: 3,
+          },
+        ],
+      },
+      {
+        // Dozownik w gabinecie bez pytań wydaje jeden zestaw.
+        id: 'no-questions-kit',
+        prompt: 'dispense',
+        mode: 'once',
+        triggers: [
+          {
+            kind: 'switch',
+            look: 'button',
+            position: vec(21.115, 1.2, -3),
+            yaw: Q,
+          },
+        ],
+        effects: [{ kind: 'supply', heal: true, energy: true }],
+      },
+    ],
+  });
+}
+
 export function furnish(k, p) {
+  kettle(k, p);
   const prop = (id, x, z, y = 0, t = 0) => p.prop('bw_targ_' + id, x, z, y, t);
   const rack = (x, h, z, t = 0) =>
     k.deco('bw_targ_hanging_rack', x, h - 1.6, z, t * Q);
@@ -195,6 +304,23 @@ export function furnish(k, p) {
     }
   for (const x of [-24, -16]) for (const z of [-9, 2]) rack(x, 4.8, z);
   for (const z of [-7, 0]) p.prop('bw_implant_showcase', -28, z);
+  p.prop('bw_implant_showcase', -20, -3);
+  // Kładka i galeria herbaciarni: skrzynie i siedziska przy balustradzie.
+  for (const [id, x, z] of [
+    ['crate_stack', -5, 6.3],
+    ['crate_stack', 0.6, 4.75],
+    ['crate_stack', -5, -20.4],
+    ['crate_stack', -5, -27.4],
+    ['stool_set', -5.4, -24],
+    ['crate_stack', -5, -18.9],
+    ['crate_stack', 5, 6.3],
+    ['stool_set', -1.6, 5.1],
+    ['crate_stack', 2.4, 4.75],
+    ['crate_stack', -2.6, 6.4],
+    ['crate_stack', -27, -31.4],
+    ['stool_set', -28.6, -31.6],
+  ])
+    prop(id, x, z, 4.2);
   for (const z of [-7.5, 0.7]) {
     for (const x of [-25, -15]) box(k, x, 4.72, z, 0.18, 0.18, 0.45, 'metal');
     k.deco('city_cable_span', -20, 4.71, z);
@@ -297,7 +423,7 @@ export function furnish(k, p) {
   }
   for (const [id, x, z] of [
     ['stool_set', -3.2, 6.8],
-    ['crate_stack', -3.4, 11],
+    ['crate_stack', -4.6, 9.6],
   ]) {
     const b = p.prop('bw_targ_' + id, x, z);
     b.rotation = vec(0, Q, 0);

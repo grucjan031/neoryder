@@ -1,6 +1,6 @@
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRunRoom, R, vec } from './_runKit.mjs';
-import { build, EXIT_X, START_X, ROOMS } from './_run23Market.mjs';
+import { build, cladding, EXIT_X, START_X, ROOMS } from './_run23Market.mjs';
 
 export default function generate() {
   const k = createRunRoom({
@@ -16,9 +16,9 @@ export default function generate() {
   });
   build(k);
   for (const [x, z] of [
-    [-7.2, -1.2], [8, 1.5], [-2, 5], [2, -3.4], [-12, 4], [11.4, 2.6],
+    [-7.2, -1.2], [8.25, 1.5], [-5, 6.8], [2, -3.4], [-12, 4], [11.4, 2.6],
     [-20, -8], [-20, 2.4], [-18, -16], [-6, -18], [9, -11], [20, -15],
-    [20, -9], [20, 1.6], [21, 16], [9, 16], [-4, 16], [-17.8, 5.4],
+    [20, -9], [20, 1.85], [21, 16], [9, 16], [-4, 16], [-17.8, 5.4],
   ])
     k.arena.floorSpawn(vec(x, 0, z));
   // Zagrożenia (audyt map): cele Pchnięcia, beczki do detonacji grup, łuki z uszkodzonych instalacji.
@@ -28,6 +28,7 @@ export default function generate() {
     { id: 'smuggler-fuel', kind: 'explosive_barrel', position: { x: -26.48, y: 0, z: 7.75 } },
     { id: 'tunnel-fuel', kind: 'explosive_barrel', position: { x: -23.85, y: 0, z: -13.72 } },
   );
+  cladding(k);
   k.finish({
     zones: Object.values(ROOMS).map(({ r, name }) => [name, R(...r), 'interior']),
     points: [

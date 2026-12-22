@@ -1,8 +1,8 @@
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRunRoom, R, vec } from './_runKit.mjs';
 import { createPlacer } from './_run3Kit.mjs';
-import { rooms, shell, upper } from './_run6Kit.mjs';
-import { furnish } from './_run6Rooms.mjs';
+import { cladding, rooms, shell, upper } from './_run6Kit.mjs';
+import { furnish, mechanisms } from './_run6Rooms.mjs';
 import { dress, city } from './_run6Dress.mjs';
 export { shots } from './_run6Dress.mjs';
 const WARM_LIGHT = '#fff1d6';
@@ -73,6 +73,8 @@ export default function generate() {
     if (!p.free(x, z, y, 0.65)) throw Error('Zajęty spawn ' + [x, z, y]);
     k.arena.floorSpawn(vec(x, y, z));
   }
+  mechanisms(k);
+  cladding(k);
   k.arena.roomMeta({
     playerSpawn: vec(0, 0, 31),
     panoramaDropM: 20,
@@ -88,7 +90,7 @@ export default function generate() {
   });
   k.finish({
     points: [
-      ['A', 0, 0, 12],
+      ['A', 0, 0, 9.4],
       ['B', 12, 0, -28],
       ['C', -21, 4.2, -33],
     ],

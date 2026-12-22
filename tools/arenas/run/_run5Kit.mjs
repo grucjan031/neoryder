@@ -20,9 +20,19 @@ export const rooms = [
   ['Oddział regeneracji', 'regeneracja', R(10, 28, -8, 6), 4.8, 'green'],
   ['Ogród Helixy', 'atrium', R(-28, 28, -38, -8), 10, 'blue'],
 ];
-const panel = 'med_wall_panel';
-const floor = 'med_resin_floor';
-const stone = 'med_atrium_terrazzo';
+const panel = 'run5_wall';
+const floor = 'run5_floor';
+// Lamperia w barwie oddziału: każde skrzydło poznać od progu.
+const dado = [
+  'res_dark_walnut',
+  'brk_mint',
+  'brk_mint',
+  'mtr_navy',
+  'brk_mint',
+  'bio_petal',
+  'bio_leaf_dark',
+];
+const stone = 'run5_garden';
 export function detail(k, x, y, z, w, h, d, material, opts = {}) {
   return box(k, x, y, z, w, h, d, material, opts);
 }
@@ -142,8 +152,8 @@ export function interiors(k, p) {
       for (const [lo, hi] of spans(a + 0.27, b - 0.27, gaps)) {
         const c = (lo + hi) / 2;
         strip(c, 0.05, hi - lo, 0.1, 0.06, 'rubber');
-        strip(c, 0.6, hi - lo, 1, 0.04, 'plaster');
-        strip(c, 1.14, hi - lo, 0.08, 0.08, 'trim');
+        strip(c, 0.6, hi - lo, 1, 0.04, dado[i]);
+        strip(c, 1.14, hi - lo, 0.08, 0.08, 'vlt_brass');
         for (const pc of centers(a, b).filter(
           (v) => v > lo + 0.125 && v < hi - 0.125,
         )) {
@@ -209,7 +219,7 @@ export function interiors(k, p) {
     const lit = [];
     const distance = ([x, z]) =>
       Math.min(...lit.map(([lx, lz]) => Math.hypot(x - lx, z - lz)));
-    for (let n = 0; n < [4, 3, 4, 3, 6, 3, 3][i] && candidates.length; n++) {
+    for (let n = 0; n < [4, 4, 7, 4, 7, 3, 3][i] && candidates.length; n++) {
       if (lit.length) candidates.sort((a, b) => distance(b) - distance(a));
       const spot = candidates.shift();
       lit.push(spot);
@@ -218,9 +228,9 @@ export function interiors(k, p) {
         h - 0.8,
         spot[1],
         COLOR.warm,
-        [27, 24, 29, 17, 47, 25, 25][i],
+        [17, 22, 26, 16, 26, 20, 22][i],
         16,
-        { floorY: 0, groundGlow: false },
+        { floorY: 0, groundGlow: false, priority: 4 },
       );
     }
   }
@@ -307,7 +317,7 @@ function direction(k, x, z, turn, side, id, y = 4.12) {
 export function shell(k) {
   for (const [, , r, h] of rooms) {
     deck(k, r, 0, h === 10 ? stone : floor, 1);
-    ceilingSlab(k, r, h, panel);
+    ceilingSlab(k, r, h, 'mtr_ceiling');
     k.rainShelters.push({
       position: vec(
         (r.minX + r.maxX) / 2,

@@ -329,5 +329,46 @@ def run24_debris(r):
         beam(r, "klucz", (-.3+.04*cos(a), .012, .22+.04*sin(a)), (-.3+.13*cos(a), .012, .22+.13*sin(a)), .018, .006, BRASS)
 
 
+@model(9000, (.4, .2, 1))
+def run24_chandelier(r):
+    # Wielki żyrandol recepcji 2,8 × 1,5 m: trzy piętra świec w pierścieniach i kryształowe łzy. Spada jako osłona.
+    drum(r, "piasta", 0, 0, 0, .34, .2, BRASS, 16, .3)
+    form(r, "kula", 0, 0, [(.34, .3, .3, 0), (.5, .2, .2, 0), (.75, .12, .12, 0), (1.1, .16, .16, 0), (1.35, .1, .1, 0), (1.5, .04, .04, 0)], BRASS, 16)
+    for q, y, n in ((1.34, .42, 16), (.95, .78, 12), (.55, 1.1, 8)):
+        wire(r, ringpts(0, y, 0, q, n=40), .045, BRASS, 6)
+        wire(r, ringpts(0, y-.09, 0, q-.05, n=40), .018, AMBER, 5)
+        for i in range(n):
+            a = tau*i/n
+            x, z = q*cos(a), q*sin(a)
+            drum(r, "talerz", x, z, y+.04, y+.07, .07, BRASS, 8)
+            drum(r, "swieca", x, z, y+.07, y+.25, .03, WHITE, 8)
+            form(r, "lza", x, z, [(y-.28, .004, .004, 0), (y-.2, .035, .035, 0), (y-.06, .008, .008, 0)], GLASS if i % 2 else AMBER, 6)
+        for i in range(6):
+            a = tau*i/6
+            wire(r, [(q*cos(a), y, q*sin(a)), (q*.5*cos(a), y-.12, q*.5*sin(a)), (.12*cos(a), y+.02, .12*sin(a))], .026, BRASS, 6)
+
+
+@model(1500, (.4, .2, 1))
+def run24_safe(r):
+    # Podświetlona skrytka za portretem: sejf z otwartą półką, zapasem i kopertami. Tył w z = 0.
+    box(r, "tlo", 0, .7, .01, 1.3, 1.4, .02, INK)
+    for x in SIDES:
+        box(r, "bok", x*.63, .7, .05, .05, 1.4, .1, BRASS)
+        box(r, "swiatlo", x*.58, .7, .05, .02, 1.28, .03, AMBER)
+    for y in (.02, 1.38):
+        box(r, "rama", 0, y, .05, 1.3, .05, .1, BRASS)
+    for y in (.48, .92):
+        box(r, "polka", 0, y, .055, 1.16, .03, .09, WALNUT)
+    for i in range(5):
+        box(r, "sztabka", -.42+i*.13, .53, .06, .11, .06, .07, BRASS, .01)
+    for i in range(3):
+        box(r, "teczka", .3+i*.07, 1.08, .055, .05, .28, .08, (VELVET, LINEN, LEATHER)[i])
+    for i in range(3):
+        form(r, "ampulka", -.4+i*.14, .06, [(.94, .035, .035, 0), (1.1, .035, .035, 0), (1.13, .015, .015, 0), (1.18, .015, .015, 0)], GREEN if i < 2 else BLUE, 8)
+    box(r, "apteczka", -.2, .17, .055, .5, .26, .08, LINEN, .015)
+    for w, h in ((.05, .16), (.16, .05)):
+        box(r, "krzyz", -.2, .17, .098, w, h, .01, GREEN)
+
+
 if __name__ == "__main__":
     main("run24")

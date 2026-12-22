@@ -35,7 +35,9 @@ export const CITY_MODEL_PREFIXES = [
 ] as const;
 export function isCityModelFile(model: string | undefined): boolean {
   return (
-    model !== undefined && CITY_MODEL_PREFIXES.some((p) => model.startsWith(p))
+    model !== undefined &&
+    (/^(run|boss)\d+_/.test(model) ||
+      CITY_MODEL_PREFIXES.some((p) => model.startsWith(p)))
   );
 }
 

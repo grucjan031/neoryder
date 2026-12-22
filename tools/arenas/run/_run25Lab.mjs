@@ -48,6 +48,67 @@ const WALLS = [
 function wall(k, [axis, at, a, b, h, material]) {
   const cuts = OPENINGS.filter((o) => o.axis === axis && o.at === at && o.c > a && o.c < b && o.w > 0.1);
   segmentedWall(k, axis, at, a, b, 0, h, material, cuts.map((o) => [o.c - o.w / 2, o.c + o.w / 2, o.y0, o.y1]), material === 'glass_clear' ? 0.12 : 0.3);
+  // Stalowe ościeżnice śluz ze świetlną listwą w świetle otworu.
+  for (const o of cuts) {
+    const place = (c, y, w, hh, d, m) =>
+      axis === 'x' ? box(k, c, y, at, w, hh, d, m, still) : box(k, at, y, c, d, hh, w, m, still);
+    const mid = (o.y0 + o.y1) / 2, tall = o.y1 - o.y0;
+    for (const s of [-1, 1]) {
+      place(o.c + s * (o.w / 2 + 0.05), mid, 0.1, tall, 0.62, 'bio_frame');
+      place(o.c + s * (o.w / 2 - 0.006), mid, 0.02, tall, 0.05, o.y0 ? 'light_white' : 'neon_green');
+    }
+    place(o.c, o.y1 + 0.06, o.w + 0.2, 0.14, 0.62, 'bio_frame');
+    if (o.y0) place(o.c, o.y0 - 0.04, o.w + 0.2, 0.08, 0.62, 'bio_frame');
+  }
+}
+/** Okładziny: moduły 3 m (`run25_wall_*`) na podkładzie z płyt albo żywego mchu. */
+const LAB = 'run25_wall_lab', PIPES = 'run25_wall_pipes', JARS = 'run25_wall_specimen', TORN = 'run25_wall_broken';
+const CLAD = {
+  hall: { modules: [LAB, JARS, LAB, PIPES], base: 'run25_wall' },
+  cell: { modules: [LAB, LAB, JARS], base: 'run25_wall' },
+  samples: { modules: [JARS, TORN, LAB], base: 'run25_wall' },
+  genetics: { modules: [JARS, LAB, LAB], base: 'run25_wall' },
+  quarantine: { modules: [LAB, TORN, LAB], base: 'run25_wall' },
+  tech: { modules: [PIPES, PIPES, TORN], base: 'run25_wall' },
+  growth: { modules: [LAB, JARS, TORN, LAB, PIPES], base: 'run25_wall', skip: 'we' },
+  greenhouse: { base: 'run25_moss', skip: 'e' },
+  research: { modules: [LAB], base: 'run25_wall' },
+  storage: { modules: [LAB, PIPES], base: 'run25_wall' },
+  observation: { modules: [LAB, LAB, JARS], base: 'run25_wall' },
+};
+const EDGE = { n: ['x', 2, 0, 1, 1, 0], s: ['x', 3, 0, 1, -1, PI], w: ['z', 0, 2, 3, 1, Q], e: ['z', 1, 2, 3, -1, -Q] };
+function clad(k, id, salt) {
+  const { r, h } = ROOMS[id], { modules, base, skip = '' } = CLAD[id];
+  let n = salt;
+  for (const [side, [axis, i, u0, u1, sign, yaw]] of Object.entries(EDGE)) {
+    const at = r[i], a = r[u0], b = r[u1];
+    if (id === 'greenhouse' && side === 'e') continue; // szklana ściana
+    if (id === 'growth' && side === 'w') continue;
+    const cuts = OPENINGS.filter((o) => o.axis === axis && o.at === at && o.c > a && o.c < b);
+    const face = at + sign * faceOffset(id, side);
+    const gaps = cuts.map((o) => [o.c - o.w / 2 - 0.1, o.c + o.w / 2 + 0.1, o.y0 ? o.y0 - 0.08 : 0, o.y1 + 0.14]);
+    if (id === 'hall' && side === 's') gaps.push([START_X - 1.6, START_X + 1.6, 0, 3.3]);
+    if (id === 'growth' && side === 'n') gaps.push([EXIT_X - 1.6, EXIT_X + 1.6, 0, 3.3]);
+    segmentedWall(k, axis, face + sign * 0.01, a + 0.15, b - 0.15, 0, h, base, gaps, 0.02);
+    if (h === BIG) box(k, axis === 'x' ? (a + b) / 2 : face + sign * 0.06, 3.92, axis === 'x' ? face + sign * 0.06 : (a + b) / 2, axis === 'x' ? b - a - 0.4 : 0.1, 0.22, axis === 'x' ? 0.1 : b - a - 0.4, 'bio_frame', still);
+    if (!modules || skip.includes(side)) continue;
+    let from = a + 0.15;
+    const inner = face + sign * 0.02;
+    const free = id === 'hall' && side === 'w' ? [[-5.8, -4.2]] : []; // drzwi do próbek stoją tuż przy tej ścianie
+    for (const [p, q] of [...free, ...gaps.map((g) => [g[0], g[1]]).sort((x, y) => x[0] - y[0]), [b - 0.15, b]]) {
+      const count = Math.floor((p - from + 0.001) / 3), rest = (p - from - count * 3) / 2;
+      for (let j = 0; j < count; j++) {
+        const c = from + rest + 1.5 + j * 3;
+        const model = modules[n++ % modules.length];
+        k.deco(model, axis === 'x' ? c : inner, 0, axis === 'x' ? inner : c, yaw);
+        if (model === TORN || model === PIPES) {
+          const m = inner + sign * 0.17;
+          box(k, axis === 'x' ? c : m, 1.9, axis === 'x' ? m : c, axis === 'x' ? 2.8 : 0.34, 3.7, axis === 'x' ? 0.34 : 2.8, 'metal', hidden);
+        }
+      }
+      from = Math.max(from, q);
+    }
+  }
 }
 function put(k, model, x, y, z, yaw = 0) {
   const { min, max } = bounds(model);
@@ -65,7 +126,7 @@ const faceOffset = (room, side) => {
   const outer = { w: x0 === OUTER.x0, e: x1 === OUTER.x1, n: z0 === OUTER.z0, s: z1 === OUTER.z1 }[side];
   return outer ? 0 : 0.15;
 };
-function against(k, room, side, along, model, { collide = true, gap = 0.02 } = {}) {
+function against(k, room, side, along, model, { collide = true, gap = CLAD[room].modules && !CLAD[room].skip?.includes(side) ? 0.16 : 0.04 } = {}) {
   const [x0, x1, z0, z1] = ROOMS[room].r;
   const back = -bounds(model).min[2] + gap + faceOffset(room, side);
   const [x, z, yaw] = { n: [along, z0 + back, 0], s: [along, z1 - back, PI], w: [x0 + back, along, Q], e: [x1 - back, along, -Q] }[side];
@@ -73,13 +134,18 @@ function against(k, room, side, along, model, { collide = true, gap = 0.02 } = {
   else k.deco(model, x, 0, z, yaw);
 }
 function decal(k, texture, x, y, z, w, h, yaw = 0, surface = 'wall', opacity = 1) {
-  const folder = /^bio_(iskra_terminal|growth_monitor)/.test(texture) ? 'screens' : /^bio_/.test(texture) ? 'posters' : undefined;
+  const folder = /^(bio_(iskra_terminal|growth_monitor)|run25_screen)/.test(texture) ? 'screens' : /^(bio_|run25_chart)/.test(texture) ? 'posters' : undefined;
   k.decals.push({ texture, ...(folder ? { textureFolder: folder } : {}), surface, position: vec(x, y, z), yaw, size: { w, h }, opacity });
 }
 function wallDecal(k, room, side, along, y, texture, w, h) {
-  const [x0, x1, z0, z1] = ROOMS[room].r, f = faceOffset(room, side) + 0.015;
+  const [x0, x1, z0, z1] = ROOMS[room].r, f = faceOffset(room, side) + (CLAD[room].modules && !CLAD[room].skip?.includes(side) && y < H ? (w < 0.36 ? 0.1 : 0.27) : 0.07);
   const [x, z, yaw] = { n: [along, z0 + f, 0], s: [along, z1 - f, PI], w: [x0 + f, along, Q], e: [x1 - f, along, -Q] }[side];
   decal(k, texture, x, y, z, w, h, yaw);
+  // Ramka na wspornikach: plansza nie wisi przed okładziną.
+  if (w < 0.36 || texture === 'bio_nature_way') return;
+  const depth = f - faceOffset(room, side) - 0.03, back = depth / 2 + 0.015;
+  const flat = side === 'n' || side === 's', dir = side === 'n' || side === 'w' ? -1 : 1;
+  box(k, flat ? x : x + dir * back, y, flat ? z + dir * back : z, flat ? w + 0.1 : depth, h + 0.1, flat ? depth : w + 0.1, 'bio_frame', still);
 }
 const light = (k, x, y, z, color, power, range, flicker) =>
   k.light(x, y, z, color, power, range, { floorY: 0, ...(flicker ? { flicker } : {}) });
@@ -100,8 +166,8 @@ const alarm = (k, x, y, z) => {
 };
 /** Element na ścianie bez kolizji (pnącza, grzyby) w jej płaszczyźnie. */
 // Wysokie pnącza dostają kolider przy podstawie (reguła noCollisionLargeProp), niskie są tylko dekoracją.
-const wallDeco = (k, room, side, along, model) => against(k, room, side, along, model, { collide: bounds(model).max[1] > 3.6, gap: 0 });
-const hang = (k, x, z, h, yaw = 0, model = 'brc_roots_hang') => k.deco(model, x, h, z, yaw);
+const wallDeco = (k, room, side, along, model) => against(k, room, side, along, model, { collide: bounds(model).max[1] > 3.6, gap: 0.05 });
+const hang = (k, x, z, h, yaw = 0, model = 'run25_hang') => k.deco(model, x, h, z, yaw);
 
 function shell(k) {
   for (const room of Object.values(ROOMS)) {
@@ -110,6 +176,7 @@ function shell(k) {
     k.solid(R(x0, x1, z0, z1), room.h, room.h + 0.4, CEIL, { ceiling: true, walkable: false });
   }
   for (const w of WALLS) if (w[4] > 0) wall(k, w);
+  Object.keys(CLAD).forEach((id, i) => clad(k, id, i));
   box(k, 12, 1.75, -6, 6, 1.7, 0.06, 'glass_clear', still);
   k.perimeter({ heights: [BIG + 0.6], thickness: 1.2, material: WP });
 }
@@ -141,28 +208,45 @@ function hall(k) {
   // Monitory biurka są po stronie lokalnego +Z: patrzą na strażnika pod ścianą, ten patrzy na hol.
   put(k, 'lab_security_desk', -5, 0, 11, -Q);
   put(k, 'off_office_chair', -6.2, 0, 11, Q);
-  put(k, 'brc_tank_blue', 5.4, 0, 6, 0);
-  put(k, 'brc_tank', -5.4, 0, 2, 0);
-  put(k, 'brc_plant_tall', 6, 0, 17.6, 0);
+  heart(k);
+  put(k, 'brc_tank_blue', 6.6, 0, 5.4, 0);
+  put(k, 'brc_tank', -6.6, 0, 5.4, 0);
+  put(k, 'run25_trap', 6.2, 0, 17.8, PI);
   put(k, 'brc_plant_low', -6, 0, 17.4, 1);
   put(k, 'brc_robot_broken', 2.6, 0, -2.4, 0.6);
   k.deco('brc_roots', -3, 0, -4.2, 0.2);
-  against(k, 'hall', 'e', 9.6, 'off_lounge_sofa');
-  against(k, 'hall', 'e', 11.8, 'blk_plant');
-  against(k, 'hall', 'w', 6.4, 'bw_info_totem');
-  put(k, 'bw_planter_bio', -5, 0, 8, 0);
-  wallDeco(k, 'hall', 'n', 5.4, 'brc_vine_wall_tall');
-  wallDeco(k, 'hall', 'n', -3.7, 'brc_fungus_wall'); // poza drzwiami do próbek (x -7.5..-5.5)
+  against(k, 'hall', 'e', 10.2, 'off_lounge_sofa');
+  against(k, 'hall', 'e', 12.3, 'blk_plant');
+  against(k, 'hall', 'w', 8.2, 'bw_info_totem');
+  put(k, 'run25_trap', 5.8, 0, -3.6, 2.6);
+  k.deco('brc_fungus', -4.6, 0, -1.6, 0.8);
+  wallDeco(k, 'hall', 'n', 5.4, 'run25_vines_a');
   for (const z of [4, 12]) box(k, 0, BIG - 0.5, z, 15.6, 0.3, 0.3, 'bio_frame', { ceiling: true, walkable: false });
-  wallDecal(k, 'hall', 'e', 6, 2.4, 'bio_hazard_sign', 1.2, 0.8);
-  wallDecal(k, 'hall', 'w', 9.6, 3.6, 'bio_nature_way', 5, 2.5);
-  k.neon('bio_sign_eden', 0, 4.2, -5.82, 3.4, 1, 0, COLOR.green, 0.1);
-  for (const z of [16, 8, 0]) strip(k, 0, z, BIG, 'x', '#eef4ff', 7, 11, z === 0 ? { pattern: 'fail', strength: 0.45 } : undefined);
-  light(k, 5.4, 1.2, 6, BLUE, 3, 5);
-  light(k, -5.4, 1.2, 2, GREEN, 3, 5);
+  wallDecal(k, 'hall', 'e', 0, 5.2, 'run25_screen', 3.2, 1.8);
+  wallDecal(k, 'hall', 'w', 0, 5.2, 'run25_screen', 3.2, 1.8);
+  wallDecal(k, 'hall', 'w', 9.6, 5.25, 'bio_nature_way', 4.4, 2.2);
+  wallDecal(k, 'hall', 'e', 10.2, 5.25, 'run25_chart', 1.7, 2.26);
+  box(k, 0, 4.75, -5.7, 4.2, 1.15, 0.14, 'bio_frame', still);
+  decal(k, 'bio_sign_eden', 0, 4.75, -5.615, 4, 1, 0);
+  light(k, 0, 4.4, -4.6, GREEN, 5, 5);
+  for (const z of [16, 0]) strip(k, 0, z, BIG, 'x', '#eef4ff', 7, 11, z === 0 ? { pattern: 'fail', strength: 0.45 } : undefined);
+  light(k, 6.2, 1.4, 5.4, BLUE, 5, 6);
+  light(k, -6.2, 1.4, 5.4, GREEN, 5, 6);
   alarm(k, -7.7, 4.6, -3);
   npc(k, 'scientist', -6.4, 9.6, Q, 'cowering');
   npc(k, 'scientist', 3.4, -0.6, 2.2, 'dead');
+}
+
+/** Organizm matka: rozsadzony zbiornik pośrodku holu, punkt centralny i osłona. */
+const HEART_Z = 6.2;
+function heart(k) {
+  k.deco('run25_heart', 0, 0, HEART_Z, 0);
+  for (const [w, d] of [[4.5, 1.8], [3.4, 3.4], [1.8, 4.5]]) box(k, 0, 2.05, HEART_Z, w, 4.1, d, 'metal', hidden);
+  k.light(0, 5.7, HEART_Z, ALARM, 16, 10, { priority: 10 });
+  k.light(2.6, 1.9, HEART_Z + 2.6, GREEN, 12, 9, { floorY: 0, priority: 9 });
+  k.light(-2.6, 1.9, HEART_Z - 2.6, '#8a5cff', 12, 9, { floorY: 0, priority: 9 });
+  k.fx('drip', 1.8, BIG - 0.4, HEART_Z + 1.6, 0.4);
+  k.fx('steam', -2.4, 0.3, HEART_Z + 1.8, 0.4);
 }
 
 /* ───────────── laboratoria ───────────── */
@@ -179,8 +263,8 @@ function cellLab(k) {
   k.deco('brc_fungus', -24, 0, 12.4, 0.3);
   put(k, 'bw_med_cart', -18, 0, 11, 0.4);
   k.deco('brc_roots_b', -26, 0, 18.2, 0.2);
-  wallDeco(k, 'cell', 'w', 19.2, 'brc_fungus_wall');
-  wallDecal(k, 'cell', 'w', 12.8, 2.4, 'bio_hazard_sign', 0.9, 0.6);
+  wallDeco(k, 'cell', 'w', 19.2, 'run25_vines_low_b');
+  wallDecal(k, 'cell', 's', -20.4, 2.3, 'run25_chart', 1.2, 1.6);
   wallDecal(k, 'cell', 'n', -17.8, 1.9, 'bio_growth_monitor', 0.8, 0.45);
   strip(k, -22, 13, H);
   light(k, -25.5, 1.4, 9, GREEN, 2.5, 4, { pattern: 'buzz', strength: 0.3 });
@@ -219,7 +303,7 @@ function storage(k) {
   put(k, 'trm_crate_bio', 13.6, 0, 11.6, -0.3);
   put(k, 'trm_crate_secure', 13.4, 0, 16.4, 0.5);
   k.deco('brc_fungus_b', 12, 0, 14.6, 0.6);
-  wallDeco(k, 'storage', 'e', 10.4, 'brc_vine_wall');
+  wallDeco(k, 'storage', 'e', 10.4, 'run25_vines_low_a');
   wallDecal(k, 'storage', 'e', 12.6, 1.9, 'bio_hazard_sign', 0.9, 0.6);
   wallDecal(k, 'storage', 'n', 10.4, 1.6, 'bio_project_eden', 0.36, 0.48);
   alarm(k, 12, H - 0.3, 9);
@@ -237,7 +321,7 @@ function quarantine(k) {
   against(k, 'quarantine', 'n', 26.2, 'bw_sample_fridge');
   k.deco('brc_roots_b', 22, 0, 18.4, 0);
   k.deco('brc_fungus', 26, 0, 13, 0.8);
-  wallDeco(k, 'quarantine', 'e', 17.6, 'brc_vine_wall');
+  wallDeco(k, 'quarantine', 'e', 17.6, 'run25_vines_low_a');
   hang(k, 20, 13, H, 0.5);
   for (const x of [18.6, 25.4]) alarm(k, x, H - 0.3, 14);
   alarm(k, 22, H - 0.3, 18);
@@ -250,9 +334,9 @@ function tech(k) {
   put(k, 'city_generator', -18.4, 0, 6.2, 0);
   against(k, 'tech', 'n', -19, 'trm_control_cabinet');
   against(k, 'tech', 's', -24.6, 'brc_root_pipes');
-  wallDeco(k, 'tech', 'n', -26, 'brc_vine_wall');
-  wallDeco(k, 'tech', 'w', 5, 'brc_fungus_wall');
-  wallDeco(k, 'tech', 's', -26.8, 'brc_fungus_wall');
+  wallDeco(k, 'tech', 'n', -26, 'run25_vines_low_a');
+  wallDeco(k, 'tech', 'w', 5, 'run25_vines_low_b');
+  wallDeco(k, 'tech', 's', -26.8, 'run25_vines_low_b');
   hang(k, -24, -1, H, 0.3);
   hang(k, -19, 3, H, 1.2);
   wallDecal(k, 'tech', 'e', -3, 2, 'bio_hazard_sign', 0.9, 0.6);
@@ -274,9 +358,9 @@ function samples(k) {
   decal(k, 'oil_stain', -11.4, 0.01, -1.2, 1.8, 1.4, 0.7, 'floor', 0.8);
   k.deco('brc_fungus_b', -10.2, 0, -4.4, 0.2);
   k.deco('blk_shards', -10.6, 0.01, -1.4, 0.5);
-  against(k, 'samples', 'n', -14.7, 'brc_root_pipes', { collide: true, gap: 0 }); // pnącze 3,7 m zachodziło na drzwi
-  wallDeco(k, 'samples', 'n', -10.4, 'brc_fungus_wall');
-  wallDeco(k, 'samples', 's', -10.4, 'brc_vine_wall');
+  k.deco('brc_fungus', -14.4, 0, -5, 0.6); // pnącze 3,7 m zachodziło na drzwi
+  wallDeco(k, 'samples', 'n', -9.9, 'run25_vines_low_b');
+  wallDeco(k, 'samples', 's', -10.4, 'run25_vines_low_a');
   hang(k, -12.4, 0.4, H, 0.8);
   hang(k, -10, 5.8, H, 2.2);
   strip(k, -12, 1, H, 'z', '#eef4ff', 4, 7);
@@ -290,7 +374,10 @@ function observation(k) {
   against(k, 'observation', 'e', 4, 'lab_corkboard_evidence', { collide: false });
   against(k, 'observation', 'w', -1, 'off_office_server_rack');
   against(k, 'observation', 'w', -2.3, 'off_office_server_rack');
-  put(k, 'blk_plant', 15, 0, 6.8, 0);
+  put(k, 'blk_plant', 15.45, 0, 7.45, 0);
+  // Obiekt ISKRA: zbiornik obserwacyjny na środku, przed konsolą.
+  put(k, 'brc_tank_humanoid', 12, 0, 2.6, PI);
+  light(k, 12, 1.6, 1.4, '#8a5cff', 8, 6);
   wallDecal(k, 'observation', 'e', -3, 1.7, 'bio_iskra_terminal', 1.6, 0.9);
   wallDecal(k, 'observation', 'w', -4.3, 1.6, 'bio_growth_monitor', 1, 0.56);
   strip(k, 12, 2, H, 'x', '#dfe6ff', 3.5, 7);
@@ -312,7 +399,8 @@ function genetics(k) {
   put(k, 'brc_plant_low_b', 26.4, 0, -3.6, 0.4);
   put(k, 'brc_sample_rack_b', 27.5, 0, 6.85, -Q);
   put(k, 'bw_med_cart', 18.4, 0, -3.4, 0.6);
-  wallDecal(k, 'genetics', 'e', -0.6, 1.6, 'bio_project_eden', 0.6, 0.8);
+  wallDecal(k, 'genetics', 'e', -0.6, 2.2, 'run25_screen', 2.6, 1.46);
+  wallDecal(k, 'genetics', 'e', 1.6, 2.1, 'run25_chart', 1.05, 1.4);
   strip(k, 22, 4, H);
   light(k, 22, 2, 1, GREEN, 4, 6);
   npc(k, 'scientist', 20.4, 2.4, 2, undefined);
@@ -324,7 +412,7 @@ function greenhouse(k) {
     ['bio_banana', -24, -16, 0.4], ['bio_palm_low', -9, -17.05, 1.2], ['bio_bamboo', -26.4, -8.6, 0], ['bio_bush_blue', -14, -8.6, 0.6],
   ]) put(k, m, x, 0, z, yaw);
   for (const [m, x, z] of [
-    ['brc_plant_tall', -19, -12], ['brc_plant_tall_b', -12.6, -14.6], ['brc_plant_low', -22.6, -9], ['brc_plant_low_b', -6.6, -9.4], ['brc_plant_tall', -16, -17.8],
+    ['run25_trap', -19, -12], ['brc_plant_tall_b', -12.6, -14.6], ['brc_plant_low', -22.6, -9], ['brc_plant_low_b', -6.6, -9.4], ['run25_trap', -16, -17.4],
   ]) put(k, m, x, 0, z, x);
   for (const [m, x, z, yaw] of [
     ['bio_fern', -20.6, -15, 0], ['bio_fern_lime', -10.6, -11.6, 1], ['brc_roots', -15, -12.4, 0.3], ['brc_roots_b', -23, -18.4, 1.6], ['brc_fungus', -13.4, -18.4, 0],
@@ -337,9 +425,9 @@ function greenhouse(k) {
   }
   // Pnącza i grzyby na ścianach.
   for (const [side, along, m] of [
-    ['n', -26, 'brc_vine_wall_tall'], ['n', -21.2, 'brc_fungus_wall'], ['n', -11.6, 'brc_vine_wall_tall'], ['n', -8.6, 'brc_fungus_wall'], ['n', -5.6, 'brc_vine_wall_tall'],
-    ['w', -17.2, 'brc_vine_wall_tall'], ['w', -10.4, 'brc_vine_wall_tall'],
-    ['s', -26.2, 'brc_vine_wall_tall'], ['s', -17.6, 'brc_vine_wall_tall'], ['s', -9.8, 'brc_fungus_wall'], ['s', -15.6, 'brc_fungus_wall'],
+    ['n', -26, 'run25_vines_a'], ['n', -21.2, 'run25_vines_low_b'], ['n', -11.6, 'run25_vines_a'], ['n', -8.6, 'run25_vines_low_b'], ['n', -5.6, 'run25_vines_a'],
+    ['w', -17.2, 'run25_vines_a'], ['w', -10.4, 'run25_vines_a'],
+    ['s', -26.2, 'run25_vines_a'], ['s', -17.6, 'run25_vines_a'], ['s', -10.1, 'run25_vines_low_b'], ['n', -16, 'run25_vines_low_b'],
   ]) wallDeco(k, 'greenhouse', side, along, m);
   for (const [x, z, yaw] of [[-24, -9, 0.3], [-18, -15, 1.1], [-14, -10, 2], [-9, -16, 0.7], [-26, -17, 2.4], [-21, -12, 1.6], [-6, -12, 0.2]]) hang(k, x, z, BIG, yaw);
   wallDecal(k, 'greenhouse', 'n', -16, 3.4, 'bio_nature_way', 6, 3);
@@ -378,6 +466,67 @@ function cultureTank(k) {
   });
 }
 
+/** Pomost technologiczny pod południową ścianą sali hodowli: dwa biegi schodów, więc nie ma ślepego końca. */
+const WALK = 3.2, WALK_Z = -7.15;
+function catwalk(k) {
+  const slab = (x0, x1, z0, z1) => k.solid(R(x0, x1, z0, z1), WALK - 0.2, WALK, 'bio_frame', { walkable: true, visible: false });
+  slab(10.2, 27.85, -8, -6.17);
+  for (let x = 11.2; x < 26; x += 2) {
+    k.deco('run25_catwalk', x, WALK, WALK_Z, 0);
+    box(k, x, WALK + 0.55, -7.97, 2, 1.1, 0.06, 'metal', hidden);
+  }
+  box(k, 27.03, WALK - 0.1, WALK_Z, 1.66, 0.2, 1.7, 'bio_frame', still);
+  k.p.ramp({ from: vec(3.6, 0, WALK_Z), to: vec(10.2, WALK, WALK_Z), width: 1.7, material: 'metal', visible: false });
+  k.deco('run25_steps', 6.9, 0, WALK_Z, PI);
+  k.p.ramp({ from: vec(27, 0, -14.6), to: vec(27, WALK, -8), width: 1.7, material: 'metal', visible: false });
+  k.deco('run25_steps', 27, 0, -11.3, Q);
+  // Szafki pod niskim skosem: nikt nie klinuje się pod biegiem.
+  for (let i = 0; i < 7; i++) {
+    const from = 0.6 + i * 0.6, top = (WALK * from) / 6.6 - 0.3;
+    if (top < 0.1) continue;
+    box(k, 3.6 + from + 0.3, top / 2, WALK_Z, 0.6, top, 1.6, 'bio_frame', still);
+    box(k, 27, top / 2, -14.6 + from + 0.3, 1.6, top, 0.6, 'bio_frame', still);
+  }
+  const angle = Math.atan2(WALK, 6.6), length = Math.hypot(WALK, 6.6);
+  for (const s of [-1, 1]) {
+    k.arena.block({ size: vec(length, 1, 0.06), position: vec(6.9, WALK / 2 + 0.6, WALK_Z + s * 0.8), rotation: vec(0, 0, angle), material: 'metal', ...hidden });
+    k.arena.block({ size: vec(0.06, 1, length), position: vec(27 + s * 0.8, WALK / 2 + 0.6, -11.3), rotation: vec(-angle, 0, 0), material: 'metal', ...hidden });
+  }
+  for (const x of [15.2, 20.2]) box(k, x, (WALK - 0.2) / 2, -7.9, 0.12, WALK - 0.2, 0.12, 'bio_frame', still);
+  k.light(14, WALK + 1.6, -7.2, ALARM, 5, 6, { floorY: WALK });
+  k.light(23, WALK + 1.6, -7.2, GREEN, 5, 6, { floorY: WALK });
+}
+
+/* ───────────── elementy interaktywne ───────────── */
+
+function mechanisms(k) {
+  k.arena.roomMeta({
+    mechanisms: [
+      {
+        // Awaryjne chłodzenie organizmu matki: chmura azotu wokół cokołu, odnawia się.
+        id: 'mother-coolant', prompt: 'coolant', mode: 'repeat', holdS: 5, cooldownS: 25,
+        triggers: [
+          { kind: 'switch', look: 'valve', position: vec(-7.7, 1.5, 0.2), yaw: Q },
+          { kind: 'switch', look: 'valve', position: vec(7.7, 1.5, 0.2), yaw: -Q },
+        ],
+        effects: [{ kind: 'zone', element: 'frost', position: vec(0, 0.8, HEART_Z), size: vec(10, 1.6, 10), durationS: 5 }],
+      },
+      {
+        // Suwnica sali hodowli sterowana z pomostu.
+        id: 'culture-crane', prompt: 'culturePod', mode: 'once',
+        triggers: [{ kind: 'switch', look: 'lever', position: vec(9.2 + 8, WALK + 1.35, -6.29), yaw: PI }],
+        effects: [{ kind: 'mover', motion: 'drop', from: vec(9, 5, -12.4), to: vec(9, 1.22, -12.4), size: vec(2.2, 2.43, 2.2), model: 'run25_pod_crane', ropeTopY: BIG, shockM: 3.4 }],
+      },
+      {
+        // Lodówka z surowicą w kwarantannie.
+        id: 'serum-fridge', prompt: 'search', mode: 'once',
+        triggers: [{ kind: 'switch', look: 'none', position: vec(26.2, 1.1, 8.7), yaw: 0, size: vec(1.2, 2, 1) }],
+        effects: [{ kind: 'supply', heal: true, energy: true }],
+      },
+    ],
+  });
+}
+
 function growth(k) {
   // Sala hodowli: rząd kapsuł pod północną ścianą, szklane zbiorniki, zbiornik z organizmami, pęknięta kapsuła, ściany obrastają pnącza.
   const row = [
@@ -386,34 +535,33 @@ function growth(k) {
   ];
   for (const [m, x] of row) put(k, m, x, 0, -17.8, 0);
   for (const x of [18.8, 20.2]) put(k, 'lab_cocoon_incubator', x, 0, -18.6, 0);
-  for (const [m, x] of [['lab_cocoon_tall', 23], ['lab_cocoon_tall_cryo', 25.4]]) put(k, m, x, 0, -17.8, 0);
-  put(k, 'brc_tank_humanoid', 25.6, 0, -15.6, -0.5);
-  put(k, 'brc_tank', 25.6, 0, -9, 0);
+  for (const [m, x] of [['lab_cocoon_tall', 23], ['lab_cocoon_tall_cryo', 24.9]]) put(k, m, x, 0, -17.8, 0);
+  catwalk(k);
+  put(k, 'brc_tank_humanoid', 23.8, 0, -9.7, 0);
   put(k, 'brc_tank_blue', 1.6, 0, -8.4, 0);
-  put(k, 'brc_tank_empty', 4.8, 0, -8.4, 0);
-  put(k, 'brc_tank_broken', 17.4, 0, -8.4, 0.4);
+  put(k, 'brc_tank_empty', 4.8, 0, -10, 0);
+  put(k, 'brc_tank_broken', 17.4, 0, -9.6, 0.4);
   put(k, 'lab_anomaly_containment_pod', 15, 0, -11.6, 0.3);
-  put(k, 'brc_robot_broken', 6.6, 0, -11, 2.1);
-  put(k, 'bw_lab_analyzer_bench', 8.4, 0, -8.2, 0);
+  put(k, 'brc_robot_broken', 5.4, 0, -14.2, 2.1);
+  put(k, 'run25_trap', 11.6, 0, -9.6, 0.4);
+  put(k, 'run25_trap', 0.4, 0, -14.4, 1.2);
   k.deco('brc_roots_b', 10, 0, -14.4, 0.4);
   k.deco('brc_roots', 20, 0, -8.6, 2.6);
-  k.deco('brc_fungus_b', 12.6, 0, -8, 1.2);
+  k.deco('brc_fungus_b', 14.6, 0, -9.2, 1.2);
   k.deco('brc_fungus', 3, 0, -13.6, 0.4);
   k.deco('lab_ceiling_manifold', 9.8, BIG - 5.2, -17, 0);
-  put(k, 'brc_root_pipes', 27.6, 0, -12.4, -Q);
   for (const [side, along, m] of [
-    ['s', 4.6, 'brc_vine_wall_tall'], ['s', 18.6, 'brc_vine_wall_tall'], ['s', 26, 'brc_vine_wall_tall'], ['s', 7.4, 'brc_fungus_wall'], ['s', 1, 'brc_fungus_wall'],
-    ['e', -17.6, 'brc_vine_wall_tall'], ['e', -9, 'brc_fungus_wall'],
+    ['e', -17.6, 'run25_vines_b'], ['n', 9.6, 'run25_vines_low_a'], ['n', 21.4, 'run25_vines_a'],
   ]) wallDeco(k, 'growth', side, along, m);
-  for (const [x, z, yaw] of [[3, -13, 0.4], [9, -12, 1.3], [15, -14, 2.1], [23, -11, 0.6], [-1, -9, 1.8], [27, -7, 2.7]]) hang(k, x, z, BIG, yaw);
+  for (const [x, z, yaw] of [[3, -11, 0.4], [14, -14.6, 2.1], [18.4, -11.2, 0.6], [-1.4, -9, 1.8], [24.4, -12.4, 2.7], [6.4, -9.6, 1.1]]) hang(k, x, z, BIG, yaw);
   cultureTank(k);
   for (const [x, z] of [[2, -13], [12, -13]]) strip(k, x, z, BIG, 'x', '#dff7e6', 6, 10);
   strip(k, 25, -13, BIG, 'x', '#dff7e6', 6, 10);
   for (const x of [5, 18]) alarm(k, x, BIG - 0.6, -6.4);
-  light(k, 25.6, 1.4, -15.6, COLOR.amber, 3, 5, { pattern: 'pulse', strength: 0.3 });
+  light(k, 23.8, 1.4, -10.8, COLOR.amber, 3, 5, { pattern: 'pulse', strength: 0.3 });
   light(k, 9.8, 1.4, -16, '#8a5cff', 4, 6, { pattern: 'fail', strength: 0.5 });
-  wallDecal(k, 'growth', 'e', -7.6, 2.4, 'bio_hazard_sign', 0.9, 0.6);
-  npc(k, 'scientist', 8, -8.4, 2.6, 'dead');
+  wallDecal(k, 'growth', 'e', -11.6, 5.2, 'run25_screen', 3.2, 1.8);
+  npc(k, 'scientist', 8, -9.6, 2.6, 'dead');
 }
 
 function fauna(k) {
@@ -437,6 +585,7 @@ function fauna(k) {
 
 export function build(k) {
   shell(k);
+  mechanisms(k);
   hall(k);
   cellLab(k);
   research(k);
@@ -451,8 +600,8 @@ export function build(k) {
   ceilings(k);
   fauna(k);
   for (const [x, z] of [
-    [-26.5, 18.5], [-9.5, 9.5], [14.5, 18.5], [26.5, 16.5], [-26.5, 6.5], [-9.5, 6.5],
-    [9.5, 6.5], [26.5, 6.5], [-26.5, -18.5], [-5.5, -18.5], [26.5, -7.5], [-6.5, 18.5],
+    [-26.5, 18.25], [-10.25, 9.5], [14.25, 18.25], [26.5, 16.5], [-26.5, 6.5], [-9.75, 6.5],
+    [10, 6], [25.75, 5.75], [-19, -18.4], [-5.5, -18.5], [25.25, -7.5], [-6.5, 19],
   ])
     k.hideSpots.push(vec(x, 0, z));
 }

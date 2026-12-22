@@ -33,6 +33,14 @@ it('antresola klubowa nad ptaszarnią jest osiągalna schodami dla wrogów', () 
   }
 });
 
+it('mechanizmy: żyrandol, skrytka za regałem i wyłącznik biura', () => {
+  expect(room.mechanisms!.map((m) => [m.id, m.mode])).toEqual([
+    ['chandelier', 'once'],
+    ['founder-stash', 'once'],
+    ['house-eye', 'toggle'],
+  ]);
+});
+
 it('kompleks ma mieszkańców w różnych stanach', () => {
   const ids = room.civilians!.map((c) => c.id);
   expect(

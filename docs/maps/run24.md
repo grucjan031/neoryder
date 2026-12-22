@@ -22,6 +22,13 @@ Wysokie piętro Kurogane Arms w nocnej blokadzie. Budynek chroni lokatorów tak 
 | Techniczne | x −18…−8, z 8…20 | 3,6 m | serwery, agregat, gniazdo dronów i zapasowe jaskółki |
 | Biuro OKO DOMOWE | x 18…30, z 8…20 | 3,6 m | ściana ekranów, konsola, dokumenty |
 
+## Elementy interaktywne
+| id | Gdzie | Działanie |
+|---|---|---|
+| `chandelier` | dźwignia przy wejściu z recepcji do ptaszarni (3,7; 8,3) | zrywa mosiężny żyrandol nad środkiem recepcji; miażdży i zostaje jako osłona |
+| `founder-stash` | przycisk w bibliotece antresoli (2,7; −5,7) | regał odsuwa się i odsłania skrytkę założyciela: jednorazowy zapas |
+| `house-eye` | wyłącznik w biurze OKO DOMOWE (18,2; 13) | gasi światło w holu, korytarzu i recepcji; wrogowie w środku są na chwilę ogłuszeni |
+
 ## Easter eggi
 - TV w recepcji i w penthousie: „YOUR HOME IS YOUR PRISON”.
 - Dokument „Program OKO DOMOWE: monitoring lokatorów” (remont, techniczne, administracja) i ekrany monitoringu sypialni.

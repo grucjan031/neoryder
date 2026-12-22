@@ -6708,5 +6708,45 @@
     "dominantColor": "#060b26",
     "description": "Gobelin Kręgu Echa",
     "bytes": 1617316
+  },
+  {
+    "id": "run25_wall",
+    "category": "surfaces",
+    "path": "surfaces/run25_wall.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#8a8b6a",
+    "description": "Panele laboratorium",
+    "bytes": 41944
+  },
+  {
+    "id": "run25_moss",
+    "category": "surfaces",
+    "path": "surfaces/run25_moss.webp",
+    "width": 1024,
+    "height": 1024,
+    "dominantColor": "#142806",
+    "description": "Żywa ściana roślin",
+    "bytes": 238542
+  },
+  {
+    "id": "run25_chart",
+    "category": "posters",
+    "path": "posters/run25_chart.webp",
+    "width": 768,
+    "height": 1024,
+    "dominantColor": "#f8e3ba",
+    "description": "Plansza botaniczna SPECIMEN 25",
+    "bytes": 1233226
+  },
+  {
+    "id": "run25_screen",
+    "category": "screens",
+    "path": "screens/run25_screen.webp",
+    "width": 1024,
+    "height": 576,
+    "dominantColor": "#fab804",
+    "description": "Ekran wzrostu roślin (PL/EN)",
+    "bytes": 110380
   }
 ]

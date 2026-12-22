@@ -17,7 +17,12 @@
     "jukebox": "Włącz szafę grającą",
     "jukeboxOff": "Wyłącz szafę grającą",
     "search": "Przeszukaj",
-    "read": "Czytaj"
+    "read": "Czytaj",
+    "chandelier": "Zwolnij żyrandol",
+    "bookcase": "Przesuń regał",
+    "coolant": "Uwolnij ciekły azot",
+    "culturePod": "Zrzuć kapsułę hodowlaną",
+    "dispense": "Pobierz lek"
   },
   "messages": {
     "supply": "Zapas odnaleziony"
