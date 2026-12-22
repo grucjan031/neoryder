@@ -556,6 +556,66 @@ function people(k) {
     k.hideSpots.push(vec(x, y, z));
 }
 
+/** Kapsuła na suwnicy i impuls ramienia chirurga nad kręgiem prób. */
+function mechanisms() {
+  const lever = (x, y, z, yaw) => ({
+    kind: 'switch',
+    look: 'lever',
+    position: vec(x, y, z),
+    yaw,
+  });
+  const breaker = (x, y, z, yaw) => ({
+    kind: 'switch',
+    look: 'breaker',
+    position: vec(x, y, z),
+    yaw,
+  });
+  const face = 1.52;
+  return [
+    {
+      id: 'capsule-drop',
+      prompt: 'dropLoad',
+      mode: 'once',
+      triggers: [
+        lever(8.13, GALLERY + 1.35, 21.2, Q),
+        lever(12, 1.35, 9 - face, PI),
+      ],
+      effects: [
+        {
+          kind: 'mover',
+          motion: 'drop',
+          from: vec(0, 7.6, 9.4),
+          to: vec(0, 1.56, 9.4),
+          size: vec(2.2, 3.1, 2.2),
+          model: 'gol_capsule',
+          ropeTopY: HALL - 1,
+          shockM: 2,
+        },
+      ],
+    },
+    {
+      id: 'surgeon-shock',
+      prompt: 'shock',
+      mode: 'repeat',
+      cooldownS: 20,
+      triggers: [
+        breaker(-12, 1.35, -8 + face, 0),
+        breaker(-12, 1.35, 9 - face, PI),
+        breaker(12, 1.35, -8 + face, 0),
+      ],
+      effects: [
+        {
+          kind: 'zone',
+          element: 'electric',
+          position: vec(0, 1.3, 0),
+          size: vec(11, 2.6, 11),
+          durationS: 3.5,
+        },
+      ],
+    },
+  ];
+}
+
 export default function generate() {
   const k = createRunRoom({
     id: 'boss3',
@@ -599,6 +659,7 @@ export default function generate() {
     ...room,
     type: 'boss',
     bossEnemy: 'goliat',
+    mechanisms: mechanisms(),
     playerSpawn: vec(0, 0, 23),
     doors: room.doors.filter((d) => d.role === 'entry'),
     spawnPoints: spawns.map(([x, z]) => ({ x, z })),

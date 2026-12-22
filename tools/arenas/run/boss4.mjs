@@ -29,6 +29,9 @@ const columns = [];
 for (const deg of [60, 180, 300])
   columns.push({ ...polar(deg, 4.6), heightM: 0.9 });
 
+// Zarodniki wirusa: trafione wybuchają i ranią wszystko w pobliżu, także bossa.
+const SPORES = [50, 130, 230, 310].map((deg) => polar(deg, 14));
+
 // Pola, z których mogą wyrastać filary: pierścień 5–18 m, z dala od startu gracza i spawnu bossa.
 const cells = [];
 const rows = Math.ceil(R / (1.5 * HEX)) + 1;
@@ -40,6 +43,7 @@ for (let row = -rows; row <= rows; row++)
     if (d < 5.5 || d > R - 3.5) continue;
     if (Math.hypot(x, z - 17) < 4.5 || Math.hypot(x, z + 8) < 3.5) continue;
     if (columns.some((c) => Math.hypot(c.x - x, c.z - z) < 2.6)) continue;
+    if (SPORES.some((c) => Math.hypot(c.x - x, c.z - z) < 3.2)) continue;
     // Co trzeci niski (do przeskoczenia), reszta wysokie osłony.
     cells.push({ x, z, heightM: (q + 2 * row + 300) % 3 === 0 ? 1 : 3.2 });
   }
@@ -114,6 +118,27 @@ const room = {
     },
   },
   blocks,
+  decor: [
+    { model: 'inf_gate', position: { x: 0, y: 0, z: R + 0.2 }, yaw: 3.142 },
+  ],
+  mechanisms: SPORES.map((p, i) => ({
+    id: `spore-${i + 1}`,
+    prompt: 'detonate',
+    mode: 'once',
+    delayS: 0.1,
+    triggers: [
+      {
+        kind: 'target',
+        position: { x: p.x, y: 1, z: p.z },
+        size: { x: 1.6, y: 2, z: 1.6 },
+        health: 20,
+        model: 'inf_spore',
+      },
+    ],
+    effects: [
+      { kind: 'blast', position: { x: p.x, y: 1, z: p.z }, radiusM: 5 },
+    ],
+  })),
   lights: [
     {
       position: { x: 0, y: 10, z: 0 },

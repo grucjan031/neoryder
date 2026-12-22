@@ -18,9 +18,12 @@
     "jukeboxOff": "Stop the jukebox",
     "search": "Search",
     "read": "Read",
-    "co2": "Fire the CO2 jets"
+    "co2": "Fire the CO2 jets",
+    "freeze": "Freeze the simulation",
+    "shock": "Fire the defibrillator pulse"
   },
   "messages": {
-    "supply": "Stash found"
+    "supply": "Stash found",
+    "dataCore": "Data core captured"
   }
 }

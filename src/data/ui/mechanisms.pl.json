@@ -18,9 +18,12 @@
     "jukeboxOff": "Wyłącz szafę grającą",
     "search": "Przeszukaj",
     "read": "Czytaj",
-    "co2": "Odpal działa CO2"
+    "co2": "Odpal działa CO2",
+    "freeze": "Zatrzymaj symulację",
+    "shock": "Uruchom impuls defibrylatora"
   },
   "messages": {
-    "supply": "Zapas odnaleziony"
+    "supply": "Zapas odnaleziony",
+    "dataCore": "Rdzeń danych przejęty"
   }
 }
