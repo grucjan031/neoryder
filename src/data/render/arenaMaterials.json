@@ -2135,5 +2135,68 @@
     "metalness": 0,
     "bump": 0.3,
     "wetness": 0.3
+  },
+  "pr_wall": {
+    "texture": "res_arch_concrete",
+    "tint": "#8d9298",
+    "scale": 0.3,
+    "roughness": 0.9,
+    "metalness": 0,
+    "bump": 0.4,
+    "wetness": 0
+  },
+  "pr_floor": {
+    "texture": "blk_floor_terrazzo",
+    "tint": "#7c8288",
+    "scale": 0.35,
+    "roughness": 0.75,
+    "metalness": 0,
+    "bump": 0.15,
+    "wetness": 0.12
+  },
+  "pr_ceiling": {
+    "texture": "mall_acoustic_ceiling",
+    "tint": "#454a54",
+    "scale": 0.5,
+    "roughness": 1,
+    "metalness": 0,
+    "bump": 0.45,
+    "wetness": 0
+  },
+  "pr_green": {
+    "texture": "pst_wall_plaster",
+    "tint": "#6f9480",
+    "scale": 0.3,
+    "roughness": 0.95,
+    "metalness": 0,
+    "bump": 0.3,
+    "wetness": 0
+  },
+  "pr_ochre": {
+    "texture": "pst_wall_plaster",
+    "tint": "#b98a45",
+    "scale": 0.3,
+    "roughness": 0.95,
+    "metalness": 0,
+    "bump": 0.3,
+    "wetness": 0
+  },
+  "pr_violet": {
+    "texture": "pst_wall_plaster",
+    "tint": "#7d71a6",
+    "scale": 0.3,
+    "roughness": 0.95,
+    "metalness": 0,
+    "bump": 0.3,
+    "wetness": 0
+  },
+  "pr_tile": {
+    "texture": "blm_wall_tile",
+    "tint": "#93a89e",
+    "scale": 0.4,
+    "roughness": 0.7,
+    "metalness": 0,
+    "bump": 0.25,
+    "wetness": 0.15
   }
 }

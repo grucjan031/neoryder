@@ -33,7 +33,7 @@
     "puddles": 0
   },
   "lighting": {
-    "hemiIntensity": 3.25,
+    "hemiIntensity": 4,
     "keyIntensity": 1.85,
     "panoramaEnabled": false
   },

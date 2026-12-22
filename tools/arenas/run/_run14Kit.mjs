@@ -31,7 +31,7 @@ export function panel(k, texture, x, y, z, w, h, turn = 0, row) {
   });
 }
 
-function rail(k, axis, at, a, b, y) {
+export function rail(k, axis, at, a, b, y) {
   const alongX = axis === 'x';
   const p = (t, h) => (alongX ? [t, y + h, at] : [at, y + h, t]);
   for (const [h, thick, mat] of [
@@ -98,7 +98,7 @@ function stairs(k, s) {
 }
 
 export function shell(k) {
-  deck(k, R(-24, 24, -24, 24), 0, 'lab_epoxy_floor', 0.45);
+  deck(k, R(-24, 24, -24, 24), 0, 'pr_floor', 0.45);
   for (const y of floors) {
     if (y) {
       for (const s of [-1, 1]) {
@@ -122,7 +122,10 @@ export function shell(k) {
                 [-9.9, 18],
               ];
         for (const [a, b] of spans) rail(k, 'z', s * 12, a, b, y);
-        rail(k, 'x', s < 0 ? -18 : 21.8, -12, 12, y);
+        if (y < 6 && s < 0) {
+          rail(k, 'x', -18, -12, -1, y);
+          rail(k, 'x', -18, 1, 11.9, y);
+        } else rail(k, 'x', s < 0 ? -18 : 21.8, -12, 12, y);
         if (s > 0) for (const side of [-1, 1]) rail(k, 'z', side * 12, 18.1, 21.8, y);
         box(k, s * 12, y - 0.075, 0, 0.13, 0.085, 36, 'container_graphite');
         for (const z of [-12, 0, 12])
@@ -130,10 +133,10 @@ export function shell(k) {
       }
     }
     for (const s of [-1, 1]) {
-      box(k, s * 24, y + 2.2, 0, 0.4, 4.4, 48, 'lab_bunker_concrete');
+      box(k, s * 24, y + 2.2, 0, 0.4, 4.4, 48, 'pr_wall');
       for (let z = -18; z <= 18; z += 6) {
-        box(k, s * 21, y + 2.2, z, 6, 4.4, 0.22, 'lab_bunker_concrete');
-        box(k, s * 18, y + 2.2, z, 0.42, 4.4, 0.42, 'container_graphite');
+        box(k, s * 21, y + 2.2, z, 6, 4.4, 0.22, 'pr_wall');
+        box(k, s * 18, y + 2.2, z, 0.42, 4.4, 0.42, ['pr_green', 'pr_ochre', 'pr_violet'][floors.indexOf(y)]);
         box(k, s * 17.76, y + 2.1, z, 0.06, 3.8, 0.12, 'hivis');
       }
       for (const z of cellZ) {
@@ -159,7 +162,7 @@ export function shell(k) {
           walkable: false,
         });
       }
-      box(k, s * 21, y + 4.47, 0, 6, 0.22, 36, 'lab_cleanroom_wall', overhead);
+      box(k, s * 21, y + 4.47, 0, 6, 0.22, 36, 'pr_ceiling', overhead);
       for (const z of cellZ) {
         box(k, s * 20.8, y + 4.25, z, 1.1, 0.09, 3.6, 'light_panel', overhead);
         box(k, s * 17.52, y + 4.2, z, 0.35, 0.08, 1.4, 'light_panel', overhead);
@@ -175,7 +178,7 @@ export function shell(k) {
       24,
       0,
       14.4,
-      'lab_bunker_concrete',
+      'pr_wall',
       [[-2, 2, 0, 3]],
       0.6,
     );
@@ -202,7 +205,7 @@ export function shell(k) {
   stairs(k, -1);
   stairs(k, 1);
   // Deep roof trusses, coffers and narrow strip lights above the void.
-  box(k, 0, 14.65, 0, 48, 0.5, 48, 'lab_bunker_concrete', overhead);
+  box(k, 0, 14.65, 0, 48, 0.5, 48, 'pr_ceiling', overhead);
   for (const z of [-18, -9, 0, 9, 18]) {
     box(k, 0, 14.05, z, 36, 0.65, 0.38, 'metal', overhead);
     for (const x of [-7, 7]) {

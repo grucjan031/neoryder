@@ -7,20 +7,9 @@ export function dress(k) {
   panel(k, 'pr_rules', 8, 2.4, -23.26, 3.6, 2.3);
   for (const [level, y] of floors.entries())
     for (const s of [-1, 1]) {
-      panel(
-        k,
-        'pr_levels',
-        s * 17.65,
-        y + 2.35,
-        20,
-        2.7,
-        1.8,
-        s < 0 ? 1 : -1,
-        level,
-      );
       for (const z of cellZ) {
         const alarm = level === 1 && s === 1 && z === -15;
-        k.light(s * 19.2, y + 3.89, z, '#dce8ff', alarm ? 38 : 62, 8, {
+        k.light(s * 19.2, y + 3.89, z, '#dce8ff', alarm ? 30 : 40, 8, {
           floorY:y, groundGlow:false,
           ...(alarm ? {flicker:{pattern:'pulse',strength:0.31,periodS:2.4}} : {}),
         });
@@ -30,10 +19,9 @@ export function dress(k) {
       }
     }
   for (const s of [-1,1]) {
-    panel(k,'pr_control',0,1.7,s*2.83,3.8,1.2,s>0 ? 0 : 2);
-    k.light(0,4.82,s*2,'#ffd397',32,8,{floorY:3.15,groundGlow:false});
+    k.light(0,8.3,s*3.9,'#ffd397',26,9,{floorY:4.8,groundGlow:false});
     for (const z of [-7.1,10.9]) {
-      k.light(s*7,14.18,z,'#dce8ff',95,27,{floorY:0,groundGlow:true,cone:true});
+      k.light(s*7,12.3,z,'#fff1d6',70,24,{floorY:0,groundGlow:false});
     }
     for (const z of [-13,-5,5,13]) k.decal('pr_floor_lane',s*4.05,0.008,z,1.2,4.6,s>0?0:Math.PI,'floor',0.92);
   }
@@ -42,7 +30,6 @@ export function dress(k) {
     box(k, x, 0.015, 0, 0.045, 0.02, 35, 'hivis', { walkable: false });
   for (let z = -20; z <= 20; z += 4)
     for (const s of [-1, 1]) {
-      box(k, s * 3, 0.012, z, 2, 0.02, 0.055, 'trim', { walkable: false });
       box(k, s * 15, 0.015, z, 1.1, 0.025, 0.32, 'steel_grating', {
         walkable: false,
       });

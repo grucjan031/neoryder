@@ -50,7 +50,7 @@ it('cele mają kolizyjne szkło na trzech poziomach, ściany drzwi są pełne', 
       room.blocks.some(
         (b) =>
           b.position.z === z &&
-          b.material === 'lab_bunker_concrete' &&
+          b.material === 'pr_wall' &&
           b.size.y > 3,
       ),
     ).toBe(true);
