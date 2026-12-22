@@ -1,0 +1,25 @@
+{
+  "prompts": {
+    "use": "Use",
+    "lever": "Pull the lever",
+    "dropLoad": "Drop the load",
+    "steam": "Open the steam valve",
+    "power": "Switch the power",
+    "lightsOff": "Kill the lights",
+    "lightsOn": "Turn on the lights",
+    "openDoor": "Open the door",
+    "closeDoor": "Close the door",
+    "openShutter": "Raise the shutter",
+    "closeShutter": "Lower the shutter",
+    "platform": "Start the platform",
+    "detonate": "Set off the charge",
+    "lasersOff": "Disable the lasers",
+    "jukebox": "Play the jukebox",
+    "jukeboxOff": "Stop the jukebox",
+    "search": "Search",
+    "read": "Read"
+  },
+  "messages": {
+    "supply": "Stash found"
+  }
+}

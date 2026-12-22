@@ -542,6 +542,10 @@ export class Boss implements Enemy {
     this.master = master;
   }
 
+  moveTo(feet: Vec3): void {
+    this.relocate(feet, this.current.yaw);
+  }
+
   /** Boss6: natychmiastowe przeniesienie (zamiana miejsc z połową). */
   relocate(position: Vec3, yaw: number): void {
     this.body?.teleport(position);

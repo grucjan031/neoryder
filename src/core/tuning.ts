@@ -1570,6 +1570,67 @@ export const tuning = {
     shakeIntensity: 0.1,
     shakeS: 1.6,
   },
+  /** Elementy interaktywne pokoju (docs/systems/mechanisms.md). */
+  mechanisms: {
+    /** Zasięg ręki i bryła celowania przełącznika. */
+    reachM: 2.6,
+    focusSizeM: 0.55,
+    focusPaddingM: 0.12,
+    /** Zapowiedź groźnego skutku i domyślne odnowienie. */
+    warnS: 0.9,
+    cooldownS: 12,
+    targetHealth: 20,
+    /** Drzwi i platformy: prędkość oraz luz, poniżej którego styk nie zatrzymuje ruchu. */
+    moveSpeedMps: 1.8,
+    moverSlackM: 0.12,
+    /** Spadający ładunek. */
+    dropDamage: 220,
+    dropMarginM: 1.2,
+    dropEdgeFraction: 0.35,
+    dropKnockback: 14,
+    dropShake: 0.35,
+    dropShakeS: 0.45,
+    ejectGapM: 0.15,
+    /** Obrażenia gracza od własnych mechanizmów względem wrogów. */
+    playerDamageFraction: 0.25,
+    blastRadiusM: 4.5,
+    blastDamage: 90,
+    blastMinFraction: 0.35,
+    blastKnockback: 13,
+    /** Zgaszone światła: tyle wrogowie w środku stoją zdezorientowani. */
+    darkStunS: 2.5,
+    zoneS: 5,
+    zoneTickS: 0.5,
+    zones: {
+      steam: { damage: 9, status: 'slowed', statusS: 1.2 },
+      electric: { damage: 10, status: 'overload', statusS: 2 },
+      fire: { damage: 8, status: 'burning', statusS: 2 },
+      frost: { damage: 4, status: 'slowed', statusS: 2.5 },
+    },
+    supplyHeal: 30,
+    supplyEnergy: 40,
+    /** Powtórzenie dźwięku z `loop` (szafa grająca). */
+    cueLoopS: 2.4,
+    /** Tylko wygląd: pule cząstek, emisja, gaszenie lamp. */
+    view: {
+      steamMax: 160,
+      steamOpacity: 0.16,
+      steamLifeS: 1.5,
+      sparkMax: 90,
+      sparkLifeS: 0.45,
+      flameMax: 90,
+      flameLifeS: 0.7,
+      dustMax: 24,
+      dustOpacity: 0.5,
+      dustLifeS: 1.4,
+      emitPerM2S: 4,
+      emitMaxPerS: 90,
+      impactPuffs: 14,
+      lightFadePerS: 5,
+      /** Własny blask płyt przełączników: elementy interaktywne są jasne także w cieniu. */
+      plateGlow: 0.07,
+    },
+  },
   /** Arena z falami (#16). Skład fal w src/data/waves/arena.json. */
   elevator: {
     elevatorSpeedMps: 2.5,

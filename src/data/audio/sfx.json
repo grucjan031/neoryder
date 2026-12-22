@@ -7147,9 +7147,831 @@
           }
         ]
       ]
+    },
+    "mech_lever": {
+      "volume": 0.55,
+      "pitch": [0.97, 1.04],
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "noise",
+            "durationS": 0.05,
+            "attackS": 0.005,
+            "gain": 0.7,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1500,
+              "freqEnd": 700
+            }
+          },
+          {
+            "wave": "triangle",
+            "freq": 240,
+            "freqEnd": 110,
+            "durationS": 0.09,
+            "attackS": 0.005,
+            "gain": 0.5
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.12,
+            "attackS": 0.005,
+            "gain": 0.6,
+            "filter": {
+              "type": "bandpass",
+              "freq": 900,
+              "freqEnd": 300
+            },
+            "delayS": 0.16
+          },
+          {
+            "wave": "sine",
+            "freq": 120,
+            "freqEnd": 60,
+            "durationS": 0.16,
+            "attackS": 0.005,
+            "gain": 0.7,
+            "delayS": 0.18
+          }
+        ]
+      ]
+    },
+    "mech_button": {
+      "volume": 0.45,
+      "pitch": [0.97, 1.04],
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "noise",
+            "durationS": 0.03,
+            "attackS": 0.005,
+            "gain": 0.6,
+            "filter": {
+              "type": "bandpass",
+              "freq": 2600,
+              "freqEnd": 1400
+            }
+          },
+          {
+            "wave": "square",
+            "freq": 880,
+            "durationS": 0.08,
+            "attackS": 0.005,
+            "gain": 0.18,
+            "delayS": 0.05,
+            "filter": {
+              "type": "lowpass",
+              "freq": 2400
+            }
+          },
+          {
+            "wave": "square",
+            "freq": 1175,
+            "durationS": 0.1,
+            "attackS": 0.005,
+            "gain": 0.16,
+            "delayS": 0.14,
+            "filter": {
+              "type": "lowpass",
+              "freq": 2600
+            }
+          }
+        ]
+      ]
+    },
+    "mech_valve": {
+      "volume": 0.5,
+      "pitch": [0.97, 1.04],
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "noise",
+            "durationS": 0.35,
+            "attackS": 0.05,
+            "gain": 0.35,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1900,
+              "freqEnd": 900,
+              "q": 4
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.35,
+            "attackS": 0.05,
+            "gain": 0.35,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1500,
+              "freqEnd": 800,
+              "q": 4
+            },
+            "delayS": 0.4
+          },
+          {
+            "wave": "triangle",
+            "freq": 300,
+            "freqEnd": 220,
+            "durationS": 0.6,
+            "attackS": 0.1,
+            "gain": 0.14
+          }
+        ]
+      ]
+    },
+    "mech_breaker": {
+      "volume": 0.6,
+      "pitch": [0.97, 1.04],
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "noise",
+            "durationS": 0.04,
+            "attackS": 0.005,
+            "gain": 0.8,
+            "filter": {
+              "type": "bandpass",
+              "freq": 2200,
+              "freqEnd": 900
+            }
+          },
+          {
+            "wave": "sine",
+            "freq": 90,
+            "freqEnd": 45,
+            "durationS": 0.3,
+            "attackS": 0.005,
+            "gain": 0.8,
+            "delayS": 0.02
+          },
+          {
+            "wave": "sawtooth",
+            "freq": 50,
+            "durationS": 0.5,
+            "attackS": 0.05,
+            "gain": 0.16,
+            "delayS": 0.08,
+            "filter": {
+              "type": "lowpass",
+              "freq": 400
+            }
+          }
+        ]
+      ]
+    },
+    "mech_warn": {
+      "volume": 0.5,
+      "pitch": [0.97, 1.04],
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "square",
+            "freq": 620,
+            "durationS": 0.14,
+            "attackS": 0.005,
+            "gain": 0.22,
+            "filter": {
+              "type": "lowpass",
+              "freq": 1800
+            }
+          },
+          {
+            "wave": "square",
+            "freq": 620,
+            "durationS": 0.14,
+            "attackS": 0.005,
+            "gain": 0.22,
+            "delayS": 0.24,
+            "filter": {
+              "type": "lowpass",
+              "freq": 1800
+            }
+          },
+          {
+            "wave": "square",
+            "freq": 620,
+            "durationS": 0.14,
+            "attackS": 0.005,
+            "gain": 0.22,
+            "delayS": 0.48,
+            "filter": {
+              "type": "lowpass",
+              "freq": 1800
+            }
+          }
+        ]
+      ]
+    },
+    "mech_move": {
+      "volume": 0.45,
+      "pitch": [0.97, 1.04],
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "sawtooth",
+            "freq": 58,
+            "freqEnd": 84,
+            "durationS": 1.1,
+            "attackS": 0.12,
+            "gain": 0.24,
+            "filter": {
+              "type": "lowpass",
+              "freq": 420
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 1.1,
+            "attackS": 0.12,
+            "gain": 0.3,
+            "filter": {
+              "type": "bandpass",
+              "freq": 520,
+              "freqEnd": 760,
+              "q": 1.4
+            }
+          }
+        ]
+      ]
+    },
+    "mech_stop": {
+      "volume": 0.5,
+      "pitch": [0.97, 1.04],
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "sine",
+            "freq": 95,
+            "freqEnd": 48,
+            "durationS": 0.2,
+            "attackS": 0.005,
+            "gain": 0.8
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.09,
+            "attackS": 0.005,
+            "gain": 0.5,
+            "filter": {
+              "type": "bandpass",
+              "freq": 700,
+              "freqEnd": 260
+            }
+          }
+        ]
+      ]
+    },
+    "mech_impact": {
+      "volume": 1,
+      "pitch": [0.97, 1.04],
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "sine",
+            "freq": 70,
+            "freqEnd": 28,
+            "durationS": 0.7,
+            "attackS": 0.003,
+            "gain": 1.4
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.55,
+            "attackS": 0.003,
+            "gain": 1.1,
+            "filter": {
+              "type": "lowpass",
+              "freq": 900,
+              "freqEnd": 120
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.4,
+            "attackS": 0.003,
+            "gain": 0.45,
+            "filter": {
+              "type": "bandpass",
+              "freq": 2400,
+              "freqEnd": 1000
+            },
+            "delayS": 0.05
+          },
+          {
+            "wave": "noise",
+            "durationS": 1.1,
+            "attackS": 0.05,
+            "gain": 0.4,
+            "filter": {
+              "type": "lowpass",
+              "freq": 420,
+              "freqEnd": 120
+            },
+            "delayS": 0.25
+          }
+        ]
+      ]
+    },
+    "mech_steam": {
+      "volume": 0.75,
+      "pitch": [0.97, 1.04],
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "noise",
+            "durationS": 2.6,
+            "attackS": 0.06,
+            "gain": 0.6,
+            "filter": {
+              "type": "highpass",
+              "freq": 2600,
+              "freqEnd": 1500
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 2.4,
+            "attackS": 0.1,
+            "gain": 0.35,
+            "filter": {
+              "type": "bandpass",
+              "freq": 700,
+              "freqEnd": 420
+            }
+          }
+        ]
+      ]
+    },
+    "mech_electric": {
+      "volume": 0.65,
+      "pitch": [0.97, 1.04],
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "sawtooth",
+            "freq": 100,
+            "durationS": 1.6,
+            "attackS": 0.01,
+            "gain": 0.3,
+            "filter": {
+              "type": "lowpass",
+              "freq": 1600
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.1,
+            "attackS": 0.005,
+            "gain": 0.6,
+            "filter": {
+              "type": "bandpass",
+              "freq": 4200,
+              "freqEnd": 2500
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.08,
+            "attackS": 0.005,
+            "gain": 0.5,
+            "filter": {
+              "type": "bandpass",
+              "freq": 3800,
+              "freqEnd": 2200
+            },
+            "delayS": 0.3
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.12,
+            "attackS": 0.005,
+            "gain": 0.5,
+            "filter": {
+              "type": "bandpass",
+              "freq": 4600,
+              "freqEnd": 2600
+            },
+            "delayS": 0.75
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.08,
+            "attackS": 0.005,
+            "gain": 0.45,
+            "filter": {
+              "type": "bandpass",
+              "freq": 3600,
+              "freqEnd": 2200
+            },
+            "delayS": 1.2
+          }
+        ]
+      ]
+    },
+    "mech_fire": {
+      "volume": 0.7,
+      "pitch": [0.97, 1.04],
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "noise",
+            "durationS": 1.6,
+            "attackS": 0.06,
+            "gain": 0.9,
+            "filter": {
+              "type": "lowpass",
+              "freq": 500,
+              "freqEnd": 220
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.5,
+            "attackS": 0.02,
+            "gain": 0.4,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1800,
+              "freqEnd": 700
+            }
+          }
+        ]
+      ]
+    },
+    "mech_frost": {
+      "volume": 0.6,
+      "pitch": [0.97, 1.04],
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "noise",
+            "durationS": 1.8,
+            "attackS": 0.05,
+            "gain": 0.5,
+            "filter": {
+              "type": "highpass",
+              "freq": 3800,
+              "freqEnd": 2200
+            }
+          },
+          {
+            "wave": "sine",
+            "freq": 1900,
+            "freqEnd": 1300,
+            "durationS": 0.7,
+            "attackS": 0.05,
+            "gain": 0.12,
+            "delayS": 0.1
+          }
+        ]
+      ]
+    },
+    "mech_lights": {
+      "volume": 0.55,
+      "pitch": [0.97, 1.04],
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "noise",
+            "durationS": 0.05,
+            "attackS": 0.005,
+            "gain": 0.8,
+            "filter": {
+              "type": "bandpass",
+              "freq": 1200,
+              "freqEnd": 500
+            }
+          },
+          {
+            "wave": "sine",
+            "freq": 220,
+            "freqEnd": 40,
+            "durationS": 0.7,
+            "attackS": 0.01,
+            "gain": 0.5,
+            "delayS": 0.03
+          }
+        ]
+      ]
+    },
+    "mech_jukebox": {
+      "volume": 0.5,
+      "pitch": [1, 1],
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "triangle",
+            "freq": 196,
+            "durationS": 0.26,
+            "attackS": 0.01,
+            "gain": 0.4
+          },
+          {
+            "wave": "triangle",
+            "freq": 233,
+            "durationS": 0.26,
+            "attackS": 0.01,
+            "gain": 0.4,
+            "delayS": 0.6
+          },
+          {
+            "wave": "triangle",
+            "freq": 262,
+            "durationS": 0.26,
+            "attackS": 0.01,
+            "gain": 0.4,
+            "delayS": 0.9
+          },
+          {
+            "wave": "triangle",
+            "freq": 233,
+            "durationS": 0.26,
+            "attackS": 0.01,
+            "gain": 0.4,
+            "delayS": 1.5
+          },
+          {
+            "wave": "triangle",
+            "freq": 196,
+            "durationS": 0.26,
+            "attackS": 0.01,
+            "gain": 0.4,
+            "delayS": 1.8
+          },
+          {
+            "wave": "sawtooth",
+            "freq": 98,
+            "durationS": 0.5,
+            "attackS": 0.02,
+            "gain": 0.2,
+            "filter": {
+              "type": "lowpass",
+              "freq": 500
+            }
+          },
+          {
+            "wave": "sawtooth",
+            "freq": 98,
+            "durationS": 0.5,
+            "attackS": 0.02,
+            "gain": 0.2,
+            "delayS": 0.6,
+            "filter": {
+              "type": "lowpass",
+              "freq": 500
+            }
+          },
+          {
+            "wave": "sawtooth",
+            "freq": 87,
+            "durationS": 0.5,
+            "attackS": 0.02,
+            "gain": 0.2,
+            "delayS": 1.2,
+            "filter": {
+              "type": "lowpass",
+              "freq": 500
+            }
+          },
+          {
+            "wave": "sawtooth",
+            "freq": 73,
+            "durationS": 0.5,
+            "attackS": 0.02,
+            "gain": 0.2,
+            "delayS": 1.8,
+            "filter": {
+              "type": "lowpass",
+              "freq": 500
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.05,
+            "attackS": 0.002,
+            "gain": 0.2,
+            "filter": {
+              "type": "highpass",
+              "freq": 6000
+            },
+            "delayS": 0.3
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.05,
+            "attackS": 0.002,
+            "gain": 0.2,
+            "filter": {
+              "type": "highpass",
+              "freq": 6000
+            },
+            "delayS": 0.9
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.05,
+            "attackS": 0.002,
+            "gain": 0.2,
+            "filter": {
+              "type": "highpass",
+              "freq": 6000
+            },
+            "delayS": 1.5
+          }
+        ]
+      ]
+    },
+    "mech_supply": {
+      "volume": 0.5,
+      "pitch": [0.97, 1.04],
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "triangle",
+            "freq": 660,
+            "durationS": 0.14,
+            "attackS": 0.005,
+            "gain": 0.4
+          },
+          {
+            "wave": "triangle",
+            "freq": 880,
+            "durationS": 0.16,
+            "attackS": 0.005,
+            "gain": 0.4,
+            "delayS": 0.1
+          },
+          {
+            "wave": "triangle",
+            "freq": 1320,
+            "durationS": 0.28,
+            "attackS": 0.005,
+            "gain": 0.34,
+            "delayS": 0.2
+          }
+        ]
+      ]
+    },
+    "mech_bell": {
+      "volume": 0.6,
+      "pitch": [0.97, 1.04],
+      "spatial": true,
+      "variants": [
+        [
+          {
+            "wave": "sine",
+            "freq": 784,
+            "durationS": 1.4,
+            "attackS": 0.005,
+            "gain": 0.6
+          },
+          {
+            "wave": "sine",
+            "freq": 1570,
+            "durationS": 0.9,
+            "attackS": 0.005,
+            "gain": 0.25
+          },
+          {
+            "wave": "sine",
+            "freq": 2360,
+            "durationS": 0.5,
+            "attackS": 0.005,
+            "gain": 0.12
+          }
+        ]
+      ]
     }
   },
   "rules": [
+    {
+      "event": "mechanism_cue",
+      "when": {
+        "cue": "lever"
+      },
+      "sound": "mech_lever"
+    },
+    {
+      "event": "mechanism_cue",
+      "when": {
+        "cue": "button"
+      },
+      "sound": "mech_button"
+    },
+    {
+      "event": "mechanism_cue",
+      "when": {
+        "cue": "valve"
+      },
+      "sound": "mech_valve"
+    },
+    {
+      "event": "mechanism_cue",
+      "when": {
+        "cue": "breaker"
+      },
+      "sound": "mech_breaker"
+    },
+    {
+      "event": "mechanism_cue",
+      "when": {
+        "cue": "warn"
+      },
+      "sound": "mech_warn"
+    },
+    {
+      "event": "mechanism_cue",
+      "when": {
+        "cue": "move"
+      },
+      "sound": "mech_move"
+    },
+    {
+      "event": "mechanism_cue",
+      "when": {
+        "cue": "stop"
+      },
+      "sound": "mech_stop"
+    },
+    {
+      "event": "mechanism_cue",
+      "when": {
+        "cue": "impact"
+      },
+      "sound": "mech_impact"
+    },
+    {
+      "event": "mechanism_cue",
+      "when": {
+        "cue": "steam"
+      },
+      "sound": "mech_steam"
+    },
+    {
+      "event": "mechanism_cue",
+      "when": {
+        "cue": "electric"
+      },
+      "sound": "mech_electric"
+    },
+    {
+      "event": "mechanism_cue",
+      "when": {
+        "cue": "fire"
+      },
+      "sound": "mech_fire"
+    },
+    {
+      "event": "mechanism_cue",
+      "when": {
+        "cue": "frost"
+      },
+      "sound": "mech_frost"
+    },
+    {
+      "event": "mechanism_cue",
+      "when": {
+        "cue": "lights"
+      },
+      "sound": "mech_lights"
+    },
+    {
+      "event": "mechanism_cue",
+      "when": {
+        "cue": "jukebox"
+      },
+      "sound": "mech_jukebox"
+    },
+    {
+      "event": "mechanism_cue",
+      "when": {
+        "cue": "supply"
+      },
+      "sound": "mech_supply"
+    },
+    {
+      "event": "mechanism_cue",
+      "when": {
+        "cue": "bell"
+      },
+      "sound": "mech_bell"
+    },
     {
       "event": "metroApproaching",
       "sound": "metroApproach"

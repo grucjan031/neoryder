@@ -51,6 +51,15 @@ export interface GameEvents {
   metroDeparted: { id: string; point: Vec3 };
   /** Gracz został w wagonie przy zamykaniu drzwi i wrócił na peron. */
   metroEjected: { id: string };
+  /** Mechanizm pokoju (`src/world/mechanisms.ts`): użycie, dźwięk etapu i krótka wiadomość HUD. */
+  mechanism_used: { id: string; by: EntityId | null };
+  mechanism_cue: {
+    id: string;
+    cue: import('../world/mechanismSchema').MechanismCue;
+    point: Vec3;
+  };
+  /** `text`: klucz `messages` w `src/data/ui/mechanisms.pl.json`. */
+  mechanism_message: { text: string };
   'input:deviceChanged': InputDevice;
   /** Zmiana właściciela punktu (także na neutralnego); `owners` to migawka wszystkich punktów po zmianie. */
   conquest_captured: {

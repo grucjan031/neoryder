@@ -454,5 +454,47 @@
     "priority": 3,
     "durationMs": 1800,
     "direction": true
+  },
+  "mech_impact": {
+    "text": "Ładunek uderza o ziemię",
+    "priority": 4,
+    "durationMs": 1800,
+    "direction": true
+  },
+  "mech_steam": {
+    "text": "Syk pary",
+    "priority": 3,
+    "durationMs": 1800,
+    "direction": true
+  },
+  "mech_electric": {
+    "text": "Trzask prądu",
+    "priority": 3,
+    "durationMs": 1800,
+    "direction": true
+  },
+  "mech_warn": {
+    "text": "Sygnał ostrzegawczy",
+    "priority": 3,
+    "durationMs": 1800,
+    "direction": true
+  },
+  "mech_move": {
+    "text": "Praca mechanizmu",
+    "priority": 1,
+    "durationMs": 1800,
+    "direction": true
+  },
+  "mech_jukebox": {
+    "text": "Gra szafa grająca",
+    "priority": 1,
+    "durationMs": 1800,
+    "direction": true
+  },
+  "mech_lights": {
+    "text": "Przełączenie świateł",
+    "priority": 2,
+    "durationMs": 1800,
+    "direction": true
   }
 }

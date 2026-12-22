@@ -10,6 +10,7 @@ import {
   type ThreatTelegraph,
 } from './threatIndicator';
 import text from '../data/ui/hud.pl.json';
+import mechanismText from '../data/ui/mechanisms.pl.json';
 import { districtName } from './districtName';
 import { powerDefinitions } from '../combat/powers/registry';
 import {
@@ -270,18 +271,26 @@ export class Hud {
     text.execute,
   );
 
-  private panelAction?: keyof typeof text.elevator | 'hack';
+  private panelLabel?: string;
   setExecuteHint(
     ready: boolean,
-    panel?: keyof typeof text.elevator | 'hack',
+    panel?: keyof typeof text.elevator | 'hack' | { mechanism: string },
   ): void {
-    if (panel !== this.panelAction) {
-      this.panelAction = panel;
+    const label =
+      panel === undefined
+        ? undefined
+        : typeof panel === 'object'
+          ? mechanismText.prompts[
+              panel.mechanism as keyof typeof mechanismText.prompts
+            ]
+          : panel === 'hack'
+            ? text.hack
+            : text.elevator[panel];
+    if (label !== this.panelLabel) {
+      this.panelLabel = label;
       setInputHint(
         this.executeHint,
-        panel
-          ? `[{power2}] ${panel === 'hack' ? text.hack : text.elevator[panel]}`
-          : text.execute,
+        label ? `[{power2}] ${label}` : text.execute,
       );
     }
     this.executeHint.hidden = !ready && !panel;
@@ -673,6 +682,15 @@ export class Hud {
       }),
       bus.on('metroEjected', () => {
         setText(this.toast.node, text.metroEjected);
+        this.toast.show();
+      }),
+      bus.on('mechanism_message', (event) => {
+        setText(
+          this.toast.node,
+          mechanismText.messages[
+            event.text as keyof typeof mechanismText.messages
+          ],
+        );
         this.toast.show();
       }),
       bus.on('blade_thrown', ({ owner }) => {
