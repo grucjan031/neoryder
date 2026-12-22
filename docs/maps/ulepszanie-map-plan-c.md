@@ -13,8 +13,8 @@ Oceny „przed” po obejrzeniu wszystkich arkuszy obchodu (cztery kierunki z 6�
 | run20 | duże puste pokoje, szare kratki na ścianach, graffiti na oknach, dwa pokoje bez tras wrogów             | 442 → 0   | 7,0   | 8,6 | pianino nad dziurą (dwie dźwignie), kuchenka z butlą, bezpieczniki piętra, skrzynia zabawek       | etap 2 gotowy |
 | run17 | świetny rdzeń i oko na podłodze; puste ściany w galerii dolnej, wąskie szczeliny za schodami            | 252 → 0   | 7,5   | 8,8 | wyładowanie rdzenia, mróz w serwerowni, lasery Depozytu 0, regał skrytki, światła archiwum        | etap 2 gotowy |
 | run21 | mieszkania dobre; końce korytarza gołe, mało neonu                                                      | 1 → 1     | 7,5   | 8,6 | kuchenka z butlą, para, bezpieczniki, podłoga w 74, lodówka                                       | etap 2 gotowy |
-| run22 | hala dobra; tło szare, powtarzalny pas ostrzegawczy, suwnica tylko jako dekoracja                       | 17 → 9    | 7,8   |     |                                                                                                   | do zrobienia  |
-| run26 | centrum dowodzenia mocne; ostre białe plamy odbić na ścianach, puste ściany działowe                    | 181 → 13  | 7,8   |     |                                                                                                   | do zrobienia  |
+| run22 | hala dobra; tło szare, powtarzalny pas ostrzegawczy, suwnica tylko jako dekoracja | 17 → 9 | 7,8 | 8,6 | zrzut kontenera, światła hali, para, wyładowanie ISKRA, skrzynia z zapasem | etap 2 gotowy |
+| run26 | centrum dowodzenia mocne; ostre białe plamy odbić na ścianach, puste ściany działowe | 181 → 8 | 7,8 | 8,7 | zgaszenie sali, holostół, halon w serwerowni, lasery archiwum, teczka ISKRA | etap 2 gotowy |
 | run19 | kopuła i drzewo znakomite; ciemne płyty w śluzach                                                       | 119 → 37  | 8,3   |     |                                                                                                   | do zrobienia  |
 | run27 | gęsta i klimatyczna; pojedyncze puste ściany                                                            | 83 → 12   | 8,5   |     |                                                                                                   | do zrobienia  |
 | boss5 | szczyt we mgle piękny; pudło drzwi na zboczu                                                            | –         | 8,0   |     | –                                                                                                 | do zrobienia  |
@@ -68,6 +68,22 @@ Nieruszone: sterowanie mechanizmami przez wrogów (wrogowie ich nie używają).
 - Kuchenka z butlą przy wyjściu, zawór ogrzewania w korytarzu, bezpieczniki piętra, przeciążona podłoga w 74, lodówka z zapasami.
 - Ocena: bezsensy 1,8; detal 1,7; nastrój 1,8; czytelność 1,6; charakter 1,7.
 - Do 9 brakuje: dostępnego piątego mieszkania albo widoku przez balkon, bo mapa jest najmniejsza z całej puli.
+
+### run22: 7,8 → 8,6
+
+- Okładziny i neon pod stropem w ośmiu pomieszczeniach zamiast powtarzanego betonu w pasy.
+- Trzy wielkie murale frachtu w hali i na placu, fioletowe i bursztynowe linie pod dachem.
+- Mechanizmy: zrzut kontenera z suwnicy (`crane-drop`), wyłącznik świateł hali, zawór pary w technicznym, wyładowanie skrzyni ISKRA, zapas w skrzyni „TOP SECRET”.
+- Drzwi startu i wyjścia bez szpar (`openingPad: 0`).
+- Znane: probe wskazuje 9 punktów bez nawigacji wrogów, w wąskich miejscach za meblami i kontenerami. Zostawione.
+
+### run26: 7,8 → 8,7
+
+- Każde pomieszczenie ma własną okładzinę i neon; wcześniej wszystkie ściany były szare i miały białe plamy światła.
+- Plamy: `cmd_wall_black` ma roughness 0,88 (wspólny z run22 i run24), a punkty światła zeszły 1,15 m pod strop. Skutek uboczny: 72 zgłoszenia `lampWithoutFixture` poziomu info, bo oprawa jest dalej niż 0,6 m.
+- Światła pokoi bocznych działają tylko na swojej kondygnacji (`visibleFrom` y0/y1).
+- Główny ekran sali dowodzenia: panorama miasta `run26_wall_city`.
+- Mechanizmy: zgaszenie sali dowodzenia, przeciążenie holostołu, gaszenie halonem w serwerowni (strefa mrozu), lasery w wejściu do archiwum z wyłącznikiem, teczka ISKRA z zapasem.
 
 ## Poprawki wspólne znalezione przy mapach
 

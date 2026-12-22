@@ -44,3 +44,11 @@ Operatorzy (sala dowodzenia, monitoring, komunikacja, pokój operatorów), ofice
 
 ## Testy i zrzuty
 `tests/unit/run26Navigation.test.ts`: osiągalność spawnów, wyjścia, kryjówek i pomieszczeń obu poziomów, schodów i podestów, liczba NPC, pusty audyt geometrii. Zrzuty: `node tools/screens/run26Shots.mjs [katalog]`.
+
+## Przebudowa, grudzień 2026
+
+- Każde pomieszczenie ma własną okładzinę i neon; wcześniej wszystkie ściany były szare i miały białe plamy światła.
+- Plamy: `cmd_wall_black` ma roughness 0,88 (wspólny z run22 i run24), a punkty światła zeszły 1,15 m pod strop. Skutek uboczny: 72 zgłoszenia `lampWithoutFixture` poziomu info, bo oprawa jest dalej niż 0,6 m.
+- Światła pokoi bocznych działają tylko na swojej kondygnacji (`visibleFrom` y0/y1).
+- Główny ekran sali dowodzenia: panorama miasta `run26_wall_city`.
+- Mechanizmy: zgaszenie sali dowodzenia, przeciążenie holostołu, gaszenie halonem w serwerowni (strefa mrozu), lasery w wejściu do archiwum z wyłącznikiem, teczka ISKRA z zapasem.
