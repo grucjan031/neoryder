@@ -1617,10 +1617,10 @@ export const tuning = {
     cueLoopS: 2.4,
     /** Tylko wygląd: pule cząstek, emisja, gaszenie lamp. */
     view: {
-      steamMax: 160,
-      steamOpacity: 0.16,
+      steamMax: 320,
+      steamOpacity: 0.22,
       steamLifeS: 1.5,
-      sparkMax: 90,
+      sparkMax: 140,
       sparkLifeS: 0.45,
       flameMax: 90,
       flameLifeS: 0.7,
@@ -1628,7 +1628,15 @@ export const tuning = {
       dustOpacity: 0.5,
       dustLifeS: 1.4,
       emitPerM2S: 4,
-      emitMaxPerS: 90,
+      emitMaxPerS: 190,
+      vapourScale: 1.35,
+      /** Łuki wyładowania w strefie prądu. */
+      arcPerM2: 0.12,
+      arcMax: 26,
+      arcPeriodS: 0.08,
+      arcLengthM: 2.6,
+      arcRiseM: 1.1,
+      arcWidthM: 0.028,
       impactPuffs: 14,
       lightFadePerS: 5,
       /** Własny blask płyt przełączników: elementy interaktywne są jasne także w cieniu. */

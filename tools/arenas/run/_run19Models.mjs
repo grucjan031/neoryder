@@ -695,6 +695,42 @@ function dome() {
   const edges = new Map();
   const nodes = new Map();
   const key = (v) => v.map((c) => Math.round(c * 20)).join();
+  // Śluza przecina kopułę: szkło ma otwór na przejście, pręty kończą się na jej obudowie.
+  const mid = (a, b) => a.map((x, i) => (x + b[i]) / 2);
+  const inGate = (v) =>
+    Math.abs(v[0]) < GATE.halfWidth - 0.1 && v[1] < GATE.height - 0.1;
+  const inPassage = (t) =>
+    Math.max(...t.map((v) => v[2])) * Math.min(...t.map((v) => v[2])) > 0 &&
+    Math.min(...t.map((v) => Math.abs(v[2]))) > GATE.z - 1 &&
+    Math.min(...t.map((v) => v[0])) < 2.2 &&
+    Math.max(...t.map((v) => v[0])) > -2.2 &&
+    Math.min(...t.map((v) => v[1])) < 3.4;
+  const glass = (a, b, c, level) => {
+    if (!inPassage([a, b, c])) return m.tri('glass_clear', a, b, c, false);
+    if (level === 0) return;
+    const [ab, bc, ca] = [mid(a, b), mid(b, c), mid(c, a)];
+    for (const t of [
+      [a, ab, ca],
+      [ab, b, bc],
+      [ca, bc, c],
+      [ab, bc, ca],
+    ])
+      glass(...t, level - 1);
+  };
+  const clip = (a, b) => {
+    if (Math.abs(a[2]) < GATE.z - 1 && Math.abs(b[2]) < GATE.z - 1)
+      return [a, b];
+    if (inGate(a) && inGate(b)) return undefined;
+    if (inGate(b)) return clip(b, a);
+    if (!inGate(a)) return [a, b];
+    let [inside, outside] = [a, b];
+    for (let i = 0; i < 12; i++) {
+      const c = mid(inside, outside);
+      if (inGate(c)) inside = c;
+      else outside = c;
+    }
+    return [inside, b];
+  };
   for (let i = 0; i < p.count; i += 3) {
     const t = [0, 1, 2].map((j) => [
       p.getX(i + j),
@@ -719,7 +755,7 @@ function dome() {
           (x - c[a]) * f -
           ((a === 1 ? c[1] - centerY : c[a]) / radius) * o,
       );
-    m.tri('glass_clear', t[0], t[2], t[1], false);
+    glass(t[0], t[2], t[1], 4);
     if (lamp)
       m.tri(
         'light_panel',
@@ -742,7 +778,10 @@ function dome() {
     a[0] * b[1] - a[1] * b[0],
   ];
   const norm = (a) => a.map((x) => x / Math.hypot(...a));
-  for (const [a, b] of edges.values()) {
+  for (const edge of edges.values()) {
+    const cut = clip(...edge);
+    if (!cut) continue;
+    const [a, b] = cut;
     const along = norm(sub(b, a));
     const out = norm([
       (a[0] + b[0]) / 2,
@@ -763,7 +802,7 @@ function dome() {
   }
   m.into(k);
   for (const v of nodes.values())
-    if (v[1] > 0.3)
+    if (v[1] > 0.3 && !(Math.abs(v[2]) > GATE.z - 1 && inGate(v)))
       k.add(FRAME, new IcosahedronGeometry(0.3, 1), {
         x: v[0],
         y: v[1],
@@ -1016,11 +1055,23 @@ function gate() {
     k.span(FRAME, ...x(7.5, 7.65), 0.75, 4.75, 0, 0.16);
     k.span(FRAME, ...x(3.3, 7.5), 0.75, 0.9, 0, 0.4);
     k.span(FRAME, ...x(3.3, 7.5), 4.6, 4.75, 0, 0.16);
-    k.span('light_panel', ...x(2.17, 2.2), 2.5, 2.62, -3.9, -0.3);
+    // Wnętrze tunelu: ciemna lamperia, wręgi i dysze odkażania zamiast gładkiej białej płyty.
+    k.span(FRAME, ...x(2.14, 2.2), 0, 1.05, -4.1, 0);
+    k.span('neon_green', ...x(2.12, 2.16), 1.05, 1.1, -4.05, -0.05);
+    k.span(FRAME, ...x(2.15, 2.2), 2.32, 2.44, -4.1, 0);
+    k.span('light_panel', ...x(2.16, 2.2), 2.5, 2.58, -3.9, -0.3);
+    for (const z of [-4.05, -2.75, -1.45, -0.15]) {
+      k.span(FRAME, ...x(2.08, 2.2), 0, 3.4, z - 0.05, z + 0.05);
+      k.cyl(WHITE, s * 2.06, 2.38, z, 0.05, 0.1, { rz: Q }, 10);
+    }
   }
   k.span(WHITE, -2.2, 2.2, 3.4, H, -D, 0);
   k.span(FRAME, -2, 2, 3, 3.4, -D, -4.1);
   k.span(FRAME, -2.2, 2.2, 3.4, 3.82, 0, 0.14);
+  for (const z of [-4.05, -2.75, -1.45, -0.15])
+    k.span(FRAME, -2.2, 2.2, 3.3, 3.4, z - 0.05, z + 0.05);
+  k.span(FRAME, -0.5, 0.5, 3.36, 3.4, -4, -0.1);
+  k.span('light_panel', -0.12, 0.12, 3.33, 3.36, -3.8, -0.3);
   k.span(FRAME, -W - 0.15, W + 0.15, H, H + 0.22, -D, 0.25);
   k.span('neon_green', -W + 0.5, W - 0.5, H + 0.06, H + 0.14, 0.25, 0.28);
   return k.finish();
@@ -1101,6 +1152,88 @@ function pod() {
   return m.into(k).finish();
 }
 
+/** Wisząca wyspa ogrodu 3 m: misa z paprociami i pnączami; bryła 3 × 2 × 3 m. */
+function hangingGarden() {
+  const k = kit();
+  k.cyl(WHITE, 0, -0.35, 0, 1.45, 0.5, {}, 28, 1.05);
+  k.cyl(FRAME, 0, -0.78, 0, 1.05, 0.36, {}, 24, 0.5);
+  k.cyl('neon_green', 0, -0.62, 0, 1.08, 0.06, {}, 28);
+  k.add(FRAME, new TorusGeometry(1.45, 0.07, 8, 32), { y: -0.1, rx: Q });
+  k.cyl('bio_moss', 0, -0.08, 0, 1.4, 0.1, {}, 24);
+  k.cyl(FRAME, 0, 0.95, 0, 0.16, 0.1, {}, 12);
+  const m = mesh();
+  for (let i = 0; i < 3; i++) {
+    const a = (i * TAU) / 3;
+    const [x, z] = [Math.cos(a) * 1.4, Math.sin(a) * 1.4];
+    const [sx, sz] = [-Math.sin(a) * 0.03, Math.cos(a) * 0.03];
+    m.quad(
+      FRAME,
+      [x - sx, -0.08, z - sz],
+      [x + sx, -0.08, z + sz],
+      [sx, 0.95, sz],
+      [-sx, 0.95, -sz],
+    );
+  }
+  for (let i = 0; i < 26; i++) {
+    const a = i * 2.39996,
+      r = 0.2 + (i / 26) * 1.0;
+    blade(
+      m,
+      [LEAF, LIME, BLUE][i % 3],
+      frame(a, Math.sin(a) * r, -0.05, Math.cos(a) * r),
+      0.8,
+      0.13,
+      { rise: 1.3, droop: 1.1 },
+    );
+  }
+  // Pnącza przewieszone przez krawędź.
+  for (let i = 0; i < 16; i++) {
+    const a = (i / 16) * TAU + 0.2;
+    const at = frame(a, Math.sin(a) * 1.4, -0.05, Math.cos(a) * 1.4);
+    blade(
+      m,
+      i % 2 ? LIME : LEAF,
+      (u, v, h) => at(u * 0.22, v, -u * (0.9 + hash(i) * 0.5) + h * 0.05),
+      0.75,
+      0.1,
+      { rise: 0.4, droop: 0.4 },
+    );
+  }
+  m.into(k);
+  for (let i = 0; i < 6; i++)
+    k.add(
+      i % 2 ? 'bio_petal' : 'bio_petal_gold',
+      new IcosahedronGeometry(0.09, 0),
+      {
+        x: Math.cos(i * 1.05) * 0.8,
+        y: 0.35 + hash(i) * 0.3,
+        z: Math.sin(i * 1.05) * 0.8,
+      },
+    );
+  const root = k.finish();
+  // Część ruchoma mechanizmu stoi na y = 0.
+  root.traverse((o) => o.geometry?.translate(0, 0.96, 0));
+  return root;
+}
+
+/** Szafka techniczna ogrodu 1,2 × 1,55 × 0,5 m z rurami; panel na +Z w płaszczyźnie z = 0,25. */
+function pumpBox() {
+  const k = kit();
+  k.span(FRAME, -0.6, 0.6, 0, 0.14, -0.25, 0.25);
+  k.span(WHITE, -0.56, 0.56, 0.14, 1.5, -0.22, 0.22);
+  k.span(FRAME, -0.6, 0.6, 1.5, 1.56, -0.25, 0.25);
+  k.span(FRAME, -0.34, 0.34, 0.75, 1.42, 0.22, 0.25);
+  k.span('neon_amber', -0.5, 0.5, 0.62, 0.66, 0.22, 0.235);
+  for (let i = 0; i < 4; i++)
+    k.span(FRAME, -0.46, 0.46, 0.22 + i * 0.09, 0.26 + i * 0.09, 0.22, 0.235);
+  for (const s of [-1, 1]) {
+    k.cyl('bio_stone', s * 0.72, 0.55, -0.05, 0.07, 1.1, {}, 12);
+    k.cyl('bio_stone', s * 0.62, 1.1, -0.05, 0.07, 0.24, { rz: Q }, 12);
+    k.cyl(FRAME, s * 0.72, 0.5, -0.05, 0.11, 0.06, {}, 12);
+  }
+  return k.finish();
+}
+
 /** Grzyby świecące w runie. */
 function mushrooms() {
   const k = kit();
@@ -1149,6 +1282,8 @@ export const MODELS = {
   bio_totem: totem,
   bio_pod: pod,
   bio_mushrooms: mushrooms,
+  bio_hanging_garden: hangingGarden,
+  bio_pump: pumpBox,
 };
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)

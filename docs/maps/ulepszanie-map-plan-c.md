@@ -15,10 +15,12 @@ Oceny „przed” po obejrzeniu wszystkich arkuszy obchodu (cztery kierunki z 6�
 | run21 | mieszkania dobre; końce korytarza gołe, mało neonu                                                      | 1 → 1     | 7,5   | 8,6 | kuchenka z butlą, para, bezpieczniki, podłoga w 74, lodówka                                       | etap 2 gotowy |
 | run22 | hala dobra; tło szare, powtarzalny pas ostrzegawczy, suwnica tylko jako dekoracja | 17 → 9 | 7,8 | 8,6 | zrzut kontenera, światła hali, para, wyładowanie ISKRA, skrzynia z zapasem | etap 2 gotowy |
 | run26 | centrum dowodzenia mocne; ostre białe plamy odbić na ścianach, puste ściany działowe | 181 → 8 | 7,8 | 8,7 | zgaszenie sali, holostół, halon w serwerowni, lasery archiwum, teczka ISKRA | etap 2 gotowy |
-| run19 | kopuła i drzewo znakomite; ciemne płyty w śluzach                                                       | 119 → 37  | 8,3   |     |                                                                                                   | do zrobienia  |
+| run19 | kopuła i drzewo znakomite; ciemne płyty w śluzach | 119 → 35 (przy cokole) | 8,3 | 9,0 | jezioro pod prądem, mgła chłodząca, tryb nocny, wisząca wyspa ogrodu | etap 2 gotowy |
 | run27 | gęsta i klimatyczna; pojedyncze puste ściany                                                            | 83 → 12   | 8,5   |     |                                                                                                   | do zrobienia  |
 | boss5 | szczyt we mgle piękny; pudło drzwi na zboczu                                                            | –         | 8,0   |     | –                                                                                                 | do zrobienia  |
 | boss6 | jaskinia dobra; środek areny ciemny, plamy przepaleń na ścianach                                        | –         | 8,0   |     |                                                                                                   | do zrobienia  |
+
+**Następny krok:** run27 lekko (dzwon ech_bell, gobelin run27_tapestry_echo), potem boss5, boss6 i przebieg walk z bossami.
 
 ## Stan bazy elementów interaktywnych
 
@@ -84,6 +86,15 @@ Nieruszone: sterowanie mechanizmami przez wrogów (wrogowie ich nie używają).
 - Światła pokoi bocznych działają tylko na swojej kondygnacji (`visibleFrom` y0/y1).
 - Główny ekran sali dowodzenia: panorama miasta `run26_wall_city`.
 - Mechanizmy: zgaszenie sali dowodzenia, przeciążenie holostołu, gaszenie halonem w serwerowni (strefa mrozu), lasery w wejściu do archiwum z wyłącznikiem, teczka ISKRA z zapasem.
+
+### run19: 8,3 → 9,0
+
+- Błąd: żebra i szkło kopuły przechodziły przez środek obu śluz; teraz kończą się na obudowie śluzy.
+- Śluzy: zamiast wypalonej białej płyty wręgi, ciemna lamperia, dysze odkażania, akta projektu Eden i ostrzeżenia.
+- Tablice miały puste rewersy widoczne z wejścia; dwa terraria stały w lampach wzrostowych.
+- Mechanizmy: jezioro pod prądem (dwie szafki), mgła chłodząca nad zachodnim kręgiem, tryb nocny, wisząca wyspa ogrodu do zrzucenia.
+- Ocena: bezsensy 1,9; detal 1,8; nastrój 1,9; czytelność 1,6; charakter 1,8.
+- Do poprawy: przy samym cokole (r ≈ 31,2 m) jest 35 punktów, do których wróg nie dochodzi środkiem ciała, tylko na wyciągnięcie ręki.
 
 ## Poprawki wspólne znalezione przy mapach
 
