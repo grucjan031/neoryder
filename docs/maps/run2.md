@@ -756,3 +756,10 @@ rysowania, np. 1070 przy `(-12, 0, -20)`. Jest to estymacja narzędzia
 podczas sterowania FPP, sortowanie szkła i rzeczywisty budżet renderu
 wymagają odbioru w `?scene=map-walk&map=run2`. Chromium zwrócił
 `browserType.launch: spawn EPERM` po uruchomieniu Vite z loaderem runner.
+
+## Przebudowa, grudzień 2026
+
+Generator `_run2Nova.mjs`: rzeźba „Nova” (`mall_nova_star`) zrzucana jedną z dwóch dźwigni (L1 wschód, L2 zachód),
+wyłącznik światła galerii na L1, roleta sklepu Kurogane z zapasami, murale `run2_mural_*` i kolor każdej kondygnacji.
+Świadomy wyjątek map:qa: listwa skrzyni zapasów (21,8; 1,27; 8,4) leży poza obrysem podłogi, bo sklep jest zamknięty do czasu
+podniesienia rolety.
