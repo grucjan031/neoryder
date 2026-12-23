@@ -37,7 +37,7 @@ Postacie i punkty: mieszkaniec run21, trzej pracownicy run22, badacz run25 i dwa
 `map:qa` 0 błędów na 14 mapach. Bez uwag powyżej 0,66 m dla ciała i 0,3 m dla kul: run21, run22, run26, run27. Zostaje:
 
 - run14 `pr_tower` i run18 `wh_walker`, `brk_apc`, `brk_arming_gantry`, run24 `run24_cage`, `run24_stair`: uproszczony kształt pocisków (`src/world/decorShapes.json`) różni się od siatki o 0,1–0,4 m, a na `brk_apc` audyt podał raz 1,44 m (2 trafienia).
-- Miejsca niedostępne dla nawigacji wrogów: run20 (9, −10) i (17, −7) na piętrze 7,2 m, run24 (29, −4,5), run23 (−12, 1) — po kilka komórek 0,5 m.
+- Miejsca niedostępne dla nawigacji wrogów: run20 (9, −10) i (17, −7) na piętrze 7,2 m, run24 (29, −4,5) — po kilka komórek 0,5 m.
 
 ## Świadome wyjątki
 
