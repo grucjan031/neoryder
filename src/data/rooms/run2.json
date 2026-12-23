@@ -32408,9 +32408,8 @@
       "walkable": false
     },
     {
-      "instance": true,
+      "bullets": false,
       "material": "metal",
-      "model": "mall_fountain",
       "position": {
         "x": 0,
         "y": 1.9,
@@ -32420,7 +32419,9 @@
         "x": 2,
         "y": 3.8,
         "z": 2
-      }
+      },
+      "visible": false,
+      "walkable": false
     },
     {
       "bullets": false,
@@ -49381,6 +49382,15 @@
         "x": 15.85,
         "y": 15.15,
         "z": 23.3
+      },
+      "yaw": 0
+    },
+    {
+      "model": "mall_fountain",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
       },
       "yaw": 0
     },

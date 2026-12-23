@@ -23,58 +23,82 @@ const escalatorEnds = [
   { id: 'ESC-4 górny', x: 4.8, y: L2, aisle: -4.8, ramp: -8.6, rise: -0.5 },
 ];
 
-it.each(escalatorEnds)('run2: $id łączy się bezpośrednio z pasażem/mostkiem', (end) => {
-  const aisle = { x: end.x, y: end.y, z: end.aisle };
-  const ramp = { x: end.x, y: end.y + end.rise, z: end.ramp };
-  for (const [from, to] of [[aisle, ramp], [ramp, aisle]] as const) {
-    const path = surfaceNav.path(from, to);
-    expect(path.length).toBeGreaterThan(2);
-    const arrived = path.at(-2)!;
-    expect(Math.abs(arrived.y - to.y)).toBeLessThan(0.3);
-    expect(Math.hypot(arrived.x - to.x, arrived.z - to.z)).toBeLessThan(0.6);
-    // Zakaz objazdu innymi schodami i przeciskania się bokiem poza biegiem.
-    for (const p of path) {
-      expect(Math.abs(p.x - end.x)).toBeLessThan(0.8);
-      expect(p.z).toBeGreaterThanOrEqual(Math.min(end.aisle, end.ramp) - 0.5);
-      expect(p.z).toBeLessThanOrEqual(Math.max(end.aisle, end.ramp) + 0.5);
-      expect(Math.abs(p.y - end.y)).toBeLessThanOrEqual(0.8);
-    }
-  }
-});
-
-it.each(escalatorEnds)('run2: $id ma podparte przejście szerokości 2 m bez progu', (end) => {
-  const edge = end.ramp + Math.sign(end.aisle - end.ramp);
-  const steps = Math.ceil(Math.abs(end.aisle - end.ramp) / 0.1);
-  for (let i = 0; i <= steps; i++) {
-    const z = end.aisle + (end.ramp - end.aisle) * i / steps;
-    const y = end.y + end.rise * Math.max(0, (z - edge) / (end.ramp - edge));
-    for (const offset of [-0.999, -0.5, 0, 0.5, 0.999]) {
-      const x = end.x + offset;
-      const floor = room.blocks.some((b) => {
-        if (!b.walkable || b.rotation?.y || b.rotation?.z) return false;
-        const rx = b.rotation?.x ?? 0;
-        const top = b.position.y - Math.tan(rx) * (z - b.position.z) + b.size.y / (2 * Math.cos(rx));
-        return Math.abs(x - b.position.x) <= b.size.x / 2 + 0.001 &&
-          Math.abs(z - b.position.z) <= Math.cos(rx) * b.size.z / 2 + 0.001 &&
-          Math.abs(top - y) < 0.01;
-      });
-      expect(floor, `${end.id}: posadzka (${x}, ${y}, ${z})`).toBe(true);
-      for (const height of [0.15, 0.6, 1.0, 1.8]) {
-        const hits = room.blocks.filter((b) => {
-          const dx = x - b.position.x, dy = y + height - b.position.y, dz = z - b.position.z;
-          const ry = b.rotation?.y ?? 0, rx = b.rotation?.x ?? 0;
-          const lx = Math.cos(ry) * dx - Math.sin(ry) * dz;
-          const tz = Math.sin(ry) * dx + Math.cos(ry) * dz;
-          const ly = Math.cos(rx) * dy + Math.sin(rx) * tz;
-          const lz = -Math.sin(rx) * dy + Math.cos(rx) * tz;
-          return Math.abs(lx) < b.size.x / 2 - 0.001 &&
-            Math.abs(ly) < b.size.y / 2 - 0.001 && Math.abs(lz) < b.size.z / 2 - 0.001;
-        });
-        expect(hits.map((b) => b.model ?? b.material), `${end.id}: prześwit (${x}, ${y + height}, ${z})`).toEqual([]);
+it.each(escalatorEnds)(
+  'run2: $id łączy się bezpośrednio z pasażem/mostkiem',
+  (end) => {
+    const aisle = { x: end.x, y: end.y, z: end.aisle };
+    const ramp = { x: end.x, y: end.y + end.rise, z: end.ramp };
+    for (const [from, to] of [
+      [aisle, ramp],
+      [ramp, aisle],
+    ] as const) {
+      const path = surfaceNav.path(from, to);
+      expect(path.length).toBeGreaterThan(2);
+      const arrived = path.at(-2)!;
+      expect(Math.abs(arrived.y - to.y)).toBeLessThan(0.3);
+      expect(Math.hypot(arrived.x - to.x, arrived.z - to.z)).toBeLessThan(0.6);
+      // Zakaz objazdu innymi schodami i przeciskania się bokiem poza biegiem.
+      for (const p of path) {
+        expect(Math.abs(p.x - end.x)).toBeLessThan(0.8);
+        expect(p.z).toBeGreaterThanOrEqual(Math.min(end.aisle, end.ramp) - 0.5);
+        expect(p.z).toBeLessThanOrEqual(Math.max(end.aisle, end.ramp) + 0.5);
+        expect(Math.abs(p.y - end.y)).toBeLessThanOrEqual(0.8);
       }
     }
-  }
-});
+  },
+);
+
+it.each(escalatorEnds)(
+  'run2: $id ma podparte przejście szerokości 2 m bez progu',
+  (end) => {
+    const edge = end.ramp + Math.sign(end.aisle - end.ramp);
+    const steps = Math.ceil(Math.abs(end.aisle - end.ramp) / 0.1);
+    for (let i = 0; i <= steps; i++) {
+      const z = end.aisle + ((end.ramp - end.aisle) * i) / steps;
+      const y = end.y + end.rise * Math.max(0, (z - edge) / (end.ramp - edge));
+      for (const offset of [-0.999, -0.5, 0, 0.5, 0.999]) {
+        const x = end.x + offset;
+        const floor = room.blocks.some((b) => {
+          if (!b.walkable || b.rotation?.y || b.rotation?.z) return false;
+          const rx = b.rotation?.x ?? 0;
+          const top =
+            b.position.y -
+            Math.tan(rx) * (z - b.position.z) +
+            b.size.y / (2 * Math.cos(rx));
+          return (
+            Math.abs(x - b.position.x) <= b.size.x / 2 + 0.001 &&
+            Math.abs(z - b.position.z) <=
+              (Math.cos(rx) * b.size.z) / 2 + 0.001 &&
+            Math.abs(top - y) < 0.01
+          );
+        });
+        expect(floor, `${end.id}: posadzka (${x}, ${y}, ${z})`).toBe(true);
+        for (const height of [0.15, 0.6, 1.0, 1.8]) {
+          const hits = room.blocks.filter((b) => {
+            const dx = x - b.position.x,
+              dy = y + height - b.position.y,
+              dz = z - b.position.z;
+            const ry = b.rotation?.y ?? 0,
+              rx = b.rotation?.x ?? 0;
+            const lx = Math.cos(ry) * dx - Math.sin(ry) * dz;
+            const tz = Math.sin(ry) * dx + Math.cos(ry) * dz;
+            const ly = Math.cos(rx) * dy + Math.sin(rx) * tz;
+            const lz = -Math.sin(rx) * dy + Math.cos(rx) * tz;
+            return (
+              Math.abs(lx) < b.size.x / 2 - 0.001 &&
+              Math.abs(ly) < b.size.y / 2 - 0.001 &&
+              Math.abs(lz) < b.size.z / 2 - 0.001
+            );
+          });
+          expect(
+            hits.map((b) => b.model ?? b.material),
+            `${end.id}: prześwit (${x}, ${y + height}, ${z})`,
+          ).toEqual([]);
+        }
+      }
+    }
+  },
+);
 
 interface Goal {
   x: number;
@@ -104,9 +128,14 @@ it('run2: ze startu można dojść do obu drzwi i wszystkich 16 spawnów na trze
   expect(levels.filter((y) => y === L2)).toHaveLength(5);
   for (const door of room.doors) {
     for (const dz of [-1.25, 0, 1.25])
-      reach(room.playerSpawn, { x: door.position.x, y: 0, z: door.position.z + dz });
+      reach(room.playerSpawn, {
+        x: door.position.x,
+        y: 0,
+        z: door.position.z + dz,
+      });
   }
-  for (const { position } of room.arena!.points) reach(room.playerSpawn, position);
+  for (const { position } of room.arena!.points)
+    reach(room.playerSpawn, position);
   for (const p of room.spawnPoints)
     reach(room.playerSpawn, { x: p.x, y: p.y ?? 0, z: p.z });
 });
@@ -185,9 +214,17 @@ it('run2: kapsuła gracza mieści się na starcie i przy każdym spawnie', () =>
 });
 
 it('run2: na każdej kondygnacji osłony stoją gęsto (parter ≤ 8 m, L1 i L2 ≤ 10 m bez osłony)', () => {
+  // Fontanna jest dekoracją z ukrytymi bryłami ciała: osłoną jest jej niecka.
+  const basin = (b: (typeof room.blocks)[number]) =>
+    room.decor!.some(
+      (d) =>
+        d.model === 'mall_fountain' &&
+        d.position.x === b.position.x &&
+        d.position.z === b.position.z,
+    );
   const covers = room.blocks.filter(
     (b) =>
-      b.visible !== false &&
+      (b.visible !== false || basin(b)) &&
       !b.walkable &&
       b.size.y >= 0.8 &&
       b.size.y <= 3.9 &&
