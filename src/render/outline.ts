@@ -280,6 +280,9 @@ const fragmentShader = /* glsl */ `
   uniform sampler2D edgeMap;
   uniform float celBands;
   uniform float celStrength;
+  uniform float celSoftness;
+  uniform float celSoftLow;
+  uniform float celSoftHigh;
   uniform float hatchStrength;
   uniform float hatchThreshold;
   uniform float hatchSpacing;
@@ -464,7 +467,11 @@ const fragmentShader = /* glsl */ `
         float bandT = luma * celBands;
         float bandStep = floor(bandT) + smoothstep(0.78, 1.0, fract(bandT));
         float banded = max(bandStep / celBands, luma * 0.6);
-        rgb *= mix(1.0, min(banded / luma, 1.0), celStrength * plain * shadowOnly);
+        float hardCel = mix(1.0, min(banded / luma, 1.0), shadowOnly);
+        // Skok pasma podwajał jasność na granicy 1/celBands: plamy lamp dostawały twardy brzeg
+        // poszarpany fakturą ściany. Łagodna krzywa: ten sam ciemny dół (0,6), bez skoku.
+        float softCel = mix(0.6, 1.0, smoothstep(celSoftLow, max(celSoftHigh, celSoftLow + 1e-3), luma));
+        rgb *= mix(1.0, mix(hardCel, softCel, celSoftness), celStrength * plain);
       }
       if (paintStrength > 0.0) {
         float blot = valueNoise(worldPoint * 1.7) * 0.6 + valueNoise(worldPoint * 6.0) * 0.4;
@@ -775,6 +782,9 @@ export class StylePipeline {
     edgeMap: { value: null as Texture | null },
     celBands: { value: 0 },
     celStrength: { value: 0 },
+    celSoftness: { value: 0 },
+    celSoftLow: { value: 0 },
+    celSoftHigh: { value: 1 },
     hatchStrength: { value: 0 },
     hatchThreshold: { value: 0.22 },
     hatchSpacing: { value: 5 },
@@ -995,6 +1005,9 @@ export class StylePipeline {
     uniforms.inkViewmodelMaxRadiusPx.value = t.inkViewmodelMaxRadiusPx;
     uniforms.celBands.value = t.celBands;
     uniforms.celStrength.value = t.celStrength;
+    uniforms.celSoftness.value = t.celSoftness;
+    uniforms.celSoftLow.value = t.celSoftLow;
+    uniforms.celSoftHigh.value = t.celSoftHigh;
     uniforms.hatchStrength.value = t.hatchStrength;
     uniforms.hatchThreshold.value = t.hatchThreshold;
     uniforms.hatchSpacing.value = t.hatchSpacing;

@@ -1326,6 +1326,13 @@ export const tuning = {
     inkViewmodelMaxRadiusPx: 1.2,
     celBands: 0,
     celStrength: 0,
+    /**
+     * 1 = cień przechodzi w światło płynnie między jasnością celSoftLow i celSoftHigh (plamy lamp na ścianach
+     * bez twardego, poszarpanego brzegu), 0 = dawny skok pasma (kryjówka).
+     */
+    celSoftness: 0,
+    celSoftLow: 0.16,
+    celSoftHigh: 0.46,
     hatchStrength: 0,
     hatchThreshold: 0.22,
     hatchSpacing: 5,
