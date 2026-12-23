@@ -45,6 +45,7 @@ export const LOOK_PRESETS = {
     outlineFarNormal: 0.5,
     celBands: 3,
     celStrength: 1,
+    celSoftness: 1,
   },
   c: {
     outlineThickness: 1,
@@ -66,6 +67,7 @@ export const LOOK_PRESETS = {
     outlineFarNormal: 0.6,
     celBands: 3,
     celStrength: 1,
+    celSoftness: 1,
     hatchStrength: 0.95,
     hatchThreshold: 0.45,
     hatchSpacing: 7,

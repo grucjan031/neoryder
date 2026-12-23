@@ -8,7 +8,8 @@
     "outlineNormalThreshold": 0.55,
     "outlineFarNormal": 0,
     "outlineColor": "#0b0e18",
-    "celStrength": 0.6
+    "celStrength": 0.6,
+    "celSoftness": 0
   },
   "render": {
     "concrete": "#565a70",

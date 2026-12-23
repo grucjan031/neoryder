@@ -17,12 +17,15 @@ it('cieńszy tusz działa tylko w motywie kryjówki, inne motywy trzymają waria
   applyLookPreset('?look=b');
   applyTheme(resolveTheme('hideout'));
   expect(tuning.render.inkWidth).toBeLessThan(LOOK_PRESETS.b.inkWidth!);
+  // Kryjówka zostaje przy dawnych pasmach cienia, reszta gry ma płynne przejście (plamy lamp bez twardego brzegu).
+  expect(tuning.render.celSoftness).toBe(0);
   applyTheme(resolveTheme('street'));
   expect(tuning.render.inkWidth).toBe(LOOK_PRESETS.b.inkWidth);
   expect(tuning.render.outlineNormalThreshold).toBe(
     LOOK_PRESETS.b.outlineNormalThreshold,
   );
   expect(tuning.render.celStrength).toBe(LOOK_PRESETS.b.celStrength);
+  expect(tuning.render.celSoftness).toBe(1);
 });
 
 it('rozlewisko na torze ma nieregularny brzeg, a tafla po M15 wypełnia nieckę pod krawędzią peronu', () => {

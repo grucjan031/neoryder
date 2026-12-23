@@ -731,7 +731,9 @@ Dla każdego piksela (kolejność ma znaczenie dla odtworzenia 1:1):
    `plain = (1 − smoothstep(0,45; 0,7; nasycenie)) × (1 − smoothstep(0,75; 0,95; jasność))` — neony, wrogowie
    i efekty zostają czyste. Cel: tylko cienie (`1 − smoothstep(0,38; 0,55; jasność)`), pasma
    `floor(L·celBands) + smoothstep(0,78; 1; fract)`, dół pasma nie niżej niż 0,6·L,
-   mnożnik `mix(1, min(pasmo/L, 1), celStrength·plain·cienie)`. Farba: `rgb *= 1 + (szum − 0,5)·paintStrength·plain`
+   mnożnik `mix(1, min(pasmo/L, 1), celStrength·plain·cienie)`. `celSoftness` (0–1) zastępuje ten skok krzywą
+   `mix(0,6; 1; smoothstep(celSoftLow; celSoftHigh; L))` (0,16–0,46): przy skoku na granicy 1/3 każda plama lampy miała
+   twardy brzeg poszarpany fakturą ściany. Warianty `b` i `c` mają 1, kryjówka 0 (wygląd bez zmian). Farba: `rgb *= 1 + (szum − 0,5)·paintStrength·plain`
    (szum wartości 3D w przestrzeni świata: 0,6 × skala 1,7 + 0,4 × skala 6). Kreski: ukośne linie co `hatchSpacing` px
    (`fract(px.x·0,7 + px.y)`), tylko w półcieniach wokół `hatchThreshold`, przerywane szumem, kolor `outlineColor`.
 4. Niebo/mgła (wyżej).
@@ -1319,7 +1321,7 @@ Domyślnie działa wariant `b` z `src/render/lookPresets.ts` (nakładany po moty
 - **Bez konturu:** obiekty z `userData.noOutline` oraz automatycznie przezroczyste materiały
   addytywne albo bez zapisu głębi (poświaty, stożki światła) — `src/render/noOutline.ts`.
 - Preset `b` nadpisuje w `tuning.render`: `outlineThickness` 1, `outlineColor` `#050507`, `outlineNormalThreshold` 0,24,
-  `outlineDepthThreshold` 0,02, `outlineFarNormal` 0,5, `celBands` 3, `celStrength` 1 (oraz parametry tuszu z tabeli niżej);
+  `outlineDepthThreshold` 0,02, `outlineFarNormal` 0,5, `celBands` 3, `celStrength` 1, `celSoftness` 1 (oraz parametry tuszu z tabeli niżej);
   `a` = to samo bez cel. Preset `c`: `outlineColor` `#050507`, progi 0,22 / 0,018, `outlineFarNormal` 0,6, `celBands` 3, `celStrength` 1,
   `hatchStrength` 0,95, `hatchThreshold` 0,45, `hatchSpacing` 7, `paintStrength` 0,3. Bez parametru `?look=` aktywny jest `b`;
   `?look=off` nie nakłada niczego (obowiązują wartości motywu: `inkWidth` 0).
@@ -1580,7 +1582,7 @@ Pole `setPieces` jest wspólne dla kryjówki i pokojów. `CityDressing` aktualiz
 - `lightShaft` rzuca miękkie smugi od `position` pionowo w dół przez obszar `size: {x,y,z}`. `color` to ciepła biel lub błękit, `intensity` reguluje jasność. Krople i rozpryski korzystają ze stałych pul instancji.
 - `waterSurface` kładzie lustro wody o wymiarach `size: {x,z}` wokół `position`. Animowane normalne zniekształcają odbicie otoczenia. Punkty `drips` w układzie świata wyznaczają środki rozchodzących się kręgów.
   Opcjonalne `shoreM` daje nieregularny brzeg (największe cofnięcie od prostokąta `size`), a `reflectBox: {min,max}` włącza odbicia z poprawną perspektywą wnętrza: sonda 256 px nad taflą, siła w `tuning.setPieces.waterReflectStrength`. Bez tych pól tafla działa jak dotąd.
-- Motyw może mieć blok `look` (np. `inkWidth`, `outlineNormalThreshold`, `celStrength`). Nadpisuje on wariant stylu z `lookPresets.ts` tylko w tym motywie i tylko wtedy, gdy wariant jest włączony. Używa go kryjówka.
+- Motyw może mieć blok `look` (np. `inkWidth`, `outlineNormalThreshold`, `celStrength`, `celSoftness`). Nadpisuje on wariant stylu z `lookPresets.ts` tylko w tym motywie i tylko wtedy, gdy wariant jest włączony. Używa go kryjówka.
 
 Materiały `met_*` (`met_terrazzo`, `met_wall_tile_green`, `met_wall_tile_cream`, `met_vault_concrete`, `met_ballast`, `met_platform_edge_strip`, `met_rubber_floor`) są w `src/data/render/arenaMaterials.json` i na liście `BLOCK_MATERIALS`. Brakująca tekstura `met_rubber_floor` zastępowana jest wzorem `rubber_fender`.
 
