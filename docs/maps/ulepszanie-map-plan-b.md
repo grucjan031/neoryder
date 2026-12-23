@@ -50,3 +50,16 @@ Bez pełnego vitest i e2e (robi je koordynator) i bez zmian w bazie mechanizmów
 - [x] Mechanizmy po zmianie bazy C, prawdziwym E z miejsca gracza (`tp` 1,5 m przed przełącznik, świeże wejście na mapę): każdy przełącznik na run11, run13, run14, run16, a także boss1, boss3, run1, run3, run12, run15 reaguje. `guest-bar` (run12) to niska konsola: trzeba spojrzeć w dół na blat. Strzał w wciągarkę na run14 zrzuca klatkę. Rozłącznik run11 od tyłu: bez podpowiedzi i bez działania.
 
 Dogrywka zakończona; pełny vitest i e2e na końcowej wersji robi koordynator.
+
+## Dogrywka 2 (23 XII 2026, po obchodzie koordynatora)
+
+Koordynator ocenia run1, run12, run14 i run15 na ok. 7,8–8,2; oceny do uczciwej korekty po poprawkach. Jasne postrzępione plamy na ścianach bada A, nie ruszać.
+
+- [ ] run1: azyl na skrzyniach i regale (17–20; −30…−22) i skąd wzrost 26 → 36; gołe ściany antresoli (27,6; 3,6; 12,9) i (−15; 4,1; −5); białe skrzynie przy starcie (−15; 27); kierunek STOP i K-09.
+- [ ] run12: serwerownia (16; −17,5) zielone płaskie ściany; magazyn (16,7; 6,4) pusty.
+- [ ] run14: pokoje (−23; 9,6; −23), (22,8; 4,8; −21,4), (22,6; 9,6; 22,6) i pozostałe na 2. i 3. kondygnacji: czytelna funkcja.
+- [ ] run15: magazyn (16,3; −25) i loża VIP (18,8; 1,5; 0,3); różowe klosze.
+- [ ] run3: rampa (18,9; −5,2; −42,8) i przejście (−30,4; −5,2; −11).
+- [ ] run13: tył ścian hali widoczny za szkłem przy (2; −3,2) na południe.
+
+Następny krok: run1.
