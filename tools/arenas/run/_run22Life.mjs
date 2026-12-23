@@ -9,14 +9,14 @@ const overhead = { ceiling: true, walkable: false };
 
 /** Okładzina ścian (materiał, wysokość) i listwa neonu pod stropem: [kolor, strony]. */
 const STYLE = {
-  tech: ['mtr_navy', 3.1, 'blue', 'we'],
-  workshop: ['brk_sand', 3.2, 'amber', 'we'],
+  tech: ['cmd_wall_navy', 3.1, 'blue', 'we'],
+  workshop: ['run7_bunker', 3.2, 'amber', 'we'],
   lockers: ['blk_bath_tile', 2.6, 'green', 'ns'],
   control: ['trm_wall_panel', 2.9, 'green', 'ns'],
   storage: ['trm_wall_panel', 4.6, 'amber', 'ns'],
-  secret: ['cmd_wall_black', 4.6, 'violet', 'we'],
-  checkpoint: ['mtr_navy', 2.9, 'blue', 'we'],
-  office: ['off_wood_slat_wall', 4.1, 'violet', 'ns'],
+  secret: ['cmd_wall_lit', 4.6, 'violet', 'we'],
+  checkpoint: ['cmd_wall_navy', 2.9, 'blue', 'we'],
+  office: ['mall_slat', 4.1, 'violet', 'ns'],
 };
 
 function lining(

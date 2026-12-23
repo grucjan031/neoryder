@@ -76,3 +76,6 @@ Smart-mieszkanie: istniejące kadry 16–18. Do oceny ręcznej: czytelność cie
 `_run21Life.mjs`: listwy w kolorze lokatora, mural `run21_mural_courtyard` na klatce i przy wyjściu oraz mechanizmy `moved-stove`,
 `corridor-heating`, `floor-fuses`, `smart-floor` i `fridge`. Generator używa `openingPad: 0`, więc drzwi wypełniają otwór.
 Ocena własna: 8,6/10.
+
+Druga dogrywka (23 grudnia 2026): Pełne tekstury lamperii i tapet oraz cztery murale z lampkami na gołych końcach
+korytarza i klatek.

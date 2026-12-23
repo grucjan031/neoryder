@@ -14,7 +14,7 @@ export const L = -6;
 const HIGH = 7; // strop archiwum i krypty
 const LOW = 4.2; // strop małych pomieszczeń
 const CELLAR = L + 3.6; // strop pomieszczeń pod archiwum
-const FLOOR = 'vlt_floor_stone',
+const FLOOR = 'vlt_floor_slab',
   STONE = 'vlt_wall_stone',
   STEEL = 'vlt_steel_vault',
   DARK = 'vlt_dark',
@@ -153,7 +153,7 @@ function shell(k) {
       16,
       L,
       CELLAR + 0.3,
-      s < 0 ? 'mtr_wall_panel' : STEEL,
+      s < 0 ? 'vlt_wall_tile' : STEEL,
     );
     segmentedWall(
       k,
@@ -163,7 +163,7 @@ function shell(k) {
       17.4,
       0,
       LOW + 0.4,
-      s > 0 ? 'off_wood_slat_wall' : 'mtr_wall_panel',
+      s > 0 ? 'mall_slat' : 'vlt_wall_tile',
     );
     for (const z of [4.8, 17.2])
       segmentedWall(
@@ -174,7 +174,7 @@ function shell(k) {
         Math.max(s * 20.4, s * 30),
         0,
         LOW + 0.4,
-        s > 0 ? 'off_wood_slat_wall' : 'mtr_wall_panel',
+        s > 0 ? 'mall_slat' : 'vlt_wall_tile',
         // Przejście do skrytki archiwistki za przesuwnym regałem.
         s > 0 && z === 17.2 ? [[23.9, 25.7, 0, 2.8]] : [],
       );
@@ -525,7 +525,12 @@ function rooms(k, placer) {
     for (const z of [-27, -31.4]) k.deco('vlt_sconce', s * 6, 2.3, z, -s * Q);
     put(k, 'vlt_deposit', s * 5.72, 0, -29.2, -s * Q, 3, 2.4, 0.54);
     put(k, 'vlt_deposit', s * 4, 0, 20.7, 0, 3, 2.4, 0.54);
-    k.arena.qaIgnore('modelInPassage', 'vlt_deposit', { x: s * 4, z: 20.7 }, 'Fałszywy otwór: pilaster przy ścianie i wolnostojący słupek bramki skanującej (x ±1,9) nie tworzą drzwi; skrytki stoją z boku otwartego przedsionka.');
+    k.arena.qaIgnore(
+      'modelInPassage',
+      'vlt_deposit',
+      { x: s * 4, z: 20.7 },
+      'Fałszywy otwór: pilaster przy ścianie i wolnostojący słupek bramki skanującej (x ±1,9) nie tworzą drzwi; skrytki stoją z boku otwartego przedsionka.',
+    );
     // Bramka skanująca śluzy.
     box(k, s * 1.9, 1.3, 24, 0.3, 2.6, 0.9, DARK, still);
     box(k, s * 1.73, 1.3, 24, 0.04, 2.3, 0.2, 'neon_amber', still);

@@ -54,3 +54,6 @@ Operatorzy (sala dowodzenia, monitoring, komunikacja, pokój operatorów), ofice
 - Mechanizmy: zgaszenie sali dowodzenia, przeciążenie holostołu, gaszenie halonem w serwerowni (strefa mrozu), lasery w wejściu do archiwum z wyłącznikiem, teczka ISKRA z zapasem.
 - Fotele amfiteatru stoją 0,3 m bliżej pulpitów (`z0 + 2.2`): za nimi musi zostać 1 m, inaczej rząd jest zamknięty dla wrogów,
   a gracz wskakuje tam i strzela bezkarnie. Pilnuje tego `tests/unit/mapSafeSpots.test.ts`.
+
+Druga dogrywka (23 grudnia 2026): Pełne tekstury ścian, posadzek i sufitów zamiast gładkich barw. Wyspy wyposażenia na
+środku dużych sal (`islands()`): recepcja, makiety miasta, ring, cewka, serwery, katalogi.

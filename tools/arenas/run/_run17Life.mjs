@@ -31,7 +31,7 @@ function panel(k, axis, face, n, a, b, top = 3.1) {
 
 /** Tajna skrytka za regałem gabinetu: 5 × 2,6 m. */
 function nook(k, { put, framed, LOW }) {
-  const wood = 'off_wood_slat_wall';
+  const wood = 'mall_slat';
   deck(k, R(22.4, 27.4, 17, 20), 0, 'wood', 0.4);
   segmentedWall(k, 'z', 22.2, 17.4, 20.4, 0, LOW + 0.4, wood);
   segmentedWall(k, 'z', 27.6, 17.4, 20.4, 0, LOW + 0.4, wood);
@@ -45,6 +45,19 @@ function nook(k, { put, framed, LOW }) {
 }
 
 export function life(k, { put, framed, L, HIGH, LOW }) {
+  // Hole i krypta: sarkofagi, katalogi i postumenty zamiast pustej posadzki; dookoła zostaje co najmniej 1,2 m.
+  for (const [model, x, y, z, yaw, w, h, d] of [
+    ['vlt_sarcophagus', -2.4, 0, -28.6, Math.PI / 2, 2.8, 1.2, 1.3],
+    ['vlt_sarcophagus', 2.4, 0, -28.6, Math.PI / 2, 2.8, 1.2, 1.3],
+    ['vlt_pedestal_tape', -1.6, 0, 27.4, 0, 0.9, 1.7, 0.9],
+    ['vlt_pedestal_floppy', 1.6, 0, 27.4, 0, 0.9, 1.7, 0.9],
+    ['vlt_card_catalog', -11, L, 6.8, Math.PI / 2, 2.1, 1.4, 0.8],
+    ['vlt_reading_desk', -11, L, 13, 0, 2.6, 1.3, 1.1],
+    ['vlt_reading_desk', 10.5, L, 12.5, 0, 2.6, 1.3, 1.1],
+    ['vlt_sarcophagus', 16.5, L, -20, 0, 2.8, 1.2, 1.3],
+    ['vlt_sarcophagus', -16, L, -20, 0, 2.8, 1.2, 1.3],
+  ])
+    put(k, model, x, y, z, yaw, w, h, d);
   // Boazerie archiwum i galerii krypty.
   for (const s of [-1, 1]) {
     for (const [a, b] of [

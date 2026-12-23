@@ -441,7 +441,8 @@
     "bump": 0.2,
     "wetness": 0.5,
     "tint": "#6c7384",
-    "texture": "met_terrazzo"
+    "texture": "met_terrazzo",
+    "albedo": 0.8
   },
   "met_wall_tile_green": {
     "scale": 0.6,
@@ -459,7 +460,8 @@
     "bump": 0.15,
     "wetness": 0.3,
     "tint": "#aca690",
-    "texture": "met_wall_tile_cream"
+    "texture": "met_wall_tile_cream",
+    "albedo": 0.6
   },
   "met_vault_concrete": {
     "scale": 0.4,
@@ -718,7 +720,8 @@
     "roughness": 1,
     "metalness": 0,
     "bump": 0.6,
-    "wetness": 0
+    "wetness": 0,
+    "albedo": 1.1
   },
   "vlt_steel_vault": {
     "texture": "vlt_steel_vault",
@@ -727,7 +730,8 @@
     "roughness": 0.75,
     "metalness": 0.1,
     "bump": 0.6,
-    "wetness": 0
+    "wetness": 0,
+    "albedo": 1.25
   },
   "vlt_dark": {
     "texture": "grime",
@@ -766,7 +770,8 @@
     "roughness": 0.9,
     "metalness": 0,
     "bump": 0.15,
-    "wetness": 0
+    "wetness": 0,
+    "albedo": 2.0
   },
   "vlt_leather": {
     "texture": "grime",
@@ -785,7 +790,8 @@
     "roughness": 0.6,
     "metalness": 0,
     "bump": 0.15,
-    "wetness": 0
+    "wetness": 0,
+    "albedo": 0.8
   },
   "brk_wall_block": {
     "texture": "brk_wall_block",
@@ -1187,7 +1193,8 @@
     "roughness": 0.3,
     "metalness": 0.15,
     "bump": 0.12,
-    "wetness": 0.25
+    "wetness": 0.25,
+    "albedo": 2.2
   },
   "cmd_wall_black": {
     "texture": "cmd_wall_black",
@@ -1205,7 +1212,8 @@
     "roughness": 0.85,
     "metalness": 0,
     "bump": 0.4,
-    "wetness": 0.05
+    "wetness": 0.05,
+    "albedo": 2.0
   },
   "cmd_carpet": {
     "texture": "cmd_carpet",
@@ -1214,7 +1222,8 @@
     "roughness": 0.95,
     "metalness": 0,
     "bump": 0.2,
-    "wetness": 0
+    "wetness": 0,
+    "albedo": 5.5
   },
   "met_checker_floor": {
     "texture": "met_checker_floor",
@@ -1259,7 +1268,8 @@
     "roughness": 0.9,
     "metalness": 0,
     "bump": 0.45,
-    "wetness": 0
+    "wetness": 0,
+    "albedo": 2.9
   },
   "ech_wallpaper": {
     "texture": "ech_wallpaper",
@@ -1268,7 +1278,8 @@
     "roughness": 0.92,
     "metalness": 0,
     "bump": 0.2,
-    "wetness": 0
+    "wetness": 0,
+    "albedo": 3.1
   },
   "ech_parquet": {
     "texture": "ech_parquet",
@@ -1277,7 +1288,8 @@
     "roughness": 0.6,
     "metalness": 0,
     "bump": 0.25,
-    "wetness": 0.05
+    "wetness": 0.05,
+    "albedo": 3.3
   },
   "ech_plaster_soot": {
     "texture": "ech_plaster_soot",
@@ -1286,7 +1298,8 @@
     "roughness": 0.95,
     "metalness": 0,
     "bump": 0.4,
-    "wetness": 0
+    "wetness": 0,
+    "albedo": 1.8
   },
   "lux_gym_rubber": {
     "texture": "lux_gym_rubber",
@@ -1349,7 +1362,8 @@
     "roughness": 0.95,
     "metalness": 0,
     "bump": 0.2,
-    "wetness": 0
+    "wetness": 0,
+    "albedo": 1.2
   },
   "run25_wall": {
     "texture": "run25_wall",
@@ -2033,7 +2047,8 @@
     "roughness": 0.85,
     "metalness": 0.1,
     "bump": 0.2,
-    "wetness": 0.15
+    "wetness": 0.15,
+    "albedo": 1.7
   },
   "trm_floor_lane": {
     "texture": "trm_floor_lane",
@@ -2042,7 +2057,8 @@
     "roughness": 0.85,
     "metalness": 0.1,
     "bump": 0.2,
-    "wetness": 0.1
+    "wetness": 0.1,
+    "albedo": 1.0
   },
   "trm_wall_panel": {
     "texture": "trm_wall_panel",
@@ -2051,7 +2067,8 @@
     "roughness": 0.6,
     "metalness": 0.45,
     "bump": 0.3,
-    "wetness": 0
+    "wetness": 0,
+    "albedo": 1.8
   },
   "trm_wall_concrete": {
     "texture": "trm_wall_concrete",
@@ -2060,7 +2077,8 @@
     "roughness": 0.92,
     "metalness": 0,
     "bump": 0.25,
-    "wetness": 0
+    "wetness": 0,
+    "albedo": 0.9
   },
   "trm_office_wall": {
     "texture": "trm_office_wall",
@@ -2069,7 +2087,8 @@
     "roughness": 0.8,
     "metalness": 0.05,
     "bump": 0.12,
-    "wetness": 0
+    "wetness": 0,
+    "albedo": 1.7
   },
   "trm_ceiling": {
     "texture": "trm_ceiling",
@@ -2078,7 +2097,8 @@
     "roughness": 0.7,
     "metalness": 0.15,
     "bump": 0.3,
-    "wetness": 0
+    "wetness": 0,
+    "albedo": 1.1
   },
   "pst_floor_concrete": {
     "texture": "pst_floor_concrete",
@@ -2105,7 +2125,8 @@
     "roughness": 0.87,
     "metalness": 0,
     "bump": 0.22,
-    "wetness": 0
+    "wetness": 0,
+    "albedo": 0.9
   },
   "pst_floor_wood": {
     "texture": "pst_floor_wood",
@@ -2123,7 +2144,8 @@
     "roughness": 0.96,
     "metalness": 0,
     "bump": 0.38,
-    "wetness": 0
+    "wetness": 0,
+    "albedo": 0.9
   },
   "pst_wall_brick": {
     "texture": "pst_wall_brick",
@@ -2132,7 +2154,8 @@
     "roughness": 0.98,
     "metalness": 0,
     "bump": 0.5,
-    "wetness": 0
+    "wetness": 0,
+    "albedo": 1.8
   },
   "pst_ceiling": {
     "texture": "pst_ceiling",
@@ -2141,7 +2164,8 @@
     "roughness": 0.98,
     "metalness": 0,
     "bump": 0.3,
-    "wetness": 0
+    "wetness": 0,
+    "albedo": 0.55
   },
   "pst_wallpaper": {
     "texture": "pst_wallpaper",
@@ -2150,7 +2174,8 @@
     "roughness": 0.97,
     "metalness": 0,
     "bump": 0.2,
-    "wetness": 0
+    "wetness": 0,
+    "albedo": 1.5
   },
   "pst_glass_green": {
     "texture": "grime",
@@ -2199,7 +2224,8 @@
     "roughness": 0.8,
     "metalness": 0,
     "bump": 0.12,
-    "wetness": 0
+    "wetness": 0,
+    "albedo": 0.8
   },
   "blk_wall_corridor": {
     "texture": "blk_wall_corridor",
@@ -2208,7 +2234,8 @@
     "roughness": 0.8,
     "metalness": 0,
     "bump": 0.12,
-    "wetness": 0
+    "wetness": 0,
+    "albedo": 1.05
   },
   "blk_floor_wood": {
     "texture": "blk_floor_wood",
@@ -2226,7 +2253,8 @@
     "roughness": 0.8,
     "metalness": 0,
     "bump": 0.12,
-    "wetness": 0
+    "wetness": 0,
+    "albedo": 1.5
   },
   "blk_wallpaper": {
     "texture": "blk_wallpaper",
@@ -2244,7 +2272,8 @@
     "roughness": 0.8,
     "metalness": 0,
     "bump": 0.12,
-    "wetness": 0
+    "wetness": 0,
+    "albedo": 0.55
   },
   "blk_rug": {
     "texture": "blk_rug",
@@ -2945,5 +2974,113 @@
     "wetness": 0,
     "albedo": 1.7,
     "wash": "#ffd79a"
+  },
+  "cmd_wall_lit": {
+    "texture": "cmd_wall_black",
+    "scale": 0.3,
+    "tint": "#c0c6d0",
+    "roughness": 0.88,
+    "metalness": 0.05,
+    "bump": 0.2,
+    "wetness": 0,
+    "albedo": 3.6,
+    "wash": "#dfe4ff"
+  },
+  "cmd_ceiling": {
+    "texture": "mall_acoustic_ceiling",
+    "tint": "#566175",
+    "scale": 0.5,
+    "roughness": 0.75,
+    "metalness": 0.2,
+    "bump": 0.45,
+    "wetness": 0,
+    "albedo": 1.2,
+    "wash": "#c4ccff"
+  },
+  "cmd_wall_navy": {
+    "texture": "trm_office_wall",
+    "scale": 0.3,
+    "tint": "#8a93a0",
+    "roughness": 0.8,
+    "metalness": 0.05,
+    "bump": 0.12,
+    "wetness": 0,
+    "albedo": 1.5,
+    "wash": "#d2ccff"
+  },
+  "pst_floor_oak": {
+    "texture": "pst_floor_wood",
+    "scale": 0.5,
+    "tint": "#b8a184",
+    "roughness": 0.92,
+    "metalness": 0,
+    "bump": 0.34,
+    "wetness": 0,
+    "albedo": 2.4
+  },
+  "vlt_floor_slab": {
+    "texture": "vlt_floor_stone",
+    "scale": 0.33,
+    "tint": "#8b8f9a",
+    "roughness": 0.5,
+    "metalness": 0,
+    "bump": 0.15,
+    "wetness": 0.12,
+    "albedo": 0.95
+  },
+  "vlt_wall_tile": {
+    "texture": "mtr_wall_panel",
+    "scale": 0.25,
+    "tint": "#a7b0c0",
+    "roughness": 0.8,
+    "metalness": 0.15,
+    "bump": 0.25,
+    "wetness": 0.15,
+    "albedo": 1.2,
+    "wash": "#ffe6c0"
+  },
+  "pst_plaster_blue": {
+    "texture": "pst_wall_plaster",
+    "scale": 0.3,
+    "tint": "#c1c2ac",
+    "roughness": 0.96,
+    "metalness": 0,
+    "bump": 0.38,
+    "wetness": 0,
+    "albedo": 1.15,
+    "wash": "#9fb4ff"
+  },
+  "pst_plaster_ochre": {
+    "texture": "pst_wall_plaster",
+    "scale": 0.3,
+    "tint": "#c1c2ac",
+    "roughness": 0.96,
+    "metalness": 0,
+    "bump": 0.38,
+    "wetness": 0,
+    "albedo": 1.15,
+    "wash": "#f6dd8c"
+  },
+  "pst_plaster_plum": {
+    "texture": "pst_wall_plaster",
+    "scale": 0.3,
+    "tint": "#c1c2ac",
+    "roughness": 0.96,
+    "metalness": 0,
+    "bump": 0.38,
+    "wetness": 0,
+    "albedo": 1.15,
+    "wash": "#c0a4ff"
+  },
+  "pst_floor_slab": {
+    "texture": "pst_floor_concrete",
+    "scale": 0.25,
+    "tint": "#b0b0aa",
+    "roughness": 0.96,
+    "metalness": 0,
+    "bump": 0.28,
+    "wetness": 0,
+    "albedo": 1.15,
+    "wash": "#e6dcc8"
   }
 }

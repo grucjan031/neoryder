@@ -38,9 +38,9 @@ const APARTMENTS = [
     depth: 5.2,
     divider: 0,
     color: COLOR.blue,
-    wall: 'mtr_wall_panel',
+    wall: 'run9_tile_blue',
     floor: 'brk_floor_epoxy',
-    bath: 'tiles_wall',
+    bath: 'run9_tile_ochre',
     number: '71',
   },
   {
