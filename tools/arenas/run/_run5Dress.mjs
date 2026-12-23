@@ -1,3 +1,4 @@
+import { obstacles } from './_mapWallKit.mjs';
 import { box, vec, Q, COLOR } from './_run3Kit.mjs';
 import { detail, monitor, portals } from './_run5Kit.mjs';
 const PI = Math.PI;
@@ -96,6 +97,129 @@ export function greenery(k, p, rooms) {
           rotation: vec(0, (j * Q) / 2, 0),
           visible: false,
         });
+    }
+  }
+}
+/**
+ * Osłony na pustych posadzkach, ślad przerwanej ewakuacji: nosze, parawany i wyspy sterylizacji.
+ * Każda staje w największej luce sali, z dala od linii łączących drzwi, z wolnym metrem dookoła.
+ */
+export function floorCover(k, p, rooms) {
+  // [promień rezerwacji, bryły kolizji [w, h, d, przesunięcie z]]
+  const kinds = {
+    run5_island: [
+      1.2,
+      [
+        [2.1, 1.05, 2.1, 0],
+        [1.3, 2.1, 1.3, 0],
+      ],
+    ],
+    run5_gurney: [1.2, [[1.05, 1.05, 2.2, 0]]],
+    run5_curtain: [1.5, [[3, 2.1, 0.62, 0.1]]],
+  };
+  const wants = [
+    ['run5_gurney'],
+    ['run5_island', 'run5_gurney', 'run5_gurney'],
+    ['run5_curtain', 'run5_gurney', 'run5_curtain', 'run5_gurney'],
+    ['run5_curtain', 'run5_gurney', 'run5_gurney'],
+    [
+      'run5_island',
+      'run5_island',
+      'run5_curtain',
+      'run5_gurney',
+      'run5_curtain',
+      'run5_gurney',
+      'run5_gurney',
+    ],
+    ['run5_gurney', 'run5_gurney'],
+    ['run5_curtain', 'run5_gurney', 'run5_gurney'],
+  ];
+  const toLine = (x, z, [ax, az], [bx, bz]) => {
+    const dx = bx - ax,
+      dz = bz - az;
+    const t = Math.max(
+      0,
+      Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz)),
+    );
+    return Math.hypot(x - ax - t * dx, z - az - t * dz);
+  };
+  // Znak przychodni na osi bloku operacyjnego.
+  for (const z of [12.2, -3])
+    k.decal('med_floor_helix_logo', 0, 0.0175, z, 4.4, 4.4, 0, 'floor', 0.75);
+  // Ścianki, szyby i lady stoją poza rezerwacjami: licz się z każdą bryłą w pasie od kolan do pasa.
+  const walls = obstacles(k).blocks.filter(
+    (b) => b.y0 < 1.4 && b.y1 > 0.2 && b.x1 - b.x0 < 40,
+  );
+  const open = (x, z, q) =>
+    p.free(x, z, 0, q) &&
+    !walls.some(
+      (b) => b.x0 < x + q && b.x1 > x - q && b.z0 < z + q && b.z1 > z - q,
+    );
+  for (const [i, models] of wants.entries()) {
+    const r = rooms[i][2];
+    const doors = portals.filter((d) => d[3] === i + 1 || d[4] === i + 1);
+    const used = [];
+    for (const [n, model] of models.entries()) {
+      const [size, solids] = kinds[model];
+      const spots = [];
+      for (let x = r.minX + 2; x <= r.maxX - 2; x += 0.5)
+        for (let z = r.minZ + 2; z <= r.maxZ - 2; z += 0.5) {
+          if (!open(x, z, size + 1)) continue;
+          const lane = Math.min(
+            9,
+            ...doors.flatMap((a, j) =>
+              doors
+                .slice(j + 1)
+                .filter((b) => a[0] === b[0] || a[1] === b[1])
+                .map((b) => toLine(x, z, a, b)),
+            ),
+          );
+          const door = Math.min(
+            ...doors.map(([dx, dz]) => Math.hypot(dx - x, dz - z)),
+          );
+          const people = [
+            ...k.hideSpots,
+            ...k.civilians.map((c) => c.position),
+            // Środek sali zostaje otwarty.
+            { x: (r.minX + r.maxX) / 2, z: (r.minZ + r.maxZ) / 2 },
+          ].map((h) => Math.hypot(h.x - x, h.z - z));
+          if (lane < size + 0.4 || door < size + 2.4) continue;
+          if (Math.min(9, ...people) < size + 1) continue;
+          let gap = 1;
+          while (gap < 4 && open(x, z, size + gap)) gap += 0.25;
+          const apart = Math.min(
+            8,
+            ...used.map(([u, v]) => Math.hypot(u - x, v - z)),
+          );
+          spots.push([x, z, gap + apart * 0.6]);
+        }
+      const spot = spots.sort((a, b) => b[2] - a[2])[0];
+      if (process.env.MAP_DEBUG)
+        console.log('posadzka', rooms[i][1], model, spot?.slice(0, 2) ?? '–');
+      if (!spot) continue;
+      const [x, z] = spot;
+      used.push(spot);
+      p.reserve({
+        minX: x - size,
+        maxX: x + size,
+        minZ: z - size,
+        maxZ: z + size,
+      });
+      const yaw =
+        model === 'run5_island' ? 0 : [0.35, 1.9, -0.5, 2.6][(n + i) % 4];
+      k.deco(model, x, 0, z, yaw);
+      for (const [w, h, d, dz] of solids)
+        box(
+          k,
+          x + dz * Math.sin(yaw),
+          h / 2,
+          z + dz * Math.cos(yaw),
+          w,
+          h,
+          d,
+          'metal',
+          { rotation: vec(0, yaw, 0), visible: false },
+        );
     }
   }
 }

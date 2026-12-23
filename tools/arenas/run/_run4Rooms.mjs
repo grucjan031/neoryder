@@ -67,12 +67,11 @@ function buildRoomR1(k, p) {
     box(k, sx * 5.8, Y_L0 - 0.014, 17.2, 4.8, 0.04, 3.8, MAT_CARPET, {
       walkable: false,
     });
-    p.prop('lab_locker_bench', sx * 5.8, 17.2, Y_L0, 0);
-    p.prop('off_lounge_sofa', sx * 5.8, 15.6, Y_L0, 0);
-    p.prop('off_lounge_sofa', sx * 5.8, 18.8, Y_L0, 2);
-    p.prop('mall_bench', sx * 3.4, 17.2, Y_L0, 1);
+    p.prop('off_lounge_sofa', sx * 5.8, 16.1, Y_L0, 0);
+    p.prop('off_lounge_sofa', sx * 5.8, 18.3, Y_L0, 2);
+    p.prop('mall_bench', sx * 3.0, 17.2, Y_L0, 1);
   }
-  p.prop('off_lounge_sofa', 7.95, 17.2, Y_L0, -1);
+  p.prop('off_lounge_sofa', 8.9, 17.2, Y_L0, -1);
   p.prop('off_office_planter', -9.3, 15.0, Y_L0, 1);
   p.prop('off_office_planter', 9.3, 19.8, Y_L0, -1);
 
@@ -228,12 +227,6 @@ function buildRoomR3(k, p) {
     box(k, x, 0.6, 14.0, 0.24, 1.2, 0.24, 'machine', { walkable: false });
     box(k, x, 1.26, 14.0, 0.28, 0.12, 0.28, 'neon_amber', { walkable: false });
   }
-  k.arena.qaIgnore(
-    'modelInPassage',
-    undefined,
-    { x: 14.8, y: 0.6, z: 14.0 },
-    'Fałszywy otwór: szczelina między dwiema szafami na akta (x 14,25), nie drzwi; pylon bramki laserowej stoi celowo na jej osi.',
-  );
 
   // 10 wysp analityków giełdowych `off_desk_pod` (40 stanowisk) z fotelami wzdłuż okna wschodniego i południowego
   // (poza spawnami (16,0,21) i (25,0,7), z zachowaniem alei >= 2.1 m).
@@ -252,7 +245,8 @@ function buildRoomR3(k, p) {
     p.prop('off_desk_pod', x, z, Y_L0, 0);
     for (const dx of [-0.9, 0.9]) {
       p.prop('off_office_chair', x + dx, z - 1.25, Y_L0, 0);
-      p.prop('off_office_chair', x + dx, z + 1.25, Y_L0, 2);
+      // Pod szybą południową zostaje przejście za biurkami.
+      if (x !== 20.5) p.prop('off_office_chair', x + dx, z + 1.25, Y_L0, 2);
     }
   }
 
@@ -268,9 +262,9 @@ function buildRoomR3(k, p) {
   p.prop('off_filing_cabinet', 11.2, 5.8, Y_L0, 1);
 
   p.prop('off_acoustic_wall_panel', 13.9, 10.2, Y_L0, 1);
-  p.prop('off_filing_cabinet', 14.25, 12.5, Y_L0, 1);
-  p.prop('off_filing_cabinet', 14.25, 15.8, Y_L0, 1);
-  p.prop('off_acoustic_wall_panel', 14.53, 18.2, Y_L0, 1);
+  p.prop('off_filing_cabinet', 14.25, 12.8, Y_L0, 1);
+  p.prop('off_filing_cabinet', 14.25, 15.2, Y_L0, 1);
+  p.prop('off_acoustic_wall_panel', 14.53, 17.31, Y_L0, 1);
   p.prop('off_office_planter', 16.1, 18.2, Y_L0, 1);
 
   p.prop('off_lounge_sofa', 14.8, 24.5, Y_L0, 0);
@@ -744,9 +738,10 @@ function buildRoomR10(k, p) {
   p.prop('off_office_planter', 9.2, -30.5, Y_L2, 0);
   p.prop('lab_prototype_weapon_rack', 22.4, -33.0, Y_L2, -1);
   p.prop('lab_prototype_weapon_rack', 22.4, -37.0, Y_L2, -1);
-  p.prop('mall_kurogane_display', 19.5, -40.2, Y_L2, 0);
+  p.prop('off_office_planter', 15.0, -39.2, Y_L2, 0);
+  p.prop('mall_kurogane_display', 18.6, -40.2, Y_L2, 0);
   p.prop('mall_kurogane_display', 19.5, -29.8, Y_L2, 2);
-  p.prop('lab_classified_cabinet', 22.2, -40.2, Y_L2, 0);
+  p.prop('lab_classified_cabinet', 21.15, -40.2, Y_L2, 0);
 
   // Wielkoformatowe ekrany strategiczne i panele akustyczne na południowej ścianie R10 (Z = -28.2).
   deco(k, 'off_conf_screen_wall', -8.5, Y_L2 + 0.9, -28.2, PI);

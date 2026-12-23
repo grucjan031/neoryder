@@ -22,7 +22,7 @@ Kolumna „wrogowie”: liczba punktów, do których gracz dochodzi pieszo, a tr
 | run2 | monotonne piętra, gołe ściany, strzałka na podłodze w stronę wejścia, wnęki przy x ±18,13 poza obrysem | – | 531 → 104 | 7 wst. | | do naprawy | |
 | run3 | – | – | 372 → 93 | | | częściowo obejrzana | |
 | run4 | pułapka za donicą (−9,4; 29,6); odcięte kąty foyer; ciemne puste fragmenty, gołe drewniane ściany | donica dosunięta do szyby; zatoki przy oknach zamknięte zielenią | 1050 → 448 | 7,5 | 8,8 | etap 2 gotowy: „Czarna Góra” (art déco, wahadło w atrium, pulpit laserów) | e647582f |
-| run5 | goła ściana antresoli, duże puste posadzki; gołe szare ściany, puste posadzki, monotonne światło; dobre: kolumna DNA, panorama | – | 493 → 55 | 6 | 8,5 | etap 2 gotowy: „Ogród Helixy”, barwy oddziałów, moduły ścian, mural | f5bd39a9 |
+| run5 | goła ściana antresoli, duże puste posadzki; gołe szare ściany, puste posadzki, monotonne światło; dobre: kolumna DNA, panorama | – | 493 → 55 | 6 | 8,7 | etap 2 gotowy: „Ogród Helixy”, barwy oddziałów, moduły ścian, mural, nosze, parawany i wyspy sterylizacji | f5bd39a9 |
 | run6 | niedostępna dla wrogów scena i kąty straganów; gołe ściany galerii i zaplecza, ciemne puste balkony; dobre: lampiony | – | 366 → 84 | 6,5 | 8,7 | etap 2 gotowy: „Wielki Czajnik”, płachty, smok na muralach; sonda bez azyli | f5bd39a9 |
 | run7 | 5 pułapek za donicami i regałem; gołe ściany piwnicy, pusty taras | meble dosunięte; galerie, hol i sypialnia bez azyli | 448 → 155 | 7,5 | 9 | etap 2 gotowy: „Czarna Pantera” (pantera i złoty parawan, papierowe ściany, prąd w basenie, sejf) | bc2bd4ea |
 | run8 | pułapka za wymiennikiem ciepła; puste korytarze galerii, powtarzalne ściany; dobry reaktor | wymienniki i transformator dosunięte | 568 → 117 | 7,5 | 8,9 | etap 2 gotowy: „Serce Heliosa” (słońce, heksagony, ekrany, zrzut plazmy, para turbin) | bc2bd4ea |
@@ -58,10 +58,10 @@ Wspólne dla wszystkich map: `map:qa` 0 błędów na starcie (przed zmianami); d
 
 Dogrywka od koordynatora (bez pełnego vitest i e2e, zrobi je koordynator):
 
-1. [ ] run8: sonda po poprawce kolektora, pułapka (37,4; −4,6).
-2. [ ] run4: azyle: foyer za fotelami (x −5,7…−4,2, z 15,6…17,8), róg x 23, z −41 za meblem przy (22,2; −40,2).
-3. [ ] run5: wypełnić puste posadzki osłonami wynikającymi z miejsca, nowa ocena ze zrzutów.
-4. [ ] boss2: spokojniejszy mur z bel, prawdziwe usterki z ostrzeżeń map:qa, obejrzeć przywołanie robotów (`boss pattern summon`).
+1. [x] run8: sonda czysta, 0 pułapek i 0 azyli.
+2. [x] run4: oba azyle usunięte, przy okazji trzeci (za biurkami przy szybie południowej); sonda 0 pułapek i 0 azyli.
+3. [x] run5: nosze, parawany i wyspy sterylizacji (`floorCover`), godło w posadzce, sadzawki do brodzenia; sonda 0 azyli, map:qa 0 ostrzeżeń, ocena 8,7.
+4. [x] boss2: spokojniejszy mur (ciemne bele u dołu, grafitowe pasy), siatki, ognisko, worki i pachołki nie wchodzą w modele, spawn robota za żebrem; przywołanie obejrzane w grze, sonda 0 pułapek. Zostało 13 ostrzeżeń map:qa: hałdy tła leżące na sobie za murem oraz obwiednia żeber, które są puste w środku.
 5. [ ] Testy map, map:qa, scalenie, push, graf graphify, krótki raport.
 
 ## Dziennik

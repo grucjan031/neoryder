@@ -366,8 +366,8 @@ export function furnish(k, p) {
   }
   outline(k, -19, -1, 3.1, 3.1, 'neon_violet');
   for (const x of [-13, -15.5]) p.prop('lab_cryo_server_rack', x, -6.8);
-  table(k, -12, 2.5, 1.8, 0.7);
-  monitor(k, -12, 1.5, 2.5, 0.6, 1.2, 2, 'med_screen_scan', true);
+  table(k, -12, 1.6, 1.8, 0.7);
+  monitor(k, -12, 1.5, 1.6, 0.6, 1.2, 2, 'med_screen_scan', true);
   for (const z of [-4.3, 2.6]) {
     p.prop('lab_cryo_server_rack', -26.85, z, 0, 1);
     box(k, -24.8, 0.045, z, 3.2, 0.09, 0.24, 'rubber');
@@ -427,8 +427,9 @@ export function furnish(k, p) {
       { x: 14 * s, z: -23 },
       'Drzewo rośnie na wyspie w środku sadzawki.',
     );
-    roundCollider(k, 14 * s, 0, -23, 5.8, 0.42);
-    roundCollider(k, 14 * s, 0.42, -23, 2.5, 7.4);
+    // Płytka woda do brodzenia: niższa krawędź niż próg nawigacji, więc sadzawka nie jest azylem.
+    roundCollider(k, 14 * s, 0, -23, 5.8, 0.18);
+    roundCollider(k, 14 * s, 0.18, -23, 2.5, 7.64);
     for (const [x, z] of [
       [6, -16],
       [21, -16],
