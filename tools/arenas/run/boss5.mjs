@@ -13,7 +13,14 @@ import { createRng, writeJson } from '../lib/arena.mjs';
 
 const WALL = 25.5; // apotema niewidzialnej ściany (= tuning.mountain.wallApothemM)
 /** Kopia parametrów kopuły z tuning.mountain (test boss5Room pilnuje zgodności). */
-const DOME = { start: 18, wall: 25.5, wallDrop: 0.2, rim: 30, rimDrop: 2.2 };
+const DOME = {
+  start: 18,
+  wall: 25.5,
+  wallDrop: 0.2,
+  rim: 30,
+  rimDrop: 2.2,
+  crag: 1.9,
+};
 const root = (p) => fileURLToPath(new URL(`../../../${p}`, import.meta.url));
 const bounds = JSON.parse(
   readFileSync(root('src/data/render/mapModelBounds.json'), 'utf8'),
@@ -52,6 +59,32 @@ const octagonDistance = (x, z) => {
   const local = ((((a + o / 2) % o) + o) % o) - o / 2;
   return r * Math.cos(local);
 };
+const hash2 = (x, z) => {
+  const s = Math.sin(x * 127.1 + z * 311.7) * 43758.5453;
+  return s - Math.floor(s);
+};
+function valueNoise(x, z) {
+  const ix = Math.floor(x),
+    iz = Math.floor(z);
+  const ease = (f) => f * f * (3 - 2 * f);
+  const ux = ease(x - ix),
+    uz = ease(z - iz);
+  const a = hash2(ix, iz),
+    b = hash2(ix + 1, iz),
+    c = hash2(ix, iz + 1),
+    d = hash2(ix + 1, iz + 1);
+  return a + (b - a) * ux + (c - a) * uz + (a - b - c + d) * ux * uz;
+}
+const noise2 = (x, z) =>
+  ((valueNoise(x, z) * 2 - 1) * 0.5 +
+    (valueNoise(x * 2.03, z * 2.03) * 2 - 1) * 0.25) /
+  0.75;
+/** Poszarpany skraj za ścianą (lustro rimRelief z src/render/mountainLayout.ts). */
+function crag(x, z, f) {
+  const hump = noise2(x / 6.5 + 3, z / 6.5 - 8);
+  const tooth = 1 - Math.abs(noise2(x / 2.1 - 4, z / 2.1 + 6)) * 2.4;
+  return DOME.crag * (0.75 * hump + 0.45 * tooth) * f * f * (3 - 2 * f);
+}
 /** Wysokość kopuły szczytu bez mikrorzeźby (lustro domeHeight z src/render/mountainLayout.ts). */
 export function dome(x, z) {
   const q = octagonDistance(x, z);
@@ -60,7 +93,9 @@ export function dome(x, z) {
   const inner = -DOME.wallDrop * t * t * (3 - 2 * t);
   if (q <= DOME.wall) return inner;
   const f = Math.min(1, (q - DOME.wall) / (DOME.rim - DOME.wall));
-  return inner - (DOME.rimDrop - DOME.wallDrop) * Math.pow(f, 1.5);
+  return (
+    inner - (DOME.rimDrop - DOME.wallDrop) * Math.pow(f, 1.5) + crag(x, z, f)
+  );
 }
 
 export default function generate() {
@@ -254,6 +289,52 @@ export default function generate() {
     const r = rimR(a, WALL + 3);
     model(role, Math.sin(a) * r, -Math.cos(a) * r, a * 2.1, s);
   }
+
+  // Skraj na tle chmur: nieregularne gromady progów skalnych, głazów, zasp i kosodrzewiny na poszarpanej krawędzi.
+  const edgeSets = [
+    [
+      ['ledge_low', 0, 1.5],
+      ['boulder_b', 1.9, 1.3],
+      ['rubble_a', -1.8, 1.4],
+    ],
+    [
+      ['pine_c', 0, 1.5],
+      ['boulder_a', 1.6, 1.7],
+    ],
+    [
+      ['low_a', 0, 1.6],
+      ['drift_a', 1.7, 1.4],
+      ['pine_a', -2, 1.2],
+    ],
+    [
+      ['drift_b', 0, 1.6],
+      ['low_b', 1.8, 1.5],
+    ],
+    [
+      ['pine_d', 0, 1.6],
+      ['ledge_low', -1.9, 1.2],
+      ['boulder_b', 1.7, 0.9],
+    ],
+  ];
+  let edge = 0;
+  for (let a = 0.1, i = 0; a < Math.PI * 2; i++) {
+    for (const [role, along, scale] of edgeSets[
+      (i * 2 + (i % 3)) % edgeSets.length
+    ]) {
+      const b = a + along / DOME.rim;
+      const r = rimR(b, DOME.rim - rand(0.1, 1.9));
+      model(
+        role,
+        Math.sin(b) * r,
+        -Math.cos(b) * r,
+        rand(0, 6.2),
+        r2(scale * rand(0.75, 1.15)),
+      );
+      edge++;
+    }
+    a += rand(4.2, 7.4) / DOME.rim;
+  }
+  if (edge < 60) throw new Error(`Za mało skał na skraju: ${edge}`);
 
   return {
     id: 'boss5',

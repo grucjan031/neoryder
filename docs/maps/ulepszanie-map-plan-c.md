@@ -18,9 +18,11 @@ Oceny „przed” po obejrzeniu wszystkich arkuszy obchodu (cztery kierunki z 6�
 | run19 | kopuła i drzewo znakomite; ciemne płyty w śluzach                                                       | 119 → 0                                                      | 8,3   | 9,0 | jezioro pod prądem, mgła chłodząca, tryb nocny, wisząca wyspa ogrodu                              | etap 2 gotowy |
 | run27 | gęsta i klimatyczna; pojedyncze puste ściany                                                            | 83 → 0                                                       | 8,5   | 9,0 | Dzwon Echa, Kamień, światła sali, fundusz sekty                                                   | etap 2 gotowy |
 | boss5 | szczyt we mgle piękny; pudło drzwi na zboczu                                                            | – → Kane stał bezczynnie, gdy gracz był na skale: naprawione | 8,0   | 8,5 | – (dzika przyroda)                                                                                | etap 2 gotowy |
-| boss6 | jaskinia dobra; środek areny ciemny, plamy przepaleń na ścianach                                        | – → zatrzymanie gry na 4 s przy rozszczepieniu: naprawione   | 8,0   | 8,8 | stalaktyty do zestrzelenia, prąd w kałuży, agregat                                                | etap 2 gotowy |
+| boss6 | jaskinia dobra; środek areny ciemny, plamy przepaleń na ścianach                                        | – → zatrzymanie gry na 4 s przy rozszczepieniu: naprawione   | 8,0   | 8,4 | stalaktyty do zestrzelenia, prąd w kałuży, agregat                                                | etap 2 gotowy |
 
-**Następny krok:** brak. Wszystkie mapy agenta C i dogrywka gotowe; pełny vitest i krótkie e2e (47/47) wykonane 23 grudnia.
+**Następny krok:** druga dogrywka po surowym obchodzie z losowych punktów (23 grudnia): boss5 i boss6 poprawione; teraz
+run18 (prawdziwy etap 2: `_run18Refit.mjs`, tekstury `run18-prompts.json`, modele `run18_koszary.py`), potem run2
+(ostatnie piętro, tył parteru, białe plamy), przegląd run17, run19–run22, run26, run27.
 
 ## Stan bazy elementów interaktywnych
 
@@ -126,8 +128,10 @@ Nieruszone: sterowanie mechanizmami przez wrogów (wrogowie ich nie używają).
   porosty na skałach mają fakturę granitu zamiast płaskich żółtych plam, murawa jaśniejsza, więc pole walki jest czytelniejsze.
 - Do 9 brakuje: łagodnych krawędzi śniegu na skałach (z bliska widać ostre wielokąty) i obiektu przyciągającego wzrok na arenie.
 - Bez elementów interaktywnych: dzika przyroda bez urządzeń, zgodnie ze zleceniem.
+- Druga dogrywka: prosta krawędź murawy zamieniona w poszarpany skraj (`rimRelief`: garby, zęby i wyrwy do 1,9 m) z trawą
+  aż po brzeg i nieregularnymi gromadami głazów, progów, śniegu i kosodrzewiny. Przedtem ocena była zawyżona.
 
-### boss6: ocena 8,0 → 8,8
+### boss6: ocena 8,0 → 8,4
 
 - **Zatrzymanie gry na ok. 4 s** przy pierwszym rozszczepieniu Twina i drugie po jego śmierci: połowa wnosiła własne
   światła, co kompilowało od nowa wszystkie shadery. Światła ostrzy mają teraz stałą liczbę; najdłuższa klatka
@@ -137,6 +141,8 @@ Nieruszone: sterowanie mechanizmami przez wrogów (wrogowie ich nie używają).
   w kałuży z dwóch skrzynek, agregat obozu gaszący światła na 6 s i ogłuszający Twina.
 - **Światło:** girlanda nad środkiem oświetla pole walki; światła taśm LED słabsze i dalej od skały, bez przepaleń.
 - Skrzynka przy bazie obrócona do kałuży: dźwignię zasłaniał stalagmit.
+- Druga dogrywka: białe, poszarpane łaty na zachodniej ścianie robiło mocne światło taśmy LED 2,4 m od skały; stoi teraz
+  4,2 m dalej i świeci słabiej, lampa składu nie przepala stalagmitów. Do 9 brakuje jaśniejszych planów w głębi komory.
 
 ## Poprawki wspólne znalezione przy mapach
 

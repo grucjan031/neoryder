@@ -195,10 +195,10 @@ export default function generate() {
   put('cave_cable_run_b', 5.6, 0, -14.0, 0.9);
   const screenGlow = { groundGlow: false };
   light(-0.8, 1.6, -14.4, '#b5ffc8', 8, 8, { ...screenGlow, priority: 8 });
-  lamp('cave_work_lamp', -5.2, -12.8, 2.05, '#fff1d6', 38, 19, KEY);
+  lamp('cave_work_lamp', -5.2, -12.8, 2.05, '#fff1d6', 35, 19, KEY);
   lamp('cave_work_lamp_single', 8.6, -11.2, -2.3, '#ffd59a', 32, 17);
   // Ciepły naświetlacz skierowany na biurka (od strony pola walki).
-  lamp('cave_work_lamp_single', 2.9, -12.0, -2.33, '#ffc87a', 30, 11, KEY);
+  lamp('cave_work_lamp_single', 2.9, -12.0, -2.33, '#ffc87a', 24, 11, KEY);
 
   // --- Skład (zachód): skrzynie pod plandeką, walizki sprzętowe, beczki, naświetlacz w stronę komory.
   gear('cave_crate_tarp', -17.0, -2.6, 1.35);
@@ -206,7 +206,7 @@ export default function generate() {
   gear('cave_case_stack', -17.2, 1.2, 1.7);
   gear('lux_boxes', -17.7, -5.1, 1.2);
   gear('cave_barrels', -14.6, 9.2, 0.4);
-  lamp('cave_work_lamp_single', -14.6, -1.2, 1.45, '#fff1d6', 34, 18);
+  lamp('cave_work_lamp_single', -14.6, -1.2, 1.45, '#ffe2b4', 22, 18);
 
   // --- Plac ćwiczeń szermierza (zachód, pod girlandą): dwa słupy z nacięciami.
   gear('cave_training_post', -12.4, 1.6, 0.4);
@@ -253,7 +253,10 @@ export default function generate() {
     const pts = stripPath(def);
     const [x, y, z] = pts[Math.round(0.5 * (pts.length - 1))];
     const l = Math.hypot(x, z);
-    light(x - (x / l) * 2.4, y - 0.3, z - (z / l) * 2.4, STRIP_LIGHT[def[3]], 18, 13, { groundGlow: false });
+    // Z dala od skały i słabiej: mocne światło tuż przy ścianie przepalało ją w poszarpane białe łaty.
+    light(x - (x / l) * 4.2, y - 0.8, z - (z / l) * 4.2, STRIP_LIGHT[def[3]], def[3] === 'neon_white' ? 15 : 20, 15, {
+      groundGlow: false,
+    });
   });
 
   // --- Girlandy żarówek między kolumnami i ścianą.

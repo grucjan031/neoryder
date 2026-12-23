@@ -51,3 +51,5 @@ magenta) nie występują w otoczeniu.
 - Kane dosięga gracza także na szczytach skał: teleportem w każdej fazie, kulami w fazach 1–2, deszczem kolców w fazie 3.
 - Światło ostrza bierze się z puli o stałej liczbie świateł (`src/render/steadyLights.ts`), bez przycięć przy zniknięciu.
 - `tests/unit/bossDuelRooms.test.ts`: wszystkie fazy i wzorce na prawdziwej arenie, granice, koniec walki.
+- Skraj szczytu za ścianą jest poszarpany: `rimRelief` w `mountainLayout.ts` (`tuning.mountain.rimCragM`, `rimCragFadeM`),
+  lustro w generatorze (`DOME.crag`), a na krawędzi stoją nieregularne gromady skał, śniegu i kosodrzewiny.

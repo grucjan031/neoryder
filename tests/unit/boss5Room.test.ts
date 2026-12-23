@@ -75,7 +75,7 @@ describe('boss5 — dziki szczyt', () => {
     const t = tuning.mountain;
     expect(summitHeight(0, 10)).toBe(0);
     const edge = rimRadius(Math.PI, t.rimApothemM);
-    expect(summitHeight(0, edge)).toBeCloseTo(-t.domeRimDropM, 3);
+    expect(summitHeight(0, edge)).toBeCloseTo(domeHeight(0, edge), 3);
     expect(summitHeight(0, edge + 200)).toBeLessThan(t.cloudSeaY);
     const enabled = tuning.render.panoramaEnabled;
     tuning.render.panoramaEnabled = 1;
