@@ -61,12 +61,7 @@
   },
   "auditIgnore": [
     {
-      "path": "blocks[746]",
-      "reason": "Fałszywy otwór: szczelina między dwiema szafami na akta (x 14,25), nie drzwi; pylon bramki laserowej stoi celowo na jej osi.",
-      "rule": "modelInPassage"
-    },
-    {
-      "path": "blocks[894]",
+      "path": "blocks[890]",
       "reason": "Fałszywy otwór: 0,74 m szczeliny między segmentami ściany z listew (x −6,37…−5,63) to szew okładziny, nie przejście; osłona na wysokości pasa stoi za nim celowo.",
       "rule": "modelInPassage"
     }
@@ -9073,26 +9068,11 @@
     {
       "instance": true,
       "material": "metal",
-      "model": "lab_locker_bench",
-      "position": {
-        "x": -5.8,
-        "y": 0.25,
-        "z": 17.2
-      },
-      "size": {
-        "x": 2.2,
-        "y": 0.5,
-        "z": 0.8
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
       "model": "off_lounge_sofa",
       "position": {
         "x": -5.8,
         "y": 0.475,
-        "z": 15.6
+        "z": 16.1
       },
       "size": {
         "x": 2.6,
@@ -9107,7 +9087,7 @@
       "position": {
         "x": -5.8,
         "y": 0.475,
-        "z": 18.8
+        "z": 18.3
       },
       "rotation": {
         "x": 0,
@@ -9125,7 +9105,7 @@
       "material": "metal",
       "model": "mall_bench",
       "position": {
-        "x": -3.4,
+        "x": -3,
         "y": 0.425,
         "z": 17.2
       },
@@ -9157,26 +9137,11 @@
     {
       "instance": true,
       "material": "metal",
-      "model": "lab_locker_bench",
-      "position": {
-        "x": 5.8,
-        "y": 0.25,
-        "z": 17.2
-      },
-      "size": {
-        "x": 2.2,
-        "y": 0.5,
-        "z": 0.8
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
       "model": "off_lounge_sofa",
       "position": {
         "x": 5.8,
         "y": 0.475,
-        "z": 15.6
+        "z": 16.1
       },
       "size": {
         "x": 2.6,
@@ -9191,7 +9156,7 @@
       "position": {
         "x": 5.8,
         "y": 0.475,
-        "z": 18.8
+        "z": 18.3
       },
       "rotation": {
         "x": 0,
@@ -9209,7 +9174,7 @@
       "material": "metal",
       "model": "mall_bench",
       "position": {
-        "x": 3.4,
+        "x": 3,
         "y": 0.425,
         "z": 17.2
       },
@@ -9229,7 +9194,7 @@
       "material": "metal",
       "model": "off_lounge_sofa",
       "position": {
-        "x": 7.95,
+        "x": 8.9,
         "y": 0.475,
         "z": 17.2
       },
@@ -12284,49 +12249,9 @@
       "material": "metal",
       "model": "off_office_chair",
       "position": {
-        "x": 19.6,
-        "y": 0.525,
-        "z": 28.85
-      },
-      "rotation": {
-        "x": 0,
-        "y": 3.141592653589793,
-        "z": 0
-      },
-      "size": {
-        "x": 0.7,
-        "y": 1.05,
-        "z": 0.7
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "off_office_chair",
-      "position": {
         "x": 21.4,
         "y": 0.525,
         "z": 26.35
-      },
-      "size": {
-        "x": 0.7,
-        "y": 1.05,
-        "z": 0.7
-      }
-    },
-    {
-      "instance": true,
-      "material": "metal",
-      "model": "off_office_chair",
-      "position": {
-        "x": 21.4,
-        "y": 0.525,
-        "z": 28.85
-      },
-      "rotation": {
-        "x": 0,
-        "y": 3.141592653589793,
-        "z": 0
       },
       "size": {
         "x": 0.7,
@@ -12609,7 +12534,7 @@
       "position": {
         "x": 14.25,
         "y": 1.05,
-        "z": 12.5
+        "z": 12.8
       },
       "rotation": {
         "x": 0,
@@ -12629,7 +12554,7 @@
       "position": {
         "x": 14.25,
         "y": 1.05,
-        "z": 15.8
+        "z": 15.2
       },
       "rotation": {
         "x": 0,
@@ -12647,7 +12572,7 @@
       "position": {
         "x": 14.53,
         "y": 1.2,
-        "z": 18.2
+        "z": 17.31
       },
       "rotation": {
         "x": 0,
@@ -17481,9 +17406,24 @@
     {
       "instance": true,
       "material": "metal",
+      "model": "off_office_planter",
+      "position": {
+        "x": 15,
+        "y": 10.325,
+        "z": -39.2
+      },
+      "size": {
+        "x": 2.4,
+        "y": 1.45,
+        "z": 0.9
+      }
+    },
+    {
+      "instance": true,
+      "material": "metal",
       "model": "mall_kurogane_display",
       "position": {
-        "x": 19.5,
+        "x": 18.6,
         "y": 10.85,
         "z": -40.2
       },
@@ -17518,7 +17458,7 @@
       "material": "metal",
       "model": "lab_classified_cabinet",
       "position": {
-        "x": 22.2,
+        "x": 21.15,
         "y": 10.7,
         "z": -40.2
       },
@@ -17704,9 +17644,9 @@
       "material": "container_graphite",
       "model": "crate_small",
       "position": {
-        "x": 21.8,
+        "x": 23.2,
         "y": 9.85,
-        "z": -41.3
+        "z": -41.2
       },
       "size": {
         "x": 0.5,
@@ -20337,7 +20277,7 @@
       "position": {
         "x": 14.459999999999999,
         "y": 0,
-        "z": 18.2
+        "z": 17.31
       },
       "yaw": 1.5707963267948966
     },

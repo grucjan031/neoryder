@@ -289,6 +289,18 @@ function danceFloor(k) {
       i++;
     }
   // Barwne plamy z kratownicy.
+  // Brzegi sali: po parze przy ścianie foyer i przy scenie, każda działa tylko w swojej połowie.
+  for (const [x, z, c, z0, z1] of [
+    [-8, 12.6, COLOR.blue, 2, 17],
+    [8, 12.6, COLOR.violet, 2, 17],
+    [-11, -6.5, COLOR.violet, -16, 3],
+    [11, -6.5, COLOR.blue, -16, 3],
+  ])
+    k.light(x, 4.2, z, c, 46, 12, {
+      groundGlow: false,
+      priority: 2.5,
+      visibleFrom: { x0: -20, x1: 20, z0, z1 },
+    });
   for (const [x, z, c] of [
     [-6.5, -4.5, COLOR.violet],
     [6.5, 6.5, COLOR.blue],

@@ -384,6 +384,9 @@ export function technical(k) {
   for (const x of [9.4, 12.1])
     deco(k, 'off_acoustic_wall_panel', x, 0.75, 3.92, Math.PI);
   deco(k, 'off_acoustic_wall_panel', 9.6, 0.75, -6.92);
+  // Podgląd programu nad konsolami i pasy wygłuszenia przy wejściu wydawcy.
+  deco(k, 'res_cctv_monitor_wall', 17.83, 1.25, 1.88, -Q, 0.75);
+  deco(k, 'off_acoustic_wall_panel', 16.25, 0.75, -6.78);
   deco(k, 'res_cctv_monitor_wall', 17.83, 0.35, -5.55, -Q, 0.7);
   prop(k, 'res_cctv_monitor_wall', 17.83, -2.1, 1.43, -1);
   // Stosy waliz transportowych, otwarte regały i stanowisko wydania.
@@ -403,6 +406,10 @@ export function technical(k) {
   prop(k, 'bw_stn_luggage_cart', 14, 15.6, 0, 0.5);
   deco(k, 'off_acoustic_wall_panel', 17.74, 0.7, 11, -Q);
   prop(k, 'off_executive_desk', 11.3, 5.4);
+  // Plakaty nad stanowiskiem wydania oraz kuframi ekipy.
+  show(k, 'quiz', 10.35, 2.42, 4.4, 0, 1.8);
+  show(k, 'morning', 12.2, 2.42, 4.4, 0, 1.8);
+  show(k, 'weather', 17.77, 2.42, 13.9, -1, 1.8);
   plaque(k, 'store', 13, 2.84, 18.84, 4.1, 1.025, 2);
   for (const z of [-14.1, -9.1, -2, 7.2, 14.4]) {
     box(k, 13, 3.8, z, 4.9, 0.18, 0.32, 'machine', overhead);

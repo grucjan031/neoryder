@@ -7317,6 +7317,78 @@
       "range": 5
     },
     {
+      "color": "#3d7bff",
+      "groundGlow": false,
+      "intensity": 46,
+      "position": {
+        "x": -8,
+        "y": 4.2,
+        "z": 12.6
+      },
+      "priority": 2.5,
+      "range": 12,
+      "visibleFrom": {
+        "x0": -20,
+        "x1": 20,
+        "z0": 2,
+        "z1": 17
+      }
+    },
+    {
+      "color": "#8a5cff",
+      "groundGlow": false,
+      "intensity": 46,
+      "position": {
+        "x": 8,
+        "y": 4.2,
+        "z": 12.6
+      },
+      "priority": 2.5,
+      "range": 12,
+      "visibleFrom": {
+        "x0": -20,
+        "x1": 20,
+        "z0": 2,
+        "z1": 17
+      }
+    },
+    {
+      "color": "#8a5cff",
+      "groundGlow": false,
+      "intensity": 46,
+      "position": {
+        "x": -11,
+        "y": 4.2,
+        "z": -6.5
+      },
+      "priority": 2.5,
+      "range": 12,
+      "visibleFrom": {
+        "x0": -20,
+        "x1": 20,
+        "z0": -16,
+        "z1": 3
+      }
+    },
+    {
+      "color": "#3d7bff",
+      "groundGlow": false,
+      "intensity": 46,
+      "position": {
+        "x": 11,
+        "y": 4.2,
+        "z": -6.5
+      },
+      "priority": 2.5,
+      "range": 12,
+      "visibleFrom": {
+        "x0": -20,
+        "x1": 20,
+        "z0": -16,
+        "z1": 3
+      }
+    },
+    {
       "color": "#8a5cff",
       "floorY": 0.06,
       "groundGlow": true,

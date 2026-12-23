@@ -73,8 +73,9 @@ export default function generate() {
   // Grunt: błoto z olejem, szeroko poza ścianę (hałdy stoją na nim).
   block(72, 1, 72, 0, -0.5, 0, 'junk_ground');
 
-  // --- Ściana z bel zgniecionych aut (2–3 warstwy, lekko krzywo), przerwa na wejście.
+  // --- Ściana z bel zgniecionych aut, przerwa na wejście.
   const baleModels = ['junk_bale_a', 'junk_bale_b', 'junk_bale_c'];
+  const lowerBales = ['junk_bale_b', 'junk_bale_b', 'junk_bale_c'];
   const crushedCars = [
     'junk_crushed_car_a',
     'junk_crushed_car_b',
@@ -87,7 +88,8 @@ export default function generate() {
     const bale = (along, depth, y, h) => {
       const [x, z] = axis === 'x' ? [along, depth] : [depth, along];
       decor.push({
-        model: pick(baleModels),
+        // Dolne warstwy z ciemniejszych bel, barwne blachy na koronie.
+        model: pick(y < 2.5 ? lowerBales : baleModels),
         position: v(x, y, z),
         yaw: r2(across + (rng() < 0.5 ? 0 : Math.PI) + rand(-0.1, 0.1)),
         scale: r2(h / 1.34),
@@ -161,8 +163,8 @@ export default function generate() {
   block(4.4, 0.5, 0.5, 0, 4.2, HALF + 1, 'junk_rust_plate');
   for (const x of [-2.2, 2.2])
     block(0.4, 4.4, 0.4, x, 2.2, HALF + 1, 'junk_rust_plate');
-  prop('ab_cage_fence_torn', -3.9, HALF + 0.2, 0, 1, 0, false);
-  prop('ab_cage_fence_torn', 3.9, HALF + 0.2, Math.PI, 1, 0, false);
+  prop('ab_cage_fence_torn', -3.9, HALF - 0.45, 0, 1, 0, false);
+  prop('ab_cage_fence_torn', 3.9, HALF - 0.45, Math.PI, 1, 0, false);
 
   // --- Hałdy złomu za ścianą (tło, bez wpływu na walkę).
   for (let i = 0; i < 46; i++) {
@@ -322,7 +324,7 @@ export default function generate() {
 
   // --- Ogniska w beczkach (ciepłe światło i dym), latarnie sodowe.
   for (const [x, z] of [
-    [-7.5, -5],
+    [-6.4, -5.8],
     [8, 6],
     [-10, 13],
     [3, -16],
@@ -423,7 +425,10 @@ export default function generate() {
   light(20.4, 8.4, 4, '#ffd2a0', 18, 11);
 
   // --- Gęsty drobny złom na ziemi (omija osłony, spawny i tor ostrzału w osi areny).
+  // Robot pojawia się za żebrem. Zachowaj też przejazd za nim, wzdłuż muru.
+  const botSpawn = { x: 8, z: -16 };
   const keepClear = [
+    [botSpawn.x, botSpawn.z, 1.5],
     [0, 18, 3],
     [0, -9, 4.5],
     [mx, mz, 2.6],
@@ -473,22 +478,30 @@ export default function generate() {
   // Rozrzucone pakiety aut i małe sterty opon (modele, bez płaskich płyt).
   scatter(5, 2.2, (x, z) => prop(pick(crushedCars), x, z, rand(0, 6.28)));
   scatter(6, 1.0, (x, z) => prop('junk_tire_pile', x, z, rand(0, 6.28), 0.45));
-  scatter(6, 0.8, (x, z) =>
-    prop('city_trash_bags', x, z, rand(0, 3), 1, 0, false),
-  );
+  scatter(6, 0.8, (x, z) => {
+    const yaw = rand(0, 3);
+    // Podstawy wież oświetleniowych w narożnikach muszą zostać wolne.
+    if (Math.hypot(Math.abs(x) - 19, Math.abs(z) - 19) > 1.5)
+      prop('city_trash_bags', x, z, yaw, 1, 0, false);
+  });
   scatter(5, 1.2, (x, z) =>
     prop('ab_cardboard_scatter', x, z, rand(0, 3), 1, 0, false),
   );
-  scatter(5, 1.3, (x, z) =>
-    prop('ab_roof_sheet_fallen', x, z, rand(0, 3), 1, 0, false),
-  );
+  const sheets = [];
+  scatter(5, 1.3, (x, z) => {
+    sheets.push([x, z]);
+    prop('ab_roof_sheet_fallen', x, z, rand(0, 3), 1, 0, false);
+  });
   scatter(4, 0.7, (x, z) => prop('ab_shopping_cart', x, z, rand(0, 3)));
   scatter(4, 0.8, (x, z) => prop('ab_crate_broken', x, z, rand(0, 3)));
   scatter(4, 1.7, (x, z) => prop('junk_scrap_heap_small', x, z, rand(0, 6.28)));
   scatter(3, 2.2, (x, z) => prop(pick(crushedCars), x, z, rand(0, 6.28)));
-  scatter(6, 0.4, (x, z) =>
-    prop('city_traffic_cone', x, z, rand(0, 3), 1, 0, false),
-  );
+  scatter(6, 0.4, (x, z) => {
+    const yaw = rand(0, 3);
+    // Pachołek nie przebija leżącej blachy.
+    if (sheets.every(([sx, sz]) => Math.hypot(sx - x, sz - z) > 1.8))
+      prop('city_traffic_cone', x, z, yaw, 1, 0, false);
+  });
   scatter(4, 0.5, (x, z) => prop('ab_burn_barrel', x, z, rand(0, 3)));
 
   // --- Stalowa rama trzymająca mur z bel: słupy co ~6 m, belka ściągająca, lampka na co drugim słupie.
@@ -516,7 +529,7 @@ export default function generate() {
           ? [mid, sign * (face - 0.05)]
           : [sign * (face - 0.05), mid];
       const [sx, sz] = axis === 'x' ? [len, 0.12] : [0.12, len];
-      block(sx, 0.16, sz, x, y, z, 'junk_rust_plate');
+      block(sx, 0.38, sz, x, y, z, 'container_graphite');
     }
   };
   frame('x', -1, -HALF + 1, HALF - 1);
@@ -734,7 +747,7 @@ export default function generate() {
       rand(2, 4),
       0.6,
     );
-  floorDecal('ab_soot_scorch', -7.5, -5, 3, 3, 0.7);
+  floorDecal('ab_soot_scorch', -6.4, -5.8, 3, 3, 0.7);
   floorDecal('ab_soot_scorch', 8, 6, 3, 3, 0.7);
   floorDecal('crack_floor', 0, -6, 5, 5, 0.5);
   for (let i = 0; i < 12; i++)
@@ -818,7 +831,7 @@ export default function generate() {
       { x: -17, z: 8 },
       { x: 16, z: 8 },
       { x: -7, z: -16 },
-      { x: 7, z: -18 },
+      botSpawn,
     ],
     doors: [
       {

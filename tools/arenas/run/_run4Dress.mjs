@@ -88,7 +88,7 @@ function crates(k, p) {
     [29.4, Y_L1, 5.9],
     [-29.4, Y_L1, 5.9],
     [-21.8, Y_L2, -41.3],
-    [21.8, Y_L2, -41.3],
+    [23.2, Y_L2, -41.2],
   ];
   const place = (list, size, model) => {
     for (const [x, y, z] of list) {

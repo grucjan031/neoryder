@@ -6,6 +6,9 @@ Status: **projekt zatwierdzony przez architekta (2026-11-26), wiąże wykonawcó
 - Wzorzec jakości i techniki: [run3](run3.md) (§1.2 nauczki obowiązują w całości), [run1](run1.md), [kontrakt pokoi](../systems/rooms.md), [ADR 0006](../adr/0006-neon-noir.md).
 - Pule: `src/data/sectors/bulwar.json` → `roomPools.combat` i `roomPools.elite` = `["run5"]` (obsada Helixy i `eliteGuarantee: helixGuard` bez zmian).
 
+
+**Osłony na posadzkach:** `floorCover` w `_run5Dress.mjs` stawia w największych lukach sal ślady przerwanej ewakuacji: nosze (`run5_gurney`), parawany (`run5_curtain`) i wyspy sterylizacji (`run5_island`). Omija linie między drzwiami, środek sali, kryjówki i cywilów oraz zostawia metr wolnego przejścia. Sadzawki z drzewami helisy są płytkie i można w nich brodzić, więc wrogowie sięgają gracza także tam.
+
 ## 1. Idea miejsca
 
 Bezpłatna przychodnia Helixy zajmuje całe 61. piętro wieży nad Bulwarem. Pacjent widzi rejestrację, aptekę-automat i sterylne gabinety. Im głębiej, tym mniej „bezpłatnie”: blok operacyjny wszczepia implanty, Zakład Kalibracji stroi Akordy do żywego kamertonu, a oddział regeneracji od wczoraj jest „kwarantanną”. Na końcu trasy czeka Atrium — dwukondygnacyjny ogród zimowy ze szklanymi ścianami na trzy strony, za którymi pada deszcz i żyje miasto: sunące pojazdy, migające światła wież, hologramy reklam. Wyjście to panoramiczna winda towarowa w północnym trzonie Atrium.

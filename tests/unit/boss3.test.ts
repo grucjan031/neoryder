@@ -113,6 +113,24 @@ function setup(pattern: BossPattern, distance: number, wallZ?: number) {
 }
 
 describe('boss3 — Laboratorium projektu GOLIAT', () => {
+  it('zbiorniki pod pomostem mają osobne modele i niewidoczne kolizje', () => {
+    const room = roomDefinitions.get('boss3')!;
+    const tanks = room.decor!.filter(
+      (d) => d.model.startsWith('gol_tank_') && d.position.z > 19.5,
+    );
+    expect(tanks).toHaveLength(3);
+    for (const tank of tanks) {
+      const { x, z } = tank.position;
+      expect(room.blocks).toContainEqual(
+        expect.objectContaining({
+          position: expect.objectContaining({ x, z }),
+          visible: false,
+          material: 'glass_clear',
+        }),
+      );
+    }
+  });
+
   it('jest pokojem bossa w obu sektorach, z naukowcami i spawnami w hali', () => {
     const room = roomDefinitions.get('boss3')!;
     expect(room.type).toBe('boss');

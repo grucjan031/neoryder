@@ -38,28 +38,150 @@ function reach(from: Goal, goal: Goal, navigator = nav): Goal[] {
   return path;
 }
 
+it('run4: wróg dociera między sofy, za biurka i do narożnika gabinetu', () => {
+  for (const goal of [
+    { x: -5.62, y: Y_L0, z: 17.17 },
+    { x: 20.82, y: Y_L0, z: 28.95 },
+    { x: 15.04, y: Y_L0, z: 14.5 },
+    { x: 23.18, y: Y_L2, z: -40.23 },
+  ])
+    reach(room.playerSpawn, goal, stairsNav);
+});
+
 // Wszystkie 8 biegów 4 klatek schodowych łączących Piętro 60 (0.0 m) <-> Piętro 61 (4.8 m) <-> Piętro 62 (9.6 m).
 const stairEnds = [
   // Klatka #1: Atrium Zachód (L0 <-> L1, X = -4.0)
-  { id: 'Klatka #1 dół L0', x: -4.0, y: Y_L0, aisle: 6.0, ramp: 4.0, rise: 0.48 },
-  { id: 'Klatka #1 spocznik M01-W S', x: -4.0, y: Y_M01, aisle: -1.0, ramp: 1.0, rise: -0.48 },
-  { id: 'Klatka #1 spocznik M01-W N', x: -4.0, y: Y_M01, aisle: -2.0, ramp: -4.0, rise: 0.48 },
-  { id: 'Klatka #1 góra L1', x: -4.0, y: Y_L1, aisle: -9.0, ramp: -7.0, rise: -0.48 },
+  {
+    id: 'Klatka #1 dół L0',
+    x: -4.0,
+    y: Y_L0,
+    aisle: 6.0,
+    ramp: 4.0,
+    rise: 0.48,
+  },
+  {
+    id: 'Klatka #1 spocznik M01-W S',
+    x: -4.0,
+    y: Y_M01,
+    aisle: -1.0,
+    ramp: 1.0,
+    rise: -0.48,
+  },
+  {
+    id: 'Klatka #1 spocznik M01-W N',
+    x: -4.0,
+    y: Y_M01,
+    aisle: -2.0,
+    ramp: -4.0,
+    rise: 0.48,
+  },
+  {
+    id: 'Klatka #1 góra L1',
+    x: -4.0,
+    y: Y_L1,
+    aisle: -9.0,
+    ramp: -7.0,
+    rise: -0.48,
+  },
   // Klatka #2: Panoramowa Wschód w R3 (L0 <-> L1, X = +12.0)
-  { id: 'Klatka #2 dół L0', x: 12.0, y: Y_L0, aisle: 21.0, ramp: 19.0, rise: 0.48 },
-  { id: 'Klatka #2 spocznik M01-E S', x: 12.0, y: Y_M01, aisle: 14.0, ramp: 16.0, rise: -0.48 },
-  { id: 'Klatka #2 spocznik M01-E N', x: 12.0, y: Y_M01, aisle: 13.0, ramp: 11.0, rise: 0.48 },
-  { id: 'Klatka #2 góra L1', x: 12.0, y: Y_L1, aisle: 6.0, ramp: 8.0, rise: -0.48 },
+  {
+    id: 'Klatka #2 dół L0',
+    x: 12.0,
+    y: Y_L0,
+    aisle: 21.0,
+    ramp: 19.0,
+    rise: 0.48,
+  },
+  {
+    id: 'Klatka #2 spocznik M01-E S',
+    x: 12.0,
+    y: Y_M01,
+    aisle: 14.0,
+    ramp: 16.0,
+    rise: -0.48,
+  },
+  {
+    id: 'Klatka #2 spocznik M01-E N',
+    x: 12.0,
+    y: Y_M01,
+    aisle: 13.0,
+    ramp: 11.0,
+    rise: 0.48,
+  },
+  {
+    id: 'Klatka #2 góra L1',
+    x: 12.0,
+    y: Y_L1,
+    aisle: 6.0,
+    ramp: 8.0,
+    rise: -0.48,
+  },
   // Klatka #3: Atrium Wschód (L1 <-> L2, X = +8.0)
-  { id: 'Klatka #3 dół L1', x: 8.0, y: Y_L1, aisle: -2.0, ramp: -4.0, rise: 0.48 },
-  { id: 'Klatka #3 spocznik M12-E S', x: 8.0, y: Y_M12, aisle: -9.0, ramp: -7.0, rise: -0.48 },
-  { id: 'Klatka #3 spocznik M12-E N', x: 8.0, y: Y_M12, aisle: -10.0, ramp: -12.0, rise: 0.48 },
-  { id: 'Klatka #3 góra L2', x: 8.0, y: Y_L2, aisle: -17.0, ramp: -15.0, rise: -0.48 },
+  {
+    id: 'Klatka #3 dół L1',
+    x: 8.0,
+    y: Y_L1,
+    aisle: -2.0,
+    ramp: -4.0,
+    rise: 0.48,
+  },
+  {
+    id: 'Klatka #3 spocznik M12-E S',
+    x: 8.0,
+    y: Y_M12,
+    aisle: -9.0,
+    ramp: -7.0,
+    rise: -0.48,
+  },
+  {
+    id: 'Klatka #3 spocznik M12-E N',
+    x: 8.0,
+    y: Y_M12,
+    aisle: -10.0,
+    ramp: -12.0,
+    rise: 0.48,
+  },
+  {
+    id: 'Klatka #3 góra L2',
+    x: 8.0,
+    y: Y_L2,
+    aisle: -17.0,
+    ramp: -15.0,
+    rise: -0.48,
+  },
   // Klatka #4: Atrium Zachód (L1 <-> L2, X = -8.0)
-  { id: 'Klatka #4 dół L1', x: -8.0, y: Y_L1, aisle: -2.0, ramp: -4.0, rise: 0.48 },
-  { id: 'Klatka #4 spocznik M12-W S', x: -8.0, y: Y_M12, aisle: -9.0, ramp: -7.0, rise: -0.48 },
-  { id: 'Klatka #4 spocznik M12-W N', x: -8.0, y: Y_M12, aisle: -10.0, ramp: -12.0, rise: 0.48 },
-  { id: 'Klatka #4 góra L2', x: -8.0, y: Y_L2, aisle: -17.0, ramp: -15.0, rise: -0.48 },
+  {
+    id: 'Klatka #4 dół L1',
+    x: -8.0,
+    y: Y_L1,
+    aisle: -2.0,
+    ramp: -4.0,
+    rise: 0.48,
+  },
+  {
+    id: 'Klatka #4 spocznik M12-W S',
+    x: -8.0,
+    y: Y_M12,
+    aisle: -9.0,
+    ramp: -7.0,
+    rise: -0.48,
+  },
+  {
+    id: 'Klatka #4 spocznik M12-W N',
+    x: -8.0,
+    y: Y_M12,
+    aisle: -10.0,
+    ramp: -12.0,
+    rise: 0.48,
+  },
+  {
+    id: 'Klatka #4 góra L2',
+    x: -8.0,
+    y: Y_L2,
+    aisle: -17.0,
+    ramp: -15.0,
+    rise: -0.48,
+  },
 ];
 
 it.each(stairEnds)(
@@ -78,9 +200,7 @@ it.each(stairEnds)(
       expect(Math.hypot(arrived.x - to.x, arrived.z - to.z)).toBeLessThan(0.6);
       for (const p of path) {
         expect(Math.abs(p.x - end.x)).toBeLessThan(1.2);
-        expect(p.z).toBeGreaterThanOrEqual(
-          Math.min(end.aisle, end.ramp) - 0.6,
-        );
+        expect(p.z).toBeGreaterThanOrEqual(Math.min(end.aisle, end.ramp) - 0.6);
         expect(p.z).toBeLessThanOrEqual(Math.max(end.aisle, end.ramp) + 0.6);
       }
     }
@@ -163,10 +283,19 @@ it('run4: wszystkie 10 pomieszczeń (R1..R10), Atrium (A0) i 3 przystanki windy 
     { id: 'Przystanek #0 Windy (L0)', goal: { x: 0, y: Y_L0, z: -11.5 } },
     { id: 'R4 Sala Konferencyjna Aegis', goal: { x: -16, y: Y_L1, z: 0 } },
     { id: 'R5 Sala Konferencyjna Vanguard', goal: { x: 20, y: Y_L1, z: -2 } },
-    { id: 'R6 Kuchnia i Strefa Socjalna Sky Lounge', goal: { x: -20, y: Y_L1, z: -18 } },
-    { id: 'R7 Serwerownia Biurowa i Drukarnia', goal: { x: 16, y: Y_L1, z: -18 } },
+    {
+      id: 'R6 Kuchnia i Strefa Socjalna Sky Lounge',
+      goal: { x: -20, y: Y_L1, z: -18 },
+    },
+    {
+      id: 'R7 Serwerownia Biurowa i Drukarnia',
+      goal: { x: 16, y: Y_L1, z: -18 },
+    },
     { id: 'Przystanek #1 Windy (L1)', goal: { x: 0, y: Y_L1, z: -10.5 } },
-    { id: 'R8 Szklane Gabinety Kierownictwa W', goal: { x: -16, y: Y_L2, z: -22 } },
+    {
+      id: 'R8 Szklane Gabinety Kierownictwa W',
+      goal: { x: -16, y: Y_L2, z: -22 },
+    },
     { id: 'R9 Foyer Zarządu i Gabinety E', goal: { x: 16, y: Y_L2, z: -22 } },
     { id: 'Przystanek #2 Windy (L2)', goal: { x: 0, y: Y_L2, z: -17.0 } },
     { id: 'R10 Gabinet Zarządu Penthouse', goal: { x: 0, y: Y_L2, z: -35 } },

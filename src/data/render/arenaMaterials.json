@@ -2611,7 +2611,7 @@
     "wetness": 0
   },
   "dc_hall_wall": {
-    "tint": "#57507c",
+    "tint": "#7a70ac",
     "scale": 0.5,
     "roughness": 0.9,
     "metalness": 0.02,
@@ -2638,7 +2638,7 @@
     "texture": "res_plush_carpet"
   },
   "dc_ceiling": {
-    "tint": "#3c3a4a",
+    "tint": "#55526c",
     "scale": 0.5,
     "roughness": 1,
     "metalness": 0,
@@ -2675,7 +2675,7 @@
   },
   "x51_ceiling": {
     "texture": "mall_acoustic_ceiling",
-    "tint": "#474a52",
+    "tint": "#8b8f9a",
     "scale": 0.5,
     "roughness": 1,
     "metalness": 0,
