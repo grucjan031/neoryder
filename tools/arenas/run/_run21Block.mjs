@@ -686,7 +686,7 @@ function domesticDetails(k) {
   put(k, 'blk_highchair', -10.15, 0, 2.5, 0);
   put(k, 'blk_kids_table', -6.3, 0, 3.9);
   k.deco('blk_schoolbag', -10.4, 0, 1.95, PI - 0.4);
-  put(k, 'blk_drying_rack', -6.2, 0, 2.7);
+  put(k, 'blk_drying_rack', -6.2, 0, 2.4);
   atBathWall(k, APARTMENTS[2], 7.3, 'blk_toy_chest');
   put(k, 'blk_stroller', -10.0, 0, 0.9, Q);
   // 74: spokojniejsza geometria, rolety, mundur korporacyjny i spakowana walizka.

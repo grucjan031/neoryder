@@ -207,27 +207,28 @@ function groundFloor(k, p) {
     box(k, cx, 0.85, cz + sz * 2.15, 6.7, 0.04, 0.04, 'hivis');
   for (const sx of [-1, 1])
     box(k, cx + sx * 3.35, 0.85, cz, 0.04, 0.04, 4.3, 'hivis');
-  // Wyspy wypoczynkowe: donica i dwie ławki.
+  // Wyspy wypoczynkowe: donica i dwie ławki. Odstęp 0,55 m jest za wąski dla gracza (kapsuła 0,7 m),
+  // więc nie ma szczeliny, do której wróg (prześwit 0,8 m) nie znajdzie drogi.
   for (const [x, z] of [
     [-8.5, 15],
     [9, -15],
   ]) {
     p.prop('mall_planter', x, z);
-    p.prop('mall_bench', x, z - 1.9);
-    p.prop('mall_bench', x, z + 1.9);
+    p.prop('mall_bench', x, z - 1.7);
+    p.prop('mall_bench', x, z + 1.7);
   }
   // Trzecia wyspa i planter przy ESC-1 przełamują wschodnią część atrium.
   p.prop('mall_planter', 9.2, 9.6);
-  p.prop('mall_bench', 9.6, 11.5);
+  p.prop('mall_bench', 9.6, 11.3);
   p.prop('mall_planter', 9.8, 15.5, 0, 1);
   p.prop('mall_planter', -9.5, -14.6);
-  p.prop('mall_bench', -9.5, -12.7);
-  p.prop('mall_bench', -9.5, -16.5);
+  p.prop('mall_bench', -9.5, -12.9);
+  p.prop('mall_bench', -9.5, -16.3);
   p.prop('mall_directory', -2.5, -10.5);
   p.prop('mall_directory', 2, 11.5);
   // Mniejsze wyspy na środku przecinają puste pole widoczne z pasażu wschodniego.
   for (const x of [1.15, 2.45]) p.prop('res_ficus_planter', x, -8.5);
-  p.prop('mall_bench', 1.8, -10.4);
+  p.prop('mall_bench', 1.8, -10.15);
   p.prop('mall_trash_bin', 5.6, -5.2);
   for (const x of [-2.25, -0.95]) p.prop('res_ficus_planter', x, 8.4);
   p.prop('mall_trash_bin', -1.6, 10.1);
@@ -339,10 +340,11 @@ function upperFloors(k, p) {
     for (const [x, z, kind] of sets[level].N) p.prop(kind, x, z, y, 0);
     for (const [x, z, kind] of sets[level].S) p.prop(kind, x, z, y, 0);
   }
-  // Mostki: ławki przy przeciwległych balustradach (środek zostaje wolny).
+  // Mostki: ławki przy balustradach (środek zostaje wolny). Na L2 obie od strony z = -3: za ławką przy
+  // drugiej balustradzie gracz stojący na poręczy był poza zasięgiem nawigacji wrogów.
   p.prop('mall_bench', -8.5, 3.6, LEVELS[1]);
   p.prop('mall_bench', 8.5, 5.4, LEVELS[1]);
-  p.prop('mall_bench', -8.5, -5.4, LEVELS[2]);
+  p.prop('mall_bench', -8.5, -3.6, LEVELS[2]);
   p.prop('mall_bench', 8.5, -3.6, LEVELS[2]);
   p.prop('mall_trash_bin', -11, 3.55, LEVELS[1]);
   p.prop('mall_trash_bin', 11, -3.55, LEVELS[2]);

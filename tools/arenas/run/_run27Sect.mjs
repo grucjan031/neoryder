@@ -384,7 +384,7 @@ function corridor(k, room, x0, x1) {
 function foyer(k) {
   const room = 'foyer';
   // Dawne foyer teatru zamienione na „recepcję” sekty: wieszak z szatami, księga gości, kasa biletowa.
-  put(k, 'met_ticket_booth', 3.9, 0, 7.6, -Q);
+  put(k, 'met_ticket_booth', 3.7, 0, 7.4, -Q);
   wallDecal(k, room, 'e', 3.2, 2.9, 'ech_recruit', 0.9, 1.2, { lit: true });
   put(k, 'dc_coat_rack', -4.6, 0, 8.9, PI);
   put(k, 'dc_velvet_rope', -2.65, 0, 1.6, 0);
@@ -463,8 +463,8 @@ function sanctuary(k) {
     candles(k, x, z, face(x, z, 0, -7.2), { lamp: false });
   }
   // Rzędy dawnych foteli teatralnych z tyłu sali (część połamana).
-  for (const z of [-3.9, -2.5]) for (const x of [-5.6, -3.4, 3.4, 5.6]) {
-    if (z === -2.5 && x === 5.6) {
+  for (const z of [-3.9, -2.3]) for (const x of [-5.6, -3.4, 3.4, 5.6]) {
+    if (z === -2.3 && x === 5.6) {
       put(k, 'blk_chair_fallen', x, 0, z, 0.6);
       continue;
     }
@@ -526,14 +526,14 @@ function planning(k) {
   wallDecal(k, room, 's', -17.6, 1.9, 'ech_iskra_crossed', 1.9, 0.95, { lit: true });
   wallDecal(k, room, 's', -12.2, 1.9, 'ech_kurogane_target', 1.4, 1.4, { lit: true });
   against(k, room, 'e', -17.6, 'lab_corkboard_evidence', { collide: false, y: 0.9 });
-  put(k, 'res_holo_globe_stand', -18.6, 0, -11.4, 0.4);
+  put(k, 'res_holo_globe_stand', -18.8, 0, -11.4, 0.4);
   against(k, room, 'n', -10.6, 'blk_bookshelf');
   against(k, room, 'n', -18.7, 'blk_bookshelf');
   k.deco('vlt_rug', -14.6, 0, -15.6, 0, 0.8);
   put(k, 'blk_wastebasket', -10.3, 0, -13.4, 0);
   k.deco('blk_papers', -11.2, 0, -11.2, 2.1);
   pendant(k, -14.6, -15.6, CANDLE, 5, 9, H, { priority: 1.5 });
-  light(k, -18.6, 2.0, -11.4, VIOLET, 2.4, 5);
+  light(k, -18.8, 2.0, -11.4, VIOLET, 2.4, 5);
 }
 
 function surveillance(k) {
@@ -622,7 +622,9 @@ function hiddenRoom(k) {
   k.deco('blk_pizza', -11.4, 1.0, 18.9, 0.3);
   k.deco('blk_mug', -11.0, 1.0, 18.6, 0);
   put(k, 'cave_case_stack', -14.0, 0, 19.1, PI);
-  put(k, 'ab_mattress_camp', -15.4, 0, 12.4, 0.1);
+  // Po posłaniu da się chodzić (także wrogom): pełna bryła dawała graczowi miejsce poza ich zasięgiem.
+  k.deco('ab_mattress_camp', -15.4, 0, 12.4, 0.1);
+  box(k, -15.4, 0.1, 12.4, 2.1, 0.2, 1.9, 'fabric', { visible: false, walkable: true });
   k.deco('nat_boulder_c', -12.0, 0, 12.6, 1.2, 0.45);
   box(k, -12.0, 0.28, 12.6, 0.55, 0.56, 0.55, 'concrete', hidden);
   light(k, -12.0, 0.8, 12.6, VIOLET, 1.6, 3);
@@ -707,11 +709,11 @@ function mirrorRoom(k) {
 function dorm(k) {
   const room = 'dorm';
   // Sypialnia: materace w rzędzie, piętrowe łóżka, suszarka z szatami, budziki, świeczki.
-  for (const z of [1.6, 4.4, 7.2]) put(k, 'pst_mattress', 18.8, 0, z, Q);
+  for (const z of [1.75, 4.4, 7.2]) put(k, 'pst_mattress', 18.8, 0, z, Q);
   put(k, 'brk_bunk_messy', 11.0, 0, 8.6, 0);
   put(k, 'blk_bunk', 13.2, 0, 8.6, 0);
   put(k, 'blk_drying_rack', 12.4, 0, 9.45, 0);
-  put(k, 'dc_coat_rack', 15.0, 0, 0.6, 0);
+  put(k, 'dc_coat_rack', 14.6, 0, 0.6, 0);
   put(k, 'blk_suitcase', 19.6, 0, 9.4, 0.2);
   k.deco('blk_rug_mat', 15.8, 0, 4.4, Q);
   candles(k, 19.4, 3.0, -Q, { lamp: false });
@@ -722,9 +724,9 @@ function dorm(k) {
   against(k, room, 'n', 12.0, 'blk_coat_rack');
   boardedWindow(k, room, 'e', 8.9, { y: 1.3, w: 1.0, h: 1.0, glow: true });
   pendant(k, 15.4, 4.4, CANDLE, 3.6, 8);
-  for (const z of [1.6, 4.4, 7.2]) put(k, 'brk_footlocker', 17.3, 0, z, Q);
+  for (const z of [1.75, 4.4, 7.2]) put(k, 'brk_footlocker', 17.3, 0, z, Q);
   k.deco('blk_table_lamp', 17.3, 0.5, 4.4, 0);
-  k.deco('blk_mug', 17.25, 0.5, 1.5, 0);
+  k.deco('blk_mug', 17.25, 0.5, 1.65, 0);
   k.deco('blk_radio', 17.3, 0.5, 7.4, Q);
   put(k, 'pst_mattress_b', 12.6, 0, 3.4, 0.08);
   put(k, 'pst_mattress_b', 14.2, 0, 3.6, -0.1);

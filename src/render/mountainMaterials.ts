@@ -57,6 +57,7 @@ export function createMountainUniforms(floorY: number) {
     cloudSeaScale: { value: 1 },
     cloudSeaSpeed: { value: 0 },
     cloudSeaFade: { value: new Vector2(1, 2) },
+    horizonHaze: { value: new Vector2(1, 0) },
     cloudOpacity: { value: 0 },
     cloudDrift: { value: 0 },
     sky: { value: new Vector3(0.5, 0, 1) },
@@ -134,6 +135,7 @@ export function syncMountainUniforms(u: MountainUniforms, dt: number): void {
   u.cloudSeaScale.value = t.cloudSeaScaleM;
   u.cloudSeaSpeed.value = t.cloudSeaSpeed;
   u.cloudSeaFade.value.set(t.cloudSeaFadeStartM, t.cloudSeaRadiusM);
+  u.horizonHaze.value.set(t.horizonHazeDeg, t.horizonHaze);
   u.cloudOpacity.value = t.cloudOpacity;
   u.cloudDrift.value = t.cloudDriftMps;
   u.sky.value.set(t.skyHorizonV, t.skyHorizonDeg, t.skySpanDeg);
@@ -158,7 +160,8 @@ const common = /* glsl */ `
   uniform float time, floorY, cloudY, cloudBand;
   uniform vec3 moonDir, moonColor, mistColor, fogColor, sceneFog;
   uniform vec2 haze;
-  uniform vec3 cloudTop, cloudShadow;
+  uniform vec3 cloudTop, cloudShadow, townColor;
+  uniform vec2 horizonHaze;
   float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
   float noise(vec2 p) {
     vec2 i = floor(p), f = fract(p);
@@ -170,6 +173,13 @@ const common = /* glsl */ `
     float s = 0.0, a = 0.5;
     for (int i = 0; i < 4; i++) { s += noise(p) * a; p *= 2.03; a *= 0.5; }
     return s;
+  }
+  /** Pas mgły na linii horyzontu, wspólny dla nieba i morza chmur; ku miastu rzednie i ciepleje. */
+  vec3 horizonMist(vec3 col, float pitch, float towards) {
+    float x = pitch / max(horizonHaze.x, 0.01);
+    float town = pow(max(towards, 0.0), 24.0);
+    vec3 mist = mix(mix(mistColor, cloudTop, 0.4), townColor * 0.45, town * 0.35);
+    return mix(col, mist, exp(-x * x) * horizonHaze.y * (1.0 - 0.55 * town));
   }
   /** Mgła: bliska jak post-proces sceny, dalej własna mgiełka panoramy ku barwie chmur. */
   vec3 applyHaze(vec3 col, vec3 world) {
@@ -306,7 +316,6 @@ export function createCloudSeaMaterial(u: MountainUniforms) {
       uniform sampler2D cloudSeaMap;
       uniform float cloudSeaReady, cloudSeaScale, cloudSeaSpeed, townStrength;
       uniform vec2 cloudSeaFade, townDir;
-      uniform vec3 townColor;
       varying vec3 vWorld;
       void main() {
         vec2 p = vWorld.xz / cloudSeaScale;
@@ -324,6 +333,7 @@ export function createCloudSeaMaterial(u: MountainUniforms) {
         col += townColor * glow * townStrength;
         float far = smoothstep(haze.x, haze.y * 1.6, dist);
         col = mix(col, mistColor * 1.15, far * 0.55);
+        col = horizonMist(col, degrees(asin((vWorld.y - cameraPosition.y) / distance(vWorld, cameraPosition))), towards);
         float alpha = 1.0 - smoothstep(cloudSeaFade.x, cloudSeaFade.y, length(vWorld.xz));
         gl_FragColor = vec4(col, alpha);
         #include <colorspace_fragment>
@@ -414,9 +424,11 @@ export function createMountainSky(u: MountainUniforms) {
       }
     `,
     fragmentShader: /* glsl */ `
+      ${common}
       uniform sampler2D skyMap;
-      uniform float skyReady, skyBrightness, skyYaw, time;
-      uniform vec3 sky, mistColor, moonDir, moonColor;
+      uniform float skyReady, skyBrightness, skyYaw;
+      uniform vec3 sky;
+      uniform vec2 townDir;
       uniform vec4 stars;
       varying vec3 vDir;
       float hash3(vec3 p) { return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
@@ -430,6 +442,7 @@ export function createMountainSky(u: MountainUniforms) {
           : mix(mistColor, vec3(0.004, 0.008, 0.022), clamp(pitch / 40.0, 0.0, 1.0));
         // Powyżej obrazu: ciemny zenit.
         col = mix(col, vec3(0.010, 0.013, 0.024), smoothstep(0.08, -0.3, v));
+        col = horizonMist(col, pitch, dot(normalize(d.xz + 1e-5), townDir));
         // Gwiazdy: punkty w komórkach kierunku, tylko na ciemnym, czystym niebie.
         vec3 g = d * 420.0;
         vec3 cell = floor(g);

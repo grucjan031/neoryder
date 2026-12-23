@@ -2236,13 +2236,12 @@
   },
   "nat_lichen": {
     "texture": "sum_granite",
-    "scale": 0.3,
-    "tint": "#7c7a4c",
+    "scale": 0.32,
+    "tint": "#646a5c",
     "roughness": 0.95,
     "metalness": 0,
-    "bump": 0,
-    "wetness": 0,
-    "flat": true,
+    "bump": 1.2,
+    "wetness": 0.05,
     "foliage": true
   },
   "cave_rock": {

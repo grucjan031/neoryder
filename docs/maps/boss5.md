@@ -29,7 +29,9 @@ Dane: `src/data/rooms/boss5.json`, generowane przez `node tools/arenas/run/boss5
 - pasma mgły: wokół i pod szczytem, przelewające się przez krawędź na arenę oraz niskie smugi nad polem walki,
 - megamiasto w jednym kierunku (`cityYawDeg`): dwa pasy z tekstur `summit/city*` (paralaksa), kłęby chmur u
   podnóża, łuna,
-- kopuła nieba: tekstura nieba, gwiazdy i ostra tarcza księżyca w shaderze; `skyGradient` motywu = 0.
+- kopuła nieba: tekstura nieba, gwiazdy i ostra tarcza księżyca w shaderze; `skyGradient` motywu = 0,
+- pas mgły na horyzoncie (`horizonHaze`, `horizonHazeDeg`) wspólny dla nieba i morza chmur: chowa prostą krawędź
+  siatki chmur, ku miastu rzednie.
 
 ## Tekstury
 

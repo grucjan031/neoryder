@@ -763,3 +763,6 @@ Generator `_run2Nova.mjs`: rzeźba „Nova” (`mall_nova_star`) zrzucana jedną
 wyłącznik światła galerii na L1, roleta sklepu Kurogane z zapasami, murale `run2_mural_*` i kolor każdej kondygnacji.
 Świadomy wyjątek map:qa: listwa skrzyni zapasów (21,8; 1,27; 8,4) leży poza obrysem podłogi, bo sklep jest zamknięty do czasu
 podniesienia rolety.
+
+Poprawki po sondzie gracza: szkło świetlika ma kolizję (podwójny skok ze zrywem wynosił na dach), a między donicą i ławką
+zostaje najwyżej 0,55 m, żeby gracz nie wszedł tam, gdzie wróg nie dojdzie (`tests/unit/mapSafeSpots.test.ts`).

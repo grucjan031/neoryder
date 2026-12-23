@@ -52,3 +52,5 @@ Operatorzy (sala dowodzenia, monitoring, komunikacja, pokój operatorów), ofice
 - Światła pokoi bocznych działają tylko na swojej kondygnacji (`visibleFrom` y0/y1).
 - Główny ekran sali dowodzenia: panorama miasta `run26_wall_city`.
 - Mechanizmy: zgaszenie sali dowodzenia, przeciążenie holostołu, gaszenie halonem w serwerowni (strefa mrozu), lasery w wejściu do archiwum z wyłącznikiem, teczka ISKRA z zapasem.
+- Fotele amfiteatru stoją 0,3 m bliżej pulpitów (`z0 + 2.2`): za nimi musi zostać 1 m, inaczej rząd jest zamknięty dla wrogów,
+  a gracz wskakuje tam i strzela bezkarnie. Pilnuje tego `tests/unit/mapSafeSpots.test.ts`.

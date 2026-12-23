@@ -316,6 +316,12 @@ function circulation(k, placer) {
     R(-halfShaft, halfShaft, -16.22 - halfShaft, -16.22 + halfShaft),
     0,
   );
+  // Szkło świetlika zatrzymuje gracza: bez tej płyty podwójny skok ze zrywem z mostka L2 wynosił go na dach.
+  solid(k, R(-12, 12, -18, 18), ROOF, ROOF + SLAB, 'metal', {
+    ceiling: true,
+    visible: false,
+    walkable: false,
+  });
   // Świetlik: sześć modułów z belką kalenicową (podparcie widocznej oprawy stropowej).
   for (const z of [-15, -9, -3, 3, 9, 15]) {
     deco(k, 'mall_skylight', 0, ROOF, z);
