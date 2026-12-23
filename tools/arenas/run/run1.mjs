@@ -284,34 +284,6 @@ function rail(k, axis, at, a, b, y, endY = y) {
   }
 }
 
-// Tall safety glazing above the rails keeps the rack roofs outside the route.
-function rackScreen(k, axis, at, a, b, y, endY = y) {
-  const rise = endY - y;
-  const angle = Math.atan2(rise, b - a);
-  const length = Math.hypot(b - a, rise);
-  const height = 3.55;
-  const middle = (a + b) / 2;
-  const centerY = (y + endY + height) / 2;
-  const span = length + height * Math.sin(Math.abs(angle));
-  if (axis === 'x') {
-    box(
-      k,
-      middle,
-      centerY,
-      at,
-      span,
-      height * Math.cos(angle),
-      0.06,
-      'glass_clear',
-      {
-        rotation: vec(0, 0, angle),
-      },
-    );
-  } else {
-    box(k, at, centerY, middle, 0.06, height, length, 'glass_clear');
-  }
-}
-
 function doorLanding(k, x, z, side) {
   const inner = z + side * 0.5;
   const outer = z + side * 2.5;
@@ -324,7 +296,7 @@ function doorLanding(k, x, z, side) {
     R(x - 2.32, x + 2.32, outer - 0.18, outer + 0.18),
     0,
     3.2,
-    'corrugated',
+    'run1_wall_sheet',
   );
   roof(k, R(x - 2.32, x + 2.32, near, far), 3.2);
 }
@@ -504,7 +476,7 @@ function calibration(k) {
   floor(k, R(-19, -13, -2, 0), 'steel_grating');
   roof(k, workshop, 6.4);
   wall(k, 'z', -24.5, -8, 14, 6.4, 'tiles_wall', [], 1);
-  wall(k, 'x', -8.5, -25, -8, 6.4, 'corrugated', [], 1);
+  wall(k, 'x', -8.5, -25, -8, 6.4, 'run1_wall_sheet', [], 1);
   for (const rect of [
     R(-13, -8, -8, -7),
     R(-13, -8.3, -7, -3),
@@ -605,8 +577,6 @@ function hallGalleries(k) {
     rail(k, 'z', x, -13, -5.08, 3.6);
     rail(k, 'z', x, -1.92, x < 0 ? 5.95 : 9.95, 3.6);
   }
-  rackScreen(k, 'z', -4.03, -13, -5, 3.6);
-  rackScreen(k, 'z', -4.03, -2, 6, 3.6);
   rail(k, 'x', 5.94, -7.7, -4.2, 3.6);
   rail(k, 'x', 10.06, 8.08, 23.9, 3.6);
   rail(k, 'z', 8.07, 10.1, 13.72, 3.6);
@@ -669,7 +639,6 @@ function hallGalleries(k) {
     }
     for (const z of [-4.95, -2.05]) {
       rail(k, 'x', z, x0, x1, y0, y1);
-      rackScreen(k, 'x', z < bridgeZ ? -4.99 : -2.01, x0, x1, y0, y1);
     }
   }
   for (const x of [2, 10, 18]) {
@@ -1303,20 +1272,20 @@ function dispatch(k) {
   ])
     floor(k, R(left, right, -16, 14), mat);
   roof(k, R(-8, 28.39, -38, 14), 12.5);
-  wall(k, 'x', -38.5, -9, 29, 12.5, 'corrugated', [[8, 12, 0, 3]], 1);
-  k.solid(R(28, 28.73, -38, 12), 10, 12.5, 'corrugated', {
+  wall(k, 'x', -38.5, -9, 29, 12.5, 'run1_wall_sheet', [[8, 12, 0, 3]], 1);
+  k.solid(R(28, 28.73, -38, 12), 10, 12.5, 'run1_wall_sheet', {
     model: 'wall_segment',
   });
   // The liner is recessed behind the relief of the visible shell panels.
-  k.solid(R(28.39, 28.73, -38, 12), 0, 10, 'corrugated');
-  wall(k, 'z', 28.5, 12, 14, 12.5, 'corrugated', [], 1);
-  wall(k, 'z', -8.5, -38, -8.25, 12.5, 'corrugated', [], 1);
-  wall(k, 'z', -8, -8.25, 14, 12.5, 'corrugated', [
+  k.solid(R(28.39, 28.73, -38, 12), 0, 10, 'run1_wall_sheet');
+  wall(k, 'z', 28.5, 12, 14, 12.5, 'run1_wall_sheet', [], 1);
+  wall(k, 'z', -8.5, -38, -8.25, 12.5, 'run1_wall_sheet', [], 1);
+  wall(k, 'z', -8, -8.25, 14, 12.5, 'run1_wall_sheet', [
     [-7.01, -2.99, 2.67, 6.2],
     [-2, 1.25, 3.25, 5.05, 'glass_clear'],
     [2, 7, 0, 3.45],
   ]);
-  wall(k, 'x', 14, -8, 29, 12.5, 'corrugated', [
+  wall(k, 'x', 14, -8, 29, 12.5, 'run1_wall_sheet', [
     [1, 5, 0, 3.45],
     [7.9, 11.65, 3.15, 6.25],
   ]);

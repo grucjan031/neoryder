@@ -14,6 +14,7 @@ import {
   box,
   ceilingStrip,
   deco,
+  wallPanel,
   vec,
 } from './_run3Kit.mjs';
 
@@ -422,20 +423,25 @@ function easterEggsAndDecals(k) {
 
   // Linie prowadzące z Centralnego Holu P5 przez rampy do Sali Testów B1 i śluzy EXIT.
   for (const x of [-4.6, 4.6]) {
-    for (const z of [4.0, 12.0, 20.0])
+    // Odcinek 16.75–19.9 zasłania lada ochrony, a -18 przecina kałuża z kokonu 04.
+    for (const [z, w] of [
+      [4.0, 6.5],
+      [12.0, 6.5],
+      [21.6, 3.3],
+    ])
       mark(
         k,
         LAB_TEXTURES.lab_clearance_line,
         x,
         Y_PARTER + 0.01,
         z,
-        6.5,
+        w,
         0.42,
         Q,
         C.amber,
         0.85,
       );
-    for (const z of [-18.0, -28.0, -37.0])
+    for (const z of x < 0 ? [-28.0, -37.0] : [-18.0, -28.0, -37.0])
       mark(
         k,
         LAB_TEXTURES.lab_clearance_line,
@@ -1168,7 +1174,7 @@ function rampFoot(k) {
   box(k, 19.77, y + 0.7, -42.9, 0.06, 1.4, 1.7, 'machine', still);
   box(k, 19.76, y + 1.43, -42.9, 0.1, 0.07, 1.7, 'hivis', still);
   deco(k, 'brk_pipe_wall', 17.8, y + 2.7, -43.8, 0);
-  deco(k, 'kz_hose_reel', 16.6, y + 0.9, -43.74, 0);
+  wallPanel(k, 'kz_hose_reel', 16.6, y + 0.9, -43.74, 0);
   deco(k, 'wh_wall_terminal', 18.2, y + 1.05, -43.74, 0);
   deco(k, 'fus_junction_box', 19.2, y, -43.3, 0, 0.7);
   box(k, 19.2, y + 0.4, -43.3, 1.1, 0.8, 0.6, 'metal', {

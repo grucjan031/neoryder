@@ -32385,14 +32385,99 @@
       "model": "mall_fountain",
       "position": {
         "x": 0,
-        "y": 1.9,
+        "y": 0.485,
         "z": 0
       },
       "size": {
         "x": 6.4,
-        "y": 3.8,
-        "z": 6.4
+        "y": 0.97,
+        "z": 2.65
       }
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 0,
+        "y": 0.485,
+        "z": 0
+      },
+      "size": {
+        "x": 2.65,
+        "y": 0.97,
+        "z": 6.4
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 0,
+        "y": 0.485,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": -0.7853981633974483,
+        "z": 0
+      },
+      "size": {
+        "x": 6.4,
+        "y": 0.97,
+        "z": 2.65
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 0,
+        "y": 0.485,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.7853981633974483,
+        "z": 0
+      },
+      "size": {
+        "x": 6.4,
+        "y": 0.97,
+        "z": 2.65
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 0,
+        "y": 1.5,
+        "z": 0
+      },
+      "size": {
+        "x": 2.9,
+        "y": 1.1,
+        "z": 2.9
+      },
+      "visible": false,
+      "walkable": false
+    },
+    {
+      "material": "metal",
+      "position": {
+        "x": 0,
+        "y": 2.7,
+        "z": 0
+      },
+      "size": {
+        "x": 2,
+        "y": 1.4,
+        "z": 2
+      },
+      "visible": false,
+      "walkable": false
     },
     {
       "instance": true,
@@ -48863,7 +48948,7 @@
     {
       "model": "city_door",
       "position": {
-        "x": -17.88,
+        "x": -18,
         "y": 5.2,
         "z": 0
       },
@@ -48881,7 +48966,7 @@
     {
       "model": "city_door",
       "position": {
-        "x": -17.88,
+        "x": -18,
         "y": 10.4,
         "z": 0
       },
@@ -48899,7 +48984,7 @@
     {
       "model": "city_door",
       "position": {
-        "x": 17.88,
+        "x": 18,
         "y": 0,
         "z": 0
       },
@@ -48917,7 +49002,7 @@
     {
       "model": "city_door",
       "position": {
-        "x": 17.88,
+        "x": 18,
         "y": 5.2,
         "z": 0
       },
@@ -48935,7 +49020,7 @@
     {
       "model": "city_door",
       "position": {
-        "x": 17.88,
+        "x": 18,
         "y": 10.4,
         "z": 0
       },
@@ -48955,7 +49040,7 @@
       "position": {
         "x": 6,
         "y": 5.2,
-        "z": -24.88
+        "z": -25
       },
       "yaw": 0
     },
@@ -48973,7 +49058,7 @@
       "position": {
         "x": -6,
         "y": 10.4,
-        "z": -24.88
+        "z": -25
       },
       "yaw": 0
     },
@@ -51202,38 +51287,6 @@
       "flicker": 0,
       "kind": "neon",
       "position": {
-        "x": -24.42,
-        "y": 2.8,
-        "z": 8.4
-      },
-      "size": {
-        "h": 1.5,
-        "w": 1
-      },
-      "texture": "mall_new_collection",
-      "tint": "#fff1d6",
-      "yaw": 1.5707963267948966
-    },
-    {
-      "flicker": 0,
-      "kind": "neon",
-      "position": {
-        "x": -24.42,
-        "y": 2.8,
-        "z": 15.6
-      },
-      "size": {
-        "h": 1.5,
-        "w": 1
-      },
-      "texture": "mall_sale",
-      "tint": "#fff1d6",
-      "yaw": 1.5707963267948966
-    },
-    {
-      "flicker": 0,
-      "kind": "neon",
-      "position": {
         "x": -19.43,
         "y": 1.65,
         "z": 7.5
@@ -52592,7 +52645,7 @@
       "kind": "neon",
       "position": {
         "x": 6,
-        "y": 12.75,
+        "y": 12.5,
         "z": -31.42
       },
       "size": {

@@ -3135,6 +3135,7 @@
   },
   "run1_wall_sheet": {
     "texture": "corrugated",
+    "tint": "#8f979c",
     "scale": 0.5,
     "roughness": 0.95,
     "metalness": 0,

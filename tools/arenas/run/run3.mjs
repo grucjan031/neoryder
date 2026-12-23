@@ -3,6 +3,7 @@
 // Projekt: docs/maps/run3.md. Generator jest w pełni deterministyczny.
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRunRoom } from './_runKit.mjs';
+import { snapToWalls } from './_snapWalls.mjs';
 import { buildRooms } from './_run3Rooms.mjs';
 import { SPAWNS, dress, mechanisms } from './_run3Dress.mjs';
 import {
@@ -300,7 +301,8 @@ function closedRamp(k, from, to, width, floorY) {
   const support = k.p.ramp({
     from: { ...top, y: top.y - 0.4 },
     to: { ...to, y: to.y - 0.4 },
-    width,
+    // Węziej od biegu: wspólne lice boczne migotało.
+    width: width - 0.04,
     material: MAT_BUNKER,
     thickness: (top.y - 0.4 - floorY) * cosine + 0.05,
   });
@@ -494,6 +496,7 @@ export default function generate() {
     k.arena.floorSpawn(vec(x, y, z));
   }
 
+  snapToWalls(k);
   k.finish({
     points: [
       ['A', 0, Y_PARTER, 14],

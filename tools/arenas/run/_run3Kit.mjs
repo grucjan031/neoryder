@@ -127,6 +127,27 @@ export function deco(k, model, x, y, z, yaw = 0, scale) {
   return k.deco(model, x, y, z, yaw, scale);
 }
 
+/** Panel przyścienny z bryłą kolizji dopasowaną do modelu (origin na licu ściany, przód +Z). */
+export function wallPanel(k, model, x, y, z, yaw = 0) {
+  deco(k, model, x, y, z, yaw);
+  const { min, max } = measured[model];
+  const localX = (min[0] + max[0]) / 2,
+    localZ = (min[2] + max[2]) / 2;
+  const sin = Math.sin(yaw),
+    cos = Math.cos(yaw);
+  return box(
+    k,
+    x + localX * cos + localZ * sin,
+    y + (min[1] + max[1]) / 2,
+    z + localZ * cos - localX * sin,
+    max[0] - min[0],
+    max[1] - min[1],
+    max[2] - min[2],
+    'metal',
+    { rotation: vec(0, yaw, 0), visible: false, walkable: false },
+  );
+}
+
 /** Piony przyścienne mają kolizję na rurach, z wolnym miejscem między nimi. */
 export function wallPipeRun(k, x, y, z, yaw, scale) {
   deco(k, 'city_pipe_run', x, y, z, yaw, scale);

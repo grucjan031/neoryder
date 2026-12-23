@@ -209,7 +209,7 @@
       }
     },
     {
-      "material": "corrugated",
+      "material": "run1_wall_sheet",
       "position": {
         "x": -15,
         "y": 1.6,
@@ -2833,7 +2833,7 @@
       }
     },
     {
-      "material": "corrugated",
+      "material": "run1_wall_sheet",
       "model": "wall_segment",
       "position": {
         "x": -16.5,
@@ -3691,7 +3691,7 @@
       }
     },
     {
-      "material": "corrugated",
+      "material": "run1_wall_sheet",
       "position": {
         "x": 10,
         "y": 1.6,
@@ -3774,7 +3774,7 @@
       }
     },
     {
-      "material": "corrugated",
+      "material": "run1_wall_sheet",
       "model": "wall_segment",
       "position": {
         "x": -0.5800000000000001,
@@ -3827,7 +3827,7 @@
       }
     },
     {
-      "material": "corrugated",
+      "material": "run1_wall_sheet",
       "model": "wall_segment",
       "position": {
         "x": 10,
@@ -3841,7 +3841,7 @@
       }
     },
     {
-      "material": "corrugated",
+      "material": "run1_wall_sheet",
       "model": "wall_segment",
       "position": {
         "x": 20.58,
@@ -3855,7 +3855,7 @@
       }
     },
     {
-      "material": "corrugated",
+      "material": "run1_wall_sheet",
       "model": "wall_segment",
       "position": {
         "x": 28.365000000000002,
@@ -3869,7 +3869,7 @@
       }
     },
     {
-      "material": "corrugated",
+      "material": "run1_wall_sheet",
       "position": {
         "x": 28.560000000000002,
         "y": 5,
@@ -3882,7 +3882,7 @@
       }
     },
     {
-      "material": "corrugated",
+      "material": "run1_wall_sheet",
       "model": "wall_segment",
       "position": {
         "x": 28.5,
@@ -3896,7 +3896,7 @@
       }
     },
     {
-      "material": "corrugated",
+      "material": "run1_wall_sheet",
       "model": "wall_segment",
       "position": {
         "x": -8.5,
@@ -3910,7 +3910,7 @@
       }
     },
     {
-      "material": "corrugated",
+      "material": "run1_wall_sheet",
       "model": "wall_segment",
       "position": {
         "x": -8,
@@ -3950,7 +3950,7 @@
       }
     },
     {
-      "material": "corrugated",
+      "material": "run1_wall_sheet",
       "position": {
         "x": -8,
         "y": 1.335,
@@ -3976,7 +3976,7 @@
       }
     },
     {
-      "material": "corrugated",
+      "material": "run1_wall_sheet",
       "model": "wall_segment",
       "position": {
         "x": -8,
@@ -3990,7 +3990,7 @@
       }
     },
     {
-      "material": "corrugated",
+      "material": "run1_wall_sheet",
       "model": "wall_segment",
       "position": {
         "x": -8,
@@ -4030,7 +4030,7 @@
       }
     },
     {
-      "material": "corrugated",
+      "material": "run1_wall_sheet",
       "position": {
         "x": -8,
         "y": 1.625,
@@ -4069,7 +4069,7 @@
       }
     },
     {
-      "material": "corrugated",
+      "material": "run1_wall_sheet",
       "model": "wall_segment",
       "position": {
         "x": -8,
@@ -4083,7 +4083,7 @@
       }
     },
     {
-      "material": "corrugated",
+      "material": "run1_wall_sheet",
       "model": "wall_segment",
       "position": {
         "x": -8,
@@ -4136,7 +4136,7 @@
       }
     },
     {
-      "material": "corrugated",
+      "material": "run1_wall_sheet",
       "model": "wall_segment",
       "position": {
         "x": -8,
@@ -4150,7 +4150,7 @@
       }
     },
     {
-      "material": "corrugated",
+      "material": "run1_wall_sheet",
       "model": "wall_segment",
       "position": {
         "x": -8,
@@ -4164,7 +4164,7 @@
       }
     },
     {
-      "material": "corrugated",
+      "material": "run1_wall_sheet",
       "model": "wall_segment",
       "position": {
         "x": -3.58,
@@ -4217,7 +4217,7 @@
       }
     },
     {
-      "material": "corrugated",
+      "material": "run1_wall_sheet",
       "model": "wall_segment",
       "position": {
         "x": 3,
@@ -4231,7 +4231,7 @@
       }
     },
     {
-      "material": "corrugated",
+      "material": "run1_wall_sheet",
       "model": "wall_segment",
       "position": {
         "x": 6.45,
@@ -4271,7 +4271,7 @@
       }
     },
     {
-      "material": "corrugated",
+      "material": "run1_wall_sheet",
       "position": {
         "x": 9.775,
         "y": 1.575,
@@ -4297,7 +4297,7 @@
       }
     },
     {
-      "material": "corrugated",
+      "material": "run1_wall_sheet",
       "model": "wall_segment",
       "position": {
         "x": 9.775,
@@ -4311,7 +4311,7 @@
       }
     },
     {
-      "material": "corrugated",
+      "material": "run1_wall_sheet",
       "model": "wall_segment",
       "position": {
         "x": 20.405,
@@ -5205,32 +5205,6 @@
       }
     },
     {
-      "material": "glass_clear",
-      "position": {
-        "x": -4.03,
-        "y": 5.375,
-        "z": -9
-      },
-      "size": {
-        "x": 0.06,
-        "y": 3.55,
-        "z": 8
-      }
-    },
-    {
-      "material": "glass_clear",
-      "position": {
-        "x": -4.03,
-        "y": 5.375,
-        "z": 2
-      },
-      "size": {
-        "x": 0.06,
-        "y": 3.55,
-        "z": 8
-      }
-    },
-    {
       "material": "hivis",
       "position": {
         "x": -5.95,
@@ -5694,24 +5668,6 @@
       }
     },
     {
-      "material": "glass_clear",
-      "position": {
-        "x": -1,
-        "y": 6.475,
-        "z": -4.99
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0.35144479400355166
-      },
-      "size": {
-        "x": 7.612722127980585,
-        "y": 3.333010921397461,
-        "z": 0.06
-      }
-    },
-    {
       "material": "hivis",
       "position": {
         "x": -1,
@@ -5815,24 +5771,6 @@
         "x": 0.08,
         "y": 1.04,
         "z": 0.1
-      }
-    },
-    {
-      "material": "glass_clear",
-      "position": {
-        "x": -1,
-        "y": 6.475,
-        "z": -2.01
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0.35144479400355166
-      },
-      "size": {
-        "x": 7.612722127980585,
-        "y": 3.333010921397461,
-        "z": 0.06
       }
     },
     {
@@ -7084,24 +7022,6 @@
       }
     },
     {
-      "material": "glass_clear",
-      "position": {
-        "x": 10,
-        "y": 7.574999999999999,
-        "z": -4.99
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0
-      },
-      "size": {
-        "x": 16,
-        "y": 3.55,
-        "z": 0.06
-      }
-    },
-    {
       "material": "hivis",
       "position": {
         "x": 10,
@@ -7232,24 +7152,6 @@
       }
     },
     {
-      "material": "glass_clear",
-      "position": {
-        "x": 10,
-        "y": 7.574999999999999,
-        "z": -2.01
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0
-      },
-      "size": {
-        "x": 16,
-        "y": 3.55,
-        "z": 0.06
-      }
-    },
-    {
       "material": "steel_grating",
       "position": {
         "x": 20.969017081575743,
@@ -7375,24 +7277,6 @@
       }
     },
     {
-      "material": "glass_clear",
-      "position": {
-        "x": 21,
-        "y": 6.475,
-        "z": -4.99
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": -0.35144479400355166
-      },
-      "size": {
-        "x": 7.612722127980585,
-        "y": 3.333010921397461,
-        "z": 0.06
-      }
-    },
-    {
       "material": "hivis",
       "position": {
         "x": 21,
@@ -7496,24 +7380,6 @@
         "x": 0.08,
         "y": 1.04,
         "z": 0.1
-      }
-    },
-    {
-      "material": "glass_clear",
-      "position": {
-        "x": 21,
-        "y": 6.475,
-        "z": -2.01
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": -0.35144479400355166
-      },
-      "size": {
-        "x": 7.612722127980585,
-        "y": 3.333010921397461,
-        "z": 0.06
       }
     },
     {
@@ -18784,9 +18650,9 @@
     {
       "opacity": 0.82,
       "position": {
-        "x": 8.2,
+        "x": 9,
         "y": 0.015,
-        "z": -23.2
+        "z": -23.3
       },
       "size": {
         "h": 1.1,
