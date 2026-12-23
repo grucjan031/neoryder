@@ -10,7 +10,7 @@ import {
 import type { BufferGeometry, Object3D } from 'three';
 import type { ColliderDesc } from '@dimforge/rapier3d-compat';
 import type { Vec3 } from '../core/math';
-import { CollisionGroup, interactionGroups } from '../physics';
+import { blockGroups } from '../world/bulletBlockers';
 import { cloneCityModel, isCityModelFile } from '../render/cityModels';
 import { getMaterial } from '../render/materials';
 import { cloneRoomModel } from './roomModels';
@@ -86,6 +86,7 @@ export function blockCollider(
   position: Vec3,
   rotation: Quaternion,
   barrel = false,
+  bodyOnly = false,
 ): ColliderDesc {
   const desc = barrel
     ? descriptors.cylinder(size.y / 2, size.x / 2)
@@ -93,7 +94,7 @@ export function blockCollider(
   return desc
     .setTranslation(position.x, position.y, position.z)
     .setRotation(rotation)
-    .setCollisionGroups(interactionGroups(CollisionGroup.World, 0xffff));
+    .setCollisionGroups(blockGroups(bodyOnly));
 }
 
 export function ceilingGroup(

@@ -365,6 +365,7 @@ const barracksKinds = [
   'pst_plaster_plum',
   'pst_floor_slab',
   'run1_hall_floor',
+  'run1_wall_sheet',
   'run1_quay_floor',
   'x51_concrete',
   'x51_tile_lit',

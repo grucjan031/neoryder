@@ -42,6 +42,17 @@ Celowe wyjątki (np. przewrócony wózek, fałszywy otwór między szafami) zapi
 
 `node tools/screens/mapTour.mjs <id...> --probe <katalog z --out>` robi zrzuty 2×2 (cztery strony) z równo rozłożonych punktów sondy; `--at "x,z,yaw[,pitch[,y]];…"` pojedyncze kadry, `--live` z wrogami.
 
+## A3. Audyt kolizji
+
+`node tools/maps/collisionAudit.mjs <id...> --probe <katalog z playerProbe --out> [--out katalog] [--top 25]` (skrót `npm run audit:collisions -- <id>`) porównuje fizykę gry z tym, co widać: trójkąty GLB, widoczne bloki, reaktor i mechanizmy. Promienie wychodzą z oczu gracza w miejscach, do których doszła sonda.
+
+- **Strzał zablokowany w powietrzu:** kula staje dalej niż 0,15 m od widocznej powierzchni. `UKRYTY` oznacza blok bez modelu lub większy od niego: popraw go w generatorze albo ustaw `bullets: false`. `kształt …` to przybliżenie siatki modelu; do ok. 0,3 m jest dopuszczalne.
+- **Przestrzał przez widoczny model:** brak kształtu lub `blocksBullets: false`. Zawsze błąd, poza liśćmi, wodą i światłem.
+- **Gracz wchodzi w model:** duża dekoracja bez bloku kolizji. Dodaj blok `visible: false` dopasowany do modelu.
+- **Niewidzialna ściana dla ciała:** kapsuła staje dalej niż 0,35 m od widocznej powierzchni. Dopuszczalna przy granicy mapy i przy okrągłych lub ażurowych modelach.
+
+Nowy albo zmieniony GLB wymaga `node tools/maps/bakeDecorShapes.mjs <model…>`; bez kształtu kule przelatują przez model, a test `bulletBlockers` nie przechodzi.
+
 ## B. Kontrola obrazu (oko, nie automat)
 
 Przed zrzutami **restart vite** (serwer trzyma stary JSON pokoju i materiałów). Zrzuty: `node tools/screens/<id>Shots.mjs` — co najmniej dwa ujęcia na pomieszczenie (od wejścia i z przeciwnej strony) plus przejścia między poziomami. Zrzuty oglądam sam (podagenci mają niską czułość przy arkuszach). Przy każdym pomieszczeniu sprawdzam listę:
