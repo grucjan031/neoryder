@@ -228,4 +228,4 @@ Pozycje w metrach, w kolejności `(x, y, z)`. Dla powtarzalnych elementów zapis
 
 Audyt nadal zgłasza informację `modelSunk` dla sceny w `(0, 0, -10.5)`. Podest o wierzchu na `y = 1.2` jest koliderem tego samego modelu, a `src/world/mapAuditLayout.ts:1269` porównuje scenę również z jej własnym podestem. Informacje `stairsUnderpass` dotyczą dwóch celowo otwartych przejść pod wysokimi końcami ramp. Informacja `lightBudget` w `(-21, 4.2, -33)` obejmuje lampy po obu stronach antresoli. Test w `src/world/mapAuditLayout.ts:1156` liczy odległość bez sprawdzania przesłony. W oględzinach należy sprawdzić, czy wybór ośmiu aktywnych świateł przy przejściu między kondygnacjami skutkuje widocznym przeskokiem.
 
-Ściany nad galeriami placu mają deskowanie w ramie, bursztynową listwę, plakaty i płachty (`galleryWalls` w `_run6Kit.mjs`). Lampiony nad antresolą herbaciarni świecą słabiej niż nad halą (46 zamiast 90), bo wypalały podłogę i strop.
+Ściany nad galeriami placu mają deskowanie w ramie, bursztynową listwę, plakaty i płachty (`galleryWalls` w `_run6Kit.mjs`). Lampiony nad antresolą herbaciarni świecą słabiej niż nad halą (46 zamiast 105), bo wypalały podłogę i strop.
